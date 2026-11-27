@@ -1,17 +1,18 @@
 """Rebuild native package reader and T171-style capture runner on maintained PC bank."""
 from pathlib import Path
+from t588_srt_format import serializer,prepare
 import json,sys,subprocess,shutil,concurrent.futures
-r=Path(__file__).resolve().parents[1];b=Path('/home/icasula/e1-t427-pc-bank');out=Path(sys.argv[1]);out.mkdir(parents=True,exist_ok=False);inc=out/'include';inc.mkdir()
+r=Path(__file__).resolve().parents[1];b=Path('/home/icasula/e1-t427-pc-bank');out=Path(sys.argv[1]);out.mkdir(parents=True,exist_ok=False);inc=out/'include';shutil.copytree(b/'pc-include',inc)
 shutil.copyfile(r/'renderer/switch_videocore/include/t235_shader_package.h',inc/'t235_shader_package.h')
 jobs=[];mapping={};uniform=json.loads((b/'uniform-jobs.json').read_text());build=Path('/home/icasula/e3-t5-f952-20261123/build')
 for key,relative in [('cache_storage','video_core/cache_storage.cpp'),('pipeline_cache','video_core/renderer_vulkan/vk_pipeline_cache.cpp'),('pipeline_serialization','video_core/renderer_vulkan/vk_pipeline_serialization.cpp')]:
- name,cmd,cwd=next(x for x in uniform if x[0].endswith('/'+relative+'.o'));cmd=list(cmd);cmd[1:1]=['-I'+str(inc)]
+ name,cmd,cwd=next(x for x in uniform if x[0].endswith('/'+relative+'.o'));cmd=[x.replace(str(b/'pc-include'),str(inc)) for x in cmd];cmd[1:1]=['-I'+str(inc)]
  source=Path(cmd[cmd.index('-c')+1]);patched=out/(key+'.cpp')
  if key=='cache_storage':
   subprocess.run(['python3',str(r/'scripts/t235_package_overlay.py'),'--source',str(source),'--output',str(patched)],check=True)
  elif key=='pipeline_serialization':
   text=source.read_text();old='    info.Deserialize(ar);\n\n    fetch_shader_data = spec.fetch_shader_data;';assert text.count(old) in (1,2,3)
-  text=text.replace(old,'    info.Deserialize(ar);\n    if(perm_hash_ar!=HashCombine(info.pgm_hash,u64(perm_idx)))return false;\n\n    fetch_shader_data = spec.fetch_shader_data;');patched.write_text('#include \"common/hash.h\"\n'+text)
+  text=text.replace(old,'    info.Deserialize(ar);\n    if(perm_hash_ar!=HashCombine(info.pgm_hash,u64(perm_idx)))return false;\n\n    fetch_shader_data = spec.fetch_shader_data;');patched.write_text(serializer('#include \"common/hash.h\"\n'+text))
  else:
   text=source.read_text();text='#include "t235_shader_package.h"\n#include <chrono>\n'+text
   old='    const auto ir_program = Shader::TranslateProgram(code, pools, info, runtime_info, profile);\n    auto spv = Shader::Backend::SPIRV::EmitSPIRV(profile, runtime_info, ir_program, binding);'
@@ -25,6 +26,8 @@ flags[1:1]=['-I'+str(b/'extra'),'-I'+str(r),'-I'+str(b/'pc-include'),'-I'+str(r/
 main=(r/'tests/t8b_native/main.cpp').read_text();begin=main.index('  // Alter real backing');end=main.index('  lift_vc_shutdown();',begin)
 main=main[:begin]+'  trace("present",lift_vc_present(0,2));\n  trace("present",lift_vc_present(0,3));\n'+main[end:];(out/'main.cpp').write_text(main)
 jobs.append(('main',flags+['-c',str(out/'main.cpp'),'-o',str(out/'main.o')],str(build)));mapping['bink_main.o']=str(out/'main.o')
+prepare(inc,r,(out/'pipeline_serialization.cpp').read_text(),out/'cache-identity.json')
+
 def go(job):
  name,cmd,cwd=job
  with (out/(name+'.log')).open('w') as f:p=subprocess.run(cmd,cwd=cwd,stdout=f,stderr=f)

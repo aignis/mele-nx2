@@ -1,0 +1,24 @@
+{
+  "negative": "PASS ASan/UBSan",
+  "old_native_gate": "PASS old version rejected before resource deserialization",
+  "PC_to_PC": "PASS separate processes",
+  "wire_bytes": 44,
+  "canonical_source": "renderer/switch_videocore/include/t235_srt_serialization.inc",
+  "command": [
+    "clang++-19",
+    "-stdlib=libc++",
+    "-std=c++23",
+    "-O1",
+    "-g",
+    "-fsanitize=address,undefined",
+    "-DME1_PC_PIPELINE_CACHE_OVERLAY",
+    "-I/home/icasula/e3-t588-unit-final/include",
+    "-I/home/icasula/e3-t235-native-resume/renderer/switch_videocore/include",
+    "-I/home/icasula/e1-t427-pc-bank/pc-include",
+    "-I/home/icasula/e3-t5-f952-20261123/upstream/src",
+    "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost",
+    "/home/icasula/e3-t235-native-resume/tests/t588/srt.cpp",
+    "-o",
+    "/home/icasula/e3-t588-unit-final/srt"
+  ]
+}

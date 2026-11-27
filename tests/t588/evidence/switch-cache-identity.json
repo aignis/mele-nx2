@@ -1,0 +1,14 @@
+{
+  "derivation": "SHA256(T588-portable-SRT-v1, base identity, source hashes, actual serializer)",
+  "identities": {
+    "1c7896dad0b65d697d19e4425eb9b9d0d0e517f1dbcdc98a417da93fc88223d5": "790a57112bcb726e29fa50ab49449dabd3fb57e8ced530c5b0a6c63c7c4396a7",
+    "c6979dcb89f3c58fae0ef9ff47c4ca6062e7970b4d013fe44b10c6400e5ae703": "94db1732f80b39a5677b2496cf2c62338800aa396782a2dba2a5d609c9ed5e90"
+  },
+  "inputs": {
+    "scripts/t588_srt_format.py": "4ef3b007adf099cbfed3353ec57e96bdc2864844ff9cbe3e67d9e21e0483331a",
+    "renderer/switch_videocore/include/t235_srt_format.h": "a01a80663de19745c833e9b91488653930ea5311dba96b817e7df8e68921845c",
+    "renderer/switch_videocore/include/t235_srt_serialization.inc": "490da2b8bd9ce749c80aff24525606616515ac0e34f270dba1f86e91a13fb0d7"
+  },
+  "serializer_sha256": "7bc83453810338c56626b439fda483e73094ad570cfd3a9758c40d971a78804f",
+  "package_blobs_modified": false
+}

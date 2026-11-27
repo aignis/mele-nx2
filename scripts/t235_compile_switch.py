@@ -1,11 +1,13 @@
 """Compile the three native-import consumers in one tree, without mutating archives."""
 from pathlib import Path
+from t588_srt_format import prepare
 import shutil,subprocess,json,sys,concurrent.futures,hashlib
 r=Path(__file__).resolve().parents[1];out=Path(sys.argv[1]);out.mkdir(parents=True,exist_ok=False)
 base=Path('/home/icasula/e3-t529-nro49-build');tree=out/'tree'
 shutil.copytree(base/'tree',tree,symlinks=True,ignore=shutil.ignore_patterns('src'))
 for rel in ['nro32/src','include','diagnostics']:shutil.copytree(r/'renderer/switch_videocore'/rel,tree,dirs_exist_ok=True)
 (tree/'src').symlink_to('.')
+prepare(tree,r,(tree/'video_core/renderer_vulkan/vk_pipeline_serialization.cpp').read_text(),out/'cache-identity.json')
 jobs=[]
 for rel in ['cache_storage.cpp','renderer_vulkan/vk_pipeline_cache.cpp','renderer_vulkan/vk_pipeline_serialization.cpp']:
  name='src__video_core__'+rel.replace('/','__')+'.o';cmd=json.loads((base/(name+'.json')).read_text());cmd=[x.replace(str(base/'tree'),str(tree)) for x in cmd]

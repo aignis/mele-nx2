@@ -1,0 +1,21 @@
+{
+  "consumers": [
+    {
+      "object": "src__video_core__cache_storage.cpp.o",
+      "status": "PASS",
+      "sha256": "c8d9bb8c33387fd269d0d8d44e823b9a5ddee453c67e2bbc219fb2da45c9d050"
+    },
+    {
+      "object": "src__video_core__renderer_vulkan__vk_pipeline_cache.cpp.o",
+      "status": "PASS",
+      "sha256": "02e1a2265409561bbf066ad18c11308b0f97212f2ec8d5052b7723471662f156"
+    },
+    {
+      "object": "src__video_core__renderer_vulkan__vk_pipeline_serialization.cpp.o",
+      "status": "PASS",
+      "sha256": "0200b082e3a78b28d51475e2823b60a062a63b245c5aff2e9e0a51e1dbf23dd9"
+    }
+  ],
+  "archive_updated": false,
+  "nro_generated": false
+}

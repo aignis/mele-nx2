@@ -4,13 +4,20 @@ import hashlib,json,re,os
 
 def harden(root,u,project):
  # Same content-addressed identity method as gcn_switch_build_id.py, scoped to this recompilation path.
- digest=hashlib.sha256(b'T8-cache-format-2\0')
+ digest=hashlib.sha256(b'T8-cache-format-3-portable-SRT-v1\0')
  files=[project/'scripts/t8_prepare_overlay.py',Path(__file__),project/'scripts/t106_graphics_overlay.py',project/'renderer/switch_videocore/patches/t106_shared_memory_barrier_pass.cpp',u/'src/common/serdes.h',u/'src/common/types.h',project/'scripts/t8_srt_overlay.py',project/'scripts/t8_srt_runtime.h',project/'renderer/switch_videocore/abi/backend.cpp',project/'renderer/switch_videocore/include/t8_cache_io.h',project/'scripts/t8_dirty_overlay.py',project/'renderer/switch_videocore/include/t8_dirty_scanner.h']
  for folder in [u/'src/shader_recompiler',u/'src/video_core',u/'externals/sirit']:
   files += sorted(p for p in folder.rglob('*') if p.suffix in ['.cpp','.h','.hpp','.inc'])
+ from t588_srt_format import serializer, archive
+ generated=root/'src/video_core/renderer_vulkan/vk_pipeline_serialization.cpp'
+ generated.write_text(serializer(generated.read_text()))
+ import shutil
+ for name in ['t235_srt_format.h','t235_srt_serialization.inc']:
+  shutil.copyfile(project/'renderer/switch_videocore/include'/name,root/'include'/name)
+ files += [project/'scripts/t588_srt_format.py',project/'renderer/switch_videocore/include/t235_srt_format.h',project/'renderer/switch_videocore/include/t235_srt_serialization.inc',generated]
  rows=[]
  for p in files:
-  h=hashlib.sha256(p.read_bytes().replace(b'\r\n',b'\n')).hexdigest();name=str(p.relative_to(u)) if p.is_relative_to(u) else str(p.relative_to(project))
+  h=hashlib.sha256(p.read_bytes().replace(b'\r\n',b'\n')).hexdigest();name='generated/video_core/renderer_vulkan/vk_pipeline_serialization.cpp' if p==generated else str(p.relative_to(u)) if p.is_relative_to(u) else str(p.relative_to(project)) if p.is_relative_to(project) else str(p.relative_to(root))
   digest.update(name.encode()+b'\0'+h.encode());rows.append(dict(path=name,sha256=h))
  # Also pin the accepted linked compiler objects and build flags.
  for name in ['summary.json']:
@@ -18,7 +25,7 @@ def harden(root,u,project):
  digest.update(Path(os.environ['T8_DRAIN_OVERLAY_INPUT']).read_bytes().replace(b'\r\n',b'\n'))
  digest.update(Path(os.environ['T8_DRAIN_LIBRARY']).read_bytes())
  identity=digest.hexdigest()
- pc_id=hashlib.sha256((identity+'PC-native-SRT-clang-libc++').encode()).hexdigest()
+ pc_id=hashlib.sha256((identity+'PC-portable-SRT-v1-clang-libc++').encode()).hexdigest()
  sw_id=hashlib.sha256((identity+'Switch-portable-SRT-devkitA64-softTLS-O2').encode()).hexdigest()
  (root/'include/t8_cache_identity.h').write_text('#pragma once\n#ifdef __SWITCH__\n#define T8_CACHE_ID "'+sw_id+'"\n#else\n#define T8_CACHE_ID "'+pc_id+'"\n#endif\n')
  (root/'cache-identity.json').write_text(json.dumps(dict(identity=identity,pc_identity=pc_id,switch_identity=sw_id,inputs=rows),indent=2))
@@ -67,7 +74,7 @@ void LoadVector(BlobType type,std::filesystem::path& path,std::vector<T>& v) {
  s=s[:a]+'        std::vector<unsigned char> raw;\n        if(T8::Cache::Read(vkpc_path,raw) && raw.size()>=32) {\n'+inner+'\n        } else LOG_WARNING(Render_Vulkan,"Ignoring cache identity/size/read: vkpc.bin");'+s[b:]
  s='#include "t8_cache_io.h"\n'+s;p.write_text(s)
  # Strong bounds for nested deserialization before allocating strings/containers.
- p=root/'include/common/serdes.h';s=p.read_text().replace('if (size > container.size() - offset)','if (offset > container.size() || size > container.size() - offset)').replace('if (size > ar.container.size() - ar.offset)','if (ar.offset > ar.container.size() || size > ar.container.size() - ar.offset)').replace('if (num_elements > ar.container.size() - ar.offset)','if (num_elements > 1048576 || ar.offset > ar.container.size() || num_elements > ar.container.size() - ar.offset)').replace('if (length > ar.container.size() - ar.offset)','if (length > 1048576 || ar.offset > ar.container.size() || length > ar.container.size() - ar.offset)');p.write_text(s)
+ p=root/'include/common/serdes.h';s=p.read_text().replace('if (size > container.size() - offset)','if (offset > container.size() || size > container.size() - offset)').replace('if (size > ar.container.size() - ar.offset)','if (ar.offset > ar.container.size() || size > ar.container.size() - ar.offset)').replace('if (num_elements > ar.container.size() - ar.offset)','if (num_elements > 1048576 || ar.offset > ar.container.size() || num_elements > ar.container.size() - ar.offset)').replace('if (length > ar.container.size() - ar.offset)','if (length > 1048576 || ar.offset > ar.container.size() || length > ar.container.size() - ar.offset)');p.write_text(archive(s))
 
  # Profile generation isolation. Old incomplete/corrupt generations are never adopted.
  p=root/'include/video_core/cache_storage.h';s=(u/'src/video_core/cache_storage.h').read_text()
@@ -123,3 +130,14 @@ void LoadVector(BlobType type,std::filesystem::path& path,std::vector<T>& v) {
     } warmup_timer;
 ''')
  p.write_text(s)
+
+ # Final derivation sees the serializer after every hardening transform. Only build
+ # output identities change; old cache/package blobs remain untouched and reject.
+ from t588_srt_format import prepare
+ prepare(root/'include',project,(root/'src/video_core/renderer_vulkan/vk_pipeline_serialization.cpp').read_text(),root/'srt-cache-identity.json')
+ receipt=json.loads((root/'srt-cache-identity.json').read_text())
+ manifest=json.loads((root/'cache-identity.json').read_text())
+ manifest['pc_identity']=receipt['identities'][manifest['pc_identity']]
+ manifest['switch_identity']=receipt['identities'][manifest['switch_identity']]
+ manifest['portable_srt']=receipt
+ (root/'cache-identity.json').write_text(json.dumps(manifest,indent=2))

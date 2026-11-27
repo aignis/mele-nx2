@@ -60,16 +60,7 @@ static void GenerateSrtProgram(Info& info, PassInfo& p) {
  x=x.replace('#include <span>','#include "shader_recompiler/ir/passes/srt_runtime.h"\n#include <span>')
  save(rel,x)
  rel='video_core/renderer_vulkan/vk_pipeline_serialization.cpp';x=(u/'src'/rel).read_text()
- a=x.index('    srt.Write(this, sizeof(*this));');b=x.index('\nvoid StageSpecialization::Serialize',a)
- x=x[:a]+'''    srt.Write(flattened_bufsize_dw);
-    srt.Write(program);
-}
-bool PersistentSrtInfo::Deserialize(Serialization::Archive& ar) {
-    Serialization::Reader srt{ar};
-    srt.Read(flattened_bufsize_dw); srt.Read(program);
-    walker_func = nullptr; walker_func_size = 0;
-    return true;
-}
-'''+x[b:]
+ from t588_srt_format import serializer
+ x=serializer(x)
  save(rel,x)
  runtime=Path(__file__).with_name('t8_srt_runtime.h').read_text();save('shader_recompiler/ir/passes/srt_runtime.h',runtime)

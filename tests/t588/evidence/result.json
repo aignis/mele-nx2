@@ -1,0 +1,124 @@
+{
+  "task": "T235/T588",
+  "status": "SRT correction passes; full RGBA acceptance still FAIL",
+  "executable_sha256": "3bc17714b59925e1e548cd3f78cff53169a9032f6c9a0933b3cfa680ce8886ec",
+  "cases": [
+    {
+      "case": "baseline",
+      "rgba": {
+        "present-0.rgba": {
+          "bytes": 8294400,
+          "sha256": "4cebad46a039573d2d363acfb67e96731e3e87a8d97efcbfa75876226ab382de"
+        },
+        "present-1.rgba": {
+          "bytes": 8294400,
+          "sha256": "4cebad46a039573d2d363acfb67e96731e3e87a8d97efcbfa75876226ab382de"
+        },
+        "present-2.rgba": {
+          "bytes": 8294400,
+          "sha256": "4cebad46a039573d2d363acfb67e96731e3e87a8d97efcbfa75876226ab382de"
+        }
+      },
+      "translations": 71,
+      "native_reads": 0,
+      "exact_hits": 0,
+      "package_rejections": [],
+      "translate_ns": 24327327,
+      "emit_ns": 6151304
+    },
+    {
+      "case": "hit",
+      "rgba": {
+        "present-0.rgba": {
+          "bytes": 8294400,
+          "sha256": "bf0ae57ff570a1d08c7c0d6adad817ef48bdeae644caa40ae248b41974be6e7d"
+        },
+        "present-1.rgba": {
+          "bytes": 8294400,
+          "sha256": "bf0ae57ff570a1d08c7c0d6adad817ef48bdeae644caa40ae248b41974be6e7d"
+        },
+        "present-2.rgba": {
+          "bytes": 8294400,
+          "sha256": "bf0ae57ff570a1d08c7c0d6adad817ef48bdeae644caa40ae248b41974be6e7d"
+        }
+      },
+      "translations": 0,
+      "native_reads": 153,
+      "exact_hits": 163,
+      "package_rejections": [],
+      "translate_ns": 0,
+      "emit_ns": 0
+    },
+    {
+      "case": "reject",
+      "rgba": {
+        "present-0.rgba": {
+          "bytes": 8294400,
+          "sha256": "5db5f7c03aee2e6dddfc8977191cfc47cda72dcf938ae5208effaba601b945b9"
+        },
+        "present-1.rgba": {
+          "bytes": 8294400,
+          "sha256": "5db5f7c03aee2e6dddfc8977191cfc47cda72dcf938ae5208effaba601b945b9"
+        },
+        "present-2.rgba": {
+          "bytes": 8294400,
+          "sha256": "5db5f7c03aee2e6dddfc8977191cfc47cda72dcf938ae5208effaba601b945b9"
+        }
+      },
+      "translations": 71,
+      "native_reads": 0,
+      "exact_hits": 0,
+      "package_rejections": [
+        "profile-capabilities"
+      ],
+      "translate_ns": 23117914,
+      "emit_ns": 5842928
+    }
+  ],
+  "pixel_differences": [
+    {
+      "case": "hit",
+      "different_pixels": 12,
+      "total_pixels": 2073600,
+      "max_channel_difference": 1,
+      "bounds_xy": [
+        0,
+        0,
+        13,
+        6
+      ]
+    },
+    {
+      "case": "reject",
+      "different_pixels": 29,
+      "total_pixels": 2073600,
+      "max_channel_difference": 1,
+      "bounds_xy": [
+        0,
+        0,
+        12,
+        4
+      ]
+    }
+  ],
+  "translated_baseline_and_reject_spirv_identical": true,
+  "real_spirv_variants": 71,
+  "preserved_original_control": "tests/t235/evidence/result.json; /home/icasula/e3-t235-resume-cases2/baseline/*.rgba unchanged",
+  "same_binary_completed_all_cases": true,
+  "pc_scope": "Maintained f952 PC-profile bank; not a target Switch package",
+  "switch_scope": "Three native-import consumers compiled together with one source/header tree, -MD; no archive partially updated",
+  "physical_device_lost": "No attribution or physical correctness claim",
+  "remaining": "Investigate sparse +/-1 RGB divergence also observed between independently translated baseline and rejection, before claiming byte-identical replay",
+  "portable_schema": {
+    "tag": "SRT1",
+    "version": 1,
+    "metadata_version": 479,
+    "length_width_bits": 32,
+    "max_words": 1048576,
+    "max_flat_dwords": 1048576,
+    "stack_limit": 64,
+    "pointers_and_walker_code_persisted": false
+  },
+  "canonical_include": "renderer/switch_videocore/include/t235_srt_serialization.inc",
+  "native_package_accepted_but_not_Switch_package": true
+}

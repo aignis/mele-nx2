@@ -13,6 +13,7 @@ p = argparse.ArgumentParser(description=__doc__)
 for arg in ("executable", "manifest", "output"):
     p.add_argument("--" + arg, type=Path, required=True)
 p.add_argument("--target", default="0x56420000")
+p.add_argument("--reference",type=Path,default=Path(__file__).resolve().parents[1]/"tests/t235/evidence/result.json")
 a = p.parse_args()
 a.output.mkdir(parents=True, exist_ok=False)
 root = Path(__file__).resolve().parents[1]
@@ -42,7 +43,11 @@ for case in ("baseline", "hit", "reject"):
     assert len(rgba) == 3 and all(v["bytes"] == 1920*1080*4 for v in rgba.values())
     rows.append(dict(case=case, rc=result.returncode, exe_sha256=exe_sha,
                      translations=len(re.findall(r"CompileModule: Compiling ", text)),
-                     package_reads=text.count("T235_PACKAGE hit="), rgba=rgba))
+                     package_reads=text.count("T235_PACKAGE hit="),
+                     exact_hits=text.count("T235_SPECIALIZATION exact_hit"),
+                     package_rejections=text.count("T235_PACKAGE rejected="),
+                     translate_ns=sum(int(x) for x in re.findall(r"T235_TRANSLATE[^\n]*translate_ns=(\d+)",text)),
+                     emit_ns=sum(int(x) for x in re.findall(r"T235_TRANSLATE[^\n]*emit_ns=(\d+)",text)),rgba=rgba))
     if case == "baseline":
         profiles = list(cache.rglob("profile.bin"))
         assert len(profiles) == 1
@@ -57,8 +62,9 @@ for case in ("baseline", "hit", "reject"):
         profile.write_bytes(data)
         subprocess.run([sys.executable, str(root / "scripts/t235_make_package.py"),
                         str(mutated), str(a.output / "package-reject")], check=True)
+(a.output / "comparison.json").write_text(json.dumps(rows, indent=2))
 assert rows[0]["rgba"] == rows[1]["rgba"] == rows[2]["rgba"]
-assert rows[0]["rgba"]["present-0.rgba"]["sha256"] == "d8c68af6adb13af02963f30f130005f80bf40292ff4d2749f33e4767e133240a"
+assert rows[0]["rgba"] == json.loads(a.reference.read_text())["rgba"], "RGBA changed versus preserved control1686"
 assert rows[0]["translations"] == rows[2]["translations"] > 0
 assert rows[1]["translations"] == 0 and rows[1]["package_reads"] > 0
 assert "T235_PACKAGE rejected=profile-capabilities fallback=translate" in (a.output / "reject/run.log").read_text()

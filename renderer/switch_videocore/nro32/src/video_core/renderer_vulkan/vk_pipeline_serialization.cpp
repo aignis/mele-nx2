@@ -1,3 +1,5 @@
+#include "t235_srt_format.h"
+#include <stdexcept>
 #include "common/hash.h"
 #ifdef __SWITCH__
 #include <cstdlib>
@@ -17,9 +19,9 @@
 
 namespace Serialization {
 /* You should increment versions below once corresponding serialization scheme is changed. */
-static constexpr u32 ShaderBinaryVersion = 478u;
-static constexpr u32 ShaderMetaVersion = 478u;
-static constexpr u32 PipelineKeyVersion = 478u;
+static constexpr u32 ShaderBinaryVersion = 479u;
+static constexpr u32 ShaderMetaVersion = 479u;
+static constexpr u32 PipelineKeyVersion = 479u;
 } // namespace Serialization
 
 namespace Vulkan {
@@ -117,8 +119,7 @@ bool LoadShaderMeta(Serialization::Archive& ar, Shader::Info& info,
     meta.Read(perm_hash_ar);
     meta.Read(perm_idx);
 
-    spec.Deserialize(ar);
-    info.Deserialize(ar);
+    if(!spec.Deserialize(ar) || !info.Deserialize(ar))return false;
     if(perm_hash_ar!=HashCombine(info.pgm_hash,u64(perm_idx)))return false;
 
     fetch_shader_data = spec.fetch_shader_data;
@@ -442,18 +443,7 @@ bool Gcn::FetchShaderData::Deserialize(Serialization::Archive& ar) {
     return true;
 }
 
-void PersistentSrtInfo::Serialize(Serialization::Archive& ar) const {
-    Serialization::Writer srt{ar};
-
-    srt.Write(flattened_bufsize_dw);
-    srt.Write(program);
-}
-bool PersistentSrtInfo::Deserialize(Serialization::Archive& ar) {
-    Serialization::Reader srt{ar};
-    srt.Read(flattened_bufsize_dw); srt.Read(program);
-    walker_func = nullptr; walker_func_size = 0;
-    return true;
-}
+#include "t235_srt_serialization.inc"
 
 void StageSpecialization::Serialize(Serialization::Archive& ar) const {
     Serialization::Writer spec{ar};
@@ -525,9 +515,9 @@ bool StageSpecialization::Deserialize(Serialization::Archive& ar) {
 
 namespace Serialization {
 /* You should increment versions below once corresponding serialization scheme is changed. */
-static constexpr u32 ShaderBinaryVersion = 478u;
-static constexpr u32 ShaderMetaVersion = 478u;
-static constexpr u32 PipelineKeyVersion = 478u;
+static constexpr u32 ShaderBinaryVersion = 479u;
+static constexpr u32 ShaderMetaVersion = 479u;
+static constexpr u32 PipelineKeyVersion = 479u;
 } // namespace Serialization
 
 namespace Vulkan {
@@ -625,8 +615,7 @@ bool LoadShaderMeta(Serialization::Archive& ar, Shader::Info& info,
     meta.Read(perm_hash_ar);
     meta.Read(perm_idx);
 
-    spec.Deserialize(ar);
-    info.Deserialize(ar);
+    if(!spec.Deserialize(ar) || !info.Deserialize(ar))return false;
     if(perm_hash_ar!=HashCombine(info.pgm_hash,u64(perm_idx)))return false;
 
     fetch_shader_data = spec.fetch_shader_data;
@@ -950,27 +939,7 @@ bool Gcn::FetchShaderData::Deserialize(Serialization::Archive& ar) {
     return true;
 }
 
-void PersistentSrtInfo::Serialize(Serialization::Archive& ar) const {
-    Serialization::Writer srt{ar};
-
-    srt.Write(this, sizeof(*this));
-    if (walker_func_size) {
-        srt.Write(reinterpret_cast<void*>(walker_func), walker_func_size);
-    }
-}
-
-bool PersistentSrtInfo::Deserialize(Serialization::Archive& ar) {
-    Serialization::Reader srt{ar};
-
-    srt.Read(this, sizeof(*this));
-
-    if (walker_func_size) {
-        walker_func = RegisterWalkerCode(ar.CurrPtr(), walker_func_size);
-        ar.Advance(walker_func_size);
-    }
-
-    return true;
-}
+#include "t235_srt_serialization.inc"
 
 void StageSpecialization::Serialize(Serialization::Archive& ar) const {
     Serialization::Writer spec{ar};
@@ -1039,9 +1008,9 @@ bool StageSpecialization::Deserialize(Serialization::Archive& ar) {
 
 namespace Serialization {
 /* You should increment versions below once corresponding serialization scheme is changed. */
-static constexpr u32 ShaderBinaryVersion = 478u;
-static constexpr u32 ShaderMetaVersion = 478u;
-static constexpr u32 PipelineKeyVersion = 478u;
+static constexpr u32 ShaderBinaryVersion = 479u;
+static constexpr u32 ShaderMetaVersion = 479u;
+static constexpr u32 PipelineKeyVersion = 479u;
 } // namespace Serialization
 
 namespace Vulkan {
@@ -1139,8 +1108,7 @@ bool LoadShaderMeta(Serialization::Archive& ar, Shader::Info& info,
     meta.Read(perm_hash_ar);
     meta.Read(perm_idx);
 
-    spec.Deserialize(ar);
-    info.Deserialize(ar);
+    if(!spec.Deserialize(ar) || !info.Deserialize(ar))return false;
     if(perm_hash_ar!=HashCombine(info.pgm_hash,u64(perm_idx)))return false;
 
     fetch_shader_data = spec.fetch_shader_data;
@@ -1452,27 +1420,7 @@ bool Gcn::FetchShaderData::Deserialize(Serialization::Archive& ar) {
     return true;
 }
 
-void PersistentSrtInfo::Serialize(Serialization::Archive& ar) const {
-    Serialization::Writer srt{ar};
-
-    srt.Write(this, sizeof(*this));
-    if (walker_func_size) {
-        srt.Write(reinterpret_cast<void*>(walker_func), walker_func_size);
-    }
-}
-
-bool PersistentSrtInfo::Deserialize(Serialization::Archive& ar) {
-    Serialization::Reader srt{ar};
-
-    srt.Read(this, sizeof(*this));
-
-    if (walker_func_size) {
-        walker_func = RegisterWalkerCode(ar.CurrPtr(), walker_func_size);
-        ar.Advance(walker_func_size);
-    }
-
-    return true;
-}
+#include "t235_srt_serialization.inc"
 
 void StageSpecialization::Serialize(Serialization::Archive& ar) const {
     Serialization::Writer spec{ar};

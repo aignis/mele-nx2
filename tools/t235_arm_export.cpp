@@ -30,7 +30,10 @@ __attribute__((used,section(".t235_abi"))) const unsigned long long t235_layout[
 };
 }
 #ifndef T235_LAYOUT_ONLY
+#include "t235_srt_format.h"
+namespace Shader {
 #include "t235_srt_serialization.inc"
+}
 static void write(const char* path,const void* ptr,size_t n) {
  std::ofstream f(path,std::ios::binary);f.write(static_cast<const char*>(ptr),n);if(!f)std::abort();
 }
