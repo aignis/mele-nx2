@@ -38,6 +38,8 @@ extern "C" void t33_compute(uint64_t);
 #include "video_core/renderer_vulkan/vk_pipeline_serialization.h"
 #include "video_core/renderer_vulkan/vk_scheduler.h"
 #include "video_core/renderer_vulkan/vk_shader_util.h"
+#include "t235_shader_package.h"
+#include <chrono>
 
 namespace Vulkan {
 
@@ -690,8 +692,15 @@ vk::ShaderModule PipelineCache::CompileModule(Shader::Info& info, Shader::Runtim
              perm_idx != 0 ? "(permutation)" : "");
     DumpShader(code, info.pgm_hash, info.stage, perm_idx, "bin");
 
+    const auto t235_start=std::chrono::steady_clock::now();
     const auto ir_program = Shader::TranslateProgram(code, pools, info, runtime_info, profile);
+    const auto t235_translated=std::chrono::steady_clock::now();
     auto spv = Shader::Backend::SPIRV::EmitSPIRV(profile, runtime_info, ir_program, binding);
+    const auto t235_emitted=std::chrono::steady_clock::now();
+    std::fprintf(stderr,"T235_TRANSLATE hash=%016llx permutation=%zu translate_ns=%lld emit_ns=%lld\n",
+        (unsigned long long)info.pgm_hash,perm_idx,
+        (long long)std::chrono::duration_cast<std::chrono::nanoseconds>(t235_translated-t235_start).count(),
+        (long long)std::chrono::duration_cast<std::chrono::nanoseconds>(t235_emitted-t235_translated).count());
     DumpShader(spv, info.pgm_hash, info.stage, perm_idx, "spv");
 
     vk::ShaderModule module;
@@ -749,12 +758,14 @@ PipelineCache::Result PipelineCache::GetProgram(Stage stage, LogicalStage l_stag
 
     const auto it = std::ranges::find(program->modules, spec, &Program::Module::spec);
     if (it == program->modules.end()) {
+        if(!T235::package.empty())std::fprintf(stderr,"T235_SPECIALIZATION reject hash=%016llx fallback=translate\n",(unsigned long long)params.hash);
         auto new_info = Shader::Info(stage, l_stage, params);
         module = CompileModule(new_info, runtime_info, params.code, perm_idx, binding);
 
         RegisterShaderMeta(info, spec.fetch_shader_data, spec, perm_hash, perm_idx);
         program->AddPermut(module, std::move(spec));
     } else {
+        if(!T235::package.empty())std::fprintf(stderr,"T235_SPECIALIZATION exact_hit hash=%016llx translate_ns=0 emit_ns=0\n",(unsigned long long)params.hash);
         info.AddBindings(binding);
         module = it->module;
         perm_idx = std::distance(program->modules.begin(), it);
@@ -859,6 +870,8 @@ std::optional<std::vector<u32>> PipelineCache::GetShaderPatch(u64 hash, Shader::
 #include "video_core/renderer_vulkan/vk_pipeline_serialization.h"
 #include "video_core/renderer_vulkan/vk_scheduler.h"
 #include "video_core/renderer_vulkan/vk_shader_util.h"
+#include "t235_shader_package.h"
+#include <chrono>
 
 namespace Vulkan {
 
@@ -1464,8 +1477,15 @@ vk::ShaderModule PipelineCache::CompileModule(Shader::Info& info, Shader::Runtim
              perm_idx != 0 ? "(permutation)" : "");
     DumpShader(code, info.pgm_hash, info.stage, perm_idx, "bin");
 
+    const auto t235_start=std::chrono::steady_clock::now();
     const auto ir_program = Shader::TranslateProgram(code, pools, info, runtime_info, profile);
+    const auto t235_translated=std::chrono::steady_clock::now();
     auto spv = Shader::Backend::SPIRV::EmitSPIRV(profile, runtime_info, ir_program, binding);
+    const auto t235_emitted=std::chrono::steady_clock::now();
+    std::fprintf(stderr,"T235_TRANSLATE hash=%016llx permutation=%zu translate_ns=%lld emit_ns=%lld\n",
+        (unsigned long long)info.pgm_hash,perm_idx,
+        (long long)std::chrono::duration_cast<std::chrono::nanoseconds>(t235_translated-t235_start).count(),
+        (long long)std::chrono::duration_cast<std::chrono::nanoseconds>(t235_emitted-t235_translated).count());
     DumpShader(spv, info.pgm_hash, info.stage, perm_idx, "spv");
 
     vk::ShaderModule module;
@@ -1523,12 +1543,14 @@ PipelineCache::Result PipelineCache::GetProgram(Stage stage, LogicalStage l_stag
 
     const auto it = std::ranges::find(program->modules, spec, &Program::Module::spec);
     if (it == program->modules.end()) {
+        if(!T235::package.empty())std::fprintf(stderr,"T235_SPECIALIZATION reject hash=%016llx fallback=translate\n",(unsigned long long)params.hash);
         auto new_info = Shader::Info(stage, l_stage, params);
         module = CompileModule(new_info, runtime_info, params.code, perm_idx, binding);
 
         RegisterShaderMeta(info, spec.fetch_shader_data, spec, perm_hash, perm_idx);
         program->AddPermut(module, std::move(spec));
     } else {
+        if(!T235::package.empty())std::fprintf(stderr,"T235_SPECIALIZATION exact_hit hash=%016llx translate_ns=0 emit_ns=0\n",(unsigned long long)params.hash);
         info.AddBindings(binding);
         module = it->module;
         perm_idx = std::distance(program->modules.begin(), it);

@@ -1,3 +1,4 @@
+#include "t235_shader_package.h"
 #include "t8_cache_io.h"
 #if defined(__SWITCH__) || defined(ME1_PC_PIPELINE_CACHE_OVERLAY)
 // SPDX-FileCopyrightText: Copyright 2025-2026 shadPS4 Emulator Project
@@ -131,6 +132,7 @@ void DataBase::Open(const void* expected_profile, size_t profile_size) {
         }
     }
 
+    T235::Open(expected_profile,profile_size);
     io_worker = std::jthread{ProcessIO};
     opened = true;
 }
@@ -213,6 +215,8 @@ void DataBase::Load(BlobType type, const std::string& name, std::vector<u8>& dat
 
     auto path = t8_use_archive() ? std::filesystem::path{name}
                                                            : cache_path / name;
+    path.replace_extension(GetBlobFileExtension(type));
+    path=T235::Select(path);
     return LoadVector(type, path, data);
 }
 
@@ -223,17 +227,25 @@ void DataBase::Load(BlobType type, const std::string& name, std::vector<u32>& da
 
     auto path = t8_use_archive() ? std::filesystem::path{name}
                                                            : cache_path / name;
+    path.replace_extension(GetBlobFileExtension(type));
+    path=T235::Select(path);
     return LoadVector(type, path, data);
 }
 
 void DataBase::ForEachBlob(BlobType type,const std::function<void(std::vector<u8>&& data)>& func) {
     const auto ext="."+GetBlobFileExtension(type);
-    for(const auto& entry:std::filesystem::directory_iterator{cache_path}) {
-        if(entry.path().extension().string()!=ext)continue;
+    std::set<std::string> seen;
+    const auto scan=[&](const std::filesystem::path& dir,bool imported) {
+      if(dir.empty())return;
+      for(const auto& entry:std::filesystem::directory_iterator{dir}) {
+        const auto name=entry.path().filename().string();
+        if(entry.path().extension().string()!=ext || (imported && !T235::files.contains(name)) || !seen.insert(name).second)continue;
         std::vector<unsigned char> data;
         if(T8::Cache::Read(entry.path(),data))func(std::move(data));
         else LOG_WARNING(Render,"Rejected cache identity/size/read: {}",entry.path().string());
-    }
+      }
+    };
+    scan(T235::package,true);scan(cache_path,false);
 }
 
 void DataBase::FinishPreload() {

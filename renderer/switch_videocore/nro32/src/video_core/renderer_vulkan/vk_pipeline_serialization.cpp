@@ -1,3 +1,4 @@
+#include "common/hash.h"
 #ifdef __SWITCH__
 #include <cstdlib>
 #include "t8_build_cache.h"
@@ -118,6 +119,7 @@ bool LoadShaderMeta(Serialization::Archive& ar, Shader::Info& info,
 
     spec.Deserialize(ar);
     info.Deserialize(ar);
+    if(perm_hash_ar!=HashCombine(info.pgm_hash,u64(perm_idx)))return false;
 
     fetch_shader_data = spec.fetch_shader_data;
     return true;
@@ -625,6 +627,7 @@ bool LoadShaderMeta(Serialization::Archive& ar, Shader::Info& info,
 
     spec.Deserialize(ar);
     info.Deserialize(ar);
+    if(perm_hash_ar!=HashCombine(info.pgm_hash,u64(perm_idx)))return false;
 
     fetch_shader_data = spec.fetch_shader_data;
     return true;
@@ -1138,6 +1141,7 @@ bool LoadShaderMeta(Serialization::Archive& ar, Shader::Info& info,
 
     spec.Deserialize(ar);
     info.Deserialize(ar);
+    if(perm_hash_ar!=HashCombine(info.pgm_hash,u64(perm_idx)))return false;
 
     fetch_shader_data = spec.fetch_shader_data;
     return true;

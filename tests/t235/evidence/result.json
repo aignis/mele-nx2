@@ -1,0 +1,32 @@
+{
+  "base": "3f2590bd",
+  "scope": "Partial native package integration; NOT ready for candidate composition",
+  "PC_profile_only": true,
+  "control_translations": 71,
+  "control_executable_sha256": "fc98135e21ba213dfd6ba2728c839b3ed17a5581fa44fc4e6c6cedb56cc0b44a",
+  "rgba": {
+    "present-1.rgba": {
+      "bytes": 8294400,
+      "sha256": "952633593f4ba44aa4e081e70fddb2387baf8a0e13c790a52e3f8103e7254cfe"
+    },
+    "present-2.rgba": {
+      "bytes": 8294400,
+      "sha256": "952633593f4ba44aa4e081e70fddb2387baf8a0e13c790a52e3f8103e7254cfe"
+    },
+    "present-0.rgba": {
+      "bytes": 8294400,
+      "sha256": "952633593f4ba44aa4e081e70fddb2387baf8a0e13c790a52e3f8103e7254cfe"
+    }
+  },
+  "hit": "FAILED in WarmUp / LoadPipelineStage at free; no hit or RGBA-equivalence claim",
+  "suspected_cause": "PC PersistentSrtInfo::Serialize/Deserialize copies sizeof(*this), including vector program; Switch branch serializes flattened_bufsize_dw and portable program instead",
+  "target_profile": "/home/icasula/e4-cache-profile-probe-20261126/profile.bin",
+  "target_profile_sha256": "d8d75b20e6c69d688148ba5eb04147c29fe40c8b67b3ac89596b221114c00dea",
+  "switch": "Three consumers PASS from one materialized tree with depfiles; no archive mutation or NRO",
+  "pending": [
+    "Investigate native PC SRT deserialize and versioned portable serialization",
+    "Complete same-binary control/hit/reject comparison",
+    "Target variant exporter and QEMU validation",
+    "Reconstruct uniform NRO19 library and prove ELF linkage without creating NRO"
+  ]
+}
