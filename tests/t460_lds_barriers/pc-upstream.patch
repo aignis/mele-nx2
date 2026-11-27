@@ -1,0 +1,81 @@
+--- a/src/shader_recompiler/recompiler.cpp
++++ b/src/shader_recompiler/recompiler.cpp
+@@ -83,8 +83,8 @@
+     Shader::Optimization::ResourceTrackingPass(program, profile);
+     Shader::Optimization::LowerBufferFormatToRaw(program);
+     Shader::Optimization::SharedMemorySimplifyPass(program, profile);
++    Shader::Optimization::SharedMemoryBarrierPass(program, runtime_info, profile);
+     Shader::Optimization::SharedMemoryToStoragePass(program, runtime_info, profile);
+-    Shader::Optimization::SharedMemoryBarrierPass(program, runtime_info, profile);
+     Shader::Optimization::IdentityRemovalPass(program.blocks);
+     Shader::Optimization::DeadCodeEliminationPass(program);
+     Shader::Optimization::ConstantPropagationPass(program.post_order_blocks);
+--- a/src/shader_recompiler/ir/passes/shared_memory_barrier_pass.cpp
++++ b/src/shader_recompiler/ir/passes/shared_memory_barrier_pass.cpp
+@@ -92,7 +92,7 @@
+         cs_info.workgroup_size[0] * cs_info.workgroup_size[1] * cs_info.workgroup_size[2];
+     // The compiler can only omit barriers when the local workgroup size is the same as the HW
+     // subgroup.
+-    if (shared_memory_size == 0 || threadgroup_size != GcnSubgroupSize ||
++    if (shared_memory_size == 0 || threadgroup_size > GcnSubgroupSize ||
+         !profile.needs_lds_barriers) {
+         return;
+     }
+--- a/src/video_core/renderer_vulkan/vk_pipeline_cache.cpp
++++ b/src/video_core/renderer_vulkan/vk_pipeline_cache.cpp
+@@ -220,6 +220,7 @@
+                 .default_value = u8(ps_inputs[i].default_value),
+             };
+         }
++        info.fs_info.mrt_remap = Shader::BuildMrtRemap(regs);
+         for (u32 i = 0; i < Shader::MaxColorBuffers; i++) {
+             info.fs_info.color_buffers[i] = graphics_key.color_buffers[i];
+         }
+@@ -303,8 +304,7 @@
+         .supports_fragment_shader_barycentric = instance_.IsFragmentShaderBarycentricSupported(),
+         .needs_manual_interpolation = instance.IsFragmentShaderBarycentricSupported() &&
+                                       instance.GetDriverID() == vk::DriverId::eNvidiaProprietary,
+-        .needs_lds_barriers = instance.GetDriverID() == vk::DriverId::eNvidiaProprietary ||
+-                              instance.GetDriverID() == vk::DriverId::eMesaKosmickrisp,
++        .needs_lds_barriers = !instance.IsSubgroupSize64Supported(),
+         .needs_buffer_offsets = instance.StorageMinAlignment() > 4,
+         .needs_unorm_fixup = instance.GetDriverID() == vk::DriverId::eMesaKosmickrisp,
+         .needs_clip_distance_emulation = instance.GetDriverID() == vk::DriverId::eNvidiaProprietary,
+@@ -403,7 +403,10 @@
+         regs.color_control.mode == AmdGpu::ColorControl::OperationMode::Disable;
+ 
+     // First pass to fill render target information needed by shader recompiler
+-    for (s32 cb = 0; cb < AmdGpu::NUM_COLOR_BUFFERS && !skip_cb_binding; ++cb) {
++    const auto mrt_remap = Shader::BuildMrtRemap(regs);
++    for (u32 slot = 0; slot < 8 && !skip_cb_binding; ++slot) {
++        const u32 cb = mrt_remap[slot];
++        if (cb >= 8) continue;
+         const auto& col_buf = regs.color_buffers[cb];
+         if (!col_buf || !regs.color_target_mask.GetMask(cb)) {
+             // No attachment bound or writing to it is disabled.
+@@ -415,7 +418,7 @@
+         color_buffer.data_format = col_buf.GetDataFmt();
+         color_buffer.num_format = col_buf.GetNumberFmt();
+         color_buffer.num_conversion = col_buf.GetNumberConversion();
+-        color_buffer.export_format = regs.color_export_format.GetFormat(cb);
++        color_buffer.export_format = regs.color_export_format.GetFormat(slot);
+         color_buffer.swizzle = col_buf.Swizzle();
+     }
+ 
+@@ -608,6 +611,7 @@
+ 
+     const auto ir_program = Shader::TranslateProgram(code, pools, info, runtime_info, profile);
+     auto spv = Shader::Backend::SPIRV::EmitSPIRV(profile, runtime_info, ir_program, binding);
++    { static unsigned n=0; char name[80]; std::snprintf(name,sizeof(name),"module-%04u.spv",n++); if(auto* f=std::fopen(name,"wb")){std::fwrite(spv.data(),4,spv.size(),f);std::fclose(f);} }
+     DumpShader(spv, info.pgm_hash, info.stage, perm_idx, "spv");
+ 
+     vk::ShaderModule module;
+@@ -718,7 +722,7 @@
+ 
+ void PipelineCache::DumpShader(std::span<const u32> code, u64 hash, Shader::Stage stage,
+                                size_t perm_idx, std::string_view ext) {
+-    if (!EmulatorSettings.IsDumpShaders()) {
++    if (!EmulatorSettings.IsDumpShaders() && hash != 0xcddb95e0) {
+         return;
+     }
+ 
