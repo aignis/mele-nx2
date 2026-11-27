@@ -1,0 +1,100 @@
+0000000000001260 <__wrap_nvIoctl>:
+    1260:	a9bc7bfd 	stp	x29, x30, [sp, #-64]!
+    1264:	910003fd 	mov	x29, sp
+    1268:	a90153f3 	stp	x19, x20, [sp, #16]
+    126c:	2a0103f4 	mov	w20, w1
+    1270:	aa0203f3 	mov	x19, x2
+    1274:	f90013f5 	str	x21, [sp, #32]
+    1278:	2a0003f5 	mov	w21, w0
+    127c:	94000000 	bl	0 <lo_ouncevk_channel_error_name>
+			127c: R_AARCH64_CALL26	nvIoctl
+    1280:	2a0003e4 	mov	w4, w0
+    1284:	528902e0 	mov	w0, #0x4817                	// #18455
+    1288:	f100027f 	cmp	x19, #0x0
+    128c:	72b80200 	movk	w0, #0xc010, lsl #16
+    1290:	7a401280 	ccmp	w20, w0, #0x0, ne	// ne = any
+    1294:	54000221 	b.ne	12d8 <__wrap_nvIoctl+0x78>  // b.any
+    1298:	350002a4 	cbnz	w4, 12ec <__wrap_nvIoctl+0x8c>
+    129c:	79401e60 	ldrh	w0, [x19, #14]
+    12a0:	340001c0 	cbz	w0, 12d8 <__wrap_nvIoctl+0x78>
+    12a4:	90000000 	adrp	x0, 0 <lo_ouncevk_channel_error_name>
+			12a4: R_AARCH64_ADR_PREL_PG_HI21	.bss
+    12a8:	52800021 	mov	w1, #0x1                   	// #1
+    12ac:	91000000 	add	x0, x0, #0x0
+			12ac: R_AARCH64_ADD_ABS_LO12_NC	.bss
+    12b0:	91062000 	add	x0, x0, #0x188
+    12b4:	b8e18001 	swpal	w1, w1, [x0]
+    12b8:	35000101 	cbnz	w1, 12d8 <__wrap_nvIoctl+0x78>
+    12bc:	2a0403e1 	mov	w1, w4
+    12c0:	52800023 	mov	w3, #0x1                   	// #1
+    12c4:	b9003fe4 	str	w4, [sp, #60]
+    12c8:	aa1303e2 	mov	x2, x19
+    12cc:	2a1503e0 	mov	w0, w21
+    12d0:	97ffffae 	bl	1188 <Publish>
+    12d4:	b9403fe4 	ldr	w4, [sp, #60]
+    12d8:	a94153f3 	ldp	x19, x20, [sp, #16]
+    12dc:	2a0403e0 	mov	w0, w4
+    12e0:	f94013f5 	ldr	x21, [sp, #32]
+    12e4:	a8c47bfd 	ldp	x29, x30, [sp], #64
+    12e8:	d65f03c0 	ret
+    12ec:	90000000 	adrp	x0, 0 <lo_ouncevk_channel_error_name>
+			12ec: R_AARCH64_ADR_PREL_PG_HI21	.bss
+    12f0:	52800021 	mov	w1, #0x1                   	// #1
+    12f4:	91000000 	add	x0, x0, #0x0
+			12f4: R_AARCH64_ADD_ABS_LO12_NC	.bss
+    12f8:	91062000 	add	x0, x0, #0x188
+    12fc:	b8e18001 	swpal	w1, w1, [x0]
+    1300:	35fffec1 	cbnz	w1, 12d8 <__wrap_nvIoctl+0x78>
+    1304:	d2800013 	mov	x19, #0x0                   	// #0
+    1308:	17ffffed 	b	12bc <__wrap_nvIoctl+0x5c>
+
+000000000000130c <__wrap_nvIoctl2>:
+    130c:	a9bc7bfd 	stp	x29, x30, [sp, #-64]!
+    1310:	910003fd 	mov	x29, sp
+    1314:	f9000bf3 	str	x19, [sp, #16]
+    1318:	2a0003f3 	mov	w19, w0
+    131c:	b90027e1 	str	w1, [sp, #36]
+    1320:	94000000 	bl	0 <lo_ouncevk_channel_error_name>
+			1320: R_AARCH64_CALL26	nvIoctl2
+    1324:	b94027e1 	ldr	w1, [sp, #36]
+    1328:	7100001f 	cmp	w0, #0x0
+    132c:	2a0003e4 	mov	w4, w0
+    1330:	52890360 	mov	w0, #0x481b                	// #18459
+    1334:	72b80300 	movk	w0, #0xc018, lsl #16
+    1338:	7a401020 	ccmp	w1, w0, #0x0, ne	// ne = any
+    133c:	540000a0 	b.eq	1350 <__wrap_nvIoctl2+0x44>  // b.none
+    1340:	f9400bf3 	ldr	x19, [sp, #16]
+    1344:	2a0403e0 	mov	w0, w4
+    1348:	a8c47bfd 	ldp	x29, x30, [sp], #64
+    134c:	d65f03c0 	ret
+    1350:	90000000 	adrp	x0, 0 <lo_ouncevk_channel_error_name>
+			1350: R_AARCH64_ADR_PREL_PG_HI21	.bss
+    1354:	52800021 	mov	w1, #0x1                   	// #1
+    1358:	91000000 	add	x0, x0, #0x0
+			1358: R_AARCH64_ADD_ABS_LO12_NC	.bss
+    135c:	91062000 	add	x0, x0, #0x188
+    1360:	b8e18001 	swpal	w1, w1, [x0]
+    1364:	35fffee1 	cbnz	w1, 1340 <__wrap_nvIoctl2+0x34>
+    1368:	9100c3e2 	add	x2, sp, #0x30
+    136c:	528902e1 	mov	w1, #0x4817                	// #18455
+    1370:	b90027e4 	str	w4, [sp, #36]
+    1374:	72b80201 	movk	w1, #0xc010, lsl #16
+    1378:	2a1303e0 	mov	w0, w19
+    137c:	a9037fff 	stp	xzr, xzr, [sp, #48]
+    1380:	f90017e2 	str	x2, [sp, #40]
+    1384:	94000000 	bl	0 <lo_ouncevk_channel_error_name>
+			1384: R_AARCH64_CALL26	nvIoctl
+    1388:	b94027e4 	ldr	w4, [sp, #36]
+    138c:	7100001f 	cmp	w0, #0x0
+    1390:	2a0003e1 	mov	w1, w0
+    1394:	52800043 	mov	w3, #0x2                   	// #2
+    1398:	2a1303e0 	mov	w0, w19
+    139c:	f94017e2 	ldr	x2, [sp, #40]
+    13a0:	9a9f0042 	csel	x2, x2, xzr, eq	// eq = none
+    13a4:	b90027e4 	str	w4, [sp, #36]
+    13a8:	97ffff78 	bl	1188 <Publish>
+    13ac:	b94027e4 	ldr	w4, [sp, #36]
+    13b0:	f9400bf3 	ldr	x19, [sp, #16]
+    13b4:	a8c47bfd 	ldp	x29, x30, [sp], #64
+    13b8:	2a0403e0 	mov	w0, w4
+    13bc:	d65f03c0 	ret

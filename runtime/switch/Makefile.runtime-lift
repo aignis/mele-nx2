@@ -218,7 +218,7 @@ ifeq ($(GFX),1)
 VPATH += $(ROOT)/renderer/replay
 INCLUDE += -I$(ROOT)/renderer/replay -I$(ROOT)/third_party/shadps4_shader/include
 LIBPATHS += -L$(GCNLIB_DIR)
-LDFLAGS += -Wl,--wrap=nvIoctl
+LDFLAGS += -Wl,--wrap=nvIoctl,--wrap=nvIoctl2
 ifeq ($(GFX_BACKEND),replay)
 LIBS := -lgcn_recompiler -lkaihen -lvulkan -lnx
 else

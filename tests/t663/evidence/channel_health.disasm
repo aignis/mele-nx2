@@ -1,0 +1,25 @@
+
+/home/icasula/e3-t663-real-link/real-link.o:     file format elf64-littleaarch64
+
+
+Disassembly of section .text.nvkmd_nvgpu_native_channel_health:
+
+0000000000000000 <nvkmd_nvgpu_native_channel_health>:
+   0:	a9bd7bfd 	stp	x29, x30, [sp, #-48]!
+   4:	910003fd 	mov	x29, sp
+   8:	910083e2 	add	x2, sp, #0x20
+   c:	f9000bf3 	str	x19, [sp, #16]
+  10:	aa0103f3 	mov	x19, x1
+  14:	528902e1 	mov	w1, #0x4817                	// #18455
+  18:	72b80201 	movk	w1, #0xc010, lsl #16
+  1c:	a9027fff 	stp	xzr, xzr, [sp, #32]
+  20:	94000000 	bl	1260 <__wrap_nvIoctl>
+			20: R_AARCH64_CALL26	__wrap_nvIoctl
+  24:	7100001f 	cmp	w0, #0x0
+  28:	fa400a64 	ccmp	x19, #0x0, #0x4, eq	// eq = none
+  2c:	54000060 	b.eq	38 <nvkmd_nvgpu_native_channel_health+0x38>  // b.none
+  30:	79405fe1 	ldrh	w1, [sp, #46]
+  34:	79000261 	strh	w1, [x19]
+  38:	f9400bf3 	ldr	x19, [sp, #16]
+  3c:	a8c37bfd 	ldp	x29, x30, [sp], #48
+  40:	d65f03c0 	ret

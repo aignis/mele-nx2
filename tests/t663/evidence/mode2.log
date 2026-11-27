@@ -1,0 +1,4 @@
+PASS mode=2 health=1 raw=0 reentry=0 writes=1
+T661_CHANNEL schema=1 source=channel_boundary_capture build=0123456789abcdef0123456789abcdef run=fedcba9876543210fedcba9876543210 captured=1 class_available=0 address_available=0 address_reason=raw_layout_unverified raw_schema=1 raw_bytes=128 raw_source=nvIoctl_0x80804816 raw_driver_version=unknown trigger_source=2 trigger_rc=44 fd=42 notification_rc=7 raw_rc=4294967295 raw_valid=0
+T661_MAP scope=T351_imported_arena_only address_space=host_cpu gpu_va_available=0 provenance=T351_Create_success map_losses=0 snapshot=1
+T661_RANGE host_begin=4096 bytes=8192 vk_buffer=99

@@ -37,7 +37,7 @@ print('T661_SWITCH_PASS tap/session/buffer and all t351 depfile consumers; unifo
 
 pre='/opt/devkitpro/devkitA64/bin/aarch64-none-elf-'
 subprocess.run([pre+'gcc','-O2','-mcpu=cortex-a78c+crypto','-mtp=soft','-fPIE','-mno-outline-atomics','-I'+str(r/'runtime/switch/source'),'-c',str(r/'tests/t661/channel.c'),'-o',str(out/'link-mock.o')],check=True)
-subprocess.run([pre+'gcc','-nostdlib','-r',str(out/'tap.o'),str(out/'link-mock.o'),'-Wl,--wrap=nvIoctl','-o',str(out/'link-proof.o')],check=True)
+subprocess.run([pre+'gcc','-nostdlib','-r',str(out/'tap.o'),str(out/'link-mock.o'),'-Wl,--wrap=nvIoctl,--wrap=nvIoctl2','-o',str(out/'link-proof.o')],check=True)
 s=subprocess.check_output([pre+'nm',str(out/'link-proof.o')],text=True)
 assert ' U __real_nvIoctl' not in s and ' T __wrap_nvIoctl' in s and ' T nvIoctl' in s
 (out/'link-proof.nm').write_text(s)

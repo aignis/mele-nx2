@@ -15,6 +15,7 @@
 
 typedef uint32_t Result;
 Result __real_nvIoctl(uint32_t fd, uint32_t request, void* argp);
+Result __real_nvIoctl2(uint32_t fd, uint32_t request, void* argp, const void* in, size_t size);
 
 enum {
     kGetErrorNotification = 0xc0104817u, // NvNotification, 16 bytes, read/write
@@ -32,6 +33,7 @@ typedef struct {
 static atomic_int g_claimed;
 static atomic_int g_published;
 static LoChannelError g_error;
+static uint32_t g_trigger_source, g_trigger_rc;
 
 const char* lo_ouncevk_channel_error_name(uint32_t info32)
 {
@@ -48,9 +50,9 @@ const char* lo_ouncevk_channel_error_name(uint32_t info32)
     }
 }
 
-static void Record(uint32_t fd, Result rc, const Notification* n)
+static void Publish(uint32_t fd, Result rc, const Notification* n, uint32_t source, uint32_t trigger_rc)
 {
-    if (atomic_exchange(&g_claimed, 1)) return;
+    g_trigger_source=source; g_trigger_rc=trigger_rc;
     LoChannelError e;
     memset(&e, 0, sizeof(e));
     e.recorded = 1;
@@ -66,6 +68,8 @@ static void Record(uint32_t fd, Result rc, const Notification* n)
     e.errorInfoRc = n ? __real_nvIoctl(fd, kGetErrorInfo, e.errorInfo) : UINT32_MAX;
     g_error = e;
     atomic_store(&g_published, 1);
+    /* Persist before returning to OunceVK; the fatal reader is CPU-only. */
+    lo_ouncevk_channel_dump();
 
 }
 
@@ -76,7 +80,22 @@ Result __wrap_nvIoctl(uint32_t fd, uint32_t request, void* argp)
 
         const Notification* n = (const Notification*)argp;
         // The driver treats a failed query or a non-zero status as an error.
-        if (rc != 0 || n->status != 0) Record(fd, rc, rc == 0 ? n : NULL);
+        if ((rc != 0 || n->status != 0) && !atomic_exchange(&g_claimed,1))
+            Publish(fd, rc, rc == 0 ? n : NULL, 1, rc);
+    }
+    return rc;
+}
+
+/* OunceVK 20261117.1 submit returns before completion health on Ioctl2 failure.
+ * Query that exact still-open channel once at this boundary, before returning
+ * to the driver. Direct __real calls bypass our interceptors. */
+Result __wrap_nvIoctl2(uint32_t fd, uint32_t request, void* argp, const void* in, size_t size)
+{
+    const Result rc=__real_nvIoctl2(fd,request,argp,in,size);
+    if(request==0xc018481bu && rc && !atomic_exchange(&g_claimed,1)) {
+        Notification n={0};
+        Result health_rc=__real_nvIoctl(fd,kGetErrorNotification,&n);
+        Publish(fd,health_rc,health_rc==0?&n:NULL,2,rc);
     }
     return rc;
 }
@@ -108,20 +127,23 @@ void lo_ouncevk_channel_range(uint64_t host, uint64_t size, uint64_t buffer, int
     atomic_flag_clear_explicit(&map_busy,memory_order_release);
 }
 void lo_ouncevk_channel_dump(void) {
+    /* Reentrant/in-flight capture must not consume the one-shot persistence. */
+    if(atomic_load(&g_claimed) && !atomic_load(&g_published)) return;
     if (atomic_exchange(&dumped,1)) return;
     char text[4096]; unsigned n=0;
     /* No stdio/heap, fixed bounds, decimal integers, sanitized identity. */
 #define S(x) do { const char *q=(x); while (*q && n<sizeof(text)) text[n++]=*q++; } while(0)
 #define U(x) do { uint64_t v=(uint64_t)(x); char b[20]; unsigned k=0; do {b[k++]=(char)('0'+v%10);v/=10;}while(v); while(k && n<sizeof(text))text[n++]=b[--k]; } while(0)
-    S("T661_CHANNEL schema=1 source=nvIoctl_pass_through build=");
+    S("T661_CHANNEL schema=1 source=channel_boundary_capture build=");
     const char *id=lift_session_build(); if(id) {for(unsigned i=0;i<32 && id[i];i++){char c=id[i];text[n++]=(c>='0'&&c<='9')||(c>='a'&&c<='f')?c:'_';}} else S("unavailable");
     S(" run="); id=lift_session_run(); if(id) {for(unsigned i=0;i<32 && id[i];i++){char c=id[i];text[n++]=(c>='0'&&c<='9')||(c>='a'&&c<='f')?c:'_';}} else S("unavailable");
     LoChannelError e; int seen=lo_ouncevk_channel_error(&e);
-    S(" captured=");U(seen);S(" class_available=");U(seen && e.notificationRc==0);
+    S(" captured=");U(seen);S(" class_available=");U(seen && e.notificationRc==0 && e.status!=0);
     S(" address_available=0 address_reason=raw_layout_unverified raw_schema=1 raw_bytes=128 raw_source=nvIoctl_0x80804816 raw_driver_version=unknown");
     if(seen) {
+        S(" trigger_source=");U(g_trigger_source);S(" trigger_rc=");U(g_trigger_rc);
         S(" fd=");U(e.fd);S(" notification_rc=");U(e.notificationRc);
-        if(!e.notificationRc){S(" info32=");U(e.info32);S(" class=");S(lo_ouncevk_channel_error_name(e.info32));S(" info16=");U(e.info16);S(" status=");U(e.status);S(" timestamp=");U(e.timestamp);}
+        if(!e.notificationRc){S(" info32=");U(e.info32);S(" class=");S(e.status?lo_ouncevk_channel_error_name(e.info32):"unavailable_healthy_notification");S(" info16=");U(e.info16);S(" status=");U(e.status);S(" timestamp=");U(e.timestamp);}
         S(" raw_rc=");U(e.errorInfoRc);S(" raw_valid=");U(e.errorInfoRc==0);
         if(!e.errorInfoRc){S(" raw_words_u32=");for(unsigned i=0;i<32;i++){if(i)S(",");U(e.errorInfo[i]);}}
     } else S(" reason=no_completed_driver_error_query");

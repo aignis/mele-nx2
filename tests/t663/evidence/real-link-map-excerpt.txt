@@ -1,0 +1,23 @@
+LOAD /home/icasula/e3-t663-real-link/tap.o
+ .text          0x0000000000000000     0x13c0 /home/icasula/e3-t663-real-link/tap.o
+                0x0000000000001260                __wrap_nvIoctl
+                0x000000000000130c                __wrap_nvIoctl2
+.text.nvkmd_nvgpu_native_submit_once_endpoint
+ .text.nvkmd_nvgpu_native_submit_once_endpoint
+.text.nvkmd_nvgpu_native_channel_health
+ .text.nvkmd_nvgpu_native_channel_health
+.text.nvIoctl   0x0000000000000000      0x310
+ .text.nvIoctl  0x0000000000000000      0x310 /opt/devkitpro/libnx/lib/libnx.a(nv.o)
+                0x0000000000000000                nvIoctl
+.text.nvIoctl2  0x0000000000000000      0x3f4
+ .text.nvIoctl2
+                0x0000000000000000                nvIoctl2
+.text.nvIoctl3  0x0000000000000000      0x3e4
+ .text.nvIoctl3
+                0x0000000000000000                nvIoctl3
+ .rodata        0x0000000000000000       0x1b /home/icasula/e3-t663-real-link/tap.o
+                0x0000000000000000      0x3d5 /home/icasula/e3-t663-real-link/tap.o
+ .eh_frame      0x0000000000000000      0x110 /home/icasula/e3-t663-real-link/tap.o
+ .data          0x0000000000000000        0x0 /home/icasula/e3-t663-real-link/tap.o
+ .bss           0x0000000000000000      0x190 /home/icasula/e3-t663-real-link/tap.o
+ .comment       0x0000000000000000       0x19 /home/icasula/e3-t663-real-link/tap.o
