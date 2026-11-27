@@ -47,15 +47,16 @@ void record(const char* event, const char* fields, bool durable = false) {
 }
 VKAPI_ATTR VkResult VKAPI_CALL allocate_trace(VkDevice device,const VkMemoryAllocateInfo* info,
  const VkAllocationCallbacks* callbacks,VkDeviceMemory* memory) {
- ++driver_calls;
  // Reserve before entering the driver: independent VMA heaps share one ceiling.
  const bool admitted=T514::Reserve(info->allocationSize);
  if(!admitted) *memory=VK_NULL_HANDLE;
+ if(admitted) ++driver_calls;
  VkResult result=admitted ? allocate_real(device,info,callbacks,memory)
                           : VK_ERROR_OUT_OF_DEVICE_MEMORY;
  if(admitted && result!=VK_SUCCESS) T514::Release(info->allocationSize);
- char fields[256]; snprintf(fields,sizeof fields,"call=%llu size=%llu memory_type=%u result=%d",
- (unsigned long long)driver_calls,(unsigned long long)info->allocationSize,info->memoryTypeIndex,int(result));
+ char fields[384]; snprintf(fields,sizeof fields,"call=%llu size=%llu memory_type=%u result=%d admitted=%u global_bytes=%llu limit_bytes=%llu",
+ (unsigned long long)driver_calls,(unsigned long long)info->allocationSize,info->memoryTypeIndex,int(result),unsigned(admitted),
+ (unsigned long long)T514::committed.load(),(unsigned long long)T514::Limit);
  if(result!=VK_SUCCESS) record("vkAllocateMemory",fields,true);
  return result;
 }
