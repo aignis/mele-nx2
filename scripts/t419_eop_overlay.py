@@ -5,7 +5,7 @@ import sys
 
 def transform(text):
     switch, other = text.split("\n#else\n", 1)
-    switch = switch.replace('#ifdef __SWITCH__\n', '#ifdef __SWITCH__\n#include "video_core/renderer_vulkan/vk_common.h"\n#include "video_core/renderer_vulkan/vk_scheduler.h"\n#include "t351_host_import.h"\n#include <atomic>\n#include <memory>\n#include <semaphore>\n#include "t8_diag_switches.h"\nextern "C" { std::atomic<unsigned long long> t419_eop_finishes{0}; }\n', 1)
+    switch = switch.replace('#ifdef __SWITCH__\n', '#ifdef __SWITCH__\n#include "video_core/renderer_vulkan/vk_common.h"\n#include "video_core/renderer_vulkan/vk_scheduler.h"\n#include "t351_host_import.h"\n#include <atomic>\n#include <memory>\n#include <semaphore>\n#include "t8_diag_switches.h"\n#include "t8_frame_profile.h"\nextern "C" { std::atomic<unsigned long long> t419_eop_finishes{0}; }\n', 1)
     case = switch.index('case PM4ItOpcode::EventWriteEop:')
     start = switch.find('#if defined(ME1_HOST_IMPORT_BUFFERS) && ME1_HOST_IMPORT_BUFFERS\n                if (rasterizer) rasterizer->Finish();', case)
     if start < 0: start = switch.index('                event_eop->SignalFence(', case)
@@ -18,7 +18,7 @@ def transform(text):
                     if (T8::Diag::Get(T8_DIAG_EOP)==T8_EOP_FINISH) {
                         auto done=std::make_shared<std::binary_semaphore>(0);
                         scheduler.DeferPriorityOperation([done]{done->release();});
-                        rasterizer->Flush(); done->acquire(); rasterizer->Finish();
+                        rasterizer->Flush(); done->acquire(); { T8::Profile::FinishScope site{T8::Profile::FinishSite::Eop}; rasterizer->Finish(); }
                         ++t419_eop_finishes;
                     }
                     scheduler.DeferPriorityOperation([this, packet, gpu_rasterizer] {
@@ -59,7 +59,7 @@ def transform(text):
                     if (T8::Diag::Get(T8_DIAG_EOP)==T8_EOP_FINISH) {
                         auto done=std::make_shared<std::binary_semaphore>(0);
                         scheduler.DeferPriorityOperation([done]{done->release();});
-                        rasterizer->Flush(); done->acquire(); rasterizer->Finish();
+                        rasterizer->Flush(); done->acquire(); { T8::Profile::FinishScope site{T8::Profile::FinishSite::Relmem}; rasterizer->Finish(); }
                         ++t419_eop_finishes;
                     }
                 scheduler.DeferPriorityOperation([this, packet, pipe_id, gpu_rasterizer] {
@@ -103,7 +103,7 @@ def transform(text):
                     scheduler.DeferPriorityOperation([earlier_done] { earlier_done->release(); });
                     rasterizer->Flush();
                     earlier_done->acquire();
-                    rasterizer->Finish();
+                    { T8::Profile::FinishScope site{T8::Profile::FinishSite::Relmem}; rasterizer->Finish(); }
                     t419_eop_finishes.fetch_add(1, std::memory_order_relaxed);
                 }
 """ + old + "            }\n" + switch[end:]

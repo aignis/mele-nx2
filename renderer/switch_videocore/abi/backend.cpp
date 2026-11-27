@@ -300,7 +300,7 @@ static void output_buffer(Context& c,u32 index,const char* diagnostic,bool displ
   c.hud->record(cmd,swapchain.Image(),dst,swapchain.GetSurfaceFormat().format);
   barrier.srcStageMask=vk::PipelineStageFlagBits2::eTransfer;barrier.srcAccessMask=vk::AccessFlagBits2::eTransferWrite;barrier.dstStageMask=vk::PipelineStageFlagBits2::eNone;barrier.dstAccessMask={};barrier.oldLayout=vk::ImageLayout::eTransferDstOptimal;barrier.newLayout=vk::ImageLayout::ePresentSrcKHR;
   cmd.pipelineBarrier2(vk::DependencyInfo{.imageMemoryBarrierCount=1,.pImageMemoryBarriers=&barrier});
-  Vulkan::SubmitInfo submit{};submit.AddWait(swapchain.GetImageAcquiredSemaphore(),0);submit.AddSignal(swapchain.GetPresentReadySemaphore(),0);scheduler.Flush(submit);scheduler.Finish();
+  Vulkan::SubmitInfo submit{};submit.AddWait(swapchain.GetImageAcquiredSemaphore(),0);submit.AddSignal(swapchain.GetPresentReadySemaphore(),0);scheduler.Flush(submit);{ T8::Profile::FinishScope site{T8::Profile::FinishSite::Present}; scheduler.Finish(); }
  });
  {std::scoped_lock lock{Vulkan::Scheduler::submit_mutex};require(swapchain.Present(),"swapchain presentation failed");}
 }
@@ -519,3 +519,18 @@ extern "C" void lift_vc_gpu_hash_metrics(uint64_t* values) {
 
 // Strong Level 2 facade; shared implementation is also exercised by host tests.
 #include "t8_overlay_bridge.inc"
+
+extern "C" void t8_phase0_counters(uint64_t* dst, size_t count) {
+ if (!dst || count<11) return;
+ dst[0]=T8::Profile::submits.load(std::memory_order_relaxed);
+ dst[1]=T8::Profile::fin_eop.load(std::memory_order_relaxed);
+ dst[2]=T8::Profile::fin_relmem.load(std::memory_order_relaxed);
+ dst[3]=T8::Profile::fin_buf.load(std::memory_order_relaxed);
+ dst[4]=T8::Profile::fin_img.load(std::memory_order_relaxed);
+ dst[5]=T8::Profile::fin_present.load(std::memory_order_relaxed);
+ dst[6]=T8::Profile::fin_other.load(std::memory_order_relaxed);
+ dst[7]=T8::Profile::img_upload_bytes.load(std::memory_order_relaxed);
+ dst[8]=T8::Profile::rt_reuploads.load(std::memory_order_relaxed);
+ dst[9]=T8::Profile::t450_gpu_dirty_marks.load(std::memory_order_relaxed);
+ dst[10]=T8::Profile::stencil_refreshes.load(std::memory_order_relaxed);
+}

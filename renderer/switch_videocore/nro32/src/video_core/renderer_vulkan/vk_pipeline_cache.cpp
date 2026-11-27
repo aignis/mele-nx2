@@ -10,6 +10,7 @@ extern "C" void t33_compute(uint64_t);
 #endif
 #include "video_core/cache_storage.h"
 #include "t8_cache_io.h"
+#include "t8_build_cache.h"
 #if defined(__SWITCH__) || defined(ME1_PC_PIPELINE_CACHE_OVERLAY)
 #include <cstdio>
 #include <cstdlib>
@@ -341,7 +342,7 @@ PipelineCache::PipelineCache(const Instance& instance_, Scheduler& scheduler_,
 #endif
         const auto vkpc_path = Storage::DataBase::Instance().Directory() / "vkpc.bin";
         std::vector<unsigned char> raw;
-        if(Storage::DataBase::Instance().IsOpened() && T8::Cache::Read(vkpc_path,raw) && raw.size()>=32) {
+        if(T8::Cache::HasBuild() && Storage::DataBase::Instance().IsOpened() && T8::Cache::Read(vkpc_path,raw) && raw.size()>=32) {
                     u32 hdr_size{}, hdr_ver{}, vendor{}, dev{};
                     std::memcpy(&hdr_size, raw.data() + 0, 4);
                     std::memcpy(&hdr_ver, raw.data() + 4, 4);

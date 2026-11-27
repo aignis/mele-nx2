@@ -203,6 +203,7 @@ void Scheduler::Flush() {
 }
 
 void Scheduler::Finish() {
+    T8::Profile::CountFinish();
     T8::Profile::Scope frame_finish{T8::Profile::finish};
     // When finishing, we need to wait for the submission to have executed on the device.
     const u64 presubmit_tick = CurrentTick();
@@ -255,6 +256,7 @@ void Scheduler::AllocateWorkerCommandBuffers() {
 }
 
 void Scheduler::SubmitExecution(SubmitInfo& info) {
+    ++T8::Profile::submits;
     std::scoped_lock lk{submit_mutex};
     T249::SubmitScope submit_scope;
     const u64 signal_value = master_semaphore.NextTick();
@@ -702,6 +704,7 @@ void Scheduler::Flush() {
 }
 
 void Scheduler::Finish() {
+    T8::Profile::CountFinish();
     T8::Profile::Scope frame_finish{T8::Profile::finish};
     // When finishing, we need to wait for the submission to have executed on the device.
     const u64 presubmit_tick = CurrentTick();
@@ -752,6 +755,7 @@ void Scheduler::AllocateWorkerCommandBuffers() {
 }
 
 void Scheduler::SubmitExecution(SubmitInfo& info) {
+    ++T8::Profile::submits;
     std::scoped_lock lk{submit_mutex};
     const u64 signal_value = master_semaphore.NextTick();
 

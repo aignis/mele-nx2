@@ -19,6 +19,7 @@ extern "C" {
 void lift_overlay_get_hud_lines(char*, size_t) __attribute__((weak));
 unsigned lift_overlay_hud_mode(void) __attribute__((weak));
 unsigned lift_overlay_revision(void) __attribute__((weak));
+uint64_t lift_overlay_clk_gpu_mhz(void) __attribute__((weak));
 }
 // T377: CPU = current presentation core busy time from Horizon idle ticks;
 // fallback = renderer active frame time. GPUw = scheduler finish/wait wall time.
@@ -29,8 +30,8 @@ unsigned lift_overlay_revision(void) __attribute__((weak));
 // E2: rebuild abi/backend.cpp; t33_cached_vma is already supplied by t196_buffer_diag.
 namespace T8::FpsHud {
 
-static constexpr uint32_t kMaxChars = 64;     // compact monitor line
-static constexpr uint32_t kMaxLines = 14;
+static constexpr uint32_t kMaxChars = 68;     // compact monitor line
+static constexpr uint32_t kMaxLines = 16;
 static constexpr uint32_t kGlyphW = 5;
 static constexpr uint32_t kGlyphH = 7;
 static constexpr uint32_t kGlyphAdvance = 6;  // 5px glyph + 1px spacing
@@ -184,10 +185,21 @@ inline void RasterizeBanner(uint8_t* dst, const HudRect& rect, const char* text,
         }
     }
 
+    // Highlight only rows whose first character is the selection marker.
+    uint32_t row = 0;
+    for (const char* start=text; *start && row<kMaxLines; ++row) {
+        if (*start=='>') {
+            const uint32_t top=kPadY+row*(kGlyphH+2)*rect.scale;
+            for(uint32_t y=top;y<std::min(rect.h,top+(kGlyphH+2)*rect.scale);++y)
+                for(uint32_t x=1;x+1<rect.w;++x) PackPixel(dst+(size_t(y)*rect.w+x)*4,24,64,130,255,is_bgra);
+        }
+        const char* next=std::strchr(start,'\n'); if(!next)break; start=next+1;
+    }
     const size_t len = std::strlen(text);
+    bool selected = text[0]=='>';
     uint32_t col = 0, line = 0;
     for (size_t ci = 0; ci < len && line < kMaxLines; ++ci) {
-        if (text[ci] == '\n') { ++line; col = 0; continue; }
+        if (text[ci] == '\n') { ++line; col = 0; selected = text[ci+1]=='>'; continue; }
         if (col >= kMaxChars) continue;
         const uint32_t column = col++;
         const uint8_t* rows = GlyphRows(text[ci]);
@@ -203,7 +215,7 @@ inline void RasterizeBanner(uint8_t* dst, const HudRect& rect, const char* text,
                         const uint32_t px = base_x + gx * rect.scale + sx;
                         if (px >= rect.w) continue;
                         uint8_t* p = dst + (static_cast<size_t>(py) * rect.w + px) * 4u;
-                        PackPixel(p, 140, 255, 150, 255, is_bgra);
+                        PackPixel(p, selected?255:140, 255, selected?40:150, 255, is_bgra);
                     }
                 }
             }
@@ -300,6 +312,13 @@ struct State {
                         std::snprintf(text + used, sizeof text - used, "\n%s", value);
                     };
                     char extra[256];
+                    std::snprintf(extra,sizeof extra,"gpu_ms %.2f",b.gpu_ms); append(extra);
+                    if (!std::strstr(text,"clk_gpu_mhz")) {
+                        if(lift_overlay_clk_gpu_mhz) std::snprintf(extra,sizeof extra,"clk_gpu_mhz %llu",(unsigned long long)lift_overlay_clk_gpu_mhz());
+                        else std::snprintf(extra,sizeof extra,"clk_gpu_mhz --");
+                        append(extra);
+                    }
+                    if (!std::strstr(text,"rc=")) append("APM rc --");
                     if (b.shaders_compiling) {
                         std::snprintf(extra, sizeof extra, "SHADERS (%llu)", (unsigned long long)b.shaders_compiling);
                         append(extra);
