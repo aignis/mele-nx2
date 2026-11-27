@@ -233,6 +233,8 @@ inline int Percent(uint64_t active, uint64_t elapsed) {
     return elapsed ? int(std::min(100.0, 100.0 * double(active) / double(elapsed))) : 0;
 }
 
+extern "C" int t8_diag_monitor_breakdown(T8DiagBreakdown*) __attribute__((weak));
+extern "C" unsigned lift_overlay_refresh_ms(void) __attribute__((weak));
 struct State {
     uint64_t window_start_ns = 0;
     uint32_t frames_in_window = 0;
@@ -249,6 +251,8 @@ struct State {
     uint64_t vma_mib = 0;
     bool vma_valid = false;
     bool rasterized = false;
+    T8DiagBreakdown monitor{};
+    bool monitor_due = true;
 
     static uint64_t NowNs() {
 #ifdef __SWITCH__
@@ -273,7 +277,7 @@ struct State {
         } else {
             ++frames_in_window;
             const uint64_t elapsed_ns = (now_ns > window_start_ns) ? (now_ns - window_start_ns) : 0;
-            if (elapsed_ns >= kUpdatePeriodNs && frames_in_window > 0) {
+            if (elapsed_ns >= (lift_overlay_refresh_ms ? uint64_t(lift_overlay_refresh_ms())*1000000ull : kUpdatePeriodNs) && frames_in_window > 0) {
                 const double inst_fps = static_cast<double>(frames_in_window) * 1e9 / static_cast<double>(elapsed_ns);
                 const double inst_ms = static_cast<double>(elapsed_ns) / (static_cast<double>(frames_in_window) * 1e6);
                 if (!has_sample) {
@@ -292,7 +296,7 @@ struct State {
                 std::snprintf(text, sizeof(text), "FPS %.1f | CPU %s%% | GPUw %s%% | VMA %sM", clamped_fps, cpu, gpu, vma);
                 window_start_ns = now_ns;
                 frames_in_window = 0;
-                dirty = true;
+                dirty = true; monitor_due = true;
             }
         }
 
@@ -311,8 +315,8 @@ struct State {
                 // Empty facade output means hidden HUD and closed menu.
                 if (*text) {
                     const bool menu_open = lift_overlay_is_open && lift_overlay_is_open();
-                    T8DiagBreakdown b{};
-                    t8_diag_get_breakdown(&b);
+                    if(monitor_due) { if(t8_diag_monitor_breakdown) t8_diag_monitor_breakdown(&monitor); else t8_diag_get_breakdown(&monitor); monitor_due=false; }
+                    const auto& b=monitor;
                     auto append = [&](const char* value) {
                         const size_t used = std::strlen(text);
                         std::snprintf(text + used, sizeof text - used, "\n%s", value);
