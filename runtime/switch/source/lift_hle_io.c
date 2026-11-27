@@ -627,6 +627,7 @@ static uint64_t audio_call_impl(const char *name, const uint64_t *a, uint8_t *gu
             audio_ports[i] = (AudioPort){.used=1,.type=type,.index=index,.len=len,.freq=freq,.param=param};
 #ifdef ME1_AUDIO
             for (unsigned ch=0;ch<8;ch++) audio_ports[i].volume[ch]=32768;
+            lift_audio_diag_volume((unsigned)i,audio_ports[i].volume);
             audio_act_push(acts,AUDIO_ACT_OPEN,0,&audio_ports[i],(unsigned)i);
 #endif
 #ifndef ME1_AUDIO
@@ -698,6 +699,7 @@ static uint64_t audio_call_impl(const char *name, const uint64_t *a, uint8_t *gu
         if (!gok(gsize,rdx,4)) return ME1_AUDIO_ERROR_INVALID_POINTER;
         int32_t vol; memcpy(&vol,guest+rdx,4); if(vol<0)vol=0;if(vol>32768)vol=32768;
         for(unsigned ch=0;ch<8;ch++) if(rsi & (1u<<ch)) p->volume[ch]=vol;
+        lift_audio_diag_volume((unsigned)slot,p->volume);
 #endif
         return 0;
     }
@@ -724,6 +726,9 @@ static uint64_t audio_call(const char *name,const uint64_t *a,uint8_t *guest,uin
 #ifdef ME1_AUDIO
  int p=audio_slot(a[5]);unsigned slot=p<0?AUDIO_DIAG_OTHER:(unsigned)p;
  if(is(name,"sceAudioOutOutputs"))slot=AUDIO_DIAG_OTHER;
+ if(is(name,"sceAudioOutInit"))lift_audio_diag_add(AUDIO_DIAG_OTHER,AD_INIT,1);
+ if(is(name,"sceAudioOutClose"))lift_audio_diag_add(slot,AD_CLOSE,1);
+ if(is(name,"sceAudioOutSetVolume"))lift_audio_diag_add(slot,AD_SETVOLUME,1);
  if(is(name,"sceAudioOutOutput"))lift_audio_diag_add(slot,AD_OUTPUT,1);
  if(is(name,"sceAudioOutOutputs"))lift_audio_diag_add(AUDIO_DIAG_OTHER,AD_OUTPUTS,1);
 #endif
