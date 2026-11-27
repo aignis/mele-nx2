@@ -4,6 +4,7 @@ extern "C" void t33_submit(uint64_t,unsigned);
 extern "C" void t33_fatal(const char*,int32_t);
 #endif
 #include "t8_frame_profile.h"
+#include "t487_gpu_passes.h"
 #include <unordered_map>
 #ifdef __SWITCH__
 // SPDX-FileCopyrightText: Copyright 2025 shadPS4 Emulator Project
@@ -20,6 +21,83 @@ extern "C" void t33_fatal(const char*,int32_t);
 #endif
 #include "t249_oom_retry.h"
 #include "t32_drain.h"
+
+namespace T487 {
+namespace {
+constexpr unsigned MaxPasses=4096;
+struct Capture {
+ VkQueryPool pool{}; VkDevice device{}; Vulkan::Scheduler* owner{}; uint32_t bits{}; double period{};
+ std::vector<Pass> passes; int render=-1, compute=-1; unsigned dropped{};
+};
+Capture capture;
+int Begin(Vulkan::Scheduler& s,bool compute,uint64_t hash,int lds) {
+ auto& c=capture;
+ if(c.passes.size()>=MaxPasses){++c.dropped;return -1;}
+ auto index=static_cast<uint32_t>(c.passes.size());
+ c.passes.push_back({index,compute,hash,0,lds,0});
+ VULKAN_HPP_DEFAULT_DISPATCHER.vkCmdWriteTimestamp(static_cast<VkCommandBuffer>(s.CommandBuffer()),VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT,c.pool,index*2);
+ return static_cast<int>(index);
+}
+void End(Vulkan::Scheduler& s,int index) {
+ if(index<0)return;
+ VULKAN_HPP_DEFAULT_DISPATCHER.vkCmdWriteTimestamp(static_cast<VkCommandBuffer>(s.CommandBuffer()),VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT,capture.pool,index*2+1);
+}
+}
+void BeginRender(Vulkan::Scheduler& s){if(Active())capture.render=Begin(s,false,0,0);}
+void EndRender(Vulkan::Scheduler& s){if(Active()){End(s,capture.render);capture.render=-1;}}
+void Draw(uint64_t hash){
+ if(!Active() || capture.render<0)return;
+ auto& p=capture.passes[capture.render];
+ if(!p.draws)p.hash=hash; else if(p.hash!=hash)p.hash=0;
+ ++p.draws;
+}
+void BeginCompute(Vulkan::Scheduler& s,uint64_t hash,int lds){if(Active())capture.compute=Begin(s,true,hash,lds);}
+void EndCompute(Vulkan::Scheduler& s){if(Active()){End(s,capture.compute);capture.compute=-1;}}
+void Cancel(Vulkan::Scheduler& s) {
+ if(!capture.owner) {state.store(0,std::memory_order_release);return;}
+ if(capture.owner!=&s)return;
+ s.Finish();
+ VULKAN_HPP_DEFAULT_DISPATCHER.vkDestroyQueryPool(capture.device,capture.pool,nullptr);
+ capture=Capture{};state.store(0,std::memory_order_release);
+}
+void FrameBoundary(Vulkan::Scheduler& s,const Vulkan::Instance& instance) {
+ auto status=state.load(std::memory_order_acquire);
+ if(status==3) {
+  s.Finish(); // submits and waits for every recorded timestamp before reading/destroying
+  std::vector<uint64_t> values(capture.passes.size()*2);
+  VkResult rc=VK_SUCCESS;
+  if(!values.empty()) rc=VULKAN_HPP_DEFAULT_DISPATCHER.vkGetQueryPoolResults(capture.device,capture.pool,0,values.size(),values.size()*sizeof(uint64_t),values.data(),sizeof(uint64_t),VK_QUERY_RESULT_64_BIT);
+  if(rc==VK_SUCCESS) {
+   const uint64_t mask=capture.bits>=64?~uint64_t{0}:(uint64_t{1}<<capture.bits)-1;
+   for(size_t i=0;i<capture.passes.size();++i)capture.passes[i].gpu_us=double((values[2*i+1]-values[2*i])&mask)*capture.period/1000.;
+  }
+  std::string target; {std::lock_guard lock(request_mutex);target=path;}
+  if(FILE* f=std::fopen(target.c_str(),"wx")) {
+   if(rc==VK_SUCCESS) Write(f,capture.passes,capture.dropped);
+   else std::fprintf(f,"timestamp_error=%d\n",int(rc));
+   if(std::fclose(f)) std::fprintf(stderr,"T487 report close failed\n");
+  } else std::fprintf(stderr,"T487 report open failed: %s\n",target.c_str());
+  VULKAN_HPP_DEFAULT_DISPATCHER.vkDestroyQueryPool(capture.device,capture.pool,nullptr);
+  capture=Capture{}; state.store(0,std::memory_order_release); return;
+ }
+ if(status!=2)return;
+ auto& c=capture;
+ c.owner=&s;
+ auto physical=instance.GetPhysicalDevice();
+ c.bits=physical.getQueueFamilyProperties().at(instance.GetGraphicsQueueFamilyIndex()).timestampValidBits;
+ c.period=physical.getProperties().limits.timestampPeriod;
+ c.device=static_cast<VkDevice>(instance.GetDevice());
+ VkQueryPoolCreateInfo ci{VK_STRUCTURE_TYPE_QUERY_POOL_CREATE_INFO};ci.queryType=VK_QUERY_TYPE_TIMESTAMP;ci.queryCount=MaxPasses*2;
+ if(!c.bits || c.period<=0 || VULKAN_HPP_DEFAULT_DISPATCHER.vkCreateQueryPool(c.device,&ci,nullptr,&c.pool)!=VK_SUCCESS) {
+  std::string target;{std::lock_guard lock(request_mutex);target=path;}
+  if(FILE* f=std::fopen(target.c_str(),"wx")){std::fprintf(f,"timestamp_unavailable\n");std::fclose(f);}
+  c=Capture{};state.store(0,std::memory_order_release);return;
+ }
+ s.EndRendering();
+ VULKAN_HPP_DEFAULT_DISPATCHER.vkCmdResetQueryPool(static_cast<VkCommandBuffer>(s.CommandBuffer()),c.pool,0,MaxPasses*2);
+ state.store(3,std::memory_order_release);
+}
+} // namespace T487
 
 namespace Vulkan {
 
@@ -123,6 +201,7 @@ Scheduler::Scheduler(const Instance& instance)
 }
 
 Scheduler::~Scheduler() {
+    T487::Cancel(*this);
     DestroyTimestamps(this);
 #if TRACY_GPU_ENABLED
     std::free(profiler_scope);
@@ -181,6 +260,7 @@ void Scheduler::BeginRendering(const RenderState& new_state) {
         .pStencilAttachment = db.has_stencil ? &stencil_attachment : nullptr,
     };
 
+    if (T487::Active()) T487::BeginRender(*this);
     current_cmdbuf.beginRendering(rendering_info);
 }
 
@@ -190,6 +270,7 @@ void Scheduler::EndRendering() {
     }
     is_rendering = false;
     current_cmdbuf.endRendering();
+    if (T487::Active()) T487::EndRender(*this);
 }
 
 void Scheduler::Flush(SubmitInfo& info) {

@@ -1,3 +1,4 @@
+#include "t487_gpu_passes.h"
 #ifdef __SWITCH__
 // SPDX-FileCopyrightText: Copyright 2024-2026 shadPS4 Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
@@ -230,6 +231,10 @@ void Rasterizer::Draw(bool is_indexed, u32 index_offset) {
     pipeline->BindResources(set_writes, buffer_barriers, push_data);
     UpdateDynamicState(pipeline, is_indexed);
     scheduler.BeginRendering(state);
+    if (T487::Active()) {
+        const auto* ps = pipeline->GetStages()[u32(Shader::LogicalStage::Fragment)];
+        T487::Draw(ps ? ps->pgm_hash : 0);
+    }
 
     const auto& vs_info = pipeline->GetStage(Shader::LogicalStage::Vertex);
     const auto& fetch_shader = pipeline->GetFetchShader();
@@ -299,6 +304,10 @@ void Rasterizer::DrawIndirect(bool is_indexed, VAddr arg_address, u32 offset, u3
     pipeline->BindResources(set_writes, buffer_barriers, push_data);
     UpdateDynamicState(pipeline, is_indexed);
     scheduler.BeginRendering(state);
+    if (T487::Active()) {
+        const auto* ps = pipeline->GetStages()[u32(Shader::LogicalStage::Fragment)];
+        T487::Draw(ps ? ps->pgm_hash : 0);
+    }
 
     // We can safely ignore both SGPR UD indices and results of fetch shader parsing, as vertex and
     // instance offsets will be automatically applied by Vulkan from indirect args buffer.
@@ -356,7 +365,9 @@ void Rasterizer::DispatchDirect() {
 
     const auto cmdbuf = scheduler.CommandBuffer();
     cmdbuf.bindPipeline(vk::PipelineBindPoint::eCompute, pipeline->Handle());
+    if (T487::Active()) T487::BeginCompute(scheduler,cs.pgm_hash,-1);
     cmdbuf.dispatch(cs_program.dim_x, cs_program.dim_y, cs_program.dim_z);
+    if (T487::Active()) T487::EndCompute(scheduler);
     DebugState.IncDispatch();
 
     ResetBindings();
@@ -389,7 +400,9 @@ void Rasterizer::DispatchIndirect(VAddr address, u32 offset, u32 size) {
 
     const auto cmdbuf = scheduler.CommandBuffer();
     cmdbuf.bindPipeline(vk::PipelineBindPoint::eCompute, pipeline->Handle());
+    if (T487::Active()) T487::BeginCompute(scheduler,pipeline->GetStage(Shader::LogicalStage::Compute).pgm_hash,-1);
     cmdbuf.dispatchIndirect(buffer->Handle(), base);
+    if (T487::Active()) T487::EndCompute(scheduler);
     DebugState.IncDispatch();
 
     ResetBindings();

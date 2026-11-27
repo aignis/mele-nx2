@@ -43,8 +43,14 @@
 #include "video_core/renderer_vulkan/vk_swapchain.h"
 #include <vk_mem_alloc.h>
 #include "t8_fps_hud.h"
+#include "t488_present_slots.h"
+// Strong entry point allows archive verification of the T488 present policy.
+extern "C" __attribute__((noinline)) bool t488_present_requires_finish(unsigned images, bool eop_finish) {
+ return T488::RequiresFinish(images, eop_finish);
+}
 #include "t8_invalidation_queue.h"
 #include "t8_frame_profile.h"
+#include "t487_gpu_passes.h"
 #include "t400_metrics.h"
 #include "t8_shutdown_guard.h"
 #if !defined(__SWITCH__) && defined(T8B_NATIVE_DIAGNOSTICS)
@@ -161,8 +167,9 @@ struct Context {
  std::unique_ptr<Vulkan::Rasterizer> rasterizer;
  std::unique_ptr<Vulkan::Swapchain> swapchain;
  std::array<std::optional<Registration>,Libraries::VideoOut::MaxDisplayBuffers> buffers;
- std::unique_ptr<PresentImage> output;
- std::unique_ptr<HudStaging> hud;
+ std::array<std::unique_ptr<PresentImage>,2> output_slots;
+ std::array<std::unique_ptr<HudStaging>,2> hud_slots;
+ T488::PresentSlots presents;
  bool faulted=false;
  struct Pending {std::vector<std::vector<u32>> dcb,ccb; u64 ticket{};};
  std::deque<Pending> pending;
@@ -193,12 +200,13 @@ struct Context {
    callbacks_done->acquire();
    gpu->WaitGpuIdle();
    T8::Profile::Scope timer{finish_ns};rasterizer->Finish();
+   presents.Drained();
   }
 #if !defined(__SWITCH__) && defined(T8B_NATIVE_DIAGNOSTICS)
   std::fprintf(stderr,"T8B_DRAIN CPU_CP_IDLE GPU_DEVICE_IDLE\n");
 #endif
  }
- ~Context(){gpu.reset();hud.reset();output.reset();swapchain.reset();rasterizer.reset();scheduler.reset();instance.reset();}
+ ~Context(){gpu.reset();for(auto& h:hud_slots)h.reset();for(auto& o:output_slots)o.reset();swapchain.reset();rasterizer.reset();scheduler.reset();instance.reset();}
 };
 T8::InvalidationQueue invalidations;
 std::atomic<uint64_t> api_fail{},api_wait{};
@@ -236,11 +244,12 @@ void clear_arena(){
  Core::Memory::Instance()->SetRasterizer(nullptr);
 }
 // GPU conversion is format-driven, never a CPU R/B swap or per-capture fixup.
-static PresentImage& prepare_output(Context& c,VideoCore::Image& image,vk::Format format){
+static PresentImage& prepare_output(Context& c,VideoCore::Image& image,vk::Format format,size_t slot){
  require(image.info.num_bits==32 && image.info.num_samples==1,"VideoOut transfer requires a 32-bit single-sample image");
  auto w=image.info.size.width,h=image.info.size.height;
- if(!c.output || c.output->width!=w || c.output->height!=h || c.output->format!=format)c.output=std::make_unique<PresentImage>(*c.instance,format,w,h);
- auto& output=*c.output;auto& scheduler=*c.scheduler;scheduler.EndRendering();auto cmd=scheduler.CommandBuffer();
+ auto& output_slot=c.output_slots[slot];
+ if(!output_slot || output_slot->width!=w || output_slot->height!=h || output_slot->format!=format)output_slot=std::make_unique<PresentImage>(*c.instance,format,w,h);
+ auto& output=*output_slot;auto& scheduler=*c.scheduler;scheduler.EndRendering();auto cmd=scheduler.CommandBuffer();
  image.Transit(vk::ImageLayout::eTransferSrcOptimal,vk::AccessFlagBits2::eTransferRead,{},cmd);
  const vk::ImageSubresourceRange range{vk::ImageAspectFlagBits::eColor,0,1,0,1};
  vk::ImageMemoryBarrier2 barrier{.srcStageMask=vk::PipelineStageFlagBits2::eNone,.dstStageMask=vk::PipelineStageFlagBits2::eTransfer,.dstAccessMask=vk::AccessFlagBits2::eTransferWrite,.oldLayout=vk::ImageLayout::eUndefined,.newLayout=vk::ImageLayout::eTransferDstOptimal,.image=vk::Image(output.image),.subresourceRange=range};
@@ -273,10 +282,13 @@ static void apply_invalidations(Context& c,bool close=false){
 static void output_buffer(Context& c,u32 index,const char* diagnostic,bool display){
  require(index<c.buffers.size() && c.buffers[index].has_value(),"unregistered present index");
  const auto& r=*c.buffers[index];
+ const size_t slot=c.presents.Slot();
+ // Wait on the submission that last used this slot before changing any resource.
+ c.presents.Acquire([&](u64 tick){run_on_gpu(c,[&]{c.scheduler->Wait(tick);});});
  PresentImage* out_ptr=nullptr;
  run_on_gpu(c,[&]{
   VideoCore::TextureCache::ImageDesc desc(r.group,r.address);auto& cache=c.rasterizer->GetTextureCache();auto id=cache.FindImage(desc);cache.UpdateImage(id);auto& image=cache.GetImage(id);
-  auto& out=prepare_output(c,image,videoout_format(r.group.attrib.pixel_format));auto& scheduler=*c.scheduler;
+  auto& out=prepare_output(c,image,videoout_format(r.group.attrib.pixel_format),slot);auto& scheduler=*c.scheduler;
   out_ptr=&out;
 #ifdef T8B_NATIVE_DIAGNOSTICS
   std::fprintf(stderr,"T8_DRAIN_IMAGE op=%s image_id=%u uid=%llu guest=%llx src_fmt=%u out_fmt=%u image=%llx cmdbuf=%llx\n",diagnostic,id.index,(unsigned long long)image.image_uid,(unsigned long long)r.address,unsigned(image.info.pixel_format),unsigned(out.format),(unsigned long long)std::bit_cast<uint64_t>(VkImage(image.GetImage())),(unsigned long long)std::bit_cast<uint64_t>(VkCommandBuffer(scheduler.CommandBuffer())));
@@ -296,13 +308,16 @@ static void output_buffer(Context& c,u32 index,const char* diagnostic,bool displ
   const auto dst=swapchain.GetExtent();
   vk::ImageBlit blit{};blit.srcSubresource={vk::ImageAspectFlagBits::eColor,0,0,1};blit.dstSubresource=blit.srcSubresource;blit.srcOffsets[1]=vk::Offset3D{int(out.width),int(out.height),1};blit.dstOffsets[1]=vk::Offset3D{int(dst.width),int(dst.height),1};
   cmd.blitImage(vk::Image(out.image),vk::ImageLayout::eTransferSrcOptimal,swapchain.Image(),vk::ImageLayout::eTransferDstOptimal,blit,vk::Filter::eLinear);
-  if(!c.hud)c.hud=std::make_unique<HudStaging>(*c.instance);
-  c.hud->record(cmd,swapchain.Image(),dst,swapchain.GetSurfaceFormat().format);
+  auto& hud=c.hud_slots[slot];
+  if(!hud)hud=std::make_unique<HudStaging>(*c.instance);
+  hud->record(cmd,swapchain.Image(),dst,swapchain.GetSurfaceFormat().format);
   barrier.srcStageMask=vk::PipelineStageFlagBits2::eTransfer;barrier.srcAccessMask=vk::AccessFlagBits2::eTransferWrite;barrier.dstStageMask=vk::PipelineStageFlagBits2::eNone;barrier.dstAccessMask={};barrier.oldLayout=vk::ImageLayout::eTransferDstOptimal;barrier.newLayout=vk::ImageLayout::ePresentSrcKHR;
   cmd.pipelineBarrier2(vk::DependencyInfo{.imageMemoryBarrierCount=1,.pImageMemoryBarriers=&barrier});
-  Vulkan::SubmitInfo submit{};submit.AddWait(swapchain.GetImageAcquiredSemaphore(),0);submit.AddSignal(swapchain.GetPresentReadySemaphore(),0);scheduler.Flush(submit);{ T8::Profile::FinishScope site{T8::Profile::FinishSite::Present}; scheduler.Finish(); }
+  Vulkan::SubmitInfo submit{};submit.AddWait(swapchain.GetImageAcquiredSemaphore(),0);submit.AddSignal(swapchain.GetPresentReadySemaphore(),0);const u64 submit_tick=scheduler.CurrentTick();scheduler.Flush(submit);c.presents.Submitted(submit_tick);
+  if(t488_present_requires_finish(swapchain.GetImageCount(),T8::Diag::Get(T8_DIAG_EOP)==T8_EOP_FINISH)){ T8::Profile::FinishScope site{T8::Profile::FinishSite::Present}; scheduler.Finish(); c.presents.Drained(); }
  });
  {std::scoped_lock lock{Vulkan::Scheduler::submit_mutex};require(swapchain.Present(),"swapchain presentation failed");}
+ c.presents.Presented();
 }
 } // namespace
 extern "C" int lift_vc_init(void* native_window,uint32_t width,uint32_t height,void* guest_base,size_t guest_size){
@@ -417,7 +432,11 @@ extern "C" int lift_vc_present(uint32_t index,uint64_t flip_arg){
  return invoke("present",[&]{auto& c=active();apply_invalidations(c);require(index<c.buffers.size() && c.buffers[index].has_value(),"unregistered present index");c.wait_pending();c.gpu->WaitGpuIdle();
   output_buffer(c,index,"present",true);
   VideoCore::DirtyScanner::Counters dc{};
-  run_on_gpu(c,[&]{auto& scanner=c.rasterizer->GetDirtyScanner();dc=scanner.TakeFlipCounters();scanner.AdvanceFrame();});
+  run_on_gpu(c,[&]{auto& scanner=c.rasterizer->GetDirtyScanner();dc=scanner.TakeFlipCounters();scanner.AdvanceFrame();
+#ifdef __SWITCH__
+   T487::FrameBoundary(*c.scheduler,*c.instance);
+#endif
+  });
   const auto now=T8::Profile::Now();
   const auto f=last_flip_ns?now-last_flip_ns:0;last_flip_ns=now;
   T8::Profile::snapshots.Publish(LiftVcProfile{1,f,T8::Profile::cp.exchange(0),

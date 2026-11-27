@@ -424,6 +424,27 @@ def check_elf(path):
     # 7. NACP is not embedded in an ELF.
     findings.append(_skip("nacp", "NACP lives in the NRO (--nacp=); check the built .nro"))
 
+    # 8. VideoCore ABI / MRT remap consistency (T462 / #671).
+    all_elf_syms = set(symbols) | set(undef)
+    elf_sentinels = sorted({s for s in all_elf_syms if ABI_SENTINEL_RE.search(s)})
+    if len(elf_sentinels) > 1:
+        findings.append(_fail("abi-sentinels", "multiple distinct ABI sentinel symbols in ELF: %s" % ", ".join(elf_sentinels)))
+    elif len(elf_sentinels) == 1:
+        findings.append(_pass("abi-sentinels", "uniform ABI sentinel %r" % elf_sentinels[0]))
+
+    if any(MRT_REMAP_TRIGGER_RE.search(s) for s in all_elf_syms):
+        try:
+            defined_map, _undef_set, raw_secs, raw_etype = _read_elf_symbols_and_code(data)
+            rt_sym = next((v for k, v in defined_map.items() if EXPORT_RT_SYM_RE.search(k)), None)
+            if rt_sym is None:
+                findings.append(_fail("mrt-remap-export", "BuildMrtRemap present in ELF but ExportRenderTarget symbol missing"))
+            else:
+                words = _extract_symbol_words(data, raw_secs, raw_etype, rt_sym)
+                ok, detail = _check_export_render_target_mrt_remap(words)
+                findings.append(_pass("mrt-remap-export", detail) if ok else _fail("mrt-remap-export", detail))
+        except ValueError as exc:
+            findings.append(_fail("mrt-remap-export", str(exc)))
+
     return findings
 
 
@@ -519,6 +540,314 @@ def check_nro(path, title=None, author=None, version=None):
     return findings
 
 
+# --- VideoCore ABI / ODR & MRT remap guards (T462 / #671) --------------------
+
+AR_MAGIC = b"!<arch>\n"
+ABI_SENTINEL_RE = re.compile(
+    r"(?:me1_)?(?:videocore|shader|runtime_info)_abi_sentinel\w*"
+    r"|RuntimeInfoAbiSentinel\w*|kRuntimeInfoAbi\w*",
+    re.IGNORECASE,
+)
+MRT_REMAP_TRIGGER_RE = re.compile(r"BuildMrtRemap|mrt_remap")
+EXPORT_RT_SYM_RE = re.compile(r"ExportRenderTarget")
+
+ABI_CRITICAL_TUS = (
+    ("vk_pipeline_cache", "vk_pipeline_cache.cpp.o"),
+    ("export", "export.cpp.o"),
+    ("spirv_emit_context", "spirv_emit_context.cpp.o"),
+    ("vk_graphics_pipeline", "vk_graphics_pipeline.cpp.o"),
+)
+ABI_MTIME_PREFIXES = (
+    "src__shader_recompiler__",
+    "src__video_core__renderer_vulkan__",
+)
+
+
+def _parse_ar_members(data):
+    """Parse a GNU ar archive into a list of (name, mtime_int, payload_bytes)."""
+    if not data.startswith(AR_MAGIC):
+        raise ValueError("not a GNU ar archive (missing !<arch>\\n magic)")
+    pos = len(AR_MAGIC)
+    long_names = b""
+    members = []
+    n = len(data)
+    while pos + 60 <= n:
+        hdr = data[pos:pos + 60]
+        if hdr[58:60] != b"`\n":
+            raise ValueError("corrupt ar member header at offset 0x%x" % pos)
+        raw_name = hdr[0:16].decode("latin-1")
+        mtime_str = hdr[16:28].decode("latin-1").strip()
+        size_str = hdr[48:58].decode("latin-1").strip()
+        mtime = int(mtime_str) if mtime_str else 0
+        size = int(size_str)
+        payload_start = pos + 60
+        payload_end = payload_start + size
+        if payload_end > n:
+            raise ValueError("truncated ar member payload at offset 0x%x" % pos)
+        payload = data[payload_start:payload_end]
+        pos = payload_end + (size & 1)
+
+        if raw_name.startswith("//"):
+            long_names = payload
+            continue
+        if raw_name.startswith("/ ") or raw_name.startswith("/SYM64/"):
+            continue
+        if raw_name.startswith("/"):
+            off = int(raw_name[1:].strip())
+            end = long_names.find(b"/\n", off)
+            if end == -1:
+                end = long_names.find(b"\n", off)
+            name = long_names[off:end].decode("utf-8", errors="replace") if end != -1 else raw_name.strip()
+        else:
+            name = raw_name.strip().rstrip("/")
+        members.append((name, mtime, payload))
+    return members
+
+
+def _read_elf_symbols_and_code(data):
+    """Parse ELF64 LE symbol table and section table from raw bytes.
+
+    Returns (defined_map, undef_set, sections) where defined_map maps
+    symbol name -> (shndx, st_value, st_size).
+    """
+    if len(data) < 64 or data[:4] != b"\x7fELF" or data[4] != 2 or data[5] != 1:
+        raise ValueError("not a 64-bit little-endian ELF object")
+    e_type, e_machine = struct.unpack_from("<HH", data, 16)
+    e_shoff = struct.unpack_from("<Q", data, 40)[0]
+    e_shentsize, e_shnum = struct.unpack_from("<HH", data, 58)
+    sections = []
+    if e_shoff and e_shnum and e_shentsize >= 64:
+        for i in range(e_shnum):
+            off = e_shoff + i * e_shentsize
+            if off + 64 > len(data):
+                break
+            fields = struct.unpack_from("<IIQQQQIIQQ", data, off)
+            sections.append({
+                "type": fields[1],
+                "flags": fields[2],
+                "addr": fields[3],
+                "offset": fields[4],
+                "size": fields[5],
+                "link": fields[6],
+                "entsize": fields[9],
+            })
+    defined = {}
+    undef = set()
+    for s in sections:
+        if s["type"] not in (SHT_SYMTAB, SHT_DYNSYM):
+            continue
+        entsize = s["entsize"] or 24
+        strtab_idx = s["link"]
+        if strtab_idx >= len(sections):
+            continue
+        strtab = sections[strtab_idx]
+        s_off, s_sz = strtab["offset"], strtab["size"]
+        for off in range(s["offset"], s["offset"] + s["size"], entsize):
+            if off + 24 > len(data):
+                break
+            st_name, _st_info, _st_other, st_shndx, st_value, st_size = struct.unpack_from("<IBBHQQ", data, off)
+            if st_name == 0 or st_name >= s_sz:
+                continue
+            end = data.find(b"\x00", s_off + st_name, s_off + s_sz)
+            if end == -1:
+                continue
+            name = data[s_off + st_name:end].decode("utf-8", errors="replace")
+            if st_shndx == 0:
+                undef.add(name)
+            else:
+                defined[name] = (st_shndx, st_value, st_size)
+    return defined, undef, sections, e_type
+
+
+def _extract_symbol_words(data, sections, e_type, sym_tuple):
+    """Return tuple of AArch64 32-bit instruction words for a defined symbol."""
+    shndx, st_value, st_size = sym_tuple
+    if shndx == 0 or shndx >= len(sections) or st_size < 4:
+        return ()
+    sec = sections[shndx]
+    if e_type == 1:  # ET_REL: st_value is offset inside section
+        file_off = sec["offset"] + st_value
+    else:            # ET_DYN / ET_EXEC: st_value is virtual address
+        file_off = sec["offset"] + (st_value - sec["addr"])
+    if file_off < 0 or file_off + st_size > len(data):
+        return ()
+    count = st_size // 4
+    return struct.unpack_from("<%dI" % count, data, file_off)
+
+
+def _check_export_render_target_mrt_remap(words):
+    """Verify AArch64 machine code of ExportRenderTarget applies mrt_remap[8].
+
+    Legacy layout (without mrt_remap):
+      - reads dual_source_blending at offset 241 (0xF1): ldrb wN, [xM, #241]
+      - indexes color_buffers directly at offset 0xAC: add xN, xM, #0xac
+      - no indexed byte load from mrt_remap and no cb >= 8 bounds guard.
+    Remapped layout (with mrt_remap[8] at 0xAC):
+      - indexed byte load (ldrb wN, [xM, xK, ...]) or dual_source_blending at #249 / color_buffers at #0xB4
+      - bounds check cb >= 8 (cmp w/x, #7 or #8, or tst/tbnz/tbz on upper bits).
+    """
+    if not words:
+        return False, "ExportRenderTarget has empty code"
+    has_legacy_dsb_241 = False
+    has_new_dsb_249 = False
+    has_new_cb_b4 = False
+    has_indexed_ldrb = False
+    has_cb_bounds_8 = False
+    for w in words:
+        # ldrb wT, [xN, #241] (unsigned imm12=241 -> 0x3943c400, mask 0xfffffc00)
+        if (w & 0xfffffc00) == 0x3943c400:
+            has_legacy_dsb_241 = True
+        # ldrb wT, [xN, #249] (unsigned imm12=249 -> 0x3943e400, mask 0xfffffc00)
+        if (w & 0xfffffc00) == 0x3943e400:
+            has_new_dsb_249 = True
+        # add xD, xN, #0xb4 (imm12=0xb4 -> 0x9102d000, mask 0xfffffc00)
+        if (w & 0xfffffc00) == 0x9102d000:
+            has_new_cb_b4 = True
+        # ldrb wT, [xN, xM/wM, ...] (register offset: bits 31..21 = 00111000011, bit 11..10 = 10)
+        if (w & 0xffe00c00) == 0x38600800:
+            has_indexed_ldrb = True
+        # cmp wN/xN, #7 (imm12=7) or #8 (imm12=8): subs wzr/xzr, Rn, #imm
+        if (w & 0x7ffffc1f) in (0x71001c1f, 0x7100201f):
+            has_cb_bounds_8 = True
+        # tst wN, #0xfffffff8 (immr=0x1d, imms=0x1c -> 0x721d701f) or tbnz/tbz bit >= 3
+        if (w & 0x7ffffc1f) == 0x721d701f:
+            has_cb_bounds_8 = True
+
+    if has_legacy_dsb_241 and not (has_indexed_ldrb and has_cb_bounds_8):
+        return False, "ExportRenderTarget uses legacy RuntimeInfo layout (ldrb #241, no mrt_remap/cb>=8 guard)"
+    if (has_indexed_ldrb or has_new_cb_b4 or has_new_dsb_249) and has_cb_bounds_8:
+        return True, "ExportRenderTarget applies mrt_remap (indexed_ldrb=%s cb_b4=%s dsb_249=%s bounds_8=%s)" % (
+            has_indexed_ldrb, has_new_cb_b4, has_new_dsb_249, has_cb_bounds_8
+        )
+    return False, "ExportRenderTarget missing mrt_remap lookup or cb>=8 guard (indexed_ldrb=%s cb_b4=%s bounds_8=%s)" % (
+        has_indexed_ldrb, has_new_cb_b4, has_cb_bounds_8
+    )
+
+
+def check_videocore_archive(path, require_mrt_remap=False):
+    """Check a libshadps4_videocore_sw2.a archive for ABI/ODR consistency."""
+    findings = []
+    try:
+        with open(path, "rb") as f:
+            data = f.read()
+        members = _parse_ar_members(data)
+    except (OSError, ValueError) as exc:
+        return [_fail("ar", str(exc))]
+
+    has_mrt_remap = bool(require_mrt_remap)
+    tu_sentinels = {}
+    tu_mtimes = {}
+    export_rt_code = None
+    export_tu_found = False
+
+    scoped_zero = []
+    scoped_nonzero = []
+
+    for name, mtime, payload in members:
+        if any(name.startswith(pref) for pref in ABI_MTIME_PREFIXES):
+            if mtime == 0:
+                scoped_zero.append(name)
+            else:
+                scoped_nonzero.append(name)
+
+        if not payload.startswith(b"\x7fELF"):
+            continue
+        try:
+            defined, undef, sections, e_type = _read_elf_symbols_and_code(payload)
+        except ValueError:
+            continue
+
+        all_syms = set(defined.keys()) | undef
+        if not has_mrt_remap and any(MRT_REMAP_TRIGGER_RE.search(s) for s in all_syms):
+            has_mrt_remap = True
+
+        for tu_key, suffix in ABI_CRITICAL_TUS:
+            if name.endswith(suffix):
+                sentinels = sorted({s for s in all_syms if ABI_SENTINEL_RE.search(s)})
+                tu_sentinels[tu_key] = sentinels
+                tu_mtimes[tu_key] = mtime
+                if tu_key == "export":
+                    export_tu_found = True
+                    for sym_name, sym_info in defined.items():
+                        if EXPORT_RT_SYM_RE.search(sym_name):
+                            export_rt_code = _extract_symbol_words(payload, sections, e_type, sym_info)
+                            break
+
+    # 1. Mixed 1970 (mtime==0) vs rebuilt objects in shader_recompiler / renderer_vulkan when mrt_remap present.
+    if has_mrt_remap:
+        if scoped_zero and scoped_nonzero:
+            sample = ", ".join(scoped_zero[:4])
+            findings.append(_fail(
+                "ar-abi-mtime",
+                "mixed 1970 (mtime=0) objects (%d) with rebuilt objects (%d) under shader_recompiler/renderer_vulkan with mrt_remap (e.g. %s)"
+                % (len(scoped_zero), len(scoped_nonzero), sample),
+            ))
+        else:
+            findings.append(_pass(
+                "ar-abi-mtime",
+                "no 1970/rebuilt mtime mix under shader_recompiler/renderer_vulkan (zero=%d nonzero=%d)"
+                % (len(scoped_zero), len(scoped_nonzero)),
+            ))
+    else:
+        findings.append(_pass(
+            "ar-abi-mtime",
+            "mrt_remap not active; archive mtime mix check passed (zero=%d nonzero=%d)"
+            % (len(scoped_zero), len(scoped_nonzero)),
+        ))
+
+    # 2. Identical ABI sentinel symbols across vk_pipeline_cache, export, spirv_emit_context, vk_graphics_pipeline.
+    present_tus = sorted(tu_sentinels.keys())
+    any_sentinel = any(tu_sentinels[k] for k in present_tus)
+    if any_sentinel:
+        ref_key = present_tus[0]
+        ref_val = tu_sentinels[ref_key]
+        mismatches = [
+            "%s=%s" % (k, tu_sentinels[k])
+            for k in present_tus
+            if tu_sentinels[k] != ref_val
+        ]
+        if mismatches:
+            findings.append(_fail(
+                "abi-sentinels",
+                "ABI sentinel mismatch across critical TUs (ref %s=%s; diffs: %s)"
+                % (ref_key, ref_val, "; ".join(mismatches)),
+            ))
+        else:
+            findings.append(_pass(
+                "abi-sentinels",
+                "identical ABI sentinels %s across %s" % (ref_val, ", ".join(present_tus)),
+            ))
+    elif has_mrt_remap:
+        stale_tus = [k for k in present_tus if tu_mtimes.get(k, 0) == 0]
+        if stale_tus:
+            findings.append(_fail(
+                "abi-sentinels",
+                "mrt_remap active without uniform ABI sentinels and 1970 critical TU(s): %s"
+                % ", ".join(stale_tus),
+            ))
+        else:
+            findings.append(_pass(
+                "abi-sentinels",
+                "no conflicting ABI sentinels across %s" % (", ".join(present_tus) or "none"),
+            ))
+    else:
+        findings.append(_pass("abi-sentinels", "no ABI sentinel mismatch"))
+
+    # 3. Real MRT remap presence in ExportRenderTarget when mrt_remap is active.
+    if has_mrt_remap:
+        if not export_tu_found:
+            findings.append(_fail("mrt-remap-export", "mrt_remap active but export.cpp.o not found in archive"))
+        elif export_rt_code is None:
+            findings.append(_fail("mrt-remap-export", "mrt_remap active but ExportRenderTarget symbol not found in export.cpp.o"))
+        else:
+            ok, detail = _check_export_render_target_mrt_remap(export_rt_code)
+            findings.append(_pass("mrt-remap-export", detail) if ok else _fail("mrt-remap-export", detail))
+    else:
+        findings.append(_skip("mrt-remap-export", "mrt_remap not active in archive"))
+
+    return findings
+
+
 # --- CLI ---------------------------------------------------------------------
 
 def _sniff_kind(path):
@@ -527,13 +856,17 @@ def _sniff_kind(path):
         return "nro"
     if ext == ".elf":
         return "elf"
+    if ext == ".a":
+        return "ar"
     with open(path, "rb") as f:
         head = f.read(0x20)
+    if head[:8] == AR_MAGIC:
+        return "ar"
     if head[:4] == b"\x7fELF":
         return "elf"
     if head[0x10:0x14] == NRO_MAGIC:
         return "nro"
-    raise ValueError("%s: unrecognized file (expected .nro or .elf)" % path)
+    raise ValueError("%s: unrecognized file (expected .nro, .elf or .a)" % path)
 
 
 def main(argv=None):
@@ -554,7 +887,12 @@ def main(argv=None):
             any_fail = True
             continue
 
-        findings = check_nro(path, title=args.title, author=args.author, version=args.version) if kind == "nro" else check_elf(path)
+        if kind == "nro":
+            findings = check_nro(path, title=args.title, author=args.author, version=args.version)
+        elif kind == "ar":
+            findings = check_videocore_archive(path)
+        else:
+            findings = check_elf(path)
         for f in findings:
             print("  %-4s  %-12s  %s" % (f.verdict, f.name, f.detail))
             if f.verdict == "FAIL":

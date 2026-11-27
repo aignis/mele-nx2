@@ -19,6 +19,7 @@ extern "C" {
 void lift_overlay_get_hud_lines(char*, size_t) __attribute__((weak));
 unsigned lift_overlay_hud_mode(void) __attribute__((weak));
 unsigned lift_overlay_revision(void) __attribute__((weak));
+unsigned lift_overlay_is_open(void) __attribute__((weak));
 uint64_t lift_overlay_clk_gpu_mhz(void) __attribute__((weak));
 }
 // T377: CPU = current presentation core busy time from Horizon idle ticks;
@@ -40,8 +41,8 @@ static constexpr uint32_t kPadX = 8;
 static constexpr uint32_t kPadY = 6;
 static constexpr uint32_t kMarginX = 16;
 static constexpr uint32_t kMarginY = 16;
-static constexpr uint32_t kMaxHudW = kMaxChars * kGlyphAdvance * kScaleDefault + 2 * kPadX; // maximum width
-static constexpr uint32_t kMaxHudH = (kGlyphH + 2) * kScaleDefault * kMaxLines + 2 * kPadY;                   // 33 px
+static constexpr uint32_t kMaxHudW = 1024; // maximum width
+static constexpr uint32_t kMaxHudH = 2160;                   // 33 px
 static constexpr size_t kStagingBytes = static_cast<size_t>(kMaxHudW) * kMaxHudH * 4u;      // fixed allocation at HUD creation
 static constexpr uint64_t kUpdatePeriodNs = 1'000'000'000ull;                                 // 1 Hz
 
@@ -169,7 +170,7 @@ inline void PackPixel(uint8_t* dst, uint8_t r, uint8_t g, uint8_t b, uint8_t a, 
     }
 }
 
-inline void RasterizeBanner(uint8_t* dst, const HudRect& rect, const char* text, bool is_bgra) {
+inline void RasterizeBanner(uint8_t* dst, const HudRect& rect, const char* text, bool is_bgra, bool panel = false) {
     if (!dst || !rect.valid || !text) return;
     // Fill solid dark background with subtle 1px border for legibility over dark or bright frames.
     for (uint32_t y = 0; y < rect.h; ++y) {
@@ -177,11 +178,9 @@ inline void RasterizeBanner(uint8_t* dst, const HudRect& rect, const char* text,
         for (uint32_t x = 0; x < rect.w; ++x) {
             const bool border = border_y || (x == 0 || x + 1 == rect.w);
             uint8_t* p = dst + (static_cast<size_t>(y) * rect.w + x) * 4u;
-            if (border) {
-                PackPixel(p, 72, 84, 98, 255, is_bgra);
-            } else {
-                PackPixel(p, 12, 14, 18, 255, is_bgra);
-            }
+            if (panel) { if (x+1==rect.w) PackPixel(p,45,51,64,255,is_bgra); else PackPixel(p,22,24,30,255,is_bgra); }
+            else if (border) PackPixel(p,72,84,98,255,is_bgra);
+            else PackPixel(p,12,14,18,255,is_bgra);
         }
     }
 
@@ -191,8 +190,9 @@ inline void RasterizeBanner(uint8_t* dst, const HudRect& rect, const char* text,
         if (*start=='>') {
             const uint32_t top=kPadY+row*(kGlyphH+2)*rect.scale;
             for(uint32_t y=top;y<std::min(rect.h,top+(kGlyphH+2)*rect.scale);++y)
-                for(uint32_t x=1;x+1<rect.w;++x) PackPixel(dst+(size_t(y)*rect.w+x)*4,24,64,130,255,is_bgra);
+                for(uint32_t x=1;x+1<rect.w;++x) { if(panel && x<5) PackPixel(dst+(size_t(y)*rect.w+x)*4,59,130,246,255,is_bgra); else if(panel) PackPixel(dst+(size_t(y)*rect.w+x)*4,37,43,55,255,is_bgra); else PackPixel(dst+(size_t(y)*rect.w+x)*4,24,64,130,255,is_bgra); }
         }
+        if(panel && row>=2) {const uint32_t y=kPadY+(row+1)*(kGlyphH+2)*rect.scale-1; if(y<rect.h)for(uint32_t x=5;x+1<rect.w;++x)PackPixel(dst+(size_t(y)*rect.w+x)*4,36,41,52,255,is_bgra);}
         const char* next=std::strchr(start,'\n'); if(!next)break; start=next+1;
     }
     const size_t len = std::strlen(text);
@@ -215,11 +215,17 @@ inline void RasterizeBanner(uint8_t* dst, const HudRect& rect, const char* text,
                         const uint32_t px = base_x + gx * rect.scale + sx;
                         if (px >= rect.w) continue;
                         uint8_t* p = dst + (static_cast<size_t>(py) * rect.w + px) * 4u;
-                        PackPixel(p, selected?255:140, 255, selected?40:150, 255, is_bgra);
+                        if(panel) PackPixel(p,245,247,250,255,is_bgra); else PackPixel(p, selected?255:140, 255, selected?40:150, 255, is_bgra);
                     }
                 }
             }
         }
+    }
+    if(panel) {
+        const uint32_t yline=rect.h>36?rect.h-36:0;
+        for(uint32_t x=1;x+1<rect.w;++x) PackPixel(dst+(size_t(yline)*rect.w+x)*4,36,41,52,255,is_bgra);
+        const char* footer="ARRIBA ABAJO   A ELEGIR   B VOLVER";
+        for(uint32_t c=0;footer[c];++c) { const uint8_t* glyph=GlyphRows(footer[c]); for(uint32_t gy=0;gy<7;++gy)for(uint32_t gx=0;gx<5;++gx)if((glyph[gy]>>(4-gx))&1u)for(uint32_t sy=0;sy<rect.scale;++sy)for(uint32_t sx=0;sx<rect.scale;++sx){uint32_t x=8+(c*6+gx)*rect.scale+sx,y=yline+5+gy*rect.scale+sy;if(x<rect.w-1&&y<rect.h)PackPixel(dst+(size_t(y)*rect.w+x)*4,245,247,250,255,is_bgra);}}
     }
 }
 
@@ -304,7 +310,7 @@ struct State {
                 text[sizeof text - 1] = 0;
                 // Empty facade output means hidden HUD and closed menu.
                 if (*text) {
-                    const bool menu_open = std::strstr(text, "\nMENU ") != nullptr;
+                    const bool menu_open = lift_overlay_is_open && lift_overlay_is_open();
                     T8DiagBreakdown b{};
                     t8_diag_get_breakdown(&b);
                     auto append = [&](const char* value) {
@@ -312,13 +318,6 @@ struct State {
                         std::snprintf(text + used, sizeof text - used, "\n%s", value);
                     };
                     char extra[256];
-                    std::snprintf(extra,sizeof extra,"gpu_ms %.2f",b.gpu_ms); append(extra);
-                    if (!std::strstr(text,"clk_gpu_mhz")) {
-                        if(lift_overlay_clk_gpu_mhz) std::snprintf(extra,sizeof extra,"clk_gpu_mhz %llu",(unsigned long long)lift_overlay_clk_gpu_mhz());
-                        else std::snprintf(extra,sizeof extra,"clk_gpu_mhz --");
-                        append(extra);
-                    }
-                    if (!std::strstr(text,"rc=")) append("APM rc --");
                     if (b.shaders_compiling) {
                         std::snprintf(extra, sizeof extra, "SHADERS (%llu)", (unsigned long long)b.shaders_compiling);
                         append(extra);
@@ -337,9 +336,10 @@ struct State {
                 else cols = std::min(cols + 1, kMaxChars);
             }
             max_cols = std::max(max_cols, cols);
-            cached_rect = *text ? ComputeRect(extent, max_cols, std::min(lines, kMaxLines)) : HudRect{};
+            const bool panel=lift_overlay_is_open && lift_overlay_is_open();
+            cached_rect = *text ? (panel ? HudRect{0,0,std::min(kMaxHudW,extent.width*28/100),std::min(kMaxHudH,extent.height),extent.height>=1000?2u:1u,true} : ComputeRect(extent, max_cols, std::min(lines,kMaxLines))) : HudRect{};
             if (cached_rect.valid) {
-                RasterizeBanner(mapped_staging, cached_rect, text, is_bgra);
+                RasterizeBanner(mapped_staging, cached_rect, text, is_bgra, panel);
                 rasterized = true;
             }
             dirty = false;
