@@ -1,0 +1,17 @@
+PASS injected range overflow / use-after-destroy / generation reuse / destroy-pending / unknown handle
+T55_CPU snapshot=1 capacity=2048 bytes=835640 total=10 kept=10 overwritten=0 output_omitted=0 contention_lost=0 table_full=0 attempts=11 cost_ns=5175 frozen=1 order=newest_first gpu_prefix_proof=0
+T55_ROW ordinal=10 ns=119654184706619 kind=3 name=use queue=7 tick=12 object=123 generation=2 last_user=12 completed=10 fault=10 words=1,ffffffffffffffff,2
+T55_ROW ordinal=9 ns=119654184706511 kind=3 name=use queue=7 tick=11 object=999 generation=1 last_user=0 completed=0 fault=1 words=1,0,1
+T55_ROW ordinal=8 ns=119654184706403 kind=2 name=destroy queue=0 tick=0 object=123 generation=2 last_user=10 completed=10 fault=0 words=1,0
+T55_ROW ordinal=7 ns=119654184706277 kind=6 name=complete_observed queue=7 tick=10 object=0 generation=0 last_user=0 completed=0 fault=0 words=
+T55_ROW ordinal=6 ns=119654184702012 kind=3 name=use queue=7 tick=10 object=123 generation=2 last_user=10 completed=0 fault=4 words=1,0,1
+T55_ROW ordinal=5 ns=119654184701913 kind=1 name=create queue=0 tick=0 object=123 generation=2 last_user=10 completed=0 fault=16 words=1,40
+T55_ROW ordinal=4 ns=119654184701813 kind=3 name=use queue=7 tick=10 object=123 generation=1 last_user=10 completed=0 fault=2 words=1,0,1
+T55_ROW ordinal=3 ns=119654184701705 kind=2 name=destroy queue=0 tick=0 object=123 generation=1 last_user=10 completed=0 fault=16 words=1,0
+T55_ROW ordinal=2 ns=119654184701588 kind=3 name=use queue=7 tick=10 object=123 generation=1 last_user=10 completed=0 fault=8 words=1,3f,2
+T55_ROW ordinal=1 ns=119654184701417 kind=1 name=create queue=0 tick=0 object=123 generation=1 last_user=0 completed=0 fault=0 words=1,40
+
+PASS fatal busy producer finite / no mutable read / post-freeze publication rejected
+T55_CPU snapshot=1 capacity=2048 bytes=835640 total=17037 kept=64 overwritten=14989 output_omitted=1984 contention_lost=142963 table_full=0 attempts=160000 cost_ns=3490541 frozen=1 order=newest_first gpu_prefix_proof=0
+PASS concurrent producers exact accounting / bounded wrap / CPU freeze
+PASS fixed resource capacity reports exhaustion without aliasing

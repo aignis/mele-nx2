@@ -1,0 +1,14 @@
+{
+  "status": "PREPARATORY_ONLY_INCOMPLETE",
+  "base": "3f2590bd",
+  "pc": "standalone CPU ring synthetic range/lifetime/concurrency tests PASS",
+  "switch": "standalone header instantiation compile PASS; NOT uniform video_core build",
+  "missing": [
+    "actual Vulkan command and internal operation hooks",
+    "pipeline/shader and binding snapshots",
+    "submit dependencies and result coverage",
+    "fatal sink integration and full fatal regression",
+    "uniform dependent Switch TU compilation"
+  ],
+  "production_behavior": "unchanged; trace not connected"
+}
