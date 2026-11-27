@@ -70,7 +70,7 @@ class Job:
         self.check(); self.say('Ejecutando '+repr(list(map(str,argv))))
         # File output avoids pipe deadlocks and keeps cancellation responsive.
         with (self.stage/'commands.log').open('ab') as log:
-            proc=subprocess.Popen(list(map(str,argv)),cwd=cwd,stdout=log,stderr=subprocess.STDOUT,**({'creationflags':subprocess.CREATE_NEW_PROCESS_GROUP} if os.name=='nt' else {'start_new_session':True}))
+            proc=subprocess.Popen(list(map(str,argv)),cwd=cwd,stdout=log,stderr=subprocess.STDOUT,env=getattr(self,'env',None),**({'creationflags':subprocess.CREATE_NEW_PROCESS_GROUP} if os.name=='nt' else {'start_new_session':True}))
             try:
                 while proc.poll() is None:
                     self.check(); time.sleep(.1)

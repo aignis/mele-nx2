@@ -10,6 +10,7 @@ import os
 from pathlib import Path, PurePosixPath
 import shutil
 import subprocess
+import struct
 import sys
 import tarfile
 import uuid
@@ -39,6 +40,19 @@ def identify(job, stage):
     return bank,{'canonical_sha256':CANONICAL_SHA,'b1_image_sha256':BANK_SHA,
       'different_import_bytes':differences,'synthetic_tail_bytes':len(original)-len(unbound),
       'comparison':'All mapped bytes identical outside verified pending import slots; complete canonical hash pinned; sealed B1 image retained'}
+
+def verify_linked_filelist(elf, index):
+    nm=subprocess.check_output(['/opt/devkitpro/devkitA64/bin/aarch64-none-elf-nm','--defined-only',str(elf)],text=True)
+    symbols={line.split()[-1]:int(line.split()[0],16) for line in nm.splitlines() if len(line.split())==3 and line.split()[-1] in {'filelist_start','filelist_end'}}
+    require(len(symbols)==2,'Faltan s?mbolos filelist en ELF')
+    start,end=symbols['filelist_start'],symbols['filelist_end'];data=elf.read_bytes()
+    phoff=struct.unpack_from('<Q',data,32)[0];size,count=struct.unpack_from('<HH',data,54)
+    for i in range(count):
+        kind,flags,offset,va,pa,fs,ms,alignment=struct.unpack_from('<IIQQQQQQ',data,phoff+i*size)
+        if kind==1 and va<=start<=end<=va+fs:
+            require(data[offset+start-va:offset+end-va]==index.read_bytes(),'ELF contiene un filelist distinto del dump')
+            return
+    raise Blocked('Filelist fuera de segmentos ELF')
 
 def relink(job, stage, resources=RESOURCE, receipt=RECEIPT):
     stage=Path(stage).resolve();job.cancel_file=stage/'cancel.request'
@@ -76,6 +90,7 @@ def relink(job, stage, resources=RESOURCE, receipt=RECEIPT):
     finally:os.environ.clear();os.environ.update(previous)
     nro=src/'dist'/(target+'.nro');elf=build/(target+'-nx2.elf')
     header=nro.read_bytes()[:0x60];build_id=header[0x40:0x50].hex()
+    verify_linked_filelist(elf,stage/'filelist.txt')
     job.run([sys.executable,src/'scripts/check_nro.py',lib,elf,nro,'--expected-build-id',build_id],src)
     job.run([sys.executable,src/'scripts/t149_check_run_logs.py','--elf',elf],src)
     job.run([sys.executable,src/'scripts/e2_audit_09_isa.py',elf,work/'isa.json'],src)
@@ -91,7 +106,7 @@ def relink(job, stage, resources=RESOURCE, receipt=RECEIPT):
     shutil.copyfile(nro,stage/'linked'/nro.name);shutil.copyfile(bank,stage/'guest_image.runtime.bin')
     result={'status':'linked_verified','identity':identity,'work':str(work),'build_id':build_id,
       'nro_name':nro.name,'nro_sha256':job.digest(nro),'filelist_sha256':job.digest(build/'filelist.txt'),
-      'checks':['check_nro','run-link','ISA','B1 QEMU seed 101'],
+      'checks':['exact_embedded_filelist','check_nro','run-link','ISA','B1 QEMU seed 101'],
       'qemu_scope':'Retained sealed CPU/runtime bank; regenerated filelist checked at link, physical GPU not tested',
       'preparer_sha256':job.digest(Path(__file__)),
       'source_commit':revision}
@@ -108,6 +123,7 @@ def prepare_windows(job,dump,destination,resources,go,receipt):
     require(not any('cache' in s.lower() or s.startswith('nro-staging') for s in destination.parts),'Destino protegido')
     job.stage=destination.parent/('.prepare-'+uuid.uuid4().hex);job.stage.mkdir()
     job.log=(job.stage/'prepare.log').open('w',encoding='utf-8')
+    job.env=dict(os.environ,GOCACHE=str(job.stage/'go-cache'),GOMODCACHE=str(job.stage/'go-modcache'))
     report={'status':'in_progress','shaders':SHADERS,'files':{},'stages':{}}
     try:
         job.say(SHADERS);job.check()
