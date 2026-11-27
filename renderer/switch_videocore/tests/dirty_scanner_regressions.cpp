@@ -715,6 +715,7 @@ void test_same_4k_page_clobber_parity(Env& e) {
     });
     std::memset(reinterpret_cast<void*>(resB), 0x88, 256);
     e.on_gpu([&] {
+        e.rasterizer->GetDirtyScanner().NotifyWrite(resB,256);
         e.rasterizer->GetDirtyScanner().AdvanceGen();
         (void)e.rasterizer->GetBufferCache().ObtainBuffer(resB, 256, false);
     });
@@ -798,6 +799,38 @@ void test_gpu_image_no_cpu_reupload(Env& e) {
     std::fprintf(stderr,"PASS gpu_image_no_cpu_reupload_and_gpu_alias\n");
 }
 
+void test_write_bitmap(Env& e) {
+    const VAddr p=e.arena_base+0x00e10000;
+    e.rasterizer->MapMemory(p,8192);
+    std::memset(reinterpret_cast<void*>(p),0x51,8192);
+    e.on_gpu([&]{
+        auto& ds=e.rasterizer->GetDirtyScanner();
+        T8::Diag::options[T8_DIAG_HASH]=T8_HASH_TRACKED;
+        ds.Scan(p,8192);auto c=ds.GetTotalCounters();
+        ds.AdvanceFrame();ds.Scan(p,8192);
+        check(ds.GetTotalCounters().bytes_hashed==c.bytes_hashed,"clean bitmap rehashed");
+        // Two pages of one word must survive independently, including an unaligned range.
+        ds.NotifyWrite(p+4095,2);ds.Scan(p,4096);ds.Scan(p+4096,4096);
+        check(ds.GetTotalCounters().bytes_hashed==c.bytes_hashed+8192,"dirty bits lost in shared word");
+        c=ds.GetTotalCounters();
+        std::thread writer([&]{reinterpret_cast<u8*>(p)[0]=0x67;ds.NotifyWrite(p,1);});writer.join();
+        ds.ScanImage(998,p,4096);auto h=ds.InspectEntryForTest(p)->hash;
+        check(ds.GetTotalCounters().bytes_hashed==c.bytes_hashed+4096,"cross-thread dirty bit lost");
+        ds.NotifyWrite(p,1);ds.ScanImage(998,p,4096);
+        check(ds.GetTotalCounters().bytes_hashed==c.bytes_hashed+8192,"same-image dirty notification deduplicated away");
+        reinterpret_cast<u8*>(p)[0]=0x79; // no notification: safety revalidation must catch it
+        for(unsigned n=0;n<VideoCore::DirtyScanner::SafetyFrames;n++) ds.AdvanceFrame();
+        ds.Scan(p,4096);check(ds.InspectEntryForTest(p)->hash!=h,"periodic direct-write recheck missing");
+        c=ds.GetTotalCounters();ds.NotifyExternalChange();ds.Scan(p,8192);
+        check(ds.GetTotalCounters().bytes_hashed==c.bytes_hashed+8192,"broad invalidation ignored");
+        ds.OnUnmap(p,4096);ds.Scan(p,4096);
+        check(ds.InspectEntryForTest(p)->state==VideoCore::DirtyScanner::PageState::KNOWN,"tracked remap not initialized");
+        // Restore baseline semantics for the existing full suite.
+        T8::Diag::options[T8_DIAG_HASH]=T8_HASH_SCOPED;
+    });
+    std::fprintf(stderr,"PASS tracked_bitmap_clean_dirty_range_thread_periodic_unmap\n");
+}
+
 void test_general_shaderwrite_barriers(Env& e) {
     e.on_gpu([&] {
         const auto target_mask = Vulkan::SelectForceGeneralAccessMask(true);
@@ -853,6 +886,7 @@ int main() {
     std::setvbuf(stdout, nullptr, _IONBF, 0);
     std::setvbuf(stderr, nullptr, _IONBF, 0);
     try {
+        T8::Diag::options[T8_DIAG_HASH]=T8_HASH_SCOPED;
         Env env;
         test_b1_case1(env);
         test_b1_case2(env);
@@ -867,9 +901,19 @@ int main() {
         test_unmap_remap(env);
         test_unmap_scope(env);
         test_same_4k_page_clobber_parity(env);
+        // Run the tracked parity assertion before the deliberate unmapped-page
+        // negative fixture increments the lifetime anomaly counter.
+        T8::Diag::options[T8_DIAG_HASH]=T8_HASH_TRACKED;
+        test_same_4k_page_clobber_parity(env);
+        T8::Diag::options[T8_DIAG_HASH]=T8_HASH_SCOPED;
         test_is_mapped_false(env);
         test_gpu_image_no_cpu_reupload(env);
         test_general_shaderwrite_barriers(env);
+        test_write_bitmap(env);
+        // Exercise the complete coherence suite again with tracking active.
+        T8::Diag::options[T8_DIAG_HASH]=T8_HASH_TRACKED;
+        test_gpu_image_no_cpu_reupload(env);
+        T8::Diag::options[T8_DIAG_HASH]=T8_HASH_SCOPED;
         std::fprintf(stderr, "ALL_DIRTY_SCANNER_REGRESSIONS_PASS\n");
         Common::Log::Flush();
         std::fflush(nullptr);

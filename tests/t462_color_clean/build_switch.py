@@ -71,7 +71,7 @@ base=Path('/home/icasula/e1-t408-nro40/libshadps4_videocore_sw2.a')
 members=subprocess.check_output([ar,'t',str(base)],text=True).splitlines()
 selected=[m for m in members if m.startswith(('src__shader_recompiler__','src__video_core__renderer_vulkan__')) or m.startswith(('src__video_core__texture_cache__','src__video_core__buffer_cache__')) or 'liverpool.cpp.o' in m]
 backend_member=next(m for m in members if m.endswith('backend.cpp.o') and not m.startswith('src__shader'))
-selected += [backend_member,'t8_diag_switches.cpp.o','platform.o','src__video_core__cache_storage.cpp.o']
+selected += ['src__video_core__page_manager.cpp.o',backend_member,'t8_diag_switches.cpp.o','platform.o','src__video_core__cache_storage.cpp.o']
 shutil.copy2(repo/'renderer/switch_videocore/platform.cpp',tree/'platform.cpp')
 def build(m):
  src=tree/('backend.cpp' if m==backend_member else 'platform.cpp' if m=='platform.o' else '/'.join(m[:-2].split('__')[1:]) if m.startswith('src__') else m[:-2]);obj=out/m

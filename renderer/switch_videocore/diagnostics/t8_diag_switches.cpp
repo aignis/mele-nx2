@@ -16,11 +16,12 @@ const char* lift_session_build(void) __attribute__((weak));
 void t8_diag_capture_pm4_one_frame(void) __attribute__((weak));
 void t8_diag_reset(void) {
  for (auto& option:T8::Diag::options) option.store(0,std::memory_order_relaxed);
+ T8::Diag::options[T8_DIAG_HASH].store(T8_HASH_TRACKED,std::memory_order_relaxed);
  ++T8::Diag::hash_revision;
  T8::Diag::frame.store(0);
 }
 int t8_diag_set(uint32_t option,uint32_t value) {
- constexpr uint32_t counts[]={2,4,2,3};
+ constexpr uint32_t counts[]={2,5,2,3};
  if(option>=4 || value>=counts[option]) return -1;
  auto old=T8::Diag::options[option].exchange(value,std::memory_order_relaxed);
  if(option==T8_DIAG_HASH && old!=value) T8::Diag::hash_revision.fetch_add(1,std::memory_order_release);

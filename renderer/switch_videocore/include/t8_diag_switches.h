@@ -6,7 +6,7 @@ extern "C" {
 #endif
 enum T8DiagOption { T8_DIAG_EOP, T8_DIAG_HASH, T8_DIAG_COMPUTE, T8_DIAG_GC };
 enum T8DiagEop { T8_EOP_DEFERRED, T8_EOP_FINISH };
-enum T8DiagHash { T8_HASH_SCOPED, T8_HASH_FULL, T8_HASH_SAMPLED, T8_HASH_OFF };
+enum T8DiagHash { T8_HASH_SCOPED, T8_HASH_FULL, T8_HASH_SAMPLED, T8_HASH_OFF, T8_HASH_TRACKED };
 enum T8DiagCompute { T8_COMPUTE_BASE_ADDR, T8_COMPUTE_RANGE_OVERLAP };
 enum T8DiagGc { T8_GC_DEFAULT, T8_GC_AGGRESSIVE, T8_GC_RELAXED };
 // Times are means per published frame; game_ms is residual frame wall time,
@@ -33,7 +33,7 @@ void t8_diag_capture_pm4_one_frame(void);
 }
 #include <atomic>
 namespace T8::Diag {
-inline std::atomic<uint32_t> options[4]{};
+inline std::atomic<uint32_t> options[4]{0, T8_HASH_TRACKED, 0, 0};
 inline std::atomic<uint64_t> hash_revision{}, frame{}, compiling{};
 inline uint32_t Get(uint32_t option) { return options[option].load(std::memory_order_relaxed); }
 inline uint64_t GcThreshold(uint64_t base) {
