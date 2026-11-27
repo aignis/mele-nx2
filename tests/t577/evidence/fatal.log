@@ -1,0 +1,24 @@
+BASELINE_REPRODUCED concurrent assert truncates before latest submit and all allocations
+PASS mode 0 wrap False latest submit + allocations, bounded newest-first
+PASS mode 0 wrap True latest submit + allocations, bounded newest-first
+PASS mode 1 wrap False latest submit + allocations, bounded newest-first
+PASS mode 1 wrap True latest submit + allocations, bounded newest-first
+PASS mode 2 wrap False latest submit + allocations, bounded newest-first
+PASS mode 2 wrap True latest submit + allocations, bounded newest-first
+PASS mode 3 wrap False latest submit + allocations, bounded newest-first
+PASS mode 3 wrap True latest submit + allocations, bounded newest-first
+PASS mode 4 wrap False latest submit + allocations, bounded newest-first
+PASS mode 4 wrap True latest submit + allocations, bounded newest-first
+PASS mode 5 wrap False latest submit + allocations, bounded newest-first
+PASS mode 5 wrap True latest submit + allocations, bounded newest-first
+PASS mode 6 wrap False latest submit + allocations, bounded newest-first
+PASS mode 6 wrap True latest submit + allocations, bounded newest-first
+PASS both sinks failed, finite return
+PASS both sinks failed, finite return
+PASS mode 8 wrap False latest submit + allocations, bounded newest-first
+PASS mode 8 wrap True latest submit + allocations, bounded newest-first
+PASS held ring lock, finite snapshot failure
+PASS held ring lock, finite snapshot failure
+PASS mode 10 wrap False latest submit + allocations, bounded newest-first
+PASS mode 10 wrap True latest submit + allocations, bounded newest-first
+T537_FATAL_PASS

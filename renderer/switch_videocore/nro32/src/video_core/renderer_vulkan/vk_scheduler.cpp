@@ -19,6 +19,7 @@ extern "C" void t33_fatal(const char*,int32_t);
 #include "video_core/renderer_vulkan/vk_instance.h"
 #include "t514_device_fault.h"
 #include "video_core/renderer_vulkan/vk_scheduler.h"
+#include "t577_progress.h"
 #if ME1_HOST_IMPORT_BUFFERS
 #include "t351_host_import.h"
 #endif
@@ -120,6 +121,8 @@ struct TimestampRing {
     double period{};
     std::array<uint64_t, Slots> ticks{};
     int active = -1;
+    T577::Window* progress{};
+    uint64_t progress_last{},render_hash{};unsigned render_draws{};
 };
 std::mutex timestamp_mutex;
 std::unordered_map<const Scheduler*, TimestampRing> timestamp_rings;
@@ -131,6 +134,10 @@ void InitTimestamps(const Scheduler* scheduler, const Instance& instance) {
     ring.bits = families.at(instance.GetGraphicsQueueFamilyIndex()).timestampValidBits;
     ring.period = physical.getProperties().limits.timestampPeriod;
     ring.device = static_cast<VkDevice>(instance.GetDevice());
+    if constexpr(T577_ENABLE) ring.progress=T577::Allocate();
+    if(ring.progress) ring.progress->Init(ring.device,
+        reinterpret_cast<uint64_t>(static_cast<VkQueue>(instance.GetGraphicsQueue())),
+        VULKAN_HPP_DEFAULT_DISPATCHER.vkCreateEvent);
 #ifndef __SWITCH__
     std::fprintf(stderr,"T469 timestamps valid_bits=%u period_ns=%g\n",ring.bits,ring.period);
 #endif
@@ -163,6 +170,9 @@ void BeginTimestamp(Scheduler* scheduler) {
     std::lock_guard lock(timestamp_mutex);
     auto& ring = timestamp_rings.at(scheduler);
     ring.active = -1;
+    if(ring.progress && !T577::fatal.load(std::memory_order_acquire)) {
+        ring.progress->Poll(VULKAN_HPP_DEFAULT_DISPATCHER.vkGetEventStatus);
+    }
     if (!ring.pool) return;
     for (unsigned i = 0; i < ring.Slots; ++i) {
         if (ring.ticks[i]) continue;
@@ -182,21 +192,40 @@ void EndTimestamp(Scheduler* scheduler, uint64_t tick) {
     ring.ticks[ring.active] = tick;
     ring.active = -1;
 }
+void ProgressMark(Scheduler* scheduler,uint64_t gfx,uint64_t cs) {
+    std::lock_guard lock(timestamp_mutex);
+    auto* w=timestamp_rings.at(scheduler).progress;
+    if(w && !T577::fatal.load(std::memory_order_acquire))
+        w->Mark(static_cast<VkCommandBuffer>(scheduler->CommandBuffer()),scheduler->CurrentTick(),gfx,cs,VULKAN_HPP_DEFAULT_DISPATCHER.vkCmdSetEvent);
+}
 void DestroyTimestamps(Scheduler* scheduler) {
     // Query pool lifetime includes every submitted command referencing it.
     uint64_t last = 0;
     {
         std::lock_guard lock(timestamp_mutex);
         for (auto tick : timestamp_rings.at(scheduler).ticks) last = std::max(last, tick);
+        last=std::max(last,timestamp_rings.at(scheduler).progress_last);
     }
     if (last) scheduler->GetMasterSemaphore()->Wait(last);
     CollectTimestamps(scheduler);
     std::lock_guard lock(timestamp_mutex);
     auto& ring = timestamp_rings.at(scheduler);
     if (ring.pool) VULKAN_HPP_DEFAULT_DISPATCHER.vkDestroyQueryPool(ring.device, ring.pool, nullptr);
+    if(ring.progress) ring.progress->Destroy(VULKAN_HPP_DEFAULT_DISPATCHER.vkDestroyEvent);
     timestamp_rings.erase(scheduler);
 }
 } // namespace
+
+void T577Mark(Scheduler& s,uint64_t gfx,uint64_t cs){if constexpr(T577_ENABLE)ProgressMark(&s,gfx,cs);}
+void T577Draw(Scheduler& s,uint64_t hash){
+    if constexpr(T577_ENABLE) {std::lock_guard lock(timestamp_mutex);auto& r=timestamp_rings.at(&s);
+    if(!r.render_draws)r.render_hash=hash;else if(r.render_hash!=hash)r.render_hash=0;++r.render_draws;}
+}
+void T577RenderEnd(Scheduler& s){
+    if constexpr(T577_ENABLE) {uint64_t hash;unsigned count;
+    {std::lock_guard lock(timestamp_mutex);auto& r=timestamp_rings.at(&s);hash=r.render_hash;count=r.render_draws;r.render_draws=0;r.render_hash=0;}
+    if(count)ProgressMark(&s,hash,0);}
+}
 
 Scheduler::Scheduler(const Instance& instance)
     : instance{instance}, master_semaphore{instance}, command_pool{instance, &master_semaphore} {
@@ -279,6 +308,7 @@ void Scheduler::EndRendering() {
     }
     is_rendering = false;
     current_cmdbuf.endRendering();
+    T577RenderEnd(*this);
     if (T487::Active()) T487::EndRender(*this);
 }
 
@@ -402,6 +432,10 @@ void Scheduler::SubmitExecution(SubmitInfo& info) {
     if (submit_result == vk::Result::eSuccess) T351::Submitted();
     else T351::SubmitFailed(flushed_ranges);
 #endif
+    if(T577_ENABLE && submit_result==vk::Result::eSuccess) {
+        std::lock_guard lock(timestamp_mutex);
+        if(auto* w=timestamp_rings.at(this).progress) {w->submitted=w->used;timestamp_rings.at(this).progress_last=signal_value;}
+    }
     if (submit_result == vk::Result::eErrorDeviceLost) T514::DeviceLost(instance.GetDevice(), instance.GetGraphicsQueue(), "submit");
     if (submit_result == vk::Result::eErrorDeviceLost) t33_fatal("vkQueueSubmit",static_cast<int32_t>(submit_result));
 #ifndef __SWITCH__

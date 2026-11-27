@@ -4,6 +4,7 @@ import subprocess, tempfile, re
 r=Path(__file__).resolve().parents[2]
 source=r/'renderer/switch_videocore/diagnostics/t8_oom_diag.cpp'
 prefix=(r/'tests/t537/test_ring.py').read_text().split('prefix=r"""')[1].split('"""')[0]
+prefix='#include "'+str(r/'renderer/switch_videocore/include/t577_progress.h')+'"\n'+prefix
 def ring(s):
  return s[s.index('#include <mutex>',s.index('extern "C" void t8_oom_report')):].replace('#include "t32_drain.h"','')
 harness=r"""
@@ -46,6 +47,7 @@ int main(int argc,char**argv){
   for(auto &v:t33_rows){auto seq=v.seq;memset(&v,255,sizeof v);v.seq=seq;v.tick=seq;memset(v.bink,'x',47);v.bink[47]=0;}
   for(auto &v:allocations){auto seq=v.seq;memset(&v,255,sizeof v);v.seq=seq;}
  }
+ if(m!=10){auto& w=T577::windows[0];w.queue=7;w.stream=1;w.rows[0]={7,123,1,0x456,0,42};w.initialized.store(true,std::memory_order_release);w.latest.store(1,std::memory_order_release);}
  mode=m;
  if(m==1){
   std::thread a([]{t33_fatal("vkQueueSubmit",-4);});
@@ -82,6 +84,7 @@ with tempfile.TemporaryDirectory() as d:
    if m==7: assert 'T537_DUMP_END' not in data;print('PASS both sinks failed, finite return',flush=True);continue
    if m==9: assert 'snapshot=0' in data;print('PASS held ring lock, finite snapshot failure',flush=True);continue
    assert 'T33_SUBMIT seq=39392 tick=39392 ' in data,(m,w)
+   if m!=10: assert 'T577_PROGRESS stream=1 queue=7 submit=123 id=1' in data,(m,w)
    assert f'T537_ALLOC seq={4200 if w else 17} ' in data,(m,w)
    assert 'T537_DUMP_END submit_latest=39392' in data,(m,w)
    submits=re.findall(r'T33_SUBMIT seq=(\d+) ',data)

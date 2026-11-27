@@ -1,3 +1,5 @@
+#include <cstdint>
+namespace Vulkan { class Scheduler; void T577Mark(Scheduler&, uint64_t, uint64_t); void T577Draw(Scheduler&,uint64_t); }
 #include "t8_diag_switches.h"
 extern "C" void t537_work(int);
 #include "t487_gpu_passes.h"
@@ -255,6 +257,7 @@ void Rasterizer::Draw(bool is_indexed, u32 index_offset) {
         cmdbuf.draw(regs.num_indices, regs.num_instances.NumInstances(), vertex_offset,
                     instance_offset);
     }
+    T577Draw(scheduler,(pipeline->GetStages()[u32(Shader::LogicalStage::Fragment)] ? pipeline->GetStages()[u32(Shader::LogicalStage::Fragment)]->pgm_hash : 0));
     t537_work(0);
     DebugState.IncDrawCall();
 
@@ -331,6 +334,7 @@ void Rasterizer::DrawIndirect(bool is_indexed, VAddr arg_address, u32 offset, u3
         } else {
             cmdbuf.drawIndexedIndirect(buffer->Handle(), base, max_count, stride);
         }
+    T577Draw(scheduler,(pipeline->GetStages()[u32(Shader::LogicalStage::Fragment)] ? pipeline->GetStages()[u32(Shader::LogicalStage::Fragment)]->pgm_hash : 0));
         t537_work(0);
         DebugState.IncDrawCall();
     } else {
@@ -342,6 +346,7 @@ void Rasterizer::DrawIndirect(bool is_indexed, VAddr arg_address, u32 offset, u3
         } else {
             cmdbuf.drawIndirect(buffer->Handle(), base, max_count, stride);
         }
+    T577Draw(scheduler,(pipeline->GetStages()[u32(Shader::LogicalStage::Fragment)] ? pipeline->GetStages()[u32(Shader::LogicalStage::Fragment)]->pgm_hash : 0));
         t537_work(0);
         DebugState.IncDrawCall();
     }
@@ -378,6 +383,7 @@ void Rasterizer::DispatchDirect() {
     if (T487::Active()) T487::BeginCompute(scheduler,cs.pgm_hash,-1);
     cmdbuf.dispatch(cs_program.dim_x, cs_program.dim_y, cs_program.dim_z);
     if (T487::Active()) T487::EndCompute(scheduler);
+    T577Mark(scheduler,0,pipeline->GetStage(Shader::LogicalStage::Compute).pgm_hash);
     t537_work(1);
     DebugState.IncDispatch();
 
@@ -415,6 +421,7 @@ void Rasterizer::DispatchIndirect(VAddr address, u32 offset, u32 size) {
     if (T487::Active()) T487::BeginCompute(scheduler,pipeline->GetStage(Shader::LogicalStage::Compute).pgm_hash,-1);
     cmdbuf.dispatchIndirect(buffer->Handle(), base);
     if (T487::Active()) T487::EndCompute(scheduler);
+    T577Mark(scheduler,0,pipeline->GetStage(Shader::LogicalStage::Compute).pgm_hash);
     t537_work(1);
     DebugState.IncDispatch();
 
