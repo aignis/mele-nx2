@@ -14,7 +14,11 @@ static bool mount[2] = {true,true};
 static bool fail_init, fail_info, fail_mount, fail_send, stress;
 static HidVibrationValue last[2];
 static unsigned idx(HidVibrationDeviceHandle h) { return h.type_value & 1; }
-static void on_hid(void) { assert(pthread_equal(pthread_self(),hid_thread)); }
+extern void test_assert_no_io_lock(void) __attribute__((weak));
+static void on_hid(void) {
+ assert(pthread_equal(pthread_self(),hid_thread));
+ if(test_assert_no_io_lock) test_assert_no_io_lock();
+}
 Result hidInitializeVibrationDevices(HidVibrationDeviceHandle* h,s32 n,HidNpadIdType id,HidNpadStyleTag style) {
  on_hid(); ++init_calls; init_count=n; last_id=id;last_style=style;
  if(fail_init) return 1;
@@ -103,4 +107,5 @@ int main(void) {
  assert(!pthread_join(producer_thread,NULL));stress=false;
  lift_rumble_shutdown();assert(last[0].amp_low==0 && last[1].amp_high==0);
  puts("T549 PASS: ABI, mapping, zero/close, active devices, destination, reconnect, HID failures, atomic pair stress");
+ return 0;
 }

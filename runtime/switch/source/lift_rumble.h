@@ -20,6 +20,9 @@ void lift_rumble_set(LiftRumbleParams params);
 /* Close/reset: publish zero and a stop barrier, even if followed by set(). */
 void lift_rumble_stop(void);
 
+/* HID consumer snapshot: paired payload in low 16 bits, stop epoch above. */
+uint64_t lift_rumble_snapshot(void);
+
 /* HID thread only, after padUpdate: pass the active input source's id, a
  * style from hidGetNpadStyleSet(id), and its connection state. Never pass an
  * aggregate style from multiple pads. Changing destination/disconnecting

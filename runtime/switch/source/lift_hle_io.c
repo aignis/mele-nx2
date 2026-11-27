@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: GPL-2.0-or-later
  * See lift_hle_io.h for provenance (shadPS4 semantics) and the verification caveat. */
 #include "lift_hle_io.h"
+#include "lift_rumble.h"
 #include "lift_sync.h"
 /* IO state can call the bridge (5); render releases its lock before IME notes. */
 static LiftMutex io_lock=LIFT_MUTEX_INITIALIZER(LIFT_LOCK_IO);
@@ -135,6 +136,7 @@ void me1_io_set_pad_sampler(Me1PadSampler f) { lift_mutex_lock(&io_lock);g_sampl
 void me1_io_set_time_us(uint64_t (*f)(void)) { lift_mutex_lock(&io_lock);g_time_us = f;lift_mutex_unlock(&io_lock); }
 void me1_io_set_strict(int strict) { lift_mutex_lock(&io_lock);g_strict = strict;lift_mutex_unlock(&io_lock); }
 static void io_reset_locked(void) {
+    lift_rumble_stop(); /* atomic only; HID is consumed by the main thread */
     pad_inited = pad_opened = 0;
     if (ime.native) me1_swkbd_close();
     memset(&ime, 0, sizeof ime);
@@ -346,6 +348,19 @@ static uint64_t pad_call(const char *name, const uint64_t *a, uint8_t *guest, ui
         uint64_t err;
         if (!pad_handle_ok(rdi, &err)) return err;
         pad_opened = 0;
+        lift_rumble_stop();
+        return 0;
+    }
+    if (is(name, "scePadSetVibration")) {
+        uint64_t err;
+        if (!pad_handle_ok(rdi, &err)) return err;
+        if (!pad_opened) return ME1_PAD_ERROR_INVALID_HANDLE;
+        if (!guest || !gok(gsize, rsi, sizeof(LiftRumbleParams))) return ME1_PAD_ERROR_INVALID_ARG;
+        LiftRumbleParams params;
+        memcpy(&params, guest + rsi, sizeof params);
+        /* io_lock serializes validation/close. Publication is lock-free and
+         * makes no HID calls; the main pad thread consumes it after padUpdate. */
+        lift_rumble_set(params);
         return 0;
     }
     if (is(name, "scePadReadState") || is(name, "scePadRead")) {

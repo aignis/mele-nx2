@@ -1,7 +1,7 @@
 # Host unit test for lift_hle_io.c (no guest). Native and aarch64/qemu-user variants.
 SRC := ../switch/source
-IO_SRC := $(SRC)/lift_hle_io.c $(SRC)/overlay.c
-IO_HEADERS := $(SRC)/lift_hle_io.h $(SRC)/overlay.h $(SRC)/overlay_font8x8.h
+IO_SRC := $(SRC)/lift_rumble.c $(SRC)/lift_hle_io.c $(SRC)/overlay.c
+IO_HEADERS := $(SRC)/lift_rumble.h $(SRC)/lift_hle_io.h $(SRC)/overlay.h $(SRC)/overlay_font8x8.h
 CFLAGS := -O2 -g -Wall -Wextra -Wno-unused-parameter -I$(SRC)
 build-iotest:
 	mkdir -p $@
