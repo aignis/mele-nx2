@@ -2,8 +2,8 @@
 """Windows GUI / CLI SD preparer. Only sealed NRO54 reuse is supported.
 
 Windows: python tools/prepare_sd.py (GUI), or --cli with Linux paths.
-All backend inputs/output must be under /home/icasula. Windows GUI forwards
-work to Ubuntu; it never builds or transfers to a console automatically.
+All backend inputs/output must be under /home/icasula. Windows dump/imagepack stages run natively; build and B1 gates run in Ubuntu.
+No FTP. Supported edition: ME1 CUSA19500 A0100, LTCG-BioGame.elf.
 """
 import argparse
 import hashlib
@@ -194,13 +194,13 @@ def gui():
     win=tk.Tk(); win.title('Preparador ME1 SD ? T583'); win.geometry('900x620')
     events=queue.Queue(); job=None
     fields={}
-    defaults={'Dump':'','Destino nuevo':'','Recursos Linux':RESOURCE,'Go Linux':(shutil.which('go') or 'go'),'Recibo Linux':RECEIPT,'Backend Linux':'/home/icasula/e2-t583-prepare-gui/tools/prepare_sd.py'}
+    defaults={'Dump':'','Destino nuevo':'','Recursos Linux':RESOURCE,'Go ejecutable':(shutil.which('go') or 'go'),'Recibo Linux':RECEIPT,'Backend Linux':'/home/icasula/e2-t583-prepare-gui/tools/prepare_sd.py'}
     for row,(label,value) in enumerate(defaults.items()):
         tk.Label(win,text=label).grid(row=row,column=0,sticky='w')
         var=tk.StringVar(value=value); fields[label]=var
         tk.Entry(win,textvariable=var,width=85).grid(row=row,column=1,sticky='ew')
         def browse(v=var):
-            value=(filedialog.askopenfilename() if v in [fields.get('Go Linux'),fields.get('Recibo Linux'),fields.get('Backend Linux')] else filedialog.askdirectory())
+            value=(filedialog.askopenfilename() if v in [fields.get('Go ejecutable'),fields.get('Recibo Linux'),fields.get('Backend Linux')] else filedialog.askdirectory())
             if value:
                 if v is fields.get('Destino nuevo'):value=str(Path(value)/'ME1-SD-')+time.strftime('%Y%m%d-%H%M%S')
                 v.set(value)

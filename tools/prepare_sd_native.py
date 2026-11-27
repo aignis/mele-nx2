@@ -7,7 +7,7 @@ runtime image, never replace it silently with imagepack's unbound image.
 """
 import json
 import os
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import shutil
 import subprocess
 import sys
@@ -40,9 +40,10 @@ def identify(job, stage):
       'different_import_bytes':differences,'synthetic_tail_bytes':len(original)-len(unbound),
       'comparison':'All mapped bytes identical outside verified pending import slots; complete canonical hash pinned; sealed B1 image retained'}
 
-def relink(job, stage, resources=RESOURCE):
+def relink(job, stage, resources=RESOURCE, receipt=RECEIPT):
     stage=Path(stage).resolve();job.cancel_file=stage/'cancel.request'
-    seal=job.validate_resources()
+    seal=job.validate_resources(receipt)
+    require(not subprocess.check_output(['git','-C',str(ROOT),'diff',seal['source_commit'],'HEAD','--','runtime','renderer'],text=True), 'Runtime distinto de NRO54: receta necesita acreditaci?n nueva')
     bank,identity=identify(job,stage)
     # Build only under /home, never in the mounted dump or a candidate tree.
     work=Path('/home/icasula')/('t583-link-'+uuid.uuid4().hex);work.mkdir()
@@ -87,6 +88,7 @@ def relink(job, stage, resources=RESOURCE):
       'nro_name':nro.name,'nro_sha256':job.digest(nro),'filelist_sha256':job.digest(build/'filelist.txt'),
       'checks':['check_nro','run-link','ISA','B1 QEMU seed 101'],
       'qemu_scope':'Retained sealed CPU/runtime bank; regenerated filelist checked at link, physical GPU not tested',
+      'preparer_sha256':job.digest(Path(__file__)),
       'source_commit':subprocess.check_output(['git','-C',str(ROOT),'rev-parse','HEAD'],text=True).strip()}
     (stage/'linked.json').write_text(json.dumps(result,indent=2)+'\n')
     return result
@@ -128,7 +130,7 @@ def prepare_windows(job,dump,destination,resources,go,receipt):
         report['stages']['windows']='verified';job.say('3/6 Recursos B1 y enlace WSL con filelist real')
         # Forward slashes avoid WSL command line backslash parsing; check actual mount.
         linux_stage=subprocess.check_output(['wsl','-d','Ubuntu','--','wslpath','-a',job.stage.as_posix()],text=True).strip()
-        job.run(['wsl','-d','Ubuntu','--','python3',str(Path(job.backend).with_name('prepare_sd_native.py')),'--link-stage',linux_stage,'--resources',resources],ROOT)
+        job.run(['wsl','-d','Ubuntu','--','python3',str(PurePosixPath(job.backend).with_name('prepare_sd_native.py')),'--link-stage',linux_stage,'--resources',resources,'--receipt',receipt],ROOT)
         result=json.loads((job.stage/'linked.json').read_text());require(result['status']=='linked_verified','Enlace no verificado')
         report['link']=result;job.say('4/6 Copiando paquete SD aislado')
         pairs=[(job.stage/'linked'/result['nro_name'],Path('switch')/result['nro_name']),
@@ -144,9 +146,9 @@ def prepare_windows(job,dump,destination,resources,go,receipt):
 
 if __name__=='__main__':
     import argparse,signal
-    ap=argparse.ArgumentParser();ap.add_argument('--link-stage',required=True);ap.add_argument('--resources',default=RESOURCE);a=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument('--link-stage',required=True);ap.add_argument('--resources',default=RESOURCE);ap.add_argument('--receipt',default=RECEIPT);a=ap.parse_args()
     job=Job(lambda s:print(s,flush=True));job.stage=Path(a.link_stage).resolve()
     require(job.stage.is_dir(),'Staging no montado en WSL');job.cancel_file=job.stage/'cancel.request'
     signal.signal(signal.SIGTERM,lambda *_:job.cancel.set())
-    try:relink(job,job.stage,a.resources)
+    try:relink(job,job.stage,a.resources,a.receipt)
     except (Blocked,Cancelled,OSError,ValueError) as exc:print('BLOQUEADO:',exc,flush=True);sys.exit(2)

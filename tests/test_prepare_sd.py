@@ -5,6 +5,8 @@ import threading
 import time
 import unittest
 import sys
+sys.path.insert(0,str(Path(__file__).parents[1]/'tools'))
+import prepare_sd_native
 from unittest.mock import patch
 
 spec=importlib.util.spec_from_file_location('prepare_sd',Path(__file__).parents[1]/'tools/prepare_sd.py')
@@ -41,7 +43,7 @@ class PreparerTests(unittest.TestCase):
     def test_dependency_failure_records_blocked(self):
         with tempfile.TemporaryDirectory(dir='/home/icasula') as folder:
             root=Path(folder);dump=root/'dump';(dump/'ME1').mkdir(parents=True)
-            (dump/'eboot.bin').write_bytes(b'bad');(dump/'ME1/a').write_bytes(b'data')
+            (dump/'ME1/LTCG-BioGame.elf').write_bytes(b'bad');(dump/'ME1/a').write_bytes(b'data')
             job=m.Job(lambda _:None)
             with self.assertRaises(m.Blocked):job.prepare(dump,root/'result',go='missing-go-t583')
             self.assertFalse((root/'result').exists())
@@ -51,7 +53,7 @@ class PreparerTests(unittest.TestCase):
     def test_space_failure(self):
         with tempfile.TemporaryDirectory(dir='/home/icasula') as folder:
             root=Path(folder);dump=root/'dump';(dump/'ME1').mkdir(parents=True)
-            (dump/'eboot.bin').write_bytes(b'bad');(dump/'ME1/a').write_bytes(b'data')
+            (dump/'ME1/LTCG-BioGame.elf').write_bytes(b'bad');(dump/'ME1/a').write_bytes(b'data')
             with patch.object(m.shutil,'disk_usage',return_value=type('Disk',(),{'free':0})()):
                 with self.assertRaisesRegex(m.Blocked,'Espacio'):m.Job(lambda _:None).prepare(dump,root/'result')
     def test_existing_destination_preserved(self):
@@ -63,12 +65,16 @@ class PreparerTests(unittest.TestCase):
     def test_stage_cancellation_records_cancelled(self):
         with tempfile.TemporaryDirectory(dir='/home/icasula') as folder:
             root=Path(folder);dump=root/'dump';(dump/'ME1').mkdir(parents=True)
-            (dump/'eboot.bin').write_bytes(b'bad');(dump/'ME1/a').write_bytes(b'data')
+            (dump/'ME1/LTCG-BioGame.elf').write_bytes(b'bad');(dump/'ME1/a').write_bytes(b'data')
             job=m.Job(lambda line:job.cancel.set())
             with self.assertRaises(m.Cancelled):job.prepare(dump,root/'result')
             import json
             self.assertEqual(json.loads((job.stage/'provenance.json').read_text())['status'],'cancelled')
             self.assertFalse((root/'result').exists())
+    def test_reject_launcher_identity(self):
+        with tempfile.TemporaryDirectory() as folder:
+            (Path(folder)/'canonical.elf').write_bytes(b'launcher')
+            with self.assertRaises(prepare_sd_native.Blocked):prepare_sd_native.identify(m.Job(),Path(folder))
     def test_receipt_tamper(self):
         with tempfile.TemporaryDirectory(dir='/home/icasula') as folder:
             f=Path(folder)/'receipt.json';f.write_text('{}')
