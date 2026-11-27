@@ -1,4 +1,5 @@
 #include "lift_diag.h"
+#include "lift_overlay.h"
 /* perf1 + T431/T438: Docked/Boost diagnostics and ApmCpuBoostMode_Type2 profile.
  * Never aborts on APM rejection; logs operation/performance mode and cfg before/after. */
 #include <switch.h>
@@ -65,12 +66,23 @@ void lift_perf_boost_start(void) {
 
 /* called for every guest file open: EntryMenu = the load is over */
 void lift_perf_note_open(const char *path) {
-    if (g_entry_done || !path || !strstr(path, "EntryMenu")) return;
-    g_entry_done = 1;
-    log_state("entry_before");
-    Result rc = appletSetCpuBoostMode(ApmCpuBoostMode_Type2);
-    printf("LIFT_PERF appletSetCpuBoostMode(Type2) rc=0x%x (EntryMenu opened, boost_was=%d)\n",
-           (unsigned)rc, g_boost_on);
-    log_state("entry_after");
-    g_boost_on = 0;
+    if (!path || !strstr(path,"EntryMenu") || g_entry_done) return;
+    g_entry_done=1;
+}
+
+void lift_perf_overlay_tick(void) {
+    static uint64_t previous_bytes, last_io, last_check;
+    static int attempted=-1, active=-1;
+    uint64_t now=armTicksToNs(armGetSystemTick());
+    if(last_check && now-last_check<100000000ull) return;
+    last_check=now;
+    uint64_t bytes=lift_overlay_disk_read_bytes(); if(bytes!=previous_bytes) {last_io=now; previous_bytes=bytes;}
+    unsigned mode=lift_overlay_apm_mode();
+    int want=lift_overlay_apm_want(mode,last_io && now-last_io<1000000000ull);
+    if(want==attempted) return;
+    Result rc=appletSetCpuBoostMode(want?ApmCpuBoostMode_Type2:ApmCpuBoostMode_Normal);
+    if(R_SUCCEEDED(rc)) active=want;
+    lift_overlay_set_apm_result(active<0?2:active,(unsigned)rc);
+    lift_overlay_log("OVERLAY APM ts=%llu requested=%d rc=0x%x",(unsigned long long)now,want,(unsigned)rc);
+    attempted=want;
 }

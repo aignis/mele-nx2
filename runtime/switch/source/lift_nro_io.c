@@ -614,6 +614,7 @@ static int64_t nro_sh_call_locked(uint64_t op,uint64_t *block) {
         FILE *f = get_fd(block[0]);
         if (!f) return -1;
         size_t got = fread((void *)(uintptr_t)block[1], 1, (size_t)block[2], f);
+        if (!g_selfcheck && got) { extern void lift_overlay_note_disk_read(size_t); lift_overlay_note_disk_read(got); }
         return (int64_t)(block[2] - got);
     }
     case 0x0a: { FILE *f = get_fd(block[0]); return (f && fseek(f, (long)block[1], SEEK_SET) == 0) ? 0 : -1; }

@@ -281,6 +281,9 @@ static uint64_t vo_flip(int32_t handle, int32_t index, int64_t arg, int eop) {
     uint64_t frame_addr=index >= 0 && index < VO_BUFFERS ? vo.slot_addr[index] : 0;
     lift_mutex_unlock(&g_vo_lock);
     lift_sync_assert_unlocked();
+#ifdef __SWITCH__
+    { extern void lift_overlay_present(uint64_t); lift_overlay_present(vo_now_ns()); }
+#endif
     if (lift_pm4_resume) lift_pm4_resume();
     if (lift_render_flip_at) lift_render_flip_at(index,arg,frame_addr);
     else {
