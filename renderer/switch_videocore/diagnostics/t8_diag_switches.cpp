@@ -88,8 +88,12 @@ int t8_diag_dump_snapshot(void) {
  }
  if(fd<0) return -EEXIST;
  char text[1536];
- int n=snprintf(text,sizeof(text),"game_ms=%.6f cp_ms=%.6f gpu_ms=%.6f drain_ms=%.6f finish_ms=%.6f scan_ms=%.6f bytes_hashed_mb=%.6f eop_finishes=%llu gpu_dirty_marks=%llu shaders_compiling=%llu vma_mb=%.6f\neop=%u hash=%u compute=%u gc=%u mrt_remap=1 lds_barriers=1 shader_options_require_restart=1 pm4_available=%u\n",
- b.game_ms,b.cp_ms,b.gpu_ms,b.drain_ms,b.finish_ms,b.scan_ms,b.bytes_hashed_mb,(unsigned long long)b.eop_finishes,(unsigned long long)b.gpu_dirty_marks,(unsigned long long)b.shaders_compiling,b.vma_mb,
+ int n=snprintf(text,sizeof(text),"game_ms=%.6f cp_ms=%.6f gpu_ms=%.6f drain_ms=%.6f finish_ms=%.6f scan_ms=%.6f bytes_hashed_mb=%.6f cp_pm4_ns=%llu cp_t351_flush_ns=%llu cp_upload_ns=%llu cp_detile_ns=%llu cp_stencil_ns=%llu cp_submit_ns=%llu rt_reuploads=%llu eop_finishes=%llu gpu_dirty_marks=%llu shaders_compiling=%llu vma_mb=%.6f\neop=%u hash=%u compute=%u gc=%u mrt_remap=1 lds_barriers=1 shader_options_require_restart=1 pm4_available=%u\n",
+ b.game_ms,b.cp_ms,b.gpu_ms,b.drain_ms,b.finish_ms,b.scan_ms,b.bytes_hashed_mb,
+ (unsigned long long)T8::Profile::cp_pm4_ns.load(),(unsigned long long)T8::Profile::cp_t351_flush_ns.load(),
+ (unsigned long long)T8::Profile::cp_upload_ns.load(),(unsigned long long)T8::Profile::cp_detile_ns.load(),
+ (unsigned long long)T8::Profile::cp_stencil_ns.load(),(unsigned long long)T8::Profile::cp_submit_ns.load(),
+ (unsigned long long)b.rt_reuploads,(unsigned long long)b.eop_finishes,(unsigned long long)b.gpu_dirty_marks,(unsigned long long)b.shaders_compiling,b.vma_mb,
  t8_diag_get(0),t8_diag_get(1),t8_diag_get(2),t8_diag_get(3),unsigned(t8_diag_capture_pm4_one_frame!=nullptr));
  int rc=0; size_t done=0;
  while(done<size_t(n)) { auto wrote=write(fd,text+done,n-done);if(wrote<0&&errno==EINTR)continue;if(wrote<=0){rc=-errno;break;}done+=wrote; }

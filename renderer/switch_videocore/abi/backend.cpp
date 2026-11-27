@@ -439,7 +439,19 @@ extern "C" int lift_vc_present(uint32_t index,uint64_t flip_arg){
   });
   const auto now=T8::Profile::Now();
   const auto f=last_flip_ns?now-last_flip_ns:0;last_flip_ns=now;
-  T8::Profile::snapshots.Publish(LiftVcProfile{1,f,T8::Profile::cp.exchange(0),
+  uint64_t cp_frame_ns=0;
+#ifdef __SWITCH__
+  // Kernel CPU ticks count actual CP execution, excluding time blocked on GPU.
+  static uint32_t previous_handle=0; static uint64_t previous_ticks=0;
+  uint32_t cp_handle=lift_2c0_role_handle(LIFT_2C0_CP); u64 cp_ticks=0;
+  if(cp_handle && R_SUCCEEDED(svcGetInfo(&cp_ticks,InfoType_ThreadTickCount,cp_handle,TickCountInfo_Total))) {
+   if(cp_handle==previous_handle && cp_ticks>=previous_ticks) cp_frame_ns=armTicksToNs(cp_ticks-previous_ticks);
+   previous_handle=cp_handle; previous_ticks=cp_ticks;
+  } else {previous_handle=0; previous_ticks=0;}
+#else
+  cp_frame_ns=T8::Profile::cp.exchange(0);
+#endif
+  T8::Profile::snapshots.Publish(LiftVcProfile{1,f,cp_frame_ns,
    T8::Profile::scan.exchange(0),T8::Profile::upload.exchange(0),wait_gpu_idle_ns.exchange(0)+finish_ns.exchange(0)+wait_idle_ns.exchange(0),
    T8::Profile::finish.exchange(0),api_fail.exchange(0),api_wait.exchange(0),
    dc.bytes_hashed,dc.invalidations,dc.gen_skips,dc.t8_scan_unmapped,dc.t8_never_gpu_modified,dc.t8_upload_unscanned});

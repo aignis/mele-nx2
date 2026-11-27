@@ -2,6 +2,8 @@
 #include "lift_session.h"
 #include "lift_2c0.h"
 #include "lift_vc_profile.h"
+#include "../../../renderer/switch_videocore/include/t8_diag_switches.h"
+extern int t8_diag_get_breakdown(T8DiagBreakdown*) __attribute__((weak));
 extern void t8_phase0_counters(uint64_t*, size_t) __attribute__((weak));
 extern void t497_cp_counters(uint64_t*, size_t) __attribute__((weak));
 #include <stdarg.h>
@@ -51,6 +53,10 @@ static int snapshot(char *out,size_t cap,void *unused) {
       uint64_t counts[6]={0}; t497_cp_counters(counts,6);
       const char* names[]={"cp_pm4_ns","cp_t351_flush_ns","cp_upload_ns","cp_detile_ns","cp_stencil_ns","cp_submit_ns"};
       for(unsigned i=0;i<6;++i) if(!append(out,cap,&n," %s=%llu",names[i],(unsigned long long)counts[i])) return (int)cap;
+    }
+    if(t8_diag_get_breakdown) {
+      T8DiagBreakdown d={0};
+      if(!t8_diag_get_breakdown(&d) && !append(out,cap,&n," cp_ms=%.6f game_ms=%.6f gpu_ms=%.6f vma_mb=%.6f",d.cp_ms,d.game_ms,d.gpu_ms,d.vma_mb)) return (int)cap;
     }
     return (int)n;
 }

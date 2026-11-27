@@ -23,7 +23,8 @@ int main(){
  assert(T8::Diag::GcThreshold(100)==100);t8_diag_set(T8_DIAG_GC,T8_GC_AGGRESSIVE);assert(T8::Diag::GcThreshold(100)==75);t8_diag_set(T8_DIAG_GC,T8_GC_RELAXED);assert(T8::Diag::GcThreshold(100)==110);
  T8::Profile::snapshots.Reset();LiftVcProfile p{};p.frames=2;p.R_cp_ns=4000000;p.S_scan_ns=2000000;p.bytes_hashed=1048576;T8::Profile::snapshots.Publish(p);T8::Profile::gpu_ns=6000000;
  T8DiagBreakdown b{};assert(t8_diag_get_breakdown(&b)==0);assert(b.cp_ms==2&&b.scan_ms==1&&b.gpu_ms==3&&b.bytes_hashed_mb==1);assert(t8_diag_get_breakdown(nullptr)<0);
+ T8::Profile::cp_pm4_ns=123; T8::Profile::cp_submit_ns=456; T8::Profile::rt_reuploads=7;
  assert(t8_diag_dump_snapshot()==0);assert(t8_diag_dump_snapshot()==0);assert(captures==2);
- unsigned files=0;for(auto& entry:std::filesystem::directory_iterator("/tmp/t471-diag-unit/T471-unit")){std::ifstream in(entry.path());std::string text((std::istreambuf_iterator<char>(in)),{});assert(text.find("gpu_ms=3.000000")!=std::string::npos);++files;}assert(files>=2);
+ unsigned files=0, updated=0;for(auto& entry:std::filesystem::directory_iterator("/tmp/t471-diag-unit/T471-unit")){std::ifstream in(entry.path());std::string text((std::istreambuf_iterator<char>(in)),{});assert(text.find("gpu_ms=3.000000")!=std::string::npos);if(text.find("cp_pm4_ns=123")!=std::string::npos){assert(text.find("cp_submit_ns=456")!=std::string::npos);assert(text.find("rt_reuploads=7")!=std::string::npos);++updated;}++files;}assert(files>=2 && updated>=2);
  t8_diag_reset();puts("T471_SWITCHES_DEFAULTS_ATOMIC_SNAPSHOT_PASS");
 }
