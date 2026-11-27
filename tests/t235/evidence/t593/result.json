@@ -1,0 +1,101 @@
+{
+  "task": "T235 updated per T593",
+  "base": "3f2590bd NRO54; no NRO19 relink",
+  "experiment_complete": true,
+  "RGBA_acceptance": false,
+  "old_control_excluded": true,
+  "ordinary_same_binary_controls": [
+    {
+      "configuration": "default",
+      "equal_bytes": false,
+      "different_pixels": 12,
+      "max_channel_delta": 1
+    },
+    {
+      "configuration": "aslr-off",
+      "equal_bytes": false,
+      "different_pixels": 15,
+      "max_channel_delta": 1
+    }
+  ],
+  "ASLR_toggle": {
+    "method": "setarch x86_64 -R for child process only",
+    "probe": {
+      "rc": 0,
+      "stderr": ""
+    },
+    "system_settings_modified": false
+  },
+  "trace_executable": "/home/icasula/e3-t593-trace-build2/replay",
+  "trace_executable_sha256": "abe7543448db7cdd1b30f80c3e44b0b8a3fe50ae54ea1673e00b62f07432b241",
+  "trace_build_commands": "/home/icasula/e3-t593-trace-build2/commands.json",
+  "trace_build_commands_sha256": "d669ab390eaa39478118e512568d685471302fc756cae93d0460ed6d4afd3c2f",
+  "compiler_cache_identity_preserved_for_diagnostic_instrumentation": true,
+  "repeat_runs_per_case": 2,
+  "translations_per_case": {
+    "baseline": [
+      71,
+      71
+    ],
+    "hit": [
+      0,
+      0
+    ],
+    "reject": [
+      71,
+      71
+    ]
+  },
+  "per_replay_records": {
+    "operations": 113,
+    "stages": 163,
+    "CPU_input_spans": 626,
+    "special_buffer_declarations": 80,
+    "data_blobs": 928,
+    "total_records": 1910
+  },
+  "per_replay_actual_artifacts": {
+    "SPIRV_modules": 88,
+    "all_files": 1016,
+    "full_byte_comparison_equal_between_all_six_runs": true
+  },
+  "ordered_trace_logs_identical": true,
+  "RGBA_within_trace_case": [
+    {
+      "case": "baseline",
+      "different_pixels": 1,
+      "identical_bytes": false,
+      "max_channel_delta": 1
+    },
+    {
+      "case": "hit",
+      "different_pixels": 25,
+      "identical_bytes": false,
+      "max_channel_delta": 1
+    },
+    {
+      "case": "reject",
+      "different_pixels": 37,
+      "identical_bytes": false,
+      "max_channel_delta": 1
+    }
+  ],
+  "limitations": [
+    "Special buffer contents not hashed: 78 ClipPlanes and 2 GdsBuffer declarations per replay.",
+    "CPU guest backing hashes do not observe GPU-only or GPU-modified cached contents.",
+    "No attribution to threads, ASLR, atomic_float or physical DeviceLost.",
+    "A repeatable full RGBA result and target Switch package are still unproven; no candidate integration claim."
+  ],
+  "validation_gate": "scripts/t235_run_replays.py now requires repeatable controls of the exact binary and two runs per case; tested refusal on current nonrepeatable receipt before spawning a replay",
+  "raw_outputs": [
+    "/home/icasula/e3-t593-repeatability",
+    "/home/icasula/e3-t593-trace-cases",
+    "/home/icasula/e3-t593-trace-build2"
+  ],
+  "recipes": [
+    "python3 tests/t235/repeatability.py --executable /home/icasula/e3-t588-pc/replay --manifest /home/icasula/e3-t5-f952-20261123/generic-1686-v1/manifest.json --output NEW_CONTROLS",
+    "python3 tests/t235/build_trace.py NEW_TRACE_BUILD",
+    "python3 tests/t235/run_trace.py NEW_TRACE_BUILD/replay NEW_TRACE_CASES",
+    "python3 tests/t235/audit_trace.py NEW_TRACE_CASES"
+  ]
+}

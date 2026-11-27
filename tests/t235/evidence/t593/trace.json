@@ -1,0 +1,410 @@
+{
+  "exe": "/home/icasula/e3-t593-trace-build2/replay",
+  "exe_sha256": "abe7543448db7cdd1b30f80c3e44b0b8a3fe50ae54ea1673e00b62f07432b241",
+  "manifest": "/home/icasula/e3-t5-f952-20261123/generic-1686-v1/manifest.json",
+  "manifest_sha256": "e6cc4e572c09a19aa0ac7ca4b28a817fbc58fb66e022666e18f37302beda37b2",
+  "base": "3f2590bd + T235/T588",
+  "configuration": {
+    "VK_DRIVER_FILES": "/usr/share/vulkan/icd.d/lvp_icd.json",
+    "LP_NUM_THREADS": "1",
+    "SDL_AUDIO_DRIVER": "dummy",
+    "SDL_VIDEODRIVER": "x11",
+    "ME1_FPS_HUD": "0"
+  },
+  "purpose": "Diagnosis only; no repeatable configuration has been established",
+  "input_scope": "Actual SPIR-V passed to vkCreateShaderModule; native specialization; all hardware registers; GCN, userdata, flattened userdata and SRT; bounded CPU guest-backing resource hashes. GPU-only or GPU-modified cached contents are not read back.",
+  "runs": [
+    {
+      "name": "baseline-1",
+      "case": "baseline",
+      "repeat": 1,
+      "translations": 71,
+      "exact_hits": 0,
+      "images": [
+        {
+          "path": "/home/icasula/e3-t593-trace-cases/baseline-1/present-0.rgba",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 8294400,
+          "sha256": "5db5f7c03aee2e6dddfc8977191cfc47cda72dcf938ae5208effaba601b945b9",
+          "metadata_path": "/home/icasula/e3-t593-trace-cases/baseline-1/present-0.json",
+          "vk_format": 50
+        },
+        {
+          "path": "/home/icasula/e3-t593-trace-cases/baseline-1/present-1.rgba",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 8294400,
+          "sha256": "5db5f7c03aee2e6dddfc8977191cfc47cda72dcf938ae5208effaba601b945b9",
+          "metadata_path": "/home/icasula/e3-t593-trace-cases/baseline-1/present-1.json",
+          "vk_format": 50
+        },
+        {
+          "path": "/home/icasula/e3-t593-trace-cases/baseline-1/present-2.rgba",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 8294400,
+          "sha256": "5db5f7c03aee2e6dddfc8977191cfc47cda72dcf938ae5208effaba601b945b9",
+          "metadata_path": "/home/icasula/e3-t593-trace-cases/baseline-1/present-2.json",
+          "vk_format": 50
+        }
+      ],
+      "trace_path": "/home/icasula/e3-t593-trace-cases/baseline-1/trace.log",
+      "trace_records": 1910,
+      "unavailable_cpu_inputs": 0,
+      "saturated": false,
+      "translate_ns": 21450656,
+      "emit_ns": 5813318,
+      "package_rejections": []
+    },
+    {
+      "name": "baseline-2",
+      "case": "baseline",
+      "repeat": 2,
+      "translations": 71,
+      "exact_hits": 0,
+      "images": [
+        {
+          "path": "/home/icasula/e3-t593-trace-cases/baseline-2/present-0.rgba",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 8294400,
+          "sha256": "6ae1abfafe12f17862c482382e8627a15cd2c27593e92081e1de8f5d0a7f86ca",
+          "metadata_path": "/home/icasula/e3-t593-trace-cases/baseline-2/present-0.json",
+          "vk_format": 50
+        },
+        {
+          "path": "/home/icasula/e3-t593-trace-cases/baseline-2/present-1.rgba",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 8294400,
+          "sha256": "6ae1abfafe12f17862c482382e8627a15cd2c27593e92081e1de8f5d0a7f86ca",
+          "metadata_path": "/home/icasula/e3-t593-trace-cases/baseline-2/present-1.json",
+          "vk_format": 50
+        },
+        {
+          "path": "/home/icasula/e3-t593-trace-cases/baseline-2/present-2.rgba",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 8294400,
+          "sha256": "6ae1abfafe12f17862c482382e8627a15cd2c27593e92081e1de8f5d0a7f86ca",
+          "metadata_path": "/home/icasula/e3-t593-trace-cases/baseline-2/present-2.json",
+          "vk_format": 50
+        }
+      ],
+      "trace_path": "/home/icasula/e3-t593-trace-cases/baseline-2/trace.log",
+      "trace_records": 1910,
+      "unavailable_cpu_inputs": 0,
+      "saturated": false,
+      "translate_ns": 23225088,
+      "emit_ns": 6426194,
+      "package_rejections": []
+    },
+    {
+      "name": "hit-1",
+      "case": "hit",
+      "repeat": 1,
+      "translations": 0,
+      "exact_hits": 163,
+      "images": [
+        {
+          "path": "/home/icasula/e3-t593-trace-cases/hit-1/present-0.rgba",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 8294400,
+          "sha256": "5db5f7c03aee2e6dddfc8977191cfc47cda72dcf938ae5208effaba601b945b9",
+          "metadata_path": "/home/icasula/e3-t593-trace-cases/hit-1/present-0.json",
+          "vk_format": 50
+        },
+        {
+          "path": "/home/icasula/e3-t593-trace-cases/hit-1/present-1.rgba",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 8294400,
+          "sha256": "5db5f7c03aee2e6dddfc8977191cfc47cda72dcf938ae5208effaba601b945b9",
+          "metadata_path": "/home/icasula/e3-t593-trace-cases/hit-1/present-1.json",
+          "vk_format": 50
+        },
+        {
+          "path": "/home/icasula/e3-t593-trace-cases/hit-1/present-2.rgba",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 8294400,
+          "sha256": "5db5f7c03aee2e6dddfc8977191cfc47cda72dcf938ae5208effaba601b945b9",
+          "metadata_path": "/home/icasula/e3-t593-trace-cases/hit-1/present-2.json",
+          "vk_format": 50
+        }
+      ],
+      "trace_path": "/home/icasula/e3-t593-trace-cases/hit-1/trace.log",
+      "trace_records": 1910,
+      "unavailable_cpu_inputs": 0,
+      "saturated": false,
+      "translate_ns": 0,
+      "emit_ns": 0,
+      "package_rejections": []
+    },
+    {
+      "name": "hit-2",
+      "case": "hit",
+      "repeat": 2,
+      "translations": 0,
+      "exact_hits": 163,
+      "images": [
+        {
+          "path": "/home/icasula/e3-t593-trace-cases/hit-2/present-0.rgba",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 8294400,
+          "sha256": "aea952f559cf234dfbadcbdf29143e7171c3cd93b06658026d20acf3fbc72b74",
+          "metadata_path": "/home/icasula/e3-t593-trace-cases/hit-2/present-0.json",
+          "vk_format": 50
+        },
+        {
+          "path": "/home/icasula/e3-t593-trace-cases/hit-2/present-1.rgba",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 8294400,
+          "sha256": "aea952f559cf234dfbadcbdf29143e7171c3cd93b06658026d20acf3fbc72b74",
+          "metadata_path": "/home/icasula/e3-t593-trace-cases/hit-2/present-1.json",
+          "vk_format": 50
+        },
+        {
+          "path": "/home/icasula/e3-t593-trace-cases/hit-2/present-2.rgba",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 8294400,
+          "sha256": "aea952f559cf234dfbadcbdf29143e7171c3cd93b06658026d20acf3fbc72b74",
+          "metadata_path": "/home/icasula/e3-t593-trace-cases/hit-2/present-2.json",
+          "vk_format": 50
+        }
+      ],
+      "trace_path": "/home/icasula/e3-t593-trace-cases/hit-2/trace.log",
+      "trace_records": 1910,
+      "unavailable_cpu_inputs": 0,
+      "saturated": false,
+      "translate_ns": 0,
+      "emit_ns": 0,
+      "package_rejections": []
+    },
+    {
+      "name": "reject-1",
+      "case": "reject",
+      "repeat": 1,
+      "translations": 71,
+      "exact_hits": 0,
+      "images": [
+        {
+          "path": "/home/icasula/e3-t593-trace-cases/reject-1/present-0.rgba",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 8294400,
+          "sha256": "5db5f7c03aee2e6dddfc8977191cfc47cda72dcf938ae5208effaba601b945b9",
+          "metadata_path": "/home/icasula/e3-t593-trace-cases/reject-1/present-0.json",
+          "vk_format": 50
+        },
+        {
+          "path": "/home/icasula/e3-t593-trace-cases/reject-1/present-1.rgba",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 8294400,
+          "sha256": "5db5f7c03aee2e6dddfc8977191cfc47cda72dcf938ae5208effaba601b945b9",
+          "metadata_path": "/home/icasula/e3-t593-trace-cases/reject-1/present-1.json",
+          "vk_format": 50
+        },
+        {
+          "path": "/home/icasula/e3-t593-trace-cases/reject-1/present-2.rgba",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 8294400,
+          "sha256": "5db5f7c03aee2e6dddfc8977191cfc47cda72dcf938ae5208effaba601b945b9",
+          "metadata_path": "/home/icasula/e3-t593-trace-cases/reject-1/present-2.json",
+          "vk_format": 50
+        }
+      ],
+      "trace_path": "/home/icasula/e3-t593-trace-cases/reject-1/trace.log",
+      "trace_records": 1910,
+      "unavailable_cpu_inputs": 0,
+      "saturated": false,
+      "translate_ns": 22209661,
+      "emit_ns": 6081463,
+      "package_rejections": [
+        "profile-capabilities"
+      ]
+    },
+    {
+      "name": "reject-2",
+      "case": "reject",
+      "repeat": 2,
+      "translations": 71,
+      "exact_hits": 0,
+      "images": [
+        {
+          "path": "/home/icasula/e3-t593-trace-cases/reject-2/present-0.rgba",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 8294400,
+          "sha256": "7b20ba99bf50cd9222eac7c651c6d852c884babd640d3ace17ce0a08445b1d0c",
+          "metadata_path": "/home/icasula/e3-t593-trace-cases/reject-2/present-0.json",
+          "vk_format": 50
+        },
+        {
+          "path": "/home/icasula/e3-t593-trace-cases/reject-2/present-1.rgba",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 8294400,
+          "sha256": "7b20ba99bf50cd9222eac7c651c6d852c884babd640d3ace17ce0a08445b1d0c",
+          "metadata_path": "/home/icasula/e3-t593-trace-cases/reject-2/present-1.json",
+          "vk_format": 50
+        },
+        {
+          "path": "/home/icasula/e3-t593-trace-cases/reject-2/present-2.rgba",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 8294400,
+          "sha256": "7b20ba99bf50cd9222eac7c651c6d852c884babd640d3ace17ce0a08445b1d0c",
+          "metadata_path": "/home/icasula/e3-t593-trace-cases/reject-2/present-2.json",
+          "vk_format": 50
+        }
+      ],
+      "trace_path": "/home/icasula/e3-t593-trace-cases/reject-2/trace.log",
+      "trace_records": 1910,
+      "unavailable_cpu_inputs": 0,
+      "saturated": false,
+      "translate_ns": 22578466,
+      "emit_ns": 5943586,
+      "package_rejections": [
+        "profile-capabilities"
+      ]
+    }
+  ],
+  "trace_comparison": [
+    {
+      "case": "baseline-2",
+      "different_records": 0,
+      "first_differences": [],
+      "keys_equal": true
+    },
+    {
+      "case": "hit-1",
+      "different_records": 0,
+      "first_differences": [],
+      "keys_equal": true
+    },
+    {
+      "case": "hit-2",
+      "different_records": 0,
+      "first_differences": [],
+      "keys_equal": true
+    },
+    {
+      "case": "reject-1",
+      "different_records": 0,
+      "first_differences": [],
+      "keys_equal": true
+    },
+    {
+      "case": "reject-2",
+      "different_records": 0,
+      "first_differences": [],
+      "keys_equal": true
+    }
+  ],
+  "artifact_verification": [
+    {
+      "case": "baseline-1",
+      "artifact_files": 1016,
+      "actual_spirv_modules": 88,
+      "artifact_map_sha256": "aa81b2a084f61668200934f549c154485f42bd56448e5cf5c7124f421fcc2b2a",
+      "map_path": "/home/icasula/e3-t593-trace-cases/baseline-1/artifact-sha256.json",
+      "all_sidecars_equal_to_baseline_1": true,
+      "logged_content_hashes_verified_against_actual_files": true,
+      "equal_sidecars_checked_by_full_byte_comparison": true
+    },
+    {
+      "case": "baseline-2",
+      "artifact_files": 1016,
+      "actual_spirv_modules": 88,
+      "artifact_map_sha256": "aa81b2a084f61668200934f549c154485f42bd56448e5cf5c7124f421fcc2b2a",
+      "map_path": "/home/icasula/e3-t593-trace-cases/baseline-2/artifact-sha256.json",
+      "all_sidecars_equal_to_baseline_1": true,
+      "logged_content_hashes_verified_against_actual_files": true,
+      "equal_sidecars_checked_by_full_byte_comparison": true
+    },
+    {
+      "case": "hit-1",
+      "artifact_files": 1016,
+      "actual_spirv_modules": 88,
+      "artifact_map_sha256": "aa81b2a084f61668200934f549c154485f42bd56448e5cf5c7124f421fcc2b2a",
+      "map_path": "/home/icasula/e3-t593-trace-cases/hit-1/artifact-sha256.json",
+      "all_sidecars_equal_to_baseline_1": true,
+      "logged_content_hashes_verified_against_actual_files": true,
+      "equal_sidecars_checked_by_full_byte_comparison": true
+    },
+    {
+      "case": "hit-2",
+      "artifact_files": 1016,
+      "actual_spirv_modules": 88,
+      "artifact_map_sha256": "aa81b2a084f61668200934f549c154485f42bd56448e5cf5c7124f421fcc2b2a",
+      "map_path": "/home/icasula/e3-t593-trace-cases/hit-2/artifact-sha256.json",
+      "all_sidecars_equal_to_baseline_1": true,
+      "logged_content_hashes_verified_against_actual_files": true,
+      "equal_sidecars_checked_by_full_byte_comparison": true
+    },
+    {
+      "case": "reject-1",
+      "artifact_files": 1016,
+      "actual_spirv_modules": 88,
+      "artifact_map_sha256": "aa81b2a084f61668200934f549c154485f42bd56448e5cf5c7124f421fcc2b2a",
+      "map_path": "/home/icasula/e3-t593-trace-cases/reject-1/artifact-sha256.json",
+      "all_sidecars_equal_to_baseline_1": true,
+      "logged_content_hashes_verified_against_actual_files": true,
+      "equal_sidecars_checked_by_full_byte_comparison": true
+    },
+    {
+      "case": "reject-2",
+      "artifact_files": 1016,
+      "actual_spirv_modules": 88,
+      "artifact_map_sha256": "aa81b2a084f61668200934f549c154485f42bd56448e5cf5c7124f421fcc2b2a",
+      "map_path": "/home/icasula/e3-t593-trace-cases/reject-2/artifact-sha256.json",
+      "all_sidecars_equal_to_baseline_1": true,
+      "logged_content_hashes_verified_against_actual_files": true,
+      "equal_sidecars_checked_by_full_byte_comparison": true
+    }
+  ],
+  "within_case_RGBA_repeatability": [
+    {
+      "case": "baseline",
+      "different_pixels": 1,
+      "identical_bytes": false,
+      "max_channel_delta": 1
+    },
+    {
+      "case": "hit",
+      "different_pixels": 25,
+      "identical_bytes": false,
+      "max_channel_delta": 1
+    },
+    {
+      "case": "reject",
+      "different_pixels": 37,
+      "identical_bytes": false,
+      "max_channel_delta": 1
+    }
+  ],
+  "acceptance": "FAIL complete byte equality; no tolerance or excluded pixels",
+  "old_control_excluded": true,
+  "unobserved_special_buffers": {
+    "ClipPlanes": 78,
+    "GdsBuffer": 2,
+    "scope": "Counts per replay; types recorded but contents not hashed. GPU-resident cached/produced contents are not read back."
+  },
+  "build_commands_path": "/home/icasula/e3-t593-trace-build2/commands.json",
+  "build_commands_sha256": "d669ab390eaa39478118e512568d685471302fc756cae93d0460ed6d4afd3c2f",
+  "draw_trace_source_sha256": "c58747dc266bf90bffb6110942eb7b65daa8f9601deb53f0eafec3115a3d58cd",
+  "unobserved_special_buffer_types_per_replay": {
+    "6": 78,
+    "4": 2
+  },
+  "ordered_trace_logs_equal_to_baseline_1": true,
+  "ordered_trace_sha256": "d784cd193bafe5a70f6e2c33a79f701aea088016969fad35f1d44abc03498b18"
+}

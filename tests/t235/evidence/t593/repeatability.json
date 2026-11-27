@@ -1,0 +1,224 @@
+{
+  "exe": "/home/icasula/e3-t588-pc/replay",
+  "exe_sha256": "3bc17714b59925e1e548cd3f78cff53169a9032f6c9a0933b3cfa680ce8886ec",
+  "manifest": "/home/icasula/e3-t5-f952-20261123/generic-1686-v1/manifest.json",
+  "manifest_sha256": "e6cc4e572c09a19aa0ac7ca4b28a817fbc58fb66e022666e18f37302beda37b2",
+  "capture": "/home/icasula/e3-t5-f952-20261123/capture/generic-flip_1686.me1cap",
+  "capture_sha256": "6062401fa89d769a09d56f332316de177ad32f2fe70891d933de286bc6636809",
+  "runs": [
+    {
+      "name": "default-control-1",
+      "aslr_disabled": false,
+      "command": [
+        "xvfb-run",
+        "-a",
+        "/home/icasula/e3-t588-pc/replay",
+        "/home/icasula/e3-t5-f952-20261123/generic-1686-v1/manifest.json",
+        "0x56420000"
+      ],
+      "images": [
+        {
+          "path": "/home/icasula/e3-t593-repeatability/default-control-1/present-0.rgba",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 8294400,
+          "sha256": "d3973b333bcda5d0eaeb425057c2292fd31f59cb061700f01f948010a21354cd"
+        },
+        {
+          "path": "/home/icasula/e3-t593-repeatability/default-control-1/present-1.rgba",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 8294400,
+          "sha256": "d3973b333bcda5d0eaeb425057c2292fd31f59cb061700f01f948010a21354cd"
+        },
+        {
+          "path": "/home/icasula/e3-t593-repeatability/default-control-1/present-2.rgba",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 8294400,
+          "sha256": "d3973b333bcda5d0eaeb425057c2292fd31f59cb061700f01f948010a21354cd"
+        }
+      ],
+      "translations": 71,
+      "environment": {
+        "XDG_RUNTIME_DIR": "/run/user/1000/",
+        "VK_DRIVER_FILES": "/usr/share/vulkan/icd.d/lvp_icd.json",
+        "LP_NUM_THREADS": "1",
+        "SDL_AUDIO_DRIVER": "dummy",
+        "SDL_VIDEODRIVER": "x11",
+        "ME1_FPS_HUD": "0",
+        "ME1_T8_CACHE_DIR": "/home/icasula/e3-t593-repeatability/default-control-1/cache",
+        "XDG_DATA_HOME": "/home/icasula/e3-t593-repeatability/default-control-1/userdata"
+      }
+    },
+    {
+      "name": "default-control-2",
+      "aslr_disabled": false,
+      "command": [
+        "xvfb-run",
+        "-a",
+        "/home/icasula/e3-t588-pc/replay",
+        "/home/icasula/e3-t5-f952-20261123/generic-1686-v1/manifest.json",
+        "0x56420000"
+      ],
+      "images": [
+        {
+          "path": "/home/icasula/e3-t593-repeatability/default-control-2/present-0.rgba",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 8294400,
+          "sha256": "1f707ec287fa51250b0d41c1013369f69718f73c9a09563865b9fcdbbf424d23"
+        },
+        {
+          "path": "/home/icasula/e3-t593-repeatability/default-control-2/present-1.rgba",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 8294400,
+          "sha256": "1f707ec287fa51250b0d41c1013369f69718f73c9a09563865b9fcdbbf424d23"
+        },
+        {
+          "path": "/home/icasula/e3-t593-repeatability/default-control-2/present-2.rgba",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 8294400,
+          "sha256": "1f707ec287fa51250b0d41c1013369f69718f73c9a09563865b9fcdbbf424d23"
+        }
+      ],
+      "translations": 71,
+      "environment": {
+        "XDG_RUNTIME_DIR": "/run/user/1000/",
+        "VK_DRIVER_FILES": "/usr/share/vulkan/icd.d/lvp_icd.json",
+        "LP_NUM_THREADS": "1",
+        "SDL_AUDIO_DRIVER": "dummy",
+        "SDL_VIDEODRIVER": "x11",
+        "ME1_FPS_HUD": "0",
+        "ME1_T8_CACHE_DIR": "/home/icasula/e3-t593-repeatability/default-control-2/cache",
+        "XDG_DATA_HOME": "/home/icasula/e3-t593-repeatability/default-control-2/userdata"
+      }
+    },
+    {
+      "name": "aslr-off-control-1",
+      "aslr_disabled": true,
+      "command": [
+        "xvfb-run",
+        "-a",
+        "setarch",
+        "x86_64",
+        "-R",
+        "/home/icasula/e3-t588-pc/replay",
+        "/home/icasula/e3-t5-f952-20261123/generic-1686-v1/manifest.json",
+        "0x56420000"
+      ],
+      "images": [
+        {
+          "path": "/home/icasula/e3-t593-repeatability/aslr-off-control-1/present-0.rgba",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 8294400,
+          "sha256": "5db5f7c03aee2e6dddfc8977191cfc47cda72dcf938ae5208effaba601b945b9"
+        },
+        {
+          "path": "/home/icasula/e3-t593-repeatability/aslr-off-control-1/present-1.rgba",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 8294400,
+          "sha256": "5db5f7c03aee2e6dddfc8977191cfc47cda72dcf938ae5208effaba601b945b9"
+        },
+        {
+          "path": "/home/icasula/e3-t593-repeatability/aslr-off-control-1/present-2.rgba",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 8294400,
+          "sha256": "5db5f7c03aee2e6dddfc8977191cfc47cda72dcf938ae5208effaba601b945b9"
+        }
+      ],
+      "translations": 71,
+      "environment": {
+        "XDG_RUNTIME_DIR": "/run/user/1000/",
+        "VK_DRIVER_FILES": "/usr/share/vulkan/icd.d/lvp_icd.json",
+        "LP_NUM_THREADS": "1",
+        "SDL_AUDIO_DRIVER": "dummy",
+        "SDL_VIDEODRIVER": "x11",
+        "ME1_FPS_HUD": "0",
+        "ME1_T8_CACHE_DIR": "/home/icasula/e3-t593-repeatability/aslr-off-control-1/cache",
+        "XDG_DATA_HOME": "/home/icasula/e3-t593-repeatability/aslr-off-control-1/userdata"
+      }
+    },
+    {
+      "name": "aslr-off-control-2",
+      "aslr_disabled": true,
+      "command": [
+        "xvfb-run",
+        "-a",
+        "setarch",
+        "x86_64",
+        "-R",
+        "/home/icasula/e3-t588-pc/replay",
+        "/home/icasula/e3-t5-f952-20261123/generic-1686-v1/manifest.json",
+        "0x56420000"
+      ],
+      "images": [
+        {
+          "path": "/home/icasula/e3-t593-repeatability/aslr-off-control-2/present-0.rgba",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 8294400,
+          "sha256": "dcc6a6306866b7ec8eeff645cd7be9b7110e829242575bcc8325e7cc2002a78d"
+        },
+        {
+          "path": "/home/icasula/e3-t593-repeatability/aslr-off-control-2/present-1.rgba",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 8294400,
+          "sha256": "dcc6a6306866b7ec8eeff645cd7be9b7110e829242575bcc8325e7cc2002a78d"
+        },
+        {
+          "path": "/home/icasula/e3-t593-repeatability/aslr-off-control-2/present-2.rgba",
+          "width": 1920,
+          "height": 1080,
+          "bytes": 8294400,
+          "sha256": "dcc6a6306866b7ec8eeff645cd7be9b7110e829242575bcc8325e7cc2002a78d"
+        }
+      ],
+      "translations": 71,
+      "environment": {
+        "XDG_RUNTIME_DIR": "/run/user/1000/",
+        "VK_DRIVER_FILES": "/usr/share/vulkan/icd.d/lvp_icd.json",
+        "LP_NUM_THREADS": "1",
+        "SDL_AUDIO_DRIVER": "dummy",
+        "SDL_VIDEODRIVER": "x11",
+        "ME1_FPS_HUD": "0",
+        "ME1_T8_CACHE_DIR": "/home/icasula/e3-t593-repeatability/aslr-off-control-2/cache",
+        "XDG_DATA_HOME": "/home/icasula/e3-t593-repeatability/aslr-off-control-2/userdata"
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "configuration": "default",
+      "equal_bytes": false,
+      "different_pixels": 12,
+      "max_channel_delta": 1
+    },
+    {
+      "configuration": "aslr-off",
+      "equal_bytes": false,
+      "different_pixels": 15,
+      "max_channel_delta": 1
+    }
+  ],
+  "old_control_excluded": true,
+  "aslr_capability": {
+    "rc": 0,
+    "stderr": ""
+  },
+  "status": "both configurations differ; draw-level diagnosis required",
+  "configuration_environment": {
+    "VK_DRIVER_FILES": "/usr/share/vulkan/icd.d/lvp_icd.json",
+    "LP_NUM_THREADS": "1",
+    "SDL_AUDIO_DRIVER": "dummy",
+    "SDL_VIDEODRIVER": "x11",
+    "ME1_FPS_HUD": "0"
+  },
+  "inherited_environment_snapshot_sha256": "af080316891ba51206922cc67b5b7bcb4cef2cc8608d8463132bd76539017fce"
+}
