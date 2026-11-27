@@ -15,6 +15,7 @@ import shutil
 import subprocess
 import sys
 import threading
+import time
 import tkinter as tk
 from tkinter import ttk, filedialog
 
@@ -37,6 +38,7 @@ def engine(root):
 def launch():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--engine", help="Exportación Windows del motor 46d1fcaa")
+    ap.add_argument("--gui-test", help=argparse.SUPPRESS)
     ap.add_argument("--smoke", action="store_true", help=argparse.SUPPRESS)
     ap.add_argument("--python", help="python.exe externo para el motor CLI")
     args, cli = ap.parse_known_args()
@@ -117,11 +119,13 @@ def launch():
         thread[0] = threading.Thread(target=worker, args=(check, {k:v.get() for k,v in fields.items()}), daemon=True); thread[0].start()
     thread = [None]
     ttk.Button(actions, text="Comprobar requisitos", command=lambda:start(True)).pack(side="left")
-    ttk.Button(actions, text="Preparar paquete", command=lambda:start(False)).pack(side="left", padx=8)
+    prepare_button = ttk.Button(actions, text="Preparar paquete", command=lambda:start(False))
+    prepare_button.pack(side="left", padx=8)
     def cancel():
         cancel_flag.set()
         status.set("Cancelando; esperando confirmación del motor…")
-    ttk.Button(actions, text="Cancelar", command=cancel).pack(side="right")
+    cancel_button = ttk.Button(actions, text="Cancelar", command=cancel)
+    cancel_button.pack(side="right")
     def poll():
         while not events.empty():
             event = events.get()
@@ -140,8 +144,55 @@ def launch():
         else: win.destroy()
     win.protocol("WM_DELETE_WINDOW", close)
     poll()
+    if args.gui_test:
+        # Drive the actual widgets and engine. No process or preparation is mocked.
+        spec = json.loads(Path(args.gui_test).read_text(encoding="utf-8"))
+        for key, value in spec["fields"].items(): fields[key].set(value)
+        tracked = []; original_popen = subprocess.Popen
+        def observed_popen(*a, **kw):
+            process = original_popen(*a, **kw)
+            tracked.append(process)
+            return process
+        subprocess.Popen = observed_popen
+        began = time.monotonic(); cancellation = [None]; target = [None]
+        def drive():
+            job = current[0]
+            if cancellation[0] is None:
+                # Cancel only after the real Go child has started imagepack.
+                live = [p for p in tracked if p.poll() is None and isinstance(p.args, (list, tuple)) and len(p.args)>1 and p.args[1] == "run"]
+                if live:
+                    target[0] = live[0]; cancellation[0] = time.monotonic()
+                    cancel_button.invoke()
+                elif time.monotonic()-began > 180:
+                    cancellation[0] = time.monotonic(); cancel_button.invoke()
+            elif not thread[0].is_alive():
+                partial = list(Path(fields["Destino nuevo"].get()).parent.glob(".prepare-*"))
+                report = {"gui_driven": True, "real_engine": True,
+                    "cancel_seconds": time.monotonic()-cancellation[0],
+                    "target_pid": target[0].pid if target[0] else None,
+                    "target_returncode": target[0].poll() if target[0] else None,
+                    "children": [{"pid":p.pid,"rc":p.poll(),"args":list(map(str,p.args))} for p in tracked],
+                    "partial_staging": list(map(str,partial)),
+                    "final_exists": Path(fields["Destino nuevo"].get()).exists(),
+                    "log": log.get("1.0", "end")}
+                Path(spec["result"]).write_text(json.dumps(report,indent=2),encoding="utf-8")
+                subprocess.Popen = original_popen
+                win.destroy(); return
+            elif time.monotonic()-cancellation[0] > 60:
+                Path(spec["result"]).write_text(json.dumps({"error":"Cancellation exceeded 60 seconds"}),encoding="utf-8")
+                # Keep waiting for cooperative shutdown; never abandon the worker.
+            win.after(50,drive)
+        win.after(100,lambda:prepare_button.invoke())
+        win.after(150,drive)
     if args.smoke: win.after(600, win.destroy)
     win.mainloop(); return 0
 
+def main():
+    try:
+        return launch()
+    except Exception as exc:
+        print("ERROR: " + str(exc), file=sys.stderr)
+        return 2
+
 if __name__ == "__main__":
-    raise SystemExit(launch())
+    raise SystemExit(main())

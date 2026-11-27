@@ -13,5 +13,7 @@ Cancelar espera al proceso y conserva staging parcial, como el motor original.
 Shaders: compilación en consola; carga offline pendiente. vkpc no es portable.
 CLI: ME1-Preparador.exe --engine CARPETA --python PYTHON.EXE --cli --config PERFIL.JSON [opciones originales]
 Build: Python 3.11.9 x64, venv limpio; pip install -r prepare-exe-requirements.txt
-powershell -File build-prepare-exe.ps1 -Python VENV\Scripts\python.exe -Source tools\prepare_exe.py -Output DIRECTORIO
+Exportar commit limpio: python3 scripts/export_prepare_exe.py REPO EXPORT_NUEVO
+Build Windows: powershell -File build-prepare-exe.ps1 -Python VENV/Scripts/python.exe -Export EXPORT_NUEVO -Output ENTREGA_NUEVA -BuildRoot BUILD_SEPARADO
+export.json acredita blobs git, SHA256 y LF/CRLF sin conversión. build-receipt.json registra fuente compilada, entorno y comando exacto.
 Reproducibilidad por receta y versiones; no se promete identidad binaria entre distintos entornos Windows.
