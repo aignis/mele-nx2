@@ -516,3 +516,6 @@ extern "C" void lift_vc_gpu_hash_metrics(uint64_t* values) {
  values[3]=T8::Profile::pages_never.load(std::memory_order_relaxed);
  values[4]=T8::Profile::pages_known_rehash.load(std::memory_order_relaxed);
 }
+
+// Strong Level 2 facade; shared implementation is also exercised by host tests.
+#include "t8_overlay_bridge.inc"
