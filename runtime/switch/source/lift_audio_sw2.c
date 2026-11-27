@@ -45,6 +45,7 @@ static void audio_worker(void *arg) {
         Result rc=audoutAppendAudioOutBuffer(&device[i]);
         if(R_FAILED(rc)){report_rc("initial_append",rc);goto failed;}
         lift_audio_diag_backend(AB_APPEND,1);lift_audio_diag_backend(AB_INITIAL_ZERO_FRAMES,1024);
+        lift_audio_diag_backend(AB_DEVICE_SAMPLES,DEVICE_BYTES/sizeof(int16_t));
     }
     int buffering=1;
     lift_audio_diag_backend(AB_REBUFFER,1);
@@ -64,17 +65,19 @@ static void audio_worker(void *arg) {
         if(ticket_valid[idx]) __atomic_store_n(&played,ticket[idx],__ATOMIC_RELEASE);
         ticket_valid[idx]=0;
         AudioOutBuffer *next=&device[(idx+2)%DEVICE_BUFFERS];
-        int16_t *dst=next->buffer; uint32_t last=0; int filled=0;
+        int16_t *dst=next->buffer; uint32_t last=0; int filled=0; unsigned pcm_frames=0;
 
         if (buffering && (lift_audio_ring_count(&ring)>=GRAINS_PER_BUFFER || __atomic_load_n(&drain_requests,__ATOMIC_ACQUIRE))) {buffering=0;lift_audio_diag_backend(AB_RESUME,1);}
         for(unsigned i=0;i<GRAINS_PER_BUFFER;i++,dst+=LIFT_AUDIO_SAMPLES) {
-            if(!buffering && lift_audio_ring_pop(&ring,dst)) { last=__atomic_load_n(&ring.read_pos,__ATOMIC_RELAXED); filled=1; lift_audio_diag_backend(AB_POP_FRAMES,LIFT_AUDIO_FRAMES); }
+            if(!buffering && lift_audio_ring_pop(&ring,dst)) { last=__atomic_load_n(&ring.read_pos,__ATOMIC_RELAXED); filled=1; pcm_frames+=LIFT_AUDIO_FRAMES; lift_audio_diag_backend(AB_POP_FRAMES,LIFT_AUDIO_FRAMES); }
             else {memset(dst,0,LIFT_AUDIO_SAMPLES*sizeof(*dst));lift_audio_diag_backend(AB_ZERO_FRAMES,LIFT_AUDIO_FRAMES); if(!buffering) { ++underruns; buffering=1;lift_audio_diag_backend(AB_UNDERRUN,1);lift_audio_diag_backend(AB_REBUFFER,1); }}
         }
         ticket[(idx+2)%DEVICE_BUFFERS]=last; ticket_valid[(idx+2)%DEVICE_BUFFERS]=filled;
         rc=audoutAppendAudioOutBuffer(next);
         if(R_FAILED(rc)){report_rc("append",rc);goto failed;}
         lift_audio_diag_backend(AB_APPEND,1);
+        lift_audio_diag_backend(AB_DEVICE_SAMPLES,DEVICE_BYTES/sizeof(int16_t));
+        lift_audio_diag_backend(AB_DEVICE_PCM_SAMPLES,pcm_frames*2u);
         int nonzero=0;for(unsigned i=0;i<DEVICE_BYTES/sizeof(int16_t);i++)nonzero|=((int16_t *)next->buffer)[i]!=0;
         if(nonzero)lift_audio_diag_backend(AB_APPEND_NONZERO,1);
     }
@@ -131,10 +134,11 @@ exit_service:
 unavailable:
     lift_audio_diag_state(-1);__atomic_store_n(&state,-1,__ATOMIC_RELEASE);return 0;
 }
-void lift_audio_submit_port(unsigned port,const void *input,unsigned frames,unsigned format,const int32_t volume[8]) {
+unsigned lift_audio_submit_checked_port(unsigned port,const void *input,unsigned frames,unsigned format,const int32_t volume[8]) {
     unsigned channels=lift_audio_channels(format), bytes=lift_audio_sample_bytes(format);
     const unsigned char *samples=input;
-    if(!active() || !samples || !channels) {lift_audio_diag_add(port,AD_DROP_BACKEND,frames);return;}
+    unsigned offered=frames;
+    if(!active() || !samples || !channels) {lift_audio_diag_add(port,AD_DROP_BACKEND,frames);return 0;}
     while(frames && active()) {
         int16_t grain[LIFT_AUDIO_SAMPLES]={0};unsigned n=frames<LIFT_AUDIO_FRAMES?frames:LIFT_AUDIO_FRAMES;
         lift_audio_convert(grain,samples,n,format,volume);
@@ -153,6 +157,10 @@ void lift_audio_submit_port(unsigned port,const void *input,unsigned frames,unsi
         samples+=n*channels*bytes;frames-=n;
     }
     if(frames)lift_audio_diag_add(port,AD_DROP_BACKEND,frames);
+    return offered-frames;
+}
+void lift_audio_submit_port(unsigned port,const void *input,unsigned frames,unsigned format,const int32_t volume[8]) {
+    (void)lift_audio_submit_checked_port(port,input,frames,format,volume);
 }
 void lift_audio_submit(const void *input,unsigned frames,unsigned format,const int32_t volume[8]) {
     lift_audio_submit_port(AUDIO_DIAG_OTHER,input,frames,format,volume);

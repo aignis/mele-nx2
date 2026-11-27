@@ -11,6 +11,7 @@ static LiftMutex io_lock=LIFT_MUTEX_INITIALIZER(LIFT_LOCK_IO);
 #include "lift_audio_sw2.h"
 #include "lift_audio_diag.h"
 #include "lift_audio_core.h"
+#include "lift_audio3d.h"
 #endif
 #if defined(LIFT_OWNER_PROBE) && !defined(__SWITCH__)
 extern uint64_t me1_owner_audio_begin(const char*,const uint64_t*);
@@ -860,9 +861,22 @@ int me1_io_hle(const char *name,const uint64_t *a,uint8_t *guest,uint64_t size,u
  }
 #endif
 #ifdef ME1_AUDIO
- if(starts_with(name,"sceAudio3d"))lift_audio_diag_3d(name);
+ if(starts_with(name,"sceAudio3d")){lift_audio_diag_3d(name);return me1_audio3d_hle(name,a,guest,size,ret);}
 #endif
  /* Unknown HLE names may already hold a service mutex; never take IO4 for them. */
  if(!is(name,"localeconv") && !starts_with(name,"scePad") && !starts_with(name,"sceUserService") && !starts_with(name,"sceAudioOut") && !starts_with(name,"sceIme"))return 0;
  lift_mutex_lock(&io_lock);int r=io_hle_locked(name,a,guest,size,ret);lift_mutex_unlock(&io_lock);return r;
 }
+
+#ifdef ME1_AUDIO
+int32_t me1_audio_native_output(int32_t handle,const void *samples) {
+ AudioPort copy;int slot=audio_slot((uint32_t)handle);
+ if(slot<0)return (int32_t)ME1_AUDIO_ERROR_INVALID_PORT;
+ lift_mutex_lock(&io_lock);copy=audio_ports[slot];lift_mutex_unlock(&io_lock);
+ if(!copy.used)return (int32_t)ME1_AUDIO_ERROR_NOT_OPENED;
+ if(!lift_audio_open())return (int32_t)ME1_AUDIO_ERROR_NOT_OPENED;
+ if(!samples){lift_audio_drain();return 0;}
+ unsigned accepted=lift_audio_submit_checked_port((unsigned)slot,samples,copy.len,copy.param&255u,copy.volume);
+ return accepted==copy.len?(int32_t)copy.len:(int32_t)ME1_AUDIO_ERROR_NOT_OPENED;
+}
+#endif
