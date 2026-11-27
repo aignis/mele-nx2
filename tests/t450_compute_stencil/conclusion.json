@@ -1,0 +1,26 @@
+{
+  "generic_fix": "Invalidate all writable buffer descriptors; retain byte overlap filtering; upload dirty stencil proxy into associated depth image stencil aspect on rebind.",
+  "visual_gate_passed": false,
+  "visual_result": "Opaque John/Jane show dark models and horizontal bands; corrected stencil alone does not restore expected illumination.",
+  "host_import_validation": "Both affected Switch translation units compiled with ME1_HOST_IMPORT_BUFFERS=1; nm confirms definitions/references. No physical execution or combined archive because visual gate failed.",
+  "next_step": "Inspect Draw35 material texture contents and fragment output now that stencil exclusion is removed; compare intermediate color targets with final present to isolate residual dark/banded output.",
+  "png": {
+    "male": {
+      "path": "V:/masseffect/me1-sw2/out/png/t450-shepard-male.png",
+      "sha256": "de1a42e3294ad7ed6c515ca28815ac3ca0de4998e9b4c0704dc405f00c33edb5",
+      "alpha": 255
+    },
+    "female": {
+      "path": "V:/masseffect/me1-sw2/out/png/t450-shepard-female.png",
+      "sha256": "ea51083885354b3b6b2c168b047f79f092443696c674280f5be3ab39725fdfdb",
+      "alpha": 255
+    }
+  },
+  "baseline_archive_sha256": "38b9b781b3a8a7de7ec60966b81f7d33df603c695fd70a012e678eced030ecf6",
+  "pre_draw35_readback_delta_pixels": {
+    "combined-female": 194,
+    "combined-male": 118,
+    "pure-female": 14,
+    "pure-male": 0
+  }
+}

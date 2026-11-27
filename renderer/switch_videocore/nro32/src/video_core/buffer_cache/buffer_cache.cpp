@@ -1,3 +1,4 @@
+#include "t8_diag_switches.h"
 #ifdef __SWITCH__
 // SPDX-FileCopyrightText: Copyright 2024 shadPS4 Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
@@ -1033,10 +1034,10 @@ void BufferCache::RunGarbageCollector() {
 #endif
     ++gc_tick;
     const auto before = T292::BlockBytes(instance.GetAllocator());
-    if (!T292_BUFFER_GC || before < (T292_BUDGET_MIB ? T292::Budget()/2 : T32::BufferTrigger)) return;
+    if (!T292_BUFFER_GC || before < (T292_BUDGET_MIB ? T8::Diag::GcThreshold(T292::Budget())/2 : T32::BufferTrigger)) return;
     unsigned count = 0;
     uint64_t retired = 0;
-    const bool aggressive = before >= (T292_BUDGET_MIB ? T292::Budget() : T32::BufferCritical);
+    const bool aggressive = before >= (T292_BUDGET_MIB ? T8::Diag::GcThreshold(T292::Budget()) : T32::BufferCritical);
     const auto ticks_to_destroy = std::min<uint64_t>(aggressive ? 80 : 160, gc_tick);
     lru_cache.ForEachItemBelow(gc_tick - ticks_to_destroy, [&](BufferId id) {
         Buffer& buffer = slot_buffers[id];
@@ -1169,7 +1170,7 @@ BufferCache::BufferCache(const Vulkan::Instance& instance_, Vulkan::Scheduler& s
     ASSERT_MSG(imported_ids.contains(this),"T351 host arena import failed");
 #endif
 #endif
-    trigger_gc_memory = critical_gc_memory = T292::Budget();
+    trigger_gc_memory = critical_gc_memory = T8::Diag::GcThreshold(T292::Budget());
 }
 
 BufferCache::~BufferCache() {
@@ -2096,10 +2097,10 @@ void BufferCache::RunGarbageCollector() {
 #endif
     ++gc_tick;
     const auto before = T292::BlockBytes(instance.GetAllocator());
-    if (!T292_BUFFER_GC || before < (T292_BUDGET_MIB ? T292::Budget()/2 : T32::BufferTrigger)) return;
+    if (!T292_BUFFER_GC || before < (T292_BUDGET_MIB ? T8::Diag::GcThreshold(T292::Budget())/2 : T32::BufferTrigger)) return;
     unsigned count = 0;
     uint64_t retired = 0;
-    const bool aggressive = before >= (T292_BUDGET_MIB ? T292::Budget() : T32::BufferCritical);
+    const bool aggressive = before >= (T292_BUDGET_MIB ? T8::Diag::GcThreshold(T292::Budget()) : T32::BufferCritical);
     const auto ticks_to_destroy = std::min<uint64_t>(aggressive ? 80 : 160, gc_tick);
     lru_cache.ForEachItemBelow(gc_tick - ticks_to_destroy, [&](BufferId id) {
         Buffer& buffer = slot_buffers[id];

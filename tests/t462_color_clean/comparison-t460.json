@@ -1,0 +1,12 @@
+{
+  "male": {
+    "present-0.rgba": true,
+    "present-1.rgba": true,
+    "present-2.rgba": true
+  },
+  "female": {
+    "present-0.rgba": true,
+    "present-1.rgba": true,
+    "present-2.rgba": true
+  }
+}

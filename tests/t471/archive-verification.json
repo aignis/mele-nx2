@@ -1,0 +1,29 @@
+{
+  "abi": {
+    "pipeline_cache": [
+      148,
+      256
+    ],
+    "graphics_pipeline": [
+      148,
+      256
+    ],
+    "serialization": [
+      148,
+      256
+    ],
+    "export": [
+      148,
+      256
+    ],
+    "spirv_emit_context": [
+      148,
+      256
+    ]
+  },
+  "rebuilt": 94,
+  "runtime_info_deps": 58,
+  "unchanged_members": 92,
+  "critical_1970": 0,
+  "sha256": "c279d39d729ff4e7b80f51f88d868e1f86a62d693e7cb74cd98fb6ae4654da07"
+}

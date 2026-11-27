@@ -1,0 +1,24 @@
+{
+  "archive_sha256": "faf434d629a09e298d5f9ab7637292116dbb404d7f7efc62c54d132fe245ec07",
+  "members": 185,
+  "changed": [
+    "src__shader_recompiler__ir__passes__shared_memory_barrier_pass.cpp.o",
+    "src__shader_recompiler__recompiler.cpp.o",
+    "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+    "src__video_core__renderer_vulkan__vk_pipeline_cache.cpp.o",
+    "src__video_core__texture_cache__texture_cache.cpp.o"
+  ],
+  "unchanged": 180,
+  "symbols": [
+    "0000000000000000 T Shader::Optimization::SharedMemoryBarrierPass(Shader::IR::Program&, Shader::RuntimeInfo const&, Shader::Profile const&)",
+    "                 U Shader::Optimization::SharedMemoryBarrierPass(Shader::IR::Program&, Shader::RuntimeInfo const&, Shader::Profile const&)",
+    "0000000000000000 T Shader::TranslateProgram(std::span<unsigned int const, 18446744073709551615ul> const&, Shader::Pools&, Shader::Info&, Shader::RuntimeInfo&, Shader::Profile const&)",
+    "                 U Vulkan::PipelineCache::PipelineCache(Vulkan::Instance const&, Vulkan::Scheduler&, AmdGpu::Liverpool*)",
+    "                 U Shader::TranslateProgram(std::span<unsigned int const, 18446744073709551615ul> const&, Shader::Pools&, Shader::Info&, Shader::RuntimeInfo&, Shader::Profile const&)",
+    "0000000000000000 T Vulkan::PipelineCache::PipelineCache(Vulkan::Instance const&, Vulkan::Scheduler&, AmdGpu::Liverpool*)",
+    "0000000000000000 T Vulkan::PipelineCache::PipelineCache(Vulkan::Instance const&, Vulkan::Scheduler&, AmdGpu::Liverpool*)"
+  ],
+  "gcnlib": "Rebuild libgcn_recompiler.a using Makefile.gcnlib after cherry-picking this commit; third_party pass order and workgroup predicate changed.",
+  "base": "/home/icasula/e1-t408-nro40/libshadps4_videocore_sw2.a",
+  "preservation": "180/185 base members byte-identical; buffer cache, platform/HUD and Bink ring members unchanged. Replaced rasterizer/texture retain T435/T450 overlays; rebuilt cache and upstream shader passes."
+}

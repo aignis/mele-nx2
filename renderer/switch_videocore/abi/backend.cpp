@@ -1,3 +1,4 @@
+#include "t8_diag_switches.h"
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Initial synchronous backend: callers retain FIFO ownership; no hidden frame queue.
 #ifdef T8B_SUBMIT_TEST
@@ -20,6 +21,7 @@
 #include <memory>
 #include <mutex>
 #include <optional>
+#include <semaphore>
 #include <vector>
 #include <deque>
 #include <unistd.h>
@@ -182,7 +184,16 @@ struct Context {
    if(concurrent_done) concurrent_done->join();
    if(gpu->DrainEarlyForTest()){std::fprintf(stderr,"T8_DRAIN_EARLY_RETURN\n");throw std::runtime_error("CP tail still active after WaitGpuIdle");}
 #endif
-  }if(rasterizer){T8::Profile::Scope timer{finish_ns};rasterizer->Finish();}
+  }if(rasterizer){
+   auto callbacks_done=std::make_shared<std::binary_semaphore>(0);
+   gpu->SendCommand<true>([&]{
+    scheduler->DeferPriorityOperation([callbacks_done]{callbacks_done->release();});
+    rasterizer->Flush();
+   });
+   callbacks_done->acquire();
+   gpu->WaitGpuIdle();
+   T8::Profile::Scope timer{finish_ns};rasterizer->Finish();
+  }
 #if !defined(__SWITCH__) && defined(T8B_NATIVE_DIAGNOSTICS)
   std::fprintf(stderr,"T8B_DRAIN CPU_CP_IDLE GPU_DEVICE_IDLE\n");
 #endif
@@ -297,6 +308,7 @@ static void output_buffer(Context& c,u32 index,const char* diagnostic,bool displ
 extern "C" int lift_vc_init(void* native_window,uint32_t width,uint32_t height,void* guest_base,size_t guest_size){
  ApiLock lock(api_mutex);
  if(context)return -EBUSY;
+ t8_diag_reset();
  if(!native_window || !width || !height || guest_size<=0x400000 || guest_size>0x100000000ULL || (reinterpret_cast<uintptr_t>(guest_base)&0xffff) || (guest_size&0xffff))return -EINVAL;
 #ifdef __SWITCH__
  if(!guest_base)return -EINVAL;
@@ -402,7 +414,7 @@ extern "C" int lift_vc_submit_gfx(const LiftVcSpan* dcbs,uint32_t nd,const LiftV
 }
 #ifndef T8B_SUBMIT_TEST
 extern "C" int lift_vc_present(uint32_t index,uint64_t flip_arg){
- return invoke("present",[&]{auto& c=active();apply_invalidations(c);require(index<c.buffers.size() && c.buffers[index].has_value(),"unregistered present index");c.wait_pending();require(c.gpu->IsGpuIdle(),"CP not idle at present");
+ return invoke("present",[&]{auto& c=active();apply_invalidations(c);require(index<c.buffers.size() && c.buffers[index].has_value(),"unregistered present index");c.wait_pending();c.gpu->WaitGpuIdle();
   output_buffer(c,index,"present",true);
   VideoCore::DirtyScanner::Counters dc{};
   run_on_gpu(c,[&]{auto& scanner=c.rasterizer->GetDirtyScanner();dc=scanner.TakeFlipCounters();scanner.AdvanceFrame();});
@@ -495,3 +507,15 @@ extern "C" void lift_vc_shutdown(){
 }
 
 #endif // !T8B_SUBMIT_TEST
+
+// Independent cumulative counters: no change to the shared LiftVcProfile ABI.
+extern "C" void lift_vc_gpu_hash_metrics(uint64_t* values) {
+ values[0]=T8::Profile::gpu_ns.load(std::memory_order_relaxed);
+ values[1]=T8::Profile::gpu_ts_submits.load(std::memory_order_relaxed);
+ values[2]=T8::Profile::unmap_bumps.load(std::memory_order_relaxed);
+ values[3]=T8::Profile::pages_never.load(std::memory_order_relaxed);
+ values[4]=T8::Profile::pages_known_rehash.load(std::memory_order_relaxed);
+}
+
+// Strong Level 2 facade; shared implementation is also exercised by host tests.
+#include "t8_overlay_bridge.inc"

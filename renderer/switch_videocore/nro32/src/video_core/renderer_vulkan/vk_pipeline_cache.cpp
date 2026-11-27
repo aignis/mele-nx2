@@ -1,3 +1,4 @@
+#include "t8_diag_switches.h"
 #ifdef __SWITCH__
 #include <cstdint>
 extern "C" void t33_graphics(uint64_t);
@@ -236,6 +237,7 @@ const Shader::RuntimeInfo& PipelineCache::BuildRuntimeInfo(Stage stage, LogicalS
                 .default_value = u8(ps_inputs[i].default_value),
             };
         }
+        info.fs_info.mrt_remap = Shader::BuildMrtRemap(regs);
         for (u32 i = 0; i < Shader::MaxColorBuffers; i++) {
             info.fs_info.color_buffers[i] = graphics_key.color_buffers[i];
         }
@@ -319,9 +321,7 @@ PipelineCache::PipelineCache(const Instance& instance_, Scheduler& scheduler_,
         .supports_fragment_shader_barycentric = instance_.IsFragmentShaderBarycentricSupported(),
         .needs_manual_interpolation = instance.IsFragmentShaderBarycentricSupported() &&
                                       instance.GetDriverID() == vk::DriverId::eNvidiaProprietary,
-        .needs_lds_barriers = (instance.GetDriverID() == vk::DriverId::eNvidiaProprietary ||
-                              instance.GetDriverID() == vk::DriverId::eMesaKosmickrisp) ||
-                              !instance.IsSubgroupSize64Supported(),
+        .needs_lds_barriers = !instance.IsSubgroupSize64Supported(),
         .needs_buffer_offsets = instance.StorageMinAlignment() > 4,
         .needs_unorm_fixup = instance.GetDriverID() == vk::DriverId::eMesaKosmickrisp,
         .needs_clip_distance_emulation = instance.GetDriverID() == vk::DriverId::eNvidiaProprietary,
@@ -479,7 +479,10 @@ bool PipelineCache::RefreshGraphicsKey() {
         regs.color_control.mode == AmdGpu::ColorControl::OperationMode::Disable;
 
     // First pass to fill render target information needed by shader recompiler
-    for (s32 cb = 0; cb < AmdGpu::NUM_COLOR_BUFFERS && !skip_cb_binding; ++cb) {
+    const auto mrt_remap = Shader::BuildMrtRemap(regs);
+    for (u32 slot = 0; slot < 8 && !skip_cb_binding; ++slot) {
+        const u32 cb = mrt_remap[slot];
+        if (cb >= 8) continue;
         const auto& col_buf = regs.color_buffers[cb];
         if (!col_buf || !regs.color_target_mask.GetMask(cb)) {
             // No attachment bound or writing to it is disabled.
@@ -491,7 +494,7 @@ bool PipelineCache::RefreshGraphicsKey() {
         color_buffer.data_format = col_buf.GetDataFmt();
         color_buffer.num_format = col_buf.GetNumberFmt();
         color_buffer.num_conversion = col_buf.GetNumberConversion();
-        color_buffer.export_format = regs.color_export_format.GetFormat(cb);
+        color_buffer.export_format = regs.color_export_format.GetFormat(slot);
         color_buffer.swizzle = col_buf.Swizzle();
     }
 
@@ -678,6 +681,7 @@ bool PipelineCache::RefreshComputeKey() {
 vk::ShaderModule PipelineCache::CompileModule(Shader::Info& info, Shader::RuntimeInfo& runtime_info,
                                               const std::span<const u32>& code, size_t perm_idx,
                                               Shader::Backend::Bindings& binding) {
+    T8::Diag::Compiling compiling_scope;
     LOG_INFO(Render_Vulkan, "Compiling {} shader {:#x} {}", info.stage, info.pgm_hash,
              perm_idx != 0 ? "(permutation)" : "");
     DumpShader(code, info.pgm_hash, info.stage, perm_idx, "bin");
@@ -1052,6 +1056,7 @@ const Shader::RuntimeInfo& PipelineCache::BuildRuntimeInfo(Stage stage, LogicalS
                 .default_value = u8(ps_inputs[i].default_value),
             };
         }
+        info.fs_info.mrt_remap = Shader::BuildMrtRemap(regs);
         for (u32 i = 0; i < Shader::MaxColorBuffers; i++) {
             info.fs_info.color_buffers[i] = graphics_key.color_buffers[i];
         }
@@ -1135,9 +1140,7 @@ PipelineCache::PipelineCache(const Instance& instance_, Scheduler& scheduler_,
         .supports_fragment_shader_barycentric = instance_.IsFragmentShaderBarycentricSupported(),
         .needs_manual_interpolation = instance.IsFragmentShaderBarycentricSupported() &&
                                       instance.GetDriverID() == vk::DriverId::eNvidiaProprietary,
-        .needs_lds_barriers = (instance.GetDriverID() == vk::DriverId::eNvidiaProprietary ||
-                              instance.GetDriverID() == vk::DriverId::eMesaKosmickrisp) ||
-                              !instance.IsSubgroupSize64Supported(),
+        .needs_lds_barriers = !instance.IsSubgroupSize64Supported(),
         .needs_buffer_offsets = instance.StorageMinAlignment() > 4,
         .needs_unorm_fixup = instance.GetDriverID() == vk::DriverId::eMesaKosmickrisp,
         .needs_clip_distance_emulation = instance.GetDriverID() == vk::DriverId::eNvidiaProprietary,
@@ -1248,7 +1251,10 @@ bool PipelineCache::RefreshGraphicsKey() {
         regs.color_control.mode == AmdGpu::ColorControl::OperationMode::Disable;
 
     // First pass to fill render target information needed by shader recompiler
-    for (s32 cb = 0; cb < AmdGpu::NUM_COLOR_BUFFERS && !skip_cb_binding; ++cb) {
+    const auto mrt_remap = Shader::BuildMrtRemap(regs);
+    for (u32 slot = 0; slot < 8 && !skip_cb_binding; ++slot) {
+        const u32 cb = mrt_remap[slot];
+        if (cb >= 8) continue;
         const auto& col_buf = regs.color_buffers[cb];
         if (!col_buf || !regs.color_target_mask.GetMask(cb)) {
             // No attachment bound or writing to it is disabled.
@@ -1260,7 +1266,7 @@ bool PipelineCache::RefreshGraphicsKey() {
         color_buffer.data_format = col_buf.GetDataFmt();
         color_buffer.num_format = col_buf.GetNumberFmt();
         color_buffer.num_conversion = col_buf.GetNumberConversion();
-        color_buffer.export_format = regs.color_export_format.GetFormat(cb);
+        color_buffer.export_format = regs.color_export_format.GetFormat(slot);
         color_buffer.swizzle = col_buf.Swizzle();
     }
 
@@ -1447,6 +1453,7 @@ bool PipelineCache::RefreshComputeKey() {
 vk::ShaderModule PipelineCache::CompileModule(Shader::Info& info, Shader::RuntimeInfo& runtime_info,
                                               const std::span<const u32>& code, size_t perm_idx,
                                               Shader::Backend::Bindings& binding) {
+    T8::Diag::Compiling compiling_scope;
     LOG_INFO(Render_Vulkan, "Compiling {} shader {:#x} {}", info.stage, info.pgm_hash,
              perm_idx != 0 ? "(permutation)" : "");
     DumpShader(code, info.pgm_hash, info.stage, perm_idx, "bin");
@@ -1599,3 +1606,11 @@ std::optional<std::vector<u32>> PipelineCache::GetShaderPatch(u64 hash, Shader::
 } // namespace Vulkan
 
 #endif
+
+#include <cstddef>
+#include "shader_recompiler/runtime_info.h"
+extern "C" {
+extern const unsigned long long t462_abi_pipeline_cache[] = {offsetof(Shader::FragmentRuntimeInfo, color_buffers), sizeof(Shader::RuntimeInfo)};
+}
+
+extern "C" const unsigned long long runtime_info_abi_sentinel[2] __attribute__((weak, alias("t462_abi_pipeline_cache")));

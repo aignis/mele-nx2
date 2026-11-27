@@ -1,0 +1,18 @@
+[
+  {
+    "object": "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+    "sha256": "2f5bb037a4ee7a8a81b6e4b94dc57c577226404d5d7040d196a5fb83a2b20e7b",
+    "symbols": [
+      "                 U VideoCore::TextureCache::RefreshImage(VideoCore::Image&)",
+      "                 U VideoCore::TextureCache::InvalidateMemoryFromGPU(unsigned long, unsigned long)"
+    ]
+  },
+  {
+    "object": "src__video_core__texture_cache__texture_cache.cpp.o",
+    "sha256": "a0d553bcfb73e2e5b21a7d0bfadccc4e64e3cff85286a98c165d19e2f28ad10c",
+    "symbols": [
+      "0000000000000000 T VideoCore::TextureCache::RefreshImage(VideoCore::Image&)",
+      "0000000000000000 T VideoCore::TextureCache::InvalidateMemoryFromGPU(unsigned long, unsigned long)"
+    ]
+  }
+]

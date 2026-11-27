@@ -1,3 +1,4 @@
+#include "t8_diag_switches.h"
 #ifdef __SWITCH__
 // SPDX-FileCopyrightText: Copyright 2024 shadPS4 Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
@@ -929,10 +930,10 @@ void BufferCache::RunGarbageCollector() {
 #endif
     ++gc_tick;
     const auto before = T292::BlockBytes(instance.GetAllocator());
-    if (!T292_BUFFER_GC || before < T292::Budget()/2) return;
+    if (!T292_BUFFER_GC || before < T8::Diag::GcThreshold(T292::Budget())/2) return;
     unsigned count = 0;
     uint64_t retired = 0;
-    const bool aggressive = before >= T292::Budget();
+    const bool aggressive = before >= T8::Diag::GcThreshold(T292::Budget());
     const auto ticks_to_destroy = std::min<uint64_t>(aggressive ? 80 : 160, gc_tick);
     lru_cache.ForEachItemBelow(gc_tick - ticks_to_destroy, [&](BufferId id) {
         Buffer& buffer = slot_buffers[id];
@@ -1036,7 +1037,7 @@ BufferCache::BufferCache(const Vulkan::Instance& instance_, Vulkan::Scheduler& s
 
     std::memset(gds_buffer.mapped_data.data(), 0, DataShareBufferSize);
 
-    trigger_gc_memory = critical_gc_memory = T292::Budget();
+    trigger_gc_memory = critical_gc_memory = T8::Diag::GcThreshold(T292::Budget());
 }
 
 BufferCache::~BufferCache() = default;
@@ -1886,10 +1887,10 @@ void BufferCache::RunGarbageCollector() {
 #endif
     ++gc_tick;
     const auto before = T292::BlockBytes(instance.GetAllocator());
-    if (!T292_BUFFER_GC || before < T292::Budget()/2) return;
+    if (!T292_BUFFER_GC || before < T8::Diag::GcThreshold(T292::Budget())/2) return;
     unsigned count = 0;
     uint64_t retired = 0;
-    const bool aggressive = before >= T292::Budget();
+    const bool aggressive = before >= T8::Diag::GcThreshold(T292::Budget());
     const auto ticks_to_destroy = std::min<uint64_t>(aggressive ? 80 : 160, gc_tick);
     lru_cache.ForEachItemBelow(gc_tick - ticks_to_destroy, [&](BufferId id) {
         Buffer& buffer = slot_buffers[id];

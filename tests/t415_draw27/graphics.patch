@@ -1,0 +1,22 @@
+--- graphics.cpp
++++ graphics.cpp
+@@ -2,6 +2,8 @@
+ // SPDX-License-Identifier: GPL-2.0-or-later
+ 
+ #include <algorithm>
++#include <cstdlib>
++#include <cstdio>
+ #include <utility>
+ #include <boost/container/small_vector.hpp>
+ 
+@@ -36,6 +38,10 @@
+     std::span<const vk::ShaderModule> modules, SerializationSupport& sdata, bool preloading)
+     : Pipeline{instance, scheduler, desc_heap, profile, pipeline_cache}, key{key_},
+       fetch_shader{std::move(fetch_shader_)} {
++    if(std::hash<GraphicsPipelineKey>{}(key)==0x88619cbfbc17b9a8ULL){
++      std::fprintf(stderr,"T415 clip=%u clamp=%u space=%u supported=%d\n",key.depth_clip_enable,key.depth_clamp_enable,unsigned(key.clip_space),instance.IsDepthClipEnableSupported());
++      if(std::getenv("T415_NOCLIP")){key.depth_clip_enable=0;key.depth_clamp_enable=1;}
++    }
+     const vk::Device device = instance.GetDevice();
+     std::ranges::copy(infos, stages.begin());
+     BuildDescSetLayout(preloading);

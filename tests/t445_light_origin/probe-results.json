@@ -1,0 +1,47 @@
+{
+  "control": {
+    "stencil": {
+      "0": 1823370,
+      "255": 250230
+    },
+    "changed255to0": 0,
+    "rgb_changed_in_mask": 0,
+    "rgb_sum_in_mask": 601320
+  },
+  "late-positive": {
+    "stencil": {
+      "0": 2073600
+    },
+    "changed255to0": 250230,
+    "rgb_changed_in_mask": 0,
+    "rgb_sum_in_mask": 601320,
+    "injected_gpu_float4": [
+      0.6154011487960815,
+      0.5530564188957214,
+      -0.5616136789321899,
+      1.0
+    ]
+  },
+  "late-negative": {
+    "stencil": {
+      "0": 2073600
+    },
+    "changed255to0": 250230,
+    "rgb_changed_in_mask": 0,
+    "rgb_sum_in_mask": 601320,
+    "injected_gpu_float4": [
+      -0.6154011487960815,
+      -0.5530564188957214,
+      0.5616136789321899,
+      1.0
+    ]
+  },
+  "nostencil": {
+    "stencil": {
+      "0": 2073600
+    },
+    "changed255to0": 250230,
+    "rgb_changed_in_mask": 89896,
+    "rgb_sum_in_mask": 1488453
+  }
+}

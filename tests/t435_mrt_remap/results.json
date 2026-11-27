@@ -1,0 +1,275 @@
+{
+  "female": {
+    "returncode": 0,
+    "frag_color2_modules": [
+      {
+        "module": "module-0012.spv",
+        "names": [
+          "frag_color2"
+        ],
+        "location2_ids": [
+          50,
+          54
+        ]
+      },
+      {
+        "module": "module-0009.spv",
+        "names": [
+          "frag_color2"
+        ],
+        "location2_ids": [
+          50,
+          53
+        ]
+      },
+      {
+        "module": "module-0005.spv",
+        "names": [
+          "frag_color2"
+        ],
+        "location2_ids": [
+          53
+        ]
+      },
+      {
+        "module": "module-0007.spv",
+        "names": [
+          "frag_color2"
+        ],
+        "location2_ids": [
+          50,
+          53
+        ]
+      },
+      {
+        "module": "module-0010.spv",
+        "names": [
+          "frag_color2"
+        ],
+        "location2_ids": [
+          50,
+          54
+        ]
+      },
+      {
+        "module": "module-0003.spv",
+        "names": [
+          "frag_color2"
+        ],
+        "location2_ids": [
+          52
+        ]
+      },
+      {
+        "module": "module-0016.spv",
+        "names": [
+          "frag_color2"
+        ],
+        "location2_ids": [
+          53
+        ]
+      },
+      {
+        "module": "module-0014.spv",
+        "names": [
+          "frag_color2"
+        ],
+        "location2_ids": [
+          50,
+          54
+        ]
+      }
+    ],
+    "draw-0015-rt2.bin": {
+      "bytes": 8294400,
+      "nonzero_bytes": 8294023,
+      "bytes_255": 500510
+    },
+    "sampled-normal.bin": {
+      "bytes": 8294400,
+      "nonzero_bytes": 8294023,
+      "bytes_255": 500510
+    },
+    "draw-0027-stencil.bin": {
+      "bytes": 2073600,
+      "nonzero_bytes": 250230,
+      "bytes_255": 250230
+    },
+    "pre_sparse_comparison": [
+      {
+        "file": "draw-0006-stencil.bin",
+        "equal": true
+      },
+      {
+        "file": "draw-0000-stencil.bin",
+        "equal": true
+      },
+      {
+        "file": "draw-0004-depth.bin",
+        "equal": true
+      },
+      {
+        "file": "draw-0006-depth.bin",
+        "equal": true
+      },
+      {
+        "file": "draw-0003-stencil.bin",
+        "equal": true
+      },
+      {
+        "file": "draw-0001-depth.bin",
+        "equal": true
+      },
+      {
+        "file": "draw-0007-depth.bin",
+        "equal": true
+      },
+      {
+        "file": "draw-0001-stencil.bin",
+        "equal": true
+      },
+      {
+        "file": "draw-0003-depth.bin",
+        "equal": true
+      },
+      {
+        "file": "draw-0000-depth.bin",
+        "equal": true
+      },
+      {
+        "file": "draw-0002-depth.bin",
+        "equal": true
+      },
+      {
+        "file": "draw-0005-stencil.bin",
+        "equal": true
+      },
+      {
+        "file": "draw-0002-stencil.bin",
+        "equal": true
+      },
+      {
+        "file": "draw-0007-stencil.bin",
+        "equal": true
+      },
+      {
+        "file": "draw-0005-depth.bin",
+        "equal": true
+      },
+      {
+        "file": "draw-0004-stencil.bin",
+        "equal": true
+      }
+    ],
+    "illuminated": false
+  },
+  "male": {
+    "returncode": 0,
+    "frag_color2_modules": [
+      {
+        "module": "module-0012.spv",
+        "names": [
+          "frag_color2"
+        ],
+        "location2_ids": [
+          50,
+          54
+        ]
+      },
+      {
+        "module": "module-0009.spv",
+        "names": [
+          "frag_color2"
+        ],
+        "location2_ids": [
+          50,
+          53
+        ]
+      },
+      {
+        "module": "module-0005.spv",
+        "names": [
+          "frag_color2"
+        ],
+        "location2_ids": [
+          53
+        ]
+      },
+      {
+        "module": "module-0007.spv",
+        "names": [
+          "frag_color2"
+        ],
+        "location2_ids": [
+          50,
+          53
+        ]
+      },
+      {
+        "module": "module-0010.spv",
+        "names": [
+          "frag_color2"
+        ],
+        "location2_ids": [
+          50,
+          54
+        ]
+      },
+      {
+        "module": "module-0003.spv",
+        "names": [
+          "frag_color2"
+        ],
+        "location2_ids": [
+          52
+        ]
+      },
+      {
+        "module": "module-0016.spv",
+        "names": [
+          "frag_color2"
+        ],
+        "location2_ids": [
+          53
+        ]
+      },
+      {
+        "module": "module-0014.spv",
+        "names": [
+          "frag_color2"
+        ],
+        "location2_ids": [
+          50,
+          54
+        ]
+      }
+    ],
+    "draw-0015-rt2.bin": {
+      "bytes": 8294400,
+      "nonzero_bytes": 8294037,
+      "bytes_255": 592307
+    },
+    "sampled-normal.bin": {
+      "bytes": 8294400,
+      "nonzero_bytes": 8294037,
+      "bytes_255": 592307
+    },
+    "draw-0027-stencil.bin": {
+      "bytes": 2073600,
+      "nonzero_bytes": 296122,
+      "bytes_255": 296122
+    },
+    "pre_sparse_comparison": [],
+    "illuminated": false
+  },
+  "validation": {
+    "unit": "PASS",
+    "replay_female": "PASS",
+    "replay_male": "PASS",
+    "renderer": "T5 upstream f952 + pc-upstream.patch, Vulkan lavapipe",
+    "limitation": "Captured PM4 replay; no live guest execution. Vendored Switch shader API was edited but not built for Switch.",
+    "logs": "/home/icasula/e3-t409-shepard-pc/bank/t435",
+    "early_dense_draws": "Female draws 0-7: 16/16 RT/depth/stencil readbacks byte-identical to restored baseline.",
+    "remaining": "Both selections remain black; Draw27 stencil unchanged. No winding adjustment applied."
+  }
+}

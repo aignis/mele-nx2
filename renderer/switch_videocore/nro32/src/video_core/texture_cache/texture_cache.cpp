@@ -1,8 +1,11 @@
+#include "t8_diag_switches.h"
 #ifdef __SWITCH__
 // SPDX-FileCopyrightText: Copyright 2024-2026 shadPS4 Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 #include <xxhash.h>
+#include <atomic>
+#include "t8_frame_profile.h"
 
 #include "common/assert.h"
 #include "common/debug.h"
@@ -27,6 +30,7 @@
 #if ME1_HOST_IMPORT_BUFFERS
 #include "t351_host_import.h"
 #endif
+extern "C" { std::atomic<uint64_t> t450_gpu_dirty_marks{0}; std::atomic<uint64_t> t450_gpu_dirty_frame{0}; }
 namespace VideoCore {
 
 static constexpr u64 PageShift = 12;
@@ -153,13 +157,17 @@ void TextureCache::InvalidateMemory(VAddr addr, size_t size) {
 }
 
 void TextureCache::InvalidateMemoryFromGPU(VAddr address, size_t max_size) {
+    // The existing backend publishes completed flips; preserve its object and ABI.
+    LiftVcProfile profile{};
+    T8::Profile::snapshots.Read(profile);
     std::scoped_lock lock{mutex};
+    if (t450_gpu_dirty_frame.load(std::memory_order_relaxed) != profile.frames) {
+        t450_gpu_dirty_marks.store(0, std::memory_order_relaxed);
+        t450_gpu_dirty_frame.store(profile.frames, std::memory_order_relaxed);
+    }
     ForEachImageInRegion(address, max_size, [&](ImageId image_id, Image& image) {
-        // Only consider images that match base address.
-        // TODO: Maybe also consider subresources
-        if (image.info.guest_address != address) {
-            return;
-        }
+        if (T8::Diag::Get(T8_DIAG_COMPUTE)==T8_COMPUTE_BASE_ADDR && image.info.guest_address != address) return;
+        t450_gpu_dirty_marks.fetch_add(1, std::memory_order_relaxed);
         // Ensure image is reuploaded when accessed again.
         image.flags |= ImageFlagBits::GpuDirty;
     });
@@ -591,7 +599,7 @@ ImageId TextureCache::FindImage(ImageDesc& desc, bool exact_fmt) {
 ImageId TextureCache::FindImageFromRange(VAddr address, size_t size, bool ensure_valid) {
     ImageIds image_ids;
     ForEachImageInRegion(address, size, [&](ImageId image_id, Image& image) {
-        if (image.info.guest_address != address) {
+        if (T8::Diag::Get(T8_DIAG_COMPUTE)==T8_COMPUTE_BASE_ADDR && image.info.guest_address != address) {
             return;
         }
         if (ensure_valid && !image.SafeToDownload()) {
@@ -693,6 +701,7 @@ ImageView& TextureCache::FindDepthTarget(ImageId image_id, const ImageDesc& desc
         Image& stencil_image = slot_images[stencil_id];
         TouchImage(stencil_image);
         stencil_image.AssociateDepth(image_id, image.image_uid);
+        RefreshImage(stencil_image);
     }
 
     return image.FindView(desc.view_info, false);
@@ -713,6 +722,66 @@ bool TextureCache::HasGpuModifiedImageInRegion(VAddr addr, size_t size) {
 }
 
 void TextureCache::RefreshImage(Image& image) {
+    // Stencil is tracked by a proxy image because guest depth and stencil have
+    // separate allocations. Buffer writes must refresh only its associated aspect.
+    if (image.depth_id) {
+        if (False(image.flags & ImageFlagBits::GpuDirty)) {
+            return;
+        }
+        Image& depth = slot_images[image.depth_id];
+        if (depth.image_uid != image.depth_uid || depth.info.num_samples != 1) {
+            return;
+        }
+        scheduler.EndRendering();
+        const auto [source, source_offset] =
+            buffer_cache.ObtainBufferForImage(image.info.guest_address, image.info.guest_size);
+        if (auto barrier = source->GetBarrier(vk::AccessFlagBits2::eTransferRead,
+                                              vk::PipelineStageFlagBits2::eTransfer)) {
+            scheduler.CommandBuffer().pipelineBarrier2(vk::DependencyInfo{
+                .bufferMemoryBarrierCount = 1, .pBufferMemoryBarriers = &*barrier});
+        }
+#if ME1_HOST_IMPORT_BUFFERS
+        if (source->Handle() == vk::Buffer{T351::imported.buffer}) {
+            ASSERT_MSG(T351::QueueFlush(source_offset, image.info.guest_size),
+                       "host stencil flush failed");
+        }
+#endif
+        ImageInfo stencil_info = depth.info;
+        stencil_info.guest_address = image.info.guest_address;
+        stencil_info.guest_size = image.info.guest_size;
+        stencil_info.num_bits = 8;
+        stencil_info.pixel_format = vk::Format::eR8Uint;
+        stencil_info.mips_layout[0].size = image.info.guest_size;
+        stencil_info.mips_layout[0].offset = 0;
+        const auto [buffer, offset] =
+            tile_manager.DetileImage(source->Handle(), source_offset, stencil_info);
+        const vk::BufferMemoryBarrier2 barrier{
+            .srcStageMask = vk::PipelineStageFlagBits2::eAllCommands,
+            .srcAccessMask = vk::AccessFlagBits2::eMemoryWrite,
+            .dstStageMask = vk::PipelineStageFlagBits2::eTransfer,
+            .dstAccessMask = vk::AccessFlagBits2::eTransferRead,
+            .buffer = buffer, .offset = offset, .size = image.info.guest_size};
+        scheduler.CommandBuffer().pipelineBarrier2(vk::DependencyInfo{
+            .bufferMemoryBarrierCount = 1, .pBufferMemoryBarriers = &barrier});
+        depth.Transit(vk::ImageLayout::eTransferDstOptimal,
+                      vk::AccessFlagBits2::eTransferWrite, {});
+        const vk::BufferImageCopy copy{
+            .bufferOffset = offset,
+            .bufferRowLength = stencil_info.pitch,
+            .bufferImageHeight = stencil_info.mips_layout[0].height,
+            .imageSubresource{.aspectMask = vk::ImageAspectFlagBits::eStencil,
+                              .mipLevel = 0, .baseArrayLayer = 0,
+                              .layerCount = stencil_info.resources.layers},
+            .imageExtent = {stencil_info.size.width, stencil_info.size.height, 1}};
+        scheduler.CommandBuffer().copyBufferToImage(buffer, depth.GetImage(),
+            vk::ImageLayout::eTransferDstOptimal, copy);
+        depth.Transit(vk::ImageLayout::eGeneral,
+                      vk::AccessFlagBits2::eDepthStencilAttachmentRead |
+                      vk::AccessFlagBits2::eDepthStencilAttachmentWrite, {});
+        image.flags &= ~ImageFlagBits::Dirty;
+        return;
+    }
+
 #ifdef T8_DIRTY_SCANNER_TEST
     if (t8_test_fresh_image_addr && t8_test_fresh_image_addr == image.info.guest_address) {
         ASSERT(True(image.flags & ImageFlagBits::GpuModified));
@@ -988,7 +1057,7 @@ void TextureCache::UntrackImageTail(ImageId image_id) {
 
 void TextureCache::GarbageCollectImages() {
     total_used_memory = T292::BlockBytes(instance.GetAllocator());
-    if (total_used_memory < trigger_gc_memory) {
+    if (total_used_memory < T8::Diag::GcThreshold(trigger_gc_memory)) {
         return;
     }
     std::scoped_lock lock{mutex};
@@ -998,8 +1067,8 @@ void TextureCache::GarbageCollectImages() {
     size_t num_deletions = 0;
 
     const auto configure = [&](bool allow_aggressive) {
-        pressured = total_used_memory >= pressure_gc_memory;
-        aggresive = allow_aggressive && total_used_memory >= critical_gc_memory;
+        pressured = total_used_memory >= T8::Diag::GcThreshold(pressure_gc_memory);
+        aggresive = allow_aggressive && total_used_memory >= T8::Diag::GcThreshold(critical_gc_memory);
         ticks_to_destroy = aggresive ? 160 : pressured ? 80 : 16;
         ticks_to_destroy = std::min(ticks_to_destroy, gc_tick);
         num_deletions = aggresive ? 40 : pressured ? 20 : 10;
@@ -1027,13 +1096,13 @@ void TextureCache::GarbageCollectImages() {
         --num_deletions;
         ++T31::evicted;
         FreeImage(image_id);
-        if (total_used_memory < critical_gc_memory) {
+        if (total_used_memory < T8::Diag::GcThreshold(critical_gc_memory)) {
             if (aggresive) {
                 num_deletions >>= 2;
                 aggresive = false;
                 return false;
             }
-            if (pressured && total_used_memory < pressure_gc_memory) {
+            if (pressured && total_used_memory < T8::Diag::GcThreshold(pressure_gc_memory)) {
                 num_deletions >>= 1;
                 pressured = false;
             }
@@ -1045,7 +1114,7 @@ void TextureCache::GarbageCollectImages() {
     configure(false);
     lru_cache.ForEachItemBelow(gc_tick - ticks_to_destroy, clean_up);
 
-    if (total_used_memory >= critical_gc_memory) {
+    if (total_used_memory >= T8::Diag::GcThreshold(critical_gc_memory)) {
         // If we are still over the critical limit, run an aggressive GC
         configure(true);
         lru_cache.ForEachItemBelow(gc_tick - ticks_to_destroy, clean_up);
@@ -1157,6 +1226,7 @@ void TextureCache::DeleteImage(ImageId image_id) {
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 #include <xxhash.h>
+#include <atomic>
 
 #include "common/assert.h"
 #include "common/debug.h"
@@ -1308,11 +1378,8 @@ void TextureCache::InvalidateMemory(VAddr addr, size_t size) {
 void TextureCache::InvalidateMemoryFromGPU(VAddr address, size_t max_size) {
     std::scoped_lock lock{mutex};
     ForEachImageInRegion(address, max_size, [&](ImageId image_id, Image& image) {
-        // Only consider images that match base address.
-        // TODO: Maybe also consider subresources
-        if (image.info.guest_address != address) {
-            return;
-        }
+        if (T8::Diag::Get(T8_DIAG_COMPUTE)==T8_COMPUTE_BASE_ADDR && image.info.guest_address != address) return;
+        t450_gpu_dirty_marks.fetch_add(1, std::memory_order_relaxed);
         // Ensure image is reuploaded when accessed again.
         image.flags |= ImageFlagBits::GpuDirty;
     });
@@ -1744,7 +1811,7 @@ ImageId TextureCache::FindImage(ImageDesc& desc, bool exact_fmt) {
 ImageId TextureCache::FindImageFromRange(VAddr address, size_t size, bool ensure_valid) {
     ImageIds image_ids;
     ForEachImageInRegion(address, size, [&](ImageId image_id, Image& image) {
-        if (image.info.guest_address != address) {
+        if (T8::Diag::Get(T8_DIAG_COMPUTE)==T8_COMPUTE_BASE_ADDR && image.info.guest_address != address) {
             return;
         }
         if (ensure_valid && !image.SafeToDownload()) {
@@ -1846,6 +1913,7 @@ ImageView& TextureCache::FindDepthTarget(ImageId image_id, const ImageDesc& desc
         Image& stencil_image = slot_images[stencil_id];
         TouchImage(stencil_image);
         stencil_image.AssociateDepth(image_id, image.image_uid);
+        RefreshImage(stencil_image);
     }
 
     return image.FindView(desc.view_info, false);
@@ -1866,6 +1934,66 @@ bool TextureCache::HasGpuModifiedImageInRegion(VAddr addr, size_t size) {
 }
 
 void TextureCache::RefreshImage(Image& image) {
+    // Stencil is tracked by a proxy image because guest depth and stencil have
+    // separate allocations. Buffer writes must refresh only its associated aspect.
+    if (image.depth_id) {
+        if (False(image.flags & ImageFlagBits::GpuDirty)) {
+            return;
+        }
+        Image& depth = slot_images[image.depth_id];
+        if (depth.image_uid != image.depth_uid || depth.info.num_samples != 1) {
+            return;
+        }
+        scheduler.EndRendering();
+        const auto [source, source_offset] =
+            buffer_cache.ObtainBufferForImage(image.info.guest_address, image.info.guest_size);
+        if (auto barrier = source->GetBarrier(vk::AccessFlagBits2::eTransferRead,
+                                              vk::PipelineStageFlagBits2::eTransfer)) {
+            scheduler.CommandBuffer().pipelineBarrier2(vk::DependencyInfo{
+                .bufferMemoryBarrierCount = 1, .pBufferMemoryBarriers = &*barrier});
+        }
+#if ME1_HOST_IMPORT_BUFFERS
+        if (source->Handle() == vk::Buffer{T351::imported.buffer}) {
+            ASSERT_MSG(T351::QueueFlush(source_offset, image.info.guest_size),
+                       "host stencil flush failed");
+        }
+#endif
+        ImageInfo stencil_info = depth.info;
+        stencil_info.guest_address = image.info.guest_address;
+        stencil_info.guest_size = image.info.guest_size;
+        stencil_info.num_bits = 8;
+        stencil_info.pixel_format = vk::Format::eR8Uint;
+        stencil_info.mips_layout[0].size = image.info.guest_size;
+        stencil_info.mips_layout[0].offset = 0;
+        const auto [buffer, offset] =
+            tile_manager.DetileImage(source->Handle(), source_offset, stencil_info);
+        const vk::BufferMemoryBarrier2 barrier{
+            .srcStageMask = vk::PipelineStageFlagBits2::eAllCommands,
+            .srcAccessMask = vk::AccessFlagBits2::eMemoryWrite,
+            .dstStageMask = vk::PipelineStageFlagBits2::eTransfer,
+            .dstAccessMask = vk::AccessFlagBits2::eTransferRead,
+            .buffer = buffer, .offset = offset, .size = image.info.guest_size};
+        scheduler.CommandBuffer().pipelineBarrier2(vk::DependencyInfo{
+            .bufferMemoryBarrierCount = 1, .pBufferMemoryBarriers = &barrier});
+        depth.Transit(vk::ImageLayout::eTransferDstOptimal,
+                      vk::AccessFlagBits2::eTransferWrite, {});
+        const vk::BufferImageCopy copy{
+            .bufferOffset = offset,
+            .bufferRowLength = stencil_info.pitch,
+            .bufferImageHeight = stencil_info.mips_layout[0].height,
+            .imageSubresource{.aspectMask = vk::ImageAspectFlagBits::eStencil,
+                              .mipLevel = 0, .baseArrayLayer = 0,
+                              .layerCount = stencil_info.resources.layers},
+            .imageExtent = {stencil_info.size.width, stencil_info.size.height, 1}};
+        scheduler.CommandBuffer().copyBufferToImage(buffer, depth.GetImage(),
+            vk::ImageLayout::eTransferDstOptimal, copy);
+        depth.Transit(vk::ImageLayout::eGeneral,
+                      vk::AccessFlagBits2::eDepthStencilAttachmentRead |
+                      vk::AccessFlagBits2::eDepthStencilAttachmentWrite, {});
+        image.flags &= ~ImageFlagBits::Dirty;
+        return;
+    }
+
 #ifdef T8_DIRTY_SCANNER_TEST
     if (t8_test_fresh_image_addr && t8_test_fresh_image_addr == image.info.guest_address) {
         ASSERT(True(image.flags & ImageFlagBits::GpuModified));

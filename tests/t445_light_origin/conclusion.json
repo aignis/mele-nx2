@@ -1,0 +1,69 @@
+{
+  "capture_zero_before_replay": true,
+  "live_352_bytes_equal_capture_before_draw27_and_35": true,
+  "cpu_or_lifter_cause_proven": false,
+  "conclusion": "Zero is present in frozen guest arena and unchanged by replay before Draw27/35. GPU-verified late injection of row15 direction clears Draw27 stencil; this is diagnostic, not a semantic fix.",
+  "draw35": {
+    "ssbo0": "0x50c678c0, 352 bytes",
+    "ssbo1": "0x50c67a40, 48 bytes",
+    "ssbo0_word_reads": [
+      0,
+      1,
+      2,
+      4,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      16,
+      17
+    ],
+    "ssbo1_word_reads": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "reads_row15": false
+  },
+  "next_step": "Trace original CPU/lifter construction of light row0 to determine intended semantics; audit shared stencil volume logic in Draw27 and Draw28-32, since either injected sign clears Draw27 but Draw32 restores all 250230 blocked pixels. Draw35 uses a separate block and does not read row15. Capture alone cannot prove lifter fault.",
+  "stencil255_after_draw": {
+    "control": {
+      "27": 250230,
+      "28": 250230,
+      "29": 250230,
+      "30": 250230,
+      "31": 250230,
+      "32": 250230,
+      "33": 250230,
+      "34": 250230,
+      "35": 250230
+    },
+    "late-positive": {
+      "27": 0,
+      "28": 4061,
+      "29": 4235,
+      "30": 15357,
+      "31": 69435,
+      "32": 250230,
+      "33": 250230,
+      "34": 250230,
+      "35": 250230
+    },
+    "late-negative": {
+      "27": 0,
+      "28": 4061,
+      "29": 4235,
+      "30": 15357,
+      "31": 69435,
+      "32": 250230,
+      "33": 250230,
+      "34": 250230,
+      "35": 250230
+    }
+  },
+  "lighting_recovered_with_active_stencil": false
+}

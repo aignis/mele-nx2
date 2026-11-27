@@ -1,0 +1,51 @@
+{
+  "regressions": {
+    "rc": 0,
+    "timestamps": [
+      "T469 timestamps valid_bits=64 period_ns=1"
+    ],
+    "hashes": {},
+    "passes": [
+      "PASS B1_case1",
+      "PASS B1_case2",
+      "PASS B2_case1",
+      "PASS R1_reentrancy",
+      "PASS R2_clean_image_1texel",
+      "PASS R3a_wait_reg_mem (wait + immediate)",
+      "PASS R3b_staged_hash_toctou",
+      "PASS R4_buffer_marks_image_cpudirty",
+      "PASS gpu_image_provenance",
+      "PASS same_gen_single_hash",
+      "PASS unmap_remap",
+      "PASS unmap_scope",
+      "PASS same_4k_page_clobber_parity",
+      "PASS is_mapped_false (NEVER->unmapped->mapped->KNOWN)",
+      "PASS force_general_shaderwrite_barriers"
+    ]
+  },
+  "replay": {
+    "rc": 0,
+    "timestamps": [
+      "T469 timestamps valid_bits=64 period_ns=1",
+      "T469 gpu_ns=2184353469 gpu_ts_submits=42"
+    ],
+    "hashes": {
+      "present-1.rgba": "3669257edef18288e74a44fb9ba62823ea737aaa9063d16287fbf124fa6d96c4",
+      "present-2.rgba": "fdc0f9cfaf5ff9478ba289d5f1d81dadbd0c57ef2159c8ff81766370851a0a44",
+      "present-0.rgba": "788ae0147bdf979a6575938ca2d7d4403788588f7be2010f03776c968fd1ab49"
+    }
+  },
+  "comparison_t464_existing_bank": {
+    "changed_pixels": [
+      0,
+      135,
+      189
+    ],
+    "max_channel_delta": [
+      0,
+      9,
+      1
+    ],
+    "note": "Existing bank control, not rebuilt as part of T469."
+  }
+}

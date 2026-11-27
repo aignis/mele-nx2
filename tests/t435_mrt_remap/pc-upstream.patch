@@ -1,0 +1,119 @@
+--- a/src/shader_recompiler/runtime_info.h
++++ b/src/shader_recompiler/runtime_info.h
+@@ -167,6 +167,26 @@
+ };
+ static constexpr u32 MaxColorBuffers = 8;
+ 
++// Compact export slots only when CB_SHADER_MASK contains a hole.
++template <typename Registers>
++std::array<u8, 8> BuildMrtRemap(const Registers& regs) {
++    std::array<u8, 8> map{0, 1, 2, 3, 4, 5, 6, 7};
++    bool gap = false, sparse = false;
++    for (u32 cb = 0; cb < 8; ++cb) {
++        if (regs.color_shader_mask.GetMask(cb)) sparse |= gap;
++        else gap = true;
++    }
++    if (!sparse) return map;
++    map.fill(8); // Unbound exports must not alias a live attachment.
++    u32 slot = 0;
++    for (u32 cb = 0; cb < 8; ++cb) {
++        if (regs.color_buffers[cb] &&
++            (regs.color_shader_mask.GetMask(cb) & regs.color_target_mask.GetMask(cb)))
++            map[slot++] = cb;
++    }
++    return map;
++}
++
+ struct PsColorBuffer {
+     AmdGpu::DataFormat data_format : 6;
+     AmdGpu::NumberFormat num_format : 4;
+@@ -194,6 +214,7 @@
+     AmdGpu::PsInput addr_flags;
+     u32 num_inputs;
+     std::array<PsInput, 32> inputs;
++    std::array<u8, 8> mrt_remap{0, 1, 2, 3, 4, 5, 6, 7};
+     std::array<PsColorBuffer, MaxColorBuffers> color_buffers;
+     AmdGpu::ShaderExportFormat z_export_format;
+     u8 mrtz_mask{};
+@@ -201,7 +222,8 @@
+     bool clip_distance_emulation{false};
+ 
+     bool operator==(const FragmentRuntimeInfo& other) const noexcept {
+-        return std::ranges::equal(color_buffers, other.color_buffers) &&
++        return mrt_remap == other.mrt_remap &&
++               std::ranges::equal(color_buffers, other.color_buffers) &&
+                en_flags == other.en_flags && addr_flags == other.addr_flags &&
+                num_inputs == other.num_inputs && z_export_format == other.z_export_format &&
+                mrtz_mask == other.mrtz_mask && dual_source_blending == other.dual_source_blending &&
+--- a/src/shader_recompiler/frontend/translate/export.cpp
++++ b/src/shader_recompiler/frontend/translate/export.cpp
+@@ -49,14 +49,14 @@
+ 
+ void Translator::ExportRenderTarget(const GcnInst& inst) {
+     const auto& exp = inst.control.exp;
+-    const IR::Attribute mrt{exp.target};
++    const u32 slot = exp.target - static_cast<u32>(IR::Attribute::RenderTarget0);
++    const bool src1 = runtime_info.fs_info.dual_source_blending && slot == 1;
++    const u32 cb = runtime_info.fs_info.mrt_remap[src1 ? 0 : slot];
++    if (cb >= 8) return;
++    const auto mrt = static_cast<IR::Attribute>(
++        static_cast<u32>(IR::Attribute::RenderTarget0) + (src1 ? 1 : cb));
++    const u32 color_buffer_idx = cb;
+     info.mrt_mask |= 1u << static_cast<u8>(mrt);
+-
+-    // Dual source blending uses MRT1 for exporting src1
+-    u32 color_buffer_idx = static_cast<u32>(mrt) - static_cast<u32>(IR::Attribute::RenderTarget0);
+-    if (runtime_info.fs_info.dual_source_blending && mrt == IR::Attribute::RenderTarget1) {
+-        color_buffer_idx = 0;
+-    }
+ 
+     const auto color_buffer = runtime_info.fs_info.color_buffers[color_buffer_idx];
+     if (color_buffer.export_format == AmdGpu::ShaderExportFormat::Zero || exp.en == 0) {
+--- a/src/video_core/renderer_vulkan/vk_pipeline_cache.cpp
++++ b/src/video_core/renderer_vulkan/vk_pipeline_cache.cpp
+@@ -220,6 +220,7 @@
+                 .default_value = u8(ps_inputs[i].default_value),
+             };
+         }
++        info.fs_info.mrt_remap = Shader::BuildMrtRemap(regs);
+         for (u32 i = 0; i < Shader::MaxColorBuffers; i++) {
+             info.fs_info.color_buffers[i] = graphics_key.color_buffers[i];
+         }
+@@ -403,7 +404,10 @@
+         regs.color_control.mode == AmdGpu::ColorControl::OperationMode::Disable;
+ 
+     // First pass to fill render target information needed by shader recompiler
+-    for (s32 cb = 0; cb < AmdGpu::NUM_COLOR_BUFFERS && !skip_cb_binding; ++cb) {
++    const auto mrt_remap = Shader::BuildMrtRemap(regs);
++    for (u32 slot = 0; slot < 8 && !skip_cb_binding; ++slot) {
++        const u32 cb = mrt_remap[slot];
++        if (cb >= 8) continue;
+         const auto& col_buf = regs.color_buffers[cb];
+         if (!col_buf || !regs.color_target_mask.GetMask(cb)) {
+             // No attachment bound or writing to it is disabled.
+@@ -415,7 +419,7 @@
+         color_buffer.data_format = col_buf.GetDataFmt();
+         color_buffer.num_format = col_buf.GetNumberFmt();
+         color_buffer.num_conversion = col_buf.GetNumberConversion();
+-        color_buffer.export_format = regs.color_export_format.GetFormat(cb);
++        color_buffer.export_format = regs.color_export_format.GetFormat(slot);
+         color_buffer.swizzle = col_buf.Swizzle();
+     }
+ 
+--- a/src/video_core/renderer_vulkan/vk_graphics_pipeline.cpp
++++ b/src/video_core/renderer_vulkan/vk_graphics_pipeline.cpp
+@@ -247,9 +247,13 @@
+     const auto depth_format =
+         instance.GetSupportedFormat(LiverpoolToVK::DepthFormat(key.z_format, key.stencil_format),
+                                     vk::FormatFeatureFlagBits2::eDepthStencilAttachment);
+-    std::array<vk::Format, Shader::IR::NumRenderTargets> color_formats;
++    std::array<vk::Format, Shader::IR::NumRenderTargets> color_formats{};
+     for (s32 i = 0; i < key.num_color_attachments; ++i) {
+         const auto& col_buf = key.color_buffers[i];
++        if (!(key.mrt_mask & (1u << i)) || static_cast<u32>(col_buf.data_format) == 0) {
++            color_formats[i] = vk::Format::eUndefined;
++            continue;
++        }
+         const auto format = LiverpoolToVK::SurfaceFormat(col_buf.data_format, col_buf.num_format);
+         const auto color_format =
+             instance.GetSupportedFormat(format, vk::FormatFeatureFlagBits2::eColorAttachment);

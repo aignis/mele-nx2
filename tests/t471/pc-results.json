@@ -1,0 +1,51 @@
+{
+  "male": {
+    "rc": 0,
+    "present": {
+      "present-0.rgba": {
+        "same_t462": true,
+        "sha256": "de62b7d512cc2b65c125788591e924a38405ca0f780e6711bd872046d1e42b40"
+      },
+      "present-1.rgba": {
+        "same_t462": true,
+        "sha256": "de62b7d512cc2b65c125788591e924a38405ca0f780e6711bd872046d1e42b40"
+      },
+      "present-2.rgba": {
+        "same_t462": true,
+        "sha256": "d1adae759316fbf468220b01a925b9c13951abd0a0ebf7023c14b6ef748ebb09"
+      }
+    }
+  },
+  "female": {
+    "rc": 0,
+    "present": {
+      "present-0.rgba": {
+        "same_t462": true,
+        "sha256": "72f66140f592a65810e23737b6a51c086a48cdeeca99bfeaf6d9d528637b5253"
+      },
+      "present-1.rgba": {
+        "same_t462": true,
+        "sha256": "72f66140f592a65810e23737b6a51c086a48cdeeca99bfeaf6d9d528637b5253"
+      },
+      "present-2.rgba": {
+        "same_t462": true,
+        "sha256": "d1adae759316fbf468220b01a925b9c13951abd0a0ebf7023c14b6ef748ebb09"
+      }
+    }
+  },
+  "telemetry_semantics": {
+    "time_window": "mean per published frame",
+    "game_ms": "residual frame wall time, estimate",
+    "pm4": "optional weak one-frame capture provider; absent => telemetry only",
+    "host_tests": [
+      "safe_defaults",
+      "all_selector_ranges",
+      "atomic_concurrency",
+      "C_header",
+      "snapshot_unique_files",
+      "snapshot_pm4_hook",
+      "four_hash_modes_behavior",
+      "EOP_ReleaseMem_Deferred_and_Finish"
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+--- t442/rasterizer.cpp
++++ t445/rasterizer.cpp
+@@ -264,7 +264,15 @@
+     for(const auto* st:pipeline->GetStages())if(st)std::fprintf(stderr,"SHADER draw=%u hash=%llx\n",dn,(unsigned long long)st->pgm_hash);
+     for(unsigned c=0;c<dk.num_color_attachments;++c){auto bc=dk.blend_controls[c];std::fprintf(stderr,"RT draw=%u slot=%u address=%llx mask=%x blend=%u src=%u dst=%u op=%u\n",dn,c,(unsigned long long)regs.color_buffers[c].Address(),unsigned(dk.write_masks[c]),unsigned(bc.enable),unsigned(bc.color_src_factor),unsigned(bc.color_dst_factor),unsigned(bc.color_func));}
+     if(dn==27){auto id=texture_cache.FindImageFromRange(0x7f408000,1920*1080*8,false);if(id)bink_dump_image(instance,scheduler,texture_cache.GetImage(id),"sampled-normal");}
+-    if(dn==14||dn==27){
++    if(dn==27||dn==35){
++{      auto [buf,off]=buffer_cache.ObtainBuffer(0x50c61c00ULL,352,false,false);
++      VideoCore::Buffer dl(instance,scheduler,VideoCore::MemoryUsage::Download,0,vk::BufferUsageFlagBits::eTransferDst,352);
++      scheduler.EndRendering();auto cmd=scheduler.CommandBuffer();
++      if(auto barrier=buf->GetBarrier(vk::AccessFlagBits2::eTransferRead,vk::PipelineStageFlagBits2::eTransfer))cmd.pipelineBarrier2(vk::DependencyInfo{.bufferMemoryBarrierCount=1,.pBufferMemoryBarriers=&*barrier});
++      cmd.copyBuffer(buf->Handle(),dl.Handle(),vk::BufferCopy{off,0,352});
++      vk::BufferMemoryBarrier2 barrier{.srcStageMask=vk::PipelineStageFlagBits2::eTransfer,.srcAccessMask=vk::AccessFlagBits2::eTransferWrite,.dstStageMask=vk::PipelineStageFlagBits2::eHost,.dstAccessMask=vk::AccessFlagBits2::eHostRead,.buffer=dl.Handle(),.offset=0,.size=352};cmd.pipelineBarrier2(vk::DependencyInfo{.bufferMemoryBarrierCount=1,.pBufferMemoryBarriers=&barrier});scheduler.Finish();
++char fn[80];std::snprintf(fn,sizeof(fn),"draw-%04u-live-L.bin",dn);std::ofstream f(fn,std::ios::binary);f.write(reinterpret_cast<const char*>(dl.mapped_data.data()),352);}
++
+     for(const auto* st:pipeline->GetStages())if(st){char path[128];std::snprintf(path,sizeof(path),"draw-%04u-shader-%llx-ud.bin",dn,(unsigned long long)st->pgm_hash);std::ofstream f(path,std::ios::binary);f.write(reinterpret_cast<const char*>(st->flattened_ud_buf.data()),st->flattened_ud_buf.size()*4);}
+ 
+     for(const auto* st:pipeline->GetStages())if(st){unsigned bi=0;for(const auto& desc:st->buffers){auto v=desc.GetSharp(*st);unsigned slot=bi++;if(desc.IsSpecial()||!v.base_address||!v.GetSize()||v.GetSize()>65536)continue;
+@@ -291,6 +299,19 @@
+     pipeline->BindResources(set_writes, buffer_barriers, push_data);
+     UpdateDynamicState(pipeline, is_indexed);
+     if(const char* n=std::getenv("AUDIT_SKIP_STENCIL")){if(int(dn)==std::atoi(n)||std::atoi(n)==-1){auto& ds=scheduler.GetDynamicState();ds.SetStencilTestEnabled(false);ds.Commit(instance,scheduler.CommandBuffer());}}
++    if(dn==27){if(const char* probe=std::getenv("T445_L")){
++      auto [buf,off]=buffer_cache.ObtainBuffer(0x50c61c00ULL,352,false,false);
++      float data[4];std::memcpy(data,reinterpret_cast<const void*>(0x50c61cf0ULL),16);data[3]=1.0f;
++      if(std::atoi(probe)<0)for(unsigned k=0;k<3;k++)data[k]=-data[k];
++      if(auto bar=buf->GetBarrier(vk::AccessFlagBits2::eTransferWrite,vk::PipelineStageFlagBits2::eTransfer))scheduler.CommandBuffer().pipelineBarrier2(vk::DependencyInfo{.bufferMemoryBarrierCount=1,.pBufferMemoryBarriers=&*bar});
++      scheduler.CommandBuffer().updateBuffer(buf->Handle(),off,16,data);
++      VideoCore::Buffer verify(instance,scheduler,VideoCore::MemoryUsage::Download,0,vk::BufferUsageFlagBits::eTransferDst,16);
++      if(auto bar=buf->GetBarrier(vk::AccessFlagBits2::eTransferRead,vk::PipelineStageFlagBits2::eTransfer))scheduler.CommandBuffer().pipelineBarrier2(vk::DependencyInfo{.bufferMemoryBarrierCount=1,.pBufferMemoryBarriers=&*bar});
++      scheduler.CommandBuffer().copyBuffer(buf->Handle(),verify.Handle(),vk::BufferCopy{off,0,16});scheduler.Finish();
++      {std::ofstream f("injected-gpu.bin",std::ios::binary);f.write(reinterpret_cast<const char*>(verify.mapped_data.data()),16);}
++      if(auto bar=buf->GetBarrier(vk::AccessFlagBits2::eShaderRead,vk::PipelineStageFlagBits2::eFragmentShader))scheduler.CommandBuffer().pipelineBarrier2(vk::DependencyInfo{.bufferMemoryBarrierCount=1,.pBufferMemoryBarriers=&*bar});
++      std::fprintf(stderr,"T445_INJECT %.9g %.9g %.9g %.9g\n",data[0],data[1],data[2],data[3]);
++    }}
+     scheduler.BeginRendering(state);
+ 
+     const auto& vs_info = pipeline->GetStage(Shader::LogicalStage::Vertex);
+@@ -408,6 +429,7 @@
+     }
+ 
+     const auto& cs = pipeline->GetStage(Shader::LogicalStage::Compute);
++    for(const auto& d:cs.buffers){auto v=d.GetSharp(cs);std::fprintf(stderr,"T445_CS hash=%llx special=%u write=%u addr=%llx size=%llu\n",(unsigned long long)cs.pgm_hash,unsigned(d.IsSpecial()),unsigned(d.is_written),(unsigned long long)v.base_address,(unsigned long long)v.GetSize());}
+     if (ExecuteShaderHLE(cs, liverpool->regs, cs_program, *this)) {
+         return;
+     }

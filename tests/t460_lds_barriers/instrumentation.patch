@@ -1,0 +1,19 @@
+--- bank/t458/rasterizer.cpp
++++ bank/t460/rasterizer.cpp
+@@ -259,14 +259,14 @@
+     }
+     static unsigned counter=0;const unsigned dn=counter++;
+     const auto& dk=pipeline->GetGraphicsKey();
+-if(dn==73){std::fprintf(stderr,"T458_STATE graphics_hash=%llx blend0=%08x target_mask=%08x shader_mask=%08x\n",(unsigned long long)std::hash<GraphicsPipelineKey>{}(dk),std::bit_cast<u32>(regs.blend_control[0]),std::bit_cast<u32>(regs.color_target_mask),std::bit_cast<u32>(regs.color_shader_mask));for(const auto* st:pipeline->GetStages())if(st)for(const auto& desc:st->images){auto ts=desc.GetSharp(*st);auto id=texture_cache.FindImageFromRange(ts.Address(),4,false);if(id){auto& im=texture_cache.GetImage(id);char tag[96];std::snprintf(tag,sizeof(tag),"d73-texture-%llx",(unsigned long long)ts.Address());bink_dump_image(instance,scheduler,im,tag);std::fprintf(stderr,"T458_TEXTURE addr=%llx format=%u width=%u height=%u pitch=%u\n",(unsigned long long)ts.Address(),unsigned(im.info.pixel_format),im.info.size.width,im.info.size.height,im.info.pitch);}}}
++if(dn==73 || dn==69){std::fprintf(stderr,"T458_STATE graphics_hash=%llx blend0=%08x target_mask=%08x shader_mask=%08x\n",(unsigned long long)std::hash<GraphicsPipelineKey>{}(dk),std::bit_cast<u32>(regs.blend_control[0]),std::bit_cast<u32>(regs.color_target_mask),std::bit_cast<u32>(regs.color_shader_mask));for(const auto* st:pipeline->GetStages())if(st)for(const auto& desc:st->images){auto ts=desc.GetSharp(*st);auto id=texture_cache.FindImageFromRange(ts.Address(),4,false);if(id){auto& im=texture_cache.GetImage(id);char tag[96];std::snprintf(tag,sizeof(tag),"d73-texture-%llx",(unsigned long long)ts.Address());bink_dump_image(instance,scheduler,im,tag);std::fprintf(stderr,"T458_TEXTURE addr=%llx format=%u width=%u height=%u pitch=%u\n",(unsigned long long)ts.Address(),unsigned(im.info.pixel_format),im.info.size.width,im.info.size.height,im.info.pitch);}}}
+ 
+     char fn[128];std::snprintf(fn,sizeof(fn),"draw-%04u-regs.bin",dn);{std::ofstream f(fn,std::ios::binary);f.write((const char*)&regs,sizeof(regs));}
+     std::fprintf(stderr,"AUDIT draw=%u indices=%u depth=%u write=%u func=%u stencil=%u\n",dn,regs.num_indices,unsigned(regs.depth_control.depth_enable),unsigned(regs.depth_control.depth_write_enable),unsigned(regs.depth_control.depth_func),unsigned(regs.depth_control.stencil_enable));
+     for(const auto* st:pipeline->GetStages())if(st)std::fprintf(stderr,"SHADER draw=%u hash=%llx\n",dn,(unsigned long long)st->pgm_hash);
+     for(unsigned c=0;c<dk.num_color_attachments;++c){auto bc=dk.blend_controls[c];std::fprintf(stderr,"RT draw=%u slot=%u address=%llx mask=%x blend=%u src=%u dst=%u op=%u\n",dn,c,(unsigned long long)regs.color_buffers[c].Address(),unsigned(dk.write_masks[c]),unsigned(bc.enable),unsigned(bc.color_src_factor),unsigned(bc.color_dst_factor),unsigned(bc.color_func));}
+     if(dn==27){auto id=texture_cache.FindImageFromRange(0x7f408000,1920*1080*8,false);if(id)bink_dump_image(instance,scheduler,texture_cache.GetImage(id),"sampled-normal");}
+-    if(dn==73){
++    if(dn==73 || dn==69){
+     for(const auto* st:pipeline->GetStages())if(st){char path[128];std::snprintf(path,sizeof(path),"draw-%04u-shader-%llx-ud.bin",dn,(unsigned long long)st->pgm_hash);std::ofstream f(path,std::ios::binary);f.write(reinterpret_cast<const char*>(st->flattened_ud_buf.data()),st->flattened_ud_buf.size()*4);}
+ 
+     for(const auto* st:pipeline->GetStages())if(st){unsigned bi=0;for(const auto& desc:st->buffers){auto v=desc.GetSharp(*st);unsigned slot=bi++;if(desc.IsSpecial()||!v.base_address||!v.GetSize()||v.GetSize()>65536)continue;

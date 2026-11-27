@@ -1,0 +1,40 @@
+/home/icasula/e3-t409-shepard-pc/bank/t435/female/draw-0008-regs.bin shader_mask=00000f0f target_mask=00000f0f export=00000044
+CB0 addr=7cb68000 format=6 num=7 swap=0 blend=00000000
+CB1 addr=0 format=0 num=0 swap=0 blend=00000000
+CB2 addr=7f408000 format=10 num=0 swap=1 blend=00000000
+PS addr=56c26c00
+/home/icasula/e3-t409-shepard-pc/bank/t435/female/draw-0009-regs.bin shader_mask=00000f0f target_mask=00000f0f export=00000044
+CB0 addr=7cb68000 format=6 num=7 swap=0 blend=00000000
+CB1 addr=0 format=0 num=0 swap=0 blend=00000000
+CB2 addr=7f408000 format=10 num=0 swap=1 blend=00000000
+PS addr=56c26a00
+/home/icasula/e3-t409-shepard-pc/bank/t435/female/draw-0010-regs.bin shader_mask=00000f0f target_mask=00000f0f export=00000044
+CB0 addr=7cb68000 format=6 num=7 swap=0 blend=00000000
+CB1 addr=0 format=0 num=0 swap=0 blend=00000000
+CB2 addr=7f408000 format=10 num=0 swap=1 blend=00000000
+PS addr=5506d800
+/home/icasula/e3-t409-shepard-pc/bank/t435/female/draw-0011-regs.bin shader_mask=00000f0f target_mask=00000f0f export=00000044
+CB0 addr=7cb68000 format=6 num=7 swap=0 blend=00000000
+CB1 addr=0 format=0 num=0 swap=0 blend=00000000
+CB2 addr=7f408000 format=10 num=0 swap=1 blend=00000000
+PS addr=5506e000
+/home/icasula/e3-t409-shepard-pc/bank/t435/female/draw-0012-regs.bin shader_mask=00000f0f target_mask=00000f0f export=00000044
+CB0 addr=7cb68000 format=6 num=7 swap=0 blend=00000000
+CB1 addr=0 format=0 num=0 swap=0 blend=00000000
+CB2 addr=7f408000 format=10 num=0 swap=1 blend=00000000
+PS addr=55499800
+/home/icasula/e3-t409-shepard-pc/bank/t435/female/draw-0013-regs.bin shader_mask=00000f0f target_mask=00000f0f export=00000044
+CB0 addr=7cb68000 format=6 num=7 swap=0 blend=00000000
+CB1 addr=0 format=0 num=0 swap=0 blend=00000000
+CB2 addr=7f408000 format=10 num=0 swap=1 blend=00000000
+PS addr=5506dc00
+/home/icasula/e3-t409-shepard-pc/bank/t435/female/draw-0014-regs.bin shader_mask=00000f0f target_mask=00000f0f export=00000044
+CB0 addr=7cb68000 format=6 num=7 swap=0 blend=00000000
+CB1 addr=0 format=0 num=0 swap=0 blend=00000000
+CB2 addr=7f408000 format=10 num=0 swap=1 blend=00000000
+PS addr=5549a800
+/home/icasula/e3-t409-shepard-pc/bank/t435/female/draw-0027-regs.bin shader_mask=0000000f target_mask=00000000 export=00000004
+CB0 addr=7d9b0000 format=10 num=0 swap=1 blend=00000000
+CB1 addr=0 format=0 num=0 swap=0 blend=00000000
+CB2 addr=7f408000 format=0 num=0 swap=0 blend=00000000
+PS addr=56c21c00

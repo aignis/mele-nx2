@@ -1,0 +1,85 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+#include "t8_diag_switches.h"
+#include "t8_frame_profile.h"
+#include <algorithm>
+#include <cerrno>
+#include <cstdio>
+#include <filesystem>
+#include <fcntl.h>
+#include <unistd.h>
+extern "C" {
+extern std::atomic<unsigned long long> t419_eop_finishes __attribute__((weak));
+extern std::atomic<uint64_t> t450_gpu_dirty_marks __attribute__((weak));
+uint64_t t33_cached_vma(void) __attribute__((weak));
+const char* lift_session_build(void) __attribute__((weak));
+void t8_diag_capture_pm4_one_frame(void) __attribute__((weak));
+void t8_diag_reset(void) {
+ for (auto& option:T8::Diag::options) option.store(0,std::memory_order_relaxed);
+ ++T8::Diag::hash_revision;
+ T8::Diag::frame.store(0);
+}
+int t8_diag_set(uint32_t option,uint32_t value) {
+ constexpr uint32_t counts[]={2,4,2,3};
+ if(option>=4 || value>=counts[option]) return -1;
+ auto old=T8::Diag::options[option].exchange(value,std::memory_order_relaxed);
+ if(option==T8_DIAG_HASH && old!=value) T8::Diag::hash_revision.fetch_add(1,std::memory_order_release);
+ return 0;
+}
+uint32_t t8_diag_get(uint32_t option) { return option<4?T8::Diag::Get(option):UINT32_MAX; }
+T8DiagShaderOptions t8_diag_shader_options(void) { return {1,1,1}; }
+int t8_diag_get_breakdown(T8DiagBreakdown* out) {
+ if(!out) return -EINVAL;
+ LiftVcProfile profile{}; T8::Profile::snapshots.Read(profile);
+ double frames=std::max<uint64_t>(1,profile.frames), ns_to_ms=1.0/(frames*1e6);
+ *out={};
+ out->cp_ms=profile.R_cp_ns*ns_to_ms;
+ out->gpu_ms=T8::Profile::gpu_ns.load(std::memory_order_relaxed)*ns_to_ms;
+ out->drain_ms=profile.W_drain_ns*ns_to_ms;
+ out->finish_ms=profile.W_finish_ns*ns_to_ms;
+ out->scan_ms=profile.S_scan_ns*ns_to_ms;
+ // Residual frame CPU time after measured renderer work; GPU is asynchronous.
+ auto renderer=profile.R_cp_ns+profile.W_drain_ns+profile.W_finish_ns;
+ out->game_ms=(profile.F_ns>renderer?profile.F_ns-renderer:0)*ns_to_ms;
+ out->bytes_hashed_mb=double(profile.bytes_hashed)/(1024*1024);
+ if(&t419_eop_finishes) out->eop_finishes=t419_eop_finishes.load(std::memory_order_relaxed);
+ if(&t450_gpu_dirty_marks) out->gpu_dirty_marks=t450_gpu_dirty_marks.load(std::memory_order_relaxed);
+ out->shaders_compiling=T8::Diag::compiling.load(std::memory_order_relaxed);
+ if(t33_cached_vma) out->vma_mb=double(t33_cached_vma())/(1024*1024);
+ return 0;
+}
+int t8_diag_dump_snapshot(void) {
+ static std::atomic<uint64_t> seq{};
+ T8DiagBreakdown b{}; t8_diag_get_breakdown(&b);
+ const char* build=lift_session_build?lift_session_build():nullptr;
+ std::string id=build && *build?build:"host";
+ for(auto& c:id) if(!((c>='a'&&c<='z')||(c>='A'&&c<='Z')||(c>='0'&&c<='9')||c=='-'||c=='_')) c='_';
+#ifdef __SWITCH__
+ const std::string root="sdmc:/me1/runs/";
+#else
+#ifdef T8_DIAG_TEST_ROOT
+ const std::string root=T8_DIAG_TEST_ROOT;
+#else
+ const std::string root="/me1/runs/";
+#endif
+#endif
+ std::error_code ec; std::filesystem::create_directories(root+id,ec);
+ if(ec) return -ec.value();
+ int fd=-1;
+ for(unsigned tries=0;tries<1024;++tries) {
+  auto path=root+id+"/snapshot-"+std::to_string(++seq)+".txt";
+  fd=open(path.c_str(),O_WRONLY|O_CREAT|O_EXCL,0644);
+  if(fd>=0) break;
+  if(errno!=EEXIST) return -errno;
+ }
+ if(fd<0) return -EEXIST;
+ char text[1536];
+ int n=snprintf(text,sizeof(text),"game_ms=%.6f cp_ms=%.6f gpu_ms=%.6f drain_ms=%.6f finish_ms=%.6f scan_ms=%.6f bytes_hashed_mb=%.6f eop_finishes=%llu gpu_dirty_marks=%llu shaders_compiling=%llu vma_mb=%.6f\neop=%u hash=%u compute=%u gc=%u mrt_remap=1 lds_barriers=1 shader_options_require_restart=1 pm4_available=%u\n",
+ b.game_ms,b.cp_ms,b.gpu_ms,b.drain_ms,b.finish_ms,b.scan_ms,b.bytes_hashed_mb,(unsigned long long)b.eop_finishes,(unsigned long long)b.gpu_dirty_marks,(unsigned long long)b.shaders_compiling,b.vma_mb,
+ t8_diag_get(0),t8_diag_get(1),t8_diag_get(2),t8_diag_get(3),unsigned(t8_diag_capture_pm4_one_frame!=nullptr));
+ int rc=0; size_t done=0;
+ while(done<size_t(n)) { auto wrote=write(fd,text+done,n-done);if(wrote<0&&errno==EINTR)continue;if(wrote<=0){rc=-errno;break;}done+=wrote; }
+ if(close(fd)<0 && !rc) rc=-errno;
+ if(!rc && t8_diag_capture_pm4_one_frame) t8_diag_capture_pm4_one_frame();
+ return rc;
+}
+}

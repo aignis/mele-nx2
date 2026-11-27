@@ -1,0 +1,13 @@
+tests/t471/test_host.py
+T471_SWITCHES_DEFAULTS_ATOMIC_SNAPSHOT_PASS
+T471_FOUR_HASH_MODES_BEHAVIOR_PASS
+
+renderer/switch_videocore/tests/test_t464_deferred.py
+.
+----------------------------------------------------------------------
+Ran 1 test in 0.915s
+
+OK
+
+tests/t462_color_clean/run_remap_test.py
+remap_test PASS (production Switch template, sparse masked/unbound CB followed by live CB)

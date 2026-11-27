@@ -14,6 +14,12 @@
 #include <cstring>
 #include <vulkan/vulkan.h>
 
+#include "t8_diag_switches.h"
+extern "C" {
+void lift_overlay_get_hud_lines(char*, size_t) __attribute__((weak));
+unsigned lift_overlay_hud_mode(void) __attribute__((weak));
+unsigned lift_overlay_revision(void) __attribute__((weak));
+}
 // T377: CPU = current presentation core busy time from Horizon idle ticks;
 // fallback = renderer active frame time. GPUw = scheduler finish/wait wall time.
 // Percentages are clamped to one core / one wall interval. VMA = committed MiB,
@@ -24,6 +30,7 @@
 namespace T8::FpsHud {
 
 static constexpr uint32_t kMaxChars = 64;     // compact monitor line
+static constexpr uint32_t kMaxLines = 14;
 static constexpr uint32_t kGlyphW = 5;
 static constexpr uint32_t kGlyphH = 7;
 static constexpr uint32_t kGlyphAdvance = 6;  // 5px glyph + 1px spacing
@@ -33,7 +40,7 @@ static constexpr uint32_t kPadY = 6;
 static constexpr uint32_t kMarginX = 16;
 static constexpr uint32_t kMarginY = 16;
 static constexpr uint32_t kMaxHudW = kMaxChars * kGlyphAdvance * kScaleDefault + 2 * kPadX; // maximum width
-static constexpr uint32_t kMaxHudH = kGlyphH * kScaleDefault + 2 * kPadY;                   // 33 px
+static constexpr uint32_t kMaxHudH = (kGlyphH + 2) * kScaleDefault * kMaxLines + 2 * kPadY;                   // 33 px
 static constexpr size_t kStagingBytes = static_cast<size_t>(kMaxHudW) * kMaxHudH * 4u;      // fixed allocation at HUD creation
 static constexpr uint64_t kUpdatePeriodNs = 1'000'000'000ull;                                 // 1 Hz
 
@@ -76,6 +83,15 @@ inline bool FormatSupportsCopy(VkFormat fmt, bool& is_bgra) {
 
 // 5x7 bitmap font (MSB bit 4 = left column, bit 0 = right column).
 inline const uint8_t* GlyphRows(char ch) {
+    static constexpr uint8_t letters[26][7] = {
+{14,17,17,31,17,17,17},{30,17,17,30,17,17,30},{14,17,16,16,16,17,14},{30,17,17,17,17,17,30},{31,16,16,30,16,16,31},{31,16,16,30,16,16,16},{14,17,16,23,17,17,15},{17,17,17,31,17,17,17},{14,4,4,4,4,4,14},{7,2,2,2,18,18,12},{17,18,20,24,20,18,17},{16,16,16,16,16,16,31},{17,27,21,21,17,17,17},{17,25,21,19,17,17,17},{14,17,17,17,17,17,14},{30,17,17,30,16,16,16},{14,17,17,17,21,18,13},{30,17,17,30,20,18,17},{15,16,16,14,1,1,30},{31,4,4,4,4,4,4},{17,17,17,17,17,17,14},{17,17,17,17,17,10,4},{17,17,17,21,21,21,10},{17,17,10,4,10,17,17},{17,17,10,4,4,4,4},{31,1,2,4,8,16,31}};
+    if (ch >= 'a' && ch <= 'z') ch -= 'a' - 'A';
+    if (ch >= 'A' && ch <= 'Z') return letters[ch - 'A'];
+    static constexpr uint8_t left[7]={2,4,8,8,8,4,2}, right[7]={8,4,2,2,2,4,8}, slash[7]={1,2,2,4,8,8,16}, greater[7]={16,8,4,2,4,8,16};
+    if(ch=='(') return left;
+    if(ch==')') return right;
+    if(ch=='/') return slash;
+    if(ch=='>') return greater;
     static constexpr uint8_t kSpace[7] = {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
     static constexpr uint8_t kDash[7]  = {0x00, 0x00, 0x00, 0x1F, 0x00, 0x00, 0x00};
     static constexpr uint8_t kDot[7]   = {0x00, 0x00, 0x00, 0x00, 0x00, 0x0C, 0x0C};
@@ -130,11 +146,11 @@ inline const uint8_t* GlyphRows(char ch) {
     }
 }
 
-inline HudRect ComputeRect(VkExtent2D extent, uint32_t char_count) {
+inline HudRect ComputeRect(VkExtent2D extent, uint32_t char_count, uint32_t lines = 1) {
     const uint32_t chars = std::min(std::max(char_count, 1u), kMaxChars);
     for (uint32_t scale = kScaleDefault; scale >= 1; --scale) {
         const uint32_t w = chars * kGlyphAdvance * scale + 2 * kPadX;
-        const uint32_t h = kGlyphH * scale + 2 * kPadY;
+        const uint32_t h = (lines * (kGlyphH + 2) - 2) * scale + 2 * kPadY;
         const uint32_t mx = (extent.width >= w + kMarginX * 2) ? kMarginX : 0u;
         const uint32_t my = (extent.height >= h + kMarginY * 2) ? kMarginY : 0u;
         if (mx + w <= extent.width && my + h <= extent.height && w <= kMaxHudW && h <= kMaxHudH) {
@@ -168,16 +184,20 @@ inline void RasterizeBanner(uint8_t* dst, const HudRect& rect, const char* text,
         }
     }
 
-    const size_t len = std::min<size_t>(std::strlen(text), kMaxChars);
-    for (size_t ci = 0; ci < len; ++ci) {
+    const size_t len = std::strlen(text);
+    uint32_t col = 0, line = 0;
+    for (size_t ci = 0; ci < len && line < kMaxLines; ++ci) {
+        if (text[ci] == '\n') { ++line; col = 0; continue; }
+        if (col >= kMaxChars) continue;
+        const uint32_t column = col++;
         const uint8_t* rows = GlyphRows(text[ci]);
-        const uint32_t base_x = kPadX + static_cast<uint32_t>(ci) * kGlyphAdvance * rect.scale;
+        const uint32_t base_x = kPadX + column * kGlyphAdvance * rect.scale;
         for (uint32_t gy = 0; gy < kGlyphH; ++gy) {
             const uint8_t bits = rows[gy];
             for (uint32_t gx = 0; gx < kGlyphW; ++gx) {
                 if (((bits >> (kGlyphW - 1 - gx)) & 1u) == 0) continue;
                 for (uint32_t sy = 0; sy < rect.scale; ++sy) {
-                    const uint32_t py = kPadY + gy * rect.scale + sy;
+                    const uint32_t py = kPadY + (line * (kGlyphH + 2) + gy) * rect.scale + sy;
                     if (py >= rect.h) continue;
                     for (uint32_t sx = 0; sx < rect.scale; ++sx) {
                         const uint32_t px = base_x + gx * rect.scale + sx;
@@ -205,7 +225,8 @@ struct State {
     VkExtent2D last_extent{0, 0};
     VkFormat last_format = VK_FORMAT_UNDEFINED;
     HudRect cached_rect{};
-    char text[96] = "FPS --.- | CPU --% | GPUw --% | VMA --M";
+    unsigned revision = ~0u;
+    char text[kMaxLines * (kMaxChars + 1) + 1] = "FPS --.- | CPU --% | GPUw --% | VMA --M";
     int cpu_percent = -1, gpu_percent = -1;
     uint64_t vma_mib = 0;
     bool vma_valid = false;
@@ -263,8 +284,41 @@ struct State {
             dirty = true;
         }
 
+        const unsigned current_revision = lift_overlay_revision ? lift_overlay_revision() : 0;
+        if (current_revision != revision) { revision = current_revision; dirty = true; }
         if (dirty) {
-            cached_rect = ComputeRect(extent, static_cast<uint32_t>(std::strlen(text)));
+            if (lift_overlay_get_hud_lines) {
+                lift_overlay_get_hud_lines(text, sizeof text);
+                text[sizeof text - 1] = 0;
+                // Empty facade output means hidden HUD and closed menu.
+                if (*text) {
+                    const bool menu_open = std::strstr(text, "\nMENU ") != nullptr;
+                    T8DiagBreakdown b{};
+                    t8_diag_get_breakdown(&b);
+                    auto append = [&](const char* value) {
+                        const size_t used = std::strlen(text);
+                        std::snprintf(text + used, sizeof text - used, "\n%s", value);
+                    };
+                    char extra[256];
+                    if (b.shaders_compiling) {
+                        std::snprintf(extra, sizeof extra, "SHADERS (%llu)", (unsigned long long)b.shaders_compiling);
+                        append(extra);
+                    }
+                    if ((lift_overlay_hud_mode && lift_overlay_hud_mode() == 2) || menu_open) {
+                        std::snprintf(extra, sizeof extra, "GAME %.1f CP %.1f GPU %.1f ms\nDRAIN %.1f FINISH %.1f SCAN %.1f ms\nHASH %.1f MB EOP %llu GpuDirty %llu",
+                            b.game_ms,b.cp_ms,b.gpu_ms,b.drain_ms,b.finish_ms,b.scan_ms,b.bytes_hashed_mb,
+                            (unsigned long long)b.eop_finishes,(unsigned long long)b.gpu_dirty_marks);
+                        append(extra);
+                    }
+                }
+            }
+            uint32_t cols = 0, max_cols = 0, lines = 1;
+            for (const char* c = text; *c && lines <= kMaxLines; ++c) {
+                if (*c == '\n') { max_cols = std::max(max_cols, cols); cols = 0; ++lines; }
+                else cols = std::min(cols + 1, kMaxChars);
+            }
+            max_cols = std::max(max_cols, cols);
+            cached_rect = *text ? ComputeRect(extent, max_cols, std::min(lines, kMaxLines)) : HudRect{};
             if (cached_rect.valid) {
                 RasterizeBanner(mapped_staging, cached_rect, text, is_bgra);
                 rasterized = true;
