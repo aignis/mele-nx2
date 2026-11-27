@@ -74,9 +74,29 @@ TileManager::TileManager(const Vulkan::Instance& instance, Vulkan::Scheduler& sc
     pl_layout = std::move(layout);
 }
 
-TileManager::~TileManager() = default;
+TileManager::~TileManager() {
+    // Pool ownership ends here. Deferred destruction would enqueue new callbacks
+    // after the context's final drain, leaking buffers at device teardown.
+    if (std::ranges::any_of(scratch_pool, [&](const ScratchEntry& entry) {
+            return !scheduler.IsFree(entry.tick);
+        })) scheduler.Finish();
+    for (const auto& entry : scratch_pool) {
+        vmaDestroyBuffer(instance.GetAllocator(), entry.buffer.first, entry.buffer.second);
+    }
+}
 
 TileManager::ScratchBuffer TileManager::GetScratchBuffer(u32 size) {
+    // A buffer remains owned by its submission until the GPU completes its tick.
+    // In particular, two requests within the same command buffer cannot alias.
+    auto best = scratch_pool.end();
+    for (auto it = scratch_pool.begin(); it != scratch_pool.end(); ++it) {
+        if (it->size >= size && scheduler.IsFree(it->tick) &&
+            (best == scratch_pool.end() || it->size < best->size)) best = it;
+    }
+    if (best != scratch_pool.end()) {
+        best->tick = scheduler.CurrentTick();
+        return best->buffer;
+    }
     constexpr auto usage =
         vk::BufferUsageFlagBits::eUniformBuffer | vk::BufferUsageFlagBits::eStorageBuffer |
         vk::BufferUsageFlagBits::eTransferSrc | vk::BufferUsageFlagBits::eTransferDst;
@@ -93,9 +113,20 @@ TileManager::ScratchBuffer TileManager::GetScratchBuffer(u32 size) {
     VkBuffer buffer;
     VmaAllocation allocation;
     const auto buffer_ci_unsafe = static_cast<VkBufferCreateInfo>(buffer_ci);
-    const auto result = vmaCreateBuffer(instance.GetAllocator(), &buffer_ci_unsafe, &alloc_info,
+    auto result = vmaCreateBuffer(instance.GetAllocator(), &buffer_ci_unsafe, &alloc_info,
                                         &buffer, &allocation, nullptr);
-    ASSERT(result == VK_SUCCESS);
+    if (result == VK_ERROR_OUT_OF_DEVICE_MEMORY || result == VK_ERROR_OUT_OF_HOST_MEMORY) {
+        // Reclaim only completed allocations; never wait on or recycle in-flight work.
+        std::erase_if(scratch_pool, [&](const ScratchEntry& entry) {
+            if (!scheduler.IsFree(entry.tick)) return false;
+            vmaDestroyBuffer(instance.GetAllocator(), entry.buffer.first, entry.buffer.second);
+            return true;
+        });
+        result = vmaCreateBuffer(instance.GetAllocator(), &buffer_ci_unsafe, &alloc_info,
+                                 &buffer, &allocation, nullptr);
+    }
+    ASSERT_MSG(result == VK_SUCCESS, "Scratch allocation failed: {}", int(result));
+    scratch_pool.push_back({{buffer, allocation}, size, scheduler.CurrentTick()});
     return {buffer, allocation};
 }
 
@@ -190,9 +221,6 @@ TileManager::Result TileManager::DetileImage(vk::Buffer in_buffer, u32 in_offset
     };
 
     const auto [out_buffer, out_allocation] = GetScratchBuffer(info.guest_size);
-    scheduler.DeferOperation([this, out_buffer, out_allocation]() {
-        vmaDestroyBuffer(instance.GetAllocator(), out_buffer, out_allocation);
-    });
 
     scheduler.EndRendering();
 
@@ -239,7 +267,10 @@ TileManager::Result TileManager::DetileImage(vk::Buffer in_buffer, u32 in_offset
     }};
     cmdbuf.pushDescriptorSetKHR(vk::PipelineBindPoint::eCompute, *pl_layout, 0, set_writes);
 
-    const auto dim_x = (info.guest_size / (info.num_bits / 8)) / 64;
+    const auto texels_per_thread = info.num_bits == 8 ? 4u : 1u;
+    const auto texels = info.guest_size / (info.num_bits / 8);
+    const auto group_texels = 64 * texels_per_thread;
+    const auto dim_x = (texels + group_texels - 1) / group_texels;
     cmdbuf.dispatch(dim_x, 1, 1);
     if (stencil) T487::EndCategory(scheduler);
     return {out_buffer, 0};
@@ -276,9 +307,6 @@ void TileManager::TileImage(Image& in_image, std::span<vk::BufferImageCopy> buff
     };
 
     const auto [temp_buffer, temp_allocation] = GetScratchBuffer(info.guest_size);
-    scheduler.DeferOperation([this, temp_buffer, temp_allocation]() {
-        vmaDestroyBuffer(instance.GetAllocator(), temp_buffer, temp_allocation);
-    });
 
     const auto cmdbuf = scheduler.CommandBuffer();
     in_image.Download(buffer_copies, temp_buffer, 0, copy_size);

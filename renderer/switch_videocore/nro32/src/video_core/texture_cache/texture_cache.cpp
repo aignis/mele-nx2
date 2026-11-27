@@ -742,18 +742,14 @@ void TextureCache::RefreshImage(Image& image) {
         scheduler.EndRendering();
         T487::BeginCategory(scheduler, T487::Category::StencilFlush);
         const auto [source, source_offset] =
-            buffer_cache.ObtainBufferForImage(image.info.guest_address, image.info.guest_size);
+            buffer_cache.ObtainBufferForImage(image.info.guest_address, image.info.guest_size,
+                False(image.flags & (ImageFlagBits::CpuDirty | ImageFlagBits::MaybeCpuDirty)));
         if (auto barrier = source->GetBarrier(vk::AccessFlagBits2::eTransferRead,
                                               vk::PipelineStageFlagBits2::eTransfer)) {
             scheduler.CommandBuffer().pipelineBarrier2(vk::DependencyInfo{
                 .bufferMemoryBarrierCount = 1, .pBufferMemoryBarriers = &*barrier});
         }
-#if ME1_HOST_IMPORT_BUFFERS
-        if (source->Handle() == vk::Buffer{T351::imported.buffer}) {
-            ASSERT_MSG(T351::QueueFlush(source_offset, image.info.guest_size),
-                       "host stencil flush failed");
-        }
-#endif
+        // ObtainBufferForImage performs host cache maintenance for CPU writes.
         ImageInfo stencil_info = depth.info;
         stencil_info.guest_address = image.info.guest_address;
         stencil_info.guest_size = image.info.guest_size;
@@ -1983,18 +1979,14 @@ void TextureCache::RefreshImage(Image& image) {
         scheduler.EndRendering();
         T487::BeginCategory(scheduler, T487::Category::StencilFlush);
         const auto [source, source_offset] =
-            buffer_cache.ObtainBufferForImage(image.info.guest_address, image.info.guest_size);
+            buffer_cache.ObtainBufferForImage(image.info.guest_address, image.info.guest_size,
+                False(image.flags & (ImageFlagBits::CpuDirty | ImageFlagBits::MaybeCpuDirty)));
         if (auto barrier = source->GetBarrier(vk::AccessFlagBits2::eTransferRead,
                                               vk::PipelineStageFlagBits2::eTransfer)) {
             scheduler.CommandBuffer().pipelineBarrier2(vk::DependencyInfo{
                 .bufferMemoryBarrierCount = 1, .pBufferMemoryBarriers = &*barrier});
         }
-#if ME1_HOST_IMPORT_BUFFERS
-        if (source->Handle() == vk::Buffer{T351::imported.buffer}) {
-            ASSERT_MSG(T351::QueueFlush(source_offset, image.info.guest_size),
-                       "host stencil flush failed");
-        }
-#endif
+        // ObtainBufferForImage performs host cache maintenance for CPU writes.
         ImageInfo stencil_info = depth.info;
         stencil_info.guest_address = image.info.guest_address;
         stencil_info.guest_size = image.info.guest_size;

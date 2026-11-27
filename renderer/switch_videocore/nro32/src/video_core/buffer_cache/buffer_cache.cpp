@@ -483,10 +483,17 @@ std::pair<Buffer*, u32> BufferCache::ObtainBuffer(VAddr device_addr, u32 size, b
     return {&buffer, buffer.Offset(device_addr)};
 }
 
-std::pair<Buffer*, u32> BufferCache::ObtainBufferForImage(VAddr gpu_addr, u32 size) {
+std::pair<Buffer*, u32> BufferCache::ObtainBufferForImage(VAddr gpu_addr, u32 size, bool gpu_written) {
 #if ME1_HOST_IMPORT_BUFFERS
     if(imported_range(this,gpu_addr,size)) {
         const u64 offset = gpu_addr-imported_bias;
+        // GPU-only writes need no host cache maintenance. CPU dirty tracking
+        // remains authoritative even if an image proxy has not seen that write.
+        if (gpu_written && !IsRegionCpuModified(gpu_addr, size) &&
+            !T351::NeedsStaging(offset, instance.StorageMinAlignment())) {
+            ++T400::imported_hit; T400::imported_bytes += size;
+            return {&slot_buffers[imported_ids.at(this)], static_cast<u32>(offset)};
+        }
         ASSERT_MSG(T351::QueueFlush(offset,size),"host image flush queue failed");
         if (!T351::NeedsStaging(offset,instance.StorageMinAlignment())) return ObtainBuffer(gpu_addr,size,false,false);
         ASSERT_MSG(size <= StagingBufferSize,"unaligned image exceeds staging buffer");
@@ -1581,10 +1588,17 @@ std::pair<Buffer*, u32> BufferCache::ObtainBuffer(VAddr device_addr, u32 size, b
     return {&buffer, buffer.Offset(device_addr)};
 }
 
-std::pair<Buffer*, u32> BufferCache::ObtainBufferForImage(VAddr gpu_addr, u32 size) {
+std::pair<Buffer*, u32> BufferCache::ObtainBufferForImage(VAddr gpu_addr, u32 size, bool gpu_written) {
 #if ME1_HOST_IMPORT_BUFFERS
     if(imported_range(this,gpu_addr,size)) {
         const u64 offset = gpu_addr-imported_bias;
+        // GPU-only writes need no host cache maintenance. CPU dirty tracking
+        // remains authoritative even if an image proxy has not seen that write.
+        if (gpu_written && !IsRegionCpuModified(gpu_addr, size) &&
+            !T351::NeedsStaging(offset, instance.StorageMinAlignment())) {
+            ++T400::imported_hit; T400::imported_bytes += size;
+            return {&slot_buffers[imported_ids.at(this)], static_cast<u32>(offset)};
+        }
         ASSERT_MSG(T351::QueueFlush(offset,size),"host image flush queue failed");
         if (!T351::NeedsStaging(offset,instance.StorageMinAlignment())) return ObtainBuffer(gpu_addr,size,false,false);
         ASSERT_MSG(size <= StagingBufferSize,"unaligned image exceeds staging buffer");

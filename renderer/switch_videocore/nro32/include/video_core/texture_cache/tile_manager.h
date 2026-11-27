@@ -3,6 +3,7 @@
 
 #pragma once
 
+#include <vector>
 #include "common/types.h"
 #include "video_core/amdgpu/tiling.h"
 #include "video_core/buffer_cache/buffer.h"
@@ -34,6 +35,12 @@ private:
     ScratchBuffer GetScratchBuffer(u32 size);
 
 private:
+    struct ScratchEntry {
+        ScratchBuffer buffer;
+        u32 size;
+        u64 tick;
+    };
+    std::vector<ScratchEntry> scratch_pool;
     const Vulkan::Instance& instance;
     Vulkan::Scheduler& scheduler;
     StreamBuffer& stream_buffer;
