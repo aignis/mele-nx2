@@ -6,11 +6,11 @@
  * Pattern adapted from OpenBLOPS-NX src/nx/nx_main.cpp:406-533 (GPL-3.0; repo is GPL-3.0, decision #21).
  *
  * Output (sdmc:/<name>.log, via lift_log_fd): LIFT_CRASH header, error_desc name, pc/lr as elf+0x..., far,
- * esr, pstate, sp, 29 GPRs, then the first 32 words of the faulting thread's stack, from sp to the end of
- * its memory region, that point into the NRO .text block ("sp+0x.. elf+0x.."). elf+0x is relative to the start
+ * esr, pstate, sp and 29 GPRs. No stack scan. elf+0x is relative to the start
  * of the memory block that holds this handler (the NRO text), so it matches `nm`/the linker map of the ELF. */
 #include <switch.h>
 #include "lift_session.h"
+#include "lift_abort_context.h"
 #include <stdalign.h>
 #include <stdint.h>
 #include <string.h>
@@ -104,4 +104,33 @@ __attribute__((used,noinline)) void __libnx_exception_handler(ThreadExceptionDum
     if (g_fd >= 0) fsync(g_fd);
     svcExitProcess();
     for (;;) {}
+}
+
+/* Abort is not a CPU exception: persist the entry snapshot explicitly before
+ * libc terminates. Uses the existing formatter and preopened emergency fd.
+ * Earlier cause records remain append-only, including upstream assert hooks. */
+void lift_crash_report_abort(const LiftAbortContext *ctx) {
+ if (__atomic_exchange_n(&g_in_handler,1,__ATOMIC_ACQ_REL)) return;
+ g_fd=lift_session_emergency_fd();
+ put_s("LIFT_ABORT schema=1 build=");put_s(lift_session_build());
+ put_s(" run=");put_s(lift_session_run());
+ put_s(" scope=abort_entry stack_scan=skipped gpr_valid=");put_hex(ctx->gpr_valid);flush_line();
+ u64 tid=0;Result rc=svcGetThreadId(&tid,CUR_THREAD_HANDLE);
+ Thread *self=threadGetSelf();
+ put_s("LIFT_ABORT thread_id=");put_hex(tid);put_s(" tid_rc=");put_hex(rc);
+ put_s(" handle=");put_hex(self?self->handle:0);
+ put_s(" core=");put_hex((u64)svcGetCurrentProcessorNumber());flush_line();
+ MemoryInfo mi;u32 pi;g_text_base=g_text_end=0;
+ rc=svcQueryMemory(&mi,&pi,ctx->pc);
+ if(R_SUCCEEDED(rc)){g_text_base=mi.addr;g_text_end=mi.addr+mi.size;}
+ put_s("LIFT_ABORT anchor_pc=");put_hex(ctx->pc);put_s(" text_base=");put_hex(g_text_base);
+ put_s(" text_end=");put_hex(g_text_end);put_s(" query_rc=");put_hex(rc);flush_line();
+ put_s("LIFT_ABORT pc=");put_elf(ctx->pc);put_s(" caller_pc=");put_elf(ctx->x[30]);
+ put_s(" caller_raw=");put_hex(ctx->x[30]);put_s(" sp=");put_hex(ctx->sp);
+ put_s(" fp=");put_hex(ctx->x[29]);flush_line();
+ if(ctx->gpr_valid) for(unsigned i=0;i<31;i+=4){
+  put_s("LIFT_ABORT x");put_hex(i);put_s(":");
+  for(unsigned j=i;j<i+4 && j<31;j++){put_s(" ");put_hex(ctx->x[j]);}flush_line();
+ }
+ put_s("LIFT_ABORT context_end=1\n");out_raw(g_line,g_len);g_len=0;
 }
