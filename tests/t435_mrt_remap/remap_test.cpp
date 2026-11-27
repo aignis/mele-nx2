@@ -17,8 +17,7 @@ std::array<u8, 8> BuildMrtRemap(const Registers& regs) {
     map.fill(8); // Unbound exports must not alias a live attachment.
     u32 slot = 0;
     for (u32 cb = 0; cb < 8; ++cb) {
-        if (regs.color_buffers[cb] &&
-            (regs.color_shader_mask.GetMask(cb) & regs.color_target_mask.GetMask(cb)))
+        if (regs.color_shader_mask.GetMask(cb))
             map[slot++] = cb;
     }
     return map;
@@ -28,6 +27,7 @@ int main(){
 Regs r{{0xf0f},{0xfff},{true,true,true,true,true,true,true,true}};
 auto m=BuildMrtRemap(r);assert(m[0]==0&&m[1]==2&&m[2]==8);
 r.color_shader_mask.bits=0xff; m=BuildMrtRemap(r);for(unsigned i=0;i<8;i++)assert(m[i]==i);
-r.color_shader_mask.bits=0xf0f;r.color_buffers[2]=false;m=BuildMrtRemap(r);assert(m[0]==0&&m[1]==8);
-r.color_buffers[2]=true;r.color_target_mask.bits=0xf;m=BuildMrtRemap(r);assert(m[0]==0&&m[1]==8);
+r.color_shader_mask.bits=0xf0f;r.color_buffers[2]=false;m=BuildMrtRemap(r);assert(m[0]==0&&m[1]==2);
+r.color_shader_mask.bits=0xf0f0; r.color_buffers[1]=false; r.color_target_mask.bits=0xf000; m=BuildMrtRemap(r); assert(m[0]==1&&m[1]==3&&m[2]==8);
+r.color_shader_mask.bits=0xf0f; r.color_buffers[2]=true;r.color_target_mask.bits=0xf;m=BuildMrtRemap(r);assert(m[0]==0&&m[1]==2);
 }

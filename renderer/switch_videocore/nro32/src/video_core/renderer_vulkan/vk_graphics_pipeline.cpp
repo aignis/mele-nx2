@@ -507,3 +507,11 @@ void GraphicsPipeline::BuildDescSetLayout(bool preloading) {
 }
 
 } // namespace Vulkan
+
+#include <cstddef>
+#include "shader_recompiler/runtime_info.h"
+extern "C" {
+extern const unsigned long long t462_abi_graphics_pipeline[] = {offsetof(Shader::FragmentRuntimeInfo, color_buffers), sizeof(Shader::RuntimeInfo)};
+}
+
+extern "C" const unsigned long long runtime_info_abi_sentinel[2] __attribute__((weak, alias("t462_abi_graphics_pipeline")));
