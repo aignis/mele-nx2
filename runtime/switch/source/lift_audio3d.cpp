@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #include "lift_audio3d.h"
 #include "lift_hle_io.h"
+#include "lift_audio_cadence.h"
 #include "lift_audio3d_upstream.inc"
 #include <limits>
 
@@ -45,15 +46,21 @@ extern "C" int me1_audio3d_hle(const char *name,const uint64_t *a,uint8_t *g,uin
   OrbisAudio3dOpenParameters params{};std::memcpy(&params,g+y,bytes);
   // The existing Switch AudioOut backend supports grains of 256..2048 frames.
   if(params.granularity>2048)return done(ORBIS_AUDIO3D_ERROR_NOT_SUPPORTED);
-  u32 port=~0u;s32 r=sceAudio3dPortOpen((s32)x,&params,&port);std::memcpy(g+z,&port,4);return done(r);
+  u32 port=~0u;s32 r=sceAudio3dPortOpen((s32)x,&params,&port);std::memcpy(g+z,&port,4);if(!r)lift_audio_cadence_3d_open(port);return done(r);
  }
  if(!state->ports.contains((u32)x))return done(ORBIS_AUDIO3D_ERROR_INVALID_PORT);
  if(match("sceAudio3dPortClose"))return done(sceAudio3dPortClose((u32)x));
- if(match("sceAudio3dPortAdvance"))return done(sceAudio3dPortAdvance((u32)x));
+ auto observed=[&](unsigned op,auto invoke,unsigned frames=0){
+  auto &p=state->ports[(u32)x];unsigned before=p.mixed_queue.size();
+  uint64_t begin=lift_audio_cadence_ns();s32 r=invoke();
+  lift_audio_cadence_3d((u32)x,op,p.parameters.granularity,p.parameters.queue_depth,before,p.mixed_queue.size(),frames,(u32)r,begin,lift_audio_cadence_ns());
+  return done(r);
+ };
+ if(match("sceAudio3dPortAdvance"))return observed(LAC_ADVANCE,[&]{return sceAudio3dPortAdvance((u32)x);});
  if(match("sceAudio3dPortFlush"))return done(sceAudio3dPortFlush((u32)x));
  if(match("sceAudio3dPortPush")) {
   if(y>1)return bad();
-  return done(sceAudio3dPortPush((u32)x,(OrbisAudio3dBlocking)y));
+  return observed(LAC_PUSH,[&]{return sceAudio3dPortPush((u32)x,(OrbisAudio3dBlocking)y);});
  }
  if(match("sceAudio3dPortGetQueueLevel")) {
   if((y&&!valid(y,4))||(z&&!valid(z,4))||(!y&&!z))return bad();
@@ -70,7 +77,7 @@ extern "C" int me1_audio3d_hle(const char *name,const uint64_t *a,uint8_t *g,uin
  if(match("sceAudio3dBedWrite")) {
   if(y!=2 && y!=6 && y!=8)return bad();
   if(z>1 || !v || v>2048 || !valid(w,v*y*(z?4:2)))return bad();
-  return done(sceAudio3dBedWrite((u32)x,(u32)y,(OrbisAudio3dFormat)z,g+w,(u32)v));
+  return observed(LAC_BED,[&]{return sceAudio3dBedWrite((u32)x,(u32)y,(OrbisAudio3dFormat)z,g+w,(u32)v);},(u32)v);
  }
  if(match("sceAudio3dObjectSetAttributes")) {
   if(!state->ports[(u32)x].objects.contains((u32)y))return done(ORBIS_AUDIO3D_ERROR_INVALID_OBJECT);

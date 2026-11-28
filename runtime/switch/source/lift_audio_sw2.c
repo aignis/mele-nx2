@@ -4,6 +4,7 @@
 #include "lift_audio_sw2.h"
 #include "lift_audio_core.h"
 #include "lift_audio_diag.h"
+#include "lift_audio_cadence.h"
 #include <switch.h>
 #include <malloc.h>
 #include <stdio.h>
@@ -72,12 +73,14 @@ static void audio_worker(void *arg) {
     lift_audio_diag_backend(AB_REBUFFER,1);
     while(!__atomic_load_n(&stop_requested,__ATOMIC_ACQUIRE)) {
         AudioOutBuffer *released=NULL; u32 count=0;
+        uint64_t wait_begin=lift_audio_cadence_ns();
         Result rc=audoutWaitPlayFinish(&released,&count,AUDIO_WAIT_NS);
         if(R_FAILED(rc)) {
             if(rc==KERNELRESULT(TimedOut)) continue;
             report_rc("wait",rc);goto failed;
         }
         if(!count) continue;
+        lift_audio_cadence_release(wait_begin,lift_audio_cadence_ns(),pending_grains());
         lift_audio_diag_backend(AB_RELEASE,count);
         if(count!=1 || !released) {lift_audio_diag_error(20,count?count:0xffffffffu);goto failed;}
         unsigned idx=DEVICE_BUFFERS;
@@ -93,9 +96,10 @@ static void audio_worker(void *arg) {
         memset(valid,0,AUDIO_DIAG_PORTS);unsigned pcm_frames=0;
 
         if (buffering && (pending_grains()>=GRAINS_PER_BUFFER || __atomic_load_n(&drain_requests,__ATOMIC_ACQUIRE))) {buffering=0;lift_audio_diag_backend(AB_RESUME,1);}
+        if(buffering)lift_audio_cadence_hold(pending_grains());
         for(unsigned i=0;i<GRAINS_PER_BUFFER;i++,dst+=LIFT_AUDIO_SAMPLES) {
             if(!buffering && mix_pop(dst,last,valid)) { pcm_frames+=LIFT_AUDIO_FRAMES; lift_audio_diag_backend(AB_POP_FRAMES,LIFT_AUDIO_FRAMES); }
-            else {memset(dst,0,LIFT_AUDIO_SAMPLES*sizeof(*dst));lift_audio_diag_backend(AB_ZERO_FRAMES,LIFT_AUDIO_FRAMES); if(!buffering) { ++underruns; buffering=1;lift_audio_diag_backend(AB_UNDERRUN,1);lift_audio_diag_backend(AB_REBUFFER,1); }}
+            else {memset(dst,0,LIFT_AUDIO_SAMPLES*sizeof(*dst));lift_audio_diag_backend(AB_ZERO_FRAMES,LIFT_AUDIO_FRAMES); if(!buffering) { lift_audio_cadence_empty(i,lift_audio_cadence_ns()); ++underruns; buffering=1;lift_audio_diag_backend(AB_UNDERRUN,1);lift_audio_diag_backend(AB_REBUFFER,1); }}
         }
         rc=audoutAppendAudioOutBuffer(next);
         if(R_FAILED(rc)){report_rc("append",rc);goto failed;}
@@ -164,6 +168,8 @@ unsigned lift_audio_submit_checked_port(unsigned port,const void *input,unsigned
     const unsigned char *samples=input;
     unsigned offered=frames;
     if(!active() || !samples || !channels) {lift_audio_diag_add(port,AD_DROP_BACKEND,frames);return 0;}
+    uint64_t submit_begin=lift_audio_cadence_ns();
+    lift_audio_cadence_begin(port,frames,submit_begin,lift_audio_ring_count(&ring[port]));
     while(frames && active()) {
         int16_t grain[LIFT_AUDIO_SAMPLES]={0};unsigned n=frames<LIFT_AUDIO_FRAMES?frames:LIFT_AUDIO_FRAMES;
         lift_audio_convert(grain,samples,n,format,volume);
@@ -174,7 +180,9 @@ unsigned lift_audio_submit_checked_port(unsigned port,const void *input,unsigned
                 int queued=active() && lift_audio_ring_push(&ring[port],grain);
                 mutexUnlock(&producer_mutex);
                 if (queued) {accepted=1;break;}
+                if(active())lift_audio_cadence_retry(port,1);
             }
+            else lift_audio_cadence_retry(port,0);
             if (active()) pause_producer();
         }
         if(!accepted)break;
@@ -182,6 +190,7 @@ unsigned lift_audio_submit_checked_port(unsigned port,const void *input,unsigned
         samples+=n*channels*bytes;frames-=n;
     }
     if(frames)lift_audio_diag_add(port,AD_DROP_BACKEND,frames);
+    lift_audio_cadence_end(port,offered-frames,submit_begin,lift_audio_cadence_ns(),lift_audio_ring_count(&ring[port]));
     return offered-frames;
 }
 void lift_audio_submit_port(unsigned port,const void *input,unsigned frames,unsigned format,const int32_t volume[8]) {

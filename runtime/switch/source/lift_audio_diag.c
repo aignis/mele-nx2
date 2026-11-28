@@ -2,6 +2,7 @@
 #define _POSIX_C_SOURCE 200809L
 #include "lift_audio_diag.h"
 #include "lift_audio_core.h"
+#include "lift_audio_cadence.h"
 #include <string.h>
 #include <stdio.h>
 #include <inttypes.h>
@@ -15,6 +16,7 @@ static unsigned slot(unsigned p) { return p<16?p:AUDIO_DIAG_OTHER; }
 #define STORE(p,n) __atomic_store_n((p),(n),__ATOMIC_RELAXED)
 void lift_audio_diag_add(unsigned p,enum AudioDiagCounter k,uint64_t n) { if((unsigned)k<AD_COUNT)ADD(&stats.port[slot(p)].count[k],n); }
 void lift_audio_diag_open(unsigned p,unsigned fmt,unsigned freq,unsigned frames,int ready) {
+ lift_audio_cadence_source_open(p);
  AudioDiagPort *v=&stats.port[slot(p)]; STORE(&v->format,fmt);STORE(&v->frequency,freq);STORE(&v->frames,frames);
  lift_audio_diag_add(p,AD_OPEN,1);if(ready==0)lift_audio_diag_add(p,AD_OPEN_FALLBACK,1);
 }
@@ -110,6 +112,7 @@ void lift_audio_diag_snapshot(AudioDiagSnapshot *out) {
  for(unsigned k=0;k<AUDIO_DIAG_3D;k++)out->audio3d[k]=LOAD(&stats.audio3d[k]);
  out->state=LOAD(&stats.state);uint64_t pair=LOAD(&last_error_pair);out->last_error=(uint32_t)pair;out->last_error_site=(uint32_t)(pair>>32);
 }
+#include "lift_audio_cadence.inc"
 static void emit_snapshot(uint64_t now_ms,uint64_t batch,AudioDiagSink sink,void *context) {
  AudioDiagSnapshot v;lift_audio_diag_snapshot(&v);char line[1024];
  unsigned records = 2;
@@ -142,6 +145,7 @@ static int poll_impl(AudioDiagReader *reader,uint64_t now_ms,
         ++reader->batch;
         emit_snapshot(now_ms, reader->batch, sink, context);
         emit_events(reader,now_ms,reader->batch,sink,context);
+        emit_cadence(now_ms,reader->batch,sink,context);
     }
     __atomic_store_n(&reader->busy, 0, __ATOMIC_RELEASE);
     return emit;

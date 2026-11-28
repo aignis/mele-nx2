@@ -45,7 +45,7 @@ typedef struct { uint64_t last_ms, batch; unsigned busy, started; uint64_t event
 #define AUDIO_DIAG_SCHEMA 1u
 #define AUDIO_DIAG_PERIOD_MS 1000u
 #define AUDIO_DIAG_LINE_BYTES 24576u
-#define AUDIO_DIAG_MAX_LINES (3u + AUDIO_DIAG_PORTS + AUDIO_DIAG_3D + 32u)
+#define AUDIO_DIAG_MAX_LINES (3u + AUDIO_DIAG_PORTS + AUDIO_DIAG_3D + 32u + 30u)
 typedef void (*AudioDiagSink)(void *context,const char *line);
 /* Returns 1 for one emitted batch, 0 for not due/busy/backward clock, -1 for
  * invalid arguments. Null sink does not consume the cadence. Caller supplies
