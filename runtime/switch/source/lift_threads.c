@@ -959,6 +959,23 @@ done:
  return 1;
 }
 
+#ifdef __SWITCH__
+#include "lift_session.h"
+/* Startup-only durable evidence, using the existing run telemetry/emergency log. */
+static int native_main_failed(const char *reason, uint32_t rc, int pref) {
+ uint64_t applied=0; int32_t ideal=-1;
+ Result query=svcGetThreadCoreMask(&ideal,&applied,CUR_THREAD_HANDLE);
+ char line[512];
+ snprintf(line,sizeof line,"LIFT_NATIVE_MAIN_FAILED reason=%s rc=0x%x authorized=0x%llx selected=0x%x requested=0x%llx preferred=%d applied=0x%llx ideal=%d cpu=%d query=0x%x",
+  reason,rc,(unsigned long long)native_authorized_mask,native_core_mask,
+  (unsigned long long)(pref>=0 && pref<64?lift_affinity_guest_mask(native_authorized_mask,1ull<<pref):0),
+  pref,(unsigned long long)applied,ideal,svcGetCurrentProcessorNumber(),query);
+ fprintf(stderr,"%s\n",line);
+ lift_session_log_line(line);
+ return -1;
+}
+#endif
+
 int me1_native_main_start(void) {
  me1_threads_activate_main();
  if(!native_enabled)return 0;
@@ -966,17 +983,17 @@ int me1_native_main_start(void) {
  /* Main keeps the validated 09 guest role. Other owners rotate over the
   * selected effective bits, starting at the second bit after main. */
  int pref=native_core_mask?__builtin_ctz(native_core_mask):-1;
- if(pref<0)return -1;
+ if(pref<0)return native_main_failed("no_selected_core",0,pref);
  lift_mutex_lock(&thread_lock);native_core_next=(unsigned)(pref+1)%32;lift_mutex_unlock(&thread_lock);
  { Thread *self=threadGetSelf(); if(self && self->handle) __atomic_store_n(&g_main_os_handle,(uint32_t)self->handle,__ATOMIC_RELEASE); }
  Result rc=svcSetThreadPriority(CUR_THREAD_HANDLE,0x2c);
- if(rc)return -1;
+ if(rc)return native_main_failed("priority",rc,pref);
  lift_2c0_bind("guest-native",1);
 #ifdef LIFT_T73_SIX_CORE
  rc=svcSetThreadCoreMask(CUR_THREAD_HANDLE,pref,lift_affinity_guest_mask(native_authorized_mask,1ull<<pref));
- if(rc)return -1;
+ if(rc)return native_main_failed("set_core_mask",rc,pref);
 #endif
- if(native_verify_affinity(-1,pref,0))return -1;
+ if(native_verify_affinity(-1,pref,0))return native_main_failed("verify_affinity",0,pref);
 #endif
  return 0;
 }
