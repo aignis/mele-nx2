@@ -44,6 +44,8 @@ s=s.replace('auto* memory=Core::Memory::Instance();','t800_va("before_Memory_Ins
 s=s.replace('trace("init",lift_vc_init','t800_va("before_vulkan"); trace("init",lift_vc_init')
 s=s.replace('  struct Region','  t800_va("after_vulkan_before_mapping");\n  struct Region')
 p.write_text(s)
+from t850_generate import apply as apply_t850
+apply_t850(harness,ROOT)
 # Restore exactly the cache/HUD boundary used with the T420 harness commit, avoiding current session dependencies.
 for name in ['t8_guest_memory.h','t8_cache_io.h','t8_fps_hud.h','t8_frame_profile.h','t8_invalidation_queue.h','t8_shutdown_guard.h']:
  rel='renderer/switch_videocore/include/'+name
