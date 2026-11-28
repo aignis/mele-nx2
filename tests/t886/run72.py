@@ -54,7 +54,7 @@ for run in [1,2]:
      if line.startswith('T886_INPUT '):inputs.append(line)
      if line.startswith('T886_SUBMIT '):submits.append(line)
      if line.startswith('T886_FLIP '):
-      row={k:(int(v,16) if k in ['hash','mask'] else int(v)) for k,v in re.findall(r'(\w+)=([-\da-f]+)',line)}
+      row={k:(int(v,16) if k in ['hash','mask','main_hash'] else int(v)) for k,v in re.findall(r'(\w+)=([-\da-f]+)',line)}
       flips.append(row);last=now
       if row['id'] in [30,150]:
        assert len(roles)==1,roles
@@ -78,15 +78,19 @@ for run in [1,2]:
  if set(bounds)=={'30','150'}:
   b,e=bounds['30'],bounds['150']
   valid &= bool(b['role_evidence'] and e['role_evidence']) and b['tid']==e['tid'] and b['starttime']==e['starttime']
+  valid &= all(x['flip'].get('main_tid')==x['tid']
+   and x['flip'].get('main_identity_conflict')==0 for x in [b,e])
   ticks=e['utime']+e['stime']-b['utime']-b['stime']
   measurement=dict(tid=b['tid'],flip_emitter_tid=b['flip']['tid'],flips=120,delta_utime=e['utime']-b['utime'],delta_stime=e['stime']-b['stime'],cpu_seconds=ticks/os.sysconf('SC_CLK_TCK'),cpu_ms_per_flip=1000*ticks/os.sysconf('SC_CLK_TCK')/120,wall_seconds=(e['flip']['ns']-b['flip']['ns'])/1e9,observer_wall_seconds=(e['read_ns']-b['read_ns'])/1e9,boundary_latency_ms=[b['latency_ns']/1e6,e['latency_ns']/1e6])
  for name,data in [('boundaries',bounds),('flips',flips),('inputs',inputs),('submits',submits)]:save(case/(name+'.json'),data)
  result=dict(run=run,status='MEASURED_PENDING_EQUIVALENCE' if valid else 'BLOCKED',stop=reason,max_flip=max([x['id'] for x in flips],default=0),wall_seconds=time.monotonic()-start,measurement=measurement,errors=errors,conflicts=bad,returncode=rc,log_sha256=sha(case/'qemu.log'),role_evidence=roles)
  save(case/'result.json',result);results.append(result);print(json.dumps(result),flush=True)
-f1=json.loads((a.out/'1/flips.json').read_text());f2=json.loads((a.out/'2/flips.json').read_text())
-def normalized(rows):return [{k:v for k,v in x.items() if k not in ['ns','tid']} for x in rows if x['id']<=150]
-eq=dict(complete_flip_sequence=[x['id'] for x in f1]==list(range(1,151)) and [x['id'] for x in f2]==list(range(1,151)),flips=normalized(f1)==normalized(f2),inputs=json.loads((a.out/'1/inputs.json').read_text())==json.loads((a.out/'2/inputs.json').read_text()),submits=json.loads((a.out/'1/submits.json').read_text())==json.loads((a.out/'2/submits.json').read_text()))
-summary=dict(status='VALID_BASELINE' if all(x['status']=='MEASURED_PENDING_EQUIVALENCE' for x in results) and all(eq.values()) else 'BLOCKED_NOT_A_VALID_BASELINE',equivalence=eq,runs=results,scope='72 AArch64 QEMU CPU/runtime + VC mock; no GPU/Horizon claim')
+from equivalence import compare
+eq=compare(a.out/'1',a.out/'2')
+summary=dict(status='MATCHED_OBSERVED_SCOPE_PENDING_RESOURCE_AND_CPU_EQUIVALENCE'
+ if all(x['status']=='MEASURED_PENDING_EQUIVALENCE' for x in results)
+ and eq['status']=='MATCHED_OBSERVED_SCOPE' else 'BLOCKED_NOT_A_VALID_BASELINE',
+ equivalence=eq,runs=results,scope='72 AArch64 QEMU CPU/runtime + VC mock; no GPU/Horizon claim')
 save(a.out/'summary.json',summary)
 lock.seek(0);lock.truncate();json.dump(dict(owner=None,previous_owner='E2 T886',status='released'),lock);lock.flush()
 print('SUMMARY',summary['status'],eq,flush=True)

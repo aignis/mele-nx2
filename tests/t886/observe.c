@@ -40,13 +40,25 @@ int __wrap_pthread_mutex_unlock(pthread_mutex_t*m){perturb("host_unlock_enter");
 
 /* Passive per-main work identity; no timer sampler or debugger. */
 static _Thread_local uint64_t work_hash=1469598103934665603ull,work_calls;
+/* Published only by accredited slot=-1 HLE callers. These are diagnostics,
+ * not logical progress checkpoints and not a cross-run work-equality proof. */
+static _Atomic long main_tid;
+static _Atomic unsigned main_identity_conflict;
+static _Atomic uint64_t main_calls,main_hash;
 static _Atomic uint64_t flips,submits,pads;
 static _Atomic uint32_t pad_mask;
 static uint64_t mono_ns(void){struct timespec t;clock_gettime(CLOCK_MONOTONIC,&t);return (uint64_t)t.tv_sec*1000000000+t.tv_nsec;}
 static int isflip(const char*n){return !strcmp(n,"sceVideoOutSubmitFlip");}
 void t886_before(const char*n,const uint64_t*a){
  (void)a;
- if(me1_current_slot()==-1){++work_calls;for(const unsigned char*p=(const unsigned char*)n;*p;p++){work_hash^=*p;work_hash*=1099511628211ull;}}
+ if(me1_current_slot()==-1){
+  long tid=syscall(SYS_gettid),expected=0;
+  if(!atomic_compare_exchange_strong(&main_tid,&expected,tid)&&expected!=tid)
+   atomic_store(&main_identity_conflict,1);
+  ++work_calls;
+  for(const unsigned char*p=(const unsigned char*)n;*p;p++){work_hash^=*p;work_hash*=1099511628211ull;}
+  atomic_store(&main_hash,work_hash);atomic_store(&main_calls,work_calls);
+ }
 }
 void t886_after(const char*n,const uint64_t*a,uint64_t ret){
  extern uint8_t *guest;
@@ -68,5 +80,13 @@ void t886_pad(uint32_t mask){
 void t886_flip_marker(uint64_t f){
  extern unsigned lift_fast_hle_calls;
  atomic_store(&flips,f);
- dprintf(1,"T886_FLIP id=%llu ns=%llu tid=%ld slot=%d calls=%llu hash=%llx submits=%llu pads=%llu mask=%x fast=%u\n",(unsigned long long)f,(unsigned long long)mono_ns(),syscall(SYS_gettid),me1_current_slot(),(unsigned long long)work_calls,(unsigned long long)work_hash,(unsigned long long)atomic_load(&submits),(unsigned long long)atomic_load(&pads),atomic_load(&pad_mask),__atomic_load_n(&lift_fast_hle_calls,__ATOMIC_RELAXED));
+ /* tid/slot describe the emitter. Never label its TLS as principal work.
+  * Published fields are asynchronous diagnostics; they are not a coherent
+  * boundary snapshot. T897 requires independent principal-owned checkpoints. */
+ dprintf(1,"T886_FLIP id=%llu ns=%llu tid=%ld slot=%d main_tid=%ld main_calls=%llu main_hash=%llx main_identity_conflict=%u submits=%llu pads=%llu mask=%x fast=%u\n",
+ (unsigned long long)f,(unsigned long long)mono_ns(),syscall(SYS_gettid),me1_current_slot(),
+ atomic_load(&main_tid),(unsigned long long)atomic_load(&main_calls),
+ (unsigned long long)atomic_load(&main_hash),atomic_load(&main_identity_conflict),
+ (unsigned long long)atomic_load(&submits),(unsigned long long)atomic_load(&pads),
+ atomic_load(&pad_mask),__atomic_load_n(&lift_fast_hle_calls,__ATOMIC_RELAXED));
 }
