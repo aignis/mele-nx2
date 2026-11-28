@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Build only isolated runtime objects over72, never the permanent corpus/NRO."""
+"""Build only isolated runtime objects over70, never the permanent corpus/NRO."""
 from pathlib import Path
 import hashlib,json,os,shutil,subprocess,sys
 r=Path(__file__).resolve().parents[2];out=r/'out/t793/switch';out.mkdir(parents=True,exist_ok=True)
-base=Path('/home/icasula/e2-t72-all-in-one')
+base=Path('/home/icasula/e2-t735-nro70-audio-observable')
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 inputs={}
 for rel in ['out/lift-gen/dispatch_gen.c','out/codex-imports/final/import_map.h']:
@@ -23,7 +23,7 @@ jobs=[('common',['lift_session.o','lift_threads.o'],''),('control',['bare_dispat
 for name,targets,flags in jobs:
  if '--only-common' in sys.argv and name!='common':continue
  b=out/name/'build-runtime-lift-gfx';b.mkdir(parents=True,exist_ok=True)
- cmd=['make','-B','-C',str(b),'-f',str(r/'runtime/switch/Makefile.runtime-lift-gfx'),'TOPDIR='+str(r/'runtime/switch'),'ROOT='+str(r),'BARE_ROOT='+str(r),'VPATH='+':'.join(map(str,[r/'runtime/switch/source',r/'runtime/bare',r/'out/lift-gen'])),'DEPSDIR='+str(b),'GFX_BACKEND=videocore','IO_HLE=1','ME1_AUDIO=1','ME1_NATIVE_2CORE=1','T73_SIX_CORE=1','NORING=1','DEFINES=-MD -DLIFT_NOLOG -DME1_FAST_HLE=1','INDIRECT_CACHE_FLAGS='+flags,*targets]
+ cmd=['make','-B','-C',str(b),'-f',str(r/'runtime/switch/Makefile.runtime-lift-gfx'),'TOPDIR='+str(r/'runtime/switch'),'ROOT='+str(r),'BARE_ROOT='+str(r),'VPATH='+':'.join(map(str,[r/'runtime/switch/source',r/'runtime/bare',r/'out/lift-gen'])),'DEPSDIR='+str(b),'GFX_BACKEND=videocore','IO_HLE=1','ME1_AUDIO=1','ME1_NATIVE_2CORE=1','NORING=1','DEFINES=-MD -DLIFT_NOLOG -DME1_FAST_HLE=1','INDIRECT_CACHE_FLAGS='+flags,*targets]
  (out/(name+'-command.json')).write_text(json.dumps(cmd,indent=2))
  with (out/(name+'.log')).open('w') as log:p=subprocess.run(cmd,env=env,stdout=log,stderr=log)
  assert p.returncode==0,(name,out/(name+'.log'))
@@ -39,4 +39,4 @@ for name,size,symbol in [('control','0000000000020000','recomp_indirect_cache'),
 for f,digest in inputs.items():assert sha(Path(f))==digest
 manifest=out/'objects.json'
 if '--only-common' in sys.argv and manifest.exists():results=[x for x in json.loads(manifest.read_text())['objects'] if x['variant']!='common']+results
-(out/'objects.json').write_text(json.dumps({'base':'885e9288','objects':results,'inputs_unchanged':True,'corpus_modified':False,'NRO_generated':False,'integration':'Link common objects plus exactly one dispatch pair. Candidate selected with INDIRECT_CACHE_FLAGS=-DLIFT_INDIRECT_ROW_CACHE; control keeps that variable empty. Both have identical hit/slow accounting.'},indent=2)+'\n')
+(out/'objects.json').write_text(json.dumps({'base':'3e9e0ba6','objects':results,'inputs_unchanged':True,'corpus_modified':False,'NRO_generated':False,'integration':'Link common objects plus exactly one dispatch pair. Candidate selected with INDIRECT_CACHE_FLAGS=-DLIFT_INDIRECT_ROW_CACHE; control keeps that variable empty. Both have identical hit/slow accounting.'},indent=2)+'\n')
