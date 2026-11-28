@@ -56,6 +56,6 @@ inline void Format(char* dst, size_t n, const T8HudMeasurements& s, uint32_t out
     if ((s.valid&T8HudRequested) && s.requested_height)
         std::snprintf(req,sizeof req,"%up",s.requested_height);
     else std::snprintf(req,sizeof req,"sin dato");
-    std::snprintf(dst,n,"AREA %s\nSOLICITADA %s | SALIDA %ux%u\nGUEST principal CPU %s ms/frame\nGUEST transcurrida %s ms/frame\nCP CPU consumida %s ms/frame\nCP transcurrida %s ms/frame\nGPU transcurrida %s ms/submit\nCONFIG %s | pase draw %llu edad %llu ms",scene,req,out_w,out_h,gc,ge,cc,ce,gpu,s.config_status==1?"aplicada":s.config_status==2?"error":"sin verificar",(unsigned long long)s.draw_ordinal,(unsigned long long)s.sample_age_ms);
+    std::snprintf(dst,n,"AREA %s\nSOLICITADA %s | SALIDA %ux%u\nGUEST principal CPU %s ms ultimo frame\nGUEST transcurrida %s ms ultimo frame\nCP CPU consumida %s ms ultimo frame\nCP transcurrida %s ms ultimo frame\nGPU transcurrida %s ms/submit\nCONFIG %s | pase draw %llu edad %llu ms",scene,req,out_w,out_h,gc,ge,cc,ce,gpu,s.config_status==1?"aplicada":s.config_status==2?"error":"sin verificar",(unsigned long long)s.draw_ordinal,(unsigned long long)s.sample_age_ms);
 }
 }

@@ -856,6 +856,7 @@ static void sampler_main(void *arg) {
 #endif
         svcSleepThread(1000000000ll);
         if (!__atomic_load_n(&g_sampler_run, __ATOMIC_RELAXED)) break;
+        extern void lift_t633_sample(void); lift_t633_sample();
         if (!lift_diag_enabled()) continue;
         sec++;
         uint64_t blocks[DIAG_SLOTS], last_blocks[DIAG_SLOTS], total = 0;
