@@ -12,7 +12,9 @@
 #include <time.h>
 #include <ucontext.h>
 #include <unistd.h>
+#ifndef SAMPLE_PERIOD_NS
 #define SAMPLE_PERIOD_NS 10000000L
+#endif
 static int sample_fd=-1, sample_meta=-1, sample_created, sample_active;
 static timer_t sample_timer;
 static int sample_enabled;

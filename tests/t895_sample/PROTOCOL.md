@@ -93,3 +93,28 @@ Storage rule #702: check C: before/after each heavy operation and periodically
 while it runs. If free space is below 20 GB, stop starting builds/captures;
 preserve active candidates/evidence/protected resources. Any cleanup must be
 limited to unused regenerable files. T894 remains paused regardless of space.
+
+T905 no-debugger coverage protocol
+
+Run tests/t905_sample/coverage.py --release-t894 after reserving the bank via
+its shared flock. It uses T901's exact ELF for 10 ms, with two independently
+warmed flip30-to-330 windows and no debugger argument/process. If either
+window loses more than 1%, it compiles only main.o with a 50 ms macro override
+and reuses the original diagnostic perturb.o and all runtime/corpus objects.
+The handler and 64-byte record are unchanged. Both CPU count (<=5% error) and
+coverage (<=1% loss) are recorded independently. Known losses include overruns
+and drained expirations; conservative coverage also includes unaccounted whole
+periods inferred from the main CPU clock. This is expiration coverage, not a
+claim that all game functions or all CPU execution domains are sampled fairly.
+PCs outside .text are retained: .plt and mapped non-ELF code must not be dropped
+or charged to guessed functions. Only aligned nonzero AArch64 ucontext PCs and
+correct main TID/slot are required by the raw-record validator.
+The first complete acquisition can be revalidated with --resume; partial
+captures must not be promoted to successful windows. Keep all period trials,
+including failures. seal.py adds artifact hashes and T899 gate observations.
+Storage is checked before/after captures/builds and every 15 seconds while
+capturing; a result below 20 GB terminates this serial batch, preserving output.
+Game overhead remains a separate gate requiring T899 equivalence, warm-up,
+OFF/ON and ON/OFF pairs without GDB, median CPU/flip overhead <=2%, wall/flip
+and dispersion. Coverage alone does not establish that gate or authorize any
+optimization or attribution of CPU time to missing PCs.
