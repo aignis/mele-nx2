@@ -2,7 +2,7 @@
 from pathlib import Path
 import json,hashlib,shutil,subprocess,os
 r=Path(__file__).resolve().parents[1];o=r/'out/t77b'
-manifest=Path('/home/icasula/e1-t77b-runtime/out/recipe-tests/delivery.json')
+manifest=Path('/home/icasula/e1-t77b-runtime/out/t874/delivery.json')
 objects=json.loads(manifest.read_text())['runtime_replacements']
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 b=r/'runtime/switch/build-77b-context-ME1'
