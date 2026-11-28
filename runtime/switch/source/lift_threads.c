@@ -998,17 +998,38 @@ void me1_wg_dump_threads(void){
 }
 #endif
 
+#include "lift_cpu_window.h"
+static LiftCpuWindowCpu cpu_window_latest;
+#ifdef __SWITCH__
+/* Never wait for thread lifecycle operations. Failed snapshots mark guest CPU
+ * coverage partial; generation changes cannot masquerade as handle continuity. */
+static int cpu_window_generations(uint64_t out[THREAD_MAX]) {
+ if(!lift_mutex_try_lock(&thread_lock))return 0;
+ for(unsigned i=0;i<THREAD_MAX;i++)out[i]=g_threads[i].generation;
+ lift_mutex_unlock(&thread_lock);return 1;
+}
+#endif
+int lift_threads_cpu_window(LiftCpuWindowCpu *out) { if(!out)return 0;*out=cpu_window_latest;return cpu_window_latest.valid; }
+
 /* T466 step (c): per-thread CPU tick delta sampler (called only from SAMPLER thread,
  * zero locks on guest/GPU hot paths). */
 int lift_threads_sample_cpu(char *buf, size_t cap, int final) {
 #ifdef __SWITCH__
  static LiftThreadTickPrev prev_main, prev_cp, prev_pend, prev_guest[THREAD_MAX];
  static uint64_t last_cp, last_pend;
+ static unsigned prev_main_window_valid,prev_guest_window_valid[THREAD_MAX];
+ static uint64_t prev_guest_generation[THREAD_MAX];
+ uint64_t generation_before[THREAD_MAX],generation_after[THREAD_MAX];
+ int generations_valid=cpu_window_generations(generation_before);
  uint64_t freq = armGetSystemTickFreq();
  if (!freq) freq = UINT64_C(19200000);
  u64 ticks = 0;
  uint32_t h_main = __atomic_load_n(&g_main_os_handle, __ATOMIC_ACQUIRE);
- uint64_t d_main = (h_main && R_SUCCEEDED(svcGetInfo(&ticks, InfoType_ThreadTickCount, (Handle)h_main, TickCountInfo_Total)))
+ int main_valid = h_main && R_SUCCEEDED(svcGetInfo(&ticks, InfoType_ThreadTickCount, (Handle)h_main, TickCountInfo_Total));
+ unsigned main_window_valid = main_valid && prev_main_window_valid && prev_main.prev_handle==h_main && ticks>=prev_main.prev_ticks;
+ unsigned cpu_complete=main_window_valid && generations_valid;
+ prev_main_window_valid=main_valid;
+ uint64_t d_main = main_valid
                    ? lift_thread_tick_delta(&prev_main, h_main, ticks) : 0;
  uint32_t h_cp = lift_2c0_role_handle(LIFT_2C0_CP);
  int cp_valid = h_cp && R_SUCCEEDED(svcGetInfo(&ticks, InfoType_ThreadTickCount, (Handle)h_cp, TickCountInfo_Total));
@@ -1018,23 +1039,32 @@ int lift_threads_sample_cpu(char *buf, size_t cap, int final) {
  uint64_t d_pend = lift_thread_sample_retained(&prev_pend, &last_pend, h_pend, ticks, pend_valid, final);
  LiftThreadCpuDelta guests[THREAD_MAX];
  size_t n_guests = 0;
+ uint64_t guest_ticks=d_main;
  for (int i = 0; i < THREAD_MAX; i++) {
   uint32_t h = __atomic_load_n(&g_thread_os_handles[i], __ATOMIC_ACQUIRE);
   if (!h) {
    prev_guest[i].prev_handle = 0;
    prev_guest[i].prev_ticks = 0;
+   prev_guest_window_valid[i]=0;
    continue;
   }
   if (R_SUCCEEDED(svcGetInfo(&ticks, InfoType_ThreadTickCount, (Handle)h, TickCountInfo_Total))) {
+   if(!generations_valid || (generations_valid && prev_guest_generation[i]!=generation_before[i]) || !prev_guest_window_valid[i] || prev_guest[i].prev_handle!=h || ticks<prev_guest[i].prev_ticks)cpu_complete=0;
+   if(generations_valid)prev_guest_generation[i]=generation_before[i];
+   prev_guest_window_valid[i]=1;
    uint64_t dt = lift_thread_tick_delta(&prev_guest[i], h, ticks);
+   if(h!=h_main)guest_ticks+=dt;
    if (dt) {
     guests[n_guests].slot = i;
     guests[n_guests].delta_ticks = dt;
     guests[n_guests].delta_ms = lift_thread_ticks_to_ms(dt, freq);
     n_guests++;
    }
-  }
+  }else{cpu_complete=0;prev_guest_window_valid[i]=0;}
  }
+ if(!cpu_window_generations(generation_after))cpu_complete=0;
+ else if(generations_valid)for(unsigned i=0;i<THREAD_MAX;i++)if(generation_before[i]!=generation_after[i])cpu_complete=0;
+ cpu_window_latest=(LiftCpuWindowCpu){.main_ns=armTicksToNs(d_main),.guest_ns=armTicksToNs(guest_ticks),.valid=main_window_valid,.guest_complete=cpu_complete};
  static uint64_t prev_wait[LIFT_WAIT_COUNT],prev_finish,prev_active;
  uint64_t delta[LIFT_WAIT_COUNT]; for(unsigned i=0;i<LIFT_WAIT_COUNT;i++) { uint64_t v=__atomic_load_n(&lift_wait_ns[i],__ATOMIC_RELAXED); delta[i]=v-prev_wait[i]; prev_wait[i]=v; }
  uint64_t finish=__atomic_load_n(&lift_wait_finish_ns,__ATOMIC_RELAXED), fd=finish>=prev_finish?finish-prev_finish:0;prev_finish=finish;

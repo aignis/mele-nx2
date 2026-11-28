@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Upgrade the sealed generated table's slow-path counter without changing its entries."""
 import sys
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"tools"))
+from gen_dispatch_table import instrument_row_cache
 s = sys.stdin.read()
 old = """    recomp_lookup_calls++;
     if (recomp_sample_enabled && (recomp_lookup_calls & 0xFFFFul) == 0)
@@ -12,4 +15,4 @@ if s.count(old) == 1:
     s = s.replace(old, new)
 elif s.count(new) != 1:
     raise SystemExit("unrecognized dispatch counter; refusing to change sealed table")
-sys.stdout.write(s)
+sys.stdout.write(instrument_row_cache(s))

@@ -5,6 +5,8 @@
 #include <time.h>
 #include <unistd.h>
 #include "switch.h"
+/* This session-only fixture performs no HLE crossing. */
+unsigned lift_hle_calls;
 static uint64_t numbers[2];static unsigned index_number;
 uint64_t randomGet64(void) { return numbers[index_number++]; }
 uint64_t armGetSystemTick(void) {struct timespec t; clock_gettime(CLOCK_MONOTONIC,&t);return (uint64_t)t.tv_sec*1000000000+t.tv_nsec;}
