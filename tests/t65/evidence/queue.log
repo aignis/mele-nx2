@@ -1,0 +1,1 @@
+PASS session cap 256 blocked writer producer_us=498 dropped=99998 capacity=131072 batches=4 drain=5

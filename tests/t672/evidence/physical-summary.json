@@ -1,0 +1,26 @@
+[
+  {
+    "run": "23ea104c058f54a55275ddf72efd26ea",
+    "config_applied_records": 0,
+    "t633_records": 0,
+    "boot_selection": [
+      "RESOLUTION BOOT profile=fixed720 targets_unverified=1"
+    ]
+  },
+  {
+    "run": "34cd233bf9abe8b2dfdd34d6a1a413e1",
+    "config_applied_records": 0,
+    "t633_records": 0,
+    "boot_selection": [
+      "RESOLUTION BOOT profile=fixed720 targets_unverified=1"
+    ]
+  },
+  {
+    "run": "472a3550c5f42379ebd183ddec444536",
+    "config_applied_records": 0,
+    "t633_records": 0,
+    "boot_selection": [
+      "RESOLUTION BOOT profile=Original targets_unverified=1"
+    ]
+  }
+]

@@ -1,0 +1,7 @@
+T672 CONFIG stage=candidate path=/app0/BioGame/CookedOrbis/Coalesced_INT.bin a=0x0000000000000000 b=0x0000000000000000
+T672 CONFIG stage=source_open path=/app0/BioGame/CookedOrbis/Coalesced_INT.bin a=0x0000000000000003 b=0x0000000000087a3c
+T672 CONFIG stage=source_read path=/app0/BioGame/CookedOrbis/Coalesced_INT.bin a=0x0000000000087a3c b=0x0000000000000000
+RESOLUTION virtual stream preserves P-D47 splash tweak
+RESOLUTION CONFIG profile=Orbis-1080 original: Enabled=TRUE UseFixedScale=FALSE FixedScreenPercentage=66.66 applied: Enabled=TRUE UseFixedScale=TRUE FixedScreenPercentage=66.67 targets_unverified=1
+T672 CONFIG stage=transformed path=/app0/BioGame/CookedOrbis/Coalesced_INT.bin a=0x0000000000087a3c b=0x0000000000087a3a
+T672 CONFIG stage=guest_delivery path=/app0/BioGame/CookedOrbis/Coalesced_INT.bin a=0x0000000000000000 b=0x0000000000000800

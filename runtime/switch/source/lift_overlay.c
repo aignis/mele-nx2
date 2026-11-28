@@ -3,6 +3,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <unistd.h>
+#include <errno.h>
 #ifdef __SWITCH__
 #include <switch.h>
 #endif
@@ -16,7 +17,7 @@ uint32_t lift_overlay_input(LiftOverlay *s,uint32_t b,uint64_t now) {
  uint32_t down=b & ~(uint32_t)s->previous; s->previous=b;
  if ((b&chord)==chord) { if (!s->chord_armed) { s->chord_start=now; s->chord_armed=1; } else if(s->chord_armed==1 && now>=s->chord_start && now-s->chord_start>=1000000000ull) { s->open=!s->open; s->chord_armed=2; } } else s->chord_armed=0;
  if(s->open) {
-  const unsigned count=s->submenu?10:6; if(s->selected>=count)s->selected=0;
+  const unsigned count=s->submenu?11:6; if(s->selected>=count)s->selected=0;
   if(down&OVERLAY_B) { if(s->submenu){s->submenu=0;s->selected=4;} else s->open=0; }
   else {
    if(down&OVERLAY_UP) s->selected=(s->selected+count-1)%count;
@@ -24,14 +25,14 @@ uint32_t lift_overlay_input(LiftOverlay *s,uint32_t b,uint64_t now) {
    if(!s->submenu && s->selected==4 && (down&(OVERLAY_A|OVERLAY_RIGHT))) {s->submenu=1;s->selected=0;}
    else if(down&(OVERLAY_LEFT|OVERLAY_RIGHT)) {
     int d=(down&OVERLAY_LEFT)?-1:1;
-    if(s->submenu) {if(s->selected==6) { unsigned v=s->config.refresh_ms; s->config.refresh_ms=d>0?(v==500?1000:v==1000?2000:500):(v==2000?1000:v==1000?500:2000); } else if((s->selected<4 || s->selected==8 || s->selected==9) && lift_overlay_diagnostic_action)lift_overlay_diagnostic_action(s->selected,d);}
+    if(s->submenu) {if(s->selected==10)s->config.resolution^=1; else if(s->selected==6) { unsigned v=s->config.refresh_ms; s->config.refresh_ms=d>0?(v==500?1000:v==1000?2000:500):(v==2000?1000:v==1000?500:2000); } else if((s->selected<4 || s->selected==8 || s->selected==9) && lift_overlay_diagnostic_action)lift_overlay_diagnostic_action(s->selected,d);}
     else if(s->selected==0) s->config.hud=(s->config.hud+3+d)%3;
     else if(s->selected==1) s->config.apm=(s->config.apm+3+d)%3;
     else if(s->selected==2) { int fps=(int)s->config.fps+d*10; if(fps<30)fps=60; if(fps>60)fps=30; s->config.fps=(unsigned)fps; s->next_frame=0; }
    } else if(down&OVERLAY_A) {
     if(s->submenu && (s->selected==5 || s->selected==7) && lift_overlay_diagnostic_action)lift_overlay_diagnostic_action(s->selected,1);
     else if(!s->submenu && s->selected==3)s->marker++;
-    else if(!s->submenu && s->selected==5){s->config=(LiftOverlayConfig){1,0,60,1000};s->next_frame=0;if(t8_diag_reset)t8_diag_reset();}
+    else if(!s->submenu && s->selected==5){s->config=(LiftOverlayConfig){1,0,60,1000,0};s->next_frame=0;if(t8_diag_reset)t8_diag_reset();}
    }
   }
   return b & ~nav;
@@ -51,33 +52,127 @@ uint64_t lift_overlay_low_ns(const LiftOverlay *s) { uint64_t v[120]; if(!s->cou
 uint64_t lift_overlay_pace(LiftOverlay *s,uint64_t now) { uint64_t period=1000000000ull/s->config.fps; if(!s->next_frame || now>s->next_frame+period) s->next_frame=now; uint64_t wait=s->next_frame>now?s->next_frame-now:0; s->next_frame+=period; return wait; }
 int lift_overlay_auto_boost(const LiftOverlay *s,uint64_t now) { return s->io_last && now>=s->io_last && now-s->io_last<1000000000ull; }
 int lift_overlay_apm_want(unsigned mode,int recent_io) { (void)recent_io; return mode==1; }
-int lift_overlay_parse(LiftOverlayConfig *c,const char *text) {
- unsigned h,a,f,r=1000; int end=0;
- if(sscanf(text,"hud=%u\napm=%u\nfps=%u%n",&h,&a,&f,&end)!=3)return 0;
- const char *tail=text+end; while(*tail=='\n' || *tail==' ' || *tail=='\r')++tail;
- if(*tail) { int used=0; if(sscanf(tail,"refresh_ms=%u%n",&r,&used)!=1)return 0; tail+=used; while(*tail=='\n'||*tail==' '||*tail=='\r')++tail; if(*tail)return 0; }
- if(h>2 || a>2 || (f!=30 && f!=40 && f!=50 && f!=60) || (r!=500 && r!=1000 && r!=2000))return 0;
- *c=(LiftOverlayConfig){h,a,f,r}; return 1;
+void lift_overlay_boot_resolution(LiftOverlay *s) { s->resolution_applied=s->config.resolution; }
+int lift_overlay_resolution_line(char *dst,size_t n,unsigned pending,unsigned applied) {
+ return snprintf(dst,n,"Resolucion < %s >\nPerfil arranque: %s\nrequiere reiniciar%s",pending?"720p fijo":"Original",applied?"720p fijo":"Original",pending!=applied?" (pendiente)":"");
 }
-int lift_overlay_format(const LiftOverlayConfig *c,char *dst,size_t n) { return snprintf(dst,n,"hud=%u\napm=%u\nfps=%u\nrefresh_ms=%u\n",c->hud,c->apm,c->fps,c->refresh_ms); }
-
-int lift_overlay_save(const LiftOverlayConfig *c,const char *path) {
- char tmp[512],buf[96]; int plen=snprintf(tmp,sizeof(tmp),"%s.tmp",path), n=lift_overlay_format(c,buf,sizeof(buf));
- if(plen<0 || (size_t)plen>=sizeof(tmp) || n<0 || (size_t)n>=sizeof(buf))return 0;
- FILE *f=fopen(tmp,"w"); if(!f)return 0;
- int ok=fwrite(buf,1,(size_t)n,f)==(size_t)n && fflush(f)==0 && fsync(fileno(f))==0;
- if(fclose(f)!=0)ok=0;
- if(ok)ok=rename(tmp,path)==0;
+int lift_overlay_parse(LiftOverlayConfig *c,const char *text) {
+ unsigned h,a,f,r=1000,res=0; int end=0;
+ if(sscanf(text,"hud=%u\napm=%u\nfps=%u%n",&h,&a,&f,&end)!=3)return 0;
+ const char *tail=text+end; while(*tail=='\n'||*tail==' '||*tail=='\r')++tail;
+ if(*tail && !strncmp(tail,"refresh_ms=",11)) {
+  int used=0;if(sscanf(tail,"refresh_ms=%u%n",&r,&used)!=1)return 0;tail+=used;
+  while(*tail=='\n'||*tail==' '||*tail=='\r')++tail;
+ }
+ if(*tail) {
+  int used=0;if(sscanf(tail,"resolution=%u%n",&res,&used)!=1)return 0;tail+=used;
+  while(*tail=='\n'||*tail==' '||*tail=='\r')++tail;
+  if(*tail)return 0;
+ }
+ if(h>2 || a>2 || (f!=30 && f!=40 && f!=50 && f!=60) || (r!=500 && r!=1000 && r!=2000) || res>1)return 0;
+ *c=(LiftOverlayConfig){h,a,f,r,res}; return 1;
+}
+int lift_overlay_format(const LiftOverlayConfig *c,char *dst,size_t n) { return snprintf(dst,n,"hud=%u\napm=%u\nfps=%u\nrefresh_ms=%u\nresolution=%u\n",c->hud,c->apm,c->fps,c->refresh_ms,c->resolution); }
+/* Single writer (overlay input thread). Never replace a destination with rename:
+ * Horizon rejects that operation. .bak remains the recovery copy across commit
+ * and readback, including a boot which itself recovered from .bak. */
+static int config_error(const char *stage,int error,unsigned rc) {
+ if(!error)error=EIO;
 #ifdef __SWITCH__
- if(ok) (void)fsdevCommitDevice("sdmc");
+ lift_overlay_log("OVERLAY CONFIG_IO stage=%s errno=%d rc=0x%08x",stage,error,rc);
+#else
+ fprintf(stderr,"OVERLAY CONFIG_IO stage=%s errno=%d rc=0x%08x\n",stage,error,rc);
 #endif
- if(!ok) (void)remove(tmp);
- return ok;
+ errno=error; return 0;
+}
+#ifndef LIFT_CONFIG_COMMIT
+#ifdef __SWITCH__
+#define LIFT_CONFIG_COMMIT() fsdevCommitDevice("sdmc")
+#else
+#define LIFT_CONFIG_COMMIT() 0u
+#endif
+#endif
+static int config_commit(const char *stage) {
+ unsigned rc=LIFT_CONFIG_COMMIT();
+ return rc?config_error(stage,EIO,rc):1;
+}
+static int config_read(LiftOverlayConfig *c,const char *path,const char *stage) {
+ FILE *f=fopen(path,"r"); if(!f)return config_error(stage,errno,0);
+ char b[160]; errno=0; size_t n=fread(b,1,sizeof(b)-1,f);
+ int error=ferror(f)?(errno?errno:EIO):!feof(f)?(errno?errno:EINVAL):0;
+ if(error)config_error(stage,error,0);
+ if(fclose(f)!=0) {int e=errno;config_error(stage,e,0);if(!error)error=e;}
+ b[n]=0;
+ if(!error && (memchr(b,0,n) || !lift_overlay_parse(c,b))) {
+  error=EINVAL;config_error(stage,error,0);
+ }
+ if(error) {errno=error;return 0;}return 1;
+}
+static int config_remove(const char *path,const char *stage) {
+ if(remove(path)==0 || errno==ENOENT)return 1;
+ return config_error(stage,errno,0);
+}
+static int config_rename(const char *from,const char *to,const char *stage) {
+ return rename(from,to)==0?1:config_error(stage,errno,0);
+}
+int lift_overlay_save(const LiftOverlayConfig *c,const char *path) {
+ char tmp[512],backup[512],buf[128]; LiftOverlayConfig old,back,check;
+ int plen=snprintf(tmp,sizeof tmp,"%s.tmp",path);
+ int blen=snprintf(backup,sizeof backup,"%s.bak",path);
+ int n=lift_overlay_format(c,buf,sizeof buf);
+ if(plen<0 || (size_t)plen>=sizeof tmp || blen<0 || (size_t)blen>=sizeof backup || n<0 || (size_t)n>=sizeof buf)
+  return config_error("paths",ENAMETOOLONG,0);
+ if(!lift_overlay_parse(&check,buf))return config_error("input",EINVAL,0);
+ int primary=config_read(&old,path,"read_primary"), pe=errno;
+ if(!primary && pe!=ENOENT && pe!=EINVAL)return 0;
+ int recovery=config_read(&back,backup,"read_backup"), be=errno;
+ if(!recovery && be!=ENOENT && be!=EINVAL)return 0;
+ /* Confirm the currently valid primary BEFORE retiring a previous backup.
+  * No rollback or cleanup ever deletes the sole known valid old config. */
+ if(primary) {
+  if(!config_commit("commit_old") || !config_read(&check,path,"verify_old"))return 0;
+  if(memcmp(&check,&old,sizeof old))return config_error("verify_old_value",EIO,0);
+  if(!config_remove(backup,"retire_backup"))return 0;
+  if(!config_rename(path,backup,"backup_primary"))return 0;
+  recovery=1;
+ } else if(pe!=ENOENT) {
+  if(!recovery)return config_error("no_valid_recovery",EINVAL,0);
+  if(!config_remove(path,"retire_invalid_primary"))return 0;
+ } else if(!recovery && be!=ENOENT) {
+  return config_error("invalid_backup",EINVAL,0);
+ }
+ FILE *f=fopen(tmp,"w"); if(!f)return config_error("open_tmp",errno,0);
+ int ok=1;
+ if(fwrite(buf,1,(size_t)n,f)!=(size_t)n)ok=config_error("write_tmp",errno,0);
+ if(ok && fflush(f)!=0)ok=config_error("flush_tmp",errno,0);
+ if(ok && fsync(fileno(f))!=0)ok=config_error("sync_tmp",errno,0);
+ int saved=errno;
+ if(fclose(f)!=0) {int e=errno;config_error("close_tmp",e,0);if(ok)saved=e;ok=0;}
+ if(!ok) {errno=saved;return 0;}
+ if(!config_read(&check,tmp,"verify_tmp"))return 0;
+ if(memcmp(&check,c,sizeof check))return config_error("verify_tmp_value",EIO,0);
+ if(!config_rename(tmp,path,"publish"))return 0;
+ ok=config_commit("commit_new");
+ if(ok)ok=config_read(&check,path,"verify_new");
+ if(ok && memcmp(&check,c,sizeof check))ok=config_error("verify_new_value",EIO,0);
+ if(ok)return 1;
+ saved=errno;
+ if(recovery) {
+  /* Keep .bak in place even if rollback or its commit fails. On restart the
+   * loader can recover it without a destructive rename over a destination. */
+  if(config_remove(path,"rollback_remove"))config_commit("commit_rollback");
+ }
+ errno=saved; return 0;
 }
 int lift_overlay_load(LiftOverlayConfig *c,const char *path) {
- FILE *f=fopen(path,"r"); if(!f)return 0; char b[128]; size_t n=fread(b,1,sizeof(b)-1,f); int ok=!ferror(f) && feof(f); fclose(f); b[n]=0;
- return ok && lift_overlay_parse(c,b);
+ LiftOverlayConfig value;
+ if(config_read(&value,path,"load_primary")) {*c=value;return 1;}
+ char backup[512];int n=snprintf(backup,sizeof backup,"%s.bak",path);
+ if(n<0 || (size_t)n>=sizeof backup)return config_error("load_paths",ENAMETOOLONG,0);
+ if(!config_read(&value,backup,"load_backup"))return 0;
+ *c=value;return 1;
 }
+
 int lift_overlay_format_change(char *out,size_t n,uint64_t ts,const char *option,unsigned old,unsigned value) {return snprintf(out,n,"OVERLAY CHANGE ts=%llu option=%s old=%u new=%u",(unsigned long long)ts,option,old,value);}
 int lift_overlay_format_mark(char *dst,size_t n,unsigned marker,uint64_t timestamp) { return snprintf(dst,n,"OVERLAY MARK tramo=%u ts=%llu",marker,(unsigned long long)timestamp); }
 #ifdef __SWITCH__
@@ -86,6 +181,7 @@ int lift_overlay_format_mark(char *dst,size_t n,unsigned marker,uint64_t timesta
 #include "lift_session.h"
 #include <time.h>
 #include <unistd.h>
+#include <errno.h>
 static FILE *g_overlay_log;
 void lift_overlay_log(const char *fmt, ...) {
  char text[512]; va_list ap; va_start(ap,fmt); int n=vsnprintf(text,sizeof(text),fmt,ap); va_end(ap); if(n<0)return;
@@ -101,6 +197,18 @@ static LiftOverlay g_present;
 static unsigned g_refresh_ms=1000;
 unsigned lift_overlay_refresh_ms(void) { return __atomic_load_n(&g_refresh_ms,__ATOMIC_ACQUIRE); }
 static unsigned g_hud=1, g_apm, g_fps=60, g_open, g_submenu, g_selected, g_marker, g_revision;
+static unsigned g_resolution_pending, g_resolution_applied, g_resolution_error, g_config_save_error;
+static const char *const config_path="sdmc:/me1/overlay.cfg";
+static void runtime_save(void) {
+ int ok=lift_overlay_save(&g_ui.config,config_path);
+ LiftOverlayConfig stored;
+ if(ok && (!lift_overlay_load(&stored,config_path) || memcmp(&stored,&g_ui.config,sizeof stored))) {errno=EIO;ok=0;}
+ int error=ok?0:errno;
+ __atomic_store_n(&g_config_save_error,!ok,__ATOMIC_RELEASE);
+ lift_overlay_log("OVERLAY CONFIG_SAVE path=%s ok=%d errno=%d pending=%u applied_boot=%u",config_path,ok,error,g_ui.config.resolution,g_resolution_applied);
+}
+void lift_overlay_resolution_result(int accepted) {__atomic_store_n(&g_resolution_error,!accepted,__ATOMIC_RELEASE);}
+unsigned lift_overlay_resolution_mode(void) {return g_resolution_applied;}
 static unsigned g_apm_rc, g_apm_active=3;
 static uint64_t g_io_bytes, g_last_frame, g_low, g_frame;
 static unsigned g_present_lock;
@@ -110,8 +218,13 @@ static uint64_t runtime_now(void) { struct timespec t; clock_gettime(CLOCK_MONOT
 void lift_overlay_runtime_init(void) {
  lift_overlay_init(&g_ui); lift_overlay_init(&g_present);
  char path[512]; if(lift_session_path(path,sizeof(path),"overlay.log")) g_overlay_log=fopen(path,"a");
- LiftOverlayConfig c; if(lift_overlay_load(&c,"sdmc:/me1/overlay.cfg")) g_ui.config=c;
+ LiftOverlayConfig c; int loaded=lift_overlay_load(&c,config_path); int load_error=loaded?0:errno; if(loaded) g_ui.config=c;
+ lift_overlay_log("OVERLAY CONFIG_LOAD path=%s ok=%d errno=%d resolution=%u",config_path,loaded,load_error,g_ui.config.resolution);
  g_ui.config.apm=0;
+ lift_overlay_boot_resolution(&g_ui);
+ g_resolution_applied=g_ui.resolution_applied;
+ __atomic_store_n(&g_resolution_pending,g_ui.config.resolution,__ATOMIC_RELEASE);
+ lift_overlay_log("RESOLUTION BOOT profile=%s targets_unverified=1",g_resolution_applied?"fixed720":"Original");
  __atomic_store_n(&g_refresh_ms,g_ui.config.refresh_ms,__ATOMIC_RELEASE); __atomic_store_n(&g_hud,g_ui.config.hud,__ATOMIC_RELEASE); __atomic_store_n(&g_apm,g_ui.config.apm,__ATOMIC_RELEASE); __atomic_store_n(&g_fps,g_ui.config.fps,__ATOMIC_RELEASE);
 }
 uint32_t lift_overlay_runtime_input(uint32_t b,uint64_t now) {
@@ -121,15 +234,17 @@ uint32_t lift_overlay_runtime_input(uint32_t b,uint64_t now) {
  __atomic_store_n(&g_open,g_ui.open,__ATOMIC_RELEASE); __atomic_store_n(&g_submenu,g_ui.submenu,__ATOMIC_RELEASE); __atomic_store_n(&g_selected,g_ui.selected,__ATOMIC_RELEASE); __atomic_store_n(&g_marker,g_ui.marker,__ATOMIC_RELEASE);
  if(memcmp(&old,&g_ui.config,sizeof(old))) {
   __atomic_store_n(&g_refresh_ms,g_ui.config.refresh_ms,__ATOMIC_RELEASE); __atomic_store_n(&g_hud,g_ui.config.hud,__ATOMIC_RELEASE); __atomic_store_n(&g_apm,g_ui.config.apm,__ATOMIC_RELEASE); __atomic_store_n(&g_fps,g_ui.config.fps,__ATOMIC_RELEASE);
+  __atomic_store_n(&g_resolution_pending,g_ui.config.resolution,__ATOMIC_RELEASE);
   char change[160];
+  if(old.resolution!=g_ui.config.resolution){lift_overlay_format_change(change,sizeof change,now,"Resolucion_requiere_reiniciar",old.resolution,g_ui.config.resolution);lift_overlay_log("%s applied_boot=%u",change,g_resolution_applied);}
   if(old.refresh_ms!=g_ui.config.refresh_ms){lift_overlay_format_change(change,sizeof change,now,"Refresco_monitor_ms",old.refresh_ms,g_ui.config.refresh_ms);lift_overlay_log("%s",change);}
   if(old.hud!=g_ui.config.hud){lift_overlay_format_change(change,sizeof change,now,"Monitor",old.hud,g_ui.config.hud);lift_overlay_log("%s",change);}
   if(old.apm!=g_ui.config.apm){lift_overlay_format_change(change,sizeof change,now,"Energia",old.apm,g_ui.config.apm);lift_overlay_log("%s",change);}
   if(old.fps!=g_ui.config.fps){lift_overlay_format_change(change,sizeof change,now,"Limite",old.fps,g_ui.config.fps);lift_overlay_log("%s",change);}
-  (void)lift_overlay_save(&g_ui.config,"sdmc:/me1/overlay.cfg");
+  runtime_save();
  }
  if(was_open && was_submenu && (selected<4 || selected==8 || selected==9) && (down&(OVERLAY_LEFT|OVERLAY_RIGHT)) && lift_overlay_diagnostic_line) {char newdiag[128]={0};lift_overlay_diagnostic_line(selected,newdiag,sizeof newdiag);lift_overlay_log("OVERLAY CHANGE ts=%llu option=Avanzado_%u old=%s new=%s",(unsigned long long)now,selected,olddiag,newdiag);}
- if(was_open && !was_submenu && selected==5 && (down&OVERLAY_A)) {lift_overlay_log("OVERLAY RESET_DEFAULTS ts=%llu",(unsigned long long)now); (void)lift_overlay_save(&g_ui.config,"sdmc:/me1/overlay.cfg");}
+ if(was_open && !was_submenu && selected==5 && (down&OVERLAY_A)) {lift_overlay_log("OVERLAY RESET_DEFAULTS ts=%llu",(unsigned long long)now); runtime_save();}
  if(marker!=g_ui.marker) { char msg[96]; lift_overlay_format_mark(msg,sizeof(msg),g_ui.marker,now); lift_overlay_log("%s",msg); }
  return out;
 }
@@ -180,15 +295,18 @@ void lift_overlay_get_hud_lines(char *dst,size_t n) {
  if(open) {
   extern uint64_t lift_overlay_clk_gpu_mhz(void);
   snprintf(dst,n,"Menu rapido\nFPS %.1f %.1fms GPU %lluMHz BAT %s",frame?1000000000.0/(double)frame:0.0,(double)frame/1000000.0,(unsigned long long)gpu_clock,bat);
-  unsigned sel=__atomic_load_n(&g_selected,__ATOMIC_RELAXED), sub=__atomic_load_n(&g_submenu,__ATOMIC_RELAXED); char rows[10][128]={{0}};
+  unsigned sel=__atomic_load_n(&g_selected,__ATOMIC_RELAXED), sub=__atomic_load_n(&g_submenu,__ATOMIC_RELAXED); char rows[11][128]={{0}};
   if(!sub){snprintf(rows[0],128,"Monitor < %s >",mode==0?"Oculto":mode==1?"Basico":"Completo");snprintf(rows[1],128,"Energia < %s > rc %08x",apm==0?"Normal":apm==1?"Alto":"Carga",rc);snprintf(rows[2],128,"Limite FPS < %u >",fps);snprintf(rows[3],128,"Marcar tramo [A]");snprintf(rows[4],128,"Avanzado >");snprintf(rows[5],128,"Por defecto [A]");}
   else {static const char *names[]={"Espera GPU","Control texturas","Refresco compute","Limpieza memoria","Shaders color","Volcar informe [A]"};for(unsigned i=0;i<6;i++){char val[96]={0};if(i<5 && lift_overlay_diagnostic_line)lift_overlay_diagnostic_line(i,val,sizeof val);snprintf(rows[i],128,"%s %s",names[i],val);}}
   if(sub)snprintf(rows[6],128,"Refresco del monitor < %s s >",lift_overlay_refresh_ms()==500?"0,5":lift_overlay_refresh_ms()==2000?"2":"1");
   if(sub){char val[96]={0};if(lift_overlay_diagnostic_line)lift_overlay_diagnostic_line(7,val,sizeof val);snprintf(rows[7],128,"Capturar progreso GPU [A] %s",val);}
   if(sub && lift_overlay_diagnostic_line)lift_overlay_diagnostic_line(8,rows[8],128);
   if(sub && lift_overlay_diagnostic_line)lift_overlay_diagnostic_line(9,rows[9],128);
+  if(sub)lift_overlay_resolution_line(rows[10],128,__atomic_load_n(&g_resolution_pending,__ATOMIC_ACQUIRE),g_resolution_applied);
   size_t used=strlen(dst);if(used<n)snprintf(dst+used,n-used,"\n%s",sub?"Avanzado":"Opciones");
-  for(unsigned i=0;i<(sub?10u:6u);i++){used=strlen(dst);if(used<n)snprintf(dst+used,n-used,"\n%c %s",sel==i?'>':' ',rows[i]);}
+  for(unsigned i=0;i<(sub?11u:6u);i++){used=strlen(dst);if(used<n)snprintf(dst+used,n-used,"\n%c %s",sel==i?'>':' ',rows[i]);}
+  if(__atomic_load_n(&g_config_save_error,__ATOMIC_ACQUIRE)){used=strlen(dst);if(used<n)snprintf(dst+used,n-used,"\nERROR config no guardada; reintente cambio");}
+  if(sub && __atomic_load_n(&g_resolution_error,__ATOMIC_ACQUIRE)){used=strlen(dst);if(used<n)snprintf(dst+used,n-used,"\nERROR perfil rechazado; ver log");}
  }
 }
 void lift_overlay_sample_system(void) {

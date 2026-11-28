@@ -86,7 +86,7 @@ void me1_log(const char *s, uint64_t v) { (void)s; (void)v; }
 void me1_puts(const char *s) { (void)s; }
 void me1_yield(void) {}
 unsigned me1_trace_budget;
-int me1_math_dispatch(const char *n, const uint64_t *a, uint64_t *r, uint64_t g) { (void)n; (void)a; (void)r; (void)g; return 0; }
+int me1_math_dispatch_frame(const char *n, const uint64_t *a, uint64_t *r, uint64_t g, LiftHleResult *f) { (void)n; (void)a; (void)r; (void)g; (void)f; return 0; }
 int me1_current_slot(void) { return 0; }
 int me1_thread_create(uint64_t fn, uint64_t arg) { (void)fn; (void)arg; return -1; }
 int me1_thread_join(int idx) { (void)idx; return 0; }
@@ -764,6 +764,10 @@ static void wpf_trace(const char *fn, uint64_t fmt, uint64_t out) {
 #define ME1_HOST_ROOT "V:/masseffect/UP0006-CUSA19500_00-METR000000000000-A0100-V0100/ME1/"
 #endif
 static int64_t sh_call(uint64_t op, uint64_t *block) {
+#if defined(ME1_RESOLUTION_FIOS_TEST)
+    extern int64_t resolution_test_sh_call(uint64_t, uint64_t *);
+    return resolution_test_sh_call(op,block);
+#else
 #if defined(__aarch64__)
     register uint64_t x0 __asm__("x0") = op;
     register uint64_t x1 __asm__("x1") = (uint64_t)block;
@@ -772,6 +776,7 @@ static int64_t sh_call(uint64_t op, uint64_t *block) {
 #else
     (void)op; (void)block;
     return -1;
+#endif
 #endif
 }
 
@@ -942,8 +947,80 @@ static int fios_find(const char *p) {
     fios_open_diag("fios_find", ~0ull);
     return -1;
 }
+/* T626: pin selection at runtime boot; original mode never opens/transforms the
+ * archive here. FIOS owns this cache under its existing service lock. Both path
+ * stat and FH operations use the same serialized bytes, including shifted offsets.
+ * Two bounded buffers avoid using the guest heap or retaining a host FILE handle.
+ */
+#include "lift_resolution_config.h"
+#include "lift_resolution_log.h"
+extern unsigned lift_overlay_resolution_mode(void) __attribute__((weak));
+static unsigned resolution_hud_status;
+unsigned lift_resolution_hud_status(void) { return __atomic_load_n(&resolution_hud_status,__ATOMIC_ACQUIRE); }
+extern void lift_overlay_resolution_result(int accepted) __attribute__((weak));
+static uint8_t resolution_input[LIFT_RESOLUTION_MAX], resolution_output[LIFT_RESOLUTION_MAX];
+static int resolution_cache_state; /* 0 unread, 1 valid, -1 rejected */
+static uint64_t resolution_cache_size;
+static int fios_resolution_expected_path(const char *path) {
+    const char *expected="BioGame/CookedOrbis/Coalesced_INT.bin";
+    uint64_t n=0,m=0;while(path[n])n++;while(expected[m])m++;
+    if(n<m || (n>m && path[n-m-1]!='/' && path[n-m-1]!=0x5c))return 0;
+    for(uint64_t i=0;i<m;i++) {
+        int ch=path[n-m+i];if(ch==0x5c)ch='/';
+        if(fios_lower(ch)!=fios_lower(expected[i]))return 0;
+    }
+    return 1;
+}
+static int fios_resolution_file(const char *path) {
+    if(!lift_overlay_resolution_mode || !lift_overlay_resolution_mode() ||
+       !fios_suffix(path,"Coalesced_INT.bin"))return 0;
+    static unsigned resolution_candidate_logged;
+    if(!resolution_candidate_logged){resolution_candidate_logged=1;lift_resolution_trace("candidate",path,0,0);}
+    if(!fios_resolution_expected_path(path))goto fail;
+    if(resolution_cache_state)return resolution_cache_state;
+    {
+        int64_t fd=sh_open(path), size;
+        if(fd<0)goto fail;
+        size=sh_flen(fd);
+        lift_resolution_trace("source_open",path,(uint64_t)fd,(uint64_t)size);
+        if(size<=0 || size>LIFT_RESOLUTION_MAX){sh_close(fd);goto fail;}
+        uint64_t got=0;
+        while(got<(uint64_t)size) {
+            uint64_t n=sh_read(fd,resolution_input+got,(uint64_t)size-got);
+            if(!n){sh_close(fd);goto fail;}got+=n;
+        }
+        sh_close(fd);
+        lift_resolution_trace("source_read",path,got,0);
+        size_t out=0,legal=0x77442u;
+        if(!resolution_rewrite(resolution_input,(size_t)size,resolution_output,sizeof resolution_output,&out,&legal))goto fail;
+        /* Preserve the existing P-D47 splash tweak in the immutable stream.
+         * Mapping comes from serialization, so reordered fields/UTF lengths do
+         * not turn a disk offset into an unrelated virtual offset. */
+        if(legal<out && out-legal>=4 && resolution_output[legal]=='1' &&
+           !resolution_output[legal+1] && resolution_output[legal+2]=='5' && !resolution_output[legal+3]) {
+            resolution_output[legal]='0';resolution_output[legal+2]='1';
+            lift_resolution_line("RESOLUTION virtual stream preserves P-D47 splash tweak\n");
+        }
+        resolution_cache_size=out;resolution_cache_state=1;
+        __atomic_store_n(&resolution_hud_status,1,__ATOMIC_RELEASE);
+        if(lift_overlay_resolution_result)lift_overlay_resolution_result(1);
+        lift_resolution_line("RESOLUTION CONFIG profile=Orbis-1080 original: Enabled=TRUE UseFixedScale=FALSE FixedScreenPercentage=66.66 applied: Enabled=TRUE UseFixedScale=TRUE FixedScreenPercentage=66.67 targets_unverified=1\n");
+        lift_resolution_trace("transformed",path,(uint64_t)size,out);
+
+        return 1;
+    }
+fail:
+    resolution_cache_state=-1;
+    __atomic_store_n(&resolution_hud_status,2,__ATOMIC_RELEASE);
+    if(lift_overlay_resolution_result)lift_overlay_resolution_result(0);
+    lift_resolution_line("RESOLUTION ERROR incompatible Coalesced_INT/profile or read failure; refusing fixed-720 configuration\n");
+    return -1;
+}
+
 /* size of a file (table or host), or -1 */
 static int64_t fios_size_of(const char *p) {
+    int vr=fios_resolution_file(p);
+    if(vr)return vr>0?(int64_t)resolution_cache_size:-1;
     int f = fios_find(p);
     if (f >= 0) return (int64_t)fios_files[f].size;
     int64_t z = fl_file_size(p);
@@ -957,10 +1034,14 @@ static int64_t fios_size_of(const char *p) {
 static int fios_is_dir(const char *p) { return fl_is_dir(p); }
 static int fios_open_path(const char *p) {
     if (!p) return -1;
+    int vr=fios_resolution_file(p);
+    if(vr<0)return -3;
     int f = fios_find(p);
+    if(vr>0)f=-2; /* dedicated immutable virtual stream */
     fios_open_diag("fios_find result", (uint64_t)(int64_t)f);
     int64_t fd = -1, size;
-    if (f >= 0) size = (int64_t)fios_files[f].size;
+    if(f==-2)size=(int64_t)resolution_cache_size;
+    else if (f >= 0) size = (int64_t)fios_files[f].size;
     else {
         fd = sh_open(p);
         fios_open_diag("sh_open", (uint64_t)fd);
@@ -990,15 +1071,18 @@ static int fios_open_path(const char *p) {
     return -2;
 }
 static int fios_handle_ok(int h) { return h > 0 && h < FIOS_MAXH && fios_handles[h].used; }
+static unsigned resolution_delivery_logged;
 static uint64_t fios_hread(int h, uint64_t pos, uint64_t buf, uint64_t len) {
     fios_handle *fh = &fios_handles[h];
     if (pos >= fh->size || !len) return 0;
     if (len > fh->size - pos) len = fh->size - pos;
     if (!gok(buf, len)) return 0;
     uint8_t *dst = (uint8_t *)(void *)(guest + buf);
-    if (fh->file >= 0) {
-        const uint8_t *src = fios_files[fh->file].data + pos;
+    if (fh->file >= 0 || fh->file == -2) {
+        const uint8_t *src = fh->file==-2 ? resolution_output+pos : fios_files[fh->file].data + pos;
         for (uint64_t i = 0; i < len; i++) dst[i] = src[i];
+        if(fh->file==-2 && !resolution_delivery_logged)
+            { resolution_delivery_logged=1; lift_resolution_trace("guest_delivery",fh->tail,pos,len); }
         return len;
     }
     if (sh_seek(fh->shfd, pos) != 0) return 0;
@@ -1024,6 +1108,7 @@ static unsigned fios_read_traced;   /* reset on every open: first reads of each 
 #define COALESCED_LEGAL_OFF 0x77442ull
 static int coalesced_patch_logged;
 static void fios_patch_coalesced(int h, uint64_t pos, uint64_t dst, uint64_t n) {
+    if (fios_handles[h].file == -2) return; /* virtual FString offsets differ */
     if (coalesced_patch_logged || !fios_suffix(fios_handles[h].tail, "Coalesced_INT.bin")) return;
     if (pos > COALESCED_LEGAL_OFF || pos + n < COALESCED_LEGAL_OFF + 4) return;
     uint64_t at = dst + (COALESCED_LEGAL_OFF - pos);
@@ -3357,8 +3442,9 @@ static LiftMutex *service_lock(const char *name) {
  if(!name) return 0;
 #if ME1_IO_HLE_ROUTED
  /* The generated platform shim delegates these families to io_lock (rank 4).
+  * Audio3d owns its state mutex and may enter AudioOut/IO4 during init/push/close.
   * The bare fallback still needs its misc lock when routing is absent. */
- if(str_eq(name,"localeconv") || str_pref(name,"scePad") || str_pref(name,"sceUserService") || str_pref(name,"sceAudioOut") || str_pref(name,"sceIme"))return 0;
+ if(str_eq(name,"localeconv") || str_pref(name,"scePad") || str_pref(name,"sceUserService") || str_pref(name,"sceAudioOut") || str_pref(name,"sceAudio3d") || str_pref(name,"sceIme"))return 0;
 #endif
  if(str_pref(name,"sceFios")) return &fios_lock;
  if(str_pref(name,"scePthreadMutex") || str_pref(name,"pthread_mutex_") ||

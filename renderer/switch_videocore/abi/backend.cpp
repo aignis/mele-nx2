@@ -1,4 +1,39 @@
 #include "t8_diag_switches.h"
+#ifndef T8B_SUBMIT_TEST
+#include "t633_resolution_measure.h"
+#include "t8_hud_measurements.h"
+extern "C" unsigned lift_resolution_hud_status(void) __attribute__((weak));
+namespace {
+std::mutex hud_measurement_mutex;
+T8HudMeasurements hud_measurement_cache;
+uint64_t hud_sample_ns{}, hud_publish_ns{};
+void PublishHudPass() {
+ const auto& c=T633::collector;
+ std::lock_guard lock(hud_measurement_mutex);
+ if(c.count && c.samples[0].views) {
+  const auto& p=c.samples[0]; const auto& v=p.viewport[0];
+  hud_measurement_cache.scene_width=uint32_t(v.effective_w);
+  hud_measurement_cache.scene_height=uint32_t(v.effective_h);
+  hud_measurement_cache.scene_origin=3; // bounded first pass, never inferred scene
+  hud_measurement_cache.draw_ordinal=p.ordinal; hud_sample_ns=p.ns;
+  hud_measurement_cache.valid|=T8HudScene;
+ }
+}
+}
+extern "C" int t8_hud_measurements_snapshot(T8HudMeasurements* out) {
+ if(!out || out->size!=sizeof(*out) || out->version!=1)return 0;
+ std::lock_guard lock(hud_measurement_mutex); *out=hud_measurement_cache;
+ const auto now=T8::Profile::Now();
+ out->sample_age_ms=hud_sample_ns?(now-hud_sample_ns)/1000000:0;
+ if(!hud_sample_ns || now-hud_sample_ns>15000000000ull)out->valid&=~T8HudScene;
+ if(!hud_publish_ns || now-hud_publish_ns>3000000000ull)out->valid&=~31u;
+ out->config_status=lift_resolution_hud_status?lift_resolution_hud_status():0;
+ out->requested_height=lift_overlay_resolution_mode && lift_overlay_resolution_mode()?720:0;
+ if(out->requested_height)out->valid|=T8HudRequested;
+ return 1;
+}
+
+#endif
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Initial synchronous backend: callers retain FIFO ownership; no hidden frame queue.
 #ifdef T8B_SUBMIT_TEST
@@ -489,6 +524,8 @@ extern "C" int lift_vc_present(uint32_t index,uint64_t flip_arg){
   output_buffer(c,index,"present",true);
   VideoCore::DirtyScanner::Counters dc{};
   run_on_gpu(c,[&]{auto& scanner=c.rasterizer->GetDirtyScanner();dc=scanner.TakeFlipCounters();scanner.AdvanceFrame();
+   PublishHudPass();
+   T633::Flush();
 #ifdef __SWITCH__
    T487::FrameBoundary(*c.scheduler,*c.instance);
 #endif
@@ -507,6 +544,27 @@ extern "C" int lift_vc_present(uint32_t index,uint64_t flip_arg){
 #else
   cp_frame_ns=T8::Profile::cp.exchange(0);
 #endif
+  {
+   std::lock_guard lock(hud_measurement_mutex);
+   auto& h=hud_measurement_cache; h.frames=1; h.valid&=~31u;
+#ifdef __SWITCH__
+   if(cp_handle && previous_handle==cp_handle && cp_frame_ns) {h.cp_cpu_ns=cp_frame_ns;h.valid|=T8HudCpCpu;}
+#endif
+#ifdef __SWITCH__
+   static uint32_t old_guest_handle=0;static uint64_t old_guest_ticks=0;
+   const auto gh=lift_2c0_role_handle(LIFT_2C0_GUEST);u64 gt=0;
+   if(gh && R_SUCCEEDED(svcGetInfo(&gt,InfoType_ThreadTickCount,gh,TickCountInfo_Total))) {
+    if(gh==old_guest_handle && gt>=old_guest_ticks) {h.guest_cpu_ns=armTicksToNs(gt-old_guest_ticks);h.valid|=T8HudGuestCpu;}
+    old_guest_handle=gh;old_guest_ticks=gt;
+   } else {old_guest_handle=0;old_guest_ticks=0;}
+#endif
+   // Existing asynchronous timestamp totals describe completed submissions, not frames.
+   static uint64_t old_gpu=0,old_submits=0;
+   const auto gn=T8::Profile::gpu_ns.load(), gs=T8::Profile::gpu_ts_submits.load();
+   h.gpu_submits=gs-old_submits;h.gpu_elapsed_ns=gn-old_gpu;
+   if(h.gpu_submits)h.valid|=T8HudGpuElapsed;
+   old_gpu=gn;old_submits=gs;hud_publish_ns=now;
+  }
   T8::Profile::snapshots.Publish(LiftVcProfile{1,f,cp_frame_ns,
    T8::Profile::scan.exchange(0),T8::Profile::upload.exchange(0),wait_gpu_idle_ns.exchange(0)+finish_ns.exchange(0)+wait_idle_ns.exchange(0),
    T8::Profile::finish.exchange(0),api_fail.exchange(0),api_wait.exchange(0),

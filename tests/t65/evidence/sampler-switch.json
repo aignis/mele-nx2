@@ -1,0 +1,20 @@
+{
+  "rc": 0,
+  "command": [
+    "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+    "-I/home/icasula/e3-t65-async-resolution/runtime/bare",
+    "-D__SWITCH__",
+    "-D__SWITCH2__",
+    "-DLIFT_VIDEOCORE",
+    "-DLIFT_GFX",
+    "-mcpu=cortex-a78c+crypto",
+    "-mtp=soft",
+    "-I/opt/devkitpro/libnx/include",
+    "-I/home/icasula/e3-t65-async-resolution/runtime/switch/source",
+    "-c",
+    "/home/icasula/e3-t65-async-resolution/runtime/switch/source/lift_nro_io.c",
+    "-o",
+    "/home/icasula/e3-t65-async-resolution/out/t65/switch/lift_nro_io.o"
+  ],
+  "stderr": ""
+}

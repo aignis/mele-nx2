@@ -1,0 +1,14 @@
+{
+  "base": "1122cc84deef4a0e7a8c3ce43625f6be3db1f310",
+  "dependencies": [
+    "b5f0df11f5118831144eafc5c3358848d9d7c3ec",
+    "78a95f83230df998ded3fe1b7c5b248a48a1d925"
+  ],
+  "change": "024d849164344fedb8cb0b35a4dc698fac85c896",
+  "excluded": [
+    "audio70",
+    "recovery69",
+    "gate67"
+  ],
+  "scope": "reader/override and HUD diagnostics; no resolution change and no fixed720 scale accreditation"
+}

@@ -1,0 +1,19 @@
+{
+  "base": "35e00341",
+  "tree": "/home/icasula/e3-t633-resolution-measure",
+  "switch": "/home/icasula/e3-t633-switch2",
+  "pc": "/home/icasula/e3-t633-validation",
+  "comparison": "Original -> fixed720 -> Original requires three process boots; align same scene/pass via guest_address, attachment slot, sizes and begin ordinal; applied_boot is configuration selection, not proof of target reduction",
+  "scope": "PC frozen Original captures only. CPU bounds test covers allocated1080/render720 and boot 0/1/0. No physical Switch or actual guest720 replay. Effective extent is viewport/scissor/render-area intersection, not fragment or geometry coverage. Sample cap 16 distinct states per collection window; dropped shapes counted; a window opens every >=5s and is flushed at next existing present CP callback. No per-draw IO/GPU query/wait.",
+  "sources": {
+    "renderer/switch_videocore/include/t633_resolution_measure.h": "d25624c11c54ca0798d2c3dd944f27b7846931a6ed4275449284a0fa860f4ff0",
+    "renderer/switch_videocore/nro32/src/video_core/renderer_vulkan/vk_rasterizer.cpp": "9e78eabdf76dcf4186ee25d139bd4518faca750dcde745ac3a109dc7f57f32dc",
+    "renderer/switch_videocore/abi/backend.cpp": "db473e4306ffe997cf8f80802ab67b1283c748c614fd5339c05699c390257562"
+  },
+  "depfiles": {
+    "/home/icasula/e3-t633-pc/rasterizer.cpp.d": "572f80c8b0ff1031f6edd2473d8f5669eaecc33302f02ddf82fabf948e3065bd",
+    "/home/icasula/e3-t633-pc/backend.cpp.d": "b9a7285f8acaac900b976281c0bf0bbd8e451578a53e7b2bb1378f3b1fbf1936",
+    "/home/icasula/e3-t633-switch2/vk_rasterizer-1.d": "abf935e6ed8fbe1117587e10e26a162976ad246fe507a6c6e55c8a4cb1f22270",
+    "/home/icasula/e3-t633-switch2/backend-1.d": "79335e2ed53adf97fb0bb883658ea81b45992971ac7120118d11368743152725"
+  }
+}

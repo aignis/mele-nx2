@@ -6,6 +6,7 @@
 #include "hle_call.h"
 #ifdef ME1_AUDIO
 #include "lift_audio_diag.h"
+#include "lift_audio_timing.h"
 #endif
 #include "lift_wait_graph.h"
 #include "lift_hle_observer_impl.h"
@@ -232,6 +233,7 @@ static void host_shim_hit_inner(const void *shim, uint64_t site, LiftHleCall *ca
     static _Thread_local unsigned short nc_flags[4096];
 #ifdef ME1_AUDIO
     static _Thread_local unsigned short nc_audio[4096];
+    static _Thread_local unsigned char nc_audio_timing[4096];
 #endif
     unsigned h = (unsigned)((site >> 4) ^ (site >> 16)) & 4095u;
     const char *name;
@@ -241,6 +243,7 @@ static void host_shim_hit_inner(const void *shim, uint64_t site, LiftHleCall *ca
         name = resolve_name(shim, site, &nid);
 #ifdef ME1_AUDIO
         nc_audio[h] = (unsigned short)lift_audio_import_index(name);
+        nc_audio_timing[h] = (unsigned char)lift_audio_timing_op(name);
 #endif
         fl = 0;
 #ifdef ME1_AUDIO
@@ -267,6 +270,7 @@ static void host_shim_hit_inner(const void *shim, uint64_t site, LiftHleCall *ca
     }
 #ifdef ME1_AUDIO
     const unsigned audio_index = nc_audio[h];
+    const unsigned audio_timing_op = nc_audio_timing[h];
 #endif
 #ifdef LIFT_HLE_OBSERVER
     lift_hle_observer_resolve(me1_current_slot(), !name ? LIFT_HLE_UNRESOLVED :
@@ -322,6 +326,10 @@ static void host_shim_hit_inner(const void *shim, uint64_t site, LiftHleCall *ca
     int vc_capture = lift_vc_bridge_capture_submit(name, A, guest, LIFT_GUEST_SIZE);
     if (vc_capture < 0) { fprintf(stderr, "LIFT_VC_CAPTURE_FAILED %s\n", name); call->result.value = (uint64_t)-1; return; }
 #endif
+#ifdef ME1_AUDIO
+    LiftAudioTiming audio_timing;
+    if(audio_timing_op)lift_audio_timing_dispatch_begin(&audio_timing,(unsigned)A[5],audio_timing_op,site);
+#endif
     if (fl & (F_MEMCPY | F_MEMSET | F_MEMMOVE)) {
         /* same semantics as the bare shims (range check on both sides, then the native ARM64 routine) without
          * walking the name chains of heap/videoout/equeue/libm/libc first */
@@ -348,6 +356,7 @@ static void host_shim_hit_inner(const void *shim, uint64_t site, LiftHleCall *ca
         else call->result.value = hle_dispatch_frame(name, A, &call->result);
     }
 #ifdef ME1_AUDIO
+    if(audio_timing_op)lift_audio_timing_dispatch_end(&audio_timing);
     if (audio_index) lift_audio_import_record(audio_index,call->result.value);
     if(fl & F_AUDIO_EVENT) lift_audio_diag_lifecycle(name,site,A,call->result.value);
 #endif

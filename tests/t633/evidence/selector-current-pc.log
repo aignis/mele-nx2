@@ -1,0 +1,65 @@
+T8B_ABI init result=0
+T8B_ABI register_buffers result=0
+T8B_ABI submit_gfx result=0
+T633 batch timestamp_ns=123983268600779 samples=16 skipped_full=51 effective=viewport_scissor_renderarea_intersection_not_fragment_coverage
+T633 sample=0 timestamp_ns=123977499048107 draw=1 applied_boot=Original render_area=0,0,1920,1080 layers=1 colors=0 views=1
+T633 sample=0 attachment=depth slot=0 guest_address=7acd0000 guest_pitch_height=2048x1152 guest_hint=1920x1080 guest_image=1920x1080 vk_allocation=1920x1080 view_mip=0 view_extent=1920x1080 view_layers=1
+T633 sample=0 viewport=0 vk_viewport=0.000,1080.000,1920.000,-1080.000 vk_scissor=0,0,1920,1080 effective_extent=1920.000,1080.000 effective_pixels=2073600
+T633 sample=1 timestamp_ns=123977657183434 draw=9 applied_boot=Original render_area=0,0,1920,1080 layers=1 colors=3 views=1
+T633 sample=1 attachment=color slot=0 guest_address=7cb68000 guest_pitch_height=1920x1088 guest_hint=1920x1080 guest_image=1920x1080 vk_allocation=1920x1080 view_mip=0 view_extent=1920x1080 view_layers=1
+T633 sample=1 attachment=color slot=2 guest_address=7f408000 guest_pitch_height=1920x1088 guest_hint=1920x1080 guest_image=1920x1080 vk_allocation=1920x1080 view_mip=0 view_extent=1920x1080 view_layers=1
+T633 sample=1 attachment=depth slot=0 guest_address=7acd0000 guest_pitch_height=2048x1152 guest_hint=1920x1080 guest_image=1920x1080 vk_allocation=1920x1080 view_mip=0 view_extent=1920x1080 view_layers=1
+T633 sample=1 viewport=0 vk_viewport=0.000,1080.000,1920.000,-1080.000 vk_scissor=0,0,1920,1080 effective_extent=1920.000,1080.000 effective_pixels=2073600
+T633 sample=2 timestamp_ns=123977841341234 draw=17 applied_boot=Original render_area=0,0,16384,16384 layers=1 colors=0 views=1
+T633 sample=2 viewport=0 vk_viewport=0.000,1080.000,1920.000,-1080.000 vk_scissor=0,0,1920,1080 effective_extent=1920.000,1080.000 effective_pixels=2073600
+T633 sample=3 timestamp_ns=123979757286610 draw=18 applied_boot=Original render_area=0,0,1280,1280 layers=1 colors=1 views=1
+T633 sample=3 attachment=depth slot=0 guest_address=80e68000 guest_pitch_height=1280x1280 guest_hint=1280x1280 guest_image=1280x1280 vk_allocation=1280x1280 view_mip=0 view_extent=1280x1280 view_layers=1
+T633 sample=3 viewport=0 vk_viewport=0.000,1280.000,1280.000,-1280.000 vk_scissor=0,0,1280,1280 effective_extent=1280.000,1280.000 effective_pixels=1638400
+T633 sample=4 timestamp_ns=123979763289268 draw=19 applied_boot=Original render_area=0,0,1280,1280 layers=1 colors=1 views=1
+T633 sample=4 attachment=depth slot=0 guest_address=80e68000 guest_pitch_height=1280x1280 guest_hint=1280x1280 guest_image=1280x1280 vk_allocation=1280x1280 view_mip=0 view_extent=1280x1280 view_layers=1
+T633 sample=4 viewport=0 vk_viewport=5.000,1275.000,1270.000,-1270.000 vk_scissor=5,5,1270,1270 effective_extent=1270.000,1270.000 effective_pixels=1612900
+T633 sample=5 timestamp_ns=123979767058928 draw=25 applied_boot=Original render_area=0,0,16384,16384 layers=1 colors=0 views=1
+T633 sample=5 viewport=0 vk_viewport=0.000,1280.000,1280.000,-1280.000 vk_scissor=0,0,1280,1280 effective_extent=1280.000,1280.000 effective_pixels=1638400
+T633 sample=6 timestamp_ns=123979769826206 draw=26 applied_boot=Original render_area=0,0,1920,1080 layers=1 colors=1 views=1
+T633 sample=6 attachment=depth slot=0 guest_address=7acd0000 guest_pitch_height=2048x1152 guest_hint=1920x1080 guest_image=1920x1080 vk_allocation=1920x1080 view_mip=0 view_extent=1920x1080 view_layers=1
+T633 sample=6 viewport=0 vk_viewport=0.000,1080.000,1920.000,-1080.000 vk_scissor=0,0,1920,1080 effective_extent=1920.000,1080.000 effective_pixels=2073600
+T633 sample=7 timestamp_ns=123979776597437 draw=33 applied_boot=Original render_area=0,0,1920,1080 layers=1 colors=1 views=1
+T633 sample=7 attachment=color slot=0 guest_address=7d9b0000 guest_pitch_height=1920x1088 guest_hint=1920x1080 guest_image=1920x1080 vk_allocation=1920x1080 view_mip=0 view_extent=1920x1080 view_layers=1
+T633 sample=7 attachment=depth slot=0 guest_address=7acd0000 guest_pitch_height=2048x1152 guest_hint=1920x1080 guest_image=1920x1080 vk_allocation=1920x1080 view_mip=0 view_extent=1920x1080 view_layers=1
+T633 sample=7 viewport=0 vk_viewport=0.000,1080.000,1920.000,-1080.000 vk_scissor=0,0,1920,1080 effective_extent=1920.000,1080.000 effective_pixels=2073600
+T633 sample=8 timestamp_ns=123979794138585 draw=34 applied_boot=Original render_area=0,0,1920,1080 layers=1 colors=1 views=1
+T633 sample=8 attachment=color slot=0 guest_address=7cb68000 guest_pitch_height=1920x1088 guest_hint=1920x1080 guest_image=1920x1080 vk_allocation=1920x1080 view_mip=0 view_extent=1920x1080 view_layers=1
+T633 sample=8 attachment=depth slot=0 guest_address=7acd0000 guest_pitch_height=2048x1152 guest_hint=1920x1080 guest_image=1920x1080 vk_allocation=1920x1080 view_mip=0 view_extent=1920x1080 view_layers=1
+T633 sample=8 viewport=0 vk_viewport=0.000,1080.000,1920.000,-1080.000 vk_scissor=0,0,1920,1080 effective_extent=1920.000,1080.000 effective_pixels=2073600
+T633 sample=9 timestamp_ns=123980744706941 draw=68 applied_boot=Original render_area=0,0,960,540 layers=1 colors=1 views=1
+T633 sample=9 attachment=color slot=0 guest_address=7fc08000 guest_pitch_height=1024x640 guest_hint=960x540 guest_image=960x540 vk_allocation=960x540 view_mip=0 view_extent=960x540 view_layers=1
+T633 sample=9 attachment=depth slot=0 guest_address=7b840000 guest_pitch_height=1024x640 guest_hint=960x540 guest_image=960x540 vk_allocation=960x540 view_mip=0 view_extent=960x540 view_layers=1
+T633 sample=9 viewport=0 vk_viewport=0.000,540.000,960.000,-540.000 vk_scissor=0,0,960,540 effective_extent=960.000,540.000 effective_pixels=518400
+T633 sample=10 timestamp_ns=123980754773872 draw=69 applied_boot=Original render_area=0,0,1920,1080 layers=1 colors=1 views=1
+T633 sample=10 attachment=color slot=0 guest_address=7efc8000 guest_pitch_height=1920x1152 guest_hint=1920x1080 guest_image=1920x1080 vk_allocation=1920x1080 view_mip=0 view_extent=1920x1080 view_layers=1
+T633 sample=10 viewport=0 vk_viewport=0.000,1080.000,1920.000,-1080.000 vk_scissor=0,0,1920,1080 effective_extent=1920.000,1080.000 effective_pixels=2073600
+T633 sample=11 timestamp_ns=123980795042924 draw=70 applied_boot=Original render_area=0,0,1920,1080 layers=1 colors=1 views=1
+T633 sample=11 attachment=color slot=0 guest_address=7cb68000 guest_pitch_height=1920x1088 guest_hint=1920x1080 guest_image=1920x1080 vk_allocation=1920x1080 view_mip=0 view_extent=1920x1080 view_layers=1
+T633 sample=11 viewport=0 vk_viewport=0.000,1080.000,1920.000,-1080.000 vk_scissor=0,0,1920,1080 effective_extent=1920.000,1080.000 effective_pixels=2073600
+T633 sample=12 timestamp_ns=123980800985609 draw=71 applied_boot=Original render_area=0,0,1920,1080 layers=1 colors=2 views=1
+T633 sample=12 attachment=color slot=0 guest_address=7cb68000 guest_pitch_height=1920x1088 guest_hint=1920x1080 guest_image=1920x1080 vk_allocation=1920x1080 view_mip=0 view_extent=1920x1080 view_layers=1
+T633 sample=12 attachment=depth slot=0 guest_address=7acd0000 guest_pitch_height=2048x1152 guest_hint=1920x1080 guest_image=1920x1080 vk_allocation=1920x1080 view_mip=0 view_extent=1920x1080 view_layers=1
+T633 sample=12 viewport=0 vk_viewport=0.000,1080.000,1920.000,-1080.000 vk_scissor=0,0,1920,1080 effective_extent=1920.000,1080.000 effective_pixels=2073600
+T633 sample=13 timestamp_ns=123980814432159 draw=79 applied_boot=Original render_area=0,0,1920,1080 layers=1 colors=2 views=1
+T633 sample=13 attachment=color slot=0 guest_address=7cb68000 guest_pitch_height=1920x1088 guest_hint=1920x1080 guest_image=1920x1080 vk_allocation=1920x1080 view_mip=0 view_extent=1920x1080 view_layers=1
+T633 sample=13 attachment=color slot=1 guest_address=7efc8000 guest_pitch_height=1920x1152 guest_hint=1920x1080 guest_image=1920x1080 vk_allocation=1920x1080 view_mip=0 view_extent=1920x1080 view_layers=1
+T633 sample=13 attachment=depth slot=0 guest_address=7acd0000 guest_pitch_height=2048x1152 guest_hint=1920x1080 guest_image=1920x1080 vk_allocation=1920x1080 view_mip=0 view_extent=1920x1080 view_layers=1
+T633 sample=13 viewport=0 vk_viewport=0.000,1080.000,1920.000,-1080.000 vk_scissor=0,0,1920,1080 effective_extent=1920.000,1080.000 effective_pixels=2073600
+T633 sample=14 timestamp_ns=123981988246390 draw=80 applied_boot=Original render_area=0,0,960,540 layers=1 colors=2 views=1
+T633 sample=14 attachment=color slot=0 guest_address=80550000 guest_pitch_height=1024x576 guest_hint=960x540 guest_image=960x540 vk_allocation=960x540 view_mip=0 view_extent=960x540 view_layers=1
+T633 sample=14 attachment=color slot=1 guest_address=809e0000 guest_pitch_height=1024x576 guest_hint=960x540 guest_image=960x540 vk_allocation=960x540 view_mip=0 view_extent=960x540 view_layers=1
+T633 sample=14 viewport=0 vk_viewport=0.000,540.000,960.000,-540.000 vk_scissor=0,0,960,540 effective_extent=960.000,540.000 effective_pixels=518400
+T633 sample=15 timestamp_ns=123982003759487 draw=81 applied_boot=Original render_area=0,0,960,540 layers=1 colors=2 views=1
+T633 sample=15 attachment=color slot=0 guest_address=7e6c0000 guest_pitch_height=1024x576 guest_hint=960x540 guest_image=960x540 vk_allocation=960x540 view_mip=0 view_extent=960x540 view_layers=1
+T633 sample=15 attachment=color slot=1 guest_address=7eb40000 guest_pitch_height=1024x576 guest_hint=960x540 guest_image=960x540 vk_allocation=960x540 view_mip=0 view_extent=960x540 view_layers=1
+T633 sample=15 viewport=0 vk_viewport=0.000,540.000,960.000,-540.000 vk_scissor=0,0,960,540 effective_extent=960.000,540.000 effective_pixels=518400
+T8B_ABI present result=0
+T8B_ABI present result=0
+T8B_ABI present result=0
+T171_CACHE hit=0 absent=0 identity=0 size=0 io_error=0 read_bytes=0 write_ok=0 write_failed=0
+T8B_ABI shutdown returned

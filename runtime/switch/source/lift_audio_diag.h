@@ -15,7 +15,7 @@ enum AudioDiagCounter { AD_OPEN, AD_OPEN_FALLBACK, AD_OUTPUT, AD_OUTPUTS, AD_DRA
  AD_DROP_BACKEND, AD_ERRORS, AD_BLOCKS, AD_INPUT_NONZERO, AD_CONVERTED_NONZERO, AD_INIT, AD_CLOSE, AD_SETVOLUME, AD_COUNT };
 enum AudioDiagBackend { AB_UNDERRUN, AB_REBUFFER, AB_RESUME, AB_POP_FRAMES,
  AB_ZERO_FRAMES, AB_INITIAL_ZERO_FRAMES, AB_APPEND, AB_APPEND_NONZERO, AB_RELEASE,
- AB_ERRORS, AB_COUNT };
+ AB_ERRORS, AB_DEVICE_SAMPLES, AB_DEVICE_PCM_SAMPLES, AB_COUNT };
 typedef struct { uint64_t count[AD_COUNT]; uint32_t format, frequency, frames; } AudioDiagPort;
 typedef struct { AudioDiagPort port[AUDIO_DIAG_PORTS]; uint64_t backend[AB_COUNT];
  uint64_t audio3d[AUDIO_DIAG_3D]; uint32_t state, last_error, last_error_site; } AudioDiagSnapshot;
@@ -41,11 +41,11 @@ void lift_audio_diag_snapshot(AudioDiagSnapshot *out);
 /* Consumer-owned, zero-initialized cursor. Do not copy/reset while in use.
  * Only this reader's nonblocking gate is held during the sink callback; never
  * invoke the reader with producer/backend/runtime locks held. No new I/O here. */
-typedef struct { uint64_t last_ms, batch; unsigned busy, started; uint64_t event_seq; } AudioDiagReader;
+typedef struct { uint64_t last_ms, batch; unsigned busy, started; uint64_t event_seq; uint64_t timing_ms; unsigned timing_started; } AudioDiagReader;
 #define AUDIO_DIAG_SCHEMA 1u
 #define AUDIO_DIAG_PERIOD_MS 1000u
 #define AUDIO_DIAG_LINE_BYTES 24576u
-#define AUDIO_DIAG_MAX_LINES (3u + AUDIO_DIAG_PORTS + AUDIO_DIAG_3D + 32u)
+#define AUDIO_DIAG_MAX_LINES (3u + AUDIO_DIAG_PORTS + AUDIO_DIAG_3D + 32u + 34u + 38u)
 typedef void (*AudioDiagSink)(void *context,const char *line);
 /* Returns 1 for one emitted batch, 0 for not due/busy/backward clock, -1 for
  * invalid arguments. Null sink does not consume the cadence. Caller supplies

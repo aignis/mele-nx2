@@ -46,8 +46,10 @@ int main(void){uint8_t mem[65536]={0};me1_io_reset();assert(call("sceAudioOutIni
  backend_fail=1;uint64_t y=call("sceAudioOutOpen",mem,0,0,0,256,48000,1);unsigned ys=(unsigned)y&65535u;
  lift_audio_diag_snapshot(&before);assert(call("sceAudioOutOutput",mem,y,0x5000,0,0,0,0)==256);lift_audio_diag_snapshot(&after);
  assert(after.port[ys].count[AD_DROP_BACKEND]==before.port[ys].count[AD_DROP_BACKEND]+256 && after.port[ys].count[AD_ACCEPTED]==before.port[ys].count[AD_ACCEPTED] && after.port[ys].count[AD_OPEN_FALLBACK]>0);
- uint64_t args[38]={0},ret=0x1234;assert(!me1_io_hle("sceAudio3dPortPush",args,mem,sizeof mem,&ret) && ret==0x1234);assert(!me1_io_hle("sceAudio3dPortPush",args,mem,sizeof mem,&ret));
+ uint64_t args[38]={0},ret=0x1234;assert(me1_io_hle("sceAudio3dPortPush",args,mem,sizeof mem,&ret) && ret==0x80ea0007);assert(me1_io_hle("sceAudio3dPortPush",args,mem,sizeof mem,&ret));
  lift_audio_diag_snapshot(&after);assert(after.audio3d[7]==2);
  lift_audio_diag_snapshot(&before);assert(call("sceAudioOutOutputs",mem,0x20000000u,1,0,0,0,0)==ME1_AUDIO_ERROR_INVALID_POINTER);lift_audio_diag_snapshot(&after);assert(after.port[0].count[AD_ERRORS]==before.port[0].count[AD_ERRORS] && after.port[AUDIO_DIAG_OTHER].count[AD_ERRORS]==before.port[AUDIO_DIAG_OTHER].count[AD_ERRORS]+1);
  puts("AUDIO_DIAG_HLE_SILENCE_DROP_BACKEND_3D_PASS");
  assert(call("sceAudioOutClose",mem,h,0,0,0,0,0)==0);puts("AUDIO_HLE_PASS");return 0;}
+
+unsigned lift_audio_submit_checked_port(unsigned p,const void *s,unsigned n,unsigned f,const int32_t *v){lift_audio_submit_port(p,s,n,f,v);return n;}
