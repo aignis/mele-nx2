@@ -5,6 +5,7 @@
 #include "lift_audio_core.h"
 #include "lift_audio_diag.h"
 #include "lift_audio_cadence.h"
+#include "lift_audio_timing.h"
 #include <switch.h>
 #include <malloc.h>
 #include <stdio.h>
@@ -178,14 +179,20 @@ unsigned lift_audio_submit_checked_port(unsigned port,const void *input,unsigned
         lift_audio_diag_block(port,samples,n,format,grain);
         int accepted=0;
         while(active()) {
+            int timing_full=0;
             if (mutexTryLock(&producer_mutex)) {
                 int queued=active() && lift_audio_ring_push(&ring[port],grain);
                 mutexUnlock(&producer_mutex);
                 if (queued) {accepted=1;break;}
+                timing_full=1;
                 if(active())lift_audio_cadence_retry(port,1);
             }
             else lift_audio_cadence_retry(port,0);
-            if (active()) pause_producer();
+            if (active()) {
+                uint64_t timing_wait=lift_audio_cadence_ns();
+                pause_producer();
+                lift_audio_timing_wait(port,timing_full,timing_wait,lift_audio_cadence_ns());
+            }
         }
         if(!accepted)break;
         lift_audio_diag_add(port,AD_ACCEPTED,n);

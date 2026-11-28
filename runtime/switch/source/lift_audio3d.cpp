@@ -2,6 +2,7 @@
 #include "lift_audio3d.h"
 #include "lift_hle_io.h"
 #include "lift_audio_cadence.h"
+#include "lift_audio_timing.h"
 #include "lift_audio3d_upstream.inc"
 #include <limits>
 
@@ -21,9 +22,16 @@ s32 sceAudioOutClose(s32 h){return io("sceAudioOutClose",(u32)h);}
 // All library state transitions are serialized. Device calls never hold io_lock.
 // Upstream's per-port recursive mutex remains internal to its queue operations.
 static std::mutex audio3d_mutex;
+struct AudioTimingScope {
+ LiftAudioTiming fallback{},*timing;
+ AudioTimingScope(const char *name,unsigned port):timing(lift_audio_timing_hle_begin(&fallback,port,lift_audio_timing_op(name))){}
+ ~AudioTimingScope(){lift_audio_timing_hle_end(timing);}
+};
 extern "C" int me1_audio3d_hle(const char *name,const uint64_t *a,uint8_t *g,uint64_t size,uint64_t *ret) {
  using namespace Libraries::Audio3d;
+ AudioTimingScope timing(name,(unsigned)a[5]);
  std::lock_guard guard(audio3d_mutex);
+ lift_audio_timing_locked(timing.timing);
  const u64 x=a[5],y=a[4],z=a[3],w=a[2],v=a[10];
  auto match=[&](const char *n){return std::strcmp(name,n)==0;};
  auto valid=[&](u64 off,u64 len){return g && off && off<size && len<=size-off;};
