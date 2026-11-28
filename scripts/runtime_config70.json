@@ -1,0 +1,6 @@
+{
+  "reference": "/home/icasula/e2-t735-nro70-audio-observable/runtime/switch/build-70-audio-observable-ME1/70-audio-observable-ME1-nx2.elf",
+  "reference_sha256": "7948e73e9361a27603f8e54924f980e1f507774953f23dc3a114a7ad38933404",
+  "hle_fingerprint": "36326c79f03094fb05ad540477416df888be638a675ed179e5812fa7deb99c9c",
+  "policy": "70 exact3e9e0ba6; six-core call sites plus HLE initialization"
+}
