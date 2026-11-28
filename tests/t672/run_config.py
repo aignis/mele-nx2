@@ -2,11 +2,10 @@ from pathlib import Path
 import ctypes,hashlib,json,shutil,subprocess,sys,tempfile
 r=Path(__file__).resolve().parents[2];out=Path(sys.argv[1]).resolve();out.mkdir(parents=True,exist_ok=True)
 real=Path(sys.argv[2]);data=real.read_bytes();assert hashlib.sha256(data).hexdigest()=="5c79bde2e405ba73381ad286b63f167f9ab8b75f5c38c2b5647c8c4282aa361a"
-# Only this temporary copy receives the shared-file patch. Production remains untouched.
+# Copy integrated production source so tests do not mutate the worktree.
 with tempfile.TemporaryDirectory(prefix="t672-config-") as tmp:
  t=Path(tmp)
  for d in ["runtime/bare","runtime/switch/source","tests/t626"]:shutil.copytree(r/d,t/d)
- subprocess.run(["patch","-p1","-i",str(r/"tests/t672/pending-libc-shims.patch")],cwd=t,check=True)
  wrapper=t/"parser.c";wrapper.write_text('#include "'+str(t/'runtime/bare/lift_resolution_config.h')+'"\nint transform(const unsigned char*s,size_t n,unsigned char*d,size_t c,size_t*o){return resolution_rewrite(s,n,d,c,o,0);}')
  subprocess.run(["cc","-shared","-fPIC",str(wrapper),"-o",str(t/"parser.so")],check=True)
  lib=ctypes.CDLL(str(t/"parser.so"));lib.transform.argtypes=[ctypes.c_void_p,ctypes.c_size_t,ctypes.c_void_p,ctypes.c_size_t,ctypes.POINTER(ctypes.c_size_t)]
@@ -25,5 +24,5 @@ with tempfile.TemporaryDirectory(prefix="t672-config-") as tmp:
    assert text.count("stage=guest_delivery")==1
   if name=="error":assert "RESOLUTION ERROR" in text and "stage=guest_delivery" not in text
   rows.append({"mode":name,"log":str(logs[0]),"sha256":hashlib.sha256(logs[0].read_bytes()).hexdigest()})
- (out/"result.json").write_text(json.dumps({"scope":"Pending patch on disposable source; real archive through production FIOS HLE size/stat/open/read/pread/seek, LIFT_GFX=1 stdout discarded diag=0; not final NRO or physical measurement","runs":rows,"compile":cmd},indent=2))
+ (out/"result.json").write_text(json.dumps({"scope":"Integrated source; real archive through production FIOS HLE size/stat/open/read/pread/seek, LIFT_GFX=1 stdout discarded diag=0; not final NRO or physical measurement","runs":rows,"compile":cmd},indent=2))
  print("PASS real Coalesced FIOS transformed/delivered + rejected ERROR; LIFT_GFX=1 diag=0 stdout discarded")

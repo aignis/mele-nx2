@@ -1,0 +1,29 @@
+{
+  "scope": "Integrated source; real archive through production FIOS HLE size/stat/open/read/pread/seek, LIFT_GFX=1 stdout discarded diag=0; not final NRO or physical measurement",
+  "runs": [
+    {
+      "mode": "applied",
+      "log": "/home/icasula/e3-t672-integrated-config/applied/00000000000000000000000000000672/00000000000000010000000000000002/t8-telemetry.log",
+      "sha256": "3f305639cb23b06c4553323f9e4496c765d1d49dbee26bcc9d70909a29202424"
+    },
+    {
+      "mode": "error",
+      "log": "/home/icasula/e3-t672-integrated-config/error/00000000000000000000000000000672/00000000000000010000000000000002/t8-telemetry.log",
+      "sha256": "aa0859394812b54f1c813364fc2d8454e7faeea205425ffb94daffb277fa41f1"
+    }
+  ],
+  "compile": [
+    "cc",
+    "-DLIFT_GFX=1",
+    "-D_GNU_SOURCE",
+    "-std=c11",
+    "-O2",
+    "-pthread",
+    "/tmp/t672-config-zn1cgkhq/tests/t626/fios.c",
+    "/tmp/t672-config-zn1cgkhq/runtime/switch/source/lift_overlay.c",
+    "/tmp/t672-config-zn1cgkhq/runtime/switch/source/lift_session.c",
+    "-Wno-stringop-overflow",
+    "-o",
+    "/tmp/t672-config-zn1cgkhq/fios"
+  ]
+}
