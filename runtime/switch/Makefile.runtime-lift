@@ -117,7 +117,7 @@ APP_AUTHOR := me1-sw2
 APP_VERSION := 1.0
 include $(DEVKITPRO)/libounce/switch2_rules
 ARCH := $(SWITCH2_CPU) -mtp=soft -fPIE
-CFLAGS := -g -Wall -Wextra -O2 -ffunction-sections $(ARCH) $(DEFINES)
+CFLAGS := -g -Wall -Wextra -O2 -ffunction-sections $(ARCH) $(DEFINES) $(RUNTIME_RECIPE_FLAGS)
 CFLAGS += $(INCLUDE) -I$(ROOT)/runtime/bare -I$(ROOT)/runtime/bare -D__SWITCH__ -DME1_NRO_FILELIST -DLIFT_STOP=$(STOP) -DLIFT_FAULT=$(FAULT) -DLIFT_NAME=$(TARGET) -DLIFT_TRACE_FULL=$(TRACE_FULL) -DLIFT_TRACE_RING=$(if $(filter 1,$(NORING)),0,1)
 LDFLAGS = -specs=$(DEVKITPRO)/libnx/switch.specs $(LINK_GC_FLAG) -g $(ARCH) -Wl,-Map,$(TARGET).map
 LIBS := -lkaihen -lvulkan -lnx

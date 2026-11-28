@@ -13,7 +13,9 @@ for folder in ['out/lift-gen','out/codex-imports/final','out/pd3-gen']:
   assert sha(p)==sha(q);inputs[str(p)]=sha(p)
 targets=['sw_trampoline.o','bare_dispatch_guest.o','bare_guest_call.o','sw_threads_asm.o','bare_bink_yield.o','bare_oodle_hle.o','lift_spin_yield.o','guest_context_asm.o','guest_context.o','lift_threads.o','sw_libc_shims.o','sw_libm_shims.o','lift_dispatch.o']
 env=dict(os.environ,DEVKITPRO='/opt/devkitpro',DEVKITA64='/opt/devkitpro/devkitA64');env['PATH']='/opt/devkitpro/tools/bin:/opt/devkitpro/devkitA64/bin:'+env['PATH']
-cmd=['make','-B','-j4','-C',str(b),'-f',str(r/'runtime/switch/Makefile.runtime-lift-gfx'),'TOPDIR='+str(r/'runtime/switch'),'ROOT='+str(r),'BARE_ROOT='+str(r),'VPATH='+':'.join(map(str,[r/'runtime/switch/source',r/'runtime/bare',r/'out/lift-gen'])),'DEPSDIR='+str(b),'GFX_BACKEND=videocore','IO_HLE=1','ME1_AUDIO=1','ME1_NATIVE_2CORE=1','NORING=1','DEFINES=-MD -DLIFT_NOLOG -DME1_FAST_HLE=1 -DLIFT_CONTEXT_ASSERT -include /home/icasula/e1-t823-context77/runtime/bare/guest_context_abi.h',*targets]
+cmd=['make','-B','-j4','-C',str(b),'-f',str(r/'runtime/switch/Makefile.runtime-lift-gfx'),'TOPDIR='+str(r/'runtime/switch'),'ROOT='+str(r),'BARE_ROOT='+str(r),'VPATH='+':'.join(map(str,[r/'runtime/switch/source',r/'runtime/bare',r/'out/lift-gen'])),'DEPSDIR='+str(b),'GFX_BACKEND=videocore','IO_HLE=1','ME1_AUDIO=1','ME1_NATIVE_2CORE=1','NORING=1','HEAP=1','T73_SIX_CORE=1','RUNTIME_RECIPE_FLAGS=-MD -DLIFT_NOLOG -DME1_FAST_HLE=0 -DLIFT_CONTEXT_ASSERT -DLIFT_RECIPE_HEAP=$(HEAP) -include '+str(r/'runtime/bare/guest_context_abi.h')+' -include '+str(r/'tests/runtime_recipe/config.h'),*targets]
+cmd.insert(-len(targets),'CC='+str(r/'tests/runtime_recipe/compiler.py'))
+env['LIFT_RECIPE_AUDIT']=str(out/'compiler-audit')
 (out/'runtime-command.json').write_text(json.dumps(cmd,indent=2))
 with (out/'runtime-build.log').open('w') as log:x=subprocess.run(cmd,env=env,stdout=log,stderr=log)
 assert x.returncode==0,str(out/'runtime-build.log')
