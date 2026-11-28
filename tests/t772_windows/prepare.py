@@ -46,6 +46,8 @@ s=s.replace('  struct Region','  t800_va("after_vulkan_before_mapping");\n  stru
 p.write_text(s)
 from t850_generate import apply as apply_t850
 apply_t850(harness,ROOT)
+from t852_generate import apply as apply_t852
+apply_t852(harness)
 # Restore exactly the cache/HUD boundary used with the T420 harness commit, avoiding current session dependencies.
 for name in ['t8_guest_memory.h','t8_cache_io.h','t8_fps_hud.h','t8_frame_profile.h','t8_invalidation_queue.h','t8_shutdown_guard.h']:
  rel='renderer/switch_videocore/include/'+name
@@ -63,6 +65,7 @@ shutil.copy2(ORIGINAL.parent/'adapter/renderer/replay/capture.h',dest/'capture.h
 # No guest CPU is executed; the only main is the capture/ABI test.
 p=UP/'CMakeLists.txt';s=(ORIGINAL/'CMakeLists.txt').read_text();s=s.replace('    src/main.cpp\n','    "${ME1_T772_HARNESS}/main.cpp"\n    "${ME1_T772_HARNESS}/backend.cpp"\n    "${ME1_T772_HARNESS}/readback.cpp"\n')
 s+='\ntarget_include_directories(shadps4 BEFORE PRIVATE "${ME1_T772_HARNESS}" "${ME1_T772_ROOT}" "${ME1_T772_ROOT}/renderer/switch_videocore/abi")\ntarget_compile_definitions(shadps4 PRIVATE T8B_NATIVE_DIAGNOSTICS)\n'
+s+='\ntarget_link_options(shadps4 PRIVATE "/MAP")\n'
 p.write_text(s)
 # Submodule .git points into Linux; pin the prebuilt dependency to its preserved revision.
 p=UP/'externals/ffmpeg-core/CMakeLists.txt';s=(ORIGINAL/'externals/ffmpeg-core/CMakeLists.txt').read_text();needle='# Download prebuilt ffmpeg';s=s.replace(needle,'set(FFMPEG_GIT_SHA "94dde08")\n'+needle);p.write_text(s)
