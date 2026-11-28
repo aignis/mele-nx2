@@ -1,0 +1,4 @@
+T84_ROLE tid=435255 role=guest slot=-1 cpu=1 seq=31 seed=101 point=hle_enter
+HOST_SAMPLE n=1 slot=-1 blocks_main=0 blocks_workers=0 host_pc=0x4281b0 x19=0x97b7a40 x26=0x97b7a20 x27=0x4000007ff800 x28=0x99b25f0
+HOST_SAMPLE n=2 slot=-1 blocks_main=0 blocks_workers=0 host_pc=0x44cd90 x19=0x99902f8 x26=0x4000007ff600 x27=0x4000007ff590 x28=0x99b25f0
+HOST_SAMPLE n=3 slot=-1 blocks_main=0 blocks_workers=0 host_pc=0x45c768 x19=0x0 x26=0x0 x27=0x2faf480 x28=0x2faf49c

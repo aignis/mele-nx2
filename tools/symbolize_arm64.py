@@ -18,12 +18,12 @@ def read_at(f, offset, count, total):
     if len(data) != count: raise ValueError('ELF changed or truncated during read')
     return data
 
-def symbolize(path, addresses):
+def read_elf_symbols(path):
     with Path(path).open('rb') as f:
         f.seek(0, 2); total = f.tell()
         h = read_at(f, 0, 64, total)
         if h[:6] != b'\x7fELF\x02\x01': raise ValueError('requires little-endian ELF64')
-        if struct.unpack_from('<HH', h, 16) != (2, 183): raise ValueError('requires executable AArch64 ELF')
+        if struct.unpack_from('<HH', h, 16) not in ((2, 183), (3, 183)): raise ValueError('requires executable AArch64 ELF')
         offset = struct.unpack_from('<Q', h, 40)[0]
         stride, count = struct.unpack_from('<HH', h, 58)
         if stride != 64 or not count: raise ValueError('unsupported section table')
@@ -39,6 +39,11 @@ def symbolize(path, addresses):
     if not tables: raise ValueError('ELF has no static symbols; use unstripped build')
     digest = hashlib.sha256()
     for syms, strings in tables: digest.update(syms); digest.update(strings)
+    return sections, tables, digest.hexdigest()
+
+def symbolize(path, addresses):
+    sections, tables, digest_hex = read_elf_symbols(path)
+    count = len(sections)
     def symbols():
         for syms, strings in tables:
             for name, info, other, index, value, size in struct.iter_unpack('<IBBHQQ',syms):
@@ -80,7 +85,7 @@ def symbolize(path, addresses):
             pc = int(item['host_pc'],16)
             if value <= pc and value >= int(item.get('host_block','0'),16):
                 item.update(guest_block=hex(block),host_block=hex(value),host_block_offset=hex(pc-value))
-    return dict(format='me1-sw2.arm64-symbolization',version=1,elf=str(Path(path).resolve()),symbol_tables_sha256=digest.hexdigest(),addresses=results,
+    return dict(format='me1-sw2.arm64-symbolization',version=1,elf=str(Path(path).resolve()),symbol_tables_sha256=digest_hex,addresses=results,
                 precision='guest_block is a label, not the exact x86 instruction at the ELR')
 
 def decode_esr(esr):

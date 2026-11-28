@@ -29,8 +29,13 @@ class Tests(unittest.TestCase):
     def test_known_addresses(self):
         with tempfile.TemporaryDirectory() as tmp:
             p=Path(tmp);(p/'input.S').write_text(SOURCE)
-            clang=shutil.which('clang') or 'C:/Program Files/LLVM/bin/clang.exe'
-            subprocess.run([clang,'--target=aarch64-none-elf','-nostdlib','-fuse-ld=lld','-Wl,-Ttext=0x40000000','-Wl,-e,_fn_0x100',str(p/'input.S'),'-o',str(p/'input.elf')],check=True,capture_output=True)
+            clang=shutil.which('clang')
+            if not clang and shutil.which('aarch64-linux-gnu-as'):
+                subprocess.run(['aarch64-linux-gnu-as',str(p/'input.S'),'-o',str(p/'input.o')],check=True,capture_output=True)
+                subprocess.run(['aarch64-linux-gnu-ld','-Ttext=0x40000000','-e','_fn_0x100',str(p/'input.o'),'-o',str(p/'input.elf')],check=True,capture_output=True)
+            else:
+                clang=clang or 'C:/Program Files/LLVM/bin/clang.exe'
+                subprocess.run([clang,'--target=aarch64-none-elf','-nostdlib','-fuse-ld=lld','-Wl,-Ttext=0x40000000','-Wl,-e,_fn_0x100',str(p/'input.S'),'-o',str(p/'input.elf')],check=True,capture_output=True)
             r=m.symbolize(p/'input.elf',[0x40000000,0x40000008,0x4000000c,0x40000010,0x3fffffff,0x80000000])['addresses']
             self.assertEqual(r[0]['guest_block'],'0x100')
             self.assertEqual(r[1]['guest_block'],'0x105')
