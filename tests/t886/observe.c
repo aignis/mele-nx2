@@ -10,10 +10,11 @@
 #include <pthread.h>
 #include <stdatomic.h>
 #include <string.h>
+static int passive;
 static uint64_t seed,hang_at;static _Atomic uint64_t sequence;
 static _Atomic unsigned gate;static _Thread_local uint64_t local_calls;static _Thread_local int guest_seen;
 static uint64_t mix(uint64_t x){x^=x>>30;x*=UINT64_C(0xbf58476d1ce4e5b9);x^=x>>27;x*=UINT64_C(0x94d049bb133111eb);return x^(x>>31);}
-__attribute__((constructor)) static void configure(void){const char*s=getenv("T84_SEED");seed=s?strtoull(s,0,0):0;s=getenv("T84_HANG_AT");hang_at=s?strtoull(s,0,0):0;dprintf(1,"T84_CONFIG seed=%llu hang_at=%llu\n",(unsigned long long)seed,(unsigned long long)hang_at);}
+__attribute__((constructor)) static void configure(void){const char*mode=getenv("T84_MODE");if(mode&&strcmp(mode,"passive")&&strcmp(mode,"perturb")){dprintf(2,"Invalid T84_MODE\n");abort();}passive=mode&&!strcmp(mode,"passive");dprintf(1,"T84_MODE mode=%s\n",passive?"passive":"perturb");const char*s=getenv("T84_SEED");seed=s?strtoull(s,0,0):0;s=getenv("T84_HANG_AT");hang_at=s?strtoull(s,0,0):0;dprintf(1,"T84_CONFIG seed=%llu hang_at=%llu\n",(unsigned long long)seed,(unsigned long long)hang_at);}
 extern int me1_current_slot(void);
 static void perturb(const char*point){
  uint64_t n=atomic_fetch_add_explicit(&sequence,1,memory_order_relaxed)+1,v=mix(seed+n);
@@ -21,6 +22,7 @@ static void perturb(const char*point){
  if((++local_calls==1)||(is_guest&&!guest_seen)||(local_calls%8192==0))dprintf(1,"T84_ROLE tid=%ld role=%s slot=%d cpu=%d seq=%llu seed=%llu point=%s\n",syscall(SYS_gettid),is_guest?"guest":"host_sync",is_guest?me1_current_slot():-999,sched_getcpu(),(unsigned long long)n,(unsigned long long)seed,point);
  if(is_guest)guest_seen=1;
  if(hang_at && n>=hang_at){dprintf(1,"T84_INJECTED_HANG seed=%llu seq=%llu tid=%ld\n",(unsigned long long)seed,(unsigned long long)n,syscall(SYS_gettid));for(;;){struct timespec t={0,100000000};nanosleep(&t,0);}}
+ if(passive)return;
  /* Serializing this bank-only decision is itself a lock boundary. Never hold
   * it across real HLE (which can switch cooperative fibers). */
  if((v&4095)==0){while(atomic_exchange_explicit(&gate,1,memory_order_acquire))sched_yield();

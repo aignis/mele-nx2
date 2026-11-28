@@ -6,6 +6,8 @@ sys.path.insert(0,str(ROOT/'tests/t899'))
 from integrate import space
 p=argparse.ArgumentParser(description=__doc__)
 p.add_argument('--protocol',type=Path,required=True);p.add_argument('--out',type=Path,required=True)
+p.add_argument('--build',type=Path,default=ROOT/'out/t899/integration-03/build/build.json')
+p.add_argument('--passive',action='store_true')
 p.add_argument('--execute',action='store_true')
 p.add_argument('--window-t914-released',action='store_true')
 a=p.parse_args()
@@ -21,6 +23,10 @@ plan=dict(protocol_path=str(a.protocol.resolve()),protocol_sha256=sha(frozen),pa
  order=['AB','BA','AB','BA'],window=[30,150],reference='72 exact 885e9288',fast_hle=1,seed=101,affinity=[0,1],
  collector='T899 unchanged',replay=False,temporal_traces=False,
  gain_claim=False,equivalence_claim=False,posthoc_thresholds=False)
+if a.passive:
+ identity_file=a.build.resolve().parent/'frozen-identity.json'
+ for item in json.loads(identity_file.read_text())['files']:assert sha(item['path'])==item['sha256'],item['path']
+ plan.update(t84_mode='passive',build_manifest=str(a.build.resolve()),build_manifest_sha256=sha(a.build),frozen_identity_sha256=sha(identity_file))
 plan_path=a.out/'plan.json'
 if plan_path.exists():assert json.loads(plan_path.read_text())==plan
 else:plan_path.write_text(json.dumps(plan,indent=2))
@@ -32,7 +38,8 @@ while True:
  try:fcntl.flock(bank,fcntl.LOCK_EX|fcntl.LOCK_NB);break
  except BlockingIOError:print('WAIT_BANK',flush=True);time.sleep(5)
 space()
-manifest=ROOT/'out/t899/integration-03/build/build.json'
+manifest=a.build
+if a.passive:assert json.loads(manifest.read_text()).get('t84_mode')=='passive'
 b=json.loads(manifest.read_text())
 assert b['corpus_count']==466 and '885e9288' in b['profile']
 for path,expected in [(b['binary'],b['binary_sha256']),(b['image'],b['image_sha256'])]:
@@ -94,6 +101,9 @@ for pair in range(len(results)+1,5):
  if any(x['conflicts'] for x in summary['runs']):raise RuntimeError('exclusivity violation; retained attempt')
  for case in [target/'1',target/'2']:
   command=json.loads((case/'command.json').read_text())
+  if a.passive:
+   assert 'T84_MODE=passive' in command
+   assert 'T84_PERTURB' not in (case/'qemu.log').read_text()
   assert 'ME1_FAST_HLE=1' in command
   assert not any('T907_' in x or 'T911_' in x or 'ME1_SAMPLE_MS=' in x or x=='-g' for x in command)
   assert not any(tag in (case/'qemu.log').read_text() for tag in ['T907_TIME','T911_OBS','HOST_SAMPLE'])
