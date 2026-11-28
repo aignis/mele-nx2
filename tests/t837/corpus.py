@@ -1,4 +1,4 @@
-"""Build 466 isolated78 objects from hash-accredited70 inputs; permanent is read-only."""
+"""Build 466 isolated79 objects from hash-accredited70 inputs; permanent is read-only."""
 from pathlib import Path
 import sys,json,hashlib,subprocess,concurrent.futures,collections
 r=Path(__file__).resolve().parents[2];sys.path.insert(0,str(r/'tools'))
@@ -37,5 +37,5 @@ if __name__=='__main__':
  (out/'corpus.json').write_text(json.dumps(rows,indent=2))
  assert len(rows)==466
  (out/'switch-corpus.rsp').write_text(''.join(x['candidate']+'\n' for x in rows))
- (out/'recipe.json').write_text(json.dumps({'base':'3e9e0ba68012b6058c02e7ce074ce2d8174004e4','flags':flags,'compiler':subprocess.check_output(['clang-19','--version'],text=True),'source_rsp':'/home/icasula/e2-t735-nro70-audio-observable/out/70-audio-observable-ME1-objects-lift-elf.rsp','candidate_rsp':str(out/'switch-corpus.rsp'),'objects':466,'runtime':'Every runtime/library/linker input remains exact70; replace only these466 objects. No PF/75b/76/77/78 changes.','reproduce':['python3 tests/t837/test.py','python3 tests/t837/qemu.py','python3 tests/t837/litmus.py','python3 tests/t837/corpus.py','python3 tests/t837/seal.py']},indent=2))
+ (out/'recipe.json').write_text(json.dumps({'base':'3e9e0ba68012b6058c02e7ce074ce2d8174004e4','flags':flags,'compiler':subprocess.check_output(['clang-19','--version'],text=True),'source_rsp':'/home/icasula/e2-t735-nro70-audio-observable/out/70-audio-observable-ME1-objects-lift-elf.rsp','candidate_rsp':str(out/'switch-corpus.rsp'),'objects':466,'runtime':'Every runtime/library/linker input remains exact70; replace only these466 objects. No PF/75b/76/77/78 changes.','reproduce':['python3 tests/t837/test.py','python3 tests/t837/litmus.py','python3 tests/t837/corpus.py','python3 tests/t837/qemu.py','python3 tests/t837/seal.py']},indent=2))
  print('CORPUS PASS',len(rows),'DMB_ISHLD removed',sum(len(x['deletions']) for x in rows),flush=True)

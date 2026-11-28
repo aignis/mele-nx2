@@ -1,4 +1,11 @@
-"""T836: remove ISHLD only across explicitly validated pure integer operations."""
+"""T836: remove ISHLD only across explicitly validated pure integer operations.
+
+In normal memory within a common ISH domain, every load ordered by the first
+barrier is also before the intact full ISH; no intervening memory event exists.
+The full ISH orders all those loads against all subsequent memory events.
+Labels, control flow, system effects, directives and unknowns invalidate this
+local argument. No runtime/TSO setting changes and no instruction motion.
+"""
 import re
 REG=r'(?:[xw](?:[0-9]|[12][0-9]|30)|[xw]zr)'
 IMM=r'#[+-]?(?:0x[0-9a-f]+|[0-9]+)'
