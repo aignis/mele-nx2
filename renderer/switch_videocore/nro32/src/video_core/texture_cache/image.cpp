@@ -12,6 +12,7 @@
 #include <vk_mem_alloc.h>
 #include "t249_oom_retry.h"
 #include "t718_image_recovery.h"
+#include "t881_image_diag.h"
 #include <cstdio>
 
 namespace VideoCore {
@@ -123,6 +124,8 @@ void UniqueImage::Create(const vk::ImageCreateInfo& image_ci) {
 #ifdef __SWITCH__
     T718::Summary summary;
     T718::Scope summary_scope{summary};
+    T881::Context diagnostic;
+    T881::Scope diagnostic_scope{diagnostic};
     bool oom = false;
     VkMemoryRequirements requirements{};
     VkResult query_result = VK_NOT_READY;
@@ -149,17 +152,8 @@ void UniqueImage::Create(const vk::ImageCreateInfo& image_ci) {
     };
     VkResult result = T249::CreateWithRetry(allocation_scheduler, allocator, 0, attempt, wait);
     if (oom) {
-        std::fprintf(stderr, "[T718] image=%ux%ux%u fmt=%u usage=%u mips=%u layers=%u query=%d req=%llu align=%llu types=%x visited=%llu candidates=%llu retired=%llu current=%llu download=%llu modified=%llu overlap=%llu scan_limit=%u retire_limit=%u ns=%llu returned=%llu result=%d\n",
-            image_ci_unsafe.extent.width, image_ci_unsafe.extent.height, image_ci_unsafe.extent.depth,
-            unsigned(image_ci_unsafe.format), unsigned(image_ci_unsafe.usage), image_ci_unsafe.mipLevels,
-            image_ci_unsafe.arrayLayers, int(query_result), (unsigned long long)requirements.size,
-            (unsigned long long)requirements.alignment, requirements.memoryTypeBits,
-            (unsigned long long)summary.visited, (unsigned long long)summary.candidates,
-            (unsigned long long)summary.retired, (unsigned long long)summary.excluded[T718::Current],
-            (unsigned long long)summary.excluded[T718::Download], (unsigned long long)summary.excluded[T718::Modified],
-            (unsigned long long)summary.excluded[T718::Overlap], unsigned(summary.scan_limited),
-            unsigned(summary.retire_limited), (unsigned long long)summary.elapsed_ns,
-            (unsigned long long)(T198::returned.load() - returned_before), int(result));
+        T881::Persist(diagnostic, image_ci_unsafe, alloc_info, requirements,
+                      query_result, result, summary, T198::returned.load() - returned_before);
     }
 #else
     VkResult result = vmaCreateImage(allocator, &image_ci_unsafe, &alloc_info, &unsafe_image,
