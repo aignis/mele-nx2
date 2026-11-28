@@ -231,6 +231,7 @@ static void host_shim_hit_inner(const void *shim, uint64_t site, LiftHleCall *ca
     enum { F_STK = 1, F_PEXIT = 2, F_SEMADEL = 4, F_USLEEP = 8, F_WAIT = 16, F_SYNC = 32,
            F_MEMCPY = 64, F_MEMSET = 128, F_MEMMOVE = 256, F_PAD_READ = 512, F_IME = 1024, F_AUDIO_EVENT = 2048 };
     static _Thread_local unsigned short nc_flags[4096];
+    static _Thread_local HleImportDescriptor nc_hle[4096];
 #ifdef ME1_AUDIO
     static _Thread_local unsigned short nc_audio[4096];
     static _Thread_local unsigned char nc_audio_timing[4096];
@@ -241,6 +242,7 @@ static void host_shim_hit_inner(const void *shim, uint64_t site, LiftHleCall *ca
     if (nc_site[h] == site && nc_shim[h] == shim) { name = nc_name[h]; nid = nc_nid[h]; fl = nc_flags[h]; }
     else {
         name = resolve_name(shim, site, &nid);
+        hle_import_resolve(name,&nc_hle[h]);
 #ifdef ME1_AUDIO
         nc_audio[h] = (unsigned short)lift_audio_import_index(name);
         nc_audio_timing[h] = (unsigned char)lift_audio_timing_op(name);
@@ -268,6 +270,8 @@ static void host_shim_hit_inner(const void *shim, uint64_t site, LiftHleCall *ca
         }
         nc_site[h] = site; nc_shim[h] = shim; nc_name[h] = name; nc_nid[h] = nid; nc_flags[h] = (unsigned short)fl;
     }
+    /* A nested call may replace this cache bucket while the activation yields. */
+    const HleImportDescriptor hle_import=nc_hle[h];
 #ifdef ME1_AUDIO
     const unsigned audio_index = nc_audio[h];
     const unsigned audio_timing_op = nc_audio_timing[h];
@@ -351,6 +355,7 @@ static void host_shim_hit_inner(const void *shim, uint64_t site, LiftHleCall *ca
         /* malloc family: lift_heap.c (split/coalescing allocator) in front of bare's bump+first-fit heap */
         extern int me1_sema_delete(int);
         if (fl & F_SEMADEL) call->result.value = me1_sema_delete((int)A[5]) ? 0x80020003u : 0;
+        else if (hle_import.index) call->result.value = hle_dispatch_indexed(&hle_import,A,&call->result);
         else if (lift_heap_dispatch && lift_heap_dispatch(name, A, &vo_ret)) call->result.value = vo_ret;
         else if (lift_videoout_dispatch(name, A, &vo_ret) || lift_equeue_dispatch(name, A, &vo_ret)) call->result.value = vo_ret;
         else call->result.value = hle_dispatch_frame(name, A, &call->result);
