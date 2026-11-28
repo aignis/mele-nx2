@@ -4,6 +4,7 @@
 #include "t196_buffer_diag.h"
 #include "t198_prealloc_drain.h"
 #include "t514_budget.h"
+#include "t881_image_diag.h"
 #include "t249_oom_retry.h"
 #include "t209_growth.h"
 #include "../../../runtime/switch/source/lift_session.h"
@@ -57,6 +58,7 @@ VKAPI_ATTR VkResult VKAPI_CALL allocate_trace(VkDevice device,const VkMemoryAllo
  VkResult result=admitted ? allocate_real(device,info,callbacks,memory)
                           : VK_ERROR_OUT_OF_DEVICE_MEMORY;
  if(admitted && result!=VK_SUCCESS) T514::Release(info->allocationSize);
+ T881::Observe(info->allocationSize, info->memoryTypeIndex, int(result), admitted, T514::committed.load());
  t537_allocate(info->allocationSize,info->memoryTypeIndex,int(result),std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-begin).count());
  char fields[384]; snprintf(fields,sizeof fields,"call=%llu size=%llu memory_type=%u result=%d admitted=%u global_bytes=%llu limit_bytes=%llu",
  (unsigned long long)driver_calls,(unsigned long long)info->allocationSize,info->memoryTypeIndex,int(result),unsigned(admitted),
