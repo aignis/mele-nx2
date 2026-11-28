@@ -35,6 +35,15 @@ for name,p in inputs.items():
  receipt['sources'].append({'source':str(p),'sha256':sha(p),'output':name})
  s=p.read_text();s=s.replace('#include <unistd.h>','#include "unistd.h"')
  (harness/name).write_text(s)
+# T800 observes ownership before/after the existing early reservation; no address relocation.
+shutil.copy2(ROOT/'tests/t772_windows/t800_va.h',harness/'t800_va.h')
+p=harness/'main.cpp';s=p.read_text()
+s='#include "t800_va.h"\n'+s
+s=s.replace(' try{',' t800_va("main_entry_before_reservation"); t800_heap_owner(); if(GetEnvironmentVariableA("T800_VA_ONLY",nullptr,0)) ::_exit(0);\n try{')
+s=s.replace('auto* memory=Core::Memory::Instance();','t800_va("before_Memory_Instance"); auto* memory=Core::Memory::Instance(); t800_va("after_Memory_Instance");')
+s=s.replace('trace("init",lift_vc_init','t800_va("before_vulkan"); trace("init",lift_vc_init')
+s=s.replace('  struct Region','  t800_va("after_vulkan_before_mapping");\n  struct Region')
+p.write_text(s)
 # Restore exactly the cache/HUD boundary used with the T420 harness commit, avoiding current session dependencies.
 for name in ['t8_guest_memory.h','t8_cache_io.h','t8_fps_hud.h','t8_frame_profile.h','t8_invalidation_queue.h','t8_shutdown_guard.h']:
  rel='renderer/switch_videocore/include/'+name
