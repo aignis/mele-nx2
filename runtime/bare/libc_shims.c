@@ -3357,8 +3357,9 @@ static LiftMutex *service_lock(const char *name) {
  if(!name) return 0;
 #if ME1_IO_HLE_ROUTED
  /* The generated platform shim delegates these families to io_lock (rank 4).
+  * Audio3d owns its state mutex and may enter AudioOut/IO4 during init/push/close.
   * The bare fallback still needs its misc lock when routing is absent. */
- if(str_eq(name,"localeconv") || str_pref(name,"scePad") || str_pref(name,"sceUserService") || str_pref(name,"sceAudioOut") || str_pref(name,"sceIme"))return 0;
+ if(str_eq(name,"localeconv") || str_pref(name,"scePad") || str_pref(name,"sceUserService") || str_pref(name,"sceAudioOut") || str_pref(name,"sceAudio3d") || str_pref(name,"sceIme"))return 0;
 #endif
  if(str_pref(name,"sceFios")) return &fios_lock;
  if(str_pref(name,"scePthreadMutex") || str_pref(name,"pthread_mutex_") ||
