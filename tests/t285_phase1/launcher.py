@@ -20,7 +20,7 @@ def command(repo,resources,game,output,mode,pad_script="20-21:0x8+60-61:0x4000+1
 
 class App:
     def __init__(self,root):
-        self.root=root;self.proc=None;self.events=queue.Queue();self.output=None;self.image=None;self.last_image=None;self.closing=False;self.stop_pending=False;self.log_offset=0;self.log_tail=""
+        self.root=root;self.proc=None;self.events=queue.Queue();self.output=None;self.image=None;self.last_image=None;self.closing=False;self.stop_pending=False;self.result=None;self.log_offset=0;self.log_tail=""
         root.title('T285 ? QEMU / Vulkan');root.geometry('1040x760')
         self.values={}
         fields=[('repo','Worktree WSL','/home/icasula/e2-t721-pc-runtime'),('resources','Recibo de recursos (.json)',''),('game','Carpeta ME1',''),('output','Carpeta de resultados',str(Path.home()/'T285-runs'))]
@@ -39,7 +39,7 @@ class App:
         ttk.Spinbox(root,from_=1,to=86400,textvariable=self.timeout,width=8).grid(row=5,column=2)
         bar=ttk.Frame(root);bar.grid(row=6,column=0,columnspan=3,sticky='ew',pady=8)
         self.start_button=ttk.Button(bar,text='Arrancar',command=self.start);self.start_button.pack(side='left',padx=8)
-        self.stop_button=ttk.Button(bar,text='Parar',command=self.stop,state='disabled');self.stop_button.pack(side='left')
+        self.stop_button=ttk.Button(bar,text='Detener',command=self.stop,state='disabled');self.stop_button.pack(side='left')
         self.status=tk.StringVar(value='Seleccione juego y recibo del banco Vulkan real. WSL Ubuntu y Python/Tk externos.')
         ttk.Label(bar,textvariable=self.status).pack(side='left',padx=12)
         self.progress=ttk.Progressbar(root,mode='indeterminate');self.progress.grid(row=7,column=0,columnspan=3,sticky='ew')
@@ -65,7 +65,7 @@ class App:
             cmd=command(values['repo'],values['resources'],values['game'],self.output,self.mode.get(),self.pad_script.get(),self.timeout.get())
             self.output.parent.mkdir(parents=True,exist_ok=True)
             self.proc=subprocess.Popen(cmd,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,encoding='utf-8',errors='replace',creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
-            self.log_offset=0;self.stop_pending=False;self.last_image=None;self.status.set('Ejecutando '+self.mode.get());self.start_button.configure(state='disabled');self.stop_button.configure(state='normal');self.progress.start()
+            self.log_offset=0;self.stop_pending=False;self.result=None;self.last_image=None;self.status.set('Ejecutando '+self.mode.get());self.start_button.configure(state='disabled');self.stop_button.configure(state='normal');self.progress.start()
             def collect(proc):
                 for line in proc.stdout:self.events.put(line)
                 self.events.put(('exit',proc.wait()))
@@ -82,8 +82,9 @@ class App:
             while True:
                 item=self.events.get_nowait()
                 if isinstance(item,tuple):
-                    self.status.set('Proceso finalizado: '+str(item[1]));self.proc=None;self.progress.stop();self.start_button.configure(state='normal');self.stop_button.configure(state='disabled')
-                    if self.output and (self.output/'result.json').exists():self.log((self.output/'result.json').read_text()+'\n')
+                    self.status.set('Proceso finalizado: '+str(item[1]));self.stop_pending=False;self.proc=None;self.progress.stop();self.start_button.configure(state='normal');self.stop_button.configure(state='disabled')
+                    if self.output and (self.output/'result.json').exists():
+                        self.result=json.loads((self.output/'result.json').read_text());self.log(json.dumps(self.result,indent=2)+'\n')
                     if self.closing:self.root.destroy();return
                 else:self.log(item)
         except queue.Empty:pass
