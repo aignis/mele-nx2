@@ -4,14 +4,23 @@ import json
 import struct
 from pm4_dump import OPS
 
-VERSION = "t886-pm4-content-v1"
+VERSION = "t892-pm4-content-v2"
 RULES = ("Ignore only the external DCB/CCB storage address; hash its exact bytes and position.",
          "Preserve every packet header bit, payload word, NOP and type-2 padding word.",
          "Preserve embedded addresses, register values, markers and synchronization data.",
          "Reject unsupported packets, bad lengths, unaligned input and unreadable buffers.")
-# Payload sizes from tools/pm4_dump.py field decoders; only inline work is supported.
+# Payload sizes from pm4_dump.py and shadPS4 pm4_cmds.h (see corpus.json).
+# External resources are retained as addresses, never dereferenced.
 EXACT = {0x12: 1, 0x15: 4, 0x28: 2, 0x2a: 1, 0x2d: 2, 0x2f: 1,
-         0x35: 4}
+         0x35: 4,
+         # shadPS4 video_core/amdgpu/pm4_cmds.h fixed payload layouts.
+         0x27: 5,  # PM4CmdDrawIndex2
+         0x3c: 6,  # PM4CmdWaitRegMem
+         0x46: 1,  # PM4CmdEventWrite: observed no-address form only
+         0x47: 5,  # PM4CmdEventWriteEop
+         0x48: 4,  # PM4CmdEventWriteEos
+         0x50: 6,  # PM4DmaData
+         0x58: 6} # PM4CmdAcquireMem
 REGS = {0x68, 0x69, 0x76, 0x79}
 
 class Rejected(ValueError):
@@ -42,12 +51,20 @@ def decode(data):
             raise Rejected(f"offset {i*4}: unsupported {OPS.get(op, hex(op))}; no signature")
         if (op in EXACT and n != EXACT[op]) or (op in REGS and n < 2):
             raise Rejected(f"offset {i*4}: invalid {OPS[op]} payload length {n}")
+        # Zpass/pipeline/streamout statistics require the address-bearing
+        # EVENT_WRITE form, not the one-word form supported here.
+        if op == 0x46 and ((b[0] >> 8) & 15) not in (0, 4, 7):
+            raise Rejected(f"offset {i*4}: unsupported EVENT_WRITE index/form")
         item = dict(offset=i*4, type=3, opcode=op, name=OPS[op],
                     dwords=n+1, header=h, payload=list(b))
         if op == 0x15:
             item['work'] = dict(kind='dispatch', groups=list(b[:3]), initiator=b[3])
         elif op == 0x2d:
             item['work'] = dict(kind='draw_auto', count=b[0], initiator=b[1])
+        elif op == 0x27:
+            item['work'] = dict(kind='draw_index', maximum=b[0],
+                                index_address=b[1] | (b[2] << 32),
+                                count=b[3], initiator=b[4])
         elif op == 0x35:
             item['work'] = dict(kind='draw_index_offset', maximum=b[0], offset=b[1],
                                 count=b[2], initiator=b[3])
