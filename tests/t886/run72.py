@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 import argparse,fcntl,hashlib,json,os,re,signal,subprocess,time
 from pathlib import Path
-p=argparse.ArgumentParser();p.add_argument('--build',type=Path,required=True);p.add_argument('--out',type=Path,required=True);a=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('--build',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--runs',type=int,choices=[1,2],default=2);a=p.parse_args()
 a.out.mkdir(parents=True,exist_ok=False)
 def save(p,x):p.write_text(json.dumps(x,indent=2)+'\n')
 def sha(p):
@@ -32,12 +32,13 @@ while i<len(orig)-1:
  if orig[i]=='-g':i+=2;continue
  if orig[i]=='-E' and orig[i+1].startswith('ME1_SAMPLE_MS='):i+=2;continue
  cmd.append(orig[i]);i+=1
-cmd.append(build['binary'])
+assert build.get('capture_protocol')=='t897-capture-v1','build lacks T899 capture producer'
+cmd.extend(['-E','T899_CAPTURE=1',build['binary']])
 assert 'ME1_ENTRY=0x80' in cmd and 'T84_SEED=101' in cmd and cmd[:3]==['taskset','-c','0,1']
 env={k:v for k,v in os.environ.items() if not k.startswith(('ME1_','T84_'))}
 save(a.out/'identity.json',dict(build_manifest=str(a.build),build_sha256=sha(a.build),binary_sha256=sha(build['binary']),image_sha256=sha(build['image']),source_command=str(source),source_sha256=sha(source),command=cmd,changes=['new ELF72','no debugger -g','no ME1_SAMPLE_MS sampler'],host=subprocess.check_output(['uname','-a'],text=True),clock_ticks=os.sysconf('SC_CLK_TCK'),runner_sha256=sha(__file__),reservation=dict(lock=lock.name,pid=os.getpid(),initial_conflicts=conflicts()),environment=env))
 results=[]
-for run in [1,2]:
+for run in range(1,a.runs+1):
  case=a.out/str(run);case.mkdir();save(case/'command.json',cmd)
  preflight=conflicts();save(case/'preflight.json',dict(conflicts=preflight,monotonic_ns=time.monotonic_ns()));assert not preflight,preflight
  start=time.monotonic();last=start;offset=0;pending='';roles={};flips=[];inputs=[];submits=[];bounds={};bad=[];reason=None;next_scan=start
@@ -56,10 +57,16 @@ for run in [1,2]:
      if line.startswith('T886_FLIP '):
       row={k:(int(v,16) if k in ['hash','mask','main_hash'] else int(v)) for k,v in re.findall(r'(\w+)=([-\da-f]+)',line)}
       flips.append(row);last=now
-      if row['id'] in [30,150]:
-       assert len(roles)==1,roles
-       main_tid=next(iter(roles));snap=proc(child.pid,main_tid);snap.update(flip=row,latency_ns=snap['read_ns']-row['ns'],role_evidence=roles.get(main_tid),inputs_seen=len(inputs),submits_seen=len(submits));bounds[str(row['id'])]=snap
-      if row['id']>=150:reason='FLIP150'
+     if line.startswith('T886_MAIN_PROGRESS '):
+      fields=dict(re.findall(r'(\w+)=([^\s]+)',line));boundary=int(fields['flip'])
+      assert len(roles)==1,roles
+      main_tid=next(iter(roles));assert int(fields['tid'])==main_tid and int(fields['slot'])==-1
+      row=next(x for x in flips if x['id']==boundary)
+      snap=proc(child.pid,main_tid);snap.update(flip=row,progress=fields,
+       latency_ns=snap['read_ns']-int(fields['ns']),role_evidence=roles.get(main_tid),
+       inputs_seen=len(inputs),submits_seen=len(submits));bounds[str(boundary)]=snap
+     if line.startswith('T899_CAPTURE_REJECT '):reason='CAPTURE_REJECT'
+     if line.startswith('T899_CAPTURE_SEALED '):reason='SEALED150'
     if now>=next_scan:
      bad += [dict(elapsed=now-start,**x) for x in conflicts(child.pid)];next_scan=now+1
     if bad:reason='EXCLUSIVITY_VIOLATION'
@@ -71,9 +78,15 @@ for run in [1,2]:
   finally:
    if child.poll() is None:os.killpg(child.pid,signal.SIGKILL)
    rc=child.wait(timeout=10)
+ import sys
+ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'t899'))
+ from finalize import finalize
+ capture_error=None
+ try: finalize(case)
+ except (OSError,ValueError,KeyError,TypeError) as exc: capture_error=str(exc)
  text=(case/'qemu.log').read_text(errors='replace')
  errors={s:text.count(s) for s in ['HOST_BLOCK_FAULT','HOST_CRASH','VC_MOCK_VIOLATION','Assertion','assertion failed','Segmentation fault','qemu: uncaught target signal','HOST_SAMPLING','HOST_SAMPLE']}
- valid=reason=='FLIP150' and set(bounds)=={'30','150'} and not bad and not any(errors.values())
+ valid=reason=='SEALED150' and set(bounds)=={'30','150'} and not bad and not any(errors.values()) and capture_error is None
  measurement=None
  if set(bounds)=={'30','150'}:
   b,e=bounds['30'],bounds['150']
@@ -81,12 +94,12 @@ for run in [1,2]:
   valid &= all(x['flip'].get('main_tid')==x['tid']
    and x['flip'].get('main_identity_conflict')==0 for x in [b,e])
   ticks=e['utime']+e['stime']-b['utime']-b['stime']
-  measurement=dict(tid=b['tid'],flip_emitter_tid=b['flip']['tid'],flips=120,delta_utime=e['utime']-b['utime'],delta_stime=e['stime']-b['stime'],cpu_seconds=ticks/os.sysconf('SC_CLK_TCK'),cpu_ms_per_flip=1000*ticks/os.sysconf('SC_CLK_TCK')/120,wall_seconds=(e['flip']['ns']-b['flip']['ns'])/1e9,observer_wall_seconds=(e['read_ns']-b['read_ns'])/1e9,boundary_latency_ms=[b['latency_ns']/1e6,e['latency_ns']/1e6])
+  measurement=dict(tid=b['tid'],flip_emitter_tid=b['flip']['tid'],flips=120,delta_utime=e['utime']-b['utime'],delta_stime=e['stime']-b['stime'],cpu_seconds=ticks/os.sysconf('SC_CLK_TCK'),cpu_ms_per_flip=1000*ticks/os.sysconf('SC_CLK_TCK')/120,wall_seconds=(int(e['progress']['ns'])-int(b['progress']['ns']))/1e9,flip_emitter_wall_seconds=(e['flip']['ns']-b['flip']['ns'])/1e9,observer_wall_seconds=(e['read_ns']-b['read_ns'])/1e9,boundary_latency_ms=[b['latency_ns']/1e6,e['latency_ns']/1e6])
  for name,data in [('boundaries',bounds),('flips',flips),('inputs',inputs),('submits',submits)]:save(case/(name+'.json'),data)
- result=dict(run=run,status='MEASURED_PENDING_EQUIVALENCE' if valid else 'BLOCKED',stop=reason,max_flip=max([x['id'] for x in flips],default=0),wall_seconds=time.monotonic()-start,measurement=measurement,errors=errors,conflicts=bad,returncode=rc,log_sha256=sha(case/'qemu.log'),role_evidence=roles)
+ result=dict(run=run,status='MEASURED_PENDING_EQUIVALENCE' if valid else 'BLOCKED',stop=reason,max_flip=max([x['id'] for x in flips],default=0),wall_seconds=time.monotonic()-start,measurement=measurement,errors=errors,conflicts=bad,returncode=rc,log_sha256=sha(case/'qemu.log'),role_evidence=roles,capture_error=capture_error)
  save(case/'result.json',result);results.append(result);print(json.dumps(result),flush=True)
 from equivalence import compare
-eq=compare(a.out/'1',a.out/'2')
+eq=compare(a.out/'1',a.out/'2') if a.runs==2 else dict(status='INTEGRATION_ONLY_NOT_AA',capture_error=results[0]['capture_error'])
 summary=dict(status='MATCHED_OBSERVED_SCOPE_PENDING_RESOURCE_AND_CPU_EQUIVALENCE'
  if all(x['status']=='MEASURED_PENDING_EQUIVALENCE' for x in results)
  and eq['status']=='MATCHED_OBSERVED_SCOPE' else 'BLOCKED_NOT_A_VALID_BASELINE',

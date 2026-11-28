@@ -45,6 +45,12 @@ static _Thread_local uint64_t work_hash=1469598103934665603ull,work_calls;
 static _Atomic long main_tid;
 static _Atomic unsigned main_identity_conflict;
 static _Atomic uint64_t main_calls,main_hash;
+void t886_principal_seen(long tid){
+ long expected=0;
+ if(!atomic_compare_exchange_strong(&main_tid,&expected,tid)&&expected!=tid)
+  atomic_store(&main_identity_conflict,1);
+}
+
 static _Atomic uint64_t flips,submits,pads;
 static _Atomic uint32_t pad_mask;
 static uint64_t mono_ns(void){struct timespec t;clock_gettime(CLOCK_MONOTONIC,&t);return (uint64_t)t.tv_sec*1000000000+t.tv_nsec;}
@@ -79,6 +85,7 @@ void t886_pad(uint32_t mask){
 }
 void t886_flip_marker(uint64_t f){
  extern unsigned lift_fast_hle_calls;
+ extern void t899_flip(uint64_t) __attribute__((weak));
  atomic_store(&flips,f);
  /* tid/slot describe the emitter. Never label its TLS as principal work.
   * Published fields are asynchronous diagnostics; they are not a coherent
@@ -89,4 +96,5 @@ void t886_flip_marker(uint64_t f){
  (unsigned long long)atomic_load(&main_hash),atomic_load(&main_identity_conflict),
  (unsigned long long)atomic_load(&submits),(unsigned long long)atomic_load(&pads),
  atomic_load(&pad_mask),__atomic_load_n(&lift_fast_hle_calls,__ATOMIC_RELAXED));
+ if(t899_flip)t899_flip(f);
 }

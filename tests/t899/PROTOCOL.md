@@ -1,0 +1,55 @@
+T899 harness producer; T898 window required for compilation/QEMU
+
+Prepared source only until the orchestrator releases T898 heavy activity.
+Runtime sources and E1 HOST_SAMPLE collector remain untouched.
+build72.py compiles capture.c and links --wrap for me1_diag_block,
+me1_gnm_dispatch and me1_io_hle. observe.c calls t899_flip for the existing
+actual FAST_HLE flip marker. Capture is opt-in with QEMU -E T899_CAPTURE=1.
+
+The principal is accredited by its own dispatcher callback and guest slot=-1,
+with stable TID checked across all observed dispatches. It publishes identity
+to the original flip marker without using slot15 TLS. Two checkpoints require
+real dispatcher progress at flip30/150, include actual guest block target and
+a monotonic timestamp, and fail if that boundary was missed. Main block counters
+are observations of dispatch transitions, not exact x86 instructions or CPU work.
+-DLIFT_INDIRECT_DIAGNOSTIC enables the existing callback path; this changes
+instrumentation cost and must never be presented as an uninstrumented baseline.
+No new periodic collector, signal handler or arena dump is introduced.
+
+Submit wrapper snapshots exact complete DCB/CCB arrays (<=16 pairs, matching
+the existing consumer limit) before dispatch. Null paired CCB arrays explicitly
+mean empty lanes; unreadable or partially absent arrays reject. Nonempty command
+ranges must be dword aligned. Two immediate range reads must agree; this detects
+some races, not all mutations while commands are later consumed. All observed
+submit results are retained; no retries are silently dropped.
+Pad wrapper saves handle/output address/requested count and all returned 128-byte
+states (including timestamps) after real HLE. Explicit error/no returned data
+means an empty output, never a fabricated neutral state. Thus real differences
+in timestamps or other inputs may cause an honest mismatch.
+
+Limits: 1MiB/range, 32MiB/case, 4096 snapshot files, 8192 ledger events,
+4MiB journal. Exclusive output creation; failures poison capture.
+At flip150 plus principal checkpoint, with no outstanding wrapped call, the
+producer flushes a seal. Runner waits for it before terminating QEMU, then
+finalize.py hashes bounded snapshots and freezes capture.json with exact log hash.
+Without seal/checkpoints/snapshots the gate rejects; no fallback zeros.
+
+Only after T898 release and a coordinated exclusive bank window:
+    python3 tests/t899/integrate.py --window-t898-released --out /home/icasula/e2-t897-equivalence/out/t899/integration-01
+This performs one build and ONE guest pass with --runs 1, validates the full
+producer->journal->manifest->signature gate, and exercises absent capture and
+absent checkpoint rejections on temporary copies, preserving original evidence.
+The run result remains INTEGRATION_ONLY_NOT_AA and equivalence_valid=false.
+No A/A, CPU gain, portable cache, resource coverage or physical validation is claimed.
+
+Offline checks (no compiler/QEMU):
+    python3 -m unittest discover -s tests/t899 -p test_finalize.py -v
+    python3 -m unittest discover -s tests/t886 -p test_equivalence.py -v
+
+For future repeated A/A after integration review:
+    python3 tests/t886/run72.py --build BUILD/build.json --out NEW_CASES --runs 2
+Use same exact72/corpus/flags/input policy in both, preserve all rejections,
+preflight conflicts, raw /proc main-TID stats/starttime and boundary latency.
+Hashes run offline after the process is stopped. Capture costs remain present
+during the pass. Referenced resources remain excluded explicitly by T897;
+matching command streams/checkpoints still does not establish full CPU equivalence.
