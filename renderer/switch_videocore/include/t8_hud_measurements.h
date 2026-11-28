@@ -42,7 +42,9 @@ inline void Time(char* dst, size_t n, const T8HudMeasurements& s, uint32_t flag,
     else std::snprintf(dst,n,"sin medida");
 }
 inline void Format(char* dst, size_t n, const T8HudMeasurements& s, uint32_t out_w, uint32_t out_h) {
-    char gc[32],ge[32],cc[32],ce[32],gpu[32],scene[80],req[32];
+    char gc[32],ge[32],cc[32],ce[32],gpu[32],scene[112],req[32];
+    const bool classified = s.scene_origin==1 || s.scene_origin==2;
+    const bool old = s.sample_age_ms>5000; // Collector observation window, not the current frame.
     Time(gc,sizeof gc,s,T8HudGuestCpu,s.guest_cpu_ns);
     Time(ge,sizeof ge,s,T8HudGuestElapsed,s.guest_elapsed_ns);
     Time(cc,sizeof cc,s,T8HudCpCpu,s.cp_cpu_ns);
@@ -50,12 +52,12 @@ inline void Format(char* dst, size_t n, const T8HudMeasurements& s, uint32_t out
     Time(gpu,sizeof gpu,s,T8HudGpuElapsed,s.gpu_elapsed_ns);
     if ((s.valid&T8HudScene) && s.scene_width && s.scene_height &&
         (s.scene_origin>=1 && s.scene_origin<=3))
-        std::snprintf(scene,sizeof scene,"%ux%u (%s)",s.scene_width,s.scene_height,s.scene_origin==1?"scene viewport":s.scene_origin==2?"scene scissor":"pase sin clasificar");
-    else std::snprintf(scene,sizeof scene,"sin medida");
+        std::snprintf(scene,sizeof scene,"%ux%u (%s%s)",s.scene_width,s.scene_height,s.scene_origin==1?"scene viewport":s.scene_origin==2?"scene scissor":"pase sin clasificar",old?"; muestra antigua":"");
+    else std::snprintf(scene,sizeof scene,"%s",old && s.scene_width?"muestra antigua; sin medida actual":"sin medida");
     if(s.gpu_submits && (s.valid&T8HudGpuElapsed)) std::snprintf(gpu,sizeof gpu,"%.2f",double(s.gpu_elapsed_ns)/double(s.gpu_submits)/1e6);
     if ((s.valid&T8HudRequested) && s.requested_height)
         std::snprintf(req,sizeof req,"%up",s.requested_height);
     else std::snprintf(req,sizeof req,"sin dato");
-    std::snprintf(dst,n,"AREA %s\nSOLICITADA %s | SALIDA %ux%u\nGUEST principal CPU %s ms ultimo frame\nGUEST transcurrida %s ms ultimo frame\nCP CPU consumida %s ms ultimo frame\nCP transcurrida %s ms ultimo frame\nGPU transcurrida %s ms/submit\nCONFIG %s | pase draw %llu edad %llu ms",scene,req,out_w,out_h,gc,ge,cc,ce,gpu,s.config_status==1?"aplicada":s.config_status==2?"error":"sin verificar",(unsigned long long)s.draw_ordinal,(unsigned long long)s.sample_age_ms);
+    std::snprintf(dst,n,"%s %s\nSOLICITADA %s | SALIDA %ux%u\nGUEST principal CPU %s ms ultimo frame\nGUEST transcurrida %s ms ultimo frame\nCP CPU consumida %s ms ultimo frame\nCP transcurrida %s ms ultimo frame\nGPU transcurrida %s ms/submit\nCONFIG %s | pase draw %llu edad %llu ms",classified?"ESCENA":"PASE (escena sin identificar)",scene,req,out_w,out_h,gc,ge,cc,ce,gpu,s.config_status==1?"archivo transformado":s.config_status==2?"error":"sin verificar",(unsigned long long)s.draw_ordinal,(unsigned long long)s.sample_age_ms);
 }
 }
