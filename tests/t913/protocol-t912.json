@@ -1,0 +1,85 @@
+{
+  "id": "T912",
+  "frozen_before_execution": true,
+  "reference": "One exact72/T899 ELF; hash corpus/runtime/image/QEMU",
+  "config": {
+    "FAST_HLE": 1,
+    "FAST_TIER2": 0,
+    "seed": 101,
+    "affinity": [
+      0,
+      1
+    ],
+    "sampler": false,
+    "debugger": false,
+    "concurrent_heavy_work": false
+  },
+  "run_order": [
+    "A",
+    "B",
+    "B",
+    "A",
+    "A",
+    "B",
+    "B",
+    "A"
+  ],
+  "pairs": [
+    "AB",
+    "BA",
+    "AB",
+    "BA"
+  ],
+  "new_processes": 8,
+  "replacements": false,
+  "window": [
+    30,
+    150
+  ],
+  "cpu_formula": "(delta_utime+delta_stime)/CLK_TCK/120; accredited principal slot=-1; TID/starttime/boundaries retained",
+  "ratio": "CPU_B/CPU_A by labels, reversing chronology in BA",
+  "confidence": {
+    "n": 4,
+    "transform": "log",
+    "student_t_critical": 3.182,
+    "formula": "exp(mean(log(r)) +/- 3.182*sample_sd(log(r))/sqrt(4))"
+  },
+  "provisional_stability": {
+    "entire_ci95_within": [
+      0.9,
+      1.1
+    ],
+    "every_pair_within": [
+      0.85,
+      1.15
+    ]
+  },
+  "pair_technical_exclusions": [
+    "incorrect_hash_or_config",
+    "concurrency",
+    "crash_or_timeout",
+    "incomplete_or_unsealed_capture",
+    "invalid_identity_or_boundaries",
+    "boundary_observation_latency_over_10ms"
+  ],
+  "any_exclusion": "batch_incomplete; preserve all; no selective replacement",
+  "exclude_by_results": false,
+  "strict_MISMATCH": "Retained for timing diagnosis; forbids semantic equivalence and CPU gain claim",
+  "metrics": [
+    "principal_CPU_per_flip",
+    "wall",
+    "submits",
+    "draws",
+    "dispatches_and_dimensions",
+    "DCB_bytes",
+    "HLE_when_available",
+    "progress"
+  ],
+  "constraints": [
+    "No HLE/byte normalization",
+    "No tolerance expansion",
+    "Wait until heavy T914 analysis ends",
+    "Pause if C free below20GiB"
+  ],
+  "T909": "Static inventory 37 MRS,13 potentially covered,24 excluded; no dynamic causality"
+}

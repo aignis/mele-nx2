@@ -61,18 +61,40 @@ for pi in range(1,5):
    y=right['submits'][sid] if sid<len(right['submits']) else None
    if x!=y:diffs.append(dict(submit=sid+1,left=x,right=y))
  m=[r['result']['measurement'] for r in records]
- ratio=m[1]['cpu_ms_per_flip']/m[0]['cpu_ms_per_flip'] if all(m) and m[0]['cpu_ms_per_flip'] else None
+ labels=['AB','BA','AB','BA'][pi-1]
+ ratio=(m[1]['cpu_ms_per_flip']/m[0]['cpu_ms_per_flip'] if labels=='AB' else m[0]['cpu_ms_per_flip']/m[1]['cpu_ms_per_flip']) if all(m) and all(x['cpu_ms_per_flip']>0 for x in m) else None
+ exclusions=[]
+ external=root/f'pair-{pi}.external-conflicts.json'
+ if external.exists() and json.loads(external.read_text()):exclusions.append(dict(reason='concurrency',evidence=str(external)))
+ for ri,record in enumerate(records):
+  res=record['result']
+  if res['conflicts']:exclusions.append(dict(run=ri+1,reason='concurrency'))
+  if res['status']!='MEASURED_PENDING_EQUIVALENCE':exclusions.append(dict(run=ri+1,reason='technical_run_failure',detail=res))
+  if record.get('capture_error'):exclusions.append(dict(run=ri+1,reason='incomplete_capture'))
+  if res['measurement'] and max(res['measurement']['boundary_latency_ms'])>10:exclusions.append(dict(run=ri+1,reason='boundary_observation_latency_over_10ms',latencies=res['measurement']['boundary_latency_ms']))
+  command=json.loads((paths[ri]/'command.json').read_text())
+  if not all(x in command for x in ['ME1_FAST_HLE=1','ME1_FAST_TIER2=0','T84_SEED=101']) or command[:3]!=['taskset','-c','0,1']:exclusions.append(dict(run=ri+1,reason='incorrect_config'))
+  record['label']=labels[ri]
  interval_sids=set(records[0].get('selected_submit_ids',[]))|set(records[1].get('selected_submit_ids',[]))
- pairs.append(dict(pair=pi,strict=strict,different_submits=diffs,interval_different_submits=[x for x in diffs if x['submit'] in interval_sids],first_different_submit=diffs[0]['submit'] if diffs else None,cpu_second_first_ratio=ratio,
+ pairs.append(dict(pair=pi,order=labels,technical_exclusions=exclusions,excluded=bool(exclusions),strict=strict,different_submits=diffs,interval_different_submits=[x for x in diffs if x['submit'] in interval_sids],first_different_submit=diffs[0]['submit'] if diffs else None,cpu_B_over_A_ratio=ratio,
   metric_deltas={key:records[1]['metrics'][key]-records[0]['metrics'][key] for key in ['submits','draws','dispatches','dcb_bytes','ccb_bytes','main_progress_callbacks']} if all('metrics' in x for x in records) else None))
 keys=['cpu_ms_per_flip','wall_seconds','flip_emitter_wall_seconds','observer_wall_seconds']
 dispersion={key:describe([r['result']['measurement'].get(key) if r['result']['measurement'] else None for r in runs]) for key in keys}
 for key in ['submits','draws','dispatches','dcb_bytes','ccb_bytes','main_progress_callbacks']:
  dispersion[key]=describe([r.get('metrics',{}).get(key) for r in runs])
-report=dict(status='AA_DIAGNOSTIC_ONLY',protocol_sha256=sha(root/'protocol-t912.frozen'),equivalence_valid=False,cpu_gain_claim=False,
- runs=runs,pairs=pairs,dispersion=dispersion,pair_ratio_dispersion=describe([p['cpu_second_first_ratio'] for p in pairs]),
- limitations=['No posthoc thresholds or statistical acceptance decision.','Strict signatures include addresses embedded in commands and do not certify resource contents.',
+ratios=[p['cpu_B_over_A_ratio'] for p in pairs if not p['excluded']]
+complete=len(ratios)==4 and all(r is not None for r in ratios)
+ci=None
+if complete:
+ logs=[math.log(x) for x in ratios];mean=statistics.mean(logs);margin=3.182*statistics.stdev(logs)/math.sqrt(4)
+ ci=[math.exp(mean-margin),math.exp(mean+margin)]
+stability=dict(batch_complete=complete,n_included=len(ratios),ci95=ci,t_critical=3.182,
+ provisional_stable=bool(complete and ci[0]>=.90 and ci[1]<=1.10 and all(.85<=r<=1.15 for r in ratios)),
+ semantic_equivalence=False,CPU_gain=False)
+report=dict(stability=stability,status='AA_DIAGNOSTIC_ONLY',protocol_sha256=sha(root/'protocol-t912.frozen'),equivalence_valid=False,cpu_gain_claim=False,
+ runs=runs,pairs=pairs,dispersion=dispersion,pair_ratio_dispersion=describe([p['cpu_B_over_A_ratio'] for p in pairs]),
+ limitations=['Timing stability uses T912 predeclared limits only and never certifies semantic equivalence.','Strict signatures include addresses embedded in commands and do not certify resource contents.',
  'Progress callbacks cover selected translated blocks, not every block.','HLE per logical thread/API absent; principal published HLE counters are asynchronous diagnostics.',
  'T909 is a static inventory: 37 MRS, 13 potentially covered and 24 excluded; no dynamic causality.'])
 (root/'diagnosis.json').write_text(json.dumps(report,indent=2))
-print(json.dumps(dict(status=report['status'],runs=len(runs),cpu=dispersion['cpu_ms_per_flip'],pairs=[dict(pair=p['pair'],strict=p['strict']['status'],different_submits=len(p['different_submits']),ratio=p['cpu_second_first_ratio']) for p in pairs]),indent=2))
+print(json.dumps(dict(status=report['status'],runs=len(runs),cpu=dispersion['cpu_ms_per_flip'],pairs=[dict(pair=p['pair'],strict=p['strict']['status'],different_submits=len(p['different_submits']),ratio=p['cpu_B_over_A_ratio']) for p in pairs]),indent=2))
