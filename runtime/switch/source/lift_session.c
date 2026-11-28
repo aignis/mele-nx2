@@ -158,7 +158,7 @@ __attribute__((weak)) int lift_threads_sample_cpu(char *buf, size_t cap, int fin
     (void)buf; (void)cap; (void)final; return 0;
 }
 int lift_profile_sample(uint64_t tick, int final) {
-    char payload[4096] = {0}, cpu_buf[512] = {0}, clocks[160] = {0}, vkpc[512] = {0}, line[5120];
+    char payload[4096] = {0}, cpu_buf[512] = {0}, clocks[160] = {0}, vkpc[512] = {0}, gate[1536] = {0}, line[8192];
 #ifdef __SWITCH__
     extern void lift_perf_clock_format(char *, size_t) __attribute__((weak)); if(lift_perf_clock_format) lift_perf_clock_format(clocks,sizeof clocks);
 #endif
@@ -168,6 +168,8 @@ int lift_profile_sample(uint64_t tick, int final) {
     if (profile_final || !session_active) { unlock(&sample_lock); return 0; }
     if (final) profile_final = 1;
     __atomic_store_n(&telemetry_tick, tick, __ATOMIC_RELAXED);
+    extern void t63_gate_format(char*,size_t) __attribute__((weak));
+    if(t63_gate_format)t63_gate_format(gate,sizeof gate);
     uint64_t seq = ++telemetry_seq;
     int n = profile_source ? profile_source(payload, sizeof payload, profile_context) : 0;
     int ok = 0;
@@ -178,10 +180,10 @@ int lift_profile_sample(uint64_t tick, int final) {
         if (n > 0) payload[n] = 0;
         int cn = lift_threads_sample_cpu(cpu_buf, sizeof cpu_buf, final);
         if (cn <= 0 || (size_t)cn >= sizeof cpu_buf) cpu_buf[0] = 0;
-        int len = snprintf(line, sizeof line, "build=%s run=%s tick=%llu SAMPLER seq=%llu errno=%d snapshot_busy=%d snapshot_error=%d final=%d %s%s%s %s%s%s\n",
+        int len = snprintf(line, sizeof line, "build=%s run=%s tick=%llu SAMPLER seq=%llu errno=%d snapshot_busy=%d snapshot_error=%d final=%d %s%s%s %s%s%s%s%s\n",
                            session_build, session_run, (unsigned long long)tick, (unsigned long long)seq,
                            lift_telemetry_errno(), 0, n < 0, final, payload,
-                           cpu_buf[0] ? " " : "", cpu_buf, clocks, vkpc[0] ? " " : "", vkpc);
+                           cpu_buf[0] ? " " : "", cpu_buf, clocks, vkpc[0] ? " " : "", vkpc, gate[0] ? " " : "", gate);
         if (len > 0 && (size_t)len < sizeof line) ok = lift_session_append_profile(line, (unsigned long)len, final);
     }
     unlock(&sample_lock); return ok;

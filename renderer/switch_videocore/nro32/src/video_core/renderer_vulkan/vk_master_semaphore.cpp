@@ -1,4 +1,5 @@
 #include "t272_stage_diag.h"
+#include "t63_submit_gate.h"
 // SPDX-FileCopyrightText: Copyright 2020 yuzu Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
@@ -61,12 +62,13 @@ void MasterSemaphore::Wait(u64 tick) {
 }
 
 vk::Result MasterSemaphore::Wait(u64 tick, u64 timeout_ns) {
-    if (IsFree(tick)) return vk::Result::eSuccess;
+    if (IsFree(tick)) { T63::Result(0); return vk::Result::eSuccess; }
     Refresh();
-    if (IsFree(tick)) return vk::Result::eSuccess;
+    if (IsFree(tick)) { T63::Result(0); return vk::Result::eSuccess; }
     const vk::SemaphoreWaitInfo wait_info{
         .semaphoreCount=1,.pSemaphores=&semaphore.get(),.pValues=&tick};
     const auto result=instance.GetDevice().waitSemaphores(&wait_info,timeout_ns);
+    T63::Result(static_cast<int32_t>(result));
     if(result==vk::Result::eErrorDeviceLost) T514::DeviceLost(instance.GetDevice(),instance.GetGraphicsQueue(),"wait");
 #ifdef __SWITCH__
     if(result==vk::Result::eErrorDeviceLost) { t33_fatal("vkWaitSemaphores",static_cast<int32_t>(result)); ASSERT_MSG(false,"Device lost during wait"); }
