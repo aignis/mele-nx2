@@ -48,6 +48,8 @@ from t850_generate import apply as apply_t850
 apply_t850(harness,ROOT)
 from t852_generate import apply as apply_t852
 apply_t852(harness)
+from t853_generate import apply as apply_t853
+apply_t853(harness)
 # Restore exactly the cache/HUD boundary used with the T420 harness commit, avoiding current session dependencies.
 for name in ['t8_guest_memory.h','t8_cache_io.h','t8_fps_hud.h','t8_frame_profile.h','t8_invalidation_queue.h','t8_shutdown_guard.h']:
  rel='renderer/switch_videocore/include/'+name
