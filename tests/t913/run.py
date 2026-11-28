@@ -53,11 +53,14 @@ identity=dict(qemu_path=str(qemu),qemu_sha256=qemu_sha,qemu_version=subprocess.c
  corpus_verification_sha256=sha(manifest.parent/'corpus-verification.json'),build_manifest=str(manifest),build_manifest_sha256=sha(manifest),
  binary_sha256=b['binary_sha256'],image_sha256=b['image_sha256'],verified_objects=len(b['objects']),
  protocol_sha256=sha(frozen),runner_sha256=sha(ROOT/'tests/t886/run72.py'))
-(a.out/'identity.json').write_text(json.dumps(identity,indent=2))
+if (a.out/'identity.json').exists():
+ previous=json.loads((a.out/'identity.json').read_text());assert previous['binary_sha256']==identity['binary_sha256'] and previous['qemu_sha256']==identity['qemu_sha256']
+else:(a.out/'identity.json').write_text(json.dumps(identity,indent=2))
 env={k:v for k,v in os.environ.items() if not k.startswith(('T907_','T911_','ME1_','T84_'))}
 env['T899_BANK_FD']=str(bank.fileno())
-results=[]
-for pair in range(1,5):
+results=json.loads((a.out/'acquisition.json').read_text())['pairs'] if (a.out/'acquisition.json').exists() else []
+assert [x['pair'] for x in results]==list(range(1,len(results)+1))
+for pair in range(len(results)+1,5):
  space();assert sha(frozen)==plan['protocol_sha256'];assert sha(qemu)==qemu_sha;assert sha(b['binary'])==b['binary_sha256']
  target=a.out/f'pair-{pair}'
  cmd=[sys.executable,str(ROOT/'tests/t886/run72.py'),'--build',str(manifest),'--out',str(target),'--runs','2']
@@ -69,13 +72,14 @@ for pair in range(1,5):
     if not proc.name.isdigit():continue
     try:
      parts=(proc/'cmdline').read_bytes().split(bytes([0]));exe=Path(os.fsdecode(parts[0])).name
+     if len(parts)>1 and os.fsdecode(parts[1])=='/usr/share/unattended-upgrades/unattended-upgrade-shutdown':continue
      if 'objdump' not in exe and exe not in ['python','python3']:continue
      pid=int(proc.name);ancestor=pid;own=False
      for depth in range(20):
       if ancestor==os.getpid():own=True;break
       if ancestor<=1:break
       stat=Path(f'/proc/{ancestor}/stat').read_text().rsplit(')',1)[1].split();ancestor=int(stat[1])
-     if not own:external.append(dict(pid=pid,exe=exe,elapsed=time.monotonic()))
+     if not own:external.append(dict(pid=pid,exe=exe,command=[os.fsdecode(x) for x in parts if x],stat=(proc/'stat').read_text(),elapsed=time.monotonic()))
     except (OSError,ValueError,IndexError):pass
    time.sleep(.2)
   rc=child.wait()

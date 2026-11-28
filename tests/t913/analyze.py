@@ -15,6 +15,7 @@ def describe(values):
  mean=statistics.mean(values);sd=statistics.stdev(values) if len(values)>1 else None
  return dict(n=len(values),min=min(values),max=max(values),mean=mean,median=statistics.median(values),sd=sd,cv=sd/mean if sd is not None and mean else None)
 def case(path):
+ if not (path/'result.json').exists():return dict(path=str(path),result=dict(status='NOT_RUN_OR_NO_RESULT',measurement=None,conflicts=[]),capture_error='No retained result; no values fabricated'),None
  result=json.loads((path/'result.json').read_text());bounds=json.loads((path/'boundaries.json').read_text())
  base=dict(path=str(path),result=result,hle_per_thread_api=dict(available=False,reason='No complete per-thread/API interval collector in this ELF; sampled role/log records are not call counts.'),
   resource_contents=dict(available=False,reason='T899 captures command buffers, not referenced resource contents.'))
@@ -65,14 +66,18 @@ for pi in range(1,5):
  ratio=(m[1]['cpu_ms_per_flip']/m[0]['cpu_ms_per_flip'] if labels=='AB' else m[0]['cpu_ms_per_flip']/m[1]['cpu_ms_per_flip']) if all(m) and all(x['cpu_ms_per_flip']>0 for x in m) else None
  exclusions=[]
  external=root/f'pair-{pi}.external-conflicts.json'
- if external.exists() and json.loads(external.read_text()):exclusions.append(dict(reason='concurrency',evidence=str(external)))
+ if external.exists():
+  ext=json.loads(external.read_text());classify=root/f'pair-{pi}.external-classification.json'
+  if classify.exists():
+   classification=json.loads(classify.read_text());assert sha(external)==classification['raw_evidence_sha256'];ext=[x for x in ext if x['pid'] not in classification['confirmed_idle_daemon_pids']]
+  if ext:exclusions.append(dict(reason='concurrency',evidence=str(external)))
  for ri,record in enumerate(records):
   res=record['result']
   if res['conflicts']:exclusions.append(dict(run=ri+1,reason='concurrency'))
   if res['status']!='MEASURED_PENDING_EQUIVALENCE':exclusions.append(dict(run=ri+1,reason='technical_run_failure',detail=res))
   if record.get('capture_error'):exclusions.append(dict(run=ri+1,reason='incomplete_capture'))
   if res['measurement'] and max(res['measurement']['boundary_latency_ms'])>10:exclusions.append(dict(run=ri+1,reason='boundary_observation_latency_over_10ms',latencies=res['measurement']['boundary_latency_ms']))
-  command=json.loads((paths[ri]/'command.json').read_text())
+  command=json.loads((paths[ri]/'command.json').read_text()) if (paths[ri]/'command.json').exists() else []
   if not all(x in command for x in ['ME1_FAST_HLE=1','ME1_FAST_TIER2=0','T84_SEED=101']) or command[:3]!=['taskset','-c','0,1']:exclusions.append(dict(run=ri+1,reason='incorrect_config'))
   record['label']=labels[ri]
  interval_sids=set(records[0].get('selected_submit_ids',[]))|set(records[1].get('selected_submit_ids',[]))
@@ -92,7 +97,7 @@ stability=dict(batch_complete=complete,n_included=len(ratios),ci95=ci,t_critical
  provisional_stable=bool(complete and ci[0]>=.90 and ci[1]<=1.10 and all(.85<=r<=1.15 for r in ratios)),
  semantic_equivalence=False,CPU_gain=False)
 report=dict(stability=stability,status='AA_DIAGNOSTIC_ONLY',protocol_sha256=sha(root/'protocol-t912.frozen'),equivalence_valid=False,cpu_gain_claim=False,
- runs=runs,pairs=pairs,dispersion=dispersion,pair_ratio_dispersion=describe([p['cpu_B_over_A_ratio'] for p in pairs]),
+ acquired_results=sum(r['result']['status']!='NOT_RUN_OR_NO_RESULT' for r in runs),runs=runs,pairs=pairs,dispersion=dispersion,pair_ratio_dispersion=describe([p['cpu_B_over_A_ratio'] for p in pairs]),
  limitations=['Timing stability uses T912 predeclared limits only and never certifies semantic equivalence.','Strict signatures include addresses embedded in commands and do not certify resource contents.',
  'Progress callbacks cover selected translated blocks, not every block.','HLE per logical thread/API absent; principal published HLE counters are asynchronous diagnostics.',
  'T909 is a static inventory: 37 MRS, 13 potentially covered and 24 excluded; no dynamic causality.'])
