@@ -941,7 +941,9 @@ def main(argv=None):
     if args.cpu_corpus_rsp or args.cpu_runtime:
         try:
             from cpu_abi import require
-            from link_verify import parse_rsp
+            import shlex
+            from pathlib import Path
+            parse_rsp=lambda p: shlex.split(Path(p).read_text())
             paths=list(parse_rsp(args.cpu_corpus_rsp)) if args.cpu_corpus_rsp else []
             if not paths or not args.cpu_runtime:raise ValueError('provide corpus rsp and dependent runtime objects together')
             report=require(paths+args.cpu_runtime)
