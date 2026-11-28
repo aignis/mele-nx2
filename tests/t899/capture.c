@@ -145,6 +145,8 @@ uint64_t __wrap_me1_diag_block(uint64_t block){
   if(!failed&&checkpoints<2&&flip_id==boundary){
    dprintf(1,"T886_MAIN_PROGRESS tid=%ld slot=-1 flip=%u blocks=%llu checkpoint=pc_%llx ns=%llu\n",tid,boundary,(unsigned long long)main_blocks,(unsigned long long)block,
      (unsigned long long)({struct timespec t;clock_gettime(CLOCK_MONOTONIC,&t);(uint64_t)t.tv_sec*1000000000+t.tv_nsec;}));
+   extern void t923_boundary(unsigned) __attribute__((weak));
+   if(t923_boundary)t923_boundary(boundary);
    checkpoints++;
   }
   if(!failed&&flip_id==150&&checkpoints==2&&!pending){

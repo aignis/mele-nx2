@@ -34,6 +34,7 @@ while i<len(orig)-1:
  cmd.append(orig[i]);i+=1
 assert build.get('capture_protocol')=='t897-capture-v1','build lacks T899 capture producer'
 if build.get('t84_mode')=='passive':cmd.extend(['-E','T84_MODE=passive'])
+if 't923_hle_counts' in build:cmd.extend(['-E','T923_HLE_COUNTS='+str(build['t923_hle_counts'])])
 cmd.extend(['-E','T899_CAPTURE=1',build['binary']])
 assert 'ME1_ENTRY=0x80' in cmd and 'T84_SEED=101' in cmd and cmd[:3]==['taskset','-c','0,1']
 env={k:v for k,v in os.environ.items() if not k.startswith(('ME1_','T84_'))}
