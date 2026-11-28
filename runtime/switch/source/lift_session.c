@@ -157,6 +157,31 @@ void lift_profile_register(lift_profile_source source, void *context) {
 __attribute__((weak)) int lift_threads_sample_cpu(char *buf, size_t cap, int final) {
     (void)buf; (void)cap; (void)final; return 0;
 }
+#ifdef LIFT_BOUNDARY_DIAG
+#include "boundary_diag.h"
+extern const unsigned char _start[];
+static void boundary_sample(uint64_t ms,const char *payload) {
+    const char *f=strstr(payload," frames=");
+    if(!f)return; // unavailable frame observation is not evidence of a stall
+    char *end;uint64_t frames=strtoull(f+8,&end,10);
+    if(end==f+8 || !lift_boundary_stalled(ms,frames))return;
+    char line[768];
+    int n=snprintf(line,sizeof line,"BOUNDARY_STALL schema=1 ms=%llu frames=%llu pc_kind=last_known_host_boundary lr_kind=last_known_host_lr execution_current=unknown owner_kind=os_tls liveness=unknown image_base=0x%llx slots=%llu cap=64\n",(unsigned long long)ms,(unsigned long long)frames,(unsigned long long)(uintptr_t)_start,(unsigned long long)__atomic_load_n(&lift_boundary_next,__ATOMIC_ACQUIRE));
+    if(n>0)lift_session_append_profile(line,(unsigned long)n,0);
+    for(unsigned i=0;i<LIFT_BOUNDARY_SLOTS;i++){
+        LiftBoundary b;
+        if(!lift_boundary_snapshot(i,&b)){
+            if(__atomic_load_n(&lift_boundary_records[i].seq,__ATOMIC_RELAXED)){
+                n=snprintf(line,sizeof line,"BOUNDARY slot=%u snapshot=busy\n",i);
+                if(n>0)lift_session_append_profile(line,(unsigned long)n,0);
+            }
+            continue;
+        }
+        n=snprintf(line,sizeof line,"BOUNDARY slot=%u seq=%llu tag=%llu ctx_last=0x%llx x18=0x%llx pc_last=0x%llx lr_last=0x%llx gsp_last=0x%llx gfs_last=0x%llx base_last=0x%llx host_tp=0x%llx nzcv_last=0x%llx\n",i,(unsigned long long)b.seq,(unsigned long long)b.tag,(unsigned long long)b.context,(unsigned long long)b.x18,(unsigned long long)b.pc,(unsigned long long)b.lr,(unsigned long long)b.gsp,(unsigned long long)b.gfs,(unsigned long long)b.base,(unsigned long long)b.tp,(unsigned long long)b.nzcv);
+        if(n>0 && (size_t)n<sizeof line)lift_session_append_profile(line,(unsigned long)n,0);
+    }
+}
+#endif
 int lift_profile_sample(uint64_t tick, int final) {
     char payload[4096] = {0}, cpu_buf[512] = {0}, clocks[160] = {0}, vkpc[512] = {0}, line[5120];
 #ifdef __SWITCH__
@@ -176,6 +201,9 @@ int lift_profile_sample(uint64_t tick, int final) {
     else {
         for (int i = 0; i < n; i++) if (payload[i] == '\r' || payload[i] == '\n' || !payload[i]) payload[i] = ' ';
         if (n > 0) payload[n] = 0;
+#ifdef LIFT_BOUNDARY_DIAG
+        if(!final)boundary_sample(tick,payload);
+#endif
         int cn = lift_threads_sample_cpu(cpu_buf, sizeof cpu_buf, final);
         if (cn <= 0 || (size_t)cn >= sizeof cpu_buf) cpu_buf[0] = 0;
         int len = snprintf(line, sizeof line, "build=%s run=%s tick=%llu SAMPLER seq=%llu errno=%d snapshot_busy=%d snapshot_error=%d final=%d %s%s%s %s%s%s\n",

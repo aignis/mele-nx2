@@ -128,6 +128,7 @@ _recomp_call_shim:
     ldr x0,[sp,#736]
     ldr x1,[sp,#744]
     mov x2,sp
+    LIFT_BOUNDARY 20 // entering host HLE
     bl host_shim_hit
     HLE_RETURN
 .global _recomp_dispatch_external
@@ -137,6 +138,7 @@ _recomp_dispatch_external:
     ldr x0,[sp,#736]
     ldr x1,[sp,#56]
     mov x2,sp
+    LIFT_BOUNDARY 21 // entering external HLE
     bl me1_dispatch_external_c
     HLE_RETURN
 
@@ -179,7 +181,9 @@ call_guest_prologue:
     LIFT_CHECK_CONTEXT
     ldr x17, [x4, #0x330]
     msr nzcv, x17
+    LIFT_BOUNDARY 10 // entering guest
     blr  x9
+    LIFT_BOUNDARY 11 // returned from guest
     mrs x17, nzcv
     stp x16, x30, [sp, #-16]!
     bl _recomp_guest_context_v2

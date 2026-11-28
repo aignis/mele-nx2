@@ -43,6 +43,7 @@ me1_bink_not_started_yield:
     movk x16, #0x1d3, lsl #16
     cmp x17, x16
     b.ne 1f
+    LIFT_BOUNDARY 30
     bl me1_yield
 1:
     LIFT_REFRESH_CONTEXT

@@ -47,6 +47,7 @@ me1_oodle_hle:
     mov  x2, x22            // rawBuf   (guest address)
     mov  x3, x21            // rawLen
     mov  x4, x28            // guest memory base
+    LIFT_BOUNDARY 31
     bl   me1_oodle_decompress_guest
     mov  x19, x0            // RAX = bytes decoded, 0 = OODLELZ_FAILED
     LIFT_REFRESH_CONTEXT

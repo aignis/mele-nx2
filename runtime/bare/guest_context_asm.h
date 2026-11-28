@@ -18,6 +18,7 @@
 // ABI3: x18 caches the current TLS context only while executing guest code.
 // x16/LR are live at these boundaries. The v2 getter has no other effects.
 .macro LIFT_REFRESH_CONTEXT
+    LIFT_BOUNDARY 2 // host returned; x18 may be clobbered
     stp x16,x30,[sp,#-16]!
 #ifdef LIFT_CONTEXT_POISON
     mov x18,#0xdead
@@ -32,6 +33,7 @@
 .Lctx_ok\@:
 #endif
     ldp x16,x30,[sp],#16
+    LIFT_BOUNDARY 3 // refreshed, about to resume guest
 .endm
 
 // Independent consumer assertion. EOR/CBZ leave guest NZCV unchanged.
@@ -44,5 +46,18 @@
     brk #0x823
 .Lctx_checked\@:
     ldp x16,x30,[sp],#16
+#endif
+.endm
+
+// T868: bounded breadcrumbs. x16/x17/LR and every architectural state are preserved.
+.macro LIFT_BOUNDARY tag
+#ifdef LIFT_BOUNDARY_DIAG
+    stp x16,x17,[sp,#-32]!
+    str x30,[sp,#16]
+    mov x16,#\tag
+    mov x17,x30
+    bl lift_boundary_publish
+    ldr x30,[sp,#16]
+    ldp x16,x17,[sp],#32
 #endif
 .endm

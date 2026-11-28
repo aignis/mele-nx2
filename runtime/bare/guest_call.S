@@ -44,7 +44,9 @@ call_guest_cb:
     LIFT_CHECK_CONTEXT
     ldr x17, [x4, #0x330]
     msr nzcv, x17
+    LIFT_BOUNDARY 10 // entering guest
     blr  x16
+    LIFT_BOUNDARY 11 // returned from guest
     mrs x17, nzcv
     stp x16, x30, [sp, #-16]!
     bl _recomp_guest_context_v2

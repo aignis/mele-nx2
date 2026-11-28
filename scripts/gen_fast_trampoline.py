@@ -73,6 +73,7 @@ body='''    sub sp, sp, #16
     mov x1, x24
     mov x2, x23
     mov x3, x22
+    LIFT_BOUNDARY 22 // entering fast host HLE
     blr x16
     LIFT_REFRESH_CONTEXT
     tbz x29, #63, .Lfast_success

@@ -110,6 +110,7 @@
     mov x3,x24
     movz x2,#(\tag & 0xffff)
     movk x2,#((\tag >> 16) & 0xffff),lsl #16
+    LIFT_BOUNDARY 32
     bl \target
     ldp q0,q1,[sp,#192]
     ldp q2,q3,[sp,#224]

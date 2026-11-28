@@ -216,6 +216,7 @@ _recomp_indirect_call:
     CACHE_FAST 0
     SAVE
     ldr  x0, [sp, #16]
+    LIFT_BOUNDARY 33
     bl   me1_diag_block
     bl   recomp_lookup_guest
     mov  x16, x0
@@ -236,6 +237,7 @@ _recomp_indirect_call:
 9:
     RELEASE                   // x30 = caller LR again; call the host bridge and come back
     str  x30, [sp, #-16]!
+    LIFT_BOUNDARY 34
     blr  x0
     LIFT_REFRESH_CONTEXT
     ldr  x30, [sp], #16
@@ -247,6 +249,7 @@ _recomp_indirect_jump:
     CACHE_FAST 0
     SAVE
     ldr  x0, [sp, #16]
+    LIFT_BOUNDARY 33
     bl   me1_diag_block
     bl   recomp_lookup_guest
     mov  x16, x0
@@ -266,6 +269,7 @@ _recomp_indirect_jump:
 9:
     RELEASE
     str x30,[sp,#-16]!
+    LIFT_BOUNDARY 34
     blr x0
     LIFT_REFRESH_CONTEXT
     ldr x30,[sp],#16
