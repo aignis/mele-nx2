@@ -128,7 +128,7 @@ for arch,cc,cxx,extra,run in [('host','gcc','g++',[],[]),('aarch64','aarch64-lin
  # Runtime's host-only test shell has no AArch64 implementation; select it for Linux/QEMU.
  fixture=(r/'tests/t63/fios.c').read_text().replace('#include "../../runtime/bare/libc_shims.c"','#include "shim.c"')
  shim=(r/'runtime/bare/libc_shims.c').read_text().replace('#if !defined(__aarch64__) && !defined(ME1_SERVICE_TEST)','#if !defined(ME1_SERVICE_TEST)')
- (out/'shim.c').write_text(shim);(out/'fios.c').write_text(fixture)
+ fixture='\n'.join(line for line in fixture.split('\n') if not line.startswith('int me1_math_dispatch_frame(')); (out/'shim.c').write_text(shim);(out/'fios.c').write_text(fixture)
  cmds=[[cc,*extra,*cflags,'-I'+str(r/'runtime/bare'),'-c',str(out/'fios.c'),'-o',str(obj)],[cxx,*extra,*flags,str(out/'tracker.cpp'),str(obj),'-Wl,--gc-sections','-o',str(exe)]]
  for cmd in cmds:
   p=subprocess.run(cmd,capture_output=True,text=True);assert p.returncode==0,p.stderr[-2000:]

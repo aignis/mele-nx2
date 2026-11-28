@@ -6,4 +6,6 @@ int main(void){LiftOverlay s;lift_overlay_init(&s);s.open=1;s.submenu=1;s.select
 lift_overlay_input(&s,OVERLAY_DOWN,1);assert(s.selected==8);
 lift_overlay_input(&s,0,2);lift_overlay_input(&s,OVERLAY_RIGHT,3);assert(selected==8&&value==1);
 lift_overlay_input(&s,0,4);lift_overlay_input(&s,OVERLAY_LEFT,5);assert(value==0);
-lift_overlay_input(&s,0,6);lift_overlay_input(&s,OVERLAY_DOWN,7);assert(s.selected==0);return 0;}
+lift_overlay_input(&s,0,6);lift_overlay_input(&s,OVERLAY_DOWN,7);assert(s.selected==9);
+lift_overlay_input(&s,0,8);lift_overlay_input(&s,OVERLAY_DOWN,9);assert(s.selected==10);
+unsigned resolution=s.config.resolution;lift_overlay_input(&s,0,20);lift_overlay_input(&s,OVERLAY_RIGHT,21);assert(s.config.resolution==(resolution^1));lift_overlay_input(&s,0,22);lift_overlay_input(&s,OVERLAY_DOWN,23);assert(s.selected==0);return 0;}

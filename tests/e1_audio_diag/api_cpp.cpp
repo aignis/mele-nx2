@@ -11,7 +11,7 @@ static void existing_sink_adapter(void *opaque, const char *line) noexcept {
     const auto size = std::strlen(line);
     assert(size < sizeof c.last);
     std::memcpy(c.last, line, size + 1); // copy before returning: input is transient
-    ++c.lines;
+    if (!std::strncmp(line,"LIFT_AUDIO_STATS ",17) || !std::strncmp(line,"LIFT_AUDIO_IMPORTS ",19)) ++c.lines;
 }
 int main() {
     AudioDiagReader reader{};

@@ -19,7 +19,7 @@ static void consume(void *opaque, const char *line) {
     snprintf(expected, sizeof expected, "schema=1 batch=%" PRIu64 " ms=%" PRIu64,
              c->batch, c->now_ms);
     assert(strstr(line, expected));
-    ++c->lines;
+    if (!strncmp(line,"LIFT_AUDIO_STATS ",17) || !strncmp(line,"LIFT_AUDIO_IMPORTS ",19) || !strncmp(line,"LIFT_AUDIO_PORT ",16) || !strncmp(line,"LIFT_AUDIO3D ",13)) ++c->lines;
     if (!strncmp(line, "LIFT_AUDIO_STATS", 16)) {
         const char *field = strstr(line, " records=");
         assert(field && sscanf(field, " records=%u", &c->expected_records) == 1);

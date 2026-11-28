@@ -5,7 +5,7 @@
 #include <pthread.h>
 #include <stdint.h>
 static unsigned lines;static int maximal;
-static void sink(void *ctx,const char *line){assert(ctx==(void *)&lines);assert(strlen(line)<1024);if(maximal && !strncmp(line,"LIFT_AUDIO_PORT",15))assert(strstr(line,"pcm_nz=18446744073709551615"));lines++;AudioDiagSnapshot s;lift_audio_diag_snapshot(&s);}
+static void sink(void *ctx,const char *line){assert(ctx==(void *)&lines);assert(strlen(line)<1024);if(maximal && !strncmp(line,"LIFT_AUDIO_PORT",15))assert(strstr(line,"pcm_nz=18446744073709551615"));if (!strncmp(line,"LIFT_AUDIO_STATS ",17) || !strncmp(line,"LIFT_AUDIO_IMPORTS ",19) || !strncmp(line,"LIFT_AUDIO_PORT ",16) || !strncmp(line,"LIFT_AUDIO3D ",13)) lines++;AudioDiagSnapshot s;lift_audio_diag_snapshot(&s);}
 static void *add(void *unused){(void)unused;for(unsigned i=0;i<20000;i++)lift_audio_diag_add(2,AD_OUTPUT,1);return NULL;}
 static void *errors(void *arg){uintptr_t v=(uintptr_t)arg;for(unsigned i=0;i<100000;i++)lift_audio_diag_error((unsigned)v,(uint32_t)(v+100));return NULL;}
 int main(void){pthread_t t[4];

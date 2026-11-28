@@ -45,7 +45,7 @@ int main(int argc,char **argv){
  h=open_file();assert(read_file(h,13)==13);assert(!memcmp(guest+512,want,13));
  assert(!call("sceFiosFHCloseSync",0,h,0,0,0));
  if(boot_mode){assert(profile_result==1);assert(host_opens==1);for(unsigned i=0;i<32;i++)assert(!host_files[i]);}else assert(resolution_cache_state==0);
- LiftOverlay ui;lift_overlay_init(&ui);ui.config.resolution=boot_mode;lift_overlay_boot_resolution(&ui);ui.open=1;ui.submenu=1;ui.selected=8;
+ LiftOverlay ui;lift_overlay_init(&ui);ui.config.resolution=boot_mode;lift_overlay_boot_resolution(&ui);ui.open=1;ui.submenu=1;ui.selected=10;
  lift_overlay_input(&ui,OVERLAY_RIGHT,1);assert(ui.config.resolution!=boot_mode && ui.resolution_applied==boot_mode);
  lift_overlay_input(&ui,0,2);lift_overlay_input(&ui,OVERLAY_LEFT,3);assert(ui.config.resolution==boot_mode);
  lift_overlay_input(&ui,0,4);lift_overlay_input(&ui,OVERLAY_RIGHT,5);assert(ui.config.resolution!=boot_mode);
