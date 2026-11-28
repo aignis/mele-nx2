@@ -14,6 +14,7 @@ parser.add_argument('--stop-file',type=Path)
 parser.add_argument('--stop-after-present',action='store_true',help='Stop after the existing Vulkan readback confirms its first present')
 parser.add_argument('--present-count',type=int,default=1,help='Completed readbacks required before optional present stop')
 args=parser.parse_args()
+if args.present_count<1:raise SystemExit('present-count must be positive')
 res=validate_resources(args.resources)
 if not args.game.is_dir():raise SystemExit('GAME_DIRECTORY_MISSING')
 # Accept the dump selected in the existing launcher, or its ME1 directory.
@@ -75,7 +76,7 @@ start=time.monotonic();reason=None;proc=None;forced_kill=False
 try:
  with (out/'qemu.log').open('wb') as log:
   proc=subprocess.Popen(cmd,stdout=log,stderr=subprocess.STDOUT,cwd=out,preexec_fn=limit_child,start_new_session=True,env={k:v for k,v in os.environ.items() if not k.startswith(('ME1_','T257_','T267_','T285_','VC_MOCK','VK_','LD_'))})
-  (out/'command.json').write_text(json.dumps(dict(command=cmd,pid=proc.pid,host=platform.node(),limit_bytes=LIMIT,binary_sha256=binary_hash,mode=args.mode,resources=str(args.resources.resolve()),horizon_equivalent=False),indent=2))
+  (out/'command.json').write_text(json.dumps(dict(command=cmd,runner_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),resources_sha256=hashlib.sha256(args.resources.read_bytes()).hexdigest(),pid=proc.pid,host=platform.node(),limit_bytes=LIMIT,binary_sha256=binary_hash,mode=args.mode,resources=str(args.resources.resolve()),horizon_equivalent=False),indent=2))
   # Observe QEMU immediately after exec, without a debugger changing signal delivery.
   for _ in range(100):
    if proc.poll() is not None:break
