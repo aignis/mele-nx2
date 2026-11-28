@@ -21,7 +21,7 @@ def conflicts(allowed=0):
  return rows
 def proc(pid,tid):
  path=Path(f'/proc/{pid}/task/{tid}/stat');raw=path.read_text();x=raw.rsplit(')',1)[1].split()
- return dict(path=str(path),raw=raw,utime=int(x[11]),stime=int(x[12]),starttime=int(x[19]),cpu=int(x[36]),read_ns=time.monotonic_ns())
+ return dict(tid=tid,path=str(path),raw=raw,utime=int(x[11]),stime=int(x[12]),starttime=int(x[19]),cpu=int(x[36]),read_ns=time.monotonic_ns())
 lock=open('/home/icasula/qemu-bank.lock','a+');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
 assert not conflicts(),conflicts()
 lock.seek(0);lock.truncate();json.dump(dict(owner='E2 T886',pid=os.getpid(),output=str(a.out)),lock);lock.flush()
@@ -39,6 +39,7 @@ save(a.out/'identity.json',dict(build_manifest=str(a.build),build_sha256=sha(a.b
 results=[]
 for run in [1,2]:
  case=a.out/str(run);case.mkdir();save(case/'command.json',cmd)
+ preflight=conflicts();save(case/'preflight.json',dict(conflicts=preflight,monotonic_ns=time.monotonic_ns()));assert not preflight,preflight
  start=time.monotonic();last=start;offset=0;pending='';roles={};flips=[];inputs=[];submits=[];bounds={};bad=[];reason=None;next_scan=start
  with (case/'qemu.log').open('w') as log:
   child=subprocess.Popen(cmd,stdout=log,stderr=subprocess.STDOUT,start_new_session=True,cwd=case,env=env)
@@ -56,7 +57,8 @@ for run in [1,2]:
       row={k:(int(v,16) if k in ['hash','mask'] else int(v)) for k,v in re.findall(r'(\w+)=([-\da-f]+)',line)}
       flips.append(row);last=now
       if row['id'] in [30,150]:
-       snap=proc(child.pid,row['tid']);snap.update(flip=row,latency_ns=snap['read_ns']-row['ns'],role_evidence=roles.get(row['tid']),inputs_seen=len(inputs),submits_seen=len(submits));bounds[str(row['id'])]=snap
+       assert len(roles)==1,roles
+       main_tid=next(iter(roles));snap=proc(child.pid,main_tid);snap.update(flip=row,latency_ns=snap['read_ns']-row['ns'],role_evidence=roles.get(main_tid),inputs_seen=len(inputs),submits_seen=len(submits));bounds[str(row['id'])]=snap
       if row['id']>=150:reason='FLIP150'
     if now>=next_scan:
      bad += [dict(elapsed=now-start,**x) for x in conflicts(child.pid)];next_scan=now+1
@@ -75,9 +77,9 @@ for run in [1,2]:
  measurement=None
  if set(bounds)=={'30','150'}:
   b,e=bounds['30'],bounds['150']
-  valid &= bool(b['role_evidence'] and e['role_evidence']) and b['flip']['tid']==e['flip']['tid'] and b['starttime']==e['starttime']
+  valid &= bool(b['role_evidence'] and e['role_evidence']) and b['tid']==e['tid'] and b['starttime']==e['starttime']
   ticks=e['utime']+e['stime']-b['utime']-b['stime']
-  measurement=dict(tid=b['flip']['tid'],flips=120,delta_utime=e['utime']-b['utime'],delta_stime=e['stime']-b['stime'],cpu_seconds=ticks/os.sysconf('SC_CLK_TCK'),cpu_ms_per_flip=1000*ticks/os.sysconf('SC_CLK_TCK')/120,wall_seconds=(e['flip']['ns']-b['flip']['ns'])/1e9,observer_wall_seconds=(e['read_ns']-b['read_ns'])/1e9,boundary_latency_ms=[b['latency_ns']/1e6,e['latency_ns']/1e6])
+  measurement=dict(tid=b['tid'],flip_emitter_tid=b['flip']['tid'],flips=120,delta_utime=e['utime']-b['utime'],delta_stime=e['stime']-b['stime'],cpu_seconds=ticks/os.sysconf('SC_CLK_TCK'),cpu_ms_per_flip=1000*ticks/os.sysconf('SC_CLK_TCK')/120,wall_seconds=(e['flip']['ns']-b['flip']['ns'])/1e9,observer_wall_seconds=(e['read_ns']-b['read_ns'])/1e9,boundary_latency_ms=[b['latency_ns']/1e6,e['latency_ns']/1e6])
  for name,data in [('boundaries',bounds),('flips',flips),('inputs',inputs),('submits',submits)]:save(case/(name+'.json'),data)
  result=dict(run=run,status='MEASURED_PENDING_EQUIVALENCE' if valid else 'BLOCKED',stop=reason,max_flip=max([x['id'] for x in flips],default=0),wall_seconds=time.monotonic()-start,measurement=measurement,errors=errors,conflicts=bad,returncode=rc,log_sha256=sha(case/'qemu.log'),role_evidence=roles)
  save(case/'result.json',result);results.append(result);print(json.dumps(result),flush=True)

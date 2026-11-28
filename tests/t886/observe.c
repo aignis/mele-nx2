@@ -54,13 +54,19 @@ void t886_after(const char*n,const uint64_t*a,uint64_t ret){
   uint64_t id=atomic_fetch_add(&submits,1)+1;
   dprintf(1,"T886_SUBMIT id=%llu name=%s ret=%llu args=%llx,%llx,%llx,%llx,%llx,%llx\n",(unsigned long long)id,n,(unsigned long long)ret,(unsigned long long)a[5],(unsigned long long)a[4],(unsigned long long)a[3],(unsigned long long)a[2],(unsigned long long)a[1],(unsigned long long)a[0]);
  }
- if((!strcmp(n,"scePadRead")||!strcmp(n,"scePadReadState"))&&ret==0){
-  uint32_t mask;memcpy(&mask,guest+a[4],4);atomic_fetch_add(&pads,1);
-  uint32_t old=atomic_exchange(&pad_mask,mask);
-  if(mask!=old)dprintf(1,"T886_INPUT flip=%llu mask=%x\n",(unsigned long long)atomic_load(&flips),mask);
- }
- if(isflip(n)&&ret==0){
+ if(0&&isflip(n)&&ret==0){
   uint64_t f=atomic_fetch_add(&flips,1)+1;
   dprintf(1,"T886_FLIP id=%llu ns=%llu tid=%ld slot=%d calls=%llu hash=%llx submits=%llu pads=%llu mask=%x\n",(unsigned long long)f,(unsigned long long)mono_ns(),syscall(SYS_gettid),me1_current_slot(),(unsigned long long)work_calls,(unsigned long long)work_hash,(unsigned long long)atomic_load(&submits),(unsigned long long)atomic_load(&pads),atomic_load(&pad_mask));
  }
+}
+
+void t886_pad(uint32_t mask){
+ atomic_fetch_add(&pads,1);
+ uint32_t old=atomic_exchange(&pad_mask,mask);
+ if(mask!=old)dprintf(1,"T886_INPUT flip=%llu mask=%x\n",(unsigned long long)atomic_load(&flips),mask);
+}
+void t886_flip_marker(uint64_t f){
+ extern unsigned lift_fast_hle_calls;
+ atomic_store(&flips,f);
+ dprintf(1,"T886_FLIP id=%llu ns=%llu tid=%ld slot=%d calls=%llu hash=%llx submits=%llu pads=%llu mask=%x fast=%u\n",(unsigned long long)f,(unsigned long long)mono_ns(),syscall(SYS_gettid),me1_current_slot(),(unsigned long long)work_calls,(unsigned long long)work_hash,(unsigned long long)atomic_load(&submits),(unsigned long long)atomic_load(&pads),atomic_load(&pad_mask),__atomic_load_n(&lift_fast_hle_calls,__ATOMIC_RELAXED));
 }
