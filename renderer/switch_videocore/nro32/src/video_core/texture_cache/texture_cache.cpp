@@ -27,6 +27,7 @@ extern "C" { std::atomic<uint64_t> t450_gpu_dirty_marks{0}; }
 #include "t400_metrics.h"
 #include "video_core/texture_cache/texture_cache.h"
 #include "t249_oom_retry.h"
+#include "t718_image_recovery.h"
 #include "video_core/texture_cache/tile_manager.h"
 
 #include "t292_budget.h"
@@ -586,17 +587,17 @@ ImageId TextureCache::FindImage(ImageDesc& desc, bool exact_fmt) {
         // Only old, clean images are discardable. Keep every overlap candidate and
         // anything used by this command buffer; current draw descriptors remain valid.
         T249::EvictionScope recovery{[&] {
-            size_t remaining = 64;
-            lru_cache.ForEachItemBelow(gc_tick, [&](ImageId old_id) {
-                if (!remaining) return true;
-                auto& old = slot_images[old_id];
-                if (old.tick_accessed_last >= scheduler.CurrentTick() || old.SafeToDownload() ||
-                    True(old.flags & ImageFlagBits::GpuModified) ||
-                    std::find(image_ids.begin(), image_ids.end(), old_id) != image_ids.end()) return false;
-                --remaining;
-                FreeImage(old_id);
-                return false;
-            });
+            T718::Collect<ImageId>([&](auto visit) {
+                lru_cache.ForEachItemBelow(gc_tick, visit);
+            }, [&](ImageId old_id) {
+                const auto& old = slot_images[old_id];
+                if (old.tick_accessed_last >= scheduler.CurrentTick()) return T718::Current;
+                if (old.SafeToDownload()) return T718::Download;
+                if (True(old.flags & ImageFlagBits::GpuModified)) return T718::Modified;
+                if (std::find(image_ids.begin(), image_ids.end(), old_id) != image_ids.end())
+                    return T718::Overlap;
+                return T718::Safe;
+            }, [&](ImageId old_id) { FreeImage(old_id); });
         }};
         image_id = slot_images.insert(instance, scheduler, blit_helper, slot_image_views, info);
         RegisterImage(image_id);
