@@ -706,7 +706,6 @@ void InitTimestamps(const Scheduler* scheduler, const Instance& instance) {
     ring.bits = families.at(instance.GetGraphicsQueueFamilyIndex()).timestampValidBits;
     ring.period = physical.getProperties().limits.timestampPeriod;
     ring.device = static_cast<VkDevice>(instance.GetDevice());
-    ring.progress_queue=reinterpret_cast<uint64_t>(static_cast<VkQueue>(instance.GetGraphicsQueue()));
 #ifndef __SWITCH__
     std::fprintf(stderr,"T469 timestamps valid_bits=%u period_ns=%g\n",ring.bits,ring.period);
 #endif

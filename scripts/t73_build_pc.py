@@ -31,20 +31,35 @@ for folder in ['shader_recompiler','video_core']:
   jobs.append((relative,cmd,cwd));mapping[source.name+'.o']=str(dest)
 # Preserve real PM4 runner, append actual source-derived build identity for scoped caches.
 import hashlib
-identity=hashlib.sha256(b''.join(p.read_bytes() for p in sorted(inc.rglob('*')) if p.is_file())).hexdigest()
-main=Path('/home/icasula/e3-t588-pc/main.cpp').read_text()+ '\nextern "C" const char* lift_session_build(){return "t73-pc-'+identity+'";}\n'
+identity=hashlib.sha256(Path(__file__).read_bytes()+b'T73-diagnostic-PC-current-tree\0'+b''.join(p.read_bytes() for p in sorted(inc.rglob('*')) if p.is_file())).hexdigest()
+main='#include <chrono>\n#include "lift_session.h"\n#include "t196_buffer_diag.h"\n'+Path('/home/icasula/e3-t588-pc/main.cpp').read_text()
+main=main.replace(' try{',' try{\n  check(lift_session_reserve(".","'+identity[:32]+'",std::chrono::steady_clock::now().time_since_epoch().count(),getpid())==1,"session reserve");\n  t196_init();',1)
+main=main.replace('lift_vc_shutdown();','lift_vc_shutdown();lift_session_end();')
 (o/'main.cpp').write_text(main)
 base=json.loads(Path('/home/icasula/e3-t588-pc/commands.json').read_text())
 _,cmd,cwd=next(x for x in base if x[0]=='main');cmd=list(cmd);cmd[1:1]=['-I'+str(inc)];cmd[cmd.index('-c')+1]=str(o/'main.cpp');cmd[cmd.index('-o')+1]=str(o/'main.o');jobs.append(('main',cmd,cwd))
+(o/'diagnostics.cpp').write_text('#include <vk_mem_alloc.h>\n#include "'+str(r/'renderer/switch_videocore/diagnostics/t8_oom_diag.cpp')+'"\n')
+diag=list(template);diag[1:1]=['-ffunction-sections','-fdata-sections'];diag[diag.index('-c')+1]=str(o/'diagnostics.cpp');diag[diag.index('-o')+1]=str(o/'diagnostics.o');diag[diag.index('-MF')+1]=str(o/'diagnostics.d');jobs.append(('diagnostics',diag,cwd))
+session=['/usr/bin/clang-19','-O2','-ffunction-sections','-fdata-sections','-I'+str(r/'runtime/switch/source'),'-c',str(r/'runtime/switch/source/lift_session.c'),'-o',str(o/'session.o')];jobs.append(('session',session,cwd))
+for name,source in [('backend',r/'renderer/switch_videocore/abi/backend.cpp'),('readback',Path('/home/icasula/e1-t412-nro41-drain-t401/tests/t8b_native/readback.cpp'))]:
+ cmd=list(template);cmd[cmd.index('-c')+1]=str(source);cmd[cmd.index('-o')+1]=str(o/(name+'.o'));cmd[cmd.index('-MF')+1]=str(o/(name+'.d'));cmd[1:1]=['-I'+str(r/'renderer/switch_videocore/abi')];
+ if name=='backend':cmd.insert(1,'-DT8B_NATIVE_DIAGNOSTICS=1')
+ jobs.append((name,cmd,cwd));mapping[name+'.o']=str(o/(name+'.o'))
+cmd=list(template);cmd[1:1]=['-ffunction-sections','-fdata-sections'];cmd[cmd.index('-c')+1]=str(r/'renderer/switch_videocore/diagnostics/t8_diag_switches.cpp');cmd[cmd.index('-o')+1]=str(o/'diag_switches.o');cmd[cmd.index('-MF')+1]=str(o/'diag_switches.d');jobs.append(('diag_switches',cmd,cwd))
 def go(job):
  name,cmd,cwd=job;dest=Path(cmd[cmd.index('-o')+1])
- if dest.exists():return
+ if dest.exists() and name not in ['main','session','diagnostics','backend','readback']:return
  with dest.with_suffix('.log').open('w') as f:p=subprocess.run(cmd,cwd=cwd,stdout=f,stderr=f)
  print(name,p.returncode,flush=True);assert p.returncode==0,name
 (o/'commands.json').write_text(json.dumps(jobs,indent=2))
 with concurrent.futures.ThreadPoolExecutor(2) as pool:list(pool.map(go,jobs))
-link=json.loads((b/'link-uniform.json').read_text())
+link=[x for x in json.loads((b/'link-uniform.json').read_text()) if x!='-rdynamic']
+mapping.update({key.removesuffix('.cpp.o')+'.o':value for key,value in list(mapping.items()) if key.endswith('.cpp.o')})
+mapping.update({key.removeprefix('vk_'):value for key,value in list(mapping.items()) if key.startswith('vk_')})
+mapping['buffer.o']=mapping['buffer_cache.cpp.o']
+mapping.update({'texture.o':mapping['texture_cache.cpp.o'],'presenter.o':mapping['vk_presenter.cpp.o'],'shader_hle.o':mapping['vk_shader_hle.cpp.o']})
 link=[mapping.get(Path(x).name,x) if x.endswith('.o') else x for x in link]
 link=[str(o/'main.o') if Path(x).name=='bink_main.o' else x for x in link];link[link.index('-o')+1]=str(o/'replay')
+link[1:1]=['-Wl,--gc-sections',str(o/'diagnostics.o'),str(o/'session.o'),str(o/'diag_switches.o')]
 with (o/'link.log').open('w') as f:subprocess.run(link,cwd=jobs[0][2],stdout=f,stderr=f,check=True)
 (o/'link.json').write_text(json.dumps(link,indent=2))
