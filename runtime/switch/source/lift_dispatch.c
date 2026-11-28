@@ -270,6 +270,7 @@ static void host_shim_hit_inner(const void *shim, uint64_t site, LiftHleCall *ca
     }
 #ifdef ME1_AUDIO
     const unsigned audio_index = nc_audio[h];
+    const unsigned audio_timing_op = nc_audio_timing[h];
 #endif
 #ifdef LIFT_HLE_OBSERVER
     lift_hle_observer_resolve(me1_current_slot(), !name ? LIFT_HLE_UNRESOLVED :
@@ -327,7 +328,7 @@ static void host_shim_hit_inner(const void *shim, uint64_t site, LiftHleCall *ca
 #endif
 #ifdef ME1_AUDIO
     LiftAudioTiming audio_timing;
-    if(nc_audio_timing[h])lift_audio_timing_dispatch_begin(&audio_timing,(unsigned)A[5],nc_audio_timing[h],site);
+    if(audio_timing_op)lift_audio_timing_dispatch_begin(&audio_timing,(unsigned)A[5],audio_timing_op,site);
 #endif
     if (fl & (F_MEMCPY | F_MEMSET | F_MEMMOVE)) {
         /* same semantics as the bare shims (range check on both sides, then the native ARM64 routine) without
@@ -355,7 +356,7 @@ static void host_shim_hit_inner(const void *shim, uint64_t site, LiftHleCall *ca
         else call->result.value = hle_dispatch_frame(name, A, &call->result);
     }
 #ifdef ME1_AUDIO
-    if(nc_audio_timing[h])lift_audio_timing_dispatch_end(&audio_timing);
+    if(audio_timing_op)lift_audio_timing_dispatch_end(&audio_timing);
     if (audio_index) lift_audio_import_record(audio_index,call->result.value);
     if(fl & F_AUDIO_EVENT) lift_audio_diag_lifecycle(name,site,A,call->result.value);
 #endif

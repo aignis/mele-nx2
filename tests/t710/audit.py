@@ -24,7 +24,8 @@ assert v==old('lift_audio3d.cpp'),'Audio3d behavior changed'
 v=remove_lines(strip_include((s/'lift_dispatch.c').read_text()),[
  '    static _Thread_local unsigned char nc_audio_timing[4096];',
  '        nc_audio_timing[h] = (unsigned char)lift_audio_timing_op(name);',
- '    if(nc_audio_timing[h])lift_audio_timing_dispatch_end(&audio_timing);'])
+ '    if(audio_timing_op)lift_audio_timing_dispatch_end(&audio_timing);',
+ '    const unsigned audio_timing_op = nc_audio_timing[h];'])
 start=v.index('#ifdef ME1_AUDIO'+chr(10)+'    LiftAudioTiming audio_timing;')
 end=v.index('#endif'+chr(10),start)+len('#endif'+chr(10));v=v[:start]+v[end:]
 assert v==old('lift_dispatch.c'),'Dispatch behavior changed'
