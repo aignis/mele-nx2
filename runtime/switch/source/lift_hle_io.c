@@ -1,6 +1,8 @@
 /* SPDX-License-Identifier: GPL-2.0-or-later
  * See lift_hle_io.h for provenance (shadPS4 semantics) and the verification caveat. */
 #include "lift_hle_io.h"
+#include "lift_audio_timing.h"
+#include "lift_audio_cadence.h"
 #include "lift_rumble.h"
 #include "lift_sync.h"
 /* IO state can call the bridge (5); render releases its lock before IME notes. */
@@ -872,7 +874,10 @@ int me1_io_hle(const char *name,const uint64_t *a,uint8_t *guest,uint64_t size,u
 int32_t me1_audio_native_output(int32_t handle,const void *samples) {
  AudioPort copy;int slot=audio_slot((uint32_t)handle);
  if(slot<0)return (int32_t)ME1_AUDIO_ERROR_INVALID_PORT;
- lift_mutex_lock(&io_lock);copy=audio_ports[slot];lift_mutex_unlock(&io_lock);
+ uint64_t audio_io_begin=lift_audio_cadence_ns();
+ lift_mutex_lock(&io_lock);
+ lift_audio_timing_io_lock(audio_io_begin,lift_audio_cadence_ns());
+ copy=audio_ports[slot];lift_mutex_unlock(&io_lock);
  if(!copy.used)return (int32_t)ME1_AUDIO_ERROR_NOT_OPENED;
  if(!lift_audio_open())return (int32_t)ME1_AUDIO_ERROR_NOT_OPENED;
  if(!samples){lift_audio_drain();return 0;}

@@ -8,6 +8,7 @@
 #include "lift_sync.h"
 #include "lift_diag.h"
 #include "lift_wait_profile.h"
+#include "lift_audio_timing.h"
 #include "lift_hle_observer.h"
 /* Cooperative guest threads (fibers) for the lifted corpus: NRO + host bench.
  * Replaces runtime/bare/threads.c (not edited). Same model: every guest thread owns a host
@@ -165,6 +166,23 @@ int me1_thread_launch(int idx);
 static void native_reap_detached(void);
 static _Thread_local int g_current_idx = -1;
 _Thread_local unsigned lift_preemptive_mode __attribute__((visibility("hidden")));
+/* T731: observation only; no scheduling/affinity changes. Native pause and
+ * semaphore-condition elapsed times include time to be scheduled again. */
+static _Thread_local uint64_t audio_observed_wait_ns;
+int lift_audio_thread_sample(uint64_t *cpu_ns,uint64_t *generation,uint64_t *wait_ns) {
+ *cpu_ns=*generation=*wait_ns=0;
+#ifdef __SWITCH__
+ if(g_current_idx!=18 || !lift_preemptive_mode)return -1;
+ *generation=g_threads[18].generation;*wait_ns=audio_observed_wait_ns;
+ Thread *self=threadGetSelf();if(!self || !self->handle)return -2;
+ u64 ticks=0;Result rc=svcGetInfo(&ticks,InfoType_ThreadTickCount,self->handle,TickCountInfo_Total);
+ if(R_SUCCEEDED(rc))*cpu_ns=armTicksToNs(ticks);
+ return (int)rc;
+#else
+ return -1;
+#endif
+}
+
 unsigned lift_thread_switches;
 static unsigned g_thread_events;
 static uint64_t g_last_time_value;
@@ -184,6 +202,7 @@ static void native_progress(const char *event) {
 int me1_wait_concurrent(void) { return lift_preemptive_mode!=0; }
 int me1_native_threads_enabled(void) { return native_enabled; }
 static void native_pause(unsigned round) {
+ uint64_t audio_wait_start=g_current_idx==18?wait_now_ns():0;
  uint64_t wait_token=lift_wait_enter(round<4 ? LIFT_WAIT_SPIN : LIFT_WAIT_SLEEP);
  if(round<4) {
   __atomic_fetch_add(&lift_native_yields,1,__ATOMIC_RELAXED);
@@ -201,6 +220,7 @@ static void native_pause(unsigned round) {
 #endif
  }
  lift_wait_leave(round<4 ? LIFT_WAIT_SPIN : LIFT_WAIT_SLEEP,wait_token);
+ if(audio_wait_start)audio_observed_wait_ns+=wait_now_ns()-audio_wait_start;
 }
 /* HLE entry resets only short-spin streaks. Explicit yields keep an independent
  * streak across HLE calls, decaying after a2ms gap of useful/nonpolling work. */
@@ -708,7 +728,9 @@ static int sema_wait_core(int id,int need,int can_block,uint64_t ns,int coop_tri
   LiftCond *cond=lift_cond_ensure(&sema_changed,&sema_cond_ready);
   while(w.result==SEMA_PENDING) {
    uint64_t left=wait_left(until);if(!left)break;
+   uint64_t audio_wait_start=g_current_idx==18?wait_now_ns():0;
    int rc=lift_cond_wait_ns(cond,&sema_lock,left);
+   if(audio_wait_start)audio_observed_wait_ns+=wait_now_ns()-audio_wait_start;
    if(rc && rc!=ETIMEDOUT)break;
   }
  } else {
