@@ -13,8 +13,12 @@ required=['__wrap__open_r','__wrap_abort','__wrap_fopen','__wrap_open','lift_ses
 for n in required:assert re.search(r'\b'+n+r'\b',nm),n
 assert any(l.split()[-2:]==['T','lift_videoout_dispatch_classified'] for l in nm.splitlines())
 # Read the function bytes from ELF loadable section and find the exact implementation in the NRO.
-from elftools.elf.elffile import ELFFile
-with elf.open('rb') as f:
- e=ELFFile(f);symbols=e.get_section_by_name('.symtab');sym=next(x for x in symbols.iter_symbols() if x.name=='lift_videoout_dispatch_classified');sec=e.get_section(sym['st_shndx']);off=sym['st_value']-sec['sh_addr'];raw=sec.data()[off:off+sym['st_size']];assert raw and raw in (r/'runtime/switch/76-hle-ME1.nro').read_bytes()
+import struct
+line=next(l for l in nm.splitlines() if l.split()[-1]=='lift_videoout_dispatch_classified');address,size=[int(x,16) for x in line.split()[:2]]
+data=elf.read_bytes();phoff=struct.unpack_from('<Q',data,32)[0];ents,count=struct.unpack_from('<HH',data,54);raw=None
+for i in range(count):
+ typ,flags,off,va,pa,filesz,memsz,align=struct.unpack_from('<IIQQQQQQ',data,phoff+i*ents)
+ if typ==1 and va<=address and address+size<=va+filesz:raw=data[off+address-va:off+address-va+size];break
+assert raw and raw in (r/'runtime/switch/76-hle-ME1.nro').read_bytes()
 result={'run_link':'PASS','required':required,'classified_provider':'strong T; exact ELF implementation present in NRO','provider_sha256':hashlib.sha256(raw).hexdigest(),'inherited70':inherited,'E3_receipt':receipt,'scope':'E3 banks reused; heap/equeue/broadcast and fallback contract preserved; no physical claim'}
 (o/'final-contract.json').write_text(json.dumps(result,indent=2));print('FINAL_CONTRACT_RUN_LINK_PASS')
