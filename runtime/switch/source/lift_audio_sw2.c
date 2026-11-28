@@ -14,10 +14,11 @@
 #define DEVICE_BYTES 4096u
 #define GRAINS_PER_BUFFER (DEVICE_BYTES / (LIFT_AUDIO_SAMPLES * sizeof(int16_t)))
 #define AUDIO_WAIT_NS 50000000ULL
-static LiftAudioRing ring;
+/* Independent AudioOut timelines, mixed once per device grain, like upstream SDL streams. */
+static LiftAudioRing ring[AUDIO_DIAG_PORTS];
 static AudioOutBuffer device[DEVICE_BUFFERS];
-static uint32_t ticket[DEVICE_BUFFERS], played;
-static unsigned char ticket_valid[DEVICE_BUFFERS];
+static uint32_t ticket[DEVICE_BUFFERS][AUDIO_DIAG_PORTS], played[AUDIO_DIAG_PORTS];
+static unsigned char ticket_valid[DEVICE_BUFFERS][AUDIO_DIAG_PORTS];
 static Thread worker;
 static Mutex producer_mutex;
 static int worker_live;
@@ -37,11 +38,31 @@ static void report_rc(const char *what,Result rc){
  unsigned site=0;while(site<8 && strcmp(what,sites[site]))site++;
  lift_audio_diag_error(site+1,rc);
 }
+static unsigned pending_grains(void) {
+    unsigned max=0;
+    for(unsigned p=0;p<AUDIO_DIAG_PORTS;p++) {
+        unsigned n=lift_audio_ring_count(&ring[p]);if(n>max)max=n;
+    }
+    return max;
+}
+/* AB_POP_FRAMES/device_pcm_samples count output timeline frames; AD_ACCEPTED
+ * counts source frames per port. Their sums differ when sources overlap. */
+static int mix_pop(int16_t *dst,uint32_t last[AUDIO_DIAG_PORTS],unsigned char valid[AUDIO_DIAG_PORTS]) {
+    int32_t sum[LIFT_AUDIO_SAMPLES]={0};int16_t source[LIFT_AUDIO_SAMPLES];int filled=0;
+    for(unsigned p=0;p<AUDIO_DIAG_PORTS;p++) {
+        if(!lift_audio_ring_pop(&ring[p],source))continue;
+        filled=1;last[p]=__atomic_load_n(&ring[p].read_pos,__ATOMIC_RELAXED);valid[p]=1;
+        for(unsigned i=0;i<LIFT_AUDIO_SAMPLES;i++)sum[i]+=source[i];
+    }
+    if(filled)for(unsigned i=0;i<LIFT_AUDIO_SAMPLES;i++)
+        dst[i]=sum[i]>32767?32767:sum[i]<-32768?-32768:(int16_t)sum[i];
+    return filled;
+}
 static void audio_worker(void *arg) {
     lift_2c0_bind("audio",0);
     (void)arg;
     for(unsigned i=0;i<2;i++) {
-        memset(device[i].buffer,0,DEVICE_BYTES); ticket[i]=0;
+        memset(device[i].buffer,0,DEVICE_BYTES);
         Result rc=audoutAppendAudioOutBuffer(&device[i]);
         if(R_FAILED(rc)){report_rc("initial_append",rc);goto failed;}
         lift_audio_diag_backend(AB_APPEND,1);lift_audio_diag_backend(AB_INITIAL_ZERO_FRAMES,1024);
@@ -62,17 +83,20 @@ static void audio_worker(void *arg) {
         unsigned idx=DEVICE_BUFFERS;
         for(unsigned i=0;i<DEVICE_BUFFERS;i++) if(released==&device[i]) {idx=i;break;}
         if(idx==DEVICE_BUFFERS) {lift_audio_diag_error(21,0xffffffffu);goto failed;}
-        if(ticket_valid[idx]) __atomic_store_n(&played,ticket[idx],__ATOMIC_RELEASE);
-        ticket_valid[idx]=0;
+        for(unsigned p=0;p<AUDIO_DIAG_PORTS;p++) {
+            if(ticket_valid[idx][p])__atomic_store_n(&played[p],ticket[idx][p],__ATOMIC_RELEASE);
+            ticket_valid[idx][p]=0;
+        }
         AudioOutBuffer *next=&device[(idx+2)%DEVICE_BUFFERS];
-        int16_t *dst=next->buffer; uint32_t last=0; int filled=0; unsigned pcm_frames=0;
+        int16_t *dst=next->buffer;unsigned next_idx=(idx+2)%DEVICE_BUFFERS;
+        uint32_t *last=ticket[next_idx];unsigned char *valid=ticket_valid[next_idx];
+        memset(valid,0,AUDIO_DIAG_PORTS);unsigned pcm_frames=0;
 
-        if (buffering && (lift_audio_ring_count(&ring)>=GRAINS_PER_BUFFER || __atomic_load_n(&drain_requests,__ATOMIC_ACQUIRE))) {buffering=0;lift_audio_diag_backend(AB_RESUME,1);}
+        if (buffering && (pending_grains()>=GRAINS_PER_BUFFER || __atomic_load_n(&drain_requests,__ATOMIC_ACQUIRE))) {buffering=0;lift_audio_diag_backend(AB_RESUME,1);}
         for(unsigned i=0;i<GRAINS_PER_BUFFER;i++,dst+=LIFT_AUDIO_SAMPLES) {
-            if(!buffering && lift_audio_ring_pop(&ring,dst)) { last=__atomic_load_n(&ring.read_pos,__ATOMIC_RELAXED); filled=1; pcm_frames+=LIFT_AUDIO_FRAMES; lift_audio_diag_backend(AB_POP_FRAMES,LIFT_AUDIO_FRAMES); }
+            if(!buffering && mix_pop(dst,last,valid)) { pcm_frames+=LIFT_AUDIO_FRAMES; lift_audio_diag_backend(AB_POP_FRAMES,LIFT_AUDIO_FRAMES); }
             else {memset(dst,0,LIFT_AUDIO_SAMPLES*sizeof(*dst));lift_audio_diag_backend(AB_ZERO_FRAMES,LIFT_AUDIO_FRAMES); if(!buffering) { ++underruns; buffering=1;lift_audio_diag_backend(AB_UNDERRUN,1);lift_audio_diag_backend(AB_REBUFFER,1); }}
         }
-        ticket[(idx+2)%DEVICE_BUFFERS]=last; ticket_valid[(idx+2)%DEVICE_BUFFERS]=filled;
         rc=audoutAppendAudioOutBuffer(next);
         if(R_FAILED(rc)){report_rc("append",rc);goto failed;}
         lift_audio_diag_backend(AB_APPEND,1);
@@ -135,6 +159,7 @@ unavailable:
     lift_audio_diag_state(-1);__atomic_store_n(&state,-1,__ATOMIC_RELEASE);return 0;
 }
 unsigned lift_audio_submit_checked_port(unsigned port,const void *input,unsigned frames,unsigned format,const int32_t volume[8]) {
+    if(port>=AUDIO_DIAG_PORTS)port=AUDIO_DIAG_OTHER;
     unsigned channels=lift_audio_channels(format), bytes=lift_audio_sample_bytes(format);
     const unsigned char *samples=input;
     unsigned offered=frames;
@@ -146,7 +171,7 @@ unsigned lift_audio_submit_checked_port(unsigned port,const void *input,unsigned
         int accepted=0;
         while(active()) {
             if (mutexTryLock(&producer_mutex)) {
-                int queued=active() && lift_audio_ring_push(&ring,grain);
+                int queued=active() && lift_audio_ring_push(&ring[port],grain);
                 mutexUnlock(&producer_mutex);
                 if (queued) {accepted=1;break;}
             }
@@ -167,8 +192,10 @@ void lift_audio_submit(const void *input,unsigned frames,unsigned format,const i
 }
 void lift_audio_drain(void) {
     __atomic_add_fetch(&drain_requests,1,__ATOMIC_ACQ_REL);
-    uint32_t target=lift_audio_ring_produced(&ring);
-    while(active() && (int32_t)(__atomic_load_n(&played,__ATOMIC_ACQUIRE)-target)<0) pause_producer();
+    uint32_t target[AUDIO_DIAG_PORTS];
+    for(unsigned p=0;p<AUDIO_DIAG_PORTS;p++)target[p]=lift_audio_ring_produced(&ring[p]);
+    for(unsigned p=0;p<AUDIO_DIAG_PORTS;p++)
+        while(active() && (int32_t)(__atomic_load_n(&played[p],__ATOMIC_ACQUIRE)-target[p])<0)pause_producer();
     __atomic_sub_fetch(&drain_requests,1,__ATOMIC_ACQ_REL);
 }
 

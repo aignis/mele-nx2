@@ -3,7 +3,7 @@
 #include <assert.h>
 #include <stdio.h>
 #include <string.h>
-#include "../../runtime/switch/source/lift_audio_sw2.c"
+#include AUDIO_BACKEND_SOURCE
 static AudioOutBuffer *queue[16];
 static int16_t snapshots[16][2048];
 static unsigned wr,rd,pcm;
@@ -19,6 +19,7 @@ Result audoutStartAudioOut(void){return 0;} Result audoutStopAudioOut(void){retu
 Result threadCreate(Thread *t,void (*f)(void*),void *a,void *s,size_t z,int p,int c){(void)t;(void)f;(void)a;(void)s;(void)z;(void)p;(void)c;return 0;}
 Result threadStart(Thread *t){(void)t;return 0;}
 Result threadWaitForExit(Thread *t){(void)t;return 0;} void threadClose(Thread *t){(void)t;}
+#ifndef T681_EXTERNAL_DEVICE
 Result audoutAppendAudioOutBuffer(AudioOutBuffer *b){
  for(unsigned i=rd;i<wr;i++)assert(queue[i]!=b && queue[i]->buffer!=b->buffer);
  assert(wr<16);queue[wr]=b;memcpy(snapshots[wr],b->buffer,4096);
@@ -29,6 +30,7 @@ Result audoutAppendAudioOutBuffer(AudioOutBuffer *b){
  }
  wr++;return 0;
 }
+#endif
 Result audoutWaitPlayFinish(AudioOutBuffer **b,u32 *n,u64 ns){
  assert(ns==50000000 && rd<wr);
  for(unsigned i=rd;i<wr;i++)assert(!memcmp(queue[i]->buffer,snapshots[i],4096));
@@ -36,6 +38,7 @@ Result audoutWaitPlayFinish(AudioOutBuffer **b,u32 *n,u64 ns){
  if(pcm==2)__atomic_store_n(&stop_requested,1,__ATOMIC_RELEASE);
  return 0;
 }
+#ifndef T681_EXTERNAL_DEVICE
 int main(void){
  assert(lift_audio_open());
  int16_t signal[2048],silence[2048]={0};
@@ -46,6 +49,15 @@ int main(void){
  memset(signal,0,sizeof signal); /* producer may immediately reuse/free its input */
  audio_worker(NULL);assert(pcm==2);
  lift_audio_test_shutdown();
+ AudioDiagSnapshot d;lift_audio_diag_snapshot(&d);
+#ifdef EXPECT_MIX
+ assert(d.backend[AB_POP_FRAMES]==1024);
+ puts("T681_MIX_8000_PLUS_SILENCE_1024_FRAMES_PASS");
+#else
+ assert(d.backend[AB_POP_FRAMES]==2048);
  puts("T64_OBSERVED_FIFO_8000_THEN_ZERO_2048_FRAMES_INSTEAD_OF_MIXED_1024");
- puts("T64_BUFFER_COPY_AND_INFLIGHT_IMMUTABILITY_PASS");
+#endif
+ puts("T64_BUFFER_COPY_AND_INFLIGHT_IMMUTABILITY_PASS"); return 0;
 }
+
+#endif
