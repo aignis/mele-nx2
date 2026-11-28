@@ -51,7 +51,7 @@ class SignatureTests(unittest.TestCase):
     def test_rejects(self):
         for data in (b'x',struct.pack('<I',0),packet(0xff,0),packet(0x3f,0,0,1),
                      packet(0x15,1,2,3),packet(0x2d,1),packet(0x76,0),
-                     packet(0x16,0,0),packet(0x50,0,0,0,0,0,0),packet(0x2d,1,2)[:-4]):
+                     packet(0x46,0x100),packet(0x16,0,0),packet(0x50,0,0,0,0,0),packet(0x2d,1,2)[:-4]):
             with self.assertRaises(Rejected):sig(data)
         with self.assertRaises(Rejected):signature([[dict(lane='DCB',size=4,data=b'')]])
         with self.assertRaises(Rejected):signature([[buf(b'',lane='other')]])
@@ -60,6 +60,35 @@ class SignatureTests(unittest.TestCase):
         metadata=json.loads((HERE/'fixture.json').read_text());source=Path(metadata['source'])
         if not source.exists():self.skipTest('original external capture unavailable')
         data=source.read_bytes();self.assertEqual(hashlib.sha256(data).hexdigest(),metadata['sha256'])
-        with self.assertRaisesRegex(Rejected,'ACQUIRE_MEM'):sig(data)
+        self.assertEqual(signature([[buf(data)]])['submits'][0][0]['size'],len(data))
+
+    def test_full_corpus(self):
+        manifest=json.loads((HERE/'corpus.json').read_text())
+        total=0
+        for stream in manifest['streams']:
+            data=(HERE/'corpus'/stream['file']).read_bytes()
+            self.assertEqual(hashlib.sha256(data).hexdigest(),stream['sha256'])
+            result=signature([[buf(data),buf(b'',lane='CCB')]])
+            self.assertEqual(result['packets'],stream['packets'])
+            original=sig(data)
+            self.assertEqual(original,signature([[buf(data,address=0xdeadbeef)]])['sha256'])
+            with self.assertRaises(Rejected):sig(data+packet(0xff,0))
+            with self.assertRaises(Rejected):sig(data+b'X')
+            packets=result['submits'][0][0]['packets']
+            self.assertEqual(sum(x['dwords']*4 for x in packets),len(data))
+            total+=len(packets)
+            # Exhaustive payload mutation includes work, sync, addresses and constants.
+            for item in packets:
+                for word in range(1,item['dwords']):
+                    changed=bytearray(data);changed[item['offset']+word*4]^=1
+                    try:self.assertNotEqual(sig(bytes(changed)),original)
+                    except Rejected:pass
+                # Valid framing with the wrong payload size must reject fixed forms.
+                if item.get('opcode') in (0x27,0x3c,0x46,0x47,0x48,0x50,0x58):
+                    raw=data[item['offset']:item['offset']+item['dwords']*4]
+                    h=struct.unpack_from('<I',raw)[0]
+                    changed=struct.pack('<I',h+(1<<16))+raw[4:]+bytes(4)
+                    with self.assertRaises(Rejected):decode(changed)
+        self.assertEqual(total,4603)
 
 if __name__=='__main__':unittest.main()
