@@ -1,0 +1,217 @@
+{
+  "status": "LOCALIZED_FIRST_DIVERGENT_INPUT_NOT_ROOT_INSTRUCTION",
+  "correction": "T768 SKIP attribution invalid: untagged first skip belonged to frame3. Frame2 macro15 is intra DC-only in external decoder AND negative e000 table in captured GPU. Motion output0 at target is untouched intra destination, not a failed SKIP copy.",
+  "identity": {
+    "frame1_full_YUV_exact": true,
+    "frame2_reference_same_bytes_and_UID": true,
+    "frame2_destination_same_UID_through_reconstruction_and_filters": true,
+    "chroma_order": "C0=V,C1=U; T768 actual PS descriptors and matrix",
+    "external_frame_and_block_type_explicit": true,
+    "negative_binding_tests": 2
+  },
+  "first_divergent_input": "Frame2 motion pass10 writes summary DC512 for macro14 although its reference/current 16x16 chroma pixels are all128 (DC1024 under both decoder and GPU intra scale). This summary is already wrong BEFORE predictor pass11 consumes it for macro15.",
+  "rows": [
+    {
+      "plane": "V",
+      "left_macroblock14": {
+        "pixels": 128,
+        "expected_DC": 1024,
+        "before_motion": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "after_motion": [
+          512,
+          512,
+          512,
+          512
+        ]
+      },
+      "target15": {
+        "before_predict": [
+          57344,
+          57344,
+          57344,
+          57344
+        ],
+        "after_predict": [
+          57856,
+          57856,
+          57856,
+          57856
+        ],
+        "residual": 0,
+        "predicted_DC": 512,
+        "IDCT_DC": 4128,
+        "flat_pixel": 64
+      }
+    },
+    {
+      "plane": "U",
+      "left_macroblock14": {
+        "pixels": 128,
+        "expected_DC": 1024,
+        "before_motion": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "after_motion": [
+          512,
+          512,
+          512,
+          512
+        ]
+      },
+      "target15": {
+        "before_predict": [
+          57344,
+          57344,
+          57344,
+          57344
+        ],
+        "after_predict": [
+          57856,
+          57856,
+          57856,
+          57856
+        ],
+        "residual": 0,
+        "predicted_DC": 512,
+        "IDCT_DC": 4128,
+        "flat_pixel": 64
+      }
+    }
+  ],
+  "reference": {
+    "frame2_type": "intra",
+    "left_DC": [
+      1024,
+      1024
+    ],
+    "coefficients": [
+      8224,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "stages": [
+      "T770 block frame=2 bx=15 by=0 type=0 leftU1=1024 leftU3=1024 leftV1=1024 leftV3=1024",
+      "T770 pre_smooth frame=2 U=128 V=128",
+      "T770 post_smooth frame=2 U=128 V=128",
+      "T770 post_deblock frame=2 U=128 V=128"
+    ]
+  },
+  "stage_attribution": "Pre-existing decoder state from motion/DC-summary pass10, not frame/plane mismatch, prior-frame pixel disagreement, final filtering, IDCT rounding or differing SKIP semantics. Data localizes the discrepancy inside GPU motion/DC-summary path; does not prove which emitted instruction or backend scheduling caused it.",
+  "exact_missing": "T751 did not dump actual emitted 931fd64a SPIR-V or workgroup intermediates. To assign translation vs execution/synchronization: actual module for this dispatch, per-lane shared values corresponding to prior native module IDs1937/1941/1945/1949, derived1963, accumulator2112+4*(lane>>3) before/after AtomicAnd1968 and AtomicIAdd1972, and values1985/2010 stored to DC table. Preserved native T721 module only guides locations; it is not asserted identical to T751 candidate.",
+  "LDS": "No LDS expansion, render, runtime change or console operation. Earlier luma synchronization result unchanged; this chroma summary issue is separate until causality is measured.",
+  "receipts": {
+    "t740-07-post-i1-583a0700.gpu": {
+      "bytes": 4700160,
+      "sha256": "f2189605c7da270ac62bbd362a82813f4d7e70a871cfa85a0d06d442b7ee6ce2"
+    },
+    "t740-08-post-i1-5881bf00.gpu": {
+      "bytes": 2350080,
+      "sha256": "e952570538b3b70d2ada62280424050cc44916fd752c68e56fbbc83b75cd4dc0"
+    },
+    "t740-10-pre-i0-5881bf00.gpu": {
+      "bytes": 2350080,
+      "sha256": "e952570538b3b70d2ada62280424050cc44916fd752c68e56fbbc83b75cd4dc0"
+    },
+    "t740-10-post-i1-59d81800.gpu": {
+      "bytes": 2350080,
+      "sha256": "3607fc656cf66fff857d05fc318fa654e2cb02174eac93dc3deae72f1ea4ab26"
+    },
+    "t740-13-post-i0-59d81800.gpu": {
+      "bytes": 2350080,
+      "sha256": "337d0ed39a2caadff2b46ff74dee7d2181c7e92dff711938c6d435ede19106cf"
+    },
+    "t740-17-post-i1-59d81800.gpu": {
+      "bytes": 2350080,
+      "sha256": "a4a32baf3f51a024e2277e9a0bac0c1c5e0d6ad001c706622342d6ed0302d21d"
+    },
+    "t740-10-pre-b1-59fe31c0.gpu": {
+      "bytes": 73440,
+      "sha256": "33c36f07b6cb14970a5771b302409bead350017c4dbe7ca42d4395428272d09b"
+    },
+    "t740-10-post-b1-59fe31c0.gpu": {
+      "bytes": 73440,
+      "sha256": "613c40bd575f2f36e6e0f8e4078010686b2e9242208221fd078ed6f809af57ca"
+    },
+    "t740-11-pre-b1-59fbf400.gpu": {
+      "bytes": 220320,
+      "sha256": "5ba44a978d856c79f18f2f685193918f5aa9d14882241d97f250eeaf4b420fd9"
+    },
+    "t740-11-post-b1-59fbf400.gpu": {
+      "bytes": 220320,
+      "sha256": "a35bc08db179aedb0139381dd5dfc75453e98a001b7ffd5b5c4881cf177b2b4f"
+    },
+    "t740-13-pre-b1-59fe31c0.gpu": {
+      "bytes": 73440,
+      "sha256": "6de61242228e692ffda89e5f95e32df2549fe2471d8af04240748d3177729bd3"
+    }
+  }
+}

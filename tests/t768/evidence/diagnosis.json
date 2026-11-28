@@ -168,7 +168,8 @@
       "T768 skip U240=128 V240=128",
       "T768 skip U240=128 V240=128"
     ],
-    "conclusion": "First mismatching frame2 macroblock is SKIP in external decoder: zero-vector copy gives128 in both planes. GPU pass10 motion output0 then pass13 chroma reconstruction64, preserved by final filters, versus external128 throughout. Divergence is in the motion/reconstruction sequence, before final filters; exact GPU instruction not localized. No new GPU capture or normative verdict."
+    "conclusion": "T770 correction: frame2 macro15 is INTRA, not SKIP; first untagged skip observation belongs to frame3. Target motion output0 is untouched intra destination. Wrong left-neighbor DC512 was already produced by pass10 from pixels128 (expected1024), then used by pass11; see tests/t770/evidence/diagnosis.json. No normative or LDS-cause verdict.",
+    "motion_observations_note": "These inherited T768 observations lack frame labels and cannot establish frame2 SKIP. Superseded by T770 frame-tagged trace."
   },
   "first_luma_difference": {
     "frame": 4,
