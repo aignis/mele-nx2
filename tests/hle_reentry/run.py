@@ -1,7 +1,16 @@
 """Real dispatcher + real stack bridge, nested callbacks and legacy-mailbox negative."""
 import ast,json,subprocess,sys,hashlib
 from pathlib import Path
-root=Path(__file__).resolve().parents[2];out=Path(sys.argv[1]);imports=Path(sys.argv[2]);out.mkdir(parents=True,exist_ok=False)
+root=Path(__file__).resolve().parents[2];out=Path(sys.argv[1]);out.mkdir(parents=True,exist_ok=False)
+# This bank provides its own synthetic import slots and resolver. Only the
+# generated public declarations are needed, not a game corpus or metadata table.
+if len(sys.argv)>2: imports=Path(sys.argv[2])
+else:
+ imports=out/'imports';imports.mkdir()
+ tree=ast.parse((root/'tools/build_import_map.py').read_text())
+ header=next(ast.literal_eval(n.value) for n in tree.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='HEADER' for t in n.targets))
+ (imports/'import_map.h').write_text(header)
+
 # Reuse the initialized800B architectural snapshot and full-width GPR patterns.
 parsed=ast.parse((root/'tests/spin_yield/run_contract.py').read_text());scope={}
 exec(compile(ast.Module(body=[n for n in parsed.body if isinstance(n,ast.FunctionDef) and n.name in ('snapshot','seed_gpr')],type_ignores=[]),'<snapshot helpers>','exec'),scope)
