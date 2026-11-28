@@ -37,12 +37,15 @@ def run(mode,on,index):
             expected=m['cpu_delta_ns']/m['period_ns'];error=abs(accounted-expected)/expected
             assert error<=.05,('count differs from thread CPU by >5%',m,error)
             # Lost expirations cannot support an unbiased PC profile.
-            assert m['overruns']==m['drained_overruns']==0,('lost expirations',m)
+            if mode=='blocked':
+                assert m['overruns']+m['drained_overruns']>0,('si_overrun not preserved under QEMU',m)
+            else:
+                assert m['overruns']==m['drained_overruns']==0,('lost expirations',m)
             result['count_relative_error']=error
         result['timer']=m
     results.append(result);(out/'partial.json').write_text(json.dumps(results,indent=2));return result
 try:
-    run('sleep',True,'gate');run('worker',True,'gate')
+    run('sleep',True,'gate');run('worker',True,'gate');run('blocked',True,'gate')
     # Warm both paths, discard timings; same fixed iteration count.
     run('fixed',False,'warm');run('fixed',True,'warm')
     pairs=[]

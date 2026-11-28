@@ -7,10 +7,15 @@ No timer semantics, CPU attribution, or optimization choice is established yet.
 Implementation
 
 - Main creates CLOCK_THREAD_CPUTIME_ID / SIGEV_THREAD_ID with its Linux gettid.
-  Its timer remains disarmed until the local flip marker finishes flip 30;
-  it is disarmed before the flip 330 marker. Wrong-owner callbacks fail closed.
+  The flip producer (observed slot 15) publishes boundaries 30/330 with
+  release/acquire synchronization. Main acknowledges them at ordinary HLE
+  entry/exit checkpoints, then arms/disarms its own timer. Acknowledgments
+  record producer and main TID/slot and publication/acknowledgment wall times;
+  start/end CPU clocks delimit the actual sampled window. This is an
+  acknowledged main window, not an exact simultaneous flip boundary.
+  A missed start or missing final main acknowledgment fails closed.
 - Link wrapper intercepts the existing T886 marker, including FAST_HLE; original
-  marker and guest/corpus objects remain intact. Only main.o is rebuilt.
+  marker and guest/corpus objects remain intact. Diagnostic main.o and perturb.o are rebuilt; original objects stay intact.
 - CLOCK_THREAD_CPUTIME_ID accounts Linux guest-thread CPU under QEMU: it is
   neither guest cycles nor process-wide CPU and excludes descheduled time.
   Actual QEMU support and semantics remain an explicit gate, with no fallback.
@@ -32,7 +37,12 @@ Validation after release (serial, under the bank lock)
    This compiles only the standalone AArch64 control and runs it in QEMU.
    The same collector must create, arm and disarm locally; unsupported syscalls
    fail the gate. Preserve commands, stdout/stderr, raw records and metadata.
-2. Sleep for 2 seconds: <10 ms main CPU and zero records/expirations.
+2. First validate accumulated expirations: the blocked control masks SIGALRM
+   while burning >=10 s main CPU, then unmasks. Require SI_TIMER, correct
+   payload/TID/slot/PC, positive si_overrun, and accounted expirations within
+   5% of CPU delta / period. Missing si_overrun fails; QEMU generic siginfo
+   conversion must not silently turn lost expirations into valid samples.
+   Sleep for 2 seconds: <10 ms main CPU and zero records/expirations.
    A different worker burns 2 seconds of its own CPU while main joins:
    again <10 ms main CPU, zero records/expirations. No signals are injected.
 3. Fixed xorshift work, identical iterations/checksum OFF/ON. Each ON window
@@ -49,11 +59,30 @@ Validation after release (serial, under the bank lock)
 5. Only after controls PASS: python3 tests/t895_sample/build.py --release-t894
    then python3 tests/t895_sample/run.py --release-t894. The runner requires
    controls PASS, keeps T886 GDB PC/TID checks and two flip30->330 windows,
-   and sends no periodic signals. Raw ABI remains usable by T886 analyzers
+   and sends no periodic signals. Both windows require the complete sequence
+   created/ack30/armed/ack330/disarmed, >=10 s main CPU, and the same 5%
+   expiration count gate; the runner waits for the final acknowledgment
+   instead of terminating merely because slot 15 printed flip 330. Raw ABI remains usable by T886 analyzers
    after selecting the new output directory. Verify maps/ELF identity again.
-6. Existing T886 wall samples remain wall samples. New profiles may only be
+6. Game overhead is a separate, still unimplemented/unvalidated paired gate;
+   synthetic control PASS cannot establish it. Before accepting game profiles,
+   prepare an OFF mode that retains the same boundary publication and main
+   acknowledgments and reads the same start/end main CPU clocks, without
+   timer creation or sample writes. After warm-up, run >=7 paired captures
+   alternating OFF/ON and ON/OFF without GDB or debugger stops. Retain actual
+   acknowledged boundaries and require equivalent flips/submits/guest work,
+   input policy and configuration. Compare paired main CPU per flip, require
+   median overhead <=2%, and report all ratios, wall per flip and dispersion
+   (IQR/range). If work differs, report that the overhead is unestablished.
+   GDB runs above only establish PC/TID identity; they cannot measure overhead.
+7. Existing T886 wall samples remain wall samples. New profiles may only be
    interpreted as CPU samples after local timer gates pass under QEMU.
    Work equivalence of the game bank remains separately unproven.
 
 Prepared during T894: source inspection and Python syntax/whitespace only.
 No C compilation, QEMU, game capture or performance test is authorized yet.
+
+Storage rule #702: check C: before/after each heavy operation and periodically
+while it runs. If free space is below 20 GB, stop starting builds/captures;
+preserve active candidates/evidence/protected resources. Any cleanup must be
+limited to unused regenerable files. T894 remains paused regardless of space.

@@ -5,6 +5,7 @@
 #include <limits.h>
 #include <signal.h>
 #include <stdint.h>
+#include <stdatomic.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <sys/syscall.h>
@@ -14,9 +15,16 @@
 #define SAMPLE_PERIOD_NS 10000000L
 static int sample_fd=-1, sample_meta=-1, sample_created, sample_active;
 static timer_t sample_timer;
+static int sample_enabled;
 static pid_t sample_tid;
 static sigset_t sample_mask;
 static struct timespec sample_start;
+#ifndef SAMPLE_CONTROL
+static _Atomic unsigned sample_requests;
+static int sample_completed;
+struct sample_boundary { long tid; int slot; uint64_t wall_ns; };
+static struct sample_boundary sample_boundaries[2];
+#endif
 static volatile sig_atomic_t sample_seq, sample_lost, sample_errors, sample_foreign, sample_overflow, sample_write_errno;
 struct sample_record { uint64_t seq,tid,slot,pc,x19,x26,x27,x28; };
 _Static_assert(sizeof(struct sample_record)==64,"T889 record size");
@@ -64,16 +72,27 @@ static void host_enable_samples(void) {
     ev.sigev_signo=SIGALRM;ev.sigev_value.sival_ptr=&sample_timer;
     ev._sigev_un._tid=sample_tid; /* Linux/glibc ABI. Created by sampled main. */
     if(timer_create(CLOCK_THREAD_CPUTIME_ID,&ev,&sample_timer))sample_fail("timer_create");
-    sample_created=1;
+    sample_created=1;sample_enabled=1;
     dprintf(sample_meta,"{\"event\":\"created\",\"metric\":\"thread_cpu\",\"clock\":\"CLOCK_THREAD_CPUTIME_ID\",\"notify\":\"SIGEV_THREAD_ID\",\"period_ns\":%ld,\"record_bytes\":64,\"tid\":%ld}\n",SAMPLE_PERIOD_NS,(long)sample_tid);
 }
 static void sample_owner(void) {
     if(syscall(SYS_gettid)!=sample_tid) {errno=EPERM;sample_fail("wrong_owner");}
 }
+static void sample_boundary_report(int index) {
+#ifndef SAMPLE_CONTROL
+    struct timespec now;
+    if(clock_gettime(CLOCK_MONOTONIC,&now))sample_fail("boundary_clock");
+    struct sample_boundary b=sample_boundaries[index];
+    dprintf(sample_meta,"{\"event\":\"boundary_ack\",\"flip\":%d,\"request_tid\":%ld,\"request_slot\":%d,\"request_wall_ns\":%llu,\"ack_tid\":%ld,\"ack_slot\":%d,\"ack_wall_ns\":%llu}\n",index?330:30,b.tid,b.slot,(unsigned long long)b.wall_ns,(long)syscall(SYS_gettid),me1_current_slot(),(unsigned long long)sample_ns(now));
+#else
+    (void)index;
+#endif
+}
 static void host_sample_arm(void) {
     if(!sample_created)return;
     sample_owner();
     if(sample_active) {errno=EBUSY;sample_fail("double_arm");}
+    sample_boundary_report(0);
     sigset_t old;
     if(sigprocmask(SIG_BLOCK,&sample_mask,&old))sample_fail("block_arm");
     if(sigismember(&old,SIGALRM)) {errno=EINVAL;sample_fail("signal_already_blocked");}
@@ -88,6 +107,7 @@ static void host_sample_disarm(void) {
     if(!sample_created)return;
     sample_owner();
     if(!sample_active) {errno=EINVAL;sample_fail("not_armed");}
+    sample_boundary_report(1);
     sigset_t old;
     if(sigprocmask(SIG_BLOCK,&sample_mask,&old))sample_fail("block_disarm");
     struct timespec end,zero={0,0};struct itimerspec it={0};
@@ -106,14 +126,27 @@ static void host_sample_disarm(void) {
     if(timer_delete(sample_timer))sample_fail("timer_delete");
     sample_created=0;
     if(sigprocmask(SIG_SETMASK,&old,0))sample_fail("unblock_disarm");
-    dprintf(sample_meta,"{\"event\":\"disarmed\",\"flip\":330,\"metric\":\"thread_cpu\",\"period_ns\":%ld,\"tid\":%ld,\"cpu_delta_ns\":%llu,\"delivered\":%d,\"overruns\":%d,\"drained\":%u,\"drained_overruns\":%u,\"write_errors\":%d,\"write_errno\":%d,\"foreign_signals\":%d,\"counter_overflow\":%d}\n",SAMPLE_PERIOD_NS,(long)sample_tid,(unsigned long long)(sample_ns(end)-sample_ns(sample_start)),sample_seq,sample_lost,drained,drained_lost,sample_errors,sample_write_errno,sample_foreign,sample_overflow);
+    dprintf(sample_meta,"{\"event\":\"disarmed\",\"flip\":330,\"metric\":\"thread_cpu\",\"period_ns\":%ld,\"tid\":%ld,\"cpu_end_ns\":%llu,\"cpu_delta_ns\":%llu,\"delivered\":%d,\"overruns\":%d,\"drained\":%u,\"drained_overruns\":%u,\"write_errors\":%d,\"write_errno\":%d,\"foreign_signals\":%d,\"counter_overflow\":%d}\n",SAMPLE_PERIOD_NS,(long)sample_tid,(unsigned long long)sample_ns(end),(unsigned long long)(sample_ns(end)-sample_ns(sample_start)),sample_seq,sample_lost,drained,drained_lost,sample_errors,sample_write_errno,sample_foreign,sample_overflow);
     close(sample_fd);close(sample_meta);sample_fd=sample_meta=-1;
 }
 #ifndef SAMPLE_CONTROL
+/* Publisher may be guest slot 15. Never touch the main's timer here. */
 extern void __real_t886_flip_marker(uint64_t);
 void __wrap_t886_flip_marker(uint64_t f) {
-    if(f==330)host_sample_disarm();
+    if(sample_enabled && (f==30 || f==330)) {
+        int i=f==330;struct timespec now;
+        if(clock_gettime(CLOCK_MONOTONIC,&now))sample_fail("publish_clock");
+        sample_boundaries[i]=(struct sample_boundary){syscall(SYS_gettid),me1_current_slot(),sample_ns(now)};
+        atomic_fetch_or_explicit(&sample_requests,1u<<i,memory_order_release);
+    }
     __real_t886_flip_marker(f);
-    if(f==30)host_sample_arm();
+}
+/* Normal HLE checkpoints, outside signal context. Only the sampled main acts. */
+void host_sample_checkpoint(void) {
+    if(syscall(SYS_gettid)!=sample_tid || me1_current_slot()!=-1 || sample_completed)return;
+    unsigned request=atomic_load_explicit(&sample_requests,memory_order_acquire);
+    if((request&2) && !sample_active) {errno=ETIMEDOUT;sample_fail("missed_start_boundary");}
+    if((request&1) && !sample_active)host_sample_arm();
+    if((request&2) && sample_active) {host_sample_disarm();sample_completed=1;}
 }
 #endif

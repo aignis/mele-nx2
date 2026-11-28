@@ -37,8 +37,11 @@ int main(int argc,char **argv) {
         if(pthread_create(&t,0,worker,0))return 2;
         if(pthread_join(t,0))return 2;
         if(!atomic_load(&worker_done))return 2;
-    } else if(!strcmp(argv[1],"fixed")) {
+    } else if(!strcmp(argv[1],"fixed") || !strcmp(argv[1],"blocked")) {
+        sigset_t prior;int blocked=!strcmp(argv[1],"blocked");
+        if(blocked && sigprocmask(SIG_BLOCK,&sample_mask,&prior))return 4;
         errno=EDOM;checksum=fixed_work(n);if(errno!=EDOM)return 3;
+        if(blocked && sigprocmask(SIG_SETMASK,&prior,0))return 4;
     }
     else return 2;
     host_sample_disarm();

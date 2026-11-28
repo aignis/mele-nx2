@@ -37,7 +37,7 @@ for window in [1,2]:
     if now>=next_scan:
      bad+=conflicts(child.pid);next_scan=now+1
     if bad:reason='CONFLICT';break
-    if flip>=330:reason='FLIP330';break
+    if flip>=330 and (case/'timer.jsonl').exists() and '\"event\":\"disarmed\"' in (case/'timer.jsonl').read_text():reason='FLIP330';break
     if now-last>120 or now-start>600:reason='TIMEOUT';break
     time.sleep(.0005)
   finally:
@@ -53,10 +53,18 @@ for window in [1,2]:
   for x in rows:f.write('HOST_SAMPLE n=%d tid=%d slot=%d host_pc=0x%x x19=0x%x x26=0x%x x27=0x%x x28=0x%x\n'%x)
  (case/'flips.json').write_text(json.dumps(flips))
  meta=[json.loads(l) for l in (case/'timer.jsonl').read_text().splitlines()]
- assert [x['event'] for x in meta]==['created','armed','disarmed'],meta
+ assert [x['event'] for x in meta]==['created','boundary_ack','armed','boundary_ack','disarmed'],meta
  timer=meta[-1];assert timer['tid']==main
+ assert reason=='FLIP330' and grc==0 and not bad, 'Incomplete/invalid window'
+ assert all(x['ack_tid']==main and x['ack_slot']==-1 for x in [meta[1],meta[3]])
+ assert [x['flip'] for x in [meta[1],meta[3]]]==[30,330]
+ assert timer['cpu_delta_ns']>=10_000_000_000, 'Insufficient CPU window for 5% gate'
+ accounted=sum(timer[k] for k in ['delivered','overruns','drained','drained_overruns'])
+ assert abs(accounted-timer['cpu_delta_ns']/timer['period_ns'])/(timer['cpu_delta_ns']/timer['period_ns'])<=.05, 'CPU count gate failed'
  assert not any(timer[k] for k in ['overruns','drained_overruns','write_errors','write_errno','foreign_signals','counter_overflow']),timer
- assert timer['delivered']==len(rows) and len(accepted)==len(rows)
+ assert timer['delivered']==len(rows) and len(accepted)==len(rows) and rows
+ assert all(x[0]==i+1 and x[3]>0 and x[3]%4==0 for i,x in enumerate(rows))
+ assert not any(e in text for e in ['HOST_CRASH','HOST_BLOCK_FAULT','VC_MOCK_VIOLATION','uncaught target signal'])
  result=dict(timer=timer,window=window,reason=reason,main_tid=main,records=len(rows),accepted=len(accepted),wrong_tid=sum(x[1]!=main for x in rows),wrong_slot=sum(x[2]!=-1 for x in rows),gdb_rc=grc,conflicts=bad,wall_seconds=time.monotonic()-start,metric='thread_cpu timer samples; provisional until timer gates validated',errors=[e for e in ['HOST_CRASH','HOST_BLOCK_FAULT','VC_MOCK_VIOLATION','uncaught target signal'] if e in text]);results.append(result)
  (case/'result.json').write_text(json.dumps(result,indent=2));print(json.dumps(result),flush=True)
  if reason!='FLIP330' or not accepted or grc:break
