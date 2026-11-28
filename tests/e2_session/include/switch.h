@@ -15,6 +15,7 @@ void mutexInit(Mutex *); void mutexLock(Mutex *); void mutexUnlock(Mutex *); uin
 #define InfoType_UsedMemorySize 2
 #define TickCountInfo_Total 0
 uint64_t randomGet64(void); uint64_t armGetSystemTick(void);uint64_t armTicksToNs(uint64_t);
+static inline Result svcGetThreadId(uint64_t *id, int handle) { (void)handle; *id=1; return 0; }
 Result svcGetInfo(uint64_t *,int,int,int);void svcSleepThread(int64_t);void svcOutputDebugString(const char *,size_t);
 static inline Result fsdevCommitDevice(const char *s) { (void)s; return 0; }
 Result fsdevMountSdmc(void);Result nxlinkStdio(void);
