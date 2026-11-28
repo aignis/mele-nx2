@@ -1,8 +1,9 @@
+#include "guest_context_asm.h"
 /* Yield from the lifted Bink retry only for "Thread number not started." */
 .text
 .global me1_bink_not_started_yield
 me1_bink_not_started_yield:
-    sub sp, sp, #672
+    sub sp, sp, #704
     stp x0, x1, [sp, #0]
     stp x2, x3, [sp, #16]
     stp x4, x5, [sp, #32]
@@ -29,6 +30,12 @@ me1_bink_not_started_yield:
     stp q26, q27, [sp, #576]
     stp q28, q29, [sp, #608]
     stp q30, q31, [sp, #640]
+    mrs x16,nzcv
+    mrs x17,fpcr
+    str x16,[sp,#672]
+    str x17,[sp,#680]
+    mrs x16,fpsr
+    str x16,[sp,#688]
     movz x16, #0x6228
     movk x16, #0x267, lsl #16
     ldr x17, [x28, x16]
@@ -38,6 +45,13 @@ me1_bink_not_started_yield:
     b.ne 1f
     bl me1_yield
 1:
+    LIFT_REFRESH_CONTEXT
+    ldr x16,[sp,#672]
+    ldr x17,[sp,#680]
+    msr nzcv,x16
+    msr fpcr,x17
+    ldr x16,[sp,#688]
+    msr fpsr,x16
     ldp q8, q9, [sp, #288]
     ldp q10, q11, [sp, #320]
     ldp q12, q13, [sp, #352]
@@ -63,6 +77,6 @@ me1_bink_not_started_yield:
     ldp x12, x13, [sp, #96]
     ldp x14, x15, [sp, #112]
     ldp x16, x17, [sp, #128]
-    ldp x18, x30, [sp, #144]
-    add sp, sp, #672
+    ldr x30,[sp,#152]
+    add sp, sp, #704
     ret

@@ -1,0 +1,10 @@
+AArch64 T837_SB_original
+{ 0:X1=x; 0:X2=y; 1:X1=y; 1:X2=x; }
+ P0 | P1 ;
+MOV W0,#1 | MOV W0,#1 ;
+STR W0,[X1] | STR W0,[X1] ;
+DMB ISHLD | DMB ISH ;
+ADD W3,W0,#1 | LDR W4,[X2] ;
+DMB ISH | NOP ;
+LDR W4,[X2] | NOP ;
+exists (0:X4=0 /\ 1:X4=0)

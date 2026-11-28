@@ -1,0 +1,8 @@
+AArch64 T837_store_boundary_illegal_cross_access
+{ 0:X1=x; 0:X2=y; 1:X1=y; 1:X2=x; }
+ P0 | P1 ;
+LDR W0,[X1] | LDR W0,[X1] ;
+MOV W4,#1 | DMB ISH ;
+STR W4,[X2] | MOV W4,#1 ;
+DMB ISH | STR W4,[X2] ;
+exists (0:X0=1 /\ 1:X0=1)

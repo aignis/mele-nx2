@@ -1,0 +1,9 @@
+AArch64 T837_SB_candidate
+{ 0:X1=x; 0:X2=y; 1:X1=y; 1:X2=x; }
+ P0 | P1 ;
+MOV W0,#1 | MOV W0,#1 ;
+STR W0,[X1] | STR W0,[X1] ;
+ADD W3,W0,#1 | DMB ISH ;
+DMB ISH | LDR W4,[X2] ;
+LDR W4,[X2] | NOP ;
+exists (0:X4=0 /\ 1:X4=0)

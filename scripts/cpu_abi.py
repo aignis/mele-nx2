@@ -1,7 +1,7 @@
 ﻿"""Exact ELF CPU ABI section guard; untagged or mismatched corpus objects are rejected."""
 import struct
 from pathlib import Path
-ABI_ID=b'ME1CPU2:NZCV_OF:PF_AF_DF_HOST:X87_F64:MMX_SEPARATE:MXCSR_RC_FTZ:CTX832'
+ABI_ID=b'ME1CPU3:X18_TLS_CACHE:NZCV_OF:PF_AF_DF_HOST:X87_F64:MMX_SEPARATE:MXCSR_RC_FTZ:CTX832'
 
 def tags(path):
  b=Path(path).read_bytes()
