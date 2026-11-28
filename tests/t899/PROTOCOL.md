@@ -52,3 +52,17 @@ preflight conflicts, raw /proc main-TID stats/starttime and boundary latency.
 Hashes run offline after the process is stopped. Capture costs remain present
 during the pass. Referenced resources remain excluded explicitly by T897;
 matching command streams/checkpoints still does not establish full CPU equivalence.
+
+T903 reader correction and mandatory short control:
+    python3 tests/t899/control.py --out NEW_CONTROL_DIRECTORY
+This reserves the existing bank, checks C: before/after, compiles only a tiny
+standalone test, records process_vm_readv ret/errno under installed QEMU and
+compares bounded guest+offset copies byte for byte. It covers uint64_t address
+arrays, uint32_t size arrays, explicitly null CCB, changed bytes between reads,
+overflow/out-of-arena offsets, count/size limits and unreadable mappings.
+bounded_read.h rejects any non-readable portion using /proc/self/maps before
+memcpy and repeats reads for arrays and payloads. No process_vm_readv in producer.
+Mappings can still change concurrently between permission check and memcpy;
+the arena-lifetime assumption of the existing consumer applies. A crash cannot
+produce a sealed capture. Equal reads do not establish resource stability later.
+Only after this control passes may another complete game capture be attempted.

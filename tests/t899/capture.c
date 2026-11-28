@@ -7,7 +7,7 @@
 #include <stdatomic.h>
 #include <unistd.h>
 #include <sys/syscall.h>
-#include <sys/uio.h>
+#include "bounded_read.h"
 #include <fcntl.h>
 #include <sys/stat.h>
 #include <time.h>
@@ -39,12 +39,6 @@ __attribute__((constructor)) static void init(void){
  setvbuf(journal,0,_IOLBF,0);
  fprintf(journal,"{\"type\":\"config\",\"schema\":\"t899-journal-v1\",\"max_buffer\":%u,\"max_bytes\":%u,\"max_files\":%u,\"max_events\":%u}\n",MAX_BUFFER,MAX_BYTES,MAX_FILES,MAX_EVENTS);
 }
-static int read_guest(uint64_t addr,void *dest,size_t n){
- if(!n)return 1;
- if(!guest||!addr||addr>=ARENA_BYTES||n>ARENA_BYTES-addr)return 0;
- struct iovec dst={dest,n},src={guest+addr,n};
- return process_vm_readv(getpid(),&dst,1,&src,1,0)==(ssize_t)n;
-}
 /* At most two bounded reads; equal reads are not proof against all guest races. */
 static int blob(const void *data,unsigned n,Blob *out){
  if(n>MAX_BUFFER||files>=MAX_FILES||bytes+n>MAX_BYTES){fail("snapshot_limit");return 0;}
@@ -58,10 +52,10 @@ static int blob(const void *data,unsigned n,Blob *out){
 static int guest_blob(uint64_t addr,unsigned n,Blob *out){
  if(n>MAX_BUFFER){fail("buffer_limit");return 0;}
  if(!n)return blob("",0,out);
- unsigned char *a=malloc(n),*b=malloc(n);int ok=0;
- if(a&&b&&read_guest(addr,a,n)&&read_guest(addr,b,n)&&!memcmp(a,b,n))ok=blob(a,n,out);
- else fail("unreadable_or_unstable");
- free(a);free(b);return ok;
+ unsigned char *a=malloc(n);int ok=0,rc=a?t899_stable(guest,ARENA_BYTES,addr,a,n,0,0):T899_NOMEM;
+ if(rc==T899_OK)ok=blob(a,n,out);
+ else {dprintf(1,"T899_READ_REJECT addr=%llx size=%u rc=%d\n",(unsigned long long)addr,n,rc);fail("unreadable_or_unstable");}
+ free(a);return ok;
 }
 static void print_blob(Blob b,const char *lane){
  fprintf(journal,"{\"path\":\"snapshots/cap-%06u.bin\",\"size\":%u,\"stable\":true",b.file,b.size);
@@ -82,16 +76,14 @@ int __wrap_me1_gnm_dispatch(const char *name,const uint64_t *a,uint64_t *ret){
   /* Existing submit_locked consumes <=16 pairs; reject rather than hide excess. */
   if(!num||num>16)fail("submit_array_count");
   else{
-   uint64_t addrs[2][16];uint32_t sizes[2][16];
-   if(!read_guest(da,addrs[0],num*8)||!read_guest(ds,sizes[0],num*4))fail("dcb_array_unreadable");
-   else if((ca==0)!=(cs==0))fail("partial_ccb_arrays");
-   else if(ca&&(!read_guest(ca,addrs[1],num*8)||!read_guest(cs,sizes[1],num*4)))fail("ccb_array_unreadable");
+   T899Arrays arrays;
+   int rc=t899_arrays(guest,ARENA_BYTES,num,da,ds,ca,cs,&arrays);
+   if(rc!=T899_OK){dprintf(1,"T899_ARRAY_REJECT count=%llu da=%llx ds=%llx ca=%llx cs=%llx rc=%d\n",
+    (unsigned long long)num,(unsigned long long)da,(unsigned long long)ds,(unsigned long long)ca,(unsigned long long)cs,rc);fail("submit_array_unreadable");}
    else{
-    /* API null CCB arrays mean absent lanes, explicitly zero-length, not a failed read. */
-    if(!ca){memset(addrs[1],0,sizeof addrs[1]);memset(sizes[1],0,sizeof sizes[1]);}
     for(unsigned i=0;i<num&&!failed;i++)for(unsigned lane=0;lane<2&&!failed;lane++){
-     if(sizes[lane][i]%4){fail("unaligned_pm4");break;}
-     if(guest_blob(addrs[lane][i],sizes[lane][i],&bufs[count]))count++;
+     if(arrays.size[lane][i]%4){fail("unaligned_pm4");break;}
+     if(guest_blob(arrays.address[lane][i],arrays.size[lane][i],&bufs[count]))count++;
     }
     if(!failed){id=++submit_id;pending++;recording=1;}
    }
