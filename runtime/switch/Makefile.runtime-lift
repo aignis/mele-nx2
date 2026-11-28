@@ -285,9 +285,10 @@ ifeq ($(GFX):$(GFX_BACKEND),1:videocore)
 $(OUTPUT).elf: $(VIDEOCORE_LIB)
 endif
 ifeq ($(ME1_NATIVE_2CORE),1)
+CORPUS_CHECKER ?= $(ROOT)/scripts/t22_check_two_core_corpus.py
 .PHONY: two-core-corpus-check
 two-core-corpus-check:
-	@python3 $(ROOT)/scripts/t22_check_two_core_corpus.py $(CORPUS_RSP)
+	@python3 $(CORPUS_CHECKER) $(CORPUS_RSP)
 $(OUTPUT).elf: two-core-corpus-check
 endif
 $(OUTPUT).elf: $(OFILES)
