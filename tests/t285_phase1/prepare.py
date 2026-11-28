@@ -27,6 +27,8 @@ for src in sorted(OVER.rglob('*')):
  if src.suffix=='.cpp' and src.relative_to(OVER).parts[0] not in ['video_core','shader_recompiler'] and src.name not in ['backend.cpp','platform.cpp']:continue
  text=src.read_text();provenance.append({'relative':str(src.relative_to(OVER)),'sha256':hashlib.sha256(src.read_bytes()).hexdigest()})
  text=arena_wrapper(text).replace('cntpct_el0','cntvct_el0')
+ if src.name=='t8_dirty_scanner.h':text=text.replace('#ifdef __SWITCH__','#if defined(__SWITCH__) || defined(T285_ARENA)')
+ if src.name=='srt_runtime.h':text=text.replace('#ifdef __SWITCH__','#if defined(__SWITCH__) || defined(T285_ARENA)').replace('#ifndef __SWITCH__','#if !defined(__SWITCH__) && !defined(T285_ARENA)')
  if src.name=='t8_guest_memory.h':text=text.replace('#ifdef __SWITCH__','#ifdef T285_ARENA')
  if src.relative_to(OVER).as_posix()=='core/emulator_settings.h':text=text.replace('bool IsPipelineCacheEnabled()const{return true;}','bool IsPipelineCacheEnabled()const{return false;}')
  if src.name=='vk_pipeline_cache.cpp':
@@ -47,7 +49,7 @@ for src in sorted(OVER.rglob('*')):
  src.write_text(text)
 backend=(OVER/'backend.cpp').read_text()
 # Select only arena/ownership branches; all Horizon diagnostics stay compiled out.
-for first in [' Frontend::WindowSDL window;',' return addr>=',' T8::mapped.clear();',' if(!guest_base)return -EINVAL;','  std::filesystem::create_directories',' Common::PSFAttributes attributes{};','  next->rasterizer->MapMemory',' invalidations.Open(Core::MemoryManager']:
+for first in [' Frontend::WindowSDL window;',' return addr>=',' T8::mapped.clear();',' if(!guest_base)return -EINVAL;','  std::filesystem::create_directories','  Common::PSFAttributes attributes{};','  next->rasterizer->MapMemory',' invalidations.Open(Core::MemoryManager']:
  backend=backend.replace('#ifdef __SWITCH__\n'+first,'#ifdef T285_ARENA\n'+first)
 backend=backend.replace('!native_window || !width','!width').replace('(reinterpret_cast<uintptr_t>(guest_base)&0xffff)','(reinterpret_cast<uintptr_t>(guest_base)&0xfff)')
 backend=backend.replace('std::filesystem::create_directories("sdmc:/me1/t8-cache")','std::filesystem::create_directories("cache")')

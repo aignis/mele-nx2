@@ -11,9 +11,13 @@ parser.add_argument('--game',type=Path,required=True)
 parser.add_argument('--mode',choices=['real','oom'],default='real')
 parser.add_argument('--limit-bytes',type=int,default=LIMIT,help='OOM only: host virtual address limit incl. QEMU, guest and renderer; not Horizon')
 parser.add_argument('--stop-file',type=Path)
+parser.add_argument('--stop-after-present',action='store_true',help='Stop after the existing Vulkan readback confirms its first present')
 args=parser.parse_args()
 res=validate_resources(args.resources)
 if not args.game.is_dir():raise SystemExit('GAME_DIRECTORY_MISSING')
+# Accept the dump selected in the existing launcher, or its ME1 directory.
+if (args.game/'ME1/BioGame').is_dir():args.game=args.game/'ME1'
+if not (args.game/'BioGame').is_dir():raise SystemExit('ME1_BIOGAME_DIRECTORY_MISSING')
 if args.mode=='oom' and args.limit_bytes<=0:raise SystemExit('OOM limit must be positive')
 if os.environ.get('VC_MOCK','0')!='0' or os.environ.get('ME1_HOST_VC_MOCK','0')!='0':raise SystemExit('VC_MOCK prohibited')
 LIMIT=args.limit_bytes if args.mode=='oom' else None
@@ -86,11 +90,13 @@ try:
    pos+=len(chunk);lines=(tail+chunk).split(b'\n');tail=lines.pop()
    for raw in lines:
     line=raw.decode(errors='replace')
+    if line.startswith('T8B_NATIVE IMAGE=present-'):seen.add('READBACK_PRESENT')
     if line.startswith(('RENDER_FLIP','HOST_HLE_CALL','T285_SUBMIT_OK')):last=now
     for tag in ['HOST_ARENA_MAP','T285_DEVICE','T285_SUBMIT_OK','T257_MARK','T267_POST_VIDEO','T257_DONE']:
      if tag in line and tag not in seen:seen.add(tag);snapshot(tag);print(line,flush=True)
     if ('T285_VK_ALLOC_END' in line and 'rc=0 ' not in line) or any(x in line for x in ['HOST_BLOCK_FAULT','Cannot allocate memory','failed to allocate','qemu: uncaught']):
      if first_failure is None:first_failure=line;snapshot('first-failure');(out/'first-failure.txt').write_text(line+'\n')
+   if args.stop_after_present and 'READBACK_PRESENT' in seen:reason='FIRST_PRESENT';break
    if args.stop_requested or (args.stop_file and args.stop_file.exists()):reason='STOP_REQUESTED';break
    if now-start>args.timeout:reason='TIMEOUT';break
    if now-last>120:reason='STALL_120_SECONDS';snapshot('stall');break
