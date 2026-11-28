@@ -365,6 +365,7 @@ int main(void) {
 #endif
     lift_overlay_runtime_init();
     { extern void lift_perf_boost_start(void); lift_perf_boost_start(); }
+    (void)lift_session_mark("CACHE_PREP phase=guest_start barrier=renderer_init_returned");
     /* ---- step 4: runtime thread (32 MiB host stack), and in the full build the jump to the guest */
     {
         static Thread t;

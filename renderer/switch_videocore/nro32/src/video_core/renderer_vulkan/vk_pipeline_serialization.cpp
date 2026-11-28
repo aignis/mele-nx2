@@ -1,3 +1,4 @@
+#include "t791_prepare.h"
 #if defined(__SWITCH__) || defined(ME1_PC_PIPELINE_CACHE_OVERLAY)
 #include <cstdlib>
 #include "t8_build_cache.h"
@@ -165,9 +166,10 @@ bool PipelineCache::LoadComputePipeline(Serialization::Archive& ar) {
     const auto [it, is_new] = compute_pipelines.try_emplace(compute_key);
     if (!is_new) return false;
 
-    it.value() =
-        std::make_unique<ComputePipeline>(instance, scheduler, desc_heap, profile, *pipeline_cache,
-                                          compute_key, *infos[0], modules[0], sdata, true);
+    try {
+        it.value() = std::make_unique<ComputePipeline>(instance, scheduler, desc_heap, profile,
+            *pipeline_cache, compute_key, *infos[0], modules[0], sdata, true);
+    } catch (...) { compute_pipelines.erase(it); throw; }
 
     infos.fill(nullptr);
     modules.fill(nullptr);
@@ -240,9 +242,11 @@ bool PipelineCache::LoadGraphicsPipeline(Serialization::Archive& ar) {
     const auto [it, is_new] = graphics_pipelines.try_emplace(graphics_key);
     if (!is_new) return false;
 
-    it.value() = std::make_unique<GraphicsPipeline>(
-        instance, scheduler, desc_heap, profile, graphics_key, *pipeline_cache, infos,
-        runtime_infos, fetch_shader, modules, sdata, true);
+    try {
+        it.value() = std::make_unique<GraphicsPipeline>(
+            instance, scheduler, desc_heap, profile, graphics_key, *pipeline_cache, infos,
+            runtime_infos, fetch_shader, modules, sdata, true);
+    } catch (...) { graphics_pipelines.erase(it); throw; }
 
     infos.fill(nullptr);
     modules.fill(nullptr);
@@ -275,8 +279,10 @@ bool PipelineCache::LoadPipelineStage(Serialization::Archive& ar, size_t stage) 
 
     auto [it_pgm, new_program] = program_cache.try_emplace(program->info.pgm_hash);
     if (new_program) {
-        module = CompileSPV(spv, instance.GetDevice());
-        it_pgm.value() = std::move(program);
+        try {
+            module = CompileSPV(spv, instance.GetDevice());
+            it_pgm.value() = std::move(program);
+        } catch (...) { program_cache.erase(it_pgm); throw; }
     } else {
         const auto& it = std::ranges::find(it_pgm.value()->modules, spec, &Program::Module::spec);
         if (it != it_pgm.value()->modules.end()) {
@@ -307,10 +313,15 @@ bool PipelineCache::LoadPipelineStage(Serialization::Archive& ar, size_t stage) 
 }
 
 void PipelineCache::WarmUp() {
-    if (!T8::Cache::HasBuild()) { LOG_WARNING(Render, "Skipping disk WarmUp: missing build_id"); return; }
+    auto& progress=T791::progress;progress={};progress.Emit("identity");
+    const char* status="complete";
+    struct Finish { const char*& status; ~Finish(){T791::progress.Emit(status);} } finish{status};
+    // All Load*Pipeline constructors create VkPipeline synchronously here.
+    // Unsupported/new specializations remain on the existing GetProgram fallback.
+    if (!T8::Cache::HasBuild()) { status="uncovered_missing_build"; LOG_WARNING(Render, "Skipping disk WarmUp: missing build_id"); return; }
 #ifdef __SWITCH__
     if (!EmulatorSettings.IsPipelineCacheEnabled()) {
-        return;
+        status="uncovered_disabled";return;
     }
 #else
     const char* pc_cache_env = std::getenv("ME1_T8_CACHE_DIR");
@@ -320,12 +331,13 @@ void PipelineCache::WarmUp() {
 #endif
 
     Storage::DataBase::Instance().Open(&profile,sizeof(profile));
-    if (!Storage::DataBase::Instance().IsOpened()) return;
+    if (!Storage::DataBase::Instance().IsOpened()) {status="uncovered_unavailable";return;}
 
     // Check if cache is compatible
     std::vector<u8> profile_data{};
     Storage::DataBase::Instance().Load(Storage::BlobType::ShaderProfile, "profile", profile_data);
     if (profile_data.empty()) {
+        status="uncovered_no_profile";
         Storage::DataBase::Instance().FinishPreload();
 
         profile_data.resize(sizeof(profile));
@@ -335,6 +347,7 @@ void PipelineCache::WarmUp() {
         return;
     }
     if (profile_data.size() != sizeof(Shader::Profile)) {
+        status="rejected_profile"; ++progress.rejected;
         LOG_WARNING(Render,
                     "Pipeline cache profile has unexpected size ({} != {}). Ignoring the cache",
                     profile_data.size(), sizeof(Shader::Profile));
@@ -345,6 +358,7 @@ void PipelineCache::WarmUp() {
     Shader::Profile cached_profile{};
     std::memcpy(&cached_profile, profile_data.data(), sizeof(cached_profile));
     if (cached_profile != profile) {
+        status="rejected_profile"; ++progress.rejected;
         LOG_WARNING(Render,
                     "Pipeline cache isn't compatible with current system. Ignoring the cache");
         Storage::DataBase::Instance().Close();
@@ -354,9 +368,10 @@ void PipelineCache::WarmUp() {
     u32 num_pipelines{};
     u32 num_total_pipelines{};
 
-    Storage::DataBase::Instance().ForEachBlob(
+    try { Storage::DataBase::Instance().ForEachBlob(
         Storage::BlobType::PipelineKey, [&](std::vector<u8>&& data) {
             ++num_total_pipelines;
+            infos.fill(nullptr); modules.fill(nullptr); fetch_shader.reset();
 
             try {
                 Serialization::Archive ar{std::move(data)};
@@ -365,13 +380,14 @@ void PipelineCache::WarmUp() {
                 u32 version{};
                 pldata.Read(version);
                 if (version != Serialization::PipelineKeyVersion) {
-                    return;
+                    ++progress.rejected;return;
                 }
 
                 u32 is_compute{};
                 pldata.Read(is_compute);
 
                 bool result{};
+                if (is_compute > 1) { ++progress.rejected; return; }
                 if (is_compute) {
                     result = LoadComputePipeline(ar);
                 } else {
@@ -379,12 +395,19 @@ void PipelineCache::WarmUp() {
                 }
 
                 if (result) {
-                    ++num_pipelines;
-                }
+                    ++num_pipelines; ++progress.prepared;
+                } else { ++progress.rejected; }
             } catch (const std::exception& e) {
+                ++progress.failed;
                 LOG_WARNING(Render, "Discarding corrupted/truncated pipeline cache entry: {}", e.what());
             }
         });
+    } catch (const std::exception& e) {
+        ++progress.failed;status="failed_enumeration";
+        LOG_WARNING(Render,"Cache preparation incomplete: {}",e.what());
+    }
+    infos.fill(nullptr); modules.fill(nullptr); fetch_shader.reset();
+    if (!progress.total && progress.failed==0) status="uncovered_no_keys";
 
     LOG_INFO(Render, "Preloaded {} pipelines", num_pipelines);
     if (num_total_pipelines > num_pipelines) {

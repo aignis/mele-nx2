@@ -1,3 +1,4 @@
+#include "t791_prepare.h"
 #include "t235_shader_package.h"
 #include "t8_cache_io.h"
 #if defined(__SWITCH__) || defined(ME1_PC_PIPELINE_CACHE_OVERLAY)
@@ -235,17 +236,24 @@ void DataBase::Load(BlobType type, const std::string& name, std::vector<u32>& da
 void DataBase::ForEachBlob(BlobType type,const std::function<void(std::vector<u8>&& data)>& func) {
     const auto ext="."+GetBlobFileExtension(type);
     std::set<std::string> seen;
+    std::vector<std::filesystem::path> paths;
     const auto scan=[&](const std::filesystem::path& dir,bool imported) {
       if(dir.empty())return;
       for(const auto& entry:std::filesystem::directory_iterator{dir}) {
         const auto name=entry.path().filename().string();
         if(entry.path().extension().string()!=ext || (imported && !T235::files.contains(name)) || !seen.insert(name).second)continue;
-        std::vector<unsigned char> data;
-        if(T8::Cache::Read(entry.path(),data))func(std::move(data));
-        else LOG_WARNING(Render,"Rejected cache identity/size/read: {}",entry.path().string());
+        paths.push_back(entry.path());
       }
     };
     scan(T235::package,true);scan(cache_path,false);
+    auto& progress=T791::progress;
+    progress.total=paths.size();progress.Emit("pipelines");
+    for(const auto& path:paths) {
+      std::vector<unsigned char> data;
+      if(T8::Cache::Read(path,data))func(std::move(data));
+      else {++progress.rejected;LOG_WARNING(Render,"Rejected cache identity/size/read: {}",path.string());}
+      ++progress.done;progress.Emit("pipelines");
+    }
 }
 
 void DataBase::FinishPreload() {
