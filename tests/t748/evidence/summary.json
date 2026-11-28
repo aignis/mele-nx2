@@ -1,0 +1,150 @@
+{
+  "historical_op70_workgroup": [
+    8,
+    8,
+    1
+  ],
+  "historical_op70_source_path_unchanged": true,
+  "status": "LIMITED_NOT_PROMOTED",
+  "summary": {
+    "cpu_subblocks_by_frame": {
+      "1": 192,
+      "2": 48,
+      "3": 16,
+      "4": 32
+    },
+    "cpu_AC_subblocks_by_frame": {
+      "1": 28
+    },
+    "first_frame": {
+      "baseline": {
+        "dc_matches": 48,
+        "subblocks": 192,
+        "pixel_mismatches": 9448,
+        "max_abs": 114
+      },
+      "candidate": {
+        "dc_matches": 192,
+        "subblocks": 192,
+        "pixel_mismatches": 1226,
+        "max_abs": 1
+      },
+      "repeat": {
+        "dc_matches": 192,
+        "subblocks": 192,
+        "pixel_mismatches": 1226,
+        "max_abs": 1
+      }
+    }
+  },
+  "rounding": "Reference unchanged: DC coefficient=8*dc+32; DC-only clip_u8(coefficient arithmetic_shift_right 6). AC uses original experimental integer bink2g_idct_put, sampled immediately after call. Signed delta histogram explicit; zero tolerance.",
+  "historical_T603_T630": [
+    {
+      "case": "original",
+      "path": "/home/icasula/e3-t603-isolated-original/original-0.r8",
+      "present": true,
+      "hash_matches": true
+    },
+    {
+      "case": "original",
+      "path": "/home/icasula/e3-t603-isolated-original/original-1.r8",
+      "present": true,
+      "hash_matches": true
+    },
+    {
+      "case": "original",
+      "path": "/home/icasula/e3-t603-isolated-original/original-2.r8",
+      "present": true,
+      "hash_matches": true
+    },
+    {
+      "case": "original",
+      "path": "/home/icasula/e3-t603-isolated-original/original-3.r8",
+      "present": true,
+      "hash_matches": true
+    },
+    {
+      "case": "seed-zero",
+      "path": "/home/icasula/e3-t603-isolated-lds/zero-0.r8",
+      "present": true,
+      "hash_matches": true
+    },
+    {
+      "case": "seed-zero",
+      "path": "/home/icasula/e3-t603-isolated-lds/zero-1.r8",
+      "present": true,
+      "hash_matches": true
+    },
+    {
+      "case": "seed-one",
+      "path": "/home/icasula/e3-t603-isolated-lds/one-0.r8",
+      "present": true,
+      "hash_matches": true
+    },
+    {
+      "case": "seed-one",
+      "path": "/home/icasula/e3-t603-isolated-lds/one-1.r8",
+      "present": true,
+      "hash_matches": true
+    },
+    {
+      "case": "api-only",
+      "path": "/home/icasula/e3-t603-isolated-lds/api-0.r8",
+      "present": true,
+      "hash_matches": true
+    },
+    {
+      "case": "api-only",
+      "path": "/home/icasula/e3-t603-isolated-lds/api-1.r8",
+      "present": true,
+      "hash_matches": true
+    },
+    {
+      "case": "barriers",
+      "path": "/home/icasula/e3-t603-isolated-barriers/barriers-0.r8",
+      "present": true,
+      "hash_matches": true
+    },
+    {
+      "case": "barriers",
+      "path": "/home/icasula/e3-t603-isolated-barriers/barriers-1.r8",
+      "present": true,
+      "hash_matches": true
+    },
+    {
+      "case": "barriers-zero",
+      "path": "/home/icasula/e3-t603-isolated-barriers/zero-0.r8",
+      "present": true,
+      "hash_matches": true
+    },
+    {
+      "case": "barriers-zero",
+      "path": "/home/icasula/e3-t603-isolated-barriers/zero-1.r8",
+      "present": true,
+      "hash_matches": true
+    },
+    {
+      "case": "barriers-one",
+      "path": "/home/icasula/e3-t603-isolated-barriers/one-0.r8",
+      "present": true,
+      "hash_matches": true
+    },
+    {
+      "case": "barriers-one",
+      "path": "/home/icasula/e3-t603-isolated-barriers/one-1.r8",
+      "present": true,
+      "hash_matches": true
+    }
+  ],
+  "source_sha256": "77869c7615294585250927f7d8c8648bedba09ef74523f3b7e9976441eb975a7",
+  "scope": "Only the >64 guard is removed. Stage/profile/no-LDS and <=64 workgroups have identical source control flow. Historical op70 receipts do not execute this candidate.",
+  "limits": [
+    "GPU frame 2..4 not captured: CPU-only references do not validate multi-frame GPU.",
+    "GPU AC coefficient unpacking not established: AC validated by pre-deblocking pixels only.",
+    "No new T603/T630 candidate replay: source equivalence for <=64 is not runtime acceptance.",
+    "Experimental reference is not an independent complete Bink oracle; no promotion, NRO or integration."
+  ],
+  "cpu_trace_repeat_sha256": "191915cbb123e6bb0ae3ee5db01f411b5581064cb667ea87ed944e087b77c3f5",
+  "full_rows": "wide-verification.json.gz",
+  "full_rows_sha256": "057011e952f49d4eeccd596138be68120a3c3891c738f21ee599f344cbc969fd"
+}
