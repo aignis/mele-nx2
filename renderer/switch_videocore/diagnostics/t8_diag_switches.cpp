@@ -20,6 +20,7 @@ uint64_t t33_cached_vma(void) __attribute__((weak));
 const char* lift_session_build(void) __attribute__((weak));
 void t8_diag_capture_pm4_one_frame(void) __attribute__((weak));
 void t8_diag_reset(void) {
+ static_assert(T537_BINK_FINISH_DEFAULT == 0, "Global submit wait must boot Off");
  T662::mode.store(T662::Immediate,std::memory_order_release);
  if(T8::Diag::Get(T8_DIAG_BINK_FINISH)!=T537_BINK_FINISH_DEFAULT)++T63::changes;
  for (auto& option:T8::Diag::options) option.store(0,std::memory_order_relaxed);
@@ -142,7 +143,7 @@ extern "C" void t63_gate_format(char* dst,size_t size) {
  const auto row=T63::Latest();
  const unsigned requested=T8::Diag::Get(T8_DIAG_BINK_FINISH), active=t537_bink_active();
 #define C(x) (unsigned long long)T63::x.load(std::memory_order_relaxed)
- snprintf(dst,size,"T63 req=%u active=%u effective=%u default=%u transitions=%llu open=%llu close=%llu submit=%llu eligible=%llu wait=%llu returned=%llu attempts=%llu ok=%llu timeout=%llu error=%llu result=%d tick=%llu wait_tick=%llu duplicate=%llu dcb_begin=%llu dcb_end=%llu dcb_live=%llu dcb_submit=%llu dcb_wait=%llu row_tick=%llu row_dcb=%llu row_live=%llu row_wait=%llu row_attempts=%llu row_result=%d",
- requested,active,requested&&active,T537_BINK_FINISH_DEFAULT,C(changes),C(opens),C(closes),C(submits),C(eligible),C(waits),C(returned),C(attempts),C(success),C(timeout),C(errors),T63::last_result.load(),C(last_tick),C(wait_tick),C(duplicates),C(dcb_begin),C(dcb_end),C(dcb_live),C(dcb_submits),C(dcb_waits),(unsigned long long)row.tick,(unsigned long long)row.dcb,(unsigned long long)row.live,(unsigned long long)row.waits,(unsigned long long)row.attempts,row.result);
+ snprintf(dst,size,"T63 scope=global req=%u bink_active=%u effective=%u default=%u transitions=%llu open=%llu close=%llu submit=%llu eligible=%llu wait=%llu returned=%llu attempts=%llu ok=%llu timeout=%llu error=%llu result=%d tick=%llu wait_tick=%llu duplicate=%llu dcb_begin=%llu dcb_end=%llu dcb_live=%llu dcb_submit=%llu dcb_wait=%llu row_tick=%llu row_dcb=%llu row_live=%llu row_wait=%llu row_attempts=%llu row_result=%d",
+ requested,active,requested,T537_BINK_FINISH_DEFAULT,C(changes),C(opens),C(closes),C(submits),C(eligible),C(waits),C(returned),C(attempts),C(success),C(timeout),C(errors),T63::last_result.load(),C(last_tick),C(wait_tick),C(duplicates),C(dcb_begin),C(dcb_end),C(dcb_live),C(dcb_submits),C(dcb_waits),(unsigned long long)row.tick,(unsigned long long)row.dcb,(unsigned long long)row.live,(unsigned long long)row.waits,(unsigned long long)row.attempts,row.result);
 #undef C
 }

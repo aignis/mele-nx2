@@ -1,7 +1,6 @@
 #include "t662_eos.h"
 #include "t577_progress.h"
 #include <cstdio>
-extern "C" int t537_bink_active();
 extern "C" void lift_overlay_log(const char*, ...) __attribute__((weak));
 extern "C" unsigned lift_overlay_diagnostic_count(void) { return 10; }
 extern "C" void lift_overlay_diagnostic_line(unsigned index, char* dst, size_t size) {
@@ -10,7 +9,7 @@ extern "C" void lift_overlay_diagnostic_line(unsigned index, char* dst, size_t s
     static const char* values[][5] = {{"Deferred","Finish"},{"Scoped","Full","Sampled","Off","Tracked"},{"BaseAddr","RangeOverlap"},{"Default","Aggressive","Relaxed"}};
     if (index < 4) std::snprintf(dst,size,"%s %s",names[index],values[index][t8_diag_get(index)]);
     else if(index == 4) { auto s=t8_diag_shader_options(); std::snprintf(dst,size,"SHADERS: M%u L%u (REINICIO)",s.mrt_remap,s.lds_barriers); }
-    else if(index==9) { unsigned req=t8_diag_get(T8_DIAG_BINK_FINISH),active=t537_bink_active(); std::snprintf(dst,size,"Espera .bik %s activo=%u efectivo=%u",req?"On":"Off",active,req&&active); }
+    else if(index==9) { unsigned req=t8_diag_get(T8_DIAG_BINK_FINISH); std::snprintf(dst,size,"Espera GPU global %s efectivo=%u",req?"On":"Off",req); }
     else if(index==8) std::snprintf(dst,size,"EOS %s CS=%llu PS=%llu GDS=%llu",T662::Name(T662::mode.load()),(unsigned long long)T662::cs_done.load(),(unsigned long long)T662::ps_done.load(),(unsigned long long)T662::gds.load());
     else if(index==7) std::snprintf(dst,size,"%s rechazos=%u",T577::Status(),T577::rejected.load());
     else std::snprintf(dst,size,"%s",index==5 ? "DUMP SNAPSHOT" : "");

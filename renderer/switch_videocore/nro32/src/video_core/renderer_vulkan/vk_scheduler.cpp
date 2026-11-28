@@ -1,6 +1,5 @@
 #include "t8_diag_switches.h"
 #include "t63_submit_gate.h"
-extern "C" int t537_bink_active();
 #include "t272_stage_diag.h"
 #ifdef __SWITCH__
 extern "C" void t33_submit(uint64_t,unsigned);
@@ -455,9 +454,11 @@ void Scheduler::SubmitExecution(SubmitInfo& info) {
     ASSERT_MSG(submit_result == vk::Result::eSuccess, "Submit failed {}",int(submit_result));
 
     // Finish semantics on the submitted tick, without recursively submitting an empty batch.
-    const bool bink_active = t537_bink_active();
-    T63::Submitted(signal_value,bink_active);
-    if (T8::Diag::Get(T8_DIAG_BINK_FINISH) && bink_active) {
+    // Candidate67: option slot 4 is an explicit GLOBAL submit wait, unrelated to file lifetime.
+    // Keep the existing ABI/option index and T63 counters. Every submitted tick is eligible.
+    static_assert(T537_BINK_FINISH_DEFAULT == 0, "Global submit wait must boot Off");
+    T63::Submitted(signal_value,true);
+    if (T8::Diag::Get(T8_DIAG_BINK_FINISH)) {
         T63::WaitScope gate_scope{signal_value};
         T8::Profile::CountFinish();
         T8::Profile::Scope timer{T8::Profile::finish};
