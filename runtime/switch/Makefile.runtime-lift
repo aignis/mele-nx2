@@ -380,3 +380,6 @@ lift_audio3d.o: $(TOPDIR)/source/lift_audio3d.cpp
 # The guest context cache uses the same CPP include path as the other bridges.
 lift_spin_yield.o: $(TOPDIR)/source/lift_spin_yield.S $(ROOT)/runtime/bare/guest_context_asm.h
 	@$(CC) $(CFLAGS) $(INCLUDE) -c $< -o $@
+
+# Preserve the installed70 dispatcher profile independently of native bridge flags.
+lift_dispatch.o: CFLAGS += $(RUNTIME_DISPATCH_FLAGS)
