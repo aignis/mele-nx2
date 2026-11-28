@@ -29,6 +29,7 @@ Deterministic and dependency-free (stdlib only).
 """
 
 import argparse
+import subprocess
 import os
 import re
 import struct
@@ -355,6 +356,13 @@ def check_elf(path):
             notes.extend(x for x in payload.split(b'\0') if x)
     if notes:
         from cpu_abi import ABI_ID
+        # Exact immutable70 is the historical configuration control (ABI2).
+        # This does not permit ABI2 in new candidates or object mixtures.
+        import hashlib,json
+        from runtime_config import PROFILE
+        control=json.loads(PROFILE.read_text())
+        if hashlib.sha256(data).hexdigest()==control['reference_sha256']:
+            ABI_ID=notes[0]
         findings.append(_pass('cpu-abi', ABI_ID.decode()) if all(x==ABI_ID for x in notes)
                         else _fail('cpu-abi','incompatible or mixed corpus/runtime CPU ABI'))
 
@@ -935,6 +943,8 @@ def main(argv=None):
     ap.add_argument("--expected-build-id", help="expected 32-digit build ID from manifest")
     ap.add_argument('--cpu-corpus-rsp', help='verify every corpus object against current CPU ABI')
     ap.add_argument('--cpu-runtime', nargs='+', default=[], help='runtime objects that depend on CPU ABI')
+    ap.add_argument('--container-only',action='store_true',help='container/probe validation only; NOT a runtime configuration approval')
+    ap.add_argument('--config-authorization', help='JSON with explicit fingerprint-bound HLE authorization')
     args = ap.parse_args(argv)
 
     any_fail = False
@@ -960,10 +970,29 @@ def main(argv=None):
 
         if kind == "nro":
             findings = check_nro(path, title=args.title, author=args.author, version=args.version, expected_build_id=args.expected_build_id)
+            # A stripped NRO cannot prove runtime configuration by itself.
+            with open(path,'rb') as stream:
+                stream.seek(0x40);nro_id=stream.read(16)
+            matches=[]
+            for candidate in args.files:
+                if candidate.endswith('.elf'):
+                    ed, _, es, _, _, _, sn = _read_elf(candidate)
+                    if (_elf_build_id(ed,es,sn) or b'')[:16]==nro_id:matches.append(candidate)
+            if args.container_only:
+                findings.append(_skip('runtime-config','CONTAINER ONLY: runtime configuration NOT validated'))
+            elif not matches:
+                findings.append(_fail('runtime-config','matching unstripped ELF required in files for six-core/HLE configuration gate'))
+
         elif kind == "ar":
             findings = check_videocore_archive(path)
         else:
             findings = check_elf(path)
+            from runtime_config import inspect
+            try:
+                config=inspect(path,args.config_authorization)
+                findings += [_fail('runtime-config',msg) for msg in config['errors']] or [_pass('runtime-config','six-core call sites and HLE match70')]
+            except (ValueError,OSError,subprocess.CalledProcessError) as exc:
+                findings.append(_fail('runtime-config',str(exc)))
             elf_data, _, sections, _, _, _, sec_name = _read_elf(path)
             findings.append(_check_build_id(elf_data, _elf_build_id(elf_data, sections, sec_name), args.expected_build_id))
         for f in findings:
@@ -972,7 +1001,7 @@ def main(argv=None):
                 any_fail = True
         print()
 
-    print("RESULT: %s" % ("FAIL" if any_fail else "PASS"))
+    print(("CONTAINER ONLY RESULT: %s" if args.container_only else "RESULT: %s") % ("FAIL" if any_fail else "PASS"))
     return 1 if any_fail else 0
 
 

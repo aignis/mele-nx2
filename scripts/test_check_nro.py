@@ -382,9 +382,9 @@ class CliTest(unittest.TestCase):
             with open(bad, "wb") as f:
                 f.write(build_nro(ounce=False, kaihen=False,
                                   title="runtime-io", author="Unspecified Author", version="1.0.0"))
-            r1 = subprocess.run([sys.executable, script, good],
+            r1 = subprocess.run([sys.executable, script, "--container-only", good],
                                 capture_output=True, text=True)
-            r2 = subprocess.run([sys.executable, script, bad],
+            r2 = subprocess.run([sys.executable, script, "--container-only", bad],
                                 capture_output=True, text=True)
         self.assertEqual(r1.returncode, 0, r1.stdout + r1.stderr)
         self.assertNotEqual(r2.returncode, 0)
@@ -396,15 +396,25 @@ class CliTest(unittest.TestCase):
             with open(smoke, "wb") as f:
                 f.write(build_nro(title="me1-sw2 smoke"))
             # No --title: generic presence/format check -> PASS.
-            r1 = subprocess.run([sys.executable, script, smoke],
+            r1 = subprocess.run([sys.executable, script, "--container-only", smoke],
                                 capture_output=True, text=True)
             # --title mismatch -> FAIL, non-zero, message names the value found.
-            r2 = subprocess.run([sys.executable, script, smoke,
+            r2 = subprocess.run([sys.executable, script, "--container-only", smoke,
                                  "--title", "me1-sw2 probe"],
                                 capture_output=True, text=True)
         self.assertEqual(r1.returncode, 0, r1.stdout + r1.stderr)
         self.assertNotEqual(r2.returncode, 0)
         self.assertIn("me1-sw2 smoke", r2.stdout)
+
+
+    def test_nro_runtime_gate_requires_matching_elf(self):
+        script = os.path.join(os.path.dirname(os.path.abspath(__file__)), "check_nro.py")
+        with tempfile.TemporaryDirectory() as d:
+            probe = os.path.join(d,"probe.nro")
+            with open(probe,"wb") as f:f.write(build_nro())
+            result = subprocess.run([sys.executable,script,probe],capture_output=True,text=True)
+        self.assertNotEqual(result.returncode,0)
+        self.assertIn("matching unstripped ELF required",result.stdout)
 
 
 class RealArtifactTest(unittest.TestCase):
