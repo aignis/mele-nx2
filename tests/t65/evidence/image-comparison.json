@@ -1,0 +1,32 @@
+[
+  {
+    "file": "selector-current-pc/present-0.rgba",
+    "identical_base39e3cacb": true,
+    "sha256": "de62b7d512cc2b65c125788591e924a38405ca0f780e6711bd872046d1e42b40"
+  },
+  {
+    "file": "selector-current-pc/present-1.rgba",
+    "identical_base39e3cacb": true,
+    "sha256": "de62b7d512cc2b65c125788591e924a38405ca0f780e6711bd872046d1e42b40"
+  },
+  {
+    "file": "selector-current-pc/present-2.rgba",
+    "identical_base39e3cacb": true,
+    "sha256": "d1adae759316fbf468220b01a925b9c13951abd0a0ebf7023c14b6ef748ebb09"
+  },
+  {
+    "file": "shepard-female-pc/present-0.rgba",
+    "identical_base39e3cacb": true,
+    "sha256": "486844e57b9e7a26c5ea2c12548e0b5618d79d79dbb75e13391ad3e8dd95cfdb"
+  },
+  {
+    "file": "shepard-female-pc/present-1.rgba",
+    "identical_base39e3cacb": true,
+    "sha256": "486844e57b9e7a26c5ea2c12548e0b5618d79d79dbb75e13391ad3e8dd95cfdb"
+  },
+  {
+    "file": "shepard-female-pc/present-2.rgba",
+    "identical_base39e3cacb": true,
+    "sha256": "d1adae759316fbf468220b01a925b9c13951abd0a0ebf7023c14b6ef748ebb09"
+  }
+]

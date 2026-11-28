@@ -102,6 +102,18 @@ static int telemetry_write(const char *data, size_t size) {
     if (fsync(telemetry_fd) != 0) { telemetry_error("fsync", errno); return 0; }
     return 1;
 }
+#include "lift_t633_queue.h"
+static int t633_sink(const char *data,size_t size) {
+ lock(&profile_lock);
+ int ok=telemetry_write(data,size);
+ unlock(&profile_lock);return ok;
+}
+void lift_t633_sample(void) {
+ unsigned long long lost=__atomic_load_n(&t633_queue.dropped,__ATOMIC_RELAXED);
+ static unsigned long long reported;
+ lift_t633_drain(t633_sink);
+ if(lost!=reported) {char b[128];int n=snprintf(b,sizeof b,"T633 lost_batches=%llu capacity_batches=4 capacity_bytes=131072 session_batches=256 session_bytes=8388608\n",lost);t633_sink(b,(size_t)n);reported=lost;}
+}
 void lift_session_log_line(const char *line) {
  if(!line)return;
  size_t n=strlen(line); char buf[1024];
