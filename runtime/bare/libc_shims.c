@@ -12,6 +12,7 @@
 #include <stdatomic.h>
 #include <string.h>
 #include "hle_call.h"
+#include "hle_counts.h"
 
 #if defined(ME1_FIOS_TEST)
 #define GUEST_SIZE 4096u
@@ -118,11 +119,14 @@ static int str_eq(const char *a, const char *b) {
         a++;
         b++;
     }
-    return *a == *b;
+    int match = *a == *b;
+    lift_hle_counts_compare(0,match);
+    return match;
 }
 
 static int cached_import_name(const char *name,const char **slot,const char *literal) {
  const char *cached=__atomic_load_n(slot,__ATOMIC_ACQUIRE);
+ lift_hle_counts_pointer(name==cached);
  if(name==cached)return 1;
  if(!cached && str_eq(name,literal)) {
   __atomic_compare_exchange_n(slot,&cached,name,0,__ATOMIC_RELEASE,__ATOMIC_RELAXED);return 1;
@@ -132,8 +136,9 @@ static int cached_import_name(const char *name,const char **slot,const char *lit
 
 static int str_pref(const char *a, const char *b) {
     while (*b) {
-        if (*a++ != *b++) return 0;
+        if (*a++ != *b++) { lift_hle_counts_compare(1,0); return 0; }
     }
+    lift_hle_counts_compare(1,1);
     return 1;
 }
 
@@ -3466,13 +3471,19 @@ static int service_can_block(const char *n) {
  return n && (str_eq(n,"qsort") || str_eq(n,"_ZSt13_Execute_onceRSt9once_flagPFiPvS1_PS1_ES1_") || str_eq(n,"__cxa_guard_acquire") || str_eq(n,"scePthreadJoin") || str_eq(n,"pthread_join") || str_eq(n,"sceKernelWaitSema") || str_eq(n,"sceKernelWaitEventFlag") || str_eq(n,"scePthreadMutexLock") || str_eq(n,"pthread_mutex_lock") || str_eq(n,"scePthreadMutexTimedlock") || str_eq(n,"pthread_mutex_timedlock") || str_eq(n,"scePthreadCondWait") || str_eq(n,"pthread_cond_wait") || str_eq(n,"scePthreadCondTimedwait") || str_eq(n,"pthread_cond_timedwait") || str_eq(n,"sceKernelUsleep") || str_eq(n,"usleep") || str_eq(n,"sceKernelSleep") || str_eq(n,"sleep") || str_eq(n,"sceKernelNanosleep") || str_eq(n,"nanosleep"));
 }
 uint64_t hle_dispatch_frame(const char *name,const uint64_t *args,LiftHleResult *result) {
+ LiftHleCountScope count_scope;
+ lift_hle_counts_service(name,&count_scope);
+ unsigned count_phase=lift_hle_counts_phase(LHC_CLASSIFY);
  if(service_can_block(name)) lift_sync_assert_unlocked();
 #ifdef LIFT_WG_ENABLED
  LiftWgFrame wg_frame;uint64_t wg_ret=0;if(gok(args[7],8))memcpy(&wg_ret,guest+args[7],8);lift_wg_enter(name,args,wg_ret,&wg_frame);
 #endif
  HleServiceActivation activation={service_lock(name)};
  if(activation.lock) lift_mutex_lock(activation.lock);
+ lift_hle_counts_phase(LHC_SELECT);
  uint64_t value=hle_dispatch_body(name,args,result,&activation);
+ lift_hle_counts_phase(count_phase);
+ lift_hle_counts_leave(&count_scope);
  if(activation.lock) lift_mutex_unlock(activation.lock);
 #ifdef LIFT_WG_ENABLED
  lift_wg_leave(&wg_frame);
@@ -3481,12 +3492,19 @@ uint64_t hle_dispatch_frame(const char *name,const uint64_t *args,LiftHleResult 
 }
 static uint64_t hle_dispatch_same(HleServiceActivation *activation,const char *name,const uint64_t *args) {
  LiftHleResult result={0};
+ LiftHleCountScope count_scope;
+ lift_hle_counts_service(name,&count_scope);
+ unsigned count_phase=lift_hle_counts_phase(LHC_CLASSIFY);
  if(activation->lock && service_lock(name)==activation->lock) {
   lift_mutex_service_enter(activation->lock);
+  lift_hle_counts_phase(LHC_SELECT);
   uint64_t value=hle_dispatch_body(name,args,&result,activation);
-  lift_mutex_service_leave(activation->lock);return value;
+  lift_mutex_service_leave(activation->lock);
+  lift_hle_counts_phase(count_phase);lift_hle_counts_leave(&count_scope);return value;
  }
- return hle_dispatch_frame(name,args,&result);
+ uint64_t value=hle_dispatch_frame(name,args,&result);
+ lift_hle_counts_phase(count_phase);lift_hle_counts_leave(&count_scope);
+ return value;
 }
 void me1_equeue_signal(uint64_t eq) { lift_mutex_lock(&bare_eq_lock);equeue_signal_locked(eq);lift_mutex_unlock(&bare_eq_lock); }
 void me1_equeue_signal_flip(int32_t handle,uint64_t arg) { lift_mutex_lock(&bare_eq_lock);equeue_signal_flip_locked(handle,arg);lift_mutex_unlock(&bare_eq_lock); }
