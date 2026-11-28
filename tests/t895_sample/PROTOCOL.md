@@ -2,7 +2,8 @@ T895: Linux main-thread CPU sampler (prepared, not validated)
 
 Base: 66bf46f4. Bank only; no runtime/game optimizations or Switch changes.
 Do not run the commands below until the orchestrator releases T894.
-No timer semantics, CPU attribution, or optimization choice is established yet.
+Validate local timer semantics before CPU attribution. No optimization choice
+is part of this task; captured PC coverage may be incomplete when overruns occur.
 
 Implementation
 
@@ -50,7 +51,8 @@ Validation after release (serial, under the bank lock)
    Compare delivered + overruns + drained + drained_overruns against
    delta CLOCK_THREAD_CPUTIME_ID / 10 ms: relative error <=5%.
    No wrong TID/slot, malformed record, foreign signal or write/counter error.
-   PC aligned/nonzero, sequence consecutive. Reject overruns for PC profiling.
+   PC aligned/nonzero, sequence consecutive. Record every overrun; accounting includes coalesced expirations, but they
+   carry no recovered PC. Mark PC coverage incomplete when overruns occur.
 4. Discard warm-up OFF/ON then >=5 paired repetitions (default 7), alternating
    OFF/ON order. Median paired CPU and wall overhead must each be <=2%.
    Preserve all pair ratios; unstable results need investigation, not a gain
@@ -79,8 +81,13 @@ Validation after release (serial, under the bank lock)
    interpreted as CPU samples after local timer gates pass under QEMU.
    Work equivalence of the game bank remains separately unproven.
 
-Prepared during T894: source inspection and Python syntax/whitespace only.
-No C compilation, QEMU, game capture or performance test is authorized yet.
+Originally prepared during T894 with source checks only. T901 subsequently
+released the window for compilation/controls/capture. Run seal.py after capture
+to verify GDB ucontext PC/x28 against the first record and seal hashes.
+Control status PASS describes timer semantics; synthetic_overhead_pass records
+the independent synthetic overhead outcome. Neither establishes game overhead.
+Use controls.py --resume only for the exact unchanged 38cbfc97 collector and
+control; it revalidates existing artifacts and executes only missing cases.
 
 Storage rule #702: check C: before/after each heavy operation and periodically
 while it runs. If free space is below 20 GB, stop starting builds/captures;
