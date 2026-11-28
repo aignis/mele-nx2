@@ -1,0 +1,86 @@
+{
+  "task": "T790",
+  "base": "464e9db8",
+  "implementation_accepted": false,
+  "stress_repeated": false,
+  "slow": [
+    {
+      "case": "production",
+      "rc": 0,
+      "expected_rc": 0,
+      "status": "PASS",
+      "source_sha256": "e5ac2c914e1cc691306e1a8a1e657432ea51c0d05a0888ad884ae6fe936b0e07"
+    },
+    {
+      "case": "fp-env-observation",
+      "rc": 0,
+      "expected_rc": 0,
+      "status": "PASS",
+      "source_sha256": "e5ac2c914e1cc691306e1a8a1e657432ea51c0d05a0888ad884ae6fe936b0e07"
+    },
+    {
+      "case": "negative-gpr",
+      "rc": -6,
+      "expected_rc": -6,
+      "status": "PASS",
+      "source_sha256": "7f4f6c650de07d30b6d424b31760b3920592c245c70c03c796548e86587b025c"
+    },
+    {
+      "case": "negative-vector",
+      "rc": -6,
+      "expected_rc": -6,
+      "status": "PASS",
+      "source_sha256": "1802a38ed184ed68ee2e4905b9087beb8248ec047edb83368890f785b7bad055"
+    },
+    {
+      "case": "negative-flags",
+      "rc": -6,
+      "expected_rc": -6,
+      "status": "PASS",
+      "source_sha256": "bd7bd0640a7eff882724e072c11ba4a826018635302369f7a29b89a82706b20a"
+    }
+  ],
+  "reentry": [
+    {
+      "case": "positive",
+      "rc": 0,
+      "expected_rc": 0,
+      "status": "PASS",
+      "exe_sha256": "5714a30ee386465dabd64600322c2de0c65dea335af35cb380387b4ad2471dee"
+    },
+    {
+      "case": "negative-legacy-mailbox",
+      "rc": 1,
+      "expected_rc": 1,
+      "status": "PASS",
+      "exe_sha256": "cb4e198eb89e6ff57346af343c10e8b1401138486fa7d504df077ee288adfc65"
+    },
+    {
+      "case": "negative-saved-entry-context",
+      "rc": 1,
+      "expected_rc": 1,
+      "status": "PASS",
+      "exe_sha256": "fd1b9f9dbe35a83db96ae2efaf5b844d13c299a6b0b11b4d2cf0215bd1c957a8"
+    }
+  ],
+  "bare_original": [
+    {
+      "case": "bridge-production",
+      "passed": true,
+      "rc": 0,
+      "timeout": false,
+      "bridge_sha256": "e5ac2c914e1cc691306e1a8a1e657432ea51c0d05a0888ad884ae6fe936b0e07",
+      "elf_sha256": "b03dbb85dcf0d8d1f10b3209894ae0b5c873093a9bbf20f67b38eb95151b2c5f",
+      "status": "PASS",
+      "stop_kind": "semihosting exit"
+    }
+  ],
+  "source_hashes": {
+    "runtime/bare/dispatch_guest.S": "e5ac2c914e1cc691306e1a8a1e657432ea51c0d05a0888ad884ae6fe936b0e07",
+    "runtime/bare/trampoline.S": "c11edbbda6158d591751ef62acc8ad47e06b0d3f0cc8d00c9e36ccd89bd430a7",
+    "runtime/bare/guest_call.S": "e86c02cb319e6324ff99b7564a8a742fa3e978fec53a301fffc6023b5522db32",
+    "runtime/bare/guest_context.S": "2ebf68008d49ff67c4f748b61a13e370cee87cbdb73d81e3fd98b22c934a345c",
+    "runtime/switch/source/lift_dispatch.c": "26ec2efc1b17a47e0d1c651ff20b3f430ecc2ef93c49f0ab332dac01b2306c89",
+    "runtime/switch/source/lift_threads.c": "45bd7493f495778292ffd5026711044f39fe089faa05e33c5cfa11c52962e0b5"
+  }
+}

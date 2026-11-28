@@ -15,7 +15,12 @@ static unsigned failures,depth,max_depth,outer_mode,crossings;
 static const uint64_t *live_args[4];
 static LiftGuestContext rebound;
 static unsigned rebound_once;
-unsigned lift_yield_quota=4096,lift_quota_left __attribute__((visibility("hidden")))=4096;
+unsigned lift_yield_quota=4096;
+__thread unsigned lift_quota_left __attribute__((visibility("hidden")))=4096;
+__thread unsigned lift_preemptive_mode, lift_native_spin_left;
+static unsigned native_backoff_rounds;
+static void native_progress(const char *kind){(void)kind;}
+static void native_backoff(void){abort();} /* cooperative fixture must never enter native backoff */
 unsigned long long lift_quota_yields,lift_quota_skipped_hle;
 static int g_started=1,g_current_idx=-1;
 static unsigned g_hle_depth[THREAD_MAX+1];

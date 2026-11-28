@@ -2,9 +2,9 @@
   "base": "885e9288",
   "implementation_accepted": false,
   "commands": [
-    "python3 tests/arm64/indirect/acceptance/run.py --out /absolute/unique-run",
-    "python3 tests/arm64/indirect/acceptance/run_bare.py --out /absolute/unique-bare-run",
-    "python3 tests/hle_reentry/run.py /absolute/unique-reentry-run /directory/containing/import_map.h"
+    "python3 tests/arm64/indirect/acceptance/run_slow.py --out /absolute/unique-slow",
+    "python3 tests/arm64/indirect/acceptance/run_bare.py --out /absolute/unique-bare --production-only",
+    "python3 tests/hle_reentry/run.py /absolute/unique-reentry"
   ],
   "requirements": [
     "WSL ext4 checkout; aarch64-linux-gnu-gcc and qemu-aarch64-static",
@@ -12,18 +12,65 @@
   ],
   "observed": {
     "cache_hit": "Existing cache_contract checks x0 identity, x1-x15, x17-x29, all 128 bits of q0-q31, NZCV=0xa0000000, FPCR=0x400000 and FPSR=0x10; x16 is resolved destination; x30 caller continuation; call/jump SP balances through wrapper return.",
-    "slow_path": "Assembly SAVE/RESTORE saves x8-x15, q0-q31 and NZCV. x19-x29 rely on host AAPCS preservation; x0 is restored guest identity. x1-x7/x16/x17 are scratch. x18 is platform reserved. FPCR/FPSR are not explicitly saved by dispatch; hit test cannot establish slow-lookup FP environment preservation.",
-    "flags": "LIFT_MATERIALIZE_GUEST_FLAGS materializes NZCV and CF=!C/ZF/NF/OF into current context; PF/AF/DF already reside there and are not recomputed by dispatch.",
+    "slow_path": "PASS: legal AAPCS lookup AND diagnostic helper clobber x1-x17, q0-q7/q16-q31 and upper d-lanes of q8-q15. Call and jump preserve full 64-bit patterned x8-x15/x19-x29, all 128-bit q0-q31 and NZCV. x0 is restored guest identity; x16 resolved target; x1-x7/x17 scratch; x18 platform-reserved. Target SP is entry SP minus 608 for call, unchanged for jump. Call LR is internal continuation; jump LR is original; successful wrapper return validates caller LR/SP restoration. Adversarial FPCR/FPSR change is a separate observation, not a legal AAPCS guarantee.",
+    "flags": "LIFT_MATERIALIZE_GUEST_FLAGS materializes NZCV and CF=!C/ZF/NF/OF into current context; PF/AF/DF already reside there and are not recomputed by dispatch. PASS in slow call/jump with explicit live context checks and legal hostile helper; three single-restoration negatives (GPR/vector/NZCV) fail assertions.",
     "destinations": "Translated 0x100/0x1000100 collide in cache. Null lookup below 0x40000000 goes external preserving identity (0,1,0x333,0x3fffffff). Null lookup at/above threshold branches to host pointer. Only valid fixture host pointers are executed; arbitrary invalid host pointers must never be treated as safe.",
     "cache_guards": "Existing tests cover quota 0/1/normal, sampling and diagnostic bypass, collision and stats on/off. Tests adapt old global quota fixture to current TLS only.",
-    "reentry": "Existing seven-case bridge reference includes nested indirect call. Existing HLE reference checks repeated guest RET consumption/snapshot with broken historical negative. tests/hle_reentry/run.py separately checks three HLE levels, argument frame nonaliasing, rebound active context, integer/FP returns, flags and quota guard with two negatives.",
+    "reentry": "PASS: existing production trampoline/guest_call/dispatcher/context/math/quota bank, six HLE crossings at depth 3, zero failures and four skipped quota yields; both historical mailbox and saved-entry-context negatives fail their intended assertions. Test fixture adapted to current TLS and cooperative native-progress dependencies only. Public import header extracted from existing generator; synthetic slots/resolver unchanged.",
     "concurrency": "New actual dispatch stress: four pthreads, shared colliding cache entries, thread-local quota/context, 160000 total call/jump entries with and without cache. Every result checked; does not prove ordering on Switch hardware."
   },
   "coverage_limits": [
-    "No candidate supplied or accepted. No translator/corpus changes. No NRO validation.",
-    "Bare-metal production bridge attempt timed out before UART; four existing reference/negative fixtures run separately and do not validate production HLE.",
-    "HLE three-level existing bank identified but not executed in this run: requires generated import_map.h.",
-    "Concurrency stress is empirical, not formal proof; no deliberate sequence saturation injection or runtime cache invalidation test.",
-    "Slow-path full-register adversarial clobber and PF/AF/DF checks remain acceptance obligations when integrating a candidate; existing cache fixture inspects only hits."
-  ]
+    "No candidate implementation supplied or accepted; no translator, corpus, dispatch or NRO changes.",
+    "Concurrency and cache-hit stress inherited from T777 unchanged; hardware memory ordering and formal SMP safety remain pending.",
+    "FPCR/FPSR explicit restoration is absent in dispatch. Probe deliberately changing them observes changed values; that stronger preservation claim is FAIL/unsupported, not a regression against observed dispatch contract.",
+    "No arbitrary invalid host pointer execution; invalid host addresses at/above 0x40000000 remain unsafe by observed contract.",
+    "Reentry fixture is cooperative mode only and does not validate all runtime native-thread globals."
+  ],
+  "completion_task": "T790",
+  "prior_commands": "run.py stress/cache results inherited from T777; do not rerun unless affected inputs change.",
+  "acceptance_matrix": [
+    {
+      "area": "slow call/jump legal clobber, full registers/SIMD/flags/stack",
+      "status": "PASS",
+      "evidence": "/home/icasula/t790-slow3/results.json"
+    },
+    {
+      "area": "GPR/vector/NZCV negative controls",
+      "status": "PASS",
+      "meaning": "each mutation causes assertion failure, not timeout"
+    },
+    {
+      "area": "production HLE three-level reentry and two negative controls",
+      "status": "PASS",
+      "evidence": "/home/icasula/t790-reentry3/results.json"
+    },
+    {
+      "area": "production bare-metal seven-case bridge",
+      "status": "PASS",
+      "evidence": "/home/icasula/t790-bare2/result.json"
+    },
+    {
+      "area": "original timed-out ELF replay, unchanged 3-second deadline",
+      "status": "PASS",
+      "evidence": "/home/icasula/t790-bare-original/result.json"
+    },
+    {
+      "area": "explicit FPCR/FPSR restoration after helper changes environment",
+      "status": "FAIL",
+      "meaning": "absent from observed dispatch; separate hostile environment probe characterizes it"
+    },
+    {
+      "area": "candidate fast-path implementation acceptance / Switch ordering",
+      "status": "PENDING",
+      "meaning": "not authorized or demonstrated by these tests"
+    }
+  ],
+  "timeout_diagnosis": {
+    "original_elf_sha256": "b03dbb85dcf0d8d1f10b3209894ae0b5c873093a9bbf20f67b38eb95151b2c5f",
+    "original_timeout": "T777: empty captured UART, 3-second host subprocess timeout. Not an expected stop. Root cause of host launch/capture anomaly remains unproven.",
+    "progress": "One-second instruction trace of exact original ELF reached all seven cases, count checks and hlt #0xf000 / SYS_EXIT_EXTENDED 0x20; no need to extend deadline.",
+    "repeat": "Exact original ELF subsequently PASS, rc=0, RESULT: PASS, deadline still 3 seconds. New rebuilt ELF likewise PASS.",
+    "classification": "Non-reproduced harness/launch/capture anomaly; no demonstrated productive hang. Historical bridge-negative is a distinct expected LR self-loop only after BEGIN call 1 and T; positive timeout always FAIL.",
+    "trace": "/home/icasula/t790-timeout/trace.log"
+  }
 }
