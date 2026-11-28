@@ -1,0 +1,29 @@
+{
+  "source": "T786 investigator report, supplied by orchestrator in conversation",
+  "pf_offset": 156,
+  "af_offset": 157,
+  "preserve_af": true,
+  "match": "exact template only",
+  "unknown_variant": "retain",
+  "live_at": [
+    "calls/HLE",
+    "unknown exits",
+    "PF readers",
+    "unmodelled opcodes"
+  ],
+  "conditional_writer_kills": false,
+  "deletion_requires_dead": [
+    "PF",
+    "w4",
+    "x6",
+    "x16"
+  ],
+  "helper": "prove effects before removing calls",
+  "candidate_accepted_by_this_suite": false,
+  "required_external_checks": [
+    "exact corpus deletion audit",
+    "independently generated second pass idempotence",
+    "actual lifter LAHF/SAHF/PUSHF/POPF coverage",
+    "full CFG and temporary liveness review"
+  ]
+}

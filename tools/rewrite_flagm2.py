@@ -196,6 +196,8 @@ def rewrite(text, name, stats, problems, entry=None):
 
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--dead-pf", action="store_true", help="deletion-only conservative PF CFG pass; does not rewrite FlagM2")
+    ap.add_argument("--pf-audit", help="write per-file PF deletion evidence as JSON")
     ap.add_argument("src")
     ap.add_argument("dst")
     ap.add_argument("--check-only", action="store_true")
@@ -206,6 +208,8 @@ def main():
         sys.exit("no source dir: %s" % src)
     if src.resolve() == dst.resolve() or src.resolve().name == "lift":
         sys.exit("refusing to write into the source corpus")
+    if a.dead_pf and (dst.resolve().is_relative_to(Path("/home/icasula/me1-permanent").resolve()) or dst.resolve().is_relative_to(src.resolve())):
+        sys.exit("PF output must be outside the input and permanent corpus")
     if not a.check_only:
         if dst.exists():
             sys.exit("output exists: %s" % dst)
@@ -213,11 +217,23 @@ def main():
     stats, problems = Counter(), []
     entry = {} if a.entry_stats else None
     files = sorted(src.glob("code_*.s"))
+    if a.dead_pf:
+        import json
+        from pf_dead import rewrite_pf
+        files = sorted(list(src.glob("*.s")) + list(src.glob("*.S")))
+    pf_audit = {}
     for p in files:
         text = p.read_text(encoding="utf-8")
-        new = rewrite(text, p.name, stats, problems, entry)
+        if a.dead_pf:
+            new, pf_audit[p.name] = rewrite_pf(text)
+        else:
+            new = rewrite(text, p.name, stats, problems, entry)
         if not a.check_only:
             (dst / p.name).write_text(new, encoding="utf-8", newline="")
+    if a.dead_pf:
+        print("PF templates removed=%d" % sum(map(len, pf_audit.values())))
+        if a.pf_audit:
+            Path(a.pf_audit).write_text(json.dumps(pf_audit, indent=2))
     for k, v in sorted(stats.items()):
         print("%-28s %d" % (k, v))
     print("chunks=%d sites=%d live=%d" % (len(files), sum(stats.values()), len(problems)))
