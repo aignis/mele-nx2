@@ -19,6 +19,8 @@ struct T8HudMeasurements {
     uint32_t valid = 0;
     uint32_t scene_width = 0, scene_height = 0;
     uint32_t scene_origin = 0; // 1=scene viewport, 2=scene scissor; effective area, not allocation
+    uint64_t sample_age_ms = 0, draw_ordinal = 0, gpu_submits = 0;
+    uint32_t config_status = 0; // 0 unknown, 1 applied, 2 error
     uint32_t requested_height = 0; // explicit request only; 0=unknown/original/dynamic
 };
 enum : uint32_t {
@@ -47,12 +49,13 @@ inline void Format(char* dst, size_t n, const T8HudMeasurements& s, uint32_t out
     Time(ce,sizeof ce,s,T8HudCpElapsed,s.cp_elapsed_ns);
     Time(gpu,sizeof gpu,s,T8HudGpuElapsed,s.gpu_elapsed_ns);
     if ((s.valid&T8HudScene) && s.scene_width && s.scene_height &&
-        (s.scene_origin==1 || s.scene_origin==2))
-        std::snprintf(scene,sizeof scene,"%ux%u (%s)",s.scene_width,s.scene_height,s.scene_origin==1?"scene viewport":"scene scissor");
+        (s.scene_origin>=1 && s.scene_origin<=3))
+        std::snprintf(scene,sizeof scene,"%ux%u (%s)",s.scene_width,s.scene_height,s.scene_origin==1?"scene viewport":s.scene_origin==2?"scene scissor":"pase sin clasificar");
     else std::snprintf(scene,sizeof scene,"sin medida");
+    if(s.gpu_submits && (s.valid&T8HudGpuElapsed)) std::snprintf(gpu,sizeof gpu,"%.2f",double(s.gpu_elapsed_ns)/double(s.gpu_submits)/1e6);
     if ((s.valid&T8HudRequested) && s.requested_height)
         std::snprintf(req,sizeof req,"%up",s.requested_height);
     else std::snprintf(req,sizeof req,"sin dato");
-    std::snprintf(dst,n,"INTERNA %s\nSOLICITADA %s | SALIDA %ux%u\nGUEST CPU consumida %s ms/frame\nGUEST transcurrida %s ms/frame\nCP CPU consumida %s ms/frame\nCP transcurrida %s ms/frame\nGPU transcurrida %s ms/frame",scene,req,out_w,out_h,gc,ge,cc,ce,gpu);
+    std::snprintf(dst,n,"AREA %s\nSOLICITADA %s | SALIDA %ux%u\nGUEST principal CPU %s ms/frame\nGUEST transcurrida %s ms/frame\nCP CPU consumida %s ms/frame\nCP transcurrida %s ms/frame\nGPU transcurrida %s ms/submit\nCONFIG %s | pase draw %llu edad %llu ms",scene,req,out_w,out_h,gc,ge,cc,ce,gpu,s.config_status==1?"aplicada":s.config_status==2?"error":"sin verificar",(unsigned long long)s.draw_ordinal,(unsigned long long)s.sample_age_ms);
 }
 }

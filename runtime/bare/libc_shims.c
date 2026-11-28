@@ -955,6 +955,8 @@ static int fios_find(const char *p) {
 #include "lift_resolution_config.h"
 #include "lift_resolution_log.h"
 extern unsigned lift_overlay_resolution_mode(void) __attribute__((weak));
+static unsigned resolution_hud_status;
+unsigned lift_resolution_hud_status(void) { return __atomic_load_n(&resolution_hud_status,__ATOMIC_ACQUIRE); }
 extern void lift_overlay_resolution_result(int accepted) __attribute__((weak));
 static uint8_t resolution_input[LIFT_RESOLUTION_MAX], resolution_output[LIFT_RESOLUTION_MAX];
 static int resolution_cache_state; /* 0 unread, 1 valid, -1 rejected */
@@ -1000,6 +1002,7 @@ static int fios_resolution_file(const char *path) {
             lift_resolution_line("RESOLUTION virtual stream preserves P-D47 splash tweak\n");
         }
         resolution_cache_size=out;resolution_cache_state=1;
+        __atomic_store_n(&resolution_hud_status,1,__ATOMIC_RELEASE);
         if(lift_overlay_resolution_result)lift_overlay_resolution_result(1);
         lift_resolution_line("RESOLUTION CONFIG profile=Orbis-1080 original: Enabled=TRUE UseFixedScale=FALSE FixedScreenPercentage=66.66 applied: Enabled=TRUE UseFixedScale=TRUE FixedScreenPercentage=66.67 targets_unverified=1\n");
         lift_resolution_trace("transformed",path,(uint64_t)size,out);
@@ -1008,6 +1011,7 @@ static int fios_resolution_file(const char *path) {
     }
 fail:
     resolution_cache_state=-1;
+    __atomic_store_n(&resolution_hud_status,2,__ATOMIC_RELEASE);
     if(lift_overlay_resolution_result)lift_overlay_resolution_result(0);
     lift_resolution_line("RESOLUTION ERROR incompatible Coalesced_INT/profile or read failure; refusing fixed-720 configuration\n");
     return -1;

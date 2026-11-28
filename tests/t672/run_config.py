@@ -13,7 +13,7 @@ with tempfile.TemporaryDirectory(prefix="t672-config-") as tmp:
  expected=bytearray(dst.raw[:n.value]);assert expected[0x77440:0x77444]==b"1\0"+b"5\0";expected[0x77440:0x77444]=b"0\0"+b"1\0"
  (t/"source").write_bytes(data);(t/"expected").write_bytes(expected);(t/"bad").write_bytes(data[:-1])
  f=t/"tests/t626/fios.c";s=f.read_text();s=s.replace('#include <assert.h>','#include <assert.h>\n#include "../../runtime/switch/source/lift_session.h"\nint lift_diag_enabled(void){return 0;}')
- s=s.replace('assert(argc==5);','assert(argc==6);assert(!lift_diag_enabled());\n assert(lift_session_reserve(argv[5],"00000000000000000000000000000672",1,2));\n char logpath[512];snprintf(logpath,sizeof logpath,"%s/t8-telemetry.log",lift_session_directory());assert(lift_session_attach_path(logpath));\n assert(freopen("/dev/null","w",stdout));');f.write_text(s)
+ s=s.replace('assert(argc==5);','assert(argc==6);assert(!lift_diag_enabled());\n assert(lift_session_reserve(argv[5],"00000000000000000000000000000672",1,2));\n char logpath[512];snprintf(logpath,sizeof logpath,"%s/t8-telemetry.log",lift_session_directory());assert(lift_session_attach_path(logpath));\n assert(freopen("/dev/null","w",stdout));');s=s.replace('free(want);free(got);', 'assert(lift_resolution_hud_status()==(reject?2:boot_mode?1:0));free(want);free(got);');f.write_text(s)
  cmd=["cc","-DLIFT_GFX=1","-D_GNU_SOURCE","-std=c11","-O2","-pthread",str(f),str(t/"runtime/switch/source/lift_overlay.c"),str(t/"runtime/switch/source/lift_session.c"),"-Wno-stringop-overflow","-o",str(t/"fios")]
  subprocess.run(cmd,check=True);rows=[]
  for name,source,mode,reject in [("applied","source",1,0),("error","bad",1,1)]:

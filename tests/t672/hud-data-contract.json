@@ -35,5 +35,19 @@
   "logs": [
     "emergency.log",
     "t8-telemetry.log"
-  ]
+  ],
+  "integration65": {
+    "base": "3f987a23",
+    "producer": [
+      "5bff3815",
+      "d055a3ea"
+    ],
+    "consumer": "3f6952e9",
+    "publication": "CP present callback mirrors bounded first pass before Flush under HUD CPU mutex; UI never reads thread_local collector",
+    "pass": "origin=3 unclassified, viewport 0 effective intersection, ordinal and age; validity expires at15s",
+    "cpu": "guest principal and CP Horizon thread ticks delta per present; elapsed unavailable; no aggregate guest claim",
+    "gpu": "existing completed query totals delta / completed submits, explicitly ms/submit; never inferred ms/frame",
+    "config": "independent atomic unknown/applied/error from FIOS transform; requested mode is separate",
+    "stale": "timing validity expires3s; pass15s"
+  }
 }
