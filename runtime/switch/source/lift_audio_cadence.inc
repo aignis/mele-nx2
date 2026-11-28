@@ -2,15 +2,35 @@
  * Included by lift_audio_diag.c to reuse its periodic reader, without changing
  * AudioDiagSnapshot ABI. Cumulative atomic fields are approximate across writers. */
 #include "lift_audio_cadence.h"
-typedef struct { uint64_t calls,frames,accepted,last,gaps,gap_ns,gap_max_ns,call_ns,call_max_ns,full,mutex_busy,active,q_last,q_max,q_unknown; } CadenceSource;
+typedef struct { uint64_t calls,frames,accepted,last,gaps,gap_ns,gap_max_ns,call_ns,call_max_ns,full,mutex_busy,active,q_last,q_max,q_unknown,popped,played; } CadenceSource;
 typedef struct { uint64_t calls,errors,frames,last,gaps,gap_ns,gap_max_ns,late,call_ns,call_max_ns,q_last; } CadenceOp;
-typedef struct { uint64_t grain,depth;CadenceOp op[3]; } Cadence3d;
+typedef struct { uint64_t grain,depth,buffer_mode,opens,open_ns,handle_plus_one;CadenceOp op[3]; } Cadence3d;
 static CadenceSource cadence_source[AUDIO_DIAG_PORTS];
 static Cadence3d cadence_3d[4];
 static struct { uint64_t releases,last,gaps,gap_ns,gap_max_ns,late,wait_max_ns,q_zero,q_low,q_ready,q_max,empty,empty_mid,empty_active,empty_age_max_ns,hold,hold_grains; } cadence_device;
 static uint64_t cadence_last_accept;
 void lift_audio_cadence_source_open(unsigned p) { STORE(&cadence_source[slot(p)].last,0); }
-void lift_audio_cadence_3d_open(unsigned p) {if(p<4)for(unsigned k=0;k<3;k++)STORE(&cadence_3d[p].op[k].last,0);}
+void lift_audio_cadence_3d_open(unsigned p,unsigned grain,unsigned depth,unsigned mode) {
+ if(p>=4)return;
+ Cadence3d *d=&cadence_3d[p];
+ STORE(&d->grain,grain);STORE(&d->depth,depth);STORE(&d->buffer_mode,mode);
+ STORE(&d->open_ns,lift_audio_cadence_ns());STORE(&d->handle_plus_one,0);ADD(&d->opens,1);
+ for(unsigned k=0;k<3;k++)STORE(&d->op[k].last,0);
+}
+void lift_audio_cadence_3d_link(unsigned p,int handle) {
+ if(p<4 && handle>=0)STORE(&cadence_3d[p].handle_plus_one,(uint64_t)(unsigned)handle+1);
+}
+static unsigned cadence_inflight[4][AUDIO_DIAG_PORTS]; /* audio worker only */
+void lift_audio_cadence_pop(unsigned p,unsigned buffer) {
+ if(p>=AUDIO_DIAG_PORTS || buffer>=4)return;
+ ADD(&cadence_source[p].popped,LIFT_AUDIO_FRAMES);cadence_inflight[buffer][p]+=LIFT_AUDIO_FRAMES;
+}
+void lift_audio_cadence_played(unsigned buffer) {
+ if(buffer>=4)return;
+ for(unsigned p=0;p<AUDIO_DIAG_PORTS;p++) {
+  ADD(&cadence_source[p].played,cadence_inflight[buffer][p]);cadence_inflight[buffer][p]=0;
+ }
+}
 static void cadence_max(uint64_t *p,uint64_t n) {
  uint64_t old=LOAD(p);while(old<n && !__atomic_compare_exchange_n(p,&old,n,1,__ATOMIC_RELAXED,__ATOMIC_RELAXED)){}
 }
@@ -77,9 +97,17 @@ static void emit_cadence(uint64_t ms,uint64_t batch,AudioDiagSink sink,void *ctx
  }
  for(unsigned p=0;p<AUDIO_DIAG_PORTS;p++) {CadenceSource *s=&cadence_source[p];if(!LOAD(&s->calls))continue;
  #define C(n) LOAD(&s->n)
- snprintf(line,sizeof line,"LIFT_AUDIO_SOURCE schema=1 batch=%"PRIu64" ms=%"PRIu64" slot=%u calls=%"PRIu64" frames=%"PRIu64" accepted=%"PRIu64" active=%"PRIu64" gaps=%"PRIu64" gap_ns=%"PRIu64" gap_max_ns=%"PRIu64" call_ns=%"PRIu64" call_max_ns=%"PRIu64" full_retries=%"PRIu64" mutex_retries=%"PRIu64" q_last=%"PRIu64" q_max=%"PRIu64" q_unknown=%"PRIu64,
- batch,ms,p,C(calls),C(frames),C(accepted),C(active),C(gaps),C(gap_ns),C(gap_max_ns),C(call_ns),C(call_max_ns),C(full),C(mutex_busy),C(q_last),C(q_max),C(q_unknown));sink(ctx,line);
+ snprintf(line,sizeof line,"LIFT_AUDIO_SOURCE schema=1 batch=%"PRIu64" ms=%"PRIu64" slot=%u calls=%"PRIu64" frames=%"PRIu64" accepted=%"PRIu64" active=%"PRIu64" gaps=%"PRIu64" gap_ns=%"PRIu64" gap_max_ns=%"PRIu64" call_ns=%"PRIu64" call_max_ns=%"PRIu64" full_retries=%"PRIu64" mutex_retries=%"PRIu64" q_last=%"PRIu64" q_max=%"PRIu64" q_unknown=%"PRIu64" popped_frames=%"PRIu64" played_frames=%"PRIu64,
+ batch,ms,p,C(calls),C(frames),C(accepted),C(active),C(gaps),C(gap_ns),C(gap_max_ns),C(call_ns),C(call_max_ns),C(full),C(mutex_busy),C(q_last),C(q_max),C(q_unknown),C(popped),C(played));sink(ctx,line);
  #undef C
+ }
+ /* Latest effective open configuration, repeated to survive history overwrite.
+  * opens identifies reuse; cumulative counters must be differenced per batch.
+  * HLE handle low 16 bits is the AudioOut slot, never the Audio3d port id. */
+ for(unsigned p=0;p<4;p++) {Cadence3d *d=&cadence_3d[p];if(!LOAD(&d->opens))continue;
+ uint64_t h=LOAD(&d->handle_plus_one);
+ snprintf(line,sizeof line,"LIFT_AUDIO_3D_OPEN schema=1 batch=%"PRIu64" ms=%"PRIu64" port=%u opens=%"PRIu64" open_ns=%"PRIu64" grain=%"PRIu64" depth=%"PRIu64" buffer_mode=%"PRIu64" audioout_handle=%"PRId64" slot=%d",
+ batch,ms,p,LOAD(&d->opens),LOAD(&d->open_ns),LOAD(&d->grain),LOAD(&d->depth),LOAD(&d->buffer_mode),h?(int64_t)(h-1):-1,h?(int)((h-1)&0xffffu):-1);sink(ctx,line);
  }
  static const char *const ops[]={"bed","advance","push"};
  for(unsigned p=0;p<4;p++)for(unsigned op=0;op<3;op++) {Cadence3d *d=&cadence_3d[p];CadenceOp *s=&d->op[op];if(!LOAD(&s->calls))continue;

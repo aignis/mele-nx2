@@ -12,8 +12,8 @@ for arch,cc,cxx,pre in [('host','gcc','g++',[]),('aarch64','aarch64-linux-gnu-gc
  for f in [r/'tests/t684/cadence.c',*[s/(n+'.c') for n in ['lift_hle_io','lift_audio_core','lift_audio_diag','lift_rumble']],s/'lift_audio3d.cpp']:
   obj=b/(f.stem+'.o');cpp=f.suffix=='.cpp';subprocess.run([cxx if cpp else cc,*flags,*(['-std=c++20','-fno-exceptions'] if cpp else ['-std=gnu11']),'-c',str(f),'-o',str(obj)],check=True);objs.append(str(obj))
  exe=b/'mix';subprocess.run([cxx,*extra,*objs,'-pthread','-Wl,--gc-sections',*(['-static'] if pre else []),'-o',str(exe)],check=True)
- for mode in range(4):
+ for mode in range(5):
   p=subprocess.run([*pre,str(exe),str(mode)],capture_output=True,text=True,timeout=20);(b/(str(mode)+'.log')).write_text(p.stdout+p.stderr);assert not p.returncode,p.stdout+p.stderr
   print(arch,mode,p.stdout.strip().splitlines()[-1],flush=True)
- report.append(dict(arch=arch,sha256=hashlib.sha256(exe.read_bytes()).hexdigest(),modes=4))
+ report.append(dict(arch=arch,sha256=hashlib.sha256(exe.read_bytes()).hexdigest(),modes=5))
 (o/'results.json').write_text(json.dumps(report,indent=2)+chr(10))

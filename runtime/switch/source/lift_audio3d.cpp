@@ -46,13 +46,17 @@ extern "C" int me1_audio3d_hle(const char *name,const uint64_t *a,uint8_t *g,uin
   OrbisAudio3dOpenParameters params{};std::memcpy(&params,g+y,bytes);
   // The existing Switch AudioOut backend supports grains of 256..2048 frames.
   if(params.granularity>2048)return done(ORBIS_AUDIO3D_ERROR_NOT_SUPPORTED);
-  u32 port=~0u;s32 r=sceAudio3dPortOpen((s32)x,&params,&port);std::memcpy(g+z,&port,4);if(!r)lift_audio_cadence_3d_open(port);return done(r);
+  u32 port=~0u;s32 r=sceAudio3dPortOpen((s32)x,&params,&port);std::memcpy(g+z,&port,4);if(!r) {
+   const auto &effective=state->ports[port].parameters;
+   lift_audio_cadence_3d_open(port,effective.granularity,effective.queue_depth,(unsigned)effective.buffer_mode);
+  }return done(r);
  }
  if(!state->ports.contains((u32)x))return done(ORBIS_AUDIO3D_ERROR_INVALID_PORT);
  if(match("sceAudio3dPortClose"))return done(sceAudio3dPortClose((u32)x));
  auto observed=[&](unsigned op,auto invoke,unsigned frames=0){
   auto &p=state->ports[(u32)x];unsigned before=p.mixed_queue.size();
   uint64_t begin=lift_audio_cadence_ns();s32 r=invoke();
+  lift_audio_cadence_3d_link((u32)x,p.audio_out_handle);
   lift_audio_cadence_3d((u32)x,op,p.parameters.granularity,p.parameters.queue_depth,before,p.mixed_queue.size(),frames,(u32)r,begin,lift_audio_cadence_ns());
   return done(r);
  };

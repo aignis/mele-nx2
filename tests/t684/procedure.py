@@ -38,4 +38,8 @@ contract = {'base': '02ecff964c34075fc35d88b96169b1108327894e',
                  'Tests use real Audio3d/queues/worker and virtual device deadlines matching mean '
                  'production, not unavailable physical timestamps. Physical attribution remains '
                  'pending; no NRO/FTP in T684.']}
+contract['units']['consumption'] = 'SOURCE popped_frames=per-slot frames removed into device buffers; played_frames=those frames in validated audout completions. Neither counts inserted zeros; overlapping ports are separate, not summed as device duration.'
+contract['units']['association'] = '3D_OPEN records latest effective grain/depth/buffer_mode, opens/open_ns and lazy audioout_handle/slot (-1 before first Push). Join 3D_CLOCK port via 3D_OPEN to SOURCE slot within matching batch/ms and build/run.'
+contract['falsifiable'].append('Difference adjacent complete batches by port/slot and dt_ms; require unchanged 3D opens and AudioOut open/close counts, no errors or q_unknown increments. Snapshots are approximate across writers: tolerate in-flight calls/boundary skew, never infer a per-call atomic snapshot. Rebase on reopen or slot reuse; pre-link counters cannot be assigned to Audio3d.')
+contract['falsifiable'].append('At quiescent boundaries, accepted-popped equals queued grains*256; popped-played equals per-slot PCM in pending device buffers. Production/Push/accepted deltas correlate using mixed_queue backlog; Push dequeue is not proof of playback. Two-source test reserves slot0 to detect accidental port==slot joins, runs source1 at half cadence, and checks nine 5s intervals.')
 print(json.dumps(contract,indent=2))

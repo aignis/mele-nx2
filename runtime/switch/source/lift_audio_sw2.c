@@ -48,10 +48,11 @@ static unsigned pending_grains(void) {
 }
 /* AB_POP_FRAMES/device_pcm_samples count output timeline frames; AD_ACCEPTED
  * counts source frames per port. Their sums differ when sources overlap. */
-static int mix_pop(int16_t *dst,uint32_t last[AUDIO_DIAG_PORTS],unsigned char valid[AUDIO_DIAG_PORTS]) {
+static int mix_pop(int16_t *dst,uint32_t last[AUDIO_DIAG_PORTS],unsigned char valid[AUDIO_DIAG_PORTS],unsigned device_buffer) {
     int32_t sum[LIFT_AUDIO_SAMPLES]={0};int16_t source[LIFT_AUDIO_SAMPLES];int filled=0;
     for(unsigned p=0;p<AUDIO_DIAG_PORTS;p++) {
         if(!lift_audio_ring_pop(&ring[p],source))continue;
+        lift_audio_cadence_pop(p,device_buffer);
         filled=1;last[p]=__atomic_load_n(&ring[p].read_pos,__ATOMIC_RELAXED);valid[p]=1;
         for(unsigned i=0;i<LIFT_AUDIO_SAMPLES;i++)sum[i]+=source[i];
     }
@@ -86,6 +87,7 @@ static void audio_worker(void *arg) {
         unsigned idx=DEVICE_BUFFERS;
         for(unsigned i=0;i<DEVICE_BUFFERS;i++) if(released==&device[i]) {idx=i;break;}
         if(idx==DEVICE_BUFFERS) {lift_audio_diag_error(21,0xffffffffu);goto failed;}
+        lift_audio_cadence_played(idx);
         for(unsigned p=0;p<AUDIO_DIAG_PORTS;p++) {
             if(ticket_valid[idx][p])__atomic_store_n(&played[p],ticket[idx][p],__ATOMIC_RELEASE);
             ticket_valid[idx][p]=0;
@@ -98,7 +100,7 @@ static void audio_worker(void *arg) {
         if (buffering && (pending_grains()>=GRAINS_PER_BUFFER || __atomic_load_n(&drain_requests,__ATOMIC_ACQUIRE))) {buffering=0;lift_audio_diag_backend(AB_RESUME,1);}
         if(buffering)lift_audio_cadence_hold(pending_grains());
         for(unsigned i=0;i<GRAINS_PER_BUFFER;i++,dst+=LIFT_AUDIO_SAMPLES) {
-            if(!buffering && mix_pop(dst,last,valid)) { pcm_frames+=LIFT_AUDIO_FRAMES; lift_audio_diag_backend(AB_POP_FRAMES,LIFT_AUDIO_FRAMES); }
+            if(!buffering && mix_pop(dst,last,valid,next_idx)) { pcm_frames+=LIFT_AUDIO_FRAMES; lift_audio_diag_backend(AB_POP_FRAMES,LIFT_AUDIO_FRAMES); }
             else {memset(dst,0,LIFT_AUDIO_SAMPLES*sizeof(*dst));lift_audio_diag_backend(AB_ZERO_FRAMES,LIFT_AUDIO_FRAMES); if(!buffering) { lift_audio_cadence_empty(i,lift_audio_cadence_ns()); ++underruns; buffering=1;lift_audio_diag_backend(AB_UNDERRUN,1);lift_audio_diag_backend(AB_REBUFFER,1); }}
         }
         rc=audoutAppendAudioOutBuffer(next);

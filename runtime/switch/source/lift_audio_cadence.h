@@ -13,7 +13,11 @@ uint64_t lift_audio_cadence_ns(void);
  * conversion and producer backpressure. empty_age is since a completed submit,
  * empty_active is an approximate observation, not proof of a lock conflict. */
 void lift_audio_cadence_source_open(unsigned port);
-void lift_audio_cadence_3d_open(unsigned port);
+void lift_audio_cadence_3d_open(unsigned port,unsigned grain,unsigned depth,unsigned buffer_mode);
+void lift_audio_cadence_3d_link(unsigned port,int audioout_handle);
+/* Worker-only bookkeeping; played means audout completed the containing buffer. */
+void lift_audio_cadence_pop(unsigned slot,unsigned device_buffer);
+void lift_audio_cadence_played(unsigned device_buffer);
 void lift_audio_cadence_begin(unsigned port,unsigned frames,uint64_t ns,unsigned queued);
 void lift_audio_cadence_end(unsigned port,unsigned frames,uint64_t begin,uint64_t end,unsigned queued);
 void lift_audio_cadence_retry(unsigned port,int full);
