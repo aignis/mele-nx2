@@ -2,10 +2,10 @@
 """Verify the existing Vulkan readback and losslessly encode its RGB bytes as PNG."""
 import argparse,hashlib,json,struct,zlib
 from pathlib import Path
-p=argparse.ArgumentParser();p.add_argument('run',type=Path);p.add_argument('--png',type=Path);a=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('run',type=Path);p.add_argument('--png',type=Path);p.add_argument('--image',default=None);a=p.parse_args()
 sha=lambda path:hashlib.file_digest(path.open('rb'),'sha256').hexdigest()
 images=sorted(a.run.glob('present-*.ppm'));assert images,'No existing present readback'
-ppm=images[0];meta=ppm.with_suffix('.json');rgba=ppm.with_suffix('.rgba');d=json.loads(meta.read_text())
+ppm=a.run/a.image if a.image else images[0];meta=ppm.with_suffix('.json');rgba=ppm.with_suffix('.rgba');d=json.loads(meta.read_text())
 magic,extent,maxval,rgb=ppm.read_bytes().split(b'\n',3);w,h=map(int,extent.split());assert magic==b'P6' and maxval==b'255'
 assert (w,h)==(d['width'],d['height']) and len(rgb)==w*h*3
 raw=rgba.read_bytes();assert len(raw)==d['bytes']==w*h*4

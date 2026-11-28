@@ -12,6 +12,7 @@ parser.add_argument('--mode',choices=['real','oom'],default='real')
 parser.add_argument('--limit-bytes',type=int,default=LIMIT,help='OOM only: host virtual address limit incl. QEMU, guest and renderer; not Horizon')
 parser.add_argument('--stop-file',type=Path)
 parser.add_argument('--stop-after-present',action='store_true',help='Stop after the existing Vulkan readback confirms its first present')
+parser.add_argument('--present-count',type=int,default=1,help='Completed readbacks required before optional present stop')
 args=parser.parse_args()
 res=validate_resources(args.resources)
 if not args.game.is_dir():raise SystemExit('GAME_DIRECTORY_MISSING')
@@ -83,20 +84,22 @@ try:
      snapshot('initial-qemu-after-exec');break
    except OSError:pass
    time.sleep(.001)
-  pos=0;tail=b'';last=time.monotonic();seen=set();first_failure=None
+  pos=0;tail=b'';last=time.monotonic();seen=set();first_failure=None;readbacks=0
   while proc.poll() is None:
    time.sleep(.5);now=time.monotonic()
    with (out/'qemu.log').open('rb') as f:f.seek(pos);chunk=f.read()
    pos+=len(chunk);lines=(tail+chunk).split(b'\n');tail=lines.pop()
    for raw in lines:
     line=raw.decode(errors='replace')
-    if line.startswith('T8B_NATIVE IMAGE=present-'):seen.add('READBACK_PRESENT')
-    if line.startswith(('RENDER_FLIP','HOST_HLE_CALL','T285_SUBMIT_OK')):last=now
+    if line.startswith('T8B_NATIVE IMAGE=present-'):
+     seen.add('READBACK_PRESENT');readbacks+=1
+    # The loader reports advancing reads separately from render flips.
+    if line.startswith(('RENDER_FLIP','HOST_HLE_CALL','T285_SUBMIT_OK','[fios] progress','[fios] read ')):last=now
     for tag in ['HOST_ARENA_MAP','T285_DEVICE','T285_SUBMIT_OK','T257_MARK','T267_POST_VIDEO','T257_DONE']:
      if tag in line and tag not in seen:seen.add(tag);snapshot(tag);print(line,flush=True)
     if ('T285_VK_ALLOC_END' in line and 'rc=0 ' not in line) or any(x in line for x in ['HOST_BLOCK_FAULT','Cannot allocate memory','failed to allocate','qemu: uncaught']):
      if first_failure is None:first_failure=line;snapshot('first-failure');(out/'first-failure.txt').write_text(line+'\n')
-   if args.stop_after_present and 'READBACK_PRESENT' in seen:reason='FIRST_PRESENT';break
+   if args.stop_after_present and readbacks>=args.present_count:reason='FIRST_PRESENT' if args.present_count==1 else 'PRESENT_TARGET';break
    if args.stop_requested or (args.stop_file and args.stop_file.exists()):reason='STOP_REQUESTED';break
    if now-start>args.timeout:reason='TIMEOUT';break
    if now-last>120:reason='STALL_120_SECONDS';snapshot('stall');break
@@ -114,7 +117,7 @@ try:
      first_failure=line;(out/'first-failure.txt').write_text(line+'\n');break
   if first_failure is None and proc.returncode<0:first_failure='PROCESS_SIGNAL '+signal.Signals(-proc.returncode).name
   reason=reason or 'EXIT'
-  (out/'result.json').write_text(json.dumps(dict(forced_kill=forced_kill,mode=args.mode,limit_bytes=LIMIT,horizon_equivalent=False,reason=reason,rc=proc.returncode,elapsed=time.monotonic()-start,first_failure=first_failure,markers=sorted(seen)),indent=2))
+  (out/'result.json').write_text(json.dumps(dict(forced_kill=forced_kill,mode=args.mode,limit_bytes=LIMIT,horizon_equivalent=False,reason=reason,rc=proc.returncode,elapsed=time.monotonic()-start,first_failure=first_failure,completed_readbacks=readbacks,markers=sorted(seen)),indent=2))
   print((out/'result.json').read_text(),flush=True)
 finally:
  if proc and proc.poll() is None:os.killpg(proc.pid,signal.SIGKILL);proc.wait()
