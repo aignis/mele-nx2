@@ -48,7 +48,6 @@ for name,source in [('backend',r/'renderer/switch_videocore/abi/backend.cpp'),('
 cmd=list(template);cmd[1:1]=['-ffunction-sections','-fdata-sections'];cmd[cmd.index('-c')+1]=str(r/'renderer/switch_videocore/diagnostics/t8_diag_switches.cpp');cmd[cmd.index('-o')+1]=str(o/'diag_switches.o');cmd[cmd.index('-MF')+1]=str(o/'diag_switches.d');jobs.append(('diag_switches',cmd,cwd))
 def go(job):
  name,cmd,cwd=job;dest=Path(cmd[cmd.index('-o')+1])
- if dest.exists() and name not in ['main','session','diagnostics','backend','readback']:return
  with dest.with_suffix('.log').open('w') as f:p=subprocess.run(cmd,cwd=cwd,stdout=f,stderr=f)
  print(name,p.returncode,flush=True);assert p.returncode==0,name
 (o/'commands.json').write_text(json.dumps(jobs,indent=2))

@@ -7,8 +7,8 @@ env=os.environ.copy()
 for key in list(env):
  if key.startswith(('ME1_','T8_','T235_','T413_','LP_','VK_')) or key=='LD_PRELOAD':env.pop(key)
 env.update(VK_DRIVER_FILES='/usr/share/vulkan/icd.d/lvp_icd.json',LP_NUM_THREADS='1',SDL_AUDIO_DRIVER='dummy',SDL_VIDEODRIVER='x11',ME1_FPS_HUD='0',ME1_T8_CACHE_DIR=str(d/'cache'),XDG_DATA_HOME=str(d/'userdata'))
-if case.startswith('hit'):env['ME1_T8_SHADER_PACKAGE']=str(o/'package-valid')
-elif case.startswith('reject'):env['ME1_T8_SHADER_PACKAGE']=str(o/'package-reject')
+if case.startswith('hit'):env['ME1_T8_SHADER_PACKAGE']=str(o/('package-explicit' if 'explicit' in case else 'package-valid'))
+elif case.startswith('reject'):env['ME1_T8_SHADER_PACKAGE']=str(o/('package-explicit-reject' if 'explicit' in case else 'package-reject'))
 else:env['ME1_T8_SHADER_PACKAGE']=str(o/'absent')
 command=[str(exe),str(manifest),'0x56420000']
 if len(sys.argv)>2 and sys.argv[2]=='gdb':command=['gdb','-batch','-ex','handle SIGSEGV stop print nopass','-ex','run','-ex','thread apply all bt','--args',*command]
