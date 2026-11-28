@@ -472,8 +472,13 @@ static int videoout_dispatch_locked(const char *name, const uint64_t *a, uint64_
     return 1;
 }
 
-int lift_videoout_dispatch(const char *name,const uint64_t *a,uint64_t *ret) {
+/* may_accept is a pure conservative classification of the final name.
+ * Keep the same synchronization even for known rejects. Never cache acceptance. */
+int lift_videoout_dispatch_classified(const char *name,const uint64_t *a,uint64_t *ret,int may_accept) {
  lift_mutex_lock(&g_vo_lock);
- int handled=videoout_dispatch_locked(name,a,ret);
+ int handled=may_accept ? videoout_dispatch_locked(name,a,ret) : 0;
  lift_mutex_unlock(&g_vo_lock); return handled;
+}
+int lift_videoout_dispatch(const char *name,const uint64_t *a,uint64_t *ret) {
+ return lift_videoout_dispatch_classified(name,a,ret,1);
 }

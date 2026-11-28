@@ -376,3 +376,6 @@ runtime_lift.o lift_hle_io.o lift_rumble.o lift_rumble_hid.o: $(TOPDIR)/source/l
 
 lift_audio3d.o: $(TOPDIR)/source/lift_audio3d.cpp
 	$(CXX) $(CFLAGS) -std=gnu++20 -fno-exceptions -MD -MP -c $< -o $@
+
+# T808: final-name classifier consumed by the dispatch stage only.
+lift_dispatch.o: $(TOPDIR)/source/lift_hle_class.h
