@@ -346,6 +346,18 @@ def check_elf(path):
     except ValueError as exc:
         return [_fail("elf", str(exc))]
 
+    # Fixed-context guest code and runtime must be rebuilt together. Old or
+    # mixed notes are incompatible even when their context layout is identical.
+    notes=[]
+    for section in sections:
+        if sec_name(section)=='.me1.cpuabi':
+            payload=data[section['offset']:section['offset']+section['size']]
+            notes.extend(x for x in payload.split(b'\0') if x)
+    if notes:
+        from cpu_abi import ABI_ID
+        findings.append(_pass('cpu-abi', ABI_ID.decode()) if all(x==ABI_ID for x in notes)
+                        else _fail('cpu-abi','incompatible or mixed corpus/runtime CPU ABI'))
+
     # 1. AArch64 ELF (container sanity).
     machine = header["machine"]
     if machine == EM_AARCH64:
@@ -921,9 +933,23 @@ def main(argv=None):
     ap.add_argument("--author", help="expected NACP author (exact match; default: presence + printable ASCII)")
     ap.add_argument("--version", help="expected NACP version (exact match; default: presence + printable ASCII)")
     ap.add_argument("--expected-build-id", help="expected 32-digit build ID from manifest")
+    ap.add_argument('--cpu-corpus-rsp', help='verify every corpus object against current CPU ABI')
+    ap.add_argument('--cpu-runtime', nargs='+', default=[], help='runtime objects that depend on CPU ABI')
     args = ap.parse_args(argv)
 
     any_fail = False
+    if args.cpu_corpus_rsp or args.cpu_runtime:
+        try:
+            from cpu_abi import require
+            import shlex
+            from pathlib import Path
+            parse_rsp=lambda p: shlex.split(Path(p).read_text())
+            paths=list(parse_rsp(args.cpu_corpus_rsp)) if args.cpu_corpus_rsp else []
+            if not paths or not args.cpu_runtime:raise ValueError('provide corpus rsp and dependent runtime objects together')
+            report=require(paths+args.cpu_runtime)
+            print('PASS cpu-abi inputs=%d'%len(report))
+        except (ValueError,OSError,struct.error) as exc:
+            print('FAIL cpu-abi '+str(exc));any_fail=True
     for path in args.files:
         print("== %s ==" % path)
         try:

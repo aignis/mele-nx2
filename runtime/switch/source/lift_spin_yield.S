@@ -1,3 +1,4 @@
+#include "guest_context_asm.h"
 /* SPDX-License-Identifier: MIT */
 /* ABI2 register-preserving quota tick for generic read-loop backedges. */
 .text
@@ -140,7 +141,8 @@
     ldp x12,x13,[sp,#96]
     ldp x14,x15,[sp,#112]
     ldp x16,x17,[sp,#128]
-    ldp x18,x30,[sp,#144]
+    ldr x30,[sp,#152]
+    LIFT_REFRESH_CONTEXT
     add sp,sp,#704
     ret
 .endm

@@ -4,6 +4,7 @@
 #endif
 #include "lift_diag.h"
 #include "hle_call.h"
+#include "lift_hle_class.h"
 #ifdef ME1_AUDIO
 #include "lift_audio_diag.h"
 #include "lift_audio_timing.h"
@@ -229,7 +230,7 @@ static void host_shim_hit_inner(const void *shim, uint64_t site, LiftHleCall *ca
     /* perf1: everything that depends only on the name is decided once per call site (cache miss) instead of
      * strcmp/strstr chains on every HLE crossing. */
     enum { F_STK = 1, F_PEXIT = 2, F_SEMADEL = 4, F_USLEEP = 8, F_WAIT = 16, F_SYNC = 32,
-           F_MEMCPY = 64, F_MEMSET = 128, F_MEMMOVE = 256, F_PAD_READ = 512, F_IME = 1024, F_AUDIO_EVENT = 2048 };
+           F_MEMCPY = 64, F_MEMSET = 128, F_MEMMOVE = 256, F_PAD_READ = 512, F_IME = 1024, F_AUDIO_EVENT = 2048, F_VO_REJECT = 4096 };
     static _Thread_local unsigned short nc_flags[4096];
 #ifdef ME1_AUDIO
     static _Thread_local unsigned short nc_audio[4096];
@@ -245,7 +246,7 @@ static void host_shim_hit_inner(const void *shim, uint64_t site, LiftHleCall *ca
         nc_audio[h] = (unsigned short)lift_audio_import_index(name);
         nc_audio_timing[h] = (unsigned char)lift_audio_timing_op(name);
 #endif
-        fl = 0;
+        fl = lift_hle_may_videoout(name) ? 0 : F_VO_REJECT;
 #ifdef ME1_AUDIO
         if(name && (!strcmp(name,"sceAudio3dInitialize") || !strcmp(name,"sceAudioOutInit") || !strcmp(name,"sceAudioOutClose") || !strcmp(name,"sceAudioOutSetVolume"))) fl |= F_AUDIO_EVENT;
 #endif
@@ -345,6 +346,7 @@ static void host_shim_hit_inner(const void *shim, uint64_t site, LiftHleCall *ca
     {   /* libSceVideoOut + sceGnmInsertWaitFlipDone (lift_videoout.c) and the kernel equeues /
          * VideoOut events (lift_equeue.c), outside runtime/bare */
         extern int lift_videoout_dispatch(const char *, const uint64_t *, uint64_t *);
+        extern int lift_videoout_dispatch_classified(const char *, const uint64_t *, uint64_t *, int) __attribute__((weak));
         extern int lift_equeue_dispatch(const char *, const uint64_t *, uint64_t *);
         extern int lift_heap_dispatch(const char *, const uint64_t *, uint64_t *) __attribute__((weak));
         uint64_t vo_ret;
@@ -352,7 +354,7 @@ static void host_shim_hit_inner(const void *shim, uint64_t site, LiftHleCall *ca
         extern int me1_sema_delete(int);
         if (fl & F_SEMADEL) call->result.value = me1_sema_delete((int)A[5]) ? 0x80020003u : 0;
         else if (lift_heap_dispatch && lift_heap_dispatch(name, A, &vo_ret)) call->result.value = vo_ret;
-        else if (lift_videoout_dispatch(name, A, &vo_ret) || lift_equeue_dispatch(name, A, &vo_ret)) call->result.value = vo_ret;
+        else if ((lift_videoout_dispatch_classified ? lift_videoout_dispatch_classified(name, A, &vo_ret, !(fl & F_VO_REJECT)) : lift_videoout_dispatch(name, A, &vo_ret)) || lift_equeue_dispatch(name, A, &vo_ret)) call->result.value = vo_ret;
         else call->result.value = hle_dispatch_frame(name, A, &call->result);
     }
 #ifdef ME1_AUDIO

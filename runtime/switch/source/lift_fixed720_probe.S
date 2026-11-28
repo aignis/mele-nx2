@@ -1,3 +1,4 @@
+#include "guest_context_asm.h"
     .text
     .globl lift_fixed720_stub
     .p2align 2
@@ -80,6 +81,7 @@ lift_fixed720_stub:
     ldp  x13, x14, [sp, #104]
     ldp  x15, x16, [sp, #120]
     ldp  x17, x18, [sp, #136]
+    LIFT_REFRESH_CONTEXT
     ldr  x30, [sp, #248]
     add  sp, sp, #256
     ret
