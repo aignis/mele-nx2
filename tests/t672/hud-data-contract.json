@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "consumer": "E2/T673",
+  "producer": "T672 on baseline NRO59 3f987a23",
+  "delivery": "T633::collector belongs to CP thread; fixed records committed in Rasterizer::UpdateDynamicState and flushed at existing present CP callback. No public thread-safe HUD getter is introduced by this fix. Mirror a CPU snapshot at that callback through the HUD existing publication path; never read thread_local collector from UI or wait on GPU.",
+  "configuration": {
+    "selected_boot": "lift_overlay_resolution_mode(): 0 Original / 1 fixed720; selection only, not proof of transformed Coalesced",
+    "applied": "Only successful fios_resolution_file transform sets lift_overlay_resolution_result(1) and emits RESOLUTION CONFIG; use explicit unknown/applied/error states. Current overlay callback stores error=!accepted and does not distinguish unknown from applied. Do not infer applied from error==0.",
+    "error": "RESOLUTION ERROR: incompatible file or I/O/rewrite failure; no transformed guest stream",
+    "delivery": "T672 CONFIG stage=guest_delivery emitted once after successful guest copy from resolution_output; a=offset,b=bytes, hex; full-stream correctness verified in tests"
+  },
+  "sample": {
+    "timestamp_ns": "monotonic CPU capture time, not GPU completion",
+    "ordinal": "draw counter since process start",
+    "mode": "selected boot only",
+    "width_height": "BeginRendering state.width/state.height render area; not allocation or guaranteed scene resolution",
+    "layers": "state.num_layers",
+    "colors": "state.num_color_attachments (span, can contain sparse color slots)",
+    "attachments": "0..7 color slots, 8 depth; absent if vk_w==0. pitch/height=guest padded dimensions; hint_w/h=guest tracked hints; guest_w/h=image descriptor; vk_w/h=Vulkan image allocation; mip view offset, layers view layers; address guest address, never host/GPU VA",
+    "viewport": "0..views-1 raw Vulkan x/y/w/h; negative h is valid; sx/sy/sw/sh raw scissor; effective_w/h = nonnegative intersection of normalized viewport, scissor and render_area (0,0,width,height)",
+    "effective_pixels": "effective_w*effective_h bounding rectangle, not fragment/geometry coverage or rasterized pixel count"
+  },
+  "cadence": {
+    "max_distinct_states": 4,
+    "min_window_ns": 5000000000,
+    "dropped": "collector.dropped / skipped_full: draws omitted while window full; not count of distinct omitted passes",
+    "publication": "next existing present callback; batches may be later than5s; no draw I/O, no extra GPU queries or waits"
+  },
+  "hud_policy": [
+    "Show unknown until valid snapshot, and stale age after publication; include CONFIG status separately from selected profile",
+    "Do not label every attachment/window as internal scene resolution; UI, shadow, movie and postprocess passes differ",
+    "A four-state window is partial coverage; skipped_full must remain visible to diagnostics. No claim of720 effective from boot selection, allocation size, synthetic test, or a single shadow/UI pass",
+    "To validate720: compare same scene/pass across Original/fixed720, guest configuration accepted/delivered, actual render area and viewport/scissor plus derived pass extents coherent"
+  ],
+  "logs": [
+    "emergency.log",
+    "t8-telemetry.log"
+  ]
+}

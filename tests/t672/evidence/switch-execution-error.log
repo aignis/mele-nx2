@@ -1,0 +1,4 @@
+T672 CONFIG stage=candidate path=/app0/BioGame/CookedOrbis/Coalesced_INT.bin a=0x0000000000000000 b=0x0000000000000000
+T672 CONFIG stage=source_open path=/app0/BioGame/CookedOrbis/Coalesced_INT.bin a=0x0000000000000003 b=0x0000000000087a3b
+T672 CONFIG stage=source_read path=/app0/BioGame/CookedOrbis/Coalesced_INT.bin a=0x0000000000087a3b b=0x0000000000000000
+RESOLUTION ERROR incompatible Coalesced_INT/profile or read failure; refusing fixed-720 configuration
