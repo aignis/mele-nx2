@@ -111,7 +111,7 @@
     ldr x5,[sp,#776]
     ldr x6,[sp,#784]
     ldr x7,[sp,#792]
-    ldr x18,[sp,#816]
+    LIFT_REFRESH_CONTEXT
     ldr x29,[sp,#824]
     ldr x16,[sp,#832]
     msr nzcv,x16
@@ -173,6 +173,7 @@ call_guest_prologue:
     mov  x25, xzr
     stp x16, x30, [sp, #-16]!
     bl _recomp_guest_context_v2
+    mov x18,x16
     mov x4, x16
     ldp x16, x30, [sp], #16
     ldr x17, [x4, #0x330]
@@ -181,6 +182,7 @@ call_guest_prologue:
     mrs x17, nzcv
     stp x16, x30, [sp, #-16]!
     bl _recomp_guest_context_v2
+    mov x18,x16
     mov x4, x16
     ldp x16, x30, [sp], #16
     str x17, [x4, #0x330]

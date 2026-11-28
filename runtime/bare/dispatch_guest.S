@@ -170,6 +170,7 @@ recomp_indirect_hits:
     .endm
 
     .macro RESTORE_LIVE
+    LIFT_REFRESH_CONTEXT
     ldp  q0,  q1,  [sp, #96]
     ldp  q2,  q3,  [sp, #128]
     ldp  q4,  q5,  [sp, #160]

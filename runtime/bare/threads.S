@@ -1,3 +1,4 @@
+#include "guest_context_asm.h"
 // Cooperative thread switching for the bare-metal runtime.
 //
 // There is no scheduler to hand off to, so the runtime implements user-space threads the way
@@ -114,6 +115,7 @@ call_guest_thread:
     mov  x29, xzr
     stp x16, x30, [sp, #-16]!
     bl _recomp_guest_context_v2
+    mov x18,x16
     mov x4, x16
     ldp x16, x30, [sp], #16
     ldr x17, [x4, #0x330]
@@ -122,6 +124,7 @@ call_guest_thread:
     mrs x17, nzcv
     stp x16, x30, [sp, #-16]!
     bl _recomp_guest_context_v2
+    mov x18,x16
     mov x4, x16
     ldp x16, x30, [sp], #16
     str x17, [x4, #0x330]
