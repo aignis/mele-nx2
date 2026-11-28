@@ -7,6 +7,7 @@
 #include <pthread.h>
 #include <sys/stat.h>
 #include <unistd.h>
+#include <stdatomic.h>
 extern int me1_current_slot(void);
 extern uint8_t *guest;
 typedef struct {char key[512];unsigned long ordinal,children;FILE *stream;} Identity;
@@ -84,4 +85,23 @@ uint64_t __wrap_lift_fast_timecounter(uint8_t*g,uint64_t a,uint64_t b,uint64_t c
  /* Preserve host-time yielding/accounting in the real fast helper. */
  uint64_t ret=__real_lift_fast_timecounter(g,a,b,c),args[12]={0};
  if(mode)ret=transfer("sceKernelGetProcessTimeCounter",args,ret,mode==2);return ret;
+}
+
+/* Passive bounded evidence; snapshots do not claim an atomic shared-state view. */
+void t911_observe(const char*n,const uint64_t*a,uint64_t ret,int after){
+ if(!mode||!getenv("T911_OBSERVE"))return;
+ int guard=!strcmp(n,"__cxa_guard_acquire")||!strcmp(n,"__cxa_guard_release")||!strcmp(n,"__cxa_guard_abort");
+ Identity *id=identity();
+ if(!guard&&(!clockapi(n)||id->ordinal>16))return;
+ static _Atomic unsigned count;unsigned seq=atomic_fetch_add(&count,1)+1;
+ if(seq>16384){if(seq==16385)dprintf(1,"T911_LIMIT max=16384\n");return;}
+ uint64_t pc=0,gstate=0,sp=a[7],addr=guard?a[5]:0;
+ int pc_ok=sp&&sp<=3584ull*1024*1024-8;
+ int guard_ok=addr&&addr<=3584ull*1024*1024-8;
+ if(pc_ok)memcpy(&pc,guest+sp,8);
+ if(guard_ok)for(unsigned j=0;j<8;j++)gstate|=(uint64_t)__atomic_load_n(guest+addr+j,__ATOMIC_RELAXED)<<(8*j);
+ dprintf(1,"T911_OBS seq=%u key=%s slot=%d phase=%s api=%s time_ordinal=%lu sp=%llx pc_ok=%d guest_ret=%llx guard=%llx guard_ok=%d state=%llx ret=%llu\n",
+ seq,id->key,me1_current_slot(),after?"after":"before",n,id->ordinal,
+ (unsigned long long)sp,pc_ok,(unsigned long long)pc,(unsigned long long)addr,guard_ok,
+ (unsigned long long)gstate,(unsigned long long)ret);
 }

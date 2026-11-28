@@ -29,7 +29,7 @@ streams=out/'streams'
 results=[]
 for mode in ['record','replay']:
  case=out/mode;case.mkdir()
- command=cmd+['-E','T899_CAPTURE=1','-E','T907_MODE='+mode,'-E','T907_DIR='+str(streams),b['binary']]
+ command=cmd+['-E','T899_CAPTURE=1','-E','T907_MODE='+mode,'-E','T911_OBSERVE=1','-E','T907_DIR='+str(streams),b['binary']]
  (case/'command.json').write_text(json.dumps(command,indent=2))
  env={k:v for k,v in os.environ.items() if not k.startswith(('ME1_','T84_'))}
  preflight=conflicts();(case/'preflight.json').write_text(json.dumps(preflight));assert not preflight,preflight
@@ -41,6 +41,7 @@ for mode in ['record','replay']:
     text=(case/'qemu.log').read_text(errors='replace')
     if 'T907_REJECT' in text:stop='TIME_FIRST_DISCREPANCY';break
     if 'T899_CAPTURE_REJECT' in text:stop='CAPTURE_REJECT';break
+    if 'T911_LIMIT' in text:stop='OBSERVATION_LIMIT';break
     journal=case/'capture.journal'
     if journal.exists():
      events=[json.loads(x) for x in journal.read_text().splitlines() if x.endswith('}')]

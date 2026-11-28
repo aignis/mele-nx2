@@ -32,7 +32,7 @@ static void perturb(const char*point){
 extern uint64_t __real_hle_dispatch_frame(const char*,const uint64_t*,void*);
 uint64_t __wrap_hle_dispatch_frame(const char*n,const uint64_t*a,void*r){int lock=n&&(strstr(n,"Mutex")||strstr(n,"mutex")||strstr(n,"Rwlock"));perturb(lock?"guest_lock_enter":"hle_enter");extern void t886_before(const char *,const uint64_t *);
 extern void t886_after(const char *,const uint64_t *,uint64_t);
-t886_before(n,a);extern int t907_replay(const char*,const uint64_t*,uint64_t*) __attribute__((weak)); extern uint64_t t907_record(const char*,const uint64_t*,uint64_t) __attribute__((weak)); uint64_t v; if(!t907_replay||!t907_replay(n,a,&v)){v=__real_hle_dispatch_frame(n,a,r);if(t907_record)v=t907_record(n,a,v);}t886_after(n,a,v);perturb(lock?"guest_lock_leave":"hle_leave");return v;}
+t886_before(n,a);extern void t911_observe(const char*,const uint64_t*,uint64_t,int) __attribute__((weak));if(t911_observe)t911_observe(n,a,0,0);extern int t907_replay(const char*,const uint64_t*,uint64_t*) __attribute__((weak)); extern uint64_t t907_record(const char*,const uint64_t*,uint64_t) __attribute__((weak)); uint64_t v; if(!t907_replay||!t907_replay(n,a,&v)){v=__real_hle_dispatch_frame(n,a,r);if(t907_record)v=t907_record(n,a,v);}if(t911_observe)t911_observe(n,a,v,1);t886_after(n,a,v);perturb(lock?"guest_lock_leave":"hle_leave");return v;}
 extern int __real_pthread_mutex_lock(pthread_mutex_t*);
 extern int __real_pthread_mutex_unlock(pthread_mutex_t*);
 int __wrap_pthread_mutex_lock(pthread_mutex_t*m){perturb("host_lock_enter");int r=__real_pthread_mutex_lock(m);perturb("host_lock_acquired");return r;}
