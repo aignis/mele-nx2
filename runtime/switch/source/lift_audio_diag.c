@@ -113,6 +113,7 @@ void lift_audio_diag_snapshot(AudioDiagSnapshot *out) {
  out->state=LOAD(&stats.state);uint64_t pair=LOAD(&last_error_pair);out->last_error=(uint32_t)pair;out->last_error_site=(uint32_t)(pair>>32);
 }
 #include "lift_audio_cadence.inc"
+#include "lift_audio_timing.inc"
 static void emit_snapshot(uint64_t now_ms,uint64_t batch,AudioDiagSink sink,void *context) {
  AudioDiagSnapshot v;lift_audio_diag_snapshot(&v);char line[1024];
  unsigned records = 2;
@@ -146,6 +147,7 @@ static int poll_impl(AudioDiagReader *reader,uint64_t now_ms,
         emit_snapshot(now_ms, reader->batch, sink, context);
         emit_events(reader,now_ms,reader->batch,sink,context);
         emit_cadence(now_ms,reader->batch,sink,context);
+        emit_audio_timing(reader,now_ms,reader->batch,sink,context);
     }
     __atomic_store_n(&reader->busy, 0, __ATOMIC_RELEASE);
     return emit;

@@ -2,6 +2,8 @@
  * Included by lift_audio_diag.c to reuse its periodic reader, without changing
  * AudioDiagSnapshot ABI. Cumulative atomic fields are approximate across writers. */
 #include "lift_audio_cadence.h"
+#include "lift_audio_timing.h"
+static uint64_t at_generation[4];
 typedef struct { uint64_t calls,frames,accepted,last,gaps,gap_ns,gap_max_ns,call_ns,call_max_ns,full,mutex_busy,active,q_last,q_max,q_unknown,popped,played; } CadenceSource;
 typedef struct { uint64_t calls,errors,frames,last,gaps,gap_ns,gap_max_ns,late,call_ns,call_max_ns,q_last; } CadenceOp;
 typedef struct { uint64_t grain,depth,buffer_mode,opens,open_ns,handle_plus_one;CadenceOp op[3]; } Cadence3d;
@@ -12,6 +14,7 @@ static uint64_t cadence_last_accept;
 void lift_audio_cadence_source_open(unsigned p) { STORE(&cadence_source[slot(p)].last,0); }
 void lift_audio_cadence_3d_open(unsigned p,unsigned grain,unsigned depth,unsigned mode) {
  if(p>=4)return;
+ ADD(&at_generation[p],1);
  Cadence3d *d=&cadence_3d[p];
  STORE(&d->grain,grain);STORE(&d->depth,depth);STORE(&d->buffer_mode,mode);
  STORE(&d->open_ns,lift_audio_cadence_ns());STORE(&d->handle_plus_one,0);ADD(&d->opens,1);
@@ -54,6 +57,7 @@ void lift_audio_cadence_begin(unsigned p,unsigned frames,uint64_t ns,unsigned q)
  cadence_gap(&s->last,&s->gaps,&s->gap_ns,&s->gap_max_ns,ns);cadence_queue(s,q);
 }
 void lift_audio_cadence_end(unsigned p,unsigned frames,uint64_t begin,uint64_t end,unsigned q) {
+ lift_audio_timing_native(slot(p),begin,end);
  CadenceSource *s=&cadence_source[slot(p)];ADD(&s->accepted,frames);
  if(end>=begin){ADD(&s->call_ns,end-begin);cadence_max(&s->call_max_ns,end-begin);}
  cadence_queue(s,q);if(frames)cadence_max(&cadence_last_accept,end);
@@ -70,6 +74,7 @@ void lift_audio_cadence_release(uint64_t begin,uint64_t end,unsigned q) {
  ADD(!q?&cadence_device.q_zero:q<4?&cadence_device.q_low:&cadence_device.q_ready,1);cadence_max(&cadence_device.q_max,q);
 }
 void lift_audio_cadence_empty(unsigned index,uint64_t ns) {
+ lift_audio_timing_empty(index,ns);
  ADD(&cadence_device.empty,1);if(index)ADD(&cadence_device.empty_mid,1);
  unsigned active=0;for(unsigned p=0;p<AUDIO_DIAG_PORTS;p++)active|=LOAD(&cadence_source[p].active)!=0;
  if(active)ADD(&cadence_device.empty_active,1);
