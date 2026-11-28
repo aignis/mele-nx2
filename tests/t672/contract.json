@@ -1,0 +1,39 @@
+{
+  "task": "T672",
+  "base": "3f987a23c7db6b974c864a2192b6ec54d92aa38d",
+  "source_shared_untouched": true,
+  "causes": [
+    "LIFT_GFX: g_diag_on zero-initialized; me1_puts gates CONFIG applied/ERROR",
+    "T633 Begin/Viewport/Commit/Flush present in final ELF, default stdout discarded by tee_write when diag=0"
+  ],
+  "fix": "T633 bounded Line -> existing lift_session_log_line at present CP callback; pending FIOS patch routes CONFIG and one-shot source/delivery breadcrumbs to same writer",
+  "destinations": [
+    "emergency.log",
+    "t8-telemetry.log"
+  ],
+  "limits": {
+    "samples_per_window": 4,
+    "window_ns": 5000000000,
+    "line_bytes": 1023,
+    "config_records_per_boot": 32,
+    "draw_IO": false
+  },
+  "limitations": [
+    "pending-libc-shims.patch NOT applied: waiting E1 shared-file release and published audio version",
+    "PC replay uses actual Vulkan renderer and session writer with LIFT_GFX=1, lift_diag_enabled=0 and stdout /dev/null; not Horizon tee execution",
+    "CONFIG test uses patched disposable production FIOS source and real archive; host I/O adapter not physical console",
+    "Switch cross compilation of both header consumers and pending FIOS object only; no full linked candidate",
+    "No final NRO, FTP or new physical test; internal720 still unverified",
+    "Original real-archive T626 whole-stream expectation cannot model legacy P-D47 one-time splash patch across subsequent preads; excluded from CONFIG acceptance matrix; production unchanged"
+  ],
+  "artifact_sha256": {
+    "/home/icasula/e2-t59-nro59-resolution-fix/runtime/switch/59-resolution-fix-ME1.elf": "a993b6687ed4d873da09cd45ef4400ae23d8986011b1c80109258ed415f30d12",
+    "/home/icasula/e2-t59-nro59-resolution-fix/runtime/switch/build-59-resolution-fix-ME1/59-resolution-fix-ME1.map": "677826f9a5863f68a13673241cd939c3d352478e9411d4c8a2781400aa938c57",
+    "/home/icasula/e3-t672-config-switch/build-runtime-lift-gfx/sw_libc_shims.o": "437dc63a9c2a8c1bac620303a0e850cce33d86e1005c43a6c3b9faaaf51ca69c"
+  },
+  "integration_requirements": [
+    "Apply pending-libc-shims.patch only after E1 publishes shared source; compile FIOS from that tree",
+    "Header changes Collector layout: rebuild both backend.cpp and vk_rasterizer.cpp together from a single tree, never partial old/new archive",
+    "Relink full candidate later and verify Line/session symbol call graph; this task deliberately creates no NRO"
+  ]
+}

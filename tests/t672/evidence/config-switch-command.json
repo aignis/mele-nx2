@@ -1,0 +1,18 @@
+[
+  "make",
+  "-B",
+  "-C",
+  "/home/icasula/e3-t672-config-switch/build-runtime-lift-gfx",
+  "-f",
+  "/home/icasula/e3-t672-resolution-logging/runtime/switch/Makefile.runtime-lift-gfx",
+  "TOPDIR=/home/icasula/e3-t672-resolution-logging/runtime/switch",
+  "ROOT=/home/icasula/e3-t672-resolution-logging",
+  "BARE_ROOT=/home/icasula/e3-t672-config-switch/pending",
+  "VPATH=/home/icasula/e3-t672-resolution-logging/runtime/switch/source",
+  "DEPSDIR=/home/icasula/e3-t672-config-switch/build-runtime-lift-gfx",
+  "GFX_BACKEND=videocore",
+  "IO_HLE=1",
+  "ME1_NATIVE_2CORE=1",
+  "DEFINES=-MD",
+  "sw_libc_shims.o"
+]

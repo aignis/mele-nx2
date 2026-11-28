@@ -1,0 +1,59 @@
+{
+  "scope": "Frozen original-resolution PC replays; no guest 720 execution or physical Switch claim",
+  "runs": [
+    {
+      "fixture": "selector-current",
+      "variant": "pc",
+      "exe_sha256": "add6289cbe289e6a08bd519e27222092ed0c4414ef377740b6f9063612053182",
+      "samples": [
+        "T633 batch timestamp_ns=162432923964610 samples=4 skipped_full=114 config_status=unverified effective=viewport_scissor_renderarea_intersection_not_fragment_coverage",
+        "T633 sample=0 timestamp_ns=162427157787496 draw=1 selected_boot=Original render_area=0,0,1920,1080 layers=1 colors=0 views=1",
+        "T633 sample=0 attachment=depth slot=0 guest_address=7acd0000 guest_pitch_height=2048x1152 guest_hint=1920x1080 guest_image=1920x1080 vk_allocation=1920x1080 view_mip=0 view_extent=1920x1080 view_layers=1",
+        "T633 sample=0 viewport=0 vk_viewport=0.000,1080.000,1920.000,-1080.000 vk_scissor=0,0,1920,1080 effective_extent=1920.000,1080.000 effective_pixels=2073600",
+        "T633 sample=1 timestamp_ns=162427308772303 draw=9 selected_boot=Original render_area=0,0,1920,1080 layers=1 colors=3 views=1",
+        "T633 sample=1 attachment=color slot=0 guest_address=7cb68000 guest_pitch_height=1920x1088 guest_hint=1920x1080 guest_image=1920x1080 vk_allocation=1920x1080 view_mip=0 view_extent=1920x1080 view_layers=1",
+        "T633 sample=1 attachment=color slot=2 guest_address=7f408000 guest_pitch_height=1920x1088 guest_hint=1920x1080 guest_image=1920x1080 vk_allocation=1920x1080 view_mip=0 view_extent=1920x1080 view_layers=1",
+        "T633 sample=1 attachment=depth slot=0 guest_address=7acd0000 guest_pitch_height=2048x1152 guest_hint=1920x1080 guest_image=1920x1080 vk_allocation=1920x1080 view_mip=0 view_extent=1920x1080 view_layers=1",
+        "T633 sample=1 viewport=0 vk_viewport=0.000,1080.000,1920.000,-1080.000 vk_scissor=0,0,1920,1080 effective_extent=1920.000,1080.000 effective_pixels=2073600",
+        "T633 sample=2 timestamp_ns=162427440925637 draw=17 selected_boot=Original render_area=0,0,16384,16384 layers=1 colors=0 views=1",
+        "T633 sample=2 viewport=0 vk_viewport=0.000,1080.000,1920.000,-1080.000 vk_scissor=0,0,1920,1080 effective_extent=1920.000,1080.000 effective_pixels=2073600",
+        "T633 sample=3 timestamp_ns=162429467983636 draw=18 selected_boot=Original render_area=0,0,1280,1280 layers=1 colors=1 views=1",
+        "T633 sample=3 attachment=depth slot=0 guest_address=80e68000 guest_pitch_height=1280x1280 guest_hint=1280x1280 guest_image=1280x1280 vk_allocation=1280x1280 view_mip=0 view_extent=1280x1280 view_layers=1",
+        "T633 sample=3 viewport=0 vk_viewport=0.000,1280.000,1280.000,-1280.000 vk_scissor=0,0,1280,1280 effective_extent=1280.000,1280.000 effective_pixels=1638400"
+      ],
+      "validation": [],
+      "rgba": [
+        "de62b7d512cc2b65c125788591e924a38405ca0f780e6711bd872046d1e42b40",
+        "de62b7d512cc2b65c125788591e924a38405ca0f780e6711bd872046d1e42b40",
+        "d1adae759316fbf468220b01a925b9c13951abd0a0ebf7023c14b6ef748ebb09"
+      ]
+    },
+    {
+      "fixture": "shepard-female",
+      "variant": "pc",
+      "exe_sha256": "add6289cbe289e6a08bd519e27222092ed0c4414ef377740b6f9063612053182",
+      "samples": [
+        "T633 batch timestamp_ns=162449188643252 samples=4 skipped_full=127 config_status=unverified effective=viewport_scissor_renderarea_intersection_not_fragment_coverage",
+        "T633 sample=0 timestamp_ns=162443518335475 draw=1 selected_boot=Original render_area=0,0,1920,1080 layers=1 colors=0 views=1",
+        "T633 sample=0 attachment=depth slot=0 guest_address=7acd0000 guest_pitch_height=2048x1152 guest_hint=1920x1080 guest_image=1920x1080 vk_allocation=1920x1080 view_mip=0 view_extent=1920x1080 view_layers=1",
+        "T633 sample=0 viewport=0 vk_viewport=0.000,1080.000,1920.000,-1080.000 vk_scissor=0,0,1920,1080 effective_extent=1920.000,1080.000 effective_pixels=2073600",
+        "T633 sample=1 timestamp_ns=162443687638931 draw=9 selected_boot=Original render_area=0,0,1920,1080 layers=1 colors=3 views=1",
+        "T633 sample=1 attachment=color slot=0 guest_address=7cb68000 guest_pitch_height=1920x1088 guest_hint=1920x1080 guest_image=1920x1080 vk_allocation=1920x1080 view_mip=0 view_extent=1920x1080 view_layers=1",
+        "T633 sample=1 attachment=color slot=2 guest_address=7f408000 guest_pitch_height=1920x1088 guest_hint=1920x1080 guest_image=1920x1080 vk_allocation=1920x1080 view_mip=0 view_extent=1920x1080 view_layers=1",
+        "T633 sample=1 attachment=depth slot=0 guest_address=7acd0000 guest_pitch_height=2048x1152 guest_hint=1920x1080 guest_image=1920x1080 vk_allocation=1920x1080 view_mip=0 view_extent=1920x1080 view_layers=1",
+        "T633 sample=1 viewport=0 vk_viewport=0.000,1080.000,1920.000,-1080.000 vk_scissor=0,0,1920,1080 effective_extent=1920.000,1080.000 effective_pixels=2073600",
+        "T633 sample=2 timestamp_ns=162443879816868 draw=17 selected_boot=Original render_area=0,0,16384,16384 layers=1 colors=0 views=1",
+        "T633 sample=2 viewport=0 vk_viewport=0.000,1080.000,1920.000,-1080.000 vk_scissor=0,0,1920,1080 effective_extent=1920.000,1080.000 effective_pixels=2073600",
+        "T633 sample=3 timestamp_ns=162445627424264 draw=18 selected_boot=Original render_area=0,0,1280,1280 layers=1 colors=1 views=1",
+        "T633 sample=3 attachment=depth slot=0 guest_address=80e68000 guest_pitch_height=1280x1280 guest_hint=1280x1280 guest_image=1280x1280 vk_allocation=1280x1280 view_mip=0 view_extent=1280x1280 view_layers=1",
+        "T633 sample=3 viewport=0 vk_viewport=0.000,1280.000,1280.000,-1280.000 vk_scissor=0,0,1280,1280 effective_extent=1280.000,1280.000 effective_pixels=1638400"
+      ],
+      "validation": [],
+      "rgba": [
+        "486844e57b9e7a26c5ea2c12548e0b5618d79d79dbb75e13391ad3e8dd95cfdb",
+        "486844e57b9e7a26c5ea2c12548e0b5618d79d79dbb75e13391ad3e8dd95cfdb",
+        "d1adae759316fbf468220b01a925b9c13951abd0a0ebf7023c14b6ef748ebb09"
+      ]
+    }
+  ]
+}

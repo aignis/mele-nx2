@@ -1,0 +1,7 @@
+LOAD lift_hle_platform.o
+LOAD sw_libc_shims.o
+LOAD lift_nro_io.o
+LOAD lift_session.o
+LOAD lift_videocore_bridge.o
+LOAD lift_videocore_stubs.o
+LOAD /home/icasula/e2-t58-nro58-resolution/out/t58/library/libshadps4_videocore_sw2.a
