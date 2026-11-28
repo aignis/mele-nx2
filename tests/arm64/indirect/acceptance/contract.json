@@ -1,0 +1,29 @@
+{
+  "base": "885e9288",
+  "implementation_accepted": false,
+  "commands": [
+    "python3 tests/arm64/indirect/acceptance/run.py --out /absolute/unique-run",
+    "python3 tests/arm64/indirect/acceptance/run_bare.py --out /absolute/unique-bare-run",
+    "python3 tests/hle_reentry/run.py /absolute/unique-reentry-run /directory/containing/import_map.h"
+  ],
+  "requirements": [
+    "WSL ext4 checkout; aarch64-linux-gnu-gcc and qemu-aarch64-static",
+    "run_bare.py uses installed Windows system QEMU; stages ELF only in Windows Temp"
+  ],
+  "observed": {
+    "cache_hit": "Existing cache_contract checks x0 identity, x1-x15, x17-x29, all 128 bits of q0-q31, NZCV=0xa0000000, FPCR=0x400000 and FPSR=0x10; x16 is resolved destination; x30 caller continuation; call/jump SP balances through wrapper return.",
+    "slow_path": "Assembly SAVE/RESTORE saves x8-x15, q0-q31 and NZCV. x19-x29 rely on host AAPCS preservation; x0 is restored guest identity. x1-x7/x16/x17 are scratch. x18 is platform reserved. FPCR/FPSR are not explicitly saved by dispatch; hit test cannot establish slow-lookup FP environment preservation.",
+    "flags": "LIFT_MATERIALIZE_GUEST_FLAGS materializes NZCV and CF=!C/ZF/NF/OF into current context; PF/AF/DF already reside there and are not recomputed by dispatch.",
+    "destinations": "Translated 0x100/0x1000100 collide in cache. Null lookup below 0x40000000 goes external preserving identity (0,1,0x333,0x3fffffff). Null lookup at/above threshold branches to host pointer. Only valid fixture host pointers are executed; arbitrary invalid host pointers must never be treated as safe.",
+    "cache_guards": "Existing tests cover quota 0/1/normal, sampling and diagnostic bypass, collision and stats on/off. Tests adapt old global quota fixture to current TLS only.",
+    "reentry": "Existing seven-case bridge reference includes nested indirect call. Existing HLE reference checks repeated guest RET consumption/snapshot with broken historical negative. tests/hle_reentry/run.py separately checks three HLE levels, argument frame nonaliasing, rebound active context, integer/FP returns, flags and quota guard with two negatives.",
+    "concurrency": "New actual dispatch stress: four pthreads, shared colliding cache entries, thread-local quota/context, 160000 total call/jump entries with and without cache. Every result checked; does not prove ordering on Switch hardware."
+  },
+  "coverage_limits": [
+    "No candidate supplied or accepted. No translator/corpus changes. No NRO validation.",
+    "Bare-metal production bridge attempt timed out before UART; four existing reference/negative fixtures run separately and do not validate production HLE.",
+    "HLE three-level existing bank identified but not executed in this run: requires generated import_map.h.",
+    "Concurrency stress is empirical, not formal proof; no deliberate sequence saturation injection or runtime cache invalidation test.",
+    "Slow-path full-register adversarial clobber and PF/AF/DF checks remain acceptance obligations when integrating a candidate; existing cache fixture inspects only hits."
+  ]
+}
