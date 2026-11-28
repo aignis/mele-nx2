@@ -58,6 +58,9 @@ recomp_indirect_slow:
 #if !defined(LIFT_SHEPARD_TRACE) && !defined(LIFT_INDIRECT_DIAGNOSTIC)
     stp x1,x2,[sp,#-32]!
     stp x3,x17,[sp,#16]
+#ifdef LIFT_INDIRECT_FORCE_SLOW
+    b .Lcache_miss\@
+#endif
     adrp x1,lift_fast_diag_block
     add x1,x1,:lo12:lift_fast_diag_block
     ldar w2,[x1]
