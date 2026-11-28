@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reproduce NRO59 with T649 recovery (17e35c23) over ee79ca6a; generated tables and sealed corpus are external inputs."""
+"""Reproduce isolated NRO65 async resolution T688 over 39e3cacb plus dd4ac07b; generated tables and sealed corpus are external inputs."""
 from pathlib import Path
 import hashlib, os, subprocess
 root = Path(__file__).resolve().parents[1]
