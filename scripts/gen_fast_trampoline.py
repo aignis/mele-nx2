@@ -77,6 +77,15 @@ body='''    sub sp, sp, #16
     tbz x29, #63, .Lfast_success
     cmn x0, #1
     b.ne .Lfast_success
+#ifdef LIFT_HLE_COUNTS
+    sub sp,sp,#16
+    str x0,[sp]
+    and x0,x29,#0x7fffffffffffffff
+    mov w1,#1
+    bl lift_hle_counts_fast
+    ldr x0,[sp]
+    add sp,sp,#16
+#endif
     and x1, x29, #0x7fffffffffffffff
     mov x0, xzr
     ldr x2, [sp, #592]
@@ -108,6 +117,11 @@ body='''    sub sp, sp, #16
     b .Lfast_slow
 .Lfast_success:
     mov x19, x0
+#ifdef LIFT_HLE_COUNTS
+    and x0,x29,#0x7fffffffffffffff
+    mov w1,#0
+    bl lift_hle_counts_fast
+#endif
     adrp x2, lift_fast_hle_calls
     add x2, x2, :lo12:lift_fast_hle_calls
 .Lfast_count:

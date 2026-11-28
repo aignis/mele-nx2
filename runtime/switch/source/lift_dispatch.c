@@ -25,6 +25,7 @@
 #include <stdlib.h>
 #include "lift_guest_arena.h"
 #include "import_map.h"
+#include "lift_hle_counts_impl.h"
 #ifdef LIFT_SHEPARD_TRACE
 #include "lift_hle_io.h"
 #endif
@@ -209,9 +210,12 @@ void host_shim_hit(const void *shim, uint64_t site, LiftHleCall *call) {
     LiftHleFrame observed;
     lift_hle_observer_enter(me1_current_slot(), (uint64_t)(uintptr_t)shim, site, &observed);
 #endif
+    LiftHleCountScope counted;
+    lift_hle_counts_enter((uint64_t)(uintptr_t)shim,site,0,LHC_GENERAL,&counted);
     lift_hle_enter();
     host_shim_hit_inner(shim, site, call);
     lift_hle_leave();
+    lift_hle_counts_leave(&counted);
 #ifdef LIFT_WG_ENABLED
     lift_wg_leave(&wg_bridge);
 #endif
@@ -238,7 +242,8 @@ static void host_shim_hit_inner(const void *shim, uint64_t site, LiftHleCall *ca
     unsigned h = (unsigned)((site >> 4) ^ (site >> 16)) & 4095u;
     const char *name;
     unsigned fl;
-    if (nc_site[h] == site && nc_shim[h] == shim) { name = nc_name[h]; nid = nc_nid[h]; fl = nc_flags[h]; }
+    int count_cache_hit = nc_site[h] == site && nc_shim[h] == shim;
+    if (count_cache_hit) { name = nc_name[h]; nid = nc_nid[h]; fl = nc_flags[h]; }
     else {
         name = resolve_name(shim, site, &nid);
 #ifdef ME1_AUDIO
@@ -268,6 +273,7 @@ static void host_shim_hit_inner(const void *shim, uint64_t site, LiftHleCall *ca
         }
         nc_site[h] = site; nc_shim[h] = shim; nc_name[h] = name; nc_nid[h] = nid; nc_flags[h] = (unsigned short)fl;
     }
+    lift_hle_counts_name(name,count_cache_hit);
 #ifdef ME1_AUDIO
     const unsigned audio_index = nc_audio[h];
     const unsigned audio_timing_op = nc_audio_timing[h];
