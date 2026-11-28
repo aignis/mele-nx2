@@ -9,11 +9,10 @@ actual FAST_HLE flip marker. Capture is opt-in with QEMU -E T899_CAPTURE=1.
 The principal is accredited by its own dispatcher callback and guest slot=-1,
 with stable TID checked across all observed dispatches. It publishes identity
 to the original flip marker without using slot15 TLS. Two checkpoints require
-real dispatcher progress at flip30/150, include actual guest block target and
+real dispatcher cache-miss progress at flip30/150, include actual guest block target and
 a monotonic timestamp, and fail if that boundary was missed. Main block counters
-are observations of dispatch transitions, not exact x86 instructions or CPU work.
--DLIFT_INDIRECT_DIAGNOSTIC enables the existing callback path; this changes
-instrumentation cost and must never be presented as an uninstrumented baseline.
+are observations of dispatcher cache-miss transitions, not exact x86 instructions or CPU work.
+The existing72 cache-miss callback is wrapped without enabling diagnostic fast-path\nchanges. Cache hits are unobserved. Wrapper/capture costs must never be presented\nas an uninstrumented baseline.
 No new periodic collector, signal handler or arena dump is introduced.
 
 Submit wrapper snapshots exact complete DCB/CCB arrays (<=16 pairs, matching

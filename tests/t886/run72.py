@@ -22,7 +22,7 @@ def conflicts(allowed=0):
 def proc(pid,tid):
  path=Path(f'/proc/{pid}/task/{tid}/stat');raw=path.read_text();x=raw.rsplit(')',1)[1].split()
  return dict(tid=tid,path=str(path),raw=raw,utime=int(x[11]),stime=int(x[12]),starttime=int(x[19]),cpu=int(x[36]),read_ns=time.monotonic_ns())
-lock=open('/home/icasula/qemu-bank.lock','a+');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
+lock=os.fdopen(int(os.environ['T899_BANK_FD']),'a+') if 'T899_BANK_FD' in os.environ else open('/home/icasula/qemu-bank.lock','a+');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
 assert not conflicts(),conflicts()
 lock.seek(0);lock.truncate();json.dump(dict(owner='E2 T886',pid=os.getpid(),output=str(a.out)),lock);lock.flush()
 build=json.loads(a.build.read_text());assert sha(build['binary'])==build['binary_sha256'];assert sha(build['image'])==build['image_sha256']

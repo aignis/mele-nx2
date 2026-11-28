@@ -42,7 +42,7 @@ overlay=json.loads((base/'out/t72/corpus-overlay.json').read_text())
 for obj in corpus: assert sha(obj)==(overlay[obj.name]['sha256'] if obj.name in overlay else original[obj.name])
 (out/'corpus-verification.json').write_text(json.dumps([dict(path=str(x),sha256=sha(x),overlay=x.name in overlay) for x in corpus],indent=2))
 
-cmd=['make','-j2','bench-objects','BUILD='+str(build),'ARTIFACT_ROOT='+str(root),'CORPUS='+' '.join(map(str,corpus)),'VC_MOCK=1','OODLE=1','HEAP=1','HOST_AUDIO_PACED=1','EXTRA_CFLAGS=-DLIFT_SYNC_CHECKS -DLIFT_NATIVE_2CORE -DLIFT_T73_SIX_CORE -DLIFT_CONTEXT_ASSERT -DLIFT_INDIRECT_DIAGNOSTIC'];run(cmd,'host-build',project/'runtime/host')
+cmd=['make','-j2','bench-objects','BUILD='+str(build),'ARTIFACT_ROOT='+str(root),'CORPUS='+' '.join(map(str,corpus)),'VC_MOCK=1','OODLE=1','HEAP=1','HOST_AUDIO_PACED=1','EXTRA_CFLAGS=-DLIFT_SYNC_CHECKS -DLIFT_NATIVE_2CORE -DLIFT_T73_SIX_CORE -DLIFT_CONTEXT_ASSERT'];run(cmd,'host-build',project/'runtime/host')
 flags=['-O2','-g','-fno-omit-frame-pointer','-pthread'];run(['aarch64-linux-gnu-gcc',*flags,'-c',root/'tests/t886/observe.c','-o',out/'perturb.o'],'seed-wrapper-build')
 run(['aarch64-linux-gnu-gcc',*flags,'-c',root/'tests/t899/capture.c','-o',out/'capture.o'],'capture-build')
 objs=sorted(build.glob('*.o'));exe=out/'lift-host-t344';wrap=['-Wl,--wrap='+name for name in ['hle_dispatch_frame','pthread_mutex_lock','pthread_mutex_unlock','me1_diag_block','me1_gnm_dispatch','me1_io_hle']];cmd=['aarch64-linux-gnu-gcc','-static','-no-pie','-Wl,--no-gc-sections',*wrap,'-Wl,-Map='+str(out/'link.map'),'-o',exe,*objs,out/'perturb.o',out/'capture.o','-Wl,--start-group','-lgcc','-lgcc_eh','-lc','-Wl,--end-group',*corpus];run(cmd,'seeded-link')
