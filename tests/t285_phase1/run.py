@@ -13,7 +13,11 @@ parser.add_argument('--limit-bytes',type=int,default=LIMIT,help='OOM only: host 
 parser.add_argument('--stop-file',type=Path)
 parser.add_argument('--stop-after-present',action='store_true',help='Stop after the existing Vulkan readback confirms its first present')
 parser.add_argument('--present-count',type=int,default=1,help='Completed readbacks required before optional present stop')
+parser.add_argument('--pad-script',default=os.environ.get('ME1_PAD_SCRIPT','20-21:0x8+60-61:0x4000+100-101:0x4000'),help='Seconds from first guest pad read: start-end:mask separated by +')
 args=parser.parse_args()
+if args.timeout<=0:raise SystemExit('timeout must be positive')
+from pad_script import validate_pad_script, pad_evidence
+validate_pad_script(args.pad_script)
 if args.present_count<1:raise SystemExit('present-count must be positive')
 res=validate_resources(args.resources)
 if not args.game.is_dir():raise SystemExit('GAME_DIRECTORY_MISSING')
@@ -30,7 +34,7 @@ binary=res['binary'];sysroot=res['sysroot']
 assert not any((out/'cache').iterdir())
 (out/'filelist.txt').write_bytes(res['filelist'].read_bytes())
 (out/'assets').symlink_to(args.game.resolve(),target_is_directory=True)
-env=['ME1_T8_CACHE_DIR='+str(out/'cache'),'ME1_ENTRY=0x80','ME1_YIELD_QUOTA=4096','ME1_HLE_LIMIT=0','ME1_STOP_AT_PLACEHOLDER=0','ME1_HEAP_ALLOC=1','ME1_RENDER_STATS=1','ME1_FAST_HLE=1','ME1_FAST_TIER2=0','ME1_GUEST_IMAGE='+str(res['guest_image']),'ME1_NATIVE_THREADS=1','ME1_JOBDUMP=1','T257_DIR='+str(out),'T267_CAREER=1','T257_STAGE=menu','ME1_PAD_SCRIPT='+'+'.join('%d-%d.6:0x8'%(t,t) for t in range(20,601,20)),'VK_DRIVER_FILES='+str(sysroot/'usr/share/vulkan/icd.d/lvp_icd.aarch64.json'),'VK_ICD_FILENAMES='+str(sysroot/'usr/share/vulkan/icd.d/lvp_icd.aarch64.json'),'LD_LIBRARY_PATH='+str(sysroot/'usr/lib/aarch64-linux-gnu')+':'+str(sysroot/'usr/lib/llvm-19/lib'),'LP_NUM_THREADS=4']
+env=['ME1_T8_CACHE_DIR='+str(out/'cache'),'ME1_ENTRY=0x80','ME1_YIELD_QUOTA=4096','ME1_HLE_LIMIT=0','ME1_STOP_AT_PLACEHOLDER=0','ME1_HEAP_ALLOC=1','ME1_RENDER_STATS=1','ME1_FAST_HLE=1','ME1_FAST_TIER2=0','ME1_GUEST_IMAGE='+str(res['guest_image']),'ME1_NATIVE_THREADS=1','ME1_JOBDUMP=1','ME1_PAD_SCRIPT='+args.pad_script,'VK_DRIVER_FILES='+str(sysroot/'usr/share/vulkan/icd.d/lvp_icd.aarch64.json'),'VK_ICD_FILENAMES='+str(sysroot/'usr/share/vulkan/icd.d/lvp_icd.aarch64.json'),'LD_LIBRARY_PATH='+str(sysroot/'usr/lib/aarch64-linux-gnu')+':'+str(sysroot/'usr/lib/llvm-19/lib'),'LP_NUM_THREADS=4']
 # Accommodate Mesa package naming while using an absolute local ICD manifest.
 icds=list((sysroot/'usr/share/vulkan/icd.d').glob('*lvp*'));assert len(icds)==1,icds
 env=[x.split('=',1)[0]+'='+str(icds[0]) if x.startswith(('VK_DRIVER_FILES=','VK_ICD_FILENAMES=')) else x for x in env]
@@ -56,7 +60,7 @@ previous=Path(lock.name).read_text().strip()
 if previous and json.loads(previous).get('owner'):raise SystemExit('STALE_OR_ACTIVE_RESERVATION '+previous)
 def write_lock(obj):
  lock.seek(0);lock.truncate();json.dump(obj,lock);lock.flush()
-write_lock(dict(owner='E1 T285',pid=os.getpid(),exclusive=True,purpose=args.mode+' Vulkan '+('smoke' if args.smoke else 'runtime'),output=str(out)))
+write_lock(dict(owner='E2 T721',pid=os.getpid(),exclusive=True,purpose=args.mode+' Vulkan '+('smoke' if args.smoke else 'runtime'),output=str(out)))
 def limit_child():
  if LIMIT is not None:resource.setrlimit(resource.RLIMIT_AS,(LIMIT,LIMIT))
  resource.setrlimit(resource.RLIMIT_CORE,(0,0))
@@ -118,8 +122,9 @@ try:
      first_failure=line;(out/'first-failure.txt').write_text(line+'\n');break
   if first_failure is None and proc.returncode<0:first_failure='PROCESS_SIGNAL '+signal.Signals(-proc.returncode).name
   reason=reason or 'EXIT'
-  (out/'result.json').write_text(json.dumps(dict(forced_kill=forced_kill,mode=args.mode,limit_bytes=LIMIT,horizon_equivalent=False,reason=reason,rc=proc.returncode,elapsed=time.monotonic()-start,first_failure=first_failure,completed_readbacks=readbacks,markers=sorted(seen)),indent=2))
+  (out/'pad-evidence.json').write_text(json.dumps(pad_evidence(final,args.pad_script),indent=2))
+  (out/'result.json').write_text(json.dumps(dict(forced_kill=forced_kill,mode=args.mode,limit_bytes=LIMIT,horizon_equivalent=False,reason=reason,rc=proc.returncode,elapsed=time.monotonic()-start,first_failure=first_failure,completed_readbacks=len(list(out.glob('present-*.ppm'))),pad=pad_evidence(final,args.pad_script),markers=sorted(seen)),indent=2))
   print((out/'result.json').read_text(),flush=True)
 finally:
  if proc and proc.poll() is None:os.killpg(proc.pid,signal.SIGKILL);proc.wait()
- write_lock(dict(owner=None,status='released',previous_owner='E1 T285',exclusive=False,pid=None));fcntl.flock(lock,fcntl.LOCK_UN);lock.close()
+ write_lock(dict(owner=None,status='released',previous_owner='E2 T721',exclusive=False,pid=None));fcntl.flock(lock,fcntl.LOCK_UN);lock.close()
