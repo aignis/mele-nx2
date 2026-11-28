@@ -1,4 +1,4 @@
-"""One full harness build/run after T898 release; never an A/A benchmark."""
+"""Build and exercise the bounded capture gate after the coordinated window opens."""
 import argparse
 import fcntl
 import os

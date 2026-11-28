@@ -34,11 +34,11 @@ finalize.py hashes bounded snapshots and freezes capture.json with exact log has
 Without seal/checkpoints/snapshots the gate rejects; no fallback zeros.
 
 Only after T898 release and a coordinated exclusive bank window:
-    python3 tests/t899/integrate.py --window-t898-released --out /home/icasula/e2-t897-equivalence/out/t899/integration-01
-This performs one build and ONE guest pass with --runs 1, validates the full
+    python3 tests/t899/integrate.py --window-t898-released --runs 2 --out /home/icasula/e2-t897-equivalence/out/t899/integration-01
+This performs one build and two guest passes by default (--runs 2), validates the full
 producer->journal->manifest->signature gate, and exercises absent capture and
 absent checkpoint rejections on temporary copies, preserving original evidence.
-The run result remains INTEGRATION_ONLY_NOT_AA and equivalence_valid=false.
+The integration receipt always retains equivalence_valid=false; compare status is\nreported separately and never promoted to a valid CPU baseline.
 No A/A, CPU gain, portable cache, resource coverage or physical validation is claimed.
 
 Offline checks (no compiler/QEMU):
