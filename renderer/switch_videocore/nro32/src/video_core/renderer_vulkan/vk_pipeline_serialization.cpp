@@ -116,8 +116,7 @@ bool LoadShaderMeta(Serialization::Archive& ar, Shader::Info& info,
     meta.Read(perm_hash_ar);
     meta.Read(perm_idx);
 
-    spec.Deserialize(ar);
-    info.Deserialize(ar);
+    if (!spec.Deserialize(ar) || !info.Deserialize(ar)) return false;
 
     fetch_shader_data = spec.fetch_shader_data;
     return true;
@@ -623,8 +622,7 @@ bool LoadShaderMeta(Serialization::Archive& ar, Shader::Info& info,
     meta.Read(perm_hash_ar);
     meta.Read(perm_idx);
 
-    spec.Deserialize(ar);
-    info.Deserialize(ar);
+    if (!spec.Deserialize(ar) || !info.Deserialize(ar)) return false;
 
     fetch_shader_data = spec.fetch_shader_data;
     return true;
@@ -1136,8 +1134,7 @@ bool LoadShaderMeta(Serialization::Archive& ar, Shader::Info& info,
     meta.Read(perm_hash_ar);
     meta.Read(perm_idx);
 
-    spec.Deserialize(ar);
-    info.Deserialize(ar);
+    if (!spec.Deserialize(ar) || !info.Deserialize(ar)) return false;
 
     fetch_shader_data = spec.fetch_shader_data;
     return true;
