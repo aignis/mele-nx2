@@ -34,7 +34,8 @@ if __name__=='__main__':
  try:
   objects=a.objects
   if a.rsp:
-   from link_verify import parse_rsp
+   import shlex
+   parse_rsp=lambda path:shlex.split(Path(path).read_text())
    objects += [Path(x) for x in parse_rsp(a.rsp)]
   if not objects:raise ValueError('empty CPU corpus')
   report=require(objects+a.runtime);print('CPU_ABI_PASS objects='+str(len(report)))
