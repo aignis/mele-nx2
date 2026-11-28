@@ -15,6 +15,7 @@
 #include <vulkan/vulkan.h>
 
 #include "t8_diag_switches.h"
+#include "t8_hud_measurements.h"
 extern "C" {
 void lift_overlay_get_hud_lines(char*, size_t) __attribute__((weak));
 unsigned lift_overlay_hud_mode(void) __attribute__((weak));
@@ -246,13 +247,15 @@ struct State {
     VkFormat last_format = VK_FORMAT_UNDEFINED;
     HudRect cached_rect{};
     unsigned revision = ~0u;
-    char text[kMaxLines * (kMaxChars + 1) + 1] = "FPS --.- | CPU --% | GPUw --% | VMA --M";
+    char text[kMaxLines * (kMaxChars + 1) + 1] = "FPS --.- | CORE --% | GPUwait --% | VMA --M";
     int cpu_percent = -1, gpu_percent = -1;
     uint64_t vma_mib = 0;
     bool vma_valid = false;
     bool rasterized = false;
     T8DiagBreakdown monitor{};
     bool monitor_due = true;
+    T8HudMeasurements measurements{};
+    bool measurements_due = true;
 
     static uint64_t NowNs() {
 #ifdef __SWITCH__
@@ -293,10 +296,10 @@ struct State {
                 if (cpu_percent >= 0) std::snprintf(cpu, sizeof cpu, "%d", std::clamp(cpu_percent,0,100));
                 if (gpu_percent >= 0) std::snprintf(gpu, sizeof gpu, "%d", std::clamp(gpu_percent,0,100));
                 if (vma_valid) std::snprintf(vma, sizeof vma, "%llu", (unsigned long long)vma_mib);
-                std::snprintf(text, sizeof(text), "FPS %.1f | CPU %s%% | GPUw %s%% | VMA %sM", clamped_fps, cpu, gpu, vma);
+                std::snprintf(text, sizeof(text), "FPS %.1f | CORE %s%% | GPUwait %s%% | VMA %sM", clamped_fps, cpu, gpu, vma);
                 window_start_ns = now_ns;
                 frames_in_window = 0;
-                dirty = true; monitor_due = true;
+                dirty = true; monitor_due = true; measurements_due = true;
             }
         }
 
@@ -309,12 +312,13 @@ struct State {
         const unsigned current_revision = lift_overlay_revision ? lift_overlay_revision() : 0;
         if (current_revision != revision) { revision = current_revision; dirty = true; }
         if (dirty) {
+            if (char* previous = std::strstr(text, "\nINTERNA ")) *previous = 0;
+            if (measurements_due) { measurements = T8::HudMeasurements::Read(); measurements_due = false; }
             if (lift_overlay_get_hud_lines) {
                 lift_overlay_get_hud_lines(text, sizeof text);
                 text[sizeof text - 1] = 0;
                 // Empty facade output means hidden HUD and closed menu.
                 if (*text) {
-                    const bool menu_open = lift_overlay_is_open && lift_overlay_is_open();
                     if(monitor_due) { if(t8_diag_monitor_breakdown) t8_diag_monitor_breakdown(&monitor); else t8_diag_get_breakdown(&monitor); monitor_due=false; }
                     const auto& b=monitor;
                     auto append = [&](const char* value) {
@@ -322,7 +326,7 @@ struct State {
                         std::snprintf(text + used, sizeof text - used, "\n%s", value);
                     };
                     char extra[256];
-                    std::snprintf(extra,sizeof extra,"gpu_ms %.2f",b.gpu_ms); append(extra);
+
                     if (!std::strstr(text,"clk_gpu_mhz")) {
                         if(lift_overlay_clk_gpu_mhz) std::snprintf(extra,sizeof extra,"clk_gpu_mhz %llu",(unsigned long long)lift_overlay_clk_gpu_mhz());
                         else std::snprintf(extra,sizeof extra,"clk_gpu_mhz --");
@@ -333,13 +337,14 @@ struct State {
                         std::snprintf(extra, sizeof extra, "SHADERS (%llu)", (unsigned long long)b.shaders_compiling);
                         append(extra);
                     }
-                    if ((lift_overlay_hud_mode && lift_overlay_hud_mode() == 2) || menu_open) {
-                        std::snprintf(extra, sizeof extra, "GAME %.1f CP %.1f GPU %.1f ms\nDRAIN %.1f FINISH %.1f SCAN %.1f ms\nHASH %.1f MB EOP %llu GpuDirty %llu",
-                            b.game_ms,b.cp_ms,b.gpu_ms,b.drain_ms,b.finish_ms,b.scan_ms,b.bytes_hashed_mb,
-                            (unsigned long long)b.eop_finishes,(unsigned long long)b.gpu_dirty_marks);
-                        append(extra);
-                    }
+
                 }
+            }
+            if (*text) {
+                char measured[640];
+                T8::HudMeasurements::Format(measured, sizeof measured, measurements, extent.width, extent.height);
+                const size_t used = std::strlen(text);
+                std::snprintf(text + used, sizeof text - used, "\n%s", measured);
             }
             uint32_t cols = 0, max_cols = 0, lines = 1;
             for (const char* c = text; *c && lines <= kMaxLines; ++c) {
