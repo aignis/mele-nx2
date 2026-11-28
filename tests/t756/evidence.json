@@ -117,22 +117,22 @@
   "gpu_left_decoder_order": [
     83,
     80,
+    88,
+    88,
     82,
-    88,
-    88,
     88,
     88,
     94,
     93,
     96,
+    96,
+    96,
     92,
-    96,
-    96,
     96,
     96,
     96
   ],
-  "gpu_left_raw_spatial_order": [
+  "gpu_left_raw_decoder_order": [
     83,
     80,
     88,
@@ -379,8 +379,8 @@
   },
   "gaps": [
     "GPU flags high bits 0xe000 are not independently decoded into guest flags 0x80.",
-    "Neighbor reconstructed-image provenance/motion/filtering needs comparison before treating either decoder as correct.",
-    "GPU AC buffer is captured (pass3 b2, 10024560 bytes), but its block directory, sparse coding, scan and quantization are not decoded independently. No 64 GPU coefficients or identical-vector dual-IDCT comparison established. Existing gfx803 disassembly is not valid gfx700 evidence."
+    "T762 attributes the observed propagation to DC-only interpolation absent in the experimental CPU reference; guest codec correctness remains uncertified.",
+    "AC gap closed for one block by tests/t759: 64 coefficients and both IDCT stages match; not a complete codec oracle."
   ],
   "receipts": {
     "/home/icasula/e3-t748-lds-verification/out/t748/wide-reference/trace.log": {
