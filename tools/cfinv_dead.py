@@ -1,9 +1,8 @@
 """Deletion-only CFINV pass. CarryDead is a must-overwrite property.
-Reuse function CFG from rewrite_flagm2; unlike scratch liveness, calls and exits
+Own lossless CFG parser; unlike the old scratch liveness, calls and exits
 observe C. Unknowns observe C. Cycles without an unconditional kill stay live.
 No register, PF/AF, barrier or ABI rewrite is permitted.
 """
-from rewrite_flagm2 import functions
 import re
 # Explicit non-flag-writing forms. New instructions default to a C observation.
 PRESERVE=set("mov movz movn movk adr adrp add sub and orr orn eor eon bic mvn neg lsl lsr asr ror lslv lsrv asrv rorv ubfx sbfx bfi bfxil extr uxtb uxth uxtw sxtb sxth sxtw clz cls rbit rev rev16 rev32 mul mneg madd msub umulh smulh nop dmb dsb isb yield str strb strh stur sturb sturh stp stnp stlr stlrb stlrh ldr ldrb ldrh ldrsb ldrsh ldrsw ldur ldurb ldurh ldursb ldursh ldursw ldp ldnp ldpsw ldar ldarb ldarh ldapr ldaprb ldaprh".split())
@@ -14,6 +13,47 @@ def effect(op,s):
     if op in PRESERVE or op in ('b','cbz','cbnz','tbz','tbnz'):return 'pass'
     # All conditional flag readers, MRS, partial writers, calls and opaque code are live.
     return 'read'
+
+UNEXPANDED=re.compile(r'^\s*\.(?:macro|endm|rept|endr|irp|irpc|if\w*|else\w*|endif|include)\b',re.M|re.I)
+LABEL=re.compile(r'^([A-Za-z_.$][\w.$]*|[0-9]+):\s*(.*)$')
+META={'.globl','.global','.type','.size'}
+def functions(lines):
+    """Keep every opaque node; directives which can alter parsing exclude the unit.
+    Function recognition matches the original corpus. Labels can be dotted/numeric,
+    duplicated, or precede an instruction. Ambiguous targets never prove CarryDead.
+    """
+    text='\n'.join(lines)
+    if UNEXPANDED.search(text) or '/*' in text or '*/' in text or '\\' in text:return
+    fn=None;nodes=[];labels={}
+    for ln,raw in enumerate(lines):
+        s=raw.split('//')[0].strip()
+        while True:
+            m=LABEL.match(s)
+            if not m:break
+            label,s=m.groups()
+            if re.fullmatch(r'_fn_0x[0-9a-fA-F]+',label):
+                if fn:yield fn,nodes,labels
+                fn=label;nodes=[];labels={}
+            labels.setdefault(label,[]).append(len(nodes))
+        if not s or not fn:continue
+        op=s.split()[0].lower();rest=s[len(op):].strip()
+        if op in META and ';' not in s:continue
+        target=None;kind='seq'
+        if ';' in s or s.startswith('#'):op='opaque'
+        elif op=='b':kind='jump';target=rest
+        elif op.startswith('b.') or op in ('cbz','cbnz','tbz','tbnz'):kind='cond';target=rest.split(',')[-1].strip()
+        elif op in ('bl','blr'):kind='call'
+        elif op in ('ret','br'):kind='exit'
+        nodes.append((ln,op,0,0,target,kind))
+    if fn:yield fn,nodes,labels
+
+def resolve(target,k,labels):
+    positions=labels.get(target,[])
+    m=re.fullmatch(r'(\d+)([fb])',target or '')
+    if m:
+        candidates=[v for v in labels.get(m[1],[]) if (v>k if m[2]=='f' else v<=k)]
+        positions=(candidates[:1] if m[2]=='f' else candidates[-1:])
+    return positions[0] if len(positions)==1 else None
 
 def rewrite(text):
     lines=text.splitlines(keepends=True);deleted=set();audit=[]
@@ -26,7 +66,8 @@ def rewrite(text):
                 if k+1<n:ns.append(k+1)
                 else:eff='read'
             if kind in ('jump','cond'):
-                if tgt in labels and labels[tgt]<n:ns.append(labels[tgt])
+                dest=resolve(tgt,k,labels)
+                if dest is not None and dest<n and not (tgt or '').startswith('_fn_'):ns.append(dest)
                 else:eff='read'
             succ.append(ns);effects.append(eff)
         CarryDead=[False]*n;changed=True
