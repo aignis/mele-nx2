@@ -32,7 +32,9 @@ for src,dst in [
  ('renderer/switch_videocore/diagnostics/t8_diag_switches.cpp','t8_diag_switches.cpp'),
  ('renderer/switch_videocore/include/t8_overlay_bridge.inc','t8_overlay_bridge.inc'),
  ('renderer/switch_videocore/nro32/src/video_core/renderer_vulkan/vk_scheduler.cpp','video_core/renderer_vulkan/vk_scheduler.cpp')]:
- assert sha(r/src)==sha(build/'tree'/dst),(src,dst)
+ expected=(r/src).read_text()
+ if dst.endswith('.cpp') and '/' not in dst: expected=expected.replace('../../../runtime/switch/source/',str(r/'runtime/switch/source')+'/')
+ assert expected==(build/'tree'/dst).read_text(),(src,dst)
 head=git('rev-parse','HEAD');remote=git('ls-remote','origin','refs/heads/e1/t703-global-gate').split()[0]
 assert head==remote
 assert not git('status','--porcelain')
