@@ -25,6 +25,7 @@ cases.update({
  'rmif':('cfinv\nrmif x0,#0,#2\nadds x3,x20,x21',0),
  'setf':('cfinv\nsetf8 w0\nadds x3,x20,x21',0),
  'vector_unknown':('cfinv\nfcsel d0,d1,d2,cs\nadds x3,x20,x21',0),
+ 'helper_call_barrier':('cfinv\nstp x16, x30, [sp, #-16]!\nbl _recomp_guest_context_v2\nmov x6, x16\nldp x16, x30, [sp], #16\nadds x3,x20,x21',0),
  'second_invert':('cfinv\ncfinv\nadds x3,x20,x21',1),
 })
 results=[]

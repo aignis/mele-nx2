@@ -1,0 +1,13 @@
+package main
+import("encoding/json";"fmt";"os";"strings";"ps4-recomp/pkg/disasm";"ps4-recomp/pkg/lifter";"golang.org/x/arch/x86/x86asm")
+func main(){
+ fixtures:=map[string]string{}
+ for _,bytes:=range [][]byte{{0x66,0x11,0xd8},{0x48,0xd1,0xe0},{0x48,0xc1,0xe0,0},{0x48,0xc1,0xe8,0},{0x48,0xd1,0xe8},{0x48,0xff,0xc0},{0x48,0xff,0xc8}} {
+ inst,err:=x86asm.Decode(bytes,64);if err!=nil{panic(err)}
+ l:=lifter.NewArm64Lifter(nil); l.ResetFlags()
+ fn:=&disasm.Function{EntryAddr:0x1000,Blocks:map[uint64]*disasm.BasicBlock{}}
+ lines,err:=l.LiftInstructionToBuf(disasm.Instruction{Address:0x1000,Inst:inst},0x1000+uint64(inst.Len),fn,nil);if err!=nil{panic(err)}
+ fixtures[fmt.Sprintf("%x",bytes)]=strings.Join(lines,"\n")+"\n"
+ }
+ if err:=json.NewEncoder(os.Stdout).Encode(fixtures);err!=nil{panic(err)}
+}
