@@ -2,7 +2,7 @@
 import argparse,subprocess,json,hashlib,resource
 resource.setrlimit(resource.RLIMIT_CORE,(0,0))
 from pathlib import Path
-ap=argparse.ArgumentParser();ap.add_argument('--out',type=Path,required=True);a=ap.parse_args();a.out.mkdir(parents=True,exist_ok=False)
+ap=argparse.ArgumentParser();ap.add_argument('--cache',choices=['none','legacy','row'],default='none');ap.add_argument('--out',type=Path,required=True);a=ap.parse_args();a.out.mkdir(parents=True,exist_ok=False)
 r=Path(__file__).resolve().parents[4];bank=r/'tests/arm64/indirect'
 c=(bank/'cache_contract.c').read_text();c=c[:c.index('int main(void)')]
 c=c.replace('unsigned lift_quota_left=100,lift_fast_diag_block,recomp_sample_enabled;','__thread unsigned lift_quota_left=100; unsigned lift_fast_diag_block=1,recomp_sample_enabled;')
@@ -49,6 +49,7 @@ clobber+=''.join(f' movi v{i}.16b,#0xad\n' for i in list(range(8))+list(range(16
 clobber+=' mov x1,#0xbabe\n'+''.join(f' ins v{i}.d[1],x1\n' for i in range(8,16))
 clobber+='#ifdef PROBE_FPENV\n mov x1,#0x800000\n msr fpcr,x1\n mov x1,#0x81\n msr fpsr,x1\n#endif\n msr nzcv,xzr\n ret\n'
 s+='.global recomp_lookup_guest,me1_diag_block\nme1_diag_block:\n'+clobber+'recomp_lookup_guest:\n adrp x0,cache_target\n add x0,x0,:lo12:cache_target\n'+clobber
+if a.cache=='row':s+='\n.global recomp_lookup_guest_row\n.set recomp_lookup_guest_row,recomp_lookup_guest\n'
 (a.out/'slow.S').write_text(s)
 dispatch=(r/'runtime/bare/dispatch_guest.S').read_text()
 reports=[]
@@ -57,6 +58,7 @@ for name,source,expected in [('production',dispatch,0),('fp-env-observation',dis
  bridge=a.out/(name+'.S');bridge.write_text(source)
  exe=a.out/name
  cmd=['aarch64-linux-gnu-gcc','-static','-no-pie','-O2','-I'+str(r/'runtime/bare'),str(a.out/'slow.c'),str(a.out/'slow.S'),str(bridge),'-o',str(exe)]
+ if a.cache!='none':cmd[1:1]=['-DLIFT_INDIRECT_CACHE','-DLIFT_INDIRECT_STATS']+(['-DLIFT_INDIRECT_ROW_CACHE'] if a.cache=='row' else [])
  if name=='fp-env-observation':cmd.insert(1,'-DPROBE_FPENV')
  b=subprocess.run(cmd,capture_output=True,text=True);(a.out/(name+'.build.log')).write_text(b.stdout+b.stderr)
  if b.returncode:raise RuntimeError('build failed '+name)

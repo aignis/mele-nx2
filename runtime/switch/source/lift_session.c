@@ -1,3 +1,4 @@
+#include "lift_cpu_window.h"
 /* SPDX-License-Identifier: GPL-2.0-or-later */
 #include "lift_session.h"
 #include <errno.h>
@@ -157,8 +158,22 @@ void lift_profile_register(lift_profile_source source, void *context) {
 __attribute__((weak)) int lift_threads_sample_cpu(char *buf, size_t cap, int final) {
     (void)buf; (void)cap; (void)final; return 0;
 }
+__attribute__((weak)) int lift_threads_cpu_window(LiftCpuWindowCpu *out) { if(out)*out=(LiftCpuWindowCpu){0};return 0; }
+extern uint64_t recomp_indirect_hits __attribute__((weak));
+extern uint64_t recomp_indirect_slow __attribute__((weak));
+extern unsigned long recomp_lookup_calls __attribute__((weak));
+extern unsigned lift_hle_calls __attribute__((weak));
+extern uint64_t lift_render_flips(void) __attribute__((weak));
+static LiftCpuWindow dispatch_window;
+static int dispatch_sample(char *buf,size_t cap,uint64_t tick) {
+ LiftCpuWindowPoint now={.tick=tick};LiftCpuWindowCpu cpu={0};
+ now.valid=&recomp_indirect_hits && &recomp_indirect_slow && &recomp_lookup_calls && &lift_hle_calls && lift_render_flips;
+ if(now.valid){now.hits=__atomic_load_n(&recomp_indirect_hits,__ATOMIC_RELAXED);now.slow=__atomic_load_n(&recomp_indirect_slow,__ATOMIC_RELAXED);now.lookups=__atomic_load_n(&recomp_lookup_calls,__ATOMIC_RELAXED);now.hle=__atomic_load_n(&lift_hle_calls,__ATOMIC_RELAXED);now.frames=lift_render_flips();}
+ (void)lift_threads_cpu_window(&cpu);
+ return lift_cpu_window_format(&dispatch_window,buf,cap,now,cpu);
+}
 int lift_profile_sample(uint64_t tick, int final) {
-    char payload[4096] = {0}, cpu_buf[512] = {0}, clocks[160] = {0}, vkpc[512] = {0}, line[5120];
+    char payload[4096] = {0}, cpu_buf[512] = {0}, clocks[160] = {0}, vkpc[512] = {0}, dispatch[768] = {0}, line[8192];
 #ifdef __SWITCH__
     extern void lift_perf_clock_format(char *, size_t) __attribute__((weak)); if(lift_perf_clock_format) lift_perf_clock_format(clocks,sizeof clocks);
 #endif
@@ -169,6 +184,7 @@ int lift_profile_sample(uint64_t tick, int final) {
     if (final) profile_final = 1;
     __atomic_store_n(&telemetry_tick, tick, __ATOMIC_RELAXED);
     uint64_t seq = ++telemetry_seq;
+    if(seq==1)dispatch_window=(LiftCpuWindow){0};
     int n = profile_source ? profile_source(payload, sizeof payload, profile_context) : 0;
     int ok = 0;
     if (n < 0) payload[0] = 0;
@@ -178,10 +194,11 @@ int lift_profile_sample(uint64_t tick, int final) {
         if (n > 0) payload[n] = 0;
         int cn = lift_threads_sample_cpu(cpu_buf, sizeof cpu_buf, final);
         if (cn <= 0 || (size_t)cn >= sizeof cpu_buf) cpu_buf[0] = 0;
-        int len = snprintf(line, sizeof line, "build=%s run=%s tick=%llu SAMPLER seq=%llu errno=%d snapshot_busy=%d snapshot_error=%d final=%d %s%s%s %s%s%s\n",
+        (void)dispatch_sample(dispatch,sizeof dispatch,tick);
+        int len = snprintf(line, sizeof line, "build=%s run=%s tick=%llu SAMPLER seq=%llu errno=%d snapshot_busy=%d snapshot_error=%d final=%d %s%s%s %s%s%s %s\n",
                            session_build, session_run, (unsigned long long)tick, (unsigned long long)seq,
                            lift_telemetry_errno(), 0, n < 0, final, payload,
-                           cpu_buf[0] ? " " : "", cpu_buf, clocks, vkpc[0] ? " " : "", vkpc);
+                           cpu_buf[0] ? " " : "", cpu_buf, clocks, vkpc[0] ? " " : "", vkpc,dispatch);
         if (len > 0 && (size_t)len < sizeof line) ok = lift_session_append_profile(line, (unsigned long)len, final);
     }
     unlock(&sample_lock); return ok;
