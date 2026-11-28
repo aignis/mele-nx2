@@ -1,0 +1,24 @@
+
+/home/icasula/e2-t59-nro59-resolution-fix/runtime/switch/59-resolution-fix-ME1.elf:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+0000000009e25540 <me1_puts>:
+ 9e25540:	a9be7bfd 	stp	x29, x30, [sp, #-32]!
+ 9e25544:	910003fd 	mov	x29, sp
+ 9e25548:	f9000bf3 	str	x19, [sp, #16]
+ 9e2554c:	aa0003f3 	mov	x19, x0
+ 9e25550:	94008dec 	bl	9e48d00 <lift_diag_enabled>
+ 9e25554:	35000080 	cbnz	w0, 9e25564 <me1_puts+0x24>
+ 9e25558:	f9400bf3 	ldr	x19, [sp, #16]
+ 9e2555c:	a8c27bfd 	ldp	x29, x30, [sp], #32
+ 9e25560:	d65f03c0 	ret
+ 9e25564:	aa1303e0 	mov	x0, x19
+ 9e25568:	f9400bf3 	ldr	x19, [sp, #16]
+ 9e2556c:	a8c27bfd 	ldp	x29, x30, [sp], #32
+ 9e25570:	141f995c 	b	a60bae0 <puts>
+
+Disassembly of section .init:
+
+Disassembly of section .fini:

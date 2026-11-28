@@ -1,0 +1,15 @@
+
+/home/icasula/e2-t59-nro59-resolution-fix/runtime/switch/59-resolution-fix-ME1.elf:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+0000000009e48d00 <lift_diag_enabled>:
+ 9e48d00:	b000ed80 	adrp	x0, bbf9000 <g_tls_values+0x5c40>
+ 9e48d04:	911f8000 	add	x0, x0, #0x7e0
+ 9e48d08:	b9400000 	ldr	w0, [x0]
+ 9e48d0c:	d65f03c0 	ret
+
+Disassembly of section .init:
+
+Disassembly of section .fini:
