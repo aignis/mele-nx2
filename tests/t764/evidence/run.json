@@ -1,0 +1,69 @@
+{
+  "commands": [
+    [
+      "./configure",
+      "--disable-everything",
+      "--disable-autodetect",
+      "--disable-doc",
+      "--disable-network",
+      "--disable-x86asm",
+      "--enable-gpl",
+      "--enable-version3",
+      "--enable-ffmpeg",
+      "--enable-decoder=bink2",
+      "--enable-demuxer=bink",
+      "--enable-protocol=file",
+      "--enable-muxer=rawvideo",
+      "--enable-encoder=rawvideo",
+      "--enable-filter=null"
+    ],
+    [
+      "make",
+      "-j8",
+      "ffmpeg"
+    ],
+    [
+      "/home/icasula/e3-t764-mobipeg-external/ffmpeg",
+      "-y",
+      "-threads",
+      "1",
+      "-i",
+      "/mnt/v/masseffect/UP0006-CUSA19500_00-METR000000000000-A0100-V0100/ME1/BioGame/Movies/GLO_Relay_LOAD.bik",
+      "-map",
+      "0:v:0",
+      "-an",
+      "-frames:v",
+      "4",
+      "-c:v",
+      "rawvideo",
+      "-f",
+      "rawvideo",
+      "/home/icasula/e3-t764-mobipeg/out/t764/reference.yuv"
+    ],
+    [
+      "/home/icasula/e3-t764-mobipeg-external/ffmpeg",
+      "-y",
+      "-threads",
+      "1",
+      "-i",
+      "/mnt/v/masseffect/UP0006-CUSA19500_00-METR000000000000-A0100-V0100/ME1/BioGame/Movies/GLO_Relay_LOAD.bik",
+      "-map",
+      "0:v:0",
+      "-an",
+      "-frames:v",
+      "4",
+      "-c:v",
+      "rawvideo",
+      "-f",
+      "rawvideo",
+      "/home/icasula/e3-t764-mobipeg/out/t764/repeat.yuv"
+    ]
+  ],
+  "reference_repeat_sha256": [
+    "907d1e2abd3ad3540923b204fa0a96c1a9afca61f1646ec291af42a893c83054",
+    "907d1e2abd3ad3540923b204fa0a96c1a9afca61f1646ec291af42a893c83054"
+  ],
+  "external_source_clean": false,
+  "license": "Decoder header AGPL-3.0-or-later; upstream configure calls this GPLv3, header takes precedence. Not RAD validated.",
+  "asset_sha256": "a7e926d4a61f9be603ae325fd5dc565c8ff0bc229f2c3cf78bc81e54c7e3821b"
+}

@@ -1,0 +1,287 @@
+{
+  "limits": [
+    "Not RAD validated; differences do not establish which decoder is correct.",
+    "GPU chroma U/V channel assignment unproven: report BOTH assignments; first mismatches persist in either assignment.",
+    "Skip initial filter dispatches pass0/pass1, use frame-final pass9/10,18/19,27/28,36/37."
+  ],
+  "revision": "555da86bb36c65228332a958f4cbd44e14a3359b",
+  "license": "AGPL-3.0-or-later (bink2dec.c); external only",
+  "reference_sha256": "907d1e2abd3ad3540923b204fa0a96c1a9afca61f1646ec291af42a893c83054",
+  "format": "Native 8-bit full-range YUV420P; GPU Y + interleaved RG8 chroma; crop padding from 1632/816 to 1620/810, no value transform",
+  "rows": [
+    {
+      "frame": 1,
+      "reference_plane": "Y",
+      "gpu_channel": "Y",
+      "different": 1124666,
+      "first": {
+        "x": 47,
+        "y": 0,
+        "reference": 6,
+        "gpu": 5
+      }
+    },
+    {
+      "frame": 1,
+      "reference_plane": "U",
+      "gpu_channel": "C0",
+      "different": 1115707,
+      "first": {
+        "x": 240,
+        "y": 0,
+        "reference": 128,
+        "gpu": 0
+      }
+    },
+    {
+      "frame": 1,
+      "reference_plane": "U",
+      "gpu_channel": "C1",
+      "different": 215345,
+      "first": {
+        "x": 240,
+        "y": 0,
+        "reference": 128,
+        "gpu": 0
+      }
+    },
+    {
+      "frame": 1,
+      "reference_plane": "V",
+      "gpu_channel": "C0",
+      "different": 200175,
+      "first": {
+        "x": 240,
+        "y": 0,
+        "reference": 128,
+        "gpu": 0
+      }
+    },
+    {
+      "frame": 1,
+      "reference_plane": "V",
+      "gpu_channel": "C1",
+      "different": 1115318,
+      "first": {
+        "x": 240,
+        "y": 0,
+        "reference": 128,
+        "gpu": 0
+      }
+    },
+    {
+      "frame": 2,
+      "reference_plane": "Y",
+      "gpu_channel": "Y",
+      "different": 1574330,
+      "first": {
+        "x": 279,
+        "y": 0,
+        "reference": 8,
+        "gpu": 7
+      }
+    },
+    {
+      "frame": 2,
+      "reference_plane": "U",
+      "gpu_channel": "C0",
+      "different": 1118418,
+      "first": {
+        "x": 240,
+        "y": 0,
+        "reference": 128,
+        "gpu": 64
+      }
+    },
+    {
+      "frame": 2,
+      "reference_plane": "U",
+      "gpu_channel": "C1",
+      "different": 355515,
+      "first": {
+        "x": 240,
+        "y": 0,
+        "reference": 128,
+        "gpu": 64
+      }
+    },
+    {
+      "frame": 2,
+      "reference_plane": "V",
+      "gpu_channel": "C0",
+      "different": 327834,
+      "first": {
+        "x": 240,
+        "y": 0,
+        "reference": 128,
+        "gpu": 64
+      }
+    },
+    {
+      "frame": 2,
+      "reference_plane": "V",
+      "gpu_channel": "C1",
+      "different": 1117214,
+      "first": {
+        "x": 240,
+        "y": 0,
+        "reference": 128,
+        "gpu": 64
+      }
+    },
+    {
+      "frame": 3,
+      "reference_plane": "Y",
+      "gpu_channel": "Y",
+      "different": 1107785,
+      "first": {
+        "x": 47,
+        "y": 0,
+        "reference": 5,
+        "gpu": 6
+      }
+    },
+    {
+      "frame": 3,
+      "reference_plane": "U",
+      "gpu_channel": "C0",
+      "different": 1115083,
+      "first": {
+        "x": 240,
+        "y": 0,
+        "reference": 128,
+        "gpu": 64
+      }
+    },
+    {
+      "frame": 3,
+      "reference_plane": "U",
+      "gpu_channel": "C1",
+      "different": 323678,
+      "first": {
+        "x": 240,
+        "y": 0,
+        "reference": 128,
+        "gpu": 64
+      }
+    },
+    {
+      "frame": 3,
+      "reference_plane": "V",
+      "gpu_channel": "C0",
+      "different": 289653,
+      "first": {
+        "x": 240,
+        "y": 0,
+        "reference": 128,
+        "gpu": 64
+      }
+    },
+    {
+      "frame": 3,
+      "reference_plane": "V",
+      "gpu_channel": "C1",
+      "different": 1116271,
+      "first": {
+        "x": 240,
+        "y": 0,
+        "reference": 128,
+        "gpu": 64
+      }
+    },
+    {
+      "frame": 4,
+      "reference_plane": "Y",
+      "gpu_channel": "Y",
+      "different": 1310710,
+      "first": {
+        "x": 526,
+        "y": 0,
+        "reference": 10,
+        "gpu": 9
+      }
+    },
+    {
+      "frame": 4,
+      "reference_plane": "U",
+      "gpu_channel": "C0",
+      "different": 1123577,
+      "first": {
+        "x": 16,
+        "y": 0,
+        "reference": 128,
+        "gpu": 64
+      }
+    },
+    {
+      "frame": 4,
+      "reference_plane": "U",
+      "gpu_channel": "C1",
+      "different": 408456,
+      "first": {
+        "x": 16,
+        "y": 0,
+        "reference": 128,
+        "gpu": 64
+      }
+    },
+    {
+      "frame": 4,
+      "reference_plane": "V",
+      "gpu_channel": "C0",
+      "different": 373992,
+      "first": {
+        "x": 16,
+        "y": 0,
+        "reference": 128,
+        "gpu": 64
+      }
+    },
+    {
+      "frame": 4,
+      "reference_plane": "V",
+      "gpu_channel": "C1",
+      "different": 1122312,
+      "first": {
+        "x": 16,
+        "y": 0,
+        "reference": 128,
+        "gpu": 64
+      }
+    }
+  ],
+  "receipts": {
+    "/home/icasula/e3-t751-bink-multiframe/out/t751/candidate-run/t740-09-post-i1-59906000.gpu": {
+      "sha256": "0684b43969e0632c4a52001f7c663285d8feb04da0964cec77e790c8b83f5ecc",
+      "bytes": 4700160
+    },
+    "/home/icasula/e3-t751-bink-multiframe/out/t751/candidate-run/t740-10-post-i1-59d81800.gpu": {
+      "sha256": "3607fc656cf66fff857d05fc318fa654e2cb02174eac93dc3deae72f1ea4ab26",
+      "bytes": 2350080
+    },
+    "/home/icasula/e3-t751-bink-multiframe/out/t751/candidate-run/t740-18-post-i1-56e3ae00.gpu": {
+      "sha256": "8dc49e06e9171381debb912c2c45f55744e79400edc4497f0cca7c66dbc91592",
+      "bytes": 4700160
+    },
+    "/home/icasula/e3-t751-bink-multiframe/out/t751/candidate-run/t740-19-post-i1-572b6600.gpu": {
+      "sha256": "91ddf38b1156589cf7871f6999490b28241146352a59e605fee8cb8c48db02d7",
+      "bytes": 2350080
+    },
+    "/home/icasula/e3-t751-bink-multiframe/out/t751/candidate-run/t740-27-post-i1-583a0700.gpu": {
+      "sha256": "7da5d117846989027343d5f1af0bd1041dad5a6fbb1a7604f098bbf596157893",
+      "bytes": 4700160
+    },
+    "/home/icasula/e3-t751-bink-multiframe/out/t751/candidate-run/t740-28-post-i1-5881bf00.gpu": {
+      "sha256": "900f8b06e320460f08942a708c4cf29191db8538a34fa1c37953caa951c10557",
+      "bytes": 2350080
+    },
+    "/home/icasula/e3-t751-bink-multiframe/out/t751/candidate-run/t740-36-post-i1-59906000.gpu": {
+      "sha256": "da4be45e51e21868eb43766d72c8318f42bb5fa87e537dac4f95317543ce76e2",
+      "bytes": 4700160
+    },
+    "/home/icasula/e3-t751-bink-multiframe/out/t751/candidate-run/t740-37-post-i1-59d81800.gpu": {
+      "sha256": "5a1cef230fd8529a70b1a69d357fe80a28cb9aefdb29c3bb3ceb7f4121bf894c",
+      "bytes": 2350080
+    }
+  }
+}
