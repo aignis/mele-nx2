@@ -11,7 +11,8 @@
     .globl me1_oodle_hle
     .p2align 2
 me1_oodle_hle:
-    stp  x29, x30, [sp, #-656]!
+    sub sp,sp,#656
+    stp x29,x30,[sp]
     mov  x29, sp
     stp  x8,  x9,  [sp, #16]
     stp  x10, x11, [sp, #32]
@@ -77,6 +78,7 @@ me1_oodle_hle:
     ldp  x14, x15, [sp, #64]
     ldp  x16, x17, [sp, #80]
 
-    ldp  x29, x30, [sp], #656
+    ldp x29,x30,[sp]
+    add sp,sp,#656
     add  x26, x26, #8       // guest RET: pop the return address pushed by the caller
     ret

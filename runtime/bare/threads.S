@@ -118,6 +118,7 @@ call_guest_thread:
     mov x18,x16
     mov x4, x16
     ldp x16, x30, [sp], #16
+    LIFT_CHECK_CONTEXT
     ldr x17, [x4, #0x330]
     msr nzcv, x17
     blr  x9

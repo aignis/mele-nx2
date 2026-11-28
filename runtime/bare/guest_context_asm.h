@@ -33,3 +33,16 @@
 #endif
     ldp x16,x30,[sp],#16
 .endm
+
+// Independent consumer assertion. EOR/CBZ leave guest NZCV unchanged.
+.macro LIFT_CHECK_CONTEXT
+#ifdef LIFT_CONTEXT_ASSERT
+    stp x16,x30,[sp,#-16]!
+    bl _recomp_guest_context_v2
+    eor x16,x16,x18
+    cbz x16,.Lctx_checked\@
+    brk #0x823
+.Lctx_checked\@:
+    ldp x16,x30,[sp],#16
+#endif
+.endm

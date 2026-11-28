@@ -74,6 +74,7 @@ body='''    sub sp, sp, #16
     mov x2, x23
     mov x3, x22
     blr x16
+    LIFT_REFRESH_CONTEXT
     tbz x29, #63, .Lfast_success
     cmn x0, #1
     b.ne .Lfast_success

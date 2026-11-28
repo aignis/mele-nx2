@@ -16,8 +16,9 @@
 //   2. NZCV was left to whatever the lookup or my internal compares produced, and the upper
 //      halves of ymm0-15 (v16-v31) were not saved at all.
 //
-// Layout (608 bytes), identical to the reference so the regression harness can compare:
+// Layout (624 bytes), identical to the reference so the regression harness can compare:
 //   [sp+0] x29,x30   [sp+16] guest RIP   [sp+24] NZCV        [sp+32..87] x8..x15
+//   [sp+608..623] FPCR/FPSR
 //   [sp+96..607] v0..v31 (v<i> at 96 + 16*i; 128-bit STP/LDP reach +1008)
 
 #ifdef LIFT_INDIRECT_CACHE
@@ -138,7 +139,7 @@ recomp_indirect_hits:
 #endif
 
     .macro SAVE
-    sub  sp, sp, #608
+    sub  sp, sp, #624
     stp  x29, x30, [sp]
     str  x0,  [sp, #16]
     mrs  x2, nzcv
@@ -163,6 +164,10 @@ recomp_indirect_hits:
     stp  q26, q27, [sp, #512]
     stp  q28, q29, [sp, #544]
     stp  q30, q31, [sp, #576]
+    mrs x2,fpcr
+    mrs x3,fpsr
+    str x2,[sp,#608]
+    str x3,[sp,#616]
     bl _recomp_guest_context_v2
     mov x4, x16
     ldr x3, [sp, #24]
@@ -171,6 +176,10 @@ recomp_indirect_hits:
 
     .macro RESTORE_LIVE
     LIFT_REFRESH_CONTEXT
+    ldr x2,[sp,#608]
+    ldr x3,[sp,#616]
+    msr fpcr,x2
+    msr fpsr,x3
     ldp  q0,  q1,  [sp, #96]
     ldp  q2,  q3,  [sp, #128]
     ldp  q4,  q5,  [sp, #160]
@@ -198,7 +207,7 @@ recomp_indirect_hits:
 
     .macro RELEASE
     ldp  x29, x30, [sp]
-    add  sp, sp, #608
+    add  sp, sp, #624
     .endm
 
     .globl _recomp_indirect_call
@@ -228,6 +237,7 @@ _recomp_indirect_call:
     RELEASE                   // x30 = caller LR again; call the host bridge and come back
     str  x30, [sp, #-16]!
     blr  x0
+    LIFT_REFRESH_CONTEXT
     ldr  x30, [sp], #16
     ret
 
@@ -255,4 +265,8 @@ _recomp_indirect_jump:
     br   x16
 9:
     RELEASE
-    br   x0
+    str x30,[sp,#-16]!
+    blr x0
+    LIFT_REFRESH_CONTEXT
+    ldr x30,[sp],#16
+    ret
