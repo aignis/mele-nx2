@@ -386,3 +386,7 @@ lift_spin_yield.o: $(TOPDIR)/source/lift_spin_yield.S $(ROOT)/runtime/bare/guest
 
 # Preserve the selected dispatcher policy without replacing base DEFINES.
 lift_dispatch.o: CFLAGS += $(RUNTIME_DISPATCH_FLAGS)
+
+# The retained71 probe is also an ABI3 host-return frontier.
+lift_fixed720_probe.o: $(TOPDIR)/source/lift_fixed720_probe.S $(ROOT)/runtime/bare/guest_context_asm.h
+	@$(CC) $(CFLAGS) $(INCLUDE) -c $< -o $@
