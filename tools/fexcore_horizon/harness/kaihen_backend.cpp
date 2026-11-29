@@ -78,9 +78,8 @@ bool Publish(const JITRegion* R, size_t Offset, size_t Size) {
     KaihenJitRange Range {Offset, Size};
     const Result Rc = kaihenJitPublishRanges(J, &Range, 1);
     if (R_SUCCEEDED(Rc)) {
-      if (!Stats.ranges_ok++) {
-        Logf("PUBLISH_RANGES_OK first offset=0x%llx size=%llu", Offset, Size);
-      }
+      ++Stats.ranges_ok;
+      Logf("PUBLISH_RANGES_OK rc=0x%llx offset=0x%llx size=%llu", Rc, Offset, Size);
       Stats.mode = 1;
       return true;
     }
@@ -107,9 +106,8 @@ bool Publish(const JITRegion* R, size_t Offset, size_t Size) {
     Logf("PUBLISH_FULL_FAIL jitTransitionToWritable(after publish) rc=0x%llx", Rc);
     return false;
   }
-  if (!Stats.full_ok++) {
-    Logf("PUBLISH_FULL_OK first");
-  }
+  ++Stats.full_ok;
+  Logf("PUBLISH_FULL_OK rc=0x%llx", Rc);
   Stats.mode = 2;
   return true;
 }

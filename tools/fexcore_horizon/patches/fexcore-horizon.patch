@@ -403,8 +403,8 @@ diff -ruN a/FEXCore/Source/Interface/Core/CodeCache.cpp b/FEXCore/Source/Interfa
    // publish relocated code atomically, which Darwin lacks, and its buffers would also need MAP_JIT handling.
    ERROR_AND_DIE_FMT("{}: code caching is not supported on Darwin", __FUNCTION__);
 diff -ruN a/FEXCore/Source/Interface/Core/Dispatcher/Dispatcher.cpp b/FEXCore/Source/Interface/Core/Dispatcher/Dispatcher.cpp
---- a/FEXCore/Source/Interface/Core/Dispatcher/Dispatcher.cpp	2026-11-29 11:44:33.161920863 +0100
-+++ b/FEXCore/Source/Interface/Core/Dispatcher/Dispatcher.cpp	2026-11-29 12:01:02.826259400 +0100
+--- a/FEXCore/Source/Interface/Core/Dispatcher/Dispatcher.cpp
++++ b/FEXCore/Source/Interface/Core/Dispatcher/Dispatcher.cpp
 @@ -17,6 +17,9 @@
  #include <FEXCore/Utils/LogManager.h>
  #include <FEXCore/Utils/MathUtils.h>
@@ -415,7 +415,7 @@ diff -ruN a/FEXCore/Source/Interface/Core/Dispatcher/Dispatcher.cpp b/FEXCore/So
  #include <FEXHeaderUtils/Syscalls.h>
  
  #include <CodeEmitter/Emitter.h>
-@@ -37,9 +40,34 @@
+@@ -37,9 +40,36 @@
  
  constexpr size_t MAX_DISPATCHER_CODE_SIZE = FEXCore::Utils::FEX_HOST_PAGE_SIZE * 4;
  
@@ -444,13 +444,15 @@ diff -ruN a/FEXCore/Source/Interface/Core/Dispatcher/Dispatcher.cpp b/FEXCore/So
 +  LOGMAN_THROW_A_FMT(Found, "Couldn't allocate the dispatcher code region");
 +  SetAddressBias(Region.Bias());
 +  EmitDispatcher();
++  LogMan::Msg::MFmt(LogMan::INFO, "TRACE Publish.begin role=dispatcher rx={:#x} bytes={}", reinterpret_cast<uintptr_t>(Region.Rx), GetCursorOffset());
 +  const bool Published = FEXCore::Allocator::JITPublish(&Region, 0, GetCursorOffset());
++  LogMan::Msg::MFmt(LogMan::INFO, "TRACE Publish.end role=dispatcher ok={} rx={:#x}", Published, reinterpret_cast<uintptr_t>(Region.Rx));
 +  LOGMAN_THROW_A_FMT(Published, "Couldn't publish the dispatcher");
 +#else
    {
      // Darwin port: the dispatcher is emitted straight into a MAP_JIT buffer, which is writable only inside this scope.
      // Nothing may be executed from that buffer until the scope closes (EmitDispatcher ends with ClearICache).
-@@ -48,12 +76,20 @@
+@@ -48,12 +78,20 @@
    }
  
    FEXCore::Allocator::VirtualName("FEXMem_Misc", reinterpret_cast<void*>(GetBufferBase()), MAX_DISPATCHER_CODE_SIZE);
@@ -692,8 +694,8 @@ diff -ruN a/FEXCore/Source/Interface/Core/OpcodeDispatcher.cpp b/FEXCore/Source/
      // RDTSCP is unsupported on Win32 platforms if TPIDRRO isn't supported.
      UnimplementedOp(Op);
 diff -ruN a/FEXCore/Source/Interface/Core/SharedCodeBufferManager.cpp b/FEXCore/Source/Interface/Core/SharedCodeBufferManager.cpp
---- a/FEXCore/Source/Interface/Core/SharedCodeBufferManager.cpp	2026-11-29 11:44:33.171821968 +0100
-+++ b/FEXCore/Source/Interface/Core/SharedCodeBufferManager.cpp	2026-11-29 11:59:57.628224900 +0100
+--- a/FEXCore/Source/Interface/Core/SharedCodeBufferManager.cpp
++++ b/FEXCore/Source/Interface/Core/SharedCodeBufferManager.cpp
 @@ -6,8 +6,10 @@
  #include <FEXCore/Utils/AllocatorHooks.h>
  #include <FEXCore/Utils/LogManager.h>
@@ -734,7 +736,7 @@ diff -ruN a/FEXCore/Source/Interface/Core/SharedCodeBufferManager.cpp b/FEXCore/
    // Protect the last page of the allocated buffer to trigger SIGSEGV on write access
    // Darwin port: the guard page is one *host* page (16 KiB), mprotect() works on host pages only.
    uintptr_t LastPageAddr = AlignDown(reinterpret_cast<uintptr_t>(Ptr) + Size - 1, FEXCore::Utils::FEX_HOST_PAGE_SIZE);
-@@ -62,7 +76,24 @@
+@@ -62,7 +76,26 @@
        PatchRegion.Freed(reinterpret_cast<uint64_t>(ZoneCodeEnd(Zone)));
      }
    }
@@ -750,7 +752,9 @@ diff -ruN a/FEXCore/Source/Interface/Core/SharedCodeBufferManager.cpp b/FEXCore/
 +  LOGMAN_THROW_A_FMT(Dst >= Ptr && Dst + Size <= Ptr + AllocatedSize, "Code write outside of the code buffer");
 +  uint8_t* RwDst = Region.Rw + (Dst - Ptr);
 +  memcpy(RwDst, Src, Size);
++  LogMan::Msg::MFmt(LogMan::INFO, "TRACE Publish.begin role=guest rx={:#x} bytes={}", reinterpret_cast<uintptr_t>(Dst), Size);
 +  const bool Published = FEXCore::Allocator::JITPublish(&Region, static_cast<size_t>(Dst - Ptr), Size);
++  LogMan::Msg::MFmt(LogMan::INFO, "TRACE Publish.end role=guest ok={} rx={:#x}", Published, reinterpret_cast<uintptr_t>(Dst));
 +  LOGMAN_THROW_A_FMT(Published, "Couldn't publish translated code to the executable alias");
 +#else
 +  FEXCore::Utils::JITWriteScope WriteScope; // Darwin port: the shared code buffer is a MAP_JIT region
@@ -759,7 +763,7 @@ diff -ruN a/FEXCore/Source/Interface/Core/SharedCodeBufferManager.cpp b/FEXCore/
  }
  
  SharedCodeBufferManager::SharedCodeBufferManager() {
-@@ -77,7 +108,7 @@
+@@ -77,7 +110,7 @@
  }
  
  fextl::shared_ptr<CodeBuffer> SharedCodeBufferManager::AllocateNew(size_t Size) {
@@ -943,12 +947,13 @@ diff -ruN a/FEXCore/Source/Utils/FileUtils.cpp b/FEXCore/Source/Utils/FileUtils.
  
        if (path_name_view == "." || path_name_view == "..") {
 diff -ruN a/FEXCore/Source/Utils/HorizonJIT.cpp b/FEXCore/Source/Utils/HorizonJIT.cpp
---- a/FEXCore/Source/Utils/HorizonJIT.cpp	1970-01-01 01:00:00.000000000 +0100
-+++ b/FEXCore/Source/Utils/HorizonJIT.cpp	2026-11-29 12:00:50.113035800 +0100
-@@ -0,0 +1,141 @@
+--- a/FEXCore/Source/Utils/HorizonJIT.cpp
++++ b/FEXCore/Source/Utils/HorizonJIT.cpp
+@@ -0,0 +1,145 @@
 +// SPDX-License-Identifier: MIT
 +// Horizon port: JIT region registry and RX<->RW translation. See FEXCore/Utils/HorizonJIT.h.
 +#include <FEXCore/Utils/HorizonJIT.h>
++#include <FEXCore/Utils/LogManager.h>
 +#include <FEXCore/Utils/LogManager.h>
 +
 +#include <array>
@@ -1064,7 +1069,10 @@ diff -ruN a/FEXCore/Source/Utils/HorizonJIT.cpp b/FEXCore/Source/Utils/HorizonJI
 +    return false;
 +  }
 +  memcpy(R.Rw + Offset, Src, Size);
-+  return Backend->Publish(&R, Offset, Size);
++  LogMan::Msg::MFmt(LogMan::INFO, "TRACE Publish.begin role=guest-link rx={:#x} bytes={}", reinterpret_cast<uintptr_t>(RxDst), Size);
++  const bool Published = Backend->Publish(&R, Offset, Size);
++  LogMan::Msg::MFmt(LogMan::INFO, "TRACE Publish.end role=guest-link ok={} rx={:#x}", Published, reinterpret_cast<uintptr_t>(RxDst));
++  return Published;
 +}
 +
 +bool JITLookupByRw(const void* Rw, JITRegion* Out) {
@@ -1827,3 +1835,111 @@ diff -ruN a/Horizon/compat/syscall.h b/Horizon/compat/syscall.h
 +// Horizon port: intentionally empty. Newlib has no Linux syscall interface; the FEXCore code that would use it is
 +// replaced under FEX_HORIZON (see Horizon/README in the build scripts).
 +#pragma once
+diff -ruN a/FEXCore/Source/Interface/Core/Core.cpp b/FEXCore/Source/Interface/Core/Core.cpp
+--- a/FEXCore/Source/Interface/Core/Core.cpp
++++ b/FEXCore/Source/Interface/Core/Core.cpp
+@@ -870,11 +870,18 @@
+     }
+   }
+ 
++#ifdef FEX_HORIZON
++  LogMan::Msg::MFmt(LogMan::INFO, "TRACE GenerateIR.begin guest={:#x}", GuestRIP);
++#endif
+   // Generate IR + Meta Info
+   auto [IRView, TotalInstructions, TotalInstructionsLength, StartAddr, Length, NeedsAddGuestCodeRanges] =
+     // Darwin port: a RIP table entry for EVERY guest instruction (not only the ones with side effects), so that an
+     // asynchronous signal can be delivered at an exact instruction boundary (IsHostPCAtGuestInstructionBoundary).
+     GenerateIR(Thread, GuestRIP, true, MaxInst);
++#ifdef FEX_HORIZON
++  LogMan::Msg::MFmt(LogMan::INFO, "TRACE GenerateIR.end ok={} instructions={}", bool(IRView), TotalInstructions);
++#endif
++
+   if (!IRView) {
+     Thread->FrontendDecoder->ValidateDisownedOrFree();
+     Thread->OpDispatcher->ValidateDisownedOrFree();
+@@ -906,7 +913,14 @@
+   // If the trap flag is set we generate single instruction blocks that each check to generate a single step exception.
+   bool TFSet = Thread->CurrentFrame->State.flags[X86State::RFLAG_TF_RAW_LOC];
+ 
++#ifdef FEX_HORIZON
++  LogMan::Msg::MFmt(LogMan::INFO, "TRACE CompileCode.begin guest={:#x}", GuestRIP);
++#endif
+   auto CompiledCode = Thread->CPUBackend->CompileCode(GuestRIP, Length, TotalInstructions == 1, &*IRView, DebugData.get(), TFSet);
++#ifdef FEX_HORIZON
++  LogMan::Msg::MFmt(LogMan::INFO, "TRACE CompileCode.end base={:#x} bytes={}", reinterpret_cast<uintptr_t>(CompiledCode.BlockBegin), CompiledCode.Size);
++#endif
++
+ 
+   // Release the IR
+   Thread->OpDispatcher->DelayedDisownBuffer();
+@@ -964,6 +978,12 @@
+ }
+ 
+ uintptr_t ContextImpl::CompileBlock(FEXCore::Core::CpuStateFrame* Frame, uint64_t GuestRIP, uint64_t MaxInst) {
++  auto ReturnEntry = [GuestRIP](uintptr_t Entry) {
++#ifdef FEX_HORIZON
++    LogMan::Msg::MFmt(LogMan::INFO, "TRACE CompileBlock.return guest={:#x} rx={:#x}", GuestRIP, Entry);
++#endif
++    return Entry;
++  };
+   if constexpr (BLOCK_DEBUGGING) {
+     // Block debugging logic is hand-written and needs to be handled with care.
+     // Force MaxInst to only be one in this case.
+@@ -971,7 +991,7 @@
+ 
+     // If the entrypoint is part of the single step targets then single step it.
+     if (BlockDebuggerTracker.IsSingleStepTarget(GuestRIP)) {
+-      return CompileSingleStep(Frame, GuestRIP);
++      return ReturnEntry(CompileSingleStep(Frame, GuestRIP));
+     }
+   }
+ 
+@@ -988,7 +1008,7 @@
+   // Is the code in the cache?
+   // The backends only check L1 and L2, not L3
+   if (auto HostCode = Thread->LookupCache->FindBlock(Thread, GuestRIP)) {
+-    return HostCode;
++    return ReturnEntry(HostCode);
+   }
+ 
+   const bool TFSet = Thread->CurrentFrame->State.flags[X86State::RFLAG_TF_RAW_LOC];
+@@ -1032,7 +1052,7 @@
+       }
+       Thread->LookupCache->AddBlockMappings(Thread, Entries, Dead->CodePages);
+       if (HostCode) {
+-        return HostCode;
++        return ReturnEntry(HostCode);
+       }
+     }
+   }
+@@ -1074,7 +1094,7 @@
+ 
+         Thread->FrontendDecoder->ValidateDisownedOrFree();
+         Thread->OpDispatcher->ValidateDisownedOrFree();
+-        return CachedHostCode;
++        return ReturnEntry(CachedHostCode);
+       }
+     }
+     FEXCORE_PROFILE_INSTANT_INCREMENT(Thread, AccumulatedDiskCacheMissCount, 1);
+@@ -1086,10 +1106,10 @@
+   auto [CompiledCode, DebugData, StartAddr, Length, NeedsAddGuestCodeRanges] = CompileCode(Thread, GuestRIP, MaxInst);
+   auto CodePtr = CompiledCode.EntryPoints[GuestRIP];
+   if (CodePtr == nullptr) {
+-    return 0;
++    return ReturnEntry(0);
+   } else if (!DebugData) {
+     // DebugData wasn't populated, indicating another thread raced us for compiling this block
+-    return reinterpret_cast<uintptr_t>(CodePtr);
++    return ReturnEntry(reinterpret_cast<uintptr_t>(CodePtr));
+   }
+ 
+   if (DiskCacheGuestCodeKey && Hit && DiskCache.IsValidating()) {
+@@ -1221,7 +1241,7 @@
+   Thread->FrontendDecoder->ValidateDisownedOrFree();
+   Thread->OpDispatcher->ValidateDisownedOrFree();
+ 
+-  return (uintptr_t)CodePtr;
++  return ReturnEntry((uintptr_t)CodePtr);
+ }
+ 
+ uintptr_t ContextImpl::CompileSingleStep(FEXCore::Core::CpuStateFrame* Frame, uint64_t GuestRIP) {

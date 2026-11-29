@@ -49,7 +49,7 @@ CHECK="$(grep -E '^RESULT' "$PKG/check_nro.log" 2>/dev/null | head -1 || true)"
 cat > "$PKG/receipt.json" <<EOF
 {
   "name": "fexcore-horizon",
-  "task": "T1038",
+  "task": "T1043",
   "port_commit": "$COMMIT",
   "port_tree_uncommitted_files": $DIRTY,
   "base_repo": "https://github.com/ke7in-zz/FEX",
@@ -63,7 +63,7 @@ cat > "$PKG/receipt.json" <<EOF
   "linker_toolchain": "devkitA64 $($A64/bin/aarch64-none-elf-g++ --version | head -1)",
   "cpu": "$SW2_CPU",
   "reproducible": "hashes are independent of source, output and script location (file/debug prefix maps, ar D); see repro_check.sh",
-  "status": "compiles and links for Switch 2; NOT executed on hardware. JIT Horizon v2 probe passed ARENA_OK/THREAD_OK/RECYCLE_OK but kaihenJitPublishRanges is unobserved",
+  "status": "compiles and links for Switch 2; NOT executed on hardware. JIT Horizon v2 probe passed ARENA_OK/THREAD_OK/RECYCLE_OK and T1038 dispatcher range publication was observed; guest publication and execution unverified",
   "supported": ["x86-64 guest, one thread, immutable code, run until HLT, register compare (mov.asm)"],
   "not_supported": ["signals", "self-modifying code", "guest faults", "misaligned atomics", "multithreaded guests",
                     "syscalls/HLE", "code caching", "JIT temp-buffer overflow detection", "thread suspend/interrupt"]

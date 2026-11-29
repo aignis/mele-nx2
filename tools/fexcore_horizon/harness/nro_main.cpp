@@ -80,7 +80,7 @@ static void WaitExit(PadState* pad) {
 }
 
 static bool KeyLine(const std::string& l) {
-  static const char* const keys[] = {"JIT_", "PUBLISH_", "OK ", "DIFF", "PASS", "FAIL", "LOG_WARN", "FATAL", "FEX ASSERT"};
+  static const char* const keys[] = {"TRACE ", "FEX I TRACE ", "JIT_", "PUBLISH_", "OK ", "DIFF", "PASS", "FAIL", "LOG_WARN", "FATAL", "FEX ASSERT"};
   for (auto* k : keys) {
     if (l.rfind(k, 0) == 0) {
       return true;
