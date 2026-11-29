@@ -26,6 +26,7 @@
 #include <cstdint>
 #include <cstdio>
 #include <cstring>
+#include <type_traits>
 
 namespace T1076 {
 
@@ -70,10 +71,28 @@ struct Marker {
     uint32_t pad;
 };
 
+// The row payload (timestamp + Op) is stored as lock-free atomic 64 bit words.
+// Plain (non-atomic) payload fields would be a data race (UB) between the
+// producer reusing a row and the fatal reader, and validating the stamp after
+// a plain copy would not repair that. With atomic words every access is
+// race-free; the seqlock only decides whether the snapshot is consistent.
+// Protocol (no standalone fences, so ThreadSanitizer models it exactly):
+//   writer: stamp=0 (relaxed); payload words stored with RELEASE (each one
+//           orders the stamp=0 store before itself); stamp=want (release).
+//   reader: s1=stamp (acquire); payload words loaded with ACQUIRE (if one
+//           returns a value of a later write, that write's stamp=0 is
+//           visible to the s2 load); s2=stamp (relaxed); accept iff s1==s2==want.
+static_assert(std::is_trivially_copyable<Op>::value, "Op is copied word by word");
+static_assert(sizeof(Op) % sizeof(uint64_t) == 0, "Op must be a whole number of 64 bit words");
+static_assert(alignof(Op) <= alignof(uint64_t), "Op words are copied through uint64_t");
+static_assert(std::atomic<uint64_t>::is_always_lock_free, "the ring needs lock-free 64 bit atomics");
+
+constexpr size_t OpWords = sizeof(Op) / sizeof(uint64_t);
+constexpr size_t PayloadWords = 1 + OpWords;  // word 0 = ns, words 1.. = Op
+
 struct Row {
     std::atomic<uint64_t> stamp;  // (gen << 32) | seq; 0 = empty or being written; stored last
-    uint64_t ns;
-    Op op;
+    std::atomic<uint64_t> w[PayloadWords];
 };
 
 inline int32_t Dist(uint32_t a, uint32_t b) { return static_cast<int32_t>(a - b); }
@@ -120,10 +139,12 @@ public:
             dropped.fetch_add(1, std::memory_order_relaxed);
             return false;
         }
+        // Seqlock write: invalidate, payload (atomic words), publish.
+        uint64_t buf[PayloadWords];
+        buf[0] = now_ns;
+        std::memcpy(buf + 1, &op, sizeof(Op));
         r.stamp.store(0, std::memory_order_relaxed);
-        std::atomic_thread_fence(std::memory_order_release);
-        r.ns = now_ns;
-        r.op = op;
+        for (size_t i = 0; i < PayloadWords; ++i) r.w[i].store(buf[i], std::memory_order_release);
         r.stamp.store((uint64_t(gen) << 32) | s, std::memory_order_release);
         latest.store(s, std::memory_order_release);
         recorded.fetch_add(1, std::memory_order_relaxed);
@@ -141,12 +162,15 @@ public:
         if (found) *found = uint32_t(s1);
         if (s1 == 0) return RowState::Incomplete;
         if (s1 != want) return RowState::Overwritten;
-        out_ns = r.ns;
-        std::memcpy(&out_op, &r.op, sizeof(Op));
-        std::atomic_thread_fence(std::memory_order_acquire);
+        // Seqlock read (see the protocol above). The local buffer is only
+        // used when both stamp loads returned `want`.
+        uint64_t buf[PayloadWords];
+        for (size_t i = 0; i < PayloadWords; ++i) buf[i] = r.w[i].load(std::memory_order_acquire);
         const uint64_t s2 = r.stamp.load(std::memory_order_relaxed);
         if (found) *found = uint32_t(s2);
         if (s2 != want) return s2 == 0 ? RowState::Incomplete : RowState::Overwritten;
+        out_ns = buf[0];
+        std::memcpy(&out_op, buf + 1, sizeof(Op));
         return RowState::Ok;
     }
 };
