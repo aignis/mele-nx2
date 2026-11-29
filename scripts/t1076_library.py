@@ -29,11 +29,14 @@ sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
 assert shutil.disk_usage('/mnt/c').free > 20 * 1024 ** 3, 'C: below 20 GiB'
 
 # 1. host regression first: never build a library on a failing ring
-subprocess.run(['g++', '-std=c++17', '-O1', '-Wall', '-Wextra', '-I', str(R / 'renderer/switch_videocore/diagnostics'),
-                str(R / 'tests/t1076/ring_test.cpp'), '-o', str(O / 'ring_test')], check=True)
-r = subprocess.run([str(O / 'ring_test')], capture_output=True, text=True)
-print(r.stdout.strip(), r.stderr.strip(), flush=True)
-assert r.returncode == 0, 'ring test failed'
+for variant, flags in (('ring_test', []), ('ring_test_tsan', ['-g', '-fsanitize=thread'])):
+    subprocess.run(['g++', '-std=c++17', '-O1', '-Wall', '-Wextra', '-pthread', *flags, '-I',
+                    str(R / 'renderer/switch_videocore/diagnostics'), str(R / 'tests/t1076/ring_test.cpp'),
+                    '-o', str(O / variant)], check=True)
+    r = subprocess.run([str(O / variant)], capture_output=True, text=True,
+                       env={'TSAN_OPTIONS': 'halt_on_error=1 exitcode=66', 'PATH': '/usr/bin:/bin'})
+    print(variant, r.stdout.strip(), r.stderr.strip()[-600:], flush=True)
+    assert r.returncode == 0, variant + ' failed'
 
 # 2. tree = sealed 89 tree + overlay
 if tree.exists():
@@ -96,11 +99,11 @@ base_members = json.loads((P / 'receipt.json').read_text())['members']
 changed = sorted(k for k in members if base_members.get(k) != members[k])
 assert set(changed) == {n for n, _ in jobs}, (changed, [n for n, _ in jobs])
 receipt = dict(
-    task='T1076', base_commit='b1aba42c', base_library_sha256=sha(base_lib), library_sha256=sha(lib),
+    task='T1076+T1089', source_commit=subprocess.run(['git', '-C', str(R), 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip(), base_commit='b1aba42c', base_library_sha256=sha(base_lib), library_sha256=sha(lib),
     rebuilt=[n for n, _ in jobs], delta=delta, members=members,
     new_files={d: sha(tree / d) for d in delta},
     default_off=True, enable_file='sdmc:/switch/me1-breadcrumbs.enable',
     declared_sync='per marked op: full barrier before + 4 byte vkCmdFillBuffer + barrier to ALL_COMMANDS|HOST after; only when enabled',
-    host_test='tests/t1076/ring_test.cpp PASS')
+    host_test='tests/t1076/ring_test.cpp PASS (12 cases, plain + TSAN, concurrent row reuse)')
 (O / 'receipt.json').write_text(json.dumps(receipt, indent=2))
 print('PASS library', receipt['library_sha256'], 'size', lib.stat().st_size, flush=True)

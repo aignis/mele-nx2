@@ -1,11 +1,16 @@
 // T1076 host regression for the breadcrumb ring (pure logic).
-// Build: g++ -std=c++17 -O1 -Wall -I<dir with t1076_breadcrumbs.h> ring_test.cpp -o ring_test
+// Build: g++ -std=c++17 -O1 -Wall -pthread -I<dir with t1076_breadcrumbs.h> ring_test.cpp -o ring_test
 #include "t1076_breadcrumbs.h"
 
+#include <atomic>
+
+#include <chrono>
 #include <cstdlib>
 #include <malloc.h>
 #include <new>
 #include <string>
+#include <thread>
+#include <vector>
 
 static unsigned g_news;
 void* operator new(size_t n) {
@@ -227,6 +232,150 @@ static void TestDumpDoesNotAllocate() {
     CHECK(after.uordblks == before.uordblks && after.hblks == before.hblks);
 }
 
+// ---------------------------------------------------------------------------
+// Concurrent reuse during extraction (T1089). One producer keeps recording at
+// full speed so every slot is reused every Capacity operations; readers aim at
+// the rows that are about to be rewritten. Every payload word is a function of
+// the sequence number, so a snapshot mixed from two occupants cannot match. No
+// snapshot may ever be accepted unless it equals MakeOp(seq) exactly. Under
+// -fsanitize=thread any plain (non-atomic) payload access is also reported.
+static std::atomic<bool> g_stop{false};
+
+static void Producer(uint32_t lag) {
+    uint32_t s;
+    while (!g_stop.load(std::memory_order_relaxed)) {
+        const uint32_t next = rec.latest.load(std::memory_order_relaxed) + 1;
+        if (!rec.Record(MakeOp(next), uint64_t(next) * 7, s)) {
+            std::this_thread::yield();  // cannot happen with the lags used below, but never spin forever
+            continue;
+        }
+        // The "GPU" confirms everything except the newest `lag` operations.
+        const uint32_t conf = s - lag;
+        if (Dist(conf, rec.first) >= 0) __atomic_store_n(&marker.confirmed, conf, __ATOMIC_RELEASE);
+    }
+}
+
+struct ReaderStats {
+    std::atomic<uint64_t> ok{0}, contended{0}, mixed{0}, lines{0}, bad_lines{0};
+};
+
+static bool Deadline(std::chrono::steady_clock::time_point t0, double sec) {
+    return std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count() > sec;
+}
+
+static void DirectReader(ReaderStats* st, unsigned salt) {
+    const auto t0 = std::chrono::steady_clock::now();
+    unsigned k = salt;
+    while (!g_stop.load(std::memory_order_relaxed)) {
+        const uint32_t l = rec.latest.load(std::memory_order_acquire);
+        if (Dist(l, rec.first) < int32_t(Capacity)) continue;  // ring not yet wrapped once
+        // The slot of seq is rewritten by seq + Capacity, i.e. within the next few records.
+        const uint32_t seq = l - (Capacity - 1) + (k++ & 7);
+        Op op;
+        uint64_t ns = 0;
+        const auto r = rec.Read(seq, op, ns);
+        if (r == Recorder::RowState::Ok) {
+            ++st->ok;
+            const Op want = MakeOp(seq);
+            if (ns != uint64_t(seq) * 7 || std::memcmp(&op, &want, sizeof op) != 0) ++st->mixed;
+        } else {
+            ++st->contended;
+        }
+        if (Deadline(t0, 12.0)) break;
+    }
+}
+
+static void DumpReader(ReaderStats* st, unsigned) {
+    const auto t0 = std::chrono::steady_clock::now();
+    while (!g_stop.load(std::memory_order_relaxed)) {
+        if (Dist(rec.latest.load(std::memory_order_acquire), rec.first) < int32_t(Capacity)) continue;
+        Dump(rec, [&](const char* t, int) {
+            if (std::strncmp(t, "T1076_ROW", 9) != 0) return;
+            if (std::strstr(t, "status=incomplete") || std::strstr(t, "status=overwritten")) {
+                ++st->contended;
+                return;
+            }
+            ++st->lines;
+            unsigned long long sub, q, gfx, cs, ns, h0, o0, r0, h1, o1, r1;
+            unsigned gen, seq, draws, d0, d1, d2;
+            char role[32], kind[32], res[256];
+            const int n = std::sscanf(t,
+                                      "T1076_ROW role=%31s id=%u:%u status=ok kind=%31s submit=%llu queue=%llx draws=%u "
+                                      "dim=%u,%u,%u gfx=%llx cs=%llx ns=%llu res=%255s",
+                                      role, &gen, &seq, kind, &sub, &q, &draws, &d0, &d1, &d2, &gfx, &cs, &ns, res);
+            if (n != 14) {
+                ++st->bad_lines;
+                return;
+            }
+            const Op w = MakeOp(seq);
+            bool good = gen == 1 && sub == w.submit && q == w.queue && draws == w.draws && d0 == w.dim[0] &&
+                        d1 == w.dim[1] && d2 == w.dim[2] && gfx == w.gfx && cs == w.cs && ns == uint64_t(seq) * 7 &&
+                        std::strcmp(kind, "dispatch") == 0;
+            good = good && std::sscanf(res, "%llx:%llx+%llx,%llx:%llx+%llx", &h0, &o0, &r0, &h1, &o1, &r1) == 6 &&
+                   h0 == w.res[0].handle && o0 == w.res[0].offset && r0 == w.res[0].range && h1 == w.res[1].handle &&
+                   o1 == w.res[1].offset && r1 == w.res[1].range;
+            if (!good) ++st->bad_lines;
+        });
+        ++st->ok;  // one completed extraction
+        if (Deadline(t0, 12.0)) break;
+    }
+}
+
+static void RunConcurrent(uint32_t lag, void (*reader)(ReaderStats*, unsigned), ReaderStats* out, unsigned nreaders,
+                          uint64_t need_ok, uint64_t need_contended) {
+    Reset(0);
+    g_stop = false;
+    std::vector<ReaderStats> st(nreaders);
+    std::thread prod(Producer, lag);
+    std::vector<std::thread> rd;
+    for (unsigned i = 0; i < nreaders; ++i) rd.emplace_back(reader, &st[i], i * 3);
+    const auto t0 = std::chrono::steady_clock::now();
+    for (;;) {
+        std::this_thread::sleep_for(std::chrono::milliseconds(20));
+        uint64_t a = 0, c = 0;
+        for (auto& x : st) {
+            a += x.ok.load(std::memory_order_relaxed);
+            c += x.contended.load(std::memory_order_relaxed);
+        }
+        if ((a >= need_ok && c >= need_contended) || Deadline(t0, 12.0)) break;
+    }
+    g_stop = true;
+    prod.join();
+    for (auto& t : rd) t.join();
+    for (auto& x : st) {
+        out->ok += x.ok.load();
+        out->contended += x.contended.load();
+        out->mixed += x.mixed.load();
+        out->lines += x.lines.load();
+        out->bad_lines += x.bad_lines.load();
+    }
+    // The producer must really have reused every slot many times.
+    CHECK(rec.recorded.load() > uint64_t(Capacity) * 8);
+}
+
+static void TestConcurrentReuseDirectRead() {
+    ReaderStats s;
+    // lag 1: everything but the newest op is confirmed, so every slot is reusable at full speed.
+    RunConcurrent(1, DirectReader, &s, 2, 200000, 2000);
+    std::fprintf(stderr, "  direct: ok=%llu contended=%llu mixed=%llu recorded=%llu\n", (unsigned long long)s.ok.load(),
+                 (unsigned long long)s.contended.load(), (unsigned long long)s.mixed.load(), (unsigned long long)rec.recorded.load());
+    CHECK(s.mixed == 0);
+    CHECK(s.ok >= 200000);
+    CHECK(s.contended >= 2000);  // proves reuse really overlapped the extraction
+}
+
+static void TestConcurrentReuseDuringDump() {
+    ReaderStats s;
+    // The GPU lags by Capacity-30 operations, so the confirmed row and the whole
+    // suspect window sit in the slots the producer rewrites ~30 records later.
+    RunConcurrent(Capacity - 30, DumpReader, &s, 2, 3000, 100);
+    std::fprintf(stderr, "  dump: extractions=%llu rows_ok=%llu contended=%llu bad_rows=%llu\n", (unsigned long long)s.ok.load(),
+                 (unsigned long long)s.lines.load(), (unsigned long long)s.contended.load(), (unsigned long long)s.bad_lines.load());
+    CHECK(s.bad_lines == 0);
+    CHECK(s.lines > 0);
+    CHECK(s.contended >= 100);
+}
+
 int main() {
     TestCorrespondence();
     TestNothingConfirmed();
@@ -238,10 +387,12 @@ int main() {
     TestWindowTruncation();
     TestDisarmed();
     TestDumpDoesNotAllocate();
+    TestConcurrentReuseDirectRead();
+    TestConcurrentReuseDuringDump();
     if (g_fail) {
         std::fprintf(stderr, "T1076 ring test: %d failure(s)\n", g_fail);
         return 1;
     }
-    std::puts("T1076 ring test PASS (10 cases)");
+    std::puts("T1076 ring test PASS (12 cases)");
     return 0;
 }
