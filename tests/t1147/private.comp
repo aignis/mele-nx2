@@ -1,0 +1,16 @@
+#version 450
+layout(local_size_x=32) in;
+layout(set=0,binding=0,std430) buffer Data { uint seed[32]; uint result[32]; } data;
+void main() {
+    uint lane=gl_GlobalInvocationID.x;
+    uint x=data.seed[lane];
+    uint scratch[64]; // Frozen 256 source bytes/lane; NOT a native backing claim.
+    for(uint i=0;i<64;i++) { x=x*1664525u+1013904223u; scratch[i]=x; }
+    for(uint i=0;i<128;i++) {
+        uint j=x&63u;
+        x=(scratch[j]^x)*1664525u+1013904223u;
+        scratch[(x>>8)&63u]=x+i;
+    }
+    for(uint i=0;i<64;i++) x=(x^scratch[i])*1664525u+1013904223u;
+    data.result[lane]=x;
+}

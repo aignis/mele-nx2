@@ -1,0 +1,26 @@
+{
+  "nvk_device_ensure_slm": {
+    "sha256": "675566c065afd06cde669770e50fd4c92c404d17385714120465654a846689e1",
+    "bytes": 388
+  },
+  "nvk_slm_area_get_mem_ref": {
+    "sha256": "c188861df8d7546b5f4967f5b5d8c28e1fdb3882c6248a759f85f3db7d4a8ba3",
+    "bytes": 224
+  },
+  "nvkmd_dev_alloc_mem": {
+    "sha256": "076874d2af865a93fe200372cf4bfb277d9a0dbae31f59f482aaf21fec0e3590",
+    "bytes": 92
+  },
+  "nvkmd_nvgpu_native_mem_create": {
+    "sha256": "0106d7e4b4b9855e1d91d81c072a1658dcf762015ac42aa462f5ff1fd674eb5b",
+    "bytes": 712
+  },
+  "nvkmd_mem_init": {
+    "sha256": "342f87ae3e458832efeee29332d234fa115df6470db93b36e72473310478a3aa",
+    "bytes": 52
+  },
+  "nvkmd_dev_add_mem": {
+    "sha256": "fa3f68d73d6ca36f42c2edfc20a86caf5e63e5cafd6989851970108b1a989ee7",
+    "bytes": 188
+  }
+}

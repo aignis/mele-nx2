@@ -1,0 +1,41 @@
+{
+  "commit": "06d7dbdf8346325a171c117bf29414724f10a8b2",
+  "files": {
+    "src/nouveau/vulkan/nvk_shader.h": {
+      "git_blob": "782a78851e47ca9c1b6be3125e3df5de8acb3394",
+      "sha256": "ccb7191d14d540f2c75659101f3ec90abc0702c9672ce2e78ed96a4b1a9996c2"
+    },
+    "src/nouveau/vulkan/nvk_shader.c": {
+      "git_blob": "8350b6fc160f326742ea2018cd1fd61fc944e6fa",
+      "sha256": "319c06ca00702552c13d5d22c53a757c12c7c17f2e91bb92f4fb2c019c39a899"
+    },
+    "src/nouveau/vulkan/nvk_device.c": {
+      "git_blob": "22fc3711cdad824cfdf004aebf2174e34f427147",
+      "sha256": "d33ed1b344b02e53fc416c0fd572cc95425db96bdbc51c696ba599f2ceb448e3"
+    },
+    "src/nouveau/vulkan/nvk_cmd_buffer.h": {
+      "git_blob": "5e8eea7e17e0696490cccfa23fcfd9d0ab6ebe7b",
+      "sha256": "d6dc4f439ca6adeb0104a0e9e4e80fd2a02dba718f1eb94ea203a5e04c697c78"
+    },
+    "src/nouveau/vulkan/nvk_device.h": {
+      "git_blob": "5359e663adbe217c4efb37f6d40520fb279d96ee",
+      "sha256": "276babbfebf6ce6ef32099a35929eb8b98d3dd57920b979d4644277d79f7624a"
+    },
+    "src/nouveau/compiler/nak/api.rs": {
+      "git_blob": "f091e3d3702c648dd0e3ec61f0cc019f6cf102fc",
+      "sha256": "c18962acd42169255bf5c7750ca72d9f9d0fc22281908e91dcdb640a93f5f18a"
+    },
+    "src/nouveau/vulkan/nvk_cmd_dispatch.c": {
+      "git_blob": "4c596b7854144300a3a003b99847d6e9eeed3cb0",
+      "sha256": "6b7c0c72d1c29d20bc185914a3ccb39ba2e8d4e2e9a0cb3a96e984946cc8ac13"
+    },
+    "src/nouveau/vulkan/nvk_queue.c": {
+      "git_blob": "1980d802048a5453fd38a454097942651caa6c45",
+      "sha256": "98d897ab154c6275c85fb96a0fdf19a38c665ee0b0253d2c250591362ea00325"
+    },
+    "src/nouveau/vulkan/nvk_cmd_buffer.c": {
+      "git_blob": "d386b4ff465b85d2f11963815d66e1fb45a7e8a8",
+      "sha256": "4a1f834ad8eb039a8a0b6dd1299e79d1b7d2e1f6360face35daed6911d9506b5"
+    }
+  }
+}
