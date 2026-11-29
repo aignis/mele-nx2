@@ -24,7 +24,7 @@ void t8_diag_reset(void) {
  T662::mode.store(T662::Immediate,std::memory_order_release);
  if(T8::Diag::Get(T8_DIAG_BINK_FINISH)!=T537_BINK_FINISH_DEFAULT)++T63::changes;
  for (auto& option:T8::Diag::options) option.store(0,std::memory_order_relaxed);
- T8::Diag::options[T8_DIAG_HASH].store(T8_HASH_DEFAULT,std::memory_order_relaxed);
+ T8::Diag::options[T8_DIAG_HASH].store(T8_HASH_TRACKED,std::memory_order_relaxed);
  T8::Diag::options[T8_DIAG_BINK_FINISH].store(T537_BINK_FINISH_DEFAULT);
  T8::Diag::options[T8_DIAG_PREALLOC64].store(T537_PREALLOC64_DEFAULT);
  ++T8::Diag::hash_revision;
