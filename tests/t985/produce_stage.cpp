@@ -35,7 +35,7 @@ void CorpusRead(u64 address,u64 count,const char* kind){
   std::cerr<<kind<<" guest="<<std::hex<<address<<" file_offset="<<file_offset<<" size="<<std::dec<<count;
   if(count==16){std::cerr<<" words="<<std::hex;for(size_t i=0;i<count;i+=4){u32 w;memcpy(&w,bytes.data()+i,4);std::cerr<<w<<",";}}
   std::cerr<<std::dec<<std::endl;found=true;break;
- }require(found,"required range absent from corpus");
+ }if(!found)std::cerr<<"MISSING kind="<<kind<<" address=0x"<<std::hex<<address<<" length="<<std::dec<<count<<std::endl;require(found,"required range absent from corpus");
 }
 void PrepareFetchInputs(std::span<const u32> code,Shader::Info& info){
  using namespace Shader;using namespace Shader::Gcn;
@@ -47,12 +47,22 @@ void PrepareFetchInputs(std::span<const u32> code,Shader::Info& info){
   require(info.stage==Stage::Vertex||info.stage==Stage::Export||info.stage==Stage::Local,"fetch stage");
   const u32 base=inst.src[0].code;require(base+1<info.user_data.size(),"fetch UD pair");
   u64 address=0;memcpy(&address,info.user_data.data()+base,8);require(address&&!(address&3),"fetch alignment");
+  std::cerr<<"FETCH_POINTER stage="<<unsigned(info.stage)<<" sgpr="<<base<<" low=0x"<<std::hex<<info.user_data[base]<<" high=0x"<<info.user_data[base+1]<<" address=0x"<<address<<std::dec<<std::endl;
   // Decode the fetch instruction stream with the same decoder, importing each
   // instruction's maximum encoding before decoding; stop at its actual return.
   u64 cursor=address;
   while(true){
-   CorpusRead(cursor,8,"fetch-code");const auto* ptr=reinterpret_cast<const u32*>(T8::GuestToHost(cursor,8));
-   GcnCodeSlice one(ptr,ptr+2);auto sub=decoder.decodeInstruction(one);require(sub.length&&sub.length<=8,"fetch instruction length");
+   // S_SETPC_B64 with a scalar-register source has no literal/SDWA/DPP
+   // extension. Its captured four-byte return must not require a following word.
+   CorpusRead(cursor,4,"fetch-code");
+   const auto* ptr=reinterpret_cast<const u32*>(T8::GuestToHost(cursor,4));
+   const u32 token=*ptr;
+   const bool scalar_return=GetInstructionEncoding(token)==InstEncoding::SOP1 &&
+       ((token>>8)&0xff)+u32(OpcodeMap::OP_MAP_SOP1)==u32(Opcode::S_SETPC_B64) &&
+       (token&0xff)<104 && !(token&1);
+   const u32 bytes=scalar_return?4:8;
+   if(bytes==8)CorpusRead(cursor,bytes,"fetch-code");
+   GcnCodeSlice one(ptr,ptr+bytes/4);auto sub=decoder.decodeInstruction(one);require(sub.length&&sub.length<=bytes,"fetch instruction length");
    cursor+=sub.length;require(cursor-address<=65536,"fetch return missing");
    if(sub.opcode==Opcode::S_SETPC_B64)break;
   }
@@ -147,12 +157,20 @@ int main(int argc,char** argv){try {
  require(regenerated.buffers.size()==spec.buffers.size()&&regenerated.images.size()==spec.images.size()&&regenerated.samplers.size()==spec.samplers.size()&&regenerated==spec&&spec==regenerated,"specialization mismatch");
  Serialization::Archive generated_meta;Serialization::Writer mw{generated_meta};mw.Write(mv);mw.Write(bv);mw.Write(ph);mw.Write(idx);regenerated.Serialize(generated_meta);
  if(!info.samplers.empty())CheckCanonicalization(info);
- auto canonical=CanonicalInfo(info); Serialization::Archive canonical_ar{std::move(canonical)};generated_meta.Merge(canonical_ar);
+ // Use the same archive for both serializers, as RegisterShaderMeta does.
+ // Merge appends after allocated storage, not the writer cursor, and can insert
+ // the specialization's reserved trailing byte ahead of Info.
+ auto prefix=generated_meta;const auto* prefix_end=prefix.CurrPtr();auto prefix_bytes=prefix.TakeOff();
+ const size_t info_offset=prefix_end-prefix_bytes.data();
+ info.Serialize(generated_meta);
 
  std::filesystem::path generation=coherent_capture?argv[3]:argv[4];require(!std::filesystem::exists(generation),"fresh generation required");std::filesystem::create_directory(generation);
  auto write=[&](const std::string& name,const void* ptr,size_t size){require(T8::Cache::Write(generation/name,ptr,size),"native Write failed");};
  char metaname[64],spvname[64],keyname[64];snprintf(metaname,sizeof(metaname),"0x%016llx.meta",(unsigned long long)ph);snprintf(spvname,sizeof(spvname),"0x%016llx_%llu.spv",(unsigned long long)info.pgm_hash,(unsigned long long)idx);snprintf(keyname,sizeof(keyname),"c_0x%016llx.key",(unsigned long long)ph);
- auto mb=generated_meta.TakeOff();write("profile.bin",&target,sizeof(target));write(metaname,mb.data(),mb.size());write(spvname,spv.data(),spv.size()*4);
+ auto mb=generated_meta.TakeOff();
+ std::vector<u8> info_bytes(mb.begin()+info_offset,mb.end());CanonicalSamplers(info_bytes,info);
+ std::copy(info_bytes.begin(),info_bytes.end(),mb.begin()+info_offset);
+ write("profile.bin",&target,sizeof(target));write(metaname,mb.data(),mb.size());write(spvname,spv.data(),spv.size()*4);
  std::cout<<"generated one destination-bound graphics stage; SPIRV words="<<spv.size()<<" SRT witnessed reads="<<witness.size()<<std::endl;
  return 0;
  }catch(const std::exception& e){std::cerr<<e.what()<<std::endl;return 1;}}
