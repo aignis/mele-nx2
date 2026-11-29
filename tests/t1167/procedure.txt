@@ -1,0 +1,70 @@
+T1167 (puerta positiva del control), closes decision 724 before E2 composition.
+
+Reproduce in this worktree (fresh absolute output directories)
+T1167_BASELINE_CREDIT=1 python3 tests/t1167/run.py /absolute/before-output
+python3 tests/t1167/build.py /absolute/candidate-output
+python3 tests/t1167/run.py /absolute/positive-output /absolute/candidate-output/receipt.json
+python3 tests/t1166/run.py /absolute/negative-regression-output
+The baseline mode extracts arena.cpp from commit 06ef47b05 and demonstrates the
+specific old diary error, after the positive callback has already been reached.
+It expects failure of the sum-of-credits assertion, then exits successfully.
+The fixed run requires the same sum to be exactly 4096 bytes.
+
+Instrumented CPU path, not Horizon GPU execution
+QEMU executes original AArch64 arena allocator/release/finish, batch composer,
+semaphore encoder and native_submit_once_endpoint extracted from the pinned
+06d7dbdf archive. Nine tested instruction sections match before/after adjustment
+of symbol visibility in the TEST COPY. The production driver is never modified.
+The real native submit function encodes GPFIFO and control, traverses the real
+tap with observers ACTIVE, reaches the IPC fixture exactly once and validates
+its returned producer/target. Counter submits=1, callback sends=1, error=0.
+Both GPFIFO entries traverse the parser: index 0 is a compute dispatch with QMD
+version 3.0, SLM zero, 32 lanes and one group; index 1 is the real 36-byte marker
+from a direct arena reservation. No head or flush. Real code capture/resolution
+checks run, but the native program bytes and command/QMD are CPU fixtures.
+They are not claimed to be executable NVIDIA control-A shader instructions.
+Owner/TLS binding and IPC reply are fixtures. The original owner's mutex, real
+Horizon IPC, GPU execution and GPU completion are not exercised in QEMU.
+No guest and no B. A second attempt on the same submit object is refused by the
+original submit-state guard without a second IPC or an observer veto.
+
+Budget and retirement, independently asserted in the positive run
+Baseline 4194304; after direct allocation 4198528 = baseline + 4096 logical
+reservation + 128 conservative CPU allocation charge. Pre-admission event 13
+precedes real allocation event 14 and parser admission event 5. Successful
+callback event 8 precedes retirement event 15. The real arena releases the
+reservation; serialized refresh returns live bytes to 4194432. Freeing its
+metadata returns live bytes to the original 4194304. Peak remains 4198528,
+strictly below 33554432. Full ordered event journal is in host-positive.json.
+There is no GPU work in flight in the IPC fixture; this retirement establishes
+CPU accounting/lifetime behavior, not a successful Horizon fence.
+
+Reproduced correction
+The former event 15 logged a 4096-byte credit when retiring an UNCHARGED
+pre-window record. The actual budget was already correct. The fix logs zero
+credit for that record and 4096 for the charged new record. No admission,
+range, generation, serial, owner, lifetime, cache or synchronization policy
+changes. Only arena.o changes versus the sealed T1166 library; 189 other
+members, driver and channel tap remain identical. Baseline credit overstatement
+has a repeatable before/after regression. The 32 MiB limit and sticky veto remain.
+
+Separate GPU execution on lavapipe
+A is executed anew using the previously validated host Vulkan harness, with
+T1147_FAULT removed and llvmpipe required by the harness. Control SPIR-V bytes
+are compared completely with the production SlmModules::Control array.
+SHA256 91750f937834aa7f1a9862e84cf06ffc98878d84e0971cd74243c24ee38f43d7.
+Host and production input initialization, one-group dispatch and oracle are
+checked for identity. All 32 seeds remain unchanged and all 32 results match
+the expected 128 iterations after successful fence wait and invalidate.
+initial.bin and expected.bin, their hashes, the harness hash, ICD hash and
+execution stdout/stderr are attached. This proves A's GPU-API semantics on
+lavapipe; it does not exercise the OunceVK arena/tap or prove native SLM.
+
+E2 handoff
+Use THIS candidate library and its producer receipt, plus the unchanged T1166
+channel tap and the existing eight wrappers. Do not use the earlier T1166 .a.
+All previous T1166 composition instructions and A-only activation remain.
+No NRO is composed here. Complete-candidate review/check_nro precede physical A.
+The gate receipt separates instrumented CPU path, lavapipe execution and Horizon
+PENDING. Horizon must still establish actual IPC, GPU execution, fence success
+and correct output on the physical control A before enabling any further arm.

@@ -61,7 +61,7 @@ static bool Held(){
 static bool KnownArena(Arena* a){for(auto& k:known)if(k.arena==a)return a->self==a&&a->owner==owner&&a->generation==k.generation;return false;}
 static bool Geometry(Arena* a,Live* p){return KnownArena(a)&&a->host&&!a->poisoned&&!a->retiring&&a->cpu&&a->gpu&&a->length&&a->cursor<=a->length&&p->serial&&p->serial<a->serial&&!p->released&&p->length&&p->offset<=a->cursor&&p->length<=a->cursor-p->offset&&p->offset<=UINT64_MAX-a->cpu&&p->length<=UINT64_MAX-a->cpu-p->offset&&p->offset<=UINT64_MAX-a->gpu&&p->length<=UINT64_MAX-a->gpu-p->offset;}
 static Live* Find(Arena* a,Live* key){unsigned n=0;for(auto p=a->live;p;p=p->next){if(++n>16384){SlmHooks::Fault(55);return nullptr;}if(p==key)return p;}return nullptr;}
-static void Retire(Slice& s){if(s.charged)SlmHooks::Withdraw(s.bytes);SlmHooks::Note(15,(uintptr_t)s.record,s.serial,s.bytes,0);s={};}
+static void Retire(Slice& s){if(s.charged)SlmHooks::Withdraw(s.bytes);SlmHooks::Note(15,(uintptr_t)s.record,s.serial,s.charged?s.bytes:0,0);s={};}
 static void Sync(){
  if(!Held()){SlmHooks::Fault(54);return;}
  for(auto& s:slices)if(s.record){
