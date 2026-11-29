@@ -19,7 +19,14 @@ def destination(delivery):
  pkg=json.loads((root/'package.json').read_text());checked(root,pkg['files'])
  require(pkg['commit'].startswith('7469f700'),'capture implementation provenance')
  identity=re.search(r'T8_CACHE_ID "([a-f0-9]{64})"',(root/'89-cache-identity.h').read_text())[1]
- return dict(build=d['identity'],cache=identity,decoder=root/'t985-decode',profile_bytes=60,delivery_sha256=sha(delivery),fixture=False)
+ decoder=root/'t985-decode'
+ if binding_path:=os.environ.get('T985_DECODER_BINDING'):
+  binding=json.loads(Path(binding_path).read_text());decoder=Path(binding['decoder'])
+  require(binding['delivery_sha256']==sha(delivery),'decoder destination receipt mismatch')
+  require(binding['decoder_sha256']==sha(decoder),'decoder binary mismatch')
+  require(binding['source_sha256']==sha(Path(__file__).with_name('decode.cpp')),'decoder source mismatch')
+  require(binding['full_vector_equality'] and binding['cursor_equality'],'decoder comparison policy')
+ return dict(build=d['identity'],cache=identity,decoder=decoder,profile_bytes=60,delivery_sha256=sha(delivery),fixture=False)
 def load(folder,target,run,capture_id):
  require(__debug__,"validator requires Python without -O");folder=Path(folder);require(folder.name==capture_id and re.fullmatch(r'shader-input-[0-9]+',capture_id),'capture_id mismatch');require(int(capture_id.rsplit('-',1)[1])<128,'capture count limit')
  require(run and target['build'] and target['cache'],'explicit destination/run required')

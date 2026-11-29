@@ -38,10 +38,11 @@ int main(int argc,char**argv) {try {
  // reconstructed allocation, contents AND consumed length; never strip padding.
  const auto input_end=ar.CurrPtr();
  const auto output_end=encoded.CurrPtr();
+ const size_t consumed=input_end-input_begin;
  auto roundtrip=encoded.TakeOff();
  const size_t written=output_end-roundtrip.data();
  // Archive does not expose its base; preserve it before parsing instead.
- if(size_t(input_end-input_begin)!=written||roundtrip!=data) {
+ if(consumed!=written||roundtrip!=data) {
   std::cerr<<"roundtrip sizes input="<<data.size()<<" output="<<roundtrip.size()<<" eof="<<ar.IsEoS()<<" differences:";
   unsigned count=0;for(size_t i=0;i<std::min(data.size(),roundtrip.size());++i)if(data[i]!=roundtrip[i]){if(count++<16)std::cerr<<" "<<i<<":"<<unsigned(data[i])<<"->"<<unsigned(roundtrip[i]);}
   std::cerr<<" count="<<count<<std::endl;throw std::runtime_error("serializer roundtrip mismatch");
