@@ -318,20 +318,21 @@ void lift_overlay_get_hud_lines(char *dst,size_t n) {
   if(!lift_instrumentation_full())snprintf(dst,n,"Menu rapido\nFPS %.1f %.1fms\nN/D: ligera",frame?1e9/(double)frame:0.0,frame/1e6);
   if(!frame)snprintf(dst,n,"Menu rapido\npreparando ventana%s",lift_instrumentation_full()?"":"\nN/D: ligera");
   unsigned sel=__atomic_load_n(&g_selected,__ATOMIC_RELAXED), sub=__atomic_load_n(&g_submenu,__ATOMIC_RELAXED); char rows[12][128]={{0}};
-  if(!sub){snprintf(rows[0],128,"Monitor < %s >",mode==0?"Oculto":mode==1?"Basico":"Completo");snprintf(rows[1],128,"Energia < %s > rc %08x",apm==0?"Normal":apm==1?"Alto":"Carga",rc);snprintf(rows[2],128,"Limite FPS < %u >",fps);snprintf(rows[3],128,"Marcar tramo [A]");snprintf(rows[4],128,"Avanzado >");snprintf(rows[5],128,"Por defecto [A]");}
-  else {static const char *names[]={"Espera GPU","Control texturas","Refresco compute","Limpieza memoria","Shaders color","Volcar informe [A]"};for(unsigned i=0;i<6;i++){char val[96]={0};if(i<5 && lift_overlay_diagnostic_line)lift_overlay_diagnostic_line(i,val,sizeof val);snprintf(rows[i],128,"%s %s",names[i],val);}}
-  if(sub && !lift_instrumentation_full())snprintf(rows[5],128,"Volcar informe: requiere Completa");
-  if(sub)snprintf(rows[6],128,"Refresco del monitor < %s s >",lift_overlay_refresh_ms()==500?"0,5":lift_overlay_refresh_ms()==2000?"2":"1");
-  if(sub){char val[96]={0};if(lift_overlay_diagnostic_line)lift_overlay_diagnostic_line(7,val,sizeof val);snprintf(rows[7],128,"Capturar progreso GPU [A] %s",val);}
-  if(sub && !lift_instrumentation_full())snprintf(rows[7],128,"Progreso GPU: requiere Completa");
+  if(!sub){snprintf(rows[0],128,"Presentacion: Monitor < %s >",mode==0?"Oculto":mode==1?"Basico":"Completo");snprintf(rows[1],128,"Rendimiento: Energia < %s > rc %08x",apm==0?"Normal":apm==1?"Alto":"Carga",rc);snprintf(rows[2],128,"Rendimiento: Limite FPS < %u >",fps);snprintf(rows[3],128,"Diagnostico: Marcar tramo [A]");snprintf(rows[4],128,"Configuracion: Avanzado >");snprintf(rows[5],128,"Acciones: Por defecto [A]");}
+  else {static const char *names[]={"GPU: Espera", "Texturas: Control", "Compute: Refresco", "Memoria: Limpieza", "Shaders: Color", "Informes: Volcar [A]"};for(unsigned i=0;i<6;i++){char val[96]={0};if(i<5 && lift_overlay_diagnostic_line)lift_overlay_diagnostic_line(i,val,sizeof val);snprintf(rows[i],128,"%s %s",names[i],val);}}
+  if(sub && !lift_instrumentation_full())snprintf(rows[5],128,"Informes: Volcar [A]");
+  if(sub)snprintf(rows[6],128,"Monitor: Refresco < %s s >",lift_overlay_refresh_ms()==500?"0,5":lift_overlay_refresh_ms()==2000?"2":"1");
+  if(sub){char val[96]={0};if(lift_overlay_diagnostic_line)lift_overlay_diagnostic_line(7,val,sizeof val);snprintf(rows[7],128,"GPU: Capturar progreso [A] %s",val);}
+  if(sub && !lift_instrumentation_full())snprintf(rows[7],128,"GPU: Capturar progreso [A]");
   if(sub && lift_overlay_diagnostic_line)lift_overlay_diagnostic_line(8,rows[8],128);
   if(sub && lift_overlay_diagnostic_line)lift_overlay_diagnostic_line(9,rows[9],128);
-  if(sub)lift_overlay_resolution_line(rows[10],128,__atomic_load_n(&g_resolution_pending,__ATOMIC_ACQUIRE),g_resolution_applied);
-  if(sub)snprintf(rows[11],128,"Instrumentacion < %s >",lift_instrumentation_full()?"Completa":"Ligera (audio activo)");
+  if(sub){char resolution[128]={0};lift_overlay_resolution_line(resolution,sizeof resolution,__atomic_load_n(&g_resolution_pending,__ATOMIC_ACQUIRE),g_resolution_applied);snprintf(rows[10],128,"Pantalla: %s",resolution);}
+  if(sub)snprintf(rows[11],128,"Instrumentacion: < %s >",lift_instrumentation_full()?"Completa":"Ligera (audio activo)");
   size_t used=strlen(dst);if(used<n)snprintf(dst+used,n-used,"\n%s",sub?"Avanzado":"Opciones");
   for(unsigned i=0;i<(sub?12u:6u);i++){used=strlen(dst);if(used<n)snprintf(dst+used,n-used,"\n%c %s",sel==i?'>':' ',rows[i]);}
-  if(__atomic_load_n(&g_config_save_error,__ATOMIC_ACQUIRE)){used=strlen(dst);if(used<n)snprintf(dst+used,n-used,"\nERROR config no guardada; reintente cambio");}
-  if(sub && __atomic_load_n(&g_resolution_error,__ATOMIC_ACQUIRE)){used=strlen(dst);if(used<n)snprintf(dst+used,n-used,"\nERROR perfil rechazado; ver log");}
+  if(__atomic_load_n(&g_config_save_error,__ATOMIC_ACQUIRE)){used=strlen(dst);if(used<n)snprintf(dst+used,n-used,"\nAVISO: config no guardada; reintente");}
+  if(sub && __atomic_load_n(&g_resolution_pending,__ATOMIC_ACQUIRE)!=g_resolution_applied){used=strlen(dst);if(used<n)snprintf(dst+used,n-used,"\nAVISO: perfil cambia al reiniciar");}
+  if(sub && __atomic_load_n(&g_resolution_error,__ATOMIC_ACQUIRE)){used=strlen(dst);if(used<n)snprintf(dst+used,n-used,"\nAVISO: perfil rechazado; ver log");}
  }
 }
 void lift_overlay_sample_system(void) {
