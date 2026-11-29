@@ -1,0 +1,139 @@
+T1149 (calentamiento de memoria privada): isolated probe over exact NRO 96
+
+Purpose and release boundary
+This candidate always exits before the guest, including a successful warmup.
+It adds no renderer and does not replace libouncevk.a. This is the authorized
+physical evidence probe, NOT an accepted DeviceLost workaround or performance gain.
+The complete E2 NRO needs review before a physical run. Missing evidence aborts;
+no fallback shader, retry, larger array, relaxed native gate or guest launch.
+
+Reproduce in /home/icasula/e3-t1149
+ python3 tests/t1149/run.py out/tests-new
+ python3 tests/t1149/build.py out/candidate-new
+Host shader tools: T1147_TOOLS=/home/icasula/e3-t1147/out/tools/root/usr/bin.
+The build verifies the exact 96 input receipt, driver SHA256 and six machine-code
+sections supporting the outside observer's ABI. It leaves the driver unchanged.
+The receipt lists all 189 library members: only vk_instance.cpp.o changes versus
+96; t1149_hooks.o, t1149_native.o and t1149_wrappers.o are added. CPU objects stay.
+
+E2 composition, exclusively in integration/me1
+1. Use exact out/t1144 96, library SHA256
+   32e02a5591455f5d0cec3d8425ab0f44d760f68a3b53507627bea2159f6753c0.
+2. Replace libshadps4_videocore_sw2.a with candidate library and the existing
+   ouncevk_channel_tap.o with the separately supplied candidate object.
+   The latter adds guards under ME1_T1149_SLM_PROBE. Removing these conditional
+   blocks reproduces the exact 96 channel diagnostic source, checked by tests.
+3. Preserve libouncevk.a SHA256
+   7e2643ffa1db263cae45ae3d3568fbab40e6ecd25838351035a622f1b583d15e.
+   Keep existing --wrap=nvIoctl and --wrap=nvIoctl2 and add
+   --wrap=malloc --wrap=calloc --wrap=realloc --wrap=aligned_alloc --wrap=free
+   --wrap=nvIoctl3. Do NOT add a second nvIoctl2 wrapper: the channel tap owns it.
+   Require exactly one definition of each wrapper in the final ELF; audit that
+   driver calls reach the wrappers and that the original callbacks/IPC remain.
+4. Link cleanly, check_nro, confirm all unchanged input hashes and the driver;
+   deliver the complete candidate for review. Do not mix CPU/C++ experiments.
+   The source embeds optimized SPIR-V generated/verified in T1147; hashes:
+   A 91750f937834aa7f1a9862e84cf06ffc98878d84e0971cd74243c24ee38f43d7
+   B c24d6ddc39018b01dbc80b22a91dfb8e508dec5bd4806a900fe300475a627431
+
+Frozen experiment and files
+Before launch, write exactly A or B, optionally followed by LF, to
+sdmc:/switch/me1-slm-arm.txt. Missing/invalid selection exits before guest.
+Freeze occurs in device creation, before shader compilation; it is never reread.
+Both arms enable pipeline executable info, disable Mesa disk shader cache before
+device creation, create both pipelines A then B with an empty VkPipelineCache,
+and create identical buffers/descriptors/command pools. They share the renderer's
+actual device, queue and queue family. A binds only control, B only private.
+One group of 32 lanes; B has 64 uints/lane and 128 data-dependent iterations.
+No shared-memory substitute. Each lane's output and seed preservation are checked.
+Native stats require A SLM=0 and B SLM>0 in BOTH runs. NAK assembly must exist;
+B must contain local load and store instructions. The actual submitted QMD must
+be Ampere 3.0, with local bytes equal to align(native SLM,16), high bytes zero.
+The observer copies QMD and selected native program bytes BEFORE IPC, using the
+native instruction count * 16. The actual SLM VA and per-TPC register values must
+match the CPU backing snapshot; B's backing must be positive and bounded.
+Lack of any required mapping or unknown command encoding fails closed.
+
+Outputs are in the existing lift_session build/run directory, never reused:
+ me1-slm.log, me1-slm-control.nak, me1-slm-private.nak, me1-slm-native.bin.
+The log carries build/run identity, selection, baseline backing, bound backing,
+returned Vulkan results, submit/wait entry, CPU observer events and QMD words.
+Event kinds: 1 admission refused, 2 CPU allocation, 3 CPU free, 4 GPU allocator
+result, 5 parsed submission attempt (not acceptance), 6 pre-submit QMD copy,
+7 logical GPU free, 8 returned submit ioctl result. None confirms GPU completion;
+only the persisted successful final Vulkan fence wait does so.
+A successful file ends with complete error=0 and PROBE_ONLY guest_started=0.
+Collect the ENTIRE session with existing CPU diagnostics; partial files are not
+success. A failed run may deliberately lack assembly/program/output files.
+After DeviceLost only saved CPU events and pre-submit copies are persisted.
+
+Budget and abort coverage
+A 32 MiB conservative combined budget starts before probe resources/compilation.
+It includes 4 MiB fixed for observer arrays/code/stack allowance, live allocations
+through malloc/calloc/realloc/aligned_alloc (requested bytes plus >=64 B rounding
+allowance), and live ordinary GPU memory/VA reservations rounded to 8 KiB.
+Logical GPU reservations and new physical segments are deliberately double-counted.
+The latter go through the driver's external malloc, including 16 MiB pools and
+placement slack. All admission happens BEFORE the real allocator callback.
+Realloc charges both old and new until the call succeeds. Frees are observed
+AFTER the real free and do not advance retirement or change driver references.
+Baseline allocations are not subtracted from the window when freed.
+The known preguest path is ordinary allocations on an existing device/context;
+new tiled allocations, imports or contexts during the window are unsupported
+and refused BEFORE invoking their callbacks. A missing mapping never triggers
+new map, invalidate, cache work or a lifetime extension.
+Every callback failure and budget/table/parse failure is sticky. This catches
+nvk_cmd_bind_shaders ignoring ensure_slm's result. IPC submission is vetoed after
+failure regardless of the Vulkan return value. Any observed ioctl failure is sticky too. Unknown ioctl2 requests or an
+alternate submit ioctl route are refused during the window. Health diagnostics
+remain in the original channel wrapper after real IPC failures.
+Success uses the common final fence and output invalidate. Timeout is 5 seconds
+IF Vulkan returns; it cannot bound an ioctl/API call that never returns. External
+watchdog: end an unresponsive probe, preserve the last durable boundary, do not
+claim completion or inspect GPU memory. No wait-idle/driver cleanup on failure.
+
+Outside-driver hook ABI and lifetime
+Only the existing nvkmd device's callback pointer is redirected to a static clone;
+the original callbacks run unchanged except when admission fails. No driver text,
+archive, memory ops, refcounts, retirement, GPU barriers or waits are patched.
+Install occurs at the completed Instance initialization boundary, without guest
+threads or concurrent Vulkan entry points. Baseline native geometry is copied to
+a CPU shadow there; later submit parsing does not traverse mutable driver lists.
+Parser state is separate per observed channel (8 maximum). Concurrent parser
+entry is unsupported and vetoed, never serialized into additional GPU ordering.
+Normal allocations update the shadow and actual free removes it. Geometry uses
+the EXACT verified 06d7dbdf native layouts, not a portable Vulkan contract; another
+driver/ABI requires a new audited observer. GPU-cached/unknown/chunked layouts
+are not read speculatively. Callbacks are restored only after successful fence
+and resource cleanup. On failure the sticky guards remain active through CPU
+evidence persistence until process exit; evidence descriptors are preopened.
+
+Overhead and validation limits
+Observer callbacks allocate no memory, take one CPU ledger lock and append bounded
+CPU events. The parser inspects existing command words; it emits no GPU work.
+The same hooks and gates run in A/B. After Stop wrappers forward via one active
+check. The log reports hooks_ticks (31.25 MHz) for ledger/parser critical sections;
+this is a LOWER BOUND on hook CPU cost, excluding wrapper prologues and disk fsync.
+Host-only paired malloc/free trials are in tests/result.json; they are not Switch
+or guest-performance measurements. Full probe wall time includes compilation,
+API capture, logging, sync and the workload. Native total overhead remains to be
+measured by the reviewed physical probe; no claim of negligible overhead.
+Host validation covers sanitizer fixtures, real allocator wrappers, pre-admission
+budget rejection, silent backend failure, bad QMD/VA, missing/freed mappings,
+CPU copy persistence inputs, Vulkan shader results and OOM/loss/timeout/wrong
+output fail-stop. Fixtures are NOT physical SLM evidence. No native acceptance
+or full-NRO link is asserted by the producer library.
+
+Physical AB/BA after complete candidate review
+Use the SAME NRO for AB and BA; fully exit/restart each of the four runs.
+Restore identical initial app/renderer/pipeline cache snapshots (or absence),
+including cache file hashes, before EVERY run. Mesa disk shader cache is disabled
+in both. Do not let a preceding run populate the next one's initial cache.
+Keep resolution, CPU instrumentation, diagnostic activators and all settings equal
+to 96 and equal across A/B; only the frozen arm file differs.
+Check native gates, budgets, correct output and final CPU wait success for every
+run. Compare initial backing and native compilation identities across arms.
+Any OOM, DeviceLost, timeout, wrong output or unsupported/missing evidence ends
+this fixed-size experiment; no retries, size escalation or guest launch.
+Review the native instruction dump/program/QMD/backing correlation before calling
+the SLM warming hypothesis tested. A passing probe does not fix DeviceLost.

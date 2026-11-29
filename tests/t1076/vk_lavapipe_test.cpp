@@ -7,6 +7,7 @@
 VULKAN_HPP_DEFAULT_DISPATCH_LOADER_DYNAMIC_STORAGE
 
 #include "t1076_vk.h"
+#include "t1141_wait.h"
 
 #include <cstdlib>
 #include <string>
@@ -48,6 +49,9 @@ int main(int argc, char** argv) {
     vk::PhysicalDeviceVulkan13Features f13{};
     f13.synchronization2 = VK_TRUE;
     vk::DeviceCreateInfo dci{{}, qci};
+    vk::PhysicalDeviceTimelineSemaphoreFeatures timeline_feature{};
+    timeline_feature.timelineSemaphore = VK_TRUE;
+    f13.pNext = &timeline_feature;
     dci.pNext = &f13;
     vk::Device dev = phys.createDevice(dci);
     VULKAN_HPP_DEFAULT_DISPATCHER.init(dev);
@@ -100,7 +104,7 @@ int main(int argc, char** argv) {
     CHECK(d.find("marker_valid=1") != std::string::npos);
     CHECK(d.find("T1076_CONFIRMED none=1") != std::string::npos);
     CHECK(d.find("in_flight=50") != std::string::npos);
-    CHECK(d.find("T1076_WINDOW_TRUNCATED shown=24 in_flight=50") != std::string::npos);
+    CHECK(d.find("role=window id=1:50 status=ok") != std::string::npos);
 
     // 2. submit and wait: the host-coherent marker must read 50 without any extra invalidate
     vk::CommandBuffer raw = cmd;
@@ -133,6 +137,44 @@ int main(int argc, char** argv) {
     queue.submit(si);
     queue.waitIdle();
     CHECK(T1076::g_ring.Confirmed() == 60);
+
+    vk::SemaphoreTypeCreateInfo type{vk::SemaphoreType::eTimeline,0};
+    vk::SemaphoreCreateInfo sci{};
+    sci.pNext = &type;
+    auto timeline = dev.createSemaphore(sci);
+    const uint32_t id = T1141::Next();
+    std::string journal;
+    for (unsigned phase = 1; phase <= 3; ++phase) {
+        auto cb = dev.allocateCommandBuffers({pool, vk::CommandBufferLevel::ePrimary, 1})[0];
+        cb.begin(vk::CommandBufferBeginInfo{});
+        if (phase == T1141::Preparation) {
+            T1076::EmitMarker(VkCommandBuffer(cb),61); // actual transfer in preparation
+        } else if (phase == T1141::Dispatch) {
+            CHECK(journal.find("phase=preparation event=returned tick=2 result_available=1 result=0") != journal.npos);
+            cb.bindPipeline(vk::PipelineBindPoint::eCompute, pipe);
+            cb.dispatch(4,1,1);
+        }
+        cb.end();
+        const uint64_t tick = phase;
+        T1141::Drain(id,T1141::Phase(phase),
+            [&](const char* data,size_t n) { journal.append(data,n); return true; },
+            [&] {
+                vk::TimelineSemaphoreSubmitInfo value{};
+                value.setSignalSemaphoreValues(tick);
+                vk::SubmitInfo submit{};
+                submit.pNext = &value;
+                submit.setCommandBuffers(cb).setSignalSemaphores(timeline);
+                queue.submit(submit);
+                return tick;
+            },
+            [&](uint64_t target) {
+                vk::SemaphoreWaitInfo wait{};
+                wait.setSemaphores(timeline).setValues(target);
+                return int(dev.waitSemaphores(&wait,UINT64_MAX));
+            }, [](const char*,int32_t) { std::abort(); });
+    }
+    CHECK(T1141::durable_success.load() == 7);
+    dev.destroySemaphore(timeline);
 
     dev.destroy();
     inst.destroy();
