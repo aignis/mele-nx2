@@ -99,6 +99,11 @@ inline int32_t Dist(uint32_t a, uint32_t b) { return static_cast<int32_t>(a - b)
 
 class Recorder {
 public:
+    // User-provided on purpose: with a constexpr constructor the compiler would
+    // emit the 1 MiB of zeroed atomics into .data (bigger NRO); a dynamic
+    // initialisation keeps `g_ring` in .bss exactly as before the atomic rows.
+    Recorder() noexcept {}
+
     Row rows[Capacity];
     Marker* marker = nullptr;          // set by Attach
     uint32_t gen = 0;
