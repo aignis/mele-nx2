@@ -43,8 +43,6 @@ void lift_overlay_get_hud_lines(char *dst, size_t size);
 unsigned lift_overlay_hud_mode(void);
 unsigned lift_overlay_revision(void);
 unsigned lift_overlay_selected_row(void);
-unsigned lift_overlay_menu_count(unsigned submenu);
-unsigned lift_overlay_menu_row(unsigned submenu,unsigned position,unsigned *id,unsigned *navigable);
 unsigned lift_overlay_is_open(void);
 uint64_t lift_overlay_clk_gpu_mhz(void);
 unsigned lift_overlay_apm_mode(void);
