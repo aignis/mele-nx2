@@ -37,11 +37,12 @@ constexpr unsigned MaxRes = 8;
 constexpr unsigned WindowRows = 128;
 constexpr uint32_t Magic = 0x36373154u;  // "T176"
 
-enum Kind : uint32_t { KindNone = 0, KindDispatch = 1, KindDispatchIndirect = 2, KindRenderPass = 3 };
+enum Kind : uint32_t { KindNone = 0, KindDispatch = 1, KindDispatchIndirect = 2, KindRenderPass = 3, KindDispatchReady = 4 };
 
 inline const char* KindName(uint32_t k) {
     switch (k) {
     case KindDispatch: return "dispatch";
+    case KindDispatchReady: return "dispatch_ready";
     case KindDispatchIndirect: return "dispatch_indirect";
     case KindRenderPass: return "render_pass";
     default: return "unknown";
@@ -204,7 +205,7 @@ inline int FormatRow(char* out, size_t cap, const char* tag, const Recorder& rec
         used += size_t(n);
     }
     char push[80]{};
-    if (op.kind == KindDispatch && op.cs == T1125::Target) {
+    if ((op.kind == KindDispatch || op.kind == KindDispatchReady) && op.cs == T1125::Target) {
         std::snprintf(push, sizeof(push), " ud6=%u adjust=%u,%u,%u", op.ud0,
                       op.offsets[0], op.offsets[1], op.offsets[2]);
     }

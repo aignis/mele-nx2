@@ -128,8 +128,14 @@ def patch_rasterizer(path):
     disp = ('    cmdbuf.dispatch(cs_program.dim_x, cs_program.dim_y, cs_program.dim_z);\n'
             '    if (T487::Active()) T487::EndCompute(scheduler);\n'
             '    T577Mark(scheduler,0,pipeline->GetStage(Shader::LogicalStage::Compute).pgm_hash);\n')
-    t = sub1(t, disp, disp + '    { const uint32_t d1076[3] = {cs_program.dim_x, cs_program.dim_y, cs_program.dim_z}; '
-                             'T1076Op(scheduler, 1, pipeline->GetStage(Shader::LogicalStage::Compute).pgm_hash, d1076, buffer_infos.data(), unsigned(buffer_infos.size()), push_data.ud_regs.data(), push_data.buf_offsets.data()); }\n')
+    marker = ('    auto mark_dispatch = [&](uint32_t kind) {\n'
+              '        const uint32_t dim[] = {cs_program.dim_x, cs_program.dim_y, cs_program.dim_z};\n'
+              '        T1076Op(scheduler, kind, cs.pgm_hash, dim, buffer_infos.data(), unsigned(buffer_infos.size()), '
+              'push_data.ud_regs.data(), push_data.buf_offsets.data());\n    };\n')
+    issue, after = disp.split('    if (T487::Active())', 1)
+    t = sub1(t, disp, marker + '    if (isolate) mark_dispatch(4); // dispatch_ready\n' + issue +
+             '    if (isolate) mark_dispatch(1); // before optional post-dispatch instrumentation\n' +
+             '    if (T487::Active())' + after + '    if (!isolate) mark_dispatch(1);\n')
     ind = ('    cmdbuf.dispatchIndirect(buffer->Handle(), base);\n'
            '    if (T487::Active()) T487::EndCompute(scheduler);\n'
            '    T577Mark(scheduler,0,pipeline->GetStage(Shader::LogicalStage::Compute).pgm_hash);\n')
@@ -143,7 +149,8 @@ def patch_rasterizer(path):
     end = t.index('    ResetBindings();', start) + len('    ResetBindings();')
     body = t[start:end]
     assert body.count('cmdbuf.dispatch(') == 1 and body.count('T1076Op(') == 1
-    t = (t[:start] + '    T1125::Dispatch(cs.pgm_hash == T1125::Target && T1125Enabled(scheduler),\n'
+    t = (t[:start] + '    const bool isolate = cs.pgm_hash == T1125::Target && T1125Enabled(scheduler);\n'
+         '    T1125::Dispatch(isolate,\n'
          '        [&] { T1132::CheckpointAndFinish(lift_session_fatal_write, [&] { scheduler.Finish(); }); }, [&] {\n' +
          '\n'.join('        ' + line if line else '' for line in body.splitlines()) +
          '\n        });' + t[end:])

@@ -107,10 +107,19 @@ nro90 = json.loads(Path('/mnt/v/masseffect/me1-sw2/out/t1098/input-receipt.json'
 assert nro90['source_commit'].startswith('236bec68')
 assert set(members) == set(nro90['members'])
 assert {n for n,h in members.items() if h != nro90['members'][n]} == set(changed)
+nro94 = json.loads(Path('/mnt/v/masseffect/me1-sw2/out/t1135/input-receipt.json').read_text())
+assert nro94['source_commit'].startswith('5540155b')
+assert set(members) == set(nro94['members'])
+assert {n for n,h in members.items() if h != nro94['members'][n]} == set(changed)
+old_tree = Path('/home/icasula/e3-t1132/out/final/tree')
+source_delta = [d for d in delta if sha(old_tree/d) != sha(tree/d)]
+assert set(source_delta) == {'video_core/renderer_vulkan/vk_rasterizer.cpp','t1076_breadcrumbs.h'}, source_delta
 receipt = dict(
+    nro94_input=nro94['source_commit'], nro94_library_sha256=nro94['library_sha256'],
+    nro94_changed_members=changed, nro94_source_delta=source_delta,
     nro90_input=nro90['source_commit'], nro90_library_sha256=nro90['library_sha256'],
     nro90_changed_members=changed, isolation_file='sdmc:/switch/me1-dispatch-isolate.enable',
-    task='T1125', source_commit=subprocess.run(['git', '-C', str(R), 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip(), base_commit='b1aba42c', base_library_sha256=sha(base_lib), library_sha256=sha(lib),
+    task='T1140', source_commit=subprocess.run(['git', '-C', str(R), 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip(), base_commit='b1aba42c', base_library_sha256=sha(base_lib), library_sha256=sha(lib),
     rebuilt=[n for n, _ in jobs], delta=delta, members=members,
     new_files={d: sha(tree / d) for d in delta},
     default_off=True, enable_file='sdmc:/switch/me1-breadcrumbs.enable',

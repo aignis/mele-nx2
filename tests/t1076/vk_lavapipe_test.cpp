@@ -134,6 +134,32 @@ int main(int argc, char** argv) {
     queue.waitIdle();
     CHECK(T1076::g_ring.Confirmed() == 60);
 
+    // Stop after the pre-dispatch marker, then submit the already-recorded
+    // target. This exercises both possible snapshots with real GPU writes.
+    T1076::Op target{};
+    target.cs = T1125::Target;
+    target.ud0 = 256;
+    target.dim[0] = 4; target.dim[1] = target.dim[2] = 1;
+    auto checkpoint = [&](bool ready) {
+        auto cb = dev.allocateCommandBuffers({pool, vk::CommandBufferLevel::ePrimary, 1})[0];
+        cb.begin(vk::CommandBufferBeginInfo{});
+        cb.bindPipeline(vk::PipelineBindPoint::eCompute, pipe);
+        target.kind = ready ? T1076::KindDispatchReady : T1076::KindDispatch;
+        if (!ready) cb.dispatch(4,1,1);
+        uint32_t seq;
+        CHECK(T1076::g_ring.Record(target, T1076::NowNs(), seq));
+        T1076::EmitMarker(VkCommandBuffer(cb), seq);
+        cb.end();
+        return cb;
+    };
+    auto before = checkpoint(true), after = checkpoint(false);
+    raw = before; queue.submit(si); queue.waitIdle();
+    d = DumpText();
+    CHECK(d.find("role=confirmed id=1:61 status=ok kind=dispatch_ready") != d.npos);
+    CHECK(d.find("role=window id=1:62 status=ok kind=dispatch ") != d.npos);
+    raw = after; queue.submit(si); queue.waitIdle();
+    CHECK(T1076::g_ring.Confirmed() == 62);
+
     dev.destroy();
     inst.destroy();
     if (g_fail) { std::fprintf(stderr, "T1076 vulkan test: %d failure(s)\n", g_fail); return 1; }
