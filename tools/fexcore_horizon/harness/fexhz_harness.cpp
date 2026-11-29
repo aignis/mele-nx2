@@ -8,6 +8,7 @@
 // self-modifying code (SMCChecks=none, no write protection), guest page faults, misaligned atomics, more than one guest
 // thread, syscalls, code caching.
 #include "fexhz_harness.h"
+#include "mov_config.h"
 #include "mov_segments.h"
 
 #include <FEXCore/Config/Config.h>
@@ -191,11 +192,17 @@ extern "C" int fexhz_run_mov(fexhz_log_fn log, void* user, fexhz_result* out) {
   Logf("guest window host=%p size=0x%llx code at guest 0x%llx (%zu bytes)", Window, (unsigned long long)kGuestWindow,
        (unsigned long long)kCodeAddress, sizeof(kMovCode));
 
-  FEXCore::Config::Initialize();
-  FEXCore::Config::Load();
-  FEXCore::Config::Set(FEXCore::Config::CONFIG_IS64BIT_MODE, "1");
-  FEXCore::Config::Set(FEXCore::Config::CONFIG_SMCCHECKS, "none"); // SMC is not supported on Horizon (no write faults)
-  FEXCore::Config::ReloadMetaLayer();
+  MovHarness::ConfigureCore();
+  if (!MovHarness::ValidCore()) {
+    Logf("FAIL core config is64=%d smc=%d", int(FEXCore::Config::Get_IS64BIT_MODE()()), int(FEXCore::Config::Get_SMCCHECKS()()));
+    FEXCore::Config::Shutdown();
+    LogMan::Throw::UnInstallHandler();
+    LogMan::Msg::UnInstallHandler();
+    free(Window);
+    FEXCore::GuestBase = 0;
+    return 1;
+  }
+  Logf("TRACE Config.ready is64=1 smc=none");
 
   const FEXCore::HostFeatures Features = MakeHostFeatures();
   auto CTX = FEXCore::Context::Context::CreateNewContext(Features);

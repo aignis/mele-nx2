@@ -49,7 +49,7 @@ CHECK="$(grep -E '^RESULT' "$PKG/check_nro.log" 2>/dev/null | head -1 || true)"
 cat > "$PKG/receipt.json" <<EOF
 {
   "name": "fexcore-horizon",
-  "task": "T1057",
+  "task": "T1057-R15",
   "port_commit": "$COMMIT",
   "port_tree_uncommitted_files": $DIRTY,
   "base_repo": "https://github.com/ke7in-zz/FEX",
