@@ -40,5 +40,5 @@ export HZ_DIR FEX_SRC OUT FORCE="${FORCE:-}"
 xargs -a "$jobs_file" -d '\n' -P "$JOBS" -I{} bash "$HZ_DIR/job.sh" {} || { echo "build failed"; exit 1; }
 
 rm -f "$OUT/libfexcore_horizon.a"
-"$A64/bin/aarch64-none-elf-ar" rcs "$OUT/libfexcore_horizon.a" $(cut -d'|' -f3 "$jobs_file" | tr '\n' ' ')
+"$A64/bin/aarch64-none-elf-ar" rcsD "$OUT/libfexcore_horizon.a" $(cut -d'|' -f3 "$jobs_file" | tr '\n' ' ')
 ls -l "$OUT/libfexcore_horizon.a"

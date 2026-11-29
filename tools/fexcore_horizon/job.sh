@@ -22,5 +22,5 @@ if [ -z "${FORCE:-}" ] && [ -f "$obj" ] && [ "$obj" -nt "$src" ] && [ "$obj" -nt
 s="${obj%.o}.s"
 "$cc" "${flags[@]}" "${EXTRA[@]}" -S -o "$s.raw" "$src" || { echo "COMPILE FAIL $src"; exit 1; }
 rewrite_tp "$s.raw" > "$s"
-"$cc" --target=aarch64-none-elf "$SW2_CPU" -c -o "$obj" "$s" || { echo "ASSEMBLE FAIL $src"; exit 1; }
+"$cc" --target=aarch64-none-elf "$SW2_CPU" "-fdebug-prefix-map=$OUT=/out" -c -o "$obj" "$s" || { echo "ASSEMBLE FAIL $src"; exit 1; }
 rm -f "$s.raw"
