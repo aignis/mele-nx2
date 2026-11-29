@@ -1,4 +1,4 @@
-"""Build destination83 shader compiler for the PC host; no renderer sources compiled."""
+"""Build effective destination shader compiler for the PC host; no renderer sources compiled."""
 from pathlib import Path
 import concurrent.futures,json,subprocess,sys,shutil,hashlib
 r=Path(__file__).resolve().parents[2];tree=Path(sys.argv[1]);o=Path(sys.argv[2]);o.mkdir(parents=True,exist_ok=False)
@@ -20,4 +20,4 @@ def run(job):
 (o/'commands.json').write_text(json.dumps(jobs,indent=2))
 with concurrent.futures.ThreadPoolExecutor(2) as pool:results=list(pool.map(run,jobs))
 (o/'results.json').write_text(json.dumps(results,indent=2));assert not any(rc for _,rc in results)
-print('PASS',len(jobs),'native destination83 shader objects; existing PC objects untouched',flush=True)
+print('PASS',len(jobs),'native effective destination shader objects; existing PC objects untouched',flush=True)

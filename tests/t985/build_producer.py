@@ -7,6 +7,7 @@ source=(tree/'video_core/renderer_vulkan/vk_pipeline_serialization.cpp').read_te
 (o/'shader_serializers.inc').write_text(source[start:end])
 base=r/'out/t73/pc-current';jobs=json.loads((base/'commands.json').read_text());_,cmd,cwd=next(j for j in jobs if j[0]=='shader_recompiler/recompiler.cpp');cmd=list(cmd)
 cmd[1:1]=['-ftrivial-auto-var-init=zero','-D__SWITCH__','-I'+str(tree),'-I'+str(o),'-include',str(tree/'t8_guest_memory.h'),'-ffunction-sections','-fdata-sections']
+if (tree/'compiler_destination.h').exists():cmd[1:1]=['-DT985_DESTINATION89']
 cmd[cmd.index('-c')+1]=str(entry);cmd[cmd.index('-o')+1]=str(o/'producer.o');cmd[cmd.index('-MF')+1]=str(o/'producer.d')
 with (o/'compile.log').open('w') as f:subprocess.run(cmd,cwd=cwd,check=True,stdout=f,stderr=subprocess.STDOUT)
 # General support only: fail-closed assertions, OS logging/path support and format tables.

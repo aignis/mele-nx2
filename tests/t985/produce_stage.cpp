@@ -12,7 +12,12 @@
 #include "shader_serializers.inc"
 #include "canonical_sampler.h"
 
-extern "C" const char* lift_session_build(){return "bf9c18d44d1ea0764d7712ab34a10a88";}
+#ifdef T985_DESTINATION89
+#include "compiler_destination.h"
+#else
+#define T985_BUILD "bf9c18d44d1ea0764d7712ab34a10a88"
+#endif
+extern "C" const char* lift_session_build(){return T985_BUILD;}
 void require(bool ok,const char* why){if(!ok)throw std::runtime_error(why);}
 std::vector<u8> raw(const char* path){std::ifstream f(path,std::ios::binary);require(bool(f),"open input");return {std::istreambuf_iterator<char>(f),{}};}
 
@@ -63,6 +68,10 @@ void PrepareFetchInputs(std::span<const u32> code,Shader::Info& info){
 }
 
 int main(int argc,char** argv){try {
+#ifdef T985_DESTINATION89
+ if(argc==2 && std::string(argv[1])=="--compiler-info"){std::cout<<T985_COMPILER_INFO<<std::endl;return 0;}
+ require(argc==4 && (std::string(argv[1])=="--coherent-check" || std::string(argv[1])=="--coherent"),"destination89 requires closed coherent inputs");
+#endif
  const bool load_only=argc==4 && std::string(argv[1])=="--coherent-check";
  coherent_capture=load_only || (argc==4 && std::string(argv[1])=="--coherent");
  require(coherent_capture || argc==5,"usage: produce-stage profile meta guest-code generation | --coherent prepared generation");
@@ -81,6 +90,10 @@ int main(int argc,char** argv){try {
  if(coherent_capture)profile=raw(profile_path.c_str());else require(T8::Cache::Read(profile_path,profile),"native83 Profile read");
  require(profile.size()==sizeof(Shader::Profile),"destination Profile size");
  if(coherent_capture)meta=raw(meta_path.c_str());else require(T8::Cache::Read(meta_path,meta),"native83 metadata");
+ // Profile has 20 bytes of u32 fields followed by 38 bools and tail padding.
+ // Validate raw bool encodings before constructing a C++ object.
+ static_assert(sizeof(Shader::Profile)==60);
+ for(size_t i=20;i<58;++i)require(profile[i]<=1,"incompatible Profile bool encoding");
  Shader::Profile target{};memcpy(&target,profile.data(),sizeof(target));
  Serialization::Archive ma{std::move(meta)};const auto* begin=ma.CurrPtr();Serialization::Reader mr{ma};
  u32 mv,bv;u64 ph,idx;mr.Read(mv);mr.Read(bv);mr.Read(ph);mr.Read(idx);
@@ -140,6 +153,6 @@ int main(int argc,char** argv){try {
  auto write=[&](const std::string& name,const void* ptr,size_t size){require(T8::Cache::Write(generation/name,ptr,size),"native Write failed");};
  char metaname[64],spvname[64],keyname[64];snprintf(metaname,sizeof(metaname),"0x%016llx.meta",(unsigned long long)ph);snprintf(spvname,sizeof(spvname),"0x%016llx_%llu.spv",(unsigned long long)info.pgm_hash,(unsigned long long)idx);snprintf(keyname,sizeof(keyname),"c_0x%016llx.key",(unsigned long long)ph);
  auto mb=generated_meta.TakeOff();write("profile.bin",&target,sizeof(target));write(metaname,mb.data(),mb.size());write(spvname,spv.data(),spv.size()*4);
- std::cout<<"generated one native83 graphics stage; SPIRV words="<<spv.size()<<" SRT witnessed reads="<<witness.size()<<std::endl;
+ std::cout<<"generated one destination-bound graphics stage; SPIRV words="<<spv.size()<<" SRT witnessed reads="<<witness.size()<<std::endl;
  return 0;
  }catch(const std::exception& e){std::cerr<<e.what()<<std::endl;return 1;}}

@@ -12,6 +12,7 @@ def checked(root,files):
   require(p.is_file() and p.stat().st_size==item['bytes'] and sha(p)==item['sha256'],'artifact hash: '+name)
 def destination(delivery):
  delivery=Path(delivery);root=delivery.parent;d=json.loads(delivery.read_text());checked(root,d['files'])
+ require(d['commit']=='b1aba42c29664212d72d11104eee72ca50011daa','destination commit mismatch')
  require(d['task']=='T1062' and d['input']=='7469f700','unsupported destination provenance')
  verification=json.loads((root/'89-input-verification.json').read_text())
  require(sha(root/'package.json')==verification['package_sha256'],'input package identity')
@@ -44,14 +45,14 @@ def load(folder,target,run,capture_id):
  for at in sorted(memory):
   if spans and at==spans[-1][0]+len(spans[-1][1]):spans[-1][1].append(memory[at])
   else:spans.append((at,bytearray([memory[at]])))
- return dict(result=result,code=code,ud=ud,profile=profile,meta=(folder/'meta478').read_bytes(),spans=spans,base=base,records=records,source=dict(capture_id=capture_id,build=build.decode(),run=run_bytes.decode(),cache_identity=identity.decode(),inputs_sha256=sha(folder/'inputs'),meta_sha256=sha(folder/'meta478'),delivery_sha256=target.get('delivery_sha256'),fixture=target.get('fixture',False)))
+ return dict(result=result,code=code,ud=ud,profile=profile,meta=(folder/'meta478').read_bytes(),spans=spans,base=base,records=records,source=dict(capture_directory=str(folder.resolve()),capture_id=capture_id,build=build.decode(),run=run_bytes.decode(),cache_identity=identity.decode(),inputs_sha256=sha(folder/'inputs'),meta_sha256=sha(folder/'meta478'),delivery_sha256=target.get('delivery_sha256'),fixture=target.get('fixture',False)))
 def prepare(folder,target,run,capture_id,out):
  x=load(folder,target,run,capture_id);out=Path(out);require(not out.exists(),'fresh output required');out.mkdir(parents=True)
  for name,key in [('code.bin','code'),('userdata.bin','ud'),('profile.raw','profile'),('meta478','meta')]: (out/name).write_bytes(x[key])
  packed=bytearray();rows=[]
  for at,data in x['spans']:rows.append(f'{at} {len(data)} {len(packed)}\n');packed.extend(data)
  (out/'memory.bin').write_bytes(packed);(out/'ranges.tsv').write_text(''.join(rows));(out/'base.txt').write_text(str(x['base'])+'\n')
- source=x['source']|dict(records=x['records'],scope='validated coherent input only; no regenerated variant, native.tsv, pipeline key or GPU validation')
+ source=x['source']|dict(profile_sha256=hashlib.sha256(x['profile']).hexdigest(),serializer_version=478,records=x['records'],scope='validated coherent input only; no regenerated variant, native.tsv, pipeline key or GPU validation')
  source['files']={p.name:dict(bytes=p.stat().st_size,sha256=sha(p)) for p in out.iterdir() if p.is_file()}
  (out/'capture.json').write_text(json.dumps(source,indent=2)+'\n');return source
 if __name__=='__main__':
