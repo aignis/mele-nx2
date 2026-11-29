@@ -31,3 +31,27 @@ s/^uint64_t me1_heap_top(void) { return heap_next; }/uint64_t me1_heap_top(void)
 # Runtime game root: retain the existing FIOS path normalization and caller buffer.
 s/const char \*root = ME1_HOST_ROOT;/extern const char *host_game_root(const char *); const char *root = host_game_root(ME1_HOST_ROOT);/
 /while (\*root \&\& n < cap - 1) buf\[n++\] = \*root++;/a\    if (n && n < cap - 1 && buf[n - 1] != '/') buf[n++] = '/';
+
+# Host-only canonical spelling from the existing FIOS index (T945).
+/static const char \*sh_hostpath(/i\
+/* Use the same normalized exact lookup as FIOS size/enumeration, but keep the\
+ * original filelist spelling for case-sensitive host filesystems. Unknown files\
+ * retain the existing host fallback; this never fabricates a successful open. */\
+static int fl_norm(const char *, char *, int, int);\
+static int fl_prefix(const char *, const char *, int);\
+static const char *fl_next_line(const char *);\
+extern const char filelist_start[], filelist_end[];\
+static const char *host_fios_spelling(const char *path, char *out, int cap) {\
+    char key[1024];\
+    int k = fl_norm(path, key, sizeof key, 0);\
+    if (k <= 0 || k >= cap) return path;\
+    for (const char *l = filelist_start; l && l < filelist_end && *l; l = fl_next_line(l)) {\
+        if (filelist_end - l > k && fl_prefix(l, key, k) && l[k] == '\t') {\
+            for (int i = 0; i < k; i++) out[i] = l[i];\
+            out[k] = 0;\
+            return out;\
+        }\
+    }\
+    return path;\
+}
+/static const char \*sh_hostpath(.*{/a\    char canonical[SH_PATH_MAX]; p = host_fios_spelling(p, canonical, sizeof canonical);
