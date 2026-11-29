@@ -19,18 +19,32 @@ extern void t8_diag_reset(void) __attribute__((weak));
 extern unsigned lift_overlay_diagnostic_count(void) __attribute__((weak));
 extern void lift_overlay_diagnostic_action(unsigned index,int delta) __attribute__((weak));
 extern void lift_overlay_diagnostic_line(unsigned index,char *dst,size_t size) __attribute__((weak));
+typedef struct { unsigned id; unsigned navigable; } OverlayMenuRow;
+static const OverlayMenuRow kPrincipalRows[]={{0,1},{1,1},{2,1},{3,1},{5,1},{4,1}};
+static const OverlayMenuRow kAdvancedRows[]={{0,1},{8,1},{9,1},{1,1},{3,1},{2,1},{7,1},{5,1},{6,1},{10,1},{11,1},{4,0}};
+static const OverlayMenuRow *overlay_menu_rows(unsigned submenu,size_t *count) { const OverlayMenuRow *rows=submenu?kAdvancedRows:kPrincipalRows; *count=submenu?(sizeof kAdvancedRows/sizeof *kAdvancedRows):(sizeof kPrincipalRows/sizeof *kPrincipalRows); return rows; }
+unsigned lift_overlay_menu_count(unsigned submenu) { return submenu ? (unsigned)(sizeof kAdvancedRows/sizeof *kAdvancedRows) : (unsigned)(sizeof kPrincipalRows/sizeof *kPrincipalRows); }
+unsigned lift_overlay_menu_row(unsigned submenu,unsigned position,unsigned *id,unsigned *navigable) { size_t count=0; const OverlayMenuRow *rows=overlay_menu_rows(submenu,&count); if(position>=count)return 0; if(id)*id=rows[position].id; if(navigable)*navigable=rows[position].navigable; return 1; }
+static unsigned overlay_menu_move(unsigned submenu,unsigned selected,int direction) {
+ size_t count=0; const OverlayMenuRow *rows=overlay_menu_rows(submenu,&count); size_t at=0;
+ for(size_t i=0;i<count;i++) if(rows[i].id==selected && rows[i].navigable) {at=i;break;}
+ if(selected==4 && submenu) at=direction>0?count-2:0;
+ for(size_t step=0;step<count;step++) {at=(direction>0)?(at+1)%count:(at+count-1)%count; if(rows[at].navigable)return rows[at].id;}
+ return selected;
+}
 void lift_overlay_init(LiftOverlay *s) { memset(s,0,sizeof(*s)); s->config.hud=1; s->config.fps=60; s->config.refresh_ms=1000; }
 uint32_t lift_overlay_input(LiftOverlay *s,uint32_t b,uint64_t now) {
  const uint32_t chord=OVERLAY_ZL|OVERLAY_ZR|OVERLAY_MINUS, nav=OVERLAY_UP|OVERLAY_DOWN|OVERLAY_LEFT|OVERLAY_RIGHT|OVERLAY_A|OVERLAY_B;
  uint32_t down=b & ~(uint32_t)s->previous; s->previous=b;
  if ((b&chord)==chord) { if (!s->chord_armed) { s->chord_start=now; s->chord_armed=1; } else if(s->chord_armed==1 && now>=s->chord_start && now-s->chord_start>=1000000000ull) { s->open=!s->open; s->chord_armed=2; } } else s->chord_armed=0;
  if(s->open) {
-  const unsigned count=s->submenu?12:6; if(s->selected>=count)s->selected=0;
+  size_t count=0; (void)overlay_menu_rows(s->submenu,&count);
   if(down&OVERLAY_B) { if(s->submenu){s->submenu=0;s->selected=4;} else s->open=0; }
   else {
-   if(down&OVERLAY_UP) s->selected=(s->selected+count-1)%count;
-   if(down&OVERLAY_DOWN) s->selected=(s->selected+1)%count;
-   if(!s->submenu && s->selected==4 && (down&(OVERLAY_A|OVERLAY_RIGHT))) {s->submenu=1;s->selected=0;}
+   unsigned action_selected=s->selected;
+   if(down&OVERLAY_UP) s->selected=overlay_menu_move(s->submenu,s->selected,-1);
+   if(down&OVERLAY_DOWN) s->selected=overlay_menu_move(s->submenu,s->selected,1);
+   if(!s->submenu && action_selected==4 && (down&(OVERLAY_A|OVERLAY_RIGHT))) {s->submenu=1;s->selected=0;}
    else if(down&(OVERLAY_LEFT|OVERLAY_RIGHT)) {
     int d=(down&OVERLAY_LEFT)?-1:1;
     if(s->submenu) {if(s->selected==11)s->config.instrumentation^=1; else if(s->selected==10)s->config.resolution^=1; else if(s->selected==6) { unsigned v=s->config.refresh_ms; s->config.refresh_ms=d>0?(v==500?1000:v==1000?2000:500):(v==2000?1000:v==1000?500:2000); } else if((s->selected<4 || s->selected==8 || s->selected==9) && lift_overlay_diagnostic_action)lift_overlay_diagnostic_action(s->selected,d);}
@@ -38,9 +52,9 @@ uint32_t lift_overlay_input(LiftOverlay *s,uint32_t b,uint64_t now) {
     else if(s->selected==1) s->config.apm=(s->config.apm+3+d)%3;
     else if(s->selected==2) { int fps=(int)s->config.fps+d*10; if(fps<30)fps=60; if(fps>60)fps=30; s->config.fps=(unsigned)fps; s->next_frame=0; }
    } else if(down&OVERLAY_A) {
-    if(s->submenu && (s->selected==5 || s->selected==7) && lift_overlay_diagnostic_action)lift_overlay_diagnostic_action(s->selected,1);
-    else if(!s->submenu && s->selected==3)s->marker++;
-    else if(!s->submenu && s->selected==5){s->config=(LiftOverlayConfig){1,0,60,1000,0,0};s->next_frame=0;if(t8_diag_reset)t8_diag_reset();}
+    if(s->submenu && (action_selected==5 || action_selected==7) && lift_overlay_diagnostic_action)lift_overlay_diagnostic_action(s->selected,1);
+    else if(!s->submenu && action_selected==3)s->marker++;
+    else if(!s->submenu && action_selected==5){s->config=(LiftOverlayConfig){1,0,60,1000,0,0};s->next_frame=0;if(t8_diag_reset)t8_diag_reset();}
    }
   }
   return b & ~nav;
@@ -318,18 +332,39 @@ void lift_overlay_get_hud_lines(char *dst,size_t n) {
   if(!lift_instrumentation_full())snprintf(dst,n,"Menu rapido\nFPS %.1f %.1fms\nN/D: ligera",frame?1e9/(double)frame:0.0,frame/1e6);
   if(!frame)snprintf(dst,n,"Menu rapido\npreparando ventana%s",lift_instrumentation_full()?"":"\nN/D: ligera");
   unsigned sel=__atomic_load_n(&g_selected,__ATOMIC_RELAXED), sub=__atomic_load_n(&g_submenu,__ATOMIC_RELAXED); char rows[12][128]={{0}};
-  if(!sub){snprintf(rows[0],128,"Presentacion: Monitor < %s >",mode==0?"Oculto":mode==1?"Basico":"Completo");snprintf(rows[1],128,"Rendimiento: Energia < %s > rc %08x",apm==0?"Normal":apm==1?"Alto":"Carga",rc);snprintf(rows[2],128,"Rendimiento: Limite FPS < %u >",fps);snprintf(rows[3],128,"Diagnostico: Marcar tramo [A]");snprintf(rows[4],128,"Configuracion: Avanzado >");snprintf(rows[5],128,"Acciones: Por defecto [A]");}
-  else {static const char *names[]={"GPU: Espera", "Texturas: Control", "Compute: Refresco", "Memoria: Limpieza", "Shaders: Color", "Informes: Volcar [A]"};for(unsigned i=0;i<6;i++){char val[96]={0};if(i<5 && lift_overlay_diagnostic_line)lift_overlay_diagnostic_line(i,val,sizeof val);snprintf(rows[i],128,"%s %s",names[i],val);}}
-  if(sub && !lift_instrumentation_full())snprintf(rows[5],128,"Informes: Volcar [A]");
-  if(sub)snprintf(rows[6],128,"Monitor: Refresco < %s s >",lift_overlay_refresh_ms()==500?"0,5":lift_overlay_refresh_ms()==2000?"2":"1");
-  if(sub){char val[96]={0};if(lift_overlay_diagnostic_line)lift_overlay_diagnostic_line(7,val,sizeof val);snprintf(rows[7],128,"GPU: Capturar progreso [A] %s",val);}
-  if(sub && !lift_instrumentation_full())snprintf(rows[7],128,"GPU: Capturar progreso [A]");
-  if(sub && lift_overlay_diagnostic_line){char val[96]={0};lift_overlay_diagnostic_line(8,val,sizeof val);snprintf(rows[8],128,"Sincronizacion: %s",val);}
-  if(sub && lift_overlay_diagnostic_line){char val[96]={0};lift_overlay_diagnostic_line(9,val,sizeof val);snprintf(rows[9],128,"Sincronizacion: %s",val);}
-  if(sub){unsigned pending=__atomic_load_n(&g_resolution_pending,__ATOMIC_ACQUIRE);snprintf(rows[10],128,"Pantalla: Resolucion < %s > arranque %s",pending?"720p fijo":"Original",g_resolution_applied?"720p fijo":"Original");}
-  if(sub)snprintf(rows[11],128,"Instrumentacion: < %s >",lift_instrumentation_full()?"Completa":"Ligera");
+  size_t menu_count=0; const OverlayMenuRow *menu_rows=overlay_menu_rows(sub,&menu_count);
+  for(size_t pos=0;pos<menu_count && pos<12;pos++) {
+   unsigned id=menu_rows[pos].id; char *row=rows[pos]; char val[96]={0};
+   if(sub && (id==0 || id==1 || id==2 || id==3 || id==8 || id==9) && lift_overlay_diagnostic_line) lift_overlay_diagnostic_line(id,val,sizeof val);
+   if(!sub) {
+    switch(id) {
+     case 0: snprintf(row,128,"Monitor < %s >",mode==0?"Oculto":mode==1?"Basico":"Completo"); break;
+     case 1: snprintf(row,128,"Energia < %s > rc %08x",apm==0?"Normal":apm==1?"Alto":"Carga",rc); break;
+     case 2: snprintf(row,128,"Limite FPS < %u >",fps); break;
+     case 3: snprintf(row,128,"Marcar tramo [A]"); break;
+     case 5: snprintf(row,128,"Por defecto [A]"); break;
+     default: snprintf(row,128,"Avanzado >"); break;
+    }
+   } else {
+    switch(id) {
+     case 0: snprintf(row,128,"Espera: %s",val); break;
+     case 1: snprintf(row,128,"Control texturas: %s",val); break;
+     case 2: snprintf(row,128,"Refresco compute: %s",val); break;
+     case 3: snprintf(row,128,"Limpieza memoria: %s",val); break;
+     case 5: snprintf(row,128,"Volcar informes [A]"); break;
+     case 6: snprintf(row,128,"Refresco monitor < %s s >",lift_overlay_refresh_ms()==500?"0,5":lift_overlay_refresh_ms()==2000?"2":"1"); break;
+     case 7: snprintf(row,128,"Capturar progreso [A] %s",lift_instrumentation_full()&&lift_overlay_diagnostic_line?val:""); break;
+     case 8: snprintf(row,128,"Color shaders: %s",val); break;
+     case 9: snprintf(row,128,"Sincronizacion: %s",val); break;
+     case 10: { unsigned pending=__atomic_load_n(&g_resolution_pending,__ATOMIC_ACQUIRE); snprintf(row,128,"Resolucion < %s > arranque %s",pending?"720p fijo":"Original",g_resolution_applied?"720p fijo":"Original"); break; }
+     case 11: snprintf(row,128,"Instrumentacion < %s >",lift_instrumentation_full()?"Completa":"Ligera"); break;
+     default: snprintf(row,128,"Perfil GPU (informativo)"); break;
+    }
+   }
+   if(!menu_rows[pos].navigable) { size_t l=strlen(row); if(l+7<128) snprintf(row+l,128-l," [INFO]"); }
+  }
   size_t used=strlen(dst);if(used<n)snprintf(dst+used,n-used,"\n%s",sub?"Avanzado":"Opciones");
-  for(unsigned i=0;i<(sub?12u:6u);i++){used=strlen(dst);if(used<n)snprintf(dst+used,n-used,"\n%c %s",sel==i?'>':' ',rows[i]);}
+  for(unsigned i=0;i<(sub?12u:6u);i++){used=strlen(dst);if(used<n)snprintf(dst+used,n-used,"\n%c %s",menu_rows[i].navigable && sel==menu_rows[i].id?'>':' ',rows[i]);}
   if(sub && !lift_instrumentation_full()){used=strlen(dst);if(used<n)snprintf(dst+used,n-used,"\nAVISO: informes y progreso requieren Completa");}
   if(__atomic_load_n(&g_config_save_error,__ATOMIC_ACQUIRE)){used=strlen(dst);if(used<n)snprintf(dst+used,n-used,"\nAVISO: config no guardada; reintente");}
   if(sub && __atomic_load_n(&g_resolution_pending,__ATOMIC_ACQUIRE)!=g_resolution_applied){used=strlen(dst);if(used<n)snprintf(dst+used,n-used,"\nAVISO: perfil cambia al reiniciar");}
