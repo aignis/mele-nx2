@@ -1,0 +1,13 @@
+from pathlib import Path
+import sys,json,hashlib,subprocess,shutil
+R=Path(__file__).resolve().parents[2];T=R/'tests/t1134';B=Path(sys.argv[1]).resolve();D=Path(sys.argv[2]).resolve();O=D.parent
+assert not subprocess.check_output(['git','-C',str(R),'status','--porcelain'],text=True).strip()
+commit=subprocess.check_output(['git','-C',str(R),'rev-parse','HEAD'],text=True).strip();P=O/commit[:8];P.mkdir(exist_ok=False)
+shutil.copytree(T,P/'sources');shutil.copytree(B,P/'build');shutil.copytree(D,P/'results')
+for n in ['summary.json','site-audit.json','candidate.disasm']:shutil.copyfile(O/n,P/n)
+subprocess.run(['git','-C',str(R),'bundle','create',str(P/'candidate.bundle'),'HEAD','^79246b6a'],check=True)
+subprocess.run(['git','-C',str(R),'diff','79246b6a','HEAD','--output='+str(P/'candidate.patch')],check=True)
+receipt=dict(task='T1134',description='ordered C++ accesses',commit=commit,branch='e1/t1134-ordered-access',base='79246b6a',production_changes=False,thor_only=True,new_nro=False,switch_promotion=False,authoritative_results='results/: six canonical corpora, stress and forced fallback stress, four equal-window comparisons with 128 warmup and 16 measured rounds each',equivalence='32 states, 4096 mutations, coverage 186/186, ordered writes, consumed fields and strict output roundtrips PASS; capability normal and forced OFF',model='Natural alignment plus HWCAP_LRCPC gates 14 sites; 3 original fixed DMB and 6 stack barriers retained. Volatile ASM, memory clobber, aliasing and unaligned fallback preserved.',stress='Two runs, capability ON/OFF. Total 3200000 publication handoffs, 32000000 tearing reads; zero publication or aligned-tearing errors. Unaligned tearing observed in current and candidate; full counts retained, not claimed fixed.',performance='Four serial Thor runs, CPU 5, measured frequency samples 2803200 kHz. Per-run candidate/current medians 0.811 to 0.848; candidate/ARM64 0.930 to 0.965. Local core only; no game/FPS extrapolation. No runs or rounds excluded.',reproduce=['python3 tests/t1134/build.py <new-build-name>','python3 tests/t1134/audit.py <absolute-build-path>','python3 tests/t1134/build_stress.py <absolute-build-path>','python3 tests/t1134/run.py <absolute-build-path> <new-result-name>','python3 tests/t1134/report.py <absolute-build-path> <absolute-result-path>'],artifacts={str(f.relative_to(P)):hashlib.sha256(f.read_bytes()).hexdigest() for f in P.rglob('*') if f.is_file()})
+(P/'receipt.json').write_text(json.dumps(receipt,indent=2)+'\n')
+for n,h in receipt['artifacts'].items():assert hashlib.sha256((P/n).read_bytes()).hexdigest()==h,n
+print('PACKAGE VERIFIED',P,'files',len(receipt['artifacts']))
