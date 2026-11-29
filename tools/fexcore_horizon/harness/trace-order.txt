@@ -1,5 +1,6 @@
 T1057, first cold mov.asm block, one guest thread
 
+Config.ready (is64=1 smc=none, verified after ReloadMetaLayer) -> InitCore
 Publish.begin role=dispatcher -> PUBLISH_RANGES_OK or fallback -> Publish.end
 CS.ready -> ExecuteThread.begin -> PreCompile -> Setup.begin -> Setup.end -> GenerateIR.begin -> GenerateIR.end
 CompileCode.begin (ARM64 backend) -> Publish.begin role=guest -> method result
