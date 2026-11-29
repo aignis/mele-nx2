@@ -1,6 +1,7 @@
 #define VK_NO_PROTOTYPES
 #include "trial.h"
 #include "hooks.h"
+#include "arena.h"
 #include "modules.h"
 #include "oracle.h"
 #include <cstdio>
@@ -228,6 +229,7 @@ void Run(VkInstance inst,VkPhysicalDevice phys,VkDevice dev,VkQueue queue,uint32
     Log("T1149 correct_output arm=%c\n",private_arm?'B':'A');
     vkDestroyFence(dev,fence,nullptr);vkDestroyCommandPool(dev,cmdpool,nullptr);vkDestroyDescriptorPool(dev,pool,nullptr);
     for(unsigned i=0;i<2;++i){vkDestroyPipeline(dev,pipelines[i],nullptr);vkDestroyShaderModule(dev,modules[i],nullptr);}vkDestroyPipelineCache(dev,cache,nullptr);vkDestroyPipelineLayout(dev,pipeline_layout,nullptr);vkDestroyDescriptorSetLayout(dev,layout,nullptr);vkUnmapMemory(dev,memory);vkDestroyBuffer(dev,buffer,nullptr);vkFreeMemory(dev,memory,nullptr);
+    SlmArena::Refresh();
     auto stats=SlmHooks::Read();SaveObservations();
     Log("T1149 complete arm=%c peak=%llu hooks_ticks=%llu events=%llu submits=%llu error=%d\n",private_arm?'B':'A',(unsigned long long)stats.peak,(unsigned long long)stats.ticks,(unsigned long long)stats.events,(unsigned long long)stats.submits,stats.error);
     if(stats.error)Abort("observer",stats.error);

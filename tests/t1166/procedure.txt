@@ -1,0 +1,86 @@
+T1166 (reservas directas de arena): producer and E2 recipe over exact98.
+
+Scope
+Driver archive is unchanged. A only; the existing B rejection is retained.
+No guest, no renderer replacement, no changes to synchronization or GPU waits.
+No NRO is composed by this task. CPU tests are not physical SLM evidence.
+
+Reproduce in this worktree
+python3 tests/t1166/run.py /absolute/new/test-output
+python3 tests/t1149/run.py /absolute/new/old-suite-output
+python3 tests/t1166/build.py /absolute/new/candidate-output
+Requires devkitA64, host C/C++ compiler, aarch64-linux-gnu-gcc, glibc ARM64
+headers/sysroot and qemu-aarch64-static. Original compile recipes and base98
+inputs must remain at the checked paths. First stage reconstructs the exact98
+observer from commit 41bae74f, then runs pinned composer/arena/tap with ASan/UBSan:
+36-byte phase-1 miss, two entries, no head/flush and zero real IPC.
+The ARM64 stage executes the exact driver allocator/composer sections, not a
+recompiled approximation. Only a TEST COPY has symbol visibility/initialization
+roots adjusted for Linux linking; checked instruction bytes remain identical.
+Linux owner/TLS and IPC are fixtures; production binding is checked independently
+against the real mem_free/owner lock/unlock code signatures and branch offsets.
+Guard pages catch any payload read crossing the rejected/freed slice boundaries.
+
+Coverage and admission
+The pinned relocation audit proves that all raw arena_alloc calls pass through
+arena_alloc_reclaimable. Its four callers are mem_create, batch_prepare_sources,
+owner_finish_flush and terminal_drain_at_exit. No address escape was found.
+Both live-record malloc sites are intercepted before real malloc and before any
+cursor/live_records mutation. The optional third malloc creates a free-list tail;
+it is CPU-accounted but never admitted as a live slice.
+A tail trampoline captures the caller SP/return PC unchanged. The entire pinned
+allocator instruction image, with linker branch relocations masked, identifies
+the two ABI-effective call sites; stack slots supply arena and requested size.
+Every new live record is charged its 4 KiB-rounded logical reservation before
+allocation, in addition to the existing conservative CPU/GPU accounting.
+Failure rolls back the unused reservation and retains the first sticky error.
+The complete observer image (text + data + BSS) is checked below its existing
+4 MiB fixed charge; CPU/GPU dynamic reservations are charged in addition.
+The maximum remains 33554432 bytes; it is never raised to make a test pass.
+
+Live records and lifetime
+Initialization freezes the known arenas, their generation and existing live
+record serials under the original owner lock; pre-window storage is not charged.
+New arenas, changed generations, unknown geometry and calls without owner
+serialization veto the probe. No full-arena mapping or size-based fallback exists.
+Every production read requires a still-live record, matching generation/serial,
+non-released state, CPU-accessible arena and contained range with overflow checks.
+The original owner's TLS holder/depth must match the current thread before any
+list traversal or payload read. The parser holds that existing lock through IPC.
+No driver list, refcount, retirement, memory ops, cache policy or wait is modified.
+Released records retire their logical charge at the next serialized observation,
+BEFORE the next reservation can be admitted. Generic frees outside that owner
+never inspect the direct ledger; they conservatively retain charges until refresh.
+The final successful resource cleanup refreshes under the original owner lock.
+Failure does not acquire driver locks or inspect GPU memory on the abort path.
+All four allocation call paths converge on the tested two-site admission gate.
+GPU-cached/non-host-mappable storage remains unsupported and vetoed.
+
+Diary additions, same bounded CPU event schema
+kind 12: a=zero-based GPFIFO index, b=GPU start, c=byte length; before resolution.
+kind 13: a=arena pointer, b=prospective serial, c=logical charge; pre-admission.
+kind 14: a=record pointer, b=serial, c=charge; real malloc returned successfully.
+kind 15: a=record pointer, b=serial, c=charge; record retired, credit withdrawn.
+kind 16: a=request VA, b=byte count, c=matching live serial; range accepted.
+Existing kind 10 gives resolution phase; correlate it with the preceding kind 12.
+All entries are CPU copies. No post-DeviceLost mapped read establishes progress.
+
+E2 composition after regression review
+Base: exact98 from out/t1161, producer base library from out/t1159-diagnosis.
+Replace library with this candidate; retain the exact98 ouncevk_channel_tap.o.
+Only hooks, wrappers and native objects change; t1149_arena.o is added.
+All other library members and all runtime objects stay byte-identical to98.
+Retain wrappers malloc, calloc, realloc, aligned_alloc, free, nvIoctl, nvIoctl2,
+nvIoctl3. The malloc wrapper remains a single definition, now with an AAPCS64
+SP/PC tail trampoline. Do not add a second nvIoctl2 wrapper.
+No extra linker switches or driver patches. Original six and four new ABI
+sections, relocation closure, object hashes and partial link must all pass.
+Clean final link; check_nro; verify submit route to the existing tap and malloc
+routes (all three allocator call sites); inspect the complete candidate once.
+Driver SHA256 must remain
+7e2643ffa1db263cae45ae3d3568fbab40e6ecd25838351035a622f1b583d15e.
+Use only arm A or A plus LF. Preserve all98 settings and cache policy. Collect
+the whole new lift_session directory. Never overwrite the physical98 evidence.
+Expected next evidence is slice admission plus actual ioctl result and final
+CPU fence confirmation. Another veto stops the experiment; do not enable B.
+A passing CPU regression or eventual A probe does not fix the game's DeviceLost.

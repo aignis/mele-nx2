@@ -1,4 +1,5 @@
 #include "hooks.h"
+#include "arena.h"
 #include <atomic>
 #include <cstring>
 #include <limits>
@@ -48,9 +49,11 @@ static uint64_t Clock(){
 }
 struct Guard { uint64_t start;Guard():start(Clock()){while(lock.test_and_set(std::memory_order_acquire)){} }~Guard(){stats.ticks+=Clock()-start;lock.clear(std::memory_order_release);} };
 static void EventLocked(uint64_t kind,uint64_t a,uint64_t b,uint64_t c,int64_t r){
- if(stats.events>=32768){error.store(90);return;}uint64_t i=stats.events++;events[i]={i+1,kind,a,b,c,r};
+ if(stats.events>=32768){Fault(90);return;}uint64_t i=stats.events++;events[i]={i+1,kind,a,b,c,r};
 }
 void Fault(int code){int zero=0;error.compare_exchange_strong(zero,code);}
+void Note(uint64_t k,uint64_t a,uint64_t b,uint64_t c,int64_t r){Guard g;EventLocked(k,a,b,c,r);}
+void Withdraw(uint64_t bytes){Guard g;if(bytes>stats.live){Fault(60);return;}stats.live-=bytes;}
 bool Active(){return active.load(std::memory_order_relaxed);}
 bool Good(){return error.load(std::memory_order_acquire)==0;}
 bool Admit(uint64_t bytes){
@@ -65,7 +68,11 @@ void Allocated(void* p,uint64_t bytes){
  Fault(3);EventLocked(2,(uintptr_t)p,bytes,stats.live,-3);
 }
 void Freed(void* p){
- if(!active.load(std::memory_order_relaxed)||!p)return;Guard g;
+ if(!active.load(std::memory_order_relaxed)||!p)return;
+#if defined(__SWITCH__) || defined(SLM_ARENA_TEST)
+ SlmArena::Freed(p);
+#endif
+ Guard g;
  for(auto& m:mappings)if(m.mem==p)m={};
  for(auto& r:gpu_allocations)if(r.p==p){stats.live-=r.bytes;EventLocked(7,(uintptr_t)p,r.bytes,stats.live,0);r={};break;}
  for(auto& r:allocations)if(r.p==p){stats.live-=r.bytes;++stats.frees;EventLocked(3,(uintptr_t)p,r.bytes,stats.live,0);r={};return;}
@@ -81,6 +88,10 @@ static void RememberLocked(Mem* mem){
  if(!mem||mem->va!=(char*)mem+104)return;
  void* arena=nullptr;std::memcpy(&arena,(char*)mem+144,8);
  if(!arena||!*((uint8_t*)arena+57))return; // Never read GPU-cached arenas.
+
+#if defined(__SWITCH__)
+ if(!SlmArena::Register(arena,*(void**)mem->ops)){Fault(61);return;}
+#endif
  Mapping m{};m.mem=mem;std::memcpy(&m.cpu,(char*)mem+160,8);std::memcpy(&m.gpu,(char*)mem+168,8);std::memcpy(&m.size,(char*)mem+184,8);
  for(auto& entry:mappings)if(!entry.mem||entry.mem==mem){entry=m;EventLocked(9,m.gpu,m.size,m.cpu,0);return;}Fault(38);
 }
@@ -110,7 +121,8 @@ bool Install(void* vkdevice){
  hooked.alloc=AllocHook;hooked.tiled=TiledHook;hooked.va=VaHook;hooked.ctx=CtxHook;
  if(original->host)hooked.host=HostHook;if(original->import)hooked.import=ImportHook;
  // Initialization boundary only: no guest or concurrent Vulkan API calls are permitted.
- // Keep a CPU shadow of geometry; submit hooks never traverse mutable driver lists.
+ // Keep a CPU shadow of geometry. Production resolution checks live records
+ // only while the original owner lock is held; shadow entries grant no access.
  auto head=&md->next;void* link=md->next;unsigned count=0;
  while(link!=head&&count++<16384){
   auto mem=(Mem*)((char*)link-16);void* next=nullptr;std::memcpy(&next,link,8);
@@ -119,7 +131,12 @@ bool Install(void* vkdevice){
  if(link!=head){Fault(25);return false;}
  md->ops=&hooked;return Good();
 }
-void Start(){stats.live=stats.peak=4ull*1024*1024;active.store(true,std::memory_order_release);}
+void Start(){
+#if defined(__SWITCH__) || defined(SLM_ARENA_TEST)
+ SlmArena::Start();
+#endif
+ stats.live=stats.peak=4ull*1024*1024;active.store(true,std::memory_order_release);
+}
 void Stop(){if(Active()&&!Good())return;active.store(false,std::memory_order_release);if(md&&original)md->ops=original;}
 Stats Read(){Guard g;auto r=stats;r.error=error.load();return r;}
 size_t Events(const Event** out){*out=events;return stats.events;}
@@ -136,13 +153,20 @@ void Expect(const Backing& b,bool require,uint32_t slm,uint32_t bytes){expected=
 bool Matched(){return matched&&Good();}
 size_t NativeCode(const void** out){*out=code_copy;return copied_code;}
 const uint32_t* Qmd(){return qmd_copy;}
-// Resolves only native, host-mappable normal allocations, with exact validated layout.
-// Existing allocations are in nvkmd_dev.mems too, including QMD upload chunks.
+// Resolve only native CPU-accessible live slices, including direct batch storage.
+// The owner-serialized live-record contract is authoritative on the target.
 static const uint32_t* Resolve(uint64_t va,uint64_t bytes,uint64_t scope){
- Guard g;
+#if defined(__SWITCH__) || defined(SLM_ARENA_TEST)
+ // Every read, including normal memory, requires a current live record under
+ // the owner's serialization. A stale CPU shadow never grants access.
+ if(auto p=SlmArena::Resolve(va,bytes))return p;
+#else
+ {Guard g;
  for(const auto& m:mappings)if(m.mem&&m.gpu<=va&&va-m.gpu<=m.size&&bytes<=m.size-(va-m.gpu))
    return (const uint32_t*)(uintptr_t)(m.cpu+va-m.gpu);
- EventLocked(10,va,bytes,scope,-30);Fault(30);return nullptr;
+ }
+#endif
+ Note(10,va,bytes,scope,-30);Fault(30);return nullptr;
 }
 struct Channel { bool used;uint32_t fd;uint64_t addr,tpc;uint32_t sub=~0u,op,method,pending_sub,count; };
 static Channel channels[8];
@@ -190,7 +214,7 @@ bool BeforeSubmit(uint32_t request,const void* control,const void* entries,size_
  auto e=(const uint32_t*)entries;
  for(size_t i=0;i<bytes/4;i+=2){
    uint64_t va=uint64_t(e[i]&~3u)|(uint64_t(e[i+1]&0xff)<<32);
-   uint32_t count=(e[i+1]>>10)&0x1fffff;auto p=Resolve(va,uint64_t(count)*4,1);if(!p)return false;
+   uint32_t count=(e[i+1]>>10)&0x1fffff;Note(12,i/2,va,uint64_t(count)*4,0);auto p=Resolve(va,uint64_t(count)*4,1);if(!p)return false;
    for(uint32_t j=0;j<count;++j){uint32_t w=p[j];
      if(pending_count){if(!DispatchMethod(pending_method,w,pending_sub,current))return false;
        --pending_count;if(pending_op==1||pending_op==5){

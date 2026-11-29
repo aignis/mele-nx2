@@ -1,0 +1,44 @@
+{
+  "nvkmd_nvgpu_native_arena_alloc_reclaimable": {
+    "bytes": 728,
+    "sha256": "fc481269579863116eaa944f0596752a20675841153f24311023e6d890228d23",
+    "relocations": [
+      276,
+      312,
+      424,
+      480,
+      640,
+      692,
+      716
+    ]
+  },
+  "native_mem_free": {
+    "bytes": 148,
+    "sha256": "9ede6b2ae89c1a5dfc5852a815f516f75fc0a472aa649cd1fb04e5544070aed0",
+    "relocations": [
+      44,
+      64,
+      80,
+      88,
+      96,
+      112,
+      120,
+      128,
+      144
+    ]
+  },
+  "nvkmd_nvgpu_native_owner_lock": {
+    "bytes": 156,
+    "sha256": "3b0ed3c14c6c2efd0bf79c32590ed5560dc33c62be21212c47669325df421e7a",
+    "relocations": [
+      92
+    ]
+  },
+  "nvkmd_nvgpu_native_owner_unlock": {
+    "bytes": 40,
+    "sha256": "7670a7bc571eb848aae72f8ad6944e78b28e9b30315ba99c324e035e9d56144f",
+    "relocations": [
+      36
+    ]
+  }
+}
