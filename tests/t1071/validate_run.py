@@ -19,8 +19,8 @@ def main():
    result=prepare(capture,target,run_id,capture.name,a.out/capture.name)
    require(not result['fixture'],'physical capture marked fixture');profiles[result['profile_sha256']]+=1
    accepted.append(dict(capture=capture.name,profile_sha256=result['profile_sha256'],validation=result))
-  except Exception as e:rejected.append(dict(capture=capture.name,error=type(e).__name__,reason=str(e)))
- result=dict(build=target['build'],run=run_id,accepted=len(accepted),rejected=len(rejected),rejection_reasons=dict(collections.Counter(x['reason'] for x in rejected)),captures=accepted,rejections=rejected,profiles=dict(profiles),originals_unchanged=False,translation_attempt=None,GPU_validated=False,package_generated=False)
+  except Exception as e:rejected.append(dict(capture=capture.name,error=type(e).__name__,reason=str(e),stdout=getattr(e,'stdout',None),stderr=getattr(e,'stderr',None)))
+ result=dict(build=target['build'],run=run_id,accepted=len(accepted),rejected=len(rejected),rejection_reasons=dict(collections.Counter(x.get('stderr') or x['reason'] for x in rejected)),captures=accepted,rejections=rejected,profiles=dict(profiles),originals_unchanged=False,translation_attempt=None,GPU_validated=False,package_generated=False)
  (a.out/'validation.json').write_text(json.dumps(result,indent=2)+'\n');print('VALIDATED',len(accepted),'REJECTED',len(rejected),result['rejection_reasons'],flush=True)
  if accepted:
   capture=accepted[0]['capture'];attempt=dict(capture=capture)
