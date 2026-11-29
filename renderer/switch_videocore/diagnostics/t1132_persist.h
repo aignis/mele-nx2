@@ -10,6 +10,13 @@ namespace T1132 {
 constexpr size_t WriteLimit = 65536;
 constexpr size_t HeaderSpace = 96;
 
+// A partial or unsynced copy can remain on the primary descriptor.
+inline uint32_t Checksum(const char* data, size_t size) {
+    uint32_t h = 2166136261u;
+    for (size_t i = 0; i < size; ++i) h = (h ^ static_cast<unsigned char>(data[i])) * 16777619u;
+    return h;
+}
+
 // The producer builds its text at storage + HeaderSpace. Headers reuse space
 // preceding the remaining text, only after its previous write has returned.
 // Offsets allow reconstruction across both sinks after a mid-dump failure.
@@ -30,7 +37,8 @@ bool Flush(char (&storage)[N], size_t used, Write write) {
         }
         char header[HeaderSpace];
         const int n = std::snprintf(header, sizeof(header),
-            "T1132_CHUNK offset=%zu bytes=%zu total=%zu\n", offset, count, used);
+            "T1132_CHUNK offset=%zu bytes=%zu total=%zu fnv1a32=%08x\n",
+            offset, count, used, Checksum(payload+offset, count));
         if (n <= 0 || size_t(n) >= sizeof(header)) return false;
         char* frame = payload + offset - n;
         std::memcpy(frame, header, size_t(n));

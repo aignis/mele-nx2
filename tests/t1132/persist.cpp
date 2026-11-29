@@ -40,7 +40,26 @@ static std::string readfile(const char* name) {
     return {std::istreambuf_iterator<char>(f),{}};
 }
 
-enum Sink { Primary, Backup, Mixed };
+// Inject a short primary write followed by ENOSPC, or a primary fsync
+// failure. Fallback and subsequent records still go through real POSIX I/O.
+static int partial_fd=-1, sync_fd=-1;
+static bool wrote_prefix;
+extern "C" ssize_t __real_write(int,const void*,size_t);
+extern "C" int __real_fsync(int);
+extern "C" ssize_t __wrap_write(int fd,const void* data,size_t size) {
+    if(fd==partial_fd) {
+        if(!wrote_prefix) {wrote_prefix=true; return __real_write(fd,data,100);}
+        partial_fd=-1;
+        errno=ENOSPC;
+        return -1;
+    }
+    return __real_write(fd,data,size);
+}
+extern "C" int __wrap_fsync(int fd) {
+    if(fd==sync_fd) {sync_fd=-1; errno=EIO; return -1;}
+    return __real_fsync(fd);
+}
+enum Sink { Primary, Backup, Mixed, Partial, SyncFail };
 static void batch_test(const std::string& text, Sink mode) {
     int primary = open("primary",O_CREAT|O_TRUNC|O_WRONLY|O_APPEND,0600);
     int backup = open("backup",O_CREAT|O_TRUNC|O_WRONLY|O_APPEND,0600);
@@ -54,6 +73,8 @@ static void batch_test(const std::string& text, Sink mode) {
         assert(n<=65536);
         bool fail = mode==Backup || (mode==Mixed && calls==1);
         test_sinks(fail ? full : primary,backup);
+        if(mode==Partial && calls==1) {partial_fd=primary; wrote_prefix=false;}
+        if(mode==SyncFail && calls==1) sync_fd=primary;
         ++calls;
         return lift_session_fatal_write(p,n);
     }));
@@ -61,19 +82,28 @@ static void batch_test(const std::string& text, Sink mode) {
     auto a=readfile("primary"), b=readfile("backup");
     if(mode==Primary) assert(b.empty());
     if(mode==Backup) assert(a.empty());
-    if(mode==Mixed) assert(!a.empty() && !b.empty());
+    if(mode>=Mixed) assert(!a.empty() && !b.empty());
     if(text.size()<=65536) { assert(calls==1 && a+b==text); return; }
     std::map<size_t,std::string> parts;
     for(const auto* file:{&a,&b}) {
         size_t pos=0;
-        while(pos<file->size()) {
+        while((pos=file->find("T1132_CHUNK ",pos))!=std::string::npos) {
             size_t offset,bytes,total;
-            assert(sscanf(file->c_str()+pos,"T1132_CHUNK offset=%zu bytes=%zu total=%zu",
-                          &offset,&bytes,&total)==3 && total==text.size());
+            unsigned checksum;
+            assert(sscanf(file->c_str()+pos,"T1132_CHUNK offset=%zu bytes=%zu total=%zu fnv1a32=%x",
+                          &offset,&bytes,&total,&checksum)==4 && total==text.size());
             pos=file->find('\n',pos)+1;
-            assert(pos && bytes && pos+bytes<=file->size() && (*file)[pos+bytes-1]=='\n');
-            assert(parts.emplace(offset,file->substr(pos,bytes)).second);
-            pos+=bytes;
+            assert(pos && bytes);
+            const auto next=file->find("T1132_CHUNK ",pos);
+            const auto available=(next==std::string::npos ? file->size() : next)-pos;
+            if(available>=bytes && T1132::Checksum(file->data()+pos,bytes)==checksum) {
+                assert((*file)[pos+bytes-1]=='\n');
+                auto record=file->substr(pos,bytes);
+                const auto [it,inserted]=parts.emplace(offset,record);
+                assert(inserted || (mode==SyncFail && it->second==record));
+            } else assert(mode==Partial);
+            if(next==std::string::npos) break;
+            pos=next;
         }
     }
     std::string joined;
@@ -119,6 +149,6 @@ int main() {
         batch_test(maximum,mode);
         for(unsigned phase:{1u,2u}) interrupted_wait(mode==Backup,phase);
     }
-    batch_test(maximum,Mixed);
-    printf("PASS real ring %zu bytes / 128 rows; limit 65536; maximum %zu; primary, fallback, mixed; four interrupted waits\n",real.size(),maximum.size());
+    for(auto mode:{Mixed,Partial,SyncFail}) batch_test(maximum,mode);
+    printf("PASS real ring %zu bytes / 128 rows; limit 65536; maximum %zu; primary, fallback, mixed, short write, fsync failure; four interrupted waits\n",real.size(),maximum.size());
 }

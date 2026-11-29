@@ -9,7 +9,7 @@ with TemporaryDirectory() as out:
     for cmd in [
         ['cc','-std=gnu11','-ffunction-sections','-fdata-sections',*includes,'-c',tests/'writer.c','-o','writer.o'],
         ['g++','-std=c++17','-O1','-g','-fsanitize=address,undefined',*includes,tests/'persist.cpp',
-         'writer.o','-Wl,--gc-sections','-o','test'],
+         'writer.o','-Wl,--gc-sections,--wrap=write,--wrap=fsync','-o','test'],
         ['./test']
     ]:
         subprocess.run(cmd,cwd=out,check=True)
