@@ -1,0 +1,43 @@
+{
+  "task": "T970",
+  "runs": [
+    "aa01",
+    "aa02",
+    "aa03",
+    "aa04",
+    "aa05",
+    "aa06",
+    "aa07",
+    "aa08"
+  ],
+  "pairs": [
+    [
+      "aa01",
+      "aa02"
+    ],
+    [
+      "aa03",
+      "aa04"
+    ],
+    [
+      "aa05",
+      "aa06"
+    ],
+    [
+      "aa07",
+      "aa08"
+    ]
+  ],
+  "pair_order": [
+    "AB",
+    "BA",
+    "AB",
+    "BA"
+  ],
+  "binary": "3ae1acd63edc01ce1974dde2bf0a73789120b8f9be3de82f66e77fff0ee02a0e",
+  "policy": "Same executable/environment all 8 runs, serial; no sampler/debugger; passive harness. Functional attempt01 excluded by design.",
+  "stability": "Provisional only if ratio95%CI inside[0.90,1.10] and all pairs[0.85,1.15]; no replacements or selective exclusions",
+  "costs": "Checkpoint CLOCK_MONOTONIC wall delta separately from main /proc/stat CPU-tick delta with polling latency; no CPU gain claims",
+  "equivalence": "Existing T897/T899 gate and scope limitations unchanged; any mismatch prevents equivalent-work claim",
+  "timeout_seconds": 60
+}
