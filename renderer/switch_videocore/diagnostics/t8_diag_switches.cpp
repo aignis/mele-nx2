@@ -24,7 +24,7 @@ void t8_diag_reset(void) {
  T662::mode.store(T662::Immediate,std::memory_order_release);
  if(T8::Diag::Get(T8_DIAG_BINK_FINISH)!=T537_BINK_FINISH_DEFAULT)++T63::changes;
  for (auto& option:T8::Diag::options) option.store(0,std::memory_order_relaxed);
- T8::Diag::options[T8_DIAG_HASH].store(T8_HASH_DEFAULT,std::memory_order_relaxed);
+ T8::Diag::options[T8_DIAG_HASH].store(T8_HASH_TRACKED,std::memory_order_relaxed);
  T8::Diag::options[T8_DIAG_BINK_FINISH].store(T537_BINK_FINISH_DEFAULT);
  T8::Diag::options[T8_DIAG_PREALLOC64].store(T537_PREALLOC64_DEFAULT);
  ++T8::Diag::hash_revision;
@@ -42,7 +42,9 @@ uint32_t t8_diag_get(uint32_t option) { return option<6?T8::Diag::Get(option):UI
 T8DiagShaderOptions t8_diag_shader_options(void) { return {1,1,1}; }
 int t8_diag_get_breakdown(T8DiagBreakdown* out) {
  if(!out) return -EINVAL;
- LiftVcProfile profile{}; T8::Profile::snapshots.Read(profile);
+ if(!lift_instrumentation_full()){*out={};return -ENODATA;}
+ LiftVcProfile profile{};
+ if(!T8::Profile::snapshots.Read(profile)){*out={};out->shaders_compiling=T8::Diag::compiling.load(std::memory_order_relaxed);return -EAGAIN;}
  double frames=std::max<uint64_t>(1,profile.frames), ns_to_ms=1.0/(frames*1e6);
  *out={};
  out->cp_ms=profile.R_cp_ns*ns_to_ms;
@@ -73,9 +75,12 @@ int t8_diag_get_breakdown(T8DiagBreakdown* out) {
 }
 // Monitor-only delta reader: never resets or changes SAMPLER/snapshot counters.
 int t8_diag_monitor_breakdown(T8DiagBreakdown* out) {
+ if(!out)return -EINVAL;
+ static uint64_t generation=UINT64_MAX;const auto token=lift_instrumentation_token();
  static LiftVcProfile previous{}; static uint64_t previous_gpu;
  LiftVcProfile current{}; T8::Profile::snapshots.Read(current);
  uint64_t gpu=T8::Profile::gpu_ns.load(std::memory_order_relaxed);
+ if(token!=generation || (token&1)){generation=token;previous=current;previous_gpu=gpu;*out={};return -EAGAIN;}
  t8_diag_get_breakdown(out);
  const bool valid=current.frames>=previous.frames && gpu>=previous_gpu;
  const double frames=valid?double(current.frames-previous.frames):0;
@@ -92,8 +97,9 @@ int t8_diag_monitor_breakdown(T8DiagBreakdown* out) {
  previous=current; previous_gpu=gpu; return 0;
 }
 int t8_diag_dump_snapshot(void) {
+ if(!lift_instrumentation_full())return -ENODATA;
  static std::atomic<uint64_t> seq{};
- T8DiagBreakdown b{}; t8_diag_get_breakdown(&b);
+ T8DiagBreakdown b{}; const int statistics_status=t8_diag_get_breakdown(&b);
  LiftWaitSample wait{}; if(lift_wait_snapshot)lift_wait_snapshot(&wait);
  const char* build=lift_session_build?lift_session_build():nullptr;
  std::string id=build && *build?build:"host";
@@ -120,8 +126,8 @@ int t8_diag_dump_snapshot(void) {
  }
  if(fd<0) return -EEXIST;
  char text[1536];
- int n=snprintf(text,sizeof(text),"game_ms=%.6f cp_ms=%.6f gpu_ms=%.6f drain_ms=%.6f finish_ms=%.6f scan_ms=%.6f bytes_hashed_mb=%.6f gpu_wait_ms=%llu spin_wait_ms=%llu sleep_wait_ms=%llu game_cpu_ms=%llu cp_pm4_ns=%llu cp_t351_flush_ns=%llu cp_upload_ns=%llu cp_detile_ns=%llu cp_stencil_ns=%llu cp_submit_ns=%llu rt_reuploads=%llu eop_finishes=%llu gpu_dirty_marks=%llu shaders_compiling=%llu vma_mb=%.6f\neop=%u hash=%u compute=%u gc=%u mrt_remap=1 lds_barriers=1 shader_options_require_restart=1 pm4_available=%u\n",
- b.game_ms,b.cp_ms,b.gpu_ms,b.drain_ms,b.finish_ms,b.scan_ms,b.bytes_hashed_mb,
+ int n=snprintf(text,sizeof(text),"instrumentation=%s generation=%llu statistics_valid=%u game_ms=%.6f cp_ms=%.6f gpu_ms=%.6f drain_ms=%.6f finish_ms=%.6f scan_ms=%.6f bytes_hashed_mb=%.6f gpu_wait_ms=%llu spin_wait_ms=%llu sleep_wait_ms=%llu game_cpu_ms=%llu cp_pm4_ns=%llu cp_t351_flush_ns=%llu cp_upload_ns=%llu cp_detile_ns=%llu cp_stencil_ns=%llu cp_submit_ns=%llu rt_reuploads=%llu eop_finishes=%llu gpu_dirty_marks=%llu shaders_compiling=%llu vma_mb=%.6f\neop=%u hash=%u compute=%u gc=%u mrt_remap=1 lds_barriers=1 shader_options_require_restart=1 pm4_available=%u\n",
+ lift_instrumentation_full()?"full":"light_N/D",(unsigned long long)(lift_instrumentation_token()>>1),unsigned(statistics_status==0),b.game_ms,b.cp_ms,b.gpu_ms,b.drain_ms,b.finish_ms,b.scan_ms,b.bytes_hashed_mb,
  (unsigned long long)wait.gpu_wait_ms,(unsigned long long)wait.spin_wait_ms,(unsigned long long)wait.sleep_wait_ms,(unsigned long long)wait.game_cpu_ms,
  (unsigned long long)T8::Profile::cp_pm4_ns.load(),(unsigned long long)T8::Profile::cp_t351_flush_ns.load(),
  (unsigned long long)T8::Profile::cp_upload_ns.load(),(unsigned long long)T8::Profile::cp_detile_ns.load(),
@@ -140,10 +146,11 @@ int t8_diag_dump_snapshot(void) {
 
 extern "C" int t537_bink_active();
 extern "C" void t63_gate_format(char* dst,size_t size) {
+ if(!lift_instrumentation_full()){snprintf(dst,size,"T63 statistics=N/D_light functional_gate=%u",T8::Diag::Get(T8_DIAG_BINK_FINISH));return;}
  const auto row=T63::Latest();
  const unsigned requested=T8::Diag::Get(T8_DIAG_BINK_FINISH), active=t537_bink_active();
 #define C(x) (unsigned long long)T63::x.load(std::memory_order_relaxed)
- snprintf(dst,size,"T63 scope=global req=%u bink_active=%u effective=%u default=%u transitions=%llu open=%llu close=%llu submit=%llu eligible=%llu wait=%llu returned=%llu attempts=%llu ok=%llu timeout=%llu error=%llu result=%d tick=%llu wait_tick=%llu duplicate=%llu dcb_begin=%llu dcb_end=%llu dcb_live=%llu dcb_submit=%llu dcb_wait=%llu row_tick=%llu row_dcb=%llu row_live=%llu row_wait=%llu row_attempts=%llu row_result=%d",
- requested,active,requested,T537_BINK_FINISH_DEFAULT,C(changes),C(opens),C(closes),C(submits),C(eligible),C(waits),C(returned),C(attempts),C(success),C(timeout),C(errors),T63::last_result.load(),C(last_tick),C(wait_tick),C(duplicates),C(dcb_begin),C(dcb_end),C(dcb_live),C(dcb_submits),C(dcb_waits),(unsigned long long)row.tick,(unsigned long long)row.dcb,(unsigned long long)row.live,(unsigned long long)row.waits,(unsigned long long)row.attempts,row.result);
+ snprintf(dst,size,"T63 scope=global statistics_valid=%u generation=%llu req=%u bink_active=%u effective=%u default=%u transitions=%llu open=%llu close=%llu submit=%llu eligible=%llu wait=%llu returned=%llu attempts=%llu ok=%llu timeout=%llu error=%llu result=%d tick=%llu wait_tick=%llu duplicate=%llu dcb_begin=%llu dcb_end=%llu dcb_live=%llu dcb_submit=%llu dcb_wait=%llu row_tick=%llu row_dcb=%llu row_live=%llu row_wait=%llu row_attempts=%llu row_result=%d",
+ unsigned(row.tick!=0),(unsigned long long)(lift_instrumentation_token()>>1),requested,active,requested,T537_BINK_FINISH_DEFAULT,C(changes),C(opens),C(closes),C(submits),C(eligible),C(waits),C(returned),C(attempts),C(success),C(timeout),C(errors),T63::last_result.load(),C(last_tick),C(wait_tick),C(duplicates),C(dcb_begin),C(dcb_end),C(dcb_live),C(dcb_submits),C(dcb_waits),(unsigned long long)row.tick,(unsigned long long)row.dcb,(unsigned long long)row.live,(unsigned long long)row.waits,(unsigned long long)row.attempts,row.result);
 #undef C
 }

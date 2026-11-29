@@ -1,4 +1,3 @@
-#include "t992_import_rescan.h"
 #include "t8_diag_switches.h"
 #ifdef __SWITCH__
 // SPDX-FileCopyrightText: Copyright 2024 shadPS4 Emulator Project
@@ -797,9 +796,6 @@ bool BufferCache::SynchronizeBuffer(Buffer& buffer, VAddr device_addr, u32 size,
                                     bool is_texel_buffer) {
 #if ME1_HOST_IMPORT_BUFFERS
     if(imported_range(this,device_addr,size) && buffer.Handle()==vk::Buffer{T351::imported.buffer}) {
-        T992::BeforeQueueFlush(dirty_scanner, device_addr, size,
-            [&] { T8::Profile::FinishScope site{T8::Profile::FinishSite::Buffer}; scheduler.Finish(); },
-            [&](u64 page, u64 bytes) { return IsRegionGpuModified(page, bytes); });
         ASSERT_MSG(T351::QueueFlush(device_addr-imported_bias,size),"host arena flush failed");
         memory_tracker->ForEachUploadRange(device_addr,size,is_written,[](u64,u64){},[]{});
         if(is_texel_buffer && !is_written)return SynchronizeBufferFromImage(buffer,device_addr,size);
@@ -1881,9 +1877,6 @@ bool BufferCache::SynchronizeBuffer(Buffer& buffer, VAddr device_addr, u32 size,
                                     bool is_texel_buffer) {
 #if ME1_HOST_IMPORT_BUFFERS
     if(imported_range(this,device_addr,size) && buffer.Handle()==vk::Buffer{T351::imported.buffer}) {
-        T992::BeforeQueueFlush(dirty_scanner, device_addr, size,
-            [&] { T8::Profile::FinishScope site{T8::Profile::FinishSite::Buffer}; scheduler.Finish(); },
-            [&](u64 page, u64 bytes) { return IsRegionGpuModified(page, bytes); });
         ASSERT_MSG(T351::QueueFlush(device_addr-imported_bias,size),"host arena flush failed");
         memory_tracker->ForEachUploadRange(device_addr,size,is_written,[](u64,u64){},[]{});
         if(is_texel_buffer && !is_written)return SynchronizeBufferFromImage(buffer,device_addr,size);

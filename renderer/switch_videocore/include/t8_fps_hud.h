@@ -15,6 +15,7 @@
 #include <vulkan/vulkan.h>
 
 #include "t8_diag_switches.h"
+#include "lift_instrumentation.h"
 #include "t8_hud_measurements.h"
 extern "C" {
 void lift_overlay_get_hud_lines(char*, size_t) __attribute__((weak));
@@ -33,7 +34,7 @@ uint64_t lift_overlay_clk_gpu_mhz(void) __attribute__((weak));
 namespace T8::FpsHud {
 
 static constexpr uint32_t kMaxChars = 68;     // compact monitor line
-static constexpr uint32_t kMaxLines = 16;
+static constexpr uint32_t kMaxLines = 24;
 static constexpr uint32_t kGlyphW = 5;
 static constexpr uint32_t kGlyphH = 7;
 static constexpr uint32_t kGlyphAdvance = 6;  // 5px glyph + 1px spacing
@@ -237,6 +238,7 @@ inline int Percent(uint64_t active, uint64_t elapsed) {
 extern "C" int t8_diag_monitor_breakdown(T8DiagBreakdown*) __attribute__((weak));
 extern "C" unsigned lift_overlay_refresh_ms(void) __attribute__((weak));
 struct State {
+    uint64_t generation=UINT64_MAX;
     uint64_t window_start_ns = 0;
     uint32_t frames_in_window = 0;
     double smooth_fps = 0.0;
@@ -269,6 +271,8 @@ struct State {
     // Updates smoothed FPS/ms every >= 1 s and rasterizes into `mapped_staging` only when dirty.
     // Returns true if `cached_rect` is valid and ready to copy onto the swapchain image.
     bool UpdateAndRasterize(uint64_t now_ns, VkExtent2D extent, VkFormat format, uint8_t* mapped_staging) {
+        const auto token=lift_instrumentation_token();
+        if(token!=generation){generation=token;window_start_ns=0;frames_in_window=0;smooth_fps=smooth_ms=0;has_sample=false;monitor={};measurements={};monitor_due=measurements_due=dirty=true;std::snprintf(text,sizeof text,"preparando ventana");}
         rasterized = false;
         bool is_bgra = false;
         if (!mapped_staging || !FormatSupportsCopy(format, is_bgra)) return false;
@@ -313,13 +317,13 @@ struct State {
         if (current_revision != revision) { revision = current_revision; dirty = true; }
         if (dirty) {
             if (char* previous = std::strstr(text, "\nINTERNA ")) *previous = 0;
-            if (measurements_due) { measurements = T8::HudMeasurements::Read(); measurements_due = false; }
+            if (measurements_due && !(token&1)) { measurements = T8::HudMeasurements::Read(); measurements_due = false; }
             if (lift_overlay_get_hud_lines) {
                 lift_overlay_get_hud_lines(text, sizeof text);
                 text[sizeof text - 1] = 0;
                 // Empty facade output means hidden HUD and closed menu.
                 if (*text) {
-                    if(monitor_due) { if(t8_diag_monitor_breakdown) t8_diag_monitor_breakdown(&monitor); else t8_diag_get_breakdown(&monitor); monitor_due=false; }
+                    if(monitor_due && !(token&1)) { if(t8_diag_monitor_breakdown) t8_diag_monitor_breakdown(&monitor); else t8_diag_get_breakdown(&monitor); monitor_due=false; }
                     const auto& b=monitor;
                     auto append = [&](const char* value) {
                         const size_t used = std::strlen(text);
@@ -327,7 +331,7 @@ struct State {
                     };
                     char extra[256];
 
-                    if (!std::strstr(text,"clk_gpu_mhz")) {
+                    if (lift_instrumentation_full() && !std::strstr(text,"clk_gpu_mhz")) {
                         if(lift_overlay_clk_gpu_mhz) std::snprintf(extra,sizeof extra,"clk_gpu_mhz %llu",(unsigned long long)lift_overlay_clk_gpu_mhz());
                         else std::snprintf(extra,sizeof extra,"clk_gpu_mhz --");
                         append(extra);
@@ -340,7 +344,7 @@ struct State {
 
                 }
             }
-            if (*text) {
+            if (*text && !(token&1)) {
                 char measured[640];
                 T8::HudMeasurements::Format(measured, sizeof measured, measurements, extent.width, extent.height);
                 const size_t used = std::strlen(text);
