@@ -1,0 +1,71 @@
+T1147 (verificaci?n de SLM), isolated preparation on NRO 96
+
+CURRENT GATE: BLOCKED. No replacement library and no NRO may be composed from this
+experiment. The host harness is deliberately restricted to llvmpipe. Its outputs
+and the SPIR-V Function array do NOT prove native SLM or the allocation bound.
+The native compiler may scalarize the array, spill other values or choose a
+larger scratch frame. No automatic escalation or alternative array size is allowed.
+
+Reproduce in /home/icasula/e3-t1147:
+ T1147_TOOLS=out/tools/root/usr/bin python3 tests/t1147/run.py out/host-new
+ python3 tests/t1147/audit.py out/audit-new
+Tools: glslang-tools and spirv-tools Ubuntu packages, unpacked under out/tools;
+the test result records exact binary hashes. The initial environment had neither
+command. apt-get download glslang-tools spirv-tools; dpkg-deb -x each into root.
+Native sources are downloaded and verified against source-contract.json blob IDs.
+
+Frozen workload: 32 lanes, one group, 64 uints/lane (256 source bytes), 128 dependent
+iterations, 32 input and output words, 5 second returning Vulkan fence timeout.
+Both A and B create control then private pipeline using an initially empty cache,
+identical descriptors, buffers and command pools. Only the pipeline bound for the
+one dispatch differs. The arm is read before Vulkan startup, never inside guest.
+A uses only scalar state. B reads/writes array entries using prior data, then folds
+all entries to output. Both have independent CPU checks. Same queue and final
+fence. No output invalidate/read after a failed wait. Fault tests inject Vulkan
+return values after real successful work, not a real hardware loss or hang.
+
+Native prerequisite, still absent:
+1. Obtain native code/NAK assembly for THESE exact optimized module hashes using
+   OunceVK 06d7dbdf, with local loads and stores; retain executable statistics too.
+   Require A native SLM = 0 and B native SLM > 0. Statistics alone do not pass.
+2. Before dispatch, retain in CPU the actual backing identity, GPU VA, allocation
+   size, per-warp/per-TPC sizes and QMD local size for the bound shader/queue.
+   nvk_queue.c uses qs->slm.mem->va->addr, mem->size_B and bytes_per_* to program
+   SET_SHADER_LOCAL_MEMORY_*; the existing channel error tap does not expose them.
+   Existing nvk_device_ensure_slm and nvk_slm_area_get_mem_ref are local symbols in
+   the release archive; --wrap cannot interpose them. Do not guess private offsets.
+3. Bound peak TOTAL additional memory to <= 32 MiB before allocation, not from
+   the 256 B/lane source array or dispatch dimensions. Driver computes:
+   warp=align(native_slm*32+native_crs,512),
+   tpc=align(warp*max_warps_per_mp*mp_per_tpc,32768),
+   backing=align(tpc*tpc_count,131072).
+   Retain actual topology, existing backing and other allocation peaks; a resize
+   can temporarily retain old and new allocations. Reject any unknown term.
+4. Establish an observable failure path for internal SLM allocation: the exact
+   nvk_cmd_bind_shaders source ignores nvk_device_ensure_slm's VkResult. The host
+   vkAllocateMemory OOM injection does not cover that internal allocation.
+An external CPU observer of queue programming/allocation, reviewed separately,
+may close these gaps without replacing the driver; no such observer is delivered.
+
+AFTER that evidence, E2 recipe (NOT authorized for composition by this delivery):
+Keep exact 96 CPU diagnosis, driver archive and all other objects unchanged.
+Add a preguest single-run call on the renderer's actual queue, after identical
+pipeline/resource creation in both arms. Freeze the arm before guest startup;
+retain objects until the common final wait succeeds. Persist every returned
+result with the existing CPU journal before progressing. On OOM, DeviceLost,
+timeout, wrong output or budget breach: stop before guest, no retry/escalation.
+A Vulkan timeout cannot bound an API call that never returns; external watchdog
+must stop the run, and no success can be inferred from mapped GPU memory.
+
+Physical AB/BA protocol, only after full candidate review:
+Use one candidate binary and one fixed size. For each of AB and BA, fully restart
+the application and restore identical initial app/pipeline/shader cache snapshots,
+including absence of files where applicable. Disable ambient driver disk cache
+in both arms if supported; otherwise restore equivalent state and record it.
+Create BOTH pipelines in the same order, neither arm may populate the next run's
+initial cache. Record cache hashes before each run, arm, build, module hashes,
+settings, resources, native proof, backing and CPU wait results. Keep resolution,
+instrumentation, breadcrumbs/isolation flags and game inputs equal to 96.
+No timing result counts until output and native gates pass. Any fatal condition
+ends this fixed-size experiment; do not retry at a larger size. Console review
+must assess the complete candidate, not just this host preparation.
