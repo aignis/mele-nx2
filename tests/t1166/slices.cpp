@@ -47,7 +47,7 @@ int main(int argc,char** argv){
  Put(mem,48,4096);Put(mem,56,Addr(mem+104));Put(mem,128,0x20000);Put(mem,144,Addr(&a));
  // Only the first allocation is a driver memory object. Batch storage is not.
  Put(mem,160,Addr(data));Put(mem,168,0x20000);Put(mem,184,4096);
- assert(Install(vkdev));Start();
+ assert(Install(vkdev));Start();nvkmd_nvgpu_native_arena unknown=a;unknown.self=&unknown;assert(!SlmArena::Register(&unknown,binding));
  uint32_t* qmd=data+128;qmd[18]=0x30;qmd[23]=0;qmd[48]=0x20800;data[512]=0x01020304;
  Backing b{};Expect(b,false,0,16);
  data[0]=0x20012000;data[1]=0xc6c0;data[2]=0x200120ad;data[3]=0x20200>>8;

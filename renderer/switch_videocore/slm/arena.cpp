@@ -82,6 +82,7 @@ bool Register(void* raw,void* mem_free){
   take=(bool(*)(void*))l;drop=(void(*)(void*))u;owner=a->owner;
  }
  for(auto& k:known)if(k.arena==a)return k.generation==a->generation;
+ if(SlmHooks::Active())return false; // Frozen inventory; runtime callbacks never extend it.
  for(auto& k:known)if(!k.arena){k={a,a->generation};return true;}return false;
 }
 #ifdef SLM_ARENA_TEST
