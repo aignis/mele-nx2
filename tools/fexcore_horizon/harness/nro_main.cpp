@@ -117,7 +117,6 @@ int main() {
   consoleInit(nullptr);
   padConfigureInput(1, HidNpadStyleSet_NpadStandard);
   padInitializeDefault(&pad);
-  (void)nxlinkStdio();
 
   // No fsdevMountSdmc(): see the header comment. A failing fopen only costs the log.
   g_log = fopen("sdmc:/fexcore-harness.log", "wb");

@@ -27,7 +27,7 @@ done
 
 ELF="$OUT/fexcore-harness.elf"
 "$GXX" -specs="$DEVKITPRO/libounce/switch.specs" -g "$SW2_CPU" -mtp=soft -fPIE -Wl,-Map,"$OUT/fexcore-harness.map" \
-  -o "$ELF" "$HO/nro_main.o" "$HO/kaihen_backend.o" "$HO/eh_stubs.o" "$HO/fexhz_harness.o" "$OUT/libfexcore_horizon.a" \
+  -o fexcore-harness.elf obj/harness/{nro_main,kaihen_backend,eh_stubs,fexhz_harness}.o libfexcore_horizon.a \
   -L"$DEVKITPRO/portlibs/switch2/lib" -L"$DEVKITPRO/libounce/lib" -L"$DEVKITPRO/libnx/lib" -lkaihen -lnx || { echo "link failed"; exit 1; }
 ls -l "$ELF"
 
