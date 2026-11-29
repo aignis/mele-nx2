@@ -6,13 +6,11 @@ extern "C" unsigned lift_resolution_hud_status(void) __attribute__((weak));
 namespace {
 std::mutex hud_measurement_mutex;
 T8HudMeasurements hud_measurement_cache;
-uint64_t hud_sample_ns{}, hud_publish_ns{}, hud_generation=UINT64_MAX;
+uint64_t hud_sample_ns{}, hud_publish_ns{};
 void PublishHudPass() {
- T633::Current();const auto token=lift_instrumentation_token();
  const auto& c=T633::collector;
  std::lock_guard lock(hud_measurement_mutex);
- if(hud_generation!=token){hud_generation=token;hud_measurement_cache={};hud_sample_ns=hud_publish_ns=0;}
- if(!(token&1) && c.count && c.samples[0].views) {
+ if(c.count && c.samples[0].views) {
   const auto& p=c.samples[0]; const auto& v=p.viewport[0];
   hud_measurement_cache.scene_width=uint32_t(v.effective_w);
   hud_measurement_cache.scene_height=uint32_t(v.effective_h);
@@ -25,7 +23,6 @@ void PublishHudPass() {
 extern "C" int t8_hud_measurements_snapshot(T8HudMeasurements* out) {
  if(!out || out->size!=sizeof(*out) || out->version!=1)return 0;
  std::lock_guard lock(hud_measurement_mutex); *out=hud_measurement_cache;
- if(hud_generation!=lift_instrumentation_token() || !lift_instrumentation_full()){out->valid=0;out->frames=0;return 1;}
  const auto now=T8::Profile::Now();
  out->sample_age_ms=hud_sample_ns?(now-hud_sample_ns)/1000000:0;
  if(!hud_sample_ns || now-hud_sample_ns>15000000000ull)out->valid&=~T8HudScene;
@@ -122,11 +119,7 @@ struct HudStaging {
  uint64_t sample_ns=0, idle_ticks=0, wait_ns=0, frame_ns=0;
  int sampled_core=-1;
  bool idle_valid=false;
- uint64_t generation=UINT64_MAX;
-  void sample(uint64_t now){
-   const auto token=lift_instrumentation_token();
-   if(token!=generation){generation=token;sample_ns=idle_ticks=wait_ns=frame_ns=0;idle_valid=false;state.cpu_percent=state.gpu_percent=-1;state.vma_valid=false;}
-   if(token&1)return;
+ void sample(uint64_t now){
   if(sample_ns && now-sample_ns<T8::FpsHud::kUpdatePeriodNs)return;
   LiftVcProfile profile{};
   T8::Profile::snapshots.Read(profile);
@@ -296,8 +289,8 @@ struct ApiLock {
  std::unique_lock<std::mutex> lock;
  explicit ApiLock(std::mutex& mutex):lock(mutex,std::defer_lock){
   if(lock.try_lock())return;
-  const auto token=lift_instrumentation_token();const auto t=(token&1)?0:T8::Profile::Now();
-  lock.lock();if(lift_instrumentation_current(token)){api_fail.fetch_add(1,std::memory_order_relaxed);api_wait.fetch_add(T8::Profile::Now()-t,std::memory_order_relaxed);}
+  const auto t=T8::Profile::Now();api_fail.fetch_add(1,std::memory_order_relaxed);
+  lock.lock();api_wait.fetch_add(T8::Profile::Now()-t,std::memory_order_relaxed);
  }
 };
 std::mutex api_mutex;
@@ -587,19 +580,15 @@ extern "C" int lift_vc_present(uint32_t index,uint64_t flip_arg){
    T487::FrameBoundary(*c.scheduler,*c.instance);
 #endif
   });
-   static uint64_t generation=UINT64_MAX;const auto token=lift_instrumentation_token();
-   const bool new_generation=token!=generation;generation=token;
-   if(new_generation){last_flip_ns=0;T8::Profile::snapshots.ResetStats();}
-   if(!(token&1)) {
-   const auto now=T8::Profile::Now();
-   const auto f=last_flip_ns?now-last_flip_ns:0;last_flip_ns=now;
+  const auto now=T8::Profile::Now();
+  const auto f=last_flip_ns?now-last_flip_ns:0;last_flip_ns=now;
   uint64_t cp_frame_ns=0;
 #ifdef __SWITCH__
   // Kernel CPU ticks count actual CP execution, excluding time blocked on GPU.
   static uint32_t previous_handle=0; static uint64_t previous_ticks=0;
   uint32_t cp_handle=lift_2c0_role_handle(LIFT_2C0_CP); u64 cp_ticks=0;
   if(cp_handle && R_SUCCEEDED(svcGetInfo(&cp_ticks,InfoType_ThreadTickCount,cp_handle,TickCountInfo_Total))) {
-   if(!new_generation && cp_handle==previous_handle && cp_ticks>=previous_ticks) cp_frame_ns=armTicksToNs(cp_ticks-previous_ticks);
+   if(cp_handle==previous_handle && cp_ticks>=previous_ticks) cp_frame_ns=armTicksToNs(cp_ticks-previous_ticks);
    previous_handle=cp_handle; previous_ticks=cp_ticks;
   } else {previous_handle=0; previous_ticks=0;}
 #else
@@ -615,7 +604,7 @@ extern "C" int lift_vc_present(uint32_t index,uint64_t flip_arg){
    static uint32_t old_guest_handle=0;static uint64_t old_guest_ticks=0;
    const auto gh=lift_2c0_role_handle(LIFT_2C0_GUEST);u64 gt=0;
    if(gh && R_SUCCEEDED(svcGetInfo(&gt,InfoType_ThreadTickCount,gh,TickCountInfo_Total))) {
-    if(!new_generation && gh==old_guest_handle && gt>=old_guest_ticks) {h.guest_cpu_ns=armTicksToNs(gt-old_guest_ticks);h.valid|=T8HudGuestCpu;}
+    if(gh==old_guest_handle && gt>=old_guest_ticks) {h.guest_cpu_ns=armTicksToNs(gt-old_guest_ticks);h.valid|=T8HudGuestCpu;}
     old_guest_handle=gh;old_guest_ticks=gt;
    } else {old_guest_handle=0;old_guest_ticks=0;}
 #endif
@@ -623,15 +612,13 @@ extern "C" int lift_vc_present(uint32_t index,uint64_t flip_arg){
    static uint64_t old_gpu=0,old_submits=0;
    const auto gn=T8::Profile::gpu_ns.load(), gs=T8::Profile::gpu_ts_submits.load();
    h.gpu_submits=gs-old_submits;h.gpu_elapsed_ns=gn-old_gpu;
-    if(h.gpu_submits && !new_generation)h.valid|=T8HudGpuElapsed;
+   if(h.gpu_submits)h.valid|=T8HudGpuElapsed;
    old_gpu=gn;old_submits=gs;hud_publish_ns=now;
   }
-   const LiftVcProfile completed{1,f,cp_frame_ns,
+  T8::Profile::snapshots.Publish(LiftVcProfile{1,f,cp_frame_ns,
    T8::Profile::scan.exchange(0),T8::Profile::upload.exchange(0),wait_gpu_idle_ns.exchange(0)+finish_ns.exchange(0)+wait_idle_ns.exchange(0),
    T8::Profile::finish.exchange(0),api_fail.exchange(0),api_wait.exchange(0),
-   dc.bytes_hashed,dc.invalidations,dc.gen_skips,dc.t8_scan_unmapped,dc.t8_never_gpu_modified,dc.t8_upload_unscanned};
-   if(!new_generation && lift_instrumentation_current(token))T8::Profile::snapshots.Publish(completed,token);
-   }
+   dc.bytes_hashed,dc.invalidations,dc.gen_skips,dc.t8_scan_unmapped,dc.t8_never_gpu_modified,dc.t8_upload_unscanned});
    c.cache_boundary=true;
  });
 }

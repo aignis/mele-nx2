@@ -531,7 +531,3 @@ shutil.copy2(project/'renderer/switch_videocore/include/t8_shutdown_guard.h',inc
 # T118/T106: apply graphical corrections after the complete09 overlay.
 from t106_graphics_overlay import generate as generate_t106
 generate_t106(root,u,project)
-
-# Coherent shader-input capture hooks, applied after the standard overlay.
-from t1059_capture_overlay import generate as generate_t1059
-generate_t1059(inc,project,u)

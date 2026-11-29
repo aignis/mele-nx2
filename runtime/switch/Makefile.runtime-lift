@@ -211,10 +211,6 @@ INCLUDE := -I$(DEVKITPRO)/libounce/include -I$(DEVKITPRO)/libnx/include -I$(PORT
 LIBPATHS := -L$(DEVKITPRO)/libounce/lib -L$(DEVKITPRO)/libnx/lib -L$(PORTLIBS)/lib
 LIBS := -lkaihen -lvulkan -lnx
 LDFLAGS += @$(CORPUS_RSP)
-# T1122: opt-in archive; original ARM64 remains the boot default.
-ifneq ($(strip $(T1122_CPP_LIB)),)
-LDFLAGS += -Wl,--whole-archive $(T1122_CPP_LIB) -Wl,--no-whole-archive
-endif
 LD := $(DEVKITPRO)/devkitA64/bin/aarch64-none-elf-gcc
 CC := $(LD)
 CXX := $(DEVKITPRO)/devkitA64/bin/aarch64-none-elf-g++

@@ -1,9 +1,5 @@
 /* SPDX-License-Identifier: GPL-2.0-or-later */
 #include "lift_session.h"
-#include "lift_shader_capture_optin.h"
-static int shader_capture_enabled;
-int lift_shader_capture_enabled(void) { return shader_capture_enabled; }
-#include "lift_instrumentation.h"
 #include <errno.h>
 #include <fcntl.h>
 #include <stdio.h>
@@ -190,7 +186,6 @@ __attribute__((weak)) int lift_threads_sample_cpu(char *buf, size_t cap, int fin
     (void)buf; (void)cap; (void)final; return 0;
 }
 int lift_profile_sample(uint64_t tick, int final) {
-    if(!final && !lift_instrumentation_full())return 0;
     char payload[4096] = {0}, cpu_buf[512] = {0}, clocks[160] = {0}, vkpc[512] = {0}, gate[1536] = {0}, line[8192];
 #ifdef __SWITCH__
     extern void lift_perf_clock_format(char *, size_t) __attribute__((weak)); if(lift_perf_clock_format) lift_perf_clock_format(clocks,sizeof clocks);
@@ -213,8 +208,8 @@ int lift_profile_sample(uint64_t tick, int final) {
         if (n > 0) payload[n] = 0;
         int cn = lift_threads_sample_cpu(cpu_buf, sizeof cpu_buf, final);
         if (cn <= 0 || (size_t)cn >= sizeof cpu_buf) cpu_buf[0] = 0;
-        int len = snprintf(line, sizeof line, "build=%s run=%s tick=%llu SAMPLER instrumentation=%s generation=%llu seq=%llu errno=%d snapshot_busy=%d snapshot_error=%d final=%d %s%s%s %s%s%s%s%s\n",
-                           session_build, session_run, (unsigned long long)tick, lift_instrumentation_full()?"full":"light", (unsigned long long)(lift_instrumentation_token()>>1), (unsigned long long)seq,
+        int len = snprintf(line, sizeof line, "build=%s run=%s tick=%llu SAMPLER seq=%llu errno=%d snapshot_busy=%d snapshot_error=%d final=%d %s%s%s %s%s%s%s%s\n",
+                           session_build, session_run, (unsigned long long)tick, (unsigned long long)seq,
                            lift_telemetry_errno(), 0, n < 0, final, payload,
                            cpu_buf[0] ? " " : "", cpu_buf, clocks, vkpc[0] ? " " : "", vkpc, gate[0] ? " " : "", gate);
         if (len > 0 && (size_t)len < sizeof line) ok = lift_session_append_profile(line, (unsigned long)len, final);
@@ -420,7 +415,6 @@ int lift_session_reserve(const char *root,const char *build,uint64_t a,uint64_t 
   if(errno!=EEXIST||attempt==65535){session_dir[0]=0;return 0;}
   if(++b==0)++a;
  }
- shader_capture_enabled=lift_shader_capture_read_optin("sdmc:/switch/me1-shader-inputs.enable");
  char path[512];
  if(!lift_session_path(path,sizeof path,"emergency.log"))goto fail;
  lift_session_boot_trace("reserve.emergency.enter",0,0,path);
@@ -439,7 +433,6 @@ int lift_session_reserve(const char *root,const char *build,uint64_t a,uint64_t 
  if(!lift_session_start(path,build,a,b))goto fail;
  if(!session_line("RUN_BEGIN",emergency_fd)||fsync(emergency_fd)||!session_line("RUN_BEGIN",fatal_fd)||fsync(fatal_fd))goto fail;
   sync_dir(session_dir);
- (void)lift_session_mark(shader_capture_enabled?"shader_capture_enabled":"shader_capture_disabled");
  (void)lift_session_mark("session_reserved");lift_session_boot_trace("reserve.complete",1,0,path);return 1;
 fail:
  {int saved=errno;lift_session_boot_trace("reserve.fail",0,saved,path);if(emergency_fd>=0)close(emergency_fd);if(fatal_fd>=0)close(fatal_fd);if(partial_fd>=0)close(partial_fd);emergency_fd=fatal_fd=partial_fd=-1;session_active=0;session_dir[0]=0;reserved_partial_path[0]=0;errno=saved;return 0;}

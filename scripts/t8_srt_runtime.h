@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #pragma once
-#include "t1059_shader_capture.h"
 #include <array>
 #include <atomic>
 #include <cstdio>
@@ -16,15 +15,12 @@
 namespace Shader {
 template<class T> inline T SrtSafeRead(u64 addr) {
     T value{};
-    bool valid=false;
+    if (!addr) return value;
 #ifdef __SWITCH__
-    if (addr && T8::Mapped(addr,sizeof(T))) valid=true;
-    if(valid) memcpy(&value,T8::GuestToHost(addr,sizeof(T)),sizeof(T));
+    if (T8::Mapped(addr,sizeof(T))) memcpy(&value,T8::GuestToHost(addr,sizeof(T)),sizeof(T));
 #else
-    if (addr && Core::Memory::Instance()->IsValidMapping(addr,sizeof(T))) valid=true;
-    if(valid) memcpy(&value,reinterpret_cast<void*>(addr),sizeof(T));
+    if (Core::Memory::Instance()->IsValidMapping(addr,sizeof(T))) memcpy(&value,reinterpret_cast<void*>(addr),sizeof(T));
 #endif
-    T1059::Record(addr,&value,sizeof(T),valid);
     return value;
 }
 inline std::atomic<u64> srt_calls{}, srt_mismatches{}, srt_max_depth{};

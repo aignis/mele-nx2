@@ -1,4 +1,3 @@
-#include "t1059_shader_capture.h"
 #include "t791_prepare.h"
 #if defined(__SWITCH__) || defined(ME1_PC_PIPELINE_CACHE_OVERLAY)
 #include <cstdlib>
@@ -67,7 +66,7 @@ void RegisterShaderMeta(const Shader::Info& info,
                         const std::optional<Shader::Gcn::FetchShaderData>& fetch_shader_data,
                         const Shader::StageSpecialization& spec, size_t perm_hash,
                         size_t perm_idx) {
-    if (!Storage::DataBase::Instance().IsOpened() && !(T1059::current && T1059::current->enabled)) {
+    if (!Storage::DataBase::Instance().IsOpened()) {
         return;
     }
 
@@ -83,14 +82,6 @@ void RegisterShaderMeta(const Shader::Info& info,
     spec.Serialize(ar);
     info.Serialize(ar);
 
-    if (T1059::current && T1059::current->enabled && T1059::current->error.empty()) {
-        if (T1059::current->ud.size()!=info.user_data.size_bytes() ||
-            std::memcmp(T1059::current->ud.data(),info.user_data.data(),info.user_data.size_bytes()))
-            T1059::current->Fail("userdata changed during translation");
-        auto exact = ar; auto bytes = exact.TakeOff();
-        T1059::current->Finish(bytes, perm_hash, perm_idx);
-    }
-    if (!Storage::DataBase::Instance().IsOpened()) return;
     Storage::DataBase::Instance().Save(Storage::BlobType::ShaderMeta,
                                        fmt::format("{:#018x}", perm_hash), ar.TakeOff());
 }

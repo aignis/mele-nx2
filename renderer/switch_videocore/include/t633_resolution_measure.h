@@ -16,9 +16,7 @@ struct View { float x{},y{},w{},h{}; int sx{},sy{}; unsigned sw{},sh{}; double e
 struct Sample { uint64_t ns{}, ordinal{}; unsigned mode{},width{},height{},layers{},colors{},views{}; bool depth{}; std::array<Attachment,9> attachments{}; std::array<View,16> viewport{}; };
 struct Collector { Sample pending{}; std::array<Sample,4> samples{}; unsigned count{},dropped{},cursor{}; uint64_t random{0x633672}; uint64_t ordinal{},next{}; bool active{}; };
 inline thread_local Collector collector;
-inline bool Current() {static thread_local uint64_t generation=UINT64_MAX;const auto t=lift_instrumentation_token();if(t!=generation){collector={};generation=t;}return !(t&1);}
 inline bool Begin() {
- if(!Current())return false;
  auto& c=collector; ++c.ordinal; c.active=false;
  // Clock reads once every 64 draws after the collection window closes.
  if(c.next && (c.ordinal&63)) return false;
@@ -38,7 +36,7 @@ inline void Viewport(unsigned i,float x,float y,float w,float h,int sx,int sy,un
  s.views=std::max(s.views,i+1);
 }
 inline void Commit() {
- auto& c=collector;if(!Current() || !c.active)return;c.active=false;
+ auto& c=collector;if(!c.active)return;c.active=false;
  const auto& s=c.pending;
  for(unsigned i=0;i<c.count;++i){const auto& p=c.samples[i];
   if(p.mode==s.mode && p.width==s.width && p.height==s.height && p.layers==s.layers && p.colors==s.colors && p.views==s.views && p.attachments==s.attachments && p.viewport==s.viewport)return;
@@ -64,7 +62,7 @@ inline void Line(FILE*, const char* format, ...) {
  else ++truncated;
 }
 inline void Flush(FILE* out=stdout) {
- auto& c=collector;if(!Current() || !c.count)return;
+ auto& c=collector;if(!c.count)return;
  const auto now=T8::Profile::Now(); batch_size=0;truncated=0;
  Line(out,"T633 batch timestamp_ns=%llu samples=%u replaced_states=%u config_status=unverified effective=viewport_scissor_renderarea_intersection_not_fragment_coverage\n",(unsigned long long)now,c.count,c.dropped);
  for(unsigned j=0;j<c.count;++j){const auto& s=c.samples[j];

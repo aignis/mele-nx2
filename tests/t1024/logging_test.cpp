@@ -1,3 +1,0 @@
-
-extern "C" void t8_diag_reset(){}
-int main(){Common::Log::ALL_LOGGERS[Common::Log::Class::Render]=std::make_shared<Common::Log::Logger>();lift_instrumentation_set(1);for(unsigned i=0;i<10000;i++){LOG_INFO(Render,"{}",++arguments);LOG_DEBUG(Render,"{}",++arguments);}assert(!arguments && !calls && !names);LOG_WARNING(Render,"{}",++arguments);LOG_ERROR(Render,"{}",++arguments);assert(arguments==2 && calls==2 && names==2);lift_instrumentation_set(0);LOG_INFO(Render,"{}",++arguments);assert(arguments==3 && calls==3 && names==3);puts("PASS actual logging macros: 20000 light info/debug arguments unevaluated, warnings/errors preserved, full resumes");}
