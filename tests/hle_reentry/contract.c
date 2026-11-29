@@ -15,12 +15,18 @@ static unsigned failures,depth,max_depth,outer_mode,crossings;
 static const uint64_t *live_args[4];
 static LiftGuestContext rebound;
 static unsigned rebound_once;
-unsigned lift_yield_quota=4096,lift_quota_left __attribute__((visibility("hidden")))=4096;
+unsigned lift_yield_quota=4096;
+_Thread_local unsigned lift_quota_left __attribute__((visibility("hidden")))=4096;
 unsigned long long lift_quota_yields,lift_quota_skipped_hle;
 static int g_started=1,g_current_idx=-1;
 static unsigned g_hle_depth[THREAD_MAX+1];
 static int has_runnable_other(int slot){(void)slot;return 1;}
 void me1_yield(void){failures++;puts("UNEXPECTED_QUOTA_YIELD");}
+_Thread_local int lift_preemptive_mode __attribute__((visibility("hidden")));
+static unsigned native_backoff_rounds;
+_Thread_local unsigned lift_native_spin_left __attribute__((visibility("hidden")));
+static void native_progress(const char *event){(void)event;}
+static void native_backoff(void){abort();}
 /* PRODUCTION_QUOTA_AND_DEPTH */
 int me1_current_slot(void){return g_current_idx;}
 void me1_thread_exit(uint64_t value){(void)value;abort();}
@@ -43,6 +49,8 @@ extern int bridge_probe(uint8_t*,uint64_t);
 static void check(int ok,const char*what){if(!ok){failures++;printf("FAIL_%s depth=%u\n",what,depth);}}
 static uint64_t fpcr(void){uint64_t x;__asm__ volatile("mrs %0,fpcr":"=r"(x));return x;}
 static uint64_t fpsr(void){uint64_t x;__asm__ volatile("mrs %0,fpsr":"=r"(x));return x;}
+void hle_import_resolve(const char *n,HleImportDescriptor *d){*d=(HleImportDescriptor){.name=n};}
+uint64_t hle_dispatch_indexed(const HleImportDescriptor *d,const uint64_t *a,LiftHleResult *r){return hle_dispatch_frame(d?d->name:0,a,r);}
 uint64_t hle_dispatch_frame(const char *name,const uint64_t *a,LiftHleResult *out){
  unsigned index=depth++;crossings++;if(depth>max_depth)max_depth=depth;
  for(unsigned i=0;i<index;i++)check(live_args[i]!=a,"FRAME_ALIAS");

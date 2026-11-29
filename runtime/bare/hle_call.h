@@ -21,6 +21,10 @@ _Static_assert(offsetof(LiftHleCall,result.fp_bits)==HLE_CALL_FP_BITS,"HLE FP bi
 _Static_assert(sizeof(LiftHleCall)==HLE_CALL_SIZE,"HLE frame ABI");
 /* Scalar results use the C return; the bridge publishes it in result.value.
  * FP bits/selectors are explicit output fields. Each caller owns its result. */
+/* Immutable after resolution; copy out of site caches before any reentrant call. */
+typedef struct { const char *name; void *lock; unsigned index, can_block; } HleImportDescriptor;
+void hle_import_resolve(const char *, HleImportDescriptor *);
+uint64_t hle_dispatch_indexed(const HleImportDescriptor *, const uint64_t *, LiftHleResult *);
 uint64_t hle_dispatch(const char *, const uint64_t *);
 uint64_t hle_dispatch_frame(const char *, const uint64_t *, LiftHleResult *);
 int me1_math_dispatch_frame(const char *, const uint64_t *, uint64_t *, uint64_t, LiftHleResult *);

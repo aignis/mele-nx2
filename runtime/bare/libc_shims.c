@@ -1342,12 +1342,27 @@ static int fios_op_new(uint64_t result, uint64_t count) {
 
 /* Register snapshot order from trampoline.S: x19..x26 at [0..7]:
  *   [0]=RAX [1]=RBX [2]=RCX [3]=RDX [4]=RSI [5]=RDI [6]=RBP [7]=RSP */
-static uint64_t hle_dispatch_body(const char*,const uint64_t*,LiftHleResult*,HleServiceActivation*);
+/* T920: the general-route APIs observed in T923. IDs only select existing
+ * bodies; platform dispatch and the trampoline ABI remain unchanged. */
+enum { HI_NONE, HI_WLEN, HI_SCASE, HI_NCOPY, HI_WNCOPY, HI_WCOPY, HI_MUTEX, HI_POSIX_MUTEX, HI_UNLOCK, HI_POSIX_UNLOCK, HI_TID, HI_STRLEN, HI_COPY };
+static uint64_t hle_dispatch_body(const char*,const uint64_t*,LiftHleResult*,HleServiceActivation*,unsigned);
 static uint64_t hle_dispatch_same(HleServiceActivation*,const char*,const uint64_t*);
-static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResult *result,HleServiceActivation *activation) {
+static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResult *result,HleServiceActivation *activation,unsigned index) {
     uint64_t rdi = a[5], rsi = a[4], rdx = a[3], rcx = a[2];
 
     if (!name) return 0;
+    int sn=0;
+    switch(index) {
+    case HI_WLEN: goto indexed_wlen;
+    case HI_SCASE: goto indexed_scase;
+    case HI_NCOPY: goto indexed_ncopy;
+    case HI_WNCOPY: case HI_WCOPY: goto indexed_wcopy;
+    case HI_MUTEX: case HI_POSIX_MUTEX: case HI_UNLOCK: case HI_POSIX_UNLOCK: goto indexed_mutex;
+    case HI_TID: goto indexed_tid;
+    case HI_STRLEN: goto indexed_strlen;
+    case HI_COPY: goto indexed_copy;
+    default: break;
+    }
     /* P-D36 fast path: the hottest imports (profile: _Towctrans alone was ~65% of all
      * crossings - UE3 case-folds strings one character at a time). Names come from the
      * per-site cache, so the pointer is stable: compare it before any str_eq chain. */
@@ -1361,14 +1376,17 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
             return c;
         }
         if (cached_import_name(name,&p_wlen,"wcslen")) {
+indexed_wlen: ;
             if (!gok(rdi, 2)) return 0;
             const uint16_t *q = (const uint16_t *)(void *)(guest + rdi);
             uint64_t n = 0, max = wmax(rdi);
             while (n < 0x100000 && n < max && q[n]) n++;
             return n;
         }
-        int sn = cached_import_name(name,&p_sncase,"strncasecmp");
+        sn = cached_import_name(name,&p_sncase,"strncasecmp");
         if (sn || cached_import_name(name,&p_scase,"strcasecmp")) {
+indexed_scase: ;
+            if(index) sn=0;
             if (!gok(rdi, 1) || !gok(rsi, 1)) return 0;
             const uint8_t *x = gmem(rdi), *y = gmem(rsi);
             uint64_t lim = sn ? rdx : 0x1000000;
@@ -1406,6 +1424,7 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
 
     /* --- string / memory primitives (honest implementations) --- */
     if (str_eq(name, "strlen")) {
+indexed_strlen: ;
         if (!gok(rdi, 1)) return 0;
         const uint8_t *p = gmem(rdi);
         uint64_t n = 0;
@@ -1472,6 +1491,7 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         return 0;
     }
     if (str_eq(name, "strcpy")) {
+indexed_copy: ;
         /* RDX is not an argument here: a residual value must not limit the copy. The
          * terminator is part of the contract (contract test: strcpy-terminator). */
         if (!gok(rsi, 1) || !gok(rdi, 1)) return 0;
@@ -1487,6 +1507,7 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         return rdi;
     }
     if (str_eq(name, "strncpy")) {
+indexed_ncopy: ;
         if (!gok(rdi, rdx ? rdx : 1) || !gok(rsi, 1)) return 0;
         uint8_t *d = gmem(rdi);
         const uint8_t *s = gmem(rsi);
@@ -1540,7 +1561,8 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         return n;
     }
     if (str_eq(name, "wcsncpy") || str_eq(name, "wcscpy")) {
-        int cpy = str_eq(name, "wcscpy");
+        indexed_wcopy: ;
+        int cpy = index ? index==HI_WCOPY : str_eq(name, "wcscpy");
         uint64_t dmax = wmax(rdi), smax = wmax(rsi);
         /* wcsncpy: reject a count that does not fit in the window before it is scaled */
         if (!cpy && rdx > dmax) return 0;
@@ -2559,6 +2581,7 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         return slot < 0 ? 0x100u : (uint64_t)(slot + 1);
     }
     if (str_eq(name, "scePthreadGetthreadid") || str_eq(name, "pthread_getthreadid_np")) {
+indexed_tid: ;
         /* int scePthreadGetthreadid(void): NO arguments, the id comes back in EAX (shadPS4:
          * `return g_curthread->tid`). The previous version wrote the id through RDI, i.e.
          * through whatever the caller left there: at hits=35875 RDI was the engine's global
@@ -3262,29 +3285,30 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
      * Mutexes are recursive (a superset of the default/errorcheck behaviour UE3 needs). */
     if (str_pref(name, "scePthreadMutex") || str_pref(name, "pthread_mutex_") ||
         str_pref(name, "scePthreadCond") || str_pref(name, "pthread_cond_")) {
+indexed_mutex: ;
         const int posix = name[0] == 'p';
         const char *op = name + (posix ? 8 : 10);          /* after "pthread_" / "scePthread" */
         int me = me1_current_slot();
         /* attribute objects: nothing to keep (all mutexes are recursive) */
-        if (str_pref(op, "Mutexattr") || str_pref(op, "mutexattr") ||
-            str_pref(op, "Condattr") || str_pref(op, "condattr")) {
-            if ((str_eq(op, "MutexattrInit") || str_eq(op, "mutexattr_init") ||
-                 str_eq(op, "CondattrInit") || str_eq(op, "condattr_init")) && rdi && gok(rdi, 8))
+        if ((!index && str_pref(op, "Mutexattr")) || (!index && str_pref(op, "mutexattr")) ||
+            (!index && str_pref(op, "Condattr")) || (!index && str_pref(op, "condattr"))) {
+            if (((!index && str_eq(op, "MutexattrInit")) || (!index && str_eq(op, "mutexattr_init")) ||
+                 (!index && str_eq(op, "CondattrInit")) || (!index && str_eq(op, "condattr_init"))) && rdi && gok(rdi, 8))
                 *(uint64_t *)(void *)(guest + rdi) = 0x41545452ull;   /* "RTTA", opaque */
             return 0;
         }
-        int is_cond = str_pref(op, "Cond") || str_pref(op, "cond_");
+        int is_cond = (!index && str_pref(op, "Cond")) || (!index && str_pref(op, "cond_"));
         if (!rdi || !gok(rdi, 8)) return 0x80020016ull;              /* EINVAL */
         uint64_t *slot = (uint64_t *)(void *)(guest + rdi);
-        if (str_eq(op, "MutexInit") || str_eq(op, "mutex_init") ||
-            str_eq(op, "CondInit") || str_eq(op, "cond_init")) {
+        if ((!index && str_eq(op, "MutexInit")) || (!index && str_eq(op, "mutex_init")) ||
+            (!index && str_eq(op, "CondInit")) || (!index && str_eq(op, "cond_init"))) {
             int h = sync_alloc(is_cond);
             if (h < 0) return 0x8002000cull;                        /* ENOMEM */
             *slot = SYNC_TAG | (uint64_t)h;
             return 0;
         }
-        if (str_eq(op, "MutexDestroy") || str_eq(op, "mutex_destroy") ||
-            str_eq(op, "CondDestroy") || str_eq(op, "cond_destroy")) {
+        if ((!index && str_eq(op, "MutexDestroy")) || (!index && str_eq(op, "mutex_destroy")) ||
+            (!index && str_eq(op, "CondDestroy")) || (!index && str_eq(op, "cond_destroy"))) {
             int h = sync_handle(slot, is_cond, 0);
             if (h >= 0) { sync_used[h] = 0; sync_destroy_notify(h); }
             *slot = 0;
@@ -3294,9 +3318,9 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         if (h < 0) return 0x8002000cull;
         uint64_t generation=sync_generation[h];
         if (!is_cond) {
-            if (str_eq(op, "MutexLock") || str_eq(op, "mutex_lock") ||
-                str_eq(op, "MutexTimedlock") || str_eq(op, "mutex_timedlock")) {
-                int timed = str_eq(op, "MutexTimedlock") || str_eq(op, "mutex_timedlock");
+            if (index==HI_MUTEX || index==HI_POSIX_MUTEX || (!index && str_eq(op, "MutexLock")) || (!index && str_eq(op, "mutex_lock")) ||
+                (!index && str_eq(op, "MutexTimedlock")) || (!index && str_eq(op, "mutex_timedlock"))) {
+                int timed = (!index && str_eq(op, "MutexTimedlock")) || (!index && str_eq(op, "mutex_timedlock"));
                 uint64_t until=UINT64_MAX;
                 if(lift_wait_concurrent() && timed) { int bad=0;until=native_until(native_timeout_ns(posix,rsi,&bad));if(bad)return posix?22u:0x80020016ull; }
                 for (unsigned spin = 0; sync_owner[h] != SYNC_FREE && sync_owner[h] != me; spin++) {
@@ -3316,13 +3340,13 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
                 sync_count[h]++;
                 return 0;
             }
-            if (str_eq(op, "MutexTrylock") || str_eq(op, "mutex_trylock")) {
+            if (!index && (str_eq(op, "MutexTrylock") || str_eq(op, "mutex_trylock"))) {
                 if (sync_owner[h] != SYNC_FREE && sync_owner[h] != me) return posix ? 16u : 0x80020010ull; /* EBUSY */
                 sync_owner[h] = me;
                 sync_count[h]++;
                 return 0;
             }
-            if (str_eq(op, "MutexUnlock") || str_eq(op, "mutex_unlock")) {
+            if (index==HI_UNLOCK || index==HI_POSIX_UNLOCK || str_eq(op, "MutexUnlock") || str_eq(op, "mutex_unlock")) {
                 if (sync_owner[h] != me) return posix ? 1u : 0x80020001ull;   /* EPERM */
                 if (--sync_count[h] <= 0) { sync_count[h] = 0; sync_owner[h] = SYNC_FREE; sync_notify(h); }
                 return 0;
@@ -3495,6 +3519,36 @@ static LiftMutex *service_lock(const char *name) {
 static int service_can_block(const char *n) {
  return n && (str_eq(n,"qsort") || str_eq(n,"_ZSt13_Execute_onceRSt9once_flagPFiPvS1_PS1_ES1_") || str_eq(n,"__cxa_guard_acquire") || str_eq(n,"scePthreadJoin") || str_eq(n,"pthread_join") || str_eq(n,"sceKernelWaitSema") || str_eq(n,"sceKernelWaitEventFlag") || str_eq(n,"scePthreadMutexLock") || str_eq(n,"pthread_mutex_lock") || str_eq(n,"scePthreadMutexTimedlock") || str_eq(n,"pthread_mutex_timedlock") || str_eq(n,"scePthreadCondWait") || str_eq(n,"pthread_cond_wait") || str_eq(n,"scePthreadCondTimedwait") || str_eq(n,"pthread_cond_timedwait") || str_eq(n,"sceKernelUsleep") || str_eq(n,"usleep") || str_eq(n,"sceKernelSleep") || str_eq(n,"sleep") || str_eq(n,"sceKernelNanosleep") || str_eq(n,"nanosleep"));
 }
+void hle_import_resolve(const char *name,HleImportDescriptor *d) {
+ *d=(HleImportDescriptor){.name=name};
+ if(!name)return;
+ static const struct { const char *name; unsigned index; } known[]={
+ {"wcslen",HI_WLEN},{"strcasecmp",HI_SCASE},{"strncpy",HI_NCOPY},
+ {"wcsncpy",HI_WNCOPY},{"wcscpy",HI_WCOPY},
+ {"scePthreadMutexLock",HI_MUTEX},{"pthread_mutex_lock",HI_POSIX_MUTEX},
+ {"scePthreadMutexUnlock",HI_UNLOCK},{"pthread_mutex_unlock",HI_POSIX_UNLOCK},
+ {"scePthreadGetthreadid",HI_TID},{"pthread_getthreadid_np",HI_TID},
+ {"strlen",HI_STRLEN},{"strcpy",HI_COPY}};
+ for(unsigned i=0;i<sizeof known/sizeof known[0];i++)
+  if(str_eq(name,known[i].name)){d->index=known[i].index;break;}
+ d->lock=service_lock(name);d->can_block=service_can_block(name);
+}
+uint64_t hle_dispatch_indexed(const HleImportDescriptor *d,const uint64_t *args,LiftHleResult *result) {
+ if(!d || !d->index)return hle_dispatch_frame(d?d->name:0,args,result);
+ const char *name=d->name;
+ if(d->can_block)lift_sync_assert_unlocked();
+#ifdef LIFT_WG_ENABLED
+ LiftWgFrame wg_frame;uint64_t wg_ret=0;if(gok(args[7],8))memcpy(&wg_ret,guest+args[7],8);lift_wg_enter(name,args,wg_ret,&wg_frame);
+#endif
+ HleServiceActivation activation={d->lock};
+ if(activation.lock)lift_mutex_lock(activation.lock);
+ uint64_t value=hle_dispatch_body(name,args,result,&activation,d->index);
+ if(activation.lock)lift_mutex_unlock(activation.lock);
+#ifdef LIFT_WG_ENABLED
+ lift_wg_leave(&wg_frame);
+#endif
+ return value;
+}
 uint64_t hle_dispatch_frame(const char *name,const uint64_t *args,LiftHleResult *result) {
  if(service_can_block(name)) lift_sync_assert_unlocked();
 #ifdef LIFT_WG_ENABLED
@@ -3502,7 +3556,7 @@ uint64_t hle_dispatch_frame(const char *name,const uint64_t *args,LiftHleResult 
 #endif
  HleServiceActivation activation={service_lock(name)};
  if(activation.lock) lift_mutex_lock(activation.lock);
- uint64_t value=hle_dispatch_body(name,args,result,&activation);
+ uint64_t value=hle_dispatch_body(name,args,result,&activation,0);
  if(activation.lock) lift_mutex_unlock(activation.lock);
 #ifdef LIFT_WG_ENABLED
  lift_wg_leave(&wg_frame);
@@ -3513,7 +3567,7 @@ static uint64_t hle_dispatch_same(HleServiceActivation *activation,const char *n
  LiftHleResult result={0};
  if(activation->lock && service_lock(name)==activation->lock) {
   lift_mutex_service_enter(activation->lock);
-  uint64_t value=hle_dispatch_body(name,args,&result,activation);
+  uint64_t value=hle_dispatch_body(name,args,&result,activation,0);
   lift_mutex_service_leave(activation->lock);return value;
  }
  return hle_dispatch_frame(name,args,&result);
