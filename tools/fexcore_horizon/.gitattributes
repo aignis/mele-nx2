@@ -1,0 +1,2 @@
+# Scripts, sources list and the patch run under WSL/Linux: keep LF on every platform.
+* text eol=lf

@@ -1,0 +1,1829 @@
+diff -ruN a/CodeEmitter/CodeEmitter/ALUOps.inl b/CodeEmitter/CodeEmitter/ALUOps.inl
+--- a/CodeEmitter/CodeEmitter/ALUOps.inl	2026-11-29 11:44:33.142118652 +0100
++++ b/CodeEmitter/CodeEmitter/ALUOps.inl	2026-11-29 11:58:53.656647900 +0100
+@@ -37,7 +37,7 @@
+   }
+ 
+   [[nodiscard]] BranchEncodeSucceeded adr(ARMEmitter::Register rd, const BackwardLabel* Label) {
+-    int32_t Imm = static_cast<int32_t>(Label->Location - GetCursorAddress<uint8_t*>());
++    int32_t Imm = static_cast<int32_t>(Label->Location - GetRawCursorAddress<uint8_t*>());
+     if (IsADRRange(Imm)) {
+       constexpr uint32_t Op = 0b0001'0000 << 24;
+       DataProcessing_PCRel_Imm(Op, rd, Imm);
+@@ -48,7 +48,7 @@
+     return BranchEncodeSucceeded::Failure;
+   }
+   [[nodiscard]] BranchEncodeSucceeded adr(ARMEmitter::Register rd, ForwardLabel* Label) {
+-    AddLocationToLabel(Label, ForwardLabel::Reference {.Location = GetCursorAddress<uint8_t*>(), .Type = ForwardLabel::InstType::ADR});
++    AddLocationToLabel(Label, ForwardLabel::Reference {.Location = GetRawCursorAddress<uint8_t*>(), .Type = ForwardLabel::InstType::ADR});
+     constexpr uint32_t Op = 0b0001'0000 << 24;
+     DataProcessing_PCRel_Imm(Op, rd, 0);
+ 
+@@ -70,7 +70,7 @@
+   }
+ 
+   [[nodiscard]] BranchEncodeSucceeded adrp(ARMEmitter::Register rd, const BackwardLabel* Label) {
+-    int64_t Imm = reinterpret_cast<int64_t>(Label->Location) - (GetCursorAddress<int64_t>() & ~0xFFFLL);
++    int64_t Imm = reinterpret_cast<int64_t>(Label->Location) - (GetRawCursorAddress<int64_t>() & ~0xFFFLL);
+ 
+     if (IsADRPRange(Imm) && IsADRPAligned(Imm)) {
+       constexpr uint32_t Op = 0b1001'0000 << 24;
+@@ -83,7 +83,7 @@
+   }
+ 
+   [[nodiscard]] BranchEncodeSucceeded adrp(ARMEmitter::Register rd, ForwardLabel* Label) {
+-    AddLocationToLabel(Label, ForwardLabel::Reference {.Location = GetCursorAddress<uint8_t*>(), .Type = ForwardLabel::InstType::ADRP});
++    AddLocationToLabel(Label, ForwardLabel::Reference {.Location = GetRawCursorAddress<uint8_t*>(), .Type = ForwardLabel::InstType::ADRP});
+     constexpr uint32_t Op = 0b1001'0000 << 24;
+     DataProcessing_PCRel_Imm(Op, rd, 0);
+ 
+@@ -136,7 +136,7 @@
+     return BranchEncodeSucceeded::Success;
+   }
+   [[nodiscard]] BranchEncodeSucceeded LongAddressGen(ARMEmitter::Register rd, ForwardLabel* Label) {
+-    AddLocationToLabel(Label, ForwardLabel::Reference {.Location = GetCursorAddress<uint8_t*>(), .Type = ForwardLabel::InstType::LONG_ADDRESS_GEN});
++    AddLocationToLabel(Label, ForwardLabel::Reference {.Location = GetRawCursorAddress<uint8_t*>(), .Type = ForwardLabel::InstType::LONG_ADDRESS_GEN});
+     // Emit a register index and two nops. These will be backpatched.
+     dc32(rd.Idx());
+     nop();
+diff -ruN a/CodeEmitter/CodeEmitter/BranchOps.inl b/CodeEmitter/CodeEmitter/BranchOps.inl
+--- a/CodeEmitter/CodeEmitter/BranchOps.inl	2026-11-29 11:44:33.142118652 +0100
++++ b/CodeEmitter/CodeEmitter/BranchOps.inl	2026-11-29 11:58:53.666948000 +0100
+@@ -21,7 +21,7 @@
+     Branch_Conditional(Op, 0, 0, Cond, Imm);
+   }
+   [[nodiscard]] BranchEncodeSucceeded b(ARMEmitter::Condition Cond, const BackwardLabel* Label) {
+-    int32_t Imm = static_cast<int32_t>(Label->Location - GetCursorAddress<uint8_t*>());
++    int32_t Imm = static_cast<int32_t>(Label->Location - GetRawCursorAddress<uint8_t*>());
+     if (Imm >= -1048576 && Imm <= 1048575 && ((Imm & 0b11) == 0)) {
+       constexpr uint32_t Op = 0b0101'010 << 25;
+       Branch_Conditional(Op, 0, 0, Cond, Imm >> 2);
+@@ -32,7 +32,7 @@
+     return BranchEncodeSucceeded::Failure;
+   }
+   [[nodiscard]] BranchEncodeSucceeded b(ARMEmitter::Condition Cond, ForwardLabel* Label) {
+-    AddLocationToLabel(Label, ForwardLabel::Reference {.Location = GetCursorAddress<uint8_t*>(), .Type = ForwardLabel::InstType::BC});
++    AddLocationToLabel(Label, ForwardLabel::Reference {.Location = GetRawCursorAddress<uint8_t*>(), .Type = ForwardLabel::InstType::BC});
+     constexpr uint32_t Op = 0b0101'010 << 25;
+     Branch_Conditional(Op, 0, 0, Cond, 0);
+ 
+@@ -54,7 +54,7 @@
+     Branch_Conditional(Op, 0, 1, Cond, Imm);
+   }
+   [[nodiscard]] BranchEncodeSucceeded bc(ARMEmitter::Condition Cond, const BackwardLabel* Label) {
+-    int32_t Imm = static_cast<int32_t>(Label->Location - GetCursorAddress<uint8_t*>());
++    int32_t Imm = static_cast<int32_t>(Label->Location - GetRawCursorAddress<uint8_t*>());
+     if (Imm >= -1048576 && Imm <= 1048575 && ((Imm & 0b11) == 0)) {
+       constexpr uint32_t Op = 0b0101'010 << 25;
+       Branch_Conditional(Op, 0, 1, Cond, Imm >> 2);
+@@ -66,7 +66,7 @@
+   }
+ 
+   [[nodiscard]] BranchEncodeSucceeded bc(ARMEmitter::Condition Cond, ForwardLabel* Label) {
+-    AddLocationToLabel(Label, ForwardLabel::Reference {.Location = GetCursorAddress<uint8_t*>(), .Type = ForwardLabel::InstType::BC});
++    AddLocationToLabel(Label, ForwardLabel::Reference {.Location = GetRawCursorAddress<uint8_t*>(), .Type = ForwardLabel::InstType::BC});
+     constexpr uint32_t Op = 0b0101'010 << 25;
+     Branch_Conditional(Op, 0, 1, Cond, 0);
+ 
+@@ -115,7 +115,7 @@
+     UnconditionalBranch(Op, Imm);
+   }
+   [[nodiscard]] BranchEncodeSucceeded b(const BackwardLabel* Label) {
+-    int32_t Imm = static_cast<int32_t>(Label->Location - GetCursorAddress<uint8_t*>());
++    int32_t Imm = static_cast<int32_t>(Label->Location - GetRawCursorAddress<uint8_t*>());
+     if (Imm >= -134217728 && Imm <= 134217724 && ((Imm & 0b11) == 0)) {
+       constexpr uint32_t Op = 0b0001'01 << 26;
+       UnconditionalBranch(Op, Imm >> 2);
+@@ -126,7 +126,7 @@
+     return BranchEncodeSucceeded::Failure;
+   }
+   [[nodiscard]] BranchEncodeSucceeded b(ForwardLabel* Label) {
+-    AddLocationToLabel(Label, ForwardLabel::Reference {.Location = GetCursorAddress<uint8_t*>(), .Type = ForwardLabel::InstType::B});
++    AddLocationToLabel(Label, ForwardLabel::Reference {.Location = GetRawCursorAddress<uint8_t*>(), .Type = ForwardLabel::InstType::B});
+     constexpr uint32_t Op = 0b0001'01 << 26;
+ 
+     UnconditionalBranch(Op, 0);
+@@ -150,7 +150,7 @@
+   }
+ 
+   [[nodiscard]] BranchEncodeSucceeded bl(const BackwardLabel* Label) {
+-    int32_t Imm = static_cast<int32_t>(Label->Location - GetCursorAddress<uint8_t*>());
++    int32_t Imm = static_cast<int32_t>(Label->Location - GetRawCursorAddress<uint8_t*>());
+     if (Imm >= -134217728 && Imm <= 134217724 && ((Imm & 0b11) == 0)) {
+       constexpr uint32_t Op = 0b1001'01 << 26;
+       UnconditionalBranch(Op, Imm >> 2);
+@@ -162,7 +162,7 @@
+     return BranchEncodeSucceeded::Failure;
+   }
+   [[nodiscard]] BranchEncodeSucceeded bl(ForwardLabel* Label) {
+-    AddLocationToLabel(Label, ForwardLabel::Reference {.Location = GetCursorAddress<uint8_t*>(), .Type = ForwardLabel::InstType::B});
++    AddLocationToLabel(Label, ForwardLabel::Reference {.Location = GetRawCursorAddress<uint8_t*>(), .Type = ForwardLabel::InstType::B});
+     constexpr uint32_t Op = 0b1001'01 << 26;
+ 
+     UnconditionalBranch(Op, 0);
+@@ -187,7 +187,7 @@
+   }
+ 
+   [[nodiscard]] BranchEncodeSucceeded cbz(ARMEmitter::Size s, ARMEmitter::Register rt, const BackwardLabel* Label) {
+-    int32_t Imm = static_cast<int32_t>(Label->Location - GetCursorAddress<uint8_t*>());
++    int32_t Imm = static_cast<int32_t>(Label->Location - GetRawCursorAddress<uint8_t*>());
+ 
+     if (Imm >= -1048576 && Imm <= 1048575 && ((Imm & 0b11) == 0)) {
+       constexpr uint32_t Op = 0b0011'0100 << 24;
+@@ -200,7 +200,7 @@
+   }
+ 
+   [[nodiscard]] BranchEncodeSucceeded cbz(ARMEmitter::Size s, ARMEmitter::Register rt, ForwardLabel* Label) {
+-    AddLocationToLabel(Label, ForwardLabel::Reference {.Location = GetCursorAddress<uint8_t*>(), .Type = ForwardLabel::InstType::BC});
++    AddLocationToLabel(Label, ForwardLabel::Reference {.Location = GetRawCursorAddress<uint8_t*>(), .Type = ForwardLabel::InstType::BC});
+ 
+     constexpr uint32_t Op = 0b0011'0100 << 24;
+ 
+@@ -225,7 +225,7 @@
+   }
+ 
+   [[nodiscard]] BranchEncodeSucceeded cbnz(ARMEmitter::Size s, ARMEmitter::Register rt, const BackwardLabel* Label) {
+-    int32_t Imm = static_cast<int32_t>(Label->Location - GetCursorAddress<uint8_t*>());
++    int32_t Imm = static_cast<int32_t>(Label->Location - GetRawCursorAddress<uint8_t*>());
+ 
+     if (Imm >= -1048576 && Imm <= 1048575 && ((Imm & 0b11) == 0)) {
+       constexpr uint32_t Op = 0b0011'0101 << 24;
+@@ -238,7 +238,7 @@
+   }
+ 
+   [[nodiscard]] BranchEncodeSucceeded cbnz(ARMEmitter::Size s, ARMEmitter::Register rt, ForwardLabel* Label) {
+-    AddLocationToLabel(Label, ForwardLabel::Reference {.Location = GetCursorAddress<uint8_t*>(), .Type = ForwardLabel::InstType::BC});
++    AddLocationToLabel(Label, ForwardLabel::Reference {.Location = GetRawCursorAddress<uint8_t*>(), .Type = ForwardLabel::InstType::BC});
+ 
+     constexpr uint32_t Op = 0b0011'0101 << 24;
+ 
+@@ -263,7 +263,7 @@
+     TestAndBranch(Op, rt, Bit, Imm);
+   }
+   [[nodiscard]] BranchEncodeSucceeded tbz(ARMEmitter::Register rt, uint32_t Bit, const BackwardLabel* Label) {
+-    int32_t Imm = static_cast<int32_t>(Label->Location - GetCursorAddress<uint8_t*>());
++    int32_t Imm = static_cast<int32_t>(Label->Location - GetRawCursorAddress<uint8_t*>());
+ 
+     if (Imm >= -32768 && Imm <= 32764 && ((Imm & 0b11) == 0)) {
+       constexpr uint32_t Op = 0b0011'0110 << 24;
+@@ -276,7 +276,7 @@
+   }
+ 
+   [[nodiscard]] BranchEncodeSucceeded tbz(ARMEmitter::Register rt, uint32_t Bit, ForwardLabel* Label) {
+-    AddLocationToLabel(Label, ForwardLabel::Reference {.Location = GetCursorAddress<uint8_t*>(), .Type = ForwardLabel::InstType::TEST_BRANCH});
++    AddLocationToLabel(Label, ForwardLabel::Reference {.Location = GetRawCursorAddress<uint8_t*>(), .Type = ForwardLabel::InstType::TEST_BRANCH});
+ 
+     constexpr uint32_t Op = 0b0011'0110 << 24;
+ 
+@@ -300,7 +300,7 @@
+     TestAndBranch(Op, rt, Bit, Imm);
+   }
+   [[nodiscard]] BranchEncodeSucceeded tbnz(ARMEmitter::Register rt, uint32_t Bit, const BackwardLabel* Label) {
+-    int32_t Imm = static_cast<int32_t>(Label->Location - GetCursorAddress<uint8_t*>());
++    int32_t Imm = static_cast<int32_t>(Label->Location - GetRawCursorAddress<uint8_t*>());
+ 
+     if (Imm >= -32768 && Imm <= 32764 && ((Imm & 0b11) == 0)) {
+       constexpr uint32_t Op = 0b0011'0111 << 24;
+@@ -313,7 +313,7 @@
+   }
+ 
+   [[nodiscard]] BranchEncodeSucceeded tbnz(ARMEmitter::Register rt, uint32_t Bit, ForwardLabel* Label) {
+-    AddLocationToLabel(Label, ForwardLabel::Reference {.Location = GetCursorAddress<uint8_t*>(), .Type = ForwardLabel::InstType::TEST_BRANCH});
++    AddLocationToLabel(Label, ForwardLabel::Reference {.Location = GetRawCursorAddress<uint8_t*>(), .Type = ForwardLabel::InstType::TEST_BRANCH});
+     constexpr uint32_t Op = 0b0011'0111 << 24;
+ 
+     TestAndBranch(Op, rt, Bit, 0);
+diff -ruN a/CodeEmitter/CodeEmitter/Buffer.h b/CodeEmitter/CodeEmitter/Buffer.h
+--- a/CodeEmitter/CodeEmitter/Buffer.h	2026-11-29 11:44:33.142118652 +0100
++++ b/CodeEmitter/CodeEmitter/Buffer.h	2026-11-29 11:58:42.623576900 +0100
+@@ -57,8 +57,21 @@
+     CurrentOffset += Size - CurrentAlignment;
+   }
+ 
++  // Horizon port: the emission buffer can be a writable staging alias of the memory that will execute the code. The
++  // bias is (executable address - staging address). GetCursorAddress() answers "where will this instruction run" and
++  // is what absolute-address captures use; GetRawCursorAddress() is where bytes are written and is what label
++  // patching uses. With no bias (every other host, and the JIT temp buffers) both are the same.
++  void SetAddressBias(int64_t Bias) {
++    AddressBias = Bias;
++  }
++
+   template<typename T>
+   T GetCursorAddress() const {
++    return reinterpret_cast<T>(CurrentOffset + AddressBias);
++  }
++
++  template<typename T>
++  T GetRawCursorAddress() const {
+     return reinterpret_cast<T>(CurrentOffset);
+   }
+ 
+@@ -96,5 +109,6 @@
+   uint8_t* BufferBase;
+   uint8_t* CurrentOffset;
+   uint64_t Size;
++  int64_t AddressBias {};
+ };
+ } // namespace ARMEmitter
+diff -ruN a/CodeEmitter/CodeEmitter/Emitter.h b/CodeEmitter/CodeEmitter/Emitter.h
+--- a/CodeEmitter/CodeEmitter/Emitter.h	2026-11-29 11:44:33.142118652 +0100
++++ b/CodeEmitter/CodeEmitter/Emitter.h	2026-11-29 12:19:22.320967200 +0100
+@@ -363,6 +363,7 @@
+   FPCR = GenSystemReg<0b11, 0b011, 0b0100, 0b0100, 0b000>,
+   TPIDRRO_EL0 = GenSystemReg<0b11, 0b011, 0b1101, 0b0000, 0b011>,
+   CNTFRQ_EL0 = GenSystemReg<0b11, 0b011, 0b1110, 0b0000, 0b000>,
++  CNTPCT_EL0 = GenSystemReg<0b11, 0b011, 0b1110, 0b0000, 0b001>,
+   CNTVCT_EL0 = GenSystemReg<0b11, 0b011, 0b1110, 0b0000, 0b010>,
+   CNTVCTSS_EL0 = GenSystemReg<0b11, 0b011, 0b1110, 0b0000, 0b110>,
+ };
+@@ -649,14 +650,14 @@
+   // Address that is bound is the current emitter location.
+   [[nodiscard]] bool Bind(BackwardLabel* Label) {
+     LOGMAN_THROW_A_FMT(Label->Location == nullptr, "Trying to bind a label twice");
+-    Label->Location = GetCursorAddress<uint8_t*>();
++    Label->Location = GetRawCursorAddress<uint8_t*>();
+ 
+     // Always binds because it is only storing a location.
+     return true;
+   }
+ 
+   [[nodiscard]] bool Bind(const ForwardLabel::Reference* Label) {
+-    uint8_t* CurrentAddress = GetCursorAddress<uint8_t*>();
++    uint8_t* CurrentAddress = GetRawCursorAddress<uint8_t*>();
+     // Patch up the instructions
+     switch (Label->Type) {
+     case ForwardLabel::InstType::ADR: {
+diff -ruN a/CodeEmitter/CodeEmitter/LoadstoreOps.inl b/CodeEmitter/CodeEmitter/LoadstoreOps.inl
+--- a/CodeEmitter/CodeEmitter/LoadstoreOps.inl	2026-11-29 11:44:33.142118652 +0100
++++ b/CodeEmitter/CodeEmitter/LoadstoreOps.inl	2026-11-29 11:58:53.678946100 +0100
+@@ -1997,86 +1997,86 @@
+     LoadStoreLiteral(Op, prfop, static_cast<uint32_t>(Imm >> 2) & 0x7'FFFF);
+   }
+   void ldr(ARMEmitter::WRegister rt, const BackwardLabel* Label) {
+-    int32_t Imm = static_cast<int32_t>(Label->Location - GetCursorAddress<uint8_t*>());
++    int32_t Imm = static_cast<int32_t>(Label->Location - GetRawCursorAddress<uint8_t*>());
+     LOGMAN_THROW_A_FMT(Imm >= -1048576 && Imm <= 1048575 && ((Imm & 0b11) == 0), "Unscaled offset too large");
+     constexpr uint32_t Op = 0b0001'1000 << 24;
+     LoadStoreLiteral(Op, rt, static_cast<uint32_t>(Imm >> 2) & 0x7'FFFF);
+   }
+   void ldr(ARMEmitter::SRegister rt, const BackwardLabel* Label) {
+-    int32_t Imm = static_cast<int32_t>(Label->Location - GetCursorAddress<uint8_t*>());
++    int32_t Imm = static_cast<int32_t>(Label->Location - GetRawCursorAddress<uint8_t*>());
+     LOGMAN_THROW_A_FMT(Imm >= -1048576 && Imm <= 1048575 && ((Imm & 0b11) == 0), "Unscaled offset too large");
+     constexpr uint32_t Op = 0b0001'1100 << 24;
+     LoadStoreLiteral(Op, rt, static_cast<uint32_t>(Imm >> 2) & 0x7'FFFF);
+   }
+   void ldr(ARMEmitter::XRegister rt, const BackwardLabel* Label) {
+-    int32_t Imm = static_cast<int32_t>(Label->Location - GetCursorAddress<uint8_t*>());
++    int32_t Imm = static_cast<int32_t>(Label->Location - GetRawCursorAddress<uint8_t*>());
+     LOGMAN_THROW_A_FMT(Imm >= -1048576 && Imm <= 1048575 && ((Imm & 0b11) == 0), "Unscaled offset too large");
+     constexpr uint32_t Op = 0b0101'1000 << 24;
+     LoadStoreLiteral(Op, rt, static_cast<uint32_t>(Imm >> 2) & 0x7'FFFF);
+   }
+   void ldr(ARMEmitter::DRegister rt, const BackwardLabel* Label) {
+-    int32_t Imm = static_cast<int32_t>(Label->Location - GetCursorAddress<uint8_t*>());
++    int32_t Imm = static_cast<int32_t>(Label->Location - GetRawCursorAddress<uint8_t*>());
+     LOGMAN_THROW_A_FMT(Imm >= -1048576 && Imm <= 1048575 && ((Imm & 0b11) == 0), "Unscaled offset too large");
+     constexpr uint32_t Op = 0b0101'1100 << 24;
+     LoadStoreLiteral(Op, rt, static_cast<uint32_t>(Imm >> 2) & 0x7'FFFF);
+   }
+   void ldrsw(ARMEmitter::XRegister rt, const BackwardLabel* Label) {
+-    int32_t Imm = static_cast<int32_t>(Label->Location - GetCursorAddress<uint8_t*>());
++    int32_t Imm = static_cast<int32_t>(Label->Location - GetRawCursorAddress<uint8_t*>());
+     LOGMAN_THROW_A_FMT(Imm >= -1048576 && Imm <= 1048575 && ((Imm & 0b11) == 0), "Unscaled offset too large");
+     constexpr uint32_t Op = 0b1001'1000 << 24;
+     LoadStoreLiteral(Op, rt, static_cast<uint32_t>(Imm >> 2) & 0x7'FFFF);
+   }
+   void ldr(ARMEmitter::QRegister rt, const BackwardLabel* Label) {
+-    int32_t Imm = static_cast<int32_t>(Label->Location - GetCursorAddress<uint8_t*>());
++    int32_t Imm = static_cast<int32_t>(Label->Location - GetRawCursorAddress<uint8_t*>());
+     LOGMAN_THROW_A_FMT(Imm >= -1048576 && Imm <= 1048575 && ((Imm & 0b11) == 0), "Unscaled offset too large");
+     constexpr uint32_t Op = 0b1001'1100 << 24;
+     LoadStoreLiteral(Op, rt, static_cast<uint32_t>(Imm >> 2) & 0x7'FFFF);
+   }
+   void prfm(ARMEmitter::Prefetch prfop, const BackwardLabel* Label) {
+-    int32_t Imm = static_cast<int32_t>(Label->Location - GetCursorAddress<uint8_t*>());
++    int32_t Imm = static_cast<int32_t>(Label->Location - GetRawCursorAddress<uint8_t*>());
+     LOGMAN_THROW_A_FMT(Imm >= -1048576 && Imm <= 1048575 && ((Imm & 0b11) == 0), "Unscaled offset too large");
+     constexpr uint32_t Op = 0b1101'1000 << 24;
+     LoadStoreLiteral(Op, prfop, static_cast<uint32_t>(Imm >> 2) & 0x7'FFFF);
+   }
+ 
+   void ldr(ARMEmitter::WRegister rt, ForwardLabel* Label) {
+-    AddLocationToLabel(Label, ForwardLabel::Reference {.Location = GetCursorAddress<uint8_t*>(), .Type = ForwardLabel::InstType::RELATIVE_LOAD});
++    AddLocationToLabel(Label, ForwardLabel::Reference {.Location = GetRawCursorAddress<uint8_t*>(), .Type = ForwardLabel::InstType::RELATIVE_LOAD});
+     constexpr uint32_t Op = 0b0001'1000 << 24;
+     LoadStoreLiteral(Op, rt, 0);
+   }
+ 
+   void ldr(ARMEmitter::SRegister rt, ForwardLabel* Label) {
+-    AddLocationToLabel(Label, ForwardLabel::Reference {.Location = GetCursorAddress<uint8_t*>(), .Type = ForwardLabel::InstType::RELATIVE_LOAD});
++    AddLocationToLabel(Label, ForwardLabel::Reference {.Location = GetRawCursorAddress<uint8_t*>(), .Type = ForwardLabel::InstType::RELATIVE_LOAD});
+     constexpr uint32_t Op = 0b0001'1100 << 24;
+     LoadStoreLiteral(Op, rt, 0);
+   }
+ 
+   void ldr(ARMEmitter::XRegister rt, ForwardLabel* Label) {
+-    AddLocationToLabel(Label, ForwardLabel::Reference {.Location = GetCursorAddress<uint8_t*>(), .Type = ForwardLabel::InstType::RELATIVE_LOAD});
++    AddLocationToLabel(Label, ForwardLabel::Reference {.Location = GetRawCursorAddress<uint8_t*>(), .Type = ForwardLabel::InstType::RELATIVE_LOAD});
+     constexpr uint32_t Op = 0b0101'1000 << 24;
+     LoadStoreLiteral(Op, rt, 0);
+   }
+ 
+   void ldr(ARMEmitter::DRegister rt, ForwardLabel* Label) {
+-    AddLocationToLabel(Label, ForwardLabel::Reference {.Location = GetCursorAddress<uint8_t*>(), .Type = ForwardLabel::InstType::RELATIVE_LOAD});
++    AddLocationToLabel(Label, ForwardLabel::Reference {.Location = GetRawCursorAddress<uint8_t*>(), .Type = ForwardLabel::InstType::RELATIVE_LOAD});
+     constexpr uint32_t Op = 0b0101'1100 << 24;
+     LoadStoreLiteral(Op, rt, 0);
+   }
+ 
+   void ldrsw(ARMEmitter::XRegister rt, ForwardLabel* Label) {
+-    AddLocationToLabel(Label, ForwardLabel::Reference {.Location = GetCursorAddress<uint8_t*>(), .Type = ForwardLabel::InstType::RELATIVE_LOAD});
++    AddLocationToLabel(Label, ForwardLabel::Reference {.Location = GetRawCursorAddress<uint8_t*>(), .Type = ForwardLabel::InstType::RELATIVE_LOAD});
+     constexpr uint32_t Op = 0b1001'1000 << 24;
+     LoadStoreLiteral(Op, rt, 0);
+   }
+ 
+   void ldr(ARMEmitter::QRegister rt, ForwardLabel* Label) {
+-    AddLocationToLabel(Label, ForwardLabel::Reference {.Location = GetCursorAddress<uint8_t*>(), .Type = ForwardLabel::InstType::RELATIVE_LOAD});
++    AddLocationToLabel(Label, ForwardLabel::Reference {.Location = GetRawCursorAddress<uint8_t*>(), .Type = ForwardLabel::InstType::RELATIVE_LOAD});
+     constexpr uint32_t Op = 0b1001'1100 << 24;
+     LoadStoreLiteral(Op, rt, 0);
+   }
+ 
+   void prfm(ARMEmitter::Prefetch prfop, ForwardLabel* Label) {
+-    AddLocationToLabel(Label, ForwardLabel::Reference {.Location = GetCursorAddress<uint8_t*>(), .Type = ForwardLabel::InstType::RELATIVE_LOAD});
++    AddLocationToLabel(Label, ForwardLabel::Reference {.Location = GetRawCursorAddress<uint8_t*>(), .Type = ForwardLabel::InstType::RELATIVE_LOAD});
+     constexpr uint32_t Op = 0b1101'1000 << 24;
+     LoadStoreLiteral(Op, prfop, 0);
+   }
+diff -ruN a/FEXCore/Source/Interface/Core/ArchHelpers/Arm64Emitter.cpp b/FEXCore/Source/Interface/Core/ArchHelpers/Arm64Emitter.cpp
+--- a/FEXCore/Source/Interface/Core/ArchHelpers/Arm64Emitter.cpp	2026-11-29 11:44:33.161920863 +0100
++++ b/FEXCore/Source/Interface/Core/ArchHelpers/Arm64Emitter.cpp	2026-11-29 11:57:21.985700700 +0100
+@@ -74,7 +74,7 @@
+     ARMEmitter::Reg::r8, ARMEmitter::Reg::r16, ARMEmitter::Reg::r17,
+   };
+ 
+-#ifdef __APPLE__
++#if defined(__APPLE__) || defined(FEX_HORIZON)
+   // Darwin port: x18 is the platform register. Measured on macOS 27 (see evidence/fexcore-darwin/probes, x18.c): the
+   // kernel zeroes x18 across preemption and signal delivery, so JIT state cannot live there. Drop it from the pool.
+   // x24 is reserved for GUESTBASE (guest base offset).
+@@ -833,7 +833,7 @@
+ #endif
+ 
+   ldr(REG_CALLRET_SP, STATE.R(), offsetof(FEXCore::Core::CpuStateFrame, State.callret_sp));
+-#ifdef __APPLE__
++#if defined(__APPLE__) || defined(FEX_HORIZON)
+   LoadConstant(ARMEmitter::Size::i64Bit, GUESTBASE, FEXCore::GuestBase);
+ #endif
+ 
+diff -ruN a/FEXCore/Source/Interface/Core/ArchHelpers/Arm64Emitter.h b/FEXCore/Source/Interface/Core/ArchHelpers/Arm64Emitter.h
+--- a/FEXCore/Source/Interface/Core/ArchHelpers/Arm64Emitter.h	2026-11-29 11:44:33.161920863 +0100
++++ b/FEXCore/Source/Interface/Core/ArchHelpers/Arm64Emitter.h	2026-11-29 11:57:22.042211300 +0100
+@@ -47,7 +47,7 @@
+ 
+ constexpr auto REG_CALLRET_SP = ARMEmitter::XReg::x25;
+ 
+-#ifdef __APPLE__
++#if defined(__APPLE__) || defined(FEX_HORIZON)
+ // Darwin port: reserved register holding FEXCore::GuestBase. Callee saved in AAPCS64, reloaded by FillStaticRegs.
+ constexpr auto GUESTBASE = ARMEmitter::XReg::x24;
+ #endif
+diff -ruN a/FEXCore/Source/Interface/Core/CodeCache.cpp b/FEXCore/Source/Interface/Core/CodeCache.cpp
+--- a/FEXCore/Source/Interface/Core/CodeCache.cpp	2026-11-29 11:44:33.161920863 +0100
++++ b/FEXCore/Source/Interface/Core/CodeCache.cpp	2026-11-29 11:57:22.162848200 +0100
+@@ -943,7 +943,7 @@
+ 
+   FEXCORE_PROFILE_SCOPED("FinalizeCodePages");
+ 
+-#if defined(__APPLE__)
++#if defined(__APPLE__) || defined(FEX_HORIZON)
+   // Darwin port: the persistent code cache (EnableCodeCachingWIP, default off) needs mremap() with MREMAP_DONTUNMAP to
+   // publish relocated code atomically, which Darwin lacks, and its buffers would also need MAP_JIT handling.
+   ERROR_AND_DIE_FMT("{}: code caching is not supported on Darwin", __FUNCTION__);
+diff -ruN a/FEXCore/Source/Interface/Core/Dispatcher/Dispatcher.cpp b/FEXCore/Source/Interface/Core/Dispatcher/Dispatcher.cpp
+--- a/FEXCore/Source/Interface/Core/Dispatcher/Dispatcher.cpp	2026-11-29 11:44:33.161920863 +0100
++++ b/FEXCore/Source/Interface/Core/Dispatcher/Dispatcher.cpp	2026-11-29 12:01:02.826259400 +0100
+@@ -17,6 +17,9 @@
+ #include <FEXCore/Utils/LogManager.h>
+ #include <FEXCore/Utils/MathUtils.h>
+ #include <FEXCore/Utils/JITWriteScope.h>
++#ifdef FEX_HORIZON
++#include <FEXCore/Utils/HorizonJIT.h>
++#endif
+ #include <FEXHeaderUtils/Syscalls.h>
+ 
+ #include <CodeEmitter/Emitter.h>
+@@ -37,9 +40,34 @@
+ 
+ constexpr size_t MAX_DISPATCHER_CODE_SIZE = FEXCore::Utils::FEX_HOST_PAGE_SIZE * 4;
+ 
++#ifdef FEX_HORIZON
++// Horizon port: the dispatcher is emitted through the RW staging alias of a JIT region; the emitter's address bias makes
++// every captured absolute address (DispatchPtr, handler addresses, ...) an RX address.
++static void* AllocateDispatcherStaging(size_t Size) {
++  FEXCore::Allocator::JITRegion Region {};
++  if (!FEXCore::Allocator::JITAllocate(&Region, Size)) {
++    return nullptr;
++  }
++  return Region.Rw;
++}
++#endif
++
+ Dispatcher::Dispatcher(FEXCore::Context::ContextImpl* ctx)
++#ifdef FEX_HORIZON
++  : Arm64Emitter(ctx, AllocateDispatcherStaging(MAX_DISPATCHER_CODE_SIZE), MAX_DISPATCHER_CODE_SIZE)
++#else
+   : Arm64Emitter(ctx, FEXCore::Allocator::VirtualAlloc(MAX_DISPATCHER_CODE_SIZE, true), MAX_DISPATCHER_CODE_SIZE)
++#endif
+   , CTX {ctx} {
++#ifdef FEX_HORIZON
++  FEXCore::Allocator::JITRegion Region {};
++  const bool Found = FEXCore::Allocator::JITLookupByRw(GetBufferBase(), &Region);
++  LOGMAN_THROW_A_FMT(Found, "Couldn't allocate the dispatcher code region");
++  SetAddressBias(Region.Bias());
++  EmitDispatcher();
++  const bool Published = FEXCore::Allocator::JITPublish(&Region, 0, GetCursorOffset());
++  LOGMAN_THROW_A_FMT(Published, "Couldn't publish the dispatcher");
++#else
+   {
+     // Darwin port: the dispatcher is emitted straight into a MAP_JIT buffer, which is writable only inside this scope.
+     // Nothing may be executed from that buffer until the scope closes (EmitDispatcher ends with ClearICache).
+@@ -48,12 +76,20 @@
+   }
+ 
+   FEXCore::Allocator::VirtualName("FEXMem_Misc", reinterpret_cast<void*>(GetBufferBase()), MAX_DISPATCHER_CODE_SIZE);
++#endif
+ }
+ 
+ Dispatcher::~Dispatcher() {
+   auto BufferSize = GetBufferSize();
+   if (BufferSize) {
++#ifdef FEX_HORIZON
++    FEXCore::Allocator::JITRegion Region {};
++    if (FEXCore::Allocator::JITLookupByRw(GetBufferBase(), &Region)) {
++      FEXCore::Allocator::JITFree(&Region);
++    }
++#else
+     FEXCore::Allocator::VirtualFree(GetBufferBase(), BufferSize);
++#endif
+   }
+ }
+ 
+diff -ruN a/FEXCore/Source/Interface/Core/Interpreter/Fallbacks/F80Fallbacks.h b/FEXCore/Source/Interface/Core/Interpreter/Fallbacks/F80Fallbacks.h
+--- a/FEXCore/Source/Interface/Core/Interpreter/Fallbacks/F80Fallbacks.h	2026-11-29 11:44:33.161920863 +0100
++++ b/FEXCore/Source/Interface/Core/Interpreter/Fallbacks/F80Fallbacks.h	2026-11-29 12:04:14.534512600 +0100
+@@ -369,7 +369,7 @@
+   FEXCORE_PRESERVE_ALL_ATTR static VectorScalarF64Pair handle(double src, FEXCore::Core::CpuStateFrame* Frame) {
+     FEXCORE_PROFILE_INSTANT_INCREMENT(Frame->Thread, AccumulatedFloatFallbackCount, 1);
+     double sin, cos;
+-#if defined(_WIN32)
++#if defined(_WIN32) || defined(FEX_HORIZON)
+     sin = ::sin(src);
+     cos = ::cos(src);
+ #elif defined(__APPLE__)
+diff -ruN a/FEXCore/Source/Interface/Core/JIT/ALUOps.cpp b/FEXCore/Source/Interface/Core/JIT/ALUOps.cpp
+--- a/FEXCore/Source/Interface/Core/JIT/ALUOps.cpp	2026-11-29 11:44:33.161920863 +0100
++++ b/FEXCore/Source/Interface/Core/JIT/ALUOps.cpp	2026-11-29 12:19:17.295841400 +0100
+@@ -99,7 +99,12 @@
+       // If ECV isn't supported then an ISB must be emitted to synchronize all instructions and loads before the cycle read.
+       isb();
+     }
++#ifdef FEX_HORIZON
++    // Horizon port: CNTPCT_EL0 (see SpinWaitLock.h)
++    mrs(GetReg(Node), ARMEmitter::SystemRegister::CNTPCT_EL0);
++#else
+     mrs(GetReg(Node), ARMEmitter::SystemRegister::CNTVCT_EL0);
++#endif
+   }
+ }
+ 
+diff -ruN a/FEXCore/Source/Interface/Core/JIT/JIT.cpp b/FEXCore/Source/Interface/Core/JIT/JIT.cpp
+--- a/FEXCore/Source/Interface/Core/JIT/JIT.cpp	2026-11-29 11:44:33.171821968 +0100
++++ b/FEXCore/Source/Interface/Core/JIT/JIT.cpp	2026-11-29 12:00:29.934247700 +0100
+@@ -44,6 +44,9 @@
+ #else
+ #include <FEXHeaderUtils/Syscalls.h>
+ #include <FEXCore/Utils/JITWriteScope.h>
++#ifdef FEX_HORIZON
++#include <FEXCore/Utils/HorizonJIT.h>
++#endif
+ #endif
+ 
+ namespace {
+@@ -533,6 +536,19 @@
+   }
+ }
+ 
++// Patches one 32-bit word of translated code at an executable address.
++// Horizon port: code is never written through its executable alias; the word goes through the RW staging alias and is
++// published. Other hosts: an atomic store (inside the Darwin MAP_JIT write scope where one exists).
++static void PatchCode32(uintptr_t Address, uint32_t Value) {
++#ifdef FEX_HORIZON
++  const bool Ok = FEXCore::Allocator::JITWrite32(reinterpret_cast<void*>(Address), Value);
++  LOGMAN_THROW_A_FMT(Ok, "Couldn't patch translated code at 0x{:x}", Address);
++#else
++  FEXCore::Utils::JITWriteScope WriteScope; // Darwin port: patching a MAP_JIT region
++  std::atomic_ref<uint32_t>(*reinterpret_cast<uint32_t*>(Address)).store(Value, std::memory_order::relaxed);
++#endif
++}
++
+ static void DirectBlockDelinker(FEXCore::Context::ExitFunctionLinkData* Record, bool Call) {
+   uintptr_t JumpThunkStartAddress = reinterpret_cast<uintptr_t>(Record) - 0x10;
+   uintptr_t CallerAddress = JumpThunkStartAddress + Record->CallerOffset;
+@@ -547,10 +563,7 @@
+     BranchEmit.b(BranchOffset);
+   }
+ 
+-  {
+-    FEXCore::Utils::JITWriteScope WriteScope; // Darwin port: patching a MAP_JIT region
+-    std::atomic_ref<uint32_t>(*reinterpret_cast<uint32_t*>(CallerAddress)).store(BranchInst, std::memory_order::relaxed);
+-  }
++  PatchCode32(CallerAddress, BranchInst);
+   ARMEmitter::Emitter::ClearICache(reinterpret_cast<void*>(CallerAddress), 4);
+ }
+ 
+@@ -561,10 +574,7 @@
+   // Restore branch +2 instructions to jump to the linker block
+   BranchEmit.b(0x2);
+ 
+-  {
+-    FEXCore::Utils::JITWriteScope WriteScope; // Darwin port: patching a MAP_JIT region
+-    std::atomic_ref<uint32_t>(*reinterpret_cast<uint32_t*>(JumpThunkStartAddress)).store(BranchInst, std::memory_order::relaxed);
+-  }
++  PatchCode32(JumpThunkStartAddress, BranchInst);
+   ARMEmitter::Emitter::ClearICache(reinterpret_cast<void*>(JumpThunkStartAddress), 4);
+ 
+   // No need to reset HostCode here as the exit linker pointer is stored separately, and if the block is relinked it will be updated.
+@@ -631,26 +641,31 @@
+         GuestRip, Record, [](FEXCore::Context::ExitFunctionLinkData* Record) { DirectBlockDelinker(Record, false); }, lk);
+     }
+ 
+-    {
+-      FEXCore::Utils::JITWriteScope WriteScope; // Darwin port: patching a MAP_JIT region
+-      std::atomic_ref<uint32_t>(*reinterpret_cast<uint32_t*>(CallerAddress)).store(BranchInst, std::memory_order::relaxed);
+-    }
++    PatchCode32(CallerAddress, BranchInst);
+     ARMEmitter::Emitter::ClearICache(reinterpret_cast<void*>(CallerAddress), 4);
+   } else {
+     // This case is common between calls and jumps as the thunk callsite can be left untouched.
+     // Darwin port: Record lives inside the code buffer, so both stores below need the MAP_JIT write scope. The scope is
+     // closed before ClearICache and before returning into JIT code.
++#ifdef FEX_HORIZON
++    // Horizon port: Record lives in the RX alias; the literal goes through the RW alias and is published.
++    {
++      const bool Ok = FEXCore::Allocator::JITWrite64(&Record->HostCode, HostCode);
++      LOGMAN_THROW_A_FMT(Ok, "Couldn't patch exit link literal");
++    }
++#else
+     FEXCore::Utils::JITWriteScope WriteScope;
+     std::atomic_ref<uint64_t>(Record->HostCode).store(HostCode, std::memory_order::seq_cst);
+ #ifdef ARCHITECTURE_arm64
+     // Make memory write visible to other threads reading the same location
+     asm volatile("dc cvau, %0; dsb ish" : : "r"(Record->HostCode) :);
+ #endif
++#endif
+ 
+     uint32_t LdrInst = 0;
+     ARMEmitter::Emitter LdrEmit(reinterpret_cast<uint8_t*>(&LdrInst), 4);
+     LdrEmit.ldr(TMP1, reinterpret_cast<uint64_t>(&Record->HostCode) - JumpThunkStartAddress);
+-    std::atomic_ref<uint32_t>(*reinterpret_cast<uint32_t*>(JumpThunkStartAddress)).store(LdrInst, std::memory_order::relaxed);
++    PatchCode32(JumpThunkStartAddress, LdrInst);
+     ARMEmitter::Emitter::ClearICache(reinterpret_cast<void*>(JumpThunkStartAddress), 4);
+ 
+     Thread->LookupCache->AddBlockLink(GuestRip, Record, IndirectBlockDelinker, lk);
+@@ -1182,11 +1197,8 @@
+     CodeBegin += Delta;
+     CodeData.HostCodeOffset = CodeData.BlockBegin - CurrentCodeBuffer->GetBufferBase();
+ 
+-    // Copy over CodeBuffer contents
+-    {
+-      FEXCore::Utils::JITWriteScope WriteScope; // Darwin port: the shared code buffer is a MAP_JIT region
+-      memcpy(AllocatedInfo.BufferAllocationOffset, TempCodeBuffer, CodeData.Size);
+-    }
++    // Copy over CodeBuffer contents (Darwin: inside a MAP_JIT write scope; Horizon: RW alias then publish to RX)
++    CurrentCodeBuffer->WriteCode(AllocatedInfo.BufferAllocationOffset, TempCodeBuffer, CodeData.Size);
+   }
+ 
+   TempCodeBufferAllocator.DelayedDisownBuffer();
+@@ -1231,10 +1243,7 @@
+   auto AllocatedInfo = AllocateCodeBufferInSharedCache(HostBytes.size());
+ 
+   uint8_t* Dest = AllocatedInfo.BufferAllocationOffset;
+-  {
+-    FEXCore::Utils::JITWriteScope WriteScope; // Darwin port: the shared code buffer is a MAP_JIT region
+-    memcpy(Dest, HostBytes.data(), HostBytes.size());
+-  }
++  CurrentCodeBuffer->WriteCode(Dest, HostBytes.data(), HostBytes.size());
+   ClearICache(Dest, HostBytes.size());
+ 
+   CPUBackend::CompiledCode Result;
+diff -ruN a/FEXCore/Source/Interface/Core/JIT/MiscOps.cpp b/FEXCore/Source/Interface/Core/JIT/MiscOps.cpp
+--- a/FEXCore/Source/Interface/Core/JIT/MiscOps.cpp	2026-11-29 11:44:33.171821968 +0100
++++ b/FEXCore/Source/Interface/Core/JIT/MiscOps.cpp	2026-11-29 11:57:33.277874200 +0100
+@@ -1,5 +1,5 @@
+ // SPDX-License-Identifier: MIT
+-#if defined(__APPLE__)
++#if defined(__APPLE__) || defined(FEX_HORIZON)
+ #include <pthread.h>
+ #endif
+ /*
+@@ -9,7 +9,7 @@
+ */
+ 
+ #ifndef _WIN32
+-#ifndef __APPLE__
++#if !defined(__APPLE__) && !defined(FEX_HORIZON)
+ #include <syscall.h>
+ #endif
+ #endif
+@@ -234,13 +234,21 @@
+   PopDynamicRegs();
+ }
+ 
+-#if defined(__APPLE__)
++#if defined(__APPLE__) || defined(FEX_HORIZON)
++#ifdef FEX_HORIZON
++extern "C" uint32_t svcGetCurrentProcessorNumber(void);
++#endif
+ static uint64_t DarwinCurrentCPU() {
++#ifdef FEX_HORIZON
++  // Horizon port: no TPIDRRO CPU index; ask the kernel (SVC 0x10).
++  return svcGetCurrentProcessorNumber() & 0xfff;
++#else
+   size_t CPU = 0;
+   if (pthread_cpu_number_np(&CPU) != 0) {
+     CPU = 0;
+   }
+   return CPU & 0xfff;
++#endif
+ }
+ #endif
+ 
+@@ -249,7 +257,7 @@
+     mrs(GetReg(Node), ARMEmitter::SystemRegister::TPIDRRO_EL0);
+     return;
+   }
+-#if defined(__APPLE__)
++#if defined(__APPLE__) || defined(FEX_HORIZON)
+   // Darwin port: TPIDRRO_EL0 holds the thread pointer (MESURE: constant low bits on macOS 27), and there is no getcpu
+   // system call, so ask the kernel through pthread_cpu_number_np in a host call. The result is the Linux TSC_AUX /
+   // getcpu encoding with node 0: (node << 12) | cpu.
+diff -ruN a/FEXCore/Source/Interface/Core/OpcodeDispatcher.cpp b/FEXCore/Source/Interface/Core/OpcodeDispatcher.cpp
+--- a/FEXCore/Source/Interface/Core/OpcodeDispatcher.cpp	2026-11-29 11:44:33.171821968 +0100
++++ b/FEXCore/Source/Interface/Core/OpcodeDispatcher.cpp	2026-11-29 11:57:22.104733800 +0100
+@@ -5204,7 +5204,7 @@
+   //  - Explicitly use an MFENCE before this instruction if you want this behaviour
+   // This instruction is not an execution fence, so subsequent instructions can execute after this
+   //  - Explicitly use an LFENCE after RDTSCP if you want to block this behaviour
+-#ifndef __APPLE__ // Darwin port: ProcessorID asks the kernel (JIT/MiscOps.cpp)
++#if !defined(__APPLE__) && !defined(FEX_HORIZON) // Darwin port: ProcessorID asks the kernel (JIT/MiscOps.cpp)
+   if (CTX->HostFeatures.HostType != FEXCore::HostFeatures::HostTypeEnum::Linux && !CTX->HostFeatures.SupportsCPUIndexInTPIDRRO) {
+     // RDTSCP is unsupported on Win32 platforms if TPIDRRO isn't supported.
+     UnimplementedOp(Op);
+@@ -5220,7 +5220,7 @@
+ }
+ 
+ void OpDispatchBuilder::RDPIDOp(OpcodeArgs) {
+-#ifndef __APPLE__ // Darwin port: ProcessorID asks the kernel (JIT/MiscOps.cpp)
++#if !defined(__APPLE__) && !defined(FEX_HORIZON) // Darwin port: ProcessorID asks the kernel (JIT/MiscOps.cpp)
+   if (CTX->HostFeatures.HostType != FEXCore::HostFeatures::HostTypeEnum::Linux && !CTX->HostFeatures.SupportsCPUIndexInTPIDRRO) {
+     // RDTSCP is unsupported on Win32 platforms if TPIDRRO isn't supported.
+     UnimplementedOp(Op);
+diff -ruN a/FEXCore/Source/Interface/Core/SharedCodeBufferManager.cpp b/FEXCore/Source/Interface/Core/SharedCodeBufferManager.cpp
+--- a/FEXCore/Source/Interface/Core/SharedCodeBufferManager.cpp	2026-11-29 11:44:33.171821968 +0100
++++ b/FEXCore/Source/Interface/Core/SharedCodeBufferManager.cpp	2026-11-29 11:59:57.628224900 +0100
+@@ -6,8 +6,10 @@
+ #include <FEXCore/Utils/AllocatorHooks.h>
+ #include <FEXCore/Utils/LogManager.h>
+ #include <FEXCore/Utils/MathUtils.h>
++#include <FEXCore/Utils/JITWriteScope.h>
++#include <cstring>
+ 
+-#if !defined(_WIN32) && !defined(__APPLE__)
++#if !defined(_WIN32) && !defined(__APPLE__) && !defined(FEX_HORIZON)
+ #include <FEXCore/Utils/PrctlUtils.h>
+ #endif
+ 
+@@ -17,14 +19,26 @@
+ // 128 MiB every one to two minutes of play, and each clear retranslated its working set on the game thread. Block links
+ // out of branch range go through their jump thunk (Arm64JITCore::ExitFunctionLink), and patch stubs stay in range
+ // through the zones of CodeBuffer.
++#ifdef FEX_HORIZON
++// Horizon port: every buffer costs an RX mapping plus an equally large RW staging buffer, and the JIT arena that
++// kaiHEN can map is unmeasured beyond 32 MiB (dist/jit.nro has not run yet). Start and stay at 16 MiB.
++static constexpr size_t MAX_CODE_SIZE = 1024 * 1024 * 16;
++#else
+ static constexpr size_t MAX_CODE_SIZE = 1024 * 1024 * 512;
++#endif
+ 
+ CodeBuffer::CodeBuffer(size_t Size, bool ShouldBeNamed)
+   : AllocatedSize(Size) {
++#ifdef FEX_HORIZON
++  const bool Allocated = FEXCore::Allocator::JITAllocate(&Region, Size);
++  LOGMAN_THROW_A_FMT(Allocated, "Couldn't allocate code buffer");
++  Ptr = Region.Rx;
++#else
+   Ptr = static_cast<uint8_t*>(FEXCore::Allocator::VirtualAlloc(Size, true));
+   LOGMAN_THROW_A_FMT(!!Ptr, "Couldn't allocate code buffer");
++#endif
+ 
+-#ifndef __APPLE__
++#if !defined(__APPLE__) && !defined(FEX_HORIZON)
+   // Protect the last page of the allocated buffer to trigger SIGSEGV on write access
+   // Darwin port: the guard page is one *host* page (16 KiB), mprotect() works on host pages only.
+   uintptr_t LastPageAddr = AlignDown(reinterpret_cast<uintptr_t>(Ptr) + Size - 1, FEXCore::Utils::FEX_HOST_PAGE_SIZE);
+@@ -62,7 +76,24 @@
+       PatchRegion.Freed(reinterpret_cast<uint64_t>(ZoneCodeEnd(Zone)));
+     }
+   }
++#ifdef FEX_HORIZON
++  FEXCore::Allocator::JITFree(&Region);
++#else
+   FEXCore::Allocator::VirtualFree(Ptr, AllocatedSize);
++#endif
++}
++
++void CodeBuffer::WriteCode(uint8_t* Dst, const void* Src, size_t Size) {
++#ifdef FEX_HORIZON
++  LOGMAN_THROW_A_FMT(Dst >= Ptr && Dst + Size <= Ptr + AllocatedSize, "Code write outside of the code buffer");
++  uint8_t* RwDst = Region.Rw + (Dst - Ptr);
++  memcpy(RwDst, Src, Size);
++  const bool Published = FEXCore::Allocator::JITPublish(&Region, static_cast<size_t>(Dst - Ptr), Size);
++  LOGMAN_THROW_A_FMT(Published, "Couldn't publish translated code to the executable alias");
++#else
++  FEXCore::Utils::JITWriteScope WriteScope; // Darwin port: the shared code buffer is a MAP_JIT region
++  memcpy(Dst, Src, Size);
++#endif
+ }
+ 
+ SharedCodeBufferManager::SharedCodeBufferManager() {
+@@ -77,7 +108,7 @@
+ }
+ 
+ fextl::shared_ptr<CodeBuffer> SharedCodeBufferManager::AllocateNew(size_t Size) {
+-#if !defined(_WIN32) && !defined(__APPLE__)
++#if !defined(_WIN32) && !defined(__APPLE__) && !defined(FEX_HORIZON)
+   // MDWE (Memory-Deny-Write-Execute) is a new Linux 6.3 feature.
+   // It's equivalent to systemd's `MemoryDenyWriteExecute` but implemented entirely in the kernel.
+   //
+diff -ruN a/FEXCore/Source/Interface/Core/SharedCodeBufferManager.h b/FEXCore/Source/Interface/Core/SharedCodeBufferManager.h
+--- a/FEXCore/Source/Interface/Core/SharedCodeBufferManager.h	2026-11-29 11:44:33.171821968 +0100
++++ b/FEXCore/Source/Interface/Core/SharedCodeBufferManager.h	2026-11-29 11:59:35.161405200 +0100
+@@ -10,6 +10,9 @@
+ #include <FEXCore/Core/PatchRegion.h>
+ #include <FEXCore/fextl/memory.h>
+ #include <FEXCore/Utils/MathUtils.h>
++#ifdef FEX_HORIZON
++#include <FEXCore/Utils/HorizonJIT.h>
++#endif
+ #include <FEXCore/Utils/SignalScopeGuards.h>
+ #include <FEXCore/Utils/TypeDefines.h>
+ 
+@@ -126,7 +129,15 @@
+     return Ptr;
+   }
+ 
++  // Writes translated code at Dst (an address inside this buffer, as handed out by AtomicAllocateBuffer) and makes it
++  // visible to execution. Horizon port: bytes go through the RW staging alias and are then published to the RX alias.
++  // Every other host: a plain copy (the caller holds a JITWriteScope where the host needs one).
++  void WriteCode(uint8_t* Dst, const void* Src, size_t Size);
++
+ private:
++#ifdef FEX_HORIZON
++  FEXCore::Allocator::JITRegion Region {};
++#endif
+   uint8_t* Ptr;
+   uint8_t* CodeBufferEnd;
+   size_t AllocatedSize; // including guard page; see UsableSize()
+diff -ruN a/FEXCore/Source/Interface/IR/Passes/x87StackOptimizationPass.cpp b/FEXCore/Source/Interface/IR/Passes/x87StackOptimizationPass.cpp
+--- a/FEXCore/Source/Interface/IR/Passes/x87StackOptimizationPass.cpp	2026-11-29 11:44:33.171821968 +0100
++++ b/FEXCore/Source/Interface/IR/Passes/x87StackOptimizationPass.cpp	2026-11-29 11:57:21.925626600 +0100
+@@ -472,7 +472,7 @@
+   OrderedNode* TopOffsetAddress = GetOffsetTopAddressWithCache_Slow(Offset);
+   auto Size = ReducedPrecisionMode ? OpSize::i64Bit : OpSize::i128Bit;
+   if (!TopValueCache[Offset]) {
+-#ifdef __APPLE__
++#if defined(__APPLE__) || defined(FEX_HORIZON)
+     // Darwin port: context accesses must not go through LoadMem, which applies the guest base offset.
+     (void)TopOffsetAddress;
+     TopValueCache[Offset] = IREmit->_LoadContextIndexed(GetOffsetTopWithCache_Slow(Offset), Size, MMBaseOffset(), 16, RegClass::FPR);
+@@ -624,7 +624,7 @@
+   auto Size = ReducedPrecisionMode ? OpSize::i64Bit : OpSize::i128Bit;
+   for (size_t i = 0; i < FlushValuesPending.size(); i++) {
+     if (FlushValuesPending[i]) {
+-#ifdef __APPLE__
++#if defined(__APPLE__) || defined(FEX_HORIZON)
+       IREmit->_StoreContextIndexed(TopValueCache[i], GetOffsetTopWithCache_Slow(i), Size, MMBaseOffset(), 16, RegClass::FPR);
+ #else
+       OrderedNode* TopOffsetAddress = GetOffsetTopAddressWithCache_Slow(i);
+diff -ruN a/FEXCore/Source/Utils/Allocator.cpp b/FEXCore/Source/Utils/Allocator.cpp
+--- a/FEXCore/Source/Utils/Allocator.cpp	2026-11-29 11:44:33.171821968 +0100
++++ b/FEXCore/Source/Utils/Allocator.cpp	2026-11-29 11:57:47.875475000 +0100
+@@ -29,7 +29,7 @@
+ #include <sys/mman.h>
+ #include <sys/resource.h>
+ #include <unistd.h>
+-#ifndef __APPLE__
++#if !defined(__APPLE__) && !defined(FEX_HORIZON)
+ #include <sys/user.h>
+ #endif
+ #endif
+@@ -42,7 +42,41 @@
+ } // namespace fextl::pmr
+ 
+ namespace FEXCore::Allocator {
+-#if defined(__APPLE__)
++#if defined(FEX_HORIZON)
++// Horizon port. FEX's own allocations are plain heap memory (hz_mmap, see Horizon/HorizonMemory.cpp). There is no VA
++// space to steal or hide: the host (harness) provides the guest window and sets FEXCore::GuestBase.
++MMAP_Hook mmap {::hz_mmap};
++MUNMAP_Hook munmap {::hz_munmap};
++
++void VirtualName(const char* Name, void* Ptr, size_t Size) {}
++
++void SetupHooks(size_t PageSize) {
++  InitializeAllocator(PageSize);
++}
++
++void ClearHooks() {}
++
++FEX_DEFAULT_VISIBILITY size_t GetHostVABits() {
++  return 39; // Horizon 39-bit process address space
++}
++
++fextl::vector<MemoryRegion> CollectMemoryGaps(uintptr_t Begin, uintptr_t End, int MapsFD) {
++  return {};
++}
++
++fextl::vector<MemoryRegion> StealMemoryRegion(uintptr_t Begin, uintptr_t End) {
++  return {};
++}
++
++fextl::vector<MemoryRegion> Setup48BitAllocatorIfExists(size_t PageSize) {
++  return {};
++}
++
++void ReclaimMemoryRegion(const fextl::vector<MemoryRegion>& Regions) {}
++
++void LockBeforeFork(FEXCore::Core::InternalThreadState* Thread) {}
++void UnlockAfterFork(FEXCore::Core::InternalThreadState* Thread, bool Child) {}
++#elif defined(__APPLE__)
+ // Darwin port. The Linux implementation below steals the unused address space with /proc/self/maps and runs a
+ // private 64-bit VMA allocator on top of it. Neither is portable: there is no /proc, no MAP_FIXED_NOREPLACE and
+ // MADV_DONTNEED does not zero pages. On Darwin FEX's own allocations use the system allocator and mmap, and the host
+diff -ruN a/FEXCore/Source/Utils/AllocatorHooks.cpp b/FEXCore/Source/Utils/AllocatorHooks.cpp
+--- a/FEXCore/Source/Utils/AllocatorHooks.cpp	2026-11-29 11:44:33.181723072 +0100
++++ b/FEXCore/Source/Utils/AllocatorHooks.cpp	2026-11-29 12:08:27.085653300 +0100
+@@ -13,6 +13,7 @@
+ #endif
+ 
+ #include <cstdint>
++#include <stdlib.h> // before malloc.h: newlib declares the nothrow attributes in stdlib.h
+ #ifdef __APPLE__
+ #include <malloc/malloc.h>
+ #else
+diff -ruN a/FEXCore/Source/Utils/FileUtils.cpp b/FEXCore/Source/Utils/FileUtils.cpp
+--- a/FEXCore/Source/Utils/FileUtils.cpp	2026-11-29 11:44:33.181723072 +0100
++++ b/FEXCore/Source/Utils/FileUtils.cpp	2026-11-29 12:04:09.326822000 +0100
+@@ -23,7 +23,26 @@
+                                       OUT PULONG UTF8StringActualByteCount, IN PCWCH UnicodeStringSource, IN ULONG UnicodeStringByteCount);
+ #endif
+ 
+-#ifdef __APPLE__
++#if defined(FEX_HORIZON)
++// Horizon port: no getdents64(); directory listing is not part of the minimum core. Fails with ENOSYS. The loops below
++// only need the Linux dirent layout to compile.
++#include <cerrno>
++#ifndef DT_DIR
++#define DT_DIR 4
++#endif
++struct FEXDirent {
++  uint64_t d_ino;
++  int64_t d_off;
++  unsigned short d_reclen;
++  unsigned char d_type;
++  char d_name[256];
++};
++static inline ssize_t getdents64(int, void*, size_t) {
++  errno = ENOSYS;
++  return -1;
++}
++#elif defined(__APPLE__)
++using FEXDirent = struct dirent;
+ // Darwin port: no getdents64(). __getdirentries64 is the libSystem call behind readdir(); it fills `struct dirent`
+ // records (64-bit inode layout), which is the layout the loops below walk.
+ extern "C" int __getdirentries64(int, void*, size_t, off_t*);
+@@ -31,6 +50,8 @@
+   off_t Base = 0;
+   return ::__getdirentries64(fd, Buffer, Size, &Base);
+ }
++#else
++using FEXDirent = struct dirent;
+ #endif
+ 
+ namespace FEXCore::FileUtils {
+@@ -96,7 +117,7 @@
+     }
+ 
+     for (size_t dirent_offset = 0; dirent_offset < read;) {
+-      auto path_dirent = reinterpret_cast<const struct dirent*>(dirent_buffer + dirent_offset);
++      auto path_dirent = reinterpret_cast<const FEXDirent*>(dirent_buffer + dirent_offset);
+       std::string_view path_name_view = path_dirent->d_name;
+ 
+       if (path_name_view == "." || path_name_view == "..") {
+@@ -187,7 +208,7 @@
+     }
+ 
+     for (size_t dirent_offset = 0; dirent_offset < read;) {
+-      auto path_dirent = reinterpret_cast<const struct dirent*>(dirent_buffer + dirent_offset);
++      auto path_dirent = reinterpret_cast<const FEXDirent*>(dirent_buffer + dirent_offset);
+       std::string_view path_name_view = path_dirent->d_name;
+ 
+       if (path_name_view == "." || path_name_view == "..") {
+diff -ruN a/FEXCore/Source/Utils/HorizonJIT.cpp b/FEXCore/Source/Utils/HorizonJIT.cpp
+--- a/FEXCore/Source/Utils/HorizonJIT.cpp	1970-01-01 01:00:00.000000000 +0100
++++ b/FEXCore/Source/Utils/HorizonJIT.cpp	2026-11-29 12:00:50.113035800 +0100
+@@ -0,0 +1,141 @@
++// SPDX-License-Identifier: MIT
++// Horizon port: JIT region registry and RX<->RW translation. See FEXCore/Utils/HorizonJIT.h.
++#include <FEXCore/Utils/HorizonJIT.h>
++#include <FEXCore/Utils/LogManager.h>
++
++#include <array>
++#include <cstdlib>
++#include <cstring>
++#include <mutex>
++
++namespace FEXCore::Allocator {
++namespace {
++  // Identity backend: plain heap memory, nothing to publish.
++  bool IdentityAllocate(JITRegion* Out, size_t Size) {
++    void* Ptr = aligned_alloc(4096, (Size + 4095) & ~size_t {4095});
++    if (!Ptr) {
++      return false;
++    }
++    memset(Ptr, 0, Size);
++    Out->Rx = Out->Rw = static_cast<uint8_t*>(Ptr);
++    Out->Size = Size;
++    Out->Backend = nullptr;
++    return true;
++  }
++  void IdentityFree(JITRegion* R) {
++    free(R->Rw);
++  }
++  bool IdentityPublish(const JITRegion*, size_t, size_t) {
++    return true;
++  }
++  const JITBackendOps IdentityOps {IdentityAllocate, IdentityFree, IdentityPublish};
++
++  const JITBackendOps* Backend = &IdentityOps;
++
++  constexpr size_t MaxRegions = 64;
++  std::mutex RegistryLock;
++  std::array<JITRegion, MaxRegions> Registry {};
++
++  const JITRegion* FindLocked(const void* Rx) {
++    const auto A = reinterpret_cast<uintptr_t>(Rx);
++    for (const auto& R : Registry) {
++      if (R.Rx && A >= reinterpret_cast<uintptr_t>(R.Rx) && A < reinterpret_cast<uintptr_t>(R.Rx) + R.Size) {
++        return &R;
++      }
++    }
++    return nullptr;
++  }
++} // namespace
++
++const JITBackendOps* GetIdentityJITBackend() {
++  return &IdentityOps;
++}
++
++void SetJITBackend(const JITBackendOps* Ops) {
++  Backend = Ops ? Ops : &IdentityOps;
++}
++
++bool JITAllocate(JITRegion* Out, size_t Size) {
++  JITRegion R {};
++  if (!Backend->Allocate(&R, Size)) {
++    return false;
++  }
++  if (reinterpret_cast<uintptr_t>(R.Rx) % 4096 || reinterpret_cast<uintptr_t>(R.Rw) % 4096 || (R.Bias() % 4096)) {
++    LogMan::Msg::EFmt("JIT backend returned unaligned aliases rx={} rw={}", fmt::ptr(R.Rx), fmt::ptr(R.Rw));
++    Backend->Free(&R);
++    return false;
++  }
++  {
++    std::lock_guard lk {RegistryLock};
++    for (auto& Slot : Registry) {
++      if (!Slot.Rx) {
++        Slot = R;
++        *Out = R;
++        return true;
++      }
++    }
++  }
++  LogMan::Msg::EFmt("JIT region registry full");
++  Backend->Free(&R);
++  return false;
++}
++
++void JITFree(JITRegion* Region) {
++  if (!Region || !Region->Rx) {
++    return;
++  }
++  {
++    std::lock_guard lk {RegistryLock};
++    for (auto& Slot : Registry) {
++      if (Slot.Rx == Region->Rx) {
++        Slot = {};
++        break;
++      }
++    }
++  }
++  Backend->Free(Region);
++  *Region = {};
++}
++
++bool JITPublish(const JITRegion* Region, size_t Offset, size_t Size) {
++  return Backend->Publish(Region, Offset, Size);
++}
++
++bool JITWrite(void* RxDst, const void* Src, size_t Size) {
++  JITRegion R;
++  {
++    std::lock_guard lk {RegistryLock};
++    const JITRegion* Found = FindLocked(RxDst);
++    if (!Found) {
++      return false;
++    }
++    R = *Found;
++  }
++  const size_t Offset = static_cast<size_t>(static_cast<uint8_t*>(RxDst) - R.Rx);
++  if (Offset + Size > R.Size) {
++    return false;
++  }
++  memcpy(R.Rw + Offset, Src, Size);
++  return Backend->Publish(&R, Offset, Size);
++}
++
++bool JITLookupByRw(const void* Rw, JITRegion* Out) {
++  const auto A = reinterpret_cast<uintptr_t>(Rw);
++  std::lock_guard lk {RegistryLock};
++  for (const auto& R : Registry) {
++    if (R.Rx && A >= reinterpret_cast<uintptr_t>(R.Rw) && A < reinterpret_cast<uintptr_t>(R.Rw) + R.Size) {
++      *Out = R;
++      return true;
++    }
++  }
++  return false;
++}
++
++bool JITWrite32(void* RxDst, uint32_t Value) {
++  return JITWrite(RxDst, &Value, sizeof(Value));
++}
++
++bool JITWrite64(void* RxDst, uint64_t Value) {
++  return JITWrite(RxDst, &Value, sizeof(Value));
++}
++} // namespace FEXCore::Allocator
+diff -ruN a/FEXCore/Source/Utils/HorizonMemory.cpp b/FEXCore/Source/Utils/HorizonMemory.cpp
+--- a/FEXCore/Source/Utils/HorizonMemory.cpp	1970-01-01 01:00:00.000000000 +0100
++++ b/FEXCore/Source/Utils/HorizonMemory.cpp	2026-11-29 11:59:14.462447300 +0100
+@@ -0,0 +1,63 @@
++// SPDX-License-Identifier: MIT
++// Horizon port: the mmap family FEXCore calls, on top of the libc heap.
++//
++// Only what FEXCore needs for its own bookkeeping memory (anonymous, private, read/write) is provided. Executable
++// memory is not available through this path (see FEXCore/Utils/HorizonJIT.h) and neither are guard pages: there is no
++// per-page protection on heap memory, so hz_mprotect succeeds only for read/write and fails for anything else.
++// Consequences, all open (see the Horizon README gates): no JIT-overflow guard page, no interrupt fault page.
++#include <FEXCore/Utils/LogManager.h>
++
++#include <cerrno>
++#include <cstdint>
++#include <cstdlib>
++#include <cstring>
++#include <sys/types.h>
++
++extern "C" {
++#include <sys/mman.h>
++
++#undef mmap
++#undef munmap
++#undef mprotect
++#undef madvise
++
++static constexpr size_t PageSize = 4096;
++
++void* hz_mmap(void* addr, size_t length, int prot, int flags, int fd, off_t offset) {
++  if ((flags & MAP_FIXED) || fd != -1 || !(flags & MAP_ANONYMOUS) || (prot & PROT_EXEC)) {
++    errno = ENOSYS;
++    return MAP_FAILED;
++  }
++  if (!length) {
++    errno = EINVAL;
++    return MAP_FAILED;
++  }
++  const size_t Rounded = (length + PageSize - 1) & ~(PageSize - 1);
++  void* Ptr = aligned_alloc(PageSize, Rounded);
++  if (!Ptr) {
++    errno = ENOMEM;
++    return MAP_FAILED;
++  }
++  // mmap memory reads as zero.
++  memset(Ptr, 0, Rounded);
++  return Ptr;
++}
++
++int hz_munmap(void* addr, size_t length) {
++  // Heap memory can only be released whole, from its start. FEXCore frees what it allocated with the same pointer.
++  free(addr);
++  return 0;
++}
++
++int hz_mprotect(void* addr, size_t length, int prot) {
++  if ((prot & ~(PROT_READ | PROT_WRITE)) == 0 && (prot & (PROT_READ | PROT_WRITE)) == (PROT_READ | PROT_WRITE)) {
++    return 0;
++  }
++  errno = ENOSYS;
++  return -1;
++}
++
++int hz_madvise(void* addr, size_t length, int advice) {
++  return 0;
++}
++}
+diff -ruN a/FEXCore/Source/Utils/HorizonPosix.cpp b/FEXCore/Source/Utils/HorizonPosix.cpp
+--- a/FEXCore/Source/Utils/HorizonPosix.cpp	1970-01-01 01:00:00.000000000 +0100
++++ b/FEXCore/Source/Utils/HorizonPosix.cpp	2026-11-29 12:17:43.227237900 +0100
+@@ -0,0 +1,59 @@
++// SPDX-License-Identifier: MIT
++// Horizon port: the few POSIX calls FEXCore's file helpers (FileLoading, FileUtils, DiskCache) use that newlib/libnx
++// lack. Weak, so a libc that grows them wins. None of these are on the path of running translated code.
++//  - pread/pwrite: lseek+read/write. Not thread safe against other users of the same fd.
++//  - flock: always succeeds (single process, no other writers).
++//  - openat/unlinkat: only dirfd == AT_FDCWD (-100 in the Linux ABI FEX was written for) or an absolute path work.
++#include <cerrno>
++#include <fcntl.h>
++#include <sys/types.h>
++#include <unistd.h>
++
++#ifndef AT_FDCWD
++#define AT_FDCWD (-100)
++#endif
++#ifndef AT_REMOVEDIR
++#define AT_REMOVEDIR 0x200
++#endif
++
++extern "C" {
++__attribute__((weak)) ssize_t pread(int fd, void* buf, size_t count, off_t offset) {
++  const off_t Cur = lseek(fd, 0, SEEK_CUR);
++  if (Cur < 0 || lseek(fd, offset, SEEK_SET) < 0) {
++    return -1;
++  }
++  const ssize_t Result = read(fd, buf, count);
++  lseek(fd, Cur, SEEK_SET);
++  return Result;
++}
++
++__attribute__((weak)) ssize_t pwrite(int fd, const void* buf, size_t count, off_t offset) {
++  const off_t Cur = lseek(fd, 0, SEEK_CUR);
++  if (Cur < 0 || lseek(fd, offset, SEEK_SET) < 0) {
++    return -1;
++  }
++  const ssize_t Result = write(fd, buf, count);
++  lseek(fd, Cur, SEEK_SET);
++  return Result;
++}
++
++__attribute__((weak)) int flock(int, int) {
++  return 0;
++}
++
++__attribute__((weak)) int openat(int dirfd, const char* path, int flags, ...) {
++  if (dirfd != AT_FDCWD && path[0] != '/') {
++    errno = ENOSYS;
++    return -1;
++  }
++  return open(path, flags, 0644);
++}
++
++__attribute__((weak)) int unlinkat(int dirfd, const char* path, int flags) {
++  if (dirfd != AT_FDCWD && path[0] != '/') {
++    errno = ENOSYS;
++    return -1;
++  }
++  return (flags & AT_REMOVEDIR) ? rmdir(path) : unlink(path);
++}
++}
+diff -ruN a/FEXCore/Source/Utils/Profiler.cpp b/FEXCore/Source/Utils/Profiler.cpp
+--- a/FEXCore/Source/Utils/Profiler.cpp	2026-11-29 11:44:33.181723072 +0100
++++ b/FEXCore/Source/Utils/Profiler.cpp	2026-11-29 11:57:22.222266200 +0100
+@@ -2,11 +2,11 @@
+ #include <cstdint>
+ #include <fcntl.h>
+ #ifndef _WIN32
+-#ifndef __APPLE__
++#if !defined(__APPLE__) && !defined(FEX_HORIZON)
+ #include <linux/magic.h>
+ #endif
+ #include <sys/stat.h>
+-#ifndef __APPLE__
++#if !defined(__APPLE__) && !defined(FEX_HORIZON)
+ #include <sys/vfs.h>
+ #endif
+ #endif
+diff -ruN a/FEXCore/Source/Utils/atomic_segmented_bitmap_allocator.h b/FEXCore/Source/Utils/atomic_segmented_bitmap_allocator.h
+--- a/FEXCore/Source/Utils/atomic_segmented_bitmap_allocator.h	2026-11-29 11:44:33.181723072 +0100
++++ b/FEXCore/Source/Utils/atomic_segmented_bitmap_allocator.h	2026-11-29 12:01:08.474268400 +0100
+@@ -60,7 +60,13 @@
+     const auto total_bitset_tracking_memory = calculate_bucket_granules_and_bitset_sizes(arena_size);
+ 
+     // RWX for JIT buffer
++#ifdef FEX_HORIZON
++    // Horizon port: this arena only holds temporary JIT output that is copied into the shared code buffer; it is never
++    // executed in place, so it is plain read/write memory (there are no RWX mappings on Horizon).
++    arena_base = reinterpret_cast<uint8_t*>(FEXCore::Allocator::VirtualAlloc(arena_size, false));
++#else
+     arena_base = reinterpret_cast<uint8_t*>(FEXCore::Allocator::VirtualAlloc(arena_size, true));
++#endif
+     arena_base_size = arena_size;
+ 
+     // RW for bitset buffer
+diff -ruN a/FEXCore/include/FEXCore/Utils/AllocatorHooks.h b/FEXCore/include/FEXCore/Utils/AllocatorHooks.h
+--- a/FEXCore/include/FEXCore/Utils/AllocatorHooks.h	2026-11-29 11:44:33.181723072 +0100
++++ b/FEXCore/include/FEXCore/Utils/AllocatorHooks.h	2026-11-29 11:56:36.191960500 +0100
+@@ -20,6 +20,7 @@
+ #include <new>
+ #include <cstddef>
+ #include <cstdint>
++#include <cstring>
+ #include <sys/types.h>
+ 
+ namespace FEXCore::Allocator {
+@@ -125,12 +126,25 @@
+ #define FEX_VIRTUALALLOC_EXTRA_FLAGS(Execute) 0
+ #endif
+ 
++#ifdef FEX_HORIZON
++// Horizon port: there is no RWX mapping. Executable memory is a pair of aliases (RX address + RW staging address) from
++// FEXCore/Utils/HorizonJIT.h. VirtualAlloc(Execute=true) therefore fails; callers that need code memory use that API.
++#define FEX_VIRTUALALLOC_FAIL_EXEC(Execute) \
++  if (Execute) {                            \
++    return nullptr;                         \
++  }
++#else
++#define FEX_VIRTUALALLOC_FAIL_EXEC(Execute)
++#endif
++
+ inline void* VirtualAlloc(size_t Size, bool Execute = false, bool Commit = true) {
++  FEX_VIRTUALALLOC_FAIL_EXEC(Execute)
+   return FEXCore::Allocator::mmap(nullptr, Size, PROT_READ | PROT_WRITE | (Execute ? PROT_EXEC : 0),
+                                   MAP_PRIVATE | MAP_ANONYMOUS | FEX_VIRTUALALLOC_EXTRA_FLAGS(Execute), -1, 0);
+ }
+ 
+ inline void* VirtualAlloc(void* Base, size_t Size, bool Execute = false, bool Commit = true) {
++  FEX_VIRTUALALLOC_FAIL_EXEC(Execute)
+   return FEXCore::Allocator::mmap(Base, Size, PROT_READ | PROT_WRITE | (Execute ? PROT_EXEC : 0),
+                                   MAP_PRIVATE | MAP_ANONYMOUS | FEX_VIRTUALALLOC_EXTRA_FLAGS(Execute), -1, 0);
+ }
+@@ -139,7 +153,10 @@
+   FEXCore::Allocator::munmap(Ptr, Size);
+ }
+ inline void VirtualDontNeed(void* Ptr, size_t Size, bool Recommit = true) {
+-#ifdef __APPLE__
++#ifdef FEX_HORIZON
++  // Horizon port: heap memory has no MADV_DONTNEED. FEX relies on the range reading back as zero, so clear it.
++  memset(Ptr, 0, Size);
++#elif defined(__APPLE__)
+   // Linux MADV_DONTNEED turns the range back into zero pages. On Darwin MADV_DONTNEED is only a hint and leaves the
+   // contents, which the lookup cache, the call-ret stack and the bitmap allocators do not tolerate. MADV_ZERO zeroes
+   // the resident pages in place. It fails on ranges that are not read/write, so fall back to a fresh anonymous
+@@ -167,7 +184,7 @@
+ }
+ 
+ inline void VirtualTHPControl(const void* Ptr, size_t Size, THPControl Control) {
+-#ifndef __APPLE__
++#if !defined(__APPLE__) && !defined(FEX_HORIZON)
+   ::madvise(const_cast<void*>(Ptr), Size, Control == THPControl::Enable ? MADV_HUGEPAGE : MADV_NOHUGEPAGE);
+ #endif
+ }
+diff -ruN a/FEXCore/include/FEXCore/Utils/GuestBase.h b/FEXCore/include/FEXCore/Utils/GuestBase.h
+--- a/FEXCore/include/FEXCore/Utils/GuestBase.h	2026-11-29 11:44:33.181723072 +0100
++++ b/FEXCore/include/FEXCore/Utils/GuestBase.h	2026-11-29 11:56:23.084196900 +0100
+@@ -6,7 +6,9 @@
+ #include <cstdint>
+ 
+ namespace FEXCore {
+-#ifdef __APPLE__
++// Horizon port: reuses the same window model. The harness reserves/allocates the window and sets GuestBase; guest
++// addresses stay small (the Horizon process address space has no fixed low mappings we could use directly).
++#if defined(__APPLE__) || defined(FEX_HORIZON)
+ #define FEX_GUEST_BASE 1
+ inline uint64_t GuestBase = 0;
+ inline void* G2H(uint64_t Guest) {
+diff -ruN a/FEXCore/include/FEXCore/Utils/HorizonJIT.h b/FEXCore/include/FEXCore/Utils/HorizonJIT.h
+--- a/FEXCore/include/FEXCore/Utils/HorizonJIT.h	1970-01-01 01:00:00.000000000 +0100
++++ b/FEXCore/include/FEXCore/Utils/HorizonJIT.h	2026-11-29 12:00:48.354199500 +0100
+@@ -0,0 +1,61 @@
++// SPDX-License-Identifier: MIT
++// Horizon port: executable memory as two aliases.
++//
++// kaiHEN (libounce Jit API) gives each JIT object an RX address that is executed and a separate RW *staging* buffer.
++// Bytes written to the staging buffer only become visible at the RX address after a publish step (an RO service call
++// that copies them and cleans the caches). The two addresses are unrelated except that this port requires their
++// difference to be a multiple of the 4 KiB page, so alignment-dependent code generation is identical in both.
++//
++// Rules for FEXCore code on Horizon:
++//  - Never write to an RX address. Write to the RW alias, then publish.
++//  - Addresses that are stored, compared or executed (lookup cache, entry points, return addresses, absolute
++//    captures) are RX addresses.
++//  - The RW alias is only a place to put bytes. ARMEmitter::Buffer::SetAddressBias() lets an emitter write through the
++//    RW alias while GetCursorAddress() answers with the RX address.
++//
++// The backend is installed by the host program (the harness), so FEXCore itself does not link against kaiHEN.
++#pragma once
++#include <cstddef>
++#include <cstdint>
++
++namespace FEXCore::Allocator {
++struct JITRegion {
++  uint8_t* Rx {};       ///< Executable alias (what runs, what FEX records).
++  uint8_t* Rw {};       ///< Writable staging alias.
++  size_t Size {};       ///< Bytes in both aliases.
++  void* Backend {};     ///< Backend private pointer.
++  int64_t Bias() const {
++    return static_cast<int64_t>(reinterpret_cast<intptr_t>(Rx)) - static_cast<int64_t>(reinterpret_cast<intptr_t>(Rw));
++  }
++};
++
++struct JITBackendOps {
++  /// Create a region of Size bytes. Rx and Rw must be page aligned and (Rx - Rw) a multiple of 4096.
++  bool (*Allocate)(JITRegion* Out, size_t Size);
++  void (*Free)(JITRegion* Region);
++  /// Make Rw[Offset, Offset+Size) visible at Rx[Offset, ...) and invalidate instruction caches for the calling thread.
++  bool (*Publish)(const JITRegion* Region, size_t Offset, size_t Size);
++};
++
++/// Backend that treats Rx == Rw (plain heap memory). Enough to run the emitter and unit tests on a host that does not
++/// execute the result. Never executes code correctly on Horizon.
++const JITBackendOps* GetIdentityJITBackend();
++
++/// Select the backend. Must be called before the first JITAllocate; passing nullptr selects the identity backend.
++void SetJITBackend(const JITBackendOps* Ops);
++
++bool JITAllocate(JITRegion* Out, size_t Size);
++void JITFree(JITRegion* Region);
++bool JITPublish(const JITRegion* Region, size_t Offset, size_t Size);
++
++/// Write Size bytes at RX address Dst (anywhere inside a live region) through the RW alias and publish them.
++/// Returns false if Dst is not inside a region.
++bool JITWrite(void* RxDst, const void* Src, size_t Size);
++
++/// Find the live region whose RW alias contains Rw. Used by code that was handed the staging pointer only.
++bool JITLookupByRw(const void* Rw, JITRegion* Out);
++
++/// Convenience: atomic-width patch of an aligned 32/64-bit word at an RX address.
++bool JITWrite32(void* RxDst, uint32_t Value);
++bool JITWrite64(void* RxDst, uint64_t Value);
++} // namespace FEXCore::Allocator
+diff -ruN a/FEXCore/include/FEXCore/Utils/HorizonSync.h b/FEXCore/include/FEXCore/Utils/HorizonSync.h
+--- a/FEXCore/include/FEXCore/Utils/HorizonSync.h	1970-01-01 01:00:00.000000000 +0100
++++ b/FEXCore/include/FEXCore/Utils/HorizonSync.h	2026-11-29 11:55:48.619897700 +0100
+@@ -0,0 +1,42 @@
++// SPDX-License-Identifier: MIT
++// Horizon port: futex-style wait/wake on top of the kernel's address arbiter (svcWaitForAddress / svcSignalToAddress).
++// There is no bitset: readers and writers of WritePriorityMutex sleep on the same word and wake-ups are wake-all, like
++// the Darwin port. Waiters always re-read their state after waking.
++#pragma once
++#include <atomic>
++#include <cstdint>
++
++#ifdef FEX_HORIZON
++extern "C" {
++// libnx/libounce svc wrappers (switch/kernel/svc.h). Declared here to avoid including the whole libnx header set.
++typedef uint32_t HzResult;
++HzResult svcWaitForAddress(void* address, uint32_t arb_type, int32_t value, int64_t timeout);
++HzResult svcSignalToAddress(void* address, uint32_t signal_type, int32_t value, int32_t count);
++void svcSleepThread(int64_t nano);
++}
++
++namespace FEXCore::Horizon {
++constexpr uint32_t ArbitrationType_WaitIfEqual = 1;
++constexpr uint32_t SignalType_Signal = 0;
++constexpr HzResult ResultTimedOut = 0xEA01; // KernelError_TimedOut (module 1, description 117)
++
++// Sleep while *Addr == Expected. TimeoutNs < 0 waits forever. Returns false on timeout.
++// Spurious returns are allowed; callers re-check their condition.
++inline bool WaitIfEqual(std::atomic<uint32_t>* Addr, uint32_t Expected, int64_t TimeoutNs) {
++  const HzResult rc = svcWaitForAddress(Addr, ArbitrationType_WaitIfEqual, static_cast<int32_t>(Expected), TimeoutNs < 0 ? -1 : TimeoutNs);
++  return rc != ResultTimedOut;
++}
++
++inline void WakeAll(void* Addr) {
++  (void)svcSignalToAddress(Addr, SignalType_Signal, 0, -1);
++}
++
++inline void WakeOne(void* Addr) {
++  (void)svcSignalToAddress(Addr, SignalType_Signal, 0, 1);
++}
++
++inline void YieldSleep() {
++  svcSleepThread(1'000); // 1 us request; the kernel rounds up to its tick
++}
++} // namespace FEXCore::Horizon
++#endif
+diff -ruN a/FEXCore/include/FEXCore/Utils/InterruptableConditionVariable.h b/FEXCore/include/FEXCore/Utils/InterruptableConditionVariable.h
+--- a/FEXCore/include/FEXCore/Utils/InterruptableConditionVariable.h	2026-11-29 11:44:33.181723072 +0100
++++ b/FEXCore/include/FEXCore/Utils/InterruptableConditionVariable.h	2026-11-29 11:56:04.467643300 +0100
+@@ -5,7 +5,9 @@
+ #include <chrono>
+ #include <climits>
+ #include <cstdint>
+-#if defined(__APPLE__)
++#if defined(FEX_HORIZON)
++#include <FEXCore/Utils/HorizonSync.h>
++#elif defined(__APPLE__)
+ #include <cerrno>
+ #include <os/os_sync_wait_on_address.h>
+ #elif !defined(_WIN32)
+@@ -27,7 +29,68 @@
+  * call can leave the condition variable in an invalid state that breaks later
+  * uses of that object and may cause hangs as a consequence.
+  */
+-#if defined(__APPLE__)
++#if defined(FEX_HORIZON)
++// Horizon port: same protocol on top of the address arbiter (relative timeout in nanoseconds).
++class InterruptableConditionVariable final {
++public:
++  bool Wait(struct timespec* Timeout = nullptr) {
++    while (true) {
++      uint32_t Expected = SIGNALED;
++      uint32_t Desired = UNSIGNALED;
++
++      // If the mutex was already signaled then we can early exit
++      if (Mutex.compare_exchange_strong(Expected, Desired)) {
++        return true;
++      }
++
++      if (Timeout) {
++        const int64_t TimeoutNS = static_cast<int64_t>(Timeout->tv_sec) * 1'000'000'000LL + Timeout->tv_nsec;
++        if (!FEXCore::Horizon::WaitIfEqual(&Mutex, Desired, TimeoutNS)) {
++          return false;
++        }
++      } else {
++        FEXCore::Horizon::WaitIfEqual(&Mutex, Desired, -1);
++      }
++    }
++  }
++
++  template<class Rep, class Period>
++  bool WaitFor(const std::chrono::duration<Rep, Period>& time) {
++    struct timespec Timeout {};
++    auto SecondsDuration = std::chrono::duration_cast<std::chrono::seconds>(time);
++    Timeout.tv_sec = SecondsDuration.count();
++    Timeout.tv_nsec = std::chrono::duration_cast<std::chrono::nanoseconds>(time - SecondsDuration).count();
++    return Wait(&Timeout);
++  }
++
++  void NotifyOne() {
++    DoNotify(false);
++  }
++
++  void NotifyAll() {
++    DoNotify(true);
++  }
++
++private:
++  std::atomic<uint32_t> Mutex {};
++  constexpr static uint32_t SIGNALED = 1;
++  constexpr static uint32_t UNSIGNALED = 0;
++
++  void DoNotify(bool All) {
++    uint32_t Expected = UNSIGNALED;
++    uint32_t Desired = SIGNALED;
++
++    // If the mutex was in an unsignaled state then signal
++    if (Mutex.compare_exchange_strong(Expected, Desired)) {
++      if (All) {
++        FEXCore::Horizon::WakeAll(&Mutex);
++      } else {
++        FEXCore::Horizon::WakeOne(&Mutex);
++      }
++    }
++  }
++};
++#elif defined(__APPLE__)
+ // Darwin port: same protocol on top of os_sync_wait_on_address (relative timeout in nanoseconds on the Mach
+ // absolute-time clock).
+ class InterruptableConditionVariable final {
+diff -ruN a/FEXCore/include/FEXCore/Utils/SHMStats.h b/FEXCore/include/FEXCore/Utils/SHMStats.h
+--- a/FEXCore/include/FEXCore/Utils/SHMStats.h	2026-11-29 11:44:33.181723072 +0100
++++ b/FEXCore/include/FEXCore/Utils/SHMStats.h	2026-11-29 12:19:42.529654000 +0100
+@@ -17,11 +17,16 @@
+  */
+ static inline uint64_t GetCycleCounter() {
+   uint64_t Result {};
++#ifdef FEX_HORIZON
++  // Horizon port: scripts/check_nro.py only allows CNTPCT_EL0 (what libnx reads); same counter, physical view.
++  __asm volatile("isb; mrs %[Res], CNTPCT_EL0;" : [Res] "=r"(Result));
++#else
+   __asm volatile(R"(
+       isb;
+       mrs %[Res], CNTVCT_EL0;
+     )"
+                  : [Res] "=r"(Result));
++#endif
+   return Result;
+ }
+ #else
+diff -ruN a/FEXCore/include/FEXCore/Utils/SignalScopeGuards.h b/FEXCore/include/FEXCore/Utils/SignalScopeGuards.h
+--- a/FEXCore/include/FEXCore/Utils/SignalScopeGuards.h	2026-11-29 11:44:33.181723072 +0100
++++ b/FEXCore/include/FEXCore/Utils/SignalScopeGuards.h	2026-11-29 12:04:21.551656000 +0100
+@@ -158,7 +158,10 @@
+   explicit ScopedSignalMasker(uint64_t Mask)
+     : OriginalMask(0) {
+     // Mask all signals, storing the original incoming mask
+-#ifdef __APPLE__
++#if defined(FEX_HORIZON)
++    // Horizon port: no POSIX signals. Nothing to mask.
++    (void)Mask;
++#elif defined(__APPLE__)
+     // Darwin port: sigset_t is a 32-bit mask with the Linux convention (bit n-1 is signal n).
+     sigset_t NewSet = static_cast<sigset_t>(Mask);
+     sigset_t OldSet = 0;
+@@ -179,7 +182,9 @@
+ 
+   ~ScopedSignalMasker() {
+     if (OriginalMask) {
+-#ifdef __APPLE__
++#if defined(FEX_HORIZON)
++      // Horizon port: nothing was masked.
++#elif defined(__APPLE__)
+       sigset_t OldSet = static_cast<sigset_t>(*OriginalMask);
+       ::pthread_sigmask(SIG_SETMASK, &OldSet, nullptr);
+ #else
+diff -ruN a/FEXCore/include/FEXCore/Utils/SpinWaitLock.h b/FEXCore/include/FEXCore/Utils/SpinWaitLock.h
+--- a/FEXCore/include/FEXCore/Utils/SpinWaitLock.h	2026-11-29 11:44:33.181723072 +0100
++++ b/FEXCore/include/FEXCore/Utils/SpinWaitLock.h	2026-11-29 12:19:42.470540100 +0100
+@@ -35,10 +35,16 @@
+   /* Prime the exclusive monitor with the passed in address. */ \
+   #LoadExclusiveOp " %" #RegSize "[Result], [%[Futex]];\n"
+ 
++#ifdef FEX_HORIZON
++// Horizon port: WFE is not relied on. On Switch 2 it has been reported to never wake (audit finding, unverified here),
++// so the wait is a plain YIELD spin. Callers (WritePriorityMutex) fall back to the address arbiter on timeout.
++#define SPINLOOP_BODY(LoadAtomicOp, RegSize) "yield;\n" #LoadAtomicOp " %" #RegSize "[Result], [%[Futex]];\n"
++#else
+ #define SPINLOOP_BODY(LoadAtomicOp, RegSize)                               \
+   /* WFE will wait for either the memory to change or spurious wake-up. */ \
+   "wfe;\n" /* Load with acquire to get the result of memory. */            \
+     #LoadAtomicOp " %" #RegSize "[Result], [%[Futex]];\n"
++#endif
+ 
+ #define SPINLOOP_WFE_LDX_8BIT LOADEXCLUSIVE(ldaxrb, w)
+ #define SPINLOOP_WFE_LDX_16BIT LOADEXCLUSIVE(ldaxrh, w)
+@@ -58,11 +64,16 @@
+ /// `CNTVCTSS_EL0` also does the same thing, but requires the FEAT_ECV feature.
+ static inline uint64_t GetCycleCounter() {
+   uint64_t Result {};
++#ifdef FEX_HORIZON
++  // Horizon port: scripts/check_nro.py only allows CNTPCT_EL0 (what libnx reads); same counter, physical view.
++  __asm volatile("isb; mrs %[Res], CNTPCT_EL0;" : [Res] "=r"(Result));
++#else
+   __asm volatile(R"(
+       isb;
+       mrs %[Res], CNTVCT_EL0;
+     )"
+                  : [Res] "=r"(Result));
++#endif
+   return Result;
+ }
+ 
+diff -ruN a/FEXCore/include/FEXCore/Utils/ThreadPoolAllocator.h b/FEXCore/include/FEXCore/Utils/ThreadPoolAllocator.h
+--- a/FEXCore/include/FEXCore/Utils/ThreadPoolAllocator.h	2026-11-29 11:44:33.181723072 +0100
++++ b/FEXCore/include/FEXCore/Utils/ThreadPoolAllocator.h	2026-11-29 12:01:17.578476500 +0100
+@@ -420,11 +420,15 @@
+ private:
+   void* Alloc(size_t Size) override {
+     auto Ptr = FEXCore::Allocator::VirtualAlloc(Size);
++#ifndef FEX_HORIZON
++    // Horizon port: heap memory has no per-page protection, so the guard page is not armed. JIT temp buffers are sized
++    // with a generous per-SSA-node margin, but an overflow is NOT detected on Horizon (open gate).
+     uintptr_t LastPageAddr = AlignDown(reinterpret_cast<uintptr_t>(Ptr) + Size - 1, FEXCore::Utils::FEX_HOST_PAGE_SIZE);
+     if (!FEXCore::Allocator::VirtualProtect(reinterpret_cast<void*>(LastPageAddr), FEXCore::Utils::FEX_HOST_PAGE_SIZE,
+                                             FEXCore::Allocator::ProtectOptions::None)) {
+       LogMan::Msg::EFmt("Failed to mprotect last page of code buffer.");
+     }
++#endif
+     if (Name) {
+       FEXCore::Allocator::VirtualName(Name, Ptr, Size);
+     }
+diff -ruN a/FEXCore/include/FEXCore/Utils/WritePriorityMutex.h b/FEXCore/include/FEXCore/Utils/WritePriorityMutex.h
+--- a/FEXCore/include/FEXCore/Utils/WritePriorityMutex.h	2026-11-29 11:44:33.181723072 +0100
++++ b/FEXCore/include/FEXCore/Utils/WritePriorityMutex.h	2026-11-29 11:56:09.907624700 +0100
+@@ -4,7 +4,10 @@
+ #include <cstdint>
+ #include <limits.h>
+ 
+-#if defined(__APPLE__)
++#if defined(FEX_HORIZON)
++#include <FEXCore/Utils/HorizonSync.h>
++#include <unistd.h>
++#elif defined(__APPLE__)
+ #include <os/os_sync_wait_on_address.h>
+ #include <unistd.h>
+ #elif !defined(_WIN32)
+@@ -274,7 +277,25 @@
+ 
+ private:
+ 
+-#if defined(__APPLE__)
++#if defined(FEX_HORIZON)
++  // Horizon port. The address arbiter has no bitset: readers and writers sleep on the same word and every wake-up is a
++  // wake-all (same trade-off as the Darwin port). Waiters re-read the state after waking.
++  void FutexWaitForWriteAvailable(uint32_t Expected) {
++    FEXCore::Horizon::WaitIfEqual(reinterpret_cast<std::atomic<uint32_t>*>(&Futex), Expected, -1);
++  }
++
++  void FutexWaitForReadAvailable(uint32_t Expected) {
++    FEXCore::Horizon::WaitIfEqual(reinterpret_cast<std::atomic<uint32_t>*>(&Futex), Expected, -1);
++  }
++
++  void FutexWakeWriter() {
++    FEXCore::Horizon::WakeAll(&Futex);
++  }
++
++  void FutexWakeReaders() {
++    FEXCore::Horizon::WakeAll(&Futex);
++  }
++#elif defined(__APPLE__)
+   // Darwin port. os_sync_wait_on_address has no bitset, so readers and writers sleep on the same word and every
+   // wake-up is a wake-all. Waiters always re-read the state after waking (see lock() and lock_shared()), so spurious
+   // wake-ups are harmless. The cost is a thundering herd under heavy contention.
+diff -ruN a/FEXHeaderUtils/FEXHeaderUtils/Filesystem.h b/FEXHeaderUtils/FEXHeaderUtils/Filesystem.h
+--- a/FEXHeaderUtils/FEXHeaderUtils/Filesystem.h	2026-11-29 11:44:33.191624177 +0100
++++ b/FEXHeaderUtils/FEXHeaderUtils/Filesystem.h	2026-11-29 11:57:01.247776800 +0100
+@@ -9,7 +9,7 @@
+ #include <fcntl.h>
+ #include <memory_resource>
+ #include <string_view>
+-#if defined(__APPLE__)
++#if defined(__APPLE__) || defined(FEX_HORIZON)
+ #include <limits.h>
+ #elif !defined(_WIN32)
+ #include <linux/limits.h>
+@@ -218,7 +218,7 @@
+       close(SourceFD);
+       return false;
+     }
+-#ifdef __APPLE__
++#if defined(__APPLE__) || defined(FEX_HORIZON)
+     // Darwin's sendfile() only targets sockets. Copy with read/write instead.
+     bool Result = true;
+     {
+diff -ruN a/FEXHeaderUtils/FEXHeaderUtils/Syscalls.h b/FEXHeaderUtils/FEXHeaderUtils/Syscalls.h
+--- a/FEXHeaderUtils/FEXHeaderUtils/Syscalls.h	2026-11-29 11:44:33.191624177 +0100
++++ b/FEXHeaderUtils/FEXHeaderUtils/Syscalls.h	2026-11-29 11:56:52.347579700 +0100
+@@ -7,7 +7,10 @@
+ #include <sched.h>
+ #include <signal.h>
+ #include <stdio.h>
+-#if defined(__APPLE__)
++#if defined(FEX_HORIZON)
++#include <errno.h>
++#include <pthread.h>
++#elif defined(__APPLE__)
+ #include <errno.h>
+ #include <pthread.h>
+ #include <sys/random.h>
+@@ -55,7 +58,52 @@
+ #define SYS_pidfd_open 434
+ #endif
+ 
+-#if defined(__APPLE__)
++#if defined(FEX_HORIZON)
++// Horizon port. There are no Linux system calls: helpers use the kernel SVCs or fail with ENOSYS.
++extern "C" {
++uint32_t svcGetCurrentProcessorNumber(void);
++void randomGet(void* buf, size_t len); // libnx/libounce
++}
++
++inline int32_t getcpu(uint32_t* cpu, uint32_t* node) {
++  if (cpu) {
++    *cpu = svcGetCurrentProcessorNumber();
++  }
++  if (node) {
++    *node = 0;
++  }
++  return 0;
++}
++
++inline int32_t gettid() {
++  return static_cast<int32_t>(reinterpret_cast<uintptr_t>(pthread_self()));
++}
++
++inline int32_t tgkill(pid_t tgid, pid_t tid, int sig) {
++  errno = ENOSYS;
++  return -1;
++}
++
++inline int32_t statx(int dirfd, const char* pathname, int32_t flags, uint32_t mask, void* statxbuf) {
++  errno = ENOSYS;
++  return -1;
++}
++
++inline int32_t renameat2(int olddirfd, const char* oldpath, int newdirfd, const char* newpath, unsigned int flags) {
++  errno = ENOSYS;
++  return -1;
++}
++
++inline int32_t pidfd_open(pid_t pid, unsigned int flags) {
++  errno = ENOSYS;
++  return -1;
++}
++
++inline ssize_t getrandom(void* buf, size_t buflen, unsigned int flags) {
++  randomGet(buf, buflen);
++  return static_cast<ssize_t>(buflen);
++}
++#elif defined(__APPLE__)
+ // Darwin port. macOS has no raw system call interface that is stable for applications, so each helper uses the
+ // public replacement. Calls with no Darwin equivalent fail with ENOSYS rather than pretending to work.
+ inline int32_t getcpu(uint32_t* cpu, uint32_t* node) {
+diff -ruN a/Horizon/compat/sys/mman.h b/Horizon/compat/sys/mman.h
+--- a/Horizon/compat/sys/mman.h	1970-01-01 01:00:00.000000000 +0100
++++ b/Horizon/compat/sys/mman.h	2026-11-29 11:52:17.575851800 +0100
+@@ -0,0 +1,47 @@
++// SPDX-License-Identifier: MIT
++// Horizon port: newlib has no <sys/mman.h>. FEXCore only needs anonymous private mappings (non-executable memory is
++// plain heap memory on Horizon; executable memory goes through FEXCore::Allocator::JITAllocate, see
++// FEXCore/Utils/HorizonJIT.h). Constants use the Linux values FEX expects.
++#pragma once
++#include <stddef.h>
++#include <stdint.h>
++#include <sys/types.h>
++
++#define PROT_NONE 0x0
++#define PROT_READ 0x1
++#define PROT_WRITE 0x2
++#define PROT_EXEC 0x4
++
++#define MAP_SHARED 0x01
++#define MAP_PRIVATE 0x02
++#define MAP_FIXED 0x10
++#define MAP_ANONYMOUS 0x20
++#define MAP_NORESERVE 0x4000
++#define MAP_FAILED ((void*)-1)
++
++#define MADV_NORMAL 0
++#define MADV_DONTNEED 4
++
++#ifdef __cplusplus
++extern "C" {
++#endif
++// Implemented in Horizon/HorizonMemory.cpp. Anonymous private mappings only; addr is a hint, MAP_FIXED is refused.
++void* hz_mmap(void* addr, size_t length, int prot, int flags, int fd, off_t offset);
++int hz_munmap(void* addr, size_t length);
++int hz_mprotect(void* addr, size_t length, int prot);
++int hz_madvise(void* addr, size_t length, int advice);
++static inline void* mmap(void* a, size_t l, int p, int f, int fd, off_t o) {
++  return hz_mmap(a, l, p, f, fd, o);
++}
++static inline int munmap(void* a, size_t l) {
++  return hz_munmap(a, l);
++}
++static inline int mprotect(void* a, size_t l, int p) {
++  return hz_mprotect(a, l, p);
++}
++static inline int madvise(void* a, size_t l, int adv) {
++  return hz_madvise(a, l, adv);
++}
++#ifdef __cplusplus
++}
++#endif
+diff -ruN a/Horizon/compat/sys/prctl.h b/Horizon/compat/sys/prctl.h
+--- a/Horizon/compat/sys/prctl.h	1970-01-01 01:00:00.000000000 +0100
++++ b/Horizon/compat/sys/prctl.h	2026-11-29 12:04:14.500091900 +0100
+@@ -0,0 +1,4 @@
++// SPDX-License-Identifier: MIT
++// Horizon port: intentionally empty. Newlib has no Linux syscall interface; the FEXCore code that would use it is
++// replaced under FEX_HORIZON (see Horizon/README in the build scripts).
++#pragma once
+diff -ruN a/Horizon/compat/sys/syscall.h b/Horizon/compat/sys/syscall.h
+--- a/Horizon/compat/sys/syscall.h	1970-01-01 01:00:00.000000000 +0100
++++ b/Horizon/compat/sys/syscall.h	2026-11-29 12:04:14.500091900 +0100
+@@ -0,0 +1,4 @@
++// SPDX-License-Identifier: MIT
++// Horizon port: intentionally empty. Newlib has no Linux syscall interface; the FEXCore code that would use it is
++// replaced under FEX_HORIZON (see Horizon/README in the build scripts).
++#pragma once
+diff -ruN a/Horizon/compat/syscall.h b/Horizon/compat/syscall.h
+--- a/Horizon/compat/syscall.h	1970-01-01 01:00:00.000000000 +0100
++++ b/Horizon/compat/syscall.h	2026-11-29 12:04:14.500091900 +0100
+@@ -0,0 +1,4 @@
++// SPDX-License-Identifier: MIT
++// Horizon port: intentionally empty. Newlib has no Linux syscall interface; the FEXCore code that would use it is
++// replaced under FEX_HORIZON (see Horizon/README in the build scripts).
++#pragma once
