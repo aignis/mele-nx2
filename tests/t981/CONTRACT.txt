@@ -1,0 +1,27 @@
+T981 native-host regressions, tests/scripts only; no Thor/ADB, observer modification, game run or full bank.
+Reference source is pinned to SHA25631c211dfd72bf6afe6b279058f422c35d08744147e95a9489718d8685a0c3e8f:
+/home/icasula/e2-t897-equivalence/out/t899/integration-03/build/project/runtime/bare/libc_shims.c
+
+Reuses production LiftMutex/LiftCond/service-owner checks and the verbatim extraction test pattern in tests/t63/run.py. Helpers and the pthread synchronization dispatch branch are copied without edits into generated out/ files; wrappers emulate the service-domain dispatch lock and guest slot identity. Semaphore core and Cancel/Delete HLE adapters are likewise extracted verbatim from the reference project's lift_threads.c and libc_shims.c. Source, support hashes, commands and observable outputs are recorded. No production source is written.
+
+Baseline:
+python3 tests/t981/run.py
+Candidate:
+python3 tests/t981/run.py --shim /absolute/candidate/runtime/bare/libc_shims.c --support-project /absolute/candidate --out /absolute/new-output
+--support-project defaults to the exact reference project; use candidate support when it changes. Extraction fails explicitly if candidate section anchors change; adapt tests only after review, never silently fall back to baseline. Current --shim candidate path is intentionally not baseline-pinned; receipts record both hashes. Candidate has not been tested by T981.
+
+Three bounded executions each of condition/mutex and semaphore fixtures, using native pthreads and real production condition waits, -DLIFT_SYNC_CHECKS. No clock changes or benchmark/performance claim. Each run is bounded by12seconds and rendezvous by2seconds. Test-only pre-wait rendezvous records the LiftCond pointer while service lock is held; actual wait still atomically releases it. The spurious-wake control broadcasts that recorded native condition under the service lock without changing the guest predicate, and verifies re-parking rather than a guest success return.
+
+Coverage:
+- Signal before wait does not latch as a permit; subsequent wait times out and restores recursion depth3.
+- Four concurrent waiters on one condition/mutex, broadcast, full recursive release and depth3 reacquisition; one additional unlock reports EPERM.
+- Independent conditions/mutexes; signalling one must not complete the other; native spurious wake causes predicate recheck.
+- Guest mutex contention and unrelated condition signal cannot grant ownership; owner unlock permits acquisition.
+- Signal during active timed wait and around20ms deadline (0/10/20/30ms delays): only success or ETIMEDOUT permitted; either is legal at the race, both restore recursion3. Logs retain success/timeout counts; no scheduler-sensitive exact winner assertion.
+- Destroy/reinitialize parked condition OR associated mutex: old waiter EINVAL; new generation never conveys old ownership. Test-only sync_next steering under the domain lock forces the same allocator slot, not merely the same guest address. New condition/mutex then has a fresh timed wait/recursive ownership cycle.
+- Semaphore Cancel:3pending waiters all ECANCELED0x80020055, HLE success, numWaitThreads=3 written to guest, reset count2 can be polled.
+- Semaphore Delete:3pending waiters EACCES0x8002000d; same semaphore slot recreated with2tokens, old waiters cannot consume new tokens. Delete stale/Cancel stale HLE ESRCH0x80020003. Independent semaphore remains blocked until its own signal.
+- Semaphore timeout writes remaining time0; subsequent signal/poll consumes exactly its permit.
+CancelSema is NOT pthreadCancel. The baseline pthreadCancel stub is not exercised and no cancellation implementation is claimed.
+
+Limits: host Linux native scheduling and extracted service-domain branch, not full hle_dispatch routing/guest ABI, AArch64 memory ordering, Switch scheduling, fairness, performance or exhaustive interleavings. Destroying an object with active waiters tests this HLE's generation/error contract, not a general POSIX lifetime guarantee. Semaphore thread metadata and event logger are minimal fixture providers; priority metadata, audio, cooperative fibers, wait-graph observer and syscall cancellation are not covered. Tests do not prove absence of all lost wakes. A baseline PASS permits applying the same tests to T980; it does not approve T980.
