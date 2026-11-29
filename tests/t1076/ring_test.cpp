@@ -201,13 +201,15 @@ static void TestInvalidMarker() {
 static void TestWindowTruncation() {
     Reset(0);
     uint32_t s;
-    for (uint32_t i = 1; i <= 100; ++i) CHECK(rec.Record(MakeOp(i), i, s));
+    for (uint32_t i = 1; i <= 150; ++i) CHECK(rec.Record(MakeOp(i), i, s));
+    marker.confirmed = 52;
+    CHECK(Has(DumpText(), "role=window id=1:150 "));  // complete physical 98-row window
     marker.confirmed = 10;
     const std::string d = DumpText();
-    CHECK(Has(d, "in_flight=90"));
-    CHECK(Has(d, "T1076_WINDOW_TRUNCATED shown=24 in_flight=90"));
-    CHECK(Has(d, "role=window id=1:34 "));
-    CHECK(!Has(d, "role=window id=1:35 "));
+    CHECK(Has(d, "in_flight=140"));
+    CHECK(Has(d, "T1076_WINDOW_TRUNCATED shown=128 in_flight=140"));
+    CHECK(Has(d, "role=window id=1:138 "));
+    CHECK(!Has(d, "role=window id=1:139 "));
 }
 
 static void TestDisarmed() {

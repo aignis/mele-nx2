@@ -33,7 +33,7 @@ namespace T1076 {
 constexpr uint32_t Capacity = 4096;  // power of two, static storage (~1 MiB)
 static_assert((Capacity & (Capacity - 1)) == 0, "Capacity must be a power of two");
 constexpr unsigned MaxRes = 8;
-constexpr unsigned WindowRows = 24;
+constexpr unsigned WindowRows = 128;
 constexpr uint32_t Magic = 0x36373154u;  // "T176"
 
 enum Kind : uint32_t { KindNone = 0, KindDispatch = 1, KindDispatchIndirect = 2, KindRenderPass = 3 };
