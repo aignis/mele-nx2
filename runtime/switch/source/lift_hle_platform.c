@@ -6,6 +6,7 @@
 #include "lift_diag.h"
 #ifdef ME1_HOST_BENCH
 #include <fcntl.h>
+#include <stdlib.h>
 #include <sys/stat.h>
 #include <unistd.h>
 #endif
@@ -51,6 +52,13 @@ int64_t sh(uint64_t op, void *blk) {
  * libc shim calls this only with host pointers; it implements FIOS' read-only
  * path without changing runtime/bare or fabricating file data. */
 #ifdef ME1_HOST_BENCH
+/* Empty/unset keeps the compiled default. Resolve before the existing FIOS
+ * normalization so all opens (including config/cache reads) share one root. */
+const char *host_game_root(const char *fallback) {
+    const char *root = getenv("ME1_GAME_ROOT");
+    return root && *root ? root : fallback;
+}
+
 int64_t host_sh_call(uint64_t op, uint64_t *block) {
     switch (op) {
     case 0x01: {

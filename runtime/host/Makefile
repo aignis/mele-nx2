@@ -12,6 +12,7 @@ BUILD := build
 TARGET := $(BUILD)/lift-host
 CORPUS := $(wildcard $(ARTIFACT_ROOT)/out/lift-elf/code_*.o) $(ARTIFACT_ROOT)/out/lift-elf/guest_modules_synth.o
 IMAGE ?= $(ARTIFACT_ROOT)/out/lift/guest_image.bin
+# Build-time default; runtime ME1_GAME_ROOT overrides resource opens.
 HOST_ROOT := /mnt/v/masseffect/UP0006-CUSA19500_00-METR000000000000-A0100-V0100/ME1
 
 CFLAGS := -pthread -O2 -g -Wall -Wextra -Wno-unused-parameter -fshort-wchar -DME1_HOST_BENCH -I$(BARE) -Iinclude -I$(SRC) -I$(IMP) -I$(PD3)

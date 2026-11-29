@@ -28,3 +28,6 @@ s/uint64_t c = cnt_value(), f = cnt_freq();/uint64_t c = cnt_value(); me1_time_y
 s/^    fios_nfiles = 1;/    fios_nfiles = fios_files[0].size ? 1 : 0;/
 # lift_heap.c (when linked) owns the malloc family: report its top, not the idle bump pointer of bare.
 s/^uint64_t me1_heap_top(void) { return heap_next; }/uint64_t me1_heap_top(void) { extern uint64_t lift_heap_top(void) __attribute__((weak)); uint64_t _t = lift_heap_top ? lift_heap_top() : 0; return _t ? _t : heap_next; }/
+# Runtime game root: retain the existing FIOS path normalization and caller buffer.
+s/const char \*root = ME1_HOST_ROOT;/extern const char *host_game_root(const char *); const char *root = host_game_root(ME1_HOST_ROOT);/
+/while (\*root \&\& n < cap - 1) buf\[n++\] = \*root++;/a\    if (n && n < cap - 1 && buf[n - 1] != '/') buf[n++] = '/';
