@@ -36,6 +36,7 @@ struct Capture {
 Capture capture;
 int Begin(Vulkan::Scheduler& s,bool compute,uint64_t hash,int lds) {
  auto& c=capture;
+ if(!lift_instrumentation_current(request_generation))return -1;
  if(c.passes.size()>=MaxPasses){++c.dropped;return -1;}
  auto index=static_cast<uint32_t>(c.passes.size());
  c.passes.push_back({index,compute,hash,0,lds,0,compute ? Category::Compute : Category::Draw});
@@ -74,16 +75,19 @@ void FrameBoundary(Vulkan::Scheduler& s,const Vulkan::Instance& instance) {
  auto status=state.load(std::memory_order_acquire);
  if(status==3) {
   s.Finish(); // submits and waits for every recorded timestamp before reading/destroying
-  std::vector<uint64_t> values(capture.passes.size()*2);
+  const bool current=lift_instrumentation_current(request_generation);
+  std::vector<uint64_t> values(current?capture.passes.size()*2:0);
   VkResult rc=VK_SUCCESS;
-  if(!values.empty()) rc=VULKAN_HPP_DEFAULT_DISPATCHER.vkGetQueryPoolResults(capture.device,capture.pool,0,values.size(),values.size()*sizeof(uint64_t),values.data(),sizeof(uint64_t),VK_QUERY_RESULT_64_BIT);
+  if(!current)rc=VK_NOT_READY;
+  if(current && !values.empty()) rc=VULKAN_HPP_DEFAULT_DISPATCHER.vkGetQueryPoolResults(capture.device,capture.pool,0,values.size(),values.size()*sizeof(uint64_t),values.data(),sizeof(uint64_t),VK_QUERY_RESULT_64_BIT);
   if(rc==VK_SUCCESS) {
    const uint64_t mask=capture.bits>=64?~uint64_t{0}:(uint64_t{1}<<capture.bits)-1;
    for(size_t i=0;i<capture.passes.size();++i)capture.passes[i].gpu_us=double((values[2*i+1]-values[2*i])&mask)*capture.period/1000.;
   }
   std::string target; {std::lock_guard lock(request_mutex);target=path;}
   if(FILE* f=std::fopen(target.c_str(),"wx")) {
-   if(rc==VK_SUCCESS) Write(f,capture.passes,capture.dropped);
+   if(!current)std::fprintf(f,"capture_discarded_generation=%llu\n",(unsigned long long)(request_generation>>1));
+   else if(rc==VK_SUCCESS) Write(f,capture.passes,capture.dropped);
    else std::fprintf(f,"timestamp_error=%d\n",int(rc));
    if(std::fclose(f)) std::fprintf(stderr,"T487 report close failed\n");
   } else std::fprintf(stderr,"T487 report open failed: %s\n",target.c_str());
@@ -91,6 +95,7 @@ void FrameBoundary(Vulkan::Scheduler& s,const Vulkan::Instance& instance) {
   capture=Capture{}; state.store(0,std::memory_order_release); return;
  }
  if(status!=2)return;
+ if(!lift_instrumentation_current(request_generation)){state.store(0,std::memory_order_release);return;}
  auto& c=capture;
  c.owner=&s;
  auto physical=instance.GetPhysicalDevice();
@@ -119,7 +124,8 @@ struct TimestampRing {
     VkDevice device{};
     uint32_t bits{};
     double period{};
-    std::array<uint64_t, Slots> ticks{};
+    std::array<uint64_t, Slots> ticks{}, generations{};
+    uint64_t active_generation{};
     int active = -1;
     T577::Window* progress{};
     uint64_t progress_queue{};
@@ -152,14 +158,17 @@ void CollectTimestamps(Scheduler* scheduler) {
     if (!ring.pool) return;
     for (unsigned i = 0; i < ring.Slots; ++i) {
         if (!ring.ticks[i] || !scheduler->GetMasterSemaphore()->IsFree(ring.ticks[i])) continue;
+        if(!lift_instrumentation_current(ring.generations[i])){ring.ticks[i]=0;continue;}
         uint64_t values[2]{};
         // No WAIT or PARTIAL: unavailable queries retain their slot until a later poll.
         auto result = VULKAN_HPP_DEFAULT_DISPATCHER.vkGetQueryPoolResults(ring.device, ring.pool, i * 2, 2,
             sizeof(values), values, sizeof(uint64_t), VK_QUERY_RESULT_64_BIT);
         if (result != VK_SUCCESS) continue;
         const uint64_t mask = ring.bits >= 64 ? ~uint64_t{0} : (uint64_t{1} << ring.bits) - 1;
+        if(lift_instrumentation_current(ring.generations[i])) {
         T8::Profile::gpu_ns.fetch_add(static_cast<uint64_t>(((values[1] - values[0]) & mask) * ring.period), std::memory_order_relaxed);
         ++T8::Profile::gpu_ts_submits;
+        }
         ring.ticks[i] = 0;
     }
 }
@@ -171,7 +180,8 @@ void BeginTimestamp(Scheduler* scheduler) {
     if(ring.progress && !T577::fatal.load(std::memory_order_acquire)) {
         ring.progress->Poll(VULKAN_HPP_DEFAULT_DISPATCHER.vkGetEventStatus);
     }
-    if (!ring.pool) return;
+    ring.active_generation=lift_instrumentation_token();
+    if (!ring.pool || (ring.active_generation&1)) return;
     for (unsigned i = 0; i < ring.Slots; ++i) {
         if (ring.ticks[i]) continue;
         ring.active = i;
@@ -187,10 +197,12 @@ void EndTimestamp(Scheduler* scheduler, uint64_t tick) {
     if (ring.active < 0) return;
     VULKAN_HPP_DEFAULT_DISPATCHER.vkCmdWriteTimestamp(static_cast<VkCommandBuffer>(scheduler->CommandBuffer()),
         VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT, ring.pool, ring.active * 2 + 1);
+    ring.generations[ring.active]=ring.active_generation;
     ring.ticks[ring.active] = tick;
     ring.active = -1;
 }
 void ProgressMark(Scheduler* scheduler,uint64_t gfx,uint64_t cs) {
+    if(!lift_instrumentation_full()){unsigned expected=1;T577::state.compare_exchange_strong(expected,5,std::memory_order_acq_rel);return;}
     std::lock_guard lock(timestamp_mutex);
     auto& ring=timestamp_rings.at(scheduler);
     if constexpr(T577_ENABLE) {
@@ -225,10 +237,12 @@ void DestroyTimestamps(Scheduler* scheduler) {
 
 void T577Mark(Scheduler& s,uint64_t gfx,uint64_t cs){if constexpr(T577_ENABLE)ProgressMark(&s,gfx,cs);}
 void T577Draw(Scheduler& s,uint64_t hash){
+    if(!lift_instrumentation_full())return;
     if constexpr(T577_ENABLE) {std::lock_guard lock(timestamp_mutex);auto& r=timestamp_rings.at(&s);
     if(!r.render_draws)r.render_hash=hash;else if(r.render_hash!=hash)r.render_hash=0;++r.render_draws;}
 }
 void T577RenderEnd(Scheduler& s){
+    if(!lift_instrumentation_full())return;
     if constexpr(T577_ENABLE) {uint64_t hash;unsigned count;
     {std::lock_guard lock(timestamp_mutex);auto& r=timestamp_rings.at(&s);hash=r.render_hash;count=r.render_draws;r.render_draws=0;r.render_hash=0;}
     if(count)ProgressMark(&s,hash,0);}
@@ -386,7 +400,7 @@ void Scheduler::AllocateWorkerCommandBuffers() {
 }
 
 void Scheduler::SubmitExecution(SubmitInfo& info) {
-    ++T8::Profile::submits;
+    if(lift_instrumentation_full()) {++T8::Profile::submits;}
     std::scoped_lock lk{submit_mutex};
     T249::SubmitScope submit_scope;
     const u64 signal_value = master_semaphore.NextTick();
@@ -463,7 +477,7 @@ void Scheduler::SubmitExecution(SubmitInfo& info) {
         T8::Profile::CountFinish();
         T8::Profile::Scope timer{T8::Profile::finish};
         master_semaphore.Wait(signal_value);
-        ++T63::returned;
+        if(lift_instrumentation_full())++T63::returned;
     }
     { T272::Caller refresh_caller{"Scheduler::SubmitExecution"}; master_semaphore.Refresh(); }
     AllocateWorkerCommandBuffers();
@@ -693,7 +707,8 @@ struct TimestampRing {
     VkDevice device{};
     uint32_t bits{};
     double period{};
-    std::array<uint64_t, Slots> ticks{};
+    std::array<uint64_t, Slots> ticks{}, generations{};
+    uint64_t active_generation{};
     int active = -1;
 };
 std::mutex timestamp_mutex;
@@ -722,14 +737,17 @@ void CollectTimestamps(Scheduler* scheduler) {
     if (!ring.pool) return;
     for (unsigned i = 0; i < ring.Slots; ++i) {
         if (!ring.ticks[i] || !scheduler->GetMasterSemaphore()->IsFree(ring.ticks[i])) continue;
+        if(!lift_instrumentation_current(ring.generations[i])){ring.ticks[i]=0;continue;}
         uint64_t values[2]{};
         // No WAIT or PARTIAL: unavailable queries retain their slot until a later poll.
         auto result = VULKAN_HPP_DEFAULT_DISPATCHER.vkGetQueryPoolResults(ring.device, ring.pool, i * 2, 2,
             sizeof(values), values, sizeof(uint64_t), VK_QUERY_RESULT_64_BIT);
         if (result != VK_SUCCESS) continue;
         const uint64_t mask = ring.bits >= 64 ? ~uint64_t{0} : (uint64_t{1} << ring.bits) - 1;
+        if(lift_instrumentation_current(ring.generations[i])) {
         T8::Profile::gpu_ns.fetch_add(static_cast<uint64_t>(((values[1] - values[0]) & mask) * ring.period), std::memory_order_relaxed);
         ++T8::Profile::gpu_ts_submits;
+        }
         ring.ticks[i] = 0;
     }
 }
@@ -738,7 +756,8 @@ void BeginTimestamp(Scheduler* scheduler) {
     std::lock_guard lock(timestamp_mutex);
     auto& ring = timestamp_rings.at(scheduler);
     ring.active = -1;
-    if (!ring.pool) return;
+    ring.active_generation=lift_instrumentation_token();
+    if (!ring.pool || (ring.active_generation&1)) return;
     for (unsigned i = 0; i < ring.Slots; ++i) {
         if (ring.ticks[i]) continue;
         ring.active = i;
@@ -754,6 +773,7 @@ void EndTimestamp(Scheduler* scheduler, uint64_t tick) {
     if (ring.active < 0) return;
     VULKAN_HPP_DEFAULT_DISPATCHER.vkCmdWriteTimestamp(static_cast<VkCommandBuffer>(scheduler->CommandBuffer()),
         VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT, ring.pool, ring.active * 2 + 1);
+    ring.generations[ring.active]=ring.active_generation;
     ring.ticks[ring.active] = tick;
     ring.active = -1;
 }
@@ -916,7 +936,7 @@ void Scheduler::AllocateWorkerCommandBuffers() {
 }
 
 void Scheduler::SubmitExecution(SubmitInfo& info) {
-    ++T8::Profile::submits;
+    if(lift_instrumentation_full()) {++T8::Profile::submits;}
     std::scoped_lock lk{submit_mutex};
     const u64 signal_value = master_semaphore.NextTick();
 
