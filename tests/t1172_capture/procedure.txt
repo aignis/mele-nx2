@@ -1,0 +1,29 @@
+T1172 (captura acotada del dispatch)
+
+Base exacta: NRO 96, biblioteca SHA256 32e02a5591455f5d0cec3d8425ab0f44d760f68a3b53507627bea2159f6753c0.
+La auditor?a T1172 anterior sigue en out/t1172. Esta entrega usa out/t1172-capture.
+No mezclar la biblioteca SLM con esta entrega; ambas se conservan independientes.
+
+Reproducci?n de biblioteca (WSL, sin integration/me1):
+python3 tests/t1172_capture/build.py /ruta/absoluta/nueva
+Genera un overlay sobre /home/icasula/e3-t1141/out/candidate/tree, verifica la biblioteca base y cambia exactamente siete miembros de 186. El recibo contiene hashes de todos los miembros y fuentes modificadas.
+Prueba integrada QEMU:
+python3 tests/t1172_capture/test.py /ruta/absoluta/qemu /ruta/absoluta/biblioteca/tree
+20 casos. Ejecuta captura, Drain del 96 y escritores reales del 89 y lift_session; timeline, recursos, build/run y callbacks son fixtures. SPIR-V del caso m?nimo procede de la captura anterior y se verifica por SHA1. No ejecuta Scheduler completo ni Vulkan en QEMU.
+
+E2: componer exclusivamente desde integration/me1 con la referencia efectiva del 96 y esta biblioteca. Mantener driver y diagn?stico CPU, lift_session_build/run/directory y lift_session_fatal_write. No a?adir runtime CPU, generadores C++, SLM ni cambios ajenos. Reenlazar limpio, check_nro y registrar hashes y payload como en las entregas anteriores. No se ha construido NRO ni hecho FTP aqu?.
+Opt-in manual antes del guest: sdmc:/switch/me1-dispatch-capture.cfg contiene exactamente una l?nea:
+d0b46c74 9472
+Primer campo programa hexadecimal, segundo ordinal decimal despu?s de HLE, como el 96. Se congela al primer uso antes de precarga. Sin fichero v?lido, mantiene el diagn?stico del 96. Cambiar selecci?n exige reiniciar.
+Con captura activa se a?sla el programa seleccionado; soporta exclusivamente tres descriptores de buffer, sin im?genes, en la arena importada permanente, binding 0,1,2, uno por escritura. Otras formas fallan cerradas. M?ximos: 32 m?dulos y 32 pipelines del programa, 1 MiB por m?dulo (32 MiB total), 64 KiB de recursos por captura, una captura por run, 256 eventos. No sobreescribe ni silencia truncamientos.
+
+Secuencia real: drenar previo; BindResources; barreras de buffers; barrera ALL_COMMANDS/MEMORY_WRITE -> HOST/HOST_READ; Flush preparaci?n; ?xito de timeline persistido en CPU; invalidate de todos los rangos alineados mediante T351::Sync; copiar desde el puntero devuelto por vkMapMemory; persistir y comprobar bytes/hashes/complete y commit de directorio; registrar inputs_durable en diario CPU; reemitir bindings/pipeline; dispatch y diagn?stico del 96. No existe camino de lectura de recursos tras fallo de espera o invalidate. No interpreta marcadores GPU posteriores a DeviceLost como confirmaci?n.
+Cada captura lleva build/run nuevo, variante, clave del ComputePipeline, handle de m?dulo, SPIR-V efectivo, SHA1 expl?cito en hashes, perfil, push, registros CS y bindings reales con buffer/offset/range/ajuste/direcci?n CPU. Los offsets equivalen a direcciones guest para esta arena Horizon con bias 0; se usa el mapa Vulkan, sin direcciones hist?ricas codificadas. verify.py calcula adem?s SHA256 del SPIR-V y de cada fichero.
+Para el SHA1 exacto 8390449bea82cfc3642117f87ac4077549802ac4, programa d0b46c74, grupos 4,1,1, ud6=256 y ajustes cero: lee N (4 bytes), fuente 4*min(256,uint64(N)+1), destino inicial completo 1024 bytes. Cualquier otra variante captura las tres ventanas completas, dentro del l?mite. El tama?o capturado se registra separado del rango descriptor.
+Registra entradas/salidas de callbacks normales y prioritarios con su tick, submits, comandos reales de timestamp/resetQuery, camino de progreso, descriptor barriers/push/bind, dispatch y breadcrumb barriers/fill. Los eventos de entrada a helpers timestamp/checkpoint/progreso son intentos, no prueba de comandos emitidos ni de avance GPU. No es un trazador completo de Vulkan: no identifica el cuerpo interno de callbacks ni actividad ajena; conserva esta limitaci?n al analizar el intervalo. El diario contiene los eventos tambi?n si se pierde el dispositivo despu?s; no se relee memoria GPU.
+
+Recuperaci?n posterior cuando el usuario autorice una prueba f?sica: copiar la carpeta dispatch-input-9472 del directorio de sesi?n y su diario CPU completo. Exigir tanto complete como inputs_durable y preparaci?n exitosa con mismo ordinal/tick, m?s identidad build/run. Validar:
+python3 tests/t1172_capture/verify.py /captura/dispatch-input-9472 /captura/diario.log
+complete significa solo entradas persistidas antes del dispatch. Si el escritor falla, el env?o se veta y no se acepta una captura parcial. Errores de commit pueden dejar ficheros hu?rfanos: no aceptarlos sin la confirmaci?n inputs_durable.
+
+Pendiente Horizon: ejecuci?n real de barrera, timeline e invalidate del driver sobre memoria importada y persistencia SD. QEMU no acredita coherencia GPU real. No se congelan otros escritores CPU guest ni callbacks prioritarios: la foto no es una transacci?n multirrecurso y se altera timing; una reproducci?n equivalente requiere comprobar esta concurrencia. No se han inventado entradas reales ni demostrado causa de DeviceLost.
