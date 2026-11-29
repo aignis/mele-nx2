@@ -2,6 +2,7 @@
 #include "lift_videocore_bridge.h"
 #include "lift_render_job.h"
 #include "lift_vc_profile.h"
+#include "lift_instrumentation.h"
 static void stage_clear(void);
 #include <stdlib.h>
 #include <malloc.h>
@@ -23,10 +24,9 @@ static uint64_t bridge_now(void) {
 }
 static void bridge_acquire(void) {
  if(TRY_LOCK())return;
- uint64_t t=bridge_now();
- __atomic_fetch_add(&bridge_fail,1,__ATOMIC_RELAXED);
+ uint64_t token=lift_instrumentation_token(),t=(token&1)?0:bridge_now();
  BLOCK_LOCK();
- __atomic_fetch_add(&bridge_wait_ns,bridge_now()-t,__ATOMIC_RELAXED);
+ if(lift_instrumentation_current(token)){__atomic_fetch_add(&bridge_fail,1,__ATOMIC_RELAXED);__atomic_fetch_add(&bridge_wait_ns,bridge_now()-t,__ATOMIC_RELAXED);}
 }
 #define LOCK() bridge_acquire()
 #define MAX_SPANS 256u

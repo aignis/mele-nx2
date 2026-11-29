@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #pragma once
+#include "lift_instrumentation.h"
 #include <algorithm>
 #include <atomic>
 #include <cstdint>
@@ -15,10 +16,12 @@ inline const char* CategoryName(Category c) { switch(c) { case Category::Draw: r
 inline std::atomic<unsigned> state{0}; // idle, publishing, requested, capturing
 inline std::mutex request_mutex;
 inline std::string path;
+inline uint64_t request_generation;
 inline bool Request(const std::string& name) {
+ const auto token=lift_instrumentation_token();if(token&1)return false;
  unsigned expected=0;
  if(!state.compare_exchange_strong(expected,1,std::memory_order_acquire)) return false;
- { std::lock_guard lock(request_mutex); path=name; }
+ { std::lock_guard lock(request_mutex); path=name;request_generation=token; }
  state.store(2,std::memory_order_release); return true;
 }
 inline bool Active() {return state.load(std::memory_order_relaxed)==3;}

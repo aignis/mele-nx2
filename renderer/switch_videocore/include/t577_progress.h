@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #pragma once
+#include "lift_instrumentation.h"
 #include <array>
 #include <atomic>
 #include <chrono>
@@ -17,8 +18,8 @@ inline std::atomic<bool> fatal{false};
 inline std::atomic<unsigned> state{0}, rejected{0};
 extern "C" void lift_overlay_log(const char*, ...) __attribute__((weak));
 inline uint64_t Now(){return std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now().time_since_epoch()).count();}
-inline const char* Status(){static const char* s[]={"Inactiva","Solicitada","Grabando","Saturada","Error"};return s[state.load(std::memory_order_acquire)];}
-inline bool Request(){unsigned expected=0;bool ok=T577_ENABLE && state.compare_exchange_strong(expected,1,std::memory_order_acq_rel);
+inline const char* Status(){static const char* s[]={"Inactiva","Solicitada","Grabando","Saturada","Error","Descartada"};return s[state.load(std::memory_order_acquire)];}
+inline bool Request(){unsigned expected=0;bool ok=lift_instrumentation_full() && T577_ENABLE && state.compare_exchange_strong(expected,1,std::memory_order_acq_rel);
  if(!ok)rejected.fetch_add(1);
  if(lift_overlay_log)lift_overlay_log("T579_ARM ts_ns=%llu accepted=%u state=%s rejected=%u",(unsigned long long)Now(),unsigned(ok),Status(),rejected.load());return ok;}
 
@@ -29,12 +30,15 @@ struct Window {
  std::array<Record,Capacity> rows{};
  std::array<bool,Capacity> observed{}; // producer only
  unsigned used{},submitted{},cursor{},created{};
+ uint64_t generation{};
  bool enabled{};
+ bool Current(){if(!lift_instrumentation_current(generation)){enabled=false;state.store(5,std::memory_order_release);return false;}return true;}
  std::atomic<bool> initialized{false};
  std::atomic<uint64_t> latest{0}; // release publication + fatal freeze in one atomic
  std::atomic<unsigned> published{0};
  std::atomic<uint64_t> saturated{0},record_ns{0},poll_ns{0},polls{0},errors{0},init_ns{0};
  bool Init(VkDevice d,uint64_t q,PFN_vkCreateEvent create) {
+  generation=lift_instrumentation_token();if(generation&1)return false;
   device=d;queue=q;auto start=std::chrono::steady_clock::now();
   VkEventCreateInfo ci{VK_STRUCTURE_TYPE_EVENT_CREATE_INFO};
   VkResult rc=VK_SUCCESS;
@@ -46,7 +50,7 @@ struct Window {
   initialized.store(true,std::memory_order_release);return enabled;
  }
  void Mark(VkCommandBuffer cmd,uint64_t submit,uint64_t gfx,uint64_t cs,PFN_vkCmdSetEvent fn) {
-  if(!enabled || fatal.load(std::memory_order_acquire))return;
+  if(!Current() || !enabled || fatal.load(std::memory_order_acquire))return;
   if(used==Capacity)return;
   auto start=std::chrono::steady_clock::now(); auto i=used++;
   rows[i]={queue,submit,i+1,gfx,cs,0};
@@ -58,7 +62,7 @@ struct Window {
   record_ns.fetch_add(std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-start).count(),std::memory_order_relaxed);
  }
  void Poll(PFN_vkGetEventStatus fn) {
-  if(!enabled || published.load()==Capacity || !submitted || fatal.load(std::memory_order_acquire))return;
+  if(!Current() || !enabled || published.load()==Capacity || !submitted || fatal.load(std::memory_order_acquire))return;
   auto start=std::chrono::steady_clock::now();
   for(unsigned n=0;n<PollBudget && n<submitted;++n) {
    if(fatal.load(std::memory_order_acquire))break;
@@ -79,7 +83,11 @@ struct Window {
  void Log() const {if(lift_overlay_log)Dump([](const char* s,int){lift_overlay_log("%s",s);});}
  void Freeze(){latest.fetch_or(Frozen,std::memory_order_acq_rel);}
  template<class Emit> void Dump(Emit emit) const {
-  char line[640];auto id=latest.load(std::memory_order_acquire)&~Frozen;
+  char line[640];
+  if(!lift_instrumentation_current(generation)) {
+   emit(line,std::snprintf(line,sizeof line,"T577_CAPTURE history_status=not_collected generation=%llu current_generation=%llu errors=%llu\n",(unsigned long long)(generation>>1),(unsigned long long)(lift_instrumentation_token()>>1),(unsigned long long)errors.load()));return;
+  }
+  auto id=latest.load(std::memory_order_acquire)&~Frozen;
   if(id) {const auto& a=rows[id-1];emit(line,std::snprintf(line,sizeof line,"T577_PROGRESS stream=%llu queue=%llu submit=%llu id=%llu graphics=%016llx compute=%016llx observed_ns=%llu lower_bound=1 culprit_proof=0 scope=dispatch_or_complete_render_pass\n",(unsigned long long)stream,(unsigned long long)a.queue,(unsigned long long)a.submit,(unsigned long long)a.id,(unsigned long long)a.graphics,(unsigned long long)a.compute,(unsigned long long)a.observed_ns));}
   if(!id)emit(line,std::snprintf(line,sizeof line,"T577_PROGRESS stream=%llu id=0 confirmed=none lower_bound=1 culprit_proof=0\n",(unsigned long long)stream));
   emit(line,std::snprintf(line,sizeof line,"T577_COST stream=%llu capacity=%u published=%u saturated=%llu init_ns=%llu record_ns=%llu poll_ns=%llu polls=%llu errors=%llu\n",(unsigned long long)stream,Capacity,published.load(),(unsigned long long)saturated.load(),(unsigned long long)init_ns.load(),(unsigned long long)record_ns.load(),(unsigned long long)poll_ns.load(),(unsigned long long)polls.load(),(unsigned long long)errors.load()));

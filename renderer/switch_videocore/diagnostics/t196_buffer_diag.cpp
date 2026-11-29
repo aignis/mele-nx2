@@ -51,7 +51,8 @@ void record(const char* event, const char* fields, bool durable = false) {
 VKAPI_ATTR VkResult VKAPI_CALL allocate_trace(VkDevice device,const VkMemoryAllocateInfo* info,
  const VkAllocationCallbacks* callbacks,VkDeviceMemory* memory) {
  // Reserve before entering the driver: independent VMA heaps share one ceiling.
- const auto begin=std::chrono::steady_clock::now();
+ const auto instrumentation=lift_instrumentation_token();
+ const auto begin=!(instrumentation&1)?std::chrono::steady_clock::now():std::chrono::steady_clock::time_point{};
  const bool admitted=T514::Reserve(info->allocationSize);
  if(!admitted) *memory=VK_NULL_HANDLE;
  if(admitted) ++driver_calls;
@@ -59,11 +60,11 @@ VKAPI_ATTR VkResult VKAPI_CALL allocate_trace(VkDevice device,const VkMemoryAllo
                           : VK_ERROR_OUT_OF_DEVICE_MEMORY;
  if(admitted && result!=VK_SUCCESS) T514::Release(info->allocationSize);
  T881::Observe(info->allocationSize, info->memoryTypeIndex, int(result), admitted, T514::committed.load());
- t537_allocate(info->allocationSize,info->memoryTypeIndex,int(result),std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-begin).count());
- char fields[384]; snprintf(fields,sizeof fields,"call=%llu size=%llu memory_type=%u result=%d admitted=%u global_bytes=%llu limit_bytes=%llu",
+ if(lift_instrumentation_current(instrumentation))t537_allocate(info->allocationSize,info->memoryTypeIndex,int(result),std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-begin).count());
+ if(result!=VK_SUCCESS){char fields[384]; snprintf(fields,sizeof fields,"call=%llu size=%llu memory_type=%u result=%d admitted=%u global_bytes=%llu limit_bytes=%llu",
  (unsigned long long)driver_calls,(unsigned long long)info->allocationSize,info->memoryTypeIndex,int(result),unsigned(admitted),
  (unsigned long long)T514::committed.load(),(unsigned long long)T514::Limit);
- if(result!=VK_SUCCESS) record("vkAllocateMemory",fields,true);
+ record("vkAllocateMemory",fields,true);}
  return result;
 }
 }
@@ -172,12 +173,14 @@ extern "C" void t305_vma_register(void* allocator, uint64_t(*query_fn)(void*)) {
 
 // One low-rate sample, called by the existing runtime sampler, outside allocation paths.
 extern "C" void t290_memory_sample(uint64_t tick_ms) {
+ const auto token=lift_instrumentation_token();if(token&1)return;
  if(trace_fd<0 && lift_session_directory()) t196_init();
  uint64_t total=0,used=0; uint32_t tr=~0u,ur=~0u;
 #ifdef __SWITCH__
  tr=svcGetInfo(&total,ProcessTotalMemory,CurrentProcessHandle,0);
  ur=svcGetInfo(&used,ProcessUsedMemory,CurrentProcessHandle,0);
 #endif
+ if(!lift_instrumentation_current(token))return;
  auto driver=T198::Capture();
  uint64_t vma_block_bytes=0; unsigned vma_valid=0;
  void* alloc=vma_allocator_handle.load(std::memory_order_acquire);
@@ -185,6 +188,7 @@ extern "C" void t290_memory_sample(uint64_t tick_ms) {
  if(alloc && fn) { vma_block_bytes=fn(alloc); t33_vma_cached.store(vma_block_bytes); vma_valid=1; }
  uint64_t budget=effective_budget_bytes.load(std::memory_order_relaxed);
  uint64_t evicted=gc_evicted_bytes.load(std::memory_order_relaxed);
+ if(!lift_instrumentation_current(token))return;
  char fields[1700];snprintf(fields,sizeof fields,
  "tick_ms=%llu process_total_rc=%u process_used_rc=%u process_available_valid=%u process_total=%llu process_used=%llu process_available=%llu driver_live=%llu driver_peak=%llu returned_to_driver=%llu tracking_errors=%llu vma_block_bytes_valid=%u vma_block_bytes=%llu effective_budget_bytes=%llu gc_evicted_bytes=%llu",
  (unsigned long long)tick_ms,tr,ur,unsigned(!tr&&!ur&&total>=used),(unsigned long long)total,(unsigned long long)used,(unsigned long long)(!tr&&!ur&&total>=used?total-used:0),

@@ -5,6 +5,7 @@
 #include <mutex>
 #include <cstdio>
 #include "lift_vc_profile.h"
+#include "lift_instrumentation.h"
 #ifdef __SWITCH__
 #define u128 nx_u128
 #include <switch.h>
@@ -40,17 +41,20 @@ inline std::atomic<uint64_t> rt_reuploads{};
 inline std::atomic<uint64_t> t450_gpu_dirty_marks{};
 inline std::atomic<uint64_t> stencil_refreshes{};
 inline void CountFinish() {
+ if(!lift_instrumentation_full())return;
  std::atomic<uint64_t>* counts[]={&fin_other,&fin_eop,&fin_relmem,&fin_buf,&fin_img,&fin_present};
  counts[unsigned(finish_site)]->fetch_add(1,std::memory_order_relaxed);
 }
 class Snapshots {
  std::mutex mutex;
- LiftVcProfile total{};
+ LiftVcProfile total{};uint64_t generation=UINT64_MAX;
  LiftVcProfileError error{};
  LiftVcShutdownStatus shutdown{};
  LiftVcShutdownFatalSink fatal_sink=nullptr;void* fatal_context=nullptr;
 public:
- void Publish(const LiftVcProfile& f) {std::lock_guard lock(mutex);
+ void Publish(const LiftVcProfile& f,uint64_t token=lift_instrumentation_token()) {std::lock_guard lock(mutex);
+  if(!lift_instrumentation_current(token))return;
+  if(token!=generation){generation=token;total={};}
   total.frames+=f.frames;total.F_ns+=f.F_ns;total.R_cp_ns+=f.R_cp_ns;
   total.S_scan_ns+=f.S_scan_ns;total.S_upload_ns+=f.S_upload_ns;
   total.W_drain_ns+=f.W_drain_ns;total.W_finish_ns+=f.W_finish_ns;
@@ -58,7 +62,7 @@ public:
   total.bytes_hashed+=f.bytes_hashed;total.invalidations+=f.invalidations;total.gen_skips+=f.gen_skips;
   total.scan_unmapped+=f.scan_unmapped;total.never_gpu_modified+=f.never_gpu_modified;total.upload_unscanned+=f.upload_unscanned;
  }
- bool Read(LiftVcProfile& out){std::lock_guard lock(mutex);out=total;return total.frames!=0;}
+ bool Read(LiftVcProfile& out){std::lock_guard lock(mutex);if(!lift_instrumentation_current(generation)){out={};return false;}out=total;return total.frames!=0;}
  void Error(const char* op,const char* msg){std::lock_guard lock(mutex);++error.count;
   std::snprintf(error.operation,sizeof(error.operation),"%s",op);
   std::snprintf(error.message,sizeof(error.message),"%s",msg);
@@ -70,19 +74,20 @@ public:
  void PersistFatal(const LiftVcShutdownStatus& s){LiftVcShutdownFatalSink fn;void* ctx;
   {std::lock_guard lock(mutex);fn=fatal_sink;ctx=fatal_context;}if(fn)fn(&s,ctx);
  }
+ void ResetStats(){std::lock_guard lock(mutex);total={};}
  void Reset(){std::lock_guard lock(mutex);total={};error={};shutdown={};}
 };
 inline Snapshots snapshots;
-struct Scope {std::atomic<uint64_t>& sum;uint64_t start=Now();~Scope(){sum.fetch_add(Now()-start,std::memory_order_relaxed);}};
+struct Scope {std::atomic<uint64_t>& sum;uint64_t token=lift_instrumentation_token();uint64_t start=(token&1)?0:Now();~Scope(){if(lift_instrumentation_current(token))sum.fetch_add(Now()-start,std::memory_order_relaxed);}};
 struct CpScope {
- std::atomic<uint64_t>& sum; bool active; uint64_t start;
+ std::atomic<uint64_t>& sum; uint64_t token=lift_instrumentation_token(); bool active; uint64_t start;
  explicit CpScope(std::atomic<uint64_t>& value):sum(value),active(
 #ifdef __SWITCH__
   threadGetSelf() && threadGetSelf()->handle && threadGetSelf()->handle == lift_2c0_role_handle(LIFT_2C0_CP)
 #else
   true
 #endif
- ),start(active ? Now() : 0) {}
- ~CpScope(){if(active)sum.fetch_add(Now()-start,std::memory_order_relaxed);}
+  && !(token&1)),start(active ? Now() : 0) {}
+ ~CpScope(){if(active && lift_instrumentation_current(token))sum.fetch_add(Now()-start,std::memory_order_relaxed);}
 };
 }

@@ -95,14 +95,17 @@ struct T33Row { uint64_t seq,tick,tick_ms,gfx,compute,vma,type0,active,pending,t
 std::mutex t33_mutex;
 T33Row t33_rows[512]{}; uint64_t t33_seq; char t33_bink[48]="none";
 std::atomic<uint64_t> t33_gfx{},t33_compute_hash{};
-uint64_t t537_draws{},t537_dispatches{};
+uint64_t t537_draws{},t537_dispatches{},history_generation=UINT64_MAX;
+
 struct Allocation { uint64_t seq,ns,submit,delta_ns,size,duration_ns; uint32_t type; int32_t result; };
 Allocation allocations[4096]{}; uint64_t alloc_seq{},last_submit_ns{};
+void history_prepare(uint64_t token){if(history_generation!=token){history_generation=token;t33_seq=alloc_seq=last_submit_ns=t537_draws=t537_dispatches=0;t33_gfx=0;t33_compute_hash=0;}}
 uint64_t now_ns(){return std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now().time_since_epoch()).count();}
 std::atomic<unsigned> t33_dump_state{}; // 0 idle, 1 emitting, 2 complete
 thread_local bool t33_in_dump{};
 }
 extern "C" void t33_bink_read(const char* name) {
+ if(!lift_instrumentation_full())return;
  if(!name) return; size_t n=strnlen(name,48); if(n<4 || n>=48 || name[n-4]!='.' || (name[n-3]|32)!='b' || (name[n-2]|32)!='i' || (name[n-1]|32)!='k') return;
  std::lock_guard lock(t33_mutex); for(size_t i=0;i<n;++i) { unsigned char c=name[i]; t33_bink[i]=(c<=32 || c>=127 || c=='=')?'_':c; } t33_bink[n]=0;
 }
@@ -112,20 +115,22 @@ static unsigned bink_active{};
 extern "C" void t537_bink_handle(unsigned h,int active) {
  if(h>=1024)return;
  std::lock_guard lock(t33_mutex);
- if(bink_handles[h]!=bool(active)){bink_handles[h]=active; if(active){++bink_active;++T63::opens;}else {--bink_active;++T63::closes;}}
+ if(bink_handles[h]!=bool(active)){bink_handles[h]=active; if(active){++bink_active;if(lift_instrumentation_full())++T63::opens;}else {--bink_active;if(lift_instrumentation_full())++T63::closes;}}
 }
 extern "C" int t537_bink_active(){std::lock_guard lock(t33_mutex);return bink_active!=0;}
-extern "C" void t537_work(int compute) {std::lock_guard lock(t33_mutex);if(compute)++t537_dispatches;else ++t537_draws;}
+extern "C" void t537_work(int compute) {const auto token=lift_instrumentation_token();if(token&1)return;std::lock_guard lock(t33_mutex);if(!lift_instrumentation_current(token))return;history_prepare(token);if(compute)++t537_dispatches;else ++t537_draws;}
 extern "C" void t537_allocate(uint64_t size,uint32_t type,int32_t result,uint64_t duration) {
- auto ns=now_ns();std::lock_guard lock(t33_mutex);auto seq=++alloc_seq;
+ const auto token=lift_instrumentation_token();if(token&1)return;
+ auto ns=now_ns();std::lock_guard lock(t33_mutex);if(!lift_instrumentation_current(token))return;history_prepare(token);auto seq=++alloc_seq;
  allocations[(seq-1)%4096]={seq,ns,t33_seq,last_submit_ns?ns-last_submit_ns:0,size,duration,type,result};
 }
-extern "C" void t33_graphics(uint64_t h) { t33_gfx.store(h); }
-extern "C" void t33_compute(uint64_t h) { t33_compute_hash.store(h); }
+extern "C" void t33_graphics(uint64_t h) { if(lift_instrumentation_full())t33_gfx.store(h); }
+extern "C" void t33_compute(uint64_t h) { if(lift_instrumentation_full())t33_compute_hash.store(h); }
 extern "C" void t33_submit(uint64_t tick,unsigned drain) {
+ const auto token=lift_instrumentation_token();if(token&1)return;
  auto ms=std::chrono::duration_cast<std::chrono::milliseconds>(std::chrono::steady_clock::now().time_since_epoch()).count();
  auto vma=t33_cached_vma();
- std::lock_guard lock(t33_mutex); auto seq=++t33_seq; last_submit_ns=now_ns();
+ std::lock_guard lock(t33_mutex);if(!lift_instrumentation_current(token))return;history_prepare(token); auto seq=++t33_seq; last_submit_ns=now_ns();
  t33_rows[(seq-1)%512]={seq,tick,(uint64_t)ms,t33_gfx.load(),t33_compute_hash.load(),vma,T31::type_used[0].load(),t33_active_bytes(),t32_pending_bytes(),T32::image_bytes.load(),drain,t537_draws,t537_dispatches,{}};
  t537_draws=t537_dispatches=0;
   memcpy(t33_rows[(seq-1)%512].bink,t33_bink,sizeof t33_bink);
@@ -153,10 +158,13 @@ extern "C" void t33_fatal(const char* op,int32_t result) {
  auto deadline=std::chrono::steady_clock::now()+std::chrono::milliseconds(20);
  do { if(t33_mutex.try_lock()) {snapshot=true;break;} std::this_thread::yield(); }
  while(std::chrono::steady_clock::now()<deadline);
- if(snapshot) {
+ const auto fatal_token=lift_instrumentation_token();
+ const bool history_collected=snapshot && !(fatal_token&1) && history_generation==fatal_token;
+ if(snapshot && history_collected) {
   count=t33_seq; acount=alloc_seq; memcpy(allocs,allocations,sizeof allocs);
-  memcpy(bink,t33_bink,sizeof bink); memcpy(rows,t33_rows,sizeof rows); t33_mutex.unlock();
+  memcpy(bink,t33_bink,sizeof bink); memcpy(rows,t33_rows,sizeof rows);
  }
+ if(snapshot)t33_mutex.unlock();
  // One bounded batch, one durability barrier. No stderr before persistence: it
  // can block behind the very logger whose assert is terminating another thread.
  // Newest submit, newest allocations, then remaining newest submits. Explicit
@@ -165,7 +173,7 @@ extern "C" void t33_fatal(const char* op,int32_t result) {
  char line[768]; auto emit=[&](int n){if(n>0 && n<(int)sizeof line && used+size_t(n)<=sizeof batch){memcpy(batch+used,line,n);used+=n;}};
  for(const auto& w:T577::windows) if(w.initialized.load(std::memory_order_acquire)) w.Dump([&](const char* text,int n){if(n>0 && used+size_t(n)<=sizeof batch){memcpy(batch+used,text,n);used+=n;}});
  const uint64_t ns=count<64?count:64, na=acount<128?acount:128;
- emit(snprintf(line,sizeof line,"T537_DUMP snapshot=%u order=newest_first submit_kept=%llu allocation_kept=%llu submit_omitted=%llu allocation_omitted=%llu\n",unsigned(snapshot),(unsigned long long)ns,(unsigned long long)na,(unsigned long long)(count-ns),(unsigned long long)(acount-na)));
+ emit(snprintf(line,sizeof line,"T537_DUMP history_collected=%u history_status=%s snapshot=%u order=newest_first submit_kept=%llu allocation_kept=%llu submit_omitted=%llu allocation_omitted=%llu\n",unsigned(history_collected),history_collected?"current_generation":"not_collected",unsigned(snapshot),(unsigned long long)ns,(unsigned long long)na,(unsigned long long)(count-ns),(unsigned long long)(acount-na)));
 
  emit(snprintf(line,sizeof line,"T662_EOS mode=%s cs_done=%llu ps_done=%llu other=%llu signal=%llu gds=%llu gds_sync=%llu null_gds=%llu queued=%llu published=%llu pending=%llu tick=%llu\n",T662::Name(T662::mode.load()),(unsigned long long)T662::cs_done.load(),(unsigned long long)T662::ps_done.load(),(unsigned long long)T662::other.load(),(unsigned long long)T662::signal.load(),(unsigned long long)T662::gds.load(),(unsigned long long)T662::gds_sync.load(),(unsigned long long)T662::null_gds.load(),(unsigned long long)T662::queued.load(),(unsigned long long)T662::published.load(),(unsigned long long)T662::pending.load(),(unsigned long long)T662::last_tick.load()));
   emit(snprintf(line,sizeof line,"T33_FATAL operation=%.96s result=%d bink=%s submit_total=%llu allocation_total=%llu allocation_overwritten=%llu\n",op?op:"unknown",result,bink,(unsigned long long)count,(unsigned long long)acount,(unsigned long long)(acount>4096?acount-4096:0)));
