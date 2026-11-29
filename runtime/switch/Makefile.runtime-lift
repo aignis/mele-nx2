@@ -219,6 +219,9 @@ VPATH += $(ROOT)/renderer/replay
 INCLUDE += -I$(ROOT)/renderer/replay -I$(ROOT)/third_party/shadps4_shader/include
 LIBPATHS += -L$(GCNLIB_DIR)
 LDFLAGS += -Wl,--wrap=nvIoctl,--wrap=nvIoctl2
+ifeq ($(ME1_T1149_SLM_PROBE),1)
+LDFLAGS += -Wl,--wrap=malloc,--wrap=calloc,--wrap=realloc,--wrap=aligned_alloc,--wrap=free,--wrap=nvIoctl3
+endif
 ifeq ($(GFX_BACKEND),replay)
 LIBS := -lgcn_recompiler -lkaihen -lvulkan -lnx
 else
