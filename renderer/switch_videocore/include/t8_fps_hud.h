@@ -359,7 +359,7 @@ struct State {
             const bool panel=lift_overlay_is_open && lift_overlay_is_open();
             // The menu owns a wide, full-height surface so descriptive rows remain readable
             // at both supported output sizes; the existing scroll/navigation stays unchanged.
-            cached_rect = *text ? (panel ? HudRect{0,0,std::min(kMaxHudW,extent.width*74/100),std::min(kMaxHudH,extent.height),extent.height>=1000?3u:2u,true} : ComputeRect(extent, max_cols, std::min(lines,kMaxLines))) : HudRect{};
+            cached_rect = *text ? (panel ? HudRect{0,0,std::min(kMaxHudW,extent.width*60/100),std::min(kMaxHudH,extent.height),extent.height>=1000?3u:2u,true} : ComputeRect(extent, max_cols, std::min(lines,kMaxLines))) : HudRect{};
             if (cached_rect.valid) {
                 RasterizeBanner(mapped_staging, cached_rect, text, is_bgra, panel);
                 rasterized = true;

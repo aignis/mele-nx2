@@ -324,12 +324,13 @@ void lift_overlay_get_hud_lines(char *dst,size_t n) {
   if(sub)snprintf(rows[6],128,"Monitor: Refresco < %s s >",lift_overlay_refresh_ms()==500?"0,5":lift_overlay_refresh_ms()==2000?"2":"1");
   if(sub){char val[96]={0};if(lift_overlay_diagnostic_line)lift_overlay_diagnostic_line(7,val,sizeof val);snprintf(rows[7],128,"GPU: Capturar progreso [A] %s",val);}
   if(sub && !lift_instrumentation_full())snprintf(rows[7],128,"GPU: Capturar progreso [A]");
-  if(sub && lift_overlay_diagnostic_line)lift_overlay_diagnostic_line(8,rows[8],128);
-  if(sub && lift_overlay_diagnostic_line)lift_overlay_diagnostic_line(9,rows[9],128);
-  if(sub){char resolution[128]={0};lift_overlay_resolution_line(resolution,sizeof resolution,__atomic_load_n(&g_resolution_pending,__ATOMIC_ACQUIRE),g_resolution_applied);snprintf(rows[10],128,"Pantalla: %s",resolution);}
-  if(sub)snprintf(rows[11],128,"Instrumentacion: < %s >",lift_instrumentation_full()?"Completa":"Ligera (audio activo)");
+  if(sub && lift_overlay_diagnostic_line){char val[96]={0};lift_overlay_diagnostic_line(8,val,sizeof val);snprintf(rows[8],128,"Sincronizacion: %s",val);}
+  if(sub && lift_overlay_diagnostic_line){char val[96]={0};lift_overlay_diagnostic_line(9,val,sizeof val);snprintf(rows[9],128,"Sincronizacion: %s",val);}
+  if(sub){unsigned pending=__atomic_load_n(&g_resolution_pending,__ATOMIC_ACQUIRE);snprintf(rows[10],128,"Pantalla: Resolucion < %s > arranque %s",pending?"720p fijo":"Original",g_resolution_applied?"720p fijo":"Original");}
+  if(sub)snprintf(rows[11],128,"Instrumentacion: < %s >",lift_instrumentation_full()?"Completa":"Ligera");
   size_t used=strlen(dst);if(used<n)snprintf(dst+used,n-used,"\n%s",sub?"Avanzado":"Opciones");
   for(unsigned i=0;i<(sub?12u:6u);i++){used=strlen(dst);if(used<n)snprintf(dst+used,n-used,"\n%c %s",sel==i?'>':' ',rows[i]);}
+  if(sub && !lift_instrumentation_full()){used=strlen(dst);if(used<n)snprintf(dst+used,n-used,"\nAVISO: informes y progreso requieren Completa");}
   if(__atomic_load_n(&g_config_save_error,__ATOMIC_ACQUIRE)){used=strlen(dst);if(used<n)snprintf(dst+used,n-used,"\nAVISO: config no guardada; reintente");}
   if(sub && __atomic_load_n(&g_resolution_pending,__ATOMIC_ACQUIRE)!=g_resolution_applied){used=strlen(dst);if(used<n)snprintf(dst+used,n-used,"\nAVISO: perfil cambia al reiniciar");}
   if(sub && __atomic_load_n(&g_resolution_error,__ATOMIC_ACQUIRE)){used=strlen(dst);if(used<n)snprintf(dst+used,n-used,"\nAVISO: perfil rechazado; ver log");}
