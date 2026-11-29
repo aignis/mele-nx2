@@ -17,6 +17,7 @@ extern "C" const char* lift_session_directory(void) __attribute__((weak));
 #ifdef __SWITCH2__
 extern "C" uint32_t fsdevCommitDevice(const char*);
 #endif
+extern "C" int lift_shader_capture_enabled(void) __attribute__((weak));
 namespace T1059 {
 inline bool SyncDirectory(const std::string& dir) {
 #ifdef __SWITCH2__
@@ -48,7 +49,7 @@ struct Context {
   const char* root=lift_session_directory();const char* bi=lift_session_build();const char* ri=lift_session_run();
   if(!root||!bi||!ri||!*bi||!*ri)return;
   std::error_code ec;
-  bool opted=std::filesystem::exists(std::string(root)+"/shader-inputs.enable",ec);
+  bool opted=lift_shader_capture_enabled ? lift_shader_capture_enabled()!=0 : std::filesystem::exists(std::string(root)+"/shader-inputs.enable",ec);
   if(ec){enabled=true;Fail("opt-in stat failed");return;}
   if(!opted)return;
   enabled=true;build=bi;run=ri;

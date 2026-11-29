@@ -1,5 +1,8 @@
 /* SPDX-License-Identifier: GPL-2.0-or-later */
 #include "lift_session.h"
+#include "lift_shader_capture_optin.h"
+static int shader_capture_enabled;
+int lift_shader_capture_enabled(void) { return shader_capture_enabled; }
 #include "lift_instrumentation.h"
 #include <errno.h>
 #include <fcntl.h>
@@ -417,6 +420,7 @@ int lift_session_reserve(const char *root,const char *build,uint64_t a,uint64_t 
   if(errno!=EEXIST||attempt==65535){session_dir[0]=0;return 0;}
   if(++b==0)++a;
  }
+ shader_capture_enabled=lift_shader_capture_read_optin("sdmc:/switch/me1-shader-inputs.enable");
  char path[512];
  if(!lift_session_path(path,sizeof path,"emergency.log"))goto fail;
  lift_session_boot_trace("reserve.emergency.enter",0,0,path);
@@ -435,6 +439,7 @@ int lift_session_reserve(const char *root,const char *build,uint64_t a,uint64_t 
  if(!lift_session_start(path,build,a,b))goto fail;
  if(!session_line("RUN_BEGIN",emergency_fd)||fsync(emergency_fd)||!session_line("RUN_BEGIN",fatal_fd)||fsync(fatal_fd))goto fail;
   sync_dir(session_dir);
+ (void)lift_session_mark(shader_capture_enabled?"shader_capture_enabled":"shader_capture_disabled");
  (void)lift_session_mark("session_reserved");lift_session_boot_trace("reserve.complete",1,0,path);return 1;
 fail:
  {int saved=errno;lift_session_boot_trace("reserve.fail",0,saved,path);if(emergency_fd>=0)close(emergency_fd);if(fatal_fd>=0)close(fatal_fd);if(partial_fd>=0)close(partial_fd);emergency_fd=fatal_fd=partial_fd=-1;session_active=0;session_dir[0]=0;reserved_partial_path[0]=0;errno=saved;return 0;}
