@@ -1,0 +1,13 @@
+T1043, first cold mov.asm block, one guest thread
+
+Publish.begin role=dispatcher -> PUBLISH_RANGES_OK or fallback -> Publish.end
+ExecuteThread.begin -> PreCompile -> GenerateIR.begin -> GenerateIR.end
+CompileCode.begin (ARM64 backend) -> Publish.begin role=guest -> method result
+-> Publish.end role=guest -> CompileCode.end -> CompileBlock.return
+ExecuteThread returned -> five register comparisons -> FEXHZ_VERDICT
+
+A ranges failure may precede a successful or failed whole-buffer fallback.
+Guest link updates use role=guest-link. CompileBlock.return reports the guest
+RIP and RX entry handed to the dispatcher. Only the subsequent harness checks
+establish the HLT address and register state. A cache hit can skip compilation.
+The SD log is flushed per line; the same marks go to the screen during the run.

@@ -111,6 +111,10 @@ public:
     : CodeBase {CodeBase}
     , CodeSize {CodeSize} {}
 
+  void PreCompile() override {
+    Logf("TRACE PreCompile");
+  }
+
   void HandleSyscall(FEXCore::Core::CpuStateFrame*) override {
     ++SyscallsSeen; // the mov test must not reach one
   }
@@ -221,6 +225,7 @@ extern "C" int fexhz_run_mov(fexhz_log_fn log, void* user, fexhz_result* out) {
   R.stage = 3;
   Logf("guest thread created rip=0x%llx rsp=0x%llx", (unsigned long long)InitialState.rip, (unsigned long long)kStackTop);
 
+  Logf("TRACE ExecuteThread.begin guest=0x%llx", (unsigned long long)InitialState.rip);
   CTX->ExecuteThread(Thread);
   R.stage = 4;
   static_assert(kMovCode[sizeof(kMovCode) - 1] == 0xf4);
