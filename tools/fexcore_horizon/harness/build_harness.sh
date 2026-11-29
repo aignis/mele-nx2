@@ -32,7 +32,7 @@ ELF="$OUT/fexcore-harness.elf"
 ls -l "$ELF"
 
 if [ "${1:-}" = "--nro" ]; then
-  "$DEVKITPRO/tools/bin/nacptool" --create "FEXCore mov test" "me1-sw2" "0.1" "$OUT/fexcore-harness.nacp" > /dev/null
-  "$DEVKITPRO/tools/bin/elf2nro" "$ELF" "$OUT/probe-fexcore-mov.nro" --nacp="$OUT/fexcore-harness.nacp"
-  ls -l "$OUT/probe-fexcore-mov.nro"
+  "$DEVKITPRO/tools/bin/nacptool" --create "FEXCore mov trace" "me1-sw2" "0.1" "$OUT/fexcore-harness.nacp" > /dev/null
+  "$DEVKITPRO/tools/bin/elf2nro" "$ELF" "$OUT/probe-fexcore-mov-trace.nro" --nacp="$OUT/fexcore-harness.nacp"
+  ls -l "$OUT/probe-fexcore-mov-trace.nro"
 fi
