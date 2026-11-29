@@ -1,0 +1,67 @@
+T1159 (diagnostico control A), diagnostic-only candidate for E2.
+Do not run B. The candidate rejects B in Freeze, before device creation.
+Do not start guest. All original fail-stop, timeout and 32 MiB policies remain.
+
+Reproduce:
+python3 tests/t1159/run.py /absolute/new/output
+python3 tests/t1149/run.py /absolute/new/host-output
+python3 tests/t1159/build.py /absolute/new/candidate-output
+Build recipe requires exact base96 inputs, exact driver, and exact97 receipt.
+It checks all six original ABI sections and asserts that only t1149_hooks.o
+and t1149_native.o differ from97; tap and all other archive members are identical.
+New source-contract.json pins nine original driver source files to 06d7dbdf.
+No driver source is modified or substituted in the Switch library.
+
+E2 composition:
+Use exact97 composition, library from candidate-output, and original97 tap.
+Retain all eight wrappers: malloc, calloc, realloc, aligned_alloc, free,
+nvIoctl, nvIoctl2, nvIoctl3. No extra nvIoctl2 wrapper.
+Only hooks/native objects differ from97. Driver must remain SHA256
+7e2643ffa1db263cae45ae3d3568fbab40e6ecd25838351035a622f1b583d15e.
+Keep 97 activators/settings/cache policy. arm file must be A or A plus LF.
+Clean link, check_nro, validate wrapper routes once, review complete candidate.
+Capture whole new lift_session directory. Never replace out/t1159 input.
+This candidate is expected to veto unsupported geometry, not to prove SLM.
+
+New CPU evidence in existing bounded event ledger:
+kind 9: a=known GPU start, b=size, c=CPU start, result=0 (mapping admission).
+kind 10: a=unresolved VA, b=request bytes, c=scope, result=-30.
+Scope 1=GPFIFO push, scope 2=QMD, scope 3=native program.
+kind 11: a=channel fd, b=entry count, c=ioctl request, result=0 (attempt).
+Existing kind 5 means parser admission; kind 8 is actual ioctl completion.
+No mapping was widened and no GPU-cached or unknown memory is newly read.
+No allocations or Vulkan calls were added to callbacks.
+Events remain CPU copies on persistence, including after a rejected submit.
+
+Evidence and limits:
+Run identity 0979f005bb13a8ba1cdf7575113775b2,
+run 39c60c2caa7f9237e7858b85a24bba2d matches exact97 build receipt.
+All 12 captured files verify against manifest; 13151 events are contiguous.
+Only kinds 2 (6599), 3 (6547), 4 (5) exist; no parser admission, QMD event,
+or real ioctl completion. Peak accounted 4838784, live 4485888 bytes.
+First sticky error 30 is Resolve miss. Real tap returns synthetic 0xf601
+without calling __real_nvIoctl2; pinned submit/ctx translates failure to -4.
+The -4 is returned by OunceVK as a consequence of the instrumentation veto,
+not evidence that Horizon submitted/rejected this probe or the GPU faulted.
+This says nothing about initialization work before Start or guest DeviceLost.
+Control native stats: SLM 0, no local loads/stores. Private pipeline compiled
+SLM 256 with local load/store. Neither proves private instructions executed.
+Native binary is empty; no persisted QMD. The old run did not record the miss
+address or scope, so exact failing entry and phase cannot be reconstructed.
+
+Pinned composer regression executes original batch/arena/semaphore code,
+through the real tap with ASan/UBSan: raw head and raw tail both yield error 30,
+zero real sends/health queries, and sticky veto. Without head, compute QMD/code
+can be copied before the raw tail fails; with head no code is copied.
+The direct arena slice is absent from md->mems. Merely fixing struct packing
+or increasing 32 MiB does not fix this coverage hole. Whole-arena fallback is
+not authorized by this evidence: live slice bounds/lifetime, cache policy and
+direct arena reservation accounting still need a verified observer contract.
+CPU allocation plus GPU logical ledger is conservative but not a complete
+proof of coverage of direct arena reservations. The4 MiB cushion is retained;
+its sufficiency is not established by a low observed peak.
+Program allocations in GPU-cached/non-host-mappable arenas remain unsupported;
+this run cannot establish which arena contained its failed resolution.
+Next useful functional change requires auditing batch-owned slice geometry,
+allocation lifetime and budget coverage, and native program capture without
+reading GPU-cached storage. Do not bypass veto or infer cause in the game.

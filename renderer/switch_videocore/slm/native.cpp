@@ -81,7 +81,8 @@ void Freeze(){
  logfd=OpenOutput("me1-slm.log");if(logfd<0)::_Exit(80);
  int fd=open("sdmc:/switch/me1-slm-arm.txt",O_RDONLY);char b[4]{};ssize_t n=fd<0?-1:read(fd,b,4);if(fd>=0)close(fd);
  if(!((n==1||n==2)&&(b[0]=='A'||b[0]=='B')&&(n==1||b[1]=='\n')))Abort("arm file",int(n));
- private_arm=b[0]=='B';frozen=true;
+ if(b[0]=='B')Abort("T1159 arm B disabled",-1);
+ private_arm=false;frozen=true;
  nakfd[0]=OpenOutput("me1-slm-control.nak");nakfd[1]=OpenOutput("me1-slm-private.nak");codefd=OpenOutput("me1-slm-native.bin");
  if(nakfd[0]<0||nakfd[1]<0||codefd<0)Abort("evidence descriptors",-1);
  if(setenv("MESA_SHADER_CACHE_DISABLE","true",1))Abort("cache policy",-1);
