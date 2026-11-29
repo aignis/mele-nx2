@@ -14,7 +14,9 @@ for n in ['lift-gen','pd3-gen','codex-imports']:
 # Only backend member changes relative to sealed89 library.
 shutil.copyfile(B/'out/t1059/libshadps4_videocore_sw2.a',O/'libshadps4_videocore_sw2.a')
 c=json.loads(Path('/home/icasula/e4-t1085-overlay/out/t1100/backend.cpp.o.json').read_text())
-c=[x.replace('/home/icasula/e4-t1085-overlay',str(R)) for x in c]
+shutil.copytree(B/'out/t1059/tree',O/'tree',dirs_exist_ok=True,symlinks=True)
+shutil.copyfile(R/'renderer/switch_videocore/include/t8_fps_hud.h',O/'tree/t8_fps_hud.h')
+c=[x.replace('/home/icasula/e4-t1085-overlay',str(R)).replace(str(B/'out/t1059/tree'),str(O/'tree')) for x in c]
 run(c,'backend-build.log')
 run(['/opt/devkitpro/devkitA64/bin/aarch64-none-elf-ar','r',str(O/'libshadps4_videocore_sw2.a'),str(O/'backend.cpp.o')],'archive.log')
 prior=json.loads((B/'out/t1062/link-command.json').read_text());env=os.environ|prior['env'];cmd=[x.replace(OLD,N) for x in prior['command']];cmd=[('VIDEOCORE_LIB='+str(P/'libshadps4_videocore_sw2.a')) if x.startswith('VIDEOCORE_LIB=') else x for x in cmd]
