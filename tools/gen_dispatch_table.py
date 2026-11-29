@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Generate the guest-RIP -> host-function dispatch table for the indirect-call paths.
 
 The lifter emits `_recomp_indirect_call` / `_recomp_indirect_jump` at every indirect branch
@@ -71,15 +71,18 @@ def main(argv: list[str]) -> int:
     lines.append("const size_t recomp_dispatch_count = sizeof(recomp_dispatch_rows) / sizeof(recomp_dispatch_rows[0]);")
     lines.append("")
     lines.append("""/* Binary search: guest RIP -> host function, 0 when absent.
- * Calls are counted, and every ~1M indirect calls the current target is reported so a
- * busy loop in guest code can be located from outside. */
+ * Only calls observing sampling enabled are counted (including misses).
+ * The cumulative diagnostic count is frozen while sampling is off. Every 65536
+ * counted calls reports a target; the normal path never writes the global. */
 unsigned long recomp_lookup_calls;
 int recomp_sample_enabled;  /* 0: no per-sample UART traffic (it throttles execution) */
 void recomp_note_target(uint64_t rip, unsigned long calls);
 void *recomp_lookup_guest(uint64_t rip) {
-    unsigned long calls = __atomic_add_fetch(&recomp_lookup_calls, 1, __ATOMIC_RELAXED);
-    if (__atomic_load_n(&recomp_sample_enabled, __ATOMIC_RELAXED) && (calls & 0xFFFFul) == 0)
-        recomp_note_target(rip, calls);
+    if (__atomic_load_n(&recomp_sample_enabled, __ATOMIC_RELAXED)) {
+        unsigned long calls = __atomic_add_fetch(&recomp_lookup_calls, 1, __ATOMIC_RELAXED);
+        if ((calls & 0xFFFFul) == 0)
+            recomp_note_target(rip, calls);
+    }
     size_t lo = 0, hi = recomp_dispatch_count;
     while (lo < hi) {
         size_t mid = (lo + hi) / 2;
