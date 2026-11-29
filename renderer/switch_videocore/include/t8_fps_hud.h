@@ -226,7 +226,7 @@ inline void RasterizeBanner(uint8_t* dst, const HudRect& rect, const char* text,
     if(panel) {
         const uint32_t yline=rect.h>36?rect.h-36:0;
         for(uint32_t x=1;x+1<rect.w;++x) PackPixel(dst+(size_t(yline)*rect.w+x)*4,36,41,52,255,is_bgra);
-        const char* footer="ARRIBA ABAJO   A ELEGIR   B VOLVER";
+        const char* footer="ARRIBA ABAJO  IZQ DER CAMBIAR  A ACCION  B VOLVER";
         for(uint32_t c=0;footer[c];++c) { const uint8_t* glyph=GlyphRows(footer[c]); for(uint32_t gy=0;gy<7;++gy)for(uint32_t gx=0;gx<5;++gx)if((glyph[gy]>>(4-gx))&1u)for(uint32_t sy=0;sy<rect.scale;++sy)for(uint32_t sx=0;sx<rect.scale;++sx){uint32_t x=8+(c*6+gx)*rect.scale+sx,y=yline+5+gy*rect.scale+sy;if(x<rect.w-1&&y<rect.h)PackPixel(dst+(size_t(y)*rect.w+x)*4,245,247,250,255,is_bgra);}}
     }
 }
@@ -357,7 +357,9 @@ struct State {
             }
             max_cols = std::max(max_cols, cols);
             const bool panel=lift_overlay_is_open && lift_overlay_is_open();
-            cached_rect = *text ? (panel ? HudRect{0,0,std::min(kMaxHudW,extent.width*28/100),std::min(kMaxHudH,extent.height),extent.height>=1000?2u:1u,true} : ComputeRect(extent, max_cols, std::min(lines,kMaxLines))) : HudRect{};
+            // The menu owns a wide, full-height surface so descriptive rows remain readable
+            // at both supported output sizes; the existing scroll/navigation stays unchanged.
+            cached_rect = *text ? (panel ? HudRect{0,0,std::min(kMaxHudW,extent.width*60/100),std::min(kMaxHudH,extent.height),extent.height>=1000?3u:2u,true} : ComputeRect(extent, max_cols, std::min(lines,kMaxLines))) : HudRect{};
             if (cached_rect.valid) {
                 RasterizeBanner(mapped_staging, cached_rect, text, is_bgra, panel);
                 rasterized = true;
