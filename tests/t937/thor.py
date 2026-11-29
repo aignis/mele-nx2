@@ -55,7 +55,7 @@ def assess(text,rc,timedout,opens,resources,verified):
  termination='timeout' if timedout else ('signal_or_high_exit:'+str(rc) if rc>128 else ('exit:'+str(rc)))
  faults=any(s in text for s in ['HOST_CRASH','HOST_BLOCK_FAULT','Segmentation fault','assertion failed','Assertion'])
  status='STARTUP_GAME_ACCESS_PASS' if all(gates.values()) and positive and verified and rc==0 and not timedout and not faults else ('PENDING_TIMEOUT' if timedout else 'FAIL_OR_PENDING')
- return dict(status=status,initialization=gates,game_access=dict(positive_open_paths=positive,resources_verified=verified),termination=termination,returncode=rc,signal_candidate=(rc-128 if rc>128 and not timedout else None),faults=faults,measurement='30?150 PENDING',equivalence='NOT_ASSESSED')
+ return dict(status=status,initialization=gates,game_access=dict(positive_open_paths=positive,resources_verified=verified),termination=termination,returncode=rc,signal_candidate=(rc-128 if rc>128 and not timedout else None),faults=faults,measurement='30?150 PENDING',equivalence='NOT_ASSESSED',filter_status='FILTER_NOT_VALIDATED')
 class ADB:
  def __init__(self,path,out):self.path=str(path);self.out=out;self.serial=None
  def call(self,args,timeout=60,check=True):
@@ -141,7 +141,7 @@ def main():
   c=json.loads((ROOT/'out/t935/thor.json').read_text());plan=legacy.prepare(c);assert plan['assets'][0]['sha256']==ELF
   save(out/'config.json',c);save(out/'plan.json',plan)
   required=capacity(plan['assets']+[dict(size=x['size']) for x in m['files']],10**18)
-  receipt=dict(status='PREPARED_OFFLINE_PHYSICAL_PENDING',physical_execution=False,adb=str(adb),adb_sha256=sha(adb),binary_sha256=ELF,manifest_sha256=sha(out/'manifest.json'),game_files=len(m['files']),game_bytes=m['bytes'],required_remote_empty_bytes=required,max_staging_bytes=max(m['largest'],*(x['size'] for x in plan['assets'])),game_root=c['env']['ME1_GAME_ROOT'],initialization='PENDING',game_access='PENDING',measurement='30?150 PENDING',equivalence='NOT_ASSESSED',host_free_bytes=shutil.disk_usage('/mnt/c').free,task='T937',previous_physical_gates='T934/T935 PENDING',t935_receipt_sha256=sha(ROOT/'out/t935/receipt.json'),t933_receipt_sha256=sha(Path('/home/icasula/e1-t933-game-root/out/t933/receipt.json')),config_sha256=sha(out/'config.json'))
+  receipt=dict(status='PREPARED_OFFLINE_PHYSICAL_PENDING',physical_execution=False,adb=str(adb),adb_sha256=sha(adb),binary_sha256=ELF,manifest_sha256=sha(out/'manifest.json'),game_files=len(m['files']),game_bytes=m['bytes'],required_remote_empty_bytes=required,max_staging_bytes=max(m['largest'],*(x['size'] for x in plan['assets'])),game_root=c['env']['ME1_GAME_ROOT'],initialization='PENDING',game_access='PENDING',measurement='30?150 PENDING',equivalence='NOT_ASSESSED',filter_status='FILTER_NOT_VALIDATED',host_free_bytes=shutil.disk_usage('/mnt/c').free,task='T937',previous_physical_gates='T934/T935 PENDING',t935_receipt_sha256=sha(ROOT/'out/t935/receipt.json'),t933_receipt_sha256=sha(Path('/home/icasula/e1-t933-game-root/out/t933/receipt.json')),config_sha256=sha(out/'config.json'))
   save(out/'receipt.json',receipt)
   if a.execute:
    result=execute(ADB(adb,out),c,plan,m,out);receipt.update(status=result['status'],physical_execution=True);save(out/'receipt.json',receipt)
