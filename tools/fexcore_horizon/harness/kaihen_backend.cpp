@@ -7,8 +7,8 @@
 // jitTransitionToExecutable (+ back to writable), which is what the JIT probe uses. Every outcome is counted in
 // fexhz_publish_stats and the first of each kind is logged, so the result is visible with or without an SD log.
 //
-// STATUS: the JIT Horizon v2 probe passed ARENA_OK, THREAD_OK value=42 and RECYCLE_OK on the console, but no log was
-// recovered and range publication has not been observed. Single executing thread only.
+// STATUS: the JIT Horizon v2 probe passed ARENA_OK, THREAD_OK value=42 and RECYCLE_OK on the console, and its SD log was recovered.
+// Range publication still needs a console run. Single executing thread only.
 #include <switch.h>
 #include <kaihen.h>
 

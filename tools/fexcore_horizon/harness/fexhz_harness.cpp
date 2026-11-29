@@ -223,9 +223,13 @@ extern "C" int fexhz_run_mov(fexhz_log_fn log, void* user, fexhz_result* out) {
 
   CTX->ExecuteThread(Thread);
   R.stage = 4;
-  R.ran_to_hlt = 1;
+  static_assert(kMovCode[sizeof(kMovCode) - 1] == 0xf4);
   const auto& State = Thread->CurrentFrame->State;
   R.rip_after = State.rip;
+  R.ran_to_hlt = State.rip == kCodeAddress + sizeof(kMovCode) - 1;
+  if (!R.ran_to_hlt) {
+    Logf("FAIL expected HLT at guest 0x%llx", (unsigned long long)(kCodeAddress + sizeof(kMovCode) - 1));
+  }
   Logf("ExecuteThread returned rip=0x%llx syscalls=%u", (unsigned long long)State.rip, Syscalls.SyscallsSeen);
 
   for (const auto& E : kMovExpect) {
@@ -248,7 +252,7 @@ extern "C" int fexhz_run_mov(fexhz_log_fn log, void* user, fexhz_result* out) {
   free(Window);
   FEXCore::GuestBase = 0;
 
-  const bool Pass = R.mismatched == 0 && R.matched == static_cast<int>(sizeof(kMovExpect) / sizeof(kMovExpect[0])) && Syscalls.SyscallsSeen == 0;
+  const bool Pass = R.ran_to_hlt && R.mismatched == 0 && R.matched == static_cast<int>(sizeof(kMovExpect) / sizeof(kMovExpect[0])) && Syscalls.SyscallsSeen == 0;
   Logf("%s mov.asm: matched=%d mismatched=%d", Pass ? "PASS" : "FAIL", R.matched, R.mismatched);
   return Pass ? 0 : 4;
 }

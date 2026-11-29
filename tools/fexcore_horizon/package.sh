@@ -25,27 +25,36 @@ mkdir -p "$PKG/include/generated/include" "$PKG/include/generated/generated"
 rsync -a "$GEN/include/" "$PKG/include/generated/include/"
 rsync -a --exclude=FEX.1 "$GEN/generated/" "$PKG/include/generated/generated/"
 mkdir -p "$PKG/include/Horizon"; rsync -a "$FEX_SRC/Horizon/compat/" "$PKG/include/Horizon/compat/"
-mkdir -p "$PKG/src/patches"; cp "$HZ_DIR/patches/fexcore-horizon.patch" "$PKG/src/patches/"
-rsync -a --exclude='patches' "$HZ_DIR/" "$PKG/src/tools_fexcore_horizon/"
-cp "$OUT/gen/harness/mov.s" "$OUT/gen/harness/mov.bin" "$PKG/src/"
-printf '%s\n' "${DEFS[@]}" > "$PKG/flags.txt"
-printf '%s\n' "${TARGET_FLAGS[@]}" -std=gnu++20 >> "$PKG/flags.txt"
+rsync -a "$HZ_DIR/" "$PKG/src/tools_fexcore_horizon/"
+for dir in FEXCore FEXHeaderUtils CodeEmitter Horizon External/{SoftFloat-3e,cephes,fmt,xxhash,unordered_dense}; do
+  mkdir -p "$PKG/src/fex/$dir"
+  rsync -a --exclude=.git "$FEX_SRC/$dir/" "$PKG/src/fex/$dir/"
+done
+mkdir -p "$PKG/src/fex/unittests/ASM"
+cp "$FEX_SRC/unittests/ASM/mov.asm" "$PKG/src/fex/unittests/ASM/"
+cp "$FEX_SRC"/LICENSE "$PKG/src/fex/"
+cp "$OUT/gen/harness/mov.s" "$OUT/gen/harness/mov.bin" "$OUT/gen/harness/mov_blob.inc" "$PKG/src/"
+for flag in "${DEFS[@]}" "${TARGET_FLAGS[@]}" -std=gnu++20; do
+  flag="${flag/"$FEX_SRC"/\$FEX_SRC}"
+  flag="${flag/"$HZ_DIR"/\$HZ_DIR}"
+  echo "${flag/"$OUT"/\$OUT}"
+done > "$PKG/flags.txt"
 if [ -n "${CHECK_NRO:-}" ] && [ -f "$OUT/fexcore-harness.nro" ]; then
-  python3 -I "$CHECK_NRO" "$OUT/fexcore-harness.nro" > "$PKG/check_nro.log" 2>&1 || true
+  python3 -I "$CHECK_NRO" fexcore-harness.nro > "$PKG/check_nro.log" 2>&1
 fi
 sha() { sha256sum "$1" | cut -d' ' -f1; }
 COMMIT="${RECEIPT_COMMIT:-$(git -C "$HZ_DIR" rev-parse HEAD 2>/dev/null || echo unknown)}"
-DIRTY="$(git -C "$HZ_DIR" status --porcelain -- "$HZ_DIR" 2>/dev/null | wc -l)"
+DIRTY="${RECEIPT_DIRTY:-$(git -C "$HZ_DIR" status --porcelain -- "$HZ_DIR" 2>/dev/null | wc -l)}"
 CHECK="$(grep -E '^RESULT' "$PKG/check_nro.log" 2>/dev/null | head -1 || true)"
 cat > "$PKG/receipt.json" <<EOF
 {
   "name": "fexcore-horizon",
-  "task": "T1026",
+  "task": "T1038",
   "port_commit": "$COMMIT",
   "port_tree_uncommitted_files": $DIRTY,
   "base_repo": "https://github.com/ke7in-zz/FEX",
   "base_sha": "957754da7c8a80cc77b1956b62fc957a25664d23",
-  "patch": {"file": "src/patches/fexcore-horizon.patch", "sha256": "$(sha "$PKG/src/patches/fexcore-horizon.patch")"},
+  "patch": {"file": "src/tools_fexcore_horizon/patches/fexcore-horizon.patch", "sha256": "$(sha "$PKG/src/tools_fexcore_horizon/patches/fexcore-horizon.patch")"},
   "library": {"file": "lib/libfexcore_horizon.a", "bytes": $(stat -c %s "$PKG/lib/libfexcore_horizon.a"), "sha256": "$(sha "$PKG/lib/libfexcore_horizon.a")"},
   "elf": {"file": "elf/fexcore-harness.elf", "bytes": $(stat -c %s "$PKG/elf/fexcore-harness.elf"), "sha256": "$(sha "$PKG/elf/fexcore-harness.elf")"},
   "map": {"file": "elf/fexcore-harness.map", "bytes": $(stat -c %s "$PKG/elf/fexcore-harness.map"), "sha256": "$(sha "$PKG/elf/fexcore-harness.map")"},
@@ -60,6 +69,7 @@ cat > "$PKG/receipt.json" <<EOF
                     "syscalls/HLE", "code caching", "JIT temp-buffer overflow detection", "thread suspend/interrupt"]
 }
 EOF
+( cd "$PKG" && find . -type f ! -name SHA256SUMS -print0 | LC_ALL=C sort -z | xargs -0 sha256sum > SHA256SUMS )
 ( cd "$PKG" && find . -type f | wc -l | sed 's/^/files: /' )
 du -sh "$PKG" | cut -f1 | sed 's/^/size: /'
 cat "$PKG/receipt.json"
