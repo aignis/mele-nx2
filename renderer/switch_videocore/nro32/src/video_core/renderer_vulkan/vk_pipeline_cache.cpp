@@ -397,7 +397,7 @@ const GraphicsPipeline* PipelineCache::GetGraphicsPipeline() {
         return nullptr;
     }
 #ifdef __SWITCH__
-    if(lift_instrumentation_full())t33_graphics(std::hash<GraphicsPipelineKey>{}(graphics_key));
+    t33_graphics(std::hash<GraphicsPipelineKey>{}(graphics_key));
 #endif
     const auto [it, is_new] = graphics_pipelines.try_emplace(graphics_key);
     if (is_new) {
@@ -431,7 +431,7 @@ const ComputePipeline* PipelineCache::GetComputePipeline() {
         return nullptr;
     }
 #ifdef __SWITCH__
-    if(lift_instrumentation_full())t33_compute(std::hash<ComputePipelineKey>{}(compute_key));
+    t33_compute(std::hash<ComputePipelineKey>{}(compute_key));
 #endif
     const auto [it, is_new] = compute_pipelines.try_emplace(compute_key);
     if (is_new) {
@@ -1173,7 +1173,7 @@ const GraphicsPipeline* PipelineCache::GetGraphicsPipeline() {
         return nullptr;
     }
 #ifdef __SWITCH__
-    if(lift_instrumentation_full())t33_graphics(std::hash<GraphicsPipelineKey>{}(graphics_key));
+    t33_graphics(std::hash<GraphicsPipelineKey>{}(graphics_key));
 #endif
     const auto [it, is_new] = graphics_pipelines.try_emplace(graphics_key);
     if (is_new) {
@@ -1207,7 +1207,7 @@ const ComputePipeline* PipelineCache::GetComputePipeline() {
         return nullptr;
     }
 #ifdef __SWITCH__
-    if(lift_instrumentation_full())t33_compute(std::hash<ComputePipelineKey>{}(compute_key));
+    t33_compute(std::hash<ComputePipelineKey>{}(compute_key));
 #endif
     const auto [it, is_new] = compute_pipelines.try_emplace(compute_key);
     if (is_new) {

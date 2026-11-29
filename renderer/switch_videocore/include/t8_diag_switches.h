@@ -40,7 +40,10 @@ namespace T8::Diag {
 #ifndef T537_BINK_FINISH_DEFAULT
 #define T537_BINK_FINISH_DEFAULT 0
 #endif
-inline std::atomic<uint32_t> options[6]{0, T8_HASH_TRACKED, 0, 0, T537_BINK_FINISH_DEFAULT, T537_PREALLOC64_DEFAULT};
+#ifndef T8_HASH_DEFAULT
+#define T8_HASH_DEFAULT T8_HASH_TRACKED
+#endif
+inline std::atomic<uint32_t> options[6]{0, T8_HASH_DEFAULT, 0, 0, T537_BINK_FINISH_DEFAULT, T537_PREALLOC64_DEFAULT};
 inline std::atomic<uint64_t> hash_revision{}, frame{}, compiling{};
 inline uint32_t Get(uint32_t option) { return options[option].load(std::memory_order_relaxed); }
 inline uint64_t GcThreshold(uint64_t base) {

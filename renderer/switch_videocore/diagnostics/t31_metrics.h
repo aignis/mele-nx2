@@ -1,5 +1,4 @@
 #pragma once
-#include "lift_instrumentation.h"
 #include <atomic>
 #include <cstdint>
 #include <cstdio>
@@ -8,7 +7,6 @@ namespace T31 {
 inline std::atomic<uint64_t> type_used[3]{}, type_blocks[3]{}, type_block_bytes[3]{};
 inline std::atomic<uint64_t> staging_peak{}, device_peak{}, va_peak{}, registered{}, visited{}, skipped{}, evicted{}, fallback{};
 inline void Peak(std::atomic<uint64_t>& p, uint64_t n) {
-    if(!lift_instrumentation_full())return;
     auto old=p.load(std::memory_order_relaxed);
     while(old<n && !p.compare_exchange_weak(old,n,std::memory_order_relaxed)) {}
 }

@@ -165,17 +165,16 @@ void TextureCache::InvalidateMemory(VAddr addr, size_t size) {
 void TextureCache::InvalidateMemoryFromGPU(VAddr address, size_t max_size) {
     // The existing backend publishes completed flips; preserve its object and ABI.
     LiftVcProfile profile{};
-    const bool statistics=lift_instrumentation_full();
-    if(statistics)T8::Profile::snapshots.Read(profile);
+    T8::Profile::snapshots.Read(profile);
     std::scoped_lock lock{mutex};
-    if (statistics && t450_gpu_dirty_frame.load(std::memory_order_relaxed) != profile.frames) {
+    if (t450_gpu_dirty_frame.load(std::memory_order_relaxed) != profile.frames) {
         t450_gpu_dirty_marks.store(0, std::memory_order_relaxed);
         t450_gpu_dirty_frame.store(profile.frames, std::memory_order_relaxed);
     }
     ForEachImageInRegion(address, max_size, [&](ImageId image_id, Image& image) {
         if (T8::Diag::Get(T8_DIAG_COMPUTE)==T8_COMPUTE_BASE_ADDR && image.info.guest_address != address) return;
-        if(statistics)t450_gpu_dirty_marks.fetch_add(1, std::memory_order_relaxed);
-        if(lift_instrumentation_full()) {++T8::Profile::t450_gpu_dirty_marks;}
+        t450_gpu_dirty_marks.fetch_add(1, std::memory_order_relaxed);
+        ++T8::Profile::t450_gpu_dirty_marks;
         // Ensure image is reuploaded when accessed again.
         image.flags |= ImageFlagBits::GpuDirty;
     });
@@ -806,8 +805,8 @@ void TextureCache::RefreshImage(Image& image) {
                               .mipLevel = 0, .baseArrayLayer = 0,
                               .layerCount = stencil_info.resources.layers},
             .imageExtent = {stencil_info.size.width, stencil_info.size.height, 1}};
-        if(lift_instrumentation_full()) {++T8::Profile::stencil_refreshes;}
-        if(lift_instrumentation_full()) {T8::Profile::img_upload_bytes += image.info.guest_size;}
+        ++T8::Profile::stencil_refreshes;
+        T8::Profile::img_upload_bytes += image.info.guest_size;
         scheduler.CommandBuffer().copyBufferToImage(buffer, depth.GetImage(),
             vk::ImageLayout::eTransferDstOptimal, copy);
         depth.Transit(vk::ImageLayout::eGeneral,
@@ -917,9 +916,9 @@ void TextureCache::RefreshImage(Image& image) {
 
     T8::Profile::CpScope upload_time{T8::Profile::cp_upload_ns};
     T400::Upload(image.info.guest_address);
-    if(lift_instrumentation_full()) {T8::Profile::img_upload_bytes += uploaded_bytes;}
+    T8::Profile::img_upload_bytes += uploaded_bytes;
     // Exclude initial loads and GPU buffer aliases from CPU RT refreshes.
-    if (lift_instrumentation_full() && gpu_owned && !is_gpu_dirty) ++T8::Profile::rt_reuploads;
+    if (gpu_owned && !is_gpu_dirty) ++T8::Profile::rt_reuploads;
     scheduler.EndRendering();
     T487::BeginCategory(scheduler, T487::Category::UploadDetile);
 
@@ -1436,8 +1435,8 @@ void TextureCache::InvalidateMemoryFromGPU(VAddr address, size_t max_size) {
     std::scoped_lock lock{mutex};
     ForEachImageInRegion(address, max_size, [&](ImageId image_id, Image& image) {
         if (T8::Diag::Get(T8_DIAG_COMPUTE)==T8_COMPUTE_BASE_ADDR && image.info.guest_address != address) return;
-        if(statistics)t450_gpu_dirty_marks.fetch_add(1, std::memory_order_relaxed);
-        if(lift_instrumentation_full()) {++T8::Profile::t450_gpu_dirty_marks;}
+        t450_gpu_dirty_marks.fetch_add(1, std::memory_order_relaxed);
+        ++T8::Profile::t450_gpu_dirty_marks;
         // Ensure image is reuploaded when accessed again.
         image.flags |= ImageFlagBits::GpuDirty;
     });
@@ -2044,8 +2043,8 @@ void TextureCache::RefreshImage(Image& image) {
                               .mipLevel = 0, .baseArrayLayer = 0,
                               .layerCount = stencil_info.resources.layers},
             .imageExtent = {stencil_info.size.width, stencil_info.size.height, 1}};
-        if(lift_instrumentation_full()) {++T8::Profile::stencil_refreshes;}
-        if(lift_instrumentation_full()) {T8::Profile::img_upload_bytes += image.info.guest_size;}
+        ++T8::Profile::stencil_refreshes;
+        T8::Profile::img_upload_bytes += image.info.guest_size;
         scheduler.CommandBuffer().copyBufferToImage(buffer, depth.GetImage(),
             vk::ImageLayout::eTransferDstOptimal, copy);
         depth.Transit(vk::ImageLayout::eGeneral,
@@ -2155,9 +2154,9 @@ void TextureCache::RefreshImage(Image& image) {
 
     T8::Profile::CpScope upload_time{T8::Profile::cp_upload_ns};
     T400::Upload(image.info.guest_address);
-    if(lift_instrumentation_full()) {T8::Profile::img_upload_bytes += uploaded_bytes;}
+    T8::Profile::img_upload_bytes += uploaded_bytes;
     // Exclude initial loads and GPU buffer aliases from CPU RT refreshes.
-    if (lift_instrumentation_full() && gpu_owned && !is_gpu_dirty) ++T8::Profile::rt_reuploads;
+    if (gpu_owned && !is_gpu_dirty) ++T8::Profile::rt_reuploads;
     scheduler.EndRendering();
     T487::BeginCategory(scheduler, T487::Category::UploadDetile);
 
