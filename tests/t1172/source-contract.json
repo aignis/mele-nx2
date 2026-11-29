@@ -1,0 +1,99 @@
+{
+  "video_core/renderer_vulkan/vk_rasterizer.cpp": {
+    "sha256": "6b9bb85783a2185b662fc03081a2864cc18425f0c57fa349b961a2f39127f75b",
+    "ranges": [
+      [
+        365,
+        442
+      ],
+      [
+        711,
+        807
+      ]
+    ]
+  },
+  "video_core/renderer_vulkan/vk_pipeline_common.cpp": {
+    "sha256": "e460d51564cb609188aa8dba4bfce700967068f62e8331302e4d3e7a4c9dd774",
+    "ranges": [
+      [
+        22,
+        57
+      ]
+    ]
+  },
+  "video_core/renderer_vulkan/vk_rasterizer.h": {
+    "sha256": "f141baab91bdf773eab1a8b9c6e0be6f99cd183071abdc01c07fdebb6849fe08",
+    "ranges": [
+      [
+        120,
+        127
+      ]
+    ]
+  },
+  "video_core/renderer_vulkan/vk_scheduler.cpp": {
+    "sha256": "da353fb11c241f23908fdf99b823c5a44b850601b932e5aae563ad3ed38ca920",
+    "ranges": [
+      [
+        450,
+        568
+      ]
+    ]
+  },
+  "video_core/renderer_vulkan/vk_resource_pool.cpp": {
+    "sha256": "06299a13c42a302d2e64e1f093ff2cca80ad03710488cdd583406a1d3089d632",
+    "ranges": [
+      [
+        120,
+        174
+      ]
+    ]
+  },
+  "video_core/buffer_cache/buffer_cache.cpp": {
+    "sha256": "30d29c6eb672446ad6eaa0a1b7cd1863c4e3ca0fce7fb8846a38a4467f0d41e8",
+    "ranges": [
+      [
+        69,
+        89
+      ],
+      [
+        460,
+        483
+      ],
+      [
+        1060,
+        1074
+      ]
+    ]
+  },
+  "video_core/renderer_vulkan/vk_pipeline_cache.cpp": {
+    "sha256": "e5ae7b926e023afdac1593b2294ded291924154caf0824eb174f146895b697ae",
+    "ranges": [
+      [
+        678,
+        684
+      ],
+      [
+        723,
+        777
+      ]
+    ]
+  },
+  "t351_host_import.h": {
+    "sha256": "9aee652e8cb327dc90c7340b4d39ab13c685a1642f833dfc2e18e30f027e8be5",
+    "ranges": [
+      [
+        75,
+        93
+      ]
+    ]
+  },
+  "t1076_vk.h": {
+    "sha256": "59e0aed9f48c7e79427ba91e18230ffa1e8013f1f839893856fb4edc7fd5378b",
+    "ranges": [
+      [
+        73,
+        93
+      ]
+    ]
+  }
+}

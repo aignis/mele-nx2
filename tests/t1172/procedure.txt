@@ -1,0 +1,48 @@
+T1172 (reproduccion offline del intervalo).
+Reproduce: python3 tests/t1172/audit.py /absolute/new/output
+No NRO, GPU replay, guest restart, FTP or physical run is needed.
+The script verifies the full supplied run, exact 96 NRO/ELF/library identity,
+effective source hashes and all 85248 durable CPU phase records. It emits
+receipt.json, missing-inputs.json, inventory.json, interval.log, source-evidence.json
+and the existing candidate SPIR-V/disassembly. Product sources are unchanged.
+
+Result is an explicit input gate, not a reproduction of DeviceLost.
+Previous tick 51790 and preparation tick 51791 returned successfully; the wait for
+dispatch tick 51792 returned -4 at ordinal 9472. Recorded operation 66747 contains
+three disjoint in-arena descriptors and guest shader d0b46c74. The post-loss GPU
+hint is not used as confirmation. The channel reports GR exception, without a
+decoded fault address. Neither that classification nor the final row proves cause.
+
+An existing variant 0, key 0x00000d0b22be6cf4, is byte-identical in native 89 cache
+and two PC regenerations. The 64 recompiler objects are unchanged versus the
+earlier diagnostic input. However the 96 row records only the guest program hash:
+no permutation/key/module identity binds that candidate to ordinal 9472.
+For THIS candidate all consumed push data is known: ud6=256 and adjustments 0,0,0.
+Unused push bytes need not be recreated. With 4 groups of 64, g is 0..255. The
+shader reads binding0[0] as N, conditionally copies source[g] to destination[g],
+and never derives an address from buffer contents. All accesses fit the logged
+ranges, for every N. This static statement is conditional on the candidate's
+identity and is not evidence of correct Horizon translation/execution.
+
+Minimum absent data after successful preparation and before dispatch:
+- The selected key/permutation or effective module SHA with runtime/profile binding.
+- Four bytes N at guest address 0x4f6f7280 (binding0, range 0x480).
+- 4 * min(256,N+1) source bytes at 0xa72e7400 (binding1, at most 1024).
+- To validate the complete output, the initially unwritten destination tail when
+  N<255; a full 1024-byte snapshot at 0xd32af000 is sufficient.
+The earlier shader-input-9 capture holds only 64 bytes of descriptor/SRT memory
+at 0x4b801f00, not these resource bytes, and belongs to another build/run. The
+existing lavapipe glue bank uses empty main. Neither supplies the missing data.
+No zeroes, sentinel values, movie-derived guesses or synthetic inputs are used.
+
+Lifetime audit finds permanent imported objects, GC exclusion, preserved CPU
+binding vectors and fresh command-buffer/pipeline/descriptors after preparation.
+The ordinary descriptor-pool fallback gates reuse by its timeline tick.
+Permanent object lifetime does not prove stable contents or guest CPU coherency.
+The interval also contains breadcrumb barriers/fill, potentially queries/events,
+and commands from ready callbacks: preparation Flush begins the next buffer and
+pops callbacks BEFORE the CPU wait. Optional activation and full command stream
+are absent. Therefore the interval must not be called shader-only.
+No causal UAF, OOB or coherency fix is justified. The smallest blocker is the
+identified snapshot/variant binding, not a complete replay or another physical
+run tonight. SLM deliveries remain intact and independent.
