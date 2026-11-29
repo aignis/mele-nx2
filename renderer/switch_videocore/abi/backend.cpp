@@ -77,6 +77,7 @@ extern "C" int t8_hud_measurements_snapshot(T8HudMeasurements* out) {
 #include "video_core/renderer_vulkan/vk_swapchain.h"
 #include <vk_mem_alloc.h>
 #include "t8_fps_hud.h"
+#include "t961_progress.h"
 #include "t488_present_slots.h"
 // Strong entry point allows archive verification of the T488 present policy.
 extern "C" __attribute__((noinline)) bool t488_present_requires_finish(unsigned images, bool eop_finish) {
@@ -147,7 +148,7 @@ struct HudStaging {
   sample_ns=now;wait_ns=waits;frame_ns=profile.F_ns;
  }
 
- explicit HudStaging(const Vulkan::Instance& i):instance(i),enabled(T8::FpsHud::IsEnabledByEnv()){
+ explicit HudStaging(const Vulkan::Instance& i,bool startup=false):instance(i),enabled(startup || T8::FpsHud::IsEnabledByEnv()){
   if(!enabled)return;
   VkBufferCreateInfo bi{.sType=VK_STRUCTURE_TYPE_BUFFER_CREATE_INFO,.size=T8::FpsHud::kStagingBytes,.usage=VK_BUFFER_USAGE_TRANSFER_SRC_BIT,.sharingMode=VK_SHARING_MODE_EXCLUSIVE};
   VmaAllocationCreateInfo ai{.flags=VMA_ALLOCATION_CREATE_HOST_ACCESS_SEQUENTIAL_WRITE_BIT|VMA_ALLOCATION_CREATE_MAPPED_BIT,.usage=VMA_MEMORY_USAGE_AUTO};
@@ -159,11 +160,18 @@ struct HudStaging {
   }
  }
  ~HudStaging(){if(buffer)vmaDestroyBuffer(instance.GetAllocator(),buffer,allocation);}
- void record(vk::CommandBuffer cmd,vk::Image swap_img,vk::Extent2D extent,vk::Format fmt){
+ void record(vk::CommandBuffer cmd,vk::Image swap_img,vk::Extent2D extent,vk::Format fmt,const char* startup_text=nullptr){
   if(!enabled || !mapped || !buffer)return;
-  const auto now=T8::FpsHud::State::NowNs();
-  sample(now);
-  if(!state.UpdateAndRasterize(now,VkExtent2D{extent.width,extent.height},VkFormat(fmt),mapped))return;
+  if(startup_text){
+   bool bgra=false;require(T8::FpsHud::FormatSupportsCopy(VkFormat(fmt),bgra),"startup surface format unsupported");
+   state.cached_rect=T8::FpsHud::ComputeRect(VkExtent2D{extent.width,extent.height},48,6);
+   require(state.cached_rect.valid,"startup banner does not fit surface");
+   T8::FpsHud::RasterizeBanner(mapped,state.cached_rect,startup_text,bgra);
+   state.rasterized=true;
+  }else{
+   const auto now=T8::FpsHud::State::NowNs();sample(now);
+   if(!state.UpdateAndRasterize(now,VkExtent2D{extent.width,extent.height},VkFormat(fmt),mapped))return;
+  }
   if(state.rasterized)vmaFlushAllocation(instance.GetAllocator(),allocation,0,static_cast<VkDeviceSize>(state.cached_rect.w)*state.cached_rect.h*4u);
   const vk::ImageSubresourceRange range{vk::ImageAspectFlagBits::eColor,0,1,0,1};
   vk::ImageMemoryBarrier2 waw{.srcStageMask=vk::PipelineStageFlagBits2::eTransfer,.srcAccessMask=vk::AccessFlagBits2::eTransferWrite,.dstStageMask=vk::PipelineStageFlagBits2::eTransfer,.dstAccessMask=vk::AccessFlagBits2::eTransferWrite,.oldLayout=vk::ImageLayout::eTransferDstOptimal,.newLayout=vk::ImageLayout::eTransferDstOptimal,.image=swap_img,.subresourceRange=range};
@@ -205,6 +213,10 @@ struct Context {
  std::array<std::unique_ptr<PresentImage>,2> output_slots;
  std::array<std::unique_ptr<HudStaging>,2> hud_slots;
  T488::PresentSlots presents;
+ std::unique_ptr<HudStaging> startup_hud;
+ std::exception_ptr startup_error;
+ uint64_t startup_ns{};
+ bool startup_final=false;
  bool faulted=false;
  bool cache_boundary=false;
  std::jthread cache_writer;
@@ -243,8 +255,33 @@ struct Context {
   std::fprintf(stderr,"T8B_DRAIN CPU_CP_IDLE GPU_DEVICE_IDLE\n");
 #endif
  }
- ~Context(){if(cache_writer.joinable()){cache_writer.request_stop();cache_writer.join();}gpu.reset();for(auto& h:hud_slots)h.reset();for(auto& o:output_slots)o.reset();swapchain.reset();rasterizer.reset();scheduler.reset();instance.reset();}
+ ~Context(){if(cache_writer.joinable()){cache_writer.request_stop();cache_writer.join();}gpu.reset();startup_hud.reset();for(auto& h:hud_slots)h.reset();for(auto& o:output_slots)o.reset();swapchain.reset();rasterizer.reset();scheduler.reset();instance.reset();}
 };
+// Constructor-thread only: no guest work has been released, no public ABI reentry.
+static void startup_progress(void* opaque,const T791::Progress& progress,const char* phase) noexcept {
+ auto& c=*static_cast<Context*>(opaque);
+ if(c.startup_error)return;
+ try {
+  const bool final=T961::Final(T961::Classify(progress,phase));
+  const auto now=T8::FpsHud::State::NowNs();
+  if(!final && c.startup_ns && now-c.startup_ns<100000000ull)return;
+  char text[384];T961::Text(text,sizeof text,progress,phase);
+  auto& swapchain=*c.swapchain;auto& scheduler=*c.scheduler;
+  require(swapchain.AcquireNextImage(),"startup swapchain acquisition failed");
+  scheduler.EndRendering();auto cmd=scheduler.CommandBuffer();
+  const vk::ImageSubresourceRange range{vk::ImageAspectFlagBits::eColor,0,1,0,1};
+  vk::ImageMemoryBarrier2 barrier{.srcStageMask=vk::PipelineStageFlagBits2::eNone,.dstStageMask=vk::PipelineStageFlagBits2::eTransfer,.dstAccessMask=vk::AccessFlagBits2::eTransferWrite,.oldLayout=vk::ImageLayout::eUndefined,.newLayout=vk::ImageLayout::eTransferDstOptimal,.image=swapchain.Image(),.subresourceRange=range};
+  cmd.pipelineBarrier2(vk::DependencyInfo{.imageMemoryBarrierCount=1,.pImageMemoryBarriers=&barrier});
+  cmd.clearColorImage(swapchain.Image(),vk::ImageLayout::eTransferDstOptimal,vk::ClearColorValue(std::array<float,4>{0.02f,0.025f,0.04f,1.f}),range);
+  c.startup_hud->record(cmd,swapchain.Image(),swapchain.GetExtent(),swapchain.GetSurfaceFormat().format,text);
+  barrier.srcStageMask=vk::PipelineStageFlagBits2::eTransfer;barrier.srcAccessMask=vk::AccessFlagBits2::eTransferWrite;barrier.dstStageMask=vk::PipelineStageFlagBits2::eNone;barrier.dstAccessMask={};barrier.oldLayout=vk::ImageLayout::eTransferDstOptimal;barrier.newLayout=vk::ImageLayout::ePresentSrcKHR;
+  cmd.pipelineBarrier2(vk::DependencyInfo{.imageMemoryBarrierCount=1,.pImageMemoryBarriers=&barrier});
+  Vulkan::SubmitInfo submit{};submit.AddWait(swapchain.GetImageAcquiredSemaphore(),0);submit.AddSignal(swapchain.GetPresentReadySemaphore(),0);
+  scheduler.Flush(submit);scheduler.Finish(); // startup staging reuse is synchronous
+  {std::scoped_lock lock{Vulkan::Scheduler::submit_mutex};require(swapchain.Present(),"startup presentation failed");}
+  c.startup_ns=now;c.startup_final=final;
+ }catch(...){c.startup_error=std::current_exception();}
+}
 T8::InvalidationQueue invalidations;
 std::atomic<uint64_t> api_fail{},api_wait{};
 uint64_t last_flip_ns=0;
@@ -406,6 +443,7 @@ static void output_buffer(Context& c,u32 index,const char* diagnostic,bool displ
  });
  {std::scoped_lock lock{Vulkan::Scheduler::submit_mutex};require(swapchain.Present(),"swapchain presentation failed");}
  c.presents.Presented();
+ c.startup_hud.reset(); // last startup image remains displayed until this first guest frame
 }
 } // namespace
 extern "C" int lift_vc_init(void* native_window,uint32_t width,uint32_t height,void* guest_base,size_t guest_size){
@@ -447,8 +485,20 @@ extern "C" int lift_vc_init(void* native_window,uint32_t width,uint32_t height,v
     bits && props.limits.timestampPeriod>0);
   }
   next->scheduler=std::make_unique<Vulkan::Scheduler>(*next->instance);
-  next->rasterizer=std::make_unique<Vulkan::Rasterizer>(*next->instance,*next->scheduler,next->gpu.get());
+  // Swapchain requires only Instance + Window, not Rasterizer/PipelineCache.
   next->swapchain=std::make_unique<Vulkan::Swapchain>(*next->instance,next->window);
+#ifdef __SWITCH__
+  next->startup_hud=std::make_unique<HudStaging>(*next->instance,true);
+  require(next->startup_hud->mapped,"startup staging allocation failed");
+  {
+   T791::Observe observe(startup_progress,next.get());
+   next->rasterizer=std::make_unique<Vulkan::Rasterizer>(*next->instance,*next->scheduler,next->gpu.get());
+  }
+  if(next->startup_error)std::rethrow_exception(next->startup_error);
+  require(next->startup_final,"cache preparation did not present a final result");
+#else
+  next->rasterizer=std::make_unique<Vulkan::Rasterizer>(*next->instance,*next->scheduler,next->gpu.get());
+#endif
 #ifdef __SWITCH__
   next->rasterizer->MapMemory(Core::MemoryManager::ManagedMinimum,guest_size-Core::MemoryManager::ManagedMinimum);
 #endif
