@@ -1,0 +1,67 @@
+{
+  "version": "T976-v1",
+  "control": "T970 native72 ELF 3ae1acd63edc01ce1974dde2bf0a73789120b8f9be3de82f66e77fff0ee02a0e",
+  "interval": [
+    30,
+    150
+  ],
+  "flips": 120,
+  "primary": "main_cpu_seconds_per_120_flips at exact principal boundaries; CLOCK_THREAD_CPUTIME_ID delta, same principal TID and lifetime",
+  "secondary": [
+    "user/kernel split if available",
+    "whole-process CPU seconds/120 flips to detect moved work",
+    "CLOCK_MONOTONIC wall seconds/120 flips reported independently"
+  ],
+  "historical": "T970 polled main-task utime+stime/CLK_TCK only: observed window, not exact boundary CPU; descriptive only",
+  "noise": "N=max(max_i(exp(abs(log(B_i/A_i)))-1), exp(max(abs(log(CI95_low)),abs(log(CI95_high))))-1); use CPU ratios only",
+  "threshold": "G=max(0.15,3*N), frozen from complete AA calibration before candidate data; if G>=1 bank cannot select candidates",
+  "calibration": {
+    "runs": 8,
+    "pairs": 4,
+    "order": [
+      "AB",
+      "BA",
+      "AB",
+      "BA"
+    ],
+    "identical_executable": true,
+    "independent_new_batch": true,
+    "missing": "retain all; no selective replacement; incomplete batch is NOT_CALIBRATED"
+  },
+  "candidates": {
+    "pairs": 8,
+    "runs": 16,
+    "order": [
+      "AB",
+      "BA",
+      "AB",
+      "BA",
+      "AB",
+      "BA",
+      "AB",
+      "BA"
+    ],
+    "isolated": true,
+    "accept": "functional gate all16 + full CPU data + valid frozen calibration + geometric B/A<=1-G and upper95CI(B/A)<=1-G",
+    "ci": "paired log ratios; Student t two-sided95%; n4 t=3.182446305; n8 t=2.364624252; B=candidate A=control"
+  },
+  "functional": "principal30->150 in order, same TID/lifetime, sealed capture, no fault, no timeout; intentional TERM after seal allowed; spontaneous exit/watchdog fails",
+  "diagnostics": "retain strict signature reports, counters, checkpoints, inputs and resource accesses; mismatch alone does not reject; equality never certifies identical work",
+  "identity": [
+    "control exact72 FAST_HLE=1",
+    "candidate one isolated patch",
+    "same guest image/config/game resource hashes",
+    "same inputs recorded explicitly including none",
+    "same harness/measurement/audio/VC mock policy",
+    "serial runs; no sampler/debugger/other workload",
+    "record thermal/power/cpuset state and process/thread migrations; no automatic clock/TSO policy changes"
+  ],
+  "exclusions": "predefined technical failures only (missing boundary sample, instrumentation/identity failure, corrupted record); preserve all runs; do not replace selectively; any functional failure rejects candidate; incomplete data needs a separately preregistered new whole batch",
+  "transfer": "Native VC-mock/paced-silent-audio is a selection bank, not Switch validation. Harness-only changes must be applied to BOTH controls before AA recalibration; no saved-bank overhead counts as game gain. Native selection requires later isolated Switch validation with audio and scene telemetry; no FPS conversion or whole-game claim.",
+  "calibration_needed": [
+    "boundary CPU timestamps in guest/runtime principal at30/150 with identity and acquisition provenance, or independently validated equivalent accounting",
+    "new complete8-run AA batch using that exact accounting, no selective replacement of aa07",
+    "verify instrumentation overhead and boundary capture latency independently; keep control/candidate instrumentation identical",
+    "whole-process CPU coverage before claiming total CPU saving; main-only reduction can move work"
+  ]
+}
