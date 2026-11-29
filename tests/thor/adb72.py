@@ -3,7 +3,7 @@
 Example: python3 tests/thor/adb72.py --config /absolute/thor.json --out /absolute/new-run --plan
 Remove --plan only after E1 supplies native binary and absolute runtime paths.
 """
-import argparse, hashlib, json, re, shlex, subprocess, sys
+import argparse, hashlib, json, re, shlex, subprocess, sys, shutil
 from pathlib import Path, PurePosixPath
 ROOT=Path(__file__).resolve().parents[2]
 def sha(p):
@@ -57,6 +57,10 @@ def main():
  if a.plan:print('PREPARED_OFFLINE; no physical execution; 30?150 pending');return
  assert c.get('serial') and c['serial']!='REPLACE_WITH_THOR_SERIAL','explicit device serial required'
  adb=[c.get('adb','adb'),'-s',c['serial']]
+ windows_adb=adb[0].lower().endswith('.exe')
+ def adbpath(p):
+  return subprocess.check_output(['wslpath','-w',str(p)],text=True).strip() if windows_adb else str(p)
+ if windows_adb:assert str(a.out).startswith('/mnt/'),'Windows adb requires output on Windows drive'
  def call(args,timeout=60,check=True):
   v=subprocess.run(adb+args,capture_output=True,text=True,timeout=timeout)
   with (a.out/'adb.log').open('a') as f:f.write(json.dumps(dict(args=args,rc=v.returncode,stdout=v.stdout,stderr=v.stderr))+'\n')
@@ -69,12 +73,17 @@ def main():
  # Fail closed on required tools before transferring anything.
  shell('command -v timeout && command -v sha256sum && command -v getconf')
  base=shlex.quote(c['remote_root']);shell('mkdir -p '+base)
+ if 'ME1_GAME_ROOT' in c.get('env',{}):shell('test -d '+shlex.quote(absolute(c['env']['ME1_GAME_ROOT']))+' && test -r '+shlex.quote(c['env']['ME1_GAME_ROOT']))
  remote_run=absolute(c['remote_root']+'/run-'+a.out.name)
  shell('mkdir '+shlex.quote(remote_run)) # exclusive evidence directory
  for x in plan['assets']:
   q=shlex.quote(x['remote']);shell('mkdir -p '+shlex.quote(str(PurePosixPath(x['remote']).parent)))
   old=shell('sha256sum '+q,check=False)
-  if not old.startswith(x['sha256']+' '):call(['push',x['local'],x['remote']],timeout=600)
+  if not old.startswith(x['sha256']+' '):
+   local=x['local']
+   if windows_adb:
+    stage=a.out/'transfer';stage.mkdir(exist_ok=True);target=stage/Path(local).name;shutil.copyfile(local,target);local=adbpath(target)
+   call(['push',local,x['remote']],timeout=600)
   assert shell('sha256sum '+q).split()[0]==x['sha256']
  for f in c.get('remote_files',[]):assert shell('sha256sum '+shlex.quote(f['remote'])).split()[0]==f['sha256']
  shell('chmod 700 '+shlex.quote(c['remote_binary']))
@@ -82,7 +91,7 @@ def main():
  # Device timeout bounds guest even if the host ADB connection is interrupted.
  try:shell(launch,timeout=int(c.get('seconds',30))+30)
  finally:
-  call(['pull',remote_run,str(a.out/'device')],timeout=120,check=False)
+  call(['pull',remote_run,adbpath(a.out/'device')],timeout=120,check=False)
  logs=list((a.out/'device').rglob('startup.log'));returns=list((a.out/'device').rglob('returncode'))
  assert len(logs)==len(returns)==1,'missing physical logs or return code'
  text=logs[0].read_text(errors='replace');g=gate(text);rc=int(returns[0].read_text().strip())
