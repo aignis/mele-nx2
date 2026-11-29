@@ -2,6 +2,7 @@
 #include <switch/arm/cache.h>
 #include <switch/kernel/jit.h>
 
+#include <errno.h>
 #include <stdarg.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -63,15 +64,12 @@ int main(void)
     padInitializeDefault(&pad);
     (void)nxlinkStdio();
 
-    rc = fsdevMountSdmc();
-    if (R_FAILED(rc)) {
-        printf("ARENA_FAIL fsdevMountSdmc 0x%08x\n", (unsigned)rc);
-        consoleUpdate(NULL);
-        wait_exit(&pad);
-        consoleExit(NULL);
-        return 0;
-    }
     g_log = fopen("sdmc:/jit.log", "wb");
+    if (!g_log) {
+        int log_errno = errno;
+        report("LOG_WARN fopen sdmc:/jit.log errno=%d (%s)",
+               log_errno, strerror(log_errno));
+    }
 
     rc = jitCreate(&arena, ARENA_SIZE);
     if (R_FAILED(rc)) {
