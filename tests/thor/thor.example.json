@@ -1,0 +1,12 @@
+{
+  "build": "/home/icasula/e2-t897-equivalence/out/t921/build.json",
+  "source_command": "/home/icasula/e2-t80b-nro/out/t80b/qemu-full/101/command.json",
+  "adb": "adb",
+  "serial": "REPLACE_WITH_THOR_SERIAL",
+  "remote_root": "/data/local/tmp/me1-bank",
+  "remote_binary": "/data/local/tmp/me1-bank/lift-host-t344",
+  "remote_image": "/data/local/tmp/me1-bank/guest_image.bin",
+  "seconds": 30,
+  "env": {},
+  "remote_files": []
+}
