@@ -363,8 +363,6 @@ int main(void) {
     *(volatile int *)0 = 1;
     mark("LIFT_FAULT_TEST NOT REACHED");
 #endif
-    { extern void lift_cpp_core_boot(void) __attribute__((weak));
-      if(lift_cpp_core_boot) lift_cpp_core_boot(); }
     lift_overlay_runtime_init();
     { extern void lift_perf_boost_start(void); lift_perf_boost_start(); }
     /* ---- step 4: runtime thread (32 MiB host stack), and in the full build the jump to the guest */
