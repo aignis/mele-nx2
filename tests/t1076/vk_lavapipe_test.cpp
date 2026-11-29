@@ -1,3 +1,6 @@
+#ifdef T1172_CAPTURE_LAVAPIPE
+#include "../t1172_capture/lavapipe.cpp"
+#else
 // T1076 integration test of the Vulkan glue (t1076_vk.h) on a real Vulkan implementation
 // (lavapipe). Checks API legality of the marker sequence, CPU visibility of the confirmed
 // word after completion, the unsubmitted (in-flight) window report and the disarmed path.
@@ -182,3 +185,5 @@ int main(int argc, char** argv) {
     std::puts("T1076 vulkan test PASS (armed path)");
     return 0;
 }
+
+#endif

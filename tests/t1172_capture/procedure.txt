@@ -27,3 +27,32 @@ python3 tests/t1172_capture/verify.py /captura/dispatch-input-9472 /captura/diar
 complete significa solo entradas persistidas antes del dispatch. Si el escritor falla, el env?o se veta y no se acepta una captura parcial. Errores de commit pueden dejar ficheros hu?rfanos: no aceptarlos sin la confirmaci?n inputs_durable.
 
 Pendiente Horizon: ejecuci?n real de barrera, timeline e invalidate del driver sobre memoria importada y persistencia SD. QEMU no acredita coherencia GPU real. No se congelan otros escritores CPU guest ni callbacks prioritarios: la foto no es una transacci?n multirrecurso y se altera timing; una reproducci?n equivalente requiere comprobar esta concurrencia. No se han inventado entradas reales ni demostrado causa de DeviceLost.
+
+Validacion lavapipe de 1c6d0e01 (datos SINTETICOS, no incidente):
+python3 tests/t1172_capture/lavapipe.py /ruta/absoluta/nueva
+Amplia el punto de entrada existente tests/t1076/vk_lavapipe_test.cpp. Reutiliza
+T351::Create/Sync, T1141::Drain/T1141WaitTimeline, T1059::Persist/SyncDirectory y
+lift_session_fatal_write. Compila Scheduler, MasterSemaphore y CommandPool reales.
+La unica transformacion del scheduler es seleccionar su cuerpo Switch mediante un
+#if del overlay de prueba; no modifica funciones. Instance es un adaptador de handles
+Vulkan reales; nombre de hilo y etiquetas debug son servicios host simplificados.
+No compila Rasterizer/BufferCache completos ni ejecuta guest, Horizon o driver OunceVK.
+Tres preparaciones GPU via vkCmdUpdateBuffer: N=255, N=7 y N=UINT32_MAX;
+fuente flotante finita determinista y destino con patron distinto. Shader sin cambios,
+SHA1 8390449bea82cfc3642117f87ac4077549802ac4, grupos 4,1,1, push ud6=256.
+La clave 0 y variante 0 de estos snapshots identifican el fixture, no el incidente.
+El oraculo offline reconstruye 1024 bytes exclusivamente desde push y bindings
+persistidos y los compara con output.bin tras espera e invalidacion Vulkan reales.
+Los nueve negativos vetan aceptacion y dispatch: espera, diario, invalidate, lectura,
+write, fsync, complete, limites y confirmacion ausente. Los errores son inyectados;
+no se induce un DeviceLost real. La espera inyecta -4 tras completar una espera real;
+invalidate inyecta VK_ERROR_MEMORY_MAP_FAILED en el dispatcher de T351::Sync.
+El diario CPU conserva el scheduler/callback real y effective-commands.txt observa
+las llamadas Vulkan efectivas a barrera, dispatch, submit, invalidate, update, push
+y bind, ademas de asociar pipeline/modulo/SPIR-V y los descriptores actualizados.
+No son bytes de comandos nativos GPU ni un trazador completo de Vulkan.
+Host usa una arena importada de 4 MiB; no acredita la arena Horizon de 3,5 GiB,
+coherencia no-coherente en otro driver ni commits SD. Sin validation layer instalada.
+complete y inputs_durable acreditan persistencia previa, no estabilidad frente a
+escritores CPU: estos no se congelan y la captura no es transaccional. No se acredita
+la ausencia de escritores concurrentes. La biblioteca y receta E2 quedan intactas.
