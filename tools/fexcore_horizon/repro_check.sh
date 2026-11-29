@@ -1,6 +1,6 @@
 #!/bin/bash
 # Reproducibility check: build the library, harness ELF and NRO twice from different source/output/script locations and
-# compare SHA256 of libfexcore_horizon.a, fexcore-harness.elf and probe-fexcore-mov-trace.nro. Different hashes would mean a build
+# compare SHA256 of libfexcore_horizon.a, fexcore-harness.elf and probe-fexcore-mov-segments.nro. Different hashes would mean a build
 # location leaks into the output (compare_builds.py then shows which loadable segments differ and why).
 #   usage: repro_check.sh [workdir]      (default /home/icasula/e3-t1001/repro)
 set -euo pipefail
@@ -20,7 +20,7 @@ for v in a b; do
   FEX_SRC="$W/$v/src" OUT="$W/$v/out" bash "$HZ/harness/build_harness.sh" --nro > "$W/$v.harness.log" 2>&1
   FEX_SRC="$W/$v/src" OUT="$W/$v/out" bash "$HZ/package.sh" > "$W/$v.package.log" 2>&1
 done
-for f in libfexcore_horizon.a fexcore-harness.elf probe-fexcore-mov-trace.nro; do
+for f in libfexcore_horizon.a fexcore-harness.elf probe-fexcore-mov-segments.nro; do
   ha=$(sha256sum "$W/a/out/$f" | cut -d' ' -f1); hb=$(sha256sum "$W/b/out/$f" | cut -d' ' -f1)
   echo "$f A=${ha:0:16} B=${hb:0:16} $([ "$ha" = "$hb" ] && echo IDENTICAL || echo DIFFERENT)"
 done

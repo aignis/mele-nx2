@@ -39,8 +39,8 @@ for flag in "${DEFS[@]}" "${TARGET_FLAGS[@]}" -std=gnu++20; do
   flag="${flag/"$HZ_DIR"/\$HZ_DIR}"
   echo "${flag/"$OUT"/\$OUT}"
 done > "$PKG/flags.txt"
-if [ -n "${CHECK_NRO:-}" ] && [ -f "$OUT/probe-fexcore-mov-trace.nro" ]; then
-  python3 -I "$CHECK_NRO" probe-fexcore-mov-trace.nro > "$PKG/check_nro.log" 2>&1
+if [ -n "${CHECK_NRO:-}" ] && [ -f "$OUT/probe-fexcore-mov-segments.nro" ]; then
+  python3 -I "$CHECK_NRO" probe-fexcore-mov-segments.nro > "$PKG/check_nro.log" 2>&1
 fi
 sha() { sha256sum "$1" | cut -d' ' -f1; }
 COMMIT="${RECEIPT_COMMIT:-$(git -C "$HZ_DIR" rev-parse HEAD 2>/dev/null || echo unknown)}"
@@ -58,7 +58,7 @@ cat > "$PKG/receipt.json" <<EOF
   "library": {"file": "lib/libfexcore_horizon.a", "bytes": $(stat -c %s "$PKG/lib/libfexcore_horizon.a"), "sha256": "$(sha "$PKG/lib/libfexcore_horizon.a")"},
   "elf": {"file": "elf/fexcore-harness.elf", "bytes": $(stat -c %s "$PKG/elf/fexcore-harness.elf"), "sha256": "$(sha "$PKG/elf/fexcore-harness.elf")"},
   "map": {"file": "elf/fexcore-harness.map", "bytes": $(stat -c %s "$PKG/elf/fexcore-harness.map"), "sha256": "$(sha "$PKG/elf/fexcore-harness.map")"},
-  "scratch_nro": {"not_a_delivery": true, "bytes": $(stat -c %s "$OUT/probe-fexcore-mov-trace.nro"), "sha256": "$(sha "$OUT/probe-fexcore-mov-trace.nro")", "check_nro": "$CHECK"},
+  "scratch_nro": {"not_a_delivery": true, "bytes": $(stat -c %s "$OUT/probe-fexcore-mov-segments.nro"), "sha256": "$(sha "$OUT/probe-fexcore-mov-segments.nro")", "check_nro": "$CHECK"},
   "compiler": "$($CLANGXX --version | head -1)",
   "linker_toolchain": "devkitA64 $($A64/bin/aarch64-none-elf-g++ --version | head -1)",
   "cpu": "$SW2_CPU",

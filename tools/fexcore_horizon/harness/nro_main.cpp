@@ -124,7 +124,7 @@ int main() {
     const int e = errno;
     Logf("LOG_WARN fopen sdmc:/fexcore-harness.log errno=%d (%s); continuing without a log", e, strerror(e));
   }
-  Logf("FEXCore mov trace: mov.asm (x86-64, 1 hilo, codigo inmutable)");
+  Logf("FEXCore mov segments: mov.asm (x86-64, 1 hilo, codigo inmutable)");
 
   FEXCore::Allocator::SetJITBackend(fexhz_kaihen_backend());
 

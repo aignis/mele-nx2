@@ -14,6 +14,6 @@ echo "mrs TPIDRRO_EL0 (thread ptr):   $(grep -cE 'mrs[[:space:]]+x[0-9]+, tpidrr
 echo "wfe instructions:               $(grep -cE '\swfe\b' "$OUT/harness.dis")"
 echo "wfi instructions:               $(grep -cE '\swfi\b' "$OUT/harness.dis")"
 echo "svc instructions:               $(grep -cE '\ssvc\s' "$OUT/harness.dis")"
-if [ -n "${CHECK_NRO:-}" ] && [ -f "$OUT/probe-fexcore-mov-trace.nro" ]; then
-  python3 -I "$CHECK_NRO" "$OUT/probe-fexcore-mov-trace.nro" || true
+if [ -n "${CHECK_NRO:-}" ] && [ -f "$OUT/probe-fexcore-mov-segments.nro" ]; then
+  python3 -I "$CHECK_NRO" "$OUT/probe-fexcore-mov-segments.nro" || true
 fi
