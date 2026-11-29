@@ -132,7 +132,7 @@ Backing Snapshot(){
  b.size=mem->size;std::memcpy(&b.va,(char*)mem->va+24,8);}
  return b;
 }
-void Expect(const Backing& b,bool require,uint32_t slm,uint32_t bytes){expected=b;require_backing=require;expected_slm=(slm+15)&~15u;code_bytes=bytes;expect_ready=true;}
+void Expect(const Backing& b,bool require,uint32_t slm,uint32_t bytes){expected=b;require_backing=require;matched=false;copied_code=0;expected_slm=(slm+15)&~15u;code_bytes=bytes;expect_ready=true;}
 bool Matched(){return matched&&Good();}
 size_t NativeCode(const void** out){*out=code_copy;return copied_code;}
 const uint32_t* Qmd(){return qmd_copy;}
@@ -144,12 +144,13 @@ static const uint32_t* Resolve(uint64_t va,uint64_t bytes){
    return (const uint32_t*)(uintptr_t)(m.cpu+va-m.gpu);
  Fault(30);return nullptr;
 }
-static uint64_t seen_addr,seen_tpc;
-static uint32_t compute_subchannel=~0u;
-static uint32_t pending_op,pending_method,pending_sub,pending_count;
-static bool DispatchMethod(uint32_t method,uint32_t value,uint32_t sub){
- if(method==0){if((value&0xffff)==0xc6c0)compute_subchannel=sub;return true;}
- if(sub!=compute_subchannel)return true;
+struct Channel { bool used;uint32_t fd;uint64_t addr,tpc;uint32_t sub=~0u,op,method,pending_sub,count; };
+static Channel channels[8];
+static std::atomic_flag parsing=ATOMIC_FLAG_INIT;
+static bool DispatchMethod(uint32_t method,uint32_t value,uint32_t sub,Channel* current){
+ auto& seen_addr=current->addr;auto& seen_tpc=current->tpc;auto& compute_subchannel=current->sub;
+ if(method==0){if((value&0xffff)==0xc6c0)compute_subchannel=sub;else if(compute_subchannel==sub)compute_subchannel=~0u;return true;}
+ if(sub!=compute_subchannel){if(expect_ready&&method==0x2b4){Fault(47);return false;}return true;}
  if(method==0x790)seen_addr=(seen_addr&0xffffffffu)|(uint64_t(value)<<32);
  if(method==0x794)seen_addr=(seen_addr&0xffffffff00000000ull)|value;
  if(method==0x2e4)seen_tpc=(seen_tpc&0xffffffffu)|(uint64_t(value)<<32);
@@ -171,29 +172,38 @@ static bool DispatchMethod(uint32_t method,uint32_t value,uint32_t sub){
  }
  return Good();
 }
-bool BeforeSubmit(uint32_t request,const void*,const void* entries,size_t bytes){
+bool BeforeSubmit(uint32_t request,const void* control,const void* entries,size_t bytes,uint32_t fd){
  if(!active.load(std::memory_order_relaxed))return true;
  if(!Good())return false;
  if(request!=0xc018481b){Fault(32);return false;}
- if(!entries||bytes%8||bytes>512*8){Fault(33);return false;}
+ if(!control||!entries||!bytes||bytes%8||bytes>512*8){Fault(33);return false;}
+ uint32_t count=0;std::memcpy(&count,(const char*)control+8,4);if(count!=bytes/8){Fault(33);return false;}
+ Channel* current=nullptr;
+ if(parsing.test_and_set(std::memory_order_acquire)){Fault(46);return false;}
+ struct ParseExit {~ParseExit(){parsing.clear(std::memory_order_release);}} parse_exit;
+ {Guard g;for(auto& c:channels)if(c.used&&c.fd==fd){current=&c;break;}
+ if(!current)for(auto& c:channels)if(!c.used){c.used=true;c.fd=fd;current=&c;break;}}
+ if(!current){Fault(45);return false;}
+ auto& pending_op=current->op;auto& pending_method=current->method;auto& pending_sub=current->pending_sub;auto& pending_count=current->count;
+ auto& seen_addr=current->addr;
  auto e=(const uint32_t*)entries;
  for(size_t i=0;i<bytes/4;i+=2){
    uint64_t va=uint64_t(e[i]&~3u)|(uint64_t(e[i+1]&0xff)<<32);
    uint32_t count=(e[i+1]>>10)&0x1fffff;auto p=Resolve(va,uint64_t(count)*4);if(!p)return false;
    for(uint32_t j=0;j<count;++j){uint32_t w=p[j];
-     if(pending_count){if(!DispatchMethod(pending_method,w,pending_sub))return false;
+     if(pending_count){if(!DispatchMethod(pending_method,w,pending_sub,current))return false;
        --pending_count;if(pending_op==1||pending_op==5){
          // op 5 increments exactly once, then becomes non-incrementing.
          if(pending_op==1)pending_method+=4;else{pending_method+=4;pending_op=3;}
        }continue;}
      if(!w)continue;uint32_t op=w>>29,method=(w&0x1fff)*4,sub=(w>>13)&7,n=(w>>16)&0x1fff;
-     if(op==4){if(!DispatchMethod(method,n,sub))return false;continue;}
+     if(op==4){if(!DispatchMethod(method,n,sub,current))return false;continue;}
      if(op!=1&&op!=3&&op!=5){Fault(34);return false;}
      pending_op=op;pending_method=method;pending_sub=sub;pending_count=n;
    }
  }
  if(pending_count){Fault(39);return false;}
- {Guard g;++stats.submits;EventLocked(5,bytes,seen_addr,seen_tpc,0);}return Good();
+ {Guard g;++stats.submits;EventLocked(5,bytes,fd,seen_addr,0);}return Good();
 }
-void AfterSubmit(uint32_t result){if(active.load(std::memory_order_relaxed)&&result)Fault(35);}
+void AfterSubmit(uint32_t result){if(active.load(std::memory_order_relaxed)){Guard g;EventLocked(8,result,0,0,result);if(result)Fault(35);}}
 }

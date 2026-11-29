@@ -20,7 +20,7 @@ void Expect(const Backing& b, bool require_slm,uint32_t native_slm,uint32_t code
 bool Matched();
 size_t NativeCode(const void** out);
 const uint32_t* Qmd();
-bool BeforeSubmit(uint32_t request,const void* control,const void* entries,size_t bytes);
+bool BeforeSubmit(uint32_t request,const void* control,const void* entries,size_t bytes,uint32_t fd=0);
 void AfterSubmit(uint32_t result);
 // Public for host tests; not a native allocation proof.
 bool Admit(uint64_t bytes);
