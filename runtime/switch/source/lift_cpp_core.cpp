@@ -1,5 +1,6 @@
 // Derived from T1111 validated core; decoder and corpus pinned by tests/t1122/build.py.
 #include "lift_cpp_core_model.h"
+#include "lift_cpp_ordered_access.h"
 extern "C" uint64_t lift_cpp_core_605120(uint64_t *s, unsigned char *ctx, unsigned char *m) {
 uint64_t a=0,b=0,r=0; bool z=false,c=false,n=false,v=false;
 L_605120:; COVER(0); // XOR R8L, R8L
@@ -46,7 +47,7 @@ s[23]=(s[11]&0xffffffffull)&0xffffffffull;
 L_605141:; COVER(9); // JA .+9
 if(!c&&!z) goto L_60514c;
 L_605143:; COVER(10); // MOV ESI, [RAX]
-s[23]=rd(m,((s[19]&UINT64_MAX)+uint64_t(int64_t(0))),4)&0xffffffffull;
+s[23]=rd_site<0x605143>(m,((s[19]&UINT64_MAX)+uint64_t(int64_t(0))),4)&0xffffffffull;
 L_605145:; COVER(11); // MOV ECX, EDX
 s[21]=(s[22]&0xffffffffull)&0xffffffffull;
 L_605147:; COVER(12); // SHL ESI, CL
@@ -61,7 +62,7 @@ r=(a|b)&0xffffffffull;z=!r;n=(r>>31)&1;
 c=false;v=false;
 s[23]=r&0xffffffffull;
 L_60514c:; COVER(14); // MOV RCX, [RSP+Reg(0)-0x58]
-s[21]=rd(m,((s[26]&UINT64_MAX)+uint64_t(int64_t(-88))),8)&UINT64_MAX;
+s[21]=rd_site<0x60514c>(m,((s[26]&UINT64_MAX)+uint64_t(int64_t(-88))),8)&UINT64_MAX;
 L_605151:; COVER(15); // AND ESI, EBP
 a=(s[23]&0xffffffffull);
 b=(s[25]&0xffffffffull);
@@ -71,7 +72,7 @@ s[23]=r&0xffffffffull;
 L_605153:; COVER(16); // MOV EBX, EBP
 s[20]=(s[25]&0xffffffffull)&0xffffffffull;
 L_605155:; COVER(17); // MOVZX EBP, [RCX+RSI]
-s[25]=rd(m,((s[21]&UINT64_MAX)+((s[23]&UINT64_MAX)*1)+uint64_t(int64_t(0))),1)&0xffffffffull;
+s[25]=rd_site<0x605155>(m,((s[21]&UINT64_MAX)+((s[23]&UINT64_MAX)*1)+uint64_t(int64_t(0))),1)&0xffffffffull;
 L_605159:; COVER(18); // MOV ESI, EBP
 s[23]=(s[25]&0xffffffffull)&0xffffffffull;
 L_60515b:; COVER(19); // AND ESI, 0xf
@@ -97,7 +98,7 @@ s[21]=r&0xffffffffull;
 L_605166:; COVER(23); // JBE .+40
 if(c||z) goto L_605190;
 L_605168:; COVER(24); // MOV R11L, [RAX]
-s[11]=rd(m,((s[19]&UINT64_MAX)+uint64_t(int64_t(0))),4)&0xffffffffull;
+s[11]=rd_site<0x605168>(m,((s[19]&UINT64_MAX)+uint64_t(int64_t(0))),4)&0xffffffffull;
 L_60516b:; COVER(25); // ADD EDX, 0x20
 a=(s[22]&0xffffffffull);
 b=uint64_t(int64_t(32));
@@ -159,7 +160,7 @@ if(z) goto L_6052f7;
 L_6051a0:; COVER(37); // LEA RCX, [RIP+0x1738e27]
 s[21]=(0x6051a7ull+uint64_t(int64_t(24350247)))&UINT64_MAX;
 L_6051a7:; COVER(38); // MOVZX EDI, [RBP+RCX]
-s[24]=rd(m,((s[25]&UINT64_MAX)+((s[21]&UINT64_MAX)*1)+uint64_t(int64_t(0))),1)&0xffffffffull;
+s[24]=rd_site<0x6051a7>(m,((s[25]&UINT64_MAX)+((s[21]&UINT64_MAX)*1)+uint64_t(int64_t(0))),1)&0xffffffffull;
 L_6051ac:; COVER(39); // ADD EDI, R13L
 a=(s[24]&0xffffffffull);
 b=(s[13]&0xffffffffull);
@@ -178,7 +179,7 @@ if(!c&&!z) goto L_605330;
 L_6051b8:; COVER(42); // LEA RCX, [RIP+0x1738e01]
 s[21]=(0x6051bfull+uint64_t(int64_t(24350209)))&UINT64_MAX;
 L_6051bf:; COVER(43); // MOVZX R10L, [RBP+RCX]
-s[10]=rd(m,((s[25]&UINT64_MAX)+((s[21]&UINT64_MAX)*1)+uint64_t(int64_t(0))),1)&0xffffffffull;
+s[10]=rd_site<0x6051bf>(m,((s[25]&UINT64_MAX)+((s[21]&UINT64_MAX)*1)+uint64_t(int64_t(0))),1)&0xffffffffull;
 L_6051c5:; COVER(44); // CMP EDX, 0xa
 a=(s[22]&0xffffffffull);
 b=uint64_t(int64_t(10));
@@ -190,7 +191,7 @@ s[23]=(s[11]&0xffffffffull)&0xffffffffull;
 L_6051cb:; COVER(46); // JA .+9
 if(!c&&!z) goto L_6051d6;
 L_6051cd:; COVER(47); // MOV ESI, [RAX]
-s[23]=rd(m,((s[19]&UINT64_MAX)+uint64_t(int64_t(0))),4)&0xffffffffull;
+s[23]=rd_site<0x6051cd>(m,((s[19]&UINT64_MAX)+uint64_t(int64_t(0))),4)&0xffffffffull;
 L_6051cf:; COVER(48); // MOV ECX, EDX
 s[21]=(s[22]&0xffffffffull)&0xffffffffull;
 L_6051d1:; COVER(49); // SHL ESI, CL
@@ -254,7 +255,7 @@ if(c) goto L_60521c;
 L_6051f5:; COVER(62); // JMP .+166
 goto L_6052a0;
 L_605200:; COVER(63); // MOV R11L, [RAX]
-s[11]=rd(m,((s[19]&UINT64_MAX)+uint64_t(int64_t(0))),4)&0xffffffffull;
+s[11]=rd_site<0x605200>(m,((s[19]&UINT64_MAX)+uint64_t(int64_t(0))),4)&0xffffffffull;
 L_605203:; COVER(64); // MOV ECX, ESI
 s[21]=(s[23]&0xffffffffull)&0xffffffffull;
 L_605205:; COVER(65); // ADD RAX, 0x4
@@ -306,7 +307,7 @@ c=false;v=false;
 L_60521e:; COVER(73); // JNE .+12
 if(!z) goto L_60522c;
 L_605220:; COVER(74); // MOV R11L, [RAX]
-s[11]=rd(m,((s[19]&UINT64_MAX)+uint64_t(int64_t(0))),4)&0xffffffffull;
+s[11]=rd_site<0x605220>(m,((s[19]&UINT64_MAX)+uint64_t(int64_t(0))),4)&0xffffffffull;
 L_605223:; COVER(75); // ADD RAX, 0x4
 a=(s[19]&UINT64_MAX);
 b=uint64_t(int64_t(4));
@@ -379,15 +380,15 @@ r=(a+b)&0xffffffffull;z=!r;n=(r>>31)&1;
 v=((~(a^b)&(a^r))>>31)&1;
 s[24]=r&0xffffffffull;
 L_605251:; COVER(90); // MOVZX ECX, [RCX+RBP]
-s[21]=rd(m,((s[21]&UINT64_MAX)+((s[25]&UINT64_MAX)*1)+uint64_t(int64_t(0))),1)&0xffffffffull;
+s[21]=rd_site<0x605251>(m,((s[21]&UINT64_MAX)+((s[25]&UINT64_MAX)*1)+uint64_t(int64_t(0))),1)&0xffffffffull;
 L_605255:; COVER(91); // MOV RBP, [RSP+Reg(0)-0x60]
-s[25]=rd(m,((s[26]&UINT64_MAX)+uint64_t(int64_t(-96))),8)&UINT64_MAX;
+s[25]=rd_site<0x605255>(m,((s[26]&UINT64_MAX)+uint64_t(int64_t(-96))),8)&UINT64_MAX;
 L_60525a:; COVER(92); // MOV R13L, EDI
 s[13]=(s[24]&0xffffffffull)&0xffffffffull;
 L_60525d:; COVER(93); // MOVZX EBP, [RBP+2*RCX]
-s[25]=rd(m,((s[25]&UINT64_MAX)+((s[21]&UINT64_MAX)*2)+uint64_t(int64_t(0))),2)&0xffffffffull;
+s[25]=rd_site<0x60525d>(m,((s[25]&UINT64_MAX)+((s[21]&UINT64_MAX)*2)+uint64_t(int64_t(0))),2)&0xffffffffull;
 L_605262:; COVER(94); // MOV ECX, [RSP+Reg(0)-0x7c]
-s[21]=rd(m,((s[26]&UINT64_MAX)+uint64_t(int64_t(-124))),4)&0xffffffffull;
+s[21]=rd_site<0x605262>(m,((s[26]&UINT64_MAX)+uint64_t(int64_t(-124))),4)&0xffffffffull;
 L_605266:; COVER(95); // IMUL EBP, ESI
 a=(s[25]&0xffffffffull);
 b=(s[23]&0xffffffffull);
@@ -411,7 +412,7 @@ b=uint64_t(int64_t(7));
 b&=31;r=a; if(b){r=(a>>b)&0xffffffffull;c=((a>>(b-1))&1);n=(r>>31)&1;z=!r;v=((a>>31)&1);}
 s[25]=r&0xffffffffull;
 L_605271:; COVER(99); // MOV [R12+Reg(0)], BP
-wr(m,((s[12]&UINT64_MAX)+uint64_t(int64_t(0))),2,(s[25]&0xffffull));
+wr_site<0x605271>(m,((s[12]&UINT64_MAX)+uint64_t(int64_t(0))),2,(s[25]&0xffffull));
 L_605276:; COVER(100); // ADD R12, 0x2
 a=(s[12]&UINT64_MAX);
 b=uint64_t(int64_t(2));
@@ -460,7 +461,7 @@ v=(((a^b)&(a^r))>>31)&1;
 L_6052aa:; COVER(114); // JAE .+25
 if(!c) goto L_6052c5;
 L_6052ac:; COVER(115); // MOV R11L, [RAX]
-s[11]=rd(m,((s[19]&UINT64_MAX)+uint64_t(int64_t(0))),4)&0xffffffffull;
+s[11]=rd_site<0x6052ac>(m,((s[19]&UINT64_MAX)+uint64_t(int64_t(0))),4)&0xffffffffull;
 L_6052af:; COVER(116); // PREFETCHT0 [RAX+0x400]
 L_6052b6:; COVER(117); // MOV ECX, EDX
 s[21]=(s[22]&0xffffffffull)&0xffffffffull;
@@ -555,7 +556,7 @@ v=(((a^b)&(a^r))>>31)&1;
 L_6052fd:; COVER(139); // JA .+24
 if(!c&&!z) goto L_605317;
 L_6052ff:; COVER(140); // MOV ESI, [RAX]
-s[23]=rd(m,((s[19]&UINT64_MAX)+uint64_t(int64_t(0))),4)&0xffffffffull;
+s[23]=rd_site<0x6052ff>(m,((s[19]&UINT64_MAX)+uint64_t(int64_t(0))),4)&0xffffffffull;
 L_605301:; COVER(141); // PREFETCHT0 [RAX+0x400]
 L_605308:; COVER(142); // MOV ECX, EDX
 s[21]=(s[22]&0xffffffffull)&0xffffffffull;
@@ -685,14 +686,14 @@ c=r<a;
 v=((~(a^b)&(a^r))>>31)&1;
 s[23]=r&0xffffffffull;
 L_60536b:; COVER(169); // MOV RDI, [RSP+Reg(0)+0x898]
-s[24]=rd(m,((s[26]&UINT64_MAX)+uint64_t(int64_t(2200))),8)&UINT64_MAX;
+s[24]=rd_site<0x60536b>(m,((s[26]&UINT64_MAX)+uint64_t(int64_t(2200))),8)&UINT64_MAX;
 L_605373:; COVER(170); // SHL ESI, 0xd
 a=(s[23]&0xffffffffull);
 b=uint64_t(int64_t(13));
 b&=31;r=a; if(b){r=(a<<b)&0xffffffffull;c=((a>>(32-b))&1);n=(r>>31)&1;z=!r;v=(n!=c);}
 s[23]=r&0xffffffffull;
 L_605376:; COVER(171); // MOV EDI, [RDI+4*RCX]
-s[24]=rd(m,((s[24]&UINT64_MAX)+((s[21]&UINT64_MAX)*4)+uint64_t(int64_t(0))),4)&0xffffffffull;
+s[24]=rd_site<0x605376>(m,((s[24]&UINT64_MAX)+((s[21]&UINT64_MAX)*4)+uint64_t(int64_t(0))),4)&0xffffffffull;
 L_605379:; COVER(172); // AND EDI, EBX
 a=(s[24]&0xffffffffull);
 b=(s[20]&0xffffffffull);
@@ -700,7 +701,7 @@ r=(a&b)&0xffffffffull;z=!r;n=(r>>31)&1;
 c=false;v=false;
 s[24]=r&0xffffffffull;
 L_60537b:; COVER(173); // MOV RBX, [RSP+Reg(0)-0x68]
-s[20]=rd(m,((s[26]&UINT64_MAX)+uint64_t(int64_t(-104))),8)&UINT64_MAX;
+s[20]=rd_site<0x60537b>(m,((s[26]&UINT64_MAX)+uint64_t(int64_t(-104))),8)&UINT64_MAX;
 L_605380:; COVER(174); // OR ESI, EDI
 a=(s[23]&0xffffffffull);
 b=(s[24]&0xffffffffull);
@@ -708,7 +709,7 @@ r=(a|b)&0xffffffffull;z=!r;n=(r>>31)&1;
 c=false;v=false;
 s[23]=r&0xffffffffull;
 L_605382:; COVER(175); // MOVZX EDI, [RSP+Reg(0)+0x8a0]
-s[24]=rd(m,((s[26]&UINT64_MAX)+uint64_t(int64_t(2208))),2)&0xffffffffull;
+s[24]=rd_site<0x605382>(m,((s[26]&UINT64_MAX)+uint64_t(int64_t(2208))),2)&0xffffffffull;
 L_60538a:; COVER(176); // OR ESI, EDI
 a=(s[23]&0xffffffffull);
 b=(s[24]&0xffffffffull);
@@ -716,9 +717,9 @@ r=(a|b)&0xffffffffull;z=!r;n=(r>>31)&1;
 c=false;v=false;
 s[23]=r&0xffffffffull;
 L_60538c:; COVER(177); // MOV [RBX+2*RCX], SI
-wr(m,((s[20]&UINT64_MAX)+((s[21]&UINT64_MAX)*2)+uint64_t(int64_t(0))),2,(s[23]&0xffffull));
+wr_site<0x60538c>(m,((s[20]&UINT64_MAX)+((s[21]&UINT64_MAX)*2)+uint64_t(int64_t(0))),2,(s[23]&0xffffull));
 L_605390:; COVER(178); // MOV [R15], R8L
-wr(m,((s[15]&UINT64_MAX)+uint64_t(int64_t(0))),4,(s[8]&0xffffffffull));
+wr_site<0x605390>(m,((s[15]&UINT64_MAX)+uint64_t(int64_t(0))),4,(s[8]&0xffffffffull));
 L_605393:; COVER(179); // SHR R8, 0x20
 a=(s[8]&UINT64_MAX);
 b=uint64_t(int64_t(32));
@@ -727,7 +728,7 @@ s[8]=r&UINT64_MAX;
 L_605397:; COVER(180); // LEA ESI, [R9-0x1]
 s[23]=((s[9]&UINT64_MAX)+uint64_t(int64_t(-1)))&0xffffffffull;
 L_60539b:; COVER(181); // MOV [R15+0x4], R8L
-wr(m,((s[15]&UINT64_MAX)+uint64_t(int64_t(4))),4,(s[8]&0xffffffffull));
+wr_site<0x60539b>(m,((s[15]&UINT64_MAX)+uint64_t(int64_t(4))),4,(s[8]&0xffffffffull));
 L_60539f:; COVER(182); // ADD R15, 0x8
 a=(s[15]&UINT64_MAX);
 b=uint64_t(int64_t(8));
