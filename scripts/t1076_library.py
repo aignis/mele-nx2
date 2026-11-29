@@ -28,6 +28,11 @@ tree = O / 'tree'
 sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
 assert shutil.disk_usage('/mnt/c').free > 20 * 1024 ** 3, 'C: below 20 GiB'
 
+subprocess.run([sys.executable, str(R / 'tests/t1125/correlation.py')], check=True)
+subprocess.run(['g++', '-std=c++17', '-O2', '-I', str(R / 'renderer/switch_videocore/diagnostics'),
+                str(R / 'tests/t1125/dispatch.cpp'), '-o', str(O / 'dispatch_test')], check=True)
+subprocess.run([str(O / 'dispatch_test')], check=True)
+
 # 1. host regression first: never build a library on a failing ring
 for variant, flags in (('ring_test', []), ('ring_test_tsan', ['-g', '-fsanitize=thread'])):
     subprocess.run(['g++', '-std=c++17', '-O1', '-Wall', '-Wextra', '-pthread', *flags, '-I',
@@ -98,8 +103,14 @@ assert 'T1076Op' in syms and 'T1076RenderEnd' in syms and 'T1076Draw' in syms
 base_members = json.loads((P / 'receipt.json').read_text())['members']
 changed = sorted(k for k in members if base_members.get(k) != members[k])
 assert set(changed) == {n for n, _ in jobs}, (changed, [n for n, _ in jobs])
+nro90 = json.loads(Path('/mnt/v/masseffect/me1-sw2/out/t1098/input-receipt.json').read_text())
+assert nro90['source_commit'].startswith('236bec68')
+assert set(members) == set(nro90['members'])
+assert {n for n,h in members.items() if h != nro90['members'][n]} == set(changed)
 receipt = dict(
-    task='T1076+T1089', source_commit=subprocess.run(['git', '-C', str(R), 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip(), base_commit='b1aba42c', base_library_sha256=sha(base_lib), library_sha256=sha(lib),
+    nro90_input=nro90['source_commit'], nro90_library_sha256=nro90['library_sha256'],
+    nro90_changed_members=changed, isolation_file='sdmc:/switch/me1-dispatch-isolate.enable',
+    task='T1125', source_commit=subprocess.run(['git', '-C', str(R), 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip(), base_commit='b1aba42c', base_library_sha256=sha(base_lib), library_sha256=sha(lib),
     rebuilt=[n for n, _ in jobs], delta=delta, members=members,
     new_files={d: sha(tree / d) for d in delta},
     default_off=True, enable_file='sdmc:/switch/me1-breadcrumbs.enable',

@@ -57,10 +57,25 @@ void T1076Emit(Scheduler& s, T1076::Op& op) {
 }
 } // namespace
 
-void T1076Op(Scheduler& s, uint32_t kind, uint64_t cs, const uint32_t* dim, const void* infos, unsigned n) {
+bool T1125Enabled(Scheduler& s) {
+    if (!T1076Claim(s)) return false;
+    static const bool enabled = [] {
+        struct stat st{};
+        const bool found = ::stat("sdmc:/switch/me1-dispatch-isolate.enable", &st) == 0;
+        if (lift_overlay_log) lift_overlay_log("T1125_ISOLATION enabled=%u", unsigned(found));
+        return found;
+    }();
+    return enabled;
+}
+
+void T1076Op(Scheduler& s, uint32_t kind, uint64_t cs, const uint32_t* dim, const void* infos, unsigned n, const uint32_t* ud, const uint8_t* offsets) {
     if (!T1076Claim(s)) return;
     T1076::Op op{};
     op.kind = kind; op.cs = cs;
+    if (cs == T1125::Target && ud && offsets) {
+        op.ud0 = ud[0];
+        std::memcpy(op.offsets, offsets, sizeof(op.offsets));
+    }
     if (dim) { op.dim[0] = dim[0]; op.dim[1] = dim[1]; op.dim[2] = dim[2]; }
     if (infos) T1076Collect(op.res, op.nres, infos, n);
     T1076Emit(s, op);
@@ -107,21 +122,31 @@ def patch_rasterizer(path):
     t, tail = full[:split], full[split:]
     t = sub1(t, 'namespace Vulkan { class Scheduler; void T577Mark(Scheduler&, uint64_t, uint64_t); void T577Draw(Scheduler&,uint64_t); }',
              'namespace Vulkan { class Scheduler; void T577Mark(Scheduler&, uint64_t, uint64_t); void T577Draw(Scheduler&,uint64_t); '
-             'void T1076Op(Scheduler&, uint32_t, uint64_t, const uint32_t*, const void*, unsigned); '
+             'void T1076Op(Scheduler&, uint32_t, uint64_t, const uint32_t*, const void*, unsigned, const uint32_t*, const uint8_t*); '
              'void T1076Draw(Scheduler&, uint64_t, const void*, unsigned); }')
     # The file holds a Switch half and a host half; only the Switch half is patched.
     disp = ('    cmdbuf.dispatch(cs_program.dim_x, cs_program.dim_y, cs_program.dim_z);\n'
             '    if (T487::Active()) T487::EndCompute(scheduler);\n'
             '    T577Mark(scheduler,0,pipeline->GetStage(Shader::LogicalStage::Compute).pgm_hash);\n')
     t = sub1(t, disp, disp + '    { const uint32_t d1076[3] = {cs_program.dim_x, cs_program.dim_y, cs_program.dim_z}; '
-                             'T1076Op(scheduler, 1, pipeline->GetStage(Shader::LogicalStage::Compute).pgm_hash, d1076, buffer_infos.data(), unsigned(buffer_infos.size())); }\n')
+                             'T1076Op(scheduler, 1, pipeline->GetStage(Shader::LogicalStage::Compute).pgm_hash, d1076, buffer_infos.data(), unsigned(buffer_infos.size()), push_data.ud_regs.data(), push_data.buf_offsets.data()); }\n')
     ind = ('    cmdbuf.dispatchIndirect(buffer->Handle(), base);\n'
            '    if (T487::Active()) T487::EndCompute(scheduler);\n'
            '    T577Mark(scheduler,0,pipeline->GetStage(Shader::LogicalStage::Compute).pgm_hash);\n')
     t = sub1(t, ind, ind + '    { const uint32_t d1076[3] = {uint32_t(size), uint32_t(base), 0}; '
-                           'T1076Op(scheduler, 2, pipeline->GetStage(Shader::LogicalStage::Compute).pgm_hash, d1076, buffer_infos.data(), unsigned(buffer_infos.size())); }\n')
+                           'T1076Op(scheduler, 2, pipeline->GetStage(Shader::LogicalStage::Compute).pgm_hash, d1076, buffer_infos.data(), unsigned(buffer_infos.size()), nullptr, nullptr); }\n')
     t = regex_sub(t, r'^(\s*)T577Draw\(scheduler,(.*)\);$',
                   r'\1{ const uint64_t h1076 = \2; T577Draw(scheduler,h1076); T1076Draw(scheduler,h1076,buffer_infos.data(),unsigned(buffer_infos.size())); }', 3)
+    t = '#include "t1125_dispatch.h"\n' + t
+    t = t.replace('void T1076Draw(Scheduler&,', 'bool T1125Enabled(Scheduler&); void T1076Draw(Scheduler&,', 1)
+    start = t.index('    if (!BindResources(pipeline))', t.index('void Rasterizer::DispatchDirect()'))
+    end = t.index('    ResetBindings();', start) + len('    ResetBindings();')
+    body = t[start:end]
+    assert body.count('cmdbuf.dispatch(') == 1 and body.count('T1076Op(') == 1
+    t = (t[:start] + '    T1125::Dispatch(cs.pgm_hash == T1125::Target && T1125Enabled(scheduler),\n'
+         '        [&] { scheduler.Finish(); }, [&] {\n' +
+         '\n'.join('        ' + line if line else '' for line in body.splitlines()) +
+         '\n        });' + t[end:])
     path.write_text(t + tail)
 
 
@@ -134,6 +159,12 @@ def patch_diag(path):
     j = t.index('\n', i)
     line_end = j
     t = t[:line_end] + '\n T1076::Dump(T1076::g_ring,[&](const char* text,int n){if(n>0 && used+size_t(n)<=sizeof batch){memcpy(batch+used,text,n);used+=n;}});' + t[line_end:]
+    t = sub1(t, '#include "t1076_breadcrumbs.h"', '#include "t1076_breadcrumbs.h"\n#include "t1125_dispatch.h"')
+    t = sub1(t, 'static char batch[65536]', 'static char batch[65536 + T1076::WindowRows * 704]')
+    anchor = ' T1076::Dump(T1076::g_ring,'
+    t = sub1(t, anchor, ' const auto progress1125 = T1125::progress.load(std::memory_order_acquire);\n'
+             ' emit(snprintf(line,sizeof line,"T1125_ISOLATION ordinal=%llu phase=%s cs=d0b46c74\\n",'
+             '(unsigned long long)(progress1125 >> 2), T1125::Name(progress1125)));\n' + anchor)
     path.write_text(t)
 
 
@@ -142,6 +173,7 @@ def generate(tree, repo):
     repo = Path(repo)
     d = repo / 'renderer/switch_videocore/diagnostics'
     shutil.copy2(d / 't1076_breadcrumbs.h', tree / 't1076_breadcrumbs.h')
+    shutil.copy2(d / 't1125_dispatch.h', tree / 't1125_dispatch.h')
     shutil.copy2(d / 't1076_vk.h', tree / 't1076_vk.h')
     patch_scheduler(tree / 'video_core/renderer_vulkan/vk_scheduler.cpp')
     patch_rasterizer(tree / 'video_core/renderer_vulkan/vk_rasterizer.cpp')
