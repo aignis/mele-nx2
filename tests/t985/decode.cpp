@@ -12,6 +12,7 @@ int main(int argc,char**argv) {try {
  std::ifstream f(argv[2],std::ios::binary);
  std::vector<u8> data{std::istreambuf_iterator<char>(f),{}};
  Serialization::Archive ar{std::vector<u8>(data)}, encoded;
+ const auto input_begin=ar.CurrPtr();
  Serialization::Reader rd{ar}; Serialization::Writer wr{encoded};
  u32 version;rd.Read(version);if(version!=478)throw std::runtime_error("serializer must be478");wr.Write(version);
  if(std::string(argv[1])=="meta") {
@@ -33,8 +34,14 @@ int main(int argc,char**argv) {try {
   else throw std::runtime_error("pipeline kind");
   std::cout<<"]}"<<std::endl;
  }
+ // Writer478 can reserve one byte beyond its final cursor. Accept only its exact
+ // reconstructed allocation, contents AND consumed length; never strip padding.
+ const auto input_end=ar.CurrPtr();
+ const auto output_end=encoded.CurrPtr();
  auto roundtrip=encoded.TakeOff();
- if(!ar.IsEoS()||roundtrip!=data) {
+ const size_t written=output_end-roundtrip.data();
+ // Archive does not expose its base; preserve it before parsing instead.
+ if(size_t(input_end-input_begin)!=written||roundtrip!=data) {
   std::cerr<<"roundtrip sizes input="<<data.size()<<" output="<<roundtrip.size()<<" eof="<<ar.IsEoS()<<" differences:";
   unsigned count=0;for(size_t i=0;i<std::min(data.size(),roundtrip.size());++i)if(data[i]!=roundtrip[i]){if(count++<16)std::cerr<<" "<<i<<":"<<unsigned(data[i])<<"->"<<unsigned(roundtrip[i]);}
   std::cerr<<" count="<<count<<std::endl;throw std::runtime_error("serializer roundtrip mismatch");
