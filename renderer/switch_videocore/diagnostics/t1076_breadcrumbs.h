@@ -185,7 +185,7 @@ public:
 
 // One line per row. `tag` is a short role name (confirmed / window / tail_unordered).
 inline int FormatRow(char* out, size_t cap, const char* tag, const Recorder& rec, uint32_t seq) {
-    Op op;
+    Op op{};
     uint64_t ns = 0;
     uint32_t found = 0;
     const auto st = rec.Read(seq, op, ns, &found);

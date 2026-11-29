@@ -28,6 +28,11 @@ tree = O / 'tree'
 sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
 assert shutil.disk_usage('/mnt/c').free > 20 * 1024 ** 3, 'C: below 20 GiB'
 
+subprocess.run([sys.executable, str(R / 'tests/t1125/correlation.py')], check=True)
+subprocess.run(['g++', '-std=c++17', '-O2', '-I', str(R / 'renderer/switch_videocore/diagnostics'),
+                str(R / 'tests/t1125/dispatch.cpp'), '-o', str(O / 'dispatch_test')], check=True)
+subprocess.run([str(O / 'dispatch_test')], check=True)
+
 # 1. host regression first: never build a library on a failing ring
 for variant, flags in (('ring_test', []), ('ring_test_tsan', ['-g', '-fsanitize=thread'])):
     subprocess.run(['g++', '-std=c++17', '-O1', '-Wall', '-Wextra', '-pthread', *flags, '-I',
