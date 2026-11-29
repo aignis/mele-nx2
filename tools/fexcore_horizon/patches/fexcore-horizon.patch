@@ -1903,7 +1903,7 @@ diff -ruN a/FEXCore/Source/Interface/Core/Core.cpp b/FEXCore/Source/Interface/Co
    }
  
    const bool TFSet = Thread->CurrentFrame->State.flags[X86State::RFLAG_TF_RAW_LOC];
-@@ -1032,7 +1052,7 @@
+@@ -1032,14 +1052,24 @@
        }
        Thread->LookupCache->AddBlockMappings(Thread, Entries, Dead->CodePages);
        if (HostCode) {
@@ -1912,7 +1912,24 @@ diff -ruN a/FEXCore/Source/Interface/Core/Core.cpp b/FEXCore/Source/Interface/Co
        }
      }
    }
-@@ -1074,7 +1094,7 @@
+   // Invalidations asked for from here on may have changed the bytes this compilation decodes.
+   const uint64_t InvalidationsBefore = CodeInvalidations.Requests.load(std::memory_order_acquire);
+ 
++#ifdef FEX_HORIZON
++  if (GuestRIP == 0x10000) {
++    LogMan::Msg::MFmt(LogMan::INFO, "TRACE Setup.begin guest={:#x}", GuestRIP);
++  }
++#endif
+   Thread->FrontendDecoder->SetupDecodeInstructionsAtEntry(Thread, GuestRIP, MaxInst);
++#ifdef FEX_HORIZON
++  if (GuestRIP == 0x10000) {
++    LogMan::Msg::MFmt(LogMan::INFO, "TRACE Setup.end guest={:#x}", GuestRIP);
++  }
++#endif
+ 
+   std::optional<ExecutableFileSectionInfo> Region = SyscallHandler->LookupExecutableFileSection(Thread, GuestRIP);
+   std::optional<DiskCache::CodeHitData> Hit;
+@@ -1074,7 +1104,7 @@
  
          Thread->FrontendDecoder->ValidateDisownedOrFree();
          Thread->OpDispatcher->ValidateDisownedOrFree();
@@ -1921,7 +1938,7 @@ diff -ruN a/FEXCore/Source/Interface/Core/Core.cpp b/FEXCore/Source/Interface/Co
        }
      }
      FEXCORE_PROFILE_INSTANT_INCREMENT(Thread, AccumulatedDiskCacheMissCount, 1);
-@@ -1086,10 +1106,10 @@
+@@ -1086,10 +1116,10 @@
    auto [CompiledCode, DebugData, StartAddr, Length, NeedsAddGuestCodeRanges] = CompileCode(Thread, GuestRIP, MaxInst);
    auto CodePtr = CompiledCode.EntryPoints[GuestRIP];
    if (CodePtr == nullptr) {
@@ -1934,7 +1951,7 @@ diff -ruN a/FEXCore/Source/Interface/Core/Core.cpp b/FEXCore/Source/Interface/Co
    }
  
    if (DiskCacheGuestCodeKey && Hit && DiskCache.IsValidating()) {
-@@ -1221,7 +1241,7 @@
+@@ -1221,7 +1251,7 @@
    Thread->FrontendDecoder->ValidateDisownedOrFree();
    Thread->OpDispatcher->ValidateDisownedOrFree();
  

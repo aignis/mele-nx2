@@ -8,6 +8,7 @@
 // self-modifying code (SMCChecks=none, no write protection), guest page faults, misaligned atomics, more than one guest
 // thread, syscalls, code caching.
 #include "fexhz_harness.h"
+#include "mov_segments.h"
 
 #include <FEXCore/Config/Config.h>
 #include <FEXCore/Core/Context.h>
@@ -225,6 +226,20 @@ extern "C" int fexhz_run_mov(fexhz_log_fn log, void* user, fexhz_result* out) {
   R.stage = 3;
   Logf("guest thread created rip=0x%llx rsp=0x%llx", (unsigned long long)InitialState.rip, (unsigned long long)kStackTop);
 
+  auto& Live = Thread->CurrentFrame->State;
+  MovHarness::InitSegments(Live);
+  if (!MovHarness::ValidSegments(Live)) {
+    Logf("FAIL guest CS setup selector=%#x", unsigned(Live.cs_idx));
+    CTX->DestroyThread(Thread);
+    CTX.reset();
+    FEXCore::Config::Shutdown();
+    LogMan::Throw::UnInstallHandler();
+    LogMan::Msg::UnInstallHandler();
+    free(Window);
+    FEXCore::GuestBase = 0;
+    return 3;
+  }
+  Logf("TRACE CS.ready selector=%#x L=1", unsigned(Live.cs_idx));
   Logf("TRACE ExecuteThread.begin guest=0x%llx", (unsigned long long)InitialState.rip);
   CTX->ExecuteThread(Thread);
   R.stage = 4;
