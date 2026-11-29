@@ -315,7 +315,7 @@ bool PipelineCache::LoadPipelineStage(Serialization::Archive& ar, size_t stage) 
 void PipelineCache::WarmUp() {
     auto& progress=T791::progress;progress={};progress.Emit("identity");
     const char* status="complete";
-    struct Finish { const char*& status; ~Finish(){T791::progress.Emit(status);} } finish{status};
+    struct Finish { const char*& status; int exceptions=std::uncaught_exceptions(); ~Finish(){if(std::uncaught_exceptions()>exceptions){++T791::progress.failed;status="failed_exception";}T791::progress.Emit(status);} } finish{status};
     // All Load*Pipeline constructors create VkPipeline synchronously here.
     // Unsupported/new specializations remain on the existing GetProgram fallback.
     if (!T8::Cache::HasBuild()) { status="uncovered_missing_build"; LOG_WARNING(Render, "Skipping disk WarmUp: missing build_id"); return; }
