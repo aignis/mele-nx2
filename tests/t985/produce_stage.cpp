@@ -16,12 +16,14 @@ extern "C" const char* lift_session_build(){return "bf9c18d44d1ea0764d7712ab34a1
 void require(bool ok,const char* why){if(!ok)throw std::runtime_error(why);}
 std::vector<u8> raw(const char* path){std::ifstream f(path,std::ios::binary);require(bool(f),"open input");return {std::istreambuf_iterator<char>(f),{}};}
 
+static bool coherent_capture;
+static std::string capture_memory,capture_ranges;
 void CorpusRead(u64 address,u64 count,const char* kind){
  require(address&&count&&address<=T8::guest_size&&count<=T8::guest_size-address,"corpus arena range");
- std::ifstream table(std::getenv("T985_RANGES"));u64 guest,size,offset;bool found=false;
+ std::ifstream table(coherent_capture ? capture_ranges.c_str() : std::getenv("T985_RANGES"));u64 guest,size,offset;bool found=false;
  while(table>>guest>>size>>offset){
   if(address<guest||count>size||address-guest>size-count)continue;
-  std::vector<u8> bytes(count);std::ifstream input(std::getenv("T985_CAPTURE"),std::ios::binary);
+  std::vector<u8> bytes(count);std::ifstream input(coherent_capture ? capture_memory.c_str() : std::getenv("T985_CAPTURE"),std::ios::binary);
   const u64 file_offset=offset+address-guest;input.seekg(file_offset);input.read((char*)bytes.data(),count);require(u64(input.gcount())==count,"corpus read truncated");
   for(u64 i=0;i<count;++i)if(T8::Mapped(address+i,1))require(*T8::GuestToHost(address+i,1)==bytes[i],"corpus conflicts with SRT or prior witness");
   memcpy(T8::GuestToHost(address,count),bytes.data(),count);T8::mapped.push_back({address,address+count});
@@ -61,10 +63,24 @@ void PrepareFetchInputs(std::span<const u32> code,Shader::Info& info){
 }
 
 int main(int argc,char** argv){try {
- require(argc==5,"usage: produce-stage profile meta guest-code generation");
+ const bool load_only=argc==4 && std::string(argv[1])=="--coherent-check";
+ coherent_capture=load_only || (argc==4 && std::string(argv[1])=="--coherent");
+ require(coherent_capture || argc==5,"usage: produce-stage profile meta guest-code generation | --coherent prepared generation");
+ std::filesystem::path prepared=coherent_capture?argv[2]:"";
+ std::string profile_path=coherent_capture?(prepared/"profile.raw").string():argv[1];
+ std::string meta_path=coherent_capture?(prepared/"meta478").string():argv[2];
+ std::string code_path=coherent_capture?(prepared/"code.bin").string():argv[3];
+ u64 captured_base=0;
+ if(coherent_capture){
+  require(!std::getenv("T985_CAPTURE")&&!std::getenv("T985_RANGES"),"external corpus prohibited for coherent capture");
+  capture_memory=(prepared/"memory.bin").string();capture_ranges=(prepared/"ranges.tsv").string();
+  std::ifstream base(prepared/"base.txt");require(bool(base>>captured_base),"capture base missing");
+ }
+
  std::vector<u8> profile,meta,key;
- require(T8::Cache::Read(argv[1],profile)&&profile.size()==sizeof(Shader::Profile),"native83 Profile");
- require(T8::Cache::Read(argv[2],meta),"native83 metadata");
+ if(coherent_capture)profile=raw(profile_path.c_str());else require(T8::Cache::Read(profile_path,profile),"native83 Profile read");
+ require(profile.size()==sizeof(Shader::Profile),"destination Profile size");
+ if(coherent_capture)meta=raw(meta_path.c_str());else require(T8::Cache::Read(meta_path,meta),"native83 metadata");
  Shader::Profile target{};memcpy(&target,profile.data(),sizeof(target));
  Serialization::Archive ma{std::move(meta)};const auto* begin=ma.CurrPtr();Serialization::Reader mr{ma};
  u32 mv,bv;u64 ph,idx;mr.Read(mv);mr.Read(bv);mr.Read(ph);mr.Read(idx);
@@ -74,13 +90,18 @@ int main(int argc,char** argv){try {
  Serialization::Archive rebuilt;Serialization::Writer rw{rebuilt};rw.Write(mv);rw.Write(bv);rw.Write(ph);rw.Write(idx);spec.Serialize(rebuilt);saved.Serialize(rebuilt);
  const size_t used=ma.CurrPtr()-begin;const auto* end=rebuilt.CurrPtr();auto exact=rebuilt.TakeOff();auto original=ma.TakeOff();
  require(used==size_t(end-exact.data())&&exact==original,"exact writer478 reconstruction");
- require(saved.pgm_hash==797318503ull||saved.pgm_hash==4291212089ull,"unsupported program; supply a separate witnessed producer case");
+ if(!coherent_capture)require(saved.pgm_hash==797318503ull||saved.pgm_hash==4291212089ull,"unsupported program; supply a separate witnessed producer case");
  require(saved.flattened_ud_buf.size()>=16,"userdata missing");
  T8::guest_size=3584ull*1024*1024;T8::guest_base=(unsigned char*)mmap(nullptr,T8::guest_size,PROT_READ|PROT_WRITE,MAP_PRIVATE|MAP_ANONYMOUS|MAP_NORESERVE,-1,0);
  require(T8::guest_base!=MAP_FAILED,"sparse guest state arena");
+ std::vector<std::pair<u64,u32>> witness;
+ if(coherent_capture){
+  std::ifstream ranges(capture_ranges);u64 address,count,offset;
+  while(ranges>>address>>count>>offset)CorpusRead(address,count,"coherent-return");
+ }else{
  // Only direct UD-pointer SRTs have a complete read witness in the saved flat table.
  const auto& program=saved.srt_info.program;size_t pc=0;u64 cur=0;bool active=false;bool ended=false;
- std::vector<std::pair<u64,u32>> witness;
+
  auto next=[&](){require(pc<program.size(),"truncated SRT");return program[pc++];};
  while(pc<program.size()){
   auto op=Shader::SrtOp(next());
@@ -93,13 +114,15 @@ int main(int argc,char** argv){try {
   else throw std::runtime_error("SRT needs additional pointer-state capture");
  }
  require(ended,"SRT End missing");
- auto bytes=raw(argv[3]);require(!bytes.empty()&&bytes.size()%4==0,"guest code size");std::vector<u32> code(bytes.size()/4);memcpy(code.data(),bytes.data(),bytes.size());
+ }
+ if(load_only){std::cout<<"PASS coherent input load only; no translation or GPU"<<std::endl;return 0;}
+ auto bytes=raw(code_path.c_str());require(!bytes.empty()&&bytes.size()%4==0,"guest code size");std::vector<u32> code(bytes.size()/4);memcpy(code.data(),bytes.data(),bytes.size());
  // Native478 writes the entire persistent object, including unused inline capacity.
  // Clear backing storage before construction so those bytes cannot depend on host stack history.
  alignas(Shader::Info) unsigned char info_storage[sizeof(Shader::Info)]{};
  auto* info_ptr=std::construct_at(reinterpret_cast<Shader::Info*>(info_storage));
  struct InfoGuard {Shader::Info* p;~InfoGuard(){std::destroy_at(p);}} info_guard{info_ptr};
- auto& info=*info_ptr;info.stage=saved.stage;info.l_stage=saved.l_stage;info.pgm_hash=saved.pgm_hash;info.user_data=std::span(saved.flattened_ud_buf.data(),16);info.pgm_base=0;
+ auto& info=*info_ptr;info.stage=saved.stage;info.l_stage=saved.l_stage;info.pgm_hash=saved.pgm_hash;info.user_data=std::span(saved.flattened_ud_buf.data(),16);info.pgm_base=captured_base;
  auto runtime=spec.runtime_info;auto binding=spec.start;Shader::Pools pools;
  PrepareFetchInputs(code,info);
  auto ir=Shader::TranslateProgram(code,pools,info,runtime,target);
@@ -113,7 +136,7 @@ int main(int argc,char** argv){try {
  if(!info.samplers.empty())CheckCanonicalization(info);
  auto canonical=CanonicalInfo(info); Serialization::Archive canonical_ar{std::move(canonical)};generated_meta.Merge(canonical_ar);
 
- std::filesystem::path generation=argv[4];require(!std::filesystem::exists(generation),"fresh generation required");std::filesystem::create_directory(generation);
+ std::filesystem::path generation=coherent_capture?argv[3]:argv[4];require(!std::filesystem::exists(generation),"fresh generation required");std::filesystem::create_directory(generation);
  auto write=[&](const std::string& name,const void* ptr,size_t size){require(T8::Cache::Write(generation/name,ptr,size),"native Write failed");};
  char metaname[64],spvname[64],keyname[64];snprintf(metaname,sizeof(metaname),"0x%016llx.meta",(unsigned long long)ph);snprintf(spvname,sizeof(spvname),"0x%016llx_%llu.spv",(unsigned long long)info.pgm_hash,(unsigned long long)idx);snprintf(keyname,sizeof(keyname),"c_0x%016llx.key",(unsigned long long)ph);
  auto mb=generated_meta.TakeOff();write("profile.bin",&target,sizeof(target));write(metaname,mb.data(),mb.size());write(spvname,spv.data(),spv.size()*4);
