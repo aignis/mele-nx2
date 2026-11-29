@@ -26,7 +26,6 @@
 #include "lift_trace_stats.h"
 #include "lift_diag.h"
 #include "lift_session.h"
-#include "lift_instrumentation.h"
 #include "lift_sync.h"
 #ifdef ME1_AUDIO
 extern void lift_audio_session_sample(uint64_t ms, int final);
@@ -797,7 +796,6 @@ static unsigned g_trace_hle_seen;
 static uint64_t g_nolog_blocks;
 static unsigned g_nolog_hle, g_nolog_n;
 static void nolog_crumb(const char *why, uint64_t block) {
-    if(!lift_instrumentation_full())return;
     g_nolog_hle = lift_hle_calls;
     printf("LIFT_CRUMB n=%u why=%s blocks=%llu hle=%u last=0x%llx shim=%s slot=%d sp=0x%llx tick=%llu\n",
            ++g_nolog_n, why, (unsigned long long)g_nolog_blocks, lift_hle_calls, (unsigned long long)block,
@@ -814,7 +812,7 @@ extern void lift_quota_tick(void);
 extern uint64_t me1_diag_block(uint64_t block);
 #endif
 void lift_diag_block(uint64_t block) {
-    if (!lift_diag_enabled() || !lift_instrumentation_full()) { lift_quota_tick(); return; }
+    if (!lift_diag_enabled()) { lift_quota_tick(); return; }
     int s = me1_current_slot() + 1;
     if (s < 0 || s >= DIAG_SLOTS) s = DIAG_SLOTS - 1;
     __atomic_add_fetch(&g_blocks[s], 1, __ATOMIC_RELAXED);
@@ -850,8 +848,8 @@ static void sampler_main(void *arg) {
     unsigned prev_hle = 0;
     while (__atomic_load_n(&g_sampler_run, __ATOMIC_RELAXED)) {
         { extern void t290_memory_sample(uint64_t) __attribute__((weak));
-          if(lift_instrumentation_full() && t290_memory_sample) t290_memory_sample(armTicksToNs(armGetSystemTick()) / 1000000u); }
-        if (lift_instrumentation_full() && (profile_sec++ % 5u) == 0)
+          if(t290_memory_sample) t290_memory_sample(armTicksToNs(armGetSystemTick()) / 1000000u); }
+        if ((profile_sec++ % 5u) == 0)
             (void)lift_profile_sample(armTicksToNs(armGetSystemTick()) / 1000000u, 0);
 #ifdef ME1_AUDIO
         lift_audio_session_sample(armTicksToNs(armGetSystemTick()) / 1000000u, 0);
@@ -859,7 +857,7 @@ static void sampler_main(void *arg) {
         svcSleepThread(1000000000ll);
         if (!__atomic_load_n(&g_sampler_run, __ATOMIC_RELAXED)) break;
         extern void lift_t633_sample(void); lift_t633_sample();
-        if (!lift_diag_enabled() || !lift_instrumentation_full()) continue;
+        if (!lift_diag_enabled()) continue;
         sec++;
         uint64_t blocks[DIAG_SLOTS], last_blocks[DIAG_SLOTS], total = 0;
         for (int i = 0; i < DIAG_SLOTS; i++) {
