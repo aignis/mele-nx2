@@ -15,10 +15,10 @@ CXXFLAGS_EXTRA="-I$GEN/harness -I$H"
   s="$HO/fexhz_harness.s"
   "$CLANGXX" "${CXXFLAGS_ALL[@]}" -S -o "$s.raw" "$H/fexhz_harness.cpp" || exit 1
   sed -E 's/^([[:space:]]*)mrs[[:space:]]+(x[0-9]+),[[:space:]]*TPIDR_EL0/\1mrs\t\2, TPIDRRO_EL0\n\1ldr\t\2, [\2, #504]/I' "$s.raw" > "$s"
-  "$CLANGXX" --target=aarch64-none-elf "$SW2_CPU" -c -o "$HO/fexhz_harness.o" "$s" ) || { echo "harness compile failed"; exit 1; }
+  "$CLANGXX" --target=aarch64-none-elf "$SW2_CPU" "-fdebug-prefix-map=$OUT=/out" -c -o "$HO/fexhz_harness.o" "$s" ) || { echo "harness compile failed"; exit 1; }
 
 GXX="$A64/bin/aarch64-none-elf-g++"
-GFLAGS=("$SW2_CPU" -mtp=soft -fPIE -O2 -g -Wall -Wextra -ffunction-sections -std=gnu++20 -D__SWITCH__ -D__SWITCH2__
+GFLAGS=("$SW2_CPU" "-ffile-prefix-map=$FEX_SRC=/fex" "-ffile-prefix-map=$HZ_DIR=/hz" "-ffile-prefix-map=$OUT=/out" -mtp=soft -fPIE -O2 -g -Wall -Wextra -ffunction-sections -std=gnu++20 -D__SWITCH__ -D__SWITCH2__
         -isystem "$DEVKITPRO/libounce/include" -isystem "$DEVKITPRO/libnx/include" -isystem "$DEVKITPRO/portlibs/switch2/include"
         -isystem "$DEVKITPRO/portlibs/switch/include" -I"$FEX_SRC/FEXCore/include" -I"$H")
 for f in nro_main kaihen_backend eh_stubs; do

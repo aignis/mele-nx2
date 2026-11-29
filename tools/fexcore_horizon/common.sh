@@ -15,6 +15,8 @@ CLANG="${CLANG:-clang-19}"
 CLANGXX="${CLANGXX:-clang++-19}"
 JOBS="${JOBS:-$(nproc)}"
 
+mkdir -p "$OUT"
+cd "$OUT" # fixed working directory (DWARF comp dir); every other path is absolute
 GEN="$OUT/gen"
 OBJ="$OUT/obj"
 
@@ -36,6 +38,10 @@ TARGET_FLAGS=(
   -ffunction-sections -fdata-sections
   -fwrapv
   -O2 -g1
+  # Reproducibility: no build location in the output (__FILE__ strings, DWARF names, comp dir).
+  "-ffile-prefix-map=$FEX_SRC=/fex"
+  "-ffile-prefix-map=$HZ_DIR=/hz"
+  "-ffile-prefix-map=$OUT=/out"
 )
 SYS_INC=(
   -isystem "$FEX_SRC/Horizon/compat"
