@@ -33,6 +33,11 @@ int main(int argc,char**argv) {try {
   else throw std::runtime_error("pipeline kind");
   std::cout<<"]}"<<std::endl;
  }
- if(!ar.IsEoS()||encoded.TakeOff()!=data) throw std::runtime_error("serializer roundtrip mismatch");
+ auto roundtrip=encoded.TakeOff();
+ if(!ar.IsEoS()||roundtrip!=data) {
+  std::cerr<<"roundtrip sizes input="<<data.size()<<" output="<<roundtrip.size()<<" eof="<<ar.IsEoS()<<" differences:";
+  unsigned count=0;for(size_t i=0;i<std::min(data.size(),roundtrip.size());++i)if(data[i]!=roundtrip[i]){if(count++<16)std::cerr<<" "<<i<<":"<<unsigned(data[i])<<"->"<<unsigned(roundtrip[i]);}
+  std::cerr<<" count="<<count<<std::endl;throw std::runtime_error("serializer roundtrip mismatch");
+ }
  return 0;
  }catch(const std::exception&e){std::cerr<<e.what()<<std::endl;return 1;}}

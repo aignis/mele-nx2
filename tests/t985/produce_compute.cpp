@@ -9,6 +9,7 @@
 #include "shader_recompiler/backend/spirv/emit_spirv.h"
 #include "t8_cache_io.h"
 #include "shader_serializers.inc"
+#include "canonical_sampler.h"
 
 extern "C" const char* lift_session_build(){return "bf9c18d44d1ea0764d7712ab34a10a88";}
 void require(bool ok,const char* why){if(!ok)throw std::runtime_error(why);}
@@ -58,7 +59,9 @@ int main(int argc,char** argv){try {
  Shader::StageSpecialization regenerated(info,runtime,target,spec.start);
  require(regenerated.runtime_info==spec.runtime_info&&regenerated.start==spec.start,"runtime/binding changed");
  require(regenerated.buffers.size()==spec.buffers.size()&&regenerated.images.size()==spec.images.size()&&regenerated.samplers.size()==spec.samplers.size()&&regenerated==spec&&spec==regenerated,"specialization mismatch");
- Serialization::Archive generated_meta;Serialization::Writer mw{generated_meta};mw.Write(mv);mw.Write(bv);mw.Write(ph);mw.Write(idx);regenerated.Serialize(generated_meta);info.Serialize(generated_meta);
+ Serialization::Archive generated_meta;Serialization::Writer mw{generated_meta};mw.Write(mv);mw.Write(bv);mw.Write(ph);mw.Write(idx);regenerated.Serialize(generated_meta);
+ CheckCanonicalization(info);
+ auto canonical=CanonicalInfo(info); Serialization::Archive canonical_ar{std::move(canonical)};generated_meta.Merge(canonical_ar);
  Serialization::Archive generated_key;Serialization::Writer kw{generated_key};kw.Write(kv);kw.Write(kind);kw.Write(ph);
  std::filesystem::path generation=argv[5];require(!std::filesystem::exists(generation),"fresh generation required");std::filesystem::create_directory(generation);
  auto write=[&](const std::string& name,const void* ptr,size_t size){require(T8::Cache::Write(generation/name,ptr,size),"native Write failed");};
