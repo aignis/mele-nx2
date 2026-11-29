@@ -55,47 +55,5 @@ def main():
  assert a.config and a.out and a.config.is_absolute() and a.out.is_absolute()
  c=json.loads(a.config.read_text());plan=prepare(c);a.out.mkdir(parents=True,exist_ok=False);save(a.out/'plan.json',plan)
  if a.plan:print('PREPARED_OFFLINE; no physical execution; 30?150 pending');return
- assert c.get('serial') and c['serial']!='REPLACE_WITH_THOR_SERIAL','explicit device serial required'
- adb=[c.get('adb','adb'),'-s',c['serial']]
- windows_adb=adb[0].lower().endswith('.exe')
- def adbpath(p):
-  return subprocess.check_output(['wslpath','-w',str(p)],text=True).strip() if windows_adb else str(p)
- if windows_adb:assert str(a.out).startswith('/mnt/'),'Windows adb requires output on Windows drive'
- def call(args,timeout=60,check=True):
-  v=subprocess.run(adb+args,capture_output=True,text=True,timeout=timeout)
-  with (a.out/'adb.log').open('a') as f:f.write(json.dumps(dict(args=args,rc=v.returncode,stdout=v.stdout,stderr=v.stderr))+'\n')
-  if check and v.returncode:raise RuntimeError('ADB failed: '+str(args))
-  return v.stdout.strip()
- def shell(s,**kw):return call(['shell',s],**kw)
- assert call(['get-state'])=='device'
- pre=shell("uname -m; getprop ro.product.cpu.abilist; getconf PAGESIZE; df -k /data/local/tmp; cat /proc/meminfo; cat /proc/self/cpuset; cat /proc/self/cgroup; cat /proc/self/status")
- (a.out/'preflight.log').write_text(pre+'\n');assert pre.splitlines()[0]=='aarch64'
- # Fail closed on required tools before transferring anything.
- shell('command -v timeout && command -v sha256sum && command -v getconf')
- base=shlex.quote(c['remote_root']);shell('mkdir -p '+base)
- if 'ME1_GAME_ROOT' in c.get('env',{}):shell('test -d '+shlex.quote(absolute(c['env']['ME1_GAME_ROOT']))+' && test -r '+shlex.quote(c['env']['ME1_GAME_ROOT']))
- remote_run=absolute(c['remote_root']+'/run-'+a.out.name)
- shell('mkdir '+shlex.quote(remote_run)) # exclusive evidence directory
- for x in plan['assets']:
-  q=shlex.quote(x['remote']);shell('mkdir -p '+shlex.quote(str(PurePosixPath(x['remote']).parent)))
-  old=shell('sha256sum '+q,check=False)
-  if not old.startswith(x['sha256']+' '):
-   local=x['local']
-   if windows_adb:
-    stage=a.out/'transfer';stage.mkdir(exist_ok=True);target=stage/Path(local).name;shutil.copyfile(local,target);local=adbpath(target)
-   call(['push',local,x['remote']],timeout=600)
-  assert shell('sha256sum '+q).split()[0]==x['sha256']
- for f in c.get('remote_files',[]):assert shell('sha256sum '+shlex.quote(f['remote'])).split()[0]==f['sha256']
- shell('chmod 700 '+shlex.quote(c['remote_binary']))
- launch=plan['launch'].replace('cd '+base+' &&','cd '+shlex.quote(remote_run)+' &&',1)
- # Device timeout bounds guest even if the host ADB connection is interrupted.
- try:shell(launch,timeout=int(c.get('seconds',30))+30)
- finally:
-  call(['pull',remote_run,adbpath(a.out/'device')],timeout=120,check=False)
- logs=list((a.out/'device').rglob('startup.log'));returns=list((a.out/'device').rglob('returncode'))
- assert len(logs)==len(returns)==1,'missing physical logs or return code'
- text=logs[0].read_text(errors='replace');g=gate(text);rc=int(returns[0].read_text().strip())
- faults=[x for x in ['HOST_BLOCK_FAULT','HOST_CRASH','Segmentation fault','Assertion','assertion failed'] if x in text]
- result=dict(gates=g,faults=faults,returncode=rc,status='STARTUP_GATE_PASS' if all(g.values()) and not faults and rc in [0,137,124] else 'STARTUP_GATE_FAIL',physical_execution=True,measurement='30?150 pending',equivalence='NOT_ASSESSED',log_sha256=sha(logs[0]))
- save(a.out/'result.json',result);print(result['status']);sys.exit(0 if result['status']=='STARTUP_GATE_PASS' else 1)
+ raise RuntimeError('T935 physical gate retired: use tests/t937/thor.py --execute; startup markers alone do not prove game access')
 if __name__=='__main__':main()
