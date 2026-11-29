@@ -110,7 +110,19 @@ extern "C" int me1_audio3d_hle(const char *name,const uint64_t *a,uint8_t *g,uin
     if(fmt>1 || !n || n>2048 || !valid(pcm,(u64)n*(fmt?4:2)) || (pcm&((fmt?4:2)-1)))return bad();
     pcms[i]={(OrbisAudio3dFormat)fmt,g+pcm,n};attrs[i].value=&pcms[i];
    }
-   if(id==3 && len!=4)return bad();
+   // Guest ABI: priority is u32, position is float[3], gain/spread are float.
+   // Keep validation and the mixer keyed by the same attribute enum.
+   switch(attrs[i].attribute_id) {
+   case OrbisAudio3dAttributeId::ORBIS_AUDIO3D_ATTRIBUTE_POSITION:
+    if(len!=3*sizeof(float))return bad();
+    break;
+   case OrbisAudio3dAttributeId::ORBIS_AUDIO3D_ATTRIBUTE_GAIN:
+   case OrbisAudio3dAttributeId::ORBIS_AUDIO3D_ATTRIBUTE_SPREAD:
+   case OrbisAudio3dAttributeId::ORBIS_AUDIO3D_ATTRIBUTE_PRIORITY:
+    if(len!=4)return bad();
+    break;
+   default: break;
+   }
   }
   return done(sceAudio3dObjectSetAttributes((u32)x,(u32)y,z,attrs.data()));
  }
