@@ -58,6 +58,10 @@ Outputs are in the existing lift_session build/run directory, never reused:
  me1-slm.log, me1-slm-control.nak, me1-slm-private.nak, me1-slm-native.bin.
 The log carries build/run identity, selection, baseline backing, bound backing,
 returned Vulkan results, submit/wait entry, CPU observer events and QMD words.
+Event kinds: 1 admission refused, 2 CPU allocation, 3 CPU free, 4 GPU allocator
+result, 5 parsed submission attempt (not acceptance), 6 pre-submit QMD copy,
+7 logical GPU free, 8 returned submit ioctl result. None confirms GPU completion;
+only the persisted successful final Vulkan fence wait does so.
 A successful file ends with complete error=0 and PROBE_ONLY guest_started=0.
 Collect the ENTIRE session with existing CPU diagnostics; partial files are not
 success. A failed run may deliberately lack assembly/program/output files.
@@ -80,7 +84,7 @@ and refused BEFORE invoking their callbacks. A missing mapping never triggers
 new map, invalidate, cache work or a lifetime extension.
 Every callback failure and budget/table/parse failure is sticky. This catches
 nvk_cmd_bind_shaders ignoring ensure_slm's result. IPC submission is vetoed after
-failure regardless of the Vulkan return value. Unknown ioctl2 requests or an
+failure regardless of the Vulkan return value. Any observed ioctl failure is sticky too. Unknown ioctl2 requests or an
 alternate submit ioctl route are refused during the window. Health diagnostics
 remain in the original channel wrapper after real IPC failures.
 Success uses the common final fence and output invalidate. Timeout is 5 seconds
@@ -95,6 +99,8 @@ archive, memory ops, refcounts, retirement, GPU barriers or waits are patched.
 Install occurs at the completed Instance initialization boundary, without guest
 threads or concurrent Vulkan entry points. Baseline native geometry is copied to
 a CPU shadow there; later submit parsing does not traverse mutable driver lists.
+Parser state is separate per observed channel (8 maximum). Concurrent parser
+entry is unsupported and vetoed, never serialized into additional GPU ordering.
 Normal allocations update the shadow and actual free removes it. Geometry uses
 the EXACT verified 06d7dbdf native layouts, not a portable Vulkan contract; another
 driver/ABI requires a new audited observer. GPU-cached/unknown/chunked layouts

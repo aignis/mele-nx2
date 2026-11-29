@@ -30,12 +30,13 @@ void* __wrap_realloc(void* old,size_t bytes){
  if(p)SlmHooks::Freed(old);SlmHooks::Allocated(p,c);return p;
 }
 void __wrap_free(void* p){__real_free(p);SlmHooks::Freed(p);}
-int slm_t1149_before_ioctl2(uint32_t request,const void* control,const void* in,size_t size){return SlmHooks::BeforeSubmit(request,control,in,size);}
+int slm_t1149_before_ioctl2(uint32_t fd,uint32_t request,const void* control,const void* in,size_t size){return SlmHooks::BeforeSubmit(request,control,in,size,fd);}
 void slm_t1149_after_ioctl2(uint32_t result){SlmHooks::AfterSubmit(result);}
+void slm_t1149_after_ioctl(uint32_t result){if(SlmHooks::Active()&&result)SlmHooks::Fault(44);}
 int slm_t1149_before_ioctl(uint32_t request){return !SlmHooks::Active()||(SlmHooks::Good()&&request!=0xc018481b);}
 uint32_t __wrap_nvIoctl3(uint32_t fd,uint32_t request,void* control,void* out,size_t size){
  if(SlmHooks::Active()&&(!SlmHooks::Good()||request==0xc018481b))return 0xf601;
- return __real_nvIoctl3(fd,request,control,out,size);
+ uint32_t result=__real_nvIoctl3(fd,request,control,out,size);slm_t1149_after_ioctl(result);return result;
 }
 int slm_t1149_good(){return SlmHooks::Good();}
 }

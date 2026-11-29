@@ -41,14 +41,14 @@ int main(int argc,char** argv){
    Expect(b,true,256,16);
    unsigned n=0;auto emit=[&](uint32_t method,uint32_t value){data[n++]=Header(method);data[n++]=value;};
    emit(0,0xc6c0);emit(0x790,0);emit(0x794,0x20000);emit(0x2e4,0);emit(0x2e8,0x800);emit(0x2b4,0x20200>>8);
-   uint32_t entries[]={0x20000,(n<<10)|0x200};
+   uint32_t entries[]={0x20000,(n<<10)|0x200};uint32_t control[6]={0,0,1,0,0,0};
    if(!strcmp(mode,"freed_mapping"))Freed(mem);
    bool bad=!strcmp(mode,"badqmd")||!strcmp(mode,"badaddress")||!strcmp(mode,"unmapped")||!strcmp(mode,"packet")||!strcmp(mode,"freed_mapping");
    if(!strcmp(mode,"badqmd"))qmd[23]=128;
    if(!strcmp(mode,"badaddress"))data[5]=0x40000;
 
    if(!strcmp(mode,"packet"))data[0]=0xe0000000;
-   assert(BeforeSubmit(0xc018481b,nullptr,entries,sizeof(entries))==!bad);
+   assert(BeforeSubmit(0xc018481b,control,entries,sizeof(entries))==!bad);
    assert(Matched()==!bad);
    if(!bad){const void* code=nullptr;assert(NativeCode(&code)==16);assert(*(uint32_t*)code==0x01020304);AfterSubmit(1);assert(!Good());}
  }
