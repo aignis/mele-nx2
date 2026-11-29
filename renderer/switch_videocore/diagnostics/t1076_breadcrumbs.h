@@ -21,6 +21,7 @@
 //    unmarked work (copies, uploads, individual draws inside a pass, driver
 //    work) between two markers belongs to the window too.
 #pragma once
+#include "t1125_dispatch.h"
 #include <atomic>
 #include <cstddef>
 #include <cstdint>
@@ -56,6 +57,8 @@ struct Op {
     uint32_t draws;   // render pass: draws recorded in the pass
     uint32_t dim[3];  // dispatch: group counts; indirect: {args_size, args_offset, 0}
     uint32_t nres;
+    uint32_t ud0;       // packed push constant at byte 16
+    uint8_t offsets[4]; // packed push constant at byte 80
     uint64_t submit;  // scheduler tick of the command buffer being recorded
     uint64_t queue;   // VkQueue handle
     uint64_t gfx;     // pass: pixel shader hash seen (0 = several / none)
@@ -200,12 +203,17 @@ inline int FormatRow(char* out, size_t cap, const char* tag, const Recorder& rec
         if (n < 0 || used + size_t(n) >= sizeof res) break;
         used += size_t(n);
     }
+    char push[80]{};
+    if (op.kind == KindDispatch && op.cs == T1125::Target) {
+        std::snprintf(push, sizeof(push), " ud6=%u adjust=%u,%u,%u", op.ud0,
+                      op.offsets[0], op.offsets[1], op.offsets[2]);
+    }
     return std::snprintf(out, cap,
                          "T1076_ROW role=%s id=%u:%u status=ok kind=%s submit=%llu queue=%llx draws=%u dim=%u,%u,%u "
-                         "gfx=%016llx cs=%016llx ns=%llu res=%s\n",
+                         "gfx=%016llx cs=%016llx ns=%llu res=%s%s\n",
                          tag, rec.gen, seq, KindName(op.kind), (unsigned long long)op.submit,
                          (unsigned long long)op.queue, op.draws, op.dim[0], op.dim[1], op.dim[2],
-                         (unsigned long long)op.gfx, (unsigned long long)op.cs, (unsigned long long)ns, res);
+                         (unsigned long long)op.gfx, (unsigned long long)op.cs, (unsigned long long)ns, res, push);
 }
 
 // Fatal extraction: no locks, no allocation, no GPU wait. `emit(text, len)`.

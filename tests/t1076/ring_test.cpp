@@ -200,6 +200,17 @@ static void TestInvalidMarker() {
 
 static void TestWindowTruncation() {
     Reset(0);
+    Op copy{};
+    copy.cs = T1125::Target;
+    copy.kind = KindDispatch;
+    copy.ud0 = 129;
+    copy.offsets[0] = 0;
+    copy.offsets[1] = 16;
+    copy.offsets[2] = 32;
+    uint32_t seq;
+    CHECK(rec.Record(copy, 0, seq));
+    CHECK(Has(DumpText(), "ud6=129 adjust=0,16,32"));
+    Reset(0);
     uint32_t s;
     for (uint32_t i = 1; i <= 150; ++i) CHECK(rec.Record(MakeOp(i), i, s));
     marker.confirmed = 52;

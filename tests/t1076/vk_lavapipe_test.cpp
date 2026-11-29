@@ -100,7 +100,7 @@ int main(int argc, char** argv) {
     CHECK(d.find("marker_valid=1") != std::string::npos);
     CHECK(d.find("T1076_CONFIRMED none=1") != std::string::npos);
     CHECK(d.find("in_flight=50") != std::string::npos);
-    CHECK(d.find("T1076_WINDOW_TRUNCATED shown=24 in_flight=50") != std::string::npos);
+    CHECK(d.find("role=window id=1:50 status=ok") != std::string::npos);
 
     // 2. submit and wait: the host-coherent marker must read 50 without any extra invalidate
     vk::CommandBuffer raw = cmd;

@@ -11,8 +11,8 @@ run = out/'t1123'
 delivery = json.loads((out/'t1098/delivery.json').read_text())
 for f in json.loads((run/'manifest.sha256.json').read_text())['files']:
     path = run/Path(f['local']).name
-    if path.is_file():
-        assert hashlib.sha256(path.read_bytes()).hexdigest() == f['sha256']
+    assert path.stat().st_size == f['bytes']
+    assert hashlib.sha256(path.read_bytes()).hexdigest() == f['sha256']
 log = (run/'t8-fatal.log').read_text()
 assert f"build={delivery['identity']}" in log and delivery['input'].startswith('236bec68')
 assert 'marker_valid=1 confirmed_out_of_range=0 confirmed=103536 latest=103634' in log
