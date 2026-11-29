@@ -30,6 +30,7 @@ for n in ['receipt.json','test.log','build.log','procedure.txt','verify.py']:shu
 shutil.copytree(S/'source',E/'source',copy_function=shutil.copyfile)
 for n in ['qemu','lavapipe']:shutil.copytree(S/n,E/n,copy_function=shutil.copyfile)
 shutil.copyfile(S/'procedure.txt',P/'procedure.txt')
+shutil.copyfile(S.parent/'t1144/reused-qemu-summary.json',P/'reused-qemu-summary.json')
 (P/'me1-dispatch-capture.cfg').write_bytes(b'd0b46c74 9472\n')
 (P/'guia.txt').write_text("""T1172 (captura acotada del dispatch). 101-dispatch-capture-ME1.nro, desde integration/me1 f7b799af del productor /home/icasula/e1-spin-fastpath/src; referencia efectiva 96 y solo biblioteca 1c6d0e01, SHA256 09e7d778cf82cf3fe82f3cffd2275b90ffa051b5bb15aab967c2d20809638b20. Revision unica pendiente; sin FTP ni ejecucion fisica. Runtime, driver, tap, diario CPU y corpus exactos del 96; sin HLE del 100, C++ ni SLM nuevos. Referencia y payload: reference-receipt.json, payload-receipt.json y objects.json.
 Opt-in antes del guest: copiar el fichero incluido me1-dispatch-capture.cfg a sdmc:/switch/me1-dispatch-capture.cfg. Bytes exactos hex: 643062343663373420393437320a; una linea d0b46c74 9472 seguida de LF. Seleccion congelada antes de precarga; cambiar exige reiniciar. Sin fichero valido conserva diagnostico del 96. Conservar opciones y activadores del 96, registrar combinacion aplicada y no modificar durante run. Ver procedure.txt para limites y recogida.
