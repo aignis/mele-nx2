@@ -47,17 +47,6 @@ int main(int argc,char** argv){try {
   else throw std::runtime_error("SRT needs additional pointer-state capture");
  }
  require(ended,"SRT End missing");
- // Fetch code is independent of SRT resource reads. Use preserved corpus bytes
- // only at the exact saved guest pointer, and verify native specialization below.
- if(saved.has_fetch_shader){
-  auto base=saved.fetch_shader_sgpr_base;require(base+1<16,"fetch SGPR range");u64 address=0;memcpy(&address,&saved.flattened_ud_buf[base],8);
-  const char* ranges=std::getenv("T985_RANGES");const char* capture=std::getenv("T985_CAPTURE");require(ranges&&capture,"fetch corpus inputs missing");
-  std::ifstream table(ranges);u64 guest,size,offset;bool found=false;
-  while(table>>guest>>size>>offset){if(address<guest||address>=guest+size)continue;
-   u64 count=std::min<u64>(65536,guest+size-address);require(address+count<=T8::guest_size,"fetch outside arena");
-   std::ifstream input(capture,std::ios::binary);input.seekg(offset+address-guest);input.read((char*)T8::GuestToHost(address,count),count);require(u64(input.gcount())==count,"fetch corpus read");T8::mapped.push_back({address,address+count});found=true;break;
-  }require(found,"saved fetch pointer absent from preserved corpus");
- }
  auto bytes=raw(argv[3]);require(!bytes.empty()&&bytes.size()%4==0,"guest code size");std::vector<u32> code(bytes.size()/4);memcpy(code.data(),bytes.data(),bytes.size());
  // Native478 writes the entire persistent object, including unused inline capacity.
  // Clear backing storage before construction so those bytes cannot depend on host stack history.
@@ -68,6 +57,48 @@ int main(int argc,char** argv){try {
  auto runtime=spec.runtime_info;auto binding=spec.start;Shader::Pools pools;
  auto ir=Shader::TranslateProgram(code,pools,info,runtime,target);
  require(info.srt_info.program==saved.srt_info.program&&info.flattened_ud_buf==saved.flattened_ud_buf,"regenerated state differs from complete SRT witness");
+ // Fetch code is independent of SRT resource reads. Use preserved corpus bytes
+ // only at the exact saved guest pointer, and verify native specialization below.
+ if(info.has_fetch_shader){
+  auto base=info.fetch_shader_sgpr_base;require(base+1<16,"fetch SGPR range");u64 address=0;memcpy(&address,&info.flattened_ud_buf[base],8);
+  const char* ranges=std::getenv("T985_RANGES");const char* capture=std::getenv("T985_CAPTURE");require(ranges&&capture,"fetch corpus inputs missing");
+  std::ifstream table(ranges);u64 guest,size,offset;bool found=false;
+  while(table>>guest>>size>>offset){if(address<guest||address>=guest+size)continue;
+   u64 count=std::min<u64>(65536,guest+size-address);require(address+count<=T8::guest_size,"fetch outside arena");
+   std::ifstream input(capture,std::ios::binary);input.seekg(offset+address-guest);input.read((char*)T8::GuestToHost(address,count),count);require(u64(input.gcount())==count,"fetch corpus read");T8::mapped.push_back({address,address+count});found=true;break;
+  }require(found,"saved fetch pointer absent from preserved corpus");
+ }
+ // T1022: fetch attributes describe additional memory reads outside the SRT program.
+ // Parse the real fetch code, derive each address from UD, and import exact corpus bytes.
+ if(info.has_fetch_shader){
+  info.user_data=std::span(info.flattened_ud_buf.data(),16);
+  Shader::StageSpecialization before(info,spec.runtime_info,target,spec.start);
+  for(size_t i=0;i<std::min(before.vs_attribs.size(),spec.vs_attribs.size());++i){
+   const auto& a=before.vs_attribs[i];const auto& b=spec.vs_attribs[i];
+   if(a.divisor!=b.divisor){std::cerr<<"first effective divergence vs_attribs["<<i<<"].divisor "<<a.divisor<<"/"<<b.divisor<<std::endl;break;}
+   if(a.num_class!=b.num_class){std::cerr<<"first effective divergence vs_attribs["<<i<<"].num_class "<<int(a.num_class)<<"/"<<int(b.num_class)<<std::endl;break;}
+   if(a.dst_select!=b.dst_select){std::cerr<<"first effective divergence vs_attribs["<<i<<"].dst_select"<<std::endl;break;}
+  }
+  const auto fetch=Shader::Gcn::ParseFetchShader(info);require(bool(fetch),"fetch parse");
+  for(const auto& attribute:fetch->attributes){
+   if(attribute.sgpr_base==Shader::IR::NumScalarRegs)continue; // inline UD is already witnessed
+   require(attribute.sgpr_base+1<info.user_data.size(),"fetch descriptor UD pair");
+   u64 base=0;memcpy(&base,info.user_data.data()+attribute.sgpr_base,8);
+   const u64 address=(base&0xffffffffffffull)+u64(attribute.dword_offset)*4;
+   constexpr u64 count=sizeof(AmdGpu::Buffer);require(address&&address<=T8::guest_size-count,"fetch descriptor arena");
+   std::ifstream table(std::getenv("T985_RANGES"));u64 guest,size,offset;bool found=false;
+   while(table>>guest>>size>>offset){
+    if(address<guest||count>size||address-guest>size-count)continue;
+    std::array<u8,count> bytes{};std::ifstream input(std::getenv("T985_CAPTURE"),std::ios::binary);
+    const u64 file_offset=offset+address-guest;input.seekg(file_offset);input.read((char*)bytes.data(),count);require(u64(input.gcount())==count,"fetch descriptor corpus read");
+    for(u64 i=0;i<count;++i)if(T8::Mapped(address+i,1))require(*T8::GuestToHost(address+i,1)==bytes[i],"corpus descriptor conflicts with prior witness");
+    memcpy(T8::GuestToHost(address,count),bytes.data(),count);T8::mapped.push_back({address,address+count});
+    std::cerr<<"fetch descriptor semantic="<<unsigned(attribute.semantic)<<" ud="<<unsigned(attribute.sgpr_base)<<" dw="<<unsigned(attribute.dword_offset)<<" guest="<<std::hex<<address<<" file_offset="<<file_offset<<" words=";
+    for(size_t i=0;i<count;i+=4){u32 word;memcpy(&word,bytes.data()+i,4);std::cerr<<word<<",";}std::cerr<<std::dec<<std::endl;
+    found=true;break;
+   }require(found,"fetch descriptor absent from preserved corpus");
+  }
+ }
  auto spv=Shader::Backend::SPIRV::EmitSPIRV(target,runtime,ir,binding);
  Shader::StageSpecialization regenerated(info,runtime,target,spec.start);
  require(regenerated.runtime_info==spec.runtime_info&&regenerated.start==spec.start,"runtime/binding changed");
