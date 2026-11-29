@@ -82,7 +82,7 @@ static void RememberLocked(Mem* mem){
  void* arena=nullptr;std::memcpy(&arena,(char*)mem+144,8);
  if(!arena||!*((uint8_t*)arena+57))return; // Never read GPU-cached arenas.
  Mapping m{};m.mem=mem;std::memcpy(&m.cpu,(char*)mem+160,8);std::memcpy(&m.gpu,(char*)mem+168,8);std::memcpy(&m.size,(char*)mem+184,8);
- for(auto& entry:mappings)if(!entry.mem||entry.mem==mem){entry=m;return;}Fault(38);
+ for(auto& entry:mappings)if(!entry.mem||entry.mem==mem){entry=m;EventLocked(9,m.gpu,m.size,m.cpu,0);return;}Fault(38);
 }
 static void MemResult(Mem* mem,uint64_t size,int r){
  Guard g;if(r||!mem){Fault(10);EventLocked(4,(uintptr_t)mem,size,0,r?r:-1);return;}
@@ -138,11 +138,11 @@ size_t NativeCode(const void** out){*out=code_copy;return copied_code;}
 const uint32_t* Qmd(){return qmd_copy;}
 // Resolves only native, host-mappable normal allocations, with exact validated layout.
 // Existing allocations are in nvkmd_dev.mems too, including QMD upload chunks.
-static const uint32_t* Resolve(uint64_t va,uint64_t bytes){
+static const uint32_t* Resolve(uint64_t va,uint64_t bytes,uint64_t scope){
  Guard g;
  for(const auto& m:mappings)if(m.mem&&m.gpu<=va&&va-m.gpu<=m.size&&bytes<=m.size-(va-m.gpu))
    return (const uint32_t*)(uintptr_t)(m.cpu+va-m.gpu);
- Fault(30);return nullptr;
+ EventLocked(10,va,bytes,scope,-30);Fault(30);return nullptr;
 }
 struct Channel { bool used;uint32_t fd;uint64_t addr,tpc;uint32_t sub=~0u,op,method,pending_sub,count; };
 static Channel channels[8];
@@ -156,7 +156,7 @@ static bool DispatchMethod(uint32_t method,uint32_t value,uint32_t sub,Channel* 
  if(method==0x2e4)seen_tpc=(seen_tpc&0xffffffffu)|(uint64_t(value)<<32);
  if(method==0x2e8)seen_tpc=(seen_tpc&0xffffffff00000000ull)|value;
  if(method==0x2b4){
-   auto q=Resolve(uint64_t(value)<<8,256);if(!q)return false;
+   auto q=Resolve(uint64_t(value)<<8,256,2);if(!q)return false;
    // Ampere QMD V03_00, verified by clc6c0qmd.h and NAK's version selection.
    uint32_t low=q[23]&0xffffff,high=q[50]&0xffffff;
    if(expect_ready){
@@ -164,7 +164,7 @@ static bool DispatchMethod(uint32_t method,uint32_t value,uint32_t sub,Channel* 
      std::memcpy(qmd_copy,q,256);
      uint64_t program=q[48]|(uint64_t(q[49]&0x1ffff)<<32);
      if(!code_bytes||code_bytes>sizeof(code_copy)){Fault(37);return false;}
-     auto code=Resolve(program,code_bytes);if(!code)return false;
+     auto code=Resolve(program,code_bytes,3);if(!code)return false;
      std::memcpy(code_copy,code,code_bytes);copied_code=code_bytes;matched=true;
    }
    Guard g;EventLocked(6,uint64_t(value)<<8,(uint64_t(high)<<32)|low,seen_addr,0);
@@ -178,6 +178,7 @@ bool BeforeSubmit(uint32_t request,const void* control,const void* entries,size_
  if(request!=0xc018481b){Fault(32);return false;}
  if(!control||!entries||!bytes||bytes%8||bytes>512*8){Fault(33);return false;}
  uint32_t count=0;std::memcpy(&count,(const char*)control+8,4);if(count!=bytes/8){Fault(33);return false;}
+ {Guard g;EventLocked(11,fd,count,request,0);}
  Channel* current=nullptr;
  if(parsing.test_and_set(std::memory_order_acquire)){Fault(46);return false;}
  struct ParseExit {~ParseExit(){parsing.clear(std::memory_order_release);}} parse_exit;
@@ -189,7 +190,7 @@ bool BeforeSubmit(uint32_t request,const void* control,const void* entries,size_
  auto e=(const uint32_t*)entries;
  for(size_t i=0;i<bytes/4;i+=2){
    uint64_t va=uint64_t(e[i]&~3u)|(uint64_t(e[i+1]&0xff)<<32);
-   uint32_t count=(e[i+1]>>10)&0x1fffff;auto p=Resolve(va,uint64_t(count)*4);if(!p)return false;
+   uint32_t count=(e[i+1]>>10)&0x1fffff;auto p=Resolve(va,uint64_t(count)*4,1);if(!p)return false;
    for(uint32_t j=0;j<count;++j){uint32_t w=p[j];
      if(pending_count){if(!DispatchMethod(pending_method,w,pending_sub,current))return false;
        --pending_count;if(pending_op==1||pending_op==5){
