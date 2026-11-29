@@ -15,7 +15,7 @@ def call(args,timeout=30,check=True):
  return v.stdout.strip()
 def shell(s,**kw):return call(['shell',s],**kw)
 def win(p):return subprocess.check_output(['wslpath','-w',str(p)],text=True).strip()
-def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 pr=json.loads((W/'preregistration.json').read_text());variant=pr['variants'][a.variant]
 manifest=Path(variant['manifest']);expected=variant['sha256'];remote_binary=variant['remote']
 assert sha(variant['binary'])==expected
