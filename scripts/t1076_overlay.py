@@ -133,7 +133,7 @@ def patch_rasterizer(path):
               '        T1076Op(scheduler, kind, cs.pgm_hash, dim, buffer_infos.data(), unsigned(buffer_infos.size()), '
               'push_data.ud_regs.data(), push_data.buf_offsets.data());\n    };\n')
     issue, after = disp.split('    if (T487::Active())', 1)
-    t = sub1(t, disp, marker + '    if (isolate) mark_dispatch(4); // dispatch_ready\n' + issue +
+    t = sub1(t, disp, marker + issue +
              '    if (isolate) mark_dispatch(1); // before optional post-dispatch instrumentation\n' +
              '    if (T487::Active())' + after + '    if (!isolate) mark_dispatch(1);\n')
     ind = ('    cmdbuf.dispatchIndirect(buffer->Handle(), base);\n'
@@ -149,11 +149,49 @@ def patch_rasterizer(path):
     end = t.index('    ResetBindings();', start) + len('    ResetBindings();')
     body = t[start:end]
     assert body.count('cmdbuf.dispatch(') == 1 and body.count('T1076Op(') == 1
-    t = (t[:start] + '    const bool isolate = cs.pgm_hash == T1125::Target && T1125Enabled(scheduler);\n'
-         '    T1125::Dispatch(isolate,\n'
-         '        [&] { T1132::CheckpointAndFinish(lift_session_fatal_write, [&] { scheduler.Finish(); }); }, [&] {\n' +
-         '\n'.join('        ' + line if line else '' for line in body.splitlines()) +
-         '\n        });' + t[end:])
+    body = sub1(body, '    scheduler.EndRendering();', """    scheduler.EndRendering();
+    if (isolate) {
+        // Only the permanent imported arena can carry descriptor slices over a submit.
+        if (buffer_infos.size() != 3 || set_writes.size() != 3 || !image_infos.empty() ||
+            !T351::imported.buffer || !std::all_of(buffer_infos.begin(), buffer_infos.end(),
+                [](const auto& b) { return b.buffer == vk::Buffer{T351::imported.buffer}; })) {
+            t33_fatal("T1141 unexpected resources", -1);
+            std::abort();
+        }
+        if (!buffer_barriers.empty()) {
+            const vk::DependencyInfo deps{
+                .dependencyFlags = vk::DependencyFlagBits::eByRegion,
+                .bufferMemoryBarrierCount = u32(buffer_barriers.size()),
+                .pBufferMemoryBarriers = buffer_barriers.data(),
+            };
+            scheduler.CommandBuffer().pipelineBarrier2(deps);
+            buffer_barriers.clear();
+        }
+        drain(T1141::Preparation);
+    }""")
+    t = t[:start] + """    const bool isolate = cs.pgm_hash == T1125::Target && T1125Enabled(scheduler);
+    const uint32_t id = isolate ? T1141::Next() : 0;
+    auto drain = [&](T1141::Phase phase) {
+        T1141::Drain(id, phase, lift_session_fatal_write, [&] {
+            SubmitInfo info{};
+            scheduler.Flush(info);
+            return info.signal_ticks[0]; // scheduler appends its timeline to this empty submit
+        }, [&](uint64_t tick) {
+            return int32_t(T1141WaitTimeline(instance.GetDevice(), scheduler.GetMasterSemaphore()->Handle(),
+                                             tick, UINT64_MAX));
+        }, [&](const char* op, int32_t rc) {
+            if (rc == int32_t(vk::Result::eErrorDeviceLost))
+                T514::DeviceLost(instance.GetDevice(), instance.GetGraphicsQueue(), "isolated wait");
+            t33_fatal(op, rc);
+        });
+    };
+    if (isolate) drain(T1141::Previous);
+""" + body + '\n    if (isolate) drain(T1141::Dispatch);' + t[end:]
+    t = sub1(t, '#include "video_core/renderer_vulkan/vk_rasterizer.h"',
+             '#include "video_core/renderer_vulkan/vk_rasterizer.h"\n#include "t351_host_import.h"\n'
+             '#include "t514_device_fault.h"\n#include "t1141_wait.h"\n'
+             'extern "C" void t33_fatal(const char*, int32_t);\n'
+             'namespace Vulkan { vk::Result T1141WaitTimeline(vk::Device,vk::Semaphore,u64,u64); }')
     path.write_text(t + tail)
 
 
@@ -177,6 +215,27 @@ def patch_diag(path):
     t = sub1(t, anchor, ' const auto progress1125 = T1125::progress.load(std::memory_order_acquire);\n'
              ' emit(snprintf(line,sizeof line,"T1125_ISOLATION ordinal=%llu phase=%s cs=d0b46c74\\n",'
              '(unsigned long long)(progress1125 >> 2), T1125::Name(progress1125)));\n' + anchor)
+    t = sub1(t, '#include "t1132_persist.h"', '#include "t1132_persist.h"\n#include "t1141_wait.h"')
+    start = t.index(' const auto progress1125')
+    end = t.index(' T1076::Dump', start)
+    t = t[:start] + t[end:]
+    anchor = ' T1076::Dump(T1076::g_ring,'
+    i = t.index(anchor)
+    j = t.index('\n', i)
+    t = t[:i] + r''' const auto last = T1141::last_result.load(std::memory_order_acquire);
+ const auto ok = T1141::durable_success.load(std::memory_order_acquire);
+ emit(snprintf(line,sizeof line,"T1141_CPU_SNAPSHOT returned_key=%llu result=%d durable_success_key=%llu\n",
+      (unsigned long long)(last>>32), int32_t(last), (unsigned long long)ok));
+ const auto& ring=T1076::g_ring;
+ if (ring.armed.load(std::memory_order_acquire) && ring.marker) {
+   const auto latest=ring.latest.load(std::memory_order_acquire);
+   emit(snprintf(line,sizeof line,"T1141_GPU_HINT raw=%u magic=%u generation=%u latest_recorded=%u dropped=%llu\n",
+        ring.Confirmed(),ring.marker->magic,ring.marker->gen,latest,(unsigned long long)ring.dropped.load()));
+   // Choose the CPU-recorded tail independently of all mapped GPU words.
+   const auto count=std::min<uint32_t>(T1076::WindowRows,latest-ring.first);
+   for (uint32_t i=0;i<count;++i)
+     emit(T1076::FormatRow(line,sizeof line,"recorded",ring,latest-count+1+i));
+ }''' + t[j:]
     path.write_text(t)
 
 
@@ -191,3 +250,16 @@ def generate(tree, repo):
     patch_scheduler(tree / 'video_core/renderer_vulkan/vk_scheduler.cpp')
     patch_rasterizer(tree / 'video_core/renderer_vulkan/vk_rasterizer.cpp')
     patch_diag(tree / 't8_oom_diag.cpp')
+
+    shutil.copy2(d / 't1141_wait.h', tree / 't1141_wait.h')
+    path = tree / 'video_core/renderer_vulkan/vk_master_semaphore.cpp'
+    t = path.read_text()
+    a = t.index('    const vk::SemaphoreWaitInfo wait_info')
+    b = t.index('    T63::Result', a)
+    low_level = t[a:b].replace('&semaphore.get()', '&sem').replace(
+        'const auto result=instance.GetDevice().waitSemaphores', 'return device.waitSemaphores')
+    t = t[:a] + '    const auto result=T1141WaitTimeline(instance.GetDevice(), *semaphore, tick, timeout_ns);\n' + t[b:]
+    anchor = 'vk::Result MasterSemaphore::Wait(u64 tick, u64 timeout_ns)'
+    t = sub1(t, anchor, 'vk::Result T1141WaitTimeline(vk::Device device, vk::Semaphore sem, u64 tick, u64 timeout_ns) {\n'
+             + low_level + '}\n\n' + anchor)
+    path.write_text(t)
