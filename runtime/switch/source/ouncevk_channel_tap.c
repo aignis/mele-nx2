@@ -13,6 +13,11 @@
 #include "lift_session.h"
 #include <string.h>
 
+#ifdef ME1_T1149_SLM_PROBE
+extern int slm_t1149_before_ioctl(uint32_t request);
+extern int slm_t1149_before_ioctl2(uint32_t request,const void* control,const void* in,size_t size);
+extern void slm_t1149_after_ioctl2(uint32_t result);
+#endif
 typedef uint32_t Result;
 Result __real_nvIoctl(uint32_t fd, uint32_t request, void* argp);
 Result __real_nvIoctl2(uint32_t fd, uint32_t request, void* argp, const void* in, size_t size);
@@ -75,6 +80,9 @@ static void Publish(uint32_t fd, Result rc, const Notification* n, uint32_t sour
 
 Result __wrap_nvIoctl(uint32_t fd, uint32_t request, void* argp)
 {
+#ifdef ME1_T1149_SLM_PROBE
+    if(!slm_t1149_before_ioctl(request))return 0xf601u;
+#endif
     const Result rc = __real_nvIoctl(fd, request, argp);
     if (request == kGetErrorNotification && argp) {
 
@@ -91,7 +99,13 @@ Result __wrap_nvIoctl(uint32_t fd, uint32_t request, void* argp)
  * to the driver. Direct __real calls bypass our interceptors. */
 Result __wrap_nvIoctl2(uint32_t fd, uint32_t request, void* argp, const void* in, size_t size)
 {
+#ifdef ME1_T1149_SLM_PROBE
+    if(!slm_t1149_before_ioctl2(request,argp,in,size))return 0xf601u;
+#endif
     const Result rc=__real_nvIoctl2(fd,request,argp,in,size);
+#ifdef ME1_T1149_SLM_PROBE
+    slm_t1149_after_ioctl2(rc);
+#endif
     if(request==0xc018481bu && rc && !atomic_exchange(&g_claimed,1)) {
         Notification n={0};
         Result health_rc=__real_nvIoctl(fd,kGetErrorNotification,&n);
