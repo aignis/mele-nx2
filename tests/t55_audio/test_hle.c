@@ -31,7 +31,7 @@ int main(void){
  put(1024,0,24);put(1032,4096,8);put(1040,256,4);
  for(unsigned i=0;i<256;i++){int16_t s=8192;memcpy(mem+4096+2*i,&s,2);}
  put(2048,1,4);put(2056,1024,8);put(2064,24,8);
- put(2072,3,4);put(2080,3000,8);put(2088,4,8);float gain=0.5f;memcpy(mem+3000,&gain,4);
+ put(2072,5,4);put(2080,3000,8);put(2088,4,8);float gain=0.5f;memcpy(mem+3000,&gain,4);
  assert(!C("ObjectSetAttributes",p,o,2,2048,0));
  memset(mem+4096,0,512); /* queue owns its copy */
  assert(!C("PortAdvance",p,0,0,0,0));
