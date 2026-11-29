@@ -20,6 +20,10 @@ int main(int argc,char**argv) {try {
   Shader::Info info{}; Shader::StageSpecialization spec{};spec.info=&info;
   if(!spec.Deserialize(ar)||!info.Deserialize(ar)) throw std::runtime_error("metadata deserialize");
   spec.Serialize(encoded);info.Serialize(encoded);
+  if(const char* dump=std::getenv("T985_META_STATE")) {
+   std::ofstream out(dump,std::ios::binary);u64 n=info.flattened_ud_buf.size();out.write((char*)&n,8);out.write((char*)info.flattened_ud_buf.data(),n*4);n=info.srt_info.program.size();out.write((char*)&n,8);out.write((char*)info.srt_info.program.data(),n*4);
+  }
+
   std::cout<<"{\"permutation_hash\":"<<hash<<",\"permutation_index\":"<<idx<<",\"program_hash\":"<<info.pgm_hash<<",\"stage\":"<<int(info.stage)<<",\"logical_stage\":"<<int(info.l_stage)<<",\"userdata_dwords\":"<<info.flattened_ud_buf.size()<<",\"srt_dwords\":"<<info.srt_info.program.size()<<"}"<<std::endl;
  } else {
   u32 compute;rd.Read(compute);wr.Write(compute);
