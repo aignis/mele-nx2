@@ -10,14 +10,15 @@ assert 'lift_cpp_core' not in dem and 'T1122' not in dem
 rows=[l.split() for l in nm.splitlines()];wrappers=['__wrap_'+n for n in json.loads((O/'input-receipt.json').read_text())['link_wrap']]
 for n in wrappers:assert sum(len(l)==3 and l[1] in ['T','t'] and l[2]==n for l in rows)==1,n
 # Trace final machine-code routes, retaining complete selected function disassembly.
-need=wrappers+['slm_t1149_before_ioctl2','slm_t1149_before_ioctl','slm_t1149_after_ioctl2','slm_t1149_after_ioctl','nvkmd_nvgpu_native_mem_create','nvk_device_ensure_slm']
+need=wrappers+['slm_t1149_before_ioctl2','slm_t1149_before_ioctl','slm_t1149_after_ioctl2','slm_t1149_after_ioctl','nvkmd_nvgpu_native_mem_create','nvk_device_ensure_slm','nvkmd_nvgpu_native_submit_once_endpoint']
 need += [l[2] for l in rows if len(l)==3 and l[1] in ['T','t'] and any(x in l[2] for x in ['SlmTrial3Run','SlmTrial6Freeze','SlmHooks12BeforeSubmit','SlmHooks4Stop','SlmHooks4Good','SlmHooks7Install','SlmHooks5Start','CreateDeviceEv'])]
 asm={n:subprocess.check_output([DK+'objdump','-d','--disassemble='+n,str(ELF)],text=True) for n in need}
 for n in ['__wrap_nvIoctl','__wrap_nvIoctl2']:
  assert 'slm_t1149_before_ioctl' in asm[n] and 'slm_t1149_after_ioctl' in asm[n]
 assert 'SlmHooks' in asm['slm_t1149_before_ioctl2']
 assert 'SlmHooks' in asm['__wrap_nvIoctl3']
-assert 'wrap_malloc' in asm['nvkmd_nvgpu_native_mem_create']
+assert '__wrap_nvIoctl2' in asm['nvkmd_nvgpu_native_submit_once_endpoint']
+assert '__wrap_calloc' in asm['nvkmd_nvgpu_native_mem_create'] and '__wrap_free' in asm['nvkmd_nvgpu_native_mem_create']
 (O/'symbol-audit.txt').write_text('Exactly one definition per required wrapper\n'+'\n'.join(l for l in dem.splitlines() if any(n in l for n in wrappers) or 'slm_t1149' in l or 'SlmTrial::' in l or 'SlmHooks::' in l))
 (O/'link-routes.txt').write_text('\n'.join(asm.values()))
 # Producer finalized validation sources and objects are exact; do not rerun its 26 cases.
