@@ -1,0 +1,3 @@
+select vdisk file="C:\Users\halco\AppData\Local\Packages\CanonicalGroupLimited.Ubuntu_79rhkp1fndgsc\LocalState\ext4.vhdx"
+detail vdisk
+exit

@@ -1,0 +1,48 @@
+T973: PREPARED ONLY. No TRIM, shutdown, DiskPart, elevation, sparse conversion or installation has been authorized for execution in this task.
+
+Baseline: C free 28,763,463,680 bytes; VHDX length 484,281,679,872 bytes. V is exFAT, healthy, outside C. VHDX is NOT backed up. Selective backups do not constitute a whole-distro disaster recovery image.
+
+0. Obtain T966 details and E4's conforming audit. Coordinator obtains voluntary pause acknowledgements from ALL WSL agents, including Thor's owner. Do not kill or suspend another agent or Android guest. Close terminals/watchers that automatically restart WSL and Docker/other WSL consumers voluntarily. The script never performs these stops for the coordinator.
+
+1. Current snapshot: backup-manifest.json, files/, active-refs.bundle, verify.git and bundle-verify.log in this directory. Git bundle includes all refs and ancestors, including alternate objects, and is verified by import/fsck into an empty bare repository on V. Files are hashed before/after copying and destination hashes match. Inspect source_states: active source states can change after preparation.
+
+2. AFTER voluntary pause, refresh into a NEW directory, preserving the initial snapshot:
+wsl -d Ubuntu -- python3 /home/icasula/e2-t965-nro83/tests/t973/backup.py /mnt/v/masseffect/me1-sw2/out/t973/final
+If final already exists choose final-YYYYMMDD-HHMM and adjust FinalManifest. Never overwrite an existing verified bundle. This copies only selected deliveries, not the VHDX or whole game dump. Check its successful summary and bundle-verify.log. Record FinalManifestSHA256 with Get-FileHash on the new backup-manifest.json. The refreshed bundle must include the T973 procedure commit and the final Thor commits. If Thor changes again, refresh in another new directory before continuing.
+
+3. Copy authorization.example.json to authorization.json only after the coordinator supplies explicit final authorization and E4 evidence. Set pause/Thor/backup acknowledgements true based on actual confirmations, fill exact references, UTC and final manifest SHA256 (lowercase). Leave detail fields unset until step 7. No permission is inferred from a timeout or from absence of an executable in ps. All mutating stages refuse missing acknowledgements. Authorization expires after one hour.
+
+4. Normal PowerShell, read-only measurements (also verifies registered Ubuntu path and VHDX signature):
+Set-Location -LiteralPath 'V:\masseffect\me1-sw2\out\t973'
+.\maintenance.ps1 -Stage Measure
+Confirm registration is Ubuntu, the exact supplied ext4.vhdx, C and V remain healthy, and backups remain accessible. ready.py checks current source heads/status/live delivery hashes and destination hashes, and rejects recognized WSL build/QEMU/ADB/game processes. A process-name check supplements rather than replaces all-owner acknowledgements.
+
+5. ONLY WITH FINAL AUTHORIZATION AND E4 PASS, TRIM the root filesystem:
+.\maintenance.ps1 -Stage Trim
+This executes wsl -d Ubuntu -u root -- fstrim -v / after all gates and backup/source verification. Save its output. If unsupported or nonzero, stop for review; do not install tools, zero free space, convert to sparse or improvise another method.
+
+6. Ordered stop, gated again:
+.\maintenance.ps1 -Stage Stop
+This checks readiness again, executes wsl -d Ubuntu -- sync, then wsl --shutdown, and requires wsl --list --running --quiet to be empty. No WSL command after this point until restart, except the non-starting list check. Do not let agents resume yet. If another consumer restarts WSL, stop and obtain a new quiet window.
+
+7. Open an administrator PowerShell ONLY when explicitly authorized; there is no automatic elevation. In that shell:
+Set-Location -LiteralPath 'V:\masseffect\me1-sw2\out\t973'
+.\maintenance.ps1 -Stage Inspect
+This selects the exact VHDX filename and runs detail vdisk, without attaching or selecting physical disk numbers. Review diskpart-inspect.log: exact file identity, dynamically expanding type (Dynamic/Expandable, localized label acceptable), no parent, detached. Fixed/differencing, wrong identity, unknown state or any error means STOP. Record DetailType=Dynamic, DetailDetached=true, DetailNoParent=true only after this review; DetailPath must remain exact. Fill DetailLogSHA256 with (Get-FileHash .\diskpart-inspect.log).Hash. Preserve raw detail output. DiskPart scripts intentionally omit noerr so errors abort. Never run clean, format, delete, shrink, expand, attach or sparse conversion.
+
+8. After detail approval, still with WSL stopped and the supplied VHDX exclusively readable:
+.\maintenance.ps1 -Stage Compact
+This uses compact.diskpart.txt: select vdisk file=the exact supplied path; detail vdisk; compact vdisk; detail vdisk; exit. It does not attach a disk or change its type. Measurements before/after capture C free and VHDX length. Review diskpart-compact.log for actual success, even if exit code is zero. On an error do not continue automatically or retry blindly. No space-recovery amount is promised.
+
+9. Restart and measure only after successful detail/compact review:
+.\maintenance.ps1 -Stage Start
+This launches Ubuntu, prints root filesystem/source/options and df, and checks the NRO83 receipt is readable. Confirm root is ext4 and writable and the known paths are readable. Then compare pre/post CFree and VhdLength measurements. Coordinator releases paused agents; Thor owner independently controls any Android execution. No automatic benchmark, FTP, compilation or guest run.
+
+10. Postrestart read-only integrity:
+wsl -d Ubuntu -- python3 /home/icasula/e2-t965-nro83/tests/t973/ready.py
+Run before resuming agents, while authorization/source-state expectations remain valid. Preserve all measurements and logs outside C. If mount/access checks fail, stop and preserve logs; never initialize, format, repair, reinstall or replace the VHDX by improvisation.
+
+Official semantics: compact vdisk supports dynamically expanding VHDs detached or attached read-only:
+https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/compact-vdisk
+WSL storage identification and operational context:
+https://learn.microsoft.com/en-us/windows/wsl/disk-space

@@ -1,0 +1,17 @@
+{
+  "Authorized": false,
+  "AuthorizationEvidence": "",
+  "E4AuditPass": false,
+  "E4Evidence": "",
+  "AllAgentsPaused": false,
+  "ThorStopped": false,
+  "FinalBackupVerified": false,
+  "FinalManifest": "/mnt/v/masseffect/me1-sw2/out/t973/final/backup-manifest.json",
+  "FinalManifestSHA256": "",
+  "Utc": "2000-01-01T00:00:00Z",
+  "DetailPath": "C:\\Users\\halco\\AppData\\Local\\Packages\\CanonicalGroupLimited.Ubuntu_79rhkp1fndgsc\\LocalState\\ext4.vhdx",
+  "DetailType": "",
+  "DetailDetached": false,
+  "DetailNoParent": false,
+  "DetailLogSHA256": ""
+}
