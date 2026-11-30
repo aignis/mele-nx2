@@ -8,7 +8,7 @@ from region import REG,Rejected,analyze,require
 DEFAULT_SOURCE=Path('/home/icasula/me1-permanent/switch-two-core-corpus/b1/sources/code_125.s')
 DEFAULT_DISPATCH=Path('/home/icasula/e2-t897-equivalence/out/t899/integration-03/build/build/dispatch_gen_patched.c')
 def mask(n):return 'UINT64_MAX' if n==64 else hex((1<<n)-1)+'ull'
-def emit(analysis,function='cpp_core',ordered=True):
+def emit(analysis,function='cpp_core',ordered=True,dead_flags=False):
  require(re.fullmatch(r'[A-Za-z_]\w*',function),'invalid exported function')
  def getreg(name):
   x,w=REG[name];return '(s['+str(x)+']&'+mask(w)+')'
@@ -121,10 +121,14 @@ def emit(analysis,function='cpp_core',ordered=True):
   if f['carry_flip']:lines.append('c=!c;')
  for exit in analysis['exits']:
   lines+=['L_'+format(exit,'x')+':;','s[31]=(uint64_t(n)<<31)|(uint64_t(z)<<30)|(uint64_t(c)<<29)|(uint64_t(v)<<28);','return '+hex(exit)+';']
- lines.append('}');return '\n'.join(lines)+'\n'
+ lines.append('}');code='\n'.join(lines)+'\n'
+ if dead_flags:
+  from flag_materialization import prune
+  code=prune(code,analysis)
+ return code
 
 def main():
- p=argparse.ArgumentParser();p.add_argument('cfg',type=Path);p.add_argument('out',type=Path);p.add_argument('--spec',type=Path,default=Path(__file__).parents[1]/'t1174/regions/core_605120.json');p.add_argument('--source',type=Path,default=DEFAULT_SOURCE);p.add_argument('--dispatch',type=Path,default=DEFAULT_DISPATCH);p.add_argument('--function',default='cpp_core');p.add_argument('--ordered',action='store_true',default=True);a=p.parse_args()
+ p=argparse.ArgumentParser();p.add_argument('cfg',type=Path);p.add_argument('out',type=Path);p.add_argument('--spec',type=Path,default=Path(__file__).parents[1]/'t1174/regions/core_605120.json');p.add_argument('--source',type=Path,default=DEFAULT_SOURCE);p.add_argument('--dispatch',type=Path,default=DEFAULT_DISPATCH);p.add_argument('--function',default='cpp_core');p.add_argument('--ordered',action='store_true',default=True);p.add_argument('--dead-flags',action='store_true',help='conservatively omit dead local NZCV materialization (default off)');a=p.parse_args()
  cfg=json.loads(a.cfg.read_text());spec=json.loads(a.spec.read_text());plan=analyze(cfg,spec,a.source,a.dispatch)
- code=emit(plan,a.function,a.ordered);a.out.mkdir(parents=True,exist_ok=True);(a.out/'core.cpp').write_text(code);(a.out/'analysis.json').write_text(json.dumps(plan,indent=2)+'\n');print('EMITTED',len(plan['instructions']),'entry',hex(plan['entry']),'exit',list(map(hex,plan['exits'])),'live flags',plan['flag_live_out'])
+ code=emit(plan,a.function,a.ordered,a.dead_flags);a.out.mkdir(parents=True,exist_ok=True);(a.out/'core.cpp').write_text(code);(a.out/'analysis.json').write_text(json.dumps(plan,indent=2)+'\n');print('EMITTED',len(plan['instructions']),'entry',hex(plan['entry']),'exit',list(map(hex,plan['exits'])),'live flags',plan['flag_live_out'])
 if __name__=='__main__':main()
