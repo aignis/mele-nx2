@@ -8,6 +8,7 @@ assert read(O/'effective-controls.json')['status']=='PASS'
 binary=(O/i['ELF']['name']).read_bytes();assert all(x in binary for x in (b'texture-identity.enable',b'Normandy',b'PF_CONFIG'))
 assert i['corpus']==base['corpus'] and i['runtime']==p['runtime'] and i['effective_archives']==p['effective_archives']
 original=read(O.parent/'128-normandy-profile-prepared/identity-effective.json');assert i['runtime']==original['runtime'] and i['corpus']==original['corpus']
+old_arch=original['effective_archives'];new_arch=i['effective_archives'];removed=set(old_arch)-set(new_arch);added=set(new_arch)-set(old_arch);assert len(removed)==len(added)==1 and next(iter(removed)).endswith('/128-texture-identity/libshadps4_videocore_sw2.a') and next(iter(added)).endswith('/128-texture-identity-gating-fixed/libshadps4_videocore_sw2.a');assert all(old_arch[k]==new_arch[k] for k in set(old_arch)&set(new_arch))
 assert i['runtime']['sw_libc_shims.o']==base['runtime']['sw_libc_shims.o']
 for key in ('ELF','NRO'):assert sha(O/i[key]['name'])==i[key]['sha256']
 assert sha(O/'binary/converted.nro')==i['NRO']['sha256']
