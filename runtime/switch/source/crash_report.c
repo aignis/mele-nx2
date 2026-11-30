@@ -1,3 +1,4 @@
+#include "lift_terminal_runtime.h"
 /* Crash report for runtime-lift.nro: when any thread takes a CPU exception, libnx runs
  * __libnx_exception_handler on its own stack.  We write a plain-text report straight to the SD log fd
  * (write(2), no printf/malloc/stdio: the faulting thread may hold their locks) and terminate with
@@ -67,10 +68,12 @@ static const char *desc_name(u32 d) {
 
 __attribute__((used,noinline)) void __libnx_exception_handler(ThreadExceptionDump *ctx) {
     if (__atomic_exchange_n(&g_in_handler, 1, __ATOMIC_ACQ_REL)) {   /* re-entry: a fault inside the handler */
+        lift_terminal_fault(ctx->pc.x,ctx->lr.x,ctx->far.x,ctx->esr);
         svcSleepThread(3000000000ll);
         svcExitProcess();
         for (;;) {}
     }
+    lift_terminal_fault(ctx->pc.x,ctx->lr.x,ctx->far.x,ctx->esr);
     memcpy(&g_dump, ctx, sizeof g_dump);
     g_fd = lift_session_emergency_fd();
     (void)lift_session_failure("cpu_exception","__libnx_exception_handler",g_dump.error_desc,0,-1,0);
@@ -110,6 +113,7 @@ __attribute__((used,noinline)) void __libnx_exception_handler(ThreadExceptionDum
  * libc terminates. Uses the existing formatter and preopened emergency fd.
  * Earlier cause records remain append-only, including upstream assert hooks. */
 void lift_crash_report_abort(const LiftAbortContext *ctx) {
+ lift_terminal_values("abort_context",ctx->pc,ctx->x[30],ctx->sp,0);
  if (__atomic_exchange_n(&g_in_handler,1,__ATOMIC_ACQ_REL)) return;
  g_fd=lift_session_emergency_fd();
  put_s("LIFT_ABORT schema=1 build=");put_s(lift_session_build());
