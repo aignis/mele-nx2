@@ -41,3 +41,22 @@ for guest in (0x57f411,0x57f488,0x57f4fe,0x57f459):
  proof.append(dict(guest=hex(guest),host=hex(sy[label][0]),label=label,cbz_sites=sites))
 p=O/'effective-controls.json';result=json.loads(p.read_text());result['regenerated_local_targets']=proof;result['qemu_credited_from_producer']=32;p.write_text(json.dumps(result,indent=2))
 print('FOUR LOCAL TARGETS LINKED AND BRANCHED PASS')
+
+# Prove all twelve recovered local cases in the final linked function.
+producer=json.loads((O.parent/'127-cpu-jumptables/receipt.json').read_text())
+new_proof=[]
+for table in producer['new_targets']:
+ end=sy['L_fn_0x7b330_not_local_'+table['jump']][0]
+ branches=[]
+ for pc in range(end-512,end,4):
+  w=struct.unpack('<I',data(pc,4))[0]
+  if w&0x7e000000==0x34000000:branches.append((pc,pc+(signed((w>>5)&0x7ffff,19)<<2)))
+ for guest in table['targets']:
+  label='L_fn_0x7b330_loc_'+guest;assert label in sy
+  sites=[hex(pc) for pc,t in branches if t==sy[label][0]];assert sites,label
+  new_proof.append(dict(jump=table['jump'],guest=guest,host=hex(sy[label][0]),label=label,cbz_sites=sites))
+assert len(new_proof)==12
+result=json.loads((O/'effective-controls.json').read_text());result.update(recovered_127_targets=new_proof,qemu_credited_new=64,qemu_credited_base126=32)
+(O/'effective-controls.json').write_text(json.dumps(result,indent=2))
+(O/'function-code-proof.json').write_text(json.dumps(dict(status='PASS',function='_fn_0x7b330',new_local_targets=new_proof,scope='Final ELF CBZ targets; directed target selection QEMU64 credited from CPU producer, no execution of full target bodies'),indent=2))
+print('TWELVE NEW TARGETS LINKED AND BRANCHED PASS')
