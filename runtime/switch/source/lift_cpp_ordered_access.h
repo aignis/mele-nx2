@@ -28,6 +28,9 @@ template<uint64_t Site> static inline __attribute__((always_inline)) uint64_t rd
   }else if(n==4){
    if(lift_cpp_access_mode==2&&lift_cpp_rcpc_available)asm volatile("ldapr %w0,[%1]":"=r"(v):"r"(p):"memory");
    else asm volatile("ldar %w0,[%1]":"=r"(v):"r"(p):"memory");
+  }else if(n==8){
+   if(lift_cpp_access_mode==2&&lift_cpp_rcpc_available)asm volatile("ldapr %0,[%1]":"=r"(v):"r"(p):"memory");
+   else asm volatile("ldar %0,[%1]":"=r"(v):"r"(p):"memory");
   }else __builtin_trap();
   return v;
  }
@@ -38,6 +41,7 @@ template<uint64_t Site> static inline __attribute__((always_inline)) void wr_sit
   CHECK_W(a,n);TRACE_W(a,n,v);void*p=m+a;LIFT_CPP_SITE_EVENT(1);
   if(n==2)asm volatile("stlrh %w0,[%1]"::"r"(v),"r"(p):"memory");
   else if(n==4)asm volatile("stlr %w0,[%1]"::"r"(v),"r"(p):"memory");
+  else if(n==8)asm volatile("stlr %0,[%1]"::"r"(v),"r"(p):"memory");
   else __builtin_trap();
   return;
  }

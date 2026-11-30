@@ -29,6 +29,7 @@ static inline uint64_t rd(unsigned char *m,uint64_t a,unsigned n){
 static inline void wr(unsigned char *m,uint64_t a,unsigned n,uint64_t v){
  CHECK_W(a,n);TRACE_W(a,n,v);void *p=m+a;
  switch(n){
+ case 8:asm volatile("dmb ish\nstr %0,[%1]"::"r"(v),"r"(p):"memory");break;
  case 2:asm volatile("dmb ish\nstrh %w0,[%1]"::"r"(v),"r"(p):"memory");break;
  case 4:asm volatile("dmb ish\nstr %w0,[%1]"::"r"(v),"r"(p):"memory");break;
  default:__builtin_trap();
@@ -43,3 +44,18 @@ extern uint64_t coverage[186];
 #else
 #define COVER(i) ((void)0)
 #endif
+
+/* Plain stack and vector operations match the pinned original without adding
+ * barriers. No typed guest lvalues: overlapping objects are permitted. */
+static inline uint64_t rd_plain(unsigned char*m,uint64_t a,unsigned n){
+ CHECK_R(a,n);if(n!=8)__builtin_trap();uint64_t v;
+ asm volatile("ldr %0,[%1]":"=r"(v):"r"(m+a):"memory");return v;
+}
+static inline void wr_plain(unsigned char*m,uint64_t a,unsigned n,uint64_t v){
+ CHECK_W(a,n);TRACE_W(a,n,v);if(n!=8)__builtin_trap();
+ asm volatile("str %0,[%1]"::"r"(v),"r"(m+a):"memory");
+}
+static inline void wr_vec(unsigned char*m,uint64_t a,const uint64_t*v){
+ CHECK_W(a,16);TRACE_W(a,8,v[0]);TRACE_W(a+8,8,v[1]);
+ asm volatile("ldr q31,[%0]\nstr q31,[%1]"::"r"(v),"r"(m+a):"v31","memory");
+}

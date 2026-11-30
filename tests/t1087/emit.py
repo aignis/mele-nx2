@@ -24,12 +24,13 @@ def emit(analysis,function='cpp_core',ordered=True):
   if a['Kind']=='imm':return 'uint64_t(int64_t('+str(a['Imm'])+'))'
   if a['Kind']=='mem':
    require(i['MemBytes'] in [1,2,4,8],'unsupported read width')
-   name='rd_site<'+hex(i['PC'])+'>' if ordered and plans[i['PC']]['memory_ordered_eligible'] else 'rd'
+   name=('rd_site<'+hex(i['PC'])+'>' if plans[i['PC']]['memory_ordered_eligible'] else ('rd_plain' if analysis.get('boundary')=='whole-function-ret' else 'rd')) if ordered else 'rd'
+   require(name!='rd_plain' or i['MemBytes']==8,'uncovered plain read width')
    return name+'(m,'+addr(a,i['End'])+','+str(i['MemBytes'])+')'
   raise Rejected('unsupported value operand')
  def store(a,v,i):
   if a['Kind']=='mem':
-   require(i['MemBytes'] in [2,4],'store width needs separate validation')
+   require(i['MemBytes'] in [2,4,8],'store width needs separate validation')
    name='wr_site<'+hex(i['PC'])+'>' if ordered and plans[i['PC']]['memory_ordered_eligible'] else 'wr'
    return name+'(m,'+addr(a,i['End'])+','+str(i['MemBytes'])+','+v+');'
   require(a['Kind']=='reg','unsupported destination')
@@ -46,6 +47,32 @@ def emit(analysis,function='cpp_core',ordered=True):
  for ordinal,item in enumerate(analysis['instructions']):
   i=item['instruction'];f=item['flags'];op=i['Op'];args=i['Args'];kind=f['kind']
   lines.append('L_'+format(i['PC'],'x')+':; COVER('+str(ordinal)+'); // '+i['Text'])
+  if op=='RET':
+   lines+=['s[16]=rd_plain(m,s[26],8);s[26]+=8;','s[31]=(uint64_t(n)<<31)|(uint64_t(z)<<30)|(uint64_t(c)<<29)|(uint64_t(v)<<28);','return s[16];'];continue
+  if op in ['PUSH','POP']:
+   require(len(args)==1 and args[0]['Kind']=='reg' and REG[args[0]['Reg']][1]==64,'only 64-bit register stack supported')
+   if op=='PUSH':lines+=['a='+val(args[0],i)+';s[26]-=8;wr_plain(m,s[26],8,a);']
+   else:lines+=[store(args[0],'rd_plain(m,s[26],8)',i),'s[26]+=8;']
+   continue
+  if op in ['VXORPS','VMOVUPS']:
+   def vector(a):
+    require(a['Kind']=='reg' and re.fullmatch(r'[XY](?:[0-9]|1[0-5])',a['Reg']),'unsupported SIMD register')
+    q=int(a['Reg'][1:]);return [32+q*2,33+q*2]+([64+q*2,65+q*2] if a['Reg'][0]=='Y' else [])
+   if op=='VXORPS':
+    require(len(args)==3 and len(vector(args[0]))==len(vector(args[1]))==len(vector(args[2])),'SIMD shape')
+    dst,aa,bb=map(vector,args)
+    for k,l,j in zip(dst,aa,bb):lines.append('s[%d]=s[%d]^s[%d];'%(k,l,j))
+    if args[0]['Reg'][0]=='X':
+     q=int(args[0]['Reg'][1:]);lines+=['s[%d]=0;s[%d]=0;'%(64+2*q,65+2*q)]
+   else:
+    require(len(args)==2 and args[0]['Kind']=='mem' and i['MemBytes'] in [16,32],'only SIMD store supported')
+    src=vector(args[1]);require(len(src)*8==i['MemBytes'],'SIMD store width mismatch')
+    lines.append('a='+addr(args[0],i['End'])+';')
+    for k in range(0,len(src),2):lines.append('wr_vec(m,a+%d,s+%d);'%(k*8,src[k]))
+   continue
+  if op=='CMOVG':
+   require(args[0]['Kind']=='reg' and f['set_condition'] is None,'CMOV shape')
+   lines.append('if(!z&&n==v){'+store(args[0],val(args[1],i),i)+'}else{'+store(args[0],val(args[0],i),i)+'}');continue
   if op.startswith('J'):
    if f['carry_flip']:lines.append('c=!c;')
    target=i['End']+args[0]['Imm'];lines.append(('goto ' if op=='JMP' else 'if('+cond[f['branch_condition']]+')goto ')+'L_'+format(target,'x')+';');continue
@@ -56,7 +83,7 @@ def emit(analysis,function='cpp_core',ordered=True):
   elif op in ['MOV','MOVZX']:lines.append(store(args[0],val(args[1],i),i))
   else:
    require(args and args[0]['Kind']=='reg','arithmetic memory destination is not supported')
-   width=REG[args[0]['Reg']][1];require(width in [32,64],'arithmetic sub-width requires another lowering proof');m=mask(width)
+   width=REG[args[0]['Reg']][1];require((width in [32,64] or width==8 and op=='TEST'),'arithmetic sub-width requires another lowering proof');m=mask(width)
    lines.append('a='+val(args[0],i)+';')
    if len(args)>1:lines.append('b='+val(args[1],i)+';')
    if op=='TZCNT':lines.append('r=b?__builtin_ctzll(b):'+str(width)+';')
@@ -71,6 +98,8 @@ def emit(analysis,function='cpp_core',ordered=True):
      cf='((a>>('+str(width)+'-b))&1)' if op=='SHL' else '((a>>(b-1))&1)'
      lines.append('saved_c='+cf+';n=(r>>'+str(width-1)+')&1;z=!r;v='+('(n!=saved_c)' if op=='SHL' else '((a>>'+str(width-1)+')&1)')+';c='+('!saved_c' if f['shift_carry_inverted'] else 'saved_c')+';')
      parity(f);lines.append('}')
+   elif op=='SAR':
+    require(kind=='preserve' and width in [32,64],'unproved SAR flags');lines.append('b&='+str(width-1)+';r=((a>>b)|((a>>'+str(width-1)+')?('+m+'^('+m+'>>b)):0))&'+m+';')
    elif op=='IMUL':
     require(width==32,'only proven 32-bit signed IMUL is supported')
     lines.append('wide=uint64_t(int64_t(int32_t(a))*int64_t(int32_t(b)));r=wide&0xffffffffull;')
