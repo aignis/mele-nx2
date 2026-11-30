@@ -3,7 +3,10 @@ import argparse,json,re,struct
 from pathlib import Path
 
 def read(path):
- data=Path(path).read_bytes();pos=0;rows=[];rings=[];ring=0
+ return decode(Path(path).read_bytes())
+
+def decode(data,session=False):
+ pos=0;rows=[];rings=[];ring=0
  def partial(offset,expected,reason):
   return dict(complete=False,recovered_records=len(rows),rings=rings,records=rows,
               partial=dict(offset=offset,ring=ring,available=len(data)-offset,expected=expected,reason=reason))
@@ -33,7 +36,15 @@ def read(path):
    if len(data)-pos<16+size:return partial(start,16+size,'incomplete record body')
    serial=struct.unpack_from('<Q',data,pos+16)[0]
    rows.append(dict(ring=ring,offset=start,serial=serial,size=size));info['records']+=1;pos+=16+size
- if pos!=len(data):return partial(pos,0,'trailing data')
+ if not session and pos!=len(data):return partial(pos,0,'trailing data')
  return dict(complete=True,recovered_records=len(rows),rings=rings,records=rows,offset=pos)
+def read_session(path):
+ data=Path(path).read_bytes();offset=0;snapshots=[]
+ while offset<len(data):
+  result=decode(data[offset:],session=True);result['session_offset']=offset;snapshots.append(result)
+  if not result['complete']:break
+  offset+=result['offset']
+ return dict(complete=bool(snapshots) and all(s['complete'] for s in snapshots),snapshots=snapshots)
+
 if __name__=='__main__':
- p=argparse.ArgumentParser();p.add_argument('path');a=p.parse_args();r=read(a.path);print(json.dumps(r,indent=2));raise SystemExit(0 if r['complete'] else 2)
+ p=argparse.ArgumentParser();p.add_argument('path');a=p.parse_args();r=read_session(a.path);print(json.dumps(r,indent=2));raise SystemExit(0 if r['complete'] else 2)

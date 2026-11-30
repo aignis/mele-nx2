@@ -136,18 +136,21 @@ template<class T> bool DumpRing(Ring<T>& ring,uint64_t kind) {
   if(!Write(tag,sizeof(tag)) || !Write(&row,sizeof(row)))return false;
  }
  uint64_t footer[]={kind|0x80000000,0,busy,ring.dropped.load()};
- return Write(footer,sizeof(footer));
+ const bool ok=Write(footer,sizeof(footer));
+ if(busy)Error(EBUSY); // Missing rows must never be certified complete.
+ return ok;
 }
 inline void Start(const char* path) {
  fd=::open(path,O_WRONLY|O_CREAT|O_APPEND,0666);
  char status[1024];auto n=std::snprintf(status,sizeof(status),"%s.status",path);
  if(n>0 && size_t(n)<sizeof(status))status_fd=::open(status,O_WRONLY|O_CREAT|O_APPEND,0666);
 }
-inline bool Persist(const char* state,int error,uint64_t offset,uint64_t ring) {
- char line[256];auto n=std::snprintf(line,sizeof(line),
- "116 fatal state=%s owner=%llu errno=%d offset=%llu ring=%llu busy=%llu\n",state,
+inline bool Persist(const char* state,int error,uint64_t offset,uint64_t ring,
+                    const char* reason="device_lost",const char* phase="fatal") {
+ char line[512];auto n=std::snprintf(line,sizeof(line),
+ "116 fatal state=%s owner=%llu errno=%d offset=%llu ring=%llu busy=%llu reason=%.96s phase=%.48s\n",state,
  (unsigned long long)dump_owner.load(),error,(unsigned long long)offset,
- (unsigned long long)ring,(unsigned long long)dump_busy.load());
+ (unsigned long long)ring,(unsigned long long)dump_busy.load(),reason,phase);
  // Independent preopened descriptor survives failure of the binary output.
  bool ok=Journal115::Write(status_fd,line,size_t(n));
  int status_error=ok?0:(status_fd<0?EBADF:errno);
@@ -156,44 +159,54 @@ inline bool Persist(const char* state,int error,uint64_t offset,uint64_t ring) {
  }
  if(!ok) {
   // Do not report completion if the independent status channel failed.
-  n=std::snprintf(line,sizeof(line),"116 fatal state=status_error errno=%d offset=%llu ring=%llu original=%s\n",
-   status_error,(unsigned long long)offset,(unsigned long long)ring,state);
+  n=std::snprintf(line,sizeof(line),"116 fatal state=status_error errno=%d offset=%llu ring=%llu original=%s reason=%.96s phase=%.48s\n",
+   status_error,(unsigned long long)offset,(unsigned long long)ring,state,reason,phase);
   Journal115::Write(Journal115::fatal_fd,line,size_t(n));
   if(Journal115::fatal_fd>=0 && ::fsync(Journal115::fatal_fd)!=0)++Journal115::io_errors;
  }
  return ok;
 }
-template<class Diagnostics> DumpResult Dump(const char* hook,Diagnostics diagnostics) {
+template<class Diagnostics> DumpResult Dump(const char* hook,Diagnostics diagnostics,bool recoverable=false) {
+ const auto wait_deadline=std::chrono::steady_clock::now()+FatalWait;
+ retry:
+ const char* phase=recoverable?"before_recovery":"before_exit";
  auto expected=DumpState::Idle;
  if(!dump_state.compare_exchange_strong(expected,DumpState::Writing,std::memory_order_acq_rel)) {
   ++dump_busy;
   if(dump_owner.load(std::memory_order_acquire)==reinterpret_cast<uintptr_t>(&owner_token)) {
-   Persist("reentrant",EDEADLK,0,0);return DumpResult::Reentrant;
+   Persist("reentrant",EDEADLK,0,0,hook,phase);return DumpResult::Reentrant;
   }
-  const auto deadline=std::chrono::steady_clock::now()+FatalWait;
+  const auto deadline=wait_deadline;
   while((expected=dump_state.load(std::memory_order_acquire))==DumpState::Writing) {
    if(std::chrono::steady_clock::now()>=deadline) {
-    Persist("wait_timeout",ETIMEDOUT,0,0);return DumpResult::Timeout;
+    Persist("wait_timeout",ETIMEDOUT,0,0,hook,phase);return DumpResult::Timeout;
    }
    std::this_thread::sleep_for(std::chrono::milliseconds(1));
   }
+  if(expected==DumpState::Idle)goto retry;
+  Persist("joined",expected==DumpState::Error?EIO:0,0,0,hook,phase);
   return expected==DumpState::Complete?DumpResult::Complete:DumpResult::Error;
  }
  dump_owner.store(reinterpret_cast<uintptr_t>(&owner_token),std::memory_order_release);
- VA1354::lost=true;VA1354::Dump(hook);
+ dump_errno=0;dump_offset=0;dump_ring=0;
+ const auto errors=Journal115::io_errors.load();
+ if(!Persist("writing",0,0,0,hook,phase))Error(EIO);
+ // Reserve failures are recoverable; never poison VA or freeze GPU telemetry.
+ if(!recoverable){VA1354::lost=true;VA1354::Dump(hook);}
  char line[384];auto n=std::snprintf(line,sizeof(line),"116 dump hook=%s ms=%llu misses=%llu busy=%llu dispatch_bytes=%zu event_bytes=%zu cpu_ns=%llu command_bytes=%zu observation_bytes=%zu\n",hook,
  (unsigned long long)Journal115::Millis(),(unsigned long long)registry_misses.load(),(unsigned long long)dump_busy.load(),sizeof(Dispatch),sizeof(Event),(unsigned long long)ClockNs(),sizeof(CommandRow),sizeof(Observation));
  if(n<0 || size_t(n)>=sizeof(line))Error(EOVERFLOW);
  else if(Write(line,size_t(n)) && DumpRing(dispatches,1) && DumpRing(events,2) && DumpRing(commands,3))DumpRing(observations,4);
  if(fd>=0 && ::fsync(fd)!=0)Error(errno);
- const auto errors=Journal115::io_errors.load();
  Journal115::Record(Journal115::fatal_fd,hook);
  diagnostics();
  if(Journal115::fatal_fd>=0 && ::fsync(Journal115::fatal_fd)!=0)Error(errno);
  if(Journal115::io_errors.load()!=errors && !dump_errno)Error(EIO);
- if(!Persist(dump_errno?"error":"complete",dump_errno,dump_offset,dump_ring))Error(EIO);
- dump_state.store(dump_errno?DumpState::Error:DumpState::Complete,std::memory_order_release);
- return dump_errno?DumpResult::Error:DumpResult::Complete;
+ if(!Persist(dump_errno?"error":"complete",dump_errno,dump_offset,dump_ring,hook,phase))Error(EIO);
+ const auto result=dump_errno?DumpResult::Error:DumpResult::Complete;
+ if(recoverable)dump_owner.store(0,std::memory_order_release);
+ dump_state.store(recoverable?DumpState::Idle:(dump_errno?DumpState::Error:DumpState::Complete),std::memory_order_release);
+ return result;
 }
 inline DumpResult Dump(const char* hook) {return Dump(hook,[]{});}
 }
