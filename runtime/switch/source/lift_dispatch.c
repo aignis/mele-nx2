@@ -29,9 +29,7 @@
 #include "lift_hle_io.h"
 #endif
 
-typedef struct { uint64_t vaddr; uint32_t type; void (*fn)(void); const char *name; } import_slot;
-extern const import_slot import_slots[];
-extern const unsigned import_slots_len;
+#include "imports_gen.h"
 typedef struct { const char *name; void *fn; } shim_entry;
 extern const shim_entry shim_table[];
 extern const unsigned shim_table_len;
