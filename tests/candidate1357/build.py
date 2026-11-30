@@ -27,7 +27,7 @@ inline void FreezeGuard(const char* path){std::call_once(Guard1357::freeze_once,
     VA1354::GuardLog("device_requirements");
 '''+anchor)
  s=rep(s,'    if (device_result != vk::Result::eSuccess) {','    if (device_result != vk::Result::eSuccess) {\n        Guard1357::rc=int(device_result);VA1354::GuardLog("createDevice_failed_UNACCREDITED");')
- anchor='    VULKAN_HPP_DEFAULT_DISPATCHER.init(*device);' 
+ anchor='    VULKAN_HPP_DEFAULT_DISPATCHER.init(*device);'
  # Switch branch only; other platform source exists but not built.
  create=r'''
     if(Guard1357::requested){
