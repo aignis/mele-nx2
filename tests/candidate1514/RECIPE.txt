@@ -1,0 +1,79 @@
+T1514 (lector completo). Entrega: V:/masseffect/me1-sw2/out/126-real-profile-load/full-reader.
+Continuacion aislada de out/126-savedata-stat/RECIPE.txt; no modifica el 126.
+Resultado: lector original completo desde 0x161fdd0 hasta su retorno normal, seguido
+del consumidor original 0x1c4ac50 -> 0x1c4c610. Sin parchear instrucciones guest.
+Pasada iniciada 30-nov-2026 22:41 UTC, con limite treinta minutos.
+
+REPRODUCCION
+wsl -d Ubuntu -- python3 /mnt/v/masseffect/me1-sw2/out/126-real-profile-load/full-reader/native.py
+wsl -d Ubuntu -- python3 /mnt/v/masseffect/me1-sw2/out/126-real-profile-load/full-reader/native.py --sanitize
+wsl -d Ubuntu -- python3 /mnt/v/masseffect/me1-sw2/out/126-real-profile-load/full-reader/finalize.py
+Requiere Linux x86-64, GCC/G++, AVX, devkit no necesario. Todos los .o de esta entrega
+son HOST x86-64; ninguno se incorpora a NRO. Proveedor out/126-savedata-stat/source.
+Imagen /home/icasula/e2-t29-qemu-20261124/guest_image.bin, SHA256
+f0ebd7260812d4a0e9eab4b81b6c76ba2743bd320ee1803ff2f3b7f90aa6563a.
+Mapa de imports y hashes exactos en native-result.json; flags y comandos en native-command.json.
+Se copia out/126-real-profile-load/input-copy a snapshot-copy; se restaura al terminar.
+El truncado y el CRC alterado son archivos fisicos de esa copia, no modificaciones de RAM.
+
+COMPORTAMIENTO ORIGINAL EJECUTADO
+Se entra por una llamada SysV normal a 0x161fdd0, con TArray vacio y nombre UTF16
+GamerProfile.ps4sav; el argumento this es NULL porque este lector no lo desreferencia.
+El juego solicita usuario, obtiene thread ID, bloquea mutex, crea el allocator original,
+construye M1.GamerProfile, monta RO, crea /savedata0/GamerProfile.ps4sav,
+ejecuta Stat, asigna TArray, abre, lee y cierra; desmonta y libera sus temporales.
+Se ejecutan tambien cleanup, balance de recursion/mutex, stack guard y ret original.
+Ya no hay entrada intermedia, stack sintetico, single-step ni salto al banco antes del cleanup.
+Codigo original RX en memoria; GOT enlazada a imports host/HLE. Imagen original intacta.
+
+HELPERS HLE Y LIBC, SEPARADOS DEL JUEGO
+Usuario inicial: fixture 0x10000001, igual que shim efectivo y snapshot recogido.
+Thread ID real gettid; mutex pthread real del host, con contadores lock/unlock.
+Mount2/Umount y Stat/Open/Read/Close: bridges de punteros al proveedor real aislado.
+No se devuelve exito ficticio de montaje, existencia, lectura ni CRC.
+malloc/calloc/realloc/free nativos con registro de asignaciones, caller y liberacion;
+allocator/resize/liberacion de temporales siguen siendo instrucciones originales guest.
+Libc de bytes estandar; helpers UTF16 para ancho Orbis de dos bytes.
+_Towctrans conserva semantica Latin-1 del shim efectivo. vsnwprintf_s implementa
+%s/%ls y %% con va_list SysV, escribe salida y falla ante otro formato o falta de espacio.
+La unica plantilla encontrada al ejecutar es %ls/%ls; no se sustituye el constructor UE3.
+Helpers de usuario, cadenas y mutex se detallan en native.c y helpers-reference.txt.
+ASan/UBSan instrumenta proveedor y helpers host; instrucciones guest no instrumentadas.
+
+PRUEBAS Y PROPIEDAD
+Cinco procesos sin sanitizador y cinco con ASan/UBSan: dos positivos, CRC invalido,
+archivo de 11 bytes y ausencia. Todos retornan normalmente. Logs separados en sanitized/.
+En todos: un Mount2 y Umount reales, un lock y unlock, recursion del juego igual a cero.
+Stat posterior al retorno devuelve ENOENT porque el lector ya desmonto.
+Positivos y corrupcion/truncado: un Stat, Open, Read y Close; bytes iguales a lectura del proveedor.
+Ausencia: Stat ENOENT, cero Open/Read/Close, TArray vacio; consumidor devuelve cero.
+Al volver del lector quedan solo el singleton allocator global de 8 bytes y, si hay archivo,
+el buffer TArray del llamador. Cero temporales del lector retenidos, sin free desconocido.
+Los positivos producen 2250 bytes, capacidad asignada por el juego 2563; truncado produce
+11 bytes con capacidad 44. El banco no preasigna ni ajusta esas capacidades.
+Consumidor real: retorno 1, bit de aceptacion, version 50, 98 pares iguales al serializado.
+En salida positiva hay 20 buffers alcanzables desde el objeto, con raices en +0x250,
++0x280, +0x2a0, +0x2c0, +0x2d0 y +0x310; no se inventan nombres de campos.
+CRC invalido, truncado y ausencia: retorno 0, bit de aceptacion sin activar, cero buffers de salida.
+El registro de alcance no constituye prueba del destructor original de ese objeto.
+Teardown del banco libera TArray y buffers alcanzables mediante metodo ORIGINAL del
+allocator 0x164a2e0; queda solo su singleton global. Ese teardown es del banco,
+no se presenta como cleanup UE3 ni destructor UBioGamerProfile.
+
+ESTADO INSTALADO Y PARTIDA
+Se acredita deserializacion dentro del registro de salida proporcionado por el banco.
+No se acredita instalacion en un UObject vivo, UBioGamerProfile, menu ni partida retomable.
+El llamador externo 0x1c59380 necesita objeto/vtable, almacenamiento y contexto UE3:
+usa globales file manager 0x267e528, tabla virtual 0x2777c00 y contexto 0x27569a8.
+reader.dis y load-caller.dis conservan las instrucciones exactas; el llamador externo no se ejecuto.
+El snapshot recogido contiene exactamente tres archivos: GamerProfile.ps4sav de 2250 bytes,
+sce_sys/param.sfo de 1596 y sce_sys/icon0.png de 52866. manifest.sha256.json es recibo, no payload.
+Solo hay perfil como payload del snapshot; no hay otro archivo de carrera/nivel.
+El constructor original 0x1c5d310 contiene alternativas Save_%04d, QuickSave, AutoSave,
+ChapterSave; la imagen incluye extension .ps4sav. Son formatos estaticos posibles,
+no nombres concretos de una partida existente ni prueba de que una deba existir ya.
+Falta obtener/producir un payload real de carrera y slot, con metadata valida y contexto
+UE3 de enumeracion/seleccion; despues cargar estado de mundo/nivel y comprobar restauracion.
+El perfil puede incluir referencias o progreso global: eso no sustituye un payload de partida.
+No se deduce ausencia de guardados fuera del snapshot recogido ni se han buscado en consola.
+Sin NRO nuevo, cambios CPU, consola, mezcla con 127 ni candidata de rendimiento.
