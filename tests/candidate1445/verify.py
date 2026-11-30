@@ -1,7 +1,14 @@
 ﻿import sys,json,hashlib,subprocess
 from pathlib import Path
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'candidate1382'))
-from verify import members
+def members(p):
+ b=p.read_bytes();assert b[:8]==b'!<arch>\n';pos=8;table=b'';out={}
+ while pos<len(b):
+  h=b[pos:pos+60];n=int(h[48:58]);name=h[:16].decode().strip();data=b[pos+60:pos+60+n];pos+=60+n+n%2
+  if name=='//':table=data;continue
+  if name=='/':continue
+  name=table[int(name[1:]):].split(b'/\n')[0].decode() if name.startswith('/') else name.rstrip('/')
+  assert name not in out;out[name]=hashlib.sha256(data).hexdigest()
+ return out
 O=Path(sys.argv[1]);B=Path('/mnt/v/masseffect/me1-sw2/out/121-memory-recovery-prepared/candidate-inputs/libshadps4_videocore_sw2.a');R=Path('/home/icasula/e2-t1404-merged/source');P='/opt/devkitpro/devkitA64/bin/aarch64-none-elf-'
 a=members(B);b=members(O/B.name);assert a.keys()==b.keys();changed=[n for n in a if a[n]!=b[n]];receipt=json.loads((O/'receipt.json').read_text());assert set(changed)=={v['member'] for v in receipt['objects']} and len(changed)==5
 bindings=json.loads(Path('/mnt/v/masseffect/me1-sw2/out/122-memory-recovery-nosve/source-object-binding.json').read_text())
