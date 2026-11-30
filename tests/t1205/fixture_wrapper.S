@@ -9,4 +9,7 @@ fixture_run:
 .global _recomp_indirect_call
 _recomp_indirect_call:
  br x16
+.global _recomp_indirect_jump
+_recomp_indirect_jump:
+ br x16
 .section .note.GNU-stack,"",%progbits

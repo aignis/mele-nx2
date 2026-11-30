@@ -1,0 +1,68 @@
+{
+  "task": "T1205 (utilidad del profiler)",
+  "reference": "0421d01b",
+  "adapter": "85863e1b",
+  "runs": [
+    "original1: original,1Hz",
+    "off1: instrumented OFF,1Hz",
+    "on1: instrumented ON,1Hz",
+    "on100: instrumented ON,100Hz"
+  ],
+  "selection": false,
+  "windows": [
+    "flip30_to_flip150:120 flips",
+    "flip150_to_flip150_plus30s"
+  ],
+  "phase": "Determine from effective guest file operations, submits and checkpoint contents; flips alone are not proof of a scene.",
+  "ceil_seconds": 120,
+  "minimum_post_seconds": 30,
+  "metrics": [
+    "principal thread CPU and wall ns per flip",
+    "actual sampler cycles / elapsed seconds",
+    "principal valid unknown BUSY and loss counts",
+    "first full monotonic time or observed lower bound"
+  ],
+  "coverage": "Logical guest wall occupancy only. Not interrupted PC or on-CPU time. Negative labels retain zero function.",
+  "utility": "Require recoverable main attribution in both windows and >=100 valid main samples over30s for coarse function ranking. 1Hz cannot resolve percent-level functions. Rejected candidates remain unpromoted.",
+  "unchanged": "guest originals and0421d01b; no NRO or deployment",
+  "technical_exclusions": [
+    "original1: harness1Hz timespec tv_nsec=1e9 caused EINVAL and busy loop; excluded before comparisons. Corrected timespec and require actual tick rate near request."
+  ],
+  "diagnostic_corrections": [
+    {
+      "run": "shim1",
+      "change": "Retire imported shim frame before known returning import trampoline; result next invalidation main0x769e30."
+    },
+    {
+      "run": "filtered100",
+      "change": "Pending tail until balanced target entry; owner filter and8192buffer; result zero loss but invalidation byfixed720returningobserver."
+    },
+    {
+      "run": "helper100",
+      "change": "Certify fixed720 observer; sample principal CPU clock externally at100Hz; no guest wait, scheduling or response policy changes."
+    },
+    {
+      "run": "mismatch8",
+      "change": "Bounded8second first-error diagnosis: main callback0x1648730 enters inside HLE atdepth4 without certification."
+    },
+    {
+      "run": "callback100",
+      "change": "Certify only existing call_guest_cb gate; conservative stack checks remain enforced."
+    },
+    {
+      "run": "callback1",
+      "change": "Same binary ascallback100,1Hzcontrol of diagnostic resolution; distinct from selection."
+    },
+    {
+      "run": "depth512",
+      "change": "Remove observed128depth saturation with bounded512depth; config-only capacity change; repeat30second post window."
+    }
+  ],
+  "limits": [
+    "All ratios descriptive single diagnostic runs; no selection confidence interval or equivalent-work savings claim.",
+    "Logical function wall occupancy includes blocked/sleeping guest threads and certified returning helpers. It cannot measure per-function executed CPU.",
+    "100Hz may be phase locked; function counts give observed resolution only, not independent statistical confidence.",
+    "Instrumented main boundary CPU is exact; post CPU is interpolated between clock reads with explicit bracket.",
+    "No native mock result validates Horizon rendering or an actual3D scene."
+  ]
+}

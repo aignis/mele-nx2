@@ -13,6 +13,7 @@ static void sample(unsigned coverage,uint64_t fn) {
  if(s->coverage!=coverage)fprintf(stderr,"tick=%llu expected=%u actual=%llu fn=%llu\n",(unsigned long long)tick,coverage,(unsigned long long)s->coverage,(unsigned long long)s->function);
  assert(s->coverage==coverage);assert(s->function==fn);
 }
+void _recomp_call_shim(void){pf_event(PF_HLE_IN,0,0);sample(PF_HLE,0);pf_event(PF_HLE_OUT,0,0);sample(PF_VALID,0x100);}
 static unsigned fixture_expected=PF_VALID;
 void fixture_sample(void){sample(fixture_expected,fixture_expected==PF_VALID?0x200:0);}
 extern void fixture_raw_indirect(void) __asm__("_fn_0x600");
@@ -35,6 +36,9 @@ int main(int argc,char **argv){
  pf_activate(&context[0],77);
  // sampler emits both fibers; last record is inactive B. Inspect active A explicitly.
  const PfSample *s;pf_sample(++tick);size_t n=pf_records(&s);assert(s[n-2].function==1 && s[n-2].coverage==PF_VALID);
+ // Owner-filtered sampling emits exactly one identified fiber, including inactive.
+ size_t before=n;pf_sample_thread(++tick,77);n=pf_records(&s);assert(n==before+2); /* A and B share owner77 here */
+ before=n;pf_sample_thread(++tick,999);assert(pf_records(&s)==before);
  // Unknown transfer is latched; entry and apparently matching returns cannot repair it.
  pf_event(PF_UNKNOWN,0,0);enter(4,700);leave(4,700);pf_sample(++tick);n=pf_records(&s);assert(!s[n-2].function && s[n-2].coverage==PF_EXIT);
  pf_activate(0,77);
@@ -46,7 +50,12 @@ int main(int argc,char **argv){
  pf_event(PF_HLE_IN,0,0);sample(PF_HLE,0);pf_event(PF_HLE_OUT,0,0);leave(2,900);sample(PF_HLE,0);
  pf_event(PF_HLE_OUT,0,0);sample(PF_VALID,1);
  pf_event(PF_HLE_IN,0,0);enter(3,900);sample(PF_MISMATCH,0);
+ PfFailure failure[2];size_t failures=pf_failures(failure,2);assert(failures==1 && failure[0].thread==88 && failure[0].kind==PF_ENTER && failure[0].function==3 && failure[0].hle==1 && failure[0].top_hle==0);
  root();if(!setjmp(jb))fixture_nonlocal();sample(PF_EXIT,0);enter(2,900);sample(PF_EXIT,0);
+ root();enter(1,1000);pf_event(PF_TAIL,2,1000);sample(PF_PENDING,0);
+ enter(2,1000);sample(PF_VALID,2);leave(2,1000);sample(PF_UNROOTED,0);
+ root();enter(1,1000);pf_event(PF_TAIL,2,1000);enter(2,900);sample(PF_MISMATCH,0);
+ root();enter(1,1000);pf_event(PF_TAIL,2,1000);leave(1,1000);sample(PF_PENDING,0);
  root();enter(1,1000);pf_event(PF_TAIL,2,900);sample(PF_MISMATCH,0);
  root();enter(1,1000);leave(2,1000);sample(PF_MISMATCH,0);
  root();enter(1,1000);enter(2,1100);sample(PF_MISMATCH,0);
@@ -57,7 +66,7 @@ int main(int argc,char **argv){
  root();pthread_t thread;assert(!pthread_create(&thread,0,sampling,0));
  for(unsigned i=0;i<100000;i++){enter(10,1000);enter(20,900);leave(20,900);leave(10,1000);root();}
  atomic_store(&stop,1);pthread_join(thread,0);n=pf_records(&s);
- for(size_t i=0;i<n;i++){assert(s[i].coverage!=PF_VALID || s[i].function);assert(s[i].coverage==PF_VALID || !s[i].function);}
+ for(size_t i=0;i<n;i++){if(s[i].coverage==PF_BUSY)assert(s[i].thread==77 || s[i].thread==88);assert(s[i].coverage!=PF_VALID || s[i].function);assert(s[i].coverage==PF_VALID || !s[i].function);}
  for(unsigned i=0;i<PF_RECORDS;i++)pf_sample(++tick);
  assert(pf_lost());
  puts("PASS integrated direct indirect recursion tail fibers HLE callback longjmp negatives overflow publication");

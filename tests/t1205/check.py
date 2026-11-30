@@ -9,7 +9,7 @@ run([O/'sanitized'],'sanitizer.log')
 run(['python3',T/'overlay.py',R,O/'runtime'],'overlay.log')
 flags=['-O2','-g','-march=armv8-a','-mtp=soft','-fPIE','-D__SWITCH__','-DLIFT_NATIVE_2CORE','-DLIFT_SYNC_CHECKS','-DLIFT_T73_SIX_CORE','-DLIFT_NOLOG','-DME1_FAST_HLE=1','-DLIFT_NAME=profiler','-DLIFT_STOP=0','-DLIFT_FAULT=0','-DLIFT_TRACE_RING=0','-DLIFT_TRACE_FULL=0']
 for d in [P,R/'runtime/switch/source',R/'runtime/bare',Path('/opt/devkitpro/libnx/include'),Path('/opt/devkitpro/libounce/include'),Path('/opt/devkitpro/portlibs/switch/include')]:flags+=['-I'+str(d)]
-for source in (O/'runtime').glob('*.c'):
+for source in list((O/'runtime').glob('*.c'))+list((O/'runtime').glob('*.S')):
  run(['/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc',*flags,'-c',source,'-o',O/(source.stem+'.o')],source.name+'.compile.log')
 # Transformation negatives must invalidate before a potentially nonlocal transfer.
 from transform import transform

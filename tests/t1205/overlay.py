@@ -32,3 +32,10 @@ for name,relative in [('runtime_lift.c','runtime/switch/source/runtime_lift.c'),
  assert s!=original,name
  (a.dest/name).write_text(s)
 print('runtime overlays: context, HLE, roots, frozen default OFF, existing 1 Hz sampler')
+
+# Existing guest callback entry is the only certified HLE reentry gate.
+from transform import hook
+callback=a.source/'runtime/bare/guest_call.S'
+text=callback.read_text();assert text.count('call_guest_cb:\n')==1
+text=text.replace('call_guest_cb:\n','call_guest_cb:\n'+hook(8,0))
+(a.dest/'guest_call.S').write_text(text)

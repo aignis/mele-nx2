@@ -7,6 +7,7 @@ typedef struct {
  void *key;
  uint64_t generation,thread,coverage,overflows;
  unsigned depth,hle,armed,active;
+ PfFailure failure;
  Frame stack[PF_DEPTH];
 } Fiber;
 static Fiber fibers[PF_FIBERS];
@@ -73,10 +74,18 @@ void pf_event(unsigned kind,uint64_t fn,uintptr_t sp) {
   goto out;
  }
  if(kind==PF_TAIL){
-  if(f->coverage==PF_VALID && (!f->depth || f->stack[f->depth-1].sp!=sp || f->stack[f->depth-1].hle!=f->hle))f->coverage=PF_MISMATCH;
+  if(f->coverage==PF_VALID){
+   if(!f->depth || f->stack[f->depth-1].sp!=sp || f->stack[f->depth-1].hle!=f->hle)f->coverage=PF_MISMATCH;
+   else {f->armed=3;f->coverage=PF_PENDING;}
+  }
   goto out;
  }
  if(kind==PF_ENTER){
+  if(f->coverage==PF_PENDING && f->armed==3){
+   if(!f->depth || f->stack[f->depth-1].sp!=sp || f->stack[f->depth-1].hle!=f->hle)f->coverage=PF_MISMATCH;
+   else {f->stack[f->depth-1].fn=fn;f->coverage=PF_VALID;f->armed=0;}
+   goto out;
+  }
   if(f->armed==1 && !f->depth && f->coverage==PF_UNROOTED){f->coverage=PF_VALID;f->armed=0;}
   else if(f->coverage!=PF_VALID)goto out;
   else if(!f->depth){f->coverage=PF_UNROOTED;goto out;}
@@ -99,15 +108,21 @@ void pf_event(unsigned kind,uint64_t fn,uintptr_t sp) {
   if(top->fn!=fn || top->sp!=sp || top->hle!=f->hle){f->coverage=PF_MISMATCH;goto out;}
   if(!--f->depth)f->coverage=PF_UNROOTED;
  } else f->coverage=PF_MISMATCH;
-out: unlock(&f->lock);
+out:
+ if(f->coverage==PF_MISMATCH&&!f->failure.kind){
+  Frame *top=f->depth?&f->stack[f->depth-1]:0;
+  f->failure=(PfFailure){f->thread,kind,fn,sp,top?top->fn:0,top?top->sp:0,f->depth,f->hle,top?top->hle:0};
+ }
+ unlock(&f->lock);
 }
-void pf_sample(uint64_t ns) {
+void pf_sample_thread(uint64_t ns,uint64_t thread) {
  if(!enabled)return;
  /* One sampler, preallocated append-only buffer. Failed try-lock means no attribution. */
  lock(&registry);
  for(unsigned i=0;i<PF_FIBERS;i++){
-  Fiber *f=&fibers[i];if(!f->key)continue;
-  PfSample s={.ns=ns,.fiber=i+1,.lost=__atomic_load_n(&lost,__ATOMIC_RELAXED)};
+  Fiber *f=&fibers[i];if(!f->key || (thread && f->thread!=thread))continue;
+  /* Registry protects owner/generation even when the event lock is BUSY. */
+  PfSample s={.ns=ns,.fiber=i+1,.thread=f->thread,.generation=f->generation,.lost=__atomic_load_n(&lost,__ATOMIC_RELAXED)};
   if(atomic_flag_test_and_set_explicit(&f->lock,memory_order_acquire))s.coverage=PF_BUSY;
   else {
    s.thread=f->thread;s.generation=f->generation;s.depth=f->depth;s.overflows=f->overflows;
@@ -120,5 +135,14 @@ void pf_sample(uint64_t ns) {
  }
  unlock(&registry);
 }
+void pf_sample(uint64_t ns){pf_sample_thread(ns,0);}
 size_t pf_records(const PfSample **out){*out=records;return written;}
 uint64_t pf_lost(void){return __atomic_load_n(&lost,__ATOMIC_RELAXED);}
+
+size_t pf_failures(PfFailure *out,size_t cap){
+ size_t n=0;lock(&registry);
+ for(unsigned i=0;i<PF_FIBERS && n<cap;i++){
+  Fiber*f=&fibers[i];lock(&f->lock);if(f->failure.kind)out[n++]=f->failure;unlock(&f->lock);
+ }
+ unlock(&registry);return n;
+}
