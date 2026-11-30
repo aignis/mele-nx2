@@ -38,7 +38,7 @@ for k in ['archives','corpus']:
 for n in ['lift-gen','pd3-gen','codex-imports']:(R/'out'/n).is_symlink() or (R/'out'/n).symlink_to(W/'out'/n,target_is_directory=True)
 for n in ['runtime/switch/Makefile.runtime-lift','scripts/patch_replay_libgcc.py','scripts/t22_check_two_core_corpus.py']:shutil.copy2(W/n,R/n)
 mf=R/'runtime/switch/Makefile.runtime-lift'
-txt=mf.read_text();txt=txt.replace('export LIBPATHS :=','export LIBPATHS := -L'+str(O/'driver/lib')).replace('LIBPATHS := -L$(DEVKITPRO)/libounce/lib','LIBPATHS := -L'+str(O/'driver/lib')+' -L$(DEVKITPRO)/libounce/lib');mf.write_text(txt+'\nOVERLAY_LIBPATHS := -L'+str(O/'driver/lib')+'\n')
+txt=mf.read_text();txt=txt.replace('export LIBPATHS :=','export LIBPATHS := -L'+str(O/'driver/lib')).replace('LIBPATHS := -L$(DEVKITPRO)/libounce/lib','LIBPATHS := -L'+str(O/'driver/lib')+' -L$(DEVKITPRO)/libounce/lib');mf.write_text(txt+'\nOVERLAY_LIBPATHS := -L'+str(O/'driver/lib')+' -L/opt/devkitpro/portlibs/switch2/lib\n')
 identity['reference_archives']=identity['archives'].copy()
 for suffix in ['libouncevk.a','libvulkan.a']:
  identity['archives'].pop('/opt/devkitpro/portlibs/switch2/lib/'+suffix)
