@@ -62,8 +62,17 @@ template<class Ops> Result Run(Ops& ops, size_t limit = Slots) {
         if (!rc) { ++reuse; r.recovered += Block; }
         if (!record("reuse_result", reuse, rc) || rc) break;
     }
+    bool terminal_matches = true;
+    if (r.durable && reuse == count && r.first_failure) {
+        if (record("reuse_terminal_attempt", reuse, 0)) {
+            int rc = ops.Allocate(reuse);
+            terminal_matches = rc == r.first_error;
+            if (!rc) { ++reuse; r.recovered += Block; }
+            record("reuse_terminal_result", reuse, rc);
+        }
+    }
     for (size_t i = reuse; i; --i) ops.Free(i - 1);
-    r.recovery = r.durable && reuse == count && ops.Empty();
+    r.recovery = r.durable && terminal_matches && reuse == count && ops.Empty();
     record("summary", 0, r.first_error);
     return r;
 }

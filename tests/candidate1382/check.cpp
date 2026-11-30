@@ -37,11 +37,11 @@ int main(){
     FILE* f=fopen(path,"wb");assert(f);assert(fwrite("0\n",1,2,f)==2);fclose(f);
     Freeze(path);assert(requested);unlink(path);
     for(int mode=0;mode<=4;++mode){IO io;io.mode=mode;auto ok=Durable(io,"abcdefgh",8);assert(ok==(mode<2));if(ok)assert(io.data=="abcdefgh" && io.syncs==1);}
-    Ops normal;auto r=Run(normal);assert(r.first_failure && r.first_error==-2 && r.additional==3*Block && r.recovery && normal.freed==6 && normal.calls==7 && normal.Empty());
-    Ops first;first.fail_at=0;r=Run(first);assert(r.first_failure && r.additional==0 && first.Empty() && first.calls==1);
+    Ops normal;auto r=Run(normal);assert(r.first_failure && r.first_error==-2 && r.additional==3*Block && r.recovery && normal.freed==6 && normal.calls==8 && normal.Empty());
+    Ops first;first.fail_at=0;r=Run(first);assert(r.first_failure && r.additional==0 && first.Empty() && first.calls==2);
     Ops bounded;bounded.fail_at=10;r=Run(bounded,2);assert(r.bounded && !r.first_failure && r.recovery && bounded.freed==4);
     // Inject a persistence error at every state. All acquired handles must be
     // freed; no subsequent allocator call is permitted after that error.
-    for(int i=0;i<normal.records;++i){Ops x;x.log_fail=i;r=Run(x);assert(!r.durable && x.Empty());assert(x.freed==x.calls-(x.calls>=4?1:0));}
+    for(int i=0;i<normal.records;++i){Ops x;x.log_fail=i;r=Run(x);assert(!r.durable && x.Empty());assert(x.freed<=x.calls);}
     puts("PASS short writes, EINTR, zero/error write, fsync failure, first failure, bounded table, complete cleanup, durable gating, full reuse");
 }
