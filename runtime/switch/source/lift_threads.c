@@ -137,6 +137,7 @@ uint64_t lift_wait_begin(unsigned kind) {
 #else
  return 0;
 #endif
+ pf_wait_publish(kind,1);
  if(lift_wait_depth++) return 1;
 #ifdef __SWITCH__
  if(kind==LIFT_WAIT_SPIN) { u64 ticks=0; lift_wait_cpu_start=R_SUCCEEDED(svcGetInfo(&ticks,InfoType_ThreadTickCount,self->handle,TickCountInfo_Total)) ? ticks+1 : 0; }
@@ -147,6 +148,7 @@ uint64_t lift_wait_begin(unsigned kind) {
 }
 void lift_wait_end(unsigned kind,uint64_t token) {
  if(!token) return;
+ pf_wait_publish(kind,0);
  if(lift_wait_depth) --lift_wait_depth;
  if(token>1 && kind<LIFT_WAIT_COUNT) {
   uint64_t now=wait_now_ns(), start=token-2;
