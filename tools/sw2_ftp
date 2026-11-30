@@ -384,6 +384,26 @@ def read_metadata(ftp, name, buf):
     ftp.retrbinary('RETR ' + name, append)
 
 
+def collection_local_path(manifest_path, manifest, record):
+    """Resolve a collected file after moving between WSL and Windows or relocating.
+
+    Only the exact suffix under the recorded local_dir may be rebased. The
+    caller still requires the recorded size and SHA256 for every resolved file.
+    """
+    original = Path(record['local'])
+    if original.is_file():
+        return original
+    stored = record['local'].replace('\\', '/')
+    root = manifest.get('local_dir', '').replace('\\', '/').rstrip('/')
+    if not root or not stored.startswith(root + '/'):
+        return original
+    suffix = stored[len(root) + 1:]
+    parts = suffix.split('/')
+    if any(part in ('', '.', '..') or ':' in part for part in parts):
+        raise ValueError("Unsafe collection-relative path")
+    return Path(manifest_path).resolve().parent.joinpath(*parts)
+
+
 def cmd_archive(args):
     remote = norm_remote(args.remote)
     with ftp_connect(args.host, args.port, args.timeout) as ftp:
@@ -392,7 +412,11 @@ def cmd_archive(args):
                 raise ValueError("Run archive requires --finished and --manifest from verified collection")
             manifest = json.loads(Path(args.manifest).read_text())
             files = [f for f in manifest['files'] if f['remote'].startswith(remote + '/')]
-            if not files or not all(f.get('complete') and f.get('verified') and Path(f['local']).is_file() and sha256_file(Path(f['local'])) == f['sha256'] and Path(f['local']).stat().st_size == f['bytes'] for f in files):
+            if manifest.get('complete') is False:
+                raise ValueError("Collection missing, incomplete or locally modified")
+            if len({f['remote'] for f in files}) != len(files):
+                raise ValueError("Duplicate collection entries")
+            if not files or not all(f.get('complete') and f.get('verified') and collection_local_path(args.manifest, manifest, f).is_file() and sha256_file(collection_local_path(args.manifest, manifest, f)) == f['sha256'] and collection_local_path(args.manifest, manifest, f).stat().st_size == f['bytes'] for f in files):
                 raise ValueError("Collection missing, incomplete or locally modified")
             verify_inventory(ftp, remote, files)
             dest = archive_run(ftp, remote)
