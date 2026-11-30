@@ -395,3 +395,6 @@ LIBS := -Wl,--undefined=_Unwind_RaiseException /mnt/v/masseffect/me1-sw2/out/t14
 # T1454: permanent journal objects precede static libraries; keep exact 122 flags.
 OFILES += lift_terminal_record.o lift_terminal_exit.o
 LDFLAGS += -Wl,--wrap=exit,--wrap=_exit,--wrap=svcBreak
+
+# T1476: real savedata provider, effective shim rebuilt separately.
+OFILES += lift_savedata.o lift_savedata_psf.o psf.o
