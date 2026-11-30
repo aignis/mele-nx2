@@ -8,10 +8,13 @@ import subprocess
 from build import BASE, patch, HERE
 
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('--out',type=Path,required=True);a=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument('--out',type=Path,required=True);ap.add_argument('--source',type=Path);a=ap.parse_args()
     o=a.out.resolve();o.mkdir(parents=True,exist_ok=True)
     shutil.copyfile(HERE/'candidate115.h',o/'candidate115.h')
     s=patch('src__video_core__buffer_cache__buffer.cpp.o',(BASE/'tree/video_core/buffer_cache/buffer.cpp').read_text())
+    if a.source:
+        s=(a.source/'buffer.cpp').read_text()
+        shutil.copyfile(a.source/'t1285_snapshot.h',o/'t1285_snapshot.h')
     body=s[s.index('void StreamBuffer::Seal115'):s.index('\n} // namespace VideoCore',s.index('void StreamBuffer::Seal115'))]
     fixture=r'''
 #include "candidate115.h"
@@ -54,6 +57,9 @@ struct StreamBuffer:Buffer {
  void ReserveWatches(std::vector<Watch>&,size_t);bool WaitPendingOperations(u64,bool);
 };
 '''.replace('#include <span>','#include <span>\n#include <optional>')+body
+    if a.source:
+        fixture='#include \"t1285_snapshot.h\"\n'+fixture
+        fixture=fixture.replace('void Commit();void Seal115', 'void Commit();void CommitTick(u64);void CommitSnapshot();void SealSnapshots(u64);void Seal115')
     (o/'fixture.h').write_text(fixture)
     unit=r'''
 #include "fixture.h"
@@ -100,6 +106,29 @@ int main(){
  std::puts("PASS retirement pending/submitted/final fence; readbacks; nested/empty/OFF; arena rotation/coalescing/double wrap; full range/overflow/no-write");
 }
 '''
+    if a.source:
+        unit=unit.replace(' Instance i;Scheduler s;Candidate115::a=true;',r'''
+ Instance i;Scheduler s;Candidate115::a=true;
+ // Combined A + copy: a completed reservation submission must not retire
+ // either the old arena backing or the current snapshot before consumption.
+ T1285::enabled=true;
+ {
+  StreamBuffer pool(i,s,64);
+  {
+   Candidate115::Preparation a_scope(s);
+   T1285::Preparation copy_scope;
+   copy_scope.Track(&pool,[](void* p,uint64_t tick){static_cast<StreamBuffer*>(p)->SealSnapshots(tick);});
+   auto [ptr,offset]=pool.Map(48,1,false);assert(ptr);std::memset(ptr,0x37,48);pool.CommitSnapshot();
+   s.Finish();assert(pool.current_watches[0].tick==UINT64_MAX);
+   auto [next,off]=pool.Map(32,1,false);assert(next&&next!=ptr);pool.CommitSnapshot();
+   s.Finish();assert(live_allocations==2);for(unsigned j=0;j<48;++j)assert(ptr[j]==0x37);
+   copy_scope.Consumed(s.CurrentTick());a_scope.Consumed(s.CurrentTick());
+  }
+  assert(pool.current_watches[0].tick==s.CurrentTick());s.Pop();assert(live_allocations==2);
+  s.Finish();assert(live_allocations==1);
+ }
+ assert(live_allocations==0);T1285::enabled=false;
+''')
     (o/'unit.cpp').write_text(unit)
     subprocess.run(['g++','-std=c++23','-O1','-g','-fsanitize=address,undefined','-fno-omit-frame-pointer',str(o/'unit.cpp'),'-o',str(o/'unit')],check=True)
     with (o/'result.log').open('w') as log:subprocess.run([str(o/'unit')],stdout=log,stderr=subprocess.STDOUT,check=True)

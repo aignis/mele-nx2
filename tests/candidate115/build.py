@@ -180,4 +180,5 @@ def main():
         config=dict(A='OFF frozen at boot',B='OFF frozen at boot',C='pending; robustness2 unchanged from exact104'),
         status='UNREVIEWED; NO DEPLOY; GPU and performance validation pending'),indent=2)+'\n')
 
-if __name__=='__main__':main()
+if __name__=='__main__':
+    raise SystemExit('OBSOLETE exact104 candidate: T1311 requires prepare111.py on corrected111; no composition')
