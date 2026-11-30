@@ -1,4 +1,4 @@
-﻿from pathlib import Path
+from pathlib import Path
 import hashlib,json,subprocess,shutil,re,difflib
 R=Path('/home/icasula/e2-t1315-compose115')
 O=Path('/mnt/v/masseffect/me1-sw2/out/t1315-compose115-prepared')
@@ -63,15 +63,15 @@ for n in ['runtime/switch/Makefile.runtime-lift','scripts/patch_replay_libgcc.py
  shutil.copy2(B/'effective-build'/n,R/n)
 prior=json.loads((B/'link-command.json').read_text());cmd=[s.replace('111-imported-snapshot-ME1',N) for s in prior['command']]
 cmd=[('VIDEOCORE_LIB='+str(P/recipe['archive'])) if s.startswith('VIDEOCORE_LIB=') else s for s in cmd]
-write('link-command.json',dict(command=cmd,env=prior['env'],cwd=str(R/'runtime/switch'),status='PREPARED ONLY; T1318 payload unresolved; do not execute before refresh'))
+write('link-command.json',dict(command=cmd,env=prior['env'],cwd=str(R/'runtime/switch'),status='AUTHORIZED T1321; exact T1315 payload; black box deferred to116'))
 v=json.loads((B/'validation.json').read_text());archives={p:sha(p) for p in v['archives']}
 for p,h in archives.items():assert h==v['archives'][p],p
 corpus={p:sha(p) for p in v['corpus']};assert corpus==v['corpus']
 q=F/'out/t1214/qemu/receipt.json';qr=json.loads(q.read_text());assert qr['status']=='PASS'
 for n,h in qr['exact_production_objects'].items():assert sha(F/'out/t1214/off'/n)==h
-write('reused-checks.json',dict(candidate=checks,qemu=dict(path=str(q),sha256=sha(q),receipt=qr),policy='No duplicate tests; unchanged runtime/corpus/other archives bound by hashes. Final NRO gates must run after T1318.'))
+write('reused-checks.json',dict(candidate=checks,qemu=dict(path=str(q),sha256=sha(q),receipt=qr),policy='No duplicate tests; unchanged runtime/corpus/other archives bound by hashes. Final NRO gates required before review.'))
 E=D/(N+'-nx2.elf');nro=R/'dist'/(N+'.nro')
-write('gates.json',dict(status='PREPARED NOT RUN',check_nro=['python3',str(B/'effective-build/scripts/check_nro.py'),str(nro),str(E)],isa=['python3',str(W/'scripts/e2_audit_09_isa.py'),str(E),str(O/'isa.json')],qemu='Reuse t1214 exact object gate; receipt in reused-checks.json',post_link=['Check runtime object hashes unchanged','Map must substitute only video_core archive','ELF/NRO/build ID/hash binding','Recheck final T1318 payload manifest before link']))
-write('identity-prepared.json',dict(status='PREPARED; UNSEALED; NOT ACCEPTED',integration_base='f7b799af0e1f13a36a7f052b207fb3b2cca58dfa',base111_commit=recipe['reference']['commit'],base111_sha256=recipe['reference']['nro_sha256'],candidate_commit=recipe['commit'],archive_sha256=sha(P/recipe['archive']),recipe_sha256=sha(P/'compose-recipe.json'),manifest_sha256=sha(P/'manifest.json'),runtime=runtime,archives=archives,corpus=corpus,configs=configs,robustness2='No base code removed; logging additions only',D='No C/D config path in source',tests='REUSED, see reused-checks.json',blocker='T1318 (caja negra ligera) decides definitive payload; no final link, NRO, seal or FTP',NRO=None,ELF=None,build_id=None))
-print('PREPARATION PASS: corrected111 identity, manifest, 9 changed / 177 identical members, exact runtime/archives/corpus, configurations and reused checks; T1318 pending')
+write('gates.json',dict(status='PREPARED NOT RUN',check_nro=['python3',str(B/'effective-build/scripts/check_nro.py'),str(nro),str(E)],isa=['python3',str(W/'scripts/e2_audit_09_isa.py'),str(E),str(O/'isa.json')],qemu='Reuse t1214 exact object gate; receipt in reused-checks.json',post_link=['Check runtime object hashes unchanged','Map must substitute only video_core archive','ELF/NRO/build ID/hash binding','Recheck T1315 payload manifest before link']))
+write('identity-prepared.json',dict(status='PREPARED; UNSEALED; NOT ACCEPTED',integration_base='f7b799af0e1f13a36a7f052b207fb3b2cca58dfa',base111_commit=recipe['reference']['commit'],base111_sha256=recipe['reference']['nro_sha256'],candidate_commit=recipe['commit'],archive_sha256=sha(P/recipe['archive']),recipe_sha256=sha(P/'compose-recipe.json'),manifest_sha256=sha(P/'manifest.json'),runtime=runtime,archives=archives,corpus=corpus,configs=configs,robustness2='No base code removed; logging additions only',D='No C/D config path in source',tests='REUSED, see reused-checks.json',blocker='T1321 authorized full composition; Investigator APTO required before FTP',NRO=None,ELF=None,build_id=None))
+print('PREPARATION PASS: corrected111 identity, manifest, 9 changed / 177 identical members, exact runtime/archives/corpus, configurations and reused checks; T1321 full composition authorized')
 
