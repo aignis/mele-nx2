@@ -1,5 +1,5 @@
 """Seal a preserved, explicitly incomplete116 package. Never compose/deploy it."""
-import argparse,json,shutil,subprocess
+import argparse,json,shutil,subprocess,difflib
 from pathlib import Path
 from build import BASE,HERE,PREFIX,EXPECTED,sha
 def main():
@@ -18,8 +18,16 @@ def main():
  shutil.copytree(a.controls,o/'controls',ignore=shutil.ignore_patterns('*.o','*.d'))
  shutil.copyfile(a.checks/'receipt.json',o/'checks-receipt.json')
  shutil.copyfile(BASE/'compose-recipe.json',o/'reference115-compose-recipe.json')
+ controls={r['member']:r for r in json.loads((a.controls/'receipt.json').read_text())['objects']}
+ delta=[];(o/'base-source').mkdir()
  for r in native['objects']:
   assert sha(a.stage/r['member'])==r['object_sha256'];shutil.copyfile(a.stage/r['member'],o/r['member'])
+  c=r['command'];name=Path(c[c.index('-c')+1]).name;old=BASE/'source'/name
+  if not old.exists():
+   control=controls[r['member']];old=Path(control['source']);assert sha(old)==control['source_sha256']
+  shutil.copyfile(old,o/'base-source'/name)
+  delta.extend(difflib.unified_diff(old.read_text().splitlines(True),(o/'source'/name).read_text().splitlines(True),fromfile='a/'+name,tofile='b/'+name))
+ (o/'source-delta-from115.patch').write_text(''.join(delta))
  recipe=dict(task='T1320 (caja negra ligera)',candidate=116,commit=a.commit,status='BLOCKED: REAL BINK PLAYBACK CLOSE HOOK UNRESOLVED; DO NOT COMPOSE OR DEPLOY',
   archive='libshadps4_videocore_sw2.a',archive_sha256=native['archive_sha256'],base115_archive_sha256=EXPECTED,changed=changed,unchanged=unchanged,
   reference='reference115-compose-recipe.json',config='A/B independent and frozen; default OFF, copy OFF, no D; robustness2 and liverpool members byte-identical to sealed115',
