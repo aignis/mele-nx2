@@ -181,7 +181,7 @@ void lift_placeholder_hit(const char *what) {
     const char *last = last_shim_load();
     fprintf(stderr, "LIFT_PLACEHOLDER_HIT %s last_shim=%s\n", what, last ? last : "-");
     fflush(stdout);
-    if (lift_stop_on_placeholder) { printf("HOST_STOP_AT_PLACEHOLDER %s\n", what); fflush(stdout); _exit(40); }
+    if (lift_stop_on_placeholder) { lift_terminal_values("placeholder_exit_requested",40,0,0,0); printf("HOST_STOP_AT_PLACEHOLDER %s\n", what); fflush(stdout); _exit(40); }
 }
 
 static const char *resolve_name(const void *shim, uint64_t site, const char **nid) {
@@ -433,13 +433,16 @@ void me1_dispatch_external_c(uint64_t rip, uint64_t gsp, LiftHleCall *call) {
 #ifdef ME1_HLE_HISTORY
     lift_host_hle_history_dump();
 #endif
-    uint64_t from = (gsp + 8 <= LIFT_GUEST_SIZE) ? *(uint64_t *)(void *)(guest + gsp) : 0;
+    unsigned origin_valid = gsp <= LIFT_GUEST_SIZE && LIFT_GUEST_SIZE - gsp >= 8;
+    uint64_t from = 0; if (origin_valid) memcpy(&from, guest + gsp, 8);
     const char *last = last_shim_load();
+    lift_terminal_indirect("indirect_unmapped",rip,from,gsp,origin_valid,!!lift_stop_on_placeholder,last);
     fprintf(stderr, "HOST_INDIRECT_UNMAPPED rip=0x%llx from=0x%llx last_shim=%s\n", (unsigned long long)rip,
            (unsigned long long)from, last ? last : "-");
     fflush(stdout);
     lift_placeholder_hit("INDIRECT_UNMAPPED");
     call->result.value = 0;
+    lift_terminal_indirect("indirect_return_zero",rip,from,gsp,origin_valid,0,last);
 }
 
 typedef uint64_t (*FastHleFn)(uint8_t *, uint64_t, uint64_t, uint64_t);

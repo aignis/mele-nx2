@@ -95,6 +95,12 @@ int lift_terminal_init(const char *path,const char *build,const char *run){
  __atomic_store_n(&terminal_fd,fd,__ATOMIC_RELEASE);lift_terminal_record("sink_open",NULL,0);return 1;
 }
 void lift_terminal_values(const char *event,uint64_t a,uint64_t b,uint64_t c,uint64_t d){Text t={{0},0};xfield(&t,"a",a);xfield(&t,"b",b);xfield(&t,"c",c);xfield(&t,"d",d);lift_terminal_record(event,t.data,t.n);}
+/* One bounded CPU record, independent of fragmented stderr formatting. */
+void lift_terminal_indirect(const char *event,uint64_t rip,uint64_t from,uint64_t gsp,unsigned origin_valid,unsigned stop,const char *last){
+ Text t={{0},0};xfield(&t,"target",rip);xfield(&t,"origin",from);xfield(&t,"guest_sp",gsp);field(&t,"origin_valid",origin_valid);field(&t,"stop_on_placeholder",stop);text(&t," last_shim=");const char *name=__atomic_load_n(&last_hle.name,__ATOMIC_RELAXED);uint64_t site=__atomic_load_n(&last_hle.site,__ATOMIC_RELAXED);
+ if(name && !strcmp(name,"fast_hle") && lift_terminal_resolve_fast){const char *resolved=lift_terminal_resolve_fast(site);if(resolved)name=resolved;}
+ textn(&t,name?name:"none",128);text(&t," global_last_shim=");textn(&t,last?last:"none",128);lift_terminal_record(event,t.data,t.n);
+}
 void lift_terminal_fault(uint64_t pc,uint64_t lr,uint64_t far,uint64_t esr){Text t={{0},0};xfield(&t,"pc",pc);xfield(&t,"lr",lr);xfield(&t,"far",far);xfield(&t,"esr",esr);lift_terminal_record("cpu_exception",t.data,t.n);}
 static int contains(const char *p,size_t n,const char *needle){size_t m=strlen(needle);for(size_t i=0;m<=n && i<=n-m;i++)if(!memcmp(p+i,needle,m))return 1;return 0;}
 void lift_terminal_stderr(const char *p,size_t n){
@@ -132,7 +138,8 @@ void lift_terminal_heartbeat_once(void){
 }
 static unsigned heartbeat_run;
 #ifdef __SWITCH__
-static Thread heartbeat_thread;static unsigned char heartbeat_stack[16384] __attribute__((aligned(4096)));
+static Thread heartbeat_thread;
+#define HEARTBEAT_STACK_SIZE 0x10000u /* SDK adds TLS/reent to this usable stack. */
 static void heartbeat_entry(void *arg){(void)arg;while(__atomic_load_n(&heartbeat_run,__ATOMIC_ACQUIRE)){lift_terminal_heartbeat_once();svcSleepThread(1000000000ll);}}
 #else
 static pthread_t heartbeat_thread;
@@ -141,7 +148,11 @@ static void *heartbeat_entry(void *arg){(void)arg;while(__atomic_load_n(&heartbe
 int lift_terminal_start_heartbeat(void){
  if(__atomic_exchange_n(&heartbeat_run,1,__ATOMIC_ACQ_REL))return 1;
 #ifdef __SWITCH__
- Result rc=threadCreate(&heartbeat_thread,heartbeat_entry,NULL,heartbeat_stack,sizeof(heartbeat_stack),0x2e,-2);if(!rc)rc=threadStart(&heartbeat_thread);
+ Result rc=threadCreate(&heartbeat_thread,heartbeat_entry,NULL,NULL,HEARTBEAT_STACK_SIZE,0x2e,-2);
+ lift_terminal_values("heartbeat_create",rc,HEARTBEAT_STACK_SIZE,0,0);
+ if(rc){__atomic_store_n(&heartbeat_run,0,__ATOMIC_RELEASE);return 0;}
+ rc=threadStart(&heartbeat_thread);lift_terminal_values("heartbeat_thread_start",rc,0,0,0);
+ if(rc){Result close_rc=threadClose(&heartbeat_thread);lift_terminal_values("heartbeat_close_unstarted",close_rc,0,0,0);__atomic_store_n(&heartbeat_run,0,__ATOMIC_RELEASE);return 0;}
 #else
  int rc=pthread_create(&heartbeat_thread,NULL,heartbeat_entry,NULL);
 #endif
