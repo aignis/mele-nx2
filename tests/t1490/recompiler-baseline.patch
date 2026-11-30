@@ -1,0 +1,168 @@
+diff --git a/pkg/lifter/arm64_lifter_ext.go b/pkg/lifter/arm64_lifter_ext.go
+index 66fc5c1..84eef80 100644
+--- a/pkg/lifter/arm64_lifter_ext.go
++++ b/pkg/lifter/arm64_lifter_ext.go
+@@ -464,7 +464,8 @@ func (l *Arm64Lifter) liftVphminposuw(inst disasm.Instruction, nextPC uint64, li
+ 		"    str x16, [sp, #-16]!",
+ 		// Find min unsigned 16-bit word
+ 		fmt.Sprintf("    uminv h20, %s.8h", sLow),
+-		fmt.Sprintf("    mov   %s.h[0], v20.h[0]", dLowV),
++		// me1: dst.h[0] is written after the index search; with dst == src the search used to
++		// read the already-overwritten word 0 and always reported index 0.
+ 		// Search for index
+ 		"    umov  w17, v20.h[0]",
+ 		"    mov   v20.h[1], wzr",
+@@ -481,6 +482,7 @@ func (l *Arm64Lifter) liftVphminposuw(inst disasm.Instruction, nextPC uint64, li
+ 		)
+ 	}
+ 	lines = append(lines,
++		fmt.Sprintf("    mov   %s.h[0], v20.h[0]", dLowV),
+ 		fmt.Sprintf("    mov   %s.h[1], v20.h[1]", dLowV),
+ 		fmt.Sprintf("    mov   %s.s[1], wzr", dLowV),
+ 		fmt.Sprintf("    mov   %s.d[1], xzr", dLowV),
+@@ -812,14 +814,11 @@ func (l *Arm64Lifter) liftVphsubd(inst disasm.Instruction, nextPC uint64, lines
+ 	}
+ 
+ 	lines = append(lines,
+-		fmt.Sprintf("    trn1 v20.4s, %s.4s, %s.4s", s1LowV, s1LowV),
+-		fmt.Sprintf("    trn2 v21.4s, %s.4s, %s.4s", s1LowV, s1LowV),
+-		"    sub  v22.4s, v20.4s, v21.4s",
+-		fmt.Sprintf("    trn1 v20.4s, %s.4s, %s.4s", s2Low, s2Low),
+-		fmt.Sprintf("    trn2 v21.4s, %s.4s, %s.4s", s2Low, s2Low),
+-		"    sub  v23.4s, v20.4s, v21.4s",
+-		fmt.Sprintf("    mov  %s.d[0], v22.d[0]", dLowV),
+-		fmt.Sprintf("    mov  %s.d[1], v23.d[0]", dLowV),
++		// me1: dst = {s1[0]-s1[1], s1[2]-s1[3], s2[0]-s2[1], s2[2]-s2[3]}. The previous trn1/trn2
++		// pairing produced {s1[0]-s1[1], s1[0]-s1[1], ...} (lanes 1 and 3 wrong).
++		fmt.Sprintf("    uzp1 v20.4s, %s.4s, %s.4s", s1LowV, s2Low),
++		fmt.Sprintf("    uzp2 v21.4s, %s.4s, %s.4s", s1LowV, s2Low),
++		fmt.Sprintf("    sub  %s.4s, v20.4s, v21.4s", dLowV),
+ 	)
+ 	if isAvx {
+ 		lines = append(lines, fmt.Sprintf("    movi %s.16b, #0", dHighV))
+diff --git a/pkg/lifter/arm64_lifter_fp.go b/pkg/lifter/arm64_lifter_fp.go
+index 631a0f9..17734b8 100644
+--- a/pkg/lifter/arm64_lifter_fp.go
++++ b/pkg/lifter/arm64_lifter_fp.go
+@@ -1186,6 +1186,13 @@ func (l *Arm64Lifter) liftCvtdq(inst disasm.Instruction, nextPC uint64, lines []
+ 			lines = append(lines, "    ldr d30, [x28, x16]")
+ 		} else {
+ 			lines = append(lines, "    ldr q30, [x28, x16]")
++			// me1: a 256-bit memory source never had its upper half loaded (sHighV stayed v31,
++			// garbage). It goes to v28, which packedFpToInt32X86 does not use as scratch.
++			if dstYmm && (op == x86asm.CVTDQ2PS || op == x86asm.VCVTDQ2PS || op == x86asm.CVTTPS2DQ ||
++				op == x86asm.VCVTTPS2DQ || op == x86asm.CVTPS2DQ || op == x86asm.VCVTPS2DQ) {
++				lines = append(lines, "    add x17, x16, #16", "    ldr q28, [x28, x17]")
++				sHighV = "v28"
++			}
+ 			if op == x86asm.CVTTPD2DQ || op == x86asm.VCVTTPD2DQ || op == x86asm.CVTPD2PS || op == x86asm.VCVTPD2PS {
+ 				// If AVX instruction operating on YMM memory (256-bit to 128-bit)
+ 				// For memory operands, x86asm doesn't have YMM register for src, but we check if dst is YMM or prefix is 256-bit
+@@ -1210,9 +1217,23 @@ func (l *Arm64Lifter) liftCvtdq(inst disasm.Instruction, nextPC uint64, lines []
+ 
+ 	case x86asm.CVTTPS2DQ, x86asm.VCVTTPS2DQ, x86asm.CVTPS2DQ, x86asm.VCVTPS2DQ:
+ 		trunc := op == x86asm.CVTTPS2DQ || op == x86asm.VCVTTPS2DQ
+-		lines = append(lines, packedFpToInt32X86(dLowV, sLowV, trunc)...)
++		// me1: packedFpToInt32X86 writes its NaN mask to v30 before converting, so a memory source
++		// (loaded into v30) was replaced by the mask. Move it out of the way first.
++		lowS := sLowV
++		if lowS == "v30" {
++			lines = append(lines, "    mov v29.16b, v30.16b")
++			lowS = "v29"
++		}
++		// The low conversion uses v29-v31 as scratch: an upper source held there (YMM13-15)
++		// is saved in v28 first.
++		highS := sHighV
++		if isYmm && (highS == "v29" || highS == "v30" || highS == "v31") {
++			lines = append(lines, fmt.Sprintf("    mov v28.16b, %s.16b", highS))
++			highS = "v28"
++		}
++		lines = append(lines, packedFpToInt32X86(dLowV, lowS, trunc)...)
+ 		if isYmm {
+-			lines = append(lines, packedFpToInt32X86(dHighV, sHighV, trunc)...)
++			lines = append(lines, packedFpToInt32X86(dHighV, highS, trunc)...)
+ 		} else if isAvx {
+ 			lines = append(lines, fmt.Sprintf("    movi %s.16b, #0", dHighV))
+ 		}
+diff --git a/pkg/lifter/arm64_lifter_simd.go b/pkg/lifter/arm64_lifter_simd.go
+index 9db1932..bbc614c 100644
+--- a/pkg/lifter/arm64_lifter_simd.go
++++ b/pkg/lifter/arm64_lifter_simd.go
+@@ -2079,6 +2079,9 @@ func (l *Arm64Lifter) liftRcp(inst disasm.Instruction, nextPC uint64, lines []st
+ 	}
+ 
+ 	if isScalar {
++		// me1: the reciprocal is computed before dst is overwritten with src1; with dst == src2
++		// (vrcpss xmm1, xmm0, xmm1) the old order took the reciprocal of src1.
++		lines = append(lines, x86Recip(false, "v16", sLowV)...)
+ 		if isAvx {
+ 			if s1Reg, okS1 := inst.Inst.Args[1].(x86asm.Reg); okS1 {
+ 				if _, _, _, s1Low, _, _, _, okS1D := getVectorDesc(s1Reg); okS1D && dLowV != s1Low {
+@@ -2086,7 +2089,6 @@ func (l *Arm64Lifter) liftRcp(inst disasm.Instruction, nextPC uint64, lines []st
+ 				}
+ 			}
+ 		}
+-		lines = append(lines, x86Recip(false, "v16", sLowV)...)
+ 		lines = append(lines, fmt.Sprintf("    mov %s.s[0], v16.s[0]", dLowV))
+ 		if isAvx {
+ 			lines = append(lines, fmt.Sprintf("    movi %s.16b, #0", dHighV))
+@@ -2811,8 +2813,9 @@ func (l *Arm64Lifter) liftVpermil(inst disasm.Instruction, nextPC uint64, isDoub
+ 			lines = append(lines, fmt.Sprintf("    mov %s.16b, v18.16b", dLowV))
+ 
+ 			if isYmm {
+-				lines = append(lines, fmt.Sprintf("    mov v19.d[0], %s.d[%d]", sHigh, sel0))
+-				lines = append(lines, fmt.Sprintf("    mov v19.d[1], %s.d[%d]", sHigh, sel1))
++				// me1: the upper 128-bit lane is selected by imm8 bits 2 and 3 (not 0 and 1)
++				lines = append(lines, fmt.Sprintf("    mov v19.d[0], %s.d[%d]", sHigh, (imm8>>2)&1))
++				lines = append(lines, fmt.Sprintf("    mov v19.d[1], %s.d[%d]", sHigh, (imm8>>3)&1))
+ 				lines = append(lines, fmt.Sprintf("    mov %s.16b, v19.16b", dHighV))
+ 			} else {
+ 				lines = append(lines, fmt.Sprintf("    movi %s.16b, #0", dHighV))
+@@ -3518,7 +3521,12 @@ func (l *Arm64Lifter) liftFpVectorCmp(inst disasm.Instruction, nextPC uint64, li
+ 		return lines, nil
+ 	}
+ 
+-	pred := uint8(imm) & 7
++	// me1: AVX predicates 8-31 were folded onto 0-7 (imm & 7), so e.g. TRUE_UQ (0xf) became ORD
++	// and failed on NaN lanes. Bit 4 only selects signaling/quiet behaviour (same result).
++	pred := uint8(imm) & 0xf
++	if !isAvx {
++		pred &= 7
++	}
+ 	lane := "4s"
+ 	if isDouble {
+ 		lane = "2d"
+@@ -3560,6 +3568,33 @@ func (l *Arm64Lifter) liftFpVectorCmp(inst disasm.Instruction, nextPC uint64, li
+ 				fmt.Sprintf("    fcmeq v29.%s, %s.%s, %s.%s", lane, op2V, lane, op2V, lane),
+ 				fmt.Sprintf("    and %s.16b, v28.16b, v29.16b", targetV),
+ 			)
++		case 8, 12: // EQ_UQ: !(op1 < op2 || op1 > op2);  NEQ_OQ: op1 < op2 || op1 > op2
++			lines = append(lines,
++				fmt.Sprintf("    fcmgt v29.%s, %s.%s, %s.%s", lane, op1V, lane, op2V, lane),
++				fmt.Sprintf("    fcmgt v28.%s, %s.%s, %s.%s", lane, op2V, lane, op1V, lane),
++				fmt.Sprintf("    orr %s.16b, v28.16b, v29.16b", targetV),
++			)
++			if pred == 8 {
++				lines = append(lines, fmt.Sprintf("    mvn %s.16b, %s.16b", targetV, targetV))
++			}
++		case 9: // NGE_US: !(op1 >= op2)
++			lines = append(lines,
++				fmt.Sprintf("    fcmge %s.%s, %s.%s, %s.%s", targetV, lane, op1V, lane, op2V, lane),
++				fmt.Sprintf("    mvn %s.16b, %s.16b", targetV, targetV),
++			)
++		case 10: // NGT_US: !(op1 > op2)
++			lines = append(lines,
++				fmt.Sprintf("    fcmgt %s.%s, %s.%s, %s.%s", targetV, lane, op1V, lane, op2V, lane),
++				fmt.Sprintf("    mvn %s.16b, %s.16b", targetV, targetV),
++			)
++		case 11: // FALSE_OQ
++			lines = append(lines, fmt.Sprintf("    movi %s.16b, #0", targetV))
++		case 13: // GE_OS: op1 >= op2
++			lines = append(lines, fmt.Sprintf("    fcmge %s.%s, %s.%s, %s.%s", targetV, lane, op1V, lane, op2V, lane))
++		case 14: // GT_OS: op1 > op2
++			lines = append(lines, fmt.Sprintf("    fcmgt %s.%s, %s.%s, %s.%s", targetV, lane, op1V, lane, op2V, lane))
++		case 15: // TRUE_UQ
++			lines = append(lines, fmt.Sprintf("    movi %s.16b, #0xff", targetV))
+ 		}
+ 	}
+ 
