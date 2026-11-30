@@ -12,10 +12,8 @@ if os.environ.get('T701_CORPUS_RECEIPT'):
   assert expected[name]==item['original_sha256']
   assert hashlib.sha256(Path(item['path']).read_bytes()).hexdigest()==item['sha256']
   expected[name]=item['sha256']
-# T1122 permits precisely one pinned replacement; all other B1/diagnostic
-# hashes remain mandatory. This receipt is emitted by the production build.
-if os.environ.get('T1122_CORPUS_RECEIPT'):
- receipt=json.loads(Path(os.environ['T1122_CORPUS_RECEIPT']).read_text())
+if os.environ.get('T1190_CORPUS_RECEIPT'):
+ receipt=json.loads(Path(os.environ['T1190_CORPUS_RECEIPT']).read_text())
  assert set(receipt)=={'code_125.o'}
  item=receipt['code_125.o'];assert expected['code_125.o']==item['original_sha256']
  assert hashlib.sha256(Path(item['path']).read_bytes()).hexdigest()==item['sha256']
