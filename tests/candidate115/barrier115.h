@@ -1,5 +1,6 @@
 #pragma once
 #include "candidate115.h"
+#include "video_core/renderer_vulkan/vk_common.h"
 namespace Candidate115 {
 template<class CommandBuffer> void AfterDispatch(CommandBuffer cmdbuf) {
     if (!b) return;

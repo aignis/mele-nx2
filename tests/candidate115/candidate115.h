@@ -8,6 +8,7 @@
 #include <mutex>
 #include <memory>
 #include <cstdarg>
+#include "journal115.h"
 #ifdef __SWITCH__
 #include "lift_session.h"
 #endif
@@ -41,9 +42,12 @@ inline void Freeze(const char* apath, const char* bpath) {
 #ifdef __SWITCH__
         char path[1024];
         if(lift_session_path(path,sizeof(path),"candidate115.log")) evidence=std::fopen(path,"wb");
+        char periodic[1024],final[1024];
+        if(lift_session_path(periodic,sizeof(periodic),"candidate115-journal.log") &&
+           lift_session_path(final,sizeof(final),"candidate115-final.log")) Journal115::Start(periodic,final);
 #endif
         a = Read(apath); b = Read(bpath);
-        Evidence("115 frozen A=%u B=%u C=pending robustness2=exact104 evidence=%u\n", a, b, evidence!=nullptr);
+        Evidence("115 frozen A=%u B=%u robustness2=exact104 evidence=%u\n", a, b, evidence!=nullptr);
     });
 }
 // This is a CPU preparation scope, not a fence queue. All retirement continues

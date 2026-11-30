@@ -6,6 +6,7 @@ import argparse
 import difflib
 import hashlib
 import json
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -52,20 +53,28 @@ def main():
         assert build.sha(extracted/m)==row['object_sha256']==build.sha(PAYLOAD/m),m
     plan=json.loads(Path('/mnt/v/masseffect/me1-sw2/out/lto84/plan.json').read_text())
     source=o/'source';source.mkdir()
-    for n in ['candidate115.h','barrier115.h']:shutil.copyfile(build.HERE/n,source/n)
+    for n in ['candidate115.h','barrier115.h','journal115.h']:shutil.copyfile(build.HERE/n,source/n)
     shutil.copyfile(PAYLOAD/'source/t1285_snapshot.h',source/'t1285_snapshot.h')
     h=source/'video_core/buffer_cache/buffer.h';h.parent.mkdir(parents=True)
     h.write_text(build.once((PAYLOAD/'source/video_core/buffer_cache/buffer.h').read_text(),
         '    void Commit();','    void Commit();\n    void Seal115(u64 tick);\n    void Rotate115();'))
     objects=[];diff=[]
+    wanted=build.MEMBERS+['src__video_core__renderer_vulkan__vk_scheduler.cpp.o','src__video_core__renderer_vulkan__vk_master_semaphore.cpp.o']
     for row in plan:
         m=row['member']
-        if m not in build.MEMBERS:continue
+        if m not in wanted:continue
         c=row['original_command'].copy();original=Path(c[c.index('-c')+1])
         src=PAYLOAD/'source'/original.name if m in rows else original
         if m in rows:assert build.sha(src)==rows[m]['patched_sha256'],m
         text=src.read_text()
-        patched=combined_buffer(text) if m.endswith('__buffer.cpp.o') else build.patch(m,text)
+        if m.endswith(('__vk_scheduler.cpp.o','__vk_master_semaphore.cpp.o')):
+            patched='#include "journal115.h"\n'+re.sub(r'(if\s*\([^\n]+?\)) (T514::DeviceLost\([^;]+;)',r'\1 {Journal115::Fatal(); \2}',text)
+            assert patched.count('Journal115::Fatal()')>=1
+        else:
+            patched=combined_buffer(text) if m.endswith('__buffer.cpp.o') else build.patch(m,text)
+        if m=='backend.cpp.o':
+            patched=patched.replace('  next->gpu=std::make_unique<AmdGpu::Liverpool>();',
+                '  Candidate115::Evidence("115 copy frozen enabled=%u default=OFF robustness2=exact104\\n",unsigned(T1285::enabled));\n  next->gpu=std::make_unique<AmdGpu::Liverpool>();')
         dst=source/original.name;dst.write_text(patched)
         diff.extend(difflib.unified_diff(text.splitlines(True),patched.splitlines(True),fromfile='a/'+original.name,tofile='b/'+original.name))
         c.insert(1,'-I'+str(source));c[c.index('-c')+1]=str(dst);c[c.index('-o')+1]=str(o/m);c[c.index('-MF')+1]=str(o/m)+'.d'
@@ -76,7 +85,7 @@ def main():
         base_commit=COMMIT111,base_nro_sha256=NRO111,base_archive=str(archive),base_archive_sha256=BASE111,
         members=len(list(extracted.iterdir())),objects=objects,options=dict(A='OFF',B='OFF',copy='OFF, retained corrected111 option'),
         robustness2='UNCHANGED exact104; support/request/device-result evidence added; no C option',
-        D='not implemented; definition and cache policy required',
+        D='excluded by T1315; no D candidate',
         status='SOURCE STAGED; NOT A SWITCH PACKAGE; NO COMPOSITION OR DEPLOY AUTHORIZED',
         checks_pending=['combined A plus copy lifetime regression','native object compilation','real Vulkan A/B','single review','integration/me1 link','performance bank']),indent=2)+'\n')
     print('PASS corrected111 NRO/archive/member identity; A/B staged, copy OFF, no C; no composition')

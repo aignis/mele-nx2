@@ -11,6 +11,7 @@ def main():
     ap=argparse.ArgumentParser();ap.add_argument('--out',type=Path,required=True);ap.add_argument('--source',type=Path);a=ap.parse_args()
     o=a.out.resolve();o.mkdir(parents=True,exist_ok=True)
     shutil.copyfile(HERE/'candidate115.h',o/'candidate115.h')
+    shutil.copyfile(HERE/'journal115.h',o/'journal115.h')
     s=patch('src__video_core__buffer_cache__buffer.cpp.o',(BASE/'tree/video_core/buffer_cache/buffer.cpp').read_text())
     if a.source:
         s=(a.source/'buffer.cpp').read_text()

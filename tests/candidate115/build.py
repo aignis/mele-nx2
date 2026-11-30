@@ -86,7 +86,13 @@ std::pair<u8*, u64> StreamBuffer::Map''')
         s=once(s, '                std::memset(data, 0, lds_size);',
                     '                std::memset(data, 0, lds_size);\n                if(Candidate115::a) lds_buffer.Commit();')
         s=once(s,'void Rasterizer::OnSubmit() {','''void Rasterizer::OnSubmit() {
-+    static uint64_t coverage_submits115{};
++    const auto& journal_counts115=T1285::counts;
+    Journal115::Publish({uint64_t(Candidate115::a),uint64_t(Candidate115::b),uint64_t(T1285::enabled),
+        Candidate115::preparations.load(),Candidate115::kept_retirements.load(),Candidate115::rotations.load(),
+        Candidate115::barriers.load(),Candidate115::invalid_destinations.load(),journal_counts115.considered,
+        journal_counts115.copied,journal_counts115.bytes,journal_counts115.excluded,journal_counts115.dirty,
+        journal_counts115.image,journal_counts115.pressure,uint64_t(T1285::uncertain)});
+    static uint64_t coverage_submits115{};
 +    if((++coverage_submits115 % 1024)==0) Candidate115::Evidence(
 +        "115 coverage submits=%llu A=%u B=%u preparations=%llu kept_retirements=%llu arena_rotations=%llu barriers=%llu invalid_destinations=%llu\\n",
 +        (unsigned long long)coverage_submits115,Candidate115::a,Candidate115::b,
@@ -107,6 +113,7 @@ std::pair<u8*, u64> StreamBuffer::Map''')
         # The guest mapping union is checked without changing packet writes.
         s=once(s, 'namespace AmdGpu {', '''namespace Candidate115 {
 static void CheckDestination(const char* kind, uint64_t addr, uint64_t bytes) {
+    static std::array<std::atomic<uint64_t>,3> reported{};
     Destination(addr,bytes,[](uint64_t a,uint64_t n) {
         if(a<Core::Memory::ManagedMinimum || a>T8::guest_size || n>T8::guest_size-a) return false;
         const auto end=a+n;
@@ -118,6 +125,8 @@ static void CheckDestination(const char* kind, uint64_t addr, uint64_t bytes) {
         }
         return true;
     },[kind](uint64_t a,uint64_t n) {
+        const size_t index=kind[0]=='E' ? 0 : kind[0]=='R' ? 1 : 2;
+        if(reported[index].fetch_add(1)>=32) return; // exact first 32 per opcode; total remains counted
         Candidate115::Evidence("115 unmapped_destination kind=%s address=0x%llx bytes=%llu\\n",kind,
                      (unsigned long long)a,(unsigned long long)n);
     });
