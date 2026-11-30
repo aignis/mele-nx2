@@ -412,6 +412,78 @@ def cmd_archive(args):
     return 0
 
 
+def cmd_install(args):
+    """Install a small CFG batch; a failed backup never permits STOR."""
+    manifest_path = Path(args.manifest).resolve()
+    items = json.loads(manifest_path.read_text())["files"]
+    prepared, destinations = [], set()
+    for item in items:
+        local = Path(item["local"])
+        if not local.is_absolute():
+            local = manifest_path.parent / local
+        remote = norm_remote(item["remote"])
+        if remote in destinations or not remote.endswith(".cfg") or any(c in remote for c in "\r\n"):
+            raise ValueError("Duplicate or invalid CFG destination")
+        destinations.add(remote)
+        data = local.read_bytes()
+        digest = hashlib.sha256(data).hexdigest()
+        if len(data) > 1024 * 1024 or digest != item["sha256"]:
+            raise ValueError(f"CFG too large or hash mismatch: {local}")
+        prepared.append((remote, data, digest))
+    if not prepared:
+        raise ValueError("Empty install batch")
+    output = Path(args.output).resolve()
+    output.mkdir(parents=True, exist_ok=False)  # never overwrite an earlier backup
+    receipt = dict(files=[], complete=False)
+    try:
+        with ftp_connect(args.host, args.port, args.timeout) as ftp:
+            receipt.update(host=args.host, port=ftp.port)
+            for index, (remote, data, digest) in enumerate(prepared):
+                record = dict(remote=remote, sha256=digest, bytes=len(data), verified=False)
+                receipt['files'].append(record)
+                try:
+                    parent, name = posixpath.split(remote)
+                    entries = directory_entries(ftp, parent)
+                    entry = next((x for x in entries if x['name'] == name), None)
+                    record['existed'] = entry is not None
+                    if entry is not None:
+                        if entry['directory']:
+                            raise ValueError("Destination is a directory")
+                        backup = download_file(ftp, remote, output/'backups'/str(index)/name,
+                                               {'bytes': entry['bytes']})
+                        record['backup'] = backup
+                        if not backup['complete']:
+                            raise ValueError("Backup failed; overwrite forbidden")
+                        # Ensure local backup is readable before any remote write.
+                        if sha256_file(Path(backup['local'])) != backup['sha256']:
+                            raise ValueError("Local backup changed; overwrite forbidden")
+                    else:
+                        record['backup'] = dict(absent=True)
+                    write_json(output/'receipt.json', receipt)
+                    cwd_components(ftp, parent)
+                    def upload():
+                        ftp.storbinary('STOR ' + name, io.BytesIO(data), blocksize=65536)
+                    retry(upload)
+                    verification = download_file(ftp, remote, output/'readback'/str(index)/name,
+                                                 {'bytes': len(data), 'sha256': digest})
+                    record['readback'] = verification
+                    record['verified'] = verification['complete'] and verification['verified']
+                    if not record['verified']:
+                        raise ValueError("CFG readback verification failed")
+                except (OSError, EOFError, ftplib.Error, ValueError) as exc:
+                    record['error'] = f"{type(exc).__name__}: {exc}"
+                    print(f"INSTALL {remote}: {record['error']}", file=sys.stderr)
+                    # Stop on failure: the remaining batch stays untouched.
+                    break
+                finally:
+                    write_json(output/'receipt.json', receipt)
+        receipt['complete'] = len(receipt['files']) == len(prepared) and all(x['verified'] for x in receipt['files'])
+    finally:
+        write_json(output/'receipt.json', receipt)
+    print(f"INSTALL files={len(receipt['files'])} verify={'PASS' if receipt['complete'] else 'FAIL'} receipt={output/'receipt.json'}")
+    return 0 if receipt['complete'] else 3
+
+
 def cmd_self_test(_args):
     """Offline regressions; no console connections or filesystem outside a temp dir."""
     import tempfile
@@ -563,6 +635,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_put.add_argument("remote")
     p_put.add_argument("--receipt", default=None, help="Optional JSON receipt output path")
     p_put.set_defaults(func=cmd_put)
+
+    p_install = sub.add_parser("install", help="Install CFG batch with local backups and RETR verification")
+    p_install.add_argument("manifest", help="JSON files: local, remote, sha256 (local relative to manifest)")
+    p_install.add_argument("--output", required=True, help="New directory for backups, readback and receipt")
+    p_install.set_defaults(func=cmd_install)
 
     p_get = sub.add_parser("get", help="Recursively download file or directory via ftplib + SHA-256 manifest")
     p_get.add_argument("remote")
