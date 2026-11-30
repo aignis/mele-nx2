@@ -119,7 +119,7 @@ include $(DEVKITPRO)/libounce/switch2_rules
 ARCH := $(SWITCH2_CPU) -mtp=soft -fPIE
 CFLAGS := -g -Wall -Wextra -O2 -ffunction-sections $(ARCH) $(DEFINES)
 CFLAGS += $(INCLUDE) -I$(ROOT)/runtime/bare -I$(ROOT)/runtime/bare -D__SWITCH__ -DME1_NRO_FILELIST -DLIFT_STOP=$(STOP) -DLIFT_FAULT=$(FAULT) -DLIFT_NAME=$(TARGET) -DLIFT_TRACE_FULL=$(TRACE_FULL) -DLIFT_TRACE_RING=$(if $(filter 1,$(NORING)),0,1)
-LDFLAGS = -specs=$(DEVKITPRO)/libnx/switch.specs $(LINK_GC_FLAG) -g $(ARCH) -Wl,-Map,$(TARGET).map
+LDFLAGS = -specs=$(DEVKITPRO)/libnx/switch.specs $(LINK_GC_FLAG) -g $(ARCH) $(T1223_LTO_FLAGS) -Wl,-Map,$(TARGET).map
 LIBS := -lkaihen -lvulkan -lnx
 LIBDIRS := $(PORTLIBS) $(LIBNX)
 ROOT := $(abspath $(TOPDIR)/../..)
@@ -172,7 +172,7 @@ TOPDIR := $(abspath $(CURDIR)/..)
 ROOT := $(abspath $(TOPDIR)/../..)
 OUTPUT := $(TOPDIR)/$(TARGET)
 ARCH := $(SWITCH2_CPU) -mtp=soft -fPIE
-LDFLAGS := -specs=$(DEVKITPRO)/libnx/switch.specs $(LINK_GC_FLAG) -g $(ARCH) -Wl,-Map,$(TARGET).map
+LDFLAGS := -specs=$(DEVKITPRO)/libnx/switch.specs $(LINK_GC_FLAG) -g $(ARCH) $(T1223_LTO_FLAGS) -Wl,-Map,$(TARGET).map
 VPATH := $(TOPDIR)/source $(ROOT)/out/lift-gen $(ROOT)/runtime/bare $(ROOT)/runtime/bare/ooz $(ROOT)/out/pd3-gen $(ROOT)/out/codex-imports/final $(ROOT)/out/pd3-gen $(ROOT)/out/codex-imports/final
 OFILES_SRC := $(MAIN_O) lift_rumble.o lift_rumble_hid.o lift_sync.o guest_context.o guest_context_asm.o lift_cpu_fault.o lift_dispatch_support.o lift_dispatch.o lift_fast_libc.o lift_videoout.o lift_equeue.o lift_pm4_queue.o sw_trampoline.o bare_dispatch_guest.o dispatch_gen.o imports_gen.o import_names.o import_ids.o objects_gen.o import_map.o shims_gen.o lift_placeholders.o lift_hle_oodle.o lift_hle_platform.o lift_perf.o lift_overlay.o $(IO_HLE_O) sw_libc_shims.o sw_libm_shims.o sw_heapwatch.o ooz_glue.o bare_bink_yield.o bare_oodle_hle.o lift_guest_arena.o bare_guest_call.o lift_threads.o lift_2c0.o lift_spin_yield.o lift_nro_io.o lift_session.o lift_fixed720_probe.o lift_log_paths.o crash_report.o lift_fs_guard.o sw_threads_asm.o sw_gnm_driver.o nro_filelist.o
 OFILES := $(MAIN_O) lift_rumble.o lift_rumble_hid.o lift_sync.o guest_context.o guest_context_asm.o lift_cpu_fault.o lift_dispatch_support.o lift_dispatch.o lift_fast_libc.o lift_videoout.o lift_equeue.o lift_pm4_queue.o sw_trampoline.o bare_dispatch_guest.o dispatch_gen.o imports_gen.o import_names.o import_ids.o objects_gen.o import_map.o shims_gen.o lift_placeholders.o lift_hle_oodle.o lift_hle_platform.o lift_perf.o lift_overlay.o $(IO_HLE_O) sw_libc_shims.o sw_libm_shims.o sw_heapwatch.o ooz_glue.o bare_bink_yield.o bare_oodle_hle.o lift_guest_arena.o bare_guest_call.o lift_threads.o lift_2c0.o lift_spin_yield.o lift_nro_io.o lift_session.o lift_fixed720_probe.o lift_log_paths.o crash_report.o lift_fs_guard.o sw_threads_asm.o sw_gnm_driver.o nro_filelist.o
