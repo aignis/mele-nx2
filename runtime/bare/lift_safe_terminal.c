@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #include "lift_safe_dispatch.h"
+#if defined(LIFT_SAFE_DISPATCH) && LIFT_SAFE_DISPATCH
 #include <stdio.h>
 #include <inttypes.h>
 /* Called by the control thread, not by a stopped or blocked guest producer.
@@ -12,3 +13,5 @@ int lift_safe_terminal_publish(const LiftSafeState *s,FILE *out){
  for(unsigned i=0;i<32;i++){if(fprintf(out,"SAFE_VEC %u ",i)<0)return 0;for(unsigned j=0;j<16;j++)if(fprintf(out,"%02x",f->vectors[i][j])<0)return 0;if(fputc('\n',out)==EOF)return 0;}
  return fflush(out)==0 && !ferror(out);
 }
+
+#endif /* LIFT_SAFE_DISPATCH */

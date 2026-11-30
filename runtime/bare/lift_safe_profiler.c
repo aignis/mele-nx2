@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 #include "lift_safe_dispatch.h"
+#if defined(LIFT_SAFE_DISPATCH) && LIFT_SAFE_DISPATCH
 /* T1205/T1214 ABI, kept as a separate optional adapter. No profiler-core changes. */
 extern void pf_event(unsigned kind,uint64_t fn,uintptr_t host_sp);
 void lift_safe_profiler_event(void *unused,const LiftSafeFrame *f,unsigned kind){
@@ -17,3 +18,5 @@ void lift_safe_profiler_event(void *unused,const LiftSafeFrame *f,unsigned kind)
  }
  /* Ordinary CALL entry executes its own existing PF_ENTER. */
 }
+
+#endif /* LIFT_SAFE_DISPATCH */

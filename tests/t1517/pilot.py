@@ -1,6 +1,6 @@
 from pathlib import Path
 import sys,subprocess,re,json,hashlib
-O=Path(__file__).resolve().parent.parent;W=Path('/home/icasula/e1-t1517-safe-dispatch');profile='--profile' in sys.argv;Q=O/('tests/pilot-profile' if profile else 'tests/pilot');Q.mkdir(exist_ok=True)
+O=Path(__file__).resolve().parent.parent;W=Path('/home/icasula/e1-t1517-safe-dispatch');profile='--profile' in sys.argv;production='--production-contract' in sys.argv;Q=O/('tests/pilot-production' if production else 'tests/pilot-profile' if profile else 'tests/pilot');Q.mkdir(exist_ok=True)
 sys.path.insert(0,str(W/'tools'));from macho_asm_to_elf import convert_line
 sys.path.insert(0,str(O/'source'));from safe_dispatch_corpus import transform
 raw=(O/'tests/pilot-generated/code_000.s').read_text();raw='\n'.join(convert_line(l) for l in raw.splitlines())+'\n';
@@ -53,7 +53,11 @@ int main(int argc,char**argv){assert(argc==3);FILE*f=fopen(argv[1],"rb");assert(
 #ifndef __aarch64__
 assert(mmap((void*)0x400000,4096,7,MAP_PRIVATE|MAP_ANONYMOUS|MAP_FIXED,-1,0)!=MAP_FAILED);uint8_t jump[14]={0xff,0x25,0,0,0,0};void*stop=capture_native;memcpy(jump+6,&stop,8);memcpy((void*)0x400000,jump,14);
 #else
-LiftSafeState s;size_t count=(size_t)(__lift_safe_rows_end-__lift_safe_rows_begin);assert(count==5);assert(lift_safe_init(&s,__lift_safe_rows_begin,count,1));assert(lift_safe_register(&s,0));assert(lift_safe_arm(&s));assert(lift_safe_bind(&s,0,unexpected,0));
+LiftSafeState s;size_t count=(size_t)(__lift_safe_rows_end-__lift_safe_rows_begin);assert(count==5);
+#ifdef LIFT_SAFE_CERTIFIED_SESSION
+LiftSafeRow mutable[5];memcpy(mutable,__lift_safe_rows_begin,sizeof mutable);LiftSafeState invalid;assert(!lift_safe_init(&invalid,mutable,count,1));
+#endif
+assert(lift_safe_init(&s,__lift_safe_rows_begin,count,1));assert(lift_safe_register(&s,0));assert(lift_safe_arm(&s));assert(lift_safe_bind(&s,0,unexpected,0));
 #endif
 FILE*out=fopen(argv[2],"wb");assert(out);uint64_t values[]={0,UINT64_MAX,0x7fffffffffffffff,UINT64_MAX-1,14,15,0x8000000000000000,42};for(unsigned k=0;k<64;k++){memset((void*)0x30000000,0xa5,0x40000);memset(&state,0,sizeof state);for(unsigned j=0;j<16;j++)state.r[j]=0x1234500000000000ull+j*0x102030405ull+k;for(unsigned j=0;j<32;j++)for(unsigned z=0;z<16;z++)state.v[j][z]=(uint8_t)(k+j*11+z);state.r[1]=values[k%8];state.r[3]=values[(k/8)%8];state.r[4]=0x30017800;*(uint64_t*)0x30017800=0x400000;state.flags=(k&1)|((k&2)<<1)|((k&4)<<2)|((k&8)<<3)|((k&16)<<3)|((k&32)<<5);input_nzcv=(((state.flags>>7)&1)<<31)|(((state.flags>>6)&1)<<30)|((!(state.flags&1))<<29)|(((state.flags>>11)&1)<<28);
 #ifdef __aarch64__
@@ -79,6 +83,7 @@ if profile:
  c=c.replace('assert(atomic_load(&s.entries)==64', 'PfFailure failures[4];assert(pf_failures(failures,4)==0);const PfSample*records;size_t nr=pf_records(&records);assert(nr==128);for(size_t z=0;z<nr;z++)assert(records[z].coverage==PF_VALID && records[z].function==0x100000 && records[z].depth==1);assert(atomic_load(&s.entries)==64')
  p.write_text(c)
 def run(a):
+ if production and a[0]=='aarch64-linux-gnu-gcc':a=[('-DLIFT_SAFE_CERTIFIED_SESSION=1' if x=='-DLIFT_SAFE_TEST_ONLY=1' else x) for x in a]
  if profile and a[0]=='aarch64-linux-gnu-gcc':
   P=Path('/home/icasula/e2-t1214-profiler/runtime/switch/profiler');a[1:1]=['-I'+str(P),str(P/'profiler.c'),str(P/'bridge.S'),str(W/'runtime/bare/lift_safe_profiler.c')]
  subprocess.run(a,cwd=Q,check=True)

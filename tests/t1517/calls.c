@@ -10,8 +10,9 @@ static _Alignas(16) uint64_t stack[512];
 extern void safe_test_run(void),test_owner(void),test_local(void),test_entry(void),test_veneer(void);
 static void unexpected(void*x){(void)x;abort();}
 int main(void){
+ extern void safe_smash(void*,const LiftSafeFrame*,unsigned);
  static const LiftSafeRow rows[]={{0x1000,0x1000,(uintptr_t)test_owner,1,1},{0x1010,0x1000,(uintptr_t)test_local,2,2},{0x1020,0x1000,(uintptr_t)test_veneer,3,3},{0x2000,0x2000,(uintptr_t)test_entry,1,1}};
- LiftSafeState state;assert(lift_safe_init(&state,rows,4,1));assert(lift_safe_register(&state,0));assert(lift_safe_arm(&state));assert(lift_safe_bind(&state,0,unexpected,0));unsigned cases=0;
+ LiftSafeState state;assert(lift_safe_init(&state,rows,4,1));assert(lift_safe_register(&state,0));assert(lift_safe_set_profile(&state,safe_smash,0));assert(lift_safe_arm(&state));assert(lift_safe_bind(&state,0,unexpected,0));unsigned cases=0;
  for(mode=0;mode<5;mode++)for(unsigned k=0;k<32;k++){
  memset(stack,0xa5,sizeof stack);memset(&input,0,sizeof input);memset(&output,0,sizeof output);for(unsigned j=0;j<16;j++)input.r[j]=0x123456789abc0000ull+k*31+j;input.r[4]=(uintptr_t)(stack+400);*(uint64_t*)input.r[4]=0x3000;input.r[3]=4;
  for(unsigned j=0;j<32;j++)for(unsigned z=0;z<16;z++)input.v[j][z]=(uint8_t)(k+j*7+z);
