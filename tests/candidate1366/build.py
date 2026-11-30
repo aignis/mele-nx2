@@ -19,6 +19,7 @@ def main():
  with (out/'build.log').open('w') as f:subprocess.run(c,stdout=f,stderr=subprocess.STDOUT,check=True)
  obj=out/row['member'];assert '.gnu.lto_' not in subprocess.check_output([PREFIX+'readelf','-SW',str(obj)],text=True)
  (out/'disassembly.txt').write_text(subprocess.check_output([PREFIX+'objdump','-drC',str(obj)],text=True))
+ (out/'create-device.asm').write_text(subprocess.check_output([PREFIX+'objdump','-drC','-j','.text._ZN6Vulkan8Instance12CreateDeviceEv',str(obj)],text=True))
  (out/'delta.patch').write_text(''.join(difflib.unified_diff(old.splitlines(True),updated.splitlines(True),fromfile='a/vk_instance.cpp',tofile='b/vk_instance.cpp')))
  row.update(command=c,source_sha256=sha(p),object_sha256=sha(obj));receipt=dict(task='T1366 (correccion de guardia Switch)',reference_object_sha256=sha(base/row['member']),object=row,negative_transform_checks=checks,protected_sources={n:sha(out/'source'/n) for n in ['blackbox116.h','vk_scheduler.cpp','vk_master_semaphore.cpp','backend.cpp','va1354.h','sparse1357.h']})
  assert all(sha(base/'source'/n)==v for n,v in receipt['protected_sources'].items())
