@@ -79,13 +79,19 @@ def ftp_connect(host: str, port: int, timeout: float) -> ftplib.FTP:
 
 
 def cwd_components(ftp, remote):
+    target = norm_remote(remote)
+    if getattr(ftp, '_component_cwd', None) == target:
+        return
+    ftp._component_cwd = None
     ftp.cwd("/")
-    for part in norm_remote(remote).split("/"):
+    for part in target.split("/"):
         if part:
             ftp.cwd(part)
+    ftp._component_cwd = target
 
 
 def mkdir_components(ftp, remote):
+    ftp._component_cwd = None
     ftp.cwd("/")
     for part in norm_remote(remote).split("/"):
         if not part:
@@ -95,6 +101,7 @@ def mkdir_components(ftp, remote):
         except ftplib.error_perm:
             ftp.mkd(part)
             ftp.cwd(part)
+    ftp._component_cwd = norm_remote(remote)
 
 
 def write_json(path, value):
@@ -129,7 +136,7 @@ def list_entries(ftp: ftplib.FTP, remote: str) -> list[str]:
     cur = ftp.pwd()
     try:
         cwd_components(ftp, remote)
-        raw = ftp.nlst()
+        raw = retry(ftp.nlst)
     finally:
         try:
             cwd_components(ftp, cur)
@@ -247,6 +254,8 @@ def download_file(ftp, remote, dst, expected=None):
         record.update(error=f"{type(exc).__name__}: {exc}", partial=str(partial),
                       bytes=partial.stat().st_size if partial.exists() else 0)
         print(f"INCOMPLETE {remote}: {record['error']}", file=sys.stderr)
+    if not record['complete'] and partial.exists():
+        record['sha256'] = sha256_file(partial)
     return record
 
 
@@ -280,11 +289,25 @@ def archive_run(ftp, remote):
     dest = '/me1/runs-old/' + '/'.join(parts[3:])
     mkdir_components(ftp, posixpath.dirname(dest))
     # Refuse collision rather than overwrite an earlier collected run.
-    if is_remote_dir(ftp, dest):
+    if posixpath.basename(dest) in list_entries(ftp, posixpath.dirname(dest)):
         raise ValueError(f"Archive destination already exists: {dest}")
     cwd_components(ftp, posixpath.dirname(remote))
     ftp.rename(posixpath.basename(remote), dest)
     return dest
+
+
+def verify_inventory(ftp, remote, files):
+    current = []
+    def inventory(path):
+        for ent in directory_entries(ftp, path):
+            child = posixpath.join(path, ent['name'])
+            if ent['directory']:
+                inventory(child)
+            else:
+                current.append((child, ent['bytes']))
+    inventory(remote)
+    if sorted(current) != sorted((f['remote'], f['bytes']) for f in files):
+        raise ValueError("Remote run changed since collection")
 
 
 def cmd_get(args):
@@ -329,9 +352,12 @@ def cmd_get(args):
                 subset = records[first:]
                 if args.archive and subset and all(x['complete'] and x['verified'] for x in subset):
                     try:
+                        verify_inventory(ftp, run, subset)
                         archives.append(dict(source=run, destination=archive_run(ftp, run), complete=True))
                     except (OSError, EOFError, ftplib.Error, ValueError) as exc:
                         archives.append(dict(source=run, complete=False, error=str(exc)))
+                elif args.archive:
+                    archives.append(dict(source=run, complete=False, error='Collection incomplete or not size/hash verified; archive skipped'))
         else:
             if args.session or args.select or args.archive:
                 raise ValueError("--session, --select and --archive require --build")
@@ -339,7 +365,7 @@ def cmd_get(args):
     manifest = dict(host=args.host, port=port, remote=remote, local_dir=str(local_dir.resolve()),
                     files=records, file_count=len(records), total_bytes=sum(r['bytes'] for r in records),
                     elapsed_s=time.monotonic()-t0, selections=selections, archives=archives,
-                    complete=bool(records) and all(r['complete'] for r in records))
+                    complete=bool(records) and all(r['complete'] for r in records) and not any(x.get('error') for x in selections))
     manifest_path = local_dir / "manifest.sha256.json"
     write_json(manifest_path, manifest)
     print(f"GET {remote} files={len(records)} bytes={manifest['total_bytes']} complete={manifest['complete']} manifest={manifest_path}")
@@ -368,18 +394,7 @@ def cmd_archive(args):
             files = [f for f in manifest['files'] if f['remote'].startswith(remote + '/')]
             if not files or not all(f.get('complete') and f.get('verified') and Path(f['local']).is_file() and sha256_file(Path(f['local'])) == f['sha256'] and Path(f['local']).stat().st_size == f['bytes'] for f in files):
                 raise ValueError("Collection missing, incomplete or locally modified")
-            # Verify full remote inventory still matches the collected run.
-            current = []
-            def inventory(path):
-                for ent in directory_entries(ftp, path):
-                    child = posixpath.join(path, ent['name'])
-                    if ent['directory']:
-                        inventory(child)
-                    else:
-                        current.append((child, ent['bytes']))
-            inventory(remote)
-            if sorted(current) != sorted((f['remote'], f['bytes']) for f in files):
-                raise ValueError("Remote run changed since collection")
+            verify_inventory(ftp, remote, files)
             dest = archive_run(ftp, remote)
         else:
             if not remote.startswith('/switch/') or remote.startswith('/switch/old/'):
@@ -397,12 +412,147 @@ def cmd_archive(args):
     return 0
 
 
+def cmd_self_test(_args):
+    """Offline regressions; no console connections or filesystem outside a temp dir."""
+    import tempfile
+    from unittest.mock import patch
+    class FakeFTP:
+        def __init__(self):
+            self.port = 12345
+            self.here = '/'
+            self.dirs = {'/', '/me1', '/me1/runs', '/me1/runs/b',
+                         '/me1/runs/b/yes', '/me1/runs/b/no'}
+            self.files = {'/me1/runs/b/yes/session.partial': b'build=b run=yes target=120',
+                          '/me1/runs/b/yes/probe.bin': b'probe\x00\xff\n',
+                          '/me1/runs/b/yes/bad.bin': b'bad',
+                          '/me1/runs/b/no/session.partial': b'target=119'}
+            self.fail = True
+            self.moved = []
+            self.commands = []
+        def __enter__(self): return self
+        def __exit__(self, *exc): pass
+        def path(self, name):
+            return norm_remote(posixpath.join(self.here, name))
+        def cwd(self, name):
+            assert name == '/' or '/' not in name, name
+            self.commands.append(('CWD', name))
+            dest = self.path(name)
+            if dest not in self.dirs:
+                raise ftplib.error_perm('550 Not a directory')
+            self.here = dest
+        def pwd(self): return self.here
+        def mkd(self, name): self.dirs.add(self.path(name))
+        def children(self):
+            return sorted(x for x in self.dirs | self.files.keys()
+                          if x != '/' and posixpath.dirname(x) == self.here)
+        def nlst(self): return [posixpath.basename(x) for x in self.children()]
+        def retrlines(self, cmd, cb):
+            assert cmd == 'LIST'
+            for x in self.children():
+                directory = x in self.dirs
+                cb(f"{'d' if directory else '-'}rwxr-xr-x 1 owner group {0 if directory else len(self.files[x])} Jan 1 00:00 {posixpath.basename(x)}")
+        def retrbinary(self, cmd, cb, blocksize=65536):
+            assert cmd.startswith('RETR ') and '/' not in cmd[5:]
+            path = self.path(cmd[5:])
+            if path not in self.files:
+                raise ftplib.error_perm('550 No such file')
+            if self.fail and path.endswith('/bad.bin'):
+                cb(b'part')
+                raise ftplib.error_perm('550 observed RETR failure')
+            cb(self.files[path])
+        def size(self, *a): raise AssertionError('RETR must not require SIZE')
+        def sendcmd(self, cmd): raise AssertionError('RETR must not require MDTM')
+        def rename(self, source, dest):
+            self.moved.append((self.path(source), dest))
+    checks = []
+    with tempfile.TemporaryDirectory() as temp:
+        temp = Path(temp)
+        ftp = FakeFTP()
+        def args(*extra):
+            return build_parser().parse_args(['get', '/me1/runs', str(temp), '--build', 'b', *extra])
+        with patch(__name__ + '.ftp_connect', return_value=ftp), patch('time.sleep'):
+            assert cmd_get(args('--session', 'yes', '--select', 'target=120')) == 3
+            receipt = json.loads((temp/'manifest.sha256.json').read_text())
+            assert len(receipt['files']) == 3 and not receipt['complete'] and not ftp.moved
+            bad = next(x for x in receipt['files'] if x['remote'].endswith('bad.bin'))
+            good = next(x for x in receipt['files'] if x['remote'].endswith('probe.bin'))
+            assert not bad['complete'] and bad['sha256'] == hashlib.sha256(b'part').hexdigest()
+            assert good['verified'] and Path(good['local']).read_bytes() == b'probe\x00\xff\n'
+            checks.append('partial file retained and hashed; remaining files retrieved without SIZE/MDTM')
+            ftp.fail = False
+            assert cmd_get(args('--select', 'target=120')) == 0
+            receipt = json.loads((temp/'manifest.sha256.json').read_text())
+            assert len(receipt['files']) == 3 and sum(x['selected'] for x in receipt['selections']) == 1
+            assert not ftp.moved
+            checks.append('build/session selection, metadata filter, component navigation, no implicit archive')
+            try:
+                cmd_get(args('--session', 'yes', '--archive'))
+                raise AssertionError('archive allowed without finished')
+            except ValueError: pass
+            assert cmd_get(args('--session', 'yes', '--archive', '--finished')) == 0
+            assert ftp.moved == [('/me1/runs/b/yes', '/me1/runs-old/b/yes')]
+            checks.append('explicit finished archive only; destination and inventory verified')
+            manifest = temp/'manifest.sha256.json'
+            Path(receipt['files'][0]['local']).write_bytes(b'changed')
+            archive_args = build_parser().parse_args(['archive', '/me1/runs/b/yes', '--finished', '--manifest', str(manifest)])
+            try:
+                cmd_archive(archive_args)
+                raise AssertionError('archive accepted modified local data')
+            except ValueError: pass
+            checks.append('archive refuses modified collection')
+            record = download_file(ftp, '/me1/runs/b/yes/probe.bin', temp/'hash-fail', {'sha256': '0'*64})
+            assert not record['complete'] and 'SHA256 mismatch' in record['error']
+            checks.append('expected hash mismatch remains incomplete')
+            record = download_file(ftp, '/me1/runs/b/yes/probe.bin', temp/'size-fail', {'bytes': 999})
+            assert not record['complete'] and 'byte mismatch' in record['error']
+            ftp.dirs.add('/me1/runs-old/b/yes')
+            try:
+                archive_run(ftp, '/me1/runs/b/yes')
+                raise AssertionError('archive collision allowed')
+            except ValueError: pass
+            checks.append('byte mismatch and archive collision refused')
+        delays = []
+        attempts = []
+        def unstable():
+            attempts.append(1)
+            if len(attempts) < 3: raise ftplib.error_temp('450 transient')
+            return True
+        with patch('time.sleep', side_effect=delays.append):
+            assert retry(unstable) and len(attempts) == 3 and delays == [5, 5]
+        with patch('time.monotonic', return_value=10.25), patch('time.sleep') as sleep, patch.object(ftplib.FTP, 'putcmd'):
+            paced = PacedFTP()
+            paced.last_command = 10
+            paced.putcmd('NOOP')
+            sleep.assert_called_once_with(0.75)
+        checks.append('two retries maximum with 5 s wait; control command pacing >= 1 s')
+        ports, closed = [], []
+        class ConnectFTP:
+            def connect(self, host, port, timeout):
+                ports.append(port)
+                if port == 5000: raise OSError('connection refused')
+            def login(self): pass
+            def set_pasv(self, enabled): pass
+            def close(self): closed.append(True)
+        with patch(__name__ + '.PacedFTP', ConnectFTP), patch('time.sleep'):
+            ftp_connect('localhost', 5000, 1)
+            assert ports == [5000, 5000, 5000, 1337] and len(closed) == 3
+            ports.clear()
+            ftp_connect('localhost', 12345, 1)
+            assert ports == [12345]
+        checks.append('5000 fallback to 1337; successful connection reused by batch')
+    for check in checks:
+        print('PASS ' + check)
+    print('SW2_FTP_SELF_TEST_PASS')
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="sw2_ftp", description="Switch 2 (kaiHEN) FTP CLI (never deletes remote files)")
     p.add_argument("--host", default=DEFAULT_HOST, help=f"FTP host (default: {DEFAULT_HOST})")
     p.add_argument("--port", type=int, default=DEFAULT_PORT, help=f"FTP port (default: {DEFAULT_PORT})")
     p.add_argument("--timeout", type=float, default=DEFAULT_TIMEOUT, help=f"Socket/connect timeout seconds (default: {DEFAULT_TIMEOUT})")
     sub = p.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("self-test", help="Run offline regression checks").set_defaults(func=cmd_self_test)
 
     p_ls = sub.add_parser("ls", help="List remote directory")
     p_ls.add_argument("path", nargs="?", default="/")
