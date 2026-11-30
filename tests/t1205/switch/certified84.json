@@ -1,0 +1,17 @@
+{
+  "runtime/bare/guest_context.c": "30f46fb21400660dd54f8a381abe975da86bebff7f34897e7c13fbb024f4871f",
+  "runtime/bare/guest_context.h": "e169e474f36e5912a0b8cc39d838542344ade2e80fb5e92374ee5a6443894270",
+  "runtime/bare/guest_call.S": "e86c02cb319e6324ff99b7564a8a742fa3e978fec53a301fffc6023b5522db32",
+  "runtime/switch/source/runtime_lift.c": "a496e30ff79e03f7f79d5d8a4fed8bd41403c671de2518ff77c03b60dbda35d6",
+  "runtime/switch/source/lift_threads.c": "45bd7493f495778292ffd5026711044f39fe089faa05e33c5cfa11c52962e0b5",
+  "runtime/switch/source/lift_session.c": "9de9c44a54a50117685069ad5729c94da1313f6088e7826e3a0042299d3dd5c4",
+  "runtime/switch/source/lift_nro_io.c": "b3f4c9bda9254ef2685f8b7ce85d8921f04b00592a271250e32942648f832f55",
+  "runtime/switch/source/lift_spin_yield.S": "eb98bb271e8ca699dd9e28ca58aa661d68f0a14bae451d93728fb249aaa27fa4",
+  "runtime/switch/source/lift_fixed720_probe.S": "e8c7fe5ec74557e1027f56e362d8fc5636c1e9b7de30ba4c223808fe4555ee39",
+  "build/bare_dispatch_guest.S": "e9d11ce2e4e5afea0ff4834f959768d849be1acc4ffcf75fac51c82d4555ad99",
+  "build/sw_trampoline.S": "56d1c24057bf7046e4945fdd01d61d99e8d797194d3f1fbdfeb3b15e0164a95e",
+  "runtime/bare/guest_context.S": "2ebf68008d49ff67c4f748b61a13e370cee87cbdb73d81e3fd98b22c934a345c",
+  "runtime/bare/guest_context_asm.h": "ac0861b220f1fcf1d4c60c723ed8ce542c6c8ce582270d97baaab073c3d103b4",
+  "runtime/bare/guest_context_abi.h": "0cf384106028e72b4c06b0b65e015082295f8e7492ec549593695c8243f89a7c",
+  "runtime/bare/hle_call.h": "7dd123f9e75f2830a53a43ec0cd1415922b46399e2624ca54718eaa06e173a6d"
+}

@@ -131,12 +131,14 @@ void pf_sample_thread(uint64_t ns,uint64_t thread) {
    if(s.coverage==PF_VALID)s.function=f->stack[f->depth-1].fn;
    unlock(&f->lock);
   }
-  if(written<PF_RECORDS)records[written++]=s;else __atomic_fetch_add(&lost,1,__ATOMIC_RELAXED);
+  size_t n=__atomic_load_n(&written,__ATOMIC_RELAXED);
+  if(n<PF_RECORDS){records[n]=s;__atomic_store_n(&written,n+1,__ATOMIC_RELEASE);}
+  else __atomic_fetch_add(&lost,1,__ATOMIC_RELAXED);
  }
  unlock(&registry);
 }
 void pf_sample(uint64_t ns){pf_sample_thread(ns,0);}
-size_t pf_records(const PfSample **out){*out=records;return written;}
+size_t pf_records(const PfSample **out){*out=records;return __atomic_load_n(&written,__ATOMIC_ACQUIRE);}
 uint64_t pf_lost(void){return __atomic_load_n(&lost,__ATOMIC_RELAXED);}
 
 size_t pf_failures(PfFailure *out,size_t cap){

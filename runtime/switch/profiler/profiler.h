@@ -19,7 +19,7 @@ void pf_event(unsigned kind,uint64_t fn,uintptr_t host_sp);
 void pf_sample(uint64_t ns);
 /* One sampler; owner identity fixed by caller before guest starts. 0 selects all. */
 void pf_sample_thread(uint64_t ns,uint64_t thread);
-/* Only after sampler stopped; binary records are stable then. */
+/* Published prefix is immutable; one writer may read it while sampling. */
 size_t pf_records(const PfSample **out);
 uint64_t pf_lost(void);
 typedef struct {uint64_t thread,kind,function,sp,top_function,top_sp,depth,hle,top_hle;} PfFailure;
