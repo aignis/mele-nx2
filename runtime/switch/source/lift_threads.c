@@ -1,3 +1,5 @@
+#include "lift_terminal_runtime.h"
+#include "profiler.h"
 #define Thread LiftNxThread
 #include "lift_2c0.h"
 #include "lift_affinity_policy.h"
@@ -8,7 +10,6 @@
 #include "lift_sync.h"
 #include "lift_diag.h"
 #include "lift_wait_profile.h"
-#include "lift_instrumentation.h"
 #include "lift_audio_timing.h"
 #include "lift_hle_observer.h"
 /* Cooperative guest threads (fibers) for the lifted corpus: NRO + host bench.
@@ -75,6 +76,8 @@ static int has_runnable_other(int cur);
 static int has_runnable_locked(int cur);
 extern void ctx_switch(ThreadCtx *from, ThreadCtx *to);
 extern uint64_t call_guest_thread(uint64_t fn, uint64_t base, uint64_t sp, uint64_t fs, uint64_t arg);
+static uint64_t pf_call_guest_thread(uint64_t a,uint64_t b,uint64_t c,uint64_t d,uint64_t e){pf_event(PF_ROOT,0,0);uint64_t v=call_guest_thread(a,b,c,d,e);pf_event(PF_END,0,0);return v;}
+
 extern void *recomp_lookup_guest(uint64_t rip);
 
 static LiftMutex thread_lock=LIFT_MUTEX_INITIALIZER(LIFT_LOCK_THREAD);
@@ -126,9 +129,8 @@ static int native_verify_affinity(int slot,int core,uint64_t generation) {
 static uint64_t lift_wait_ns[LIFT_WAIT_COUNT], lift_wait_active_ns;
 static uint64_t lift_wait_latest[4], lift_wait_finish_ns;
 static _Thread_local unsigned lift_wait_depth;
-static _Thread_local uint64_t lift_wait_cpu_start,lift_wait_generation;
+static _Thread_local uint64_t lift_wait_cpu_start;
 uint64_t lift_wait_begin(unsigned kind) {
- if(!lift_instrumentation_full())return 0;
 #ifdef __SWITCH__
  Thread *self=threadGetSelf();
  if(!self || !self->handle || self->handle!=__atomic_load_n(&g_main_os_handle,__ATOMIC_ACQUIRE)) return 0;
@@ -136,7 +138,6 @@ uint64_t lift_wait_begin(unsigned kind) {
  return 0;
 #endif
  if(lift_wait_depth++) return 1;
- lift_wait_generation=lift_instrumentation_token();
 #ifdef __SWITCH__
  if(kind==LIFT_WAIT_SPIN) { u64 ticks=0; lift_wait_cpu_start=R_SUCCEEDED(svcGetInfo(&ticks,InfoType_ThreadTickCount,self->handle,TickCountInfo_Total)) ? ticks+1 : 0; }
 #else
@@ -147,7 +148,7 @@ uint64_t lift_wait_begin(unsigned kind) {
 void lift_wait_end(unsigned kind,uint64_t token) {
  if(!token) return;
  if(lift_wait_depth) --lift_wait_depth;
- if(token>1 && kind<LIFT_WAIT_COUNT && lift_instrumentation_current(lift_wait_generation)) {
+ if(token>1 && kind<LIFT_WAIT_COUNT) {
   uint64_t now=wait_now_ns(), start=token-2;
   if(now>=start) __atomic_fetch_add(&lift_wait_ns[kind],now-start,__ATOMIC_RELAXED);
 #ifdef __SWITCH__
@@ -196,7 +197,7 @@ static unsigned g_time_calls, g_time_same, g_time_yields;
  * TLS avoids races and distinguishes reused slots with their generation. */
 static _Thread_local uint64_t native_progress_count;
 static void native_progress(const char *event) {
- if(!lift_preemptive_mode || !lift_instrumentation_full())return;
+ if(!lift_preemptive_mode)return;
  uint64_t n=++native_progress_count;
  if(n==1 || (n>=1024 && !(n&(n-1))))
   fprintf(stderr,"LIFT_NATIVE_PROGRESS slot=%d generation=%llu events=%llu event=%s\n",g_current_idx,(unsigned long long)(g_current_idx<0?0:g_threads[g_current_idx].generation),(unsigned long long)n,event);
@@ -275,8 +276,8 @@ unsigned long long lift_spin_fast_hits __attribute__((visibility("hidden")));
 unsigned long long lift_spin_slow_calls __attribute__((visibility("hidden")));
 #endif
 static _Thread_local unsigned g_hle_depth[THREAD_MAX + 1];
-void lift_hle_enter(void) { native_progress("hle");if(lift_preemptive_mode){native_backoff_rounds=0;lift_native_spin_left=64;} int s=__atomic_load_n(&g_current_idx,__ATOMIC_RELAXED)+1; if(s>=0 && s<=THREAD_MAX) __atomic_fetch_add(&g_hle_depth[s],1,__ATOMIC_RELAXED); }
-void lift_hle_leave(void) {
+void lift_hle_enter(void) { pf_event(PF_HLE_IN,0,0); native_progress("hle");if(lift_preemptive_mode){native_backoff_rounds=0;lift_native_spin_left=64;} int s=__atomic_load_n(&g_current_idx,__ATOMIC_RELAXED)+1; if(s>=0 && s<=THREAD_MAX) __atomic_fetch_add(&g_hle_depth[s],1,__ATOMIC_RELAXED); }
+void lift_hle_leave(void) { pf_event(PF_HLE_OUT,0,0);
  int s=__atomic_load_n(&g_current_idx,__ATOMIC_RELAXED)+1;
  if(s>=0 && s<=THREAD_MAX) {
   unsigned n=__atomic_load_n(&g_hle_depth[s],__ATOMIC_RELAXED);
@@ -313,6 +314,7 @@ int me1_threads_bind_current(int idx) {
  lift_guest_context_activate(&t->cpu);
  return 0;
 }
+uint64_t me1_terminal_generation(void) { int s=g_current_idx;return s>=0 && s<THREAD_MAX?__atomic_load_n(&g_threads[s].generation,__ATOMIC_RELAXED):0; }
 void me1_threads_complete_current(uint64_t result) {
  lift_sync_assert_unlocked();if(!lift_preemptive_mode || g_current_idx<0)return;
 #ifdef LIFT_HLE_OBSERVER
@@ -455,7 +457,7 @@ static void thread_start(void) {
  LIFT_DIAG_PRINTF("LIFT_THREAD start slot=%d run=%u fn=0x%llx arg=0x%llx\n",slot,t->run_count,(unsigned long long)fn,(unsigned long long)arg);
  lift_mutex_unlock(&thread_lock);lift_sync_assert_unlocked();
  uint64_t host_fn=(uint64_t)(uintptr_t)recomp_lookup_guest(fn),result=0;
- if(host_fn) result=call_guest_thread(host_fn,(uint64_t)(uintptr_t)guest,gsp,tls,arg);
+ if(host_fn) result=pf_call_guest_thread(host_fn,(uint64_t)(uintptr_t)guest,gsp,tls,arg);
  else fprintf(stderr,"LIFT_THREAD no_lifted_code fn=0x%llx\n",(unsigned long long)fn);
 #ifdef LIFT_HLE_OBSERVER
  lift_hle_observer_retire(slot);
@@ -785,6 +787,7 @@ void lift_spin_yield_c(const uint8_t *g, uint64_t rsp, uint64_t site, uint64_t r
  * thread function into garbage (HOST_INDIRECT_UNMAPPED ... last_shim=scePthreadExit).  Finish the fiber like thread_start
  * does when the entry function returns.  Main (slot -1) cannot exit this way: ignore. */
 void me1_thread_exit(uint64_t result) {
+ lift_terminal_values("scePthreadExit",result,(uintptr_t)__builtin_return_address(0),0,0);
  lift_sync_assert_unlocked();
  if(lift_preemptive_mode && g_current_idx>=0) {
   me1_threads_complete_current(result);
@@ -822,8 +825,9 @@ static void native_entry_body(void *opaque) {
  uint64_t fn=t->guest_fn,arg=t->guest_arg,gsp=t->guest_sp,fs=t->tls_off;
  fprintf(stderr,"LIFT_NATIVE_START slot=%d fn=0x%llx fs=0x%llx\n",slot,(unsigned long long)fn,(unsigned long long)fs);
  uint64_t result=0;void *entry=recomp_lookup_guest(fn);
- if(entry)result=call_guest_thread((uint64_t)(uintptr_t)entry,(uint64_t)(uintptr_t)guest,gsp,fs,arg);
- else {fprintf(stderr,"LIFT_NATIVE_NO_ENTRY slot=%d fn=0x%llx\n",slot,(unsigned long long)fn);abort();}
+ if(entry)result=pf_call_guest_thread((uint64_t)(uintptr_t)entry,(uint64_t)(uintptr_t)guest,gsp,fs,arg);
+ else {lift_terminal_values("native_no_entry",fn,slot,0,0);fprintf(stderr,"LIFT_NATIVE_NO_ENTRY slot=%d fn=0x%llx\n",slot,(unsigned long long)fn);abort();}
+ lift_terminal_values("worker_return",result,fn,(uintptr_t)__builtin_return_address(0),0);
  me1_threads_complete_current(result);
 }
 #ifndef __SWITCH__
@@ -1004,12 +1008,9 @@ void me1_wg_dump_threads(void){
 /* T466 step (c): per-thread CPU tick delta sampler (called only from SAMPLER thread,
  * zero locks on guest/GPU hot paths). */
 int lift_threads_sample_cpu(char *buf, size_t cap, int final) {
- if(!lift_instrumentation_full()){if(cap)*buf=0;return 0;}
 #ifdef __SWITCH__
  static LiftThreadTickPrev prev_main, prev_cp, prev_pend, prev_guest[THREAD_MAX];
  static uint64_t last_cp, last_pend;
- static uint64_t generation=UINT64_MAX;uint64_t token=lift_instrumentation_token();int fresh=token!=generation;generation=token;
- if(fresh){memset(&prev_main,0,sizeof prev_main);memset(&prev_cp,0,sizeof prev_cp);memset(&prev_pend,0,sizeof prev_pend);memset(prev_guest,0,sizeof prev_guest);last_cp=last_pend=0;}
  uint64_t freq = armGetSystemTickFreq();
  if (!freq) freq = UINT64_C(19200000);
  u64 ticks = 0;
@@ -1048,7 +1049,6 @@ int lift_threads_sample_cpu(char *buf, size_t cap, int final) {
  uint64_t main_ms=lift_thread_ticks_to_ms(d_main,freq), spin=delta[LIFT_WAIT_SPIN]/1000000u;
  uint64_t gpu=(delta[LIFT_WAIT_VBLANK]+delta[LIFT_WAIT_SUBMIT_FLIP]+delta[LIFT_WAIT_EQUEUE_FLIP]+fd)/1000000u;
  uint64_t sleep=delta[LIFT_WAIT_SLEEP]/1000000u, game=main_ms>active_delta/1000000u?main_ms-active_delta/1000000u:0;
- if(fresh){gpu=spin=sleep=game=0;}
  uint64_t vals[4]={gpu,spin,sleep,game};for(unsigned i=0;i<4;i++)__atomic_store_n(&lift_wait_latest[i],vals[i],__ATOMIC_RELAXED);
  int n=lift_thread_cpu_format(buf, cap,
                                main_ms,

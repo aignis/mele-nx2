@@ -1,3 +1,4 @@
+#include "lift_terminal_runtime.h"
 /* SPDX-License-Identifier: MIT
  * Link boundary for inherited renderer objects: only diagnostic output paths.
  * The emergency writer uses its preopened fd and never enters these wrappers. */
@@ -47,6 +48,7 @@ extern void __real_abort(void) __attribute__((noreturn));
 /* Keep the original abort and earlier assert/terminate records. Reentry never
  * formats, queries services or waits on the reporter's state. */
 __attribute__((used,noreturn,noinline)) void lift_abort_finish(const LiftAbortContext *ctx){
+  lift_terminal_values("abort",ctx->pc,ctx->x[30],ctx->sp,0);
  static unsigned entered;
  static _Thread_local unsigned owner;
  unsigned expected=0;
