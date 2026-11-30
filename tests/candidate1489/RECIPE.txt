@@ -1,0 +1,68 @@
+T1489 (correccion de guardado). Entrega: V:/masseffect/me1-sw2/out/126-savedata-fix.
+Interfaz publicada inicialmente antes de implementar. Cierre del paquete para E2.
+Base efectiva: out/125-indirect-savedata-prepared; proveedor out/122-savedata-real.
+
+INTEGRACION
+Conservar sw_libc_shims.o efectivo del 125, SHA256
+62920b28d275d58d3aef323ceb23bf3c979ace8ad924c171355e7aabf4ce5570.
+Interfaz publica lift_savedata.h y simbolo lift_savedata_hle sin cambios.
+Sustituir solo lift_savedata.o, lift_savedata_psf.o y psf.o por objects/.
+Objetos AArch64 Switch -fPIE, sin LTO, mismas opciones que proveedor PIE del 125.
+No aplicar shim-hook.patch otra vez, no sustituir el shim por el del 122.
+Base NRO SHA256 c0da5cb368864628d648373cfe63e8b105aa643d84abcfc3d178aa2035995944.
+Delta.patch afecta solo proveedor C y puente PSF cpp/h, contra source/ del 122.
+E2 puede integrar estos tres objetos sin esperar la auditoria general.
+
+REPRODUCCION
+wsl -d Ubuntu -- python3 /mnt/v/masseffect/me1-sw2/out/126-savedata-fix/source/package.py
+wsl -d Ubuntu -- python3 /mnt/v/masseffect/me1-sw2/out/126-savedata-fix/source/finalize.py
+Requiere paquete 122 original y 125 preparado en sus rutas efectivas, devkitA64,
+gcc/g++, ASan/UBSan y guest_image.bin en la ruta documentada. No modifica esas bases.
+commands.json conserva comandos Switch exactos; tests.log conserva pruebas.
+SHA256SUMS y binding.json vinculan fuentes, objetos, shim y NRO de referencia.
+
+ABI Y ARGUMENTOS
+Referencia shadPS4 f952ac205b8b31f52e47c37a15e0b22b9558f2aa, conservada en reference/.
+savedata.cpp:266-294: cond 64 bytes, userId@0, titleId@8, dirName@16,
+key@24, order@28; result 56 bytes, hitNum@0, dirNames@8, capacity@16,
+setNum@20, params@24, infos@32. Param stride 1328, info stride 48,
+blocks@0 y freeBlocks@8; reservados no se pisan.
+savedata.cpp:779-897: sort dirname, signed userParam, blocks, mtime,
+freeBlocks; comodines %/_, orden ASC/DESC y hitNum distinto de setNum.
+savedata.cpp:1372-1410: SaveIcon escribe min(bufSize,dataSize), permite reemplazo.
+savedata.cpp:1419-1480: SetParam ALL usa 1328 bytes y reemplaza claves PSF.
+Codec PSF upstream conservado sin cambios respecto al proveedor 122.
+guest-arguments.dis y argument-evidence.json acreditan los valores estaticos
+que usan los callers registrados en ambos runs 125. Search 0x161f57a pide
+key 3, orden 1, capacidad 1024, params e infos. Search 0x1c59fcf pide
+key 0, orden 0, capacidad 1024 e infos. SetParam 0x16429c7 usa ALL, 0x530.
+SaveIcon 0x1642df0 pasa estructura global 0x277f178; payload dinamico no capturado.
+Las pruebas trasladan punteros a memoria de fixture. No reproducen strings ni
+bytes dinamicos que los logs no contienen. Datos sinteticos, no partida ME1.
+
+CORRECCION Y PRUEBAS
+Search devuelve resultados reales con PSF, orden y uso de bytes/32768.
+SearchInfo ya no se rechaza; se validan todos los buffers antes de escribir.
+Switch reemplaza mediante temporal sincronizado, backup del archivo anterior,
+publicacion a nombre libre y rollback ante fallo. Recover al buscar o montar.
+La metadata en cache se actualiza solo tras completar la escritura.
+libnx fsdev_rename delega en fsFsRenameFile sin emular overwrite:
+https://raw.githubusercontent.com/switchbrew/libnx/master/nx/source/runtime/devices/fs_dev.c
+Copia consultada y hash en reference/. Error EEXIST observado en los runs;
+el banco simula esta semantica en __SWITCH__, sin afirmar ejecucion en consola.
+Proveedor anterior reproduce 0x809f0000 y 0x809f0007; corregido completa operaciones.
+Regresion dirigida: 3 actualizaciones de perfil, PSF e icono, comprobados por
+separado; otro proceso monta RO y comprueba bytes y metadata persistidos.
+3 slots verifican todos los sort keys soportados, signed userParam, ASC/DESC,
+capacidad cero, truncado, filtros y reservados de infos. Error de buffer invalido.
+Fallos ENOSPC, fsync y publicacion devuelven error y conservan metadata anterior.
+Rollback y recuperacion desde backups PSF/icono tras interrupcion simulada pasan.
+Banco anterior de COPY_ICON, PSF independiente con clave desconocida, errores,
+FIOS sin efectos, aislamiento POSIX y dialogo explicito tambien pasa.
+
+LIMITES
+Sin CPU, consola, NRO ni arboles E1 modificados. Sin garantia de atomicidad
+ante corte fisico en Horizon: se conserva backup recuperable en la siguiente
+busqueda/montaje. No es una validacion fisica de guardado ME1. Namespace de un
+titulo y montaje unico; sin FIOS, cloud ni cuota de bloques aplicada al perfil.
+Se limita freeBlocks a cero si el uso supera el maximo, evitando underflow.
