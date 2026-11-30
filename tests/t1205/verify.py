@@ -14,6 +14,7 @@ for row in n:assert row['iterations']==5000000 and not row['lost']
 recipe=json.loads((O/'e2-recipe.json').read_text());assert recipe['useful_coverage']['game_measured'] is False
 assert sha(O/'libguest_profiler.a')==recipe['library']['sha256']
 assert recipe['corpus']['totals']==c['totals']
+assert sha(O/'reference-reassembly.json')==recipe['reassembly_gate']['sha256']
 assert recipe['useful_coverage']['samples']>0
 if (O/'receipt.json').exists():
  for relative,record in json.loads((O/'receipt.json').read_text())['files'].items():assert sha(O/relative)==record['sha256'],relative
