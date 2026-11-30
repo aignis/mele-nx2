@@ -389,3 +389,5 @@ lift_audio3d.o: $(TOPDIR)/source/lift_audio3d.cpp
 OVERLAY_LIBPATHS := -L/mnt/v/masseffect/me1-sw2/out/121-memory-recovery-prepared/driver/lib -L/opt/devkitpro/portlibs/switch2/lib
 
 LDFLAGS += -Wl,--wrap=abort,--wrap=_Z16assert_fail_implv,--wrap=_Z16unreachable_implv,--wrap=__assert_func
+
+LIBS := -Wl,--undefined=_Unwind_RaiseException /mnt/v/masseffect/me1-sw2/out/t1417-unwinder-nosve/libgcc.a $(LIBS)
