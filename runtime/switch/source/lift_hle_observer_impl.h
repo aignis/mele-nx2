@@ -17,8 +17,10 @@ static LiftHleValue hle_owner[LIFT_HLE_OBSERVER_SLOTS];
 #define LIFT_HLE_READ_HOOK(slot) ((void)(slot))
 #endif
 static int hle_index(int slot) { return slot >= -1 && slot < 48 ? slot + 1 : -1; }
+extern void pf_hle_publish(int,uint64_t,uint64_t,uint64_t,uint64_t,uint64_t) __attribute__((weak));
 static void hle_publish(int slot) {
     int i = hle_index(slot);
+    if(pf_hle_publish)pf_hle_publish(slot,hle_owner[i].identity,hle_owner[i].site,hle_owner[i].depth,hle_owner[i].lifetime,hle_owner[i].route);
     LiftHlePublished *p = &hle_published[i];
     uint64_t seq = __atomic_load_n(&p->generation, __ATOMIC_SEQ_CST);
     __atomic_store_n(&p->generation, seq + 1, __ATOMIC_SEQ_CST);
