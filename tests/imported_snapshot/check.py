@@ -21,6 +21,9 @@ header='''#pragma once
 #include <cstdint>
 #include <cassert>
 #include "t1285_snapshot.h"
+#ifndef ASSERT
+#define ASSERT(x) assert(x)
+#endif
 namespace Fixture {
 using u8=uint8_t;using u64=uint64_t;
 namespace Common {inline u64 AlignUp(u64 x,u64 a){return ((x+a-1)/a)*a;}}
@@ -39,7 +42,8 @@ template<class Scheduler> struct Ring {
  Instance inst;Instance* instance=&inst;Scheduler* scheduler;struct {int allocation{};} buffer;
  Ring(Scheduler& s,std::span<u8> data):size_bytes(data.size()),mapped_data(data),scheduler(&s){current_watches.resize(16);previous_watches.resize(16);}
  std::pair<u8*,u64> Map(u64 size,u64 alignment=0,bool allow_wait=true);
- void Commit();void ReserveWatches(std::vector<Watch>&,size_t);bool WaitPendingOperations(u64,bool);
+ void Commit();void CommitSnapshot();void SealSnapshots(u64);void CommitTick(u64);
+ void ReserveWatches(std::vector<Watch>&,size_t);bool WaitPendingOperations(u64,bool);
 };
 '''+body+'\n}\n'
 (o/'ring.h').write_text(header)
@@ -62,6 +66,50 @@ int main(){
  r.current_watches[1].tick=s.tick;
  assert(!r.Map(1,1,false).first);s.completed=3;s.tick=4;assert(r.Map(1,1,false).first);r.Commit();
  assert(!r.Map(65,1,false).first);
+ // T1299: reserve in T, complete T in preparation, consume in T+1.
+ Scheduler q;std::array<uint8_t,64> bytes{};Fixture::Ring pending(q,std::span<uint8_t>(bytes));
+ auto seal=[](void* p,uint64_t t){static_cast<decltype(pending)*>(p)->SealSnapshots(t);};
+ {
+   T1285::Preparation prep;prep.Track(&pending,seal);
+   assert(pending.Map(24,1,false).first);pending.CommitSnapshot();
+   assert(pending.Map(24,1,false).first);pending.CommitSnapshot();
+   q.completed=1;q.tick=2; // Finish/Flush during preparation
+   assert(!pending.Map(32,1,false).first);assert(!pending.Map(32,1,true).first);
+   prep.Consumed(q.CurrentTick());
+   q.completed=2;q.tick=3; // second intermediate Finish and later consumer
+   assert(!pending.Map(32,1,false).first);
+   prep.Consumed(q.CurrentTick());
+ }
+ assert(!pending.Map(32,1,false).first);q.completed=3;q.tick=4;
+ assert(pending.Map(32,1,false).first);pending.Commit();
+ // No recorded consumer: early exit cancels only unresolved reservations.
+ Scheduler e;Fixture::Ring cancelled(e,std::span<uint8_t>(bytes));
+ {
+   T1285::Preparation prep;prep.Track(&cancelled,seal);
+   assert(cancelled.Map(64,1,false).first);cancelled.CommitSnapshot();
+   e.completed=1;e.tick=2;assert(!cancelled.Map(1,1,false).first);
+ }
+ assert(cancelled.Map(1,1,false).first);cancelled.Commit();
+ // Previously consumed watches must survive cancellation of a later preparation.
+ e.completed=0;
+ {
+   T1285::Preparation prep;prep.Track(&cancelled,seal);
+   assert(cancelled.Map(30,1,false).first);cancelled.CommitSnapshot();
+ }
+ assert(!cancelled.Map(64,1,false).first);e.completed=2;
+ assert(cancelled.Map(64,1,false).first);
+ // Partial prefix reuse + cancellation + another wrap must preserve a still
+ // live watch from the previous generation (two generations, two ticks).
+ Scheduler f;Fixture::Ring generations(f,std::span<uint8_t>(bytes));
+ assert(generations.Map(32,1,false).first);generations.Commit();
+ f.tick=2;assert(generations.Map(32,1,false).first);generations.Commit();
+ f.completed=1;f.tick=3;
+ {
+   T1285::Preparation prep;prep.Track(&generations,seal);
+   assert(generations.Map(16,1,false).first);generations.CommitSnapshot();
+ }
+ assert(!generations.Map(64,1,false).first);
+ f.completed=2;assert(generations.Map(64,1,false).first);
 }
 '''
 # Compile the production all-stage gate itself against minimal descriptor types.
@@ -96,6 +144,13 @@ run(['g++','-std=c++20',o/'control-unit.cpp','-o',o/'control-unit'])
 negative=subprocess.run([str(o/'control-unit')],capture_output=True,text=True)
 assert negative.returncode!=0 and 'upper_bound==64' in negative.stderr,negative.stderr
 (o/'control-negative.log').write_text(negative.stderr)
+# Isolate the blocked111 defect from the earlier coalescing-index defect:
+# identical current implementation and tests, but commit at reservation time.
+(o/'early-retirement.cpp').write_text(unit.replace('.CommitSnapshot()','.Commit()'))
+run(['g++','-std=c++20',o/'early-retirement.cpp','-o',o/'early-retirement'])
+negative_tick=subprocess.run([str(o/'early-retirement')],capture_output=True,text=True)
+assert negative_tick.returncode!=0 and '!pending.Map(32,1,false).first' in negative_tick.stderr,negative_tick.stderr
+(o/'early-retirement-negative.log').write_text(negative_tick.stderr)
 (o/'config.cpp').write_text('''#include "t1285_snapshot.h"
 #include <cassert>
 int main(int argc,char** argv){assert(argc==3);T1285::Freeze(argv[1]);assert(T1285::enabled==(argv[2][0]=='1'));T1285::Freeze("/missing");assert(T1285::enabled==(argv[2][0]=='1'));T1285::Written(1,5);assert(T1285::writes.empty()==!T1285::enabled);}
@@ -114,17 +169,26 @@ runner=runner.replace(needle,needle+'''
   Fixture::Ring ring(scheduler,std::span<uint8_t>((uint8_t*)T351::capture_map+12288,4096));
   ring.is_coherent=false;
   Fixture::flush=[](uint64_t a,uint64_t n){return T351::Sync(12288+a,n,true);};
-  const auto consumer_tick=scheduler.CurrentTick();
+  T1285::Preparation preparation;
+  preparation.Track(&ring,[](void* p,uint64_t tick){static_cast<decltype(ring)*>(p)->SealSnapshots(tick);});
   auto [snapshot,snapshot_offset]=ring.Map(ranges[1],256,false);assert(snapshot);
-  memcpy(snapshot,(uint8_t*)T351::capture_map+4096,ranges[1]);ring.Commit();
-  assert(scheduler.CurrentTick()==consumer_tick);
+  memcpy(snapshot,(uint8_t*)T351::capture_map+4096,ranges[1]);ring.CommitSnapshot();
+  // Real intermediate submission/completion. The pending snapshot must survive.
+  scheduler.Finish();
+  assert(!ring.Map(4096,256,false).first);
   infos[1].offset=12288+snapshot_offset;v.vkUpdateDescriptorSets(dev,1,&ws[1],0,nullptr);
   auto mutated=data[1];for(auto& x:mutated)x^=0x5a;
   memcpy((uint8_t*)T351::capture_map+4096,mutated.data(),mutated.size());assert(T351::Sync(4096,mutated.size(),true));
   data[1]=mutated; // final source check must observe the mutation
 ''')
+needle='v.vkCmdDispatch(VkCommandBuffer(cb),snap.groups[0],snap.groups[1],snap.groups[2]);'
+assert runner.count(needle)==1
+runner=runner.replace(needle,needle+'preparation.Consumed(scheduler.CurrentTick());')
+# Pending preparation stays alive through the wait; test checks its eventual
+# retirement separately above. This additional Finish is one real submission.
+runner=runner.replace('submits==3','submits==4')
 runner=runner.replace('\\"inputs_unchanged\\":true','\\"inputs_unchanged\\":false')
 (o/'snapshot.cpp').write_text(runner)
 run(['python3',root/'tests/t1172_capture/lavapipe.py',o/'gpu',a.capture,'--runner',o/'snapshot.cpp','--mutated-source'])
-(o/'receipt.json').write_text(json.dumps(dict(status='PASS',source_sha256=hashlib.sha256(s.encode()).hexdigest(),extracted_methods=['Map','Commit','ReserveWatches','WaitPendingOperations'],unit='ASan+UBSan wrap pending/reuse/coalescing/overlap',gpu='lavapipe real captured shader, original mutated after snapshot; full destination comparison',limitations=['host adapter for ring allocation and cache flush','capture writable output intentionally bypasses production eligibility; no Horizon result']),indent=2)+'\n')
+(o/'receipt.json').write_text(json.dumps(dict(status='PASS',task='T1299 (tick consumidor del snapshot)',source_sha256=hashlib.sha256(s.encode()).hexdigest(),extracted_methods=['Map','Commit','CommitTick','CommitSnapshot','SealSnapshots','ReserveWatches','WaitPendingOperations'],unit='ASan+UBSan T reserve/Finish/consume T+1/wrap; last consumer; multiple bindings; early cancel; consumed-watch preservation; gate; OFF',gpu='lavapipe real captured shader, real intermediate scheduler.Finish after CommitSnapshot, original mutated; full destination comparison',limitations=['host adapter for ring allocation and cache flush','capture writable output intentionally bypasses production eligibility; no Horizon result']),indent=2)+'\n')
 print('PASS wrap pending rejects; completed reuses; local GPU preserves snapshot after source mutation')

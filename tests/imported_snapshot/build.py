@@ -23,7 +23,32 @@ def patch(member,s):
     if member=='src__video_core__buffer_cache__buffer.cpp.o':
         # Existing coalescing indexed the next unused watch. After wrap that
         # stale slot may match the tick and leave the new upper bound untracked.
-        return '#include "t1285_snapshot.h"\n'+once(s,'current_watches[current_watch_cursor].','current_watches[current_watch_cursor - (T1285::enabled ? 1 : 0)].')
+        s=once(s,'current_watches[current_watch_cursor].','current_watches[current_watch_cursor - (T1285::enabled ? 1 : 0)].')
+        s=once(s,'void StreamBuffer::Commit() {','''void StreamBuffer::Commit() { CommitTick(scheduler->CurrentTick()); }
+
+void StreamBuffer::CommitSnapshot() { CommitTick(UINT64_MAX); }
+
+void StreamBuffer::SealSnapshots(u64 tick) {
+    ASSERT(tick!=UINT64_MAX);
+    // Zero cancels only a preparation with no recorded consumer.
+    for(size_t i=0;i<current_watch_cursor;++i)
+        if(current_watches[i].tick==UINT64_MAX) current_watches[i].tick=tick;
+    if(invalidation_mark) for(size_t i=0;i<*invalidation_mark;++i)
+        if(previous_watches[i].tick==UINT64_MAX) previous_watches[i].tick=tick;
+}
+
+void StreamBuffer::CommitTick(u64 tick) {''')
+        # Only the Commit body uses CurrentTick here. Keep normal Commit ABI.
+        start=s.index('void StreamBuffer::CommitTick(');end=s.index('void StreamBuffer::ReserveWatches',start)
+        s=s[:start]+s[start:end].replace('scheduler->CurrentTick()','tick')+s[end:]
+        s=once(s,'        auto& watch = previous_watches[wait_cursor];','''        auto& watch = previous_watches[wait_cursor];
+        if (watch.tick==UINT64_MAX) return false; // unresolved reservation; never wait/recycle''')
+        s=once(s,'    if (offset + size > this->size_bytes) {','''    if (offset + size > this->size_bytes) {
+        // A rejected or cancelled partial generation must not discard older
+        // live watches when another request wraps for a second time.
+        if (T1285::enabled && !WaitPendingOperations(this->size_bytes,allow_wait))
+            return {nullptr,0};''')
+        return '#include "t1285_snapshot.h"\n'+s
     if 'buffer_cache.cpp' in member:
         s=s.replace('static std::unordered_map<const BufferCache*,BufferId> imported_ids;', 'static std::unordered_map<const BufferCache*,BufferId> imported_ids;\nstatic std::unordered_map<const BufferCache*,std::unique_ptr<StreamBuffer>> snapshot_pools;')
         s=s.replace('T351::Destroy();}', 'T351::Destroy();} snapshot_pools.erase(this);')
@@ -31,7 +56,7 @@ def patch(member,s):
         s=re.sub(r'gpu_modified_ranges.Add\(([^;]+)\);',r'{ T1285::Written(\1); gpu_modified_ranges.Add(\1); }',s)
         old='''        ++T400::imported_hit; T400::imported_bytes += size;
         Buffer& b=slot_buffers[imported_ids.at(this)];'''
-        new='''        if (T1285::enabled && T1285::consumer) {
+        new='''        if (T1285::enabled && T1285::consumer && T1285::preparation && !T1285::preparation->recorded) {
             ++T1285::counts.considered;
             if (is_written || is_texel_buffer || !size || !T1285::Untouched(device_addr,size)) {
                 ++T1285::counts.excluded;
@@ -47,12 +72,13 @@ def patch(member,s):
                 // Nonblocking Map cannot submit/advance the consumer's tick.
                 auto& pool=snapshot_pools[this];
                 if (!pool) pool=std::make_unique<StreamBuffer>(instance,scheduler,MemoryUsage::Stream,4*1024*1024);
-                const auto tick=scheduler.CurrentTick();
                 const auto [data,offset]=pool->Map(size,instance.StorageMinAlignment(),false);
                 if (data) {
+                    T1285::preparation->Track(pool.get(),[](void* p,uint64_t tick){
+                        static_cast<StreamBuffer*>(p)->SealSnapshots(tick);
+                    });
                     memory->CopySparseMemory(device_addr,data,size);
-                    ASSERT(tick==scheduler.CurrentTick());
-                    pool->Commit(); // flush host writes + pin exact consumer tick
+                    pool->CommitSnapshot(); // flush now; completion tick remains unresolved
                     ++T1285::counts.copied; T1285::counts.bytes+=size;
                     T1285::counts.max_copy=std::max<uint64_t>(T1285::counts.max_copy,size);
                     T1285::counts.high_offset=std::max<uint64_t>(T1285::counts.high_offset,offset+size);
@@ -67,6 +93,12 @@ def patch(member,s):
         s=s.replace(old,new)
         return '#include "t1285_snapshot.h"\n'+s
     assert 'vk_rasterizer.cpp' in member
+    # One preparation encloses ALL early returns, resource setup, direct and
+    # indirect argument fetch, pipeline binding and actual consuming commands.
+    s,n=re.subn(r'(void Rasterizer::(?:Draw|DrawIndirect|DispatchDirect|DispatchIndirect)\([^{}]*\) \{)',r'\1\n    T1285::Preparation snapshot_preparation;',s)
+    assert n==8,n
+    s,n=re.subn(r'(cmdbuf\.(?:draw\w*|dispatch\w*)\([^;]+;)',r'\1\n        snapshot_preparation.Consumed(scheduler.CurrentTick());',s)
+    assert n==16,n
     s=once(s,'    set_write_index = 0;','''    // Recompute before every draw/dispatch across ALL stages. With any writable
     // binding we conservatively exclude the whole consumer, including disjoint ones.
     T1285::consumer=false;
@@ -110,6 +142,15 @@ def main():
     members=['backend.cpp.o','src__video_core__buffer_cache__buffer.cpp.o','src__video_core__buffer_cache__buffer_cache.cpp.o','src__video_core__renderer_vulkan__vk_rasterizer.cpp.o']
     native=o/'native';native.mkdir(exist_ok=True);run([PREFIX+'ar','x',str(CONTROL)],cwd=native)
     source=o/'source';source.mkdir(exist_ok=True);shutil.copyfile(HERE/'t1285_snapshot.h',source/'t1285_snapshot.h')
+    h=BASE/'tree/video_core/buffer_cache/buffer.h'
+    hs=once(h.read_text(),'    void Commit();','''    void Commit();
+    // Pending watches cannot be retired by intermediate Flush/Finish.
+    void CommitSnapshot();
+    void SealSnapshots(u64 tick);
+private:
+    void CommitTick(u64 tick);
+public:''')
+    dsth=source/'video_core/buffer_cache/buffer.h';dsth.parent.mkdir(parents=True,exist_ok=True);dsth.write_text(hs)
     rows=[]
     for x in plan:
         if x['member'] not in members:continue
@@ -130,6 +171,6 @@ def main():
     lib=o/'libshadps4_videocore_sw2.a';shutil.copyfile(CONTROL,lib);run([PREFIX+'ar','rD',str(lib),*[str(o/m) for m in members]]);run([PREFIX+'ranlib','-D',str(lib)])
     verify=o/'verify';verify.mkdir(exist_ok=True);run([PREFIX+'ar','x',str(lib)],cwd=verify)
     changed=[p.name for p in native.iterdir() if sha(p)!=sha(verify/p.name)];assert sorted(changed)==sorted(members)
-    (o/'receipt.json').write_text(json.dumps(dict(task='T1285 (snapshot de lecturas importadas)',control_sha256=HASH,archive_sha256=sha(lib),changed=changed,unchanged=len(list(native.iterdir()))-4,objects=rows),indent=2)+'\n')
+    (o/'receipt.json').write_text(json.dumps(dict(task='T1299 (tick consumidor del snapshot)',control_sha256=HASH,archive_sha256=sha(lib),changed=changed,unchanged=len(list(native.iterdir()))-4,objects=rows,header_original_sha256=sha(h),header_patched_sha256=sha(dsth),layout='methods only; no fields or virtual functions added',snapshot_header_sha256=sha(source/'t1285_snapshot.h')),indent=2)+'\n')
     print('PASS exact104 controls, four native Switch objects; no NRO linked')
 if __name__=='__main__':main()
