@@ -24,6 +24,7 @@ def main():
  shutil.copyfile(a.checks/'receipt.json',o/'checks-receipt.json')
  shutil.copyfile(BASE/'compose-recipe.json',o/'reference115-compose-recipe.json')
  controls={r['member']:r for r in json.loads((a.controls/'receipt.json').read_text())['objects']}
+ for r in native.get('added_sources',[]):controls[r['member']]=r
  delta=[];(o/'base-source').mkdir()
  for r in native['objects']:
   assert sha(a.stage/r['member'])==r['object_sha256'];shutil.copyfile(a.stage/r['member'],o/r['member'])
@@ -52,7 +53,7 @@ def main():
   observed_tail=dict(sequences=[min(sequences),max(sequences)],continuous=all(y==x+1 for x,y in zip(sequences,sequences[1:])),dispatches_excluding_first_boundary=interior,span_ms=span,mean_recorded_dispatches_per_second=interior*1000/span,equivalent_512_seconds_at_tail_mean=512*span/(1000*interior)),
   limits='Observed tail mean implies about 0.251 seconds per 512, not an exact ring duration. Per-submit counters represent CPU recording, not GPU execution. First submit counter is excluded because its preceding timestamp is unavailable. Tail is not independently localized to loader2, and bursts can shorten coverage. FPS is not used. Need actual dispatch timestamps over a known loader2 interval; >=2 seconds NOT accredited.')
  (o/'coverage.json').write_text(json.dumps(coverage,indent=2)+'\n')
- recipe=dict(task='T1327 (caja negra ligera)',candidate=116,commit=a.commit,status='FINAL JOINT PAYLOAD FOR E2 COMPOSITION; SINGLE REVIEW AND PERFORMANCE/SD VALIDATION PENDING',
+ recipe=dict(task=native['task'],candidate=116,commit=a.commit,status='FINAL JOINT PAYLOAD FOR E2 COMPOSITION; SINGLE REVIEW AND PERFORMANCE/SD VALIDATION PENDING',
   archive='libshadps4_videocore_sw2.a',archive_sha256=native['archive_sha256'],base115_archive_sha256=EXPECTED,changed=changed,unchanged=unchanged,
   reference='reference115-compose-recipe.json',config='REQUIRED116: configs/off; A=0 B=0 copy=0, independent and frozen; replace all three console files on delivery, restart and verify actual logs with recipe/activation.py --run; no D; robustness2 and liverpool members byte-identical to sealed115',
   hooks=['Rasterizer::DispatchDirect before vkCmdDispatch','Rasterizer::DispatchIndirect before vkCmdDispatchIndirect','Scheduler submit DeviceLost','MasterSemaphore wait/counter DeviceLost','UniqueBuffer creation/destruction, imported Buffer creation, StreamBuffer successful Map, BufferCache retirement/destruction','UniqueImage creation/destruction, ImageView creation/destruction, TextureCache retirement'],
@@ -70,6 +71,17 @@ def main():
    limits=['256 resource descriptors; overflow explicitly incomplete, not a claimed hardware maximum','Registry 16384 slots, probe bound 64; misses counted, no guessed identity','BDA records page-table descriptor and registered buffer GPU addresses, not dynamic pointees','No guest heap lifetime hooks; events represent effective host resources','Image view base mip/layer and counts packed in resource.offset/extent; parent generation retained','Busy slots skipped; headers/footers and serial gaps expose dropped rows','CPU recording data does not establish GPU execution or completion']),
   tests='checks-receipt.json; actual headers, host ASan/UBSan, wraparound, concurrent publishers/readers, immutable descriptor copies, zero dispatch allocations and writes, fsync and SIGKILL persistence',
   pending=['single review of whole delta and final integration/me1 clean link','Horizon SD and cost/performance >=25 FPS through loader2/cartela','accredit actual loader2 time covered by512 dispatches'])
+ if 'command_hooks' in native:
+  recipe['commands']=dict(ring_rows=512,hooks=native['command_hooks'],rendering=native['rendering_hook'],
+   opcodes={1:'copyBuffer',2:'fillBuffer',3:'updateBuffer',4:'copyImage',5:'copyBufferToImage',6:'copyImageToBuffer',7:'blitImage',8:'clearColorImage',9:'clearDepthStencilImage',10:'imageBarrier2',11:'bufferBarrier2',13:'color rendering attachment',14:'depth rendering attachment',15:'stencil rendering attachment'},
+   flags={'1':'resource/capacity unknown','2':'range exceeds buffer capacity','4':'offset+size arithmetic overflow','8':'tick/completed cached from last dispatch, not a fresh query','16':'parameter overflow or pNext chain not captured'},
+   parameters='By-value Vulkan region structures, source headers specify exact layout. pNext pointers are never dereferenced by decoder and cause incomplete flag. Rendering attachment rows include renderArea/layers/viewMask, loadOp/storeOp and clearValue.',
+   bounds='Buffer copy source+destination and fill/update checked, subtraction-safe and overflow-aware; log only, original Vulkan call forwarded exactly once. Image copy byte limits not inferred from texel formats.',
+   limits=['Explicit Vulkan calls in listed compiled objects; shader draw/dispatch based blit helpers remain dispatch/draw paths, not fabricated transfer commands.','Legacy global memory barriers are not expanded; image transitions through pipelineBarrier2 are captured.','Unknown external/swapchain resource generations and pNext chains flagged incomplete.','Command ring has NO accredited two-second loader2 coverage; count capacity is not a duration.'])
+  recipe['clock']=dict(clock='std::chrono::steady_clock nanoseconds, same epoch for dispatch/event/command/completion observation/DeviceLost dump',
+   observations='ring4: source1 successful existing semaphore counter query returns exact observed counter; source2 successful existing wait establishes completed lower bound tick. No extra queries/waits/polls.',
+   decoder='recipe/decode.py FILE --summary reports observed CPU timestamp spans per ring; identify loader2 interval separately. CPU recording timestamps are not GPU execution times.')
+  shutil.copyfile(a.stage/'command-check.log',o/'command-check.log')
  (o/'compose-recipe.json').write_text(json.dumps(recipe,indent=2)+'\n')
  from activation import prepare
  prepare(o/'activation',a.stage/'source')

@@ -7,8 +7,9 @@ def decode(path):
  data=path.read_bytes();pos=0;dumps=0;dispatch_rows=event_rows=0
  while pos<len(data):
   end=data.index(b'\n',pos);assert data[pos:end].startswith(b'116 dump hook=');pos=end+1
-  for kind in [1,2]:
-   k,size,next_seq,dropped=struct.unpack_from('<4Q',data,pos);pos+=32;assert k==kind and next_seq>=512
+  for kind in [1,2,3,4]:
+   k,size,next_seq,dropped=struct.unpack_from('<4Q',data,pos);pos+=32;assert k==kind
+   if kind<=2:assert next_seq>=512
    count=0
    while True:
     tag,length=struct.unpack_from('<2Q',data,pos)
@@ -19,9 +20,9 @@ def decode(path):
     serial=struct.unpack_from('<Q',row)[0];assert serial>0
     if kind==1:
      tick=struct.unpack_from('<Q',row,8)[0];assert tick==serial
-   assert count==512
+   if kind<=2:assert count==512
    if kind==1:dispatch_rows+=count
-   else:event_rows+=count
+   elif kind==2:event_rows+=count
   dumps+=1
  assert dumps==4
  return dict(dumps=dumps,dispatch_rows=dispatch_rows,event_rows=event_rows,bytes=len(data))

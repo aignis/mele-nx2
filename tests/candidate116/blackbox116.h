@@ -8,6 +8,7 @@
 #include "journal115.h"
 
 namespace Blackbox116 {
+inline uint64_t ClockNs() {return std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now().time_since_epoch()).count();}
 constexpr size_t Capacity=512, MaxBindings=256, PushBytes=256, RegistrySize=16384;
 enum Incomplete : uint64_t { Overflow=1, UnknownResource=2, RegistryBusy=4, DirectAddresses=8, PushOverflow=16 };
 template<class H> uint64_t Id(H h) { return uint64_t((typename H::CType)h); }
@@ -18,8 +19,9 @@ struct Dispatch {
  Resource arguments{};
  std::array<unsigned char,PushBytes> push{};
  std::array<Binding,MaxBindings> bindings{};
+ uint64_t cpu_ns{};
 };
-struct Event { uint64_t serial{}, action{}; Resource resource{}; uint64_t flags{}; };
+struct Event { uint64_t serial{}, action{}; Resource resource{}; uint64_t flags{},cpu_ns{}; };
 template<class T> struct Ring {
  struct Slot { std::atomic_flag busy{}; T value{}; };
  std::array<Slot,Capacity> slots{};
@@ -38,10 +40,15 @@ template<class T> struct Ring {
 };
 inline Ring<Dispatch> dispatches;
 inline Ring<Event> events;
+struct Observation {uint64_t serial{},tick{},cpu_ns{},source{};};
+struct CommandRow {uint64_t serial{},cpu_ns{},tick{},completed{},opcode{},flags{},bytes{};Resource src{},dst{};std::array<unsigned char,128> parameters{};};
+inline Ring<Observation> observations;
+inline Ring<CommandRow> commands;
 inline std::array<Resource,RegistrySize> registry{};
 inline std::atomic_flag registry_lock{}, dump_lock{};
 inline std::atomic<uint64_t> generations{}, registry_misses{}, dump_busy{};
 inline std::atomic<uint64_t> current_tick{}, completed_tick{};
+inline void Observed(uint64_t tick,uint64_t source) {Observation o{.tick=tick,.cpu_ns=ClockNs(),.source=source};observations.Publish(o);}
 // Registry is a bounded probe table. Failure is explicit, never an invented generation.
 inline Resource Lookup(uint64_t kind,uint64_t handle,bool create=false,Resource seed={}) {
  Resource out{.kind=kind,.handle=handle};
@@ -61,7 +68,7 @@ inline Resource Lookup(uint64_t kind,uint64_t handle,bool create=false,Resource 
 }
 inline void EventFor(uint64_t action,Resource r,uint64_t tick=0,uint64_t done=0) {
  r.current=tick ? tick:current_tick.load();r.completed=done ? done:completed_tick.load();
- Event e{.action=action,.resource=r,.flags=uint64_t(!tick)|uint64_t(!r.generation)*2};events.Publish(e);
+ Event e{.action=action,.resource=r,.flags=uint64_t(!tick)|uint64_t(!r.generation)*2,.cpu_ns=ClockNs()};events.Publish(e);
 }
 inline void Create(uint64_t kind,uint64_t h,uint64_t size=0,uint64_t address=0,uint64_t parent=0,uint64_t offset=0,uint64_t extent=0) {
  auto pg=parent?Lookup(3,parent).generation:0;
@@ -104,9 +111,10 @@ inline int fd=-1;
 inline void Start(const char* path) {fd=::open(path,O_WRONLY|O_CREAT|O_APPEND,0666);}
 inline void Dump(const char* hook) {
  if(dump_lock.test_and_set(std::memory_order_acquire)){++dump_busy;return;}
- char line[256];auto n=std::snprintf(line,sizeof(line),"116 dump hook=%s ms=%llu misses=%llu busy=%llu dispatch_bytes=%zu event_bytes=%zu\n",hook,
- (unsigned long long)Journal115::Millis(),(unsigned long long)registry_misses.load(),(unsigned long long)dump_busy.load(),sizeof(Dispatch),sizeof(Event));
+ char line[384];auto n=std::snprintf(line,sizeof(line),"116 dump hook=%s ms=%llu misses=%llu busy=%llu dispatch_bytes=%zu event_bytes=%zu cpu_ns=%llu command_bytes=%zu observation_bytes=%zu\n",hook,
+ (unsigned long long)Journal115::Millis(),(unsigned long long)registry_misses.load(),(unsigned long long)dump_busy.load(),sizeof(Dispatch),sizeof(Event),(unsigned long long)ClockNs(),sizeof(CommandRow),sizeof(Observation));
  Journal115::Write(fd,line,size_t(n));DumpRing(fd,dispatches,1);DumpRing(fd,events,2);
+ DumpRing(fd,commands,3);DumpRing(fd,observations,4);
  if(fd>=0 && ::fsync(fd)!=0)++Journal115::io_errors;
  Journal115::Record(Journal115::fatal_fd,hook);
  if(Journal115::fatal_fd>=0 && ::fsync(Journal115::fatal_fd)!=0)++Journal115::io_errors;

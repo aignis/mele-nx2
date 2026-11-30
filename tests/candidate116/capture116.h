@@ -8,6 +8,7 @@ template<class Writes,class Push> void Capture(uint64_t tick,uint64_t done,vk::P
  const Writes& writes,const Push& push,bool indirect,uint64_t x,uint64_t y,uint64_t z,
  vk::Buffer args={},uint64_t base=0,uint64_t argsize=0,bool direct_addresses=false) {
  auto& d=scratch;
+ d.cpu_ns=ClockNs();
  d.tick=tick;d.completed=done;d.pipeline=Id(pipeline);d.shader=shader;d.indirect=indirect;
  d.x=x;d.y=y;d.z=z;d.count=0;d.flags=0;d.push_size=sizeof(Push);
  current_tick=tick;completed_tick=done;
