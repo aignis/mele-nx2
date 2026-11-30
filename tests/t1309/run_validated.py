@@ -22,6 +22,12 @@ if args.mode!='real':raise SystemExit('T1309 only permits real mode')
 if os.environ.get('VC_MOCK','0')!='0' or os.environ.get('ME1_HOST_VC_MOCK','0')!='0':raise SystemExit('VC_MOCK prohibited')
 LIMIT=args.limit_bytes if args.mode=='oom' else None
 
+def durable_json(path, value):
+ tmp=path.with_suffix(path.suffix+'.tmp')
+ with tmp.open('w') as f:
+  json.dump(value,f,indent=2);f.flush();os.fsync(f.fileno())
+ os.replace(tmp,path)
+
 out=args.output.resolve();out.mkdir(parents=True,exist_ok=False);(out/'jobdump').mkdir()
 binary=res['binary'];sysroot=res['sysroot']
 (out/'cache').mkdir()
@@ -74,11 +80,19 @@ def snapshot(label):
  with (out/'samples.jsonl').open('a') as f:f.write(json.dumps(data)+'\n')
 def request_stop(signum,frame):
  args.stop_requested=True
+ args.stop_signal=signal.Signals(signum).name
 args.stop_requested=False
+args.stop_signal=None
 signal.signal(signal.SIGTERM,request_stop)
 signal.signal(signal.SIGINT,request_stop)
+signal.signal(signal.SIGHUP,request_stop)
 binary_hash=hashlib.file_digest(binary.open('rb'),'sha256').hexdigest()
 start=time.monotonic();reason=None;proc=None;forced_kill=False
+boot_id=Path("/proc/sys/kernel/random/boot_id").read_text().strip()
+(out/"runner-source.py").write_bytes(Path(__file__).read_bytes())
+def heartbeat():
+ durable_json(out/"heartbeat.json",dict(boot_id=boot_id,runner_pid=os.getpid(),qemu_pid=proc.pid if proc else None,wall_time=time.time(),elapsed=time.monotonic()-start,stop_signal=args.stop_signal,log_bytes=(out/"qemu.log").stat().st_size if (out/"qemu.log").exists() else 0))
+heartbeat()
 try:
  with (out/'qemu.log').open('wb') as log:
   proc=subprocess.Popen(cmd,stdout=log,stderr=subprocess.STDOUT,cwd=out,preexec_fn=limit_child,start_new_session=True,env={k:v for k,v in os.environ.items() if not k.startswith(('ME1_','T257_','T267_','T285_','VC_MOCK','VK_','LD_'))})
@@ -91,9 +105,10 @@ try:
      snapshot('initial-qemu-after-exec');break
    except OSError:pass
    time.sleep(.001)
-  pos=0;tail=b'';last=time.monotonic();seen=set();first_failure=None
+  pos=0;tail=b'';last=time.monotonic();seen=set();first_failure=None;last_heartbeat=0
   while proc.poll() is None:
    time.sleep(.5);now=time.monotonic()
+   if now-last_heartbeat>=10:heartbeat();last_heartbeat=now
    with (out/'qemu.log').open('rb') as f:f.seek(pos);chunk=f.read()
    pos+=len(chunk);lines=(tail+chunk).split(b'\n');tail=lines.pop()
    for raw in lines:
@@ -120,8 +135,13 @@ try:
      first_failure=line;(out/'first-failure.txt').write_text(line+'\n');break
   if first_failure is None and proc.returncode<0:first_failure='PROCESS_SIGNAL '+signal.Signals(-proc.returncode).name
   reason=reason or 'EXIT'
-  (out/'result.json').write_text(json.dumps(dict(forced_kill=forced_kill,mode=args.mode,limit_bytes=LIMIT,horizon_equivalent=False,reason=reason,rc=proc.returncode,elapsed=time.monotonic()-start,first_failure=first_failure,markers=sorted(seen)),indent=2))
+  durable_json(out/'result.json',dict(boot_id=boot_id,stop_signal=args.stop_signal,signal=signal.Signals(-proc.returncode).name if proc.returncode<0 else None,forced_kill=forced_kill,mode=args.mode,limit_bytes=LIMIT,horizon_equivalent=False,reason=reason,rc=proc.returncode,elapsed=time.monotonic()-start,first_failure=first_failure,markers=sorted(seen)))
   print((out/'result.json').read_text(),flush=True)
+except BaseException as exc:
+ durable_json(out/'runner-error.json',dict(error=repr(exc),boot_id=boot_id,elapsed=time.monotonic()-start))
+ raise
 finally:
  if proc and proc.poll() is None:os.killpg(proc.pid,signal.SIGKILL);proc.wait()
+ if not (out/'result.json').exists():durable_json(out/'result.json',dict(reason='RUNNER_EXCEPTION',rc=proc.returncode if proc else None,signal=signal.Signals(-proc.returncode).name if proc and proc.returncode is not None and proc.returncode<0 else None,boot_id=boot_id,stop_signal=args.stop_signal,elapsed=time.monotonic()-start))
+ heartbeat()
  write_lock(dict(owner=None,status='released',previous_owner='E1 T1309 validated movie',exclusive=False,pid=None));fcntl.flock(lock,fcntl.LOCK_UN);lock.close()
