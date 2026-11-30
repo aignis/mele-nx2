@@ -1,0 +1,11 @@
+﻿T1461 / T1462 (ABI de guardado), resultado recibido del Orquestador.
+No acreditados: SceFiosOpenParams, valores de flags ni errores FIOS PS4.
+No habilitar escritura FIOS ni traducir sus fallos con codigos kernel.
+T1462 retira por completo FIOS del nuevo proveedor: devuelve handled=0 sin alterar resultado ni memoria guest; permanece el dispatch legado 122 con sus limites, sin afirmar guardado completo.
+Mount2 acreditado por shadPS4 f952ac205b8b31f52e47c37a15e0b22b9558f2aa, src/core/libraries/save_data/savedata.cpp:206-214:
+userId @0, dirName @8, blocks @16, mountMode @24, reservado @28; sizeof 64, alignof 8.
+Mount v1 conserva mountMode @40. El stub heredado 122 lee Mount2 @32.
+La diferencia ABI no demuestra una causa del crash.
+Pendiente: Investigador comprueba callsites locales y ruta de archivos usada realmente por el guest.
+T1458 sigue provisional: persistencia PC acreditada mediante sceKernel*, no mediante FIOS ni en consola.
+Fuente upstream: https://github.com/shadps4-emu/shadPS4/blob/f952ac205b8b31f52e47c37a15e0b22b9558f2aa/src/core/libraries/save_data/savedata.cpp#L206-L214

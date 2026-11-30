@@ -1,4 +1,4 @@
-﻿/* SPDX-License-Identifier: GPL-2.0-or-later */
+/* SPDX-License-Identifier: GPL-2.0-or-later */
 #ifndef LIFT_SAVEDATA_H
 #define LIFT_SAVEDATA_H
 #include <stdint.h>
@@ -10,4 +10,10 @@ int lift_savedata_hle(const char *name,const uint64_t *a,uint8_t *guest,uint64_t
  * Switch default sdmc:/me1/savedata; PC requires explicit temporary directory.
  * Serialized with dispatch; -1 on invalid argument or live mount/handles. */
 int lift_savedata_set_root(const char *root);
+/* Explicit headless/UI response. Returns -1 if invalid state/selection; a dialog
+ * result acknowledges selection, never promises that guest save I/O succeeded.
+ * LIST validates an existing slot for LOAD/DELETE; SAVE may choose a new slot
+ * only when Open supplied newItem. Without a response, status stays RUNNING.
+ * button 1 = OK/YES, 2 = NO; canceled != 0 returns USER_CANCELED. */
+int lift_savedata_dialog_respond(uint32_t button,const char *slot,int canceled);
 #endif

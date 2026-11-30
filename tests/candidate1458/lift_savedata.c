@@ -21,9 +21,15 @@ static char root[512]="sdmc:/me1/savedata";
 #else
 static char root[512];
 #endif
-static int initialized,mounted,readonly,dialog_status,dialog_mode,dialog_result,dialog_button,dialog_pending;
+static int initialized,mounted,readonly,dialog_status,dialog_mode,dialog_result,dialog_button;
 static uint64_t dialog_userdata;
 static char mount_path[768],selected[32];
+static uint32_t dialog_type,dialog_progress;
+static int32_t dialog_user;
+static int dialog_new_item;
+#ifndef __SWITCH__
+static int mount_fd=-1;
+#endif
 struct Handle {int fd,used,write;};
 static struct Handle handles[64];
 #define HANDLE_BASE 0x145800
@@ -36,9 +42,40 @@ static int text(uint8_t*g,uint64_t s,uint64_t p,char*out,size_t cap){
 }
 static int component(const char*p){size_t z=strlen(p);if(!z || z>31 || !strcmp(p,".") || !strcmp(p,".."))return 0;for(;*p;p++)if(!((*p>='a'&&*p<='z')||(*p>='A'&&*p<='Z')||(*p>='0'&&*p<='9')||*p=='_'||*p=='-'||*p=='.'))return 0;return 1;}
 static uint32_t sd_error(void){return errno==ENOENT?SD(8):errno==EEXIST?SD(7):errno==ENOSPC?SD(10):SD(11);}
-static uint64_t kernel_error(void){switch(errno){case ENOENT:return 0x80020002;case EACCES:return 0x8002000d;case EBADF:return 0x80020009;case ENOSPC:return 0x8002001c;case EEXIST:return 0x80020011;default:return 0x80020005;}}
-static int mkdir_ok(const char*p){struct stat st;if(!mkdir(p,0777))return 1;return errno==EEXIST && !stat(p,&st) && S_ISDIR(st.st_mode);}
-int lift_savedata_set_root(const char*p){int r=-1;pthread_mutex_lock(&mutex);if(p && *p && strlen(p)<sizeof root && !mounted){strcpy(root,p);r=0;}pthread_mutex_unlock(&mutex);return r;}
+static uint64_t kernel_error(void){switch(errno){case ELOOP:case ENOTDIR:case EISDIR:return 0x8002000d;case EFAULT:return 0x8002000e;case EINVAL:return 0x80020016;case ENOENT:return 0x80020002;case EACCES:return 0x8002000d;case EBADF:return 0x80020009;case ENOSPC:return 0x8002001c;case EEXIST:return 0x80020011;default:return 0x80020005;}}
+/* The SD backend exposes no symbolic links. PC rejects links at every component. */
+static int safe_stat(const char*p,struct stat*st){
+#ifdef __SWITCH__
+ return stat(p,st);
+#else
+ return lstat(p,st);
+#endif
+}
+static int checked_chain(const char*p,int allow_missing){
+ char b[1024];size_t len=strlen(p);if(!len||len>=sizeof b){errno=EINVAL;return 0;}memcpy(b,p,len+1);
+ for(size_t i=1;i<=len;i++)if(b[i]=='/'||!b[i]){char saved=b[i];b[i]=0;struct stat st;
+  if(b[i-1]!=':' && safe_stat(b,&st)){if(!(allow_missing&&errno==ENOENT)){b[i]=saved;return 0;}}
+  else if(b[i-1]!=':' && (S_ISLNK(st.st_mode)||(saved&&!S_ISDIR(st.st_mode)))){b[i]=saved;errno=EACCES;return 0;}
+  b[i]=saved;
+ }return 1;
+}
+static int mkdir_ok(const char*p){struct stat st;if(!checked_chain(p,1))return 0;if(!mkdir(p,0777))return 1;return errno==EEXIST && !safe_stat(p,&st) && S_ISDIR(st.st_mode);}
+static int saved_open(const char*p,int flags){
+#ifdef __SWITCH__
+ if(!checked_chain(p,1))return -1;return open(p,flags,0666);
+#else
+ /* Walk relative to the mounted directory descriptor; reject links atomically.
+  * Host renames of the pathname cannot redirect an existing mount descriptor. */
+ const char*rel=p+strlen(mount_path);while(*rel=='/')++rel;
+ if(!*rel){errno=EISDIR;return -1;}
+ char b[512];if(strlen(rel)>=sizeof b){errno=ENAMETOOLONG;return -1;}strcpy(b,rel);
+ int dir=dup(mount_fd);if(dir<0)return -1;char*save,*part=strtok_r(b,"/",&save);int result=-1;
+ while(part){char*next=strtok_r(NULL,"/",&save);if(!next){result=openat(dir,part,flags|O_NOFOLLOW,0666);break;}
+  int fd=openat(dir,part,O_RDONLY|O_DIRECTORY|O_NOFOLLOW);if(fd<0)break;close(dir);dir=fd;part=next;
+ }int saved=errno;close(dir);errno=saved;return result;
+#endif
+}
+int lift_savedata_set_root(const char*p){int r=-1;pthread_mutex_lock(&mutex);if(p && p[0]=='/' && strlen(p)<sizeof root && !mounted && !initialized && checked_chain(p,1)){strcpy(root,p);r=0;}pthread_mutex_unlock(&mutex);return r;}
 static int mount_name(uint8_t*g,uint64_t s,uint64_t p){char b[16];return text(g,s,p,b,sizeof b)&&!strcmp(b,"/savedata0");}
 /* 1 save namespace (even unmounted/invalid), 0 unrelated, -1 bad pointer. */
 static int path(uint8_t*g,uint64_t s,uint64_t p,char*out){
@@ -57,9 +94,13 @@ static uint64_t mount_save(uint8_t*g,uint64_t s,uint64_t in,uint64_t out,int v2)
  if((mode&3)!=1 && (mode&3)!=2)return SD(0);if((mode&4)&&(mode&32))return SD(0);if(mode&~63u)return SD(0);
  if(mounted)return SD(3);if(!*root)return SD(11);
  char parent[640],dest[768];snprintf(parent,sizeof parent,"%s/%u",root,user);snprintf(dest,sizeof dest,"%s/%s",parent,dir);
- struct stat st;int exists=!lstat(dest,&st);if(exists&&!S_ISDIR(st.st_mode))return SD(15);
+ if(!checked_chain(dest,1))return sd_error();
+ struct stat st;int exists=!safe_stat(dest,&st);if(!exists&&errno!=ENOENT)return sd_error();if(exists&&!S_ISDIR(st.st_mode))return SD(15);
  if(exists&&(mode&4))return SD(7);if(!exists&&!(mode&(4|32)))return SD(8);
  if(!exists){if(blocks<96||blocks>32768)return SD(0);if(!mkdir_ok(root)||!mkdir_ok(parent))return sd_error();struct statvfs space;if(statvfs(parent,&space))return sd_error();if(blocks*32768ull>(uint64_t)space.f_bavail*space.f_frsize)return SD(10);if(mkdir(dest,0777))return sd_error();}
+ #ifndef __SWITCH__
+ mount_fd=open(dest,O_RDONLY|O_DIRECTORY|O_NOFOLLOW);if(mount_fd<0)return sd_error();
+#endif
  strcpy(mount_path,dest);mounted=1;readonly=(mode&1)!=0;memset(g+out,0,64);memcpy(g+out,"/savedata0",11);put32(g+out+28,(!exists&&(mode&32))?1:0);return 0;
 }
 // Upstream wildcard semantics.
@@ -70,67 +111,114 @@ static uint64_t save_call(const char*n,const uint64_t*a,uint8_t*g,uint64_t s){
  if(EQ("sceSaveDataTerminate")){if(mounted)return SD(3);initialized=0;return 0;}
  if(EQ("sceSaveDataMount")||EQ("sceSaveDataMount2"))return mount_save(g,s,x,y,EQ("sceSaveDataMount2"));
  if(!initialized)return SD(1);
- if(EQ("sceSaveDataUmount")){if(!mount_name(g,s,x))return SD(0);if(!mounted)return SD(4);for(int i=0;i<64;i++)if(handles[i].used)return SD(3);mounted=0;return 0;}
+ if(EQ("sceSaveDataUmount")){if(!mount_name(g,s,x))return SD(0);if(!mounted)return SD(4);for(int i=0;i<64;i++)if(handles[i].used)return SD(3);mounted=0;
+#ifndef __SWITCH__
+ close(mount_fd);mount_fd=-1;
+#endif
+ return 0;}
  if(EQ("sceSaveDataDirNameSearch")){
   if(!valid(s,x,64)||!valid(s,y,56))return SD(0);uint32_t user=u32(g+x),cap=u32(g+y+16);uint64_t dst=u64(g+y+8),pattern=u64(g+x+16);
   if(cap && !valid(s,dst,(uint64_t)cap*32))return SD(0);
   /* Optional params/infos require metadata not yet supported; fail explicitly. */
   if(u64(g+y+24)||u64(g+y+32)||u32(g+x+24)>0||u32(g+x+28)>1)return SD(0);
   char filter[32]="";if(pattern&&!text(g,s,pattern,filter,sizeof filter))return SD(0);
-  char parent[640];snprintf(parent,sizeof parent,"%s/%u",root,user);DIR*d=opendir(parent);if(!d){if(errno!=ENOENT)return sd_error();put32(g+y,0);put32(g+y+20,0);return 0;}
-  uint32_t hits=0,set=0;struct dirent*e;while((e=readdir(d))){if(!component(e->d_name))continue;if(*filter && !match(e->d_name,filter))continue;char p[1024];snprintf(p,sizeof p,"%s/%s",parent,e->d_name);struct stat st;if(stat(p,&st)||!S_ISDIR(st.st_mode))continue;if(set<cap){memset(g+dst+32*set,0,32);memcpy(g+dst+32*set,e->d_name,strlen(e->d_name));++set;}++hits;}closedir(d);put32(g+y,hits);put32(g+y+20,set);return 0;
+  char parent[640];snprintf(parent,sizeof parent,"%s/%u",root,user);if(!checked_chain(parent,1))return sd_error();DIR*d=opendir(parent);if(!d){if(errno!=ENOENT)return sd_error();put32(g+y,0);put32(g+y+20,0);return 0;}
+  uint32_t hits=0,set=0;struct dirent*e;while((e=readdir(d))){if(!component(e->d_name))continue;if(*filter && !match(e->d_name,filter))continue;char p[1024];snprintf(p,sizeof p,"%s/%s",parent,e->d_name);struct stat st;if(safe_stat(p,&st)||!S_ISDIR(st.st_mode))continue;if(set<cap){memset(g+dst+32*set,0,32);memcpy(g+dst+32*set,e->d_name,strlen(e->d_name));++set;}++hits;}closedir(d);put32(g+y,hits);put32(g+y+20,set);return 0;
  }
  /* Never report unsupported metadata, backups or cloud work as completed. */
  return SD(11);
 }
+/* A response is an explicit backend/UI decision, not a storage operation.
+ * Saving succeeds only when subsequent guest file I/O and close succeed. */
+int lift_savedata_dialog_respond(uint32_t button,const char*dir,int canceled){
+ int rc=-1;pthread_mutex_lock(&mutex);
+ if(dialog_status!=2 || dialog_mode==5)goto done;
+ if(canceled){dialog_result=1;dialog_button=0;selected[0]=0;}
+ else {
+  if(button<1||button>2)goto done;
+  if(dialog_mode==1){
+   if(!dir||!component(dir))goto done;
+   char dest[768];snprintf(dest,sizeof dest,"%s/%u/%s",root,(uint32_t)dialog_user,dir);
+   struct stat st;int exists=checked_chain(dest,1)&&!safe_stat(dest,&st)&&S_ISDIR(st.st_mode);
+   if(!exists && !(dialog_type==1&&dialog_new_item))goto done;
+   strcpy(selected,dir);
+  }
+  dialog_result=0;dialog_button=(int)button;
+ }
+ dialog_status=3;rc=0;
+ done:pthread_mutex_unlock(&mutex);return rc;
+}
 static uint64_t dialog_call(const char*n,const uint64_t*a,uint8_t*g,uint64_t s){
  uint64_t x=a[5];
  if(EQ("sceSaveDataDialogInitialize")){if(dialog_status)return CD(4);dialog_status=1;return 0;}
- if(EQ("sceSaveDataDialogUpdateStatus") && dialog_pending){dialog_pending=0;dialog_status=3;}
  if(EQ("sceSaveDataDialogGetStatus")||EQ("sceSaveDataDialogUpdateStatus"))return dialog_status;
  if(EQ("sceSaveDataDialogIsReadyToDisplay"))return 1;
  if(EQ("sceSaveDataDialogOpen")){
   if(dialog_status!=1&&dialog_status!=3)return CD(6);if(!valid(s,x,152))return CD(13);
   if(u64(g+x)!=48 || u32(g+x+48)!=152)return CD(10);
-  int mode=u32(g+x+52);if(mode<1||mode>5)return CD(10);
-  /* No automatic selection/overwrite: user interaction modes are canceled honestly.
-   * Progress remains RUNNING until Close; Error and message acknowledgment complete. */
-  dialog_mode=mode;dialog_userdata=u64(g+x+112);dialog_result=mode==1?1:0;dialog_button=mode==1?0:1;selected[0]=0;dialog_status=2;dialog_pending=mode!=5;return 0;
+  uint32_t mode=u32(g+x+52),type=u32(g+x+56);if(mode<1||mode>5||type<1||type>3)return CD(10);
+  uint64_t items=u64(g+x+72);if(!valid(s,items,96))return CD(10);
+  int32_t user=(int32_t)u32(g+items);if(user<0)return CD(10);
+  /* Cross-title data and metadata are not fabricated by this single-title adapter. */
+  if(u64(g+items+8))return CD(15);
+  uint64_t dirs=u64(g+items+16);uint32_t count=u32(g+items+24);
+  if(count && !valid(s,dirs,(uint64_t)count*32))return CD(10);
+  for(uint32_t i=0;i<count;i++){char b[32];if(!text(g,s,dirs+32ull*i,b,sizeof b)||!component(b))return CD(10);}
+  uint64_t param=u64(g+x+(mode==2?80:mode==3?88:mode==4?96:104));
+  if(mode>1&&!valid(s,param,mode==4?36:48))return CD(10);
+  if(mode==2 && (u32(g+param)>3||u32(g+param+4)>1))return CD(10);
+  if(mode==3 && !u32(g+param))return CD(10);
+  if(mode==5 && (u32(g+param)!=0||u32(g+param+16)>2))return CD(10);
+  uint64_t newitem=u64(g+items+32);if(newitem&&!valid(s,newitem,56))return CD(10);
+  dialog_mode=mode;dialog_type=type;dialog_user=user;dialog_new_item=newitem!=0;
+  dialog_userdata=u64(g+x+112);dialog_result=1;dialog_button=0;dialog_progress=0;selected[0]=0;
+  dialog_status=2;return 0;
  }
  if(EQ("sceSaveDataDialogClose")){if(dialog_status!=2)return CD(11);dialog_result=0;dialog_button=0;dialog_status=3;return 0;}
  if(EQ("sceSaveDataDialogGetResult")){
-  if(dialog_status!=3)return CD(5);if(!valid(s,x,72))return CD(13);put32(g+x,dialog_mode);put32(g+x+4,dialog_result);put32(g+x+8,dialog_button);memcpy(g+x+32,&dialog_userdata,8);return 0;
+  if(dialog_status!=3)return CD(5);if(!valid(s,x,72))return CD(13);
+  uint64_t dir=u64(g+x+16);if(dir&&!valid(s,dir,32))return CD(10);
+  put32(g+x,dialog_mode);put32(g+x+4,dialog_result);put32(g+x+8,dialog_button);
+  if(dir){memset(g+dir,0,32);memcpy(g+dir,selected,strlen(selected));}
+  memcpy(g+x+32,&dialog_userdata,8);return 0;
  }
- if(EQ("sceSaveDataDialogTerminate")){if(!dialog_status)return CD(3);dialog_status=0;dialog_pending=0;return 0;}
- if(EQ("sceSaveDataDialogProgressBarInc")||EQ("sceSaveDataDialogProgressBarSetValue")){if(dialog_status!=2)return CD(11);if(dialog_mode!=5)return CD(15);if(x||a[4]>100)return CD(10);return 0;}
+ if(EQ("sceSaveDataDialogTerminate")){if(!dialog_status)return CD(3);dialog_status=0;selected[0]=0;return 0;}
+ if(EQ("sceSaveDataDialogProgressBarInc")||EQ("sceSaveDataDialogProgressBarSetValue")){
+  if(dialog_status!=2)return CD(11);if(dialog_mode!=5)return CD(15);if(x||a[4]>100)return CD(10);
+  if(EQ("sceSaveDataDialogProgressBarSetValue"))dialog_progress=(uint32_t)a[4];
+  else {uint64_t value=dialog_progress+a[4];dialog_progress=value>100?100:(uint32_t)value;}return 0;
+ }
  return CD(15);
 }
 static int dispatch(const char*n,const uint64_t*a,uint8_t*g,uint64_t s,uint64_t*r){
  if(!strncmp(n,"sceSaveDataDialog",17)){*r=dialog_call(n,a,g,s);return 1;}
  if(!strncmp(n,"sceSaveData",11)){*r=save_call(n,a,g,s);return 1;}
- int fios=!strncmp(n,"sceFios",7),kernel=!strncmp(n,"sceKernel",9);if(!fios&&!kernel)return 0;
- uint64_t x=a[5],y=a[4],z=a[3],w=a[2];int index=-1;
- int open_call=EQ("sceKernelOpen")||EQ("sceFiosFHOpenSync");
- if(open_call){char p[1024];int k=path(g,s,fios?z:x,p);if(!k)return 0;if(k<0){*r=fios?(uint64_t)(int64_t)(int32_t)0x80820005:kernel_error();return 1;}
-  int flags=0;if(fios){*r=(uint64_t)(int64_t)(int32_t)0x8082000a;return 1;}if(fios){if(!valid(s,y,4)||!valid(s,w,8)){*r=(uint64_t)(int64_t)(int32_t)0x80820006;return 1;}flags=u32(g+w);}else flags=y;
+ /* T1462: FIOS ABI is unaccredited. No FIOS call reaches kernel error
+  * translation or the private kernel descriptor table. Keep legacy dispatch. */
+ if(strncmp(n,"sceKernel",9))return 0;
+ uint64_t x=a[5],y=a[4],z=a[3];int index=-1;
+ if(EQ("sceKernelOpen")){
+  char p[1024];int k=path(g,s,x,p);if(!k)return 0;if(k<0){*r=kernel_error();return 1;}
+  uint32_t flags=(uint32_t)y;
+  if((flags&3)==3 || (flags&~(3u|8u|0x200u|0x400u|0x800u))){errno=EINVAL;*r=kernel_error();return 1;}
   int native=(flags&3)==2?O_RDWR:(flags&3)==1?O_WRONLY:O_RDONLY;
   if(flags&0x200)native|=O_CREAT;if(flags&0x400)native|=O_TRUNC;if(flags&8)native|=O_APPEND;if(flags&0x800)native|=O_EXCL;
   if(readonly && (native&(O_WRONLY|O_RDWR|O_CREAT|O_TRUNC))){errno=EACCES;*r=kernel_error();return 1;}
   for(int i=0;i<64;i++)if(!handles[i].used){index=i;break;}if(index<0){*r=0x80020018;return 1;}
-  int fd=open(p,native,0666);if(fd<0){*r=kernel_error();return 1;}handles[index]=(struct Handle){fd,1,(native&(O_WRONLY|O_RDWR))!=0};*r=HANDLE_BASE+index;if(fios){put32(g+y,*r);*r=0;}return 1;
+  int fd=saved_open(p,native);if(fd<0){*r=kernel_error();return 1;}
+  handles[index]=(struct Handle){fd,1,(native&(O_WRONLY|O_RDWR))!=0};*r=HANDLE_BASE+index;return 1;
  }
- uint64_t h=(fios && !(EQ("sceFiosFHSeek")||EQ("sceFiosFHTell")||EQ("sceFiosFHGetSize")))?y:x;
- if(h<HANDLE_BASE||h>=HANDLE_BASE+64)return 0;index=h-HANDLE_BASE;
+ if(x<HANDLE_BASE||x>=HANDLE_BASE+64)return 0;index=x-HANDLE_BASE;
  struct Handle *v=&handles[index];if(!v->used){errno=EBADF;*r=kernel_error();return 1;}
- if(EQ("sceKernelClose")||EQ("sceFiosFHCloseSync")){int err=0;if(v->write && fsync(v->fd))err=errno;if(close(v->fd)&&!err)err=errno;v->used=0;errno=err;*r=err?kernel_error():0;return 1;}
- if(EQ("sceKernelRead")||EQ("sceKernelWrite")||EQ("sceFiosFHReadSync")||EQ("sceFiosFHWriteSync")||EQ("sceFiosFHPreadSync")||EQ("sceFiosFHPwriteSync")){
-  uint64_t buf=fios?z:y,len=fios?w:z;if(len && !valid(s,buf,len)){*r=0x8002000e;return 1;}ssize_t t;
-  if(EQ("sceFiosFHPreadSync"))t=pread(v->fd,g+buf,len,a[10]);else if(EQ("sceFiosFHPwriteSync"))t=pwrite(v->fd,g+buf,len,a[10]);else if(EQ("sceKernelWrite")||EQ("sceFiosFHWriteSync"))t=write(v->fd,g+buf,len);else t=read(v->fd,g+buf,len);*r=t<0?kernel_error():(uint64_t)t;return 1;
+ if(EQ("sceKernelClose")){int err=0;if(v->write && fsync(v->fd))err=errno;if(close(v->fd)&&!err)err=errno;v->used=0;errno=err;*r=err?kernel_error():0;return 1;}
+ if(EQ("sceKernelRead")||EQ("sceKernelWrite")){
+  if(z && !valid(s,y,z)){*r=0x8002000e;return 1;}
+  ssize_t t=EQ("sceKernelWrite")?write(v->fd,g+y,z):read(v->fd,g+y,z);
+  *r=t<0?kernel_error():(uint64_t)t;return 1;
  }
- if(EQ("sceKernelLseek")||EQ("sceFiosFHSeek")){off_t t=lseek(v->fd,(int64_t)y,z);*r=t<0?kernel_error():(uint64_t)t;return 1;}
- if(EQ("sceFiosFHTell")){off_t t=lseek(v->fd,0,SEEK_CUR);*r=t<0?kernel_error():(uint64_t)t;return 1;}
- if(EQ("sceFiosFHGetSize")){struct stat st;*r=fstat(v->fd,&st)?kernel_error():(uint64_t)st.st_size;return 1;}
+ if(EQ("sceKernelLseek")){off_t t=lseek(v->fd,(int64_t)y,z);*r=t<0?kernel_error():(uint64_t)t;return 1;}
  if(EQ("sceKernelFsync")){*r=fsync(v->fd)?kernel_error():0;return 1;}
  *r=0x8002002d;return 1;
 }
+
 int lift_savedata_hle(const char*n,const uint64_t*a,uint8_t*g,uint64_t s,uint64_t*r){pthread_mutex_lock(&mutex);int handled=dispatch(n,a,g,s,r);pthread_mutex_unlock(&mutex);return handled;}
