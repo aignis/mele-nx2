@@ -1,0 +1,72 @@
+T1502 (consumidor UE3). Entrega: V:/masseffect/me1-sw2/out/126-real-profile-load/consumer.
+Resultado: ACEPTACION REAL reproducible en native x86, sin parser alternativo.
+No se cambia el candidato 126, CPU, banco completo ni consola. No hay mando.
+Pasada iniciada 30-nov-2026 22:16 UTC; limitada a treinta minutos.
+
+REPRODUCCION
+wsl -d Ubuntu -- python3 /mnt/v/masseffect/me1-sw2/out/126-real-profile-load/consumer/scan.py
+wsl -d Ubuntu -- python3 /mnt/v/masseffect/me1-sw2/out/126-real-profile-load/consumer/native.py
+wsl -d Ubuntu -- python3 /mnt/v/masseffect/me1-sw2/out/126-real-profile-load/consumer/finalize.py
+Requiere Linux x86-64 con AVX, GCC/G++, imagen y mapa por las rutas de result.json,
+paquetes 125 preparado y 126-savedata-fix. No se recupera ni lanza el banco completo.
+Los objetos .o y native-consumer de esta carpeta son HOST x86-64; NO son para NRO.
+
+CADENA LOCALIZADA
+Imagen /home/icasula/e2-t29-qemu-20261124/guest_image.bin, SHA256
+f0ebd7260812d4a0e9eab4b81b6c76ba2743bd320ee1803ff2f3b7f90aa6563a.
+ELF/corpus efectivos: out/125-indirect-savedata-prepared; entradas y hashes de
+objetos verificados contra identity-effective.json, conservados en result.json.
+_fn_0x161f1e0: Search en 0x161f575; vtables 0x23d8dc8 y 0x23dab98,
+slot +0x78 apunta a enumerador y +0x80 a _fn_0x161fdd0.
+_fn_0x1c59380: compara nombre UTF16 GamerProfile, configura bit 2 en +0x53c
+(0x1c5953f-0x1c5956c); construye ruta mediante 0x1c5d310; llama al lector
+virtual +0x80 en 0x1c595d4 y al consumidor 0x1c4ac50 en 0x1c595e0.
+_fn_0x161fdd0: sceKernelStat en 0x16207ac; Open RO en 0x162093e,
+Read en 0x16209f4 y Close en 0x16209fc. RSI es TArray bytes y RDX nombre UTF16.
+_fn_0x1c4ac50: RDI TArray bytes, RSI objeto de salida; valida CRC y crea el
+archive de memoria real, selecciona 0x1c4c610 cuando el bit 2 indica perfil.
+_fn_0x1c4c610: lector/serializador real de perfil, version en objeto +0x524,
+array de pares en +0x250 (cantidad +0x258). Disassembly preservado en *.dis.
+La cadena completa es evidencia estatica; la ejecucion dirigida descrita abajo
+une IO del proveedor con el consumidor, sin ejecutar todo el llamador UE3.
+
+CONTEXTO MINIMO EJECUTADO
+Perfil original 2250 bytes, SHA256
+33c80886d864dc8d69a011ba578bb4b016f9f4f1364c122a7d6f0f9a38ecb8d7.
+Se copia el snapshot de T1500 y se lee mediante el proveedor inmutable del 126:
+Search -> Mount2 RO -> Open -> Read 2250 bytes -> Close -> Umount.
+Se mapea la imagen x86 original en sus direcciones (desde 0x10000); codigo RX,
+sin modificar instrucciones. Se enlazan GOT de libc host (malloc/realloc/free,
+memcpy/memset y similares) y wcslen UTF16, conforme al ABI del shim existente.
+Se inicializa el puntero __stack_chk_guard en GOT, no instrucciones CPU.
+Array de bytes {puntero, int32 cantidad=2250, int32 capacidad=2250} y objeto
+cero de 4096 bytes, bit 2 en +0x53c segun el llamador acreditado. El objeto
+requiere al menos 0x540 bytes segun los campos usados por el consumidor.
+El propio guest crea el archive y ejecuta sus lectores, CRC y asignaciones.
+No hay parser de perfil en el banco; solo bindings de libc y comprobaciones.
+Import no soportado o fallo nativo termina con nombre/PC, sin fingir exito.
+
+VERIFICACION
+Dos procesos nuevos: retorno 1, version 50, flags +0x53c de 2 a 3.
+98 pares decodificados en +0x250 coinciden byte a byte con la seccion leida
+por las instrucciones originales; primer ID 5278. Aceptacion del consumidor,
+no solo IO. Los nombres semanticos de esos pares no se inventan.
+Control negativo: cambia un byte en copia RAM, CRC devuelve 0 y no activa
+aceptacion. Otro control limita cantidad a 11: rechazo 0. Originales intactos.
+Native-result.json conserva stdout y resultado de cada proceso; native.log y
+native-command.json permiten repetirlo. Ninguna instruccion guest parcheada.
+La prueba native x86 no acredita la traduccion AArch64 de estas funciones.
+
+BRECHA SEPARADA, SIN ARREGLO EN EL 126
+STAT_PROBE ejecutado mientras esta montado RO: lift_savedata_hle no maneja
+sceKernelStat y conserva resultado y buffer. El shim efectivo heredado del 125
+retorna ENOENT para esa llamada; stat-gap.txt conserva hashes y extractos.
+El lector real salta Open/Read cuando Stat falla (0x16207fe -> 0x1620a01).
+Por tanto aceptar bytes en el consumidor NO acredita cargar por la cadena
+completa del juego con el candidato 126. Corregir Stat debe ser otro delta.
+No faltan subsistemas para este consumidor aislado: basta el contexto anterior.
+Para ejecutar aqui el camino completo faltan el mapeo de Stat y el contexto
+inicializado del file manager/almacenamiento UE3 (globales 0x267e528, 0x2777c00, 0x27569a8).
+La instalacion del resultado en UBioGamerProfile y el menu no se ejecutaron.
+Solo se acredita perfil. Falta identificar/aportar estado de carrera/nivel y
+confirmar restauracion en juego antes de afirmar partida retomable.
