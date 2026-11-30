@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "task": "T1532 (ISA del gating)",
+  "candidate_dir": "/mnt/v/masseffect/me1-sw2/out/128-normandy-profile-fixed",
+  "output_dir": "/mnt/v/masseffect/me1-sw2/out/128-normandy-profile-fixed-isa",
+  "expected_nro_sha256": "fa94d52b6f116de96f16a6dab6da546567b0cb32cc245b906eb2f4c88db40800",
+  "composition_commit": "c79547f59e888761cb9c7af0d2c028cc808a55d2",
+  "composition_worktree": "/home/icasula/e2-t1530-compose128-fixed",
+  "elf_name": "128-normandy-profile-fixed-ME1-nx2.elf",
+  "nro_name": "128-normandy-profile-fixed-ME1.nro",
+  "map_name": "128-normandy-profile-fixed-ME1.map",
+  "unwinder_dir": "/mnt/v/masseffect/me1-sw2/out/t1417-unwinder-nosve"
+}
