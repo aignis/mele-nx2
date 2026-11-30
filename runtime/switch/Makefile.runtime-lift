@@ -139,7 +139,7 @@ export CFLAGS := $(CFLAGS) -I$(ROOT)/out/lift-gen -I$(ROOT)/runtime/bare -I$(ROO
 export LDFLAGS := $(LDFLAGS)
 export LIBS := $(LIBS)
 export INCLUDE := $(foreach dir,$(LIBDIRS),-I$(dir)/include) -I$(CURDIR)/$(BUILD) -I$(ROOT)/out/lift-gen -I$(ROOT)/runtime/bare -I$(ROOT)/out/codex-imports/final -I$(ROOT)/out/pd3-gen
-export LIBPATHS := $(foreach dir,$(LIBDIRS),-L$(dir)/lib)
+export LIBPATHS := -L/mnt/v/masseffect/me1-sw2/out/t1373-compose119/driver/lib $(foreach dir,$(LIBDIRS),-L$(dir)/lib)
 export NROFLAGS += --nacp=$(CURDIR)/$(TARGET).nacp
 .PHONY: all $(BUILD) dist corpus-rsp shims
 all: shims corpus-rsp $(BUILD) dist
@@ -208,9 +208,13 @@ CFLAGS += -DLIFT_CEILING_SINK
 endif
 OFILES := $(filter-out $(DROP_O),$(OFILES))
 INCLUDE := -I$(DEVKITPRO)/libounce/include -I$(DEVKITPRO)/libnx/include -I$(PORTLIBS)/include -I$(CURDIR) -I$(BUILD) -I$(ROOT)/out/lift-gen -I$(ROOT)/runtime/bare -I$(ROOT)/out/codex-imports/final -I$(ROOT)/out/pd3-gen
-LIBPATHS := -L$(DEVKITPRO)/libounce/lib -L$(DEVKITPRO)/libnx/lib -L$(PORTLIBS)/lib
+LIBPATHS := -L/mnt/v/masseffect/me1-sw2/out/t1373-compose119/driver/lib -L$(DEVKITPRO)/libounce/lib -L$(DEVKITPRO)/libnx/lib -L$(PORTLIBS)/lib
 LIBS := -lkaihen -lvulkan -lnx
 LDFLAGS += @$(CORPUS_RSP)
+# T1214: isolated partial-occupancy profiler; no benchmark wrappers.
+ifneq ($(strip $(T1214_PROFILER_LIB)),)
+LDFLAGS += -Wl,--whole-archive $(T1214_PROFILER_LIB) -Wl,--no-whole-archive
+endif
 # T1122: opt-in archive; original ARM64 remains the boot default.
 ifneq ($(strip $(T1122_CPP_LIB)),)
 LDFLAGS += -Wl,--whole-archive $(T1122_CPP_LIB) -Wl,--no-whole-archive
