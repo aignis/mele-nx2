@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "task": "T1528 (ISA completa del 128)",
+  "candidate_dir": "/mnt/v/masseffect/me1-sw2/out/128-normandy-profile-prepared",
+  "output_dir": "/mnt/v/masseffect/me1-sw2/out/128-normandy-profile-isa",
+  "expected_nro_sha256": "e57cb67ce034d0104ccd6256cfbe7728ec899a82c0c0076aca0e69b27143bdd9",
+  "composition_commit": "fd42260fbea683d9498c5488a7fcb27ea7ee09bd",
+  "composition_worktree": "/home/icasula/e2-t1513-compose128",
+  "elf_name": "128-normandy-profile-ME1-nx2.elf",
+  "nro_name": "128-normandy-profile-ME1.nro",
+  "map_name": "128-normandy-profile-ME1.map",
+  "unwinder_dir": "/mnt/v/masseffect/me1-sw2/out/t1417-unwinder-nosve"
+}
