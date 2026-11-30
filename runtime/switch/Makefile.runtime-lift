@@ -139,7 +139,7 @@ export CFLAGS := $(CFLAGS) -I$(ROOT)/out/lift-gen -I$(ROOT)/runtime/bare -I$(ROO
 export LDFLAGS := $(LDFLAGS)
 export LIBS := $(LIBS)
 export INCLUDE := $(foreach dir,$(LIBDIRS),-I$(dir)/include) -I$(CURDIR)/$(BUILD) -I$(ROOT)/out/lift-gen -I$(ROOT)/runtime/bare -I$(ROOT)/out/codex-imports/final -I$(ROOT)/out/pd3-gen
-export LIBPATHS := -L/mnt/v/masseffect/me1-sw2/out/t1373-compose119/driver/lib $(foreach dir,$(LIBDIRS),-L$(dir)/lib)
+export LIBPATHS := -L/mnt/v/masseffect/me1-sw2/out/121-memory-recovery-prepared/driver/lib $(foreach dir,$(LIBDIRS),-L$(dir)/lib)
 export NROFLAGS += --nacp=$(CURDIR)/$(TARGET).nacp
 .PHONY: all $(BUILD) dist corpus-rsp shims
 all: shims corpus-rsp $(BUILD) dist
@@ -208,7 +208,7 @@ CFLAGS += -DLIFT_CEILING_SINK
 endif
 OFILES := $(filter-out $(DROP_O),$(OFILES))
 INCLUDE := -I$(DEVKITPRO)/libounce/include -I$(DEVKITPRO)/libnx/include -I$(PORTLIBS)/include -I$(CURDIR) -I$(BUILD) -I$(ROOT)/out/lift-gen -I$(ROOT)/runtime/bare -I$(ROOT)/out/codex-imports/final -I$(ROOT)/out/pd3-gen
-LIBPATHS := -L/mnt/v/masseffect/me1-sw2/out/t1373-compose119/driver/lib -L$(DEVKITPRO)/libounce/lib -L$(DEVKITPRO)/libnx/lib -L$(PORTLIBS)/lib
+LIBPATHS := -L/mnt/v/masseffect/me1-sw2/out/121-memory-recovery-prepared/driver/lib -L$(DEVKITPRO)/libounce/lib -L$(DEVKITPRO)/libnx/lib -L$(PORTLIBS)/lib
 LIBS := -lkaihen -lvulkan -lnx
 LDFLAGS += @$(CORPUS_RSP)
 # T1214: isolated partial-occupancy profiler; no benchmark wrappers.
@@ -386,4 +386,6 @@ runtime_lift.o lift_hle_io.o lift_rumble.o lift_rumble_hid.o: $(TOPDIR)/source/l
 lift_audio3d.o: $(TOPDIR)/source/lift_audio3d.cpp
 	$(CXX) $(CFLAGS) -std=gnu++20 -fno-exceptions -MD -MP -c $< -o $@
 
-OVERLAY_LIBPATHS := -L/mnt/v/masseffect/me1-sw2/out/t1373-compose119/driver/lib -L/opt/devkitpro/portlibs/switch2/lib
+OVERLAY_LIBPATHS := -L/mnt/v/masseffect/me1-sw2/out/121-memory-recovery-prepared/driver/lib -L/opt/devkitpro/portlibs/switch2/lib
+
+LDFLAGS += -Wl,--wrap=abort,--wrap=_Z16assert_fail_implv,--wrap=_Z16unreachable_implv,--wrap=__assert_func

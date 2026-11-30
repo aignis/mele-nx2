@@ -41,18 +41,30 @@ int __wrap__open_r(struct _reent*r,const char*path,int flags,int mode){char buf[
 #endif
 
 #include "lift_abort_context.h"
+#include "lift_abnormal_exit.h"
+#include <unistd.h>
 extern void __real_abort(void) __attribute__((noreturn));
 /* Keep the original abort and earlier assert/terminate records. Reentry never
  * formats, queries services or waits on the reporter's state. */
 __attribute__((used,noreturn,noinline)) void lift_abort_finish(const LiftAbortContext *ctx){
  static unsigned entered;
- if(!__atomic_exchange_n(&entered,1,__ATOMIC_RELAXED)) {
+ static _Thread_local unsigned owner;
+ unsigned expected=0;
+ if(__atomic_compare_exchange_n(&entered,&expected,1,0,__ATOMIC_ACQ_REL,__ATOMIC_ACQUIRE)) {
+  owner=1;
 #ifdef __SWITCH__
   lift_crash_report_abort(ctx);
 #else
   (void)ctx;
 #endif
   (void)lift_session_failure("abort","abort",INT64_MIN,0,-1,0);
+  lift_abnormal_exit_capture();
+  __atomic_store_n(&entered,2,__ATOMIC_RELEASE);
+ } else if(!owner) {
+  unsigned waits=0;
+  while(__atomic_load_n(&entered,__ATOMIC_ACQUIRE)==1 && waits++<10000) usleep(1000);
+  if(__atomic_load_n(&entered,__ATOMIC_ACQUIRE)!=2)
+   (void)lift_session_failure("abort","chain_timeout",INT64_MIN,0,-1,0);
  }
  __real_abort();
 }
