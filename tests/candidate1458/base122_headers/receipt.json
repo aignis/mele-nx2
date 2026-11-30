@@ -1,0 +1,34 @@
+[
+  {
+    "path": "/home/icasula/e1-t1008-object-wakes83/runtime/switch/source/lift_wait_profile.h",
+    "sha256": "d4c7111cb3a8c58e6b3dca65b7dfe28eacdba8d1ece551e9f0750295e25f2faa"
+  },
+  {
+    "path": "/home/icasula/e1-t1008-object-wakes83/runtime/bare/lift_resolution_log.h",
+    "sha256": "4d412bc181f9d593addfda63587160240338e2efd84ad096dc35b8937746368c"
+  },
+  {
+    "path": "/home/icasula/e1-t1008-object-wakes83/runtime/bare/lift_resolution_config.h",
+    "sha256": "b8a3d5c81244e5fc01b3dd20e22083123b0c708ab066798f629e823bd5b30426"
+  },
+  {
+    "path": "/home/icasula/e1-t1008-object-wakes83/runtime/bare/hle_service_locks.h",
+    "sha256": "32d9eb16079a912e458f60ff8c12158279b33a4ab1b3d7e57d9556a2b21e42a6"
+  },
+  {
+    "path": "/home/icasula/e1-t1008-object-wakes83/runtime/switch/source/lift_sync.h",
+    "sha256": "c5e2d23b543f8c186edd75a5435942336f47e604195fab8d6c857b95064de3ad"
+  },
+  {
+    "path": "/home/icasula/e1-t1008-object-wakes83/runtime/switch/source/lift_wait_graph.h",
+    "sha256": "eb855127c9b1c66cdf77bacd3276e0c4f46c702ddbbe065b2889f5d122284804"
+  },
+  {
+    "path": "/home/icasula/e1-t1008-object-wakes83/runtime/switch/source/lift_service_owner.h",
+    "sha256": "39322d4d41c9f9a7c6bf97684e42ea1889f3301b42362720fc0069b421804f3d"
+  },
+  {
+    "path": "/home/icasula/e1-t1008-object-wakes83/runtime/bare/hle_call.h",
+    "sha256": "7dd123f9e75f2830a53a43ec0cd1415922b46399e2624ca54718eaa06e173a6d"
+  }
+]

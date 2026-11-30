@@ -2,6 +2,7 @@
  * PS4 layouts, lifecycle, CREATE/CREATE2 and error semantics adapted from
  * shadPS4 SaveData (see provenance.json). POSIX SD backend is this port's adapter. */
 #include "lift_savedata.h"
+#include "lift_savedata_psf.h"
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
@@ -21,14 +22,22 @@ static char root[512]="sdmc:/me1/savedata";
 #else
 static char root[512];
 #endif
+static int mount_marker;
 static int initialized,mounted,readonly,dialog_status,dialog_mode,dialog_result,dialog_button;
 static uint64_t dialog_userdata;
 static char mount_path[768],selected[32];
+static uint8_t*metadata;static size_t metadata_size;static int64_t metadata_mtime;
+static uint8_t*dialog_metadata;static size_t dialog_metadata_size;static int64_t dialog_metadata_mtime;
+#ifdef __SWITCH__
+static char app_root[512]="sdmc:/me1/ME1";
+#else
+static char app_root[512];
+#endif
 static uint32_t dialog_type,dialog_progress;
 static int32_t dialog_user;
 static int dialog_new_item;
 #ifndef __SWITCH__
-static int mount_fd=-1;
+static int mount_fd=-1,system_fd=-1;
 #endif
 struct Handle {int fd,used,write;};
 static struct Handle handles[64];
@@ -87,23 +96,100 @@ static int path(uint8_t*g,uint64_t s,uint64_t p,char*out){
  char check[512];strcpy(check,q);char *save,*c=strtok_r(check,"/",&save);while(c){if(!strcmp(c,"..")||!strcmp(c,".")){errno=EACCES;return -1;}c=strtok_r(NULL,"/",&save);}
  if(snprintf(out,1024,"%s/%s",mount_path,q)>=1024){errno=ENAMETOOLONG;return -1;}return 1;
 }
+int lift_savedata_set_app_root(const char*p){int r=-1;pthread_mutex_lock(&mutex);
+ if(p && p[0]=='/' && strlen(p)<sizeof app_root && !mounted && !initialized && checked_chain(p,1)){strcpy(app_root,p);r=0;}
+ pthread_mutex_unlock(&mutex);return r;
+}
+static int system_dir(void){
+ char folder[1024];snprintf(folder,sizeof folder,"%s/sce_sys",mount_path);
+#ifdef __SWITCH__
+ return mkdir_ok(folder)?0:-1;
+#else
+ if(mkdirat(mount_fd,"sce_sys",0777)&&errno!=EEXIST)return -1;
+ system_fd=openat(mount_fd,"sce_sys",O_RDONLY|O_DIRECTORY|O_NOFOLLOW);return system_fd<0?-1:0;
+#endif
+}
+static int atomic_system_write(const char*name,const uint8_t*data,size_t length){
+ char temp[64];snprintf(temp,sizeof temp,".lift-%s.tmp",name);int fd;
+#ifdef __SWITCH__
+ char target[1024],tmp[1024];snprintf(target,sizeof target,"%s/sce_sys/%s",mount_path,name);snprintf(tmp,sizeof tmp,"%s/sce_sys/%s",mount_path,temp);
+ if(!checked_chain(target,1)||!checked_chain(tmp,1))return -1;unlink(tmp);fd=open(tmp,O_WRONLY|O_CREAT|O_EXCL,0666);
+#else
+ unlinkat(system_fd,temp,0);fd=openat(system_fd,temp,O_WRONLY|O_CREAT|O_EXCL|O_NOFOLLOW,0666);
+#endif
+ if(fd<0)return -1;size_t done=0;int error=0;int64_t saved_mtime=metadata_mtime;
+ while(done<length){ssize_t n=write(fd,data+done,length-done);if(n<0){if(errno==EINTR)continue;error=errno;break;}if(!n){error=EIO;break;}done+=(size_t)n;}
+ if(!error&&fsync(fd))error=errno;
+ if(!error&&!strcmp(name,"param.sfo")){struct stat st;if(fstat(fd,&st))error=errno;else saved_mtime=st.st_mtime;}
+ if(close(fd)&&!error)error=errno;
+#ifdef __SWITCH__
+ if(!error&&rename(tmp,target))error=errno;if(error)unlink(tmp);
+#else
+ if(!error&&renameat(system_fd,temp,system_fd,name))error=errno;
+ if(error)unlinkat(system_fd,temp,0);
+#endif
+ if(error){errno=error;return -1;}if(!strcmp(name,"param.sfo"))metadata_mtime=saved_mtime;return 0;
+}
+static int marker_exists(void){
+#ifdef __SWITCH__
+ char path[1024];snprintf(path,sizeof path,"%s/sce_sys/corrupted",mount_path);struct stat st;if(!safe_stat(path,&st))return 1;
+#else
+ struct stat st;if(!fstatat(system_fd,"corrupted",&st,AT_SYMLINK_NOFOLLOW))return 1;
+#endif
+ return errno==ENOENT?0:-1;
+}
+static int remove_marker(void){
+#ifdef __SWITCH__
+ char path[1024];snprintf(path,sizeof path,"%s/sce_sys/corrupted",mount_path);int r=unlink(path);
+#else
+ int r=unlinkat(system_fd,"corrupted",0);
+#endif
+ return r&&errno!=ENOENT?-1:0;
+}
+static int read_fd(int fd,uint8_t**data,size_t*length,size_t limit,int64_t*mtime){
+ struct stat st;if(fstat(fd,&st))return -1;
+ if(!S_ISREG(st.st_mode)||st.st_size<0||(uint64_t)st.st_size>limit){errno=EIO;return -1;}
+ uint8_t*p=malloc(st.st_size? (size_t)st.st_size:1);if(!p){errno=ENOMEM;return -1;}
+ size_t pos=0;while(pos<(size_t)st.st_size){ssize_t n=read(fd,p+pos,(size_t)st.st_size-pos);if(n<0&&errno==EINTR)continue;if(n<=0){int error=n<0?errno:EIO;free(p);errno=error;return -1;}pos+=(size_t)n;}
+ *data=p;*length=pos;if(mtime)*mtime=st.st_mtime;return 0;
+}
+static int read_metadata(uint8_t**data,size_t*length,int64_t*mtime){
+ int fd;
+#ifdef __SWITCH__
+ char p[1024];snprintf(p,sizeof p,"%s/sce_sys/param.sfo",mount_path);if(!checked_chain(p,0))return -1;fd=open(p,O_RDONLY);
+#else
+ fd=openat(system_fd,"param.sfo",O_RDONLY|O_NOFOLLOW);
+#endif
+ if(fd<0)return -1;int r=read_fd(fd,data,length,1024*1024,mtime),error=errno;if(close(fd)&&!r){free(*data);r=-1;error=errno;}errno=error;return r;
+}
+static int copy_app_icon(void){
+ if(!*app_root)return 0;char p[1024];snprintf(p,sizeof p,"%s/sce_sys/save_data.png",app_root);
+ if(!checked_chain(p,1))return -1;
+ int fd=open(p,O_RDONLY
+#ifndef __SWITCH__
+ |O_NOFOLLOW
+#endif
+ );if(fd<0)return errno==ENOENT?0:-1;
+ uint8_t*data=NULL;size_t size=0;int r=read_fd(fd,&data,&size,16*1024*1024,NULL),error=errno;
+ if(close(fd)&&!r){r=-1;error=errno;}if(!r){r=atomic_system_write("icon0.png",data,size);error=errno;}free(data);errno=error;return r;
+}
 static uint64_t save_icon(uint8_t*g,uint64_t size,uint64_t point,uint64_t icon){
  if(!mount_name(g,size,point)||!valid(size,icon,56))return SD(0);
  if(!mounted)return SD(4);if(readonly)return SD(13);
  uint64_t buf=u64(g+icon),capacity=u64(g+icon+8),length=u64(g+icon+16);
  if(length>capacity)length=capacity;if(!buf || (length&&!valid(size,buf,length)))return SD(0);
- char folder[1024],file[1024];snprintf(folder,sizeof folder,"%s/sce_sys",mount_path);
-#ifdef __SWITCH__
- if(!mkdir_ok(folder))return sd_error();
-#else
- if(mkdirat(mount_fd,"sce_sys",0777)&&errno!=EEXIST)return sd_error();
-#endif
- snprintf(file,sizeof file,"%s/sce_sys/icon0.png",mount_path);
- int fd=saved_open(file,O_WRONLY|O_CREAT|O_TRUNC);if(fd<0)return sd_error();
- uint64_t done=0;int error=0;
- while(done<length){ssize_t n=write(fd,g+buf+done,(size_t)(length-done));if(n<0){if(errno==EINTR)continue;error=errno;break;}if(!n){error=EIO;break;}done+=(uint64_t)n;}
- if(!error&&fsync(fd))error=errno;if(close(fd)&&!error)error=errno;
- if(error){errno=error;return sd_error();}return 0;
+ return atomic_system_write("icon0.png",g+buf,(size_t)length)?sd_error():0;
+}
+static uint64_t param_call(int set,const uint64_t*a,uint8_t*g,uint64_t size){
+ uint64_t point=a[5],type=a[4],buf=a[3],length=a[2],got=set?0:a[10];
+ if(!mount_name(g,size,point)||type>(set?4u:5u)||!length||!valid(size,buf,length)||(got&&!valid(size,got,8)))return SD(0);
+ if(!mounted)return SD(4);if(set&&readonly)return SD(13);
+ if(set){uint8_t*next=NULL;size_t count=0;int r=sd_psf_set(metadata,metadata_size,(uint32_t)type,g+buf,(size_t)length,&next,&count);if(r)return r==-2?SD(2):SD(0);
+  if(atomic_system_write("param.sfo",next,count)){uint32_t error=sd_error();free(next);return error;}
+  free(metadata);metadata=next;metadata_size=count;
+  return 0;
+ }
+ size_t written=0;int r=sd_psf_get(metadata,metadata_size,(uint32_t)type,g+buf,(size_t)length,&written,metadata_mtime);if(r)return r==-2?SD(2):SD(0);if(got){uint64_t n=written;memcpy(g+got,&n,8);}return 0;
 }
 static uint64_t mount_save(uint8_t*g,uint64_t s,uint64_t in,uint64_t out,int v2){
  if(!initialized)return SD(1);if(!valid(s,in,v2?64:80)||!valid(s,out,64))return SD(0);
@@ -111,16 +197,36 @@ static uint64_t mount_save(uint8_t*g,uint64_t s,uint64_t in,uint64_t out,int v2)
  char dir[32];if((int32_t)user<0)return SD(17);if(!text(g,s,dp,dir,sizeof dir)||!component(dir))return SD(0);
  if((mode&3)!=1 && (mode&3)!=2)return SD(0);if((mode&4)&&(mode&32))return SD(0);if(mode&~63u)return SD(0);
  if(mounted)return SD(3);if(!*root)return SD(11);
- char parent[640],dest[768];snprintf(parent,sizeof parent,"%s/%u",root,user);snprintf(dest,sizeof dest,"%s/%s",parent,dir);
- if(!checked_chain(dest,1))return sd_error();
- struct stat st;int exists=!safe_stat(dest,&st);if(!exists&&errno!=ENOENT)return sd_error();if(exists&&!S_ISDIR(st.st_mode))return SD(15);
+ char parent[640],dest[768],psf[1024];snprintf(parent,sizeof parent,"%s/%u",root,user);snprintf(dest,sizeof dest,"%s/%s",parent,dir);snprintf(psf,sizeof psf,"%s/sce_sys/param.sfo",dest);
+ if(!checked_chain(psf,1))return sd_error();struct stat st;int exists=!safe_stat(psf,&st);if(!exists&&errno!=ENOENT)return sd_error();
+ if(exists&&!S_ISREG(st.st_mode))return SD(15);
  if(exists&&(mode&4))return SD(7);if(!exists&&!(mode&(4|32)))return SD(8);
- if(!exists){if(blocks<96||blocks>32768)return SD(0);if(!mkdir_ok(root)||!mkdir_ok(parent))return sd_error();struct statvfs space;if(statvfs(parent,&space))return sd_error();if(blocks*32768ull>(uint64_t)space.f_bavail*space.f_frsize)return SD(10);if(mkdir(dest,0777))return sd_error();}
- #ifndef __SWITCH__
+ if(!exists){if(blocks<96||blocks>32768)return SD(0);if(!mkdir_ok(root)||!mkdir_ok(parent)||!mkdir_ok(dest))return sd_error();struct statvfs space;if(statvfs(parent,&space))return sd_error();if(blocks*32768ull>(uint64_t)space.f_bavail*space.f_frsize)return SD(10);}
+#ifndef __SWITCH__
  mount_fd=open(dest,O_RDONLY|O_DIRECTORY|O_NOFOLLOW);if(mount_fd<0)return sd_error();
 #endif
- strcpy(mount_path,dest);mounted=1;readonly=(mode&1)!=0;memset(g+out,0,64);memcpy(g+out,"/savedata0",11);put32(g+out+28,(!exists&&(mode&32))?1:0);return 0;
+ strcpy(mount_path,dest);uint32_t error=0;
+ if(system_dir()){error=sd_error();goto failed;}
+ if(exists){
+  if(!(mode&8)){int marker=marker_exists();if(marker){error=marker<0?sd_error():SD(15);goto failed;}}
+  if(read_metadata(&metadata,&metadata_size,&metadata_mtime)){error=sd_error();goto failed;}
+  int valid=sd_psf_validate(metadata,metadata_size);if(valid){error=valid==-2?SD(2):SD(15);goto failed;}
+ }else {
+  int r=sd_psf_new(dir,blocks,&metadata,&metadata_size);if(r){error=r==-2?SD(2):SD(15);goto failed;}
+  if((mode&16)&&copy_app_icon()){error=sd_error();goto failed;}
+  if(atomic_system_write("param.sfo",metadata,metadata_size)){error=sd_error();goto failed;}
+  uint8_t*check=NULL;size_t count=0;if(read_metadata(&check,&count,&metadata_mtime)){error=sd_error();goto failed;}free(check);
+ }
+ mount_marker=!(mode&8)&&!(mode&1);
+ if(mount_marker&&atomic_system_write("corrupted",NULL,0)){error=sd_error();goto failed;}
+ mounted=1;readonly=(mode&1)!=0;memset(g+out,0,64);memcpy(g+out,"/savedata0",11);put32(g+out+28,(!exists&&(mode&32))?1:0);return 0;
+ failed:free(metadata);metadata=NULL;metadata_size=0;
+#ifndef __SWITCH__
+ if(system_fd>=0)close(system_fd);system_fd=-1;close(mount_fd);mount_fd=-1;
+#endif
+ return error;
 }
+
 // Upstream wildcard semantics.
 static int match(const char*s,const char*p){while(*s&&*p){if(*p=='%'){do{if(match(s,p+1))return 1;}while(*s++);return 0;}if(*p!='_'&&*s!=*p)return 0;++s;++p;}while(*p=='%')++p;return !*s&&!*p;}
 static uint64_t save_call(const char*n,const uint64_t*a,uint8_t*g,uint64_t s){
@@ -130,19 +236,47 @@ static uint64_t save_call(const char*n,const uint64_t*a,uint8_t*g,uint64_t s){
  if(EQ("sceSaveDataMount")||EQ("sceSaveDataMount2"))return mount_save(g,s,x,y,EQ("sceSaveDataMount2"));
  if(!initialized)return SD(1);
  if(EQ("sceSaveDataSaveIcon"))return save_icon(g,s,x,y);
- if(EQ("sceSaveDataUmount")){if(!mount_name(g,s,x))return SD(0);if(!mounted)return SD(4);for(int i=0;i<64;i++)if(handles[i].used)return SD(3);mounted=0;
+ if(EQ("sceSaveDataGetParam")||EQ("sceSaveDataSetParam"))return param_call(EQ("sceSaveDataSetParam"),a,g,s);
+ if(EQ("sceSaveDataUmount")){if(!mount_name(g,s,x))return SD(0);if(!mounted)return SD(4);for(int i=0;i<64;i++)if(handles[i].used)return SD(3);if(mount_marker&&remove_marker())return sd_error();mount_marker=0;mounted=0;
 #ifndef __SWITCH__
- close(mount_fd);mount_fd=-1;
+ close(system_fd);system_fd=-1;close(mount_fd);mount_fd=-1;
 #endif
- return 0;}
+ free(metadata);metadata=NULL;metadata_size=0;return 0;}
  if(EQ("sceSaveDataDirNameSearch")){
   if(!valid(s,x,64)||!valid(s,y,56))return SD(0);uint32_t user=u32(g+x),cap=u32(g+y+16);uint64_t dst=u64(g+y+8),pattern=u64(g+x+16);
   if(cap && !valid(s,dst,(uint64_t)cap*32))return SD(0);
-  /* Optional params/infos require metadata not yet supported; fail explicitly. */
-  if(u64(g+y+24)||u64(g+y+32)||u32(g+x+24)>0||u32(g+x+28)>1)return SD(0);
+  uint64_t params=u64(g+y+24);
+  /* Free-block accounting and other sort keys are outside this adapter. */
+  if(u64(g+y+32)||u32(g+x+24)>0||u32(g+x+28)>1||(params&&cap&&!valid(s,params,(uint64_t)cap*1328)))return SD(0);
+  if((int32_t)user<0 || u64(g+x+8))return SD(0);
   char filter[32]="";if(pattern&&!text(g,s,pattern,filter,sizeof filter))return SD(0);
-  char parent[640];snprintf(parent,sizeof parent,"%s/%u",root,user);if(!checked_chain(parent,1))return sd_error();DIR*d=opendir(parent);if(!d){if(errno!=ENOENT)return sd_error();put32(g+y,0);put32(g+y+20,0);return 0;}
-  uint32_t hits=0,set=0;struct dirent*e;while((e=readdir(d))){if(!component(e->d_name))continue;if(*filter && !match(e->d_name,filter))continue;char p[1024];snprintf(p,sizeof p,"%s/%s",parent,e->d_name);struct stat st;if(safe_stat(p,&st)||!S_ISDIR(st.st_mode))continue;if(set<cap){memset(g+dst+32*set,0,32);memcpy(g+dst+32*set,e->d_name,strlen(e->d_name));++set;}++hits;}closedir(d);put32(g+y,hits);put32(g+y+20,set);return 0;
+  for(char*p=filter;*p;p++)if(*p>='A'&&*p<='Z')*p+=32;
+  char parent[640];snprintf(parent,sizeof parent,"%s/%u",root,user);if(!checked_chain(parent,1))return sd_error();
+  struct dirent**list=NULL;int entries=scandir(parent,&list,NULL,alphasort);
+  if(entries<0){if(errno!=ENOENT)return sd_error();put32(g+y,0);put32(g+y+20,0);return 0;}
+  uint32_t hits=0,set=0,error=0;unsigned order=u32(g+x+28);
+  for(int rank=0;rank<entries;rank++){
+   const char*name=list[order?entries-1-rank:rank]->d_name;
+   if(!component(name)||!strncmp(name,"sce_",4))continue;
+   char lower[32];strcpy(lower,name);for(char*p=lower;*p;p++)if(*p>='A'&&*p<='Z')*p+=32;
+   if(*filter&&!match(lower,filter))continue;
+   char file[1024];snprintf(file,sizeof file,"%s/%s/sce_sys/param.sfo",parent,name);
+   if(!checked_chain(file,1)){error=sd_error();break;}
+   int fd=open(file,O_RDONLY
+#ifndef __SWITCH__
+    |O_NOFOLLOW
+#endif
+   );if(fd<0){if(errno==ENOENT)continue;error=sd_error();break;}
+   uint8_t*data=NULL;size_t length=0;int64_t mtime=0;int r=read_fd(fd,&data,&length,1024*1024,&mtime),saved=errno;if(close(fd)&&!r){r=-1;saved=errno;}
+   if(r){free(data);errno=saved;error=sd_error();break;}
+   if(sd_psf_validate(data,length)){free(data);error=SD(15);break;}
+   if(set<cap){
+    if(params&&sd_psf_get(data,length,0,g+params+1328ull*set,1328,NULL,mtime)){free(data);error=SD(15);break;}
+    memset(g+dst+32ull*set,0,32);memcpy(g+dst+32ull*set,name,strlen(name));++set;
+   }free(data);++hits;
+  }
+  for(int i=0;i<entries;i++)free(list[i]);free(list);if(error)return error;
+  put32(g+y,hits);put32(g+y+20,set);return 0;
  }
  /* Never report unsupported metadata, backups or cloud work as completed. */
  return SD(11);
@@ -160,6 +294,17 @@ int lift_savedata_dialog_respond(uint32_t button,const char*dir,int canceled){
    char dest[768];snprintf(dest,sizeof dest,"%s/%u/%s",root,(uint32_t)dialog_user,dir);
    struct stat st;int exists=checked_chain(dest,1)&&!safe_stat(dest,&st)&&S_ISDIR(st.st_mode);
    if(!exists && !(dialog_type==1&&dialog_new_item))goto done;
+   if(exists){
+    char psf[1024];snprintf(psf,sizeof psf,"%s/sce_sys/param.sfo",dest);if(!checked_chain(psf,0))goto done;
+    int fd=open(psf,O_RDONLY
+#ifndef __SWITCH__
+     |O_NOFOLLOW
+#endif
+    );if(fd<0)goto done;uint8_t*data=NULL;size_t length=0;int64_t mtime=0;
+    int r=read_fd(fd,&data,&length,1024*1024,&mtime);if(close(fd)&&!r)r=-1;
+    if(r||sd_psf_validate(data,length)){free(data);goto done;}
+    free(dialog_metadata);dialog_metadata=data;dialog_metadata_size=length;dialog_metadata_mtime=mtime;
+   }
    strcpy(selected,dir);
   }
   dialog_result=0;dialog_button=(int)button;
@@ -189,6 +334,7 @@ static uint64_t dialog_call(const char*n,const uint64_t*a,uint8_t*g,uint64_t s){
   if(mode==3 && !u32(g+param))return CD(10);
   if(mode==5 && (u32(g+param)!=0||u32(g+param+16)>2))return CD(10);
   uint64_t newitem=u64(g+items+32);if(newitem&&!valid(s,newitem,56))return CD(10);
+  free(dialog_metadata);dialog_metadata=NULL;dialog_metadata_size=0;
   dialog_mode=mode;dialog_type=type;dialog_user=user;dialog_new_item=newitem!=0;
   dialog_userdata=u64(g+x+112);dialog_result=1;dialog_button=0;dialog_progress=0;selected[0]=0;
   dialog_status=2;return 0;
@@ -196,12 +342,14 @@ static uint64_t dialog_call(const char*n,const uint64_t*a,uint8_t*g,uint64_t s){
  if(EQ("sceSaveDataDialogClose")){if(dialog_status!=2)return CD(11);dialog_result=0;dialog_button=0;dialog_status=3;return 0;}
  if(EQ("sceSaveDataDialogGetResult")){
   if(dialog_status!=3)return CD(5);if(!valid(s,x,72))return CD(13);
-  uint64_t dir=u64(g+x+16);if(dir&&!valid(s,dir,32))return CD(10);
+  uint64_t dir=u64(g+x+16),param=u64(g+x+24);if(dir&&!valid(s,dir,32))return CD(10);
+  if(param&&dialog_metadata&&!valid(s,param,1328))return CD(10);
+  if(param&&dialog_metadata&&sd_psf_get(dialog_metadata,dialog_metadata_size,0,g+param,1328,NULL,dialog_metadata_mtime))return CD(14);
   put32(g+x,dialog_mode);put32(g+x+4,dialog_result);put32(g+x+8,dialog_button);
   if(dir){memset(g+dir,0,32);memcpy(g+dir,selected,strlen(selected));}
   memcpy(g+x+32,&dialog_userdata,8);return 0;
  }
- if(EQ("sceSaveDataDialogTerminate")){if(!dialog_status)return CD(3);dialog_status=0;selected[0]=0;return 0;}
+ if(EQ("sceSaveDataDialogTerminate")){if(!dialog_status)return CD(3);dialog_status=0;selected[0]=0;free(dialog_metadata);dialog_metadata=NULL;dialog_metadata_size=0;return 0;}
  if(EQ("sceSaveDataDialogProgressBarInc")||EQ("sceSaveDataDialogProgressBarSetValue")){
   if(dialog_status!=2)return CD(11);if(dialog_mode!=5)return CD(15);if(x||a[4]>100)return CD(10);
   if(EQ("sceSaveDataDialogProgressBarSetValue"))dialog_progress=(uint32_t)a[4];
@@ -214,7 +362,7 @@ static int dispatch(const char*n,const uint64_t*a,uint8_t*g,uint64_t s,uint64_t*
  if(!strncmp(n,"sceSaveData",11)){*r=save_call(n,a,g,s);return 1;}
  /* T1462: FIOS ABI is unaccredited. No FIOS call reaches kernel error
   * translation or the private kernel descriptor table. Keep legacy dispatch. */
- if(strncmp(n,"sceKernel",9))return 0;
+ if(!(EQ("sceKernelOpen")||EQ("sceKernelRead")||EQ("sceKernelWrite")||EQ("sceKernelClose")||EQ("sceKernelLseek")||EQ("sceKernelFsync")))return 0;
  uint64_t x=a[5],y=a[4],z=a[3];int index=-1;
  if(EQ("sceKernelOpen")){
   char p[1024];int k=path(g,s,x,p);if(!k)return 0;if(k<0){*r=kernel_error();return 1;}
@@ -240,4 +388,4 @@ static int dispatch(const char*n,const uint64_t*a,uint8_t*g,uint64_t s,uint64_t*
  *r=0x8002002d;return 1;
 }
 
-int lift_savedata_hle(const char*n,const uint64_t*a,uint8_t*g,uint64_t s,uint64_t*r){pthread_mutex_lock(&mutex);int handled=dispatch(n,a,g,s,r);pthread_mutex_unlock(&mutex);return handled;}
+int lift_savedata_hle(const char*n,const uint64_t*a,uint8_t*g,uint64_t s,uint64_t*r){if(!n||!a||!g||!r)return 0;pthread_mutex_lock(&mutex);int handled=dispatch(n,a,g,s,r);pthread_mutex_unlock(&mutex);return handled;}
