@@ -13,7 +13,10 @@ def main():
   old=subprocess.check_output([PREFIX+'ar','p',str(BASE/'libshadps4_videocore_sw2.a'),m]);new=subprocess.check_output([PREFIX+'ar','p',str(a.stage/'libshadps4_videocore_sw2.a'),m]);(unchanged if old==new else changed).append(m)
  assert sorted(changed)==sorted(r['member'] for r in native['objects'])
  for n in ['libshadps4_videocore_sw2.a','native-receipt.json']:shutil.copyfile(a.stage/n,o/n)
- shutil.copytree(a.stage/'source',o/'source');shutil.copytree(BASE/'configs',o/'configs')
+ shutil.copytree(a.stage/'source',o/'source')
+ #116 captures the natural crash: never inherit115's A+B ON bank preset.
+ cfg=o/'configs'/'off';cfg.mkdir(parents=True)
+ for name in ['me1-115-a.cfg','me1-115-b.cfg','me1-imported-snapshot.cfg']:(cfg/name).write_bytes(b'0\n')
  shutil.copytree(HERE,o/'recipe',ignore=shutil.ignore_patterns('__pycache__'))
  shutil.copytree(a.controls,o/'controls',ignore=shutil.ignore_patterns('*.o','*.d'))
  shutil.copyfile(a.checks/'receipt.json',o/'checks-receipt.json')
@@ -30,7 +33,7 @@ def main():
  (o/'source-delta-from115.patch').write_text(''.join(delta))
  recipe=dict(task='T1320 (caja negra ligera)',candidate=116,commit=a.commit,status='BLOCKED: REAL BINK PLAYBACK CLOSE HOOK UNRESOLVED; DO NOT COMPOSE OR DEPLOY',
   archive='libshadps4_videocore_sw2.a',archive_sha256=native['archive_sha256'],base115_archive_sha256=EXPECTED,changed=changed,unchanged=unchanged,
-  reference='reference115-compose-recipe.json',config='A/B independent and frozen; default OFF, copy OFF, no D; robustness2 and liverpool members byte-identical to sealed115',
+  reference='reference115-compose-recipe.json',config='REQUIRED116: configs/off; A=0 B=0 copy=0, independent and frozen; replace all three console files on delivery, restart and verify actual logs with recipe/activation.py --run; no D; robustness2 and liverpool members byte-identical to sealed115',
   hooks=['Rasterizer::DispatchDirect before vkCmdDispatch','Rasterizer::DispatchIndirect before vkCmdDispatchIndirect','Scheduler submit DeviceLost','MasterSemaphore wait/counter DeviceLost','UniqueBuffer creation/destruction, imported Buffer creation, StreamBuffer successful Map, BufferCache retirement/destruction','UniqueImage creation/destruction, ImageView creation/destruction, TextureCache retirement'],
   missing_hook='fios_hclose -> t537_bink_handle(h,0) found in corrected111 producer; this is file lifetime, NOT established decoder/playback close. No surrogate playback hook installed.',
   capture=dict(rows=512,event_rows=512,max_bindings=256,push_bytes=256,format='header text + ring header <4Q> + records <kind Q,size Q,payload> + footer <kind|0x80000000,0,busy,dropped>',
