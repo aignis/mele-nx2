@@ -41,7 +41,7 @@ rep=cpu['replacements'];assert len(rep)==1 and sha(args.cpu_object)==rep[0]['sha
 assert args.cpu_object.is_file() and args.cpu_object.name=='code_111.o';assert str(args.cpu_object.resolve()).startswith(str(C.resolve())+'/')
 corpus=dict(i['corpus']);old=next(p for p in corpus if p.endswith('/code_111.o'));del corpus[old];corpus[str(args.cpu_object)]=sha(args.cpu_object)
 rsp=O/'corpus.rsp';rsp.write_text('\n'.join(str(args.cpu_object) if p==old else p for p in i['corpus'])+'\n')
-link=read(B/'link-command.json');cmd=[x.replace('125-indirect-savedata-ME1',T) for x in link['command']];cmd=[('SWITCH_CORPUS_RSP='+str(rsp)) if x.startswith('SWITCH_CORPUS_RSP=') else x for x in cmd];env=os.environ.copy();env.update(link['env']);dump('link-command.json',dict(command=cmd,env=link['env'],cwd=str(SW)))
+link=read(B/'link-command.json');cmd=[x.replace('125-indirect-savedata-ME1',T) for x in link['command']];cmd=[('SWITCH_CORPUS_RSP='+str(rsp)) if x.startswith('SWITCH_CORPUS_RSP=') else x for x in cmd];env=os.environ.copy();env.update(link['env']);env['T1503_CORPUS_RECEIPT']=str(C/'receipt.json');link['env']['T1503_CORPUS_RECEIPT']=str(C/'receipt.json');dump('link-command.json',dict(command=cmd,env=link['env'],cwd=str(SW)))
 with (O/'run-link.log').open('w') as f:subprocess.run(cmd,cwd=SW,env=env,stdout=f,stderr=subprocess.STDOUT,check=True)
 assert objects=={p.name:sha(p) for p in BUILD.glob('*.o')}
 for p in (SW/(T+'.nro'),BUILD/(T+'-nx2.elf'),BUILD/(T+'.map')):shutil.copy2(p,O/p.name)
