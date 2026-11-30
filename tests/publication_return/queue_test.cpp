@@ -79,6 +79,8 @@ int main() {
     {
         T1259::enabled=false; Scheduler s;unsigned flushes{};
         T1259::AfterPublication(s,[&]{++flushes;});check(flushes==1 && s.queue.empty());
+        T1259::PostPublication(s,[&]{++flushes;},[]{});
+        check(flushes==2 && s.queue.size()==1); // original publication, no witness
         T1259::enabled=true;
     }
     // Never release the witness: explicit fatal route with no success return.
