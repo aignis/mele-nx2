@@ -38,6 +38,20 @@ if os.environ.get('T1503_CORPUS_RECEIPT'):
  object_path=Path(os.environ['T1503_CORPUS_RECEIPT']).parent/item['path']
  assert hashlib.sha256(object_path.read_bytes()).hexdigest()==item['sha256']
  expected['code_111.o']=item['sha256']
+# T1516 permits only the accepted code_008 delta over the exact126 corpus.
+if os.environ.get('T1516_CORPUS_RECEIPT'):
+ rp=Path(os.environ['T1516_CORPUS_RECEIPT']);receipt=json.loads(rp.read_text())
+ assert receipt['ready'] is True and receipt['commit']=='dbf62b5c2a9492767030f44247607f5a8c5bcb3a'
+ assert receipt['reference_nro']['sha256']=='4f1335ba0b8b05d2e8317d4277d25360e8166c20af6ec6164199423d470a8180'
+ assert receipt['runtime_changed'] is False and receipt['global_dispatch_changed'] is False
+ assert receipt['qemu']['status']=='PASS' and receipt['qemu']['cases']==64 and not receipt['qemu']['failures']
+ assert expected['code_111.o']=='9f8de0b859a5d78015cdd623e89717ae9c331e6796de45d909bfaa86b43a5a08'
+ assert len(receipt['replacements'])==1
+ item=receipt['replacements'][0]
+ assert item['path']=='objects/code_008.o' and expected['code_008.o']==item['reference_sha256']
+ assert item['sha256']=='6aea01cab1b75f1c43e7f4d02921c64e4c61c7c603b87498303271fc40e575bc'
+ assert hashlib.sha256((rp.parent/item['path']).read_bytes()).hexdigest()==item['sha256']
+ expected['code_008.o']=item['sha256']
 paths=[Path(x) for x in shlex.split(Path(sys.argv[1]).read_text())]
 assert len(paths)==len(expected)==466 and len({x.name for x in paths})==466,'corpus count/duplicates'
 for p in paths:
