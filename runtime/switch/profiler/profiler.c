@@ -7,6 +7,7 @@ typedef struct {
  void *key;
  uint64_t generation,thread,coverage,overflows;
  unsigned depth,hle,armed,active;
+ uint64_t shim,site,obs_depth,lifetime,route,wait_kind,wait_depth,wait_hle;
  PfFailure failure;
  Frame stack[PF_DEPTH];
 } Fiber;
@@ -42,7 +43,7 @@ int pf_activate(void *id,uint64_t thread) {
   /* A rejected contender cannot invalidate the active owner's stack. */
   if(f->active){result=PF_BIND_CONFLICT;existing=f->thread;unlock(&f->lock);break;}
   if(f->thread && f->thread!=thread){
-   f->generation++;f->depth=f->hle=f->armed=0;f->coverage=PF_UNROOTED;
+   f->generation++;f->depth=f->hle=f->armed=0;f->obs_depth=f->wait_depth=0;f->coverage=PF_UNROOTED;
   }
   f->active=1;f->thread=thread;current=f;result=PF_BIND_OK;unlock(&f->lock);break;
  }
@@ -60,7 +61,7 @@ void pf_reset(void *id) {
  lock(&registry);
  for(unsigned i=0;i<PF_FIBERS;i++)if(fibers[i].key==id){
   Fiber *f=&fibers[i];lock(&f->lock);
-  f->generation++;f->depth=f->hle=f->armed=0;f->coverage=PF_UNROOTED;
+  f->generation++;f->depth=f->hle=f->armed=0;f->obs_depth=f->wait_depth=0;f->coverage=PF_UNROOTED;
   unlock(&f->lock);break;
  }
  unlock(&registry);
@@ -72,7 +73,7 @@ void pf_event(unsigned kind,uint64_t fn,uintptr_t sp) {
  if(kind==PF_ROOT){
   f->depth=f->hle=0;f->armed=1;f->coverage=PF_UNROOTED;goto out;
  }
- if(kind==PF_END){f->depth=f->hle=f->armed=0;f->coverage=PF_INACTIVE;goto out;}
+ if(kind==PF_END){f->depth=f->hle=f->armed=0;f->obs_depth=f->wait_depth=0;f->coverage=PF_INACTIVE;goto out;}
  if(kind==PF_UNKNOWN){f->armed=0;f->coverage=PF_EXIT;goto out;}
  if(kind==PF_CALLBACK){
   if(f->coverage==PF_VALID && f->depth && f->hle>f->stack[f->depth-1].hle)f->armed=2;
@@ -126,6 +127,23 @@ out:
  }
  unlock(&f->lock);
 }
+void pf_hle_publish(int slot,uint64_t shim,uint64_t site,uint64_t depth,uint64_t lifetime,uint64_t route) {
+ (void)slot;
+ if(!enabled || !current)return;
+ Fiber*f=current;lock(&f->lock);
+ if(f->active && f->thread==owner){f->shim=shim;f->site=site;f->obs_depth=depth;f->lifetime=lifetime;f->route=route;}
+ unlock(&f->lock);
+}
+void pf_wait_publish(unsigned kind,int active) {
+ if(kind>=5)return;
+ if(!enabled || !current)return;
+ Fiber*f=current;lock(&f->lock);
+ if(f->active && f->thread==owner){
+  if(active){if(!f->wait_depth){f->wait_kind=kind;f->wait_hle=f->hle;}f->wait_depth++;}
+  else if(f->wait_depth)f->wait_depth--;
+ }
+ unlock(&f->lock);
+}
 void pf_sample_thread(uint64_t ns,uint64_t thread) {
  if(!enabled)return;
  /* One sampler, preallocated append-only buffer. Failed try-lock means no attribution. */
@@ -140,6 +158,11 @@ void pf_sample_thread(uint64_t ns,uint64_t thread) {
    s.coverage=f->active?f->coverage:PF_INACTIVE;
    if(s.coverage==PF_VALID && (!f->depth || f->hle!=f->stack[f->depth-1].hle))s.coverage=PF_HLE;
    if(s.coverage==PF_VALID)s.function=f->stack[f->depth-1].fn;
+   if(s.coverage==PF_HLE && f->obs_depth==f->hle && f->obs_depth && f->shim){
+    s.shim=f->shim;s.site=f->site;s.hle_depth=f->obs_depth;
+    s.hle_lifetime=f->lifetime;s.hle_route=f->route;s.hle_known=1;
+    if(f->wait_depth && f->wait_hle==f->hle){s.wait_known=1;s.wait_kind=f->wait_kind;}
+   }
    unlock(&f->lock);
   }
   size_t n=__atomic_load_n(&written,__ATOMIC_RELAXED);

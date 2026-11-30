@@ -1,17 +1,21 @@
 #include "capture.h"
 #include <string.h>
 #include <limits.h>
-_Static_assert(sizeof(PfSample)==72,"wire ABI");
-_Static_assert(sizeof(PcMeta)==18*8,"metadata ABI");
+_Static_assert(sizeof(PfSample)==136,"wire ABI");
+_Static_assert(sizeof(PcMeta)==20*8,"metadata ABI");
 int pc_configure(PfCapture*c,int on,uint64_t delay,uint64_t duration){
  if(c->frozen || (on!=0&&on!=1) || duration<30*PF_SECOND || duration>3600*PF_SECOND || delay>3600*PF_SECOND)return -1;
  if(pf_configure(on))return -1;
  memset(c,0,sizeof(*c));c->frozen=1;
- c->meta=(PcMeta){.magic=0x32314650,.version=2,.record_size=72,.depth=PF_DEPTH,.capacity=PF_RECORDS,.hz=PF_HZ,.start_ns=delay,.duration_ns=duration,.state=on?PC_ARMED:PC_OFF};return 0;
+ c->meta=(PcMeta){.magic=0x32314650,.version=3,.record_size=136,.depth=PF_DEPTH,.capacity=PF_RECORDS,.hz=PF_HZ,.start_ns=delay,.duration_ns=duration,.state=on?PC_ARMED:PC_OFF};return 0;
 }
 int pc_bind(PfCapture*c,uint64_t owner,uint64_t ns){
  if(!c->frozen || !owner || c->meta.owner || UINT64_MAX-ns<c->meta.start_ns || UINT64_MAX-ns-c->meta.start_ns<c->meta.duration_ns)return -1;
- c->meta.owner=owner;c->meta.guest_ns=ns;c->meta.start_ns+=ns;c->next=c->meta.start_ns;return 0;
+ c->meta.owner=owner;c->meta.guest_ns=ns;c->meta.start_ns=0;c->next=UINT64_MAX;return 0;
+}
+int pc_mark(PfCapture*c,uint64_t ns){
+ if(!c->meta.owner || c->meta.state!=PC_ARMED || c->finished || c->meta.start_ns || ns<c->meta.guest_ns || !ns || UINT64_MAX-ns<c->meta.duration_ns)return -1;
+ c->meta.start_ns=ns;c->next=ns;return 0;
 }
 void pc_finish(PfCapture*c,uint64_t now,unsigned reason){
  if(c->finished || c->meta.state==PC_OFF)return;
@@ -21,7 +25,7 @@ void pc_finish(PfCapture*c,uint64_t now,unsigned reason){
  if(c->meta.lost&&!reason)c->meta.reason=PC_LIMIT;
 }
 void pc_tick(PfCapture*c,uint64_t now){
- if(c->finished || c->meta.state==PC_OFF || !c->meta.owner || now<c->next)return;
+ if(c->finished || c->meta.state==PC_OFF || !c->meta.owner || !c->meta.start_ns || now<c->next)return;
  if(now>=c->meta.start_ns+c->meta.duration_ns){pc_finish(c,now,PC_NORMAL);return;}
  if(!c->meta.actual_start_ns)c->meta.actual_start_ns=now;
  c->meta.state=PC_RUNNING;
@@ -33,7 +37,7 @@ int pc_drain(PfCapture*c,PcSink sink,void*ctx){
  while(c->persisted<n){size_t count=n-c->persisted;if(count>64)count=64;
   /* Framing permits recovery of whole records after an interrupted write.
    * A block is committed only with its trailing marker. No retry after error. */
-  uint64_t h[]={0x424b4650,c->persisted,count,72};uint64_t end=0x454e4650;
+  uint64_t h[]={0x424b4650,c->persisted,count,sizeof(PfSample)};uint64_t end=0x454e4650;
   if(!sink(h,sizeof h,ctx)||!sink(s+c->persisted,count*sizeof(*s),ctx)||!sink(&end,sizeof end,ctx))return 0;
   c->persisted+=count;
  }
