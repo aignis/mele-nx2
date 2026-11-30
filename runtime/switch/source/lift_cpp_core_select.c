@@ -6,6 +6,7 @@
 #include <errno.h>
 /* Published before guest thread creation and never changed afterwards. */
 unsigned lift_cpp_core_enabled;
+unsigned lift_cpp_prefix_enabled;
 unsigned lift_cpp_access_mode;
 /* Horizon has no capability query wired here. RCPC is deliberately unavailable;
  * its requested mode becomes baseline ARMv8 acquire/release, never guessed. */
@@ -34,6 +35,8 @@ int lift_cpp_core_parse(const char *s,unsigned long n){
  if(n && s[n-1]=='\n')--n;
  if(n==5 && !memcmp(s,"arm64",5))return 0;
  if(n==3 && !memcmp(s,"cpp",3))return 1;
+ if(n==6 && !memcmp(s,"prefix",6))return 2;
+ if(n==10 && !memcmp(s,"cpp-prefix",10))return 3;
  return -1;
 }
 void lift_cpp_core_boot(void){
@@ -45,7 +48,8 @@ void lift_cpp_core_boot(void){
   selected=bad?-1:lift_cpp_core_parse(b,n);
   if(selected<0){error=EINVAL;selected=0;}
  }else if(errno!=ENOENT)error=errno;
- lift_cpp_core_enabled=(unsigned)selected;access_boot();frozen=1;
- printf("CPU_CORE T1122 applied=%s frozen=1 instrumentation=independent path=%s errno=%d restart_required=1\n",selected?"cpp":"arm64",path,error);
+ lift_cpp_core_enabled=(unsigned)selected&1;lift_cpp_prefix_enabled=((unsigned)selected>>1)&1;access_boot();frozen=1;
+ printf("CPU_REGIONS T1174 mask=%u core=%u prefix=%u frozen=1 restart_required=1\n",(unsigned)selected,lift_cpp_core_enabled,lift_cpp_prefix_enabled);
+ printf("CPU_CORE T1122 applied=%s frozen=1 instrumentation=independent path=%s errno=%d restart_required=1\n",lift_cpp_core_enabled?"cpp":"arm64",path,error);
  fflush(stdout);
 }

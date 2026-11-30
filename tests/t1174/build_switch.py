@@ -4,6 +4,7 @@ import argparse,hashlib,json,subprocess,shutil
 R=Path(__file__).resolve().parents[2];S=R/'runtime/switch/source'
 p=argparse.ArgumentParser();p.add_argument('--output',required=True);a=p.parse_args();O=Path(a.output).resolve();O.mkdir(parents=True,exist_ok=False)
 assert shutil.disk_usage('/mnt/c').free>=20_000_000_000
+subprocess.run(['python3',str(R/'tests/t1174/generate_batch.py'),'--out',str(O/'generation')],check=True)
 P=Path('/mnt/v/masseffect/me1-sw2/out/t1117/inputs')
 receipt=json.loads((P/'receipt.json').read_text())
 source_inputs={str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in S.glob('lift_cpp*') if p.is_file()}
@@ -17,7 +18,14 @@ def gate(adapter,skip):
 s=source.read_text();assert s.count(entry)==1
 patched=s.replace(entry,gate('lift_cpp_core_guest_entry','L_t1122_original')+entry)
 (O/'code_125.s').write_text(patched)
-assert patched.replace(gate('lift_cpp_core_guest_entry','L_t1122_original'),'')==s
+prefix_entry='L_fn_0x604f60_loc_0x604f7c:';prefix_end='L_fn_0x604f60_loc_0x604f9e'
+prefix_gate=gate('lift_cpp_prefix_guest_entry','L_t1174_prefix_original').replace(end,prefix_end).replace('lift_cpp_core_enabled','lift_cpp_prefix_enabled')
+assert patched.count(prefix_entry)==1
+patched=patched.replace(prefix_entry,prefix_gate+prefix_entry)
+assert prefix_end+':' not in s
+patched=patched.replace('    // 0x604f9e:',prefix_end+':\n    // 0x604f9e:',1)
+(O/'code_125.s').write_text(patched)
+assert patched.replace(gate('lift_cpp_core_guest_entry','L_t1122_original'),'').replace(prefix_gate,'').replace(prefix_end+':\n','')==s
 for n in ['fixtures.hpp','data-manifest.json']:shutil.copyfile(P/n,O/n)
 shutil.copytree(P/'romfs',O/'romfs')
 D=O/'switch';D.mkdir();dk='/opt/devkitpro/devkitA64/bin/aarch64-none-elf-'
@@ -29,8 +37,10 @@ flags=['-mcpu=cortex-a78c+crypto','-mtp=soft','-fPIE','-O3','-fno-exceptions','-
 run([dk+'g++']+flags+['-c',str(S/'lift_cpp_core.cpp'),'-o',str(D/'f_core.o')])
 run([dk+'gcc','-mcpu=cortex-a78c+crypto','-mtp=soft','-fPIE','-O2','-D__SWITCH__','-isystem','/opt/devkitpro/libounce/include','-Wall','-Wextra','-Werror','-c',str(S/'lift_cpp_core_select.c'),'-o',str(D/'select.o')])
 run([dk+'as','-march=armv8.4-a',str(S/'lift_cpp_core_adapter.S'),'-o',str(D/'f_adapter.o')])
+run([dk+'g++']+flags+['-c',str(S/'lift_cpp_prefix.cpp'),'-o',str(D/'prefix_core.o')])
+run([dk+'as','-march=armv8.4-a',str(S/'lift_cpp_prefix_adapter.S'),'-o',str(D/'prefix_adapter.o')])
 run([dk+'as','-march=armv8.4-a',str(O/'code_125.s'),'-o',str(D/'code_125.o')])
-run([dk+'ar','rcsD',str(D/'libt1122_cpp.a')]+[str(D/n) for n in ['f_core.o','f_adapter.o','select.o']])
+run([dk+'ar','rcsD',str(D/'libt1122_cpp.a')]+[str(D/n) for n in ['f_core.o','f_adapter.o','select.o','prefix_core.o','prefix_adapter.o']])
 for v in ['v','f']:
  replay=(P/(v+'_replay.s')).read_text()
  old='native_entry:\nbl t1111_'+v+'_guest_entry\nb '+end
@@ -70,5 +80,5 @@ for n,src in [('probe',O/'probe.cpp'),('main',R/'tests/t1111/main.cpp')]:
 objects=linux+[D/(v+'_'+n+'.o') for v in ['v','f'] for n in ['core','adapter','replay']]
 run(cc+['-static']+[str(x) for x in objects]+['-o',str(O/'replay.elf')])
 assert all(hashlib.sha256(Path(p).read_bytes()).hexdigest()==h for p,h in source_inputs.items())
-result=dict(source_inputs=source_inputs,parent=receipt['commit'],source_sha256=manifest['source_sha256'],commands=commands,production_objects={n:hashlib.sha256((D/n).read_bytes()).hexdigest() for n in ['f_core.o','f_adapter.o','select.o','code_125.o','libt1122_cpp.a']},selector='Core arm64/cpp and access dmb/acquire/rcpc independent; both frozen before guest. Horizon rcpc degrades to acquire because capability is unavailable. DMB remains default; exact ARM64 is default.',integration='Replace only code_125.o; link libt1122_cpp.a; recompile runtime_lift.c with boot call. E2 composition only from integration/me1.',limitations='No whole-game performance assertion; pending NRO review and physical 10-minute scene test')
+result=dict(source_inputs=source_inputs,parent=receipt['commit'],source_sha256=manifest['source_sha256'],commands=commands,production_objects={n:hashlib.sha256((D/n).read_bytes()).hexdigest() for n in ['f_core.o','f_adapter.o','select.o','prefix_core.o','prefix_adapter.o','code_125.o','libt1122_cpp.a']},selector='Core arm64/cpp and access dmb/acquire/rcpc independent; both frozen before guest. Horizon rcpc degrades to acquire because capability is unavailable. DMB remains default; exact ARM64 is default.',integration='Replace only code_125.o; link libt1122_cpp.a; recompile runtime_lift.c with boot call. E2 composition only from integration/me1.',limitations='No whole-game performance assertion; pending NRO review and physical 10-minute scene test')
 (O/'build.json').write_text(json.dumps(result,indent=2));print('BUILD PASS',O)

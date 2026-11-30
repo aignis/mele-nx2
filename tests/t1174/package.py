@@ -3,6 +3,7 @@ import argparse,hashlib,json,shutil,subprocess
 R=Path(__file__).resolve().parents[2];W=Path('/mnt/v/masseffect/me1-sw2/out/t1174')
 p=argparse.ArgumentParser();p.add_argument('--switch',type=Path,required=True);p.add_argument('--replay',type=Path,required=True);p.add_argument('--inventory',type=Path,required=True);p.add_argument('--selector',type=Path,required=True);a=p.parse_args()
 assert not subprocess.check_output(['git','-C',str(R),'status','--porcelain'],text=True).strip()
+legacy=json.loads((W/'build.json').read_text())['inputs'];key=next(k for k in legacy if k.endswith('/runtime/switch/source/lift_cpp_core.cpp'));assert hashlib.sha256((R/'runtime/switch/source/lift_cpp_core.cpp').read_bytes()).hexdigest()==legacy[key],'Historical batch1 timings do not cover current source; use package_batch2.py'
 commit=subprocess.check_output(['git','-C',str(R),'rev-parse','HEAD'],text=True).strip();O=W/commit[:8];raw=list(W.iterdir());O.mkdir(exist_ok=False)
 assert shutil.disk_usage('/mnt/c').free>20_000_000_000
 for entry in raw:

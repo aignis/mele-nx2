@@ -7,7 +7,7 @@
 #include <errno.h>
 #include <pthread.h>
 extern unsigned lift_cpp_core_enabled;
-static const char *core,*access;static unsigned opens,expected_core,expected_access;
+static const char *core,*access;static unsigned opens,expected_core,expected_access,expected_prefix;
 FILE *__wrap_fopen(const char*path,const char*mode){
  assert(!strcmp(mode,"rb"));++opens;
  const char*v=!strcmp(path,"sdmc:/me1/cpu-core.txt")?core:access;
@@ -19,9 +19,9 @@ FILE *__wrap_fopen(const char*path,const char*mode){
  else assert(fwrite(v,1,strlen(v),f)==strlen(v));
  rewind(f);return f;
 }
-static void*reader(void*p){(void)p;for(unsigned n=0;n<100000;n++){assert(lift_cpp_core_enabled==expected_core);assert(lift_cpp_access_mode==expected_access);}return NULL;}
+static void*reader(void*p){(void)p;for(unsigned n=0;n<100000;n++){assert(lift_cpp_core_enabled==expected_core);assert(lift_cpp_access_mode==expected_access);assert(lift_cpp_prefix_enabled==expected_prefix);}return NULL;}
 int main(int argc,char**argv){
- assert(argc==5);core=argv[1];access=argv[2];expected_core=atoi(argv[3]);expected_access=atoi(argv[4]);
+ assert(argc==5);core=argv[1];access=argv[2];expected_core=atoi(argv[3]);expected_access=atoi(argv[4]);expected_prefix=!strcmp(core,"prefix")||!strcmp(core,"cpp-prefix");
  assert(!lift_cpp_core_enabled&&!lift_cpp_access_mode);lift_cpp_core_boot();
  assert(lift_cpp_core_enabled==expected_core&&lift_cpp_access_mode==expected_access&&opens==2);
  core="cpp";access="rcpc";lift_cpp_core_boot();assert(opens==2);

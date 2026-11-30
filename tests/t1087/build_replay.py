@@ -3,6 +3,9 @@ import json,subprocess,shutil,sys,re
 R=Path(__file__).resolve().parents[2];O=R/'out/replay';O.mkdir(exist_ok=True)
 subprocess.run(['python3',str(R/'tests/t1087/emit.py'),'/mnt/v/masseffect/me1-sw2/out/t1087/cfg.json',str(O)],check=True)
 shutil.copyfile(R/'tests/t1087/model.h',O/'model.h')
+# Updated emitter defaults to the validated scalar memory model,not memcpy.
+for header in ['lift_cpp_core_model.h','lift_cpp_ordered_access.h']:shutil.copyfile(R/'runtime/switch/source'/header,O/header)
+with (O/'core.cpp').open('a') as f:f.write('\nextern \"C\" { unsigned lift_cpp_access_mode=0; extern const unsigned lift_cpp_rcpc_available=0; }\n')
 s=Path('/home/icasula/me1-permanent/switch-two-core-corpus/b1/sources/code_125.s').read_text();a=s.index('L_fn_0x604f60_loc_0x605120:');b=s.index('L_fn_0x604f60_loc_0x6053af:',a);core=s[a:b]
 save=['sub sp,sp,#768']+[f'stp x{i},x{i+1},[sp,#{i*8}]' for i in range(0,30,2)]+['str x30,[sp,#240]','mrs x9,nzcv','str x9,[sp,#248]']+[f'stp q{i},q{i+1},[sp,#{256+i*16}]' for i in range(0,32,2)]
 restore=[f'ldp q{i},q{i+1},[sp,#{256+i*16}]' for i in range(0,32,2)]+['ldr x9,[sp,#248]','msr nzcv,x9','ldr x30,[sp,#240]']+[f'ldp x{i},x{i+1},[sp,#{i*8}]' for i in range(0,30,2)]+['add sp,sp,#768']
