@@ -66,7 +66,9 @@ def main():
   tests='checks-receipt.json; actual headers, host ASan/UBSan, wraparound, concurrent publishers/readers, immutable descriptor copies, zero dispatch allocations and writes, fsync and SIGKILL persistence',
   pending=['single review of whole delta and final integration/me1 clean link','Horizon SD and cost/performance >=25 FPS through loader2/cartela','accredit actual loader2 time covered by512 dispatches'])
  (o/'compose-recipe.json').write_text(json.dumps(recipe,indent=2)+'\n')
+ from activation import prepare
+ prepare(o/'activation',a.stage/'source')
  manifest={str(p.relative_to(o)):dict(bytes=p.stat().st_size,sha256=sha(p)) for p in sorted(o.rglob('*')) if p.is_file()}
  (o/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n');assert all(sha(o/k)==v['sha256'] for k,v in manifest.items())
- print('PASS preserved blocked116 package',len(manifest),'files',len(changed),'changed',len(unchanged),'unchanged',native['archive_sha256'])
+ print('PASS final116 package',len(manifest),'files',len(changed),'changed',len(unchanged),'unchanged',native['archive_sha256'])
 if __name__=='__main__':main()

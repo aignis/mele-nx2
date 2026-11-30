@@ -54,12 +54,12 @@ int main(int argc,char** argv) {
  (check/'result.log').write_text(result.stdout+result.stderr)
  for n in NAMES:(check/n).write_bytes(b'0\n')
  assert all((cfg/n).read_bytes()==b'0\n' for n in NAMES)
- receipt=dict(task='T1320 (caja negra ligera)',status='PREPARED ONLY; NO FTP; CANDIDATE BLOCKED ON REAL BINK HOOK',
+ receipt=dict(task='T1327 (caja negra ligera)',status='PREPARED ONLY; NO FTP; USE WITH COMPLETE116 AFTER SINGLE REVIEW',
   archive_sha256=sha(source.parent/'libshadps4_videocore_sw2.a'),files={n:dict(bytes=2,sha256=sha(cfg/n),remote='/switch/'+n) for n in NAMES},
   requested=dict(A=0,B=0,copy=0,blackbox='enabled',robustness2='unchanged'),
   freeze_check='PASS production headers, overwrite to ON and refreeze stays OFF; blackbox still records',
   source_headers={n:sha(check/n) for n in ['candidate115.h','journal115.h','t1285_snapshot.h','blackbox116.h','capture116.h']},
-  delivery=['Wait for complete116 and single review; no incomplete composition.',
+  delivery=['Use complete116 and single review; decoder hook deferred by T1327, file-close event only.',
    'Replace ALL THREE remote /switch configuration files with configs/*.cfg. Existing115 files may remain ON until delivery.',
    'Verify remote contents are exactly bytes 30 0a; SIZE alone does not establish OFF.',
    'Restart before guest; frozen options require restart.',
