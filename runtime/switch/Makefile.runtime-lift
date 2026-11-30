@@ -391,3 +391,7 @@ OVERLAY_LIBPATHS := -L/mnt/v/masseffect/me1-sw2/out/121-memory-recovery-prepared
 LDFLAGS += -Wl,--wrap=abort,--wrap=_Z16assert_fail_implv,--wrap=_Z16unreachable_implv,--wrap=__assert_func
 
 LIBS := -Wl,--undefined=_Unwind_RaiseException /mnt/v/masseffect/me1-sw2/out/t1417-unwinder-nosve/libgcc.a $(LIBS)
+
+# T1454: permanent journal objects precede static libraries; keep exact 122 flags.
+OFILES += lift_terminal_record.o lift_terminal_exit.o
+LDFLAGS += -Wl,--wrap=exit,--wrap=_exit,--wrap=svcBreak
