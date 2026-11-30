@@ -42,10 +42,15 @@ def main():
  tail=[l for l in evidence.read_text(errors='replace').splitlines() if 'T33_SUBMIT' in l]
  stamps=[int(re.search(r'tick_ms=(\d+)',l)[1]) for l in tail]
  counts=[int(re.search(r'dispatches=(\d+)',l)[1]) for l in tail]
+ ordered=sorted(tail,key=lambda l:int(re.search(r' seq=(\d+)',l)[1]))
+ sequences=[int(re.search(r' seq=(\d+)',l)[1]) for l in ordered]
+ interior=sum(int(re.search(r'dispatches=(\d+)',l)[1]) for l in ordered[1:])
+ span=max(stamps)-min(stamps)
  coverage=dict(status='NOT ACCREDITED: CANNOT ESTABLISH >=2 SECONDS IN LOADER2; WARN BEFORE ANY UPLOAD',dispatch_capacity=512,
   seconds=None,formula='512 / measured_dispatches_per_second; 2 seconds requires <=256 dispatches/second on average, without bursts exceeding capacity',
   evidence=str(evidence),evidence_sha256=sha(evidence),tail_rows=len(tail),tail_span_ms=max(stamps)-min(stamps),reported_dispatch_counts=sorted(set(counts)),
-  limits='These are submit rows, not dispatch rows. Zero dispatch counts do not establish absence of dispatches. Tail is not independently localized to loader2. FPS is not used to derive dispatch rate. Need actual dispatch sequence and monotonic timestamps over a known loader2 interval; fixed count does not guarantee time coverage.')
+  observed_tail=dict(sequences=[min(sequences),max(sequences)],continuous=all(y==x+1 for x,y in zip(sequences,sequences[1:])),dispatches_excluding_first_boundary=interior,span_ms=span,mean_recorded_dispatches_per_second=interior*1000/span,equivalent_512_seconds_at_tail_mean=512*span/(1000*interior)),
+  limits='Observed tail mean implies about 0.251 seconds per 512, not an exact ring duration. Per-submit counters represent CPU recording, not GPU execution. First submit counter is excluded because its preceding timestamp is unavailable. Tail is not independently localized to loader2, and bursts can shorten coverage. FPS is not used. Need actual dispatch timestamps over a known loader2 interval; >=2 seconds NOT accredited.')
  (o/'coverage.json').write_text(json.dumps(coverage,indent=2)+'\n')
  recipe=dict(task='T1327 (caja negra ligera)',candidate=116,commit=a.commit,status='FINAL JOINT PAYLOAD FOR E2 COMPOSITION; SINGLE REVIEW AND PERFORMANCE/SD VALIDATION PENDING',
   archive='libshadps4_videocore_sw2.a',archive_sha256=native['archive_sha256'],base115_archive_sha256=EXPECTED,changed=changed,unchanged=unchanged,
@@ -56,7 +61,7 @@ def main():
   composition=['Use integration/me1 producer and exact115 runtime/link flags; replace whole videocore library with this sealed archive, not loose candidate objects.',
    'Clean run-link into a new directory; receipt must identify whole archive hash, ELF/map/NRO, check_nro and effective source hook.',
    'Install ALL THREE configs/off files on delivery and verify their contents; restart and run recipe/activation.py --run on collected116 logs.',
-   'Before any upload explicitly disclose that512 dispatches have NO accredited two-second loader2 coverage. Do not infer rate from FPS.',
+   'Before any upload explicitly disclose that 512 dispatches have NO accredited two-second loader2 coverage. Do not infer rate from FPS.',
    'Preserve115 and its package; no CPU/LTO/profiler changes. Required bank >=25 FPS through loader2/cartela remains pending.'],
   capture=dict(rows=512,event_rows=512,max_bindings=256,push_bytes=256,format='header text + ring header <4Q> + records <kind Q,size Q,payload> + footer <kind|0x80000000,0,busy,dropped>',
    dispatch_flags={'1':'binding capacity exceeded','2':'resource generation unknown or parent generation mismatch','4':'registry busy during last-use update','8':'shader BDA page table: dynamic pointees not captured','16':'push data exceeds fixed storage'},
