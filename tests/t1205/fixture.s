@@ -4,7 +4,7 @@ _fn_0x100:
  str x30,[sp,#-16]!
  bl _fn_0x200
  adr x16,_fn_0x300
- blr x16
+ bl _recomp_indirect_call
  bl _fn_0x400
  ldr x30,[sp],#16
  ret
@@ -30,6 +30,13 @@ L_done:
 _fn_0x500:
  str x30,[sp,#-16]!
  bl fixture_escape
+ ldr x30,[sp],#16
+ ret
+.globl _fn_0x600
+_fn_0x600:
+ str x30,[sp,#-16]!
+ adr x16,_fn_0x200
+ blr x16
  ldr x30,[sp],#16
  ret
 .section .note.GNU-stack,"",%progbits

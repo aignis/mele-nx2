@@ -27,3 +27,8 @@ s+=['cmp x0,#0','msr fpsr,x0','ldp x29,x30,[sp],#16','ret','.section .note.GNU-s
 (O/'abi.c').write_text('#include <assert.h>\n#include <string.h>\n#include <stdio.h>\nvoid abi_test(void);void compare(void*a,void*b,unsigned n){assert(!memcmp(a,b,n));}int main(void){abi_test();puts("PASS GPR0-30 SIMD0-31 NZCV FPCR FPSR SP memory and nested bridge");}')
 for name,cmd in [('abi-build.log',['aarch64-linux-gnu-gcc','-static','-O2',str(O/'abi.c'),str(O/'abi.S'),str(P/'bridge.S'),'-o',str(O/'abi')]),('abi-qemu.log',['qemu-aarch64-static',str(O/'abi')])]:
  p=subprocess.run(cmd,capture_output=True,text=True);(O/name).write_text(p.stdout+p.stderr);print(name,p.stdout,p.stderr);assert not p.returncode
+
+(O/'abi-off.S').write_text((O/'abi.S').read_text().replace('pf_enabled: .word 1','pf_enabled: .word 0'))
+for name,cmd in [('abi-off-build.log',['aarch64-linux-gnu-gcc','-static','-O2',str(O/'abi.c'),str(O/'abi-off.S'),str(P/'bridge.S'),'-o',str(O/'abi-off')]),('abi-off-qemu.log',['qemu-aarch64-static',str(O/'abi-off')])]:
+ p=subprocess.run(cmd,capture_output=True,text=True);(O/name).write_text(p.stdout+p.stderr);assert not p.returncode,p.stderr
+print('PASS OFF bridge ABI')

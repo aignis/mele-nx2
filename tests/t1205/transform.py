@@ -6,7 +6,7 @@ def hook(kind,fn):
  return f'    // PF BEGIN\n    stp x29, x30, [sp, #-16]!\n    bl pf_bridge\n    .word {kind}, 0\n    .quad {fn}\n    ldp x29, x30, [sp], #16\n    // PF END\n'
 CERTIFIED_CALLS={"_recomp_guest_context_v2", "_recomp_indirect_call", "lift_spin_yield_asm"}
 def transform(text, certified=()):
- out=[];fn=0;counts=dict(entries=0,returns=0,unknown=0)
+ out=[];fn=0;counts=dict(entries=0,returns=0,unknown=0,tails=0)
  for line in text.splitlines(keepends=True):
   m=ENTRY.fullmatch(line.strip());ins=line.strip().split('//')[0].strip()
   if m:
@@ -16,12 +16,13 @@ def transform(text, certified=()):
   # All unresolved transfers and escapes are invalidated BEFORE execution.
   # Known direct guest tails are validated by entry SP equality.
   tail=re.fullmatch(r'b\s+_fn_0x([0-9a-f]+)',ins)
-  if fn and tail:out.append(hook(9,int(tail[1],16)))
+  if fn and tail:
+   out.append(hook(9,int(tail[1],16)));counts["tails"]+=1
   cross_label=re.search(r'L_fn_0x([0-9a-f]+)_loc_',ins)
   cross_function=bool(cross_label and int(cross_label[1],16)!=fn)
   conditional_external=bool(re.match(r'(?:cbz|cbnz|tbz|tbnz)\s+',ins) and not ins.rsplit(',',1)[-1].strip().startswith('L'))
   unsafe_call=bool(re.match(r'bl\s+',ins) and not re.fullmatch(r'bl\s+_fn_0x[0-9a-f]+',ins) and ins.split()[-1] not in CERTIFIED_CALLS.union(certified))
-  if fn and (cross_function or conditional_external or unsafe_call or (re.match(r'ret\b',ins) and not re.fullmatch(r'ret(?:\s+x30)?',ins)) or re.match(r'(?:eret|brk|hlt|svc)\b',ins) or re.match(r'br\s+',ins) or re.match(r'b(?:\.[a-z]+)?\s+',ins) and not re.match(r'b\s+(?:L\w*|_fn_0x[0-9a-f]+)$',ins) and not re.match(r'b\.[a-z]+\s+L\w+$',ins)):
+  if fn and (cross_function or conditional_external or unsafe_call or re.match(r'blr\s+',ins) or (re.match(r'ret\b',ins) and not re.fullmatch(r'ret(?:\s+x30)?',ins)) or re.match(r'(?:eret|brk|hlt|svc)\b',ins) or re.match(r'br\s+',ins) or re.match(r'b(?:\.[a-z]+)?\s+',ins) and not re.match(r'b\s+(?:L\w*|_fn_0x[0-9a-f]+)$',ins) and not re.match(r'b\.[a-z]+\s+L\w+$',ins)):
    out.append(hook(3,fn));counts['unknown']+=1
   out.append(line)
  result=''.join(out)

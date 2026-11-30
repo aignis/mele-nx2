@@ -22,6 +22,6 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
  for n,e in enumerate(pool.map(one,entries),1):
   results.append(e)
   if n%100==0:print(n,'verified',flush=True)
-(O/'corpus.json').write_text(json.dumps(dict(reference='E2 effective NRO84 source set including four T72 overlays',source_manifest_sha256=sha(manifest),input_manifest=str(manifest),source_to_sealed_object_equivalence='Separate E2 T1210 reassembly gate; not established by insertion/stripping check',objects=results,totals={k:sum(x[k] for x in results) for k in ['entries','returns','unknown']}),indent=2)+'\n')
+(O/'corpus.json').write_text(json.dumps(dict(reference='E2 effective NRO84 source set including four T72 overlays',source_manifest_sha256=sha(manifest),input_manifest=str(manifest),source_to_sealed_object_equivalence='Separate E2 T1210 reassembly gate; not established by insertion/stripping check',objects=results,totals={k:sum(x[k] for x in results) for k in ['entries','returns','unknown','tails']}),indent=2)+'\n')
 (O/'profiler-corpus.rsp').write_text('\n'.join(str(B/Path(e['name']).with_suffix('.o')) for e in results)+'\n')
 print('PASS',len(results),'effective source transformations and Switch objects; unchanged instructions proven by stripping inserted hooks',flush=True)

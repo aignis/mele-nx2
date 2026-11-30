@@ -6,7 +6,7 @@ def run(cmd):
  p=subprocess.run([str(x) for x in cmd],capture_output=True,text=True);assert not p.returncode,(cmd,p.stderr,p.stdout);return p.stdout
 print(run(a+['shell','ps -A | grep -E "lift-host|simpleperf|t1198-guest" || true']),flush=True)
 run(a+['shell','mkdir -p '+remote])
-for name in ['gate','abi']:
+for name in ['gate','abi','abi-off']:
  shutil.copyfile(O/name,D/name);run(a+['push','V:/masseffect/me1-sw2/out/t1205/'+name,remote+'/'+name]);run(a+['shell','chmod 755 '+remote+'/'+name]);s=run(a+['shell',remote+'/'+name]);(O/('thor-'+name+'.log')).write_text(s);print(s.strip(),flush=True)
 for name,fixture in [('bench',O/'fixture.s'),('original',T/'fixture.s')]:
  run(['aarch64-linux-gnu-gcc','-O2','-static','-pthread','-I'+str(P),P/'profiler.c',P/'bridge.S',fixture,T/'fixture_wrapper.S',T/'bench.c','-o',O/name]);shutil.copyfile(O/name,D/name);run(a+['push','V:/masseffect/me1-sw2/out/t1205/'+name,remote+'/'+name]);run(a+['shell','chmod 755 '+remote+'/'+name])

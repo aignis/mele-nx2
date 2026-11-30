@@ -13,7 +13,7 @@ for source in (O/'runtime').glob('*.c'):
  run(['/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc',*flags,'-c',source,'-o',O/(source.stem+'.o')],source.name+'.compile.log')
 # Transformation negatives must invalidate before a potentially nonlocal transfer.
 from transform import transform
-for instruction in ['bl _recomp_guest_do_longjmp','ret x17','br x16','eret','brk #0','b _unknown','b.eq _fn_0x100']:
+for instruction in ['blr x16','bl _recomp_guest_do_longjmp','ret x17','br x16','eret','brk #0','b _unknown','b.eq _fn_0x100']:
  out,c=transform('_fn_0x100:\n    '+instruction+'\n');assert c['unknown']==1,instruction
 # Guest CPU ABI remains identical because no profiler state enters LiftGuestContext.
 assert (R/'runtime/bare/guest_context.h').read_bytes()==subprocess.check_output(['git','show','f3d2e32a:runtime/bare/guest_context.h'],cwd=R)

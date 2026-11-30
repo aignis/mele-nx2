@@ -13,7 +13,9 @@ static void sample(unsigned coverage,uint64_t fn) {
  if(s->coverage!=coverage)fprintf(stderr,"tick=%llu expected=%u actual=%llu fn=%llu\n",(unsigned long long)tick,coverage,(unsigned long long)s->coverage,(unsigned long long)s->function);
  assert(s->coverage==coverage);assert(s->function==fn);
 }
-void fixture_sample(void){sample(PF_VALID,0x200);}
+static unsigned fixture_expected=PF_VALID;
+void fixture_sample(void){sample(fixture_expected,fixture_expected==PF_VALID?0x200:0);}
+extern void fixture_raw_indirect(void) __asm__("_fn_0x600");
 extern void fixture_run(void);
 static void root(void){pf_event(PF_ROOT,0,0);}
 static void enter(uint64_t fn,uintptr_t sp){pf_event(PF_ENTER,fn,sp);}
@@ -50,6 +52,7 @@ int main(int argc,char **argv){
  root();enter(1,1000);enter(2,1100);sample(PF_MISMATCH,0);
  root();for(unsigned i=0;i<PF_DEPTH+1;i++)enter(i+1,10000-16*i);sample(PF_OVERFLOW,0);
  pf_reset(&context[1]);sample(PF_UNROOTED,0);
+ root();fixture_expected=PF_EXIT;fixture_raw_indirect();sample(PF_EXIT,0);fixture_expected=PF_VALID;
  // Publication race test: every valid sample must be an exact coherent leaf or parent.
  root();pthread_t thread;assert(!pthread_create(&thread,0,sampling,0));
  for(unsigned i=0;i<100000;i++){enter(10,1000);enter(20,900);leave(20,900);leave(10,1000);root();}

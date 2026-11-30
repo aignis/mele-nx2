@@ -7,7 +7,7 @@ for row in c['objects']:
  stripped=re.sub(r'    // PF BEGIN\n.*?    // PF END\n','',target.read_text(),flags=re.S)
  assert hashlib.sha256(stripped.encode()).hexdigest()==row['input_sha256'],row['name']
  assert sha(O/'objects'/Path(row['name']).with_suffix('.o'))==row['object_sha256']
-for file in ['qemu-0.log','qemu-1.log','abi-qemu.log','sanitizer.log','thor-gate.log','thor-abi.log']:
+for file in ['qemu-0.log','qemu-1.log','abi-qemu.log','abi-off-qemu.log','sanitizer.log','thor-gate.log','thor-abi.log','thor-abi-off.log']:
  assert 'PASS' in (O/file).read_text(),file
 n=json.loads((O/'thor-bench.json').read_text());assert len(n)==24 and len({(x['pair'],x['binary'],x['enabled']) for x in n})==24
 for row in n:assert row['iterations']==5000000 and not row['lost']
