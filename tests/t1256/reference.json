@@ -1,0 +1,8 @@
+{
+  "task": "T1256 (metricas CPU registradas)",
+  "base": "104-profiler-off-ME1",
+  "nro_sha256": "3aee26f8c37df3c8b9e876775ed905b364254e765af0f60e49feb40de79e9ca0",
+  "producer": "/home/icasula/e2-t1214-profiler",
+  "integration_commit": "9f3e300b5535c1493ac01b1fd783204652d9791f",
+  "note": "No dispatch changes. OFF default; original exact objects preserved."
+}
