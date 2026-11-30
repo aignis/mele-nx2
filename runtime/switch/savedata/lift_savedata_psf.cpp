@@ -61,3 +61,9 @@ extern "C" int sd_psf_set(const uint8_t*p,size_t n,uint32_t type,const void*in,s
  }else {if(cap!=4)return -1;uint32_t user;memcpy(&user,b,4);s.AddInteger("SAVEDATA_LIST_PARAM",user,true);}
  return encode(s,out,length);
  }catch(const std::bad_alloc&){return -2;}}
+
+extern "C" int sd_psf_search(const uint8_t*p,size_t n,uint64_t*blocks,uint32_t*user){try{
+ PSF s;if(!decode(s,p,n))return -1;
+ auto value=s.GetBinary("SAVEDATA_BLOCKS");if(!value||value->size()!=8)return -1;
+ memcpy(blocks,value->data(),8);*user=s.GetInteger("SAVEDATA_LIST_PARAM").value_or(0);return 0;
+ }catch(const std::bad_alloc&){return -2;}}

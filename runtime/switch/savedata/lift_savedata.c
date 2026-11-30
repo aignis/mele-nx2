@@ -109,6 +109,25 @@ static int system_dir(void){
  system_fd=openat(mount_fd,"sce_sys",O_RDONLY|O_DIRECTORY|O_NOFOLLOW);return system_fd<0?-1:0;
 #endif
 }
+/* Horizon rename rejects an existing destination. Keep the old complete file
+ * until the new file is synced; recover the backup after interruption. */
+#ifdef __SWITCH__
+static int recover_system_file(const char*target){
+ char backup[1100];snprintf(backup,sizeof backup,"%s.lift-old",target);
+ if(!checked_chain(target,1)||!checked_chain(backup,1))return -1;
+ struct stat st;if(!stat(target,&st)){if(!S_ISREG(st.st_mode)){errno=EISDIR;return -1;}if(unlink(backup)&&errno!=ENOENT)return -1;return 0;}
+ if(errno!=ENOENT)return -1;
+ if(rename(backup,target)&&errno!=ENOENT)return -1;return 0;
+}
+static int replace_system_file(const char*tmp,const char*target){
+ char backup[1100];snprintf(backup,sizeof backup,"%s.lift-old",target);
+ if(recover_system_file(target))return -1;
+ int moved=0;if(!rename(target,backup))moved=1;else if(errno!=ENOENT)return -1;
+ if(rename(tmp,target)){int saved=errno;if(moved&&rename(backup,target))return -1;errno=saved;return -1;}
+ /* Publication completed; a leftover backup is cleaned on the next access. */
+ if(moved)unlink(backup);return 0;
+}
+#endif
 static int atomic_system_write(const char*name,const uint8_t*data,size_t length){
  char temp[64];snprintf(temp,sizeof temp,".lift-%s.tmp",name);int fd;
 #ifdef __SWITCH__
@@ -123,7 +142,7 @@ static int atomic_system_write(const char*name,const uint8_t*data,size_t length)
  if(!error&&!strcmp(name,"param.sfo")){struct stat st;if(fstat(fd,&st))error=errno;else saved_mtime=st.st_mtime;}
  if(close(fd)&&!error)error=errno;
 #ifdef __SWITCH__
- if(!error&&rename(tmp,target))error=errno;if(error)unlink(tmp);
+ if(!error&&replace_system_file(tmp,target))error=errno;if(error)unlink(tmp);
 #else
  if(!error&&renameat(system_fd,temp,system_fd,name))error=errno;
  if(error)unlinkat(system_fd,temp,0);
@@ -198,7 +217,11 @@ static uint64_t mount_save(uint8_t*g,uint64_t s,uint64_t in,uint64_t out,int v2)
  if((mode&3)!=1 && (mode&3)!=2)return SD(0);if((mode&4)&&(mode&32))return SD(0);if(mode&~63u)return SD(0);
  if(mounted)return SD(3);if(!*root)return SD(11);
  char parent[640],dest[768],psf[1024];snprintf(parent,sizeof parent,"%s/%u",root,user);snprintf(dest,sizeof dest,"%s/%s",parent,dir);snprintf(psf,sizeof psf,"%s/sce_sys/param.sfo",dest);
- if(!checked_chain(psf,1))return sd_error();struct stat st;int exists=!safe_stat(psf,&st);if(!exists&&errno!=ENOENT)return sd_error();
+ if(!checked_chain(psf,1))return sd_error();
+#ifdef __SWITCH__
+ if(recover_system_file(psf))return sd_error();
+#endif
+ struct stat st;int exists=!safe_stat(psf,&st);if(!exists&&errno!=ENOENT)return sd_error();
  if(exists&&!S_ISREG(st.st_mode))return SD(15);
  if(exists&&(mode&4))return SD(7);if(!exists&&!(mode&(4|32)))return SD(8);
  if(!exists){if(blocks<96||blocks>32768)return SD(0);if(!mkdir_ok(root)||!mkdir_ok(parent)||!mkdir_ok(dest))return sd_error();struct statvfs space;if(statvfs(parent,&space))return sd_error();if(blocks*32768ull>(uint64_t)space.f_bavail*space.f_frsize)return SD(10);}
@@ -207,6 +230,10 @@ static uint64_t mount_save(uint8_t*g,uint64_t s,uint64_t in,uint64_t out,int v2)
 #endif
  strcpy(mount_path,dest);uint32_t error=0;
  if(system_dir()){error=sd_error();goto failed;}
+#ifdef __SWITCH__
+ {char icon[1024];snprintf(icon,sizeof icon,"%s/sce_sys/icon0.png",mount_path);
+ if(recover_system_file(icon)){error=sd_error();goto failed;}}
+#endif
  if(exists){
   if(!(mode&8)){int marker=marker_exists();if(marker){error=marker<0?sd_error():SD(15);goto failed;}}
   if(read_metadata(&metadata,&metadata_size,&metadata_mtime)){error=sd_error();goto failed;}
@@ -227,6 +254,27 @@ static uint64_t mount_save(uint8_t*g,uint64_t s,uint64_t in,uint64_t out,int v2)
  return error;
 }
 
+/* Same byte/block calculation as upstream GetDirectorySize, without following
+ * links. SD allocation quota is not claimed to be enforced on profile writes. */
+static int directory_bytes(const char*p,uint64_t*bytes){
+ DIR*d=opendir(p);if(!d)return -1;int error=0;struct dirent*e;
+ errno=0;while((e=readdir(d))){if(!strcmp(e->d_name,".")||!strcmp(e->d_name,".."))continue;
+  char q[1200];if(snprintf(q,sizeof q,"%s/%s",p,e->d_name)>=(int)sizeof q){error=ENAMETOOLONG;break;}
+  struct stat st;if(safe_stat(q,&st)){error=errno;break;}
+  if(S_ISDIR(st.st_mode)){if(directory_bytes(q,bytes)){error=errno;break;}}
+  else if(S_ISREG(st.st_mode))*bytes+=(uint64_t)st.st_size;
+  /* Ignore links and special files; never follow them for accounting. */
+  errno=0;
+ }if(!error)error=errno;if(closedir(d)&&!error)error=errno;errno=error;return error?-1:0;
+}
+struct SearchRow {char name[32];uint8_t*data;size_t length;int64_t mtime;uint64_t blocks,free_blocks;uint32_t user;};
+static int row_compare(const struct SearchRow*a,const struct SearchRow*b,unsigned key){
+ if(!key)return strcmp(a->name,b->name);
+ if(key==3)return (a->mtime>b->mtime)-(a->mtime<b->mtime);
+ if(key==1)return ((int32_t)a->user>(int32_t)b->user)-((int32_t)a->user<(int32_t)b->user);
+ uint64_t x=key==1?a->user:key==2?a->blocks:a->free_blocks;
+ uint64_t y=key==1?b->user:key==2?b->blocks:b->free_blocks;return (x>y)-(x<y);
+}
 // Upstream wildcard semantics.
 static int match(const char*s,const char*p){while(*s&&*p){if(*p=='%'){do{if(match(s,p+1))return 1;}while(*s++);return 0;}if(*p!='_'&&*s!=*p)return 0;++s;++p;}while(*p=='%')++p;return !*s&&!*p;}
 static uint64_t save_call(const char*n,const uint64_t*a,uint8_t*g,uint64_t s){
@@ -245,36 +293,52 @@ static uint64_t save_call(const char*n,const uint64_t*a,uint8_t*g,uint64_t s){
  if(EQ("sceSaveDataDirNameSearch")){
   if(!valid(s,x,64)||!valid(s,y,56))return SD(0);uint32_t user=u32(g+x),cap=u32(g+y+16);uint64_t dst=u64(g+y+8),pattern=u64(g+x+16);
   if(cap && !valid(s,dst,(uint64_t)cap*32))return SD(0);
-  uint64_t params=u64(g+y+24);
-  /* Free-block accounting and other sort keys are outside this adapter. */
-  if(u64(g+y+32)||u32(g+x+24)>0||u32(g+x+28)>1||(params&&cap&&!valid(s,params,(uint64_t)cap*1328)))return SD(0);
+  uint64_t params=u64(g+y+24),infos=u64(g+y+32);unsigned key=u32(g+x+24),order=u32(g+x+28);
+  if((key>3&&key!=5)||order>1||(params&&cap&&!valid(s,params,(uint64_t)cap*1328))||
+     (infos&&cap&&!valid(s,infos,(uint64_t)cap*48)))return SD(0);
   if((int32_t)user<0 || u64(g+x+8))return SD(0);
   char filter[32]="";if(pattern&&!text(g,s,pattern,filter,sizeof filter))return SD(0);
   for(char*p=filter;*p;p++)if(*p>='A'&&*p<='Z')*p+=32;
   char parent[640];snprintf(parent,sizeof parent,"%s/%u",root,user);if(!checked_chain(parent,1))return sd_error();
   struct dirent**list=NULL;int entries=scandir(parent,&list,NULL,alphasort);
   if(entries<0){if(errno!=ENOENT)return sd_error();put32(g+y,0);put32(g+y+20,0);return 0;}
-  uint32_t hits=0,set=0,error=0;unsigned order=u32(g+x+28);
+  struct SearchRow*rows=calloc(entries?entries:1,sizeof *rows);
+  if(!rows){for(int i=0;i<entries;i++)free(list[i]);free(list);return SD(2);}
+  uint32_t hits=0,set=0,error=0;
   for(int rank=0;rank<entries;rank++){
-   const char*name=list[order?entries-1-rank:rank]->d_name;
+   const char*name=list[rank]->d_name;
    if(!component(name)||!strncmp(name,"sce_",4))continue;
    char lower[32];strcpy(lower,name);for(char*p=lower;*p;p++)if(*p>='A'&&*p<='Z')*p+=32;
    if(*filter&&!match(lower,filter))continue;
-   char file[1024];snprintf(file,sizeof file,"%s/%s/sce_sys/param.sfo",parent,name);
+   char folder[1024],file[1100];snprintf(folder,sizeof folder,"%s/%s",parent,name);
+   struct stat st;if(safe_stat(folder,&st)){error=sd_error();break;}if(!S_ISDIR(st.st_mode))continue;
+   snprintf(file,sizeof file,"%s/sce_sys/param.sfo",folder);
    if(!checked_chain(file,1)){error=sd_error();break;}
+#ifdef __SWITCH__
+   if(recover_system_file(file)){error=sd_error();break;}
+#endif
    int fd=open(file,O_RDONLY
 #ifndef __SWITCH__
     |O_NOFOLLOW
 #endif
    );if(fd<0){if(errno==ENOENT)continue;error=sd_error();break;}
-   uint8_t*data=NULL;size_t length=0;int64_t mtime=0;int r=read_fd(fd,&data,&length,1024*1024,&mtime),saved=errno;if(close(fd)&&!r){r=-1;saved=errno;}
-   if(r){free(data);errno=saved;error=sd_error();break;}
-   if(sd_psf_validate(data,length)){free(data);error=SD(15);break;}
-   if(set<cap){
-    if(params&&sd_psf_get(data,length,0,g+params+1328ull*set,1328,NULL,mtime)){free(data);error=SD(15);break;}
-    memset(g+dst+32ull*set,0,32);memcpy(g+dst+32ull*set,name,strlen(name));++set;
-   }free(data);++hits;
+   struct SearchRow*row=&rows[hits];strcpy(row->name,name);
+   int r=read_fd(fd,&row->data,&row->length,1024*1024,&row->mtime),saved=errno;if(close(fd)&&!r){r=-1;saved=errno;}
+   if(r){free(row->data);row->data=NULL;errno=saved;error=sd_error();break;}
+   if(sd_psf_validate(row->data,row->length)||sd_psf_search(row->data,row->length,&row->blocks,&row->user)){free(row->data);row->data=NULL;error=SD(15);break;}
+   uint64_t bytes=0;if(directory_bytes(folder,&bytes)){free(row->data);row->data=NULL;error=sd_error();break;}
+   row->free_blocks=bytes/32768<row->blocks?row->blocks-bytes/32768:0;++hits;
   }
+  /* Stable insertion sort, matching the upstream key and reverse semantics. */
+  if(!error){for(uint32_t i=1;i<hits;i++){struct SearchRow v=rows[i];uint32_t j=i;while(j&&row_compare(&rows[j-1],&v,key)>0){rows[j]=rows[j-1];--j;}rows[j]=v;}
+   set=hits<cap?hits:cap;for(uint32_t i=0;i<set;i++){
+    struct SearchRow*row=&rows[order?hits-1-i:i];
+    if(params&&sd_psf_get(row->data,row->length,0,g+params+1328ull*i,1328,NULL,row->mtime)){error=SD(15);break;}
+    if(infos){uint8_t*info=g+infos+48ull*i;memcpy(info,&row->blocks,8);memcpy(info+8,&row->free_blocks,8);}
+    memset(g+dst+32ull*i,0,32);memcpy(g+dst+32ull*i,row->name,strlen(row->name));
+   }
+  }
+  for(uint32_t i=0;i<hits;i++)free(rows[i].data);free(rows);
   for(int i=0;i<entries;i++)free(list[i]);free(list);if(error)return error;
   put32(g+y,hits);put32(g+y+20,set);return 0;
  }
