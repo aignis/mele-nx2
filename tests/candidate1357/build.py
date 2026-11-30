@@ -1,5 +1,6 @@
 import argparse,json,shutil,subprocess,hashlib
 from pathlib import Path
+from platform_patch import insert_guard
 PREFIX='/opt/devkitpro/devkitA64/bin/aarch64-none-elf-'
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def rep(s,a,b):assert a in s,a;return s.replace(a,b)
@@ -46,8 +47,8 @@ inline void FreezeGuard(const char* path){std::call_once(Guard1357::freeze_once,
       }
     }else{VA1354::GuardLog("OFF_UNACCREDITED");}
 '''
- # Replace last platform occurrence, immediately after dispatcher initialized.
- pos=s.rfind(anchor);assert pos>=0;s=s[:pos]+s[pos:].replace(anchor,anchor+'\n'+create,1)
+ # The preprocessor branch and unique platform anchor are checked before insertion.
+ s=insert_guard(s,create)
  anchor='    vmaDestroyAllocator(allocator);'
  s=rep(s,anchor,anchor+'''\n    if(Guard1357::handle && Guard1357::device==uint64_t(static_cast<VkDevice>(*device))){device->destroyBuffer(vk::Buffer{(VkBuffer)Guard1357::handle});Guard1357::handle=0;}''')
  (src/'vk_instance.cpp').write_text(s)
