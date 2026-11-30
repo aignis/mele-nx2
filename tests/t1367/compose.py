@@ -30,7 +30,7 @@ assert {f.name:sha(f) for f in D.glob('*.o')}==identity['runtime']
 for k in ['archives','corpus']:
  for path,h in identity[k].items():assert sha(path)==h,path
 (R/'out').mkdir(exist_ok=True)
-for n in ['lift-gen','pd3-gen','codex-imports']:(R/'out'/n).symlink_to(W/'out'/n,target_is_directory=True)
+for n in ['lift-gen','pd3-gen','codex-imports']:(R/'out'/n).is_symlink() or (R/'out'/n).symlink_to(W/'out'/n,target_is_directory=True)
 for n in ['runtime/switch/Makefile.runtime-lift','scripts/patch_replay_libgcc.py','scripts/t22_check_two_core_corpus.py']:shutil.copy2(W/n,R/n)
 prior=json.loads((B/'link-command.json').read_text());cmd=[s.replace('117-va-guard-ME1',N) for s in prior['command']];cmd=[('VIDEOCORE_LIB='+str(lib)) if s.startswith('VIDEOCORE_LIB=') else s for s in cmd]
 write('archive-members.json',dict(base117=a,candidate=c,changed=sorted(k for k in a if a[k]!=c[k]),unchanged=sum(a[k]==c[k] for k in a)))

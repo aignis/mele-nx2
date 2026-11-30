@@ -6,8 +6,9 @@ P=B/'t1354-candidate116-va-final';I=B/'t1357-sparse-incremental';F=B/'t1353-fata
 for stage in [P,I,G]:
  for n,v in json.loads((stage/'manifest.json').read_text()).items():assert sha(stage/n.replace(chr(92),'/'))==v['sha256'],n
 for v in json.loads((F/'transfer-receipt.json').read_text())['files']:assert sha(F/v['path'])==v['sha256']
-for st in [P,I,G,F/'delta-final']:
+for st in [P,I,G]:
  shutil.copytree(st/'source',C/'source',dirs_exist_ok=True)
+for name in ['blackbox116.h','vk_scheduler.cpp','vk_master_semaphore.cpp']:shutil.copy2(F/'delta-final/source'/name,C/'source'/name)
 shutil.copytree(G,C/'guard-recipe',dirs_exist_ok=True);shutil.copytree(F,C/'fatal-recipe',dirs_exist_ok=True)
 rows={v['member']:v for v in json.loads((P/'native-receipt.json').read_text())['objects']}
 rows.update({v['member']:v for v in json.loads((I/'native-receipt.json').read_text())['objects']})
