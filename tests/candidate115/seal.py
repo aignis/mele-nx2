@@ -8,7 +8,7 @@ import subprocess
 from build import HERE, sha
 
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument('--producer',type=Path,required=True);ap.add_argument('--out',type=Path,required=True);a=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument('--producer',type=Path,required=True);ap.add_argument('--out',type=Path,required=True);ap.add_argument('--commit',required=True);a=ap.parse_args()
     producer=a.producer.resolve();stage=producer/'t1315-final-v2';o=a.out.resolve();o.mkdir(parents=True,exist_ok=False)
     native=json.loads((stage/'native-receipt.json').read_text())
     assert sha(stage/'libshadps4_videocore_sw2.a')==native['archive_sha256']
@@ -39,7 +39,7 @@ def main():
         for n in ['me1-115-a.cfg','me1-115-b.cfg']:(dest/n).write_text('1\n' if enabled else '0\n')
         (dest/'me1-imported-snapshot.cfg').write_text('0\n')
     recipe=dict(task='T1315 (protecciones de cierre Bink)',candidate=115,status='JOINT PAYLOAD; SINGLE REVIEW REQUIRED; NO DEPLOY',
-        branch='relevo/da9869',commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=HERE,text=True).strip(),
+        branch='relevo/da9869',commit=a.commit,
         reference=dict(commit=native['base_commit'],nro_sha256=native['base_nro_sha256'],archive_sha256=native['base_archive_sha256'],
                        directory='/mnt/v/masseffect/me1-sw2/out/t1286-compose111-corrected'),
         archive='libshadps4_videocore_sw2.a',archive_sha256=native['archive_sha256'],changed=native['changed'],unchanged=177,
