@@ -58,6 +58,7 @@ void lift_overlay_diagnostic_line(unsigned index, char *dst, size_t size);
 typedef struct {const char *header,*energy;unsigned save_error,apply_error;} LiftOverlayMenuStatus;
 void lift_overlay_format_menu(const LiftOverlay*,const LiftOverlayMenuStatus*,unsigned columns,unsigned rows,char*,size_t);
 uint64_t lift_overlay_disk_read_time(void);
+void lift_overlay_update_read_time(uint64_t*,uint64_t,size_t);
 void lift_overlay_set_hud_budget(unsigned,unsigned,unsigned);
 
 #ifdef __cplusplus

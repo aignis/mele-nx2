@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 #include "lift_overlay.h"
 #include "lift_instrumentation.h"
-#include "lift_hud_geometry.h"
+#include "../../../renderer/switch_videocore/t1302/lift_hud_geometry.h"
 static uint64_t instrumentation_state;
 uint64_t lift_instrumentation_state(void) { return __atomic_load_n(&instrumentation_state,__ATOMIC_ACQUIRE); }
 void lift_instrumentation_set(unsigned light) {
@@ -93,13 +93,13 @@ void lift_overlay_format_menu(const LiftOverlay *s,const LiftOverlayMenuStatus *
   case 3:snprintf(rows[i],256,"Marcar tramo [A] / %u",s->marker);break;
   case 5:snprintf(rows[i],256,"Restaurar valores [A]");break;
   case 6:snprintf(rows[i],256,"Actualizacion < %s s >",s->config.refresh_ms==500?"0,5":s->config.refresh_ms==2000?"2":"1");break;
-  case 10:snprintf(rows[i],256,"Resolucion proximo arranque < %s >",s->config.resolution?"720p fijo":"Original");break;
+  case 10:snprintf(rows[i],256,"Resolucion al arrancar < %s >",s->config.resolution?"720p fijo":"Original");break;
   case 11:snprintf(rows[i],256,"Registro < %s >",s->config.instrumentation?"Ligero":"Completo");break;
   case 105:snprintf(rows[i],256,"Guardar informe [A]");break;
   case 107:snprintf(rows[i],256,"Capturar progreso [A] / %s",value);break;
   case 104:snprintf(rows[i],256,"Shaders (informacion): %s",value);break;
   case 100:snprintf(rows[i],256,"Fin de trabajo: %s",strchr(value,' ')?strchr(value,' ')+1:value);break;
-  case 101:snprintf(rows[i],256,"Control de texturas: %s",strncmp(value,"Control texturas ",16)?value:value+16);break;
+  case 101:snprintf(rows[i],256,"Control de texturas: %s",strncmp(value,"Control texturas ",17)?value:value+17);break;
   case 102:snprintf(rows[i],256,"Actualizacion compute: %s",strchr(value,' ')?strchr(value,' ')+1:value);break;
   case 103:snprintf(rows[i],256,"Limpieza de memoria: %s",strchr(value,' ')?strchr(value,' ')+1:value);break;
   case 108:if(s->submenu!=3){char *c=strstr(value," CS=");if(c)*c=0;}snprintf(rows[i],256,"%s: %s",s->submenu==3?"Contadores de fin":"Eventos de fin",value);break;
@@ -108,26 +108,32 @@ void lift_overlay_format_menu(const LiftOverlay *s,const LiftOverlayMenuStatus *
   if(items[i].navigable&&!overlay_available(id)){size_t n=strlen(rows[i]);snprintf(rows[i]+n,256-n," [no disponible]");}
  }
  unsigned selected=s->selected;
- if(selected==1)help="Normal al arrancar. Auto sigue lecturas reales.";
- else if(selected==10)help="Se aplica al arrancar; no cambia esta sesion.";
+ if(selected==1)help="Arranque siempre Normal.\nAuto: lecturas 1 s; reposo tras 3 s.";
+ else if(selected==10)help="Cambia al reiniciar.\nConserva la resolucion de esta sesion.";
  else if(selected==105||selected==107)help="A ejecutar. Requiere registro completo.";
  else if(selected==3)help="A anade una marca al registro de la sesion.";
- else if(s->submenu==4)help="Izquierda/derecha: conserva los modos existentes.";
+ else if(s->submenu==4)help="Izquierda/derecha: cambiar modo.";
  else if(s->submenu)help="Izquierda/derecha cambia el valor seleccionado.";
- snprintf(tail,sizeof tail,"%s\nResolucion actual: %s\n%s%s%s\n%s",status->energy,s->resolution_applied?"720p fijo":"Original",s->config.resolution!=s->resolution_applied?"Pendiente: requiere reiniciar":"Perfil de arranque aplicado",status->save_error?"\nERROR guardado: valor solo en esta sesion":"",status->apply_error?"\nERROR aplicacion: ver registro":"",help);
+ char detail[1400]={0};
+ if(s->submenu==1)snprintf(detail,sizeof detail,"%s\nResolucion actual: %s\n%s\n",status->energy,s->resolution_applied?"720p fijo":"Original",s->config.resolution!=s->resolution_applied?"Pendiente: requiere reiniciar":"Perfil de arranque aplicado");
+ snprintf(tail,sizeof tail,"%s%s%s%s",detail,status->save_error?"ERROR guardado: valor solo en esta sesion\n":"",status->apply_error?"ERROR resolucion: ver registro\n":"",help);
  unsigned used=text_rows(header,columns)+text_rows(tail,columns),space=budget>used?budget-used:0;
  char marked[512],wrapped[32768];unsigned counts[12];
- for(size_t i=0;i<count;i++){snprintf(marked,sizeof marked,"%c %s",i==at?'>':' ',rows[i]);counts[i]=text_rows(marked,columns);}
+ for(size_t i=0;i<count;i++){snprintf(marked,sizeof marked,"%c %.255s",i==at?'>':' ',rows[i]);counts[i]=text_rows(marked,columns);}
  if(!cap)return;dst[0]=0;
  if(counts[at]>space){snprintf(dst,cap,"ERROR viewport insuficiente");return;}
  unsigned first=at,last=at,total=counts[at];
  while(first&&total+counts[first-1]<=space){--first;total+=counts[first];}
  while(last+1<count&&total+counts[last+1]<=space){++last;total+=counts[last];}
  if(!menu_append(dst,cap,header))goto overflow;
- for(unsigned i=first;i<=last;i++){snprintf(marked,sizeof marked,"%c %s",i==at?'>':' ',rows[i]);if(!menu_append(dst,cap,marked))goto overflow;}
+ for(unsigned i=first;i<=last;i++){snprintf(marked,sizeof marked,"%c %.255s",i==at?'>':' ',rows[i]);if(!menu_append(dst,cap,marked))goto overflow;}
  if(!menu_append(dst,cap,tail))goto overflow;
- {unsigned n;if(!lift_hud_wrap(wrapped,sizeof wrapped,dst,columns,&n)||n>budget)goto overflow;snprintf(dst,cap,"%s",wrapped);return;}
+ {unsigned n;if(!lift_hud_wrap(wrapped,sizeof wrapped,dst,columns,&n)||n>budget||strlen(wrapped)>=cap)goto overflow;memcpy(dst,wrapped,strlen(wrapped)+1);return;}
  overflow:snprintf(dst,cap,"ERROR buffer de menu");
+}
+void lift_overlay_update_read_time(uint64_t *last,uint64_t now,size_t bytes){
+ if(!bytes)return;uint64_t old=__atomic_load_n(last,__ATOMIC_ACQUIRE);
+ while(old<now&&!__atomic_compare_exchange_n(last,&old,now,0,__ATOMIC_RELEASE,__ATOMIC_ACQUIRE)){}
 }
 int lift_overlay_parse(LiftOverlayConfig *c,const char *text) {
  unsigned h,a,f,r=1000,res=0,ins=0; int end=0;
@@ -327,7 +333,7 @@ uint32_t lift_overlay_runtime_input(uint32_t b,uint64_t now) {
  if(marker!=g_ui.marker) { char msg[96]; lift_overlay_format_mark(msg,sizeof(msg),g_ui.marker,now); lift_overlay_log("%s",msg); }
  return out;
 }
-void lift_overlay_note_disk_read(size_t bytes) { if(bytes){__atomic_fetch_add(&g_io_bytes,bytes,__ATOMIC_RELAXED);__atomic_store_n(&g_io_last,runtime_now(),__ATOMIC_RELEASE);} }
+void lift_overlay_note_disk_read(size_t bytes) { if(bytes){__atomic_fetch_add(&g_io_bytes,bytes,__ATOMIC_RELAXED);lift_overlay_update_read_time(&g_io_last,runtime_now(),bytes);} }
 uint64_t lift_overlay_disk_read_time(void){return __atomic_load_n(&g_io_last,__ATOMIC_ACQUIRE);}
 uint64_t lift_overlay_disk_read_bytes(void) { return __atomic_load_n(&g_io_bytes,__ATOMIC_RELAXED); }
 unsigned lift_overlay_selected_row(void) { return __atomic_load_n(&g_open,__ATOMIC_ACQUIRE) ? __atomic_load_n(&g_selected,__ATOMIC_RELAXED) : (unsigned)-1; }
@@ -335,7 +341,7 @@ unsigned lift_overlay_is_open(void) {return __atomic_load_n(&g_open,__ATOMIC_ACQ
 unsigned lift_overlay_revision(void) { return __atomic_load_n(&g_revision,__ATOMIC_ACQUIRE); }
 unsigned lift_overlay_hud_mode(void) { return __atomic_load_n(&g_hud,__ATOMIC_ACQUIRE); }
 unsigned lift_overlay_apm_mode(void) { return __atomic_load_n(&g_apm,__ATOMIC_ACQUIRE); }
-void lift_overlay_set_apm_result(int active,unsigned rc) { __atomic_store_n(&g_apm_active,(unsigned)active,__ATOMIC_RELAXED); __atomic_store_n(&g_apm_rc,rc,__ATOMIC_RELEASE); }
+void lift_overlay_set_apm_result(int active,unsigned rc) {__atomic_store_n(&g_apm_active,(unsigned)active,__ATOMIC_RELAXED); __atomic_store_n(&g_apm_rc,rc,__ATOMIC_RELEASE);__atomic_fetch_add(&g_revision,1,__ATOMIC_RELEASE); }
 void lift_overlay_present(uint64_t now) {
  unsigned fps=__atomic_load_n(&g_fps,__ATOMIC_ACQUIRE); if(g_present.config.fps!=fps) {g_present.config.fps=fps;g_present.next_frame=0;}
  uint64_t wait=lift_overlay_pace(&g_present,now); if(wait) svcSleepThread((s64)wait);
@@ -393,7 +399,7 @@ void lift_overlay_get_hud_lines(char *dst,size_t n) {
  }
 }
 void lift_overlay_sample_system(void) {
- if(!lift_instrumentation_full())return;
+ if(!lift_instrumentation_full()&&!lift_overlay_is_open())return;
  static uint64_t last; uint64_t now=runtime_now(); if(last && now-last<1000000000ull)return;last=now;
  int dock=appletGetOperationMode()==AppletOperationMode_Console; __atomic_store_n(&g_docked,dock,__ATOMIC_RELAXED);
  __atomic_store_n(&g_battery,-1,__ATOMIC_RELAXED); __atomic_store_n(&g_temp,-100000,__ATOMIC_RELAXED);
