@@ -1,3 +1,4 @@
+#include "lift_terminal_runtime.h"
 #include "lift_videocore_invalidate.h"
 #ifdef LIFT_VIDEOCORE
 #include "lift_videocore_bridge.h"
@@ -281,6 +282,7 @@ static void host_shim_hit_inner(const void *shim, uint64_t site, LiftHleCall *ca
     lift_wg_name(name);
 #endif
     unsigned calls = __atomic_add_fetch(&lift_hle_calls, 1, __ATOMIC_RELAXED);
+    lift_terminal_hle_enter(name,site,A,guest,LIFT_GUEST_SIZE);
     __atomic_store_n(&lift_last_shim, name, __ATOMIC_RELAXED);
     __atomic_store_n(&lift_last_site,site,__ATOMIC_RELAXED);
     lift_trace("HLE", name ? name : "(unresolved)", site, A[5]);   /* before the call: last line = culprit */
@@ -316,6 +318,7 @@ static void host_shim_hit_inner(const void *shim, uint64_t site, LiftHleCall *ca
 #ifdef ME1_HLE_HISTORY
         lift_host_hle_history_dump();
 #endif
+        lift_terminal_values("hle_limit",calls,lift_hle_limit,site,0);
         printf("HOST_HLE_LIMIT calls=%u last_shim=%s\n", calls, name); fflush(stdout); _exit(41);
     }
     if (fl & F_PEXIT) {
@@ -389,6 +392,7 @@ static void host_shim_hit_inner(const void *shim, uint64_t site, LiftHleCall *ca
             lift_usleep_pause();
         }
     }
+    lift_terminal_hle_leave(name,site,A,call->result.value,guest,LIFT_GUEST_SIZE);
     lift_trace_hle(name, site, A, call->result.value);
 #ifdef ME1_HLE_HISTORY
     host_hle_history_record(name, site, A, call->result.value);
@@ -532,3 +536,5 @@ int lift_patch_imports(void) {
     }
     return rc;
 }
+
+const char *lift_terminal_resolve_fast(uint64_t site) {const char *name=me1_name_for(site);if(name)return name;const Me1Import *imp=me1_import_by_entry(site);return imp?imp->resolved_name:NULL;}
