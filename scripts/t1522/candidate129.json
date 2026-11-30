@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "task": "ISA completa del 129",
+  "candidate_dir": "/mnt/v/masseffect/me1-sw2/out/129-savedata-stat-prepared",
+  "output_dir": "/mnt/v/masseffect/me1-sw2/out/129-savedata-stat-isa",
+  "expected_nro_sha256": "bb24f5c3f1e2e9bec90fe7dce39801af57675f7f163b710577cf028386952838",
+  "composition_commit": "34b688573723f8127e3d179c552733f7b6ac02e8",
+  "composition_worktree": "/home/icasula/e2-t1515-compose129",
+  "elf_name": "129-savedata-stat-ME1-nx2.elf",
+  "nro_name": "129-savedata-stat-ME1.nro",
+  "map_name": "129-savedata-stat-ME1.map",
+  "unwinder_dir": "/mnt/v/masseffect/me1-sw2/out/t1417-unwinder-nosve"
+}

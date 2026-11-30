@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "task": "ISA completa del 127",
+  "candidate_dir": "/mnt/v/masseffect/me1-sw2/out/127-jumptable-corpus-prepared",
+  "output_dir": "/mnt/v/masseffect/me1-sw2/out/127-jumptable-corpus-isa",
+  "expected_nro_sha256": "9166c51305f067cbab0a0bc5ce5e9741e317fa2e3f3019fda595ac09530025ab",
+  "composition_commit": "5ce95f6db23c1c0180348f743682a760ce8244b1",
+  "composition_worktree": "/home/icasula/e2-t1516-compose127",
+  "elf_name": "127-jumptable-corpus-ME1-nx2.elf",
+  "nro_name": "127-jumptable-corpus-ME1.nro",
+  "map_name": "127-jumptable-corpus-ME1.map",
+  "unwinder_dir": "/mnt/v/masseffect/me1-sw2/out/t1417-unwinder-nosve"
+}
