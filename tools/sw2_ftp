@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reusable Switch 2 (kaiHEN) FTP CLI: ls, put (curl -T + SIZE), get (recursive ftplib), archive (RNFR/RNTO).
+"""Reusable Switch 2 (kaiHEN) FTP CLI: ls, put (STOR + SIZE), get (recursive binary RETR), archive (RNFR/RNTO).
 
 Never deletes remote files. Defaults to 192.168.1.36:5000 (SW2_FTP_HOST / SW2_FTP_PORT).
 """
@@ -10,7 +10,8 @@ import hashlib
 import json
 import os
 import posixpath
-import subprocess
+import re
+import io
 import sys
 import time
 from pathlib import Path
@@ -35,12 +36,71 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
+class PacedFTP(ftplib.FTP):
+    """Pace every control command, including commands hidden inside ftplib."""
+    last_command = 0.0
+
+    def putcmd(self, line):
+        time.sleep(max(0.0, 1.0 - (time.monotonic() - self.last_command)))
+        self.last_command = time.monotonic()
+        return super().putcmd(line)
+
+
+def retry(operation):
+    for attempt in range(3):
+        try:
+            return operation()
+        except (OSError, EOFError, ftplib.Error) as exc:
+            print(f"FTP attempt {attempt + 1}/3: {type(exc).__name__}: {exc}", file=sys.stderr)
+            if attempt == 2 or isinstance(exc, ftplib.error_perm):
+                raise
+            time.sleep(5)
+
+
 def ftp_connect(host: str, port: int, timeout: float) -> ftplib.FTP:
-    ftp = ftplib.FTP()
-    ftp.connect(host, port, timeout=timeout)
-    ftp.login()
-    ftp.set_pasv(True)
-    return ftp
+    ports = [port, 1337] if port == 5000 else [port]
+    last = None
+    for candidate in ports:
+        def connect():
+            ftp = PacedFTP()
+            try:
+                ftp.connect(host, candidate, timeout=timeout)
+                ftp.login()
+                ftp.set_pasv(True)
+                return ftp
+            except Exception:
+                ftp.close()
+                raise
+        try:
+            return retry(connect)
+        except (OSError, EOFError, ftplib.Error) as exc:
+            last = exc
+    raise last
+
+
+def cwd_components(ftp, remote):
+    ftp.cwd("/")
+    for part in norm_remote(remote).split("/"):
+        if part:
+            ftp.cwd(part)
+
+
+def mkdir_components(ftp, remote):
+    ftp.cwd("/")
+    for part in norm_remote(remote).split("/"):
+        if not part:
+            continue
+        try:
+            ftp.cwd(part)
+        except ftplib.error_perm:
+            ftp.mkd(part)
+            ftp.cwd(part)
+
+
+def write_json(path, value):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(value, indent=2) + "\n")
 
 
 def ftp_size(ftp: ftplib.FTP, remote: str) -> int:
@@ -54,13 +114,13 @@ def ftp_size(ftp: ftplib.FTP, remote: str) -> int:
 def is_remote_dir(ftp: ftplib.FTP, remote: str) -> bool:
     cur = ftp.pwd()
     try:
-        ftp.cwd(remote)
+        cwd_components(ftp, remote)
         return True
     except ftplib.error_perm:
         return False
     finally:
         try:
-            ftp.cwd(cur)
+            cwd_components(ftp, cur)
         except Exception:
             pass
 
@@ -68,11 +128,11 @@ def is_remote_dir(ftp: ftplib.FTP, remote: str) -> bool:
 def list_entries(ftp: ftplib.FTP, remote: str) -> list[str]:
     cur = ftp.pwd()
     try:
-        ftp.cwd(remote)
+        cwd_components(ftp, remote)
         raw = ftp.nlst()
     finally:
         try:
-            ftp.cwd(cur)
+            cwd_components(ftp, cur)
         except Exception:
             pass
     out = []
@@ -97,126 +157,242 @@ def cmd_put(args: argparse.Namespace) -> int:
         print(f"ERROR: local file not found: {local}", file=sys.stderr)
         return 2
     remote = norm_remote(args.remote)
-    local_bytes = local.stat().st_size
-    local_sha = sha256_file(local)
-    url = f"ftp://{args.host}:{args.port}{remote}"
-
-    t_start_utc = datetime.datetime.now(datetime.timezone.utc).isoformat()
+    local_bytes, local_sha = local.stat().st_size, sha256_file(local)
+    start = datetime.datetime.now(datetime.timezone.utc).isoformat()
     t0 = time.monotonic()
-    cmd = [
-        "curl",
-        "-sS",
-        "--fail",
-        "--ftp-create-dirs",
-        "--connect-timeout",
-        str(int(max(1, args.timeout))),
-        "-T",
-        str(local),
-        url,
-    ]
-    res = subprocess.run(cmd, capture_output=True, text=True)
-    elapsed = max(time.monotonic() - t0, 1e-6)
-    t_end_utc = datetime.datetime.now(datetime.timezone.utc).isoformat()
-    if res.returncode != 0:
-        print(f"ERROR: curl -T failed (rc={res.returncode}): {res.stderr.strip()}", file=sys.stderr)
-        return res.returncode or 1
-
     with ftp_connect(args.host, args.port, args.timeout) as ftp:
-        remote_size = ftp_size(ftp, remote)
-
+        port = ftp.port
+        mkdir_components(ftp, posixpath.dirname(remote))
+        name = posixpath.basename(remote)
+        def upload():
+            with local.open("rb") as f:
+                ftp.storbinary("STOR " + name, f, blocksize=65536)
+        retry(upload)
+        remote_size = retry(lambda: ftp_size(ftp, name))
+    elapsed = max(time.monotonic() - t0, 1e-6)
     ok = remote_size == local_bytes
-    mbps = (local_bytes / (1024.0 * 1024.0)) / elapsed
-    print(
-        f"PUT {remote} bytes={local_bytes} remote_size={remote_size} "
-        f"elapsed_s={elapsed:.3f} mbps={mbps:.2f} sha256={local_sha} verify={'PASS' if ok else 'FAIL'}"
-    )
-    receipt = {
-        "host": args.host,
-        "port": args.port,
-        "source": str(local.resolve()),
-        "remote": remote,
-        "t_start": t_start_utc,
-        "t_end": t_end_utc,
-        "elapsed_s": round(elapsed, 6),
-        "bytes": local_bytes,
-        "remote_size": remote_size,
-        "mbps": round(mbps, 4),
-        "sha256": local_sha,
-        "verification": ok,
-    }
+    mbps = local_bytes / (1024 * 1024) / elapsed
+    receipt = dict(host=args.host, port=port, source=str(local.resolve()), remote=remote,
+                   t_start=start, t_end=datetime.datetime.now(datetime.timezone.utc).isoformat(),
+                   elapsed_s=elapsed, bytes=local_bytes, remote_size=remote_size,
+                   mbps=mbps, sha256=local_sha, verification=ok)
     if args.receipt:
-        rp = Path(args.receipt)
-        rp.parent.mkdir(parents=True, exist_ok=True)
-        rp.write_text(json.dumps(receipt, indent=2) + "\n")
+        write_json(args.receipt, receipt)
+    print(f"PUT {remote} bytes={local_bytes} remote_size={remote_size} elapsed_s={elapsed:.3f} mbps={mbps:.2f} sha256={local_sha} verify={'PASS' if ok else 'FAIL'}")
     return 0 if ok else 3
 
 
-def download_file(ftp: ftplib.FTP, remote: str, dst: Path) -> dict:
+def directory_entries(ftp, remote):
+    """LIST provides sizes even on servers rejecting SIZE/MDTM and MLSD."""
+    cwd_components(ftp, remote)
+    lines = []
+    def listing():
+        lines.clear()
+        ftp.retrlines("LIST", lines.append)
+    try:
+        retry(listing)
+    except ftplib.error_perm as exc:
+        if not str(exc).startswith(('500', '502', '504')):
+            raise
+        # Older servers offer NLST only. SIZE is optional and never gates RETR.
+        entries = []
+        for name in list_entries(ftp, remote):
+            child = posixpath.join(remote, name)
+            directory = is_remote_dir(ftp, child)
+            count = None
+            if not directory:
+                cwd_components(ftp, remote)
+                try:
+                    count = ftp_size(ftp, name)
+                except ftplib.error_perm:
+                    pass
+            entries.append(dict(name=name, directory=directory, bytes=count))
+        return entries
+    entries = []
+    for line in lines:
+        fields = line.split(None, 8)
+        if len(fields) != 9 or fields[0][0] not in "-d":
+            raise ValueError(f"Unsupported LIST entry: {line!r}")
+        name = fields[8]
+        if name in (".", ".."):
+            continue
+        if "/" in name or "\\" in name or not name:
+            raise ValueError(f"Unsafe remote entry: {name!r}")
+        entries.append(dict(name=name, directory=fields[0][0] == "d", bytes=int(fields[4])))
+    return entries
+
+
+def download_file(ftp, remote, dst, expected=None):
+    """RETR never depends on SIZE or MDTM succeeding. Keep failed data as .partial."""
+    dst = Path(dst)
     dst.parent.mkdir(parents=True, exist_ok=True)
-    with dst.open("wb") as f:
-        ftp.retrbinary(f"RETR {remote}", f.write, blocksize=65536)
-    return {
-        "remote": remote,
-        "local": str(dst),
-        "bytes": dst.stat().st_size,
-        "sha256": sha256_file(dst),
-    }
+    partial = dst.with_name(dst.name + ".partial-download")
+    record = dict(remote=remote, local=str(dst), complete=False, verified=False)
+    expected = expected or {}
+    try:
+        def retrieve():
+            cwd_components(ftp, posixpath.dirname(remote))
+            with partial.open("wb") as f:
+                ftp.retrbinary("RETR " + posixpath.basename(remote), f.write, blocksize=65536)
+        retry(retrieve)
+        count, digest = partial.stat().st_size, sha256_file(partial)
+        record.update(bytes=count, sha256=digest, expected=expected)
+        if expected.get("bytes") is not None and count != int(expected["bytes"]):
+            raise ValueError(f"byte mismatch: expected {expected['bytes']}, got {count}")
+        if expected.get("sha256") and digest != expected["sha256"]:
+            raise ValueError("SHA256 mismatch")
+        partial.replace(dst)
+        record.update(complete=True, verified=(expected.get("bytes") is not None or bool(expected.get("sha256"))), verification="sha256" if expected.get("sha256") else "bytes" if expected.get("bytes") is not None else "transfer_only")
+    except (OSError, EOFError, ftplib.Error, ValueError) as exc:
+        record.update(error=f"{type(exc).__name__}: {exc}", partial=str(partial),
+                      bytes=partial.stat().st_size if partial.exists() else 0)
+        print(f"INCOMPLETE {remote}: {record['error']}", file=sys.stderr)
+    return record
 
 
-def download_tree(ftp: ftplib.FTP, remote: str, local_dir: Path, records: list[dict]) -> None:
-    if not is_remote_dir(ftp, remote):
-        records.append(download_file(ftp, remote, local_dir / posixpath.basename(remote)))
+def download_tree(ftp, remote, local_dir, records, metadata=None, root=None):
+    root = root or remote
+    metadata = metadata or {}
+    try:
+        entries = directory_entries(ftp, remote)
+    except ftplib.error_perm:
+        # A single-file request still uses RETR, even if SIZE is unsupported.
+        records.append(download_file(ftp, remote, local_dir / posixpath.basename(remote), metadata.get(posixpath.basename(remote))))
+        return
+    except (OSError, EOFError, ftplib.Error, ValueError) as exc:
+        records.append(dict(remote=remote, complete=False, verified=False, bytes=0, error=str(exc)))
         return
     local_dir.mkdir(parents=True, exist_ok=True)
-    for name in list_entries(ftp, remote):
-        child_remote = posixpath.join(remote, name)
-        if is_remote_dir(ftp, child_remote):
-            download_tree(ftp, child_remote, local_dir / name, records)
+    for entry in entries:
+        child = posixpath.join(remote, entry['name'])
+        if entry['directory']:
+            download_tree(ftp, child, local_dir / entry['name'], records, metadata, root)
         else:
-            records.append(download_file(ftp, child_remote, local_dir / name))
+            expected = dict(bytes=entry['bytes'])
+            expected.update(metadata.get(posixpath.relpath(child, root), {}))
+            records.append(download_file(ftp, child, local_dir / entry['name'], expected))
 
 
-def cmd_get(args: argparse.Namespace) -> int:
+def archive_run(ftp, remote):
+    parts = norm_remote(remote).split('/')
+    if len(parts) != 5 or parts[1:3] != ['me1', 'runs']:
+        raise ValueError("Run archive requires /me1/runs/<build>/<session>")
+    dest = '/me1/runs-old/' + '/'.join(parts[3:])
+    mkdir_components(ftp, posixpath.dirname(dest))
+    # Refuse collision rather than overwrite an earlier collected run.
+    if is_remote_dir(ftp, dest):
+        raise ValueError(f"Archive destination already exists: {dest}")
+    cwd_components(ftp, posixpath.dirname(remote))
+    ftp.rename(posixpath.basename(remote), dest)
+    return dest
+
+
+def cmd_get(args):
     remote = norm_remote(args.remote)
     local_dir = Path(args.local_dir)
     local_dir.mkdir(parents=True, exist_ok=True)
-    records: list[dict] = []
+    if args.archive and not args.finished:
+        raise ValueError("--archive requires explicit --finished (test has ended)")
+    metadata = json.loads(Path(args.metadata).read_text()) if args.metadata else {}
+    records, selections, archives = [], [], []
     t0 = time.monotonic()
     with ftp_connect(args.host, args.port, args.timeout) as ftp:
-        download_tree(ftp, remote, local_dir, records)
-    elapsed = max(time.monotonic() - t0, 1e-6)
-    total_bytes = sum(r["bytes"] for r in records)
-    manifest = {
-        "host": args.host,
-        "port": args.port,
-        "remote": remote,
-        "local_dir": str(local_dir.resolve()),
-        "files": records,
-        "file_count": len(records),
-        "total_bytes": total_bytes,
-        "elapsed_s": round(elapsed, 6),
-    }
+        port = ftp.port
+        if args.build:
+            if '/' in args.build or args.build in ('.', '..'):
+                raise ValueError("Invalid build")
+            remote = posixpath.join(remote, args.build)
+            sessions = [dict(name=args.session, directory=True)] if args.session else directory_entries(ftp, remote)
+            for session in sessions:
+                name = session['name']
+                if not session['directory']:
+                    continue
+                if name in ('.', '..') or '/' in name or '\\' in name:
+                    raise ValueError("Invalid session")
+                run = posixpath.join(remote, name)
+                if args.select:
+                    # Match exact key=value tokens in persisted session metadata.
+                    cwd_components(ftp, run)
+                    buf = io.BytesIO()
+                    try:
+                        retry(lambda: read_metadata(ftp, args.metadata_file, buf))
+                        tokens = set(buf.getvalue().decode('utf-8', errors='replace').split())
+                    except (OSError, EOFError, ftplib.Error, ValueError) as exc:
+                        selections.append(dict(remote=run, selected=False, error=str(exc)))
+                        continue
+                    if not all(item in tokens for item in args.select):
+                        selections.append(dict(remote=run, selected=False))
+                        continue
+                selections.append(dict(remote=run, selected=True))
+                first = len(records)
+                download_tree(ftp, run, local_dir / args.build / name, records, metadata)
+                subset = records[first:]
+                if args.archive and subset and all(x['complete'] and x['verified'] for x in subset):
+                    try:
+                        archives.append(dict(source=run, destination=archive_run(ftp, run), complete=True))
+                    except (OSError, EOFError, ftplib.Error, ValueError) as exc:
+                        archives.append(dict(source=run, complete=False, error=str(exc)))
+        else:
+            if args.session or args.select or args.archive:
+                raise ValueError("--session, --select and --archive require --build")
+            download_tree(ftp, remote, local_dir, records, metadata)
+    manifest = dict(host=args.host, port=port, remote=remote, local_dir=str(local_dir.resolve()),
+                    files=records, file_count=len(records), total_bytes=sum(r['bytes'] for r in records),
+                    elapsed_s=time.monotonic()-t0, selections=selections, archives=archives,
+                    complete=bool(records) and all(r['complete'] for r in records))
     manifest_path = local_dir / "manifest.sha256.json"
-    manifest_path.write_text(json.dumps(manifest, indent=2) + "\n")
-    print(f"GET {remote} -> {local_dir} files={len(records)} bytes={total_bytes} elapsed_s={elapsed:.3f} manifest={manifest_path}")
-    return 0
+    write_json(manifest_path, manifest)
+    print(f"GET {remote} files={len(records)} bytes={manifest['total_bytes']} complete={manifest['complete']} manifest={manifest_path}")
+    return 0 if manifest['complete'] and all(x['complete'] for x in archives) else 3
 
 
-def cmd_archive(args: argparse.Namespace) -> int:
+def read_metadata(ftp, name, buf):
+    if '/' in name or name in ('.', '..'):
+        raise ValueError("Metadata filename must be one component")
+    buf.seek(0)
+    buf.truncate()
+    def append(chunk):
+        if buf.tell() + len(chunk) > 1024 * 1024:
+            raise ValueError("Metadata exceeds 1 MiB")
+        buf.write(chunk)
+    ftp.retrbinary('RETR ' + name, append)
+
+
+def cmd_archive(args):
     remote = norm_remote(args.remote)
-    name = posixpath.basename(remote.rstrip("/"))
-    if not name:
-        print(f"ERROR: invalid remote path for archive: {remote}", file=sys.stderr)
-        return 2
-    dest_dir = "/switch/old"
-    dest = posixpath.join(dest_dir, name)
     with ftp_connect(args.host, args.port, args.timeout) as ftp:
-        for d in ("/switch", dest_dir):
-            try:
-                ftp.mkd(d)
-            except ftplib.error_perm:
-                pass
-        ftp.rename(remote, dest)
+        if remote.startswith('/me1/runs/'):
+            if not args.finished or not args.manifest:
+                raise ValueError("Run archive requires --finished and --manifest from verified collection")
+            manifest = json.loads(Path(args.manifest).read_text())
+            files = [f for f in manifest['files'] if f['remote'].startswith(remote + '/')]
+            if not files or not all(f.get('complete') and f.get('verified') and Path(f['local']).is_file() and sha256_file(Path(f['local'])) == f['sha256'] and Path(f['local']).stat().st_size == f['bytes'] for f in files):
+                raise ValueError("Collection missing, incomplete or locally modified")
+            # Verify full remote inventory still matches the collected run.
+            current = []
+            def inventory(path):
+                for ent in directory_entries(ftp, path):
+                    child = posixpath.join(path, ent['name'])
+                    if ent['directory']:
+                        inventory(child)
+                    else:
+                        current.append((child, ent['bytes']))
+            inventory(remote)
+            if sorted(current) != sorted((f['remote'], f['bytes']) for f in files):
+                raise ValueError("Remote run changed since collection")
+            dest = archive_run(ftp, remote)
+        else:
+            if not remote.startswith('/switch/') or remote.startswith('/switch/old/'):
+                raise ValueError("Only /switch candidates or verified runs can be archived")
+            dest = '/switch/old/' + posixpath.basename(remote)
+            mkdir_components(ftp, '/switch/old')
+            if posixpath.basename(remote) in list_entries(ftp, '/switch/old'):
+                raise ValueError("Archive destination exists")
+            cwd_components(ftp, posixpath.dirname(remote))
+            ftp.rename(posixpath.basename(remote), dest)
+    receipt = dict(source=remote, destination=dest, archived=True)
+    if args.receipt:
+        write_json(args.receipt, receipt)
     print(f"ARCHIVE {remote} -> {dest}")
     return 0
 
@@ -232,7 +408,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_ls.add_argument("path", nargs="?", default="/")
     p_ls.set_defaults(func=cmd_ls)
 
-    p_put = sub.add_parser("put", help="Upload file with curl -T, verify SIZE, print MB/s")
+    p_put = sub.add_parser("put", help="Upload binary file in one connection, verify SIZE, print MB/s")
     p_put.add_argument("local")
     p_put.add_argument("remote")
     p_put.add_argument("--receipt", default=None, help="Optional JSON receipt output path")
@@ -241,17 +417,31 @@ def build_parser() -> argparse.ArgumentParser:
     p_get = sub.add_parser("get", help="Recursively download file or directory via ftplib + SHA-256 manifest")
     p_get.add_argument("remote")
     p_get.add_argument("local_dir")
+    p_get.add_argument("--build", help="Build directory under remote (normally /me1/runs)")
+    p_get.add_argument("--session", help="Optional exact session within build")
+    p_get.add_argument("--select", action="append", default=[], metavar="KEY=VALUE", help="Select sessions by exact metadata tokens")
+    p_get.add_argument("--metadata-file", default="session.partial")
+    p_get.add_argument("--metadata", help="JSON mapping relative file names to expected bytes/sha256")
+    p_get.add_argument("--archive", action="store_true", help="Explicitly archive verified completed sessions")
+    p_get.add_argument("--finished", action="store_true", help="Confirm physical test has ended")
     p_get.set_defaults(func=cmd_get)
 
     p_arch = sub.add_parser("archive", help="Move remote file to /switch/old/ via RNFR/RNTO")
     p_arch.add_argument("remote")
+    p_arch.add_argument("--finished", action="store_true")
+    p_arch.add_argument("--manifest", help="Verified collection manifest, required for runs")
+    p_arch.add_argument("--receipt")
     p_arch.set_defaults(func=cmd_archive)
     return p
 
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
-    return args.func(args)
+    try:
+        return args.func(args)
+    except (OSError, EOFError, ftplib.Error, ValueError) as exc:
+        print(f"ERROR: {type(exc).__name__}: {exc}", file=sys.stderr)
+        return 1
 
 
 if __name__ == "__main__":
