@@ -26,7 +26,7 @@ Never rebuild or replace its production archive. No captures enter git.
 from pathlib import Path
 import subprocess,json,sys,os,hashlib,shutil
 import argparse
-ap=argparse.ArgumentParser();ap.add_argument('output');ap.add_argument('capture');ap.add_argument('--producer',default='/home/icasula/e3-t1172-capture');args=ap.parse_args()
+ap=argparse.ArgumentParser();ap.add_argument('output');ap.add_argument('capture');ap.add_argument('--producer',default='/home/icasula/e3-t1172-capture');ap.add_argument('--runner',type=Path);ap.add_argument('--mutated-source',action='store_true');args=ap.parse_args()
 R=Path(__file__).resolve().parents[2];T=R/'tests/t1172_capture';P=Path(args.producer).resolve()
 O=Path(args.output).resolve();O.mkdir(parents=True,exist_ok=False)
 C=Path(args.capture).resolve();TREE=P/'out/final/tree';sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
@@ -57,7 +57,7 @@ recipe=json.loads(next((P/'out/final').glob('*vk_scheduler*.json')).read_text())
 incs=[x for x in recipe if x.startswith('-I') and '/opt/' not in x]
 flags=['/usr/bin/clang++-19','-std=c++23','-O1','-g','-pthread','-DFMT_HEADER_ONLY','-DSPDLOG_HEADER_ONLY','-DME1_HOST_IMPORT_BUFFERS=1','-DT577_ENABLE=1','-DT1172_CAPTURE_LAVAPIPE','-DT1059_TEST_IO','-ffunction-sections','-fdata-sections','-I'+str(S),*incs,'-include',S/'video_core/renderer_vulkan/vk_instance.h']
 objects=[]
-for n,p in [('scheduler',O/'scheduler.cpp'),('master',TREE/'video_core/renderer_vulkan/vk_master_semaphore.cpp'),('pool',TREE/'video_core/renderer_vulkan/vk_resource_pool.cpp'),('main',T/'lavapipe.cpp')]:
+for n,p in [('scheduler',O/'scheduler.cpp'),('master',TREE/'video_core/renderer_vulkan/vk_master_semaphore.cpp'),('pool',TREE/'video_core/renderer_vulkan/vk_resource_pool.cpp'),('main',args.runner or T/'lavapipe.cpp')]:
  obj=O/(n+'.o');run([*flags,'-c',p,'-o',obj]);objects.append(obj)
 run(['gcc','-ffunction-sections','-fdata-sections','-c',P/'tests/t1132/writer.c','-I'+str(P/'runtime/switch/source'),'-o',O/'writer.o'])
 run(['clang++-19',*objects,O/'writer.o','-pthread','-ldl','-Wl,--gc-sections,--wrap=write,--wrap=fsync,--wrap=close','-o',O/'capture'])
@@ -68,7 +68,10 @@ d=O/'success';d.mkdir();run([O/'capture',d,'success',C],env)
 result=json.loads((d/'result.json').read_text())
 assert result['status']=='PASS' and result['dispatches']==1
 assert (d/'after-binding-2.bin').read_bytes()==(d/'expected.bin').read_bytes()
-for i in (0,1):assert (d/f'after-binding-{i}.bin').read_bytes()==(C/f'binding-{i}.bin').read_bytes()
+for i in (0,1):
+ original=(C/f'binding-{i}.bin').read_bytes()
+ wanted=bytes(x^0x5a for x in original) if args.mutated_source and i==1 else original
+ assert (d/f'after-binding-{i}.bin').read_bytes()==wanted
 assert sha(lib)==before
 assert all(sha(C/n)==h for n,h in expected.items())
 (O/'receipt.json').write_text(json.dumps(dict(status='PASS',result=result,witness=witness,capture=str(C),inputs_sha256=expected,library_sha256=before,library_unchanged=True,sources={str(p):sha(p) for p in [T/'lavapipe.cpp',T/'lavapipe.py',T/'lavapipe_boundary.h',src,TREE/'t351_host_import.h',TREE/'t1141_wait.h',TREE/'t1172_capture.h']},limits=['descriptor-equivalent compact placement; original arena offsets not preserved','host imported memory and real Switch scheduler body with host Instance adapter','no Horizon execution, full renderer, guest concurrency or crash reproduction','validation layers not enabled'],outputs={str(p.relative_to(O)):sha(p) for folder in (d,w) for p in folder.iterdir() if p.is_file()}),indent=2)+'\n')
