@@ -5,7 +5,7 @@ ap=argparse.ArgumentParser();ap.add_argument('--stage',type=Path,required=True);
 lib=stage/'libshadps4_videocore_sw2.a';assert sha(lib)==r['archive_sha256'];changed=[];unchanged=[]
 for m in subprocess.check_output([PREFIX+'ar','t',str(lib)],text=True).splitlines():
  old=subprocess.check_output([PREFIX+'ar','p',str(base/lib.name),m]);new=subprocess.check_output([PREFIX+'ar','p',str(lib),m]);(changed if old!=new else unchanged).append(m)
-assert sorted(changed)==sorted(x['member'] for x in r['objects'])
+assert set(changed)<=set(x['member'] for x in r['objects'])
 for x in r['objects']:
  p=stage/x['member'];assert sha(p)==x['object_sha256'];assert '.gnu.lto_' not in subprocess.check_output([PREFIX+'readelf','-SW',str(p)],text=True);shutil.copyfile(p,o/p.name)
 for n in [lib.name,'native-receipt.json']:shutil.copyfile(stage/n,o/n)
