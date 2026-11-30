@@ -1,0 +1,25 @@
+from pathlib import Path
+import json,re,collections,subprocess,hashlib
+R=Path(__file__).resolve().parents[2];W=Path('/mnt/v/masseffect/me1-sw2/out/t1198')
+def row(l):return dict(re.findall(r'(\w+)=([^\s]+)',l))
+def num(v):return int(v,0)
+runs=[]
+for O in sorted(W.glob('capture*')):
+ p=O/'device/startup.log'
+ if not p.exists():continue
+ ls=p.read_text(errors='replace').splitlines();ent={num(row(l)['id']):row(l) for l in ls if l.startswith('HOST_POLL_ENTER ')};leave={num(row(l)['id']):row(l) for l in ls if l.startswith('HOST_POLL_LEAVE ')};progress=[row(l) for l in ls if l.startswith('HOST_POLL_PROGRESS ')];detail=[row(l) for l in ls if l.startswith('HOST_POLL_DETAIL ')];summary=[row(l) for l in ls if l.startswith('HOST_POLL_SUMMARY ')];faults=[l for l in ls if l.startswith(('HOST_BLOCK_FAULT','HOST_FAULT','HOST_INDIRECT_UNMAPPED'))]
+ assert ent and not faults
+ assert all(e['target']=='0x6da570' and e['slot_target']==e['target'] and e['vtable_mem']==e['vtable_reg']=='0x2237c30' and e['vvalid']==e['tvalid']=='1' and e['mask']=='15' for e in ent.values())
+ assert all(l['mask']=='15' and l['target']=='0x6da570' for l in list(leave.values())+progress)
+ pairs=[dict(enter=ent[k],leave=leave[k]) for k in sorted(ent.keys()&leave.keys())]
+ # Signed x86 32-bit comparisons, no arithmetic wrap in recorded positive cases.
+ signed=lambda x:(num(x)+(1<<31))%(1<<32)-(1<<31)
+ examples=[]
+ for p in progress:
+  a8,ac,b4,d0=[signed(p[k]) for k in ['a8','ac','b4','d0']]
+  examples.append(dict(**p,range_ready=ac<=a8 and a8+4<=b4 and d0==0))
+ result=dict(run=O.name,execution=json.loads((O/'execution.json').read_text()),paired=len(pairs),unpaired_enters=sorted(ent.keys()-leave.keys()),unpaired_leaves=sorted(leave.keys()-ent.keys()),sampled_objects=sorted(set(e['object'] for e in ent.values())),sampled_results=dict(collections.Counter(l['eax'] for l in leave.values())),positive_records=len(progress),positive_examples=examples[:4],positive_range_consistency=all(p['range_ready'] for p in examples),detail_masks=dict(collections.Counter(d['mask'] for d in detail)),last_counters=summary[-1],seen_lower_bound=num(summary[-1]['seen']),suppressed_in_prefix=num(summary[-1]['seen'])-len(ent),wait_trace=[row(l) for l in ls if l.startswith('HOST_WAIT_TRACE ') and row(l).get('guest_ret')=='0x6da477'],functional_30=any(l.startswith('T886_MAIN_PROGRESS ') and ' flip=30 ' in l for l in ls),functional_150=any(l.startswith('T886_MAIN_PROGRESS ') and ' flip=150 ' in l for l in ls),sealed=any(l.startswith('T899_CAPTURE_SEALED') for l in ls),faults=faults,pairs=pairs,details=detail)
+ runs.append(result)
+B=R/'out/t1198/build';nm=subprocess.check_output(['aarch64-linux-gnu-nm','-n',str(B/'lift-host')],text=True);symbol=next(l for l in nm.splitlines() if l.endswith(' _fn_0x6da570'));assert all(e['enter']['resolved']==hex(int(symbol.split()[0],16)) for r in runs if r['execution']['binary_sha256']==json.loads((B/'build.json').read_text())['sha256'] for e in r['pairs'])
+report=dict(task='T1198 (sondeo virtual)',guest_function='0x6da570',guest_caller='0x6da3a0',return_filter='0x6da48c',object_file='code_139.o',linked_symbol=symbol,runs=runs,observed=['Effective target 0x6da570 from vtable 0x2237c30 + 0x88, confirmed by both register and validated memory read.','EAX zero and nonzero both observed in capture02/03, with changing positions on the same object.','For recorded EAX=1 events, ac <= position and position+4 <= b4 and d0=0.','sceKernelUsleep(0) returns 0 at caller return 0x6da477, as in T1189.'],inferences=['Offsets ac/b4 delimit a currently available interval; a8 is consumption/request position. Target includes interval swap/refill paths, asynchronous operations receiving &d0 and &d4 and atomic increments of these fields.','No observed permanent stall and no justified unconditional sleep/return substitution. Next CPU work should attribute the asynchronous refill/completion path and preserve its progress condition, rather than port this polling loop solely for speed.'],limits=['Diagnostic native reference84 adaptation using 85863e1b bank, VC mock and silent audio, not physical Switch.','Extra diagnostics change scheduling; no timings or performance comparisons are reported.','Scalar reads are validated by process_vm_readv but not a simultaneous snapshot; no writer identity is observed.','First32 plus every4096, max256 pairs; capture02/03 also first32 nonsampled positive returns. Omitted observations are intentional sampling, not zero-return evidence.','Counters are prefix snapshots; intentional external termination bypasses atexit, so total calls after last summary are unknown. Enter/leave log pairing loss is enumerated separately.','Positive nonsampled records have only post-state; no pre-state is invented. No guest allocation lifetime or semantics proved merely by readable addresses.','Guest class/file name and whole producer/callback path remain unproven. Original frozen candidates and wait/response policies unchanged.'])
+(W/'analysis.json').write_text(json.dumps(report,indent=2)+'\n');print([(r['run'],r['paired'],r['positive_records'],r['last_counters'],r['positive_range_consistency']) for r in runs])
