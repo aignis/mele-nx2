@@ -3,6 +3,7 @@
 #include <cstdint>
 #include <cstddef>
 #include <cstring>
+#include <cstdio>
 struct Context {
  uint64_t reg[98]; void* cfa; void* ra; void* lsda; uint64_t bases[3];
  uint64_t flags, version, args_size; char by_value[98];
@@ -18,7 +19,7 @@ void unwind_test(const char* mode) {
  if(!strcmp(mode,"exceptions")) {
   try { Guard outer; try {nested();} catch(int n) { assert(n==17 && destroyed==1); throw; } }
   catch(int n) {assert(n==17 && destroyed==2);}
-  trace();assert(frames>=4);return;
+  trace();assert(frames>=4);printf("destructors=%d rethrow=17 backtrace_frames=%d\n",destroyed,frames);return;
  }
  Context c{};bool saved=strstr(mode,"saved") && !strstr(mode,"absent");
  if(saved) {c.flags=uint64_t(1)<<62;c.reg[46]=7;c.by_value[46]=1;}

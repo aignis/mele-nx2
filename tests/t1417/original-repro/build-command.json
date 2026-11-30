@@ -1,0 +1,10 @@
+[
+  "/usr/lib/llvm-19/bin/clang",
+  "--target=aarch64-linux-gnu",
+  "-B/usr/lib/gcc-cross/aarch64-linux-gnu/13",
+  "-L/usr/lib/gcc-cross/aarch64-linux-gnu/13",
+  "--sysroot=/home/icasula/e1-t590-native-inputs/out/t285/sysroot",
+  "/home/icasula/t1412-unwinder/probe.c",
+  "-o",
+  "/home/icasula/t1412-unwinder/probe"
+]
