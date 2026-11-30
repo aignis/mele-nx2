@@ -12,6 +12,7 @@ extern void t8_diag_reset(void) __attribute__((weak));
 extern unsigned lift_overlay_diagnostic_count(void) __attribute__((weak));
 extern void lift_overlay_diagnostic_action(unsigned index,int delta) __attribute__((weak));
 extern void lift_overlay_diagnostic_line(unsigned index,char *dst,size_t size) __attribute__((weak));
+int lift_overlay_cpu_metrics_line(char *dst,size_t n,unsigned enabled) { return snprintf(dst,n,"Métricas CPU < %s >",enabled?"ON":"OFF"); }
 void lift_overlay_init(LiftOverlay *s) { memset(s,0,sizeof(*s)); s->config.hud=1; s->config.fps=60; s->config.refresh_ms=1000; }
 uint32_t lift_overlay_input(LiftOverlay *s,uint32_t b,uint64_t now) {
  const uint32_t chord=OVERLAY_ZL|OVERLAY_ZR|OVERLAY_MINUS, nav=OVERLAY_UP|OVERLAY_DOWN|OVERLAY_LEFT|OVERLAY_RIGHT|OVERLAY_A|OVERLAY_B;
@@ -309,6 +310,7 @@ void lift_overlay_get_hud_lines(char *dst,size_t n) {
   if(sub){char val[96]={0};if(lift_overlay_diagnostic_line)lift_overlay_diagnostic_line(7,val,sizeof val);snprintf(rows[7],128,"Capturar progreso GPU [A] %s",val);}
   if(sub && lift_overlay_diagnostic_line)lift_overlay_diagnostic_line(8,rows[8],128);
   if(sub && lift_overlay_diagnostic_line)lift_overlay_diagnostic_line(9,rows[9],128);
+  if(sub)lift_overlay_cpu_metrics_line(rows[11],128,lift_registered_cpu_enabled());
   if(sub)lift_overlay_resolution_line(rows[10],128,__atomic_load_n(&g_resolution_pending,__ATOMIC_ACQUIRE),g_resolution_applied);
   size_t used=strlen(dst);if(used<n)snprintf(dst+used,n-used,"\n%s",sub?"Avanzado":"Opciones");
   for(unsigned i=0;i<(sub?12u:6u);i++){used=strlen(dst);if(used<n)snprintf(dst+used,n-used,"\n%c %s",sel==i?'>':' ',rows[i]);}
