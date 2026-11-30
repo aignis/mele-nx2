@@ -19,10 +19,10 @@ struct IO {
 };
 struct Ops {
     bool handles[Slots]{};
-    int live{}, calls{}, freed{}, fail_at{3}, records{}, log_fail{-1};
+    int live{}, calls{}, freed{}, fail_at{3}, records{}, log_fail{-1}, repeat_fail_at{-1};
     bool admission_enabled{true}, log_failed{};
-    int Allocate(size_t i){assert(admission_enabled && !log_failed); ++calls; if(live==fail_at)return -2; assert(!handles[i]);handles[i]=true;++live;return 0;}
-    void Free(size_t i){assert(handles[i]);handles[i]=false;--live;++freed;}
+    int Allocate(size_t i){assert(admission_enabled && !log_failed); ++calls; if(live==(freed && repeat_fail_at>=0?repeat_fail_at:fail_at))return -2; assert(!handles[i]);handles[i]=true;++live;return 0;}
+    void Free(size_t i){assert(handles[i] && i==size_t(live-1));handles[i]=false;--live;++freed;}
     bool Empty(){return live==0;}
     bool Record(const char*,size_t,int,const Result&){log_failed=records++==log_fail;return !log_failed;}
 };
@@ -38,6 +38,8 @@ int main(){
     Freeze(path);assert(requested);unlink(path);
     for(int mode=0;mode<=4;++mode){IO io;io.mode=mode;auto ok=Durable(io,"abcdefgh",8);assert(ok==(mode<2));if(ok)assert(io.data=="abcdefgh" && io.syncs==1);}
     Ops normal;auto r=Run(normal);assert(r.first_failure && r.first_error==-2 && r.additional==3*Block && r.recovery && normal.freed==6 && normal.calls==8 && normal.Empty());
+    Ops less;less.repeat_fail_at=2;r=Run(less);assert(!r.series_match && !r.recovery && less.Empty() && r.recovered==2*Block);
+    Ops more;more.repeat_fail_at=4;r=Run(more);assert(!r.series_match && !r.recovery && more.Empty() && r.recovered==4*Block);
     Ops first;first.fail_at=0;r=Run(first);assert(r.first_failure && r.additional==0 && first.Empty() && first.calls==2);
     Ops bounded;bounded.fail_at=10;r=Run(bounded,2);assert(r.bounded && !r.first_failure && r.recovery && bounded.freed==4);
     // Inject a persistence error at every state. All acquired handles must be

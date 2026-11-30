@@ -28,7 +28,9 @@ def main():
  for mode in ['off','on']:
   d=o/'configs'/mode;d.mkdir(parents=True)
   for n in ['me1-sparse-guard.cfg','me1-115-a.cfg','me1-115-b.cfg','me1-imported-snapshot.cfg','me1-backing-probe.cfg']:(d/n).write_bytes(b'1\n' if mode=='on' and n=='me1-backing-probe.cfg' else b'0\n')
- r.update(task='T1383 (sonda de backing)',base_archive_sha256=sha(a.base/lib.name),archive_sha256=sha(lib),objects=changed,snapshot='E1_PENDING',reference='119 fixed driver; retain original t1373 driver')
+ driver=a.base.parent/'driver'
+ assert sha(driver/'lib/libouncevk.a')=='0860cb732797d06236708c195934a1a0a601d0e3468bffd5e245eb79727cfa1f'
+ r.update(archive=lib.name,driver_files={str(p):sha(p) for p in sorted(driver.rglob('*')) if p.is_file()},task='T1385 (sonda de backing)',base_archive_sha256=sha(a.base/lib.name),archive_sha256=sha(lib),objects=changed,snapshot='NOT_USED; system return unproven',reference='119 fixed driver; retain original t1373 driver')
  for name in ['native-receipt.json','compose-recipe.json']:(o/name).write_text(json.dumps(r,indent=2))
  (o/'SHA256SUMS').write_text(''.join(sha(p)+'  '+str(p.relative_to(o))+'\n' for p in sorted(o.rglob('*')) if p.is_file()))
  print('PASS',sha(lib),flush=True)

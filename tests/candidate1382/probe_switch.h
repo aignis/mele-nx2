@@ -5,6 +5,7 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <cstdlib>
+#include <cstring>
 #include <vulkan/vulkan.hpp>
 namespace Probe1382 {
 struct FileIO {
@@ -13,16 +14,16 @@ struct FileIO {
  int Sync(){return ::fsync(fd);}
 };
 struct DriverOps {
- VkDevice device{}; VkDeviceMemory handles[Slots]{};
+ VkDevice device{}; VkDeviceMemory handles[Slots]{}; uint64_t generations[Slots]{}; uint32_t series{1};
  uint32_t type{}; uint64_t live{},initial{}; FileIO io{-1};
  bool Emit(const char* phase,size_t index,int rc,uint64_t additional,uint64_t recovered,const char* reason){
-  char line[768];int n=snprintf(line,sizeof line,"T1383 phase=%s type=%u index=%zu block=%llu result=%d live=%llu initial_import=%llu additional=%llu import_plus_additional=%llu recovered=%llu reason=%s initial_total_unknown=1 snapshot=E1_PENDING allocator_counters=UNAVAILABLE ledger_is_direct_only=1\n",phase,type,index,(unsigned long long)Block,rc,(unsigned long long)live,(unsigned long long)initial,(unsigned long long)additional,(unsigned long long)(initial+additional),(unsigned long long)recovered,reason);
+  char line[1536];int n=snprintf(line,sizeof line,"T1383 phase=%s type=%u series=%u index=%zu block=%llu result=%d live=%llu initial_import=%llu additional=%llu import_plus_additional=%llu recovered=%llu reason=%s initial_total_unknown=1 snapshot=NOT_USED ledger_is_direct_only=1 system_return_unproven=1 handles_live=%llu handle=0x%llx generation=%llu\n",phase,type,series,index,(unsigned long long)Block,rc,(unsigned long long)live,(unsigned long long)initial,(unsigned long long)additional,(unsigned long long)(initial+additional),(unsigned long long)recovered,reason,(unsigned long long)(live/Block),(unsigned long long)(index<Slots?uint64_t(handles[index]):0),(unsigned long long)(index<Slots?generations[index]:0));
   return n>0 && size_t(n)<sizeof line && Durable(io,line,size_t(n));
  }
  int Allocate(size_t i){
   VkMemoryAllocateInfo info{VK_STRUCTURE_TYPE_MEMORY_ALLOCATE_INFO};info.allocationSize=Block;info.memoryTypeIndex=type;
   VkDeviceMemory h{};int rc=VULKAN_HPP_DEFAULT_DISPATCHER.vkAllocateMemory(device,&info,nullptr,&h);
-  if(rc==VK_SUCCESS){handles[i]=h;live+=Block;}return rc;
+  if(rc==VK_SUCCESS){handles[i]=h;++generations[i];live+=Block;}return rc;
  }
  void Free(size_t i){
   // Free is mandatory even after persistence failure; never pass direct
@@ -35,7 +36,14 @@ struct DriverOps {
  bool cleanup_durable{true};
  bool Empty(){return live==0 && cleanup_durable;}
  bool Record(const char* phase,size_t i,int rc,const Result& r){
-  return cleanup_durable && Emit(phase,i,rc,r.additional,r.recovered,r.first_failure?"first_failure":r.bounded?"test_cap":"running");
+  if(std::strcmp(phase,"initial")==0)series=1;
+  if(std::strcmp(phase,"reuse_attempt")==0 || std::strcmp(phase,"reuse_terminal_attempt")==0)series=2;
+  bool ok=cleanup_durable && Emit(phase,i,rc,r.additional,r.recovered,r.first_failure?"first_error_real":r.bounded?"test_cap":"running");
+  if(ok && std::strcmp(phase,"summary")==0){
+   char line[512];int n=snprintf(line,sizeof line,"T1385 comparison type=%u first_bytes=%llu second_bytes=%llu first_error=%d second_error=%d terminal_attempted=%u series_match=%u empty=%u durable=%u test_cap=%u system_return_unproven=1\n",type,(unsigned long long)r.additional,(unsigned long long)r.recovered,r.first_error,r.repeat_error,r.terminal_attempted,r.series_match,Empty(),r.durable,r.bounded);
+   ok=n>0 && size_t(n)<sizeof line && Durable(io,line,size_t(n));
+  }
+  return ok;
  }
 };
 inline void Execute(VkPhysicalDevice physical,VkDevice device,uint64_t imported,const char* path){
@@ -61,4 +69,3 @@ inline void Execute(VkPhysicalDevice physical,VkDevice device,uint64_t imported,
  std::exit(ok && final && closed?EXIT_SUCCESS:EXIT_FAILURE);
 }
 }
-

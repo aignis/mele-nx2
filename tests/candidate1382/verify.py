@@ -20,4 +20,4 @@ if __name__=='__main__':
   assert '.gnu.lto_' not in subprocess.check_output([P+'readelf','-SW',str(out/n)],text=True)
   assert b[n]==sha(out/n)
  asm=subprocess.check_output([P+'objdump','-drC',str(out/'src__video_core__buffer_cache__buffer.cpp.o')],text=True);(out/'probe-disassembly.txt').write_text(asm)
- (out/'verification.json').write_text(json.dumps(dict(changed=changed,unchanged=len(a)-len(changed),architecture='AArch64',lto=False,snapshot='E1_PENDING'),indent=2));print('PASS',len(a),changed)
+ (out/'verification.json').write_text(json.dumps(dict(changed=changed,unchanged=len(a)-len(changed),architecture='AArch64',lto=False,snapshot='NOT_USED; system return unproven'),indent=2));print('PASS',len(a),changed)

@@ -25,7 +25,8 @@ template<class IO> bool Durable(IO& io, const char* p, size_t size) {
 
 struct Result {
     uint64_t additional{}, recovered{};
-    int first_error{};
+    int first_error{}, repeat_error{};
+    bool terminal_attempted{}, series_match{};
     bool durable{true}, first_failure{}, bounded{}, recovery{};
 };
 
@@ -46,7 +47,7 @@ template<class Ops> Result Run(Ops& ops, size_t limit = Slots) {
         const int rc = ops.Allocate(count);
         if (rc) { r.first_error = rc; r.first_failure = true; }
         else { ++count; r.additional += Block; }
-        if (!record("result", count, rc) || rc) break;
+        if (!record("result", rc ? count : count - 1, rc) || rc) break;
     }
     r.bounded = count == limit && !r.first_failure;
     record("before_cleanup", count, r.first_error);
@@ -59,20 +60,23 @@ template<class Ops> Result Run(Ops& ops, size_t limit = Slots) {
     while (r.durable && reuse < count) {
         if (!record("reuse_attempt", reuse, 0)) break;
         const int rc = ops.Allocate(reuse);
+        r.repeat_error = rc;
         if (!rc) { ++reuse; r.recovered += Block; }
-        if (!record("reuse_result", reuse, rc) || rc) break;
+        if (!record("reuse_result", rc ? reuse : reuse - 1, rc) || rc) break;
     }
     bool terminal_matches = true;
     if (r.durable && reuse == count && r.first_failure) {
         if (record("reuse_terminal_attempt", reuse, 0)) {
             int rc = ops.Allocate(reuse);
+            r.terminal_attempted = true; r.repeat_error = rc;
             terminal_matches = rc == r.first_error;
             if (!rc) { ++reuse; r.recovered += Block; }
-            record("reuse_terminal_result", reuse, rc);
+            record("reuse_terminal_result", rc ? reuse : reuse - 1, rc);
         }
     }
     for (size_t i = reuse; i; --i) ops.Free(i - 1);
-    r.recovery = r.durable && terminal_matches && reuse == count && ops.Empty();
+    r.series_match = terminal_matches && reuse == count && (!r.first_failure || r.terminal_attempted);
+    r.recovery = r.durable && r.series_match && ops.Empty();
     record("summary", 0, r.first_error);
     return r;
 }
