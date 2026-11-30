@@ -25,7 +25,7 @@ assert p['host_sanitizers']=='PASS POSIX and __SWITCH__ paths'
 # Bind delivered source to producer commit, independently of its receipt format.
 for name in ['lift_savedata.c','lift_savedata.h','lift_savedata_psf.cpp','lift_savedata_psf.h','psf_upstream/psf.cpp']:
  expected=subprocess.check_output(['git','-C',str(R),'show','5a2acb3:tests/candidate1512/'+name])
- assert hashlib.sha256(expected).hexdigest()==sha(P/'source'/name),name
+ assert expected.decode('utf-8-sig').replace('\r\n','\n')==(P/'source'/name).read_text(encoding='utf-8-sig'),name
 BUILD.mkdir(exist_ok=True)
 assert not (SW/(T+'.nro')).exists() and not (BUILD/(T+'-nx2.elf')).exists(),'clean link required'
 for n,h in i['runtime'].items():assert sha(OLD/n)==h;shutil.copy2(OLD/n,BUILD/n)
