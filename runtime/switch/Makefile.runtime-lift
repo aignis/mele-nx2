@@ -385,3 +385,5 @@ runtime_lift.o lift_hle_io.o lift_rumble.o lift_rumble_hid.o: $(TOPDIR)/source/l
 
 lift_audio3d.o: $(TOPDIR)/source/lift_audio3d.cpp
 	$(CXX) $(CFLAGS) -std=gnu++20 -fno-exceptions -MD -MP -c $< -o $@
+
+OVERLAY_LIBPATHS := -L/mnt/v/masseffect/me1-sw2/out/t1373-compose119/driver/lib
