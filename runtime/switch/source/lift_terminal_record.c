@@ -12,8 +12,10 @@
 #include <pthread.h>
 #include <time.h>
 #endif
-#define RECORD_SIZE 3072
-#define PAYLOAD_SIZE 1536
+#define RECORD_SIZE LIFT_TERMINAL_RECORD_CAPACITY
+#define PAYLOAD_SIZE LIFT_TERMINAL_PAYLOAD_CAPACITY
+_Static_assert(LIFT_TERMINAL_GPU_CAPACITY + 768 <= PAYLOAD_SIZE,"heartbeat fields must fit payload");
+_Static_assert(PAYLOAD_SIZE + 1024 <= RECORD_SIZE,"payload and metadata must fit record");
 static int terminal_fd=-1;
 static char terminal_build[65],terminal_run[65];
 static uint64_t sequence,io_errors,reentries,short_writes;
@@ -122,11 +124,11 @@ void lift_terminal_heartbeat_once(void){
 #ifdef __SWITCH__
  u64 total=0,used=0,heap_base=0,heap_size=0;Result rt=svcGetInfo(&total,InfoType_TotalMemorySize,CUR_PROCESS_HANDLE,0),ru=svcGetInfo(&used,InfoType_UsedMemorySize,CUR_PROCESS_HANDLE,0),rh=svcGetInfo(&heap_base,InfoType_HeapRegionAddress,CUR_PROCESS_HANDLE,0),rs=svcGetInfo(&heap_size,InfoType_HeapRegionSize,CUR_PROCESS_HANDLE,0);
  field(&t,"process_total_rc",rt);field(&t,"process_used_rc",ru);field(&t,"process_total_bytes",total);field(&t,"process_used_bytes",used);field(&t,"heap_region_address_rc",rh);field(&t,"heap_region_size_rc",rs);xfield(&t,"heap_region_address",heap_base);field(&t,"heap_region_size_bytes",heap_size);
- text(&t," process_available_interpretation=not_free_memory heap_region_size_interpretation=virtual_region_not_allocator_free");
+ text(&t," process_available_interpretation=not_free_memory");text(&t," heap_region_size_interpretation=virtual_region_not_allocator_free");
 #else
  text(&t," process_counters=unavailable_host");
 #endif
- char gpu[400];size_t n=lift_terminal_gpu_snapshot(gpu,sizeof(gpu));if(n>sizeof(gpu))n=sizeof(gpu);text(&t," gpu=");for(size_t i=0;i<n;i++)byte(&t,gpu[i]);if(!n)text(&t,"unavailable");lift_terminal_record("heartbeat",t.data,t.n);errno=saved;
+ char gpu[LIFT_TERMINAL_GPU_CAPACITY];size_t n=lift_terminal_gpu_snapshot(gpu,sizeof(gpu));if(n>sizeof(gpu))n=sizeof(gpu);text(&t," gpu=");for(size_t i=0;i<n;i++)byte(&t,gpu[i]);if(!n)text(&t,"unavailable");lift_terminal_record("heartbeat",t.data,t.n);errno=saved;
 }
 static unsigned heartbeat_run;
 #ifdef __SWITCH__

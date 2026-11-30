@@ -15,6 +15,13 @@ extern "C" {
 void lift_terminal_record(const char *event, const void *payload, size_t length);
 /* Monotonic nanoseconds shared by all terminal records; no wall-clock time. */
 uint64_t lift_terminal_clock_ns(void);
+/* Shared capacities include room for the GPU provider NUL and terminal metadata.
+ * Providers must keep the full supported snapshot within GPU_CAPACITY (including
+ * NUL); the heartbeat reserves this capacity and preserves all returned bytes.
+ * Origins are stable event identifiers, at most 64 bytes. */
+#define LIFT_TERMINAL_GPU_CAPACITY 1536
+#define LIFT_TERMINAL_PAYLOAD_CAPACITY 3072
+#define LIFT_TERMINAL_RECORD_CAPACITY 4096
 /* Provider: bounded CPU-cached GPU state; never read GPU memory or wait.
  * Returns bytes written, excluding NUL, <= capacity; no NUL guaranteed.
  * NULL buffer is permitted only with capacity == 0; returns 0 when unavailable.
