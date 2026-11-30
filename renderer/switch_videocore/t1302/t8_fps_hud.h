@@ -89,6 +89,8 @@ inline bool FormatSupportsCopy(VkFormat fmt, bool& is_bgra) {
 
 // 5x7 bitmap font (MSB bit 4 = left column, bit 0 = right column).
 inline const uint8_t* GlyphRows(char ch) {
+    static constexpr uint8_t arrows[4][7]={{4,14,21,4,4,4,4},{4,4,4,4,21,14,4},{4,8,31,8,4,0,0},{4,2,31,2,4,0,0}};
+    if(ch>=1&&ch<=4)return arrows[ch-1];
     static constexpr uint8_t letters[26][7] = {
 {14,17,17,31,17,17,17},{30,17,17,30,17,17,30},{14,17,16,16,16,17,14},{30,17,17,17,17,17,30},{31,16,16,30,16,16,31},{31,16,16,30,16,16,16},{14,17,16,23,17,17,15},{17,17,17,31,17,17,17},{14,4,4,4,4,4,14},{7,2,2,2,18,18,12},{17,18,20,24,20,18,17},{16,16,16,16,16,16,31},{17,27,21,21,17,17,17},{17,25,21,19,17,17,17},{14,17,17,17,17,17,14},{30,17,17,30,16,16,16},{14,17,17,17,21,18,13},{30,17,17,30,20,18,17},{15,16,16,14,1,1,30},{31,4,4,4,4,4,4},{17,17,17,17,17,17,14},{17,17,17,17,17,10,4},{17,17,17,21,21,21,10},{17,17,10,4,10,17,17},{17,17,10,4,4,4,4},{31,1,2,4,8,16,31}};
     if (ch >= 'a' && ch <= 'z') ch -= 'a' - 'A';
@@ -238,7 +240,7 @@ inline bool RasterizeBanner(uint8_t* dst, const HudRect& rect, const char* text,
     if(panel) {
         const uint32_t yline=rect.h-footer;
         for(uint32_t x=1;x+1<rect.w;++x) PackPixel(dst+(size_t(yline)*rect.w+x)*4,36,41,52,255,is_bgra);
-        const char* footer="ARRIBA ABAJO   A ELEGIR   B VOLVER";
+        const char* footer="\1\2 MOVER  \3\4 VALOR  A ACCION  B VOLVER";
         for(uint32_t c=0;footer[c];++c) { const uint8_t* glyph=GlyphRows(footer[c]); for(uint32_t gy=0;gy<7;++gy)for(uint32_t gx=0;gx<5;++gx)if((glyph[gy]>>(4-gx))&1u)for(uint32_t sy=0;sy<rect.scale;++sy)for(uint32_t sx=0;sx<rect.scale;++sx){uint32_t x=8+(c*6+gx)*rect.scale+sx,y=yline+5+gy*rect.scale+sy;if(x<rect.w-1&&y<rect.h)PackPixel(dst+(size_t(y)*rect.w+x)*4,245,247,250,255,is_bgra);}}
     }
     return true;
@@ -337,7 +339,7 @@ struct State {
                 // formatting getter, and must not apply commands during either pass.
                 if(lift_overlay_set_hud_budget)lift_overlay_set_hud_budget(columns,geometry.rows,0);
                 lift_overlay_get_hud_lines(text,sizeof text);text[sizeof text-1]=0;
-                if(*text) {
+                if(*text && !panel) {
                     char suffix[2048]={}, wrapped_suffix[4096];unsigned reserved=0;
                     bool overflow=false;
                     auto append=[&](const char* value) {
