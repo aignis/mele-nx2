@@ -80,7 +80,7 @@ def summarize(directory, analyzer, reader=None):
     output = [f'MEMORIA — build {build}; run {session}']
     for title, keys in [('Cuota total', ['limit_bytes', 'total_limit']), ('Cuota HOST_VISIBLE', ['host_visible_limit'])]:
         quota_rows = rows + [(fields(line), ref) for line, ref in textlogs if 'T1406_GC ' in line]
-        output.append(f'{title} (m?xima observada): {peak(quota_rows, keys)}')
+        output.append(f'{title} (m\u00e1xima observada): {peak(quota_rows, keys)}')
     quota = [(fields(line), ref) for line, ref in textlogs if 'T1406_GC ' in line]
     if quota:
         f, ref = quota[-1]
@@ -93,7 +93,7 @@ def summarize(directory, analyzer, reader=None):
                f'Pico lógico imágenes (no sumar a VMA): {peak(rows, ["tex_image_bytes"])}']
     for label, key, byte in [('GC visitas', 'tex_visited', False), ('GC exclusiones', 'tex_skipped', False), ('GC expulsiones lógicas', 'tex_evicted', False), ('GC buffers expulsados', 'gc_evicted_bytes', True), ('Drenajes preventivos', 'preventive_drains', False), ('Devuelto al driver, contador observado', 'returned_to_driver', True)]:
         output.append(f'{label}: {cumulative(rows, key, byte)}')
-    output.append('Scratch/staging liberados: N/D (sin ledger espec?fico de devoluci?n)')
+    output.append('Scratch/staging liberados: N/D (sin ledger espec\u00edfico de devoluci\u00f3n)')
     rejected = [ref for f, ref in rows if f.get('event') == 'vkAllocateMemory' and f.get('admitted') == '0']
     actual = [ref for f, ref in rows if f.get('event') == 'vkAllocateMemory' and f.get('admitted') == '1' and f.get('result') == '-2']
     output.append('Rechazos de admisión registrados: ' + (f'{len(rejected)} [{rejected[0]} … {rejected[-1]}]' if rejected else 'N/D (sin registros acreditados)'))
