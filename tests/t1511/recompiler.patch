@@ -1,0 +1,326 @@
+diff --git a/cmd/t1511/main.go b/cmd/t1511/main.go
+new file mode 100644
+index 0000000..2ba4181
+--- /dev/null
++++ b/cmd/t1511/main.go
+@@ -0,0 +1,54 @@
++package main
++
++import (
++	"debug/elf"
++	"encoding/json"
++	"fmt"
++	"os"
++	"ps4-recomp/pkg/disasm"
++	"ps4-recomp/pkg/elfloader"
++	"ps4-recomp/pkg/emitter"
++	"ps4-recomp/pkg/lifter"
++	"strconv"
++	"strings"
++)
++
++func must(e error) {
++	if e != nil {
++		panic(e)
++	}
++}
++func main() {
++	img, e := os.ReadFile(os.Args[1])
++	must(e)
++	knownBytes, e := os.ReadFile(os.Args[2])
++	must(e)
++	known := map[uint64]bool{}
++	for _, s := range strings.Fields(string(knownBytes)) {
++		v, e := strconv.ParseUint(s, 16, 64)
++		must(e)
++		known[v] = true
++	}
++	entry, end := uint64(0x7b330), uint64(0x8132a)
++	loaded := &elfloader.LoadedELF{MemoryImage: img, ExecRanges: []elfloader.AddrRange{{Start: 0, End: 0x1cf4000}}, FuncBounds: []elfloader.AddrRange{{Start: entry, End: end}}, UnwindRanges: []elfloader.AddrRange{{Start: entry, End: end}}, SymbolByAddr: map[uint64]elfloader.Symbol{}, Sections: map[string]*elf.Section{}}
++	d, e := disasm.NewDisassembler(loaded)
++	must(e)
++	fn, _, e := d.DisasmFunction(entry)
++	must(e)
++	for _, b := range fn.Blocks {
++		for i := range b.Insts {
++			b.Insts[i].SkipFlags = false
++			b.Insts[i].CarryDead = false
++			b.Insts[i].OverflowDead = false
++		}
++	}
++	d.Functions[entry] = fn
++	b, e := json.MarshalIndent(fn, "", "  ")
++	must(e)
++	must(os.MkdirAll(os.Args[3], 0755))
++	must(os.WriteFile(os.Args[3]+"/cfg.json", b, 0644))
++	em := emitter.NewAsmEmitter(loaded, d, lifter.NewArm64Lifter(known))
++	_, e = em.EmitChunkedAsm(os.Args[3], 0)
++	must(e)
++	fmt.Printf("function=%#x end=%#x blocks=%d targets=%#x\n", fn.EntryAddr, fn.EndAddr, len(fn.Blocks), fn.JumpTables)
++}
+diff --git a/pkg/disasm/base_copy_test.go b/pkg/disasm/base_copy_test.go
+new file mode 100644
+index 0000000..c150796
+--- /dev/null
++++ b/pkg/disasm/base_copy_test.go
+@@ -0,0 +1,41 @@
++package disasm
++
++import (
++	"golang.org/x/arch/x86/x86asm"
++	"testing"
++)
++
++func TestTableBaseCopiedAfterLoad(t *testing.T) {
++	for _, tc := range []struct {
++		name string
++		copy []byte
++		want bool
++	}{
++		{"mov64", []byte{0x48, 0x89, 0xd0}, true}, {"mov64_alt", []byte{0x48, 0x8b, 0xc2}, true},
++		{"mov32", []byte{0x89, 0xd0}, false}, {"arithmetic", []byte{0x48, 0x83, 0xc0, 2}, false},
++		{"unproven_source", []byte{0x48, 0x89, 0xf0}, false},
++		{"destroyed_table", []byte{0x48, 0x31, 0xd2, 0x48, 0x89, 0xd0}, false},
++	} {
++		t.Run(tc.name, func(t *testing.T) {
++			code := []byte{0x48, 0x8d, 0x15, 0xf9, 3, 0, 0, 0x48, 0x83, 0xfb, 5, 0x77, 0x40, 0x48, 0x63, 0x3c, 0x9a}
++			code = append(code, tc.copy...)
++			code = append(code, 0x48, 0x01, 0xc7, 0xff, 0xe7)
++			w := []Instruction{}
++			for pc := 0; pc < len(code); {
++				in, e := x86asm.Decode(code[pc:], 64)
++				if e != nil {
++					t.Fatal(e)
++				}
++				w = append(w, Instruction{Address: uint64(pc), Inst: in})
++				pc += in.Len
++			}
++			sw, ok := matchJumpTable(w, nil, nil, nil, 0)
++			if ok != tc.want {
++				t.Fatal(ok, sw)
++			}
++			if ok && (sw.TableAddr != 0x400 || sw.BaseAddr != 0x400 || sw.Count != 6) {
++				t.Fatal(sw)
++			}
++		})
++	}
++}
+diff --git a/pkg/disasm/jumptable.go b/pkg/disasm/jumptable.go
+index 90a990f..46ba80e 100644
+--- a/pkg/disasm/jumptable.go
++++ b/pkg/disasm/jumptable.go
+@@ -346,6 +346,7 @@ func matchJumpTable(
+ 
+ 	// Trace the offset load before addIdx
+ 	loadIdx := -1
++	baseCopied := false
+ 	var tableReg, idxReg x86asm.Reg
+ 	var format JumpTableFormat
+ 	for i := addIdx - 1; i >= lo; i-- {
+@@ -370,9 +371,19 @@ func matchJumpTable(
+ 				}
+ 			}
+ 		}
+-		if modifiesReg(inst, offReg) || modifiesReg(inst, baseReg) {
++		if modifiesReg(inst, offReg) {
+ 			break
+ 		}
++		if modifiesReg(inst, baseReg) {
++			dst, ok0 := inst.Args[0].(x86asm.Reg)
++			src, ok1 := inst.Args[1].(x86asm.Reg)
++			// A full-width base copy is transparent to the offset slice. Its
++			// value must be proven equal to the table base below.
++			if inst.Op != x86asm.MOV || !ok0 || !ok1 || dst < x86asm.RAX || dst > x86asm.R15 || src < x86asm.RAX || src > x86asm.R15 {
++				break
++			}
++			baseCopied = true
++		}
+ 	}
+ 	if loadIdx < 0 {
+ 		return none, false
+@@ -391,6 +402,9 @@ func matchJumpTable(
+ 		return none, false
+ 	}
+ 
++	if baseCopied && (!foundBase || codeBase != tableAddr) {
++		return none, false
++	}
+ 	var baseAddr uint64
+ 	switch {
+ 	case sameGPR(baseReg, tableReg):
+diff --git a/pkg/disasm/t1511_test.go b/pkg/disasm/t1511_test.go
+new file mode 100644
+index 0000000..ec2bd49
+--- /dev/null
++++ b/pkg/disasm/t1511_test.go
+@@ -0,0 +1,170 @@
++package disasm
++
++import (
++	"debug/elf"
++	"encoding/json"
++	"fmt"
++	"golang.org/x/arch/x86/x86asm"
++	"os"
++	"ps4-recomp/pkg/elfloader"
++	"testing"
++)
++
++func TestT1511Evidence(t *testing.T) {
++	root := os.Getenv("T1511_OUT")
++	if root == "" {
++		root = "V:/masseffect/me1-sw2/out/"
++	}
++	loaded, e := elfloader.LoadELF("V:/masseffect/UP0006-CUSA19500_00-METR000000000000-A0100-V0100/ME1/LTCG-BioGame.elf")
++	if e != nil {
++		t.Fatal(e)
++	}
++	img, e := os.ReadFile(root + "126-cpu-jumptable/guest_image.bin")
++	if e != nil {
++		t.Fatal(e)
++	}
++	loaded.MemoryImage = img
++	var rows []struct {
++		Function string
++		Jump     uint64
++		Context  [][]json.RawMessage
++	}
++	b, e := os.ReadFile(root + "126-jumptable-audit/contexts.json")
++	if e != nil {
++		t.Fatal(e)
++	}
++	if e = json.Unmarshal(b, &rows); e != nil {
++		t.Fatal(e)
++	}
++	type R struct {
++		Function string
++		Jump     uint64
++		Metadata ResolvedJumpTable
++		OK       bool
++	}
++	out := []R{}
++	d, e := NewDisassembler(loaded)
++	if e != nil {
++		t.Fatal(e)
++	}
++	for _, r := range rows {
++		window := []Instruction{}
++		for _, c := range r.Context {
++			var pc uint64
++			if e := json.Unmarshal(c[0], &pc); e != nil {
++				t.Fatal(e)
++			}
++			in, e := Decode(img[pc:])
++			if e != nil {
++				t.Fatal(pc, e)
++			}
++			window = append(window, Instruction{Address: pc, Inst: in})
++		}
++		sw, ok := matchJumpTable(window, nil, nil, nil, 0)
++		out = append(out, R{r.Function, r.Jump, sw, ok})
++	}
++	b, e = json.MarshalIndent(out, "", "  ")
++	if e != nil {
++		t.Fatal(e)
++	}
++	if e = os.WriteFile(root+"127-cpu-jumptables/t1511/contexts-metadata.json", b, 0644); e != nil {
++		t.Fatal(e)
++	}
++	const entry = uint64(0xb3f130)
++	ex, ok := loaded.FuncExtent(entry)
++	if !ok || ex.Start != entry || ex.End != 0xc8b013 {
++		t.Fatal(ex)
++	}
++	_, _, e = d.DisasmFunction(entry)
++	if e != nil {
++		t.Fatal(e)
++	}
++	capBefore := append([]CapHitInfo{}, d.CapHitDetails...)
++	// Use the existing size-bounded decoder; no production budget changes.
++	loaded.SymbolByAddr[entry] = elfloader.Symbol{Name: "fn_b3f130", Address: entry, Size: ex.End - entry, Type: elf.STT_FUNC}
++	dec, e := NewDisassembler(loaded)
++	if e != nil {
++		t.Fatal(e)
++	}
++	dec.SkipFlagLiveness = true
++	fn, _, e := dec.DisasmFunction(entry)
++	if e != nil {
++		t.Fatal(e)
++	}
++	pcs := []uint64{}
++	indirect := []uint64{}
++	jumps := 0
++	calls := 0
++	directTargets := []uint64{}
++	errors := []string{}
++	ends := uint64(0)
++	for pc := entry; pc < ex.End; {
++		in, e := Decode(img[pc:])
++		if e != nil || in.Len == 0 {
++			t.Fatal(pc, e)
++		}
++		if pc+uint64(in.Len) > ex.End {
++			t.Fatal("crosses extent", pc)
++		}
++		pcs = append(pcs, pc)
++		if in.Op == x86asm.JMP {
++			jumps++
++			if rel, ok := in.Args[0].(x86asm.Rel); ok {
++				directTargets = append(directTargets, uint64(int64(pc)+int64(in.Len)+int64(rel)))
++			} else {
++				indirect = append(indirect, pc)
++			}
++		}
++		if isJcc(in.Op) {
++			rel, ok := in.Args[0].(x86asm.Rel)
++			if !ok {
++				t.Fatal(pc)
++			}
++			directTargets = append(directTargets, uint64(int64(pc)+int64(in.Len)+int64(rel)))
++		}
++		if in.Op == x86asm.CALL {
++			calls++
++		}
++		pc += uint64(in.Len)
++		ends = pc
++	}
++	starts := map[uint64]bool{}
++	for _, pc := range pcs {
++		starts[pc] = true
++	}
++	for _, pc := range directTargets {
++		if pc >= entry && pc < ex.End && !starts[pc] {
++			errors = append(errors, fmt.Sprintf("non-boundary target %#x", pc))
++		}
++	}
++	decoded := map[uint64]bool{}
++	for _, bb := range fn.Blocks {
++		for _, in := range bb.Insts {
++			decoded[in.Address] = true
++		}
++	}
++	missing := []uint64{}
++	for _, pc := range pcs {
++		if !decoded[pc] {
++			missing = append(missing, pc)
++		}
++	}
++	result := map[string]any{"entry": entry, "extent": ex, "bytes": ex.End - entry, "linear_end": ends, "instructions": len(pcs), "decoded_by_production_sized_path": len(decoded), "blocks": len(fn.Blocks), "indirect_jumps": indirect, "direct_jumps": jumps, "calls": calls, "tables": fn.JumpTables, "original_cap": capBefore, "sized_cap": dec.CapHits, "boundary_errors": errors, "not_in_sized_cfg": missing}
++	b, e = json.MarshalIndent(result, "", "  ")
++	if e != nil {
++		t.Fatal(e)
++	}
++	if e = os.WriteFile(root+"127-cpu-jumptables/t1511/cap.json", b, 0644); e != nil {
++		t.Fatal(e)
++	}
++	b, e = json.Marshal(pcs)
++	if e != nil {
++		t.Fatal(e)
++	}
++	if e = os.WriteFile(root+"127-cpu-jumptables/t1511/cap-pcs.json", b, 0644); e != nil {
++		t.Fatal(e)
++	}
++	if len(indirect) != 0 || len(errors) != 0 || len(missing) != 0 || dec.CapHits != 0 || ends != ex.End {
++		t.Fatal("scope incomplete", len(indirect), len(errors), len(missing), dec.CapHits)
++	}
++}

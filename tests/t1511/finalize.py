@@ -1,0 +1,17 @@
+from pathlib import Path
+import hashlib,json,subprocess,sys
+O=Path(sys.argv[1]).resolve() if len(sys.argv)>1 else Path(__file__).resolve().parent.parent;S=O/'t1511';sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+result=json.loads((S/'result.json').read_text());assert result['additional_targets']==12
+old=json.loads((S/'baseline/receipt.json').read_text());ref=O.parent/'126-jumptable-savedata-prepared';identity=json.loads((ref/'identity-effective.json').read_text());reference=next(k for k in identity['corpus'] if k.endswith('/code_008.o'));obj=O/'objects/code_008.o';assert obj.read_bytes()==(S/'code_008.o').read_bytes()
+intact=[r for r in json.loads((S/'baseline/intact-objects.json').read_text()) if r['path']!=reference];assert len(intact)==465;(O/'intact-objects.json').write_text(json.dumps(intact,indent=2))
+functions=json.loads((O/'functions.json').read_text());cfg=json.loads((S/'generated/cfg.json').read_text());f=next(r for r in functions if r['function']=='0x7b330');f.update(blocks=len(cfg['Blocks']),tables=8,target_relations=48,changed=True)
+f=next(r for r in functions if r['function']=='0xb3f130');f.update(capped=False,exclusion_closed_by='t1511/cap.json; existing size-bounded decoder; no indirect jumps',complete_instructions=212063)
+(O/'functions.json').write_text(json.dumps(functions,separators=(',',':')))
+counts=json.loads((O/'per-jump-counts.json').read_text());counts=[r for r in counts if r['jump'] not in ['0x7e595','0x7f098']]
+for pc in ['0x7e595','0x7f098']:counts.append(dict(function='0x7b330',jump=pc,existing=6,recovered=6,absent=0,existing_before=0,added=6))
+assert len(counts)==829;(O/'per-jump-counts.json').write_text(json.dumps(counts,indent=2));(O/'result.json').write_text(json.dumps(result,indent=2))
+project=subprocess.check_output(['git','-C','/home/icasula/e1-t1511-scan-exclusions','rev-parse','HEAD'],text=True).strip()
+receipt=dict(task='T1511 (scan exclusions)',delivery='V:/masseffect/me1-sw2/out/127-cpu-jumptables',ready=True,commit=project,branch='e1/t1511-scan-exclusions',worktree='/home/icasula/e1-t1511-scan-exclusions',recompiler_commit='ff6cb04e9a7d8c4dd2913bbac408cee7166d922d',recompiler_worktree='C:/src/PS4Recomp-t1511',reference_identity_sha256=sha(ref/'identity-effective.json'),reference_composition=identity['composition_commit'],reference_nro=identity['NRO'],reference_elf=identity['ELF'],replacements=[dict(path='objects/code_008.o',bytes=obj.stat().st_size,sha256=sha(obj),reference_path=reference,reference_sha256=identity['corpus'][reference],action='replace exactly one response-file entry/archive member; never link both')],changed_functions=['0x7b330'],new_targets=json.loads((S/'new-tables.json').read_text()),runtime_changed=False,global_dispatch_changed=False,production_safety_limits_changed=False,qemu=json.loads((S/'qemu/comparison.json').read_text()),isa=json.loads((S/'isa.json').read_text()),result=result,remaining='9,060 memory-loaded or forwarded targets without established static table/domain; full dispatch safety not claimed; E2 link/review/full ISA/physical validation external')
+(O/'receipt.json').write_text(json.dumps(receipt,indent=2))
+files=sorted(p for p in O.rglob('*') if p.is_file() and p!=O/'SHA256SUMS');(O/'SHA256SUMS').write_text(''.join(f'{sha(p)}  {p.relative_to(O).as_posix()}\n' for p in files))
+print('ready',receipt['ready'],'manifest files',len(files),'new object',sha(obj),'project',project)
