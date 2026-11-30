@@ -1,0 +1,64 @@
+T1512 (stat del guardado). Entrega aislada: V:/masseffect/me1-sw2/out/126-savedata-stat.
+Base del proveedor: out/126-savedata-fix/source, sin modificarla.
+Referencia de candidata: out/126-jumptable-savedata-prepared; no se enlaza ni cambia el 126.
+Interfaz: lift_savedata_hle("sceKernelStat", regs, guest, size, result).
+Abarca /savedata0 y sus descendientes, solo sobre montaje real; otras rutas siguen al shim.
+Aplicar delta.patch solo al proveedor base; usar objects/*.o como reemplazo del proveedor.
+Conservar el hook efectivo del 126. No reaplicar shim-hook.patch ni incorporar a 127.
+
+ABI Y COMPORTAMIENTO
+Referencia GPL shadPS4 main kernel/file_system.h, file_system.cpp y time.h,
+descargados durante T1512 (stat del guardado); copias completas y hashes en reference/ y receipt.json.
+https://github.com/shadps4-emu/shadPS4/blob/main/src/core/libraries/kernel/file_system.h
+https://github.com/shadps4-emu/shadPS4/blob/main/src/core/libraries/kernel/file_system.cpp
+OrbisKernelStat ocupa 120 bytes: inode +4, mode +8, nlink +10,
+atim +24, mtim +40, ctim +56, size +72, blocks +80, blksize +88,
+flags +92, gen +96, lspare +100, birthtim +104. Timespec son dos s64.
+Se serializan campos explicitamente desde metadata real. No se copia struct stat host.
+Archivo RO: tipo regular | 0555, nlink 1, bloques redondeados de 512, blksize 65536.
+RW: tipo regular | 0666, blksize 32768. Directorio: 040777, nlink 2,
+size 65536, blocks 128 y blksize 65536, segun upstream.
+Campos no disponibles permanecen cero. Switch/newlib aporta segundos, no nanosegundos.
+POSIX utiliza descriptor del montaje y fstatat sin seguir symlinks. Switch usa
+stat del backend SD tras verificar cadena; no fabrica existencia ni contenido.
+En ausencia de un archivo montado devuelve SCE ENOENT; ENOTDIR 0x80020014,
+EFAULT 0x8002000e; salida cero para ausencia despues de validar ruta y buffer.
+Traversal se rechaza con EACCES; POSIX rechaza symlinks. SD no expone symlinks.
+La simulacion host __SWITCH__ no acredita proteccion ante symlinks del host; se omite ese control.
+Rutas ajenas no interceptadas.
+
+REPRODUCCION
+wsl -d Ubuntu -- python3 /mnt/v/masseffect/me1-sw2/out/126-savedata-stat/recipe/package.py
+wsl -d Ubuntu -- python3 /mnt/v/masseffect/me1-sw2/out/126-savedata-stat/recipe/native.py
+wsl -d Ubuntu -- python3 /mnt/v/masseffect/me1-sw2/out/126-savedata-stat/recipe/finalize.py
+package.py ejecuta ASan/UBSan en backend POSIX y camino __SWITCH__ para host,
+y compila tres objetos AArch64 Switch PIE con comandos heredados de la base.
+Los objetos de consumer/ son HOST x86-64, no se usan en NRO.
+
+LECTOR REAL Y LIMITE
+native.py copia input-copy del paquete 126-real-profile-load. No toca originales.
+Perfil 2250 bytes, SHA256 33c80886d864dc8d69a011ba578bb4b016f9f4f1364c122a7d6f0f9a38ecb8d7.
+Imagen x86 original /home/icasula/e2-t29-qemu-20261124/guest_image.bin,
+SHA256 f0ebd7260812d4a0e9eab4b81b6c76ba2743bd320ee1803ff2f3b7f90aa6563a.
+Se ejecuta Search y Mount2 RO del proveedor. Luego instrucciones originales del lector
+_fn_0x161fdd0 en 0x162079f..0x1620a01: Stat en 0x16207ac, control del error,
+Open en 0x162093e, Read en 0x16209f4 y Close en 0x16209fc.
+Se suministra contexto del tramo: pathname ANSI y UTF16 construidos, TArray preasignado
+con cantidad del archivo y capacidad 512000. No se ejecuta la preparacion anterior
+0x161fdd0..0x162079f ni el cleanup posterior. No se afirma lector completo desde entrada.
+SIGTRAP single-step detecta el limite 0x1620a01 y vuelve al banco, sin parchear codigo.
+Stack sintetico mmap de 2 MB deja espacio a frames de senal XSAVE del host.
+Bindings kernel traducen punteros nativos al buffer del proveedor, sin sustituir el lector.
+El consumidor original 0x1c4ac50 -> 0x1c4c610 recibe exactamente el TArray leido.
+Objeto cero de 4096 bytes con bit 2 en +0x53c conforme al llamador real documentado
+por T1502 (consumidor UE3), out/126-real-profile-load/consumer/RECIPE.txt.
+Dos procesos validos aceptan retorno 1, version 50, 98 pares iguales al serializado.
+Archivos fisicamente truncado a 11 bytes y CRC alterado llegan por Stat/Open/Read,
+pero consumidor devuelve 0 y no activa aceptacion. Ausencia devuelve ENOENT y
+el control original salta Open/Read/Close. native-result.json conserva los cinco procesos.
+Esto acredita instrucciones x86 originales con contexto dirigido y proveedor real.
+No acredita traduccion AArch64, ejecucion Horizon ni el llamador UE3 completo.
+Falta inicializar file manager y almacenamiento UE3 para entrar desde 0x161fdd0,
+instalar el resultado en UBioGamerProfile y verificar menu y estado de carrera/nivel.
+El snapshot solo contiene perfil; no acredita restaurar una partida ni control jugable.
+Sin consola, cambios CPU, NRO nuevo, candidata de rendimiento ni mezcla con 127.
