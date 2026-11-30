@@ -1,4 +1,4 @@
-﻿T1461 / T1462 (ABI de guardado), resultado recibido del Orquestador.
+T1461 / T1462 (ABI de guardado), resultado recibido del Orquestador.
 No acreditados: SceFiosOpenParams, valores de flags ni errores FIOS PS4.
 No habilitar escritura FIOS ni traducir sus fallos con codigos kernel.
 T1462 retira por completo FIOS del nuevo proveedor: devuelve handled=0 sin alterar resultado ni memoria guest; permanece el dispatch legado 122 con sus limites, sin afirmar guardado completo.
@@ -9,3 +9,12 @@ La diferencia ABI no demuestra una causa del crash.
 Pendiente: Investigador comprueba callsites locales y ruta de archivos usada realmente por el guest.
 T1458 sigue provisional: persistencia PC acreditada mediante sceKernel*, no mediante FIOS ni en consola.
 Fuente upstream: https://github.com/shadps4-emu/shadPS4/blob/f952ac205b8b31f52e47c37a15e0b22b9558f2aa/src/core/libraries/save_data/savedata.cpp#L206-L214
+
+Complemento T1463 (ruta de guardado), Investigador para Ejecutor 3.
+No se ha localizado una cadena estatica guardado -> apertura -> escritura ni la construccion de sus parametros. No esta acreditado que el guardado use kernel/libc ni que requiera FIOS.
+El ELF efectivo 122 contiene referencias HLE: sceFiosFHOpenSync 0xb255918, sceFiosFHWriteSync 0xb254c78, sceSaveDataMount2 0xb256a18 y sceKernelOpen 0xb256a38.
+El barrido BL no encuentra llamadas directas a los destinos de tabla. Queda pendiente seguir despacho indirecto; no demuestra ausencia de llamadas.
+reference/sw_libc_shims.c:2052-2066,2105-2111 documenta OpenSync local: outFH en RSI, path en RDX, params ignorado. No acredita sizeof, alignof, campos ni flags de OpenParams ni vincula esa apertura con el guardado.
+No hay ejecucion SaveData observada en el run 122. Banco PC kernel: valida solo el backend y sus operaciones sobre memoria guest; no acredita el camino del juego ni guardado completo.
+Investigacion: ocho comandos shell, solo lectura; volcado extenso interrumpido y sustituido por barrido binario. Sin nuevos archivos del Investigador.
+Mantener FIOS deshabilitado en el proveedor, sin reutilizar flags/errores kernel. Mount2 @24 valido, sin identificar ruta de escritura ni causa del crash.
