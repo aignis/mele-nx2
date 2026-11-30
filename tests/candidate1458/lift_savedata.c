@@ -87,6 +87,24 @@ static int path(uint8_t*g,uint64_t s,uint64_t p,char*out){
  char check[512];strcpy(check,q);char *save,*c=strtok_r(check,"/",&save);while(c){if(!strcmp(c,"..")||!strcmp(c,".")){errno=EACCES;return -1;}c=strtok_r(NULL,"/",&save);}
  if(snprintf(out,1024,"%s/%s",mount_path,q)>=1024){errno=ENAMETOOLONG;return -1;}return 1;
 }
+static uint64_t save_icon(uint8_t*g,uint64_t size,uint64_t point,uint64_t icon){
+ if(!mount_name(g,size,point)||!valid(size,icon,56))return SD(0);
+ if(!mounted)return SD(4);if(readonly)return SD(13);
+ uint64_t buf=u64(g+icon),capacity=u64(g+icon+8),length=u64(g+icon+16);
+ if(length>capacity)length=capacity;if(!buf || (length&&!valid(size,buf,length)))return SD(0);
+ char folder[1024],file[1024];snprintf(folder,sizeof folder,"%s/sce_sys",mount_path);
+#ifdef __SWITCH__
+ if(!mkdir_ok(folder))return sd_error();
+#else
+ if(mkdirat(mount_fd,"sce_sys",0777)&&errno!=EEXIST)return sd_error();
+#endif
+ snprintf(file,sizeof file,"%s/sce_sys/icon0.png",mount_path);
+ int fd=saved_open(file,O_WRONLY|O_CREAT|O_TRUNC);if(fd<0)return sd_error();
+ uint64_t done=0;int error=0;
+ while(done<length){ssize_t n=write(fd,g+buf+done,(size_t)(length-done));if(n<0){if(errno==EINTR)continue;error=errno;break;}if(!n){error=EIO;break;}done+=(uint64_t)n;}
+ if(!error&&fsync(fd))error=errno;if(close(fd)&&!error)error=errno;
+ if(error){errno=error;return sd_error();}return 0;
+}
 static uint64_t mount_save(uint8_t*g,uint64_t s,uint64_t in,uint64_t out,int v2){
  if(!initialized)return SD(1);if(!valid(s,in,v2?64:80)||!valid(s,out,64))return SD(0);
  uint32_t user=u32(g+in),mode=u32(g+in+(v2?24:40));uint64_t dp=u64(g+in+(v2?8:16)),blocks=u64(g+in+(v2?16:32));
@@ -111,6 +129,7 @@ static uint64_t save_call(const char*n,const uint64_t*a,uint8_t*g,uint64_t s){
  if(EQ("sceSaveDataTerminate")){if(mounted)return SD(3);initialized=0;return 0;}
  if(EQ("sceSaveDataMount")||EQ("sceSaveDataMount2"))return mount_save(g,s,x,y,EQ("sceSaveDataMount2"));
  if(!initialized)return SD(1);
+ if(EQ("sceSaveDataSaveIcon"))return save_icon(g,s,x,y);
  if(EQ("sceSaveDataUmount")){if(!mount_name(g,s,x))return SD(0);if(!mounted)return SD(4);for(int i=0;i<64;i++)if(handles[i].used)return SD(3);mounted=0;
 #ifndef __SWITCH__
  close(mount_fd);mount_fd=-1;

@@ -18,3 +18,15 @@ reference/sw_libc_shims.c:2052-2066,2105-2111 documenta OpenSync local: outFH en
 No hay ejecucion SaveData observada en el run 122. Banco PC kernel: valida solo el backend y sus operaciones sobre memoria guest; no acredita el camino del juego ni guardado completo.
 Investigacion: ocho comandos shell, solo lectura; volcado extenso interrumpido y sustituido por barrido binario. Sin nuevos archivos del Investigador.
 Mantener FIOS deshabilitado en el proveedor, sin reutilizar flags/errores kernel. Mount2 @24 valido, sin identificar ruta de escritura ni causa del crash.
+
+T1464 (ruta kernel acreditada), Investigador para Ejecutor 3. Rectifica el limite T1463 para un camino concreto.
+Acreditada cadena estatica Mount2 -> apertura/escritura kernel en _fn_0x16416e0. FIOS no es necesario para ese camino. 0xb255918/0xb254c78/0xb256a18 son referencias de datos no ejecutables; buscar BL hacia ellas no resolvia callsites.
+me1_import_map: Mount2 guest 0x1cf6030, slot 0x259b728, traducido 0xa434be4; Open guest 0x1cf6040 -> 0xa434c30; Write guest 0x1cf6210 -> 0xa43539c. Trampolines cargan shim/direccion guest y saltan a _recomp_call_shim=0xa4a0e78; me1_name_table confirma nombres.
+Callers host efectivos: Mount2 0x7f1fa9c y 0x7f2a228; Open 0x7f2520c; Write 0x7f25488. Tabla en tools/build_import_map.py:237-245; resolucion por sitio runtime/switch/source/lift_dispatch.c:75-85.
+Guest 0x1643c3d-0x1643c73 inicializa 64 bytes: userId@0, dirName@8, blocks@16, mode@24 (0x32 o 1); Mount2 en 0x1643d0c.
+Rutina principal recibe resultado en rsp+0x6a0 y compone mountPoint/nombre con formato %s/%s en 0x1642bf2-0x1642c06, host 0x7f24a48-0x7f24aa8.
+Open guest 0x1642d63: RDI=path, ESI=0x601, EDX=0x1ff; conserva EAX como fd. Write 0x1642dd4: EDI=fd, RSI=buffer, RDX=longitud. Despues SaveIcon y KernelClose.
+Contraste x86: /home/icasula/e2-t29-qemu-20261124/guest_image.bin, SHA256 f0ebd7260812d4a0e9eab4b81b6c76ba2743bd320ee1803ff2f3b7f90aa6563a. Callsites/retornos coinciden con traduccion examinada.
+FIOS separado: Open guest 0x161a6b5/0x161cb84/0x161d274; Write 0x161a390. Primer Open: attr=0, outFH=rbp-0xc4, path en RDX, params=rbp-0xe0, 24 bytes inicializados y DWORD@0=1. No acredita sizeof, alineacion ni semantica general de flags.
+No demuestra ejecucion de esta ruta durante run122, cobertura de todos los guardados ni causa del crash.
+Banco actualizado: modo 0x32, Open 0x601; SaveIcon persiste sce_sys/icon0.png segun upstream y otro proceso lo lee via /savedata0. Prueba sintetica, no ejecucion del juego. FIOS sigue fuera del proveedor.
