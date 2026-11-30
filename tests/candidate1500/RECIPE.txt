@@ -1,0 +1,60 @@
+T1500 (carga de perfil real). Entrega: V:/masseffect/me1-sw2/out/126-real-profile-load.
+Interfaz publicada antes de las pruebas. Resultado: IO acreditado; consumo del juego
+no ejecutado y partida retomable no demostrada. No hay arreglo nuevo para el 126.
+
+ENTRADAS INMUTABLES
+out/run125-analysis/savedata-snapshot/268435457/M1.GamerProfile:
+GamerProfile.ps4sav: 2250 bytes, SHA256
+33c80886d864dc8d69a011ba578bb4b016f9f4f1364c122a7d6f0f9a38ecb8d7.
+sce_sys/param.sfo: 1596 bytes, SHA256
+e914379cd14022b345aa1ad2318055ddd1b95dae1b3a78501c3ca570eac14478.
+sce_sys/icon0.png: 52866 bytes, SHA256
+8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa.
+Recibo original de recogida verificado y conservado en evidence/collection-manifest.json.
+input-copy y work-copy-posix/switch son copias; originales nunca se montan ni se escriben.
+Proveedor, ABI y codec PSF: out/126-savedata-fix/source, sin modificaciones.
+Todos los hashes de SHA256SUMS del 126 se verifican antes y despues de las pruebas.
+Referencia shadPS4 f952ac205b8b31f52e47c37a15e0b22b9558f2aa: SaveData devuelve
+metadata PSF y operaciones de archivos. Ese codec no deserializa GamerProfile.ps4sav.
+
+INTERFAZ Y REPRODUCCION
+lift_savedata_hle recibe memoria guest y registros del ABI original.
+wsl -d Ubuntu -- python3 /mnt/v/masseffect/me1-sw2/out/126-real-profile-load/recipe/run.py
+wsl -d Ubuntu -- python3 /mnt/v/masseffect/me1-sw2/out/126-real-profile-load/recipe/evidence.py
+Requiere paquetes originales y devkitA64 para inventario ELF, gcc/g++ con ASan/UBSan.
+commands.json conserva compilacion/enlace del banco dirigido; no contiene corpus del juego.
+La segunda orden inventaria el banco historico por las rutas de result.json, sin lanzarlo.
+
+RESULTADOS
+Search MTIME DESC, capacidad 1024, params e infos: 1 hit, 1 resultado M1.GamerProfile.
+Filtro sin distinguir mayusculas y filtro sin coincidencias comprobados.
+Mount2 RO, Open kernel RO, Read, EOF, Lseek, Read, Close, Umount: PASS.
+Dos montajes por proceso en backend POSIX y camino __SWITCH__ compilado para host.
+Perfil, PSF e icono leidos completos por sceKernelRead, con comparacion byte a byte
+contra las copias reales, SHA256 de readback identicos a los originales.
+Metadata obtenida por Search y GetParam identica, contrastada ademas con extraccion
+PSF independiente: titulo, subtitulo, detalle, userParam y SAVEDATA_DIRECTORY.
+RO deniega Open escritura, SetParam y SaveIcon. Copias y originales conservan hashes.
+result.json y tests.log conservan resultados; readback-* conserva bytes recibidos.
+Sin fixture sintetica ni parser alternativo del perfil.
+
+LIMITE DEMOSTRADO Y BRECHA
+El ejecutable dirigido enlaza load.c + proveedor + codec PSF upstream, sin corpus
+ni deserializador del juego. La prueba termina al entregar bytes exactos al buffer
+guest: no ejecuta instrucciones de consumo ni acredita que el perfil sea aceptado.
+El banco de juego conservado es /home/icasula/e1-t1309-vulkan/out/t1309/renderer721/lift-host,
+SHA256 606c09bf00a4aef8e5afd609b00dcc866ce281751cbc642ae8cf17f87c33b6e9.
+Su identidad se verifica contra su recibo y no exporta lift_savedata_*; la orden de
+enlace conservada no incorpora el proveedor. La fuente historica observada devuelve
+cero resultados de Search. Su main solo selecciona startup 0x80 o 0xb3ded0: no tiene
+una interfaz para llamar al lector del perfil con contexto UE3 inicializado.
+Los extractos de fuente son evidencia documental, no equivalencia de instrucciones
+con el binario. No se lanzo ni recupero el banco completo; no se modifico CPU.
+Para acreditar consumo hace falta identificar el punto de entrada real del lector/
+deserializador y su contrato de archive/objetos UE3, o integrar el proveedor en el
+banco de juego y observar lectura mas aceptacion del perfil. Eso queda pendiente.
+Para acreditar una partida retomable falta identificar/aportar el estado de carrera/
+nivel y ejecutar menu/carga hasta confirmar estado restaurado; el nombre del archivo
+y su lectura integra no acreditan que contenga una partida retomable.
+La entrada suministrada solo contiene M1.GamerProfile, PSF e icono; no se acredita
+que existan o no otros guardados en la consola. No se ha mostrado ni retomado partida.
