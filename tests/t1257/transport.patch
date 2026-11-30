@@ -1,0 +1,11 @@
+--- 105/lift_session.c
++++ 107/lift_session.c
+@@ -356,7 +356,7 @@
+  if(n<0||(size_t)n>=capacity){errno=ENAMETOOLONG;return 0;}return 1;
+ }
+ int lift_session_emergency_fd(void){return emergency_fd;}
+-int lift_session_fatal_write(const char *data,unsigned long size){pf_switch_failure();/* Fatal batches use the preopened emergency descriptor if the primary sink
++int lift_session_fatal_write(const char *data,unsigned long size){/* Fatal batches use the preopened emergency descriptor if the primary sink
+  * fails (including short writes or fsync). Never retry forever or open a file. */
+  if(!data || size>65536)return 0;
+  if(raw_record(fatal_fd,data,(size_t)size))return 1;
