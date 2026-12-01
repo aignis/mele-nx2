@@ -1,0 +1,9 @@
+{
+  "safe_core": "98678c15",
+  "project_base": "a91b3105",
+  "recompiler_base": "678cff3b",
+  "recompiler_commit": "8a063e901d83ef3d49c40ac4a6b04cdadbffeacf",
+  "delivery": "/mnt/v/masseffect/me1-sw2/out/130-safe-flags-extended",
+  "default_off": true,
+  "whole_corpus_certificate": false
+}

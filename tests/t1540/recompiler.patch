@@ -1,0 +1,183 @@
+diff --git a/cmd/t1540/main.go b/cmd/t1540/main.go
+new file mode 100644
+index 0000000..83922b8
+--- /dev/null
++++ b/cmd/t1540/main.go
+@@ -0,0 +1,60 @@
++package main
++
++import (
++	"debug/elf"
++	"encoding/hex"
++	"os"
++	"ps4-recomp/pkg/disasm"
++	"ps4-recomp/pkg/elfloader"
++	"ps4-recomp/pkg/emitter"
++	"ps4-recomp/pkg/lifter"
++)
++
++func must(e error) {
++	if e != nil {
++		panic(e)
++	}
++}
++func main() {
++	out := os.Args[1]
++	must(os.MkdirAll(out, 0755))
++	img := make([]byte, 0x210000)
++	copy(img[0x100000:], []byte{0x48, 0xc7, 0xc0, 0x00, 0x00, 0x20, 0x00, 0xff, 0xd0, 0x48, 0xc7, 0xc0, 0x20, 0x00, 0x10, 0x00, 0xff, 0xe0})
++	if len(os.Args) > 4 && os.Args[4] == "direct" {
++		copy(img[0x100000:], []byte{0xe8, 0xfb, 0xff, 0x0f, 0, 0x90, 0x90, 0x90, 0x90})
++	}
++	a, e := hex.DecodeString(os.Args[2])
++	must(e)
++	copy(img[0x100020:], a)
++	b, e := hex.DecodeString(os.Args[3])
++	must(e)
++	copy(img[0x200000:], b)
++	loaded := &elfloader.LoadedELF{MemoryImage: img, ExecRanges: []elfloader.AddrRange{{Start: 0x100000, End: 0x200000 + uint64(len(b))}}, Sections: map[string]*elf.Section{}, SymbolByAddr: map[uint64]elfloader.Symbol{}}
++	d, e := disasm.NewDisassembler(loaded)
++	must(e)
++	for _, parts := range [][][2]uint64{{{0x100000, 0x100012}, {0x100020, 0x100020 + uint64(len(a))}}, {{0x200000, 0x200000 + uint64(len(b))}}} {
++		// Deliberately omit the YMM liveness hint: safe mode must preserve all upper halves.
++		fn := &disasm.Function{UsesYmm: false, EntryAddr: parts[0][0], EndAddr: parts[len(parts)-1][1], Blocks: map[uint64]*disasm.BasicBlock{}, JumpTables: map[uint64][]uint64{}}
++		for _, p := range parts {
++			bb := &disasm.BasicBlock{StartAddr: p[0], EndAddr: p[1]}
++			for pc := p[0]; pc < p[1]; {
++				in, e := disasm.Decode(img[pc:])
++				must(e)
++				single := &disasm.BasicBlock{StartAddr: pc, EndAddr: pc + uint64(in.Len), Insts: []disasm.Instruction{{Address: pc, Inst: in}}}
++				fn.Blocks[pc] = single
++				fn.BlockOrder = append(fn.BlockOrder, pc)
++				pc += uint64(in.Len)
++			}
++			_ = bb
++
++		}
++		d.Functions[fn.EntryAddr] = fn
++	}
++	l := lifter.NewArm64Lifter(map[uint64]bool{0x100000: true, 0x200000: true})
++	must(l.ConfigureSafeDispatch(true))
++	must(l.ConfigureSoftFlags(true))
++	em := emitter.NewAsmEmitter(loaded, d, l)
++	_, e = em.EmitChunkedAsm(out, 0)
++	must(e)
++	must(os.WriteFile(out+"/guest.bin", img, 0644))
++}
+diff --git a/pkg/emitter/asm_emitter.go b/pkg/emitter/asm_emitter.go
+index ac00ecd..b7dde06 100644
+--- a/pkg/emitter/asm_emitter.go
++++ b/pkg/emitter/asm_emitter.go
+@@ -474,7 +474,7 @@ func (e *AsmEmitter) emitSingleAsmChunk(d *disasm.Disassembler, path string, chu
+ 	if l.SafeDispatchEnabled() {
+ 		w.WriteString("// LIFT_SAFE_DISPATCH_ABI 1 CONSERVATIVE_FLAGS\n")
+ 		if l.SoftFlagsEnabled() {
+-			w.WriteString("// LIFT_SOFT_FLAGS_ABI 1 CTX_V2_PF_AF\n")
++			w.WriteString("// LIFT_SOFT_FLAGS_ABI 2 CTX_V2_PF_AF\n")
+ 		}
+ 	}
+ 	w.WriteString(guestTextSection)
+diff --git a/pkg/lifter/arm64_lifter.go b/pkg/lifter/arm64_lifter.go
+index 5e085a8..48bfd20 100644
+--- a/pkg/lifter/arm64_lifter.go
++++ b/pkg/lifter/arm64_lifter.go
+@@ -865,7 +865,8 @@ func (l *Arm64Lifter) LiftInstructionToBuf(inst disasm.Instruction, nextPC uint6
+ 		l.cpol = carrySub
+ 	}
+ 	if err == nil {
+-		lines = fixUpperHalves(inst.Inst, lines, start, fn != nil && fn.UsesYmm)
++		// Typed continuations may have every YMM upper half live, including in XMM-only functions.
++		lines = fixUpperHalves(inst.Inst, lines, start, l.softFlags || (fn != nil && fn.UsesYmm))
+ 		if !l.noTSO {
+ 			lines = l.applyTSO(inst, lines, start)
+ 		}
+diff --git a/pkg/lifter/arm64_lifter_alu.go b/pkg/lifter/arm64_lifter_alu.go
+index 017dc3e..673d4b7 100644
+--- a/pkg/lifter/arm64_lifter_alu.go
++++ b/pkg/lifter/arm64_lifter_alu.go
+@@ -852,6 +852,9 @@ func (l *Arm64Lifter) liftShift(inst disasm.Instruction, nextPC uint64, lines []
+ 			lines = append(lines, "    rmif x2, #0, #3") // C = bit 1, V = bit 0
+ 			l.cpol = outPol
+ 		}
++		if l.softFlags && !rotate {
++			lines = append(lines, l.softParity("w0")...)
++		}
+ 		if skip != "" {
+ 			lines = append(lines, skip+":")
+ 		}
+@@ -1798,6 +1801,9 @@ func (l *Arm64Lifter) liftPopcnt(inst disasm.Instruction, nextPC uint64, lines [
+ 		lines = append(lines, fmt.Sprintf("    tst %s0, %s0", r, r))
+ 		l.cpol = carryClear
+ 	}
++	if l.softFlags {
++		lines = append(lines, l.clearSoftArithmetic()...)
++	}
+ 	wc, _ := writeRegFrom(dstReg, "x0", "w0")
+ 	lines = append(lines, wc...)
+ 	return lines, nil
+diff --git a/pkg/lifter/arm64_lifter_simd.go b/pkg/lifter/arm64_lifter_simd.go
+index bbc614c..f06f825 100644
+--- a/pkg/lifter/arm64_lifter_simd.go
++++ b/pkg/lifter/arm64_lifter_simd.go
+@@ -1916,6 +1916,9 @@ func (l *Arm64Lifter) liftPtestVtest(inst disasm.Instruction, nextPC uint64, lin
+ 		"    lsl w16, w16, #29",
+ 		"    msr nzcv, x16",
+ 	)
++	if l.softFlags {
++		lines = append(lines, l.clearSoftArithmetic()...)
++	}
+ 	l.cpol = carrySub
+ 	return lines, nil
+ }
+diff --git a/pkg/lifter/arm64_soft_flags.go b/pkg/lifter/arm64_soft_flags.go
+index ab8c380..ab07808 100644
+--- a/pkg/lifter/arm64_soft_flags.go
++++ b/pkg/lifter/arm64_soft_flags.go
+@@ -52,6 +52,22 @@ func (l *Arm64Lifter) softArith(a, b, op string, af, carry bool) []string {
+ 	}
+ 	return out
+ }
++
++// softParity updates only the architecturally defined parity result. Count-zero
++// branches must bypass it; rotations must never call it. Scratch: x5 and x7.
++func (l *Arm64Lifter) softParity(result string) []string {
++	w := result
++	if strings.HasPrefix(w, "x") {
++		w = "w" + w[1:]
++	}
++	out := []string{"    mov w5, " + w, "    eor w5, w5, w5, lsr #4", "    eor w5, w5, w5, lsr #2", "    eor w5, w5, w5, lsr #1", "    and w5, w5, #1", "    eor w5, w5, #1"}
++	out = append(out, l.emitLoadCtxPtr("x7")...)
++	return append(out, "    strb w5, [x7, #0x9c]")
++}
++func (l *Arm64Lifter) clearSoftArithmetic() []string {
++	out := l.emitLoadCtxPtr("x7")
++	return append(out, "    strb wzr, [x7, #0x9c]", "    strb wzr, [x7, #0x9d]")
++}
+ func (l *Arm64Lifter) softRead(ctx, r string) []string {
+ 	out := l.emitLoadCtxPtr(ctx)
+ 	return append(out, "    ldrb w5, ["+ctx+", #0x9c]", "    orr "+r+", "+r+", w5, lsl #2", "    ldrb w5, ["+ctx+", #0x9d]", "    orr "+r+", "+r+", w5, lsl #4")
+@@ -109,7 +125,10 @@ func checkSoftFlags(i x86asm.Inst) error {
+ 		return nil
+ 	}
+ 	switch i.Op {
+-	case x86asm.ADD, x86asm.SUB, x86asm.CMP, x86asm.ADC, x86asm.SBB, x86asm.INC, x86asm.DEC, x86asm.NEG,
++	case x86asm.MOVDQA, x86asm.MOVDQU, x86asm.VMOVDQA, x86asm.VMOVDQU,
++		x86asm.SHL, x86asm.SHR, x86asm.SAR, x86asm.ROL, x86asm.ROR, x86asm.RCL, x86asm.RCR,
++		x86asm.PTEST, x86asm.VPTEST, x86asm.POPCNT, x86asm.TZCNT, x86asm.LZCNT,
++		x86asm.ADD, x86asm.SUB, x86asm.CMP, x86asm.ADC, x86asm.SBB, x86asm.INC, x86asm.DEC, x86asm.NEG,
+ 		x86asm.AND, x86asm.OR, x86asm.XOR, x86asm.TEST, x86asm.LAHF, x86asm.SAHF, x86asm.PUSHFQ, x86asm.POPFQ,
+ 		x86asm.CLC, x86asm.STC, x86asm.CMC, x86asm.CLD, x86asm.STD,
+ 		x86asm.UCOMISS, x86asm.COMISS, x86asm.UCOMISD, x86asm.COMISD, x86asm.VUCOMISS, x86asm.VCOMISS, x86asm.VUCOMISD, x86asm.VCOMISD,
+diff --git a/pkg/lifter/soft_flags_test.go b/pkg/lifter/soft_flags_test.go
+index e354d9c..d5bf005 100644
+--- a/pkg/lifter/soft_flags_test.go
++++ b/pkg/lifter/soft_flags_test.go
+@@ -21,7 +21,7 @@ func TestSoftFlagsAdmission(t *testing.T) {
+ 	if l.ConfigureSafeDispatch(false) == nil {
+ 		t.Fatal("ABI disable")
+ 	}
+-	for _, op := range []x86asm.Op{x86asm.SHL, x86asm.CMPSB, x86asm.XADD, x86asm.CMPXCHG, x86asm.FCMOVU} {
++	for _, op := range []x86asm.Op{x86asm.SHLD, x86asm.VADDPS, x86asm.CMPSB, x86asm.XADD, x86asm.CMPXCHG, x86asm.FCMOVU} {
+ 		if checkSoftFlags(x86asm.Inst{Op: op}) == nil {
+ 			t.Fatal(op)
+ 		}
