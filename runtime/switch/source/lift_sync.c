@@ -1,3 +1,4 @@
+#include "lift_real_stop.h"
 /* SPDX-License-Identifier: MIT */
 #include "lift_sync.h"
 #include <time.h>
@@ -121,20 +122,41 @@ static unsigned wg_limit(const char *name,unsigned def,unsigned lo,unsigned hi){
 }
 static unsigned wg_budget(void){return wg_limit("ME1_WAIT_GRAPH_SECONDS",210,1,1200);}
 static unsigned wg_stall(void){return wg_limit("ME1_WAIT_GRAPH_STALL_SECONDS",30,1,1200);}
+#if defined(LIFT_SAFE_DISPATCH) && LIFT_SAFE_DISPATCH
+static pthread_t wg_real_thread;static unsigned wg_real_stop;
+void lift_watchdog_real_stop(void *p){(void)p;__atomic_store_n(&wg_real_stop,1,__ATOMIC_RELEASE);}
+int lift_watchdog_real_poll(void){return lift_real_poll(LRS_WATCHDOG,1,0);}
+int lift_watchdog_real_close(void){return lift_real_close(LRS_WATCHDOG,1);}
+#endif
 static void *wg_monitor(void *unused){
  (void)unused;uint64_t last_report=0;unsigned seconds=wg_budget();uint64_t stall_ns=(uint64_t)wg_stall()*1000000000ull;
  for(;;){
+#if defined(LIFT_SAFE_DISPATCH) && LIFT_SAFE_DISPATCH
+  if(__atomic_load_n(&wg_real_stop,__ATOMIC_ACQUIRE))return NULL;
+#endif
   struct timespec nap={0,100000000};nanosleep(&nap,NULL);uint64_t now=lift_wait_clock_ns(0),last=__atomic_load_n(&wg_last_flip,__ATOMIC_ACQUIRE),flips=__atomic_load_n(&wg_flips,__ATOMIC_RELAXED);
   if(now-last_report>=1000000000ull){uint64_t calls=0;for(int s=-1;s<48;s++){LiftWgSnapshot x;if(lift_wg_read(s,&x))calls+=x.calls;}dprintf(STDOUT_FILENO,"WG_PROGRESS elapsed_s=%.3f flips=%llu hle_calls=%llu\n",(double)(now-wg_start_ns)/1e9,(unsigned long long)flips,(unsigned long long)calls);last_report=now;}
   if((last && now-last>=stall_ns) || now-wg_start_ns>=(uint64_t)seconds*1000000000ull){
    dprintf(STDOUT_FILENO,"WG_BEGIN reason=%s elapsed_s=%.6f flips=%llu submits=%llu since_flip_s=%.6f snapshot=per-domain-not-global\n",last && now-last>=stall_ns?(stall_ns==30000000000ull?"FLIP_STALL_30S":"FLIP_STALL"):"BUDGET",(double)(now-wg_start_ns)/1e9,(unsigned long long)flips,(unsigned long long)__atomic_load_n(&wg_submits,__ATOMIC_RELAXED),last?(double)(now-last)/1e9:-1.0);
    for(int s=-1;s<48;s++){LiftWgSnapshot x;if(!lift_wg_read(s,&x)){dprintf(1,"WG_THREAD slot=%d snapshot=busy\n",s);continue;}if(!x.tid)continue;dprintf(1,"WG_THREAD slot=%d tid=%llu phase=%s active=%llu hle=%s calls=%llu since_s=%.6f rdi=0x%llx rsi=0x%llx rdx=0x%llx rcx=0x%llx r8=0x%llx rsp=0x%llx rbx=0x%llx ret=0x%llx predicate=%llu\n",s,(unsigned long long)x.tid,x.phase==2?"COND_WAIT_CALL":x.phase==1?"HLE":"GUEST_OR_BETWEEN_HLE",(unsigned long long)x.active,x.name?(const char*)(uintptr_t)x.name:"none",(unsigned long long)x.calls,(now>=x.since?(double)(now-x.since)/1e9:0.0),(unsigned long long)x.args[0],(unsigned long long)x.args[1],(unsigned long long)x.args[2],(unsigned long long)x.args[3],(unsigned long long)x.args[4],(unsigned long long)x.args[5],(unsigned long long)x.args[6],(unsigned long long)x.args[7],(unsigned long long)x.predicate);}
-   if(me1_wg_dump_threads)me1_wg_dump_threads();if(me1_wg_dump_hle)me1_wg_dump_hle();dprintf(1,"WG_END\n");_exit(124);
+   if(me1_wg_dump_threads)me1_wg_dump_threads();if(me1_wg_dump_hle)me1_wg_dump_hle();dprintf(1,"WG_END\n");
+#if defined(LIFT_SAFE_DISPATCH) && LIFT_SAFE_DISPATCH
+    lift_real_stop_all();return NULL;
+#else
+    _exit(124);
+#endif
   }
  }
 }
 void lift_wg_start(void){
  if(__atomic_exchange_n(&wg_started,1,__ATOMIC_RELAXED))return;
- wg_start_ns=lift_wait_clock_ns(0);dprintf(1,"WG_START mono_ns=%llu budget_s=%u stall_s=%u\n",(unsigned long long)wg_start_ns,wg_budget(),wg_stall());pthread_t t;if(pthread_create(&t,NULL,wg_monitor,NULL))abort();pthread_detach(t);
+ wg_start_ns=lift_wait_clock_ns(0);dprintf(1,"WG_START mono_ns=%llu budget_s=%u stall_s=%u\n",(unsigned long long)wg_start_ns,wg_budget(),wg_stall());
+#if defined(LIFT_SAFE_DISPATCH) && LIFT_SAFE_DISPATCH
+ if(!lift_real_reserve(LRS_WATCHDOG,1))return;
+ int launch_error=pthread_create(&wg_real_thread,NULL,wg_monitor,NULL);if(launch_error){lift_real_fail(LRS_WATCHDOG,1,-launch_error);return;}
+ lift_real_publish(LRS_WATCHDOG,1,(LiftRealOps){lift_watchdog_real_stop,lift_real_os_wait,lift_real_os_close,&wg_real_thread});
+#else
+ pthread_t t;if(pthread_create(&t,NULL,wg_monitor,NULL))abort();pthread_detach(t);
+#endif
 }
 #endif

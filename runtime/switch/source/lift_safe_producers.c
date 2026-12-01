@@ -1,3 +1,4 @@
+#include "lift_real_stop.h"
 /* SPDX-License-Identifier: GPL-2.0-or-later */
 #include "lift_safe_producers.h"
 #if defined(LIFT_SAFE_DISPATCH) && LIFT_SAFE_DISPATCH
@@ -50,14 +51,15 @@ void lift_producer_root_end(unsigned p){
 int lift_producers_stopping(void){return !session || lift_safe_stop_requested(session);}
 unsigned lift_producers_poll(int expired){
  if(!session)return LIFT_SAFE_PARTIAL;
- lift_safe_request_stop(session);
+ lift_safe_request_stop(session);lift_real_stop_all();
+ int real=lift_real_poll_all();if(real<0)expired=1;
  /* Only the control thread calls poll. A pending/failed join retains the
   * required acknowledgement even when a role currently has zero work. */
  for(unsigned p=0;p<LSP_ROLES;p++)if(session->required&(UINT64_C(1)<<p)){
   unsigned bit=1u<<p;if(!(woke&bit)){woke|=bit;hooks[p].wake(hooks[p].cookie);}
   int joined=hooks[p].joined(hooks[p].cookie);
   if(joined<0)expired=1;
-  if(joined>0 && !atomic_load_explicit(&active[p],memory_order_acquire))lift_safe_acknowledge(session,p);
+  if(joined>0 && real>0 && lift_real_all_exited() && !atomic_load_explicit(&active[p],memory_order_acquire))lift_safe_acknowledge(session,p);
  }
  return lift_safe_poll(session,expired);
 }

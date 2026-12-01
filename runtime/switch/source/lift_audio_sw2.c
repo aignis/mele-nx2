@@ -1,3 +1,4 @@
+#include "lift_real_stop.h"
 #include "lift_safe_producers.h"
 #include "lift_2c0.h"
 /* SPDX-License-Identifier: GPL-2.0-or-later
@@ -120,6 +121,12 @@ failed:
     lift_producer_end(LSP_AUDIO);
     lift_audio_diag_state(-1);__atomic_store_n(&state,-1,__ATOMIC_RELEASE);
 }
+#if defined(LIFT_SAFE_DISPATCH) && LIFT_SAFE_DISPATCH
+void lift_audio_real_stop(void *unused){(void)unused;__atomic_store_n(&stop_requested,1,__ATOMIC_RELEASE);}
+int lift_audio_real_poll(void){return lift_real_poll(49,1,0);}
+int lift_audio_real_close(void){return lift_real_close(49,1);}
+static int audio_real_publish(void){return lift_real_publish(49,1,(LiftRealOps){lift_audio_real_stop,lift_real_os_wait,lift_real_os_close,&worker});}
+#endif
 static void audio_cleanup(void) {
 #if defined(LIFT_SAFE_DISPATCH) && LIFT_SAFE_DISPATCH
     lift_producers_park(); /* supervisor closer required; atexit cannot prove quiescence. */
@@ -151,6 +158,9 @@ int lift_audio_open(void)
         while(expected==2){pause_producer();expected=__atomic_load_n(&state,__ATOMIC_ACQUIRE);}
         return expected==1;
     }
+#if defined(LIFT_SAFE_DISPATCH) && LIFT_SAFE_DISPATCH
+    if(!lift_real_reserve(LRS_AUDIO,1)){__atomic_store_n(&state,-1,__ATOMIC_RELEASE);return 0;}
+#endif
     lift_audio_diag_state(2);
     Result rc=audoutInitialize();report_rc("initialize",rc);
     if(R_FAILED(rc)) goto unavailable;
@@ -166,7 +176,16 @@ int lift_audio_open(void)
     rc=threadCreate(&worker,audio_worker,NULL,NULL,0x40000,0x2c,-2);report_rc("thread_create",rc);
     if(R_FAILED(rc)) goto stop_service;
     rc=threadStart(&worker);report_rc("thread_start",rc);
-    if(R_FAILED(rc)) {threadClose(&worker);goto stop_service;}
+    if(R_FAILED(rc)) {
+#if defined(LIFT_SAFE_DISPATCH) && LIFT_SAFE_DISPATCH
+ lift_real_fail(LRS_AUDIO,1,-(int)rc);__atomic_store_n(&state,-1,__ATOMIC_RELEASE);return 0;
+#else
+ threadClose(&worker);goto stop_service;
+#endif
+ }
+#if defined(LIFT_SAFE_DISPATCH) && LIFT_SAFE_DISPATCH
+    if(!audio_real_publish())return 0;
+#endif
     __atomic_store_n(&worker_live,1,__ATOMIC_RELEASE);
     atexit(audio_cleanup);
     /* Publish running only once the worker exists; a worker that already failed (-1) wins. */

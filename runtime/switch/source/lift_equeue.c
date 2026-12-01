@@ -1,3 +1,4 @@
+#include "lift_real_stop.h"
 #include "lift_diag.h"
 #include "lift_sync.h"
 #include "lift_wait_profile.h"
@@ -228,6 +229,9 @@ static uint64_t wait_equeue(const uint64_t *a) {
     uint64_t deadline = (has_timo && us) ? now_ns() + (uint64_t)us * 1000u : 0;
     int count;
     for (;;) {
+#if defined(LIFT_SAFE_DISPATCH) && LIFT_SAFE_DISPATCH
+        if(lift_real_stopping()){if(gok(outp,4))put32(outp,0);return UINT64_C(0x80020055);}
+#endif
         poll_vblank(qi);
         count = collect(qi, ev, num);
         if (count || (has_timo && us == 0)) break;                 /* event, or poll */
@@ -243,6 +247,9 @@ static uint64_t wait_equeue(const uint64_t *a) {
             /* Vblank remains clock-produced; wake to sample it even without a producer thread. */
             if(has_vblank_source(qi) && ns>16683334ull)ns=16683334ull;
             LiftCond *cond=lift_cond_ensure(&equeue_changed,&equeue_cond_ready);
+#if defined(LIFT_SAFE_DISPATCH) && LIFT_SAFE_DISPATCH
+            if(ns>1000000)ns=1000000;
+#endif
             int rc=lift_cond_wait_ns(cond,&g_equeue_lock,ns);
             if(rc && rc!=ETIMEDOUT)return K_EINVAL;
         } else {

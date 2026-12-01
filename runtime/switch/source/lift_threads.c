@@ -1,3 +1,4 @@
+#include "lift_real_stop.h"
 #include "lift_safe_producers.h"
 #include "lift_terminal_runtime.h"
 #include "profiler.h"
@@ -330,6 +331,11 @@ void me1_threads_complete_current(uint64_t result) {
  g_current_idx=-1;lift_preemptive_mode=0;lift_quota_left=0xffffffffu;
  memset(g_hle_depth,0,sizeof(g_hle_depth));lift_guest_context_activate(NULL);
 }
+#if defined(LIFT_SAFE_DISPATCH) && LIFT_SAFE_DISPATCH
+static void native_real_stop(void *p){(void)p; /* stop predicate is registry-owned; timed waits observe it */}
+static int native_real_wait(void *p,uint64_t ns){return lift_real_os_wait(&((LiftGuestThread *)p)->os_thread,ns);}
+static int native_real_close(void *p){return lift_real_os_close(&((LiftGuestThread *)p)->os_thread);}
+#endif
 static int native_join_result(int idx,uint64_t ns,uint64_t *value) {
  lift_sync_assert_unlocked();if(idx<0 || idx>=THREAD_MAX || idx==g_current_idx)return -1;
  uint64_t until=wait_deadline(ns);
@@ -341,18 +347,31 @@ static int native_join_result(int idx,uint64_t ns,uint64_t *value) {
  t->native_joining=1;
  LiftCond *cond=lift_cond_ensure(&thread_changed,&thread_cond_ready);
  while(t->state!=TH_DONE) {
+#if defined(LIFT_SAFE_DISPATCH) && LIFT_SAFE_DISPATCH
+   if(lift_real_stopping()){t->native_joining=0;lift_mutex_unlock(&thread_lock);return (int)0x80020055;}
+#endif
+
   uint64_t left=wait_left(until);
   if(!left){t->native_joining=0;lift_mutex_unlock(&thread_lock);return (int)0x8002003c;}
+#if defined(LIFT_SAFE_DISPATCH) && LIFT_SAFE_DISPATCH
+  if(left>1000000)left=1000000;
+#endif
   int rc=lift_cond_wait_ns(cond,&thread_lock,left);
   if(t->generation!=gen){lift_mutex_unlock(&thread_lock);return -1;}
   if(t->state==TH_FREE || t->detached){t->native_joining=0;lift_mutex_unlock(&thread_lock);return -1;}
   if(rc && rc!=ETIMEDOUT){t->native_joining=0;lift_mutex_unlock(&thread_lock);return -1;}
  }
  uint64_t result=t->result;
+#if defined(LIFT_SAFE_DISPATCH) && LIFT_SAFE_DISPATCH
+ if(lift_real_poll(LRS_NATIVE+(unsigned)idx,gen,0)!=1){t->native_joining=0;lift_mutex_unlock(&thread_lock);return -1;}
+#endif
  if(!t->native_created)t->native_joining=0;
  else {
   lift_mutex_unlock(&thread_lock);
-#ifdef __SWITCH__
+#if defined(LIFT_SAFE_DISPATCH) && LIFT_SAFE_DISPATCH
+  int observed=lift_real_poll(LRS_NATIVE+idx,t->generation,0);
+  int rc=observed==1?(lift_real_close(LRS_NATIVE+idx,t->generation)==1?0:-1):-1;
+#elif defined(__SWITCH__)
   Result rc=threadWaitForExit(&t->os_thread);__atomic_store_n(&g_thread_os_handles[idx],0u,__ATOMIC_RELEASE);if(!rc)rc=threadClose(&t->os_thread);
 #else
   int rc=pthread_join(t->os_thread,NULL);
@@ -842,8 +861,15 @@ static void native_entry_body(void *opaque) {
  LiftGuestThread *t=opaque;int slot=(int)(t-g_threads);
  lift_mutex_lock(&thread_lock);
  while(!t->native_ready) {
+#if defined(LIFT_SAFE_DISPATCH) && LIFT_SAFE_DISPATCH
+   if(lift_real_stopping()){lift_mutex_unlock(&thread_lock);return;}
+#endif
   LiftCond *ready=lift_cond_ensure(&thread_changed,&thread_cond_ready);
-  if(lift_cond_wait_ns(ready,&thread_lock,UINT64_MAX))abort();
+  #if defined(LIFT_SAFE_DISPATCH) && LIFT_SAFE_DISPATCH
+   int ready_rc=lift_cond_wait_ns(ready,&thread_lock,1000000);if(ready_rc && ready_rc!=ETIMEDOUT){lift_mutex_unlock(&thread_lock);return;}
+#else
+   if(lift_cond_wait_ns(ready,&thread_lock,UINT64_MAX))abort();
+#endif
  }
  lift_mutex_unlock(&thread_lock);
 #ifdef __SWITCH__
@@ -878,6 +904,9 @@ int me1_thread_launch(int idx)
  lift_sync_assert_unlocked();if(idx<0 || idx>=THREAD_MAX)return -1;
  lift_mutex_lock(&thread_lock);LiftGuestThread *t=&g_threads[idx];
  if(t->state!=TH_RUNNABLE || t->native_created || t->native_launching){lift_mutex_unlock(&thread_lock);return -1;}
+#if defined(LIFT_SAFE_DISPATCH) && LIFT_SAFE_DISPATCH
+ if(!lift_real_reserve(LRS_NATIVE+(unsigned)idx,t->generation)){lift_mutex_unlock(&thread_lock);return -1;}
+#endif
  t->native_launching=1;
 #ifdef __SWITCH__
  uint32_t mask=native_core_mask;int pref=-1;
@@ -893,14 +922,25 @@ int me1_thread_launch(int idx)
  if(!rc)rc=svcSetThreadCoreMask(t->os_thread.handle,pref,guest_mask);
  if(!rc)__atomic_store_n(&g_thread_os_handles[idx],(uint32_t)t->os_thread.handle,__ATOMIC_RELEASE);
  if(!rc)rc=threadStart(&t->os_thread);
+#if defined(LIFT_SAFE_DISPATCH) && LIFT_SAFE_DISPATCH
+ if(rc)lift_real_fail(LRS_NATIVE+(unsigned)idx,t->generation,-(int)rc);
+#else
  if(rc && created){__atomic_store_n(&g_thread_os_handles[idx],0u,__ATOMIC_RELEASE);threadClose(&t->os_thread);}
+#endif
  fprintf(stderr,"LIFT_NATIVE_LAUNCH slot=%d generation=%llu core=%d mask=0x%llx rc=0x%x created=%d\n",idx,(unsigned long long)t->generation,pref,(unsigned long long)guest_mask,rc,created);
 #else
  pthread_attr_t attr;int rc=pthread_attr_init(&attr);
  if(!rc){rc=pthread_attr_setstacksize(&attr,NATIVE_STACK_SIZE);if(!rc)rc=pthread_create(&t->os_thread,&attr,native_pthread_entry,t);pthread_attr_destroy(&attr);}
 #endif
  lift_mutex_lock(&thread_lock);t->native_launching=0;
+#if defined(LIFT_SAFE_DISPATCH) && LIFT_SAFE_DISPATCH
+ if(rc){lift_real_fail(LRS_NATIVE+(unsigned)idx,t->generation,-(int)rc);__atomic_store_n(&t->state,TH_DONE,__ATOMIC_RELEASE);if(thread_cond_ready)lift_cond_broadcast(&thread_changed);lift_mutex_unlock(&thread_lock);return -1;}
+#else
  if(rc){__atomic_store_n(&t->state,TH_FREE,__ATOMIC_RELEASE);if(thread_cond_ready)lift_cond_broadcast(&thread_changed);lift_mutex_unlock(&thread_lock);return -1;}
+#endif
+#if defined(LIFT_SAFE_DISPATCH) && LIFT_SAFE_DISPATCH
+ if(!lift_real_publish(LRS_NATIVE+(unsigned)idx,t->generation,(LiftRealOps){native_real_stop,native_real_wait,native_real_close,t})){lift_mutex_unlock(&thread_lock);return -1;}
+#endif
  t->native_created=1;t->native_ready=1;
  if(thread_cond_ready)lift_cond_broadcast(&thread_changed);
  lift_mutex_unlock(&thread_lock);return 0;
@@ -910,7 +950,10 @@ static void native_reap_detached(void) {
   lift_mutex_lock(&thread_lock);LiftGuestThread *t=&g_threads[i];
   if(t->state!=TH_DONE || !t->detached || !t->native_created || t->native_joining){lift_mutex_unlock(&thread_lock);continue;}
   t->native_joining=1;lift_mutex_unlock(&thread_lock);
-#ifdef __SWITCH__
+#if defined(LIFT_SAFE_DISPATCH) && LIFT_SAFE_DISPATCH
+  int observed=lift_real_poll(LRS_NATIVE+i,t->generation,0);
+  int rc=observed==1?(lift_real_close(LRS_NATIVE+i,t->generation)==1?0:-1):-1;
+#elif defined(__SWITCH__)
   Result rc=threadWaitForExit(&t->os_thread);__atomic_store_n(&g_thread_os_handles[i],0u,__ATOMIC_RELEASE);if(!rc)rc=threadClose(&t->os_thread);
 #else
   int rc=pthread_join(t->os_thread,NULL);

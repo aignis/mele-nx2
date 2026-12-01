@@ -1,0 +1,168 @@
+{
+  "schema": "lift-producer-contract-v1",
+  "interface": "runtime/switch/source/lift_real_stop.h",
+  "default": "OFF",
+  "base_commit": "5ce95f6db23c1c0180348f743682a760ce8244b1",
+  "base_package": "out/127-jumptable-corpus-prepared",
+  "activation": "BLOCKED: no flags/fibers/graphics certification",
+  "roles": [
+    {
+      "name": "main",
+      "id": 0,
+      "path": "runtime/switch/source/runtime_lift.c",
+      "entry": "entry_thread / call_guest_prologue",
+      "recovery": "normal return only; unresolved parks",
+      "status": "BLOCKED_ON",
+      "integration": "reserve before threadCreate and publish handle after start, actual OS exit polling; no logical g_entry_done proof. Missing CPU recovery remains BLOCKED."
+    },
+    {
+      "name": "native",
+      "id": 1,
+      "path": "runtime/switch/source/lift_threads.c",
+      "entry": "native_entry_body / call_guest_thread",
+      "recovery": "normal return plus positive OS join",
+      "status": "BLOCKED_ON",
+      "integration": "all 48 generation slots and pending launches in real registry; timed ready/join waits and equeue cancellation; close gated by actual OS exit. Failed/blocked guest remains PARTIAL."
+    },
+    {
+      "name": "fibers",
+      "id": 2,
+      "path": "runtime/switch/source/lift_threads.c",
+      "entry": "fiber_entry / ctx_switch / me1_yield / me1_switch_to",
+      "recovery": "BLOCKED: TLS binding migration and suspended HLE frames need per-fiber binding proof",
+      "status": "BLOCKED_ON",
+      "integration": "explicit ON park at thread_start/yield/switch_to, never switch a TLS binding over suspended HLE frames; BLOCKED"
+    },
+    {
+      "name": "hle",
+      "id": 3,
+      "path": "runtime/switch/source/../../bare/libc_shims.c",
+      "entry": "hle_dispatch_frame / qsort / execute_once / call_guest_cb",
+      "recovery": "nested admission; no nonlocal recovery across HLE locks",
+      "status": "BLOCKED_ON",
+      "integration": "admission at generated libc_shims.c source hle_dispatch_frame; nested qsort/execute_once callbacks preserve root binding; rejected callback parks with outer scopes retained; no unsafe unwind; BLOCKED for whole-game certification"
+    },
+    {
+      "name": "audio",
+      "id": 4,
+      "path": "runtime/switch/source/lift_audio_sw2.c",
+      "entry": "audio_worker / submit / drain / cleanup",
+      "recovery": "stop flag, bounded device wait, positive join before free",
+      "status": "BLOCKED_ON",
+      "integration": "real stop flag + finite OS exit poll + distinct thread handle close; ON atexit still retains device/session buffers; ON blocked pending full close certificate"
+    },
+    {
+      "name": "graphics",
+      "id": 5,
+      "path": "external E3",
+      "entry": "PM4/render/video_core workers, queue submission and callbacks",
+      "recovery": "BLOCKED pending E3 inventory, wake/join proofs",
+      "status": "BLOCKED_ON",
+      "integration": "owned by E3 role 5, no graphical file touched; BLOCKED"
+    },
+    {
+      "name": "heartbeat",
+      "id": 6,
+      "path": "runtime/switch/source/lift_terminal_record.c",
+      "entry": "heartbeat_entry / session diagnostic writes",
+      "recovery": "BLOCKED: stop/join and session-close ordering not certified",
+      "status": "BLOCKED_ON",
+      "integration": "real flag stop, thread handle published, OS exit poll/handle close; diagnostics alive until OS exit proven"
+    },
+    {
+      "name": "watchdog",
+      "id": 7,
+      "path": "runtime/switch/source/lift_sync.c",
+      "entry": "wg_monitor",
+      "recovery": "BLOCKED: conditional watchdog lifetime not certified",
+      "status": "BLOCKED_ON",
+      "integration": "host-only LIFT_WG_ENABLED: retained pthread handle, stop predicate, OS join; timeout requests stop rather than _exit on ON. OFF unchanged."
+    },
+    {
+      "name": "frontend",
+      "id": 8,
+      "path": "runtime/switch/source/runtime_lift.c",
+      "entry": "main HID/event loop / close",
+      "recovery": "BLOCKED: independent monotonic supervisor and closer integration",
+      "status": "BLOCKED_ON",
+      "integration": "monotonic two-second polling before old teardown then parks even if quiescent; no CLEAN/close claimed for game; BLOCKED pending complete supervisor and closer"
+    },
+    {
+      "name": "io",
+      "id": 9,
+      "path": "runtime/switch/source/lift_hle_io.c",
+      "entry": "synchronous HLE IO / savedata / filesystem",
+      "recovery": "covered by HLE lifetime; blocking operations retain lease",
+      "status": "BLOCKED_ON",
+      "integration": "synchronous HLE covered by HLE scopes; blocked IO retains lease, timeout PARTIAL; BLOCKED for source coverage beyond HLE"
+    },
+    {
+      "name": "sampler",
+      "id": 10,
+      "path": "runtime/switch/source/lift_nro_io.c",
+      "entry": "sampler_main / lift_sampler_start / lift_sampler_stop",
+      "recovery": "BLOCKED: background logger/telemetry sampler must stop and join before session close",
+      "status": "BLOCKED_ON",
+      "integration": "real flag stop, thread handle published, OS exit poll/handle close; no session teardown on logical flag alone"
+    }
+  ],
+  "required_mask": 2047,
+  "admission": "Acquire before publishing any producer or entering guest/resource work; retain across waits and callbacks; close admission before stop/wake; reject new work after stop; no per-role acknowledgement until all instances finish/join.",
+  "reentry": "Nested same-thread guest/HLE calls retain outer binding and acquire additional work lease. Never replace the TLS binding across a suspended fiber.",
+  "stop_wake_join": "Supervisor requests stop, runs registered nonblocking wake hooks once, polls monotonic deadline. Join hooks must be nonblocking positive observations. A failed or pending join retains admission; PARTIAL is sticky.",
+  "recovery": "No longjmp supplied. Abort parks the failing thread with lease retained; pending unwind remains, so resource close is forbidden. Only independently certified roots or positive join may complete unwind.",
+  "close": "Dedicated closer only after all producers join and safe coordinator reports QUIESCENT. Deadline in STOPPING/CLOSING yields terminal PARTIAL; late completions cannot promote CLEAN.",
+  "evidence_required": [
+    "exact source and base hashes",
+    "default-OFF object equality",
+    "real pthread stop/wake/join",
+    "blocked producer and timeout PARTIAL with zero close calls",
+    "callbacks/reentry and new work rejection",
+    "no early acknowledgement for multiple instances",
+    "failed/blocked closer",
+    "actual runtime hook compile; fixtures are not game validation",
+    "E3 graphics binding and complete inventory",
+    "per-fiber recovery proof before fiber ON"
+  ],
+  "revision": 3,
+  "core_delta": "lift_safe_unbind releases binding lease but no longer acknowledges a whole role. Only registry positive all-instance join and zero work may acknowledge. Do not link the original core alongside the registry core.",
+  "source_state": {
+    "main": "reserve before threadCreate and publish handle after start, actual OS exit polling; no logical g_entry_done proof. Missing CPU recovery remains BLOCKED.",
+    "native": "all 48 generation slots and pending launches in real registry; timed ready/join waits and equeue cancellation; close gated by actual OS exit. Failed/blocked guest remains PARTIAL.",
+    "fibers": "explicit ON park at thread_start/yield/switch_to, never switch a TLS binding over suspended HLE frames; BLOCKED",
+    "hle": "admission at generated libc_shims.c source hle_dispatch_frame; nested qsort/execute_once callbacks preserve root binding; rejected callback parks with outer scopes retained; no unsafe unwind; BLOCKED for whole-game certification",
+    "audio": "real stop flag + finite OS exit poll + distinct thread handle close; ON atexit still retains device/session buffers; ON blocked pending full close certificate",
+    "graphics": "owned by E3 role 5, no graphical file touched; BLOCKED",
+    "heartbeat": "real flag stop, thread handle published, OS exit poll/handle close; diagnostics alive until OS exit proven",
+    "watchdog": "host-only LIFT_WG_ENABLED: retained pthread handle, stop predicate, OS join; timeout requests stop rather than _exit on ON. OFF unchanged.",
+    "frontend": "monotonic two-second polling before old teardown then parks even if quiescent; no CLEAN/close claimed for game; BLOCKED pending complete supervisor and closer",
+    "io": "synchronous HLE covered by HLE scopes; blocked IO retains lease, timeout PARTIAL; BLOCKED for source coverage beyond HLE",
+    "sampler": "real flag stop, thread handle published, OS exit poll/handle close; no session teardown on logical flag alone"
+  },
+  "inventory_basis": "Selected 127 link-command.json object list plus scan of threadCreate/threadStart/pthread_create/pthread_join/ctx_switch/call_guest_cb in runtime. External graphics worker inventory is explicitly delegated to E3, not assumed complete.",
+  "task": "T1541",
+  "state": "SOURCE_READY_ON_BLOCKED",
+  "base": "d27c839438b6429f174ee91b7c86a0634a5ca4bf",
+  "real_stop_contract": {
+    "slots": "0 main, 1..48 native slot+1; 49 audio, 50 heartbeat, 51 sampler, 52 watchdog; 53..63 reserved, 64..127 available to E3 after explicit inventory binding",
+    "wait": "poll uses actual OS handle exit wait with finite timeout. 1 = exit confirmed, 0 = pending, negative = error (sticky). Never infer exit from logical DONE.",
+    "close": "lift_real_close releases only an OS-exited thread handle, not session/device buffers. Full resource close remains blocked by remaining CPU/fiber/HLE/graphics coverage. On Switch a successful finite svcWaitSynchronization proves OS exit before threadClose; host pthread_tryjoin_np proves exit and reaps once.",
+    "interface": [
+      "lift_real_reserve",
+      "lift_real_publish",
+      "lift_real_stop_all",
+      "lift_real_poll",
+      "lift_real_close"
+    ],
+    "limits": "Existing OFF behaviour preserved; any unbound producer keeps ON blocked. No longjmp or resource teardown while unproven.",
+    "errors": "Negative OS wait/close and native/main/sampler start errors are sticky; failed initializers without published handles can remain RESERVED with original diagnostics, which also prevents CLEAN. Handles are not reused after uncertain failures.",
+    "concurrency": "Registry mutex serializes generation/phase/busy; reserve before launch publication; publish after stop invokes stop immediately; no unlimited OS wait (cap 1 ms). Role acknowledgement additionally requires registry all-exited and all application hook joins."
+  },
+  "evidence_limits": [
+    "25 test outcomes: 21 host/sanitizer/QEMU lifecycle/auxiliary outcomes, full watchdog TU, native launch extraction with real POSIX primitives (concurrent and all 48), full equeue TU infinite wait cancellation",
+    "Auxiliary lifecycle glue is extracted exactly from production TUs with hashes; worker behavior is a controlled fixture and actual pthread exit is observed. No audout/Horizon run is claimed.",
+    "Native launch uses exact production host body with real POSIX lock/condition APIs and test guest workers; no full translated guest or full native_entry_body runtime proof.",
+    "Remaining HLE/mutex/IO waits without stop completion retain leases and yield PARTIAL; fibers and graphics untouched.",
+    "No game activation certificate or new feature flag is defined."
+  ]
+}

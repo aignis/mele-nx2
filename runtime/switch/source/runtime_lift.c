@@ -1,3 +1,4 @@
+#include "lift_real_stop.h"
 #include "lift_safe_producers.h"
 #include <time.h>
 #include "lift_terminal_runtime.h"
@@ -211,6 +212,9 @@ void userAppInit(void) { lift_log_early("LIFT_APPINIT_OK"); }
 /* The lifted code recurses on the host stack: run it on its own big thread (the cooperative
  * guest threads are fibers on this OS thread, switched by lift_threads.c). */
 extern void me1_threads_activate_main(void);
+#if defined(LIFT_SAFE_DISPATCH) && LIFT_SAFE_DISPATCH
+static void main_real_stop(void *p){(void)p;}
+#endif
 static void runtime_thread(void *arg) {
     me1_threads_activate_main();
     (void)arg;
@@ -394,16 +398,26 @@ int main(void) {
     {
         static Thread t;
         mark("LIFT_THREAD_CREATE_BEGIN");
+#if defined(LIFT_SAFE_DISPATCH) && LIFT_SAFE_DISPATCH
+        if(!lift_real_reserve(LRS_MAIN,1))lift_producers_park();
+#endif
         Result tr = threadCreate(&t, runtime_thread, NULL, NULL, RUNTIME_STACK, 0x2E, -2);
         markf("LIFT_THREAD_CREATE rc=0x%lx", (long)tr, 0);
         if (R_SUCCEEDED(tr)) {
             tr = threadStart(&t);
             markf("LIFT_THREAD_START rc=0x%lx", (long)tr, 0);
         }
+#if defined(LIFT_SAFE_DISPATCH) && LIFT_SAFE_DISPATCH
+        if(R_SUCCEEDED(tr))lift_real_publish(LRS_MAIN,1,(LiftRealOps){main_real_stop,lift_real_os_wait,lift_real_os_close,&t});else lift_real_fail(LRS_MAIN,1,-(int)tr);
+#endif
         if (LIFT_STOP == 4) {
             for (int i = 0; i < 100 && !g_entry_done; i++) svcSleepThread(50000000ll);
             markf("LIFT_THREAD_RAN=%ld done=%ld", g_thread_ran, g_entry_done);
+#if defined(LIFT_SAFE_DISPATCH) && LIFT_SAFE_DISPATCH
+            if(R_SUCCEEDED(tr) && lift_real_poll(LRS_MAIN,1,1000000)==1)lift_real_close(LRS_MAIN,1);
+#else
             if (R_SUCCEEDED(tr)) { threadWaitForExit(&t); threadClose(&t); }
+#endif
             mark("LIFT_THREAD_JOINED");
             if (stop_here(4)) return 0;
         }

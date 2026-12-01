@@ -1,3 +1,4 @@
+#include "lift_real_stop.h"
 /* Permanent terminal sink: bounded raw writes, no stdio/heap/diagnostic dependency. */
 #include "lift_terminal_runtime.h"
 #include <stdint.h>
@@ -145,20 +146,45 @@ static void heartbeat_entry(void *arg){(void)arg;while(__atomic_load_n(&heartbea
 static pthread_t heartbeat_thread;
 static void *heartbeat_entry(void *arg){(void)arg;while(__atomic_load_n(&heartbeat_run,__ATOMIC_ACQUIRE)){lift_terminal_heartbeat_once();struct timespec t={1,0};nanosleep(&t,NULL);}return NULL;}
 #endif
+#if defined(LIFT_SAFE_DISPATCH) && LIFT_SAFE_DISPATCH
+void lift_heartbeat_real_stop(void *unused){(void)unused;__atomic_store_n(&heartbeat_run,0,__ATOMIC_RELEASE);}
+int lift_heartbeat_real_poll(void){return lift_real_poll(50,1,0);}
+int lift_heartbeat_real_close(void){return lift_real_close(50,1);}
+static int heartbeat_real_publish(void){return lift_real_publish(50,1,(LiftRealOps){lift_heartbeat_real_stop,lift_real_os_wait,lift_real_os_close,&heartbeat_thread});}
+#endif
 int lift_terminal_start_heartbeat(void){
  if(__atomic_exchange_n(&heartbeat_run,1,__ATOMIC_ACQ_REL))return 1;
+#if defined(LIFT_SAFE_DISPATCH) && LIFT_SAFE_DISPATCH
+ if(!lift_real_reserve(LRS_HEARTBEAT,1)){__atomic_store_n(&heartbeat_run,0,__ATOMIC_RELEASE);return 0;}
+#endif
 #ifdef __SWITCH__
  Result rc=threadCreate(&heartbeat_thread,heartbeat_entry,NULL,NULL,HEARTBEAT_STACK_SIZE,0x2e,-2);
  lift_terminal_values("heartbeat_create",rc,HEARTBEAT_STACK_SIZE,0,0);
- if(rc){__atomic_store_n(&heartbeat_run,0,__ATOMIC_RELEASE);return 0;}
+ if(rc){
+#if defined(LIFT_SAFE_DISPATCH) && LIFT_SAFE_DISPATCH
+ lift_real_fail(LRS_HEARTBEAT,1,-(int)rc);
+#endif
+ __atomic_store_n(&heartbeat_run,0,__ATOMIC_RELEASE);return 0;}
  rc=threadStart(&heartbeat_thread);lift_terminal_values("heartbeat_thread_start",rc,0,0,0);
- if(rc){Result close_rc=threadClose(&heartbeat_thread);lift_terminal_values("heartbeat_close_unstarted",close_rc,0,0,0);__atomic_store_n(&heartbeat_run,0,__ATOMIC_RELEASE);return 0;}
+ if(rc){
+#if defined(LIFT_SAFE_DISPATCH) && LIFT_SAFE_DISPATCH
+ lift_real_fail(LRS_HEARTBEAT,1,-(int)rc);__atomic_store_n(&heartbeat_run,0,__ATOMIC_RELEASE);return 0;
+#endif
+ Result close_rc=threadClose(&heartbeat_thread);lift_terminal_values("heartbeat_close_unstarted",close_rc,0,0,0);__atomic_store_n(&heartbeat_run,0,__ATOMIC_RELEASE);return 0;}
 #else
  int rc=pthread_create(&heartbeat_thread,NULL,heartbeat_entry,NULL);
 #endif
- if(rc){__atomic_store_n(&heartbeat_run,0,__ATOMIC_RELEASE);lift_terminal_values("heartbeat_start_failed",rc,0,0,0);return 0;}lift_terminal_record("heartbeat_start",NULL,0);return 1;
+ if(rc){__atomic_store_n(&heartbeat_run,0,__ATOMIC_RELEASE);lift_terminal_values("heartbeat_start_failed",rc,0,0,0);return 0;}
+#if defined(LIFT_SAFE_DISPATCH) && LIFT_SAFE_DISPATCH
+ if(!heartbeat_real_publish())return 0;
+#endif
+ lift_terminal_record("heartbeat_start",NULL,0);return 1;
 }
-void lift_terminal_stop_heartbeat(void){if(!__atomic_exchange_n(&heartbeat_run,0,__ATOMIC_ACQ_REL))return;
+void lift_terminal_stop_heartbeat(void){
+#if defined(LIFT_SAFE_DISPATCH) && LIFT_SAFE_DISPATCH
+ lift_heartbeat_real_stop(0);return;
+#endif
+if(!__atomic_exchange_n(&heartbeat_run,0,__ATOMIC_ACQ_REL))return;
 #ifdef __SWITCH__
  threadWaitForExit(&heartbeat_thread);threadClose(&heartbeat_thread);
 #else

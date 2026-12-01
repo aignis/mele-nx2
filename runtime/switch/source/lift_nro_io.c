@@ -1,3 +1,4 @@
+#include "lift_real_stop.h"
 #include "lift_terminal_runtime.h"
 /* Platform layer of runtime-lift.nro (Switch 2): everything the bare runtime gets from QEMU
  * semihosting and its timer IRQ, rewritten over libnx/libounce.  Nothing here edits runtime/bare.
@@ -919,7 +920,17 @@ void lift_profile_final(void) {
     (void)lift_profile_sample(armTicksToNs(armGetSystemTick()) / 1000000u, 1);
 }
 
+#if defined(LIFT_SAFE_DISPATCH) && LIFT_SAFE_DISPATCH
+void lift_sampler_real_stop(void *unused){(void)unused;__atomic_store_n(&g_sampler_run,0,__ATOMIC_RELEASE);}
+int lift_sampler_real_poll(void){return lift_real_poll(51,1,0);}
+int lift_sampler_real_close(void){return lift_real_close(51,1);}
+static int sampler_real_publish(void){return lift_real_publish(51,1,(LiftRealOps){lift_sampler_real_stop,lift_real_os_wait,lift_real_os_close,&g_sampler});}
+#endif
 void lift_sampler_stop(void) {
+#if defined(LIFT_SAFE_DISPATCH) && LIFT_SAFE_DISPATCH
+ lift_sampler_real_stop(0);return;
+#endif
+
     if (!__atomic_load_n(&g_sampler_run, __ATOMIC_RELAXED)) return;
     __atomic_store_n(&g_sampler_run, 0, __ATOMIC_RELAXED);
     threadWaitForExit(&g_sampler);
@@ -933,13 +944,33 @@ int lift_sampler_start(void) {
     lift_log_flush();
     return 0;
 #endif
+#if defined(LIFT_SAFE_DISPATCH) && LIFT_SAFE_DISPATCH
+    if(!lift_real_reserve(LRS_SAMPLER,1))return -1;
+#endif
     __atomic_store_n(&g_sampler_run, 1, __ATOMIC_RELAXED);
+#if defined(LIFT_SAFE_DISPATCH) && LIFT_SAFE_DISPATCH
+    Result create_result=threadCreate(&g_sampler,sampler_main,NULL,NULL,0x200000,0x2C,-2);
+    if(R_FAILED(create_result)){lift_real_fail(LRS_SAMPLER,1,-(int)create_result);
+#else
     if (R_FAILED(threadCreate(&g_sampler, sampler_main, NULL, NULL, 0x200000, 0x2C, -2))) {
+#endif
         __atomic_store_n(&g_sampler_run, 0, __ATOMIC_RELAXED); return -1;
     }
+#if defined(LIFT_SAFE_DISPATCH) && LIFT_SAFE_DISPATCH
+    Result start_result=threadStart(&g_sampler);
+    if(R_FAILED(start_result)){
+#else
     if (R_FAILED(threadStart(&g_sampler))) {
+#endif
+#if defined(LIFT_SAFE_DISPATCH) && LIFT_SAFE_DISPATCH
+        lift_real_fail(LRS_SAMPLER,1,-(int)start_result);__atomic_store_n(&g_sampler_run,0,__ATOMIC_RELEASE);return -2;
+#else
         __atomic_store_n(&g_sampler_run, 0, __ATOMIC_RELAXED); threadClose(&g_sampler); return -2;
+#endif
     }
+#if defined(LIFT_SAFE_DISPATCH) && LIFT_SAFE_DISPATCH
+    if(!sampler_real_publish())return -3;
+#endif
     return 0;
 }
 
