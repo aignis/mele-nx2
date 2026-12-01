@@ -29,9 +29,12 @@ Deterministic and dependency-free (stdlib only).
 """
 
 import argparse
+import hashlib
+import json
 import os
 import re
 import struct
+import subprocess
 import sys
 
 # --- ELF constants -----------------------------------------------------------
@@ -893,6 +896,122 @@ def check_videocore_archive(path, require_mrt_remap=False):
     return findings
 
 
+# --- Source-to-commit provenance gate (T1637) --------------------------------
+
+def _sha256_bytes(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def _sha256_file(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        while True:
+            chunk = f.read(4 * 1024 * 1024)
+            if not chunk:
+                break
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _parse_source_map_spec(spec):
+    if "=" not in spec:
+        raise ValueError("invalid --source-map %r (expected GIT_PATH=LOCAL_PATH)" % (spec,))
+    git_path, local_path = spec.split("=", 1)
+    git_path = git_path.strip().replace("\\", "/")
+    local_path = local_path.strip()
+    if not git_path or not local_path:
+        raise ValueError("invalid --source-map %r (empty git or local path)" % (spec,))
+    return git_path, local_path
+
+
+def _load_source_manifest(manifest_path):
+    with open(manifest_path, "r", encoding="utf-8") as f:
+        data = json.load(f)
+    if not isinstance(data, dict):
+        raise ValueError("%s: manifest root must be a JSON object" % manifest_path)
+    repo = data.get("repo")
+    commit = data.get("commit")
+    files = data.get("files")
+    if not isinstance(files, dict) or not files:
+        raise ValueError("%s: manifest must contain non-empty 'files' object" % manifest_path)
+    pairs = []
+    for gp, lp in files.items():
+        if not isinstance(gp, str) or not isinstance(lp, str) or not gp.strip() or not lp.strip():
+            raise ValueError("%s: invalid file mapping %r -> %r" % (manifest_path, gp, lp))
+        pairs.append((gp.strip().replace("\\", "/"), lp.strip()))
+    return repo, commit, pairs
+
+
+def check_source_provenance(repo, commit, source_maps):
+    """Verify exact byte-for-byte SHA256 match between compiled local sources and Git commit blobs."""
+    findings = []
+    if not commit:
+        return [_fail("source-commit", "missing --source-commit for source provenance check")]
+    if not source_maps:
+        return [_fail("source-map", "at least one GIT_PATH=LOCAL_PATH mapping is required")]
+
+    rev_proc = subprocess.run(
+        ["git", "-C", repo, "rev-parse", "--verify", "%s^{commit}" % commit],
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+    )
+    if rev_proc.returncode != 0:
+        err = (rev_proc.stderr or rev_proc.stdout).strip()
+        return [_fail("source-commit", "cannot resolve commit %r in %s: %s" % (commit, repo, err))]
+    resolved = rev_proc.stdout.strip()
+    findings.append(_pass("source-commit", "resolved %s -> %s in %s" % (commit, resolved, repo)))
+
+    for git_path, local_path in source_maps:
+        if not os.path.isfile(local_path):
+            findings.append(_fail("source-provenance", "%s: local compiled source missing (%s)" % (git_path, local_path)))
+            continue
+        local_sha = _sha256_file(local_path)
+
+        oid_proc = subprocess.run(
+            ["git", "-C", repo, "rev-parse", "--verify", "%s:%s" % (resolved, git_path)],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+        )
+        if oid_proc.returncode != 0:
+            err = (oid_proc.stderr or oid_proc.stdout).strip()
+            findings.append(_fail(
+                "source-provenance",
+                "%s: missing in commit %s (%s)" % (git_path, resolved[:12], err),
+            ))
+            continue
+        git_oid = oid_proc.stdout.strip()
+
+        blob_proc = subprocess.run(
+            ["git", "-C", repo, "show", "%s:%s" % (resolved, git_path)],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+        )
+        if blob_proc.returncode != 0:
+            err = blob_proc.stderr.decode("utf-8", errors="replace").strip()
+            findings.append(_fail(
+                "source-provenance",
+                "%s: failed reading blob from %s (%s)" % (git_path, resolved[:12], err),
+            ))
+            continue
+        blob_sha = _sha256_bytes(blob_proc.stdout)
+
+        if blob_sha != local_sha:
+            findings.append(_fail(
+                "source-provenance",
+                "%s != %s (commit_blob_sha256=%s != local_sha256=%s, git_blob=%s, commit=%s)"
+                % (git_path, local_path, blob_sha, local_sha, git_oid[:12], resolved[:12]),
+            ))
+        else:
+            findings.append(_pass(
+                "source-provenance",
+                "%s == %s (sha256=%s, git_blob=%s, commit=%s)"
+                % (git_path, local_path, local_sha, git_oid[:12], resolved[:12]),
+            ))
+    return findings
+
+
 # --- CLI ---------------------------------------------------------------------
 
 def _sniff_kind(path):
@@ -915,13 +1034,21 @@ def _sniff_kind(path):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="Check Switch 2 (libounce/kaiHEN) NRO/ELF compatibility.")
-    ap.add_argument("files", nargs="+", help="one or more .nro / .elf files")
+    ap = argparse.ArgumentParser(description="Check Switch 2 (libounce/kaiHEN) NRO/ELF compatibility and source provenance.")
+    ap.add_argument("files", nargs="*", help="zero or more .nro / .elf / .a files")
     ap.add_argument("--title", help="expected NACP title (exact match; default: presence + printable ASCII)")
     ap.add_argument("--author", help="expected NACP author (exact match; default: presence + printable ASCII)")
     ap.add_argument("--version", help="expected NACP version (exact match; default: presence + printable ASCII)")
     ap.add_argument("--expected-build-id", help="expected 32-digit build ID from manifest")
+    ap.add_argument("--source-repo", help="Git repository path for source-to-commit verification (default: .)")
+    ap.add_argument("--source-commit", help="Git commit/ref to compare against compiled source files")
+    ap.add_argument("--source-map", action="append", default=[], help="repeatable GIT_PATH=LOCAL_PATH source verification pair")
+    ap.add_argument("--source-manifest", help="JSON manifest with commit and files {git_path: local_path}")
     args = ap.parse_args(argv)
+
+    want_source_check = bool(args.source_commit or args.source_map or args.source_manifest)
+    if not args.files and not want_source_check:
+        ap.error("provide at least one .nro/.elf/.a file or --source-commit/--source-manifest")
 
     any_fail = False
     for path in args.files:
@@ -943,6 +1070,35 @@ def main(argv=None):
             findings.append(_check_build_id(elf_data, _elf_build_id(elf_data, sections, sec_name), args.expected_build_id))
         for f in findings:
             print("  %-4s  %-12s  %s" % (f.verdict, f.name, f.detail))
+            if f.verdict == "FAIL":
+                any_fail = True
+        print()
+
+    if want_source_check:
+        repo = args.source_repo or "."
+        commit = args.source_commit
+        pairs = []
+        parse_err = None
+        try:
+            if args.source_manifest:
+                m_repo, m_commit, m_pairs = _load_source_manifest(args.source_manifest)
+                if not args.source_repo and m_repo:
+                    repo = m_repo
+                if not commit and m_commit:
+                    commit = m_commit
+                pairs.extend(m_pairs)
+            for spec in args.source_map:
+                pairs.append(_parse_source_map_spec(spec))
+        except (OSError, ValueError, json.JSONDecodeError) as exc:
+            parse_err = str(exc)
+
+        print("== source provenance (%s) ==" % (commit or "<unspecified>"))
+        if parse_err is not None:
+            findings = [_fail("source-provenance", parse_err)]
+        else:
+            findings = check_source_provenance(repo, commit, pairs)
+        for f in findings:
+            print("  %-4s  %-17s  %s" % (f.verdict, f.name, f.detail))
             if f.verdict == "FAIL":
                 any_fail = True
         print()

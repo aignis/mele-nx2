@@ -1,3 +1,6 @@
+#include <stdint.h>
+extern int pf_switch_mark(unsigned,uint64_t) __attribute__((weak));
+extern const char *pf_switch_status(void) __attribute__((weak));
 // SPDX-License-Identifier: MIT
 #include "lift_overlay.h"
 #include "lift_instrumentation.h"
@@ -34,6 +37,7 @@ static unsigned overlay_menu_move(unsigned submenu,unsigned selected,int directi
 }
 void lift_overlay_init(LiftOverlay *s) { memset(s,0,sizeof(*s)); s->config.hud=1; s->config.fps=60; s->config.refresh_ms=1000; }
 uint32_t lift_overlay_input(LiftOverlay *s,uint32_t b,uint64_t now) {
+ unsigned fixed_apm=s->config.apm;
  const uint32_t chord=OVERLAY_ZL|OVERLAY_ZR|OVERLAY_MINUS, nav=OVERLAY_UP|OVERLAY_DOWN|OVERLAY_LEFT|OVERLAY_RIGHT|OVERLAY_A|OVERLAY_B;
  uint32_t down=b & ~(uint32_t)s->previous; s->previous=b;
  if ((b&chord)==chord) { if (!s->chord_armed) { s->chord_start=now; s->chord_armed=1; } else if(s->chord_armed==1 && now>=s->chord_start && now-s->chord_start>=1000000000ull) { s->open=!s->open; s->chord_armed=2; } } else s->chord_armed=0;
@@ -49,14 +53,15 @@ uint32_t lift_overlay_input(LiftOverlay *s,uint32_t b,uint64_t now) {
     int d=(down&OVERLAY_LEFT)?-1:1;
     if(s->submenu) {if(s->selected==11)s->config.instrumentation^=1; else if(s->selected==10)s->config.resolution^=1; else if(s->selected==6) { unsigned v=s->config.refresh_ms; s->config.refresh_ms=d>0?(v==500?1000:v==1000?2000:500):(v==2000?1000:v==1000?500:2000); } else if((s->selected<4 || s->selected==8 || s->selected==9) && lift_overlay_diagnostic_action)lift_overlay_diagnostic_action(s->selected,d);}
     else if(s->selected==0) s->config.hud=(s->config.hud+3+d)%3;
-    else if(s->selected==1) s->config.apm=(s->config.apm+3+d)%3;
+    else if(s->selected==1 && !(pf_switch_status && !strcmp(pf_switch_status(),"RUN"))) s->config.apm=(s->config.apm+3+d)%3;
     else if(s->selected==2) { int fps=(int)s->config.fps+d*10; if(fps<30)fps=60; if(fps>60)fps=30; s->config.fps=(unsigned)fps; s->next_frame=0; }
    } else if(down&OVERLAY_A) {
     if(s->submenu && (action_selected==5 || action_selected==7) && lift_overlay_diagnostic_action)lift_overlay_diagnostic_action(s->selected,1);
-    else if(!s->submenu && action_selected==3)s->marker++;
+    else if(!s->submenu && action_selected==3){s->marker++;if(pf_switch_mark)pf_switch_mark(s->marker,now);}
     else if(!s->submenu && action_selected==5){s->config=(LiftOverlayConfig){1,0,60,1000,0,0};s->next_frame=0;if(t8_diag_reset)t8_diag_reset();}
    }
   }
+  if(pf_switch_status && !strcmp(pf_switch_status(),"RUN"))s->config.apm=fixed_apm;
   return b & ~nav;
  } return b;
 }
@@ -232,6 +237,7 @@ static void runtime_save(void) {
 void lift_overlay_resolution_result(int accepted) {__atomic_store_n(&g_resolution_error,!accepted,__ATOMIC_RELEASE);}
 unsigned lift_overlay_resolution_mode(void) {return g_resolution_applied;}
 static unsigned g_apm_rc, g_apm_active=3;
+static uint64_t g_io_last;
 static uint64_t g_io_bytes, g_last_frame, g_low, g_frame;
 static uint64_t g_frame_token=UINT64_MAX;
 static unsigned g_present_lock;
@@ -270,10 +276,11 @@ uint32_t lift_overlay_runtime_input(uint32_t b,uint64_t now) {
  }
  if(was_open && was_submenu && (selected<4 || selected==8 || selected==9) && (down&(OVERLAY_LEFT|OVERLAY_RIGHT)) && lift_overlay_diagnostic_line) {char newdiag[128]={0};lift_overlay_diagnostic_line(selected,newdiag,sizeof newdiag);lift_overlay_log("OVERLAY CHANGE ts=%llu option=Avanzado_%u old=%s new=%s",(unsigned long long)now,selected,olddiag,newdiag);}
  if(was_open && !was_submenu && selected==5 && (down&OVERLAY_A)) {lift_overlay_log("OVERLAY RESET_DEFAULTS ts=%llu",(unsigned long long)now); runtime_save();}
- if(marker!=g_ui.marker) { char msg[96]; lift_overlay_format_mark(msg,sizeof(msg),g_ui.marker,now); lift_overlay_log("%s",msg); }
+ if(marker!=g_ui.marker) { lift_overlay_log("PF_CONFIG scene=Normandy default_sampling=OFF explicit_mark=%u ts=%llu hz=100 duration_s=45 energy=%u",g_ui.marker,(unsigned long long)now,g_ui.config.apm); char msg[96]; lift_overlay_format_mark(msg,sizeof(msg),g_ui.marker,now); lift_overlay_log("%s",msg); }
  return out;
 }
-void lift_overlay_note_disk_read(size_t bytes) { if(bytes) __atomic_fetch_add(&g_io_bytes,bytes,__ATOMIC_RELAXED); }
+void lift_overlay_note_disk_read(size_t bytes) { if(bytes){__atomic_fetch_add(&g_io_bytes,bytes,__ATOMIC_RELAXED);__atomic_store_n(&g_io_last,runtime_now(),__ATOMIC_RELEASE);} }
+uint64_t lift_overlay_disk_read_time(void){return __atomic_load_n(&g_io_last,__ATOMIC_ACQUIRE);}
 uint64_t lift_overlay_disk_read_bytes(void) { return __atomic_load_n(&g_io_bytes,__ATOMIC_RELAXED); }
 unsigned lift_overlay_selected_row(void) { return __atomic_load_n(&g_open,__ATOMIC_ACQUIRE) ? __atomic_load_n(&g_selected,__ATOMIC_RELAXED) : (unsigned)-1; }
 unsigned lift_overlay_is_open(void) {return __atomic_load_n(&g_open,__ATOMIC_ACQUIRE);}
@@ -292,6 +299,7 @@ void lift_overlay_present(uint64_t now) {
   __atomic_store_n(&g_frame,g_present.interval_ns/g_present.interval_frames,__ATOMIC_RELAXED);
   __atomic_store_n(&g_low,lift_overlay_low_ns(&g_present),__ATOMIC_RELAXED);
   __atomic_store_n(&g_frame_token,token,__ATOMIC_RELEASE);
+  if(pf_switch_status && !strcmp(pf_switch_status(),"RUN"))lift_overlay_log("PF_FRAME scene=Normandy ts=%llu frame_ns=%llu frames=%llu energy=%u",(unsigned long long)now,(unsigned long long)(g_present.interval_ns/g_present.interval_frames),(unsigned long long)g_present.interval_frames,lift_overlay_apm_mode());
   g_present.interval_ns=0; g_present.interval_frames=0; g_present.count=0; g_present.cursor=0;
  }
     __atomic_store_n(&g_present_lock,0,__ATOMIC_RELEASE);
@@ -341,7 +349,7 @@ void lift_overlay_get_hud_lines(char *dst,size_t n) {
      case 0: snprintf(row,128,"Monitor < %s >",mode==0?"Oculto":mode==1?"Basico":"Completo"); break;
      case 1: snprintf(row,128,"Energia < %s > rc %08x",apm==0?"Normal":apm==1?"Alto":"Carga",rc); break;
      case 2: snprintf(row,128,"Limite FPS < %u >",fps); break;
-     case 3: snprintf(row,128,"Marcar tramo [A]"); break;
+     case 3: snprintf(row,128,"%s Marcar Normandy 45 s [A]",pf_switch_status?pf_switch_status():"OFF"); break;
      case 5: snprintf(row,128,"Por defecto [A]"); break;
      default: snprintf(row,128,"Avanzado >"); break;
     }

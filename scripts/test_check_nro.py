@@ -671,5 +671,102 @@ class VideoCoreAbiGuardTests(unittest.TestCase):
         self.assertTrue(all(f.ok() for f in findings), findings)
 
 
+class TestSourceProvenanceGate(unittest.TestCase):
+    """T1637: source-to-commit provenance gate in scripts/check_nro.py."""
+
+    def setUp(self):
+        self._tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self._tmp.cleanup)
+        self.repo = os.path.join(self._tmp.name, "repo")
+        os.makedirs(os.path.join(self.repo, "runtime", "switch", "savedata"), exist_ok=True)
+        subprocess.run(["git", "-C", self.repo, "init"], check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        subprocess.run(["git", "-C", self.repo, "config", "core.autocrlf", "false"], check=True)
+        subprocess.run(["git", "-C", self.repo, "config", "user.email", "test@example.com"], check=True)
+        subprocess.run(["git", "-C", self.repo, "config", "user.name", "Test"], check=True)
+        self.src_bytes = b"/* exact compiled source */\nint provider(void) { return 133; }\n"
+        self.repo_src = os.path.join(self.repo, "runtime", "switch", "savedata", "lift_savedata.c")
+        with open(self.repo_src, "wb") as f:
+            f.write(self.src_bytes)
+        subprocess.run(["git", "-C", self.repo, "add", "runtime/switch/savedata/lift_savedata.c"], check=True)
+        subprocess.run(
+            ["git", "-C", self.repo, "commit", "-m", "initial"],
+            check=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+        )
+        self.commit = subprocess.check_output(["git", "-C", self.repo, "rev-parse", "HEAD"], text=True).strip()
+
+    def test_matching_source_passes_cli_and_api(self):
+        compiled = os.path.join(self._tmp.name, "compiled_lift_savedata.c")
+        with open(compiled, "wb") as f:
+            f.write(self.src_bytes)
+        findings = check_nro.check_source_provenance(
+            self.repo,
+            self.commit,
+            [("runtime/switch/savedata/lift_savedata.c", compiled)],
+        )
+        self.assertTrue(all(f.ok() for f in findings), findings)
+        rc = check_nro.main([
+            "--source-repo", self.repo,
+            "--source-commit", self.commit,
+            "--source-map", "runtime/switch/savedata/lift_savedata.c=%s" % compiled,
+        ])
+        self.assertEqual(rc, 0)
+
+    def test_altered_source_fails_cli_and_api(self):
+        altered = os.path.join(self._tmp.name, "altered_lift_savedata.c")
+        with open(altered, "wb") as f:
+            f.write(self.src_bytes.replace(b"133", b"134"))
+        findings = check_nro.check_source_provenance(
+            self.repo,
+            self.commit,
+            [("runtime/switch/savedata/lift_savedata.c", altered)],
+        )
+        self.assertTrue(any(f.verdict == "FAIL" and f.name == "source-provenance" for f in findings), findings)
+        rc = check_nro.main([
+            "--source-repo", self.repo,
+            "--source-commit", self.commit,
+            "--source-map", "runtime/switch/savedata/lift_savedata.c=%s" % altered,
+        ])
+        self.assertEqual(rc, 1)
+
+    def test_manifest_and_combined_nro_checks(self):
+        import json as _json
+        nro_path = os.path.join(self._tmp.name, "cand.nro")
+        with open(nro_path, "wb") as f:
+            f.write(build_nro())
+        compiled = os.path.join(self._tmp.name, "exact.c")
+        with open(compiled, "wb") as f:
+            f.write(self.src_bytes)
+        manifest = os.path.join(self._tmp.name, "manifest.json")
+        with open(manifest, "w", encoding="utf-8") as f:
+            _json.dump({
+                "repo": self.repo,
+                "commit": self.commit,
+                "files": {"runtime/switch/savedata/lift_savedata.c": compiled},
+            }, f)
+        self.assertEqual(check_nro.main([nro_path, "--source-manifest", manifest]), 0)
+
+        # Alter source in place -> combined NRO + provenance check must FAIL
+        with open(compiled, "wb") as f:
+            f.write(self.src_bytes + b" ")
+        self.assertEqual(check_nro.main([nro_path, "--source-manifest", manifest]), 1)
+
+    def test_missing_commit_or_blob_fails(self):
+        compiled = os.path.join(self._tmp.name, "exact.c")
+        with open(compiled, "wb") as f:
+            f.write(self.src_bytes)
+        self.assertEqual(check_nro.main([
+            "--source-repo", self.repo,
+            "--source-commit", "deadbeefdeadbeefdeadbeefdeadbeefdeadbeef",
+            "--source-map", "runtime/switch/savedata/lift_savedata.c=%s" % compiled,
+        ]), 1)
+        self.assertEqual(check_nro.main([
+            "--source-repo", self.repo,
+            "--source-commit", self.commit,
+            "--source-map", "runtime/switch/savedata/does_not_exist.c=%s" % compiled,
+        ]), 1)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
