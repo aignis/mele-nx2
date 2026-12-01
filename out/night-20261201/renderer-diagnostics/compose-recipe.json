@@ -1,10 +1,16 @@
 {
   "task": "T1743",
-  "status": "header_implementation_pending",
+  "status": "POSTPONED_T1749_BASELINE_FIRST",
   "ready": false,
   "interface": "compose-recipe.json",
   "base": "133",
   "restore": "Use exact reference archive from renderer-diagnostics-recipe.json",
   "runtime_ui_driver_changes": false,
-  "ftp": false
+  "ftp": false,
+  "toggle_authorized": false,
+  "blockers": [
+    "Unchanged source baseline first",
+    "Guard1357/VA1354 OFF-ON-OFF live-resource differential",
+    "Functional and startup gates before any NRO"
+  ]
 }

@@ -1,0 +1,25 @@
+{
+  "task": "T1745",
+  "status": "POSTPONED_T1749_BASELINE_FIRST",
+  "ready": false,
+  "interface": "out/night-20261201/renderer-lab/renderer_lab_v1.h",
+  "base": 133,
+  "default_options": 0,
+  "options": {
+    "1": "quiet_diagnostics"
+  },
+  "metrics": "Reuse lift_vc_profile and HUD valid bits; no duplicate counters",
+  "pending": [
+    "incremental_compile",
+    "banks",
+    "review",
+    "link_check_nro_isa_startup_dossier",
+    "physical_5pct"
+  ],
+  "toggle_authorized": false,
+  "blockers": [
+    "Unchanged source baseline first",
+    "Guard1357/VA1354 OFF-ON-OFF live-resource differential",
+    "Functional and startup gates before any NRO"
+  ]
+}
