@@ -31,6 +31,19 @@ context=dict(ELF=ELF,OUT=E,audit=scan,struct=struct,collections=collections,dump
 helper=Path(__file__).parents[1]/'t1707/elf_checks.py'
 exec(compile(helper.read_text(),str(helper),'exec'),context)
 syms=context['syms'];bytesat=context['bytesat']
+# Audit the code that the NRO loader actually receives, including segment padding.
+nro=resolve(v['artifacts']['nro']['path']).read_bytes();elfbytes=context['b']
+assert nro[16:20]==b'NRO0'
+nro_segments=[]
+for i,permission in enumerate((5,4,6)):
+ off,length=struct.unpack_from('<II',nro,0x20+i*8)
+ seg=next(p for p in context['segs'] if p[0]==1 and p[1]==permission)
+ assert off==seg[3] and length>=seg[5]
+ skip=128 if i==0 else 0
+ assert nro[off+skip:off+seg[5]]==elfbytes[seg[2]+skip:seg[2]+seg[5]]
+ assert not any(nro[off+seg[5]:off+length])
+ nro_segments.append(dict(offset=off,bytes=length,elf_bytes=seg[5],header_skip=skip,padding_zero=True))
+dump(E/'nro-elf-binding.json',dict(status='PASS',segments=nro_segments,excluded='First 128 bytes are NRO header; executable contents after header and all RO/data bytes checked'))
 for s in ('__wrap_pthread_create','__wrap_nvIoctl','__wrap_nvIoctl2'):assert s in syms
 assert not any(s.startswith(('lift_safe_metadata','lift_bounded_tail')) for s in syms)
 cmd=read(O/'link-command.json');pcmd=read(O/'parent/link-inputs/link-command.json')
