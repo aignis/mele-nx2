@@ -1,27 +1,96 @@
 {
   "task": "T1708 (perfil propiedad corregida)",
-  "status": "LINK_CHECK_NRO_PASS_RECEIPT_RUNNING",
-  "elf": "/mnt/v/masseffect/build/t1708/136-profile-owner-fixed-on133-ME1-nx2.elf",
-  "nro": "/mnt/v/masseffect/build/t1708/136-profile-owner-fixed-on133-ME1.nro",
-  "nro_sha256": "8e40771d24cd65658c1366c024bda03e028bbe24cdb38c2124720e3caa5b45b8",
-  "new_receipt_gate": "RUNNING",
-  "crash_resolution": "NOT_ACCREDITED",
-  "ftp": false,
-  "utc": "2026-12-01T21:31:16.360014+00:00",
-  "base": "128c exact",
-  "runtime_replaced": [
-    "runtime_lift.o"
-  ],
-  "profile_visible_state": "preserved by exact inherited HUD/profiler hashes",
-  "bank": "REUSED_E1_6_SCENARIOS",
-  "qemu": "PASS_ACTUAL_HANDOFF_BOUNDARY_3_PATHS",
+  "status": "READY_FOR_PARALLEL_REVIEW_AND_ISA",
+  "utc": "2026-12-01T21:32:27.815701+00:00",
+  "base_verification": "/mnt/v/masseffect/me1-sw2/out/128c-profile-visible-prepared/verification.json",
+  "base_nro_sha256": "237810538f69d2ce054e09d039e3569d8e1e3e4cdcd73f8397df358e5a538425",
+  "integration_makefile_commit": "dcbcc1bc2db2b521dc1c2a4ceeef293b4e28e707",
+  "producer_commit": "79519a337bf798c6af02ec5ba11733139b135894",
+  "artifacts": {
+    "nro": {
+      "path": "out/136-profile-owner-prepared/136-profile-owner-fixed-on133-ME1.nro",
+      "sha256": "8e40771d24cd65658c1366c024bda03e028bbe24cdb38c2124720e3caa5b45b8",
+      "bytes": 189620280,
+      "build_id": "7dc5bce4d93f868f14856ecc94831a32"
+    },
+    "elf_raw": {
+      "path": "out/136-profile-owner-prepared/136-profile-owner-fixed-on133-ME1.elf",
+      "sha256": "43debb3ac624e3833053bd451ca86271bb05ae76407b022fe1e30e50d6a6f930",
+      "bytes": 385991568
+    },
+    "elf_final": {
+      "path": "out/136-profile-owner-prepared/136-profile-owner-fixed-on133-ME1-nx2.elf",
+      "sha256": "930c3205d99d42ec4efa1da0b0962d95a0aa7f9f9b3b427fdd31a92aa5779d93",
+      "bytes": 385991568
+    },
+    "map": {
+      "path": "out/136-profile-owner-prepared/136-profile-owner-fixed-on133-ME1.map",
+      "sha256": "c5813c2f6bc59c7e2645b552f689a936120ee75aa3e3f7daef55ad18b351d775",
+      "bytes": 28720169
+    },
+    "nacp": {
+      "path": "out/136-profile-owner-prepared/136-profile-owner-fixed-on133-ME1.nacp",
+      "sha256": "4d6c52fac33aa0e2ba81b6d82cd1614d5c4f939ffd276a07a88e0ffa009f19a4",
+      "bytes": 16384
+    },
+    "dictionary": {
+      "path": "out/136-profile-owner-prepared/dictionary136-on133.json",
+      "sha256": "d7cd5cd8592a705ed71eaa34779c93abe058222b4cfa2c23427a293efd9d82bc",
+      "bytes": 7500708,
+      "guest_functions": 75320
+    }
+  },
+  "checks": {
+    "clean_link": "PASS",
+    "check_nro": "PASS",
+    "exact_input_comparison": "PASS_RUNTIME_LIFT_ONLY",
+    "new_compile_receipt": "PASS",
+    "bank": "REUSED_E1_PASS_6_SCENARIOS",
+    "qemu": "PASS_ACTUAL_HANDOFF_BOUNDARY_3_PATHS",
+    "visible_profile": "PRESERVED_HASHES",
+    "global_provenance": "NOT_ACCREDITED"
+  },
+  "coverage": {
+    "total_linked": 544,
+    "new_proven": 1,
+    "new_failed": 0,
+    "inherited_hash_only": 543,
+    "inherited_hash_failed": 0,
+    "uncovered": 0
+  },
   "limits": [
-    "Inherited source-object linkage not accredited",
-    "Crash remains without accredited resolution",
-    "Physical test required"
+    "PARTIAL_DIAGNOSTIC inherited coverage",
+    "host bank mocks Horizon/GPU and accelerates clock",
+    "no crash resolution attribution",
+    "A/B and cached memory unchanged",
+    "retention holder untouched",
+    "QEMU exercises actual handoff code with Thread stubs; no Horizon/GPU",
+    "Crash remains without accredited resolution; physical test required"
   ],
+  "gates": {
+    "review": "PENDING",
+    "isa": "PENDING",
+    "ftp": false
+  },
+  "objects_recompiled_by_E2": 0,
   "rejected_attempt": {
     "path": "out/136-profile-owner-prepared/rejected-heap1",
-    "reason": "First template selected two additional heap objects; rejected by exact LOAD comparison, corrected to baseline HEAP=0"
+    "reason": "First template selected two extra heap objects; rejected before delivery by exact LOAD comparison",
+    "current_heap_flag": 0
+  },
+  "dictionary_status": "75320 guest addresses rebound to final ELF and new artifact identity",
+  "bank_evidence": "out/136-profile-owner-prepared/credited-bank-results.json",
+  "qemu_evidence": "out/136-profile-owner-prepared/qemu-boundary.json",
+  "source_receipt": "out/136-profile-owner-prepared/compile-receipt.json",
+  "identity_evidence": "out/136-profile-owner-prepared/identity-comparison.json",
+  "historical_archive_proof": "out/136-profile-owner-prepared/historical-archive-proof.json",
+  "source_recipe_sha256": "a5fd8ff2a8a64f6121fe53e50f139b1dfda18a81bffc09760e57f4e6a0fe2fcc",
+  "disk": {
+    "utc": "2026-12-01T21:32:55.967753+00:00",
+    "free_bytes": {
+      "C": 290194350080,
+      "V": 367304376320
+    },
+    "vhdx_bytes": 226399092736
   }
 }

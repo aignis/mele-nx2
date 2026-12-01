@@ -1,6 +1,6 @@
 {
   "task": "T1708 (perfil propiedad corregida)",
-  "status": "INPUTS_VERIFIED",
+  "status": "COMPOSED_READY_FOR_PARALLEL_REVIEW_AND_ISA",
   "base_verification": "V:\\masseffect\\me1-sw2\\out\\128c-profile-visible-prepared\\verification.json",
   "base_verification_sha256": "5b00c40cdf2ad2a3cac7382c75ad83264f4298ccd24797f819d899de07de8f27",
   "recipe_sha256": "a5fd8ff2a8a64f6121fe53e50f139b1dfda18a81bffc09760e57f4e6a0fe2fcc",
@@ -619,5 +619,6 @@
   "cached": false,
   "new_selector": false,
   "crash_resolution": "NOT_ACCREDITED",
-  "ftp": false
+  "ftp": false,
+  "verification": "out/136-profile-owner-prepared/verification.json"
 }

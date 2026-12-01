@@ -1,0 +1,60 @@
+{
+  "base_verification": "/mnt/v/masseffect/me1-sw2/out/128c-profile-visible-prepared/verification.json",
+  "base_nro_sha256": "237810538f69d2ce054e09d039e3569d8e1e3e4cdcd73f8397df358e5a538425",
+  "runtime_changed": [
+    "runtime_lift.o"
+  ],
+  "runtime_inherited": 63,
+  "corpus_inherited": 466,
+  "archives_unchanged": {
+    "out/121-memory-recovery-prepared/driver/lib/libouncevk.a": "0860cb732797d06236708c195934a1a0a601d0e3468bffd5e245eb79727cfa1f",
+    "out/121-memory-recovery-prepared/driver/lib/libvulkan.a": "9aba20c1ad32b3df8fdbcba8d459df222d36fbc8e39173f2a81bd4a477683ea4",
+    "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libc.a": "9bf41282aadf7957fe18b8c1fc71394bf255fca6175c8b449fd3f23ff387a362",
+    "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libg.a": "9bf41282aadf7957fe18b8c1fc71394bf255fca6175c8b449fd3f23ff387a362",
+    "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libm.a": "e9d2e4ae3376222d8cac21f6f5143481e4ef5b58f51ba48c6d4b24b9e2c7bad7",
+    "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libstdc++.a": "6e1841249b7dad3b0b9a290c33dadfe58befbe41dda8a95cb32f4d84bf11a359",
+    "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libsysbase.a": "6e616a27169f07402bfd1a2df0693778b248c84597d1220a912b3a21f91f8026",
+    "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/pic/libgcc.a": "0e3e6fcb85dc96548fc6421f0b756c7b55776c360300e83795e6280b3475f2db",
+    "/opt/devkitpro/libounce/lib/libnx.a": "371e42ce7ddf34169b86adc52180fe08c7c1727e2f462008c51963296e36a1d4",
+    "/opt/devkitpro/libounce/lib/libounce.a": "d61f7706841512fef961010114b56d226a0ac2d2a6c12287d2d65ddee929bd71",
+    "/opt/devkitpro/portlibs/switch2/lib/libkaihen.a": "de434c67f306392d9c08c9f5ecc9702f170c675109671bcd2a10141f45658df6",
+    "out/t1417-unwinder-nosve/libgcc.a": "8c0b9ef883abc9db134c03b50573abf2d509edc93b325978717736dcc087f8d0",
+    "/mnt/v/masseffect/me1-sw2/out/128c-profile-visible-prepared/libguest_profiler_switch-128c.a": "0497bf6901f662600814ac73c346d1acbf65f023d859c01302f87711878b1d77",
+    "/mnt/v/masseffect/me1-sw2/out/profile-lifecycle-fix/libshadps4_videocore_sw2-t1662.a": "6e1109b2ffc3191577f0bc5d7530aad6eae9ba8ad2eab508a661c9ecd18b2c49"
+  },
+  "configs_unchanged": {
+    "out/t1373-compose119/candidate-inputs/configs/off/me1-115-a.cfg": {
+      "bytes": "300a",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "out/t1373-compose119/candidate-inputs/configs/off/me1-115-b.cfg": {
+      "bytes": "300a",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "out/t1373-compose119/candidate-inputs/configs/off/me1-imported-snapshot.cfg": {
+      "bytes": "300a",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "out/t1361-compose117/candidate-inputs/incremental/configs/off/me1-115-a.cfg": {
+      "bytes": "300a",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "out/t1361-compose117/candidate-inputs/incremental/configs/off/me1-115-b.cfg": {
+      "bytes": "300a",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "out/t1361-compose117/candidate-inputs/incremental/configs/off/me1-imported-snapshot.cfg": {
+      "bytes": "300a",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "out/t1361-compose117/candidate-inputs/incremental/configs/off/me1-sparse-guard.cfg": {
+      "bytes": "300a",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    }
+  },
+  "load_order_exact": true,
+  "profile_visible_state": "preserved by exact lift_overlay and profiler archive hashes",
+  "cached": false,
+  "new_selector": false,
+  "crash_resolution": "NOT_ACCREDITED"
+}
