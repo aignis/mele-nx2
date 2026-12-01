@@ -74,6 +74,12 @@ data = dict(
     no_generator_to_object_provenance_claim=True, rows=rows,
 )
 dest = ROOT / 'out/barriers133/inputs142-t1732.json'
-assert not dest.exists(), 'Preserve prior output'
-dest.write_text(json.dumps(data, indent=2) + '\n')
-print('142 inputs: 466 assembler sources and effective 133 objects verified', sha(dest))
+if dest.exists():
+    previous = json.loads(dest.read_text())
+    previous.pop('utc')
+    current = dict(data)
+    current.pop('utc')
+    assert previous == current, 'Existing evidence differs; preserve it and use a new task output'
+else:
+    dest.write_text(json.dumps(data, indent=2) + '\n')
+print('142 inputs: 466 assembler sources and effective 133 objects verified', sha(dest.read_bytes()))
