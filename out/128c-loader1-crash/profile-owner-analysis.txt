@@ -1,0 +1,51 @@
+﻿T1688 (propiedad inicial del perfil)
+Entrega: out/128c-loader1-crash/profile-owner-analysis.txt
+Continúa profile-start-analysis.txt, corregido en esta entrega: T351 ptr del segundo run es 0x3114a00000, frente a 0x6e90e00000 del primero.
+
+Resultado:
+La activación anticipada está presente en el ELF efectivo: main inicializa el estado del guest en su propio hilo y me1_threads_init activa g_main_cpu antes de crear runtime_thread. No libera el contexto antes de crear ese otro hilo. En runtime_thread hay DOS reactivaciones previas a pf_switch_principal; las tres operaciones pueden rechazar al mismo propietario anterior. La secuencia registrada de una aceptación y tres rechazos, sin liberación intermedia, coincide exactamente con esa cadena. El registro físico acredita propietario y orden de bind; no contiene llamadores ni TID para demostrar directamente que seq=1 se produjo en main. No presentar esa identificación de llamador como observación física independiente.
+
+Identidad y método:
+ELF: out/128c-profile-visible-prepared/128c-profile-visible-on133-ME1-nx2.elf, SHA256 comprobado en T1686: 816531faf22b8ac0b33f9fca756dcacdb15388381e178f292e2ab161201c16c6.
+Build 14191fc0119f95bbffad68f01bae2f3b. Referencias de composición verification.json y effective-sources.json, con las limitaciones de heredados ya descritas en profile-start-analysis.txt.
+Fuentes consultadas mediante git show 1e20cfd002db165c4b6f7c1eca14b74623b7e0ea. Cada enlace crítico siguiente se contrastó con objdump del ELF, no solo con el checkout. Las direcciones son offsets del ELF; no direcciones físicas capturadas de pila.
+
+Cadena estática comprobada en el ELF:
+1. main llama pf_switch_init en 0xa224c. Por tanto el registro del profiler está habilitado antes de la inicialización de estado.
+2. main llama lift_arena_init_state en 0xa2728, mediante __lift_arena_init_state_veneer. Esa función llama me1_threads_init en 0xa4c7798.
+3. me1_threads_init llama lift_guest_context_reset en 0xa4c95d8 y me1_threads_activate_main en 0xa4c95dc. Código fuente lift_threads.c:434-435. La inicialización no se limita a construir el objeto: activa su propietario de perfil.
+4. me1_threads_activate_main termina con salto a lift_guest_context_activate en 0xa4c9458. Su argumento es &g_main_cpu (lift_threads.c:400). g_main_cpu está en ELF 0xb93da70, coherente con key=1393da70 usando base inferida 0x8000000.
+5. lift_guest_context_activate llama pf_activate en 0xa4910a4 y después escribe el puntero de contexto en TLS en 0xa4910ac SIN comprobar el resultado. Fuente histórica recovered/guest_context.c:19-21 coincide en este comportamiento con el ELF.
+6. main vuelve de la inicialización, prepara gráficos y overlay, llama threadCreate en 0xa27a8 y threadStart en 0xa27c8. Fuente runtime_lift.c:368 y :399-403: callback runtime_thread. La región entre inicialización y creación no contiene liberación del perfil en main. El hilo inicializador pasa después al bucle de entrada; no ejecuta guest.
+7. runtime_thread llama me1_threads_activate_main en 0xa4900c8: primer intento desde el nuevo hilo.
+8. runtime_thread llama me1_native_main_start en 0xa490188, que vuelve a llamar me1_threads_activate_main en 0xa4cdab0: segundo intento.
+9. runtime_thread llama pf_switch_principal en 0xa49019c: tercer intento. Esta función llama lift_guest_context_current y pf_activate en 0xa48fcc0. El rechazo registra profiler.bind.conflict y fija PC_START=5 en 0xa48fd94, antes de publicar ready.
+10. pf_activate conserva activo el Fiber si ya está asociado a otro hilo. La desactivación inicial depende de current TLS del hilo llamador: un hilo contendiente con current vacío no puede liberar el Fiber que sigue perteneciendo a otro. El rechazo no impide que guest_context publique su TLS, lo que permite repetir los intentos con la misma clave.
+
+Frontera de propiedad:
+me1_threads_init se ejecuta en el hilo inicializador. La propiedad guest efectiva corresponde al runtime_thread creado después. La TLS de current no migra entre esos hilos. El contrato de pf_activate(NULL, token) libera current DEL LLAMADOR; debe ejecutarlo el dueño anterior. No sirve llamarlo desde el hilo nuevo como recuperación del rechazo. En un ciclo normal, repetir activate desde el mismo dueño desactiva y reactiva de forma local; eso no explica por sí mismo el conflicto entre dos tokens distintos.
+
+Evidencia física de ambos runs:
+4c83d4e66ef0a9edac02cc500edac73d: seq=1 acepta key=1393da70 owner=16846c68; seq=2,3,4 rechazan owner=66cae6be38 frente al anterior; generation=1, sin kind=2.
+4f3595f840bbd65de13575dbb1736e2e: idéntico, solicitante=4e4ea43e38. El propietario anterior vuelve a ser 16846c68.
+profiler.bind.conflict result=-2 errno=0 capacity=0 conflict=3 y metadata final FAIL/START, owner=0, count=0, lost=3 en ambos. Esto demuestra rechazo del perfil antes de capturar. La correspondencia de las tres llamadas con los tres rechazos es una inferencia fuerte respaldada por ELF y orden, no una captura de sus return addresses. No identifica causa del crash posterior del juego ni acredita que hubiera ejecución guest concurrente real en el inicializador.
+
+Corrección concreta para E1 (propuesta, no aplicada):
+En runtime_lift.c, main, inmediatamente ANTES de threadCreate(runtime_thread), soltar el contexto del hilo inicializador mediante lift_guest_context_activate(NULL). Debe ocurrir antes de que el hilo guest pueda arrancar: NO después de threadStart ni desde runtime_thread. Ese límite mantiene la inicialización existente y deja el objeto g_main_cpu disponible, pero termina la asociación del profiler del hilo que no ejecutará guest. La ruta eficaz termina en pf_activate(NULL, token del inicializador) y limpia su TLS. Revisar también el error de threadCreate para mantener coherente ese estado sin guest activo.
+Alternativa más estructural para una tarea posterior: separar construcción de estado y activación en me1_threads_init. No es necesaria para este parche mínimo y no debe retrasarlo.
+No modificar pf_activate para aceptar un Fiber aún activo desde otro dueño. No borrar active ni resetear generaciones desde el contendiente. La llamada de liberación debe tener éxito por estar en el dueño inicial, con una relación de orden previa a threadCreate.
+Endurecimiento independiente: lift_guest_context_activate debería hacer observable el rechazo sin afirmar asociación del perfil exitosa. Cambiar su API o el comportamiento del guest puede exceder este delta; no bloquear la liberación mínima por ello.
+Prueba dirigida propuesta: ejecutar los consumidores reales en dos hilos nativos: inicializar/activar en A, liberar en A antes de crear B; en B reproducir las dos activaciones y pf_switch_principal. Exigir trace aceptación→liberación→aceptación, cero conflictos de arranque, owner de PcMeta igual al de B y ready publicado. Verificar marcador, muestras positivas y cierre funcional; mantener el caso negativo con A activo que debe seguir rechazando a B sin alterar la pila de A. La transferencia legítima cambia generación según contrato. Contrastar luego el estado visible y guest-functions en consola. No realizada en esta tarea de solo lectura del runtime.
+Límite residual: si se exige identificar directamente el llamador físico de seq=1, falta un trace que incluya return address, fase y token de hilo. Este candidato no los conservó. El parche propuesto se apoya en una activación inicial acreditada estáticamente y en un patrón físico congruente, sin fingir esa observación ausente.
+
+boot-failure verificado mediante FTP:
+Listado conservado: out/128c-loader1-crash/t1688-archived-list.json.
+Se listaron exclusivamente las dos rutas destination de archive-receipt.json bajo /me1/runs-old/14191fc0119f95bbffad68f01bae2f3b/ mediante tools/sw2_ftp ls-batch, una conexión, comandos secuenciales espaciados por PacedFTP >=1 segundo; sin RETR, STOR, rename ni borrado.
+En AMBOS runs hay 21 entradas: 17 archivos conocidos y estos cuatro marcadores:
+boot-failure-dir.fsync-r-1-e2
+boot-failure-dir.fsync-r-1-e5
+boot-failure-profiler.bind.conflict-r-2-e0
+boot-failure-profiler.partial-r-1-e0
+Se confirma su presencia por NLST; no se inspeccionó su contenido ni se cambió nada. Los cuatro nombres corresponden a trazas negativas genéricas según lift_session_boot_trace; ninguno convierte dir.fsync en causa de START.
+
+Cambio auxiliar: tools/sw2_ftp incorpora ls-batch para listar varias rutas en una conexión y conservar recibo incluso ante fallo. Reutiliza ftp_connect, list_entries, reintentos y temporización existentes. Prueba offline con FTP simulado: una conexión, dos listados y remote_modified=false. Operación física satisfactoria, sin reintentos requeridos. Runtime, ELF, NRO y variantes A/B intactos; T1684 continúa pausada.

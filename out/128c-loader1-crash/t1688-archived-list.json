@@ -1,0 +1,59 @@
+{
+  "timestamp": "2026-12-01T20:17:04.886001+00:00",
+  "host": "192.168.1.36",
+  "remote_modified": false,
+  "directories": [
+    {
+      "remote": "/me1/runs-old/14191fc0119f95bbffad68f01bae2f3b/4c83d4e66ef0a9edac02cc500edac73d",
+      "entries": [
+        "boot-failure-dir.fsync-r-1-e2",
+        "boot-failure-dir.fsync-r-1-e5",
+        "boot-failure-profiler.bind.conflict-r-2-e0",
+        "boot-failure-profiler.partial-r-1-e0",
+        "candidate115-final.log",
+        "candidate115-journal.log",
+        "candidate115.log",
+        "candidate116-blackbox.bin",
+        "candidate116-blackbox.bin.status",
+        "candidate1354-va.log",
+        "emergency.log",
+        "guest-functions.partial",
+        "overlay.log",
+        "session.partial",
+        "t272-stages.log",
+        "t8-buffer.log",
+        "t8-fatal.log",
+        "t8-oom.log",
+        "t8-telemetry.log",
+        "t8-upstream.log",
+        "terminal.log"
+      ]
+    },
+    {
+      "remote": "/me1/runs-old/14191fc0119f95bbffad68f01bae2f3b/4f3595f840bbd65de13575dbb1736e2e",
+      "entries": [
+        "boot-failure-dir.fsync-r-1-e2",
+        "boot-failure-dir.fsync-r-1-e5",
+        "boot-failure-profiler.bind.conflict-r-2-e0",
+        "boot-failure-profiler.partial-r-1-e0",
+        "candidate115-final.log",
+        "candidate115-journal.log",
+        "candidate115.log",
+        "candidate116-blackbox.bin",
+        "candidate116-blackbox.bin.status",
+        "candidate1354-va.log",
+        "emergency.log",
+        "guest-functions.partial",
+        "overlay.log",
+        "session.partial",
+        "t272-stages.log",
+        "t8-buffer.log",
+        "t8-fatal.log",
+        "t8-oom.log",
+        "t8-telemetry.log",
+        "t8-upstream.log",
+        "terminal.log"
+      ]
+    }
+  ]
+}

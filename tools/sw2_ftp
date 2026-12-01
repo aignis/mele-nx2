@@ -150,6 +150,20 @@ def list_entries(ftp: ftplib.FTP, remote: str) -> list[str]:
     return sorted(set(out))
 
 
+def cmd_ls_batch(args):
+    report = dict(timestamp=datetime.datetime.now(datetime.timezone.utc).isoformat(),
+                  host=args.host, remote_modified=False, directories=[])
+    try:
+        with ftp_connect(args.host, args.port, args.timeout) as ftp:
+            for path in args.paths:
+                remote = norm_remote(path)
+                report['directories'].append(dict(remote=remote, entries=list_entries(ftp, remote)))
+    finally:
+        write_json(args.receipt, report)
+    print(json.dumps(report, indent=2))
+    return 0
+
+
 def cmd_ls(args: argparse.Namespace) -> int:
     remote = norm_remote(args.path)
     with ftp_connect(args.host, args.port, args.timeout) as ftp:
@@ -917,6 +931,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_read.add_argument("--size", action="append", default=[])
     p_read.add_argument("--output", required=True)
     p_read.set_defaults(func=cmd_read_batch)
+
+    p_lb = sub.add_parser("ls-batch", help="List directories in one connection without downloading")
+    p_lb.add_argument("paths", nargs="+")
+    p_lb.add_argument("--receipt", required=True)
+    p_lb.set_defaults(func=cmd_ls_batch)
 
     p_ls = sub.add_parser("ls", help="List remote directory")
     p_ls.add_argument("path", nargs="?", default="/")
