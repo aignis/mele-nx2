@@ -5,13 +5,15 @@ sys.path.insert(0,str(w/'scripts'));import compile_with_receipt as wrapper
 # Cache Git blob data using one cat-file batch; still hash the actual committed blob bytes.
 jobs=json.loads((o/'build-jobs.json').read_text());paths=sorted(set([j['source_git'] for j in jobs]+[h[0] for j in jobs for h in j['headers']]))
 batch=subprocess.Popen(['git','-C',str(root),'cat-file','--batch'],stdin=subprocess.PIPE,stdout=subprocess.PIPE)
-cache={}
+cache={};contents={}
 for p in paths:
  batch.stdin.write((commit+':'+p+'\n').encode());batch.stdin.flush();head=batch.stdout.readline().decode().split();assert head[1]=='blob',p
- data=batch.stdout.read(int(head[2]));assert batch.stdout.read(1)==b'\n';cache[p]=(head[0],hashlib.sha256(data).hexdigest())
+ data=batch.stdout.read(int(head[2]));assert batch.stdout.read(1)==b'\n';cache[p]=(head[0],hashlib.sha256(data).hexdigest());contents[p]=data
 batch.stdin.close();batch.wait()
 for j in jobs:
  for gp,lp in [(j['source_git'],j['source'])]+j['headers']:
+  if lp.startswith('/tmp/me1-build/t1681-ab/'):
+   Path(lp).parent.mkdir(parents=True,exist_ok=True);Path(lp).write_bytes(contents[gp])
   assert hashlib.sha256(Path(lp).read_bytes()).hexdigest()==cache[gp][1],lp
 wrapper._git_blob_info=lambda repo,c,p:cache[p] if c==commit else (_ for _ in ()).throw(ValueError('commit mismatch'))
 for j in jobs:
