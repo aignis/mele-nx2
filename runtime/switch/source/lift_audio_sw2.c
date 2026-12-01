@@ -1,3 +1,4 @@
+#include "lift_safe_producers.h"
 #include "lift_2c0.h"
 /* SPDX-License-Identifier: GPL-2.0-or-later
  * Downmix matrix adapted from shadPS4 sdl_audio_out.cpp:402-420 (GPL-2.0-or-later). */
@@ -62,6 +63,7 @@ static int mix_pop(int16_t *dst,uint32_t last[AUDIO_DIAG_PORTS],unsigned char va
     return filled;
 }
 static void audio_worker(void *arg) {
+    if(!lift_producer_begin(LSP_AUDIO))return;
     lift_2c0_bind("audio",0);
     (void)arg;
     for(unsigned i=0;i<2;i++) {
@@ -73,7 +75,7 @@ static void audio_worker(void *arg) {
     }
     int buffering=1;
     lift_audio_diag_backend(AB_REBUFFER,1);
-    while(!__atomic_load_n(&stop_requested,__ATOMIC_ACQUIRE)) {
+    while(!lift_producers_stopping() && !__atomic_load_n(&stop_requested,__ATOMIC_ACQUIRE)) {
         AudioOutBuffer *released=NULL; u32 count=0;
         uint64_t wait_begin=lift_audio_cadence_ns();
         Result rc=audoutWaitPlayFinish(&released,&count,AUDIO_WAIT_NS);
@@ -112,11 +114,16 @@ static void audio_worker(void *arg) {
         int nonzero=0;for(unsigned i=0;i<DEVICE_BYTES/sizeof(int16_t);i++)nonzero|=((int16_t *)next->buffer)[i]!=0;
         if(nonzero)lift_audio_diag_backend(AB_APPEND_NONZERO,1);
     }
+    lift_producer_end(LSP_AUDIO);
     return;
 failed:
+    lift_producer_end(LSP_AUDIO);
     lift_audio_diag_state(-1);__atomic_store_n(&state,-1,__ATOMIC_RELEASE);
 }
 static void audio_cleanup(void) {
+#if defined(LIFT_SAFE_DISPATCH) && LIFT_SAFE_DISPATCH
+    lift_producers_park(); /* supervisor closer required; atexit cannot prove quiescence. */
+#endif
     lift_audio_diag_state(-1);__atomic_store_n(&state,-1,__ATOMIC_RELEASE);
     if (!__atomic_exchange_n(&worker_live,0,__ATOMIC_ACQ_REL)) return;
     __atomic_store_n(&stop_requested,1,__ATOMIC_RELEASE);
@@ -124,7 +131,18 @@ static void audio_cleanup(void) {
     Result rc=audoutStopAudioOut();report_rc("stop",rc);audoutExit();
     for(unsigned i=0;i<DEVICE_BUFFERS;i++){free(device[i].buffer);device[i].buffer=NULL;}
 }
+#if defined(LIFT_SAFE_DISPATCH) && LIFT_SAFE_DISPATCH
+static int lift_audio_open_admitted(void);
 int lift_audio_open(void) {
+ if(!lift_producer_begin(LSP_AUDIO)){return 0;}
+ int rc=lift_audio_open_admitted();lift_producer_end(LSP_AUDIO);return rc;
+}
+static int lift_audio_open_admitted(void)
+#else
+int lift_audio_open(void)
+#endif
+{
+    if(lift_producers_stopping())return 0;
     int expected=0;
     if(!__atomic_compare_exchange_n(&state,&expected,2,0,__ATOMIC_ACQ_REL,__ATOMIC_ACQUIRE)) {
         /* Another opener is initializing: wait for its final state (caller holds no runtime
@@ -165,20 +183,30 @@ exit_service:
 unavailable:
     lift_audio_diag_state(-1);__atomic_store_n(&state,-1,__ATOMIC_RELEASE);return 0;
 }
+#if defined(LIFT_SAFE_DISPATCH) && LIFT_SAFE_DISPATCH
+static unsigned lift_audio_submit_checked_port_admitted(unsigned port,const void *input,unsigned frames,unsigned format,const int32_t volume[8]);
 unsigned lift_audio_submit_checked_port(unsigned port,const void *input,unsigned frames,unsigned format,const int32_t volume[8]) {
+ if(!lift_producer_begin(LSP_AUDIO)){return 0;}
+ unsigned rc=lift_audio_submit_checked_port_admitted(port,input,frames,format,volume);lift_producer_end(LSP_AUDIO);return rc;
+}
+static unsigned lift_audio_submit_checked_port_admitted(unsigned port,const void *input,unsigned frames,unsigned format,const int32_t volume[8])
+#else
+unsigned lift_audio_submit_checked_port(unsigned port,const void *input,unsigned frames,unsigned format,const int32_t volume[8])
+#endif
+{
     if(port>=AUDIO_DIAG_PORTS)port=AUDIO_DIAG_OTHER;
     unsigned channels=lift_audio_channels(format), bytes=lift_audio_sample_bytes(format);
     const unsigned char *samples=input;
     unsigned offered=frames;
-    if(!active() || !samples || !channels) {lift_audio_diag_add(port,AD_DROP_BACKEND,frames);return 0;}
+    if(lift_producers_stopping() || !active() || !samples || !channels) {lift_audio_diag_add(port,AD_DROP_BACKEND,frames);return 0;}
     uint64_t submit_begin=lift_audio_cadence_ns();
     lift_audio_cadence_begin(port,frames,submit_begin,lift_audio_ring_count(&ring[port]));
-    while(frames && active()) {
+    while(frames && active() && !lift_producers_stopping()) {
         int16_t grain[LIFT_AUDIO_SAMPLES]={0};unsigned n=frames<LIFT_AUDIO_FRAMES?frames:LIFT_AUDIO_FRAMES;
         lift_audio_convert(grain,samples,n,format,volume);
         lift_audio_diag_block(port,samples,n,format,grain);
         int accepted=0;
-        while(active()) {
+        while(active() && !lift_producers_stopping()) {
             int timing_full=0;
             if (mutexTryLock(&producer_mutex)) {
                 int queued=active() && lift_audio_ring_push(&ring[port],grain);
@@ -208,12 +236,22 @@ void lift_audio_submit_port(unsigned port,const void *input,unsigned frames,unsi
 void lift_audio_submit(const void *input,unsigned frames,unsigned format,const int32_t volume[8]) {
     lift_audio_submit_port(AUDIO_DIAG_OTHER,input,frames,format,volume);
 }
+#if defined(LIFT_SAFE_DISPATCH) && LIFT_SAFE_DISPATCH
+static void lift_audio_drain_admitted(void);
 void lift_audio_drain(void) {
+ if(!lift_producer_begin(LSP_AUDIO)){return;}
+ lift_audio_drain_admitted();lift_producer_end(LSP_AUDIO);
+}
+static void lift_audio_drain_admitted(void)
+#else
+void lift_audio_drain(void)
+#endif
+{
     __atomic_add_fetch(&drain_requests,1,__ATOMIC_ACQ_REL);
     uint32_t target[AUDIO_DIAG_PORTS];
     for(unsigned p=0;p<AUDIO_DIAG_PORTS;p++)target[p]=lift_audio_ring_produced(&ring[p]);
     for(unsigned p=0;p<AUDIO_DIAG_PORTS;p++)
-        while(active() && (int32_t)(__atomic_load_n(&played[p],__ATOMIC_ACQUIRE)-target[p])<0)pause_producer();
+        while(!lift_producers_stopping() && active() && (int32_t)(__atomic_load_n(&played[p],__ATOMIC_ACQUIRE)-target[p])<0)pause_producer();
     __atomic_sub_fetch(&drain_requests,1,__ATOMIC_ACQ_REL);
 }
 

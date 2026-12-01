@@ -1,3 +1,4 @@
+#include "lift_safe_producers.h"
 #include "lift_terminal_runtime.h"
 #include "profiler.h"
 #define Thread LiftNxThread
@@ -451,6 +452,9 @@ void me1_threads_init(uint64_t tls_base) {
 static ThreadCtx *slot_ctx(int idx) { return idx < 0 ? &g_main_ctx : &g_threads[idx].ctx; }
 
 static void thread_start(void) {
+#if defined(LIFT_SAFE_DISPATCH) && LIFT_SAFE_DISPATCH
+ lift_producers_park(); /* Uncertified fiber recovery; keep all leases. */
+#endif
  lift_mutex_lock(&thread_lock);int slot=__atomic_load_n(&g_current_idx,__ATOMIC_RELAXED);LiftGuestThread *t=&g_threads[slot];
  t->run_count++;state_set(t,TH_RUNNING);
  uint64_t fn=t->guest_fn,arg=t->guest_arg,gsp=t->guest_sp,tls=t->tls_off;
@@ -469,6 +473,9 @@ static void thread_start(void) {
 }
 
 void me1_yield(void) {
+#if defined(LIFT_SAFE_DISPATCH) && LIFT_SAFE_DISPATCH
+ if(!lift_preemptive_mode)lift_producers_park();
+#endif
  lift_sync_assert_unlocked();
  extern void lift_pm4_resume(void) __attribute__((weak));
  /* Native mode: no scheduler pumps PM4 on yield; guest spin-waits on EOP labels must still drain the queue. */
@@ -493,6 +500,9 @@ void me1_yield(void) {
 /* The worker is fully published by me1_thread_create before this call.  Switch now, as bare
  * does, but never expose a partially initialized context to the worker. */
 void me1_switch_to(int idx) {
+#if defined(LIFT_SAFE_DISPATCH) && LIFT_SAFE_DISPATCH
+ if(!lift_preemptive_mode)lift_producers_park();
+#endif
  if (lift_preemptive_mode) return;
  lift_sync_assert_unlocked();lift_mutex_lock(&thread_lock);int cur=__atomic_load_n(&g_current_idx,__ATOMIC_RELAXED);
  if(!g_started || idx<0 || idx>=THREAD_MAX || g_threads[idx].state!=TH_RUNNABLE){lift_mutex_unlock(&thread_lock);return;}
@@ -503,7 +513,18 @@ void me1_switch_to(int idx) {
  lift_mutex_unlock(&thread_lock);lift_sync_assert_unlocked();lift_guest_context_activate(cpu);ctx_switch(from,to);
 }
 
+#if defined(LIFT_SAFE_DISPATCH) && LIFT_SAFE_DISPATCH
+static int me1_thread_create_admitted(uint64_t fn, uint64_t arg);
 int me1_thread_create(uint64_t fn, uint64_t arg) {
+ if(!lift_producer_begin(LSP_NATIVE))return -1;
+ int rc=me1_thread_create_admitted(fn,arg);lift_producer_end(LSP_NATIVE);return rc;
+}
+static int me1_thread_create_admitted(uint64_t fn, uint64_t arg)
+#else
+int me1_thread_create(uint64_t fn, uint64_t arg)
+#endif
+{
+    if(lift_producers_stopping())return -1;
     if(native_enabled)native_reap_detached();
     lift_mutex_lock(&thread_lock);
     if(!g_started){lift_mutex_unlock(&thread_lock);return -1;}
@@ -732,9 +753,16 @@ static int sema_wait_core(int id,int need,int can_block,uint64_t ns,int coop_tri
  if(lift_preemptive_mode) {
   LiftCond *cond=lift_cond_ensure(&sema_changed,&sema_cond_ready);
   while(w.result==SEMA_PENDING) {
+#if defined(LIFT_SAFE_DISPATCH) && LIFT_SAFE_DISPATCH
+    if(lift_producers_stopping()){w.result=SCE_SEMA_ECANCELED;sema_remove_waiter(id,&w);break;}
+#endif
    uint64_t left=wait_left(until);if(!left)break;
    uint64_t audio_wait_start=g_current_idx==18?wait_now_ns():0;
-   int rc=lift_cond_wait_ns(cond,&sema_lock,left);
+
+#if defined(LIFT_SAFE_DISPATCH) && LIFT_SAFE_DISPATCH
+    if(left>1000000)left=1000000;
+#endif
+    int rc=lift_cond_wait_ns(cond,&sema_lock,left);
    if(audio_wait_start)audio_observed_wait_ns+=wait_now_ns()-audio_wait_start;
    if(rc && rc!=ETIMEDOUT)break;
   }
@@ -825,15 +853,27 @@ static void native_entry_body(void *opaque) {
  uint64_t fn=t->guest_fn,arg=t->guest_arg,gsp=t->guest_sp,fs=t->tls_off;
  fprintf(stderr,"LIFT_NATIVE_START slot=%d fn=0x%llx fs=0x%llx\n",slot,(unsigned long long)fn,(unsigned long long)fs);
  uint64_t result=0;void *entry=recomp_lookup_guest(fn);
+ if(!lift_producer_root_begin(LSP_NATIVE)){me1_threads_complete_current(0);return;}
  if(entry)result=pf_call_guest_thread((uint64_t)(uintptr_t)entry,(uint64_t)(uintptr_t)guest,gsp,fs,arg);
  else {lift_terminal_values("native_no_entry",fn,slot,0,0);fprintf(stderr,"LIFT_NATIVE_NO_ENTRY slot=%d fn=0x%llx\n",slot,(unsigned long long)fn);abort();}
+ lift_producer_root_end(LSP_NATIVE);
  lift_terminal_values("worker_return",result,fn,(uintptr_t)__builtin_return_address(0),0);
  me1_threads_complete_current(result);
 }
 #ifndef __SWITCH__
 static void *native_pthread_entry(void *opaque){native_entry_body(opaque);return NULL;}
 #endif
+#if defined(LIFT_SAFE_DISPATCH) && LIFT_SAFE_DISPATCH
+static int me1_thread_launch_admitted(int idx);
 int me1_thread_launch(int idx) {
+ if(!lift_producer_begin(LSP_NATIVE))return -1;
+ int rc=me1_thread_launch_admitted(idx);lift_producer_end(LSP_NATIVE);return rc;
+}
+static int me1_thread_launch_admitted(int idx)
+#else
+int me1_thread_launch(int idx)
+#endif
+{
  if(!native_enabled)return 0;
  lift_sync_assert_unlocked();if(idx<0 || idx>=THREAD_MAX)return -1;
  lift_mutex_lock(&thread_lock);LiftGuestThread *t=&g_threads[idx];

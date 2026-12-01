@@ -1,3 +1,5 @@
+#include "lift_safe_producers.h"
+#include <time.h>
 #include "lift_terminal_runtime.h"
 #include "lift_session.h"
 #include "capture.h"
@@ -246,8 +248,10 @@ static void runtime_thread(void *arg) {
     pf_switch_principal();
     pf_event(PF_ROOT,0,0);
     lift_terminal_record("guest_main_enter",NULL,0);
+    if(!lift_producer_root_begin(LSP_MAIN)){g_entry_done=1;return;}
     g_entry_rax = call_guest_prologue((void *)&_fn_0x80, (uint64_t)(uintptr_t)guest, LIFT_STACK_OFF, LIFT_TLS_OFF,
                                       LIFT_ARGS_OFF, LIFT_ARGS_OFF + 0x40);
+    lift_producer_root_end(LSP_MAIN);
     pf_event(PF_END,0,0);
     lift_terminal_values("guest_main_return",g_entry_rax,(uintptr_t)__builtin_return_address(0),0,0);
     g_entry_done = 1;
@@ -268,6 +272,13 @@ static void ceiling_noop_sink(const LiftRenderJob *job, void *user) {
 static int stop_here(int n) {
     if (LIFT_STOP != n) return 0;
     markf("LIFT_STOP_%ld clean exit (build s%ld)", n, n);
+#if defined(LIFT_SAFE_DISPATCH) && LIFT_SAFE_DISPATCH
+    /* Frontend integration is blocked: preserve resources rather than exit live workers. */
+    {struct timespec safe_now;
+     if(!clock_gettime(CLOCK_MONOTONIC,&safe_now))
+      (void)lift_producers_wait((uint64_t)safe_now.tv_sec*UINT64_C(1000000000)+(uint64_t)safe_now.tv_nsec+UINT64_C(2000000000));}
+    lift_producers_park();
+#endif
     lift_rumble_shutdown();
     lift_sampler_stop();
 #ifdef LIFT_VIDEOCORE
@@ -469,6 +480,13 @@ idle:
         }
         svcSleepThread(8000000ll);
     }
+#if defined(LIFT_SAFE_DISPATCH) && LIFT_SAFE_DISPATCH
+    /* Frontend integration is blocked: preserve resources rather than exit live workers. */
+    {struct timespec safe_now;
+     if(!clock_gettime(CLOCK_MONOTONIC,&safe_now))
+      (void)lift_producers_wait((uint64_t)safe_now.tv_sec*UINT64_C(1000000000)+(uint64_t)safe_now.tv_nsec+UINT64_C(2000000000));}
+    lift_producers_park();
+#endif
     lift_rumble_shutdown();
 #ifdef LIFT_CEILING_SINK
     {

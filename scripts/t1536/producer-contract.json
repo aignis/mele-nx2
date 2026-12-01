@@ -1,0 +1,143 @@
+{
+  "schema": "lift-producer-contract-v1",
+  "interface": "runtime/switch/source/lift_safe_producers.h",
+  "default": "OFF",
+  "base_commit": "5ce95f6db23c1c0180348f743682a760ce8244b1",
+  "base_package": "out/127-jumptable-corpus-prepared",
+  "activation": "BLOCKED: partial application wiring, no game certificate; compile gate LIFT_SAFE_PRODUCERS_CERTIFIED is deliberately not defined",
+  "roles": [
+    {
+      "name": "main",
+      "id": 0,
+      "path": "runtime/switch/source/runtime_lift.c",
+      "entry": "entry_thread / call_guest_prologue",
+      "recovery": "normal return only; unresolved parks",
+      "status": "BLOCKED_ON",
+      "integration": "root bind/unbind at call_guest_prologue; BLOCKED pending all-instance OS join oracle and pre-launch supervision"
+    },
+    {
+      "name": "native",
+      "id": 1,
+      "path": "runtime/switch/source/lift_threads.c",
+      "entry": "native_entry_body / call_guest_thread",
+      "recovery": "normal return plus positive OS join",
+      "status": "BLOCKED_ON",
+      "integration": "creation/launch admission, real native_entry_body root binding; normal return releases scopes; semaphore stop is observed at 1 ms polling with normal lock cleanup; BLOCKED pending OS join oracle covering all 48 slots/generations and remaining wait classes"
+    },
+    {
+      "name": "fibers",
+      "id": 2,
+      "path": "runtime/switch/source/lift_threads.c",
+      "entry": "fiber_entry / ctx_switch / me1_yield / me1_switch_to",
+      "recovery": "BLOCKED: TLS binding migration and suspended HLE frames need per-fiber binding proof",
+      "status": "BLOCKED_ON",
+      "integration": "explicit ON park at thread_start/yield/switch_to, never switch a TLS binding over suspended HLE frames; BLOCKED"
+    },
+    {
+      "name": "hle",
+      "id": 3,
+      "path": "runtime/switch/source/../../bare/libc_shims.c",
+      "entry": "hle_dispatch_frame / qsort / execute_once / call_guest_cb",
+      "recovery": "nested admission; no nonlocal recovery across HLE locks",
+      "status": "BLOCKED_ON",
+      "integration": "admission at generated libc_shims.c source hle_dispatch_frame; nested qsort/execute_once callbacks preserve root binding; rejected callback parks with outer scopes retained; no unsafe unwind; BLOCKED for whole-game certification"
+    },
+    {
+      "name": "audio",
+      "id": 4,
+      "path": "runtime/switch/source/lift_audio_sw2.c",
+      "entry": "audio_worker / submit / drain / cleanup",
+      "recovery": "stop flag, bounded device wait, positive join before free",
+      "status": "BLOCKED_ON",
+      "integration": "open/submit/drain admission, worker lifetime, bounded stop checks; ON atexit cleanup parks, no resources freed; BLOCKED pending platform join oracle/closer"
+    },
+    {
+      "name": "graphics",
+      "id": 5,
+      "path": "external E3",
+      "entry": "PM4/render/video_core workers, queue submission and callbacks",
+      "recovery": "BLOCKED pending E3 inventory, wake/join proofs",
+      "status": "BLOCKED_ON",
+      "integration": "owned by E3 role 5, no graphical file touched; BLOCKED"
+    },
+    {
+      "name": "heartbeat",
+      "id": 6,
+      "path": "runtime/switch/source/lift_terminal_record.c",
+      "entry": "heartbeat_entry / session diagnostic writes",
+      "recovery": "BLOCKED: stop/join and session-close ordering not certified",
+      "status": "BLOCKED_ON",
+      "integration": "inventory only; BLOCKED unbound resource writer"
+    },
+    {
+      "name": "watchdog",
+      "id": 7,
+      "path": "runtime/switch/source/lift_sync.c",
+      "entry": "wg_monitor",
+      "recovery": "BLOCKED: conditional watchdog lifetime not certified",
+      "status": "BLOCKED_ON",
+      "integration": "inventory only, conditional LIFT_WG_ENABLED; BLOCKED if present"
+    },
+    {
+      "name": "frontend",
+      "id": 8,
+      "path": "runtime/switch/source/runtime_lift.c",
+      "entry": "main HID/event loop / close",
+      "recovery": "BLOCKED: independent monotonic supervisor and closer integration",
+      "status": "BLOCKED_ON",
+      "integration": "monotonic two-second polling before old teardown then parks even if quiescent; no CLEAN/close claimed for game; BLOCKED pending complete supervisor and closer"
+    },
+    {
+      "name": "io",
+      "id": 9,
+      "path": "runtime/switch/source/lift_hle_io.c",
+      "entry": "synchronous HLE IO / savedata / filesystem",
+      "recovery": "covered by HLE lifetime; blocking operations retain lease",
+      "status": "BLOCKED_ON",
+      "integration": "synchronous HLE covered by HLE scopes; blocked IO retains lease, timeout PARTIAL; BLOCKED for source coverage beyond HLE"
+    },
+    {
+      "name": "sampler",
+      "id": 10,
+      "path": "runtime/switch/source/lift_nro_io.c",
+      "entry": "sampler_main / lift_sampler_start / lift_sampler_stop",
+      "recovery": "BLOCKED: background logger/telemetry sampler must stop and join before session close",
+      "status": "BLOCKED_ON",
+      "integration": "inventory only; BLOCKED unbound resource writer"
+    }
+  ],
+  "required_mask": 2047,
+  "admission": "Acquire before publishing any producer or entering guest/resource work; retain across waits and callbacks; close admission before stop/wake; reject new work after stop; no per-role acknowledgement until all instances finish/join.",
+  "reentry": "Nested same-thread guest/HLE calls retain outer binding and acquire additional work lease. Never replace the TLS binding across a suspended fiber.",
+  "stop_wake_join": "Supervisor requests stop, runs registered nonblocking wake hooks once, polls monotonic deadline. Join hooks must be nonblocking positive observations. A failed or pending join retains admission; PARTIAL is sticky.",
+  "recovery": "No longjmp supplied. Abort parks the failing thread with lease retained; pending unwind remains, so resource close is forbidden. Only independently certified roots or positive join may complete unwind.",
+  "close": "Dedicated closer only after all producers join and safe coordinator reports QUIESCENT. Deadline in STOPPING/CLOSING yields terminal PARTIAL; late completions cannot promote CLEAN.",
+  "evidence_required": [
+    "exact source and base hashes",
+    "default-OFF object equality",
+    "real pthread stop/wake/join",
+    "blocked producer and timeout PARTIAL with zero close calls",
+    "callbacks/reentry and new work rejection",
+    "no early acknowledgement for multiple instances",
+    "failed/blocked closer",
+    "actual runtime hook compile; fixtures are not game validation",
+    "E3 graphics binding and complete inventory",
+    "per-fiber recovery proof before fiber ON"
+  ],
+  "revision": 2,
+  "core_delta": "lift_safe_unbind releases binding lease but no longer acknowledges a whole role. Only registry positive all-instance join and zero work may acknowledge. Do not link the original core alongside the registry core.",
+  "source_state": {
+    "main": "root bind/unbind at call_guest_prologue; BLOCKED pending all-instance OS join oracle and pre-launch supervision",
+    "native": "creation/launch admission, real native_entry_body root binding; normal return releases scopes; semaphore stop is observed at 1 ms polling with normal lock cleanup; BLOCKED pending OS join oracle covering all 48 slots/generations and remaining wait classes",
+    "fibers": "explicit ON park at thread_start/yield/switch_to, never switch a TLS binding over suspended HLE frames; BLOCKED",
+    "hle": "admission at generated libc_shims.c source hle_dispatch_frame; nested qsort/execute_once callbacks preserve root binding; rejected callback parks with outer scopes retained; no unsafe unwind; BLOCKED for whole-game certification",
+    "audio": "open/submit/drain admission, worker lifetime, bounded stop checks; ON atexit cleanup parks, no resources freed; BLOCKED pending platform join oracle/closer",
+    "graphics": "owned by E3 role 5, no graphical file touched; BLOCKED",
+    "heartbeat": "inventory only; BLOCKED unbound resource writer",
+    "watchdog": "inventory only, conditional LIFT_WG_ENABLED; BLOCKED if present",
+    "frontend": "monotonic two-second polling before old teardown then parks even if quiescent; no CLEAN/close claimed for game; BLOCKED pending complete supervisor and closer",
+    "io": "synchronous HLE covered by HLE scopes; blocked IO retains lease, timeout PARTIAL; BLOCKED for source coverage beyond HLE",
+    "sampler": "inventory only; BLOCKED unbound resource writer"
+  },
+  "inventory_basis": "Selected 127 link-command.json object list plus scan of threadCreate/threadStart/pthread_create/pthread_join/ctx_switch/call_guest_cb in runtime. External graphics worker inventory is explicitly delegated to E3, not assumed complete."
+}
