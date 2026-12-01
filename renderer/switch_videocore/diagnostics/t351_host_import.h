@@ -29,7 +29,7 @@ inline bool Create(VkPhysicalDevice physical,VkDevice device,void* host,uint64_t
 #ifdef __SWITCH__
   if(success) { LOG_INFO(Render_Vulkan, "{}", line); }
   else { LOG_ERROR(Render_Vulkan, "{}", line); }
-  if(n>0) lift_session_fatal_write(line,(unsigned long)(n<(int)sizeof line?n:(int)sizeof line-1));
+  if(n>0) { auto sink=success?lift_session_record_write:lift_session_fatal_write; sink(line,(unsigned long)(n<(int)sizeof line?n:(int)sizeof line-1)); }
 #else
   if(n>0) std::fputs(line,stderr);
 #endif

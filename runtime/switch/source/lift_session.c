@@ -1,10 +1,6 @@
-#include "partial-mode.h"
+#include "capture.h"
 /* SPDX-License-Identifier: GPL-2.0-or-later */
 #include "lift_session.h"
-#include "lift_shader_capture_optin.h"
-static int shader_capture_enabled;
-int lift_shader_capture_enabled(void) { return shader_capture_enabled; }
-#include "lift_instrumentation.h"
 #include <errno.h>
 #include <fcntl.h>
 #include <stdio.h>
@@ -191,7 +187,6 @@ __attribute__((weak)) int lift_threads_sample_cpu(char *buf, size_t cap, int fin
     (void)buf; (void)cap; (void)final; return 0;
 }
 int lift_profile_sample(uint64_t tick, int final) {
-    if(!final && !lift_instrumentation_full())return 0;
     char payload[4096] = {0}, cpu_buf[512] = {0}, clocks[160] = {0}, vkpc[512] = {0}, gate[1536] = {0}, line[8192];
 #ifdef __SWITCH__
     extern void lift_perf_clock_format(char *, size_t) __attribute__((weak)); if(lift_perf_clock_format) lift_perf_clock_format(clocks,sizeof clocks);
@@ -214,8 +209,8 @@ int lift_profile_sample(uint64_t tick, int final) {
         if (n > 0) payload[n] = 0;
         int cn = lift_threads_sample_cpu(cpu_buf, sizeof cpu_buf, final);
         if (cn <= 0 || (size_t)cn >= sizeof cpu_buf) cpu_buf[0] = 0;
-        int len = snprintf(line, sizeof line, "build=%s run=%s tick=%llu SAMPLER instrumentation=%s generation=%llu seq=%llu errno=%d snapshot_busy=%d snapshot_error=%d final=%d %s%s%s %s%s%s%s%s\n",
-                           session_build, session_run, (unsigned long long)tick, lift_instrumentation_full()?"full":"light", (unsigned long long)(lift_instrumentation_token()>>1), (unsigned long long)seq,
+        int len = snprintf(line, sizeof line, "build=%s run=%s tick=%llu SAMPLER seq=%llu errno=%d snapshot_busy=%d snapshot_error=%d final=%d %s%s%s %s%s%s%s%s\n",
+                           session_build, session_run, (unsigned long long)tick, (unsigned long long)seq,
                            lift_telemetry_errno(), 0, n < 0, final, payload,
                            cpu_buf[0] ? " " : "", cpu_buf, clocks, vkpc[0] ? " " : "", vkpc, gate[0] ? " " : "", gate);
         if (len > 0 && (size_t)len < sizeof line) ok = lift_session_append_profile(line, (unsigned long)len, final);
@@ -254,10 +249,7 @@ static int session_path_line(const char *path, const char *kind) {
     return ok;
 }
 void lift_session_end(void) {
-#if defined(LIFT_SAFE_PARTIAL_MODE) && LIFT_SAFE_PARTIAL_MODE
- lift_partial_park(); /* Unverified participants/resources remain owned. */
-#endif
-
+    pf_switch_stop();
     if (__atomic_exchange_n(&session_ending, 1, __ATOMIC_ACQ_REL) || !session_active) return;
     extern void lift_sampler_stop(void) __attribute__((weak));
     if (lift_sampler_stop) lift_sampler_stop();
@@ -364,18 +356,19 @@ int lift_session_path(char *out,size_t capacity,const char *path){
  if(n<0||(size_t)n>=capacity){errno=ENAMETOOLONG;return 0;}return 1;
 }
 int lift_session_emergency_fd(void){return emergency_fd;}
-int lift_session_fatal_write(const char *data,unsigned long size){/* Fatal batches use the preopened emergency descriptor if the primary sink
+int lift_session_fatal_write(const char *data,unsigned long size){pf_switch_failure();return lift_session_record_write(data,size);}
+int lift_session_record_write(const char *data,unsigned long size){/* Fatal batches use the preopened emergency descriptor if the primary sink
  * fails (including short writes or fsync). Never retry forever or open a file. */
  if(!data || size>65536)return 0;
  if(raw_record(fatal_fd,data,(size_t)size))return 1;
  return raw_record(emergency_fd,data,(size_t)size);}
-int lift_session_failure(const char*phase,const char*operation,int64_t result,uint64_t size,int32_t memory_type,uint32_t bits){
+int lift_session_failure(const char*phase,const char*operation,int64_t result,uint64_t size,int32_t memory_type,uint32_t bits){pf_switch_failure();
  Emergency w={{0},0};em_text(&w,"FAILURE schema=1 build=");em_text(&w,session_build);em_text(&w," run=");em_text(&w,session_run);
  em_text(&w," phase=");em_text(&w,phase);em_text(&w," operation=");em_text(&w,operation);em_text(&w," result_available=");em_uint(&w,result!=INT64_MIN);em_text(&w," result=");em_int(&w,result);
  em_text(&w," size=");em_uint(&w,size);em_text(&w," memory_type=");em_int(&w,memory_type);em_text(&w," memory_type_bits=");em_uint(&w,bits);w.text[w.n++]='\n';
  int ok=raw_record(emergency_fd,w.text,w.n);(void)raw_record(fatal_fd,w.text,w.n);return ok;
 }
-int lift_session_buffer_failure(const char *phase,const LiftBufferAllocationFailure *r){
+int lift_session_buffer_failure(const char *phase,const LiftBufferAllocationFailure *r){pf_switch_failure();
  if(!r)return 0;
  Emergency w={{0},0};
  em_text(&w,"FAILURE schema=2 build=");em_text(&w,session_build);
@@ -425,7 +418,6 @@ int lift_session_reserve(const char *root,const char *build,uint64_t a,uint64_t 
   if(errno!=EEXIST||attempt==65535){session_dir[0]=0;return 0;}
   if(++b==0)++a;
  }
- shader_capture_enabled=lift_shader_capture_read_optin("sdmc:/switch/me1-shader-inputs.enable");
  char path[512];
  if(!lift_session_path(path,sizeof path,"emergency.log"))goto fail;
  lift_session_boot_trace("reserve.emergency.enter",0,0,path);
@@ -444,8 +436,31 @@ int lift_session_reserve(const char *root,const char *build,uint64_t a,uint64_t 
  if(!lift_session_start(path,build,a,b))goto fail;
  if(!session_line("RUN_BEGIN",emergency_fd)||fsync(emergency_fd)||!session_line("RUN_BEGIN",fatal_fd)||fsync(fatal_fd))goto fail;
   sync_dir(session_dir);
- (void)lift_session_mark(shader_capture_enabled?"shader_capture_enabled":"shader_capture_disabled");
  (void)lift_session_mark("session_reserved");lift_session_boot_trace("reserve.complete",1,0,path);return 1;
 fail:
  {int saved=errno;lift_session_boot_trace("reserve.fail",0,saved,path);if(emergency_fd>=0)close(emergency_fd);if(fatal_fd>=0)close(fatal_fd);if(partial_fd>=0)close(partial_fd);emergency_fd=fatal_fd=partial_fd=-1;session_active=0;session_dir[0]=0;reserved_partial_path[0]=0;errno=saved;return 0;}
+}
+
+/* Dedicated binary stream through existing durable raw_record writer, no
+ * profile budget and no ring mutex. Open before guest; only writer task writes.
+ * Retain .partial and all committed blocks on fatal, short write or fsync error. */
+static int pf_fd=-1;
+static char pf_partial[512],pf_complete[512];
+int lift_pf_open(void){
+ if(!lift_session_path(pf_partial,sizeof pf_partial,"guest-functions.partial") ||
+    !lift_session_path(pf_complete,sizeof pf_complete,"guest-functions.bin"))return 0;
+ pf_fd=open(pf_partial,O_CREAT|O_EXCL|O_WRONLY,0666);
+ if(pf_fd<0){lift_session_boot_trace("profiler.open",-1,errno,pf_partial);return 0;}
+ sync_dir(pf_partial);return 1;
+}
+int lift_pf_write(const void*data,size_t n,void*ctx){
+ (void)ctx;int ok=raw_record(pf_fd,data,n);
+ if(!ok)lift_session_boot_trace("profiler.write",-1,errno,pf_partial);
+ return ok;
+}
+void lift_pf_close(int complete){
+ int ok=1;
+ if(pf_fd>=0){if(fsync(pf_fd))ok=0;if(close(pf_fd))ok=0;pf_fd=-1;}
+ if(complete&&ok){if(rename(pf_partial,pf_complete))ok=0;else sync_dir(pf_complete);}
+ if(!complete||!ok)lift_session_boot_trace("profiler.partial",-1,ok?0:errno,pf_partial);
 }

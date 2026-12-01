@@ -1,6 +1,8 @@
 #include <stdint.h>
 extern int pf_switch_mark(unsigned,uint64_t) __attribute__((weak));
 extern const char *pf_switch_status(void) __attribute__((weak));
+extern const char *pf_switch_reason(void) __attribute__((weak));
+extern const char *pf_switch_mark_result(void) __attribute__((weak));
 // SPDX-License-Identifier: MIT
 #include "lift_overlay.h"
 #include "lift_instrumentation.h"
@@ -323,7 +325,7 @@ void lift_overlay_get_hud_lines(char *dst,size_t n) {
   }
  }
  unsigned mode=lift_overlay_hud_mode(),open=__atomic_load_n(&g_open,__ATOMIC_ACQUIRE);
- if(!mode && !open) { *dst=0; return; }
+ if(!mode && !open) { snprintf(dst,n,"PF %s %s mark=%s",pf_switch_status?pf_switch_status():"OFF",pf_switch_reason?pf_switch_reason():"NONE",pf_switch_mark_result?pf_switch_mark_result():"WAIT"); return; }
  unsigned fps=__atomic_load_n(&g_fps,__ATOMIC_RELAXED), apm=lift_overlay_apm_mode(),rc=__atomic_load_n(&g_apm_rc,__ATOMIC_ACQUIRE),active=__atomic_load_n(&g_apm_active,__ATOMIC_RELAXED);
  char bat[24],temp[24];
  if(b<0) snprintf(bat,sizeof(bat),"--"); else snprintf(bat,sizeof(bat),"%d%%",b);
@@ -378,6 +380,7 @@ void lift_overlay_get_hud_lines(char *dst,size_t n) {
   if(sub && __atomic_load_n(&g_resolution_pending,__ATOMIC_ACQUIRE)!=g_resolution_applied){used=strlen(dst);if(used<n)snprintf(dst+used,n-used,"\nAVISO: perfil cambia al reiniciar");}
   if(sub && __atomic_load_n(&g_resolution_error,__ATOMIC_ACQUIRE)){used=strlen(dst);if(used<n)snprintf(dst+used,n-used,"\nAVISO: perfil rechazado; ver log");}
  }
+ {size_t used=strlen(dst);if(used<n)snprintf(dst+used,n-used,"\nPF %s %s mark=%s",pf_switch_status?pf_switch_status():"OFF",pf_switch_reason?pf_switch_reason():"NONE",pf_switch_mark_result?pf_switch_mark_result():"WAIT");}
 }
 void lift_overlay_sample_system(void) {
  if(!lift_instrumentation_full())return;

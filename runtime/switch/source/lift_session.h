@@ -56,3 +56,6 @@ int lift_session_append_audio(const char *data, unsigned long size, int final);
 }
 #endif
 #endif
+
+/* Durable diagnostic record without declaring a runtime failure. */
+int lift_session_record_write(const char *,unsigned long);

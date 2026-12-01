@@ -36,3 +36,6 @@ void pf_bridge(void);
  * copied under the same fiber lock as the logical stack, never joined later. */
 void pf_hle_publish(int slot,uint64_t shim,uint64_t site,uint64_t depth,uint64_t lifetime,uint64_t route);
 void pf_wait_publish(unsigned kind,int active);
+
+typedef struct {uint64_t sequence,key,requested,existing,thread,generation;unsigned kind;} PfBindTrace;
+size_t pf_bind_trace(PfBindTrace *out,size_t cap);

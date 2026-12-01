@@ -22,6 +22,13 @@ static PfSample records[PF_RECORDS];
 static size_t written;
 static uint64_t lost;
 static PfRejections rejections;
+static PfBindTrace bind_trace[512];
+static size_t bind_count;
+/* Caller holds registry and the fiber lock. Bounded: no allocation or I/O. */
+static void trace_bind(Fiber *f,uint64_t requested,unsigned kind){
+ if(bind_count<512){size_t n=bind_count++;bind_trace[n]=(PfBindTrace){n+1,(uintptr_t)f->key,requested,f->thread,owner,f->generation,kind};}
+}
+size_t pf_bind_trace(PfBindTrace *out,size_t cap);
 static void lock(atomic_flag *p) { while(atomic_flag_test_and_set_explicit(p,memory_order_acquire)){} }
 static void unlock(atomic_flag *p) { atomic_flag_clear_explicit(p,memory_order_release); }
 int pf_configure(int on) {
@@ -32,7 +39,9 @@ int pf_configure(int on) {
 }
 int pf_activate(void *id,uint64_t thread) {
  if(!enabled)return PF_BIND_OK;
- if(current){lock(&current->lock);current->active=0;unlock(&current->lock);}
+ lock(&registry);
+ if(current){lock(&current->lock);trace_bind(current,thread,2);current->active=0;unlock(&current->lock);}
+ unlock(&registry);
  current=0;owner=thread;
  if(!id)return PF_BIND_OK;
  int result=PF_BIND_CAPACITY;uint64_t existing=0;
@@ -41,11 +50,11 @@ int pf_activate(void *id,uint64_t thread) {
   Fiber *f=&fibers[i];lock(&f->lock);
   if(!f->key){f->key=id;f->generation=1;f->coverage=PF_UNROOTED;}
   /* A rejected contender cannot invalidate the active owner's stack. */
-  if(f->active){result=PF_BIND_CONFLICT;existing=f->thread;unlock(&f->lock);break;}
+  if(f->active){trace_bind(f,thread,3);result=PF_BIND_CONFLICT;existing=f->thread;unlock(&f->lock);break;}
   if(f->thread && f->thread!=thread){
    f->generation++;f->depth=f->hle=f->armed=0;f->obs_depth=f->wait_depth=0;f->coverage=PF_UNROOTED;
   }
-  f->active=1;f->thread=thread;current=f;result=PF_BIND_OK;unlock(&f->lock);break;
+  trace_bind(f,thread,1);f->active=1;f->thread=thread;current=f;result=PF_BIND_OK;unlock(&f->lock);break;
  }
  if(result){
   if(result==PF_BIND_CONFLICT)rejections.conflict++;else rejections.capacity++;
@@ -182,3 +191,5 @@ size_t pf_failures(PfFailure *out,size_t cap){
  }
  unlock(&registry);return n;
 }
+
+size_t pf_bind_trace(PfBindTrace *out,size_t cap){lock(&registry);size_t n=bind_count<cap?bind_count:cap;memcpy(out,bind_trace,n*sizeof *out);unlock(&registry);return n;}
