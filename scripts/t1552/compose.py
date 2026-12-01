@@ -50,7 +50,7 @@ def main():
  cmd=[('SWITCH_CORPUS_RSP='+str(O/'corpus.rsp')) if x.startswith('SWITCH_CORPUS_RSP=') else x for x in cmd]
  cmd[1]='MAKE=make '+' '.join('-o '+n for n in objects)
  spec=Path('/opt/devkitpro/libnx/switch.specs'); custom=O/'switch-metadata.specs';custom.write_text(spec.read_text().replace('-T %:getenv(DEVKITPRO /libnx/switch.ld) ',''))
- cmd+=['SWITCH_SPECS='+str(custom),'OFILES='+' '.join(objects),'LINK_GC_FLAG=-Wl,--no-gc-sections '+' '.join('-Wl,-T,'+str(x) for x in scripts)+' -Wl,-T,/opt/devkitpro/libnx/switch.ld']
+ cmd+=['SWITCH_SPECS='+str(custom),'OFILES='+' '.join(objects),'LINK_GC_FLAG=-Wl,--gc-sections '+' '.join('-Wl,-T,'+str(x) for x in scripts)+' -Wl,-T,/opt/devkitpro/libnx/switch.ld']
  env=os.environ.copy();env.update(link['env']);link['env']['T1552_CORPUS_RECEIPT']=str(C/'receipt.json');env['T1552_CORPUS_RECEIPT']=str(C/'receipt.json');dump('link-command.json',dict(command=cmd,env=link['env'],cwd=str(SW)))
  dump('selected-inputs.json',dict(runtime=objects,corpus=corpus,archives=b['effective_archives'],metadata={str(x):sha(x) for x in scripts},cpu_receipt_sha256=sha(C/'receipt.json'),runtime_receipt_sha256=sha(P/'receipt.json'),partial_header_sha256=sha(P/'partial-mode.h')))
  with (O/'run-link.log').open('w') as f:subprocess.run(cmd,cwd=SW,env=env,stdout=f,stderr=subprocess.STDOUT,check=True)
