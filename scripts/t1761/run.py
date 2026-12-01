@@ -1,9 +1,11 @@
 """Incremental sealed lookup reproduction and real generated-provider banks (WSL)."""
-import hashlib,json,re,subprocess,sys,shutil,resource
+import hashlib,json,re,subprocess,sys,shutil,resource,os
 from pathlib import Path
 resource.setrlimit(resource.RLIMIT_CORE,(0,0))
 here=Path(__file__).resolve().parent
 repo=here.parents[1]
+os.environ['GIT_DIR']='/mnt/v/masseffect/me1-sw2/.git/worktrees/wt-e1-native-compose'
+os.environ['GIT_WORK_TREE']=str(repo)
 out=Path('/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter')
 tmp=Path('/tmp/me1-build/t1761'); tmp.mkdir(parents=True,exist_ok=True)
 base=Path('/home/icasula/e2-t72-all-in-one/runtime/switch/build-72-all-in-one-ME1')
