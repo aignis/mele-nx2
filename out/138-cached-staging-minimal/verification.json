@@ -42,7 +42,8 @@
     "new_compile_receipts": "PASS_2_OBJECTS_ALL_HEADERS_BLOB_MATCHED",
     "host_bank_default_on_no_flag": "PASS",
     "reused_t1690_banks": "out/cached-upload-on133/t1690-preserved/delta.zip (bank-result.json, allocation-bank.log)",
-    "global_provenance": "PARTIAL_DIAGNOSTIC_INHERITED_HASH_ONLY"
+    "global_provenance": "PARTIAL_DIAGNOSTIC_INHERITED_HASH_ONLY",
+    "qemu_aarch64": "PASS_2_DIRECTED_BANKS_DEFAULT_ON_NO_FLAG"
   },
   "source_object_coverage": {
     "total_linked": 732,
@@ -66,5 +67,8 @@
     "Inherited 730 base objects preserved by hash without compiler source provenance; no global provenance PASS (PARTIAL_DIAGNOSTIC)",
     "No physical test or FTP; review and incremental ISA pending",
     "16 MiB lazy cached staging ring enabled by default; fallback to reference Upload flags preserved"
-  ]
+  ],
+  "qemu_checks": "out/138-cached-staging-minimal/qemu-checks.json",
+  "qemu_scope": "AArch64 QEMU user-mode execution of literal 138 staging memory and allocation/fallback functions with mocked Vulkan/VMA/GPU-scheduler/scanner boundaries. No Horizon OS, Switch 2 GPU hardware cache coherency or physical NRO execution claimed.",
+  "utc_qemu_updated": "2026-12-01T22:15:25.717414+00:00"
 }

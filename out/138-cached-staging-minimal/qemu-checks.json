@@ -1,0 +1,72 @@
+{
+  "task": "T1722 (QEMU AArch64 138 minimo)",
+  "status": "PASS",
+  "utc": "2026-12-01T22:15:25.717414+00:00",
+  "emulator": "/usr/bin/qemu-aarch64-static -L /usr/aarch64-linux-gnu",
+  "compiler": "clang++-19 --target=aarch64-linux-gnu -std=c++23 + aarch64-linux-gnu-gcc",
+  "target_arch": "AArch64 (EM_AARCH64 verified via readelf -h)",
+  "sources_tested": {
+    "cached_upload1690.h": "833e95d9d2b9c82c11edee954f545048a3c26a9a8c9dd5c000d5bbc7153abb86",
+    "buffer.cpp": "d4d35c4f8a6f39312457c5626b4694a0d0c6bb6f5ee0dcf30cd3ad3949e7f3ad",
+    "buffer_cache.cpp": "eadec3cb3b9c4d4163fb69041c4fc75d764a20457abc5335473475f72f832d01"
+  },
+  "banks": [
+    {
+      "name": "memory_ring_and_upload_paths_aarch64",
+      "status": "PASS",
+      "literal_functions": [
+        "UploadCopies",
+        "Map",
+        "Commit",
+        "CommitSnapshot",
+        "SealSnapshots",
+        "CommitTick",
+        "ReserveWatches",
+        "WaitPendingOperations",
+        "Seal115",
+        "Rotate115"
+      ],
+      "stdout": "PASS_QEMU_MEMORY_BANK: default-ON freeze (no flag), ring hash/flush, atom alignment, generation pin/rotation, wrap wait, temporary flush/retirement, scanner exclusion",
+      "stderr": "CACHED_UPLOAD1690 enabled=1 event=frozen_on_default memory_type=4294967295 flags=0x0 result=0",
+      "covered": [
+        "default-ON freeze (idempotent once_flag, no flag file read)",
+        "cached ring allocation and copy->hash->flush ordering",
+        "64-byte NonCoherentAtomSize padding and alignment",
+        "Candidate115 generation pin, rotation and Seal115",
+        "ordinary ring wrap wait (WaitPendingOperations)",
+        "oversized >16 MiB temporary cached upload with VK_WHOLE_SIZE flush before retirement",
+        "dirty_scanner==nullptr exclusion back to original Upload staging_buffer without flush"
+      ]
+    },
+    {
+      "name": "allocation_and_fallback_policy_aarch64",
+      "status": "PASS",
+      "literal_functions": [
+        "MemoryUsagePreferredVmaFlags",
+        "MemoryUsageVmaFlags",
+        "MemoryUsageVma",
+        "CreateBuffer attempt lambda"
+      ],
+      "stdout": "PASS_QEMU_ALLOC_BANK: default-ON cached required flags/random access, failed cached allocation fallback to original Upload policy, Download/Stream/Upload preserved",
+      "stderr": "CACHED_UPLOAD1690 enabled=1 event=frozen_on_default memory_type=4294967295 flags=0x0 result=0\nCACHED_UPLOAD1690 enabled=1 event=fallback_cached_allocation_failed memory_type=4294967295 flags=0x0 result=-2",
+      "covered": [
+        "HOST_VISIBLE | HOST_CACHED requiredFlags and HOST_ACCESS_RANDOM_BIT",
+        "failed cached allocation fallback to reference Upload flags (requiredFlags=0, HOST_COHERENT, SEQUENTIAL_WRITE)",
+        "Download, Stream and Upload policies preserved unchanged"
+      ]
+    }
+  ],
+  "reused_evidence": {
+    "host_bank_138": "out/138-cached-staging-minimal/host-bank.log (PASS, not repeated)",
+    "t1690_sanitized_host_banks": "out/cached-upload-on133/t1690-preserved/delta.zip (bank-result.json ASan/UBSan, allocation-bank.log)"
+  },
+  "nro_elf_hashes_verified_unchanged": true,
+  "nro_sha256": "83a2d37c9ec6fec3b50efcc5c04d44cf3d5c555ac44007a9fbba6d3acc1b8b93",
+  "elf_final_sha256": "8e029b712ab082e60c0bd7aa2180721d19348b74fdf9b39a855cb46d43543acb",
+  "temp_cleanup": {
+    "path": "/tmp/me1-build/t1722",
+    "files_removed": 6,
+    "bytes_removed": 261670
+  },
+  "scope_and_limits": "AArch64 QEMU user-mode execution of literal 138 staging memory and allocation/fallback functions with mocked Vulkan/VMA/GPU-scheduler/scanner boundaries. No Horizon OS, Switch 2 GPU hardware cache coherency or physical NRO execution claimed."
+}
