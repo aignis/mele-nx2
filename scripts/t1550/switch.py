@@ -1,0 +1,9 @@
+from pathlib import Path
+import subprocess,json,hashlib
+R=Path(__file__).resolve().parents[2];O=Path('/mnt/v/masseffect/me1-sw2/out/130-bounded-cpu');B=R/'out/t1550';E=Path('/home/icasula/e2-t1545-partial');S=E/'runtime/switch/source';cc='/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc'
+flags=['-O2','-Wall','-Wextra','-Werror','-mcpu=cortex-a78c+crypto','-mtp=soft','-fPIE','-ffunction-sections','-D__SWITCH__','-DLIFT_SAFE_DISPATCH=1','-DLIFT_SAFE_PARTIAL_MODE=1','-I'+str(S),'-I'+str(E/'runtime/bare'),'-I/opt/devkitpro/libnx/include'];commands=[]
+for src in ['bounded_dispatch.c','bounded_dispatch_guest.S']:
+ p=R/'runtime/switch/source'/src;cmd=[cc,*flags,'-c',str(p),'-o',str(B/(p.stem+'.o'))];r=subprocess.run(cmd,capture_output=True,text=True);(O/(p.stem+'-build.log')).write_text(r.stdout+r.stderr);assert r.returncode==0,r.stderr;commands.append(cmd)
+ cmd=[cc,'-c','-O2','-I'+str(S),'-I'+str(E/'runtime/bare'),str(p),'-o',str(B/(p.stem+'-off.o'))];r=subprocess.run(cmd,capture_output=True,text=True);assert r.returncode==0,r.stderr
+ nm=subprocess.check_output(['/opt/devkitpro/devkitA64/bin/aarch64-none-elf-nm',str(B/(p.stem+'-off.o'))],text=True);assert not nm.strip(),nm
+(O/'switch-commands.json').write_text(json.dumps(commands,indent=2));print('PASS production SDK compile and empty OFF')
