@@ -1,9 +1,11 @@
-﻿import pathlib,subprocess,re,shutil,json
+import pathlib,subprocess,re,shutil,json
 root=pathlib.Path(__file__).resolve().parent;tmp=pathlib.Path('/tmp/me1-build/t1729-tests');tmp.mkdir(parents=True,exist_ok=True)
 def run(cmd):
  p=subprocess.run(cmd,capture_output=True,text=True);assert p.returncode==0,(cmd,p.stdout,p.stderr)
 run(['gcc','-std=c11','-pthread','-I'+str(root/'sources'),str(root/'tests/bind.c'),str(root/'sources/profiler.c'),'-o',str(tmp/'bind')]);run([str(tmp/'bind')])
 base=(root.parent.parent/'out/variant-C-profiler-only/sources/base/runtime/switch/profiler/switch_capture.c').read_text();candidate=(root/'sources/switch_capture.c').read_text()
+for excluded in ['pf_switch_reason(', 'pf_switch_mark_result(', 'visible_reason', 'mark_attempted']:
+ assert excluded not in candidate,excluded
 def func(s,name):
  start=re.search(r'\b(?:int|void|const char \*)\s*'+name+r'\([^\n]*?\)\s*\{',s).start();i=s.index('{',start);depth=1;j=i+1
  while depth:

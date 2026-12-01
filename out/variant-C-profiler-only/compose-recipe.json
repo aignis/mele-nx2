@@ -1,9 +1,9 @@
 {
   "schema": "me1-compose-recipe-v1",
-  "task": "T1727 (resto del profiler)",
+  "task": "T1729 (resto del profiler)",
   "variant": "C",
-  "ready": false,
-  "status": "PREPARATION_ONLY_REQUIRES_SPLIT",
+  "ready": true,
+  "status": "PARTIAL_DIAGNOSTIC_OBJECTS_ONLY",
   "control": {
     "path": "out/128b-on133-driver-profile-prepared/receipt.json",
     "sha256": "6da7e4ce04eec582bfa22de2a991dd694a405e61fc6d13452d0f6b1e6e1298f9",
@@ -55,78 +55,6 @@
       "path": "out/128c-crash-ab/B.patch",
       "sha256": "b0a7b0c4c7ad4202adc239ee89ae4449af6e6baafcb3035d035740078568fada",
       "bytes": 4653
-    }
-  ],
-  "sources": [
-    {
-      "source": "runtime/switch/profiler/profiler.c",
-      "commit": "9a2213ef6b57efc87015be8d8f4dcb57d4ba14bf",
-      "label": "base",
-      "snapshot": "out/variant-C-profiler-only/sources/base/runtime/switch/profiler/profiler.c",
-      "sha256": "d7f6719309a5c5e09b2529a951bb15bbb9d4eb7a3f2f9cdcb379f7be8944d87a"
-    },
-    {
-      "source": "runtime/switch/profiler/profiler.c",
-      "commit": "1e20cfd002db165c4b6f7c1eca14b74623b7e0ea",
-      "label": "128c",
-      "snapshot": "out/variant-C-profiler-only/sources/128c/runtime/switch/profiler/profiler.c",
-      "sha256": "562ae395d784cea18c9e3e5be11853facaa333e2455a14b9126630c2d77e2b37"
-    },
-    {
-      "source": "runtime/switch/profiler/profiler.h",
-      "commit": "9a2213ef6b57efc87015be8d8f4dcb57d4ba14bf",
-      "label": "base",
-      "snapshot": "out/variant-C-profiler-only/sources/base/runtime/switch/profiler/profiler.h",
-      "sha256": "f116ebd472593278bdfe21ec8656e4e598d7bfe76665500ab356614280d1fcd4"
-    },
-    {
-      "source": "runtime/switch/profiler/profiler.h",
-      "commit": "1e20cfd002db165c4b6f7c1eca14b74623b7e0ea",
-      "label": "128c",
-      "snapshot": "out/variant-C-profiler-only/sources/128c/runtime/switch/profiler/profiler.h",
-      "sha256": "680fbb319c5ddfb2bc68f4745e6e1a9f3e55436c35fc7b33cb4dd2f6ea8d4779"
-    },
-    {
-      "source": "runtime/switch/profiler/switch_capture.c",
-      "commit": "9a2213ef6b57efc87015be8d8f4dcb57d4ba14bf",
-      "label": "base",
-      "snapshot": "out/variant-C-profiler-only/sources/base/runtime/switch/profiler/switch_capture.c",
-      "sha256": "b16e40eb18d89f387f4fb87867d7b2291391b8f6d22c7f69184bc5c26cf479b4"
-    },
-    {
-      "source": "runtime/switch/profiler/switch_capture.c",
-      "commit": "1e20cfd002db165c4b6f7c1eca14b74623b7e0ea",
-      "label": "128c",
-      "snapshot": "out/variant-C-profiler-only/sources/128c/runtime/switch/profiler/switch_capture.c",
-      "sha256": "02619ca00454badb62cc57aaeee5b28014602c39eb148ae676bf55d9f89cc0a3"
-    },
-    {
-      "source": "runtime/switch/profiler/capture.h",
-      "commit": "9a2213ef6b57efc87015be8d8f4dcb57d4ba14bf",
-      "label": "base",
-      "snapshot": "out/variant-C-profiler-only/sources/base/runtime/switch/profiler/capture.h",
-      "sha256": "b95c9683e0a0c870b66a452120ea3d1829daad4039ecd829e76873006e8d89a2"
-    },
-    {
-      "source": "runtime/switch/profiler/capture.h",
-      "commit": "1e20cfd002db165c4b6f7c1eca14b74623b7e0ea",
-      "label": "128c",
-      "snapshot": "out/variant-C-profiler-only/sources/128c/runtime/switch/profiler/capture.h",
-      "sha256": "b95c9683e0a0c870b66a452120ea3d1829daad4039ecd829e76873006e8d89a2"
-    },
-    {
-      "source": "runtime/switch/profiler/driver_profile.h",
-      "commit": "9a2213ef6b57efc87015be8d8f4dcb57d4ba14bf",
-      "label": "base",
-      "snapshot": "out/variant-C-profiler-only/sources/base/runtime/switch/profiler/driver_profile.h",
-      "sha256": "8bfd0b52f2d7fd301c99097c5a5c4a7422fcb0296fa238802990c3a914c7b367"
-    },
-    {
-      "source": "runtime/switch/profiler/driver_profile.h",
-      "commit": "1e20cfd002db165c4b6f7c1eca14b74623b7e0ea",
-      "label": "128c",
-      "snapshot": "out/variant-C-profiler-only/sources/128c/runtime/switch/profiler/driver_profile.h",
-      "sha256": "8bfd0b52f2d7fd301c99097c5a5c4a7422fcb0296fa238802990c3a914c7b367"
     }
   ],
   "comparison_objects": [
@@ -237,16 +165,16 @@
         "source_sha256": "562ae395d784cea18c9e3e5be11853facaa333e2455a14b9126630c2d77e2b37",
         "commit": "1e20cfd002db165c4b6f7c1eca14b74623b7e0ea"
       },
-      "selection": "NOT_SELECTED; existing receipt schema gap retained"
+      "selection": "SELECTED profiler.c.o compiled from frozen T1729 source; valid compile_wrapper receipt"
     },
     {
       "target": "switch_capture.c.o",
       "source": "runtime/switch/profiler/switch_capture.c",
       "scope": "Start from exact base source snapshot. Port first_fatal_caller/owner/ns, fatal_published, pf_switch_failure first-event logging and writer PfBindTrace dump after pd_dump only.",
-      "separation_required": true,
+      "separation_required": false,
       "exclude": "Do not port mark_attempted/visible_reason, pf_switch_reason, pf_switch_mark_result, mark admission/result changes, visible/status/reason updates or lift_pf_open IO change. Keep base HUD/mark semantics.",
-      "output_object": null,
-      "output_sha256": null
+      "output_object": "out/variant-C-profiler-only/switch_capture.c.o",
+      "output_sha256": "c196f3a313d9e0e533e9ab46904eac849b469c588c105199dd33c04fc6d940d7"
     }
   ],
   "preserve": {
@@ -843,22 +771,175 @@
     "CPU or clock changes"
   ],
   "pending": [
-    "Review split source against saved base and 128c diffs; source not implemented in this task",
-    "Commit split sources and identity checks before any authorized compilation",
-    "Obtain compile_wrapper provenance for new objects; historical custom receipt does not accredit full provenance",
-    "If later authorized: replace only profiler.c.o and split switch_capture.c.o in exact base archive, verify all other member hashes",
-    "If later authorized: clean link, check_nro, review and ISA, physical validation"
+    "Review/ISA before any later delivery",
+    "Clean link/check_nro only when authorized",
+    "Physical validation not performed"
   ],
   "operations": {
-    "compilation": false,
+    "compilation": true,
     "link": false,
     "ftp": false
   },
   "causality": "No crash cause attributed. Bind and first-fatal traces are diagnostic deltas; no physical validation of C.",
-  "global_provenance": "NOT_ACCREDITED; inherited conserved by hash only",
+  "global_provenance": "PARTIAL_DIAGNOSTIC; new members compile_wrapper accredited; inherited members/runtime/corpus conserved by hash only",
   "disk_free_bytes": {
-    "C": 288777158656,
-    "V": 363811569664
+    "C": 288803885056,
+    "V": 363789287424
   },
-  "timestamp_utc": "2026-12-01T22:25:42.240592+00:00"
+  "timestamp_utc": "2026-12-01T22:33:20.469592+00:00",
+  "source_commit": "98aa7bdc9e2ef75e538c148a1563dab82e29bb5b",
+  "repository": "/home/icasula/e1-spin-fastpath/src",
+  "branch": "entrega/t1729-profiler-c",
+  "archive": {
+    "base": {
+      "path": "out/128b-driver-profile/libguest_profiler_switch.a",
+      "sha256": "da21a34c1e90de9ffa212ea931a70bfdf0f74c0dabe1439ca9446fd87933c28a",
+      "bytes": 111384
+    },
+    "path": "out/variant-C-profiler-only/libguest_profiler_switch.a",
+    "sha256": "4f0f143bad02c70c00fbb789e7232d68e73077ad21aefbef88431ae83fa2c750",
+    "changed_members": [
+      "profiler.c.o",
+      "switch_capture.c.o"
+    ],
+    "member_hashes": {
+      "profiler.c.o": "ea46e637301dc391b22ec393f64275edd5b90d3a869aa72ab5c13932625648ed",
+      "capture.c.o": "3aa2d44df1874bc8d52e7ea355ddbfcdd1f818d49a52c8b72f3c3e82608f9275",
+      "switch_capture.c.o": "c196f3a313d9e0e533e9ab46904eac849b469c588c105199dd33c04fc6d940d7",
+      "bridge.S.o": "6d8aaa19dae87a86646c0bf5fee5d2d0201757b1aff73124f9f3d4b730e66739"
+    },
+    "preserved_members": "capture.c.o and bridge.S.o conservados por hash, sin acreditar fuente-objeto"
+  },
+  "runtime_replace": {},
+  "compile_receipts": [
+    {
+      "path": "out/variant-C-profiler-only/profiler-compile-receipt.json",
+      "sha256": "5d0197d766d63a40f64b47456b4a28099226f7ec1422afdfde7c5349dffa2c13",
+      "bytes": 192248
+    },
+    {
+      "path": "out/variant-C-profiler-only/switch_capture-compile-receipt.json",
+      "sha256": "d06151c732f46903e485389323462c451a23c105ee0aec63956f9339b18d0cf5",
+      "bytes": 224549
+    }
+  ],
+  "checks": {
+    "path": "out/variant-C-profiler-only/checks.json",
+    "sha256": "14624659d24290766fe30caf4c94772ef07d21061484db2c36680dba08255442",
+    "bytes": 2016
+  },
+  "link_status": "NOT_LINKED",
+  "ISA": "PENDING_ON_FINAL_LINK",
+  "review": "PENDING",
+  "combine_variants": false,
+  "objects_recompiled": 2,
+  "comparison_sources": [
+    {
+      "source": "runtime/switch/profiler/profiler.c",
+      "commit": "9a2213ef6b57efc87015be8d8f4dcb57d4ba14bf",
+      "label": "base",
+      "snapshot": "out/variant-C-profiler-only/sources/base/runtime/switch/profiler/profiler.c",
+      "sha256": "d7f6719309a5c5e09b2529a951bb15bbb9d4eb7a3f2f9cdcb379f7be8944d87a"
+    },
+    {
+      "source": "runtime/switch/profiler/profiler.c",
+      "commit": "1e20cfd002db165c4b6f7c1eca14b74623b7e0ea",
+      "label": "128c",
+      "snapshot": "out/variant-C-profiler-only/sources/128c/runtime/switch/profiler/profiler.c",
+      "sha256": "562ae395d784cea18c9e3e5be11853facaa333e2455a14b9126630c2d77e2b37"
+    },
+    {
+      "source": "runtime/switch/profiler/profiler.h",
+      "commit": "9a2213ef6b57efc87015be8d8f4dcb57d4ba14bf",
+      "label": "base",
+      "snapshot": "out/variant-C-profiler-only/sources/base/runtime/switch/profiler/profiler.h",
+      "sha256": "f116ebd472593278bdfe21ec8656e4e598d7bfe76665500ab356614280d1fcd4"
+    },
+    {
+      "source": "runtime/switch/profiler/profiler.h",
+      "commit": "1e20cfd002db165c4b6f7c1eca14b74623b7e0ea",
+      "label": "128c",
+      "snapshot": "out/variant-C-profiler-only/sources/128c/runtime/switch/profiler/profiler.h",
+      "sha256": "680fbb319c5ddfb2bc68f4745e6e1a9f3e55436c35fc7b33cb4dd2f6ea8d4779"
+    },
+    {
+      "source": "runtime/switch/profiler/switch_capture.c",
+      "commit": "9a2213ef6b57efc87015be8d8f4dcb57d4ba14bf",
+      "label": "base",
+      "snapshot": "out/variant-C-profiler-only/sources/base/runtime/switch/profiler/switch_capture.c",
+      "sha256": "b16e40eb18d89f387f4fb87867d7b2291391b8f6d22c7f69184bc5c26cf479b4"
+    },
+    {
+      "source": "runtime/switch/profiler/switch_capture.c",
+      "commit": "1e20cfd002db165c4b6f7c1eca14b74623b7e0ea",
+      "label": "128c",
+      "snapshot": "out/variant-C-profiler-only/sources/128c/runtime/switch/profiler/switch_capture.c",
+      "sha256": "02619ca00454badb62cc57aaeee5b28014602c39eb148ae676bf55d9f89cc0a3"
+    },
+    {
+      "source": "runtime/switch/profiler/capture.h",
+      "commit": "9a2213ef6b57efc87015be8d8f4dcb57d4ba14bf",
+      "label": "base",
+      "snapshot": "out/variant-C-profiler-only/sources/base/runtime/switch/profiler/capture.h",
+      "sha256": "b95c9683e0a0c870b66a452120ea3d1829daad4039ecd829e76873006e8d89a2"
+    },
+    {
+      "source": "runtime/switch/profiler/capture.h",
+      "commit": "1e20cfd002db165c4b6f7c1eca14b74623b7e0ea",
+      "label": "128c",
+      "snapshot": "out/variant-C-profiler-only/sources/128c/runtime/switch/profiler/capture.h",
+      "sha256": "b95c9683e0a0c870b66a452120ea3d1829daad4039ecd829e76873006e8d89a2"
+    },
+    {
+      "source": "runtime/switch/profiler/driver_profile.h",
+      "commit": "9a2213ef6b57efc87015be8d8f4dcb57d4ba14bf",
+      "label": "base",
+      "snapshot": "out/variant-C-profiler-only/sources/base/runtime/switch/profiler/driver_profile.h",
+      "sha256": "8bfd0b52f2d7fd301c99097c5a5c4a7422fcb0296fa238802990c3a914c7b367"
+    },
+    {
+      "source": "runtime/switch/profiler/driver_profile.h",
+      "commit": "1e20cfd002db165c4b6f7c1eca14b74623b7e0ea",
+      "label": "128c",
+      "snapshot": "out/variant-C-profiler-only/sources/128c/runtime/switch/profiler/driver_profile.h",
+      "sha256": "8bfd0b52f2d7fd301c99097c5a5c4a7422fcb0296fa238802990c3a914c7b367"
+    }
+  ],
+  "sources": [
+    {
+      "path": "out/variant-C-profiler-only/sources/C/profiler.c",
+      "sha256": "562ae395d784cea18c9e3e5be11853facaa333e2455a14b9126630c2d77e2b37",
+      "bytes": 8346,
+      "git_path": "scripts/t1729/sources/profiler.c",
+      "commit": "98aa7bdc9e2ef75e538c148a1563dab82e29bb5b"
+    },
+    {
+      "path": "out/variant-C-profiler-only/sources/C/profiler.h",
+      "sha256": "680fbb319c5ddfb2bc68f4745e6e1a9f3e55436c35fc7b33cb4dd2f6ea8d4779",
+      "bytes": 2235,
+      "git_path": "scripts/t1729/sources/profiler.h",
+      "commit": "98aa7bdc9e2ef75e538c148a1563dab82e29bb5b"
+    },
+    {
+      "path": "out/variant-C-profiler-only/sources/C/switch_capture.c",
+      "sha256": "10c96efbc0653329c6bbc7b820cb5f4cf8212a46d8c133aa1e2906148a019cc8",
+      "bytes": 6736,
+      "git_path": "scripts/t1729/sources/switch_capture.c",
+      "commit": "98aa7bdc9e2ef75e538c148a1563dab82e29bb5b"
+    },
+    {
+      "path": "out/variant-C-profiler-only/sources/C/capture.h",
+      "sha256": "b95c9683e0a0c870b66a452120ea3d1829daad4039ecd829e76873006e8d89a2",
+      "bytes": 1377,
+      "git_path": "scripts/t1729/sources/capture.h",
+      "commit": "98aa7bdc9e2ef75e538c148a1563dab82e29bb5b"
+    },
+    {
+      "path": "out/variant-C-profiler-only/sources/C/driver_profile.h",
+      "sha256": "8bfd0b52f2d7fd301c99097c5a5c4a7422fcb0296fa238802990c3a914c7b367",
+      "bytes": 3865,
+      "git_path": "scripts/t1729/sources/driver_profile.h",
+      "commit": "98aa7bdc9e2ef75e538c148a1563dab82e29bb5b"
+    }
+  ]
 }

@@ -1,0 +1,44 @@
+{
+  "task": "T1729 (resto del profiler)",
+  "host_tests": "PASS",
+  "cases": [
+    "normal bind, concurrent conflict and original owner preservation",
+    "deactivation and rebind increments generation",
+    "trace snapshot cap and bounded 512 entries",
+    "first fatal logs once; preceding START preserves reason and emits no fatal trace",
+    "writer emits bind trace",
+    "base/C mark rejects inactive and zero timestamp, accepts first valid mark and rejects pending mark",
+    "base/C status mapping including unknown state",
+    "six excluded function bodies exactly equal: mark,status,sample,init,principal,stop"
+  ],
+  "test_script": "scripts/t1729/test.py",
+  "test_script_sha256": "9618a5e28db29999596ceaa097a744ceabce0dd3182ccc3ff56c57509ada5120",
+  "host_stubs": "OS threading/clock and driver stubbed for switch_capture host unit; bind conflict uses actual pthreads and profiler.c",
+  "physical_validation": false,
+  "changed_members": {
+    "profiler.c.o": {
+      "base": "78fa17c7209aa01e64b962e55d76bc892e7d0598103871cd98eb79cfe0235ab0",
+      "C": "ea46e637301dc391b22ec393f64275edd5b90d3a869aa72ab5c13932625648ed"
+    },
+    "switch_capture.c.o": {
+      "base": "426273cf2e522d100c816dc874820ab14b0fb88a57b95927b6a4384051bc316a",
+      "C": "c196f3a313d9e0e533e9ab46904eac849b469c588c105199dd33c04fc6d940d7"
+    }
+  },
+  "unchanged_members": {
+    "capture.c.o": "3aa2d44df1874bc8d52e7ea355ddbfcdd1f818d49a52c8b72f3c3e82608f9275",
+    "bridge.S.o": "6d8aaa19dae87a86646c0bf5fee5d2d0201757b1aff73124f9f3d4b730e66739"
+  },
+  "source_compile_receipts": [
+    {
+      "path": "out/variant-C-profiler-only/profiler-compile-receipt.json",
+      "sha256": "5d0197d766d63a40f64b47456b4a28099226f7ec1422afdfde7c5349dffa2c13",
+      "bytes": 192248
+    },
+    {
+      "path": "out/variant-C-profiler-only/switch_capture-compile-receipt.json",
+      "sha256": "d06151c732f46903e485389323462c451a23c105ee0aec63956f9339b18d0cf5",
+      "bytes": 224549
+    }
+  ]
+}
