@@ -1,0 +1,62 @@
+{
+  "inventory": [
+    {
+      "name": "backend ABI callers",
+      "source": "backend.cpp invoke/init/invalidate_memory",
+      "stop": "atomic packed admission closes before begin returns",
+      "proof": "all pre-stop Lease destructors complete; controller waits before api_mutex; new work ECANCELED/no-op"
+    },
+    {
+      "name": "PM4 process thread and CE/GFX/ASC coroutines",
+      "source": "liverpool.cpp Liverpool::Process, ProcessCommands; liverpool.h SendCommand",
+      "stop": "drain owned pending CP tickets and callback barrier; request_stop + submit_cv.notify_all",
+      "proof": "SafeStopJoin1537 positive join, no coroutine or command callback can execute after join",
+      "limit": "drain or coroutine may block indefinitely; supervisor deadline -> PARTIAL; no forced unwind"
+    },
+    {
+      "name": "scheduler priority pending operations and callbacks",
+      "source": "vk_scheduler.cpp PriorityPendingOpsThread",
+      "stop": "drain priority barrier before rasterizer Finish; request_stop + notify_all",
+      "proof": "SafeStopJoin1537 positive join covers executing callback and timed GPU wait; unexecuted queue remains retained until destruction"
+    },
+    {
+      "name": "periodic pipeline cache writer",
+      "source": "backend.cpp start_cache_writer",
+      "stop": "request_stop",
+      "proof": "positive jthread join; try_lock prevents api_mutex join deadlock; filesystem writes may block -> PARTIAL"
+    },
+    {
+      "name": "cache database IO",
+      "source": "video_core/cache_storage.cpp DataBase::Close / ProcessIO",
+      "stop": "Close drains request queue, request_stop; worker uses bounded polling",
+      "proof": "Close joins io_worker before releasing zip resources; called by PipelineCache::Sync and idempotent final Close",
+      "limit": "file IO can block, never claim joined on timeout"
+    },
+    {
+      "name": "GPU submitted work",
+      "source": "backend Context::drain; instance device waitIdle",
+      "stop": "admission prevents new API submit; CP idle + scheduler Finish; second checked device waitIdle",
+      "proof": "successful CPU-observed result before Ready, not marker after DeviceLost",
+      "limit": "driver fatal/assert/blocked wait cannot yield Ready"
+    },
+    {
+      "name": "startup preparation/progress callbacks",
+      "source": "backend lift_vc_init/startup_progress; vk_pipeline_cache WarmUp",
+      "stop": "init owns admission through synchronous return",
+      "proof": "active lease blocks stop controller until initialization and callbacks return"
+    },
+    {
+      "name": "invalidation callbacks",
+      "source": "backend lift_vc_invalidate_memory/apply_invalidations/run_on_gpu",
+      "stop": "lease precedes queue Push, overflow invoke retains outer lease; Take(close=true) drains accepted queue",
+      "proof": "CP synchronous command completion and join precede destruction"
+    },
+    {
+      "name": "read-only metrics, HUD, fatal sink callbacks",
+      "source": "backend snapshot/format/counters APIs",
+      "stop": "not graph resource owners; CPU-only statics/copies",
+      "proof": "no Context pointer/driver calls; runtime callback sink lifetime remains external role obligation"
+    }
+  ],
+  "scope": "effective 127 graphics, no texture128 instrumentation; external direct producers remain runtime contract obligation"
+}

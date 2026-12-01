@@ -1,0 +1,30 @@
+{
+  "schema": "lift-graphics-stop-v1",
+  "task": "T1537 (parada grafica segura)",
+  "runtime_contract": "out/130-producer-integration/producer-contract.json",
+  "role": 5,
+  "default": "OFF",
+  "activation": "BLOCKED until runtime binds graphics role and all external producers, fibers, frontend supervisor, CPU/corpus are certified",
+  "header": "source/lift_vc_safe_stop.h",
+  "compile_macro": "LIFT_GRAPHICS_SAFE_STOP=1",
+  "api": {
+    "stop": "lift_vc_safe_stop_begin(): closes admission synchronously, starts retained control worker; no wait",
+    "join": "lift_vc_safe_stop_poll(0)==3: positive joins and driver idle proved; no polling after deadline without expired=1",
+    "timeout": "lift_vc_safe_stop_poll(1): terminal PARTIAL, resources retained",
+    "proofs": "lift_vc_safe_stop_proofs(): writer=1 PM4=2 scheduler=4 cacheIO=8 GPU=16 pipelines=32",
+    "close": "lift_vc_shutdown() refuses destruction unless READY and external_quiescent()==1",
+    "phases": "RUNNING=0 STOPPING=1 PARTIAL=2 READY=3 CLOSING=4 DESTROYED=5"
+  },
+  "runtime_binding_required": [
+    "register role 5 before arm",
+    "one graphics role lease covering complete graph lifetime; release and acknowledge ONLY when poll==READY",
+    "stop hook invokes begin once and returns",
+    "nonblocking join hook polls status; Partial is failure forever",
+    "supervisor owns monotonic deadline; expired must call poll(1)",
+    "provide lift_safe_graphics_external_quiescent() only after all non-graphics resource producers are proven stopped/joined; never via overall CLEAN to avoid cycle",
+    "run shutdown on dedicated closer only after core QUIESCENT; shutdown checks graphics own proof and external proof",
+    "no normal C++ static teardown with PARTIAL; retain context and use supervisor terminal path without destructing live resources",
+    "void shutdown must be followed by poll; core closer reports success only if phase DESTROYED=5"
+  ],
+  "no_runtime_sources_modified": true
+}
