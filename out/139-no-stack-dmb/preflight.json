@@ -1,0 +1,41 @@
+{
+  "task": "T1731 (preparacion barreras sobre 133 exacto)",
+  "utc": "2026-12-01T22:35:39.372166+00:00",
+  "variant_id": "barriers133-stack-dmb",
+  "target_nro": "out/139-no-stack-dmb/139-no-stack-dmb-on133-ME1.nro",
+  "isolated_from_variant": "barriers133-all-corpus-dmb",
+  "never_combine_variants": true,
+  "status": "BASE_FROZEN_WAITING_E1_OBJECTS_READY_AND_GATES",
+  "composition_ready": false,
+  "input_recipe": {
+    "path": "out/barriers133/compose-stack.json",
+    "sha256": "47a21008cd6e827ce2fd4ed93cbb47fd0df80220e47ad4660e07b7819f09f64b",
+    "ready": false,
+    "objects_ready": false,
+    "status": "PREPARED_SELECTION_AND_COUNTS_READY_FALSE_PENDING_GATES",
+    "selected_dmb_to_nop": 374824,
+    "corpus_objects_touched": 458,
+    "corpus_objects_untouched": 8
+  },
+  "base_133_verified": {
+    "manifest": "out/139-no-stack-dmb/base-133-manifest.json",
+    "manifest_sha256": "f3f9ab5e9dc5235dfdb422bf0323a4048990cb647a6bd083ef783691fd6792cb",
+    "nro_sha256": "bdb64be6207ab7fb2566762072c8681e94cf1369e59353343dfcb673aa6d5bbe",
+    "elf_sha256": "3105188b5f63864de1a4ab35ffe84c190edc41bee8173031e21a6492e17404a6",
+    "map_sha256": "251f6052a6c3f3c8fa06a80de5840e9fc206b0e2ddc2be06ee0f6f57c5c8640b",
+    "load_lines_exact_count": 554,
+    "runtime_objects_verified": "66/66 PASS (unchanged)",
+    "corpus_objects_verified": "466/466 PASS (baseline for transformation check)",
+    "archives_verified": "14/14 PASS (videocore, driver, unwinder, profiler OFF unchanged)",
+    "runtime_renderer_driver_profiler_modified": false
+  },
+  "required_gates_before_link": [
+    "objects_ready == true in input recipe (no variant mixing)",
+    "Transformation receipts for every patched corpus .o: exact 133 original SHA256 match, identical file size, only declared offsets modified, original word in {0xd50339bf, 0xd5033bbf, 0xd5033abf}, patched word == 0xd503201f (NOP), exact after SHA256 match",
+    "E1 functional QEMU and memory-ordering/litmus gate results incorporated and reviewed for comparison validity",
+    "Clean link reproducing exact 554 ordered LOAD entries (including positions and duplicates, normalizing only substituted corpus .o paths) + patch_replay_libgcc.py + check_nro",
+    "Explicit provenance classification: PARTIAL_TRANSFORMATION_RECEIPT_PLUS_INHERITED_HASH (no invented global provenance)"
+  ],
+  "reusable_composer": "out/139-no-stack-dmb/compose_variant.py",
+  "ftp": false
+}
