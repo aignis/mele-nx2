@@ -36,7 +36,7 @@ stubs='\n.text\n'+''.join(f'.global _fn_0x{k}\n_fn_0x{k}: ret\n' for k in keys)
 for mode,compiler,extra in [('qemu','aarch64-linux-gnu-gcc',['-static']),('ubsan','gcc',['-fsanitize=undefined','-fno-sanitize-recover=all']),('asan','gcc',['-fsanitize=address','-fno-omit-frame-pointer'])]:
  # x86 stubs have the same RET spelling; keep a distinct address for every row.
  exe=tmp/('counter-'+mode)
- run('build-'+mode,[compiler,'-O2','-pthread',*extra,out/'dispatch_gen_patched.c',here/'counter.c',tmp/'stubs.S','-o',exe])
+ run('build-'+mode,[compiler,'-O2','-pthread',*extra,out/('dispatch_gen.o' if mode=='qemu' else 'dispatch_gen_patched.c'),here/'counter.c',tmp/'stubs.S','-o',exe])
  run('counter-'+mode,(['qemu-aarch64-static','-cpu','max'] if mode=='qemu' else [])+[exe])
 # OFF negative: original always-incrementing provider must fail explicit freeze oracle.
 run('build-negative',['aarch64-linux-gnu-gcc','-static','-O2','-pthread',out/'baseline.c',here/'counter.c',tmp/'stubs.S','-o',tmp/'negative'])
@@ -59,7 +59,7 @@ fixture+='\n.text\n'+''.join(f'.global _fn_0x{k}\n'+(f'.set _fn_0x{k},cache_targ
 (tmp/'cache-fixture.S').write_text(fixture)
 shutil.copy2(base/'bare_dispatch_guest.S',out/'bare_dispatch_guest.S')
 shutil.copy2(base.parent.parent/'bare/guest_context_asm.h',out/'guest_context_asm.h')
-run('build-cache',['aarch64-linux-gnu-gcc','-static','-no-pie','-O2','-DLIFT_INDIRECT_CACHE','-I'+str(out),out/'cache-adapted.c',tmp/'cache-fixture.S',out/'bare_dispatch_guest.S',out/'dispatch_gen_patched.c','-o',tmp/'cache'])
+run('build-cache',['aarch64-linux-gnu-gcc','-static','-no-pie','-O2','-DLIFT_INDIRECT_CACHE','-I'+str(out),out/'cache-adapted.c',tmp/'cache-fixture.S',out/'bare_dispatch_guest.S',out/'dispatch_gen.o','-o',tmp/'cache'])
 run('cache-register-quota',['qemu-aarch64-static','-cpu','max',tmp/'cache'])
 routes=(historical/'tests/arm64/indirect/acceptance/routes.c').read_text()
 routes=routes.replace('unsigned lift_fast_diag_block,recomp_sample_enabled;','unsigned lift_fast_diag_block;extern int recomp_sample_enabled; extern unsigned long recomp_lookup_calls;')
@@ -73,10 +73,10 @@ rf=(historical/'tests/arm64/indirect/acceptance/routes.S').read_text()
 rf+='\n.text\n.global _recomp_guest_context_v2\n_recomp_guest_context_v2:\n mrs x16,tpidr_el0\n add x16,x16,#:tprel_hi12:lift_host_main_context_v2\n add x16,x16,#:tprel_lo12_nc:lift_host_main_context_v2\n ret\n'
 rf+='\n.text\n'+''.join(f'.global _fn_0x{k}\n'+(f'.set _fn_0x{k},target_a\n' if int(k,16)==first else f'.set _fn_0x{k},target_b\n' if int(k,16)==second else f'_fn_0x{k}: ret\n') for k in keys)
 (tmp/'routes-fixture.S').write_text(rf)
-run('build-routes',['aarch64-linux-gnu-gcc','-static','-no-pie','-Wl,-Ttext-segment=0x50000000','-O2','-pthread','-DLIFT_INDIRECT_CACHE','-I'+str(out),out/'routes-adapted.c',tmp/'routes-fixture.S',out/'bare_dispatch_guest.S',out/'dispatch_gen_patched.c','-o',tmp/'routes'])
+run('build-routes',['aarch64-linux-gnu-gcc','-static','-no-pie','-Wl,-Ttext-segment=0x50000000','-O2','-pthread','-DLIFT_INDIRECT_CACHE','-I'+str(out),out/'routes-adapted.c',tmp/'routes-fixture.S',out/'bare_dispatch_guest.S',out/'dispatch_gen.o','-o',tmp/'routes'])
 for i in range(5):
  for mode in ('OFF','ON'):
   run(f'routes-stress-{mode}-{i}',['qemu-aarch64-static','-cpu','max',tmp/'routes']+(['on'] if mode=='ON' else []))
-report={'task':'T1761','status':'BANKS_PASS','commit':commit,'baseline_exact':True,'tests':results,'changed_object':'dispatch_gen.o','hashes':{p.name:sha(p) for p in out.iterdir() if p.is_file()},'limits':['No physical benefit measured','QEMU does not certify weak hardware ordering','Historical generated baseline preserved by hash; original generator input Git provenance incomplete','Reentry tested in actual lookup callback; complete HLE bridge reentry pending']}
+report={'task':'T1761','status':'BANKS_PASS','commit':commit,'baseline_exact':True,'tests':results,'changed_object':'dispatch_gen.o','hashes':{p.name:sha(p) for p in out.iterdir() if p.is_file() and p.name not in ('results.json','compose-recipe.json')},'limits':['No physical benefit measured','QEMU does not certify weak hardware ordering','Historical generated baseline preserved by hash; original generator input Git provenance incomplete','Reentry tested in actual lookup callback; complete HLE bridge reentry pending']}
 (out/'results.json').write_text(json.dumps(report,indent=2)+'\n')
 print('T1761 BANKS_PASS',flush=True)
