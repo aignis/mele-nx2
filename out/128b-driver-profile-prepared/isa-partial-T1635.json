@@ -1,0 +1,27 @@
+{
+  "task": "T1635 (retirada de auditoria antigua)",
+  "supersedes_task": "T1631 (ISA del driver)",
+  "status": "STOPPED_SUPERSEDED_NOT_DELIVERABLE",
+  "timestamp_utc": "2026-12-01T12:09:30.245793+00:00",
+  "verification_sha256": "3c93cc3682f9fc48a7b3004746cc05a0eda57f8fc0358cc79eb1d7e2f8472681",
+  "declared_nro_sha256": "6ea73ff17f5443cf8e625d19424fae3ff6c362aade7a94d2780cd5da3a85ed01",
+  "declared_elf_sha256": "975efa7647525f85e3d11a171ff6fee18f77adfb0a1c879a969987ad54d4424a",
+  "partial_findings": [
+    "Read verification, receipt, recipe and runner source; artifact hashes not independently validated.",
+    "Receipt declares only profiler archive replacement; switch_capture.c.o delta hash 426273cf2e522d100c816dc874820ab14b0fb88a57b95927b6a4384051bc316a.",
+    "Located reference PASS in out/128-normandy-profile-fixed-isa/result.json; not inherited as candidate approval.",
+    "Located T1601 script commit 78054797 by git log; script not yet inspected.",
+    "Confirmed llvm-objdump-19 available through WSL."
+  ],
+  "isa_audit_executed": false,
+  "candidate_modified": false,
+  "nro_regenerated": false,
+  "ftp_used": false,
+  "background_processes": false,
+  "next_input": "out/128b-on133-driver-profile-prepared/verification.json and new ELF",
+  "limits": [
+    "No ISA PASS/FAIL determination.",
+    "Old candidate is superseded and not deliverable.",
+    "New candidate requires independent binding and scope selection after inputs arrive."
+  ]
+}
