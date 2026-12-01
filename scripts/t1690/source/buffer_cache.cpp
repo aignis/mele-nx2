@@ -1,5 +1,4 @@
 #include "cached_upload1690.h"
-#include <vk_mem_alloc.h>
 #include <unordered_map>
 #include "blackbox116.h"
 #include "candidate115.h"
@@ -22,6 +21,7 @@
 #include "video_core/renderer_vulkan/vk_graphics_pipeline.h"
 #include "video_core/renderer_vulkan/vk_instance.h"
 #include "video_core/renderer_vulkan/vk_scheduler.h"
+#include <vk_mem_alloc.h>
 #include "video_core/texture_cache/texture_cache.h"
 #include "t196_buffer_diag.h"
 #include "t400_metrics.h"
