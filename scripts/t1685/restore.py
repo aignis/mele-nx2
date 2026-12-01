@@ -43,13 +43,10 @@ index=[{'repo':k[0],'commit':k[1],'git_path':k[2],'sha256':e['sha256'],'durable'
 checks=[];gate=R/'out/source-object-provenance-gate/check_nro.py';prep=R/'out/128d-crash-ab-prepared'
 for v,obj,rp,rc in receipts:
  n=Path(rc['object']['name']).name
- # Existing selection manifests carry the integration member name for C++.
- matches=[]
- for f in (prep/v).glob('*.receipt-selection.json'):
-  j=json.loads(f.read_text())
-  if any(x.get('compile_receipt')==str(rp) for x in j.get('objects',{}).values()):matches.append(f)
- assert len(matches)==1,(rp,matches)
- report=O/(v+'-'+n+'-retention-validation.json');cmd=[sys.executable,str(gate),'--provenance-manifest',str(matches[0]),'--json-out',str(report)]
+ selection=O/(v+'-'+n+'-retention-selection.json')
+ selected=R/obj['path'].replace(chr(92),'/')
+ selection.write_text(json.dumps({'schema_version':'2.0','linked_objects':{n:{'path':str(selected),'selected_sha256':obj['sha256']}},'objects':{n:{'kind':'new','compile_receipt':str(rp)}}},indent=2))
+ report=O/(v+'-'+n+'-retention-validation.json');cmd=[sys.executable,str(gate),'--provenance-manifest',str(selection),'--json-out',str(report)]
  result=subprocess.run(cmd,capture_output=True,text=True);(O/(v+'-'+n+'-retention-validation.log')).write_text(result.stdout+result.stderr)
  checks.append({'variant':v,'receipt':str(rp.relative_to(R)),'command':cmd,'exit':result.returncode,'result':'PASS' if result.returncode==0 else 'FAIL','report':str(report.relative_to(R))})
 report={'task':'T1685 (retención fuentes A/B)','utc':now(),'status':'PASS' if all(c['exit']==0 for c in checks) else 'FAIL','restored_paths':restored,'blobs':len(index),'durable_index':'out/128c-crash-ab/retained-sources-index.json','checks':checks,'objects':objects,'no_compilation':True,'original_receipts_unchanged':True,'retention':'foreground WSL holder, release only after both NRO gates; durable blob copy remains','cause':'Repeated WSL userspace starts invoke systemd-tmpfiles-setup.service; active D /tmp rule removes contents on startup. See retention-system-evidence.json.'}
