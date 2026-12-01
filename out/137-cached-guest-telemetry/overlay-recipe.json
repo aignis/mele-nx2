@@ -1,0 +1,70 @@
+{
+  "task": "T1715 (UI ampliada guest y staging 137)",
+  "ready": true,
+  "composition_ready": false,
+  "utc": "2026-12-01T21:50:00+00:00",
+  "candidate": "137",
+  "base_delivery": {
+    "nro": "out/135-cached-upload-prepared/135-cached-upload-on133-ME1.nro",
+    "nro_sha256": "edd9df4253525493658e1284697057abbf2f3b18f9b3835d195d73ca38596cf5",
+    "verification": "out/135-cached-upload-prepared/verification.json",
+    "untouched": true
+  },
+  "base_overlay_commit": "397a90ed6231fc7f7e61787ab247d828ce6d0403",
+  "base_overlay_blob_sha256": "6fd0ecbc4a59fbffd367ec76c39c1eea1b897f37ce0a7fea04221e820b351e6c",
+  "abi": {
+    "version": 2,
+    "macro": "ME1_CACHED_ABI_V2",
+    "struct": "Me1CachedTelemetryV2",
+    "snapshot_symbol": "me1_cached_snapshot_v2",
+    "configure_symbol": "me1_cached_configure",
+    "legacy_v1_compat_symbol": "me1_cached_snapshot",
+    "fields": [
+      "abi",
+      "requested",
+      "effective",
+      "fallback",
+      "upload_type",
+      "upload_flags",
+      "download_type",
+      "download_flags",
+      "xxh3_bytes",
+      "frames",
+      "guest_xxh3_bytes"
+    ],
+    "shared_window_rule": "guest_xxh3_bytes (XXH3 in Scan) and xxh3_bytes (XXH3 in OnUploadStaged) share exact snapshot, [prev, t] window and delta_frames; both report UNKNOWN on first sample, delta_frames==0, snapshot failure, abi!=2 or non-monotonic counter."
+  },
+  "delta": "out/137-cached-guest-telemetry/overlay.patch",
+  "source_add": "out/137-cached-guest-telemetry/ui-source/cached_ui.c",
+  "contract": "out/137-cached-guest-telemetry/telemetry-contract.h",
+  "instructions": "out/137-cached-guest-telemetry/overlay-instructions.txt",
+  "tests": {
+    "patch_apply_on_397a90ed": "PASS",
+    "cpp20_header_syntax": "PASS",
+    "host_OFF": "PASS",
+    "host_ON": "PASS",
+    "switch_compile": "NOT_RUN",
+    "physical": "NOT_RUN"
+  },
+  "pending": [
+    "E3 renderer v2 integration (me1_cached_snapshot_v2 with guest_xxh3_bytes from Scan XXH3 and xxh3_bytes from OnUploadStaged, also OFF)",
+    "Switch object compilation with compile_with_receipt.py (cached_ui.o, lift_overlay.o, plus E3 renderer objects)",
+    "137 composition, joint ABI gate, check_nro, parallel review and incremental ISA"
+  ],
+  "sha256": {
+    "telemetry-contract.h": "8a22b61563fc133a5cffabe7d72cb7174e9326b2ea8eea0060120503ba0251f0",
+    "ui-source/telemetry-contract.h": "8a22b61563fc133a5cffabe7d72cb7174e9326b2ea8eea0060120503ba0251f0",
+    "ui-source/cached_ui.c": "86e9ed9fd2ef0c98f762d28a591bf9eb185d882712aac87b26fcb836dea07e80",
+    "overlay.patch": "d94bb20c47a9bfc8ebea61e211f416282bdabbcc6b7db6535e7a347d84802dec",
+    "test_cached_ui.c": "006519c4d45d5d283f12b377a6c6ba67f1024ffd205287fc044f26b389b9c31f",
+    "overlay-instructions.txt": "a21913892a37c129cfde7b5610401cacc0ce5377fab386b05850139ab4eb6ac7"
+  },
+  "disk": {
+    "utc": "2026-12-01T21:46:49+00:00",
+    "free_bytes": {
+      "C": 290176974848,
+      "V": 367292055552
+    },
+    "wsl_root": "1007G total, 205G used, 752G available (df -h)"
+  }
+}

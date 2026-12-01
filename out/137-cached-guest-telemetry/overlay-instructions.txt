@@ -1,0 +1,25 @@
+T1715 (UI ampliada lecturas guest y staging, candidata 137 sobre 135)
+1. Base: 135 entregado (out/135-cached-upload-prepared/verification.json, NRO SHA256 edd9df4253525493658e1284697057abbf2f3b18f9b3835d195d73ca38596cf5). No modificar ningun artefacto de 135 ni de out/cached-upload-on133/.
+2. Contrato C ABI v2: out/137-cached-guest-telemetry/telemetry-contract.h.
+   - Versionado y simbolos inequivocos: ME1_CACHED_ABI_V2 (2u), Me1CachedTelemetryV2, me1_cached_snapshot_v2(Me1CachedTelemetryV2 *out).
+   - Conserva todos los campos anteriores en el mismo orden de prefijo (abi, requested, effective, fallback, upload_type, upload_flags, download_type, download_flags, xxh3_bytes, frames) y anade guest_xxh3_bytes.
+   - Mantiene la declaracion de compatibilidad v1 (ME1_CACHED_ABI_V1, Me1CachedTelemetry, me1_cached_snapshot) unicamente para permitir reutilizar sin cambios el runtime_lift.o del 135 si E3 mantiene el wrapper v1; la UI de 137 consume exclusivamente me1_cached_snapshot_v2 y rechaza cualquier abi != ME1_CACHED_ABI_V2.
+3. Semantica del productor (E3, renderer):
+   - me1_cached_configure(unsigned requested): sin cambios; acepta solo antes de reservar memoria/guest y rechaza llamadas tardias.
+   - me1_cached_snapshot_v2(Me1CachedTelemetryV2 *out): snapshot unico coherente y serializado.
+   - guest_xxh3_bytes: contador monotonico de bytes realmente leidos por XXH3 en Scan (memoria guest), tambien con cached OFF.
+   - xxh3_bytes: sigue contando solo bytes realmente pasados a XXH3 en OnUploadStaged (staging), tambien con cached OFF.
+   - frames: contador monotonico de frames completados del renderer capturado en la misma instantanea que ambos contadores de bytes.
+   - Tipos/flags reales de Upload y Download (UNKNOWN si no hay asignaciones o si hay mezcla), effective y fallback sin cambios respecto a 135.
+4. UI y overlay normal (E2, esta entrega):
+   - Base overlay: 397a90ed6231fc7f7e61787ab247d828ce6d0403:runtime/switch/source/lift_overlay.c (exacto 133). Aplicar out/137-cached-guest-telemetry/overlay.patch; incluye guarda de compilacion #if ME1_CACHED_ABI_V2 != 2u.
+   - Sustituir cached_ui.c por out/137-cached-guest-telemetry/ui-source/cached_ui.c compilado con out/137-cached-guest-telemetry/telemetry-contract.h.
+   - Ambos MiB/frame comparten exactamente la misma ventana [prev, t] y el mismo delta_frames; si falta muestra previa, delta_frames==0, fallo de snapshot, abi!=2 o retroceso en cualquiera de los dos contadores, ambos muestran UNKNOWN.
+   - Linea de overlay normal (y menu; HUD oculto sigue oculto): "Cached <OFF|ON> effective <OFF|ON>[ fallback] U <type/flags|UNKNOWN> D <type/flags|UNKNOWN> Guest <rate|UNKNOWN> Staging <rate|UNKNOWN> MiB/frame".
+   - Registro CACHED_WINDOW conserva todos los campos previos y anade abi=2, guest_xxh3_bytes y delta_guest_bytes sobre el mismo delta_frames y valid.
+   - Selector de arranque, congelacion pre-guest, tiempos de frame bajo cached_lock, memoria y controles sin cambios.
+5. Compilacion Switch y enlace (pendiente de integracion E3):
+   - No recompilar ni enlazar 137 hasta que E3 publique el productor real con me1_cached_snapshot_v2 y recibos de objetos cambiados.
+   - Al componer 137: compilar cached_ui.o y lift_overlay.o con compile_with_receipt.py contra out/137-cached-guest-telemetry/telemetry-contract.h; runtime_lift.o de 135 puede reutilizarse intacto si E3 conserva el wrapper me1_cached_snapshot v1 (o recompilarse si se decide migrar el replay CACHED_CONFIG a v2).
+6. Pruebas host:
+   - gcc -std=c11 -Wall -Wextra -Werror -Iout/137-cached-guest-telemetry/ui-source out/137-cached-guest-telemetry/ui-source/cached_ui.c out/137-cached-guest-telemetry/test_cached_ui.c -o /tmp/t1715-test && /tmp/t1715-test && /tmp/t1715-test ON
