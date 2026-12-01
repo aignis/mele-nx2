@@ -1,0 +1,56 @@
+{
+  "status": "PASS_HOST_ASAN_UBSAN",
+  "tests": [
+    {
+      "command": [
+        "gcc",
+        "-std=gnu11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "-I/mnt/v/masseffect/me1-sw2/out/night-20261201/renderer-lab/overlay",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/renderer-lab/overlay/test_overlay.c",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/renderer-lab/overlay/renderer_overlay.c",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/renderer-lab/overlay/lift_overlay.c",
+        "-o",
+        "/tmp/me1-build/t1759/test_overlay"
+      ],
+      "run": "/tmp/me1-build/t1759/test_overlay",
+      "rc": 0,
+      "stdout": "PASS ABI104 errors OFF chord request/apply separation mock-boundary OFF metrics units truncation\n",
+      "stderr": "",
+      "sources": {
+        "test_overlay.c": "1a1a70fb1b3ec08e3bef503921c9a0a5a2ebf8b69361659e73798d14b9f4ce03",
+        "renderer_overlay.c": "6e8f998fdc82741a7664c85889569fbf86e5cdb9686e483bffdf54e285dcc809",
+        "lift_overlay.c": "6f83548cfec8759912becdb29dac330dfb26bf8ee3f61fd1f3693e20d28670a0"
+      }
+    },
+    {
+      "command": [
+        "gcc",
+        "-std=gnu11",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "-I/mnt/v/masseffect/me1-sw2/out/night-20261201/renderer-lab/overlay",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/renderer-lab/overlay/test_missing.c",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/renderer-lab/overlay/renderer_overlay.c",
+        "-o",
+        "/tmp/me1-build/t1759/test_missing"
+      ],
+      "run": "/tmp/me1-build/t1759/test_missing",
+      "rc": 0,
+      "stdout": "PASS absent provider fails closed; no invented metrics\n",
+      "stderr": "",
+      "sources": {
+        "test_missing.c": "67f1fe3d40f0a7ef0a33c983b707dc012af75de05ff85569c7efa181689615c6",
+        "renderer_overlay.c": "6e8f998fdc82741a7664c85889569fbf86e5cdb9686e483bffdf54e285dcc809"
+      }
+    }
+  ],
+  "limits": "Mock contract provider only; not E3 physical transitions"
+}
