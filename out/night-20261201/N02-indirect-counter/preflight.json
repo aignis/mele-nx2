@@ -1,0 +1,133 @@
+{
+  "task": "T1763",
+  "utc": "2026-12-01T23:43:28.695682+00:00",
+  "status": "INPUTS_FROZEN_READY_FOR_LINK",
+  "interface": "indirect-counter-v1",
+  "parent": {
+    "nro": {
+      "path": "out/139-no-stack-dmb/139-no-stack-dmb-on133-ME1.nro",
+      "sha256": "ccc04f16c15d9a2c51abe3d078c6d60ee007ca3b33d3da069b92c0f2beb82636",
+      "bytes": 189616184
+    },
+    "elf_raw": {
+      "path": "out/139-no-stack-dmb/139-no-stack-dmb-on133-ME1.elf",
+      "sha256": "3348a8c66702ba0ccaa3d8188e78b1acef132688dd8b848218cc75de7fdd9ab3",
+      "bytes": 385995072
+    },
+    "elf_final": {
+      "path": "out/139-no-stack-dmb/139-no-stack-dmb-on133-ME1-nx2.elf",
+      "sha256": "188a4c250c957afba0d243807c080e3617a183051d6eb840b58229c182a9ce23",
+      "bytes": 385995072
+    },
+    "map": {
+      "path": "out/139-no-stack-dmb/139-no-stack-dmb-on133-ME1.map",
+      "sha256": "aff8378f9e4963804f722b50b751dbdb4487a696ca2a3e7f2883fcc07f423c0c",
+      "bytes": 29343641
+    },
+    "nacp": {
+      "path": "out/139-no-stack-dmb/139-no-stack-dmb-on133-ME1.nacp",
+      "sha256": "4d6c52fac33aa0e2ba81b6d82cd1614d5c4f939ffd276a07a88e0ffa009f19a4",
+      "bytes": 16384
+    }
+  },
+  "parent_evidence": [
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/N02-indirect-counter/parent/verification.json",
+      "sha256": "d5ee97a5901f4b0df63f578d101357e3382acce4753ed52958ce18b3e005279f",
+      "bytes": 13802
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/N02-indirect-counter/parent/review-final.txt",
+      "sha256": "c64f3d5eef53cf300111f8750cd342a07ba3947a8f3beff6e9eeb35179bff285",
+      "bytes": 1586
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/N02-indirect-counter/parent/startup-review.txt",
+      "sha256": "9c3417480c4e0b6078a603e9089c8611e8fe20ec44d3a26688d1452449675ab4",
+      "bytes": 2955
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/N02-indirect-counter/parent/isa.json",
+      "sha256": "852759590d1ad8fcb9275f4b728462ecd38caf2565124e286b050670a6db1d16",
+      "bytes": 1044
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/N02-indirect-counter/parent/startup-dossier.json",
+      "sha256": "5db468d14311d8924d517e53b6d29c32e388107dcbb83766edba8c2126196391",
+      "bytes": 16866
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/N02-indirect-counter/parent/base-133-manifest.json",
+      "sha256": "f3f9ab5e9dc5235dfdb422bf0323a4048990cb647a6bd083ef783691fd6792cb",
+      "bytes": 150859
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/N02-indirect-counter/parent/wrapper-consumers.json",
+      "sha256": "f68f5ed349f2405cc1e1553c416c4c2f621f2b59246aba40bd98de1f4b00e8c9",
+      "bytes": 1116
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/N02-indirect-counter/parent/link-inputs/link-command.json",
+      "sha256": "4862d4ffd7d7d876408481d0ace6cf9dff20b77da60b8d344d6469c02ae2f15c",
+      "bytes": 3102
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/N02-indirect-counter/parent/link-inputs/corpus.rsp",
+      "sha256": "16c57686eff7e48151e82c84b984dc6b9c2674b1c74751488447dd72ebd5d6a2",
+      "bytes": 31177
+    }
+  ],
+  "input_recipe": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/compose-recipe.json",
+    "sha256": "da8a365f043cbd1215f9cdab5e4c5f90115f4f255b2c668b5319e87223b0bb76",
+    "bytes": 8020
+  },
+  "recipe_snapshot": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/N02-indirect-counter/recipe-at-preflight.json",
+    "sha256": "da8a365f043cbd1215f9cdab5e4c5f90115f4f255b2c668b5319e87223b0bb76",
+    "bytes": 8020
+  },
+  "frozen_inputs": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/N02-indirect-counter/frozen-inputs.json",
+    "sha256": "6fade72ae3c614af5ca71f5a7ee77ea1cc9af658b96f01e312aeb4c3108980e0",
+    "bytes": 105336
+  },
+  "objects_ready": true,
+  "replace_only": "dispatch_gen.o",
+  "expected_old_sha256": "c5a5820fd488a85d2e0aaa5819c6c3d60953efc0a4de3bdd0eec2f5d0d079f91",
+  "integration_reference": {
+    "repository": "/home/icasula/e1-spin-fastpath/src",
+    "ref": "integration/me1",
+    "commit": "dcbcc1bc2db2b521dc1c2a4ceeef293b4e28e707"
+  },
+  "commands": {
+    "link": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/N02-indirect-counter/link-command.json",
+      "sha256": "f2b1eebb431de102fbc12c045fa6e240fce2fe0485b30724e7eb62fbce7b78e7",
+      "bytes": 3029
+    },
+    "post_link": [
+      "patch_replay_libgcc.py RAW FINAL",
+      "nacptool --create (same parent metadata)",
+      "elf2nro FINAL NRO --nacp=NACP",
+      "scripts/check_nro.py NRO FINAL"
+    ]
+  },
+  "required_gates": [
+    "objects_ready true, BANKS_PASS and compile receipt hash matching selected object",
+    "All 546 frozen input hashes preserved except dispatch_gen.o",
+    "554 ordered LOAD exact normalized against parent and 133",
+    "Clean link, check_nro, startup dossier then independent review and ISA"
+  ],
+  "preserve": [
+    "N01 corpus",
+    "wrappers",
+    "renderer",
+    "driver",
+    "profiler",
+    "startup/UI"
+  ],
+  "provenance": "PARTIAL_DIAGNOSTIC; inherited objects preserved by hash, not source-object accredited",
+  "gain": "unknown, no physical measurements",
+  "ftp": false
+}

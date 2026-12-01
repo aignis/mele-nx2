@@ -1,0 +1,89 @@
+{
+  "schema_version": "2.0",
+  "producer_kind": "compile_wrapper",
+  "producer_tool": "compile_with_receipt.py",
+  "started_utc": "2026-12-01T23:43:17.107736Z",
+  "finished_utc": "2026-12-01T23:43:19.672613Z",
+  "duration_s": 2.564907,
+  "cwd": "/mnt/v/masseffect/me1-sw2",
+  "toolchain": {
+    "compiler_path": "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+    "compiler_realpath": "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+    "compiler_sha256": "9504c291350607593defc0bf3d042d5ed5eb61668d2ca0b22594f7174d952a4b",
+    "compiler_version": "aarch64-none-elf-gcc (devkitA64) 15.2.0"
+  },
+  "command": [
+    "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+    "-g",
+    "-Wall",
+    "-Wextra",
+    "-O2",
+    "-ffunction-sections",
+    "-mcpu=cortex-a78c+crypto",
+    "-mtp=soft",
+    "-fPIE",
+    "-D__SWITCH__",
+    "-c",
+    "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/dispatch_gen_patched.c",
+    "-o",
+    "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/dispatch_gen.o"
+  ],
+  "compile_returncode": 0,
+  "sources": [
+    {
+      "origin": "generated",
+      "local_path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/dispatch_gen_patched.c",
+      "sha256_before": "05d43782ea4f68e432c517ac3d46060bbd0a4452fcb75313428fb813869aead6",
+      "sha256_after": "05d43782ea4f68e432c517ac3d46060bbd0a4452fcb75313428fb813869aead6"
+    }
+  ],
+  "headers": [],
+  "depfile": null,
+  "transformations": [
+    {
+      "name": "sealed133-counter-1a",
+      "command": [
+        "/usr/bin/python3",
+        "/mnt/v/masseffect/wt-e1-native-compose/scripts/t1761/patch.py",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/baseline.c",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/dispatch_gen_patched.c"
+      ],
+      "started_utc": "2026-12-01T23:43:16.864552Z",
+      "finished_utc": "2026-12-01T23:43:17.005860Z",
+      "returncode": 0,
+      "script": {
+        "origin": "git",
+        "repo": "/mnt/v/masseffect/wt-e1-native-compose",
+        "commit": "6db7abcc020a63e342675f6eda08e9a02ede1855",
+        "git_path": "scripts/t1761/patch.py",
+        "git_blob_oid": "9283d371890ce3cbccfc7fc1176a2adbba9843fd",
+        "git_blob_sha256": "4540c4e1e242e81cccfdb4a52831999ea8493f440cb93200f879bdffcee145ef",
+        "local_path": "/mnt/v/masseffect/wt-e1-native-compose/scripts/t1761/patch.py",
+        "sha256_before": "4540c4e1e242e81cccfdb4a52831999ea8493f440cb93200f879bdffcee145ef",
+        "sha256_after": "4540c4e1e242e81cccfdb4a52831999ea8493f440cb93200f879bdffcee145ef"
+      },
+      "inputs": [
+        {
+          "origin": "local",
+          "local_path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/baseline.c",
+          "sha256_before": "5bc51de691368406243d3541627469e19cd7a5e1473c3826ddf9dbbec669ea59",
+          "sha256_after": "5bc51de691368406243d3541627469e19cd7a5e1473c3826ddf9dbbec669ea59"
+        }
+      ],
+      "outputs": [
+        {
+          "local_path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/dispatch_gen_patched.c",
+          "sha256_after": "05d43782ea4f68e432c517ac3d46060bbd0a4452fcb75313428fb813869aead6",
+          "size_bytes": 5813161
+        }
+      ]
+    }
+  ],
+  "object": {
+    "name": "dispatch_gen.o",
+    "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/dispatch_gen.o",
+    "sha256": "1abd3ab3785f41155334bdbfdcd1eecd94b9d8cde71fe7fa348829856c4dc57f",
+    "size_bytes": 9199192
+  },
+  "receipt_digest_sha256": "02ecc1656de5f80e0080c9427f3865ff49d0156b1f4318b77523e64b60d97abc"
+}

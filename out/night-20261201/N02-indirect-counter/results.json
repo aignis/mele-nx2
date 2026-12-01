@@ -1,0 +1,371 @@
+{
+  "task": "T1761",
+  "status": "BANKS_PASS",
+  "commit": "6db7abcc020a63e342675f6eda08e9a02ede1855",
+  "baseline_exact": true,
+  "tests": [
+    {
+      "name": "reproduce",
+      "returncode": 0,
+      "command": [
+        "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-O2",
+        "-ffunction-sections",
+        "-mcpu=cortex-a78c+crypto",
+        "-mtp=soft",
+        "-fPIE",
+        "-D__SWITCH__",
+        "-c",
+        "/home/icasula/e2-t72-all-in-one/runtime/switch/build-72-all-in-one-ME1/dispatch_gen_patched.c",
+        "-o",
+        "/tmp/me1-build/t1761/baseline.o"
+      ]
+    },
+    {
+      "name": "patch",
+      "returncode": 0,
+      "command": [
+        "/usr/bin/python3",
+        "/mnt/v/masseffect/wt-e1-native-compose/scripts/t1761/patch.py",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/baseline.c",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/dispatch_gen_patched.c"
+      ]
+    },
+    {
+      "name": "compile",
+      "returncode": 0,
+      "command": [
+        "/usr/bin/python3",
+        "/mnt/v/masseffect/wt-e1-native-compose/scripts/compile_with_receipt.py",
+        "--object",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/dispatch_gen.o",
+        "--output-receipt",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/compile-receipt.json",
+        "--source-repo",
+        "/mnt/v/masseffect/wt-e1-native-compose",
+        "--source-commit",
+        "6db7abcc020a63e342675f6eda08e9a02ede1855",
+        "--generated-source",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/dispatch_gen_patched.c",
+        "--transform-spec",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/transform.json",
+        "--",
+        "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-O2",
+        "-ffunction-sections",
+        "-mcpu=cortex-a78c+crypto",
+        "-mtp=soft",
+        "-fPIE",
+        "-D__SWITCH__",
+        "-c",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/dispatch_gen_patched.c",
+        "-o",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/dispatch_gen.o"
+      ]
+    },
+    {
+      "name": "build-qemu",
+      "returncode": 0,
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-O2",
+        "-pthread",
+        "-static",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/dispatch_gen.o",
+        "/mnt/v/masseffect/wt-e1-native-compose/scripts/t1761/counter.c",
+        "/tmp/me1-build/t1761/stubs.S",
+        "-o",
+        "/tmp/me1-build/t1761/counter-qemu"
+      ]
+    },
+    {
+      "name": "counter-qemu",
+      "returncode": 0,
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/tmp/me1-build/t1761/counter-qemu"
+      ]
+    },
+    {
+      "name": "build-ubsan",
+      "returncode": 0,
+      "command": [
+        "gcc",
+        "-O2",
+        "-pthread",
+        "-fsanitize=undefined",
+        "-fno-sanitize-recover=all",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/dispatch_gen_patched.c",
+        "/mnt/v/masseffect/wt-e1-native-compose/scripts/t1761/counter.c",
+        "/tmp/me1-build/t1761/stubs.S",
+        "-o",
+        "/tmp/me1-build/t1761/counter-ubsan"
+      ]
+    },
+    {
+      "name": "counter-ubsan",
+      "returncode": 0,
+      "command": [
+        "/tmp/me1-build/t1761/counter-ubsan"
+      ]
+    },
+    {
+      "name": "build-asan",
+      "returncode": 0,
+      "command": [
+        "gcc",
+        "-O2",
+        "-pthread",
+        "-fsanitize=address",
+        "-fno-omit-frame-pointer",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/dispatch_gen_patched.c",
+        "/mnt/v/masseffect/wt-e1-native-compose/scripts/t1761/counter.c",
+        "/tmp/me1-build/t1761/stubs.S",
+        "-o",
+        "/tmp/me1-build/t1761/counter-asan"
+      ]
+    },
+    {
+      "name": "counter-asan",
+      "returncode": 0,
+      "command": [
+        "/tmp/me1-build/t1761/counter-asan"
+      ]
+    },
+    {
+      "name": "build-negative",
+      "returncode": 0,
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-static",
+        "-O2",
+        "-pthread",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/baseline.c",
+        "/mnt/v/masseffect/wt-e1-native-compose/scripts/t1761/counter.c",
+        "/tmp/me1-build/t1761/stubs.S",
+        "-o",
+        "/tmp/me1-build/t1761/negative"
+      ]
+    },
+    {
+      "name": "negative",
+      "returncode": -6,
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/tmp/me1-build/t1761/negative"
+      ]
+    },
+    {
+      "name": "build-cache",
+      "returncode": 0,
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-static",
+        "-no-pie",
+        "-O2",
+        "-DLIFT_INDIRECT_CACHE",
+        "-I/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/cache-adapted.c",
+        "/tmp/me1-build/t1761/cache-fixture.S",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/bare_dispatch_guest.S",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/dispatch_gen.o",
+        "-o",
+        "/tmp/me1-build/t1761/cache"
+      ]
+    },
+    {
+      "name": "cache-register-quota",
+      "returncode": 0,
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/tmp/me1-build/t1761/cache"
+      ]
+    },
+    {
+      "name": "build-routes",
+      "returncode": 0,
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-static",
+        "-no-pie",
+        "-Wl,-Ttext-segment=0x50000000",
+        "-O2",
+        "-pthread",
+        "-DLIFT_INDIRECT_CACHE",
+        "-I/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/routes-adapted.c",
+        "/tmp/me1-build/t1761/routes-fixture.S",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/bare_dispatch_guest.S",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/dispatch_gen.o",
+        "-o",
+        "/tmp/me1-build/t1761/routes"
+      ]
+    },
+    {
+      "name": "routes-stress-OFF-0",
+      "returncode": 0,
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/tmp/me1-build/t1761/routes"
+      ]
+    },
+    {
+      "name": "routes-stress-ON-0",
+      "returncode": 0,
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/tmp/me1-build/t1761/routes",
+        "on"
+      ]
+    },
+    {
+      "name": "routes-stress-OFF-1",
+      "returncode": 0,
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/tmp/me1-build/t1761/routes"
+      ]
+    },
+    {
+      "name": "routes-stress-ON-1",
+      "returncode": 0,
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/tmp/me1-build/t1761/routes",
+        "on"
+      ]
+    },
+    {
+      "name": "routes-stress-OFF-2",
+      "returncode": 0,
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/tmp/me1-build/t1761/routes"
+      ]
+    },
+    {
+      "name": "routes-stress-ON-2",
+      "returncode": 0,
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/tmp/me1-build/t1761/routes",
+        "on"
+      ]
+    },
+    {
+      "name": "routes-stress-OFF-3",
+      "returncode": 0,
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/tmp/me1-build/t1761/routes"
+      ]
+    },
+    {
+      "name": "routes-stress-ON-3",
+      "returncode": 0,
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/tmp/me1-build/t1761/routes",
+        "on"
+      ]
+    },
+    {
+      "name": "routes-stress-OFF-4",
+      "returncode": 0,
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/tmp/me1-build/t1761/routes"
+      ]
+    },
+    {
+      "name": "routes-stress-ON-4",
+      "returncode": 0,
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/tmp/me1-build/t1761/routes",
+        "on"
+      ]
+    }
+  ],
+  "changed_object": "dispatch_gen.o",
+  "hashes": {
+    "reproduce.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "baseline.c": "5bc51de691368406243d3541627469e19cd7a5e1473c3826ddf9dbbec669ea59",
+    "dispatch_gen_patched.c": "05d43782ea4f68e432c517ac3d46060bbd0a4452fcb75313428fb813869aead6",
+    "patch.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "transform.json": "00a8719f264ec76cdf46d482c76734a3a80f32e1e842a006c6478cd33fbef7b7",
+    "compile-receipt.json": "d1ca1f930a9f88173d6cad8f385091c2dc935edbe73fae26402f8fc281be1e95",
+    "compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "build-qemu.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "counter-qemu.log": "5ebea924c808c3c94ffca7f43b812be82b440ee471ca8f1795fa54c2f0879c1a",
+    "build-ubsan.log": "6d10dbc3cc9d61c69a958ce5aed46fcf85135fb8e23799ec7199a425dfdeed8e",
+    "counter-ubsan.log": "5ebea924c808c3c94ffca7f43b812be82b440ee471ca8f1795fa54c2f0879c1a",
+    "build-asan.log": "b89a613f431f6362a7bd96ce9504f96d3421510d59a7e2fc7223fd2bba760687",
+    "counter-asan.log": "5ebea924c808c3c94ffca7f43b812be82b440ee471ca8f1795fa54c2f0879c1a",
+    "build-negative.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "negative.log": "ee40c94f741a474904d3f20da0a4e92075762da6d3e39e8aad8361b3a4eea349",
+    "cache-adapted.c": "437cfb3bb330a0c91580d21d3fae50a7a540ccec2c3f35152c492eb6f5293567",
+    "bare_dispatch_guest.S": "e9d11ce2e4e5afea0ff4834f959768d849be1acc4ffcf75fac51c82d4555ad99",
+    "guest_context_asm.h": "ac0861b220f1fcf1d4c60c723ed8ce542c6c8ce582270d97baaab073c3d103b4",
+    "build-cache.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "cache-register-quota.log": "6538d7e716b70fc3bcb5486448bc00e438cb926c07de5959a69e53d79d160fda",
+    "routes-adapted.c": "6a7f041279df3ffadd0da731f977b9ef4d20fcb33ac98851b6090701b18923ae",
+    "build-routes.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "routes-stress-OFF-0.log": "3e1be33329fee966124d5d2bc65ff734bdfb93b921758ec59aa8ce1cdb51688a",
+    "routes-stress-ON-0.log": "181ad690bd7e925d54c152b7befdffa4dd3a98153a57ecfaca0b0244909a299d",
+    "routes-stress-OFF-1.log": "3e1be33329fee966124d5d2bc65ff734bdfb93b921758ec59aa8ce1cdb51688a",
+    "routes-stress-ON-1.log": "181ad690bd7e925d54c152b7befdffa4dd3a98153a57ecfaca0b0244909a299d",
+    "routes-stress-OFF-2.log": "3e1be33329fee966124d5d2bc65ff734bdfb93b921758ec59aa8ce1cdb51688a",
+    "routes-stress-ON-2.log": "181ad690bd7e925d54c152b7befdffa4dd3a98153a57ecfaca0b0244909a299d",
+    "routes-stress-OFF-3.log": "3e1be33329fee966124d5d2bc65ff734bdfb93b921758ec59aa8ce1cdb51688a",
+    "routes-stress-ON-3.log": "181ad690bd7e925d54c152b7befdffa4dd3a98153a57ecfaca0b0244909a299d",
+    "routes-stress-OFF-4.log": "3e1be33329fee966124d5d2bc65ff734bdfb93b921758ec59aa8ce1cdb51688a",
+    "routes-stress-ON-4.log": "181ad690bd7e925d54c152b7befdffa4dd3a98153a57ecfaca0b0244909a299d",
+    "baseline.o": "c5a5820fd488a85d2e0aaa5819c6c3d60953efc0a4de3bdd0eec2f5d0d079f91",
+    "stubs.S": "c51f95031daff6166eac870b9dacaff44b29e839f42bd2825971a9b6647e6fc5",
+    "cache-fixture.S": "9f9e32b92ba4860d99d37a361085d5d26620f3b93469712a6bbe6465b89e54cc",
+    "routes-fixture.S": "dc2c680cb2161a1bf0f4d4e65301928b47a19ab20e6be253ab72b90a80a20c44",
+    "counter-qemu": "8a2e6a139c6c327bca03d15cc7c87d1900f16387bd5c1d51322b22f6611202ef",
+    "cache": "e8b1d6ba77010f2394973648af39988dccacefc8c5f8e35eddcc95ad4b1426b8",
+    "routes": "736345127f9a901c7dfb6ac30465132a5de733f6ea04cff394989278eec70fc2",
+    "dispatch_gen.o": "1abd3ab3785f41155334bdbfdcd1eecd94b9d8cde71fe7fa348829856c4dc57f"
+  },
+  "limits": [
+    "No physical benefit measured",
+    "QEMU does not certify weak hardware ordering",
+    "Historical generated baseline preserved by hash; original generator input Git provenance incomplete",
+    "Reentry tested in actual lookup callback; complete HLE bridge reentry pending"
+  ]
+}

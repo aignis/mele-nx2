@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "exact_ordered_match": true,
+  "load_count_new": 554,
+  "parent": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/139-no-stack-dmb/139-no-stack-dmb-on133-ME1.map",
+    "sha256": "aff8378f9e4963804f722b50b751dbdb4487a696ca2a3e7f2883fcc07f423c0c",
+    "bytes": 29343641
+  },
+  "against_133": "Inherited exact parent normalization; corpus paths unchanged"
+}
