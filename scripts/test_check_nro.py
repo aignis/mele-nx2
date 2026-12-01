@@ -1165,6 +1165,113 @@ class TestHardenedObjectProvenanceGate(unittest.TestCase):
         self.assertEqual(he["objects"]["guest_context.o"]["source_object_linkage"], "NOT_PROVEN")
         self.assertEqual({m["object"] for m in he["missing_items"]}, {"lift_session.o", "guest_context.o"})
 
+    def test_diagnostic_partial_coverage_allows_delivery_without_global_pass(self):
+        obj1, rec1, r1 = self._compile_direct()
+        inherited_obj = os.path.join(self.build_dir, "lift_session.o")
+        with open(inherited_obj, "wb") as f:
+            f.write(b"INHERITED_PREBUILT_OBJECT_T1660")
+        inh_sha = check_nro._sha256_file(inherited_obj)
+
+        nro_path = os.path.join(self.build_dir, "diag-cand.nro")
+        with open(nro_path, "wb") as f:
+            f.write(build_nro())
+
+        manifest = self._write_manifest({
+            "schema_version": "2.0",
+            "delivery_mode": "diagnostic",
+            "visible_self_check": True,
+            "repo": self.repo,
+            "linked_objects": {
+                "direct.o": {"path": obj1, "selected_sha256": r1["object"]["sha256"]},
+                "lift_session.o": {"path": inherited_obj, "selected_sha256": inh_sha},
+            },
+            "objects": {
+                "direct.o": {"kind": "new", "compile_receipt": rec1},
+                "lift_session.o": {"kind": "inherited", "expected_sha256": inh_sha},
+            },
+        }, "manifest-diag-ok.json")
+
+        out_json = os.path.join(self.build_dir, "diag-ok.json")
+        rc = check_nro.main([nro_path, "--provenance-manifest", manifest, "--json-out", out_json])
+        self.assertEqual(rc, 0)
+        rep = self._read_json(out_json)
+        self.assertEqual(rep["global_result"], "PARTIAL_DIAGNOSTIC")
+        self.assertTrue(rep["delivery_allowed"])
+        pm = rep["provenance_manifest"]
+        self.assertEqual(pm["global_verdict"], "PARTIAL_DIAGNOSTIC")
+        self.assertTrue(pm["delivery_allowed"])
+        self.assertEqual(pm["objects"]["lift_session.o"]["source_object_linkage"], "NOT_PROVEN")
+        self.assertEqual(pm["objects"]["lift_session.o"]["classification"], "conservado por hash, sin acreditar")
+        self.assertEqual([x["object"] for x in pm["inherited_unproven_objects"]], ["lift_session.o"])
+        self.assertEqual([m["object"] for m in pm["missing_items"]], ["lift_session.o"])
+
+    def test_diagnostic_mode_blocks_without_self_check_or_on_failures(self):
+        obj1, rec1, r1 = self._compile_direct()
+        inherited_obj = os.path.join(self.build_dir, "lift_session.o")
+        with open(inherited_obj, "wb") as f:
+            f.write(b"INHERITED_PREBUILT_OBJECT_T1660")
+        inh_sha = check_nro._sha256_file(inherited_obj)
+
+        # 1. Missing visible_self_check -> blocks diagnostic delivery (FAIL, exit 1)
+        m_no_sc = self._write_manifest({
+            "schema_version": "2.0",
+            "delivery_mode": "diagnostic",
+            "visible_self_check": False,
+            "repo": self.repo,
+            "linked_objects": {
+                "direct.o": {"path": obj1, "selected_sha256": r1["object"]["sha256"]},
+                "lift_session.o": {"path": inherited_obj, "selected_sha256": inh_sha},
+            },
+            "objects": {
+                "direct.o": {"kind": "new", "compile_receipt": rec1},
+                "lift_session.o": {"kind": "inherited", "expected_sha256": inh_sha},
+            },
+        }, "manifest-diag-nosc.json")
+        self.assertEqual(check_nro.main(["--provenance-manifest", m_no_sc]), 1)
+        # Same manifest with --visible-self-check on CLI -> allowed (PARTIAL_DIAGNOSTIC, exit 0)
+        self.assertEqual(check_nro.main(["--provenance-manifest", m_no_sc, "--visible-self-check"]), 0)
+
+        # 2. Uncovered linked object (not explicitly listed as inherited) -> blocks (exit 1)
+        m_uncov = self._write_manifest({
+            "schema_version": "2.0",
+            "delivery_mode": "diagnostic",
+            "visible_self_check": True,
+            "repo": self.repo,
+            "linked_objects": {
+                "direct.o": {"path": obj1, "selected_sha256": r1["object"]["sha256"]},
+                "lift_session.o": {"path": inherited_obj, "selected_sha256": inh_sha},
+                "hidden.o": {"path": inherited_obj, "selected_sha256": inh_sha},
+            },
+            "objects": {
+                "direct.o": {"kind": "new", "compile_receipt": rec1},
+                "lift_session.o": {"kind": "inherited", "expected_sha256": inh_sha},
+            },
+        }, "manifest-diag-uncov.json")
+        self.assertEqual(check_nro.main(["--provenance-manifest", m_uncov]), 1)
+
+        # 3. Inherited object hash mismatch -> blocks (exit 1)
+        m_bad_inh = self._write_manifest({
+            "schema_version": "2.0",
+            "delivery_mode": "diagnostic",
+            "visible_self_check": True,
+            "repo": self.repo,
+            "linked_objects": {
+                "direct.o": {"path": obj1, "selected_sha256": r1["object"]["sha256"]},
+                "lift_session.o": {"path": inherited_obj, "selected_sha256": inh_sha},
+            },
+            "objects": {
+                "direct.o": {"kind": "new", "compile_receipt": rec1},
+                "lift_session.o": {"kind": "inherited", "expected_sha256": "f" * 64},
+            },
+        }, "manifest-diag-badinh.json")
+        self.assertEqual(check_nro.main(["--provenance-manifest", m_bad_inh]), 1)
+
+        # 4. Failing NRO gate combined with diagnostic partial provenance -> blocks (exit 1)
+        bad_nro = os.path.join(self.build_dir, "bad-switch1.nro")
+        with open(bad_nro, "wb") as f:
+            f.write(build_nro(ounce=False))
+        self.assertEqual(check_nro.main([bad_nro, "--provenance-manifest", m_no_sc, "--visible-self-check"]), 1)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

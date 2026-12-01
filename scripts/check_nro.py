@@ -1445,16 +1445,28 @@ def verify_compile_receipt(
     }
 
 
-def check_object_provenance(manifest_path, default_repo=None, require_disk_sources=True):
-    """Hardened link-wide source->object provenance gate (T1658).
+def check_object_provenance(
+    manifest_path,
+    default_repo=None,
+    require_disk_sources=True,
+    diagnostic_delivery=False,
+    visible_self_check=None,
+):
+    """Hardened link-wide source->object provenance gate (T1658 / T1660).
 
     Distinguishes source<->blob equality from source->object linkage.
     Inherited hash-only objects never credit source->object linkage.
     Incomplete coverage prevents global PASS and enumerates every missing item.
+    In diagnostic mode (T1660, for corrected profiler / new probe), explicit
+    inherited objects labeled 'conservados por hash, sin acreditar' with intact
+    hashes prevent global PASS (PARTIAL_DIAGNOSTIC) but do not block diagnostic
+    delivery when all new/changed receipts, other gates and visible self-check
+    pass.
     Returns (findings, report_dict).
     """
     findings = []
     missing_items = []
+    inherited_unproven = []
     git_cache = {}
 
     try:
@@ -1463,18 +1475,21 @@ def check_object_provenance(manifest_path, default_repo=None, require_disk_sourc
     except (OSError, json.JSONDecodeError) as exc:
         msg = "%s: cannot load provenance manifest (%s)" % (manifest_path, exc)
         findings.append(_fail("provenance-gate", msg))
-        return findings, {"global_verdict": "FAIL", "missing_items": [msg], "objects": {}}
+        return findings, {"global_verdict": "FAIL", "delivery_allowed": False, "missing_items": [msg], "objects": {}}
 
     if not isinstance(manifest, dict):
         msg = "%s: provenance manifest root must be a JSON object" % manifest_path
         findings.append(_fail("provenance-gate", msg))
-        return findings, {"global_verdict": "FAIL", "missing_items": [msg], "objects": {}}
+        return findings, {"global_verdict": "FAIL", "delivery_allowed": False, "missing_items": [msg], "objects": {}}
 
     # Reject plain v1 hash lists ("files": {...}) that lack compile-generated receipts.
     if "files" in manifest and "linked_objects" not in manifest:
         msg = "%s: plain source/hash list ('files') does not prove source->object linkage; compile-generated receipts and linked_objects are required" % manifest_path
         findings.append(_fail("provenance-gate", msg))
-        return findings, {"global_verdict": "FAIL", "missing_items": [msg], "objects": {}}
+        return findings, {"global_verdict": "FAIL", "delivery_allowed": False, "missing_items": [msg], "objects": {}}
+
+    delivery_mode = "diagnostic" if (diagnostic_delivery or manifest.get("delivery_mode") == "diagnostic") else "strict"
+    self_check_ok = bool(visible_self_check) if visible_self_check is not None else bool(manifest.get("visible_self_check"))
 
     linked_objects = manifest.get("linked_objects")
     objects_spec = manifest.get("objects")
@@ -1483,11 +1498,11 @@ def check_object_provenance(manifest_path, default_repo=None, require_disk_sourc
     if not isinstance(linked_objects, dict) or not linked_objects:
         msg = "%s: manifest must contain non-empty 'linked_objects' mapping every object selected at link time" % manifest_path
         findings.append(_fail("provenance-gate", msg))
-        return findings, {"global_verdict": "FAIL", "missing_items": [msg], "objects": {}}
+        return findings, {"global_verdict": "FAIL", "delivery_allowed": False, "missing_items": [msg], "objects": {}}
     if not isinstance(objects_spec, dict):
         msg = "%s: manifest must contain 'objects' provenance entries" % manifest_path
         findings.append(_fail("provenance-gate", msg))
-        return findings, {"global_verdict": "FAIL", "missing_items": [msg], "objects": {}}
+        return findings, {"global_verdict": "FAIL", "delivery_allowed": False, "missing_items": [msg], "objects": {}}
 
     manifest_dir = os.path.dirname(os.path.abspath(manifest_path))
     obj_reports = {}
@@ -1496,6 +1511,7 @@ def check_object_provenance(manifest_path, default_repo=None, require_disk_sourc
         "new_proven": 0,
         "new_failed": 0,
         "inherited_hash_only": 0,
+        "inherited_hash_failed": 0,
         "uncovered": 0,
     }
 
@@ -1586,23 +1602,37 @@ def check_object_provenance(manifest_path, default_repo=None, require_disk_sourc
                     findings.append(_pass("source-blob", "%s: historical source<->blob equality matched (does NOT prove source->object linkage)" % obj_name))
 
             if hash_preserved:
-                findings.append(_pass("inherited-hash", "%s: inherited object hash preserved (%s)" % (obj_name, sel_sha[:12])))
+                findings.append(_pass("inherited-hash", "%s: conservado por hash, sin acreditar (%s)" % (obj_name, sel_sha[:12])))
             else:
-                findings.append(_fail("inherited-hash", "%s: inherited object hash mismatch (selected=%r expected=%r)" % (obj_name, sel_sha, exp_sha)))
+                counts["inherited_hash_failed"] += 1
+                h_msg = "%s: inherited object hash mismatch (selected=%r expected=%r)" % (obj_name, sel_sha, exp_sha)
+                findings.append(_fail("inherited-hash", h_msg))
+                missing_items.append({"object": obj_name, "reason": "inherited_hash_mismatch", "detail": h_msg})
 
             reason_msg = (
-                "%s: inherited object preserved by hash only; source->object linkage NOT_PROVEN "
+                "%s: conservado por hash, sin acreditar; source->object linkage NOT_PROVEN "
                 "(compile-generated receipt missing; blocks global PASS)" % obj_name
             )
-            findings.append(_fail("object-linkage", reason_msg))
+            if delivery_mode == "diagnostic" and hash_preserved:
+                findings.append(_skip("object-linkage", reason_msg + " [diagnostic exception]"))
+            else:
+                findings.append(_fail("object-linkage", reason_msg))
             missing_items.append({
                 "object": obj_name,
                 "reason": "inherited_hash_only_no_linkage",
+                "classification": "conservado por hash, sin acreditar",
                 "detail": reason_msg,
+            })
+            inherited_unproven.append({
+                "object": obj_name,
+                "selected_object_sha256": sel_sha,
+                "object_hash_preserved": "PASS" if hash_preserved else "FAIL",
+                "classification": "conservado por hash, sin acreditar",
             })
             obj_reports[obj_name] = {
                 "object": obj_name,
                 "kind": "inherited",
+                "classification": "conservado por hash, sin acreditar",
                 "selected_object_sha256": sel_sha,
                 "expected_object_sha256": exp_sha,
                 "object_hash_preserved": "PASS" if hash_preserved else "FAIL",
@@ -1618,32 +1648,68 @@ def check_object_provenance(manifest_path, default_repo=None, require_disk_sourc
             missing_items.append({"object": obj_name, "reason": "invalid_kind", "detail": msg})
             counts["uncovered"] += 1
 
+    if delivery_mode == "diagnostic":
+        if self_check_ok:
+            findings.append(_pass("self-check", "diagnostic visible self-check declared (visible_self_check=true)"))
+        else:
+            sc_msg = "diagnostic delivery requires visible_self_check=true (--visible-self-check)"
+            findings.append(_fail("self-check", sc_msg))
+            missing_items.append({"object": "<delivery>", "reason": "missing_visible_self_check", "detail": sc_msg})
+
     global_pass = (
         counts["total_linked"] > 0
         and counts["new_proven"] == counts["total_linked"]
         and counts["new_failed"] == 0
         and counts["inherited_hash_only"] == 0
+        and counts["inherited_hash_failed"] == 0
         and counts["uncovered"] == 0
         and not missing_items
     )
+    diagnostic_partial_allowed = (
+        not global_pass
+        and delivery_mode == "diagnostic"
+        and counts["total_linked"] > 0
+        and counts["new_failed"] == 0
+        and counts["inherited_hash_failed"] == 0
+        and counts["uncovered"] == 0
+        and counts["inherited_hash_only"] > 0
+        and self_check_ok
+    )
+
     if global_pass:
+        global_verdict = "PASS"
+        delivery_allowed = True
         findings.append(_pass(
             "coverage",
             "100%% link coverage proven (%d/%d objects with compile-generated source->object linkage)"
             % (counts["new_proven"], counts["total_linked"]),
         ))
+    elif diagnostic_partial_allowed:
+        global_verdict = "PARTIAL_DIAGNOSTIC"
+        delivery_allowed = True
+        findings.append(_skip(
+            "coverage",
+            "partial coverage (%d/%d new proven, %d inherited 'conservados por hash, sin acreditar'): global PASS blocked, diagnostic delivery allowed (T1660)"
+            % (counts["new_proven"], counts["total_linked"], counts["inherited_hash_only"]),
+        ))
     else:
+        global_verdict = "FAIL"
+        delivery_allowed = False
         findings.append(_fail(
             "coverage",
-            "incomplete source->object linkage (%d/%d proven; new_failed=%d inherited_hash_only=%d uncovered=%d)"
-            % (counts["new_proven"], counts["total_linked"], counts["new_failed"], counts["inherited_hash_only"], counts["uncovered"]),
+            "incomplete source->object linkage (%d/%d proven; new_failed=%d inherited_hash_only=%d inherited_hash_failed=%d uncovered=%d)"
+            % (counts["new_proven"], counts["total_linked"], counts["new_failed"], counts["inherited_hash_only"], counts["inherited_hash_failed"], counts["uncovered"]),
         ))
 
     report = {
         "schema_version": RECEIPT_SCHEMA_VERSION,
         "manifest_path": manifest_path,
-        "global_verdict": "PASS" if global_pass else "FAIL",
+        "delivery_mode": delivery_mode,
+        "visible_self_check": self_check_ok,
+        "global_verdict": global_verdict,
+        "delivery_allowed": delivery_allowed,
         "coverage": counts,
+        "inherited_unproven_objects": inherited_unproven,
         "objects": obj_reports,
         "missing_items": missing_items,
     }
@@ -1779,6 +1845,8 @@ def main(argv=None):
     ap.add_argument("--source-map", action="append", default=[], help="repeatable GIT_PATH=LOCAL_PATH source<->blob verification pair")
     ap.add_argument("--source-manifest", help="JSON manifest with commit and files {git_path: local_path} (source<->blob only)")
     ap.add_argument("--provenance-manifest", help="hardened v2 JSON manifest verifying compile-generated source->object linkage and link coverage")
+    ap.add_argument("--diagnostic-delivery", action="store_true", help="allow diagnostic delivery (T1660) with partial coverage if all new/changed receipts, other gates and visible self-check pass; never declares global PASS")
+    ap.add_argument("--visible-self-check", action="store_true", help="declare that visible and functional self-check passed (used with --diagnostic-delivery)")
     ap.add_argument("--compile-receipt", action="append", default=[], help="repeatable compile-generated receipt JSON to verify directly")
     ap.add_argument("--link-selection", action="append", default=[], help="repeatable OBJECT_NAME=SHA256 selected at link time (used with --compile-receipt)")
     ap.add_argument("--historical-effective-sources", help="evaluate historical effective-sources.json without declaring PASS")
@@ -1791,6 +1859,7 @@ def main(argv=None):
         ap.error("provide at least one .nro/.elf/.a file, --source-commit/--source-manifest, or --provenance-manifest/--compile-receipt/--historical-effective-sources")
 
     any_fail = False
+    partial_diagnostic = False
     json_report = {}
 
     for path in args.files:
@@ -1847,12 +1916,21 @@ def main(argv=None):
 
     if args.provenance_manifest:
         print("== source->object provenance gate (%s) ==" % args.provenance_manifest)
-        findings, rep = check_object_provenance(args.provenance_manifest, default_repo=args.source_repo)
+        findings, rep = check_object_provenance(
+            args.provenance_manifest,
+            default_repo=args.source_repo,
+            diagnostic_delivery=args.diagnostic_delivery,
+            visible_self_check=(True if args.visible_self_check else None),
+        )
         json_report["provenance_manifest"] = rep
         for f in findings:
             print("  %-4s  %-17s  %s" % (f.verdict, f.name, f.detail))
             if f.verdict == "FAIL":
                 any_fail = True
+        if rep.get("global_verdict") == "PARTIAL_DIAGNOSTIC" and rep.get("delivery_allowed"):
+            partial_diagnostic = True
+        elif not rep.get("delivery_allowed", False):
+            any_fail = True
         print()
 
     if args.compile_receipt:
@@ -1902,7 +1980,21 @@ def main(argv=None):
                 any_fail = True
         print()
 
-    json_report["global_result"] = "FAIL" if any_fail else "PASS"
+    if any_fail:
+        final_result = "FAIL"
+        delivery_allowed = False
+        rc = 1
+    elif partial_diagnostic:
+        final_result = "PARTIAL_DIAGNOSTIC"
+        delivery_allowed = True
+        rc = 0
+    else:
+        final_result = "PASS"
+        delivery_allowed = True
+        rc = 0
+
+    json_report["global_result"] = final_result
+    json_report["delivery_allowed"] = delivery_allowed
     if args.json_out:
         out_dir = os.path.dirname(os.path.abspath(args.json_out))
         if out_dir:
@@ -1911,8 +2003,11 @@ def main(argv=None):
             json.dump(json_report, jf, indent=2, ensure_ascii=True)
             jf.write("\n")
 
-    print("RESULT: %s" % ("FAIL" if any_fail else "PASS"))
-    return 1 if any_fail else 0
+    if final_result == "PARTIAL_DIAGNOSTIC":
+        print("RESULT: PARTIAL_DIAGNOSTIC (global PASS blocked; diagnostic delivery allowed)")
+    else:
+        print("RESULT: %s" % final_result)
+    return rc
 
 
 if __name__ == "__main__":
