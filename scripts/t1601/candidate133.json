@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "task": "T1615 (ISA completa del 133)",
+  "candidate_dir": "/mnt/v/masseffect/me1-sw2/out/133-savedata-names-prepared",
+  "output_dir": "/mnt/v/masseffect/me1-sw2/out/133-savedata-names-isa",
+  "expected_nro_sha256": "bdb64be6207ab7fb2566762072c8681e94cf1369e59353343dfcb673aa6d5bbe",
+  "composition_commit": "397a90ed6231fc7f7e61787ab247d828ce6d0403",
+  "composition_worktree": "/home/icasula/e2-t1582-compose133",
+  "elf_name": "133-savedata-names-ME1-nx2.elf",
+  "nro_name": "133-savedata-names-ME1.nro",
+  "map_name": "133-savedata-names-ME1.map",
+  "unwinder_dir": "/mnt/v/masseffect/me1-sw2/out/t1417-unwinder-nosve"
+}
