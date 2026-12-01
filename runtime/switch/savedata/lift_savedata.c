@@ -39,7 +39,7 @@ static int dialog_new_item;
 #ifndef __SWITCH__
 static int mount_fd=-1,system_fd=-1;
 #endif
-struct Handle {int fd,used,write;};
+struct Handle {int fd,used,write;uint64_t mount_id,descriptor;};
 static struct Handle handles[64];
 #define HANDLE_BASE 0x145800
 static int valid(uint64_t s,uint64_t p,uint64_t z){return p && p<s && z<=s-p;}
@@ -52,7 +52,8 @@ static int text(uint8_t*g,uint64_t s,uint64_t p,char*out,size_t cap){
 /* T1620: host-only session sink; never route telemetry through guest I/O. */
 extern void lift_session_log_line(const char*) __attribute__((weak));
 static char handle_identity[64][529];
-static unsigned long long trace_sequence,trace_mount;
+static unsigned long long trace_sequence,trace_request,trace_active_mount,trace_event_mount;
+static uint64_t trace_descriptor;
 static void trace_name(uint8_t*g,uint64_t size,uint64_t ptr,char out[529]){
  size_t k=0;static const char hex[]="0123456789abcdef";
  for(unsigned i=0;i<128;i++){
@@ -65,8 +66,8 @@ static void trace_name(uint8_t*g,uint64_t size,uint64_t ptr,char out[529]){
 }
 static void trace_event(const char*op,const char*identity,uint64_t requested,uint64_t rc,uint64_t effective,int known){
  int saved=errno;char line[960];
- snprintf(line,sizeof line,"SAVE seq=%llu mount=%llu op=%s identity=\"%s\" requested=%llu rc=0x%llx effective=%llu known=%d errno=%d",
- ++trace_sequence,trace_mount,op,identity,(unsigned long long)requested,(unsigned long long)rc,(unsigned long long)effective,known,saved);
+ snprintf(line,sizeof line,"SAVE seq=%llu request_id=%llu mount_id=%llu descriptor=%llu op=%s identity=\"%s\" requested=%llu rc=0x%llx effective=%llu known=%d errno=%d",
+ ++trace_sequence,trace_request,trace_event_mount,(unsigned long long)trace_descriptor,op,identity,(unsigned long long)requested,(unsigned long long)rc,(unsigned long long)effective,known,saved);
  if(lift_session_log_line)lift_session_log_line(line);errno=saved;
 }
 static int component(const char*p){size_t z=strlen(p);if(!z || z>31 || !strcmp(p,".") || !strcmp(p,".."))return 0;for(;*p;p++)if(!((*p>='a'&&*p<='z')||(*p>='A'&&*p<='Z')||(*p>='0'&&*p<='9')||*p=='_'||*p=='-'||*p=='.'))return 0;return 1;}
@@ -167,7 +168,7 @@ static int atomic_system_write(const char*name,const uint8_t*data,size_t length)
  if(!error&&renameat(system_fd,temp,system_fd,name))error=errno;
  if(error)unlinkat(system_fd,temp,0);
 #endif
- trace_event("system-publish",name,length,error?(uint64_t)-1:0,done,1);if(error){errno=error;return -1;}if(!strcmp(name,"param.sfo"))metadata_mtime=saved_mtime;return 0;
+ {int outer_errno=errno;errno=error;trace_event("system-publish",name,length,error?(uint64_t)-1:0,done,1);errno=outer_errno;}if(error){errno=error;return -1;}if(!strcmp(name,"param.sfo"))metadata_mtime=saved_mtime;return 0;
 }
 static int marker_exists(void){
 #ifdef __SWITCH__
@@ -248,7 +249,7 @@ static uint64_t mount_save(uint8_t*g,uint64_t s,uint64_t in,uint64_t out,int v2)
 #ifndef __SWITCH__
  mount_fd=open(dest,O_RDONLY|O_DIRECTORY|O_NOFOLLOW);if(mount_fd<0)return sd_error();
 #endif
- strcpy(mount_path,dest);uint32_t error=0;
+ strcpy(mount_path,dest);trace_event_mount=trace_request;uint32_t error=0;
  if(system_dir()){error=sd_error();goto failed;}
 #ifdef __SWITCH__
  {char icon[1024];snprintf(icon,sizeof icon,"%s/sce_sys/icon0.png",mount_path);
@@ -458,7 +459,7 @@ static int dispatch(const char*n,const uint64_t*a,uint8_t*g,uint64_t s,uint64_t*
   for(int i=0;i<64;i++)if(!handles[i].used){index=i;break;}if(index<0){*r=0x80020018;return 1;}
   int fd=saved_open(p,native);if(fd<0){*r=kernel_error();return 1;}
   trace_name(g,s,x,handle_identity[index]);
-  handles[index]=(struct Handle){fd,1,(native&(O_WRONLY|O_RDWR))!=0};*r=HANDLE_BASE+index;return 1;
+  handles[index]=(struct Handle){fd,1,(native&(O_WRONLY|O_RDWR))!=0,trace_active_mount,HANDLE_BASE+index};*r=HANDLE_BASE+index;return 1;
  }
  if(x<HANDLE_BASE||x>=HANDLE_BASE+64)return 0;index=x-HANDLE_BASE;
  struct Handle *v=&handles[index];if(!v->used){errno=EBADF;*r=kernel_error();return 1;}
@@ -478,7 +479,9 @@ int lift_savedata_hle(const char*n,const uint64_t*a,uint8_t*g,uint64_t s,uint64_
  int saved_errno=errno;char identity[529]="<unavailable>";uint64_t requested=0;int mode_known=0;
  int mount=EQ("sceSaveDataMount")||EQ("sceSaveDataMount2"),search=EQ("sceSaveDataDirNameSearch");
  int index=a[5]>=HANDLE_BASE&&a[5]<HANDLE_BASE+64?(int)(a[5]-HANDLE_BASE):-1;
- if(mount){++trace_mount;int v2=EQ("sceSaveDataMount2");uint64_t x=a[5];
+ ++trace_request;trace_event_mount=trace_active_mount;trace_descriptor=0;
+ if(index>=0&&!strncmp(n,"sceKernel",9)&&!EQ("sceKernelOpen")){trace_event_mount=handles[index].mount_id;trace_descriptor=handles[index].descriptor;}
+ if(mount){int v2=EQ("sceSaveDataMount2");uint64_t x=a[5];
   if(valid(s,x,v2?64:80)){trace_name(g,s,u64(g+x+(v2?8:16)),identity);requested=u32(g+x+(v2?24:40));mode_known=1;}
  }else if(search){if(valid(s,a[5],64)){uint64_t ptr=u64(g+a[5]+16);if(ptr)trace_name(g,s,ptr,identity);else strcpy(identity,"<all>");}}
  else if(EQ("sceSaveDataSetParam")){requested=a[2];strcpy(identity,"param.sfo");}
@@ -488,9 +491,11 @@ int lift_savedata_hle(const char*n,const uint64_t*a,uint8_t*g,uint64_t s,uint64_
  errno=saved_errno;if(mount)trace_event("mount-request",identity,requested,0,0,mode_known);
  int handled=dispatch(n,a,g,s,r);saved_errno=errno;
  if(handled){
-  if(mount)trace_event(n,identity,requested,*r,0,mode_known);
+  if(mount){if(!*r)trace_active_mount=trace_request;trace_event_mount=trace_active_mount;trace_event(n,identity,requested,*r,0,mode_known);}
+  else if(EQ("sceSaveDataUmount")){trace_event(n,identity,requested,*r,0,0);if(!*r)trace_active_mount=0;}
   else if(search){int ok=!*r&&valid(s,a[4],56);trace_event(n,identity,ok?u32(g+a[4]+20):0,*r,ok?u32(g+a[4]):0,ok);}
   else if(EQ("sceKernelOpen")||index>=0){int ok=(*r>>31)==0;
+   if(EQ("sceKernelOpen")&&*r>=HANDLE_BASE&&*r<HANDLE_BASE+64){struct Handle*h=&handles[*r-HANDLE_BASE];trace_event_mount=h->mount_id;trace_descriptor=h->descriptor;}
    trace_event(n,identity,requested,*r,EQ("sceKernelWrite")&&ok?*r:0,1);}
   else if(!strncmp(n,"sceSaveData",11))trace_event(n,identity,requested,*r,0,0);
  }
