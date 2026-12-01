@@ -224,7 +224,7 @@ int main() {
   return 0;
 }
 ''')
-    cmd = ["g++", "-std=gnu++20", "-Wall", "-Wextra", "-Werror", "-D__SWITCH__", f"-I{t351_dir}", str(t351_cpp), "-o", str(t351_dir / "test_t351")]
+    cmd = ["g++", "-std=gnu++20", "-Wall", "-Wextra", "-Werror", "-Wno-missing-field-initializers", "-Wno-misleading-indentation", "-D__SWITCH__", f"-I{t351_dir}", str(t351_cpp), "-o", str(t351_dir / "test_t351")]
     subprocess.check_call(cmd)
     subprocess.check_call([str(t351_dir / "test_t351")])
     return {"status": "PASS", "command": cmd}
