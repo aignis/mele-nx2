@@ -23,7 +23,7 @@ assert set(i['changed_runtime'])=={'lift_savedata.o','psf.o'}
 assert {n:h for n,h in i['runtime'].items() if n not in i['changed_runtime']}=={n:h for n,h in base['runtime'].items() if n not in i['changed_runtime']}
 for key in ('ELF','NRO'):assert sha(O/i[key]['name'])==i[key]['sha256']
 assert sha(O/'binary/converted.nro')==i['NRO']['sha256']
-original=R/'runtime/switch/build-131-work-ME1/131-work-ME1.elf'
+original=R/'runtime/switch/131-work-ME1.elf'
 shutil.copy2(original,O/(T+'.elf'))
 header=(O/(T+'.nro')).read_bytes()[0x40:0x60];note=elf_id(O/(T+'-nx2.elf'));assert note==elf_id(O/(T+'.elf')) and header==note.ljust(32,b'\0')
 actual=header[:16].hex();assert actual!=base['build_id'] and any(header)
