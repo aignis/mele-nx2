@@ -66,7 +66,7 @@ def main():
 def finish(objects,b,cr,pr):
  assert objects=={x.name:sha(x) for x in BUILD.glob('*.o')},'objects changed/recompiled'
  for src in (SW/(T+'.nro'),SW/(T+'.elf'),BUILD/(T+'-nx2.elf'),BUILD/(T+'.map')):shutil.copy2(src,O/src.name)
- with (O/'validate_link.json').open('w') as f:subprocess.run(['python3',str(C/'tests/validate_link.py'),str(O/(T+'.elf')),str(C)],stdout=f,check=True)
+ with (O/'validate_link.json').open('w') as f:subprocess.run(['python3',str(R/'scripts/t1554/validate_link.py'),str(O/(T+'.elf')),str(C)],stdout=f,check=True)
  with (O/'check_nro.log').open('w') as f:subprocess.run(['python3',str(R/'scripts/check_nro.py'),str(O/(T+'.nro')),str(O/(T+'-nx2.elf'))],stdout=f,stderr=subprocess.STDOUT,check=True)
  subprocess.run(['/opt/devkitpro/tools/bin/elf2nro',str(O/(T+'-nx2.elf')),str(O/'binary/converted.nro'),'--nacp='+str(SW/(T+'.nacp'))],check=True)
  assert sha(O/'binary/converted.nro')==sha(O/(T+'.nro'))
