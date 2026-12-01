@@ -10,6 +10,9 @@ for p in paths:
  batch.stdin.write((commit+':'+p+'\n').encode());batch.stdin.flush();head=batch.stdout.readline().decode().split();assert head[1]=='blob',p
  data=batch.stdout.read(int(head[2]));assert batch.stdout.read(1)==b'\n';cache[p]=(head[0],hashlib.sha256(data).hexdigest())
 batch.stdin.close();batch.wait()
+for j in jobs:
+ for gp,lp in [(j['source_git'],j['source'])]+j['headers']:
+  assert hashlib.sha256(Path(lp).read_bytes()).hexdigest()==cache[gp][1],lp
 wrapper._git_blob_info=lambda repo,c,p:cache[p] if c==commit else (_ for _ in ()).throw(ValueError('commit mismatch'))
 for j in jobs:
  v=j['variant'];n=j['name'];dst=o/v;dst.mkdir(exist_ok=True)
