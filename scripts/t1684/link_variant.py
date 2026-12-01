@@ -14,6 +14,7 @@ def members(p):
  names=run([AR,'t',p],text=True).splitlines();assert len(names)==len(set(names))
  return {n:hashlib.sha256(run([AR,'p',p,n])).hexdigest() for n in names}
 def path(s):
+ s=s.replace(chr(92),'/')
  if s.startswith('V:'):return pathlib.Path('/mnt/v'+s[2:].replace('\\','/'))
  return pathlib.Path(s) if s.startswith('/') else R/s
 v=sys.argv[1];out=P/v;r=read(out/'composition-recipe.json');tmp=pathlib.Path(r['temporary_dir']);target=r['target']
@@ -24,9 +25,16 @@ receipts={n:path(p) for n,p in [s.split('=',1) for s in sys.argv[2:]]}
 expected={*r['changed_runtime'],r['changed_archive_member']};assert set(receipts)==expected
 new={}
 for n,recpath in receipts.items():
- rec=read(recpath);obj=path(rec['object']['path']);assert sha(obj)==rec['object']['sha256']
+ rec=read(recpath)
+ promoted=[x for x in e['objects'] if pathlib.PureWindowsPath(x['compile_receipt']).name==recpath.name];assert len(promoted)==1
+ obj=path(promoted[0]['path']);assert sha(obj)==rec['object']['sha256']
+ matches=[x for x in e['objects'] if pathlib.PureWindowsPath(x['compile_receipt']).name==recpath.name]
+ assert len(matches)==1 and matches[0]['sha256']==sha(obj) and matches[0]['receipt_sha256']==sha(recpath)
+ assert any(src.get('commit')==e['source_commit'] for src in rec.get('sources',[]))
  new[n]=dict(path=str(obj),sha256=sha(obj),receipt=str(recpath),receipt_sha256=sha(recpath))
- cmd=['python3',str(GATE),'--compile-receipt',str(recpath),'--link-selection',rec['object']['name']+'='+sha(obj),'--json-out',str(out/(n+'.receipt-check.json'))]
+ subset=dict(schema_version='2.0',linked_objects={n:dict(path=str(obj),selected_sha256=sha(obj))},objects={n:dict(kind='new',compile_receipt=str(recpath))})
+ write(out/(n+'.receipt-selection.json'),subset)
+ cmd=['python3',str(GATE),'--provenance-manifest',str(out/(n+'.receipt-selection.json')),'--json-out',str(out/(n+'.receipt-check.json'))]
  with (out/(n+'.receipt-check.log')).open('w') as f:subprocess.run(cmd,stdout=f,stderr=subprocess.STDOUT,check=True)
 for n in r['changed_runtime']:shutil.copyfile(new[n]['path'],tmp/n)
 original=pathlib.Path(r['changed_archive']);archive=tmp/original.name;shutil.copyfile(original,archive)
