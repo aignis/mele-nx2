@@ -1,0 +1,10 @@
+{
+  "task": "T1743",
+  "status": "header_implementation_pending",
+  "ready": false,
+  "interface": "compose-recipe.json",
+  "base": "133",
+  "restore": "Use exact reference archive from renderer-diagnostics-recipe.json",
+  "runtime_ui_driver_changes": false,
+  "ftp": false
+}

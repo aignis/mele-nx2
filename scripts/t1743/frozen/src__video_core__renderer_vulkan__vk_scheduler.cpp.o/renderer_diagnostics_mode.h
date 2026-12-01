@@ -1,0 +1,4 @@
+#pragma once
+#ifndef ME1_RENDERER_DIAGNOSTICS_OFF
+#define ME1_RENDERER_DIAGNOSTICS_OFF 0
+#endif
