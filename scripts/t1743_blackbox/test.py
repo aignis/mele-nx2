@@ -24,15 +24,15 @@ for name,filename,before,after in [('drop-vulkan','commands116.h','cb.fillBuffer
 # unmodified abort-chain source and original allocation interceptor body.
 spec=importlib.util.spec_from_file_location('reader',D/'read_blackbox.py');m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);read=m.read;read_session=m.read_session
 original=(S/'scripts/t1743/tests/suite/run.py').read_text();checks=original[original.index(" for mode in ['normal'"):original.index(' # Record truncation boundaries')];checks='\n'.join(line[1:] if line.startswith(' ') else line for line in checks.splitlines())
-functional_results=results.copy();fatal_results=[]
+functional_results=results.copy();fatal_results=[];fatal_output=W/('fatal-output-'+str(time.time_ns()));fatal_output.mkdir()
 for architecture,compiler,flags,prefix in [('host','g++',[],[]),('qemu','clang++-19',cross,['qemu-aarch64-static'])]:
  runtime_object=W/('runtime-'+architecture+'.o');cc='gcc' if architecture=='host' else 'clang-19';cflags=[] if architecture=='host' else ['--target=aarch64-linux-gnu','--gcc-toolchain=/usr'];run([cc,*cflags,'-D__SWITCH__','-ffunction-sections','-fdata-sections','-I'+str(D),'-c',str(D/'lift_log_paths.c'),'-o',str(runtime_object)],architecture+'-runtime-build')
  for quiet in (0,1):
-  arch=architecture+'-capture-disabled-'+str(quiet);binary=W/('fatal-'+arch);out=W/'fatal-output';out.mkdir(exist_ok=True);results=fatal_results
+  arch=architecture+'-capture-disabled-'+str(quiet);binary=W/('fatal-'+arch);out=fatal_output;results=fatal_results
   cmd=[compiler,*common,*flags,'-DTEST_CAPTURE_DISABLED='+str(quiet),'-ffunction-sections','-fdata-sections',str(D/'fatal_test.cpp'),str(D/'exit_fixture.cpp'),str(D/'exit_hooks.cpp'),str(runtime_object),'-Wl,--gc-sections,--wrap=abort,--wrap=_Z16assert_fail_implv,--wrap=_Z16unreachable_implv,--wrap=__assert_func','-o',str(binary)];run(cmd,arch+'-build');exec(checks);print('PASS fatal',arch,flush=True)
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 report=dict(status='PASS',functional=functional_results,fatal=fatal_results,source_hashes={p.name:sha(p) for p in D.iterdir() if p.is_file()},limits=['Actual Blackbox, VA/guard code, wrapped command functions, allocation-interceptor body and effective exit hooks; Vulkan calls use CPU argument-checking doubles','Idle-boundary helper tested with live modeled handles and concurrent writers; physical game/Vulkan transitions not proved','No physical speedup or global savings measured'])
 import tarfile
-with tarfile.open(O/'fatal-evidence.tar.gz','w:gz') as tar:tar.add(W/'fatal-output',arcname='fatal-output')
+with tarfile.open(O/'fatal-evidence.tar.gz','w:gz') as tar:tar.add(fatal_output,arcname='fatal-output')
 report['fatal_evidence_sha256']=sha(O/'fatal-evidence.tar.gz')
 (O/'results.json').write_text(json.dumps(report,indent=2));print('PASS fatal cases',len(fatal_results),flush=True)

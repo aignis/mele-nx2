@@ -1,7 +1,7 @@
 """Supplemental ASan/UBSan coverage of the real fatal/recovery state machine."""
 from pathlib import Path
-import subprocess,sys,resource,signal,json,importlib.util
-S=Path(sys.argv[1]);W=Path('/tmp/me1-build/t1743-blackbox-tests');D=W/'source';O=Path('/mnt/v/masseffect/me1-sw2/out/night-20261201/renderer-lab/blackbox/tests');out=W/'fatal-sanitized-output';out.mkdir(exist_ok=True)
+import subprocess,sys,resource,signal,json,importlib.util,time
+S=Path(sys.argv[1]);W=Path('/tmp/me1-build/t1743-blackbox-tests');D=W/'source';O=Path('/mnt/v/masseffect/me1-sw2/out/night-20261201/renderer-lab/blackbox/tests');out=W/('fatal-sanitized-output-'+str(time.time_ns()));out.mkdir()
 spec=importlib.util.spec_from_file_location('reader',D/'read_blackbox.py');m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m);read=m.read;read_session=m.read_session
 s=(S/'scripts/t1743/tests/suite/run.py').read_text();checks=s[s.index(" for mode in ['normal'"):s.index(' # Record truncation boundaries')];checks='\n'.join(line[1:] if line.startswith(' ') else line for line in checks.splitlines());results=[];prefix=[]
 def compile(cmd,name):
