@@ -6,7 +6,7 @@
 #include <fcntl.h>
 #include <unistd.h>
 namespace Selfcheck132 {
-struct Result { int code; const char* reason; };
+struct Outcome { int code; const char* reason; };
 struct Journal {
  int fd=-1; bool good=false;
  int (*sync)(int)=nullptr;
@@ -23,23 +23,23 @@ struct Journal {
  }
  ~Journal(){if(fd>=0)close(fd);}
 };
-inline Result ReadMarker(const char* path){
+inline Outcome ReadMarker(const char* path){
  FILE* f=fopen(path,"rb");
  if(!f)return {100,"OFF marker unavailable"};
  char bytes[4]{};size_t n=fread(bytes,1,sizeof bytes,f);bool error=ferror(f);int close_rc=fclose(f);
- return n==2&&bytes[0]=='1'&&bytes[1]=='\n'&&!error&&!close_rc?Result{0,"ON exact 31 0a"}:Result{100,"OFF marker invalid or read/close failure"};
+ return n==2&&bytes[0]=='1'&&bytes[1]=='\n'&&!error&&!close_rc?Outcome{0,"ON exact 31 0a"}:Outcome{100,"OFF marker invalid or read/close failure"};
 }
 struct Backend {
  virtual ~Backend()=default;
- virtual Result Marker()=0; // 0 ON, 100 OFF (not a measurement failure).
- virtual Result Step(unsigned)=0;
+ virtual Outcome Marker()=0; // 0 ON, 100 OFF (not a measurement failure).
+ virtual Outcome Step(unsigned)=0;
  virtual void Cleanup(Journal&)=0;
- virtual void Show(Result,const char*)=0;
+ virtual void Show(Outcome,const char*)=0;
 };
 inline constexpr const char* Stages[]={"create_instance","count_devices","enumerate_devices","count_queues","select_queue","count_extensions","enumerate_extensions","create_device","mkdir_results","measure"};
-inline Result Run(Journal& j,Backend& b){
+inline Outcome Run(Journal& j,Backend& b){
  if(!j.good)return {2,"START persistence failed"};
- Result r{0,"complete"};
+ Outcome r{0,"complete"};
  try {
   if(!j.Put("BEFORE marker"))r={2,"journal failure before marker"};
   else {
@@ -63,7 +63,7 @@ inline Result Run(Journal& j,Backend& b){
  if(!j.Put(line))r={2,"journal persistence failed; FINAL not durable"};
  return r;
 }
-inline Result Execute(Journal& j,Backend& b,const char* path){
- Result r=Run(j,b);if(j.fd>=0){int rc=close(j.fd);j.fd=-1;if(rc)r={2,"journal close failed"};}b.Show(r,path);return r;
+inline Outcome Execute(Journal& j,Backend& b,const char* path){
+ Outcome r=Run(j,b);if(j.fd>=0){int rc=close(j.fd);j.fd=-1;if(rc)r={2,"journal close failed"};}b.Show(r,path);return r;
 }
 }

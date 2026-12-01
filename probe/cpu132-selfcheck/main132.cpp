@@ -11,11 +11,11 @@ struct SwitchBackend final:Backend {
  VkInstance instance{};VkDevice device{};VkPhysicalDevice physical[16]{};
  uint32_t count=0,queues=0,family=0,extn=0;VkQueueFamilyProperties q[64]{};
  VkExtensionProperties ext[1024]{};char detail[160]{};char path[256]{};
- Result Return(int code,const char* what,int raw=0){snprintf(detail,sizeof detail,"%s raw=%d",what,raw);return {code,detail};}
- Result Marker() override {
+ Outcome Return(int code,const char* what,int raw=0){snprintf(detail,sizeof detail,"%s raw=%d",what,raw);return {code,detail};}
+ Outcome Marker() override {
   return ReadMarker("sdmc:/switch/me1-cpu-memory-probe.cfg");
  }
- Result Step(unsigned step) override {
+ Outcome Step(unsigned step) override {
   auto& d=VULKAN_HPP_DEFAULT_DISPATCHER;VkResult rc=VK_SUCCESS;
   switch(step){
   case 0:{d.init(vkGetInstanceProcAddr);VkApplicationInfo app{VK_STRUCTURE_TYPE_APPLICATION_INFO,nullptr,"CPU memory probe selfcheck",132,"standalone",1,VK_API_VERSION_1_1};VkInstanceCreateInfo ci{VK_STRUCTURE_TYPE_INSTANCE_CREATE_INFO,nullptr,0,&app};rc=d.vkCreateInstance(&ci,nullptr,&instance);if(rc==VK_SUCCESS)d.init(vk::Instance(instance));return Return(rc==VK_SUCCESS?0:10,"vkCreateInstance",rc);}
@@ -36,7 +36,7 @@ struct SwitchBackend final:Backend {
   if(device){j.Put("BEFORE destroy_device");d.vkDestroyDevice(device,nullptr);device={};j.Put("AFTER destroy_device");}
   if(instance){j.Put("BEFORE destroy_instance");d.vkDestroyInstance(instance,nullptr);instance={};j.Put("AFTER destroy_instance");}
  }
- void Show(Result r,const char* journal) override {
+ void Show(Outcome r,const char* journal) override {
   consoleInit(nullptr);padConfigureInput(1,HidNpadStyleSet_NpadStandard);PadState pad;padInitializeDefault(&pad);
   printf("CPU132 selfcheck\ncode=%d\n%s\njournal: %s\nresults: %s\nRelease buttons, then press + to exit.\n",r.code,r.reason,journal,path);
   bool released=false;
