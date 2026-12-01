@@ -1,0 +1,23 @@
+{
+  "result": "PASS_DIRECTED_AARCH64_QEMU_ONLY",
+  "command": [
+    "aarch64-linux-gnu-gcc",
+    "-static",
+    "-std=c11",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "/tmp/me1-build/t1684-qemu/test.c",
+    "-o",
+    "/tmp/me1-build/t1684-qemu/test"
+  ],
+  "assertions": [
+    "informational record does not abort",
+    "fallback preserved",
+    "authentic fatal aborts",
+    "reason labels",
+    "marker labels",
+    "B preserves principal, mark and fatal functions exactly"
+  ],
+  "scope": "directed functions from A/B sources; not Horizon NRO execution"
+}

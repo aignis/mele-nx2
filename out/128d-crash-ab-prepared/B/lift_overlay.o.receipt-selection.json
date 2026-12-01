@@ -1,0 +1,15 @@
+{
+  "schema_version": "2.0",
+  "linked_objects": {
+    "lift_overlay.o": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/B/lift_overlay.o",
+      "selected_sha256": "d03213b98f42c2f3a7060609382ebf0e64f6d583e0a8336e18df6957756f16c6"
+    }
+  },
+  "objects": {
+    "lift_overlay.o": {
+      "kind": "new",
+      "compile_receipt": "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/B/lift_overlay-compile-receipt.json"
+    }
+  }
+}

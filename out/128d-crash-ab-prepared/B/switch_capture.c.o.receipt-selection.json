@@ -1,0 +1,15 @@
+{
+  "schema_version": "2.0",
+  "linked_objects": {
+    "switch_capture.c.o": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/B/switch_capture.o",
+      "selected_sha256": "c5af7f003803c51c7ae4fa2edd6eb08eb95ece6ef59b64055aa8267a03c4ceb9"
+    }
+  },
+  "objects": {
+    "switch_capture.c.o": {
+      "kind": "new",
+      "compile_receipt": "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/B/switch_capture-compile-receipt.json"
+    }
+  }
+}

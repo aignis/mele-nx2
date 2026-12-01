@@ -1,0 +1,34 @@
+{
+  "provenance_manifest": {
+    "schema_version": "2.0",
+    "manifest_path": "/mnt/v/masseffect/me1-sw2/out/128d-crash-ab-prepared/B/lift_overlay.o.receipt-selection.json",
+    "delivery_mode": "strict",
+    "visible_self_check": false,
+    "global_verdict": "PASS",
+    "delivery_allowed": true,
+    "coverage": {
+      "total_linked": 1,
+      "new_proven": 1,
+      "new_failed": 0,
+      "inherited_hash_only": 0,
+      "inherited_hash_failed": 0,
+      "uncovered": 0
+    },
+    "inherited_unproven_objects": [],
+    "objects": {
+      "lift_overlay.o": {
+        "object": "lift_overlay.o",
+        "kind": "new",
+        "receipt_path": "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/B/lift_overlay-compile-receipt.json",
+        "object_sha256": "d03213b98f42c2f3a7060609382ebf0e64f6d583e0a8336e18df6957756f16c6",
+        "selected_object_sha256": "d03213b98f42c2f3a7060609382ebf0e64f6d583e0a8336e18df6957756f16c6",
+        "source_blob_equality": "PASS",
+        "source_object_linkage": "PASS",
+        "missing": []
+      }
+    },
+    "missing_items": []
+  },
+  "global_result": "PASS",
+  "delivery_allowed": true
+}

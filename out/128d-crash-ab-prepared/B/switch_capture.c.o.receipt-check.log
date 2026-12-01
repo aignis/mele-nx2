@@ -1,0 +1,6 @@
+== source->object provenance gate (/mnt/v/masseffect/me1-sw2/out/128d-crash-ab-prepared/B/switch_capture.c.o.receipt-selection.json) ==
+  PASS  source-blob        switch_capture.c.o: all sources/headers/transforms match declared Git blobs
+  PASS  object-linkage     switch_capture.c.o: compile-generated receipt verified (object_sha256=c5af7f003803, receipt_digest=70d9b6f970c7)
+  PASS  coverage           100% link coverage proven (1/1 objects with compile-generated source->object linkage)
+
+RESULT: PASS
