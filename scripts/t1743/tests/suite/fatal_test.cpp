@@ -1,3 +1,4 @@
+#include "renderer_lab_impl.h"
 #include "va1354.h"
 #include "journal115.h"
 #include <algorithm>
@@ -57,7 +58,7 @@ static void t537_allocate(uint64_t,unsigned,int,uint64_t) {}
 static void record(const char*,const char*,bool) {}
 #include "allocate_trace_body.h"
 int main(int argc,char** argv) {
- assert(argc==3);mode=argv[1];std::string path=argv[2];setenv("CHAIN_TEST_PATH",argv[2],1);
+ assert(argc==3); RendererLabV1Snapshot lab{};assert(renderer_lab_v1_snapshot(&lab,sizeof(lab))==0 && lab.active_options==0);assert(renderer_lab_v1_request(T1745_TEST_QUIET)==0);assert(!RendererLabV1::Quiet());RendererLabV1::ApplyAtIdleBoundary();assert(RendererLabV1::Quiet()==bool(T1745_TEST_QUIET));mode=argv[1];std::string path=argv[2];setenv("CHAIN_TEST_PATH",argv[2],1);
  Blackbox116::Start(path.c_str());binary_fd=Blackbox116::fd;
  Journal115::fatal_fd=::open((path+".journal").c_str(),O_WRONLY|O_CREAT|O_TRUNC,0600);
  if(mode=="binaryfail"){::close(Blackbox116::fd);Blackbox116::fd=-1;}

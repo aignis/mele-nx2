@@ -2,7 +2,7 @@ import argparse,json,subprocess,os,signal,resource,hashlib,shutil,fcntl,atexit
 from pathlib import Path
 from read_blackbox import read,read_session
 HERE=Path(__file__).resolve().parent
-BASE=HERE.parents[1]/'frozen/backend.cpp.o'
+BASE=HERE/'source'
 SYS=Path('/home/icasula/e1-t590-native-inputs/out/t285/sysroot')
 p=argparse.ArgumentParser();p.add_argument('output',type=Path);p.add_argument('--arch',choices=['host','arm64','both'],default='both');a=p.parse_args();out=a.output.resolve();out.mkdir(parents=True,exist_ok=False)
 inc=out/'include';inc.mkdir()
@@ -26,11 +26,12 @@ for arch in (['host','arm64'] if a.arch=='both' else [a.arch]):
  binary=out/('fatal-'+arch)
  runtime_cmd=(['gcc'] if arch=='host' else ['/usr/lib/llvm-19/bin/clang','--target=aarch64-linux-gnu','--sysroot='+str(SYS)])+['-D__SWITCH__','-ffunction-sections','-fdata-sections','-I'+str(HERE.parent/'source'),'-c',str(HERE.parent/'source/lift_log_paths.c'),'-o',str(out/('runtime-'+arch+'.o'))]
  run(runtime_cmd,arch+'-runtime-build.log')
- common=['-DME1_RENDERER_DIAGNOSTICS_OFF='+os.environ.get('T1743_OFF','1'),'-I'+str(BASE),'-Wl,--gc-sections',str(out/('runtime-'+arch+'.o')),'-std=c++23','-O2','-pthread','-I'+str(HERE/'source'),'-I'+str(inc),str(HERE/'fatal_test.cpp'),str(HERE/'exit_fixture.cpp'),str(HERE/'source/exit_hooks.cpp'),'-Wl,--wrap=abort,--wrap=_Z16assert_fail_implv,--wrap=_Z16unreachable_implv,--wrap=__assert_func','-o',str(binary)]
+ common=['-DT1745_TEST_QUIET='+os.environ.get('T1745_QUIET','1'),'-I'+str(BASE),'-Wl,--gc-sections',str(out/('runtime-'+arch+'.o')),'-std=c++23','-O2','-pthread','-I'+str(HERE/'source'),'-I'+str(inc),str(HERE/'fatal_test.cpp'),str(HERE/'exit_fixture.cpp'),str(HERE/'source/exit_hooks.cpp'),'-Wl,--wrap=abort,--wrap=_Z16assert_fail_implv,--wrap=_Z16unreachable_implv,--wrap=__assert_func','-o',str(binary)]
  if arch=='host':cmd=['g++']+common;prefix=[]
  else:
-  cmd=['aarch64-linux-gnu-g++','-static']+common
-  prefix=['qemu-aarch64-static','-cpu','max']
+  lib=SYS/'usr/lib/aarch64-linux-gnu'
+  cmd=['/usr/lib/llvm-19/bin/clang++','--target=aarch64-linux-gnu','-B/usr/lib/gcc-cross/aarch64-linux-gnu/13','-B/usr/aarch64-linux-gnu/lib','--sysroot='+str(SYS),'-stdlib=libc++','-fexperimental-library','-nostdlib++','-nostdinc++','-isystem',str(SYS/'usr/lib/llvm-19/include/c++/v1'),'-L'+str(lib),'-Wl,-rpath-link,'+str(lib),'-L/usr/lib/gcc-cross/aarch64-linux-gnu/13']+common+['-lc++','-lc++abi']
+  prefix=['qemu-aarch64-static','-cpu','max','-L',str(SYS),'-E','LD_LIBRARY_PATH='+str(lib)]
  (out/(arch+'-build.json')).write_text(json.dumps(cmd,indent=2));run(cmd,arch+'-build.log')
  for mode in ['normal','partial','eintr','error','zero','fsync','statusfail','concurrent','concurrent_abort','concurrent_oom','timeout','reentrant','abort','assert','assert_libc','oom','oom_fatal','oom_error','busy','binaryfail','interrupted','oom_denied']:
   path=out/(arch+'-'+mode+'.bin')

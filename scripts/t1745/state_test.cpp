@@ -1,0 +1,6 @@
+#include "renderer_lab_impl.h"
+#include <cassert>
+#include <thread>
+#include <array>
+#include <atomic>
+int main(){RendererLabV1Snapshot s{};assert(renderer_lab_v1_snapshot(&s,sizeof s)==0&&s.active_options==0&&s.requested_options==0&&s.applied_epoch==0);assert(renderer_lab_v1_snapshot(nullptr,sizeof s)==-1);assert(renderer_lab_v1_snapshot(&s,0)==-1);assert(renderer_lab_v1_request(2)==-1);assert(renderer_lab_v1_request(1)==0);assert(!RendererLabV1::Quiet());RendererLabV1::ApplyAtIdleBoundary();assert(RendererLabV1::Quiet());assert(renderer_lab_v1_request(2)==-1);assert(renderer_lab_v1_snapshot(&s,sizeof s)==0&&s.requested_options==1&&s.applied_epoch==1);std::atomic<unsigned> done{0};std::array<std::thread,4> writers;for(auto& t:writers)t=std::thread([&]{for(unsigned i=0;i<100000;++i){assert(renderer_lab_v1_request(i&1)==0);RendererLabV1Snapshot r{};assert(renderer_lab_v1_snapshot(&r,sizeof r)==0);assert(r.active_options<=1&&r.requested_options<=1);}++done;});uint64_t epoch=0;while(done.load()!=4){RendererLabV1::ApplyAtIdleBoundary();assert(renderer_lab_v1_snapshot(&s,sizeof s)==0);assert(s.applied_epoch>=epoch);epoch=s.applied_epoch;}for(auto& t:writers)t.join();assert(renderer_lab_v1_request(0)==0);RendererLabV1::ApplyAtIdleBoundary();assert(!RendererLabV1::Quiet());}
