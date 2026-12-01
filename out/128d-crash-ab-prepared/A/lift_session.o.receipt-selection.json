@@ -1,0 +1,15 @@
+{
+  "schema_version": "2.0",
+  "linked_objects": {
+    "lift_session.o": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/lift_session.o",
+      "selected_sha256": "20c43b80ee1e18e36c28dee0f586621bd08e9532c9bdb5a7b3b90f0db5425c12"
+    }
+  },
+  "objects": {
+    "lift_session.o": {
+      "kind": "new",
+      "compile_receipt": "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/lift_session-compile-receipt.json"
+    }
+  }
+}

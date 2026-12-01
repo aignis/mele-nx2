@@ -1,0 +1,25 @@
+== /mnt/v/masseffect/build/t1681-ab/128d-A-t351-only-ME1.nro ==
+  PASS  nro           NRO0 magic + HOMEBREW preamble present (189628472 bytes)
+  PASS  build id      session reads final artifact ID=071f72e306b2655d7ea8235d0720fc92
+  PASS  sysregs       no disallowed MRS/MSR in aligned text words (data may be embedded)
+  PASS  elf type      DF_1_PIE set (flags_1=0x8000001) - PIE
+  PASS  relr          DT_RELR=0xace6020 DT_RELRSZ=41776 bytes
+  SKIP  cpu           CPU attributes are not readable in a stripped NRO; check the matching .elf
+  PASS  libounce      OUN0 present, platform=2 (Switch 2)
+  SKIP  kaihen        no kaihen marker in stripped NRO (kaihen is code-only); verify -lkaihen in the matching .elf
+  PASS  nacp title    'me1-sw2 full lifted corpus'
+  PASS  nacp author   'me1-sw2'
+  PASS  nacp version  '1.0'
+
+== /mnt/v/masseffect/build/t1681-ab/128d-A-t351-only-ME1-nx2.elf ==
+  PASS  elf machine   AArch64 (183)
+  PASS  elf type      ET_DYN (3) - PIE
+  PASS  relr          DT_RELR=0xace6020 DT_RELRSZ=41776 bytes, section .relr.dyn
+  PASS  cpu           found cortex-a78c (cortex names: cortex-a53, cortex-a57, cortex-a78c)
+  PASS  libounce      symbol '__ounce_platform' present (14 ounce* symbols)
+  SKIP  kaihen        no kaihen symbols and no kaiHEN JIT references - does not use the JIT, -lkaihen not required
+  SKIP  nacp          NACP lives in the NRO (--nacp=); check the built .nro
+  PASS  mrt-remap-export  ExportRenderTarget applies mrt_remap (indexed_ldrb=False cb_b4=True dsb_249=True bounds_8=True)
+  PASS  build id      session reads final artifact ID=071f72e306b2655d7ea8235d0720fc92
+
+RESULT: PASS

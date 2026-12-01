@@ -1,0 +1,6 @@
+== source->object provenance gate (/mnt/v/masseffect/me1-sw2/out/128d-crash-ab-prepared/A/lift_session.o.receipt-selection.json) ==
+  PASS  source-blob        lift_session.o: all sources/headers/transforms match declared Git blobs
+  PASS  object-linkage     lift_session.o: compile-generated receipt verified (object_sha256=20c43b80ee1e, receipt_digest=1fe961f5512e)
+  PASS  coverage           100% link coverage proven (1/1 objects with compile-generated source->object linkage)
+
+RESULT: PASS

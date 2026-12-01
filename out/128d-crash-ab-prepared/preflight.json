@@ -1,10 +1,11 @@
 {
   "task": "T1684 (composiciones crash A/B)",
-  "status": "B_READY_A_VALIDATING",
+  "status": "READY_FOR_PARALLEL_REVIEW_AND_ISA",
   "control_commit": "dcbcc1bc2db2b521dc1c2a4ceeef293b4e28e707",
   "variants": {
     "A": {
-      "status": "VALIDATING_RECEIPTS"
+      "status": "READY_FOR_PARALLEL_REVIEW_AND_ISA",
+      "verification": "out/128d-crash-ab-prepared/A/verification.json"
     },
     "B": {
       "status": "READY_FOR_PARALLEL_REVIEW_AND_ISA",
@@ -13,6 +14,13 @@
   },
   "retention": "out/128c-crash-ab/source-retention.json",
   "retention_process_preserved": true,
-  "timestamp_utc": "2026-12-01T20:36:56.088677+00:00",
+  "timestamp_utc": "2026-12-01T20:47:48.836541+00:00",
+  "free_bytes": {
+    "C": 290680762368,
+    "V": 372354318336
+  },
+  "vhdx_bytes": 225560231936,
+  "qemu": "PASS_DIRECTED_AARCH64_ONLY",
+  "global_source_object_provenance": "NOT_ACCREDITED_INHERITED_HASH_ONLY",
   "ftp": false
 }

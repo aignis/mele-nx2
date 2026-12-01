@@ -1,0 +1,59 @@
+{
+  "task": "T1684 (composiciones crash A/B)",
+  "variant": "A",
+  "status": "READY_FOR_PARALLEL_REVIEW_AND_ISA",
+  "timestamp_utc": "2026-12-01T20:47:30.123713+00:00",
+  "control": "/mnt/v/masseffect/me1-sw2/out/128b-on133-driver-profile-prepared/verification.json",
+  "integration_makefile_commit": "dcbcc1bc2db2b521dc1c2a4ceeef293b4e28e707",
+  "compose_recipe": "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/compose-A.json",
+  "compose_recipe_sha256": "44f88f90e50fc1ff0b77873c2de96e05a4e8baeeb4f7b65beb9483c4857a1bf9",
+  "artifacts": {
+    "nro": {
+      "path": "out/128d-crash-ab-prepared/A/128d-A-t351-only-ME1.nro",
+      "sha256": "e4b75c8333424f03023ce19070079254fbeb2a1cc80c9c3ad7a8386af1744ec1",
+      "bytes": 189628472,
+      "build_id": "071f72e306b2655d7ea8235d0720fc92"
+    },
+    "elf_raw": {
+      "path": "out/128d-crash-ab-prepared/A/128d-A-t351-only-ME1.elf",
+      "sha256": "c04990abc0a98fdb27e7ff7622a6fbf439cab82b5fe1c8c8fa8a7d176fe7df2e",
+      "bytes": 386049736
+    },
+    "elf_final": {
+      "path": "out/128d-crash-ab-prepared/A/128d-A-t351-only-ME1-nx2.elf",
+      "sha256": "9462cc4612d2db04e409d8eefa956ad030b95ec1430c4e4ff04dbecb347c1615",
+      "bytes": 386049736
+    },
+    "map": {
+      "path": "out/128d-crash-ab-prepared/A/128d-A-t351-only-ME1.map",
+      "sha256": "cef5d4c4c76dcffb81fef6272b421236f829948766c823f709f8cd2f0b47a6df",
+      "bytes": 28310794
+    },
+    "nacp": {
+      "path": "out/128d-crash-ab-prepared/A/128d-A-t351-only-ME1.nacp",
+      "sha256": "4d6c52fac33aa0e2ba81b6d82cd1614d5c4f939ffd276a07a88e0ffa009f19a4",
+      "bytes": 16384
+    }
+  },
+  "checks": {
+    "clean_link": "PASS",
+    "check_nro": "PASS",
+    "exact_input_comparison": "PASS",
+    "load_order_exact": true,
+    "changed_compile_receipts": "PASS",
+    "global_provenance": "NOT_ACCREDITED",
+    "visible_self_check_claimed": false,
+    "qemu": "PASS_DIRECTED_AARCH64_ONLY"
+  },
+  "identity_comparison": "out/128d-crash-ab-prepared/A/identity-comparison.json",
+  "provenance_manifest": "out/128d-crash-ab-prepared/A/provenance-manifest.json",
+  "objective": "Superar loader 1; sin medicion de rendimiento",
+  "gates": {
+    "review": "PENDING",
+    "isa": "PENDING",
+    "ftp": false
+  },
+  "objects_recompiled_by_E2": 0,
+  "qemu_evidence": "out/128d-crash-ab-prepared/qemu-checks.json",
+  "source_retention": "out/128c-crash-ab/source-retention.json"
+}

@@ -1,0 +1,34 @@
+{
+  "provenance_manifest": {
+    "schema_version": "2.0",
+    "manifest_path": "/mnt/v/masseffect/me1-sw2/out/128d-crash-ab-prepared/A/src__video_core__buffer_cache__buffer_cache.cpp.o.receipt-selection.json",
+    "delivery_mode": "strict",
+    "visible_self_check": false,
+    "global_verdict": "PASS",
+    "delivery_allowed": true,
+    "coverage": {
+      "total_linked": 1,
+      "new_proven": 1,
+      "new_failed": 0,
+      "inherited_hash_only": 0,
+      "inherited_hash_failed": 0,
+      "uncovered": 0
+    },
+    "inherited_unproven_objects": [],
+    "objects": {
+      "src__video_core__buffer_cache__buffer_cache.cpp.o": {
+        "object": "src__video_core__buffer_cache__buffer_cache.cpp.o",
+        "kind": "new",
+        "receipt_path": "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/buffer_cache-compile-receipt.json",
+        "object_sha256": "80676ab3cda5e1eae70004488b619443a757b65904e7672511b93dfde2620ba0",
+        "selected_object_sha256": "80676ab3cda5e1eae70004488b619443a757b65904e7672511b93dfde2620ba0",
+        "source_blob_equality": "PASS",
+        "source_object_linkage": "PASS",
+        "missing": []
+      }
+    },
+    "missing_items": []
+  },
+  "global_result": "PASS",
+  "delivery_allowed": true
+}

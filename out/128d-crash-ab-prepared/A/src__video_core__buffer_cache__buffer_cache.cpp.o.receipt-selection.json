@@ -1,0 +1,15 @@
+{
+  "schema_version": "2.0",
+  "linked_objects": {
+    "src__video_core__buffer_cache__buffer_cache.cpp.o": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/buffer_cache.o",
+      "selected_sha256": "80676ab3cda5e1eae70004488b619443a757b65904e7672511b93dfde2620ba0"
+    }
+  },
+  "objects": {
+    "src__video_core__buffer_cache__buffer_cache.cpp.o": {
+      "kind": "new",
+      "compile_receipt": "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/buffer_cache-compile-receipt.json"
+    }
+  }
+}
