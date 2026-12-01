@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "task": "T1567 (ISA completa del 131)",
+  "candidate_dir": "/mnt/v/masseffect/me1-sw2/out/131-work-prepared",
+  "output_dir": "/mnt/v/masseffect/me1-sw2/out/131-work-isa",
+  "expected_nro_sha256": "307424f402f9c4bdcf4a4f23d83c9690286bbe8c6ca35d4539e92bea868f24c0",
+  "composition_commit": "d73b6aabf561f7fdb354e20c0d8a427e3e446e1b",
+  "composition_worktree": "/home/icasula/e2-t1560-compose131",
+  "elf_name": "131-work-ME1-nx2.elf",
+  "nro_name": "131-work-ME1.nro",
+  "map_name": "131-work-ME1.map",
+  "unwinder_dir": "/mnt/v/masseffect/me1-sw2/out/t1417-unwinder-nosve"
+}
