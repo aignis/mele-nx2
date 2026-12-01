@@ -68,6 +68,7 @@ routes=routes[:start]+'void recomp_note_target(uint64_t rip,unsigned long n){(vo
 routes=routes.replace('me1_diag_block','lift_diag_block').replace('0x1000100','0x'+k2).replace('0x100','0x'+k1)
 routes=routes.replace(' pthread_t threads[4];',' recomp_sample_enabled=argc>1;\n pthread_t threads[4];').replace('int main(void)','int main(int argc,char **argv)').replace(' /* Miss',' (void)argv;\n /* Miss')
 routes=routes.replace(' printf(', ' assert(recomp_lookup_calls==(argc>1?160000:0));\n printf(')
+routes=routes.replace('lookups=%u','lookups=%lu').replace('atomic_load(&lookups)','recomp_lookup_calls')
 (out/'routes-adapted.c').write_text(routes)
 rf=(historical/'tests/arm64/indirect/acceptance/routes.S').read_text()
 rf+='\n.text\n.global _recomp_guest_context_v2\n_recomp_guest_context_v2:\n mrs x16,tpidr_el0\n add x16,x16,#:tprel_hi12:lift_host_main_context_v2\n add x16,x16,#:tprel_lo12_nc:lift_host_main_context_v2\n ret\n'
