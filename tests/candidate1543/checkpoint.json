@@ -1,0 +1,32 @@
+{
+  "task": "T1547 (checkpoint sin integracion)",
+  "paused_work": "T1543 (cancelacion de esperas PM4)",
+  "decision": 758,
+  "status": "PAUSED, excluded from bounded 130; await explicit reassignment",
+  "background_processes": false,
+  "latest_build": "completed OFF/ON compile and archive packaging; 2 objects differ from T1537, 185 retained",
+  "OFF": "both replacement objects byte-identical to effective 127",
+  "tests": "ASan/UBSan/LSan PASS 8 full Liverpool TU cases; real CPU cancellation, IRQ/ticket distinction and blocked callback; no GPU driver execution",
+  "latest_retention_change": "copied pending spans retained until certified Context destruction, including GPU failure; latest backend OFF/ON compile PASS",
+  "pending_checks": [
+    "incremental ISA of latest backend after retention edit",
+    "regenerate combined delta.patch and final coherent composition manifest if work resumes",
+    "review/integration; no game ON certificate"
+  ],
+  "previous_evidence": "delta.pre-retention.patch and isa-summary.pre-retention.json are superseded for latest backend; delta-from1537.patch is current",
+  "source_sha256": {
+    "graphics_stop1537.h": "adc226a1aa396f4503c1f3eb544d389add20cb44281768b49df9c60c19885c8a",
+    "lift_vc_safe_stop.h": "82d0335a9ba1ef8dd800eaffdbaf583aaa7f53d552a512df68fbf6c38f294b43",
+    "backend.cpp": "b688cc7322cf361a0b4f402860df5cf94be441f6fabb1dbfc9e91e52dd7870ca",
+    "liverpool.cpp": "6ffac480a8fb55ac3a0765dbe3271fc5f5f8c2448863ca542638c18a0cec100c",
+    "vk_scheduler.cpp": "8b9e0ad5e11f96d5c0f5d4b849bc54e17f588ef55bcc7d0ce8fd64eae978cbf4",
+    "video_core\\amdgpu\\liverpool.h": "2bec4548291a701d8c68c6eb87427db2eb3549e8d5f207d02df9e94a0d4c5b89",
+    "video_core\\renderer_vulkan\\vk_scheduler.h": "35aeeab2c4d0ae2ef12b0811f27b44cd5d11d2d4db6bb0bc1d275e9eef318a9d"
+  },
+  "objects_sha256": {
+    "backend.cpp.o": "253d5c5fea1472c3cbf5d5c64dd24515a1415b24517b80e6d00ea1bb58d360bd",
+    "src__video_core__amdgpu__liverpool.cpp.o": "2e5f338ce51d6f89e3f45032b64604af0777ced7a72c532ce4beb6afa84200ec"
+  },
+  "archive_sha256": "832caaf670a08c035cb1c0bbe3f8d2e048a9d3c1efc019515998d6372582a705",
+  "runtime_CPU_flags_console_FTP": "untouched"
+}

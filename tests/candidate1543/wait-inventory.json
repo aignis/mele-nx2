@@ -1,0 +1,66 @@
+{
+  "covered": [
+    {
+      "callsite": "liverpool.cpp:255 WaitOnDeCounterDiff / CE indirect child",
+      "mechanism": "CANCEL1543 at packet entry and YIELD resume; scoped child-frame cleanup"
+    },
+    {
+      "callsite": "liverpool.cpp:887, 1227 MemSemaphore GFX/ASC",
+      "mechanism": "stop checked on resume before rereading guest semaphore/decrementing"
+    },
+    {
+      "callsite": "liverpool.cpp:903,1129 Rewind GFX/ASC",
+      "mechanism": "same cancellation-aware coroutine yield; no predicate fabricated"
+    },
+    {
+      "callsite": "liverpool.cpp:913,1239 WaitRegMem GFX/ASC",
+      "mechanism": "stop-aware yield; VO uninterruptible optimization excluded ON, so no VO waiter is registered"
+    },
+    {
+      "callsite": "liverpool.cpp:262,931,1069 indirect children; 947/995 CE join loops",
+      "mechanism": "RAII owns child frames through normal parent return; RESUME cancellation prevents subsequent packets"
+    },
+    {
+      "callsite": "liverpool.h WaitSubmitTicket / WaitGpuIdle / SendCommand",
+      "mechanism": "stop wakes CV waiters; false/typed cancellation differs from unchanged cp_submit_completed; queued accepted callbacks execute normal completion, future queue publication rejected under mutex"
+    },
+    {
+      "callsite": "backend.cpp invoke / Context::wait_pending / lift_vc_safe_stop_begin",
+      "mechanism": "ECANCELED return, early CP stop before admission drain, positive join before pending.clear; scheduler Finish and device waitIdle remain real proof"
+    }
+  ],
+  "not_certified_cancelable": [
+    {
+      "callsite": "127 liverpool.cpp:796 GFX EOP done->acquire after Flush",
+      "reason": "wait owns already submitted GPU completion dependency; no fake semaphore release or guest fence signal permitted",
+      "outcome": "CP join remains pending; deadline PARTIAL, resources retained"
+    },
+    {
+      "callsite": "127 liverpool.cpp:1265 and 1308 ASC RELEASE_MEM done/earlier_done->acquire",
+      "reason": "real scheduler priority callback/GPU dependency; not canceled by CPU stop",
+      "outcome": "await real completion or terminal PARTIAL"
+    },
+    {
+      "callsite": "127 liverpool.cpp:774,955,1309 Rasterizer Finish/CpSync; vk_scheduler.cpp Finish/Wait",
+      "reason": "driver/timeline completion, not a guest condition; must not advance ticks synthetically",
+      "outcome": "real success required; blocked/error -> PARTIAL"
+    },
+    {
+      "callsite": "127 liverpool.cpp:127 ProcessCommands callback invocation",
+      "reason": "arbitrary executing native callback/driver/IO cannot be nonlocally unwound; queued synchronous semaphores reference live caller stack",
+      "outcome": "accepted callbacks drain normally; blocked callback retains worker and caller/admission, PARTIAL"
+    },
+    {
+      "callsite": "127 backend.cpp:518 initialization SubmitGfx InitSequence350 / next->drain before context publication",
+      "reason": "cancellation pointer is published only after successful init; stop during a blocked constructor/init has no certified recovery root",
+      "outcome": "initialization lease remains; PARTIAL; game ON contract requires successful init before arm"
+    },
+    {
+      "callsite": "130 backend.cpp cache_writer filesystem Write and Storage DataBase::Close / ProcessIO",
+      "reason": "OS file IO may not return; no forced unwind/cancellation proof",
+      "outcome": "admission or join remains pending; PARTIAL, no resource destruction"
+    }
+  ],
+  "coordinates": "effective 127 sources; generated overlay preserves logical #line diagnostics",
+  "GPU_execution_tested": false
+}
