@@ -1,0 +1,28 @@
+"""Publish conservative lab artifacts; never claim changed-only optimization."""
+from pathlib import Path
+import sys,json,hashlib,subprocess,datetime
+R=Path(sys.argv[1]); O=R/'out/night-20261201/renderer-lab'; P=O/'t1756';S=Path.cwd();sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+objects=json.loads((P/'objects.json').read_text());tests=json.loads((P/'tests.json').read_text());baseline=json.loads((O/'source-baseline.json').read_text());audit=json.loads((P/'initializer-audit.json').read_text());source_commit=objects['commit'];test_commit='26055c4454e16e4ec1a21ad1d54a35e090400777'
+assert baseline['status']=='PASS_IDENTICAL';assert len(objects['objects'])==6
+assert sha(R/baseline['reference_archive'])==baseline['reference_archive_sha256']
+for row in objects['objects']:
+ assert sha(R/row['object'])==row['sha256']
+ receipt=json.loads((R/row['receipt']).read_text());assert receipt['compile_returncode']==0 and receipt['object']['sha256']==row['sha256']
+ for e in receipt['sources']+receipt['headers']:
+  assert e['sha256_before']==e['sha256_after']
+  if e['origin']=='git':assert e['sha256_before']==e['git_blob_sha256']
+for name in ('reference','candidate','asan-ubsan','qemu','tsan'):assert tests[name]['returncode']==0
+for name in ('drop-mutant','retry-mutant'):assert tests[name]['returncode']!=0
+for row in audit:assert row['initializer_machine_code_identical'] and row['initializer_entry_count_unchanged']
+for gp,h in tests['source_hashes'].items():
+ blob=subprocess.check_output(['git','show',test_commit+':'+gp]);assert hashlib.sha256(blob).hexdigest()==h,gp
+for n in ('renderer_lab_v1.h','t1756.patch'):
+ data=subprocess.check_output(['git','show',test_commit+':scripts/t1756/'+n]);(O/n).write_bytes(data)
+recipe=dict(task='T1756',created_utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),status='CONSERVATIVE_FALLBACK_VERIFIED_NO_RANGE_REDUCTION',ready=False,conservative_lab_ready=True,optimization_ready=False,toggle_authorized=False,source_baseline='out/night-20261201/renderer-lab/source-baseline.json',reference_archive=baseline['reference_archive'],reference_archive_sha256=baseline['reference_archive_sha256'],source_repo='me1-sw2',source_commit=source_commit,test_commit=test_commit,patch='scripts/t1756/t1756.patch',interface='out/night-20261201/renderer-lab/renderer_lab_v1.h',option=dict(bit=1,name='CHANGED_FLUSH_RANGES',default='OFF',application='after c.wait_pending() and c.gpu->WaitGpuIdle() in lift_vc_present; resource identities unchanged',on_behavior='retain every existing aligned/merged queued range; reason UNPROVEN_WRITERS',off_behavior='original T351 forwarding plus one relaxed atomic mode check per nonempty flush batch',removed_diagnostics_options=True),objects=objects['objects'],inherited_objects='all other archive members preserved by complete reference archive hash; no full-library provenance PASS claimed',tests='out/night-20261201/renderer-lab/t1756/tests.json',initializer_audit='out/night-20261201/renderer-lab/t1756/initializer-audit.json',savings=dict(omitted_bytes=0,bytes_examined=0,physical_speedup_percent=None,range_reduction_percent=0,host_rejection_bookkeeping_ns=tests['candidate']['detection_ns'],host_rejection_batches=tests['candidate']['fallback_batches'],detector_scan_cost_measured=False,note='No detector runs. Rejection bookkeeping timing only; toy elapsed times are not performance estimates.'),evidence=[dict(path='scripts/t1749/frozen/a08a944a4a2e7eae/buffer_cache.cpp',line=833,finding='Imported buffer path queues full region before consuming ForEachUploadRange, bypassing DirtyScanner::Scan'),dict(path='scripts/t1749/frozen/856b558d77ea6feb/t8_dirty_scanner.h',line=210,finding='GPU-image modified pages bypass CPU hashing; clean/hash state is not exclusive ownership'),dict(path='scripts/t1749/frozen/856b558d77ea6feb/t8_dirty_scanner.h',line=218,finding='Consumed dirty bits and delayed safety scans do not certify every alias writer through submit'),dict(path='scripts/t1749/frozen/1b8a65f11f31e734/t351_host_import.h',line=71,finding='QueueFlush stores ranges only; no writer/lifetime certificate, full forwarding retained')],limits=tests['limits']+['No hardware Vulkan, physical game, NRO, link, FTP or ISA approval','No changes to driver, historical producer sources, overlay or profiler','No new dynamic initializer machine code; backend initializer symbol renamed because first external definition changed; existing TLS only','Safe omission requires evidence covering CPU aliases/writers, GPU ownership, atom-granular lifetime and synchronization through submit; not established by existing tracking'],reproduce=['python3 scripts/t1756/prepare_cross.py','python3 scripts/t1756/test.py <committed-source-snapshot>','python3 scripts/t1756/build.py <committed-source-snapshot> '+source_commit])
+recipe['baseline_reverified_members']=len(json.loads((O/'source-baseline.json').read_text())['results'])
+recipe['inspection_recovery']='out/night-20261201/renderer-lab/t1756/inspection-recovery.json'
+recipe['test_source_hashes_verified_against_commit']=test_commit
+import shutil,os
+if os.name=='nt':
+ recipe['disk_check']={'utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'C_free_bytes':shutil.disk_usage('C:/').free,'V_free_bytes':shutil.disk_usage('V:/').free,'wsl_available_bytes':int(subprocess.check_output(['wsl','-d','Ubuntu','--','df','-B1','--output=avail','/'],text=True).splitlines()[-1].strip()),'ubuntu_vhdx_bytes':Path('C:/Users/halco/AppData/Local/Packages/CanonicalGroupLimited.Ubuntu_79rhkp1fndgsc/LocalState/ext4.vhdx').stat().st_size}
+(O/'compose-recipe.json').write_text(json.dumps(recipe,indent=2));print(recipe['status']);print('compile seconds',sum(r['duration_s'] for r in objects['objects']));print('saved bytes',0)

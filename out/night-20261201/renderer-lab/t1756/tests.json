@@ -1,0 +1,73 @@
+{
+  "reference": {
+    "returncode": 0,
+    "digest": 4413195538654186883,
+    "flushed_bytes": 9772544,
+    "calls": 12112,
+    "detection_ns": 0,
+    "fallback_batches": 0,
+    "elapsed_ns": 32720004
+  },
+  "candidate": {
+    "returncode": 0,
+    "digest": 4413195538654186883,
+    "flushed_bytes": 9772544,
+    "calls": 12112,
+    "detection_ns": 129138,
+    "fallback_batches": 4004,
+    "elapsed_ns": 31789725
+  },
+  "drop-mutant": {
+    "returncode": -6
+  },
+  "retry-mutant": {
+    "returncode": -6
+  },
+  "asan-ubsan": {
+    "returncode": 0,
+    "digest": 4413195538654186883,
+    "flushed_bytes": 9772544,
+    "calls": 12112,
+    "detection_ns": 154234,
+    "fallback_batches": 4004,
+    "elapsed_ns": 313617083
+  },
+  "qemu": {
+    "returncode": 0,
+    "digest": 4413195538654186883,
+    "flushed_bytes": 9772544,
+    "calls": 12112,
+    "detection_ns": 21231440,
+    "fallback_batches": 4004,
+    "elapsed_ns": 579922744
+  },
+  "tsan": {
+    "returncode": 0
+  },
+  "source_hashes": {
+    "scripts/t1756/renderer_lab_state.h": "aa02d58f2e2bb22dc645e4576244ea1c852ba3fb3bd79cd13d8282ffc3baf727",
+    "scripts/t1756/prepare_cross.py": "266e7a99b2202cdd62e04ded40851ecf0ddbb885d8664b3fd44b3647c67e7032",
+    "scripts/t1756/renderer_lab_impl.h": "18fc1890379bc833e0d0ed6ee9db4abb18e48f7efca83a41f8d5c95e6bd2384c",
+    "scripts/t1756/t1756.patch": "ac0583ff1212ca68cb5679beb50004c2f6b6ef33250dd22147c6013b7b405ccf",
+    "scripts/t1756/differential.cpp": "72c1f0243fb6cebcdf15b041fab53dbafc1e34d5f44c0ca10b7f4dbda06cc744",
+    "scripts/t1756/changes.json": "ef581d5083edf1b754f31cae61d588b4c52e6ed553d46c986f6fa02e03618c01",
+    "scripts/t1756/prepare.py": "4ab847540c5f47420b45fe3c4a6e615a320c37f5dac3963713e97a52e9bb93a9",
+    "scripts/t1756/test.py": "03edc8a44da623cb2b50e8f2edeeab9330e432c31c6f7b46e85227bf1fb506d6",
+    "scripts/t1756/build.py": "e48a78b805687759c671c4cb0fa874b73e18105ba1be7eb1bc3930a6e3eec7df",
+    "scripts/t1756/renderer_lab_v1.h": "68dfce1d020a309d009d8d9aa23d3a660861a42d2eba1f38928690255116f79a"
+  },
+  "toolchains": {
+    "g++": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "clang++-19": "Ubuntu clang version 19.1.1 (1ubuntu1~24.04.2)",
+    "qemu-aarch64-static": "qemu-aarch64 version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.18)"
+  },
+  "cross_package": {
+    "libstdc++-13-dev-arm64-cross_13.3.0-6ubuntu2~24.04.1cross1_all.deb": "6682425bf6b14a00036684fb338a59a9c5ff89187d0feca5898cc8b0eaa1abfd"
+  },
+  "limits": [
+    "Actual T351 QueueFlush/FlushPending/SubmitFailed/AlignRange/MergeRanges with Vulkan visibility adapter; no hardware Vulkan or game proof",
+    "Boundary helper with live modeled imported allocation; backend boundary placement source inspected only",
+    "No changed-only reduction: fallback preserves full merged ranges, zero bytes examined/omitted",
+    "detection_ns measures conservative rejection bookkeeping only, not a memory detector or physical flush"
+  ]
+}

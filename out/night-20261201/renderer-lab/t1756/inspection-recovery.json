@@ -1,0 +1,35 @@
+{
+  "cause": "objcopy --dump-section with no explicit output reserialized inspected input; restored byte-identical compiler outputs from unchanged build paths",
+  "results": [
+    {
+      "member": "backend.cpp.o",
+      "candidate_restored_verified": true,
+      "baseline_restored_verified": true
+    },
+    {
+      "member": "src__video_core__buffer_cache__buffer_cache.cpp.o",
+      "candidate_restored_verified": true,
+      "baseline_restored_verified": true
+    },
+    {
+      "member": "src__video_core__buffer_cache__buffer.cpp.o",
+      "candidate_restored_verified": true,
+      "baseline_restored_verified": true
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_scheduler.cpp.o",
+      "candidate_restored_verified": true,
+      "baseline_restored_verified": true
+    },
+    {
+      "member": "src__video_core__texture_cache__texture_cache.cpp.o",
+      "candidate_restored_verified": true,
+      "baseline_restored_verified": true
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_instance.cpp.o",
+      "candidate_restored_verified": true,
+      "baseline_restored_verified": true
+    }
+  ]
+}

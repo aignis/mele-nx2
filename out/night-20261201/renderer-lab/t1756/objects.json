@@ -1,0 +1,53 @@
+{
+  "commit": "6db5f1243cda779e0620a9f3db1885265b633694",
+  "objects": [
+    {
+      "member": "backend.cpp.o",
+      "sha256": "113cf1dd6f8a3d880b7bb7fba4424c891f3602dabbb50adc19f71a8c9b996206",
+      "base_sha256": "c02165bf47ebee8fe99ff3c467be0f8b9f9622745f7093a20cdf6d6302f74d5b",
+      "object": "out/night-20261201/renderer-lab/t1756/backend.cpp.o",
+      "receipt": "out/night-20261201/renderer-lab/t1756/backend.cpp.o.receipt.json",
+      "duration_s": 16.274671
+    },
+    {
+      "member": "src__video_core__buffer_cache__buffer_cache.cpp.o",
+      "sha256": "86b9cc65d98d6283c44fb5b7894d17143417f425a1a08c9aaaac51159c1d8362",
+      "base_sha256": "023f7082d7f4c591048a3197101664e0150df3796b32e71dbcfea48b42788cb1",
+      "object": "out/night-20261201/renderer-lab/t1756/src__video_core__buffer_cache__buffer_cache.cpp.o",
+      "receipt": "out/night-20261201/renderer-lab/t1756/src__video_core__buffer_cache__buffer_cache.cpp.o.receipt.json",
+      "duration_s": 19.026008
+    },
+    {
+      "member": "src__video_core__buffer_cache__buffer.cpp.o",
+      "sha256": "3ea415bc92f4cbfaa313fe05f052bac0b2f89577e60c2d1d3d01370f3f8c06e0",
+      "base_sha256": "6e398f274542743a219a1bb7a1c6923c07a4ee47a71de9c8246656d990bdf371",
+      "object": "out/night-20261201/renderer-lab/t1756/src__video_core__buffer_cache__buffer.cpp.o",
+      "receipt": "out/night-20261201/renderer-lab/t1756/src__video_core__buffer_cache__buffer.cpp.o.receipt.json",
+      "duration_s": 13.42514
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_scheduler.cpp.o",
+      "sha256": "b04a4c20cac956a252a366c91d44439c777252fedaf3fd620494960b881ad98b",
+      "base_sha256": "e85b7823dc55a4b088beb33d096f20a18fab10a5816e957ffc58739dddbe7b9a",
+      "object": "out/night-20261201/renderer-lab/t1756/src__video_core__renderer_vulkan__vk_scheduler.cpp.o",
+      "receipt": "out/night-20261201/renderer-lab/t1756/src__video_core__renderer_vulkan__vk_scheduler.cpp.o.receipt.json",
+      "duration_s": 14.2159
+    },
+    {
+      "member": "src__video_core__texture_cache__texture_cache.cpp.o",
+      "sha256": "ad4bcbb8dac8ae255d1440385ee396462e7159af28802f546659e605809d3b7c",
+      "base_sha256": "0541f11560131f62c0977cdb09c332280ddbf407ab29a3febbb7d8112f1b4bc2",
+      "object": "out/night-20261201/renderer-lab/t1756/src__video_core__texture_cache__texture_cache.cpp.o",
+      "receipt": "out/night-20261201/renderer-lab/t1756/src__video_core__texture_cache__texture_cache.cpp.o.receipt.json",
+      "duration_s": 21.007704
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_instance.cpp.o",
+      "sha256": "e84a914d61e0428b574c57123d1fb24b8e2fa8206a6a362722e1dc111a11c95a",
+      "base_sha256": "096ff2ed3c746898b38d4c3d56881f398fb845cd2e28bd2ee71e06e76df6bd8e",
+      "object": "out/night-20261201/renderer-lab/t1756/src__video_core__renderer_vulkan__vk_instance.cpp.o",
+      "receipt": "out/night-20261201/renderer-lab/t1756/src__video_core__renderer_vulkan__vk_instance.cpp.o.receipt.json",
+      "duration_s": 17.772277
+    }
+  ]
+}

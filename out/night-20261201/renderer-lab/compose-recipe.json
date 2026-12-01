@@ -1,25 +1,136 @@
 {
-  "task": "T1745",
-  "status": "POSTPONED_T1749_BASELINE_FIRST",
+  "task": "T1756",
+  "created_utc": "2026-12-01T23:40:19.460865+00:00",
+  "status": "CONSERVATIVE_FALLBACK_VERIFIED_NO_RANGE_REDUCTION",
   "ready": false,
-  "interface": "out/night-20261201/renderer-lab/renderer_lab_v1.h",
-  "base": 133,
-  "default_options": 0,
-  "options": {
-    "1": "quiet_diagnostics"
-  },
-  "metrics": "Reuse lift_vc_profile and HUD valid bits; no duplicate counters",
-  "pending": [
-    "incremental_compile",
-    "banks",
-    "review",
-    "link_check_nro_isa_startup_dossier",
-    "physical_5pct"
-  ],
+  "conservative_lab_ready": true,
+  "optimization_ready": false,
   "toggle_authorized": false,
-  "blockers": [
-    "Unchanged source baseline first",
-    "Guard1357/VA1354 OFF-ON-OFF live-resource differential",
-    "Functional and startup gates before any NRO"
-  ]
+  "source_baseline": "out/night-20261201/renderer-lab/source-baseline.json",
+  "reference_archive": "out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a",
+  "reference_archive_sha256": "1bd38d9098b9bd60d4c29809362b3e9509833eef2ef61ae57510741241a5f671",
+  "source_repo": "me1-sw2",
+  "source_commit": "6db5f1243cda779e0620a9f3db1885265b633694",
+  "test_commit": "26055c4454e16e4ec1a21ad1d54a35e090400777",
+  "patch": "scripts/t1756/t1756.patch",
+  "interface": "out/night-20261201/renderer-lab/renderer_lab_v1.h",
+  "option": {
+    "bit": 1,
+    "name": "CHANGED_FLUSH_RANGES",
+    "default": "OFF",
+    "application": "after c.wait_pending() and c.gpu->WaitGpuIdle() in lift_vc_present; resource identities unchanged",
+    "on_behavior": "retain every existing aligned/merged queued range; reason UNPROVEN_WRITERS",
+    "off_behavior": "original T351 forwarding plus one relaxed atomic mode check per nonempty flush batch",
+    "removed_diagnostics_options": true
+  },
+  "objects": [
+    {
+      "member": "backend.cpp.o",
+      "sha256": "113cf1dd6f8a3d880b7bb7fba4424c891f3602dabbb50adc19f71a8c9b996206",
+      "base_sha256": "c02165bf47ebee8fe99ff3c467be0f8b9f9622745f7093a20cdf6d6302f74d5b",
+      "object": "out/night-20261201/renderer-lab/t1756/backend.cpp.o",
+      "receipt": "out/night-20261201/renderer-lab/t1756/backend.cpp.o.receipt.json",
+      "duration_s": 16.274671
+    },
+    {
+      "member": "src__video_core__buffer_cache__buffer_cache.cpp.o",
+      "sha256": "86b9cc65d98d6283c44fb5b7894d17143417f425a1a08c9aaaac51159c1d8362",
+      "base_sha256": "023f7082d7f4c591048a3197101664e0150df3796b32e71dbcfea48b42788cb1",
+      "object": "out/night-20261201/renderer-lab/t1756/src__video_core__buffer_cache__buffer_cache.cpp.o",
+      "receipt": "out/night-20261201/renderer-lab/t1756/src__video_core__buffer_cache__buffer_cache.cpp.o.receipt.json",
+      "duration_s": 19.026008
+    },
+    {
+      "member": "src__video_core__buffer_cache__buffer.cpp.o",
+      "sha256": "3ea415bc92f4cbfaa313fe05f052bac0b2f89577e60c2d1d3d01370f3f8c06e0",
+      "base_sha256": "6e398f274542743a219a1bb7a1c6923c07a4ee47a71de9c8246656d990bdf371",
+      "object": "out/night-20261201/renderer-lab/t1756/src__video_core__buffer_cache__buffer.cpp.o",
+      "receipt": "out/night-20261201/renderer-lab/t1756/src__video_core__buffer_cache__buffer.cpp.o.receipt.json",
+      "duration_s": 13.42514
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_scheduler.cpp.o",
+      "sha256": "b04a4c20cac956a252a366c91d44439c777252fedaf3fd620494960b881ad98b",
+      "base_sha256": "e85b7823dc55a4b088beb33d096f20a18fab10a5816e957ffc58739dddbe7b9a",
+      "object": "out/night-20261201/renderer-lab/t1756/src__video_core__renderer_vulkan__vk_scheduler.cpp.o",
+      "receipt": "out/night-20261201/renderer-lab/t1756/src__video_core__renderer_vulkan__vk_scheduler.cpp.o.receipt.json",
+      "duration_s": 14.2159
+    },
+    {
+      "member": "src__video_core__texture_cache__texture_cache.cpp.o",
+      "sha256": "ad4bcbb8dac8ae255d1440385ee396462e7159af28802f546659e605809d3b7c",
+      "base_sha256": "0541f11560131f62c0977cdb09c332280ddbf407ab29a3febbb7d8112f1b4bc2",
+      "object": "out/night-20261201/renderer-lab/t1756/src__video_core__texture_cache__texture_cache.cpp.o",
+      "receipt": "out/night-20261201/renderer-lab/t1756/src__video_core__texture_cache__texture_cache.cpp.o.receipt.json",
+      "duration_s": 21.007704
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_instance.cpp.o",
+      "sha256": "e84a914d61e0428b574c57123d1fb24b8e2fa8206a6a362722e1dc111a11c95a",
+      "base_sha256": "096ff2ed3c746898b38d4c3d56881f398fb845cd2e28bd2ee71e06e76df6bd8e",
+      "object": "out/night-20261201/renderer-lab/t1756/src__video_core__renderer_vulkan__vk_instance.cpp.o",
+      "receipt": "out/night-20261201/renderer-lab/t1756/src__video_core__renderer_vulkan__vk_instance.cpp.o.receipt.json",
+      "duration_s": 17.772277
+    }
+  ],
+  "inherited_objects": "all other archive members preserved by complete reference archive hash; no full-library provenance PASS claimed",
+  "tests": "out/night-20261201/renderer-lab/t1756/tests.json",
+  "initializer_audit": "out/night-20261201/renderer-lab/t1756/initializer-audit.json",
+  "savings": {
+    "omitted_bytes": 0,
+    "bytes_examined": 0,
+    "physical_speedup_percent": null,
+    "range_reduction_percent": 0,
+    "host_rejection_bookkeeping_ns": 129138,
+    "host_rejection_batches": 4004,
+    "detector_scan_cost_measured": false,
+    "note": "No detector runs. Rejection bookkeeping timing only; toy elapsed times are not performance estimates."
+  },
+  "evidence": [
+    {
+      "path": "scripts/t1749/frozen/a08a944a4a2e7eae/buffer_cache.cpp",
+      "line": 833,
+      "finding": "Imported buffer path queues full region before consuming ForEachUploadRange, bypassing DirtyScanner::Scan"
+    },
+    {
+      "path": "scripts/t1749/frozen/856b558d77ea6feb/t8_dirty_scanner.h",
+      "line": 210,
+      "finding": "GPU-image modified pages bypass CPU hashing; clean/hash state is not exclusive ownership"
+    },
+    {
+      "path": "scripts/t1749/frozen/856b558d77ea6feb/t8_dirty_scanner.h",
+      "line": 218,
+      "finding": "Consumed dirty bits and delayed safety scans do not certify every alias writer through submit"
+    },
+    {
+      "path": "scripts/t1749/frozen/1b8a65f11f31e734/t351_host_import.h",
+      "line": 71,
+      "finding": "QueueFlush stores ranges only; no writer/lifetime certificate, full forwarding retained"
+    }
+  ],
+  "limits": [
+    "Actual T351 QueueFlush/FlushPending/SubmitFailed/AlignRange/MergeRanges with Vulkan visibility adapter; no hardware Vulkan or game proof",
+    "Boundary helper with live modeled imported allocation; backend boundary placement source inspected only",
+    "No changed-only reduction: fallback preserves full merged ranges, zero bytes examined/omitted",
+    "detection_ns measures conservative rejection bookkeeping only, not a memory detector or physical flush",
+    "No hardware Vulkan, physical game, NRO, link, FTP or ISA approval",
+    "No changes to driver, historical producer sources, overlay or profiler",
+    "No new dynamic initializer machine code; backend initializer symbol renamed because first external definition changed; existing TLS only",
+    "Safe omission requires evidence covering CPU aliases/writers, GPU ownership, atom-granular lifetime and synchronization through submit; not established by existing tracking"
+  ],
+  "reproduce": [
+    "python3 scripts/t1756/prepare_cross.py",
+    "python3 scripts/t1756/test.py <committed-source-snapshot>",
+    "python3 scripts/t1756/build.py <committed-source-snapshot> 6db5f1243cda779e0620a9f3db1885265b633694"
+  ],
+  "baseline_reverified_members": 15,
+  "inspection_recovery": "out/night-20261201/renderer-lab/t1756/inspection-recovery.json",
+  "test_source_hashes_verified_against_commit": "26055c4454e16e4ec1a21ad1d54a35e090400777",
+  "disk_check": {
+    "utc": "2026-12-01T23:40:19.473809+00:00",
+    "C_free_bytes": 288615534592,
+    "V_free_bytes": 352169492480,
+    "wsl_available_bytes": 806186356736,
+    "ubuntu_vhdx_bytes": 227439280128
+  }
 }
