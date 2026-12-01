@@ -1,0 +1,143 @@
+{
+  "task": "T1700 (ISA incremental A)",
+  "status": "PASS_ISA_ONLY",
+  "verdict": "PASS_ISA_ONLY",
+  "method": {
+    "auditor": "out/128b-on133-driver-profile-isa/audit.py (same accepted full llvm-objdump -d auditor)",
+    "auditor_sha256": "0c40c3f946e7d863f2bb951fa408d0171466e9a19cee81f743f4b6405913984c",
+    "auditor_copy": "out/128d-crash-ab-prepared/A/isa-evidence/audit.py",
+    "scope": "FULL_ELF_PLUS_CHANGED_OBJECTS",
+    "procedure": "Full unfiltered ELF disassembly; separately audit both identity-diff objects; hash every selected linked object and compare to audited 128b control; recheck candidate artifact hashes.",
+    "changed_identity_basis": "out/128d-crash-ab-prepared/A/identity-comparison.json",
+    "control": "out/128b-on133-driver-profile-prepared/isa-final.json",
+    "control_status": "PASS",
+    "control_receipt_sha256": "6da7e4ce04eec582bfa22de2a991dd694a405e61fc6d13452d0f6b1e6e1298f9"
+  },
+  "changed_objects": [
+    {
+      "name": "lift_session.o",
+      "path": "out/128c-crash-ab/A/lift_session.o",
+      "sha256": "20c43b80ee1e18e36c28dee0f586621bd08e9532c9bdb5a7b3b90f0db5425c12",
+      "decoded_words": 5322,
+      "prohibited": 0,
+      "audit": "out/128d-crash-ab-prepared/A/isa-evidence/lift_session.o.json"
+    },
+    {
+      "name": "src__video_core__buffer_cache__buffer_cache.cpp.o",
+      "path": "out/128c-crash-ab/A/buffer_cache.o",
+      "sha256": "80676ab3cda5e1eae70004488b619443a757b65904e7672511b93dfde2620ba0",
+      "decoded_words": 56075,
+      "prohibited": 0,
+      "audit": "out/128d-crash-ab-prepared/A/isa-evidence/buffer_cache.o.json"
+    }
+  ],
+  "hash_coverage": {
+    "linked_objects": 732,
+    "unchanged_vs_control": 730,
+    "changed_vs_control": 2,
+    "changes": [
+      {
+        "name": "lift_session.o",
+        "control_sha256": "13c0664ecd48b1286894a2891a0d19f8b3595759dcaef0b6c2629f290ba0c770",
+        "selected_sha256": "20c43b80ee1e18e36c28dee0f586621bd08e9532c9bdb5a7b3b90f0db5425c12",
+        "actual_sha256": "20c43b80ee1e18e36c28dee0f586621bd08e9532c9bdb5a7b3b90f0db5425c12"
+      },
+      {
+        "name": "member/src__video_core__buffer_cache__buffer_cache.cpp.o",
+        "control_sha256": "023f7082d7f4c591048a3197101664e0150df3796b32e71dbcfea48b42788cb1",
+        "selected_sha256": "80676ab3cda5e1eae70004488b619443a757b65904e7672511b93dfde2620ba0",
+        "actual_sha256": "80676ab3cda5e1eae70004488b619443a757b65904e7672511b93dfde2620ba0"
+      }
+    ],
+    "all_selected_files_exist_and_match": true,
+    "unmatched_or_missing": []
+  },
+  "full_elf": {
+    "audit": "out/128d-crash-ab-prepared/A/isa-evidence/full-elf.json",
+    "sha256": "0dfbc022cd3c66d580bb6553520a9a27d728a7c6378e6bb978470d24efbbebbf",
+    "elf_sha256": "9462cc4612d2db04e409d8eefa956ad030b95ec1430c4e4ff04dbecb347c1615",
+    "decoded_words": 44269144,
+    "prohibited": 0,
+    "conditional_sme_sve_observations": 20,
+    "observations_match_audited_B_instruction_text": true
+  },
+  "hashes_initial": {
+    "nro": "e4b75c8333424f03023ce19070079254fbeb2a1cc80c9c3ad7a8386af1744ec1",
+    "elf_raw": "c04990abc0a98fdb27e7ff7622a6fbf439cab82b5fe1c8c8fa8a7d176fe7df2e",
+    "elf_final": "9462cc4612d2db04e409d8eefa956ad030b95ec1430c4e4ff04dbecb347c1615",
+    "map": "cef5d4c4c76dcffb81fef6272b421236f829948766c823f709f8cd2f0b47a6df",
+    "nacp": "4d6c52fac33aa0e2ba81b6d82cd1614d5c4f939ffd276a07a88e0ffa009f19a4"
+  },
+  "hashes_final": {
+    "nro": "e4b75c8333424f03023ce19070079254fbeb2a1cc80c9c3ad7a8386af1744ec1",
+    "elf_raw": "c04990abc0a98fdb27e7ff7622a6fbf439cab82b5fe1c8c8fa8a7d176fe7df2e",
+    "elf_final": "9462cc4612d2db04e409d8eefa956ad030b95ec1430c4e4ff04dbecb347c1615",
+    "map": "cef5d4c4c76dcffb81fef6272b421236f829948766c823f709f8cd2f0b47a6df",
+    "nacp": "4d6c52fac33aa0e2ba81b6d82cd1614d5c4f939ffd276a07a88e0ffa009f19a4"
+  },
+  "artifact_hash_checks": {
+    "nro": {
+      "path": "out/128d-crash-ab-prepared/A/128d-A-t351-only-ME1.nro",
+      "declared_sha256": "e4b75c8333424f03023ce19070079254fbeb2a1cc80c9c3ad7a8386af1744ec1",
+      "initial_sha256": "e4b75c8333424f03023ce19070079254fbeb2a1cc80c9c3ad7a8386af1744ec1",
+      "final_sha256": "e4b75c8333424f03023ce19070079254fbeb2a1cc80c9c3ad7a8386af1744ec1",
+      "matches_initial": true,
+      "bytes": 189628472
+    },
+    "elf_raw": {
+      "path": "out/128d-crash-ab-prepared/A/128d-A-t351-only-ME1.elf",
+      "declared_sha256": "c04990abc0a98fdb27e7ff7622a6fbf439cab82b5fe1c8c8fa8a7d176fe7df2e",
+      "initial_sha256": "c04990abc0a98fdb27e7ff7622a6fbf439cab82b5fe1c8c8fa8a7d176fe7df2e",
+      "final_sha256": "c04990abc0a98fdb27e7ff7622a6fbf439cab82b5fe1c8c8fa8a7d176fe7df2e",
+      "matches_initial": true,
+      "bytes": 386049736
+    },
+    "elf_final": {
+      "path": "out/128d-crash-ab-prepared/A/128d-A-t351-only-ME1-nx2.elf",
+      "declared_sha256": "9462cc4612d2db04e409d8eefa956ad030b95ec1430c4e4ff04dbecb347c1615",
+      "initial_sha256": "9462cc4612d2db04e409d8eefa956ad030b95ec1430c4e4ff04dbecb347c1615",
+      "final_sha256": "9462cc4612d2db04e409d8eefa956ad030b95ec1430c4e4ff04dbecb347c1615",
+      "matches_initial": true,
+      "bytes": 386049736
+    },
+    "map": {
+      "path": "out/128d-crash-ab-prepared/A/128d-A-t351-only-ME1.map",
+      "declared_sha256": "cef5d4c4c76dcffb81fef6272b421236f829948766c823f709f8cd2f0b47a6df",
+      "initial_sha256": "cef5d4c4c76dcffb81fef6272b421236f829948766c823f709f8cd2f0b47a6df",
+      "final_sha256": "cef5d4c4c76dcffb81fef6272b421236f829948766c823f709f8cd2f0b47a6df",
+      "matches_initial": true,
+      "bytes": 28310794
+    },
+    "nacp": {
+      "path": "out/128d-crash-ab-prepared/A/128d-A-t351-only-ME1.nacp",
+      "declared_sha256": "4d6c52fac33aa0e2ba81b6d82cd1614d5c4f939ffd276a07a88e0ffa009f19a4",
+      "initial_sha256": "4d6c52fac33aa0e2ba81b6d82cd1614d5c4f939ffd276a07a88e0ffa009f19a4",
+      "final_sha256": "4d6c52fac33aa0e2ba81b6d82cd1614d5c4f939ffd276a07a88e0ffa009f19a4",
+      "matches_initial": true,
+      "bytes": 16384
+    }
+  },
+  "result": {
+    "isa_audit": "PASS_ISA_ONLY",
+    "global_provenance": "NOT_ACCREDITED",
+    "candidate_unchanged": true,
+    "candidate_recompiled": false,
+    "ftp_used": false,
+    "physical_validation": false
+  },
+  "limits": [
+    "The two identity-changed objects and complete final ELF were audited; 730 other linked objects are retained by exact selected-object hash, not source-to-object provenance.",
+    "The 20 SME/SVE instructions match the separately audited B instruction text; guard proof is inherited from audited 128b control, whose linked driver archives are hash-identical.",
+    "Global source-to-object provenance remains NOT_ACCREDITED; this is an ISA-only result, not a physical validation or gameplay claim."
+  ],
+  "evidence": {
+    "input_hashes": "out/128d-crash-ab-prepared/A/isa-evidence/input-hashes.json",
+    "input_hashes_sha256": "0924b51f2d595e6c1f3de69272704567725194dc57de92683282432e18d7017a",
+    "changed_object_audits": [
+      "out/128d-crash-ab-prepared/A/isa-evidence/lift_session.o.json",
+      "out/128d-crash-ab-prepared/A/isa-evidence/buffer_cache.o.json"
+    ],
+    "full_elf_audit": "out/128d-crash-ab-prepared/A/isa-evidence/full-elf.json"
+  },
+  "timestamp_utc": "2026-12-01T21:03:46.722022+00:00"
+}
