@@ -9,5 +9,5 @@ def run(cmd,name):
 run(['aarch64-linux-gnu-gcc',*flags,*sources,'-Wl,-T,'+str(R/'runtime/switch/source/bounded_dispatch_metadata.ld'),'-o',B/'qemu'],'qemu-build');results={}
 for mode in ['normal','io-fail','short-write','watchdog','entry-reject','wrong-owner','ambiguous','internal-call']:
  log=B/(mode+'.journal');log.unlink(missing_ok=True);results[mode]=run(['qemu-aarch64-static',B/'qemu',mode,log],'qemu-'+mode).strip()
-results['state_cases_per_mode']=384;results['actual_callback_sha256']=hashlib.sha256(text[a:b].encode()).hexdigest()
+results['state_cases_per_mode']=640;results['actual_callback_sha256']=hashlib.sha256(text[a:b].encode()).hexdigest()
 (O/'qemu-results.json').write_text(json.dumps(results,indent=2));print(json.dumps(results))

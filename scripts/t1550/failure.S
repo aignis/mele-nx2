@@ -105,7 +105,7 @@ tbz x16,#1,1f
 b _lift_bounded_jump_live
 1:
 bl _lift_bounded_call
-brk #0
+b test_local
 .global test_local
 test_local:
 adrp x16,after_sp

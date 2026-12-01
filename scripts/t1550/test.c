@@ -46,7 +46,9 @@ static void *guest_route(void *p){
   LiftGuestContext *ctx=lift_guest_context_current();ctx->pf=soft&1;ctx->af=(soft>>1)&1;ctx->df=(soft>>2)&1;
   for(unsigned target=0;target<3;target++){
    request_target=target==0?0x1010:target==1?0x2000:0x3000;
+   request_operation=2;
    safe_test_run();assert(!memcmp(&input,&output,sizeof input));assert(before_sp==after_sp && canary==0x1234);
+   if(target){request_operation=1;safe_test_run();assert(!memcmp(&input,&output,sizeof input));assert(before_sp==after_sp && canary==0x1234);request_operation=2;}
    assert(ctx->pf==(soft&1)&&ctx->af==((soft>>1)&1)&&ctx->df==((soft>>2)&1));
   }
  }
