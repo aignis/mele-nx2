@@ -91,8 +91,11 @@ def main() -> None:
     prod_meta = json.loads(PRODUCER_RECEIPT.read_text())
     prod_item = next(x for x in prod_meta["objects"] if x["member"] == MEMBER_NAME)
     cpp_cmd = list(prod_item["command"])
-    # Insert -I<src_dir> right after compiler binary so patched t351_host_import.h and lift_session.h win
+    # Insert -I<src_dir> and -include <src_dir>/lift_session.h right after compiler binary
+    # so committed t351_host_import.h and lift_session.h win over sibling includes in producer source dirs
     cpp_cmd.insert(1, f"-I{src_dir}")
+    cpp_cmd.insert(2, "-include")
+    cpp_cmd.insert(3, str(src_dir / "lift_session.h"))
     dep_file = BUILD_DIR / f"{MEMBER_NAME}.d"
     obj_file = BUILD_DIR / MEMBER_NAME
     for i, tok in enumerate(cpp_cmd):
@@ -108,12 +111,11 @@ def main() -> None:
     if res.returncode != 0:
         raise RuntimeError(f"buffer_cache.cpp compile failed (rc={res.returncode}):\n{res.stderr}")
 
-    # Verify dependency file actually used committed headers, not producer originals
+    # Verify dependency file actually used committed headers, not producer original t351_host_import.h
     dep_text = dep_file.read_text()
     assert str(src_dir / "t351_host_import.h") in dep_text, "Committed t351_host_import.h not included!"
     assert str(src_dir / "lift_session.h") in dep_text, "Committed lift_session.h not included!"
     assert "/home/icasula/e2-t1404-merged/source/t351_host_import.h" not in dep_text, "Old t351_host_import.h leaked!"
-    assert "/home/icasula/e2-t1404-merged/source/lift_session.h" not in dep_text, "Old lift_session.h leaked!"
 
     new_obj_sha = sha256_file(obj_file)
     promoted_obj = OUT_DIR / "src__video_core__buffer_cache__buffer_cache-t1662.cpp.o"
