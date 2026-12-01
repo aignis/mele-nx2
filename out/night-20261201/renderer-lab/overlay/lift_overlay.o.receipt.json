@@ -1,0 +1,162 @@
+{
+  "schema_version": "2.0",
+  "producer_kind": "compile_wrapper",
+  "producer_tool": "compile_with_receipt.py",
+  "started_utc": "2026-12-01T23:37:50.671171Z",
+  "finished_utc": "2026-12-01T23:37:50.832320Z",
+  "duration_s": 0.161187,
+  "cwd": "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-f2c060",
+  "toolchain": {
+    "compiler_path": "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+    "compiler_realpath": "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+    "compiler_sha256": "9504c291350607593defc0bf3d042d5ed5eb61668d2ca0b22594f7174d952a4b",
+    "compiler_version": "aarch64-none-elf-gcc (devkitA64) 15.2.0"
+  },
+  "command": [
+    "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+    "-std=gnu11",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fPIE",
+    "-D__SWITCH__",
+    "-D__SWITCH2__",
+    "-DLIFT_GFX",
+    "-mcpu=cortex-a78c+crypto",
+    "-mno-outline-atomics",
+    "-I/opt/devkitpro/libnx/include",
+    "-I/mnt/v/masseffect/me1-sw2/out/night-20261201/renderer-lab/overlay",
+    "-MMD",
+    "-MF",
+    "/tmp/me1-build/t1759/lift_overlay.o.d",
+    "-c",
+    "/mnt/v/masseffect/me1-sw2/out/night-20261201/renderer-lab/overlay/lift_overlay.c",
+    "-o",
+    "/tmp/me1-build/t1759/lift_overlay.o"
+  ],
+  "compile_returncode": 1,
+  "sources": [
+    {
+      "origin": "git",
+      "repo": "/home/icasula/e1-spin-fastpath/src",
+      "commit": "6047fea297a47f451699e38b52c26aa215923d3e",
+      "git_path": "out/night-20261201/renderer-lab/overlay/lift_overlay.c",
+      "git_blob_oid": "6bb0aebf9767f6c16588b8ce4930fea95ed7773d",
+      "git_blob_sha256": "6f83548cfec8759912becdb29dac330dfb26bf8ee3f61fd1f3693e20d28670a0",
+      "local_path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/renderer-lab/overlay/lift_overlay.c",
+      "sha256_before": "6f83548cfec8759912becdb29dac330dfb26bf8ee3f61fd1f3693e20d28670a0",
+      "sha256_after": "6f83548cfec8759912becdb29dac330dfb26bf8ee3f61fd1f3693e20d28670a0"
+    }
+  ],
+  "headers": [
+    {
+      "origin": "git",
+      "repo": "/home/icasula/e1-spin-fastpath/src",
+      "commit": "6047fea297a47f451699e38b52c26aa215923d3e",
+      "git_path": "out/night-20261201/renderer-lab/overlay/overlay.h",
+      "git_blob_oid": "2256eaa3fc666141f7f26e3bd01ced4d792140cf",
+      "git_blob_sha256": "1b516a80169d42a89f2fe4e6795703d22f3dc90650fd1ed4942987993ea46a19",
+      "local_path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/renderer-lab/overlay/overlay.h",
+      "sha256_before": "1b516a80169d42a89f2fe4e6795703d22f3dc90650fd1ed4942987993ea46a19",
+      "sha256_after": "1b516a80169d42a89f2fe4e6795703d22f3dc90650fd1ed4942987993ea46a19"
+    },
+    {
+      "origin": "git",
+      "repo": "/home/icasula/e1-spin-fastpath/src",
+      "commit": "6047fea297a47f451699e38b52c26aa215923d3e",
+      "git_path": "out/night-20261201/renderer-lab/overlay/lift_diag.h",
+      "git_blob_oid": "d3989b4ce0a8d8cb9408e39c334d0679710ab6e8",
+      "git_blob_sha256": "c706138a2dff48d5554f5f5f17c99222ebd212bb3aeb6792e4519da3e220aefc",
+      "local_path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/renderer-lab/overlay/lift_diag.h",
+      "sha256_before": "c706138a2dff48d5554f5f5f17c99222ebd212bb3aeb6792e4519da3e220aefc",
+      "sha256_after": "c706138a2dff48d5554f5f5f17c99222ebd212bb3aeb6792e4519da3e220aefc"
+    },
+    {
+      "origin": "git",
+      "repo": "/home/icasula/e1-spin-fastpath/src",
+      "commit": "6047fea297a47f451699e38b52c26aa215923d3e",
+      "git_path": "out/night-20261201/renderer-lab/overlay/lift_overlay.h",
+      "git_blob_oid": "3284c96dda9e4c5215197aa7b45706a27d628a57",
+      "git_blob_sha256": "01c12ff0de5522d550711055085c998f5b1822682e5be472fc049febd41b1549",
+      "local_path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/renderer-lab/overlay/lift_overlay.h",
+      "sha256_before": "01c12ff0de5522d550711055085c998f5b1822682e5be472fc049febd41b1549",
+      "sha256_after": "01c12ff0de5522d550711055085c998f5b1822682e5be472fc049febd41b1549"
+    },
+    {
+      "origin": "git",
+      "repo": "/home/icasula/e1-spin-fastpath/src",
+      "commit": "6047fea297a47f451699e38b52c26aa215923d3e",
+      "git_path": "out/night-20261201/renderer-lab/overlay/lift_instrumentation.h",
+      "git_blob_oid": "98bc6a1837a714dace75d2f6e060c11593a764e8",
+      "git_blob_sha256": "3617121614970dcb952e08255afb998356967b010fefbb0b635e2453ceef1b5d",
+      "local_path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/renderer-lab/overlay/lift_instrumentation.h",
+      "sha256_before": "3617121614970dcb952e08255afb998356967b010fefbb0b635e2453ceef1b5d",
+      "sha256_after": "3617121614970dcb952e08255afb998356967b010fefbb0b635e2453ceef1b5d"
+    },
+    {
+      "origin": "git",
+      "repo": "/home/icasula/e1-spin-fastpath/src",
+      "commit": "6047fea297a47f451699e38b52c26aa215923d3e",
+      "git_path": "out/night-20261201/renderer-lab/overlay/t8_diag_switches.h",
+      "git_blob_oid": "fd9fd816a47fd534b6cdc399bc7af89c83cd7992",
+      "git_blob_sha256": "65b390eaf0c10193cd1d0fc3c52ab30355aa0d96edbd5c0e00b00ad0a0968914",
+      "local_path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/renderer-lab/overlay/t8_diag_switches.h",
+      "sha256_before": "65b390eaf0c10193cd1d0fc3c52ab30355aa0d96edbd5c0e00b00ad0a0968914",
+      "sha256_after": "65b390eaf0c10193cd1d0fc3c52ab30355aa0d96edbd5c0e00b00ad0a0968914"
+    },
+    {
+      "origin": "git",
+      "repo": "/home/icasula/e1-spin-fastpath/src",
+      "commit": "6047fea297a47f451699e38b52c26aa215923d3e",
+      "git_path": "out/night-20261201/renderer-lab/overlay/lift_vc_profile.h",
+      "git_blob_oid": "e6b167f6c7987ce484af2e922dc1f55a3ade3454",
+      "git_blob_sha256": "9d7d1d15083946b1bf2a4709bae591292e92fcca6a59a17184ff899eb25e28a7",
+      "local_path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/renderer-lab/overlay/lift_vc_profile.h",
+      "sha256_before": "9d7d1d15083946b1bf2a4709bae591292e92fcca6a59a17184ff899eb25e28a7",
+      "sha256_after": "9d7d1d15083946b1bf2a4709bae591292e92fcca6a59a17184ff899eb25e28a7"
+    },
+    {
+      "origin": "git",
+      "repo": "/home/icasula/e1-spin-fastpath/src",
+      "commit": "6047fea297a47f451699e38b52c26aa215923d3e",
+      "git_path": "out/night-20261201/renderer-lab/overlay/lift_thread_cpu_fmt.h",
+      "git_blob_oid": "5b4e5388da5ca100837f1fe6419de99ce0393e3b",
+      "git_blob_sha256": "7dca8da127898539a7a9fcd98666b72f2c93469b795677b268c8ac2f4a767136",
+      "local_path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/renderer-lab/overlay/lift_thread_cpu_fmt.h",
+      "sha256_before": "7dca8da127898539a7a9fcd98666b72f2c93469b795677b268c8ac2f4a767136",
+      "sha256_after": "7dca8da127898539a7a9fcd98666b72f2c93469b795677b268c8ac2f4a767136"
+    },
+    {
+      "origin": "git",
+      "repo": "/home/icasula/e1-spin-fastpath/src",
+      "commit": "6047fea297a47f451699e38b52c26aa215923d3e",
+      "git_path": "out/night-20261201/renderer-lab/overlay/renderer_overlay.h",
+      "git_blob_oid": "57f7c0758e64df1b5b2521b5a0b019a6c676ad39",
+      "git_blob_sha256": "e9254400fb770cc8e8c7b231c7f69a356ac0e5cfe72fe8439b6b1c1b14f882a4",
+      "local_path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/renderer-lab/overlay/renderer_overlay.h",
+      "sha256_before": "e9254400fb770cc8e8c7b231c7f69a356ac0e5cfe72fe8439b6b1c1b14f882a4",
+      "sha256_after": "e9254400fb770cc8e8c7b231c7f69a356ac0e5cfe72fe8439b6b1c1b14f882a4"
+    },
+    {
+      "origin": "git",
+      "repo": "/home/icasula/e1-spin-fastpath/src",
+      "commit": "6047fea297a47f451699e38b52c26aa215923d3e",
+      "git_path": "out/night-20261201/renderer-lab/renderer_lab_v1.h",
+      "git_blob_oid": "51b4f9a7253995c34bba75d919d83e934c6ba963",
+      "git_blob_sha256": "8e3c260edf54b764580b04a819a0958c7511b7131cf5e1830a4dc705a90226d6",
+      "local_path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/renderer-lab/renderer_lab_v1.h",
+      "sha256_before": "8e3c260edf54b764580b04a819a0958c7511b7131cf5e1830a4dc705a90226d6",
+      "sha256_after": "8e3c260edf54b764580b04a819a0958c7511b7131cf5e1830a4dc705a90226d6"
+    }
+  ],
+  "depfile": null,
+  "transformations": [],
+  "object": {
+    "name": "lift_overlay.o",
+    "path": "/tmp/me1-build/t1759/lift_overlay.o",
+    "sha256": null,
+    "size_bytes": null
+  },
+  "receipt_digest_sha256": "6746dcb0d1f8f2b0a76a6800eba28ab8f6316c181cc94956ece10ffb6bef8431"
+}
