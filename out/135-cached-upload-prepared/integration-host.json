@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "abi": 1,
+  "size": 48,
+  "offset_xxh3_bytes": 32,
+  "offset_frames": 40,
+  "modes": [
+    "OFF",
+    "ON"
+  ],
+  "scope": "literal Scan and OnUploadStaged, real XXH3, GuestToHost/page lookup mocked; actual exported C functions retained; allocation metadata and frame endpoints injected; Native host integration plus actual cached UI freeze/snapshot/window at 0.031 MiB/frame OFF/ON. No physical GPU/cache test."
+}

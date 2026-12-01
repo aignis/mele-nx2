@@ -1,0 +1,11 @@
+{
+  "task": "T1702 (enlace cached 135)",
+  "status": "LINK_CHECK_NRO_AND_LOAD_ORDER_PASS",
+  "elf": "/mnt/v/masseffect/build/t1701/135-cached-upload-on133-ME1-nx2.elf",
+  "nro": "/mnt/v/masseffect/build/t1701/135-cached-upload-on133-ME1.nro",
+  "nro_sha256": "edd9df4253525493658e1284697057abbf2f3b18f9b3835d195d73ca38596cf5",
+  "review": "PENDING",
+  "isa": "PENDING",
+  "receipts_gate": "RUNNING",
+  "ftp": false
+}

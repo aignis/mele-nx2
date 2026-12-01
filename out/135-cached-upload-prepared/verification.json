@@ -1,47 +1,29 @@
 {
   "task": "T1702 (enlace cached 135)",
-  "status": "BLOCKED_BACKEND_RECEIPT_HEADER_CONFLICT",
-  "utc": "2026-12-01T20:56:14.916720+00:00",
+  "status": "LINK_CHECK_NRO_PASS_RECEIPTS_RUNNING",
+  "elf": "/mnt/v/masseffect/build/t1701/135-cached-upload-on133-ME1-nx2.elf",
+  "nro": "/mnt/v/masseffect/build/t1701/135-cached-upload-on133-ME1.nro",
+  "nro_sha256": "edd9df4253525493658e1284697057abbf2f3b18f9b3835d195d73ca38596cf5",
+  "review": "PENDING",
+  "isa": "PENDING",
+  "receipts_gate": "RUNNING",
+  "ftp": false,
+  "utc": "2026-12-01T21:07:16.314798+00:00",
   "base": "133 exact",
-  "preparation_reused": "out/135-cached-upload-prepared/preflight.json",
-  "recipes_frozen": {
-    "compose-recipe.json": "c4b92affc71d062ff056072f95737df044fff74e6d2861dcb9ec28b4bef98b1c",
-    "runtime-ui-recipe.json": "e459540ef22f4dbc5d3b70d18e87d3e2dd7b18eb8b148b47f813f663e15349c4",
-    "overlay-recipe.json": "addd995c79b8130453a3502feb5f6ccf8778eaf42be88a9969564199a7e5cb00"
-  },
-  "recipe_directory": "out/135-cached-upload-prepared/frozen",
-  "renderer": "T1698 corrected, three changed objects plus backend retained as explicitly declared",
-  "objects_frozen": 7,
-  "checks": {
-    "object_hashes": "PASS",
-    "recipe_hashes": "FROZEN",
-    "joint_ABI": "PASS_SYMBOLS_AND_IDENTICAL_SHARED_HEADER",
-    "selector_QEMU": "REUSED_PASS_4_SCENARIOS",
-    "source_header_precheck": "FAIL_BACKEND_ONLY",
-    "clean_link": "NOT_RUN",
-    "check_nro": "NOT_RUN"
-  },
-  "header_conflicts": [
-    {
-      "path": "/mnt/v/masseffect/me1-sw2/out/cached-upload-on133/source/cached_telemetry1695.h",
-      "expected": "45482ec2d76508e98c91242819bca1d1701d5a6a5e47d6809981618dc1fc38f0",
-      "actual": "5e4170dad294128d5f3ca0d7a0ecb499c268420b757a0e78927704c63921cc05",
-      "git_path": "scripts/t1695/dependencies/45482ec2d76508e98c91242819bca1d1701d5a6a5e47d6809981618dc1fc38f0/cached_telemetry1695.h",
-      "commit": "8fe60b517c8b05f47f26b6cd9f98753b6022f59d"
-    },
-    {
-      "path": "/mnt/v/masseffect/me1-sw2/out/cached-upload-on133/source/t8_dirty_scanner.h",
-      "expected": "59ac0a737a0ab4b72272fa4aff22f4631c84d371585b6a62cda5aea6eeac3eb7",
-      "actual": "452198128adc71deb3526b04b0b6b8985df8b78ed7fd39d18bbc633726f3096e",
-      "git_path": "scripts/t1695/dependencies/59ac0a737a0ab4b72272fa4aff22f4631c84d371585b6a62cda5aea6eeac3eb7/t8_dirty_scanner.h",
-      "commit": "8fe60b517c8b05f47f26b6cd9f98753b6022f59d"
-    }
-  ],
-  "backend_retain_claim": "out/cached-upload-on133/backend-retained-check.json establishes unchanged bodies, but does not restore original receipt header paths",
-  "limit": "check_nro reads receipt local_path directly; no relocation facility. Cannot simultaneously validate original backend header bytes and corrected consumer header bytes at those shared paths. Receipts unchanged.",
-  "resolution": "E3 compile only backend.cpp against current corrected headers with compile_with_receipt and publish updated compose-recipe; alternative needs a verified receipt relocation facility, not edited receipts.",
   "profiler": false,
-  "profile_owner_delta": false,
-  "AB": false,
-  "ftp": false
+  "source_header_precheck": "PASS_7_OBJECTS",
+  "joint_ABI": "PASS",
+  "selector_QEMU": "REUSED_PASS_4_SCENARIOS",
+  "new_integration": "PASS_NATIVE_HOST_OFF_ON_UI_REAL_SNAPSHOT",
+  "limitations": [
+    "ON adds a lazy 16 MiB ring: capacity, pressure, VMA block and lifetime changes prevent attributing gains exclusively to cache",
+    "Effective/type/fallback only reflect actual OnUploadStaged reads, including temporary/fallback allocations; real mixtures report UNKNOWN",
+    "Known current Download invalidation ordering defect remains unchanged and is documented",
+    "Hash byte scope is actual OnUploadStaged only; guest Scan, texture and pipeline hashes excluded",
+    "Inherited base objects preserved by hash without compiler source provenance; no global provenance PASS",
+    "No physical test, NRO or FTP; E1 UI is separate",
+    "Full compile-receipt gate running; not yet delivery-ready",
+    "Inherited source-object linkage not accredited",
+    "No physical UI/GPU validation"
+  ]
 }

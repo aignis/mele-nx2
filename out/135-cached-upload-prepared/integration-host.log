@@ -1,0 +1,2 @@
+PASS OFF: literal guest Scan excluded; staging actual XXH3 only; existing counters preserved; unread/unrelated Upload excluded; temporary mixed UNKNOWN; read fallback; coherent ABI snapshot
+PASS ON: literal guest Scan excluded; staging actual XXH3 only; existing counters preserved; unread/unrelated Upload excluded; temporary mixed UNKNOWN; read fallback; coherent ABI snapshot
