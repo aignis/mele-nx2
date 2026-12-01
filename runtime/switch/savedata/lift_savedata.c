@@ -49,7 +49,7 @@ static void put32(void*p,uint32_t x){memcpy(p,&x,4);}
 static int text(uint8_t*g,uint64_t s,uint64_t p,char*out,size_t cap){
  if(!valid(s,p,1))return 0;size_t i;for(i=0;i<cap && i<s-p;i++){out[i]=g[p+i];if(!out[i])return 1;}return 0;
 }
-static int component(const char*p){size_t z=strlen(p);if(!z || z>31 || !strcmp(p,".") || !strcmp(p,".."))return 0;for(;*p;p++)if(!((*p>='a'&&*p<='z')||(*p>='A'&&*p<='Z')||(*p>='0'&&*p<='9')||*p=='_'||*p=='-'||*p=='.'))return 0;return 1;}
+static int component(const char*p){size_t z=strlen(p);if(!z || z>31 || !strcmp(p,".") || !strcmp(p,".."))return 0;for(;*p;p++)if(!((*p>='a'&&*p<='z')||(*p>='A'&&*p<='Z')||(*p>='0'&&*p<='9')||*p=='@'||*p=='_'||*p=='-'||*p=='.'))return 0;return 1;}
 static uint32_t sd_error(void){return errno==ENOENT?SD(8):errno==EEXIST?SD(7):errno==ENOSPC?SD(10):SD(11);}
 static uint64_t kernel_error(void){switch(errno){case ELOOP:case ENOTDIR:case EISDIR:return 0x8002000d;case EFAULT:return 0x8002000e;case EINVAL:return 0x80020016;case ENOENT:return 0x80020002;case EACCES:return 0x8002000d;case EBADF:return 0x80020009;case ENOSPC:return 0x8002001c;case EEXIST:return 0x80020011;default:return 0x80020005;}}
 /* The SD backend exposes no symbolic links. PC rejects links at every component. */
@@ -83,6 +83,38 @@ static int saved_open(const char*p,int flags){
   int fd=openat(dir,part,O_RDONLY|O_DIRECTORY|O_NOFOLLOW);if(fd<0)break;close(dir);dir=fd;part=next;
  }int saved=errno;close(dir);errno=saved;return result;
 #endif
+}
+/* OrbisKernelStat ABI from shadPS4 kernel/file_system.h: 120 bytes.
+ * Serialize fields explicitly; never copy the host's struct stat. */
+static void put64(void*p,uint64_t v){memcpy(p,&v,8);}
+static int saved_stat(const char*p,struct stat*st){
+#ifdef __SWITCH__
+ if(!checked_chain(p,0)){int e=errno;struct stat ignored;if(e==EACCES&&stat(p,&ignored)&&errno==ENOTDIR)e=ENOTDIR;errno=e;return -1;}return stat(p,st);
+#else
+ const char*rel=p+strlen(mount_path);while(*rel=='/')++rel;
+ if(!*rel)return fstat(mount_fd,st);
+ char b[512];if(strlen(rel)>=sizeof b){errno=ENAMETOOLONG;return -1;}strcpy(b,rel);
+ int dir=dup(mount_fd);if(dir<0)return -1;char*save,*part=strtok_r(b,"/",&save);int result=-1;
+ while(part){char*next=strtok_r(NULL,"/",&save);if(!next){result=fstatat(dir,part,st,AT_SYMLINK_NOFOLLOW);if(!result&&S_ISLNK(st->st_mode)){errno=EACCES;result=-1;}break;}
+  int fd=openat(dir,part,O_RDONLY|O_DIRECTORY|O_NOFOLLOW);if(fd<0)break;close(dir);dir=fd;part=next;
+ }int error=errno;close(dir);errno=error;return result;
+#endif
+}
+static uint64_t stat_call(const char*p,uint8_t*out){
+ struct stat st;memset(out,0,120);if(saved_stat(p,&st)){
+  if(errno==ENOTDIR)return 0x80020014;if(errno==ENAMETOOLONG)return 0x8002003f;return kernel_error();
+ }
+ int dir=S_ISDIR(st.st_mode);if(!dir&&!S_ISREG(st.st_mode))return 0x80020005;
+ put32(out+4,(uint32_t)st.st_ino);
+ uint16_t mode=dir?0040777:(readonly?0100555:0100666),links=dir?2:1;
+ memcpy(out+8,&mode,2);memcpy(out+10,&links,2);
+ put64(out+24,st.st_atime);put64(out+40,st.st_mtime);put64(out+56,st.st_ctime);
+#ifndef __SWITCH__
+ put64(out+32,st.st_atim.tv_nsec);put64(out+48,st.st_mtim.tv_nsec);put64(out+64,st.st_ctim.tv_nsec);
+#endif
+ put64(out+72,dir?65536:(uint64_t)st.st_size);
+ put64(out+80,dir?128:((uint64_t)st.st_size+511)/512);
+ put32(out+88,dir||readonly?65536:32768);return 0;
 }
 int lift_savedata_set_root(const char*p){int r=-1;pthread_mutex_lock(&mutex);if(p && p[0]=='/' && strlen(p)<sizeof root && !mounted && !initialized && checked_chain(p,1)){strcpy(root,p);r=0;}pthread_mutex_unlock(&mutex);return r;}
 static int mount_name(uint8_t*g,uint64_t s,uint64_t p){char b[16];return text(g,s,p,b,sizeof b)&&!strcmp(b,"/savedata0");}
@@ -426,8 +458,13 @@ static int dispatch(const char*n,const uint64_t*a,uint8_t*g,uint64_t s,uint64_t*
  if(!strncmp(n,"sceSaveData",11)){*r=save_call(n,a,g,s);return 1;}
  /* T1462: FIOS ABI is unaccredited. No FIOS call reaches kernel error
   * translation or the private kernel descriptor table. Keep legacy dispatch. */
- if(!(EQ("sceKernelOpen")||EQ("sceKernelRead")||EQ("sceKernelWrite")||EQ("sceKernelClose")||EQ("sceKernelLseek")||EQ("sceKernelFsync")))return 0;
+ if(!(EQ("sceKernelStat")||EQ("sceKernelOpen")||EQ("sceKernelRead")||EQ("sceKernelWrite")||EQ("sceKernelClose")||EQ("sceKernelLseek")||EQ("sceKernelFsync")))return 0;
  uint64_t x=a[5],y=a[4],z=a[3];int index=-1;
+ if(EQ("sceKernelStat")){
+  char p[1024];int k=path(g,s,x,p);if(!k)return 0;
+  if(!valid(s,y,120)){*r=0x8002000e;return 1;}
+  if(k<0){*r=kernel_error();return 1;}*r=stat_call(p,g+y);return 1;
+ }
  if(EQ("sceKernelOpen")){
   char p[1024];int k=path(g,s,x,p);if(!k)return 0;if(k<0){*r=kernel_error();return 1;}
   uint32_t flags=(uint32_t)y;
