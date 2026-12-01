@@ -13,6 +13,7 @@ i=read(O/'identity-effective.json'); controls=read(O/'effective-controls.json');
 # Do not inherit superseded 127 coverage/review/physical claims.
 for key in ['savedata_binding_sha256','savedata_commit','new_targets','qemu_cases','replaced_cpu','checks','immutable_packages_verified','unchanged_runtime_objects','unchanged_corpus_objects','audit_scope','physical_validation']:
  i.pop(key,None)
+i['linker_layout']=dict(base_path='/opt/devkitpro/libnx/switch.ld',base_sha256=sha('/opt/devkitpro/libnx/switch.ld'),original_specs_sha256=sha('/opt/devkitpro/libnx/switch.specs'),effective_specs_sha256=sha(O/'switch-metadata.specs'),order='runtime INSERT, CPU INSERT, unchanged SDK switch.ld',fixture='minimal SDK ld: base-first rejected, INSERT-first passed')
 i.update(composition_commit=subprocess.check_output(['git','-C',str(R),'rev-parse','HEAD'],text=True).strip(),status='LINK CHECK_NRO CONTROLS PASS; REVIEW ISA PENDING',controls=controls,candidate_ready=True,upload_approved=False,physical_validation=False,review='PENDING',ISA='PENDING',FTP=False,audit_scope='full candidate; corpus and runtime changed',function_proof='validate_link.json')
 dump('identity-effective.json',i)
 for name,h in read(P/'receipt.json')['prior_manifests'].items():assert sha(O.parent/name/'SHA256SUMS')==h,name
