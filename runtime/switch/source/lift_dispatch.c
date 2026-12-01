@@ -1,3 +1,4 @@
+#include "partial-mode.h"
 #include "lift_terminal_runtime.h"
 #include "lift_videocore_invalidate.h"
 #ifdef LIFT_VIDEOCORE
@@ -203,6 +204,9 @@ static void host_shim_hit_inner(const void *shim, uint64_t site, LiftHleCall *ca
 /* Called from trampoline.S (_recomp_call_shim): x0 = shim, x1 = guest site.  The depth counter tells the dispatch
  * quota (lift_threads.c) that this fiber is inside an HLE and must not be preempted by it. */
 void host_shim_hit(const void *shim, uint64_t site, LiftHleCall *call) {
+#if defined(LIFT_SAFE_PARTIAL_MODE) && LIFT_SAFE_PARTIAL_MODE
+    if(!lift_partial_enter())lift_partial_park();
+#endif
 #ifdef LIFT_WG_ENABLED
     LiftWgFrame wg_bridge;uint64_t wg_ret=0,sp=call->args[7];if(sp<LIFT_GUEST_SIZE-8)memcpy(&wg_ret,guest+sp,8);lift_wg_enter("bridge",call->args,wg_ret,&wg_bridge);
 #endif
@@ -213,6 +217,7 @@ void host_shim_hit(const void *shim, uint64_t site, LiftHleCall *call) {
     lift_hle_enter();
     host_shim_hit_inner(shim, site, call);
     lift_hle_leave();
+    lift_partial_leave();
 #ifdef LIFT_WG_ENABLED
     lift_wg_leave(&wg_bridge);
 #endif

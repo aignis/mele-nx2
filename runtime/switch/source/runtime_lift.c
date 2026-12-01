@@ -1,3 +1,4 @@
+#include "partial-mode.h"
 #include "lift_terminal_runtime.h"
 #include "lift_session.h"
 #include "capture.h"
@@ -246,8 +247,12 @@ static void runtime_thread(void *arg) {
     pf_switch_principal();
     pf_event(PF_ROOT,0,0);
     lift_terminal_record("guest_main_enter",NULL,0);
+#if defined(LIFT_SAFE_PARTIAL_MODE) && LIFT_SAFE_PARTIAL_MODE
+    if(!lift_partial_enter())lift_partial_park();
+#endif
     g_entry_rax = call_guest_prologue((void *)&_fn_0x80, (uint64_t)(uintptr_t)guest, LIFT_STACK_OFF, LIFT_TLS_OFF,
                                       LIFT_ARGS_OFF, LIFT_ARGS_OFF + 0x40);
+    lift_partial_leave();
     pf_event(PF_END,0,0);
     lift_terminal_values("guest_main_return",g_entry_rax,(uintptr_t)__builtin_return_address(0),0,0);
     g_entry_done = 1;
@@ -267,7 +272,12 @@ static void ceiling_noop_sink(const LiftRenderJob *job, void *user) {
 
 static int stop_here(int n) {
     if (LIFT_STOP != n) return 0;
+#if !defined(LIFT_SAFE_PARTIAL_MODE) || !LIFT_SAFE_PARTIAL_MODE
     markf("LIFT_STOP_%ld clean exit (build s%ld)", n, n);
+#endif
+#if defined(LIFT_SAFE_PARTIAL_MODE) && LIFT_SAFE_PARTIAL_MODE
+    (void)lift_partial_service();lift_partial_park();
+#endif
     lift_rumble_shutdown();
     lift_sampler_stop();
 #ifdef LIFT_VIDEOCORE
@@ -381,6 +391,9 @@ int main(void) {
     { extern void lift_perf_boost_start(void); lift_perf_boost_start(); }
     /* ---- step 4: runtime thread (32 MiB host stack), and in the full build the jump to the guest */
     {
+#if defined(LIFT_SAFE_PARTIAL_MODE) && LIFT_SAFE_PARTIAL_MODE
+        if(!lift_partial_start_linked())lift_partial_park();
+#endif
         static Thread t;
         mark("LIFT_THREAD_CREATE_BEGIN");
         Result tr = threadCreate(&t, runtime_thread, NULL, NULL, RUNTIME_STACK, 0x2E, -2);
@@ -467,8 +480,15 @@ idle:
             mark(m);
             mark("LIFT_ENTRY_DONE_MARK_END");
         }
+        (void)lift_partial_service();
+#if defined(LIFT_SAFE_PARTIAL_MODE) && LIFT_SAFE_PARTIAL_MODE
+        if(lift_partial_stopped()){for(;;){(void)lift_partial_service();svcSleepThread(8000000ll);}}
+#endif
         svcSleepThread(8000000ll);
     }
+#if defined(LIFT_SAFE_PARTIAL_MODE) && LIFT_SAFE_PARTIAL_MODE
+    (void)lift_partial_service();lift_partial_park();
+#endif
     lift_rumble_shutdown();
 #ifdef LIFT_CEILING_SINK
     {

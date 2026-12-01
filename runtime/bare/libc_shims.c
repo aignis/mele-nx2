@@ -1,4 +1,17 @@
-﻿/* Provisional HLE implementations for the imports the ARM64 trace actually reaches.
+#include "partial-mode.h"
+
+#if defined(LIFT_SAFE_PARTIAL_MODE) && LIFT_SAFE_PARTIAL_MODE
+extern uint64_t call_guest_cb(void *,uint64_t,uint64_t,uint64_t,uint64_t,uint64_t,uint64_t);
+static uint64_t lsp_call_guest_cb(void *fn,uint64_t base,uint64_t fs,uint64_t sp,uint64_t a,uint64_t b,uint64_t c){
+ if(!lift_partial_enter())lift_partial_park();
+ uint64_t result=call_guest_cb(fn,base,fs,sp,a,b,c);
+ lift_partial_leave();return result;
+}
+#else
+#define lsp_call_guest_cb call_guest_cb
+#endif
+
+/* Provisional HLE implementations for the imports the ARM64 trace actually reaches.
  *
  * This is the piece that makes shims *return* something meaningful instead of the default
  * zero. It is deliberately small and dependency-free: guest memory is addressed as
@@ -1712,7 +1725,7 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         void *fn = recomp_lookup_guest(rcx);
         if (!fn || n < 2 || !sz || n > (GUEST_SIZE / sz) || !gok(base, n * sz)) return 0;
         uint64_t gsp = (a[7] - 1024u) & ~15ull, fs = a[18];
-#define QCMP(i, j) ((int32_t)call_guest_cb(fn, (uint64_t)guest, fs, gsp, base + (i) * sz, base + (j) * sz, 0))
+#define QCMP(i, j) ((int32_t)lsp_call_guest_cb(fn, (uint64_t)guest, fs, gsp, base + (i) * sz, base + (j) * sz, 0))
 #define QSWAP(i, j) do { uint8_t *p_ = gmem(base + (i) * sz), *q_ = gmem(base + (j) * sz); \
             for (uint64_t k_ = 0; k_ < sz; k_++) { uint8_t t_ = p_[k_]; p_[k_] = q_[k_]; q_[k_] = t_; } } while (0)
         for (uint64_t start = (n - 2) / 2 + 1; start-- > 0;) {
@@ -1762,7 +1775,7 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
          * over callback execution. A zero result releases the claim for retry. */
         void *fn=recomp_lookup_guest(rsi);
         lift_sync_assert_unlocked();
-        uint64_t r=fn?call_guest_cb(fn,(uint64_t)guest,a[18],(a[7]-1024u)&~15ull,0,rdx,0):0;
+        uint64_t r=fn?lsp_call_guest_cb(fn,(uint64_t)guest,a[18],(a[7]-1024u)&~15ull,0,rdx,0):0;
         lift_mutex_lock(&sync_lock);
         if ((uint32_t)r) __atomic_store_n(&g[0],1,__ATOMIC_RELEASE);
         g[1]=0;lift_mutex_unlock(&sync_lock);
@@ -3496,6 +3509,7 @@ static int service_can_block(const char *n) {
  return n && (str_eq(n,"qsort") || str_eq(n,"_ZSt13_Execute_onceRSt9once_flagPFiPvS1_PS1_ES1_") || str_eq(n,"__cxa_guard_acquire") || str_eq(n,"scePthreadJoin") || str_eq(n,"pthread_join") || str_eq(n,"sceKernelWaitSema") || str_eq(n,"sceKernelWaitEventFlag") || str_eq(n,"scePthreadMutexLock") || str_eq(n,"pthread_mutex_lock") || str_eq(n,"scePthreadMutexTimedlock") || str_eq(n,"pthread_mutex_timedlock") || str_eq(n,"scePthreadCondWait") || str_eq(n,"pthread_cond_wait") || str_eq(n,"scePthreadCondTimedwait") || str_eq(n,"pthread_cond_timedwait") || str_eq(n,"sceKernelUsleep") || str_eq(n,"usleep") || str_eq(n,"sceKernelSleep") || str_eq(n,"sleep") || str_eq(n,"sceKernelNanosleep") || str_eq(n,"nanosleep"));
 }
 uint64_t hle_dispatch_frame(const char *name,const uint64_t *args,LiftHleResult *result) {
+ if(!lift_partial_enter())lift_partial_park();
  if(service_can_block(name)) lift_sync_assert_unlocked();
 #ifdef LIFT_WG_ENABLED
  LiftWgFrame wg_frame;uint64_t wg_ret=0;if(gok(args[7],8))memcpy(&wg_ret,guest+args[7],8);lift_wg_enter(name,args,wg_ret,&wg_frame);
@@ -3507,6 +3521,7 @@ uint64_t hle_dispatch_frame(const char *name,const uint64_t *args,LiftHleResult 
 #ifdef LIFT_WG_ENABLED
  lift_wg_leave(&wg_frame);
 #endif
+ lift_partial_leave();
  return value;
 }
 static uint64_t hle_dispatch_same(HleServiceActivation *activation,const char *name,const uint64_t *args) {

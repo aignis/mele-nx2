@@ -1,3 +1,4 @@
+#include "partial-mode.h"
 /* SPDX-License-Identifier: MIT */
 #include "lift_sync.h"
 #include <time.h>
@@ -124,12 +125,19 @@ static unsigned wg_stall(void){return wg_limit("ME1_WAIT_GRAPH_STALL_SECONDS",30
 static void *wg_monitor(void *unused){
  (void)unused;uint64_t last_report=0;unsigned seconds=wg_budget();uint64_t stall_ns=(uint64_t)wg_stall()*1000000000ull;
  for(;;){
+#if defined(LIFT_SAFE_PARTIAL_MODE) && LIFT_SAFE_PARTIAL_MODE
+  if(lift_partial_stopped())lift_partial_park();
+#endif
   struct timespec nap={0,100000000};nanosleep(&nap,NULL);uint64_t now=lift_wait_clock_ns(0),last=__atomic_load_n(&wg_last_flip,__ATOMIC_ACQUIRE),flips=__atomic_load_n(&wg_flips,__ATOMIC_RELAXED);
   if(now-last_report>=1000000000ull){uint64_t calls=0;for(int s=-1;s<48;s++){LiftWgSnapshot x;if(lift_wg_read(s,&x))calls+=x.calls;}dprintf(STDOUT_FILENO,"WG_PROGRESS elapsed_s=%.3f flips=%llu hle_calls=%llu\n",(double)(now-wg_start_ns)/1e9,(unsigned long long)flips,(unsigned long long)calls);last_report=now;}
   if((last && now-last>=stall_ns) || now-wg_start_ns>=(uint64_t)seconds*1000000000ull){
    dprintf(STDOUT_FILENO,"WG_BEGIN reason=%s elapsed_s=%.6f flips=%llu submits=%llu since_flip_s=%.6f snapshot=per-domain-not-global\n",last && now-last>=stall_ns?(stall_ns==30000000000ull?"FLIP_STALL_30S":"FLIP_STALL"):"BUDGET",(double)(now-wg_start_ns)/1e9,(unsigned long long)flips,(unsigned long long)__atomic_load_n(&wg_submits,__ATOMIC_RELAXED),last?(double)(now-last)/1e9:-1.0);
    for(int s=-1;s<48;s++){LiftWgSnapshot x;if(!lift_wg_read(s,&x)){dprintf(1,"WG_THREAD slot=%d snapshot=busy\n",s);continue;}if(!x.tid)continue;dprintf(1,"WG_THREAD slot=%d tid=%llu phase=%s active=%llu hle=%s calls=%llu since_s=%.6f rdi=0x%llx rsi=0x%llx rdx=0x%llx rcx=0x%llx r8=0x%llx rsp=0x%llx rbx=0x%llx ret=0x%llx predicate=%llu\n",s,(unsigned long long)x.tid,x.phase==2?"COND_WAIT_CALL":x.phase==1?"HLE":"GUEST_OR_BETWEEN_HLE",(unsigned long long)x.active,x.name?(const char*)(uintptr_t)x.name:"none",(unsigned long long)x.calls,(now>=x.since?(double)(now-x.since)/1e9:0.0),(unsigned long long)x.args[0],(unsigned long long)x.args[1],(unsigned long long)x.args[2],(unsigned long long)x.args[3],(unsigned long long)x.args[4],(unsigned long long)x.args[5],(unsigned long long)x.args[6],(unsigned long long)x.args[7],(unsigned long long)x.predicate);}
-   if(me1_wg_dump_threads)me1_wg_dump_threads();if(me1_wg_dump_hle)me1_wg_dump_hle();dprintf(1,"WG_END\n");_exit(124);
+   if(me1_wg_dump_threads)me1_wg_dump_threads();if(me1_wg_dump_hle)me1_wg_dump_hle();dprintf(1,"WG_END\n");
+#if defined(LIFT_SAFE_PARTIAL_MODE) && LIFT_SAFE_PARTIAL_MODE
+   lift_partial_park();
+#endif
+   _exit(124);
   }
  }
 }

@@ -1,3 +1,4 @@
+#include "partial-mode.h"
 /* Permanent terminal sink: bounded raw writes, no stdio/heap/diagnostic dependency. */
 #include "lift_terminal_runtime.h"
 #include <stdint.h>
@@ -158,7 +159,11 @@ int lift_terminal_start_heartbeat(void){
 #endif
  if(rc){__atomic_store_n(&heartbeat_run,0,__ATOMIC_RELEASE);lift_terminal_values("heartbeat_start_failed",rc,0,0,0);return 0;}lift_terminal_record("heartbeat_start",NULL,0);return 1;
 }
-void lift_terminal_stop_heartbeat(void){if(!__atomic_exchange_n(&heartbeat_run,0,__ATOMIC_ACQ_REL))return;
+void lift_terminal_stop_heartbeat(void){
+#if defined(LIFT_SAFE_PARTIAL_MODE) && LIFT_SAFE_PARTIAL_MODE
+ lift_partial_park(); /* Unverified participants/resources remain owned. */
+#endif
+if(!__atomic_exchange_n(&heartbeat_run,0,__ATOMIC_ACQ_REL))return;
 #ifdef __SWITCH__
  threadWaitForExit(&heartbeat_thread);threadClose(&heartbeat_thread);
 #else
@@ -166,3 +171,23 @@ void lift_terminal_stop_heartbeat(void){if(!__atomic_exchange_n(&heartbeat_run,0
 #endif
  lift_terminal_record("heartbeat_stop",NULL,0);
 }
+
+#if defined(LIFT_SAFE_PARTIAL_MODE) && LIFT_SAFE_PARTIAL_MODE
+#include "partial-mode.h"
+int lift_partial_terminal_sink(void *cookie,const LiftSafeFrame *f){
+ (void)cookie;int fd=__atomic_load_n(&terminal_fd,__ATOMIC_ACQUIRE);
+ if(fd<0 || !f){__atomic_add_fetch(&io_errors,1,__ATOMIC_RELAXED);return 0;}
+ Text t={{0},0};text(&t,"SAFE_PARTIAL schema=1 build=");textn(&t,terminal_build,64);text(&t," run=");textn(&t,terminal_run,64);
+ field(&t,"sequence",__atomic_add_fetch(&sequence,1,__ATOMIC_RELAXED));text(&t," workers=unknown quiescence=unknown teardown=forbidden");
+ xfield(&t,"target",f->target);xfield(&t,"owner",f->owner);xfield(&t,"site",f->site);xfield(&t,"guest_sp_numeric",f->gpr[4]);
+ field(&t,"error",f->error);field(&t,"operation",f->operation);xfield(&t,"host_sp",f->host_sp);xfield(&t,"nzcv",f->nzcv);xfield(&t,"fpcr",f->fpcr);xfield(&t,"fpsr",f->fpsr);xfield(&t,"soft_flags",f->soft_flags);
+ for(unsigned i=0;i<16;i++){text(&t," gpr");number(&t,i);byte(&t,'=');hex(&t,f->gpr[i]);}
+ const char *digits="0123456789abcdef";
+ for(unsigned i=0;i<32;i++){text(&t," vec");number(&t,i);byte(&t,'=');for(unsigned j=0;j<16;j++){unsigned v=f->vectors[i][j];byte(&t,digits[v>>4]);byte(&t,digits[v&15]);}}
+ if(t.n>=sizeof(t.data)-2){__atomic_add_fetch(&io_errors,1,__ATOMIC_RELAXED);return 0;}byte(&t,'\n');
+ ssize_t n;unsigned retries=0;do{n=RAW_WRITE(fd,t.data,t.n);}while(n<0 && errno==EINTR && ++retries<2);
+ if(n!=(ssize_t)t.n){__atomic_add_fetch(&io_errors,1,__ATOMIC_RELAXED);return 0;}
+ int rc;retries=0;do{rc=RAW_SYNC(fd);}while(rc<0 && errno==EINTR && ++retries<2);
+ if(rc){__atomic_add_fetch(&io_errors,1,__ATOMIC_RELAXED);return 0;}return 1;
+}
+#endif

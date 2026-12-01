@@ -1,3 +1,4 @@
+#include "partial-mode.h"
 /* SPDX-License-Identifier: GPL-2.0-or-later */
 #include "lift_session.h"
 #include "lift_shader_capture_optin.h"
@@ -253,6 +254,10 @@ static int session_path_line(const char *path, const char *kind) {
     return ok;
 }
 void lift_session_end(void) {
+#if defined(LIFT_SAFE_PARTIAL_MODE) && LIFT_SAFE_PARTIAL_MODE
+ lift_partial_park(); /* Unverified participants/resources remain owned. */
+#endif
+
     if (__atomic_exchange_n(&session_ending, 1, __ATOMIC_ACQ_REL) || !session_active) return;
     extern void lift_sampler_stop(void) __attribute__((weak));
     if (lift_sampler_stop) lift_sampler_stop();

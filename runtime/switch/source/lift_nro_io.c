@@ -1,3 +1,4 @@
+#include "partial-mode.h"
 #include "lift_terminal_runtime.h"
 /* Platform layer of runtime-lift.nro (Switch 2): everything the bare runtime gets from QEMU
  * semihosting and its timer IRQ, rewritten over libnx/libounce.  Nothing here edits runtime/bare.
@@ -920,6 +921,10 @@ void lift_profile_final(void) {
 }
 
 void lift_sampler_stop(void) {
+#if defined(LIFT_SAFE_PARTIAL_MODE) && LIFT_SAFE_PARTIAL_MODE
+ lift_partial_park(); /* Unverified participants/resources remain owned. */
+#endif
+
     if (!__atomic_load_n(&g_sampler_run, __ATOMIC_RELAXED)) return;
     __atomic_store_n(&g_sampler_run, 0, __ATOMIC_RELAXED);
     threadWaitForExit(&g_sampler);

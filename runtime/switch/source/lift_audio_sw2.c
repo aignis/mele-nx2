@@ -1,3 +1,4 @@
+#include "partial-mode.h"
 #include "lift_2c0.h"
 /* SPDX-License-Identifier: GPL-2.0-or-later
  * Downmix matrix adapted from shadPS4 sdl_audio_out.cpp:402-420 (GPL-2.0-or-later). */
@@ -117,6 +118,10 @@ failed:
     lift_audio_diag_state(-1);__atomic_store_n(&state,-1,__ATOMIC_RELEASE);
 }
 static void audio_cleanup(void) {
+#if defined(LIFT_SAFE_PARTIAL_MODE) && LIFT_SAFE_PARTIAL_MODE
+ lift_partial_park(); /* Unverified participants/resources remain owned. */
+#endif
+
     lift_audio_diag_state(-1);__atomic_store_n(&state,-1,__ATOMIC_RELEASE);
     if (!__atomic_exchange_n(&worker_live,0,__ATOMIC_ACQ_REL)) return;
     __atomic_store_n(&stop_requested,1,__ATOMIC_RELEASE);

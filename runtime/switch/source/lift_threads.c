@@ -1,3 +1,4 @@
+#include "partial-mode.h"
 #include "lift_terminal_runtime.h"
 #include "profiler.h"
 #define Thread LiftNxThread
@@ -503,7 +504,20 @@ void me1_switch_to(int idx) {
  lift_mutex_unlock(&thread_lock);lift_sync_assert_unlocked();lift_guest_context_activate(cpu);ctx_switch(from,to);
 }
 
+#if defined(LIFT_SAFE_PARTIAL_MODE) && LIFT_SAFE_PARTIAL_MODE
+static int me1_thread_create_partial(uint64_t fn, uint64_t arg);
 int me1_thread_create(uint64_t fn, uint64_t arg) {
+ if(!lift_partial_enter())lift_partial_park();
+ int rc=me1_thread_create_partial(fn,arg);lift_partial_leave();return rc;
+}
+static int me1_thread_create_partial(uint64_t fn, uint64_t arg)
+#else
+int me1_thread_create(uint64_t fn, uint64_t arg)
+#endif
+{
+#if defined(LIFT_SAFE_PARTIAL_MODE) && LIFT_SAFE_PARTIAL_MODE
+ if(lift_partial_stopped())lift_partial_park();
+#endif
     if(native_enabled)native_reap_detached();
     lift_mutex_lock(&thread_lock);
     if(!g_started){lift_mutex_unlock(&thread_lock);return -1;}
@@ -825,15 +839,32 @@ static void native_entry_body(void *opaque) {
  uint64_t fn=t->guest_fn,arg=t->guest_arg,gsp=t->guest_sp,fs=t->tls_off;
  fprintf(stderr,"LIFT_NATIVE_START slot=%d fn=0x%llx fs=0x%llx\n",slot,(unsigned long long)fn,(unsigned long long)fs);
  uint64_t result=0;void *entry=recomp_lookup_guest(fn);
+#if defined(LIFT_SAFE_PARTIAL_MODE) && LIFT_SAFE_PARTIAL_MODE
+ if(!lift_partial_enter())lift_partial_park();
+#endif
  if(entry)result=pf_call_guest_thread((uint64_t)(uintptr_t)entry,(uint64_t)(uintptr_t)guest,gsp,fs,arg);
  else {lift_terminal_values("native_no_entry",fn,slot,0,0);fprintf(stderr,"LIFT_NATIVE_NO_ENTRY slot=%d fn=0x%llx\n",slot,(unsigned long long)fn);abort();}
+ lift_partial_leave();
  lift_terminal_values("worker_return",result,fn,(uintptr_t)__builtin_return_address(0),0);
  me1_threads_complete_current(result);
 }
 #ifndef __SWITCH__
 static void *native_pthread_entry(void *opaque){native_entry_body(opaque);return NULL;}
 #endif
+#if defined(LIFT_SAFE_PARTIAL_MODE) && LIFT_SAFE_PARTIAL_MODE
+static int me1_thread_launch_partial(int idx);
 int me1_thread_launch(int idx) {
+ if(!lift_partial_enter())lift_partial_park();
+ int rc=me1_thread_launch_partial(idx);lift_partial_leave();return rc;
+}
+static int me1_thread_launch_partial(int idx)
+#else
+int me1_thread_launch(int idx)
+#endif
+{
+#if defined(LIFT_SAFE_PARTIAL_MODE) && LIFT_SAFE_PARTIAL_MODE
+ if(lift_partial_stopped())lift_partial_park();
+#endif
  if(!native_enabled)return 0;
  lift_sync_assert_unlocked();if(idx<0 || idx>=THREAD_MAX)return -1;
  lift_mutex_lock(&thread_lock);LiftGuestThread *t=&g_threads[idx];
