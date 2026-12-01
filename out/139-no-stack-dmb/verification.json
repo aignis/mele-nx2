@@ -1,5 +1,5 @@
 {
-  "task": "T1733",
+  "task": "T1737",
   "variant_id": "barriers133-stack-dmb",
   "status": "READY_FOR_PARALLEL_REVIEW_AND_ISA",
   "utc": "2026-12-01T22:52:26.904410+00:00",
@@ -345,8 +345,9 @@
   "upload_blockers": [
     "parallel review pending",
     "incremental ISA pending",
-    "defensible >=5% estimate pending",
     "quota selection and delivery authorization pending"
   ],
-  "preserved_archives_manifest": "out/139-no-stack-dmb/link-inputs/preserved-archives.json"
+  "preserved_archives_manifest": "out/139-no-stack-dmb/link-inputs/preserved-archives.json",
+  "reused_composition_task": "T1733",
+  "decision_767": "Measurement candidate: defensible >=5% estimate is not an upload gate for 139/140/141"
 }
