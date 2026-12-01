@@ -1,0 +1,24 @@
+{
+  "task": "T1750",
+  "status": "PASS",
+  "verdict": "PASS",
+  "scope": "DERIVED_FULL_EXECUTABLE_COMPARISON",
+  "hashes": {
+    "elf_sha256": "f52d12cc516f11058992aeea40cb566cad822937047df7243cbf5fc064327398",
+    "nro_sha256": "688ddaefa48bd7bd46159d2715d70fdca11398ceaddd328c7a180ee5e0d21ce6",
+    "map_sha256": "b9e9e749f8f1910bbe3c1ba9c7a986fdb29ce63ef777578fe4f3d11550632b6a"
+  },
+  "reference": {
+    "path": "out/133-savedata-names-prepared/isa-final.json",
+    "sha256": "7666aa139a0fcab54054184435a5510afd3b75e96f855cd29058b1fd9cd7356c",
+    "elf_sha256": "3105188b5f63864de1a4ab35ffe84c190edc41bee8173031e21a6492e17404a6",
+    "status": "PASS"
+  },
+  "proof": {
+    "all_executable_sections_same_layout": true,
+    "only_changed_words": "DMB ishld/ish/ishst to architectural AArch64 NOP 0xd503201f",
+    "changed_words": 2069073,
+    "startup_dossier_sha256": "3411bb8105e5b240efbf8bcc73b248ed4b86d64d106c57adeec2ec5fae7e3c49"
+  },
+  "limits": "ISA compatibility only, not ordering correctness or physical startup; no QEMU repeated"
+}

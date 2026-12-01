@@ -317,8 +317,9 @@
   "startup_risk": "Unmeasured on Horizon; stack escape ordering risk",
   "gates": {
     "review": "PENDING",
-    "isa": "PENDING",
-    "ftp": false
+    "isa": "PASS_DERIVED_EXECUTABLE_COMPARISON",
+    "ftp": false,
+    "startup": "BLOCKED_PENDING_REVIEW"
   },
   "wrapper_proof": "out/139-no-stack-dmb/wrapper-consumers.json",
   "integration_reference": {
@@ -341,9 +342,9 @@
     ]
   },
   "upload_blockers": [
-    "parallel review pending",
-    "incremental ISA pending",
-    "quota selection and delivery authorization pending"
+    "startup non-code delta review pending",
+    "independent review pending",
+    "quota selection pending"
   ],
   "decision_767": "Measurement candidate: defensible >=5% estimate is not an upload gate for 139/140/141",
   "input_recipe": {
@@ -352,5 +353,7 @@
   },
   "preserved_archives_manifest": "out/139-no-stack-dmb/link-inputs/preserved-archives.json",
   "rejected_attempt": "out/139-no-stack-dmb/rejected-t1733",
-  "link_options_comparison": "out/139-no-stack-dmb/link-options-comparison.json"
+  "link_options_comparison": "out/139-no-stack-dmb/link-options-comparison.json",
+  "startup_dossier": "out/139-no-stack-dmb/startup-dossier.json",
+  "isa_receipt": "out/139-no-stack-dmb/isa.json"
 }
