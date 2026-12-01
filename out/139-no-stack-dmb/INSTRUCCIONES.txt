@@ -1,4 +1,4 @@
-Nombre remoto reservado: /switch/N01-139-no-stack-dmb-ME1.nro; NO SUBIDO. Cupo vigente 0/10.
+Nombre remoto entregado: /switch/N01-139-no-stack-dmb-ME1.nro; SUBIDO, SIZE verificado. Cupo vigente 2/10.
 T1740 (entrega nocturna barreras): candidata 139, PARTIAL_DIAGNOSTIC.
 Orden de prueba: 133, 139, 140; nunca combinar variantes.
 Usar el mismo guardado y punto; permanecer 60 segundos quieto en cada prueba.
@@ -10,4 +10,4 @@ Referencia 133 permanece intacta. No atribuir FPS ni equivalencia de memoria a Q
 NRO: 139-no-stack-dmb-on133-ME1.nro
 SHA256: ccc04f16c15d9a2c51abe3d078c6d60ee007ca3b33d3da069b92c0f2beb82636
 Bytes esperados por FTP SIZE: 189616184
-Subida condicionada a startup-review.txt, isa.json y review-final.txt aprobados para estos mismos hashes.
+Puertas aprobadas para este hash; recibo out/night-20261201/upload-receipt-t1754.json. Orden 133 -> N01 -> M01.

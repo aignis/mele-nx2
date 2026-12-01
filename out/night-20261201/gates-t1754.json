@@ -1,0 +1,22 @@
+[
+  {
+    "candidate": "139-no-stack-dmb",
+    "sha256": "ccc04f16c15d9a2c51abe3d078c6d60ee007ca3b33d3da069b92c0f2beb82636",
+    "approvals": {
+      "verification.json": "d5ee97a5901f4b0df63f578d101357e3382acce4753ed52958ce18b3e005279f",
+      "startup-review.txt": "9c3417480c4e0b6078a603e9089c8611e8fe20ec44d3a26688d1452449675ab4",
+      "review-final.txt": "c64f3d5eef53cf300111f8750cd342a07ba3947a8f3beff6e9eeb35179bff285",
+      "isa.json": "852759590d1ad8fcb9275f4b728462ecd38caf2565124e286b050670a6db1d16"
+    }
+  },
+  {
+    "candidate": "140-no-corpus-dmb",
+    "sha256": "688ddaefa48bd7bd46159d2715d70fdca11398ceaddd328c7a180ee5e0d21ce6",
+    "approvals": {
+      "verification.json": "dd03a0c8b276d26810458f6183fc28aa00baef554effe60edd37d2dc04ad827b",
+      "startup-review.txt": "0e6a8f90c482eb29ed746698ae130be1a284661b9525f9b47069ecd18df5a3ea",
+      "review-final.txt": "11f13508959599aec06f0a70e35cdcb8976eb3fe7b9986cd90a5582bcc353718",
+      "isa.json": "f2471b315e6971448dcc53b81691adbd8a04de50fea9b4f102638b0afca5c77e"
+    }
+  }
+]
