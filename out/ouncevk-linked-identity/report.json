@@ -1,0 +1,99 @@
+{"path": "out/ouncevk-linked-identity/report.json",
+  "task": "T1691 (identidad OunceVK)",
+  "status": "IDENTITY_REVIEW_COMPLETE_SOURCE_BINARY_PROVENANCE_GAP",
+  "summary": "La release base y los parches fuente hasta el commit declarado est?n identificados. El archivo enlazado queda acreditado por SHA256; su marcador incorporado apunta a un commit fuente anterior y distinto del commit de driver declarado en el recibo, y falta el recibo de compilaci?n fuente?archivo.",
+  "linked_artifact": {
+    "path": "out/121-memory-recovery-prepared/driver/lib/libouncevk.a",
+    "bytes": 23116766,
+    "sha256_actual": "0860cb732797d06236708c195934a1a0a601d0e3468bffd5e245eb79727cfa1f",
+    "sha256_expected": "0860cb732797d06236708c195934a1a0a601d0e3468bffd5e245eb79727cfa1f",
+    "sha256_matches": true,
+    "archive_members": [
+      "vulkan.o"
+    ],
+    "effective_link_receipt": "out/121-memory-recovery-prepared/identity-effective.json",
+    "effective_link_path": "/mnt/v/masseffect/me1-sw2/out/121-memory-recovery-prepared/driver/lib/libouncevk.a",
+    "effective_link_sha256": "0860cb732797d06236708c195934a1a0a601d0e3468bffd5e245eb79727cfa1f",
+    "effective_link_sha256_matches_local": true,
+    "candidate_receipt": "out/128b-on133-driver-profile-prepared/receipt.json",
+    "candidate_build_id": "33be16f019aae85e1aeb884a8c1b3127",
+    "driver_commit_declared": "a904c24b81fa569a1bae34ac0b7b49ebbf47b295"
+  },
+  "release_and_source_lineage": {
+    "repository": "/home/icasula/e2-ouncevk-va-reserve-06d7dbd/src",
+    "origin": "https://github.com/ouncebrew/ouncevk.git",
+    "checkout_head": "c3415e58af2872ee46e3c12280e94edc020ea921",
+    "checkout_status": "clean at inspection",
+    "inventory": "out/coherent-frame-inventory/inventory.json",
+    "inventory_sha256": "0dd1ac1043c3be350afa2f5e97f1cefba71207f54d66b4386effd366991af648",
+    "inventory_driver_commit": "a904c24b81fa569a1bae34ac0b7b49ebbf47b295",
+    "target_commit": "a904c24b81fa569a1bae34ac0b7b49ebbf47b295",
+    "target_commit_present": true,
+    "target_commit_parent": "1fb6605799fd48c0508ad08eb54693e671819dff",
+    "target_commit_subject": "T1370: skip POSIX cache unmap on Horizon and validate strict links",
+    "base_release_tag": "20261117.1",
+    "base_tag_commit": "06d7dbdf8346325a171c117bf29414724f10a8b2",
+    "base_tag_annotated_message": "The same OunceVK as 20261117, with the commit back in Mesa?s version string; package built against libounce 20261117.1.",
+    "ancestry_verified": true,
+    "describe_target": "20261117.1-3-ga904c24",
+    "commits_after_base_release": [
+      {
+        "commit": "3f906ed4ecbe626e85c1c98cd5353faa264b315d",
+        "subject": "T1359 (driver con reserva fija): preserve common heap exclusion checkpoint",
+        "source_delta": "Reserves the fixed VA window intersection [0xfe000000, 0x100000000) in the shared heap, retains it for heap teardown, logs the range and fails closed if reservation fails."
+      },
+      {
+        "commit": "1fb6605799fd48c0508ad08eb54693e671819dff",
+        "subject": "T1359: validate fixed VA allocator and package isolated Horizon library",
+        "source_delta": "Adds a reproducible Horizon build/test harness, fixed-VA allocator validation and isolated Horizon Vulkan package checks; 23 files, 946 insertions."
+      },
+      {
+        "commit": "a904c24b81fa569a1bae34ac0b7b49ebbf47b295",
+        "subject": "T1370: skip POSIX cache unmap on Horizon and validate strict links",
+        "source_delta": "Skips POSIX mmap destruction on Horizon and adds focused cache and strict-link regression checks; 7 files, 144 insertions."
+      }
+    ]
+  },
+  "mesa_version_field": {
+    "string_read_from_linked_archive": "Mesa 26.2.2 (git-3f906ed4ec)",
+    "packaging_semantics_at_base_tag": "packaging/release.sh resolves the selected OunceVK commit and passes it as build-arg GIT_SHA1; packaging/Dockerfile assigns that value to MESA_GIT_SHA1_OVERRIDE. Thus the printed Mesa version field is populated with the OunceVK package source commit, not necessarily Mesa upstream HEAD.",
+    "matching_ouncevk_commit": "3f906ed4ecbe626e85c1c98cd5353faa264b315d",
+    "matching_commit_relation": "This is the first OunceVK commit after tag 20261117.1 (describe: 20261117.1-1-g3f906ed); it is not the receipt-declared OunceVK commit a904c24? and it is not evidence that the file contains the later 1fb6605/a904c24 changes.",
+    "interpretation": "The hex token appears in Mesa?s displayed version string, but OunceVK?s release recipe documents that it injects the OunceVK source commit into that field. Do not treat Mesa 26.2.2 as the OunceVK release identifier, or treat the marker as a904c24."
+  },
+  "source_to_binary_provenance": {
+    "candidate_receipt_driver_commit": "a904c24b81fa569a1bae34ac0b7b49ebbf47b295",
+    "source_gate": {
+      "path": "out/128b-on133-driver-profile-prepared/source-gate.json",
+      "sha256": "a3d8cf306e2a35d83ffc9a8ed2adf770edd16ea8cf2423ffed00f5796abd987c",
+      "repo_url": "https://github.com/aignis/ouncevk.git",
+      "commit": "a904c24b81fa569a1bae34ac0b7b49ebbf47b295",
+      "ls_remote_hash_recorded": "a904c24b81fa569a1bae34ac0b7b49ebbf47b295",
+      "push_verified_recorded": true,
+      "result": "PASS"
+    },
+    "archive_embedded_package_commit_prefix": "3f906ed4ec",
+    "commit_marker_matches_declared_driver_commit": false,
+    "build_receipt_binding_archive_to_source_commit_available": false,
+    "conclusion": "SHA256 proves which static archive was linked. Source history proves the release tag and patch commits exist. The receipt and embedded marker disagree; without a source/build receipt tying archive bytes to commit a904c24, attribution of that archive to the later local patches is unproven. The marker is consistent with the earlier OunceVK commit 3f906ed, but that is an inference from the release recipe, not a byte-for-byte build provenance proof."
+  },
+  "stability_notice": {
+    "url": "https://github.com/Rodpad/SW2PS2#stability",
+    "scope": "The SW2PS2 README says OunceVK 20261118 through 20261123.1 crashed on the return to hbmenu after 10?20 seconds of rendering, even without starting a game; SW2PS2 links 20261117.1.",
+    "relevance": "This describes return-to-hbmenu behavior in a different application and does not substantiate the ME1 crash under investigation."
+  },
+  "evidence_hashes": {
+    "candidate_receipt_sha256": "6da7e4ce04eec582bfa22de2a991dd694a405e61fc6d13452d0f6b1e6e1298f9",
+    "effective_identity_sha256": "47f6616c1836b1a0df8d632817fe4f12b5ce2481398ca4d04774ba5ed2fc5a01",
+    "inventory_sha256": "0dd1ac1043c3be350afa2f5e97f1cefba71207f54d66b4386effd366991af648",
+    "source_gate_sha256": "a3d8cf306e2a35d83ffc9a8ed2adf770edd16ea8cf2423ffed00f5796abd987c",
+    "linked_archive_sha256": "0860cb732797d06236708c195934a1a0a601d0e3468bffd5e245eb79727cfa1f"
+  },
+  "operations": {
+    "ftp": false,
+    "rebuild": false,
+    "install": false,
+    "driver_changed": false,
+    "logs_or_caches_changed": false
+  }
+}
