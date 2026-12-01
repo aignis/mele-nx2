@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "results": [
+    {
+      "mode": 0,
+      "status": "PASS"
+    },
+    {
+      "mode": 1,
+      "status": "PASS"
+    },
+    {
+      "mode": 2,
+      "status": "PASS"
+    },
+    {
+      "mode": 3,
+      "status": "PASS"
+    }
+  ],
+  "scope": "AArch64 QEMU: actual Switch selector and runtime boot boundary with mocked controller and renderer; no Horizon GPU execution"
+}
