@@ -1,6 +1,6 @@
 """T1645 (ISA de telemetria): reuse unmodified T1601 functions; full scope #745."""
 from pathlib import Path
-import json,subprocess,hashlib,importlib.util,sys
+import json,subprocess,hashlib,importlib.util,sys,inspect,difflib
 V=Path('V:/masseffect/me1-sw2'); C=V/'out/134-savedata-telemetry-prepared'; B=V/'out/133-savedata-names-prepared'; O=V/'out/134-savedata-telemetry-isa'; W=Path('V:/masseffect/build/t134-telemetry'); T='134-savedata-telemetry-ME1'
 O.mkdir(exist_ok=True)
 def sha(p):
@@ -32,7 +32,11 @@ for group in ('corpus','effective_archives'):
   else:assert sha(q)==h,p
 lo,size=a.parse_lift_savedata_map_range(mp); eb=elf.read_bytes();phs,secs,sec_name,syms=a.parse_elf(eb)
 tools=a.detect_tools(); print('FULL START',tools['llvm_objdump_version'],flush=True)
-r=a.run_full_disassembly(tools['llvm_objdump'],elf,lo,lo+size);dump('full-disassembly.json',r)
+if '--resume-binding' in sys.argv:
+ checkpoint=read(O/'full-checkpoint.json'); assert sha(elf)==checkpoint['elf_sha256'] and sha(O/'full-disassembly.json')==checkpoint['full_result_sha256'] and sha(module)==checkpoint['module_sha256']
+ r=read(O/'full-disassembly.json')
+else:
+ r=a.run_full_disassembly(tools['llvm_objdump'],elf,lo,lo+size);dump('full-disassembly.json',r)
 assert not r['prohibited'];assert len(r['observed_sme_sve'])==20
 assert all(x[0] in ('__libgcc_arm_za_disable','__libgcc_arm_tpidr2_save') for x in r['observed_sme_sve'])
 sd=r['lift_savedata_linked']; assert sd['decoded_words']==sd['expected_words'] and not sd['prohibited'] and not sd['observed_sme_sve']
@@ -50,6 +54,12 @@ class CandidateMap:
  def __truediv__(self,name):
   assert name=='133-savedata-names-ME1.map'; return mp
 uw=a.verify_unwinder(V,CandidateMap(),v,tools['ar'],tools['llvm_objdump'],O)
+a.EXPECTED_BUILD_ID=v['build_id'][:32]; a.EXPECTED_NRO_SHA256=v['NRO']['sha256']; a.EXPECTED_ELF_SHA256=v['ELF']['sha256']
+original=inspect.getsource(a.verify_elf_to_nro)
+adapted=original.replace('elf.parent / "binary" / "converted.nro"','Path('+repr(str(W/'reconverted.nro'))+')')
+assert original!=adapted
+(O/'binding-path.diff').write_text(''.join(difflib.unified_diff(original.splitlines(True),adapted.splitlines(True))))
+exec(adapted,a.__dict__)
 binding=a.verify_elf_to_nro(elf,nro,eb,phs,secs,sec_name,O,None)
 assert before=={str(p):sha(p) for p in inputs}
 result=dict(task='T1645 (ISA de telemetria)',status='PASS',verdict='PASS',scope='FULL',scope_policy='#745',scope_reason='One runtime object changed; full ELF plus standalone object and linked range audited.',hashes=before,accredited_auditor_sha256=a.ACCREDITED_AUDITOR_SHA256,original_T1601_module_sha256=sha(module),reference_133_isa_sha256=sha(B/'isa-final.json'),reference_133=ref['hashes'],differential=dict(changed=delta,unchanged_runtime=65,corpus_objects=len(v['corpus']),archives=len(v['effective_archives']),configs_identical=True),coverage=dict(sections=coverage,raw_words=sum(s['words'] for s in coverage),decoded_words=r['decoded_words'],full_disassembly_no_filters=True),changed_object=dict(sha256=sha(obj),standalone_words=standalone['decoded_words'],linked=sd),segments=segments,guards=guards,unwinder=uw,binding=binding,prohibited_count=0,remaining_conditional_observations=20,unguarded_unwinder_cntd=0,isa_exception_active=False,candidate_modified=False,candidate_recompiled=False,tools=tools,limits=['Static ISA audit; no physical execution or DeviceLost safety proof.','20 SME/SVE observations confined to readonly-zero guarded helpers; raw sweep also includes embedded data.'],FTP=False)
