@@ -65,10 +65,10 @@ def transform(text):
  out.append(GUARD)
  for c in sorted(rows,key=lambda x:(x['rip'],x['owner'])):
   rip,own=c['rip'],c['owner']
-  out +=[f'.section lift_safe_row.{rip:016x}.{own:016x}.2,"a",%progbits\n','.balign 8\n',f'.quad 0x{rip:x}, 0x{own:x}, {c["symbol"]}\n','.word 2, 2\n']
+  out +=[f'.section lift_safe_v2_row.{rip:016x}.{own:016x}.2,"a",%progbits\n','.balign 8\n',f'.quad 0x{rip:x}, 0x{own:x}\n',f'.quad {c["symbol"]} - .\n','.word 2, 0x32500002\n']
  for own,site,kind in hooks:
   if kind=='JMP':
-   out +=[f'.section lift_bounded_tail.{own:016x}.{site:016x},"a",%progbits\n','.balign 8\n',f'.quad 0x{own:x}, 0x{site:x}, L_bounded_normal_{own:x}_{site:x}\n']
+   out +=[f'.section lift_bounded_v2_tail.{own:016x}.{site:016x},"a",%progbits\n','.balign 8\n',f'.quad 0x{own:x}, 0x{site:x}\n',f'.quad L_bounded_normal_{own:x}_{site:x} - .\n','.quad 0x32544c494154\n']
  out.append('#endif\n')
  assert sum(l.strip()=='b _recomp_indirect_jump' for l in text.splitlines())==sum(x[2]=='JMP' for x in hooks),'unhooked tail transfer'
  assert not any(re.match(r'\s*(?:br|blr) x',l) for l in text.splitlines()),'unmodeled raw indirect transfer'
