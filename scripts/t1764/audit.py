@@ -40,6 +40,7 @@ for i,permission in enumerate((5,4,6)):
  seg=next(p for p in context['segs'] if p[0]==1 and p[1]==permission)
  assert off==seg[3] and length>=seg[5]
  skip=128 if i==0 else 0
+ if i==0:assert nro[:16]==elfbytes[seg[2]:seg[2]+16]
  assert nro[off+skip:off+seg[5]]==elfbytes[seg[2]+skip:seg[2]+seg[5]]
  assert not any(nro[off+seg[5]:off+length])
  nro_segments.append(dict(offset=off,bytes=length,elf_bytes=seg[5],header_skip=skip,padding_zero=True))
