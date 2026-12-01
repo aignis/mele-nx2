@@ -1,0 +1,82 @@
+--- base/runtime/switch/profiler/switch_capture.c
++++ 128c/runtime/switch/profiler/switch_capture.c
+@@ -28,8 +28,17 @@
+ static atomic_uint mark_state,visible,rejected;
+ static uint64_t mark_ns;
+ static unsigned mark_id;
++static uintptr_t first_fatal_caller,first_fatal_owner;
++static uint64_t first_fatal_ns;
++static atomic_uint fatal_published;
++static atomic_uint mark_attempted,visible_reason;
++const char *pf_switch_reason(void){
++ switch(atomic_load(&visible_reason)?atomic_load(&visible_reason):atomic_load(&reason)){case PC_FATAL:return "FATAL";case PC_START:return "START";case PC_STOP:return "STOP";case PC_IO:return "IO";case PC_LIMIT:return "LIMIT";default:return "NONE";}
++}
++const char *pf_switch_mark_result(void){unsigned s=atomic_load(&mark_state);return s==3?"ACCEPT":s==2?"PENDING":atomic_load(&mark_attempted)?"REJECT":"WAIT";}
+ int pf_switch_mark(unsigned id,uint64_t ns){
+  unsigned zero=0;
++ if(atomic_exchange(&mark_attempted,1)){atomic_fetch_add(&rejected,1);return -1;}
+  if(!PF_BUILD_ENABLE || !atomic_load_explicit(&ready,memory_order_acquire) || !ns || !atomic_compare_exchange_strong(&mark_state,&zero,1)){atomic_fetch_add(&rejected,1);return -1;}
+  mark_ns=ns;mark_id=id;atomic_store_explicit(&mark_state,2,memory_order_release);return 0;
+ }
+@@ -42,17 +51,16 @@
+  while(!atomic_load_explicit(&ready,memory_order_acquire) && !atomic_load(&reason))svcSleepThread(PF_NS);
+  while(!atomic_load(&reason)&&!capture.finished){
+   if(atomic_load_explicit(&mark_state,memory_order_acquire)==2){
+-   if(!pc_mark(&capture,mark_ns))capture.meta.marker=mark_id;
+-   else atomic_fetch_add(&rejected,1);
+-   atomic_store(&mark_state,3);
++   if(!pc_mark(&capture,mark_ns)){capture.meta.marker=mark_id;atomic_store(&mark_state,3);}
++   else {atomic_fetch_add(&rejected,1);atomic_store(&mark_state,4);}
+   }
+   pd_tick(&driver_capture,&capture,now);
+-  atomic_store(&visible,capture.meta.state);svcSleepThread(PF_NS);
++  atomic_store(&visible_reason,capture.meta.reason);atomic_store(&visible,capture.meta.state);svcSleepThread(PF_NS);
+  }
+  if(!capture.finished)pc_finish(&capture,now(),atomic_load(&reason));
+  pd_close(&driver_capture,now);
+  capture.meta.mark_rejected=atomic_load(&rejected);
+- atomic_store(&visible,capture.meta.state);
++ atomic_store(&visible_reason,capture.meta.reason);atomic_store(&visible,capture.meta.state);
+  atomic_store_explicit(&sample_done,1,memory_order_release);
+ }
+ static void writer(void*unused){
+@@ -65,15 +73,20 @@
+   svcSleepThread(100000000ll);
+  }
+  pd_dump(&driver_capture,capture.meta.actual_start_ns,capture.meta.end_ns,(unsigned)capture.meta.state);
++ static PfBindTrace traces[512];size_t trace_n=pf_bind_trace(traces,512);
++ for(size_t i=0;i<trace_n;i++){char detail[240];PfBindTrace *t=&traces[i];
++ snprintf(detail,sizeof detail,"seq=%llu kind=%u key=%llx requested=%llx existing=%llx thread=%llx generation=%llu",(unsigned long long)t->sequence,t->kind,(unsigned long long)t->key,(unsigned long long)t->requested,(unsigned long long)t->existing,(unsigned long long)t->thread,(unsigned long long)t->generation);
++ lift_session_boot_trace("profiler.bind.trace",0,0,detail);}
+  int ok=0;
+  if(atomic_load(&reason)!=PC_IO)ok=pc_seal(&capture,lift_pf_write,0);
++ atomic_store(&visible_reason,capture.meta.reason);atomic_store(&visible,capture.meta.state);
+  lift_pf_close(ok&&capture.meta.state==PC_COMPLETE);
+ }
+ void pf_switch_init(void){
+  if(pc_configure(&capture,PF_BUILD_ENABLE,(uint64_t)PF_DELAY_SECONDS*PF_SECOND,(uint64_t)PF_DURATION_SECONDS*PF_SECOND))__builtin_trap();
+- initial=capture.meta;atomic_store(&visible,capture.meta.state);
++ initial=capture.meta;atomic_store(&visible_reason,capture.meta.reason);atomic_store(&visible,capture.meta.state);
+  if(!PF_BUILD_ENABLE)return;
+- if(!lift_pf_open()){capture.meta.state=PC_FAILED;atomic_store(&visible,PC_FAILED);return;}
++ if(!lift_pf_open()){capture.meta.state=PC_FAILED;atomic_store(&reason,PC_IO);atomic_store(&visible,PC_FAILED);return;}
+  Result rc=threadCreate(&sample_thread,sample,0,0,0x10000,0x2c,-2);
+  if(R_FAILED(rc))goto fail;
+  sample_created=1;
+@@ -107,7 +120,15 @@
+  initial=capture.meta;
+  atomic_store_explicit(&ready,1,memory_order_release);
+ }
+-void pf_switch_failure(void){unsigned zero=0;if(PF_BUILD_ENABLE)atomic_compare_exchange_strong(&reason,&zero,PC_FATAL);}
++void pf_switch_failure(void){
++ unsigned zero=0;
++ if(PF_BUILD_ENABLE && atomic_compare_exchange_strong(&reason,&zero,PC_FATAL)){
++  first_fatal_caller=(uintptr_t)__builtin_return_address(0);first_fatal_ns=now();first_fatal_owner=(uintptr_t)&lift_host_active_context_v2;
++  atomic_store_explicit(&fatal_published,1,memory_order_release);
++  char detail[128];snprintf(detail,sizeof detail,"caller=%llx ns=%llu owner=%llx",(unsigned long long)first_fatal_caller,(unsigned long long)first_fatal_ns,(unsigned long long)first_fatal_owner);
++  lift_session_boot_trace("profiler.first_fatal",PC_FATAL,0,detail);
++ }
++}
+ void pf_switch_stop(void){
+  if(!PF_BUILD_ENABLE)return;
+  unsigned zero=0;atomic_compare_exchange_strong(&reason,&zero,PC_STOP);
