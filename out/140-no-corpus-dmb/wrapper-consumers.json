@@ -1,0 +1,50 @@
+{
+  "status": "PASS",
+  "base_sha256": "3105188b5f63864de1a4ab35ffe84c190edc41bee8173031e21a6492e17404a6",
+  "elf_sha256": "f52d12cc516f11058992aeea40cb566cad822937047df7243cbf5fc064327398",
+  "executable_differences_only_DMB_to_NOP": 2069073,
+  "wrapper_symbols": {
+    "__wrap_nvIoctl": [
+      172864640,
+      172
+    ],
+    "__wrap_nvIoctl2": [
+      172864832,
+      180
+    ],
+    "__wrap_pthread_create": [
+      172913888,
+      312
+    ]
+  },
+  "direct_branch_consumers_exactly_equal_133": {
+    "__wrap_nvIoctl": [
+      "0xa900310",
+      "0xa900350",
+      "0xa900398",
+      "0xa900810",
+      "0xa90de0c",
+      "0xa90de44",
+      "0xa90de7c",
+      "0xa90e044",
+      "0xa90e0b8",
+      "0xa90e10c",
+      "0xa90e17c",
+      "0xa90e1d4",
+      "0xa90e208",
+      "0xa90e2d4",
+      "0xa90e2fc",
+      "0xa90e3d0",
+      "0xa90eb94",
+      "0xa90ec00"
+    ],
+    "__wrap_nvIoctl2": [
+      "0xa90e914"
+    ],
+    "__wrap_pthread_create": [
+      "0xac1d7a4",
+      "0xac55960"
+    ]
+  },
+  "coverage": "All executable section words compared; therefore all other wrapper code and call sites unchanged"
+}

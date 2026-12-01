@@ -1,4 +1,4 @@
-== /mnt/v/masseffect/build/139-no-stack-dmb-on133-ME1/139-no-stack-dmb-on133-ME1.nro ==
+== /mnt/v/masseffect/build/139-no-stack-dmb-on133-ME1-t1744/139-no-stack-dmb-on133-ME1.nro ==
   PASS  nro           NRO0 magic + HOMEBREW preamble present (189616184 bytes)
   PASS  sysregs       no disallowed MRS/MSR in aligned text words (data may be embedded)
   PASS  elf type      DF_1_PIE set (flags_1=0x8000001) - PIE
@@ -10,7 +10,7 @@
   PASS  nacp author   'me1-sw2'
   PASS  nacp version  '1.0'
 
-== /mnt/v/masseffect/build/139-no-stack-dmb-on133-ME1/139-no-stack-dmb-on133-ME1-nx2.elf ==
+== /mnt/v/masseffect/build/139-no-stack-dmb-on133-ME1-t1744/139-no-stack-dmb-on133-ME1-nx2.elf ==
   PASS  elf machine   AArch64 (183)
   PASS  elf type      ET_DYN (3) - PIE
   PASS  relr          DT_RELR=0xace3028 DT_RELRSZ=41760 bytes, section .relr.dyn

@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "baseline_effective_makefile": "/home/icasula/e2-t1582-compose133/runtime/switch/Makefile.runtime-lift",
+  "baseline_configuration": "out/133-savedata-names-prepared/link-command.json",
+  "active_wraps": [
+    "_Z16assert_fail_implv",
+    "_Z16unreachable_implv",
+    "__assert_func",
+    "_exit",
+    "_open_r",
+    "abort",
+    "abort",
+    "exit",
+    "fopen",
+    "freopen",
+    "nvIoctl",
+    "nvIoctl2",
+    "open",
+    "pthread_create",
+    "svcBreak"
+  ],
+  "restored": [
+    "nvIoctl",
+    "nvIoctl2",
+    "pthread_create"
+  ],
+  "other_wraps_preserved": true,
+  "MEMTRACE": "OFF as 133; heap wraps not enabled",
+  "semantic_completeness_gate": "wrapper-consumers.json all executable words equal except declared DMB to NOP"
+}

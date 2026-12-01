@@ -1,5 +1,5 @@
 {
-  "cwd": "/tmp/me1-build/140-no-corpus-dmb-on133-ME1",
+  "cwd": "/tmp/me1-build/140-no-corpus-dmb-on133-ME1-t1744",
   "command": [
     "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-g++",
     "-specs=/opt/devkitpro/libnx/switch.specs",
@@ -11,7 +11,9 @@
     "-Wl,--wrap=open,--wrap=fopen,--wrap=freopen,--wrap=_open_r,--wrap=abort",
     "-Wl,--wrap=abort,--wrap=_Z16assert_fail_implv,--wrap=_Z16unreachable_implv,--wrap=__assert_func",
     "-Wl,--wrap=exit,--wrap=_exit,--wrap=svcBreak",
-    "-Wl,-Map,/mnt/v/masseffect/build/140-no-corpus-dmb-on133-ME1/140-no-corpus-dmb-on133-ME1.map",
+    "-Wl,--wrap=pthread_create",
+    "-Wl,--wrap=nvIoctl,--wrap=nvIoctl2",
+    "-Wl,-Map,/mnt/v/masseffect/build/140-no-corpus-dmb-on133-ME1-t1744/140-no-corpus-dmb-on133-ME1.map",
     "@/mnt/v/masseffect/me1-sw2/out/140-no-corpus-dmb/link-inputs/corpus.rsp",
     "-Wl,--whole-archive",
     "/home/icasula/e2-t1214-profiler/out/t1214/off/libguest_profiler_switch.a",
@@ -95,6 +97,6 @@
     "-lvulkan",
     "-lnx",
     "-o",
-    "/mnt/v/masseffect/build/140-no-corpus-dmb-on133-ME1/140-no-corpus-dmb-on133-ME1.elf"
+    "/mnt/v/masseffect/build/140-no-corpus-dmb-on133-ME1-t1744/140-no-corpus-dmb-on133-ME1.elf"
   ]
 }

@@ -7,6 +7,6 @@ La pila identificada puede escapar y compartirse; retirar sus DMB puede debilita
 Registrar bloqueos, diferencias visuales y comportamiento. Al terminar, avisar para recoger t8-telemetry.log y t8-buffer.log; no recoger ni archivar un run activo.
 Referencia 133 permanece intacta. No atribuir FPS ni equivalencia de memoria a QEMU.
 NRO: 139-no-stack-dmb-on133-ME1.nro
-SHA256: 63429e697c7b53308982c2288f3075f2a97566f570bbaa81488d89e2bc6193de
+SHA256: ccc04f16c15d9a2c51abe3d078c6d60ee007ca3b33d3da069b92c0f2beb82636
 Bytes esperados por FTP SIZE: 189616184
 Subida condicionada a isa.json y review-final.txt aprobados para estos mismos hashes.

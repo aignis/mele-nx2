@@ -127,7 +127,7 @@ def main():
     rsp_path.write_text('\n'.join(rsp_lines) + '\n')
 
     # Stage exact 66 runtime .o files in /tmp/me1-build/<target>
-    tmp_dir = pathlib.Path('/tmp/me1-build') / target
+    tmp_dir = pathlib.Path('/tmp/me1-build') / (target + '-t1744')
     assert not tmp_dir.exists(), f'Preserve existing inputs: {tmp_dir}'
     tmp_dir.mkdir(parents=True, exist_ok=True)
     rt_order = []
@@ -140,7 +140,7 @@ def main():
     for ap, want in manifest['effective_archives_14'].items():
         assert sha256_file(ap) == want, f'Archive drift: {ap}'
 
-    b_dir = pathlib.Path('/mnt/v/masseffect/build') / target
+    b_dir = pathlib.Path('/mnt/v/masseffect/build') / (target + '-t1744')
     b_dir.mkdir(parents=True, exist_ok=True)
     elf_raw = b_dir / (target + '.elf')
     elf_final = b_dir / (target + '-nx2.elf')
@@ -150,7 +150,7 @@ def main():
 
     tpl = manifest['exact_link_template']
     link_cmd = [
-        tpl['gxx'], *tpl['flags'], f'-Wl,-Map,{map_file}',
+        tpl['gxx'], *tpl['flags'], '-Wl,--wrap=pthread_create', '-Wl,--wrap=nvIoctl,--wrap=nvIoctl2', f'-Wl,-Map,{map_file}',
         f'@{rsp_path}',
         '-Wl,--whole-archive', '/home/icasula/e2-t1214-profiler/out/t1214/off/libguest_profiler_switch.a', '-Wl,--no-whole-archive',
         *rt_order,
@@ -203,7 +203,7 @@ def main():
 
     # Preserve all linked runtime inputs; no deletion permitted.
     (od / 'verification.json').write_text(json.dumps({
-        'task': 'T1733',
+        'task': 'T1744',
         'variant_id': preflight['variant_id'],
         'status': 'READY_FOR_PARALLEL_REVIEW_AND_ISA',
         'utc': datetime.datetime.now(datetime.timezone.utc).isoformat(),

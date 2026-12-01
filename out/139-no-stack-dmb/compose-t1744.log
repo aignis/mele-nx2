@@ -1,0 +1,3 @@
+TRANSFORMATION_RECEIPTS=PASS objects=458 total_dmb_to_nop=374824
+libgcc: patched 5 guarded SME/GCS instructions
+COMPOSE_VARIANT=PASS ccc04f16c15d9a2c51abe3d078c6d60ee007ca3b33d3da069b92c0f2beb82636

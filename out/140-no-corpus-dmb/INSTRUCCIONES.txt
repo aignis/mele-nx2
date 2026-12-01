@@ -7,6 +7,6 @@ Retira todas las DMB del corpus: debilita accesos compartidos, no alineados y fe
 Registrar bloqueos, diferencias visuales y comportamiento. Al terminar, avisar para recoger t8-telemetry.log y t8-buffer.log; no recoger ni archivar un run activo.
 Referencia 133 permanece intacta. No atribuir FPS ni equivalencia de memoria a QEMU.
 NRO: 140-no-corpus-dmb-on133-ME1.nro
-SHA256: ca326aa1eadfdefe8d8b1076e7029ee63fb9efff40ece00e67968dceb56ea3bf
+SHA256: 688ddaefa48bd7bd46159d2715d70fdca11398ceaddd328c7a180ee5e0d21ce6
 Bytes esperados por FTP SIZE: 189616184
 Subida condicionada a isa.json y review-final.txt aprobados para estos mismos hashes.

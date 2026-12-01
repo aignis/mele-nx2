@@ -1,28 +1,28 @@
 {
-  "task": "T1737",
+  "task": "T1744",
   "variant_id": "barriers133-all-corpus-dmb",
   "status": "READY_FOR_PARALLEL_REVIEW_AND_ISA",
-  "utc": "2026-12-01T22:53:22.531683+00:00",
+  "utc": "2026-12-01T23:11:15.872121+00:00",
   "artifacts": {
     "nro": {
       "path": "out/140-no-corpus-dmb/140-no-corpus-dmb-on133-ME1.nro",
-      "sha256": "ca326aa1eadfdefe8d8b1076e7029ee63fb9efff40ece00e67968dceb56ea3bf",
+      "sha256": "688ddaefa48bd7bd46159d2715d70fdca11398ceaddd328c7a180ee5e0d21ce6",
       "bytes": 189616184
     },
     "elf_raw": {
       "path": "out/140-no-corpus-dmb/140-no-corpus-dmb-on133-ME1.elf",
-      "sha256": "ccaf8449dfd82672adc916c87ea62766d02c8e5b714dfb7fb35e2715202f4619",
-      "bytes": 385994584
+      "sha256": "73251bd215db7518f1b023729880a8b91e6680aa345038803427c92b7871ffa5",
+      "bytes": 385995072
     },
     "elf_final": {
       "path": "out/140-no-corpus-dmb/140-no-corpus-dmb-on133-ME1-nx2.elf",
-      "sha256": "f00c766805f74884516490cbc38f8c1f5e89d5651db193b2df5741d885da4520",
-      "bytes": 385994584
+      "sha256": "f52d12cc516f11058992aeea40cb566cad822937047df7243cbf5fc064327398",
+      "bytes": 385995072
     },
     "map": {
       "path": "out/140-no-corpus-dmb/140-no-corpus-dmb-on133-ME1.map",
-      "sha256": "af14c8f185baa9b3100fd0e5c72befc0aeda78e82812f9f4cd044f95ecb8fa25",
-      "bytes": 29344304
+      "sha256": "b9e9e749f8f1910bbe3c1ba9c7a986fdb29ce63ef777578fe4f3d11550632b6a",
+      "bytes": 29345141
     },
     "nacp": {
       "path": "out/140-no-corpus-dmb/140-no-corpus-dmb-on133-ME1.nacp",
@@ -310,7 +310,8 @@
       }
     },
     "provenance": "PARTIAL_TRANSFORMATION_RECEIPT_PLUS_INHERITED_HASH",
-    "untouched_corpus_hashes": "PASS"
+    "effective_wrapper_consumers": "PASS",
+    "executable_delta_only_declared_DMB_to_NOP": "PASS"
   },
   "delivery_classification": "PARTIAL_DIAGNOSTIC",
   "startup_risk": "Unmeasured on Horizon; weakened unaligned/shared/fence ordering",
@@ -318,10 +319,6 @@
     "review": "PENDING",
     "isa": "PENDING",
     "ftp": false
-  },
-  "input_recipe": {
-    "path": "out/barriers133/compose-corpus.json",
-    "sha256": "a9b42941cf4bd2abd1318dfbfb439e729f94045aae84ce5d4d2615efdc552100"
   },
   "integration_reference": {
     "repository": "/home/icasula/e1-spin-fastpath/src",
@@ -347,7 +344,13 @@
     "incremental ISA pending",
     "quota selection and delivery authorization pending"
   ],
+  "decision_767": "Measurement candidate: defensible >=5% estimate is not an upload gate for 139/140/141",
+  "input_recipe": {
+    "path": "out/barriers133/compose-corpus.json",
+    "sha256": "a9b42941cf4bd2abd1318dfbfb439e729f94045aae84ce5d4d2615efdc552100"
+  },
   "preserved_archives_manifest": "out/140-no-corpus-dmb/link-inputs/preserved-archives.json",
-  "reused_composition_task": "T1733",
-  "decision_767": "Measurement candidate: defensible >=5% estimate is not an upload gate for 139/140/141"
+  "rejected_attempt": "out/140-no-corpus-dmb/rejected-t1733",
+  "link_options_comparison": "out/140-no-corpus-dmb/link-options-comparison.json",
+  "wrapper_proof": "out/140-no-corpus-dmb/wrapper-consumers.json"
 }
