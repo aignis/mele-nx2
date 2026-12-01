@@ -1,0 +1,20 @@
+{
+  "task": "T1740",
+  "status": "WAITING_APPROVED_STARTUP_AND_FINAL_REVIEW",
+  "reference_remote": "/switch/133-savedata-names-ME1.nro",
+  "reserved_remote": "/switch/M01-140-no-corpus-dmb-ME1.nro",
+  "nro_sha256": "688ddaefa48bd7bd46159d2715d70fdca11398ceaddd328c7a180ee5e0d21ce6",
+  "bytes": 189616184,
+  "measurement_only": true,
+  "quota_used": 0,
+  "quota_limit": 10,
+  "inventory": "out/139-no-stack-dmb/sd-inventory-t1740.json",
+  "uploaded": false,
+  "required_gates": [
+    "startup-review.txt",
+    "review-final.txt",
+    "isa.json"
+  ],
+  "required_binding": "All gates approve same NRO and final ELF hashes; pending or conditional review is not approval",
+  "ftp_tool": "tools/sw2_ftp put-batch upload-manifest-t1740.json --receipt ftp-receipt-t1740.json"
+}
