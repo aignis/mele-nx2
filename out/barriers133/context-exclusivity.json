@@ -1,0 +1,257 @@
+{
+  "task": "T1734 (exclusividad de contexto)",
+  "generated_utc": "2026-12-01T22:56:14.253885+00:00",
+  "status": "NOT_ACCREDITED_FOR_141_KEEP_ALL_FLAG_BARRIERS",
+  "ready_for_141": false,
+  "reference": {
+    "nro_id": 133,
+    "elf": {
+      "path": "out/133-savedata-names-prepared/133-savedata-names-ME1-nx2.elf",
+      "bytes": 385995072,
+      "sha256": "3105188b5f63864de1a4ab35ffe84c190edc41bee8173031e21a6492e17404a6"
+    },
+    "receipt": {
+      "path": "out/133-savedata-names-prepared/receipt.json",
+      "bytes": 209934,
+      "sha256": "1814b745b93607a1fba5491181af12cf8e46402c298e9f288fdf6e69652c3c90"
+    },
+    "source_commit": "dbf62b5c2a9492767030f44247607f5a8c5bcb3a",
+    "overlay_origin": "/home/icasula/e2-t1214-profiler/out/t1214/overlay",
+    "provenance": "Base source archive plus recovered profiler overlay. Context and callback inherited object SHA256 match 133 receipt. Thread object from 1214 does NOT match and is NOT used as 133 proof; bank uses dbf62b5 source and final ELF disassembly. No global source-to-object provenance claim."
+  },
+  "flag_sites": {
+    "count": 64910,
+    "fields": {
+      "0x9c": 33429,
+      "0x9d": 31481
+    },
+    "objects": 457,
+    "functions": 13963,
+    "elf_sha256": "3105188b5f63864de1a4ab35ffe84c190edc41bee8173031e21a6492e17404a6",
+    "helper_call_targets": {
+      "0x7eecf38": 23873,
+      "0xa4900c8": 41037
+    },
+    "unproven_pointer_sites": [],
+    "first_sites": [
+      "0xabc0c",
+      "0xabc14",
+      "0xac13c",
+      "0xac144"
+    ]
+  },
+  "site_accreditation": {
+    "addresses": {
+      "path": "out/barriers133/context-exclusivity/flag-sites.tsv.gz",
+      "bytes": 529277,
+      "sha256": "25975604fc9e3f0f02e94ee547e6702777849bb4560c05405d091555ba5a5510"
+    },
+    "strict_pattern": "Every site is DMB ISH followed by STRB [x6,#0x9c or #0x9d]. x6 is immediately derived from _recomp_guest_context_v2, directly or via verified ADRP/ADD/BR veneer; only restore x16/LR and earlier DMB/flag-store pairs intervene.",
+    "helper_va": "0xa4900c8",
+    "veneer_va": "0x7eecf38",
+    "fields": {
+      "0x9c": "PF",
+      "0x9d": "AF"
+    },
+    "scope": "Address identity established for 64910 sites; thread exclusivity NOT implied."
+  },
+  "lifecycle": [
+    {
+      "stage": "creation/initialization",
+      "finding": "g_main_cpu static storage; me1_threads_init resets it before publishing g_started. me1_thread_create resets cpu and TLS row while thread_lock held, then release-publishes TH_RUNNABLE. Native bind takes same lock. Fallback before init is per-OS-thread TLS with x87/MXCSR/NZCV defaults.",
+      "source": "source/runtime/switch/source/lift_threads.c:me1_threads_init,me1_thread_create; source/runtime/bare/guest_context.c"
+    },
+    {
+      "stage": "TLS/activation",
+      "finding": "Effective Switch helper reads TPIDRRO_EL0 + 504, then active pointer at TP+0x1e48, falls back to main TLS context at TP+0x10. TLS isolates pointer slots, not the objects they reference. Effective activate calls pf_activate then stores supplied pointer unconditionally, ignoring rejection.",
+      "source": "effective-context.dis:0xa490040..0xa4900f0; effective-overlay/guest_context.c"
+    },
+    {
+      "stage": "native scheduler ownership",
+      "finding": "bind rejects invalid slot, active/preemptive caller, HLE nesting, non-runnable state or native_bound. Runnable->running and bound publication under lock; normal native launcher binds before guest. complete clears active pointer. Join/reap delays slot reuse until worker joined for native_created. Fixture tests reserve slots, not actual OS launcher."
+    },
+    {
+      "stage": "main context",
+      "finding": "Initialization can occur on UI thread and runtime_thread activates same global g_main_cpu on guest OS thread. Both activation calls are expected in lifecycle, but activate_main has no exclusive-owner check. Two concurrent calls in bank alias g_main_cpu. This is an API counterexample, NOT evidence that 133 actually races these calls."
+    },
+    {
+      "stage": "callbacks/reentry",
+      "finding": "Actual call_guest_cb reads current helper at entry and exit, shares owner context with nested callbacks. Trampoline and dispatch materialize/read flags on owner thread; cooperative yield activates destination context before ctx_switch, native yield keeps binding. HLE depth blocks quota switches while in HLE. Nested callback bank remains on intended owner."
+    },
+    {
+      "stage": "concurrent readers",
+      "finding": "No external direct g_threads.cpu reader found in reviewed runtime source; g_threads is static. Context C getter absent from final ELF (dead stripped), ASM helper returns raw pointer. API permits pointer publication/activation by another thread. Profiler registry records identity/stack, not ownership enforcement of CPU flag bytes. Serialized escaped-pointer observer bank reads other thread flags successfully. No exhaustive pointer-escape or callback-source proof for complete guest/runtime graph."
+    }
+  ],
+  "tests": {
+    "status": "PASS_EXPECTED_POSITIVE_AND_NEGATIVE",
+    "runs": [
+      {
+        "inputs": {
+          "/mnt/v/masseffect/me1-sw2/out/barriers133/context-exclusivity/scripts/contract.c": "8fa860c30a6d78fab7241efe43cbdc28a6db967c797629704513328f18c9da7d",
+          "/mnt/v/masseffect/me1-sw2/out/barriers133/context-exclusivity/scripts/consumer.S": "17960d7cad8b2b3f99728edfdd6ba7b6ab1bc80977460657e1d2d1cd5478d811",
+          "/mnt/v/masseffect/me1-sw2/out/barriers133/context-exclusivity/source/runtime/bare/guest_context.c": "afad761e81b422c3e21971635253945f2a2fb5b9addbe2fb5fea0b9d6c5f0b83",
+          "/mnt/v/masseffect/me1-sw2/out/barriers133/context-exclusivity/source/runtime/bare/guest_context.S": "5f918b82b88366322130495be0a0101a3d766eeceea4eafe5651b41206baa3b2",
+          "/mnt/v/masseffect/me1-sw2/out/barriers133/context-exclusivity/source/runtime/bare/guest_call.S": "0c8b967d6a0d6f4940269e87df7b94b1c08ad1d0797e00715e448f42fdeeb67d",
+          "/mnt/v/masseffect/me1-sw2/out/barriers133/context-exclusivity/source/runtime/switch/source/lift_threads.c": "53b7794ae6a1e92c0c0523d42930c38efe3a02223cd827255929433c844ac0c4",
+          "/mnt/v/masseffect/me1-sw2/out/barriers133/context-exclusivity/source/profiler.h": "680fbb319c5ddfb2bc68f4745e6e1a9f3e55436c35fc7b33cb4dd2f6ea8d4779"
+        },
+        "compiler": "aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+        "qemu": "qemu-aarch64 version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.18)",
+        "name": "base",
+        "status": "PASS_EXPECTED_POSITIVE_AND_NEGATIVE",
+        "command": [
+          "aarch64-linux-gnu-gcc",
+          "-static",
+          "-O2",
+          "-pthread",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-I/mnt/v/masseffect/me1-sw2/out/barriers133/context-exclusivity/source",
+          "-I/mnt/v/masseffect/me1-sw2/out/barriers133/context-exclusivity/source/runtime/bare",
+          "-I/mnt/v/masseffect/me1-sw2/out/barriers133/context-exclusivity/source/runtime/switch/source",
+          "/mnt/v/masseffect/me1-sw2/out/barriers133/context-exclusivity/scripts/contract.c",
+          "/mnt/v/masseffect/me1-sw2/out/barriers133/context-exclusivity/scripts/consumer.S",
+          "/mnt/v/masseffect/me1-sw2/out/barriers133/context-exclusivity/source/runtime/bare/guest_context.c",
+          "/mnt/v/masseffect/me1-sw2/out/barriers133/context-exclusivity/source/runtime/bare/guest_context.S",
+          "/mnt/v/masseffect/me1-sw2/out/barriers133/context-exclusivity/source/runtime/bare/guest_call.S",
+          "-Wl,--gc-sections",
+          "-o",
+          "/mnt/v/masseffect/me1-sw2/out/barriers133/context-exclusivity/contract-base"
+        ],
+        "exe_sha256": "6e2e5703fb81502dddbabf667672b5339d1013f37504c2d3527187c5c9318585",
+        "duration_seconds": 2.337533950805664,
+        "stdout": "PASS 8 owners x 2000 iterations; real context helper, flag stores and nested call_guest_cb; duplicate bind rejected; main/raw sharing accepted (negative exclusivity evidence)\n",
+        "stubs": [
+          "pf_event no-op",
+          "pf_activate returns -2 (rejection injection)",
+          "pf_reset no-op",
+          "pf_bridge skips inline record preserving registers",
+          "lift_2c0_bind no-op"
+        ],
+        "scheduler": "real bind/complete/activate_main from dbf62b5; fixture reserves slots manually, not create/OS launch"
+      },
+      {
+        "inputs": {
+          "/mnt/v/masseffect/me1-sw2/out/barriers133/context-exclusivity/scripts/contract.c": "8fa860c30a6d78fab7241efe43cbdc28a6db967c797629704513328f18c9da7d",
+          "/mnt/v/masseffect/me1-sw2/out/barriers133/context-exclusivity/scripts/consumer.S": "17960d7cad8b2b3f99728edfdd6ba7b6ab1bc80977460657e1d2d1cd5478d811",
+          "/mnt/v/masseffect/me1-sw2/out/barriers133/context-exclusivity/effective-overlay/guest_context.c": "c4e3ef320962f435fc2cfbeada3fdf5f78c0d874c32a2baabf49342867713c8c",
+          "/mnt/v/masseffect/me1-sw2/out/barriers133/context-exclusivity/source/runtime/bare/guest_context.S": "5f918b82b88366322130495be0a0101a3d766eeceea4eafe5651b41206baa3b2",
+          "/mnt/v/masseffect/me1-sw2/out/barriers133/context-exclusivity/effective-overlay/guest_call.S": "fd87ac2ba340f07aedf8913771b5873fd104c67c669554f8433a7ef2150ee445",
+          "/mnt/v/masseffect/me1-sw2/out/barriers133/context-exclusivity/source/runtime/switch/source/lift_threads.c": "53b7794ae6a1e92c0c0523d42930c38efe3a02223cd827255929433c844ac0c4",
+          "/mnt/v/masseffect/me1-sw2/out/barriers133/context-exclusivity/source/profiler.h": "680fbb319c5ddfb2bc68f4745e6e1a9f3e55436c35fc7b33cb4dd2f6ea8d4779"
+        },
+        "compiler": "aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+        "qemu": "qemu-aarch64 version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.18)",
+        "name": "effective",
+        "status": "PASS_EXPECTED_POSITIVE_AND_NEGATIVE",
+        "command": [
+          "aarch64-linux-gnu-gcc",
+          "-static",
+          "-O2",
+          "-pthread",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-I/mnt/v/masseffect/me1-sw2/out/barriers133/context-exclusivity/source",
+          "-I/mnt/v/masseffect/me1-sw2/out/barriers133/context-exclusivity/source/runtime/bare",
+          "-I/mnt/v/masseffect/me1-sw2/out/barriers133/context-exclusivity/source/runtime/switch/source",
+          "/mnt/v/masseffect/me1-sw2/out/barriers133/context-exclusivity/scripts/contract.c",
+          "/mnt/v/masseffect/me1-sw2/out/barriers133/context-exclusivity/scripts/consumer.S",
+          "/mnt/v/masseffect/me1-sw2/out/barriers133/context-exclusivity/effective-overlay/guest_context.c",
+          "/mnt/v/masseffect/me1-sw2/out/barriers133/context-exclusivity/source/runtime/bare/guest_context.S",
+          "/mnt/v/masseffect/me1-sw2/out/barriers133/context-exclusivity/effective-overlay/guest_call.S",
+          "-Wl,--gc-sections",
+          "-o",
+          "/mnt/v/masseffect/me1-sw2/out/barriers133/context-exclusivity/contract-effective"
+        ],
+        "exe_sha256": "9d561d2a5cf27386657bf6fc02589dac86b8b0d31517a9e5a5f0903d4f7ba9b7",
+        "duration_seconds": 2.349008321762085,
+        "stdout": "PASS 8 owners x 2000 iterations; real context helper, flag stores and nested call_guest_cb; duplicate bind rejected; main/raw sharing accepted (negative exclusivity evidence)\n",
+        "stubs": [
+          "pf_event no-op",
+          "pf_activate returns -2 (rejection injection)",
+          "pf_reset no-op",
+          "pf_bridge skips inline record preserving registers",
+          "lift_2c0_bind no-op"
+        ],
+        "scheduler": "real bind/complete/activate_main from dbf62b5; fixture reserves slots manually, not create/OS launch"
+      }
+    ],
+    "coverage": [
+      "8 native host threads, 2000 iterations each, reset/default flags and distinct fallback TLS",
+      "real me1_threads_bind_current, complete_current and activate_main consumers from frozen 133 source",
+      "real AArch64 context helper and recovered profiled call_guest_cb with three nested callback levels",
+      "exact corpus-style PF/AF stores plus DF test control",
+      "same slot competition yields exactly one success; invalid slots and already-bound caller rejected",
+      "two activate_main calls share global context; raw activate accepts same pointer across threads",
+      "injected pf_activate=-2 still installs pointer in effective overlay; observer reads shared flags after synchronized publication"
+    ],
+    "limits": [
+      "Linux AArch64 TLS/pthreads under QEMU, not libnx native scheduler execution",
+      "Switch TLS helper verified statically in exact ELF; no physical run",
+      "Profiler/affinity services stubbed explicitly in test-results.json; no claim to test actual registry concurrency",
+      "Slot reservation synthetic; real creation, join, detached reuse and initialization publication reviewed statically only",
+      "DMB weak-memory equivalence/performance not measured; no complete 133 guest run",
+      "Nested callbacks tested without arbitrary foreign callback context rebinding"
+    ]
+  },
+  "decision": {
+    "flag_dmb_to_remove": 0,
+    "flag_dmb_to_conserve": 64910,
+    "stack_dmb_to_accredit": 0,
+    "reason": "Positive worker ownership under scheduler contract and exact flag address identity do not prove all caller paths exclusive. Unchecked main/raw activation and incomplete escape/reentry coverage prevent promoting the entire flags category.",
+    "rbp_policy": "Invariant RBP from RSP proves stack addressing only, not absence of escape or concurrent access. No stack-site accreditation is inherited."
+  },
+  "risk": "141 cannot yet claim exclusive flags globally; treating TLS pointer storage or RBP addressing as ownership could remove necessary cross-thread ordering.",
+  "next_step": "E1/E2 may use flag-sites.tsv.gz as exact candidate inventory, but retain all 64910 barriers until owner policy/main activation lifetime and callback/pointer-escape proof are closed; then run variant-specific QEMU functional/concurrency counts before composing 141.",
+  "operations": {
+    "product_modified": false,
+    "nro": false,
+    "ftp": false,
+    "driver": false,
+    "reference_133": false,
+    "variant_C": false,
+    "deleted": false
+  },
+  "disk_free_bytes": {
+    "C": 288767959040,
+    "V": 358299467776
+  },
+  "evidence": [
+    {
+      "path": "out/barriers133/context-exclusivity/source.tar",
+      "bytes": 1597440,
+      "sha256": "8ea8836eb6d5faff43e71c7cd6b719d4d9e547bdbb94827205f835d8f4ee431e"
+    },
+    {
+      "path": "out/barriers133/context-exclusivity/sites-summary.json",
+      "bytes": 414,
+      "sha256": "f1aad9e29cfed537f7ba63788c18e4803cceb8d46c1cd67cd5600257d13453e9"
+    },
+    {
+      "path": "out/barriers133/context-exclusivity/test-results.json",
+      "bytes": 6295,
+      "sha256": "d2fa1498e8f0156d28fd4e7f4e5b7b45e7c1101dacb91abfc3deab8462b6162c"
+    },
+    {
+      "path": "out/barriers133/context-exclusivity/effective-context.dis",
+      "bytes": 10052,
+      "sha256": "ce8865b24f41d8f67c28de6faaef778e4f095b0979657ebd545ca15e1a5970df"
+    },
+    {
+      "path": "out/barriers133/context-exclusivity/inherited-object-check.json",
+      "bytes": 707,
+      "sha256": "552e3cfd1983d930f3e980d8117c2c8bd321e9dbc7266e425f102e60ae85ec4d"
+    },
+    {
+      "path": "out/barriers133/context-exclusivity/effective-overlay/guest_context.c",
+      "bytes": 1160,
+      "sha256": "c4e3ef320962f435fc2cfbeada3fdf5f78c0d874c32a2baabf49342867713c8c"
+    },
+    {
+      "path": "out/barriers133/context-exclusivity/effective-overlay/guest_call.S",
+      "bytes": 2262,
+      "sha256": "fd87ac2ba340f07aedf8913771b5873fd104c67c669554f8433a7ef2150ee445"
+    }
+  ]
+}
