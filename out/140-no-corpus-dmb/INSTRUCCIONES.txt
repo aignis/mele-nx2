@@ -1,0 +1,12 @@
+T1740 (entrega nocturna barreras): candidata 140, PARTIAL_DIAGNOSTIC.
+Orden de prueba: 133, 139, 140; nunca combinar variantes.
+Usar el mismo guardado y punto; permanecer 60 segundos quieto en cada prueba.
+Conservar CPU de fabrica a 998 MHz y la misma configuracion de referencia.
+Riesgo de arranque: sin validacion fisica en Horizon; los bancos no garantizan estabilidad.
+Retira todas las DMB del corpus: debilita accesos compartidos, no alineados y fences; no equivale a TSO.
+Registrar bloqueos, diferencias visuales y comportamiento. Al terminar, avisar para recoger t8-telemetry.log y t8-buffer.log; no recoger ni archivar un run activo.
+Referencia 133 permanece intacta. No atribuir FPS ni equivalencia de memoria a QEMU.
+NRO: 140-no-corpus-dmb-on133-ME1.nro
+SHA256: ca326aa1eadfdefe8d8b1076e7029ee63fb9efff40ece00e67968dceb56ea3bf
+Bytes esperados por FTP SIZE: 189616184
+Subida condicionada a isa.json y review-final.txt aprobados para estos mismos hashes.
