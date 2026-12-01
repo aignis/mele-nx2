@@ -519,6 +519,75 @@ def cmd_archive(args):
     return 0
 
 
+def cmd_archive_batch(args):
+    """Archive multiple verified completed runs in one FTP connection (#739/#747)."""
+    if not args.finished:
+        raise ValueError("Run archive-batch requires --finished")
+    if not args.item:
+        raise ValueError("At least one --item REMOTE=MANIFEST is required")
+    prepared = []
+    seen = set()
+    for spec in args.item:
+        if "=" not in spec:
+            raise ValueError(f"Expected REMOTE=MANIFEST, got {spec!r}")
+        raw_remote, manifest_path = spec.split("=", 1)
+        remote = norm_remote(raw_remote.strip())
+        if not remote.startswith("/me1/runs/"):
+            raise ValueError(f"Only /me1/runs/<build>/<run> can be batch-archived: {remote}")
+        if remote in seen:
+            raise ValueError(f"Duplicate remote run in batch: {remote}")
+        seen.add(remote)
+        manifest = json.loads(Path(manifest_path).read_text(encoding="utf-8-sig"))
+        files = [f for f in manifest["files"] if f["remote"].startswith(remote + "/")]
+        if manifest.get("complete") is False:
+            raise ValueError(f"Collection incomplete: {manifest_path}")
+        if len({f["remote"] for f in files}) != len(files):
+            raise ValueError(f"Duplicate collection entries: {manifest_path}")
+        if not files or not all(
+            f.get("complete")
+            and f.get("verified")
+            and collection_local_path(manifest_path, manifest, f).is_file()
+            and sha256_file(collection_local_path(manifest_path, manifest, f)) == f["sha256"]
+            and collection_local_path(manifest_path, manifest, f).stat().st_size == f["bytes"]
+            for f in files
+        ):
+            raise ValueError(f"Collection missing, incomplete or locally modified: {manifest_path}")
+        prepared.append((remote, manifest_path, files))
+
+    receipt = dict(
+        host=args.host,
+        port=args.port,
+        finished=True,
+        complete=False,
+        t_start=datetime.datetime.now(datetime.timezone.utc).isoformat(),
+        runs=[],
+    )
+    with ftp_connect(args.host, args.port, args.timeout) as ftp:
+        receipt["port"] = ftp.port
+        for idx, (remote, manifest_path, files) in enumerate(prepared):
+            if idx > 0:
+                time.sleep(1.5)
+            verify_inventory(ftp, remote, files)
+            time.sleep(1.5)
+            dest = archive_run(ftp, remote)
+            rec = dict(
+                source=remote,
+                destination=dest,
+                manifest=str(Path(manifest_path).resolve()),
+                manifest_sha256=sha256_file(Path(manifest_path)),
+                file_count=len(files),
+                total_bytes=sum(int(f["bytes"]) for f in files),
+                archived=True,
+            )
+            receipt["runs"].append(rec)
+            print(f"ARCHIVE {remote} -> {dest}")
+    receipt["complete"] = len(receipt["runs"]) == len(prepared) and all(r["archived"] for r in receipt["runs"])
+    receipt["t_end"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
+    if args.receipt:
+        write_json(args.receipt, receipt)
+    return 0 if receipt["complete"] else 3
+
+
 def cmd_install(args):
     """Install a small CFG batch; a failed backup never permits STOR."""
     manifest_path = Path(args.manifest).resolve()
@@ -894,6 +963,12 @@ def build_parser() -> argparse.ArgumentParser:
     p_arch.add_argument("--manifest", help="Verified collection manifest, required for runs")
     p_arch.add_argument("--receipt")
     p_arch.set_defaults(func=cmd_archive)
+
+    p_ab = sub.add_parser("archive-batch", help="Archive multiple verified runs to /me1/runs-old/ in one FTP connection")
+    p_ab.add_argument("--finished", action="store_true")
+    p_ab.add_argument("--item", action="append", default=[], metavar="REMOTE=MANIFEST", help="Repeatable /me1/runs/<build>/<run>=<manifest.sha256.json>")
+    p_ab.add_argument("--receipt", required=True)
+    p_ab.set_defaults(func=cmd_archive_batch)
     return p
 
 
