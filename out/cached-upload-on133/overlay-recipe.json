@@ -1,0 +1,29 @@
+{
+  "task": "T1692 (UI cached y selector)",
+  "ready": true,
+  "composition_ready": false,
+  "base_overlay_commit": "397a90ed6231fc7f7e61787ab247d828ce6d0403",
+  "delta": "out/cached-upload-on133/overlay.patch",
+  "source_add": "out/cached-upload-on133/ui-source/cached_ui.c",
+  "contract": "out/cached-upload-on133/telemetry-contract.h",
+  "instructions": "out/cached-upload-on133/overlay-instructions.txt",
+  "tests": {
+    "host_OFF": "PASS",
+    "host_ON": "PASS",
+    "switch_compile": "NOT_RUN",
+    "physical": "NOT_RUN"
+  },
+  "pending": [
+    "E1 runtime_lift selector call (exact insertion in instructions)",
+    "E3 renderer ABI integration",
+    "changed object receipts and delivery gates"
+  ],
+  "sha256": {
+    "telemetry-contract.h": "d8d4cdc00cb20b68d5b16bda453e7388139c10d303871f2c5a288d92aae45b56",
+    "ui-source/cached_ui.c": "f061dd46ed6e9ccb6a5c38dde1a0f79cc033cf9f60cea6e3100e75c529fdd8d3",
+    "ui-source/telemetry-contract.h": "d8d4cdc00cb20b68d5b16bda453e7388139c10d303871f2c5a288d92aae45b56",
+    "overlay.patch": "cd20bdd0dad7066e562c34df9d6abd933213c7acf0e3ea71d3c1f9495dc01ab5",
+    "test_cached_ui.c": "2324147b355101356c9d8c8cddb13cdecb755a94b1f788a8af58f6b2ebc56415",
+    "overlay-instructions.txt": "0c4381e8e5cd07f6cb232cb043208d019c84e49280d0f02c37b386900e6abe91"
+  }
+}

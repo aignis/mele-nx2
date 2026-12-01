@@ -1,0 +1,52 @@
+--- a/runtime/switch/source/lift_overlay.c
++++ b/runtime/switch/source/lift_overlay.c
+@@ -1,3 +1,7 @@
++#include "telemetry-contract.h"
++static unsigned cached_window_lock;
++static void cached_lock(void){while(__atomic_exchange_n(&cached_window_lock,1,__ATOMIC_ACQUIRE)){} }
++static void cached_unlock(void){__atomic_store_n(&cached_window_lock,0,__ATOMIC_RELEASE);}
+ // SPDX-License-Identifier: MIT
+ #include "lift_overlay.h"
+ #include "lift_instrumentation.h"
+@@ -289,9 +293,12 @@
+  now=runtime_now(); if(g_last_frame && now>g_last_frame) { lift_overlay_frame(&g_present,now-g_last_frame); } g_last_frame=now;
+  /* Only additions per frame; division and sorting occur at monitor cadence. */
+  if(g_present.interval_ns >= (uint64_t)lift_overlay_refresh_ms()*1000000ull) {
++  cached_lock();
++  me1_cached_ui_window();
+   __atomic_store_n(&g_frame,g_present.interval_ns/g_present.interval_frames,__ATOMIC_RELAXED);
+   __atomic_store_n(&g_low,lift_overlay_low_ns(&g_present),__ATOMIC_RELAXED);
+   __atomic_store_n(&g_frame_token,token,__ATOMIC_RELEASE);
++  cached_unlock();
+   g_present.interval_ns=0; g_present.interval_frames=0; g_present.count=0; g_present.cursor=0;
+  }
+     __atomic_store_n(&g_present_lock,0,__ATOMIC_RELEASE);
+@@ -299,6 +306,11 @@
+ void lift_overlay_get_hud_lines(char *dst,size_t n) {
+  if(!dst||!n)return;
+  static uint64_t last_sample, low, frame, gpu_clock;
++ char cached_line[256];
++ cached_lock();
++ me1_cached_ui_line(cached_line,sizeof cached_line);
++ uint64_t cached_frame=__atomic_load_n(&g_frame,__ATOMIC_RELAXED);
++ cached_unlock();
+  static unsigned shaders, cpu, gpu, emc, clkrc;
+  static int b=-1,t=-100000,dock=-1;
+  uint64_t now=runtime_now();
+@@ -314,6 +326,7 @@
+   gpu_clock=lift_overlay_clk_gpu_mhz();
+   }
+  }
++ frame=cached_frame;
+  unsigned mode=lift_overlay_hud_mode(),open=__atomic_load_n(&g_open,__ATOMIC_ACQUIRE);
+  if(!mode && !open) { *dst=0; return; }
+  unsigned fps=__atomic_load_n(&g_fps,__ATOMIC_RELAXED), apm=lift_overlay_apm_mode(),rc=__atomic_load_n(&g_apm_rc,__ATOMIC_ACQUIRE),active=__atomic_load_n(&g_apm_active,__ATOMIC_RELAXED);
+@@ -370,6 +383,8 @@
+   if(sub && __atomic_load_n(&g_resolution_pending,__ATOMIC_ACQUIRE)!=g_resolution_applied){used=strlen(dst);if(used<n)snprintf(dst+used,n-used,"\nAVISO: perfil cambia al reiniciar");}
+   if(sub && __atomic_load_n(&g_resolution_error,__ATOMIC_ACQUIRE)){used=strlen(dst);if(used<n)snprintf(dst+used,n-used,"\nAVISO: perfil rechazado; ver log");}
+  }
++ {size_t used=strlen(dst);if(used<n)snprintf(dst+used,n-used,"\n%s",cached_line);}
++
+ }
+ void lift_overlay_sample_system(void) {
+  if(!lift_instrumentation_full())return;
