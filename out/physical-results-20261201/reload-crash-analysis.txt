@@ -1,0 +1,46 @@
+T1651 (crash de recarga). Análisis de registros ya recogidos; 1 de diciembre de 2026.
+Entrega: out/physical-results-20261201/reload-crash-analysis.txt
+
+Conclusión: causa INDETERMINADA. No hay prueba de coexistencia de niveles, OOM, fallo de descarga de nivel, DeviceLost ni un mecanismo terminal alternativo. La sesión que mejor corresponde a recargar desde una partida activa es A, pero esta asociación es una inferencia: receipt.json/index.json no etiquetan la acción del usuario y el 133 no registra el modo de apertura ni la identidad del nivel. No convertirla en identificación acreditada.
+
+Entradas y referencias
+- receipt.json e index.json de este directorio; ambos identifican build 133 = 0a0188029f3b5ef2f4e10a360d589b1f.
+- game133.zip SHA256 fefa20c1223415da435b0fa8edd8425658b56d50069862c4b0cfb409bfa1cc3a, verificado de nuevo. Sus 32 archivos de ambas sesiones coinciden en tamaño y SHA256 con index.json; una entrada adicional es directorio.
+- Las referencias de líneas siguientes son 1-based sobre los archivos de texto dentro del ZIP, decodificados sin alterar sus saltos de línea.
+- Prefijo completo de todas las rutas citadas: game133.zip!me1/runs/0a0188029f3b5ef2f4e10a360d589b1f/<run>/.
+- A = 7a7e4fd66d944184f3c04e9f22eb0518; B = 1e8ea1ab6617399f7f00cd12876aad80. Los mismos runs figuran bajo /me1/runs/<build>/<run> en index.json. No se realizaron operaciones remotas.
+
+Identificación de la recarga
+A es la correspondencia probable: tras una sesión prolongada aparecen aperturas de John00_AutoSave.ps4sav a ns=611355817120 y John00_01.ps4sav a ns=621866678624; luego otra apertura de John00_01.ps4sav a ns=632700452544. Referencias A/terminal.log:603-604, 661-662 y 714-715. El archivo manual vuelve a abrirse unos 10,8 segundos después de la apertura previa; es compatible con guardar y luego cargar desde la sesión, pero el registro no distingue lectura de escritura.
+A/t8-telemetry.log:5864 registra actividad audio prolongada (batch=89, ms=568300, sceAudio3dObjectReserve=152 y Unreserve=145); no identifica un nivel ni acredita control jugable.
+B inicia guest_main tras preparar caché; abre perfiles y enumera archivos de carrera en B/terminal.log:98-111, y vuelve a abrir John00_AutoSave.ps4sav a ns=834466644160 en líneas 177-178. Encaja mejor con una carga inicial de autoguardado; tampoco existe marca explícita de menú o de nivel activo.
+No se puede demostrar exclusivamente con estas entradas cuál apertura fue realmente una carga. Falta asociación acción del usuario ↔ run y modo/operación efectiva del archivo.
+
+Últimas fases CPU confirmadas y salida terminal
+A/terminal.log:712-717: sceSaveDataMount2 retorna 0; sceKernelOpen de John00_01.ps4sav retorna 0x145800; sceSaveDataUmount retorna 0 a ns=632714149696. Esto acredita retorno del proveedor de guardado y desmontaje del montaje savedata; NO acredita lectura completa, deserialización, carga del nivel ni descarga del nivel anterior.
+A/terminal.log:719: scePthreadExit de un worker, con su tid/slot registrados, no una salida acreditada del proceso. No se atribuye al worker el cierre de la aplicación.
+A/terminal.log:732 termina con heartbeat, seq=734, ns=643544230368. No hay evento de salida del main, abort, fallo de despacho o excepción en el archivo; el hilo de latido sigue publicando después de la última operación savedata. Un latido no demuestra progreso del guest.
+A/t8-upstream.log:963-965 acaba en compilación de pipeline y aviso de min/max blend, fechado 16:45:31.554; no registra DeviceLost ni fatal. No consta cierre de caché al final de A.
+B/terminal.log:346-348: heartbeat con memoria aún activa a ns=995571628736, siguiente heartbeat a ns=996576633824 con VMA vacía, y stderr_critical a ns=996614614624 cuyo payload conservado es solamente " io_error=". Ese fragmento no permite identificar la causa ni demuestra un error real de escritura del sink: el propio registro mantiene io_errors=0.
+B/t8-upstream.log:276 registra "Close: Cache dumped" a 16:51:50.803. Acredita ejecución CPU del cierre de caché, sin acreditar un cierre limpio completo del proceso.
+En ambas sesiones t8-fatal.log contiene solo RUN_BEGIN y T351_HOST_IMPORT success=1; t8-oom.log y candidate115-final.log están vacíos. La ausencia de registro fatal no prueba ausencia de fallo no capturado.
+
+Reservas, liberaciones y memoria
+A y B/t8-fatal.log:2: importación host T351 completada, size=3758096384 bytes, VkResult=0. Es una importación de memoria común, no prueba de reserva de un nivel.
+A y B/candidate1354-va.log:26-27: mapeo T351 de 3758096384 bytes; reserva T1357 requested=0, enabled=0, created=0, reserved_candidate=[0x0,0x0), covers_window=0. No hay reserva T1357 activa que pueda interpretarse como coexistencia de niveles. El log de VA describe creaciones/mapeos de buffers, sin propietario de nivel ni inventario completo de liberaciones.
+A/terminal.log:583, 599, 688, 711, 718 y 732: entre ns=600219175808 y ns=643544230368, total/driver_live=2144698368 bytes constantes; driver_peak=2659221504; returned_to_driver=738263040. Existen liberaciones acumuladas reales contabilizadas; no se puede atribuir su identidad o momento a la descarga de un nivel.
+A/terminal.log:711 y 718 rodean la última apertura de guardado: no se observa aumento del total VMA entre esos dos latidos. Muestreo aproximado de un segundo: no excluye picos entre muestras, reservas de otro allocator o memoria guest.
+A/t8-buffer.log:6953, tick_ms=643844: type0_used=1297541632, type0_block_bytes=1842708480; type1_used=252641280, type1_block_bytes=301989888; driver_live=2144698368; tex_registered=81; tex_evicted=1446; preventive_freed=0. Evicción de texturas y devolución de bloques no equivalen a descarga de un nivel.
+B/terminal.log:346: driver_live=2592112640, returned_to_driver=0; línea 347: driver_live=0 y returned_to_driver=2592112640. Se observa devolución total de lo contabilizado por VMA en B, coherente con el cierre de caché, sin identificar el motivo de terminar.
+B/t8-buffer.log:3474: último muestreo previo con driver_live=2592112640, type0_used=2077355008, type1_used=252641280, tex_registered=236 y tex_evicted=205.
+Los latidos terminales de ambas sesiones registran rejected=0, reserve_failures=0, vma_failures=0, image_failures=0 y first_valid=0. No hay fallo de admisión/asignación VMA capturado. Estos contadores no cubren todos los allocators ni prueban ausencia de OOM del guest.
+A/terminal.log:3 y 732 y B/terminal.log:347 mantienen process_total_bytes=9596567552, process_used_bytes=9592549376 y heap_region_size_bytes=12884901888. El propio registro advierte process_available_interpretation=not_free_memory y heap_region_size_interpretation=virtual_region_not_allocator_free. NO interpretar su diferencia de 4018176 bytes como memoria libre real u OOM.
+A/t8-buffer.log:6954-6956 y B/t8-buffer.log:3475-3477: active_bytes/pending_bytes/destroyed_bytes=0 son campos de esos contadores de buffers; no son inventarios de niveles o de toda la memoria residente.
+
+Dictamen causal y evidencia mínima ausente
+- Coexistencia de niveles: no demostrada. Faltan identidad de nivel anterior/nuevo y recursos/bytes vivos por propietario antes, durante y después de la transición.
+- OOM: no demostrado; ningún fallo de asignación VMA ni entrada OOM conservada. Falta resultado de asignación fallida y allocator implicado, con memoria guest/host válida y temporalmente correlacionada.
+- Fallo de descarga: no demostrado. Hay liberaciones acumuladas en A y devolución total VMA en B, pero no eventos begin/end de descarga de nivel ni identidad de sus recursos.
+- Causa distinta: tampoco identificada. Faltan primer error CPU persistido, PC/stack o destino de despacho y motivo de terminación; para bloqueo, último avance guest confirmado y estado de sus hilos/esperas. El payload stderr_critical de B está incompleto semánticamente.
+- Para fijar la sesión de recarga basta la asociación del usuario entre acción y run/timestamp; para acreditar la fase guest falta apertura con modo, lectura/deserialización y transición de nivel registradas en CPU.
+No se usó ningún marcador GPU posterior a DeviceLost para acreditar avance. Los datos empleados son mensajes CPU persistidos, contadores CPU de asignación/liberación y latidos; ninguno permite afirmar que la GPU haya completado trabajo. No se han leído fuentes ni cambiado código, resolución o GPU; sin compilaciones, FTP ni limpiezas.
