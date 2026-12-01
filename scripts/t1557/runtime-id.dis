@@ -1,0 +1,876 @@
+
+/mnt/v/masseffect/me1-sw2/out/130-bounded-dispatch-prepared/130-bounded-dispatch-ME1-nx2.elf:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+000000000a712140 <lift_log_open_sd>:
+ a712140:      	sub	sp, sp, #0x2b0
+ a712144:      	mov	w4, #0x1                // =1
+ a712148:      	stp	x29, x30, [sp]
+ a71214c:      	mov	x29, sp
+ a712150:      	stp	x19, x20, [sp, #0x10]
+ a712154:      	mov	x19, x0
+ a712158:      	adrp	x0, 0xc04a000 <g_last_block>
+ a71215c:      	add	x0, x0, #0xeb0
+ a712160:      	add	x0, x0, #0x1b0
+ a712164:      	stp	x21, x22, [sp, #0x20]
+ a712168:      	swpal	w4, w21, [x0]
+ a71216c:      	cbnz	w21, 0xa7122a8 <lift_log_open_sd+0x168>
+ a712170:      	adrp	x0, 0xaf5c000 <anon.babff3ed5ba41b6aea7a56471886a9bc.7.llvm.12079279551870384636+0xc330>
+ a712174:      	mov	x3, x19
+ a712178:      	mov	x1, #0x0                // =0
+ a71217c:      	add	x0, x0, #0xf20
+ a712180:      	str	x23, [sp, #0x30]
+ a712184:      	mov	w2, #0x0                // =0
+ a712188:      	bl	0xa729b60 <lift_session_boot_trace>
+ a71218c:      	adrp	x3, 0x0 <_start>
+ a712190:      	mov	w0, #0x524e             // =21070
+ a712194:      	add	x3, x3, #0x0
+ a712198:      	movk	w0, #0x304f, lsl #16
+ a71219c:      	ldr	w1, [x3, #0x10]
+ a7121a0:      	cmp	w1, w0
+ a7121a4:      	b.ne	0xa71236c <lift_log_open_sd+0x22c>
+ a7121a8:      	add	x20, sp, #0xb0
+ a7121ac:      	adrp	x0, 0xb066000 <anon.babff3ed5ba41b6aea7a56471886a9bc.7.llvm.12079279551870384636+0x116330>
+ a7121b0:      	add	x3, x3, #0x40
+ a7121b4:      	mov	x2, x20
+ a7121b8:      	add	x6, sp, #0xd0
+ a7121bc:      	add	x0, x0, #0xb40
+ a7121c0:      	ldrb	w1, [x3], #0x1
+ a7121c4:      	add	x2, x2, #0x2
+ a7121c8:      	lsr	w5, w1, #4
+ a7121cc:      	orr	w21, w21, w1
+ a7121d0:      	and	w1, w1, #0xf
+ a7121d4:      	ldrb	w5, [x0, w5, uxtw]
+ a7121d8:      	ldrb	w1, [x0, w1, uxtw]
+ a7121dc:      	sturb	w5, [x2, #-0x2]
+ a7121e0:      	sturb	w1, [x2, #-0x1]
+ a7121e4:      	cmp	x6, x2
+ a7121e8:      	b.ne	0xa7121c0 <lift_log_open_sd+0x80>
+ a7121ec:      	strb	wzr, [sp, #0xd0]
+ a7121f0:      	cbz	w21, 0xa712370 <lift_log_open_sd+0x230>
+ a7121f4:      	mov	x1, #0x20               // =32
+ a7121f8:      	add	x0, x0, x1
+ a7121fc:      	bl	0xaef7558 <svcOutputDebugString>
+ a712200:      	bl	0xaf0ec00 <randomGet64>
+ a712204:      	mov	x22, x0
+ a712208:      	adrp	x21, 0xaf5c000 <anon.babff3ed5ba41b6aea7a56471886a9bc.7.llvm.12079279551870384636+0xc330>
+ a71220c:      	bl	0xaf0ec00 <randomGet64>
+ a712210:      	mov	x23, x0
+ a712214:      	adrp	x0, 0xaf5c000 <anon.babff3ed5ba41b6aea7a56471886a9bc.7.llvm.12079279551870384636+0xc330>
+ a712218:      	mov	x3, x19
+ a71221c:      	mov	w2, #0x0                // =0
+ a712220:      	mov	x1, #0x0                // =0
+ a712224:      	add	x0, x0, #0xf38
+ a712228:      	bl	0xa729b60 <lift_session_boot_trace>
+ a71222c:      	mov	x3, x23
+ a712230:      	mov	x2, x22
+ a712234:      	mov	x1, x20
+ a712238:      	add	x0, x21, #0xf50
+ a71223c:      	bl	0xa72d580 <lift_session_reserve>
+ a712240:      	cbnz	w0, 0xa712294 <lift_log_open_sd+0x154>
+ a712244:      	bl	0xaf22440 <__errno>
+ a712248:      	ldr	w2, [x0]
+ a71224c:      	adrp	x0, 0xaf5c000 <anon.babff3ed5ba41b6aea7a56471886a9bc.7.llvm.12079279551870384636+0xc330>
+ a712250:      	mov	x3, x19
+ a712254:      	mov	x1, #0x0                // =0
+ a712258:      	add	x0, x0, #0xf60
+ a71225c:      	bl	0xa729b60 <lift_session_boot_trace>
+ a712260:      	bl	0xaefdcc0 <fsdevMountSdmc>
+ a712264:      	mov	w1, w0
+ a712268:      	adrp	x0, 0xaf5c000 <anon.babff3ed5ba41b6aea7a56471886a9bc.7.llvm.12079279551870384636+0xc330>
+ a71226c:      	mov	x3, x19
+ a712270:      	mov	w2, #0x0                // =0
+ a712274:      	add	x0, x0, #0xf78
+ a712278:      	bl	0xa729b60 <lift_session_boot_trace>
+ a71227c:      	mov	x3, x23
+ a712280:      	mov	x2, x22
+ a712284:      	mov	x1, x20
+ a712288:      	add	x0, x21, #0xf50
+ a71228c:      	bl	0xa72d580 <lift_session_reserve>
+ a712290:      	cbz	w0, 0xa712444 <lift_log_open_sd+0x304>
+ a712294:      	adrp	x0, 0xaf5c000 <anon.babff3ed5ba41b6aea7a56471886a9bc.7.llvm.12079279551870384636+0xc330>
+ a712298:      	add	x0, x0, #0xfa8
+ a71229c:      	bl	0xa72c420 <lift_session_attach_path>
+ a7122a0:      	cbz	w0, 0xa71242c <lift_log_open_sd+0x2ec>
+ a7122a4:      	ldr	x23, [sp, #0x30]
+ a7122a8:      	adrp	x21, 0xc049000 <__nx_exception_stack+0x1f420>
+ a7122ac:      	add	x22, x21, #0xdb0
+ a7122b0:      	ldr	w0, [x22]
+ a7122b4:      	cbnz	w0, 0xa7122cc <lift_log_open_sd+0x18c>
+ a7122b8:      	ldp	x29, x30, [sp]
+ a7122bc:      	ldp	x19, x20, [sp, #0x10]
+ a7122c0:      	ldp	x21, x22, [sp, #0x20]
+ a7122c4:      	add	sp, sp, #0x2b0
+ a7122c8:      	ret
+ a7122cc:      	mov	x2, x19
+ a7122d0:      	mov	x1, #0x200              // =512
+ a7122d4:      	add	x0, sp, #0xb0
+ a7122d8:      	bl	0xa72c300 <lift_session_path>
+ a7122dc:      	cbz	w0, 0xa7122b8 <lift_log_open_sd+0x178>
+ a7122e0:      	mov	w2, #0x1b6              // =438
+ a7122e4:      	mov	w1, #0x609              // =1545
+ a7122e8:      	str	x23, [sp, #0x30]
+ a7122ec:      	add	x0, sp, #0xb0
+ a7122f0:      	bl	0xa70ee20 <__wrap_open>
+ a7122f4:      	mov	w23, w0
+ a7122f8:      	tbnz	w0, #0x1f, 0xa712390 <lift_log_open_sd+0x250>
+ a7122fc:      	add	x21, x21, #0xdb0
+ a712300:      	mov	w20, #0x1               // =1
+ a712304:      	add	x19, x21, #0x8
+ a712308:      	b	0xa712314 <lift_log_open_sd+0x1d4>
+ a71230c:      	mov	x0, #0x3e8              // =1000
+ a712310:      	bl	0xaef7470 <svcSleepThread>
+ a712314:      	swpab	w20, w1, [x19]
+ a712318:      	tbnz	w1, #0x0, 0xa71230c <lift_log_open_sd+0x1cc>
+ a71231c:      	adrp	x0, 0xbda8000 <root>
+ a712320:      	str	w23, [x0, #0x4a8]
+ a712324:      	stlrb	wzr, [x19]
+ a712328:      	mov	w0, w23
+ a71232c:      	bl	0xa72c2a0 <lift_session_attach_log>
+ a712330:      	bl	0xa710c40 <lift_log_flush>
+ a712334:      	ldr	w0, [x21]
+ a712338:      	cbz	w0, 0xa712424 <lift_log_open_sd+0x2e4>
+ a71233c:      	adrp	x19, 0xaf5d000 <anon.babff3ed5ba41b6aea7a56471886a9bc.7.llvm.12079279551870384636+0xd330>
+ a712340:      	mov	x1, #0x10               // =16
+ a712344:      	add	x0, x19, #0x18
+ a712348:      	bl	0xaef7558 <svcOutputDebugString>
+ a71234c:      	add	x0, x19, #0x18
+ a712350:      	bl	0xa72d2a0 <lift_session_mark>
+ a712354:      	ldr	x23, [sp, #0x30]
+ a712358:      	ldp	x29, x30, [sp]
+ a71235c:      	ldp	x19, x20, [sp, #0x10]
+ a712360:      	ldp	x21, x22, [sp, #0x20]
+ a712364:      	add	sp, sp, #0x2b0
+ a712368:      	ret
+ a71236c:      	add	x20, sp, #0xb0
+ a712370:      	adrp	x0, 0xaf5d000 <anon.babff3ed5ba41b6aea7a56471886a9bc.7.llvm.12079279551870384636+0xd330>
+ a712374:      	add	x0, x0, #0x60
+ a712378:      	ldp	q30, q31, [x0]
+ a71237c:      	ldrb	w0, [x0, #0x20]
+ a712380:      	str	q30, [sp, #0xb0]
+ a712384:      	str	q31, [x20, #0x10]
+ a712388:      	strb	w0, [x20, #0x20]
+ a71238c:      	b	0xa712200 <lift_log_open_sd+0xc0>
+ a712390:      	bl	0xaf22440 <__errno>
+ a712394:      	ldr	w3, [x0]
+ a712398:      	str	w3, [sp, #0x4c]
+ a71239c:      	bl	0xaefdcc0 <fsdevMountSdmc>
+ a7123a0:      	adrp	x2, 0xaf5c000 <anon.babff3ed5ba41b6aea7a56471886a9bc.7.llvm.12079279551870384636+0xc330>
+ a7123a4:      	mov	w4, w0
+ a7123a8:      	ldr	w3, [sp, #0x4c]
+ a7123ac:      	add	x2, x2, #0xfe8
+ a7123b0:      	mov	x1, #0x60               // =96
+ a7123b4:      	add	x0, sp, #0x50
+ a7123b8:      	bl	0xaf21260 <snprintf>
+ a7123bc:      	ldr	w0, [x22]
+ a7123c0:      	cbz	w0, 0xa7123e0 <lift_log_open_sd+0x2a0>
+ a7123c4:      	add	x0, sp, #0x50
+ a7123c8:      	bl	0xaf22e80 <strlen>
+ a7123cc:      	mov	x1, x0
+ a7123d0:      	add	x0, sp, #0x50
+ a7123d4:      	bl	0xaef7558 <svcOutputDebugString>
+ a7123d8:      	add	x0, sp, #0x50
+ a7123dc:      	bl	0xa72d2a0 <lift_session_mark>
+ a7123e0:      	mov	w2, #0x1b6              // =438
+ a7123e4:      	mov	w1, #0x609              // =1545
+ a7123e8:      	add	x0, sp, #0xb0
+ a7123ec:      	bl	0xa70ee20 <__wrap_open>
+ a7123f0:      	mov	w23, w0
+ a7123f4:      	tbz	w0, #0x1f, 0xa7122fc <lift_log_open_sd+0x1bc>
+ a7123f8:      	add	x21, x21, #0xdb0
+ a7123fc:      	ldr	w0, [x21]
+ a712400:      	cbz	w0, 0xa712424 <lift_log_open_sd+0x2e4>
+ a712404:      	adrp	x19, 0xaf5d000 <anon.babff3ed5ba41b6aea7a56471886a9bc.7.llvm.12079279551870384636+0xd330>
+ a712408:      	mov	x1, #0x2f               // =47
+ a71240c:      	add	x0, x19, #0x30
+ a712410:      	bl	0xaef7558 <svcOutputDebugString>
+ a712414:      	add	x0, x19, #0x30
+ a712418:      	bl	0xa72d2a0 <lift_session_mark>
+ a71241c:      	ldr	x23, [sp, #0x30]
+ a712420:      	b	0xa7122b8 <lift_log_open_sd+0x178>
+ a712424:      	ldr	x23, [sp, #0x30]
+ a712428:      	b	0xa7122b8 <lift_log_open_sd+0x178>
+ a71242c:      	adrp	x0, 0xaf5c000 <anon.babff3ed5ba41b6aea7a56471886a9bc.7.llvm.12079279551870384636+0xc330>
+ a712430:      	mov	x1, #0x1d               // =29
+ a712434:      	add	x0, x0, #0xfc8
+ a712438:      	bl	0xaef7558 <svcOutputDebugString>
+ a71243c:      	ldr	x23, [sp, #0x30]
+ a712440:      	b	0xa7122a8 <lift_log_open_sd+0x168>
+ a712444:      	adrp	x0, 0xaf5c000 <anon.babff3ed5ba41b6aea7a56471886a9bc.7.llvm.12079279551870384636+0xc330>
+ a712448:      	mov	x1, #0x19               // =25
+ a71244c:      	add	x0, x0, #0xf88
+ a712450:      	bl	0xaef7558 <svcOutputDebugString>
+ a712454:      	bl	0xa70eb00 <__wrap_abort>
+		...
+
+000000000a72be40 <lift_session_start>:
+ a72be40:      	stp	x29, x30, [sp, #-0x70]!
+ a72be44:      	mov	x29, sp
+ a72be48:      	stp	x21, x22, [sp, #0x20]
+ a72be4c:      	adrp	x21, 0xc17f000 <g_spans+0x1d8>
+ a72be50:      	add	x22, x21, #0xe30
+ a72be54:      	stp	x19, x20, [sp, #0x10]
+ a72be58:      	mov	x19, x0
+ a72be5c:      	mov	x20, x1
+ a72be60:      	stp	x25, x26, [sp, #0x40]
+ a72be64:      	mov	x26, x3
+ a72be68:      	mov	x3, x0
+ a72be6c:      	adrp	x0, 0xaf6b000 <anon.babff3ed5ba41b6aea7a56471886a9bc.7.llvm.12079279551870384636+0x1b330>
+ a72be70:      	mov	x25, x2
+ a72be74:      	add	x0, x0, #0x158
+ a72be78:      	mov	w2, #0x0                // =0
+ a72be7c:      	ldrsw	x1, [x22, #0xfa0]
+ a72be80:      	bl	0xa729b60 <lift_session_boot_trace>
+ a72be84:      	ldr	w22, [x22, #0xfa0]
+ a72be88:      	cbnz	w22, 0xa72c110 <lift_session_start+0x2d0>
+ a72be8c:      	cmp	x19, #0x0
+ a72be90:      	ccmp	x20, #0x0, #0x4, ne
+ a72be94:      	b.eq	0xa72befc <lift_session_start+0xbc>
+ a72be98:      	mov	x0, x19
+ a72be9c:      	bl	0xaf22e80 <strlen>
+ a72bea0:      	mov	x2, x0
+ a72bea4:      	cmp	x0, #0x1ff
+ a72bea8:      	b.hi	0xa72befc <lift_session_start+0xbc>
+ a72beac:      	mov	x0, x20
+ a72beb0:      	str	x2, [sp, #0x60]
+ a72beb4:      	bl	0xaf22e80 <strlen>
+ a72beb8:      	cmp	x0, #0x20
+ a72bebc:      	b.ne	0xa72befc <lift_session_start+0xbc>
+ a72bec0:      	ldr	x2, [sp, #0x60]
+ a72bec4:      	mov	x3, x20
+ a72bec8:      	add	x4, x20, #0x20
+ a72becc:      	b	0xa72bedc <lift_session_start+0x9c>
+ a72bed0:      	add	x3, x3, #0x1
+ a72bed4:      	cmp	x4, x3
+ a72bed8:      	b.eq	0xa72bf14 <lift_session_start+0xd4>
+ a72bedc:      	ldrb	w0, [x3]
+ a72bee0:      	sub	w1, w0, #0x30
+ a72bee4:      	sub	w0, w0, #0x61
+ a72bee8:      	and	w1, w1, #0xff
+ a72beec:      	and	w0, w0, #0xff
+ a72bef0:      	cmp	w1, #0x9
+ a72bef4:      	ccmp	w0, #0x5, #0x0, hi
+ a72bef8:      	b.ls	0xa72bed0 <lift_session_start+0x90>
+ a72befc:      	ldp	x19, x20, [sp, #0x10]
+ a72bf00:      	mov	w0, w22
+ a72bf04:      	ldp	x21, x22, [sp, #0x20]
+ a72bf08:      	ldp	x25, x26, [sp, #0x40]
+ a72bf0c:      	ldp	x29, x30, [sp], #0x70
+ a72bf10:      	ret
+ a72bf14:      	stp	x23, x24, [sp, #0x30]
+ a72bf18:      	add	x23, x21, #0xe30
+ a72bf1c:      	add	x2, x2, #0x1
+ a72bf20:      	add	x24, x23, #0xfe0
+ a72bf24:      	mov	x1, x19
+ a72bf28:      	mov	x0, x24
+ a72bf2c:      	str	x27, [sp, #0x50]
+ a72bf30:      	bl	0xaf12700 <memmove>
+ a72bf34:      	mov	x1, x20
+ a72bf38:      	add	x0, x23, #0x50
+ a72bf3c:      	bl	0xaf217c0 <strcpy>
+ a72bf40:      	adrp	x2, 0xafd7000 <anon.babff3ed5ba41b6aea7a56471886a9bc.7.llvm.12079279551870384636+0x87330>
+ a72bf44:      	mov	x4, x26
+ a72bf48:      	mov	x3, x25
+ a72bf4c:      	add	x2, x2, #0xbb8
+ a72bf50:      	mov	x1, #0x21               // =33
+ a72bf54:      	add	x0, x23, #0x20
+ a72bf58:      	bl	0xaf21260 <snprintf>
+ a72bf5c:      	adrp	x0, 0xaf6a000 <anon.babff3ed5ba41b6aea7a56471886a9bc.7.llvm.12079279551870384636+0x1a330>
+ a72bf60:      	mov	x3, x19
+ a72bf64:      	mov	w2, #0x0                // =0
+ a72bf68:      	mov	x1, #0x20               // =32
+ a72bf6c:      	add	x0, x0, #0xda8
+ a72bf70:      	bl	0xa729b60 <lift_session_boot_trace>
+ a72bf74:      	adrp	x0, 0xaf6a000 <anon.babff3ed5ba41b6aea7a56471886a9bc.7.llvm.12079279551870384636+0x1a330>
+ a72bf78:      	mov	x3, x24
+ a72bf7c:      	mov	w2, #0x0                // =0
+ a72bf80:      	mov	x1, #0x1                // =1
+ a72bf84:      	add	x0, x0, #0xdc0
+ a72bf88:      	bl	0xa729b60 <lift_session_boot_trace>
+ a72bf8c:      	adrp	x0, 0xaf6a000 <anon.babff3ed5ba41b6aea7a56471886a9bc.7.llvm.12079279551870384636+0x1a330>
+ a72bf90:      	mov	x3, x24
+ a72bf94:      	mov	w2, #0x0                // =0
+ a72bf98:      	mov	x1, #0x0                // =0
+ a72bf9c:      	add	x0, x0, #0xdd0
+ a72bfa0:      	bl	0xa729b60 <lift_session_boot_trace>
+ a72bfa4:      	bl	0xaf22440 <__errno>
+ a72bfa8:      	str	wzr, [x0]
+ a72bfac:      	adrp	x0, 0xa729000 <count_pm4+0x60>
+ a72bfb0:      	add	x0, x0, #0xb40
+ a72bfb4:      	bl	0xaf30480 <atexit>
+ a72bfb8:      	mov	w19, w0
+ a72bfbc:      	cbnz	w0, 0xa72c12c <lift_session_start+0x2ec>
+ a72bfc0:      	adrp	x0, 0xaf6a000 <anon.babff3ed5ba41b6aea7a56471886a9bc.7.llvm.12079279551870384636+0x1a330>
+ a72bfc4:      	mov	x3, x24
+ a72bfc8:      	add	x0, x0, #0xde8
+ a72bfcc:      	mov	w2, #0x0                // =0
+ a72bfd0:      	mov	x1, #0x0                // =0
+ a72bfd4:      	adrp	x19, 0xbda8000 <root>
+ a72bfd8:      	bl	0xa729b60 <lift_session_boot_trace>
+ a72bfdc:      	mov	w0, #0x1                // =1
+ a72bfe0:      	add	x19, x19, #0x5d8
+ a72bfe4:      	ldr	w20, [x19, #0x8]
+ a72bfe8:      	str	w0, [x23, #0x200]
+ a72bfec:      	tbnz	w20, #0x1f, 0xa72c008 <lift_session_start+0x1c8>
+ a72bff0:      	adrp	x1, 0xc180000 <session_dir+0x150>
+ a72bff4:      	mov	x0, x24
+ a72bff8:      	add	x1, x1, #0xf30
+ a72bffc:      	add	x1, x1, #0xe0
+ a72c000:      	bl	0xaf30680 <strcmp>
+ a72c004:      	cbz	w0, 0xa72c1a4 <lift_session_start+0x364>
+ a72c008:      	add	x4, x21, #0xe30
+ a72c00c:      	adrp	x0, 0xaf6a000 <anon.babff3ed5ba41b6aea7a56471886a9bc.7.llvm.12079279551870384636+0x1a330>
+ a72c010:      	add	x20, x4, #0xfe0
+ a72c014:      	mov	w2, #0x0                // =0
+ a72c018:      	mov	x3, x20
+ a72c01c:      	mov	x1, #0x0                // =0
+ a72c020:      	str	x4, [sp, #0x60]
+ a72c024:      	add	x0, x0, #0xe18
+ a72c028:      	bl	0xa729b60 <lift_session_boot_trace>
+ a72c02c:      	mov	w2, #0x1b6              // =438
+ a72c030:      	mov	w1, #0x209              // =521
+ a72c034:      	mov	x0, x20
+ a72c038:      	bl	0xa70ee20 <__wrap_open>
+ a72c03c:      	ldr	x4, [sp, #0x60]
+ a72c040:      	mov	w19, w0
+ a72c044:      	ldr	w0, [x4, #0x200]
+ a72c048:      	cbz	w0, 0xa72c154 <lift_session_start+0x314>
+ a72c04c:      	sxtw	x1, w19
+ a72c050:      	tbnz	w19, #0x1f, 0xa72c20c <lift_session_start+0x3cc>
+ a72c054:      	adrp	x0, 0xaf6a000 <anon.babff3ed5ba41b6aea7a56471886a9bc.7.llvm.12079279551870384636+0x1a330>
+ a72c058:      	mov	x3, x20
+ a72c05c:      	mov	w2, #0x0                // =0
+ a72c060:      	add	x0, x0, #0xe30
+ a72c064:      	bl	0xa729b60 <lift_session_boot_trace>
+ a72c068:      	mov	w0, w19
+ a72c06c:      	bl	0xa72ae40 <session_line.constprop.0>
+ a72c070:      	mov	w20, w0
+ a72c074:      	mov	w0, w19
+ a72c078:      	bl	0xaf419e0 <fsync>
+ a72c07c:      	add	x3, x21, #0xe30
+ a72c080:      	mov	w1, w0
+ a72c084:      	ldr	w0, [x3, #0x200]
+ a72c088:      	cbz	w0, 0xa72c18c <lift_session_start+0x34c>
+ a72c08c:      	cbnz	w1, 0xa72c230 <lift_session_start+0x3f0>
+ a72c090:      	adrp	x0, 0xaf6a000 <anon.babff3ed5ba41b6aea7a56471886a9bc.7.llvm.12079279551870384636+0x1a330>
+ a72c094:      	add	x3, x3, #0xfe0
+ a72c098:      	mov	w2, #0x0                // =0
+ a72c09c:      	mov	x1, #0x0                // =0
+ a72c0a0:      	add	x0, x0, #0xe08
+ a72c0a4:      	bl	0xa729b60 <lift_session_boot_trace>
+ a72c0a8:      	mov	w0, w19
+ a72c0ac:      	add	x19, x21, #0xe30
+ a72c0b0:      	bl	0xaf18460 <close>
+ a72c0b4:      	mov	w1, w0
+ a72c0b8:      	ldr	w0, [x19, #0x200]
+ a72c0bc:      	cbz	w0, 0xa72c19c <lift_session_start+0x35c>
+ a72c0c0:      	cbnz	w1, 0xa72c260 <lift_session_start+0x420>
+ a72c0c4:      	adrp	x0, 0xaf6a000 <anon.babff3ed5ba41b6aea7a56471886a9bc.7.llvm.12079279551870384636+0x1a330>
+ a72c0c8:      	add	x3, x19, #0xfe0
+ a72c0cc:      	mov	w2, #0x0                // =0
+ a72c0d0:      	mov	x1, #0x0                // =0
+ a72c0d4:      	add	x0, x0, #0xe40
+ a72c0d8:      	bl	0xa729b60 <lift_session_boot_trace>
+ a72c0dc:      	add	x19, x21, #0xe30
+ a72c0e0:      	str	wzr, [x19, #0x200]
+ a72c0e4:      	cbz	w20, 0xa72c160 <lift_session_start+0x320>
+ a72c0e8:      	adrp	x0, 0xaf6a000 <anon.babff3ed5ba41b6aea7a56471886a9bc.7.llvm.12079279551870384636+0x1a330>
+ a72c0ec:      	add	x3, x19, #0xfe0
+ a72c0f0:      	add	x0, x0, #0xe50
+ a72c0f4:      	mov	w2, #0x0                // =0
+ a72c0f8:      	mov	x1, #0x1                // =1
+ a72c0fc:      	bl	0xa729b60 <lift_session_boot_trace>
+ a72c100:      	mov	w0, #0x1                // =1
+ a72c104:      	ldr	x27, [sp, #0x50]
+ a72c108:      	str	w0, [x19, #0xfa0]
+ a72c10c:      	ldp	x23, x24, [sp, #0x30]
+ a72c110:      	mov	w22, #0x1               // =1
+ a72c114:      	mov	w0, w22
+ a72c118:      	ldp	x19, x20, [sp, #0x10]
+ a72c11c:      	ldp	x21, x22, [sp, #0x20]
+ a72c120:      	ldp	x25, x26, [sp, #0x40]
+ a72c124:      	ldp	x29, x30, [sp], #0x70
+ a72c128:      	ret
+ a72c12c:      	bl	0xaf22440 <__errno>
+ a72c130:      	ldr	w2, [x0]
+ a72c134:      	adrp	x0, 0xaf6a000 <anon.babff3ed5ba41b6aea7a56471886a9bc.7.llvm.12079279551870384636+0x1a330>
+ a72c138:      	mov	x3, x24
+ a72c13c:      	sxtw	x1, w19
+ a72c140:      	add	x0, x0, #0xde8
+ a72c144:      	bl	0xa729b60 <lift_session_boot_trace>
+ a72c148:      	ldr	x27, [sp, #0x50]
+ a72c14c:      	ldp	x23, x24, [sp, #0x30]
+ a72c150:      	b	0xa72befc <lift_session_start+0xbc>
+ a72c154:      	tbz	w19, #0x1f, 0xa72c068 <lift_session_start+0x228>
+ a72c158:      	add	x0, x21, #0xe30
+ a72c15c:      	str	wzr, [x0, #0x200]
+ a72c160:      	bl	0xaf22440 <__errno>
+ a72c164:      	ldr	w2, [x0]
+ a72c168:      	add	x3, x21, #0xe30
+ a72c16c:      	adrp	x0, 0xaf6a000 <anon.babff3ed5ba41b6aea7a56471886a9bc.7.llvm.12079279551870384636+0x1a330>
+ a72c170:      	add	x3, x3, #0xfe0
+ a72c174:      	mov	x1, #0x0                // =0
+ a72c178:      	add	x0, x0, #0xe50
+ a72c17c:      	bl	0xa729b60 <lift_session_boot_trace>
+ a72c180:      	ldr	x27, [sp, #0x50]
+ a72c184:      	ldp	x23, x24, [sp, #0x30]
+ a72c188:      	b	0xa72befc <lift_session_start+0xbc>
+ a72c18c:      	cmp	w1, #0x0
+ a72c190:      	cset	w0, eq
+ a72c194:      	and	w20, w20, w0
+ a72c198:      	b	0xa72c0a8 <lift_session_start+0x268>
+ a72c19c:      	cbnz	w1, 0xa72c158 <lift_session_start+0x318>
+ a72c1a0:      	b	0xa72c0dc <lift_session_start+0x29c>
+ a72c1a4:      	adrp	x0, 0xaf6a000 <anon.babff3ed5ba41b6aea7a56471886a9bc.7.llvm.12079279551870384636+0x1a330>
+ a72c1a8:      	sxtw	x1, w20
+ a72c1ac:      	mov	x3, x24
+ a72c1b0:      	mov	w2, #0x0                // =0
+ a72c1b4:      	add	x0, x0, #0xdf8
+ a72c1b8:      	bl	0xa729b60 <lift_session_boot_trace>
+ a72c1bc:      	ldr	w0, [x19, #0x8]
+ a72c1c0:      	bl	0xa72ae40 <session_line.constprop.0>
+ a72c1c4:      	mov	w20, w0
+ a72c1c8:      	ldr	w0, [x19, #0x8]
+ a72c1cc:      	bl	0xaf419e0 <fsync>
+ a72c1d0:      	mov	w19, w0
+ a72c1d4:      	ldr	w0, [x23, #0x200]
+ a72c1d8:      	cbz	w0, 0xa72c1fc <lift_session_start+0x3bc>
+ a72c1dc:      	sxtw	x1, w19
+ a72c1e0:      	mov	w2, #0x0                // =0
+ a72c1e4:      	cbnz	w19, 0xa72c284 <lift_session_start+0x444>
+ a72c1e8:      	add	x3, x21, #0xe30
+ a72c1ec:      	adrp	x0, 0xaf6a000 <anon.babff3ed5ba41b6aea7a56471886a9bc.7.llvm.12079279551870384636+0x1a330>
+ a72c1f0:      	add	x3, x3, #0xfe0
+ a72c1f4:      	add	x0, x0, #0xe08
+ a72c1f8:      	bl	0xa729b60 <lift_session_boot_trace>
+ a72c1fc:      	cmp	w19, #0x0
+ a72c200:      	cset	w0, eq
+ a72c204:      	and	w20, w20, w0
+ a72c208:      	b	0xa72c0dc <lift_session_start+0x29c>
+ a72c20c:      	str	x1, [sp, #0x60]
+ a72c210:      	bl	0xaf22440 <__errno>
+ a72c214:      	ldr	w2, [x0]
+ a72c218:      	adrp	x0, 0xaf6a000 <anon.babff3ed5ba41b6aea7a56471886a9bc.7.llvm.12079279551870384636+0x1a330>
+ a72c21c:      	mov	x3, x20
+ a72c220:      	add	x0, x0, #0xe30
+ a72c224:      	ldr	x1, [sp, #0x60]
+ a72c228:      	bl	0xa729b60 <lift_session_boot_trace>
+ a72c22c:      	b	0xa72c158 <lift_session_start+0x318>
+ a72c230:      	str	x3, [sp, #0x60]
+ a72c234:      	mov	w20, #0x0               // =0
+ a72c238:      	str	w1, [sp, #0x6c]
+ a72c23c:      	bl	0xaf22440 <__errno>
+ a72c240:      	ldr	x3, [sp, #0x60]
+ a72c244:      	ldr	w2, [x0]
+ a72c248:      	adrp	x0, 0xaf6a000 <anon.babff3ed5ba41b6aea7a56471886a9bc.7.llvm.12079279551870384636+0x1a330>
+ a72c24c:      	add	x0, x0, #0xe08
+ a72c250:      	ldrsw	x1, [sp, #0x6c]
+ a72c254:      	add	x3, x3, #0xfe0
+ a72c258:      	bl	0xa729b60 <lift_session_boot_trace>
+ a72c25c:      	b	0xa72c0a8 <lift_session_start+0x268>
+ a72c260:      	str	w1, [sp, #0x60]
+ a72c264:      	bl	0xaf22440 <__errno>
+ a72c268:      	ldr	w2, [x0]
+ a72c26c:      	adrp	x0, 0xaf6a000 <anon.babff3ed5ba41b6aea7a56471886a9bc.7.llvm.12079279551870384636+0x1a330>
+ a72c270:      	add	x3, x19, #0xfe0
+ a72c274:      	add	x0, x0, #0xe40
+ a72c278:      	ldrsw	x1, [sp, #0x60]
+ a72c27c:      	bl	0xa729b60 <lift_session_boot_trace>
+ a72c280:      	b	0xa72c158 <lift_session_start+0x318>
+ a72c284:      	str	x1, [sp, #0x60]
+ a72c288:      	bl	0xaf22440 <__errno>
+ a72c28c:      	ldr	x1, [sp, #0x60]
+ a72c290:      	ldr	w2, [x0]
+ a72c294:      	b	0xa72c1e8 <lift_session_start+0x3a8>
+		...
+
+000000000a72d580 <lift_session_reserve>:
+ a72d580:      	sub	sp, sp, #0x3b0
+ a72d584:      	stp	x29, x30, [sp]
+ a72d588:      	mov	x29, sp
+ a72d58c:      	stp	x23, x24, [sp, #0x30]
+ a72d590:      	adrp	x23, 0xc17f000 <g_spans+0x1d8>
+ a72d594:      	mov	x24, x0
+ a72d598:      	stp	x19, x20, [sp, #0x10]
+ a72d59c:      	mov	x19, x3
+ a72d5a0:      	mov	x3, x0
+ a72d5a4:      	adrp	x0, 0xaf6b000 <anon.babff3ed5ba41b6aea7a56471886a9bc.7.llvm.12079279551870384636+0x1b330>
+ a72d5a8:      	mov	x20, x2
+ a72d5ac:      	add	x0, x0, #0x50
+ a72d5b0:      	mov	w2, #0x0                // =0
+ a72d5b4:      	stp	x21, x22, [sp, #0x20]
+ a72d5b8:      	add	x21, x23, #0xe30
+ a72d5bc:      	mov	x22, x1
+ a72d5c0:      	ldrsw	x1, [x21, #0xfa0]
+ a72d5c4:      	bl	0xa729b60 <lift_session_boot_trace>
+ a72d5c8:      	ldr	w21, [x21, #0xfa0]
+ a72d5cc:      	cbnz	w21, 0xa72d880 <lift_session_reserve+0x300>
+ a72d5d0:      	cmp	x24, #0x0
+ a72d5d4:      	ccmp	x22, #0x0, #0x4, ne
+ a72d5d8:      	b.eq	0xa72d624 <lift_session_reserve+0xa4>
+ a72d5dc:      	mov	x0, x22
+ a72d5e0:      	bl	0xaf22e80 <strlen>
+ a72d5e4:      	cmp	x0, #0x20
+ a72d5e8:      	b.ne	0xa72d624 <lift_session_reserve+0xa4>
+ a72d5ec:      	mov	x2, x22
+ a72d5f0:      	add	x3, x22, #0x20
+ a72d5f4:      	b	0xa72d604 <lift_session_reserve+0x84>
+ a72d5f8:      	add	x2, x2, #0x1
+ a72d5fc:      	cmp	x3, x2
+ a72d600:      	b.eq	0xa72d8a0 <lift_session_reserve+0x320>
+ a72d604:      	ldrb	w0, [x2]
+ a72d608:      	sub	w1, w0, #0x30
+ a72d60c:      	sub	w0, w0, #0x61
+ a72d610:      	and	w1, w1, #0xff
+ a72d614:      	and	w0, w0, #0xff
+ a72d618:      	cmp	w1, #0x9
+ a72d61c:      	ccmp	w0, #0x5, #0x0, hi
+ a72d620:      	b.ls	0xa72d5f8 <lift_session_reserve+0x78>
+ a72d624:      	bl	0xaf22440 <__errno>
+ a72d628:      	mov	w1, #0x16               // =22
+ a72d62c:      	str	w1, [x0]
+ a72d630:      	ldp	x29, x30, [sp]
+ a72d634:      	mov	w0, w21
+ a72d638:      	ldp	x19, x20, [sp, #0x10]
+ a72d63c:      	ldp	x21, x22, [sp, #0x20]
+ a72d640:      	ldp	x23, x24, [sp, #0x30]
+ a72d644:      	add	sp, sp, #0x3b0
+ a72d648:      	ret
+ a72d64c:      	adrp	x0, 0xaf6b000 <anon.babff3ed5ba41b6aea7a56471886a9bc.7.llvm.12079279551870384636+0x1b330>
+ a72d650:      	add	x3, sp, #0x1b0
+ a72d654:      	mov	w2, #0x0                // =0
+ a72d658:      	mov	x1, #0x0                // =0
+ a72d65c:      	add	x0, x0, #0xb0
+ a72d660:      	adrp	x24, 0xbda8000 <root>
+ a72d664:      	bl	0xa729b60 <lift_session_boot_trace>
+ a72d668:      	mov	w2, #0x1b6              // =438
+ a72d66c:      	mov	w1, #0xa09              // =2569
+ a72d670:      	add	x0, sp, #0x1b0
+ a72d674:      	bl	0xa70ee20 <__wrap_open>
+ a72d678:      	str	w0, [x24, #0x5d8]
+ a72d67c:      	sxtw	x1, w0
+ a72d680:      	mov	w2, #0x0                // =0
+ a72d684:      	ldr	w4, [sp, #0x60]
+ a72d688:      	tbnz	w0, #0x1f, 0xa72db40 <lift_session_reserve+0x5c0>
+ a72d68c:      	adrp	x0, 0xaf6b000 <anon.babff3ed5ba41b6aea7a56471886a9bc.7.llvm.12079279551870384636+0x1b330>
+ a72d690:      	add	x3, sp, #0x1b0
+ a72d694:      	str	w4, [sp, #0x60]
+ a72d698:      	add	x0, x0, #0xc8
+ a72d69c:      	bl	0xa729b60 <lift_session_boot_trace>
+ a72d6a0:      	ldr	w0, [x24, #0x5d8]
+ a72d6a4:      	tbnz	w0, #0x1f, 0xa72db38 <lift_session_reserve+0x5b8>
+ a72d6a8:      	adrp	x2, 0xaf6b000 <anon.babff3ed5ba41b6aea7a56471886a9bc.7.llvm.12079279551870384636+0x1b330>
+ a72d6ac:      	mov	x1, #0x200              // =512
+ a72d6b0:      	add	x2, x2, #0xe0
+ a72d6b4:      	add	x0, sp, #0x1b0
+ a72d6b8:      	bl	0xa72c300 <lift_session_path>
+ a72d6bc:      	adrp	x26, 0xc180000 <session_dir+0x150>
+ a72d6c0:      	cbz	w0, 0xa72daac <lift_session_reserve+0x52c>
+ a72d6c4:      	adrp	x0, 0xaf6b000 <anon.babff3ed5ba41b6aea7a56471886a9bc.7.llvm.12079279551870384636+0x1b330>
+ a72d6c8:      	add	x3, sp, #0x1b0
+ a72d6cc:      	mov	w2, #0x0                // =0
+ a72d6d0:      	mov	x1, #0x0                // =0
+ a72d6d4:      	add	x0, x0, #0xf0
+ a72d6d8:      	bl	0xa729b60 <lift_session_boot_trace>
+ a72d6dc:      	mov	w2, #0x1b6              // =438
+ a72d6e0:      	mov	w1, #0xa09              // =2569
+ a72d6e4:      	add	x0, sp, #0x1b0
+ a72d6e8:      	bl	0xa70ee20 <__wrap_open>
+ a72d6ec:      	add	x1, x24, #0x5d8
+ a72d6f0:      	ldr	w4, [sp, #0x60]
+ a72d6f4:      	mov	w2, #0x0                // =0
+ a72d6f8:      	str	w0, [x1, #0xc]
+ a72d6fc:      	sxtw	x1, w0
+ a72d700:      	tbnz	w0, #0x1f, 0xa72db5c <lift_session_reserve+0x5dc>
+ a72d704:      	adrp	x0, 0xaf6b000 <anon.babff3ed5ba41b6aea7a56471886a9bc.7.llvm.12079279551870384636+0x1b330>
+ a72d708:      	add	x3, sp, #0x1b0
+ a72d70c:      	str	w4, [sp, #0x60]
+ a72d710:      	add	x0, x0, #0x108
+ a72d714:      	bl	0xa729b60 <lift_session_boot_trace>
+ a72d718:      	add	x5, x24, #0x5d8
+ a72d71c:      	ldr	w4, [sp, #0x60]
+ a72d720:      	ldr	w0, [x5, #0xc]
+ a72d724:      	tbnz	w0, #0x1f, 0xa72db38 <lift_session_reserve+0x5b8>
+ a72d728:      	adrp	x2, 0xaf6b000 <anon.babff3ed5ba41b6aea7a56471886a9bc.7.llvm.12079279551870384636+0x1b330>
+ a72d72c:      	mov	x1, #0x200              // =512
+ a72d730:      	str	w4, [sp, #0x60]
+ a72d734:      	add	x2, x2, #0x118
+ a72d738:      	add	x0, sp, #0x1b0
+ a72d73c:      	str	x5, [sp, #0x68]
+ a72d740:      	bl	0xa72c300 <lift_session_path>
+ a72d744:      	ldr	w4, [sp, #0x60]
+ a72d748:      	cbz	w0, 0xa72db38 <lift_session_reserve+0x5b8>
+ a72d74c:      	adrp	x0, 0xaf6b000 <anon.babff3ed5ba41b6aea7a56471886a9bc.7.llvm.12079279551870384636+0x1b330>
+ a72d750:      	add	x3, sp, #0x1b0
+ a72d754:      	str	w4, [sp, #0x60]
+ a72d758:      	mov	w2, #0x0                // =0
+ a72d75c:      	mov	x1, #0x0                // =0
+ a72d760:      	add	x0, x0, #0x128
+ a72d764:      	bl	0xa729b60 <lift_session_boot_trace>
+ a72d768:      	mov	w1, #0xa09              // =2569
+ a72d76c:      	mov	w2, #0x1b6              // =438
+ a72d770:      	add	x0, sp, #0x1b0
+ a72d774:      	bl	0xa70ee20 <__wrap_open>
+ a72d778:      	ldr	x5, [sp, #0x68]
+ a72d77c:      	sxtw	x1, w0
+ a72d780:      	ldr	w4, [sp, #0x60]
+ a72d784:      	str	w0, [x5, #0x8]
+ a72d788:      	tbnz	w0, #0x1f, 0xa72db78 <lift_session_reserve+0x5f8>
+ a72d78c:      	adrp	x0, 0xaf6b000 <anon.babff3ed5ba41b6aea7a56471886a9bc.7.llvm.12079279551870384636+0x1b330>
+ a72d790:      	add	x3, sp, #0x1b0
+ a72d794:      	add	x0, x0, #0x140
+ a72d798:      	mov	w2, w4
+ a72d79c:      	bl	0xa729b60 <lift_session_boot_trace>
+ a72d7a0:      	add	x0, x24, #0x5d8
+ a72d7a4:      	mov	x27, x0
+ a72d7a8:      	ldr	w0, [x0, #0x8]
+ a72d7ac:      	tbnz	w0, #0x1f, 0xa72db38 <lift_session_reserve+0x5b8>
+ a72d7b0:      	adrp	x0, 0xc180000 <session_dir+0x150>
+ a72d7b4:      	add	x1, sp, #0x1b0
+ a72d7b8:      	mov	x26, x0
+ a72d7bc:      	add	x0, x0, #0xf30
+ a72d7c0:      	add	x0, x0, #0xe0
+ a72d7c4:      	bl	0xaf217c0 <strcpy>
+ a72d7c8:      	adrp	x0, 0xaf6b000 <anon.babff3ed5ba41b6aea7a56471886a9bc.7.llvm.12079279551870384636+0x1b330>
+ a72d7cc:      	add	x3, sp, #0x1b0
+ a72d7d0:      	mov	w2, #0x0                // =0
+ a72d7d4:      	mov	x1, #0x0                // =0
+ a72d7d8:      	add	x0, x0, #0x150
+ a72d7dc:      	bl	0xa729b60 <lift_session_boot_trace>
+ a72d7e0:      	mov	x3, x19
+ a72d7e4:      	mov	x2, x20
+ a72d7e8:      	mov	x1, x22
+ a72d7ec:      	add	x0, sp, #0x1b0
+ a72d7f0:      	bl	0xa72be40 <lift_session_start>
+ a72d7f4:      	cbz	w0, 0xa72daac <lift_session_reserve+0x52c>
+ a72d7f8:      	ldr	w0, [x24, #0x5d8]
+ a72d7fc:      	bl	0xa72ae40 <session_line.constprop.0>
+ a72d800:      	cbz	w0, 0xa72daac <lift_session_reserve+0x52c>
+ a72d804:      	ldr	w0, [x24, #0x5d8]
+ a72d808:      	bl	0xaf419e0 <fsync>
+ a72d80c:      	cbnz	w0, 0xa72daac <lift_session_reserve+0x52c>
+ a72d810:      	ldr	w0, [x27, #0xc]
+ a72d814:      	bl	0xa72ae40 <session_line.constprop.0>
+ a72d818:      	cbz	w0, 0xa72daac <lift_session_reserve+0x52c>
+ a72d81c:      	ldr	w0, [x27, #0xc]
+ a72d820:      	bl	0xaf419e0 <fsync>
+ a72d824:      	cbnz	w0, 0xa72daac <lift_session_reserve+0x52c>
+ a72d828:      	add	x23, x23, #0xe30
+ a72d82c:      	add	x0, x23, #0x80
+ a72d830:      	bl	0xa72ac80 <sync_dir>
+ a72d834:      	ldr	w2, [x23, #0x74]
+ a72d838:      	adrp	x1, 0xaf6b000 <anon.babff3ed5ba41b6aea7a56471886a9bc.7.llvm.12079279551870384636+0x1b330>
+ a72d83c:      	adrp	x0, 0xaf6b000 <anon.babff3ed5ba41b6aea7a56471886a9bc.7.llvm.12079279551870384636+0x1b330>
+ a72d840:      	add	x1, x1, #0x38
+ a72d844:      	add	x0, x0, #0x20
+ a72d848:      	cmp	w2, #0x0
+ a72d84c:      	csel	x0, x1, x0, eq
+ a72d850:      	bl	0xa72d2a0 <lift_session_mark>
+ a72d854:      	adrp	x0, 0xaf6b000 <anon.babff3ed5ba41b6aea7a56471886a9bc.7.llvm.12079279551870384636+0x1b330>
+ a72d858:      	add	x0, x0, #0x168
+ a72d85c:      	bl	0xa72d2a0 <lift_session_mark>
+ a72d860:      	adrp	x0, 0xaf6b000 <anon.babff3ed5ba41b6aea7a56471886a9bc.7.llvm.12079279551870384636+0x1b330>
+ a72d864:      	add	x3, sp, #0x1b0
+ a72d868:      	mov	w2, #0x0                // =0
+ a72d86c:      	mov	x1, #0x1                // =1
+ a72d870:      	add	x0, x0, #0x180
+ a72d874:      	bl	0xa729b60 <lift_session_boot_trace>
+ a72d878:      	ldp	x25, x26, [sp, #0x40]
+ a72d87c:      	ldp	x27, x28, [sp, #0x50]
+ a72d880:      	mov	w21, #0x1               // =1
+ a72d884:      	mov	w0, w21
+ a72d888:      	ldp	x29, x30, [sp]
+ a72d88c:      	ldp	x19, x20, [sp, #0x10]
+ a72d890:      	ldp	x21, x22, [sp, #0x20]
+ a72d894:      	ldp	x23, x24, [sp, #0x30]
+ a72d898:      	add	sp, sp, #0x3b0
+ a72d89c:      	ret
+ a72d8a0:      	adrp	x2, 0xaf50000 <anon.babff3ed5ba41b6aea7a56471886a9bc.7.llvm.12079279551870384636+0x330>
+ a72d8a4:      	add	x0, sp, #0x70
+ a72d8a8:      	stp	x25, x26, [sp, #0x40]
+ a72d8ac:      	mov	x4, x22
+ a72d8b0:      	mov	x3, x24
+ a72d8b4:      	add	x2, x2, #0x920
+ a72d8b8:      	mov	x1, #0x140              // =320
+ a72d8bc:      	mov	x26, x0
+ a72d8c0:      	bl	0xaf21260 <snprintf>
+ a72d8c4:      	cmp	w0, #0x13f
+ a72d8c8:      	b.hi	0xa72d9e4 <lift_session_reserve+0x464>
+ a72d8cc:      	mov	x0, x26
+ a72d8d0:      	bl	0xaf22e80 <strlen>
+ a72d8d4:      	add	x2, x0, #0x1
+ a72d8d8:      	mov	x1, x26
+ a72d8dc:      	add	x0, sp, #0x1b0
+ a72d8e0:      	bl	0xaf12700 <memmove>
+ a72d8e4:      	mov	w1, #0x3a               // =58
+ a72d8e8:      	add	x0, sp, #0x1b0
+ a72d8ec:      	bl	0xaf11f00 <strchr>
+ a72d8f0:      	add	x1, x0, #0x2
+ a72d8f4:      	cbz	x0, 0xa72d934 <lift_session_reserve+0x3b4>
+ a72d8f8:      	ldrb	w24, [x1]
+ a72d8fc:      	cbnz	w24, 0xa72d90c <lift_session_reserve+0x38c>
+ a72d900:      	b	0xa72d948 <lift_session_reserve+0x3c8>
+ a72d904:      	ldrb	w24, [x1, #0x1]!
+ a72d908:      	cbz	w24, 0xa72d948 <lift_session_reserve+0x3c8>
+ a72d90c:      	cmp	w24, #0x2f
+ a72d910:      	b.ne	0xa72d904 <lift_session_reserve+0x384>
+ a72d914:      	add	x0, sp, #0x1b0
+ a72d918:      	strb	wzr, [x1]
+ a72d91c:      	str	x1, [sp, #0x60]
+ a72d920:      	bl	0xa72ad60 <directory>
+ a72d924:      	cbz	w0, 0xa72db30 <lift_session_reserve+0x5b0>
+ a72d928:      	ldr	x1, [sp, #0x60]
+ a72d92c:      	strb	w24, [x1]
+ a72d930:      	b	0xa72d904 <lift_session_reserve+0x384>
+ a72d934:      	ldrb	w0, [sp, #0x1b0]
+ a72d938:      	cmp	w0, #0x2f
+ a72d93c:      	add	x0, sp, #0x1b0
+ a72d940:      	cinc	x1, x0, eq
+ a72d944:      	b	0xa72d8f8 <lift_session_reserve+0x378>
+ a72d948:      	add	x0, sp, #0x1b0
+ a72d94c:      	bl	0xa72ad60 <directory>
+ a72d950:      	cbz	w0, 0xa72db30 <lift_session_reserve+0x5b0>
+ a72d954:      	adrp	x0, 0xaf6b000 <anon.babff3ed5ba41b6aea7a56471886a9bc.7.llvm.12079279551870384636+0x1b330>
+ a72d958:      	stp	x27, x28, [sp, #0x50]
+ a72d95c:      	mov	w24, #0x0               // =0
+ a72d960:      	add	x27, x0, #0x98
+ a72d964:      	add	x0, x23, #0xe30
+ a72d968:      	add	x25, x0, #0x80
+ a72d96c:      	str	x0, [sp, #0x60]
+ a72d970:      	b	0xa72d980 <lift_session_reserve+0x400>
+ a72d974:      	add	w24, w24, #0x1
+ a72d978:      	adds	x19, x19, #0x1
+ a72d97c:      	cinc	x20, x20, eq
+ a72d980:      	mov	x5, x19
+ a72d984:      	mov	x4, x20
+ a72d988:      	mov	x3, x26
+ a72d98c:      	mov	x2, x27
+ a72d990:      	mov	x1, #0x180              // =384
+ a72d994:      	mov	x0, x25
+ a72d998:      	bl	0xaf21260 <snprintf>
+ a72d99c:      	cmp	w0, #0x17f
+ a72d9a0:      	b.hi	0xa72d9f8 <lift_session_reserve+0x478>
+ a72d9a4:      	mov	w1, #0x1ff              // =511
+ a72d9a8:      	mov	x0, x25
+ a72d9ac:      	bl	0xaf423a0 <mkdir>
+ a72d9b0:      	mov	w4, w0
+ a72d9b4:      	cbz	w0, 0xa72da18 <lift_session_reserve+0x498>
+ a72d9b8:      	bl	0xaf22440 <__errno>
+ a72d9bc:      	ldr	w0, [x0]
+ a72d9c0:      	cmp	w0, #0x11
+ a72d9c4:      	mov	w0, #0xffff             // =65535
+ a72d9c8:      	ccmp	w24, w0, #0x4, eq
+ a72d9cc:      	b.ne	0xa72d974 <lift_session_reserve+0x3f4>
+ a72d9d0:      	ldr	x0, [sp, #0x60]
+ a72d9d4:      	strb	wzr, [x0, #0x80]
+ a72d9d8:      	ldp	x25, x26, [sp, #0x40]
+ a72d9dc:      	ldp	x27, x28, [sp, #0x50]
+ a72d9e0:      	b	0xa72d630 <lift_session_reserve+0xb0>
+ a72d9e4:      	bl	0xaf22440 <__errno>
+ a72d9e8:      	mov	w1, #0x5b               // =91
+ a72d9ec:      	str	w1, [x0]
+ a72d9f0:      	ldp	x25, x26, [sp, #0x40]
+ a72d9f4:      	b	0xa72d630 <lift_session_reserve+0xb0>
+ a72d9f8:      	ldr	x0, [sp, #0x60]
+ a72d9fc:      	strb	wzr, [x0, #0x80]
+ a72da00:      	bl	0xaf22440 <__errno>
+ a72da04:      	mov	w1, #0x5b               // =91
+ a72da08:      	str	w1, [x0]
+ a72da0c:      	ldp	x25, x26, [sp, #0x40]
+ a72da10:      	ldp	x27, x28, [sp, #0x50]
+ a72da14:      	b	0xa72d630 <lift_session_reserve+0xb0>
+ a72da18:      	mov	x0, x26
+ a72da1c:      	str	w4, [sp, #0x60]
+ a72da20:      	bl	0xa72ac80 <sync_dir>
+ a72da24:      	mov	x0, x25
+ a72da28:      	mov	w25, #0x0               // =0
+ a72da2c:      	bl	0xa72ac80 <sync_dir>
+ a72da30:      	adrp	x0, 0xaf6b000 <anon.babff3ed5ba41b6aea7a56471886a9bc.7.llvm.12079279551870384636+0x1b330>
+ a72da34:      	mov	w1, #0x0                // =0
+ a72da38:      	add	x0, x0, #0x60
+ a72da3c:      	bl	0xa70ee20 <__wrap_open>
+ a72da40:      	ldr	w4, [sp, #0x60]
+ a72da44:      	mov	w24, w0
+ a72da48:      	tbnz	w0, #0x1f, 0xa72da80 <lift_session_reserve+0x500>
+ a72da4c:      	add	x1, sp, #0x1b0
+ a72da50:      	str	w4, [sp, #0x60]
+ a72da54:      	bl	0xaf116a0 <fstat>
+ a72da58:      	ldr	w4, [sp, #0x60]
+ a72da5c:      	cbnz	w0, 0xa72da70 <lift_session_reserve+0x4f0>
+ a72da60:      	ldr	w0, [sp, #0x1b4]
+ a72da64:      	and	w0, w0, #0xf000
+ a72da68:      	cmp	w0, #0x8, lsl #12       // =0x8000
+ a72da6c:      	cset	w25, eq
+ a72da70:      	mov	w0, w24
+ a72da74:      	str	w4, [sp, #0x60]
+ a72da78:      	bl	0xaf18460 <close>
+ a72da7c:      	ldr	w4, [sp, #0x60]
+ a72da80:      	add	x0, x23, #0xe30
+ a72da84:      	adrp	x2, 0xaf6b000 <anon.babff3ed5ba41b6aea7a56471886a9bc.7.llvm.12079279551870384636+0x1b330>
+ a72da88:      	str	w4, [sp, #0x60]
+ a72da8c:      	add	x2, x2, #0x88
+ a72da90:      	mov	x1, #0x200              // =512
+ a72da94:      	str	w25, [x0, #0x74]
+ a72da98:      	add	x0, sp, #0x1b0
+ a72da9c:      	bl	0xa72c300 <lift_session_path>
+ a72daa0:      	cbnz	w0, 0xa72d64c <lift_session_reserve+0xcc>
+ a72daa4:      	adrp	x24, 0xbda8000 <root>
+ a72daa8:      	adrp	x26, 0xc180000 <session_dir+0x150>
+ a72daac:      	bl	0xaf22440 <__errno>
+ a72dab0:      	ldr	w19, [x0]
+ a72dab4:      	adrp	x0, 0xaf6b000 <anon.babff3ed5ba41b6aea7a56471886a9bc.7.llvm.12079279551870384636+0x1b330>
+ a72dab8:      	add	x3, sp, #0x1b0
+ a72dabc:      	add	x0, x0, #0x198
+ a72dac0:      	mov	x1, #0x0                // =0
+ a72dac4:      	mov	w2, w19
+ a72dac8:      	bl	0xa729b60 <lift_session_boot_trace>
+ a72dacc:      	ldr	w0, [x24, #0x5d8]
+ a72dad0:      	tbnz	w0, #0x1f, 0xa72dad8 <lift_session_reserve+0x558>
+ a72dad4:      	bl	0xaf18460 <close>
+ a72dad8:      	add	x0, x24, #0x5d8
+ a72dadc:      	ldr	w0, [x0, #0xc]
+ a72dae0:      	tbnz	w0, #0x1f, 0xa72dae8 <lift_session_reserve+0x568>
+ a72dae4:      	bl	0xaf18460 <close>
+ a72dae8:      	add	x0, x24, #0x5d8
+ a72daec:      	ldr	w0, [x0, #0x8]
+ a72daf0:      	tbnz	w0, #0x1f, 0xa72daf8 <lift_session_reserve+0x578>
+ a72daf4:      	bl	0xaf18460 <close>
+ a72daf8:      	mov	w0, #-0x1               // =-1
+ a72dafc:      	add	x23, x23, #0xe30
+ a72db00:      	add	x1, x24, #0x5d8
+ a72db04:      	str	w0, [x24, #0x5d8]
+ a72db08:      	strb	wzr, [x23, #0x80]
+ a72db0c:      	stp	w0, w0, [x1, #0x8]
+ a72db10:      	add	x0, x26, #0xf30
+ a72db14:      	str	wzr, [x23, #0xfa0]
+ a72db18:      	strb	wzr, [x0, #0xe0]
+ a72db1c:      	bl	0xaf22440 <__errno>
+ a72db20:      	str	w19, [x0]
+ a72db24:      	ldp	x25, x26, [sp, #0x40]
+ a72db28:      	ldp	x27, x28, [sp, #0x50]
+ a72db2c:      	b	0xa72d630 <lift_session_reserve+0xb0>
+ a72db30:      	ldp	x25, x26, [sp, #0x40]
+ a72db34:      	b	0xa72d630 <lift_session_reserve+0xb0>
+ a72db38:      	adrp	x26, 0xc180000 <session_dir+0x150>
+ a72db3c:      	b	0xa72daac <lift_session_reserve+0x52c>
+ a72db40:      	str	w4, [sp, #0x60]
+ a72db44:      	str	x1, [sp, #0x68]
+ a72db48:      	bl	0xaf22440 <__errno>
+ a72db4c:      	ldr	x1, [sp, #0x68]
+ a72db50:      	ldr	w2, [x0]
+ a72db54:      	ldr	w4, [sp, #0x60]
+ a72db58:      	b	0xa72d68c <lift_session_reserve+0x10c>
+ a72db5c:      	str	w4, [sp, #0x60]
+ a72db60:      	str	x1, [sp, #0x68]
+ a72db64:      	bl	0xaf22440 <__errno>
+ a72db68:      	ldr	x1, [sp, #0x68]
+ a72db6c:      	ldr	w2, [x0]
+ a72db70:      	ldr	w4, [sp, #0x60]
+ a72db74:      	b	0xa72d704 <lift_session_reserve+0x184>
+ a72db78:      	str	x1, [sp, #0x60]
+ a72db7c:      	bl	0xaf22440 <__errno>
+ a72db80:      	ldr	x1, [sp, #0x60]
+ a72db84:      	ldr	w4, [x0]
+ a72db88:      	b	0xa72d78c <lift_session_reserve+0x20c>
+		...

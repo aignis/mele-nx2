@@ -9,7 +9,7 @@ def sha(p):
  return h.hexdigest()
 def read(p):return json.loads(Path(p).read_text())
 def dump(n,v):(O/n).write_text(json.dumps(v,indent=2)+'\n')
-i=read(O/'identity-effective.json'); controls=read(O/'effective-controls.json'); assert controls['status']=='PASS'
+i=read(O/'identity-effective.json'); i['build_id']=(O/'130-bounded-dispatch-ME1.nro').read_bytes()[0x40:0x50].hex(); controls=read(O/'effective-controls.json'); assert controls['status']=='PASS'
 # Do not inherit superseded 127 coverage/review/physical claims.
 for key in ['savedata_binding_sha256','savedata_commit','new_targets','qemu_cases','replaced_cpu','checks','immutable_packages_verified','unchanged_runtime_objects','unchanged_corpus_objects','audit_scope','physical_validation']:
  i.pop(key,None)
