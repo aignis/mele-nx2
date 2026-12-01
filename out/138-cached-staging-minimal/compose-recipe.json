@@ -1,0 +1,102 @@
+{
+  "task": "T1717 (138 minimo staging cached)",
+  "ready": true,
+  "status": "COMPOSED_READY_FOR_PARALLEL_REVIEW_AND_ISA",
+  "utc": "2026-12-01T22:08:29.650020+00:00",
+  "candidate": "138",
+  "nro_name": "138-cached-staging-minimal-on133-ME1.nro",
+  "base_nro_id": "133",
+  "base_nro": {
+    "name": "133-savedata-names-ME1.nro",
+    "bytes": 189616184,
+    "sha256": "bdb64be6207ab7fb2566762072c8681e94cf1369e59353343dfcb673aa6d5bbe"
+  },
+  "base_elf": {
+    "name": "133-savedata-names-ME1-nx2.elf",
+    "bytes": 385995072,
+    "sha256": "3105188b5f63864de1a4ab35ffe84c190edc41bee8173031e21a6492e17404a6"
+  },
+  "base_receipt": "out/133-savedata-names-prepared/receipt.json",
+  "base_composition_commit": "397a90ed6231fc7f7e61787ab247d828ce6d0403",
+  "source_checkpoint_commit": "d7804747bbda0e6d51111ea23ab7dbc340444d18",
+  "base_archive": {
+    "path": "out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a",
+    "sha256": "1bd38d9098b9bd60d4c29809362b3e9509833eef2ef61ae57510741241a5f671"
+  },
+  "origin_recipe": {
+    "compose_recipe": "out/cached-upload-on133/t1690-preserved/compose-recipe.json",
+    "delta_zip": "out/cached-upload-on133/t1690-preserved/delta.zip",
+    "delta_zip_sha256": "8bbf125f76ee861afc52904635d0ef4d1723d1dca4ca0216da0170f4bd72e750",
+    "audit_non_memory_changes": "NONE: delta.zip modifies only staging upload memory path in buffer.cpp, buffer_cache.cpp, video_core/buffer_cache/buffer.h and cached_upload1690.h"
+  },
+  "delta_vs_133": {
+    "objects_replaced_count": 2,
+    "objects_added_count": 0,
+    "runtime_objects": "66/66 preserved by exact hash from 133 (no boot selector, normal 133 overlay)",
+    "corpus_objects": "466/466 preserved by exact hash from 133",
+    "videocore_archive_members_preserved": "185/187 preserved by exact hash from 133 (scanner, backend, vk_rasterizer, driver unchanged)",
+    "profiler": "OFF (exact 133)",
+    "telemetry_and_counters": "NONE added",
+    "policy": "CachedUpload1690::enabled = true by default; flag file sdmc:/me1/cached-upload-on133.flag reading removed; fallback to reference Upload flags preserved"
+  },
+  "objects": [
+    {
+      "member": "src__video_core__buffer_cache__buffer.cpp.o",
+      "archive": "libshadps4_videocore_sw2.a",
+      "operation": "replace",
+      "path": "out/138-cached-staging-minimal/src__video_core__buffer_cache__buffer.cpp.o",
+      "sha256": "6b7da0dfb42339fad9f4321872ff33f08549a466f5aaba1095eec0b3e9922a62",
+      "bytes": 1515656,
+      "replaces_sha256": "6e398f274542743a219a1bb7a1c6923c07a4ee47a71de9c8246656d990bdf371",
+      "source": "out/138-cached-staging-minimal/source/buffer.cpp",
+      "source_commit": "d7804747bbda0e6d51111ea23ab7dbc340444d18",
+      "receipt": "out/138-cached-staging-minimal/src__video_core__buffer_cache__buffer.cpp.o.receipt.json",
+      "header_count": 701,
+      "duration_s": 15.599385,
+      "status": "COMPILED_WITH_RECEIPT_AND_LINKED"
+    },
+    {
+      "member": "src__video_core__buffer_cache__buffer_cache.cpp.o",
+      "archive": "libshadps4_videocore_sw2.a",
+      "operation": "replace",
+      "path": "out/138-cached-staging-minimal/src__video_core__buffer_cache__buffer_cache.cpp.o",
+      "sha256": "d87d4345fd15bf3ae12730e45a1e609b5e1fa58c5e197a2fcf55cfb67234778c",
+      "bytes": 1634032,
+      "replaces_sha256": "023f7082d7f4c591048a3197101664e0150df3796b32e71dbcfea48b42788cb1",
+      "source": "out/138-cached-staging-minimal/source/buffer_cache.cpp",
+      "source_commit": "d7804747bbda0e6d51111ea23ab7dbc340444d18",
+      "receipt": "out/138-cached-staging-minimal/src__video_core__buffer_cache__buffer_cache.cpp.o.receipt.json",
+      "header_count": 1368,
+      "duration_s": 23.75106,
+      "status": "COMPILED_WITH_RECEIPT_AND_LINKED"
+    }
+  ],
+  "artifacts": {
+    "nro": {
+      "path": "out/138-cached-staging-minimal/138-cached-staging-minimal-on133-ME1.nro",
+      "sha256": "83a2d37c9ec6fec3b50efcc5c04d44cf3d5c555ac44007a9fbba6d3acc1b8b93",
+      "bytes": 189620280,
+      "build_id": "61dd6629a21f26c8bacf239aaedbab81bd18a85a"
+    },
+    "elf_raw": {
+      "path": "out/138-cached-staging-minimal/138-cached-staging-minimal-on133-ME1.elf",
+      "sha256": "4a9d74a3a4a5c3328b496a336daf92b5807983facddd1fe1c890b75871d9ba59",
+      "bytes": 386001648
+    },
+    "elf_final": {
+      "path": "out/138-cached-staging-minimal/138-cached-staging-minimal-on133-ME1-nx2.elf",
+      "sha256": "8e029b712ab082e60c0bd7aa2180721d19348b74fdf9b39a855cb46d43543acb",
+      "bytes": 386001648
+    },
+    "map": {
+      "path": "out/138-cached-staging-minimal/138-cached-staging-minimal-on133-ME1.map",
+      "sha256": "b3a0ec2e2cae54b96144f03fd4660787924f0cb3ae32e055e64d0be8f32cdfc6",
+      "bytes": 29036869
+    },
+    "nacp": {
+      "path": "out/138-cached-staging-minimal/138-cached-staging-minimal-on133-ME1.nacp",
+      "sha256": "4d6c52fac33aa0e2ba81b6d82cd1614d5c4f939ffd276a07a88e0ffa009f19a4",
+      "bytes": 16384
+    }
+  }
+}

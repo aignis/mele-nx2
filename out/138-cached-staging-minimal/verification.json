@@ -1,0 +1,70 @@
+{
+  "task": "T1717 (138 minimo staging cached)",
+  "status": "READY_FOR_PARALLEL_REVIEW_AND_ISA",
+  "utc": "2026-12-01T22:08:29.650020+00:00",
+  "base": "133 exact",
+  "integration_makefile_commit": "dcbcc1bc2db2b521dc1c2a4ceeef293b4e28e707",
+  "source_checkpoint_commit": "d7804747bbda0e6d51111ea23ab7dbc340444d18",
+  "artifacts": {
+    "nro": {
+      "path": "out/138-cached-staging-minimal/138-cached-staging-minimal-on133-ME1.nro",
+      "sha256": "83a2d37c9ec6fec3b50efcc5c04d44cf3d5c555ac44007a9fbba6d3acc1b8b93",
+      "bytes": 189620280,
+      "build_id": "61dd6629a21f26c8bacf239aaedbab81bd18a85a"
+    },
+    "elf_raw": {
+      "path": "out/138-cached-staging-minimal/138-cached-staging-minimal-on133-ME1.elf",
+      "sha256": "4a9d74a3a4a5c3328b496a336daf92b5807983facddd1fe1c890b75871d9ba59",
+      "bytes": 386001648
+    },
+    "elf_final": {
+      "path": "out/138-cached-staging-minimal/138-cached-staging-minimal-on133-ME1-nx2.elf",
+      "sha256": "8e029b712ab082e60c0bd7aa2180721d19348b74fdf9b39a855cb46d43543acb",
+      "bytes": 386001648
+    },
+    "map": {
+      "path": "out/138-cached-staging-minimal/138-cached-staging-minimal-on133-ME1.map",
+      "sha256": "b3a0ec2e2cae54b96144f03fd4660787924f0cb3ae32e055e64d0be8f32cdfc6",
+      "bytes": 29036869
+    },
+    "nacp": {
+      "path": "out/138-cached-staging-minimal/138-cached-staging-minimal-on133-ME1.nacp",
+      "sha256": "4d6c52fac33aa0e2ba81b6d82cd1614d5c4f939ffd276a07a88e0ffa009f19a4",
+      "bytes": 16384
+    }
+  },
+  "checks": {
+    "clean_link": "PASS",
+    "libgcc_sme_gcs_patch": "PASS_5_INSTRUCTIONS",
+    "check_nro": "PASS",
+    "exact_133_load_order": "PASS",
+    "archive_member_diff": "PASS_ONLY_2_MEMBERS_CHANGED_185_PRESERVED",
+    "new_compile_receipts": "PASS_2_OBJECTS_ALL_HEADERS_BLOB_MATCHED",
+    "host_bank_default_on_no_flag": "PASS",
+    "reused_t1690_banks": "out/cached-upload-on133/t1690-preserved/delta.zip (bank-result.json, allocation-bank.log)",
+    "global_provenance": "PARTIAL_DIAGNOSTIC_INHERITED_HASH_ONLY"
+  },
+  "source_object_coverage": {
+    "total_linked": 732,
+    "new_proven": 2,
+    "new_failed": 0,
+    "inherited_hash_only": 730,
+    "inherited_hash_failed": 0,
+    "uncovered": 0
+  },
+  "gates": {
+    "review": "PENDING",
+    "isa": "PENDING",
+    "ftp": false
+  },
+  "temp_cleanup": {
+    "path": "/tmp/me1-build/t1717",
+    "files_removed": 75,
+    "bytes_removed": 184311983
+  },
+  "limits": [
+    "Inherited 730 base objects preserved by hash without compiler source provenance; no global provenance PASS (PARTIAL_DIAGNOSTIC)",
+    "No physical test or FTP; review and incremental ISA pending",
+    "16 MiB lazy cached staging ring enabled by default; fallback to reference Upload flags preserved"
+  ]
+}

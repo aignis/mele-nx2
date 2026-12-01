@@ -1,0 +1,19 @@
+{
+  "control": "out/133-savedata-names-prepared/receipt.json",
+  "runtime_replaced": [],
+  "runtime_added": [],
+  "runtime_exact_133_count": 66,
+  "renderer_members_replaced": [
+    "src__video_core__buffer_cache__buffer.cpp.o",
+    "src__video_core__buffer_cache__buffer_cache.cpp.o"
+  ],
+  "renderer_members_preserved_count": 185,
+  "load_order_exact_133": true,
+  "corpus_exact_133_count": 466,
+  "profiler": "133 exact OFF",
+  "selector": "NONE (133 exact)",
+  "overlay": "133 exact normal",
+  "scanner_backend_driver": "133 exact preserved by hash",
+  "no_flag_file_read": true,
+  "no_added_counters_or_telemetry": true
+}

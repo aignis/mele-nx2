@@ -1,0 +1,27 @@
+{
+  "commit": "d7804747bbda0e6d51111ea23ab7dbc340444d18",
+  "status": "PASS_CHANGED_OBJECTS_ONLY",
+  "objects": [
+    {
+      "member": "src__video_core__buffer_cache__buffer.cpp.o",
+      "path": "out/138-cached-staging-minimal/src__video_core__buffer_cache__buffer.cpp.o",
+      "sha256": "6b7da0dfb42339fad9f4321872ff33f08549a466f5aaba1095eec0b3e9922a62",
+      "bytes": 1515656,
+      "source_commit": "d7804747bbda0e6d51111ea23ab7dbc340444d18",
+      "receipt": "out/138-cached-staging-minimal/src__video_core__buffer_cache__buffer.cpp.o.receipt.json",
+      "header_count": 701,
+      "duration_s": 15.599385
+    },
+    {
+      "member": "src__video_core__buffer_cache__buffer_cache.cpp.o",
+      "path": "out/138-cached-staging-minimal/src__video_core__buffer_cache__buffer_cache.cpp.o",
+      "sha256": "d87d4345fd15bf3ae12730e45a1e609b5e1fa58c5e197a2fcf55cfb67234778c",
+      "bytes": 1634032,
+      "source_commit": "d7804747bbda0e6d51111ea23ab7dbc340444d18",
+      "receipt": "out/138-cached-staging-minimal/src__video_core__buffer_cache__buffer_cache.cpp.o.receipt.json",
+      "header_count": 1368,
+      "duration_s": 23.75106
+    }
+  ],
+  "utc": "2026-12-01T22:00:07.917535+00:00"
+}
