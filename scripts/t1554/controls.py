@@ -16,7 +16,11 @@ for n in names:assert n in sy,n
 assert sy['lift_savedata_hle'][0] in edges('hle_dispatch_body')
 assert sy['lift_partial_enter'][0] in edges('hle_dispatch_frame') and sy['lift_partial_leave'][0] in edges('hle_dispatch_frame')
 assert sy['lift_partial_capture'][0] in edges('lift_safe_unresolved')
-assert sy['lift_partial_park'][0] in edges('lift_safe_unresolved')
+# The production core uses its own terminal svcSleepThread loop, not a call to lift_partial_park.
+assert sy['svcSleepThread'][0] in edges('lift_safe_unresolved')
+a,z,*_=sy['lift_safe_unresolved'];words=[struct.unpack('<I',data(pc,4))[0] for pc in range(a,a+z,4)]
+assert not any(w & 0xfffffc1f == 0xd65f0000 for w in words),'unresolved may return'
+assert any(w & 0xfc000000 == 0x14000000 and signed(w & 0x3ffffff,26)<0 for w in words),'missing park back-edge'
 assert sy['lift_partial_park'][0] in edges('lift_partial_leave')
 for n in ['__wrap_exit','__wrap__exit','__wrap_svcBreak']:assert sy['lift_partial_park'][0] in edges(n),n
 for n in ['_lift_bounded_call','_lift_bounded_jump_live']:
