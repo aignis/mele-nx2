@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "baseline": "out/profile-lifecycle-fix/compose-recipe.json",
+  "archive": "V:\\masseffect\\me1-sw2\\out\\profile-lifecycle-fix\\libshadps4_videocore_sw2-t1662.a",
+  "expected_128c_sha256": "6e1109b2ffc3191577f0bc5d7530aad6eae9ba8ad2eab508a661c9ecd18b2c49",
+  "actual_sha256": "6e1109b2ffc3191577f0bc5d7530aad6eae9ba8ad2eab508a661c9ecd18b2c49"
+}

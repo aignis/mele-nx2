@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "actual_source_block": true,
+  "paths": [
+    "create failure",
+    "start failure",
+    "success"
+  ],
+  "initializer_unbound_all_paths": true
+}

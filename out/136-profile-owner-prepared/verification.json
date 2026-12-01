@@ -1,0 +1,27 @@
+{
+  "task": "T1708 (perfil propiedad corregida)",
+  "status": "LINK_CHECK_NRO_PASS_RECEIPT_RUNNING",
+  "elf": "/mnt/v/masseffect/build/t1708/136-profile-owner-fixed-on133-ME1-nx2.elf",
+  "nro": "/mnt/v/masseffect/build/t1708/136-profile-owner-fixed-on133-ME1.nro",
+  "nro_sha256": "8e40771d24cd65658c1366c024bda03e028bbe24cdb38c2124720e3caa5b45b8",
+  "new_receipt_gate": "RUNNING",
+  "crash_resolution": "NOT_ACCREDITED",
+  "ftp": false,
+  "utc": "2026-12-01T21:31:16.360014+00:00",
+  "base": "128c exact",
+  "runtime_replaced": [
+    "runtime_lift.o"
+  ],
+  "profile_visible_state": "preserved by exact inherited HUD/profiler hashes",
+  "bank": "REUSED_E1_6_SCENARIOS",
+  "qemu": "PASS_ACTUAL_HANDOFF_BOUNDARY_3_PATHS",
+  "limits": [
+    "Inherited source-object linkage not accredited",
+    "Crash remains without accredited resolution",
+    "Physical test required"
+  ],
+  "rejected_attempt": {
+    "path": "out/136-profile-owner-prepared/rejected-heap1",
+    "reason": "First template selected two additional heap objects; rejected by exact LOAD comparison, corrected to baseline HEAP=0"
+  }
+}

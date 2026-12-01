@@ -1,0 +1,37 @@
+{
+  "task": "T1693 (propiedad del perfil)",
+  "ready": true,
+  "utc": "2026-12-01T20:29:50.695669+00:00",
+  "base_verification": "V:\\masseffect\\me1-sw2\\out\\128c-profile-visible-prepared\\verification.json",
+  "base_verification_sha256": "5b00c40cdf2ad2a3cac7382c75ad83264f4298ccd24797f819d899de07de8f27",
+  "base_nro_sha256": "237810538f69d2ce054e09d039e3569d8e1e3e4cdcd73f8397df358e5a538425",
+  "branch": "e1/t1693-profile-owner",
+  "delivery_branch": "entrega/1693-profile-owner",
+  "commit": "79519a337bf798c6af02ec5ba11733139b135894",
+  "compile_commit": "513a301a8aa4873f826986212cca3f25bf2aa36b",
+  "replace_only": "runtime_lift.o",
+  "old_object_sha256": "f15d6e2b8848f243aa255b0c0a376be146fde00d46536fed2e6d6b141ef206fc",
+  "object": "V:\\masseffect\\me1-sw2\\out\\profile-owner-fix\\runtime_lift.o",
+  "object_sha256": "bc0816982f0d5f380d112a012ae8171cd4f7765ec9792e169112ed7027a4b9bb",
+  "source": "V:\\masseffect\\me1-sw2\\out\\profile-owner-fix\\runtime_lift.c",
+  "source_sha256": "ccc94fda71f0f268bd688c3a5a21e6aa9be53de6c651565f4d7722b5fc9d45ac",
+  "receipt": "V:\\masseffect\\me1-sw2\\out\\profile-owner-fix\\compile-receipt.json",
+  "receipt_sha256": "ddcae15dae49461783d0cdde8359ff033369cd088821eba1968a0972d50f5f6a",
+  "bank": "V:\\masseffect\\me1-sw2\\out\\profile-owner-fix\\bank-results.json",
+  "creation_error_check": "V:\\masseffect\\me1-sw2\\out\\profile-owner-fix\\creation-error-check.json",
+  "integration": "Replace runtime_lift.o only in effective 128c composition. No archive changed. Use build-job.json command and compile-receipt.json for provenance. Inherited objects conserved by hash, not accredited.",
+  "pending": [
+    "E2 composition and final selected-object provenance",
+    "review and ISA",
+    "physical validation"
+  ],
+  "limits": [
+    "PARTIAL_DIAGNOSTIC inherited coverage",
+    "host bank mocks Horizon/GPU and accelerates clock",
+    "no crash resolution attribution",
+    "A/B and cached memory unchanged",
+    "retention holder untouched"
+  ],
+  "push_verified": true,
+  "remote_hash": "79519a337bf798c6af02ec5ba11733139b135894"
+}

@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "actual_source_block": true,
+  "execution": "AArch64 QEMU, actual production handoff block with Thread stubs; no Horizon/GPU",
+  "paths": [
+    "create failure",
+    "start failure",
+    "success"
+  ],
+  "initializer_unbound_all_paths": true
+}
