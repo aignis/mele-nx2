@@ -25,7 +25,7 @@ def main():
  for path,h in b['corpus'].items():verify(path,h)
  for path,h in b['effective_archives'].items():verify(path,h)
  for path,v in b['configs'].items():verify(path,v['sha256'])
- assert not (SW/(T+'.nro')).exists() and not (BUILD/(T+'.elf')).exists(),'clean final link required'
+ assert not (SW/(T+'.nro')).exists() and not (SW/(T+'.elf')).exists(),'clean final link required'
  BUILD.mkdir(exist_ok=True)
  original=Path('/home/icasula/e2-t1516-compose127/runtime/switch/build-127-jumptable-corpus-ME1')
  objects={}
@@ -54,7 +54,7 @@ def main():
  dump('selected-inputs.json',dict(runtime=objects,corpus=corpus,archives=b['effective_archives'],metadata={str(x):sha(x) for x in scripts},cpu_receipt_sha256=sha(C/'receipt.json'),runtime_receipt_sha256=sha(P/'receipt.json'),partial_header_sha256=sha(P/'partial-mode.h')))
  with (O/'run-link.log').open('w') as f:subprocess.run(cmd,cwd=SW,env=env,stdout=f,stderr=subprocess.STDOUT,check=True)
  assert objects=={x.name:sha(x) for x in BUILD.glob('*.o')},'objects changed/recompiled'
- for src in (SW/(T+'.nro'),BUILD/(T+'.elf'),BUILD/(T+'-nx2.elf'),BUILD/(T+'.map')):shutil.copy2(src,O/src.name)
+ for src in (SW/(T+'.nro'),SW/(T+'.elf'),BUILD/(T+'-nx2.elf'),BUILD/(T+'.map')):shutil.copy2(src,O/src.name)
  with (O/'validate_link.json').open('w') as f:subprocess.run(['python3',str(C/'tests/validate_link.py'),str(O/(T+'.elf')),str(C)],stdout=f,check=True)
  with (O/'check_nro.log').open('w') as f:subprocess.run(['python3',str(R/'scripts/check_nro.py'),str(O/(T+'.nro')),str(O/(T+'-nx2.elf'))],stdout=f,stderr=subprocess.STDOUT,check=True)
  subprocess.run(['/opt/devkitpro/tools/bin/elf2nro',str(O/(T+'-nx2.elf')),str(O/'binary/converted.nro'),'--nacp='+str(SW/(T+'.nacp'))],check=True)
