@@ -22,7 +22,7 @@ struct Log {
 };
 }
 extern "C" int lift_cpu_memory_probe132(VkPhysicalDevice physical,VkDevice device,const char* path){
- // Cooperative 45 s deadline; process watchdog policy awaits design review.
+ // Cooperative 45 s deadline only; external blocking is not bounded.
  using namespace Cpu132;auto& d=VULKAN_HPP_DEFAULT_DISPATCHER;
  int fd=open(path,O_WRONLY|O_CREAT|O_EXCL,0600);if(fd<0){fprintf(stderr,"CPU132 open errno=%d\n",errno);return 2;}Log log{fd};
  const auto start=Ns();bool ok=true;
