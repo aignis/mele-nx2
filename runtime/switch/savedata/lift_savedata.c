@@ -49,6 +49,26 @@ static void put32(void*p,uint32_t x){memcpy(p,&x,4);}
 static int text(uint8_t*g,uint64_t s,uint64_t p,char*out,size_t cap){
  if(!valid(s,p,1))return 0;size_t i;for(i=0;i<cap && i<s-p;i++){out[i]=g[p+i];if(!out[i])return 1;}return 0;
 }
+/* T1620: host-only session sink; never route telemetry through guest I/O. */
+extern void lift_session_log_line(const char*) __attribute__((weak));
+static char handle_identity[64][529];
+static unsigned long long trace_sequence,trace_mount;
+static void trace_name(uint8_t*g,uint64_t size,uint64_t ptr,char out[529]){
+ size_t k=0;static const char hex[]="0123456789abcdef";
+ for(unsigned i=0;i<128;i++){
+  if(!valid(size,ptr,1)||i>=size-ptr){strcpy(out+k,"<invalid>");return;}
+  unsigned c=g[ptr+i];if(!c){out[k]=0;return;}
+  if(c>=33&&c<=126&&c!='"'&&c!='\\'){out[k++]=(char)c;}
+  else {out[k++]='\\';out[k++]='x';out[k++]=hex[c>>4];out[k++]=hex[c&15];}
+ }
+ strcpy(out+k,"<truncated>");
+}
+static void trace_event(const char*op,const char*identity,uint64_t requested,uint64_t rc,uint64_t effective,int known){
+ int saved=errno;char line[960];
+ snprintf(line,sizeof line,"SAVE seq=%llu mount=%llu op=%s identity=\"%s\" requested=%llu rc=0x%llx effective=%llu known=%d errno=%d",
+ ++trace_sequence,trace_mount,op,identity,(unsigned long long)requested,(unsigned long long)rc,(unsigned long long)effective,known,saved);
+ if(lift_session_log_line)lift_session_log_line(line);errno=saved;
+}
 static int component(const char*p){size_t z=strlen(p);if(!z || z>31 || !strcmp(p,".") || !strcmp(p,".."))return 0;for(;*p;p++)if(!((*p>='a'&&*p<='z')||(*p>='A'&&*p<='Z')||(*p>='0'&&*p<='9')||*p=='_'||*p=='-'||*p=='.'))return 0;return 1;}
 static uint32_t sd_error(void){return errno==ENOENT?SD(8):errno==EEXIST?SD(7):errno==ENOSPC?SD(10):SD(11);}
 static uint64_t kernel_error(void){switch(errno){case ELOOP:case ENOTDIR:case EISDIR:return 0x8002000d;case EFAULT:return 0x8002000e;case EINVAL:return 0x80020016;case ENOENT:return 0x80020002;case EACCES:return 0x8002000d;case EBADF:return 0x80020009;case ENOSPC:return 0x8002001c;case EEXIST:return 0x80020011;default:return 0x80020005;}}
@@ -132,22 +152,22 @@ static int atomic_system_write(const char*name,const uint8_t*data,size_t length)
  char temp[64];snprintf(temp,sizeof temp,".lift-%s.tmp",name);int fd;
 #ifdef __SWITCH__
  char target[1024],tmp[1024];snprintf(target,sizeof target,"%s/sce_sys/%s",mount_path,name);snprintf(tmp,sizeof tmp,"%s/sce_sys/%s",mount_path,temp);
- if(!checked_chain(target,1)||!checked_chain(tmp,1))return -1;unlink(tmp);fd=open(tmp,O_WRONLY|O_CREAT|O_EXCL,0666);
+ if(!checked_chain(target,1)||!checked_chain(tmp,1)){trace_event("system-path",name,length,(uint64_t)-1,0,1);return -1;}unlink(tmp);fd=open(tmp,O_WRONLY|O_CREAT|O_EXCL,0666);
 #else
  unlinkat(system_fd,temp,0);fd=openat(system_fd,temp,O_WRONLY|O_CREAT|O_EXCL|O_NOFOLLOW,0666);
 #endif
- if(fd<0)return -1;size_t done=0;int error=0;int64_t saved_mtime=metadata_mtime;
- while(done<length){ssize_t n=write(fd,data+done,length-done);if(n<0){if(errno==EINTR)continue;error=errno;break;}if(!n){error=EIO;break;}done+=(size_t)n;}
- if(!error&&fsync(fd))error=errno;
+ if(fd<0){trace_event("system-open",name,length,(uint64_t)-1,0,1);return -1;}size_t done=0;int error=0;int64_t saved_mtime=metadata_mtime;
+ while(done<length){ssize_t n=write(fd,data+done,length-done);trace_event("system-write",name,length-done,(uint64_t)n,n>0?(uint64_t)n:0,1);if(n<0){if(errno==EINTR)continue;error=errno;break;}if(!n){error=EIO;break;}done+=(size_t)n;}
+ if(!error){int synced=fsync(fd);trace_event("system-fsync",name,length,(uint64_t)synced,done,1);if(synced)error=errno;}
  if(!error&&!strcmp(name,"param.sfo")){struct stat st;if(fstat(fd,&st))error=errno;else saved_mtime=st.st_mtime;}
- if(close(fd)&&!error)error=errno;
+ int closed=close(fd);trace_event("system-close",name,length,(uint64_t)closed,done,1);if(closed&&!error)error=errno;
 #ifdef __SWITCH__
  if(!error&&replace_system_file(tmp,target))error=errno;if(error)unlink(tmp);
 #else
  if(!error&&renameat(system_fd,temp,system_fd,name))error=errno;
  if(error)unlinkat(system_fd,temp,0);
 #endif
- if(error){errno=error;return -1;}if(!strcmp(name,"param.sfo"))metadata_mtime=saved_mtime;return 0;
+ trace_event("system-publish",name,length,error?(uint64_t)-1:0,done,1);if(error){errno=error;return -1;}if(!strcmp(name,"param.sfo"))metadata_mtime=saved_mtime;return 0;
 }
 static int marker_exists(void){
 #ifdef __SWITCH__
@@ -437,6 +457,7 @@ static int dispatch(const char*n,const uint64_t*a,uint8_t*g,uint64_t s,uint64_t*
   if(readonly && (native&(O_WRONLY|O_RDWR|O_CREAT|O_TRUNC))){errno=EACCES;*r=kernel_error();return 1;}
   for(int i=0;i<64;i++)if(!handles[i].used){index=i;break;}if(index<0){*r=0x80020018;return 1;}
   int fd=saved_open(p,native);if(fd<0){*r=kernel_error();return 1;}
+  trace_name(g,s,x,handle_identity[index]);
   handles[index]=(struct Handle){fd,1,(native&(O_WRONLY|O_RDWR))!=0};*r=HANDLE_BASE+index;return 1;
  }
  if(x<HANDLE_BASE||x>=HANDLE_BASE+64)return 0;index=x-HANDLE_BASE;
@@ -452,4 +473,26 @@ static int dispatch(const char*n,const uint64_t*a,uint8_t*g,uint64_t s,uint64_t*
  *r=0x8002002d;return 1;
 }
 
-int lift_savedata_hle(const char*n,const uint64_t*a,uint8_t*g,uint64_t s,uint64_t*r){if(!n||!a||!g||!r)return 0;pthread_mutex_lock(&mutex);int handled=dispatch(n,a,g,s,r);pthread_mutex_unlock(&mutex);return handled;}
+int lift_savedata_hle(const char*n,const uint64_t*a,uint8_t*g,uint64_t s,uint64_t*r){
+ if(!n||!a||!g||!r)return 0;pthread_mutex_lock(&mutex);
+ int saved_errno=errno;char identity[529]="<unavailable>";uint64_t requested=0;int mode_known=0;
+ int mount=EQ("sceSaveDataMount")||EQ("sceSaveDataMount2"),search=EQ("sceSaveDataDirNameSearch");
+ int index=a[5]>=HANDLE_BASE&&a[5]<HANDLE_BASE+64?(int)(a[5]-HANDLE_BASE):-1;
+ if(mount){++trace_mount;int v2=EQ("sceSaveDataMount2");uint64_t x=a[5];
+  if(valid(s,x,v2?64:80)){trace_name(g,s,u64(g+x+(v2?8:16)),identity);requested=u32(g+x+(v2?24:40));mode_known=1;}
+ }else if(search){if(valid(s,a[5],64)){uint64_t ptr=u64(g+a[5]+16);if(ptr)trace_name(g,s,ptr,identity);else strcpy(identity,"<all>");}}
+ else if(EQ("sceSaveDataSetParam")){requested=a[2];strcpy(identity,"param.sfo");}
+ else if(EQ("sceSaveDataSaveIcon")){strcpy(identity,"icon0.png");if(valid(s,a[4],56))requested=u64(g+a[4]+16);}
+ else if(EQ("sceKernelOpen"))trace_name(g,s,a[5],identity);
+ else if(index>=0){strcpy(identity,handle_identity[index]);requested=EQ("sceKernelWrite")?a[3]:a[5];}
+ errno=saved_errno;if(mount)trace_event("mount-request",identity,requested,0,0,mode_known);
+ int handled=dispatch(n,a,g,s,r);saved_errno=errno;
+ if(handled){
+  if(mount)trace_event(n,identity,requested,*r,0,mode_known);
+  else if(search){int ok=!*r&&valid(s,a[4],56);trace_event(n,identity,ok?u32(g+a[4]+20):0,*r,ok?u32(g+a[4]):0,ok);}
+  else if(EQ("sceKernelOpen")||index>=0){int ok=(*r>>31)==0;
+   trace_event(n,identity,requested,*r,EQ("sceKernelWrite")&&ok?*r:0,1);}
+  else if(!strncmp(n,"sceSaveData",11))trace_event(n,identity,requested,*r,0,0);
+ }
+ errno=saved_errno;pthread_mutex_unlock(&mutex);return handled;
+}
