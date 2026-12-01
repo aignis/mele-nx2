@@ -29,7 +29,7 @@ if not a.bank_only:
    p,q=(left/b['path']).read_bytes(),(right/c['path']).read_bytes()
    if p==q:continue
    pp,qq=decode(p),decode(q);idx=next((j for j,(s,t) in enumerate(zip(pp,qq)) if s!=t),min(len(pp),len(qq)))
-   diffs.append(dict(lane=b['lane'],sizes=[len(p),len(q)],paths=[str((left/b['path']).relative_to(a.root)),str((right/c['path']).relative_to(a.root))],sha256=[sha(left/b['path']),sha(right/c['path'])],first_packet=idx,packets=[pp[idx],qq[idx]],work_equal=x['submits'][u['id']-1]['work']==y['submits'][v['id']-1]['work']))
+   diffs.append(dict(lane=b['lane'],sizes=[len(p),len(q)],paths=[(left/b['path']).relative_to(a.root).as_posix(),(right/c['path']).relative_to(a.root).as_posix()],sha256=[sha(left/b['path']),sha(right/c['path'])],first_packet=idx,packets=[pp[idx],qq[idx]],work_equal=x['submits'][u['id']-1]['work']==y['submits'][v['id']-1]['work']))
   entry['buffers']=diffs;entry['capture_hle_arguments']=False;entry['capture_provider_prestate']=False
   entry['binary_sha256']=[json.loads((p.parent/'execution.json').read_text())['binary_sha256'] for p in [left,right]]
   if entry['phase']=='AA':assert len(set(entry['binary_sha256']))==1
@@ -41,7 +41,7 @@ if not a.bank_only:
   providers.append([p for cmd in v['commands'] for p in cmd if p.endswith('/sw_gnm_driver.o')])
  assert providers[0]==providers[1]
  d['shared_provider_link_inputs']=providers
- d['input_receipts']={str((r/p).relative_to(a.root)):sha(r/p) for p in ['receipt.json','audit.json','build.json','preregistration.json']}
+ d['input_receipts']={(r/p).relative_to(a.root).as_posix():sha(r/p) for p in ['receipt.json','audit.json','build.json','preregistration.json']}
  (o/'diagnosis.json').write_text(json.dumps(d,indent=2)+'\n')
  print('Classified',len(rows),'pairs; first AB submit',rows[4]['first_submit'],flush=True)
 else:
