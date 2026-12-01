@@ -27,7 +27,7 @@ for n,h in v['runtime'].items():assert sha(obj.parent/n)==h,n
 for group in ('corpus','effective_archives'):
  for p,h in v[group].items():
   q=local(p)
-  if p.startswith('/home/'):
+  if p.startswith('/') and not p.startswith('/mnt/v/'):
    actual=subprocess.check_output(['wsl','-d','Ubuntu','--','sha256sum',p],text=True).split()[0]; assert actual==h,p
   else:assert sha(q)==h,p
 lo,size=a.parse_lift_savedata_map_range(mp); eb=elf.read_bytes();phs,secs,sec_name,syms=a.parse_elf(eb)
