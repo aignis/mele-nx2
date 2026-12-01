@@ -2,9 +2,9 @@ from pathlib import Path
 import zipfile,json,subprocess
 r=Path('/mnt/v/masseffect/me1-sw2');o=r/'out/profile-owner-fix';t=Path('/tmp/me1-build/t1693/bank');t.mkdir(parents=True,exist_ok=True)
 with zipfile.ZipFile(r/'out/profile-lifecycle-functional-bank/bank-capture.zip') as z:z.extractall(t)
-p=t/'adapter.c';s=p.read_text().replace('if(mode!=5)assert(pf_activate(NULL,0)==PF_BIND_OK);','if(mode!=5){lift_guest_context_activate(NULL);assert(!lift_guest_context_current());}')
+p=t/'adapter.c';s=p.read_text().replace('if(mode!=5)assert(pf_activate(NULL,0)==PF_BIND_OK);','if(mode!=5){lift_guest_context_activate(NULL);assert(!lift_host_active_context_v2);}')
 s=s.replace('pf_switch_principal();\n if(mode!=5)', 'lift_guest_context_activate(&shared); /* native-main second reactivation */\n pf_switch_principal();\n if(mode!=5)')
-s=s.replace('pthread_join(worker,0);','pthread_join(worker,0);\n assert(!lift_guest_context_current() || mode==5);')
+s=s.replace('pthread_join(worker,0);','pthread_join(worker,0);\n assert(!lift_host_active_context_v2 || mode==5);')
 p.write_text(s)
 cmds=json.loads((t/'commands.json').read_text());logs=[]
 for i,c in enumerate(cmds[:9]):
