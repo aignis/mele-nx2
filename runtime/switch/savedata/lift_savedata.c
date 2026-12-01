@@ -39,7 +39,7 @@ static int dialog_new_item;
 #ifndef __SWITCH__
 static int mount_fd=-1,system_fd=-1;
 #endif
-struct Handle {int fd,used,write;};
+struct Handle {int fd,used,write;uint64_t mount_id,descriptor;};
 static struct Handle handles[64];
 #define HANDLE_BASE 0x145800
 static int valid(uint64_t s,uint64_t p,uint64_t z){return p && p<s && z<=s-p;}
@@ -49,7 +49,28 @@ static void put32(void*p,uint32_t x){memcpy(p,&x,4);}
 static int text(uint8_t*g,uint64_t s,uint64_t p,char*out,size_t cap){
  if(!valid(s,p,1))return 0;size_t i;for(i=0;i<cap && i<s-p;i++){out[i]=g[p+i];if(!out[i])return 1;}return 0;
 }
-static int component(const char*p){size_t z=strlen(p);if(!z || z>31 || !strcmp(p,".") || !strcmp(p,".."))return 0;for(;*p;p++)if(!((*p>='a'&&*p<='z')||(*p>='A'&&*p<='Z')||(*p>='0'&&*p<='9')||*p=='_'||*p=='-'||*p=='.'))return 0;return 1;}
+/* T1620: host-only session sink; never route telemetry through guest I/O. */
+extern void lift_session_log_line(const char*) __attribute__((weak));
+static char handle_identity[64][529];
+static unsigned long long trace_sequence,trace_request,trace_active_mount,trace_event_mount;
+static uint64_t trace_descriptor;
+static void trace_name(uint8_t*g,uint64_t size,uint64_t ptr,char out[529]){
+ size_t k=0;static const char hex[]="0123456789abcdef";
+ for(unsigned i=0;i<128;i++){
+  if(!valid(size,ptr,1)||i>=size-ptr){strcpy(out+k,"<invalid>");return;}
+  unsigned c=g[ptr+i];if(!c){out[k]=0;return;}
+  if(c>=33&&c<=126&&c!='"'&&c!='\\'){out[k++]=(char)c;}
+  else {out[k++]='\\';out[k++]='x';out[k++]=hex[c>>4];out[k++]=hex[c&15];}
+ }
+ strcpy(out+k,"<truncated>");
+}
+static void trace_event(const char*op,const char*identity,uint64_t requested,uint64_t rc,uint64_t effective,int known){
+ int saved=errno;char line[960];
+ snprintf(line,sizeof line,"SAVE seq=%llu request_id=%llu mount_id=%llu descriptor=%llu op=%s identity=\"%s\" requested=%llu rc=0x%llx effective=%llu known=%d errno=%d",
+ ++trace_sequence,trace_request,trace_event_mount,(unsigned long long)trace_descriptor,op,identity,(unsigned long long)requested,(unsigned long long)rc,(unsigned long long)effective,known,saved);
+ if(lift_session_log_line)lift_session_log_line(line);errno=saved;
+}
+static int component(const char*p){size_t z=strlen(p);if(!z || z>31 || !strcmp(p,".") || !strcmp(p,".."))return 0;for(;*p;p++)if(!((*p>='a'&&*p<='z')||(*p>='A'&&*p<='Z')||(*p>='0'&&*p<='9')||*p=='@'||*p=='_'||*p=='-'||*p=='.'))return 0;return 1;}
 static uint32_t sd_error(void){return errno==ENOENT?SD(8):errno==EEXIST?SD(7):errno==ENOSPC?SD(10):SD(11);}
 static uint64_t kernel_error(void){switch(errno){case ELOOP:case ENOTDIR:case EISDIR:return 0x8002000d;case EFAULT:return 0x8002000e;case EINVAL:return 0x80020016;case ENOENT:return 0x80020002;case EACCES:return 0x8002000d;case EBADF:return 0x80020009;case ENOSPC:return 0x8002001c;case EEXIST:return 0x80020011;default:return 0x80020005;}}
 /* The SD backend exposes no symbolic links. PC rejects links at every component. */
@@ -83,6 +104,38 @@ static int saved_open(const char*p,int flags){
   int fd=openat(dir,part,O_RDONLY|O_DIRECTORY|O_NOFOLLOW);if(fd<0)break;close(dir);dir=fd;part=next;
  }int saved=errno;close(dir);errno=saved;return result;
 #endif
+}
+/* OrbisKernelStat ABI from shadPS4 kernel/file_system.h: 120 bytes.
+ * Serialize fields explicitly; never copy the host's struct stat. */
+static void put64(void*p,uint64_t v){memcpy(p,&v,8);}
+static int saved_stat(const char*p,struct stat*st){
+#ifdef __SWITCH__
+ if(!checked_chain(p,0)){int e=errno;struct stat ignored;if(e==EACCES&&stat(p,&ignored)&&errno==ENOTDIR)e=ENOTDIR;errno=e;return -1;}return stat(p,st);
+#else
+ const char*rel=p+strlen(mount_path);while(*rel=='/')++rel;
+ if(!*rel)return fstat(mount_fd,st);
+ char b[512];if(strlen(rel)>=sizeof b){errno=ENAMETOOLONG;return -1;}strcpy(b,rel);
+ int dir=dup(mount_fd);if(dir<0)return -1;char*save,*part=strtok_r(b,"/",&save);int result=-1;
+ while(part){char*next=strtok_r(NULL,"/",&save);if(!next){result=fstatat(dir,part,st,AT_SYMLINK_NOFOLLOW);if(!result&&S_ISLNK(st->st_mode)){errno=EACCES;result=-1;}break;}
+  int fd=openat(dir,part,O_RDONLY|O_DIRECTORY|O_NOFOLLOW);if(fd<0)break;close(dir);dir=fd;part=next;
+ }int error=errno;close(dir);errno=error;return result;
+#endif
+}
+static uint64_t stat_call(const char*p,uint8_t*out){
+ struct stat st;memset(out,0,120);if(saved_stat(p,&st)){
+  if(errno==ENOTDIR)return 0x80020014;if(errno==ENAMETOOLONG)return 0x8002003f;return kernel_error();
+ }
+ int dir=S_ISDIR(st.st_mode);if(!dir&&!S_ISREG(st.st_mode))return 0x80020005;
+ put32(out+4,(uint32_t)st.st_ino);
+ uint16_t mode=dir?0040777:(readonly?0100555:0100666),links=dir?2:1;
+ memcpy(out+8,&mode,2);memcpy(out+10,&links,2);
+ put64(out+24,st.st_atime);put64(out+40,st.st_mtime);put64(out+56,st.st_ctime);
+#ifndef __SWITCH__
+ put64(out+32,st.st_atim.tv_nsec);put64(out+48,st.st_mtim.tv_nsec);put64(out+64,st.st_ctim.tv_nsec);
+#endif
+ put64(out+72,dir?65536:(uint64_t)st.st_size);
+ put64(out+80,dir?128:((uint64_t)st.st_size+511)/512);
+ put32(out+88,dir||readonly?65536:32768);return 0;
 }
 int lift_savedata_set_root(const char*p){int r=-1;pthread_mutex_lock(&mutex);if(p && p[0]=='/' && strlen(p)<sizeof root && !mounted && !initialized && checked_chain(p,1)){strcpy(root,p);r=0;}pthread_mutex_unlock(&mutex);return r;}
 static int mount_name(uint8_t*g,uint64_t s,uint64_t p){char b[16];return text(g,s,p,b,sizeof b)&&!strcmp(b,"/savedata0");}
@@ -132,22 +185,22 @@ static int atomic_system_write(const char*name,const uint8_t*data,size_t length)
  char temp[64];snprintf(temp,sizeof temp,".lift-%s.tmp",name);int fd;
 #ifdef __SWITCH__
  char target[1024],tmp[1024];snprintf(target,sizeof target,"%s/sce_sys/%s",mount_path,name);snprintf(tmp,sizeof tmp,"%s/sce_sys/%s",mount_path,temp);
- if(!checked_chain(target,1)||!checked_chain(tmp,1))return -1;unlink(tmp);fd=open(tmp,O_WRONLY|O_CREAT|O_EXCL,0666);
+ if(!checked_chain(target,1)||!checked_chain(tmp,1)){trace_event("system-path",name,length,(uint64_t)-1,0,1);return -1;}unlink(tmp);fd=open(tmp,O_WRONLY|O_CREAT|O_EXCL,0666);
 #else
  unlinkat(system_fd,temp,0);fd=openat(system_fd,temp,O_WRONLY|O_CREAT|O_EXCL|O_NOFOLLOW,0666);
 #endif
- if(fd<0)return -1;size_t done=0;int error=0;int64_t saved_mtime=metadata_mtime;
- while(done<length){ssize_t n=write(fd,data+done,length-done);if(n<0){if(errno==EINTR)continue;error=errno;break;}if(!n){error=EIO;break;}done+=(size_t)n;}
- if(!error&&fsync(fd))error=errno;
+ if(fd<0){trace_event("system-open",name,length,(uint64_t)-1,0,1);return -1;}size_t done=0;int error=0;int64_t saved_mtime=metadata_mtime;
+ while(done<length){ssize_t n=write(fd,data+done,length-done);trace_event("system-write",name,length-done,(uint64_t)n,n>0?(uint64_t)n:0,1);if(n<0){if(errno==EINTR)continue;error=errno;break;}if(!n){error=EIO;break;}done+=(size_t)n;}
+ if(!error){int synced=fsync(fd);trace_event("system-fsync",name,length,(uint64_t)synced,done,1);if(synced)error=errno;}
  if(!error&&!strcmp(name,"param.sfo")){struct stat st;if(fstat(fd,&st))error=errno;else saved_mtime=st.st_mtime;}
- if(close(fd)&&!error)error=errno;
+ int closed=close(fd);trace_event("system-close",name,length,(uint64_t)closed,done,1);if(closed&&!error)error=errno;
 #ifdef __SWITCH__
  if(!error&&replace_system_file(tmp,target))error=errno;if(error)unlink(tmp);
 #else
  if(!error&&renameat(system_fd,temp,system_fd,name))error=errno;
  if(error)unlinkat(system_fd,temp,0);
 #endif
- if(error){errno=error;return -1;}if(!strcmp(name,"param.sfo"))metadata_mtime=saved_mtime;return 0;
+ {int outer_errno=errno;errno=error;trace_event("system-publish",name,length,error?(uint64_t)-1:0,done,1);errno=outer_errno;}if(error){errno=error;return -1;}if(!strcmp(name,"param.sfo"))metadata_mtime=saved_mtime;return 0;
 }
 static int marker_exists(void){
 #ifdef __SWITCH__
@@ -228,7 +281,7 @@ static uint64_t mount_save(uint8_t*g,uint64_t s,uint64_t in,uint64_t out,int v2)
 #ifndef __SWITCH__
  mount_fd=open(dest,O_RDONLY|O_DIRECTORY|O_NOFOLLOW);if(mount_fd<0)return sd_error();
 #endif
- strcpy(mount_path,dest);uint32_t error=0;
+ strcpy(mount_path,dest);trace_event_mount=trace_request;uint32_t error=0;
  if(system_dir()){error=sd_error();goto failed;}
 #ifdef __SWITCH__
  {char icon[1024];snprintf(icon,sizeof icon,"%s/sce_sys/icon0.png",mount_path);
@@ -426,8 +479,13 @@ static int dispatch(const char*n,const uint64_t*a,uint8_t*g,uint64_t s,uint64_t*
  if(!strncmp(n,"sceSaveData",11)){*r=save_call(n,a,g,s);return 1;}
  /* T1462: FIOS ABI is unaccredited. No FIOS call reaches kernel error
   * translation or the private kernel descriptor table. Keep legacy dispatch. */
- if(!(EQ("sceKernelOpen")||EQ("sceKernelRead")||EQ("sceKernelWrite")||EQ("sceKernelClose")||EQ("sceKernelLseek")||EQ("sceKernelFsync")))return 0;
+ if(!(EQ("sceKernelStat")||EQ("sceKernelOpen")||EQ("sceKernelRead")||EQ("sceKernelWrite")||EQ("sceKernelClose")||EQ("sceKernelLseek")||EQ("sceKernelFsync")))return 0;
  uint64_t x=a[5],y=a[4],z=a[3];int index=-1;
+ if(EQ("sceKernelStat")){
+  char p[1024];int k=path(g,s,x,p);if(!k)return 0;
+  if(!valid(s,y,120)){*r=0x8002000e;return 1;}
+  if(k<0){*r=kernel_error();return 1;}*r=stat_call(p,g+y);return 1;
+ }
  if(EQ("sceKernelOpen")){
   char p[1024];int k=path(g,s,x,p);if(!k)return 0;if(k<0){*r=kernel_error();return 1;}
   uint32_t flags=(uint32_t)y;
@@ -437,7 +495,8 @@ static int dispatch(const char*n,const uint64_t*a,uint8_t*g,uint64_t s,uint64_t*
   if(readonly && (native&(O_WRONLY|O_RDWR|O_CREAT|O_TRUNC))){errno=EACCES;*r=kernel_error();return 1;}
   for(int i=0;i<64;i++)if(!handles[i].used){index=i;break;}if(index<0){*r=0x80020018;return 1;}
   int fd=saved_open(p,native);if(fd<0){*r=kernel_error();return 1;}
-  handles[index]=(struct Handle){fd,1,(native&(O_WRONLY|O_RDWR))!=0};*r=HANDLE_BASE+index;return 1;
+  trace_name(g,s,x,handle_identity[index]);
+  handles[index]=(struct Handle){fd,1,(native&(O_WRONLY|O_RDWR))!=0,trace_active_mount,HANDLE_BASE+index};*r=HANDLE_BASE+index;return 1;
  }
  if(x<HANDLE_BASE||x>=HANDLE_BASE+64)return 0;index=x-HANDLE_BASE;
  struct Handle *v=&handles[index];if(!v->used){errno=EBADF;*r=kernel_error();return 1;}
@@ -452,4 +511,30 @@ static int dispatch(const char*n,const uint64_t*a,uint8_t*g,uint64_t s,uint64_t*
  *r=0x8002002d;return 1;
 }
 
-int lift_savedata_hle(const char*n,const uint64_t*a,uint8_t*g,uint64_t s,uint64_t*r){if(!n||!a||!g||!r)return 0;pthread_mutex_lock(&mutex);int handled=dispatch(n,a,g,s,r);pthread_mutex_unlock(&mutex);return handled;}
+int lift_savedata_hle(const char*n,const uint64_t*a,uint8_t*g,uint64_t s,uint64_t*r){
+ if(!n||!a||!g||!r)return 0;pthread_mutex_lock(&mutex);
+ int saved_errno=errno;char identity[529]="<unavailable>";uint64_t requested=0;int mode_known=0;
+ int mount=EQ("sceSaveDataMount")||EQ("sceSaveDataMount2"),search=EQ("sceSaveDataDirNameSearch");
+ int index=a[5]>=HANDLE_BASE&&a[5]<HANDLE_BASE+64?(int)(a[5]-HANDLE_BASE):-1;
+ ++trace_request;trace_event_mount=trace_active_mount;trace_descriptor=0;
+ if(index>=0&&!strncmp(n,"sceKernel",9)&&!EQ("sceKernelOpen")){trace_event_mount=handles[index].mount_id;trace_descriptor=handles[index].descriptor;}
+ if(mount){int v2=EQ("sceSaveDataMount2");uint64_t x=a[5];
+  if(valid(s,x,v2?64:80)){trace_name(g,s,u64(g+x+(v2?8:16)),identity);requested=u32(g+x+(v2?24:40));mode_known=1;}
+ }else if(search){if(valid(s,a[5],64)){uint64_t ptr=u64(g+a[5]+16);if(ptr)trace_name(g,s,ptr,identity);else strcpy(identity,"<all>");}}
+ else if(EQ("sceSaveDataSetParam")){requested=a[2];strcpy(identity,"param.sfo");}
+ else if(EQ("sceSaveDataSaveIcon")){strcpy(identity,"icon0.png");if(valid(s,a[4],56))requested=u64(g+a[4]+16);}
+ else if(EQ("sceKernelOpen"))trace_name(g,s,a[5],identity);
+ else if(index>=0){strcpy(identity,handle_identity[index]);requested=EQ("sceKernelWrite")?a[3]:a[5];}
+ errno=saved_errno;if(mount)trace_event("mount-request",identity,requested,0,0,mode_known);
+ int handled=dispatch(n,a,g,s,r);saved_errno=errno;
+ if(handled){
+  if(mount){if(!*r)trace_active_mount=trace_request;trace_event_mount=trace_active_mount;trace_event(n,identity,requested,*r,0,mode_known);}
+  else if(EQ("sceSaveDataUmount")){trace_event(n,identity,requested,*r,0,0);if(!*r)trace_active_mount=0;}
+  else if(search){int ok=!*r&&valid(s,a[4],56);trace_event(n,identity,ok?u32(g+a[4]+20):0,*r,ok?u32(g+a[4]):0,ok);}
+  else if(EQ("sceKernelOpen")||index>=0){int ok=(*r>>31)==0;
+   if(EQ("sceKernelOpen")&&*r>=HANDLE_BASE&&*r<HANDLE_BASE+64){struct Handle*h=&handles[*r-HANDLE_BASE];trace_event_mount=h->mount_id;trace_descriptor=h->descriptor;}
+   trace_event(n,identity,requested,*r,EQ("sceKernelWrite")&&ok?*r:0,1);}
+  else if(!strncmp(n,"sceSaveData",11))trace_event(n,identity,requested,*r,0,0);
+ }
+ errno=saved_errno;pthread_mutex_unlock(&mutex);return handled;
+}
