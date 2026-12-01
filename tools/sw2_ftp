@@ -57,8 +57,8 @@ def retry(operation):
             time.sleep(5)
 
 
-def ftp_connect(host: str, port: int, timeout: float) -> ftplib.FTP:
-    ports = [port, 1337] if port == 5000 else [port]
+def ftp_connect(host: str, port: int, timeout: float, attempts=None) -> ftplib.FTP:
+    ports = [port, 1337] if port == 5000 and attempts is None else [port]
     last = None
     for candidate in ports:
         def connect():
@@ -72,7 +72,7 @@ def ftp_connect(host: str, port: int, timeout: float) -> ftplib.FTP:
                 ftp.close()
                 raise
         try:
-            return retry(connect)
+            return connect() if attempts == 1 else retry(connect)
         except (OSError, EOFError, ftplib.Error) as exc:
             last = exc
     raise last
@@ -187,6 +187,89 @@ def cmd_put(args: argparse.Namespace) -> int:
         write_json(args.receipt, receipt)
     print(f"PUT {remote} bytes={local_bytes} remote_size={remote_size} elapsed_s={elapsed:.3f} mbps={mbps:.2f} sha256={local_sha} verify={'PASS' if ok else 'FAIL'}")
     return 0 if ok else 3
+
+
+def cmd_put_batch(args):
+    """Preflight the whole batch; publish each verified temporary with RNFR/RNTO."""
+    import uuid
+    receipt = dict(complete=False, host=args.host, port=args.port, attempts=args.attempts,
+                   files=[], t_start=datetime.datetime.now(datetime.timezone.utc).isoformat())
+    ftp = None
+    current = None
+    protected_inputs = {Path(args.manifest).resolve()}
+    try:
+        if args.attempts != 1:
+            raise ValueError("put-batch requires --attempts 1")
+        manifest = Path(args.manifest).resolve()
+        entries = json.loads(manifest.read_text())["files"]
+        if not isinstance(entries, list) or not entries:
+            raise ValueError("files must be a nonempty array")
+        protected_inputs.update((manifest.parent / entry['local']).resolve() for entry in entries)
+        if Path(args.receipt).resolve() in protected_inputs:
+            raise ValueError("receipt must not overwrite an input")
+        seen = set()
+        token = uuid.uuid4().hex
+        # All input records exist in the receipt even when preflight fails.
+        for entry in entries:
+            receipt['files'].append(dict(input=entry, status="not_started", published=False))
+        for index, (entry, record) in enumerate(zip(entries, receipt['files'])):
+            current = record
+            local = (manifest.parent / entry['local']).resolve()
+            remote = entry['remote']
+            digest, count = entry['sha256'], entry['bytes']
+            if (not isinstance(remote, str) or not remote.startswith('/') or
+                    remote != norm_remote(remote) or remote == '/' or
+                    any(c in remote for c in ('\r', '\n', '\\'))):
+                raise ValueError("remote must be a canonical absolute file path")
+            if remote in seen:
+                raise ValueError("duplicate remote path")
+            seen.add(remote)
+            if not isinstance(digest, str) or not re.fullmatch('[0-9a-fA-F]{64}', digest):
+                raise ValueError("sha256 must contain 64 hex digits")
+            if type(count) is not int or count < 0:
+                raise ValueError("bytes must be a nonnegative integer")
+            record.update(local=str(local), remote=remote, bytes=count, sha256=digest.lower(),
+                          temporary=remote + '.partial-' + token + '-' + str(index))
+            if local.stat().st_size != count or sha256_file(local) != digest.lower():
+                raise ValueError("local bytes/SHA256 mismatch: " + str(local))
+            record['status'] = 'validated'
+        if Path(args.receipt).resolve() in {Path(r['local']) for r in receipt['files']} | {manifest}:
+            raise ValueError("receipt must not overwrite an input")
+        current = None
+        write_json(args.receipt, receipt)
+        ftp = ftp_connect(args.host, args.port, args.timeout, attempts=1)
+        for record in receipt['files']:
+            current = record
+            record['status'] = 'uploading'
+            write_json(args.receipt, receipt)
+            mkdir_components(ftp, posixpath.dirname(record['remote']))
+            temporary = posixpath.basename(record['temporary'])
+            with Path(record['local']).open('rb') as stream:
+                ftp.storbinary('STOR ' + temporary, stream, blocksize=65536)
+            record['remote_size'] = ftp_size(ftp, temporary)
+            if record['remote_size'] != record['bytes']:
+                raise ValueError("SIZE mismatch: " + record['temporary'])
+            record['status'] = 'publishing'
+            write_json(args.receipt, receipt)
+            ftp.rename(temporary, posixpath.basename(record['remote']))
+            record.update(status='published', published=True)
+            write_json(args.receipt, receipt)
+        receipt['complete'] = True
+    except (OSError, EOFError, ftplib.Error, ValueError, KeyError, TypeError) as exc:
+        receipt['error'] = f"{type(exc).__name__}: {exc}"
+        if current is not None:
+            current.update(status='failed', error=receipt['error'])
+        print('PUT-BATCH ' + receipt['error'], file=sys.stderr)
+    finally:
+        if ftp is not None:
+            ftp.close()
+        receipt['t_end'] = datetime.datetime.now(datetime.timezone.utc).isoformat()
+        # Never destroy source data, even with a mistaken receipt path.
+        inputs = {Path(r['local']) for r in receipt['files'] if 'local' in r}
+        if Path(args.receipt).resolve() in inputs | protected_inputs:
+            raise ValueError("receipt must not overwrite an input")
+        write_json(args.receipt, receipt)
+    return 0 if receipt['complete'] else 3
 
 
 def directory_entries(ftp, remote):
@@ -508,7 +591,81 @@ def cmd_install(args):
     return 0 if receipt['complete'] else 3
 
 
+def put_batch_self_test():
+    import tempfile
+    from unittest.mock import patch
+    class BatchFTP:
+        def __init__(self, fail=None):
+            self.fail, self.stored, self.moved = fail, [], []
+            self.data = {}
+        def cwd(self, path): pass
+        def voidcmd(self, cmd): assert cmd == 'TYPE I'
+        def storbinary(self, cmd, stream, blocksize):
+            name = cmd.removeprefix('STOR ')
+            self.stored.append(name)
+            self.data[name] = stream.read()
+            if self.fail == 'transfer' and len(self.stored) == 2:
+                self.data[name] = self.data[name][:1]
+                raise OSError('intermediate transfer failure')
+        def size(self, name):
+            return len(self.data[name]) + (1 if self.fail == 'size' else 0)
+        def rename(self, src, dst): self.moved.append((src, dst))
+        def close(self): pass
+    with tempfile.TemporaryDirectory() as folder:
+        root = Path(folder)
+        entries = []
+        for i in range(3):
+            data = bytes([0, 255, i, 13, 10])
+            (root / str(i)).write_bytes(data)
+            entries.append(dict(local=str(i), remote='/switch/' + str(i),
+                                sha256=hashlib.sha256(data).hexdigest(), bytes=len(data)))
+        manifest, receipt = root/'manifest.json', root/'receipt.json'
+        def run(items, failure=None):
+            write_json(manifest, dict(files=items))
+            args = build_parser().parse_args(['put-batch', str(manifest), '--receipt', str(receipt), '--attempts', '1'])
+            ftp = BatchFTP(failure)
+            with patch(__name__ + '.ftp_connect', return_value=ftp) as connect:
+                result = cmd_put_batch(args)
+                connect.assert_called_once_with(args.host, args.port, args.timeout, attempts=1)
+            return result, ftp, json.loads(receipt.read_text())
+        result, ftp, report = run(entries[:2])
+        assert result == 0 and report['complete'] and len(ftp.stored) == len(ftp.moved) == 2
+        assert all(r['published'] for r in report['files'])
+        result, ftp, report = run(entries, 'size')
+        assert result == 3 and len(ftp.stored) == 1 and not ftp.moved
+        assert report['files'][0]['remote_size'] == 6 and report['files'][1]['status'] == 'validated'
+        result, ftp, report = run(entries, 'transfer')
+        assert result == 3 and len(ftp.stored) == 2 and len(ftp.moved) == 1
+        assert report['files'][0]['published'] and not report['files'][1]['published']
+        assert 'intermediate transfer failure' in report['files'][1]['error']
+        assert report['files'][2]['status'] == 'validated'
+        entries[2]['sha256'] = '0' * 64
+        write_json(manifest, dict(files=entries))
+        with patch(__name__ + '.ftp_connect') as connect:
+            assert cmd_put_batch(args := build_parser().parse_args(['put-batch', str(manifest), '--receipt', str(receipt)])) == 3
+            connect.assert_not_called()
+        class NoConnect:
+            calls = 0
+            def connect(self, *a, **kw):
+                NoConnect.calls += 1
+                raise OSError('offline refused')
+            def close(self): pass
+        with patch(__name__ + '.PacedFTP', NoConnect):
+            try:
+                ftp_connect('offline', 5000, 1, attempts=1)
+                raise AssertionError('connection should fail')
+            except OSError: pass
+        assert NoConnect.calls == 1
+        try:
+            build_parser().parse_args(['put-batch', str(manifest), '--receipt', str(receipt), '--attempts', '2'])
+            raise AssertionError('multiple attempts accepted')
+        except SystemExit as exc:
+            assert exc.code == 2
+    print('PASS put-batch: binary two files/one connection; SIZE mismatch; intermediate failure stops; preflight; single attempt')
+
+
 def cmd_self_test(_args):
+    put_batch_self_test()
     """Offline regressions; no console connections or filesystem outside a temp dir."""
     import tempfile
     from unittest.mock import patch
@@ -659,6 +816,18 @@ def build_parser() -> argparse.ArgumentParser:
     p_put.add_argument("remote")
     p_put.add_argument("--receipt", default=None, help="Optional JSON receipt output path")
     p_put.set_defaults(func=cmd_put)
+
+    p_batch = sub.add_parser("put-batch", help="Upload binary batch, SIZE then atomic rename; stop on first failure",
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        description='Schema: {"files":[{"local":"129.nro","remote":"/switch/129.nro","sha256":"<64 hex>","bytes":123}]}\n'
+                    'Local paths are relative to manifest. No RETR or deletion; failed temporaries remain.\n'
+                    'Example: sw2_ftp put-batch manifest.json --receipt recibo.json --attempts 1\n'
+                    'One connection attempt on selected port (no fallback); published files are not rolled back.\n'
+                    'A failed rename may have completed remotely: inspect receipt before manual retry.')
+    p_batch.add_argument("manifest")
+    p_batch.add_argument("--receipt", required=True)
+    p_batch.add_argument("--attempts", type=int, choices=[1], default=1)
+    p_batch.set_defaults(func=cmd_put_batch)
 
     p_install = sub.add_parser("install", help="Install CFG batch with local backups and RETR verification")
     p_install.add_argument("manifest", help="JSON files: local, remote, sha256 (local relative to manifest)")
