@@ -44,6 +44,8 @@ def main():
   assert n in objects;verify(C/c['runtime_replacement_directory']/n,h);shutil.copy2(C/c['runtime_replacement_directory']/n,BUILD/n);objects[n]=h
  for n,h in c['additions'].items():
   assert n not in objects;verify(C/'objects'/n,h);shutil.copy2(C/'objects'/n,BUILD/n);objects[n]=h
+ repair=read(O/'repaired-runtime/receipt.json');assert repair['baseline_executable_sections_exact'] and repair['only_partial_scope_insertions'] and repair['savedata_hook_preserved']
+ verify(O/'repaired-runtime/sw_libc_shims.o',repair['object_sha256']);shutil.copy2(O/'repaired-runtime/sw_libc_shims.o',BUILD/'sw_libc_shims.o');objects['sw_libc_shims.o']=repair['object_sha256']
  assert 'safe_dispatch_guest.o' not in objects and 'bare_dispatch_guest.o' in objects and len(objects)==71
  byref={x['reference']:x for x in c['corpus']}; assert set(byref)==set(b['corpus']) and len(byref)==466
  corpus={}; lines=[]
@@ -59,11 +61,12 @@ def main():
  spec=Path('/opt/devkitpro/libnx/switch.specs'); custom=O/'switch-metadata.specs';custom.write_text(spec.read_text().replace('-T %:getenv(DEVKITPRO /libnx/switch.ld) ',''))
  cmd+=['SWITCH_SPECS='+str(custom),'OFILES='+' '.join(objects),'LINK_GC_FLAG=-Wl,--gc-sections '+' '.join('-Wl,-T,'+str(x) for x in scripts)+' -Wl,-T,/opt/devkitpro/libnx/switch.ld']
  env=os.environ.copy();env.update(link['env']);link['env']['T1554_CORPUS_RECEIPT']=str(C/'receipt.json');env['T1554_CORPUS_RECEIPT']=str(C/'receipt.json');dump('link-command.json',dict(command=cmd,env=link['env'],cwd=str(SW)))
- dump('selected-inputs.json',dict(runtime=objects,corpus=corpus,archives=b['effective_archives'],metadata={str(x):sha(x) for x in scripts},cpu_receipt_sha256=sha(C/'receipt.json'),runtime_receipt_sha256=sha(P/'receipt.json'),partial_header_sha256=sha(P/'partial-mode.h'),metadata_format=2,runtime_v2_overrides=c['runtime_replacements'],compatible_header_sha256=sha(C/'source/runtime/switch/source/lift_safe_dispatch.h')))
+ dump('selected-inputs.json',dict(runtime=objects,corpus=corpus,archives=b['effective_archives'],metadata={str(x):sha(x) for x in scripts},cpu_receipt_sha256=sha(C/'receipt.json'),runtime_receipt_sha256=sha(P/'receipt.json'),partial_header_sha256=sha(P/'partial-mode.h'),metadata_format=2,shim_repair_receipt_sha256=sha(O/'repaired-runtime/receipt.json'),runtime_v2_overrides=c['runtime_replacements'],compatible_header_sha256=sha(C/'source/runtime/switch/source/lift_safe_dispatch.h')))
  with (O/'run-link.log').open('w') as f:subprocess.run(cmd,cwd=SW,env=env,stdout=f,stderr=subprocess.STDOUT,check=True)
  finish(objects,b,cr,pr)
 
 def finish(objects,b,cr,pr):
+ corpus=read(O/'selected-inputs.json')['corpus']
  assert objects=={x.name:sha(x) for x in BUILD.glob('*.o')},'objects changed/recompiled'
  for src in (SW/(T+'.nro'),SW/(T+'.elf'),BUILD/(T+'-nx2.elf'),BUILD/(T+'.map')):shutil.copy2(src,O/src.name)
  with (O/'validate_link.json').open('w') as f:subprocess.run(['python3',str(R/'scripts/t1554/validate_link.py'),str(O/(T+'.elf')),str(C)],stdout=f,check=True)
