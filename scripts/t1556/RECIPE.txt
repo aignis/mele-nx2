@@ -1,0 +1,3 @@
+V:/masseffect/me1-sw2/out/130-bounded-dispatch-isa/RECIPE.txt
+T1556 (ISA completa del 130). Reproduce: wsl -d Ubuntu -- python3 /mnt/v/masseffect/me1-sw2/out/isa-candidate-runner/runner.py /mnt/v/masseffect/me1-sw2/out/isa-candidate-runner/candidate130.json
+Final hash a899381923733511884483c28817281430410b279fb2a4d445c0e27af2373ff7; composition dcbcc1bc2db2b521dc1c2a4ceeef293b4e28e707. Config only; rules, masks, guards and exceptions unchanged. Candidate read only. Supplemental metadata segment/section permission check: python3 /home/icasula/e2-t1556-isa130/scripts/t1556/metadata.py. No physical game/console/FTP claim.
