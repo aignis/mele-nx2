@@ -50,12 +50,11 @@ void lift_profile_register(lift_profile_source source, void *context);
 int lift_profile_sample(uint64_t tick, int final);
 void lift_session_end(void);
 int lift_profile_write_failed(void);
+/* Durable diagnostic record without declaring a runtime failure. */
+int lift_session_record_write(const char *data, unsigned long size);
 int lift_session_append_profile(const char *data, unsigned long size, int final);
 int lift_session_append_audio(const char *data, unsigned long size, int final);
 #ifdef __cplusplus
 }
 #endif
 #endif
-
-/* Durable diagnostic record without declaring a runtime failure. */
-int lift_session_record_write(const char *,unsigned long);

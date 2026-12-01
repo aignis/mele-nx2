@@ -1,3 +1,4 @@
+#include "va1354.h"
 #pragma once
 #include "t351_host_import_plan.h"
 #include "t376_metrics.h"
@@ -12,7 +13,7 @@
 #include "ouncevk_channel_tap.h"
 #endif
 namespace T351 {
-struct Imported { VkDevice dev{}; VkDeviceMemory mem{}; VkBuffer buffer{}; VkDeviceSize size{},atom{}; bool mapped{}; };
+struct Imported { VkDevice dev{}; VkDeviceMemory mem{}; VkBuffer buffer{}; VkDeviceSize size{},atom{}; bool mapped{}; VkBufferUsageFlags va_usage{}; };
 inline Imported imported;
 inline bool enabled=false;
 inline bool Create(VkPhysicalDevice physical,VkDevice device,void* host,uint64_t size,VkBufferUsageFlags usage,bool available=true) {
@@ -59,6 +60,7 @@ inline bool Create(VkPhysicalDevice physical,VkDevice device,void* host,uint64_t
  result=d.vkBindBufferMemory(device,b,mem,0);if(result!=VK_SUCCESS){d.vkDestroyBuffer(device,b,nullptr);d.vkFreeMemory(device,mem,nullptr);return report("vkBindBufferMemory",result,false);}
  void* map{};result=d.vkMapMemory(device,mem,0,req.size,0,&map);if(result!=VK_SUCCESS){d.vkDestroyBuffer(device,b,nullptr);d.vkFreeMemory(device,mem,nullptr);return report("vkMapMemory",result,false);}
  imported={device,mem,b,req.size,limits.atom,true};
+ imported.va_usage=bc.usage;
 #ifdef __SWITCH__
  lo_ouncevk_channel_range((uintptr_t)host,req.size,(uint64_t)b,1);
 #endif
@@ -85,7 +87,7 @@ inline bool FlushPending(std::vector<Range>& local) {
 }
 inline void Submitted() {}
 inline void SubmitFailed(const std::vector<Range>& local) {std::lock_guard lock(pending_mutex);pending_ranges.insert(pending_ranges.end(),local.begin(),local.end());}
-inline void Destroy() {{std::lock_guard lock(pending_mutex);pending_ranges.clear();}auto &d=VULKAN_HPP_DEFAULT_DISPATCHER;if(!imported.buffer)return;
+inline void Destroy() { VA1354::Retire((uint64_t)imported.buffer);{std::lock_guard lock(pending_mutex);pending_ranges.clear();}auto &d=VULKAN_HPP_DEFAULT_DISPATCHER;if(!imported.buffer)return;
 #ifdef __SWITCH__
  lo_ouncevk_channel_range(0,0,(uint64_t)imported.buffer,0);
 #endif
