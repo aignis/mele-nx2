@@ -4,6 +4,8 @@ R=Path('/mnt/v/masseffect/me1-sw2');O=R/'out/night-20261201/renderer-lab/baselin
 M=Path('/home/icasula/e2-t1404-merged');G=R/'out/124-terminal-fixed/candidate-inputs/gpu';rows=json.loads((M/'merged-receipt.json').read_text())['objects'];later={r['member']:r for r in json.loads((G/'receipt.json').read_text())['objects']};files={};units=[]
 for row in rows:
  row=later.get(row['member'],row);cmd=row['command'];dep=G/(row['member']+'.d') if row['member'] in later else M/(row['member']+'.d')
+ if row['member']=='exit_hooks.cpp.o':
+  pkg=R/'out/t1404-abort-chain';cmd=json.loads((pkg/'native/1-command.json').read_text());dep=pkg/'native/exit_hooks.cpp.o.d';row=dict(row,sha256='24520af6c97ea0090835fe7ae38609f9ab219ce7038114d3bb4276125a9f090c')
  paths=[Path(p) for p in dep.read_text().replace('\\\n',' ').split(':',1)[1].split()];deps=[]
  for p in paths:
   if not p.is_file():raise RuntimeError('missing '+str(p))

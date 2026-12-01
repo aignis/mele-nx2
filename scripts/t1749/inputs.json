@@ -14191,7 +14191,7 @@
       "member": "exit_hooks.cpp.o",
       "command": [
         "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-g++",
-        "-I/home/icasula/e2-t1404-merged/source",
+        "-I/home/icasula/e1-t1408-abort-chain/tests/t1408/source",
         "-I/home/icasula/e1-t121-native3/source",
         "-I/mnt/v/masseffect/me1-sw2/out/t1367-compose118/candidate-inputs/source",
         "-I/home/icasula/e3-116/t1357-sparse/source",
@@ -14306,15 +14306,15 @@
         "-DXBYAK_DONT_USE_MMAP",
         "-MD",
         "-MF",
-        "/home/icasula/e2-t1404-merged/exit_hooks.cpp.o.d",
+        "/home/icasula/e1-t1408-native/exit_hooks.cpp.o.d",
         "-c",
-        "/home/icasula/e2-t1404-merged/source/exit_hooks.cpp",
+        "/home/icasula/e1-t1408-abort-chain/tests/t1408/source/exit_hooks.cpp",
         "-o",
-        "/home/icasula/e2-t1404-merged/exit_hooks.cpp.o"
+        "/home/icasula/e1-t1408-native/exit_hooks.cpp.o"
       ],
-      "source": "/home/icasula/e2-t1404-merged/source/exit_hooks.cpp",
+      "source": "/home/icasula/e1-t1408-abort-chain/tests/t1408/source/exit_hooks.cpp",
       "dependencies": [
-        "/home/icasula/e2-t1404-merged/source/exit_hooks.cpp",
+        "/home/icasula/e1-t1408-abort-chain/tests/t1408/source/exit_hooks.cpp",
         "/home/icasula/e1-t121-native3/source/t8_guest_memory.h",
         "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/algorithm",
         "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/stl_algobase.h",
@@ -14452,9 +14452,9 @@
         "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/stl_bvector.h",
         "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/vector.tcc",
         "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/formatfwd.h",
-        "/home/icasula/e2-t1404-merged/source/blackbox116.h",
-        "/home/icasula/e2-t1404-merged/source/va1354.h",
-        "/home/icasula/e2-t1404-merged/source/sparse1357.h",
+        "/home/icasula/e1-t121-native3/source/blackbox116.h",
+        "/home/icasula/e1-t121-native3/source/va1354.h",
+        "/home/icasula/e1-t121-native3/source/sparse1357.h",
         "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/mutex",
         "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/chrono.h",
         "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/ratio",
@@ -14542,7 +14542,7 @@
         "/opt/devkitpro/devkitA64/aarch64-none-elf/include/sys/fcntl.h",
         "/opt/devkitpro/devkitA64/aarch64-none-elf/include/sys/_default_fcntl.h",
         "/opt/devkitpro/devkitA64/aarch64-none-elf/include/sys/stat.h",
-        "/home/icasula/e2-t1404-merged/source/journal115.h",
+        "/home/icasula/e1-t121-native3/source/journal115.h",
         "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/chrono",
         "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/sstream",
         "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/istream",
@@ -14552,9 +14552,10 @@
         "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/sstream.tcc",
         "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/chrono_io.h",
         "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/iomanip",
-        "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/quoted_string.h"
+        "/opt/devkitpro/devkitA64/aarch64-none-elf/include/c++/15.2.0/bits/quoted_string.h",
+        "/home/icasula/e1-t1408-abort-chain/tests/t1408/source/lift_abnormal_exit.h"
       ],
-      "expected_sha256": "5d7ba6ee88d8cf9ce2e3838d1e99542b156f5ef2926577a72ccacdab422e7360"
+      "expected_sha256": "24520af6c97ea0090835fe7ae38609f9ab219ce7038114d3bb4276125a9f090c"
     }
   ],
   "files": {
@@ -25166,12 +25167,47 @@
       "git_path": "scripts/t1749/frozen/ea5e4da0c4cc5967/tiling_comp.h",
       "snapshot": "/mnt/v/masseffect/me1-sw2/out/night-20261201/renderer-lab/baseline/frozen/ea5e4da0c4cc5967/tiling_comp.h"
     },
-    "/home/icasula/e2-t1404-merged/source/exit_hooks.cpp": {
-      "path": "/home/icasula/e2-t1404-merged/source/exit_hooks.cpp",
-      "sha256": "e992729619ae3ebd320dbda6cc0b84318e86152967dfdd3ca4544066861b0fff",
+    "/home/icasula/e1-t1408-abort-chain/tests/t1408/source/exit_hooks.cpp": {
+      "path": "/home/icasula/e1-t1408-abort-chain/tests/t1408/source/exit_hooks.cpp",
+      "sha256": "5939e33a9349d44b9ea725d4c88d430d2262a724bc402744ee2bd750376e3dc4",
       "project": true,
-      "git_path": "scripts/t1749/frozen/60524e2aa32c3e76/exit_hooks.cpp",
-      "snapshot": "/mnt/v/masseffect/me1-sw2/out/night-20261201/renderer-lab/baseline/frozen/60524e2aa32c3e76/exit_hooks.cpp"
+      "git_path": "scripts/t1749/frozen/0633c08beee1e0d2/exit_hooks.cpp",
+      "snapshot": "/mnt/v/masseffect/me1-sw2/out/night-20261201/renderer-lab/baseline/frozen/0633c08beee1e0d2/exit_hooks.cpp"
+    },
+    "/home/icasula/e1-t121-native3/source/blackbox116.h": {
+      "path": "/home/icasula/e1-t121-native3/source/blackbox116.h",
+      "sha256": "4b173bd81690f4e520d30025b57a7f32e22aa8fc5f3a1bb9eedd871f86e79a74",
+      "project": true,
+      "git_path": "scripts/t1749/frozen/6b47c3b01164d882/blackbox116.h",
+      "snapshot": "/mnt/v/masseffect/me1-sw2/out/night-20261201/renderer-lab/baseline/frozen/6b47c3b01164d882/blackbox116.h"
+    },
+    "/home/icasula/e1-t121-native3/source/va1354.h": {
+      "path": "/home/icasula/e1-t121-native3/source/va1354.h",
+      "sha256": "c72c8d061d6efc275ec9c96f739d5c67c9e5d985cfd9534f638687c3be2d3967",
+      "project": true,
+      "git_path": "scripts/t1749/frozen/ae905d3d421ae567/va1354.h",
+      "snapshot": "/mnt/v/masseffect/me1-sw2/out/night-20261201/renderer-lab/baseline/frozen/ae905d3d421ae567/va1354.h"
+    },
+    "/home/icasula/e1-t121-native3/source/sparse1357.h": {
+      "path": "/home/icasula/e1-t121-native3/source/sparse1357.h",
+      "sha256": "f12d0d04b24d02e8769bedd0d98893427c41c6082d9ee0dd9b3e12b55bc74f48",
+      "project": true,
+      "git_path": "scripts/t1749/frozen/54775297fada1875/sparse1357.h",
+      "snapshot": "/mnt/v/masseffect/me1-sw2/out/night-20261201/renderer-lab/baseline/frozen/54775297fada1875/sparse1357.h"
+    },
+    "/home/icasula/e1-t121-native3/source/journal115.h": {
+      "path": "/home/icasula/e1-t121-native3/source/journal115.h",
+      "sha256": "4c1d15292eedc77212f4ad53a48d1f5992586851754bc65c65477760061d0d3d",
+      "project": true,
+      "git_path": "scripts/t1749/frozen/8330959613b8fe61/journal115.h",
+      "snapshot": "/mnt/v/masseffect/me1-sw2/out/night-20261201/renderer-lab/baseline/frozen/8330959613b8fe61/journal115.h"
+    },
+    "/home/icasula/e1-t1408-abort-chain/tests/t1408/source/lift_abnormal_exit.h": {
+      "path": "/home/icasula/e1-t1408-abort-chain/tests/t1408/source/lift_abnormal_exit.h",
+      "sha256": "bec76224361d180f8fbfb572e05d016b362be613d1a1989157dfe3e23a418012",
+      "project": true,
+      "git_path": "scripts/t1749/frozen/7258714b44575829/lift_abnormal_exit.h",
+      "snapshot": "/mnt/v/masseffect/me1-sw2/out/night-20261201/renderer-lab/baseline/frozen/7258714b44575829/lift_abnormal_exit.h"
     }
   }
 }
