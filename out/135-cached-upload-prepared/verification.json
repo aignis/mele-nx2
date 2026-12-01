@@ -1,29 +1,94 @@
 {
   "task": "T1702 (enlace cached 135)",
-  "status": "LINK_CHECK_NRO_PASS_RECEIPTS_RUNNING",
-  "elf": "/mnt/v/masseffect/build/t1701/135-cached-upload-on133-ME1-nx2.elf",
-  "nro": "/mnt/v/masseffect/build/t1701/135-cached-upload-on133-ME1.nro",
-  "nro_sha256": "edd9df4253525493658e1284697057abbf2f3b18f9b3835d195d73ca38596cf5",
-  "review": "PENDING",
-  "isa": "PENDING",
-  "receipts_gate": "RUNNING",
-  "ftp": false,
-  "utc": "2026-12-01T21:07:16.314798+00:00",
+  "status": "READY_FOR_PARALLEL_REVIEW_AND_ISA",
+  "utc": "2026-12-01T21:21:13.260903+00:00",
   "base": "133 exact",
-  "profiler": false,
-  "source_header_precheck": "PASS_7_OBJECTS",
-  "joint_ABI": "PASS",
-  "selector_QEMU": "REUSED_PASS_4_SCENARIOS",
-  "new_integration": "PASS_NATIVE_HOST_OFF_ON_UI_REAL_SNAPSHOT",
-  "limitations": [
+  "integration_makefile_commit": "dcbcc1bc2db2b521dc1c2a4ceeef293b4e28e707",
+  "artifacts": {
+    "nro": {
+      "path": "out/135-cached-upload-prepared/135-cached-upload-on133-ME1.nro",
+      "sha256": "edd9df4253525493658e1284697057abbf2f3b18f9b3835d195d73ca38596cf5",
+      "bytes": 189648952,
+      "build_id": "48e05e8ffbdbf1b5852b49196755f6d2"
+    },
+    "elf_raw": {
+      "path": "out/135-cached-upload-prepared/135-cached-upload-on133-ME1.elf",
+      "sha256": "ec4bb727aad39e76145ae10baa504dd46a0a5e8b24c6c9455894953a9b6dacb3",
+      "bytes": 386095928
+    },
+    "elf_final": {
+      "path": "out/135-cached-upload-prepared/135-cached-upload-on133-ME1-nx2.elf",
+      "sha256": "bd9ff86690c47661dd313e8fc4ae01578cca4b2bcc8b908a4116ad62e79258af",
+      "bytes": 386095928
+    },
+    "map": {
+      "path": "out/135-cached-upload-prepared/135-cached-upload-on133-ME1.map",
+      "sha256": "51e01bda70d249212d01573efa633310e1ccda9eba9b7a7e9f7d87b9dd31db45",
+      "bytes": 28597622
+    },
+    "nacp": {
+      "path": "out/135-cached-upload-prepared/135-cached-upload-on133-ME1.nacp",
+      "sha256": "4d6c52fac33aa0e2ba81b6d82cd1614d5c4f939ffd276a07a88e0ffa009f19a4",
+      "bytes": 16384
+    }
+  },
+  "recipes": {
+    "compose-recipe.json": "a88a34ca85a27a6cd82bb2ce8b4b15d39fbf973fccc5aa12394045abc2d613c9",
+    "runtime-ui-recipe.json": "e459540ef22f4dbc5d3b70d18e87d3e2dd7b18eb8b148b47f813f663e15349c4",
+    "overlay-recipe.json": "addd995c79b8130453a3502feb5f6ccf8778eaf42be88a9969564199a7e5cb00"
+  },
+  "checks": {
+    "clean_link": "PASS",
+    "check_nro": "PASS",
+    "exact_input_comparison": "PASS",
+    "joint_ABI": "PASS",
+    "new_compile_receipts": "PASS_7_OBJECTS",
+    "selector_QEMU": "REUSED_PASS_4_SCENARIOS_AARCH64",
+    "global_provenance": "NOT_ACCREDITED_INHERITED_HASH_ONLY",
+    "new_UI_renderer_integration": "PASS_NATIVE_HOST_OFF_ON_REAL_SNAPSHOT"
+  },
+  "limits": [
     "ON adds a lazy 16 MiB ring: capacity, pressure, VMA block and lifetime changes prevent attributing gains exclusively to cache",
     "Effective/type/fallback only reflect actual OnUploadStaged reads, including temporary/fallback allocations; real mixtures report UNKNOWN",
     "Known current Download invalidation ordering defect remains unchanged and is documented",
     "Hash byte scope is actual OnUploadStaged only; guest Scan, texture and pipeline hashes excluded",
     "Inherited base objects preserved by hash without compiler source provenance; no global provenance PASS",
-    "No physical test, NRO or FTP; E1 UI is separate",
-    "Full compile-receipt gate running; not yet delivery-ready",
-    "Inherited source-object linkage not accredited",
-    "No physical UI/GPU validation"
-  ]
+    "No physical test or FTP",
+    "Physical selector/GPU behavior unverified",
+    "New integration checked by joint header/definitions and linked symbols, not Horizon execution",
+    "Inherited source-object linkage not accredited"
+  ],
+  "evidence": [
+    "joint-abi.json",
+    "qemu-selector.json",
+    "provenance-gate.json",
+    "identity-comparison.json",
+    "archive-comparison.json",
+    "integration-host.json"
+  ],
+  "gates": {
+    "review": "PENDING",
+    "isa": "PENDING",
+    "ftp": false
+  },
+  "objects_recompiled_by_E2": 0,
+  "joint_abi_scope": "Identical C ABI header in all seven compile receipts, actual defined linked symbols, plus native host integration of real cached UI and staging snapshot",
+  "producer_delivery": "5976a20858757464f3fdb91473a341cca9876ffb",
+  "source_object_coverage": {
+    "total_linked": 733,
+    "new_proven": 7,
+    "new_failed": 0,
+    "inherited_hash_only": 726,
+    "inherited_hash_failed": 0,
+    "uncovered": 0
+  },
+  "disk": {
+    "utc": "2026-12-01T21:21:34.236642+00:00",
+    "free_bytes": {
+      "C": 290275336192,
+      "V": 370313003008
+    },
+    "vhdx_bytes": 226365538304,
+    "wsl_root": "1007G total, 205G used, 752G available (df -h)"
+  }
 }

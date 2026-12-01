@@ -1,0 +1,27 @@
+{
+  "control": "out/133-savedata-names-prepared/receipt.json",
+  "runtime_replaced": [
+    "runtime_lift.o",
+    "lift_overlay.o"
+  ],
+  "runtime_added": [
+    "cached_ui.o"
+  ],
+  "renderer_members_replaced": [
+    "backend.cpp.o",
+    "src__video_core__buffer_cache__buffer_cache.cpp.o",
+    "src__video_core__buffer_cache__buffer.cpp.o",
+    "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o"
+  ],
+  "load_order_exact_except_cached_ui": true,
+  "configs_exact": true,
+  "corpus_exact": 466,
+  "profiler": "133 exact OFF",
+  "no_profile_owner_delta": true,
+  "no_AB_delta": true,
+  "recipes": {
+    "compose-recipe.json": "a88a34ca85a27a6cd82bb2ce8b4b15d39fbf973fccc5aa12394045abc2d613c9",
+    "runtime-ui-recipe.json": "e459540ef22f4dbc5d3b70d18e87d3e2dd7b18eb8b148b47f813f663e15349c4",
+    "overlay-recipe.json": "addd995c79b8130453a3502feb5f6ccf8778eaf42be88a9969564199a7e5cb00"
+  }
+}

@@ -1,10 +1,10 @@
 {
   "task": "T1701 (composicion cached 135)",
-  "status": "PREPARED_WAITING_CORRECTED_RENDERER",
-  "utc": "2026-12-01T20:51:40.311021+00:00",
+  "status": "COMPOSED_READY_FOR_PARALLEL_REVIEW_AND_ISA",
+  "utc": "2026-12-01T21:21:34.239575+00:00",
   "base": "133 exact",
   "base_hashes": "PASS",
-  "inherited_runtime": 66,
+  "inherited_runtime": 64,
   "selected_runtime": 67,
   "corpus": 466,
   "archives": "PASS",
@@ -13,19 +13,22 @@
   "shared_header_hash": "PASS",
   "dry_run_runtime_selection": "PASS",
   "profiler": "OFF exact 133 archive",
-  "composition_ready": false,
-  "renderer_ready": false,
+  "composition_ready": true,
+  "renderer_ready": true,
   "renderer_old_package_rejected": true,
-  "compile_receipt_full_gate": "PENDING",
+  "compile_receipt_full_gate": "7_NEW_PROVEN_0_FAILED_INHERITED_UNACCREDITED",
   "qemu": "PASS_4_SELECTOR_SCENARIOS_AARCH64",
   "ftp": false,
   "runtime_order": "PASS: exact 133 sequence plus cached_ui.o",
   "corpus_order": "PASS: exact base response file",
   "ui_ABI_symbols": "PASS",
-  "joint_renderer_ABI": "PENDING",
+  "joint_renderer_ABI": "PASS",
   "free_bytes": {
     "C": 290652114944,
     "V": 372343832576
   },
-  "vhdx_bytes": 225560231936
+  "vhdx_bytes": 225560231936,
+  "verification": "out/135-cached-upload-prepared/verification.json",
+  "base_runtime_objects": 66,
+  "new_runtime_objects": 3
 }
