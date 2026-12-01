@@ -4,6 +4,7 @@ No game execution. Provider recorder verifies routing, NOT GNM effects.
 """
 import argparse,hashlib,importlib.util,json,pathlib,subprocess,sys
 P=pathlib.Path
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 ap=argparse.ArgumentParser();ap.add_argument('--root',type=P,required=True);ap.add_argument('--bank',action='store_true');ap.add_argument('--bank-only',action='store_true');a=ap.parse_args()
 o=a.root/'out/night-20261201/hle-indexed';o.mkdir(parents=True,exist_ok=True)
 if not a.bank_only:
@@ -101,6 +102,9 @@ with open('/home/icasula/qemu-bank.lock','a') as lock:
   for p in row['buffers'][0]['paths']:
    run=subprocess.run(['qemu-aarch64-static',str(tmp/'boundary'),str(a.root/p)],capture_output=True,text=True,timeout=30);assert run.returncode==0,run.stdout+run.stderr
    results.append(dict(input=p,output=run.stdout,rc=run.returncode))
+import shutil
+for name in ['boundary','fixture.c','sw_libc_shims.c']:
+ shutil.copyfile(tmp/name,o/name)
 (o/'boundary-results.json').write_text(json.dumps(dict(command=cmd,source_commit=subprocess.check_output(['git','-C',str(h),'rev-parse','HEAD'],text=True).strip(),identity=identity,binary_sha256=sha(tmp/'boundary'),fixture_sha256=sha(tmp/'fixture.c'),libc_sha256=sha(tmp/'sw_libc_shims.c'),results=results,scope='Real historical HLE chain/index dispatch, recorder provider; reconstructed canonical args from snapshots. No original args, GNM side effects, resource bytes or upstream causality reproduced.'),indent=2)+'\n')
 d['boundary_test']='PASS: 4 captured buffers, chain/index identical canonical args and provider recorder; negative mutation detected';d['boundary_receipt']='out/night-20261201/hle-indexed/boundary-results.json';d['status']='CONCRETE_ATTRIBUTION_DISCARD_NOT_CANDIDATE_APPROVAL'
 (o/'diagnosis.json').write_text(json.dumps(d,indent=2)+'\n');print(d['boundary_test'])
