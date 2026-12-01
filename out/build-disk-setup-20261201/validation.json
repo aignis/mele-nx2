@@ -1,0 +1,32 @@
+{
+  "tasks": [
+    "T1625",
+    "T1629"
+  ],
+  "status": "PREPARED_FOR_SECURITY_REVIEW",
+  "executed_disk_operations": false,
+  "checks": {
+    "python_syntax": "PASS",
+    "powershell_parser": "PASS",
+    "mocked_selection_tests": 8
+  },
+  "not_validated": [
+    "independent_security_review",
+    "real_creation",
+    "real_mount",
+    "real_producer"
+  ],
+  "space_bytes": {
+    "C": 298188959744,
+    "V": 388603838464
+  },
+  "files_sha256": {
+    "Common.ps1": "02f03cb711d6f92291349154ce780a7cddbf7e6034f7abaf945c198a02c7b244",
+    "Create-BuildDisk.ps1": "8236fedffa20e915ab02ce42f4ce7de8967a8226d31341a787f17f9c04d59507",
+    "disk.py": "7a349bd89b9c342804c4e7a290c116c12273788481628479809a191f03fe7080",
+    "Invoke-BuildProducer.ps1": "76e0e9e7f139f843699d6f938fbab27cc9ca16123d7e4f98462559f3b6410c51",
+    "Mount-BuildDisk.ps1": "c835ff907c3d9ea52603a4717a4a8f0040ffa8ea1a0160a1c67bdf733b3ca989",
+    "RECIPE.txt": "3e51b25cbadd36b0bebeb12a755263c9ac9d7bffedaece8d18a8731a68244996",
+    "test_safety.py": "350405c1ead7eeea18eaa916304a0b67afa4d09a14b26e50820e003834f57c8d"
+  }
+}

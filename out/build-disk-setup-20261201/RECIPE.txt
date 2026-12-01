@@ -1,0 +1,64 @@
+T1625 (montaje de compilacion) y T1629 (confirmacion de formato).
+Entrega para revision de seguridad. NO ejecutada; no autorizacion de operacion.
+Origen: out/disk-policy-20261201/inventory.txt y .relevo/regla-git-disco.md.
+Reutiliza la secuencia DiskPart/WSL del inventario. No se encontro herramienta
+especifica de VHDX en tools. No depende de New-VHD ni de Hyper-V PowerShell.
+
+Requisitos: Windows PowerShell administrador, WSL 2.4.10 del inventario,
+Ubuntu, usuario icasula, python3, lsblk, wipefs, blkid, mkfs.ext4, findmnt,
+mountpoint, blockdev. Interoperabilidad powershell.exe desde Ubuntu activa.
+No se instala servicio, fstab, tarea programada ni automatismo.
+Conservar todos los archivos juntos en:
+V:\masseffect\me1-sw2\out\build-disk-setup-20261201
+
+SOLO TRAS REVISION Y AUTORIZACION DE EJECUCION:
+Abrir PowerShell como administrador. Primera creacion exclusivamente:
+Set-Location 'V:\masseffect\me1-sw2\out\build-disk-setup-20261201'
+& .\Create-BuildDisk.ps1
+No modificar ExecutionPolicy global. Si la politica bloquea, detener y revisar.
+Aborta si VHDX o estado existen. Crea exclusivamente
+V:\wsl-build\me1-build.vhdx, expandible, 143051 MiB = 149999845376 bytes.
+No usar 150GB de PowerShell (GiB). No se toca el VHDX de Ubuntu.
+Compara inventarios antes/despues de adjuntar; exige un unico disco nuevo,
+tamano exacto, sin particiones, filesystem, firmas, montajes ni holders.
+Muestra evidencia JSON con dispositivo, bytes y resultados de vacio.
+Exige escribir FORMAT <dispositivo mostrado> 149999845376 exactamente.
+Un si/no no sirve. Tras la confirmacion vuelve a comprobar toda la evidencia.
+No usar otros procesos de adjuncion/desadjuncion durante esta secuencia.
+No fuerza mkfs; conserva sus controles internos. Guarda UUID en
+build-disk-state.json ANTES del primer montaje; conservar este archivo.
+Un fallo deja el disco intacto para inspeccion, sin borrado ni reintento automatico.
+Si se pierde estado o falla su escritura despues del formato, NO volver a crear
+ni formatear: recuperar UUID mediante inspeccion manual y revision independiente.
+
+DESPUES DE CADA ARRANQUE, PowerShell administrador, mismo directorio:
+& .\Mount-BuildDisk.ps1
+Nunca formatea. Exige estado, ruta, tamano y UUID ext4 unicos correctos.
+Si ya esta adjunto, falla expresamente; no ignora errores de WSL.
+No repetir creacion para resolver un montaje fallido.
+Antes de montar exige /build subyacente vacio, sin symlink y sin montaje,
+y lo deja root:root 000. Monta nodev,nosuid, verifica UUID/ext4/opciones,
+y asigna SOLO la raiz montada a icasula con modo 0755.
+
+PRODUCTOR, PowerShell (tambien puede ser no elevado):
+& .\Invoke-BuildProducer.ps1 -Task t1700 -Command @('cmake','-S','/ruta/fuentes','-B','/build/t1700/cmake')
+& .\Invoke-BuildProducer.ps1 -Task t1700 -Command @('cmake','--build','/build/t1700/cmake')
+Ejemplos de sintaxis, NO orden de compilacion ahora. Sustituir tarea y fuentes
+por la receta revisada. Las rutas de fuentes pueden ser de solo lectura fuera
+de /build; TODAS las salidas deben quedar en /build/tarea.
+El wrapper ejecuta como icasula; verifica montaje exacto UUID/ext4/rw/nodev/nosuid
+y C:/V: >=40000000000 bytes inmediatamente antes de crear directorios.
+Falla si la consulta host no funciona. Nunca hay fallback a /home o disco Ubuntu.
+Trabajo actual, BUILD_DIR, TMPDIR/TMP/TEMP, XDG_CACHE_HOME, CCACHE_DIR,
+SCCACHE_DIR, CARGO_HOME/TARGET y GRADLE_USER_HOME quedan bajo /build/tarea.
+Cada receta debe redirigir tambien caches particulares y rutas absolutas de
+herramientas que ignoren esas variables. No es un sandbox de comandos arbitrarios.
+No lanzar productores como root/sudo. No desmontar durante una compilacion.
+Si falta montaje el directorio subyacente 000 impide escribir a icasula.
+Disco lleno: el productor debe fallar sin cambiar rutas. Dinamico no reserva
+espacio host: volver a medir C:/V: al cierre y en fases largas del productor.
+No retirada ni limpieza automatica incluida en estos scripts.
+
+Validacion de esta entrega: parser PowerShell, sintaxis Python en memoria,
+pruebas simuladas de seleccion de disco. Ningun script operativo ejecutado.
+Falta revision independiente de seguridad y prueba real autorizada.
