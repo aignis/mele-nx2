@@ -52,6 +52,20 @@ if os.environ.get('T1516_CORPUS_RECEIPT'):
  assert item['sha256']=='6aea01cab1b75f1c43e7f4d02921c64e4c61c7c603b87498303271fc40e575bc'
  assert hashlib.sha256((rp.parent/item['path']).read_bytes()).hexdigest()==item['sha256']
  expected['code_008.o']=item['sha256']
+# T1552 accepts the sealed PARTIAL overlay only over the effective 127 corpus.
+if os.environ.get('T1552_CORPUS_RECEIPT'):
+ rp=Path(os.environ['T1552_CORPUS_RECEIPT']); receipt=json.loads(rp.read_text())
+ assert receipt['ready'] is True and receipt['commit']=='22c9557f1713b7a3ce89f129bf1712f157905ace'
+ assert receipt['soft_flags'] is False and receipt['clean'] is False
+ binding=json.loads((rp.parent/'composition-binding.json').read_text())
+ assert binding['base_commit']=='5ce95f6db23c1c0180348f743682a760ce8244b1'
+ assert binding['runtime_commit']=='7c9b52fe264d35cfae5b21ac243efbd658336d56'
+ assert len(binding['corpus'])==466 and {x['name'] for x in binding['corpus']}==set(expected)
+ for item in binding['corpus']:
+  assert expected[item['name']]==item['reference_sha256']
+  assert item['off_equivalent'] is True and item['outside_hooks_exact'] is True
+  assert hashlib.sha256((rp.parent/item['package_object']).read_bytes()).hexdigest()==item['object_sha256']
+  expected[item['name']]=item['object_sha256']
 paths=[Path(x) for x in shlex.split(Path(sys.argv[1]).read_text())]
 assert len(paths)==len(expected)==466 and len({x.name for x in paths})==466,'corpus count/duplicates'
 for p in paths:
