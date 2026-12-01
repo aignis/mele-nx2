@@ -23,7 +23,7 @@ dump('function-code-proof.json',dict(status='PASS',scope='immutable metadata and
 prep=read(O/'preparation.json');prep.update(candidate_ready=True,link_permitted=True,state='CANDIDATE_COMPOSED_REVIEW_ISA_PENDING',cpu_ready=True,cpu_recipe=dict(path=str(O.parent/'130-bounded-cpu-pie/RECIPE.txt'),exists=True,sha256=sha(O.parent/'130-bounded-cpu-pie/RECIPE.txt')),final_identity_sha256=sha(O/'identity-effective.json'),superseded_runtime_selection='selected-inputs.json');dump('preparation.json',prep)
 for n in ['compose.py','controls.py','elfutil.py','validate_link.py','finalize.py','RECIPE.txt']:shutil.copy2(R/'scripts/t1554'/n,O/n)
 shutil.copy2(O.parent/'127-jumptable-corpus-prepared/test-preset.json',O/'test-preset.json')
-(O/'partial-mode-preset.json').write_text(json.dumps(dict(mode='PARTIAL',soft_flags=False,clean=False,teardown='FORBIDDEN',quiescence='UNKNOWN',CPU='22c9557f',runtime='7c9b52fe2',certified_local_rows=208110,full_coverage=False),indent=2)+'\n')
+(O/'partial-mode-preset.json').write_text(json.dumps(dict(mode='PARTIAL',soft_flags=False,clean=False,teardown='FORBIDDEN',quiescence='UNKNOWN',CPU='e1cf9df1',runtime='e1cf9df1',runtime_base='7c9b52fe2',certified_local_rows=208110,full_coverage=False),indent=2)+'\n')
 files=sorted(p for p in O.rglob('*') if p.is_file() and p.name!='SHA256SUMS')
 (O/'SHA256SUMS').write_text(''.join(f'{sha(p)}  {p.relative_to(O)}\n' for p in files))
 print('FINAL PASS',json.dumps(i['NRO']), 'manifest files',len(files))
