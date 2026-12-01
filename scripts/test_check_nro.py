@@ -768,5 +768,403 @@ class TestSourceProvenanceGate(unittest.TestCase):
         ]), 1)
 
 
+class TestHardenedObjectProvenanceGate(unittest.TestCase):
+    """T1658: hardened source->object provenance gate, compile receipts and negative tests."""
+
+    def setUp(self):
+        import json as _json
+        import compile_with_receipt
+
+        self._json = _json
+        self._cwr = compile_with_receipt
+        self._tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self._tmp.cleanup)
+
+        self.repo = os.path.join(self._tmp.name, "repo")
+        os.makedirs(os.path.join(self.repo, "src"), exist_ok=True)
+        os.makedirs(os.path.join(self.repo, "tools"), exist_ok=True)
+        self.build_dir = os.path.join(self._tmp.name, "build")
+        os.makedirs(self.build_dir, exist_ok=True)
+
+        subprocess.run(["git", "-C", self.repo, "init"], check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        subprocess.run(["git", "-C", self.repo, "config", "core.autocrlf", "false"], check=True)
+        subprocess.run(["git", "-C", self.repo, "config", "user.email", "test@example.com"], check=True)
+        subprocess.run(["git", "-C", self.repo, "config", "user.name", "Test"], check=True)
+
+        # Synthetic compiler stub (avoids any ME1 build; writes deterministic .o + .d depfile).
+        self.compiler_stub = os.path.join(self._tmp.name, "fake_cc.py")
+        with open(self.compiler_stub, "w", encoding="utf-8", newline="\n") as f:
+            f.write(
+                "import hashlib, os, sys\n"
+                "args = sys.argv[1:]\n"
+                "if '--version' in args:\n"
+                "    print('fake-aarch64-gcc 15.2.0 (T1658 synthetic)')\n"
+                "    sys.exit(0)\n"
+                "src = args[args.index('-c') + 1]\n"
+                "obj = args[args.index('-o') + 1]\n"
+                "mf = args[args.index('-MF') + 1] if '-MF' in args else None\n"
+                "inc = args[args.index('-I') + 1] if '-I' in args else None\n"
+                "data = open(src, 'rb').read()\n"
+                "deps = [src]\n"
+                "if inc:\n"
+                "    hdr = os.path.join(inc, 'common.h')\n"
+                "    if os.path.isfile(hdr):\n"
+                "        data += open(hdr, 'rb').read()\n"
+                "        deps.append(hdr)\n"
+                "os.makedirs(os.path.dirname(os.path.abspath(obj)), exist_ok=True)\n"
+                "with open(obj, 'wb') as out:\n"
+                "    out.write(b'FAKEOBJ:' + hashlib.sha256(data).hexdigest().encode('ascii') + b'\\n')\n"
+                "if mf:\n"
+                "    with open(mf, 'w', encoding='utf-8') as df:\n"
+                "        df.write(obj + ': ' + ' '.join(d.replace(' ', '\\\\ ') for d in deps) + '\\n')\n"
+            )
+
+        self.hdr_path = os.path.join(self.repo, "src", "common.h")
+        self.src_path = os.path.join(self.repo, "src", "direct.c")
+        self.base_path = os.path.join(self.repo, "src", "session_base.c")
+        self.gen_script = os.path.join(self.repo, "tools", "overlay_gen.py")
+
+        with open(self.hdr_path, "wb") as f:
+            f.write(b"#define PROBE_TAG 1658\n")
+        with open(self.src_path, "wb") as f:
+            f.write(b"#include \"common.h\"\nint direct_fn(void) { return PROBE_TAG; }\n")
+        with open(self.base_path, "wb") as f:
+            f.write(b"int session_fn(void) { return 1; }\n")
+        with open(self.gen_script, "w", encoding="utf-8", newline="\n") as f:
+            f.write(
+                "import sys\n"
+                "src = open(sys.argv[1], 'rb').read()\n"
+                "with open(sys.argv[2], 'wb') as out:\n"
+                "    out.write(b'/* generated overlay */\\n' + src.replace(b'return 1;', b'return 2;'))\n"
+            )
+
+        subprocess.run(
+            ["git", "-C", self.repo, "add", "src/common.h", "src/direct.c", "src/session_base.c", "tools/overlay_gen.py"],
+            check=True,
+        )
+        subprocess.run(
+            ["git", "-C", self.repo, "commit", "-m", "t1658 fixture"],
+            check=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+        )
+        self.commit = subprocess.check_output(["git", "-C", self.repo, "rev-parse", "HEAD"], text=True).strip()
+
+    def _compile_direct(self, name="direct.o"):
+        obj = os.path.join(self.build_dir, name)
+        dep = os.path.join(self.build_dir, name + ".d")
+        rec = os.path.join(self.build_dir, name + ".receipt.json")
+        receipt, rc, _, stderr = self._cwr.compile_with_receipt(
+            object_path=obj,
+            object_name=name,
+            receipt_path=rec,
+            command=[sys.executable, self.compiler_stub, "-I", os.path.join(self.repo, "src"), "-MF", dep, "-c", self.src_path, "-o", obj],
+            source_repo=self.repo,
+            source_commit=self.commit,
+            sources=[("src/direct.c", self.src_path)],
+            depfile=dep,
+            depfile_repo_root=self.repo,
+        )
+        self.assertEqual(rc, 0, stderr)
+        return obj, rec, receipt
+
+    def _compile_transformed(self, name="overlay.o"):
+        gen_out = os.path.join(self.build_dir, "overlay_session.c")
+        obj = os.path.join(self.build_dir, name)
+        rec = os.path.join(self.build_dir, name + ".receipt.json")
+        tr_spec = {
+            "name": "overlay_gen",
+            "command": [sys.executable, self.gen_script, self.base_path, gen_out],
+            "script": {
+                "repo": self.repo,
+                "commit": self.commit,
+                "git_path": "tools/overlay_gen.py",
+                "local_path": self.gen_script,
+            },
+            "inputs": [{
+                "repo": self.repo,
+                "commit": self.commit,
+                "git_path": "src/session_base.c",
+                "local_path": self.base_path,
+            }],
+            "outputs": [gen_out],
+        }
+        receipt, rc, _, stderr = self._cwr.compile_with_receipt(
+            object_path=obj,
+            object_name=name,
+            receipt_path=rec,
+            command=[sys.executable, self.compiler_stub, "-c", gen_out, "-o", obj],
+            source_repo=self.repo,
+            source_commit=self.commit,
+            generated_sources=[gen_out],
+            transform_specs=[tr_spec],
+        )
+        self.assertEqual(rc, 0, stderr)
+        return obj, rec, receipt
+
+    def _write_manifest(self, data, filename="provenance-manifest.json"):
+        p = os.path.join(self.build_dir, filename)
+        with open(p, "w", encoding="utf-8") as f:
+            self._json.dump(data, f, indent=2)
+        return p
+
+    def _read_json(self, path):
+        with open(path, "r", encoding="utf-8-sig") as f:
+            return self._json.load(f)
+
+    def _read_bytes(self, path):
+        with open(path, "rb") as f:
+            return f.read()
+
+    def test_positive_direct_and_transformed_objects_pass(self):
+        obj1, rec1, r1 = self._compile_direct()
+        obj2, rec2, r2 = self._compile_transformed()
+        manifest = self._write_manifest({
+            "schema_version": "2.0",
+            "repo": self.repo,
+            "linked_objects": {
+                "direct.o": {"path": obj1, "selected_sha256": r1["object"]["sha256"]},
+                "overlay.o": {"path": obj2, "selected_sha256": r2["object"]["sha256"]},
+            },
+            "objects": {
+                "direct.o": {"kind": "new", "compile_receipt": rec1},
+                "overlay.o": {"kind": "new", "compile_receipt": rec2},
+            },
+        })
+        out_json = os.path.join(self.build_dir, "gate-pass.json")
+        rc = check_nro.main(["--provenance-manifest", manifest, "--json-out", out_json])
+        self.assertEqual(rc, 0)
+        rep = self._read_json(out_json)
+        self.assertEqual(rep["global_result"], "PASS")
+        pm = rep["provenance_manifest"]
+        self.assertEqual(pm["coverage"]["new_proven"], 2)
+        self.assertEqual(pm["missing_items"], [])
+        self.assertEqual(pm["objects"]["direct.o"]["source_blob_equality"], "PASS")
+        self.assertEqual(pm["objects"]["direct.o"]["source_object_linkage"], "PASS")
+        self.assertEqual(pm["objects"]["overlay.o"]["source_object_linkage"], "PASS")
+
+    def test_negative_altered_source_and_header_fail(self):
+        obj1, rec1, r1 = self._compile_direct()
+        manifest = self._write_manifest({
+            "schema_version": "2.0",
+            "repo": self.repo,
+            "linked_objects": {"direct.o": {"path": obj1, "selected_sha256": r1["object"]["sha256"]}},
+            "objects": {"direct.o": {"kind": "new", "compile_receipt": rec1}},
+        })
+        # Alter source 1 byte on disk -> FAIL
+        orig_src = self._read_bytes(self.src_path)
+        with open(self.src_path, "wb") as f:
+            f.write(orig_src + b" ")
+        self.assertEqual(check_nro.main(["--provenance-manifest", manifest]), 1)
+        with open(self.src_path, "wb") as f:
+            f.write(orig_src)
+
+        # Alter included header 1 byte on disk -> FAIL
+        orig_hdr = self._read_bytes(self.hdr_path)
+        with open(self.hdr_path, "wb") as f:
+            f.write(orig_hdr.replace(b"1658", b"9999"))
+        self.assertEqual(check_nro.main(["--provenance-manifest", manifest]), 1)
+        with open(self.hdr_path, "wb") as f:
+            f.write(orig_hdr)
+
+        # Mutated during compile (sha256_before != sha256_after, even if digest recomputed) -> FAIL
+        mut_rec = self._read_json(rec1)
+        mut_rec["sources"][0]["sha256_before"] = "0" * 64
+        mut_rec["receipt_digest_sha256"] = check_nro.compute_receipt_digest(mut_rec)
+        mut_path = os.path.join(self.build_dir, "mutated.receipt.json")
+        with open(mut_path, "w", encoding="utf-8") as f:
+            self._json.dump(mut_rec, f)
+        manifest_mut = self._write_manifest({
+            "schema_version": "2.0",
+            "repo": self.repo,
+            "linked_objects": {"direct.o": {"path": obj1, "selected_sha256": r1["object"]["sha256"]}},
+            "objects": {"direct.o": {"kind": "new", "compile_receipt": mut_path}},
+        }, "manifest-mut.json")
+        self.assertEqual(check_nro.main(["--provenance-manifest", manifest_mut]), 1)
+
+    def test_negative_stale_or_substituted_object_fails(self):
+        obj1, rec1, r1 = self._compile_direct()
+        # Case A: Linker selects a different (stale/substituted) object hash -> FAIL
+        manifest_sub = self._write_manifest({
+            "schema_version": "2.0",
+            "repo": self.repo,
+            "linked_objects": {"direct.o": {"path": obj1, "selected_sha256": "a" * 64}},
+            "objects": {"direct.o": {"kind": "new", "compile_receipt": rec1}},
+        }, "manifest-sub.json")
+        self.assertEqual(check_nro.main(["--provenance-manifest", manifest_sub]), 1)
+
+        # Case B: Object on disk overwritten after compile -> FAIL
+        manifest_disk = self._write_manifest({
+            "schema_version": "2.0",
+            "repo": self.repo,
+            "linked_objects": {"direct.o": {"path": obj1, "selected_sha256": r1["object"]["sha256"]}},
+            "objects": {"direct.o": {"kind": "new", "compile_receipt": rec1}},
+        }, "manifest-disk.json")
+        with open(obj1, "wb") as f:
+            f.write(b"STALE_OBJECT_BYTES")
+        self.assertEqual(check_nro.main(["--provenance-manifest", manifest_disk]), 1)
+
+    def test_negative_inherited_object_and_incomplete_coverage_block_global_pass(self):
+        obj1, rec1, r1 = self._compile_direct()
+        inherited_obj = os.path.join(self.build_dir, "lift_session.o")
+        with open(inherited_obj, "wb") as f:
+            f.write(b"INHERITED_PREBUILT_OBJECT")
+        inh_sha = check_nro._sha256_file(inherited_obj)
+
+        manifest = self._write_manifest({
+            "schema_version": "2.0",
+            "repo": self.repo,
+            "linked_objects": {
+                "direct.o": {"path": obj1, "selected_sha256": r1["object"]["sha256"]},
+                "lift_session.o": {"path": inherited_obj, "selected_sha256": inh_sha},
+                "uncovered.o": {"path": inherited_obj, "selected_sha256": inh_sha},
+            },
+            "objects": {
+                "direct.o": {"kind": "new", "compile_receipt": rec1},
+                "lift_session.o": {
+                    "kind": "inherited",
+                    "expected_sha256": inh_sha,
+                    "historical_sources": [{
+                        "origin": "git",
+                        "repo": self.repo,
+                        "commit": self.commit,
+                        "git_path": "src/session_base.c",
+                        "git_blob_sha256": check_nro._sha256_file(self.base_path),
+                        "local_path": self.base_path,
+                        "sha256_before": check_nro._sha256_file(self.base_path),
+                        "sha256_after": check_nro._sha256_file(self.base_path),
+                    }],
+                },
+            },
+        }, "manifest-incomplete.json")
+
+        findings, rep = check_nro.check_object_provenance(manifest)
+        self.assertEqual(rep["global_verdict"], "FAIL")
+        self.assertEqual(rep["objects"]["lift_session.o"]["source_blob_equality"], "PASS")
+        self.assertEqual(rep["objects"]["lift_session.o"]["source_object_linkage"], "NOT_PROVEN")
+        self.assertEqual(rep["objects"]["uncovered.o"]["kind"], "uncovered")
+        missing_objs = {m["object"] for m in rep["missing_items"]}
+        self.assertIn("lift_session.o", missing_objs)
+        self.assertIn("uncovered.o", missing_objs)
+        self.assertEqual(check_nro.main(["--provenance-manifest", manifest]), 1)
+
+    def test_negative_incomplete_receipt_fails(self):
+        obj1, rec1, r1 = self._compile_direct()
+        # Drop toolchain.compiler_sha256 and drop depfile header from headers
+        inc = self._read_json(rec1)
+        inc["toolchain"].pop("compiler_sha256", None)
+        inc["headers"] = []
+        inc["receipt_digest_sha256"] = check_nro.compute_receipt_digest(inc)
+        inc_path = os.path.join(self.build_dir, "incomplete.receipt.json")
+        with open(inc_path, "w", encoding="utf-8") as f:
+            self._json.dump(inc, f)
+        manifest = self._write_manifest({
+            "schema_version": "2.0",
+            "repo": self.repo,
+            "linked_objects": {"direct.o": {"path": obj1, "selected_sha256": r1["object"]["sha256"]}},
+            "objects": {"direct.o": {"kind": "new", "compile_receipt": inc_path}},
+        }, "manifest-inc.json")
+        _, rep = check_nro.check_object_provenance(manifest)
+        self.assertEqual(rep["global_verdict"], "FAIL")
+        details = " ".join(m["detail"] for m in rep["missing_items"])
+        self.assertIn("compiler_sha256", details)
+        self.assertIn("depfile header omitted", details)
+
+    def test_negative_omitted_transformation_fails(self):
+        obj2, rec2, r2 = self._compile_transformed()
+        omit = self._read_json(rec2)
+        omit["transformations"] = []
+        omit["receipt_digest_sha256"] = check_nro.compute_receipt_digest(omit)
+        omit_path = os.path.join(self.build_dir, "omit-tr.receipt.json")
+        with open(omit_path, "w", encoding="utf-8") as f:
+            self._json.dump(omit, f)
+        manifest = self._write_manifest({
+            "schema_version": "2.0",
+            "repo": self.repo,
+            "linked_objects": {"overlay.o": {"path": obj2, "selected_sha256": r2["object"]["sha256"]}},
+            "objects": {"overlay.o": {"kind": "new", "compile_receipt": omit_path}},
+        }, "manifest-omit-tr.json")
+        _, rep = check_nro.check_object_provenance(manifest)
+        self.assertEqual(rep["global_verdict"], "FAIL")
+        details = " ".join(m["detail"] for m in rep["missing_items"])
+        self.assertIn("omitted transformation", details)
+
+    def test_negative_manual_hash_list_and_hand_edited_receipt_fail(self):
+        # 1. Plain v1 hash list rejected by hardened gate
+        v1_manifest = self._write_manifest({
+            "repo": self.repo,
+            "commit": self.commit,
+            "files": {"src/direct.c": self.src_path},
+        }, "v1-hash-list.json")
+        self.assertEqual(check_nro.main(["--provenance-manifest", v1_manifest]), 1)
+
+        # 2. Hand-edited hash inside compile receipt (digest mismatch)
+        obj1, rec1, r1 = self._compile_direct()
+        edited = self._read_json(rec1)
+        edited["object"]["size_bytes"] += 1
+        edited_path = os.path.join(self.build_dir, "hand-edited.receipt.json")
+        with open(edited_path, "w", encoding="utf-8") as f:
+            self._json.dump(edited, f)
+        m_edit = self._write_manifest({
+            "schema_version": "2.0",
+            "repo": self.repo,
+            "linked_objects": {"direct.o": {"path": obj1, "selected_sha256": r1["object"]["sha256"]}},
+            "objects": {"direct.o": {"kind": "new", "compile_receipt": edited_path}},
+        }, "manifest-hand-edit.json")
+        _, rep_edit = check_nro.check_object_provenance(m_edit)
+        self.assertEqual(rep_edit["global_verdict"], "FAIL")
+        self.assertIn("receipt_digest_sha256 mismatch", " ".join(m["detail"] for m in rep_edit["missing_items"]))
+
+        # 3. producer_kind="manual" rejected even with recomputed digest
+        manual = self._read_json(rec1)
+        manual["producer_kind"] = "manual"
+        manual["receipt_digest_sha256"] = check_nro.compute_receipt_digest(manual)
+        manual_path = os.path.join(self.build_dir, "manual.receipt.json")
+        with open(manual_path, "w", encoding="utf-8") as f:
+            self._json.dump(manual, f)
+        m_man = self._write_manifest({
+            "schema_version": "2.0",
+            "repo": self.repo,
+            "linked_objects": {"direct.o": {"path": obj1, "selected_sha256": r1["object"]["sha256"]}},
+            "objects": {"direct.o": {"kind": "new", "compile_receipt": manual_path}},
+        }, "manifest-manual.json")
+        _, rep_man = check_nro.check_object_provenance(m_man)
+        self.assertEqual(rep_man["global_verdict"], "FAIL")
+        self.assertIn("not compile-generated", " ".join(m["detail"] for m in rep_man["missing_items"]))
+
+    def test_historical_effective_sources_never_declares_pass(self):
+        hist_path = os.path.join(self.build_dir, "effective-sources.json")
+        with open(hist_path, "w", encoding="utf-8") as f:
+            self._json.dump({
+                "task": "T1653",
+                "status": "RECOVERED_WITH_HISTORICAL_COMMAND_AND_OBJECT_CHAIN_NO_REBUILD",
+                "objects": {
+                    "lift_session.o": {
+                        "object_sha256": "13c0664ecd48b1286894a2891a0d19f8b3595759dcaef0b6c2629f290ba0c770",
+                        "source_sha256": "9419cf4d73573e94b93a724f9146992612f9696c8fe23d9bd4019dbf911031ec",
+                        "producer_commit": "7b03bfb361cdf2e60a0d4323da28db232cdb5483",
+                        "generator_replay_byte_match": True,
+                    },
+                    "guest_context.o": {
+                        "object_sha256": "bfdd59d76a2028f22366e99b052808ad56b936b96d40628b10c5c685452480f1",
+                        "source_sha256": "c4e3ef320962f435fc2cfbeada3fdf5f78c0d874c32a2baabf49342867713c8c",
+                        "producer_commit": "7b03bfb361cdf2e60a0d4323da28db232cdb5483",
+                        "generator_replay_byte_match": True,
+                    },
+                },
+            }, f)
+        out_json = os.path.join(self.build_dir, "hist-eval.json")
+        rc = check_nro.main(["--historical-effective-sources", hist_path, "--json-out", out_json])
+        self.assertEqual(rc, 1)
+        rep = self._read_json(out_json)
+        self.assertEqual(rep["global_result"], "FAIL")
+        he = rep["historical_evaluation"]
+        self.assertEqual(he["global_verdict"], "FAIL")
+        self.assertEqual(he["verdict_reason"], "HISTORICAL_LINKAGE_NOT_PROVEN")
+        self.assertEqual(he["objects"]["lift_session.o"]["source_object_linkage"], "NOT_PROVEN")
+        self.assertEqual(he["objects"]["guest_context.o"]["source_object_linkage"], "NOT_PROVEN")
+        self.assertEqual({m["object"] for m in he["missing_items"]}, {"lift_session.o", "guest_context.o"})
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

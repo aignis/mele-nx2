@@ -1012,6 +1012,729 @@ def check_source_provenance(repo, commit, source_maps):
     return findings
 
 
+# --- Hardened source->object provenance gate (T1658) -------------------------
+
+SHA256_HEX_RE = re.compile(r"^[0-9a-f]{64}$")
+RECEIPT_SCHEMA_VERSION = "2.0"
+REQUIRED_PRODUCER_KIND = "compile_wrapper"
+
+
+def _is_sha256_hex(val):
+    return isinstance(val, str) and bool(SHA256_HEX_RE.match(val))
+
+
+def compute_receipt_digest(receipt):
+    """Canonical SHA256 over receipt fields excluding receipt_digest_sha256."""
+    body = {k: v for k, v in receipt.items() if k != "receipt_digest_sha256"}
+    canonical = json.dumps(body, sort_keys=True, separators=(",", ":"), ensure_ascii=True).encode("utf-8")
+    return _sha256_bytes(canonical)
+
+
+def _git_resolve_and_blob(repo, commit, git_path, cache):
+    """Resolve commit and fetch exact Git blob OID and SHA256 (cached)."""
+    c_key = ("commit", repo, commit)
+    if c_key not in cache:
+        rev_proc = subprocess.run(
+            ["git", "-C", repo, "rev-parse", "--verify", "%s^{commit}" % commit],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+        )
+        if rev_proc.returncode != 0:
+            cache[c_key] = (None, (rev_proc.stderr or rev_proc.stdout).strip())
+        else:
+            cache[c_key] = (rev_proc.stdout.strip(), None)
+    resolved, err = cache[c_key]
+    if err is not None:
+        return None, None, None, "cannot resolve commit %r in %s: %s" % (commit, repo, err)
+
+    b_key = ("blob", repo, resolved, git_path)
+    if b_key not in cache:
+        oid_proc = subprocess.run(
+            ["git", "-C", repo, "rev-parse", "--verify", "%s:%s" % (resolved, git_path)],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+        )
+        if oid_proc.returncode != 0:
+            cache[b_key] = (None, None, "missing blob %s in %s (%s)" % (git_path, resolved[:12], (oid_proc.stderr or oid_proc.stdout).strip()))
+        else:
+            blob_proc = subprocess.run(
+                ["git", "-C", repo, "show", "%s:%s" % (resolved, git_path)],
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+            )
+            if blob_proc.returncode != 0:
+                cache[b_key] = (None, None, "failed reading blob %s in %s" % (git_path, resolved[:12]))
+            else:
+                cache[b_key] = (oid_proc.stdout.strip(), _sha256_bytes(blob_proc.stdout), None)
+    git_oid, blob_sha, b_err = cache[b_key]
+    if b_err is not None:
+        return resolved, None, None, b_err
+    return resolved, git_oid, blob_sha, None
+
+
+def _norm_path(path):
+    return os.path.normcase(os.path.abspath(path))
+
+
+def _verify_file_entry(entry, role, default_repo, git_cache, require_disk=True):
+    """Validate one source/header/script/input entry from a compile receipt.
+
+    Returns (blob_ok, errors).
+    """
+    errors = []
+    if not isinstance(entry, dict):
+        return False, ["%s: entry must be an object" % role]
+
+    origin = entry.get("origin")
+    lp = entry.get("local_path")
+    sha_before = entry.get("sha256_before")
+    sha_after = entry.get("sha256_after")
+
+    if not isinstance(lp, str) or not lp.strip():
+        errors.append("%s: missing local_path" % role)
+    if not _is_sha256_hex(sha_before):
+        errors.append("%s (%s): missing or invalid sha256_before" % (role, lp or "?"))
+    if not _is_sha256_hex(sha_after):
+        errors.append("%s (%s): missing or invalid sha256_after" % (role, lp or "?"))
+    if _is_sha256_hex(sha_before) and _is_sha256_hex(sha_after) and sha_before != sha_after:
+        errors.append(
+            "%s (%s): file mutated during compilation (before=%s != after=%s)"
+            % (role, lp or "?", sha_before[:12], sha_after[:12])
+        )
+
+    if require_disk and isinstance(lp, str) and lp.strip():
+        if not os.path.isfile(lp):
+            errors.append("%s (%s): local file missing on disk" % (role, lp))
+        elif _is_sha256_hex(sha_after):
+            disk_sha = _sha256_file(lp)
+            if disk_sha != sha_after:
+                errors.append(
+                    "%s (%s): altered on disk vs receipt (disk=%s != receipt=%s)"
+                    % (role, lp, disk_sha[:12], sha_after[:12])
+                )
+
+    blob_ok = True
+    if origin == "git":
+        repo = entry.get("repo") or default_repo
+        commit = entry.get("commit")
+        gp = entry.get("git_path")
+        rec_blob_sha = entry.get("git_blob_sha256")
+        if not repo or not commit or not gp or not _is_sha256_hex(rec_blob_sha):
+            blob_ok = False
+            errors.append("%s (%s): incomplete git blob metadata (repo/commit/git_path/git_blob_sha256)" % (role, lp or gp or "?"))
+        else:
+            gp_norm = gp.strip().replace("\\", "/")
+            _, _, live_blob_sha, g_err = _git_resolve_and_blob(repo, commit, gp_norm, git_cache)
+            if g_err is not None:
+                blob_ok = False
+                errors.append("%s (%s): %s" % (role, gp_norm, g_err))
+            else:
+                if live_blob_sha != rec_blob_sha:
+                    blob_ok = False
+                    errors.append(
+                        "%s (%s): receipt git_blob_sha256 (%s) != live Git blob (%s)"
+                        % (role, gp_norm, rec_blob_sha[:12], live_blob_sha[:12])
+                    )
+                if _is_sha256_hex(sha_before) and live_blob_sha != sha_before:
+                    blob_ok = False
+                    errors.append(
+                        "%s (%s): compiled source sha256_before (%s) != Git blob (%s)"
+                        % (role, gp_norm, sha_before[:12], live_blob_sha[:12])
+                    )
+                if _is_sha256_hex(sha_after) and live_blob_sha != sha_after:
+                    blob_ok = False
+                    errors.append(
+                        "%s (%s): compiled source sha256_after (%s) != Git blob (%s)"
+                        % (role, gp_norm, sha_after[:12], live_blob_sha[:12])
+                    )
+    elif origin not in ("generated", "local"):
+        blob_ok = False
+        errors.append("%s (%s): invalid origin %r (expected 'git' or 'generated')" % (role, lp or "?", origin))
+
+    return (blob_ok and not errors), errors
+
+
+def verify_compile_receipt(
+    receipt_path,
+    *,
+    expected_object_name=None,
+    selected_object_sha256=None,
+    selected_object_path=None,
+    default_repo=None,
+    require_disk_sources=True,
+    git_cache=None,
+):
+    """Validate a compile-generated provenance receipt for a newly compiled object.
+
+    Distinguishes source<->blob equality from source->object linkage.
+    Returns (findings, object_report).
+    """
+    if git_cache is None:
+        git_cache = {}
+    findings = []
+    errors = []
+    blob_errors = []
+    linkage_errors = []
+
+    obj_label = expected_object_name or os.path.basename(receipt_path)
+    if not os.path.isfile(receipt_path):
+        msg = "%s: compile receipt missing (%s)" % (obj_label, receipt_path)
+        findings.append(_fail("object-linkage", msg))
+        return findings, {
+            "object": obj_label,
+            "kind": "new",
+            "source_blob_equality": "FAIL",
+            "source_object_linkage": "FAIL",
+            "missing": [msg],
+        }
+
+    try:
+        with open(receipt_path, "r", encoding="utf-8-sig") as f:
+            receipt = json.load(f)
+    except (OSError, json.JSONDecodeError) as exc:
+        msg = "%s: cannot parse compile receipt %s (%s)" % (obj_label, receipt_path, exc)
+        findings.append(_fail("object-linkage", msg))
+        return findings, {
+            "object": obj_label,
+            "kind": "new",
+            "source_blob_equality": "FAIL",
+            "source_object_linkage": "FAIL",
+            "missing": [msg],
+        }
+
+    if not isinstance(receipt, dict):
+        msg = "%s: compile receipt root must be a JSON object" % obj_label
+        findings.append(_fail("object-linkage", msg))
+        return findings, {
+            "object": obj_label,
+            "kind": "new",
+            "source_blob_equality": "FAIL",
+            "source_object_linkage": "FAIL",
+            "missing": [msg],
+        }
+
+    # 1. Producer & receipt integrity (reject manual hash lists and hand edits).
+    if receipt.get("schema_version") != RECEIPT_SCHEMA_VERSION:
+        linkage_errors.append(
+            "%s: unsupported or missing schema_version %r (expected %r)"
+            % (obj_label, receipt.get("schema_version"), RECEIPT_SCHEMA_VERSION)
+        )
+    if receipt.get("producer_kind") != REQUIRED_PRODUCER_KIND:
+        linkage_errors.append(
+            "%s: receipt producer_kind=%r is not compile-generated (expected %r; manual hash lists are rejected)"
+            % (obj_label, receipt.get("producer_kind"), REQUIRED_PRODUCER_KIND)
+        )
+    rec_digest = receipt.get("receipt_digest_sha256")
+    if not _is_sha256_hex(rec_digest):
+        linkage_errors.append("%s: missing or invalid receipt_digest_sha256" % obj_label)
+    else:
+        calc_digest = compute_receipt_digest(receipt)
+        if calc_digest != rec_digest:
+            linkage_errors.append(
+                "%s: receipt_digest_sha256 mismatch (receipt tampered/manually edited: recorded=%s != computed=%s)"
+                % (obj_label, rec_digest[:12], calc_digest[:12])
+            )
+
+    # 2. Execution timestamps, command and toolchain.
+    started_utc = receipt.get("started_utc")
+    finished_utc = receipt.get("finished_utc")
+    if not isinstance(started_utc, str) or not isinstance(finished_utc, str) or not started_utc or not finished_utc:
+        linkage_errors.append("%s: missing started_utc/finished_utc in compile receipt" % obj_label)
+    elif finished_utc < started_utc:
+        linkage_errors.append("%s: finished_utc (%s) precedes started_utc (%s)" % (obj_label, finished_utc, started_utc))
+
+    if receipt.get("compile_returncode") != 0:
+        linkage_errors.append("%s: compile_returncode=%r (must be 0)" % (obj_label, receipt.get("compile_returncode")))
+
+    cmd = receipt.get("command")
+    if not isinstance(cmd, list) or not cmd or not all(isinstance(x, str) and x for x in cmd):
+        linkage_errors.append("%s: missing or invalid compile command argv" % obj_label)
+    else:
+        if "-c" not in cmd or "-o" not in cmd:
+            linkage_errors.append("%s: compile command must include '-c' and '-o'" % obj_label)
+
+    tc = receipt.get("toolchain")
+    if not isinstance(tc, dict):
+        linkage_errors.append("%s: missing toolchain metadata" % obj_label)
+    else:
+        for req_k in ("compiler_path", "compiler_version"):
+            if not isinstance(tc.get(req_k), str) or not tc.get(req_k).strip():
+                linkage_errors.append("%s: missing toolchain.%s" % (obj_label, req_k))
+        if not _is_sha256_hex(tc.get("compiler_sha256")):
+            linkage_errors.append("%s: missing or invalid toolchain.compiler_sha256" % obj_label)
+
+    # 3. Transformations / generators.
+    transforms = receipt.get("transformations")
+    transform_outputs = {}  # norm_path -> sha256_after
+    if not isinstance(transforms, list):
+        linkage_errors.append("%s: missing 'transformations' list (use [] if none)" % obj_label)
+        transforms = []
+    for idx, tr in enumerate(transforms):
+        t_role = "%s:transform[%d]" % (obj_label, idx)
+        if not isinstance(tr, dict):
+            linkage_errors.append("%s must be an object" % t_role)
+            continue
+        if tr.get("returncode") != 0:
+            linkage_errors.append("%s: returncode=%r (must be 0)" % (t_role, tr.get("returncode")))
+        t_cmd = tr.get("command")
+        if not isinstance(t_cmd, list) or not t_cmd:
+            linkage_errors.append("%s: missing command" % t_role)
+        s_ok, s_errs = _verify_file_entry(tr.get("script"), t_role + ".script", default_repo, git_cache, require_disk=require_disk_sources)
+        if not s_ok:
+            blob_errors.extend(s_errs)
+            linkage_errors.extend(s_errs)
+        t_inputs = tr.get("inputs")
+        if not isinstance(t_inputs, list) or not t_inputs:
+            linkage_errors.append("%s: missing non-empty inputs list" % t_role)
+        else:
+            for i_idx, inp in enumerate(t_inputs):
+                i_ok, i_errs = _verify_file_entry(inp, "%s.input[%d]" % (t_role, i_idx), default_repo, git_cache, require_disk=require_disk_sources)
+                if not i_ok:
+                    blob_errors.extend(i_errs)
+                    linkage_errors.extend(i_errs)
+        t_outputs = tr.get("outputs")
+        if not isinstance(t_outputs, list) or not t_outputs:
+            linkage_errors.append("%s: missing non-empty outputs list" % t_role)
+        else:
+            for o_idx, out_rec in enumerate(t_outputs):
+                if not isinstance(out_rec, dict) or not out_rec.get("local_path") or not _is_sha256_hex(out_rec.get("sha256_after")):
+                    linkage_errors.append("%s.output[%d]: missing local_path or sha256_after" % (t_role, o_idx))
+                else:
+                    transform_outputs[_norm_path(out_rec["local_path"])] = out_rec["sha256_after"]
+
+    # 4. Sources and headers (and depfile closure).
+    sources = receipt.get("sources")
+    if not isinstance(sources, list) or not sources:
+        blob_errors.append("%s: missing non-empty sources list" % obj_label)
+        linkage_errors.append("%s: missing non-empty sources list" % obj_label)
+        sources = []
+
+    repo_roots = set()
+    for s_idx, src in enumerate(sources):
+        s_role = "%s:source[%d]" % (obj_label, s_idx)
+        s_ok, s_errs = _verify_file_entry(src, s_role, default_repo, git_cache, require_disk=require_disk_sources)
+        if not s_ok:
+            blob_errors.extend(s_errs)
+            linkage_errors.extend(s_errs)
+        if isinstance(src, dict):
+            if src.get("repo"):
+                repo_roots.add(_norm_path(src["repo"]))
+            origin = src.get("origin")
+            requires_tr = bool(src.get("requires_transformation")) or (origin == "generated")
+            if requires_tr:
+                lp = src.get("local_path")
+                expected_tr_sha = transform_outputs.get(_norm_path(lp)) if isinstance(lp, str) and lp else None
+                if expected_tr_sha is None:
+                    linkage_errors.append(
+                        "%s: omitted transformation for generated source %s" % (s_role, lp or "?")
+                    )
+                elif _is_sha256_hex(src.get("sha256_before")) and expected_tr_sha != src.get("sha256_before"):
+                    linkage_errors.append(
+                        "%s: generated source sha256_before (%s) != transformation output sha256 (%s)"
+                        % (s_role, src.get("sha256_before")[:12], expected_tr_sha[:12])
+                    )
+
+    headers = receipt.get("headers")
+    if not isinstance(headers, list):
+        linkage_errors.append("%s: missing 'headers' list (use [] if none)" % obj_label)
+        headers = []
+    recorded_header_paths = set()
+    for h_idx, hdr in enumerate(headers):
+        h_role = "%s:header[%d]" % (obj_label, h_idx)
+        h_ok, h_errs = _verify_file_entry(hdr, h_role, default_repo, git_cache, require_disk=require_disk_sources)
+        if not h_ok:
+            blob_errors.extend(h_errs)
+            linkage_errors.extend(h_errs)
+        if isinstance(hdr, dict) and isinstance(hdr.get("local_path"), str) and hdr["local_path"].strip():
+            recorded_header_paths.add(_norm_path(hdr["local_path"]))
+            if hdr.get("repo"):
+                repo_roots.add(_norm_path(hdr["repo"]))
+
+    if default_repo:
+        repo_roots.add(_norm_path(default_repo))
+
+    depfile = receipt.get("depfile")
+    if isinstance(depfile, dict):
+        dep_path = depfile.get("path")
+        dep_sha = depfile.get("sha256")
+        if require_disk_sources and isinstance(dep_path, str) and os.path.isfile(dep_path) and _is_sha256_hex(dep_sha):
+            if _sha256_file(dep_path) != dep_sha:
+                linkage_errors.append("%s: depfile %s altered on disk vs receipt" % (obj_label, dep_path))
+        for raw_h in depfile.get("headers_discovered") or []:
+            nh = _norm_path(raw_h)
+            in_repo = any(nh.startswith(r + os.sep) for r in repo_roots)
+            if in_repo and nh not in recorded_header_paths:
+                linkage_errors.append("%s: depfile header omitted from receipt headers: %s" % (obj_label, raw_h))
+
+    # 5. Output object binding & link selection check.
+    obj_rec = receipt.get("object")
+    if not isinstance(obj_rec, dict):
+        linkage_errors.append("%s: missing 'object' section in compile receipt" % obj_label)
+        rec_obj_sha = None
+        rec_obj_path = None
+    else:
+        rec_obj_sha = obj_rec.get("sha256")
+        rec_obj_path = obj_rec.get("path")
+        if not _is_sha256_hex(rec_obj_sha):
+            linkage_errors.append("%s: missing or invalid object.sha256 in compile receipt" % obj_label)
+        if not isinstance(rec_obj_path, str) or not rec_obj_path.strip():
+            linkage_errors.append("%s: missing object.path in compile receipt" % obj_label)
+        if not isinstance(obj_rec.get("size_bytes"), int) or obj_rec["size_bytes"] < 0:
+            linkage_errors.append("%s: missing or invalid object.size_bytes in compile receipt" % obj_label)
+
+    if selected_object_sha256 is not None:
+        if not _is_sha256_hex(selected_object_sha256):
+            linkage_errors.append("%s: invalid link-selected object sha256 %r" % (obj_label, selected_object_sha256))
+        elif _is_sha256_hex(rec_obj_sha) and selected_object_sha256 != rec_obj_sha:
+            linkage_errors.append(
+                "%s: link-selected object sha256 (%s) != compile receipt object sha256 (%s) (stale or substituted object)"
+                % (obj_label, selected_object_sha256[:12], rec_obj_sha[:12])
+            )
+
+    disk_obj_path = selected_object_path or rec_obj_path
+    if disk_obj_path:
+        if not os.path.isfile(disk_obj_path):
+            linkage_errors.append("%s: compiled/selected object missing on disk (%s)" % (obj_label, disk_obj_path))
+        else:
+            live_obj_sha = _sha256_file(disk_obj_path)
+            if _is_sha256_hex(rec_obj_sha) and live_obj_sha != rec_obj_sha:
+                linkage_errors.append(
+                    "%s: object on disk (%s) != compile receipt object (%s) (stale or substituted object)"
+                    % (obj_label, live_obj_sha[:12], rec_obj_sha[:12])
+                )
+            if _is_sha256_hex(selected_object_sha256) and live_obj_sha != selected_object_sha256:
+                linkage_errors.append(
+                    "%s: object on disk (%s) != link-selected object sha256 (%s)"
+                    % (obj_label, live_obj_sha[:12], selected_object_sha256[:12])
+                )
+
+    blob_verdict = "PASS" if not blob_errors else "FAIL"
+    linkage_verdict = "PASS" if (not linkage_errors and not blob_errors) else "FAIL"
+
+    if blob_verdict == "PASS":
+        findings.append(_pass("source-blob", "%s: all sources/headers/transforms match declared Git blobs" % obj_label))
+    else:
+        for e in blob_errors:
+            findings.append(_fail("source-blob", e))
+
+    if linkage_verdict == "PASS":
+        findings.append(_pass(
+            "object-linkage",
+            "%s: compile-generated receipt verified (object_sha256=%s, receipt_digest=%s)"
+            % (obj_label, rec_obj_sha[:12], rec_digest[:12]),
+        ))
+    else:
+        seen = set(blob_errors)
+        for e in linkage_errors:
+            if e not in seen:
+                findings.append(_fail("object-linkage", e))
+                seen.add(e)
+
+    all_missing = list(dict.fromkeys(blob_errors + linkage_errors))
+    return findings, {
+        "object": obj_label,
+        "kind": "new",
+        "receipt_path": receipt_path,
+        "object_sha256": rec_obj_sha,
+        "selected_object_sha256": selected_object_sha256 or rec_obj_sha,
+        "source_blob_equality": blob_verdict,
+        "source_object_linkage": linkage_verdict,
+        "missing": all_missing,
+    }
+
+
+def check_object_provenance(manifest_path, default_repo=None, require_disk_sources=True):
+    """Hardened link-wide source->object provenance gate (T1658).
+
+    Distinguishes source<->blob equality from source->object linkage.
+    Inherited hash-only objects never credit source->object linkage.
+    Incomplete coverage prevents global PASS and enumerates every missing item.
+    Returns (findings, report_dict).
+    """
+    findings = []
+    missing_items = []
+    git_cache = {}
+
+    try:
+        with open(manifest_path, "r", encoding="utf-8-sig") as f:
+            manifest = json.load(f)
+    except (OSError, json.JSONDecodeError) as exc:
+        msg = "%s: cannot load provenance manifest (%s)" % (manifest_path, exc)
+        findings.append(_fail("provenance-gate", msg))
+        return findings, {"global_verdict": "FAIL", "missing_items": [msg], "objects": {}}
+
+    if not isinstance(manifest, dict):
+        msg = "%s: provenance manifest root must be a JSON object" % manifest_path
+        findings.append(_fail("provenance-gate", msg))
+        return findings, {"global_verdict": "FAIL", "missing_items": [msg], "objects": {}}
+
+    # Reject plain v1 hash lists ("files": {...}) that lack compile-generated receipts.
+    if "files" in manifest and "linked_objects" not in manifest:
+        msg = "%s: plain source/hash list ('files') does not prove source->object linkage; compile-generated receipts and linked_objects are required" % manifest_path
+        findings.append(_fail("provenance-gate", msg))
+        return findings, {"global_verdict": "FAIL", "missing_items": [msg], "objects": {}}
+
+    linked_objects = manifest.get("linked_objects")
+    objects_spec = manifest.get("objects")
+    repo = default_repo or manifest.get("repo")
+
+    if not isinstance(linked_objects, dict) or not linked_objects:
+        msg = "%s: manifest must contain non-empty 'linked_objects' mapping every object selected at link time" % manifest_path
+        findings.append(_fail("provenance-gate", msg))
+        return findings, {"global_verdict": "FAIL", "missing_items": [msg], "objects": {}}
+    if not isinstance(objects_spec, dict):
+        msg = "%s: manifest must contain 'objects' provenance entries" % manifest_path
+        findings.append(_fail("provenance-gate", msg))
+        return findings, {"global_verdict": "FAIL", "missing_items": [msg], "objects": {}}
+
+    manifest_dir = os.path.dirname(os.path.abspath(manifest_path))
+    obj_reports = {}
+    counts = {
+        "total_linked": len(linked_objects),
+        "new_proven": 0,
+        "new_failed": 0,
+        "inherited_hash_only": 0,
+        "uncovered": 0,
+    }
+
+    for obj_name in sorted(linked_objects.keys()):
+        link_entry = linked_objects[obj_name]
+        if not isinstance(link_entry, dict):
+            msg = "%s: linked_objects entry must be an object with selected_sha256" % obj_name
+            findings.append(_fail("coverage", msg))
+            missing_items.append({"object": obj_name, "reason": "invalid_linked_object_entry", "detail": msg})
+            counts["uncovered"] += 1
+            continue
+
+        sel_sha = link_entry.get("selected_sha256")
+        sel_path = link_entry.get("path")
+        if sel_path and not os.path.isabs(sel_path):
+            sel_path = os.path.join(manifest_dir, sel_path)
+
+        spec = objects_spec.get(obj_name)
+        if not isinstance(spec, dict):
+            msg = "%s: linked object has no provenance entry (incomplete coverage)" % obj_name
+            findings.append(_fail("coverage", msg))
+            missing_items.append({"object": obj_name, "reason": "uncovered_linked_object", "detail": msg})
+            obj_reports[obj_name] = {
+                "object": obj_name,
+                "kind": "uncovered",
+                "source_blob_equality": "NOT_CHECKED",
+                "source_object_linkage": "NOT_PROVEN",
+                "missing": [msg],
+            }
+            counts["uncovered"] += 1
+            continue
+
+        kind = spec.get("kind")
+        if kind == "new":
+            rec_path = spec.get("compile_receipt")
+            if not isinstance(rec_path, str) or not rec_path.strip():
+                msg = "%s: new object missing compile_receipt path" % obj_name
+                findings.append(_fail("object-linkage", msg))
+                missing_items.append({"object": obj_name, "reason": "missing_compile_receipt", "detail": msg})
+                obj_reports[obj_name] = {
+                    "object": obj_name,
+                    "kind": "new",
+                    "source_blob_equality": "FAIL",
+                    "source_object_linkage": "FAIL",
+                    "missing": [msg],
+                }
+                counts["new_failed"] += 1
+                continue
+            if not os.path.isabs(rec_path):
+                rec_path = os.path.join(manifest_dir, rec_path)
+            sub_findings, sub_rep = verify_compile_receipt(
+                rec_path,
+                expected_object_name=obj_name,
+                selected_object_sha256=sel_sha,
+                selected_object_path=sel_path,
+                default_repo=repo,
+                require_disk_sources=require_disk_sources,
+                git_cache=git_cache,
+            )
+            findings.extend(sub_findings)
+            obj_reports[obj_name] = sub_rep
+            if sub_rep["source_blob_equality"] == "PASS" and sub_rep["source_object_linkage"] == "PASS":
+                counts["new_proven"] += 1
+            else:
+                counts["new_failed"] += 1
+                for m in sub_rep.get("missing", []):
+                    missing_items.append({"object": obj_name, "reason": "compile_receipt_failed", "detail": m})
+
+        elif kind == "inherited":
+            exp_sha = spec.get("expected_sha256")
+            hash_preserved = _is_sha256_hex(sel_sha) and _is_sha256_hex(exp_sha) and (sel_sha == exp_sha)
+            if hash_preserved and sel_path and os.path.isfile(sel_path):
+                hash_preserved = (_sha256_file(sel_path) == sel_sha)
+
+            # Optional source<->blob check on recovered historical sources does NOT credit source->object linkage.
+            hist_blob_status = "NOT_CHECKED"
+            hist_sources = spec.get("historical_sources")
+            if isinstance(hist_sources, list) and hist_sources:
+                all_hist_ok = True
+                for hs_idx, hs in enumerate(hist_sources):
+                    ok, h_errs = _verify_file_entry(hs, "%s:historical_source[%d]" % (obj_name, hs_idx), repo, git_cache, require_disk=require_disk_sources)
+                    if not ok:
+                        all_hist_ok = False
+                        for he in h_errs:
+                            findings.append(_fail("source-blob", he))
+                hist_blob_status = "PASS" if all_hist_ok else "FAIL"
+                if all_hist_ok:
+                    findings.append(_pass("source-blob", "%s: historical source<->blob equality matched (does NOT prove source->object linkage)" % obj_name))
+
+            if hash_preserved:
+                findings.append(_pass("inherited-hash", "%s: inherited object hash preserved (%s)" % (obj_name, sel_sha[:12])))
+            else:
+                findings.append(_fail("inherited-hash", "%s: inherited object hash mismatch (selected=%r expected=%r)" % (obj_name, sel_sha, exp_sha)))
+
+            reason_msg = (
+                "%s: inherited object preserved by hash only; source->object linkage NOT_PROVEN "
+                "(compile-generated receipt missing; blocks global PASS)" % obj_name
+            )
+            findings.append(_fail("object-linkage", reason_msg))
+            missing_items.append({
+                "object": obj_name,
+                "reason": "inherited_hash_only_no_linkage",
+                "detail": reason_msg,
+            })
+            obj_reports[obj_name] = {
+                "object": obj_name,
+                "kind": "inherited",
+                "selected_object_sha256": sel_sha,
+                "expected_object_sha256": exp_sha,
+                "object_hash_preserved": "PASS" if hash_preserved else "FAIL",
+                "source_blob_equality": hist_blob_status,
+                "source_object_linkage": "NOT_PROVEN",
+                "missing": [reason_msg],
+            }
+            counts["inherited_hash_only"] += 1
+
+        else:
+            msg = "%s: invalid object kind %r (expected 'new' or 'inherited')" % (obj_name, kind)
+            findings.append(_fail("provenance-gate", msg))
+            missing_items.append({"object": obj_name, "reason": "invalid_kind", "detail": msg})
+            counts["uncovered"] += 1
+
+    global_pass = (
+        counts["total_linked"] > 0
+        and counts["new_proven"] == counts["total_linked"]
+        and counts["new_failed"] == 0
+        and counts["inherited_hash_only"] == 0
+        and counts["uncovered"] == 0
+        and not missing_items
+    )
+    if global_pass:
+        findings.append(_pass(
+            "coverage",
+            "100%% link coverage proven (%d/%d objects with compile-generated source->object linkage)"
+            % (counts["new_proven"], counts["total_linked"]),
+        ))
+    else:
+        findings.append(_fail(
+            "coverage",
+            "incomplete source->object linkage (%d/%d proven; new_failed=%d inherited_hash_only=%d uncovered=%d)"
+            % (counts["new_proven"], counts["total_linked"], counts["new_failed"], counts["inherited_hash_only"], counts["uncovered"]),
+        ))
+
+    report = {
+        "schema_version": RECEIPT_SCHEMA_VERSION,
+        "manifest_path": manifest_path,
+        "global_verdict": "PASS" if global_pass else "FAIL",
+        "coverage": counts,
+        "objects": obj_reports,
+        "missing_items": missing_items,
+    }
+    return findings, report
+
+
+def evaluate_historical_effective_sources(effective_sources_path):
+    """Evaluate a historical effective-sources.json without ever declaring PASS.
+
+    Distinguishes historical source/replay evidence from compile-generated
+    source->object linkage, enumerating every gap that blocks global PASS.
+    """
+    findings = []
+    missing_items = []
+    try:
+        with open(effective_sources_path, "r", encoding="utf-8-sig") as f:
+            data = json.load(f)
+    except (OSError, json.JSONDecodeError) as exc:
+        msg = "%s: cannot load historical effective-sources.json (%s)" % (effective_sources_path, exc)
+        findings.append(_fail("historical-eval", msg))
+        return findings, {"global_verdict": "FAIL", "status": "HISTORICAL_LOAD_ERROR", "missing_items": [msg]}
+
+    objs = data.get("objects")
+    if not isinstance(objs, dict) or not objs:
+        msg = "%s: no objects found in effective-sources.json" % effective_sources_path
+        findings.append(_fail("historical-eval", msg))
+        return findings, {"global_verdict": "FAIL", "status": "HISTORICAL_EMPTY", "missing_items": [msg]}
+
+    obj_reports = {}
+    for obj_name in sorted(objs.keys()):
+        entry = objs[obj_name]
+        obj_sha = entry.get("object_sha256")
+        src_sha = entry.get("source_sha256")
+        replay_ok = bool(entry.get("generator_replay_byte_match"))
+        gaps = [
+            "no compile-wrapper generated receipt (producer_kind=compile_wrapper) from original build",
+            "no before/after compilation SHA256 pair for sources and included headers",
+            "no toolchain binary SHA256/version fingerprint captured at compile time",
+            "no verified depfile header closure bound to Git commit blobs",
+            "no compile-time binding proving object_sha256 was produced by compile_command without rebuild",
+        ]
+        findings.append(_pass(
+            "historical-evidence",
+            "%s: historical snapshot/replay recorded (object_sha256=%s, source_sha256=%s, generator_replay_byte_match=%s)"
+            % (obj_name, (obj_sha or "?")[:12], (src_sha or "?")[:12], replay_ok),
+        ))
+        findings.append(_fail(
+            "object-linkage",
+            "%s: inherited historical object preserved by hash only; source->object linkage NOT_PROVEN (historical PASS forbidden)"
+            % obj_name,
+        ))
+        missing_items.append({
+            "object": obj_name,
+            "reason": "historical_inherited_object_no_compile_receipt",
+            "missing_proofs": gaps,
+        })
+        obj_reports[obj_name] = {
+            "object": obj_name,
+            "kind": "inherited",
+            "object_sha256": obj_sha,
+            "source_sha256": src_sha,
+            "producer_commit": entry.get("producer_commit"),
+            "generator_replay_byte_match": replay_ok,
+            "source_blob_equality": "HISTORICAL_REPLAY_ONLY" if replay_ok else "NOT_VERIFIED",
+            "source_object_linkage": "NOT_PROVEN",
+            "missing": gaps,
+        }
+
+    findings.append(_fail(
+        "coverage",
+        "historical evaluation cannot declare PASS: 0/%d objects have compile-generated source->object linkage" % len(objs),
+    ))
+    report = {
+        "schema_version": RECEIPT_SCHEMA_VERSION,
+        "input_path": effective_sources_path,
+        "historical_status": data.get("status"),
+        "global_verdict": "FAIL",
+        "verdict_reason": "HISTORICAL_LINKAGE_NOT_PROVEN",
+        "coverage": {
+            "total_linked": len(objs),
+            "new_proven": 0,
+            "new_failed": 0,
+            "inherited_hash_only": len(objs),
+            "uncovered": 0,
+        },
+        "objects": obj_reports,
+        "missing_items": missing_items,
+    }
+    return findings, report
+
+
 # --- CLI ---------------------------------------------------------------------
 
 def _sniff_kind(path):
@@ -1033,8 +1756,19 @@ def _sniff_kind(path):
     raise ValueError("%s: unrecognized file (expected .nro, .elf or .a)" % path)
 
 
+def _parse_link_selection(spec):
+    if "=" not in spec:
+        raise ValueError("invalid --link-selection %r (expected OBJECT_NAME=SHA256)" % (spec,))
+    name, sha = spec.split("=", 1)
+    name = name.strip()
+    sha = sha.strip().lower()
+    if not name or not _is_sha256_hex(sha):
+        raise ValueError("invalid --link-selection %r (expected OBJECT_NAME=<64-hex-sha256>)" % (spec,))
+    return name, sha
+
+
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="Check Switch 2 (libounce/kaiHEN) NRO/ELF compatibility and source provenance.")
+    ap = argparse.ArgumentParser(description="Check Switch 2 (libounce/kaiHEN) NRO/ELF compatibility and source->object provenance.")
     ap.add_argument("files", nargs="*", help="zero or more .nro / .elf / .a files")
     ap.add_argument("--title", help="expected NACP title (exact match; default: presence + printable ASCII)")
     ap.add_argument("--author", help="expected NACP author (exact match; default: presence + printable ASCII)")
@@ -1042,15 +1776,23 @@ def main(argv=None):
     ap.add_argument("--expected-build-id", help="expected 32-digit build ID from manifest")
     ap.add_argument("--source-repo", help="Git repository path for source-to-commit verification (default: .)")
     ap.add_argument("--source-commit", help="Git commit/ref to compare against compiled source files")
-    ap.add_argument("--source-map", action="append", default=[], help="repeatable GIT_PATH=LOCAL_PATH source verification pair")
-    ap.add_argument("--source-manifest", help="JSON manifest with commit and files {git_path: local_path}")
+    ap.add_argument("--source-map", action="append", default=[], help="repeatable GIT_PATH=LOCAL_PATH source<->blob verification pair")
+    ap.add_argument("--source-manifest", help="JSON manifest with commit and files {git_path: local_path} (source<->blob only)")
+    ap.add_argument("--provenance-manifest", help="hardened v2 JSON manifest verifying compile-generated source->object linkage and link coverage")
+    ap.add_argument("--compile-receipt", action="append", default=[], help="repeatable compile-generated receipt JSON to verify directly")
+    ap.add_argument("--link-selection", action="append", default=[], help="repeatable OBJECT_NAME=SHA256 selected at link time (used with --compile-receipt)")
+    ap.add_argument("--historical-effective-sources", help="evaluate historical effective-sources.json without declaring PASS")
+    ap.add_argument("--json-out", help="optional path to write structured JSON gate report")
     args = ap.parse_args(argv)
 
     want_source_check = bool(args.source_commit or args.source_map or args.source_manifest)
-    if not args.files and not want_source_check:
-        ap.error("provide at least one .nro/.elf/.a file or --source-commit/--source-manifest")
+    want_hardened_check = bool(args.provenance_manifest or args.compile_receipt or args.historical_effective_sources)
+    if not args.files and not want_source_check and not want_hardened_check:
+        ap.error("provide at least one .nro/.elf/.a file, --source-commit/--source-manifest, or --provenance-manifest/--compile-receipt/--historical-effective-sources")
 
     any_fail = False
+    json_report = {}
+
     for path in args.files:
         print("== %s ==" % path)
         try:
@@ -1092,7 +1834,7 @@ def main(argv=None):
         except (OSError, ValueError, json.JSONDecodeError) as exc:
             parse_err = str(exc)
 
-        print("== source provenance (%s) ==" % (commit or "<unspecified>"))
+        print("== source<->blob provenance (%s) ==" % (commit or "<unspecified>"))
         if parse_err is not None:
             findings = [_fail("source-provenance", parse_err)]
         else:
@@ -1102,6 +1844,72 @@ def main(argv=None):
             if f.verdict == "FAIL":
                 any_fail = True
         print()
+
+    if args.provenance_manifest:
+        print("== source->object provenance gate (%s) ==" % args.provenance_manifest)
+        findings, rep = check_object_provenance(args.provenance_manifest, default_repo=args.source_repo)
+        json_report["provenance_manifest"] = rep
+        for f in findings:
+            print("  %-4s  %-17s  %s" % (f.verdict, f.name, f.detail))
+            if f.verdict == "FAIL":
+                any_fail = True
+        print()
+
+    if args.compile_receipt:
+        link_sel = {}
+        parse_err = None
+        try:
+            for spec in args.link_selection:
+                n, s = _parse_link_selection(spec)
+                link_sel[n] = s
+        except ValueError as exc:
+            parse_err = str(exc)
+        print("== compile receipts (%d) ==" % len(args.compile_receipt))
+        if parse_err is not None:
+            print("  FAIL  %-17s  %s" % ("link-selection", parse_err))
+            any_fail = True
+        else:
+            rec_reports = []
+            for rpath in args.compile_receipt:
+                obj_name = None
+                try:
+                    with open(rpath, "r", encoding="utf-8-sig") as rf:
+                        obj_name = json.load(rf).get("object", {}).get("name")
+                except Exception:
+                    pass
+                sel_sha = link_sel.get(obj_name) if obj_name else None
+                findings, rep = verify_compile_receipt(
+                    rpath,
+                    expected_object_name=obj_name,
+                    selected_object_sha256=sel_sha,
+                    default_repo=args.source_repo,
+                )
+                rec_reports.append(rep)
+                for f in findings:
+                    print("  %-4s  %-17s  %s" % (f.verdict, f.name, f.detail))
+                    if f.verdict == "FAIL":
+                        any_fail = True
+            json_report["compile_receipts"] = rec_reports
+        print()
+
+    if args.historical_effective_sources:
+        print("== historical effective-sources evaluation (%s) ==" % args.historical_effective_sources)
+        findings, rep = evaluate_historical_effective_sources(args.historical_effective_sources)
+        json_report["historical_evaluation"] = rep
+        for f in findings:
+            print("  %-4s  %-19s  %s" % (f.verdict, f.name, f.detail))
+            if f.verdict == "FAIL":
+                any_fail = True
+        print()
+
+    json_report["global_result"] = "FAIL" if any_fail else "PASS"
+    if args.json_out:
+        out_dir = os.path.dirname(os.path.abspath(args.json_out))
+        if out_dir:
+            os.makedirs(out_dir, exist_ok=True)
+        with open(args.json_out, "w", encoding="utf-8", newline="\n") as jf:
+            json.dump(json_report, jf, indent=2, ensure_ascii=True)
+            jf.write("\n")
 
     print("RESULT: %s" % ("FAIL" if any_fail else "PASS"))
     return 1 if any_fail else 0
