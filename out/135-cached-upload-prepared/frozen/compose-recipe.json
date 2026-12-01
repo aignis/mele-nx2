@@ -1,0 +1,363 @@
+{
+  "task": "T1698 (contador de staging)",
+  "ready": true,
+  "status": "STAGING_SCOPE_CORRECTED_THREE_CHANGED_BACKEND_RETAINED",
+  "global_provenance_pass": false,
+  "utc": "2026-12-01T20:53:34.969040+00:00",
+  "base_nro_id": "133",
+  "base_nro": {
+    "name": "133-savedata-names-ME1.nro",
+    "bytes": 189616184,
+    "sha256": "bdb64be6207ab7fb2566762072c8681e94cf1369e59353343dfcb673aa6d5bbe"
+  },
+  "base_elf": {
+    "name": "133-savedata-names-ME1-nx2.elf",
+    "bytes": 385995072,
+    "sha256": "3105188b5f63864de1a4ab35ffe84c190edc41bee8173031e21a6492e17404a6"
+  },
+  "base_composition_commit": "397a90ed6231fc7f7e61787ab247d828ce6d0403",
+  "reference_receipt": "out/128b-on133-driver-profile-prepared/receipt.json",
+  "profiler": false,
+  "overlay": "133 normal unchanged",
+  "source_directory": "out/cached-upload-on133/source",
+  "objects": [
+    {
+      "retained_from_t1695": false,
+      "member": "src__video_core__buffer_cache__buffer.cpp.o",
+      "path": "out/cached-upload-on133/src__video_core__buffer_cache__buffer.cpp.o",
+      "sha256": "b530e64339721a3ea5c4ab53629a5b5bf1c8c0bab2f2b0be481a0306b5e2bf62",
+      "bytes": 1523664,
+      "source_commit": "1032841f118304233c0be011e72a60cbf349470c",
+      "receipt": "out/cached-upload-on133/src__video_core__buffer_cache__buffer.cpp.o.receipt.json",
+      "header_count": 703,
+      "duration_s": 16.191102,
+      "receipt_digest_sha256": "d3a825537e79f0b318710a5aeb087f9741c22635ae452860c7362688f48f6744",
+      "replaces_sha256": "6e398f274542743a219a1bb7a1c6923c07a4ee47a71de9c8246656d990bdf371"
+    },
+    {
+      "retained_from_t1695": false,
+      "member": "src__video_core__buffer_cache__buffer_cache.cpp.o",
+      "path": "out/cached-upload-on133/src__video_core__buffer_cache__buffer_cache.cpp.o",
+      "sha256": "3e29c5830a581c1ca1e9eb5326bedc231939055179f8b5cb5c5c3cd02c0d261b",
+      "bytes": 1634632,
+      "source_commit": "1032841f118304233c0be011e72a60cbf349470c",
+      "receipt": "out/cached-upload-on133/src__video_core__buffer_cache__buffer_cache.cpp.o.receipt.json",
+      "header_count": 1371,
+      "duration_s": 26.160852,
+      "receipt_digest_sha256": "4b33958aca9a8629220f15b54d9c552486de8d3b5fa82955017da22c8eb26532",
+      "replaces_sha256": "023f7082d7f4c591048a3197101664e0150df3796b32e71dbcfea48b42788cb1"
+    },
+    {
+      "retained_from_t1695": false,
+      "member": "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+      "path": "out/cached-upload-on133/src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+      "sha256": "ddc9d3fb9939cd0f7f4c5e5338c6e2234ef9c0fa8fe281e3750a541bbddab891",
+      "bytes": 411376,
+      "source_commit": "1032841f118304233c0be011e72a60cbf349470c",
+      "receipt": "out/cached-upload-on133/src__video_core__renderer_vulkan__vk_rasterizer.cpp.o.receipt.json",
+      "header_count": 1381,
+      "duration_s": 20.795795,
+      "receipt_digest_sha256": "10c4063dfea4dc0eb2f00aef88b7c17de7dfecba651709ba551a21775dce372c",
+      "replaces_sha256": "6e464ddeeac34670be0ac88071bc34a3dccdcd67aca228c6c072ffef83b38e1b"
+    },
+    {
+      "retained_from_t1695": true,
+      "member": "backend.cpp.o",
+      "path": "out/cached-upload-on133/backend.cpp.o",
+      "sha256": "abdfaf38f6fb92b7504806deaae2c13cbf62bb514598ee26bd865b8bbe82a715",
+      "bytes": 1465048,
+      "source_commit": "8fe60b517c8b05f47f26b6cd9f98753b6022f59d",
+      "receipt": "out/cached-upload-on133/backend.cpp.o.receipt.json",
+      "header_count": 1407,
+      "duration_s": 23.702784,
+      "receipt_digest_sha256": "16a6d0fa5dfd5da19c564677e38746d2339f18f793eecb393ac5ca4459025e37",
+      "replaces_sha256": "c02165bf47ebee8fe99ff3c467be0f8b9f9622745f7093a20cdf6d6302f74d5b"
+    }
+  ],
+  "base_archive": {
+    "path": "out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a",
+    "sha256": "1bd38d9098b9bd60d4c29809362b3e9509833eef2ef61ae57510741241a5f671"
+  },
+  "composition": [
+    "Use exact base 133 runtime/corpus/driver with no profiler and original overlay plus E1 UI delta",
+    "Verify old member hashes then replace exactly four renderer members in an independent copy of base_archive; deterministic ar/ranlib",
+    "Add E1 selector/overlay object delta and exact ABI contract; do not compose from T1690 old flag recipe",
+    "Check_nro with new object receipts and explicit inherited hash coverage; no global provenance PASS",
+    "Incremental ISA and review of changed renderer/UI objects and linked code precede FTP"
+  ],
+  "option": {
+    "default": "OFF each process",
+    "configure": "me1_cached_configure(0/1) from selector before renderer init; no SD flag read",
+    "seal": "start of lift_vc_init and before UniqueBuffer::Create; late configure returns 0",
+    "snapshot": "me1_cached_snapshot exact telemetry-contract.h v1, coherent last-completed-present bytes/frames",
+    "log": "E1 CACHED_CONFIG/CACHED_WINDOW via overlay logger; cached ring allocation details in cached-upload1690.log",
+    "scope": "only UploadCopies with dirty scanner uses candidate ring",
+    "ring_bytes": 16777216
+  },
+  "synchronization": {
+    "ring": "padded size and aligned offset to nonCoherentAtomSize; flush noncoherent after writes/hash in CommitTick before return to copy consumer",
+    "temporary": "padded allocation and whole allocation flush after writes/hash before Candidate115::Retire and return",
+    "lifetime": "unchanged watch/seal/rotation/retirement code; cached usage opts into correct previous-watch indexing and wrap wait; pool teardown waits Finish",
+    "unchanged": "Stream Download driver and shared reference Upload pool"
+  },
+  "validation": "out/cached-upload-on133/validation.json",
+  "tests": [
+    "out/cached-upload-on133/telemetry-bank-result.json",
+    "out/cached-upload-on133/bank-result.json",
+    "out/cached-upload-on133/allocation-bank.log"
+  ],
+  "limitations": [
+    "ON adds a lazy 16 MiB ring: capacity, pressure, VMA block and lifetime changes prevent attributing gains exclusively to cache",
+    "Effective/type/fallback only reflect actual OnUploadStaged reads, including temporary/fallback allocations; real mixtures report UNKNOWN",
+    "Known current Download invalidation ordering defect remains unchanged and is documented",
+    "Hash byte scope is actual OnUploadStaged only; guest Scan, texture and pipeline hashes excluded",
+    "Inherited base objects preserved by hash without compiler source provenance; no global provenance PASS",
+    "No physical test, NRO or FTP; E1 UI is separate"
+  ],
+  "files": {
+    "build-plan.json": {
+      "bytes": 815630,
+      "sha256": "c102fb9307bf09165c82e629133bc4c65ae4ff7c6e73d7ac68532ffbd283fe28"
+    },
+    "bank-build.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "bank.log": {
+      "bytes": 135,
+      "sha256": "72ecb41b15aeb3aae418347342b8e54f1df7eeff58b76d8ccccc292c3dcb1c70"
+    },
+    "bank-result.json": {
+      "bytes": 369,
+      "sha256": "06c97a2d14d00faa4f80809e879a911bd4068f62aed9f2e960fa1275330307e9"
+    },
+    "lift_overlay.c.base": {
+      "bytes": 28808,
+      "sha256": "4fcc98f173adc65710bf0b418539c1b7b4082f7eecfae6d6eb28bfceafca45d4"
+    },
+    "runtime_lift.c.base": {
+      "bytes": 21633,
+      "sha256": "580de4229c06407562654f269dff810e79f5c33846ac86baafd53d4d69e3e69e"
+    },
+    "lift_overlay.h.base": {
+      "bytes": 3457,
+      "sha256": "f4c23b3a70ef1236156e7fff2eb911d85953dbdc80df8e30aabbb2ad9f7c3a7c"
+    },
+    "telemetry-contract.h": {
+      "bytes": 1746,
+      "sha256": "d8d4cdc00cb20b68d5b16bda453e7388139c10d303871f2c5a288d92aae45b56"
+    },
+    "src__video_core__buffer_cache__buffer_cache.cpp.o.receipt.json": {
+      "bytes": 1123225,
+      "sha256": "8b063fd0c3644ac46a092723bf4ea3a664b46b4c7322d98ad565c27e33086bb1"
+    },
+    "src__video_core__buffer_cache__buffer_cache.cpp.o.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "allocation-bank-build.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "allocation-bank.log": {
+      "bytes": 250,
+      "sha256": "ea77d3274cc38a45f225f4a5d695ff8138f4a87e23bceab509b3ed86a45da3ea"
+    },
+    "src__video_core__buffer_cache__buffer.cpp.o.receipt.json": {
+      "bytes": 562995,
+      "sha256": "8d0f0b244a9de99fe18f4ff1cd8b5990f82a80ca626aa590877def6baf2b4ac0"
+    },
+    "src__video_core__buffer_cache__buffer.cpp.o.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "src__video_core__buffer_cache__buffer.cpp.o": {
+      "bytes": 1523664,
+      "sha256": "b530e64339721a3ea5c4ab53629a5b5bf1c8c0bab2f2b0be481a0306b5e2bf62"
+    },
+    "src__video_core__buffer_cache__buffer_cache.cpp.o": {
+      "bytes": 1634632,
+      "sha256": "3e29c5830a581c1ca1e9eb5326bedc231939055179f8b5cb5c5c3cd02c0d261b"
+    },
+    "build-result.json": {
+      "bytes": 2621,
+      "sha256": "5b7fd7d731300bf68e097d78657919a802aaf80034ec02a70eae97b5f4056ae4"
+    },
+    "delta.patch": {
+      "bytes": 415566,
+      "sha256": "485c856bd1b2181c13ab6738c04cf8c161eeb7430edd0e6baf18459fe9d7c969"
+    },
+    "validation.json": {
+      "bytes": 3832,
+      "sha256": "39e29620eda725169e9042d5bbbd801bb758084fc360d3fa73b2088342c6f766"
+    },
+    "usage.txt": {
+      "bytes": 1057,
+      "sha256": "e58a694c89a2fdd3c6262b5f1a584bb5e2877d3b27f8437da1e3afc5e977834d"
+    },
+    "delta.zip": {
+      "bytes": 177564,
+      "sha256": "6c4c308e4253b21da130420c657feb4d75312fa08ba2ee51093152d6bd7597ed"
+    },
+    "host-and-depfile-evidence.zip": {
+      "bytes": 35643,
+      "sha256": "90a11492b10851d7e0ffb3305e2ad573ca5dbdb77e590a061048bc0cfd99ce33"
+    },
+    "temporary-cleanup.json": {
+      "bytes": 757,
+      "sha256": "67776fdc8ac05eabfb03442bf0ddbe62fd31f2b56176df7f534b0044f3b48b39"
+    },
+    "publication.json": {
+      "bytes": 443,
+      "sha256": "75cfbd7cdaf72d70921c06c6a63dc45bf9611c3537410046ae848f731cb29372"
+    },
+    "runtime-ui-recipe.json": {
+      "bytes": 5130,
+      "sha256": "e459540ef22f4dbc5d3b70d18e87d3e2dd7b18eb8b148b47f813f663e15349c4"
+    },
+    "runtime-ui-jobs.json": {
+      "bytes": 185776,
+      "sha256": "a231adb159a991ac39e300b5ba33682897b24d27f30a65e537104ed28c75239d"
+    },
+    "runtime-ui-test-0.log": {
+      "bytes": 194,
+      "sha256": "f87aff3e7b61c7503d2817617ec1713868bed53de46a75bb93aee6e87483652b"
+    },
+    "runtime-ui-test-1.log": {
+      "bytes": 331,
+      "sha256": "b50a48e5fbfd50dbf70052ac254808f32f2556b0b64d6c933a5170f0632df293"
+    },
+    "runtime-ui-test-2.log": {
+      "bytes": 367,
+      "sha256": "f03f9570125438c77a28e5303432ba7cf0677cd762bb40abc92f1baec583fae4"
+    },
+    "runtime-ui-test-3.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "runtime-ui-tests.json": {
+      "bytes": 381,
+      "sha256": "cf094f1a4d51e94f9c3b977860d08a7411265cc55e7052bffb125a481a7761d8"
+    },
+    "runtime_lift-ui-receipt.json": {
+      "bytes": 208081,
+      "sha256": "f3de3f3b337ce556fbdf65e6b1931b97c3f128c1e645841ce5da7c68321c3809"
+    },
+    "runtime_lift-ui-compile.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "runtime_lift-ui.o": {
+      "bytes": 91408,
+      "sha256": "075395f7e403913d39c5d1b3dae40127b6d696dd540a945e7c7169ced30b3e80"
+    },
+    "cached_ui-ui-receipt.json": {
+      "bytes": 197636,
+      "sha256": "d7a73d274025251b0e60f5c17a7e3ad8908a85438cc2dc0c3d2bae8f7a203b5e"
+    },
+    "cached_ui-ui-compile.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "cached_ui-ui.o": {
+      "bytes": 27976,
+      "sha256": "1a8d98774373cf8c9067a1d59a842a30edeef74d025537d366318cd84e458295"
+    },
+    "lift_overlay-ui-receipt.json": {
+      "bytes": 206928,
+      "sha256": "9e1c1adb63ccd9705f0b5a8c501f3f473c7406f945a54fe20e37f88a79ebb10d"
+    },
+    "lift_overlay-ui-compile.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "lift_overlay-ui.o": {
+      "bytes": 160192,
+      "sha256": "28740c363e456d3ac112687b2bdf26dca9407418db958695156f659ada68b518"
+    },
+    "runtime-ui.patch": {
+      "bytes": 1969,
+      "sha256": "84074ce8d1c7eade7123f6bf3f5f05427c0b1425953fbfddb081a46f07a3b6c5"
+    },
+    "runtime-ui-renderer-symbols.json": {
+      "bytes": 114,
+      "sha256": "f706817e1d44f6fb5bf1c012246717f132933e44248bee139655023719232936"
+    },
+    "runtime-ui-order.json": {
+      "bytes": 236,
+      "sha256": "da551e6542c2a7d8a8b90fa7b88d979838d5ab5d8e88d03d6f17a8b4b409b910"
+    },
+    "runtime-ui-disk.json": {
+      "bytes": 553,
+      "sha256": "1ed6b4adf6372ce18b3640fece1142d5bd0d51d3815bd76759a5095fb5414163"
+    },
+    "telemetry-bank-build.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "telemetry-bank.log": {
+      "bytes": 379,
+      "sha256": "873e2bf25ef17b86de7ede6670475379a01fb9ac641c2a9d8e617b440c131901"
+    },
+    "telemetry-bank-result.json": {
+      "bytes": 354,
+      "sha256": "2b9c2918a4de7858b39ab5ef95431ee21c75ebaefef7c07f6d17ceeb89eadcfd"
+    },
+    "download-current-defect.txt": {
+      "bytes": 1673,
+      "sha256": "8e7af13aea628a33e52500c860aee66674efa2eb56e58c49a5463a12dfea2d19"
+    },
+    "telemetry-limits.txt": {
+      "bytes": 2901,
+      "sha256": "3fba074d4f8e1ced3d5d64df497929e541f7bf9f0ca4b3d2132e241eec1d9eab"
+    },
+    "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o.receipt.json": {
+      "bytes": 1130521,
+      "sha256": "6ef6ee0b0f5f9a043476cea10bfed1998261c324b161997688447b3819fe698e"
+    },
+    "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o": {
+      "bytes": 411376,
+      "sha256": "ddc9d3fb9939cd0f7f4c5e5338c6e2234ef9c0fa8fe281e3750a541bbddab891"
+    },
+    "backend.cpp.o.receipt.json": {
+      "bytes": 1150789,
+      "sha256": "995d1da47541468ee4964c9340ef157266169e1366e80d1ee0a91238adb134bf"
+    },
+    "backend.cpp.o.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "backend.cpp.o": {
+      "bytes": 1465048,
+      "sha256": "abdfaf38f6fb92b7504806deaae2c13cbf62bb514598ee26bd865b8bbe82a715"
+    },
+    "abi-symbols.txt": {
+      "bytes": 79,
+      "sha256": "66b50bef4ab9875024676ddfc85ed82c30edbd44c328aea85937fa0c2b4dbcfc"
+    },
+    "backend-retained-check.json": {
+      "bytes": 505,
+      "sha256": "47c3413ac53a13edbf59bfbf82efa82576481e909bb853542e851639f0b5492b"
+    }
+  },
+  "abi_contract": "out/cached-upload-on133/telemetry-contract.h",
+  "telemetry_limits": "out/cached-upload-on133/telemetry-limits.txt",
+  "current_download_defect": "out/cached-upload-on133/download-current-defect.txt",
+  "ui_connection": "E1 owns selector/overlay C objects; not modified or compiled by E3",
+  "preserved_t1690": "out/cached-upload-on133/t1690-preserved/delivery.zip",
+  "preserved_t1695": "out/cached-upload-on133/t1695-preserved/delivery.zip",
+  "preserved_t1695_sha256": "eec37398937dfd0e9fe7c940206c0ccc543a8c2254f122cdb4f064beb3644da4",
+  "retained_backend_check": "out/cached-upload-on133/backend-retained-check.json",
+  "recompiled_objects": [
+    "src__video_core__buffer_cache__buffer.cpp.o",
+    "src__video_core__buffer_cache__buffer_cache.cpp.o",
+    "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o"
+  ],
+  "retained_objects": [
+    "backend.cpp.o"
+  ]
+}

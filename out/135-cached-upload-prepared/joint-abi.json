@@ -1,0 +1,47 @@
+{
+  "status": "PASS_SYMBOLS_AND_SHARED_HEADER",
+  "symbols": {
+    "runtime_lift.o": [
+      "                 U me1_cached_snapshot",
+      "                 U me1_cached_ui_boot_selector"
+    ],
+    "cached_ui.o": [
+      "                 U me1_cached_configure",
+      "                 U me1_cached_snapshot",
+      "0000000000000000 T me1_cached_ui_boot_selector",
+      "0000000000000000 T me1_cached_ui_choice_line",
+      "0000000000000000 T me1_cached_ui_freeze",
+      "0000000000000000 T me1_cached_ui_line",
+      "0000000000000000 T me1_cached_ui_select",
+      "0000000000000000 T me1_cached_ui_window"
+    ],
+    "lift_overlay.o": [
+      "                 U me1_cached_ui_line",
+      "                 U me1_cached_ui_window"
+    ],
+    "src__video_core__buffer_cache__buffer.cpp.o": [],
+    "src__video_core__buffer_cache__buffer_cache.cpp.o": [],
+    "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o": [],
+    "backend.cpp.o": [
+      "0000000000000000 T me1_cached_configure",
+      "0000000000000000 T me1_cached_snapshot"
+    ]
+  },
+  "header_sha256": "d8d4cdc00cb20b68d5b16bda453e7388139c10d303871f2c5a288d92aae45b56",
+  "header_consumers": {
+    "runtime_lift.o": "d8d4cdc00cb20b68d5b16bda453e7388139c10d303871f2c5a288d92aae45b56",
+    "cached_ui.o": "d8d4cdc00cb20b68d5b16bda453e7388139c10d303871f2c5a288d92aae45b56",
+    "lift_overlay.o": "d8d4cdc00cb20b68d5b16bda453e7388139c10d303871f2c5a288d92aae45b56",
+    "src__video_core__buffer_cache__buffer.cpp.o": "d8d4cdc00cb20b68d5b16bda453e7388139c10d303871f2c5a288d92aae45b56",
+    "src__video_core__buffer_cache__buffer_cache.cpp.o": "d8d4cdc00cb20b68d5b16bda453e7388139c10d303871f2c5a288d92aae45b56",
+    "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o": "d8d4cdc00cb20b68d5b16bda453e7388139c10d303871f2c5a288d92aae45b56",
+    "backend.cpp.o": "d8d4cdc00cb20b68d5b16bda453e7388139c10d303871f2c5a288d92aae45b56"
+  },
+  "layout": {
+    "size": 48,
+    "xxh3_offset": 32,
+    "frames_offset": 40
+  },
+  "layout_evidence": "out/cached-upload-on133/validation.json",
+  "limit": "Not a linked or physical integration test"
+}

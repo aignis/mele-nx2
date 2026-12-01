@@ -1,0 +1,81 @@
+{
+  "task": "T1694 (selector cached arranque)",
+  "ready": true,
+  "composition_ready": false,
+  "utc": "2026-12-01T20:36:11.445698+00:00",
+  "branch": "e1/t1694-cached-selector",
+  "delivery_branch": "entrega/1694-cached-selector",
+  "commit": "b4434cf686728259a37a1b8defeb4eec3b2cab63",
+  "base_commit": "397a90ed6231fc7f7e61787ab247d828ce6d0403",
+  "effective_runtime_base": "/mnt/v/masseffect/me1-sw2/out/cached-upload-on133/runtime_lift.c.base",
+  "effective_runtime_base_raw_sha256": "580de4229c06407562654f269dff810e79f5c33846ac86baafd53d4d69e3e69e",
+  "effective_runtime_base_normalized_sha256": "1efc1c26d4aca9052d8dead6ec2ca30d8beae85748c8555238baa7d3b21ab26e",
+  "source_selection_note": "runtime_lift.c.base is the retained effective 133 source; Git checkout runtime_lift.c at base commit contains unrelated PARTIAL hooks and was not used. Overlay is exactly base Git blob plus E2 overlay.patch.",
+  "overlay_recipe": "/mnt/v/masseffect/me1-sw2/out/cached-upload-on133/overlay-recipe.json",
+  "overlay_recipe_sha256": "addd995c79b8130453a3502feb5f6ccf8778eaf42be88a9969564199a7e5cb00",
+  "overlay_patch_sha256": "cd20bdd0dad7066e562c34df9d6abd933213c7acf0e3ea71d3c1f9495dc01ab5",
+  "objects": [
+    {
+      "member": "runtime_lift.o",
+      "operation": "replace",
+      "path": "/mnt/v/masseffect/me1-sw2/out/cached-upload-on133/runtime_lift-ui.o",
+      "sha256": "075395f7e403913d39c5d1b3dae40127b6d696dd540a945e7c7169ced30b3e80",
+      "bytes": 91408,
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/cached-upload-on133/runtime_lift-ui-receipt.json",
+      "receipt_sha256": "f3de3f3b337ce556fbdf65e6b1931b97c3f128c1e645841ce5da7c68321c3809",
+      "source": "/mnt/v/masseffect/me1-sw2/out/cached-upload-on133/runtime-ui-source/runtime_lift.c",
+      "source_sha256": "25904d67fe290a1335f2dc6a4caabbb495fdedc3e8e6ac06c46b274dad621062",
+      "compile_commit": "ec163b12d9b44d7f2a4ed0035872e42eb7054a4c"
+    },
+    {
+      "member": "cached_ui.o",
+      "operation": "add",
+      "path": "/mnt/v/masseffect/me1-sw2/out/cached-upload-on133/cached_ui-ui.o",
+      "sha256": "1a8d98774373cf8c9067a1d59a842a30edeef74d025537d366318cd84e458295",
+      "bytes": 27976,
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/cached-upload-on133/cached_ui-ui-receipt.json",
+      "receipt_sha256": "d7a73d274025251b0e60f5c17a7e3ad8908a85438cc2dc0c3d2bae8f7a203b5e",
+      "source": "/mnt/v/masseffect/me1-sw2/out/cached-upload-on133/runtime-ui-source/cached_ui.c",
+      "source_sha256": "f061dd46ed6e9ccb6a5c38dde1a0f79cc033cf9f60cea6e3100e75c529fdd8d3",
+      "compile_commit": "ec163b12d9b44d7f2a4ed0035872e42eb7054a4c"
+    },
+    {
+      "member": "lift_overlay.o",
+      "operation": "replace",
+      "path": "/mnt/v/masseffect/me1-sw2/out/cached-upload-on133/lift_overlay-ui.o",
+      "sha256": "28740c363e456d3ac112687b2bdf26dca9407418db958695156f659ada68b518",
+      "bytes": 160192,
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/cached-upload-on133/lift_overlay-ui-receipt.json",
+      "receipt_sha256": "9e1c1adb63ccd9705f0b5a8c501f3f473c7406f945a54fe20e37f88a79ebb10d",
+      "source": "/mnt/v/masseffect/me1-sw2/out/cached-upload-on133/runtime-ui-source/lift_overlay.c",
+      "source_sha256": "47266465428cfd3820b0cd9db5f78bd6b6544b5f145ad0deda2e78f9de906ac9",
+      "compile_commit": "ec163b12d9b44d7f2a4ed0035872e42eb7054a4c"
+    }
+  ],
+  "tests": "/mnt/v/masseffect/me1-sw2/out/cached-upload-on133/runtime-ui-tests.json",
+  "runtime_delta": "/mnt/v/masseffect/me1-sw2/out/cached-upload-on133/runtime-ui.patch",
+  "integration": [
+    "Replace runtime_lift.o and lift_overlay.o only; add cached_ui.o.",
+    "Use exact 133 composition; no profile release, A/B or cached renderer mutations.",
+    "Require E3 definitions of me1_cached_configure and me1_cached_snapshot before linking; current renderer objects do not define either.",
+    "Perform final selected-object provenance, review and incremental ISA; no full provenance PASS."
+  ],
+  "behavior": [
+    "OFF process initial value; left/right and A per unchanged E2 selector",
+    "configure/freeze before guest arena and renderer initialization",
+    "confirmation buttons drained; applet shutdown aborts before guest",
+    "per-run session logger exists before selector; CACHED_CONFIG effective snapshot replayed after overlay logger initialization",
+    "late UI select rejected; renderer late configure rejection remains E3 responsibility"
+  ],
+  "limits": [
+    "PARTIAL_DIAGNOSTIC: inherited source-to-object provenance not accredited",
+    "host controller and renderer configure mocks; no physical NRO test",
+    "E2 consoleInit/consoleExit selector retained unchanged; physical Vulkan initialization after selector unverified",
+    "current E3 objects use file option and lack shared renderer C ABI; integration pending",
+    "no NRO or FTP; retention holder untouched",
+    "no attribution to crash resolution"
+  ],
+  "order_check": "out\\cached-upload-on133\\runtime-ui-order.json",
+  "push_verified": true,
+  "remote_hash": "b4434cf686728259a37a1b8defeb4eec3b2cab63"
+}
