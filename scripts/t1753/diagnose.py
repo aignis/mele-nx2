@@ -2,48 +2,52 @@
 Run in Ubuntu: python3 scripts/t1753/diagnose.py --root /mnt/v/masseffect/me1-sw2
 No game execution. Provider recorder verifies routing, NOT GNM effects.
 """
-import argparse,fcntl,hashlib,importlib.util,json,pathlib,subprocess,sys
+import argparse,hashlib,importlib.util,json,pathlib,subprocess,sys
 P=pathlib.Path
-ap=argparse.ArgumentParser();ap.add_argument('--root',type=P,required=True);ap.add_argument('--bank',action='store_true');a=ap.parse_args()
+ap=argparse.ArgumentParser();ap.add_argument('--root',type=P,required=True);ap.add_argument('--bank',action='store_true');ap.add_argument('--bank-only',action='store_true');a=ap.parse_args()
 o=a.root/'out/night-20261201/hle-indexed';o.mkdir(parents=True,exist_ok=True)
-r=a.root/'out/t1178-hle-thor-series04';src=r/'sources'
-sys.path[:0]=[str(src),str(a.root/'tools')]
-import equivalence
-from submit_signature import decode
-sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
-rows=[]
-for pair in json.loads((r/'audit.json').read_text())['work_pairs']:
- left,right=[r/pair[k]/'device' for k in ['left','right']]
- x,y=[equivalence.load(p) for p in [left,right]]
- report=dict(status='MISMATCH',checks=dict(ordered_events=x['events']==y['events'],per_submit=x['submits']==y['submits'],principal_checkpoints=x['logical_progress']==y['logical_progress']))
- assert not all(report['checks'].values())
- assert report['status']=='MISMATCH'
- first=next((i for i,(u,v) in enumerate(zip(x['events'],y['events'])) if u!=v),None)
- entry={k:pair[k] for k in ['phase','pair','left','right']};entry.update(checks=report['checks'],first_event_index=first,classification='different submitted PM4 inputs and principal checkpoints; HLE semantic attribution unproven')
- entry['event_shape_equal']=[(e['kind'],e.get('result',e.get('submit',{}).get('result'))) for e in x['events']]==[(e['kind'],e.get('result',e.get('submit',{}).get('result'))) for e in y['events']]
- m,n=[json.loads((p/'capture.json').read_text()) for p in [left,right]]
- u,v=m['events'][first],n['events'][first];entry['first_submit']=[u['id'],v['id']];entry['name']=u['name'];entry['returns']=[u['result'],v['result']]
- diffs=[]
- for b,c in zip(u['buffers'],v['buffers']):
-  p,q=(left/b['path']).read_bytes(),(right/c['path']).read_bytes()
-  if p==q:continue
-  pp,qq=decode(p),decode(q);idx=next((j for j,(s,t) in enumerate(zip(pp,qq)) if s!=t),min(len(pp),len(qq)))
-  diffs.append(dict(lane=b['lane'],sizes=[len(p),len(q)],paths=[str((left/b['path']).relative_to(a.root)),str((right/c['path']).relative_to(a.root))],sha256=[sha(left/b['path']),sha(right/c['path'])],first_packet=idx,packets=[pp[idx],qq[idx]],work_equal=x['submits'][u['id']-1]['work']==y['submits'][v['id']-1]['work']))
- entry['buffers']=diffs;entry['capture_hle_arguments']=False;entry['capture_provider_prestate']=False
- entry['binary_sha256']=[json.loads((p.parent/'execution.json').read_text())['binary_sha256'] for p in [left,right]]
- if entry['phase']=='AA':assert len(set(entry['binary_sha256']))==1
- rows.append(entry)
- print(entry['phase'],entry['pair'],'first submit',entry['first_submit'],'sizes',[v['sizes'] for v in diffs],flush=True)
-d=dict(task='T1753',status='CLASSIFIED_NOT_HLE_EQUIVALENCE',recipe='out/night-20261201/cpu-active-recipe.json',pairs=rows,cause='Strict gate compares already different PM4 command inputs and asynchronous boundary PCs; all four same-binary AA controls also differ. This establishes traversal/input differences, not their upstream cause.',falsifier='Identical complete HLE arguments and provider prestate producing different handler/lock/can_block/return/effects would refute a routing-only explanation. Those inputs were not captured in T1178.',proposed_delta_133='No runtime/index port authorized by this evidence. First add a bounded paired contract or capture before provider entry with all arguments, pointed inputs, provider state and effects; preserve 133 locks and activation ABI.',semantic_mismatch='UNRESOLVED_UPSTREAM; no assertion of noise, equivalence, or gain',nro=False)
-build=json.loads((r/'build.json').read_text());providers=[]
-for v in build['variants'].values():
- providers.append([p for cmd in v['commands'] for p in cmd if p.endswith('/sw_gnm_driver.o')])
-assert providers[0]==providers[1]
-d['shared_provider_link_inputs']=providers
-d['input_receipts']={str((r/p).relative_to(a.root)):sha(r/p) for p in ['receipt.json','audit.json','build.json','preregistration.json']}
-(o/'diagnosis.json').write_text(json.dumps(d,indent=2)+'\n')
-print('Classified',len(rows),'pairs; first AB submit',rows[4]['first_submit'],flush=True)
-if not a.bank:sys.exit(0)
+if not a.bank_only:
+ r=a.root/'out/t1178-hle-thor-series04';src=r/'sources'
+ sys.path[:0]=[str(src),str(a.root/'tools')]
+ import equivalence
+ from submit_signature import decode
+ sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+ rows=[]
+ for pair in json.loads((r/'audit.json').read_text())['work_pairs']:
+  left,right=[r/pair[k]/'device' for k in ['left','right']]
+  x,y=[equivalence.load(p) for p in [left,right]]
+  report=dict(status='MISMATCH',checks=dict(ordered_events=x['events']==y['events'],per_submit=x['submits']==y['submits'],principal_checkpoints=x['logical_progress']==y['logical_progress']))
+  assert not all(report['checks'].values())
+  assert report['status']=='MISMATCH'
+  first=next((i for i,(u,v) in enumerate(zip(x['events'],y['events'])) if u!=v),None)
+  entry={k:pair[k] for k in ['phase','pair','left','right']};entry.update(checks=report['checks'],first_event_index=first,classification='different submitted PM4 inputs and principal checkpoints; HLE semantic attribution unproven')
+  entry['event_shape_equal']=[(e['kind'],e.get('result',e.get('submit',{}).get('result'))) for e in x['events']]==[(e['kind'],e.get('result',e.get('submit',{}).get('result'))) for e in y['events']]
+  m,n=[json.loads((p/'capture.json').read_text()) for p in [left,right]]
+  u,v=m['events'][first],n['events'][first];entry['first_submit']=[u['id'],v['id']];entry['name']=u['name'];entry['returns']=[u['result'],v['result']]
+  diffs=[]
+  for b,c in zip(u['buffers'],v['buffers']):
+   p,q=(left/b['path']).read_bytes(),(right/c['path']).read_bytes()
+   if p==q:continue
+   pp,qq=decode(p),decode(q);idx=next((j for j,(s,t) in enumerate(zip(pp,qq)) if s!=t),min(len(pp),len(qq)))
+   diffs.append(dict(lane=b['lane'],sizes=[len(p),len(q)],paths=[str((left/b['path']).relative_to(a.root)),str((right/c['path']).relative_to(a.root))],sha256=[sha(left/b['path']),sha(right/c['path'])],first_packet=idx,packets=[pp[idx],qq[idx]],work_equal=x['submits'][u['id']-1]['work']==y['submits'][v['id']-1]['work']))
+  entry['buffers']=diffs;entry['capture_hle_arguments']=False;entry['capture_provider_prestate']=False
+  entry['binary_sha256']=[json.loads((p.parent/'execution.json').read_text())['binary_sha256'] for p in [left,right]]
+  if entry['phase']=='AA':assert len(set(entry['binary_sha256']))==1
+  rows.append(entry)
+  print(entry['phase'],entry['pair'],'first submit',entry['first_submit'],'sizes',[v['sizes'] for v in diffs],flush=True)
+ d=dict(task='T1753',status='CLASSIFIED_NOT_HLE_EQUIVALENCE',recipe='out/night-20261201/cpu-active-recipe.json',pairs=rows,cause='Strict gate compares already different PM4 command inputs and asynchronous boundary PCs; all four same-binary AA controls also differ. This establishes traversal/input differences, not their upstream cause.',falsifier='Identical complete HLE arguments and provider prestate producing different handler/lock/can_block/return/effects would refute a routing-only explanation. Those inputs were not captured in T1178.',proposed_delta_133='No runtime/index port authorized by this evidence. First add a bounded paired contract or capture before provider entry with all arguments, pointed inputs, provider state and effects; preserve 133 locks and activation ABI.',semantic_mismatch='UNRESOLVED_UPSTREAM; no assertion of noise, equivalence, or gain',nro=False)
+ build=json.loads((r/'build.json').read_text());providers=[]
+ for v in build['variants'].values():
+  providers.append([p for cmd in v['commands'] for p in cmd if p.endswith('/sw_gnm_driver.o')])
+ assert providers[0]==providers[1]
+ d['shared_provider_link_inputs']=providers
+ d['input_receipts']={str((r/p).relative_to(a.root)):sha(r/p) for p in ['receipt.json','audit.json','build.json','preregistration.json']}
+ (o/'diagnosis.json').write_text(json.dumps(d,indent=2)+'\n')
+ print('Classified',len(rows),'pairs; first AB submit',rows[4]['first_submit'],flush=True)
+else:
+ d=json.loads((o/'diagnosis.json').read_text());rows=d['pairs']
+if not (a.bank or a.bank_only):sys.exit(0)
+import fcntl
 h=P('/home/icasula/e2-t1173-hle-indexed');tmp=P('/tmp/me1-build/t1753');tmp.mkdir(parents=True,exist_ok=True)
 # Existing production TU and fixtures; only entry point and provider boundary recorder change.
 runner=(h/'runtime/host/run_hle_indexed.py').read_text();fixture=(h/'runtime/host/test_hle_indexed.c').read_text()
