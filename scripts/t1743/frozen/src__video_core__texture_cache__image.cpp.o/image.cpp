@@ -98,14 +98,14 @@ static vk::FormatFeatureFlags2 FormatFeatureFlags(const vk::ImageUsageFlags usag
 
 UniqueImage::~UniqueImage() {
     if (image) {
-        if constexpr (!ME1_RENDERER_DIAGNOSTICS_OFF) Blackbox116::Life(3,3,Blackbox116::Id(image));
+        if (!ME1_RENDERER_DIAGNOSTICS_OFF) Blackbox116::Life(3,3,Blackbox116::Id(image));
         vmaDestroyImage(allocator, image, allocation);
     }
 }
 
 void UniqueImage::Destroy() {
     if (image) {
-        if constexpr (!ME1_RENDERER_DIAGNOSTICS_OFF) Blackbox116::Life(3,3,Blackbox116::Id(image));
+        if (!ME1_RENDERER_DIAGNOSTICS_OFF) Blackbox116::Life(3,3,Blackbox116::Id(image));
         vmaDestroyImage(allocator, image, allocation);
         image = vk::Image{};
         allocation = {};
@@ -169,7 +169,7 @@ void UniqueImage::Create(const vk::ImageCreateInfo& image_ci) {
     ASSERT_MSG(result == VK_SUCCESS, "Failed allocating image with error {}",
                vk::to_string(vk::Result{result}));
     image = vk::Image{unsafe_image};
-    if constexpr (!ME1_RENDERER_DIAGNOSTICS_OFF) Blackbox116::Create(3,Blackbox116::Id(image));
+    if (!ME1_RENDERER_DIAGNOSTICS_OFF) Blackbox116::Create(3,Blackbox116::Id(image));
 }
 
 Image::Image(const Vulkan::Instance& instance_, Vulkan::Scheduler& scheduler_,

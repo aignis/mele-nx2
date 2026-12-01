@@ -1,4 +1,3 @@
 #pragma once
-#ifndef ME1_RENDERER_DIAGNOSTICS_OFF
-#define ME1_RENDERER_DIAGNOSTICS_OFF 0
-#endif
+#include "renderer_lab_state.h"
+#define ME1_RENDERER_DIAGNOSTICS_OFF (RendererLabV1::Quiet())

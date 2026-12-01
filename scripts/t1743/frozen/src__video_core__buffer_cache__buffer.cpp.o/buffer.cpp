@@ -90,7 +90,7 @@ UniqueBuffer::UniqueBuffer(vk::Device device_, VmaAllocator allocator_)
 
 UniqueBuffer::~UniqueBuffer() {
     if (buffer && allocation) {
-        if constexpr (!ME1_RENDERER_DIAGNOSTICS_OFF) Blackbox116::Life(3,1,Blackbox116::Id(buffer));
+        if (!ME1_RENDERER_DIAGNOSTICS_OFF) Blackbox116::Life(3,1,Blackbox116::Id(buffer));
         VA1354::Retire(Blackbox116::Id(buffer));
         vmaDestroyBuffer(allocator, buffer, allocation);
 
@@ -138,7 +138,7 @@ void UniqueBuffer::Create(const vk::BufferCreateInfo& buffer_ci, MemoryUsage usa
     ASSERT_MSG(result == VK_SUCCESS, "Failed allocating buffer with error {}",
                vk::to_string(vk::Result{result}));
     buffer = vk::Buffer{unsafe_buffer};
-    if constexpr (!ME1_RENDERER_DIAGNOSTICS_OFF) Blackbox116::Create(1,Blackbox116::Id(buffer),buffer_ci.size);
+    if (!ME1_RENDERER_DIAGNOSTICS_OFF) Blackbox116::Create(1,Blackbox116::Id(buffer),buffer_ci.size);
 
     VmaAllocationInfo va_info{};
     vmaGetAllocationInfo(allocator,allocation,&va_info);
@@ -152,7 +152,7 @@ void UniqueBuffer::Create(const vk::BufferCreateInfo& buffer_ci, MemoryUsage usa
         auto bda_result = device.getBufferAddress(bda_info);
         ASSERT_MSG(bda_result != 0, "Failed to get buffer device address");
         bda_addr = bda_result;
-        if constexpr (!ME1_RENDERER_DIAGNOSTICS_OFF) Blackbox116::Address(Blackbox116::Id(buffer),bda_result);
+        if (!ME1_RENDERER_DIAGNOSTICS_OFF) Blackbox116::Address(Blackbox116::Id(buffer),bda_result);
     }
     VA1354::Add(Blackbox116::Id(buffer),buffer_ci.size,bda_addr,Blackbox116::Id(vk::DeviceMemory{va_info.deviceMemory}),va_info.offset,va_info.size,va_usage,va_eligible,with_bda,"VMA");
 }
@@ -195,8 +195,8 @@ Buffer::Buffer(const Vulkan::Instance& inst,Vulkan::Scheduler& sched,MemoryUsage
  ASSERT_MSG(va_eligible,"T1354 imported BDA prerequisites not accredited");
  buffer.bda_addr=inst.GetDevice().getBufferAddress(vk::BufferDeviceAddressInfo{.buffer=buffer.buffer});
  ASSERT_MSG(buffer.bda_addr!=0,"Imported arena has no BDA");
- if constexpr (!ME1_RENDERER_DIAGNOSTICS_OFF) Blackbox116::Create(1,Blackbox116::Id(buffer.buffer),size);
- if constexpr (!ME1_RENDERER_DIAGNOSTICS_OFF) Blackbox116::Address(Blackbox116::Id(buffer.buffer),buffer.bda_addr);
+ if (!ME1_RENDERER_DIAGNOSTICS_OFF) Blackbox116::Create(1,Blackbox116::Id(buffer.buffer),size);
+ if (!ME1_RENDERER_DIAGNOSTICS_OFF) Blackbox116::Address(Blackbox116::Id(buffer.buffer),buffer.bda_addr);
  VA1354::Add(Blackbox116::Id(buffer.buffer),size,buffer.bda_addr,Blackbox116::Id(vk::DeviceMemory{T351::imported.mem}),0,T351::imported.size,va_usage,va_eligible,true,"T351");
  VA1354::Guest(Blackbox116::Id(buffer.buffer),addr,true,"T351");
  VA1354::Dump("startup/T351");
@@ -320,7 +320,7 @@ std::pair<u8*, u64> StreamBuffer::Map(u64 size, u64 alignment, bool allow_wait) 
         return {nullptr, 0};
     }
 
-    if constexpr (!ME1_RENDERER_DIAGNOSTICS_OFF) Blackbox116::Life(4,1,Blackbox116::Id(Handle()),offset,size,scheduler->CurrentTick(),scheduler->GetMasterSemaphore()->KnownGpuTick());
+    if (!ME1_RENDERER_DIAGNOSTICS_OFF) Blackbox116::Life(4,1,Blackbox116::Id(Handle()),offset,size,scheduler->CurrentTick(),scheduler->GetMasterSemaphore()->KnownGpuTick());
     return {mapped_data.data() + offset, offset};
 }
 

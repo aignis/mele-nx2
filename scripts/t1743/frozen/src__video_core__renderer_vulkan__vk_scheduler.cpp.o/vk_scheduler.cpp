@@ -314,7 +314,7 @@ void Scheduler::BeginRendering(const RenderState& new_state) {
     };
 
     if (T487::Active()) T487::BeginRender(*this);
-    if constexpr (!ME1_RENDERER_DIAGNOSTICS_OFF) Blackbox116::Rendering(rendering_info);
+    if (!ME1_RENDERER_DIAGNOSTICS_OFF) Blackbox116::Rendering(rendering_info);
     current_cmdbuf.beginRendering(rendering_info);
 }
 
@@ -848,7 +848,7 @@ void Scheduler::BeginRendering(const RenderState& new_state) {
         .pStencilAttachment = db.has_stencil ? &stencil_attachment : nullptr,
     };
 
-    if constexpr (!ME1_RENDERER_DIAGNOSTICS_OFF) Blackbox116::Rendering(rendering_info);
+    if (!ME1_RENDERER_DIAGNOSTICS_OFF) Blackbox116::Rendering(rendering_info);
     current_cmdbuf.beginRendering(rendering_info);
 }
 

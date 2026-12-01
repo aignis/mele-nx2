@@ -1245,7 +1245,7 @@ void TextureCache::TouchImage(const Image& image) {
 
 void TextureCache::DeleteImage(ImageId image_id) {
     Image& image = slot_images[image_id];
-    if constexpr (!ME1_RENDERER_DIAGNOSTICS_OFF) Blackbox116::Life(2,3,Blackbox116::Id(image.GetImage()),0,image.info.guest_size,scheduler.CurrentTick(),scheduler.GetMasterSemaphore()->KnownGpuTick());
+    if (!ME1_RENDERER_DIAGNOSTICS_OFF) Blackbox116::Life(2,3,Blackbox116::Id(image.GetImage()),0,image.info.guest_size,scheduler.CurrentTick(),scheduler.GetMasterSemaphore()->KnownGpuTick());
     ASSERT_MSG(!image.IsTracked(), "Image was not untracked");
     ASSERT_MSG(False(image.flags & ImageFlagBits::Registered), "Image was not unregistered");
 
@@ -2483,7 +2483,7 @@ void TextureCache::TouchImage(const Image& image) {
 
 void TextureCache::DeleteImage(ImageId image_id) {
     Image& image = slot_images[image_id];
-    if constexpr (!ME1_RENDERER_DIAGNOSTICS_OFF) Blackbox116::Life(2,3,Blackbox116::Id(image.GetImage()),0,image.info.guest_size,scheduler.CurrentTick(),scheduler.GetMasterSemaphore()->KnownGpuTick());
+    if (!ME1_RENDERER_DIAGNOSTICS_OFF) Blackbox116::Life(2,3,Blackbox116::Id(image.GetImage()),0,image.info.guest_size,scheduler.CurrentTick(),scheduler.GetMasterSemaphore()->KnownGpuTick());
     ASSERT_MSG(!image.IsTracked(), "Image was not untracked");
     ASSERT_MSG(False(image.flags & ImageFlagBits::Registered), "Image was not unregistered");
 

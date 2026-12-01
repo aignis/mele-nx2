@@ -53,7 +53,7 @@ void MasterSemaphore::Refresh() {
         T272::RefreshResult(static_cast<int32_t>(counter_result),this_tick,reinterpret_cast<uintptr_t>(__builtin_extract_return_addr(__builtin_return_address(0))));
         ASSERT_MSG(counter_result == vk::Result::eSuccess,
                    "Failed to get master semaphore value: {}", vk::to_string(counter_result));
-        if constexpr (!ME1_RENDERER_DIAGNOSTICS_OFF) Blackbox116::Observed(cntr,1);
+        if (!ME1_RENDERER_DIAGNOSTICS_OFF) Blackbox116::Observed(cntr,1);
         counter = cntr;
         if (counter < this_tick) {
             return;
@@ -75,7 +75,7 @@ vk::Result MasterSemaphore::Wait(u64 tick, u64 timeout_ns) {
         .semaphoreCount=1,.pSemaphores=&semaphore.get(),.pValues=&tick};
     const auto result=instance.GetDevice().waitSemaphores(&wait_info,timeout_ns);
     TerminalGPU::Error("gpu.wait",int(result));
-    if(result==vk::Result::eSuccess) if constexpr (!ME1_RENDERER_DIAGNOSTICS_OFF) Blackbox116::Observed(tick,2);
+    if(result==vk::Result::eSuccess) if (!ME1_RENDERER_DIAGNOSTICS_OFF) Blackbox116::Observed(tick,2);
     T63::Result(static_cast<int32_t>(result));
     if(result==vk::Result::eErrorDeviceLost) {Blackbox116::Dump("DeviceLost/wait", [&] { Journal115::Fatal(); T514::DeviceLost(instance.GetDevice(),instance.GetGraphicsQueue(),"wait"); });}
 #ifdef __SWITCH__

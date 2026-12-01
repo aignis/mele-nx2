@@ -25,21 +25,21 @@ struct Row {uint64_t handle{},generation{},size{},va{},memory{},offset{},allocat
 inline std::array<Row,8192> rows{};inline std::mutex mutex;inline uint64_t generation{},dropped{};
 inline std::atomic<bool> enabled{},allocator_bda{},lost{};inline int fd=-1;inline char driver[256]="unknown";
 inline void Write(const char* p,size_t n){
- if constexpr (ME1_RENDERER_DIAGNOSTICS_OFF) return;
+ if (ME1_RENDERER_DIAGNOSTICS_OFF) return;
 if(fd<0)return;while(n){auto k=::write(fd,p,n);if(k<=0)return;p+=k;n-=k;}}
 inline void Emit(const Row& r,const char* phase){
- if constexpr (ME1_RENDERER_DIAGNOSTICS_OFF) return;
+ if (ME1_RENDERER_DIAGNOSTICS_OFF) return;
 
  auto x=Intersect(r.va,r.size,r.guest,r.mapped);char line[1400];int n=snprintf(line,sizeof line,"T1354 phase=%s kind=%s buffer=0x%llx generation=%llu live=%u size=%llu buffer_va=0x%llx queried=%u eligible=%u feature=%u usage=0x%llx memory_id=0x%llx allocation_offset=%llu allocation_size=%llu block_va=UNKNOWN guest_mapping=%u guest=0x%llx overlap=[0x%llx,0x%llx) overlap_guest_valid=%u overlap_guest=[0x%llx,0x%llx)\n",phase,r.kind,(unsigned long long)r.handle,(unsigned long long)r.generation,r.live,(unsigned long long)r.size,(unsigned long long)r.va,r.queried,r.eligible,unsigned(enabled.load()),(unsigned long long)r.usage,(unsigned long long)r.memory,(unsigned long long)r.offset,(unsigned long long)r.allocation_size,r.mapped,(unsigned long long)r.guest,(unsigned long long)x.begin,(unsigned long long)x.end,x.guest_valid,(unsigned long long)x.guest_begin,(unsigned long long)x.guest_end);if(n>0)Write(line,size_t(n)<sizeof line?size_t(n):sizeof line-1);
 }
 inline void Dump(const char* phase){
- if constexpr (ME1_RENDERER_DIAGNOSTICS_OFF) return;
+ if (ME1_RENDERER_DIAGNOSTICS_OFF) return;
 
  std::unique_lock lock(mutex,std::try_to_lock);if(!lock.owns_lock()){Write("T1354 table_busy=1\n",19);return;}
  char line[512];auto n=snprintf(line,sizeof line,"T1354 phase=%s driver=%s feature=%u allocator_bda=%u dropped=%llu block_va=UNKNOWN no_memory_address_inference=1\n",phase,driver,unsigned(enabled.load()),unsigned(allocator_bda.load()),(unsigned long long)dropped);if(n>0)Write(line,size_t(n));for(auto& r:rows)if(r.handle)Emit(r,phase);if(fd>=0)::fsync(fd);
 }
 inline void Start(const char* path){
- if constexpr (ME1_RENDERER_DIAGNOSTICS_OFF) return;
+ if (ME1_RENDERER_DIAGNOSTICS_OFF) return;
 fd=::open(path,O_CREAT|O_WRONLY|O_APPEND,0666);Dump("startup");}
 inline bool Eligible(uint64_t usage,bool allocation){return !lost && enabled && (usage&0x20000u) && allocation;}
 inline void Add(uint64_t h,uint64_t size,uint64_t va,uint64_t mem,uint64_t off,uint64_t allocsize,uint64_t usage,bool eligible,bool queried,const char* kind){
@@ -48,7 +48,7 @@ inline void Add(uint64_t h,uint64_t size,uint64_t va,uint64_t mem,uint64_t off,u
 }
 
 inline void GuardLog(const char* phase){
- if constexpr (ME1_RENDERER_DIAGNOSTICS_OFF) return;
+ if (ME1_RENDERER_DIAGNOSTICS_OFF) return;
 
  char line[1200];int n=snprintf(line,sizeof line,"T1357 phase=%s frozen=%u requested=%u cfg_valid=%u supported=%u enabled=%u rc=%d created=%u buffer=0x%llx size=0x%llx queried_va=0x%llx va_valid=%u reserved_candidate=[0x%llx,0x%llx) sparse_space=0x%llx max_buffer=0x%llx backing=NONE bind=NONE covers_window=%u import_seen=%u import_ge4g=%u guard_accredited=%u\n",phase,Guard1357::frozen,Guard1357::requested,Guard1357::cfg_valid,Guard1357::supported,Guard1357::feature_enabled,Guard1357::rc,Guard1357::created,(unsigned long long)Guard1357::handle,(unsigned long long)Guard1357::bytes,(unsigned long long)Guard1357::va,Guard1357::va_valid,(unsigned long long)Guard1357::va,(unsigned long long)(Guard1357::va_valid?Guard1357::va+Guard1357::bytes:0),(unsigned long long)Guard1357::sparse_space,(unsigned long long)Guard1357::max_buffer,Guard1357::CoversWindow(Guard1357::va),Guard1357::import_seen,Guard1357::import_above,Guard1357::coverage);if(n>0)Write(line,size_t(n)<sizeof line?size_t(n):sizeof line-1);if(fd>=0)::fsync(fd);
 }

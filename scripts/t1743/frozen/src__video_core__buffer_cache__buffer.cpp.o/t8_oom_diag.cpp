@@ -113,7 +113,7 @@ static unsigned bink_active{};
 extern "C" void t537_bink_handle(unsigned h,int active) {
  if(h>=1024)return;
  std::lock_guard lock(t33_mutex);
- if(bink_handles[h]!=bool(active)){bink_handles[h]=active; if(active){if constexpr (!ME1_RENDERER_DIAGNOSTICS_OFF) Blackbox116::Create(4,uint64_t(h)+1);++bink_active;++T63::opens;}else {if constexpr (!ME1_RENDERER_DIAGNOSTICS_OFF) Blackbox116::Life(6,4,uint64_t(h)+1);--bink_active;++T63::closes;}}
+ if(bink_handles[h]!=bool(active)){bink_handles[h]=active; if(active){if (!ME1_RENDERER_DIAGNOSTICS_OFF) Blackbox116::Create(4,uint64_t(h)+1);++bink_active;++T63::opens;}else {if (!ME1_RENDERER_DIAGNOSTICS_OFF) Blackbox116::Life(6,4,uint64_t(h)+1);--bink_active;++T63::closes;}}
 }
 extern "C" int t537_bink_active(){std::lock_guard lock(t33_mutex);return bink_active!=0;}
 extern "C" void t537_work(int compute) {std::lock_guard lock(t33_mutex);if(compute)++t537_dispatches;else ++t537_draws;}

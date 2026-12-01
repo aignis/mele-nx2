@@ -29,9 +29,8 @@ for arch in (['host','arm64'] if a.arch=='both' else [a.arch]):
  common=['-DME1_RENDERER_DIAGNOSTICS_OFF='+os.environ.get('T1743_OFF','1'),'-I'+str(BASE),'-Wl,--gc-sections',str(out/('runtime-'+arch+'.o')),'-std=c++23','-O2','-pthread','-I'+str(HERE/'source'),'-I'+str(inc),str(HERE/'fatal_test.cpp'),str(HERE/'exit_fixture.cpp'),str(HERE/'source/exit_hooks.cpp'),'-Wl,--wrap=abort,--wrap=_Z16assert_fail_implv,--wrap=_Z16unreachable_implv,--wrap=__assert_func','-o',str(binary)]
  if arch=='host':cmd=['g++']+common;prefix=[]
  else:
-  lib=SYS/'usr/lib/aarch64-linux-gnu'
-  cmd=['/usr/lib/llvm-19/bin/clang++','--target=aarch64-linux-gnu','-B/usr/lib/gcc-cross/aarch64-linux-gnu/13','-L/usr/lib/gcc-cross/aarch64-linux-gnu/13','--sysroot='+str(SYS),'-stdlib=libc++','-fexperimental-library','-nostdinc++','-isystem',str(SYS/'usr/lib/llvm-19/include/c++/v1'),'-L'+str(lib),'-Wl,-rpath-link,'+str(lib)]+common
-  prefix=['qemu-aarch64-static','-cpu','neoverse-n2','-L',str(SYS),'-E','LD_LIBRARY_PATH='+str(lib)]
+  cmd=['aarch64-linux-gnu-g++','-static']+common
+  prefix=['qemu-aarch64-static','-cpu','max']
  (out/(arch+'-build.json')).write_text(json.dumps(cmd,indent=2));run(cmd,arch+'-build.log')
  for mode in ['normal','partial','eintr','error','zero','fsync','statusfail','concurrent','concurrent_abort','concurrent_oom','timeout','reentrant','abort','assert','assert_libc','oom','oom_fatal','oom_error','busy','binaryfail','interrupted','oom_denied']:
   path=out/(arch+'-'+mode+'.bin')

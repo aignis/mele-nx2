@@ -1125,11 +1125,11 @@ void BufferCache::DeleteBuffer(BufferId buffer_id) {
     const auto bytes = buffer.SizeBytes();
     const auto address = buffer.CpuAddr();
     const auto retirement = scheduler.CurrentTick();
-    if constexpr (!ME1_RENDERER_DIAGNOSTICS_OFF) Blackbox116::Life(2,1,Blackbox116::Id(buffer.Handle()),0,bytes,retirement,scheduler.GetMasterSemaphore()->KnownGpuTick());
+    if (!ME1_RENDERER_DIAGNOSTICS_OFF) Blackbox116::Life(2,1,Blackbox116::Id(buffer.Handle()),0,bytes,retirement,scheduler.GetMasterSemaphore()->KnownGpuTick());
     t196_lifetime("retire", buffer_id.index, address, bytes, retirement,
                    scheduler.GetMasterSemaphore()->KnownGpuTick(), retirement);
     const auto destroy = [this, buffer_id, bytes, address, retirement] {
-        if constexpr (!ME1_RENDERER_DIAGNOSTICS_OFF) Blackbox116::Life(3,1,Blackbox116::Id(slot_buffers[buffer_id].Handle()),0,bytes,scheduler.CurrentTick(),scheduler.GetMasterSemaphore()->KnownGpuTick());
+        if (!ME1_RENDERER_DIAGNOSTICS_OFF) Blackbox116::Life(3,1,Blackbox116::Id(slot_buffers[buffer_id].Handle()),0,bytes,scheduler.CurrentTick(),scheduler.GetMasterSemaphore()->KnownGpuTick());
         slot_buffers.erase(buffer_id);
         t196_lifetime("destroy", buffer_id.index, address, bytes, scheduler.CurrentTick(),
                        scheduler.GetMasterSemaphore()->KnownGpuTick(), retirement);

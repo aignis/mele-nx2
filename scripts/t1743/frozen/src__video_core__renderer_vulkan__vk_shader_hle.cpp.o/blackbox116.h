@@ -29,7 +29,7 @@ template<class T> struct Ring {
  std::array<Slot,Capacity> slots{};
  std::atomic<uint64_t> next{}, dropped{};
  void Publish(T& value) {
-  if constexpr (ME1_RENDERER_DIAGNOSTICS_OFF) return;
+  if (ME1_RENDERER_DIAGNOSTICS_OFF) return;
   value.serial=next.fetch_add(1)+1; auto& s=slots[(value.serial-1)%Capacity];
   if(s.busy.test_and_set(std::memory_order_acquire)) {++dropped;return;}
   // A delayed publisher may never overwrite a newer generation of this slot.
@@ -52,12 +52,12 @@ inline std::atomic_flag registry_lock{};
 inline std::atomic<uint64_t> generations{}, registry_misses{}, dump_busy{};
 inline std::atomic<uint64_t> current_tick{}, completed_tick{};
 inline void Observed(uint64_t tick,uint64_t source) {
- if constexpr (ME1_RENDERER_DIAGNOSTICS_OFF) return;
+ if (ME1_RENDERER_DIAGNOSTICS_OFF) return;
 Observation o{.tick=tick,.cpu_ns=ClockNs(),.source=source};observations.Publish(o);}
 // Registry is a bounded probe table. Failure is explicit, never an invented generation.
 inline Resource Lookup(uint64_t kind,uint64_t handle,bool create=false,Resource seed={}) {
  Resource out{.kind=kind,.handle=handle};
- if constexpr (ME1_RENDERER_DIAGNOSTICS_OFF) return out;
+ if (ME1_RENDERER_DIAGNOSTICS_OFF) return out;
  if(!handle) return out;
  if(registry_lock.test_and_set(std::memory_order_acquire)) {++registry_misses;return out;}
  const auto start=((handle>>3)^(kind*131))%RegistrySize;
@@ -73,19 +73,19 @@ inline Resource Lookup(uint64_t kind,uint64_t handle,bool create=false,Resource 
  registry_lock.clear(std::memory_order_release);return out;
 }
 inline void EventFor(uint64_t action,Resource r,uint64_t tick=0,uint64_t done=0) {
- if constexpr (ME1_RENDERER_DIAGNOSTICS_OFF) return;
+ if (ME1_RENDERER_DIAGNOSTICS_OFF) return;
 
  r.current=tick ? tick:current_tick.load();r.completed=done ? done:completed_tick.load();
  Event e{.action=action,.resource=r,.flags=uint64_t(!tick)|uint64_t(!r.generation)*2,.cpu_ns=ClockNs()};events.Publish(e);
 }
 inline void Create(uint64_t kind,uint64_t h,uint64_t size=0,uint64_t address=0,uint64_t parent=0,uint64_t offset=0,uint64_t extent=0) {
- if constexpr (ME1_RENDERER_DIAGNOSTICS_OFF) return;
+ if (ME1_RENDERER_DIAGNOSTICS_OFF) return;
 
  auto pg=parent?Lookup(3,parent).generation:0;
  auto r=Lookup(kind,h,true,Resource{.parent=parent,.offset=offset,.size=size,.address=address,.parent_generation=pg,.extent=extent});EventFor(1,r);
 }
 inline void Address(uint64_t h,uint64_t address) {
- if constexpr (ME1_RENDERER_DIAGNOSTICS_OFF) return;
+ if (ME1_RENDERER_DIAGNOSTICS_OFF) return;
 
  auto r=Lookup(1,h);r.address=address;
  if(!registry_lock.test_and_set(std::memory_order_acquire)) {
@@ -96,12 +96,12 @@ inline void Address(uint64_t h,uint64_t address) {
  EventFor(5,r);
 }
 inline void Life(uint64_t action,uint64_t kind,uint64_t h,uint64_t offset=0,uint64_t size=0,uint64_t tick=0,uint64_t done=0) {
- if constexpr (ME1_RENDERER_DIAGNOSTICS_OFF) return;
+ if (ME1_RENDERER_DIAGNOSTICS_OFF) return;
 
  auto r=Lookup(kind,h);r.offset=offset;if(size)r.size=size;EventFor(action,r,tick,done);
 }
 inline Resource Use(uint64_t kind,uint64_t h,uint64_t tick,uint64_t& flags) {
- if constexpr (ME1_RENDERER_DIAGNOSTICS_OFF) return {};
+ if (ME1_RENDERER_DIAGNOSTICS_OFF) return {};
 
  auto r=Lookup(kind,h);if(h && !r.generation)flags|=UnknownResource;
  if(h && !registry_lock.test_and_set(std::memory_order_acquire)) {

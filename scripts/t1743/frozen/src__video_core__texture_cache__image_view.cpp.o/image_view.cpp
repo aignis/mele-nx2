@@ -141,7 +141,7 @@ ImageView::ImageView(const Vulkan::Instance& instance, const ImageViewInfo& info
     ASSERT_MSG(view_result == vk::Result::eSuccess, "Failed to create image view: {}",
                vk::to_string(view_result));
     image_view = std::move(view);
-    if constexpr (!ME1_RENDERER_DIAGNOSTICS_OFF) Blackbox116::Create(2,Blackbox116::Id(*image_view),image.info.guest_size,image.info.guest_address,Blackbox116::Id(image.GetImage()),uint64_t(info.range.base.level)|(uint64_t(info.range.base.layer)<<32),uint64_t(info.range.extent.levels)|(uint64_t(info.range.extent.layers)<<32));
+    if (!ME1_RENDERER_DIAGNOSTICS_OFF) Blackbox116::Create(2,Blackbox116::Id(*image_view),image.info.guest_size,image.info.guest_address,Blackbox116::Id(image.GetImage()),uint64_t(info.range.base.level)|(uint64_t(info.range.base.layer)<<32),uint64_t(info.range.extent.levels)|(uint64_t(info.range.extent.layers)<<32));
 
     const auto view_aspect = aspect & vk::ImageAspectFlagBits::eDepth     ? "Depth"
                              : aspect & vk::ImageAspectFlagBits::eStencil ? "Stencil"
@@ -154,6 +154,6 @@ ImageView::ImageView(const Vulkan::Instance& instance, const ImageViewInfo& info
         info.range.base.layer + info.range.extent.layers - 1, view_aspect);
 }
 
-ImageView::~ImageView() { if(image_view) if constexpr (!ME1_RENDERER_DIAGNOSTICS_OFF) Blackbox116::Life(3,2,Blackbox116::Id(*image_view)); }
+ImageView::~ImageView() { if(image_view) if (!ME1_RENDERER_DIAGNOSTICS_OFF) Blackbox116::Life(3,2,Blackbox116::Id(*image_view)); }
 
 } // namespace VideoCore

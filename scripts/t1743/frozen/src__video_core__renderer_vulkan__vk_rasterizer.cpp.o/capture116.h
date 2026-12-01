@@ -7,7 +7,7 @@ inline thread_local Dispatch scratch;
 template<class Writes,class Push> void Capture(uint64_t tick,uint64_t done,vk::Pipeline pipeline,uint64_t shader,
  const Writes& writes,const Push& push,bool indirect,uint64_t x,uint64_t y,uint64_t z,
  vk::Buffer args={},uint64_t base=0,uint64_t argsize=0,bool direct_addresses=false) {
- if constexpr (ME1_RENDERER_DIAGNOSTICS_OFF) return;
+ if (ME1_RENDERER_DIAGNOSTICS_OFF) return;
 
  auto& d=scratch;
  d.cpu_ns=ClockNs();
