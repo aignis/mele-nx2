@@ -1,0 +1,352 @@
+{
+  "task": "T1733",
+  "variant_id": "barriers133-all-corpus-dmb",
+  "status": "READY_FOR_PARALLEL_REVIEW_AND_ISA",
+  "utc": "2026-12-01T22:53:22.531683+00:00",
+  "artifacts": {
+    "nro": {
+      "path": "out/140-no-corpus-dmb/140-no-corpus-dmb-on133-ME1.nro",
+      "sha256": "ca326aa1eadfdefe8d8b1076e7029ee63fb9efff40ece00e67968dceb56ea3bf",
+      "bytes": 189616184
+    },
+    "elf_raw": {
+      "path": "out/140-no-corpus-dmb/140-no-corpus-dmb-on133-ME1.elf",
+      "sha256": "ccaf8449dfd82672adc916c87ea62766d02c8e5b714dfb7fb35e2715202f4619",
+      "bytes": 385994584
+    },
+    "elf_final": {
+      "path": "out/140-no-corpus-dmb/140-no-corpus-dmb-on133-ME1-nx2.elf",
+      "sha256": "f00c766805f74884516490cbc38f8c1f5e89d5651db193b2df5741d885da4520",
+      "bytes": 385994584
+    },
+    "map": {
+      "path": "out/140-no-corpus-dmb/140-no-corpus-dmb-on133-ME1.map",
+      "sha256": "af14c8f185baa9b3100fd0e5c72befc0aeda78e82812f9f4cd044f95ecb8fa25",
+      "bytes": 29344304
+    },
+    "nacp": {
+      "path": "out/140-no-corpus-dmb/140-no-corpus-dmb-on133-ME1.nacp",
+      "sha256": "4d6c52fac33aa0e2ba81b6d82cd1614d5c4f939ffd276a07a88e0ffa009f19a4",
+      "bytes": 16384
+    }
+  },
+  "transformed_corpus_objects": 463,
+  "total_dmb_to_nop": 2069073,
+  "checks": {
+    "transformation_receipts": "PASS",
+    "exact_133_load_order_554": "PASS",
+    "clean_link": "PASS",
+    "check_nro": "PASS",
+    "e1_validation_incorporated": {
+      "qemu": {
+        "task": "T1730 (Pruebas funcionales QEMU por variante)",
+        "variant_id": "barriers133-all-corpus-dmb",
+        "executed_utc": "2026-12-01T22:39:07Z",
+        "inherited_from_t837": false,
+        "tool": "/usr/bin/qemu-aarch64-static",
+        "compiler": "/usr/bin/aarch64-linux-gnu-gcc",
+        "status": "PASS_FUNCTIONAL_QEMU_SINGLE_AND_MT_SMOKE",
+        "stats": {
+          "functional_cases_passed": 24,
+          "functional_cases_failed": 0,
+          "mutant_detected": 1,
+          "priv_stack_anomalies": 0,
+          "lse_counter": 8192,
+          "lse_expected": 8192,
+          "acqrel_mp_anomalies": 0
+        },
+        "real_fragments_tested": [
+          {
+            "object": "code_000.o",
+            "sec_offset": "0x60",
+            "category": "tso_diamond_slow_dmb_ishld",
+            "kind": "load_dmb_ishld",
+            "orig_words": [
+              "0xf8706b90",
+              "0xd50339bf"
+            ],
+            "trans_words": [
+              "0xf8706b90",
+              "0xd503201f"
+            ]
+          },
+          {
+            "object": "code_001.o",
+            "sec_offset": "0x8c",
+            "category": "tso_diamond_slow_dmb_ishld",
+            "kind": "load_dmb_ishld",
+            "orig_words": [
+              "0xf8706b93",
+              "0xd50339bf"
+            ],
+            "trans_words": [
+              "0xf8706b93",
+              "0xd503201f"
+            ]
+          },
+          {
+            "object": "code_002.o",
+            "sec_offset": "0x70",
+            "category": "tso_diamond_slow_dmb_ishld",
+            "kind": "load_dmb_ishld",
+            "orig_words": [
+              "0xf8706b8c",
+              "0xd50339bf"
+            ],
+            "trans_words": [
+              "0xf8706b8c",
+              "0xd503201f"
+            ]
+          },
+          {
+            "object": "code_003.o",
+            "sec_offset": "0xac",
+            "category": "tso_diamond_slow_dmb_ishld",
+            "kind": "load_dmb_ishld",
+            "orig_words": [
+              "0xf8706b93",
+              "0xd50339bf"
+            ],
+            "trans_words": [
+              "0xf8706b93",
+              "0xd503201f"
+            ]
+          },
+          {
+            "object": "code_004.o",
+            "sec_offset": "0x74",
+            "category": "tso_diamond_slow_dmb_ishld",
+            "kind": "load_dmb_ishld",
+            "orig_words": [
+              "0xf8706b8d",
+              "0xd50339bf"
+            ],
+            "trans_words": [
+              "0xf8706b8d",
+              "0xd503201f"
+            ]
+          },
+          {
+            "object": "code_005.o",
+            "sec_offset": "0xe8",
+            "category": "tso_diamond_slow_dmb_ishld",
+            "kind": "load_dmb_ishld",
+            "orig_words": [
+              "0xf8706b98",
+              "0xd50339bf"
+            ],
+            "trans_words": [
+              "0xf8706b98",
+              "0xd503201f"
+            ]
+          },
+          {
+            "object": "code_006.o",
+            "sec_offset": "0x108",
+            "category": "uncond_stack_rbp_proven_add",
+            "kind": "load_dmb_ishld",
+            "orig_words": [
+              "0xf8706b96",
+              "0xd50339bf"
+            ],
+            "trans_words": [
+              "0xf8706b96",
+              "0xd503201f"
+            ]
+          },
+          {
+            "object": "code_007.o",
+            "sec_offset": "0xb8",
+            "category": "uncond_stack_rbp_proven_add",
+            "kind": "load_dmb_ishld",
+            "orig_words": [
+              "0xf8706b8b",
+              "0xd50339bf"
+            ],
+            "trans_words": [
+              "0xf8706b8b",
+              "0xd503201f"
+            ]
+          },
+          {
+            "object": "code_008.o",
+            "sec_offset": "0xcc",
+            "category": "uncond_stack_rbp_proven_add",
+            "kind": "load_dmb_ishld",
+            "orig_words": [
+              "0xf8706b98",
+              "0xd50339bf"
+            ],
+            "trans_words": [
+              "0xf8706b98",
+              "0xd503201f"
+            ]
+          },
+          {
+            "object": "code_009.o",
+            "sec_offset": "0x78",
+            "category": "tso_diamond_slow_dmb_ishld",
+            "kind": "load_dmb_ishld",
+            "orig_words": [
+              "0xf8706b93",
+              "0xd50339bf"
+            ],
+            "trans_words": [
+              "0xf8706b93",
+              "0xd503201f"
+            ]
+          },
+          {
+            "object": "code_010.o",
+            "sec_offset": "0x13c",
+            "category": "tso_diamond_slow_dmb_ish",
+            "kind": "dmb_ish_store",
+            "orig_words": [
+              "0xd5033bbf",
+              "0xb8306b91"
+            ],
+            "trans_words": [
+              "0xd503201f",
+              "0xb8306b91"
+            ]
+          },
+          {
+            "object": "code_011.o",
+            "sec_offset": "0xcc",
+            "category": "tso_diamond_slow_dmb_ish",
+            "kind": "dmb_ish_store",
+            "orig_words": [
+              "0xd5033bbf",
+              "0xb8306b91"
+            ],
+            "trans_words": [
+              "0xd503201f",
+              "0xb8306b91"
+            ]
+          }
+        ],
+        "offsets_tested_per_fragment": [
+          "0x40 (aligned)",
+          "0x3d (16B-crossing unaligned)"
+        ],
+        "limits": [
+          "qemu-aarch64-static on x86-64 host executes under host TSO and does NOT expose ARMv8 weak-memory reorderings; functional equivalence PASS does not certify physical ARMv8 weak-ordering safety."
+        ]
+      },
+      "ordering": {
+        "task": "T1730 (Banco de concurrencia y orden debilitado - corpus)",
+        "variant_id": "barriers133-all-corpus-dmb",
+        "executed_utc": "2026-12-01T22:39:07Z",
+        "inherited_from_t837": false,
+        "qemu_mt_checks": {
+          "private_stack_2threads_x_4096": {
+            "anomalies": 0,
+            "status": "PASS"
+          },
+          "lse_ldaddal_2threads_x_4096": {
+            "observed": 8192,
+            "expected": 8192,
+            "status": "PASS"
+          },
+          "acqrel_ldapr_stlr_mp_4096": {
+            "anomalies": 0,
+            "status": "PASS"
+          }
+        },
+        "architectural_arm64_memory_order_assessment": {
+          "aligned_heap_global_tso_fastpath_ldapr_stlr": "CONSERVED_UNMODIFIED (1,599,649 corpus acquire-release loads/stores intact)",
+          "lse_atomics_4674_in_corpus": "CONSERVED_UNMODIFIED",
+          "runtime_indirect_dispatch_4_dmb": "CONSERVED_UNMODIFIED",
+          "unaligned_16B_crossing_slowpath_1474760": "WEAKENED_RISK_EXPLICIT (slow-path DMB ishld/ish replaced by NOP; unaligned 16B-crossing accesses lose TSO barrier on ARMv8)",
+          "unproven_rbp_and_indexed_28260": "WEAKENED_RISK_EXPLICIT (DMB replaced by NOP on accesses where RBP may hold heap/shared pointers)",
+          "standalone_x86_fences_inside_106119": "WEAKENED_RISK_EXPLICIT (explicit x86 MFENCE/LFENCE/SFENCE DMBs in corpus replaced by NOP)",
+          "escaping_stack_slot_pointers": "WEAKENED_RISK_EXPLICIT (same escape caveat as stack variant)",
+          "host_ctx_flag_strb_64910": "SAFE_ARCHITECTURALLY (thread-private LiftGuestContext PF/AF/DF bytes)"
+        },
+        "gate_verdict": "PASS_OBJECT_PACKAGE_WITH_DOCUMENTED_WEAKENED_ORDER_LIMITS",
+        "limits": [
+          "All 2,069,073 corpus DMBs are replaced by NOP; aligned ldapr/stlr and LSE remain, but unaligned 16B-crossing accesses, non-stack DMBs, and standalone corpus fences are architecturally weakened on ARMv8.",
+          "QEMU user-mode on x86-64 cannot manifest ARMv8 weak reorderings; physical Switch 2 validation is required before promoting any NRO."
+        ]
+      },
+      "independent_verify": {
+        "task": "T1730 (Verificador independiente binario DMB->NOP)",
+        "variant_id": "barriers133-all-corpus-dmb",
+        "verified_utc": "2026-12-01T22:38:25Z",
+        "status": "PASS",
+        "verified_transformed_objects": 463,
+        "verified_unchanged_objects": 3,
+        "total_corpus_objects_accounted": 466,
+        "total_patches_verified": 2069073,
+        "total_transformed_bytes_checked": 395370992,
+        "unauthorized_byte_diffs": 0,
+        "relocation_collisions": 0,
+        "non_dmb_words_modified": 0,
+        "headers_symbols_relocs_preserved_exact": true,
+        "transform_receipts_sha256": "f33f30ac6eb0eca4b4a142b7e03621b793b43299e3c740a4da57032e170b2559",
+        "offsets_manifest_sha256": "50211d9fb45c5340e90ec03667932d6ce7c1e294f3dcde3373da6284f5ffa4c2"
+      },
+      "frozen_package": {
+        "transform_receipts": {
+          "path": "/mnt/v/masseffect/me1-sw2/out/barriers133/corpus/transform-receipts.json",
+          "sha256": "f33f30ac6eb0eca4b4a142b7e03621b793b43299e3c740a4da57032e170b2559"
+        },
+        "offsets_manifest": {
+          "path": "/mnt/v/masseffect/me1-sw2/out/barriers133/corpus/offsets.tsv.gz",
+          "sha256": "50211d9fb45c5340e90ec03667932d6ce7c1e294f3dcde3373da6284f5ffa4c2"
+        },
+        "independent_verify": {
+          "path": "/mnt/v/masseffect/me1-sw2/out/barriers133/corpus/verify-result.json",
+          "sha256": "3a9d404ffd8d0759e8c9c10b5b905659df64f604c4c4ae1076ce14159e8966ca"
+        },
+        "qemu_tests": {
+          "path": "/mnt/v/masseffect/me1-sw2/out/barriers133/corpus/qemu-tests.json",
+          "sha256": "a9d4762a9dd28ffa26dcaf2bd78dc623a9202e201e661475d6d692ce2e6bf55d"
+        },
+        "concurrency_litmus": {
+          "path": "/mnt/v/masseffect/me1-sw2/out/barriers133/corpus/concurrency-litmus.json",
+          "sha256": "9abcd9788dd6f89e4b7139671d4c5e2816122d0812e1d72f1935a79ae1cca7c2"
+        }
+      }
+    },
+    "provenance": "PARTIAL_TRANSFORMATION_RECEIPT_PLUS_INHERITED_HASH",
+    "untouched_corpus_hashes": "PASS"
+  },
+  "delivery_classification": "PARTIAL_DIAGNOSTIC",
+  "startup_risk": "Unmeasured on Horizon; weakened unaligned/shared/fence ordering",
+  "gates": {
+    "review": "PENDING",
+    "isa": "PENDING",
+    "ftp": false
+  },
+  "input_recipe": {
+    "path": "out/barriers133/compose-corpus.json",
+    "sha256": "a9b42941cf4bd2abd1318dfbfb439e729f94045aae84ce5d4d2615efdc552100"
+  },
+  "integration_reference": {
+    "repository": "/home/icasula/e1-spin-fastpath/src",
+    "ref": "integration/me1",
+    "commit": "dcbcc1bc2db2b521dc1c2a4ceeef293b4e28e707",
+    "method": "exact frozen 133 effective link template and inputs; no source compilation"
+  },
+  "thor_protocol": {
+    "text": "out/t976/PROTOCOL.txt",
+    "normative": "out/t976/protocol.json",
+    "latest_AA_policy": "out/thor-frame-aa-20261129/preregistration.json",
+    "requirements": [
+      "Existing authorized ADB and deployed guest/resources; no installation performed",
+      "New complete AA calibration, frozen identity/policy/hash and thermal state",
+      "Exact principal thread lifetime CPU boundaries 30->150; sealed capture, no guest fault",
+      "8 candidate pairs AB/BA repeated four times; isolated run, no concurrent benchmark/profiler/debugger",
+      "CPU ratio and paired CI must satisfy frozen G=max(0.15,3*N); bank result is not Switch FPS",
+      "No game/menu controller injection accreditation provided by this offline protocol"
+    ]
+  },
+  "upload_blockers": [
+    "parallel review pending",
+    "incremental ISA pending",
+    "defensible >=5% estimate pending",
+    "quota selection and delivery authorization pending"
+  ],
+  "preserved_archives_manifest": "out/140-no-corpus-dmb/link-inputs/preserved-archives.json"
+}

@@ -1,0 +1,72 @@
+[
+  {
+    "original": "/home/icasula/e2-t1214-profiler/out/t1214/off/libguest_profiler_switch.a",
+    "preserved": "/mnt/v/masseffect/me1-sw2/out/140-no-corpus-dmb/link-inputs/archives/0-libguest_profiler_switch.a",
+    "sha256": "858187e103fa22767be0ed3735867f8a4d73fdc36663c4550e7473dd2ea315bf"
+  },
+  {
+    "original": "/mnt/v/masseffect/me1-sw2/out/121-memory-recovery-prepared/driver/lib/libouncevk.a",
+    "preserved": "/mnt/v/masseffect/me1-sw2/out/140-no-corpus-dmb/link-inputs/archives/1-libouncevk.a",
+    "sha256": "0860cb732797d06236708c195934a1a0a601d0e3468bffd5e245eb79727cfa1f"
+  },
+  {
+    "original": "/mnt/v/masseffect/me1-sw2/out/121-memory-recovery-prepared/driver/lib/libvulkan.a",
+    "preserved": "/mnt/v/masseffect/me1-sw2/out/140-no-corpus-dmb/link-inputs/archives/2-libvulkan.a",
+    "sha256": "9aba20c1ad32b3df8fdbcba8d459df222d36fbc8e39173f2a81bd4a477683ea4"
+  },
+  {
+    "original": "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libc.a",
+    "preserved": "/mnt/v/masseffect/me1-sw2/out/140-no-corpus-dmb/link-inputs/archives/3-libc.a",
+    "sha256": "9bf41282aadf7957fe18b8c1fc71394bf255fca6175c8b449fd3f23ff387a362"
+  },
+  {
+    "original": "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libg.a",
+    "preserved": "/mnt/v/masseffect/me1-sw2/out/140-no-corpus-dmb/link-inputs/archives/4-libg.a",
+    "sha256": "9bf41282aadf7957fe18b8c1fc71394bf255fca6175c8b449fd3f23ff387a362"
+  },
+  {
+    "original": "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libm.a",
+    "preserved": "/mnt/v/masseffect/me1-sw2/out/140-no-corpus-dmb/link-inputs/archives/5-libm.a",
+    "sha256": "e9d2e4ae3376222d8cac21f6f5143481e4ef5b58f51ba48c6d4b24b9e2c7bad7"
+  },
+  {
+    "original": "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libstdc++.a",
+    "preserved": "/mnt/v/masseffect/me1-sw2/out/140-no-corpus-dmb/link-inputs/archives/6-libstdc++.a",
+    "sha256": "6e1841249b7dad3b0b9a290c33dadfe58befbe41dda8a95cb32f4d84bf11a359"
+  },
+  {
+    "original": "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libsysbase.a",
+    "preserved": "/mnt/v/masseffect/me1-sw2/out/140-no-corpus-dmb/link-inputs/archives/7-libsysbase.a",
+    "sha256": "6e616a27169f07402bfd1a2df0693778b248c84597d1220a912b3a21f91f8026"
+  },
+  {
+    "original": "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/pic/libgcc.a",
+    "preserved": "/mnt/v/masseffect/me1-sw2/out/140-no-corpus-dmb/link-inputs/archives/8-libgcc.a",
+    "sha256": "0e3e6fcb85dc96548fc6421f0b756c7b55776c360300e83795e6280b3475f2db"
+  },
+  {
+    "original": "/opt/devkitpro/libounce/lib/libnx.a",
+    "preserved": "/mnt/v/masseffect/me1-sw2/out/140-no-corpus-dmb/link-inputs/archives/9-libnx.a",
+    "sha256": "371e42ce7ddf34169b86adc52180fe08c7c1727e2f462008c51963296e36a1d4"
+  },
+  {
+    "original": "/opt/devkitpro/libounce/lib/libounce.a",
+    "preserved": "/mnt/v/masseffect/me1-sw2/out/140-no-corpus-dmb/link-inputs/archives/10-libounce.a",
+    "sha256": "d61f7706841512fef961010114b56d226a0ac2d2a6c12287d2d65ddee929bd71"
+  },
+  {
+    "original": "/opt/devkitpro/portlibs/switch2/lib/libkaihen.a",
+    "preserved": "/mnt/v/masseffect/me1-sw2/out/140-no-corpus-dmb/link-inputs/archives/11-libkaihen.a",
+    "sha256": "de434c67f306392d9c08c9f5ecc9702f170c675109671bcd2a10141f45658df6"
+  },
+  {
+    "original": "/mnt/v/masseffect/me1-sw2/out/t1417-unwinder-nosve/libgcc.a",
+    "preserved": "/mnt/v/masseffect/me1-sw2/out/140-no-corpus-dmb/link-inputs/archives/12-libgcc.a",
+    "sha256": "8c0b9ef883abc9db134c03b50573abf2d509edc93b325978717736dcc087f8d0"
+  },
+  {
+    "original": "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a",
+    "preserved": "/mnt/v/masseffect/me1-sw2/out/140-no-corpus-dmb/link-inputs/archives/13-libshadps4_videocore_sw2.a",
+    "sha256": "1bd38d9098b9bd60d4c29809362b3e9509833eef2ef61ae57510741241a5f671"
+  }
+]

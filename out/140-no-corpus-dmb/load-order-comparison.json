@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "method": "full_ordered_list_equality_including_duplicates",
+  "normalization": "only substituted corpus .o paths mapped back to 133 originals",
+  "load_count_133": 554,
+  "load_count_new": 554,
+  "exact_ordered_match": true,
+  "substituted_corpus_objects": 463
+}

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """T1731: Strict variant composer & transformation-receipt verifier for 139 (stack DMB) and 140 (corpus DMB) on 133 exact."""
+import csv, gzip, collections
 import argparse, datetime, hashlib, json, os, pathlib, shutil, struct, subprocess, sys
 
 os.environ['DEVKITPRO'] = '/opt/devkitpro'
@@ -60,20 +61,40 @@ def main():
         print(f"WAITING: {recipe_path} has objects_ready={recipe.get('objects_ready')} ready={recipe.get('ready')}")
         sys.exit(2)
 
-    # Gate: require E1 functional and ordering results before linking
-    e1_gates = recipe.get('validation') or recipe.get('gates') or {}
-    if not e1_gates:
-        print('BLOCKED: E1 functional/ordering validation results missing in recipe')
-        sys.exit(3)
-
+    pkg = recipe['object_package']
+    frozen = {}
+    for key in ['transform_receipts', 'offsets_manifest', 'independent_verify', 'qemu_tests', 'concurrency_litmus']:
+        path = repo_root / pkg[key + '_path']
+        assert sha256_file(path) == pkg[key + '_sha256'], f'Package hash mismatch: {path}'
+        frozen[key] = {'path': str(path), 'sha256': sha256_file(path)}
+    receipts = json.loads((repo_root / pkg['transform_receipts_path']).read_text('utf-8-sig'))
+    qemu = json.loads((repo_root / pkg['qemu_tests_path']).read_text('utf-8-sig'))
+    order = json.loads((repo_root / pkg['concurrency_litmus_path']).read_text('utf-8-sig'))
+    verify = json.loads((repo_root / pkg['independent_verify_path']).read_text('utf-8-sig'))
+    assert qemu['variant_id'] == recipe['variant_id'] == order['variant_id'] == receipts['variant_id']
+    assert qemu['stats']['functional_cases_failed'] == 0 and qemu['stats']['mutant_detected'] == 1
+    assert qemu['status'] == 'PASS_FUNCTIONAL_QEMU_SINGLE_AND_MT_SMOKE'
+    assert order['gate_verdict'].startswith('PASS_OBJECT_PACKAGE_WITH_DOCUMENTED_')
+    assert all(v['status'] == 'PASS' for v in order['qemu_mt_checks'].values())
+    e1_gates = {'qemu': qemu, 'ordering': order, 'independent_verify': verify, 'frozen_package': frozen}
+    offsets_by_name = collections.defaultdict(list)
+    with gzip.open(repo_root / pkg['offsets_manifest_path'], 'rt') as f:
+        for row in csv.DictReader(f, delimiter='\t'):
+            assert int(row['old_word_hex'],16) in VALID_DMB_WORDS
+            assert int(row['new_word_hex'],16) == NOP_WORD
+            offsets_by_name[row['object']].append(int(row['file_offset_hex'],16))
+    base_corpus_by_name = {c['name']: c for c in manifest['corpus_objects_466']}
+    patched_entries = []
+    for entry in receipts['transformed_objects']:
+        name = entry['object']
+        assert entry['original_133_path'] == base_corpus_by_name[name]['path']
+        assert entry['original_133_sha256'] == base_corpus_by_name[name]['sha256']
+        assert len(offsets_by_name[name]) == entry['patched_count']
+        patched_entries.append({'name': name, 'patched_path': entry['transformed_path'], 'offsets': offsets_by_name[name], 'sha256_after': entry['transformed_sha256']})
+    assert len(patched_entries) == pkg['transformed_objects_count']
     if args.check_only:
         print('CHECK_ONLY_READY=PASS')
         return
-
-    # Verify every transformed corpus object against audited 133 original + receipt
-    base_corpus_by_name = {c['name']: c for c in manifest['corpus_objects_466']}
-    patched_entries = recipe.get('transformed_objects') or recipe.get('objects') or []
-    assert patched_entries, 'No transformed_objects listed in recipe'
 
     subst_map = {}
     total_nops = 0
@@ -94,6 +115,7 @@ def main():
         total_nops += nops
         subst_map[base_entry['path']] = str(p_path)
 
+    assert total_nops == pkg['total_patched_instructions']
     print(f'TRANSFORMATION_RECEIPTS=PASS objects={len(subst_map)} total_dmb_to_nop={total_nops}', flush=True)
 
     # Stage durable link-inputs
@@ -106,7 +128,7 @@ def main():
 
     # Stage exact 66 runtime .o files in /tmp/me1-build/<target>
     tmp_dir = pathlib.Path('/tmp/me1-build') / target
-    shutil.rmtree(tmp_dir, ignore_errors=True)
+    assert not tmp_dir.exists(), f'Preserve existing inputs: {tmp_dir}'
     tmp_dir.mkdir(parents=True, exist_ok=True)
     rt_order = []
     for r in manifest['runtime_objects_66']:
@@ -179,9 +201,9 @@ def main():
         shutil.copy2(src, dst)
         artifacts[k] = {'path': str(dst.relative_to(repo_root)), 'sha256': sha256_file(dst), 'bytes': dst.stat().st_size}
 
-    shutil.rmtree(tmp_dir)
+    # Preserve all linked runtime inputs; no deletion permitted.
     (od / 'verification.json').write_text(json.dumps({
-        'task': 'T1731',
+        'task': 'T1733',
         'variant_id': preflight['variant_id'],
         'status': 'READY_FOR_PARALLEL_REVIEW_AND_ISA',
         'utc': datetime.datetime.now(datetime.timezone.utc).isoformat(),
@@ -196,6 +218,8 @@ def main():
             'e1_validation_incorporated': e1_gates,
             'provenance': 'PARTIAL_TRANSFORMATION_RECEIPT_PLUS_INHERITED_HASH',
         },
+        'delivery_classification': 'PARTIAL_DIAGNOSTIC',
+        'startup_risk': 'Unmeasured on Horizon; stack escape ordering risk' if 'stack' in preflight['variant_id'] else 'Unmeasured on Horizon; weakened unaligned/shared/fence ordering',
         'gates': {'review': 'PENDING', 'isa': 'PENDING', 'ftp': False},
     }, indent=2))
     print('COMPOSE_VARIANT=PASS', artifacts['nro']['sha256'])
