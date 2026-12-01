@@ -70,6 +70,7 @@ routes=routes.replace(' pthread_t threads[4];',' recomp_sample_enabled=argc>1;\n
 routes=routes.replace(' printf(', ' assert(recomp_lookup_calls==(argc>1?160000:0));\n printf(')
 (out/'routes-adapted.c').write_text(routes)
 rf=(historical/'tests/arm64/indirect/acceptance/routes.S').read_text()
+rf+='\n.text\n.global _recomp_guest_context_v2\n_recomp_guest_context_v2:\n mrs x16,tpidr_el0\n add x16,x16,#:tprel_hi12:lift_host_main_context_v2\n add x16,x16,#:tprel_lo12_nc:lift_host_main_context_v2\n ret\n'
 rf+='\n.text\n'+''.join(f'.global _fn_0x{k}\n'+(f'.set _fn_0x{k},target_a\n' if int(k,16)==first else f'.set _fn_0x{k},target_b\n' if int(k,16)==second else f'_fn_0x{k}: ret\n') for k in keys)
 (tmp/'routes-fixture.S').write_text(rf)
 run('build-routes',['aarch64-linux-gnu-gcc','-static','-no-pie','-O2','-pthread','-DLIFT_INDIRECT_CACHE','-I'+str(out),out/'routes-adapted.c',tmp/'routes-fixture.S',out/'bare_dispatch_guest.S',out/'dispatch_gen_patched.c','-o',tmp/'routes'])
