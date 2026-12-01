@@ -53,6 +53,9 @@ def main():
  env=os.environ.copy();env.update(link['env']);link['env']['T1552_CORPUS_RECEIPT']=str(C/'receipt.json');env['T1552_CORPUS_RECEIPT']=str(C/'receipt.json');dump('link-command.json',dict(command=cmd,env=link['env'],cwd=str(SW)))
  dump('selected-inputs.json',dict(runtime=objects,corpus=corpus,archives=b['effective_archives'],metadata={str(x):sha(x) for x in scripts},cpu_receipt_sha256=sha(C/'receipt.json'),runtime_receipt_sha256=sha(P/'receipt.json'),partial_header_sha256=sha(P/'partial-mode.h')))
  with (O/'run-link.log').open('w') as f:subprocess.run(cmd,cwd=SW,env=env,stdout=f,stderr=subprocess.STDOUT,check=True)
+ finish(objects,b,cr,pr)
+
+def finish(objects,b,cr,pr):
  assert objects=={x.name:sha(x) for x in BUILD.glob('*.o')},'objects changed/recompiled'
  for src in (SW/(T+'.nro'),SW/(T+'.elf'),BUILD/(T+'-nx2.elf'),BUILD/(T+'.map')):shutil.copy2(src,O/src.name)
  with (O/'validate_link.json').open('w') as f:subprocess.run(['python3',str(C/'tests/validate_link.py'),str(O/(T+'.elf')),str(C)],stdout=f,check=True)
@@ -63,4 +66,14 @@ def main():
  for key,n in [('NRO',T+'.nro'),('ELF',T+'-nx2.elf'),('unstripped_ELF',T+'.elf')]:ident[key]=dict(name=n,bytes=(O/n).stat().st_size,sha256=sha(O/n))
  dump('identity-effective.json',ident)
  print('LINK CHECK_NRO ELF_TO_NRO PASS',ident['NRO'],flush=True)
-if __name__=='__main__':main()
+if __name__=='__main__':
+ import sys
+ if '--finish-linked' in sys.argv:
+  # Resume only verification/publication of the exact bound sealed link.
+  selected=read(O/'selected-inputs.json'); objects=selected['runtime']
+  for n,h in objects.items():verify(BUILD/n,h)
+  for group in ('corpus','archives','metadata'):
+   for path,h in selected[group].items():verify(path,h)
+  verify(C/'receipt.json',selected['cpu_receipt_sha256']);verify(P/'receipt.json',selected['runtime_receipt_sha256'])
+  finish(objects,read(B/'identity-effective.json'),read(C/'receipt.json'),read(P/'receipt.json'))
+ else:main()
