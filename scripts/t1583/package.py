@@ -1,0 +1,22 @@
+from pathlib import Path
+import hashlib,json,subprocess,shutil
+R=Path(__file__).resolve().parents[2];O=Path('/mnt/v/masseffect/me1-sw2/out/128b-driver-profile');B=O.parent/'128-normandy-profile-fixed';D=O.parent/'121-memory-recovery-prepared/driver'
+def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+commit=subprocess.check_output(['git','-C',str(R),'rev-parse','HEAD'],text=True).strip()
+patch=subprocess.check_output(['git','-C',str(R),'diff','06a3fc77c8aec6744d90c524189c5970e53bfa0d','--','runtime/switch/profiler'])
+(O/'delta.patch').write_bytes(patch)
+for name in ['build.py','package.py','test.c']:shutil.copy2(R/'scripts/t1583'/name,O/name)
+for name in ['switch_capture.c','driver_profile.h']:shutil.copy2(R/'runtime/switch/profiler'/name,O/name)
+inputs=[B/'RECIPE.txt',B/'128-normandy-profile-fixed-ME1-nx2.elf',D/'include/ouncevk/profile.h',D/'lib/libouncevk.a',O.parent/'128-normandy-profile-runtime/libguest_profiler_switch.a']
+recipe=dict(task='T1583',status='READY_FOR_COMPOSITION',ready=True,commit=commit,branch='e1/t1583-driver-profile',base=str(B),replace='T1214_PROFILER_LIB',library=str(O/'libguest_profiler_switch.a'),delta_objects=['switch_capture.c.o'],unchanged_archive_members=['profiler.c.o','capture.c.o','bridge.S.o'],driver='UNCHANGED',inputs={str(p):sha(p) for p in inputs},payload_sha256=sha(O/'libguest_profiler_switch.a'),objects_sha256={'switch_capture.c.o':sha(O/'objects/switch_capture.c.o')},review_and_isa='AFTER_COMPOSITION',ftp=False)
+(O/'compose-recipe.json').write_text(json.dumps(recipe,indent=2))
+(O/'RECIPE.txt').write_text(f"""T1583 (perfil del driver). READY delta para E2; commit {commit}. Rama e1/t1583-driver-profile.
+Base exacta out/128-normandy-profile-fixed; aplicar delta.patch sobre runtime 06a3fc77. Sustituir SOLO T1214_PROFILER_LIB con library de compose-recipe.json; no enlazar miembros sueltos. Driver, cuatro objetos runtime externos, corpus, texturas, presets y comportamiento restantes del 128 se conservan. Unico miembro modificado switch_capture.c.o; otros tres identicos por bytes, archive-members.json.
+Reproducir: python3 {R}/scripts/t1583/build.py; python3 {R}/scripts/t1583/package.py. Fuentes, test y comandos efectivos conservados aqui. Host y QEMU estatico PASS: cierre normal real de capture.c a 45 s, parada parcial, OFF sin lecturas ni logs, fallo de cada lectura, contador regresivo, incompleto, deltas, unidades, histogramas y maximos acumulados. Objeto Switch compilado con flags base y cabecera efectiva del driver; compile.log sin avisos.
+Lecturas sincronas en sampler justo antes del primer pc_tick admisible y despues de pc_finish efectivo, o parada parcial; cada lectura una sola vez, reset=false. Coste de lectura solo en dos fronteras; sin escritura de fichero desde sampler. Publicacion release/acquire sample_done conserva snapshots para escritor. PF_DRIVER usa lift_overlay_log del registro del run desde writer antes de sellar. OFF/no marca no llama al driver. No hay reset global, nuevo hilo ni nuevo fichero. Si el primer read consume el resto de la ventana y no hubo muestra se registra invalido.
+PF_DRIVER window da actual_start_ns/end_ns originales y before/after_ns de ambas lecturas en reloj monotono ns; la ventana del driver aproxima la de muestras y puede incluir actividad concurrente de todo el proceso. Deslizamiento/coste quedan visibles; no atribuir exclusivamente al guest ni afirmar intervalo exacto de 45 s entre snapshots. Sin cierre/log no hay resultado completo; state conserva COMPLETE/PARTIAL. Fallo inicial/final/incompleto/regresion no produce deltas ni ceros ficticios.
+Deltas execs/flushes/signals/syncs y count/buckets son eventos, exec_bytes bytes, total_us microsegundos por timer flush/join/acquire/present. Histograma muestra limites us, ultimo open_upper=1. Los cuatro tiempos pueden solaparse y NO se suman ni se consideran tiempo GPU. max_us start/end son acumulados desde ultimo reset del driver, peak_inflight start/end maximos de vida del proceso; NO maximos de esta captura ni deltas. Un reset externo que no cause regresion observable no se puede detectar.
+Falta composicion limpia, check_nro, revision e ISA del ELF final; sin prueba Horizon ni consola, sin FTP. API de lectura retenida por referencia fuerte nueva; comprobar seleccion del mismo libouncevk.a en map final.
+""")
+manifest={str(p.relative_to(O)):sha(p) for p in O.rglob('*') if p.is_file() and p.name!='manifest.json'}
+(O/'manifest.json').write_text(json.dumps(manifest,indent=2));print('READY',commit,recipe['payload_sha256'])

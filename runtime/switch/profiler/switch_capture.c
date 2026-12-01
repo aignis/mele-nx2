@@ -4,6 +4,7 @@
 #include <switch.h>
 #include <stdatomic.h>
 #include <stdio.h>
+#include "driver_profile.h"
 extern void lift_session_boot_trace(const char*,int64_t,int,const char*);
 extern _Thread_local LiftGuestContext *lift_host_active_context_v2;
 #ifndef PF_BUILD_ENABLE
@@ -19,6 +20,7 @@ extern int lift_pf_open(void);
 extern int lift_pf_write(const void*,size_t,void*);
 extern void lift_pf_close(int);
 static PfCapture capture;
+static PdCapture driver_capture;
 static PcMeta initial;
 static Thread sample_thread,write_thread;
 static atomic_uint ready,reason,sample_done;
@@ -44,9 +46,11 @@ static void sample(void*unused){
    else atomic_fetch_add(&rejected,1);
    atomic_store(&mark_state,3);
   }
-  pc_tick(&capture,now());atomic_store(&visible,capture.meta.state);svcSleepThread(PF_NS);
+  pd_tick(&driver_capture,&capture,now);
+  atomic_store(&visible,capture.meta.state);svcSleepThread(PF_NS);
  }
  if(!capture.finished)pc_finish(&capture,now(),atomic_load(&reason));
+ pd_close(&driver_capture,now);
  capture.meta.mark_rejected=atomic_load(&rejected);
  atomic_store(&visible,capture.meta.state);
  atomic_store_explicit(&sample_done,1,memory_order_release);
@@ -60,6 +64,7 @@ static void writer(void*unused){
   if(atomic_load(&reason)!=PC_IO&&!pc_drain(&capture,lift_pf_write,0))atomic_store(&reason,PC_IO);
   svcSleepThread(100000000ll);
  }
+ pd_dump(&driver_capture,capture.meta.actual_start_ns,capture.meta.end_ns,(unsigned)capture.meta.state);
  int ok=0;
  if(atomic_load(&reason)!=PC_IO)ok=pc_seal(&capture,lift_pf_write,0);
  lift_pf_close(ok&&capture.meta.state==PC_COMPLETE);
