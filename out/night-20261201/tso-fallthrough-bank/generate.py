@@ -43,7 +43,7 @@ for si,shape in enumerate(shapes):
   table.append({'shape':shape,'rd':rd,'entries':entry})
 A+=['.section .note.GNU-stack,"",%progbits'];B+=['.section .note.GNU-stack,"",%progbits']
 (O/'original-candidate.S').write_text('\n'.join(A)+'\n');(O/'slow-islands.S').write_text('\n'.join(B)+'\n')
-h=['typedef void (*Fn)(void);','struct Row { int load,n,sign,bits,rd; Fn fn[8]; Fn interior[3][10]; };','struct PC { uintptr_t pc; int op; };']
+h=['typedef void (*Fn)(void);','struct Row { int load,n,sign,bits,rd; Fn fn[8]; Fn interior[3][10]; };','struct PC { uintptr_t pc; int op,mode,row; };']
 keys=['add','eor','test','host','ordered','sign','plain','fence','return','done'];modes=['old','new','island','lost_fence','wrong_cond','lost_sign','lost_route','wrong_island']
 for row in table:
  for mode in modes:
@@ -55,9 +55,9 @@ for row in table:
  interiors=','.join('{'+','.join(ent[m]['ops'].get(k,'0') for k in keys)+'}' for m in modes[:3])
  h.append('{'+f'{int(d=="load")},{n},{int(s)},{b},{row["rd"]},'+'{'+fns+'},{'+interiors+'}},')
 h+=['};','static struct PC pcs[]={']
-for rec in manifest:
+for ri,rec in enumerate(manifest):
  for op in rec['ops']:
-  if op['key'] in ['plain','ordered']: h.append('{(uintptr_t)'+op['label']+','+str(1 if op['key']=='plain' else 2)+'},')
+  if op['key'] in ['plain','ordered']: h.append('{(uintptr_t)'+op['label']+','+str(1 if op['key']=='plain' else 2)+','+str(ri%8)+','+str(ri//8)+'},')
 h+=['};'];(O/'tables.h').write_text('\n'.join(h)+'\n')
 (O/'generation.json').write_text(json.dumps({'model_sha256':hashlib.sha256(model.read_bytes()).hexdigest(),'forms':shapes,'variants':manifest,'rows':len(table),'keys':keys,'modes':modes,'sample_reference':'../tso-diamond-contract/emitter-reference.txt','ABI_reference':'../arm64-dead-nzcv-bank/bank.py and ../packed-cache-asm/state.S; adapted capture/restore pattern, no runtime dependency'},indent=2)+'\n')
 print('generated',len(table),'rows',len(manifest),'functions')

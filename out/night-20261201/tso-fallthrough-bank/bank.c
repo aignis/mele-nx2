@@ -16,6 +16,9 @@ static sigjmp_buf jump;
 static struct Capture cap;
 static unsigned char *middle,*work;
 static size_t pagesize;
+struct Witness { uint64_t pc,addr,guest,arena,nzcv,sp,scratch; int row,mode,op,sig; };
+static struct Witness witnesses[3][2][2];
+static uint64_t active_guest,active_arena;
 static unsigned long cases,interiors,guards,faults,oracle_checks,mutants[8],wrap_cases;
 static void fail(const char *s,int row,int mode,uint64_t a) {fprintf(stderr,"FAIL %s row=%d mode=%d guest=%#lx sig=%d op=%d\n",s,row,mode,a,cap.sig,cap.op);exit(2);}
 static void handler(int sig,siginfo_t *si,void *ctx) {
@@ -23,7 +26,10 @@ static void handler(int sig,siginfo_t *si,void *ctx) {
  cap.x14=u->uc_mcontext.regs[14];cap.x16=u->uc_mcontext.regs[16];cap.x17=u->uc_mcontext.regs[17];cap.x20=u->uc_mcontext.regs[20];cap.x7=u->uc_mcontext.regs[7];
  cap.nzcv=u->uc_mcontext.pstate&0xf0000000ULL;cap.arena=u->uc_mcontext.regs[28];cap.sp1=u->uc_mcontext.sp;
  cap.pf=u->uc_mcontext.regs[4];cap.af=u->uc_mcontext.regs[5];cap.x15=u->uc_mcontext.regs[15];cap.sig=sig;cap.addr=(uintptr_t)si->si_addr;
- cap.op=0;for(unsigned i=0;i<sizeof(pcs)/sizeof(*pcs);i++)if(pcs[i].pc==u->uc_mcontext.pc){cap.op=pcs[i].op;break;}
+ cap.op=0;for(unsigned i=0;i<sizeof(pcs)/sizeof(*pcs);i++)if(pcs[i].pc==u->uc_mcontext.pc){
+ cap.op=pcs[i].op;int m=pcs[i].mode;
+ if(m<3){struct Witness *w=&witnesses[m][cap.op-1][sig==SIGBUS];if(!w->pc){w->pc=u->uc_mcontext.pc;w->addr=cap.addr;w->guest=active_guest;w->arena=active_arena;w->nzcv=cap.nzcv;w->sp=cap.sp1;w->scratch=cap.x7;w->row=pcs[i].row;w->mode=m;w->op=cap.op;w->sig=sig;}}
+ break;}
  if(!cap.op)_exit(90);
  siglongjmp(jump,1);
 }
@@ -35,6 +41,7 @@ __attribute__((noinline)) static struct Result execute(Fn fn,struct Row *r,uint6
  snapshot(before);memcpy(expected,before,192);memset(&cap,0,sizeof(cap));
  uint64_t readval=0;uintptr_t host=(uintptr_t)(arena+guest);
  if(oracle)memcpy(&readval,(void*)host,r->n);
+ active_guest=guest;active_arena=arena;
  if(sigsetjmp(jump,1)==0)bank_call(fn,arena,guest,val,(uint64_t)nzcv<<28,scratch,&cap);
  out.c=cap;snapshot(out.mem);
  if(cap.sp0!=cap.sp1||cap.nzcv!=((uint64_t)nzcv<<28)||cap.pf!=0x4444||cap.af!=0x5555||cap.x15!=0x1515||cap.arena!=arena)fail("ABI/SP/NZCV/canary",-1,-1,guest);
@@ -87,5 +94,7 @@ int main(void){
  }
  if(!faults||!wrap_cases||!mutants[0]||!mutants[4]||!mutants[5]||!mutants[6]||!mutants[7])return 8;
  printf("{\"status\":\"PASS_QEMU_FUNCTIONAL_ONLY\",\"rows\":%u,\"paired_cases\":%lu,\"interior_cases\":%lu,\"guard_cases\":%lu,\"fault_invocations\":%lu,\"oracle_checks\":%lu,\"predicate_wrap_cases\":%lu,\"mutant_mismatches\":[",nr,cases,interiors,guards,faults,oracle_checks,wrap_cases);
- for(unsigned m=0;m<8;m++)printf("%s%lu",m?",":"",mutants[m]);puts("]}");return 0;
+ for(unsigned m=0;m<8;m++)printf("%s%lu",m?",":"",mutants[m]);printf("],\"fault_witnesses\":[");unsigned wn=0;
+ for(int m=0;m<3;m++)for(int op=0;op<2;op++)for(int sg=0;sg<2;sg++){struct Witness *w=&witnesses[m][op][sg];if(w->pc){printf("%s{\"pc\":%lu,\"addr\":%lu,\"guest\":%lu,\"arena\":%lu,\"nzcv\":%lu,\"sp\":%lu,\"scratch\":%lu,\"row\":%d,\"mode\":%d,\"op\":%d,\"signal\":%d}",wn++?",":"",w->pc,w->addr,w->guest,w->arena,w->nzcv,w->sp,w->scratch,w->row,w->mode,w->op,w->sig);}}
+ puts("]}");return 0;
 }

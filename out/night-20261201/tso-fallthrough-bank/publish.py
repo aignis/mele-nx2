@@ -10,7 +10,7 @@ assert min(identity['free_bytes'].values())>40*1024**3
 if phase=='pre':
  for b in branches: assert not git('ls-remote','origin','refs/heads/'+b)
 git('read-tree',parent)
-files=[p for p in O.iterdir() if p.is_file() and p.suffix in ['.py','.c','.h','.S','.json','.log','.txt'] and p.name not in ['publication.json']]
+files=[p for p in O.iterdir() if p.is_file() and p.suffix in ['.py','.c','.h','.S','.ld','.json','.log','.txt'] and p.name not in ['publication.json']]
 for p in files:
  assert p.stat().st_size<8*1024**2
  blob=git('hash-object','-w','--stdin',data=p.read_bytes());git('update-index','--add','--cacheinfo','100644',blob,str(p.relative_to(R)))
@@ -19,4 +19,4 @@ for b in branches:
  git('update-ref','refs/heads/'+b,commit,'0'*40 if phase=='pre' else parent);git('push','origin','refs/heads/'+b+':refs/heads/'+b);remote[b]=git('ls-remote','origin','refs/heads/'+b);assert remote[b].split()[0]==commit
 assert git('rev-parse','HEAD')==identity['head'] and git('rev-parse','integration/me1')==identity['integration']
 receipt={'phase':phase,'commit':commit,'remote':remote,'push_verified':True,'files':{str(p.relative_to(R)):hashlib.sha256(p.read_bytes()).hexdigest() for p in files}}
-(O/('prepublication.json' if phase=='pre' else 'publication.json')).write_text(json.dumps(receipt,indent=2)+'\n');print(json.dumps({'phase':phase,'commit':commit,'push_verified':True,'files':len(files)}))
+(O/('prepublication.json' if phase in ['pre','source'] else 'publication.json')).write_text(json.dumps(receipt,indent=2)+'\n');print(json.dumps({'phase':phase,'commit':commit,'push_verified':True,'files':len(files)}))

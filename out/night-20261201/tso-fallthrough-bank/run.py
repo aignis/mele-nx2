@@ -15,7 +15,11 @@ for name in ['capture.S','original-candidate.S','slow-islands.S','bank.c']:
  assert all(sha(O/n)==h for n,h in inputs.items())
  receipts.append({'source':str((O/name).relative_to(R)),'source_commit':commit,'source_sha256':inputs[name],'blob_sha256':inputs[name],'headers':{'tables.h':inputs['tables.h']} if name=='bank.c' else {},'command':list(map(str,cmd)),'start_utc':start,'end_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'object_sha256':sha(obj),'object':str(obj),'source_unchanged_after':True})
 cmd=['aarch64-linux-gnu-gcc','-static','-no-pie',*[T/(n+'.o') for n in ['capture.S','original-candidate.S','slow-islands.S','bank.c']],'-o',T/'bank'];run('link',cmd)
-run('objdump',['aarch64-linux-gnu-objdump','-d',T/'bank']);run('symbols',['aarch64-linux-gnu-nm','-n',T/'bank'])
+run('symbols',['aarch64-linux-gnu-nm','-n',T/'bank'])
+names={x['label'] for v in json.loads((O/'generation.json').read_text())['variants'] for x in v['ops']}
+addrs=[int(l.split()[0],16) for l in (O/'symbols.log').read_text().splitlines() if len(l.split())==3 and l.split()[2] in names]
+run('objdump',['aarch64-linux-gnu-objdump','-d','--start-address='+str(min(addrs)),'--stop-address='+str(max(addrs)+4),T/'bank'])
+run('capture-disassembly',['aarch64-linux-gnu-objdump','-d','--disassemble=bank_call',T/'bank'])
 for n in ['original-candidate.S','slow-islands.S']:run('relocations-'+n,['aarch64-linux-gnu-readelf','-rW',T/(n+'.o')])
 p=run('functional',['qemu-aarch64-static','-cpu','max',T/'bank'],timeout=180)
 functional=json.loads(p.stdout);assert functional['status']=='PASS_QEMU_FUNCTIONAL_ONLY'

@@ -1,0 +1,25 @@
+/mnt/v/masseffect/me1-sw2/out/night-20261201/tso-fallthrough-bank/bank.c: In function ‘main’:
+/mnt/v/masseffect/me1-sw2/out/night-20261201/tso-fallthrough-bank/bank.c:71:4: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+   71 |    for(int mode=1;mode<3;mode++)compare(a,execute(r->fn[mode],r,(uintptr_t)work,0,vals[2],flag,0x1234,1),row,mode,0);cases++;
+      |    ^~~
+/mnt/v/masseffect/me1-sw2/out/night-20261201/tso-fallthrough-bank/bank.c:71:118: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   71 |    for(int mode=1;mode<3;mode++)compare(a,execute(r->fn[mode],r,(uintptr_t)work,0,vals[2],flag,0x1234,1),row,mode,0);cases++;
+      |                                                                                                                      ^~~~~
+/mnt/v/masseffect/me1-sw2/out/night-20261201/tso-fallthrough-bank/bank.c:75:4: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+   75 |    for(int mode=1;mode<3;mode++)compare(a,execute(r->interior[mode][k],r,(uintptr_t)work,0,vals[2],flag,(uintptr_t)work,0),row,mode,0);interiors++;
+      |    ^~~
+/mnt/v/masseffect/me1-sw2/out/night-20261201/tso-fallthrough-bank/bank.c:75:136: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   75 |    for(int mode=1;mode<3;mode++)compare(a,execute(r->interior[mode][k],r,(uintptr_t)work,0,vals[2],flag,(uintptr_t)work,0),row,mode,0);interiors++;
+      |                                                                                                                                        ^~~~~~~~~
+/mnt/v/masseffect/me1-sw2/out/night-20261201/tso-fallthrough-bank/bank.c:85:4: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   85 |    if(ti<4&&!a.c.sig)fail("guard did not fault",row,0,guest);guards++;
+      |    ^~
+/mnt/v/masseffect/me1-sw2/out/night-20261201/tso-fallthrough-bank/bank.c:85:62: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   85 |    if(ti<4&&!a.c.sig)fail("guard did not fault",row,0,guest);guards++;
+      |                                                              ^~~~~~
+/mnt/v/masseffect/me1-sw2/out/night-20261201/tso-fallthrough-bank/bank.c:90:2: warning: this ‘for’ clause does not guard... [-Wmisleading-indentation]
+   90 |  for(unsigned m=0;m<8;m++)printf("%s%lu",m?",":"",mutants[m]);puts("]}");return 0;
+      |  ^~~
+/mnt/v/masseffect/me1-sw2/out/night-20261201/tso-fallthrough-bank/bank.c:90:63: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘for’
+   90 |  for(unsigned m=0;m<8;m++)printf("%s%lu",m?",":"",mutants[m]);puts("]}");return 0;
+      |                                                               ^~~~

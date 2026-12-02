@@ -1,0 +1,21 @@
+{
+  "phase": "pre",
+  "commit": "c827869c46c90b6b1663076a9df38dfbaaf14abc",
+  "remote": {
+    "e2/t1881-tso-fallthrough-bank": "c827869c46c90b6b1663076a9df38dfbaaf14abc\trefs/heads/e2/t1881-tso-fallthrough-bank",
+    "entrega/1881-tso-fallthrough-bank": "c827869c46c90b6b1663076a9df38dfbaaf14abc\trefs/heads/entrega/1881-tso-fallthrough-bank"
+  },
+  "push_verified": true,
+  "files": {
+    "out/night-20261201/tso-fallthrough-bank/generate.py": "1567c6d1f83c35d3b9a4edbba9191ad400a0bfbb89dc4a316c81a3ecdc7a2396",
+    "out/night-20261201/tso-fallthrough-bank/capture.S": "04779570f52a0cf88812382fb2741ea02c3ce2278a5e5900fbb4aca9f3fa71e8",
+    "out/night-20261201/tso-fallthrough-bank/original-candidate.S": "0fa94f7d7db0aeaa4d36f1ee0eeff804a32078a3253fee97e92fb3626fd771cb",
+    "out/night-20261201/tso-fallthrough-bank/slow-islands.S": "b98b22d9a2348510382b6cb993fcab3fdcdfae0f3dfc92c1773a12eaccc2e0fd",
+    "out/night-20261201/tso-fallthrough-bank/tables.h": "e331420019eb7b4f7e0e290326034cd79990e044b0feb05e7354e68836a4cbc9",
+    "out/night-20261201/tso-fallthrough-bank/generation.json": "96560e4042664a31b90d5524f3e621da428f07ba70fe0c21774226518fd4c8ab",
+    "out/night-20261201/tso-fallthrough-bank/bank.c": "c1ee4aa96e429ffb34d67279e79e5719c132fe97ebbb2185d38279c5d60b3082",
+    "out/night-20261201/tso-fallthrough-bank/publish.py": "8dcc3258c40f1b318c0e13286efadc309a2eb752762e4a79084f330bb273b438",
+    "out/night-20261201/tso-fallthrough-bank/run.py": "e0a349c23bc770f3b98637b8cad3e47294e88b72a7b471cfe0ac6ccddb0e69fe",
+    "out/night-20261201/tso-fallthrough-bank/pre-identity.json": "cb60658bbe197c97ea5bd433557ab032ebaf1250bab0794e3b2071717d8fb3db"
+  }
+}
