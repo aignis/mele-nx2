@@ -1,0 +1,17 @@
+from pathlib import Path
+import json,hashlib,subprocess,shutil,datetime
+R=Path('/mnt/v/masseffect/me1-sw2');W=Path('/mnt/v/masseffect/wt-e1-native-compose');O=R/'out/t1960-thor-console-load';sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+m=json.loads((O/'manifest.json').read_text());q=json.loads((O/'heap-test.json').read_text());assert q['status']=='PASS_QEMU' and q['commit']==m['source_commit'];assert sha(Path(m['binary']['path']))==m['binary']['sha256']
+frozen=W/'scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_heap.c';assert (W/'scripts/t1960/lift_heap.c').read_bytes().startswith(frozen.read_bytes())
+selected=[dict(path=x,sha256=sha(Path(x))) for x in m['link_command'] if x.endswith(('.o','.a'))];assert len([x for x in selected if Path(x['path']).name=='lift_heap_core.o'])==1
+receipts=[]
+for n in ['main','heap_probe','lift_heap']:
+ rec=json.loads((O/(n+'-receipt.json')).read_text());assert rec['compile_returncode']==0
+ for x in rec['sources']+rec['headers']:assert x['sha256_before']==x['sha256_after']==x['git_blob_sha256']
+ assert rec['object']['sha256']==sha(O/(n+'.o'));receipts.append(dict(path=n+'-receipt.json',sha256=sha(O/(n+'-receipt.json'))))
+proof=json.loads((O/'startup-proof.json').read_text());assert proof['environment'].get('ME1_HEAP_STATS','0') in ['','0'];assert json.loads((O/'collection-verification.json').read_text())['all_verified']
+proof['deadline_utc']=None;proof['deadline_policy']='T1961 removed global cutoff; watchdog retained';(O/'startup-proof.json').write_text(json.dumps(proof,indent=2)+'\n')
+result=dict(task='T1960',steering='T1961: no global deadline; per-run watchdog retained',status='BALANCE_AND_POST_RETURN_GROWTH_OBSERVED',source_commit=m['source_commit'],baseline_commit='75ca8b098bf680574537f7ed2732ea0135ad09e4',binary=m['binary'],selected_link_inputs=selected,new_object_receipts=receipts,old_provider_unchanged=True,provider_change='Exact frozen original plus locked snapshot API only',core_original_sha256='db44ef89e45f9a58d7fcf8f785dce3683ed0962cc576fc435017561de92ca5bf',provenance='PARTIAL_DIAGNOSTIC; inherited corpus466 and tables preserved by hash, not regenerated',scope='Host only; no Switch change, capacity increase or forced release',tests=['QEMU guard/register/SP/NZCV PASS','QEMU real adapter lock + retained core malloc/free/realloc/calloc and balances PASS','Effective HLE/fast linkage PASS','All real cuts byte/block/native-counter balances PASS','15 originals/seed unchanged','19 collected files SHA256 remote/local match'],phase_summary=json.loads((O/'heap-phases.json').read_text()),limits=['No leak or retained owner proved','BIOA_PRO00 is not Normandy; restored state not certified','T1961 restoration remains in progress','Not integrated; integration/me1 consolidation belongs to E2'],disk=dict(utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),C_free=shutil.disk_usage('/mnt/c').free,V_free=shutil.disk_usage('/mnt/v').free,linux_free=shutil.disk_usage('/').free))
+(O/'closure-receipt.json').write_text(json.dumps(result,indent=2)+'\n');P=W/'out/t1960-thor-console-load';P.mkdir(parents=True,exist_ok=True)
+for n in ['manifest.json','main-receipt.json','heap_probe-receipt.json','lift_heap-receipt.json','test.json','heap-test.json','heap-binding.json','heap-phases.json','collection-verification.json','closure-receipt.json','save-inventory.json','seed-proof.json','startup-proof.json']:shutil.copyfile(O/n,P/n)
+print('VERIFIED_CLOSURE_PUBLISHED')
