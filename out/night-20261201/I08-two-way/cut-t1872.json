@@ -1,0 +1,114 @@
+{
+  "task": "T1872",
+  "interrupted_task": "T1871",
+  "utc": "2026-12-02T05:05:02.664547+00:00",
+  "status": "STOPPED_BY_ORCHESTRATOR_AFTER_LINK_CHECK_NRO",
+  "global_pass": false,
+  "delivery_allowed": false,
+  "ftp": false,
+  "artifacts": {
+    "nro": {
+      "path": "out/night-20261201/I08-two-way/I08-two-way-ME1.nro",
+      "sha256": "a42e99e4c35927872b945594bc6059c8b6ea5064e44c35130df2050a7d98cb73",
+      "bytes": 190664760
+    },
+    "elf_raw": {
+      "path": "out/night-20261201/I08-two-way/I08-two-way-ME1.elf",
+      "sha256": "67f37069e74509b5fcf3b26fcb3bdbf4e8a93561be7fc8ac655b3a675beff13b",
+      "bytes": 387044432
+    },
+    "elf_final": {
+      "path": "out/night-20261201/I08-two-way/I08-two-way-ME1-nx2.elf",
+      "sha256": "816bd7b9445eed94e91a356451888dccd95097a79eb4818c29f514aabbb043f8",
+      "bytes": 387044432
+    },
+    "map": {
+      "path": "out/night-20261201/I08-two-way/I08-two-way-ME1.map",
+      "sha256": "ae4a390d9b9cdc76826c26ce896b38217afcc5852c0af408fa97948187b20bf4",
+      "bytes": 29334148
+    },
+    "nacp": {
+      "path": "out/night-20261201/I08-two-way/I08-two-way-ME1.nacp",
+      "sha256": "4d6c52fac33aa0e2ba81b6d82cd1614d5c4f939ffd276a07a88e0ffa009f19a4",
+      "bytes": 16384
+    }
+  },
+  "executed": [
+    "freeze.py completed: 546 inputs checked; sole bare_dispatch_guest.o substitution, 545 unchanged",
+    "compose.py completed: clean link, 554 ordered LOAD exact, libgcc patch, elf2nro, check_nro PASS, artifacts preserved",
+    "finish.py started finalize.py; both forcibly stopped at urgent instruction before any final validation result was published"
+  ],
+  "not_executed": [
+    "bind.py",
+    "packed-gates.py",
+    "close.py",
+    "preconstructor.py",
+    "publication-proof.py",
+    "publication-final.py",
+    "two-way-final.py",
+    "publish.py",
+    "final ISA",
+    "FTP/SD"
+  ],
+  "incomplete": [
+    "finalize.py: no verification.json/startup-dossier.json or other resulting validation JSON present at cutoff"
+  ],
+  "parent_preservation": {
+    "I06-packed-cache": {
+      "nro": {
+        "path": "out/night-20261201/I06-packed-cache/I06-packed-cache-ME1.nro",
+        "sha256": "036d90b1398ff3e9246cd9e079c51796e6aef969d7eb86bdc33766b338883b0a"
+      },
+      "elf_raw": {
+        "path": "out/night-20261201/I06-packed-cache/I06-packed-cache-ME1.elf",
+        "sha256": "93b8ee999736ef7f30ddd04f9bc5c596d5f39b7a388e10e1572f4ac1fd4c3baa"
+      },
+      "elf_final": {
+        "path": "out/night-20261201/I06-packed-cache/I06-packed-cache-ME1-nx2.elf",
+        "sha256": "d738caca77c58bc799c0e45b60b26cf5edaae789afe226f6d84cae1a7faa5ae9"
+      },
+      "map": {
+        "path": "out/night-20261201/I06-packed-cache/I06-packed-cache-ME1.map",
+        "sha256": "81bd948cbacf38a121c88ed7c5e1b9cf327b33de9029f42195ca78d38a65c1ab"
+      },
+      "nacp": {
+        "path": "out/night-20261201/I06-packed-cache/I06-packed-cache-ME1.nacp",
+        "sha256": "4d6c52fac33aa0e2ba81b6d82cd1614d5c4f939ffd276a07a88e0ffa009f19a4"
+      }
+    },
+    "I07-hit-prologue": {
+      "nro": {
+        "path": "out/night-20261201/I07-hit-prologue/I07-hit-prologue-ME1.nro",
+        "sha256": "e8fd78e3dc4cf00bb874da89d49f4d8250c26bd0d1f9af0296bed68d3779612e"
+      },
+      "elf_raw": {
+        "path": "out/night-20261201/I07-hit-prologue/I07-hit-prologue-ME1.elf",
+        "sha256": "84e477d229e2431140471d908464a166c7333b3d737824b2ce838e7dbd6dcd43"
+      },
+      "elf_final": {
+        "path": "out/night-20261201/I07-hit-prologue/I07-hit-prologue-ME1-nx2.elf",
+        "sha256": "731fe5ce2dd591ec9faf36dd6f1083ec0ccfaa51d4e4d70a95bdc79fb271458c"
+      },
+      "map": {
+        "path": "out/night-20261201/I07-hit-prologue/I07-hit-prologue-ME1.map",
+        "sha256": "9d80c3a2ff347241397da385bab45e2b8f54edbe22b9bb8b3a33783fc230e811"
+      },
+      "nacp": {
+        "path": "out/night-20261201/I07-hit-prologue/I07-hit-prologue-ME1.nacp",
+        "sha256": "4d6c52fac33aa0e2ba81b6d82cd1614d5c4f939ffd276a07a88e0ffa009f19a4"
+      }
+    }
+  },
+  "limitations": [
+    "Composition is not functional approval or measured physical gain",
+    "No final SoA/layout/64-bit row relocation/TLS/publication/guard/libgcc position revalidation completed",
+    "Producer banks preserved and checked by hash; not rerun",
+    "Inherited provenance remains partial",
+    "No CACHE_FAST changes; synchronization contract work awaits assignment"
+  ],
+  "disk_free_bytes": {
+    "/mnt/c": 285598449664,
+    "/mnt/v": 323915612160,
+    "/": 804763832320
+  }
+}

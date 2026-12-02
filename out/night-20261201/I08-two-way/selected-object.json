@@ -1,0 +1,20 @@
+[
+  {
+    "name": "bare_dispatch_guest.o",
+    "before": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hit-prologue/ON.o",
+      "sha256": "e4d336e7904bacd30ef1f50a2e23b0d4ba2ec5cebd33c63ec265373653f22d5b",
+      "bytes": 5040
+    },
+    "after": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-cache-two-way/ON.o",
+      "sha256": "62aa04a3dd5f80d56e7f261a56f4d785440a3d1a3d7c1434b1d5796f0c1ee0e3",
+      "bytes": 5160
+    },
+    "receipt": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-cache-two-way/ON.receipt.json",
+      "sha256": "e00c317bbeda7c8cad6309c0a3576f0d236d0a09a8066c8add2ee4fb4319e6cc",
+      "bytes": 2925
+    }
+  }
+]
