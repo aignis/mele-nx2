@@ -38,7 +38,7 @@
   ],
   "absent_policy": "All six copied from queried support into device request, not forced true. Int64/Float64 support propagates into shader profile in vk_pipeline_cache.cpp. No universal rendering correctness claim.",
   "presentation_evidence": [
-    "backend.cpp:476 constructs Instance; backend.cpp:487 constructs Swapchain unconditionally",
+    "renderer/base133/layers/01/backend.cpp:483 constructs Instance; line496 constructs Swapchain unconditionally",
     "vk_platform.cpp:439 CreateSurface Linux branch implements Win32/Xlib/Wayland/Metal, no Android; rejects null surface at line496",
     "sdl_window.h:40 Linux WindowSystemType has no Android",
     "Headless Instance constructor is enumeration path, not proof replay can run without Swapchain"
