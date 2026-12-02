@@ -104,3 +104,8 @@ Sin propuestas nuevas registradas. Ninguna línea anterior de rendimiento se rea
 - 5240 requiere adaptar la optimización a nuestras estructuras, preservando el selector propio de solapamiento. 5112 requiere un port conjunto de fetch, especialización/serialización, recursos y memoria. 5219 requiere adaptación de buckets/LRU, imágenes, formatos y tiling, conservando GC y dirty scanner.
 - 5277 no aplica aisladamente: nuestra copia usa MemoryTracker y no contiene RegionManager. Sus prerrequisitos deben acreditarse antes de implementarlo. 5796 encaja de forma aislada; 5572 requiere adaptar configuración y conservar 0 equivalente por defecto. Ninguno tiene validación Switch acreditada por esta investigación.
 - La consulta de los «166 commits» de F3 devolvió HTTP403; los ejemplos concretos de F4 en ambos ports siguen sin verificar. H01, M01, T1875/T1876 y el ELF sin profiler deben comprobarse en sus tareas correspondientes.
+
+
+## Adenda F1a (T1992, 2-dic-2026)
+
+Checkpoint intermedio autorizado: solo 1.1 (cuota nativa T1977) y 1.2 (corpus T1967 y ultimo hook runtime de E3). No incluye 1.3, 1.4 ni 1.5; F1 completa sigue pendiente. Desde integration/me1/F0 se integran deltas de fuentes sin historiales divergentes. Criterio: ELF global con cero bl pf_bridge, QEMU/check_nro PASS, hashes e indice reproducible de enlace. Revision unica e ISA en paralelo y Auditor antes de FTP. El cuerpo anterior se conserva byte a byte.

@@ -1,0 +1,40 @@
+{
+  "task": "T1992",
+  "link": "PASS",
+  "check_nro": "PASS",
+  "global_gate": {
+    "elf": "/mnt/v/masseffect/build/t1992/F1a-quota-no-profiler-ME1-nx2.elf",
+    "sha256": "1e1423ff8439778ffc352dfd0a40b4fc495974fdfdf2281ceb07837b992e5981",
+    "mode": "all SHF_EXECINSTR code ranges using ELF $x/$d mapping symbols",
+    "code_words_scanned": 43603762,
+    "pf_bridge_calls": 0,
+    "corpus_calls": 0,
+    "pass_zero_calls": true,
+    "hits": []
+  },
+  "qemu": "PASS",
+  "artifacts": {
+    "F1a-quota-no-profiler-ME1.elf": {
+      "bytes": 408069768,
+      "sha256": "e24deffe0cf93733514427517645f8e20f5654eda59cf97f46a96ba2585523ff"
+    },
+    "F1a-quota-no-profiler-ME1-nx2.elf": {
+      "bytes": 408069768,
+      "sha256": "1e1423ff8439778ffc352dfd0a40b4fc495974fdfdf2281ceb07837b992e5981"
+    },
+    "F1a-quota-no-profiler-ME1.nro": {
+      "bytes": 182747192,
+      "sha256": "86534861b6b60512baed8b46c979a674bf1ad81557ec8ca823e3a33b5a4c7054"
+    },
+    "F1a-quota-no-profiler-ME1.map": {
+      "bytes": 26877154,
+      "sha256": "a492e12f2b9308c9245b244791fe35b989d026ebf22cbf6fd44b2f9c48b1365f"
+    }
+  },
+  "FTP": false,
+  "review": "PENDING",
+  "ISA": "PENDING",
+  "Auditor": "PENDING valida la fase contra el plan",
+  "scope": "Only1.1 quota and1.2 profiler removal",
+  "known_provenance_gap": "Inherited objects retained by hash; no global source-to-object PASS"
+}

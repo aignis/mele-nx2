@@ -11,13 +11,6 @@
     .globl call_guest_cb
     .p2align 2
 call_guest_cb:
-    // PF BEGIN
-    stp x29, x30, [sp, #-16]!
-    bl pf_bridge
-    .word 8, 0
-    .quad 0
-    ldp x29, x30, [sp], #16
-    // PF END
     stp  x19, x20, [sp, #-176]!
     stp  x21, x22, [sp, #16]
     stp  x23, x24, [sp, #32]
