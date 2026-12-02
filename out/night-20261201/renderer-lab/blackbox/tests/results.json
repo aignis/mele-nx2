@@ -1,0 +1,814 @@
+{
+  "status": "PASS",
+  "effective_allocate_trace": {
+    "source_git_path": "scripts/t1749/frozen/38f031b8fae1cfa1/t196_buffer_diag.cpp",
+    "source_sha256": "b0192bb71909f1be5795a4e86d3a992f3265ee08f1e3e802adb0b00c36ce6504",
+    "body_sha256": "471a233cce6e7fbe33de5416ca87da5ac9511b5d4f7245634f371b787dda647f",
+    "service_doubles": [
+      "T514 two-argument Reserve/Release and Capture snapshot",
+      "TerminalGPU Reservation telemetry",
+      "Vulkan allocation returns injected -2"
+    ]
+  },
+  "functional": [
+    {
+      "test": "forwarding",
+      "kind": "host",
+      "status": "PASS",
+      "stdout": "abcdefghij\nabcdefghij\nabcdefghij\nabcdefghij\nabcdefghij\n",
+      "command": [
+        "g++",
+        "-std=c++23",
+        "-O1",
+        "-g",
+        "-pthread",
+        "-I/tmp/me1-build/t1743-blackbox-tests/source",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/vulkan-headers/include",
+        "-DVULKAN_HPP_NO_STRUCT_CONSTRUCTORS",
+        "/tmp/me1-build/t1743-blackbox-tests/source/forwarding.cpp",
+        "-o",
+        "/tmp/me1-build/t1743-blackbox-tests/forwarding-host"
+      ]
+    },
+    {
+      "test": "stress",
+      "kind": "host",
+      "status": "PASS",
+      "stdout": "PASS four writers, 100000 boundaries, live registry OFF/ON/OFF\n",
+      "command": [
+        "g++",
+        "-std=c++23",
+        "-O1",
+        "-g",
+        "-pthread",
+        "-I/tmp/me1-build/t1743-blackbox-tests/source",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/vulkan-headers/include",
+        "-DVULKAN_HPP_NO_STRUCT_CONSTRUCTORS",
+        "/tmp/me1-build/t1743-blackbox-tests/source/stress.cpp",
+        "-o",
+        "/tmp/me1-build/t1743-blackbox-tests/stress-host"
+      ]
+    },
+    {
+      "test": "forwarding",
+      "kind": "asan-ubsan",
+      "status": "PASS",
+      "stdout": "abcdefghij\nabcdefghij\nabcdefghij\nabcdefghij\nabcdefghij\n",
+      "command": [
+        "g++",
+        "-std=c++23",
+        "-O1",
+        "-g",
+        "-pthread",
+        "-I/tmp/me1-build/t1743-blackbox-tests/source",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/vulkan-headers/include",
+        "-DVULKAN_HPP_NO_STRUCT_CONSTRUCTORS",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "/tmp/me1-build/t1743-blackbox-tests/source/forwarding.cpp",
+        "-o",
+        "/tmp/me1-build/t1743-blackbox-tests/forwarding-asan-ubsan"
+      ]
+    },
+    {
+      "test": "stress",
+      "kind": "asan-ubsan",
+      "status": "PASS",
+      "stdout": "PASS four writers, 100000 boundaries, live registry OFF/ON/OFF\n",
+      "command": [
+        "g++",
+        "-std=c++23",
+        "-O1",
+        "-g",
+        "-pthread",
+        "-I/tmp/me1-build/t1743-blackbox-tests/source",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/vulkan-headers/include",
+        "-DVULKAN_HPP_NO_STRUCT_CONSTRUCTORS",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "/tmp/me1-build/t1743-blackbox-tests/source/stress.cpp",
+        "-o",
+        "/tmp/me1-build/t1743-blackbox-tests/stress-asan-ubsan"
+      ]
+    },
+    {
+      "test": "forwarding",
+      "kind": "qemu",
+      "status": "PASS",
+      "stdout": "abcdefghij\nabcdefghij\nabcdefghij\nabcdefghij\nabcdefghij\n",
+      "command": [
+        "clang++-19",
+        "-std=c++23",
+        "-O1",
+        "-g",
+        "-pthread",
+        "-I/tmp/me1-build/t1743-blackbox-tests/source",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/vulkan-headers/include",
+        "-DVULKAN_HPP_NO_STRUCT_CONSTRUCTORS",
+        "--target=aarch64-linux-gnu",
+        "--gcc-toolchain=/usr",
+        "-static",
+        "-nostdinc++",
+        "-isystem",
+        "/tmp/me1-build/t1756-cross/root/usr/aarch64-linux-gnu/include/c++/13",
+        "-isystem",
+        "/tmp/me1-build/t1756-cross/root/usr/aarch64-linux-gnu/include/c++/13/aarch64-linux-gnu",
+        "-L/tmp/me1-build/t1756-cross/root/usr/lib/gcc-cross/aarch64-linux-gnu/13",
+        "/tmp/me1-build/t1743-blackbox-tests/source/forwarding.cpp",
+        "-o",
+        "/tmp/me1-build/t1743-blackbox-tests/forwarding-qemu"
+      ]
+    },
+    {
+      "test": "stress",
+      "kind": "qemu",
+      "status": "PASS",
+      "stdout": "PASS four writers, 100000 boundaries, live registry OFF/ON/OFF\n",
+      "command": [
+        "clang++-19",
+        "-std=c++23",
+        "-O1",
+        "-g",
+        "-pthread",
+        "-I/tmp/me1-build/t1743-blackbox-tests/source",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/vulkan-headers/include",
+        "-DVULKAN_HPP_NO_STRUCT_CONSTRUCTORS",
+        "--target=aarch64-linux-gnu",
+        "--gcc-toolchain=/usr",
+        "-static",
+        "-nostdinc++",
+        "-isystem",
+        "/tmp/me1-build/t1756-cross/root/usr/aarch64-linux-gnu/include/c++/13",
+        "-isystem",
+        "/tmp/me1-build/t1756-cross/root/usr/aarch64-linux-gnu/include/c++/13/aarch64-linux-gnu",
+        "-L/tmp/me1-build/t1756-cross/root/usr/lib/gcc-cross/aarch64-linux-gnu/13",
+        "/tmp/me1-build/t1743-blackbox-tests/source/stress.cpp",
+        "-o",
+        "/tmp/me1-build/t1743-blackbox-tests/stress-qemu"
+      ]
+    },
+    {
+      "test": "stress",
+      "kind": "tsan",
+      "status": "PASS"
+    },
+    {
+      "test": "drop-vulkan",
+      "status": "KILLED",
+      "returncode": -6
+    },
+    {
+      "test": "drop-registry",
+      "status": "KILLED",
+      "returncode": -6
+    }
+  ],
+  "fatal": [
+    {
+      "arch": "host-capture-disabled-0",
+      "mode": "normal",
+      "rc": 0,
+      "complete": true,
+      "records": 128
+    },
+    {
+      "arch": "host-capture-disabled-0",
+      "mode": "partial",
+      "rc": 0,
+      "complete": true,
+      "records": 128
+    },
+    {
+      "arch": "host-capture-disabled-0",
+      "mode": "eintr",
+      "rc": 0,
+      "complete": true,
+      "records": 128
+    },
+    {
+      "arch": "host-capture-disabled-0",
+      "mode": "error",
+      "rc": 0,
+      "complete": false,
+      "records": 1
+    },
+    {
+      "arch": "host-capture-disabled-0",
+      "mode": "zero",
+      "rc": 0,
+      "complete": false,
+      "records": 1
+    },
+    {
+      "arch": "host-capture-disabled-0",
+      "mode": "fsync",
+      "rc": 0,
+      "complete": true,
+      "records": 128
+    },
+    {
+      "arch": "host-capture-disabled-0",
+      "mode": "statusfail",
+      "rc": 0,
+      "complete": false,
+      "records": 0
+    },
+    {
+      "arch": "host-capture-disabled-0",
+      "mode": "concurrent",
+      "rc": 0,
+      "complete": true,
+      "records": 128
+    },
+    {
+      "arch": "host-capture-disabled-0",
+      "mode": "concurrent_abort",
+      "rc": -6,
+      "complete": true,
+      "records": 128
+    },
+    {
+      "arch": "host-capture-disabled-0",
+      "mode": "concurrent_oom",
+      "rc": 0,
+      "complete": true,
+      "records": 128
+    },
+    {
+      "arch": "host-capture-disabled-0",
+      "mode": "timeout",
+      "rc": 0,
+      "complete": true,
+      "records": 128
+    },
+    {
+      "arch": "host-capture-disabled-0",
+      "mode": "reentrant",
+      "rc": 0,
+      "complete": true,
+      "records": 128
+    },
+    {
+      "arch": "host-capture-disabled-0",
+      "mode": "abort",
+      "rc": -6,
+      "complete": true,
+      "records": 128
+    },
+    {
+      "arch": "host-capture-disabled-0",
+      "mode": "assert",
+      "rc": -6,
+      "complete": true,
+      "records": 128
+    },
+    {
+      "arch": "host-capture-disabled-0",
+      "mode": "assert_libc",
+      "rc": -6,
+      "complete": true,
+      "records": 128
+    },
+    {
+      "arch": "host-capture-disabled-0",
+      "mode": "oom",
+      "rc": 0,
+      "complete": true,
+      "records": 128
+    },
+    {
+      "arch": "host-capture-disabled-0",
+      "mode": "oom_fatal",
+      "rc": 0,
+      "complete": true,
+      "records": 128
+    },
+    {
+      "arch": "host-capture-disabled-0",
+      "mode": "oom_error",
+      "rc": 0,
+      "complete": false,
+      "records": 0
+    },
+    {
+      "arch": "host-capture-disabled-0",
+      "mode": "busy",
+      "rc": 0,
+      "complete": false,
+      "records": 95
+    },
+    {
+      "arch": "host-capture-disabled-0",
+      "mode": "binaryfail",
+      "rc": 0,
+      "complete": false,
+      "records": 0
+    },
+    {
+      "arch": "host-capture-disabled-0",
+      "mode": "interrupted",
+      "rc": 77,
+      "complete": false,
+      "records": 0
+    },
+    {
+      "arch": "host-capture-disabled-0",
+      "mode": "oom_denied",
+      "rc": 0,
+      "complete": true,
+      "records": 128
+    },
+    {
+      "arch": "host-capture-disabled-1",
+      "mode": "normal",
+      "rc": 0,
+      "complete": true,
+      "records": 0
+    },
+    {
+      "arch": "host-capture-disabled-1",
+      "mode": "partial",
+      "rc": 0,
+      "complete": true,
+      "records": 0
+    },
+    {
+      "arch": "host-capture-disabled-1",
+      "mode": "eintr",
+      "rc": 0,
+      "complete": true,
+      "records": 0
+    },
+    {
+      "arch": "host-capture-disabled-1",
+      "mode": "error",
+      "rc": 0,
+      "complete": false,
+      "records": 0
+    },
+    {
+      "arch": "host-capture-disabled-1",
+      "mode": "zero",
+      "rc": 0,
+      "complete": false,
+      "records": 0
+    },
+    {
+      "arch": "host-capture-disabled-1",
+      "mode": "fsync",
+      "rc": 0,
+      "complete": true,
+      "records": 0
+    },
+    {
+      "arch": "host-capture-disabled-1",
+      "mode": "statusfail",
+      "rc": 0,
+      "complete": false,
+      "records": 0
+    },
+    {
+      "arch": "host-capture-disabled-1",
+      "mode": "concurrent",
+      "rc": 0,
+      "complete": true,
+      "records": 0
+    },
+    {
+      "arch": "host-capture-disabled-1",
+      "mode": "concurrent_abort",
+      "rc": -6,
+      "complete": true,
+      "records": 0
+    },
+    {
+      "arch": "host-capture-disabled-1",
+      "mode": "concurrent_oom",
+      "rc": 0,
+      "complete": true,
+      "records": 0
+    },
+    {
+      "arch": "host-capture-disabled-1",
+      "mode": "timeout",
+      "rc": 0,
+      "complete": true,
+      "records": 0
+    },
+    {
+      "arch": "host-capture-disabled-1",
+      "mode": "reentrant",
+      "rc": 0,
+      "complete": true,
+      "records": 0
+    },
+    {
+      "arch": "host-capture-disabled-1",
+      "mode": "abort",
+      "rc": -6,
+      "complete": true,
+      "records": 0
+    },
+    {
+      "arch": "host-capture-disabled-1",
+      "mode": "assert",
+      "rc": -6,
+      "complete": true,
+      "records": 0
+    },
+    {
+      "arch": "host-capture-disabled-1",
+      "mode": "assert_libc",
+      "rc": -6,
+      "complete": true,
+      "records": 0
+    },
+    {
+      "arch": "host-capture-disabled-1",
+      "mode": "oom",
+      "rc": 0,
+      "complete": true,
+      "records": 0
+    },
+    {
+      "arch": "host-capture-disabled-1",
+      "mode": "oom_fatal",
+      "rc": 0,
+      "complete": true,
+      "records": 0
+    },
+    {
+      "arch": "host-capture-disabled-1",
+      "mode": "oom_error",
+      "rc": 0,
+      "complete": false,
+      "records": 0
+    },
+    {
+      "arch": "host-capture-disabled-1",
+      "mode": "busy",
+      "rc": 0,
+      "complete": false,
+      "records": 0
+    },
+    {
+      "arch": "host-capture-disabled-1",
+      "mode": "binaryfail",
+      "rc": 0,
+      "complete": false,
+      "records": 0
+    },
+    {
+      "arch": "host-capture-disabled-1",
+      "mode": "interrupted",
+      "rc": 77,
+      "complete": false,
+      "records": 0
+    },
+    {
+      "arch": "host-capture-disabled-1",
+      "mode": "oom_denied",
+      "rc": 0,
+      "complete": true,
+      "records": 0
+    },
+    {
+      "arch": "qemu-capture-disabled-0",
+      "mode": "normal",
+      "rc": 0,
+      "complete": true,
+      "records": 128
+    },
+    {
+      "arch": "qemu-capture-disabled-0",
+      "mode": "partial",
+      "rc": 0,
+      "complete": true,
+      "records": 128
+    },
+    {
+      "arch": "qemu-capture-disabled-0",
+      "mode": "eintr",
+      "rc": 0,
+      "complete": true,
+      "records": 128
+    },
+    {
+      "arch": "qemu-capture-disabled-0",
+      "mode": "error",
+      "rc": 0,
+      "complete": false,
+      "records": 1
+    },
+    {
+      "arch": "qemu-capture-disabled-0",
+      "mode": "zero",
+      "rc": 0,
+      "complete": false,
+      "records": 1
+    },
+    {
+      "arch": "qemu-capture-disabled-0",
+      "mode": "fsync",
+      "rc": 0,
+      "complete": true,
+      "records": 128
+    },
+    {
+      "arch": "qemu-capture-disabled-0",
+      "mode": "statusfail",
+      "rc": 0,
+      "complete": false,
+      "records": 0
+    },
+    {
+      "arch": "qemu-capture-disabled-0",
+      "mode": "concurrent",
+      "rc": 0,
+      "complete": true,
+      "records": 128
+    },
+    {
+      "arch": "qemu-capture-disabled-0",
+      "mode": "concurrent_abort",
+      "rc": -6,
+      "complete": true,
+      "records": 128
+    },
+    {
+      "arch": "qemu-capture-disabled-0",
+      "mode": "concurrent_oom",
+      "rc": 0,
+      "complete": true,
+      "records": 128
+    },
+    {
+      "arch": "qemu-capture-disabled-0",
+      "mode": "timeout",
+      "rc": 0,
+      "complete": true,
+      "records": 128
+    },
+    {
+      "arch": "qemu-capture-disabled-0",
+      "mode": "reentrant",
+      "rc": 0,
+      "complete": true,
+      "records": 128
+    },
+    {
+      "arch": "qemu-capture-disabled-0",
+      "mode": "abort",
+      "rc": -6,
+      "complete": true,
+      "records": 128
+    },
+    {
+      "arch": "qemu-capture-disabled-0",
+      "mode": "assert",
+      "rc": -6,
+      "complete": true,
+      "records": 128
+    },
+    {
+      "arch": "qemu-capture-disabled-0",
+      "mode": "assert_libc",
+      "rc": -6,
+      "complete": true,
+      "records": 128
+    },
+    {
+      "arch": "qemu-capture-disabled-0",
+      "mode": "oom",
+      "rc": 0,
+      "complete": true,
+      "records": 128
+    },
+    {
+      "arch": "qemu-capture-disabled-0",
+      "mode": "oom_fatal",
+      "rc": 0,
+      "complete": true,
+      "records": 128
+    },
+    {
+      "arch": "qemu-capture-disabled-0",
+      "mode": "oom_error",
+      "rc": 0,
+      "complete": false,
+      "records": 0
+    },
+    {
+      "arch": "qemu-capture-disabled-0",
+      "mode": "busy",
+      "rc": 0,
+      "complete": false,
+      "records": 95
+    },
+    {
+      "arch": "qemu-capture-disabled-0",
+      "mode": "binaryfail",
+      "rc": 0,
+      "complete": false,
+      "records": 0
+    },
+    {
+      "arch": "qemu-capture-disabled-0",
+      "mode": "interrupted",
+      "rc": 77,
+      "complete": false,
+      "records": 0
+    },
+    {
+      "arch": "qemu-capture-disabled-0",
+      "mode": "oom_denied",
+      "rc": 0,
+      "complete": true,
+      "records": 128
+    },
+    {
+      "arch": "qemu-capture-disabled-1",
+      "mode": "normal",
+      "rc": 0,
+      "complete": true,
+      "records": 0
+    },
+    {
+      "arch": "qemu-capture-disabled-1",
+      "mode": "partial",
+      "rc": 0,
+      "complete": true,
+      "records": 0
+    },
+    {
+      "arch": "qemu-capture-disabled-1",
+      "mode": "eintr",
+      "rc": 0,
+      "complete": true,
+      "records": 0
+    },
+    {
+      "arch": "qemu-capture-disabled-1",
+      "mode": "error",
+      "rc": 0,
+      "complete": false,
+      "records": 0
+    },
+    {
+      "arch": "qemu-capture-disabled-1",
+      "mode": "zero",
+      "rc": 0,
+      "complete": false,
+      "records": 0
+    },
+    {
+      "arch": "qemu-capture-disabled-1",
+      "mode": "fsync",
+      "rc": 0,
+      "complete": true,
+      "records": 0
+    },
+    {
+      "arch": "qemu-capture-disabled-1",
+      "mode": "statusfail",
+      "rc": 0,
+      "complete": false,
+      "records": 0
+    },
+    {
+      "arch": "qemu-capture-disabled-1",
+      "mode": "concurrent",
+      "rc": 0,
+      "complete": true,
+      "records": 0
+    },
+    {
+      "arch": "qemu-capture-disabled-1",
+      "mode": "concurrent_abort",
+      "rc": -6,
+      "complete": true,
+      "records": 0
+    },
+    {
+      "arch": "qemu-capture-disabled-1",
+      "mode": "concurrent_oom",
+      "rc": 0,
+      "complete": true,
+      "records": 0
+    },
+    {
+      "arch": "qemu-capture-disabled-1",
+      "mode": "timeout",
+      "rc": 0,
+      "complete": true,
+      "records": 0
+    },
+    {
+      "arch": "qemu-capture-disabled-1",
+      "mode": "reentrant",
+      "rc": 0,
+      "complete": true,
+      "records": 0
+    },
+    {
+      "arch": "qemu-capture-disabled-1",
+      "mode": "abort",
+      "rc": -6,
+      "complete": true,
+      "records": 0
+    },
+    {
+      "arch": "qemu-capture-disabled-1",
+      "mode": "assert",
+      "rc": -6,
+      "complete": true,
+      "records": 0
+    },
+    {
+      "arch": "qemu-capture-disabled-1",
+      "mode": "assert_libc",
+      "rc": -6,
+      "complete": true,
+      "records": 0
+    },
+    {
+      "arch": "qemu-capture-disabled-1",
+      "mode": "oom",
+      "rc": 0,
+      "complete": true,
+      "records": 0
+    },
+    {
+      "arch": "qemu-capture-disabled-1",
+      "mode": "oom_fatal",
+      "rc": 0,
+      "complete": true,
+      "records": 0
+    },
+    {
+      "arch": "qemu-capture-disabled-1",
+      "mode": "oom_error",
+      "rc": 0,
+      "complete": false,
+      "records": 0
+    },
+    {
+      "arch": "qemu-capture-disabled-1",
+      "mode": "busy",
+      "rc": 0,
+      "complete": false,
+      "records": 0
+    },
+    {
+      "arch": "qemu-capture-disabled-1",
+      "mode": "binaryfail",
+      "rc": 0,
+      "complete": false,
+      "records": 0
+    },
+    {
+      "arch": "qemu-capture-disabled-1",
+      "mode": "interrupted",
+      "rc": 77,
+      "complete": false,
+      "records": 0
+    },
+    {
+      "arch": "qemu-capture-disabled-1",
+      "mode": "oom_denied",
+      "rc": 0,
+      "complete": true,
+      "records": 0
+    }
+  ],
+  "source_hashes": {
+    "renderer_lab_state.h": "5faddfb8a66d6d0d28b2281ed9715f8d60c380d01fae54e055a3ae44ed51e3d1",
+    "exit_hooks.cpp": "5939e33a9349d44b9ea725d4c88d430d2262a724bc402744ee2bd750376e3dc4",
+    "commands116.h": "01015a2723a3bf3fdd625c7108c14b1648a809da39c20a863bf4bf1744c573c7",
+    "effective-body-proof.json": "b766eba6d06c660e66af4e587a121c70d94799a7f60d067703d3d5107c01b44e",
+    "allocate_trace_body.h": "471a233cce6e7fbe33de5416ca87da5ac9511b5d4f7245634f371b787dda647f",
+    "forwarding.cpp": "9394cbdcc9ae06f752ae62fc3cebbbcc6bab8eef8af99920cac7cb4422aafc7d",
+    "journal115.h": "4c1d15292eedc77212f4ad53a48d1f5992586851754bc65c65477760061d0d3d",
+    "blackbox116.h": "cd2e3c0116576b16a1a2d32556e66b6be5271c42c6d7d6e7e049b73f542f1573",
+    "renderer_lab_impl.h": "2ea8c2070ef2703cd5f6e128d68e3be6923ef87d11edbcf52484baaf0f6592e9",
+    "exit_fixture.cpp": "0722a84c0f887498ffbb2c2f671439b5de6b3033fd6b63634de16a36ce63ccbe",
+    "lift_log_paths.c": "0fbaef9d232b19ce13281039b511b3afaaeb971dc3f702f0111ca7316c81e49f",
+    "va1354.h": "c72c8d061d6efc275ec9c96f739d5c67c9e5d985cfd9534f638687c3be2d3967",
+    "render116.h": "0a4a05626228bd5eb4311a3a9ad75deebbf593d2ece8db2b4f9a0942900abc0a",
+    "capture116.h": "23d31fd21c8d60b300141965ab87dc9e6769860e79e4d100b4e0104f6468c46e",
+    "lift_abort_context.h": "bd9ccb545635a0bc2123ee4119f292101270b099bab9f7c13350add292d815b6",
+    "read_blackbox.py": "b556ce65a79a0ebe9eaf25202e1fa0a52dd60327bb5eef23a21ff1ece6cd86cd",
+    "fatal_test.cpp": "b720a43cfaa60b8fe248b4aae33d3f5cb88f749054648f852b22072b037e06e4",
+    "sparse1357.h": "f12d0d04b24d02e8769bedd0d98893427c41c6082d9ee0dd9b3e12b55bc74f48",
+    "lift_session.h": "9cd4de4699b41c0795dd0fffd56ae819701a0d03eb86718390be0bb713307ef1",
+    "stress.cpp": "dcd312fb20f0318faa754161ea8f6774c6c2318c1a4ee1d948c0d3be3bb43cb4",
+    "renderer_lab_v1.h": "af6047b23c6a465842c097fb998cda93a38a15b0a4061c0593dfab71036596a1",
+    "lift_abnormal_exit.h": "bec76224361d180f8fbfb572e05d016b362be613d1a1989157dfe3e23a418012"
+  },
+  "limits": [
+    "Actual Blackbox, VA/guard code, wrapped command functions, allocation-interceptor body and effective exit hooks; Vulkan calls use CPU argument-checking doubles",
+    "Idle-boundary helper tested with live modeled handles and concurrent writers; physical game/Vulkan transitions not proved",
+    "No physical speedup or global savings measured"
+  ],
+  "fatal_evidence_sha256": "9fa4bc33306eb644252b41d9655a44c77fe75e1e1aab293bbfbf8aa3a5a742c1"
+}

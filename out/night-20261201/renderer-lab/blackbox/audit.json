@@ -1,0 +1,195 @@
+{
+  "status": "PASS",
+  "changed_members_cover_all_blackbox_symbols": true,
+  "all_13_consumers": [
+    "backend.cpp.o",
+    "exit_hooks.cpp.o",
+    "src__video_core__buffer_cache__buffer.cpp.o",
+    "src__video_core__buffer_cache__buffer_cache.cpp.o",
+    "src__video_core__buffer_cache__fault_manager.cpp.o",
+    "src__video_core__renderer_vulkan__vk_master_semaphore.cpp.o",
+    "src__video_core__renderer_vulkan__vk_pipeline_common.cpp.o",
+    "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+    "src__video_core__renderer_vulkan__vk_scheduler.cpp.o",
+    "src__video_core__renderer_vulkan__vk_shader_hle.cpp.o",
+    "src__video_core__texture_cache__image.cpp.o",
+    "src__video_core__texture_cache__image_view.cpp.o",
+    "src__video_core__texture_cache__texture_cache.cpp.o"
+  ],
+  "fatal_state_machine_byte_identical": true,
+  "registry_identity_bodies_byte_identical": true,
+  "vulkan_forwarding_expressions_byte_identical": true,
+  "VA1354_Guard1357_T351_unmodified": true,
+  "cpp_deltas_only_diagnostic_gates_and_idle_boundary": true,
+  "objects": [
+    {
+      "member": "backend.cpp.o",
+      "initializer_bytes_identical": true,
+      "initializer_relocations_identical": true,
+      "initializer_count_unchanged": true,
+      "source_hash_unchanged": true,
+      "before_names": [
+        "_GLOBAL__sub_I_t488_present_requires_finish"
+      ],
+      "after_names": [
+        "_GLOBAL__sub_I_renderer_lab_v1_request"
+      ]
+    },
+    {
+      "member": "src__video_core__buffer_cache__buffer_cache.cpp.o",
+      "initializer_bytes_identical": true,
+      "initializer_relocations_identical": true,
+      "initializer_count_unchanged": true,
+      "source_hash_unchanged": true,
+      "before_names": [
+        "_GLOBAL__sub_I__ZN9VideoCore11BufferCacheC2ERKN6Vulkan8InstanceERNS1_9SchedulerEPN6AmdGpu9LiverpoolERNS_12TextureCacheERNS_11PageManagerE"
+      ],
+      "after_names": [
+        "_GLOBAL__sub_I__ZN9VideoCore11BufferCacheC2ERKN6Vulkan8InstanceERNS1_9SchedulerEPN6AmdGpu9LiverpoolERNS_12TextureCacheERNS_11PageManagerE"
+      ]
+    },
+    {
+      "member": "src__video_core__buffer_cache__buffer.cpp.o",
+      "initializer_bytes_identical": true,
+      "initializer_relocations_identical": true,
+      "initializer_count_unchanged": true,
+      "source_hash_unchanged": true,
+      "before_names": [
+        "_GLOBAL__sub_I_t196_init"
+      ],
+      "after_names": [
+        "_GLOBAL__sub_I_t196_init"
+      ]
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_master_semaphore.cpp.o",
+      "initializer_bytes_identical": true,
+      "initializer_relocations_identical": true,
+      "initializer_count_unchanged": true,
+      "source_hash_unchanged": true,
+      "before_names": [
+        "_GLOBAL__sub_I__ZN6Vulkan15MasterSemaphoreC2ERKNS_8InstanceE"
+      ],
+      "after_names": [
+        "_GLOBAL__sub_I__ZN6Vulkan15MasterSemaphoreC2ERKNS_8InstanceE"
+      ]
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_scheduler.cpp.o",
+      "initializer_bytes_identical": true,
+      "initializer_relocations_identical": true,
+      "initializer_count_unchanged": true,
+      "source_hash_unchanged": true,
+      "before_names": [
+        "_GLOBAL__sub_I__ZN4T48711BeginRenderERN6Vulkan9SchedulerE"
+      ],
+      "after_names": [
+        "_GLOBAL__sub_I__ZN4T48711BeginRenderERN6Vulkan9SchedulerE"
+      ]
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+      "initializer_bytes_identical": true,
+      "initializer_relocations_identical": true,
+      "initializer_count_unchanged": true,
+      "source_hash_unchanged": true,
+      "before_names": [
+        "_GLOBAL__sub_I__ZN6Vulkan10RasterizerC2ERKNS_8InstanceERNS_9SchedulerEPN6AmdGpu9LiverpoolE"
+      ],
+      "after_names": [
+        "_GLOBAL__sub_I__ZN6Vulkan10RasterizerC2ERKNS_8InstanceERNS_9SchedulerEPN6AmdGpu9LiverpoolE"
+      ]
+    },
+    {
+      "member": "src__video_core__texture_cache__texture_cache.cpp.o",
+      "initializer_bytes_identical": true,
+      "initializer_relocations_identical": true,
+      "initializer_count_unchanged": true,
+      "source_hash_unchanged": true,
+      "before_names": [
+        "_GLOBAL__sub_I_t450_gpu_dirty_marks"
+      ],
+      "after_names": [
+        "_GLOBAL__sub_I_t450_gpu_dirty_marks"
+      ]
+    },
+    {
+      "member": "src__video_core__texture_cache__image_view.cpp.o",
+      "initializer_bytes_identical": true,
+      "initializer_relocations_identical": true,
+      "initializer_count_unchanged": true,
+      "source_hash_unchanged": true,
+      "before_names": [
+        "_GLOBAL__sub_I__ZN9VideoCore20ConvertImageViewTypeEN6AmdGpu9ImageTypeE"
+      ],
+      "after_names": [
+        "_GLOBAL__sub_I__ZN9VideoCore20ConvertImageViewTypeEN6AmdGpu9ImageTypeE"
+      ]
+    },
+    {
+      "member": "src__video_core__texture_cache__image.cpp.o",
+      "initializer_bytes_identical": true,
+      "initializer_relocations_identical": true,
+      "initializer_count_unchanged": true,
+      "source_hash_unchanged": true,
+      "before_names": [
+        "_GLOBAL__sub_I__ZN9VideoCore5Image16global_image_uidE"
+      ],
+      "after_names": [
+        "_GLOBAL__sub_I__ZN9VideoCore5Image16global_image_uidE"
+      ]
+    },
+    {
+      "member": "src__video_core__buffer_cache__fault_manager.cpp.o",
+      "initializer_bytes_identical": true,
+      "initializer_relocations_identical": true,
+      "initializer_count_unchanged": true,
+      "source_hash_unchanged": true,
+      "before_names": [
+        "_GLOBAL__sub_I__ZN9VideoCore12FaultManagerC2ERKN6Vulkan8InstanceERNS1_9SchedulerERNS_11BufferCacheEjm"
+      ],
+      "after_names": [
+        "_GLOBAL__sub_I__ZN9VideoCore12FaultManagerC2ERKN6Vulkan8InstanceERNS1_9SchedulerERNS_11BufferCacheEjm"
+      ]
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_shader_hle.cpp.o",
+      "initializer_bytes_identical": true,
+      "initializer_relocations_identical": true,
+      "initializer_count_unchanged": true,
+      "source_hash_unchanged": true,
+      "before_names": [
+        "_GLOBAL__sub_I__ZN6Vulkan16ExecuteShaderHLEERKN6Shader4InfoERKN6AmdGpu4RegsERKNS4_14ComputeProgramERNS_10RasterizerE"
+      ],
+      "after_names": [
+        "_GLOBAL__sub_I__ZN6Vulkan16ExecuteShaderHLEERKN6Shader4InfoERKN6AmdGpu4RegsERKNS4_14ComputeProgramERNS_10RasterizerE"
+      ]
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_pipeline_common.cpp.o",
+      "initializer_bytes_identical": true,
+      "initializer_relocations_identical": true,
+      "initializer_count_unchanged": true,
+      "source_hash_unchanged": true,
+      "before_names": [
+        "_GLOBAL__sub_I__ZN6Vulkan8PipelineC2ERKNS_8InstanceERNS_9SchedulerERNS_14DescriptorHeapERKN6Shader7ProfileEN2vk13PipelineCacheEb"
+      ],
+      "after_names": [
+        "_GLOBAL__sub_I__ZN6Vulkan8PipelineC2ERKNS_8InstanceERNS_9SchedulerERNS_14DescriptorHeapERKN6Shader7ProfileEN2vk13PipelineCacheEb"
+      ]
+    },
+    {
+      "member": "exit_hooks.cpp.o",
+      "initializer_bytes_identical": true,
+      "initializer_relocations_identical": true,
+      "initializer_count_unchanged": true,
+      "source_hash_unchanged": true,
+      "before_names": [
+        "_GLOBAL__sub_I_lift_abnormal_exit_capture"
+      ],
+      "after_names": [
+        "_GLOBAL__sub_I_lift_abnormal_exit_capture"
+      ]
+    }
+  ]
+}
