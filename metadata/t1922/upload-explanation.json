@@ -1,0 +1,1190 @@
+{
+  "task": "T1922",
+  "input_sha256": "43345a0ac064bff822351301afc8ce68cda753499e2a9fce4dbd4d539c482b9a",
+  "scope": "Only T1918 late windows: M01 seq33-48, I02 seq39-57. No new phase or camera alignment. Stationary scene is not attested by these counters.",
+  "source_scope": "Frozen Switch branch and headers checked against T1749 baseline compile receipts, renderer133 equivalence inherited from supplied recipe. Complete baseline-to-run inherited object linkage not re-established here.",
+  "sources": {
+    "t8_frame_profile.h": {
+      "git_path": "scripts/t1749/frozen/c3ec7e32c75e36b8/t8_frame_profile.h",
+      "commit": "07f4127b76ecb24501cd6645f235a8a0e925c355",
+      "sha256": "66d7d9e86535a2367e3e3afd74cd1dfa7b10a557c59939576edec55af02d2c77",
+      "receipt": "out\\night-20261201\\renderer-lab\\baseline\\compile-receipts\\backend.cpp.o.json",
+      "excerpts": [
+        {
+          "lines": [
+            78,
+            94
+          ],
+          "text": " std::atomic<uint64_t>& sum; bool active; uint64_t start;\n explicit CpScope(std::atomic<uint64_t>& value):sum(value),active(\n#ifdef __SWITCH__\n  threadGetSelf() && threadGetSelf()->handle && threadGetSelf()->handle == lift_2c0_role_handle(LIFT_2C0_CP)\n#else\n  true\n#endif\n ),start(active ? Now() : 0) {}\n ~CpScope(){if(active)sum.fetch_add(Now()-start,std::memory_order_relaxed);}\n};\n}"
+        }
+      ]
+    },
+    "t8_dirty_scanner.h": {
+      "git_path": "scripts/t1749/frozen/856b558d77ea6feb/t8_dirty_scanner.h",
+      "commit": "07f4127b76ecb24501cd6645f235a8a0e925c355",
+      "sha256": "366026fba75f05928fe0c0cc51d2d8579ce27cc076e240468c1c9f269be1affa",
+      "receipt": "out\\night-20261201\\renderer-lab\\baseline\\compile-receipts\\backend.cpp.o.json",
+      "excerpts": [
+        {
+          "lines": [
+            159,
+            179
+          ],
+          "text": "    void ScanImage(u64 uid, VAddr addr, u64 size) {\n        AssertGpuThread(\"ScanImage\");\n        static thread_local uint64_t revision = ~uint64_t{0};\n        auto next = T8::Diag::hash_revision.load(std::memory_order_acquire);\n        if (revision != next) { revision=next; ++g_gen; t400_scanned_images.clear(); }\n        auto mode=T8::Diag::Get(T8_DIAG_HASH);\n        if (mode==T8_HASH_OFF || (mode==T8_HASH_SAMPLED && (T8::Diag::frame.load()%4)!=0)) return;\n        if (mode==T8_HASH_FULL) { ++g_gen; t400_scanned_images.clear(); }\n        DrainPendingUnmaps();\n        const u64 ext = g_ext_epoch.load(std::memory_order_acquire);\n        if (ext != last_ext) { last_ext = ext; ++g_gen; t400_scanned_images.clear(); }\n        if (!t400_scanned_images.insert(uid).second) return;\n        Scan(addr, size);\n    }\n\n    void Scan(VAddr addr, u64 size) {\n        if (!size || !rasterizer || !invalidate_fn) {\n            return;\n        }\n        T8::Profile::Scope timer{T8::Profile::scan};\n        AssertGpuThread(\"Scan\");"
+        },
+        {
+          "lines": [
+            236,
+            247
+          ],
+          "text": "\n            if (entry.state == PageState::NEVER) {\n                ++T400::scan_initial;\n                if (is_gpu_modified_fn && is_gpu_modified_fn(rasterizer, p, PageSize)) {\n                    ++flip_counters.t8_never_gpu_modified;\n                    ++total_counters.t8_never_gpu_modified;\n                }\n                const bool ok = InvalidateFromScan(p);\n                if (ok) {\n                    entry.hash = h;\n                    entry.gen = g_gen;\n                    entry.state = PageState::KNOWN;"
+        }
+      ]
+    },
+    "t400_metrics.h": {
+      "git_path": "scripts/t1749/frozen/0131769fece89687/t400_metrics.h",
+      "commit": "07f4127b76ecb24501cd6645f235a8a0e925c355",
+      "sha256": "23e442f08524811a329d3203a7d348c7bcfe1a2a9f21132e701a8014366f9325",
+      "receipt": "out\\night-20261201\\renderer-lab\\baseline\\compile-receipts\\backend.cpp.o.json",
+      "excerpts": [
+        {
+          "lines": [
+            8,
+            19
+          ],
+          "text": "namespace T400 {\ninline std::atomic<uint64_t> staging{}, finishes{}, external{}, fast{}, scan_initial{}, scan_changed{};\ninline std::atomic<uint64_t> finish_tracker{}, finish_ranges{}, finish_both{}, imported_hit{}, imported_bytes{}, stream_hit{}, stream_bytes{}, staging_hit{}, staging_bytes{};\ninline void RecordImageFinish(bool tracker,bool ranges) {\n if (tracker && ranges) ++finish_both; else if (tracker) ++finish_tracker; else if (ranges) ++finish_ranges;\n}\ninline std::mutex uploads_mutex;\ninline std::unordered_map<uint64_t,uint64_t> uploads;\ninline void Upload(uint64_t addr) { std::lock_guard lock(uploads_mutex); ++uploads[addr]; }\ninline std::vector<std::pair<uint64_t,uint64_t>> Top() {\n std::lock_guard lock(uploads_mutex); std::vector<std::pair<uint64_t,uint64_t>> v(uploads.begin(),uploads.end());\n std::sort(v.begin(),v.end(),[](auto a,auto b){return a.second>b.second || (a.second==b.second && a.first<b.first);});"
+        }
+      ]
+    },
+    "buffer_cache.h": {
+      "git_path": "scripts/t1749/frozen/f6c53e9e05893375/buffer_cache.h",
+      "commit": "07f4127b76ecb24501cd6645f235a8a0e925c355",
+      "sha256": "a7cb690f945dbc4dbcdb135314abab64cea5b6d4b4aa4f39baff6143929e753d",
+      "receipt": "out\\night-20261201\\renderer-lab\\baseline\\compile-receipts\\backend.cpp.o.json",
+      "excerpts": [
+        {
+          "lines": [
+            133,
+            139
+          ],
+          "text": "                                                       bool is_texel_buffer = false,\n                                                       BufferId buffer_id = {});\n\n    /// Attempts to obtain a buffer without modifying the cache contents.\n    [[nodiscard]] std::pair<Buffer*, u32> ObtainBufferForImage(VAddr gpu_addr, u32 size, bool gpu_written = false);\n\n    /// Return true when a region is registered on the cache"
+        }
+      ]
+    },
+    "texture_cache.cpp": {
+      "git_path": "scripts/t1749/frozen/d4d3ca2c06db583f/texture_cache.cpp",
+      "commit": "07f4127b76ecb24501cd6645f235a8a0e925c355",
+      "sha256": "b9f7ac333f997730c0707a0ac7e59791a69a22e6f96db2ea639b14430c6aabdc",
+      "receipt": "out\\night-20261201\\renderer-lab\\baseline\\compile-receipts\\src__video_core__texture_cache__texture_cache.cpp.o.json",
+      "excerpts": [
+        {
+          "lines": [
+            751,
+            818
+          ],
+          "text": "\nvoid TextureCache::RefreshImage(Image& image) {\n    // Stencil is tracked by a proxy image because guest depth and stencil have\n    // separate allocations. Buffer writes must refresh only its associated aspect.\n    if (image.depth_id) {\n        if (False(image.flags & ImageFlagBits::GpuDirty)) {\n            return;\n        }\n        Image& depth = slot_images[image.depth_id];\n        if (depth.image_uid != image.depth_uid || depth.info.num_samples != 1) {\n            return;\n        }\n        T8::Profile::CpScope stencil_time{T8::Profile::cp_stencil_ns};\n        scheduler.EndRendering();\n        T487::BeginCategory(scheduler, T487::Category::StencilFlush);\n        const auto [source, source_offset] =\n            buffer_cache.ObtainBufferForImage(image.info.guest_address, image.info.guest_size,\n                False(image.flags & (ImageFlagBits::CpuDirty | ImageFlagBits::MaybeCpuDirty)));\n        if (auto barrier = source->GetBarrier(vk::AccessFlagBits2::eTransferRead,\n                                              vk::PipelineStageFlagBits2::eTransfer)) {\n            Blackbox116::Command(scheduler.CommandBuffer()).pipelineBarrier2(vk::DependencyInfo{\n                .bufferMemoryBarrierCount = 1, .pBufferMemoryBarriers = &*barrier});\n        }\n        // ObtainBufferForImage performs host cache maintenance for CPU writes.\n        ImageInfo stencil_info = depth.info;\n        stencil_info.guest_address = image.info.guest_address;\n        stencil_info.guest_size = image.info.guest_size;\n        stencil_info.num_bits = 8;\n        stencil_info.pixel_format = vk::Format::eR8Uint;\n        stencil_info.mips_layout[0].size = image.info.guest_size;\n        stencil_info.mips_layout[0].offset = 0;\n        T487::EndCategory(scheduler);\n        const auto [buffer, offset] =\n            [&] { T8::Profile::CpScope detile_time{T8::Profile::cp_detile_ns};\n            return tile_manager.DetileImage(source->Handle(), source_offset, stencil_info, true); }();\n        T487::BeginCategory(scheduler, T487::Category::StencilCopy);\n        const vk::BufferMemoryBarrier2 barrier{\n            .srcStageMask = vk::PipelineStageFlagBits2::eAllCommands,\n            .srcAccessMask = vk::AccessFlagBits2::eMemoryWrite,\n            .dstStageMask = vk::PipelineStageFlagBits2::eTransfer,\n            .dstAccessMask = vk::AccessFlagBits2::eTransferRead,\n            .buffer = buffer, .offset = offset, .size = image.info.guest_size};\n        Blackbox116::Command(scheduler.CommandBuffer()).pipelineBarrier2(vk::DependencyInfo{\n            .bufferMemoryBarrierCount = 1, .pBufferMemoryBarriers = &barrier});\n        depth.Transit(vk::ImageLayout::eTransferDstOptimal,\n                      vk::AccessFlagBits2::eTransferWrite, {});\n        const vk::BufferImageCopy copy{\n            .bufferOffset = offset,\n            .bufferRowLength = stencil_info.pitch,\n            .bufferImageHeight = stencil_info.mips_layout[0].height,\n            .imageSubresource{.aspectMask = vk::ImageAspectFlagBits::eStencil,\n                              .mipLevel = 0, .baseArrayLayer = 0,\n                              .layerCount = stencil_info.resources.layers},\n            .imageExtent = {stencil_info.size.width, stencil_info.size.height, 1}};\n        ++T8::Profile::stencil_refreshes;\n        T8::Profile::img_upload_bytes += image.info.guest_size;\n        Blackbox116::Command(scheduler.CommandBuffer()).copyBufferToImage(buffer, depth.GetImage(),\n            vk::ImageLayout::eTransferDstOptimal, copy);\n        depth.Transit(vk::ImageLayout::eGeneral,\n                      vk::AccessFlagBits2::eDepthStencilAttachmentRead |\n                      vk::AccessFlagBits2::eDepthStencilAttachmentWrite, {});\n        T487::EndCategory(scheduler);\n        image.flags &= ~ImageFlagBits::Dirty;\n        return;\n    }\n\n#ifdef T8_DIRTY_SCANNER_TEST\n    if (t8_test_fresh_image_addr && t8_test_fresh_image_addr == image.info.guest_address) {"
+        },
+        {
+          "lines": [
+            825,
+            853
+          ],
+          "text": "#endif\n    // GpuModified is set at binding time, before the initial upload. Only actual\n    // GPU content establishes ownership; GpuDirty then selects a newer GPU buffer\n    // alias (including the stencil proxy handled above), never stale guest RAM.\n    const bool gpu_owned = True(image.flags & ImageFlagBits::GpuModified) &&\n                           True(image.flags & ImageFlagBits::GpuContentWritten);\n    if (gpu_owned && False(image.flags & ImageFlagBits::GpuDirty) &&\n        False(image.flags & ImageFlagBits::CpuDirty) &&\n        False(image.flags & ImageFlagBits::MaybeCpuDirty)) {\n        return;\n    }\n    if (dirty_scanner && !gpu_owned &&\n        False(image.flags & ImageFlagBits::GpuDirty) && image.info.guest_size > 0) {\n        dirty_scanner->ScanImage(image.image_uid, image.info.guest_address, image.info.guest_size);\n    }\n    if (False(image.flags & ImageFlagBits::Dirty) || image.info.num_samples > 1) {\n        return;\n    }\n\n    RENDERER_TRACE;\n    TRACE_HINT(fmt::format(\"{:x}:{:x}\", image.info.guest_address, image.info.guest_size));\n\n    if (True(image.flags & ImageFlagBits::MaybeCpuDirty) &&\n        False(image.flags & ImageFlagBits::CpuDirty)) {\n        // The image size should be less than page size to be considered MaybeCpuDirty\n        // So this calculation should be very uncommon and reasonably fast\n        // For now we'll just check up to 64 first pixels\n        const auto addr = T8::GuestCast<u8*>(image.info.guest_address);\n        const u32 w = std::min(image.info.size.width, u32(8));"
+        },
+        {
+          "lines": [
+            879,
+            949
+          ],
+          "text": "        const auto [mip_size, mip_pitch, mip_height, mip_offset] = image.info.mips_layout[m];\n\n        // Protect GPU modified resources from accidental CPU reuploads.\n        if (is_gpu_modified && !is_gpu_dirty) {\n            const u8* addr = T8::GuestCast<u8*>(image.info.guest_address);\n            const u64 hash = XXH3_64bits(addr + mip_offset, mip_size);\n            if (image.mip_hashes[m] == hash) {\n                continue;\n            }\n            image.mip_hashes[m] = hash;\n        }\n\n        const u32 extent_width = mip_pitch ? std::min(mip_pitch, width) : width;\n        const u32 extent_height = mip_height ? std::min(mip_height, height) : height;\n        uploaded_bytes += mip_size;\n        image_copies.push_back({\n            .bufferOffset = mip_offset,\n            .bufferRowLength = mip_pitch,\n            .bufferImageHeight = mip_height,\n            .imageSubresource{\n                .aspectMask = image.aspect_mask & ~vk::ImageAspectFlagBits::eStencil,\n                .mipLevel = m,\n                .baseArrayLayer = 0,\n                .layerCount = num_layers,\n            },\n            .imageOffset = {0, 0, 0},\n            .imageExtent = {extent_width, extent_height, depth},\n        });\n    }\n\n    if (image_copies.empty()) {\n        image.flags &= ~ImageFlagBits::Dirty;\n        return;\n    }\n\n    T8::Profile::CpScope upload_time{T8::Profile::cp_upload_ns};\n    T400::Upload(image.info.guest_address);\n    T8::Profile::img_upload_bytes += uploaded_bytes;\n    // Exclude initial loads and GPU buffer aliases from CPU RT refreshes.\n    if (gpu_owned && !is_gpu_dirty) ++T8::Profile::rt_reuploads;\n    scheduler.EndRendering();\n    T487::BeginCategory(scheduler, T487::Category::UploadDetile);\n\n    const auto [in_buffer, in_offset] =\n        buffer_cache.ObtainBufferForImage(image.info.guest_address, image.info.guest_size);\n    if (auto barrier = in_buffer->GetBarrier(vk::AccessFlagBits2::eTransferRead,\n                                             vk::PipelineStageFlagBits2::eTransfer)) {\n        Blackbox116::Command(scheduler.CommandBuffer()).pipelineBarrier2(vk::DependencyInfo{\n            .dependencyFlags = vk::DependencyFlagBits::eByRegion,\n            .bufferMemoryBarrierCount = 1,\n            .pBufferMemoryBarriers = &barrier.value(),\n        });\n    }\n\n#if ME1_HOST_IMPORT_BUFFERS\n    if (in_buffer->Handle() == vk::Buffer{T351::imported.buffer}) {\n        ASSERT_MSG(T351::QueueFlush(in_offset,image.info.guest_size),\"host image flush failed\");\n    }\n#endif\n    const auto [buffer, offset] =\n        [&] { T8::Profile::CpScope detile_time{T8::Profile::cp_detile_ns};\n            return tile_manager.DetileImage(in_buffer->Handle(), in_offset, image.info); }();\n    for (auto& copy : image_copies) {\n        copy.bufferOffset += offset;\n    }\n\n    image.Upload(image_copies, buffer, offset);\n    T487::EndCategory(scheduler);\n}\n\nvk::Sampler TextureCache::GetSampler(const AmdGpu::Sampler& sampler,"
+        }
+      ]
+    },
+    "t351_host_import.h": {
+      "git_path": "scripts/t1749/frozen/7fa239b9466b5931/t351_host_import.h",
+      "commit": "07f4127b76ecb24501cd6645f235a8a0e925c355",
+      "sha256": "c4e7ec243afe7a6b7ae4cb99d83931e70c87b400c50cf68155131cae72fda6bd",
+      "receipt": "out\\night-20261201\\renderer-lab\\baseline\\compile-receipts\\src__video_core__texture_cache__texture_cache.cpp.o.json",
+      "excerpts": [
+        {
+          "lines": [
+            71,
+            87
+          ],
+          "text": "inline bool QueueFlush(uint64_t offset,uint64_t size) {\n T8::Profile::CpScope timer{T8::Profile::cp_t351_flush_ns};\n if(!size)return true;\n Range r{};if(!AlignRange(offset,size,imported.size,imported.atom,r))return false;\n std::lock_guard lock(pending_mutex);pending_ranges.push_back(r);return true;\n}\ninline bool FlushPending(std::vector<Range>& local) {\n T8::Profile::CpScope timer{T8::Profile::cp_t351_flush_ns};\n {std::lock_guard lock(pending_mutex);local.swap(pending_ranges);}\n if(local.empty())return true;\n MergeRanges(local);std::vector<VkMappedMemoryRange> ranges;ranges.reserve(local.size());uint64_t bytes=0;\n for(auto r:local){ranges.push_back(VkMappedMemoryRange{VK_STRUCTURE_TYPE_MAPPED_MEMORY_RANGE,nullptr,imported.mem,r.offset,r.size});bytes+=r.size;}\n if(VULKAN_HPP_DEFAULT_DISPATCHER.vkFlushMappedMemoryRanges(imported.dev,(uint32_t)ranges.size(),ranges.data())!=VK_SUCCESS){\n  std::lock_guard lock(pending_mutex);pending_ranges.insert(pending_ranges.end(),local.begin(),local.end());return false;\n }\n ++T376::flushes;T376::flush_bytes+=bytes;return true;\n}"
+        }
+      ]
+    },
+    "buffer_cache.cpp": {
+      "git_path": "scripts/t1749/frozen/a08a944a4a2e7eae/buffer_cache.cpp",
+      "commit": "07f4127b76ecb24501cd6645f235a8a0e925c355",
+      "sha256": "7d7ca6160055c84826c711ab6993e149cb7acf8cf153169c04ef957bcbbfdda7",
+      "receipt": "out\\night-20261201\\renderer-lab\\baseline\\compile-receipts\\src__video_core__buffer_cache__buffer_cache.cpp.o.json",
+      "excerpts": [
+        {
+          "lines": [
+            522,
+            582
+          ],
+          "text": "std::pair<Buffer*, u32> BufferCache::ObtainBufferForImage(VAddr gpu_addr, u32 size, bool gpu_written) {\n#if ME1_HOST_IMPORT_BUFFERS\n    if(imported_range(this,gpu_addr,size)) {\n        const u64 offset = gpu_addr-imported_bias;\n        // GPU-only writes need no host cache maintenance. CPU dirty tracking\n        // remains authoritative even if an image proxy has not seen that write.\n        if (gpu_written && !IsRegionCpuModified(gpu_addr, size) &&\n            !T351::NeedsStaging(offset, instance.StorageMinAlignment())) {\n            ++T400::imported_hit; T400::imported_bytes += size;\n            return {&slot_buffers[imported_ids.at(this)], static_cast<u32>(offset)};\n        }\n        ASSERT_MSG(T351::QueueFlush(offset,size),\"host image flush queue failed\");\n        if (!T351::NeedsStaging(offset,instance.StorageMinAlignment())) return ObtainBuffer(gpu_addr,size,false,false);\n        ASSERT_MSG(size <= StagingBufferSize,\"unaligned image exceeds staging buffer\");\n        const bool tracker_modified = IsRegionGpuModified(gpu_addr,size);\n        const bool ranges_modified = gpu_modified_ranges.Intersects(gpu_addr,size);\n        if (tracker_modified || ranges_modified) {\n            T400::RecordImageFinish(tracker_modified,ranges_modified);\n            scheduler.EndRendering();\n            vk::BufferMemoryBarrier2 barrier{.srcStageMask=vk::PipelineStageFlagBits2::eAllCommands,.srcAccessMask=vk::AccessFlagBits2::eMemoryWrite,.dstStageMask=vk::PipelineStageFlagBits2::eHost,.dstAccessMask=vk::AccessFlagBits2::eHostRead,.buffer=vk::Buffer{T351::imported.buffer},.offset=offset,.size=size};\n            Blackbox116::Command(scheduler.CommandBuffer()).pipelineBarrier2(vk::DependencyInfo{.bufferMemoryBarrierCount=1,.pBufferMemoryBarriers=&barrier});\n            ++T400::finishes;\n            { T8::Profile::FinishScope site{T8::Profile::FinishSite::Buffer}; scheduler.Finish(); }\n            ASSERT_MSG(T351::Sync(offset,size,false),\"host arena invalidate failed\");\n            gpu_modified_ranges.Subtract(gpu_addr,size);\n            memory_tracker->UnmarkRegionAsGpuModified(gpu_addr,size);\n        }\n        ++T400::staging; ++T400::staging_hit; T400::staging_bytes += size;\n        const auto [data, staged_offset] = staging_buffer.Map(size, instance.StorageMinAlignment());\n        ASSERT_MSG(data != nullptr,\"unaligned image staging allocation failed\");\n        memory->CopySparseMemory(gpu_addr,data,size);\n        staging_buffer.Commit();\n        return {&staging_buffer,static_cast<u32>(staged_offset)};\n    }\n#endif\n    // Check if any buffer contains the full requested range.\n    const BufferId buffer_id = page_table[gpu_addr >> CACHING_PAGEBITS].buffer_id;\n    if (buffer_id) {\n        if (Buffer& buffer = slot_buffers[buffer_id]; buffer.IsInBounds(gpu_addr, size)) {\n            SynchronizeBuffer(buffer, gpu_addr, size, false, false);\n            return {&buffer, buffer.Offset(gpu_addr)};\n        }\n    }\n    // If some buffer within was GPU modified create a full buffer to avoid losing GPU data.\n    if (IsRegionGpuModified(gpu_addr, size)) {\n        return ObtainBuffer(gpu_addr, size, false, false);\n    }\n    // In all other cases, just do a CPU copy to the staging buffer.\n    if (size > StagingBufferSize) return ObtainBuffer(gpu_addr, size, false, false);\n    ++T400::staging_hit; T400::staging_bytes += size;\n    const auto [data, offset] = staging_buffer.Map(size, instance.StorageMinAlignment());\n    memory->CopySparseMemory(gpu_addr, data, size);\n    staging_buffer.Commit();\n    return {&staging_buffer, offset};\n}\n\nbool BufferCache::IsRegionRegistered(VAddr addr, size_t size) {\n    // Check if we are missing some edge case here\n    return buffer_ranges.Intersects(addr, size);\n}\n"
+        },
+        {
+          "lines": [
+            831,
+            842
+          ],
+          "text": "bool BufferCache::SynchronizeBuffer(Buffer& buffer, VAddr device_addr, u32 size, bool is_written,\n                                    bool is_texel_buffer) {\n#if ME1_HOST_IMPORT_BUFFERS\n    if(imported_range(this,device_addr,size) && buffer.Handle()==vk::Buffer{T351::imported.buffer}) {\n        ASSERT_MSG(T351::QueueFlush(device_addr-imported_bias,size),\"host arena flush failed\");\n        memory_tracker->ForEachUploadRange(device_addr,size,is_written,[](u64,u64){},[]{});\n        if(is_texel_buffer && !is_written)return SynchronizeBufferFromImage(buffer,device_addr,size);\n        return false;\n    }\n#endif\n    T292::Touch(&buffer, scheduler.CurrentTick());\n    T292::Touch(&buffer, scheduler.CurrentTick());"
+        },
+        {
+          "lines": [
+            901,
+            920
+          ],
+          "text": "                                     size_t total_size_bytes) {\n    if (copies.empty()) {\n        return VK_NULL_HANDLE;\n    }\n    T31::Peak(T31::staging_peak, total_size_bytes);\n    const auto [staging, offset] = staging_buffer.Map(total_size_bytes);\n    if (staging) {\n        for (auto& copy : copies) {\n            u8* const src_pointer = staging + copy.srcOffset;\n            const VAddr device_addr = buffer.CpuAddr() + copy.dstOffset;\n            memory->CopySparseMemory(device_addr, src_pointer, copy.size);\n#ifdef T8_DIRTY_SCANNER_TEST\n            if (dirty_scanner && dirty_scanner->after_copy_sparse_hook) {\n                dirty_scanner->after_copy_sparse_hook(device_addr, copy.size);\n            }\n#endif\n            T292::Touch(&buffer, scheduler.CurrentTick());\n    if (dirty_scanner) {\n                dirty_scanner->OnUploadStaged(device_addr, src_pointer, copy.size);\n            }"
+        }
+      ]
+    },
+    "tile_manager.cpp": {
+      "git_path": "scripts/t1749/frozen/be60bab1cb090833/tile_manager.cpp",
+      "commit": "07f4127b76ecb24501cd6645f235a8a0e925c355",
+      "sha256": "c856ddaf017420a91933885d0ff3b69f1d2e913f66c65be9e92734f8dbbd9b62",
+      "receipt": "out\\night-20261201\\renderer-lab\\baseline\\compile-receipts\\src__video_core__texture_cache__tile_manager.cpp.o.json",
+      "excerpts": [
+        {
+          "lines": [
+            205,
+            214
+          ],
+          "text": "TileManager::Result TileManager::DetileImage(vk::Buffer in_buffer, u32 in_offset,\n                                             const ImageInfo& info, bool stencil) {\n    if (stencil) { scheduler.EndRendering(); T487::BeginCategory(scheduler, T487::Category::StencilDetile); }\n    if (!info.props.is_tiled) {\n        if (stencil) T487::EndCategory(scheduler);\n        return {in_buffer, in_offset};\n    }\n\n    TilingInfo params{};\n    params.bank_swizzle = info.bank_swizzle;"
+        },
+        {
+          "lines": [
+            229,
+            242
+          ],
+          "text": "        .range = sizeof(params),\n    };\n\n    const auto [out_buffer, out_allocation] = GetScratchBuffer(info.guest_size);\n\n    scheduler.EndRendering();\n\n    const auto cmdbuf = scheduler.CommandBuffer();\n    cmdbuf.bindPipeline(vk::PipelineBindPoint::eCompute, GetTilingPipeline(info, false));\n\n    const vk::DescriptorBufferInfo tiled_buffer_info{\n        .buffer = in_buffer,\n        .offset = in_offset,\n        .range = info.guest_size,"
+        },
+        {
+          "lines": [
+            280,
+            286
+          ],
+          "text": "    const auto texels = info.guest_size / (info.num_bits / 8);\n    const auto group_texels = 64 * texels_per_thread;\n    const auto dim_x = (texels + group_texels - 1) / group_texels;\n    cmdbuf.dispatch(dim_x, 1, 1);\n    if (stencil) T487::EndCategory(scheduler);\n    return {out_buffer, 0};\n}"
+        }
+      ]
+    },
+    "image.cpp": {
+      "git_path": "scripts/t1749/frozen/836827a377a47168/image.cpp",
+      "commit": "07f4127b76ecb24501cd6645f235a8a0e925c355",
+      "sha256": "7c28d865d70673fa889a378a0b6c82fb383b857d4d9f8e38e5fbeeaad46c7ff5",
+      "receipt": "out\\night-20261201\\renderer-lab\\baseline\\compile-receipts\\src__video_core__texture_cache__image.cpp.o.json",
+      "excerpts": [
+        {
+          "lines": [
+            410,
+            415
+          ],
+          "text": "void Image::Upload(std::span<const vk::BufferImageCopy> upload_copies, vk::Buffer buffer,\n                   u64 offset) {\n    SetBackingSamples(info.num_samples, false);\n    scheduler->EndRendering();\n\n    const vk::BufferMemoryBarrier2 pre_barrier{"
+        },
+        {
+          "lines": [
+            440,
+            453
+          ],
+          "text": "        .pBufferMemoryBarriers = &pre_barrier,\n        .imageMemoryBarrierCount = static_cast<u32>(image_barriers.size()),\n        .pImageMemoryBarriers = image_barriers.data(),\n    });\n    Blackbox116::Command(cmdbuf).copyBufferToImage(buffer, GetImage(), vk::ImageLayout::eTransferDstOptimal,\n                             upload_copies);\n    Blackbox116::Command(cmdbuf).pipelineBarrier2(vk::DependencyInfo{\n        .dependencyFlags = vk::DependencyFlagBits::eByRegion,\n        .bufferMemoryBarrierCount = 1,\n        .pBufferMemoryBarriers = &post_barrier,\n    });\n    Transit(vk::ImageLayout::eGeneral,\n            vk::AccessFlagBits2::eShaderRead | vk::AccessFlagBits2::eTransferRead, {});\n    flags &= ~ImageFlagBits::Dirty;"
+        }
+      ]
+    },
+    "vk_rasterizer.cpp": {
+      "git_path": "scripts/t1749/frozen/1b83dd07496f8033/vk_rasterizer.cpp",
+      "commit": "07f4127b76ecb24501cd6645f235a8a0e925c355",
+      "sha256": "8ab239535a6c67b942573ce64a0a09b282ab3cd3a1fac73cec4a20823fc04412",
+      "receipt": "out\\night-20261201\\renderer-lab\\baseline\\compile-receipts\\src__video_core__renderer_vulkan__vk_rasterizer.cpp.o.json",
+      "excerpts": [
+        {
+          "lines": [
+            221,
+            250
+          ],
+          "text": "\nvoid Rasterizer::Draw(bool is_indexed, u32 index_offset) {\n    Candidate115::Preparation preparation115{scheduler};\n    T1285::Preparation snapshot_preparation;\n    T8::Profile::CpScope pm4_timer{T8::Profile::cp_pm4_ns};\n    RENDERER_TRACE;\n\n    scheduler.PopPendingOperations();\n\n    if (!FilterDraw()) {\n        return;\n    }\n\n    const auto& regs = liverpool->regs;\n    const GraphicsPipeline* pipeline = pipeline_cache.GetGraphicsPipeline();\n    if (!pipeline) {\n        return;\n    }\n\n    PrepareRenderState(pipeline);\n    if (!BindResources(pipeline)) {\n        return;\n    }\n    const auto state = BeginRendering(pipeline);\n\n    buffer_cache.BindVertexBuffers(*pipeline, buffer_barriers);\n    if (is_indexed) {\n        buffer_cache.BindIndexBuffer(index_offset, buffer_barriers);\n    }\n"
+        },
+        {
+          "lines": [
+            284,
+            315
+          ],
+          "text": "void Rasterizer::DrawIndirect(bool is_indexed, VAddr arg_address, u32 offset, u32 stride,\n                              u32 max_count, VAddr count_address) {\n    Candidate115::Preparation preparation115{scheduler};\n    T1285::Preparation snapshot_preparation;\n    T8::Profile::CpScope pm4_timer{T8::Profile::cp_pm4_ns};\n    RENDERER_TRACE;\n\n    scheduler.PopPendingOperations();\n\n    if (!FilterDraw()) {\n        return;\n    }\n\n    const GraphicsPipeline* pipeline = pipeline_cache.GetGraphicsPipeline();\n    if (!pipeline) {\n        return;\n    }\n\n    PrepareRenderState(pipeline);\n    if (!BindResources(pipeline)) {\n        return;\n    }\n    const auto state = BeginRendering(pipeline);\n\n    buffer_cache.BindVertexBuffers(*pipeline, buffer_barriers);\n    if (is_indexed) {\n        buffer_cache.BindIndexBuffer(0, buffer_barriers);\n    }\n\n    const auto& [buffer, base] =\n        buffer_cache.ObtainBuffer(arg_address + offset, stride * max_count, false);\n"
+        },
+        {
+          "lines": [
+            384,
+            394
+          ],
+          "text": "void Rasterizer::DispatchDirect() {\n    Candidate115::Preparation preparation115{scheduler};\n    T1285::Preparation snapshot_preparation;\n    T8::Profile::CpScope pm4_timer{T8::Profile::cp_pm4_ns};\n    RENDERER_TRACE;\n\n    scheduler.PopPendingOperations();\n\n    const auto& cs_program = liverpool->GetCsRegs();\n    const ComputePipeline* pipeline = pipeline_cache.GetComputePipeline();\n    if (!pipeline) {"
+        },
+        {
+          "lines": [
+            426,
+            438
+          ],
+          "text": "void Rasterizer::DispatchIndirect(VAddr address, u32 offset, u32 size) {\n    Candidate115::Preparation preparation115{scheduler};\n    T1285::Preparation snapshot_preparation;\n    T8::Profile::CpScope pm4_timer{T8::Profile::cp_pm4_ns};\n    RENDERER_TRACE;\n\n    scheduler.PopPendingOperations();\n\n    const auto& cs_program = liverpool->GetCsRegs();\n    const ComputePipeline* pipeline = pipeline_cache.GetComputePipeline();\n    if (!pipeline) {\n        return;\n    }"
+        }
+      ]
+    },
+    "vk_scheduler.cpp": {
+      "git_path": "scripts/t1749/frozen/aa67b55559c9b06f/vk_scheduler.cpp",
+      "commit": "07f4127b76ecb24501cd6645f235a8a0e925c355",
+      "sha256": "0432ceeef527b123073e740c34f878928545f101d34a3ec9b934a3696879cbdb",
+      "receipt": "out\\night-20261201\\renderer-lab\\baseline\\compile-receipts\\src__video_core__renderer_vulkan__vk_scheduler.cpp.o.json",
+      "excerpts": [
+        {
+          "lines": [
+            440,
+            451
+          ],
+          "text": "    t33_submit(signal_value,T32::in_drain);\n#if ME1_HOST_IMPORT_BUFFERS\n    std::vector<T351::Range> flushed_ranges;\n    ASSERT_MSG(T351::FlushPending(flushed_ranges),\"host arena batch flush failed\");\n#endif\n    vk::Result submit_result;\n    { T8::Profile::CpScope timer{T8::Profile::cp_submit_ns}; submit_result = instance.GetGraphicsQueue().submit(submit_info, info.fence); }\n#if ME1_HOST_IMPORT_BUFFERS\n    TerminalGPU::Error(\"gpu.submit\",int(submit_result));\n    if (submit_result == vk::Result::eSuccess) T351::Submitted();\n    else T351::SubmitFailed(flushed_ranges);\n#endif"
+        }
+      ]
+    },
+    "t196_buffer_diag.cpp": {
+      "git_path": "scripts/t1749/frozen/38f031b8fae1cfa1/t196_buffer_diag.cpp",
+      "commit": "07f4127b76ecb24501cd6645f235a8a0e925c355",
+      "sha256": "b0192bb71909f1be5795a4e86d3a992f3265ee08f1e3e802adb0b00c36ce6504",
+      "receipt": null,
+      "coverage": "Supplemental frozen source matching log keys; inherited object-to-source linkage not re-established.",
+      "excerpts": [
+        {
+          "lines": [
+            180,
+            220
+          ],
+          "text": "// One low-rate sample, called by the existing runtime sampler, outside allocation paths.\nextern \"C\" void t290_memory_sample(uint64_t tick_ms) {\n if(trace_fd<0 && lift_session_directory()) t196_init();\n uint64_t total=0,used=0; uint32_t tr=~0u,ur=~0u;\n#ifdef __SWITCH__\n tr=svcGetInfo(&total,ProcessTotalMemory,CurrentProcessHandle,0);\n ur=svcGetInfo(&used,ProcessUsedMemory,CurrentProcessHandle,0);\n#endif\n auto driver=T198::Capture();\n uint64_t vma_block_bytes=0; unsigned vma_valid=0;\n void* alloc=vma_allocator_handle.load(std::memory_order_acquire);\n auto fn=vma_block_bytes_fn.load(std::memory_order_acquire);\n if(alloc && fn) { vma_block_bytes=fn(alloc); t33_vma_cached.store(vma_block_bytes); vma_valid=1; }\n uint64_t budget=effective_budget_bytes.load(std::memory_order_relaxed);\n uint64_t evicted=gc_evicted_bytes.load(std::memory_order_relaxed);\n char fields[1700];snprintf(fields,sizeof fields,\n \"tick_ms=%llu process_total_rc=%u process_used_rc=%u process_available_valid=%u process_total=%llu process_used=%llu process_available=%llu driver_live=%llu driver_peak=%llu returned_to_driver=%llu tracking_errors=%llu vma_block_bytes_valid=%u vma_block_bytes=%llu effective_budget_bytes=%llu gc_evicted_bytes=%llu\",\n (unsigned long long)tick_ms,tr,ur,unsigned(!tr&&!ur&&total>=used),(unsigned long long)total,(unsigned long long)used,(unsigned long long)(!tr&&!ur&&total>=used?total-used:0),\n (unsigned long long)driver.live,(unsigned long long)driver.peak,(unsigned long long)driver.returned,(unsigned long long)driver.errors,\n vma_valid,(unsigned long long)vma_block_bytes,(unsigned long long)budget,(unsigned long long)evicted);\n\n auto n=strlen(fields);\n snprintf(fields+n,sizeof(fields)-n,\n \" type0_used=%llu type0_blocks=%u type0_block_bytes=%llu type1_used=%llu type1_blocks=%u type1_block_bytes=%llu type2_used=%llu type2_blocks=%u type2_block_bytes=%llu tex_registered=%llu tex_visited=%llu tex_skipped=%llu tex_evicted=%llu staging_peak=%llu device_peak=%llu va_peak=%llu staging_fallbacks=%llu\",\n (unsigned long long)T31::type_used[0].load(),unsigned(T31::type_blocks[0].load()),(unsigned long long)T31::type_block_bytes[0].load(),\n (unsigned long long)T31::type_used[1].load(),unsigned(T31::type_blocks[1].load()),(unsigned long long)T31::type_block_bytes[1].load(),\n (unsigned long long)T31::type_used[2].load(),unsigned(T31::type_blocks[2].load()),(unsigned long long)T31::type_block_bytes[2].load(),\n (unsigned long long)T31::registered.load(),(unsigned long long)T31::visited.load(),(unsigned long long)T31::skipped.load(),(unsigned long long)T31::evicted.load(),\n (unsigned long long)T31::staging_peak.load(),(unsigned long long)T31::device_peak.load(),(unsigned long long)T31::va_peak.load(),(unsigned long long)T31::fallback.load());\n auto extra=strlen(fields);\n snprintf(fields+extra,sizeof(fields)-extra,\" preventive_drains=%llu preventive_freed=%llu preventive_waits=%llu tex_image_bytes=%llu\",\n (unsigned long long)T32::drains.load(),(unsigned long long)T32::freed.load(),(unsigned long long)T32::waits.load(),(unsigned long long)T32::image_bytes.load());\n auto metrics=strlen(fields);\n snprintf(fields+metrics,sizeof(fields)-metrics,\" t351_flushes=%llu t351_flush_bytes=%llu t351_read_memory_calls=%llu t351_invalidates=%llu\",\n (unsigned long long)T376::flushes.load(),(unsigned long long)T376::flush_bytes.load(),(unsigned long long)T376::read_memory_calls.load(),(unsigned long long)T376::invalidates.load());\n record(\"memory_sample\",fields,true);\n char t400[256]; snprintf(t400,sizeof t400,\"staging=%llu finishes=%llu external_requests=%llu fast_requests=%llu scan_initial=%llu scan_changed=%llu\",(unsigned long long)T400::staging.load(),(unsigned long long)T400::finishes.load(),(unsigned long long)T400::external.load(),(unsigned long long)T400::fast.load(),(unsigned long long)T400::scan_initial.load(),(unsigned long long)T400::scan_changed.load());\n record(\"t400_counts\",t400);\n char t407[512]; snprintf(t407,sizeof t407,\"finish_tracker=%llu finish_ranges=%llu finish_both=%llu imported_hit=%llu imported_bytes=%llu stream_hit=%llu stream_bytes=%llu staging_hit=%llu staging_bytes=%llu\",(unsigned long long)T400::finish_tracker.load(),(unsigned long long)T400::finish_ranges.load(),(unsigned long long)T400::finish_both.load(),(unsigned long long)T400::imported_hit.load(),(unsigned long long)T400::imported_bytes.load(),(unsigned long long)T400::stream_hit.load(),(unsigned long long)T400::stream_bytes.load(),(unsigned long long)T400::staging_hit.load(),(unsigned long long)T400::staging_bytes.load());\n record(\"t407_counts\",t407);\n char t419[80]; snprintf(t419,sizeof t419,\"t419_eop_finishes=%llu\",t419_eop_finishes.load(std::memory_order_relaxed));"
+        }
+      ]
+    }
+  },
+  "late_windows": {
+    "M01": [
+      {
+        "seq": [
+          33,
+          39
+        ],
+        "tick_ms": [
+          55235635,
+          55268973
+        ],
+        "relative_s": [
+          172.651,
+          205.989
+        ],
+        "elapsed_s": 33.338,
+        "frames": 68,
+        "img_upload_bytes": 4276679680,
+        "bytes_hashed": 2195652608,
+        "stencil_refreshes": 386,
+        "rt_reuploads": 0,
+        "cpu_main_ms": 19159,
+        "cpu_cp_ms": 9188,
+        "R_ms": 9953.938784,
+        "scan_ms": 1764.918976,
+        "cp_pm4_ms": 12996.034144,
+        "cp_upload_ms": 144.489632,
+        "cp_detile_ms": 139.161184,
+        "cp_stencil_ms": 6.982176,
+        "cp_t351_flush_ms": 523.896896,
+        "cp_submit_ms": 31.732992,
+        "gpu_ms": 3257.447328,
+        "image_logical_MiB": 4078.5595703125,
+        "logical_bytes_divided_by_upload_wall_GB_s_NOT_bandwidth": 29.59852288917173,
+        "warning": "Inclusive wall scopes, asynchronous GPU totals and kernel CPU ticks are different quantities; do not sum or subtract to infer missing exclusive work.",
+        "T196_boundary_records": [
+          {
+            "tick_ms": 55235371,
+            "line": 2034,
+            "t351_flush_bytes": 82563061184,
+            "t351_flushes": 9643,
+            "imported_bytes": 174898348934,
+            "imported_hit": 403744,
+            "stream_bytes": 0,
+            "stream_hit": 0,
+            "staging_bytes": 0,
+            "staging_hit": 0,
+            "t407_line": 2036
+          },
+          {
+            "tick_ms": 55236657,
+            "line": 2048,
+            "t351_flush_bytes": 83131469504,
+            "t351_flushes": 9644,
+            "imported_bytes": 174970419726,
+            "imported_hit": 404892,
+            "stream_bytes": 0,
+            "stream_hit": 0,
+            "staging_bytes": 0,
+            "staging_hit": 0,
+            "t407_line": 2050
+          },
+          {
+            "tick_ms": 55268931,
+            "line": 2454,
+            "t351_flush_bytes": 91835589312,
+            "t351_flushes": 9919,
+            "imported_bytes": 197575822088,
+            "imported_hit": 1422917,
+            "stream_bytes": 0,
+            "stream_hit": 0,
+            "staging_bytes": 0,
+            "staging_hit": 0,
+            "t407_line": 2456
+          },
+          {
+            "tick_ms": 55269978,
+            "line": 2468,
+            "t351_flush_bytes": 92164187456,
+            "t351_flushes": 9930,
+            "imported_bytes": 198347421272,
+            "imported_hit": 1454202,
+            "stream_bytes": 0,
+            "stream_hit": 0,
+            "staging_bytes": 0,
+            "staging_hit": 0,
+            "t407_line": 2470
+          }
+        ],
+        "T196_deltas_bounds": {
+          "imported_hit": [
+            1018025,
+            1050458
+          ],
+          "imported_bytes": [
+            22605402362,
+            23449072338
+          ],
+          "staging_hit": [
+            0,
+            0
+          ],
+          "staging_bytes": [
+            0,
+            0
+          ],
+          "stream_hit": [
+            0,
+            0
+          ],
+          "stream_bytes": [
+            0,
+            0
+          ],
+          "t351_flush_bytes": [
+            8704119808,
+            9601126272
+          ],
+          "t351_flushes": [
+            275,
+            287
+          ]
+        },
+        "T196_alignment_limit": "Bounds from bracketing memory_sample.tick_ms. Following t407 counters are read later with no timestamp and non-atomic multi-field snapshot; bounds conditional on that skew. imported counts include all buffer bindings, not only images."
+      },
+      {
+        "seq": [
+          39,
+          45
+        ],
+        "tick_ms": [
+          55268973,
+          55300399
+        ],
+        "relative_s": [
+          205.989,
+          237.415
+        ],
+        "elapsed_s": 31.426,
+        "frames": 80,
+        "img_upload_bytes": 4377550848,
+        "bytes_hashed": 1645817856,
+        "stencil_refreshes": 480,
+        "rt_reuploads": 0,
+        "cpu_main_ms": 21377,
+        "cpu_cp_ms": 10511,
+        "R_ms": 10508.574464,
+        "scan_ms": 1749.3104,
+        "cp_pm4_ms": 9087.693856,
+        "cp_upload_ms": 11.3624,
+        "cp_detile_ms": 10.693408,
+        "cp_stencil_ms": 8.383712,
+        "cp_t351_flush_ms": 575.253472,
+        "cp_submit_ms": 36.486688,
+        "gpu_ms": 3683.555104,
+        "image_logical_MiB": 4174.7578125,
+        "logical_bytes_divided_by_upload_wall_GB_s_NOT_bandwidth": 385.2663916074069,
+        "warning": "Inclusive wall scopes, asynchronous GPU totals and kernel CPU ticks are different quantities; do not sum or subtract to infer missing exclusive work.",
+        "T196_boundary_records": [
+          {
+            "tick_ms": 55268931,
+            "line": 2454,
+            "t351_flush_bytes": 91835589312,
+            "t351_flushes": 9919,
+            "imported_bytes": 197575822088,
+            "imported_hit": 1422917,
+            "stream_bytes": 0,
+            "stream_hit": 0,
+            "staging_bytes": 0,
+            "staging_hit": 0,
+            "t407_line": 2456
+          },
+          {
+            "tick_ms": 55269978,
+            "line": 2468,
+            "t351_flush_bytes": 92164187456,
+            "t351_flushes": 9930,
+            "imported_bytes": 198347421272,
+            "imported_hit": 1454202,
+            "stream_bytes": 0,
+            "stream_hit": 0,
+            "staging_bytes": 0,
+            "staging_hit": 0,
+            "t407_line": 2470
+          },
+          {
+            "tick_ms": 55300355,
+            "line": 2874,
+            "t351_flush_bytes": 101721304256,
+            "t351_flushes": 10242,
+            "imported_bytes": 223924456908,
+            "imported_hit": 2636710,
+            "stream_bytes": 0,
+            "stream_hit": 0,
+            "staging_bytes": 0,
+            "staging_hit": 0,
+            "t407_line": 2876
+          },
+          {
+            "tick_ms": 55301408,
+            "line": 2888,
+            "t351_flush_bytes": 102008235136,
+            "t351_flushes": 10251,
+            "imported_bytes": 224762621836,
+            "imported_hit": 2678910,
+            "stream_bytes": 0,
+            "stream_hit": 0,
+            "staging_bytes": 0,
+            "staging_hit": 0,
+            "t407_line": 2890
+          }
+        ],
+        "T196_deltas_bounds": {
+          "imported_hit": [
+            1182508,
+            1255993
+          ],
+          "imported_bytes": [
+            25577035636,
+            27186799748
+          ],
+          "staging_hit": [
+            0,
+            0
+          ],
+          "staging_bytes": [
+            0,
+            0
+          ],
+          "stream_hit": [
+            0,
+            0
+          ],
+          "stream_bytes": [
+            0,
+            0
+          ],
+          "t351_flush_bytes": [
+            9557116800,
+            10172645824
+          ],
+          "t351_flushes": [
+            312,
+            332
+          ]
+        },
+        "T196_alignment_limit": "Bounds from bracketing memory_sample.tick_ms. Following t407 counters are read later with no timestamp and non-atomic multi-field snapshot; bounds conditional on that skew. imported counts include all buffer bindings, not only images."
+      },
+      {
+        "seq": [
+          45,
+          48
+        ],
+        "tick_ms": [
+          55300399,
+          55316170
+        ],
+        "relative_s": [
+          237.415,
+          253.186
+        ],
+        "elapsed_s": 15.771,
+        "frames": 40,
+        "img_upload_bytes": 2166472704,
+        "bytes_hashed": 824295424,
+        "stencil_refreshes": 241,
+        "rt_reuploads": 0,
+        "cpu_main_ms": 10783,
+        "cpu_cp_ms": 5255,
+        "R_ms": 5246.894368,
+        "scan_ms": 872.768352,
+        "cp_pm4_ms": 4565.655776,
+        "cp_upload_ms": 5.447456,
+        "cp_detile_ms": 5.265408,
+        "cp_stencil_ms": 4.227616,
+        "cp_t351_flush_ms": 288.247328,
+        "cp_submit_ms": 17.607296,
+        "gpu_ms": 1879.562464,
+        "image_logical_MiB": 2066.109375,
+        "logical_bytes_divided_by_upload_wall_GB_s_NOT_bandwidth": 397.7035709879988,
+        "warning": "Inclusive wall scopes, asynchronous GPU totals and kernel CPU ticks are different quantities; do not sum or subtract to infer missing exclusive work.",
+        "T196_boundary_records": [
+          {
+            "tick_ms": 55300355,
+            "line": 2874,
+            "t351_flush_bytes": 101721304256,
+            "t351_flushes": 10242,
+            "imported_bytes": 223924456908,
+            "imported_hit": 2636710,
+            "stream_bytes": 0,
+            "stream_hit": 0,
+            "staging_bytes": 0,
+            "staging_hit": 0,
+            "t407_line": 2876
+          },
+          {
+            "tick_ms": 55301408,
+            "line": 2888,
+            "t351_flush_bytes": 102008235136,
+            "t351_flushes": 10251,
+            "imported_bytes": 224762621836,
+            "imported_hit": 2678910,
+            "stream_bytes": 0,
+            "stream_hit": 0,
+            "staging_bytes": 0,
+            "staging_hit": 0,
+            "t407_line": 2890
+          },
+          {
+            "tick_ms": 55316128,
+            "line": 3084,
+            "t351_flush_bytes": 106599984000,
+            "t351_flushes": 10402,
+            "imported_bytes": 237015832540,
+            "imported_hit": 3242913,
+            "stream_bytes": 0,
+            "stream_hit": 0,
+            "staging_bytes": 0,
+            "staging_hit": 0,
+            "t407_line": 3086
+          },
+          null
+        ],
+        "T196_deltas_bounds": {
+          "imported_hit": [
+            564003,
+            null
+          ],
+          "imported_bytes": [
+            12253210704,
+            null
+          ],
+          "staging_hit": [
+            0,
+            null
+          ],
+          "staging_bytes": [
+            0,
+            null
+          ],
+          "stream_hit": [
+            0,
+            null
+          ],
+          "stream_bytes": [
+            0,
+            null
+          ],
+          "t351_flush_bytes": [
+            4591748864,
+            null
+          ],
+          "t351_flushes": [
+            151,
+            null
+          ]
+        },
+        "T196_alignment_limit": "Bounds from bracketing memory_sample.tick_ms. Following t407 counters are read later with no timestamp and non-atomic multi-field snapshot; bounds conditional on that skew. imported counts include all buffer bindings, not only images."
+      }
+    ],
+    "I02": [
+      {
+        "seq": [
+          39,
+          45
+        ],
+        "tick_ms": [
+          55531654,
+          55564890
+        ],
+        "relative_s": [
+          199.784,
+          233.02
+        ],
+        "elapsed_s": 33.236,
+        "frames": 53,
+        "img_upload_bytes": 4279658496,
+        "bytes_hashed": 1485250560,
+        "stencil_refreshes": 298,
+        "rt_reuploads": 0,
+        "cpu_main_ms": 15080,
+        "cpu_cp_ms": 7826,
+        "R_ms": 7870.453632,
+        "scan_ms": 1391.724256,
+        "cp_pm4_ms": 15804.738976,
+        "cp_upload_ms": 2709.729408,
+        "cp_detile_ms": 2718.274432,
+        "cp_stencil_ms": 23.622464,
+        "cp_t351_flush_ms": 421.677248,
+        "cp_submit_ms": 36.737888,
+        "gpu_ms": 2643.3592,
+        "image_logical_MiB": 4081.400390625,
+        "logical_bytes_divided_by_upload_wall_GB_s_NOT_bandwidth": 1.5793674760900702,
+        "warning": "Inclusive wall scopes, asynchronous GPU totals and kernel CPU ticks are different quantities; do not sum or subtract to infer missing exclusive work.",
+        "T196_boundary_records": [
+          {
+            "tick_ms": 55531523,
+            "line": 2476,
+            "t351_flush_bytes": 99282397568,
+            "t351_flushes": 11791,
+            "imported_bytes": 208117869654,
+            "imported_hit": 511024,
+            "stream_bytes": 0,
+            "stream_hit": 0,
+            "staging_bytes": 0,
+            "staging_hit": 0,
+            "t407_line": 2478
+          },
+          {
+            "tick_ms": 55532694,
+            "line": 2490,
+            "t351_flush_bytes": 99282397568,
+            "t351_flushes": 11791,
+            "imported_bytes": 208432977208,
+            "imported_hit": 512512,
+            "stream_bytes": 0,
+            "stream_hit": 0,
+            "staging_bytes": 0,
+            "staging_hit": 0,
+            "t407_line": 2492
+          },
+          {
+            "tick_ms": 55564846,
+            "line": 2896,
+            "t351_flush_bytes": 106819425408,
+            "t351_flushes": 12011,
+            "imported_bytes": 227068728042,
+            "imported_hit": 1318158,
+            "stream_bytes": 0,
+            "stream_hit": 0,
+            "staging_bytes": 0,
+            "staging_hit": 0,
+            "t407_line": 2898
+          },
+          {
+            "tick_ms": 55565911,
+            "line": 2910,
+            "t351_flush_bytes": 107156984640,
+            "t351_flushes": 12022,
+            "imported_bytes": 227930901034,
+            "imported_hit": 1354505,
+            "stream_bytes": 0,
+            "stream_hit": 0,
+            "staging_bytes": 0,
+            "staging_hit": 0,
+            "t407_line": 2912
+          }
+        ],
+        "T196_deltas_bounds": {
+          "imported_hit": [
+            805646,
+            843481
+          ],
+          "imported_bytes": [
+            18635750834,
+            19813031380
+          ],
+          "staging_hit": [
+            0,
+            0
+          ],
+          "staging_bytes": [
+            0,
+            0
+          ],
+          "stream_hit": [
+            0,
+            0
+          ],
+          "stream_bytes": [
+            0,
+            0
+          ],
+          "t351_flush_bytes": [
+            7537027840,
+            7874587072
+          ],
+          "t351_flushes": [
+            220,
+            231
+          ]
+        },
+        "T196_alignment_limit": "Bounds from bracketing memory_sample.tick_ms. Following t407 counters are read later with no timestamp and non-atomic multi-field snapshot; bounds conditional on that skew. imported counts include all buffer bindings, not only images."
+      },
+      {
+        "seq": [
+          45,
+          51
+        ],
+        "tick_ms": [
+          55564890,
+          55596330
+        ],
+        "relative_s": [
+          233.02,
+          264.46
+        ],
+        "elapsed_s": 31.44,
+        "frames": 112,
+        "img_upload_bytes": 4668493824,
+        "bytes_hashed": 2882154496,
+        "stencil_refreshes": 628,
+        "rt_reuploads": 0,
+        "cpu_main_ms": 22779,
+        "cpu_cp_ms": 10775,
+        "R_ms": 10781.698944,
+        "scan_ms": 2289.34864,
+        "cp_pm4_ms": 9408.953728,
+        "cp_upload_ms": 12.898112,
+        "cp_detile_ms": 12.951424,
+        "cp_stencil_ms": 10.647008,
+        "cp_t351_flush_ms": 650.077696,
+        "cp_submit_ms": 48.470976,
+        "gpu_ms": 4482.084256,
+        "image_logical_MiB": 4452.22265625,
+        "logical_bytes_divided_by_upload_wall_GB_s_NOT_bandwidth": 361.95172006569646,
+        "warning": "Inclusive wall scopes, asynchronous GPU totals and kernel CPU ticks are different quantities; do not sum or subtract to infer missing exclusive work.",
+        "T196_boundary_records": [
+          {
+            "tick_ms": 55564846,
+            "line": 2896,
+            "t351_flush_bytes": 106819425408,
+            "t351_flushes": 12011,
+            "imported_bytes": 227068728042,
+            "imported_hit": 1318158,
+            "stream_bytes": 0,
+            "stream_hit": 0,
+            "staging_bytes": 0,
+            "staging_hit": 0,
+            "t407_line": 2898
+          },
+          {
+            "tick_ms": 55565911,
+            "line": 2910,
+            "t351_flush_bytes": 107156984640,
+            "t351_flushes": 12022,
+            "imported_bytes": 227930901034,
+            "imported_hit": 1354505,
+            "stream_bytes": 0,
+            "stream_hit": 0,
+            "staging_bytes": 0,
+            "staging_hit": 0,
+            "t407_line": 2912
+          },
+          {
+            "tick_ms": 55596289,
+            "line": 3316,
+            "t351_flush_bytes": 119000238208,
+            "t351_flushes": 12459,
+            "imported_bytes": 256685061864,
+            "imported_hit": 2466151,
+            "stream_bytes": 0,
+            "stream_hit": 0,
+            "staging_bytes": 0,
+            "staging_hit": 0,
+            "t407_line": 3318
+          },
+          {
+            "tick_ms": 55597353,
+            "line": 3330,
+            "t351_flush_bytes": 119322580416,
+            "t351_flushes": 12470,
+            "imported_bytes": 257538843548,
+            "imported_hit": 2501318,
+            "stream_bytes": 0,
+            "stream_hit": 0,
+            "staging_bytes": 0,
+            "staging_hit": 0,
+            "t407_line": 3332
+          }
+        ],
+        "T196_deltas_bounds": {
+          "imported_hit": [
+            1111646,
+            1183160
+          ],
+          "imported_bytes": [
+            28754160830,
+            30470115506
+          ],
+          "staging_hit": [
+            0,
+            0
+          ],
+          "staging_bytes": [
+            0,
+            0
+          ],
+          "stream_hit": [
+            0,
+            0
+          ],
+          "stream_bytes": [
+            0,
+            0
+          ],
+          "t351_flush_bytes": [
+            11843253568,
+            12503155008
+          ],
+          "t351_flushes": [
+            437,
+            459
+          ]
+        },
+        "T196_alignment_limit": "Bounds from bracketing memory_sample.tick_ms. Following t407 counters are read later with no timestamp and non-atomic multi-field snapshot; bounds conditional on that skew. imported counts include all buffer bindings, not only images."
+      },
+      {
+        "seq": [
+          51,
+          57
+        ],
+        "tick_ms": [
+          55596330,
+          55627787
+        ],
+        "relative_s": [
+          264.46,
+          295.917
+        ],
+        "elapsed_s": 31.457,
+        "frames": 82,
+        "img_upload_bytes": 4414046208,
+        "bytes_hashed": 1883602944,
+        "stencil_refreshes": 490,
+        "rt_reuploads": 0,
+        "cpu_main_ms": 20414,
+        "cpu_cp_ms": 10546,
+        "R_ms": 10616.48,
+        "scan_ms": 1903.015328,
+        "cp_pm4_ms": 9093.740352,
+        "cp_upload_ms": 10.768608,
+        "cp_detile_ms": 10.86848,
+        "cp_stencil_ms": 8.505408,
+        "cp_t351_flush_ms": 579.779328,
+        "cp_submit_ms": 35.739552,
+        "gpu_ms": 3785.721568,
+        "image_logical_MiB": 4209.5625,
+        "logical_bytes_divided_by_upload_wall_GB_s_NOT_bandwidth": 409.89942321235947,
+        "warning": "Inclusive wall scopes, asynchronous GPU totals and kernel CPU ticks are different quantities; do not sum or subtract to infer missing exclusive work.",
+        "T196_boundary_records": [
+          {
+            "tick_ms": 55596289,
+            "line": 3316,
+            "t351_flush_bytes": 119000238208,
+            "t351_flushes": 12459,
+            "imported_bytes": 256685061864,
+            "imported_hit": 2466151,
+            "stream_bytes": 0,
+            "stream_hit": 0,
+            "staging_bytes": 0,
+            "staging_hit": 0,
+            "t407_line": 3318
+          },
+          {
+            "tick_ms": 55597353,
+            "line": 3330,
+            "t351_flush_bytes": 119322580416,
+            "t351_flushes": 12470,
+            "imported_bytes": 257538843548,
+            "imported_hit": 2501318,
+            "stream_bytes": 0,
+            "stream_hit": 0,
+            "staging_bytes": 0,
+            "staging_hit": 0,
+            "t407_line": 3332
+          },
+          {
+            "tick_ms": 55627735,
+            "line": 3736,
+            "t351_flush_bytes": 128942808000,
+            "t351_flushes": 12786,
+            "imported_bytes": 283331529172,
+            "imported_hit": 3666536,
+            "stream_bytes": 0,
+            "stream_hit": 0,
+            "staging_bytes": 0,
+            "staging_hit": 0,
+            "t407_line": 3738
+          },
+          {
+            "tick_ms": 55628804,
+            "line": 3750,
+            "t351_flush_bytes": 129308069760,
+            "t351_flushes": 12798,
+            "imported_bytes": 284311717666,
+            "imported_hit": 3710779,
+            "stream_bytes": 0,
+            "stream_hit": 0,
+            "staging_bytes": 0,
+            "staging_hit": 0,
+            "t407_line": 3752
+          }
+        ],
+        "T196_deltas_bounds": {
+          "imported_hit": [
+            1165218,
+            1244628
+          ],
+          "imported_bytes": [
+            25792685624,
+            27626655802
+          ],
+          "staging_hit": [
+            0,
+            0
+          ],
+          "staging_bytes": [
+            0,
+            0
+          ],
+          "stream_hit": [
+            0,
+            0
+          ],
+          "stream_bytes": [
+            0,
+            0
+          ],
+          "t351_flush_bytes": [
+            9620227584,
+            10307831552
+          ],
+          "t351_flushes": [
+            316,
+            339
+          ]
+        },
+        "T196_alignment_limit": "Bounds from bracketing memory_sample.tick_ms. Following t407 counters are read later with no timestamp and non-atomic multi-field snapshot; bounds conditional on that skew. imported counts include all buffer bindings, not only images."
+      }
+    ]
+  },
+  "phase_evidence": {
+    "M01": {
+      "terminal_events": [
+        "gpu.initialized",
+        "guest_main_enter",
+        "heartbeat",
+        "heartbeat_create",
+        "heartbeat_start",
+        "heartbeat_thread_start",
+        "save_dialog_enter",
+        "save_dialog_leave",
+        "savedata_open_enter",
+        "savedata_open_leave",
+        "scePthreadExit",
+        "sink_open",
+        "stderr_critical",
+        "worker_return"
+      ],
+      "saved_game_open_records": [
+        {
+          "line": 86,
+          "relative_s": 62.10318041600112,
+          "record": "TERMINAL schema=1 build=28c663b8e987e94bb2d5ecd1e2bcbee6 run=174b760f94fb31261b83325a0555682c anchor=0x00000000124e7a20 seq=86 ns=55125087180416 tid=2570 slot=8 generation=11 event=savedata_open_leave io_errors=0 reentries=0 short_writes=0 hle_valid=1 hle=sceKernelOpen site=0x0000000001cf6040 caller=0x0000000001620943 arg0=0x00000000068ff644 result=0x0000000000145800 returned=1 payload_length=27 truncated=0 payload=/savedata0/John00_01.ps4sav"
+        },
+        {
+          "line": 165,
+          "relative_s": 108.90077721600392,
+          "record": "TERMINAL schema=1 build=28c663b8e987e94bb2d5ecd1e2bcbee6 run=174b760f94fb31261b83325a0555682c anchor=0x00000000124e7a20 seq=166 ns=55171884777216 tid=2570 slot=8 generation=11 event=savedata_open_leave io_errors=0 reentries=0 short_writes=0 hle_valid=1 hle=sceKernelOpen site=0x0000000001cf6040 caller=0x0000000001620943 arg0=0x00000000068ff744 result=0x0000000000145800 returned=1 payload_length=27 truncated=0 payload=/savedata0/John00_01.ps4sav"
+        }
+      ],
+      "host_import_success": [
+        {
+          "line": 59,
+          "record": "[2026-12-02 07:52:58.114] [t8] [info ] [Render.Vulkan] <Info> (T8Main) t351_host_import.h:31 lambda: T351_HOST_IMPORT success=1 step=complete VkResult=0 ptr=0x5537600000 size=3758096384 host_alignment=4096 maxBufferSize=4294967296 maxMemoryAllocationSize=2147483648 req.size=3758096384 req.memoryTypeBits=0x7 hostPointerMemoryTypeBits=0x4 type_index=2"
+        }
+      ],
+      "t272_stages": "T272 build=28c663b8e987e94bb2d5ecd1e2bcbee6 run=174b760f94fb31261b83325a0555682c seq=1 stage=begin reason=diagnostic_only scheduler=0x0 result=0 tick=0 caller_pc=0x0 anchor_pc=0x1276e180\n",
+      "session_partial": "RUN_BEGIN build=28c663b8e987e94bb2d5ecd1e2bcbee6 run=174b760f94fb31261b83325a0555682c\nbuild=28c663b8e987e94bb2d5ecd1e2bcbee6 run=174b760f94fb31261b83325a0555682c phase=session_reserved\nbuild=28c663b8e987e94bb2d5ecd1e2bcbee6 run=174b760f94fb31261b83325a0555682c phase=CACHE_PREP phase=identity keys=0/0 prepared=0 rejected=0 failed=0 uncovered=unknown fallback=enabled\nbuild=28c663b8e987e94bb2d5ecd1e2bcbee6 run=174b760f94fb31261b83325a0555682c phase=CACHE_PREP phase=pipelines keys=0/0 prepared=0 rejected=0 failed=0 uncovered=unknown fallback=enabled\nbuild=28c663b8e987e94bb2d5ecd1e2bcbee6 run=174b760f94fb31261b83325a0555682c phase=CACHE_PREP phase=uncovered_no_keys keys=0/0 prepared=0 rejected=0 failed=0 uncovered=unknown fallback=enabled\n",
+      "phase": "unknown",
+      "camera": "unknown",
+      "can_exclude_loading_or_menu": false,
+      "reason": "Opening a saved game does not prove loading completion or first controllable gameplay frame. guest_main_enter means emulator guest entry, not gameplay. T272 only marks diagnostic begin; CACHE_PREP is pipeline preparation. Bink inactive is not gameplay certification.",
+      "existing_source_path_counter_row_count": 236,
+      "existing_source_path_counter_examples": [
+        {
+          "file": "t8-buffer.log",
+          "line": 4,
+          "record": "T196 schema=1 build=28c663b8e987e94bb2d5ecd1e2bcbee6 run=174b760f94fb31261b83325a0555682c seq=4 request=0 event=t407_counts active_bytes=0 pending_bytes=0 destroyed_bytes=0 finish_tracker=0 finish_ranges=0 finish_both=0 imported_hit=0 imported_bytes=0 stream_hit=0 stream_bytes=0 staging_hit=0 staging_bytes=0"
+        },
+        {
+          "file": "t8-buffer.log",
+          "line": 8,
+          "record": "T196 schema=1 build=28c663b8e987e94bb2d5ecd1e2bcbee6 run=174b760f94fb31261b83325a0555682c seq=8 request=0 event=t407_counts active_bytes=0 pending_bytes=0 destroyed_bytes=0 finish_tracker=0 finish_ranges=0 finish_both=0 imported_hit=0 imported_bytes=0 stream_hit=0 stream_bytes=0 staging_hit=0 staging_bytes=0"
+        },
+        {
+          "file": "t8-buffer.log",
+          "line": 3072,
+          "record": "T196 schema=1 build=28c663b8e987e94bb2d5ecd1e2bcbee6 run=174b760f94fb31261b83325a0555682c seq=3072 request=0 event=t407_counts active_bytes=0 pending_bytes=0 destroyed_bytes=0 finish_tracker=0 finish_ranges=0 finish_both=0 imported_hit=3212262 imported_bytes=236251543786 stream_hit=0 stream_bytes=0 staging_hit=0 staging_bytes=0"
+        },
+        {
+          "file": "t8-buffer.log",
+          "line": 3086,
+          "record": "T196 schema=1 build=28c663b8e987e94bb2d5ecd1e2bcbee6 run=174b760f94fb31261b83325a0555682c seq=3086 request=0 event=t407_counts active_bytes=0 pending_bytes=0 destroyed_bytes=0 finish_tracker=0 finish_ranges=0 finish_both=0 imported_hit=3242913 imported_bytes=237015832540 stream_hit=0 stream_bytes=0 staging_hit=0 staging_bytes=0"
+        }
+      ],
+      "T407_staging_bytes_observed_values": [
+        0
+      ],
+      "T407_stream_bytes_observed_values": [
+        0
+      ]
+    },
+    "I02": {
+      "terminal_events": [
+        "gpu.initialized",
+        "guest_main_enter",
+        "heartbeat",
+        "heartbeat_create",
+        "heartbeat_start",
+        "heartbeat_thread_start",
+        "save_dialog_enter",
+        "save_dialog_leave",
+        "savedata_open_enter",
+        "savedata_open_leave",
+        "scePthreadExit",
+        "sink_open",
+        "stderr_critical",
+        "worker_return"
+      ],
+      "saved_game_open_records": [
+        {
+          "line": 76,
+          "relative_s": 51.54135043199494,
+          "record": "TERMINAL schema=1 build=b28eb404da2aa9872c85bd879269017e run=e1f40315a3a640128420531166eb5103 anchor=0x00000000124e7a40 seq=76 ns=55383411350432 tid=2645 slot=8 generation=11 event=savedata_open_leave io_errors=0 reentries=0 short_writes=0 hle_valid=1 hle=sceKernelOpen site=0x0000000001cf6040 caller=0x0000000001620943 arg0=0x00000000068ff644 result=0x0000000000145800 returned=1 payload_length=27 truncated=0 payload=/savedata0/John00_01.ps4sav"
+        },
+        {
+          "line": 148,
+          "relative_s": 97.04845455999748,
+          "record": "TERMINAL schema=1 build=b28eb404da2aa9872c85bd879269017e run=e1f40315a3a640128420531166eb5103 anchor=0x00000000124e7a40 seq=148 ns=55428918454560 tid=2645 slot=8 generation=11 event=savedata_open_leave io_errors=0 reentries=0 short_writes=0 hle_valid=1 hle=sceKernelOpen site=0x0000000001cf6040 caller=0x0000000001620943 arg0=0x00000000068ff744 result=0x0000000000145800 returned=1 payload_length=27 truncated=0 payload=/savedata0/John00_01.ps4sav"
+        },
+        {
+          "line": 154,
+          "relative_s": 97.16704195199418,
+          "record": "TERMINAL schema=1 build=b28eb404da2aa9872c85bd879269017e run=e1f40315a3a640128420531166eb5103 anchor=0x00000000124e7a40 seq=154 ns=55429037041952 tid=2645 slot=8 generation=11 event=savedata_open_leave io_errors=0 reentries=0 short_writes=0 hle_valid=1 hle=sceKernelOpen site=0x0000000001cf6040 caller=0x0000000001620943 arg0=0x00000000068ff744 result=0x0000000000145800 returned=1 payload_length=27 truncated=0 payload=/savedata0/John00_01.ps4sav"
+        }
+      ],
+      "host_import_success": [
+        {
+          "line": 59,
+          "record": "[2026-12-02 07:57:27.170] [t8] [info ] [Render.Vulkan] <Info> (T8Main) t351_host_import.h:31 lambda: T351_HOST_IMPORT success=1 step=complete VkResult=0 ptr=0x27ed400000 size=3758096384 host_alignment=4096 maxBufferSize=4294967296 maxMemoryAllocationSize=2147483648 req.size=3758096384 req.memoryTypeBits=0x7 hostPointerMemoryTypeBits=0x4 type_index=2"
+        }
+      ],
+      "t272_stages": "T272 build=b28eb404da2aa9872c85bd879269017e run=e1f40315a3a640128420531166eb5103 seq=1 stage=begin reason=diagnostic_only scheduler=0x0 result=0 tick=0 caller_pc=0x0 anchor_pc=0x1276e1a0\n",
+      "session_partial": "RUN_BEGIN build=b28eb404da2aa9872c85bd879269017e run=e1f40315a3a640128420531166eb5103\nbuild=b28eb404da2aa9872c85bd879269017e run=e1f40315a3a640128420531166eb5103 phase=session_reserved\nbuild=b28eb404da2aa9872c85bd879269017e run=e1f40315a3a640128420531166eb5103 phase=CACHE_PREP phase=identity keys=0/0 prepared=0 rejected=0 failed=0 uncovered=unknown fallback=enabled\nbuild=b28eb404da2aa9872c85bd879269017e run=e1f40315a3a640128420531166eb5103 phase=CACHE_PREP phase=pipelines keys=0/0 prepared=0 rejected=0 failed=0 uncovered=unknown fallback=enabled\nbuild=b28eb404da2aa9872c85bd879269017e run=e1f40315a3a640128420531166eb5103 phase=CACHE_PREP phase=uncovered_no_keys keys=0/0 prepared=0 rejected=0 failed=0 uncovered=unknown fallback=enabled\n",
+      "phase": "unknown",
+      "camera": "unknown",
+      "can_exclude_loading_or_menu": false,
+      "reason": "Opening a saved game does not prove loading completion or first controllable gameplay frame. guest_main_enter means emulator guest entry, not gameplay. T272 only marks diagnostic begin; CACHE_PREP is pipeline preparation. Bink inactive is not gameplay certification.",
+      "existing_source_path_counter_row_count": 283,
+      "existing_source_path_counter_examples": [
+        {
+          "file": "t8-buffer.log",
+          "line": 4,
+          "record": "T196 schema=1 build=b28eb404da2aa9872c85bd879269017e run=e1f40315a3a640128420531166eb5103 seq=4 request=0 event=t407_counts active_bytes=0 pending_bytes=0 destroyed_bytes=0 finish_tracker=0 finish_ranges=0 finish_both=0 imported_hit=0 imported_bytes=0 stream_hit=0 stream_bytes=0 staging_hit=0 staging_bytes=0"
+        },
+        {
+          "file": "t8-buffer.log",
+          "line": 8,
+          "record": "T196 schema=1 build=b28eb404da2aa9872c85bd879269017e run=e1f40315a3a640128420531166eb5103 seq=8 request=0 event=t407_counts active_bytes=0 pending_bytes=0 destroyed_bytes=0 finish_tracker=0 finish_ranges=0 finish_both=0 imported_hit=0 imported_bytes=0 stream_hit=0 stream_bytes=0 staging_hit=0 staging_bytes=0"
+        },
+        {
+          "file": "t8-buffer.log",
+          "line": 3752,
+          "record": "T196 schema=1 build=b28eb404da2aa9872c85bd879269017e run=e1f40315a3a640128420531166eb5103 seq=3752 request=0 event=t407_counts active_bytes=0 pending_bytes=0 destroyed_bytes=0 finish_tracker=0 finish_ranges=0 finish_both=0 imported_hit=3710779 imported_bytes=284311717666 stream_hit=0 stream_bytes=0 staging_hit=0 staging_bytes=0"
+        },
+        {
+          "file": "t8-buffer.log",
+          "line": 3766,
+          "record": "T196 schema=1 build=b28eb404da2aa9872c85bd879269017e run=e1f40315a3a640128420531166eb5103 seq=3766 request=0 event=t407_counts active_bytes=0 pending_bytes=0 destroyed_bytes=0 finish_tracker=0 finish_ranges=0 finish_both=0 imported_hit=3754979 imported_bytes=285292342822 stream_hit=0 stream_bytes=0 staging_hit=0 staging_bytes=0"
+        }
+      ],
+      "T407_staging_bytes_observed_values": [
+        0
+      ],
+      "T407_stream_bytes_observed_values": [
+        0
+      ]
+    }
+  },
+  "explanation": [
+    "img_upload_bytes is not host memcpy bytes. Normal RefreshImage adds the sum of selected mip_size before ObtainBufferForImage, DetileImage and Image::Upload; stencil adds proxy guest_size immediately before copyBufferToImage.",
+    "Both producers lead to a buffer-to-image copy command on successful completion of the path. Bytes are nominal guest/mip sizes, not necessarily exact copy extents or physical bus traffic; an exception before enqueue and later GPU completion are not distinguished by the counter.",
+    "Stencil is outside cp_upload_ns. Its source selection, detile and copy enqueue are inside cp_stencil_ns; its detile subcall also contributes to cp_detile_ns. Normal detile is inside cp_upload_ns and cp_detile_ns. Hence detile can exceed upload across all calls; this is not impossible or a separate additive cost.",
+    "The very small cp_upload_ns in later intervals measures host wall time of command preparation (with CP-role gating), not GPU execution. GPU detile dispatch and buffer-to-image transfers run asynchronously. Divide logical bytes by cp_upload_ns only to demonstrate denominator mismatch, never as bandwidth.",
+    "ME1_HOST_IMPORT_BUFFERS=1 in baseline buffer/scheduler receipt commands, and both runs log successful T351 host import. GPU-written aligned ranges without CPU modifications can return the imported source buffer directly; other aligned imported ranges queue cache maintenance and return a buffer without CPU staging memcpy.",
+    "Normal RefreshImage calls ObtainBufferForImage with the default gpu_written=false, so its imported aligned source queues a flush and returns through ObtainBuffer/SynchronizeBuffer without a staging memcpy. Only stencil passes an explicit GPU-written hint derived from CPU-dirty flags; tracker checks still apply. The generic direct-GPU-hit shortcut must not be attributed to every normal refresh.",
+    "Unaligned imported ranges may wait/invalidate then CopySparseMemory into staging. Non-imported ranges may reuse a resident buffer, synchronize dirty subranges, or stage CPU data. T196/t407 rows are present: imported requests grow while observed staging/stream bytes remain0. This supports imported-buffer use and no activity in those counted fallback paths, but imported_bytes includes generic buffer bindings and writable requests, not only image refreshes; no physical share of image bytes is identified.",
+    "Reusing a source buffer or skipping detile for linear layout does not skip the final image copy. Reuse of an already clean image returns before either byte increment. rt_reuploads excludes initial content, GPU-dirty aliases and the separate stencil producer, so zero does not establish zero refresh traffic.",
+    "Not every late interval has small upload time: I02 seq39-45 has2709.729408ms upload and2718.274432ms detile; later I02 seq45-51 and51-57 have12.898112ms and10.768608ms upload. Do not mix that transition with the later small-scope observations.",
+    "T196 memory_sample.t351_flush_bytes sums aligned merged flush ranges per batch, which can revisit the same memory across submissions and cover generic buffers. These are requested cache-maintenance range bytes, not measured physical bytes flushed or image-copy bytes. T407 imported_bytes likewise counts repeated requested ranges, not unique memory or completed copies."
+  ],
+  "cost_accounting": {
+    "scanner": "scan_ns is inclusive Scan wall time, including page iteration, hashes and invalidation callbacks. It can sit within buffer synchronization/RefreshImage and therefore within PM4 and sometimes upload. Published at presents, so boundary skew applies. bytes_hashed is repeated page-hash work, independent of image copy bytes.",
+    "pm4": "cp_pm4_ns surrounds renderer Draw/DrawIndirect/DispatchDirect/DispatchIndirect, includes failed/early-return paths, resource binding, scanner and nested refresh work; excludes command processor work outside those entrypoints. Wall ns may include scheduling/blocking.",
+    "normal_upload": "cp_upload_ns starts only after dirty/mip-hash checks and selection; covers source obtain, queue-flush calls, detile host call and image command recording. Excludes stencil producer, earlier scanner/mip hashes, later GPU execution and submit-time FlushPending.",
+    "stencil": "cp_stencil_ns wraps stencil producer; cp_detile_ns measures its nested detile call too. Neither is exclusive GPU execution time.",
+    "flush": "cp_t351_flush_ns includes QueueFlush bookkeeping and submit-time FlushPending merge plus vkFlushMappedMemoryRanges call, CP-role gated. It is not exclusively driver cache-flush time, is not exclusive of caller scopes and is not image-specific. Direct Sync invalidation has no dedicated split.",
+    "submit": "cp_submit_ns measures graphics queue submit API call, not GPU completion; pending flush occurs before that scope.",
+    "total_cp": "cpu_cp_ms is kernel execution tick delta at sampler; R_ns accumulates kernel execution at presents. They include other CP work and have different endpoints from wall scopes; subtraction does not isolate a residual.",
+    "total_gpu": "gpu_ns counts asynchronous completed submission timestamp intervals. No per-image-copy/detile/pass attribution; cannot partition it between draws, transfers, compute or synchronization.",
+    "not_identified": [
+      "Exact exclusive scanner/PM4/upload CPU split",
+      "image byte split between normal/stencil and source paths",
+      "CPU memcpy bytes",
+      "GPU copy region bytes and completion by path",
+      "GPU detile and transfer duration",
+      "physical cache-maintenance/bus bytes",
+      "time in unscoped CP paths and exclusive waiting",
+      "loading/menu/gameplay and camera"
+    ]
+  },
+  "minimum_missing_counter": {
+    "answer": "A single scalar cannot distinguish reuse of a source (which still feeds a GPU copy) from image reuse (which emits none). Minimum is one cumulative path-classified event family with count and byte deltas, sharing the SAMPLER epoch.",
+    "existing_logical_counter": "Keep img_upload_bytes but split producer=normal|stencil.",
+    "missing_axes": [
+      "source_outcome=imported_GPU_alias|imported_CPU_visible|resident_buffer|CPU_staging and actual cpu_copy_bytes at CopySparseMemory/UploadCopies",
+      "image_outcome=clean_reuse|hash_skip|copy_enqueued with exact copy-region bytes at the final buffer-to-image emission; count zero-byte reuse events"
+    ],
+    "completion_limit": "copy_enqueued is a real recorded operation, not proof it executed. To claim completed copies, associate the same byte/event totals with submission tick and retire after GPU completion. None of these counts would measure physical bus bytes or GPU duration.",
+    "existing_partial_counters": "T400 imported_hit/imported_bytes/staging_hit/staging_bytes are emitted as T196 event=t407_counts, bracketed here by memory_sample.tick_ms. They classify requested buffer source ranges globally, omit some resident-buffer/copy outcomes and do not supply image-specific source byte splits, exact final GPU-copy bytes or clean-image reuse counts. staging/stream zero applies only to these covered counters, not every possible memcpy in the renderer.",
+    "implementation": "Proposal only: no instrumentation added."
+  }
+}

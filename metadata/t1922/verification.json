@@ -1,0 +1,12 @@
+{
+  "utc": "2026-12-02T07:30:26.241347+00:00",
+  "output_sha256": "259940a99fd037b585924516541d7d4c90a340052fed5daa2925b2e15ebc9556",
+  "output_bytes": 77855,
+  "checks": "32 input hashes;11 receipt-verified source hashes;1 supplemental Git source fingerprint;6 late windows;T196 bracketing/monotonicity;selected timings independently checked;deterministic regeneration",
+  "free_bytes": {
+    "C:/": 262039023616,
+    "V:/": 321961066496
+  },
+  "vhdx_bytes": 228580130816,
+  "wsl_df_root": "1007G size,207G used,750G available,22% used"
+}
