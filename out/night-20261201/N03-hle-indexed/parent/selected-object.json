@@ -1,0 +1,15 @@
+[
+  {
+    "name": "dispatch_gen.o",
+    "before": {
+      "path": "/tmp/me1-build/139-no-stack-dmb-on133-ME1-t1744/dispatch_gen.o",
+      "sha256": "c5a5820fd488a85d2e0aaa5819c6c3d60953efc0a4de3bdd0eec2f5d0d079f91",
+      "bytes": 9199232
+    },
+    "after": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/dispatch_gen.o",
+      "sha256": "1abd3ab3785f41155334bdbfdcd1eecd94b9d8cde71fe7fa348829856c4dc57f",
+      "bytes": 9199192
+    }
+  }
+]
