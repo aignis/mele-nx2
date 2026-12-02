@@ -66,6 +66,8 @@ VALIDACIÓN POR EL AUDITOR
 
 ## Estado
 
+Estado vigente T2187 (orden del usuario): 1.1?1.5, F1a y F1 hechos. 1.6: ?sin mejora, queda OFF?; cierre de la candidata independiente, sin declararla optimizaci?n aceptada. Piloto 3.2a: ?sin sitios autorizables?; cerrado sin candidata. La paridad pendiente contin?a en F3/3.2, con sus pruebas y alcance conservados. Las adendas anteriores describen estados hist?ricos y no reabren estas tareas. F2 contin?a sin esperar esta conciliaci?n ni el trabajo de F3. La validaci?n gr?fica de F2 se har? en Switch2 seg?n decisi?n804; Linux/Xvfb y Android no bloquean la entrega. Se mantienen tests r?pidos, compilaci?n coherente, QEMU, check_nro, ISA y revisi?n ?nica. Toda aceptaci?n de optimizaci?n requiere mejora comparable de CPU o memoria con correcci?n preservada (decisi?n805); Thor no acredita rendimiento f?sico Switch.
+
 Estado vigente T2150: F1 subido, prueba fisica pendiente; evidencia FTP/SIZE e inventario SD en metadata/tasks/T2086/. F2 conserva la biblioteca candidata76ecf39c:187 miembros,46 huecos de dependencias cerrados, sin PASS funcional conjunto. #5112 aparcado tras la correccion aislada T2095/T2138; #5219 en curso. El alcance completo de2.3 y la excepcion801 siguen vigentes; evidencias y limites abajo.
 
 Estado vigente T2085: F1 cumple1.1-1.5, QEMU/check_nro, ISA, THOR-2 y banco exacto. Investigador T2080 cierra T2037; el dictamen definitivo del Auditor autoriza FTP; la retencion T2079 queda retirada. Evidencia final T2078/0d346434 integrada sin repetir pruebas. ISA PASS es solo ISA, no PASS global de procedencia; corpus heredado conserva sus huecos. Thor mide CPU, no rendimiento fisico Switch; strlen exige NUL accesible; direccion causal de espera UNKNOWN. Las retenciones en adendas anteriores son historicas.
@@ -75,19 +77,19 @@ F0 y F1a tienen las puertas tecnicas indicadas; preparacion posterior no autoriz
 | Tarea | Estado | Commit | Evidencia del criterio de hecho |
 |---|---|---|---|
 | F0 - Base133 | Tecnico PASS; Auditor comunicado T1998; fisica no atribuida | 4626c210;57a7502b | out/t1975-f0/:253 unidades,152 iguales y101 solo DWARF; out/t1980-f0/:QEMU64/check_nro/554 LOAD/3 PT_LOAD PASS; metadata/t1985/:ISA PASS. |
-| 1.1 - Cuota I02 | Tecnico F1a y Thor PASS | 9c44c637;71145828 | out/t1992-f1a/link-index.json; out/t2000-thor-f1a/dispatch-receipt.json y receipt.json. |
-| 1.2 - Sin profiler | Cero llamadas en ELF Switch y Thor | 9c44c637;71145828 | out/t1992-f1a/global-call-gate.json:43603762 instrucciones; out/t2000-thor-f1a/global-call-gate.json:41498311; cero bl pf_bridge. |
-| 1.3 - HLE y locks | Cumplida F1; banco exacto PASS; Auditor autoriza FTP | 0f17de30;T2078;T2080 | metadata/tasks/T2078/receipt.json; Investigador T2080 cierra T2037. |
-| 1.4 - Terminal y contadores | Cumplida F1; QEMU/check_nro, ISA, THOR-2 y banco exacto | c7546183;844e2d30;T2080 | out/t2033-f1/;metadata/t2041/;metadata/tasks/T2049/;metadata/tasks/T2078/. |
-| 1.5 - Fast path/libc | Cumplida F1; banco exacto cerrado; FTP autorizado | fea1d058;0d346434;T2080 | metadata/tasks/T2078/receipt.json: PASS_DIRECTED_CONTRACTS_ADAPTED_PLATFORM; cadenas NUL validas. |
-| 1.6 - Puente HLE ligero | Autorizada; candidata independiente, excluida del NRO F1; implementacion y validacion pendientes | T2055; decision799 | Empezar por escritores GNM; shims -mgeneral-regs-only, puente sin guardar v0-v31. Antes de habilitar: callees transitivos y ABI acreditados. Hecho: equivalencia PASS y fila propia THOR-2 antes/despues con peso del puente,3x60s, dispersion y deltas; no bloquea F1. |
+| 1.1 - Cuota I02 | Hecho; cierre por orden T2187; evidencia integrada | 9c44c637;71145828 | out/t1992-f1a/link-index.json; out/t2000-thor-f1a/dispatch-receipt.json y receipt.json. |
+| 1.2 - Sin profiler | Hecho; cierre por orden T2187; evidencia integrada | 9c44c637;71145828 | out/t1992-f1a/global-call-gate.json:43603762 instrucciones; out/t2000-thor-f1a/global-call-gate.json:41498311; cero bl pf_bridge. |
+| 1.3 - HLE y locks | Hecho; cierre por orden T2187; evidencia integrada | 0f17de30;T2078;T2080 | metadata/tasks/T2078/receipt.json; Investigador T2080 cierra T2037. |
+| 1.4 - Terminal y contadores | Hecho; cierre por orden T2187; evidencia integrada | c7546183;844e2d30;T2080 | out/t2033-f1/;metadata/t2041/;metadata/tasks/T2049/;metadata/tasks/T2078/. |
+| 1.5 - Fast path/libc | Hecho; cierre por orden T2187; evidencia integrada | fea1d058;0d346434;T2080 | metadata/tasks/T2078/receipt.json: PASS_DIRECTED_CONTRACTS_ADAPTED_PLATFORM; cadenas NUL validas. |
+| 1.6 - Puente HLE ligero | Sin mejora, queda OFF; candidata cerrada por orden T2187 | T2055;4461849d;hito123 | 4461849d integra el encargo y sus condiciones, no una optimizaci?n aceptada. La conclusi?n sin mejora/OFF procede de la orden vigente; no se inventa una medida ni se habilita el puente. |
 | 2.1 - Diagnostico por objeto | Integrada; validacion conjunta pendiente | T2068;76ecf39c | Biblioteca F2 de187 miembros; [recibo T2147](../metadata/tasks/T2147/receipt.json):46 huecos cerrados, sin PASS funcional conjunto. |
 | 2.2 - Envios y copias | Integrada; contratos T2004 PASS; validacion conjunta pendiente | T2068;T2102 | Queue/tickets CP conservados; no repetir contratos ya PASS. |
 | 2.3 - Seis cambios shadPS4 | Incompleta | T2068;T2138;76ecf39c | #5240 parcial; #5112 aparcado tras correccion aislada, sin cierre completo; #5219 en curso; #5277/#5796/#5572 pendientes. [Recibo T2138](../metadata/tasks/T2138/receipt.json). |
 | 2.4 - Detector de cambios | Integrada; regresiones dirigidas PASS; validacion conjunta pendiente | T2093;76d7206e;32c8648e | Seis consumidores Switch compilados; no equivale a validacion grafica Linux conjunta. |
 | 3.1 — Actualizar generador | Pendiente | — | Pendiente. |
-| 3.2 — Paridad sin llamada | Pendiente | — | Pendiente. |
-| 3.2a - Piloto PF aislado | Autorizado, independiente sobre F1a; implementacion/puertas pendientes; no bloquea F1 | Decision800;T2067 | Solo sitios con flujo PF y vivacidad probados; indeterminados intactos; sin regenerar. Cuatro puertas: equivalencia, check_nro, ISA y THOR-2 propio. |
+| 3.2 ? Paridad sin llamada | Pendiente en F3; conserva el alcance pendiente del piloto | Orden T2187 | Cero sitios autorizables en 3.2a no acredita paridad implementada ni autoriza relajar exclusiones; F3 contin?a con an?lisis y pruebas propios. |
+| 3.2a - Piloto PF aislado | Sin sitios autorizables; cerrado sin candidata | T2074/T2081;2c8e75ad;hito124 | git show 2c8e75ad:metadata/t2081/selection.json: approved_site_count=0, candidate_created=false, ZERO_APPROVED_NO_CANDIDATE. Evidencia publicada fuera de integration/me1; no se integra la rama. Paridad pendiente en F3/3.2. |
 | 3.3 — Regenerar corpus | Pendiente | — | Hueco conocido conservado: 464 objetos sin versión de generador acreditada; se aborda en F3. |
 | 4.1 — Orden de memoria | Pendiente | — | Pendiente. |
 | 4.2 — Estructuras compartidas | Pendiente | — | Pendiente. |
@@ -100,8 +102,8 @@ F0 y F1a tienen las puertas tecnicas indicadas; preparacion posterior no autoriz
 | Preparación — Referencias y aplicabilidad | Parcial (T1968); no conseguido | — | F1/F2 contrastadas con capas renderer/base133 de dee06e78; seis objetos contrastados contra out/t1958-rebuild/final-unit-results.json. Pendientes: recuento upstream F3 y ejemplos concretos de barreras F4. |
 | Preparación — Publicación del plan | Comprobada (T1969) | 500fa724 | git ls-remote origin refs/heads/entrega/1969-plan-rendimiento = 500fa72400c41aa548dc17e89529ceb4cee1b0d7; git show del archivo y fuente local: SHA256 2db1b2526d7cce0aa9380a8e4e3be3c25ccc4ea674837acfa50630d5a1881e86, igualdad literal; diff-tree: solo docs/PLAN-RENDIMIENTO.md. |
 
-| F1a - Puertas | Enlace/QEMU64/check_nro/arranque/ISA/Thor PASS; fisica pendiente | T1992/T1995/T1997/T2000 | metadata/t1997/:PASS_ISA_ONLY, no PASS global de procedencia. Por orden794 solo Thor retenia FTP; E4 asume subida por T2011. |
-| F1 - Puertas actuales | Enlace/QEMU64/check_nro/arranque e ISA PASS; paquete Thor entregado; medicion F1 y banco Switch pendientes | T2033;T2041/ae148736;T2048 | NROf1bd614c intacto; metadata/t2041/isa.json:PASS_ISA_ONLY, no PASS global; out/t2048-thor-f1/handoff.json para E1. THOR-2 antes de FTP. |
+| F1a - Puertas | Hecho por orden T2187 | T1992/T2000/T2016;9c44c637;71145828;682dc0fc | Puertas y evidencia integradas; checkpoint solo1.1+1.2. No atribuye FPS f?sicos ni mejora individual. |
+| F1 - Puertas actuales | Hecho por orden T2187 | T2033/T2085/T2092;844e2d30;93ac9ec7;13cfdc03 | metadata/tasks/T2078/receipt.json y metadata/tasks/T2086/t2086-upload.json; bancos, THOR-2 y subida acreditados. No PASS global de procedencia del corpus ni atribuci?n f?sica causal. |
 
 ## Fuera de plan
 
@@ -371,3 +373,19 @@ T2115 / decision801: para F2, THOR-2 no aplica al renderer. Validacion autorizad
 Estado F2 acreditado T2147/76ecf39c (actualizacion documental T2150): [recibo acumulado](../metadata/tasks/T2147/receipt.json), [correccion de siete miembros T2142](../metadata/tasks/T2142/receipt.json) y [auditoria inicial T2141](../metadata/tasks/T2141/receipt.json). Biblioteca out/t2147-f2/libvideocore-f2.a, SHA256 be0015b73be185fb6f01efe88c7c970583be3e1ca7804e31cec742caf49297e6. De los46 huecos,41 glslang quedan vinculados a T1975 y tres miembros a entradas efectivas T1958 sin cambios; fault_manager y tile_manager recompilados con vk_scheduler.h efectivo. Se conservan185 miembros por hash. Los134 heredados de T2141 conservan su limite de igualdad de dependencias Git registradas: este cierre no acredita PASS funcional conjunto, equivalencia ABI global ni rendimiento fisico.
 
 #5112 queda aparcado tras el parser parcial T2095 integrado por T2138: [verificacion aislada](../metadata/t2095/verification.json) y [recibo de integracion](../metadata/tasks/T2138/receipt.json). Las192 pruebas y13 consumidores reutilizados no acreditan #5112 completo ni F2 conjunto; siguen pendientes sus prerrequisitos de port conjunto. #5219 esta en curso como siguiente bloque separable de2.3, sin declararlo completado. Se conserva el alcance completo autorizado de F2, incluidos los seis cambios de2.3, cada uno con su prueba. La decision801 mantiene THOR-2 como ?no aplica al renderer? y exige banco Linux Xvfb/X11 con readback, QEMU/check_nro/ISA/auditoria y comparacion fisica Switch2 frente a F1; no autoriza port Android ni recorte de F2.
+
+## T2187: conciliaci?n administrativa y cierres posibles
+
+Solo documentaci?n desde integration/me1; ninguna rama antigua integrada ni trabajo pendiente retirado. IDs contrastados en el estado local de Relevo, en solo lectura: plan91, F1 94, 1.1 95, 1.2 96, 1.3 100, 1.4 101, 1.5 102, 1.6 123 y piloto3.2a 124. Este documento propone cierres; no modifica el tablero.
+
+| Hito o tarea | Cierre posible y evidencia de integraci?n o sustituci?n |
+|---|---|
+| 1.1 #95 y 1.2 #96; T1992/T2000/T2016 | Hechos: commits9c44c637,71145828 y682dc0fc en integration/me1; global-call-gate y dispatch-receipt citados en Estado. |
+| 1.3 #100 | Hecho:0f17de30 integrado; contrato final en metadata/tasks/T2078/receipt.json incorporado por93ac9ec7. |
+| 1.4 #101; T2019 | Hecho: delta c7546183 incorporado por5acdfdc9; no es necesario integrar su historial antiguo. |
+| 1.5 #102; T2033 | Hecho:fea1d058 integra el delta productivo y844e2d30 sus puertas; recibo final93ac9ec7. |
+| F1 #94; T2078/T2085/T2086/T2092 | Hechos:93ac9ec7 integra el recibo final T2078 y levanta la retenci?n;13cfdc03 incorpora subida T2086. T2079 queda sustituida como retenci?n, conservando su diagn?stico y evidencia. |
+| 1.6 #123; T2055 | Cierre de candidata por orden: sin mejora, OFF.4461849d integra el encargo; no se presenta como implementaci?n aceptada ni se importa una rama antigua. |
+| 3.2a #124; T2081 y selecci?n T2074 que consume | Piloto cerrado sin candidata por orden; resultado publicado2c8e75ad:metadata/t2081/selection.json (0 sitios). No integrado: se descarta para esta entrega, conservando los artefactos; F3/3.2 sigue pendiente. |
+
+Comprobaci?n de pertenencia: `git merge-base --is-ancestor <commit> integration/me1` retorna0 para9c44c637,71145828,0f17de30,5acdfdc9,fea1d058,844e2d30,93ac9ec7,13cfdc03 y4461849d; retorna1 para2c8e75ad. La integraci?n de deltas o recibos no supone incorporar el historial entero de las ramas originales. No se propone cerrar F2 ni F3 ni retirar trabajo pendiente; sus validaciones y entregas siguen por separado.
