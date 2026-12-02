@@ -75,11 +75,11 @@ int main(void){
   }
   for(unsigned flag=0;flag<16;flag++){
    struct Result a=execute(r->fn[0],r,(uintptr_t)work,0,vals[2],flag,0x1234,1);
-   for(int mode=1;mode<3;mode++)compare(a,execute(r->fn[mode],r,(uintptr_t)work,0,vals[2],flag,0x1234,1),row,mode,0);cases++;
+   for(int mode=1;mode<3;mode++){compare(a,execute(r->fn[mode],r,(uintptr_t)work,0,vals[2],flag,0x1234,1),row,mode,0);}cases++;
   }
   for(unsigned k=0;k<10;k++)if(r->interior[0][k])for(unsigned flag=0;flag<16;flag++){
    struct Result a=execute(r->interior[0][k],r,(uintptr_t)work,0,vals[2],flag,(uintptr_t)work,0);
-   for(int mode=1;mode<3;mode++)compare(a,execute(r->interior[mode][k],r,(uintptr_t)work,0,vals[2],flag,(uintptr_t)work,0),row,mode,0);interiors++;
+   for(int mode=1;mode<3;mode++){compare(a,execute(r->interior[mode][k],r,(uintptr_t)work,0,vals[2],flag,(uintptr_t)work,0),row,mode,0);}interiors++;
   }
   /* Wrong remap: old host entry must not target candidate slow memory entry. */
   struct Result e=execute(r->interior[0][3],r,(uintptr_t)work,0,vals[2],15,0x1234,0);
@@ -89,12 +89,12 @@ int main(void){
    uint64_t arena=(uintptr_t)middle,guest=targets[ti]-arena;
    struct Result a=execute(r->fn[0],r,arena,guest,vals[2],flag,0x1234,0);
    for(int mode=1;mode<3;mode++)compare(a,execute(r->fn[mode],r,arena,guest,vals[2],flag,0x1234,0),row,mode,guest);
-   if(ti<4&&!a.c.sig)fail("guard did not fault",row,0,guest);guards++;
+   if(ti<4&&!a.c.sig){fail("guard did not fault",row,0,guest);}guards++;
   }
  }
  if(!faults||!wrap_cases||!mutants[0]||!mutants[4]||!mutants[5]||!mutants[6]||!mutants[7])return 8;
  printf("{\"status\":\"PASS_QEMU_FUNCTIONAL_ONLY\",\"rows\":%u,\"paired_cases\":%lu,\"interior_cases\":%lu,\"guard_cases\":%lu,\"fault_invocations\":%lu,\"oracle_checks\":%lu,\"predicate_wrap_cases\":%lu,\"mutant_mismatches\":[",nr,cases,interiors,guards,faults,oracle_checks,wrap_cases);
- for(unsigned m=0;m<8;m++)printf("%s%lu",m?",":"",mutants[m]);printf("],\"fault_witnesses\":[");unsigned wn=0;
+ for(unsigned m=0;m<8;m++){printf("%s%lu",m?",":"",mutants[m]);}printf("],\"fault_witnesses\":[");unsigned wn=0;
  for(int m=0;m<3;m++)for(int op=0;op<2;op++)for(int sg=0;sg<2;sg++){struct Witness *w=&witnesses[m][op][sg];if(w->pc){printf("%s{\"pc\":%lu,\"addr\":%lu,\"guest\":%lu,\"arena\":%lu,\"nzcv\":%lu,\"sp\":%lu,\"scratch\":%lu,\"row\":%d,\"mode\":%d,\"op\":%d,\"signal\":%d}",wn++?",":"",w->pc,w->addr,w->guest,w->arena,w->nzcv,w->sp,w->scratch,w->row,w->mode,w->op,w->sig);}}
  puts("]}");return 0;
 }

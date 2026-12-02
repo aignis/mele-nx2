@@ -99,7 +99,7 @@ assert all(shutil.disk_usage(p).free>40*1024**3 for p in ['/mnt/c','/mnt/v','/tm
 for name in ['a','b']:
  cmd=['aarch64-linux-gnu-gcc','-c',O/f'range-{name}.S','-o',T/f'range-{name}.o'];p=subprocess.run(list(map(str,cmd)),capture_output=True,text=True);(O/f'range-{name}-compile.log').write_text(p.stdout+p.stderr);assert p.returncode==0
 for delta in [-32772,-32768,32764,32768,2]:
- cmd=['aarch64-linux-gnu-ld','-T',O/f'range-{delta}.ld',T/'range-a.o',T/'range-b.o','-o',T/f'range-{delta}.elf'];p=subprocess.run(list(map(str,cmd)),capture_output=True,text=True);(O/f'range-{delta}-link.log').write_text(p.stdout+p.stderr);accepted=delta in [-32768,32764];assert (p.returncode==0)==accepted
+ cmd=['aarch64-linux-gnu-ld','-T',O/f'range-{delta}.ld',T/'range-a.o',*([T/'range-b.o'] if delta!=2 else []),'-o',T/f'range-{delta}.elf'];p=subprocess.run(list(map(str,cmd)),capture_output=True,text=True);(O/f'range-{delta}-link.log').write_text(p.stdout+p.stderr);accepted=delta in [-32768,32764];assert (p.returncode==0)==accepted
  row={'delta':delta,'accepted':accepted,'command':list(map(str,cmd)),'rc':p.returncode,'diagnostic':p.stderr,'source_commit':commit}
  if accepted:
   q=subprocess.run(['qemu-aarch64-static','-cpu','max',str(T/f'range-{delta}.elf')],capture_output=True,text=True,timeout=10);assert q.returncode==0,(delta,q.stderr);row['taken_execution_exit']=q.returncode;row['elf_sha256']=sha(T/f'range-{delta}.elf')

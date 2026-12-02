@@ -26,4 +26,4 @@ functional=json.loads(p.stdout);assert functional['status']=='PASS_QEMU_FUNCTION
 (O/'functional.json').write_text(json.dumps(functional,indent=2)+'\n')
 shutil.copy2(T/'bank',O/'bank-aarch64-linux.elf')
 (O/'compilation.json').write_text(json.dumps({'task':'T1881','source_commit':commit,'inputs':inputs,'receipts':receipts,'link_command':list(map(str,cmd)),'linked_objects':{str(T/(n+'.o')):sha(T/(n+'.o')) for n in ['capture.S','original-candidate.S','slow-islands.S','bank.c']},'elf_sha256':sha(T/'bank'),'compiler':run('compiler-version',['aarch64-linux-gnu-gcc','--version']).stdout,'qemu':run('qemu-version',['qemu-aarch64-static','--version']).stdout,'runs':runs},indent=2)+'\n')
-print(json.dumps(functional))
+print(json.dumps({k:v for k,v in functional.items() if k!='fault_witnesses'}))

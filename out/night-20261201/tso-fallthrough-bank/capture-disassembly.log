@@ -1,0 +1,55 @@
+
+/tmp/me1-build/t1881/bank:     file format elf64-littleaarch64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+00000000004010b0 <bank_call>:
+  4010b0:	d10203ff 	sub	sp, sp, #0x80
+  4010b4:	a90053f3 	stp	x19, x20, [sp]
+  4010b8:	a9015bf5 	stp	x21, x22, [sp, #16]
+  4010bc:	a90263f7 	stp	x23, x24, [sp, #32]
+  4010c0:	a9036bf9 	stp	x25, x26, [sp, #48]
+  4010c4:	a90473fb 	stp	x27, x28, [sp, #64]
+  4010c8:	a9057bfd 	stp	x29, x30, [sp, #80]
+  4010cc:	aa0603f3 	mov	x19, x6
+  4010d0:	aa0303ee 	mov	x14, x3
+  4010d4:	aa0303f1 	mov	x17, x3
+  4010d8:	aa0303f4 	mov	x20, x3
+  4010dc:	aa0203f0 	mov	x16, x2
+  4010e0:	aa0103fc 	mov	x28, x1
+  4010e4:	aa0503e7 	mov	x7, x5
+  4010e8:	d51b4204 	msr	nzcv, x4
+  4010ec:	d2888884 	mov	x4, #0x4444                	// #17476
+  4010f0:	d28aaaa5 	mov	x5, #0x5555                	// #21845
+  4010f4:	d282a2af 	mov	x15, #0x1515                	// #5397
+  4010f8:	910003e8 	mov	x8, sp
+  4010fc:	f9001e68 	str	x8, [x19, #56]
+  401100:	d63f0000 	blr	x0
+  401104:	f900026e 	str	x14, [x19]
+  401108:	f9000670 	str	x16, [x19, #8]
+  40110c:	f9000a71 	str	x17, [x19, #16]
+  401110:	f9000e74 	str	x20, [x19, #24]
+  401114:	f9001267 	str	x7, [x19, #32]
+  401118:	d53b4208 	mrs	x8, nzcv
+  40111c:	f9001668 	str	x8, [x19, #40]
+  401120:	f9001a7c 	str	x28, [x19, #48]
+  401124:	910003e8 	mov	x8, sp
+  401128:	f9002268 	str	x8, [x19, #64]
+  40112c:	f9002664 	str	x4, [x19, #72]
+  401130:	f9002a65 	str	x5, [x19, #80]
+  401134:	f9002e6f 	str	x15, [x19, #88]
+  401138:	a94053f3 	ldp	x19, x20, [sp]
+  40113c:	a9415bf5 	ldp	x21, x22, [sp, #16]
+  401140:	a94263f7 	ldp	x23, x24, [sp, #32]
+  401144:	a9436bf9 	ldp	x25, x26, [sp, #48]
+  401148:	a94473fb 	ldp	x27, x28, [sp, #64]
+  40114c:	a9457bfd 	ldp	x29, x30, [sp, #80]
+  401150:	910203ff 	add	sp, sp, #0x80
+  401154:	d65f03c0 	ret
+
+Disassembly of section .fini:

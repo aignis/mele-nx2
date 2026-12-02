@@ -1,5 +1,3 @@
 ENTRY(_start)
-SECTIONS {
- . = 131072; .text.a : { *(.text.a) }
- . = 131078; .text.b : { *(.text.b) }
-}
+target = 0x20006;
+SECTIONS { . = 0x20000; .text.a : { *(.text.a) } }

@@ -1,0 +1,2 @@
+/tmp/me1-build/t1881/range-a.o: in function `branch_site':
+(.text.a+0x4): relocation truncated to fit: R_AARCH64_TSTBR14 against symbol `target' defined in .text.b section in /tmp/me1-build/t1881/range-b.o
