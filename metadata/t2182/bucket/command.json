@@ -1,0 +1,19 @@
+[
+  "g++",
+  "-MMD",
+  "-MF",
+  "/mnt/v/masseffect/me1-sw2/out/t2182-bucket-memory/bucket/bank.d",
+  "-std=c++23",
+  "-O2",
+  "-I/mnt/v/masseffect/me1-sw2/out/t2182-bucket-memory/bucket",
+  "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost",
+  "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/align/include",
+  "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/range/include",
+  "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/optional/include",
+  "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/utility/include",
+  "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/tuple/include",
+  "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/iterator/include",
+  "/mnt/v/masseffect/me1-sw2/out/t2182-bucket-memory/bucket/bank.cpp",
+  "-o",
+  "/mnt/v/masseffect/me1-sw2/out/t2182-bucket-memory/bucket/bank"
+]
