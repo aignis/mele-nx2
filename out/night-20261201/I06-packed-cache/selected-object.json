@@ -1,0 +1,20 @@
+[
+  {
+    "name": "bare_dispatch_guest.o",
+    "before": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/quota-native/bare_dispatch_guest.o",
+      "sha256": "d998b9a530500cf08f6f321d504ac58941bd8dab9c4aab1f3b4ebf0bd35e384e",
+      "bytes": 4944
+    },
+    "after": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-asm/ON.o",
+      "sha256": "0133e8219a8a5275a1a1bb96786b67212dc037d2c8c03b476561fc53a6518df3",
+      "bytes": 5224
+    },
+    "receipt": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-asm/ON.receipt.json",
+      "sha256": "597826af04c6b3011dbce631dcee2ad88d082d127256d26276220d9ff1cb15ff",
+      "bytes": 3009
+    }
+  }
+]

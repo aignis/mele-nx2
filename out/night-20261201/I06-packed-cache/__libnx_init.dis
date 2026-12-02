@@ -1,0 +1,18 @@
+
+/mnt/v/masseffect/me1-sw2/out/night-20261201/I06-packed-cache/I06-packed-cache-ME1-nx2.elf:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+000000000acadb80 <__libnx_init>:
+ acadb80: a9bf7bfd     	stp	x29, x30, [sp, #-0x10]!
+ acadb84: 910003fd     	mov	x29, sp
+ acadb88: 97ffbe6e     	bl	0xac9d540 <envSetup>
+ acadb8c: 97ffbe2d     	bl	0xac9d440 <newlibSetup>
+ acadb90: 940002f4     	bl	0xacae760 <virtmemSetup>
+ acadb94: 97ffff63     	bl	0xacad920 <__libnx_initheap>
+ acadb98: 97fffaba     	bl	0xacac680 <__libnx_init_thread>
+ acadb9c: 97ffbfd9     	bl	0xac9db00 <argvSetup>
+ acadba0: 97ff9ca8     	bl	0xac94e40 <_mallocInitialize>
+ acadba4: 97ffff97     	bl	0xacada00 <__appInit>
+ acadba8: a8c17bfd     	ldp	x29, x30, [sp], #0x10
+ acadbac: 14006da5     	b	0xacc9240 <__libc_init_array>
