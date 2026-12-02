@@ -1,0 +1,142 @@
+{
+  "task": "T2160",
+  "status": "PARKED_RUNTIME",
+  "auxiliary_commit": "729a4a71",
+  "bank_base": "62626b7c37ec423e075e86f2b459ab9d3f056104",
+  "providers_source_commit": "99efab17a617f278c9cb8e2f81ab1448bb8dc2b4",
+  "provider_delivery": "9b07be40",
+  "attribution": "Frozen T2144 bank plus T2158 rebuilt historical auxiliary fixtures and T2156 providers. Later F2 changes absent; no attribution to current integration HEAD.",
+  "link_rc": 0,
+  "run": {
+    "command": [
+      "timeout",
+      "300",
+      "xvfb-run",
+      "-a",
+      "/tmp/me1-build/t2160/replay",
+      "/mnt/v/masseffect/me1-sw2/out/jobdump/run-20261122-movie/flip_001.me1cap",
+      "0x55c20000"
+    ],
+    "rc": 134,
+    "seconds": 146.16547923500184
+  },
+  "phases": {
+    "init": "PASS",
+    "register": "PASS",
+    "submit": "PASS",
+    "present": "NOT_REACHED",
+    "readback": "NOT_REACHED_OR_FAILED",
+    "drain": "NOT_REACHED_OR_FAILED"
+  },
+  "first_blocker": "free(): invalid pointer after first compute shader compilation; exit134. No present/readback/final drain.",
+  "cause": "NOT_ESTABLISHED; no subsequent replay, diagnosis or patch attempted.",
+  "binary": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t2160-coherent-replay/replay",
+    "sha256": "a3d0af8548d477fd42b656d2f055ec1b117e0d6c96e85a936e9ee36aaabba15f",
+    "bytes": 104878296
+  },
+  "source_receipts": {
+    "/tmp/me1-build/t2160/metadata/tasks/T2158/receipt.json": "094f786351f43d5338e7a1425aed0357cf7f99fd9c8fbb0b518154510b217774",
+    "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/result.json": "0ebd54e80597497671ccb803ac30108038026f30373eb1c06581d058a2f83250",
+    "/mnt/v/masseffect/me1-sw2/out/t2156-diagnostic-providers/result.json": "87485dddf955253cdf97060c8eb7f9d026699cf4ae1efdcf7e82fb50461cc63f"
+  },
+  "auxiliary_objects": [
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2158-native-aux/liverpool.o",
+      "sha256": "3ed890003a2529cf879f5f12c6f5e6bd62ed5f9c2c39777e3cdde611be432725",
+      "bytes": 319480
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2158-native-aux/backend.o",
+      "sha256": "e127ec202f4b61224eb4e0fc92609264b398c52ceb4a73b4e00dd26b23e11304",
+      "bytes": 1213568
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2158-native-aux/readback.o",
+      "sha256": "0aa1108a6e95c0b33a0fc9ba2819bccfbf3d9142640de9f446de1a0da95f0c59",
+      "bytes": 1777192
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2158-native-aux/t8_diag_switches.o",
+      "sha256": "1392b3604ff26eda22c8c0ffd0c9ca312b926ac7ed4d1a0c5c2c055418054f7d",
+      "bytes": 35168
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2158-native-aux/lift_session.o",
+      "sha256": "057037aa60d48936ad6f097b42358fea6e417ad8a3a3cdb3b965dffc6aa84518",
+      "bytes": 68400
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2158-native-aux/switch_capture.o",
+      "sha256": "b86a33fb1f63e2c6ba2d3a423bff484484f2b24e249b1133a2ac2f02e0110c3e",
+      "bytes": 2144
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2158-native-aux/capture.o",
+      "sha256": "a15fb4f37b4de442126590c4362b2f409ac60f389560f6c39bc196441ca12916",
+      "bytes": 4248
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2158-native-aux/profiler.o",
+      "sha256": "1d731788f3dfc6eddb4648e9dd05a0d1c00ddfab141a0504bcf3f9de3437e03b",
+      "bytes": 7824
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2158-native-aux/replay.o",
+      "sha256": "84c5eeb9beba06ca2b551c3b38bdbfc84b6aac9843bc7da4c7ed1d8e7e178344",
+      "bytes": 1079256
+    }
+  ],
+  "provider_objects": [
+    "/tmp/me1-build/t2156/terminal.o",
+    "/tmp/me1-build/t2156/stage.o",
+    "/tmp/me1-build/t2156/sinks.o"
+  ],
+  "environment": {
+    "XDG_DATA_HOME": "/tmp/me1-build/t2160/xdg",
+    "SDL_VIDEODRIVER": "x11",
+    "SDL_AUDIODRIVER": "dummy",
+    "SDL_AUDIO_DRIVER": "dummy",
+    "LP_NUM_THREADS": "1"
+  },
+  "execution_attempts": 1,
+  "capture": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/jobdump/run-20261122-movie/flip_001.me1cap",
+    "sha256": "72ae200eeb4966901f6dba6cc060b5ab3a58713150ba1918e644bbad0d041e90",
+    "bytes": 1079496668
+  },
+  "sink_logs": [
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2156-diagnostic-providers/runs/99efab17a617f278c9cb8e2f81ab1448/0000000000032a4e00004a5a054db496/emergency.log",
+      "sha256": "a658dc76bc814b5201c2f331c921cab12f288160b3f217bc25a7e7b519faafa5",
+      "bytes": 4411
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2156-diagnostic-providers/runs/99efab17a617f278c9cb8e2f81ab1448/0000000000032a4e00004a5a054db496/t8-fatal.log",
+      "sha256": "665c6080082983fd5d018bbfb4373bd5c614ea045cfd2ca6b0f9772902b9ffdc",
+      "bytes": 86
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2156-diagnostic-providers/runs/99efab17a617f278c9cb8e2f81ab1448/0000000000032a4e00004a5a054db496/terminal.log",
+      "sha256": "d1fb5cb7ab7ee0c76343e108ec90cfb5c24fe0968425478121162842e113aa9b",
+      "bytes": 826
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2156-diagnostic-providers/runs/99efab17a617f278c9cb8e2f81ab1448/0000000000032a4e00004a5a054db496/t272-stages.log",
+      "sha256": "6094f2ce286da058442951ff8501d63cc67e2bc44fc6cbf1bcb01b44789841cc",
+      "bytes": 377
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2156-diagnostic-providers/runs/99efab17a617f278c9cb8e2f81ab1448/0000000000032a4e00004a5a054db496/candidate1354-va.log",
+      "sha256": "3d9642e935c2d1cc8eb2143f7f3b20d311cb0a9b199a542cc9be479086d1e5b5",
+      "bytes": 549
+    }
+  ],
+  "artifacts": {
+    "result.json.gz": "e821bb8d9a79edc77a998b4551c61179320343cb5f9a3031e9f7cfe0ab0cf220",
+    "link.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "replay.log": "f1a541d39c4fc1f4314a7162a14db8d063d1c9a2fbe529049c24a9e005c8e040",
+    "replay.map": "051e357386e3e56a9868d784d665d9c53a2009a75379860a3f1105222e61b9e1",
+    "recipe-input.tar": "4e9355e67930f40302233f9d0d87d16e941c0bf4d9b9bb414d15b5d61b7c35ee"
+  }
+}
