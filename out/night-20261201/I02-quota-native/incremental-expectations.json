@@ -1,0 +1,41 @@
+{
+  "text_delta_bytes": 40,
+  "added_instructions_per_entry": 5,
+  "entries": [
+    "_recomp_indirect_call",
+    "_recomp_indirect_jump"
+  ],
+  "native_mode_condition": "nonzero bypasses quota only after gates and accepted cache target",
+  "TLS_relocations": [
+    "0000000000000078  0000000e00000225 R_AARCH64_TLSLE_ADD_TPREL_HI12 0000000000000000 lift_preemptive_mode + 0",
+    "000000000000007c  0000000e00000227 R_AARCH64_TLSLE_ADD_TPREL_LO12_NC 0000000000000000 lift_preemptive_mode + 0",
+    "0000000000000088  0000000d00000225 R_AARCH64_TLSLE_ADD_TPREL_HI12 0000000000000000 lift_quota_left + 0",
+    "000000000000008c  0000000d00000227 R_AARCH64_TLSLE_ADD_TPREL_LO12_NC 0000000000000000 lift_quota_left + 0",
+    "00000000000002dc  0000000e00000225 R_AARCH64_TLSLE_ADD_TPREL_HI12 0000000000000000 lift_preemptive_mode + 0",
+    "00000000000002e0  0000000e00000227 R_AARCH64_TLSLE_ADD_TPREL_LO12_NC 0000000000000000 lift_preemptive_mode + 0",
+    "00000000000002ec  0000000d00000225 R_AARCH64_TLSLE_ADD_TPREL_HI12 0000000000000000 lift_quota_left + 0",
+    "00000000000002f0  0000000d00000227 R_AARCH64_TLSLE_ADD_TPREL_LO12_NC 0000000000000000 lift_quota_left + 0"
+  ],
+  "new_TLS_relocations": 4,
+  "mode_symbol": "lift_preemptive_mode",
+  "quota_symbol": "lift_quota_left",
+  "TLS_ABI": "Switch TPIDRRO_EL0 + [504], local-exec TPREL hi12/lo12",
+  "barriers_preserved": [
+    "ishld",
+    "ish",
+    "ishld",
+    "ish"
+  ],
+  "barrier_count": 4,
+  "parent_object": {
+    "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/bare_dispatch_guest.o",
+    "sha256": "d0db8daf78896c1bf47905df01729c34ddcc065eb564e8bf4154666dc7caac0f",
+    "bytes": 4624
+  },
+  "candidate_object": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/quota-native/bare_dispatch_guest.o",
+    "sha256": "d998b9a530500cf08f6f321d504ac58941bd8dab9c4aab1f3b4ebf0bd35e384e",
+    "bytes": 4944
+  },
+  "static_flags_and_immutable_fastpath_excluded": true
+}

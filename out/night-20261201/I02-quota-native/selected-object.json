@@ -1,0 +1,20 @@
+[
+  {
+    "name": "bare_dispatch_guest.o",
+    "before": {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/bare_dispatch_guest.o",
+      "sha256": "d0db8daf78896c1bf47905df01729c34ddcc065eb564e8bf4154666dc7caac0f",
+      "bytes": 4624
+    },
+    "after": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/quota-native/bare_dispatch_guest.o",
+      "sha256": "d998b9a530500cf08f6f321d504ac58941bd8dab9c4aab1f3b4ebf0bd35e384e",
+      "bytes": 4944
+    },
+    "receipt": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/quota-native/bare_dispatch_guest.o.receipt.json",
+      "sha256": "596594acbb0f3323af031dbeed33290814124cba4530af329332a3186ec46545",
+      "bytes": 4395
+    }
+  }
+]

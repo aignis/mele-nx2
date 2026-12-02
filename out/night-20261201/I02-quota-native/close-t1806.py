@@ -1,0 +1,15 @@
+from pathlib import Path
+import json,hashlib,shutil,datetime
+D=Path(__file__).resolve().parent
+v=json.loads((D/'verification.json').read_text());s=json.loads((D/'startup-dossier.json').read_text())
+for row in s['tls']:
+ assert row['content_equal']
+ a,b=row['parent_header'],row['candidate_header']
+ assert (a[1],a[2],a[5],a[8])==(b[1],b[2],b[5],b[8])
+s['TLS_check']='PASS: exact initialized bytes, NOBITS sizes, flags and alignment match I01; no TLS allocation change'
+v['checks']['TLS_payload_sizes_flags_alignment']='PASS_EXACT_I01'
+v['checks']['DMB_diagnostic_sampling_preserved']='Frozen sole-delta object; see preflight incremental-expectations.json and hash-bound producer banks'
+(D/'startup-dossier.json').write_text(json.dumps(s,indent=2))
+v['startup_dossier_sha256']=hashlib.sha256((D/'startup-dossier.json').read_bytes()).hexdigest()
+(D/'verification.json').write_text(json.dumps(v,indent=2))
+(D/'closure-t1806.json').write_text(json.dumps(dict(task='T1806',utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),verification_sha256=hashlib.sha256((D/'verification.json').read_bytes()).hexdigest(),free_bytes={p:shutil.disk_usage(p).free for p in ['/mnt/c','/mnt/v','/']},commands=['python3 compose-t1806.py','python3 finalize-t1806.py','python3 providers-t1806.py','python3 close-t1806.py','python3 publish-t1806.py'],pending=['Independent final review and ISA; no FTP']),indent=2));print('I02_READY_FOR_PARALLEL_REVIEW_ISA')
