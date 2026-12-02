@@ -1,0 +1,13 @@
+{
+  "task": "T1837",
+  "utc": "2026-12-02T03:13:55.971776+00:00",
+  "verification_sha256": "c7b8044aa84e3b7d17a8ed0cf6f6cab9a4157959afa0c1c3e4a5f3b6a50c2ff0",
+  "free_bytes": {
+    "/mnt/c": 286244585472,
+    "/mnt/v": 330892574720,
+    "/": 805171838976
+  },
+  "pending": [
+    "Independent review and final ISA; no FTP"
+  ]
+}

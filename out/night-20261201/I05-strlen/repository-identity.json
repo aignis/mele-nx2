@@ -1,0 +1,16 @@
+{
+  "repository": "/home/icasula/e1-spin-fastpath/src",
+  "local_commit": "dcbcc1bc2db2b521dc1c2a4ceeef293b4e28e707",
+  "remote": "31710e967d5bd15e9bf03e89605c57af3f8ee952\trefs/heads/integration/me1",
+  "tree_status": "",
+  "remote_url": "https://github.com/aignis/mele-nx2.git",
+  "no_synchronization": true,
+  "utc": "2026-12-02T03:10:18.789666+00:00",
+  "ancestry_counts_local_remote": "226\t3",
+  "explanation": "Link frozen exact I02 inputs plus compiled strlen activation in lift_dispatch.o only; checkout is not rebuilt; local and remote refs unchanged.",
+  "disk_free": {
+    "/mnt/c": 286233567232,
+    "/mnt/v": 332899024896,
+    "/": 805193211904
+  }
+}
