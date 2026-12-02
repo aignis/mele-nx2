@@ -1,4 +1,4 @@
-Plan de rendimiento. Sustituye a todo lo anterior sobre rendimiento. Sale de una auditoría externa del 133; los ficheros y líneas que cito son los de la auditoría: confirmadlos al empezar cada tarea y, si alguno no coincide, decídmelo y seguid.
+﻿Plan de rendimiento. Sustituye a todo lo anterior sobre rendimiento. Sale de una auditoría externa del 133; los ficheros y líneas que cito son los de la auditoría: confirmadlos al empezar cada tarea y, si alguno no coincide, decídmelo y seguid.
 
 CÓMO SE SIGUE
 - Crea un hito «Plan de rendimiento» con un subhito por fase (F0 a F5) y, dentro, un subhito por tarea, en este orden. Toda tarea lleva su hito.
@@ -64,19 +64,19 @@ VALIDACIÓN POR EL AUDITOR
 
 ## Estado
 
-Ningún criterio nuevo del plan está todavía acreditado. Preparar cambios de fases posteriores no autoriza entregarlas fuera de orden.
+Ningún criterio técnico de las fases está todavía acreditado. Preparar cambios de fases posteriores no autoriza entregarlas fuera de orden.
 
 | Tarea | Estado | Commit | Evidencia del criterio de hecho |
 |---|---|---|---|
 | F0 — Base del 133 | En curso, E2 (T1958) | Pendiente | Comparación de unidades recompiladas pendiente; identidad histórica en out/t1955-base133/receipt.json, sin equivalencia de recompilación acreditada. |
 | 1.1 — Cuota I02 | Pendiente | — | Pendiente. |
-| 1.2 — Corpus sin profiler | Preparación asignada a E3 | — | Pendiente: cero llamadas bl pf_bridge en el ELF. |
+| 1.2 — Corpus sin profiler | En preparación, E3 (T1967) | — | Pendiente: cero llamadas bl pf_bridge en el ELF. |
 | 1.3 — Resolución HLE y locks | Pendiente de E1 tras Thor | — | Pendiente. |
 | 1.4 — Terminal y contadores | Pendiente de E1 tras Thor | — | Pendiente. |
 | 1.5 — Fast path y libc | Pendiente | — | Pendiente. |
 | 2.1 — Diagnóstico por objeto | Después de 1.2, E3 | — | Pendiente. |
 | 2.2 — Envíos y copias | Pendiente | — | Pendiente. |
-| 2.3 — Seis cambios shadPS4 | Comprobación de aplicabilidad asignada al Investigador | — | Pendiente: fuentes efectivas y prueba individual, en el orden indicado. |
+| 2.3 — Seis cambios shadPS4 | Aplicabilidad investigada en T1968; implementación pendiente | — | Ninguno acreditado como ya aplicado completo. 5240 necesita adaptar buckets; 5277 requiere RegionManager ausente. Mantener el orden y las pruebas individuales del plan. |
 | 2.4 — Detector de cambios | Pendiente | — | Pendiente. |
 | 3.1 — Actualizar generador | Pendiente | — | Pendiente. |
 | 3.2 — Paridad sin llamada | Pendiente | — | Pendiente. |
@@ -87,10 +87,20 @@ Ningún criterio nuevo del plan está todavía acreditado. Preparar cambios de f
 | 5.1 — Sincronización por objeto | Pendiente | — | Pendiente. |
 | 5.2 — Esperas activas | Pendiente | — | Pendiente. |
 | 5.3 — Prioridad de dibujado | Pendiente | — | Pendiente. |
-| THOR — Restauración en Normandy | En curso, E1; ampliación exclusiva del banco autorizada | — | Carga previa no acreditada; límite y diferencia del banco nuevos por registrar. |
-| Preparación — Registros y vista fija | Asignada a E4 | — | Pendiente: protocolo y recogida con tools/sw2_ftp. |
-| Preparación — Publicación del plan | Texto guardado; publicación pendiente | — | docs/PLAN-RENDIMIENTO.md; verificación de remoto pendiente. |
+| THOR — Restauración en Normandy | En curso, E1 (T1966); ampliación exclusiva del banco autorizada | — | Carga previa no acreditada; límite y diferencia del banco nuevos por registrar. Reasignar el banco si E1 no llega tras una hora. |
+| Preparación — Registros y vista fija | Comprobada (T1972) | Pendiente | TARDE.md actualizado: comparación fija, cinco datos del usuario y recogida/verificación antes de archive; procedimiento listo, sin prueba ni FTP. |
+| Preparación — Referencias y aplicabilidad | Parcial (T1968); no conseguido | — | F1/F2 contrastadas con capas renderer/base133 de dee06e78; seis objetos contrastados contra out/t1958-rebuild/final-unit-results.json. Pendientes: recuento upstream F3 y ejemplos concretos de barreras F4. |
+| Preparación — Publicación del plan | Comprobada (T1969) | 500fa724 | git ls-remote origin refs/heads/entrega/1969-plan-rendimiento = 500fa72400c41aa548dc17e89529ceb4cee1b0d7; git show del archivo y fuente local: SHA256 2db1b2526d7cce0aa9380a8e4e3be3c25ccc4ea674837acfa50630d5a1881e86, igualdad literal; diff-tree: solo docs/PLAN-RENDIMIENTO.md. |
 
 ## Fuera de plan
 
 Sin propuestas nuevas registradas. Ninguna línea anterior de rendimiento se reanuda por estar abierta en el tablero; debe corresponder al plan vigente.
+
+## Precisiones de referencias (T1968)
+
+- El texto del usuario anterior se conserva sin cambios. Las siguientes precisiones no alteran el orden de entrega ni acreditan implementación.
+- Terminal: líneas 119–127 actualizan estado atómico por llamada; los registros escritos se limitan a familias seleccionadas. El lock de diagnóstico de rasterizer está en layers/00/t8_oom_diag.cpp:119; el scheduler efectivo está en layers/10/vk_scheduler.cpp:365.
+- core/emulator_settings.h:11 devuelve IsCopyGpuBuffers()=true: la tercera copia PM4 está activada.
+- 5240 requiere adaptar la optimización a nuestras estructuras, preservando el selector propio de solapamiento. 5112 requiere un port conjunto de fetch, especialización/serialización, recursos y memoria. 5219 requiere adaptación de buckets/LRU, imágenes, formatos y tiling, conservando GC y dirty scanner.
+- 5277 no aplica aisladamente: nuestra copia usa MemoryTracker y no contiene RegionManager. Sus prerrequisitos deben acreditarse antes de implementarlo. 5796 encaja de forma aislada; 5572 requiere adaptar configuración y conservar 0 equivalente por defecto. Ninguno tiene validación Switch acreditada por esta investigación.
+- La consulta de los «166 commits» de F3 devolvió HTTP403; los ejemplos concretos de F4 en ambos ports siguen sin verificar. H01, M01, T1875/T1876 y el ELF sin profiler deben comprobarse en sus tareas correspondientes.
