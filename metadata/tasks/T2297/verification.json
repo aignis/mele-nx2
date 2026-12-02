@@ -1,0 +1,121 @@
+{
+  "task": "T2297",
+  "status": "PASS_INPUT_RECEPTION_ONLY_NORMANDY_PENDING",
+  "source_delivery": "013c9cc9ee2e62457134c40fdc5221ad0af16a0b",
+  "manifest_path": "out/t2273-jump-metadata/delivery-manifest.json",
+  "manifest_sha256": "b3e96643427a8819a98bf4aa2d94249d563c6cdbf7381aa29d5b940f65c87c0b",
+  "generation_id": "34befb9ba05929b64178421fce2d036a985d1007511636225c39593c45b40ab3",
+  "generator": {
+    "commit": "42b08eee31bc14a1cd2df8155d0d7e81ca4c4423",
+    "remote_commit": "42b08eee31bc14a1cd2df8155d0d7e81ca4c4423",
+    "configuration": {
+      "PF_liveness": true,
+      "CF_OF_AF_conservative": true,
+      "saved_CFG_boundaries": true,
+      "context_helper": "_recomp_guest_context_v2",
+      "profiler": false
+    },
+    "command": [
+      "V:\\masseffect\\me1-sw2\\out\\t2273-jump-metadata\\relift.exe",
+      "V:\\masseffect\\me1-sw2\\out\\wt-yield\\out\\lift\\guest_image.bin",
+      "V:\\masseffect\\me1-sw2\\out\\t2213-f3-corpus\\inputs",
+      "V:\\masseffect\\me1-sw2\\out\\t2273-jump-metadata\\emitted"
+    ],
+    "toolchain": {
+      "version": "go1.27.4",
+      "target": "windows/amd64",
+      "binary_sha256": "c94a052cd1191ba47d0b2043bb105b91a47231ae4910d6e482230690271e9054",
+      "vcs_modified": true,
+      "source_manifest_sha256": "067601d0e39ec67e2b15e0da2a3424f612c521c909d6de7ca10812ba7418e14e",
+      "source_manifest_scope": "Tracked Go sources and module files matched committed blobs at generation; see manifest; vcs.modified metadata remains explicit."
+    }
+  },
+  "transformations": [
+    {
+      "path": "tools/macho_asm_to_elf.py",
+      "commit": "313b2dcba34e3821af7ff26d60de3c92c2d5a004",
+      "sha256": "57fd5e89f6be6fd4aa4902756f886d7dc326ccc0b720e134c7744b827e8e104e",
+      "configuration": {
+        "convert_all_466": true
+      }
+    },
+    {
+      "path": "tools/rewrite_flagm2.py",
+      "commit": "313b2dcba34e3821af7ff26d60de3c92c2d5a004",
+      "sha256": "36e65f5de97c2a72247116f02aeecb24ffd5e558f9f26b4c5137d2377509d886",
+      "configuration": {
+        "entry_stats": true
+      }
+    },
+    {
+      "path": "scripts/t2273/tag_abi.py",
+      "commit": "313b2dcba34e3821af7ff26d60de3c92c2d5a004",
+      "sha256": "60947fc2b8694cf7e82429e45e533275c75369dc4b6986f8e9507b0441bf2dab",
+      "configuration": {
+        "numbered_only": true,
+        "preserved_by_source_object_hash": 196
+      }
+    },
+    {
+      "path": "scripts/t2256/preserve_note.py",
+      "commit": "16b402a153e82c3f5fe7ada44cf6508d82293b73",
+      "sha256": "9c30cc794f6b527d5cc0d01768ee44736762492eef50580670dd620b9f4af829",
+      "configuration": {
+        "synthetic_only": true,
+        "code_bytes_unchanged": true
+      }
+    },
+    {
+      "path": "tools/gen_dispatch_table.py",
+      "commit": "30adc4f25a39417047c45479f884ff15ecf10a5c",
+      "sha256": "8a4bcad3842b24d15da2dc5c3c91217dc5cb4b4beca8b48f12a4a34df6cf1101",
+      "configuration": {
+        "dispatch_all_466": true,
+        "entries": 75320
+      }
+    }
+  ],
+  "profiler": false,
+  "parity": true,
+  "targets": {
+    "switch": {
+      "objects": 466,
+      "support": 1,
+      "new_compile_receipts": 270,
+      "preserved_equivalent": 196
+    },
+    "thor": {
+      "objects": 466,
+      "support": 1,
+      "new_compile_receipts": 270,
+      "preserved_equivalent": 196
+    }
+  },
+  "CPU_ABI": "ME1CPU2:NZCV_OF:PF_AF_DF_HOST:X87_F64:MMX_SEPARATE:MXCSR_RC_FTZ:CTX832",
+  "preserved_source_equivalence": "196 actual new-source/object hash matches verified; not fallback to failed T2256 generation",
+  "fresh_Thor_ELF": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t2273-jump-metadata/lift-host-thor-f3-t2273",
+    "sha256": "7d26caaae3b0a36f91a644b5f702deae7396467ca70a1c5e69a31c1a9079743c",
+    "bytes": 291500432
+  },
+  "gates": {
+    "source_inventory": "PASS466",
+    "unique_ABI2": "PASS466_each_target",
+    "fresh_Thor_link": "PASS_466_plus_dispatch",
+    "probe_rebase": "PASS_exact_guest_source_and_ELF_words",
+    "fresh_QEMU64": "PASS64_NATIVE_EQUIVALENCE",
+    "whole_harness_QEMU": "NOT_RUN",
+    "Thor_Normandy": "NOT_RUN_GATE_OPEN",
+    "Switch_composition": "E2_PENDING",
+    "console": "NOT_READY"
+  },
+  "pending": [
+    "Existing Thor run collection/typed Normandy witness, no relaunch",
+    "F3 trace-OFF runtime/context closure and generated support ABI matching",
+    "Whole harness emulator, new NRO link/check_nro/global_gate/review/ISA and physical validation"
+  ],
+  "diagnostic_changed": false,
+  "compiled": false,
+  "linked": false,
+  "Thor_launched": false
+}
