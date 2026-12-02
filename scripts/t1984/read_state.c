@@ -40,6 +40,7 @@ static void properties(const char *label,uint64_t obj){
  uint64_t cls=q(obj+0x58);
  for(unsigned slot=0x68;slot<0xb0;slot+=8){
   uint64_t p=q(cls+slot);unsigned count=0;
+  if(!strcmp(label,"source")) {struct world_result h=wdecode(rd,0x100000000ull,p);printf("SOURCE_CLASS_HEAD slot=0x%x ptr=0x%llx valid=%d name=%s\n",slot,(unsigned long long)p,h.valid,h.count?h.nodes[0].name:"");}
   for(;p && count<2048;count++){
    struct world_result a=wdecode(rd,0x100000000ull,p);
    struct world_result c=wdecode(rd,0x100000000ull,q(p+0x58));
@@ -48,7 +49,7 @@ static void properties(const char *label,uint64_t obj){
     printf("PROPERTY label=%s class_slot=0x%x name=%s type=%s",label,slot,a.nodes[0].name,c.nodes[0].name);
     for(unsigned off=0x70;off<0xd0;off+=4){unsigned v=0;rd(p+off,&v,4);printf(" w%x=%x",off,v);}puts("");
    }
-   uint64_t next=q(p+0x68);if(next==p)break;p=next;
+   uint64_t next=q(p+0x70);if(next==p)break;p=next;
   }
  }
 }
