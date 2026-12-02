@@ -131,3 +131,61 @@ Traspaso1.4/1.5: tomar fuentes/recetas de entrega/1999-terminal-counters (1.4) y
 ## T2033: candidato F1 completo
 
 F1-runtime-ME1.nro:182743096 bytes, SHA256 f1bd614cd22b1f17075a2597d787d57e10f24311e09ed67b5f638eeba02aa264. Receta e inputs:out/t2033-f1/. Solo desde integration/me1/fea1d058, conserva1.3 y1.4 y aplica delta limpio59e6f053. Candidato para revision unica e ISA paralelas; THOR-2 antes de FTP. F1a86534861 conservado. No PASS global de procedencia por hueco heredado del corpus.
+
+
+## THOR-2: perfiles y dependencias (T2049)
+
+Perfiles derivados sin relanzar F0/F1a: metadata/tasks/T2049/profiles.json (top20 de ambos hilos y ambas fases, clasificacion por PC y costes). Se mantiene la separacion entre CPU Thor y rendimiento fisico Switch.
+
+Correccion de interpretacion: service_lock es el SELECTOR de cerrojo por comparacion de nombres, no lift_mutex_lock. En el fuente efectivo T1931 sw_libc_shims.c compara familias y devuelve un LiftMutex*; el lock se toma fuera. Su9% del principal F0 es clasificacion activa, no espera demostrada. CAS pertenece a primitivas atomicas del runtime; sin callgraph no se conoce su llamador ni se acredita contencion.
+
+Categorias: traducida = bloques/etiquetas ASM del guest; runtime = puentes, seleccion, atomicos, diagnostico o libc nativa; HLE = despacho/proveedor emulado; espera = mecanismo mutex/yield. Toda fila procede de cpu-clock:u EN CPU; incluso una fila espera NO mide tiempo dormido. strcmp/memcpy pueden servir a multiples llamadores: no se atribuyen exclusivamente al juego o a HLE.
+
+Top20 F0 (porcentaje del tiempo CPU de usuario muestreado DENTRO de cada TID):
+
+| N | Principal TID21278 | Clase | % | Envio GNM TID21319 | Clase | % |
+|---|---|---|---|---|---|---|
+| 1 | `service_lock.part.0` | runtime | 9.00 | `_recomp_call_shim` | runtime | 5.19 |
+| 2 | `_recomp_indirect_call` | runtime | 6.60 | `_recomp_guest_context_v2` | runtime | 5.14 |
+| 3 | `__aarch64_cas4_acq` | runtime | 4.85 | `__aarch64_cas4_acq` | runtime | 4.79 |
+| 4 | `_recomp_guest_context_v2` | runtime | 4.40 | `service_lock.part.0` | runtime | 4.48 |
+| 5 | `recomp_lookup_guest` | runtime | 3.83 | `host_shim_hit` | runtime | 3.46 |
+| 6 | `_recomp_call_shim` | runtime | 3.42 | `_recomp_indirect_call` | runtime | 2.80 |
+| 7 | `hle_dispatch_body` | HLE | 3.15 | `hle_dispatch_body` | HLE | 2.63 |
+| 8 | `host_shim_hit` | runtime | 1.92 | `__aarch64_swp4_rel` | runtime | 2.05 |
+| 9 | `__aarch64_swp4_rel` | runtime | 1.82 | `___pthread_mutex_lock` | espera | 1.83 |
+| 10 | `__pthread_mutex_unlock_usercnt` | espera | 1.46 | `__aarch64_ldadd4_relax` | runtime | 1.66 |
+| 11 | `___pthread_mutex_lock` | espera | 1.42 | `__pthread_mutex_unlock_usercnt` | espera | 1.61 |
+| 12 | `__aarch64_ldadd4_relax` | runtime | 1.31 | `strcmp` | runtime | 1.13 |
+| 13 | `me1_math_dispatch_frame` | HLE | 1.29 | `strncmp` | runtime | 1.06 |
+| 14 | `strcmp` | runtime | 1.01 | `lift_hle_leave` | runtime | 1.05 |
+| 15 | `lift_spin_yield_asm` | espera | 1.00 | `service_can_block.part.0` | runtime | 0.91 |
+| 16 | `_recomp_indirect_jump` | runtime | 0.91 | `__memcpy_generic` | runtime | 0.90 |
+| 17 | `dispatch` | HLE | 0.90 | `dispatch` | HLE | 0.82 |
+| 18 | `strncmp` | runtime | 0.89 | `me1_math_dispatch_frame` | HLE | 0.77 |
+| 19 | `service_can_block.part.0` | runtime | 0.85 | `lift_pm4_resume` | runtime | 0.65 |
+| 20 | `L_tso_done_2660` | traducida | 0.82 | `strstr` | runtime | 0.63 |
+
+Coste service_lock y familia CAS (todas __aarch64_cas*, no solo cas4_acq). ms/flip es estimacion de CPU USUARIO muestreada: periodo/(185s * tasa media). No multiplicar porcentaje de usuario por CPU usuario+kernel. profiles.json publica ademas limites conservadores por contadores que encierran el perfil; no hay contador exacto al inicio/fin de simpleperf en las muestras antiguas.
+
+| Fase | Hilo | service_lock % | service_lock ms/flip estimados | CAS % | CAS ms/flip estimados |
+|---|---|---|---|---|---|
+| F0 | main | 9.002 | 3.838 | 5.067 | 2.160 |
+| F0 | draw-submit | 4.479 | 1.961 | 5.419 | 2.373 |
+| F1A | main | 11.167 | 4.222 | 6.352 | 2.401 |
+| F1A | draw-submit | 5.002 | 2.000 | 6.000 | 2.398 |
+| F1 | ambos | pendiente | pendiente | pendiente | pendiente |
+
+Dependencia al final del frame: NO DETERMINADA. Los futex F0 observados en0x14b6217c y0x14b621dc caen en sync_changed (ELF base0x14b38570,393216 bytes). Esto acredita el array de condiciones, no el objeto guest/propietario ni una dependencia principal-dibujado. Las observaciones antiguas son del principal a1Hz, sin timestamp compartido con cada SubmitFlip y sin wait/wakeup del hilo GNM. No permiten saber quien espera a quien, ni afirmar que el futex sucede al final de frame.
+
+Captura acotada preparada: scripts/t2049/wait_capture.c y wait-capture.json. Diagnostico separado despues de las ventanas y control sin muestreo:15s a10ms, ambos TID, syscall con direccion/PC, wchan y stat entre lecturas SubmitFlip; tiempos monotonicos antes/despues. Sin ptrace ni suspension. Maximo30s y fallo cerrado si no se puede leer el contador. Una correlacion muestreada no acredita propiedad/wakeup ni descarta esperas cortas: mantener direccion desconocida salvo relacion de objeto y orden temporal demostrados. No contaminar la tabla de rendimiento con este diagnostico.
+
+Tabla acumulativa #797: mismas condiciones T2021 (guardado/transformacion,1GiB,30s estabilizados,3x60s con tiempo real ~60,7s, cpu-clock:u99Hz). Promedios y SD muestral de SubmitFlip/s; nunca FPS fisicos.
+
+| Fase | Media +/- SD | CV % | Delta F0 % | Delta anterior % | Estado |
+|---|---|---|---|---|---|
+| F0 | 16.174 +/- 0.142 | 0.875 | +0.000 | referencia | Banco CPU | 
+| F1A | 17.666 +/- 0.033 | 0.186 | +9.223 | +9.223 | Banco CPU | 
+| F1 | pendiente | pendiente | pendiente | pendiente | RETENIDO; requiere paquete valido E2 y fila completa |
+
+F1 permanece sin ejecutar hasta paquete valido E2: consumidores TLS/main y dispatcher1.4 corregidos, identidades y recibos, activacion host declarada, prueba ABI y restauracion; contadores retirados por1.4 no disponibles salvo agregador TLS validado. No leer globals congelados como cero llamadas. Ningun NRO queda validado por esta preparacion.

@@ -8,8 +8,8 @@ def category(s):
  if s in ['hle_dispatch_body','dispatch','me1_math_dispatch_frame']:return 'HLE','provider dispatch / emulated service'
  return 'runtime','bridge, diagnostics, selection, atomics or native libc support; caller attribution unavailable'
 allr={}
-for v in ['f0','f1a']:
- o=R/f'out/t2021-{v}';r=json.loads((o/'results.json').read_text());tops=json.loads((o/'top20.json').read_text());records={x['label']:x for x in map(json.loads,(o/'snapshots.jsonl').read_text().splitlines())};lo=records['window-3-end']['counters']['vo_flips']-records['window-1-start']['counters']['vo_flips'];hi=records['unsampled-start']['counters']['vo_flips']-records['stabilization-end']['counters']['vo_flips'];assert 0<lo<=hi
+for v in ['f0','f1a']+(['f1'] if (R/'out/t2049-f1/results.json').exists() else []):
+ o=R/(f'out/t2021-{v}' if v!='f1' else 'out/t2049-f1');r=json.loads((o/'results.json').read_text());tops=json.loads((o/'top20.json').read_text());records={x['label']:x for x in map(json.loads,(o/'snapshots.jsonl').read_text().splitlines())};lo=records['window-3-end']['counters']['vo_flips']-records['window-1-start']['counters']['vo_flips'];hi=records['unsampled-start']['counters']['vo_flips']-records['stabilization-end']['counters']['vo_flips'];assert 0<lo<=hi
  rows=[]
  for l in (o/'perf-raw.txt').read_text().splitlines():
   m=re.match(r'\s*(\d+)\s+(\d+)\s+(\d+)\s+(.*)',l)
@@ -22,5 +22,5 @@ for v in ['f0','f1a']:
    ns=sum(x['ns'] for x in rows if x['tid']==g['tid'] and match(x['symbol']));percent=100*ns/g['period_ns'];estimated_flips=185*r['summary']['submitflip_s']['mean']
    result['costs'][role][name]=dict(percent_user_cpu=percent,estimated_sampled_cpu_ms_frame=ns/1e6/estimated_flips,sampled_cpu_ms_frame_bounds=[ns/1e6/hi,ns/1e6/lo],sampled_period_ns=ns,estimator='sample period / (185s * mean three-window SubmitFlip rate); user CPU only, not wall or blocked time; frame alignment bound provided')
  allr[v]=result
-allr['f1']=dict(state='WAIT_VALID_E2_PACKAGE',costs=None)
+if 'f1' not in allr:allr['f1']=dict(state='WAIT_VALID_E2_PACKAGE',costs=None)
 (O/'profiles.json').write_text(json.dumps(allr,indent=2)+'\n');print('CLASSIFIED: 80 PCs; F1 pending; user CPU estimates and conservative frame bounds')
