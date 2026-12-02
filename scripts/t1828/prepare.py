@@ -1,0 +1,10 @@
+﻿"""Publish header and isolate opt-in build fallback without changing sealed T1816."""
+from pathlib import Path
+import hashlib,json
+H=Path(__file__).resolve().parent;P=H.parent/'t1816';O=Path('/mnt/v/masseffect/me1-sw2/out/night-20261201/fast-memcmp-active');O.mkdir(exist_ok=True)
+s=(P/'candidate-lift_dispatch.c').read_bytes();assert hashlib.sha256(s).hexdigest()=='b325ba5071000a9d1e7c2f89c947eb726293860e3aee9e5266823c8535eca860'
+text=s.decode();anchor='    const char *memcmp_env=getenv("ME1_FAST_MEMCMP");\n';block='#if defined(ME1_FAST_MEMCMP_DEFAULT) && ME1_FAST_MEMCMP_DEFAULT\n    if (!memcmp_env) memcmp_env="1";\n#endif\n';assert text.count(anchor)==1;text=text.replace(anchor,anchor+block);assert text.replace(block,'').encode()==s;(H/'candidate-lift_dispatch.c').write_text(text)
+header=dict(task='T1828',variant_id='I04-memcmp',objects_ready=False,status='ACTIVATION_BANK_AND_OBJECT_PENDING',parent='out/night-20261201/I02-quota-native/verification.json',sealed_recipe='out/night-20261201/fast-memcmp/compose-recipe.json',sealed_recipe_sha256=hashlib.sha256(Path('/mnt/v/masseffect/me1-sw2/out/night-20261201/fast-memcmp/compose-recipe.json').read_bytes()).hexdigest(),planned_objects=['lift_dispatch.o'],scope='Isolated memcmp build fallback only; preserve545 I02 inputs, quota, tier2, gates, startup/UI/SD configuration; no link/FTP')
+(O/'compose-recipe.json').write_text(json.dumps(header,indent=2)+'\n')
+r=dict(task='T1828',status='PENDING_VALIDATION',existing_activation='T1816 effective provider reads getenv ME1_FAST_MEMCMP only; unlike ME1_FAST_HLE no compile fallback exists. No existing memcmp per-build activation found.',examined_sources={'scripts/t1816/candidate-lift_dispatch.c':hashlib.sha256(s).hexdigest()},build_define='ME1_FAST_MEMCMP_DEFAULT=1',source_default='OFF when macro absent or0',environment_precedence='Absent environment uses opted-in build default. Explicit0 remains OFF, exact1 ON; empty/other strings OFF. Existing tier2/global/diagnostic gates unchanged.',source_inverse_exact=True)
+(O/'activation.json').write_text(json.dumps(r,indent=2)+'\n');print('HEADER_PUBLISHED source opt-in fallback only')
