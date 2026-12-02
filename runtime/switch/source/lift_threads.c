@@ -277,14 +277,43 @@ unsigned long long lift_spin_fast_hits __attribute__((visibility("hidden")));
 unsigned long long lift_spin_slow_calls __attribute__((visibility("hidden")));
 #endif
 static _Thread_local unsigned g_hle_depth[THREAD_MAX + 1];
-void lift_hle_enter(void) { pf_event(PF_HLE_IN,0,0); native_progress("hle");if(lift_preemptive_mode){native_backoff_rounds=0;lift_native_spin_left=64;} int s=__atomic_load_n(&g_current_idx,__ATOMIC_RELAXED)+1; if(s>=0 && s<=THREAD_MAX) __atomic_fetch_add(&g_hle_depth[s],1,__ATOMIC_RELAXED); }
-void lift_hle_leave(void) { pf_event(PF_HLE_OUT,0,0);
+static inline __attribute__((always_inline)) void hle_depth_enter(void) {
+ int s=__atomic_load_n(&g_current_idx,__ATOMIC_RELAXED)+1;
+ if(s>=0 && s<=THREAD_MAX) __atomic_fetch_add(&g_hle_depth[s],1,__ATOMIC_RELAXED);
+}
+static inline __attribute__((always_inline)) void hle_depth_leave(void) {
  int s=__atomic_load_n(&g_current_idx,__ATOMIC_RELAXED)+1;
  if(s>=0 && s<=THREAD_MAX) {
   unsigned n=__atomic_load_n(&g_hle_depth[s],__ATOMIC_RELAXED);
   while(n && !__atomic_compare_exchange_n(&g_hle_depth[s],&n,n-1,0,__ATOMIC_RELAXED,__ATOMIC_RELAXED)) {}
  }
 }
+void lift_hle_enter(void) { pf_event(PF_HLE_IN,0,0); native_progress("hle");if(lift_preemptive_mode){native_backoff_rounds=0;lift_native_spin_left=64;} hle_depth_enter(); }
+void lift_hle_leave(void) { pf_event(PF_HLE_OUT,0,0); hle_depth_leave(); }
+#ifdef LIFT_LIGHT_GNM
+/* Same enter/leave depth and native progress effects, with fail-closed admission
+ * BEFORE a non-scalar hook can run. pf_configure is immutable after startup.
+ * This entry never yields or calls guest; the admitted writer cannot either.
+ * Missing profiler state, instrumentation, nesting and log milestones use the
+ * existing complete bridge and its original lift_hle_enter/leave calls. */
+extern int pf_enabled __attribute__((weak));
+__attribute__((target("general-regs-only"))) int lift_hle_try_enter_scalar(void) {
+#if defined(LIFT_CALL_DIAGNOSTICS) || defined(LIFT_HLE_OBSERVER) || defined(LIFT_WG_ENABLED) || (defined(LIFT_SAFE_PARTIAL_MODE) && LIFT_SAFE_PARTIAL_MODE)
+ return 0;
+#else
+ if(!&pf_enabled || pf_enabled)return 0;
+ int s=__atomic_load_n(&g_current_idx,__ATOMIC_RELAXED)+1;
+ if(s<0 || s>THREAD_MAX || __atomic_load_n(&g_hle_depth[s],__ATOMIC_RELAXED))return 0;
+ if(lift_preemptive_mode) {
+  uint64_t n=native_progress_count+1;
+  if(n==1 || (n>=1024 && !(n&(n-1))))return 0;
+  native_progress_count=n;native_backoff_rounds=0;lift_native_spin_left=64;
+ }
+ hle_depth_enter();return 1;
+#endif
+}
+__attribute__((target("general-regs-only"))) void lift_hle_leave_scalar(void) { hle_depth_leave(); }
+#endif
 void lift_quota_tick(void) {
     if (lift_preemptive_mode) return;
     if (__builtin_expect(lift_quota_left > 1u, 1)) { lift_quota_left--; return; }

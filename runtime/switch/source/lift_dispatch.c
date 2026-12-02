@@ -495,7 +495,42 @@ _Thread_local unsigned lift_fast_hle_calls;
 void lift_fast_count_local(void) { ++lift_fast_hle_calls; }
 #endif
 int *lift_fast_heap_stats_ptr;
+#ifdef LIFT_LIGHT_GNM
+const char *lift_light_gnm_tbl[FAST_TABLE_SIZE];
+unsigned lift_light_gnm_enabled;
+static int light_gnm_name(const char *name) {
+    static const char *const eligible[] = {
+        "sceGnmDrawIndexAuto",
+        "sceGnmDrawIndex",
+        "sceGnmDrawIndexOffset",
+        "sceGnmDrawIndirect",
+        "sceGnmDrawIndexIndirect",
+        "sceGnmSetVsShader",
+        "sceGnmUpdateVsShader",
+        "sceGnmSetPsShader350",
+        "sceGnmUpdatePsShader350",
+        "sceGnmSetCsShaderWithModifier",
+        "sceGnmDispatchDirect",
+        "sceGnmDispatchIndirect",
+        "sceGnmDrawInitDefaultHardwareState350",
+        "sceGnmDrawInitToDefaultContextState400",
+        "sceGnmDispatchInitDefaultHardwareState",
+        "sceGnmSetVgtControl",
+        "sceGnmResetVgtControl",
+        "sceGnmInsertPushMarker",
+        "sceGnmInsertSetMarker",
+        "sceGnmInsertPopMarker",
+    };
+    for (unsigned i=0;i<sizeof eligible/sizeof eligible[0];++i)
+        if (!strcmp(name,eligible[i])) return 1;
+    return 0;
+}
+#endif
 static void lift_fast_init(void) {
+#ifdef LIFT_LIGHT_GNM
+    memset(lift_light_gnm_tbl,0,sizeof lift_light_gnm_tbl);
+    lift_light_gnm_enabled=0;
+#endif
     memset(lift_fast_tbl,0,sizeof lift_fast_tbl);
 #if defined(__SWITCH__)
     lift_fast_diag_block=lift_diag_enabled();
@@ -515,6 +550,9 @@ static void lift_fast_init(void) {
         if (m->guest_entry < lift_fast_plt_base || ((m->guest_entry-lift_fast_plt_base)&15)) continue;
         uint64_t index=(m->guest_entry-lift_fast_plt_base)>>4;
         if(index>=FAST_TABLE_SIZE || !m->resolved_name) continue;
+#ifdef LIFT_LIGHT_GNM
+        if (light_gnm_name(m->resolved_name)) lift_light_gnm_tbl[index]=m->resolved_name;
+#endif
         FastHleFn f=0; uintptr_t heap=0;
         if (!strcmp(m->resolved_name,"memcpy")) f=lift_fast_memcpy;
         else if (!strcmp(m->resolved_name,"memmove")) f=lift_fast_memmove;
@@ -537,6 +575,13 @@ static void lift_fast_init(void) {
     if (!enabled) enabled="1";
 #endif
     lift_fast_hle_enabled=enabled && *enabled=='1' && !enabled[1];
+#ifdef LIFT_LIGHT_GNM
+    const char *light=getenv("ME1_LIGHT_GNM");
+    lift_light_gnm_enabled=lift_fast_hle_enabled && light && light[0]=='1' && !light[1];
+#if defined(ME1_HLE_HISTORY) || defined(LIFT_CALL_DIAGNOSTICS) || defined(LIFT_HLE_OBSERVER) || defined(LIFT_WG_ENABLED) || (defined(LIFT_SAFE_PARTIAL_MODE) && LIFT_SAFE_PARTIAL_MODE) || (defined(__SWITCH__) && (!defined(LIFT_NOLOG) || !defined(LIFT_TRACE_RING) || LIFT_TRACE_RING))
+    lift_light_gnm_enabled=0;
+#endif
+#endif
 #if defined(ME1_HLE_HISTORY) || (defined(__SWITCH__) && (!defined(LIFT_NOLOG) || !defined(LIFT_TRACE_RING) || LIFT_TRACE_RING))
     /* The Switch return trace writes the ring even while the diagnostic UI is off. */
     lift_fast_hle_enabled=0;

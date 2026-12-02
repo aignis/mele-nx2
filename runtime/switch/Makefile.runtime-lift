@@ -347,7 +347,7 @@ bare_bink_yield.o: $(ROOT)/runtime/bare/bink_yield.S
 	@$(CC) $(CFLAGS) $(INCLUDE) -c $< -o $@
 bare_oodle_hle.o: $(ROOT)/runtime/bare/oodle_hle.S
 	@$(CC) $(CFLAGS) $(INCLUDE) -c $< -o $@
-sw_trampoline.S: $(ROOT)/runtime/bare/trampoline.S $(ROOT)/scripts/gen_fast_trampoline.py
+sw_trampoline.S: $(ROOT)/runtime/bare/trampoline.S $(ROOT)/scripts/gen_fast_trampoline.py $(ROOT)/scripts/gen_light_gnm.py
 	@sed -e '1s/^\xEF\xBB\xBF//' -e 's/\r$$//' -e '/^\\name:/{n;s/.*/    adr x16, 9f\n    b lift_stub_common\n9: .asciz "\\name"/}' $< | sed -e '/^    RECOMP_STUB _recomp_spin_pause$$/d' -e '/^    RECOMP_STUB _recomp_unsupported_instruction$$/d' | python3 $(ROOT)/scripts/gen_fast_trampoline.py > $@
 sw_trampoline.o: sw_trampoline.S
 	@$(CC) $(CFLAGS) $(INCLUDE) -c $< -o $@

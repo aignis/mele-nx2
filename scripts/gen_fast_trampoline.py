@@ -151,4 +151,5 @@ body='''    sub sp, sp, #16
     msr nzcv, x16
     add sp, sp, #16
 '''
-sys.stdout.write(s.replace(needle,needle+body))
+from gen_light_gnm import inject
+sys.stdout.write(inject(s.replace(needle,needle+body)))

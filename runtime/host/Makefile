@@ -141,7 +141,7 @@ $(BUILD)/sw_dispatch_guest.S: $(BARE)/dispatch_guest.S $(BARE)/guest_context_asm
 	@sed -e '1s/^\xEF\xBB\xBF//' -e 's/\r$$//' $< | awk '{ print; if ($$0 == "    bl   me1_diag_block") print "    ldr  x0, [sp, #16]" }' > $@
 $(BUILD)/dispatch_guest.o: $(BUILD)/sw_dispatch_guest.S
 	$(CC) $(CFLAGS) -DLIFT_INDIRECT_CACHE -c $< -o $@
-$(BUILD)/sw_trampoline.S: $(BARE)/trampoline.S $(BARE)/guest_context_asm.h $(ROOT)/scripts/gen_fast_trampoline.py Makefile | $(BUILD)
+$(BUILD)/sw_trampoline.S: $(BARE)/trampoline.S $(BARE)/guest_context_asm.h $(ROOT)/scripts/gen_fast_trampoline.py $(ROOT)/scripts/gen_light_gnm.py Makefile | $(BUILD)
 	@sed -e '1s/^\xEF\xBB\xBF//' -e 's/\r$$//' -e '/^    RECOMP_STUB _recomp_spin_pause$$/d' -e '/^    RECOMP_STUB _recomp_unsupported_instruction$$/d' -e '/^\\name:/{n;s/.*/    adr x16, 9f\n    b lift_stub_common\n9: .asciz "\\name"/}' $< | python3 $(ROOT)/scripts/gen_fast_trampoline.py > $@
 $(BUILD)/sw_trampoline.o: $(BUILD)/sw_trampoline.S
 	$(CC) $(CFLAGS) -c $< -o $@
