@@ -1,0 +1,87 @@
+
+/mnt/v/masseffect/me1-sw2/out/133-savedata-names-prepared/133-savedata-names-ME1-nx2.elf:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+000000000a496a60 <recomp_lookup_guest>:
+ a496a60:	f0008e02 	adrp	x2, b659000 <recomp_indirect_cache+0x1f830>
+ a496a64:	aa0003e5 	mov	x5, x0
+ a496a68:	911f4042 	add	x2, x2, #0x7d0
+ a496a6c:	d2800021 	mov	x1, #0x1                   	// #1
+ a496a70:	f8210041 	ldadd	x1, x1, [x2]
+ a496a74:	91002042 	add	x2, x2, #0x8
+ a496a78:	b9400042 	ldr	w2, [x2]
+ a496a7c:	34000082 	cbz	w2, a496a8c <recomp_lookup_guest+0x2c>
+ a496a80:	91000421 	add	x1, x1, #0x1
+ a496a84:	72003c3f 	tst	w1, #0xffff
+ a496a88:	54000420 	b.eq	a496b0c <recomp_lookup_guest+0xac>  // b.none
+ a496a8c:	d284c701 	mov	x1, #0x2638                	// #9784
+ a496a90:	d0007184 	adrp	x4, b2c8000 <_C_time_locale+0x18>
+ a496a94:	f2a00021 	movk	x1, #0x1, lsl #16
+ a496a98:	d2800002 	mov	x2, #0x0                   	// #0
+ a496a9c:	910e4084 	add	x4, x4, #0x390
+ a496aa0:	14000008 	b	a496ac0 <recomp_lookup_guest+0x60>
+ a496aa4:	8b020020 	add	x0, x1, x2
+ a496aa8:	d341fc00 	lsr	x0, x0, #1
+ a496aac:	d37cec03 	lsl	x3, x0, #4
+ a496ab0:	f8636883 	ldr	x3, [x4, x3]
+ a496ab4:	eb05007f 	cmp	x3, x5
+ a496ab8:	54000223 	b.cc	a496afc <recomp_lookup_guest+0x9c>  // b.lo, b.ul, b.last
+ a496abc:	aa0003e1 	mov	x1, x0
+ a496ac0:	eb02003f 	cmp	x1, x2
+ a496ac4:	54ffff08 	b.hi	a496aa4 <recomp_lookup_guest+0x44>  // b.pmore
+ a496ac8:	d284c6e1 	mov	x1, #0x2637                	// #9783
+ a496acc:	d2800000 	mov	x0, #0x0                   	// #0
+ a496ad0:	f2a00021 	movk	x1, #0x1, lsl #16
+ a496ad4:	eb01005f 	cmp	x2, x1
+ a496ad8:	54000108 	b.hi	a496af8 <recomp_lookup_guest+0x98>  // b.pmore
+ a496adc:	d0007181 	adrp	x1, b2c8000 <_C_time_locale+0x18>
+ a496ae0:	d37cec43 	lsl	x3, x2, #4
+ a496ae4:	910e4021 	add	x1, x1, #0x390
+ a496ae8:	8b021022 	add	x2, x1, x2, lsl #4
+ a496aec:	f8636821 	ldr	x1, [x1, x3]
+ a496af0:	eb05003f 	cmp	x1, x5
+ a496af4:	54000080 	b.eq	a496b04 <recomp_lookup_guest+0xa4>  // b.none
+ a496af8:	d65f03c0 	ret
+ a496afc:	91000402 	add	x2, x0, #0x1
+ a496b00:	17fffff0 	b	a496ac0 <recomp_lookup_guest+0x60>
+ a496b04:	f9400440 	ldr	x0, [x2, #8]
+ a496b08:	d65f03c0 	ret
+ a496b0c:	a9be7bfd 	stp	x29, x30, [sp, #-32]!
+ a496b10:	910003fd 	mov	x29, sp
+ a496b14:	f9000fe0 	str	x0, [sp, #24]
+ a496b18:	97ffe5ea 	bl	a4902c0 <recomp_note_target>
+ a496b1c:	d284c701 	mov	x1, #0x2638                	// #9784
+ a496b20:	d0007184 	adrp	x4, b2c8000 <_C_time_locale+0x18>
+ a496b24:	f9400fe5 	ldr	x5, [sp, #24]
+ a496b28:	f2a00021 	movk	x1, #0x1, lsl #16
+ a496b2c:	d2800002 	mov	x2, #0x0                   	// #0
+ a496b30:	910e4084 	add	x4, x4, #0x390
+ a496b34:	14000008 	b	a496b54 <recomp_lookup_guest+0xf4>
+ a496b38:	8b020020 	add	x0, x1, x2
+ a496b3c:	d341fc00 	lsr	x0, x0, #1
+ a496b40:	d37cec03 	lsl	x3, x0, #4
+ a496b44:	f8636883 	ldr	x3, [x4, x3]
+ a496b48:	eb05007f 	cmp	x3, x5
+ a496b4c:	54000263 	b.cc	a496b98 <recomp_lookup_guest+0x138>  // b.lo, b.ul, b.last
+ a496b50:	aa0003e1 	mov	x1, x0
+ a496b54:	eb02003f 	cmp	x1, x2
+ a496b58:	54ffff08 	b.hi	a496b38 <recomp_lookup_guest+0xd8>  // b.pmore
+ a496b5c:	d284c6e1 	mov	x1, #0x2637                	// #9783
+ a496b60:	d2800000 	mov	x0, #0x0                   	// #0
+ a496b64:	f2a00021 	movk	x1, #0x1, lsl #16
+ a496b68:	eb01005f 	cmp	x2, x1
+ a496b6c:	54000128 	b.hi	a496b90 <recomp_lookup_guest+0x130>  // b.pmore
+ a496b70:	d0007181 	adrp	x1, b2c8000 <_C_time_locale+0x18>
+ a496b74:	d37cec43 	lsl	x3, x2, #4
+ a496b78:	910e4021 	add	x1, x1, #0x390
+ a496b7c:	8b021022 	add	x2, x1, x2, lsl #4
+ a496b80:	f8636821 	ldr	x1, [x1, x3]
+ a496b84:	eb05003f 	cmp	x1, x5
+ a496b88:	54000041 	b.ne	a496b90 <recomp_lookup_guest+0x130>  // b.any
+ a496b8c:	f9400440 	ldr	x0, [x2, #8]
+ a496b90:	a8c27bfd 	ldp	x29, x30, [sp], #32
+ a496b94:	d65f03c0 	ret
+ a496b98:	91000402 	add	x2, x0, #0x1
+ a496b9c:	17ffffee 	b	a496b54 <recomp_lookup_guest+0xf4>

@@ -1,0 +1,49 @@
+
+/mnt/v/masseffect/me1-sw2/out/133-savedata-names-prepared/133-savedata-names-ME1-nx2.elf:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+000000000a4e8880 <lift_terminal_fault>:
+ a4e8880:	d2820a0c 	mov	x12, #0x1050                	// #4176
+ a4e8884:	cb2c63ff 	sub	sp, sp, x12
+ a4e8888:	a9007bfd 	stp	x29, x30, [sp]
+ a4e888c:	910003fd 	mov	x29, sp
+ a4e8890:	a90153f3 	stp	x19, x20, [sp, #16]
+ a4e8894:	aa0103f4 	mov	x20, x1
+ a4e8898:	f00049a1 	adrp	x1, ae1f000 <InitSequence350+0x100>
+ a4e889c:	aa0203f3 	mov	x19, x2
+ a4e88a0:	910b0021 	add	x1, x1, #0x2c0
+ a4e88a4:	d2820102 	mov	x2, #0x1008                	// #4104
+ a4e88a8:	f90013f5 	str	x21, [sp, #32]
+ a4e88ac:	aa0003f5 	mov	x21, x0
+ a4e88b0:	910123e0 	add	x0, sp, #0x48
+ a4e88b4:	f9001fe3 	str	x3, [sp, #56]
+ a4e88b8:	941f2202 	bl	acb10c0 <memcpy>
+ a4e88bc:	d0004101 	adrp	x1, ad0a000 <anon.babff3ed5ba41b6aea7a56471886a9bc.7.llvm.12079279551870384636+0x1c330>
+ a4e88c0:	aa1503e2 	mov	x2, x21
+ a4e88c4:	910b6021 	add	x1, x1, #0x2d8
+ a4e88c8:	97fffc0e 	bl	a4e7900 <xfield>
+ a4e88cc:	d0004101 	adrp	x1, ad0a000 <anon.babff3ed5ba41b6aea7a56471886a9bc.7.llvm.12079279551870384636+0x1c330>
+ a4e88d0:	aa1403e2 	mov	x2, x20
+ a4e88d4:	910b8021 	add	x1, x1, #0x2e0
+ a4e88d8:	97fffc0a 	bl	a4e7900 <xfield>
+ a4e88dc:	d0004101 	adrp	x1, ad0a000 <anon.babff3ed5ba41b6aea7a56471886a9bc.7.llvm.12079279551870384636+0x1c330>
+ a4e88e0:	aa1303e2 	mov	x2, x19
+ a4e88e4:	910ba021 	add	x1, x1, #0x2e8
+ a4e88e8:	97fffc06 	bl	a4e7900 <xfield>
+ a4e88ec:	d0004101 	adrp	x1, ad0a000 <anon.babff3ed5ba41b6aea7a56471886a9bc.7.llvm.12079279551870384636+0x1c330>
+ a4e88f0:	f9401fe2 	ldr	x2, [sp, #56]
+ a4e88f4:	910bc021 	add	x1, x1, #0x2f0
+ a4e88f8:	97fffc02 	bl	a4e7900 <xfield>
+ a4e88fc:	aa0003e1 	mov	x1, x0
+ a4e8900:	f00040e0 	adrp	x0, ad07000 <anon.babff3ed5ba41b6aea7a56471886a9bc.7.llvm.12079279551870384636+0x19330>
+ a4e8904:	f94827e2 	ldr	x2, [sp, #4168]
+ a4e8908:	910e8000 	add	x0, x0, #0x3a0
+ a4e890c:	97fffc45 	bl	a4e7a20 <lift_terminal_record>
+ a4e8910:	d2820a0c 	mov	x12, #0x1050                	// #4176
+ a4e8914:	f94013f5 	ldr	x21, [sp, #32]
+ a4e8918:	a9407bfd 	ldp	x29, x30, [sp]
+ a4e891c:	a94153f3 	ldp	x19, x20, [sp, #16]
+ a4e8920:	8b2c63ff 	add	sp, sp, x12
+ a4e8924:	d65f03c0 	ret

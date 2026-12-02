@@ -1,0 +1,205 @@
+
+/mnt/v/masseffect/me1-sw2/out/133-savedata-names-prepared/133-savedata-names-ME1-nx2.elf:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+000000000ac95884 <__libnx_exception_returnentry>:
+ ac95884:	97e0fa0f 	bl	a4d40c0 <__libnx_exception_handler>
+ ac95888:	2a1f03e0 	mov	w0, wzr
+ ac9588c:	d2800001 	mov	x1, #0x0                   	// #0
+ ac95890:	d2800002 	mov	x2, #0x0                   	// #0
+ ac95894:	97e14e53 	bl	a4e91e0 <__wrap_svcBreak>
+ ac95898:	14000000 	b	ac95898 <__libnx_exception_returnentry+0x14>
+
+000000000ac9589c <svcSetHeapSize>:
+ ac9589c:	f81f0fe0 	str	x0, [sp, #-16]!
+ ac958a0:	d4000021 	svc	#0x1
+ ac958a4:	f84107e2 	ldr	x2, [sp], #16
+ ac958a8:	f9000041 	str	x1, [x2]
+ ac958ac:	d65f03c0 	ret
+
+000000000ac958b0 <svcSetMemoryPermission>:
+ ac958b0:	d4000041 	svc	#0x2
+ ac958b4:	d65f03c0 	ret
+
+000000000ac958b8 <svcSetMemoryAttribute>:
+ ac958b8:	d4000061 	svc	#0x3
+ ac958bc:	d65f03c0 	ret
+
+000000000ac958c0 <svcMapMemory>:
+ ac958c0:	d4000081 	svc	#0x4
+ ac958c4:	d65f03c0 	ret
+
+000000000ac958c8 <svcUnmapMemory>:
+ ac958c8:	d40000a1 	svc	#0x5
+ ac958cc:	d65f03c0 	ret
+
+000000000ac958d0 <svcQueryMemory>:
+ ac958d0:	f81f0fe1 	str	x1, [sp, #-16]!
+ ac958d4:	d40000c1 	svc	#0x6
+ ac958d8:	f84107e2 	ldr	x2, [sp], #16
+ ac958dc:	b9000041 	str	w1, [x2]
+ ac958e0:	d65f03c0 	ret
+
+000000000ac958e4 <svcExitProcess>:
+ ac958e4:	d40000e1 	svc	#0x7
+ ac958e8:	d65f03c0 	ret
+
+000000000ac958ec <svcCreateThread>:
+ ac958ec:	f81f0fe0 	str	x0, [sp, #-16]!
+ ac958f0:	d4000101 	svc	#0x8
+ ac958f4:	f84107e2 	ldr	x2, [sp], #16
+ ac958f8:	b9000041 	str	w1, [x2]
+ ac958fc:	d65f03c0 	ret
+
+000000000ac95900 <svcStartThread>:
+ ac95900:	d4000121 	svc	#0x9
+ ac95904:	d65f03c0 	ret
+
+000000000ac95908 <svcExitThread>:
+ ac95908:	d4000141 	svc	#0xa
+ ac9590c:	d65f03c0 	ret
+
+000000000ac95910 <svcSleepThread>:
+ ac95910:	d4000161 	svc	#0xb
+ ac95914:	d65f03c0 	ret
+
+000000000ac95918 <svcGetThreadPriority>:
+ ac95918:	f81f0fe0 	str	x0, [sp, #-16]!
+ ac9591c:	d4000181 	svc	#0xc
+ ac95920:	f84107e2 	ldr	x2, [sp], #16
+ ac95924:	b9000041 	str	w1, [x2]
+ ac95928:	d65f03c0 	ret
+
+000000000ac9592c <svcSetThreadPriority>:
+ ac9592c:	d40001a1 	svc	#0xd
+ ac95930:	d65f03c0 	ret
+
+000000000ac95934 <svcGetThreadCoreMask>:
+ ac95934:	a9bf07e0 	stp	x0, x1, [sp, #-16]!
+ ac95938:	d40001c1 	svc	#0xe
+ ac9593c:	a8c113e3 	ldp	x3, x4, [sp], #16
+ ac95940:	b9000061 	str	w1, [x3]
+ ac95944:	f9000082 	str	x2, [x4]
+ ac95948:	d65f03c0 	ret
+
+000000000ac9594c <svcSetThreadCoreMask>:
+ ac9594c:	d40001e1 	svc	#0xf
+ ac95950:	d65f03c0 	ret
+
+000000000ac95954 <svcGetCurrentProcessorNumber>:
+ ac95954:	d4000201 	svc	#0x10
+ ac95958:	d65f03c0 	ret
+
+000000000ac9595c <svcClearEvent>:
+ ac9595c:	d4000241 	svc	#0x12
+ ac95960:	d65f03c0 	ret
+
+000000000ac95964 <svcMapSharedMemory>:
+ ac95964:	d4000261 	svc	#0x13
+ ac95968:	d65f03c0 	ret
+
+000000000ac9596c <svcUnmapSharedMemory>:
+ ac9596c:	d4000281 	svc	#0x14
+ ac95970:	d65f03c0 	ret
+
+000000000ac95974 <svcCloseHandle>:
+ ac95974:	d40002c1 	svc	#0x16
+ ac95978:	d65f03c0 	ret
+
+000000000ac9597c <svcResetSignal>:
+ ac9597c:	d40002e1 	svc	#0x17
+ ac95980:	d65f03c0 	ret
+
+000000000ac95984 <svcWaitSynchronization>:
+ ac95984:	f81f0fe0 	str	x0, [sp, #-16]!
+ ac95988:	d4000301 	svc	#0x18
+ ac9598c:	f84107e2 	ldr	x2, [sp], #16
+ ac95990:	b9000041 	str	w1, [x2]
+ ac95994:	d65f03c0 	ret
+
+000000000ac95998 <svcCancelSynchronization>:
+ ac95998:	d4000321 	svc	#0x19
+ ac9599c:	d65f03c0 	ret
+
+000000000ac959a0 <svcArbitrateLock>:
+ ac959a0:	d4000341 	svc	#0x1a
+ ac959a4:	d65f03c0 	ret
+
+000000000ac959a8 <svcArbitrateUnlock>:
+ ac959a8:	d4000361 	svc	#0x1b
+ ac959ac:	d65f03c0 	ret
+
+000000000ac959b0 <svcWaitProcessWideKeyAtomic>:
+ ac959b0:	d4000381 	svc	#0x1c
+ ac959b4:	d65f03c0 	ret
+
+000000000ac959b8 <svcSignalProcessWideKey>:
+ ac959b8:	d40003a1 	svc	#0x1d
+ ac959bc:	d65f03c0 	ret
+
+000000000ac959c0 <svcGetSystemTick>:
+ ac959c0:	d40003c1 	svc	#0x1e
+ ac959c4:	d65f03c0 	ret
+
+000000000ac959c8 <svcConnectToNamedPort>:
+ ac959c8:	f81f0fe0 	str	x0, [sp, #-16]!
+ ac959cc:	d40003e1 	svc	#0x1f
+ ac959d0:	f84107e2 	ldr	x2, [sp], #16
+ ac959d4:	b9000041 	str	w1, [x2]
+ ac959d8:	d65f03c0 	ret
+
+000000000ac959dc <svcSendSyncRequest>:
+ ac959dc:	d4000421 	svc	#0x21
+ ac959e0:	d65f03c0 	ret
+
+000000000ac959e4 <svcGetThreadId>:
+ ac959e4:	f81f0fe0 	str	x0, [sp, #-16]!
+ ac959e8:	d40004a1 	svc	#0x25
+ ac959ec:	f84107e2 	ldr	x2, [sp], #16
+ ac959f0:	f9000041 	str	x1, [x2]
+ ac959f4:	d65f03c0 	ret
+
+000000000ac959f8 <svcBreak>:
+ ac959f8:	d40004c1 	svc	#0x26
+ ac959fc:	d65f03c0 	ret
+
+000000000ac95a00 <svcOutputDebugString>:
+ ac95a00:	d40004e1 	svc	#0x27
+ ac95a04:	d65f03c0 	ret
+
+000000000ac95a08 <svcReturnFromException>:
+ ac95a08:	d4000501 	svc	#0x28
+ ac95a0c:	d65f03c0 	ret
+
+000000000ac95a10 <svcGetInfo>:
+ ac95a10:	f81f0fe0 	str	x0, [sp, #-16]!
+ ac95a14:	d4000521 	svc	#0x29
+ ac95a18:	f84107e2 	ldr	x2, [sp], #16
+ ac95a1c:	f9000041 	str	x1, [x2]
+ ac95a20:	d65f03c0 	ret
+
+000000000ac95a24 <svcUnmapTransferMemory>:
+ ac95a24:	d4000a41 	svc	#0x52
+ ac95a28:	d65f03c0 	ret
+	...
+
+000000000ac95a40 <_vi2Cleanup>:
+ ac95a40:	a9be7bfd 	stp	x29, x30, [sp, #-32]!
+ ac95a44:	f001d8a1 	adrp	x1, e7ac000 <g_vi2Done+0x9c28>
+ ac95a48:	910003fd 	mov	x29, sp
+ ac95a4c:	910fa020 	add	x0, x1, #0x3e8
+ ac95a50:	b943e821 	ldr	w1, [x1, #1000]
+ ac95a54:	a90153f3 	stp	x19, x20, [sp, #16]
+ ac95a58:	f001d8b3 	adrp	x19, e7ac000 <g_vi2Done+0x9c28>
+ ac95a5c:	35000381 	cbnz	w1, ac95acc <_vi2Cleanup+0x8c>
+ ac95a60:	b943e660 	ldr	w0, [x19, #996]
+ ac95a64:	350002e0 	cbnz	w0, ac95ac0 <_vi2Cleanup+0x80>
+ ac95a68:	b001d873 	adrp	x19, e7a2000 <mi_process_heap_main+0x1700>
+ ac95a6c:	910a8273 	add	x19, x19, #0x2a0
+ ac95a70:	91008274 	add	x20, x19, #0x20
+ ac95a74:	14000004 	b	ac95a84 <_vi2Cleanup+0x44>
+ ac95a78:	91001273 	add	x19, x19, #0x4
+ ac95a7c:	eb14027f 	cmp	x19, x20
+ ac95a80:	54000100 	b.eq	ac95aa0 <_vi2Cleanup+0x60>  // b.none

@@ -1,0 +1,69 @@
+
+/mnt/v/masseffect/me1-sw2/out/133-savedata-names-prepared/133-savedata-names-ME1-nx2.elf:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+000000000a4d512c <call_guest_thread>:
+ a4d512c:	a9b553f3 	stp	x19, x20, [sp, #-176]!
+ a4d5130:	a9015bf5 	stp	x21, x22, [sp, #16]
+ a4d5134:	a90263f7 	stp	x23, x24, [sp, #32]
+ a4d5138:	a9036bf9 	stp	x25, x26, [sp, #48]
+ a4d513c:	a90473fb 	stp	x27, x28, [sp, #64]
+ a4d5140:	a9057bfd 	stp	x29, x30, [sp, #80]
+ a4d5144:	6d0627e8 	stp	d8, d9, [sp, #96]
+ a4d5148:	6d072fea 	stp	d10, d11, [sp, #112]
+ a4d514c:	6d0837ec 	stp	d12, d13, [sp, #128]
+ a4d5150:	6d093fee 	stp	d14, d15, [sp, #144]
+ a4d5154:	d53b4411 	mrs	x17, fpcr
+ a4d5158:	f90053f1 	str	x17, [sp, #160]
+ a4d515c:	d53b4431 	mrs	x17, fpsr
+ a4d5160:	f90057f1 	str	x17, [sp, #168]
+ a4d5164:	aa0003e9 	mov	x9, x0
+ a4d5168:	aa0103fc 	mov	x28, x1
+ a4d516c:	aa0203fa 	mov	x26, x2
+ a4d5170:	aa0303fb 	mov	x27, x3
+ a4d5174:	aa0403f8 	mov	x24, x4
+ a4d5178:	aa1f03f3 	mov	x19, xzr
+ a4d517c:	aa1f03f4 	mov	x20, xzr
+ a4d5180:	aa1f03f5 	mov	x21, xzr
+ a4d5184:	aa1f03f6 	mov	x22, xzr
+ a4d5188:	aa1f03f7 	mov	x23, xzr
+ a4d518c:	aa1f03f9 	mov	x25, xzr
+ a4d5190:	aa1f03fd 	mov	x29, xzr
+ a4d5194:	a9bf7bf0 	stp	x16, x30, [sp, #-16]!
+ a4d5198:	97feebcc 	bl	a4900c8 <_recomp_guest_context_v2>
+ a4d519c:	aa1003e4 	mov	x4, x16
+ a4d51a0:	a8c17bf0 	ldp	x16, x30, [sp], #16
+ a4d51a4:	f9419891 	ldr	x17, [x4, #816]
+ a4d51a8:	d51b4211 	msr	nzcv, x17
+ a4d51ac:	d63f0120 	blr	x9
+ a4d51b0:	d53b4211 	mrs	x17, nzcv
+ a4d51b4:	a9bf7bf0 	stp	x16, x30, [sp, #-16]!
+ a4d51b8:	97feebc4 	bl	a4900c8 <_recomp_guest_context_v2>
+ a4d51bc:	aa1003e4 	mov	x4, x16
+ a4d51c0:	a8c17bf0 	ldp	x16, x30, [sp], #16
+ a4d51c4:	f9019891 	str	x17, [x4, #816]
+ a4d51c8:	aa1303e9 	mov	x9, x19
+ a4d51cc:	f94053f1 	ldr	x17, [sp, #160]
+ a4d51d0:	d51b4411 	msr	fpcr, x17
+ a4d51d4:	f94057f1 	ldr	x17, [sp, #168]
+ a4d51d8:	d51b4431 	msr	fpsr, x17
+ a4d51dc:	6d493fee 	ldp	d14, d15, [sp, #144]
+ a4d51e0:	6d4837ec 	ldp	d12, d13, [sp, #128]
+ a4d51e4:	6d472fea 	ldp	d10, d11, [sp, #112]
+ a4d51e8:	6d4627e8 	ldp	d8, d9, [sp, #96]
+ a4d51ec:	a9457bfd 	ldp	x29, x30, [sp, #80]
+ a4d51f0:	a94473fb 	ldp	x27, x28, [sp, #64]
+ a4d51f4:	a9436bf9 	ldp	x25, x26, [sp, #48]
+ a4d51f8:	a94263f7 	ldp	x23, x24, [sp, #32]
+ a4d51fc:	a9415bf5 	ldp	x21, x22, [sp, #16]
+ a4d5200:	a8cb53f3 	ldp	x19, x20, [sp], #176
+ a4d5204:	aa0903e0 	mov	x0, x9
+ a4d5208:	d65f03c0 	ret
+	...
+
+000000000a4d5220 <live_join>:
+ a4d5220:	aa0003e5 	mov	x5, x0
+ a4d5224:	d2800004 	mov	x4, #0x0                   	// #0
+ a4d5228:	52800000 	mov	w0, #0x0                   	// #0

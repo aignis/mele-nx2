@@ -1,0 +1,23 @@
+
+/mnt/v/masseffect/me1-sw2/out/133-savedata-names-prepared/133-savedata-names-ME1-nx2.elf:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+000000000a4900c8 <_recomp_guest_context_v2>:
+ a4900c8:	d53bd070 	mrs	x16, tpidrro_el0
+ a4900cc:	f940fe10 	ldr	x16, [x16, #504]
+ a4900d0:	91400610 	add	x16, x16, #0x1, lsl #12
+ a4900d4:	91392210 	add	x16, x16, #0xe48
+ a4900d8:	f9400210 	ldr	x16, [x16]
+ a4900dc:	b50000b0 	cbnz	x16, a4900f0 <_recomp_guest_context_v2+0x28>
+ a4900e0:	d53bd070 	mrs	x16, tpidrro_el0
+ a4900e4:	f940fe10 	ldr	x16, [x16, #504]
+ a4900e8:	91400210 	add	x16, x16, #0x0, lsl #12
+ a4900ec:	91004210 	add	x16, x16, #0x10
+ a4900f0:	d65f03c0 	ret
+	...
+
+000000000a490100 <copy_text>:
+ a490100:	f100005f 	cmp	x2, #0x0
+ a490104:	f0004563 	adrp	x3, ad3f000 <anon.babff3ed5ba41b6aea7a56471886a9bc.7.llvm.12079279551870384636+0x51330>

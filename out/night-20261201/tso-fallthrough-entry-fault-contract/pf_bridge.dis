@@ -1,0 +1,100 @@
+
+/mnt/v/masseffect/me1-sw2/out/133-savedata-names-prepared/133-savedata-names-ME1-nx2.elf:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+000000000a48e83c <pf_bridge>:
+ a48e83c:	a9bf47f0 	stp	x16, x17, [sp, #-16]!
+ a48e840:	d0008210 	adrp	x16, b4d0000 <__tdata_lma+0x1b30>
+ a48e844:	b942d610 	ldr	w16, [x16, #724]
+ a48e848:	35000090 	cbnz	w16, a48e858 <L_pf_on>
+ a48e84c:	a8c147f0 	ldp	x16, x17, [sp], #16
+ a48e850:	910043de 	add	x30, x30, #0x10
+ a48e854:	d65f03c0 	ret
+
+000000000a48e858 <L_pf_on>:
+ a48e858:	a8c147f0 	ldp	x16, x17, [sp], #16
+ a48e85c:	d10c83ff 	sub	sp, sp, #0x320
+ a48e860:	a90007e0 	stp	x0, x1, [sp]
+ a48e864:	a9010fe2 	stp	x2, x3, [sp, #16]
+ a48e868:	a90217e4 	stp	x4, x5, [sp, #32]
+ a48e86c:	a9031fe6 	stp	x6, x7, [sp, #48]
+ a48e870:	a90427e8 	stp	x8, x9, [sp, #64]
+ a48e874:	a9052fea 	stp	x10, x11, [sp, #80]
+ a48e878:	a90637ec 	stp	x12, x13, [sp, #96]
+ a48e87c:	a9073fee 	stp	x14, x15, [sp, #112]
+ a48e880:	a90847f0 	stp	x16, x17, [sp, #128]
+ a48e884:	a9094ff2 	stp	x18, x19, [sp, #144]
+ a48e888:	a90a57f4 	stp	x20, x21, [sp, #160]
+ a48e88c:	a90b5ff6 	stp	x22, x23, [sp, #176]
+ a48e890:	a90c67f8 	stp	x24, x25, [sp, #192]
+ a48e894:	a90d6ffa 	stp	x26, x27, [sp, #208]
+ a48e898:	a90e77fc 	stp	x28, x29, [sp, #224]
+ a48e89c:	f9007bfe 	str	x30, [sp, #240]
+ a48e8a0:	d53b4209 	mrs	x9, nzcv
+ a48e8a4:	d53b440a 	mrs	x10, fpcr
+ a48e8a8:	d53b442b 	mrs	x11, fpsr
+ a48e8ac:	a90fabe9 	stp	x9, x10, [sp, #248]
+ a48e8b0:	f90087eb 	str	x11, [sp, #264]
+ a48e8b4:	ad0887e0 	stp	q0, q1, [sp, #272]
+ a48e8b8:	ad098fe2 	stp	q2, q3, [sp, #304]
+ a48e8bc:	ad0a97e4 	stp	q4, q5, [sp, #336]
+ a48e8c0:	ad0b9fe6 	stp	q6, q7, [sp, #368]
+ a48e8c4:	ad0ca7e8 	stp	q8, q9, [sp, #400]
+ a48e8c8:	ad0dafea 	stp	q10, q11, [sp, #432]
+ a48e8cc:	ad0eb7ec 	stp	q12, q13, [sp, #464]
+ a48e8d0:	ad0fbfee 	stp	q14, q15, [sp, #496]
+ a48e8d4:	ad10c7f0 	stp	q16, q17, [sp, #528]
+ a48e8d8:	ad11cff2 	stp	q18, q19, [sp, #560]
+ a48e8dc:	ad12d7f4 	stp	q20, q21, [sp, #592]
+ a48e8e0:	ad13dff6 	stp	q22, q23, [sp, #624]
+ a48e8e4:	ad14e7f8 	stp	q24, q25, [sp, #656]
+ a48e8e8:	ad15effa 	stp	q26, q27, [sp, #688]
+ a48e8ec:	ad16f7fc 	stp	q28, q29, [sp, #720]
+ a48e8f0:	ad17fffe 	stp	q30, q31, [sp, #752]
+ a48e8f4:	b94003c0 	ldr	w0, [x30]
+ a48e8f8:	f94007c1 	ldr	x1, [x30, #8]
+ a48e8fc:	910cc3e2 	add	x2, sp, #0x330
+ a48e900:	97fffe78 	bl	a48e2e0 <pf_event>
+ a48e904:	ad4887e0 	ldp	q0, q1, [sp, #272]
+ a48e908:	ad498fe2 	ldp	q2, q3, [sp, #304]
+ a48e90c:	ad4a97e4 	ldp	q4, q5, [sp, #336]
+ a48e910:	ad4b9fe6 	ldp	q6, q7, [sp, #368]
+ a48e914:	ad4ca7e8 	ldp	q8, q9, [sp, #400]
+ a48e918:	ad4dafea 	ldp	q10, q11, [sp, #432]
+ a48e91c:	ad4eb7ec 	ldp	q12, q13, [sp, #464]
+ a48e920:	ad4fbfee 	ldp	q14, q15, [sp, #496]
+ a48e924:	ad50c7f0 	ldp	q16, q17, [sp, #528]
+ a48e928:	ad51cff2 	ldp	q18, q19, [sp, #560]
+ a48e92c:	ad52d7f4 	ldp	q20, q21, [sp, #592]
+ a48e930:	ad53dff6 	ldp	q22, q23, [sp, #624]
+ a48e934:	ad54e7f8 	ldp	q24, q25, [sp, #656]
+ a48e938:	ad55effa 	ldp	q26, q27, [sp, #688]
+ a48e93c:	ad56f7fc 	ldp	q28, q29, [sp, #720]
+ a48e940:	ad57fffe 	ldp	q30, q31, [sp, #752]
+ a48e944:	a94fabe9 	ldp	x9, x10, [sp, #248]
+ a48e948:	f94087eb 	ldr	x11, [sp, #264]
+ a48e94c:	d51b4209 	msr	nzcv, x9
+ a48e950:	d51b440a 	msr	fpcr, x10
+ a48e954:	d51b442b 	msr	fpsr, x11
+ a48e958:	a94007e0 	ldp	x0, x1, [sp]
+ a48e95c:	a9410fe2 	ldp	x2, x3, [sp, #16]
+ a48e960:	a94217e4 	ldp	x4, x5, [sp, #32]
+ a48e964:	a9431fe6 	ldp	x6, x7, [sp, #48]
+ a48e968:	a94427e8 	ldp	x8, x9, [sp, #64]
+ a48e96c:	a9452fea 	ldp	x10, x11, [sp, #80]
+ a48e970:	a94637ec 	ldp	x12, x13, [sp, #96]
+ a48e974:	a9473fee 	ldp	x14, x15, [sp, #112]
+ a48e978:	a94847f0 	ldp	x16, x17, [sp, #128]
+ a48e97c:	a9494ff2 	ldp	x18, x19, [sp, #144]
+ a48e980:	a94a57f4 	ldp	x20, x21, [sp, #160]
+ a48e984:	a94b5ff6 	ldp	x22, x23, [sp, #176]
+ a48e988:	a94c67f8 	ldp	x24, x25, [sp, #192]
+ a48e98c:	a94d6ffa 	ldp	x26, x27, [sp, #208]
+ a48e990:	a94e77fc 	ldp	x28, x29, [sp, #224]
+ a48e994:	f9407bfe 	ldr	x30, [sp, #240]
+ a48e998:	910043de 	add	x30, x30, #0x10
+ a48e99c:	910c83ff 	add	sp, sp, #0x320
+ a48e9a0:	d65f03c0 	ret
+	...

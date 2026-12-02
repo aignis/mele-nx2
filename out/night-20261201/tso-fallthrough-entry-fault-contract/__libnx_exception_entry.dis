@@ -1,0 +1,151 @@
+
+/mnt/v/masseffect/me1-sw2/out/133-savedata-names-prepared/133-savedata-names-ME1-nx2.elf:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+000000000ac956c4 <__libnx_exception_entry>:
+ ac956c4:	f100003f 	cmp	x1, #0x0
+ ac956c8:	54000d80 	b.eq	ac95878 <__libnx_exception_entry_abort>  // b.none
+ ac956cc:	90003c05 	adrp	x5, b415000 <_GLOBAL_OFFSET_TABLE_+0x1a48>
+ ac956d0:	f94124a5 	ldr	x5, [x5, #584]
+ ac956d4:	f10000bf 	cmp	x5, #0x0
+ ac956d8:	54000d00 	b.eq	ac95878 <__libnx_exception_entry_abort>  // b.none
+ ac956dc:	a9bf2be9 	stp	x9, x10, [sp, #-16]!
+ ac956e0:	a9bf33eb 	stp	x11, x12, [sp, #-16]!
+ ac956e4:	a9bf3bed 	stp	x13, x14, [sp, #-16]!
+ ac956e8:	a9bf43ef 	stp	x15, x16, [sp, #-16]!
+ ac956ec:	a9bf4bf1 	stp	x17, x18, [sp, #-16]!
+ ac956f0:	a9bf53f3 	stp	x19, x20, [sp, #-16]!
+ ac956f4:	f81f0ff5 	str	x21, [sp, #-16]!
+ ac956f8:	a9bf07e0 	stp	x0, x1, [sp, #-16]!
+ ac956fc:	d10043ff 	sub	sp, sp, #0x10
+ ac95700:	910003e0 	mov	x0, sp
+ ac95704:	d2800101 	mov	x1, #0x8                   	// #8
+ ac95708:	2a1f03e2 	mov	w2, wzr
+ ac9570c:	d2800003 	mov	x3, #0x0                   	// #0
+ ac95710:	940000c0 	bl	ac95a10 <svcGetInfo>
+ ac95714:	2a0003e6 	mov	w6, w0
+ ac95718:	f84107e7 	ldr	x7, [sp], #16
+ ac9571c:	a8c107e0 	ldp	x0, x1, [sp], #16
+ ac95720:	f84107f5 	ldr	x21, [sp], #16
+ ac95724:	a8c153f3 	ldp	x19, x20, [sp], #16
+ ac95728:	a8c14bf1 	ldp	x17, x18, [sp], #16
+ ac9572c:	a8c143ef 	ldp	x15, x16, [sp], #16
+ ac95730:	a8c13bed 	ldp	x13, x14, [sp], #16
+ ac95734:	a8c133eb 	ldp	x11, x12, [sp], #16
+ ac95738:	a8c12be9 	ldp	x9, x10, [sp], #16
+ ac9573c:	350009e6 	cbnz	w6, ac95878 <__libnx_exception_entry_abort>
+ ac95740:	9001d8e6 	adrp	x6, e7b1000 <g_threadStacks+0x1900>
+ ac95744:	b94b50c5 	ldr	w5, [x6, #2896]
+ ac95748:	35000045 	cbnz	w5, ac95750 <__libnx_exception_entry_start>
+ ac9574c:	b5000967 	cbnz	x7, ac95878 <__libnx_exception_entry_abort>
+
+000000000ac95750 <__libnx_exception_entry_start>:
+ ac95750:	9001d8e2 	adrp	x2, e7b1000 <g_threadStacks+0x1900>
+ ac95754:	91204042 	add	x2, x2, #0x810
+ ac95758:	aa0203e5 	mov	x5, x2
+ ac9575c:	b8004440 	str	w0, [x2], #4
+ ac95760:	b800445f 	str	wzr, [x2], #4
+ ac95764:	b800445f 	str	wzr, [x2], #4
+ ac95768:	b800445f 	str	wzr, [x2], #4
+ ac9576c:	a9401023 	ldp	x3, x4, [x1]
+ ac95770:	f8010425 	str	x5, [x1], #16
+ ac95774:	a8811043 	stp	x3, x4, [x2], #16
+ ac95778:	a8c11023 	ldp	x3, x4, [x1], #16
+ ac9577c:	a8811043 	stp	x3, x4, [x2], #16
+ ac95780:	a8c11023 	ldp	x3, x4, [x1], #16
+ ac95784:	a8811043 	stp	x3, x4, [x2], #16
+ ac95788:	a8c11023 	ldp	x3, x4, [x1], #16
+ ac9578c:	a8811043 	stp	x3, x4, [x2], #16
+ ac95790:	f8408423 	ldr	x3, [x1], #8
+ ac95794:	f8008443 	str	x3, [x2], #8
+ ac95798:	f8008449 	str	x9, [x2], #8
+ ac9579c:	a8812c4a 	stp	x10, x11, [x2], #16
+ ac957a0:	a881344c 	stp	x12, x13, [x2], #16
+ ac957a4:	a8813c4e 	stp	x14, x15, [x2], #16
+ ac957a8:	a8814450 	stp	x16, x17, [x2], #16
+ ac957ac:	a8814c52 	stp	x18, x19, [x2], #16
+ ac957b0:	a8815454 	stp	x20, x21, [x2], #16
+ ac957b4:	a8815c56 	stp	x22, x23, [x2], #16
+ ac957b8:	a8816458 	stp	x24, x25, [x2], #16
+ ac957bc:	a8816c5a 	stp	x26, x27, [x2], #16
+ ac957c0:	f800845c 	str	x28, [x2], #8
+ ac957c4:	f800845d 	str	x29, [x2], #8
+ ac957c8:	f8408423 	ldr	x3, [x1], #8
+ ac957cc:	f8008443 	str	x3, [x2], #8
+ ac957d0:	b000cb64 	adrp	x4, c602000 <g_dump+0x40>
+ ac957d4:	910c0084 	add	x4, x4, #0x300
+ ac957d8:	b0003c05 	adrp	x5, b416000 <lift_fast_trace_left>
+ ac957dc:	f94158a5 	ldr	x5, [x5, #688]
+ ac957e0:	8b050084 	add	x4, x4, x5
+ ac957e4:	f9400023 	ldr	x3, [x1]
+ ac957e8:	f8008424 	str	x4, [x1], #8
+ ac957ec:	f8008443 	str	x3, [x2], #8
+ ac957f0:	90000004 	adrp	x4, ac95000 <heapGetFreeSize+0xc0>
+ ac957f4:	91221084 	add	x4, x4, #0x884
+ ac957f8:	f9400023 	ldr	x3, [x1]
+ ac957fc:	f8008424 	str	x4, [x1], #8
+ ac95800:	f8008443 	str	x3, [x2], #8
+ ac95804:	f800845f 	str	xzr, [x2], #8
+ ac95808:	ac810440 	stp	q0, q1, [x2], #32
+ ac9580c:	ac810c42 	stp	q2, q3, [x2], #32
+ ac95810:	ac811444 	stp	q4, q5, [x2], #32
+ ac95814:	ac811c46 	stp	q6, q7, [x2], #32
+ ac95818:	ac812448 	stp	q8, q9, [x2], #32
+ ac9581c:	ac812c4a 	stp	q10, q11, [x2], #32
+ ac95820:	ac81344c 	stp	q12, q13, [x2], #32
+ ac95824:	ac813c4e 	stp	q14, q15, [x2], #32
+ ac95828:	ac814450 	stp	q16, q17, [x2], #32
+ ac9582c:	ac814c52 	stp	q18, q19, [x2], #32
+ ac95830:	ac815454 	stp	q20, q21, [x2], #32
+ ac95834:	ac815c56 	stp	q22, q23, [x2], #32
+ ac95838:	ac816458 	stp	q24, q25, [x2], #32
+ ac9583c:	ac816c5a 	stp	q26, q27, [x2], #32
+ ac95840:	ac81745c 	stp	q28, q29, [x2], #32
+ ac95844:	ac817c5e 	stp	q30, q31, [x2], #32
+ ac95848:	b8404423 	ldr	w3, [x1], #4
+ ac9584c:	b8004443 	str	w3, [x2], #4
+ ac95850:	b8404423 	ldr	w3, [x1], #4
+ ac95854:	b8004443 	str	w3, [x2], #4
+ ac95858:	b8404423 	ldr	w3, [x1], #4
+ ac9585c:	b8004443 	str	w3, [x2], #4
+ ac95860:	b8404423 	ldr	w3, [x1], #4
+ ac95864:	b8004443 	str	w3, [x2], #4
+ ac95868:	f8408423 	ldr	x3, [x1], #8
+ ac9586c:	f8008443 	str	x3, [x2], #8
+ ac95870:	2a1f03e0 	mov	w0, wzr
+ ac95874:	14000002 	b	ac9587c <__libnx_exception_entry_end>
+
+000000000ac95878 <__libnx_exception_entry_abort>:
+ ac95878:	529f0020 	mov	w0, #0xf801                	// #63489
+
+000000000ac9587c <__libnx_exception_entry_end>:
+ ac9587c:	94000063 	bl	ac95a08 <svcReturnFromException>
+ ac95880:	14000000 	b	ac95880 <__libnx_exception_entry_end+0x4>
+
+000000000ac95884 <__libnx_exception_returnentry>:
+ ac95884:	97e0fa0f 	bl	a4d40c0 <__libnx_exception_handler>
+ ac95888:	2a1f03e0 	mov	w0, wzr
+ ac9588c:	d2800001 	mov	x1, #0x0                   	// #0
+ ac95890:	d2800002 	mov	x2, #0x0                   	// #0
+ ac95894:	97e14e53 	bl	a4e91e0 <__wrap_svcBreak>
+ ac95898:	14000000 	b	ac95898 <__libnx_exception_returnentry+0x14>
+
+000000000ac9589c <svcSetHeapSize>:
+ ac9589c:	f81f0fe0 	str	x0, [sp, #-16]!
+ ac958a0:	d4000021 	svc	#0x1
+ ac958a4:	f84107e2 	ldr	x2, [sp], #16
+ ac958a8:	f9000041 	str	x1, [x2]
+ ac958ac:	d65f03c0 	ret
+
+000000000ac958b0 <svcSetMemoryPermission>:
+ ac958b0:	d4000041 	svc	#0x2
+ ac958b4:	d65f03c0 	ret
+
+000000000ac958b8 <svcSetMemoryAttribute>:
+ ac958b8:	d4000061 	svc	#0x3
+ ac958bc:	d65f03c0 	ret
+
+000000000ac958c0 <svcMapMemory>:
+ ac958c0:	d4000081 	svc	#0x4

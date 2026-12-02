@@ -1,0 +1,204 @@
+{
+  "task": "T1884",
+  "utc": "2026-12-02T06:26:29.020504+00:00",
+  "status": "BOUNDED_ENTRY_FAULT_CONTRACT_MAPPED",
+  "global_pass": false,
+  "activation_allowed": false,
+  "scope": "Only first load4B diamond at guest0x5fc5da in code_125.o/_fn_0x5fc5d0; read-only/model, not a patch or corpus approval.",
+  "inputs": {
+    "out/133-savedata-names-prepared/133-savedata-names-ME1-nx2.elf": "3105188b5f63864de1a4ab35ffe84c190edc41bee8173031e21a6492e17404a6",
+    "out/night-20261201/tso-fallthrough-real-site.json": "29008d732d8ab0948c2ccc344e033dbe0a6ad638e28ee4a78a0e7b8801fd1670",
+    "out/night-20261201/arm64-dead-nzcv-bank/async-contract.json": "eeaafeb8f1a7b5b44cbeac9ec181b8a36d7ed885a10d4b28fa7982a1bd72838d"
+  },
+  "effective_symbols": {
+    "__libnx_exception_entry": {
+      "va": "0xac956c4",
+      "size": 0
+    },
+    "__libnx_exception_returnentry": {
+      "va": "0xac95884",
+      "size": 0
+    },
+    "__libnx_exception_handler": {
+      "va": "0xa4d40c0",
+      "size": 912
+    },
+    "lift_terminal_fault": {
+      "va": "0xa4e8880",
+      "size": 168
+    },
+    "ctx_switch": {
+      "va": "0xa4d5038",
+      "size": 0
+    },
+    "recomp_lookup_guest": {
+      "va": "0xa496a60",
+      "size": 320
+    },
+    "recomp_dispatch_rows": {
+      "va": "0xb2c8390",
+      "size": 1205120
+    },
+    "pf_bridge": {
+      "va": "0xa48e83c",
+      "size": 0
+    }
+  },
+  "entries": {
+    "dispatch_rows": [
+      {
+        "index": 25273,
+        "row_va": "0xb32af20",
+        "guest_pc": "0x5fc5d0",
+        "host_pc": "0x21fceb4"
+      }
+    ],
+    "external_direct_count": 4,
+    "absolute_data_pointer_count": 1,
+    "named_corpus_relocations": 4,
+    "labels": 184,
+    "native_call_producers": 119,
+    "contract": "Lookup loads host row+8 after exact guest key match. Only function entry is present in effective dispatch rows. Direct static transfers and all local labels follow their original operations; regenerated link must recompute them. Cache fills inherit lookup targets, not interior arbitrary PCs.",
+    "evidence": [
+      "elf-entry-scan.json",
+      "corpus-relocation-scan.json",
+      "remap-obligations.json",
+      "recomp_lookup_guest.dis"
+    ]
+  },
+  "fault": {
+    "handler": "__libnx_exception_entry -> copied __nx_exceptiondump -> __libnx_exception_returnentry -> __libnx_exception_handler",
+    "pc_consumers": [
+      "lift_terminal_fault(pc,lr,far,esr): serializes cpu_exception terminal record",
+      "handler copies832 bytes to g_dump; put_elf prints saved PC+0x110 and LR+0x100",
+      "handler query uses its own text address for reporting bounds; not guest fault recovery",
+      "libnx returnentry fallback wraps svcBreak and loops if handler returns"
+    ],
+    "outcome": "Accepted exception path exits process on normal and recursive handler branches; no fault-PC lookup, increment, load retry or resume dispatch on this path.",
+    "resume": "Ordinary OS preemption resumes current-image host context under existing platform contract, independently of terminal custom exception path. No platform kernel implementation audit.",
+    "diagnostic_obligation": "Raw host PC/LR necessarily change with layout. Keep build-specific candidate-PC -> original-operation map for diagnostic attribution; do not mask, rewrite or require raw diagnostic PC equality.",
+    "moved_loads": [
+      {
+        "operation": "ldr w25, [x28, x16]",
+        "old_pc": "0x21fcf18",
+        "candidate_pc": "0x21ffce8"
+      },
+      {
+        "operation": "ldapr w25, [x7]",
+        "old_pc": "0x21fcf28",
+        "candidate_pc": "0x21fcf1c"
+      }
+    ],
+    "libnx_redirection": "svcReturnFromException at0xac9587c exists in libnx entry: before it,0xac957f0..0xac95800 replace accepted exception-context PC with0xac95884 (__libnx_exception_returnentry), while copying original fault PC into dump. This returns into terminal handler on its exception stack, not to faulting LDR/LDAPR. Debug/rejected-entry path has separate error status and is not certified as guest fault recovery."
+  },
+  "native_resume": {
+    "producers": "BL sets x30 to call+4; function prologue saves caller LR to host stack, epilogues reload it and RET; four pf_bridge LR values point to16-byte descriptors and resume after them.",
+    "consumers": "RET; bridge advances descriptor LR; dispatcher RELEASE restores caller LR before BR/host-call; ctx_switch saves x29/x30 at+80, restores same-image saved LR and SP then RET. Guest context payload is guest registers/flags, not a serialized corpus host-PC snapshot.",
+    "obligations": "Reassemble BL continuations and descriptor groups with original operations. Same-image stacks/ThreadCtx are created after startup from the new call sites; paused helper activations keep their live continuation in that same image.",
+    "no_yield_in_selected_diamond": true,
+    "dispatcher_call": "Effective _recomp_indirect_call BLR x16 at0xa4967e4 creates continuation0xa4967e8, then reloads caller x29/x30 and RET; indirect jump uses BR after restoring caller LR.",
+    "context_detail": "ctx_switch effective save x29/x30 at0xa4d504c (+80), restore0xa4d5114 (+80), restore SP/NZCV then RET. thread-context-producers.txt corroborates zero initialization and gpr[11]=thread_start (x30), before same-image activation. Not a persistent cross-image context reader."
+  },
+  "image_lifetime": {
+    "new_image": "Supported scope: cold start of newly linked image; loader relocations/table pointers regenerated, BSS cache/context state initialized for that image.",
+    "hot_patch": "Not requested or certified; old host stacks, suspended contexts, cache payloads and debugger PCs would need translation/invalidation/quiescence. No effective consumer restoring another-image host PCs established by bounded audit; this compatibility is not a gate for cold start.",
+    "savedata": "No claim that guest save data contains host PCs; no such consumer identified in inspected paths."
+  },
+  "obligations": [
+    {
+      "id": "R1",
+      "kind": "static labels/branches/relocations",
+      "map": "184 labels and full per-operation map in remap-obligations.json; retain original operation identity"
+    },
+    {
+      "id": "R2",
+      "kind": "lookup and cache",
+      "map": "Function entry unchanged for constant-size proposal; use regenerated symbolic row and runtime cache initialized per image"
+    },
+    {
+      "id": "R3",
+      "kind": "native continuations",
+      "map": "119 CALL26 return producers (120 total relocations including one JUMP26); four profiler records+continuations stay with BL; saved same-image LR values originate from candidate sites"
+    },
+    {
+      "id": "R4",
+      "kind": "fault diagnostics",
+      "map": "Terminal only for effective handler; candidate PC maps to original load/operation for offline attribution"
+    },
+    {
+      "id": "R5",
+      "kind": "OS preemption",
+      "map": "Kernel resumes captured current-image instruction; no migration between old and new image demanded"
+    }
+  ],
+  "unknowns": [
+    "No historical source-to-object receipt for inherited inputs; T1883 bounded byte/label binding retained.",
+    "Encoded/computed pointers or library-specific context injection outside inspected lookup/return/context paths are not exhaustively disproved; no arbitrary-target resolution claim.",
+    "No emitted candidate exists, so branch/relocation/remap realization remains unverified.",
+    "No corpus-wide fault, metadata or entry approval; no runtime recovery table found in inspected effective handler path, not a proof of global absence.",
+    "New-image diagnostic raw PCs differ; semantic attribution map is delivered, no diagnostic-equivalence waiver inferred."
+  ],
+  "decision": "The two original blockers are replaced by explicit bounded producer/consumer contracts and remap obligations for a cold-start single-site proposal. Completeness of arbitrary dynamic targets and corpus-wide approval remain outside scope.",
+  "free_bytes": {
+    "/mnt/c": 286370021376,
+    "/mnt/v": 323347546112,
+    "/": 804734607360
+  },
+  "evidence": {
+    "out/night-20261201/tso-fallthrough-entry-fault-contract/lift_dispatch.c": "60a65e590e8a5d734c4e5d5a14be49e66a12f4129b835d761ddd8275a61b0d8f",
+    "out/night-20261201/tso-fallthrough-entry-fault-contract/dispatch_guest.S": "e5ac2c914e1cc691306e1a8a1e657432ea51c0d05a0888ad884ae6fe936b0e07",
+    "out/night-20261201/tso-fallthrough-entry-fault-contract/lift_dispatch_support.S": "2f8600d66973a89cf9fc162728d33f327b879b3f762887a320f26eae3c0c1959",
+    "out/night-20261201/tso-fallthrough-entry-fault-contract/gen_dispatch_table.py": "f0a539154452b118ac67132ede659daa0bed399d112dfeb638f55280b28bcc9b",
+    "out/night-20261201/tso-fallthrough-entry-fault-contract/__libnx_exception_handler.dis": "df635fc247d4df95551ccbf720fc41dfb5ae37366c83c35c249099cd5ee8ad75",
+    "out/night-20261201/tso-fallthrough-entry-fault-contract/__libnx_exception_entry.dis": "195d5deb4e74034fda1cebe0122e2d3c0a57225ea48b9cc1a823607314cf5c7d",
+    "out/night-20261201/tso-fallthrough-entry-fault-contract/__libnx_exception_returnentry.dis": "e1902a654f4b9223231aef56a42465dbe98768cbcab5433d5474756407eddddc",
+    "out/night-20261201/tso-fallthrough-entry-fault-contract/recomp_lookup_guest.dis": "c04b19ad129cc8e7afb099c5d93afd609d2639b16cec7b08f4ba17f8a43737e4",
+    "out/night-20261201/tso-fallthrough-entry-fault-contract/ctx_switch.dis": "02fc79be51699d302c530d0b5628d8f26f0e910212ab18f14b6b6300bf189068",
+    "out/night-20261201/tso-fallthrough-entry-fault-contract/_recomp_indirect_call.dis": "501464723ab262523f5c661c19720215706aa643eee5ad992e4e3076f2aa4b00",
+    "out/night-20261201/tso-fallthrough-entry-fault-contract/_recomp_indirect_jump.dis": "addaa192090d8bce933a54b12a72193a1c698cec1e086746f174026448821977",
+    "out/night-20261201/tso-fallthrough-entry-fault-contract/lift_terminal_fault.dis": "4a33523316419fb621dca83e0645ba1a1b5efd136cbf78a6fd8f0982d7573ccc",
+    "out/night-20261201/tso-fallthrough-entry-fault-contract/analyze.py": "72e8d302c79d4c477e1cbb496bc2c8990ab702e2b8dbd73637b072d64f438492",
+    "out/night-20261201/tso-fallthrough-entry-fault-contract/elf-entry-scan.json": "1575c62678a480d5d6110bf74ac7959fdd923b319ac591f8f15ca63c867ab92a",
+    "out/night-20261201/tso-fallthrough-entry-fault-contract/corpus-relocation-scan.json": "c01b9036a152db87dadcf5ff6c90488cb16687f2805681ec13d0bd9dbf942759",
+    "out/night-20261201/tso-fallthrough-entry-fault-contract/remap-obligations.json": "738c1f842f892fd3e681cf7cbb32a4b6fcbc1827ca981309c45b208b5778555a",
+    "out/night-20261201/tso-fallthrough-entry-fault-contract/pf_bridge.dis": "e2525c69cce26b7eb93c978f08b1aa465459d2364b05bba5d50e84ac77ba28a8",
+    "out/night-20261201/tso-fallthrough-entry-fault-contract/_recomp_guest_context_v2.dis": "3ebdc89b29d88387dd77ccef0973792285950f5264cc44de31cd90cf050f0a69",
+    "out/night-20261201/tso-fallthrough-entry-fault-contract/call_guest_thread.dis": "a233a7a43d25c3cbd596d47b7f51ca5fac0d6fcb082db1f0d891400decd5d4b6",
+    "out/night-20261201/tso-fallthrough-entry-fault-contract/thread-context-producers.txt": "f9a818dd1f2ca9d0371afd1efb8c7d71c8e692da1cdcfa5dc79bf52438e91a80",
+    "out/night-20261201/tso-fallthrough-entry-fault-contract/finalize_model.py": "6efba53ff7c31c4676046eca8b2d1f168e6f2df8dc906480f108946a9bf7e41f",
+    "out/night-20261201/tso-fallthrough-entry-fault-contract/loader-relocation-contract.json": "c4a7c88f040b3aecfa61cef234701e0cc4c8afa750bb3975041caf62f623361f",
+    "out/night-20261201/tso-fallthrough-entry-fault-contract/publish.py": "3d12aaeba92dc72ea68d1baf540ba9e71f461636ef25ea7b2e2298631870ffef"
+  },
+  "blocker_resolution": [
+    {
+      "original": "Fault/exception PC consumers unclassified",
+      "result": "CLASSIFIED_TERMINAL_FOR_EFFECTIVE_HANDLER",
+      "remaining": "Candidate diagnostic PC attribution must use remap; no raw-PC equality or corpus-wide exception claim"
+    },
+    {
+      "original": "Indirect/resume entries unenumerated",
+      "result": "SUPPORTED_PATHS_MAPPED_FOR_COLD_START",
+      "remaining": "No historical source/object receipt or exhaustive library computed-pointer graph; emitted candidate still unverified"
+    }
+  ],
+  "corroborating_source_bindings": {
+    "out/night-20261201/arm64-dead-nzcv-bank/async-evidence/threads.S": "e59115d451713dd50c67d8013820ec0b77b11b0e4c4a2b83f6700ac5dee7e8da",
+    "out/night-20261201/arm64-dead-nzcv-bank/async-evidence/lift_threads.c": "a1563c394545a3e59ca41f9f6797c4bf2993b7e290d30a9c6092085419e4e340",
+    "out/night-20261201/arm64-dead-nzcv-bank/async-evidence/guest_context.S": "2ebf68008d49ff67c4f748b61a13e370cee87cbdb73d81e3fd98b22c934a345c",
+    "out/night-20261201/arm64-dead-nzcv-bank/async-evidence/guest_context.h": "e169e474f36e5912a0b8cc39d838542344ade2e80fb5e92374ee5a6443894270",
+    "out/night-20261201/arm64-dead-nzcv-bank/async-evidence/crash_report.c": "d63ca3db79609843d2c6f0da0dbebaa6fb785fb8ee0b4a307a4c13b28cfb4b71",
+    "out/night-20261201/arm64-dead-nzcv-bank/async-evidence/lift_terminal_record.c": "2f8aaac946a115e8ade83fce63568fe00c7aa12da4e365117734349e8de89190"
+  },
+  "static_binding": {
+    "code_124_text_base": "0x21a7140",
+    "four_relocations_to_four_effective_calls": true
+  },
+  "validation": {
+    "remap_injective": true,
+    "all_119_return_continuations_mapped": true,
+    "four_profiler_descriptors_mapped": true,
+    "scope": "Model checks only; no bank, assembly, linking or runtime execution"
+  },
+  "final_cut_utc": "2026-12-02T06:28:48.113772+00:00",
+  "command_budget": "Fewer than20 shell batches; read-only binary/source analysis plus model/report publication. Polls do not launch analysis commands."
+}

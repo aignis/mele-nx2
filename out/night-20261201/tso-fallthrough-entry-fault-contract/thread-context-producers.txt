@@ -1,0 +1,13 @@
+531:         *(uint64_t *)(void *)(guest + tls) = tls;             /* FS:[0] TCB self pointer */
+532:         *(uint64_t *)(void *)(guest + tls + 0x70) = tls;
+533:         memset(&t->ctx, 0, sizeof t->ctx);
+534:         /* Previous owner has retired before TH_FREE. Clear the entire row
+535:          * before state_set(TH_RUNNABLE)'s release / thread_lock publication.
+545:         t->ps4_priority=700;t->ps4_affinity=UINT64_MAX;t->ps4_attr=0;
+546:         t->run_count = 0;
+547:         t->ctx.gpr[11] = (uint64_t)(uintptr_t)thread_start;
+548:         t->ctx.sp = (uint64_t)(uintptr_t)(t->host_stack + HOST_STACK_SIZE - 16);
+549:         t->ctx.gpr[8] = tls;
+550:         t->ctx.gpr[9] = (uint64_t)(uintptr_t)guest;
+551: #ifdef LIFT_HLE_OBSERVER
+552:         lift_hle_observer_reset(i);
