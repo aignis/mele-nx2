@@ -1,0 +1,70 @@
+{
+  "schema_version": "2.0",
+  "producer_kind": "compile_wrapper",
+  "producer_tool": "compile_with_receipt.py",
+  "started_utc": "2026-12-02T13:55:05.973844Z",
+  "finished_utc": "2026-12-02T13:55:06.000633Z",
+  "duration_s": 0.02683,
+  "cwd": "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-f2c060",
+  "toolchain": {
+    "compiler_path": "aarch64-linux-gnu-gcc",
+    "compiler_realpath": "/usr/bin/aarch64-linux-gnu-gcc-13",
+    "compiler_sha256": "cd90adc7801f4595267f61a5d25bd3a0c6beb2f9f1f107ab919a97a12972dc9a",
+    "compiler_version": "aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+  },
+  "command": [
+    "aarch64-linux-gnu-gcc",
+    "-g",
+    "-DLIFT_INDIRECT_CACHE",
+    "-I/mnt/v/masseffect/me1-sw2/out/t2000-thor-f1a",
+    "-c",
+    "/mnt/v/masseffect/me1-sw2/out/t2000-thor-f1a/dispatch_guest.S",
+    "-o",
+    "/tmp/me1-build/t2000/dispatch_guest.o",
+    "-MMD",
+    "-MF",
+    "/tmp/me1-build/t2000/dispatch.d"
+  ],
+  "compile_returncode": 0,
+  "sources": [
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "57a7502b14a08b89e72b9be96d5c92e7d63283e5",
+      "git_path": "runtime/bare/dispatch_guest.S",
+      "git_blob_oid": "2e2ca9338cadcd2c3ec281b59847f5f081b3d0d4",
+      "git_blob_sha256": "7d4b2f8ece852dc34f64fe0c7494b651023ffd7cb90ea6090e64cf3e974edaf3",
+      "local_path": "/mnt/v/masseffect/me1-sw2/out/t2000-thor-f1a/dispatch_guest.S",
+      "sha256_before": "7d4b2f8ece852dc34f64fe0c7494b651023ffd7cb90ea6090e64cf3e974edaf3",
+      "sha256_after": "7d4b2f8ece852dc34f64fe0c7494b651023ffd7cb90ea6090e64cf3e974edaf3"
+    }
+  ],
+  "headers": [
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "57a7502b14a08b89e72b9be96d5c92e7d63283e5",
+      "git_path": "runtime/bare/guest_context_asm.h",
+      "git_blob_oid": "e469c5ccca07bdfb360504d1d7e5c2e821ea1d5e",
+      "git_blob_sha256": "ac0861b220f1fcf1d4c60c723ed8ce542c6c8ce582270d97baaab073c3d103b4",
+      "local_path": "/mnt/v/masseffect/me1-sw2/out/t2000-thor-f1a/guest_context_asm.h",
+      "sha256_before": "ac0861b220f1fcf1d4c60c723ed8ce542c6c8ce582270d97baaab073c3d103b4",
+      "sha256_after": "ac0861b220f1fcf1d4c60c723ed8ce542c6c8ce582270d97baaab073c3d103b4"
+    }
+  ],
+  "depfile": {
+    "path": "/tmp/me1-build/t2000/dispatch.d",
+    "sha256": "8e8f2e66fe2f929c8b3e624020c892aed9aab79664e7899fed487d380c6574fa",
+    "headers_discovered": [
+      "/mnt/v/masseffect/me1-sw2/out/t2000-thor-f1a/guest_context_asm.h"
+    ]
+  },
+  "transformations": [],
+  "object": {
+    "name": "dispatch_guest.o",
+    "path": "/tmp/me1-build/t2000/dispatch_guest.o",
+    "sha256": "53128f372e2d92e24b8a95ecb5323a084fd545ecba3349a89f4167946ed50a21",
+    "size_bytes": 4904
+  },
+  "receipt_digest_sha256": "6f2539779b0189891c64507014b8d7011afe4a27f938f53be24c020c8390e2e4"
+}

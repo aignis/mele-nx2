@@ -1,0 +1,9 @@
+{
+  "utc": "2026-12-02T13:59:48.344939+00:00",
+  "pid": "20387",
+  "base": "0x737022d000",
+  "binary_sha256": "b12b3f923ab2e13c7d997a23d50fe2050a0476cd6764ca7a416105257fb21554",
+  "rc": 0,
+  "stdout": "{\"status\":\"PASS_TYPED_RESTORATION\",\"pid\":20387,\"monotonic\":225267,\"world\":\"0x2a819cb0\",\"base_package\":\"BIOA_PRO00\",\"source\":\"0x2998a1d0\",\"map_field\":1088,\"logical_map\":\"MapNOR01\",\"controller\":\"0x2f42ad20\",\"pawn\":\"0x19678530\",\"controller_pawn_offset\":1000,\"pawn_controller_offset\":1056,\"location_offset\":272,\"rotation_offset\":284,\"source_transform_offset\":1280,\"transform_hex\":\"0058a2c56b002746d8ed0cc7000000000040000000000000\",\"property_metadata_checked\":true}\n",
+  "stderr": ""
+}
