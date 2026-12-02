@@ -1,6 +1,6 @@
 from pathlib import Path
 import subprocess,json,hashlib,sys
-W=Path('/mnt/v/masseffect/wt-e1-native-compose');O=Path('/mnt/v/masseffect/me1-sw2/out/t1948-world-witness');T=Path('/tmp/me1-build/t1948');O.mkdir(exist_ok=True);T.mkdir(parents=True,exist_ok=True)
+W=Path('/mnt/v/masseffect/wt-e1-native-compose');O=Path('/mnt/v/masseffect/me1-sw2/out/t1948-thor-console-load');T=Path('/tmp/me1-build/t1948');O.mkdir(exist_ok=True);T.mkdir(parents=True,exist_ok=True)
 C=sys.argv[1];checks=[]
 for n in ['test.c','witness.h','decode.h']:
  p=W/'scripts/t1948'/n;b=subprocess.check_output(['git','-C','/mnt/v/masseffect/me1-sw2','show',C+':scripts/t1948/'+n]);assert b==p.read_bytes();checks.append(dict(path='scripts/t1948/'+n,sha256=hashlib.sha256(b).hexdigest()))

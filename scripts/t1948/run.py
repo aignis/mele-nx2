@@ -1,7 +1,7 @@
 """One bounded console-save working-copy attempt; CROSS only, no dialog response."""
 from pathlib import Path
 import json,hashlib,subprocess,shlex,time,datetime,uuid,shutil
-R=Path('V:/masseffect/me1-sw2');O=R/'out/t1948-world-witness';adb='C:/Users/halco/AppData/Local/Android/Sdk/platform-tools/adb.exe';serial='ff1a3e43'
+R=Path('V:/masseffect/me1-sw2');O=R/'out/t1948-thor-console-load';adb='C:/Users/halco/AppData/Local/Android/Sdk/platform-tools/adb.exe';serial='ff1a3e43'
 DEADLINE=datetime.datetime(2026,12,2,11,10,tzinfo=datetime.timezone.utc).timestamp()
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def remaining():return int(DEADLINE-time.time())
