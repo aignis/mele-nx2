@@ -1,7 +1,7 @@
 """Validate the explicit 465+1 inventory, then regenerate with committed sources."""
 from pathlib import Path
 import hashlib,json,subprocess,datetime,shutil
-R=Path('V:/masseffect/me1-sw2');O=R/'out/t2249-f3-resume';G=Path('C:/src/PS4Recomp-e1-native-compose')
+R=Path('V:/masseffect/me1-sw2');O=R/'out/t2249-f3-abi2';G=Path('C:/src/PS4Recomp-e1-native-compose')
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 def save(p,x):p.write_text(json.dumps(x,indent=2)+'\n')
 def git(*args):return subprocess.check_output(['git','-C',str(G),*args])

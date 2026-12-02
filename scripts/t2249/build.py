@@ -1,7 +1,7 @@
 """Fresh-only 465 numbered chunks plus synthetic source; no object fallback."""
 from pathlib import Path
 import hashlib,json,subprocess,concurrent.futures,shutil,sys,datetime,os,re
-W=Path(__file__).resolve().parents[2];R=Path('/mnt/v/masseffect/me1-sw2');O=R/'out/t2249-f3-resume';B=Path('/tmp/me1-build/t2249-fresh');C=Path('/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc')
+W=Path(__file__).resolve().parents[2];R=Path('/mnt/v/masseffect/me1-sw2');O=R/'out/t2249-f3-abi2';B=Path('/tmp/me1-build/t2249-fresh-abi2');C=Path('/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc')
 os.environ.update(GIT_DIR='/mnt/v/masseffect/me1-sw2/.git/worktrees/wt-e1-plan-runtime',GIT_COMMON_DIR='/mnt/v/masseffect/me1-sw2/.git',GIT_WORK_TREE=str(W))
 sys.path.insert(0,str(W/'scripts/t1987'));from compile_with_receipt import compile_with_receipt
 sys.path.insert(0,str(W/'scripts'));from cpu_abi import require
