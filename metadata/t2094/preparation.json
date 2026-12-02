@@ -1,7 +1,7 @@
 {
   "task": "T2094",
   "status": "PREPARED_NOT_COMPILED",
-  "integration_base": "13cfdc03cbdf06317dc058e309d22104c0e6f8f0",
+  "integration_base": "f8ddbb69801f1eda2671645680f40a80e0212356",
   "awaiting": "E3/T2093 accepted delta; integrate before freezing source snapshot",
   "base_package": "metadata/t2068/package.json",
   "base_recipe": "metadata/t2068/recipe.json",
@@ -308,6 +308,7 @@
       "depfile_sha256": "9be70aa2fd6bcd43d1728369f00159115949066ed66f33f4fd55675d12f7abde",
       "command": [
         "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-g++",
+        "-I/mnt/v/masseffect/me1-sw2/out/t2096-liverpool-include/include",
         "-I/mnt/v/masseffect/me1-sw2/out/t2068-f2/source/header-overlay",
         "-I/mnt/v/masseffect/me1-sw2/out/t2068-f2/source/header-overlay",
         "-I/mnt/v/masseffect/me1-sw2/out/t2068-f2/source/renderer/base133/layers/09",
@@ -439,8 +440,9 @@
       ],
       "source": "/mnt/v/masseffect/me1-sw2/out/t2068-f2/source/renderer/base133/layers/09/liverpool.cpp",
       "object": "/tmp/me1-build/t2068/objects/src__video_core__amdgpu__liverpool.cpp.o",
-      "effective_header": "/home/icasula/e2-t72-all-in-one/out/t72/library/tree/t8_dirty_scanner.h",
-      "needs_include_precedence_fix": true
+      "effective_header": "/mnt/v/masseffect/me1-sw2/out/t2096-liverpool-include/include/t8_dirty_scanner.h",
+      "needs_include_precedence_fix": false,
+      "dependency_verification": "metadata/t2096/preprocess.json"
     },
     {
       "unit": "src__video_core__buffer_cache__buffer_cache.cpp.o",
@@ -1565,7 +1567,7 @@
     ]
   },
   "required_adaptations": [
-    "Liverpool depfile currently resolves /home/icasula/e2-t72-all-in-one/out/t72/library/tree/t8_dirty_scanner.h (same SHA256 as accumulated header today). Force accumulated layers/01 header precedence for Liverpool before rebuilding and verify new depfile; unchanged recipe would miss 2.4 there.",
+    "Liverpool include precedence verified by T2096. Re-export accepted integration commit header into the dedicated include overlay after T2093 integration; update the overlay path in the captured command and reverify depfile before compilation.",
     "Freeze accepted integration commit with Git blob/header receipts. Rebase source/output/depfile paths in six captured commands; preserve T2068 overlay precedence and all accumulated 2.1/2.2/#5240 sources.",
     "Do not run hardcoded T2068 prepare/build/package unchanged: they overwrite the conserved package and package.py starts from F1. Parameterize the existing recipe/driver; replace six members in the T2068 accumulated library, verify all other members by hash. Keep the separately packaged lift_videocore_bridge.o.",
     "Reuse T2033 clean Switch link command/env with T2068 runtime bridge and updated accumulated library substitutions; assign fresh final output/map paths. Preserve existing stubs unless the accepted delta requires otherwise. No partial NRO now.",
