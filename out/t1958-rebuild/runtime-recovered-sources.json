@@ -1,0 +1,54 @@
+{
+  "task": "T1958",
+  "files": [
+    {
+      "object": "bare_guest_call.o",
+      "source": "/home/icasula/e2-t1214-profiler/out/t1214/overlay/guest_call.S",
+      "sha256": "fd87ac2ba340f07aedf8913771b5873fd104c67c669554f8433a7ef2150ee445",
+      "bytes": 2262,
+      "candidate_path": "runtime/bare/guest_call.S",
+      "selection_basis": "DWARF original compilation-unit path; frozen source content, pending object comparison"
+    },
+    {
+      "object": "lift_perf.o",
+      "source": "/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_perf.c",
+      "sha256": "dcd5086ea80fc6256b8ddcd69926938586d60afbc8cc8ad49b7869e5c9ee198a",
+      "bytes": 3283,
+      "candidate_path": "runtime/switch/source/lift_perf.c",
+      "selection_basis": "DWARF original compilation-unit path; frozen source content, pending object comparison"
+    },
+    {
+      "object": "lift_overlay.o",
+      "source": "/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_overlay.c",
+      "sha256": "5750f3b5ed8adb0d0bad38cfdbf27f04da0ac9086b651ebc7045a63f58721580",
+      "bytes": 23280,
+      "candidate_path": "runtime/switch/source/lift_overlay.c",
+      "selection_basis": "DWARF original compilation-unit path; frozen source content, pending object comparison"
+    },
+    {
+      "object": "guest_context.o",
+      "source": "/home/icasula/e2-t1214-profiler/out/t1214/overlay/guest_context.c",
+      "sha256": "c4e3ef320962f435fc2cfbeada3fdf5f78c0d874c32a2baabf49342867713c8c",
+      "bytes": 1160,
+      "candidate_path": "runtime/bare/guest_context.c",
+      "selection_basis": "DWARF original compilation-unit path; frozen source content, pending object comparison"
+    },
+    {
+      "object": "lift_videocore_bridge.o",
+      "source": "/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_videocore_bridge.c",
+      "sha256": "740e9ea4440958d3cf3b8fb0fbbd160d75101d766629426882f4f999cdaa1f04",
+      "bytes": 7975,
+      "candidate_path": "runtime/switch/source/lift_videocore_bridge.c",
+      "selection_basis": "DWARF original compilation-unit path; frozen source content, pending object comparison"
+    },
+    {
+      "object": "sw_libc_shims.o",
+      "source": "/home/icasula/e2-t1476-compose125/runtime/switch/source/sw_libc_shims125.c",
+      "sha256": "ea1336064d3c4599c9d439f1a2c5ec137f0e7e2c5842a328f65c403c4b21e58f",
+      "bytes": 184108,
+      "candidate_path": "runtime/switch/source/sw_libc_shims125.c",
+      "selection_basis": "DWARF original compilation-unit path; frozen source content, pending object comparison"
+    }
+  ],
+  "note": "Source path provenance is not binary equivalence; unit comparison follows."
+}

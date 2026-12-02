@@ -235,5 +235,29 @@
       "/mnt/v/masseffect/me1-sw2/out/126-savedata-stat/objects/psf.o"
     ]
   ],
-  "note": "Historical commands reference retained out/ artifacts and original paths; not a new build entrypoint. No compilation or binary-equivalence claim."
+  "note": "Historical commands reference retained out/ artifacts and original paths; not a new build entrypoint. No compilation or binary-equivalence claim.",
+  "unit_comparison_overrides": {
+    "lift_nro_io.o": {
+      "LIFT_NAME": "72-all-in-one-ME1",
+      "reason": "historical object contains this fallback filename"
+    },
+    "runtime_lift.o": {
+      "LIFT_NAME": "72-all-in-one-ME1",
+      "reason": "historical object contains this fallback filename"
+    },
+    "lift_log_paths.o": {
+      "extra_flags": [
+        "-fdata-sections"
+      ],
+      "reason": "historical object splits data/BSS/TLS sections"
+    },
+    "psf.o": {
+      "macro_prefix_map": "candidate source path -> historical compilation path",
+      "reason": "preserve historical __FILE__ string; original bytes remain separately compared"
+    },
+    "sw_libc_shims.o": {
+      "source": "runtime/switch/source/sw_libc_shims125.c",
+      "reason": "effective pre-generated provider shim recorded by DWARF; default generator lacks provider delta"
+    }
+  }
 }

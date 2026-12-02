@@ -1,3 +1,4 @@
+#include "profiler.h"
 // SPDX-License-Identifier: GPL-2.0-or-later
 #include "guest_context.h"
 #if __STDC_HOSTED__
@@ -16,9 +17,10 @@ LiftGuestContext *lift_guest_context_current(void) {
     return lift_host_active_context_v2 ? lift_host_active_context_v2 : &lift_host_main_context_v2;
 }
 void lift_guest_context_activate(LiftGuestContext *context) {
+    pf_activate(context,(uintptr_t)&lift_host_active_context_v2);
     lift_host_active_context_v2=context;
 }
-void lift_guest_context_reset(LiftGuestContext *context) {
+void lift_guest_context_reset(LiftGuestContext *context) { pf_reset(context);
     for(size_t i=0;i<sizeof(*context);i++)((unsigned char*)context)[i]=0;
     context->fpu_cw=0x37f;context->mxcsr=0x1f80;context->arm_nzcv=0x20000000u;
 }

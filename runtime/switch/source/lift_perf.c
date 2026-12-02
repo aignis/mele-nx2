@@ -1,5 +1,4 @@
 #include "lift_diag.h"
-#include "lift_instrumentation.h"
 #include "lift_overlay.h"
 #include <switch.h>
 #include <stdio.h>
@@ -7,7 +6,6 @@
 
 static unsigned g_clk[3], g_clk_rc = 0xffffffffu;
 static void sample_clocks(void) {
- const uint64_t token=lift_instrumentation_token();if(token&1)return;
  const PcvModuleId ids[3]={PcvModuleId_CpuBus,PcvModuleId_GPU,PcvModuleId_EMC};
  const PcvModule modules[3]={PcvModule_CpuBus,PcvModule_GPU,PcvModule_EMC};
  u32 hz[3]={0}; Result errors[3]={0}, clkrst_errors[3]={0}; Result ci=clkrstInitialize(), pi=0;
@@ -19,7 +17,6 @@ static void sample_clocks(void) {
  if(R_FAILED(errors[0])||R_FAILED(errors[1])||R_FAILED(errors[2])) {
   pi=pcvInitialize(); if(R_SUCCEEDED(pi)) {for(unsigned i=0;i<3;i++)if(R_FAILED(errors[i]))errors[i]=pcvGetClockRate(modules[i],&hz[i]); pcvExit();} else for(unsigned i=0;i<3;i++)if(R_FAILED(errors[i]))errors[i]=pi;
  }
- if(!lift_instrumentation_current(token)){if(R_FAILED(errors[0])||R_FAILED(errors[1])||R_FAILED(errors[2]))lift_overlay_log("LIFT_PERF CLOCK_ERROR discarded_generation=%llu cpu_rc=0x%x gpu_rc=0x%x emc_rc=0x%x",(unsigned long long)(token>>1),(unsigned)errors[0],(unsigned)errors[1],(unsigned)errors[2]);return;}
  Result result=0;for(unsigned i=0;i<3;i++){if(R_FAILED(errors[i])) {hz[i]=0; if(!result)result=errors[i];}__atomic_store_n(&g_clk[i],hz[i]/1000000u,__ATOMIC_RELAXED);}
  __atomic_store_n(&g_clk_rc,(unsigned)result,__ATOMIC_RELEASE);
  lift_overlay_log("LIFT_PERF CLOCK clkrst_init_rc=0x%x pcv_init_rc=0x%x clkrst_cpu_rc=0x%x clkrst_gpu_rc=0x%x clkrst_emc_rc=0x%x cpu_rc=0x%x gpu_rc=0x%x emc_rc=0x%x cpu_mhz=%u gpu_mhz=%u emc_mhz=%u",(unsigned)ci,(unsigned)pi,(unsigned)clkrst_errors[0],(unsigned)clkrst_errors[1],(unsigned)clkrst_errors[2],(unsigned)errors[0],(unsigned)errors[1],(unsigned)errors[2],hz[0]/1000000u,hz[1]/1000000u,hz[2]/1000000u);
@@ -34,10 +31,9 @@ void lift_perf_boost_start(void) {
 }
 void lift_perf_note_open(const char *path) { (void)path; }
 void lift_perf_overlay_tick(void) {
- static uint64_t last_clock,last_check,generation=UINT64_MAX; static int attempted=-1,active=-1;
+ static uint64_t last_clock,last_check; static int attempted=-1,active=-1;
  uint64_t now=armTicksToNs(armGetSystemTick());
- const uint64_t token=lift_instrumentation_token();if(token!=generation){generation=token;last_clock=0;}
- if(lift_instrumentation_full() && (!last_clock || now-last_clock>=5000000000ull)) {sample_clocks();last_clock=now;}
+ if(!last_clock || now-last_clock>=5000000000ull) {sample_clocks();last_clock=now;}
  if(last_check && now-last_check<100000000ull)return;
  last_check=now;
  unsigned mode=lift_overlay_apm_mode();if((int)mode==attempted)return;
