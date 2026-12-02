@@ -1,0 +1,120 @@
+{
+  "utc": "2026-12-02T11:36:42.004538+00:00",
+  "all_verified": true,
+  "files": [
+    {
+      "local": "V:\\masseffect\\me1-sw2\\out\\t1964-thor-console-load\\device\\savedata-after\\268435457\\M1.John00@01\\John00_01.ps4sav",
+      "remote": "/data/local/tmp/me1-t1943-b58b2197e8a44180a8c148610480d0a6/savedata/268435457/M1.John00@01/John00_01.ps4sav",
+      "bytes": 1054,
+      "sha256": "76b321fd6b0f62715378041982ad5d2541505733a1721e94fb6faedc8d295e99"
+    },
+    {
+      "local": "V:\\masseffect\\me1-sw2\\out\\t1964-thor-console-load\\device\\savedata-after\\268435457\\M1.Launcher@Profile\\Launcher_Profile",
+      "remote": "/data/local/tmp/me1-t1943-b58b2197e8a44180a8c148610480d0a6/savedata/268435457/M1.Launcher@Profile/Launcher_Profile",
+      "bytes": 122,
+      "sha256": "102f24ff08ebf0eb3c00d567a12bbfd12fcc3b262b1f32a2b71fdee6a696226b"
+    },
+    {
+      "local": "V:\\masseffect\\me1-sw2\\out\\t1964-thor-console-load\\device\\savedata-after\\268435457\\M1.John00@AutoSave\\John00_AutoSave.ps4sav",
+      "remote": "/data/local/tmp/me1-t1943-b58b2197e8a44180a8c148610480d0a6/savedata/268435457/M1.John00@AutoSave/John00_AutoSave.ps4sav",
+      "bytes": 1051,
+      "sha256": "c99c2468c62a076152210fc7b5fbb77a34dbb32333c66e67438ad15a16f6cb81"
+    },
+    {
+      "local": "V:\\masseffect\\me1-sw2\\out\\t1964-thor-console-load\\device\\savedata-after\\268435457\\METR.TrilogyGamerProfile\\TrilogyGamerProfile",
+      "remote": "/data/local/tmp/me1-t1943-b58b2197e8a44180a8c148610480d0a6/savedata/268435457/METR.TrilogyGamerProfile/TrilogyGamerProfile",
+      "bytes": 129,
+      "sha256": "c4616b4b1c811cea473e68fb9dd29b4bdb020cf2f813df29aa509780538e1af6"
+    },
+    {
+      "local": "V:\\masseffect\\me1-sw2\\out\\t1964-thor-console-load\\device\\savedata-after\\268435457\\M1.GamerProfile\\GamerProfile.ps4sav",
+      "remote": "/data/local/tmp/me1-t1943-b58b2197e8a44180a8c148610480d0a6/savedata/268435457/M1.GamerProfile/GamerProfile.ps4sav",
+      "bytes": 2629,
+      "sha256": "a41d0a512fcd33b9f5a80a3b7bdce3a203566047f61852ae3c9cf3df0f9d3a5e"
+    },
+    {
+      "local": "V:\\masseffect\\me1-sw2\\out\\t1964-thor-console-load\\device\\savedata-after\\268435457\\M1.GamerProfile\\sce_sys\\param.sfo",
+      "remote": "/data/local/tmp/me1-t1943-b58b2197e8a44180a8c148610480d0a6/savedata/268435457/M1.GamerProfile/sce_sys/param.sfo",
+      "bytes": 1596,
+      "sha256": "63e72734a9abeb614eedb2f56d1b079cd57785f89f113f3440c483896c6e8162"
+    },
+    {
+      "local": "V:\\masseffect\\me1-sw2\\out\\t1964-thor-console-load\\device\\savedata-after\\268435457\\M1.GamerProfile\\sce_sys\\icon0.png",
+      "remote": "/data/local/tmp/me1-t1943-b58b2197e8a44180a8c148610480d0a6/savedata/268435457/M1.GamerProfile/sce_sys/icon0.png",
+      "bytes": 52866,
+      "sha256": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa"
+    },
+    {
+      "local": "V:\\masseffect\\me1-sw2\\out\\t1964-thor-console-load\\device\\savedata-after\\268435457\\METR.TrilogyGamerProfile\\sce_sys\\param.sfo",
+      "remote": "/data/local/tmp/me1-t1943-b58b2197e8a44180a8c148610480d0a6/savedata/268435457/METR.TrilogyGamerProfile/sce_sys/param.sfo",
+      "bytes": 1596,
+      "sha256": "d220f5d3e51d840dc21e725a92493ae1cc640779cdeea464c36b8fc12afd91f6"
+    },
+    {
+      "local": "V:\\masseffect\\me1-sw2\\out\\t1964-thor-console-load\\device\\savedata-after\\268435457\\METR.TrilogyGamerProfile\\sce_sys\\icon0.png",
+      "remote": "/data/local/tmp/me1-t1943-b58b2197e8a44180a8c148610480d0a6/savedata/268435457/METR.TrilogyGamerProfile/sce_sys/icon0.png",
+      "bytes": 52866,
+      "sha256": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa"
+    },
+    {
+      "local": "V:\\masseffect\\me1-sw2\\out\\t1964-thor-console-load\\device\\savedata-after\\268435457\\M1.John00@AutoSave\\sce_sys\\param.sfo",
+      "remote": "/data/local/tmp/me1-t1943-b58b2197e8a44180a8c148610480d0a6/savedata/268435457/M1.John00@AutoSave/sce_sys/param.sfo",
+      "bytes": 1596,
+      "sha256": "1f5181e66d64e396b9dea32ecc7bb5f764e530d412ea5ed08fa869c4d5dbdff6"
+    },
+    {
+      "local": "V:\\masseffect\\me1-sw2\\out\\t1964-thor-console-load\\device\\savedata-after\\268435457\\M1.John00@AutoSave\\sce_sys\\icon0.png",
+      "remote": "/data/local/tmp/me1-t1943-b58b2197e8a44180a8c148610480d0a6/savedata/268435457/M1.John00@AutoSave/sce_sys/icon0.png",
+      "bytes": 52866,
+      "sha256": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa"
+    },
+    {
+      "local": "V:\\masseffect\\me1-sw2\\out\\t1964-thor-console-load\\device\\savedata-after\\268435457\\M1.Launcher@Profile\\sce_sys\\param.sfo",
+      "remote": "/data/local/tmp/me1-t1943-b58b2197e8a44180a8c148610480d0a6/savedata/268435457/M1.Launcher@Profile/sce_sys/param.sfo",
+      "bytes": 1596,
+      "sha256": "3d6c372b68ca86c99c157410d33d13b76fa209a440847a1bac05e38889df8f7d"
+    },
+    {
+      "local": "V:\\masseffect\\me1-sw2\\out\\t1964-thor-console-load\\device\\savedata-after\\268435457\\M1.Launcher@Profile\\sce_sys\\icon0.png",
+      "remote": "/data/local/tmp/me1-t1943-b58b2197e8a44180a8c148610480d0a6/savedata/268435457/M1.Launcher@Profile/sce_sys/icon0.png",
+      "bytes": 52866,
+      "sha256": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa"
+    },
+    {
+      "local": "V:\\masseffect\\me1-sw2\\out\\t1964-thor-console-load\\device\\savedata-after\\268435457\\M1.John00@01\\sce_sys\\param.sfo",
+      "remote": "/data/local/tmp/me1-t1943-b58b2197e8a44180a8c148610480d0a6/savedata/268435457/M1.John00@01/sce_sys/param.sfo",
+      "bytes": 1596,
+      "sha256": "83463e7aed39152b9fa67b34196897d7f3599c408346125281b2d09e06eba2fd"
+    },
+    {
+      "local": "V:\\masseffect\\me1-sw2\\out\\t1964-thor-console-load\\device\\savedata-after\\268435457\\M1.John00@01\\sce_sys\\icon0.png",
+      "remote": "/data/local/tmp/me1-t1943-b58b2197e8a44180a8c148610480d0a6/savedata/268435457/M1.John00@01/sce_sys/icon0.png",
+      "bytes": 52866,
+      "sha256": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa"
+    },
+    {
+      "local": "V:\\masseffect\\me1-sw2\\out\\t1964-thor-console-load\\device\\startup.log.gz",
+      "remote": "/data/local/tmp/me1-t1943-b58b2197e8a44180a8c148610480d0a6/startup.log.gz",
+      "bytes": 11934634,
+      "sha256": "7150f82c9aa7481252aa03dbae883bb58b2e03e1189e714fd85a3a2f60e7c823"
+    },
+    {
+      "local": "V:\\masseffect\\me1-sw2\\out\\t1964-thor-console-load\\device\\trap-guard.jsonl",
+      "remote": "/data/local/tmp/me1-t1943-b58b2197e8a44180a8c148610480d0a6/trap-guard.jsonl",
+      "bytes": 1133,
+      "sha256": "fe0220b00694e4213b48e4dd3f78d3bd6a68b04844ef5038a5baa28cbf181a89"
+    },
+    {
+      "local": "V:\\masseffect\\me1-sw2\\out\\t1964-thor-console-load\\device\\application-witness.jsonl",
+      "remote": "/data/local/tmp/me1-t1943-b58b2197e8a44180a8c148610480d0a6/application-witness.jsonl",
+      "bytes": 175920,
+      "sha256": "e6b7538725f0b6c55b156832cd4fee873714a9a2e65c9ea15aaf7a670ac9b614"
+    },
+    {
+      "local": "V:\\masseffect\\me1-sw2\\out\\t1964-thor-console-load\\device\\world-witness.jsonl",
+      "remote": "/data/local/tmp/me1-t1943-b58b2197e8a44180a8c148610480d0a6/world-witness.jsonl",
+      "bytes": 651,
+      "sha256": "eb5e8056f73d237afb93d51d1b9fb71bf39efe6412702b7173e9c290a0bb272f"
+    }
+  ]
+}

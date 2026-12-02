@@ -1,0 +1,70 @@
+{
+  "schema_version": "2.0",
+  "producer_kind": "compile_wrapper",
+  "producer_tool": "compile_with_receipt.py",
+  "started_utc": "2026-12-02T11:33:26.959345Z",
+  "finished_utc": "2026-12-02T11:33:27.203117Z",
+  "duration_s": 0.243801,
+  "cwd": "/mnt/v/masseffect/me1-sw2",
+  "toolchain": {
+    "compiler_path": "aarch64-linux-gnu-gcc",
+    "compiler_realpath": "/usr/bin/aarch64-linux-gnu-gcc-13",
+    "compiler_sha256": "cd90adc7801f4595267f61a5d25bd3a0c6beb2f9f1f107ab919a97a12972dc9a",
+    "compiler_version": "aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+  },
+  "command": [
+    "aarch64-linux-gnu-gcc",
+    "-pthread",
+    "-O2",
+    "-g",
+    "-c",
+    "/mnt/v/masseffect/wt-e1-native-compose/scripts/t1964/task_probe.c",
+    "-o",
+    "/tmp/me1-build/t1964/task_probe.o",
+    "-ffixed-x26",
+    "-ffixed-x28",
+    "-MMD",
+    "-MF",
+    "/tmp/me1-build/t1964/task_probe.d"
+  ],
+  "compile_returncode": 0,
+  "sources": [
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "903c22861d105f3fd6cbbc85b6379e2b84d01af3",
+      "git_path": "scripts/t1964/task_probe.c",
+      "git_blob_oid": "4ea0d49332faa13dfbc2cfe5252cc59b80aab477",
+      "git_blob_sha256": "6bdd3ad899ea760200ab52d7b07371a50959d3b3abc717b42896c79cc8847327",
+      "local_path": "/mnt/v/masseffect/wt-e1-native-compose/scripts/t1964/task_probe.c",
+      "sha256_before": "6bdd3ad899ea760200ab52d7b07371a50959d3b3abc717b42896c79cc8847327",
+      "sha256_after": "6bdd3ad899ea760200ab52d7b07371a50959d3b3abc717b42896c79cc8847327"
+    }
+  ],
+  "headers": [
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "903c22861d105f3fd6cbbc85b6379e2b84d01af3",
+      "git_path": "scripts/t1964/heap_abi.h",
+      "git_blob_oid": "611b85e84a2f5f113a2ff5b3b005bd4741a6dbd0",
+      "git_blob_sha256": "4cd8845632404fa7a7b6cc4a4c488b1a9c73bbdd58ec4e3da837af471fd2e02c",
+      "local_path": "/mnt/v/masseffect/wt-e1-native-compose/scripts/t1964/heap_abi.h",
+      "sha256_before": "4cd8845632404fa7a7b6cc4a4c488b1a9c73bbdd58ec4e3da837af471fd2e02c",
+      "sha256_after": "4cd8845632404fa7a7b6cc4a4c488b1a9c73bbdd58ec4e3da837af471fd2e02c"
+    }
+  ],
+  "depfile": {
+    "path": "/tmp/me1-build/t1964/task_probe.d",
+    "sha256": "5fea0a88fcd10f36872003cbcc160f966510dc59aad83e2400b9600d023d5327",
+    "headers_discovered": []
+  },
+  "transformations": [],
+  "object": {
+    "name": "task_probe.o",
+    "path": "/tmp/me1-build/t1964/task_probe.o",
+    "sha256": "062fa5f7bc3b0126fada7a1179ea07ed2a093ddf84632ff427e1e731573c966d",
+    "size_bytes": 76680
+  },
+  "receipt_digest_sha256": "369a3e701cd7bb359217f29722393b26932f4e7c32dd990e15fcc38dd0317e18"
+}
