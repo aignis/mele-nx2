@@ -1,0 +1,16 @@
+{
+  "task": "T1870",
+  "interface": "indirect-cache-two-way-compose-v1",
+  "status": "HEADER_PREPARING_SOA_PILOT",
+  "objects_ready": false,
+  "global_pass": false,
+  "parent": "out/night-20261201/I07-hit-prologue/verification.json",
+  "parent_source": "out/night-20261201/indirect-hit-prologue/candidate.S",
+  "parent_source_sha256": "de4740df1c5bf644831d4317d33fdf4c0977d18d5e555dd740cfa418c72b56f1",
+  "activation": "LIFT_INDIRECT_TWO_WAY default0, build-only; active only packed=1, HIT_PROLOGUE=1, STATS undefined; otherwise exact I07 path",
+  "layout": "SoA primary[2048] then secondary[2048], 32768 bytes, alignment64; primary same13 lookup instructions, mask2047 only; secondary out-of-line recomputes index",
+  "allowed_substitution": "bare_dispatch_guest.o only; NOT COMPOSED",
+  "scope": "Isolated objects/ABI banks only. No link, NRO, FTP or SD; preserve I06/I07 binaries",
+  "gain": "UNKNOWN pending physical comparison",
+  "utc": "2026-12-02T04:52:17.797155+00:00"
+}
