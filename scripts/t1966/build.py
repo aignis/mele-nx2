@@ -1,10 +1,12 @@
+import os
 """Expanded Thor-only layout over T1964; corpus, savedata and guards retained."""
 from pathlib import Path
 import sys,json,hashlib,subprocess,shutil,importlib.util,collections
-R=Path('/mnt/v/masseffect/me1-sw2');W=Path('/mnt/v/masseffect/wt-e1-native-compose');O=R/'out/t1966-thor-1g-continuation';T=Path('/tmp/me1-build/t1966');C=subprocess.check_output(['git','-C',str(R),'rev-parse',sys.argv[1]],text=True).strip()
+R=Path('/mnt/v/masseffect/me1-sw2');W=Path('/mnt/v/masseffect/wt-e1-native-compose');O=R/'out'/os.environ.get('T1966_PACKAGE','t1966-thor-1g-continuation');T=Path('/tmp/me1-build/t1966');C=subprocess.check_output(['git','-C',str(R),'rev-parse',sys.argv[1]],text=True).strip()
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 assert shutil.disk_usage('/mnt/c').free>40e9 and shutil.disk_usage('/mnt/v').free>40e9
 T.mkdir(parents=True,exist_ok=True);O.mkdir(exist_ok=True)
+assert not (O/'game-attempt.launched').exists(), 'preserve completed/ongoing attempt; select a fresh T1966_PACKAGE'
 base=R/'out/t1964-thor-console-load/manifest.json';m=json.loads(base.read_text());cmd=m['link_command'][:]
 expected={x['path']:x['sha256'] for x in m['retained_inputs']+m['new_objects']};expected[m['savedata_archive']['path']]=m['savedata_archive']['sha256'];retained=[]
 for p in cmd:

@@ -1,7 +1,8 @@
+import os
 """One bounded console-save working-copy attempt; CROSS only, no dialog response."""
 from pathlib import Path
 import json,hashlib,subprocess,shlex,time,datetime,uuid,shutil
-R=Path('V:/masseffect/me1-sw2');O=R/'out/t1966-thor-1g-continuation';adb='C:/Users/halco/AppData/Local/Android/Sdk/platform-tools/adb.exe';serial='ff1a3e43'
+R=Path('V:/masseffect/me1-sw2');O=R/'out'/os.environ.get('T1966_PACKAGE','t1966-thor-1g-continuation');adb='C:/Users/halco/AppData/Local/Android/Sdk/platform-tools/adb.exe';serial='ff1a3e43'
 DEADLINE=datetime.datetime(2026,12,2,11,10,tzinfo=datetime.timezone.utc).timestamp()
 def sha(p):
  h=hashlib.sha256()
@@ -32,12 +33,12 @@ for name in ['world-witness.jsonl','application-witness.jsonl','trap-guard.jsonl
  if shell('test -f '+remote+'/'+name+' && echo yes || echo no')=='yes':call(['pull',remote+'/'+name,str(d/name)])
  else:(d/name).write_text('')
 call(['pull',remote+'/savedata',str(d/'savedata-after')]);verify_local()
-prefixes=('T1935_FATAL','HOST_BLOCK_FAULT','T1943_ENUM','T1943_SAVE_ENUM','T1943_HLE sceSaveData','T1943_FILE','PAD_SCRIPT','T1943_PAD_BUFFER','T1948_','T1964_','T1964_HEAP','T1957_')
+prefixes=('T1935_FATAL','HOST_BLOCK_FAULT','T1943_ENUM','T1943_SAVE_ENUM','T1943_HLE sceSaveData','T1943_FILE','PAD_SCRIPT','T1943_PAD_BUFFER','T1948_','T1964_','T1964_HEAP','T1957_','T1966_')
 import gzip
 with gzip.open(d/'startup.log.gz','rt',encoding='utf-8',errors='replace') as f:lines=[x.rstrip('\n') for x in f if x.startswith(prefixes)]
 assert (d/'runner.complete').exists()
 proof=dict(task='T1966',serial=serial,remote=remote,deadline_utc='2026-12-02T12:59:26Z',deadline_policy='T1966: 60 minute task cutoff; per-attempt watchdog retained',watchdog_seconds=seconds,source_manifest_sha256=sha(O/'launch-manifest.json'),source_inventory_sha256=sha(O/'save-inventory.json'),binary_sha256=sha(exe),environment=env,returncode=(d/'returncode').read_text().strip(),stop_reason=(d/'stop-reason').read_text().strip(),start_utc=(d/'start-utc').read_text().strip(),end_utc=(d/'end-utc').read_text().strip(),startup_log_gz_sha256=sha(d/'startup.log.gz'),remote_gzip_bytes=remote_size,fatal_lines=[x for x in lines if x.startswith(('T1935_FATAL','HOST_BLOCK_FAULT'))],enum_lines=[x for x in lines if x.startswith(('T1943_ENUM','T1943_SAVE_ENUM'))],savedata_lines=[x for x in lines if x.startswith('T1943_HLE sceSaveData')],file_lines=[x for x in lines if x.startswith('T1943_FILE')],pad_edges=[x for x in lines if x.startswith('PAD_SCRIPT')],pad_masks=sorted(set(x.split('buttons=')[1].split()[0] for x in lines if x.startswith('T1943_PAD_BUFFER'))),originals_unchanged=True,local_working_seed_unchanged=True,claims=dict(Normandy=False,restored=False,sampling=False),scope='Only console-save working copy and CROSS-only intervals; no alternate route, renderer or NRO')
-proof['witness_lines']=[x for x in lines if x.startswith(('T1948_','T1964_','T1964_HEAP','T1957_')) and not x.startswith('T1964_OWNER ')]
+proof['witness_lines']=[x for x in lines if x.startswith(('T1948_','T1964_','T1964_HEAP','T1957_','T1966_')) and not x.startswith('T1964_OWNER ')]
 if any(x.startswith('T1948_IDENTITY') for x in lines):
  call(['pull',remote+'/world-witness.jsonl',str(d/'world-witness.jsonl')])
  proof['world_witnesses']=[json.loads(x) for x in (d/'world-witness.jsonl').read_text().splitlines()]
@@ -45,4 +46,6 @@ if any(x.startswith('T1948_IDENTITY') for x in lines):
  proof['neutral_release_observed']=any(x.startswith('T1948_RELEASE') for x in lines)
 proof['application_witnesses']=[json.loads(x) for x in (d/'application-witness.jsonl').read_text().splitlines()]
 proof['application_lines']=[x for x in lines if x.startswith('T1964_') and not x.startswith('T1964_OWNER ')]
+if shell('test -f '+remote+'/normandy-stability.json && echo yes || echo no')=='yes':
+ call(['pull',remote+'/normandy-stability.json',str(d/'normandy-stability.json')]);proof['stability']=json.loads((d/'normandy-stability.json').read_text())
 (O/'startup-proof.json').write_text(json.dumps(proof,indent=2)+'\n');print('RUN_COMPLETE',proof['returncode'],proof['stop_reason'],'pad_masks',proof['pad_masks'],'savedata',len(proof['savedata_lines']))

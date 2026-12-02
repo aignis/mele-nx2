@@ -4,6 +4,7 @@ O=Path('V:/masseffect/me1-sw2/out/t1966-thor-1g-continuation');remote=(O/'game-a
 files=[(p,remote+'/savedata/'+p.relative_to(O/'device/savedata-after').as_posix()) for p in (O/'device/savedata-after').rglob('*') if p.is_file()]
 files += [(O/'device/startup.log.gz',remote+'/startup.log.gz'),(O/'device/trap-guard.jsonl',remote+'/trap-guard.jsonl'),(O/'device/application-witness.jsonl',remote+'/application-witness.jsonl'),(O/'device/world-witness.jsonl',remote+'/world-witness.jsonl')]
 files=[(local,r) for local,r in files if local.stat().st_size or local.name=='trap-guard.jsonl']
+if (O/'device/normandy-stability.json').exists():files.append((O/'device/normandy-stability.json',remote+'/normandy-stability.json'))
 p=subprocess.run([adb,'-s','ff1a3e43','shell','sha256sum '+' '.join(shlex.quote(r) for _,r in files)],capture_output=True,text=True,check=True,timeout=60)
 actual={line.split(maxsplit=1)[1]:line.split()[0] for line in p.stdout.splitlines()};checks=[]
 for local,r in files:

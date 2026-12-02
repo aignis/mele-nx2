@@ -1,6 +1,7 @@
+import os
 from pathlib import Path
 import subprocess,json,hashlib
-R=Path('/mnt/v/masseffect/me1-sw2');O=R/'out/t1966-thor-1g-continuation';m=json.loads((O/'manifest.json').read_text());binary=m['binary']['path']
+R=Path('/mnt/v/masseffect/me1-sw2');O=R/'out'/os.environ.get('T1966_PACKAGE','t1966-thor-1g-continuation');m=json.loads((O/'manifest.json').read_text());binary=m['binary']['path']
 assert hashlib.sha256(Path(binary).read_bytes()).hexdigest()==m['binary']['sha256']
 want=['lift_heap_free','lift_heap_malloc','lift_heap_calloc','lift_heap_memalign','lift_heap_realloc','lift_heap_dispatch','lift_fast_heap_malloc','lift_fast_heap_calloc','lift_fast_heap_realloc'];names=set(want+['__wrap_'+x for x in want]);found={}
 p=subprocess.Popen(['aarch64-linux-gnu-nm','--defined-only',binary],stdout=subprocess.PIPE,text=True)

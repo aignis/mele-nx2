@@ -1,14 +1,15 @@
+import os
 """One bounded console-save working-copy attempt; CROSS only, no dialog response."""
 from pathlib import Path
 import json,hashlib,subprocess,shlex,time,datetime,uuid,shutil
-R=Path('V:/masseffect/me1-sw2');O=R/'out/t1966-thor-1g-continuation';adb='C:/Users/halco/AppData/Local/Android/Sdk/platform-tools/adb.exe';serial='ff1a3e43'
+R=Path('V:/masseffect/me1-sw2');O=R/'out'/os.environ.get('T1966_PACKAGE','t1966-thor-1g-continuation');adb='C:/Users/halco/AppData/Local/Android/Sdk/platform-tools/adb.exe';serial='ff1a3e43'
 DEADLINE=datetime.datetime(2026,12,2,11,10,tzinfo=datetime.timezone.utc).timestamp()
 def sha(p):
  h=hashlib.sha256()
  with Path(p).open('rb') as f:
   for b in iter(lambda:f.read(1024*1024),b''):h.update(b)
  return h.hexdigest()
-def remaining():return max(0, int(1796216366-time.time()))
+def remaining():return max(0,int(float(os.environ.get('T1966_DEADLINE_EPOCH','1796216366'))-time.time()))
 def call(args,timeout=680):
  p=subprocess.run([adb,'-s',serial,*args],capture_output=True,text=True,timeout=timeout)
  with (O/'adb.jsonl').open('a',encoding='utf-8') as f:f.write(json.dumps(dict(utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),args=args,rc=p.returncode,stdout=p.stdout,stderr=p.stderr))+'\n')

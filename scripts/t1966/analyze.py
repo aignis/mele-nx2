@@ -1,6 +1,7 @@
+import os
 from pathlib import Path
 import json,gzip,collections
-R=Path('V:/masseffect/me1-sw2');O=R/'out/t1966-thor-1g-continuation'
+R=Path('V:/masseffect/me1-sw2');O=R/'out'/os.environ.get('T1966_PACKAGE','t1966-thor-1g-continuation')
 snapshots=[];s=None
 with gzip.open(O/'device/startup.log.gz','rt',errors='replace') as f:
  for line in f:
