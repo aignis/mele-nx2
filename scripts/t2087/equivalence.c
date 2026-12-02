@@ -6,6 +6,8 @@
 /* Link both actual Switch objects. Unexpected non-writer callees are fatal,
  * rather than silently substituting a fake implementation. */
 uint8_t *guest;
+_Thread_local unsigned lift_sync_depth;
+_Thread_local const void *lift_sync_stack[16];
 void unexpected(void) { fputs("UNEXPECTED_NON_WRITER_CALLEE\n",stderr); abort(); }
 #define STUB(n) void n(void) { unexpected(); }
 STUB(lift_gnm_submit_hook)
