@@ -1,0 +1,39 @@
+{
+  "task": "T1816",
+  "objects_ready": false,
+  "status": "BLOCKED_PAIRED_BRIDGE_DEPENDENCY",
+  "parent": "out/night-20261201/I02-quota-native/verification.json",
+  "parent_nro_sha256": "4bbbc087d915b8c7fe9faf4e210cd9fdc41dc897b0869e9719302c7c54470f6b",
+  "scope": "memcmp only; isolated OFF by default; no global tier2, UI, startup, indexed HLE, link or FTP",
+  "planned_objects": [
+    "lift_dispatch.o"
+  ],
+  "selector": "ME1_FAST_MEMCMP exactly 1; default OFF",
+  "off_reproduction_required": true,
+  "objects": [],
+  "off_reproduction": "off-reproduction.json",
+  "off_reproduction_exact": true,
+  "off_provider_sha256": "056fcc88283b6d9b885f15fcaa5aebbd53d0240f27442f84b952c2cf8eefa437",
+  "candidate_selector_implemented": true,
+  "candidate_validated": false,
+  "blocker": "Full slow dispatcher reaches lift_savedata_hle before memcmp; test dependency trap aborts. Do not silently replace this generic gate by a no-op.",
+  "needs": "Research contract/fixture for effective lift_savedata_hle memcmp pass-through with no real savedata I/O; no changes to sealed runtime.",
+  "remaining": [
+    "actual savedata gate binding",
+    "paired terminal bridge functional/ABI/gates/callback/reentry bank",
+    "mutants and sanitizers",
+    "incremental production object with schema2 receipt and ISA"
+  ],
+  "utc": "2026-12-02T02:09:19.361724+00:00",
+  "sources": {
+    "bridge.c": "5331a4de847df10048168d6875a28fd105d9a31dc08ea0585a6fafcf560abdc5",
+    "bridge_build.py": "d119f20c7155a611ab309b71bbeaea229554497564d4584e24f432f45c0e52a7",
+    "candidate-lift_dispatch.c": "b325ba5071000a9d1e7c2f89c947eb726293860e3aee9e5266823c8535eca860",
+    "dependencies.S": "84920ffc95bab1e1deac8baa62b26cd9cce501e28ef7bcdd5796fc11dbe12480",
+    "explore_bank.py": "c25e0498dbf0fc719a2bd10fb0624161fe2fe4d364b0e282fdc55c69713e3584",
+    "prepare.py": "6b6fb7d847a6ba5767f385c2734efd6d3fd4d9f118e43ebd68706d7608ebff3e",
+    "probe.S": "414a76116f9b80c4a87553c1cf4608f3fe25da715bdffc7dc1da0d3afabaa5a6",
+    "provider-lift_dispatch.c": "078534f35d4db92cc76f81410a07db446855383c63bb65b84edf6d0701d2fcff",
+    "reproduce.py": "d5df77aee49dbe4fc9e56bcb745e939f72f5ed9f5ebcc980cb1036d38c27f3d9"
+  }
+}
