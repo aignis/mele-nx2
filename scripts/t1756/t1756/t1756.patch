@@ -1,0 +1,60 @@
+--- scripts/t1749/frozen/6acbc50433e3e91a/backend.cpp
++++ scripts/t1756/generated/6acbc50433e3e91a/backend.cpp
+@@ -1,3 +1,4 @@
++#include "renderer_lab_impl.h"
+ #include "blackbox116.h"
+ #include "candidate115.h"
+ #include "t1285_snapshot.h"
+@@ -584,6 +585,7 @@
+ #ifndef T8B_SUBMIT_TEST
+ extern "C" int lift_vc_present(uint32_t index,uint64_t flip_arg){
+  return invoke("present",[&]{auto& c=active();apply_invalidations(c);require(index<c.buffers.size() && c.buffers[index].has_value(),"unregistered present index");c.wait_pending();c.gpu->WaitGpuIdle();
++  RendererLab1756::ApplyBoundary();
+   output_buffer(c,index,"present",true);
+   VideoCore::DirtyScanner::Counters dc{};
+   run_on_gpu(c,[&]{auto& scanner=c.rasterizer->GetDirtyScanner();dc=scanner.TakeFlipCounters();scanner.AdvanceFrame();
+--- scripts/t1749/frozen/7fa239b9466b5931/t351_host_import.h
++++ scripts/t1756/generated/7fa239b9466b5931/t351_host_import.h
+@@ -1,3 +1,4 @@
++#include "renderer_lab_state.h"
+ #include "va1354.h"
+ #pragma once
+ #include "t351_host_import_plan.h"
+@@ -80,6 +81,7 @@
+  if(local.empty())return true;
+  MergeRanges(local);std::vector<VkMappedMemoryRange> ranges;ranges.reserve(local.size());uint64_t bytes=0;
+  for(auto r:local){ranges.push_back(VkMappedMemoryRange{VK_STRUCTURE_TYPE_MAPPED_MEMORY_RANGE,nullptr,imported.mem,r.offset,r.size});bytes+=r.size;}
++ RendererLab1756::RetainUncertified(local.size(),bytes);
+  if(VULKAN_HPP_DEFAULT_DISPATCHER.vkFlushMappedMemoryRanges(imported.dev,(uint32_t)ranges.size(),ranges.data())!=VK_SUCCESS){
+   std::lock_guard lock(pending_mutex);pending_ranges.insert(pending_ranges.end(),local.begin(),local.end());return false;
+  }
+--- scripts/t1749/frozen/1b8a65f11f31e734/t351_host_import.h
++++ scripts/t1756/generated/1b8a65f11f31e734/t351_host_import.h
+@@ -1,3 +1,4 @@
++#include "renderer_lab_state.h"
+ #include "va1354.h"
+ #pragma once
+ #include "t351_host_import_plan.h"
+@@ -80,6 +81,7 @@
+  if(local.empty())return true;
+  MergeRanges(local);std::vector<VkMappedMemoryRange> ranges;ranges.reserve(local.size());uint64_t bytes=0;
+  for(auto r:local){ranges.push_back(VkMappedMemoryRange{VK_STRUCTURE_TYPE_MAPPED_MEMORY_RANGE,nullptr,imported.mem,r.offset,r.size});bytes+=r.size;}
++ RendererLab1756::RetainUncertified(local.size(),bytes);
+  if(VULKAN_HPP_DEFAULT_DISPATCHER.vkFlushMappedMemoryRanges(imported.dev,(uint32_t)ranges.size(),ranges.data())!=VK_SUCCESS){
+   std::lock_guard lock(pending_mutex);pending_ranges.insert(pending_ranges.end(),local.begin(),local.end());return false;
+  }
+--- scripts/t1749/frozen/383a55702e4bd144/t351_host_import.h
++++ scripts/t1756/generated/383a55702e4bd144/t351_host_import.h
+@@ -1,3 +1,4 @@
++#include "renderer_lab_state.h"
+ #include "va1354.h"
+ #pragma once
+ #include "t351_host_import_plan.h"
+@@ -80,6 +81,7 @@
+  if(local.empty())return true;
+  MergeRanges(local);std::vector<VkMappedMemoryRange> ranges;ranges.reserve(local.size());uint64_t bytes=0;
+  for(auto r:local){ranges.push_back(VkMappedMemoryRange{VK_STRUCTURE_TYPE_MAPPED_MEMORY_RANGE,nullptr,imported.mem,r.offset,r.size});bytes+=r.size;}
++ RendererLab1756::RetainUncertified(local.size(),bytes);
+  if(VULKAN_HPP_DEFAULT_DISPATCHER.vkFlushMappedMemoryRanges(imported.dev,(uint32_t)ranges.size(),ranges.data())!=VK_SUCCESS){
+   std::lock_guard lock(pending_mutex);pending_ranges.insert(pending_ranges.end(),local.begin(),local.end());return false;
+  }

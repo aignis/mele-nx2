@@ -1,0 +1,556 @@
+--- scripts/t1749/frozen/6acbc50433e3e91a/backend.cpp
++++ scripts/t1743_blackbox/generated/6acbc50433e3e91a/backend.cpp
+@@ -1,3 +1,4 @@
++#include "renderer_lab_impl.h"
+ #include "blackbox116.h"
+ #include "candidate115.h"
+ #include "t1285_snapshot.h"
+@@ -584,6 +585,7 @@
+ #ifndef T8B_SUBMIT_TEST
+ extern "C" int lift_vc_present(uint32_t index,uint64_t flip_arg){
+  return invoke("present",[&]{auto& c=active();apply_invalidations(c);require(index<c.buffers.size() && c.buffers[index].has_value(),"unregistered present index");c.wait_pending();c.gpu->WaitGpuIdle();
++  RendererLabBlackbox::ApplyAtIdleBoundary();
+   output_buffer(c,index,"present",true);
+   VideoCore::DirtyScanner::Counters dc{};
+   run_on_gpu(c,[&]{auto& scanner=c.rasterizer->GetDirtyScanner();dc=scanner.TakeFlipCounters();scanner.AdvanceFrame();
+--- scripts/t1749/frozen/cd949cbc23fcff4e/blackbox116.h
++++ scripts/t1743_blackbox/generated/cd949cbc23fcff4e/blackbox116.h
+@@ -1,3 +1,4 @@
++#include "renderer_lab_state.h"
+ #include "va1354.h"
+ // SPDX-License-Identifier: GPL-2.0-or-later
+ #pragma once
+@@ -28,6 +29,7 @@
+  std::array<Slot,Capacity> slots{};
+  std::atomic<uint64_t> next{}, dropped{};
+  void Publish(T& value) {
++ if(!RendererLabBlackbox::Recording())return;
+   value.serial=next.fetch_add(1)+1; auto& s=slots[(value.serial-1)%Capacity];
+   if(s.busy.test_and_set(std::memory_order_acquire)) {++dropped;return;}
+   // A delayed publisher may never overwrite a newer generation of this slot.
+@@ -49,7 +51,8 @@
+ inline std::atomic_flag registry_lock{};
+ inline std::atomic<uint64_t> generations{}, registry_misses{}, dump_busy{};
+ inline std::atomic<uint64_t> current_tick{}, completed_tick{};
+-inline void Observed(uint64_t tick,uint64_t source) {Observation o{.tick=tick,.cpu_ns=ClockNs(),.source=source};observations.Publish(o);}
++inline void Observed(uint64_t tick,uint64_t source) {
++ if(!RendererLabBlackbox::Recording())return;Observation o{.tick=tick,.cpu_ns=ClockNs(),.source=source};observations.Publish(o);}
+ // Registry is a bounded probe table. Failure is explicit, never an invented generation.
+ inline Resource Lookup(uint64_t kind,uint64_t handle,bool create=false,Resource seed={}) {
+  Resource out{.kind=kind,.handle=handle};
+@@ -68,6 +71,7 @@
+  registry_lock.clear(std::memory_order_release);return out;
+ }
+ inline void EventFor(uint64_t action,Resource r,uint64_t tick=0,uint64_t done=0) {
++ if(!RendererLabBlackbox::Recording())return;
+  r.current=tick ? tick:current_tick.load();r.completed=done ? done:completed_tick.load();
+  Event e{.action=action,.resource=r,.flags=uint64_t(!tick)|uint64_t(!r.generation)*2,.cpu_ns=ClockNs()};events.Publish(e);
+ }
+@@ -85,6 +89,7 @@
+  EventFor(5,r);
+ }
+ inline void Life(uint64_t action,uint64_t kind,uint64_t h,uint64_t offset=0,uint64_t size=0,uint64_t tick=0,uint64_t done=0) {
++ if(!RendererLabBlackbox::Recording())return;
+  auto r=Lookup(kind,h);r.offset=offset;if(size)r.size=size;EventFor(action,r,tick,done);
+ }
+ inline Resource Use(uint64_t kind,uint64_t h,uint64_t tick,uint64_t& flags) {
+--- scripts/t1749/frozen/ceb10f4dcd948e08/commands116.h
++++ scripts/t1743_blackbox/generated/ceb10f4dcd948e08/commands116.h
+@@ -10,6 +10,7 @@
+  return offset>r.size || size>r.size-offset ? 2:0;
+ }
+ template<class P> void RecordCommand(uint64_t op,uint64_t sk,uint64_t sh,uint64_t dk,uint64_t dh,const P& p,uint64_t flags=0) {
++ if(!RendererLabBlackbox::Recording())return;
+  CommandRow row{.cpu_ns=ClockNs(),.tick=current_tick.load(),.completed=completed_tick.load(),.opcode=op,.flags=flags|8,.bytes=sizeof(P)};
+  row.src=Lookup(sk,sh);row.dst=Lookup(dk,dh);
+  if((sh&&!row.src.generation)||(dh&&!row.dst.generation))row.flags|=1;
+@@ -22,38 +23,38 @@
+  vk::CommandBuffer cb;
+  explicit Command(vk::CommandBuffer c):cb(c){}
+  void copyBuffer(vk::Buffer s,vk::Buffer d,vk::ArrayProxy<const vk::BufferCopy> regions) {
+-  auto sr=Lookup(1,Id(s)),dr=Lookup(1,Id(d));
++  if(RendererLabBlackbox::Recording()) { auto sr=Lookup(1,Id(s)),dr=Lookup(1,Id(d));
+   for(const auto& r:regions)RecordCommand(1,1,Id(s),1,Id(d),r,Bounds(r.srcOffset,r.size,sr)|Bounds(r.dstOffset,r.size,dr));
++  }
+   cb.copyBuffer(s,d,regions);
+  }
+  void fillBuffer(vk::Buffer d,vk::DeviceSize offset,vk::DeviceSize size,uint32_t value) {
+-  auto r=Lookup(1,Id(d));uint64_t n=size==VK_WHOLE_SIZE && offset<=r.size ? r.size-offset:size;
+-  std::array<uint64_t,3> p={offset,size,value};RecordCommand(2,0,0,1,Id(d),p,Bounds(offset,n,r));cb.fillBuffer(d,offset,size,value);
++  if(RendererLabBlackbox::Recording()) { auto r=Lookup(1,Id(d));uint64_t n=size==VK_WHOLE_SIZE && offset<=r.size ? r.size-offset:size; std::array<uint64_t,3> p={offset,size,value};RecordCommand(2,0,0,1,Id(d),p,Bounds(offset,n,r)); } cb.fillBuffer(d,offset,size,value);
+  }
+  void updateBuffer(vk::Buffer d,vk::DeviceSize offset,vk::DeviceSize size,const void* data) {
+-  std::array<uint64_t,2> p={offset,size};RecordCommand(3,0,0,1,Id(d),p,Bounds(offset,size,Lookup(1,Id(d))));cb.updateBuffer(d,offset,size,data);
++  if(RendererLabBlackbox::Recording()) { std::array<uint64_t,2> p={offset,size};RecordCommand(3,0,0,1,Id(d),p,Bounds(offset,size,Lookup(1,Id(d)))); } cb.updateBuffer(d,offset,size,data);
+  }
+  void copyImage(vk::Image s,vk::ImageLayout sl,vk::Image d,vk::ImageLayout dl,vk::ArrayProxy<const vk::ImageCopy> rs) {
+-  for(const auto& r:rs){struct P{vk::ImageCopy r;vk::ImageLayout s,d;}p{r,sl,dl};RecordCommand(4,3,Id(s),3,Id(d),p);}cb.copyImage(s,sl,d,dl,rs);
++  if(RendererLabBlackbox::Recording()) { for(const auto& r:rs){struct P{vk::ImageCopy r;vk::ImageLayout s,d;}p{r,sl,dl};RecordCommand(4,3,Id(s),3,Id(d),p);} } cb.copyImage(s,sl,d,dl,rs);
+  }
+  void copyBufferToImage(vk::Buffer s,vk::Image d,vk::ImageLayout layout,vk::ArrayProxy<const vk::BufferImageCopy> rs) {
+-  for(const auto& r:rs){struct P{vk::BufferImageCopy r;vk::ImageLayout l;}p{r,layout};RecordCommand(5,1,Id(s),3,Id(d),p);}cb.copyBufferToImage(s,d,layout,rs);
++  if(RendererLabBlackbox::Recording()) { for(const auto& r:rs){struct P{vk::BufferImageCopy r;vk::ImageLayout l;}p{r,layout};RecordCommand(5,1,Id(s),3,Id(d),p);} } cb.copyBufferToImage(s,d,layout,rs);
+  }
+  void copyImageToBuffer(vk::Image s,vk::ImageLayout layout,vk::Buffer d,vk::ArrayProxy<const vk::BufferImageCopy> rs) {
+-  for(const auto& r:rs){struct P{vk::BufferImageCopy r;vk::ImageLayout l;}p{r,layout};RecordCommand(6,3,Id(s),1,Id(d),p);}cb.copyImageToBuffer(s,layout,d,rs);
++  if(RendererLabBlackbox::Recording()) { for(const auto& r:rs){struct P{vk::BufferImageCopy r;vk::ImageLayout l;}p{r,layout};RecordCommand(6,3,Id(s),1,Id(d),p);} } cb.copyImageToBuffer(s,layout,d,rs);
+  }
+  void blitImage(vk::Image s,vk::ImageLayout sl,vk::Image d,vk::ImageLayout dl,vk::ArrayProxy<const vk::ImageBlit> rs,vk::Filter filter) {
+-  for(const auto& r:rs){struct P{vk::ImageBlit r;vk::ImageLayout s,d;vk::Filter f;}p{r,sl,dl,filter};RecordCommand(7,3,Id(s),3,Id(d),p);}cb.blitImage(s,sl,d,dl,rs,filter);
++  if(RendererLabBlackbox::Recording()) { for(const auto& r:rs){struct P{vk::ImageBlit r;vk::ImageLayout s,d;vk::Filter f;}p{r,sl,dl,filter};RecordCommand(7,3,Id(s),3,Id(d),p);} } cb.blitImage(s,sl,d,dl,rs,filter);
+  }
+  void clearColorImage(vk::Image d,vk::ImageLayout layout,const vk::ClearColorValue& value,vk::ArrayProxy<const vk::ImageSubresourceRange> rs) {
+-  for(const auto& r:rs){struct P{vk::ImageSubresourceRange r;vk::ClearColorValue v;vk::ImageLayout l;}p{r,value,layout};RecordCommand(8,0,0,3,Id(d),p);}cb.clearColorImage(d,layout,value,rs);
++  if(RendererLabBlackbox::Recording()) { for(const auto& r:rs){struct P{vk::ImageSubresourceRange r;vk::ClearColorValue v;vk::ImageLayout l;}p{r,value,layout};RecordCommand(8,0,0,3,Id(d),p);} } cb.clearColorImage(d,layout,value,rs);
+  }
+  void clearDepthStencilImage(vk::Image d,vk::ImageLayout layout,const vk::ClearDepthStencilValue& value,vk::ArrayProxy<const vk::ImageSubresourceRange> rs) {
+-  for(const auto& r:rs){struct P{vk::ImageSubresourceRange r;vk::ClearDepthStencilValue v;vk::ImageLayout l;}p{r,value,layout};RecordCommand(9,0,0,3,Id(d),p);}cb.clearDepthStencilImage(d,layout,value,rs);
++  if(RendererLabBlackbox::Recording()) { for(const auto& r:rs){struct P{vk::ImageSubresourceRange r;vk::ClearDepthStencilValue v;vk::ImageLayout l;}p{r,value,layout};RecordCommand(9,0,0,3,Id(d),p);} } cb.clearDepthStencilImage(d,layout,value,rs);
+  }
+  void pipelineBarrier2(const vk::DependencyInfo& info) {
+-  for(uint32_t i=0;i<info.imageMemoryBarrierCount;++i){const auto& r=info.pImageMemoryBarriers[i];RecordCommand(10,3,Id(r.image),3,Id(r.image),r,r.pNext?16:0);}
+-  for(uint32_t i=0;i<info.bufferMemoryBarrierCount;++i){const auto& r=info.pBufferMemoryBarriers[i];RecordCommand(11,1,Id(r.buffer),1,Id(r.buffer),r,r.pNext?16:0);}
++  if(RendererLabBlackbox::Recording()) { for(uint32_t i=0;i<info.imageMemoryBarrierCount;++i){const auto& r=info.pImageMemoryBarriers[i];RecordCommand(10,3,Id(r.image),3,Id(r.image),r,r.pNext?16:0);} }
++  if(RendererLabBlackbox::Recording()) { for(uint32_t i=0;i<info.bufferMemoryBarrierCount;++i){const auto& r=info.pBufferMemoryBarriers[i];RecordCommand(11,1,Id(r.buffer),1,Id(r.buffer),r,r.pNext?16:0);} }
+   cb.pipelineBarrier2(info);
+  }
+ };
+--- scripts/t1749/frozen/a08a944a4a2e7eae/buffer_cache.cpp
++++ scripts/t1743_blackbox/generated/a08a944a4a2e7eae/buffer_cache.cpp
+@@ -1125,11 +1125,11 @@
+     const auto bytes = buffer.SizeBytes();
+     const auto address = buffer.CpuAddr();
+     const auto retirement = scheduler.CurrentTick();
+-    Blackbox116::Life(2,1,Blackbox116::Id(buffer.Handle()),0,bytes,retirement,scheduler.GetMasterSemaphore()->KnownGpuTick());
++    if(RendererLabBlackbox::Recording()) Blackbox116::Life(2,1,Blackbox116::Id(buffer.Handle()),0,bytes,retirement,scheduler.GetMasterSemaphore()->KnownGpuTick());
+     t196_lifetime("retire", buffer_id.index, address, bytes, retirement,
+                    scheduler.GetMasterSemaphore()->KnownGpuTick(), retirement);
+     const auto destroy = [this, buffer_id, bytes, address, retirement] {
+-        Blackbox116::Life(3,1,Blackbox116::Id(slot_buffers[buffer_id].Handle()),0,bytes,scheduler.CurrentTick(),scheduler.GetMasterSemaphore()->KnownGpuTick());
++        if(RendererLabBlackbox::Recording()) Blackbox116::Life(3,1,Blackbox116::Id(slot_buffers[buffer_id].Handle()),0,bytes,scheduler.CurrentTick(),scheduler.GetMasterSemaphore()->KnownGpuTick());
+         slot_buffers.erase(buffer_id);
+         t196_lifetime("destroy", buffer_id.index, address, bytes, scheduler.CurrentTick(),
+                        scheduler.GetMasterSemaphore()->KnownGpuTick(), retirement);
+--- scripts/t1749/frozen/64f9045ed330bac2/buffer.cpp
++++ scripts/t1743_blackbox/generated/64f9045ed330bac2/buffer.cpp
+@@ -90,7 +90,7 @@
+ 
+ UniqueBuffer::~UniqueBuffer() {
+     if (buffer && allocation) {
+-        Blackbox116::Life(3,1,Blackbox116::Id(buffer));
++        if(RendererLabBlackbox::Recording()) Blackbox116::Life(3,1,Blackbox116::Id(buffer));
+         VA1354::Retire(Blackbox116::Id(buffer));
+         vmaDestroyBuffer(allocator, buffer, allocation);
+ 
+@@ -320,7 +320,7 @@
+         return {nullptr, 0};
+     }
+ 
+-    Blackbox116::Life(4,1,Blackbox116::Id(Handle()),offset,size,scheduler->CurrentTick(),scheduler->GetMasterSemaphore()->KnownGpuTick());
++    if(RendererLabBlackbox::Recording()) Blackbox116::Life(4,1,Blackbox116::Id(Handle()),offset,size,scheduler->CurrentTick(),scheduler->GetMasterSemaphore()->KnownGpuTick());
+     return {mapped_data.data() + offset, offset};
+ }
+ 
+--- scripts/t1749/frozen/848a3e1acad81e0a/blackbox116.h
++++ scripts/t1743_blackbox/generated/848a3e1acad81e0a/blackbox116.h
+@@ -1,3 +1,4 @@
++#include "renderer_lab_state.h"
+ #include "va1354.h"
+ // SPDX-License-Identifier: GPL-2.0-or-later
+ #pragma once
+@@ -28,6 +29,7 @@
+  std::array<Slot,Capacity> slots{};
+  std::atomic<uint64_t> next{}, dropped{};
+  void Publish(T& value) {
++ if(!RendererLabBlackbox::Recording())return;
+   value.serial=next.fetch_add(1)+1; auto& s=slots[(value.serial-1)%Capacity];
+   if(s.busy.test_and_set(std::memory_order_acquire)) {++dropped;return;}
+   // A delayed publisher may never overwrite a newer generation of this slot.
+@@ -49,7 +51,8 @@
+ inline std::atomic_flag registry_lock{};
+ inline std::atomic<uint64_t> generations{}, registry_misses{}, dump_busy{};
+ inline std::atomic<uint64_t> current_tick{}, completed_tick{};
+-inline void Observed(uint64_t tick,uint64_t source) {Observation o{.tick=tick,.cpu_ns=ClockNs(),.source=source};observations.Publish(o);}
++inline void Observed(uint64_t tick,uint64_t source) {
++ if(!RendererLabBlackbox::Recording())return;Observation o{.tick=tick,.cpu_ns=ClockNs(),.source=source};observations.Publish(o);}
+ // Registry is a bounded probe table. Failure is explicit, never an invented generation.
+ inline Resource Lookup(uint64_t kind,uint64_t handle,bool create=false,Resource seed={}) {
+  Resource out{.kind=kind,.handle=handle};
+@@ -68,6 +71,7 @@
+  registry_lock.clear(std::memory_order_release);return out;
+ }
+ inline void EventFor(uint64_t action,Resource r,uint64_t tick=0,uint64_t done=0) {
++ if(!RendererLabBlackbox::Recording())return;
+  r.current=tick ? tick:current_tick.load();r.completed=done ? done:completed_tick.load();
+  Event e{.action=action,.resource=r,.flags=uint64_t(!tick)|uint64_t(!r.generation)*2,.cpu_ns=ClockNs()};events.Publish(e);
+ }
+@@ -85,6 +89,7 @@
+  EventFor(5,r);
+ }
+ inline void Life(uint64_t action,uint64_t kind,uint64_t h,uint64_t offset=0,uint64_t size=0,uint64_t tick=0,uint64_t done=0) {
++ if(!RendererLabBlackbox::Recording())return;
+  auto r=Lookup(kind,h);r.offset=offset;if(size)r.size=size;EventFor(action,r,tick,done);
+ }
+ inline Resource Use(uint64_t kind,uint64_t h,uint64_t tick,uint64_t& flags) {
+--- scripts/t1749/frozen/89d626d29fd8987b/t8_oom_diag.cpp
++++ scripts/t1743_blackbox/generated/89d626d29fd8987b/t8_oom_diag.cpp
+@@ -113,7 +113,7 @@
+ extern "C" void t537_bink_handle(unsigned h,int active) {
+  if(h>=1024)return;
+  std::lock_guard lock(t33_mutex);
+- if(bink_handles[h]!=bool(active)){bink_handles[h]=active; if(active){Blackbox116::Create(4,uint64_t(h)+1);++bink_active;++T63::opens;}else {Blackbox116::Life(6,4,uint64_t(h)+1);--bink_active;++T63::closes;}}
++ if(bink_handles[h]!=bool(active)){bink_handles[h]=active; if(active){Blackbox116::Create(4,uint64_t(h)+1);++bink_active;++T63::opens;}else {if(RendererLabBlackbox::Recording()) Blackbox116::Life(6,4,uint64_t(h)+1);--bink_active;++T63::closes;}}
+ }
+ extern "C" int t537_bink_active(){std::lock_guard lock(t33_mutex);return bink_active!=0;}
+ extern "C" void t537_work(int compute) {std::lock_guard lock(t33_mutex);if(compute)++t537_dispatches;else ++t537_draws;}
+--- scripts/t1749/frozen/799e37ce90915e6d/commands116.h
++++ scripts/t1743_blackbox/generated/799e37ce90915e6d/commands116.h
+@@ -10,6 +10,7 @@
+  return offset>r.size || size>r.size-offset ? 2:0;
+ }
+ template<class P> void RecordCommand(uint64_t op,uint64_t sk,uint64_t sh,uint64_t dk,uint64_t dh,const P& p,uint64_t flags=0) {
++ if(!RendererLabBlackbox::Recording())return;
+  CommandRow row{.cpu_ns=ClockNs(),.tick=current_tick.load(),.completed=completed_tick.load(),.opcode=op,.flags=flags|8,.bytes=sizeof(P)};
+  row.src=Lookup(sk,sh);row.dst=Lookup(dk,dh);
+  if((sh&&!row.src.generation)||(dh&&!row.dst.generation))row.flags|=1;
+@@ -22,38 +23,38 @@
+  vk::CommandBuffer cb;
+  explicit Command(vk::CommandBuffer c):cb(c){}
+  void copyBuffer(vk::Buffer s,vk::Buffer d,vk::ArrayProxy<const vk::BufferCopy> regions) {
+-  auto sr=Lookup(1,Id(s)),dr=Lookup(1,Id(d));
++  if(RendererLabBlackbox::Recording()) { auto sr=Lookup(1,Id(s)),dr=Lookup(1,Id(d));
+   for(const auto& r:regions)RecordCommand(1,1,Id(s),1,Id(d),r,Bounds(r.srcOffset,r.size,sr)|Bounds(r.dstOffset,r.size,dr));
++  }
+   cb.copyBuffer(s,d,regions);
+  }
+  void fillBuffer(vk::Buffer d,vk::DeviceSize offset,vk::DeviceSize size,uint32_t value) {
+-  auto r=Lookup(1,Id(d));uint64_t n=size==VK_WHOLE_SIZE && offset<=r.size ? r.size-offset:size;
+-  std::array<uint64_t,3> p={offset,size,value};RecordCommand(2,0,0,1,Id(d),p,Bounds(offset,n,r));cb.fillBuffer(d,offset,size,value);
++  if(RendererLabBlackbox::Recording()) { auto r=Lookup(1,Id(d));uint64_t n=size==VK_WHOLE_SIZE && offset<=r.size ? r.size-offset:size; std::array<uint64_t,3> p={offset,size,value};RecordCommand(2,0,0,1,Id(d),p,Bounds(offset,n,r)); } cb.fillBuffer(d,offset,size,value);
+  }
+  void updateBuffer(vk::Buffer d,vk::DeviceSize offset,vk::DeviceSize size,const void* data) {
+-  std::array<uint64_t,2> p={offset,size};RecordCommand(3,0,0,1,Id(d),p,Bounds(offset,size,Lookup(1,Id(d))));cb.updateBuffer(d,offset,size,data);
++  if(RendererLabBlackbox::Recording()) { std::array<uint64_t,2> p={offset,size};RecordCommand(3,0,0,1,Id(d),p,Bounds(offset,size,Lookup(1,Id(d)))); } cb.updateBuffer(d,offset,size,data);
+  }
+  void copyImage(vk::Image s,vk::ImageLayout sl,vk::Image d,vk::ImageLayout dl,vk::ArrayProxy<const vk::ImageCopy> rs) {
+-  for(const auto& r:rs){struct P{vk::ImageCopy r;vk::ImageLayout s,d;}p{r,sl,dl};RecordCommand(4,3,Id(s),3,Id(d),p);}cb.copyImage(s,sl,d,dl,rs);
++  if(RendererLabBlackbox::Recording()) { for(const auto& r:rs){struct P{vk::ImageCopy r;vk::ImageLayout s,d;}p{r,sl,dl};RecordCommand(4,3,Id(s),3,Id(d),p);} } cb.copyImage(s,sl,d,dl,rs);
+  }
+  void copyBufferToImage(vk::Buffer s,vk::Image d,vk::ImageLayout layout,vk::ArrayProxy<const vk::BufferImageCopy> rs) {
+-  for(const auto& r:rs){struct P{vk::BufferImageCopy r;vk::ImageLayout l;}p{r,layout};RecordCommand(5,1,Id(s),3,Id(d),p);}cb.copyBufferToImage(s,d,layout,rs);
++  if(RendererLabBlackbox::Recording()) { for(const auto& r:rs){struct P{vk::BufferImageCopy r;vk::ImageLayout l;}p{r,layout};RecordCommand(5,1,Id(s),3,Id(d),p);} } cb.copyBufferToImage(s,d,layout,rs);
+  }
+  void copyImageToBuffer(vk::Image s,vk::ImageLayout layout,vk::Buffer d,vk::ArrayProxy<const vk::BufferImageCopy> rs) {
+-  for(const auto& r:rs){struct P{vk::BufferImageCopy r;vk::ImageLayout l;}p{r,layout};RecordCommand(6,3,Id(s),1,Id(d),p);}cb.copyImageToBuffer(s,layout,d,rs);
++  if(RendererLabBlackbox::Recording()) { for(const auto& r:rs){struct P{vk::BufferImageCopy r;vk::ImageLayout l;}p{r,layout};RecordCommand(6,3,Id(s),1,Id(d),p);} } cb.copyImageToBuffer(s,layout,d,rs);
+  }
+  void blitImage(vk::Image s,vk::ImageLayout sl,vk::Image d,vk::ImageLayout dl,vk::ArrayProxy<const vk::ImageBlit> rs,vk::Filter filter) {
+-  for(const auto& r:rs){struct P{vk::ImageBlit r;vk::ImageLayout s,d;vk::Filter f;}p{r,sl,dl,filter};RecordCommand(7,3,Id(s),3,Id(d),p);}cb.blitImage(s,sl,d,dl,rs,filter);
++  if(RendererLabBlackbox::Recording()) { for(const auto& r:rs){struct P{vk::ImageBlit r;vk::ImageLayout s,d;vk::Filter f;}p{r,sl,dl,filter};RecordCommand(7,3,Id(s),3,Id(d),p);} } cb.blitImage(s,sl,d,dl,rs,filter);
+  }
+  void clearColorImage(vk::Image d,vk::ImageLayout layout,const vk::ClearColorValue& value,vk::ArrayProxy<const vk::ImageSubresourceRange> rs) {
+-  for(const auto& r:rs){struct P{vk::ImageSubresourceRange r;vk::ClearColorValue v;vk::ImageLayout l;}p{r,value,layout};RecordCommand(8,0,0,3,Id(d),p);}cb.clearColorImage(d,layout,value,rs);
++  if(RendererLabBlackbox::Recording()) { for(const auto& r:rs){struct P{vk::ImageSubresourceRange r;vk::ClearColorValue v;vk::ImageLayout l;}p{r,value,layout};RecordCommand(8,0,0,3,Id(d),p);} } cb.clearColorImage(d,layout,value,rs);
+  }
+  void clearDepthStencilImage(vk::Image d,vk::ImageLayout layout,const vk::ClearDepthStencilValue& value,vk::ArrayProxy<const vk::ImageSubresourceRange> rs) {
+-  for(const auto& r:rs){struct P{vk::ImageSubresourceRange r;vk::ClearDepthStencilValue v;vk::ImageLayout l;}p{r,value,layout};RecordCommand(9,0,0,3,Id(d),p);}cb.clearDepthStencilImage(d,layout,value,rs);
++  if(RendererLabBlackbox::Recording()) { for(const auto& r:rs){struct P{vk::ImageSubresourceRange r;vk::ClearDepthStencilValue v;vk::ImageLayout l;}p{r,value,layout};RecordCommand(9,0,0,3,Id(d),p);} } cb.clearDepthStencilImage(d,layout,value,rs);
+  }
+  void pipelineBarrier2(const vk::DependencyInfo& info) {
+-  for(uint32_t i=0;i<info.imageMemoryBarrierCount;++i){const auto& r=info.pImageMemoryBarriers[i];RecordCommand(10,3,Id(r.image),3,Id(r.image),r,r.pNext?16:0);}
+-  for(uint32_t i=0;i<info.bufferMemoryBarrierCount;++i){const auto& r=info.pBufferMemoryBarriers[i];RecordCommand(11,1,Id(r.buffer),1,Id(r.buffer),r,r.pNext?16:0);}
++  if(RendererLabBlackbox::Recording()) { for(uint32_t i=0;i<info.imageMemoryBarrierCount;++i){const auto& r=info.pImageMemoryBarriers[i];RecordCommand(10,3,Id(r.image),3,Id(r.image),r,r.pNext?16:0);} }
++  if(RendererLabBlackbox::Recording()) { for(uint32_t i=0;i<info.bufferMemoryBarrierCount;++i){const auto& r=info.pBufferMemoryBarriers[i];RecordCommand(11,1,Id(r.buffer),1,Id(r.buffer),r,r.pNext?16:0);} }
+   cb.pipelineBarrier2(info);
+  }
+ };
+--- scripts/t1749/frozen/4365c6f0a6063dec/vk_master_semaphore.cpp
++++ scripts/t1743_blackbox/generated/4365c6f0a6063dec/vk_master_semaphore.cpp
+@@ -53,7 +53,7 @@
+         T272::RefreshResult(static_cast<int32_t>(counter_result),this_tick,reinterpret_cast<uintptr_t>(__builtin_extract_return_addr(__builtin_return_address(0))));
+         ASSERT_MSG(counter_result == vk::Result::eSuccess,
+                    "Failed to get master semaphore value: {}", vk::to_string(counter_result));
+-        Blackbox116::Observed(cntr,1);
++        if(RendererLabBlackbox::Recording()) Blackbox116::Observed(cntr,1);
+         counter = cntr;
+         if (counter < this_tick) {
+             return;
+@@ -75,7 +75,7 @@
+         .semaphoreCount=1,.pSemaphores=&semaphore.get(),.pValues=&tick};
+     const auto result=instance.GetDevice().waitSemaphores(&wait_info,timeout_ns);
+     TerminalGPU::Error("gpu.wait",int(result));
+-    if(result==vk::Result::eSuccess) Blackbox116::Observed(tick,2);
++    if(result==vk::Result::eSuccess) if(RendererLabBlackbox::Recording()) Blackbox116::Observed(tick,2);
+     T63::Result(static_cast<int32_t>(result));
+     if(result==vk::Result::eErrorDeviceLost) {Blackbox116::Dump("DeviceLost/wait", [&] { Journal115::Fatal(); T514::DeviceLost(instance.GetDevice(),instance.GetGraphicsQueue(),"wait"); });}
+ #ifdef __SWITCH__
+--- scripts/t1749/frozen/97d8ae1525b6321d/blackbox116.h
++++ scripts/t1743_blackbox/generated/97d8ae1525b6321d/blackbox116.h
+@@ -1,3 +1,4 @@
++#include "renderer_lab_state.h"
+ #include "va1354.h"
+ // SPDX-License-Identifier: GPL-2.0-or-later
+ #pragma once
+@@ -28,6 +29,7 @@
+  std::array<Slot,Capacity> slots{};
+  std::atomic<uint64_t> next{}, dropped{};
+  void Publish(T& value) {
++ if(!RendererLabBlackbox::Recording())return;
+   value.serial=next.fetch_add(1)+1; auto& s=slots[(value.serial-1)%Capacity];
+   if(s.busy.test_and_set(std::memory_order_acquire)) {++dropped;return;}
+   // A delayed publisher may never overwrite a newer generation of this slot.
+@@ -49,7 +51,8 @@
+ inline std::atomic_flag registry_lock{};
+ inline std::atomic<uint64_t> generations{}, registry_misses{}, dump_busy{};
+ inline std::atomic<uint64_t> current_tick{}, completed_tick{};
+-inline void Observed(uint64_t tick,uint64_t source) {Observation o{.tick=tick,.cpu_ns=ClockNs(),.source=source};observations.Publish(o);}
++inline void Observed(uint64_t tick,uint64_t source) {
++ if(!RendererLabBlackbox::Recording())return;Observation o{.tick=tick,.cpu_ns=ClockNs(),.source=source};observations.Publish(o);}
+ // Registry is a bounded probe table. Failure is explicit, never an invented generation.
+ inline Resource Lookup(uint64_t kind,uint64_t handle,bool create=false,Resource seed={}) {
+  Resource out{.kind=kind,.handle=handle};
+@@ -68,6 +71,7 @@
+  registry_lock.clear(std::memory_order_release);return out;
+ }
+ inline void EventFor(uint64_t action,Resource r,uint64_t tick=0,uint64_t done=0) {
++ if(!RendererLabBlackbox::Recording())return;
+  r.current=tick ? tick:current_tick.load();r.completed=done ? done:completed_tick.load();
+  Event e{.action=action,.resource=r,.flags=uint64_t(!tick)|uint64_t(!r.generation)*2,.cpu_ns=ClockNs()};events.Publish(e);
+ }
+@@ -85,6 +89,7 @@
+  EventFor(5,r);
+ }
+ inline void Life(uint64_t action,uint64_t kind,uint64_t h,uint64_t offset=0,uint64_t size=0,uint64_t tick=0,uint64_t done=0) {
++ if(!RendererLabBlackbox::Recording())return;
+  auto r=Lookup(kind,h);r.offset=offset;if(size)r.size=size;EventFor(action,r,tick,done);
+ }
+ inline Resource Use(uint64_t kind,uint64_t h,uint64_t tick,uint64_t& flags) {
+--- scripts/t1749/frozen/aa67b55559c9b06f/vk_scheduler.cpp
++++ scripts/t1743_blackbox/generated/aa67b55559c9b06f/vk_scheduler.cpp
+@@ -314,7 +314,7 @@
+     };
+ 
+     if (T487::Active()) T487::BeginRender(*this);
+-    Blackbox116::Rendering(rendering_info);
++    if(RendererLabBlackbox::Recording()) Blackbox116::Rendering(rendering_info);
+     current_cmdbuf.beginRendering(rendering_info);
+ }
+ 
+@@ -848,7 +848,7 @@
+         .pStencilAttachment = db.has_stencil ? &stencil_attachment : nullptr,
+     };
+ 
+-    Blackbox116::Rendering(rendering_info);
++    if(RendererLabBlackbox::Recording()) Blackbox116::Rendering(rendering_info);
+     current_cmdbuf.beginRendering(rendering_info);
+ }
+ 
+--- scripts/t1749/frozen/2c9312f18a2c0dcb/render116.h
++++ scripts/t1743_blackbox/generated/2c9312f18a2c0dcb/render116.h
+@@ -3,6 +3,7 @@
+ #include "commands116.h"
+ namespace Blackbox116 {
+ inline void Rendering(const vk::RenderingInfo& info) {
++ if(!RendererLabBlackbox::Recording())return;
+  auto emit=[&](uint64_t op,const vk::RenderingAttachmentInfo& attachment){
+   struct P {vk::Rect2D area;uint32_t layers,view_mask;VkRenderingAttachmentInfo attachment;};
+   P p{info.renderArea,info.layerCount,info.viewMask,static_cast<VkRenderingAttachmentInfo>(attachment)};
+--- scripts/t1749/frozen/4918a85cdc460601/commands116.h
++++ scripts/t1743_blackbox/generated/4918a85cdc460601/commands116.h
+@@ -10,6 +10,7 @@
+  return offset>r.size || size>r.size-offset ? 2:0;
+ }
+ template<class P> void RecordCommand(uint64_t op,uint64_t sk,uint64_t sh,uint64_t dk,uint64_t dh,const P& p,uint64_t flags=0) {
++ if(!RendererLabBlackbox::Recording())return;
+  CommandRow row{.cpu_ns=ClockNs(),.tick=current_tick.load(),.completed=completed_tick.load(),.opcode=op,.flags=flags|8,.bytes=sizeof(P)};
+  row.src=Lookup(sk,sh);row.dst=Lookup(dk,dh);
+  if((sh&&!row.src.generation)||(dh&&!row.dst.generation))row.flags|=1;
+@@ -22,38 +23,38 @@
+  vk::CommandBuffer cb;
+  explicit Command(vk::CommandBuffer c):cb(c){}
+  void copyBuffer(vk::Buffer s,vk::Buffer d,vk::ArrayProxy<const vk::BufferCopy> regions) {
+-  auto sr=Lookup(1,Id(s)),dr=Lookup(1,Id(d));
++  if(RendererLabBlackbox::Recording()) { auto sr=Lookup(1,Id(s)),dr=Lookup(1,Id(d));
+   for(const auto& r:regions)RecordCommand(1,1,Id(s),1,Id(d),r,Bounds(r.srcOffset,r.size,sr)|Bounds(r.dstOffset,r.size,dr));
++  }
+   cb.copyBuffer(s,d,regions);
+  }
+  void fillBuffer(vk::Buffer d,vk::DeviceSize offset,vk::DeviceSize size,uint32_t value) {
+-  auto r=Lookup(1,Id(d));uint64_t n=size==VK_WHOLE_SIZE && offset<=r.size ? r.size-offset:size;
+-  std::array<uint64_t,3> p={offset,size,value};RecordCommand(2,0,0,1,Id(d),p,Bounds(offset,n,r));cb.fillBuffer(d,offset,size,value);
++  if(RendererLabBlackbox::Recording()) { auto r=Lookup(1,Id(d));uint64_t n=size==VK_WHOLE_SIZE && offset<=r.size ? r.size-offset:size; std::array<uint64_t,3> p={offset,size,value};RecordCommand(2,0,0,1,Id(d),p,Bounds(offset,n,r)); } cb.fillBuffer(d,offset,size,value);
+  }
+  void updateBuffer(vk::Buffer d,vk::DeviceSize offset,vk::DeviceSize size,const void* data) {
+-  std::array<uint64_t,2> p={offset,size};RecordCommand(3,0,0,1,Id(d),p,Bounds(offset,size,Lookup(1,Id(d))));cb.updateBuffer(d,offset,size,data);
++  if(RendererLabBlackbox::Recording()) { std::array<uint64_t,2> p={offset,size};RecordCommand(3,0,0,1,Id(d),p,Bounds(offset,size,Lookup(1,Id(d)))); } cb.updateBuffer(d,offset,size,data);
+  }
+  void copyImage(vk::Image s,vk::ImageLayout sl,vk::Image d,vk::ImageLayout dl,vk::ArrayProxy<const vk::ImageCopy> rs) {
+-  for(const auto& r:rs){struct P{vk::ImageCopy r;vk::ImageLayout s,d;}p{r,sl,dl};RecordCommand(4,3,Id(s),3,Id(d),p);}cb.copyImage(s,sl,d,dl,rs);
++  if(RendererLabBlackbox::Recording()) { for(const auto& r:rs){struct P{vk::ImageCopy r;vk::ImageLayout s,d;}p{r,sl,dl};RecordCommand(4,3,Id(s),3,Id(d),p);} } cb.copyImage(s,sl,d,dl,rs);
+  }
+  void copyBufferToImage(vk::Buffer s,vk::Image d,vk::ImageLayout layout,vk::ArrayProxy<const vk::BufferImageCopy> rs) {
+-  for(const auto& r:rs){struct P{vk::BufferImageCopy r;vk::ImageLayout l;}p{r,layout};RecordCommand(5,1,Id(s),3,Id(d),p);}cb.copyBufferToImage(s,d,layout,rs);
++  if(RendererLabBlackbox::Recording()) { for(const auto& r:rs){struct P{vk::BufferImageCopy r;vk::ImageLayout l;}p{r,layout};RecordCommand(5,1,Id(s),3,Id(d),p);} } cb.copyBufferToImage(s,d,layout,rs);
+  }
+  void copyImageToBuffer(vk::Image s,vk::ImageLayout layout,vk::Buffer d,vk::ArrayProxy<const vk::BufferImageCopy> rs) {
+-  for(const auto& r:rs){struct P{vk::BufferImageCopy r;vk::ImageLayout l;}p{r,layout};RecordCommand(6,3,Id(s),1,Id(d),p);}cb.copyImageToBuffer(s,layout,d,rs);
++  if(RendererLabBlackbox::Recording()) { for(const auto& r:rs){struct P{vk::BufferImageCopy r;vk::ImageLayout l;}p{r,layout};RecordCommand(6,3,Id(s),1,Id(d),p);} } cb.copyImageToBuffer(s,layout,d,rs);
+  }
+  void blitImage(vk::Image s,vk::ImageLayout sl,vk::Image d,vk::ImageLayout dl,vk::ArrayProxy<const vk::ImageBlit> rs,vk::Filter filter) {
+-  for(const auto& r:rs){struct P{vk::ImageBlit r;vk::ImageLayout s,d;vk::Filter f;}p{r,sl,dl,filter};RecordCommand(7,3,Id(s),3,Id(d),p);}cb.blitImage(s,sl,d,dl,rs,filter);
++  if(RendererLabBlackbox::Recording()) { for(const auto& r:rs){struct P{vk::ImageBlit r;vk::ImageLayout s,d;vk::Filter f;}p{r,sl,dl,filter};RecordCommand(7,3,Id(s),3,Id(d),p);} } cb.blitImage(s,sl,d,dl,rs,filter);
+  }
+  void clearColorImage(vk::Image d,vk::ImageLayout layout,const vk::ClearColorValue& value,vk::ArrayProxy<const vk::ImageSubresourceRange> rs) {
+-  for(const auto& r:rs){struct P{vk::ImageSubresourceRange r;vk::ClearColorValue v;vk::ImageLayout l;}p{r,value,layout};RecordCommand(8,0,0,3,Id(d),p);}cb.clearColorImage(d,layout,value,rs);
++  if(RendererLabBlackbox::Recording()) { for(const auto& r:rs){struct P{vk::ImageSubresourceRange r;vk::ClearColorValue v;vk::ImageLayout l;}p{r,value,layout};RecordCommand(8,0,0,3,Id(d),p);} } cb.clearColorImage(d,layout,value,rs);
+  }
+  void clearDepthStencilImage(vk::Image d,vk::ImageLayout layout,const vk::ClearDepthStencilValue& value,vk::ArrayProxy<const vk::ImageSubresourceRange> rs) {
+-  for(const auto& r:rs){struct P{vk::ImageSubresourceRange r;vk::ClearDepthStencilValue v;vk::ImageLayout l;}p{r,value,layout};RecordCommand(9,0,0,3,Id(d),p);}cb.clearDepthStencilImage(d,layout,value,rs);
++  if(RendererLabBlackbox::Recording()) { for(const auto& r:rs){struct P{vk::ImageSubresourceRange r;vk::ClearDepthStencilValue v;vk::ImageLayout l;}p{r,value,layout};RecordCommand(9,0,0,3,Id(d),p);} } cb.clearDepthStencilImage(d,layout,value,rs);
+  }
+  void pipelineBarrier2(const vk::DependencyInfo& info) {
+-  for(uint32_t i=0;i<info.imageMemoryBarrierCount;++i){const auto& r=info.pImageMemoryBarriers[i];RecordCommand(10,3,Id(r.image),3,Id(r.image),r,r.pNext?16:0);}
+-  for(uint32_t i=0;i<info.bufferMemoryBarrierCount;++i){const auto& r=info.pBufferMemoryBarriers[i];RecordCommand(11,1,Id(r.buffer),1,Id(r.buffer),r,r.pNext?16:0);}
++  if(RendererLabBlackbox::Recording()) { for(uint32_t i=0;i<info.imageMemoryBarrierCount;++i){const auto& r=info.pImageMemoryBarriers[i];RecordCommand(10,3,Id(r.image),3,Id(r.image),r,r.pNext?16:0);} }
++  if(RendererLabBlackbox::Recording()) { for(uint32_t i=0;i<info.bufferMemoryBarrierCount;++i){const auto& r=info.pBufferMemoryBarriers[i];RecordCommand(11,1,Id(r.buffer),1,Id(r.buffer),r,r.pNext?16:0);} }
+   cb.pipelineBarrier2(info);
+  }
+ };
+--- scripts/t1749/frozen/1b83dd07496f8033/vk_rasterizer.cpp
++++ scripts/t1743_blackbox/generated/1b83dd07496f8033/vk_rasterizer.cpp
+@@ -410,7 +410,7 @@
+     const auto cmdbuf = scheduler.CommandBuffer();
+     cmdbuf.bindPipeline(vk::PipelineBindPoint::eCompute, pipeline->Handle());
+     if (T487::Active()) T487::BeginCompute(scheduler,cs.pgm_hash,-1);
+-    Blackbox116::Capture(scheduler.CurrentTick(),scheduler.GetMasterSemaphore()->KnownGpuTick(),pipeline->Handle(),pipeline->GetStage(Shader::LogicalStage::Compute).pgm_hash,set_writes,push_data,false,cs_program.dim_x,cs_program.dim_y,cs_program.dim_z,vk::Buffer{},0,0,std::ranges::any_of(pipeline->GetStage(Shader::LogicalStage::Compute).buffers,[](const auto& d){return d.buffer_type==Shader::BufferType::BdaPagetable;}));
++    if(RendererLabBlackbox::Recording()) Blackbox116::Capture(scheduler.CurrentTick(),scheduler.GetMasterSemaphore()->KnownGpuTick(),pipeline->Handle(),pipeline->GetStage(Shader::LogicalStage::Compute).pgm_hash,set_writes,push_data,false,cs_program.dim_x,cs_program.dim_y,cs_program.dim_z,vk::Buffer{},0,0,std::ranges::any_of(pipeline->GetStage(Shader::LogicalStage::Compute).buffers,[](const auto& d){return d.buffer_type==Shader::BufferType::BdaPagetable;}));
+     cmdbuf.dispatch(cs_program.dim_x, cs_program.dim_y, cs_program.dim_z);
+     Candidate115::AfterDispatch(cmdbuf);
+     preparation115.Consumed(scheduler.CurrentTick());
+@@ -454,7 +454,7 @@
+     const auto cmdbuf = scheduler.CommandBuffer();
+     cmdbuf.bindPipeline(vk::PipelineBindPoint::eCompute, pipeline->Handle());
+     if (T487::Active()) T487::BeginCompute(scheduler,pipeline->GetStage(Shader::LogicalStage::Compute).pgm_hash,-1);
+-    Blackbox116::Capture(scheduler.CurrentTick(),scheduler.GetMasterSemaphore()->KnownGpuTick(),pipeline->Handle(),pipeline->GetStage(Shader::LogicalStage::Compute).pgm_hash,set_writes,push_data,true,0,0,0,buffer->Handle(),base,size,std::ranges::any_of(pipeline->GetStage(Shader::LogicalStage::Compute).buffers,[](const auto& d){return d.buffer_type==Shader::BufferType::BdaPagetable;}));
++    if(RendererLabBlackbox::Recording()) Blackbox116::Capture(scheduler.CurrentTick(),scheduler.GetMasterSemaphore()->KnownGpuTick(),pipeline->Handle(),pipeline->GetStage(Shader::LogicalStage::Compute).pgm_hash,set_writes,push_data,true,0,0,0,buffer->Handle(),base,size,std::ranges::any_of(pipeline->GetStage(Shader::LogicalStage::Compute).buffers,[](const auto& d){return d.buffer_type==Shader::BufferType::BdaPagetable;}));
+     cmdbuf.dispatchIndirect(buffer->Handle(), base);
+     Candidate115::AfterDispatch(cmdbuf);
+     preparation115.Consumed(scheduler.CurrentTick());
+@@ -2059,7 +2059,7 @@
+ 
+     const auto cmdbuf = scheduler.CommandBuffer();
+     cmdbuf.bindPipeline(vk::PipelineBindPoint::eCompute, pipeline->Handle());
+-    Blackbox116::Capture(scheduler.CurrentTick(),scheduler.GetMasterSemaphore()->KnownGpuTick(),pipeline->Handle(),pipeline->GetStage(Shader::LogicalStage::Compute).pgm_hash,set_writes,push_data,false,cs_program.dim_x,cs_program.dim_y,cs_program.dim_z,vk::Buffer{},0,0,std::ranges::any_of(pipeline->GetStage(Shader::LogicalStage::Compute).buffers,[](const auto& d){return d.buffer_type==Shader::BufferType::BdaPagetable;}));
++    if(RendererLabBlackbox::Recording()) Blackbox116::Capture(scheduler.CurrentTick(),scheduler.GetMasterSemaphore()->KnownGpuTick(),pipeline->Handle(),pipeline->GetStage(Shader::LogicalStage::Compute).pgm_hash,set_writes,push_data,false,cs_program.dim_x,cs_program.dim_y,cs_program.dim_z,vk::Buffer{},0,0,std::ranges::any_of(pipeline->GetStage(Shader::LogicalStage::Compute).buffers,[](const auto& d){return d.buffer_type==Shader::BufferType::BdaPagetable;}));
+     cmdbuf.dispatch(cs_program.dim_x, cs_program.dim_y, cs_program.dim_z);
+     Candidate115::AfterDispatch(cmdbuf);
+     preparation115.Consumed(scheduler.CurrentTick());
+@@ -2099,7 +2099,7 @@
+ 
+     const auto cmdbuf = scheduler.CommandBuffer();
+     cmdbuf.bindPipeline(vk::PipelineBindPoint::eCompute, pipeline->Handle());
+-    Blackbox116::Capture(scheduler.CurrentTick(),scheduler.GetMasterSemaphore()->KnownGpuTick(),pipeline->Handle(),pipeline->GetStage(Shader::LogicalStage::Compute).pgm_hash,set_writes,push_data,true,0,0,0,buffer->Handle(),base,size,std::ranges::any_of(pipeline->GetStage(Shader::LogicalStage::Compute).buffers,[](const auto& d){return d.buffer_type==Shader::BufferType::BdaPagetable;}));
++    if(RendererLabBlackbox::Recording()) Blackbox116::Capture(scheduler.CurrentTick(),scheduler.GetMasterSemaphore()->KnownGpuTick(),pipeline->Handle(),pipeline->GetStage(Shader::LogicalStage::Compute).pgm_hash,set_writes,push_data,true,0,0,0,buffer->Handle(),base,size,std::ranges::any_of(pipeline->GetStage(Shader::LogicalStage::Compute).buffers,[](const auto& d){return d.buffer_type==Shader::BufferType::BdaPagetable;}));
+     cmdbuf.dispatchIndirect(buffer->Handle(), base);
+     Candidate115::AfterDispatch(cmdbuf);
+     preparation115.Consumed(scheduler.CurrentTick());
+--- scripts/t1749/frozen/b3813826f23b3877/capture116.h
++++ scripts/t1743_blackbox/generated/b3813826f23b3877/capture116.h
+@@ -7,6 +7,7 @@
+ template<class Writes,class Push> void Capture(uint64_t tick,uint64_t done,vk::Pipeline pipeline,uint64_t shader,
+  const Writes& writes,const Push& push,bool indirect,uint64_t x,uint64_t y,uint64_t z,
+  vk::Buffer args={},uint64_t base=0,uint64_t argsize=0,bool direct_addresses=false) {
++ if(!RendererLabBlackbox::Recording())return;
+  auto& d=scratch;
+  d.cpu_ns=ClockNs();
+  d.tick=tick;d.completed=done;d.pipeline=Id(pipeline);d.shader=shader;d.indirect=indirect;
+--- scripts/t1749/frozen/d4d3ca2c06db583f/texture_cache.cpp
++++ scripts/t1743_blackbox/generated/d4d3ca2c06db583f/texture_cache.cpp
+@@ -1245,7 +1245,7 @@
+ 
+ void TextureCache::DeleteImage(ImageId image_id) {
+     Image& image = slot_images[image_id];
+-    Blackbox116::Life(2,3,Blackbox116::Id(image.GetImage()),0,image.info.guest_size,scheduler.CurrentTick(),scheduler.GetMasterSemaphore()->KnownGpuTick());
++    if(RendererLabBlackbox::Recording()) Blackbox116::Life(2,3,Blackbox116::Id(image.GetImage()),0,image.info.guest_size,scheduler.CurrentTick(),scheduler.GetMasterSemaphore()->KnownGpuTick());
+     ASSERT_MSG(!image.IsTracked(), "Image was not untracked");
+     ASSERT_MSG(False(image.flags & ImageFlagBits::Registered), "Image was not unregistered");
+ 
+@@ -2483,7 +2483,7 @@
+ 
+ void TextureCache::DeleteImage(ImageId image_id) {
+     Image& image = slot_images[image_id];
+-    Blackbox116::Life(2,3,Blackbox116::Id(image.GetImage()),0,image.info.guest_size,scheduler.CurrentTick(),scheduler.GetMasterSemaphore()->KnownGpuTick());
++    if(RendererLabBlackbox::Recording()) Blackbox116::Life(2,3,Blackbox116::Id(image.GetImage()),0,image.info.guest_size,scheduler.CurrentTick(),scheduler.GetMasterSemaphore()->KnownGpuTick());
+     ASSERT_MSG(!image.IsTracked(), "Image was not untracked");
+     ASSERT_MSG(False(image.flags & ImageFlagBits::Registered), "Image was not unregistered");
+ 
+--- scripts/t1749/frozen/e9b7288bf7a1de5c/image_view.cpp
++++ scripts/t1743_blackbox/generated/e9b7288bf7a1de5c/image_view.cpp
+@@ -154,6 +154,6 @@
+         info.range.base.layer + info.range.extent.layers - 1, view_aspect);
+ }
+ 
+-ImageView::~ImageView() { if(image_view) Blackbox116::Life(3,2,Blackbox116::Id(*image_view)); }
++ImageView::~ImageView() { if(image_view) if(RendererLabBlackbox::Recording()) Blackbox116::Life(3,2,Blackbox116::Id(*image_view)); }
+ 
+ } // namespace VideoCore
+--- scripts/t1749/frozen/836827a377a47168/image.cpp
++++ scripts/t1743_blackbox/generated/836827a377a47168/image.cpp
+@@ -98,14 +98,14 @@
+ 
+ UniqueImage::~UniqueImage() {
+     if (image) {
+-        Blackbox116::Life(3,3,Blackbox116::Id(image));
++        if(RendererLabBlackbox::Recording()) Blackbox116::Life(3,3,Blackbox116::Id(image));
+         vmaDestroyImage(allocator, image, allocation);
+     }
+ }
+ 
+ void UniqueImage::Destroy() {
+     if (image) {
+-        Blackbox116::Life(3,3,Blackbox116::Id(image));
++        if(RendererLabBlackbox::Recording()) Blackbox116::Life(3,3,Blackbox116::Id(image));
+         vmaDestroyImage(allocator, image, allocation);
+         image = vk::Image{};
+         allocation = {};
+--- scripts/t1749/frozen/6b47c3b01164d882/blackbox116.h
++++ scripts/t1743_blackbox/generated/6b47c3b01164d882/blackbox116.h
+@@ -1,3 +1,4 @@
++#include "renderer_lab_state.h"
+ #include "va1354.h"
+ // SPDX-License-Identifier: GPL-2.0-or-later
+ #pragma once
+@@ -28,6 +29,7 @@
+  std::array<Slot,Capacity> slots{};
+  std::atomic<uint64_t> next{}, dropped{};
+  void Publish(T& value) {
++ if(!RendererLabBlackbox::Recording())return;
+   value.serial=next.fetch_add(1)+1; auto& s=slots[(value.serial-1)%Capacity];
+   if(s.busy.test_and_set(std::memory_order_acquire)) {++dropped;return;}
+   // A delayed publisher may never overwrite a newer generation of this slot.
+@@ -49,7 +51,8 @@
+ inline std::atomic_flag registry_lock{};
+ inline std::atomic<uint64_t> generations{}, registry_misses{}, dump_busy{};
+ inline std::atomic<uint64_t> current_tick{}, completed_tick{};
+-inline void Observed(uint64_t tick,uint64_t source) {Observation o{.tick=tick,.cpu_ns=ClockNs(),.source=source};observations.Publish(o);}
++inline void Observed(uint64_t tick,uint64_t source) {
++ if(!RendererLabBlackbox::Recording())return;Observation o{.tick=tick,.cpu_ns=ClockNs(),.source=source};observations.Publish(o);}
+ // Registry is a bounded probe table. Failure is explicit, never an invented generation.
+ inline Resource Lookup(uint64_t kind,uint64_t handle,bool create=false,Resource seed={}) {
+  Resource out{.kind=kind,.handle=handle};
+@@ -68,6 +71,7 @@
+  registry_lock.clear(std::memory_order_release);return out;
+ }
+ inline void EventFor(uint64_t action,Resource r,uint64_t tick=0,uint64_t done=0) {
++ if(!RendererLabBlackbox::Recording())return;
+  r.current=tick ? tick:current_tick.load();r.completed=done ? done:completed_tick.load();
+  Event e{.action=action,.resource=r,.flags=uint64_t(!tick)|uint64_t(!r.generation)*2,.cpu_ns=ClockNs()};events.Publish(e);
+ }
+@@ -85,6 +89,7 @@
+  EventFor(5,r);
+ }
+ inline void Life(uint64_t action,uint64_t kind,uint64_t h,uint64_t offset=0,uint64_t size=0,uint64_t tick=0,uint64_t done=0) {
++ if(!RendererLabBlackbox::Recording())return;
+  auto r=Lookup(kind,h);r.offset=offset;if(size)r.size=size;EventFor(action,r,tick,done);
+ }
+ inline Resource Use(uint64_t kind,uint64_t h,uint64_t tick,uint64_t& flags) {
