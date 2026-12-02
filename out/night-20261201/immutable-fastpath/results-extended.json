@@ -1,0 +1,157 @@
+{
+  "task": "T1792",
+  "tests": [
+    {
+      "name": "build-state-0xa000",
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-static",
+        "-no-pie",
+        "-O2",
+        "-DLIFT_INDIRECT_CACHE",
+        "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/immutable_fastpath",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath/extended-cache.c",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath/extended-cache.S",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath/bare_dispatch_guest.S",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath/dispatch_gen.o",
+        "-o",
+        "/tmp/me1-build/t1792/state-0xa000"
+      ],
+      "returncode": 0,
+      "duration_s": 0.8554129919975821
+    },
+    {
+      "name": "state-0xa000",
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/tmp/me1-build/t1792/state-0xa000"
+      ],
+      "returncode": 0,
+      "duration_s": 0.02227421100178617
+    },
+    {
+      "name": "build-state-0x0000",
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-static",
+        "-no-pie",
+        "-O2",
+        "-DLIFT_INDIRECT_CACHE",
+        "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/immutable_fastpath",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath/extended-cache.c",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath/extended-cache.S",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath/bare_dispatch_guest.S",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath/dispatch_gen.o",
+        "-o",
+        "/tmp/me1-build/t1792/state-0x0000"
+      ],
+      "returncode": 0,
+      "duration_s": 0.8584439549995295
+    },
+    {
+      "name": "state-0x0000",
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/tmp/me1-build/t1792/state-0x0000"
+      ],
+      "returncode": 0,
+      "duration_s": 0.018241442001453834
+    },
+    {
+      "name": "build-state-0xf000",
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-static",
+        "-no-pie",
+        "-O2",
+        "-DLIFT_INDIRECT_CACHE",
+        "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/immutable_fastpath",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath/extended-cache.c",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath/extended-cache.S",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath/bare_dispatch_guest.S",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath/dispatch_gen.o",
+        "-o",
+        "/tmp/me1-build/t1792/state-0xf000"
+      ],
+      "returncode": 0,
+      "duration_s": 0.7553590730021824
+    },
+    {
+      "name": "state-0xf000",
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/tmp/me1-build/t1792/state-0xf000"
+      ],
+      "returncode": 0,
+      "duration_s": 0.020147932998952456
+    },
+    {
+      "name": "build-state-0x5000",
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-static",
+        "-no-pie",
+        "-O2",
+        "-DLIFT_INDIRECT_CACHE",
+        "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/immutable_fastpath",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath/extended-cache.c",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath/extended-cache.S",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath/bare_dispatch_guest.S",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath/dispatch_gen.o",
+        "-o",
+        "/tmp/me1-build/t1792/state-0x5000"
+      ],
+      "returncode": 0,
+      "duration_s": 0.752436303999275
+    },
+    {
+      "name": "state-0x5000",
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/tmp/me1-build/t1792/state-0x5000"
+      ],
+      "returncode": 0,
+      "duration_s": 0.017461688999901526
+    },
+    {
+      "name": "build-asm-synthetic",
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-O2",
+        "-static",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath/synthetic.c",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath/resolver.S",
+        "-o",
+        "/tmp/me1-build/t1792/synthetic"
+      ],
+      "returncode": 0,
+      "duration_s": 0.22684610999931465
+    },
+    {
+      "name": "asm-synthetic",
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/tmp/me1-build/t1792/synthetic"
+      ],
+      "returncode": 0,
+      "duration_s": 0.01451065899891546
+    }
+  ],
+  "status": "EXTENDED_BANKS_PASS",
+  "all_allocated_C_sections_identical": true,
+  "index_sha256": "52cc7702bd0d60a2dc3b0216541067b6db7f4cb3f0b39370ce6aaa2d8e31c5b5",
+  "limits": [
+    "Bound exhaustion returns failure to original slow path; synthetic resolver does not execute target pointers",
+    "No physical weak-order proof; final candidate relocation/startup/ISA gates remain required"
+  ]
+}

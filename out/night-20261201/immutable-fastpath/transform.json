@@ -1,0 +1,26 @@
+{
+  "name": "immutable-fastpath",
+  "script": {
+    "local_path": "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/immutable_fastpath/produce.py",
+    "git_path": "scripts/immutable_fastpath/produce.py"
+  },
+  "inputs": [
+    {
+      "local_path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hash/dispatch_gen.c"
+    },
+    {
+      "local_path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/bare_dispatch_guest.S"
+    },
+    {
+      "local_path": "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/immutable_fastpath/probe.inc"
+    }
+  ],
+  "outputs": [
+    "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath/dispatch_gen.c",
+    "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath/bare_dispatch_guest.S"
+  ],
+  "command": [
+    "/usr/bin/python3",
+    "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/immutable_fastpath/produce.py"
+  ]
+}
