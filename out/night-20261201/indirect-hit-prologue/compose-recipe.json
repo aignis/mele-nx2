@@ -1,0 +1,14 @@
+{
+  "task": "T1865",
+  "interface": "indirect-hit-prologue-compose-v1",
+  "status": "HEADER_PREPARING_ISOLATED_PILOT",
+  "objects_ready": false,
+  "global_pass": false,
+  "parent": "out/night-20261201/I06-packed-cache/verification.json",
+  "parent_source": "out/night-20261201/packed-cache-asm/candidate.S",
+  "parent_source_sha256": "cfba158581bb1a78f4205c601c34eab827eddbf043167a10df64336b927644ac",
+  "activation": "LIFT_INDIRECT_HIT_PROLOGUE default0; active only packed=1 and STATS undefined; otherwise exact parent path",
+  "allowed_substitution": "bare_dispatch_guest.o only, NOT COMPOSED",
+  "scope": "isolated objects and real ABI banks; no link/NRO/FTP/I06 edits",
+  "utc": "2026-12-02T04:13:37.619338+00:00"
+}
