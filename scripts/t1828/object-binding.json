@@ -1,0 +1,48 @@
+{
+  "objects": [
+    {
+      "mode": "ON",
+      "define": 1,
+      "object_sha256": "c032e68048e2b1418805f1743dbdcde935ee448ab27a5380a8793e66c0d23a22",
+      "receipt_sha256": "b4cf441bf677c4a967e6b267ce64353d70370fa3b2b90e3e4ac57157e4ba7ec5",
+      "source_commit": "6fc065c80dd468b4407a5c7c090f24572122ab4c"
+    },
+    {
+      "mode": "OFF",
+      "define": 0,
+      "object_sha256": "30f65e67b0f4bdec530a3a594009c49f4d42fda77c6d13770bf87edba0daa85b",
+      "receipt_sha256": "f26be9d25fedb30c27d3ecbdc25d1bb42e4f2330f12ef512e0ef07f4455e8f7d",
+      "source_commit": "6fc065c80dd468b4407a5c7c090f24572122ab4c"
+    }
+  ],
+  "default_off_allocated_and_relocations_identical": true,
+  "compared_sections": [
+    ".text",
+    ".data",
+    ".bss",
+    ".text.me1_diag_block",
+    ".rela.text.me1_diag_block",
+    ".text.recomp_note_target",
+    ".rodata.str1.8",
+    ".text.lift_placeholder_hit",
+    ".rela.text.lift_placeholder_hit",
+    ".text.host_shim_hit",
+    ".rela.text.host_shim_hit",
+    ".text.me1_dispatch_external_c",
+    ".rela.text.me1_dispatch_external_c",
+    ".text.lift_patch_imports",
+    ".rela.text.lift_patch_imports",
+    ".text.lift_terminal_resolve_fast",
+    ".rela.text.lift_terminal_resolve_fast",
+    ".tbss",
+    ".eh_frame",
+    ".rela.eh_frame"
+  ],
+  "opt_in_changed_sections": [
+    ".text.lift_patch_imports",
+    ".rela.text.lift_patch_imports",
+    ".eh_frame"
+  ],
+  "isa_decoded_words": 1290,
+  "nobits_comparison": "type/size checked; no nonexistent file payload read"
+}
