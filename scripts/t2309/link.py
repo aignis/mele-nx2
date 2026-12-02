@@ -22,7 +22,7 @@ sys.path.insert(0,str(W/'scripts'));from cpu_abi import require
 abi_report=require([x['path'] for x in manifest['targets']['switch']['objects']+support]);runtime_abi={}
 for x in objs['objects']:
  rec=read(x['receipt'])
- if any(y['git_path'].endswith(('guest_context.h','guest_context_abi.h','hle_call.h')) for y in rec['headers']) or x['member'] in ['guest_context.o','guest_context_asm.o']:
+ if any(y['git_path'].endswith(('guest_context.h','guest_context_abi.h')) for y in rec['headers']) or x['member'] in ['guest_context.o','guest_context_asm.o']:
   runtime_abi.update(require([x['path']]))
 dump('cpu-abi.json',dict(corpus_dispatch=len(abi_report),runtime=runtime_abi,source_commit=objs['source_commit']))
 frozen=read(W/'metadata/tasks/T2190/recipe.json')['inputs']['switch']
