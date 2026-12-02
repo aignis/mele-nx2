@@ -1,7 +1,8 @@
 """Compile the controller and changed entry/UI/snapshot units for Switch with receipts."""
 from pathlib import Path
-import subprocess,shlex,json,hashlib,shutil,sys
+import subprocess,shlex,json,hashlib,shutil,sys,os
 W=Path(__file__).resolve().parents[2];R=Path('/mnt/v/masseffect/me1-sw2');O=R/'out/t2247-trace-controller';B=Path('/tmp/me1-build/t2247/switch');B.mkdir(parents=True,exist_ok=True)
+os.environ.update(GIT_DIR='/mnt/v/masseffect/me1-sw2/.git/worktrees/wt-e1-plan-runtime',GIT_COMMON_DIR='/mnt/v/masseffect/me1-sw2/.git',GIT_WORK_TREE=str(W))
 assert all(shutil.disk_usage(p).free>40*1024**3 for p in ['/mnt/c','/mnt/v','/tmp'])
 sys.path.insert(0,str(W/'scripts/t1987'));from compile_with_receipt import compile_with_receipt
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
@@ -28,7 +29,8 @@ for name in ['lift_trace_capture','lift_trace_capture_switch','runtime_lift','li
   assert source.read_bytes().replace(b'\r\n',b'\n')==blob;source.write_bytes(blob)
  assert source.read_bytes()==blob
  receipt=O/(name+'.compile.json');obj=B/(name+'.o')
- rec=compile_with_receipt(object_path=str(obj),receipt_path=str(receipt),command=cmd,source_repo=str(W),source_commit=commit,sources=[(source.relative_to(W).as_posix(),str(source))],depfile=str(B/(name+'.d')),depfile_repo_root=str(W))
+ rec,rc,stdout,stderr=compile_with_receipt(object_path=str(obj),receipt_path=str(receipt),command=cmd,source_repo=str(W),source_commit=commit,sources=[(source.relative_to(W).as_posix(),str(source))],depfile=str(B/(name+'.d')),depfile_repo_root=str(W))
+ (O/(name+'.log')).write_text(stdout+stderr);assert rc==0,(name,stderr[-3000:])
  dest=O/(name+'.o');shutil.copyfile(obj,dest);rows.append(dict(name=dest.name,path=str(dest),sha256=sha(dest),receipt=str(receipt),receipt_sha256=sha(receipt)))
 subprocess.run(['/opt/devkitpro/devkitA64/bin/aarch64-none-elf-ar','rcs',str(O/'libt2247-controller-check.a'),*[str(O/r['name']) for r in rows]],check=True)
 (O/'switch-check.json').write_text(json.dumps(dict(task='T2247',source_commit=commit,objects=rows,limit='Targeted objects only; E2 owns full uniform runtime closure and final NRO link.'),indent=2)+'\n')
