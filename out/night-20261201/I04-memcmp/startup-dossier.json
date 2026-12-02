@@ -5070,7 +5070,9 @@
     "Independent TLS pointer semantic and provider review",
     "Final ISA",
     "Physical startup",
-    "Inherited full source-object provenance"
+    "Inherited full source-object provenance",
+    "Resolve TLS .tdata+7520 pointer identity before startup approval; see tls-check.py"
   ],
-  "provider_evidence": "provider-map.json"
+  "provider_evidence": "provider-map.json",
+  "TLS_check": "PASS layout/sizes/flags/alignment I02; initialized payload has one pointer delta at .tdata+7520:0xad6a538 ->0xad6a548, unresolved identity; independent semantic review required"
 }

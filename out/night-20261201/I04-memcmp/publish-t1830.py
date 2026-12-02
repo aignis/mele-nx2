@@ -5,7 +5,7 @@ assert (O/'verification.json').exists()
 env=os.environ.copy();env['GIT_INDEX_FILE']='/tmp/me1-build/t1830-I04/publication-t1830-index'
 def git(*args,input=None):return subprocess.check_output(['git','-C',str(repo),*args],input=input,env=env).decode().strip()
 parent=json.loads((O/'preflight.json').read_text())['integration_reference']['local_commit'];branch='entrega/1830-I04-memcmp'
-assert not git('branch','--list',branch),'Branch already exists; preserve it'
+parent=git('rev-parse',branch) # Append correction without rewriting published history.
 identity={'repository':str(repo),'local_integration':git('rev-parse','integration/me1'),'composition_parent':parent,'remote_integration':git('ls-remote','origin','refs/heads/integration/me1'),'tree_status':git('status','--porcelain'),'utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'free_bytes':{p:shutil.disk_usage(p).free for p in ['/mnt/c','/mnt/v','/']}}
 (O/'publication-identity.json').write_text(json.dumps(identity,indent=2))
 git('read-tree',parent)

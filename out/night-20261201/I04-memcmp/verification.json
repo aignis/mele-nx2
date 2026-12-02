@@ -215,7 +215,10 @@
     "wrappers_consumers": "PASS_STATIC",
     "banks": "Producer banks reused by frozen hash, not repeated",
     "frozen_and_staged_postlink_recheck": "PASS",
-    "selected_receipt_sha256": "c032e68048e2b1418805f1743dbdcde935ee448ab27a5380a8793e66c0d23a22"
+    "selected_receipt_sha256": "c032e68048e2b1418805f1743dbdcde935ee448ab27a5380a8793e66c0d23a22",
+    "TLS_layout_sizes_flags_alignment": "PASS_EXACT_I02",
+    "TLS_payload": "PENDING_INDEPENDENT_POINTER_IDENTITY_AT_7520",
+    "DMB_diagnostic_sampling_preserved": "Frozen sole-delta object; see preflight incremental-expectations.json and hash-bound producer banks"
   },
   "startup_dossier": "out/night-20261201/I04-memcmp/startup-dossier.json",
   "delivery_classification": "PARTIAL_DIAGNOSTIC",
@@ -225,5 +228,72 @@
     "isa": "PENDING",
     "ftp": false
   },
-  "ftp": false
+  "ftp": false,
+  "activation": {
+    "task": "T1828",
+    "status": "PASS_ACTIVATION_ONLY",
+    "existing_activation": "T1816 effective provider reads getenv ME1_FAST_MEMCMP only; unlike ME1_FAST_HLE no compile fallback exists. No existing memcmp per-build activation found.",
+    "examined_sources": {
+      "scripts/t1816/candidate-lift_dispatch.c": "b325ba5071000a9d1e7c2f89c947eb726293860e3aee9e5266823c8535eca860"
+    },
+    "build_define": "-DME1_FAST_MEMCMP_DEFAULT=1",
+    "source_default": "OFF when macro absent or0",
+    "environment_precedence": "Absent environment uses opted-in build default. Explicit0 remains OFF, exact1 ON; empty/other strings OFF. Existing tier2/global/diagnostic gates unchanged.",
+    "source_inverse_exact": true,
+    "source_default_off": true,
+    "source_sha256": "d6832e8855f44fc4b5921f400799ec31c934193844d933ebb0018da2dd9a0c0c",
+    "sealed_source_sha256": "b325ba5071000a9d1e7c2f89c947eb726293860e3aee9e5266823c8535eca860",
+    "active_object": {
+      "path": "out/night-20261201/fast-memcmp-active/ON/lift_dispatch.o",
+      "sha256": "c032e68048e2b1418805f1743dbdcde935ee448ab27a5380a8793e66c0d23a22",
+      "bytes": 78160
+    },
+    "off_control_object": {
+      "path": "out/night-20261201/fast-memcmp-active/OFF/lift_dispatch.o",
+      "sha256": "30f65e67b0f4bdec530a3a594009c49f4d42fda77c6d13770bf87edba0daa85b",
+      "bytes": 78104
+    },
+    "source_commit": "6fc065c80dd468b4407a5c7c090f24572122ab4c",
+    "counter_results": {
+      "source-default": "ACTIVE_BRIDGE_PASS cases=72 fast=6 slow=66 guards=22 explicit0_restores_OFF gates5 tier2_other6_zero history_checked",
+      "build-OFF": "ACTIVE_BRIDGE_PASS cases=72 fast=6 slow=66 guards=22 explicit0_restores_OFF gates5 tier2_other6_zero history_checked",
+      "build-ON": "ACTIVE_BRIDGE_PASS cases=72 fast=18 slow=54 guards=22 explicit0_restores_OFF gates5 tier2_other6_zero history_checked",
+      "history-ON": "ACTIVE_BRIDGE_PASS cases=72 fast=0 slow=72 guards=22 explicit0_restores_OFF gates5 tier2_other6_zero history_checked"
+    },
+    "expected_default_ON": "ME1_FAST_MEMCMP absent selects only untagged lift_fast_memcmp; exact0 returns OFF and exact1 ON. Existing ME1_FAST_HLE and diagnostic vetoes can still prevent fast execution.",
+    "selector_matrix": [
+      "absent",
+      "0",
+      "1",
+      "0",
+      "absent",
+      "",
+      "01",
+      "10",
+      "true",
+      "1 ",
+      " 1"
+    ],
+    "gates": [
+      "global fast disabled",
+      "trace budget nonzero",
+      "HLE limit nonzero",
+      "diagnostic block",
+      "heap stats enabled",
+      "history build"
+    ],
+    "default_OFF_payload_equivalent_to_sealed": true,
+    "activation_bank": "out/night-20261201/fast-memcmp-active/bank-results.json",
+    "instructions_for_E2": [
+      "Use ON/lift_dispatch.o as sole replacement of I02 lift_dispatch.o; the flag is already compiled into this object",
+      "Do not add global tier2, UI, startup code or SD environment configuration",
+      "Keep OFF/lift_dispatch.o as excluded control evidence; do not include both providers",
+      "Keep all other545 I02 inputs including quota unchanged; source default remains OFF for builds without this define",
+      "Name candidate I04-memcmp; perform link/check_nro, final independent review/startup/ISA before any delivery"
+    ],
+    "physical_validation": false,
+    "frequency_and_gain": "UNKNOWN"
+  },
+  "activation_sha256": "15fea9cae3789e9ddf91db277d7f03d72168f60a8e885fcd2bacb3ea9e0e26dd",
+  "startup_dossier_sha256": "9926f1e302dc3d633093c6e22ab954995191c15f208f65e49c626349f7c97dae"
 }
