@@ -983,7 +983,7 @@
     "Missing prerequisites make a literal/direct transplant inapplicable; they do not prove a future adapted joint port impossible.",
     "T1968 raw research was not located; its committed plan conclusion is reused and checked against pinned sources."
   ],
-  "assessment_script_sha256": "5e060ccdd2fbd02d883b6181fcc445baea3b56c5524dae325e311ea4e2c258c9",
+  "assessment_script_sha256": "e4e0946a8aebd2e4bf61661fa7fa1893d4ba4fae00a6d1188fef3cd2a50ef6fb",
   "disk": {
     "utc": "2026-12-02T15:36:48.459935+00:00",
     "C_free_bytes": 248161677312,
@@ -996,5 +996,6 @@
     "base_commit": "36266fabd4854aa5f97705ae522ee62897ff0fd2",
     "production_diff": "",
     "note": "Only assessment scripts/metadata added; four unrelated untracked shell scripts retained."
-  }
+  },
+  "assessment_script_hash_basis": "Git blob bytes (LF); Windows checkout may use CRLF"
 }
