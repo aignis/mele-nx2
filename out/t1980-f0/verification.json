@@ -1,0 +1,68 @@
+{
+  "task": "T1980",
+  "source_commit": "4626c2106b6a83c9a83fff48d82fbe3fdd224ed4",
+  "link": "PASS",
+  "check_nro": "PASS",
+  "artifacts": {
+    "F0-base133-ME1.elf": {
+      "bytes": 385994784,
+      "sha256": "9eb4a13b3bca71d2f04ad371aa996730605291ea35899a164905f21113d534e3"
+    },
+    "F0-base133-ME1-nx2.elf": {
+      "bytes": 385994784,
+      "sha256": "f4b90d1665ccfdd65566bc6fb00847c9494ef08531e3fe043a94ca3c8626df1c"
+    },
+    "F0-base133-ME1.nro": {
+      "bytes": 189616184,
+      "sha256": "7e946fda187e485f1cecb88fb11d4ce2cba23835ab87be7dc07143c7ee375d14"
+    },
+    "F0-base133-ME1.map": {
+      "bytes": 26437988,
+      "sha256": "d38b4938fe680f5411173c5fdf2be783c10a5f2e0cb74a3509f541fb18361aca"
+    }
+  },
+  "identical_nro133": false,
+  "FTP": false,
+  "review": "PENDING",
+  "ISA": "PENDING",
+  "Thor": "PENDING Normandy",
+  "Auditor": "PENDING valida la fase contra el plan",
+  "qemu": {
+    "status": "PASS",
+    "cases": 64,
+    "results": [
+      {
+        "command": [
+          "/mnt/v/masseffect/me1-sw2/out/127-cpu-jumptables/t1511/qemu/native",
+          "/mnt/v/masseffect/me1-sw2/out/126-cpu-jumptable/guest_image.bin",
+          "/mnt/v/masseffect/me1-sw2/out/t1980-f0/qemu-native.bin"
+        ],
+        "rc": 0,
+        "sha256": "bdb71a9fcbaefc7f8b6deda69a86d869bc62ae1ac34ce478ac22798c01b3f740"
+      },
+      {
+        "command": [
+          "qemu-aarch64-static",
+          "/mnt/v/masseffect/me1-sw2/out/127-cpu-jumptables/t1511/qemu/arm",
+          "/mnt/v/masseffect/me1-sw2/out/126-cpu-jumptable/guest_image.bin",
+          "/mnt/v/masseffect/me1-sw2/out/t1980-f0/qemu-arm.bin"
+        ],
+        "rc": 0,
+        "sha256": "bdb71a9fcbaefc7f8b6deda69a86d869bc62ae1ac34ce478ac22798c01b3f740"
+      }
+    ],
+    "scope": "Repeated133 corpus directed table dispatch bank; not Horizon or game execution"
+  },
+  "startup_dossier": "out/t1980-f0/startup-dossier.json",
+  "phase_closed": false,
+  "identity133_claimed": false,
+  "physical_evidence_inherited": false,
+  "gate_note": "LINK and check_nro PASS; review/ISA/Auditor pending. Allocated binary differences enumerated in startup-dossier.json; no exact133 identity claim.",
+  "test_instructions": [
+    "Sin FTP; esperar revisi?n, ISA y Auditor antes de instalar.",
+    "Cuando est? autorizado, abrir F0-base133-ME1.nro con la configuraci?n133.",
+    "Comprobar loader2 >=25 FPS, cartela y salida de Bink sin DeviceLost.",
+    "Cargar el guardado real y comprobar Normandy estable.",
+    "Medir con partida y c?mara id?nticas; recoger logs con tools/sw2_ftp."
+  ]
+}
