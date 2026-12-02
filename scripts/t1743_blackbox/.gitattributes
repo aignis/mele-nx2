@@ -1,1 +1,2 @@
 blackbox.patch whitespace=-blank-at-eol
+generated/** whitespace=-blank-at-eol,cr-at-eol
