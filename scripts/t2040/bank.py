@@ -56,19 +56,42 @@ for(int trial=0;trial<800;++trial){Reference r;Candidate c;
 Reference r;Candidate c;
 for(Image im:std::vector<Image>{{{(1<<20)-1,3<<20},0,true},{{(1<<20)-1,1},0,false},{{2<<20,2<<20},0,true},{{(1<<20)-1,2<<20},0,true}}){int id=r.slot_images.size();r.slot_images.push_back(im);c.slot_images.push_back(im);reg(r,id);reg(c,id);}
 for(u64 a:{u64(0),u64((1<<20)-1),u64(1<<20),u64(2<<20),u64(8<<20)})for(size_t n:{size_t(1),size_t(2<<20),size_t(4<<20)})for(bool v:{false,true})for(int m:{T8_COMPUTE_BASE_ADDR,T8_COMPUTE_RANGE_OVERLAP}){T8::Diag::mode=m;c.page_table.queries=0;assert(r.FindImageFromRange(a,n,v)==c.FindImageFromRange(a,n,v));if(m==T8_COMPUTE_BASE_ADDR)assert(c.page_table.queries==1);for(auto& im:c.slot_images)assert(!(im.flags&128));++cases;}
-// A pre-existing Picked mark must suppress the image and remain set.
+// Picked is no longer traversal state: a stale bit must neither suppress nor be mutated.
 Candidate marked;marked.slot_images.push_back({{123,10},128,true});reg(marked,0);int visited=0;
-marked.ForEachImageInRegion<true>(123,10,[&](int,Image&){++visited;});assert(visited==0&&marked.slot_images[0].flags==128);
+marked.ForEachImageInRegion<true>(123,10,[&](int,Image&){++visited;});assert(visited==1&&marked.slot_images[0].flags==128);
 // Exact-address callback order must match the filtered full-page order.
 for(auto& im:c.slot_images)im.flags=0;
 std::vector<int> rx,cx;auto addr=u64((1<<20)-1);
 r.ForEachImageInRegion(addr,4<<20,[&](int id,Image& im){if(im.info.guest_address==addr)rx.push_back(id);});
 c.ForEachImageInRegion<true>(addr,4<<20,[&](int id,Image&){cx.push_back(id);});assert(rx==cx);
+// A multi-page image is visited exactly once, at its first intersecting bucket. Bucket ID
+// order therefore remains observable while no per-image traversal mark is required.
+Candidate stateless;
+for(Image im:std::vector<Image>{{{0,3<<20},0,true},{{64,32},0,true},
+                                      {{1<<20,2<<20},0,true},{{2<<20,64},0,true}}){
+ int id=stateless.slot_images.size();stateless.slot_images.push_back(im);reg(stateless,id);
+}
+std::vector<int> all,tail;
+stateless.ForEachImageInRegion(0,3<<20,[&](int id,Image&){all.push_back(id);});
+stateless.ForEachImageInRegion(1<<20,2<<20,[&](int id,Image&){tail.push_back(id);});
+assert((all==std::vector<int>{0,1,2,3}));assert((tail==std::vector<int>{0,2,3}));
+// Nested walks are independent. The inner walk sees the current outer image too, and must
+// not clear or otherwise disturb the outer walk's unique-visit state.
+std::vector<int> outer,inner;
+stateless.ForEachImageInRegion(0,3<<20,[&](int id,Image&){
+ outer.push_back(id);
+ if(id==0)stateless.ForEachImageInRegion(0,3<<20,[&](int nested,Image&){inner.push_back(nested);});
+});
+assert(all==outer);assert(all==inner);
+// Early exit remains local to either walk and preserves the same bucket order.
+std::vector<int> stopped;
+stateless.ForEachImageInRegion(0,3<<20,[&](int id,Image&){stopped.push_back(id);return stopped.size()==2;});
+assert((stopped==std::vector<int>{0,1}));
 std::cout<<cases<<" differential queries PASS\n";
 }
 '''
 (O/'bank.cpp').write_text(cpp)
 subprocess.run(['g++','-std=c++23','-O1','-g','-fsanitize=address,undefined','-fno-omit-frame-pointer',str(O/'bank.cpp'),'-o',str(O/'bank')],check=True)
 p=subprocess.run([str(O/'bank')],text=True,capture_output=True);(O/'run.log').write_text(p.stdout+p.stderr);assert p.returncode==0,p.stderr
-result=dict(status='PASS',queries=int(p.stdout.split()[0]),seed=5240,sanitizers=['ASan','UBSan'],literal_iterator_and_selector=True,one_query_exact=True,consumer_policy='buffer_cache untouched',cases=['all modes / ensure_valid','order and size preference','empty page','page boundary','multipage','later page overlaps','unregister/reused IDs','bool early exit','final marks'],limits=['Fake images and page table; no GPU or physical validation'])
+result=dict(status='PASS',queries=int(p.stdout.split()[0]),seed=5240,sanitizers=['ASan','UBSan'],literal_iterator_and_selector=True,one_query_exact=True,consumer_policy='buffer_cache untouched',cases=['all modes / ensure_valid','order and size preference','empty page','page boundary','multipage unique visits','later page overlaps','unregister/reused IDs','bool early exit','stateless stale Picked','nested traversal independence','bucket ID order'],limits=['Fake images and page table; no GPU or physical validation'])
 (O/'bank.json').write_text(json.dumps(result,indent=2));print(p.stdout)
