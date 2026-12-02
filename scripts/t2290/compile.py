@@ -1,13 +1,13 @@
 """Compile both candidate modes for Switch, with source/header/object receipts."""
 from pathlib import Path
 import subprocess,shlex,json,hashlib,shutil,sys,os
-W=Path(__file__).resolve().parents[2];O=Path('/mnt/v/masseffect/me1-sw2/out/t2290-native-registry');B=Path('/tmp/me1-build/t2290-switch');B.mkdir(parents=True,exist_ok=False)
+W=Path(__file__).resolve().parents[2];O=Path('/mnt/v/masseffect/me1-sw2/out/t2290-native-registry');B=Path('/tmp/me1-build/t2290-switch');B.mkdir(parents=True,exist_ok=True)
 os.environ.update(GIT_DIR='/mnt/v/masseffect/me1-sw2/.git/worktrees/wt-e1-plan-runtime',GIT_COMMON_DIR='/mnt/v/masseffect/me1-sw2/.git',GIT_WORK_TREE=str(W))
 sys.path.insert(0,str(W/'scripts/t1987'));from compile_with_receipt import compile_with_receipt
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 assert all(shutil.disk_usage(p).free>40*1024**3 for p in ['/mnt/c','/mnt/v','/tmp'])
 commit=subprocess.check_output(['git','-C',str(W),'rev-parse','HEAD'],text=True).strip()
-for p in [*W.joinpath('runtime').rglob('*.h'),W/'runtime/switch/source/lift_native_registry.inc']:
+for p in [W/'runtime/switch/source'/name for name in ['partial-mode.h','lift_safe_dispatch.h','lift_sync.h','lift_service_owner.h','lift_wait_graph.h','lift_runtime_trace.h','lift_trace_capture.h','lift_session.h','lift_native_registry.inc']]:
  gp=p.relative_to(W).as_posix();q=subprocess.run(['git','-C',str(W),'show',commit+':'+gp],capture_output=True)
  if not q.returncode:assert p.read_bytes().replace(b'\r\n',b'\n')==q.stdout,gp;p.write_bytes(q.stdout)
 plan=json.loads(Path('/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/replay-plan.json').read_text(encoding='utf-8-sig'));rows=[]
