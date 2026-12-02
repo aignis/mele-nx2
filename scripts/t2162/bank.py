@@ -36,6 +36,7 @@ std::cout<<queries<<" mapped-range differential queries PASS\n";
 }
 '''
 (O/'bank.cpp').write_text(cpp)
-subprocess.run(['g++','-std=c++23','-O1','-g','-fsanitize=address,undefined','-fno-omit-frame-pointer',str(O/'bank.cpp'),'-o',str(O/'bank')],check=True)
+boost_includes=[a for a in recipe['units'][0]['command'] if a.startswith('-I') and 'ext-boost' in a]
+subprocess.run(['g++',*boost_includes,'-std=c++23','-O1','-g','-fsanitize=address,undefined','-fno-omit-frame-pointer',str(O/'bank.cpp'),'-o',str(O/'bank')],check=True)
 p=subprocess.run([str(O/'bank')],text=True,capture_output=True);(O/'run.log').write_text(p.stdout+p.stderr);assert p.returncode==0,p.stderr
 (O/'bank.json').write_text(json.dumps(dict(status='PASS',queries=int(p.stdout.split()[0]),literal_methods=True,boost_icl=True,sanitizers=['ASan','UBSan'],cases=['empty set','zero-size query','gaps','boundaries','clipped intervals','merged intervals','high addresses','callback order','lock lifetime','unchanged set']),indent=2));print(p.stdout)
