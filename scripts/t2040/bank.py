@@ -70,5 +70,5 @@ std::cout<<cases<<" differential queries PASS\n";
 (O/'bank.cpp').write_text(cpp)
 subprocess.run(['g++','-std=c++23','-O1','-g','-fsanitize=address,undefined','-fno-omit-frame-pointer',str(O/'bank.cpp'),'-o',str(O/'bank')],check=True)
 p=subprocess.run([str(O/'bank')],text=True,capture_output=True);(O/'run.log').write_text(p.stdout+p.stderr);assert p.returncode==0,p.stderr
-result=dict(status='PASS',queries=153720,seed=5240,sanitizers=['ASan','UBSan'],literal_iterator_and_selector=True,one_query_exact=True,consumer_policy='buffer_cache untouched',cases=['all modes / ensure_valid','order and size preference','empty page','page boundary','multipage','later page overlaps','unregister/reused IDs','bool early exit','final marks'],limits=['Fake images and page table; no GPU or physical validation'])
+result=dict(status='PASS',queries=int(p.stdout.split()[0]),seed=5240,sanitizers=['ASan','UBSan'],literal_iterator_and_selector=True,one_query_exact=True,consumer_policy='buffer_cache untouched',cases=['all modes / ensure_valid','order and size preference','empty page','page boundary','multipage','later page overlaps','unregister/reused IDs','bool early exit','final marks'],limits=['Fake images and page table; no GPU or physical validation'])
 (O/'bank.json').write_text(json.dumps(result,indent=2));print(p.stdout)
