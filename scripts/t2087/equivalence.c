@@ -61,7 +61,7 @@ int main(void) {
    if(k%11==0) a[3]=0;
    if(k%13==0) a[2]=1;
    if(n==5 || n==6) a[2]=(k%13==0)?1:0;
-   if(n==18 || n==19) a[4]=8; /* marker("marker") packet size */
+   if(n==18 || n==19) a[4]=9; /* marker("marker") packet size */
    memcpy(saved,a,sizeof a); memcpy(reference,seed,BYTES);memcpy(candidate,seed,BYTES);
    uint64_t r0=0x12345678, r1=r0;
    guest=reference;int h0=me1_gnm_dispatch(names[n],a,&r0);
