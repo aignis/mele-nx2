@@ -1,0 +1,266 @@
+{
+  "task": "T2093",
+  "status": "PASS_TARGETED_SCANNER_CONTRACTS_AND_SWITCH_OBJECTS",
+  "ready": true,
+  "base_commit": "13cfdc03cbdf06317dc058e309d22104c0e6f8f0",
+  "source_commit": "1f83f901ca84a0859f87115ec2c51bc8b89d4d6b",
+  "bank_source_commit": "4f28b98abf5c5fe2a713360f1c4e1e2f5e94d105",
+  "remote_verified": "1f83f901ca84a0859f87115ec2c51bc8b89d4d6b\trefs/heads/entrega/t2093-f2-dirty-ranges",
+  "production_delta": [
+    "renderer/base133/layers/01/t8_dirty_scanner.h"
+  ],
+  "objects": [
+    {
+      "member": "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2093-f2-dirty-ranges/src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+      "sha256": "454557eb70ce544de00a489b4285b8739ff4f631c6215e203987612d1ed42a9e",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2093-f2-dirty-ranges/src__video_core__renderer_vulkan__vk_rasterizer.cpp.o.receipt.json",
+      "receipt_sha256": "7c0fea62c89943b714a0aef8ebb370b0963b82df10d7ed9c322e4380b8db001f",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2093-f2-dirty-ranges/source/renderer/base133/layers/01/vk_rasterizer.cpp",
+      "source_sha256": "6e23a6e518f19d516ccfaa25b604db266d56422018d09f506e6602917e90b1f5",
+      "verified_elf": "ELF64 little-endian AArch64 ET_REL"
+    },
+    {
+      "member": "backend.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2093-f2-dirty-ranges/backend.cpp.o",
+      "sha256": "de6a1d5422afbade34d04efdbf2ec150f7cbfca51433d1671ca8b685fc2fb2ca",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2093-f2-dirty-ranges/backend.cpp.o.receipt.json",
+      "receipt_sha256": "a246cf52910ebdad27d6c05ced3c3625d24b3293a1522b15575e7e2413b7e995",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2093-f2-dirty-ranges/source/renderer/base133/layers/01/backend.cpp",
+      "source_sha256": "e6836435379c481f1ab93c038077c848452724d6f5a344449e2655f7498724fe",
+      "verified_elf": "ELF64 little-endian AArch64 ET_REL"
+    },
+    {
+      "member": "src__video_core__buffer_cache__buffer_cache.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2093-f2-dirty-ranges/src__video_core__buffer_cache__buffer_cache.cpp.o",
+      "sha256": "330bea0cb38c97bf72e7acaa17678e56e256a311d8166011c3311089c841857b",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2093-f2-dirty-ranges/src__video_core__buffer_cache__buffer_cache.cpp.o.receipt.json",
+      "receipt_sha256": "af045da43edc685d428e2df4e9101455eaeca7792993b4d9e559ff1cae44f6d3",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2093-f2-dirty-ranges/source/renderer/base133/layers/01/buffer_cache.cpp",
+      "source_sha256": "7d7ca6160055c84826c711ab6993e149cb7acf8cf153169c04ef957bcbbfdda7",
+      "verified_elf": "ELF64 little-endian AArch64 ET_REL"
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_shader_hle.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2093-f2-dirty-ranges/src__video_core__renderer_vulkan__vk_shader_hle.cpp.o",
+      "sha256": "3da328a08a9780ff3be5de6a487d17b60026a256839db1084158c2d0bdc57c2f",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2093-f2-dirty-ranges/src__video_core__renderer_vulkan__vk_shader_hle.cpp.o.receipt.json",
+      "receipt_sha256": "02e39c067e79867c3b5add0a5901de1e92f1aebd630e2c5c5a8b4dd106e3afc8",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2093-f2-dirty-ranges/source/renderer/base133/layers/01/vk_shader_hle.cpp",
+      "source_sha256": "d219eaafded9fb6ae4195494d98c7729da905e340a11406d0b5d5541a1e66719",
+      "verified_elf": "ELF64 little-endian AArch64 ET_REL"
+    },
+    {
+      "member": "src__video_core__texture_cache__texture_cache.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2093-f2-dirty-ranges/src__video_core__texture_cache__texture_cache.cpp.o",
+      "sha256": "03bf62773691e5b5182d723168896117c466531ce1edc9b0b1b6cb6d9756554b",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2093-f2-dirty-ranges/src__video_core__texture_cache__texture_cache.cpp.o.receipt.json",
+      "receipt_sha256": "a503da918c38e63e2b423d2a72d9ab4fa4b2f0f7c19de7b284231249b6d789e7",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2093-f2-dirty-ranges/source/renderer/base133/layers/01/texture_cache.cpp",
+      "source_sha256": "306e8095f202388cd121bfba48231fd0c19ccba926704baceb89889f2ced89fe",
+      "verified_elf": "ELF64 little-endian AArch64 ET_REL"
+    }
+  ],
+  "bank": {
+    "status": "PASS_SCANNER_CONTRACTS_AND_CONTROLLED_CPU_WORKLOAD",
+    "base_commit": "13cfdc03cbdf06317dc058e309d22104c0e6f8f0",
+    "source_commit": "4f28b98abf5c5fe2a713360f1c4e1e2f5e94d105",
+    "baseline_header_sha256": "366026fba75f05928fe0c0cc51d2d8579ce27cc076e240468c1c9f269be1affa",
+    "candidate_header_sha256": "419089a39b55ec13b213c9bfa9d14efe3685dcadaccccdc1090231cd7ccb652a",
+    "results": {
+      "baseline": {
+        "samples": [
+          {
+            "pages_visited": 307200,
+            "scan_ns": 7644880,
+            "invalidations": 600,
+            "wall_ns": 17341639
+          },
+          {
+            "pages_visited": 307200,
+            "scan_ns": 6168180,
+            "invalidations": 600,
+            "wall_ns": 12970929
+          },
+          {
+            "pages_visited": 307200,
+            "scan_ns": 4585090,
+            "invalidations": 600,
+            "wall_ns": 10932771
+          },
+          {
+            "pages_visited": 307200,
+            "scan_ns": 4353527,
+            "invalidations": 600,
+            "wall_ns": 9970921
+          },
+          {
+            "pages_visited": 307200,
+            "scan_ns": 3667347,
+            "invalidations": 600,
+            "wall_ns": 8664963
+          }
+        ],
+        "median_scan_ns": 4585090,
+        "median_wall_ns": 10932771
+      },
+      "candidate": {
+        "samples": [
+          {
+            "pages_visited": 2400,
+            "scan_ns": 236250,
+            "invalidations": 600,
+            "wall_ns": 1282447
+          },
+          {
+            "pages_visited": 2400,
+            "scan_ns": 211202,
+            "invalidations": 600,
+            "wall_ns": 1191802
+          },
+          {
+            "pages_visited": 2400,
+            "scan_ns": 211643,
+            "invalidations": 600,
+            "wall_ns": 1198094
+          },
+          {
+            "pages_visited": 2400,
+            "scan_ns": 216105,
+            "invalidations": 600,
+            "wall_ns": 1315492
+          },
+          {
+            "pages_visited": 2400,
+            "scan_ns": 241521,
+            "invalidations": 600,
+            "wall_ns": 1491484
+          }
+        ],
+        "median_scan_ns": 216105,
+        "median_wall_ns": 1282447
+      },
+      "sanitized": {
+        "samples": [
+          {
+            "pages_visited": 2400,
+            "scan_ns": 1929609,
+            "invalidations": 600,
+            "wall_ns": 46867878
+          }
+        ],
+        "median_scan_ns": 1929609,
+        "median_wall_ns": 46867878
+      }
+    },
+    "commands": [
+      [
+        "g++",
+        "-std=c++23",
+        "-O2",
+        "-g",
+        "-pthread",
+        "-DT2093_SCANNER_ONLY",
+        "-DT8_DIRTY_SCANNER_TEST",
+        "-DXXH_INLINE_ALL",
+        "-I/tmp/me1-build/t2093/bank/stubs",
+        "-I/mnt/v/masseffect/me1-sw2/out/t2093-f2-dirty-ranges/final-bank-input/source/renderer/base133/layers/01",
+        "-I/mnt/v/masseffect/me1-sw2/out/t2093-f2-dirty-ranges/final-bank-input/source/renderer/base133/base",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/xxhash",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/align/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/range/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/optional/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/utility/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/tuple/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/iterator/include",
+        "-DT2093_HEADER=\"/tmp/me1-build/t2093/bank/baseline.h\"",
+        "-DT2093_REFERENCE",
+        "/mnt/v/masseffect/me1-sw2/out/t2093-f2-dirty-ranges/final-bank-input/source/renderer/switch_videocore/tests/dirty_scanner_regressions.cpp",
+        "-o",
+        "/tmp/me1-build/t2093/bank/baseline"
+      ],
+      [
+        "g++",
+        "-std=c++23",
+        "-O2",
+        "-g",
+        "-pthread",
+        "-DT2093_SCANNER_ONLY",
+        "-DT8_DIRTY_SCANNER_TEST",
+        "-DXXH_INLINE_ALL",
+        "-I/tmp/me1-build/t2093/bank/stubs",
+        "-I/mnt/v/masseffect/me1-sw2/out/t2093-f2-dirty-ranges/final-bank-input/source/renderer/base133/layers/01",
+        "-I/mnt/v/masseffect/me1-sw2/out/t2093-f2-dirty-ranges/final-bank-input/source/renderer/base133/base",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/xxhash",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/align/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/range/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/optional/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/utility/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/tuple/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/iterator/include",
+        "-DT2093_HEADER=\"/mnt/v/masseffect/me1-sw2/out/t2093-f2-dirty-ranges/final-bank-input/source/renderer/base133/layers/01/t8_dirty_scanner.h\"",
+        "/mnt/v/masseffect/me1-sw2/out/t2093-f2-dirty-ranges/final-bank-input/source/renderer/switch_videocore/tests/dirty_scanner_regressions.cpp",
+        "-o",
+        "/tmp/me1-build/t2093/bank/candidate"
+      ],
+      [
+        "g++",
+        "-std=c++23",
+        "-O2",
+        "-g",
+        "-pthread",
+        "-DT2093_SCANNER_ONLY",
+        "-DT8_DIRTY_SCANNER_TEST",
+        "-DXXH_INLINE_ALL",
+        "-I/tmp/me1-build/t2093/bank/stubs",
+        "-I/mnt/v/masseffect/me1-sw2/out/t2093-f2-dirty-ranges/final-bank-input/source/renderer/base133/layers/01",
+        "-I/mnt/v/masseffect/me1-sw2/out/t2093-f2-dirty-ranges/final-bank-input/source/renderer/base133/base",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/xxhash",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/align/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/range/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/optional/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/utility/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/tuple/include",
+        "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/iterator/include",
+        "-DT2093_HEADER=\"/mnt/v/masseffect/me1-sw2/out/t2093-f2-dirty-ranges/final-bank-input/source/renderer/base133/layers/01/t8_dirty_scanner.h\"",
+        "-O1",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "/mnt/v/masseffect/me1-sw2/out/t2093-f2-dirty-ranges/final-bank-input/source/renderer/switch_videocore/tests/dirty_scanner_regressions.cpp",
+        "-o",
+        "/tmp/me1-build/t2093/bank/sanitized"
+      ]
+    ],
+    "scope": "Real effective header, real RangeSet/xxhash/profile; fixture memory and invalidation callbacks. Existing full Vulkan-device branch preserved, not executed.",
+    "limits": [
+      "Synthetic CPU workload; no GPU/visual equivalence or physical performance claim.",
+      "Five benchmark runs per variant; ASan/UBSan candidate once. No TSAN run."
+    ]
+  },
+  "consumer_scan": {
+    "renderer_depfiles": 187,
+    "missing": []
+  },
+  "inherited_effective_recipe": "out/t2068-f2/recipe.json",
+  "nro": false,
+  "thor": false,
+  "physical": false,
+  "limits": [
+    "Real effective header and RangeSet tested on native CPU with fixture memory/invalidation callbacks; original full Vulkan regression branch preserved, not executed.",
+    "R1/R3b/R4 scanner contracts PASS; complete renderer/GPU equivalence and joint validation remain pending.",
+    "Controlled CPU workload: exact invalidated-page multiset checked against expected in both variants; timing unpinned and other team compilations may run concurrently. No Switch performance claim.",
+    "Five targeted objects only, generated receipts with stable dependencies; external compiler dependencies inherited and hashed before/after, not a hermetic rebuild or global provenance PASS.",
+    "Superseded pre-F2 recipe compiled two objects before missing include was detected; preserved separately and excluded. All five final objects use integrated T2068 recipe.",
+    "No NRO, link, FTP or Thor; no #5112 or #5219 changes."
+  ],
+  "disk": {
+    "utc": "2026-12-02T15:57:21.584563+00:00",
+    "C_free_bytes": 250196328448,
+    "V_free_bytes": 289960099840,
+    "vhdx_bytes": 230090080256,
+    "wsl_df": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sdc       1007G  208G  749G  22% /\n"
+  }
+}
