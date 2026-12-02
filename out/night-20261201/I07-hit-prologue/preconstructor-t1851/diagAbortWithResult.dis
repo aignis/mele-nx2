@@ -1,0 +1,13 @@
+
+/mnt/v/masseffect/me1-sw2/out/night-20261201/I07-hit-prologue/I07-hit-prologue-ME1-nx2.elf:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+000000000ac9dac0 <diagAbortWithResult>:
+ ac9dac0: a9be7bfd     	stp	x29, x30, [sp, #-0x20]!
+ ac9dac4: 910003fd     	mov	x29, sp
+ ac9dac8: d2800082     	mov	x2, #0x4                // =4
+ ac9dacc: 910073e1     	add	x1, sp, #0x1c
+ ac9dad0: b9001fe0     	str	w0, [sp, #0x1c]
+ ac9dad4: 52800000     	mov	w0, #0x0                // =0
+ ac9dad8: 97e12dba     	bl	0xa4e91c0 <__wrap_svcBreak>

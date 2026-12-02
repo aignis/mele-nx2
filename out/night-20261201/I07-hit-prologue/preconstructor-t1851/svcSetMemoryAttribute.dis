@@ -1,0 +1,8 @@
+
+/mnt/v/masseffect/me1-sw2/out/night-20261201/I07-hit-prologue/I07-hit-prologue-ME1-nx2.elf:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+000000000ac95898 <svcSetMemoryAttribute>:
+ ac95898: d4000061     	svc	#0x3
+ ac9589c: d65f03c0     	ret

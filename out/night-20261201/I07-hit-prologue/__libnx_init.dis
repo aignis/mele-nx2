@@ -1,0 +1,18 @@
+
+/mnt/v/masseffect/me1-sw2/out/night-20261201/I07-hit-prologue/I07-hit-prologue-ME1-nx2.elf:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+000000000acadb60 <__libnx_init>:
+ acadb60: a9bf7bfd     	stp	x29, x30, [sp, #-0x10]!
+ acadb64: 910003fd     	mov	x29, sp
+ acadb68: 97ffbe6e     	bl	0xac9d520 <envSetup>
+ acadb6c: 97ffbe2d     	bl	0xac9d420 <newlibSetup>
+ acadb70: 940002f4     	bl	0xacae740 <virtmemSetup>
+ acadb74: 97ffff63     	bl	0xacad900 <__libnx_initheap>
+ acadb78: 97fffaba     	bl	0xacac660 <__libnx_init_thread>
+ acadb7c: 97ffbfd9     	bl	0xac9dae0 <argvSetup>
+ acadb80: 97ff9ca8     	bl	0xac94e20 <_mallocInitialize>
+ acadb84: 97ffff97     	bl	0xacad9e0 <__appInit>
+ acadb88: a8c17bfd     	ldp	x29, x30, [sp], #0x10
+ acadb8c: 14006dad     	b	0xacc9240 <__libc_init_array>

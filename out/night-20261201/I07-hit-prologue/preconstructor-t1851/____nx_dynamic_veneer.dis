@@ -1,0 +1,9 @@
+
+/mnt/v/masseffect/me1-sw2/out/night-20261201/I07-hit-prologue/I07-hit-prologue-ME1-nx2.elf:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+0000000007ef0658 <____nx_dynamic_veneer>:
+ 7ef0658: b0016d70     	adrp	x16, 0xac9d000 <sched_yield>
+ 7ef065c: 91230210     	add	x16, x16, #0x8c0
+ 7ef0660: d61f0200     	br	x16

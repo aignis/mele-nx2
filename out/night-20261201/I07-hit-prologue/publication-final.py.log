@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/mnt/v/masseffect/me1-sw2/out/night-20261201/I07-hit-prologue/publication-final.py", line 15, in <module>
+    x=code(pb,ps,py,n);z=code(b,ss,y,n);assert len(x)==len(z)>0
+                                               ^^^^^^^^^^^^^^^^
+AssertionError

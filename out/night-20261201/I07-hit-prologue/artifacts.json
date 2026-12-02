@@ -1,0 +1,27 @@
+{
+  "nro": {
+    "path": "out/night-20261201/I07-hit-prologue/I07-hit-prologue-ME1.nro",
+    "sha256": "e8fd78e3dc4cf00bb874da89d49f4d8250c26bd0d1f9af0296bed68d3779612e",
+    "bytes": 190664760
+  },
+  "elf_raw": {
+    "path": "out/night-20261201/I07-hit-prologue/I07-hit-prologue-ME1.elf",
+    "sha256": "84e477d229e2431140471d908464a166c7333b3d737824b2ce838e7dbd6dcd43",
+    "bytes": 387044424
+  },
+  "elf_final": {
+    "path": "out/night-20261201/I07-hit-prologue/I07-hit-prologue-ME1-nx2.elf",
+    "sha256": "731fe5ce2dd591ec9faf36dd6f1083ec0ccfaa51d4e4d70a95bdc79fb271458c",
+    "bytes": 387044424
+  },
+  "map": {
+    "path": "out/night-20261201/I07-hit-prologue/I07-hit-prologue-ME1.map",
+    "sha256": "9d80c3a2ff347241397da385bab45e2b8f54edbe22b9bb8b3a33783fc230e811",
+    "bytes": 29334153
+  },
+  "nacp": {
+    "path": "out/night-20261201/I07-hit-prologue/I07-hit-prologue-ME1.nacp",
+    "sha256": "4d6c52fac33aa0e2ba81b6d82cd1614d5c4f939ffd276a07a88e0ffa009f19a4",
+    "bytes": 16384
+  }
+}

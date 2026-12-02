@@ -1,0 +1,250 @@
+{
+  "status": "PASS",
+  "entry": "0xa4965bc",
+  "bytes": 1128,
+  "all_relocated_bytes_equal": true,
+  "relocations": [
+    {
+      "offset": "0x4",
+      "type": 275,
+      "symbol": "lift_fast_diag_block",
+      "target": "0xb7231e4"
+    },
+    {
+      "offset": "0x8",
+      "type": 277,
+      "symbol": "lift_fast_diag_block",
+      "target": "0xb7231e4"
+    },
+    {
+      "offset": "0x14",
+      "type": 275,
+      "symbol": "recomp_sample_enabled",
+      "target": "0xb761800"
+    },
+    {
+      "offset": "0x18",
+      "type": 277,
+      "symbol": "recomp_sample_enabled",
+      "target": "0xb761800"
+    },
+    {
+      "offset": "0x2c",
+      "type": 275,
+      "symbol": "recomp_indirect_packed_cache",
+      "target": "0xb759800"
+    },
+    {
+      "offset": "0x30",
+      "type": 277,
+      "symbol": "recomp_indirect_packed_cache",
+      "target": "0xb759800"
+    },
+    {
+      "offset": "0x4c",
+      "type": 275,
+      "symbol": "_start",
+      "target": "0x0"
+    },
+    {
+      "offset": "0x50",
+      "type": 277,
+      "symbol": "_start",
+      "target": "0x0"
+    },
+    {
+      "offset": "0x64",
+      "type": 549,
+      "symbol": "lift_preemptive_mode",
+      "target": "0x26e70"
+    },
+    {
+      "offset": "0x68",
+      "type": 551,
+      "symbol": "lift_preemptive_mode",
+      "target": "0x26e70"
+    },
+    {
+      "offset": "0x74",
+      "type": 549,
+      "symbol": "lift_quota_left",
+      "target": "0x358"
+    },
+    {
+      "offset": "0x78",
+      "type": 551,
+      "symbol": "lift_quota_left",
+      "target": "0x358"
+    },
+    {
+      "offset": "0x100",
+      "type": 283,
+      "symbol": "_recomp_guest_context_v2",
+      "target": "0xa4900c8"
+    },
+    {
+      "offset": "0x138",
+      "type": 283,
+      "symbol": "lift_diag_block",
+      "target": "0xa4cf040"
+    },
+    {
+      "offset": "0x140",
+      "type": 283,
+      "symbol": "recomp_lookup_guest",
+      "target": "0xa496a40"
+    },
+    {
+      "offset": "0x160",
+      "type": 275,
+      "symbol": "_start",
+      "target": "0x0"
+    },
+    {
+      "offset": "0x164",
+      "type": 277,
+      "symbol": "_start",
+      "target": "0x0"
+    },
+    {
+      "offset": "0x184",
+      "type": 275,
+      "symbol": "recomp_indirect_packed_cache",
+      "target": "0xb759800"
+    },
+    {
+      "offset": "0x188",
+      "type": 277,
+      "symbol": "recomp_indirect_packed_cache",
+      "target": "0xb759800"
+    },
+    {
+      "offset": "0x210",
+      "type": 282,
+      "symbol": "_recomp_dispatch_external",
+      "target": "0xa496104"
+    },
+    {
+      "offset": "0x240",
+      "type": 275,
+      "symbol": "lift_fast_diag_block",
+      "target": "0xb7231e4"
+    },
+    {
+      "offset": "0x244",
+      "type": 277,
+      "symbol": "lift_fast_diag_block",
+      "target": "0xb7231e4"
+    },
+    {
+      "offset": "0x250",
+      "type": 275,
+      "symbol": "recomp_sample_enabled",
+      "target": "0xb761800"
+    },
+    {
+      "offset": "0x254",
+      "type": 277,
+      "symbol": "recomp_sample_enabled",
+      "target": "0xb761800"
+    },
+    {
+      "offset": "0x268",
+      "type": 275,
+      "symbol": "recomp_indirect_packed_cache",
+      "target": "0xb759800"
+    },
+    {
+      "offset": "0x26c",
+      "type": 277,
+      "symbol": "recomp_indirect_packed_cache",
+      "target": "0xb759800"
+    },
+    {
+      "offset": "0x288",
+      "type": 275,
+      "symbol": "_start",
+      "target": "0x0"
+    },
+    {
+      "offset": "0x28c",
+      "type": 277,
+      "symbol": "_start",
+      "target": "0x0"
+    },
+    {
+      "offset": "0x2a0",
+      "type": 549,
+      "symbol": "lift_preemptive_mode",
+      "target": "0x26e70"
+    },
+    {
+      "offset": "0x2a4",
+      "type": 551,
+      "symbol": "lift_preemptive_mode",
+      "target": "0x26e70"
+    },
+    {
+      "offset": "0x2b0",
+      "type": 549,
+      "symbol": "lift_quota_left",
+      "target": "0x358"
+    },
+    {
+      "offset": "0x2b4",
+      "type": 551,
+      "symbol": "lift_quota_left",
+      "target": "0x358"
+    },
+    {
+      "offset": "0x33c",
+      "type": 283,
+      "symbol": "_recomp_guest_context_v2",
+      "target": "0xa4900c8"
+    },
+    {
+      "offset": "0x374",
+      "type": 283,
+      "symbol": "lift_diag_block",
+      "target": "0xa4cf040"
+    },
+    {
+      "offset": "0x37c",
+      "type": 283,
+      "symbol": "recomp_lookup_guest",
+      "target": "0xa496a40"
+    },
+    {
+      "offset": "0x39c",
+      "type": 275,
+      "symbol": "_start",
+      "target": "0x0"
+    },
+    {
+      "offset": "0x3a0",
+      "type": 277,
+      "symbol": "_start",
+      "target": "0x0"
+    },
+    {
+      "offset": "0x3c0",
+      "type": 275,
+      "symbol": "recomp_indirect_packed_cache",
+      "target": "0xb759800"
+    },
+    {
+      "offset": "0x3c4",
+      "type": 277,
+      "symbol": "recomp_indirect_packed_cache",
+      "target": "0xb759800"
+    },
+    {
+      "offset": "0x44c",
+      "type": 282,
+      "symbol": "_recomp_dispatch_external",
+      "target": "0xa496104"
+    }
+  ],
+  "TLS_abi_TCB_bytes": 16,
+  "object_sha256": "e4d336e7904bacd30ef1f50a2e23b0d4ba2ec5cebd33c63ec265373653f22d5b"
+}
