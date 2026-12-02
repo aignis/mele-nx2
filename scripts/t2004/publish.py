@@ -3,7 +3,9 @@ import datetime,hashlib,json,pathlib,shutil,subprocess,io,tarfile
 O=pathlib.Path('V:/masseffect/me1-sw2/out/t2004-f2-owned-submit');M=pathlib.Path('metadata/t2004');M.mkdir(parents=True,exist_ok=True)
 sha=lambda p:hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()
 v=json.loads((O/'verification.json').read_text());assert v['status']=='PASS_TARGETED_BANKS_AND_SWITCH_OBJECTS'
-v['compile_remote']=subprocess.check_output(['git','ls-remote','origin','refs/heads/entrega/t2004-f2-owned-submit'],text=True).strip();assert v['source_commit'] in v['compile_remote']
+observed=subprocess.check_output(['git','ls-remote','origin','refs/heads/entrega/t2004-f2-owned-submit'],text=True).strip()
+subprocess.run(['git','merge-base','--is-ancestor',v['source_commit'],observed.split()[0]],check=True)
+v.setdefault('compile_remote',observed);v['publication_remote']=observed
 v['disk']=dict(utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),C_free=shutil.disk_usage('C:/').free,V_free=shutil.disk_usage('V:/').free,vhdx_bytes=pathlib.Path('C:/Users/halco/AppData/Local/Packages/CanonicalGroupLimited.Ubuntu_79rhkp1fndgsc/LocalState/ext4.vhdx').stat().st_size,wsl_df=subprocess.check_output(['wsl','-d','Ubuntu','--','df','-h','/'],text=True).strip())
 v['checks']['liverpool_data_members_and_queue_layout_unchanged']=True
 (O/'verification.json').write_text(json.dumps(v,indent=2))
