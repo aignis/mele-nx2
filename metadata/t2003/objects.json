@@ -1,0 +1,36 @@
+{
+  "task": "T2003",
+  "source_commit": "4ef2fe1475272b79922f323afaa69186f269c944",
+  "objects": [
+    {
+      "member": "src__video_core__renderer_vulkan__vk_scheduler.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2003-f2-diagnostics/src__video_core__renderer_vulkan__vk_scheduler.cpp.o",
+      "sha256": "c0ad7d700d33ed40f867abf2a65d1099c7745598b25850a1e0497a1a3359db2c",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2003-f2-diagnostics/src__video_core__renderer_vulkan__vk_scheduler.cpp.o.receipt.json",
+      "receipt_sha256": "2f892b998b0919fe2cf281a298598b6ad865868cc276613488b29f017cd49afd",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2003-f2-diagnostics/source/renderer/base133/layers/10/vk_scheduler.cpp",
+      "source_sha256": "a520ff4e79eadab796ccf3d70a42c4c5a86bd4cec5cf7b096d41710c41e833ed"
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2003-f2-diagnostics/src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+      "sha256": "3b0ade5f4f23925be4236f70e6415b4d4ab1c89d73097effed6f16b64b072f9d",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2003-f2-diagnostics/src__video_core__renderer_vulkan__vk_rasterizer.cpp.o.receipt.json",
+      "receipt_sha256": "81f1ea88f00545044138e184e4788ce60d3988cfdb1f41ec6ad6b08a715a5379",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2003-f2-diagnostics/source/renderer/base133/layers/01/vk_rasterizer.cpp",
+      "source_sha256": "6e23a6e518f19d516ccfaa25b604db266d56422018d09f506e6602917e90b1f5"
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_pipeline_cache.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2003-f2-diagnostics/src__video_core__renderer_vulkan__vk_pipeline_cache.cpp.o",
+      "sha256": "608eddc9c58f98127a5ad838c191af3b5517983be96aba776959bcf44dbba6c0",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2003-f2-diagnostics/src__video_core__renderer_vulkan__vk_pipeline_cache.cpp.o.receipt.json",
+      "receipt_sha256": "93b2b0f5baafd37de1b4d40f12fd61865159d5993f24783b0ca82edf4aecef3b",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2003-f2-diagnostics/source/renderer/base133/base/video_core/renderer_vulkan/vk_pipeline_cache.cpp",
+      "source_sha256": "6513571bcb4e7dc973d76f40b7254d9f4b3bb8d4814500bb4eca7ff073890d91"
+    }
+  ],
+  "status": "PASS_TARGETED_OBJECTS",
+  "nro": false,
+  "physical": false
+}

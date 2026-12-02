@@ -1,0 +1,18 @@
+{
+  "recipe.json": "14fe33bee30c7c06bc338c9c4a1c9a49f739dfe34303d92c9038136c5cf05e6d",
+  "backend.cpp.o.receipt.json": "abecdb8531bab2b99abe8f163da795e6af362ab2280fecaed02d9ba8d4a01b4a",
+  "backend.cpp.o.dependencies.json": "9ab208e54dea1570f53de0083030c181eec238420f640bdccf7b24e1d0334954",
+  "src__video_core__buffer_cache__buffer_cache.cpp.o.receipt.json": "65c450f5d09ed4d4108d92e568d9336a1419d08f2a9f261078ca14fe8f4eef09",
+  "src__video_core__buffer_cache__buffer_cache.cpp.o.dependencies.json": "8aa420bbfe2baf35a5515ecfc8cbabfb7d27d55bc04c9a63804350644693b791",
+  "src__video_core__amdgpu__liverpool.cpp.o.receipt.json": "6fce412f3da6726f14bda88a8af9d36b462fe4ea8732c1138bb094862974cbe8",
+  "src__video_core__amdgpu__liverpool.cpp.o.dependencies.json": "a51c21abdd58e3425a099c4475c62b24c2b7a53c19ee7277f10c072e49297e6b",
+  "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o.receipt.json": "81b19d8f47a38937fdf1ce2e8fd3915d9b54e8b0c52f42c83417e1698bb9f553",
+  "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o.dependencies.json": "c4c206c6bd087f554ef0242bde9672998e0c6ce4aa1c139dd450883efcfb1248",
+  "src__video_core__renderer_vulkan__vk_shader_hle.cpp.o.receipt.json": "404c1efd85f4205c0273974f02ac41d3445ba889dd2d4571f3d635701a136f46",
+  "src__video_core__renderer_vulkan__vk_shader_hle.cpp.o.dependencies.json": "2c1a583e0dc376c8d1f974d23285c5b3308fa700059ff18607ec9d617b7e5a99",
+  "src__video_core__texture_cache__texture_cache.cpp.o.receipt.json": "5f39ca03d4edb820b5eff0b601cb78a51ccde3a2242b19a64bd437a06efdcbe2",
+  "src__video_core__texture_cache__texture_cache.cpp.o.dependencies.json": "8ed566ba2882a1e6011f9505b2aca4efa8f2c7978031ba2e5893db6679faa394",
+  "objects.json": "92a0b1500285d40cd3a886698507578b8c91f76583fd01c97d0ce745bfce2009",
+  "verification.json": "14657e2a2d7903573d658fcd4c40aec1677800e7e05685944a779e4c249e945b",
+  "compose-recipe.json": "38ed5b27bf3b961a9177a7ccf3e1e7d2706b3d02f5374d31071825bda255196c"
+}

@@ -369,6 +369,16 @@ void Scheduler::PopPendingOperations() {
     }
 }
 
+void Scheduler::PopPendingOperationsCached() {
+    std::unique_lock lk(pending_ops_mutex);
+    T249::OnPop();
+    T249::CallbackScope callback_scope;
+    while (!pending_ops.empty() && master_semaphore.IsFree(pending_ops.front().gpu_tick)) {
+        pending_ops.front().callback();
+        pending_ops.pop();
+    }
+}
+
 void Scheduler::AllocateWorkerCommandBuffers() {
     const vk::CommandBufferBeginInfo begin_info = {
         .flags = vk::CommandBufferUsageFlagBits::eOneTimeSubmit,
@@ -472,8 +482,8 @@ void Scheduler::SubmitExecution(SubmitInfo& info) {
     { T272::Caller refresh_caller{"Scheduler::SubmitExecution"}; master_semaphore.Refresh(); }
     AllocateWorkerCommandBuffers();
 
-    // Apply pending operations
-    PopPendingOperations();
+    // The submission boundary refreshed the tick above.
+    PopPendingOperationsCached();
 }
 
 void Scheduler::PriorityPendingOpsThread(std::stop_token stoken) {
@@ -891,8 +901,12 @@ void Scheduler::Wait(u64 tick) {
 }
 
 void Scheduler::PopPendingOperations() {
-    std::unique_lock lk(pending_ops_mutex);
     master_semaphore.Refresh();
+    PopPendingOperationsCached();
+}
+
+void Scheduler::PopPendingOperationsCached() {
+    std::unique_lock lk(pending_ops_mutex);
     while (!pending_ops.empty() && master_semaphore.IsFree(pending_ops.front().gpu_tick)) {
         pending_ops.front().callback();
         pending_ops.pop();

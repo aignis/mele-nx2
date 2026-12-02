@@ -1,0 +1,58 @@
+{
+  "status": "PASS",
+  "commands": [
+    {
+      "command": [
+        "clang-19",
+        "-O1",
+        "-g",
+        "-pthread",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "-I/mnt/v/masseffect/me1-sw2/out/t2004-f2-owned-submit/source/scripts/t2004",
+        "-I/mnt/v/masseffect/me1-sw2/out/t2004-f2-owned-submit/source/renderer/base133/layers/01",
+        "-I/mnt/v/masseffect/me1-sw2/out/t2004-f2-owned-submit/source/runtime/switch/source",
+        "-Dmalloc=bridge_test_malloc",
+        "-Dfree=bridge_test_free",
+        "-Dmemcpy=bridge_test_memcpy",
+        "-c",
+        "/mnt/v/masseffect/me1-sw2/out/t2004-f2-owned-submit/source/runtime/switch/source/lift_videocore_bridge.c",
+        "-o",
+        "/tmp/me1-build/t2004/bank/bridge.o"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "clang++-19",
+        "-O1",
+        "-g",
+        "-pthread",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "-I/mnt/v/masseffect/me1-sw2/out/t2004-f2-owned-submit/source/scripts/t2004",
+        "-I/mnt/v/masseffect/me1-sw2/out/t2004-f2-owned-submit/source/renderer/base133/layers/01",
+        "-I/mnt/v/masseffect/me1-sw2/out/t2004-f2-owned-submit/source/runtime/switch/source",
+        "-std=c++23",
+        "-DT8B_SUBMIT_TEST",
+        "/tmp/me1-build/t2004/bank/backend.cpp",
+        "/mnt/v/masseffect/me1-sw2/out/t2004-f2-owned-submit/source/scripts/t2004/test_backend.cpp",
+        "/tmp/me1-build/t2004/bank/bridge.o",
+        "-o",
+        "/tmp/me1-build/t2004/bank/test_backend"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "/tmp/me1-build/t2004/bank/test_backend"
+      ],
+      "returncode": 0
+    }
+  ],
+  "real_bridge": true,
+  "real_backend_submit": true,
+  "real_bounded_queue": true,
+  "sanitizers": "ASan/UBSan",
+  "gpu": "fake CP, deterministic stopped-work stepping; no Vulkan/physical claim"
+}

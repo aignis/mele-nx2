@@ -230,12 +230,14 @@ public:
     /// Runs the garbage collector.
     void RunGarbageCollector();
 
-    template <typename Func>
+    // MatchAddress implements shadPS4 #5240 for our page-indexed ID vectors.
+    // Equal base addresses must occur in the first page; other queries need every page.
+    template <bool MatchAddress = false, typename Func>
     void ForEachImageInRegion(VAddr cpu_addr, size_t size, Func&& func) {
         using FuncReturn = typename std::invoke_result<Func, ImageId, Image&>::type;
         static constexpr bool BOOL_BREAK = std::is_same_v<FuncReturn, bool>;
         ImageIds images;
-        ForEachPage(cpu_addr, size, [this, &images, cpu_addr, size, func](u64 page) {
+        ForEachPage(cpu_addr, MatchAddress ? 1 : size, [this, &images, cpu_addr, size, func](u64 page) {
             const auto it = page_table.find(page);
             if (it == nullptr) {
                 if constexpr (BOOL_BREAK) {
@@ -248,6 +250,11 @@ public:
                 Image& image = slot_images[image_id];
                 if (image.flags & ImageFlagBits::Picked) {
                     continue;
+                }
+                if constexpr (MatchAddress) {
+                    if (image.info.guest_address != cpu_addr) {
+                        continue;
+                    }
                 }
                 if (!image.Overlaps(cpu_addr, size)) {
                     continue;

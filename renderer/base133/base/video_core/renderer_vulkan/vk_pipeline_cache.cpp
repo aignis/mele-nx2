@@ -756,7 +756,6 @@ PipelineCache::Result PipelineCache::GetProgram(Stage stage, LogicalStage l_stag
         RegisterShaderMeta(info, spec.fetch_shader_data, spec, perm_hash, perm_idx);
         program->AddPermut(module, std::move(spec));
     } else {
-        std::fprintf(stderr,"T235_SPECIALIZATION exact_hit source=memory_or_preload hash=%016llx\n", (unsigned long long)params.hash);
         info.AddBindings(binding);
         module = it->module;
         perm_idx = std::distance(program->modules.begin(), it);
@@ -1532,7 +1531,6 @@ PipelineCache::Result PipelineCache::GetProgram(Stage stage, LogicalStage l_stag
         RegisterShaderMeta(info, spec.fetch_shader_data, spec, perm_hash, perm_idx);
         program->AddPermut(module, std::move(spec));
     } else {
-        std::fprintf(stderr,"T235_SPECIALIZATION exact_hit source=memory_or_preload hash=%016llx\n", (unsigned long long)params.hash);
         info.AddBindings(binding);
         module = it->module;
         perm_idx = std::distance(program->modules.begin(), it);

@@ -3,7 +3,7 @@
 #define LIFT_VIDEOCORE_BRIDGE_H
 #include "lift_videocore_abi.h"
 int lift_vc_bridge_start(void *window, uint32_t width, uint32_t height, void *guest, size_t guest_size);
-/* Submit and drain synchronously; presentation is separate and occurs at flip. */
+/* Capture and enqueue bounded owned batches; presentation synchronizes separately. */
 int lift_vc_bridge_submit(const LiftVcSpan *dcb, uint32_t dcb_count,
                           const LiftVcSpan *ccb, uint32_t ccb_count,
                           uint32_t buffer_index, uint64_t flip_arg);

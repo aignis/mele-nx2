@@ -1,3 +1,4 @@
+#include "t2004_owned_submit.h"
 #include "blackbox116.h"
 #include "candidate115.h"
 #include "t1285_snapshot.h"
@@ -38,7 +39,7 @@ extern "C" int t8_hud_measurements_snapshot(T8HudMeasurements* out) {
 
 #endif
 // SPDX-License-Identifier: GPL-3.0-or-later
-// Initial synchronous backend: callers retain FIFO ownership; no hidden frame queue.
+// Bounded owned PM4 batches; CP FIFO tickets and GPU resource timelines are separate.
 #ifdef T8B_SUBMIT_TEST
 #include "backend_fixture.h"
 #else
@@ -96,6 +97,7 @@ extern "C" __attribute__((noinline)) bool t488_present_requires_finish(unsigned 
 void native_readback(const Vulkan::Instance&,Vulkan::Scheduler&,vk::Image,vk::Format,u32,u32,u64,u64,const char*);
 #endif
 extern "C" void lift_2c0_bind(const char*,int);
+#include "t2004_owned_submit.h"
 namespace {
 void require(bool ok,const char* text){if(!ok)throw std::runtime_error(text);}
 struct Registration {u64 address;Libraries::VideoOut::BufferAttributeGroup group;};
@@ -224,14 +226,8 @@ struct Context {
  bool faulted=false;
  bool cache_boundary=false;
  std::jthread cache_writer;
- struct Pending {std::vector<std::vector<u32>> dcb,ccb; u64 ticket{};};
- std::deque<Pending> pending;
- void wait_pending(){
-  while(!pending.empty()){
-   require(pending.front().ticket != 0 && gpu->WaitSubmitTicket(pending.front().ticket),"CP ticket did not complete");
-   pending.pop_front();
-  }
- }
+ T2004::Queue<AmdGpu::Liverpool> pending;
+ void wait_pending(){pending.Wait(*gpu);}
  void drain(){
   wait_pending();
   if(gpu){gpu->SubmitDone();
@@ -524,7 +520,7 @@ extern "C" int lift_vc_init(void* native_window,uint32_t width,uint32_t height,v
   invalidations.Open(0,UINT64_MAX);
 #endif
   T8::Profile::snapshots.Reset();
-  last_flip_ns=0;std::fprintf(stderr,"T8B_INIT arena_backing=%zu synchronous=1 InitSequence350=complete\n",guest_size);return 0;
+  last_flip_ns=0;std::fprintf(stderr,"T8B_INIT arena_backing=%zu bounded_async=1 InitSequence350=complete\n",guest_size);return 0;
  }catch(const std::exception& error){clear_arena();log_error("init",error.what());return -EIO;}
 }
 extern "C" int lift_vc_register_buffers(uint32_t start,uint32_t count,const uint64_t* addresses,const LiftVcBufferAttr* attr){
@@ -539,47 +535,22 @@ extern "C" int lift_vc_register_buffers(uint32_t start,uint32_t count,const uint
  });
 }
 #endif // T8B_SUBMIT_TEST: the real entry point below is shared with the host fixture.
-extern "C" int lift_vc_submit_gfx(const LiftVcSpan* dcbs,uint32_t nd,const LiftVcSpan* ccbs,uint32_t nc){
- // Arrays retain original indices, including empty CCB descriptors. Never zip compacted lists.
+extern "C" int lift_vc_submit_gfx_capture(const LiftVcSpan* dcbs,uint32_t nd,const LiftVcSpan* ccbs,uint32_t nc,
+                                             LiftVcCapture capture,LiftVcRelease release,void* opaque){
  return invoke("submit_gfx",[&]{
-  if((nd && !dcbs) || (nc && !ccbs) || (nc && nc!=nd))throw std::invalid_argument("DCB array required; optional CCB array must retain every DCB index");
   auto& c=active();
 #ifndef T8B_SUBMIT_TEST
   apply_invalidations(c);
 #endif
-  std::vector<std::vector<u32>> dcb(nd),ccb(nc);
-  auto copy=[&](const LiftVcSpan& span,std::vector<u32>& dst,u32 index,bool constant){
-   auto fail=[&](const char* message){throw std::invalid_argument(std::string(constant?"CCB[":"DCB[")+std::to_string(index)+"] "+message);};
-   // f952 gnmdriver.cpp rejects every zero-length DCB, but permits zero-length CCBs.
-   if(!span.dwords){if(constant)return;fail("Submitting a null DCB");}
-   if(span.dwords>0xfffff)fail("size exceeds upstream 0x3ffffc-byte limit");
-   if(!span.words || (reinterpret_cast<uintptr_t>(span.words)&3) || !range(span.guest_addr,u64(span.dwords)*4))fail("invalid PM4 span");
-   dst.assign(span.words,span.words+span.dwords);
-  };
-  // Validate and own EVERY index before the first SubmitGfx: errors cannot partially submit.
-  for(u32 i=0;i<nd;++i){copy(dcbs[i],dcb[i],i,false);if(nc)copy(ccbs[i],ccb[i],i,true);}
-#ifdef T8B_SUBMIT_TEST
-  for(u32 i=0;i<nd;++i){c.gpu->SubmitGfx(dcb[i],nc?std::span<const u32>(ccb[i]):std::span<const u32>{});}
-  c.drain();
-#else
-  c.cache_boundary=false; // No snapshots until the next completed present.
-  c.wait_pending(); // One submission batch in flight; retain command storage through CP completion.
-  if(nd){
-   c.pending.push_back({std::move(dcb),std::move(ccb),0});
-   auto& batch=c.pending.back();
-   try {
-    for(u32 i=0;i<nd;++i)c.gpu->SubmitGfx(batch.dcb[i],nc?std::span<const u32>(batch.ccb[i]):std::span<const u32>{});
-    batch.ticket=c.gpu->SubmitDone();
+  c.cache_boundary=false;
+  c.pending.Enqueue(*c.gpu,c.faulted,dcbs,nd,ccbs,nc,capture,release,opaque,range);
 #ifdef T413_REPLAY_TEST
-    if(std::getenv("T413_REPLAY_DRAIN")){c.wait_pending();c.rasterizer->Finish();}
-#endif
-   } catch(...) {c.faulted=true; throw;}
-  }
-#endif
-#if !defined(__SWITCH__) && defined(T8B_NATIVE_DIAGNOSTICS)
-  if(const char* probe=std::getenv("T8B_SUBMIT_PROBE"))output_buffer(c,u32(std::stoul(probe)),"submit",false);
+  if(std::getenv("T413_REPLAY_DRAIN")){c.wait_pending();c.rasterizer->Finish();}
 #endif
  });
+}
+extern "C" int lift_vc_submit_gfx(const LiftVcSpan* dcbs,uint32_t nd,const LiftVcSpan* ccbs,uint32_t nc){
+ return lift_vc_submit_gfx_capture(dcbs,nd,ccbs,nc,T2004::CaptureCopy,T2004::ReleaseCopy,nullptr);
 }
 #ifndef T8B_SUBMIT_TEST
 extern "C" int lift_vc_present(uint32_t index,uint64_t flip_arg){

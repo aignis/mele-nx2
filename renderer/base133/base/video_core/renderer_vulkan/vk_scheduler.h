@@ -365,7 +365,10 @@ public:
     void Wait(u64 tick);
 
     /// Attempts to execute operations whose tick the GPU has caught up with.
+    // Explicit recovery/drain: query the device before retiring resources.
     void PopPendingOperations();
+    // Draw/dispatch: retire only ticks already observed at submission or wait.
+    void PopPendingOperationsCached();
 
     /// Starts a new rendering scope with provided state.
     void BeginRendering(const RenderState& new_state);

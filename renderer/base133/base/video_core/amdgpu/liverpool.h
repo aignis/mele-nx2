@@ -11,6 +11,7 @@
 #include <span>
 #include <thread>
 #include <vector>
+#include <utility>
 #include <queue>
 
 #include "common/assert.h"
@@ -71,20 +72,20 @@ public:
     void SubmitGfx(std::span<const u32> dcb, std::span<const u32> ccb);
     void SubmitAsc(u32 gnm_vqid, std::span<const u32> acb);
 
-    u64 SubmitDone() noexcept {
+    using CmdBuffer = std::pair<std::span<const u32>, std::span<const u32>>;
+    // All spans are caller-owned through the returned FIFO CP ticket. No PM4 copy.
+    // published is set before any consumer can run; exceptions after it becomes true
+    // require retaining the entire owner until CP teardown (no rollback of live tasks).
+    u64 SubmitOwnedGfx(std::span<const CmdBuffer> buffers, bool& published);
+    u64 SubmitDone();
+    bool IsSubmitComplete(u64 ticket) const noexcept {
         std::scoped_lock lk{submit_mutex};
-        mapped_queues[GfxQueueId].ccb_buffer_offset = 0;
-        mapped_queues[GfxQueueId].dcb_buffer_offset = 0;
-        ++cp_submit_requested;
-        submit_done = true;
-        submit_cv.notify_all();
-        return cp_submit_requested;
+        return cp_submit_completed >= ticket;
     }
-
     bool WaitSubmitTicket(u64 ticket) noexcept {
         std::unique_lock lk{submit_mutex};
-        submit_cv.wait(lk, [this, ticket] { return cp_stopped || (cp_submit_completed >= ticket && num_submits == 0 && num_commands == 0 && !submit_done && !cp_processing); });
-        return !cp_stopped && cp_submit_completed >= ticket && num_submits == 0 && !cp_processing;
+        submit_cv.wait(lk, [this, ticket] { return cp_stopped || cp_submit_completed >= ticket; });
+        return cp_submit_completed >= ticket;
     }
     void WaitGpuIdle() noexcept {
         std::unique_lock lk{submit_mutex};
@@ -173,6 +174,7 @@ public:
 private:
     struct Task {
         struct promise_type {
+            u64 completion_ticket{};
             auto get_return_object() {
                 Task task{};
                 task.handle = std::coroutine_handle<promise_type>::from_promise(*this);
@@ -200,10 +202,18 @@ private:
         };
 
         using Handle = std::coroutine_handle<promise_type>;
-        Handle handle;
+        Handle handle{};
+        Task() = default;
+        Task(const Task&) = delete;
+        Task& operator=(const Task&) = delete;
+        Task(Task&& other) noexcept : handle(other.Detach()) {}
+        Task& operator=(Task&& other) noexcept { if(this!=&other){Reset();handle=other.Detach();}return *this; }
+        ~Task(){Reset();}
+        Handle Detach() noexcept { return std::exchange(handle,{}); }
+        void Reset() noexcept { if(handle){handle.destroy();handle={};} }
     };
 
-    using CmdBuffer = std::pair<std::span<const u32>, std::span<const u32>>;
+    Task ProcessSubmitDone();
     CmdBuffer CopyCmdBuffers(std::span<const u32> dcb, std::span<const u32> ccb);
     Task ProcessGraphics(std::span<const u32> dcb, std::span<const u32> ccb);
     Task ProcessCeUpdate(std::span<const u32> ccb);

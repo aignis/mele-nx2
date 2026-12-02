@@ -50,7 +50,7 @@ static int submit_locked(const LiftVcSpan *dcb, uint32_t nd, const LiftVcSpan *c
         if (bytes>MAX_FRAME_BYTES-total) return -1;
         total+=bytes;
     }
-    /* The ABI requires the backend to drain all referenced work before returning. */
+    /* Backend captures once and retains immutable storage until its CP FIFO ticket. */
     return lift_vc_submit_gfx(dcb,nd,ccb,nc);
 }
 int lift_vc_bridge_submit(const LiftVcSpan *dcb, uint32_t nd, const LiftVcSpan *ccb, uint32_t nc, uint32_t index, uint64_t arg) {
@@ -69,8 +69,6 @@ void lift_vc_bridge_stop(void) {
 typedef struct { LiftVcSpan d[MAX_SPANS], c[MAX_SPANS]; uint32_t nd,nc; size_t bytes; int bad; } Staging;
 static Staging stage;
 static void stage_clear(void) {
-    for (uint32_t i=0;i<stage.nd;i++) free((void *)stage.d[i].words);
-    for (uint32_t i=0;i<stage.nc;i++) free((void *)stage.c[i].words);
     memset(&stage,0,sizeof(stage));
 }
 static int in_guest(size_t size,uint64_t off,uint64_t n) { return off<=size && n<=size-off; }
@@ -93,21 +91,32 @@ static int capture_pairs(const uint8_t *guest, size_t size, uint64_t da, uint64_
             !in_guest(size,daddr,dbytes) || (cbytes && (!caddr || (cbytes&3) ||
             cbytes>0x3ffffcu || !in_guest(size,caddr,cbytes))) ||
             (uint64_t)dbytes+cbytes>MAX_FRAME_BYTES-stage.bytes) return -1;
-        void *dcopy=malloc(dbytes); if (!dcopy) return -1;
-        memcpy(dcopy,guest+daddr,dbytes);
+        /* Borrow only until backend admission; no command bytes allocated yet. */
+        const void *dcopy=guest+daddr;
         uint32_t slot=stage.nd++;
         stage.d[slot]=(LiftVcSpan){daddr,dcopy,dbytes/4};
         stage.c[slot]=(LiftVcSpan){0,NULL,0};
         stage.nc++;
         stage.bytes+=dbytes;
         if (cbytes) {
-            void *ccopy=malloc(cbytes); if (!ccopy) return -1;
-            memcpy(ccopy,guest+caddr,cbytes);
+            const void *ccopy=guest+caddr;
             stage.c[slot]=(LiftVcSpan){caddr,ccopy,cbytes/4};
             stage.bytes+=cbytes;
         }
     }
     return 0;
+}
+static int bridge_capture_words(void *opaque,LiftVcSpan *d,uint32_t nd,LiftVcSpan *c,uint32_t nc,void **owner) {
+    size_t bytes=*(const size_t *)opaque;
+    unsigned char *block=malloc(bytes), *next=block;
+    if (!block) return -1;
+    for (uint32_t i=0;i<nd+nc;++i) {
+        LiftVcSpan *span=i<nd?&d[i]:&c[i-nd];
+        size_t n=(size_t)span->dwords*4;
+        if (!n) continue;
+        memcpy(next,span->words,n);span->words=(const uint32_t *)next;next+=n;
+    }
+    *owner=block;return 0;
 }
 int lift_vc_bridge_capture_submit(const char *name,const uint64_t *a,const uint8_t *guest,size_t guest_size) {
     if (!__atomic_load_n(&lift_vc_active,__ATOMIC_ACQUIRE)) return 0;
@@ -121,7 +130,7 @@ int lift_vc_bridge_capture_submit(const char *name,const uint64_t *a,const uint8
     if (!guest || count>16 || capture_pairs(guest,guest_size,da,ds,ca,cs,(uint32_t)count)) {
         stage_clear(); UNLOCK(); fprintf(stderr,"LIFT_VC_CAPTURE_INVALID count=%llu\n",(unsigned long long)count); return -1;
     }
-    int result=submit_locked(stage.d,stage.nd,stage.c,stage.nc);
+    int result=lift_vc_submit_gfx_capture(stage.d,stage.nd,stage.c,stage.nc,bridge_capture_words,free,&stage.bytes);
     stage_clear(); UNLOCK();
     return result ? -1 : 1;
 }
