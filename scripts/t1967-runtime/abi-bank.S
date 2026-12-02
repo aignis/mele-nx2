@@ -127,7 +127,8 @@ guest:
     add x9, x9, :lo12:guest_stack
     cmp x28, x9
     b.ne fail
-    cmp x27, #0x1234
+    mov x9, #0x1234
+    cmp x27, x9
     b.ne fail
     cmp x26, #1016
     b.ne fail
