@@ -8,6 +8,7 @@ keep=['shader_recompiler/resource.h',P+'opcodes.inc',P+'srt_gvn_table.h',P+'pass
 for p in keep:put(p,(OLD/p).read_text())
 # Preserve local Inst/Identity, SSA and CFG. No RegTag or new structurizer.
 put(P+'opcodes.h',base(P+'opcodes.h'))
+put(P+'debug_print.h',base(P+'debug_print.h').replace('"src/common/types.h"','"common/types.h"'))
 put(P+'passes/srt_runtime.h',(R/'scripts/t2118/srt_runtime.h').read_text())
 p=P+'passes/srt.h';s=(C/p).read_text().replace('inline constexpr u32 SRT_PROGRAM_VERSION = 2;', 'inline constexpr u32 SRT_PROGRAM_MAGIC = 0x53525432;\ninline constexpr u32 SRT_PROGRAM_VERSION = 2;');put(p,s)
 p=P+'value.h';s=base(p).replace('    [[nodiscard]] IR::Inst* TryInstRecursive() const;', '    [[nodiscard]] IR::Inst* TryInstRecursive() const;\n    [[nodiscard]] IR::Inst* TryInst() const { return type == Type::Opaque ? inst : nullptr; }');put(p,s)
