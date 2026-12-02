@@ -1,0 +1,96 @@
+{
+  "task": "T2030",
+  "status": "FAIL_DEFAULT_MASTER_DISABLED",
+  "production_commit": "59e6f0534bb8a217da39e127a8b58a2824a3471d",
+  "objects": [
+    {
+      "receipt": "V:\\masseffect\\me1-sw2\\out\\t2030-fast-path\\linux-objects\\lift_dispatch.receipt.json",
+      "object": {
+        "name": "lift_dispatch.o",
+        "path": "/mnt/v/masseffect/me1-sw2/out/t2030-fast-path/linux-objects/lift_dispatch.o",
+        "sha256": "6452539442ab45127fabc16a96d0da8b2d61ae4dad96d9d06cb25a00e55f2cff",
+        "size_bytes": 24904
+      },
+      "source_commit": "59e6f0534bb8a217da39e127a8b58a2824a3471d"
+    },
+    {
+      "receipt": "V:\\masseffect\\me1-sw2\\out\\t2030-fast-path\\linux-objects\\lift_fast_libc.receipt.json",
+      "object": {
+        "name": "lift_fast_libc.o",
+        "path": "/mnt/v/masseffect/me1-sw2/out/t2030-fast-path/linux-objects/lift_fast_libc.o",
+        "sha256": "7e5e2af86954e0f8b008fa7c5ccbbc9b60784b7bc084973aa8bd78c1417f0bc9",
+        "size_bytes": 7552
+      },
+      "source_commit": "59e6f0534bb8a217da39e127a8b58a2824a3471d"
+    },
+    {
+      "receipt": "V:\\masseffect\\me1-sw2\\out\\t2030-fast-path\\linux-objects\\lift_heap.receipt.json",
+      "object": {
+        "name": "lift_heap.o",
+        "path": "/mnt/v/masseffect/me1-sw2/out/t2030-fast-path/linux-objects/lift_heap.o",
+        "sha256": "13892e333722b42ed23fbc2cf5cd67222c038792c7cc213cc93de032815533fb",
+        "size_bytes": 26192
+      },
+      "source_commit": "59e6f0534bb8a217da39e127a8b58a2824a3471d"
+    },
+    {
+      "receipt": "V:\\masseffect\\me1-sw2\\out\\t2030-fast-path\\linux-objects\\lift_heap_core.receipt.json",
+      "object": {
+        "name": "lift_heap_core.o",
+        "path": "/mnt/v/masseffect/me1-sw2/out/t2030-fast-path/linux-objects/lift_heap_core.o",
+        "sha256": "bee8d4f36f7eef86997854a881caf3938a1e34212bdac3c65b4c1d4c7f31d393",
+        "size_bytes": 8080
+      },
+      "source_commit": "59e6f0534bb8a217da39e127a8b58a2824a3471d"
+    },
+    {
+      "receipt": "V:\\masseffect\\me1-sw2\\out\\t2030-fast-path\\linux-objects\\lift_sync.receipt.json",
+      "object": {
+        "name": "lift_sync.o",
+        "path": "/mnt/v/masseffect/me1-sw2/out/t2030-fast-path/linux-objects/lift_sync.o",
+        "sha256": "409cb32109f9da640cb05a5697e554f53a6381cc276b4e7dcc33c424171ac2da",
+        "size_bytes": 1912
+      },
+      "source_commit": "59e6f0534bb8a217da39e127a8b58a2824a3471d"
+    },
+    {
+      "receipt": "V:\\masseffect\\me1-sw2\\out\\t2030-fast-path\\linux-objects\\lift_equeue.receipt.json",
+      "object": {
+        "name": "lift_equeue.o",
+        "path": "/mnt/v/masseffect/me1-sw2/out/t2030-fast-path/linux-objects/lift_equeue.o",
+        "sha256": "d2333056750d44fdd93a0f6ffdb2b2853cf73181f2ffce74da5a68fb19c3747b",
+        "size_bytes": 20432
+      },
+      "source_commit": "59e6f0534bb8a217da39e127a8b58a2824a3471d"
+    },
+    {
+      "receipt": "V:\\masseffect\\me1-sw2\\out\\t2030-fast-path\\linux-objects\\lift_videoout.receipt.json",
+      "object": {
+        "name": "lift_videoout.o",
+        "path": "/mnt/v/masseffect/me1-sw2/out/t2030-fast-path/linux-objects/lift_videoout.o",
+        "sha256": "79ce409ac8a1105fe2d200a57152e74d1cc7822547bdd387943ee3dfc185ff1b",
+        "size_bytes": 22552
+      },
+      "source_commit": "59e6f0534bb8a217da39e127a8b58a2824a3471d"
+    },
+    {
+      "receipt": "V:\\masseffect\\me1-sw2\\out\\t2030-fast-path\\linux-objects\\sw_trampoline.receipt.json",
+      "object": {
+        "name": "sw_trampoline.o",
+        "path": "/mnt/v/masseffect/me1-sw2/out/t2030-fast-path/linux-objects/sw_trampoline.o",
+        "sha256": "a979fded41aba797c86e605e19c0628334d6416551e43236a7500b63c8d42641",
+        "size_bytes": 6112
+      },
+      "source_commit": "59e6f0534bb8a217da39e127a8b58a2824a3471d"
+    }
+  ],
+  "T2013": "PASS",
+  "T2020_default": {
+    "rc": 78,
+    "error": "DEFAULT_MASTER_DISABLED"
+  },
+  "T2020_legacy": "PASS",
+  "T2031_edges": "PASS fast and forced fallback, final-byte NUL, direct no-NUL UINT64_MAX",
+  "scope": "Eight Linux test objects with ME1_SERVICE_TEST, no Switch object PASS and no NRO",
+  "failure_for_E4": "Tier2 routes enabled but lift_fast_hle_enabled remains disabled without ME1_FAST_HLE; production default activation requirement fails"
+}

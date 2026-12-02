@@ -1,0 +1,14 @@
+[
+  {
+    "case": "legacy",
+    "rc": 0,
+    "stdout": "LIFT_HEAP_INIT base=0x10001000 end=0x40000000 size=805302272\nHOST_HLE_CALL memcmp nid=(null) site=0x1000 rdi=0x2000 rsi=0x3000 rdx=0x1 -> 0x3c\nPASS real dispatch init seven routes ABI results cold-heap fallback and veto fallback\n",
+    "stderr": ""
+  },
+  {
+    "case": "edge",
+    "rc": 0,
+    "stdout": "PASS edge accessible NUL fast and forced fallback; no-NUL direct sentinel\n",
+    "stderr": ""
+  }
+]
