@@ -1,0 +1,77 @@
+[1/77] Building C object src/CMakeFiles/s2pc_common.dir/common/sha256.c.o
+[2/77] Building C object src/CMakeFiles/s2pc_core.dir/nso/lz4.c.o
+[3/77] Building C object src/CMakeFiles/s2pc_common.dir/common/hos_file.c.o
+[4/77] Building C object src/CMakeFiles/s2pc_common.dir/common/hos_log.c.o
+[5/77] Linking C static library src/libs2pc_common.a
+[6/77] Building C object src/CMakeFiles/s2pc_core.dir/nso/nro.c.o
+[7/77] Building C object src/CMakeFiles/s2pc_core.dir/patch/patch.c.o
+[8/77] Building C object src/CMakeFiles/s2pc_core.dir/nso/nso.c.o
+[9/77] Building C object src/CMakeFiles/s2pc_core.dir/nso/elf2nso.c.o
+[10/77] Building C object src/CMakeFiles/s2pc_core.dir/nso/mod0.c.o
+[11/77] Linking C static library src/libs2pc_core.a
+[12/77] Building C object shims/hos_cpu/CMakeFiles/hos_cpu.dir/cpu_init.c.o
+[13/77] Building C object shims/hos_cpu/CMakeFiles/hos_cpu.dir/handles.c.o
+[14/77] Building C object shims/hos_cpu/CMakeFiles/hos_cpu.dir/cpu_thread.c.o
+[15/77] Building C object shims/hos_cpu/CMakeFiles/hos_cpu.dir/hipc.c.o
+[16/77] Building C object src/CMakeFiles/hosrun.dir/loader/main.c.o
+[17/77] Building C object shims/hos_cpu/CMakeFiles/hos_cpu.dir/ipc_sm.c.o
+[18/77] Building C object shims/hos_cpu/CMakeFiles/hos_cpu.dir/mem_regions.c.o
+[19/77] Building C object shims/hos_cpu/CMakeFiles/hos_cpu.dir/ipc.c.o
+[20/77] Building C object shims/hos_cpu/CMakeFiles/hos_cpu.dir/svc_memory.c.o
+[21/77] Building C object shims/hos_cpu/CMakeFiles/hos_cpu.dir/svc_sleep.c.o
+[22/77] Building C object shims/hos_cpu/CMakeFiles/hos_cpu.dir/svc_shmem.c.o
+[23/77] Building C object shims/hos_cpu/CMakeFiles/hos_cpu.dir/svc_misc.c.o
+[24/77] Building ASM object shims/hos_cpu/CMakeFiles/hos_cpu.dir/trap_aarch64.S.o
+[25/77] Building C object shims/hos_os/CMakeFiles/hos_os.dir/os_init.c.o
+[26/77] Building C object shims/hos_cpu/CMakeFiles/hos_cpu.dir/svc_table.c.o
+[27/77] Building C object shims/hos_os/CMakeFiles/hos_os.dir/setsys.c.o
+[28/77] Building C object shims/hos_os/CMakeFiles/hos_os.dir/lm.c.o
+[29/77] Building C object shims/hos_cpu/CMakeFiles/hos_cpu.dir/trap.c.o
+[30/77] Building C object shims/hos_os/CMakeFiles/hos_os.dir/time.c.o
+[31/77] Building C object shims/hos_cpu/CMakeFiles/hos_cpu.dir/sync.c.o
+[32/77] Building C object shims/hos_os/CMakeFiles/hos_os.dir/applet.c.o
+[33/77] Building C object shims/hos_os/CMakeFiles/hos_os.dir/apm.c.o
+[34/77] Building C object shims/hos_os/CMakeFiles/hos_os.dir/psm.c.o
+[35/77] Linking C shared library shims/hos_cpu/libhos_cpu.so
+[36/77] Building C object shims/hos_os/CMakeFiles/hos_os.dir/account.c.o
+[37/77] Building C object shims/hos_os/CMakeFiles/hos_os.dir/pdm.c.o
+[38/77] Building C object shims/hos_os/CMakeFiles/hos_os.dir/ns.c.o
+[39/77] Building C object shims/hos_input/CMakeFiles/hos_input.dir/input_init.c.o
+[40/77] Building C object shims/hos_os/CMakeFiles/hos_os.dir/csrng.c.o
+[41/77] Building C object shims/hos_os/CMakeFiles/hos_os.dir/pl.c.o
+[42/77] Building C object shims/hos_input/CMakeFiles/hos_input.dir/hid.c.o
+[43/77] Building C object shims/hos_fs/CMakeFiles/hos_fs.dir/fs_init.c.o
+[44/77] Linking C shared library shims/hos_os/libhos_os.so
+[45/77] Building C object shims/hos_gpu/CMakeFiles/hos_gpu.dir/gpu_init.c.o
+[46/77] Building C object shims/hos_input/CMakeFiles/hos_input.dir/input_state.c.o
+[47/77] Building C object shims/hos_fs/CMakeFiles/hos_fs.dir/romfs_build.c.o
+[48/77] Linking C shared library shims/hos_input/libhos_input.so
+[49/77] Building C object shims/hos_gpu/CMakeFiles/hos_gpu.dir/nvdrv.c.o
+[50/77] Building C object shims/hos_fs/CMakeFiles/hos_fs.dir/fsp.c.o
+[51/77] Building C object shims/hos_gpu/CMakeFiles/hos_gpu.dir/gpu_mme.c.o
+[52/77] Linking C shared library shims/hos_fs/libhos_fs.so
+[53/77] Building C object shims/hos_gpu/CMakeFiles/hos_gpu.dir/nvgpu.c.o
+[54/77] Building C object shims/hos_gpu/CMakeFiles/hos_gpu.dir/gpu_engines.c.o
+[55/77] Building C object shims/hos_gpu/CMakeFiles/hos_gpu.dir/gpu_tess.c.o
+[56/77] Building C object shims/hos_gpu/CMakeFiles/hos_gpu.dir/gpu_shader.c.o
+[57/77] Building C object shims/hos_gpu/CMakeFiles/hos_gpu.dir/gpu_shader_simd.c.o
+[58/77] Building C object shims/hos_gpu/CMakeFiles/hos_gpu.dir/gpu_texture.c.o
+[59/77] Building C object shims/hos_gpu/CMakeFiles/hos_gpu.dir/swizzle.c.o
+[60/77] Building C object shims/hos_gpu/CMakeFiles/hos_gpu.dir/parcel.c.o
+[61/77] Building C object shims/hos_gpu/CMakeFiles/hos_gpu.dir/gpu_draw.c.o
+[62/77] Building C object shims/hos_gpu/CMakeFiles/hos_gpu.dir/display_x11.c.o
+[63/77] Building C object shims/hos_gpu/CMakeFiles/hos_gpu.dir/vsync.c.o
+[64/77] Building C object shims/hos_audio/CMakeFiles/hos_audio.dir/audio_init.c.o
+[65/77] Building C object shims/hos_audio/CMakeFiles/hos_audio.dir/audio_sink.c.o
+[66/77] Building C object shims/hos_audio/CMakeFiles/hos_audio.dir/audren.c.o
+[67/77] Building C object shims/hos_net/CMakeFiles/hos_net.dir/net_init.c.o
+[68/77] Building C object shims/hos_audio/CMakeFiles/hos_audio.dir/audout.c.o
+[69/77] Building C object shims/hos_gpu/CMakeFiles/hos_gpu.dir/vi.c.o
+[70/77] Building C object shims/hos_net/CMakeFiles/hos_net.dir/nifm.c.o
+[71/77] Linking C shared library shims/hos_audio/libhos_audio.so
+[72/77] Linking C shared library shims/hos_gpu/libhos_gpu.so
+[73/77] Building C object shims/hos_net/CMakeFiles/hos_net.dir/sfdnsres.c.o
+[74/77] Building C object shims/hos_net/CMakeFiles/hos_net.dir/ssl.c.o
+[75/77] Building C object shims/hos_net/CMakeFiles/hos_net.dir/bsd.c.o
+[76/77] Linking C shared library shims/hos_net/libhos_net.so
+[77/77] Linking C executable src/hosrun
