@@ -1,3 +1,4 @@
+#include "video_core/renderer_vulkan/renderer_object_diagnostics.h"
 #include "candidate115.h"
 #include "t1285_snapshot.h"
 #include "t633_resolution_measure.h"
@@ -225,7 +226,7 @@ void Rasterizer::Draw(bool is_indexed, u32 index_offset) {
     T8::Profile::CpScope pm4_timer{T8::Profile::cp_pm4_ns};
     RENDERER_TRACE;
 
-    scheduler.PopPendingOperations();
+    scheduler.PopPendingOperationsCached();
 
     if (!FilterDraw()) {
         return;
@@ -274,8 +275,8 @@ void Rasterizer::Draw(bool is_indexed, u32 index_offset) {
     preparation115.Consumed(scheduler.CurrentTick());
         snapshot_preparation.Consumed(scheduler.CurrentTick());
     }
-    T577Draw(scheduler,(pipeline->GetStages()[u32(Shader::LogicalStage::Fragment)] ? pipeline->GetStages()[u32(Shader::LogicalStage::Fragment)]->pgm_hash : 0));
-    t537_work(0);
+    if constexpr (ME1_RENDERER_OBJECT_DIAGNOSTICS) T577Draw(scheduler,(pipeline->GetStages()[u32(Shader::LogicalStage::Fragment)] ? pipeline->GetStages()[u32(Shader::LogicalStage::Fragment)]->pgm_hash : 0));
+    if constexpr (ME1_RENDERER_OBJECT_DIAGNOSTICS) t537_work(0);
     DebugState.IncDrawCall();
 
     ResetBindings();
@@ -288,7 +289,7 @@ void Rasterizer::DrawIndirect(bool is_indexed, VAddr arg_address, u32 offset, u3
     T8::Profile::CpScope pm4_timer{T8::Profile::cp_pm4_ns};
     RENDERER_TRACE;
 
-    scheduler.PopPendingOperations();
+    scheduler.PopPendingOperationsCached();
 
     if (!FilterDraw()) {
         return;
@@ -357,8 +358,8 @@ void Rasterizer::DrawIndirect(bool is_indexed, VAddr arg_address, u32 offset, u3
     preparation115.Consumed(scheduler.CurrentTick());
         snapshot_preparation.Consumed(scheduler.CurrentTick());
         }
-    T577Draw(scheduler,(pipeline->GetStages()[u32(Shader::LogicalStage::Fragment)] ? pipeline->GetStages()[u32(Shader::LogicalStage::Fragment)]->pgm_hash : 0));
-        t537_work(0);
+    if constexpr (ME1_RENDERER_OBJECT_DIAGNOSTICS) T577Draw(scheduler,(pipeline->GetStages()[u32(Shader::LogicalStage::Fragment)] ? pipeline->GetStages()[u32(Shader::LogicalStage::Fragment)]->pgm_hash : 0));
+        if constexpr (ME1_RENDERER_OBJECT_DIAGNOSTICS) t537_work(0);
         DebugState.IncDrawCall();
     } else {
         ASSERT(sizeof(VkDrawIndirectCommand) == stride);
@@ -373,8 +374,8 @@ void Rasterizer::DrawIndirect(bool is_indexed, VAddr arg_address, u32 offset, u3
     preparation115.Consumed(scheduler.CurrentTick());
         snapshot_preparation.Consumed(scheduler.CurrentTick());
         }
-    T577Draw(scheduler,(pipeline->GetStages()[u32(Shader::LogicalStage::Fragment)] ? pipeline->GetStages()[u32(Shader::LogicalStage::Fragment)]->pgm_hash : 0));
-        t537_work(0);
+    if constexpr (ME1_RENDERER_OBJECT_DIAGNOSTICS) T577Draw(scheduler,(pipeline->GetStages()[u32(Shader::LogicalStage::Fragment)] ? pipeline->GetStages()[u32(Shader::LogicalStage::Fragment)]->pgm_hash : 0));
+        if constexpr (ME1_RENDERER_OBJECT_DIAGNOSTICS) t537_work(0);
         DebugState.IncDrawCall();
     }
 
@@ -387,7 +388,7 @@ void Rasterizer::DispatchDirect() {
     T8::Profile::CpScope pm4_timer{T8::Profile::cp_pm4_ns};
     RENDERER_TRACE;
 
-    scheduler.PopPendingOperations();
+    scheduler.PopPendingOperationsCached();
 
     const auto& cs_program = liverpool->GetCsRegs();
     const ComputePipeline* pipeline = pipeline_cache.GetComputePipeline();
@@ -416,8 +417,8 @@ void Rasterizer::DispatchDirect() {
     preparation115.Consumed(scheduler.CurrentTick());
         snapshot_preparation.Consumed(scheduler.CurrentTick());
     if (T487::Active()) T487::EndCompute(scheduler);
-    T577Mark(scheduler,0,pipeline->GetStage(Shader::LogicalStage::Compute).pgm_hash);
-    t537_work(1);
+    if constexpr (ME1_RENDERER_OBJECT_DIAGNOSTICS) T577Mark(scheduler,0,pipeline->GetStage(Shader::LogicalStage::Compute).pgm_hash);
+    if constexpr (ME1_RENDERER_OBJECT_DIAGNOSTICS) t537_work(1);
     DebugState.IncDispatch();
 
     ResetBindings();
@@ -429,7 +430,7 @@ void Rasterizer::DispatchIndirect(VAddr address, u32 offset, u32 size) {
     T8::Profile::CpScope pm4_timer{T8::Profile::cp_pm4_ns};
     RENDERER_TRACE;
 
-    scheduler.PopPendingOperations();
+    scheduler.PopPendingOperationsCached();
 
     const auto& cs_program = liverpool->GetCsRegs();
     const ComputePipeline* pipeline = pipeline_cache.GetComputePipeline();
@@ -460,8 +461,8 @@ void Rasterizer::DispatchIndirect(VAddr address, u32 offset, u32 size) {
     preparation115.Consumed(scheduler.CurrentTick());
         snapshot_preparation.Consumed(scheduler.CurrentTick());
     if (T487::Active()) T487::EndCompute(scheduler);
-    T577Mark(scheduler,0,pipeline->GetStage(Shader::LogicalStage::Compute).pgm_hash);
-    t537_work(1);
+    if constexpr (ME1_RENDERER_OBJECT_DIAGNOSTICS) T577Mark(scheduler,0,pipeline->GetStage(Shader::LogicalStage::Compute).pgm_hash);
+    if constexpr (ME1_RENDERER_OBJECT_DIAGNOSTICS) t537_work(1);
     DebugState.IncDispatch();
 
     ResetBindings();
@@ -1888,7 +1889,7 @@ void Rasterizer::Draw(bool is_indexed, u32 index_offset) {
     T1285::Preparation snapshot_preparation;
     RENDERER_TRACE;
 
-    scheduler.PopPendingOperations();
+    scheduler.PopPendingOperationsCached();
 
     if (!FilterDraw()) {
         return;
@@ -1933,7 +1934,7 @@ void Rasterizer::Draw(bool is_indexed, u32 index_offset) {
     preparation115.Consumed(scheduler.CurrentTick());
         snapshot_preparation.Consumed(scheduler.CurrentTick());
     }
-    t537_work(0);
+    if constexpr (ME1_RENDERER_OBJECT_DIAGNOSTICS) t537_work(0);
     DebugState.IncDrawCall();
 
     ResetBindings();
@@ -1945,7 +1946,7 @@ void Rasterizer::DrawIndirect(bool is_indexed, VAddr arg_address, u32 offset, u3
     T1285::Preparation snapshot_preparation;
     RENDERER_TRACE;
 
-    scheduler.PopPendingOperations();
+    scheduler.PopPendingOperationsCached();
 
     if (!FilterDraw()) {
         return;
@@ -2010,7 +2011,7 @@ void Rasterizer::DrawIndirect(bool is_indexed, VAddr arg_address, u32 offset, u3
     preparation115.Consumed(scheduler.CurrentTick());
         snapshot_preparation.Consumed(scheduler.CurrentTick());
         }
-        t537_work(0);
+        if constexpr (ME1_RENDERER_OBJECT_DIAGNOSTICS) t537_work(0);
         DebugState.IncDrawCall();
     } else {
         ASSERT(sizeof(VkDrawIndirectCommand) == stride);
@@ -2025,7 +2026,7 @@ void Rasterizer::DrawIndirect(bool is_indexed, VAddr arg_address, u32 offset, u3
     preparation115.Consumed(scheduler.CurrentTick());
         snapshot_preparation.Consumed(scheduler.CurrentTick());
         }
-        t537_work(0);
+        if constexpr (ME1_RENDERER_OBJECT_DIAGNOSTICS) t537_work(0);
         DebugState.IncDrawCall();
     }
 
@@ -2037,7 +2038,7 @@ void Rasterizer::DispatchDirect() {
     T1285::Preparation snapshot_preparation;
     RENDERER_TRACE;
 
-    scheduler.PopPendingOperations();
+    scheduler.PopPendingOperationsCached();
 
     const auto& cs_program = liverpool->GetCsRegs();
     const ComputePipeline* pipeline = pipeline_cache.GetComputePipeline();
@@ -2064,7 +2065,7 @@ void Rasterizer::DispatchDirect() {
     Candidate115::AfterDispatch(cmdbuf);
     preparation115.Consumed(scheduler.CurrentTick());
         snapshot_preparation.Consumed(scheduler.CurrentTick());
-    t537_work(1);
+    if constexpr (ME1_RENDERER_OBJECT_DIAGNOSTICS) t537_work(1);
     DebugState.IncDispatch();
 
     ResetBindings();
@@ -2075,7 +2076,7 @@ void Rasterizer::DispatchIndirect(VAddr address, u32 offset, u32 size) {
     T1285::Preparation snapshot_preparation;
     RENDERER_TRACE;
 
-    scheduler.PopPendingOperations();
+    scheduler.PopPendingOperationsCached();
 
     const auto& cs_program = liverpool->GetCsRegs();
     const ComputePipeline* pipeline = pipeline_cache.GetComputePipeline();
@@ -2104,7 +2105,7 @@ void Rasterizer::DispatchIndirect(VAddr address, u32 offset, u32 size) {
     Candidate115::AfterDispatch(cmdbuf);
     preparation115.Consumed(scheduler.CurrentTick());
         snapshot_preparation.Consumed(scheduler.CurrentTick());
-    t537_work(1);
+    if constexpr (ME1_RENDERER_OBJECT_DIAGNOSTICS) t537_work(1);
     DebugState.IncDispatch();
 
     ResetBindings();
