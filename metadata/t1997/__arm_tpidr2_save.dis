@@ -1,0 +1,46 @@
+
+/mnt/v/masseffect/me1-sw2/out/t1992-f1a/F1a-quota-no-profiler-ME1-nx2.elf:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+0000000009e69b40 <__libgcc_arm_tpidr2_save>:
+ 9e69b40: d000494e     	adrp	x14, 0xa793000 <filelist_end+0xd6f>
+ 9e69b44: 394fa1ce     	ldrb	w14, [x14, #0x3e8]
+ 9e69b48: 340003ee     	cbz	w14, 0x9e69bc4 <__libgcc_arm_tpidr2_save+0x84>
+ 9e69b4c: d503201f     	nop
+ 9e69b50: b40003ae     	cbz	x14, 0x9e69bc4 <__libgcc_arm_tpidr2_save+0x84>
+ 9e69b54: 794015cf     	ldrh	w15, [x14, #0xa]
+ 9e69b58: b9400dd0     	ldr	w16, [x14, #0xc]
+ 9e69b5c: 2a1001ef     	orr	w15, w15, w16
+ 9e69b60: 3500034f     	cbnz	w15, 0x9e69bc8 <__libgcc_arm_tpidr2_save+0x88>
+ 9e69b64: f94001d0     	ldr	x16, [x14]
+ 9e69b68: b40002f0     	cbz	x16, 0x9e69bc4 <__libgcc_arm_tpidr2_save+0x84>
+ 9e69b6c: 794011d1     	ldrh	w17, [x14, #0x8]
+ 9e69b70: 340002b1     	cbz	w17, 0x9e69bc4 <__libgcc_arm_tpidr2_save+0x84>
+ 9e69b74: e1206200     	str	za[w15, 0], [x16]
+ 9e69b78: e1206201     	str	za[w15, 1], [x16, #0x1, mul vl]
+ 9e69b7c: e1206202     	str	za[w15, 2], [x16, #0x2, mul vl]
+ 9e69b80: e1206203     	str	za[w15, 3], [x16, #0x3, mul vl]
+ 9e69b84: e1206204     	str	za[w15, 4], [x16, #0x4, mul vl]
+ 9e69b88: e1206205     	str	za[w15, 5], [x16, #0x5, mul vl]
+ 9e69b8c: e1206206     	str	za[w15, 6], [x16, #0x6, mul vl]
+ 9e69b90: e1206207     	str	za[w15, 7], [x16, #0x7, mul vl]
+ 9e69b94: e1206208     	str	za[w15, 8], [x16, #0x8, mul vl]
+ 9e69b98: e1206209     	str	za[w15, 9], [x16, #0x9, mul vl]
+ 9e69b9c: e120620a     	str	za[w15, 10], [x16, #0xa, mul vl]
+ 9e69ba0: e120620b     	str	za[w15, 11], [x16, #0xb, mul vl]
+ 9e69ba4: e120620c     	str	za[w15, 12], [x16, #0xc, mul vl]
+ 9e69ba8: e120620d     	str	za[w15, 13], [x16, #0xd, mul vl]
+ 9e69bac: e120620e     	str	za[w15, 14], [x16, #0xe, mul vl]
+ 9e69bb0: e120620f     	str	za[w15, 15], [x16, #0xf, mul vl]
+ 9e69bb4: 110041ef     	add	w15, w15, #0x10
+ 9e69bb8: 04305a10     	addsvl	x16, x16, #0x10
+ 9e69bbc: 6b0f023f     	cmp	w17, w15
+ 9e69bc0: 54fffda8     	b.hi	0x9e69b74 <__libgcc_arm_tpidr2_save+0x34>
+ 9e69bc4: d65f03c0     	ret
+ 9e69bc8: a9be7bfd     	stp	x29, x30, [sp, #-0x20]!
+ 9e69bcc: 910003fd     	mov	x29, sp
+ 9e69bd0: 04e0e3f0     	cntd	x16
+ 9e69bd4: f9000bf0     	str	x16, [sp, #0x10]
+ 9e69bd8: d503467f     	smstop
+ 9e69bdc: 97ff7395     	bl	0x9e46a30 <__wrap_abort>

@@ -1,0 +1,1 @@
+{"elf": "/mnt/v/masseffect/me1-sw2/out/t1992-f1a/F1a-quota-no-profiler-ME1-nx2.elf", "sha256": "1e1423ff8439778ffc352dfd0a40b4fc495974fdfdf2281ceb07837b992e5981", "mode": "all SHF_EXECINSTR code ranges using ELF $x/$d mapping symbols", "code_words_scanned": 43603762, "pf_bridge_calls": 0, "corpus_calls": 0, "pass_zero_calls": true}

@@ -1,0 +1,400 @@
+{
+  "task": "T1997",
+  "preparation_task": "T1995",
+  "status": "PASS_ISA_ONLY",
+  "global_pass": false,
+  "utc": "2026-12-02T13:51:22.611089+00:00",
+  "artifacts": {
+    "F1a-quota-no-profiler-ME1.elf": "e24deffe0cf93733514427517645f8e20f5654eda59cf97f46a96ba2585523ff",
+    "F1a-quota-no-profiler-ME1-nx2.elf": "1e1423ff8439778ffc352dfd0a40b4fc495974fdfdf2281ceb07837b992e5981",
+    "F1a-quota-no-profiler-ME1.nro": "86534861b6b60512baed8b46c979a674bf1ad81557ec8ca823e3a33b5a4c7054",
+    "F1a-quota-no-profiler-ME1.map": "a492e12f2b9308c9245b244791fe35b989d026ebf22cbf6fd44b2f9c48b1365f"
+  },
+  "verification_sha256": "234ed28af33f2b646182f85574922b02ecc687453d98f933f2616cfaa4fd4965",
+  "parent_ISA_sha256": "4a0772df630d53ffc6eea986c391db8bebc1b9e668d33ec96fd462da79a7f0c3",
+  "candidate_link_index_sha256": "5dffc16857e3ee0197342f35a0da45c739fb4fc156f4a2a39fd2c48b3c2432f6",
+  "integration": {
+    "status": "PASS_CONTENT_AND_EFFECTIVE_LINK",
+    "corpus_objects": 466,
+    "guest_entries": 75320,
+    "runtime_source_sha256": "e86c02cb319e6324ff99b7564a8a742fa3e978fec53a301fffc6023b5522db32",
+    "integration_commit": "9c44c63791bacd806f0787e92fa51b43c412551b",
+    "runtime_object_sha256": "fe1da0550254c7c317d883ed63594d071c18dfe4554aa0da356755192e028830",
+    "global_zero_calls": 0,
+    "global_code_words": 43603762,
+    "note": "Committed source integration additionally pinned by publication receipt; no ancestry claim"
+  },
+  "scope": "Incremental input identities against F0:468 changed direct objects fully accounted by final map retained/discarded executable sections; unchanged inputs inherited by hash including187 renderer members. Full final ELF instruction disassembly and raw executable-word sweep covers resolved code, veneers and inherited code without repeating standalone input-object scans.",
+  "input_delta": {
+    "ordered_LOAD_count": 554,
+    "unique_changed_direct_objects": 468,
+    "unchanged_unique_direct_inputs": 82,
+    "renderer_members_preserved": 187
+  },
+  "coverage": {
+    "sections": [
+      {
+        "name": ".text",
+        "bytes": 174415480,
+        "words": 43603870,
+        "aligned": true
+      },
+      {
+        "name": ".init",
+        "bytes": 56,
+        "words": 14,
+        "aligned": true
+      },
+      {
+        "name": ".plt",
+        "bytes": 0,
+        "words": 0,
+        "aligned": true
+      },
+      {
+        "name": ".fini",
+        "bytes": 56,
+        "words": 14,
+        "aligned": true
+      }
+    ],
+    "expected_words": 43603898,
+    "decoded_instruction_words": 43530807,
+    "raw_all_executable_words": 43603898,
+    "full_disassembly_no_filters": true,
+    "note": "Raw sweep includes embedded data; disassembly follows ELF mapping symbols."
+  },
+  "segments": {
+    "status": "PASS",
+    "executable_segments": [
+      {
+        "address": "0x0",
+        "bytes": 174415592,
+        "section_bytes": 174415592,
+        "padding_bytes": 0,
+        "sections": [
+          ".text",
+          ".init",
+          ".fini"
+        ]
+      }
+    ],
+    "all_executable_segments_covered": true
+  },
+  "NRO_binding": {
+    "status": "PASS",
+    "segments": [
+      {
+        "offset": 0,
+        "bytes": 174415872,
+        "elf_bytes": 174415592,
+        "generated_header_bytes": 128,
+        "padding_zero": true
+      },
+      {
+        "offset": 174415872,
+        "bytes": 5627904,
+        "elf_bytes": 5624392,
+        "generated_header_bytes": 0,
+        "padding_zero": true
+      },
+      {
+        "offset": 180043776,
+        "bytes": 2686976,
+        "elf_bytes": 2683480,
+        "generated_header_bytes": 0,
+        "padding_zero": true
+      }
+    ],
+    "entry_preamble_equal": true,
+    "entry_branch_target": "0x80",
+    "generated_metadata_range": [
+      "0x10",
+      "0x80"
+    ],
+    "limitation": "First 16 bytes including entry branch equal; +0x10..+0x80 is generated NRO metadata skipped by entry; all remaining mapped bytes verified, assets not executable"
+  },
+  "guards": {
+    "readonly_zero": true,
+    "address": "0xa7933e8",
+    "proofs": [
+      {
+        "symbol": "__arm_za_disable",
+        "entry": "0x9e69b10",
+        "guard_address": "0xa7933e8",
+        "branch_to_ret": "0x9e69b3c"
+      },
+      {
+        "symbol": "__arm_tpidr2_save",
+        "entry": "0x9e69b40",
+        "guard_address": "0xa7933e8",
+        "branch_to_ret": "0x9e69bc4"
+      }
+    ]
+  },
+  "full_ELF": {
+    "decoded_words": 43530807,
+    "executable_sections": [
+      "Disassembly of section .fini:",
+      "Disassembly of section .init:",
+      "Disassembly of section .text:"
+    ],
+    "mode": "full llvm-objdump -d; no symbol/address filter",
+    "elf": "/mnt/v/masseffect/me1-sw2/out/t1992-f1a/F1a-quota-no-profiler-ME1-nx2.elf",
+    "prohibited": [],
+    "observed_sme_sve": [
+      [
+        "__libgcc_arm_za_disable",
+        "9e69b34: d503447f     \tsmstop\tza"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "9e69b74: e1206200     \tstr\tza[w15, 0], [x16]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "9e69b78: e1206201     \tstr\tza[w15, 1], [x16, #0x1, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "9e69b7c: e1206202     \tstr\tza[w15, 2], [x16, #0x2, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "9e69b80: e1206203     \tstr\tza[w15, 3], [x16, #0x3, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "9e69b84: e1206204     \tstr\tza[w15, 4], [x16, #0x4, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "9e69b88: e1206205     \tstr\tza[w15, 5], [x16, #0x5, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "9e69b8c: e1206206     \tstr\tza[w15, 6], [x16, #0x6, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "9e69b90: e1206207     \tstr\tza[w15, 7], [x16, #0x7, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "9e69b94: e1206208     \tstr\tza[w15, 8], [x16, #0x8, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "9e69b98: e1206209     \tstr\tza[w15, 9], [x16, #0x9, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "9e69b9c: e120620a     \tstr\tza[w15, 10], [x16, #0xa, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "9e69ba0: e120620b     \tstr\tza[w15, 11], [x16, #0xb, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "9e69ba4: e120620c     \tstr\tza[w15, 12], [x16, #0xc, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "9e69ba8: e120620d     \tstr\tza[w15, 13], [x16, #0xd, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "9e69bac: e120620e     \tstr\tza[w15, 14], [x16, #0xe, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "9e69bb0: e120620f     \tstr\tza[w15, 15], [x16, #0xf, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "9e69bb8: 04305a10     \taddsvl\tx16, x16, #0x10"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "9e69bd0: 04e0e3f0     \tcntd\tx16"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "9e69bd8: d503467f     \tsmstop"
+      ]
+    ],
+    "note": "Compare guarded libgcc and unwinder cntd instructions against accepted 08; five unwinder cntd have no proven guard."
+  },
+  "raw_scan": {
+    "words": 43603898,
+    "pattern_counts": {
+      "0xd500401f": 541558,
+      "0xd503447f": 1,
+      "0xe1206200": 1,
+      "0xe1206201": 1,
+      "0xe1206202": 1,
+      "0xe1206203": 1,
+      "0xe1206204": 1,
+      "0xe1206205": 1,
+      "0xe1206206": 1,
+      "0xe1206207": 1,
+      "0xe1206208": 1,
+      "0xe1206209": 1,
+      "0xe120620a": 1,
+      "0xe120620b": 1,
+      "0xe120620c": 1,
+      "0xe120620d": 1,
+      "0xe120620e": 1,
+      "0xe120620f": 1,
+      "0x4305a10": 1,
+      "0x4e0e3f0": 1,
+      "0xd503467f": 1
+    },
+    "hits": [
+      {
+        "address": "0x9e69b34",
+        "word": "0xd503447f"
+      },
+      {
+        "address": "0x9e69b74",
+        "word": "0xe1206200"
+      },
+      {
+        "address": "0x9e69b78",
+        "word": "0xe1206201"
+      },
+      {
+        "address": "0x9e69b7c",
+        "word": "0xe1206202"
+      },
+      {
+        "address": "0x9e69b80",
+        "word": "0xe1206203"
+      },
+      {
+        "address": "0x9e69b84",
+        "word": "0xe1206204"
+      },
+      {
+        "address": "0x9e69b88",
+        "word": "0xe1206205"
+      },
+      {
+        "address": "0x9e69b8c",
+        "word": "0xe1206206"
+      },
+      {
+        "address": "0x9e69b90",
+        "word": "0xe1206207"
+      },
+      {
+        "address": "0x9e69b94",
+        "word": "0xe1206208"
+      },
+      {
+        "address": "0x9e69b98",
+        "word": "0xe1206209"
+      },
+      {
+        "address": "0x9e69b9c",
+        "word": "0xe120620a"
+      },
+      {
+        "address": "0x9e69ba0",
+        "word": "0xe120620b"
+      },
+      {
+        "address": "0x9e69ba4",
+        "word": "0xe120620c"
+      },
+      {
+        "address": "0x9e69ba8",
+        "word": "0xe120620d"
+      },
+      {
+        "address": "0x9e69bac",
+        "word": "0xe120620e"
+      },
+      {
+        "address": "0x9e69bb0",
+        "word": "0xe120620f"
+      },
+      {
+        "address": "0x9e69bb8",
+        "word": "0x4305a10"
+      },
+      {
+        "address": "0x9e69bd0",
+        "word": "0x4e0e3f0"
+      },
+      {
+        "address": "0x9e69bd8",
+        "word": "0xd503467f"
+      }
+    ]
+  },
+  "libgcc": {
+    "status": "PASS",
+    "exact_five_guarded_patch_output": true,
+    "patcher_sha256": "73c69be39afbd14304f8a95e9ae5bb1e9bb4cbb15fb571339b70bf441b9ca8c8",
+    "archive_sha256": "8c0b9ef883abc9db134c03b50573abf2d509edc93b325978717736dcc087f8d0"
+  },
+  "global_zero_calls": {
+    "elf": "/mnt/v/masseffect/me1-sw2/out/t1992-f1a/F1a-quota-no-profiler-ME1-nx2.elf",
+    "sha256": "1e1423ff8439778ffc352dfd0a40b4fc495974fdfdf2281ceb07837b992e5981",
+    "mode": "all SHF_EXECINSTR code ranges using ELF $x/$d mapping symbols",
+    "code_words_scanned": 43603762,
+    "pf_bridge_calls": 0,
+    "corpus_calls": 0,
+    "pass_zero_calls": true,
+    "hits": []
+  },
+  "proof_sha256": {
+    "__arm_tpidr2_save.dis": "c76fc892a6dca60e2d27e5ed4d605bcbcc8cbc8c17c54f5ab8b4c1a74dd824eb",
+    "__arm_za_disable.dis": "9b8837d8bc5c74236ee7387d78ef4c722878aeee88bc2413fd13885912faa1e4",
+    "changed-input-binding.json": "da88c1de1aedd2e50076ba4f4757a137f86c99c4f860e4828109a83f10a708d4",
+    "committed-integration.json": "c60101293f8e07dfde8a6f184cdc6c9356b458168ce72b532135e4c52b60985b",
+    "coverage.json": "d5656dc448faaee2a0e4675d0e709a8926f4a02d04468d3e0f22fba52ab9a81f",
+    "disk-close.json": "e70b4585e6978918ce351329bfc7b9f2ac99243c5e6d47cc76ae3e6f57f07899",
+    "full-elf.log": "61901e344ac365f42c832645f639397d04928137b47028c4251d63d101ccf429",
+    "global-zero-calls.json": "18b63485185ea2d5cdc88380a6979e74dc14287857446935bf4ba6cebe695e44",
+    "global-zero-calls.log": "c9060bf0e5fe91e6958bde6fc15d3fb9432c63be634010ab65b8a8f16a4d8e07",
+    "guards.json": "9ec98bd9ac36e5f40d294a64d0b6a8a0056ed2acc6a2e5d551ab20b082234f95",
+    "guest-symbol-coverage.json": "d29eeb792a0dcde56fa372c0a36abd6acc217520c5a204cf34ec040dde6d4b5c",
+    "input-delta.json": "f1834b7d1df36b01a00f1439d4e86c5286f21f4cdc697aabbe28cbdf4e03218a",
+    "integration-gate.json": "c406a487c6d6c376c7bdf182d5829e71be7e0f9bb3bc9d94177027bb882427cb",
+    "isa.json": "cd7ff9a8898d4b799a0914d40237e2ccbe6f2e727f1db0660d8b3bfc9fb3004a",
+    "libgcc-final.json": "d04571b6fcd01919b74b48e70eba1859cf4a8d0788284027392c86abd2cf60b3",
+    "nro-elf-binding.json": "a9c1401169fb762021155a181a820a4f09e5750bb47a13d3706bce82c76edc45",
+    "raw-word-scan.json": "e74369a743841c3a2c7c38c189c2be1095626888adeadbc412552d30a171bb47",
+    "segment-coverage.json": "7abd67f58c4d58cef98e8dbf19e9555a7b1a715d04fe7129459f35bca0ea5075",
+    "tools/t1995/archive.py": "506e37265df7332c9884f1fd5fc791824b53c7e22409edd6ef912a871ef0524a",
+    "tools/t1995/compare.py": "a31ed4cfbfc5c5ea4d8944f33fba57db9eb957d878184a0874309d25fbf512e2",
+    "tools/t1995/elf.py": "0760569857a9fcca388ab20c26bb6d0ae7af5ca9d8a854195fecbaad795840b6",
+    "tools/t1995/scan.py": "4365e5dac1ce24cd4151e2aaab01d0bbd707b5ce0094459c88f04b38a503e2e4",
+    "tools/t1997/binding.py": "fb0db7bc5d258a0235ce94b873aa8c72642a3bbd05a08bd126c6d701f46300e8",
+    "tools/t1997/binding_tail.py": "c1e933f71c7c19f10bc3ab29d38ea0bb9eca9045065f99be550cda33bfd80355",
+    "tools/t1997/guest-coverage.py": "d96d572c612b9058ecfbe33df75ead234e454dcde9d6acdb9ff76b90b672c426",
+    "tools/t1997/publish.py": "09a4f473dd251edb7e652ac666728759a8b2adcb475dfe455d62dc3068b33d15"
+  },
+  "evidence_directory": "out/t1992-f1a/isa-evidence-t1995",
+  "reproduction": [
+    "python3 tools/t1995/compare.py --map ../F1a-quota-no-profiler-ME1.map --out .",
+    "python3 tools/t1995/scan.py --verification ../verification.json --elf ../F1a-quota-no-profiler-ME1-nx2.elf --nro ../F1a-quota-no-profiler-ME1.nro",
+    "python3 tools/t1997/binding.py",
+    "python3 tools/t1997/guest-coverage.py",
+    "python3 tools/t1997/publish.py"
+  ],
+  "limits": [
+    "ISA-only, no global provenance/functional/physical/performance PASS; inherited source-to-object provenance remains incomplete.",
+    "Uses accredited baseline auditor and selected raw policy masks, not exhaustive proof of all architecture extensions or runtime control flow.",
+    "Changed executable sections bound by selected object hash and map provider, address, size; resolved instructions audited in final ELF, not independent replay of every relocation.",
+    "Generated NRO metadata +0x10..+0x80 skipped by verified branch; all remaining mapped bytes and segment padding checked. Assets and runtime relocation behavior not executed.",
+    "Zero-hook criterion confirmed for this complete unstripped ELF; game behavior and physical checkpoint acceptance remain external gates.",
+    "Reproduction requires preserved input objects/archives and external pinned tools."
+  ],
+  "candidate_modified": false,
+  "candidate_recompiled": false,
+  "FTP": false
+}
