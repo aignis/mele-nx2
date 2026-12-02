@@ -12,7 +12,7 @@ if '--prepare' in sys.argv:
  with tarfile.open(fileobj=io.BytesIO(subprocess.check_output(G+['archive',head,'runtime','scripts/t1987']))) as t:t.extractall(S,filter='data')
  # Native synchronization/queue/job/UI plus OFF no-op controllers have fixed
  # contracts; no CPU-layout, HLE-call or generated-code consumer is selected.
- allowed={u['unit'] for u in read(R/'out/t2248-diagnostic/recipe.json')['units']} - {'lift_runtime_trace_sink.o','lift_runtime_trace_thread_wrap.o'}
+ allowed={u['unit'] for u in read(R/'out/t2248-diagnostic/recipe.json')['units']} - {'lift_runtime_trace_sink.o','lift_runtime_trace_thread_wrap.o','nro_filelist.o'}
  old=read(R/'out/t2248-diagnostic/recipe.json');units=[]
  for u in old['units']:
   if u['unit'] not in allowed:continue
