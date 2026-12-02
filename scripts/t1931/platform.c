@@ -1,8 +1,8 @@
 #include <stdint.h>
 #include <stdio.h>
 #include <string.h>
-/* A neutral strong mailbox enables T1926's existing ME1_PAD_SCRIPT path. */
-uint32_t me1_pad_get_buttons(void) { return 0; }
+/* sw_libc_shims provides the strong guest pad mailbox; T1926's existing
+ * ME1_PAD_SCRIPT is combined with that mailbox by the pinned IO provider. */
 const char *host_game_root(const char *fallback) {
     (void)fallback;
     return "/data/local/tmp/me1-bank/game/";
