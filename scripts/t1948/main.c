@@ -199,7 +199,14 @@ int main(void) {
     /* T1938 has no sampling or synthetic navigation. */
     if (getenv("ME1_SAMPLE_MS")) return 8;
     const char *pad=getenv("ME1_PAD_SCRIPT");
-    if (!pad || strcmp(pad,"3-3.3:0x4000+8-8.3:0x4000+13-13.3:0x4000+18-18.3:0x4000+23-23.3:0x4000+28-28.3:0x4000+33-33.3:0x4000+38-38.3:0x4000+43-43.3:0x4000+48-48.3:0x4000+53-53.3:0x4000+58-58.3:0x4000")) return 8;
+    if(!pad || !*pad)return 8;
+    { const char *p=pad;unsigned intervals=0;
+      while(*p) {char *e;double start=strtod(p,&e);if(e==p||*e!='-')return 8;p=e+1;
+        double end=strtod(p,&e);if(e==p||*e!=':'||start<0||end<=start||end-start>0.301||end>600)return 8;p=e+1;
+        unsigned long mask=strtoul(p,&e,0);if(e==p||mask!=0x4000||(*e&&*e!='+'))return 8;
+        if(++intervals>120)return 8;p=*e?e+1:e;
+      }
+    }
     extern int t1938_configure_roots(void);
     extern int t1943_preflight_savedata(void);
     if (t1938_configure_roots() || t1943_preflight_savedata()) return 9;

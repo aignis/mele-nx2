@@ -1,7 +1,7 @@
 """Two incremental providers over T1938; exact corpus, PSF and LR+16 retained."""
 from pathlib import Path
 import sys,json,hashlib,subprocess,shutil,importlib.util,collections
-R=Path('/mnt/v/masseffect/me1-sw2');W=Path('/mnt/v/masseffect/wt-e1-native-compose');O=R/'out/t1948-thor-console-load';T=Path('/tmp/me1-build/t1948');C=sys.argv[1]
+R=Path('/mnt/v/masseffect/me1-sw2');W=Path('/mnt/v/masseffect/wt-e1-native-compose');O=R/'out/t1951-thor-console-load';T=Path('/tmp/me1-build/t1951');C=sys.argv[1]
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 assert shutil.disk_usage('/mnt/c').free>40e9 and shutil.disk_usage('/mnt/v').free>40e9
 T.mkdir(parents=True,exist_ok=True);O.mkdir(exist_ok=True)
@@ -26,7 +26,7 @@ for name in ['main']:
  for x in rec['sources']+rec['headers']:assert x['git_blob_sha256']==x['sha256_before']==x['sha256_after'],x
  dest=O/obj.name;shutil.copyfile(obj,dest);old=next(p for p in cmd if Path(p).name==obj.name);cmd[cmd.index(old)]=str(dest)
  objects.append(dict(path=str(dest),sha256=sha(dest),receipt=name+'-receipt.json'))
-binary=O/'lift-host-thor133-t1948';cmd[cmd.index('-o')+1]=str(binary);cmd=[('-Wl,-Map='+str(O/'link.map')) if x.startswith('-Wl,-Map=') else x for x in cmd]
+binary=O/'lift-host-thor133-t1951';cmd[cmd.index('-o')+1]=str(binary);cmd=[('-Wl,-Map='+str(O/'link.map')) if x.startswith('-Wl,-Map=') else x for x in cmd]
 p=subprocess.run(cmd,capture_output=True,text=True);(O/'link.log').write_text(p.stdout+p.stderr);assert p.returncode==0,p.stderr[-2500:]
 public=list(m['provider_counts']);counts=collections.Counter();p=subprocess.Popen(['aarch64-linux-gnu-nm','--defined-only',str(binary)],stdout=subprocess.PIPE,text=True)
 for line in p.stdout:
@@ -46,6 +46,6 @@ def find_probe(binary):
   raise AssertionError('unmapped PC')
  assert read(success)==0x52800033 and read(addr-4)==0xd500401f and read(addr)==0xf87a6b90 and read(addr+4)==0x9100235a
  return dict(success_symbol=matches[0][-1],success_host_pc=hex(success),guest_ret='0xcb0f20',host_pc=hex(addr),original='f87a6b90',method='BRK; SIGTRAP emulates LDR X16,[X28,X26]; other registers and NZCV preserved')
-record=dict(task='T1948',status='LINKED_NOT_RUN',source_commit=C,baseline_manifest_sha256=sha(base),binary=dict(path=str(binary),sha256=sha(binary),bytes=binary.stat().st_size),link_command=cmd,retained_inputs=retained,new_objects=objects,corpus=m['corpus'],tables133=m['tables133'],provider_substitutions=m['provider_substitutions'],savedata_archive=m['savedata_archive'],provider_counts=dict(counts),scope='Console-save working copy and CROSS-only input; no renderer/sampling/NRO',historical_provenance='PARTIAL_RETAINED_BY_HASH',claims=dict(Normandy=False,restored=False))
+record=dict(task='T1951',status='LINKED_NOT_RUN',source_commit=C,baseline_manifest_sha256=sha(base),binary=dict(path=str(binary),sha256=sha(binary),bytes=binary.stat().st_size),link_command=cmd,retained_inputs=retained,new_objects=objects,corpus=m['corpus'],tables133=m['tables133'],provider_substitutions=m['provider_substitutions'],savedata_archive=m['savedata_archive'],provider_counts=dict(counts),scope='Console-save working copy and CROSS-only input; no renderer/sampling/NRO',historical_provenance='PARTIAL_RETAINED_BY_HASH',claims=dict(Normandy=False,restored=False))
 record['ret_probe']=find_probe(binary)
 (O/'manifest.json').write_text(json.dumps(record,indent=2)+'\n');print('LINKED',record['binary']['sha256'])

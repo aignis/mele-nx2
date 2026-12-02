@@ -29,19 +29,18 @@ static void t1948_trap(int sig,siginfo_t *si,void *v) {
  uint32_t eax=u->uc_mcontext.regs[19];uint64_t world=0;
  if(!t1948_read(0x275a880,&world,8)) _exit(150);
  dprintf(1,"T1948_RETURN guest_pc=0xcb0f20 eax=%u W=0x%llx host_pc=0x%llx\n",eax,(unsigned long long)world,(unsigned long long)t1948_pc);
- if(eax!=1)return;
  struct world_result r=wdecode(t1948_read,LIFT_GUEST_SIZE,world);
  const char *root=r.valid?r.nodes[r.count-1].name:"";
- int match=r.valid && !strcmp(root,"MapNOR01");
- char *script=getenv("ME1_PAD_SCRIPT");if(script)*script=0;t1948_done=1;
- FILE *f=fopen("world-witness.json","w");if(!f)_exit(151);
- fprintf(f,"{\"eax\":1,\"guest_pc\":\"0xcb0f20\",\"W\":\"0x%llx\",\"valid\":%s,\"root_matches_MapNOR01\":%s,\"error\":",(unsigned long long)world,r.valid?"true":"false",match?"true":"false");wjson_string(f,r.error);fprintf(f,",\"nodes\":[");
+ int match=eax==1 && r.valid && !strcmp(root,"MapNOR01");
+ if(match) {char *script=getenv("ME1_PAD_SCRIPT");if(script)*script=0;t1948_done=1;}
+ FILE *f=fopen("world-witness.jsonl","a");if(!f)_exit(151);
+ fprintf(f,"{\"eax\":%u,\"guest_pc\":\"0xcb0f20\",\"W\":\"0x%llx\",\"valid\":%s,\"root_matches_MapNOR01\":%s,\"error\":",eax,(unsigned long long)world,r.valid?"true":"false",match?"true":"false");wjson_string(f,r.error);fprintf(f,",\"nodes\":[");
  for(unsigned i=0;i<r.count;i++) {
   struct wnode *n=&r.nodes[i];if(i)fputc(',',f);
   fprintf(f,"{\"object\":\"0x%llx\",\"outer\":\"0x%llx\",\"id\":%u,\"number\":%u,\"entry\":\"0x%llx\",\"name\":",(unsigned long long)n->object,(unsigned long long)n->outer,n->id,n->number,(unsigned long long)n->entry);wjson_string(f,n->name);fputc('}',f);
  }
  fprintf(f,"]}\n");fclose(f);
- dprintf(1,"T1948_IDENTITY valid=%d root=%s match=%d error=%s script=disabled await_neutral_pad=1\n",r.valid,root,match,r.error);
+ dprintf(1,"T1948_IDENTITY valid=%d root=%s match=%d error=%s script=%s await_neutral_pad=%d\n",r.valid,root,match,r.error,match?"disabled":"continues",match);
 }
 static void t1948_timeout(void) {
  uint64_t world=0;if(!t1948_read(0x275a880,&world,8)) {dprintf(1,"T1948_CUT world_unreadable success_observed=0\n");return;}

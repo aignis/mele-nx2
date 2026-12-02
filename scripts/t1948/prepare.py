@@ -1,7 +1,7 @@
 """Verify read-only console originals; create and enumerate a separate working copy."""
 from pathlib import Path
 import json,hashlib,shutil,struct,zlib,re,datetime
-R=Path('V:/masseffect/me1-sw2');S=R/'out/thor-console-saves-20261202';O=R/'out/t1948-thor-console-load';O.mkdir(exist_ok=True)
+R=Path('V:/masseffect/me1-sw2');S=R/'out/thor-console-saves-20261202';O=R/'out/t1951-thor-console-load';O.mkdir(exist_ok=True)
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 m=json.loads((S/'manifest.sha256.json').read_text());assert m['complete'] and m['file_count']==15
 files=[]
