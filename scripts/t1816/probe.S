@@ -2,7 +2,7 @@
 .global test_enter_trampoline
 // guest, site, rdi, rsi, rdx
  test_enter_trampoline:
- sub sp,sp,#224
+ sub sp,sp,#256
  stp q8,q9,[sp,#96]
  stp q10,q11,[sp,#128]
  stp q12,q13,[sp,#160]
@@ -13,6 +13,10 @@
  stp x25,x26,[sp,#48]
  stp x27,x28,[sp,#64]
  stp x29,x30,[sp,#80]
+ stp x2,x3,[sp,#224]
+ str x4,[sp,#240]
+ mov x20,#20
+ mov x21,#21
  mov x28,x0
  mov x25,x0
  mov x27,#0x777
@@ -61,6 +65,12 @@
  movi v30.16b,#31
  movi v31.16b,#32
  mov x0,#42
+ mov x16,#0xa0000000
+ msr nzcv,x16
+ mov x16,#0x400000
+ msr fpcr,x16
+ mov x16,#0x10
+ msr fpsr,x16
  mov x16,#0xa0000000
  msr nzcv,x16
  bl _recomp_call_shim
@@ -379,6 +389,24 @@
  b.ne 1f
  cmp x28,x25
  b.ne 1f
+ cmp x20,#20
+ b.ne 1f
+ cmp x21,#21
+ b.ne 1f
+ ldp x16,x17,[sp,#224]
+ cmp x24,x16
+ b.ne 1f
+ cmp x23,x17
+ b.ne 1f
+ ldr x16,[sp,#240]
+ cmp x22,x16
+ b.ne 1f
+ mrs x16,fpcr
+ cmp x16,#0x400000
+ b.ne 1f
+ mrs x16,fpsr
+ cmp x16,#0x10
+ b.ne 1f
  mov x0,x19
  b 2f
 1: mov x0,#0xffff
@@ -392,7 +420,7 @@
  ldp q10,q11,[sp,#128]
  ldp q12,q13,[sp,#160]
  ldp q14,q15,[sp,#192]
- add sp,sp,#224
+ add sp,sp,#256
  ret
 
 .global simd_clobber

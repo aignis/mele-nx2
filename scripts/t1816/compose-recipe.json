@@ -1,7 +1,7 @@
 {
   "task": "T1816",
   "objects_ready": false,
-  "status": "BLOCKED_PAIRED_BRIDGE_DEPENDENCY",
+  "status": "SWITCH_OBJECT_PREPARED_BANK_BLOCKED",
   "parent": "out/night-20261201/I02-quota-native/verification.json",
   "parent_nro_sha256": "4bbbc087d915b8c7fe9faf4e210cd9fdc41dc897b0869e9719302c7c54470f6b",
   "scope": "memcmp only; isolated OFF by default; no global tier2, UI, startup, indexed HLE, link or FTP",
@@ -19,12 +19,11 @@
   "blocker": "Full slow dispatcher reaches lift_savedata_hle before memcmp; test dependency trap aborts. Do not silently replace this generic gate by a no-op.",
   "needs": "Research contract/fixture for effective lift_savedata_hle memcmp pass-through with no real savedata I/O; no changes to sealed runtime.",
   "remaining": [
-    "actual savedata gate binding",
-    "paired terminal bridge functional/ABI/gates/callback/reentry bank",
-    "mutants and sanitizers",
-    "incremental production object with schema2 receipt and ISA"
+    "savedata contract/fixture",
+    "paired full terminal bridge ABI/flags/gates/callback/reentry",
+    "mutants and sanitizers"
   ],
-  "utc": "2026-12-02T02:09:19.361724+00:00",
+  "utc": "2026-12-02T02:14:06.778439+00:00",
   "sources": {
     "bridge.c": "5331a4de847df10048168d6875a28fd105d9a31dc08ea0585a6fafcf560abdc5",
     "bridge_build.py": "d119f20c7155a611ab309b71bbeaea229554497564d4584e24f432f45c0e52a7",
@@ -35,5 +34,44 @@
     "probe.S": "414a76116f9b80c4a87553c1cf4608f3fe25da715bdffc7dc1da0d3afabaa5a6",
     "provider-lift_dispatch.c": "078534f35d4db92cc76f81410a07db446855383c63bb65b84edf6d0701d2fcff",
     "reproduce.py": "d5df77aee49dbe4fc9e56bcb745e939f72f5ed9f5ebcc980cb1036d38c27f3d9"
-  }
+  },
+  "substitution": [
+    {
+      "before": {
+        "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/lift_dispatch.o",
+        "sha256": "056fcc88283b6d9b885f15fcaa5aebbd53d0240f27442f84b952c2cf8eefa437",
+        "bytes": 77248
+      },
+      "after": {
+        "path": "out/night-20261201/fast-memcmp/lift_dispatch.o",
+        "sha256": "bc785352bce4a3b2e9a05f7f2d8db3698593da8092634521d9cc1cd3a411357e",
+        "bytes": 78104
+      },
+      "receipt": {
+        "path": "out/night-20261201/fast-memcmp/lift_dispatch.o.receipt.json",
+        "sha256": "b5501cc2740de3937da530dbba71531728e88c5077dd50c16fc9b83d9cd3e2ef"
+      }
+    }
+  ],
+  "production_source_commit": "2b5e39f218e56f734e3c2798bc0ef04f21a852da",
+  "isa": {
+    "path": "out/night-20261201/fast-memcmp/lift_dispatch.o.isa.json",
+    "sha256": "151968786af639494704562f9d9d63277e6e611b4393e5692bc5472d82f4a08a"
+  },
+  "all_other_545_entries_identical": true,
+  "quota_preserved": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/quota-native/bare_dispatch_guest.o",
+    "sha256": "d998b9a530500cf08f6f321d504ac58941bd8dab9c4aab1f3b4ebf0bd35e384e",
+    "bytes": 4944
+  },
+  "parent_frozen_inputs_sha256": "081000982da2b8c1c646d6656e5412f8cc6bb0adffe0d2c01f424984155c1b2c",
+  "selected_inputs_sha256": "352dc45bbb5da095d95bd04c96018f33e379c824fb5dce677fa6d74f4a5b48e5",
+  "selector_bank": {
+    "status": "PASS_INITIALIZER_ONLY",
+    "path": "selector-results.json"
+  },
+  "changed_executable_sections": [
+    ".text.lift_patch_imports"
+  ],
+  "source_inverse_exact": true
 }
