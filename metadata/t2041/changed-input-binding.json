@@ -1,0 +1,839 @@
+[
+  {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t1999-terminal-counters/objects/20810436/runtime_lift.o",
+    "sha256": "c90bda2ca0c20d29bcf6f0505f85480fb0ae97ac46d960a06e5ea6691e8f6a56",
+    "linked_spans": [
+      {
+        "section": ".text.startup.main",
+        "address": "0xa2180",
+        "bytes": 1664
+      },
+      {
+        "section": ".text.name_keyboard_cancel",
+        "address": "0x9e02060",
+        "bytes": 16
+      },
+      {
+        "section": ".text.name_keyboard_accept",
+        "address": "0x9e02080",
+        "bytes": 112
+      },
+      {
+        "section": ".text.nro_pad_sampler",
+        "address": "0x9e02100",
+        "bytes": 76
+      },
+      {
+        "section": ".text.mark",
+        "address": "0x9e02160",
+        "bytes": 148
+      },
+      {
+        "section": ".text.runtime_thread",
+        "address": "0x9e02200",
+        "bytes": 452
+      },
+      {
+        "section": ".text.markf.constprop.0",
+        "address": "0x9e023e0",
+        "bytes": 80
+      },
+      {
+        "section": ".text.me1_swkbd_open",
+        "address": "0x9e02440",
+        "bytes": 428
+      },
+      {
+        "section": ".text.me1_swkbd_poll",
+        "address": "0x9e02600",
+        "bytes": 460
+      },
+      {
+        "section": ".text.me1_swkbd_close",
+        "address": "0x9e027e0",
+        "bytes": 92
+      },
+      {
+        "section": ".text.userAppInit",
+        "address": "0x9e02840",
+        "bytes": 12
+      }
+    ],
+    "discarded": [],
+    "all_executable_input_sections_accounted": true
+  },
+  {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t2033-f1/objects/fea1d058/lift_dispatch.o",
+    "sha256": "736d8013e2de8579d12550383a8eb64f17484103a330dd9f98cbf27ac7132144",
+    "linked_spans": [
+      {
+        "section": ".text.recomp_note_target",
+        "address": "0x9e03420",
+        "bytes": 4
+      },
+      {
+        "section": ".text.lift_placeholder_hit",
+        "address": "0x9e03440",
+        "bytes": 172
+      },
+      {
+        "section": ".text.host_shim_hit_inner",
+        "address": "0x9e03500",
+        "bytes": 3316
+      },
+      {
+        "section": ".text.host_shim_hit",
+        "address": "0x9e04200",
+        "bytes": 40
+      },
+      {
+        "section": ".text.me1_dispatch_external_c",
+        "address": "0x9e04240",
+        "bytes": 260
+      },
+      {
+        "section": ".text.lift_patch_imports",
+        "address": "0x9e04360",
+        "bytes": 1264
+      },
+      {
+        "section": ".text.lift_terminal_resolve_fast",
+        "address": "0x9e04860",
+        "bytes": 64
+      }
+    ],
+    "discarded": [
+      ".text.me1_diag_block"
+    ],
+    "all_executable_input_sections_accounted": true
+  },
+  {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t2033-f1/objects/fea1d058/lift_fast_libc.o",
+    "sha256": "e6fd690549113a694d4ab2c5170b15c5cbf09564e796f34b55e19d5e8a741ae7",
+    "linked_spans": [
+      {
+        "section": ".text.lift_fast_memcpy",
+        "address": "0x9e048a0",
+        "bytes": 220
+      },
+      {
+        "section": ".text.lift_fast_memmove",
+        "address": "0x9e04980",
+        "bytes": 4
+      },
+      {
+        "section": ".text.lift_fast_memset",
+        "address": "0x9e049a0",
+        "bytes": 208
+      },
+      {
+        "section": ".text.lift_fast_wcscmp",
+        "address": "0x9e04a80",
+        "bytes": 192
+      },
+      {
+        "section": ".text.lift_fast_threadid",
+        "address": "0x9e04b40",
+        "bytes": 64
+      },
+      {
+        "section": ".text.lift_fast_timecounter",
+        "address": "0x9e04b80",
+        "bytes": 108
+      },
+      {
+        "section": ".text.lift_fast_memcmp",
+        "address": "0x9e04c00",
+        "bytes": 232
+      },
+      {
+        "section": ".text.lift_fast_strlen",
+        "address": "0x9e04d00",
+        "bytes": 220
+      },
+      {
+        "section": ".text.lift_fast_wcslen",
+        "address": "0x9e04de0",
+        "bytes": 172
+      }
+    ],
+    "discarded": [],
+    "all_executable_input_sections_accounted": true
+  },
+  {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t1987-hle-routing/objects/a54fdeec/lift_videoout.o",
+    "sha256": "1d8aba271e4c4e6b6f50e36246c023a632d2812e6c3d9aef9f40cc40dece9391",
+    "linked_spans": [
+      {
+        "section": ".text.lift_mutex_lock.constprop.0",
+        "address": "0x9e04ea0",
+        "bytes": 160
+      },
+      {
+        "section": ".text.reset_port",
+        "address": "0x9e04f40",
+        "bytes": 160
+      },
+      {
+        "section": ".text.vo_open",
+        "address": "0x9e04fe0",
+        "bytes": 328
+      },
+      {
+        "section": ".text.vo_gnm_unlocked",
+        "address": "0x9e05140",
+        "bytes": 280
+      },
+      {
+        "section": ".text.vo_flip.isra.0",
+        "address": "0x9e05260",
+        "bytes": 1096
+      },
+      {
+        "section": ".text.gnm_submit_and_flip",
+        "address": "0x9e056c0",
+        "bytes": 488
+      },
+      {
+        "section": ".text.videoout_dispatch_locked",
+        "address": "0x9e058c0",
+        "bytes": 4144
+      },
+      {
+        "section": ".text.lift_videoout_tsc",
+        "address": "0x9e06900",
+        "bytes": 8
+      },
+      {
+        "section": ".text.lift_videoout_port_ok",
+        "address": "0x9e06920",
+        "bytes": 252
+      },
+      {
+        "section": ".text.lift_videoout_vblank_count",
+        "address": "0x9e06a20",
+        "bytes": 328
+      },
+      {
+        "section": ".text.lift_videoout_label_pending",
+        "address": "0x9e06b80",
+        "bytes": 324
+      },
+      {
+        "section": ".text.lift_videoout_resolve",
+        "address": "0x9e06ce0",
+        "bytes": 504
+      },
+      {
+        "section": ".text.lift_videoout_dispatch_op",
+        "address": "0x9e06ee0",
+        "bytes": 316
+      }
+    ],
+    "discarded": [
+      ".text.lift_videoout_dispatch"
+    ],
+    "all_executable_input_sections_accounted": true
+  },
+  {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t1987-hle-routing/objects/a54fdeec/lift_equeue.o",
+    "sha256": "007b3f9df0f45e6c7a067f9681be729ac5f562815493ca8e0c3e58aba1c5221b",
+    "linked_spans": [
+      {
+        "section": ".text.has_vblank_source",
+        "address": "0x9e07020",
+        "bytes": 148
+      },
+      {
+        "section": ".text.add_event",
+        "address": "0x9e070c0",
+        "bytes": 336
+      },
+      {
+        "section": ".text.lift_equeue_dispatch_op.part.0",
+        "address": "0x9e07220",
+        "bytes": 5232
+      },
+      {
+        "section": ".text.lift_equeue_trigger_flip",
+        "address": "0x9e086a0",
+        "bytes": 472
+      },
+      {
+        "section": ".text.lift_equeue_resolve",
+        "address": "0x9e08880",
+        "bytes": 504
+      },
+      {
+        "section": ".text.lift_equeue_dispatch_op",
+        "address": "0x9e08a80",
+        "bytes": 12
+      }
+    ],
+    "discarded": [
+      ".text.lift_equeue_dispatch"
+    ],
+    "all_executable_input_sections_accounted": true
+  },
+  {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t1999-terminal-counters/objects/20810436/sw_trampoline.o",
+    "sha256": "4d2840500ae5c729a285bf7e648e6f7ed7e37a6cc792aa041bc498d49461b46e",
+    "linked_spans": [
+      {
+        "section": ".text",
+        "address": "0x9e093f8",
+        "bytes": 2278
+      }
+    ],
+    "discarded": [],
+    "all_executable_input_sections_accounted": true
+  },
+  {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t1999-terminal-counters/objects/20810436/dispatch_gen.o",
+    "sha256": "b9acf0c75cc4888d0f783095d807bdce2f7aea74f3a0620f76883d146ba5807a",
+    "linked_spans": [
+      {
+        "section": ".text.recomp_lookup_guest",
+        "address": "0x9e0a1a0",
+        "bytes": 344
+      }
+    ],
+    "discarded": [],
+    "all_executable_input_sections_accounted": true
+  },
+  {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t1987-hle-routing/objects/a54fdeec/sw_libc_shims.o",
+    "sha256": "508655be1142ddf0fea20dd7ba8ee54c77769275d028c927e32ae3dd6260965d",
+    "linked_spans": [
+      {
+        "section": ".text.fios_suffix",
+        "address": "0x9e21920",
+        "bytes": 300
+      },
+      {
+        "section": ".text.fios_find",
+        "address": "0x9e21a60",
+        "bytes": 184
+      },
+      {
+        "section": ".text.resolution_copy",
+        "address": "0x9e21b20",
+        "bytes": 164
+      },
+      {
+        "section": ".text.resolution_string",
+        "address": "0x9e21be0",
+        "bytes": 272
+      },
+      {
+        "section": ".text.fl_norm",
+        "address": "0x9e21d00",
+        "bytes": 568
+      },
+      {
+        "section": ".text.fl_size",
+        "address": "0x9e21f40",
+        "bytes": 132
+      },
+      {
+        "section": ".text.lift_mutex_lock",
+        "address": "0x9e21fe0",
+        "bytes": 144
+      },
+      {
+        "section": ".text.cond_put_hex",
+        "address": "0x9e22080",
+        "bytes": 112
+      },
+      {
+        "section": ".text.unimpl_import_locked",
+        "address": "0x9e22100",
+        "bytes": 788
+      },
+      {
+        "section": ".text.cond_log_on",
+        "address": "0x9e22420",
+        "bytes": 304
+      },
+      {
+        "section": ".text.lift_resolution_line",
+        "address": "0x9e22560",
+        "bytes": 208
+      },
+      {
+        "section": ".text.lift_resolution_trace",
+        "address": "0x9e22640",
+        "bytes": 316
+      },
+      {
+        "section": ".text.me1_sleep_ns",
+        "address": "0x9e22780",
+        "bytes": 248
+      },
+      {
+        "section": ".text.native_until",
+        "address": "0x9e22880",
+        "bytes": 52
+      },
+      {
+        "section": ".text.native_left",
+        "address": "0x9e228c0",
+        "bytes": 72
+      },
+      {
+        "section": ".text.gok.part.0",
+        "address": "0x9e22920",
+        "bytes": 28
+      },
+      {
+        "section": ".text.evf_notify.part.0",
+        "address": "0x9e22940",
+        "bytes": 20
+      },
+      {
+        "section": ".text.sync_notify",
+        "address": "0x9e22960",
+        "bytes": 44
+      },
+      {
+        "section": ".text.sh_open",
+        "address": "0x9e229a0",
+        "bytes": 320
+      },
+      {
+        "section": ".text.resolution_equal.isra.0",
+        "address": "0x9e22ae0",
+        "bytes": 164
+      },
+      {
+        "section": ".text.sync_alloc.isra.0",
+        "address": "0x9e22ba0",
+        "bytes": 148
+      },
+      {
+        "section": ".text.sync_handle.isra.0",
+        "address": "0x9e22c40",
+        "bytes": 120
+      },
+      {
+        "section": ".text.hle_service_wait.isra.0",
+        "address": "0x9e22cc0",
+        "bytes": 232
+      },
+      {
+        "section": ".text.lift_mutex_unlock",
+        "address": "0x9e22dc0",
+        "bytes": 104
+      },
+      {
+        "section": ".text.fl_file_size",
+        "address": "0x9e22e40",
+        "bytes": 252
+      },
+      {
+        "section": ".text.fl_is_dir",
+        "address": "0x9e22f40",
+        "bytes": 320
+      },
+      {
+        "section": ".text.wpf_has",
+        "address": "0x9e23080",
+        "bytes": 176
+      },
+      {
+        "section": ".text.hle_service_yield",
+        "address": "0x9e23140",
+        "bytes": 328
+      },
+      {
+        "section": ".text.wpf_put_w",
+        "address": "0x9e232a0",
+        "bytes": 236
+      },
+      {
+        "section": ".text.wpf_trace",
+        "address": "0x9e233a0",
+        "bytes": 396
+      },
+      {
+        "section": ".text.fios_path",
+        "address": "0x9e23540",
+        "bytes": 192
+      },
+      {
+        "section": ".text.fios_log",
+        "address": "0x9e23600",
+        "bytes": 544
+      },
+      {
+        "section": ".text.cond_log",
+        "address": "0x9e23820",
+        "bytes": 720
+      },
+      {
+        "section": ".text.resolution_count",
+        "address": "0x9e23b00",
+        "bytes": 184
+      },
+      {
+        "section": ".text.fios_resolution_file.part.0",
+        "address": "0x9e23bc0",
+        "bytes": 2572
+      },
+      {
+        "section": ".text.fios_open_path",
+        "address": "0x9e245e0",
+        "bytes": 532
+      },
+      {
+        "section": ".text.fios_size_of",
+        "address": "0x9e24800",
+        "bytes": 256
+      },
+      {
+        "section": ".text.native_timeout_ns.constprop.0",
+        "address": "0x9e24900",
+        "bytes": 284
+      },
+      {
+        "section": ".text.fios_hread",
+        "address": "0x9e24a20",
+        "bytes": 428
+      },
+      {
+        "section": ".text.fios_dir_read",
+        "address": "0x9e24be0",
+        "bytes": 992
+      },
+      {
+        "section": ".text.wpf_gp",
+        "address": "0x9e24fc0",
+        "bytes": 336
+      },
+      {
+        "section": ".text.wpf_number",
+        "address": "0x9e25120",
+        "bytes": 1192
+      },
+      {
+        "section": ".text.wpf_format_x",
+        "address": "0x9e255e0",
+        "bytes": 6388
+      },
+      {
+        "section": ".text.me1_heap_top",
+        "address": "0x9e26ee0",
+        "bytes": 72
+      },
+      {
+        "section": ".text.me1_direct_top",
+        "address": "0x9e26f40",
+        "bytes": 20
+      },
+      {
+        "section": ".text.me1_pad_get_buttons",
+        "address": "0x9e26f60",
+        "bytes": 28
+      },
+      {
+        "section": ".text.lift_resolution_hud_status",
+        "address": "0x9e26f80",
+        "bytes": 20
+      },
+      {
+        "section": ".text.hle_resolve_route",
+        "address": "0x9e26fa0",
+        "bytes": 4428
+      },
+      {
+        "section": ".text.hle_dispatch_route",
+        "address": "0x9e28100",
+        "bytes": 356
+      },
+      {
+        "section": ".text.hle_dispatch_same",
+        "address": "0x9e28280",
+        "bytes": 172
+      },
+      {
+        "section": ".text.hle_dispatch_body",
+        "address": "0x9e28340",
+        "bytes": 37072
+      },
+      {
+        "section": ".text.me1_equeue_signal_flip",
+        "address": "0x9e31420",
+        "bytes": 336
+      },
+      {
+        "section": ".text.hle_dispatch",
+        "address": "0x9e31580",
+        "bytes": 68
+      }
+    ],
+    "discarded": [
+      ".text.hle_dispatch_frame",
+      ".text.me1_equeue_signal",
+      ".text.me1_pad_set_buttons"
+    ],
+    "all_executable_input_sections_accounted": true
+  },
+  {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t1999-terminal-counters/objects/20810436/lift_nro_io.o",
+    "sha256": "c2b8c1f57a1cfed92aef78d5495899540f8bea09407b21d3bf61ea79b0cbaac1",
+    "linked_spans": [
+      {
+        "section": ".text.phase",
+        "address": "0x9e3b720",
+        "bytes": 92
+      },
+      {
+        "section": ".text.pm4_number",
+        "address": "0x9e3b780",
+        "bytes": 236
+      },
+      {
+        "section": ".text.format_pm4",
+        "address": "0x9e3b880",
+        "bytes": 504
+      },
+      {
+        "section": ".text.ring_append.part.0",
+        "address": "0x9e3ba80",
+        "bytes": 216
+      },
+      {
+        "section": ".text.tee_error",
+        "address": "0x9e3bb60",
+        "bytes": 208
+      },
+      {
+        "section": ".text.tee_write",
+        "address": "0x9e3bc40",
+        "bytes": 128
+      },
+      {
+        "section": ".text.lift_diag_enabled",
+        "address": "0x9e3bcc0",
+        "bytes": 16
+      },
+      {
+        "section": ".text.lift_log_flush",
+        "address": "0x9e3bce0",
+        "bytes": 252
+      },
+      {
+        "section": ".text.nolog_crumb",
+        "address": "0x9e3bde0",
+        "bytes": 164
+      },
+      {
+        "section": ".text.sampler_main",
+        "address": "0x9e3bea0",
+        "bytes": 1428
+      },
+      {
+        "section": ".text.lift_early_mark",
+        "address": "0x9e3c440",
+        "bytes": 72
+      },
+      {
+        "section": ".text.lift_incident_note",
+        "address": "0x9e3c4a0",
+        "bytes": 248
+      },
+      {
+        "section": ".text.lift_incident_dump",
+        "address": "0x9e3c5a0",
+        "bytes": 1436
+      },
+      {
+        "section": ".text.lift_perf_dump",
+        "address": "0x9e3cb40",
+        "bytes": 1656
+      },
+      {
+        "section": ".text.lift_boot_debug",
+        "address": "0x9e3d1c0",
+        "bytes": 4
+      },
+      {
+        "section": ".text.lift_log_open_sd",
+        "address": "0x9e3d1e0",
+        "bytes": 792
+      },
+      {
+        "section": ".text.lift_diag_toggle",
+        "address": "0x9e3d500",
+        "bytes": 256
+      },
+      {
+        "section": ".text.lift_log_attach_nxlink",
+        "address": "0x9e3d600",
+        "bytes": 316
+      },
+      {
+        "section": ".text.lift_log_early",
+        "address": "0x9e3d740",
+        "bytes": 252
+      },
+      {
+        "section": ".text.lift_gnm_submit_hook",
+        "address": "0x9e3d840",
+        "bytes": 32
+      },
+      {
+        "section": ".text.nro_sh_call",
+        "address": "0x9e3d860",
+        "bytes": 1240
+      },
+      {
+        "section": ".text.lift_trace_open",
+        "address": "0x9e3dd40",
+        "bytes": 24
+      },
+      {
+        "section": ".text.lift_trace",
+        "address": "0x9e3dd60",
+        "bytes": 324
+      },
+      {
+        "section": ".text.lift_trace_hle",
+        "address": "0x9e3dec0",
+        "bytes": 4
+      },
+      {
+        "section": ".text.lift_trace_tail_flush",
+        "address": "0x9e3dee0",
+        "bytes": 16
+      },
+      {
+        "section": ".text.lift_diag_block",
+        "address": "0x9e3df00",
+        "bytes": 372
+      },
+      {
+        "section": ".text.lift_profile_final",
+        "address": "0x9e3e080",
+        "bytes": 40
+      },
+      {
+        "section": ".text.lift_sampler_stop",
+        "address": "0x9e3e0c0",
+        "bytes": 72
+      },
+      {
+        "section": ".text.lift_sampler_start",
+        "address": "0x9e3e120",
+        "bytes": 144
+      },
+      {
+        "section": ".text.lift_fios_selfcheck",
+        "address": "0x9e3e1c0",
+        "bytes": 240
+      },
+      {
+        "section": ".text.lift_usleep_pause",
+        "address": "0x9e3e2c0",
+        "bytes": 12
+      }
+    ],
+    "discarded": [
+      ".text.lift_incident_backoff",
+      ".text.lift_incident_pm4_rearm",
+      ".text.lift_incident_pm4_record",
+      ".text.lift_log_fd",
+      ".text.lift_log_line",
+      ".text.lift_perf_movie_reason",
+      ".text.lift_perf_movie_route",
+      ".text.lift_perf_pm4_sample",
+      ".text.lift_perf_worker_mark",
+      ".text.trace_stats_lock",
+      ".text.trace_stats_unlock"
+    ],
+    "all_executable_input_sections_accounted": true
+  },
+  {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t1987-hle-routing/objects/a54fdeec/lift_heap.o",
+    "sha256": "71fdb36c9c6151e6ef1525d7d21b406007c08e8040ea0fd5d5a80685403b747d",
+    "linked_spans": [
+      {
+        "section": ".text.sh_put",
+        "address": "0x9e4a4a0",
+        "bytes": 164
+      },
+      {
+        "section": ".text.sh_del",
+        "address": "0x9e4a560",
+        "bytes": 140
+      },
+      {
+        "section": ".text.heap.part.0",
+        "address": "0x9e4a600",
+        "bytes": 140
+      },
+      {
+        "section": ".text.heap_notify_flush",
+        "address": "0x9e4a6a0",
+        "bytes": 280
+      },
+      {
+        "section": ".text.heap_realloc_notify.constprop.0",
+        "address": "0x9e4a7c0",
+        "bytes": 312
+      },
+      {
+        "section": ".text.lift_heap_dispatch_op.part.0",
+        "address": "0x9e4a900",
+        "bytes": 1564
+      },
+      {
+        "section": ".text.lift_heap_top",
+        "address": "0x9e4af20",
+        "bytes": 20
+      },
+      {
+        "section": ".text.lift_fast_heap_malloc",
+        "address": "0x9e4af40",
+        "bytes": 396
+      },
+      {
+        "section": ".text.lift_fast_heap_free",
+        "address": "0x9e4b0e0",
+        "bytes": 472
+      },
+      {
+        "section": ".text.lift_heap_resolve",
+        "address": "0x9e4b2c0",
+        "bytes": 408
+      },
+      {
+        "section": ".text.lift_heap_dispatch",
+        "address": "0x9e4b460",
+        "bytes": 80
+      },
+      {
+        "section": ".text.lift_heap_dispatch_op",
+        "address": "0x9e4b4c0",
+        "bytes": 12
+      },
+      {
+        "section": ".text.lift_heap_observe",
+        "address": "0x9e4b4e0",
+        "bytes": 1252
+      },
+      {
+        "section": ".text.lift_fast_heap_realloc",
+        "address": "0x9e4b9e0",
+        "bytes": 472
+      },
+      {
+        "section": ".text.lift_fast_heap_calloc",
+        "address": "0x9e4bbc0",
+        "bytes": 496
+      }
+    ],
+    "discarded": [],
+    "all_executable_input_sections_accounted": true
+  }
+]

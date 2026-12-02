@@ -33,6 +33,7 @@ F2 — RENDERER: LASTRE PROPIO Y PONERSE AL DÍA (NRO F2)
 F3 — CORPUS LIMPIO Y REPRODUCIBLE (NRO F3)
 3.1 Generador sobre la punta del original (wie-project/PS4Recomp, 166 commits por delante de nuestra base) con nuestros arreglos encima, en una rama del fork.
 3.2 Paridad sin llamada: nada de «bl _recomp_guest_context_v2» por cada comparación; la paridad se calcula solo donde se lee.
+3.2a Piloto aislado autorizado (decision800), sobre F1a86534861: parchear solo sitios con flujo PF y vivacidad acreditados, conservar casos indeterminados. Sin regenerar el corpus ni retrasar F1. Candidata independiente con cuatro puertas: equivalencia PASS, check_nro PASS, ISA PASS y fila propia THOR-2 antes/despues; ninguna se infiere de los bancos de F1.
 3.3 Regenerar los 466 objetos con ese generador, con versión y opciones anotadas en un recibo por objeto. Hecho: banco QEMU en verde y los 464 objetos sin procedencia dejan de existir.
 
 F4 — ORDEN DE MEMORIA SOLO DONDE HACE FALTA (NRO F4)
@@ -73,8 +74,8 @@ F0 y F1a tienen las puertas tecnicas indicadas; preparacion posterior no autoriz
 | 1.1 - Cuota I02 | Tecnico F1a y Thor PASS | 9c44c637;71145828 | out/t1992-f1a/link-index.json; out/t2000-thor-f1a/dispatch-receipt.json y receipt.json. |
 | 1.2 - Sin profiler | Cero llamadas en ELF Switch y Thor | 9c44c637;71145828 | out/t1992-f1a/global-call-gate.json:43603762 instrucciones; out/t2000-thor-f1a/global-call-gate.json:41498311; cero bl pf_bridge. |
 | 1.3 - HLE y locks | Integrada en0f17de30; excluida F1a; pendiente aprobacion conjunto F1 | 0f17de30 | out/t1987-hle-routing/receipt.json y compose-recipe.json; retenida en integration/me1 sin reset ni reversion. |
-| 1.4 - Terminal y contadores | Delta c7546183 integrado T2019; bancos dirigidos PASS; fase pendiente de enlace/arranque/Thor | c7546183 | out/t1999-terminal-counters/receipt.json y compose-recipe.json; seleccionar los cinco objetos como conjunto, lift_dispatch.o sustituye la version T1987. |
-| 1.5 - Fast path/libc | Integraday objetos Switch PASS T2033; fase preparada, revision/ISA/THOR-2 pendientes | fea1d058 | out/t2033-f1/: dos objetos nuevos, activacion Switch por defecto y opt-out comprobados; enlace/check_nro/QEMU64/arranque PASS; metadata/t2030/: bancos dirigidos. |
+| 1.4 - Terminal y contadores | Integrada y enlazada T2033; paquete Thor entregado; banco Switch y medida F1 pendientes | c7546183;844e2d30;T2048 | out/t1999-terminal-counters/;out/t2033-f1/:QEMU/check_nro/arranque PASS; metadata/t2041/:ISA PASS. |
+| 1.5 - Fast path/libc | Objetos Switch compilados y enlazados; ISA PASS; banco sobre objetos Switch y medicion F1 pendientes | fea1d058;ae148736 | out/t2033-f1/:activacion preprocesada Switch y opt-out PASS; bancos Linux previos conservados; no equivalen a banco Switch definitivo. |
 | 1.6 - Puente HLE ligero | Autorizada; candidata independiente, excluida del NRO F1; implementacion y validacion pendientes | T2055; decision799 | Empezar por escritores GNM; shims -mgeneral-regs-only, puente sin guardar v0-v31. Antes de habilitar: callees transitivos y ABI acreditados. Hecho: equivalencia PASS y fila propia THOR-2 antes/despues con peso del puente,3x60s, dispersion y deltas; no bloquea F1. |
 | 2.1 — Diagnóstico por objeto | Después de 1.2, E3 | — | Pendiente. |
 | 2.2 — Envíos y copias | Pendiente | — | Pendiente. |
@@ -82,6 +83,7 @@ F0 y F1a tienen las puertas tecnicas indicadas; preparacion posterior no autoriz
 | 2.4 — Detector de cambios | Pendiente | — | Pendiente. |
 | 3.1 — Actualizar generador | Pendiente | — | Pendiente. |
 | 3.2 — Paridad sin llamada | Pendiente | — | Pendiente. |
+| 3.2a - Piloto PF aislado | Autorizado, independiente sobre F1a; implementacion/puertas pendientes; no bloquea F1 | Decision800;T2067 | Solo sitios con flujo PF y vivacidad probados; indeterminados intactos; sin regenerar. Cuatro puertas: equivalencia, check_nro, ISA y THOR-2 propio. |
 | 3.3 — Regenerar corpus | Pendiente | — | Hueco conocido conservado: 464 objetos sin versión de generador acreditada; se aborda en F3. |
 | 4.1 — Orden de memoria | Pendiente | — | Pendiente. |
 | 4.2 — Estructuras compartidas | Pendiente | — | Pendiente. |
@@ -95,6 +97,7 @@ F0 y F1a tienen las puertas tecnicas indicadas; preparacion posterior no autoriz
 | Preparación — Publicación del plan | Comprobada (T1969) | 500fa724 | git ls-remote origin refs/heads/entrega/1969-plan-rendimiento = 500fa72400c41aa548dc17e89529ceb4cee1b0d7; git show del archivo y fuente local: SHA256 2db1b2526d7cce0aa9380a8e4e3be3c25ccc4ea674837acfa50630d5a1881e86, igualdad literal; diff-tree: solo docs/PLAN-RENDIMIENTO.md. |
 
 | F1a - Puertas | Enlace/QEMU64/check_nro/arranque/ISA/Thor PASS; fisica pendiente | T1992/T1995/T1997/T2000 | metadata/t1997/:PASS_ISA_ONLY, no PASS global de procedencia. Por orden794 solo Thor retenia FTP; E4 asume subida por T2011. |
+| F1 - Puertas actuales | Enlace/QEMU64/check_nro/arranque e ISA PASS; paquete Thor entregado; medicion F1 y banco Switch pendientes | T2033;T2041/ae148736;T2048 | NROf1bd614c intacto; metadata/t2041/isa.json:PASS_ISA_ONLY, no PASS global; out/t2048-thor-f1/handoff.json para E1. THOR-2 antes de FTP. |
 
 ## Fuera de plan
 
@@ -207,3 +210,118 @@ Tabla acumulativa CPU Thor, condiciones y limites en THOR-2/T2021 anterior; disp
 | F1 |pendiente|pendiente|pendiente|pendiente|
 
 Estos cocientes son pistas CPU del banco, no FPS renderizados ni rendimiento fisico Switch; no separan causalidad de1.1 y1.2.
+
+
+
+## THOR-2: interpretacion y tabla acumulativa (T2044)
+
+Analisis exclusivamente offline de out/t2021-f0 y out/t2021-f1a. No se ha relanzado el juego. La adenda detallada T2021 y sus scripts estan publicados en56bd9a51; esta ampliacion nace de integration/me1/a52b0842 y conserva integro el cuerpo anterior.
+
+El80-82% del principal usa UN nucleo logico como denominador: CPU ejecutada por TID / tiempo de pared. No es el80-82% de toda la CPU de Thor. En F0 el principal representa28,75-30,52% del tiempo CPU total del proceso; principal y envio GNM consumen cada uno aproximadamente0,81-0,82 nucleos. El resto agregado supera un nucleo porque suma varios TID.
+
+| F0, TID | CPU % de un nucleo (tres ventanas) | CPU ms/SubmitFlip, media +/- SD |
+|---|---|---|
+| main | 80.33, 81.28, 81.56 | 50.114 +/- 0.102 |
+| draw-submit | 81.78, 81.68, 82.18 | 50.626 +/- 0.351 |
+| other | 117.35, 108.20, 103.52 | 67.845 +/- 4.950 |
+
+Principal: PID/TID21278, entrada guest0x80. Envio GNM: TID21319, slot15, corroborado por muestras me1_gnm_dispatch. No confundir este hilo CPU del juego con un renderer GPU: Thor no ejecuta nuestro renderer Switch.
+
+Costes principales F0: porcentajes de periodos cpu-clock:u DENTRO de cada TID, exclusivos por simbolo de PC, sin callgraph. No son porcentajes de pared ni duraciones de espera.
+
+| Simbolo | Principal % CPU usuario | Envio GNM % CPU usuario |
+|---|---|---|
+| `service_lock.part.0` | 9.00 | 4.48 |
+| `_recomp_indirect_call` | 6.60 | 2.80 |
+| `__aarch64_cas4_acq` | 4.85 | 4.79 |
+| `_recomp_guest_context_v2` | 4.40 | 5.14 |
+| `recomp_lookup_guest` | 3.83 | fuera del top20 |
+| `_recomp_call_shim` | 3.42 | 5.19 |
+| `hle_dispatch_body` | 3.15 | 2.63 |
+| `host_shim_hit` | 1.92 | 3.46 |
+| `__aarch64_swp4_rel` | 1.82 | 2.05 |
+| `___pthread_mutex_lock` | 1.42 | 1.83 |
+| `__pthread_mutex_unlock_usercnt` | 1.46 | 1.61 |
+
+Interpretacion: el mayor simbolo del principal es service_lock(9,00% de CPU usuario); tambien destacan salto indirecto(6,60%), CAS(4,85%), contexto(4,40%), lookup(3,83%) y puente HLE(3,42%). En envio GNM destacan puente HLE(5,19%), contexto(5,14%), CAS(4,79%) y service_lock(4,48%). Son costes activos de runtime/sincronizacion y candidatos dentro del plan F1; CAS, mutex y service_lock no acreditan por si solos contencion ni un propietario concreto. No sumar costes inclusivos ni atribuirlos al renderer.
+
+Espera frente a actividad: schedstat mide ejecucion usuario+kernel y cola runnable aparte; cpu-clock:u muestrea solamente ejecucion de usuario. La observacion independiente de60 lecturas del principal encontro54 estados R y6 S, con8 wchan futex (lecturas secuenciales). Hay esperas ocasionales, pero el principal permanece mayoritariamente activo. El resto de pared tras ejecucion y cola no es una medicion exacta de bloqueo: incluye incertidumbre y periodos no clasificados. Un PC en lock representa CPU activa muestreada, no tiempo dormido.
+
+No queda demostrado un unico hilo o funcion que limite SubmitFlip: ambos hilos estan calientes y faltan dependencias por frame, propietario del lock y traza del camino critico. Los costes anteriores identifican donde se gasta CPU; no prueban cual serializa la cadencia. No hay medicion GPU, equivalencia fisica ni atribucion causal del delta a un cambio individual.
+
+Tabla acumulativa #797. Mismo guardado y transformacion, heap1GiB, configuracion semantica,30s de estabilizacion y3x60s de espera con denominador real (~60,7s); muestreo185s a99Hz en ambas variantes. SD muestral, n=3.
+
+| Fase | SubmitFlip/s media +/- SD | CV % | Delta F0 % | Delta fase anterior % | Estado |
+|---|---|---|---|---|---|
+| F0 | 16.174 +/- 0.142 | 0.875 | +0.000 | referencia | Banco CPU, no FPS fisicos |
+| F1a | 17.666 +/- 0.033 | 0.186 | +9.223 | +9.223 | Banco CPU, no FPS fisicos |
+| F1 | pendiente | pendiente | pendiente | pendiente | Espera paquete valido E2; no ejecutado |
+
+Limites conservados: trazas y sondas heredadas, contadores globales con carreras, sin equivalencia de camara por pixeles, muestreo solo usuario. El control unico posterior sin muestreo no separa sobrecoste y deriva (F0:+2,07% y F1a:+1,38% solicitudes/s frente al tramo muestreado). La mejora descriptiva F1a/F0 no es una medicion fisica Switch ni separa1.1 de1.2.
+
+Preparacion F1: scripts/t2044/f1-pending.json fija protocolo e identidades y execute=false. out/t2039-thor-f1/blocked.json acredita BLOCKED_TLS_CONSUMERS y ausencia de ELF valido. Se espera manifiesto, ELF y recibos de E2 con consumidores TLS y observador corregidos; E1 no modifica produccion ni integra. La activacion host ME1_FAST_HLE=1/ME1_FAST_TIER2=1 debe quedar declarada. Los contadores retirados por1.4 figuraran no disponibles salvo agregador por hilo validado: no reutilizar los globales congelados del lector T2021 como cero llamadas. Resolver de nuevo simbolos/TID y corroborar envio GNM antes de medir.
+
+Receta offline: python scripts/t2044/interpret.py RAIZ_PROYECTO out/t2044-thor-interpretation; python scripts/t2044/verify.py RAIZ_PROYECTO. Resultados y evidencia: out/t2044-thor-interpretation/interpretation.json. La fila F1 se anade solo tras recibir y validar el paquete de E2; se conserva siempre F0/F1a y se calculan ambos deltas.
+
+
+
+## THOR-2: perfiles y dependencias (T2049)
+
+Perfiles derivados sin relanzar F0/F1a: metadata/tasks/T2049/profiles.json (top20 de ambos hilos y ambas fases, clasificacion por PC y costes). Se mantiene la separacion entre CPU Thor y rendimiento fisico Switch.
+
+Correccion de interpretacion: service_lock es el SELECTOR de cerrojo por comparacion de nombres, no lift_mutex_lock. En el fuente efectivo T1931 sw_libc_shims.c compara familias y devuelve un LiftMutex*; el lock se toma fuera. Su9% del principal F0 es clasificacion activa, no espera demostrada. CAS pertenece a primitivas atomicas del runtime; sin callgraph no se conoce su llamador ni se acredita contencion.
+
+Categorias: traducida = bloques/etiquetas ASM del guest; runtime = puentes, seleccion, atomicos, diagnostico o libc nativa; HLE = despacho/proveedor emulado; espera = mecanismo mutex/yield. Toda fila procede de cpu-clock:u EN CPU; incluso una fila espera NO mide tiempo dormido. strcmp/memcpy pueden servir a multiples llamadores: no se atribuyen exclusivamente al juego o a HLE.
+
+Top20 F0 (porcentaje del tiempo CPU de usuario muestreado DENTRO de cada TID):
+
+| N | Principal TID21278 | Clase | % | Envio GNM TID21319 | Clase | % |
+|---|---|---|---|---|---|---|
+| 1 | `service_lock.part.0` | runtime | 9.00 | `_recomp_call_shim` | runtime | 5.19 |
+| 2 | `_recomp_indirect_call` | runtime | 6.60 | `_recomp_guest_context_v2` | runtime | 5.14 |
+| 3 | `__aarch64_cas4_acq` | runtime | 4.85 | `__aarch64_cas4_acq` | runtime | 4.79 |
+| 4 | `_recomp_guest_context_v2` | runtime | 4.40 | `service_lock.part.0` | runtime | 4.48 |
+| 5 | `recomp_lookup_guest` | runtime | 3.83 | `host_shim_hit` | runtime | 3.46 |
+| 6 | `_recomp_call_shim` | runtime | 3.42 | `_recomp_indirect_call` | runtime | 2.80 |
+| 7 | `hle_dispatch_body` | HLE | 3.15 | `hle_dispatch_body` | HLE | 2.63 |
+| 8 | `host_shim_hit` | runtime | 1.92 | `__aarch64_swp4_rel` | runtime | 2.05 |
+| 9 | `__aarch64_swp4_rel` | runtime | 1.82 | `___pthread_mutex_lock` | espera | 1.83 |
+| 10 | `__pthread_mutex_unlock_usercnt` | espera | 1.46 | `__aarch64_ldadd4_relax` | runtime | 1.66 |
+| 11 | `___pthread_mutex_lock` | espera | 1.42 | `__pthread_mutex_unlock_usercnt` | espera | 1.61 |
+| 12 | `__aarch64_ldadd4_relax` | runtime | 1.31 | `strcmp` | runtime | 1.13 |
+| 13 | `me1_math_dispatch_frame` | HLE | 1.29 | `strncmp` | runtime | 1.06 |
+| 14 | `strcmp` | runtime | 1.01 | `lift_hle_leave` | runtime | 1.05 |
+| 15 | `lift_spin_yield_asm` | espera | 1.00 | `service_can_block.part.0` | runtime | 0.91 |
+| 16 | `_recomp_indirect_jump` | runtime | 0.91 | `__memcpy_generic` | runtime | 0.90 |
+| 17 | `dispatch` | HLE | 0.90 | `dispatch` | HLE | 0.82 |
+| 18 | `strncmp` | runtime | 0.89 | `me1_math_dispatch_frame` | HLE | 0.77 |
+| 19 | `service_can_block.part.0` | runtime | 0.85 | `lift_pm4_resume` | runtime | 0.65 |
+| 20 | `L_tso_done_2660` | traducida | 0.82 | `strstr` | runtime | 0.63 |
+
+Coste service_lock y familia CAS (todas __aarch64_cas*, no solo cas4_acq). ms/flip es estimacion de CPU USUARIO muestreada: periodo/(185s * tasa media). No multiplicar porcentaje de usuario por CPU usuario+kernel. profiles.json publica ademas limites conservadores por contadores que encierran el perfil; no hay contador exacto al inicio/fin de simpleperf en las muestras antiguas.
+
+| Fase | Hilo | service_lock % | service_lock ms/flip estimados | CAS % | CAS ms/flip estimados |
+|---|---|---|---|---|---|
+| F0 | main | 9.002 | 3.838 | 5.067 | 2.160 |
+| F0 | draw-submit | 4.479 | 1.961 | 5.419 | 2.373 |
+| F1A | main | 11.167 | 4.222 | 6.352 | 2.401 |
+| F1A | draw-submit | 5.002 | 2.000 | 6.000 | 2.398 |
+| F1 | ambos | pendiente | pendiente | pendiente | pendiente |
+
+Dependencia al final del frame: NO DETERMINADA. Los futex F0 observados en0x14b6217c y0x14b621dc caen en sync_changed (ELF base0x14b38570,393216 bytes). Esto acredita el array de condiciones, no el objeto guest/propietario ni una dependencia principal-dibujado. Las observaciones antiguas son del principal a1Hz, sin timestamp compartido con cada SubmitFlip y sin wait/wakeup del hilo GNM. No permiten saber quien espera a quien, ni afirmar que el futex sucede al final de frame.
+
+Captura acotada preparada: scripts/t2049/wait_capture.c y wait-capture.json. Diagnostico separado despues de las ventanas y control sin muestreo:15s a10ms, ambos TID, syscall con direccion/PC, wchan y stat entre lecturas SubmitFlip; tiempos monotonicos antes/despues. Sin ptrace ni suspension. Maximo30s y fallo cerrado si no se puede leer el contador. Una correlacion muestreada no acredita propiedad/wakeup ni descarta esperas cortas: mantener direccion desconocida salvo relacion de objeto y orden temporal demostrados. No contaminar la tabla de rendimiento con este diagnostico.
+
+Tabla acumulativa #797: mismas condiciones T2021 (guardado/transformacion,1GiB,30s estabilizados,3x60s con tiempo real ~60,7s, cpu-clock:u99Hz). Promedios y SD muestral de SubmitFlip/s; nunca FPS fisicos.
+
+| Fase | Media +/- SD | CV % | Delta F0 % | Delta anterior % | Estado |
+|---|---|---|---|---|---|
+| F0 | 16.174 +/- 0.142 | 0.875 | +0.000 | referencia | Banco CPU |
+| F1A | 17.666 +/- 0.033 | 0.186 | +9.223 | +9.223 | Banco CPU |
+| F1 | pendiente | pendiente | pendiente | pendiente | RETENIDO; requiere paquete valido E2 y fila completa |
+
+F1 permanece sin ejecutar hasta paquete valido E2: consumidores TLS/main y dispatcher1.4 corregidos, identidades y recibos, activacion host declarada, prueba ABI y restauracion; contadores retirados por1.4 no disponibles salvo agregador TLS validado. No leer globals congelados como cero llamadas. Ningun NRO queda validado por esta preparacion.
+
+## T2067: estado vigente tras integrar evidencias F1
+
+Integrados solo scripts/evidencias T2041 (ISA ae148736), T2044 (interpretacion d13ef12e) y T2049 (perfiles2d66ca11), sin sus historiales ni fuentes runtime. Las menciones a paquetes F1 aun bloqueados en las adendas importadas describen su fecha historica: T2048 ya entrego a E1 el paquete CPU enlazado y auditado, out/t2048-thor-f1/handoff.json; no se ha ejecutado ni medido F1 en T2067. La tabla Estado es la referencia actual: ISA PASS, medicion THOR-2 y banco sobre objetos Switch pendientes, sin PASS global de procedencia. Los perfiles F0/F1a interpretan CPU activa muestreada, no duracion bloqueada ni rendimiento fisico Switch. Candidata F1f1bd614c conservada. 3.2a se prepara aparte sobre F1a, con las cuatro puertas propias; no retrasa F1.
