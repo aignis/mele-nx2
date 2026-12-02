@@ -20,6 +20,7 @@ z=load(E/'global-zero-calls.json');assert z['pf_bridge_calls']==0 and z['pass_ze
 delta=load(E/'input-delta.json');changed=load(E/'changed-input-binding.json');integration=load(E/'integration-gate.json')
 assert delta['changed_direct_inputs']==len(changed)==468
 assert integration['corpus_objects']==466 and integration['global_zero_calls']==0
+assert load(E/'guest-symbol-coverage.json')['status']=='PASS'
 # Preserve canonical scripts in sibling directories so imports remain reproducible.
 source=Path(__file__).resolve().parents[1]
 for name in ['t1995','t1997']:
@@ -33,7 +34,7 @@ r=dict(task='T1997',preparation_task='T1995',status='PASS_ISA_ONLY',global_pass=
  input_delta=dict(ordered_LOAD_count=554,unique_changed_direct_objects=468,unchanged_unique_direct_inputs=sum(x.get('equal_F0') is True for x in delta['inputs']),renderer_members_preserved=187),
  coverage=load(E/'coverage.json'),segments=load(E/'segment-coverage.json'),NRO_binding=load(E/'nro-elf-binding.json'),guards=guards,full_ELF=scan,raw_scan=raw,libgcc=load(E/'libgcc-final.json'),global_zero_calls=z,
  proof_sha256=proof,evidence_directory='out/t1992-f1a/isa-evidence-t1995',
- reproduction=['python3 tools/t1995/compare.py --map ../F1a-quota-no-profiler-ME1.map --out .','python3 tools/t1995/scan.py --verification ../verification.json --elf ../F1a-quota-no-profiler-ME1-nx2.elf --nro ../F1a-quota-no-profiler-ME1.nro','python3 tools/t1997/binding.py','python3 tools/t1997/publish.py'],
+ reproduction=['python3 tools/t1995/compare.py --map ../F1a-quota-no-profiler-ME1.map --out .','python3 tools/t1995/scan.py --verification ../verification.json --elf ../F1a-quota-no-profiler-ME1-nx2.elf --nro ../F1a-quota-no-profiler-ME1.nro','python3 tools/t1997/binding.py','python3 tools/t1997/guest-coverage.py','python3 tools/t1997/publish.py'],
  limits=['ISA-only, no global provenance/functional/physical/performance PASS; inherited source-to-object provenance remains incomplete.',
  'Uses accredited baseline auditor and selected raw policy masks, not exhaustive proof of all architecture extensions or runtime control flow.',
  'Changed executable sections bound by selected object hash and map provider, address, size; resolved instructions audited in final ELF, not independent replay of every relocation.',
