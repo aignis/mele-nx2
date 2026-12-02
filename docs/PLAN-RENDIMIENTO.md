@@ -174,7 +174,8 @@ Coste service_lock y familia CAS (todas __aarch64_cas*, no solo cas4_acq). ms/fl
 | F0 | draw-submit | 4.479 | 1.961 | 5.419 | 2.373 |
 | F1A | main | 11.167 | 4.222 | 6.352 | 2.401 |
 | F1A | draw-submit | 5.002 | 2.000 | 6.000 | 2.398 |
-| F1 | ambos | pendiente | pendiente | pendiente | pendiente |
+| F1 | main | 0.000 | 0.000 | 1.958 | 0.541 |
+| F1 | draw-submit | 0.000 | 0.000 | 3.260 | 1.128 |
 
 Dependencia al final del frame: NO DETERMINADA. Los futex F0 observados en0x14b6217c y0x14b621dc caen en sync_changed (ELF base0x14b38570,393216 bytes). Esto acredita el array de condiciones, no el objeto guest/propietario ni una dependencia principal-dibujado. Las observaciones antiguas son del principal a1Hz, sin timestamp compartido con cada SubmitFlip y sin wait/wakeup del hilo GNM. No permiten saber quien espera a quien, ni afirmar que el futex sucede al final de frame.
 
@@ -186,6 +187,12 @@ Tabla acumulativa #797: mismas condiciones T2021 (guardado/transformacion,1GiB,3
 |---|---|---|---|---|---|
 | F0 | 16.174 +/- 0.142 | 0.875 | +0.000 | referencia | Banco CPU | 
 | F1A | 17.666 +/- 0.033 | 0.186 | +9.223 | +9.223 | Banco CPU | 
-| F1 | pendiente | pendiente | pendiente | pendiente | RETENIDO; requiere paquete valido E2 y fila completa |
+| F1 | 19.995 +/- 0.156 | 0.781 | +23.623 | +13.185 | Banco CPU | 
 
-F1 permanece sin ejecutar hasta paquete valido E2: consumidores TLS/main y dispatcher1.4 corregidos, identidades y recibos, activacion host declarada, prueba ABI y restauracion; contadores retirados por1.4 no disponibles salvo agregador TLS validado. No leer globals congelados como cero llamadas. Ningun NRO queda validado por esta preparacion.
+F1 medido sobre paquete E2 de05426a (out/t2048-thor-f1/handoff.json), con flags host ME1_FAST_HLE=1 y ME1_FAST_TIER2=1 declarados. Los contadores retirados por1.4 figuran no disponibles, nunca cero llamadas.37.863 muestras, ninguna perdida. service_lock=0 significa ninguna muestra de ese simbolo en185s, no prueba coste nulo ni elimina posibles inlines. No se asigna la mejora a una sola subfase.
+
+CPU total usuario+kernel por SubmitFlip, media +/- SD: principal F1 34.128 +/-0.286 ms; envio GNM38.314 +/-0.142 ms; resto59.164 +/-6.979 ms. La dispersabilidad del resto se conserva (CV11,80%); no se disimula promediando todos los hilos. Perfiles F1 top20 clasificados de ambos TID en metadata/tasks/T2049/profiles.json. Los costes muestreados service_lock/CAS de la tabla son solo CPU usuario, con limites de alineacion en JSON.
+
+Captura F1 posterior de15s: 2890 observaciones, 299 intervalos con progreso SubmitFlip, anchura maxima de lectura 495.5 us. out/t2049-f1/wait-report.json conserva estados, direcciones futex y PC por TID. Direccion causal de espera sigue UNKNOWN: no se acredita propietario/wakeup ni el orden exacto del fin de frame; no convertir muestras de syscall en duracion bloqueada.
+
+Mapa del ELF F1 (out/t2049-f1/wait-address-map.json): esperas principales observadas en sync_changed; envio GNM mayormente en sema_changed. Tambien aparecen g_heap_lock, sema_lock, sync_lock y evf_changed. PCs resueltos a __futex_abstimed_wait_cancelable64, __lll_lock_wait y ___pthread_cond_broadcast. Compartir un array o cerrojo no prueba que un hilo espere al otro ni que esa espera cierre el frame.
