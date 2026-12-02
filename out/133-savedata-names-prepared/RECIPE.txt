@@ -1,0 +1,6 @@
+T1582 (contrato de nombres). Entrega /mnt/v/masseffect/me1-sw2/out/133-savedata-names-prepared
+Base 131 exacto + delta 52e615d0; solo lift_savedata.o recompilado con receta Switch del proveedor.
+CPU, 65 objetos runtime, driver, runtime, argumentos y configuracion conservados por hash.
+Reproducir scripts/t1582/compose.py, controls.py y finalize.py desde e2/t1582-compose133; enlace limpio requerido.
+PASS enlace limpio, check_nro, ELF final a NRO exacto y controles efectivos. Banco de nombres y sanitizers acreditados reutilizados; QEMU del 131 acreditado, sin duplicar.
+ELF final: 133-savedata-names-ME1-nx2.elf. Revision e ISA pendientes; sin FTP.
