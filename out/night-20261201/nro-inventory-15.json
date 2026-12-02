@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-02T06:51:42.990735+00:00",
+  "timestamp": "2026-12-02T06:56:17.107873+00:00",
   "host": "192.168.1.36",
   "remote_modified": false,
   "directories": [
@@ -23,6 +23,7 @@
         "I04-memcmp-ME1.nro",
         "I05-strlen-ME1.nro",
         "I06-packed-cache-ME1.nro",
+        "I07-hit-prologue-ME1.nro",
         "KaiDump",
         "KaiDump.nro",
         "M01-140-no-corpus-dmb-ME1.nro",
