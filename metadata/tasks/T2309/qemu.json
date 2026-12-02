@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "cases": 64,
+  "results": [
+    {
+      "command": [
+        "/tmp/me1-build/t2273-qemu64/native",
+        "/mnt/v/masseffect/me1-sw2/out/wt-yield/out/lift/guest_image.bin",
+        "/mnt/v/masseffect/me1-sw2/out/t2309-f3/qemu-0.bin"
+      ],
+      "sha256": "bdb71a9fcbaefc7f8b6deda69a86d869bc62ae1ac34ce478ac22798c01b3f740",
+      "rc": 0
+    },
+    {
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/tmp/me1-build/t2273-qemu64/arm",
+        "/mnt/v/masseffect/me1-sw2/out/wt-yield/out/lift/guest_image.bin",
+        "/mnt/v/masseffect/me1-sw2/out/t2309-f3/qemu-1.bin"
+      ],
+      "sha256": "bdb71a9fcbaefc7f8b6deda69a86d869bc62ae1ac34ce478ac22798c01b3f740",
+      "rc": 0
+    }
+  ],
+  "scope": "Fresh F3 directed table-dispatch excerpts, not whole-harness equivalence or graphics"
+}

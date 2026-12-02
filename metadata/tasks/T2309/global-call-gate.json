@@ -1,0 +1,10 @@
+{
+  "elf": "/mnt/v/masseffect/build/t2309-f3/F3-paridad-ME1-nx2.elf",
+  "sha256": "d54df38ad0cffea68db3768dd8878239b3fdb7ed7bcacd00958fae5ef4b1b36a",
+  "mode": "all SHF_EXECINSTR code ranges using ELF $x/$d mapping symbols",
+  "code_words_scanned": 40774962,
+  "pf_bridge_calls": 0,
+  "corpus_calls": 0,
+  "pass_zero_calls": true,
+  "hits": []
+}

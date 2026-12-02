@@ -1,0 +1,21 @@
+{
+  "task": "T2309",
+  "runtime_objects": 55,
+  "overlay_T2278_blob": "79865d365e8dfae954770350c128bdf85e4c8e00",
+  "effective_overlay_blob": "79865d365e8dfae954770350c128bdf85e4c8e00",
+  "runtime_source_commit": "db8e7046bf8e7958acd2f90ae532f7238aaae64f",
+  "trace_macros": {
+    "LIFT_RUNTIME_TRACE": 0,
+    "T2217_TRACE": 0
+  },
+  "dispatch_recompiled_reason": "Received dispatch lacked -mtp=soft; check_nro found MRS TPIDR_EL0; same generated source recompiled with Switch TLS option",
+  "diagnostic_untouched": {
+    "path": "out/t2301-registry-diagnostic/F2-hilos-registro-ME1.nro",
+    "sha256": "3971ae040e904fdc816ae127cafe7be8f52fa94460a9e5c7054f4bd39de710c7"
+  },
+  "disk_free": {
+    "C:/": 246503579648,
+    "V:/": 244298547200
+  },
+  "utc": "2026-12-02T23:24:38.555143+00:00"
+}

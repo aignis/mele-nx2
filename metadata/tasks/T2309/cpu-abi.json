@@ -1,0 +1,15 @@
+{
+  "corpus_dispatch": 467,
+  "runtime": {
+    "/mnt/v/masseffect/me1-sw2/out/t2309-f3/guest_context_asm.o": [
+      "ME1CPU2:NZCV_OF:PF_AF_DF_HOST:X87_F64:MMX_SEPARATE:MXCSR_RC_FTZ:CTX832"
+    ],
+    "/mnt/v/masseffect/me1-sw2/out/t2309-f3/guest_context.o": [
+      "ME1CPU2:NZCV_OF:PF_AF_DF_HOST:X87_F64:MMX_SEPARATE:MXCSR_RC_FTZ:CTX832"
+    ],
+    "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_threads.o": [
+      "ME1CPU2:NZCV_OF:PF_AF_DF_HOST:X87_F64:MMX_SEPARATE:MXCSR_RC_FTZ:CTX832"
+    ]
+  },
+  "source_commit": "db8e7046bf8e7958acd2f90ae532f7238aaae64f"
+}
