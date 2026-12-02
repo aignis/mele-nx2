@@ -1,0 +1,78 @@
+{
+  "task": "T1975",
+  "supersedes": "T1958",
+  "status": "F0_OBJECT_COMPARISON_COMPLETE",
+  "source_commit": "dee06e78c1f1456bbf099e025a3da482cc36c7a0",
+  "parent_integration": "31710e967d5bd15e9bf03e89605c57af3f8ee952",
+  "baseline": {
+    "composition_commit": "397a90ed6231fc7f7e61787ab247d828ce6d0403",
+    "effective_savedata_commit": "8f452bd080194cea2837c0ef6a17c31d2d86cfd7",
+    "build_id": "0a0188029f3b5ef2f4e10a360d589b1f",
+    "NRO": {
+      "name": "133-savedata-names-ME1.nro",
+      "bytes": 189616184,
+      "sha256": "bdb64be6207ab7fb2566762072c8681e94cf1369e59353343dfcb673aa6d5bbe"
+    },
+    "ELF": {
+      "name": "133-savedata-names-ME1-nx2.elf",
+      "bytes": 385995072,
+      "sha256": "3105188b5f63864de1a4ab35ffe84c190edc41bee8173031e21a6492e17404a6"
+    },
+    "physical_receipt": "out/t1955-base133/receipt.json at a4f638aef288f45dcb69bd0ced57f504ee3212fc"
+  },
+  "counts": {
+    "runtime": {
+      "DEBUG_ONLY_DIFFERENCE": 59,
+      "EXACT_MATCH": 7
+    },
+    "renderer": {
+      "DEBUG_ONLY_DIFFERENCE": 42,
+      "EXACT_MATCH": 145
+    }
+  },
+  "total_units": 253,
+  "all_units_compiled_successfully": true,
+  "inputs_stable": true,
+  "compiler_dependency_before_coverage": true,
+  "all_candidate_input_git_blobs_equal": true,
+  "external_primary_source_git_blob_matches": 82,
+  "external_primary_source_git_blob_total": 82,
+  "pending_glslang_units": [],
+  "corpus_gap": {
+    "objects": 464,
+    "recompiled": false,
+    "generator_investigated": false
+  },
+  "source_inventory": "out/t1956-source-delta/manifest.json",
+  "comparison": "out/t1975-f0/final-unit-results.json",
+  "inputs": "out/t1975-f0/input-stability.json",
+  "dependencies": "out/t1958-rebuild/dependencies.json",
+  "external_source_identities": "out/t1958-rebuild/external-source-identities.json",
+  "controls": "out/t1958-rebuild/preserved-controls.json",
+  "replay": "scripts/t1958/replay_objects.py",
+  "integration_updated": true,
+  "nro_created": false,
+  "full_binary_equivalence_claimed": false,
+  "physical_test_performed": false,
+  "limits": [
+    "No NRO, ELF link, installation or physical test performed.",
+    "Source fixture and generated/SDK dependencies are required; this is not a hermetic rebuild.",
+    "Other SDK/driver/profiler archives are external hash-pinned dependencies; their members are not silently counted as rebuilt.",
+    "The 464 inherited corpus generator/version gap remains outside scope.",
+    "152 complete hashes match133;101 differences are exclusively DWARF, verified by complete stripped-object SHA256.41 glslang units additionally rebuilt with recovered133 options; original253 artifacts preserved.",
+    "integration_updated is subject to matching remote-verification.json produced after the normal fast-forward push."
+  ],
+  "finished_utc": "2026-12-02T12:30:58.756905+00:00",
+  "integration_update_pending": false,
+  "glslang_resolution": "out/t1975-f0/glslang-resolution.json",
+  "sections": "out/t1975-f0/sections.json",
+  "toolchain": "out/t1975-f0/toolchain.json",
+  "preserved_t1958_artifacts": 253,
+  "inputs_preserved": 2328,
+  "original_receipt": "out/t1958-rebuild/receipt.json",
+  "integration_branch": "integration/me1",
+  "integration_mode": "fast-forward from origin/integration/me1; no divergent history merge",
+  "integration_expected_parent": "31710e967d5bd15e9bf03e89605c57af3f8ee952",
+  "controls_reverified": true,
+  "source_commit_unchanged": true
+}

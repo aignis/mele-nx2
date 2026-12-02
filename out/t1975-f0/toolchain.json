@@ -1,0 +1,27 @@
+[
+  {
+    "path": "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+    "sha256": "9504c291350607593defc0bf3d042d5ed5eb61668d2ca0b22594f7174d952a4b",
+    "version": "aarch64-none-elf-gcc (devkitA64) 15.2.0"
+  },
+  {
+    "path": "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-g++",
+    "sha256": "dfa6c965b63844addd83733c44100f677438c05fb286eb2c250535bcdec7402a",
+    "version": "aarch64-none-elf-g++ (devkitA64) 15.2.0"
+  },
+  {
+    "path": "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-as",
+    "sha256": "c5834c41a05d9d5e1b4dabc551bd99a6bda4bbe2ec0d90172d77aaa9594975b3",
+    "version": "GNU assembler (GNU Binutils) 2.45.1"
+  },
+  {
+    "path": "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-objcopy",
+    "sha256": "e3f3c3d52be7e9804e7880c2cf9afb3a2ecf0121b7d5af686319a31cc4ed3ddf",
+    "version": "GNU objcopy (GNU Binutils) 2.45.1"
+  },
+  {
+    "path": "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-ar",
+    "sha256": "87db42aaa1c592910f4dc44fcd0dfafe1e476c60c5ea47ba9bf3c9d387fd308c",
+    "version": "GNU ar (GNU Binutils) 2.45.1"
+  }
+]
