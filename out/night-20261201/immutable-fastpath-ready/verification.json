@@ -1,0 +1,187 @@
+{
+  "task": "T1803",
+  "status": "NULL_EDGE_AND_ORIGINAL_FALLBACK_PASS_MUTANT_KILLED",
+  "tests": [
+    {
+      "name": "build-edge",
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-static",
+        "-O2",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath-ready/probe-edge.c",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath-ready/probe-edge.S",
+        "-o",
+        "/tmp/me1-build/t1803/edge"
+      ],
+      "returncode": 0,
+      "expected": 0,
+      "duration_s": 0.22135606800293317
+    },
+    {
+      "name": "edge",
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/tmp/me1-build/t1803/edge"
+      ],
+      "returncode": 0,
+      "expected": 0,
+      "duration_s": 0.016218977001699386
+    },
+    {
+      "name": "build-mutant",
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-static",
+        "-O2",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath-ready/probe-edge.c",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath-ready/probe-edge-mutant.S",
+        "-o",
+        "/tmp/me1-build/t1803/mutant"
+      ],
+      "returncode": 0,
+      "expected": 0,
+      "duration_s": 0.21961009900041972
+    },
+    {
+      "name": "mutant",
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/tmp/me1-build/t1803/mutant"
+      ],
+      "returncode": 23,
+      "expected": 23,
+      "duration_s": 0.014002801999595249
+    },
+    {
+      "name": "build-fallback",
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-static",
+        "-no-pie",
+        "-O2",
+        "-DLIFT_INDIRECT_CACHE",
+        "-I/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath-ready/null-fallback.c",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/cache-fixture.S",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath/bare_dispatch_guest.S",
+        "-o",
+        "/tmp/me1-build/t1803/fallback"
+      ],
+      "returncode": 0,
+      "expected": 0,
+      "duration_s": 0.6497864709999703
+    },
+    {
+      "name": "fallback",
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/tmp/me1-build/t1803/fallback"
+      ],
+      "returncode": 0,
+      "expected": 0,
+      "duration_s": 0.01752690499779419
+    }
+  ],
+  "sealed_inputs": {
+    "out/night-20261201/immutable-fastpath/compose-recipe.json": "c782a1e51711e5382b71e169c9dbca5cfb2689621fc8c293f9ea5dc047e0ddcd",
+    "out/night-20261201/immutable-fastpath/probe.inc": "f26159d97f3e46c9fc96d6516dae6d8ea7d3d81a7986c09e3c74b98fdc40d086",
+    "out/night-20261201/immutable-fastpath/produce.py": "e71a5bf22898835c149748d911a2c66e3806f6aa396746977b102f8519623a78",
+    "out/night-20261201/immutable-fastpath/dispatch_gen.c": "de3b6355e393d5aba23ecb9a2905f3a1c0187467abf3ced4cf3701a9c4d69af7",
+    "out/night-20261201/immutable-fastpath/bare_dispatch_guest.S": "c5b95583b1ae7ca4e8cbeaabfbdde07aea620a7dee01f06b64fc2d51780a083c",
+    "out/night-20261201/immutable-fastpath/transform-analysis.json": "0ba5f2dec7d00d006cb974b96828e78c37b5493f34cfa245d03c0f59b0b104fa",
+    "out/night-20261201/immutable-fastpath/precompile-remote.json": "83ab56e054db2ef4417179b8f0c57f19a314285af26f5a251df79778a6a76817",
+    "out/night-20261201/immutable-fastpath/transform.json": "49ee288bc7bc8759953c4f451c081f1484682ff7444b8244b41650019cfbf3ea",
+    "out/night-20261201/immutable-fastpath/dispatch_gen.o.receipt.json": "ac9128d469457f3e97b31262bdf54f5d7715b05d52d554498819d8a78b95144b",
+    "out/night-20261201/immutable-fastpath/compile-dispatch_gen.o.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "out/night-20261201/immutable-fastpath/dispatch_gen.o": "07f4668ccacd40bddc694d03cbd0ff245ca7ae5ffa1a6607a4349bd550a6b23d",
+    "out/night-20261201/immutable-fastpath/bare_dispatch_guest.o.receipt.json": "f0c354e26db75e4f43217742c8ddbff4e6908198a2a0a20d0f41004308f5e7d9",
+    "out/night-20261201/immutable-fastpath/compile-bare_dispatch_guest.o.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "out/night-20261201/immutable-fastpath/bare_dispatch_guest.o": "11bfc42c4fc7335219cb34a3572782ddc3c3b12b9eaa1f30a448d030cbe40611",
+    "out/night-20261201/immutable-fastpath/resolver.S": "7eee6fc551d527cf06f628f883361e75f5782c04e77f64c245298840c6b907f5",
+    "out/night-20261201/immutable-fastpath/resolver.c": "c54123175344a0623408b9e4aee44ec65f7a23202b6f10fb9fbb88a1b65a88ff",
+    "out/night-20261201/immutable-fastpath/build-resolver.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "out/night-20261201/immutable-fastpath/resolver.log": "0b31f614790106fc84c87a719eddf98983b70a442b481564941afb8ac7f218b4",
+    "out/night-20261201/immutable-fastpath/cache-adapted.c": "d00da4672cc5b888e716145778621b4c25e15d2942c6f08bd5fdaacdb93095b9",
+    "out/night-20261201/immutable-fastpath/build-cache.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "out/night-20261201/immutable-fastpath/cache-ABI.log": "6538d7e716b70fc3bcb5486448bc00e438cb926c07de5959a69e53d79d160fda",
+    "out/night-20261201/immutable-fastpath/routes-adapted.c": "6a7f041279df3ffadd0da731f977b9ef4d20fcb33ac98851b6090701b18923ae",
+    "out/night-20261201/immutable-fastpath/build-routes.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "out/night-20261201/immutable-fastpath/routes-OFF.log": "3e1be33329fee966124d5d2bc65ff734bdfb93b921758ec59aa8ce1cdb51688a",
+    "out/night-20261201/immutable-fastpath/routes-ON.log": "181ad690bd7e925d54c152b7befdffa4dd3a98153a57ecfaca0b0244909a299d",
+    "out/night-20261201/immutable-fastpath/build-qemu.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "out/night-20261201/immutable-fastpath/counter-qemu.log": "295947203bf0bf9b7693913fc9b2dd3062205a656bf39aee2dc95c5aa3d08175",
+    "out/night-20261201/immutable-fastpath/build-ubsan.log": "622db47b0dc923d20c52204e3004f934e1b01306b3df65a972246f96ac9948a3",
+    "out/night-20261201/immutable-fastpath/counter-ubsan.log": "8af26a133407b59b31b07f5ed5c69b2d073893a5d990ce4ef9e152080ff570b8",
+    "out/night-20261201/immutable-fastpath/build-asan.log": "1ef61daf81a02aa5bdbb6b04ec6116a0220c30a605647c84e6c722bae4490c74",
+    "out/night-20261201/immutable-fastpath/counter-asan.log": "b8f8327862f0d84254f1023b1f9a63626594f106aac07b09ac23fec6f3dab21b",
+    "out/night-20261201/immutable-fastpath/build-tsan.log": "5f3ed3967938184d249ee87f171f034b366752d087a43d75093f8c6d4bf14583",
+    "out/night-20261201/immutable-fastpath/counter-tsan.log": "768a6943489d1de58aa1c6379c9a81fbcf711d0b9d1fb9d53f3f08af860fb197",
+    "out/night-20261201/immutable-fastpath/dispatch_gen.o.isa.json": "58d21a64ad4629c31624cb38b09b1910fe02905a9f59cfdc4906b2e74b856fbb",
+    "out/night-20261201/immutable-fastpath/isa-dispatch_gen.o.log": "7ae8ce3e97d55eb021f5c7542411718d2f3b6d6981d1a5bc1d0756a19c43e643",
+    "out/night-20261201/immutable-fastpath/bare_dispatch_guest.o.isa.json": "213f2c4aedd43e17c699dec347e1a7c12af480abd97418db4755404a61917a95",
+    "out/night-20261201/immutable-fastpath/isa-bare_dispatch_guest.o.log": "7ae8ce3e97d55eb021f5c7542411718d2f3b6d6981d1a5bc1d0756a19c43e643",
+    "out/night-20261201/immutable-fastpath/results-initial.json": "a4f640587a8ecc536c2ceb4d4c86972170c8b4dfa3caefd63a9210726c0545b3",
+    "out/night-20261201/immutable-fastpath/extended-cache.c": "915ba3a3b2521c0b8d67817cf1d2bc31a2b0b1dd2a3381ca513708be57b26185",
+    "out/night-20261201/immutable-fastpath/extended-cache.S": "a3deff2c259f9a6a4c9d8d97ad978de50398d7db6194ecac83d497cee73d4b5b",
+    "out/night-20261201/immutable-fastpath/build-state-0xa000.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "out/night-20261201/immutable-fastpath/state-0xa000.log": "6538d7e716b70fc3bcb5486448bc00e438cb926c07de5959a69e53d79d160fda",
+    "out/night-20261201/immutable-fastpath/build-state-0x0000.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "out/night-20261201/immutable-fastpath/state-0x0000.log": "6538d7e716b70fc3bcb5486448bc00e438cb926c07de5959a69e53d79d160fda",
+    "out/night-20261201/immutable-fastpath/build-state-0xf000.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "out/night-20261201/immutable-fastpath/state-0xf000.log": "6538d7e716b70fc3bcb5486448bc00e438cb926c07de5959a69e53d79d160fda",
+    "out/night-20261201/immutable-fastpath/build-state-0x5000.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "out/night-20261201/immutable-fastpath/state-0x5000.log": "6538d7e716b70fc3bcb5486448bc00e438cb926c07de5959a69e53d79d160fda",
+    "out/night-20261201/immutable-fastpath/synthetic.c": "b4f06cf4c6df98e98bbb902c4b6db53cfcbef96fcc72805f1a3eff84c3c0167c",
+    "out/night-20261201/immutable-fastpath/build-asm-synthetic.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "out/night-20261201/immutable-fastpath/asm-synthetic.log": "01aec44c3885d4733313019144242f10fa241ffa05cffb4c8e6adcb5faff9f1a",
+    "out/night-20261201/immutable-fastpath/results-extended.json": "dbba29cb8e77cff4c8811a263afc3ccb6d6c2bd382f8a1cbdc218b45c549352f",
+    "out/night-20261201/immutable-fastpath/extend.py": "d6575afe57296181af3ac34fc273ffbd4b9ad4fe7c95aa7373454c00366e23d4",
+    "out/night-20261201/immutable-fastpath/guest_context_asm.h": "ac0861b220f1fcf1d4c60c723ed8ce542c6c8ce582270d97baaab073c3d103b4",
+    "out/night-20261201/immutable-fastpath/run.py": "02459a8c9dbf24fe5bd3a17a1317d12a167a9c6c21be75fb5dc0306fbc635b65"
+  },
+  "reused_banks": [
+    {
+      "path": "out/night-20261201/immutable-fastpath/results-initial.json",
+      "sha256": "a4f640587a8ecc536c2ceb4d4c86972170c8b4dfa3caefd63a9210726c0545b3",
+      "tests": 19
+    },
+    {
+      "path": "out/night-20261201/immutable-fastpath/results-extended.json",
+      "sha256": "dbba29cb8e77cff4c8811a263afc3ccb6d6c2bd382f8a1cbdc218b45c549352f",
+      "tests": 10
+    }
+  ],
+  "inputs": {
+    "out/night-20261201/I01-dispatch-control/verification.json": "42208545815f7fdeb56a5a0558c5c270cffc242645dfc30b013b74773bd2be4d",
+    "out/night-20261201/indirect-immutable-fastpath-recipe.json": "d3859cb3d85463ba475aca42bbbafedce6c3e6801f6e4b66f01ee5b8224adcc6",
+    "out/night-20261201/indirect-counter/cache-fixture.S": "9f9e32b92ba4860d99d37a361085d5d26620f3b93469712a6bbe6465b89e54cc"
+  },
+  "new_sources": {
+    "run-null.py": "d038a37263edd53573475ebec0e4db2928a90763c16a1288ac76d77d7534fe24",
+    "probe-edge.S": "9ff0fb67caa1b23a32ea24ba3bc4bb7f8ab80aa3715dd955f735c11168c1286e",
+    "probe-edge-mutant.S": "6c2ebfe666032d4c671192739aa3d35bcd76267bf7b81a60ba938f1858d6ea4c",
+    "probe-edge.c": "8ed3d240cc7c12dd2d04edaa12fc9e1e0ed0bd9053feedad07d3a484b1cbbb07",
+    "null-fallback.c": "005206b737ada786427c76bcd7d42170d228c4a634af1b01cc98b7a76bd81c0a"
+  },
+  "binaries": {
+    "mutant": "a3bb7b84748c6919115b48cd2235f732aa3b97675fd63e783cfb1337a71fbfbe",
+    "edge": "4fac1e953b7a02b768e155981056653b250189059e80babc42e358f65945a1e9",
+    "fallback": "8269e2fa660d4ed8030208b1cf119bd4bfff8b5e5b2abdbc3c0a1adcac98bdd1"
+  },
+  "free_bytes": {
+    "/mnt/c": 286727155712,
+    "/mnt/v": 339116294144,
+    "/": 805383606272
+  },
+  "limits": [
+    "Synthetic null row; real production objects unchanged",
+    "Prior component banks reused by hash, not rerun or independently reviewed",
+    "No final NRO link, correctness/performance or physical weak-order claim"
+  ]
+}

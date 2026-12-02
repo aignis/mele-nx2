@@ -1,0 +1,59 @@
+{
+  "task": "T1803",
+  "interface": "immutable-fastpath-compose-v1",
+  "status": "READY_FOR_COMPOSITION_PARTIAL_DIAGNOSTIC",
+  "objects_ready": true,
+  "replace_only": [
+    "bare_dispatch_guest.o",
+    "dispatch_gen.o"
+  ],
+  "parent_recipe": "out/night-20261201/I01-dispatch-control/verification.json",
+  "recipe": "out/night-20261201/indirect-immutable-fastpath-recipe.json",
+  "quota_changed": false,
+  "compile": "new null bank only",
+  "link": false,
+  "ftp": false,
+  "pending": [
+    "Final link/check_nro; final independent startup/relocation/review and ISA gates"
+  ],
+  "completed": [
+    "two incremental production objects with schema2 receipts",
+    "actual ASM all 75320 targets/absents/high-bit aliases",
+    "CALL/JMP ABI GPR LR NZCV FPCR FPSR all SIMD; four NZCV patterns",
+    "odd/saturated/mismatch/null cache states; quotas 0/1/2/UINT_MAX",
+    "stable ON/OFF sampling and callback reentry; 160000 concurrent routes",
+    "QEMU C counter bank and host ASan UBSan TSan",
+    "ASM 20-slot collision/wrap; >16 returns original fallback",
+    "C allocated sections identical; original 1MiB index hash preserved",
+    "both object ISA scans"
+  ],
+  "objects": [
+    {
+      "path": "out/night-20261201/immutable-fastpath/bare_dispatch_guest.o",
+      "sha256": "11bfc42c4fc7335219cb34a3572782ddc3c3b12b9eaa1f30a448d030cbe40611",
+      "receipt": "out/night-20261201/immutable-fastpath/bare_dispatch_guest.o.receipt.json"
+    },
+    {
+      "path": "out/night-20261201/immutable-fastpath/dispatch_gen.o",
+      "sha256": "07f4668ccacd40bddc694d03cbd0ff245ca7ae5ffa1a6607a4349bd550a6b23d",
+      "receipt": "out/night-20261201/immutable-fastpath/dispatch_gen.o.receipt.json"
+    }
+  ],
+  "parent_nro": {
+    "path": "out/night-20261201/I01-dispatch-control/I01-dispatch-control-ME1.nro",
+    "sha256": "07be2272ea3355f0d38bccc363c0af52dfd1c3d84a0559617fda49ca3fbc9e54",
+    "bytes": 190664760
+  },
+  "reused_banks": [
+    {
+      "path": "out/night-20261201/immutable-fastpath/results-initial.json",
+      "sha256": "a4f640587a8ecc536c2ceb4d4c86972170c8b4dfa3caefd63a9210726c0545b3",
+      "tests": 19
+    },
+    {
+      "path": "out/night-20261201/immutable-fastpath/results-extended.json",
+      "sha256": "dbba29cb8e77cff4c8811a263afc3ccb6d6c2bd382f8a1cbdc218b45c549352f",
+      "tests": 10
+    }
+  ]
+}
