@@ -1,0 +1,121 @@
+0000000000000000 <lift_diag_block>:
+       0: 90000004     	adrp	x4, 0x0 <lift_diag_block>
+		0000000000000000:  R_AARCH64_ADR_PREL_PG_HI21	.bss
+       4: aa0003e2     	mov	x2, x0
+       8: 91000080     	add	x0, x4, #0x0
+		0000000000000008:  R_AARCH64_ADD_ABS_LO12_NC	.bss
+       c: b9400000     	ldr	w0, [x0]
+      10: 34000780     	cbz	w0, 0x100 <lift_diag_block+0x100>
+      14: a9bd7bfd     	stp	x29, x30, [sp, #-0x30]!
+      18: 910003fd     	mov	x29, sp
+      1c: f9000fe2     	str	x2, [sp, #0x18]
+      20: 94000000     	bl	0x20 <lift_diag_block+0x20>
+		0000000000000020:  R_AARCH64_CALL26	me1_current_slot
+      24: 11000405     	add	w5, w0, #0x1
+      28: f9400fe2     	ldr	x2, [sp, #0x18]
+      2c: 90000004     	adrp	x4, 0x0 <lift_diag_block>
+		000000000000002c:  R_AARCH64_ADR_PREL_PG_HI21	.bss
+      30: 7100fcbf     	cmp	w5, #0x3f
+      34: 54000608     	b.hi	0xf4 <lift_diag_block+0xf4>
+      38: 93407ca3     	sxtw	x3, w5
+      3c: d37d7ca5     	ubfiz	x5, x5, #3, #32
+      40: 91000084     	add	x4, x4, #0x0
+		0000000000000040:  R_AARCH64_ADD_ABS_LO12_NC	.bss
+      44: d2800021     	mov	x1, #0x1                // =1
+      48: 91014080     	add	x0, x4, #0x50
+      4c: 8b050000     	add	x0, x0, x5
+      50: f8210001     	ldadd	x1, x1, [x0]
+      54: 91094080     	add	x0, x4, #0x250
+      58: 8b050000     	add	x0, x0, x5
+      5c: f9000002     	str	x2, [x0]
+      60: f9401c85     	ldr	x5, [x4, #0x38]
+      64: d28fd220     	mov	x0, #0x7e91             // =32401
+      68: f2a75f60     	movk	x0, #0x3afb, lsl #16
+      6c: f2d9ce00     	movk	x0, #0xce70, lsl #32
+      70: f2fa5100     	movk	x0, #0xd288, lsl #48
+      74: 910004a5     	add	x5, x5, #0x1
+      78: f9001c85     	str	x5, [x4, #0x38]
+      7c: 9b007ca5     	mul	x5, x5, x0
+      80: d2821960     	mov	x0, #0x10cb             // =4299
+      84: f2b758e0     	movk	x0, #0xbac7, lsl #16
+      88: f2d1b700     	movk	x0, #0x8db8, lsl #32
+      8c: 93c510a5     	ror	x5, x5, #0x4
+      90: f2e000c0     	movk	x0, #0x6, lsl #48
+      94: eb0000bf     	cmp	x5, x0
+      98: 54000449     	b.ls	0x120 <lift_diag_block+0x120>
+      9c: 90000005     	adrp	x5, 0x0 <lift_diag_block>
+		000000000000009c:  R_AARCH64_ADR_GOT_PAGE	lift_hle_calls
+      a0: f94000a5     	ldr	x5, [x5]
+		00000000000000a0:  R_AARCH64_LD64_GOT_LO12_NC	lift_hle_calls
+      a4: b9402c81     	ldr	w1, [x4, #0x2c]
+      a8: b94000a0     	ldr	w0, [x5]
+      ac: 4b010000     	sub	w0, w0, w1
+      b0: 529869e1     	mov	w1, #0xc34f             // =49999
+      b4: 6b01001f     	cmp	w0, w1
+      b8: 54000468     	b.hi	0x144 <lift_diag_block+0x144>
+      bc: b94000a1     	ldr	w1, [x5]
+      c0: 90000000     	adrp	x0, 0x0 <lift_diag_block>
+		00000000000000c0:  R_AARCH64_ADR_PREL_PG_HI21	.bss+0x1100
+      c4: 91000000     	add	x0, x0, #0x0
+		00000000000000c4:  R_AARCH64_ADD_ABS_LO12_NC	.bss+0x1100
+      c8: 91171000     	add	x0, x0, #0x5c4
+      cc: b8218004     	swp	w1, w4, [x0]
+      d0: 6b01009f     	cmp	w4, w1
+      d4: 54000180     	b.eq	0x104 <lift_diag_block+0x104>
+      d8: 90000001     	adrp	x1, 0x0 <lift_diag_block>
+		00000000000000d8:  R_AARCH64_ADR_PREL_PG_HI21	.rodata.str1.8+0x860
+      dc: 90000000     	adrp	x0, 0x0 <lift_diag_block>
+		00000000000000dc:  R_AARCH64_ADR_PREL_PG_HI21	.rodata.str1.8+0x868
+      e0: 91000021     	add	x1, x1, #0x0
+		00000000000000e0:  R_AARCH64_ADD_ABS_LO12_NC	.rodata.str1.8+0x860
+      e4: 91000000     	add	x0, x0, #0x0
+		00000000000000e4:  R_AARCH64_ADD_ABS_LO12_NC	.rodata.str1.8+0x868
+      e8: 94000000     	bl	0xe8 <lift_diag_block+0xe8>
+		00000000000000e8:  R_AARCH64_CALL26	lift_trace
+      ec: a8c37bfd     	ldp	x29, x30, [sp], #0x30
+      f0: 14000000     	b	0xf0 <lift_diag_block+0xf0>
+		00000000000000f0:  R_AARCH64_JUMP26	lift_quota_tick
+      f4: d2803f05     	mov	x5, #0x1f8              // =504
+      f8: d28007e3     	mov	x3, #0x3f               // =63
+      fc: 17ffffd1     	b	0x40 <lift_diag_block+0x40>
+     100: 14000000     	b	0x100 <lift_diag_block+0x100>
+		0000000000000100:  R_AARCH64_JUMP26	lift_quota_tick
+     104: 90000001     	adrp	x1, 0x0 <lift_diag_block>
+		0000000000000104:  R_AARCH64_ADR_PREL_PG_HI21	.rodata.str1.8+0x878
+     108: 90000000     	adrp	x0, 0x0 <lift_diag_block>
+		0000000000000108:  R_AARCH64_ADR_PREL_PG_HI21	.rodata.str1.8+0x888
+     10c: 91000021     	add	x1, x1, #0x0
+		000000000000010c:  R_AARCH64_ADD_ABS_LO12_NC	.rodata.str1.8+0x878
+     110: 91000000     	add	x0, x0, #0x0
+		0000000000000110:  R_AARCH64_ADD_ABS_LO12_NC	.rodata.str1.8+0x888
+     114: 94000000     	bl	0x114 <lift_diag_block+0x114>
+		0000000000000114:  R_AARCH64_CALL26	lift_trace
+     118: a8c37bfd     	ldp	x29, x30, [sp], #0x30
+     11c: 14000000     	b	0x11c <lift_diag_block+0x11c>
+		000000000000011c:  R_AARCH64_JUMP26	lift_quota_tick
+     120: 90000000     	adrp	x0, 0x0 <lift_diag_block>
+		0000000000000120:  R_AARCH64_ADR_PREL_PG_HI21	.rodata.str1.8+0x858
+     124: aa0203e1     	mov	x1, x2
+     128: a9018fe2     	stp	x2, x3, [sp, #0x18]
+     12c: 91000000     	add	x0, x0, #0x0
+		000000000000012c:  R_AARCH64_ADD_ABS_LO12_NC	.rodata.str1.8+0x858
+     130: 94000000     	bl	0x130 <lift_diag_block+0x130>
+		0000000000000130:  R_AARCH64_CALL26	.text.nolog_crumb
+     134: 90000005     	adrp	x5, 0x0 <lift_diag_block>
+		0000000000000134:  R_AARCH64_ADR_GOT_PAGE	lift_hle_calls
+     138: f94000a5     	ldr	x5, [x5]
+		0000000000000138:  R_AARCH64_LD64_GOT_LO12_NC	lift_hle_calls
+     13c: a9418fe2     	ldp	x2, x3, [sp, #0x18]
+     140: 17ffffdf     	b	0xbc <lift_diag_block+0xbc>
+     144: 90000000     	adrp	x0, 0x0 <lift_diag_block>
+		0000000000000144:  R_AARCH64_ADR_PREL_PG_HI21	.rodata.str1.8+0x7e8
+     148: aa0203e1     	mov	x1, x2
+     14c: a9018fe2     	stp	x2, x3, [sp, #0x18]
+     150: 91000000     	add	x0, x0, #0x0
+		0000000000000150:  R_AARCH64_ADD_ABS_LO12_NC	.rodata.str1.8+0x7e8
+     154: f90017e5     	str	x5, [sp, #0x28]
+     158: 94000000     	bl	0x158 <lift_diag_block+0x158>
+		0000000000000158:  R_AARCH64_CALL26	.text.nolog_crumb
+     15c: f94017e5     	ldr	x5, [sp, #0x28]
+     160: a9418fe2     	ldp	x2, x3, [sp, #0x18]
+     164: 17ffffd6     	b	0xbc <lift_diag_block+0xbc>

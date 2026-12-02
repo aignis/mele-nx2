@@ -1,0 +1,70 @@
+
+/mnt/v/masseffect/me1-sw2/out/night-20261201/I06-packed-cache/I06-packed-cache-ME1-nx2.elf:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+000000000a4ce680 <lift_diag_toggle>:
+ a4ce680: a9bd7bfd     	stp	x29, x30, [sp, #-0x30]!
+ a4ce684: 910003fd     	mov	x29, sp
+ a4ce688: a90153f3     	stp	x19, x20, [sp, #0x10]
+ a4ce68c: 90010833     	adrp	x19, 0xc5d2000 <g_tls_values+0x59c0>
+ a4ce690: a9025bf5     	stp	x21, x22, [sp, #0x20]
+ a4ce694: 91298275     	add	x21, x19, #0xa60
+ a4ce698: b94002a0     	ldr	w0, [x21]
+ a4ce69c: 35000320     	cbnz	w0, 0xa4ce700 <lift_diag_toggle+0x80>
+ a4ce6a0: f0008220     	adrp	x0, 0xb515000 <__got_start__+0x1a48>
+ a4ce6a4: f942cc00     	ldr	x0, [x0, #0x598]
+ a4ce6a8: b4000060     	cbz	x0, 0xa4ce6b4 <lift_diag_toggle+0x34>
+ a4ce6ac: 52800021     	mov	w1, #0x1                // =1
+ a4ce6b0: 889ffc01     	stlr	w1, [x0]
+ a4ce6b4: 91298273     	add	x19, x19, #0xa60
+ a4ce6b8: 52800020     	mov	w0, #0x1                // =1
+ a4ce6bc: b9000260     	str	w0, [x19]
+ a4ce6c0: 90008240     	adrp	x0, 0xb516000 <lift_fast_trace_left>
+ a4ce6c4: b9426800     	ldr	w0, [x0, #0x268]
+ a4ce6c8: 37f80140     	tbnz	w0, #0x1f, 0xa4ce6f0 <lift_diag_toggle+0x70>
+ a4ce6cc: 900041c0     	adrp	x0, 0xad06000 <anon.babff3ed5ba41b6aea7a56471886a9bc.7.llvm.12079279551870384636+0x18330>
+ a4ce6d0: 911b8000     	add	x0, x0, #0x6e0
+ a4ce6d4: 941fed6b     	bl	0xacc9c80 <puts>
+ a4ce6d8: 94002c62     	bl	0xa4d9860 <lift_gfx_log_config>
+ a4ce6dc: 97fffc11     	bl	0xa4cd720 <lift_incident_dump>
+ a4ce6e0: a94153f3     	ldp	x19, x20, [sp, #0x10]
+ a4ce6e4: a9425bf5     	ldp	x21, x22, [sp, #0x20]
+ a4ce6e8: a8c37bfd     	ldp	x29, x30, [sp], #0x30
+ a4ce6ec: 17fffd75     	b	0xa4cdcc0 <lift_perf_dump>
+ a4ce6f0: 90004100     	adrp	x0, 0xacee000 <anon.babff3ed5ba41b6aea7a56471886a9bc.7.llvm.12079279551870384636+0x330>
+ a4ce6f4: 911a0000     	add	x0, x0, #0x680
+ a4ce6f8: 97ffff1a     	bl	0xa4ce360 <lift_log_open_sd>
+ a4ce6fc: 17fffff4     	b	0xa4ce6cc <lift_diag_toggle+0x4c>
+ a4ce700: 900041c0     	adrp	x0, 0xad06000 <anon.babff3ed5ba41b6aea7a56471886a9bc.7.llvm.12079279551870384636+0x18330>
+ a4ce704: 9100a2b4     	add	x20, x21, #0x28
+ a4ce708: 911b2000     	add	x0, x0, #0x6c8
+ a4ce70c: 52800036     	mov	w22, #0x1               // =1
+ a4ce710: 941fed5c     	bl	0xacc9c80 <puts>
+ a4ce714: 97fff9e3     	bl	0xa4ccea0 <lift_log_flush>
+ a4ce718: 14000003     	b	0xa4ce724 <lift_diag_toggle+0xa4>
+ a4ce71c: d2807d00     	mov	x0, #0x3e8              // =1000
+ a4ce720: 941f1c7c     	bl	0xac95910 <svcSleepThread>
+ a4ce724: 38b68280     	swpab	w22, w0, [x20]
+ a4ce728: 3707ffa0     	tbnz	w0, #0x0, 0xa4ce71c <lift_diag_toggle+0x9c>
+ a4ce72c: b90002bf     	str	wzr, [x21]
+ a4ce730: f0008220     	adrp	x0, 0xb515000 <__got_start__+0x1a48>
+ a4ce734: f942cc00     	ldr	x0, [x0, #0x598]
+ a4ce738: b4000040     	cbz	x0, 0xa4ce740 <lift_diag_toggle+0xc0>
+ a4ce73c: 889ffc1f     	stlr	wzr, [x0]
+ a4ce740: 91298273     	add	x19, x19, #0xa60
+ a4ce744: 52800035     	mov	w21, #0x1               // =1
+ a4ce748: 91002274     	add	x20, x19, #0x8
+ a4ce74c: 14000003     	b	0xa4ce758 <lift_diag_toggle+0xd8>
+ a4ce750: d2807d00     	mov	x0, #0x3e8              // =1000
+ a4ce754: 941f1c6f     	bl	0xac95910 <svcSleepThread>
+ a4ce758: 38b58280     	swpab	w21, w0, [x20]
+ a4ce75c: 3707ffa0     	tbnz	w0, #0x0, 0xa4ce750 <lift_diag_toggle+0xd0>
+ a4ce760: b9000e7f     	str	wzr, [x19, #0xc]
+ a4ce764: 089ffe9f     	stlrb	wzr, [x20]
+ a4ce768: 9100a273     	add	x19, x19, #0x28
+ a4ce76c: 089ffe7f     	stlrb	wzr, [x19]
+ a4ce770: a94153f3     	ldp	x19, x20, [sp, #0x10]
+ a4ce774: a9425bf5     	ldp	x21, x22, [sp, #0x20]
+ a4ce778: a8c37bfd     	ldp	x29, x30, [sp], #0x30
+ a4ce77c: d65f03c0     	ret

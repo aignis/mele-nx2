@@ -1,0 +1,6 @@
+/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/lift_dispatch.o: 0000000000000024 B lift_fast_diag_block
+/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/sw_trampoline.o:                  U lift_fast_diag_block
+/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-asm/ON.o:                  U lift_fast_diag_block
+/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-asm/ON.o:                  U recomp_sample_enabled
+/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hash/dispatch_gen.o: 0000000000000000 B recomp_sample_enabled
+/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/lift_nro_io.o:                  w lift_fast_diag_block

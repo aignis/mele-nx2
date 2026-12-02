@@ -1,0 +1,87 @@
+0000000000000000 <recomp_lookup_guest>:
+       0: 90000001     	adrp	x1, 0x0 <recomp_lookup_guest>
+		0000000000000000:  R_AARCH64_ADR_PREL_PG_HI21	.bss
+       4: a9be7bfd     	stp	x29, x30, [sp, #-0x20]!
+       8: aa0003e3     	mov	x3, x0
+       c: 910003fd     	mov	x29, sp
+      10: 91000021     	add	x1, x1, #0x0
+		0000000000000010:  R_AARCH64_ADD_ABS_LO12_NC	.bss
+      14: b9400022     	ldr	w2, [x1]
+      18: 350006e2     	cbnz	w2, 0xf4 <recomp_lookup_guest+0xf4>
+      1c: d28f82a0     	mov	x0, #0x7c15             // =31765
+      20: ca433061     	eor	x1, x3, x3, lsr #12
+      24: 90000006     	adrp	x6, 0x0 <recomp_lookup_guest>
+		0000000000000024:  R_AARCH64_ADR_PREL_PG_HI21	.rodata
+      28: f2afe940     	movk	x0, #0x7f4a, lsl #16
+      2c: 90000007     	adrp	x7, 0x0 <recomp_lookup_guest>
+		000000000000002c:  R_AARCH64_ADR_PREL_PG_HI21	recomp_dispatch_rows
+      30: f2cf3720     	movk	x0, #0x79b9, lsl #32
+      34: 52800202     	mov	w2, #0x10               // =16
+      38: f2f3c6e0     	movk	x0, #0x9e37, lsl #48
+      3c: 910000c6     	add	x6, x6, #0x0
+		000000000000003c:  R_AARCH64_ADD_ABS_LO12_NC	.rodata
+      40: 910000e4     	add	x4, x7, #0x0
+		0000000000000040:  R_AARCH64_ADD_ABS_LO12_NC	recomp_dispatch_rows
+      44: 9b007c21     	mul	x1, x1, x0
+      48: d36efc21     	lsr	x1, x1, #46
+      4c: b86178c0     	ldr	w0, [x6, x1, lsl #2]
+      50: 34000660     	cbz	w0, 0x11c <recomp_lookup_guest+0x11c>
+      54: 51000400     	sub	w0, w0, #0x1
+      58: d37cec05     	lsl	x5, x0, #4
+      5c: 8b001080     	add	x0, x4, x0, lsl #4
+      60: f8656885     	ldr	x5, [x4, x5]
+      64: eb0300bf     	cmp	x5, x3
+      68: 54000600     	b.eq	0x128 <recomp_lookup_guest+0x128>
+      6c: 91000421     	add	x1, x1, #0x1
+      70: 71000442     	subs	w2, w2, #0x1
+      74: 92404421     	and	x1, x1, #0x3ffff
+      78: 54fffea1     	b.ne	0x4c <recomp_lookup_guest+0x4c>
+      7c: d284c701     	mov	x1, #0x2638             // =9784
+      80: d2800002     	mov	x2, #0x0                // =0
+      84: f2a00021     	movk	x1, #0x1, lsl #16
+      88: 910000e5     	add	x5, x7, #0x0
+		0000000000000088:  R_AARCH64_ADD_ABS_LO12_NC	recomp_dispatch_rows
+      8c: 14000008     	b	0xac <recomp_lookup_guest+0xac>
+      90: 8b010040     	add	x0, x2, x1
+      94: d341fc00     	lsr	x0, x0, #1
+      98: d37cec04     	lsl	x4, x0, #4
+      9c: f86468a4     	ldr	x4, [x5, x4]
+      a0: eb03009f     	cmp	x4, x3
+      a4: 54000243     	b.lo	0xec <recomp_lookup_guest+0xec>
+      a8: aa0003e1     	mov	x1, x0
+      ac: eb01005f     	cmp	x2, x1
+      b0: 54ffff03     	b.lo	0x90 <recomp_lookup_guest+0x90>
+      b4: d284c6e1     	mov	x1, #0x2637             // =9783
+      b8: d2800000     	mov	x0, #0x0                // =0
+      bc: f2a00021     	movk	x1, #0x1, lsl #16
+      c0: eb01005f     	cmp	x2, x1
+      c4: 54000108     	b.hi	0xe4 <recomp_lookup_guest+0xe4>
+      c8: 910000e7     	add	x7, x7, #0x0
+		00000000000000c8:  R_AARCH64_ADD_ABS_LO12_NC	recomp_dispatch_rows
+      cc: d37cec41     	lsl	x1, x2, #4
+      d0: f86168e1     	ldr	x1, [x7, x1]
+      d4: 8b0210e2     	add	x2, x7, x2, lsl #4
+      d8: eb03003f     	cmp	x1, x3
+      dc: 54000041     	b.ne	0xe4 <recomp_lookup_guest+0xe4>
+      e0: f9400440     	ldr	x0, [x2, #0x8]
+      e4: a8c27bfd     	ldp	x29, x30, [sp], #0x20
+      e8: d65f03c0     	ret
+      ec: 91000402     	add	x2, x0, #0x1
+      f0: 17ffffef     	b	0xac <recomp_lookup_guest+0xac>
+      f4: 91002021     	add	x1, x1, #0x8
+      f8: d2800022     	mov	x2, #0x1                // =1
+      fc: f8220022     	ldadd	x2, x2, [x1]
+     100: 91000441     	add	x1, x2, #0x1
+     104: 72003c3f     	tst	w1, #0xffff
+     108: 54fff8a1     	b.ne	0x1c <recomp_lookup_guest+0x1c>
+     10c: f9000fe0     	str	x0, [sp, #0x18]
+     110: 94000000     	bl	0x110 <recomp_lookup_guest+0x110>
+		0000000000000110:  R_AARCH64_CALL26	recomp_note_target
+     114: f9400fe3     	ldr	x3, [sp, #0x18]
+     118: 17ffffc1     	b	0x1c <recomp_lookup_guest+0x1c>
+     11c: d2800000     	mov	x0, #0x0                // =0
+     120: a8c27bfd     	ldp	x29, x30, [sp], #0x20
+     124: d65f03c0     	ret
+     128: f9400400     	ldr	x0, [x0, #0x8]
+     12c: a8c27bfd     	ldp	x29, x30, [sp], #0x20
+     130: d65f03c0     	ret
