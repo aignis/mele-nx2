@@ -1,0 +1,26 @@
+{
+  "task": "T2270",
+  "status": "PASS_PREPARATION_ONLY",
+  "reference": "c9856893f1301d2aaed188e560e06a13599a8154",
+  "source_snapshot": "506238816c9fae32768354fa0b1a5591f562cff0",
+  "reference_inputs": 535,
+  "configuration": {
+    "interval": 0,
+    "asset": "out/t2181-f2/CUSA19500-submit-draw-interval.cfg",
+    "destination": "/switch/CUSA19500-submit-draw-interval.cfg",
+    "LIFT_RUNTIME_TRACE": 0,
+    "T2217_TRACE": 0,
+    "profiler": "Exact inherited F2 OFF archive only"
+  },
+  "recipe_sha256": "35687a7d2cbd0e55fe4ad8a21868e3966a22293918b84c52ad213bd201b95446",
+  "reference_artifacts_rehashed": false,
+  "F3_objects_preserved": true,
+  "compiled": false,
+  "linked": false,
+  "tests_repeated": false,
+  "Thor_used": false,
+  "pending": [
+    "Final E3 bindings source/object/closure/equivalence delivery not received.",
+    "Fresh coherent bindings archive and subsequent NRO gates; this preparation runs no bank or compilation."
+  ]
+}
