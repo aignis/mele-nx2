@@ -36,6 +36,22 @@ static void mapfields(const char *label,uint64_t p,unsigned size){
    printf("MAP_FIELD label=%s offset=0x%x id=0x%x number=%u name=%s\n",label,off,n.id,n.number,n.name);
  }
 }
+static void properties(const char *label,uint64_t obj){
+ uint64_t cls=q(obj+0x58);
+ for(unsigned slot=0x68;slot<0xb0;slot+=8){
+  uint64_t p=q(cls+slot);unsigned count=0;
+  for(;p && count<2048;count++){
+   struct world_result a=wdecode(rd,0x100000000ull,p);
+   struct world_result c=wdecode(rd,0x100000000ull,q(p+0x58));
+   if(!a.valid||!c.valid)break;
+   if(strstr(c.nodes[0].name,"Property") && (strstr(a.nodes[0].name,"Map")||!strcmp(a.nodes[0].name,"Location")||!strcmp(a.nodes[0].name,"Rotation")||!strcmp(a.nodes[0].name,"Pawn")||!strcmp(a.nodes[0].name,"Controller"))){
+    printf("PROPERTY label=%s class_slot=0x%x name=%s type=%s",label,slot,a.nodes[0].name,c.nodes[0].name);
+    for(unsigned off=0x70;off<0xd0;off+=4){unsigned v=0;rd(p+off,&v,4);printf(" w%x=%x",off,v);}puts("");
+   }
+   uint64_t next=q(p+0x68);if(next==p)break;p=next;
+  }
+ }
+}
 int main(int argc,char **argv){
  if(argc!=3)return 2;target=atoi(argv[1]);base=strtoull(argv[2],0,0);
  uint64_t world=0;if(!rd(0x275a880,&world,8)){perror("read_world");return 3;}
@@ -48,11 +64,11 @@ int main(int argc,char **argv){
   if(!c.valid)continue;
   const char *cn=c.nodes[0].name;
   if(strstr(cn,"WorldInfo")||strstr(cn,"PlayerController")||strstr(cn,"Pawn_Player")){
-   names(cn,a);mapfields(cn,a,0x1800);
+   names(cn,a);mapfields(cn,a,0x1800);properties(cn,a);
   }
  }
- uint64_t manager=q(0x27569a8),source=q(manager+0x1f0);names("manager",manager);mapfields("manager",manager,0x2000);names("source",source);mapfields("source",source,0x528);
- uint64_t engine=q(source+0x48);names("engine",engine);mapfields("engine",engine,0x4000);
+ uint64_t manager=q(0x27569a8),source=q(manager+0x1f0);names("manager",manager);mapfields("manager",manager,0x2000);names("source",source);mapfields("source",source,0x528);properties("source",source);
+ uint64_t engine=q(source+0x48);names("engine",engine);mapfields("engine",engine,0x4000);properties("engine",engine);
  uint64_t info=q(actors);
  for(unsigned off=0x68;info && off<0x1800;off+=8){
   uint64_t a=q(info+off);struct world_result c=wdecode(rd,0x100000000ull,q(a+0x58));
