@@ -26,6 +26,8 @@ __asm__(".text\n.global probe\nprobe:\nstp x19,x26,[sp,#-32]!\nstr x28,[sp,#16]\
 int main(void){
  guest=mmap(0,LIFT_GUEST_SIZE,PROT_READ|PROT_WRITE,MAP_PRIVATE|MAP_ANONYMOUS|MAP_NORESERVE,-1,0);assert(guest!=MAP_FAILED);
  q(0x263cea0,0x10000);q(0x1048,0x2000);d(0x1050,0);d(0x2050,32);q(0x2048,0);memcpy(guest+0x1000c,"TheWorld",9);memcpy(guest+0x1002c,"MapNOR01",9);
+ unsigned char unchanged[0x2010];memcpy(unchanged,guest+0x1000,sizeof unchanged);
+ t1984_state(0,1);assert(!memcmp(unchanged,guest+0x1000,sizeof unchanged));
  struct world_result r=wdecode(t1948_read,LIFT_GUEST_SIZE,0x1000);assert(r.valid&&r.count==2&&!strcmp(r.nodes[1].name,"MapNOR01"));
  d(0x2054,2);r=wdecode(t1948_read,LIFT_GUEST_SIZE,0x1000);assert(r.valid&&!strcmp(r.nodes[1].name,"MapNOR01_1"));d(0x2054,0);
  guest[0x10023]=0x40;uint16_t wide[]={0x4e2d,0xd83d,0xde00,0};memcpy(guest+0x1002c,wide,sizeof wide);r=wdecode(t1948_read,LIFT_GUEST_SIZE,0x1000);assert(r.valid&&!strcmp(r.nodes[1].name,"\xe4\xb8\xad\xf0\x9f\x98\x80"));
