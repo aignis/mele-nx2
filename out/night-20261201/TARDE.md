@@ -14,7 +14,7 @@ Aplicar la vista reproducible y tomar la foto tras los 10 segundos. Mirar valore
 
 ## Segunda: C-profiler-on133-ME1.nro
 
-PENDIENTE DE REVISIÓN, ISA Y SUBIDA: no iniciar C hasta que el equipo confirme los recibos efectivos de las tres puertas. Estos pasos proceden de `out/t1923-profiler133/compose-recipe.json`; no garantizan ausencia de cierre ni mejora de FPS.
+PUERTAS CONFIRMADAS (T1933): revisión T1928 e ISA ae320fd3 aprobadas; `upload-receipt-C.json` confirma entrega de C SHA256 `e0526d1fb541a3c3d8ba5a3e274096586ac8e5f9b351b5f55937eef8bf69796e` en `/switch/C-profiler-on133-ME1.nro`, SIZE remoto 189628472 bytes. C habilitada para esta prueba; arranque, captura y persistencia física pendientes de acreditar. Estos pasos proceden de `out/t1923-profiler133/compose-recipe.json`; no garantizan ausencia de cierre ni mejora de FPS.
 
 Cuando el equipo habilite C, cargar el mismo guardado manual en Normandy, mantener el encuadre de referencia y esperar 10 segundos. Fotografiar overlay y escena con el mismo encuadre antes de activar la captura.
 
