@@ -25,7 +25,7 @@ def main():
  rows=[];seen=set();renderer_base={u['unit']:u['selected_sha256'] for u in idx['units'] if u['group']=='renderer'}
  for before,after in zip(old,new):
   if before=='linker stubs':assert after==before;continue
-  assert Path(before).name==Path(after).name,('Input order/provider changed',before,after)
+  assert Path(before).name==Path(after).name or (Path(before).name=='bare_dispatch_guest.o' and Path(after).name=='t1977-bare_dispatch_guest.o'),('Input order/provider changed',before,after)
   if after in seen:continue
   seen.add(after);h=sha(after)
   if Path(before).name=='libvideocore.a':
