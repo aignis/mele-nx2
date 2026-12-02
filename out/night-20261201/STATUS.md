@@ -1,6 +1,18 @@
 ﻿# Estado nocturno continuo — 1/2 de diciembre de 2026
 
-Alcance vigente desde 1-dic 23:03 UTC: iterar hasta que escriba el usuario. Las 07:00 UTC del 2-dic son un informe, no una parada. Mínimo tres agentes con trabajo del bucle; reserva de al menos cinco ideas. Crítica cada dos horas (siguiente 02-dic 03:03 UTC) y actualizaciones horarias del informe después de las 07:00 si hay novedades.
+## Estado reconciliado T1897 — 2-dic-2026
+
+Esta cabecera prevalece sobre los estados históricos inferiores, conservados sin reescritura. Cupo vigente: **15 NRO nocturnos activos**; permisos de trabajo resueltos, sin bloqueo vigente por las solicitudes antiguas.
+
+- I06 entregado: `upload-receipt-I06.json`, SIZE 190664760; revisión e ISA aprobadas bajo límites PARTIAL_DIAGNOSTIC.
+- I01 archivado en `/switch/old/I01-dispatch-control-ME1.nro`, confirmado por `archive-receipt-I01.json` e inventario; no es requisito de ejecución.
+- I07: revisión e ISA aprobadas. Subida confirmada por `upload-receipt-I07.json` e inventario `nro-inventory-15.json`; SIZE 190664760. Diez nocturnos activos de15.
+- H01: preparación aislada sobre 133, sin barreras retiradas. No se declara entrega ni subida; esta actualización no espera su composición.
+- Las expectativas no son mediciones físicas. No hay porcentaje de mejora acreditado ni cierre del hito de diez minutos por esta reconciliación.
+
+## Historial conservado
+
+Alcance vigente desde 1-dic 23:03 UTC: iterar hasta que escriba el usuario. Las 07:00 UTC del 2-dic son un informe, no una parada. Mínimo tres agentes con trabajo del bucle; reserva de al menos cinco ideas. Crítica cada dos horas (siguiente 02-dic 05:03 UTC) y actualizaciones horarias del informe después de las 07:00 si hay novedades.
 
 ## Foco y reglas vigentes
 
@@ -10,12 +22,21 @@ Sin preguntas nocturnas, borrados, push forzado, reloj, driver ni código nuevo 
 
 ## Situación inmediata
 
-- SD: **4/10** nuevos con SIZE verificado: N01, N02, N03 y M01; pruebas físicas pendientes. MANANA conserva el lote real, sin candidatos preparados presentados como subidos.
-- N03=N02+hash1b entregado por T1799: /switch/N03-indirect-hash-ME1.nro, SIZE 190664760, SHA256 e32f3d66b43baeafb52cabcd18ebab0a143e864eac275c91d8ff732c659a02a9. Revision, arranque e ISA estatica aprobados; recibo upload-receipt-N03.json. Prueba fisica y beneficio pendientes; PARTIAL_DIAGNOSTIC, riesgos heredados de N01. Ruta corta 133 -> N01 -> N02 -> N03; detener ante cualquier fallo; M01 opcional.
-- E1 bloqueado por permiso del usuario; HLE no bloquea entregas. Investigador T1788 estudia fastpath real, conservando cuota, diagnóstico, ABI y publicación; no retirar LDAR ni alterar cuota sin su prueba específica.
-- Control independiente: preparar sobre133 exacto el mismo dispatch_gen.o de N03 (contador1a+hash1b declarados), conservando todas las barreras. No esperar fastpath futuro; permite comparar despacho aunque N01 falle. Todavía sin NRO ni FTP.
-- L01 NROeef8cad9 tiene revisión/ISA estáticas y TLS subsanado; sin FTP por ganancia5% UNKNOWN. T351 ahorro0; scanner bloqueado por notificacionesGPU; audio sin contención del principal acreditada. No nuevas implementaciones en esas vías.
-- Auditor01:06UTC incorporado en PLAN: 1b afecta misses lentos, +1MiBRO puede perjudicar localidad; no inferir FPS de banco. Exigir relocaciones y patch_replay_libgcc sobre offsets finales. Critica siguiente03:03UTC; informe07:00UTC y continuar.
+- SD confirmado **9/10**: N01,M01,N02,N03,I01,I02,I03,I04,I05. I05 da7d1dd7/SIZE190664760 entregado T1855; recibo upload-receipt-I05.json publicado b4b41c80. Instrucciones corregidas y remoto verificado4dd558da. Sin prueba física ni rendimiento acreditados. Última plaza reservada a I06.
+- MANANA canonico V:/masseffect/me1-sw2/out/night-20261201/MANANA.md mantiene133 -> I02 -> I03 -> I04 hasta nueva entrega. Si falla133/I02 se detienen derivados; si falla I03, I04 puede probarse si I02 funciono.
+- I04 e I05 ya subidos. I05-strlen sobre I02 exacto, solo lift_dispatch.o ON2259502d; fuente OFF, sin memcmp/I03/tier2 global/UI/arranque/configSD. Revisión T1842 e ISA T1843 aprobadas; I05 opcional contra I02 en MANANA, sin alterar las cuatro pruebas principales.
+- Bancos memcmp y strlen reutilizados por hash; strlen acredita puente/terminal reales, retorno64, fallback acotado y savedata con mutex. Memoria estable requerida; fallback lento conserva riesgo historico. Sin ganancia ni estabilidad fisica acreditadas.
+- I06-packed-cache036d90b1/ELFd738caca,190664760bytes: enlace/check_nro PASS; prepublicación acreditada por preconstructor-publication.json (ff0f796e) e ISA T1856 aprobada (f43d9c31). Revisión única pendiente por bloqueo del Investigador. No subido ni autorizado FTP. C11-64 fuera del piloto ASM; contrato Normal coherente heredado explícito. No se declaran resueltos los4230 saltos indirectos: la publicación previa evita depender de su inalcanzabilidad.
+- I07-hit-prologue e8fd78e3/ELF731fe5ce: composición d356decc y enlace/check_nro PASS; ISA570be575. Offline sin plaza SD, revisión única pendiente por bloqueo del Investigador. I06 permanece intacto y conserva la última plaza.
+- Dos vías SoA: piloto fea7b7fb; I08 ya enlazado y check_nro PASS antes de la interrupción, NROa42e99e4. Corte T1872/ea7eedd7 en I08-two-way/cut-t1872.json; finish/finalize detenidos, sin resultados finales de layout/TLS/publicación ni ISA/FTP. T1871 pausada; I06/I07 conservados. Rendimiento desconocido y escenarios sintéticos también empeoran. No más composiciones offline.
+- T1868/6b6ce67b: consumidores de dos controles SD BOUNDED_UNKNOWN; ausencia literal no prueba ausencia funcional. d0b46c74 solo tiene asociación histórica con shader. SD/configuración sin modificar; recibo transfer_only.
+- T1874/e5090fe5: relajación de ambos LDAR no certificada; conservarlos. Release0 diagnóstico publica efectos anteriores; muestreo y acquire sustitutivo no cerrados. No implementación.
+- T1875/bdb2c3a3 y T1876/a0282da4: semáforos globales confirmados; banco de condición estable por semáforo con mutex global intacto PASS_HOST_BANK_ONLY, seis ejecuciones/control-candidato con ASan/UBSan/TSan y mutantes. Notificaciones sintéticas8→1, sin ganancia física ni objeto Switch; procedencia heredada y proveedores host explícitos.
+- T1877/7108fa99:126319 DMB otras reconciliadas:103997 SIMD,12957 TSO alternativas,7243 escalares,45 ISHST,2077 sin resolver. Un par local sin eliminación certificada;64910 PF/AF conservadas. Sin parche.
+- T1879/87c1114a:1474760 diamantes TSO,888222 cargas y586538 escrituras; ADD/EOR/TBZ recalcula predicado de dirección/tamaño, sin condición global/TLS. T1880/1e8feef5 modela caída directa conservando ambas rutas/primitivas; PASS aislado, sin corpus. T1881 en curso: banco AArch64 para emisión, entradas, relocaciones y fallos reales; sin objeto Switch ni NRO.
+- Reserva: banco TSO y futura acreditación de sitios/CFG/fallos reales; portabilidad de condiciones por semáforo, partición de mutex/registro condicionada, propiedad privada de contexto sin demostrar y HLE indexado bloqueado; NZCV aislado conservado, selectores aparcados hasta frecuencia física. Una línea cada vez, sin activar tier2 global. Cinco o más vías identificadas, no presentadas como candidatas listas.
+- E1, E3 e Investigador detenidos por tres permisos exclusivos del usuario: HLE, paquete packed y revisión/investigación respectivamente. Bloquean revisión única de I06/I07; no se eluden ni se solicita intervención nocturna. E4 solo operaciones no críticas. Mínimo de tres activos incumplido por estos bloqueos. Crítica05:03UTC incorpora auditoría; próxima07:03UTC, informe07:00UTC y continuar.40GiB antes de compilar, sin borrados ni instalaciones.
+
 ## Entregables al inicio de la noche
 
 - **139 y 140:** E1/T1730 prepara objetos y puertas a partir de out/barriers133/compose-stack.json y compose-corpus.json; E2/T1731 prepara integración. Selecciones preparadas en ffe0b41d: 374.824 y 2.069.073 DMB respectivamente. Las cuatro DMB del despacho indirecto quedan conservadas. Sin NRO nocturno aprobado/subido.
@@ -126,3 +147,27 @@ Sin preguntas nocturnas, borrados, push forzado, reloj, driver ni código nuevo 
 - T1778,570c9ee5: ISA L01 PASS_ISA_ONLY ligado a verification08f940f9; cobertura ejecutable y proveedores comprobados, limites de relocacion/identidad remota conservados. T1779,7a3bdeb6: identidades ELF TLS contrastadas. T1780/T1782: revision estatica parcial valida y reserva TLS levantada; startup-review enlaza informe TLS37e2b58d. L01 NROeef8cad9 intacto, sin FTP: ganancia5% UNKNOWN y equivalencia fisica pendientes. No ocupa cupoSD; sigue3/10.
 - Siguiente ciclo: E3 T1781 implementa hash inmutable1b desde N02; wrapper confirmado en /mnt/v/masseffect/wt-e1-native-compose/scripts/compile_with_receipt.py (solo lectura). E2 T1783 prepara piloto flags14pares con puertaOFF exacta y preservacionN01. E1 sigue bloqueado por permiso del usuario, no se reenvia solicitud. Ampliacion flags T1777 aparcada por productorOFF ausente y efectosPF/AF; no repetir busqueda.
 
+
+- T1801: I01 entregado en /switch/I01-dispatch-control-ME1.nro, SIZE190664760, SHA256 07be2272ea3355f0d38bccc363c0af52dfd1c3d84a0559617fda49ca3fbc9e54. Review/startup/ISA ligados a verification42208545 aprobados. Control sobre133 con DMB conservadas y contador1a+hash1b; ganancia individual no atribuible. Cupo real5/10 segun sd-list-I01.json. Ruta maxima4:133 -> I01 -> N02 -> N03; si fallaN02 no ejecutarN03. N01/M01 opcionales. Prueba fisica pendiente.
+
+
+- T1813 2026-12-02T02:01:38.541223+00:00: I02 entregado por tools/sw2_ftp en una conexion con inventario SD; SIZE190664760 PASS, sin RETR del NRO, compilacion ni bancos repetidos. Cupo real6/10. Ruta133 -> I01 -> I02; I03 no subido. Disco C266,93GiB/V312,05GiB libres; WSL /750GiB disponibles; VHDX227875487744bytes.
+
+
+T1818: I03 entregado /switch/I03-immutable-fastpath-ME1.nro; SIZE190664760 PASS, NRO6fdb49be. Review/arranque/ISA ligados al candidato. Cupo real7/10, sd-list-I03.json. Ruta vigente de cuatro ejecuciones:133 -> I01 -> I02 -> I03; detener ante cualquier fallo. Sustituye rutas anteriores. Demas candidatos opcionales, limites conservados; PARTIAL_DIAGNOSTIC, sin acreditar estabilidad fisica ni rendimiento. Recibo upload-receipt-I03.json.
+
+
+T1834: I04 entregado /switch/I04-memcmp-ME1.nro; SIZE190664760 PASS; NROc301f95e. Tres dictamenes ligados al candidato. Cupo real 8/10, sd-list-I04.json. Ruta vigente133 -> I02 -> I03 -> I04; I03 e I04 comparados con I02. Fallo133/I02 detiene derivados; falloI03 permite I04 si I02 funciono. Sustituye rutas anteriores. PARTIAL_DIAGNOSTIC, sin FPS ni estabilidad prometidos.
+
+T1843: packed32+32 exclusivamente ASM sobre I02 en T1841; una plaza reservada. I05-strlen permanece sin FTP; ultima plaza pendiente de seleccion. Cupo confirmado8/10. Auditoria ISA final independiente de revision funcional; sin esperar packed.
+
+T1843: I05-strlen/isa.json PASS_ISA_ONLY; NROda7d1dd77cfda94b1116d29d0821b23fb9a21aa67a533b7ee37e8bf09196aebc. 44266863 instrucciones, cero prohibidas; 403 relocaciones ejecutables del objeto cambiado y ELF->NRO comprobados. Cobertura I02 heredada por hashes, 545 entradas intactas. PARTIAL_DIAGNOSTIC, revision funcional separada; sin FTP.
+
+T1845: I06 compuesto desde I02, solo ON0133e821; NRO036d90b1398ff3e9246cd9e079c51796e6aef969d7eb86bdc33766b338883b0a,190664760bytes. Enlace/check_nro PASS; payload hidden32768/alineado64, mismo PT_LOAD RW, _start hidden0,75320 rangos64/relocaciones y cuota ligados al ELF final. BLOCKED_FINAL_PACKED_GATES: faltan auditoria transitiva de no consumidores/resets antes de threadStart y prueba de atributos/alias Normal coherente. Sin FTP ni recompilacion; reserva T1841 mantenida.
+
+T1846/T1847: I06 intacto, final-gate-evidence.json publicado como corte acotado:545 heredados+5CRT hash, referencia exclusiva ASM, cero solapamientos,4 construcciones directas del payload; memset inicial BSS, LNY1 cubre filas y termina antes de BSS, RELR sin escrituras al payload. Contrato Normal coherente heredado explicito, validacion fisica pendiente. Candidato bloqueado por destinos BR/BLR aun no cerrados:132 raices,5030 funciones,4230 sitios indirectos con proveedores/intermediarios inventariados; no camino directo al despacho no prueba inalcanzabilidad. Revision/ISA pendientes. E1/E3/Investigador detenidos por permisos Relevo; corte entregado sin esperar. Sin FTP ni cambio de candidato.
+
+T1856: I06-packed-cache/isa.json PASS_ISA_ONLY ligado a verification vigente, NRO036d90b1398ff3e9246cd9e079c51796e6aef969d7eb86bdc33766b338883b0a y ELF d738caca77c58bc799c0e45b60b26cf5edaae789afe226f6d84cae1a7faa5ae9. 44266830 instrucciones, cero prohibidas;545 inputs heredados por hash, ASM ON replayado,75320 destinos64 y ELF->NRO comprobados. Guardas y cinco parches libgcc recalculados en posiciones finales. Prepublicacion acreditada por I06-packed-cache/preconstructor-publication.json; sustituye pendiente de ausencia de consumidores tempranos, sin certificar4230 indirectos. Unica revision independiente pendiente por bloqueo del Investigador. PARTIAL_DIAGNOSTIC, sin PASS global ni correccion funcional/rendimiento fisicos. I05 plaza9/10, I06 reservada10/10; sin FTP en T1856.
+
+
+T1867: I07 offline; I07-hit-prologue/isa.json PASS_ISA_ONLY, NRO e8fd78e3dc4cf00bb874da89d49f4d8250c26bd0d1f9af0296bed68d3779612e y ELF731fe5ce2dd591ec9faf36dd6f1083ec0ccfaa51d4e4d70a95bdc79fb271458c. 44266822 instrucciones, cero prohibidas;545 inputs heredados por hash y unico ASM cambiado replayado completo (CALL/JMP, salidas,8 TLS),75320 destinos64. Guardas y cinco parches libgcc recalculados; cobertura ejecutable y ELF->NRO PASS. Revision unica independiente pendiente por permiso. PARTIAL_DIAGNOSTIC, global_pass=false; no certifica todos los destinos indirectos dinamicos ni validacion fisica/rendimiento. SD9/10; ultima plaza reservada para I06; I07 sin plaza. Sin recompilar, repetir bancos, FTP ni modificar candidato.
