@@ -1,0 +1,183 @@
+{
+  "task": "T1867",
+  "status": "PASS_ISA_ONLY",
+  "verdict": "PASS",
+  "global_pass": false,
+  "utc": "2026-12-02T04:39:47.191119+00:00",
+  "hashes": {
+    "artifacts": {
+      "nro": "e8fd78e3dc4cf00bb874da89d49f4d8250c26bd0d1f9af0296bed68d3779612e",
+      "elf_raw": "84e477d229e2431140471d908464a166c7333b3d737824b2ce838e7dbd6dcd43",
+      "elf_final": "731fe5ce2dd591ec9faf36dd6f1083ec0ccfaa51d4e4d70a95bdc79fb271458c",
+      "map": "9d80c3a2ff347241397da385bab45e2b8f54edbe22b9bb8b3a33783fc230e811",
+      "nacp": "4d6c52fac33aa0e2ba81b6d82cd1614d5c4f939ffd276a07a88e0ffa009f19a4"
+    },
+    "verification": "25b63181d2b2e63592c21b947e8a91435ada934f909a54d3e587f66303bb158a",
+    "parent_isa": "7fbff26d1554081a2bf8bd194f1132f5377620a9e60fdba1210821901b3a6de1",
+    "recipe": "2ab6947a56de27f41d774243ddc0b87818d3745c157b4e7e7680f921019a9782"
+  },
+  "scope": "HASH_INHERITED_I06_PLUS_CHANGED_ASM_RELOCATION_REPLAY_AND_FULL_FINAL_SCAN",
+  "full_elf_audit": {
+    "decoded_words": 44266822,
+    "executable_sections": [
+      "Disassembly of section .fini:",
+      "Disassembly of section .init:",
+      "Disassembly of section .text:"
+    ],
+    "mode": "full llvm-objdump -d; no symbol/address filter",
+    "elf": "/mnt/v/masseffect/me1-sw2/out/night-20261201/I07-hit-prologue/I07-hit-prologue-ME1-nx2.elf",
+    "prohibited": [],
+    "observed_sme_sve": [
+      [
+        "__libgcc_arm_za_disable",
+        "a4f69b4: d503447f     \tsmstop\tza"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f69f4: e1206200     \tstr\tza[w15, 0], [x16]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f69f8: e1206201     \tstr\tza[w15, 1], [x16, #0x1, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f69fc: e1206202     \tstr\tza[w15, 2], [x16, #0x2, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6a00: e1206203     \tstr\tza[w15, 3], [x16, #0x3, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6a04: e1206204     \tstr\tza[w15, 4], [x16, #0x4, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6a08: e1206205     \tstr\tza[w15, 5], [x16, #0x5, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6a0c: e1206206     \tstr\tza[w15, 6], [x16, #0x6, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6a10: e1206207     \tstr\tza[w15, 7], [x16, #0x7, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6a14: e1206208     \tstr\tza[w15, 8], [x16, #0x8, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6a18: e1206209     \tstr\tza[w15, 9], [x16, #0x9, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6a1c: e120620a     \tstr\tza[w15, 10], [x16, #0xa, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6a20: e120620b     \tstr\tza[w15, 11], [x16, #0xb, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6a24: e120620c     \tstr\tza[w15, 12], [x16, #0xc, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6a28: e120620d     \tstr\tza[w15, 13], [x16, #0xd, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6a2c: e120620e     \tstr\tza[w15, 14], [x16, #0xe, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6a30: e120620f     \tstr\tza[w15, 15], [x16, #0xf, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6a38: 04305a10     \taddsvl\tx16, x16, #0x10"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6a50: 04e0e3f0     \tcntd\tx16"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6a58: d503467f     \tsmstop"
+      ]
+    ],
+    "note": "Compare guarded libgcc and unwinder cntd instructions against accepted 08; five unwinder cntd have no proven guard."
+  },
+  "guards": {
+    "readonly_zero": true,
+    "address": "0xaf203e8",
+    "proofs": [
+      {
+        "symbol": "__arm_za_disable",
+        "entry": "0xa4f6990",
+        "guard_address": "0xaf203e8",
+        "branch_to_ret": "0xa4f69bc"
+      },
+      {
+        "symbol": "__arm_tpidr2_save",
+        "entry": "0xa4f69c0",
+        "guard_address": "0xaf203e8",
+        "branch_to_ret": "0xa4f6a44"
+      }
+    ]
+  },
+  "preservation": {
+    "total": 546,
+    "unchanged": 545,
+    "changed": [
+      "bare_dispatch_guest.o ON"
+    ]
+  },
+  "evidence": {
+    "out/night-20261201/I07-hit-prologue/isa-evidence-t1867/scan.py": "e4f73290dbaeb534a140522e056914bca5d102bd6bc67fdbc72269f0f41a4131",
+    "out/night-20261201/I07-hit-prologue/isa-evidence-t1867/binding.py": "39b66a509a73896a3b18426977b5bfb692aac17a6b1d9afe34bf5648472b36be",
+    "out/night-20261201/I07-hit-prologue/isa-evidence-t1867/packed-binding.py": "720b2f0b2960a199eb6a68a23ffcbebecb343b65a3150e65be350df8da953850",
+    "out/night-20261201/I07-hit-prologue/isa-evidence-t1867/packed64.py": "779632c8a259c969842bd417ce84942ada7d6ae48b9cb69c61a943d8f4c8d3ff",
+    "out/night-20261201/I07-hit-prologue/isa-evidence-t1867/full-elf.log": "61901e344ac365f42c832645f639397d04928137b47028c4251d63d101ccf429",
+    "out/night-20261201/I07-hit-prologue/isa-evidence-t1867/input-preservation.json": "25ea7595163c5df7e1767a2e881819e922fcc0f37a9a3207385f64cb792a70d2",
+    "out/night-20261201/I07-hit-prologue/isa-evidence-t1867/nro-elf-binding.json": "24326e3d2c457b2ef8f746f45f8607a800af722fa957e8e960f7dd370d20550b",
+    "out/night-20261201/I07-hit-prologue/isa-evidence-t1867/segment-coverage.json": "5e4454baa6d57dd97c33dc5bc67412426bc15d58ade3cfc2e5ae05c74d07bca8",
+    "out/night-20261201/I07-hit-prologue/isa-evidence-t1867/linked-dispatcher.json": "2b773b991d48be1c78bcf7b9b2faef6d04aa5f358f9387e35700eb4550e9e826",
+    "out/night-20261201/I07-hit-prologue/isa-evidence-t1867/linked-table-index.json": "f66484e0ac2492f0d10435a12d863f2cf90199a2ca0b5b8e7558032eb5cf50b9",
+    "out/night-20261201/I07-hit-prologue/isa-evidence-t1867/libgcc-final.json": "19328e1f6e5c84a1885759ff33357b6d1c118acd4e79e4f1aff7da02792e0ad2",
+    "out/night-20261201/I07-hit-prologue/isa-evidence-t1867/linked-quota-dispatch.json": "c2bb52a5db1607718a6dc14d774efaeb4a4bc7e7829d6c4efb123444ea043d05",
+    "out/night-20261201/I07-hit-prologue/isa-evidence-t1867/packed64.json": "c18b380801d86be49615b36bac838cb34d81b5930695e0d99e83c0e4978b3dfe",
+    "out/night-20261201/I07-hit-prologue/isa-evidence-t1867/final.py": "86ec62f17534778562a7260e56c7a289fc8a4bac24b92198766e8d1316173a52",
+    "out/night-20261201/I07-hit-prologue/isa-evidence-t1867/call-jmp-final.dis": "683922b735949d4e7f8439e6ce710e053281790c9f23474fb1425f28ebcecb3f",
+    "out/night-20261201/I07-hit-prologue/isa-evidence-t1867/call-jmp-exits.json": "cf293683de29896bd29b28d5126b485b38bec51d0584d8483a80e3280d225e26",
+    "out/night-20261201/I07-hit-prologue/isa-evidence-t1867/publish.py": "dd4a3e807e9efcd1e25ca00d14d7eb0cfa7260fd0daff8402d81688bc7e05aa9",
+    "out/night-20261201/I07-hit-prologue/isa-evidence-t1867/disk-close.json": "c467b513a7cabd30919e14e61023a6186f4286ec670d06afbd0536e67c6850ea",
+    "out/night-20261201/I07-hit-prologue/isa-evidence-t1867/parent-coverage.json": "9bded66b2ab36dfa075023612d9f27be01f2235cb64a56240d8f52c951ef53d2",
+    "out/night-20261201/I07-hit-prologue/isa-evidence-t1867/isa.json": "f7125cfbd9b6d80d38e20000633c2f6b31fb06a32edfe322c63013c85b1cc6a2",
+    "out/night-20261201/I07-hit-prologue/isa-evidence-t1867/coverage.json": "7d2d5ee607e159d5245a6444e9839823ca5f7c29b69d390b04aea23f1a83bd08",
+    "out/night-20261201/I07-hit-prologue/isa-evidence-t1867/raw-word-scan.json": "7e329515f85ea6856bd70a68fc1274c68c3f04cba99d19ac607835c41a36212d",
+    "out/night-20261201/I07-hit-prologue/isa-evidence-t1867/__arm_za_disable.dis": "437a2e0a78f6dbdb47eec815956a23589e41177c1c6d46867de5972ba8c088ed",
+    "out/night-20261201/I07-hit-prologue/isa-evidence-t1867/__arm_tpidr2_save.dis": "8b3cdbdbdacc5baca489e583fb1ffc50efa8e57bdee744f9e427c7fa4e179067",
+    "out/night-20261201/I07-hit-prologue/isa-evidence-t1867/guards.json": "63a19cfd6a56b11427fbc2406e2c2f4150eeea5602961cad65870ff79b26d4d6",
+    "out/night-20261201/I07-hit-prologue/isa-evidence-t1867/object-isa.json": "4c09be1387ef926aaee23dd3de59fb50e293d93aaab6a3bafecbf8850aa3ba37",
+    "out/night-20261201/I07-hit-prologue/isa-evidence-t1867/packed-final.dis": "683922b735949d4e7f8439e6ce710e053281790c9f23474fb1425f28ebcecb3f",
+    "out/night-20261201/I07-hit-prologue/isa-evidence-t1867/packed-access64.json": "cfbefe9aea63633ea2e2a11136f55e9b436f55c30f3183a9d5725eb833a4abd8"
+  },
+  "candidate_modified": false,
+  "physical_validation": false,
+  "limits": [
+    "ISA only; functional correctness, weak ordering, lifetime and performance are separate",
+    "PARTIAL_DIAGNOSTIC inherited source-object provenance; no global PASS",
+    "20 SME/SVE observations exclusively in independently revalidated readonly-zero guarded libgcc helpers; no unwinder cntd exception",
+    "Final libgcc five-patch replay exact; no parent address inheritance",
+    "ELF mapped bytes match NRO except generated first128-byte header; alignment padding zero",
+    "All changed ASM text relocations replayed, including TLS ABI TCB16; 75320 full64 keys/RVAs and executable destinations checked",
+    "Prepublication evidence in preconstructor-publication.json; sole independent review pending Investigator permission block",
+    "Indirect register values retain inherited ABI/runtime contract; static branch inventory is not a proof of all dynamic destinations",
+    "I07 offline; sole independent review pending permission; SD9/10 with last slot reserved for I06",
+    "No build, banks, FTP or physical validation"
+  ]
+}

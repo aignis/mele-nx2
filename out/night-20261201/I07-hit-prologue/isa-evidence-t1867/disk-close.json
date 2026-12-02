@@ -1,0 +1,12 @@
+{
+    "utc":  "2026-12-02T04:37:09.7603799Z",
+    "free_bytes":  {
+                       "V":  325944868864,
+                       "C":  285756907520
+                   },
+    "vhdx":  {
+                 "bytes":  228278140928,
+                 "path":  "C:/Users/halco/AppData/Local/Packages/CanonicalGroupLimited.Ubuntu_79rhkp1fndgsc/LocalState/ext4.vhdx"
+             },
+    "wsl_root":  "Filesystem      Size  Used Avail Use% Mounted on\r\n/dev/sdc       1007G  207G  750G  22% /\r\n"
+}

@@ -1,0 +1,319 @@
+{
+  "status": "PASS_STATIC",
+  "call_entry": "0xa4965bc",
+  "jmp_entry": "0xa4967f8",
+  "text_bytes": 1128,
+  "branches_and_exits": [
+    {
+      "site": "0xa4965cc",
+      "op": "cbnz",
+      "arguments": "w2, 0xa496654 <_recomp_indirect_call+0x98>",
+      "target": "0xa496654",
+      "external": false
+    },
+    {
+      "site": "0xa4965dc",
+      "op": "cbnz",
+      "arguments": "w2, 0xa496654 <_recomp_indirect_call+0x98>",
+      "target": "0xa496654",
+      "external": false
+    },
+    {
+      "site": "0xa4965fc",
+      "op": "cbnz",
+      "arguments": "x16, 0xa496654 <_recomp_indirect_call+0x98>",
+      "target": "0xa496654",
+      "external": false
+    },
+    {
+      "site": "0xa496604",
+      "op": "cbz",
+      "arguments": "x16, 0xa496654 <_recomp_indirect_call+0x98>",
+      "target": "0xa496654",
+      "external": false
+    },
+    {
+      "site": "0xa49662c",
+      "op": "cbnz",
+      "arguments": "w2, 0xa49664c <_recomp_indirect_call+0x90>",
+      "target": "0xa49664c",
+      "external": false
+    },
+    {
+      "site": "0xa49663c",
+      "op": "cbz",
+      "arguments": "w2, 0xa496654 <_recomp_indirect_call+0x98>",
+      "target": "0xa496654",
+      "external": false
+    },
+    {
+      "site": "0xa496644",
+      "op": "cbz",
+      "arguments": "w2, 0xa496654 <_recomp_indirect_call+0x98>",
+      "target": "0xa496654",
+      "external": false
+    },
+    {
+      "site": "0xa496650",
+      "op": "br",
+      "arguments": "x16",
+      "target": null,
+      "external": false
+    },
+    {
+      "site": "0xa4966bc",
+      "op": "bl",
+      "arguments": "0xa4900c8 <_recomp_guest_context_v2>",
+      "target": "0xa4900c8",
+      "external": true
+    },
+    {
+      "site": "0xa4966f4",
+      "op": "bl",
+      "arguments": "0xa4cf040 <lift_diag_block>",
+      "target": "0xa4cf040",
+      "external": true
+    },
+    {
+      "site": "0xa4966fc",
+      "op": "bl",
+      "arguments": "0xa496a40 <recomp_lookup_guest>",
+      "target": "0xa496a40",
+      "external": true
+    },
+    {
+      "site": "0xa496704",
+      "op": "cbz",
+      "arguments": "x16, 0xa496750 <_recomp_indirect_call+0x194>",
+      "target": "0xa496750",
+      "external": false
+    },
+    {
+      "site": "0xa496710",
+      "op": "cbnz",
+      "arguments": "x5, 0xa496750 <_recomp_indirect_call+0x194>",
+      "target": "0xa496750",
+      "external": false
+    },
+    {
+      "site": "0xa496718",
+      "op": "cbnz",
+      "arguments": "x5, 0xa496750 <_recomp_indirect_call+0x194>",
+      "target": "0xa496750",
+      "external": false
+    },
+    {
+      "site": "0xa496728",
+      "op": "cbz",
+      "arguments": "x6, 0xa496750 <_recomp_indirect_call+0x194>",
+      "target": "0xa496750",
+      "external": false
+    },
+    {
+      "site": "0xa496730",
+      "op": "cbnz",
+      "arguments": "x5, 0xa496750 <_recomp_indirect_call+0x194>",
+      "target": "0xa496750",
+      "external": false
+    },
+    {
+      "site": "0xa4967bc",
+      "op": "cbnz",
+      "arguments": "x16, 0xa4967d0 <_recomp_indirect_call+0x214>",
+      "target": "0xa4967d0",
+      "external": false
+    },
+    {
+      "site": "0xa4967c0",
+      "op": "cbnz",
+      "arguments": "x1, 0xa4967e0 <_recomp_indirect_call+0x224>",
+      "target": "0xa4967e0",
+      "external": false
+    },
+    {
+      "site": "0xa4967cc",
+      "op": "b",
+      "arguments": "0xa496104 <_recomp_dispatch_external>",
+      "target": "0xa496104",
+      "external": true
+    },
+    {
+      "site": "0xa4967d0",
+      "op": "blr",
+      "arguments": "x16",
+      "target": null,
+      "external": false
+    },
+    {
+      "site": "0xa4967dc",
+      "op": "ret",
+      "arguments": "",
+      "target": null,
+      "external": false
+    },
+    {
+      "site": "0xa4967ec",
+      "op": "blr",
+      "arguments": "x0",
+      "target": null,
+      "external": false
+    },
+    {
+      "site": "0xa4967f4",
+      "op": "ret",
+      "arguments": "",
+      "target": null,
+      "external": false
+    },
+    {
+      "site": "0xa496808",
+      "op": "cbnz",
+      "arguments": "w2, 0xa496890 <_recomp_indirect_jump+0x98>",
+      "target": "0xa496890",
+      "external": false
+    },
+    {
+      "site": "0xa496818",
+      "op": "cbnz",
+      "arguments": "w2, 0xa496890 <_recomp_indirect_jump+0x98>",
+      "target": "0xa496890",
+      "external": false
+    },
+    {
+      "site": "0xa496838",
+      "op": "cbnz",
+      "arguments": "x16, 0xa496890 <_recomp_indirect_jump+0x98>",
+      "target": "0xa496890",
+      "external": false
+    },
+    {
+      "site": "0xa496840",
+      "op": "cbz",
+      "arguments": "x16, 0xa496890 <_recomp_indirect_jump+0x98>",
+      "target": "0xa496890",
+      "external": false
+    },
+    {
+      "site": "0xa496868",
+      "op": "cbnz",
+      "arguments": "w2, 0xa496888 <_recomp_indirect_jump+0x90>",
+      "target": "0xa496888",
+      "external": false
+    },
+    {
+      "site": "0xa496878",
+      "op": "cbz",
+      "arguments": "w2, 0xa496890 <_recomp_indirect_jump+0x98>",
+      "target": "0xa496890",
+      "external": false
+    },
+    {
+      "site": "0xa496880",
+      "op": "cbz",
+      "arguments": "w2, 0xa496890 <_recomp_indirect_jump+0x98>",
+      "target": "0xa496890",
+      "external": false
+    },
+    {
+      "site": "0xa49688c",
+      "op": "br",
+      "arguments": "x16",
+      "target": null,
+      "external": false
+    },
+    {
+      "site": "0xa4968f8",
+      "op": "bl",
+      "arguments": "0xa4900c8 <_recomp_guest_context_v2>",
+      "target": "0xa4900c8",
+      "external": true
+    },
+    {
+      "site": "0xa496930",
+      "op": "bl",
+      "arguments": "0xa4cf040 <lift_diag_block>",
+      "target": "0xa4cf040",
+      "external": true
+    },
+    {
+      "site": "0xa496938",
+      "op": "bl",
+      "arguments": "0xa496a40 <recomp_lookup_guest>",
+      "target": "0xa496a40",
+      "external": true
+    },
+    {
+      "site": "0xa496940",
+      "op": "cbz",
+      "arguments": "x16, 0xa49698c <_recomp_indirect_jump+0x194>",
+      "target": "0xa49698c",
+      "external": false
+    },
+    {
+      "site": "0xa49694c",
+      "op": "cbnz",
+      "arguments": "x5, 0xa49698c <_recomp_indirect_jump+0x194>",
+      "target": "0xa49698c",
+      "external": false
+    },
+    {
+      "site": "0xa496954",
+      "op": "cbnz",
+      "arguments": "x5, 0xa49698c <_recomp_indirect_jump+0x194>",
+      "target": "0xa49698c",
+      "external": false
+    },
+    {
+      "site": "0xa496964",
+      "op": "cbz",
+      "arguments": "x6, 0xa49698c <_recomp_indirect_jump+0x194>",
+      "target": "0xa49698c",
+      "external": false
+    },
+    {
+      "site": "0xa49696c",
+      "op": "cbnz",
+      "arguments": "x5, 0xa49698c <_recomp_indirect_jump+0x194>",
+      "target": "0xa49698c",
+      "external": false
+    },
+    {
+      "site": "0xa4969f8",
+      "op": "cbnz",
+      "arguments": "x16, 0xa496a0c <_recomp_indirect_jump+0x214>",
+      "target": "0xa496a0c",
+      "external": false
+    },
+    {
+      "site": "0xa4969fc",
+      "op": "cbnz",
+      "arguments": "x1, 0xa496a18 <_recomp_indirect_jump+0x220>",
+      "target": "0xa496a18",
+      "external": false
+    },
+    {
+      "site": "0xa496a08",
+      "op": "b",
+      "arguments": "0xa496104 <_recomp_dispatch_external>",
+      "target": "0xa496104",
+      "external": true
+    },
+    {
+      "site": "0xa496a14",
+      "op": "br",
+      "arguments": "x16",
+      "target": null,
+      "external": false
+    },
+    {
+      "site": "0xa496a20",
+      "op": "br",
+      "arguments": "x0",
+      "target": null,
+      "external": false
+    }
+  ],
+  "all_direct_targets_executable_aligned": true,
+  "indirect_limit": "Register targets retain inherited ABI/runtime contract; static enumeration does not prove arbitrary dynamic values",
+  "whole_text_relocation_replay": "linked-quota-dispatch.json"
+}
