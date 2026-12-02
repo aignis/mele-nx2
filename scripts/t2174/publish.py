@@ -27,4 +27,3 @@ v=dict(task='T2174',ready=True,status='PASS_SCOPED_EQUIVALENCE_AND_SIX_SWITCH_CO
 for n in ['recipe.json','objects.json','verification.json']:shutil.copy2(O/n,M/n)
 for n,b in banks.items():(M/(n+'.json')).write_text(json.dumps(b,indent=2))
 print(v['status'])
-
