@@ -1,0 +1,10 @@
+{
+  "bank_build_rc": 0,
+  "bank_run_rc": 1,
+  "observed_stderr": "TRAP lift_savedata_hle\nqemu: uncaught target signal 6 (Aborted) - core dumped",
+  "result": "BLOCKED_FIXTURE_DEPENDENCY_NOT_MEMCMP_MISMATCH",
+  "paired_cases_completed": 0,
+  "terminal_hooks": "actual lift_terminal_record.c and sw_trampoline.S; generic unrelated dependencies explicit fixture stubs/traps",
+  "off_reproduction_exact": true,
+  "production_objects_ready": false
+}
