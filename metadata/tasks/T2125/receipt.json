@@ -1,0 +1,23 @@
+{
+  "task": "T2125",
+  "source_commit": "9e6d06d682caf39f6e9493eb8b8f90292055e121",
+  "base": "integration/me1/17feab40",
+  "replaces": "T2124/4a03677b source bundle; not dependent on its history",
+  "checks": "metadata/tasks/T2125/checks.json",
+  "status": "PASS_QUICK_SIMULATION_AND_SWITCH_SYNTAX",
+  "scenarios": 14,
+  "max_simulated_seconds": 0.1011304610001389,
+  "source_files": [
+    "probe/sparse/source/main.c",
+    "renderer/probe/sparse_probe.c",
+    "renderer/probe/test_sparse.c",
+    "scripts/t2124/quick.sh",
+    "scripts/t2125/quick.py",
+    "scripts/t2125/stub/switch.h",
+    "scripts/t2125/test.c"
+  ],
+  "watchdog": "threadCreate/threadStart precede services, SD, console and Vulkan; watchdog executes svcSleepThread(45s), svcExitProcess only. Never disarmed; covers cleanup/stdio and final process exit.",
+  "bootstrap_failure": "ERROR stage=watchdog_bootstrap via debug syscall then immediate process exit; bootstrap itself is the unavoidable pre-watchdog operation",
+  "init_failures": "ERROR stage=... via svcOutputDebugString before SD; normal records in unique sdmc:/me1/probes/t2125-<tick>.log afterwards",
+  "limits": "100ms host timeout substitutes for45s syscall; physical console duration not measured. No NRO/FTP or game. No cleanup or SD writes on watchdog path."
+}

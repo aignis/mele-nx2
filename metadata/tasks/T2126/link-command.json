@@ -1,0 +1,19 @@
+[
+  "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-g++",
+  "-specs=/opt/devkitpro/libounce/switch.specs",
+  "-g",
+  "-mcpu=cortex-a78c+crypto",
+  "-mtp=soft",
+  "-fPIE",
+  "-Wl,--gc-sections",
+  "-Wl,-Map=/mnt/v/masseffect/build/t2126/sparse-probe.map",
+  "/mnt/v/masseffect/me1-sw2/out/t2126-sparse-object/main.o",
+  "-L/opt/devkitpro/portlibs/switch2/lib",
+  "-L/opt/devkitpro/portlibs/switch/lib",
+  "-L/opt/devkitpro/libounce/lib",
+  "-lvulkan",
+  "-lkaihen",
+  "-lnx",
+  "-o",
+  "/mnt/v/masseffect/build/t2126/sparse-probe.elf"
+]

@@ -1,0 +1,27 @@
+{
+  "elf": "/mnt/v/masseffect/me1-sw2/out/t2128-sparse/sparse-probe.elf",
+  "prohibited": [],
+  "observed_sme_sve": [
+    [
+      "execute_stack_op",
+      "49f904: 04e0e3e0     \tcntd\tx0"
+    ],
+    [
+      "execute_stack_op",
+      "49f910: 04e0e3e0     \tcntd\tx0"
+    ],
+    [
+      "uw_update_context_1",
+      "49fdb8: 04e0e3e0     \tcntd\tx0"
+    ],
+    [
+      "uw_update_context_1",
+      "49fe1c: 04e0e3e0     \tcntd\tx0"
+    ],
+    [
+      "uw_update_context",
+      "49ff40: 04e0e3e0     \tcntd\tx0"
+    ]
+  ],
+  "note": "Compare guarded libgcc and unwinder cntd instructions against accepted 08; five unwinder cntd have no proven guard."
+}
