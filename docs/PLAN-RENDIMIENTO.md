@@ -71,7 +71,7 @@ Ningún criterio técnico de las fases está todavía acreditado. Preparar cambi
 | F0 ? Base del 133 | Conseguido, E2 (T1975); comparaci?n de objetos, sin NRO | Rama integration/me1, entrega/1975-f0 | out/t1975-f0/receipt.json y final-unit-results.json: 253 unidades; 152 SHA256 ?ntegros iguales y 101 solo DWARF (objcopy --strip-debug id?ntico); 41 recetas glslang restauradas desde DWARF133 y verificadas; cero diferencias funcionales pendientes. Corpus464 fuera de alcance F0. |
 | 1.1 — Cuota I02 | Pendiente | — | Pendiente. |
 | 1.2 — Corpus sin profiler | En preparación, E3 (T1967) | — | Pendiente: cero llamadas bl pf_bridge en el ELF. |
-| 1.3 — Resolución HLE y locks | Pendiente de E1 tras Thor | — | Pendiente. |
+| 1.3 — Resolución HLE y locks | Implementada; contratos comprobados T1987; arranque de fase pendiente | a54fdeec | out/t1987-hle-routing/receipt.json y compose-recipe.json; scripts/t1987/verify.py: cinco objetos y 58 entradas fuente/cabecera Git verificadas. QEMU base/candidato: 27.200 contratos por variante, ocho hilos, digests iguales; strlen pasa de 3 locks/1 broadcast a 0/0; consulta equeue 1 lock propio/0 broadcasts. Aliases, colisiones, callbacks, espera/borrado, fallback heap debil y mutante comprobados; savedata real ASan/UBSan write/read/errors. Riesgo: TLS +98.304 bytes por hilo nativo; sustituir los cinco objetos juntos; sin NRO ni arranque fisico. |
 | 1.4 — Terminal y contadores | Pendiente de E1 tras Thor | — | Pendiente. |
 | 1.5 — Fast path y libc | Pendiente | — | Pendiente. |
 | 2.1 — Diagnóstico por objeto | Después de 1.2, E3 | — | Pendiente. |
