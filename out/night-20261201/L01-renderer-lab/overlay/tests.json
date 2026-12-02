@@ -12,7 +12,6 @@
         "-fno-omit-frame-pointer",
         "-I/mnt/v/masseffect/me1-sw2/out/night-20261201/L01-renderer-lab/overlay",
         "/mnt/v/masseffect/me1-sw2/out/night-20261201/L01-renderer-lab/overlay/test_overlay.c",
-        "/mnt/v/masseffect/me1-sw2/out/night-20261201/L01-renderer-lab/overlay/renderer_overlay.c",
         "/mnt/v/masseffect/me1-sw2/out/night-20261201/L01-renderer-lab/overlay/lift_overlay.c",
         "-o",
         "/tmp/me1-build/t1772/test_overlay"
@@ -23,8 +22,7 @@
       "stderr": "",
       "sources": {
         "test_overlay.c": "e7d88a38ac0fe038921e7134d2b7c37056324eedf81d3a91e5a3b0d3ca6e642a",
-        "renderer_overlay.c": "dc0ea58b05b78ff42baba98aaa074ee6261ab7481765381637c634b88abe91fd",
-        "lift_overlay.c": "6f83548cfec8759912becdb29dac330dfb26bf8ee3f61fd1f3693e20d28670a0"
+        "lift_overlay.c": "b4a1e2604f8fa9ce546869607cd6a20d007eede3559a2ad947b1ec298b6945a3"
       }
     },
     {

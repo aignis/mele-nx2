@@ -346,7 +346,7 @@ void lift_overlay_get_hud_lines(char *dst,size_t n) {
      case 2: snprintf(row,128,"Limite FPS < %u >",fps); break;
      case 3: snprintf(row,128,"Marcar tramo [A]"); break;
      case 5: snprintf(row,128,"Por defecto [A]"); break;
-     case 6: snprintf(row,128,"Laboratorio T351 [A/<>] SOLO DIAGNOSTICO"); break;
+     case 6: snprintf(row,128,"Laboratorio Blackbox [A/<>] captura bit2"); break;
      default: snprintf(row,128,"Avanzado >"); break;
     }
    } else {
