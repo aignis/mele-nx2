@@ -15,7 +15,9 @@ consumers=json.loads(subprocess.check_output(['wsl','-d','Ubuntu','--','python3'
 for u in recipe['units']:
     if u['unit'] not in consumers:continue
     u=json.loads(json.dumps(u).replace('/out/t2149-5219-walk','/out/t2162-mapped-ranges').replace('/tmp/me1-build/t2149','/tmp/me1-build/t2162'))
-    u['command'][1:1]=includes;units.append(u)
+    u['command'][1:1]=includes
+    u['command']=[new+'/renderer/base133/layers/02/t8_guest_memory.h' if a=='/home/icasula/e2-t72-all-in-one/out/t72/library/tree/t8_guest_memory.h' else a for a in u['command']]
+    units.append(u)
 assert len(units)==len(consumers)==4
 recipe.update(task='T2162',base_commit=subprocess.check_output(['git','rev-parse','729a4a71'],text=True).strip(),source_commit=commit,units=units,consumer_depfiles=consumers)
 (O/'recipe.json').write_text(json.dumps(recipe,indent=2));print(commit)
