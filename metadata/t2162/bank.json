@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "queries": 19200,
+  "literal_methods": true,
+  "boost_icl": true,
+  "sanitizers": [
+    "ASan",
+    "UBSan"
+  ],
+  "cases": [
+    "empty set",
+    "gaps",
+    "boundaries",
+    "clipped intervals",
+    "merged intervals",
+    "high addresses",
+    "callback order",
+    "lock lifetime",
+    "unchanged set"
+  ],
+  "zero_size_excluded": false
+}
