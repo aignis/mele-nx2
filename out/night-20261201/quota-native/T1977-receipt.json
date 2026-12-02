@@ -1,0 +1,99 @@
+{
+  "task": "T1977",
+  "milestone": "#95 1.1 native quota bypass",
+  "status": "OBJECT_READY_BANK_PASS_COMPOSITION_PENDING_F0",
+  "branch": "entrega/1977-cuota-nativa",
+  "branch_base_commit": "81575e604c40558178c1f7ef52dd61b8a2e51861",
+  "branch_commit_before_receipt": "b12e16e077a33444f4525716d3df3e82d58ef92f",
+  "recipe_source_commit": "d7d8a0022c69d6af6fa5f870aece67818fa925f2",
+  "recipe_files": {
+    "produce.py_sha256": "60e050a0c972b53193e096fc02f41d6790e962d5169eaf657f71a504c5a1a1bc",
+    "guest_context_asm.h_sha256": "ac0861b220f1fcf1d4c60c723ed8ce542c6c8ce582270d97baaab073c3d103b4"
+  },
+  "effective_133": {
+    "asm_path": "out/night-20261201/indirect-counter/bare_dispatch_guest.S",
+    "asm_sha256": "e9d11ce2e4e5afea0ff4834f959768d849be1acc4ffcf75fac51c82d4555ad99",
+    "object_path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/bare_dispatch_guest.o",
+    "object_sha256": "d0db8daf78896c1bf47905df01729c34ddcc065eb564e8bf4154666dc7caac0f",
+    "allocated_sections": {
+      "effective_133": {
+        ".text": {
+          "type": "PROGBITS",
+          "bytes": 1168,
+          "flags": "AX"
+        },
+        ".data": {
+          "type": "PROGBITS",
+          "bytes": 0,
+          "flags": "WA"
+        },
+        ".bss": {
+          "type": "NOBITS",
+          "bytes": 131072,
+          "flags": "WA"
+        }
+      },
+      "T1977": {
+        ".text": {
+          "type": "PROGBITS",
+          "bytes": 1208,
+          "flags": "AX"
+        },
+        ".data": {
+          "type": "PROGBITS",
+          "bytes": 0,
+          "flags": "WA"
+        },
+        ".bss": {
+          "type": "NOBITS",
+          "bytes": 131072,
+          "flags": "WA"
+        }
+      }
+    }
+  },
+  "delta": {
+    "generated_asm_path": "out/night-20261201/quota-native/bare_dispatch_guest.S",
+    "generated_asm_sha256": "3d9f73e4d6d2ca0084198bf2f4fa36209811a22b1cda2fa83b940ce826bfa114",
+    "parent_source_sha256": "e9d11ce2e4e5afea0ff4834f959768d849be1acc4ffcf75fac51c82d4555ad99",
+    "inverse_exact": true,
+    "all_barriers_preserved": true,
+    "gates_preserved": true,
+    "cooperative_block_unchanged": true,
+    "scope": "CACHE_FAST native-mode quota bypass and TLS symbol declarations only"
+  },
+  "object": {
+    "path": "out/night-20261201/quota-native/t1977-bare_dispatch_guest.o",
+    "sha256": "e56f426cae6bdfe0d23b2b258cdf50d13ac254fc4bf38b1f873a7069993bf504",
+    "bytes": 4848,
+    "compile_receipt_path": "out/night-20261201/quota-native/t1977-bare_dispatch_guest.o.receipt.json",
+    "compile_receipt_sha256": "6baed9fc3c86eb8ef47cb4236faf7e210e48a54db79d9f4b79e8eda52bdda8b2",
+    "compile_receipt_digest": "ee25dd09af1b7806ab1b3b3abd57ac5e32eff9ae0b6da2cdc1a404f145b0ac0a"
+  },
+  "bank": {
+    "command": "python3 out/night-20261201/quota-native/bank.py",
+    "log_path": "out/night-20261201/quota-native/t1977-bank.log",
+    "log_sha256": "150dae13829cf9d4a5b3f34929c8e4c166f16a8fde6c60205218339cb4c5968b",
+    "status": "PASS",
+    "checks": [
+      "principal quota boundary including 4096 plus 65537 lookup cadence",
+      "workers 0 and 1 bind/complete on two OS threads with isolated TLS",
+      "cooperative real yield and guard cases no-start/HLE/no-runnable/disabled",
+      "diagnostic fallback gates fast_diag_block and sample"
+    ],
+    "log_tail": [
+      "LIFT_NATIVE_PROGRESS slot=-1 generation=0 events=1 event=hle",
+      "LIFT_NATIVE_PROGRESS slot=-1 generation=0 events=1 event=hle",
+      "LIFT_NATIVE_PROGRESS slot=1 generation=0 events=1 event=hle",
+      "LIFT_NATIVE_PROGRESS slot=0 generation=0 events=1 event=hle",
+      "LIFT_NATIVE_PROGRESS slot=0 generation=0 events=10 event=done",
+      "LIFT_NATIVE_PROGRESS slot=1 generation=0 events=10 event=done",
+      ""
+    ]
+  },
+  "composition": {
+    "F0_waited": false,
+    "final_elf_nro_and_phase_gates": "pending composition from F0"
+  },
+  "activators_options_caches_modified": false
+}
