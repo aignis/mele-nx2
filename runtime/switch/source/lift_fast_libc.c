@@ -1,4 +1,5 @@
 /* SPDX-License-Identifier: GPL-3.0-or-later */
+#define _POSIX_C_SOURCE 200809L
 #include <stdint.h>
 #include <stddef.h>
 #include <string.h>
@@ -69,13 +70,15 @@ uint64_t lift_fast_timecounter(uint8_t *g,uint64_t a,uint64_t b,uint64_t c) {
 uint64_t lift_fast_memcmp(uint8_t *g,uint64_t a,uint64_t b,uint64_t n) {
     TIER2_COUNT(4);
     if (!fast_gok(a,n) || !fast_gok(b,n)) return 0;
+    if (memcmp(g+a,g+b,(size_t)n)==0) return 0;
     for (uint64_t i=0;i<n;i++) if (g[a+i]!=g[b+i]) return (uint64_t)((int)g[a+i]-(int)g[b+i]);
     return 0;
 }
 uint64_t lift_fast_strlen(uint8_t *g,uint64_t a,uint64_t b,uint64_t c) {
     (void)b;(void)c; if (!fast_gok(a,1)) { TIER2_COUNT(5); return 0; }
     uint64_t limit=FAST_GUEST_SIZE-a; if (limit>0x100000) limit=0x100000;
-    for (uint64_t i=0;i<limit;i++) if (!g[a+i]) { TIER2_COUNT(5); return i; }
+    size_t length=strnlen((const char *)(g+a),(size_t)limit);
+    if (length<limit) { TIER2_COUNT(5); return (uint64_t)length; }
     if (limit<0x100000) return UINT64_MAX;
     TIER2_COUNT(5); return limit;
 }
