@@ -1,0 +1,1 @@
+﻿{"task":"T1810","interface":"immutable-fastpath-on-quota-compose-v1","objects_ready":false,"status":"PREPARING","parent":"out/night-20261201/I02-quota-native/verification.json","replace_only":["bare_dispatch_guest.o","dispatch_gen.o"],"link":false,"ftp":false}

@@ -1,0 +1,13 @@
+{
+  "reverse_exact_I02": true,
+  "only_reader_rejections": 4,
+  "macro_sha256": "f26159d97f3e46c9fc96d6516dae6d8ea7d3d81a7986c09e3c74b98fdc40d086",
+  "quota_TLS_gates_barriers_intact": true,
+  "inputs": {
+    "out/night-20261201/quota-native/bare_dispatch_guest.S": "3d9f73e4d6d2ca0084198bf2f4fa36209811a22b1cda2fa83b940ce826bfa114",
+    "out/night-20261201/immutable-fastpath/probe.inc": "f26159d97f3e46c9fc96d6516dae6d8ea7d3d81a7986c09e3c74b98fdc40d086",
+    "out/night-20261201/immutable-fastpath/dispatch_gen.c": "de3b6355e393d5aba23ecb9a2905f3a1c0187467abf3ced4cf3701a9c4d69af7",
+    "out/night-20261201/quota-native/candidate.c": "4c3bca42bbce7281dbe065668124910cf06afccd490d1122a540029cf7997b43",
+    "out/night-20261201/quota-native/production-source/lift_threads.c": "76b4736e50aa9710a8c616b349476546edd6d951db2505d5cc973a87f6ea721e"
+  }
+}
