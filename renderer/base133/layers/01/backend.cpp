@@ -742,12 +742,14 @@ extern "C" void t497_cp_counters(uint64_t* dst, size_t count) {
 
 // Versioned pull ABI: no reset while producers are live, no allocation or IO.
 extern "C" uint64_t t2217_trace_status(uint64_t* out,uint64_t count){
- if(!out || count<7)return 0;
- out[0]=1;out[1]=T2217_TRACE;out[2]=sizeof(T2217::Event);out[3]=T2217::Capacity;
- out[4]=T2217::Attempts();out[5]=T2217::Lost();out[6]=T2217::Armed();return 7;
+ if(!out || count<11)return 0;
+ out[0]=2;out[1]=T2217_TRACE;out[2]=sizeof(T2217::Event);out[3]=T2217::Capacity;
+ out[4]=T2217::Attempts();out[5]=T2217::Lost();out[6]=T2217::Armed();out[7]=T2217::Consumed();out[8]=T2217::Reserved();out[9]=T2217::Inflight();out[10]=T2217::Sealed();return 11;
 }
 extern "C" int t2217_trace_read(uint64_t index,T2217::Event* out){
  return out && T2217::Read(index,*out);
 }
 
 extern "C" int t2217_trace_arm(){return T2217::Arm();}
+
+extern "C" void t2217_trace_stop(){T2217::Stop();}
