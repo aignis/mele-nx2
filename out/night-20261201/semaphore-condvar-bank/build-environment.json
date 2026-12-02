@@ -1,0 +1,24 @@
+{
+  "utc": "2026-12-02T05:27:07.023112+00:00",
+  "free_bytes": {
+    "/mnt/c": 285870747648,
+    "/mnt/v": 323736305664,
+    "/": 804723949568
+  },
+  "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "artifacts": "/tmp/me1-build/t1876-semaphore-bank",
+  "source_sha256": {
+    "generate.py": "6439b80ffa7d4c7ded211be189c2b3490b3fbc4a8fba2d3dbe51d153318c6d78",
+    "provider.h": "77dd0fe7708d7a24d76f63d4d085e70b7b206187a8c7cc60a53dd77098569095",
+    "bank.c": "04a41359d0851c6acc28527ad8edaa393a53a8ae054d591352e46b941ad82a7a",
+    "baseline.inc": "abf91447a132cd820b1f6cd09b6a6a38bc0f2737ca9aacd00dd8291f3b84d326",
+    "candidate.inc": "4d6fe98969e6dc507dc95493132bdbff752156e8e74b34cf870b0e7a7ed336a9",
+    "run.py": "149078b5e4477662e35b5d4c8adcb8bc111701b56a6c943462f85d8602e03459",
+    "mutants.py": "42ed85e9df0ebf18a8d548c1c98905b0bd28420e647470aed380f91715c738a2",
+    "mutant-wake-one.inc": "cff0b31f5182bf8437469a4eb6f4def9acc7ba4346fbac289e93002b9d477577",
+    "mutant-priority-reversed.inc": "28bcfe8dda957ad8a83aa2ecd7ea83b18c817fe791e6eeff52f03db86ebd176f",
+    "mutant-stop-at-large-head.inc": "99642e9f225ca98fcb775415ec802339463e40e7226e8e36c20ba709123a9283",
+    "mutant-reinitialize-on-reuse.inc": "8debc76dc72001b1f131d3c1740fe86ee5850ffc3f517fc1a6c0cc2cbc2720a9",
+    "mutant-missing-predicate-loop.inc": "4d64fb6f7deb6db17a3e51d2c66c92ef2a4e3bf68b358976be5888ac1fb954f7"
+  }
+}

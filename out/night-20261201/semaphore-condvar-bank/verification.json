@@ -1,0 +1,447 @@
+{
+  "task": "T1876",
+  "utc": "2026-12-02T05:28:26.657036+00:00",
+  "status": "PASS_HOST_BANK_ONLY",
+  "production_authorized": false,
+  "global_pass": false,
+  "parent_contract": {
+    "path": "out/night-20261201/semaphore-condvar-contract.json",
+    "sha256": "d3a922ea5aee84e77182e249fefbfa7c43c80ca1e18831245a6a9e94fcc2ed26"
+  },
+  "source_binding": {
+    "source_sha256": "a1563c394545a3e59ca41f9f6797c4bf2993b7e290d30a9c6092085419e4e340",
+    "source_commit": "dcbcc1bc2db2b521dc1c2a4ceeef293b4e28e707",
+    "extraction": "#define SEMA_MAX through before Generic read-loop comment",
+    "shared_adaptations": [
+      "bank_enqueue observer after sema_add_waiter",
+      "bank_grant observer after OK store"
+    ],
+    "delta": [
+      "sema_wake_all takes id and selects stable bank_conditions[id]/bank_ready[id]",
+      "wait selects same per-id stable condition"
+    ],
+    "unchanged": "global sema_lock; static slots1..511; count/queue/result/deadline/ID reuse bodies",
+    "provider": "provider.h pthread mutex/monotonic pthread cond, instrumentation, explicit delayed reacquire gate; no guest scheduler emulation",
+    "scope": "host source-level bank; inherited source-object provenance remains partial"
+  },
+  "delta": "Only condition selection: stable separate LiftCond[512]/ready[512], lazy init once while existing sema_lock held; broadcast within object. Global mutex, table, IDs, capacity, grant/result/deadline logic unchanged. No registry partition or waiter event.",
+  "lifetime": {
+    "storage": "Arrays static for process lifetime, outside g_semas; no cond destroy/reset on create/delete/reuse. Old and new waiters at same ID share stable condition and global mutex. Old terminal local result remains authoritative; old resolved node detached before slot becomes free. New broadcasts can spuriously wake old waiter; predicate loop and local result handle it.",
+    "tests": "Delayed return after Delete(EACCES) and after prior Signal(OK), then Delete/recreate exact same integer ID, fresh waiter need2 and signal2, fresh return before releasing old waiter. Native condition initialization guard asserts never initialized twice. Full511 capacity fill/exhaust/delete exercised with unchanged IDs.",
+    "provider_gate": "Host adapter releases reacquired mutex and parks old waiter before returning from condition provider, then reacquires before source continuation. Models delayed native reacquisition with an explicit extra lock window; does not certify libnx scheduler.",
+    "not_changed": "Stale external ID may still name replacement object; inherited ABI unchanged. No dynamic storage, refcount or condition reinitialization required for this first delta."
+  },
+  "providers": {
+    "synchronization": "Real pthread mutex/condition, CLOCK_MONOTONIC attr; pthread_cond_wait for infinite and pthread_cond_timedwait for finite. Same global mutex binds all conditions.",
+    "thread_context": "TLS current slot/preemptive/audio counters; fixed functional g_threads priorities and real thread_lock snapshot. me1_yield uses sched_yield; guest fibers not emulated.",
+    "observability": "Observer hooks after enqueue and successful grant record identities without changing policy, under source global mutex. thread_event is explicit no-op, diagnostic WG disabled; rank/service-owner bookkeeping not emulated.",
+    "clock": "Native monotonic tests plus explicit TLS scripted clock: each synthetic wait advances2ms and optional actual signal/cancel callback runs with domain lock dropped/reacquired. No native sleep timing claim for scripted cases.",
+    "extraction": "Unchanged source bodies extracted from hash-pinned lift_threads.c; includes all semaphore API functions and priority snapshot; no rewrite into independent behavioral model."
+  },
+  "comparisons": {
+    "semantic_digest": "76de27cc6e0f53b8",
+    "compared": "Grant trace order, all sequential waiter results, remaining tokens, deterministic native scenario results and scripted timeout/writeback results. Hash over outcomes, not host return order; same digest six runs.",
+    "oracle_cases": 4320,
+    "oracle": "2 FIFO policies x8 priority tuples x27 need tuples x10 signal counts; stable independent order oracle, skip unsatisfiable head, token conservation, cancel pending count/reset, delete. Immediate bypass behavior inherited.",
+    "native_stress": "80 rounds x8 objects/threads: mixed need1..3, injected spurious broadcasts, signal/cancel/delete terminal cases with explicit queue-enrollment barriers; no return order compared.",
+    "races": "100 native signal/timeout/cancel/delete races per binary: either legal lock-serialized terminal result accepted; signal outcome matched token balance. Race outcomes intentionally excluded from exact digest because schedules differ.",
+    "deadlines": "Native20ms expiry and elapsed lower bound, zero/poll, immediate remaining unchanged, cooperative timeout argument unchanged; scripted5ms timeout after6ms, success at4ms remaining1ms, cancel at4ms remaining0, grant at6ms with timeout5ms returningOK/clamp0; UINT32_MAX immediate success; UINT64_MAX saturating deadline/infinite condition wait exercised.",
+    "priority_limit": "Enqueue algorithm/order exhaustively exercised over bounded tuples; no concurrent Setprio/resort test, no scheduler priority guarantee.",
+    "progress": "Mixed need2 then need1, signal1 must complete granted waiter within1s while larger request stays pending; cancel/delete wake all affected pending waiters."
+  },
+  "runs": [
+    {
+      "mode": "baseline",
+      "sanitizer": "plain",
+      "compile_command": [
+        "gcc",
+        "-std=c11",
+        "-O1",
+        "-g",
+        "-pthread",
+        "-fno-omit-frame-pointer",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/semaphore-condvar-bank/bank.c",
+        "-o",
+        "/tmp/me1-build/t1876-semaphore-bank/baseline-plain"
+      ],
+      "compile_exit": 0,
+      "exit": 0,
+      "seconds": 0.5369325869978638,
+      "result": {
+        "isolated_target_wake_requests": 8,
+        "status": "PASS",
+        "semantic_digest": "76de27cc6e0f53b8",
+        "checks": 79658,
+        "notifications": 2570,
+        "synthetic_sleepers_notified": 12101,
+        "native_wait_returns": 851
+      }
+    },
+    {
+      "mode": "candidate",
+      "sanitizer": "plain",
+      "compile_command": [
+        "gcc",
+        "-std=c11",
+        "-O1",
+        "-g",
+        "-pthread",
+        "-fno-omit-frame-pointer",
+        "-DPER_OBJECT",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/semaphore-condvar-bank/bank.c",
+        "-o",
+        "/tmp/me1-build/t1876-semaphore-bank/candidate-plain"
+      ],
+      "compile_exit": 0,
+      "exit": 0,
+      "seconds": 0.5508154519993695,
+      "result": {
+        "isolated_target_wake_requests": 1,
+        "status": "PASS",
+        "semantic_digest": "76de27cc6e0f53b8",
+        "checks": 79138,
+        "notifications": 2067,
+        "synthetic_sleepers_notified": 1515,
+        "native_wait_returns": 1292
+      }
+    },
+    {
+      "mode": "baseline",
+      "sanitizer": "asan-ubsan",
+      "compile_command": [
+        "gcc",
+        "-std=c11",
+        "-O1",
+        "-g",
+        "-pthread",
+        "-fno-omit-frame-pointer",
+        "-fsanitize=address,undefined",
+        "-fno-pie",
+        "-no-pie",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/semaphore-condvar-bank/bank.c",
+        "-o",
+        "/tmp/me1-build/t1876-semaphore-bank/baseline-asan-ubsan"
+      ],
+      "compile_exit": 0,
+      "exit": 0,
+      "seconds": 1.1778708389974781,
+      "result": {
+        "isolated_target_wake_requests": 8,
+        "status": "PASS",
+        "semantic_digest": "76de27cc6e0f53b8",
+        "checks": 453860,
+        "notifications": 2572,
+        "synthetic_sleepers_notified": 12017,
+        "native_wait_returns": 849
+      }
+    },
+    {
+      "mode": "candidate",
+      "sanitizer": "asan-ubsan",
+      "compile_command": [
+        "gcc",
+        "-std=c11",
+        "-O1",
+        "-g",
+        "-pthread",
+        "-fno-omit-frame-pointer",
+        "-DPER_OBJECT",
+        "-fsanitize=address,undefined",
+        "-fno-pie",
+        "-no-pie",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/semaphore-condvar-bank/bank.c",
+        "-o",
+        "/tmp/me1-build/t1876-semaphore-bank/candidate-asan-ubsan"
+      ],
+      "compile_exit": 0,
+      "exit": 0,
+      "seconds": 1.1608321530002286,
+      "result": {
+        "isolated_target_wake_requests": 1,
+        "status": "PASS",
+        "semantic_digest": "76de27cc6e0f53b8",
+        "checks": 373017,
+        "notifications": 2067,
+        "synthetic_sleepers_notified": 1515,
+        "native_wait_returns": 1294
+      }
+    },
+    {
+      "mode": "baseline",
+      "sanitizer": "tsan",
+      "compile_command": [
+        "gcc",
+        "-std=c11",
+        "-O1",
+        "-g",
+        "-pthread",
+        "-fno-omit-frame-pointer",
+        "-fsanitize=thread",
+        "-fno-pie",
+        "-no-pie",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/semaphore-condvar-bank/bank.c",
+        "-o",
+        "/tmp/me1-build/t1876-semaphore-bank/baseline-tsan"
+      ],
+      "compile_exit": 0,
+      "exit": 0,
+      "seconds": 0.7293155750012374,
+      "result": {
+        "isolated_target_wake_requests": 8,
+        "status": "PASS",
+        "semantic_digest": "76de27cc6e0f53b8",
+        "checks": 61252,
+        "notifications": 2620,
+        "synthetic_sleepers_notified": 11042,
+        "native_wait_returns": 1429
+      }
+    },
+    {
+      "mode": "candidate",
+      "sanitizer": "tsan",
+      "compile_command": [
+        "gcc",
+        "-std=c11",
+        "-O1",
+        "-g",
+        "-pthread",
+        "-fno-omit-frame-pointer",
+        "-DPER_OBJECT",
+        "-fsanitize=thread",
+        "-fno-pie",
+        "-no-pie",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/semaphore-condvar-bank/bank.c",
+        "-o",
+        "/tmp/me1-build/t1876-semaphore-bank/candidate-tsan"
+      ],
+      "compile_exit": 0,
+      "exit": 0,
+      "seconds": 0.713200729995151,
+      "result": {
+        "isolated_target_wake_requests": 1,
+        "status": "PASS",
+        "semantic_digest": "76de27cc6e0f53b8",
+        "checks": 61263,
+        "notifications": 2117,
+        "synthetic_sleepers_notified": 1582,
+        "native_wait_returns": 1336
+      }
+    }
+  ],
+  "mutants": [
+    {
+      "mutant": "wake-one",
+      "compile_exit": 0,
+      "exit": -6,
+      "killed_by_assertion": true,
+      "timeout": false
+    },
+    {
+      "mutant": "priority-reversed",
+      "compile_exit": 0,
+      "exit": -6,
+      "killed_by_assertion": true,
+      "timeout": false
+    },
+    {
+      "mutant": "stop-at-large-head",
+      "compile_exit": 0,
+      "exit": -6,
+      "killed_by_assertion": true,
+      "timeout": false
+    },
+    {
+      "mutant": "reinitialize-on-reuse",
+      "compile_exit": 0,
+      "exit": -6,
+      "killed_by_assertion": true,
+      "timeout": false
+    },
+    {
+      "mutant": "missing-predicate-loop",
+      "compile_exit": 0,
+      "exit": -6,
+      "killed_by_assertion": true,
+      "timeout": false
+    },
+    {
+      "mutant": "timeout-writeback-wrong",
+      "compile_exit": 0,
+      "exit": -6,
+      "killed_by_assertion": true,
+      "timeout": false
+    }
+  ],
+  "mutant_notes": "All six final mutants compiled then terminated by an assertion (SIGABRT), none counted as killed by compiler failure or external timeout. Initial missing-predicate mutant did not compile because break escaped loop; corrected to one-iteration loop and rerun.",
+  "synthetic_work": {
+    "isolated": "Eight semaphores with one native waiter each; no spurious injection in this subtest; signal one semaphore. Provider sums sleepers eligible for requested notification under global lock: control8, candidate1, asserted in all sanitizer modes.",
+    "interpretation": "Notification scope/host synthetic work only. Total native wake returns vary with scheduler and can increase; not treated as speedup, contention or console evidence. No wall-time performance comparison.",
+    "duplicate_delete": "Duplicate broadcasts of Delete intentionally retained within target object; no optional cleanup included."
+  },
+  "reproduction": {
+    "generate": "python3 generate.py",
+    "tests": "python3 run.py",
+    "mutants": "python3 mutants.py",
+    "finalize": "python3 finalize.py",
+    "outputs": "Temporary host executables /tmp/me1-build/t1876-semaphore-bank; no binaries in Git; source/log/JSON evidence under out/night-20261201/semaphore-condvar-bank",
+    "resources": "C,V,WSL free each above40GiB before compilation; final compiler/environment record in build-environment.json; commands and compile/run exits in runs.json"
+  },
+  "limits": [
+    "Host source-level contract bank, not effective Switch-object equivalence or complete inherited compile provenance",
+    "No Switch compilation, NRO, FTP, production source edit, physical contention measurement or performance claim",
+    "Pthread sanitizers do not prove libnx memory/scheduling behavior; finite stress is not exhaustive concurrent proof",
+    "Clock provider and delayed-return gate are explicit functional adapters; scheduler, service-owner/rank assertions and WG consumers require separate integration review",
+    "Observer identity mapping bounded64 nodes; test resets only between joined scenarios; not a production tracing facility",
+    "40GiB checked before compiles; original source unchanged and generator hashes checked, host build hashes recorded after run rather than full production provenance manifest"
+  ],
+  "files": {
+    "generate.py": {
+      "sha256": "6439b80ffa7d4c7ded211be189c2b3490b3fbc4a8fba2d3dbe51d153318c6d78",
+      "bytes": 2033
+    },
+    "provider.h": {
+      "sha256": "77dd0fe7708d7a24d76f63d4d085e70b7b206187a8c7cc60a53dd77098569095",
+      "bytes": 3792
+    },
+    "bank.c": {
+      "sha256": "04a41359d0851c6acc28527ad8edaa393a53a8ae054d591352e46b941ad82a7a",
+      "bytes": 8909
+    },
+    "baseline.inc": {
+      "sha256": "abf91447a132cd820b1f6cd09b6a6a38bc0f2737ca9aacd00dd8291f3b84d326",
+      "bytes": 7692
+    },
+    "candidate.inc": {
+      "sha256": "4d6fe98969e6dc507dc95493132bdbff752156e8e74b34cf870b0e7a7ed336a9",
+      "bytes": 7712
+    },
+    "generation.json": {
+      "sha256": "6f1148a31f455028c25da26d60702eb064dfe4bf5d5d2c464364567891d5d757",
+      "bytes": 851
+    },
+    "run.py": {
+      "sha256": "149078b5e4477662e35b5d4c8adcb8bc111701b56a6c943462f85d8602e03459",
+      "bytes": 1927
+    },
+    "baseline-plain.compile.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "baseline-plain.run.log": {
+      "sha256": "a3011e303017d67a694e5a90226448fa4b629e5d75759b26c3762d9e6a274299",
+      "bytes": 187
+    },
+    "runs.json": {
+      "sha256": "723f406c7fa0e29d5d2808c48175cd615eafbb2b3609d4bc236178af30a5a071",
+      "bytes": 4490
+    },
+    "candidate-plain.compile.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "candidate-plain.run.log": {
+      "sha256": "f300dd4b662e633f1149442b3edc892a970d5f51911fc492711b09642982fc56",
+      "bytes": 187
+    },
+    "baseline-asan-ubsan.compile.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "baseline-asan-ubsan.run.log": {
+      "sha256": "9ef7b08013b259fee6161e8221fbaae4d9f7b75632fb8c8b937e59a8e6892eec",
+      "bytes": 188
+    },
+    "candidate-asan-ubsan.compile.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "candidate-asan-ubsan.run.log": {
+      "sha256": "51758ef2b88ad3297ef360d874570d8500872975ae92a6f71cbb48e2bec7cc37",
+      "bytes": 188
+    },
+    "baseline-tsan.compile.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "baseline-tsan.run.log": {
+      "sha256": "d3682ce25cac1105ee095921d103b8d70a9d95fc356dfc7d2baa249b63ec92f9",
+      "bytes": 188
+    },
+    "candidate-tsan.compile.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "candidate-tsan.run.log": {
+      "sha256": "6c0e10fd9fa2e2938e0142d122747791ed52935de841c182d5e37c63ae2f883f",
+      "bytes": 187
+    },
+    "build-environment.json": {
+      "sha256": "b07ab13cba89598e16eff5dc0f0f784c84f1b70a0f6f73b6b1673e43ddabcbcf",
+      "bytes": 1409
+    },
+    "mutants.py": {
+      "sha256": "42ed85e9df0ebf18a8d548c1c98905b0bd28420e647470aed380f91715c738a2",
+      "bytes": 1522
+    },
+    "mutant-wake-one.inc": {
+      "sha256": "cff0b31f5182bf8437469a4eb6f4def9acc7ba4346fbac289e93002b9d477577",
+      "bytes": 7573
+    },
+    "mutant-wake-one.log": {
+      "sha256": "4d59df5fd3c7e0baa418ddc26669e36e454f42c674023918a8e33774ac88cb1c",
+      "bytes": 60
+    },
+    "mutant-priority-reversed.inc": {
+      "sha256": "28bcfe8dda957ad8a83aa2ecd7ea83b18c817fe791e6eeff52f03db86ebd176f",
+      "bytes": 7573
+    },
+    "mutant-priority-reversed.log": {
+      "sha256": "bbd677a6afbd020c6b78295721572e33425cc851404dc007c0c543ffb45566e2",
+      "bytes": 59
+    },
+    "mutant-stop-at-large-head.inc": {
+      "sha256": "99642e9f225ca98fcb775415ec802339463e40e7226e8e36c20ba709123a9283",
+      "bytes": 7559
+    },
+    "mutant-stop-at-large-head.log": {
+      "sha256": "511e905e4a3bc3ce918b8511789fe8c68a25da6d2d8a41b7b9bcf7046e087f25",
+      "bytes": 58
+    },
+    "mutant-reinitialize-on-reuse.inc": {
+      "sha256": "8debc76dc72001b1f131d3c1740fe86ee5850ffc3f517fc1a6c0cc2cbc2720a9",
+      "bytes": 7589
+    },
+    "mutant-reinitialize-on-reuse.log": {
+      "sha256": "aa72e415df395fa6b53d58b0ce3258f6ba3632899d3081bca2d17baf21aa2615",
+      "bytes": 210
+    },
+    "mutant-missing-predicate-loop.inc": {
+      "sha256": "25a356b0d1943de16b666cd8790609e44764fd4b8c1cac8f4ef9fb725f2f753a",
+      "bytes": 7573
+    },
+    "mutants.json": {
+      "sha256": "edb78f20dc0b721d715cb5ea6b8d7334880b9b5936c4928c386b61f1f303f61c",
+      "bytes": 831
+    },
+    "mutant-missing-predicate-loop.log": {
+      "sha256": "ce4ae83d49543dc2e7d74648750bc22ac0b97c3018e382f451d3d1b336768cf6",
+      "bytes": 60
+    },
+    "mutant-timeout-writeback-wrong.inc": {
+      "sha256": "574a68586b60edd252dfea1ab228a547693127849edb51f78b1f98830e51aa56",
+      "bytes": 7559
+    },
+    "mutant-timeout-writeback-wrong.log": {
+      "sha256": "2be96e3d8cea01f3dc624539b7417bc962208ccd7db22819722233f605686c55",
+      "bytes": 60
+    },
+    "finalize.py": {
+      "sha256": "ade3fc3c92a5bffafbfe0354c800b7f97c78fe2edcff36155dbde1a91316f2b9",
+      "bytes": 7493
+    },
+    "publish.py": {
+      "sha256": "fb4b2c83569aa4b356b4995ffbb03d014ce6bfed0d78400b19d6eb0959a638bf",
+      "bytes": 1832
+    }
+  }
+}

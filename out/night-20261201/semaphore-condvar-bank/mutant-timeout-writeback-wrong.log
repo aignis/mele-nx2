@@ -1,0 +1,2 @@
+FAIL check=77610
+timeout: the monitored command dumped core
