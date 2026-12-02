@@ -1,0 +1,1 @@
+{"original_jump_pairs":131072,"PF256_cases":32768,"architectural_reader_checks":1146880,"FP_comparison_cases":128,"carry_mutants_detected":2,"AF_mutants_detected":2,"transient_flag_differences":98356,"active_and_fallback_helper":true,"snapshots":["after_SUBS","after_skipped_range","after_overwrites"]}

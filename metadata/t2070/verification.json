@@ -1,0 +1,162 @@
+{
+  "task": "T2070",
+  "status": "PASS_ISOLATED_RANGE_EQUIVALENCE",
+  "utc": "2026-12-02T15:17:05.974215+00:00",
+  "base_elf_sha256": "1e1423ff8439778ffc352dfd0a40b4fc495974fdfdf2281ceb07837b992e5981",
+  "function": "_fn_0x1520",
+  "range": [
+    "0xae700",
+    "0xae734"
+  ],
+  "continuation_end": "0xae770",
+  "range_sha256": "6de59604da17f649ad12c4291f65dddfa0151abc1447bb50efc7e2d42efe9744",
+  "continuation_sha256": "c881fbf1e81b39e9a1bfc0e26de0e9b01b1766ca27cbcd8a7a0a50aacea729a4",
+  "helper_sha256": "ba1c5d82898fc9362b2586e81c9c191d424f4b05d6a0873dee5aad4b2a9975db",
+  "preserved_words": {
+    "0xae6fc": "63060071",
+    "0xae738": "9402147a"
+  },
+  "isolated_branch": {
+    "address": "0xae700",
+    "target": "0xae734",
+    "original_word": "6410434a",
+    "replacement_word": "0d000014"
+  },
+  "call_relocations": [
+    {
+      "address": "0xae720",
+      "original_word": "0x95f8ad92",
+      "fixture": "BL context_fixture",
+      "reason": "Relocated call to copied helper with explicit TLS source substitutions"
+    },
+    {
+      "address": "0xae75c",
+      "original_word": "0x95f8ad83",
+      "fixture": "BL context_fixture",
+      "reason": "Relocated call to copied helper with explicit TLS source substitutions"
+    },
+    {
+      "address": "0xae720",
+      "original_word": "0x95f8ad92",
+      "fixture": "BL context_fixture",
+      "reason": "Relocated call to copied helper with explicit TLS source substitutions"
+    },
+    {
+      "address": "0xae75c",
+      "original_word": "0x95f8ad83",
+      "fixture": "BL context_fixture",
+      "reason": "Relocated call to copied helper with explicit TLS source substitutions"
+    },
+    {
+      "address": "0xae720",
+      "original_word": "0x95f8ad92",
+      "fixture": "BL context_fixture",
+      "reason": "Relocated call to copied helper with explicit TLS source substitutions"
+    },
+    {
+      "address": "0xae75c",
+      "original_word": "0x95f8ad83",
+      "fixture": "BL context_fixture",
+      "reason": "Relocated call to copied helper with explicit TLS source substitutions"
+    },
+    {
+      "address": "0xae720",
+      "original_word": "0x95f8ad92",
+      "fixture": "BL context_fixture",
+      "reason": "Relocated call to copied helper with explicit TLS source substitutions"
+    },
+    {
+      "address": "0xae75c",
+      "original_word": "0x95f8ad83",
+      "fixture": "BL context_fixture",
+      "reason": "Relocated call to copied helper with explicit TLS source substitutions"
+    },
+    {
+      "address": "0xae720",
+      "original_word": "0x95f8ad92",
+      "fixture": "BL context_fixture",
+      "reason": "Relocated call to copied helper with explicit TLS source substitutions"
+    }
+  ],
+  "helper_fixture": {
+    "original_address": "0x9e03228",
+    "words": 11,
+    "unchanged_words": 9,
+    "substitutions": [
+      {
+        "word": "MRS x16,TPIDRRO_EL0",
+        "replacement": "MOV x16,x27",
+        "offset": 0
+      },
+      {
+        "word": "MRS x16,TPIDRRO_EL0",
+        "replacement": "MOV x16,x27",
+        "offset": 24
+      }
+    ],
+    "purpose": "Supply isolated ThreadVars pointer; actual following loads/adds/CBNZ/RET copied unchanged; both active-context and fallback paths tested"
+  },
+  "compiled_fixture_words": {
+    "branch": "0x1400000d",
+    "SUBS": "0x71000663",
+    "SBCS": "0x7a140294",
+    "verified": true
+  },
+  "results": {
+    "original_jump_pairs": 131072,
+    "PF256_cases": 32768,
+    "architectural_reader_checks": 1146880,
+    "FP_comparison_cases": 128,
+    "carry_mutants_detected": 2,
+    "AF_mutants_detected": 2,
+    "transient_flag_differences": 98356,
+    "active_and_fallback_helper": true,
+    "snapshots": [
+      "after_SUBS",
+      "after_skipped_range",
+      "after_overwrites"
+    ]
+  },
+  "command": [
+    "/usr/bin/aarch64-linux-gnu-gcc",
+    "-static",
+    "-no-pie",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "/mnt/v/masseffect/me1-sw2/out/t2070-pf-range-equivalence/tools/bank.c",
+    "/tmp/me1-build/t2070/fixture.S",
+    "-lm",
+    "-o",
+    "/tmp/me1-build/t2070/bank"
+  ],
+  "toolchain": "aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "qemu": "qemu-aarch64 version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.18)",
+  "candidate_created": false,
+  "selection_authorized": false,
+  "ready": false,
+  "FTP": false,
+  "limits": [
+    "Isolated instruction/continuation equivalence; not dominance or exclusion proof and not site selection authorization.",
+    "Call displacements relocated for fixture; two TPIDRRO reads in copied helper replaced with supplied ThreadVars pointer. Not Horizon TLS execution.",
+    "Observer checks cover architectural JP/JNP/SETP/CMOVP/LAHF/SAHF/PUSHF truth functions, not execution of translated guest reader functions.",
+    "No NRO, check_nro, ISA or THOR-2 verdict. No corpus regeneration or global helper modification."
+  ],
+  "evidence_sha256": {
+    "original-range.bin": "6de59604da17f649ad12c4291f65dddfa0151abc1447bb50efc7e2d42efe9744",
+    "original-continuation.bin": "c881fbf1e81b39e9a1bfc0e26de0e9b01b1766ca27cbcd8a7a0a50aacea729a4",
+    "original-helper.bin": "ba1c5d82898fc9362b2586e81c9c191d424f4b05d6a0873dee5aad4b2a9975db",
+    "fixture.S": "c4e0de1a7fb130818435ea8140046735004d7e0625ce967950ada592e5b056bb",
+    "bank.c": "006d539a1709c96d4adb4b881b3d4f95bdcd9be003830c5d0ccb5275a8a86759",
+    "compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "run.log": "23ceda9a47f2412366c40b66c45bde53792e6a33a2649b0a733fb478042b0bce",
+    "equivalence-bank": "e704086562c75f4196a837bce64407890fad715d3a3bc75cfd4bcc420fcd1539"
+  },
+  "disk": {
+    "utc": "2026-12-02T15:17:49.648024+00:00",
+    "C_free": 248842452992,
+    "V_free": 291224944640,
+    "vhdx_bytes": 230056525824,
+    "wsl_df": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sdc       1007G  208G  749G  22% /"
+  }
+}
