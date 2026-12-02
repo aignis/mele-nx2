@@ -89,6 +89,10 @@ public:
 
     template <typename Func>
     void ForEachMappedRangeInRange(VAddr addr, u64 size, Func&& func) {
+        // Preserve empty-query behavior: Boost ICL equal_range requires a nonempty interval.
+        if (size == 0) {
+            return;
+        }
         const auto range = decltype(mapped_ranges)::interval_type::right_open(addr, addr + size);
         Common::RecursiveSharedLock lock{mapped_ranges_mutex};
         const auto [begin, end] = mapped_ranges.equal_range(range);
