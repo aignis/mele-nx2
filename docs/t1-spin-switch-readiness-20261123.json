@@ -1,0 +1,46 @@
+{
+  "objects": 466,
+  "corpus_counts": {
+    "instructions": 40674692
+  },
+  "stub_counts": {
+    "instructions": 71
+  },
+  "helper_counts": {
+    "instructions": 1
+  },
+  "changed_objects_with_exclusives": [],
+  "unchanged_objects": 292,
+  "axflag": 0,
+  "xaflag": 0,
+  "cntvct_el0": 0,
+  "exclusive_verdict": "No LDAXR/STLXR in changed objects or stub; all corpus exclusive instructions remain in hash-identical original objects.",
+  "switch_link_status": "CPU inputs ISA-ready; both NRO builds still require merged Switch response-file wiring replacing historical code135 patch, and Horizon runtime rebuild. No NRO link attempted.",
+  "variant": [
+    {
+      "original": "V:\\masseffect\\me1-sw2\\out\\jump-table-recovery\\corpus-evaluation\\on\\objects\\code_006.o",
+      "original_sha256": "fe7bc5f7ea718507fc85b2207a0531474b94ce9a63d41e8272da02e7631ebe10",
+      "object": "V:\\masseffect\\me1-sw2\\out\\t1-generic-spin-switch-corpus-20261123\\code_006.o",
+      "sha256": "b162233c868a74ab79b917a82ecea60fcf5a317819483d7683ceb15c6f361b3c",
+      "counter_reads": 2,
+      "changed_bytes": [
+        311372,
+        311636
+      ],
+      "source_sha256": "1f27a0e6174cf50b1a945e1a28c0b490e7fbbe6003825a2ce641b600d542bb25"
+    }
+  ],
+  "manifest_sha256": "b7df5fa7f99e9a96e2a46563dfdaa7731bb503917b2e4a1dd227a6ba93ae2646",
+  "scan_sha256": "3bd6c9dd7282297ee5f65f12ab7e162ec28eaf2998663df31dec677f0e14a88e",
+  "response_file": "V:\\masseffect\\me1-sw2\\out\\t1-generic-spin-switch-corpus-20261123\\switch-corpus.rsp",
+  "response_sha256": "03433ed9801a3c94cc27a0aa74c1dbfe23c53296767168f754bc2bc9393daa6d",
+  "scanner": "V:\\masseffect\\me1-sw2\\out\\scan-generic-spin-switch.py",
+  "scanner_sha256": "a28ecc80990d0eb99b925e4c61007d5013b808f64e0f04ba09d6175e6b5f3fcc",
+  "limits": [
+    "Executable-section aligned-word scan; not a complete ISA audit or Horizon execution proof",
+    "Stub and lift_spin_yield_c bytes taken from previously validated object files; full Horizon runtime must be rebuilt",
+    "Original QEMU code006 retains CNTVCT intentionally; never substitute console copy into QEMU",
+    "No integration/me1 changes, QEMU run or NRO link in this task",
+    "Switch Makefile still has historical code135 instrumentation; use prepared generic response and disable old SPIN_YIELD path after merge"
+  ]
+}

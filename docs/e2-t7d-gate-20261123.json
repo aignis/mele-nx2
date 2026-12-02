@@ -1,0 +1,148 @@
+[
+  {
+    "name": "base",
+    "ime_seconds": 558.359634,
+    "flips": 3259,
+    "fast_total": 60119299,
+    "tier2_calls": {
+      "threadid": 0,
+      "timecounter": 0,
+      "realloc": 0,
+      "calloc": 0,
+      "memcmp": 0,
+      "strlen": 0,
+      "wcslen": 0
+    },
+    "slow_top10": [
+      {
+        "rank": 1,
+        "name": "_Towctrans",
+        "calls": 3369274
+      },
+      {
+        "rank": 2,
+        "name": "abs",
+        "calls": 3002612
+      },
+      {
+        "rank": 3,
+        "name": "sceKernelGetProcessTimeCounter",
+        "calls": 1070984
+      },
+      {
+        "rank": 4,
+        "name": "wcslen",
+        "calls": 890219
+      },
+      {
+        "rank": 5,
+        "name": "cos",
+        "calls": 783360
+      },
+      {
+        "rank": 6,
+        "name": "sin",
+        "calls": 783360
+      },
+      {
+        "rank": 7,
+        "name": "scePthreadMutexUnlock",
+        "calls": 727670
+      },
+      {
+        "rank": 8,
+        "name": "scePthreadMutexLock",
+        "calls": 724797
+      },
+      {
+        "rank": 9,
+        "name": "wcsstr",
+        "calls": 695147
+      },
+      {
+        "rank": 10,
+        "name": "scePthreadGetthreadid",
+        "calls": 588665
+      }
+    ],
+    "presses": 14,
+    "max_flat_seconds": 0.0,
+    "elf_sha256": "20104019de6d6106beb62cc05a585998af8f80702cc11a203ba14fd02dc093e2",
+    "image_sha256": "f0ebd7260812d4a0e9eab4b81b6c76ba2743bd320ee1803ff2f3b7f90aa6563a",
+    "map_sha256": "26ecf2930f2c4545d131ed885648bffcb4fff360df6b9ca7e26fe994baae9c03",
+    "log_sha256": "efbc35b58a1d0e98444e0a0909872d7c811356ec7341dae1c07c35276a02a648"
+  },
+  {
+    "name": "tier2",
+    "ime_seconds": 551.178729,
+    "flips": 3300,
+    "fast_total": 63501265,
+    "tier2_calls": {
+      "threadid": 588800,
+      "timecounter": 1079111,
+      "realloc": 152189,
+      "calloc": 79504,
+      "memcmp": 242674,
+      "strlen": 335338,
+      "wcslen": 890875
+    },
+    "slow_top10": [
+      {
+        "rank": 1,
+        "name": "_Towctrans",
+        "calls": 3370170
+      },
+      {
+        "rank": 2,
+        "name": "abs",
+        "calls": 3002612
+      },
+      {
+        "rank": 3,
+        "name": "cos",
+        "calls": 783360
+      },
+      {
+        "rank": 4,
+        "name": "sin",
+        "calls": 783360
+      },
+      {
+        "rank": 5,
+        "name": "scePthreadMutexUnlock",
+        "calls": 728582
+      },
+      {
+        "rank": 6,
+        "name": "scePthreadMutexLock",
+        "calls": 725677
+      },
+      {
+        "rank": 7,
+        "name": "wcsstr",
+        "calls": 695213
+      },
+      {
+        "rank": 8,
+        "name": "pthread_mutex_lock",
+        "calls": 442375
+      },
+      {
+        "rank": 9,
+        "name": "pthread_mutex_unlock",
+        "calls": 442375
+      },
+      {
+        "rank": 10,
+        "name": "strncasecmp",
+        "calls": 189686
+      }
+    ],
+    "presses": 14,
+    "max_flat_seconds": 0.0,
+    "elf_sha256": "2a16c4dcd95acf84f82d7f7213a5ba42e0ac1e1107c141dd59b8cc779796df36",
+    "image_sha256": "f0ebd7260812d4a0e9eab4b81b6c76ba2743bd320ee1803ff2f3b7f90aa6563a",
+    "map_sha256": "26ecf2930f2c4545d131ed885648bffcb4fff360df6b9ca7e26fe994baae9c03",
+    "log_sha256": "00a9880938e75d8c4774f0c31304e72b73f190dac08ac17dd87a5d13c3f294ec"
+  }
+]

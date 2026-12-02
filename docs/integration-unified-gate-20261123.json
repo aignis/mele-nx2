@@ -1,0 +1,87 @@
+{
+  "status": "PASS",
+  "runtime_source_revision": "9cd6ce41f3a49396903b956eed3881f75b957734",
+  "gate": {
+    "contaminated_pids": [],
+    "mode": 1,
+    "returncode": 124,
+    "ime_seconds": 540.950604,
+    "ime_data": {
+      "blocks": 147029089,
+      "flips": 3222,
+      "fast_calls": 59902828
+    },
+    "samples": 541,
+    "blocks": 147043855,
+    "flips": 3222,
+    "fast_calls": 59906717,
+    "sample_span_s": 539.999292241,
+    "blocks_per_s": 272232.1586569637,
+    "flips_per_s": 5.966674486976978,
+    "seconds": 541.4198306150001,
+    "failures": {
+      "UNMAPPED": 0,
+      "BAD_FREE": 0,
+      "STACK_CHK": 0
+    },
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "-E",
+      "ME1_ENTRY=0x80",
+      "-E",
+      "ME1_YIELD_QUOTA=4096",
+      "-E",
+      "ME1_HLE_LIMIT=0",
+      "-E",
+      "ME1_STOP_AT_PLACEHOLDER=0",
+      "-E",
+      "ME1_HEAP_ALLOC=1",
+      "-E",
+      "ME1_RENDER_STATS=0",
+      "-E",
+      "ME1_SAMPLE_MS=1000",
+      "-E",
+      "ME1_CROSS_PERIODIC=1",
+      "-E",
+      "ME1_FAST_HLE=1",
+      "-E",
+      "ME1_GUEST_IMAGE=/tmp/e1-unified-20261123/ab-unified-on/0/guest_image.bin",
+      "/tmp/e1-unified-20261123/ab-unified-on/0/lift-host"
+    ],
+    "log_sha256": "42e2034e55aef4b402e60c821196ad8db37ef2436e31672c234c8e299ed8189a"
+  },
+  "max_flat_seconds": 0,
+  "tests": [
+    {
+      "command": [
+        "python3",
+        "/mnt/v/masseffect/me1-sw2/out/wt-e1-integration/tests/spin_yield/run_contract.py",
+        "/tmp/e1-unified-20261123/spin-contract"
+      ],
+      "rc": 0
+    },
+    {
+      "command": [
+        "bash",
+        "/mnt/v/masseffect/me1-sw2/out/wt-e1-integration/tests/e2_fast_libc/run.sh",
+        "/tmp/e1-unified-20261123/build",
+        "/tmp/e1-unified-20261123/artifacts/out/codex-imports/final",
+        "/tmp/e1-unified-20261123/fast-tests"
+      ],
+      "rc": 0
+    },
+    {
+      "command": [
+        "bash",
+        "/mnt/v/masseffect/me1-sw2/out/wt-e1-integration/tests/e2_t4/run_tests.sh",
+        "/tmp/e1-unified-20261123/t4-tests"
+      ],
+      "rc": 0
+    }
+  ],
+  "fast_nzcv_rc": 0,
+  "elf_sha256": "7b1143efb0466d2016b71f780631bbbf8a89b6a241f72c375f82a93fc77b6a42",
+  "limits": "Host gate, not Horizon execution; no performance equivalence claim"
+}

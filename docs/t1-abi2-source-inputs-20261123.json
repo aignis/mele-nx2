@@ -1,0 +1,92 @@
+{
+  "native_sources": [
+    {
+      "path": "runtime/bare/guest_call.S",
+      "sha256": "2a4e3d67af0e37bdadcdc8838d30a6f9abf2acdd698d5c965ca9bd811d94b02a",
+      "origin": "sealed STALL sources"
+    },
+    {
+      "path": "runtime/bare/guest_context.c",
+      "sha256": "30f46fb21400660dd54f8a381abe975da86bebff7f34897e7c13fbb024f4871f",
+      "origin": "sealed STALL sources"
+    },
+    {
+      "path": "runtime/bare/guest_context.h",
+      "sha256": "e169e474f36e5912a0b8cc39d838542344ade2e80fb5e92374ee5a6443894270",
+      "origin": "sealed STALL sources"
+    },
+    {
+      "path": "runtime/bare/guest_context.S",
+      "sha256": "5f918b82b88366322130495be0a0101a3d766eeceea4eafe5651b41206baa3b2",
+      "origin": "sealed STALL sources"
+    },
+    {
+      "path": "runtime/bare/guest_context_asm.h",
+      "sha256": "ac0861b220f1fcf1d4c60c723ed8ce542c6c8ce582270d97baaab073c3d103b4",
+      "origin": "sealed STALL sources"
+    },
+    {
+      "path": "runtime/bare/guest_context_abi.h",
+      "sha256": "b4ba26425f717670645b88db54fe3eb737980b10fabfa8b9f1fbd22a7c63ef96",
+      "origin": "sealed STALL sources"
+    },
+    {
+      "path": "runtime/bare/dispatch_guest.S",
+      "sha256": "87ce9151dbf037d6c942dfa3236f574532a4d768c25af906b50df9035685a3ea",
+      "origin": "sealed STALL sources"
+    },
+    {
+      "path": "runtime/bare/trampoline.S",
+      "sha256": "fcbb05ccdfc04b7b12308c6d01ceaeb415d117e80549805af04a07a89b2e6ec9",
+      "origin": "sealed STALL sources"
+    },
+    {
+      "path": "runtime/bare/threads.S",
+      "sha256": "461e28551cbe4538fa37adcef69f4f03e58f2500288e0439f5dbe34f9104daf5",
+      "origin": "sealed STALL sources"
+    },
+    {
+      "path": "runtime/switch/source/lift_threads.c",
+      "sha256": "37bc14bce9c1df7223d7482a39bcc448e0423e372d19629e061cedd5f73e545a",
+      "origin": "sealed STALL sources"
+    },
+    {
+      "path": "runtime/switch/source/lift_dispatch.c",
+      "sha256": "f8f9d56569461ab73b829d158707018956d6fc438c8e174414d3b1d9601ad3bb",
+      "origin": "sealed STALL sources"
+    },
+    {
+      "path": "runtime/switch/source/lift_dispatch_support.S",
+      "sha256": "288323b49ed8ff9a567b48f2bcff8458f437b605da14b559d82bc064535ef1a5",
+      "origin": "sealed STALL sources"
+    },
+    {
+      "path": "runtime/switch/source/lift_cpu_fault.c",
+      "sha256": "613e93bfe2d7adc44c82467e8f885437c352234221d0770d0f7b6116a42166d8",
+      "origin": "sealed STALL sources"
+    },
+    {
+      "path": "runtime/switch/source/lift_cpu_fault.h",
+      "sha256": "9f04a97adae53a4ee350343a6486673147660e3aac84ad052a66156a4333a5be",
+      "origin": "sealed STALL sources"
+    },
+    {
+      "path": "runtime/switch/source/lift_hle_observer.h",
+      "sha256": "a40f7e352b68b96115c181d1ae0a7c623e4757735d36827f8cce72407d7dfaf0",
+      "origin": "sealed STALL sources"
+    },
+    {
+      "path": "runtime/switch/source/lift_hle_observer_impl.h",
+      "sha256": "5e309e9f2b10e84ccdf5ef08aa25f222f318579317681719850ea3b5e0620569",
+      "origin": "sealed STALL sources"
+    },
+    {
+      "path": "scripts/cpu_abi.py",
+      "sha256": "b332cffc3c8779b75563f3581bb9f742d201cc8d6c12ff4f84eae9cced96827c",
+      "origin": "sealed STALL sources"
+    }
+  ],
+  "host_makefile_origin": "9ad92c7 plus same T1 observer/spin-stub rules",
+  "preserved": "baseline host main, IO, heap, HLE source and timer patches; ABI2 PC corpus from jump-table-recovery on",
+  "unit_scope": "Compatible ABI2/PF-OF/context runtime; SPIN0 in preserved new corpus, run26 code135 had spin instrumentation"
+}
