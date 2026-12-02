@@ -1,0 +1,4 @@
+START
+PATCHED
+INVALID: last byte=42; accessible NUL=0; direct sentinel=UINT64_MAX
+PASS no-NUL direct sentinel
