@@ -1,0 +1,80 @@
+{
+  "task": "T2156",
+  "provider_source_commit": "99efab17a617f278c9cb8e2f81ab1448bb8dc2b4",
+  "status": "PARKED",
+  "first_blocker": "sink-smoke",
+  "error": "libc++abi: terminating due to uncaught exception of type std::__1::__fs::filesystem::filesystem_error: filesystem error: in create_directory: No such file or directory [\"/home/icasula/.local/share/shadPS4\"]\n",
+  "replay": "NOT_RUN: nine auxiliary source/header/object proofs pending",
+  "sink_initializer": "COMPILED_NOT_REACHED: pre-main shadPS4 filesystem constructor abort",
+  "provider_objects": [
+    {
+      "path": "/tmp/me1-build/t2156/terminal.o",
+      "sha256": "98a9b32e0eb6e27f414f6a50242b733cce98c9f608db182aa39f0b78dcad06d3"
+    },
+    {
+      "path": "/tmp/me1-build/t2156/stage.o",
+      "sha256": "370fb58747fb4b7cebff294a960f653a3e521b245a8c2d7ffdb1687cc0783857"
+    },
+    {
+      "path": "/tmp/me1-build/t2156/sinks.o",
+      "sha256": "be9045e9698e0be699e40e165c78e1de181bc20c31b78a75972a5866d489e930"
+    }
+  ],
+  "auxiliaries": [
+    {
+      "path": "/tmp/me1-build/t2106/liverpool.o",
+      "sha256": "e98e4c8cdc907b240370ba362b0fac470328d5c39c85ed56bf6d5dea755f2094"
+    },
+    {
+      "path": "/tmp/me1-build/t2115/replay.o",
+      "sha256": "128f9ac39291349a629edae34461b493854341eb2160f0c795fd05b05c10f7be"
+    },
+    {
+      "path": "/tmp/me1-build/t2106/backend.o",
+      "sha256": "68ed67fd0b2823495838175bd5bd1fbd4f68002b8cfc51bfebd48b78c8d590f6"
+    },
+    {
+      "path": "/tmp/me1-build/t2106/readback.o",
+      "sha256": "14bfdd24458fa7c8f8120b15069cd1f22663fed9a0c8845d41351bf78258bd62"
+    },
+    {
+      "path": "/tmp/me1-build/t2106/t8_diag_switches.o",
+      "sha256": "1392b3604ff26eda22c8c0ffd0c9ca312b926ac7ed4d1a0c5c2c055418054f7d"
+    },
+    {
+      "path": "/tmp/me1-build/t2106/lift_session.o",
+      "sha256": "f5d5c4de1e78eb85acd4d401d40f7ecb63ac276281699be3f4dc185e8e9b6ace"
+    },
+    {
+      "path": "/tmp/me1-build/t2106/switch_capture.o",
+      "sha256": "5295b3d341dee29eaaab4b47826bf135b0ed5e4bccc353fcc84c69a8a74eef38"
+    },
+    {
+      "path": "/tmp/me1-build/t2106/capture.o",
+      "sha256": "be24022a80baee52ce7181a700cf3547cbdeb6bb3c891c737a43d99c150653c4"
+    },
+    {
+      "path": "/tmp/me1-build/t2106/profiler.o",
+      "sha256": "e6a4b2220c75bb8da6dcf12e202fef631fa511d571ebab15e694499245bc7ac8"
+    }
+  ],
+  "symbols": [
+    "0000000004147700 t __wrap_main",
+    "0000000004146ae0 t lift_terminal_clock_ns",
+    "0000000004146b40 t lift_terminal_record",
+    "0000000004147650 t t272_init",
+    "00000000041474f0 t t272_mark"
+  ],
+  "no_production_patch": true,
+  "recipe_attempts": 1,
+  "artifacts": {
+    "result.json.gz": "ad601186f33cd3b6b26bc61a77264dba3dc6ca2685a7f647eabe9fb71198567c",
+    "sources.json": "e84023c1af1af7862bd2f1a4e5707081b16e0636f979c520bbdce2cdd056a316",
+    "source.tar": "0791f011aeb7126a799ce485b0c96b600060ff5c64bb06f65ce03ce5379be3a1",
+    "blobs.txt": "59520ca84bdf66e399ed127224ce0bd0fc7a6e15474d0f35ee771a2be3323578",
+    "link.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sink-smoke.log": "b05d02391dbeaecf1aefcf6c07845680daeb27ae4acb833d6e71abbd202d4a57",
+    "providers-symbols.txt": "6a4f6c1c4dc0f0a94eeda60c0cc7e64d525cd0f8a9cae5056b4d9962338a18f7",
+    "replay": "44598744f6c4a532149cd5714213739b6779e6b02574140c1119da304a1b62da"
+  }
+}
