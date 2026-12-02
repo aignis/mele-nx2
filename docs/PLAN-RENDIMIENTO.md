@@ -127,3 +127,63 @@ Renderer efectivo /tmp/me1-build/t1980/libvideocore.a; rasterizer real 8ab239535
 F1a queda fijada en57a7502b mas inputs acreditados T1992/T2000, solo1.1+1.2. NRO86534861 intacto. 0f17de30 se conserva como ancestro;1.3 permanece para F1 completa. Integradas evidencias T1995,T1997 y Thor T2000; conservadas T1980,T1985,T1988,T1998. La tabla T1998 anterior es historica; esta tabla Estado incorpora ISA y Thor posteriores.
 
 Traspaso1.4/1.5: tomar fuentes/recetas de entrega/1999-terminal-counters (1.4) y la entrega de produccion1.5 de E4 cuando sea aceptada; banco separado de E1 no sustituye produccion. Comparar deltas desde integration/me1 vigente, preservar1.3, integrar solo tareas aceptadas y registrar objetos efectivos y recibos incrementales. No componer candidato ni reutilizar el corte F1a para F1 completa. Pendientes aprobacion del conjunto F1 y sus puertas.
+
+
+## THOR-2 (T2021)
+
+Se conserva literalmente todo el cuerpo anterior. Primera medida del banco CPU en Thor ff1a3e43 (2-dic-2026). No bloquea FTP de F1a. Son solicitudes SubmitFlip, no FPS renderizados ni una prueba de rendimiento Switch.
+
+Protocolo: guardado manual SHA256 `76b321fd6b0f62715378041982ad5d2541505733a1721e94fb6faedc8d295e99`, MapNOR01, enlaces reciprocos pawn/controller y los mismos 24 bytes de posicion/rotacion restaurados en cada limite. Solo CROSS durante carga, entrada neutral despues. Estabilizacion explicita de 30 s y tres ventanas de 60 s de espera; los limites leidos secuencialmente dan unos 60,7 s reales por ventana. Se usa el tiempo real, no 60, como denominador. Heap de 1 GiB solo en el banco; runtime/corpus y huecos de procedencia heredados.
+
+| Variante | Binario Thor SHA256 | Identidad |
+|---|---|---|
+| F0 | `975d4e0253998df295844ce477fb4a50e0996820b185a44321d38bd9c70539ac` | Control Thor133 + testigo T1984 (7059cb85); no es el ELF/NRO Switch F0 |
+| F1A | `b963a5cd437ab5347937fdd85a62019bb4d7d0fa48887585384e4dda50d217cf` | Base57a7502b, solo1.1 +1.2; banco T2000 (71145828) |
+
+Misma configuracion semantica y guardados, mismo observador y cpu-clock:u a99 Hz por lista explicita de TID en ambas variantes; los PC de las sondas se resuelven desde el manifest de cada ELF. Sin ITIMER_REAL/SIGALRM global. Main es el PID que entra por0x80; dibujado se identifica como el hilo de envio GNM: slot15, TID21319 en F0 y22214 en F1a, ambos corroborados por muestras `me1_gnm_dispatch`. El slot/guest_fn sin esa evidencia no identifica un renderer.
+
+Media +/- desviacion tipica muestral (n=3); CPU incluye usuario+kernel, obtenida de schedstat por TID. Todas las filas individuales por hilo, rangos y CV quedan en results.json.
+
+| Variante | SubmitFlip/s | CPU principal ms/flip | CPU envio GNM ms/flip | CPU resto ms/flip | HLE/flip | Fast HLE/flip | Lookup/flip |
+|---|---|---|---|---|---|---|---|
+| F0 | 16.174 +/- 0.142 | 50.114 +/- 0.102 | 50.626 +/- 0.351 | 67.845 +/- 4.950 | 102925.614 +/- 806.234 | 0.000 +/- 0.000 | 72872.568 +/- 218.461 |
+| F1A | 17.666 +/- 0.033 | 45.836 +/- 0.225 | 46.888 +/- 0.128 | 61.135 +/- 0.432 | 101163.816 +/- 81.367 | 0.000 +/- 0.000 | 1485.698 +/- 2.021 |
+
+Los contadores globales compartidos conservan carreras; son deltas diagnosticos descriptivos. Fast=0 corresponde a estas variantes anteriores a1.5. En1.4 y posteriores un contador retirado debe figurar no disponible, nunca como cero llamadas. El descenso de Lookup no acredita por si solo una reduccion de llamadas indirectas del juego; F1a tambien cambia los hooks del corpus y el contador no clasifica el origen de cada consulta.
+
+Principal F0: ejecucion del80,33-81,56% de un nucleo; la cola runnable tambien se contabiliza aparte. El control de espera a1 Hz encuentra54 estados R y6 S en60 lecturas, con8 observaciones wchan que contienen futex_wait_queue_me. Las lecturas de estado/wchan/syscall son secuenciales: no se asigna duracion bloqueada a esos PCs. Si hay esperas ocasionales; el principal sigue mayoritariamente activo. service_lock ocupa9,00% de sus periodos CPU muestreados de usuario.
+
+Sobrecoste y limites de observacion:
+
+- F0: control posterior sin simpleperf 16.509 solicitudes/s frente a 16.174 con muestreo (-2.03%). Lector de limites: maximo 0.724 s de pared por lectura, sin suspender el proceso.
+- F1A: control posterior sin simpleperf 17.909 solicitudes/s frente a 17.666 con muestreo (-1.36%). Lector de limites: maximo 0.733 s de pared por lectura, sin suspender el proceso.
+- Un unico control posterior no separa sobrecoste, deriva termica y variacion temporal: esos deltas no son una correccion causal ni un limite superior demostrado. No hay A/B aleatorizado. Los limites introducen una incertidumbre de lectura secuencial del orden de0,7 s; el tiempo CPU no se toma del reloj global de senales.
+- F0:38.920 muestras; F1a:38.168; cero muestras perdidas en ambos. cpu-clock:u cubre tiempo CPU de usuario, no kernel ni duracion bloqueada. Los185 s de perfil abarcan las tres ventanas y sus pequenos huecos; el top20 caracteriza ese tramo completo.
+- Persisten trazas HLE y sondas de restauracion del banco, checksum de buffer/PM4 CPU y ausencia de renderer. La camara no tiene equivalencia acreditada por pixeles. La comparacion secuencial no autoriza trasladar el delta a Switch ni aislar causalidad de1.1 frente a1.2.
+
+Top20 F0 por tiempo CPU de usuario dentro de cada TID (periodos cpu-clock:u, no numero de llamadas ni tiempo bloqueado):
+
+| N | Principal TID21278 | % CPU usuario | Envio GNM TID21319 | % CPU usuario |
+|---|---|---|---|---|
+| 1 | `service_lock.part.0` | 9.00 | `_recomp_call_shim` | 5.19 |
+| 2 | `_recomp_indirect_call` | 6.60 | `_recomp_guest_context_v2` | 5.14 |
+| 3 | `__aarch64_cas4_acq` | 4.85 | `__aarch64_cas4_acq` | 4.79 |
+| 4 | `_recomp_guest_context_v2` | 4.40 | `service_lock.part.0` | 4.48 |
+| 5 | `recomp_lookup_guest` | 3.83 | `host_shim_hit` | 3.46 |
+| 6 | `_recomp_call_shim` | 3.42 | `_recomp_indirect_call` | 2.80 |
+| 7 | `hle_dispatch_body` | 3.15 | `hle_dispatch_body` | 2.63 |
+| 8 | `host_shim_hit` | 1.92 | `__aarch64_swp4_rel` | 2.05 |
+| 9 | `__aarch64_swp4_rel` | 1.82 | `___pthread_mutex_lock` | 1.83 |
+| 10 | `__pthread_mutex_unlock_usercnt` | 1.46 | `__aarch64_ldadd4_relax` | 1.66 |
+| 11 | `___pthread_mutex_lock` | 1.42 | `__pthread_mutex_unlock_usercnt` | 1.61 |
+| 12 | `__aarch64_ldadd4_relax` | 1.31 | `strcmp` | 1.13 |
+| 13 | `me1_math_dispatch_frame` | 1.29 | `strncmp` | 1.06 |
+| 14 | `strcmp` | 1.01 | `lift_hle_leave` | 1.05 |
+| 15 | `lift_spin_yield_asm` | 1.00 | `service_can_block.part.0` | 0.91 |
+| 16 | `_recomp_indirect_jump` | 0.91 | `__memcpy_generic` | 0.90 |
+| 17 | `dispatch` | 0.90 | `dispatch` | 0.82 |
+| 18 | `strncmp` | 0.89 | `me1_math_dispatch_frame` | 0.77 |
+| 19 | `service_can_block.part.0` | 0.85 | `lift_pm4_resume` | 0.65 |
+| 20 | `L_tso_done_2660` | 0.82 | `strstr` | 0.63 |
+
+Receta para anadir filas futuras: `scripts/t2021/recipe.json`, con scripts de preparacion, simbolos del ELF real, lanzamiento, medicion, control sin muestreo, reduccion, pruebas negativas y parada/recogida. Evidencia canonica: `out/t2021-f0/` y `out/t2021-f1a/`; cada una conserva manifest, identidad del guardado, snapshots.jsonl, resultados por hilo/ventana, cpu.perf, reportes con periodos crudos, top20, controles y log comprimido verificado por SHA256. El lector recompilado desde el blob19af371d es byte identico al usado: recibo `out/t2021-f0/read-receipt.json`. Solo instrumentos del banco y esta adenda; produccion intacta.

@@ -1,0 +1,51 @@
+{
+  "task": "T2021",
+  "protocol": "THOR-2",
+  "date": "2026-12-02T14:41:45.256579+00:00",
+  "baseline_integration": "71ef0b0f398df8c8196428100bf117d7712a7fa5",
+  "sources": {
+    "f0": "out/t1984-witness-v2/manifest.json",
+    "f1a": "out/t2000-thor-f1a/manifest.json"
+  },
+  "environment_source": "out/t1931-thor133/startup-proof.json",
+  "save_sha256": "76b321fd6b0f62715378041982ad5d2541505733a1721e94fb6faedc8d295e99",
+  "heap_bytes": 1073741824,
+  "serial": "ff1a3e43",
+  "stabilization_seconds": 30,
+  "windows": 3,
+  "nominal_window_seconds": 60,
+  "actual_timing": "60s sleeping between sequential observer reads; use host_monotonic delta (~60.7s), not nominal60, as denominator",
+  "sample_event": "cpu-clock:u",
+  "sample_hz": 99,
+  "sample_seconds": 185,
+  "extra_control_seconds": 60,
+  "instrumentation": "External process_vm_readv reader; /proc/TID/schedstat execution_ns and runqueue_ns; explicit live TID list in simpleperf. No global SIGALRM.",
+  "thread_layout": {
+    "object": "out/t1931-thor133/objects/lift_threads.o",
+    "evidence": "out/t2021-f0/thread-dwarf.txt",
+    "stride": 263744,
+    "guest_fn": 1472,
+    "state": 1528,
+    "pthread": 1584,
+    "glibc_tid": 208,
+    "validation": "Every live pthread descriptor maps to exactly one existing /proc task; slot15 independently confirmed by me1_gnm_dispatch samples."
+  },
+  "steps": [
+    "python scripts/t2021/prepare.py SOURCE_PACKAGE NEW_PACKAGE (fresh directory only).",
+    "Export scripts/t2021/symbols.py at the delivered commit to out/TASK; run in WSL using /mnt/v/.../out/TASK/symbols.py NEW_PACKAGE.",
+    "Set T1984_PACKAGE=NEW_PACKAGE and T1966_DEADLINE_EPOCH=now+1800; launch.py in background; maximum guest watchdog900s.",
+    "Wait for semantic-reader PASS_TYPED_RESTORATION; measure.py NEW_PACKAGE sample (do not launch a second guest).",
+    "extra.py NEW_PACKAGE after the185s sampler completes; stop.py NEW_PACKAGE. For a transfer-only retry: stop.py NEW_PACKAGE --collect.",
+    "simpleperf report -i REMOTE/cpu.perf --sort tid,symbol --percent-limit 0 --raw-period -n > OUT/perf-raw.txt",
+    "analyze.py OUT; test.py OUT; tops.py OUT; retain all snapshots, perf and verified compressed log."
+  ],
+  "limits": [
+    "Same save/pawn/rotation and neutral input, no pixel or camera-render equivalence.",
+    "Thor host CPU bank has no renderer. SubmitFlip requests are not rendered FPS.",
+    "F0 uses preserved Thor133 control; binary is not the Switch F0 NRO. F1a uses only quota1.1 + hook removal1.2.",
+    "Inherited corpus/runtime provenance limits are unchanged; observer rebuild from committed blob is byte-identical to measured helper.",
+    "Shared global counters retain races and UInt32 wraps; measure descriptive deltas, not exact thread-local calls.",
+    "For1.4 and later, disabled global counters must be unavailable, not zero calls. Require per-thread observer support before interpreting those rows.",
+    "Single later unsampled control does not isolate drift or thermal changes; overhead comparison is descriptive, not a causal correction."
+  ]
+}
