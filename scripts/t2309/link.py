@@ -14,7 +14,9 @@ for x in selected.values():
  assert sha(x['path'])==x['sha256'] and sha(x['receipt'])==x['receipt_sha256']
  rec=read(x['receipt']);assert rec['compile_returncode']==0 and '-DLIFT_RUNTIME_TRACE=0' in rec['command']
  assert all(y['git_blob_sha256']==y['sha256_before']==y['sha256_after'] for y in rec['sources']+rec['headers'])
-manifest=read(R/'out/t2273-jump-metadata/delivery-manifest.json');support=manifest['targets']['switch']['support'];assert len(support)==1
+manifest=read(R/'out/t2273-jump-metadata/delivery-manifest.json')
+for x in manifest['targets']['switch']['objects']+manifest['targets']['switch']['support']:assert sha(x['path'])==x['sha256'] and sha(x['receipt'])==x['receipt_sha256']
+support=manifest['targets']['switch']['support'];assert len(support)==1
 selected['dispatch_gen.o']=support[0]
 sys.path.insert(0,str(W/'scripts'));from cpu_abi import require
 abi_report=require([x['path'] for x in manifest['targets']['switch']['objects']+support]);runtime_abi={}
