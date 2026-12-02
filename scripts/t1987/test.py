@@ -2,7 +2,7 @@
 from pathlib import Path
 import subprocess,fcntl,sys,re,json,os,resource
 resource.setrlimit(resource.RLIMIT_CORE,(0,0))
-root=Path('/mnt/v/masseffect/wt-e1-plan-runtime');out=Path('/mnt/v/masseffect/me1-sw2/out/t1987-hle-routing');tmp=Path('/tmp/me1-build/t1987');here=root/'scripts/t1987';base=Path('/tmp/me1-build/t1958/final-src');frozen=Path('/home/icasula/e2-t1173-hle-indexed')
+root=Path(os.environ['T1987_SOURCE_ROOT']);out=Path('/mnt/v/masseffect/me1-sw2/out/t1987-hle-routing');tmp=Path('/tmp/me1-build/t1987');here=Path(__file__).resolve().parent;base=Path('/tmp/me1-build/t1958/final-src');frozen=Path('/home/icasula/e2-t1173-hle-indexed')
 common=['-static','-O2','-g','-pthread','-ffunction-sections','-fdata-sections','-fshort-wchar','-DLIFT_SYNC_CHECKS','-DME1_HOST_BENCH','-DME1_SERVICE_TEST','-DLIFT_VIDEOCORE']
 incs=['-I'+str(p) for p in [root/'runtime/switch/source',root/'runtime/bare',root/'runtime/switch/savedata',base/'runtime/switch/source',base/'runtime/bare',frozen/'out/codex-imports/final',frozen/'out/pd3-gen',frozen/'out/lift-gen']]
 def run(n,c):

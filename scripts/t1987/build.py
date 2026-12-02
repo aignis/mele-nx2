@@ -1,14 +1,14 @@
 """Compile only the five T1987 units with F0 flags and T1658 receipts. No link."""
 from pathlib import Path
 import subprocess,shlex,json,os,sys,hashlib,tarfile,io
-root=Path('/mnt/v/masseffect/wt-e1-plan-runtime'); canonical=Path('/mnt/v/masseffect/me1-sw2');out=canonical/'out/t1987-hle-routing';tmp=Path('/tmp/me1-build/t1987');out.mkdir(parents=True,exist_ok=True);tmp.mkdir(parents=True,exist_ok=True)
+canonical=Path('/mnt/v/masseffect/me1-sw2');root=canonical;out=canonical/'out/t1987-hle-routing';tmp=Path('/tmp/me1-build/t1987');out.mkdir(parents=True,exist_ok=True);tmp.mkdir(parents=True,exist_ok=True)
 commit=sys.argv[1]
-os.environ['GIT_DIR']=str(canonical/'.git/worktrees/wt-e1-plan-runtime');os.environ['GIT_WORK_TREE']=str(root)
+os.environ['GIT_DIR']=str(canonical/'.git');os.environ['GIT_WORK_TREE']=str(root)
 snapshot=tmp/('source-'+commit[:8]);snapshot.mkdir(exist_ok=True)
 archive=subprocess.check_output(['git','archive',commit,'runtime'],cwd=root)
 with tarfile.open(fileobj=io.BytesIO(archive)) as tar:tar.extractall(snapshot,filter='data')
 out=out/'objects'/commit[:8];out.mkdir(parents=True,exist_ok=True)
-frozen='/tmp/me1-build/t1958/final-src';here=root/'scripts/t1987'
+frozen='/tmp/me1-build/t1958/final-src';here=Path(__file__).resolve().parent
 units=json.loads((canonical/'out/t1958-rebuild/replay-plan.json').read_text())['units']; results=[]
 for u in units:
  if u['unit'] not in ['sw_libc_shims.o','lift_dispatch.o','lift_heap.o','lift_videoout.o','lift_equeue.o']:continue

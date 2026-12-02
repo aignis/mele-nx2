@@ -1,9 +1,9 @@
 """Actual savedata provider contracts through OFF/ON effective HLE frame."""
 from pathlib import Path
-import subprocess,sys,json,hashlib,time
+import subprocess,sys,json,hashlib,time,os
 import resource
 resource.setrlimit(resource.RLIMIT_CORE,(0,0))
-P=Path;tmp=P('/tmp/me1-build/t1987');out=P('/mnt/v/masseffect/me1-sw2/out/t1987-hle-routing');S=out.parents[1].parent/'122-savedata-real/source';eff=P('/mnt/v/masseffect/wt-e1-plan-runtime');h=P('/home/icasula/e2-t1173-hle-indexed')
+P=Path;tmp=P('/tmp/me1-build/t1987');out=P('/mnt/v/masseffect/me1-sw2/out/t1987-hle-routing');S=out.parents[1].parent/'122-savedata-real/source';eff=P(os.environ['T1987_SOURCE_ROOT']);h=P('/home/icasula/e2-t1173-hle-indexed')
 S=P('/mnt/v/masseffect/me1-sw2/out/122-savedata-real/source')
 def run(n,c):
  p=subprocess.run(list(map(str,c)),capture_output=True,text=True,timeout=180);(out/(n+'.log')).write_text(p.stdout+p.stderr);assert p.returncode==0,(n,p.stderr[-2000:]);return p
@@ -34,4 +34,4 @@ for mode in ['baseline','candidate']:
  check_files(d)
  d=tmp/('errors-'+mode+'-'+str(time.time_ns()));(d/'app0/sce_sys/save_data.png').mkdir(parents=True);run('real-'+mode+'-errors',[exe,'errors',d])
  print('PASS actual savedata',mode,'write/read/errors/PSF/COPY_ICON through effective frame',flush=True)
-(out/'savedata-results.json').write_text(json.dumps(dict(status='PASS',scope='Actual provider + PSF through OFF/ON effective HLE frame; separate pristine roots. Writer/new reader/errors, independent file validation. Identical scripted prestate/arguments; timestamps not compared raw.',sources={str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in [actual,codec/'lift_savedata_psf.cpp',codec/'psf_upstream/psf.cpp',S/'check.c']}),indent=2))
+(out/'savedata-results.json').write_text(json.dumps(dict(status='PASS',scope='Actual provider + PSF through baseline/candidate HLE frame; separate pristine roots. Writer/new reader/errors, independent file validation. Identical scripted prestate/arguments; timestamps not compared raw.',sources={str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in [actual,codec/'lift_savedata_psf.cpp',codec/'psf_upstream/psf.cpp',S/'check.c']}),indent=2))
