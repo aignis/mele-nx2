@@ -1,0 +1,22 @@
+{
+  "task": "T1995",
+  "status": "PREPARED_WAITING_DEFINITIVE_E2_T1992",
+  "utc": "2026-12-02T13:39:22.409850+00:00",
+  "self_comparison": {
+    "candidate": "F0 control only; not F1a",
+    "ordered_LOAD_count": 554,
+    "changed_direct_inputs": 0,
+    "renderer_members_preserved": 187
+  },
+  "ISA_verdict": null,
+  "global_1_2_closed": false,
+  "pending": [
+    "Definitive F1a ELF/NRO/map and verification with link/check_nro PASS",
+    "Compare selected inputs to F0; bind changed sections and final resolutions",
+    "Verify complete ELF to NRO executable coverage and inherited ISA guards",
+    "Run out/t1967/tools/verify_elf.py against complete executable; require zero calls",
+    "Verify integration of corpus and hook3552cc52"
+  ],
+  "C_free": 249962930176,
+  "V_free": 300302729216
+}
