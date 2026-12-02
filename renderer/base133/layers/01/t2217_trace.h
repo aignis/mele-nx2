@@ -38,7 +38,7 @@ struct Ring {
  std::atomic_flag reader=ATOMIC_FLAG_INIT;
  Ring(){for(uint64_t i=0;i<Capacity;++i)slots[i].sequence.store(i,std::memory_order_relaxed);}
  bool Arm(){bool no=false;if(!started.compare_exchange_strong(no,true))return false;gate.store(0,std::memory_order_release);return true;}
- void Stop(){gate.fetch_or(Closed,std::memory_order_acq_rel);}
+ void Stop(){started.store(true,std::memory_order_relaxed);gate.fetch_or(Closed,std::memory_order_acq_rel);}
  bool Enter(){if(gate.load(std::memory_order_relaxed)&Closed)return false;
   if(gate.fetch_add(1,std::memory_order_acquire)&Closed){gate.fetch_sub(1,std::memory_order_release);return false;}return true;}
  void Leave(){gate.fetch_sub(1,std::memory_order_release);}

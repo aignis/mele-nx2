@@ -24,6 +24,7 @@ int main(){
  for(auto& t:producers)t.join();while((r->gate.load()&~Closed)!=0)std::this_thread::yield();finish=true;consumer.join();
  assert(r->attempts==r->tail+r->lost && r->tail==copied && r->tail==r->head);
  auto before=r->attempts.load();assert(!r->Push({}));assert(r->attempts==before && !r->Arm());
+ auto unused=std::make_unique<Ring>();unused->Stop();assert(!unused->Arm());
  auto seal=std::make_unique<Ring>();assert(seal->Arm());assert(seal->Enter());seal->Stop();assert((seal->gate.load()&~Closed)==1);seal->Leave();assert((seal->gate.load()&~Closed)==0);
  std::printf("PASS cycles=4 copied=%llu attempts=%llu lost=%llu stop_during_emission=1 seal_inflight=1\n",(unsigned long long)copied.load(),(unsigned long long)r->attempts.load(),(unsigned long long)r->lost.load());
 #else
