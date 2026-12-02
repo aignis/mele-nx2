@@ -12,7 +12,8 @@ import subprocess
 import sys
 
 root = Path('/mnt/v/masseffect/me1-sw2')
-out = root / 'out/t2087-light-bridge/sentinels'
+scalar = len(sys.argv)>2
+out = root / ('out/t2087-light-bridge/sentinels-scalar' if scalar else 'out/t2087-light-bridge/sentinels')
 out.mkdir(parents=True, exist_ok=True)
 trampoline = Path(sys.argv[1])
 asm = ['.text', '.global bridge_probe', 'bridge_probe:',
@@ -46,6 +47,13 @@ asm = ['.text', '.global bridge_probe', 'bridge_probe:',
        'ldp x19,x30,[sp],#32','ret',
        '.global _recomp_guest_context_v2','_recomp_guest_context_v2:',
        'adrp x16,active_context','ldr x16,[x16,:lo12:active_context]','ret']
+if scalar:
+    position=asm.index('bl _recomp_call_shim')
+    asm[position:position]=['mov x21,#0','mov x22,#3','adrp x23,packet_size','ldr x23,[x23,:lo12:packet_size]',
+                            'adrp x24,packet_dst','ldr x24,[x24,:lo12:packet_dst]']
+    position=asm.index('mov x0,#0x1234')
+    asm[position:position+3]=['mov x0,x19','bl fixture_full_writer']
+    asm+=['.global __aarch64_read_tp','__aarch64_read_tp:','mrs x0,tpidr_el0','ret']
 (out / 'probe.S').write_text('\n'.join(asm)+'\n')
 c = r'''
 #include <stdint.h>
@@ -66,7 +74,7 @@ static void seed(struct record *r,unsigned salt){
  for(unsigned i=0;i<64;i++)r->vec[i]=((i&1)?0xeeee000000000000ull:0x1111000000000000ull)+i*0x123456789ull+salt;
 }
 void adversary_callback(void){
- if(mode && !depth){++depth;seed(&inner,123);bridge_probe(&inner);--depth;active_context=contexts[1];}
+ if(mode==1 && !depth){++depth;seed(&inner,123);bridge_probe(&inner);--depth;active_context=contexts[1];}
 }
 void me1_dispatch_external_c(void){abort();}
 void lift_stub_common(void){abort();}
@@ -99,9 +107,72 @@ int main(void){
 }
 '''
 (out / 'probe.c').write_text(c)
+extra=[]
+if scalar:
+    hooks=Path(sys.argv[2])
+    writer=Path(sys.argv[3])
+    objcopy='/opt/devkitpro/devkitA64/bin/aarch64-none-elf-objcopy'
+    exposed=out/'hooks-test.o'
+    subprocess.run([objcopy,'--globalize-symbol=native_progress_count','--globalize-symbol=g_hle_depth',
+                    str(hooks),str(exposed)],check=True)
+    baseline=root/'out/t1958-rebuild/objects/runtime/sw_gnm_driver.o'
+    renamed=out/'baseline-test.o'
+    subprocess.run([objcopy,'--redefine-sym','me1_gnm_dispatch=baseline_gnm_dispatch',
+                    '--redefine-sym','me1_gnm_flips=baseline_gnm_flips',
+                    '--redefine-sym','lift_pm4_execute_packet=baseline_pm4_execute_packet',str(baseline),str(renamed)],check=True)
+    extra=[str(exposed),str(writer),str(renamed)]
+    c=c.replace('unsigned lift_fast_diag_block', '''
+int pf_enabled;
+unsigned lift_light_gnm_enabled=1;
+const char *lift_light_gnm_tbl[16]={"sceGnmDrawIndexAuto"};
+extern _Thread_local unsigned lift_preemptive_mode,g_hle_depth[];
+extern _Thread_local uint64_t native_progress_count;
+uint64_t packet_size=7,packet_dst=0x1000;
+uint8_t arena[131072],reference[131072];uint8_t *guest=arena;
+_Thread_local unsigned lift_sync_depth;
+_Thread_local const void *lift_sync_stack[16];
+static unsigned full_calls;
+int baseline_gnm_dispatch(const char *,const uint64_t *,uint64_t *);
+void fixture_full_writer(uint64_t *frame){full_calls++;baseline_gnm_dispatch("sceGnmDrawIndexAuto",frame,frame+38);}
+void unexpected(void){abort();}
+#define STUB(n) void n(void){unexpected();}
+STUB(lift_gnm_submit_hook) STUB(lift_pm4_batch_commit_next) STUB(lift_pm4_batch_discard)
+STUB(lift_pm4_batch_prepare) STUB(lift_service_owner_enter) STUB(lift_service_owner_leave)
+STUB(me1_direct_top) STUB(me1_equeue_signal_flip) STUB(me1_heap_top) STUB(me1_log)
+STUB(me1_puts) STUB(mutexLock) STUB(mutexUnlock) STUB(sh)
+unsigned lift_fast_diag_block''')
+    c=c.replace('uint64_t lift_fast_plt_base,lift_fast_tbl_count;', 'uint64_t lift_fast_plt_base=0x1000,lift_fast_tbl_count=1;')
+    c=c.replace('if(i==19)want=0x1234;', 'if(i==19)want=(packet_size==7 && packet_dst)?0:UINT64_MAX;')
+    c=c.replace('if(i==26)want=0x108;', 'if(i==21)want=0;if(i==22)want=3;if(i==23)want=packet_size;if(i==24)want=packet_dst;if(i==26)want=0x108;')
+    c=c.replace('for(mode=0;mode<2;mode++){', '''for(mode=0;mode<11;mode++){
+  lift_light_gnm_enabled=1;lift_fast_trace_left=0;lift_light_gnm_tbl[0]="sceGnmDrawIndexAuto";
+  pf_enabled=0;lift_preemptive_mode=0;native_progress_count=0;g_hle_depth[0]=0;full_calls=0;
+  packet_size=7;packet_dst=0x1000;
+  if(mode==1)g_hle_depth[0]=1;
+  if(mode==2)pf_enabled=1;
+  if(mode==3)lift_preemptive_mode=1;
+  if(mode==4){lift_preemptive_mode=1;native_progress_count=1;}
+  if(mode==5){lift_preemptive_mode=1;native_progress_count=1023;}
+  if(mode==6)lift_light_gnm_enabled=0;
+  if(mode==7)lift_fast_trace_left=1;
+  if(mode==8)lift_light_gnm_tbl[0]=0;
+  if(mode==9)packet_size=6;
+  if(mode==10)packet_dst=0;
+  memset(arena,0xa5,sizeof arena);memcpy(reference,arena,sizeof arena);
+  uint64_t args[38]={0},ret;args[5]=packet_dst;args[4]=packet_size;args[3]=3;
+  guest=reference;baseline_gnm_dispatch("sceGnmDrawIndexAuto",args,&ret);guest=arena;
+''')
+    c=c.replace('if(!rc && mode)rc=check(&inner,123);','if(!rc && mode==1)rc=check(&inner,123);')
+    c=c.replace('if(rc){fprintf', '''if(!rc && memcmp(arena,reference,sizeof arena))rc=5;
+  unsigned expected_full=(mode==0 || mode==4 || mode==9 || mode==10)?0:(mode==1?2:1);
+  if(!rc && full_calls!=expected_full)rc=6;
+  if(!rc && g_hle_depth[0]!=(mode==1?1u:0u))rc=7;
+  if(!rc && mode==4 && native_progress_count!=2)rc=8;
+  if(rc){fprintf''')
+    (out/'probe.c').write_text(c)
 binary = out / 'probe'
 command = ['aarch64-linux-gnu-gcc','-O2','-fno-pie','-no-pie',str(out/'probe.c'),str(out/'probe.S'),
-           str(trampoline),'-o',str(binary)]
+           str(trampoline),*extra,'-ffunction-sections','-fdata-sections','-Wl,--gc-sections','-o',str(binary)]
 p = subprocess.run(command,capture_output=True,text=True)
 (out / 'build.log').write_text(p.stdout+p.stderr)
 if p.returncode:
