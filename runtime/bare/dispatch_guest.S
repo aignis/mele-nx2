@@ -40,6 +40,9 @@ recomp_indirect_hits:
 #endif
     .text
     .hidden lift_quota_left
+    .type lift_quota_left, %tls_object
+    .hidden lift_preemptive_mode
+    .type lift_preemptive_mode, %tls_object
     .macro CACHE_FAST slow
 #if !defined(LIFT_SHEPARD_TRACE) && !defined(LIFT_INDIRECT_DIAGNOSTIC)
     stp x1,x2,[sp,#-32]!
@@ -77,6 +80,11 @@ recomp_indirect_hits:
 #else
     mrs x1,tpidr_el0
 #endif
+    mov x2,x1
+    add x2,x2,#:tprel_hi12:lift_preemptive_mode
+    add x2,x2,#:tprel_lo12_nc:lift_preemptive_mode
+    ldr w2,[x2]
+    cbnz w2,.Lnative_quota_bypass\@
     add x1,x1,#:tprel_hi12:lift_quota_left
     add x1,x1,#:tprel_lo12_nc:lift_quota_left
     ldr w2,[x1]
@@ -84,6 +92,7 @@ recomp_indirect_hits:
     sub w2,w2,#1
     cbz w2,.Lcache_miss\@
     str w2,[x1]
+.Lnative_quota_bypass\@:
 #ifdef LIFT_INDIRECT_STATS
     adrp x1,recomp_indirect_hits
     add x1,x1,:lo12:recomp_indirect_hits
