@@ -6,7 +6,7 @@ os.environ['GIT_DIR']='/mnt/v/masseffect/me1-sw2/.git/worktrees/wt-e1-native-com
 sha=lambda p:hashlib.sha256(P(p).read_bytes()).hexdigest()
 commit=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
 def sections(p,flag):
- b=P(p).read_bytes();off=struct.unpack_from('<Q',b,40)[0];z,n,idx=struct.unpack_from('<HHH',b,58);ss=[struct.unpack_from('<IIQQQQIIQQ',b,off+i*z) for i in range(n)];t=ss[idx];st=b[t[4]:t[4]+t[5]];return {st[s[0]:st.index(0,s[0])].decode():b[s[4]:s[4]+s[5]] for s in ss if s[2]&flag}
+ b=P(p).read_bytes();off=struct.unpack_from('<Q',b,40)[0];z,n,idx=struct.unpack_from('<HHH',b,58);ss=[struct.unpack_from('<IIQQQQIIQQ',b,off+i*z) for i in range(n)];t=ss[idx];st=b[t[4]:t[4]+t[5]];return {st[s[0]:st.index(0,s[0])].decode():(bytes(s[5]) if s[1]==8 else b[s[4]:s[4]+s[5]]) for s in ss if s[2]&flag}
 proof=[]
 for row in json.loads((out/'reproduction-pair.json').read_text()):
  kind=row['kind'];obj='sw_libc_shims.o' if kind=='shim' else 'lift_dispatch.o';src=P(row['source']);dst=out/(kind+'.c');c=row['command'].copy();target=out/('ON-'+obj);c[1:1]=['-DLIFT_HLE_INDEX133=1'];c[c.index('-o')+1]=str(target)

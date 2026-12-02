@@ -1,6 +1,8 @@
 """Actual savedata provider contracts through OFF/ON effective HLE frame."""
 from pathlib import Path
 import subprocess,sys,json,hashlib,time
+import resource
+resource.setrlimit(resource.RLIMIT_CORE,(0,0))
 P=Path;tmp=P('/tmp/me1-build/t1768');out=P('/mnt/v/masseffect/me1-sw2/out/night-20261201/hle-indexed-133');S=out.parents[1].parent/'122-savedata-real/source';eff=P('/home/icasula/e1-t1472-runtime-diagnostic');h=P('/home/icasula/e2-t1173-hle-indexed')
 S=P('/mnt/v/masseffect/me1-sw2/out/122-savedata-real/source')
 def run(n,c):
@@ -11,7 +13,7 @@ incs=['-I'+str(p) for p in [codec/'psf_upstream',codec,S,eff/'runtime/bare',eff/
 objs=[]
 actual=P('/mnt/v/masseffect/me1-sw2/out/133-savedata-names-prepared/source/lift_savedata.c')
 for src in [actual,codec/'lift_savedata_psf.cpp',codec/'psf_upstream/psf.cpp',eff/'runtime/switch/source/lift_sync.c',h/'runtime/bare/libm_shims.c']:
- obj=tmp/('real-'+src.name+'.o');cpp=src.suffix=='.cpp';run('real-build-'+src.name,['g++' if cpp else 'gcc','-std=c++23' if cpp else '-std=gnu11',*flags,*incs,'-DME1_SERVICE_TEST','-DME1_HOST_BENCH','-DLIFT_VIDEOCORE','-c',src,'-o',obj]);objs.append(obj)
+ obj=tmp/('real-'+src.name+'.o');cpp=src.suffix=='.cpp';run('real-build-'+src.name,['g++' if cpp else 'gcc','-std=c++23' if cpp else '-std=gnu11',*flags,*incs,'-DME1_SERVICE_TEST','-DLIFT_SYNC_CHECKS','-DME1_HOST_BENCH','-DLIFT_VIDEOCORE','-c',src,'-o',obj]);objs.append(obj)
 f=(h/'runtime/host/test_hle_indexed.c').read_text().split('extern unsigned long hle_test_comparisons;')[0]
 f=f.replace('static uint64_t call(', 'static uint64_t bridge_call(').replace('assert(call(', 'assert(bridge_call(')
 f=f.replace('STUB(me1_gnm_dispatch)','int me1_gnm_dispatch(const char*n,const uint64_t*a,uint64_t*r){return 0;}')
@@ -23,7 +25,7 @@ check=check.replace('assert(argc==3);','guest=mmap(NULL,3584ull*1024*1024,PROT_R
 run('real-fixture-build',['gcc',*flags,*incs,'-c',tmp/'real-fixture.c','-o',tmp/'real-fixture.o'])
 sys.path.insert(0,str(S.parent/'recipe'));from fixtures import PIXEL,seed,check as check_files
 for mode in ['OFF','ON']:
- obj=tmp/('real-shim-'+mode+'.o');run('real-shim-'+mode,['gcc',*flags,*incs,'-DME1_SERVICE_TEST','-DME1_HOST_BENCH','-DLIFT_VIDEOCORE','-DLIFT_HLE_INDEX133='+str(int(mode=='ON')),'-c',tmp/'native-shim.c','-o',obj])
+ obj=tmp/('real-shim-'+mode+'.o');run('real-shim-'+mode,['gcc',*flags,*incs,'-DME1_SERVICE_TEST','-DLIFT_SYNC_CHECKS','-DME1_HOST_BENCH','-DLIFT_VIDEOCORE','-DLIFT_HLE_INDEX133='+str(int(mode=='ON')),'-c',tmp/'native-shim.c','-o',obj])
  exe=tmp/('real-'+mode);run('real-link-'+mode,['g++',*flags,*objs,obj,tmp/'real-fixture.o','-Wl,--wrap=write,--wrap=fsync,--gc-sections','-o',exe])
  d=tmp/('save-'+mode+'-'+str(time.time_ns()));app=d/'app0/sce_sys';app.mkdir(parents=True);(app/'save_data.png').write_bytes(PIXEL)
  for phase in ['write','read']:run('real-'+mode+'-'+phase,[exe,phase,d])

@@ -1,6 +1,8 @@
 """Bounded paired effective-provider contracts; no game or rendering."""
 from pathlib import Path
 import subprocess,json,hashlib,fcntl,re
+import resource
+resource.setrlimit(resource.RLIMIT_CORE,(0,0))
 P=Path;here=P(__file__).parent;root=P('/mnt/v/masseffect/me1-sw2');out=root/'out/night-20261201/hle-indexed-133';tmp=P('/tmp/me1-build/t1768');h=P('/home/icasula/e2-t1173-hle-indexed');eff=P('/home/icasula/e1-t1472-runtime-diagnostic');sr=P('/home/icasula/e2-t1476-compose125/runtime/switch/source')
 def run(n,c,expected=0):
  p=subprocess.run(list(map(str,c)),capture_output=True,text=True,timeout=120);(out/(n+'.log')).write_text(p.stdout+p.stderr);assert p.returncode==expected,(n,p.returncode,p.stderr[-2500:]);return p
@@ -9,6 +11,7 @@ s='extern long host_sh_call(unsigned long,unsigned long*);\n'+s
 (tmp/'host-shim.c').write_text(s)
 f=(h/'runtime/host/test_hle_indexed.c').read_text().split('extern unsigned long hle_test_comparisons;')[0]
 f=f.replace('STUB(call_guest_cb)','').replace('STUB(me1_gnm_dispatch)','').replace('STUB(recomp_lookup_guest)','')
+f+='\n#include "lift_sync.h"\n'
 f+=r'''
 static _Thread_local unsigned provider_calls,callback_calls;
 static _Thread_local uint64_t provider_args[38];
@@ -29,7 +32,7 @@ static uint64_t invoke(const char*n,const uint64_t*a,LiftHleResult*r,unsigned on
 }
 void *recomp_lookup_guest(uint64_t rip){assert(rip==0x1234);return (void*)1;}
 uint64_t call_guest_cb(void *fn,uint64_t base,uint64_t fs,uint64_t gsp,uint64_t x,uint64_t y,uint64_t z){
- (void)base;(void)fs;(void)gsp;(void)z;
+ (void)base;(void)fs;(void)gsp;(void)z;lift_sync_assert_unlocked();
  (void)fn;callback_calls++;uint64_t a[38]={0};a[5]=0x1000;LiftHleResult r={0};assert(invoke("strlen",a,&r,1)==5);
  const unsigned char*p=guest+x,*q=guest+y;return (uint64_t)(int64_t)((int)*p-(int)*q);
 }
@@ -70,7 +73,7 @@ int main(void){
 '''
 (tmp/'fixture.c').write_text(f)
 incs=['-I'+str(p) for p in [sr,root/'out/122-savedata-real/source',eff/'runtime/bare',eff/'runtime/switch/source',h/'runtime/bare',h/'runtime/switch/source',h/'out/codex-imports/final',h/'out/pd3-gen',h/'out/lift-gen']]
-common=['-O2','-g','-pthread','-ffunction-sections','-fdata-sections','-fshort-wchar','-DME1_HOST_BENCH','-DME1_SERVICE_TEST','-DLIFT_VIDEOCORE',*incs]
+common=['-O2','-g','-pthread','-ffunction-sections','-fdata-sections','-fshort-wchar','-DLIFT_SYNC_CHECKS','-DME1_HOST_BENCH','-DME1_SERVICE_TEST','-DLIFT_VIDEOCORE',*incs]
 files=[eff/'runtime/switch/source/lift_sync.c',h/'runtime/bare/libm_shims.c',tmp/'host-shim.c',tmp/'fixture.c']
 for mode in ['OFF','ON']:
  exe=tmp/('bank-'+mode);c=['aarch64-linux-gnu-gcc','-static',*common,'-DLIFT_HLE_INDEX133='+str(int(mode=='ON')),*files,'-lm','-Wl,--gc-sections','-o',exe]
