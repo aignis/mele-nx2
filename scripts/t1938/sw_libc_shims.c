@@ -1,4 +1,4 @@
-ï»¿/* Provisional HLE implementations for the imports the ARM64 trace actually reaches.
+/* Provisional HLE implementations for the imports the ARM64 trace actually reaches.
 extern void me1_time_yield(uint64_t);
  *
  * This is the piece that makes shims *return* something meaningful instead of the default
