@@ -18,6 +18,11 @@ removed=old[start:end];assert removed.count(b'bl pf_bridge')==1 and b'.word 8, 0
 cc=Path('/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc');tool=dict(path=str(cc),sha256=sha(cc),version=run([str(cc),'--version'],'compiler-version').splitlines()[0]);objects={}
 for label,source in [('original','original.S'),('clean','guest_call.S')]:
  out=T/(label+'.o');run([str(cc),'-c','-g','-fPIE','-mcpu=cortex-a78c+crypto','-mtp=soft',str(O/source),'-o',str(out)],'assemble-'+label);objects[label]=out
+# Pin the assembler actually selected by GCC, plus bank/QEMU tools.
+assembler=run([str(cc),'-print-prog-name=as'],'assembler-path').strip()
+tools={}
+for label,path in [('gcc',str(cc)),('assembler',assembler),('bank-gcc','/usr/bin/aarch64-linux-gnu-gcc'),('qemu','/usr/bin/qemu-aarch64-static')]:
+ tools[label]=dict(path=path,sha256=sha(path),version=run([path,'--version'],'version-'+label).splitlines()[0])
 # Compare executable body and all remaining instruction relocations, shifted by hook length.
 a=Elf(objects['original']);b=Elf(objects['clean'])
 def text(e):return next((i,s) for i,s in enumerate(e.sections) if e.secname(i)=='.text')
@@ -41,8 +46,9 @@ for label,hook in [('original',1),('clean',0)]:
 # Existing zero-call checker treats any ET_REL reference as failure.
 run(['python3',str(O.parent/'tools/verify_elf.py'),str(objects['clean']),'--json',str(O/'object-zero-calls.json')],'verify-object')
 assert {n:sha(O/n) for n in before}==before
+for t in tools.values():assert sha(t['path'])==t['sha256']
 shutil.copy2(objects['clean'],O/'bare_guest_call.o')
-receipt=dict(task='T1967',status='RUNTIME_HOOK_REMOVED_FINAL_ELF_PENDING',global_pass=False,source_commit=f['source_commit'],base_commit=f['base_commit'],sources=f['sources'],compiler=tool,commands=cmds,source_hashes_before=before,source_hashes_after=before,
+receipt=dict(task='T1967',status='RUNTIME_HOOK_REMOVED_FINAL_ELF_PENDING',global_pass=False,source_commit=f['source_commit'],base_commit=f['base_commit'],sources=f['sources'],compiler=tool,toolchain=tools,commands=cmds,source_hashes_before=before,source_hashes_after=before,
  object=dict(path='out/t1967/runtime-hook/bare_guest_call.o',sha256=sha(O/'bare_guest_call.o'),bytes=(O/'bare_guest_call.o').stat().st_size),
  proof=dict(removed_code_and_inline_bytes=28,removed_inline_payload_bytes=16,remaining_executable_body_byte_identical=True,remaining_text_relocations_equal_after_shift=True,pf_bridge_symbols=0,pf_bridge_relocations=0,no_remaining_inline_data_mapping=True,QEMU_cases_per_version=128,versions=['original instrumented with modeled inline-skipping hook','clean production object'],ABI=['x19-x29','d8-d15 lower64','SP and host return','FPCR and FPSR','guest argument registers','guest CALL zero slot with adjacent canaries','guest NZCV input and context writeback','guest RAX result']),
  global_gate=dict(status='PENDING_E2_F1_FINAL_ELF',command='python3 /mnt/v/masseffect/me1-sw2/out/t1967/tools/verify_elf.py F1-final-nx2.elf --json F1-zero-calls.json',required='pass_zero_calls=true and pf_bridge_calls=0 on the complete unstripped executable'),
