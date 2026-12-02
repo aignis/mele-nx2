@@ -1,0 +1,27 @@
+{
+  "inputs": [
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2087-light-bridge/4436b929/sw_gnm_driver.o",
+      "sha256": "2b24354a1f247fab78f50c433e7c9474ef95827db20bebd63863990b87ccb40f"
+    }
+  ],
+  "roots": [
+    {
+      "root": "me1_gnm_packet_dispatch",
+      "status": "PASS_SCALAR_CLOSED_CHAIN",
+      "reachable": [
+        "marker",
+        "me1_gnm_packet_dispatch",
+        "me1_gnm_packet_dispatch.part.0"
+      ],
+      "unresolved": [],
+      "fp_simd": [],
+      "indirect": [],
+      "unknown": []
+    }
+  ],
+  "limitations": [
+    "Object closure only; no subpath or exception-handler certification.",
+    "Link selection, reentry and guest-state equivalence require independent gates."
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "F1_Thor_commit": "5ede81e7e3ba4e885ac40ec35de766b13d17658e",
+  "F1_Thor_receipt": "out/t2049-f1/receipt.json",
+  "F1_Thor_SubmitFlip_s": {
+    "mean": 19.995,
+    "dispersion": 0.156,
+    "windows": "30s warmup + 3x60s"
+  },
+  "F1_bank_commit": "0d3464344a4c98d9f22f31a0e5fa63924a74e425",
+  "F1_bank_receipt": "out/t2078-switch-bank/receipt.json",
+  "F1_bank_result": "21 directed cells PASS; ABI limited x8-x15,NZCV,guest SP,d0",
+  "F1_candidate": {
+    "path": "out/t2033-f1/F1-runtime-ME1.nro",
+    "sha256": "f1bd614cd22b1f17075a2597d787d57e10f24311e09ed67b5f638eeba02aa264",
+    "modified": false
+  },
+  "integration_owner": "E2; no write to integration/me1"
+}

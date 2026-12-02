@@ -1,0 +1,178 @@
+{
+  "inputs": [
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/sw_gnm_driver.o",
+      "sha256": "7b412db2eb3c084ef22ea40b7ad59404413ccbae1c37ddbc488b253330d8a5c0"
+    }
+  ],
+  "roots": [
+    {
+      "root": "me1_gnm_dispatch",
+      "status": "NOT_ELIGIBLE",
+      "reachable": [
+        "__aarch64_read_tp",
+        "abort",
+        "cap_name.constprop.0",
+        "cap_write",
+        "lift_gnm_submit_hook",
+        "lift_pm4_batch_commit_next",
+        "lift_pm4_batch_discard",
+        "lift_pm4_batch_prepare",
+        "lift_service_owner_enter",
+        "lift_service_owner_leave",
+        "live_append",
+        "live_join",
+        "marker",
+        "me1_direct_top",
+        "me1_equeue_signal_flip",
+        "me1_gnm_dispatch",
+        "me1_heap_top",
+        "me1_log",
+        "me1_puts",
+        "memcpy",
+        "mutexLock",
+        "mutexUnlock",
+        "sh",
+        "strlen",
+        "submit",
+        "submit_locked"
+      ],
+      "unresolved": [
+        "__aarch64_read_tp",
+        "abort",
+        "lift_gnm_submit_hook",
+        "lift_pm4_batch_commit_next",
+        "lift_pm4_batch_discard",
+        "lift_pm4_batch_prepare",
+        "lift_service_owner_enter",
+        "lift_service_owner_leave",
+        "me1_direct_top",
+        "me1_equeue_signal_flip",
+        "me1_heap_top",
+        "me1_log",
+        "me1_puts",
+        "memcpy",
+        "mutexLock",
+        "mutexUnlock",
+        "sh",
+        "strlen"
+      ],
+      "fp_simd": [
+        {
+          "function": "me1_gnm_dispatch",
+          "address": "380",
+          "opcode": "ad41f43e",
+          "mnemonic": "ldp",
+          "operands": "q30, q29, [x1, #48]",
+          "fp_simd": true,
+          "unknown": false
+        },
+        {
+          "function": "me1_gnm_dispatch",
+          "address": "388",
+          "opcode": "3cde803f",
+          "mnemonic": "ldur",
+          "operands": "q31, [x1, #-24]",
+          "fp_simd": true,
+          "unknown": false
+        },
+        {
+          "function": "me1_gnm_dispatch",
+          "address": "38c",
+          "opcode": "3d80095f",
+          "mnemonic": "str",
+          "operands": "q31, [x10, #32]",
+          "fp_simd": true,
+          "unknown": false
+        },
+        {
+          "function": "me1_gnm_dispatch",
+          "address": "390",
+          "opcode": "ad00755e",
+          "mnemonic": "stp",
+          "operands": "q30, q29, [x10]",
+          "fp_simd": true,
+          "unknown": false
+        },
+        {
+          "function": "me1_gnm_dispatch",
+          "address": "998",
+          "opcode": "fd400a1f",
+          "mnemonic": "ldr",
+          "operands": "d31, [x16, #16]",
+          "fp_simd": true,
+          "unknown": false
+        },
+        {
+          "function": "me1_gnm_dispatch",
+          "address": "9ac",
+          "opcode": "fd00155f",
+          "mnemonic": "str",
+          "operands": "d31, [x10, #40]",
+          "fp_simd": true,
+          "unknown": false
+        },
+        {
+          "function": "me1_gnm_dispatch",
+          "address": "a1c",
+          "opcode": "fd40061f",
+          "mnemonic": "ldr",
+          "operands": "d31, [x16, #8]",
+          "fp_simd": true,
+          "unknown": false
+        },
+        {
+          "function": "me1_gnm_dispatch",
+          "address": "a2c",
+          "opcode": "fd000d5f",
+          "mnemonic": "str",
+          "operands": "d31, [x10, #24]",
+          "fp_simd": true,
+          "unknown": false
+        },
+        {
+          "function": "me1_gnm_dispatch",
+          "address": "a38",
+          "opcode": "fd400a1f",
+          "mnemonic": "ldr",
+          "operands": "d31, [x16, #16]",
+          "fp_simd": true,
+          "unknown": false
+        },
+        {
+          "function": "me1_gnm_dispatch",
+          "address": "a60",
+          "opcode": "fd00155f",
+          "mnemonic": "str",
+          "operands": "d31, [x10, #40]",
+          "fp_simd": true,
+          "unknown": false
+        },
+        {
+          "function": "me1_gnm_dispatch",
+          "address": "a68",
+          "opcode": "fd400e1f",
+          "mnemonic": "ldr",
+          "operands": "d31, [x16, #24]",
+          "fp_simd": true,
+          "unknown": false
+        },
+        {
+          "function": "me1_gnm_dispatch",
+          "address": "a70",
+          "opcode": "fd001d5f",
+          "mnemonic": "str",
+          "operands": "d31, [x10, #56]",
+          "fp_simd": true,
+          "unknown": false
+        }
+      ],
+      "indirect": [],
+      "unknown": []
+    }
+  ],
+  "limitations": [
+    "Object closure only; no subpath or exception-handler certification.",
+    "Link selection, reentry and guest-state equivalence require independent gates."
+  ]
+}

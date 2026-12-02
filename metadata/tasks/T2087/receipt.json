@@ -1,0 +1,58 @@
+{
+  "task": "T2087",
+  "status": "PARTIAL_WRITER_ISOLATION_QEMU_PASS_BRIDGE_PENDING",
+  "utc": "2026-12-02T15:47:28.420396+00:00",
+  "branch": "e1/t2056-light-bridge",
+  "production_commit": "4436b9292395e2b192d723c38c28ca16e4dcad6f",
+  "fixture_commit": "b9bca6ac61eb7868c07224a8aba4593d5605006c",
+  "writers": 21,
+  "eligible_for_further_bridge_work": 20,
+  "activated_light_names": 0,
+  "tests": {
+    "gate_unit_tests": 5,
+    "QEMU": {
+      "status": "PASS",
+      "returncode": 0,
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-O2",
+        "-fno-pie",
+        "-no-pie",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "/mnt/v/masseffect/wt-e1-plan-runtime/scripts/t2087/equivalence.c",
+        "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/sw_gnm_driver.o",
+        "/mnt/v/masseffect/me1-sw2/out/t2087-light-bridge/4436b929/candidate-test.o",
+        "-Wl,--gc-sections,-Map,/mnt/v/masseffect/me1-sw2/out/t2087-light-bridge/4436b929/equivalence.map",
+        "-o",
+        "/mnt/v/masseffect/me1-sw2/out/t2087-light-bridge/4436b929/equivalence"
+      ],
+      "inputs": {
+        "/mnt/v/masseffect/wt-e1-plan-runtime/scripts/t2087/equivalence.c": "09bb1665f4e0d06d3ef180b03686254c1a7577ffab7710ae77b689f80311fbcf",
+        "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/sw_gnm_driver.o": "7b412db2eb3c084ef22ea40b7ad59404413ccbae1c37ddbc488b253330d8a5c0",
+        "/mnt/v/masseffect/me1-sw2/out/t2087-light-bridge/4436b929/sw_gnm_driver.o": "2b24354a1f247fab78f50c433e7c9474ef95827db20bebd63863990b87ccb40f",
+        "/mnt/v/masseffect/me1-sw2/out/t2087-light-bridge/4436b929/candidate-test.o": "e808c24c9d89bb97b002dfea05cd5223dd0226a5c4bcf8e2d57646c1857f9148",
+        "/mnt/v/masseffect/me1-sw2/out/t2087-light-bridge/4436b929/equivalence": "037df4c223c2e19193fc4fc8d3f921a4477880e1c3deb304eb9a76aa6b2343eb"
+      },
+      "scope": "Direct writer return, args and whole 128KiB arena equivalence; not bridge ABI or Horizon execution."
+    }
+  },
+  "pending": [
+    "Receive existing Investigator 1.6 findings before constructing new bridge",
+    "Reduced bridge preserving guest state, full fallback and reentry",
+    "All-vector and FP sentinel equivalence and exceptional routes",
+    "THOR-2 identical before/after 3x60s and independent gates; no NRO or FTP authorized yet"
+  ],
+  "files": {
+    "out/t2087-light-bridge/handoff.json": "c8fb93d55f8fb447f8dd1352e221905703ca5379f3c15bca8d58795380d338b3",
+    "out/t2087-light-bridge/inventory.json": "5795ceb9fd8e65a9b9ef5ef7ac826e2724299fe4388363813b0d1a57087aed67",
+    "out/t2087-light-bridge/baseline-chain.json": "f261c0da320de0cba841b587a025bf79951abe3d44188e517550abd458165176",
+    "out/t2087-light-bridge/4436b929/compile.json": "fcb275cd2484ba248f8adcd97d2637849a9caacd6f973b95d4fcbd13eeb13215",
+    "out/t2087-light-bridge/4436b929/compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "out/t2087-light-bridge/4436b929/packet-chain.json": "44d18d9d9948534a4fd07ae2c48621a67a28073caff238196cbd828d6c6aafdd",
+    "out/t2087-light-bridge/4436b929/equivalence.json": "2ab196ea5dadbf10d58cdfbb7f2b829b739960d34d148ccdd4f9f045faec289d",
+    "out/t2087-light-bridge/4436b929/equivalence.log": "0cee8ccbd4918f40124cbc12f085a8d7983ec5049ce176b0a307713bfb9be07f",
+    "out/t2087-light-bridge/4436b929/equivalence-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "fixture_source_blobs_match": true
+}
