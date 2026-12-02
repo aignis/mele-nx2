@@ -1,0 +1,63 @@
+{
+  "task": "T2154",
+  "source_commit": "7b41b14e0767d0cb3dc7c9b8eab44c41642ceab2",
+  "objects": [
+    {
+      "member": "backend.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2154-bucket-entry/backend.cpp.o",
+      "sha256": "de6a1d5422afbade34d04efdbf2ec150f7cbfca51433d1671ca8b685fc2fb2ca",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2154-bucket-entry/backend.cpp.o.receipt.json",
+      "receipt_sha256": "038f402d98877022ed92649626670ace6f24befd8df15c7c94e0fcdcd9020162",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2154-bucket-entry/source/renderer/base133/layers/01/backend.cpp",
+      "source_sha256": "e6836435379c481f1ab93c038077c848452724d6f5a344449e2655f7498724fe"
+    },
+    {
+      "member": "src__video_core__buffer_cache__buffer_cache.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2154-bucket-entry/src__video_core__buffer_cache__buffer_cache.cpp.o",
+      "sha256": "330bea0cb38c97bf72e7acaa17678e56e256a311d8166011c3311089c841857b",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2154-bucket-entry/src__video_core__buffer_cache__buffer_cache.cpp.o.receipt.json",
+      "receipt_sha256": "4a2d7fd3e8cd80bfb2314cee61c6c38999688147c57f16d928c2fcfb4baa83e8",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2154-bucket-entry/source/renderer/base133/layers/01/buffer_cache.cpp",
+      "source_sha256": "7d7ca6160055c84826c711ab6993e149cb7acf8cf153169c04ef957bcbbfdda7"
+    },
+    {
+      "member": "src__video_core__amdgpu__liverpool.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2154-bucket-entry/src__video_core__amdgpu__liverpool.cpp.o",
+      "sha256": "5d7629bf48bb9b9c3fe826e0272db8e4c1133c852767998270bbd7f08aeecd72",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2154-bucket-entry/src__video_core__amdgpu__liverpool.cpp.o.receipt.json",
+      "receipt_sha256": "251f0d5e9d020b4c02f339d34e7863d6036523df136dea6c6e2ec29e8fd78a4f",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2154-bucket-entry/source/renderer/base133/layers/09/liverpool.cpp",
+      "source_sha256": "a356fbb97fb16f5926adb4f29df77f124b0f02658d4019421e38a54b042c5dbb"
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2154-bucket-entry/src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+      "sha256": "454557eb70ce544de00a489b4285b8739ff4f631c6215e203987612d1ed42a9e",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2154-bucket-entry/src__video_core__renderer_vulkan__vk_rasterizer.cpp.o.receipt.json",
+      "receipt_sha256": "af5c386f5d0dd3181cac180ed83f0e45a5907fd5e6c7240c96eff338595f9ab2",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2154-bucket-entry/source/renderer/base133/layers/01/vk_rasterizer.cpp",
+      "source_sha256": "6e23a6e518f19d516ccfaa25b604db266d56422018d09f506e6602917e90b1f5"
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_shader_hle.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2154-bucket-entry/src__video_core__renderer_vulkan__vk_shader_hle.cpp.o",
+      "sha256": "7963bf966b15c680f65dae2d80d05ced8f12874e8790d69ddc83382f713e3ae4",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2154-bucket-entry/src__video_core__renderer_vulkan__vk_shader_hle.cpp.o.receipt.json",
+      "receipt_sha256": "c55d60b2a1e9c4a6841951ce90b6283a3ea88b14d6953d899b53acafd2ea01e7",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2154-bucket-entry/source/renderer/base133/layers/01/vk_shader_hle.cpp",
+      "source_sha256": "d219eaafded9fb6ae4195494d98c7729da905e340a11406d0b5d5541a1e66719"
+    },
+    {
+      "member": "src__video_core__texture_cache__texture_cache.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2154-bucket-entry/src__video_core__texture_cache__texture_cache.cpp.o",
+      "sha256": "81a975e5e3256b9b1f28c20eab4ba5e8216254f78279d852fac180d39b743bce",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2154-bucket-entry/src__video_core__texture_cache__texture_cache.cpp.o.receipt.json",
+      "receipt_sha256": "6869656124a7ea347b06f26d370e03f5246e20305c702b83ed00b2e21dd15baf",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2154-bucket-entry/source/renderer/base133/layers/01/texture_cache.cpp",
+      "source_sha256": "5f07e9be1020319b8d1a330d4f0f16f49a31486c9920c3e9c20165970bd68463"
+    }
+  ],
+  "status": "PASS_TARGETED_OBJECTS",
+  "nro": false,
+  "physical": false
+}

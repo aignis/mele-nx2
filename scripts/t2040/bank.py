@@ -26,16 +26,18 @@ namespace ImageFlagBits {constexpr unsigned Picked=128;}
 constexpr int T8_DIAG_COMPUTE=0,T8_COMPUTE_BASE_ADDR=1,T8_COMPUTE_RANGE_OVERLAP=2;
 namespace T8::Diag {int mode;int Get(int){return mode;}}
 struct Image {struct Info {u64 guest_address,guest_size;}info;unsigned flags=0;bool safe=true;bool Overlaps(u64 a,size_t n){return a<info.guest_address+info.guest_size && info.guest_address<a+n;}bool SafeToDownload(){return safe;}};
-struct Table {std::map<u64,ImageIds> pages;int queries=0;ImageIds* find(u64 p){++queries;auto i=pages.find(p);return i==pages.end()?nullptr:&i->second;}};
+namespace boost::container {template<class T,size_t N>using small_vector=std::vector<T>;}
+template<class T>struct MultiLevelPageTable {using E=typename T::Entry;std::map<u64,E> pages;int queries=0;E* find(u64 p){++queries;auto i=pages.find(p);return i==pages.end()?nullptr:&i->second;}};
 struct Traits {static constexpr int PageBits=20;};
 template<class... A>void ignore(A&&...){}
 '''
 cpp=common
 for name,h,c in [('Reference',oldh,oldc),('Candidate',newh,newc)]:
- cpp+='struct '+name+' {Table page_table;std::vector<Image> slot_images;'+methods(h,c,name)+'\n};\n'
+ a=h.index('    using ImageIds =');b=h.index('    using PageTable =',a);b=h.index(';',b)+1
+ cpp+='struct '+name+' {'+h[a:b]+'PageTable page_table;std::vector<Image> slot_images;'+methods(h,c,name)+'\n};\n'
 cpp+=r'''
-template<class C>void reg(C& c,int id){auto& im=c.slot_images[id];for(u64 p=im.info.guest_address>>20;p<=((im.info.guest_address+im.info.guest_size-1)>>20);++p)c.page_table.pages[p].push_back(id);}
-template<class C>void unreg(C& c,int id){for(auto& [p,ids]:c.page_table.pages)std::erase(ids,id);}
+template<class C>void reg(C& c,int id){auto& im=c.slot_images[id];for(u64 p=im.info.guest_address>>20;p<=((im.info.guest_address+im.info.guest_size-1)>>20);++p){if constexpr(requires{typename C::BucketEntry;})c.page_table.pages[p].push_back({im.info.guest_address,im.info.guest_size,id});else c.page_table.pages[p].push_back(id);}}
+template<class C>void unreg(C& c,int id){for(auto& [p,ids]:c.page_table.pages)std::erase_if(ids,[&](const auto& e){if constexpr(requires{e.id;})return e.id==id;else return e==id;});}
 int main(){std::mt19937 rng(5240);size_t cases=0;
 for(int trial=0;trial<800;++trial){Reference r;Candidate c;
  for(int id=0;id<24;++id){u64 a=(rng()%8)*(1<<20)+(rng()%3)*32;u64 n=1+(rng()%(3<<20));Image im{{a,n},unsigned(rng()%16),bool(rng()%2)};r.slot_images.push_back(im);c.slot_images.push_back(im);reg(r,id);reg(c,id);}
