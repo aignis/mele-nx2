@@ -1,0 +1,157 @@
+{
+  "base_commit": "17feab403969d90aca6a0e206d6b1325fe2f4a70",
+  "upstream_commit": "1cf28cbc96c062a255e25f319026d1eb86721237",
+  "upstream_files": [
+    {
+      "path": "common\\bit_array.h",
+      "sha256": "570683efb4e4eb5509e75421f4a0bab9a22fef59bd580cc78a1fd8810e03e106"
+    },
+    {
+      "path": "shader_recompiler\\info.h",
+      "sha256": "98b733c9cf306611d62211b8a5a1101bc8a706b41479a4fcefb28df29284dcbc"
+    },
+    {
+      "path": "shader_recompiler\\recompiler.cpp",
+      "sha256": "dbfca969f249660eebb2d9d788d6c6eaaae5d00ebc2157ec45881c142e3c5997"
+    },
+    {
+      "path": "shader_recompiler\\resource.h",
+      "sha256": "d3b7ebc22944c7499cbfa0a47977172ff30c26b6f3d824726407fd3b98913dba"
+    },
+    {
+      "path": "video_core\\buffer_cache\\memory_tracker.h",
+      "sha256": "c52d4346bc06974ffb15ed4cade25bb300238e0fcb07d21a6bf0a455516dd416"
+    },
+    {
+      "path": "video_core\\buffer_cache\\region_manager.h",
+      "sha256": "020c79dd1e1c1ef8f60ec80d79ceb84cca76a2ca457ba85ff2313913708bc912"
+    },
+    {
+      "path": "video_core\\renderer_vulkan\\vk_rasterizer.cpp",
+      "sha256": "f28ff8da8bd3c0c7bdabef923cc92c4e7d7b312cecf6a1ecdd1832d654487a82"
+    },
+    {
+      "path": "shader_recompiler\\frontend\\control_flow_graph.cpp",
+      "sha256": "e2b7357352e302efdd73fd524aedae023d83a5bc733a3be862c4fffd2898c778"
+    },
+    {
+      "path": "shader_recompiler\\frontend\\control_flow_graph.h",
+      "sha256": "9fc5addd8503544f3743953550a7ec06a752b78d9018574fdcd6d8a685048a84"
+    },
+    {
+      "path": "shader_recompiler\\frontend\\instruction.h",
+      "sha256": "1dadfedc7a9ae73ea926ee0b2e4c6c5c77993048891cee630596e1ac3efb25f4"
+    },
+    {
+      "path": "shader_recompiler\\frontend\\structured_control_flow.cpp",
+      "sha256": "f2f05c1969293bce4dfe6082261fc011e3cec0c131b5b59c1a852f9df8d9915f"
+    },
+    {
+      "path": "shader_recompiler\\ir\\basic_block.cpp",
+      "sha256": "a7eaf69e386a22ccbb28760d2e20243651a0593fb257a4b260c80a582c5f5e5a"
+    },
+    {
+      "path": "shader_recompiler\\ir\\ir_emitter.cpp",
+      "sha256": "4183de757ed19241a10f66f2f360ddde026e7cb7e3b9134da7e0ebff2535b707"
+    },
+    {
+      "path": "shader_recompiler\\ir\\ir_emitter.h",
+      "sha256": "061e951ddd910807f34fc4124bbfc7dc83be6a8b8515821c97e39ba52201b833"
+    },
+    {
+      "path": "shader_recompiler\\ir\\opcodes.h",
+      "sha256": "2a6d331ea89590105f9eac269e5ae102efe25e9cafd09e58942a9b408a693252"
+    },
+    {
+      "path": "shader_recompiler\\ir\\opcodes.inc",
+      "sha256": "de476ebd889576bf3f32b71ad9965f42cb551ed18bb26e5e261c9b9eabc1fef8"
+    },
+    {
+      "path": "shader_recompiler\\ir\\reg.h",
+      "sha256": "9c711aa8d9460adacb28fbf819a97e3ea3b59a30fc0a8409cd93855306fdf05c"
+    },
+    {
+      "path": "shader_recompiler\\ir\\srt_gvn_table.h",
+      "sha256": "e57841fb1d0b5015380e6bd172fe05ac00dc552fd98e43e835cf789f38f2cfac"
+    },
+    {
+      "path": "shader_recompiler\\ir\\passes\\constant_propagation_pass.cpp",
+      "sha256": "32d3c7dc43378868696842630c00550e30bb82f502e41cdcd79b94ee4a63ff94"
+    },
+    {
+      "path": "shader_recompiler\\ir\\passes\\flatten_extended_userdata_pass.cpp",
+      "sha256": "c0fe631fb311d747aaf2884bc8968bc1f5bd012d77d769b328f93d47502b5c81"
+    },
+    {
+      "path": "shader_recompiler\\ir\\passes\\ir_passes.h",
+      "sha256": "47b0a2d046a8f047a13db43616ef4738122a8a17d4ec342372b27897c8be7818"
+    },
+    {
+      "path": "shader_recompiler\\ir\\passes\\lower_user_clip_planes.cpp",
+      "sha256": "1210926486036a158c1faea6bd6a2b48aa37e77682dd51e0a5c50d5799c0ac51"
+    },
+    {
+      "path": "shader_recompiler\\ir\\passes\\readlane_elimination_pass.cpp",
+      "sha256": "b5dc7d06918ca332e01f26e03c2ef6293c2bdf455bfa2b02ed872dd99f325690"
+    },
+    {
+      "path": "shader_recompiler\\ir\\passes\\resource_discover_pass.cpp",
+      "sha256": "8a5830551c64d2b56d9e77082b51db336e68d527313540f5a349282568432220"
+    },
+    {
+      "path": "shader_recompiler\\ir\\passes\\resource_pass.h",
+      "sha256": "b831f9c20422c96f81965a691f6be918dbd1d3a0ca54722286c84a1c128ab4a2"
+    },
+    {
+      "path": "shader_recompiler\\ir\\passes\\resource_patching_pass.cpp",
+      "sha256": "1f7e6d821598ce296f00d43f5bd07ebb9b27b5d69aa68235ffc87345db4741fb"
+    },
+    {
+      "path": "shader_recompiler\\ir\\passes\\shader_info_collection_pass.cpp",
+      "sha256": "3b2a35ab2468323de0f248fcf6ca5148423889defa052af27beea17f351f36d2"
+    },
+    {
+      "path": "shader_recompiler\\ir\\passes\\shared_memory_to_storage_pass.cpp",
+      "sha256": "e56be707a4de4b97c2b5b8f5d01b242cf8d747b3abbbb749f0455425dc0056ea"
+    },
+    {
+      "path": "shader_recompiler\\ir\\passes\\ssa_rewrite_pass.cpp",
+      "sha256": "ddd3461ad32ba7fb8ce4cff683305bb8dfd2bd39d5d594a442c3cbe21087aeb9"
+    },
+    {
+      "path": "shader_recompiler\\frontend\\translate\\scalar_flow.cpp",
+      "sha256": "1885d629c1d9bca5e51d30de7b3fe0e9dbaf6c3b0bc202ae33837a5dc72b1183"
+    },
+    {
+      "path": "shader_recompiler\\frontend\\translate\\vector_memory.cpp",
+      "sha256": "79591dd05d5244713f745fe42dc81fc96cce9dc0682a537dbbe4cd51a0631195"
+    },
+    {
+      "path": "shader_recompiler\\backend\\spirv\\emit_spirv_context_get_set.cpp",
+      "sha256": "4916df8176949e0125cff38a5fab38a8a95cf76f06bb0dd0cdc27ac0c5094183"
+    },
+    {
+      "path": "shader_recompiler\\backend\\spirv\\emit_spirv_image.cpp",
+      "sha256": "15ed58642fef55e53472ddaf66f7f4be7c97062963361ba2eb59a6fbfa3e6059"
+    },
+    {
+      "path": "shader_recompiler\\backend\\spirv\\emit_spirv_instructions.h",
+      "sha256": "0ccc8ed2d2e18e12342f0843fd0527228b4a71ad25f7723731675dc97f2d3098"
+    },
+    {
+      "path": "shader_recompiler\\backend\\spirv\\spirv_emit_context.cpp",
+      "sha256": "b2975223a9440a7b63fb21b2f946835b4a17ea58e3f8a8b625672a8fdce7326b"
+    },
+    {
+      "path": "core\\libraries\\kernel\\threads\\pthread.cpp",
+      "sha256": "d9b496624040120957c39e6ab05edf6a132125db455ae69df722a424c7d230b7"
+    }
+  ],
+  "analysis_byte_identical": true,
+  "pass_info_byte_identical": true,
+  "portable_source_sha256": "1df5425f5763166b3090e7192365e57df0bb55c14c5637d43f612cfc6e3fc113",
+  "candidate_sha256": "9cfc32c7fa7834e8eec6a6ad68282508d889d5d77f6900dbac8975b832c65a5a",
+  "bytecode_version": 2,
+  "production_modified": false,
+  "ready": false
+}

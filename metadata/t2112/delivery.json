@@ -1,0 +1,328 @@
+{
+  "task": "T2112",
+  "status": "MINIMUM_CONCRETE_IR_API_IMPEDIMENT",
+  "ready": false,
+  "production_modified": false,
+  "base_commit": "17feab403969d90aca6a0e206d6b1325fe2f4a70",
+  "upstream_commit": "1cf28cbc96c062a255e25f319026d1eb86721237",
+  "script_commit": "123cc176ca5ece15eb3099e5be140f833187b8e2",
+  "portable_emitter": {
+    "analysis_unchanged": true,
+    "store_ptr": false,
+    "lower_dynamic_read_const": false,
+    "rollback_on_failed_offset": true,
+    "bytecode_version_constant": 2,
+    "cache_serializer_implemented": false,
+    "runtime_integrated": false
+  },
+  "compile": {
+    "attempted_passes": 3,
+    "compiled_passes": 0,
+    "all_fail_on_missing": "IR::Value::TryInst",
+    "opcode_identity_merge_preserves_local": true
+  },
+  "impediment": {
+    "origin_commit": "2651debdd096fb6e39f2cfe65b6411bbad89580f",
+    "origin_pr": 4906,
+    "local_api": "TryInstRecursive, Identity-based values; structurize before SSA",
+    "required_api": "TryInst; upstream unstructured SSA before Discover",
+    "next_step": "Determine smallest compatible IR/CFG prerequisite preserving #4782 provenance and dominance. Do not equate adding a TryInst alias with proven semantic compatibility; entire #4906 not proven necessary."
+  },
+  "tests": {
+    "gcn_srt_reads": "PASS_STANDALONE_REFERENCE_ONLY",
+    "t2107_boundary": "REUSED_UNCHANGED_SHARPFETCH_INPUTS_576_CASES",
+    "actual_discover_flatten_patching": "NOT_RUN_COMPILE_BLOCKED",
+    "read_trace_parity": "NOT_PROVEN_FOR_CANDIDATE",
+    "mapped_guest_limits": "NOT_PROVEN_FOR_CANDIDATE",
+    "cache_rejection": "NOT_IMPLEMENTED",
+    "mutation_between_draws": "NOT_RUN",
+    "ticket_lifetime": "NOT_IMPLEMENTED"
+  },
+  "artifacts": [
+    {
+      "path": "out/t2112-portable-sharp-fetch/candidate/common/bit_array.h",
+      "sha256": "570683efb4e4eb5509e75421f4a0bab9a22fef59bd580cc78a1fd8810e03e106"
+    },
+    {
+      "path": "out/t2112-portable-sharp-fetch/candidate/core/libraries/kernel/threads/pthread.cpp",
+      "sha256": "d9b496624040120957c39e6ab05edf6a132125db455ae69df722a424c7d230b7"
+    },
+    {
+      "path": "out/t2112-portable-sharp-fetch/candidate/shader_recompiler/backend/spirv/emit_spirv_context_get_set.cpp",
+      "sha256": "4916df8176949e0125cff38a5fab38a8a95cf76f06bb0dd0cdc27ac0c5094183"
+    },
+    {
+      "path": "out/t2112-portable-sharp-fetch/candidate/shader_recompiler/backend/spirv/emit_spirv_image.cpp",
+      "sha256": "15ed58642fef55e53472ddaf66f7f4be7c97062963361ba2eb59a6fbfa3e6059"
+    },
+    {
+      "path": "out/t2112-portable-sharp-fetch/candidate/shader_recompiler/backend/spirv/emit_spirv_instructions.h",
+      "sha256": "0ccc8ed2d2e18e12342f0843fd0527228b4a71ad25f7723731675dc97f2d3098"
+    },
+    {
+      "path": "out/t2112-portable-sharp-fetch/candidate/shader_recompiler/backend/spirv/spirv_emit_context.cpp",
+      "sha256": "b2975223a9440a7b63fb21b2f946835b4a17ea58e3f8a8b625672a8fdce7326b"
+    },
+    {
+      "path": "out/t2112-portable-sharp-fetch/candidate/shader_recompiler/frontend/control_flow_graph.cpp",
+      "sha256": "e2b7357352e302efdd73fd524aedae023d83a5bc733a3be862c4fffd2898c778"
+    },
+    {
+      "path": "out/t2112-portable-sharp-fetch/candidate/shader_recompiler/frontend/control_flow_graph.h",
+      "sha256": "9fc5addd8503544f3743953550a7ec06a752b78d9018574fdcd6d8a685048a84"
+    },
+    {
+      "path": "out/t2112-portable-sharp-fetch/candidate/shader_recompiler/frontend/instruction.h",
+      "sha256": "1dadfedc7a9ae73ea926ee0b2e4c6c5c77993048891cee630596e1ac3efb25f4"
+    },
+    {
+      "path": "out/t2112-portable-sharp-fetch/candidate/shader_recompiler/frontend/structured_control_flow.cpp",
+      "sha256": "f2f05c1969293bce4dfe6082261fc011e3cec0c131b5b59c1a852f9df8d9915f"
+    },
+    {
+      "path": "out/t2112-portable-sharp-fetch/candidate/shader_recompiler/frontend/translate/scalar_flow.cpp",
+      "sha256": "1885d629c1d9bca5e51d30de7b3fe0e9dbaf6c3b0bc202ae33837a5dc72b1183"
+    },
+    {
+      "path": "out/t2112-portable-sharp-fetch/candidate/shader_recompiler/frontend/translate/vector_memory.cpp",
+      "sha256": "79591dd05d5244713f745fe42dc81fc96cce9dc0682a537dbbe4cd51a0631195"
+    },
+    {
+      "path": "out/t2112-portable-sharp-fetch/candidate/shader_recompiler/info.h",
+      "sha256": "98b733c9cf306611d62211b8a5a1101bc8a706b41479a4fcefb28df29284dcbc"
+    },
+    {
+      "path": "out/t2112-portable-sharp-fetch/candidate/shader_recompiler/ir/basic_block.cpp",
+      "sha256": "a7eaf69e386a22ccbb28760d2e20243651a0593fb257a4b260c80a582c5f5e5a"
+    },
+    {
+      "path": "out/t2112-portable-sharp-fetch/candidate/shader_recompiler/ir/ir_emitter.cpp",
+      "sha256": "4183de757ed19241a10f66f2f360ddde026e7cb7e3b9134da7e0ebff2535b707"
+    },
+    {
+      "path": "out/t2112-portable-sharp-fetch/candidate/shader_recompiler/ir/ir_emitter.h",
+      "sha256": "061e951ddd910807f34fc4124bbfc7dc83be6a8b8515821c97e39ba52201b833"
+    },
+    {
+      "path": "out/t2112-portable-sharp-fetch/candidate/shader_recompiler/ir/opcodes.h",
+      "sha256": "2a6d331ea89590105f9eac269e5ae102efe25e9cafd09e58942a9b408a693252"
+    },
+    {
+      "path": "out/t2112-portable-sharp-fetch/candidate/shader_recompiler/ir/opcodes.inc",
+      "sha256": "bd93457d55de8166c1bb82b51f4b2f4fe7294c626eebacad719e068887afcaf9"
+    },
+    {
+      "path": "out/t2112-portable-sharp-fetch/candidate/shader_recompiler/ir/passes/constant_propagation_pass.cpp",
+      "sha256": "32d3c7dc43378868696842630c00550e30bb82f502e41cdcd79b94ee4a63ff94"
+    },
+    {
+      "path": "out/t2112-portable-sharp-fetch/candidate/shader_recompiler/ir/passes/flatten_extended_userdata_pass.cpp",
+      "sha256": "6be277237598d014ff61e79706d44a2bd4ef6923badcf9d5f81eff45d1d07128"
+    },
+    {
+      "path": "out/t2112-portable-sharp-fetch/candidate/shader_recompiler/ir/passes/ir_passes.h",
+      "sha256": "47b0a2d046a8f047a13db43616ef4738122a8a17d4ec342372b27897c8be7818"
+    },
+    {
+      "path": "out/t2112-portable-sharp-fetch/candidate/shader_recompiler/ir/passes/lower_user_clip_planes.cpp",
+      "sha256": "1210926486036a158c1faea6bd6a2b48aa37e77682dd51e0a5c50d5799c0ac51"
+    },
+    {
+      "path": "out/t2112-portable-sharp-fetch/candidate/shader_recompiler/ir/passes/readlane_elimination_pass.cpp",
+      "sha256": "b5dc7d06918ca332e01f26e03c2ef6293c2bdf455bfa2b02ed872dd99f325690"
+    },
+    {
+      "path": "out/t2112-portable-sharp-fetch/candidate/shader_recompiler/ir/passes/resource_discover_pass.cpp",
+      "sha256": "8a5830551c64d2b56d9e77082b51db336e68d527313540f5a349282568432220"
+    },
+    {
+      "path": "out/t2112-portable-sharp-fetch/candidate/shader_recompiler/ir/passes/resource_pass.h",
+      "sha256": "b831f9c20422c96f81965a691f6be918dbd1d3a0ca54722286c84a1c128ab4a2"
+    },
+    {
+      "path": "out/t2112-portable-sharp-fetch/candidate/shader_recompiler/ir/passes/resource_patching_pass.cpp",
+      "sha256": "1f7e6d821598ce296f00d43f5bd07ebb9b27b5d69aa68235ffc87345db4741fb"
+    },
+    {
+      "path": "out/t2112-portable-sharp-fetch/candidate/shader_recompiler/ir/passes/shader_info_collection_pass.cpp",
+      "sha256": "3b2a35ab2468323de0f248fcf6ca5148423889defa052af27beea17f351f36d2"
+    },
+    {
+      "path": "out/t2112-portable-sharp-fetch/candidate/shader_recompiler/ir/passes/shared_memory_to_storage_pass.cpp",
+      "sha256": "e56be707a4de4b97c2b5b8f5d01b242cf8d747b3abbbb749f0455425dc0056ea"
+    },
+    {
+      "path": "out/t2112-portable-sharp-fetch/candidate/shader_recompiler/ir/passes/srt.h",
+      "sha256": "01182bfbf34ecabc68a98ed6891d9bebcb62473da4330d12a91fa4360f593e08"
+    },
+    {
+      "path": "out/t2112-portable-sharp-fetch/candidate/shader_recompiler/ir/passes/ssa_rewrite_pass.cpp",
+      "sha256": "ddd3461ad32ba7fb8ce4cff683305bb8dfd2bd39d5d594a442c3cbe21087aeb9"
+    },
+    {
+      "path": "out/t2112-portable-sharp-fetch/candidate/shader_recompiler/ir/reg.h",
+      "sha256": "9c711aa8d9460adacb28fbf819a97e3ea3b59a30fc0a8409cd93855306fdf05c"
+    },
+    {
+      "path": "out/t2112-portable-sharp-fetch/candidate/shader_recompiler/ir/srt_gvn_table.h",
+      "sha256": "e57841fb1d0b5015380e6bd172fe05ac00dc552fd98e43e835cf789f38f2cfac"
+    },
+    {
+      "path": "out/t2112-portable-sharp-fetch/candidate/shader_recompiler/recompiler.cpp",
+      "sha256": "dbfca969f249660eebb2d9d788d6c6eaaae5d00ebc2157ec45881c142e3c5997"
+    },
+    {
+      "path": "out/t2112-portable-sharp-fetch/candidate/shader_recompiler/resource.h",
+      "sha256": "d3b7ebc22944c7499cbfa0a47977172ff30c26b6f3d824726407fd3b98913dba"
+    },
+    {
+      "path": "out/t2112-portable-sharp-fetch/candidate/video_core/buffer_cache/memory_tracker.h",
+      "sha256": "c52d4346bc06974ffb15ed4cade25bb300238e0fcb07d21a6bf0a455516dd416"
+    },
+    {
+      "path": "out/t2112-portable-sharp-fetch/candidate/video_core/buffer_cache/region_manager.h",
+      "sha256": "020c79dd1e1c1ef8f60ec80d79ceb84cca76a2ca457ba85ff2313913708bc912"
+    },
+    {
+      "path": "out/t2112-portable-sharp-fetch/candidate/video_core/renderer_vulkan/vk_rasterizer.cpp",
+      "sha256": "f28ff8da8bd3c0c7bdabef923cc92c4e7d7b312cecf6a1ecdd1832d654487a82"
+    },
+    {
+      "path": "out/t2112-portable-sharp-fetch/cleanup.json",
+      "sha256": "bff8861db960e30c22bb816cf3b93c7a828e0f61fe18d4186642fbb1e084a473"
+    },
+    {
+      "path": "out/t2112-portable-sharp-fetch/cleanup.py",
+      "sha256": "f0398c6787c112ba8874346b587185ea4a35182f6064e1dd558c847a44581247"
+    },
+    {
+      "path": "out/t2112-portable-sharp-fetch/compile-results.json",
+      "sha256": "95241e6672b0ceda0b6f3a508ed4693c5b8d155f22691670a95e7c373504888d"
+    },
+    {
+      "path": "out/t2112-portable-sharp-fetch/compile.py",
+      "sha256": "6e17189ecbca75160bf3d75225f4fd1a99ab1eb1f7a6538da64faab0aa2a587f"
+    },
+    {
+      "path": "out/t2112-portable-sharp-fetch/disk.json",
+      "sha256": "656b2ba66eec19e8d31784fd962a3318103485b680aea451d0079ff063bf07f3"
+    },
+    {
+      "path": "out/t2112-portable-sharp-fetch/flatten_extended_userdata_pass.log",
+      "sha256": "1b67cda694670e5bf37de8810eab6dd60b7fb039be57f786109f671938e1ddee"
+    },
+    {
+      "path": "out/t2112-portable-sharp-fetch/flatten_extended_userdata_pass.snapshot.log",
+      "sha256": "1b67cda694670e5bf37de8810eab6dd60b7fb039be57f786109f671938e1ddee"
+    },
+    {
+      "path": "out/t2112-portable-sharp-fetch/gcn_srt_reads.compile.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "out/t2112-portable-sharp-fetch/gcn_srt_reads.json",
+      "sha256": "403e931c1d0d72b2826fef8385a63f0b9063f69c0902e7988a5eb3097027f047"
+    },
+    {
+      "path": "out/t2112-portable-sharp-fetch/gcn_srt_reads.run.log",
+      "sha256": "dc0f84d445a829eaa304282e6fcd037943d5f0331336479fdcf7242470bd23eb"
+    },
+    {
+      "path": "out/t2112-portable-sharp-fetch/materialization.json",
+      "sha256": "8aafcc0904ea7e571f0203d4295704aa2ddec7ef90333affc2e7edfa37b716ed"
+    },
+    {
+      "path": "out/t2112-portable-sharp-fetch/prerequisite/src/shader_recompiler/ir/basic_block.h",
+      "sha256": "2de7f6ad7ba11b4e32e0041698f602922efae200d95bd868244d0d3e446094fb"
+    },
+    {
+      "path": "out/t2112-portable-sharp-fetch/prerequisite/src/shader_recompiler/ir/microinstruction.h",
+      "sha256": "e062aadc4077cc8ba4800db7996cfee60b76e9a58fd809bfcfae3dc7caf3bd9e"
+    },
+    {
+      "path": "out/t2112-portable-sharp-fetch/prerequisite/src/shader_recompiler/ir/program.h",
+      "sha256": "e1481a0baef89c9310fb23416ec5e6273d90a3f74d90abb1b8aa3d750ce99a54"
+    },
+    {
+      "path": "out/t2112-portable-sharp-fetch/prerequisite/src/shader_recompiler/ir/value.h",
+      "sha256": "c6102c30ea8f257ef9cc47fa7ddcc889f687aac089a69e484d743e316cb184ec"
+    },
+    {
+      "path": "out/t2112-portable-sharp-fetch/prerequisite/src/shader_recompiler/recompiler.cpp",
+      "sha256": "b5ae1b849b54d2ba767c42cb9724cd8d4d93ec0c2dbbab068f6777ddefd597d8"
+    },
+    {
+      "path": "out/t2112-portable-sharp-fetch/prerequisite.json",
+      "sha256": "9b9926a9f61e781c865ad4c328e680eb3d4d993a8e981c833ef60e67766c10fb"
+    },
+    {
+      "path": "out/t2112-portable-sharp-fetch/prerequisite.patch",
+      "sha256": "b1ac7cbf88b38abc18143e308a6aa6be6b0b3e2e53f4c4f49527be18a4199b8d"
+    },
+    {
+      "path": "out/t2112-portable-sharp-fetch/prerequisite.py",
+      "sha256": "19239400cd5bb549b113bb11dd69e186b4cd4a0a907c81989290b84398569542"
+    },
+    {
+      "path": "out/t2112-portable-sharp-fetch/preserved/gcn_srt_reads",
+      "sha256": "39f7dd2aa4c3d936687a7572fd93d3b66619d143e1de0206ba5e4b579af7ad4c"
+    },
+    {
+      "path": "out/t2112-portable-sharp-fetch/preserved/local.inc",
+      "sha256": "e47a0b6b3d75872dd39f783ee893e022fa1bf199847a4b8b2ea7ffe60f00f182"
+    },
+    {
+      "path": "out/t2112-portable-sharp-fetch/preserved/parent.inc",
+      "sha256": "01c15a5e6c60986633d9a18ecf6c8810a858693606897f27d81057223a642e17"
+    },
+    {
+      "path": "out/t2112-portable-sharp-fetch/preserved/upstream.inc",
+      "sha256": "de476ebd889576bf3f32b71ad9965f42cb551ed18bb26e5e261c9b9eabc1fef8"
+    },
+    {
+      "path": "out/t2112-portable-sharp-fetch/reference/runtime.cpp",
+      "sha256": "9d09542f8ab24b4a17fd385c7108c4d3f51f6809c079baf005e4be228d5465e9"
+    },
+    {
+      "path": "out/t2112-portable-sharp-fetch/reference/src/common/arch.h",
+      "sha256": "423677ca594bc3b53f6f058ea206bc3f77f0f4e5836520b722a107d7f5e07cc0"
+    },
+    {
+      "path": "out/t2112-portable-sharp-fetch/reference/src/common/types.h",
+      "sha256": "d3f683316c81841456578d5faa3796ffda157c693dba7b558e18220a3b12a4bc"
+    },
+    {
+      "path": "out/t2112-portable-sharp-fetch/reference/src/shader_recompiler/ir/passes/srt.h",
+      "sha256": "fa1e90bab8c06adf89e39698d4771f1d50e4f9798a6bb73cac7b3b4cc27b2683"
+    },
+    {
+      "path": "out/t2112-portable-sharp-fetch/reference/tests/srt_reads.cpp",
+      "sha256": "39a918fc227710f965a803d7259ee861082e62a87d74f2568862c6bdefeda72e"
+    },
+    {
+      "path": "out/t2112-portable-sharp-fetch/reference_test.py",
+      "sha256": "e2ec5daa23bf21dc88e8fdcc1de228a46f3cdd47226e041e459292b034f992b3"
+    },
+    {
+      "path": "out/t2112-portable-sharp-fetch/resource_discover_pass.log",
+      "sha256": "387d15395ff36f116ff7f9c95c7157a301004bc407e433d739cf8e7075b806de"
+    },
+    {
+      "path": "out/t2112-portable-sharp-fetch/resource_discover_pass.snapshot.log",
+      "sha256": "172755f116e9a151d685aca487877272d279d6e29c16c9a88ec9446365f21a6b"
+    },
+    {
+      "path": "out/t2112-portable-sharp-fetch/resource_patching_pass.log",
+      "sha256": "f8e13d0b4c9ca918feb2d074f1335f92a13d395fa5b143aaf76f3bd4e7e629f5"
+    },
+    {
+      "path": "out/t2112-portable-sharp-fetch/resource_patching_pass.snapshot.log",
+      "sha256": "bb436b6267fca64057299fb57dd0858b47338e299d8924e18b0f05a8412e5af1"
+    },
+    {
+      "path": "out/t2112-portable-sharp-fetch/snapshot-compile-results.json",
+      "sha256": "8bfcd5568e5f4d005731de3db5d135bdc90b0e26b0cb212d8a0141f1273f195f"
+    }
+  ],
+  "utc": "2026-12-02T16:45:35.008121+00:00"
+}

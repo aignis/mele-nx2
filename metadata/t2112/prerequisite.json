@@ -1,0 +1,35 @@
+{
+  "base_commit": "17feab403969d90aca6a0e206d6b1325fe2f4a70",
+  "upstream_commit": "1cf28cbc96c062a255e25f319026d1eb86721237",
+  "prerequisite_commit": "2651debdd096fb6e39f2cfe65b6411bbad89580f",
+  "opcode_merge_clean": true,
+  "identity_retained": true,
+  "old_value_has_try_inst": false,
+  "old_value_has_try_inst_recursive": true,
+  "upstream_value_has_try_inst": true,
+  "prerequisite_files": [
+    {
+      "path": "src/shader_recompiler/ir/value.h",
+      "sha256": "c6102c30ea8f257ef9cc47fa7ddcc889f687aac089a69e484d743e316cb184ec"
+    },
+    {
+      "path": "src/shader_recompiler/ir/microinstruction.h",
+      "sha256": "e062aadc4077cc8ba4800db7996cfee60b76e9a58fd809bfcfae3dc7caf3bd9e"
+    },
+    {
+      "path": "src/shader_recompiler/ir/basic_block.h",
+      "sha256": "2de7f6ad7ba11b4e32e0041698f602922efae200d95bd868244d0d3e446094fb"
+    },
+    {
+      "path": "src/shader_recompiler/ir/program.h",
+      "sha256": "e1481a0baef89c9310fb23416ec5e6273d90a3f74d90abb1b8aa3d750ce99a54"
+    },
+    {
+      "path": "src/shader_recompiler/recompiler.cpp",
+      "sha256": "b5ae1b849b54d2ba767c42cb9724cd8d4d93ec0c2dbbab068f6777ddefd597d8"
+    }
+  ],
+  "prerequisite_patch_sha256": "b1ac7cbf88b38abc18143e308a6aa6be6b0b3e2e53f4c4f49527be18a4199b8d",
+  "limitation": "Snapshot Opcode::Identity errors are drift, not evidence that the full prerequisite must be ported. The fresh compile retains Identity and isolates missing IR APIs. No claim that entire #4906 is necessary or sufficient.",
+  "ready": false
+}
