@@ -8,7 +8,7 @@ def sha(p):
  with Path(p).open('rb') as f:
   for b in iter(lambda:f.read(1024*1024),b''):h.update(b)
  return h.hexdigest()
-def remaining():return max(0, int(1796212766-time.time()))
+def remaining():return max(0, int(1796216366-time.time()))
 def call(args,timeout=680):
  p=subprocess.run([adb,'-s',serial,*args],capture_output=True,text=True,timeout=timeout)
  with (O/'adb.jsonl').open('a',encoding='utf-8') as f:f.write(json.dumps(dict(utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),args=args,rc=p.returncode,stdout=p.stdout,stderr=p.stderr))+'\n')
