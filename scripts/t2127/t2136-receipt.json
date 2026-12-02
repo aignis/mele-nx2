@@ -1,0 +1,56 @@
+{
+  "task": "T2136",
+  "base": "25b206be3f2d1cc59851f69a300811116efd33d4",
+  "status": "BLOCKED_COMPILE",
+  "closure_objects": 185,
+  "successful_objects": [
+    {
+      "object": "CMakeFiles/shadps4.dir/src/video_core/renderer_vulkan/vk_rasterizer.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2136-coherent-replay/objects/0.o",
+      "sha256": "dc8c9c524ba67a9f459898a86a1b98e810ed4997e9100be68eba66af22816e46",
+      "dependency_count": 2102
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/common/logging/log.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2136-coherent-replay/objects/1.o",
+      "sha256": "b3ce841959681230bae2046cc749a1355f74aac6b6ff8b9a346c61519b209e61",
+      "dependency_count": 1120
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/common/native_clock.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2136-coherent-replay/objects/2.o",
+      "sha256": "1edb35839be94691f882e32100950ec64f764dd9f2ddf2cc102719723514508b",
+      "dependency_count": 636
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/common/rdtsc.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2136-coherent-replay/objects/3.o",
+      "sha256": "d8488fde3f2f964c2ea53c8c366c47c2f053730b57b1b6907c518770d80e47c6",
+      "dependency_count": 561
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/address_space.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2136-coherent-replay/objects/4.o",
+      "sha256": "a080864b9c9eb7861b709c00a913a0009449aa621cf88e2de8489e23ed81f1b2",
+      "dependency_count": 1580
+    }
+  ],
+  "first_blocker": "CMakeFiles/shadps4.dir/src/core/debug_state.cpp.o",
+  "phases": {
+    "init": "NOT_REACHED",
+    "register": "NOT_REACHED",
+    "submit": "NOT_REACHED",
+    "present": "NOT_REACHED",
+    "readback": "NOT_REACHED",
+    "drain": "NOT_REACHED"
+  },
+  "cause": "core/debug_state.cpp includes upstream core/libraries/kernel/time.h via a quoted sibling include; amdgpu/pm4_cmds.h resolves the overlay copy by -I. Both use pragma once but are distinct physical files, causing type/constant redefinitions.",
+  "next_step": "Use one staged coherent source/include tree for the remaining consumers; do not compile upstream .cpp files beside original headers while overlay shadows the same headers.",
+  "artifacts": {
+    "result.json": "5e8f4474d370fc2519d86605d2171b127dde1ef9eb0ef4f7e7666d82fb3a22f7",
+    "source-identity.json": "ff34383843a1be185616e75f5da60732c6d5a238c9bab2668db6cb65c45e40f0",
+    "5-compile.log": "a468bc68aa6d1e2aeaed00f34ebf749f4d8be67c2be832bbd4300cf643436be3",
+    "source.tar": "e2b06f994559d29efae5d3ce8e867aa1aa463a8d67dd2b17aa746185c692b451",
+    "blobs.txt": "fcedfa7b3a8ad9ca3edabc098cbedbb0f6dcedfcb2087007525352c9f0258185"
+  }
+}
