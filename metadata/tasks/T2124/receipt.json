@@ -1,11 +1,11 @@
 {
   "task": "T2124",
-  "source_commit": "82dca63ef4f11cbd67681244bd62d909bb3e7a58",
+  "source_commit": "2ce6529ff395624eeebc02a3887e891c16710c77",
   "files": {
     "probe/sparse/source/main.c": "979cbbf0e32aa4c55dc9120eff01b0c5392b69cdd2fffd686cb2d5e49a364890",
     "renderer/probe/sparse_probe.c": "360c7e199e0fc62928837836a9ef5225a6ecea336cfd543b35ee6dbde66e5fe4",
     "renderer/probe/test_sparse.c": "b928e6b7b57a40e2710eba3bc24efffe89d3a8af83f5e2c6ef17c566b6d22602",
-    "scripts/t2124/quick.sh": "5e50437608e8d2319487d356b2364f40c17abc9acf9eff512e71cbc6187d19fc"
+    "scripts/t2124/quick.sh": "32836f2cea23245383483821a4e6efd47e00de18468c467140105d9d74a9d79e"
   },
   "composition_entry": "probe/sparse/source/main.c (compile this only; includes sparse_probe.c and existing capability probe, not separate translation units)",
   "composition": "Use existing probe/nro Makefile flags/libounce/OunceVK libraries in integration/me1; -ffunction-sections/-fdata-sections and --gc-sections. No game objects.",
@@ -26,5 +26,6 @@
   "nro": false,
   "ftp": false,
   "physical": false,
-  "limits": "Not a hardware capability result or sparse binding validation; E2 must compose/link on integration/me1 and run hardware gate. SD initialization precedes watchdog; full boot duration still requires physical confirmation."
+  "limits": "Not a hardware capability result or sparse binding validation; E2 must compose/link on integration/me1 and run hardware gate. SD initialization precedes watchdog; full boot duration still requires physical confirmation.",
+  "quick_runner_result": "PASS six mock cases and Switch syntax; runner resolves root without Git/WSL worktree dependency"
 }
