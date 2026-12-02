@@ -26,7 +26,8 @@
     "limit": "Frozen source structure/labels/operation words at selected site match object; no claim that current source generated inherited object.",
     "relocation_records_inventoried": 120,
     "direct_relocation_targets_resolved": 0,
-    "intermediate_targets_unresolved": 3
+    "intermediate_targets_unresolved": 0,
+    "veneer_targets_resolved": 3
   },
   "inventory": {
     "labels": 184,
@@ -134,8 +135,7 @@
   },
   "blockers": [
     "No certified effective fault/exception PC consumer contract for moved slow LDR/fast LDAPR and moved interior host PCs; need establish diagnostic-only vs recovery/dispatch use and remap those supported entries.",
-    "No complete effective external indirect/resume-entry enumeration; code_125 local labels/relocations alone do not certify runtime dispatch tables or saved host-PC return sites. Audit actual producers/consumers for this function, not arbitrary corrupted pointers.",
-    "CALL26 destinations include 3 distinct intermediate targets not yet resolved to final symbols; inventoried raw words, no complete relocated-call binding claim."
+    "No complete effective external indirect/resume-entry enumeration; code_125 local labels/relocations alone do not certify runtime dispatch tables or saved host-PC return sites. Audit actual producers/consumers for this function, not arbitrary corrupted pointers."
   ],
   "decision": "Concrete in-range layout exists; BLOCKED for production rewrite until enumerated entry/fault contracts are closed. Does not generalize to other diamonds.",
   "bank_reuse": "T1880 model and corrected T1881 bank provide isolated layout/width/primitive controls only; no test rerun and no physical weak-order/performance claim.",
@@ -148,8 +148,8 @@
     "out/night-20261201/tso-fallthrough-real-site/analyze.py": "6ddcd8a746b55221eab12790cddaf36a8458cc4b30b2026a0d2e29d7a8210f10",
     "out/night-20261201/tso-fallthrough-real-site/inventory.json": "dcdb85fd3280743cd3866829373dc0110183cfa2f9fa164141570a92af7e92eb",
     "out/night-20261201/tso-fallthrough-real-site/function-original.txt": "97af86284998a13d5125999349a9a7b17b323fa0aadc10f92c7a35a6aab2a4e1",
-    "out/night-20261201/tso-fallthrough-real-site/finalize.py": "ec088cf5c93bd0294c5cba9c1bbf2fcbdcbb208079c2c7982350b51b2bfb5969",
-    "out/night-20261201/tso-fallthrough-real-site/linked-intermediate-targets.json": "30042046ecf68fd4bd5babdb8006ce910830666981be732ad9af59fbd93be674",
+    "out/night-20261201/tso-fallthrough-real-site/finalize.py": "901b3cb31d387806f4a3282928460dfeeb980099424cbb70ead42720d8e5b4df",
+    "out/night-20261201/tso-fallthrough-real-site/linked-intermediate-targets.json": "f0a6a9be0a3b7d919731780fb39fcadce1469a0f0567147cd4ce2bbe46edb975",
     "out/night-20261201/tso-fallthrough-real-site/selected-site-words.json": "c46fc79396b4932dc57b55bbe40e121e3a128683be6e23c5c42f1dab42fc2f83"
   },
   "limits": [
@@ -159,6 +159,6 @@
     "Original object CALL edges in inventory retain relocation placeholders; use relocation records and decoded final destinations for effective calls.",
     "Candidate instruction map is a proposal, not effective emitted metadata. Deleted original slow-return B maps to candidate return B; no arbitrary-PC corruption assumption required."
   ],
-  "first_cut_utc": "2026-12-02T06:19:05.654881+00:00",
+  "first_cut_utc": "2026-12-02T06:19:48.564032+00:00",
   "command_budget": "Under20 tool/shell batches; first cut, no compile/link/test execution."
 }
