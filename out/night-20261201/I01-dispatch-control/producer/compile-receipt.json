@@ -1,0 +1,89 @@
+{
+  "schema_version": "2.0",
+  "producer_kind": "compile_wrapper",
+  "producer_tool": "compile_with_receipt.py",
+  "started_utc": "2026-12-02T00:50:53.996731Z",
+  "finished_utc": "2026-12-02T00:50:56.638504Z",
+  "duration_s": 2.641808,
+  "cwd": "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869",
+  "toolchain": {
+    "compiler_path": "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+    "compiler_realpath": "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+    "compiler_sha256": "9504c291350607593defc0bf3d042d5ed5eb61668d2ca0b22594f7174d952a4b",
+    "compiler_version": "aarch64-none-elf-gcc (devkitA64) 15.2.0"
+  },
+  "command": [
+    "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+    "-g",
+    "-Wall",
+    "-Wextra",
+    "-O2",
+    "-ffunction-sections",
+    "-mcpu=cortex-a78c+crypto",
+    "-mtp=soft",
+    "-fPIE",
+    "-D__SWITCH__",
+    "-c",
+    "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hash/dispatch_gen.c",
+    "-o",
+    "/tmp/me1-build/t1781/dispatch_gen.o"
+  ],
+  "compile_returncode": 0,
+  "sources": [
+    {
+      "origin": "generated",
+      "local_path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hash/dispatch_gen.c",
+      "sha256_before": "83cf695390d6c8baa5fd7c885eccb674e41ba84ba5c1c573c488708635aed28a",
+      "sha256_after": "83cf695390d6c8baa5fd7c885eccb674e41ba84ba5c1c573c488708635aed28a"
+    }
+  ],
+  "headers": [],
+  "depfile": null,
+  "transformations": [
+    {
+      "name": "N02-immutable-hash-1b",
+      "command": [
+        "/usr/bin/python3",
+        "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/indirect_hash_n02/transform.py",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/dispatch_gen_patched.c",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hash/dispatch_gen.c"
+      ],
+      "started_utc": "2026-12-02T00:50:53.461962Z",
+      "finished_utc": "2026-12-02T00:50:53.881093Z",
+      "returncode": 0,
+      "script": {
+        "origin": "git",
+        "repo": "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869",
+        "commit": "9942c037f6c16eba5c5cd9610beddc4cb6deb4a8",
+        "git_path": "scripts/indirect_hash_n02/transform.py",
+        "git_blob_oid": "2d25c44144667cfe10bdfd82bbc00adc6e767765",
+        "git_blob_sha256": "aa5e2fc8c6b90c6547ae5c1b25366a43dd419e4f5952f18780d711a1acc37589",
+        "local_path": "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/indirect_hash_n02/transform.py",
+        "sha256_before": "0ad38bcc2ed12b5be0141e2126adeb435b6335c9cf6cc38946b53b5902a57a75",
+        "sha256_after": "0ad38bcc2ed12b5be0141e2126adeb435b6335c9cf6cc38946b53b5902a57a75"
+      },
+      "inputs": [
+        {
+          "origin": "local",
+          "local_path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/dispatch_gen_patched.c",
+          "sha256_before": "05d43782ea4f68e432c517ac3d46060bbd0a4452fcb75313428fb813869aead6",
+          "sha256_after": "05d43782ea4f68e432c517ac3d46060bbd0a4452fcb75313428fb813869aead6"
+        }
+      ],
+      "outputs": [
+        {
+          "local_path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hash/dispatch_gen.c",
+          "sha256_after": "83cf695390d6c8baa5fd7c885eccb674e41ba84ba5c1c573c488708635aed28a",
+          "size_bytes": 6709992
+        }
+      ]
+    }
+  ],
+  "object": {
+    "name": "dispatch_gen.o",
+    "path": "/tmp/me1-build/t1781/dispatch_gen.o",
+    "sha256": "1f38f809955b6c6db3c5ad9ef02d4266328644df66f42c95a3c132bb8baae038",
+    "size_bytes": 10248656
+  },
+  "receipt_digest_sha256": "09f0c690b790fc90c46a0605b031ef75a7621470fd1905ec4521e9d845cdfaf7"
+}
