@@ -14,11 +14,11 @@ guards=[json.loads(x) for x in (T/'trap-guard.jsonl').read_text().splitlines()];
 
 # Test observer against exact retained core object, never a recompiled substitute.
 import importlib.util
-for n in ['heap_probe.c','heap_test.c','heap_abi.h']:
+for n in ['heap_probe.c','heap_test.c','heap_mocks.c','heap_abi.h']:
  p=W/'scripts/t1957'/n;b=subprocess.check_output(['git','-C','/mnt/v/masseffect/me1-sw2','show',C+':scripts/t1957/'+n]);assert b==p.read_bytes()
 core=Path('/mnt/v/masseffect/me1-sw2/out/t1931-thor133/objects/lift_heap_core.o');assert hashlib.sha256(core.read_bytes()).hexdigest()=='db44ef89e45f9a58d7fcf8f785dce3683ed0962cc576fc435017561de92ca5bf'
 wraps=['lift_heap_malloc','lift_heap_calloc','lift_heap_realloc','lift_heap_memalign','lift_heap_dispatch','lift_fast_heap_malloc','lift_fast_heap_calloc','lift_fast_heap_realloc']
-cmd=['aarch64-linux-gnu-gcc','-static','-O1','-g','-ffixed-x26','-ffixed-x28',str(W/'scripts/t1957/heap_probe.c'),str(W/'scripts/t1957/heap_test.c'),str(core),'-o',str(T/'heap_test')]+['-Wl,--wrap='+x for x in wraps]
+cmd=['aarch64-linux-gnu-gcc','-static','-O1','-g','-ffixed-x26','-ffixed-x28',str(W/'scripts/t1957/heap_probe.c'),str(W/'scripts/t1957/heap_test.c'),str(W/'scripts/t1957/heap_mocks.c'),str(core),'-o',str(T/'heap_test')]+['-Wl,--wrap='+x for x in wraps]
 subprocess.run(cmd,check=True);p=subprocess.run(['qemu-aarch64-static',str(T/'heap_test')],cwd=T,capture_output=True,text=True,timeout=30);(O/'heap-qemu.log').write_text(p.stdout+p.stderr);assert p.returncode==0,p.stdout+p.stderr
 for reason in ['request_exceeds_capacity','fragmentation_no_contiguous_fit','insufficient_total_free','fitting_free_block_missed']:assert 'reason='+reason in p.stdout,reason
 assert 'entry_size=152601' in p.stdout and 'guest_caller=0x164a28b' in p.stdout

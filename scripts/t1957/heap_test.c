@@ -5,11 +5,8 @@
 #include <string.h>
 #include "heap_abi.h"
 uint8_t *guest;
-static LiftHeap h;
-int lift_heap_dispatch(const char*n,const uint64_t*a,uint64_t*r){assert(!strcmp(n,"malloc"));*r=lift_heap_malloc(&h,a[5]);return 1;}
-uint64_t lift_fast_heap_malloc(uint8_t*b,uint64_t n,uint64_t c,uint64_t d){(void)b;(void)c;(void)d;return lift_heap_malloc(&h,n);}
-uint64_t lift_fast_heap_calloc(uint8_t*b,uint64_t n,uint64_t c,uint64_t d){(void)b;(void)d;return lift_heap_calloc(&h,n,c);}
-uint64_t lift_fast_heap_realloc(uint8_t*b,uint64_t p,uint64_t n,uint64_t d){(void)b;(void)d;return lift_heap_realloc(&h,p,n);}
+LiftHeap h;
+extern int lift_heap_dispatch(const char*,const uint64_t*,uint64_t*);
 extern uint64_t __real_lift_heap_malloc(LiftHeap*,uint64_t);
 int main(void){
  guest=calloc(1,1<<20);assert(guest);lift_heap_init(&h,guest,4096,65536);
