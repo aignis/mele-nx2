@@ -1,0 +1,41 @@
+{
+  "status": "PASS_AARCH64_QEMU",
+  "results": [
+    {
+      "mode": 1,
+      "rc": 0
+    },
+    {
+      "mode": 2,
+      "rc": 0
+    },
+    {
+      "mode": 6,
+      "rc": 0
+    },
+    {
+      "mode": 5,
+      "rc": 0
+    },
+    {
+      "mode": 4,
+      "rc": 0
+    },
+    {
+      "mode": 8,
+      "rc": 0
+    }
+  ],
+  "limits": [
+    "AArch64 QEMU: mocked Horizon/GPU; accelerated clock; no physical timing claim",
+    "synthetic accelerated45s",
+    "session sink bodies inherited from bank; final selection still E2",
+    "mode8 fatal before conflicting principal retained",
+    "joins verified before caller can close session"
+  ],
+  "owner_generation_retirement_reentry": "PASS",
+  "armed_after_120s_without_mark": "PASS",
+  "CXX_adapter": "Clang19 target AArch64, installed GCC13 config headers, Linux AArch64 libstdc++ runtime",
+  "source_order_session_stop_before_session_ending": true,
+  "dynamic_actual_session_end_waits_before_lock_and_RUN_END": "PASS"
+}

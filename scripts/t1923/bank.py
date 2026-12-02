@@ -27,6 +27,7 @@ static int bank_session_path_line(const char*p,const char*x){(void)p;(void)x;ass
 v=v.replace('int main(',wrapper+body+'int main(').replace('hud();pf_switch_stop();\n pthread_join','hud();bank_session_end();\n pthread_join')
 # Drive the actual overlay chord/navigation instead of assigning the selected row.
 v=v.replace('ui.open=1;ui.selected=3;', 'uint32_t chord=OVERLAY_ZL|OVERLAY_ZR|OVERLAY_MINUS;lift_overlay_input(&ui,chord,1);lift_overlay_input(&ui,chord,1000000001ULL);assert(ui.open);lift_overlay_input(&ui,0,1000000002ULL);for(unsigned j=0;j<3;j++){lift_overlay_input(&ui,OVERLAY_DOWN,1000000003ULL+j*2);lift_overlay_input(&ui,0,1000000004ULL+j*2);}assert(ui.selected==3);')
+v=v.replace('const PfSample*s;assert(!pf_records(&s));','const PfSample*s;if(mode==1){atomic_fetch_add(&clock_ns,120*PF_SECOND);usleep(10000);assert(!strcmp(pf_switch_status(),\"ARMED\"));}assert(!pf_records(&s));')
 v=v.replace('assert(!pf_records(&s));','assert(!pf_records(&s));printf("ACTIVATION ARMED count=0 owner=%llx\\n",(unsigned long long)guest_owner);')
 v=v.replace('assert(last.state==PC_COMPLETE&&last.ticks>0);','{assert(last.state==PC_COMPLETE&&last.ticks>0&&last.count>0&&last.actual_start_ns>=last.start_ns);printf("ACTIVATION COMPLETE marker=%llu ticks=%llu count=%llu start=%llu actual=%llu end=%llu hz=%llu duration=%llu\\n",(unsigned long long)last.marker,(unsigned long long)last.ticks,(unsigned long long)last.count,(unsigned long long)last.start_ns,(unsigned long long)last.actual_start_ns,(unsigned long long)last.end_ns,(unsigned long long)last.hz,(unsigned long long)last.duration_ns);}')
 p.write_text(v)
@@ -39,12 +40,12 @@ for i,c in enumerate(cmds[:9]):
  p=subprocess.run(c,capture_output=True,text=True);(o/('build-'+str(i)+'.log')).write_text(p.stdout+p.stderr);assert p.returncode==0,p.stderr
 for mode in [1,2,6,5,4,8]:
  d=o/('mode-'+str(mode)+'-'+str(time.time_ns()));d.mkdir();p=subprocess.run(['qemu-aarch64-static','-L','/usr/aarch64-linux-gnu',str(t/'bank'),str(mode)],cwd=d,capture_output=True,text=True,timeout=30);(d/'run.log').write_text(p.stdout+p.stderr);assert p.returncode==0,(mode,p.stdout[-2500:],p.stderr);results.append(dict(mode=mode,rc=p.returncode))
-(o/'bank-results.json').write_text(json.dumps(dict(status='PASS_AARCH64_QEMU',results=results,limits=['host mocks Horizon/GPU','synthetic accelerated45s','session sink bodies inherited from bank; final selection still E2','mode8 fatal before conflicting principal retained','joins verified before caller can close session']),indent=2));print('PASS',results)
+(o/'bank-results.json').write_text(json.dumps(dict(status='PASS_AARCH64_QEMU',results=results,limits=['AArch64 QEMU: mocked Horizon/GPU; accelerated clock; no physical timing claim','synthetic accelerated45s','session sink bodies inherited from bank; final selection still E2','mode8 fatal before conflicting principal retained','joins verified before caller can close session']),indent=2));print('PASS',results)
 
 cmd=['aarch64-linux-gnu-gcc','-std=c11','-pthread','-I'+str(s),str(Path(__file__).parent.parent/'t1917/tests/owner.c'),str(s/'profiler.c'),'-o',str(t/'owner')]
 subprocess.run(cmd,check=True);subprocess.run(['qemu-aarch64-static','-L','/usr/aarch64-linux-gnu',str(t/'owner')],check=True);print('PASS owner generation conflict retirement reentry')
 
-q=json.loads((o/'bank-results.json').read_text());q['owner_generation_retirement_reentry']='PASS';q['source_order_session_stop_before_session_ending']=True;q['dynamic_actual_session_end_waits_before_lock_and_RUN_END']='PASS'
+q=json.loads((o/'bank-results.json').read_text());q['owner_generation_retirement_reentry']='PASS';q['armed_after_120s_without_mark']='PASS';q['CXX_adapter']='Clang19 target AArch64, installed GCC13 config headers, Linux AArch64 libstdc++ runtime';q['source_order_session_stop_before_session_ending']=True;q['dynamic_actual_session_end_waits_before_lock_and_RUN_END']='PASS'
 v=(r/'out/128c-crash-ab/A/runtime/switch/source/lift_session.c').read_text();f=v[v.index('void lift_session_end(void)'):v.index('int lift_session_start',v.index('void lift_session_end(void)'))] if 'int lift_session_start' in v else v[v.index('void lift_session_end(void)'):];assert f.index('pf_switch_stop();')<f.index('session_ending')
 (o/'bank-results.json').write_text(json.dumps(q,indent=2))
 
