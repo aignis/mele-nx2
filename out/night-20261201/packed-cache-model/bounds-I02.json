@@ -1,0 +1,29 @@
+{
+  "status": "PASS_I02_STATIC_ONLY",
+  "verification_sha256": "b26581bdedfe580767ae172b3ff39ade82913f2d5cccb72da8bc9212da63acd9",
+  "artifacts": {
+    "nro": "4bbbc087d915b8c7fe9faf4e210cd9fdc41dc897b0869e9719302c7c54470f6b",
+    "elf_raw": "574e3b6f402417838a18b7c15c2426160d494fb5aea53c647442588646865b67",
+    "elf_final": "0fe38024c6aa53dfd748e8c96916294fcef4ac6a980e6ea9470ee726bd3c7e34",
+    "map": "24cbd2f69de32cc769af05f2a130551aeacc02af34baabbacd59827fc8d27c71",
+    "nacp": "4d6c52fac33aa0e2ba81b6d82cd1614d5c4f939ffd276a07a88e0ffa009f19a4"
+  },
+  "rows": 75320,
+  "keys_min": 32,
+  "keys_max": 41458800,
+  "RVA_min": 679684,
+  "RVA_max": 172547336,
+  "row_RELR": 75320,
+  "all_targets_executable_aligned_nonzero": true,
+  "start_hidden_zero": true,
+  "existing_cache_address": "0xb7397d0",
+  "existing_cache_bytes": 131072,
+  "existing_cache_alignment": 16,
+  "proposed_cache_not_present": true,
+  "ASLR": "Arithmetic roundtrip synthetic biases including >4GiB and negative; not actual loader execution",
+  "limits": [
+    "No new cache storage/layout certified",
+    "No physical Normal coherent memory mapping proof",
+    "No runtime cache across base changes allowed"
+  ]
+}

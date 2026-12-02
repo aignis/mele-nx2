@@ -1,0 +1,7 @@
+AArch64 late_init_relaxed
+{uint64_t x=0;uint64_t y=0;uint64_t data=0;uint64_t start=0;0:X1=data;0:X2=start;1:X1=start;1:X2=data;}
+P0 | P1 ;
+MOV X0,#1 | LDR X0,[X1] ;
+STR X0,[X1] | LDR X4,[X2] ;
+STR X0,[X2] | NOP ;
+exists (1:X0=1 /\ 1:X4=0)

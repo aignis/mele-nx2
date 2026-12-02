@@ -1,0 +1,13 @@
+Test c11_atomic64 Allowed
+States 3
+2:r0=0;
+2:r0=17;
+2:r0=34;
+No
+Witnesses
+Positive: 0 Negative: 6
+Condition exists (2:r0=18 \/ 2:r0=33)
+Observation c11_atomic64 Never 0 6
+Time c11_atomic64 0.00
+Hash=f9835cb3170b3310ea7a45bffa82a4ca
+

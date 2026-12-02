@@ -1,0 +1,6 @@
+C c11_atomic64
+{ int x=0; }
+P0(int *x) { atomic_store_explicit(x,17,memory_order_relaxed); }
+P1(int *x) { atomic_store_explicit(x,34,memory_order_relaxed); }
+P2(int *x) { int r0=atomic_load_explicit(x,memory_order_relaxed); }
+exists (2:r0=18 \/ 2:r0=33)
