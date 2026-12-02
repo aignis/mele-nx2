@@ -1,0 +1,39 @@
+{
+  "task": "T2115",
+  "base": "f4c75922682bf57445b6768897d3f8a47256a625",
+  "status": "PARTIAL_NEXT_BLOCKER",
+  "mapping": "PASS holes/boundaries/overflow/unmap/remap with real backend",
+  "session": "T2106 PASS reused, not repeated",
+  "profiler_off": "T2106 PASS reused",
+  "init_drain": "PASS CPU_CP_IDLE GPU_DEVICE_IDLE",
+  "submit": "PASS ABI return=0, first Bink capture",
+  "present": "FAIL GPU worker access violation reading0x8 before return",
+  "readback": "NOT_REACHED; no present artifacts",
+  "final_drain": "NOT_REACHED after submit",
+  "coverage": "PARTIAL: backend/Liverpool replaced, inherited rasterizer/buffer/texture/shader consumers not rebuilt; no cumulative F2 graphics PASS",
+  "exception": "decision801: THOR-2 no aplica al renderer; Linux Xvfb/X11 readback plus QEMU/check_nro/ISA/audit and Switch2 physical comparison vs F1 required",
+  "artifacts": {
+    "mapping.log": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2115-linux/mapping.log",
+      "sha256": "76b2240e25c234f3cda284d8b3d99237cf00e16a5576b0f7a3ee8fb7d5b24020"
+    },
+    "mapping.json": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2115-linux/mapping.json",
+      "sha256": "b138fff449e4c00f8c28b2a7dee5757658177c4691739876245590596cb7cffa"
+    },
+    "replay.log": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2115-linux/replay.log",
+      "sha256": "4f07def09e5a906ada43c6e20091ef3ca6454c5f914023204d9652b53b709248"
+    },
+    "replay.json": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2115-linux/replay.json",
+      "sha256": "a8cf27152f292943bc572691de38bf84f43b324a511bb9059cff7325d026acac"
+    },
+    "replay.map": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2115-linux/replay.map",
+      "sha256": "37fdf10460052058a95790cbd5d976b907342709324c6e456b821446360641ae"
+    }
+  },
+  "nro": false,
+  "ftp": false
+}

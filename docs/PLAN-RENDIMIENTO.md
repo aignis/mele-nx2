@@ -81,10 +81,10 @@ F0 y F1a tienen las puertas tecnicas indicadas; preparacion posterior no autoriz
 | 1.4 - Terminal y contadores | Cumplida F1; QEMU/check_nro, ISA, THOR-2 y banco exacto | c7546183;844e2d30;T2080 | out/t2033-f1/;metadata/t2041/;metadata/tasks/T2049/;metadata/tasks/T2078/. |
 | 1.5 - Fast path/libc | Cumplida F1; banco exacto cerrado; FTP autorizado | fea1d058;0d346434;T2080 | metadata/tasks/T2078/receipt.json: PASS_DIRECTED_CONTRACTS_ADAPTED_PLATFORM; cadenas NUL validas. |
 | 1.6 - Puente HLE ligero | Autorizada; candidata independiente, excluida del NRO F1; implementacion y validacion pendientes | T2055; decision799 | Empezar por escritores GNM; shims -mgeneral-regs-only, puente sin guardar v0-v31. Antes de habilitar: callees transitivos y ABI acreditados. Hecho: equivalencia PASS y fila propia THOR-2 antes/despues con peso del puente,3x60s, dispersion y deltas; no bloquea F1. |
-| 2.1 — Diagnóstico por objeto | Después de 1.2, E3 | — | Pendiente. |
-| 2.2 — Envíos y copias | Pendiente | — | Pendiente. |
-| 2.3 — Seis cambios shadPS4 | Aplicabilidad investigada en T1968; implementación pendiente | — | Ninguno acreditado como ya aplicado completo. 5240 necesita adaptar buckets; 5277 requiere RegionManager ausente. Mantener el orden y las pruebas individuales del plan. |
-| 2.4 — Detector de cambios | Pendiente | — | Pendiente. |
+| 2.1 - Diagnostico por objeto | Integrada; validacion conjunta pendiente | T2068 | Biblioteca acumulada F2; banco Linux T2115 parcial. |
+| 2.2 - Envios y copias | Integrada; contratos T2004 PASS; validacion conjunta pendiente | T2068;T2102 | Queue/tickets CP conservados; no repetir contratos ya PASS. |
+| 2.3 - Seis cambios shadPS4 | Incompleta | T2068;T2092 | #5240 parcial; #5112 bloqueado por prerrequisitos; restantes pendientes. |
+| 2.4 - Detector de cambios | Integrada; regresiones dirigidas PASS; validacion conjunta pendiente | T2093;76d7206e;32c8648e | Seis consumidores Switch compilados; no equivale a validacion grafica Linux conjunta. |
 | 3.1 — Actualizar generador | Pendiente | — | Pendiente. |
 | 3.2 — Paridad sin llamada | Pendiente | — | Pendiente. |
 | 3.2a - Piloto PF aislado | Autorizado, independiente sobre F1a; implementacion/puertas pendientes; no bloquea F1 | Decision800;T2067 | Solo sitios con flujo PF y vivacidad probados; indeterminados intactos; sin regenerar. Cuatro puertas: equivalencia, check_nro, ISA y THOR-2 propio. |
@@ -365,3 +365,5 @@ Recibo final T2078 y tres scripts reproducibles incorporados desde0d346434. Se r
 ## T2092: entrega FTP y diagnostico F2
 
 Incorporados metadata/tasks/T2086/t2086-upload.json y t2086-sd-inventory.json desde92b6307d; scripts/t2082/assess.py y metadata/t2082/verification.json desdea355e97c. Transferencia F1 verificada por SIZE182743096, SHA256 local f1bd614cd22b1f17075a2597d787d57e10f24311e09ed67b5f638eeba02aa264; prueba fisica pendiente. #5112 no directamente aplicable: faltan SharpFetch/ConstructSharpFetch, Runtime/BarrierTracker y backing pages AddressSpace; ready=false. Sin produccion, compilacion, enlace ni banco repetido.
+
+T2115 / decision801: para F2, THOR-2 no aplica al renderer. Validacion autorizada: banco Linux Xvfb/X11 con readback, puertas QEMU/check_nro/ISA/auditoria y comparacion fisica Switch2 frente a F1. Sin port Android ni recorte de F2. Mappings reales PASS con Xvfb; sesiones y profiler OFF T2106 reutilizados. La composicion PC actual sustituye backend/Liverpool: cobertura parcial, sin PASS conjunto de seis consumidores.
