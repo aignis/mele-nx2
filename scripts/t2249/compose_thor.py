@@ -25,10 +25,12 @@ def word(v):
   typ,flags,pos,va,pa,fs,ms,align=struct.unpack_from('<IIQQQQQQ',b,off+i*ent)
   if typ==1 and va<=v<va+fs:return struct.unpack_from('<I',b,pos+v-va)[0]
  raise AssertionError('unmapped')
-# Rebase each probe by its guest symbol; certify exact words in the fresh ELF.
-for x in m['application_probes']+m['task_probes']:
- v=s[x['symbol']]+int(x['host_pc'],16)-old[x['symbol']];assert word(v)==int(x['original'],16),(x['symbol'],hex(v),hex(word(v)),x['original']);x['host_pc']=hex(v)
-x=m['ret_probe'];v=s[x['success_symbol']]+0x11c;assert word(v)==int(x['original'],16);x['host_pc']=hex(v);x['success_host_pc']=hex(s[x['success_symbol']])
+# Resolve intrablock locations again: parity liveness changes expansion sizes.
+from probes import resolve
+ret=dict(guest_pc=m['ret_probe']['guest_ret'],original=m['ret_probe']['original'])
+proof=resolve(sorted((O/'sources').glob('*.s')),s,word,m['application_probes']+m['task_probes']+[ret])
+m['ret_probe']['host_pc']=ret['host_pc'];m['ret_probe']['success_host_pc']=hex(s[m['ret_probe']['success_symbol']])
+(O/'probe-proof.json').write_text(json.dumps(proof,indent=2)+'\n')
 assert '_recomp_guest_context_v2' in s and '_recomp_guest_context_v1' not in s
 m.update(task='T2249',status='FRESH_CORPUS_LINKED_NOT_RUN',baseline_manifest_sha256=sha(R/'out/t2048-thor-f1/manifest.json'),binary=dict(path=str(exe),sha256=sha(exe),bytes=exe.stat().st_size),retained_inputs=inputs,link_command=cmd,replacements=[dict(name=n,selected=p,sha256=sha(p)) for n,p in sorted(replacements.items())],new_corpus_receipt_sha256=sha(O/'thor-corpus-receipt.json'))
 (O/'thor-manifest.json').write_text(json.dumps(m,indent=2)+'\n');print('THOR fresh corpus link PASS, 466+dispatch, probes rebased and instruction words certified')
