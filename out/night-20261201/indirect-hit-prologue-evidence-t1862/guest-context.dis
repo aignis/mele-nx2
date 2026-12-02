@@ -1,0 +1,17 @@
+
+/mnt/v/masseffect/me1-sw2/out/night-20261201/I06-packed-cache/I06-packed-cache-ME1-nx2.elf:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+000000000a4900c8 <_recomp_guest_context_v2>:
+ a4900c8: d53bd070     	mrs	x16, TPIDRRO_EL0
+ a4900cc: f940fe10     	ldr	x16, [x16, #0x1f8]
+ a4900d0: 91400610     	add	x16, x16, #0x1, lsl #12 // =0x1000
+ a4900d4: 91392210     	add	x16, x16, #0xe48
+ a4900d8: f9400210     	ldr	x16, [x16]
+ a4900dc: b50000b0     	cbnz	x16, 0xa4900f0 <_recomp_guest_context_v2+0x28>
+ a4900e0: d53bd070     	mrs	x16, TPIDRRO_EL0
+ a4900e4: f940fe10     	ldr	x16, [x16, #0x1f8]
+ a4900e8: 91400210     	add	x16, x16, #0x0, lsl #12 // =0x0
+ a4900ec: 91004210     	add	x16, x16, #0x10
+ a4900f0: d65f03c0     	ret
