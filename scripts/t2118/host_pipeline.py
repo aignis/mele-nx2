@@ -3,7 +3,7 @@ from pathlib import Path
 import subprocess,json,time,hashlib,shutil,sys
 variant='readlane' if '--readlane' in sys.argv else 'base'
 O=Path('/mnt/v/masseffect/me1-sw2/out/t2118-ir-contract');C=O/'candidate';R=O.parent/'t2107-sharp-fetch/source/renderer/base133/base';W=Path('/tmp/me1-build/t2118-pipeline');W.mkdir(parents=True,exist_ok=True)
-cmd=json.loads((O/'t2121-host-result.json')).read_text())['command'];flags=[];skip=False
+cmd=json.loads((O/'t2121-host-result.json').read_text())['command'];flags=[];skip=False
 for x in cmd[1:]:
  if skip:skip=False;continue
  if x=='-o':skip=True;continue
