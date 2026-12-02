@@ -1,0 +1,5 @@
+START
+PATCHED
+INVALID: last byte=42; accessible NUL=0; direct sentinel=UINT64_MAX
+CALL 1
+EDGE_FAULT signal=11 pc=0x412b64 insn=0x38736820 addr=0x4000e0a7b000 guest_base=0x400000a7b000 guest_rel=0xe0000000 x0=0x2a x1=0x4000e0a7afff x19=0x1 x20=0x4000007ffb90

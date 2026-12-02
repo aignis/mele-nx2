@@ -66,6 +66,8 @@ VALIDACIÓN POR EL AUDITOR
 
 ## Estado
 
+Estado vigente T2085: F1 cumple1.1-1.5, QEMU/check_nro, ISA, THOR-2 y banco exacto. Auditor T2080 cierra T2037 y autoriza FTP; la retencion T2079 queda retirada. Evidencia final T2078/0d346434 integrada sin repetir pruebas. ISA PASS es solo ISA, no PASS global de procedencia; corpus heredado conserva sus huecos. Thor mide CPU, no rendimiento fisico Switch; strlen exige NUL accesible; direccion causal de espera UNKNOWN. Las retenciones en adendas anteriores son historicas.
+
 F0 y F1a tienen las puertas tecnicas indicadas; preparacion posterior no autoriza entrega fuera de orden.
 
 | Tarea | Estado | Commit | Evidencia del criterio de hecho |
@@ -73,9 +75,9 @@ F0 y F1a tienen las puertas tecnicas indicadas; preparacion posterior no autoriz
 | F0 - Base133 | Tecnico PASS; Auditor comunicado T1998; fisica no atribuida | 4626c210;57a7502b | out/t1975-f0/:253 unidades,152 iguales y101 solo DWARF; out/t1980-f0/:QEMU64/check_nro/554 LOAD/3 PT_LOAD PASS; metadata/t1985/:ISA PASS. |
 | 1.1 - Cuota I02 | Tecnico F1a y Thor PASS | 9c44c637;71145828 | out/t1992-f1a/link-index.json; out/t2000-thor-f1a/dispatch-receipt.json y receipt.json. |
 | 1.2 - Sin profiler | Cero llamadas en ELF Switch y Thor | 9c44c637;71145828 | out/t1992-f1a/global-call-gate.json:43603762 instrucciones; out/t2000-thor-f1a/global-call-gate.json:41498311; cero bl pf_bridge. |
-| 1.3 - HLE y locks | Integrada en0f17de30; excluida F1a; pendiente aprobacion conjunto F1 | 0f17de30 | out/t1987-hle-routing/receipt.json y compose-recipe.json; retenida en integration/me1 sin reset ni reversion. |
-| 1.4 - Terminal y contadores | Integrada y enlazada T2033; paquete Thor entregado; banco Switch y medida F1 pendientes | c7546183;844e2d30;T2048 | out/t1999-terminal-counters/;out/t2033-f1/:QEMU/check_nro/arranque PASS; metadata/t2041/:ISA PASS. |
-| 1.5 - Fast path/libc | Objetos Switch compilados y enlazados; ISA PASS; banco sobre objetos Switch y medicion F1 pendientes | fea1d058;ae148736 | out/t2033-f1/:activacion preprocesada Switch y opt-out PASS; bancos Linux previos conservados; no equivalen a banco Switch definitivo. |
+| 1.3 - HLE y locks | Cumplida F1; banco exacto PASS; Auditor autoriza FTP | 0f17de30;T2078;T2080 | metadata/tasks/T2078/receipt.json; T2080 cierra T2037. |
+| 1.4 - Terminal y contadores | Cumplida F1; QEMU/check_nro, ISA, THOR-2 y banco exacto | c7546183;844e2d30;T2080 | out/t2033-f1/;metadata/t2041/;metadata/tasks/T2049/;metadata/tasks/T2078/. |
+| 1.5 - Fast path/libc | Cumplida F1; banco exacto cerrado; FTP autorizado | fea1d058;0d346434;T2080 | metadata/tasks/T2078/receipt.json: PASS_DIRECTED_CONTRACTS_ADAPTED_PLATFORM; cadenas NUL validas. |
 | 1.6 - Puente HLE ligero | Autorizada; candidata independiente, excluida del NRO F1; implementacion y validacion pendientes | T2055; decision799 | Empezar por escritores GNM; shims -mgeneral-regs-only, puente sin guardar v0-v31. Antes de habilitar: callees transitivos y ABI acreditados. Hecho: equivalencia PASS y fila propia THOR-2 antes/despues con peso del puente,3x60s, dispersion y deltas; no bloquea F1. |
 | 2.1 — Diagnóstico por objeto | Después de 1.2, E3 | — | Pendiente. |
 | 2.2 — Envíos y copias | Pendiente | — | Pendiente. |
@@ -340,7 +342,7 @@ F1 THOR-2:19.995 +/-0.156 SubmitFlip/s; CV0.781%; delta F0 +23.623%, F1a +13.185
 
 | Alcance | Estado | Evidencia |
 |---|---|---|
-| F1 | Medicion completada; entrega bloqueada por strlen | metadata/tasks/T2049/ |
+| F1 | 1.1-1.5 y puertas cumplidas; Auditor T2080 autoriza FTP | metadata/tasks/T2078/receipt.json; T2080 cierra T2037 |
 | F2:2.1/2.2/#5240 | Parcial, biblioteca acumulada preparada; sin NRO | metadata/t2068/package.json |
 | F2:2.3 conjunto | Pendiente; #5240 no completa los seis cambios | Restan #5112/#5219/#5277/#5796/#5572 |
 
@@ -352,3 +354,7 @@ T2021/19af371d completado con sus nueve scripts. T2049/5ede81e7 integrado integr
 T2075/9c131bf1 identifica el SIGSEGV como entrada sin NUL accesible:42 en el ultimo byte del arena y pagina siguiente PROT_NONE; exigir strlen=1 era invalido. Positivos A,NUL y NUL final PASS por fast y fallback forzado; negativo directo UINT64_MAX PASS. No acredita aceptar cadenas sin terminador. Fixture corregido scripts/t2075/; dependencias y control historico scripts/t2065/ desde e88bac3b. Sin cambios runtime ni recompilacion del NRO.
 
 Estado vigente F1: THOR-2 completado19.995 +/-0.156; diagnostico de la entrada resuelto, pero entrega RETENIDA hasta cierre de objecion del banco Switch exacto y recibo completo de E1. El PASS dirigido T2075 no equivale a cierre del banco ni PASS global de procedencia. NRO f1bd614cd22b1f17075a2597d787d57e10f24311e09ed67b5f638eeba02aa264 conservado. Las indicaciones anteriores de diagnostico strlen pendiente quedan sustituidas por esta espera de cierre.
+
+## T2085: cierre documental F1
+
+Recibo final T2078 y tres scripts reproducibles incorporados desde0d346434. Se retira la retencion T2079 por cierre T2080 de la objecion T2037. NRO f1bd614c y paquete F1 intactos; ninguna prueba o enlace repetidos. F1a: T2000 y evidencias ISA T1995/T1997 integradas mediante T2016. F1: integraciones T2019/T2025/T2027/T2031/T2033/T2048/T2055/T2067/T2076/T2077/T2079 y recibo T2078 disponibles en integration/me1 para cierre administrativo de su contenido integrado; no se convierte T2055/1.6 en implementacion completada.

@@ -1,0 +1,2 @@
+PASS memcmp positive60 distinguishes ABI failure UINT64_MAX
+CALL 0
