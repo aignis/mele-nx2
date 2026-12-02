@@ -1,0 +1,108 @@
+{
+  "words": 45321050,
+  "pattern_counts": {
+    "0xd500401f": 541558,
+    "0xd503447f": 1,
+    "0xe1206200": 1,
+    "0xe1206201": 1,
+    "0xe1206202": 1,
+    "0xe1206203": 1,
+    "0xe1206204": 1,
+    "0xe1206205": 1,
+    "0xe1206206": 1,
+    "0xe1206207": 1,
+    "0xe1206208": 1,
+    "0xe1206209": 1,
+    "0xe120620a": 1,
+    "0xe120620b": 1,
+    "0xe120620c": 1,
+    "0xe120620d": 1,
+    "0xe120620e": 1,
+    "0xe120620f": 1,
+    "0x4305a10": 1,
+    "0x4e0e3f0": 1,
+    "0xd503467f": 1
+  },
+  "hits": [
+    {
+      "address": "0xa4f69d4",
+      "word": "0xd503447f"
+    },
+    {
+      "address": "0xa4f6a14",
+      "word": "0xe1206200"
+    },
+    {
+      "address": "0xa4f6a18",
+      "word": "0xe1206201"
+    },
+    {
+      "address": "0xa4f6a1c",
+      "word": "0xe1206202"
+    },
+    {
+      "address": "0xa4f6a20",
+      "word": "0xe1206203"
+    },
+    {
+      "address": "0xa4f6a24",
+      "word": "0xe1206204"
+    },
+    {
+      "address": "0xa4f6a28",
+      "word": "0xe1206205"
+    },
+    {
+      "address": "0xa4f6a2c",
+      "word": "0xe1206206"
+    },
+    {
+      "address": "0xa4f6a30",
+      "word": "0xe1206207"
+    },
+    {
+      "address": "0xa4f6a34",
+      "word": "0xe1206208"
+    },
+    {
+      "address": "0xa4f6a38",
+      "word": "0xe1206209"
+    },
+    {
+      "address": "0xa4f6a3c",
+      "word": "0xe120620a"
+    },
+    {
+      "address": "0xa4f6a40",
+      "word": "0xe120620b"
+    },
+    {
+      "address": "0xa4f6a44",
+      "word": "0xe120620c"
+    },
+    {
+      "address": "0xa4f6a48",
+      "word": "0xe120620d"
+    },
+    {
+      "address": "0xa4f6a4c",
+      "word": "0xe120620e"
+    },
+    {
+      "address": "0xa4f6a50",
+      "word": "0xe120620f"
+    },
+    {
+      "address": "0xa4f6a58",
+      "word": "0x4305a10"
+    },
+    {
+      "address": "0xa4f6a70",
+      "word": "0x4e0e3f0"
+    },
+    {
+      "address": "0xa4f6a78",
+      "word": "0xd503467f"
+    }
+  ]
+}

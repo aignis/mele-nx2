@@ -1,59 +1,249 @@
 {
   "task": "T1787",
-  "status": "WAITING_FINAL_LINK_VERIFICATION",
-  "verdict": "PENDING",
+  "status": "PASS_ISA_ONLY",
+  "verdict": "PASS",
   "global_pass": false,
-  "utc": "2026-12-02T01:01:56.981816+00:00",
-  "preflight_sha256": "26374d1725a5e1ad242dfaf197c92e406855d610b81716295dd00fad3e3ffa35",
-  "parent_isa_sha256": "8c3b4c4c239070e85abaf46dbd3f77da130d9842f76dff51f22531d8726377d3",
-  "object_sha256": "1f38f809955b6c6db3c5ad9ef02d4266328644df66f42c95a3c132bb8baae038",
-  "receipt_sha256": "fbdff8fdf26e5afdb64248ba2aa77d6ea5fb9271a0e9272d6a7af8d994c72e92",
-  "comparison": {
-    "total": 546,
-    "unchanged": 545,
-    "changed": [
-      "dispatch_gen.o"
-    ],
-    "ordered_LOAD_expected": 554
+  "utc": "2026-12-02T01:22:35.913828+00:00",
+  "hashes": {
+    "artifacts": {
+      "nro": "e32f3d66b43baeafb52cabcd18ebab0a143e864eac275c91d8ff732c659a02a9",
+      "elf_raw": "a5b2320a5e38ff9e1245c99e0de7ffcb1b4eff6974446bc0f37230bf9ab61dc7",
+      "elf_final": "e47f5f3e3020916876133526395939f2b8cd96687e57a7b676bfd4519c711455",
+      "map": "437ea74c61059555d203b28b474fae81759cc8c18cff4fc6fef8a7f5b4620195",
+      "nacp": "4d6c52fac33aa0e2ba81b6d82cd1614d5c4f939ffd276a07a88e0ffa009f19a4"
+    },
+    "parent": {
+      "nro": "4f5968318f4136cdf66e4b311e8979491d3bfd9092b6c85589a995f0f839a77f",
+      "elf_raw": "782ddc7744971d8cf75bcff0f7e7c539ece596e15c6e4ab790d5d69c3a103a54",
+      "elf_final": "2ec3e202960895089e95e9429294c54afa7ccda3b556cf243bfebe1551030479",
+      "map": "03fb6871fba6d1e14b71c10455378c709af3a4f9f110a1e1c3cf90b7d8e55d82",
+      "nacp": "4d6c52fac33aa0e2ba81b6d82cd1614d5c4f939ffd276a07a88e0ffa009f19a4"
+    }
   },
-  "reused_object_audit": {
-    "decoded_words": 77,
+  "verification_sha256": "c001f520a83232ca6300360015948219a21e5a81769528c8d2e1e2a2f7c4485e",
+  "integration_reference": {
+    "repository": "/home/icasula/e1-spin-fastpath/src",
+    "local_commit": "dcbcc1bc2db2b521dc1c2a4ceeef293b4e28e707",
+    "remote": "31710e967d5bd15e9bf03e89605c57af3f8ee952\trefs/heads/integration/me1",
+    "tree_status": "",
+    "remote_url": "https://github.com/aignis/mele-nx2.git",
+    "no_synchronization": true,
+    "utc": "2026-12-02T01:10:14.687487+00:00",
+    "ancestry_counts_local_remote": "226\t3",
+    "explanation": "Link frozen parent N02 inputs, not checkout rebuild; local integration stays at preflight commit; remote differs and neither is moved.",
+    "disk_free": {
+      "/mnt/c": 287174008832,
+      "/mnt/v": 343211769856,
+      "/": 805599170560
+    }
+  },
+  "auditor_sha256": "0c40c3f946e7d863f2bb951fa408d0171466e9a19cee81f743f4b6405913984c",
+  "guard_helper_sha256": "073cb9d9652a745c26055746b354ed3db6674cec18cce09e1dbd212b7b007d31",
+  "full_elf_audit": {
+    "decoded_words": 44266832,
     "executable_sections": [
-      "Disassembly of section .text.recomp_lookup_guest:"
+      "Disassembly of section .fini:",
+      "Disassembly of section .init:",
+      "Disassembly of section .text:"
     ],
     "mode": "full llvm-objdump -d; no symbol/address filter",
-    "elf": "/tmp/me1-build/t1781/dispatch_gen.o",
+    "elf": "/mnt/v/masseffect/me1-sw2/out/night-20261201/N03-indirect-hash/N03-indirect-hash-ME1-nx2.elf",
     "prohibited": [],
-    "observed_sme_sve": [],
+    "observed_sme_sve": [
+      [
+        "__libgcc_arm_za_disable",
+        "a4f69d4: d503447f     \tsmstop\tza"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6a14: e1206200     \tstr\tza[w15, 0], [x16]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6a18: e1206201     \tstr\tza[w15, 1], [x16, #0x1, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6a1c: e1206202     \tstr\tza[w15, 2], [x16, #0x2, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6a20: e1206203     \tstr\tza[w15, 3], [x16, #0x3, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6a24: e1206204     \tstr\tza[w15, 4], [x16, #0x4, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6a28: e1206205     \tstr\tza[w15, 5], [x16, #0x5, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6a2c: e1206206     \tstr\tza[w15, 6], [x16, #0x6, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6a30: e1206207     \tstr\tza[w15, 7], [x16, #0x7, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6a34: e1206208     \tstr\tza[w15, 8], [x16, #0x8, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6a38: e1206209     \tstr\tza[w15, 9], [x16, #0x9, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6a3c: e120620a     \tstr\tza[w15, 10], [x16, #0xa, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6a40: e120620b     \tstr\tza[w15, 11], [x16, #0xb, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6a44: e120620c     \tstr\tza[w15, 12], [x16, #0xc, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6a48: e120620d     \tstr\tza[w15, 13], [x16, #0xd, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6a4c: e120620e     \tstr\tza[w15, 14], [x16, #0xe, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6a50: e120620f     \tstr\tza[w15, 15], [x16, #0xf, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6a58: 04305a10     \taddsvl\tx16, x16, #0x10"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6a70: 04e0e3f0     \tcntd\tx16"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6a78: d503467f     \tsmstop"
+      ]
+    ],
     "note": "Compare guarded libgcc and unwinder cntd instructions against accepted 08; five unwinder cntd have no proven guard."
   },
-  "coverage_and_binding": {
-    "status": "PREPARED_NOT_EXECUTED",
-    "inherited_parent_isa_sha256": "8c3b4c4c239070e85abaf46dbd3f77da130d9842f76dff51f22531d8726377d3",
-    "object_sha256": "1f38f809955b6c6db3c5ad9ef02d4266328644df66f42c95a3c132bb8baae038",
-    "object_decoded_words": 77,
-    "object_text_bytes": 308,
-    "checks_required": [
-      "verification.json clean_link and check_nro PASS; hash every definitive artifact before and after audit",
-      "Exact 554 ordered map LOAD records and 546 selected-input hashes; only dispatch_gen.o differs",
-      "Final map attributes lookup, table and index to selected object; check lookup relocations, 75320 row target identities and exact index payload",
-      "Final ELF executable-section and PT_LOAD coverage, raw ISA sweep and inherited libgcc guard proof; layout moves forbid inheriting final-address scans",
-      "NRO executable/RO/data segments match definitive ELF excluding NRO header; zero padding verified",
-      "Retain PARTIAL_DIAGNOSTIC provenance and ISA-only limit; independent startup/functional review separate"
+  "executable_coverage": {
+    "sections": [
+      {
+        "name": ".text",
+        "bytes": 181284088,
+        "words": 45321022,
+        "aligned": true
+      },
+      {
+        "name": ".init",
+        "bytes": 56,
+        "words": 14,
+        "aligned": true
+      },
+      {
+        "name": ".plt",
+        "bytes": 0,
+        "words": 0,
+        "aligned": true
+      },
+      {
+        "name": ".fini",
+        "bytes": 56,
+        "words": 14,
+        "aligned": true
+      }
+    ],
+    "expected_words": 45321050,
+    "decoded_instruction_words": 44266832,
+    "raw_all_executable_words": 45321050,
+    "full_disassembly_no_filters": true,
+    "note": "Raw sweep includes embedded data; disassembly follows ELF mapping symbols."
+  },
+  "segment_coverage": {
+    "status": "PASS",
+    "executable_segments": [
+      {
+        "address": "0x0",
+        "bytes": 181284200,
+        "words": 45321050,
+        "sections": [
+          ".text",
+          ".init",
+          ".plt",
+          ".fini"
+        ],
+        "section_words": 45321050,
+        "padding_words": 0,
+        "padding_only_zero_or_A64_NOP": true
+      }
+    ],
+    "all_executable_segments_covered_by_audited_sections_and_padding": true,
+    "metadata130_absent": true,
+    "candidate_modified": false,
+    "physical_validation": false
+  },
+  "guards": {
+    "address": "0xaf203e8",
+    "readonly_zero": true,
+    "proofs": [
+      {
+        "symbol": "__arm_za_disable",
+        "entry": "0xa4f69b0",
+        "guard_address": "0xaf203e8",
+        "branch_to_ret": "0xa4f69dc"
+      },
+      {
+        "symbol": "__arm_tpidr2_save",
+        "entry": "0xa4f69e0",
+        "guard_address": "0xaf203e8",
+        "branch_to_ret": "0xa4f6a64"
+      }
     ]
   },
-  "blocking_input": "/mnt/v/masseffect/me1-sw2/out/night-20261201/N03-indirect-hash/verification.json",
+  "preservation": {
+    "parent": "N02",
+    "parent_isa_sha256": "8c3b4c4c239070e85abaf46dbd3f77da130d9842f76dff51f22531d8726377d3",
+    "frozen_inputs": 546,
+    "exact_load_order": 554,
+    "link_flags_identical_except_output_paths": true,
+    "changed_objects": [
+      "dispatch_gen.o"
+    ],
+    "linked_lookup_words": 77,
+    "exact_relocations": 9,
+    "linked_rows": 75320
+  },
   "evidence": {
     "out/night-20261201/N03-indirect-hash/isa-evidence-t1787/input-comparison.json": "7c25905c22a055754323dd53c088959e742c123b216ca3513b70134572739c04",
-    "out/night-20261201/N03-indirect-hash/isa-evidence-t1787/coverage-and-binding-plan.json": "b14e00ee707d823234c425e570e6ffc0cb0261d3df8e0ebf56811582a30e367c"
-  },
-  "producer_handoff": {
-    "T1781": "dbbdd910074f573e88e5b161aae05c7cf7ab12cc",
-    "T1785": "4e4291a230a49a3c8aa34c25bc4e53028e5fea38"
+    "out/night-20261201/N03-indirect-hash/isa-evidence-t1787/coverage-and-binding-plan.json": "b14e00ee707d823234c425e570e6ffc0cb0261d3df8e0ebf56811582a30e367c",
+    "out/night-20261201/N03-indirect-hash/isa-evidence-t1787/final.py": "f3e0bbfe258d8ede7e317f7eeab4436885794f1e272a88c6c5ab4afec71780fd",
+    "out/night-20261201/N03-indirect-hash/isa-evidence-t1787/elf_checks.py": "073cb9d9652a745c26055746b354ed3db6674cec18cce09e1dbd212b7b007d31",
+    "out/night-20261201/N03-indirect-hash/isa-evidence-t1787/publication.py": "e927108da854beebdfb02ccf7488dce016d642bbf131b9bd903156936215b41f",
+    "out/night-20261201/N03-indirect-hash/isa-evidence-t1787/publication-binding.json": "02f7054576cf9cf55d37815b4eaba077baf933334c872c7dc81514fa9195b129",
+    "out/night-20261201/N03-indirect-hash/isa-evidence-t1787/full-elf.json": "b237fa5c776991ef7ac53418bdc2352912561d8277d9472e2c1f5da306042a58",
+    "out/night-20261201/N03-indirect-hash/isa-evidence-t1787/coverage.json": "6d58d8aab7a1f4f8da95baf6e6bef64bb2a1557c4636623ea8ddab2f91b26cde",
+    "out/night-20261201/N03-indirect-hash/isa-evidence-t1787/raw-word-scan.json": "b3f45fa607da75c167aa2921d4c6f5eaaff3d53b4fb4d54621813020bd908093",
+    "out/night-20261201/N03-indirect-hash/isa-evidence-t1787/segment-coverage.json": "f13f56c9b3e247ed87780cc3bd3b9f82cfc663a9a895fcd7857c0e3def6b3de1",
+    "out/night-20261201/N03-indirect-hash/isa-evidence-t1787/__arm_za_disable.dis": "fe5576ef10a7068de873ee8fc2fb09277847464540562f0f1dddfdca8d5cfddf",
+    "out/night-20261201/N03-indirect-hash/isa-evidence-t1787/__arm_tpidr2_save.dis": "3045836a71952e7b32776b237b6ab26b30c800aa0025093412168c2c4c88e623",
+    "out/night-20261201/N03-indirect-hash/isa-evidence-t1787/guards.json": "f6736590679ebc75c42473c4eb5763c5cbe01d782902595895df705423afd65b",
+    "out/night-20261201/N03-indirect-hash/isa-evidence-t1787/nro-elf-binding.json": "a997d3c0a2d2d9302dcae520693900d920235e49157d0fb58856c76f369f9b1a",
+    "out/night-20261201/N03-indirect-hash/isa-evidence-t1787/preserved-input-hashes.json": "03bbd7eefb39b34e457933fb0dcad1a4e9971a662ac40adefba8c19056f2bc1f",
+    "out/night-20261201/N03-indirect-hash/isa-evidence-t1787/linked-lookup-binding.json": "2ad12108b453d5602d05ba7278a7bdceb6c07485aa67c7cd48084e526af94987",
+    "out/night-20261201/N03-indirect-hash/isa-evidence-t1787/linked-table-binding.json": "6435079b197ccf6f7c73c9c12a1562f68901686c2c98ee5c48a43efc56aa1f37",
+    "out/night-20261201/N03-indirect-hash/isa-evidence-t1787/linked-index-binding.json": "ce17b7916c727386f528fa5333f6cb605978874b3e2dcee687354321c7972663"
   },
   "limits": [
-    "Preparation only; no final ELF/NRO ISA approval",
-    "No compilation, link, FTP or repeated functional banks",
-    "Inherited source-object provenance remains PARTIAL_DIAGNOSTIC"
+    "ISA compatibility only; no physical startup/performance or ordering proof",
+    "N01 inherited barrier weakening remains outside ISA correctness",
+    "PARTIAL_DIAGNOSTIC provenance; inherited inputs conserved by hash, not complete source-object provenance",
+    "No banks repeated, compilation, link, NRO modification or FTP; independent semantic/startup review remains separate"
   ]
 }
