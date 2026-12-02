@@ -1,0 +1,7 @@
+[0;37m[Kernel.Vmm] <Info> (mapping) address_space.cpp:687 Impl: System managed virtual memory region: 0x400000 - 0x7ffffbfff[m
+[0;37m[Kernel.Vmm] <Info> (mapping) address_space.cpp:690 Impl: System reserved virtual memory region: 0x7ffffc000 - 0xfffffffff[m
+[0;37m[Kernel.Vmm] <Info> (mapping) address_space.cpp:692 Impl: User virtual memory region: 0x1000000000 - 0x54ffffffffff[m
+[0;37m[Kernel.Vmm] <Info> (mapping) memory.cpp:19 MemoryManager: Virtual memory space initialized with regions:[m
+[0;37m[Kernel.Vmm] <Info> (mapping) memory.cpp:27 MemoryManager: 0x400000 - 0x550000000000[m
+T2102_MEMORY_BEGIN
+T2102_MEMORY_READY
