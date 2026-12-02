@@ -18,12 +18,13 @@ assert not a['prohibited'] and len(a['observed_sme_sve'])==20
 assert {int(x['address'],16) for x in raw['hits']}=={int(x[1].split(':')[0],16) for x in a['observed_sme_sve']}
 assert guards['readonly_zero'] and len(guards['proofs'])==2
 for name in ['binding-complete','segment-coverage','nro-elf-binding','libgcc-final']:assert load(E/(name+'.json'))['status']=='PASS'
-for p in Path(__file__).parent.glob('*.py'):shutil.copy2(p,E/p.name)
+for p in Path(__file__).parent.glob('*.py'):
+ if p.resolve()!=(E/p.name).resolve():shutil.copy2(p,E/p.name)
 # Preserve identical input hashes after scan, through independent read-only binding replay.
 inputs=load(E/'input-preservation.json');binding=load(E/'binding-complete.json')
 proof={p.name:sha(p) for p in sorted(E.iterdir()) if p.is_file() and p.suffix in ('.json','.py','.log','.dis') and p.name!='receipt.json'}
 r=dict(task='T1985',status='PASS_ISA_ONLY',global_pass=False,utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),
- source_commit=v['source_commit'],auditor_commit='PINNED_AT_PUBLICATION',
+ source_commit=v['source_commit'],audit_scripts_initial_commit='ffccd245fbf53005b3a0f8bd40fc2ccf14edc2ad',
  artifacts=art,verification_sha256=sha(O/'verification.json'),link_index_sha256=sha(O/'link-index.json'),
  baseline_ISA_sha256=sha(R/'out/133-savedata-names-prepared/isa-final.json'),
  baseline_manifest_sha256=sha(R/'out/139-no-stack-dmb/base-133-manifest.json'),

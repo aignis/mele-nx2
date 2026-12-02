@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "changed_units": 101,
+  "preserved_units": 152,
+  "all_554_LOAD_inputs_accounted": true,
+  "complete_final_ELF_scan_required": true
+}
