@@ -23,4 +23,4 @@ for v in ['f0','f1a']+(['f1'] if (R/'out/t2049-f1/results.json').exists() else [
    result['costs'][role][name]=dict(percent_user_cpu=percent,estimated_sampled_cpu_ms_frame=ns/1e6/estimated_flips,sampled_cpu_ms_frame_bounds=[ns/1e6/hi,ns/1e6/lo],sampled_period_ns=ns,estimator='sample period / (185s * mean three-window SubmitFlip rate); user CPU only, not wall or blocked time; frame alignment bound provided')
  allr[v]=result
 if 'f1' not in allr:allr['f1']=dict(state='WAIT_VALID_E2_PACKAGE',costs=None)
-(O/'profiles.json').write_text(json.dumps(allr,indent=2)+'\n');print('CLASSIFIED: 80 PCs; F1 pending; user CPU estimates and conservative frame bounds')
+(O/'profiles.json').write_text(json.dumps(allr,indent=2)+'\n');print('CLASSIFIED:',sum(len(v) for x in allr.values() for v in x.get('top20',{}).values()),'PCs; user CPU estimates and conservative frame bounds')

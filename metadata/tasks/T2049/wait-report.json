@@ -1,0 +1,56 @@
+{
+  "rows": 2890,
+  "read_span_max_us": 495.521,
+  "observed_flip_progress_intervals": 299,
+  "states": {
+    "23840": {
+      "S": 399,
+      "R": 1046
+    },
+    "23874": {
+      "R": 1139,
+      "S": 300,
+      "D": 6
+    }
+  },
+  "futex_addresses": {
+    "23874": {
+      "0x1326a0bc": 91,
+      "0xa4303c8": 5,
+      "0x1326a0b8": 70,
+      "0xa430180": 14,
+      "0x1326a0a4": 3,
+      "0xa430088": 2,
+      "0x1326a0a0": 1,
+      "0x144aaa18": 3
+    },
+    "23840": {
+      "0x144d2258": 81,
+      "0x144c19cc": 1,
+      "0x144d225c": 78,
+      "0x144d21f8": 37,
+      "0x14289810": 1,
+      "0x144d21fc": 40,
+      "0xa430180": 1,
+      "0xa430088": 6,
+      "0x1326a0a0": 4,
+      "0x1326a0a4": 7,
+      "0x14531298": 1,
+      "0xa4303c8": 2
+    }
+  },
+  "syscall_pcs": {
+    "23874": {
+      "0x4d63f4": 164,
+      "0x49cad0": 21,
+      "0x49cef8": 4
+    },
+    "23840": {
+      "0x4d63f4": 237,
+      "0x49cef8": 12,
+      "0x49cad0": 10
+    }
+  },
+  "direction": "UNKNOWN",
+  "reason": "Sequential sampled syscall/state and SubmitFlip observations lack validated object ownership and wait/wakeup edges; no causal frame dependency or duration blocked is established."
+}

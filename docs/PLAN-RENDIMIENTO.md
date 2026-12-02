@@ -306,7 +306,8 @@ Coste service_lock y familia CAS (todas __aarch64_cas*, no solo cas4_acq). ms/fl
 | F0 | draw-submit | 4.479 | 1.961 | 5.419 | 2.373 |
 | F1A | main | 11.167 | 4.222 | 6.352 | 2.401 |
 | F1A | draw-submit | 5.002 | 2.000 | 6.000 | 2.398 |
-| F1 | ambos | pendiente | pendiente | pendiente | pendiente |
+| F1 | main | 0.000 | 0.000 | 1.958 | 0.541 |
+| F1 | draw-submit | 0.000 | 0.000 | 3.260 | 1.128 |
 
 Dependencia al final del frame: NO DETERMINADA. Los futex F0 observados en0x14b6217c y0x14b621dc caen en sync_changed (ELF base0x14b38570,393216 bytes). Esto acredita el array de condiciones, no el objeto guest/propietario ni una dependencia principal-dibujado. Las observaciones antiguas son del principal a1Hz, sin timestamp compartido con cada SubmitFlip y sin wait/wakeup del hilo GNM. No permiten saber quien espera a quien, ni afirmar que el futex sucede al final de frame.
 
@@ -318,10 +319,29 @@ Tabla acumulativa #797: mismas condiciones T2021 (guardado/transformacion,1GiB,3
 |---|---|---|---|---|---|
 | F0 | 16.174 +/- 0.142 | 0.875 | +0.000 | referencia | Banco CPU |
 | F1A | 17.666 +/- 0.033 | 0.186 | +9.223 | +9.223 | Banco CPU |
-| F1 | pendiente | pendiente | pendiente | pendiente | RETENIDO; requiere paquete valido E2 y fila completa |
+| F1 | 19.995 +/- 0.156 | 0.781 | +23.623 | +13.185 | Banco CPU |
 
-F1 permanece sin ejecutar hasta paquete valido E2: consumidores TLS/main y dispatcher1.4 corregidos, identidades y recibos, activacion host declarada, prueba ABI y restauracion; contadores retirados por1.4 no disponibles salvo agregador TLS validado. No leer globals congelados como cero llamadas. Ningun NRO queda validado por esta preparacion.
+F1 medido sobre paquete E2 de05426a (out/t2048-thor-f1/handoff.json), con flags host ME1_FAST_HLE=1 y ME1_FAST_TIER2=1 declarados. Los contadores retirados por1.4 figuran no disponibles, nunca cero llamadas.37.863 muestras, ninguna perdida. service_lock=0 significa ninguna muestra de ese simbolo en185s, no prueba coste nulo ni elimina posibles inlines. No se asigna la mejora a una sola subfase.
+
+CPU total usuario+kernel por SubmitFlip, media +/- SD: principal F1 34.128 +/-0.286 ms; envio GNM38.314 +/-0.142 ms; resto59.164 +/-6.979 ms. La dispersabilidad del resto se conserva (CV11,80%); no se disimula promediando todos los hilos. Perfiles F1 top20 clasificados de ambos TID en metadata/tasks/T2049/profiles.json. Los costes muestreados service_lock/CAS de la tabla son solo CPU usuario, con limites de alineacion en JSON.
+
+Captura F1 posterior de15s: 2890 observaciones, 299 intervalos con progreso SubmitFlip, anchura maxima de lectura 495.5 us. out/t2049-f1/wait-report.json conserva estados, direcciones futex y PC por TID. Direccion causal de espera sigue UNKNOWN: no se acredita propietario/wakeup ni el orden exacto del fin de frame; no convertir muestras de syscall en duracion bloqueada.
+
+Mapa del ELF F1 (out/t2049-f1/wait-address-map.json): esperas principales observadas en sync_changed; envio GNM mayormente en sema_changed. Tambien aparecen g_heap_lock, sema_lock, sync_lock y evf_changed. PCs resueltos a __futex_abstimed_wait_cancelable64, __lll_lock_wait y ___pthread_cond_broadcast. Compartir un array o cerrojo no prueba que un hilo espere al otro ni que esa espera cierre el frame.
 
 ## T2067: estado vigente tras integrar evidencias F1
 
 Integrados solo scripts/evidencias T2041 (ISA ae148736), T2044 (interpretacion d13ef12e) y T2049 (perfiles2d66ca11), sin sus historiales ni fuentes runtime. Las menciones a paquetes F1 aun bloqueados en las adendas importadas describen su fecha historica: T2048 ya entrego a E1 el paquete CPU enlazado y auditado, out/t2048-thor-f1/handoff.json; no se ha ejecutado ni medido F1 en T2067. La tabla Estado es la referencia actual: ISA PASS, medicion THOR-2 y banco sobre objetos Switch pendientes, sin PASS global de procedencia. Los perfiles F0/F1a interpretan CPU activa muestreada, no duracion bloqueada ni rendimiento fisico Switch. Candidata F1f1bd614c conservada. 3.2a se prepara aparte sobre F1a, con las cuatro puertas propias; no retrasa F1.
+
+
+## T2076: estado vigente
+
+F1 THOR-2:19.995 +/-0.156 SubmitFlip/s; CV0.781%; delta F0 +23.623%, F1a +13.185%. Diagnostico strlen T2065 pendiente impide entrega. Las menciones anteriores a medicion pendiente son historicas; CPU Thor no acredita rendimiento fisico Switch.
+
+| Alcance | Estado | Evidencia |
+|---|---|---|
+| F1 | Medicion completada; entrega bloqueada por strlen | metadata/tasks/T2049/ |
+| F2:2.1/2.2/#5240 | Parcial, biblioteca acumulada preparada; sin NRO | metadata/t2068/package.json |
+| F2:2.3 conjunto | Pendiente; #5240 no completa los seis cambios | Restan #5112/#5219/#5277/#5796/#5572 |
+
+T2021/19af371d completado con sus nueve scripts. T2049/5ede81e7 integrado integramente por evidencia/scripts y delta documental; sin runtime ni banco E1. T2055 ya integrado. NRO/paquete F1 y biblioteca F2 conservados; sin enlaces ni bancos repetidos.

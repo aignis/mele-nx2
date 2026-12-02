@@ -838,7 +838,422 @@
     }
   },
   "f1": {
-    "state": "WAIT_VALID_E2_PACKAGE",
-    "costs": null
+    "costs": {
+      "main": {
+        "service_lock": {
+          "percent_user_cpu": 0.0,
+          "estimated_sampled_cpu_ms_frame": 0.0,
+          "sampled_cpu_ms_frame_bounds": [
+            0.0,
+            0.0
+          ],
+          "sampled_period_ns": 0,
+          "estimator": "sample period / (185s * mean three-window SubmitFlip rate); user CPU only, not wall or blocked time; frame alignment bound provided"
+        },
+        "CAS": {
+          "percent_user_cpu": 1.9584569732937684,
+          "estimated_sampled_cpu_ms_frame": 0.54067140601557,
+          "sampled_cpu_ms_frame_bounds": [
+            0.5265929383886256,
+            0.5445140157909066
+          ],
+          "sampled_period_ns": 1999999980,
+          "estimator": "sample period / (185s * mean three-window SubmitFlip rate); user CPU only, not wall or blocked time; frame alignment bound provided"
+        }
+      },
+      "draw-submit": {
+        "service_lock": {
+          "percent_user_cpu": 0.0,
+          "estimated_sampled_cpu_ms_frame": 0.0,
+          "sampled_cpu_ms_frame_bounds": [
+            0.0,
+            0.0
+          ],
+          "sampled_period_ns": 0,
+          "estimator": "sample period / (185s * mean three-window SubmitFlip rate); user CPU only, not wall or blocked time; frame alignment bound provided"
+        },
+        "CAS": {
+          "percent_user_cpu": 3.2599258031415266,
+          "estimated_sampled_cpu_ms_frame": 1.12776409436581,
+          "sampled_cpu_ms_frame_bounds": [
+            1.098398401790416,
+            1.1357792349578002
+          ],
+          "sampled_period_ns": 4171717130,
+          "estimator": "sample period / (185s * mean three-window SubmitFlip rate); user CPU only, not wall or blocked time; frame alignment bound provided"
+        }
+      }
+    },
+    "top20": {
+      "main": [
+        {
+          "period_ns": 7232323160,
+          "samples": 716,
+          "tid": 23840,
+          "symbol": "_recomp_guest_context_v2",
+          "percent_thread": 7.082096933728981,
+          "category": "runtime",
+          "basis": "bridge, diagnostics, selection, atomics or native libc support; caller attribution unavailable"
+        },
+        {
+          "period_ns": 4131313090,
+          "samples": 409,
+          "tid": 23840,
+          "symbol": "_recomp_call_shim",
+          "percent_thread": 4.045499505440159,
+          "category": "runtime",
+          "basis": "bridge, diagnostics, selection, atomics or native libc support; caller attribution unavailable"
+        },
+        {
+          "period_ns": 3363636330,
+          "samples": 333,
+          "tid": 23840,
+          "symbol": "_recomp_indirect_call",
+          "percent_thread": 3.293768545994065,
+          "category": "runtime",
+          "basis": "bridge, diagnostics, selection, atomics or native libc support; caller attribution unavailable"
+        },
+        {
+          "period_ns": 2959595930,
+          "samples": 293,
+          "tid": 23840,
+          "symbol": "me1_math_dispatch_frame",
+          "percent_thread": 2.898120672601385,
+          "category": "HLE",
+          "basis": "provider dispatch / emulated service"
+        },
+        {
+          "period_ns": 2282828260,
+          "samples": 226,
+          "tid": 23840,
+          "symbol": "hle_dispatch_body",
+          "percent_thread": 2.235410484668645,
+          "category": "HLE",
+          "basis": "provider dispatch / emulated service"
+        },
+        {
+          "period_ns": 1909090890,
+          "samples": 189,
+          "tid": 23840,
+          "symbol": "lift_spin_yield_asm",
+          "percent_thread": 1.8694362017804154,
+          "category": "espera",
+          "basis": "synchronization/yield implementation sampled while ON CPU, not time blocked"
+        },
+        {
+          "period_ns": 1757575740,
+          "samples": 174,
+          "tid": 23840,
+          "symbol": "__aarch64_cas4_acq",
+          "percent_thread": 1.7210682492581602,
+          "category": "runtime",
+          "basis": "bridge, diagnostics, selection, atomics or native libc support; caller attribution unavailable"
+        },
+        {
+          "period_ns": 1343434330,
+          "samples": 133,
+          "tid": 23840,
+          "symbol": "L_tso_done_1426",
+          "percent_thread": 1.3155291790306627,
+          "category": "traducida",
+          "basis": "generated guest instruction block or ordering label"
+        },
+        {
+          "period_ns": 1323232310,
+          "samples": 131,
+          "tid": 23840,
+          "symbol": "L_tso_done_2660",
+          "percent_thread": 1.2957467853610287,
+          "category": "traducida",
+          "basis": "generated guest instruction block or ordering label"
+        },
+        {
+          "period_ns": 1191919180,
+          "samples": 118,
+          "tid": 23840,
+          "symbol": "host_shim_hit",
+          "percent_thread": 1.1671612265084075,
+          "category": "runtime",
+          "basis": "bridge, diagnostics, selection, atomics or native libc support; caller attribution unavailable"
+        },
+        {
+          "period_ns": 1020202010,
+          "samples": 101,
+          "tid": 23840,
+          "symbol": "__pthread_mutex_unlock_usercnt",
+          "percent_thread": 0.9990108803165183,
+          "category": "espera",
+          "basis": "synchronization/yield implementation sampled while ON CPU, not time blocked"
+        },
+        {
+          "period_ns": 1020202010,
+          "samples": 101,
+          "tid": 23840,
+          "symbol": "dispatch",
+          "percent_thread": 0.9990108803165183,
+          "category": "HLE",
+          "basis": "provider dispatch / emulated service"
+        },
+        {
+          "period_ns": 1010101000,
+          "samples": 100,
+          "tid": 23840,
+          "symbol": "L_tso_done_273",
+          "percent_thread": 0.9891196834817013,
+          "category": "traducida",
+          "basis": "generated guest instruction block or ordering label"
+        },
+        {
+          "period_ns": 919191910,
+          "samples": 91,
+          "tid": 23840,
+          "symbol": "strncmp",
+          "percent_thread": 0.9000989119683481,
+          "category": "runtime",
+          "basis": "bridge, diagnostics, selection, atomics or native libc support; caller attribution unavailable"
+        },
+        {
+          "period_ns": 878787870,
+          "samples": 87,
+          "tid": 23840,
+          "symbol": "strcmp",
+          "percent_thread": 0.8605341246290801,
+          "category": "runtime",
+          "basis": "bridge, diagnostics, selection, atomics or native libc support; caller attribution unavailable"
+        },
+        {
+          "period_ns": 818181810,
+          "samples": 81,
+          "tid": 23840,
+          "symbol": "__pthread_mutex_lock",
+          "percent_thread": 0.8011869436201781,
+          "category": "espera",
+          "basis": "synchronization/yield implementation sampled while ON CPU, not time blocked"
+        },
+        {
+          "period_ns": 616161610,
+          "samples": 61,
+          "tid": 23840,
+          "symbol": "__aarch64_ldadd4_relax",
+          "percent_thread": 0.6033630069238378,
+          "category": "runtime",
+          "basis": "bridge, diagnostics, selection, atomics or native libc support; caller attribution unavailable"
+        },
+        {
+          "period_ns": 555555550,
+          "samples": 55,
+          "tid": 23840,
+          "symbol": "__aarch64_swp4_rel",
+          "percent_thread": 0.5440158259149357,
+          "category": "runtime",
+          "basis": "bridge, diagnostics, selection, atomics or native libc support; caller attribution unavailable"
+        },
+        {
+          "period_ns": 545454540,
+          "samples": 54,
+          "tid": 23840,
+          "symbol": "lift_trace_hle",
+          "percent_thread": 0.5341246290801187,
+          "category": "runtime",
+          "basis": "bridge, diagnostics, selection, atomics or native libc support; caller attribution unavailable"
+        },
+        {
+          "period_ns": 515151510,
+          "samples": 51,
+          "tid": 23840,
+          "symbol": "me1_time_yield",
+          "percent_thread": 0.5044510385756676,
+          "category": "runtime",
+          "basis": "bridge, diagnostics, selection, atomics or native libc support; caller attribution unavailable"
+        }
+      ],
+      "draw-submit": [
+        {
+          "period_ns": 7919191840,
+          "samples": 784,
+          "tid": 23874,
+          "symbol": "_recomp_guest_context_v2",
+          "percent_thread": 6.188333727997474,
+          "category": "runtime",
+          "basis": "bridge, diagnostics, selection, atomics or native libc support; caller attribution unavailable"
+        },
+        {
+          "period_ns": 5878787820,
+          "samples": 582,
+          "tid": 23874,
+          "symbol": "_recomp_call_shim",
+          "percent_thread": 4.593890599100166,
+          "category": "runtime",
+          "basis": "bridge, diagnostics, selection, atomics or native libc support; caller attribution unavailable"
+        },
+        {
+          "period_ns": 5040403990,
+          "samples": 499,
+          "tid": 23874,
+          "symbol": "me1_math_dispatch_frame",
+          "percent_thread": 3.938748125345331,
+          "category": "HLE",
+          "basis": "provider dispatch / emulated service"
+        },
+        {
+          "period_ns": 4959595910,
+          "samples": 491,
+          "tid": 23874,
+          "symbol": "hle_dispatch_body",
+          "percent_thread": 3.8756018628147446,
+          "category": "HLE",
+          "basis": "provider dispatch / emulated service"
+        },
+        {
+          "period_ns": 3999999960,
+          "samples": 396,
+          "tid": 23874,
+          "symbol": "__aarch64_cas4_acq",
+          "percent_thread": 3.12573999526403,
+          "category": "runtime",
+          "basis": "bridge, diagnostics, selection, atomics or native libc support; caller attribution unavailable"
+        },
+        {
+          "period_ns": 3646464610,
+          "samples": 361,
+          "tid": 23874,
+          "symbol": "_recomp_indirect_call",
+          "percent_thread": 2.8494750966927147,
+          "category": "runtime",
+          "basis": "bridge, diagnostics, selection, atomics or native libc support; caller attribution unavailable"
+        },
+        {
+          "period_ns": 2121212100,
+          "samples": 210,
+          "tid": 23874,
+          "symbol": "__pthread_mutex_unlock_usercnt",
+          "percent_thread": 1.657589391427895,
+          "category": "espera",
+          "basis": "synchronization/yield implementation sampled while ON CPU, not time blocked"
+        },
+        {
+          "period_ns": 1818181800,
+          "samples": 180,
+          "tid": 23874,
+          "symbol": "strcmp",
+          "percent_thread": 1.4207909069381957,
+          "category": "runtime",
+          "basis": "bridge, diagnostics, selection, atomics or native libc support; caller attribution unavailable"
+        },
+        {
+          "period_ns": 1777777760,
+          "samples": 176,
+          "tid": 23874,
+          "symbol": "__pthread_mutex_lock",
+          "percent_thread": 1.3892177756729023,
+          "category": "espera",
+          "basis": "synchronization/yield implementation sampled while ON CPU, not time blocked"
+        },
+        {
+          "period_ns": 1494949480,
+          "samples": 148,
+          "tid": 23874,
+          "symbol": "__aarch64_swp4_rel",
+          "percent_thread": 1.1682058568158498,
+          "category": "runtime",
+          "basis": "bridge, diagnostics, selection, atomics or native libc support; caller attribution unavailable"
+        },
+        {
+          "period_ns": 1464646450,
+          "samples": 145,
+          "tid": 23874,
+          "symbol": "strncmp",
+          "percent_thread": 1.1445260083668798,
+          "category": "runtime",
+          "basis": "bridge, diagnostics, selection, atomics or native libc support; caller attribution unavailable"
+        },
+        {
+          "period_ns": 1454545440,
+          "samples": 144,
+          "tid": 23874,
+          "symbol": "host_shim_hit",
+          "percent_thread": 1.1366327255505564,
+          "category": "runtime",
+          "basis": "bridge, diagnostics, selection, atomics or native libc support; caller attribution unavailable"
+        },
+        {
+          "period_ns": 1444444430,
+          "samples": 143,
+          "tid": 23874,
+          "symbol": "__memcpy_generic",
+          "percent_thread": 1.1287394427342332,
+          "category": "runtime",
+          "basis": "bridge, diagnostics, selection, atomics or native libc support; caller attribution unavailable"
+        },
+        {
+          "period_ns": 1161616150,
+          "samples": 115,
+          "tid": 23874,
+          "symbol": "me1_time_yield",
+          "percent_thread": 0.9077275238771805,
+          "category": "runtime",
+          "basis": "bridge, diagnostics, selection, atomics or native libc support; caller attribution unavailable"
+        },
+        {
+          "period_ns": 999999990,
+          "samples": 99,
+          "tid": 23874,
+          "symbol": "live_append",
+          "percent_thread": 0.7814349988160075,
+          "category": "runtime",
+          "basis": "bridge, diagnostics, selection, atomics or native libc support; caller attribution unavailable"
+        },
+        {
+          "period_ns": 959595950,
+          "samples": 95,
+          "tid": 23874,
+          "symbol": "dispatch",
+          "percent_thread": 0.7498618675507144,
+          "category": "HLE",
+          "basis": "provider dispatch / emulated service"
+        },
+        {
+          "period_ns": 939393930,
+          "samples": 93,
+          "tid": 23874,
+          "symbol": "me1_thread_metadata",
+          "percent_thread": 0.7340753019180677,
+          "category": "runtime",
+          "basis": "bridge, diagnostics, selection, atomics or native libc support; caller attribution unavailable"
+        },
+        {
+          "period_ns": 909090900,
+          "samples": 90,
+          "tid": 23874,
+          "symbol": "L_tso_done_1707",
+          "percent_thread": 0.7103954534690978,
+          "category": "traducida",
+          "basis": "generated guest instruction block or ordering label"
+        },
+        {
+          "period_ns": 818181810,
+          "samples": 81,
+          "tid": 23874,
+          "symbol": "me1_gnm_dispatch",
+          "percent_thread": 0.639355908122188,
+          "category": "runtime",
+          "basis": "bridge, diagnostics, selection, atomics or native libc support; caller attribution unavailable"
+        },
+        {
+          "period_ns": 808080800,
+          "samples": 80,
+          "tid": 23874,
+          "symbol": "lift_spin_yield_asm",
+          "percent_thread": 0.6314626253058647,
+          "category": "espera",
+          "basis": "synchronization/yield implementation sampled while ON CPU, not time blocked"
+        }
+      ]
+    },
+    "frame_bounds": {
+      "min": 3673,
+      "max": 3798,
+      "explanation": "three windows enclosed by185s profile; profile enclosed by stabilization-end and unsampled-start; no exact counter at perf start/end"
+    }
   }
 }
