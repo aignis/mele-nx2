@@ -1,0 +1,105 @@
+{
+  "schema_version": "2.0",
+  "producer_kind": "compile_wrapper",
+  "producer_tool": "compile_with_receipt.py",
+  "started_utc": "2026-12-02T10:25:01.640203Z",
+  "finished_utc": "2026-12-02T10:25:02.364052Z",
+  "duration_s": 0.723886,
+  "cwd": "/mnt/v/masseffect/me1-sw2",
+  "toolchain": {
+    "compiler_path": "aarch64-linux-gnu-gcc",
+    "compiler_realpath": "/usr/bin/aarch64-linux-gnu-gcc-13",
+    "compiler_sha256": "cd90adc7801f4595267f61a5d25bd3a0c6beb2f9f1f107ab919a97a12972dc9a",
+    "compiler_version": "aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+  },
+  "command": [
+    "aarch64-linux-gnu-gcc",
+    "-pthread",
+    "-O2",
+    "-g",
+    "-Wall",
+    "-Wextra",
+    "-Wno-unused-parameter",
+    "-fshort-wchar",
+    "-DME1_HOST_BENCH",
+    "-I/home/icasula/e2-t1178-hle-thor/runtime/bare",
+    "-Iinclude",
+    "-I/home/icasula/e2-t1178-hle-thor/runtime/switch/source",
+    "-I/mnt/v/masseffect/me1-sw2/out/codex-imports/final",
+    "-I/mnt/v/masseffect/me1-sw2/out/pd3-gen",
+    "-DME1_HOST_REAL_OODLE",
+    "-c",
+    "/mnt/v/masseffect/wt-e1-native-compose/scripts/t1954/main.c",
+    "-o",
+    "/tmp/me1-build/t1954/main.o",
+    "-MMD",
+    "-MF",
+    "/tmp/me1-build/t1954/main.d"
+  ],
+  "compile_returncode": 0,
+  "sources": [
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "32a81d26eac4e1f1de303d5f50b603d2b46f9319",
+      "git_path": "scripts/t1954/main.c",
+      "git_blob_oid": "8304fa82c2ed4bfb2a8d2c56c38f7038234db195",
+      "git_blob_sha256": "33d3658ae1eeb7bc0a277e38337750367e3acded41025f78338bbc3a83756fc1",
+      "local_path": "/mnt/v/masseffect/wt-e1-native-compose/scripts/t1954/main.c",
+      "sha256_before": "33d3658ae1eeb7bc0a277e38337750367e3acded41025f78338bbc3a83756fc1",
+      "sha256_after": "33d3658ae1eeb7bc0a277e38337750367e3acded41025f78338bbc3a83756fc1"
+    }
+  ],
+  "headers": [
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "32a81d26eac4e1f1de303d5f50b603d2b46f9319",
+      "git_path": "scripts/t1954/witness.h",
+      "git_blob_oid": "580bd68a96cebdd7ffb87906778f7deca81ba794",
+      "git_blob_sha256": "9e323b617287aeb7df56e3e12e686947137b6e9f9161c9971e5ccfa3cb0acb79",
+      "local_path": "/mnt/v/masseffect/wt-e1-native-compose/scripts/t1954/witness.h",
+      "sha256_before": "9e323b617287aeb7df56e3e12e686947137b6e9f9161c9971e5ccfa3cb0acb79",
+      "sha256_after": "9e323b617287aeb7df56e3e12e686947137b6e9f9161c9971e5ccfa3cb0acb79"
+    },
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "32a81d26eac4e1f1de303d5f50b603d2b46f9319",
+      "git_path": "scripts/t1954/decode.h",
+      "git_blob_oid": "0dd08397561463d12ffe8d721292dc874e72c3ab",
+      "git_blob_sha256": "88e7edd3e69605fe37b341847accc8faf14fc93a96311029c3e7129f4d2d3d9f",
+      "local_path": "/mnt/v/masseffect/wt-e1-native-compose/scripts/t1954/decode.h",
+      "sha256_before": "88e7edd3e69605fe37b341847accc8faf14fc93a96311029c3e7129f4d2d3d9f",
+      "sha256_after": "88e7edd3e69605fe37b341847accc8faf14fc93a96311029c3e7129f4d2d3d9f"
+    },
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "32a81d26eac4e1f1de303d5f50b603d2b46f9319",
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_guest_arena.h",
+      "git_blob_oid": "9263afb544098edfe6ed89447c9c97027d63bc6f",
+      "git_blob_sha256": "4578bbf0db7907a2262619fa2e4e84969634d596a6c2942edb8059744af60aac",
+      "local_path": "/mnt/v/masseffect/wt-e1-native-compose/scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_guest_arena.h",
+      "sha256_before": "4578bbf0db7907a2262619fa2e4e84969634d596a6c2942edb8059744af60aac",
+      "sha256_after": "4578bbf0db7907a2262619fa2e4e84969634d596a6c2942edb8059744af60aac"
+    }
+  ],
+  "depfile": {
+    "path": "/tmp/me1-build/t1954/main.d",
+    "sha256": "fd1eee3187e31f6781281f6c128b88f7dfed406ee49752f0655f4cd7f147563c",
+    "headers_discovered": [
+      "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_guest_arena.h",
+      "/mnt/v/masseffect/wt-e1-native-compose/scripts/t1954/witness.h",
+      "/mnt/v/masseffect/wt-e1-native-compose/scripts/t1954/decode.h"
+    ]
+  },
+  "transformations": [],
+  "object": {
+    "name": "main.o",
+    "path": "/tmp/me1-build/t1954/main.o",
+    "sha256": "cb6a1536a454e87cc207f4a252838c26d614d381b96390f3869ac4b11f12dd7e",
+    "size_bytes": 138104
+  },
+  "receipt_digest_sha256": "d61d82f3781bef950479a70937fff7dac0fd33e099802e0f60b7a6758d959a5c"
+}

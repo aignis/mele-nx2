@@ -1,0 +1,81 @@
+T1954_GUARD_READY context=pc,sp,pstate,x0-x30,code reason=fail_closed
+T1954_ARMED guest_pc=0xcb0364 host_pc=0x4007cc original=d28d3510
+T1948_ARMED guest_pc=0xcb0f20 host_pc=0x4007d0 original=f87a6b90 replacement=brk0 eax=x19
+T1954_EVENT order=1 slot=-1 guest_pc=0xcb0364 W=0x1000 source=0x0 neutral=0
+T1954_EVENT order=2 slot=-1 guest_pc=0xcb0f20 W=0x1000 source=0x0 neutral=0
+T1948_RETURN guest_pc=0xcb0f20 eax=0 W=0x1000 host_pc=0x4007d0
+T1948_IDENTITY valid=1 root=MapNOR01 match=0 error=ok script=continues await_neutral_pad=0
+T1954_EVENT order=3 slot=-1 guest_pc=0xcb0364 W=0x1000 source=0x0 neutral=0
+T1954_EVENT order=4 slot=-1 guest_pc=0xcb0f20 W=0x1000 source=0x0 neutral=0
+T1948_RETURN guest_pc=0xcb0f20 eax=1 W=0x1000 host_pc=0x4007d0
+T1948_IDENTITY valid=1 root=entrymenu match=0 error=ok script=continues await_neutral_pad=0
+T1954_EVENT order=5 slot=-1 guest_pc=0xcb0364 W=0x1000 source=0x0 neutral=0
+T1954_EVENT order=6 slot=-1 guest_pc=0xcb0f20 W=0x1000 source=0x0 neutral=0
+T1948_RETURN guest_pc=0xcb0f20 eax=0 W=0x1000 host_pc=0x4007d0
+T1948_IDENTITY valid=1 root=MapNOR01 match=0 error=ok script=continues await_neutral_pad=0
+T1954_EVENT order=7 slot=-1 guest_pc=0xcb0364 W=0x1000 source=0x0 neutral=0
+T1954_EVENT order=8 slot=-1 guest_pc=0xcb0f20 W=0x1000 source=0x0 neutral=0
+T1948_RETURN guest_pc=0xcb0f20 eax=1 W=0x1000 host_pc=0x4007d0
+T1948_IDENTITY valid=1 root=MapNOR01 match=1 error=ok script=disabled await_neutral_pad=1
+T1954_EVENT order=9 slot=-1 guest_pc=0xcb0364 W=0x1000 source=0x0 neutral=0
+T1954_EVENT order=10 slot=-1 guest_pc=0xcb0f20 W=0x1000 source=0x0 neutral=0
+T1948_RETURN guest_pc=0xcb0f20 eax=1 W=0x1000 host_pc=0x4007d0
+T1948_IDENTITY valid=1 root=BIOA_PRO00 match=0 error=ok script=disabled await_neutral_pad=1
+T1954_EVENT order=11 slot=-1 guest_pc=0xcb0364 W=0x1000 source=0x0 neutral=0
+T1954_EVENT order=12 slot=-1 guest_pc=0xcb0364 W=0x1000 source=0x0 neutral=0
+T1954_EVENT order=13 slot=-1 guest_pc=0xcb0364 W=0x1000 source=0x0 neutral=0
+T1954_EVENT order=14 slot=-1 guest_pc=0xcb0364 W=0x1000 source=0x0 neutral=0
+T1954_EVENT order=15 slot=-1 guest_pc=0xcb0364 W=0x1000 source=0x0 neutral=0
+T1954_EVENT order=16 slot=-1 guest_pc=0xcb0364 W=0x1000 source=0x0 neutral=0
+T1954_EVENT order=17 slot=-1 guest_pc=0xcb0364 W=0x1000 source=0x0 neutral=0
+T1954_EVENT order=18 slot=-1 guest_pc=0xcb0364 W=0x1000 source=0x0 neutral=0
+T1954_EVENT order=19 slot=-1 guest_pc=0xcb0364 W=0x1000 source=0x0 neutral=0
+T1954_EVENT order=20 slot=-1 guest_pc=0xcb0364 W=0x1000 source=0x0 neutral=0
+T1954_EVENT order=21 slot=-1 guest_pc=0xcb0364 W=0x1000 source=0x0 neutral=0
+T1954_EVENT order=22 slot=-1 guest_pc=0xcb0364 W=0x1000 source=0x0 neutral=0
+T1954_EVENT order=23 slot=-1 guest_pc=0xcb0364 W=0x1000 source=0x0 neutral=0
+T1954_EVENT order=24 slot=-1 guest_pc=0xcb0364 W=0x1000 source=0x0 neutral=0
+T1954_EVENT order=25 slot=-1 guest_pc=0xcb0364 W=0x1000 source=0x0 neutral=0
+T1954_EVENT order=26 slot=-1 guest_pc=0xcb0364 W=0x1000 source=0x0 neutral=0
+T1954_EVENT order=27 slot=-1 guest_pc=0xcb0364 W=0x1000 source=0x0 neutral=0
+T1954_EVENT order=28 slot=-1 guest_pc=0xcb0364 W=0x1000 source=0x0 neutral=0
+T1954_EVENT order=29 slot=-1 guest_pc=0xcb0364 W=0x1000 source=0x0 neutral=0
+T1954_EVENT order=30 slot=-1 guest_pc=0xcb0364 W=0x1000 source=0x0 neutral=0
+T1954_EVENT order=31 slot=-1 guest_pc=0xcb0364 W=0x1000 source=0x0 neutral=0
+T1954_EVENT order=32 slot=-1 guest_pc=0xcb0364 W=0x1000 source=0x0 neutral=0
+T1954_EVENT order=33 slot=-1 guest_pc=0xcb0364 W=0x1000 source=0x0 neutral=0
+T1954_EVENT order=34 slot=-1 guest_pc=0xcb0364 W=0x1000 source=0x0 neutral=0
+T1954_EVENT order=35 slot=-1 guest_pc=0xcb0364 W=0x1000 source=0x0 neutral=0
+T1954_EVENT order=36 slot=-1 guest_pc=0xcb0364 W=0x1000 source=0x0 neutral=0
+T1954_EVENT order=37 slot=-1 guest_pc=0xcb0364 W=0x1000 source=0x0 neutral=0
+T1954_EVENT order=38 slot=-1 guest_pc=0xcb0364 W=0x1000 source=0x0 neutral=0
+T1954_EVENT order=39 slot=-1 guest_pc=0xcb0364 W=0x1000 source=0x0 neutral=0
+T1954_EVENT order=40 slot=-1 guest_pc=0xcb0364 W=0x1000 source=0x0 neutral=0
+T1954_EVENT order=41 slot=-1 guest_pc=0xcb0364 W=0x1000 source=0x0 neutral=0
+T1954_EVENT order=42 slot=-1 guest_pc=0xcb0364 W=0x1000 source=0x0 neutral=0
+T1954_EVENT order=43 slot=-1 guest_pc=0xcb0364 W=0x1000 source=0x0 neutral=0
+T1954_EVENT order=44 slot=-1 guest_pc=0xcb0364 W=0x1000 source=0x0 neutral=0
+T1954_EVENT order=45 slot=-1 guest_pc=0xcb0364 W=0x1000 source=0x0 neutral=0
+T1954_EVENT order=46 slot=-1 guest_pc=0xcb0364 W=0x1000 source=0x0 neutral=0
+T1954_EVENT order=47 slot=-1 guest_pc=0xcb0364 W=0x1000 source=0x0 neutral=0
+T1954_EVENT order=48 slot=-1 guest_pc=0xcb0364 W=0x1000 source=0x0 neutral=0
+T1954_EVENT order=49 slot=-1 guest_pc=0xcb0364 W=0x1000 source=0x0 neutral=0
+T1954_EVENT order=50 slot=-1 guest_pc=0xcb0364 W=0x1000 source=0x0 neutral=0
+T1954_EVENT order=51 slot=-1 guest_pc=0xcb0364 W=0x1000 source=0x0 neutral=0
+T1954_EVENT order=52 slot=-1 guest_pc=0xcb0364 W=0x1000 source=0x0 neutral=0
+T1954_EVENT order=53 slot=-1 guest_pc=0xcb0364 W=0x1000 source=0x0 neutral=0
+T1954_EVENT order=54 slot=-1 guest_pc=0xcb0364 W=0x1000 source=0x0 neutral=0
+T1954_EVENT order=55 slot=-1 guest_pc=0xcb0364 W=0x1000 source=0x0 neutral=0
+T1954_EVENT order=56 slot=-1 guest_pc=0xcb0364 W=0x1000 source=0x0 neutral=0
+T1954_EVENT order=57 slot=-1 guest_pc=0xcb0364 W=0x1000 source=0x0 neutral=0
+T1954_EVENT order=58 slot=-1 guest_pc=0xcb0364 W=0x1000 source=0x0 neutral=0
+T1954_EVENT order=59 slot=-1 guest_pc=0xcb0f20 W=0x1000 source=0x0 neutral=0
+T1948_RETURN guest_pc=0xcb0f20 eax=0 W=0x1000 host_pc=0x4007d0
+T1948_IDENTITY valid=1 root=BIOA_PRO00 match=0 error=ok script=continues await_neutral_pad=0
+T1954_EVENT order=60 slot=-1 guest_pc=0xcb0364 W=0x1000 source=0x0 neutral=0
+PASS_T1954: real BRK rejection; base/opcode guards; all integer registers SP PC NZCV preserved across MOVZ/MOV/LDR; real signal NZCV replay
+PASS_QEMU: FName ASCII/UTF16/suffix; null/range/unreadable/cycle/length; exact trap fail+success and LDR replay; entrymenu continues; only successful Normandy disables script
+{"event":"T1954_GUARD","reason":"unexpected_pc","exit":"0x0000000000000094","signal":"0x0000000000000005","si_code":"0x0000000000000001","si_addr":"0x00000000004032ac","pc":"0x00000000004032ac","sp":"0x00004000007f2860","pstate":"0x0000000060000000","expected_ret_pc":"0x00000000004007d0","guest_base":"0x0000400000812000","pid":"0x0000000000027134","registers":["0x0000000000000000","0x0000000000000000","0x0000000000000000","0x00000000004b7230","0x0000000000000001","0x00000000004b8740","0x00000000004b8000","0x00004000007f9460","0x0000000000000063","0x0000000000000000","0x00000000ffffff80","0x00000000ffffffd8","0x00004000007edf90","0x0000000000004840","0xffffffffffffffff","0x00004000007f2688","0x00000000004b0008","0x0000000000422700","0x00000000004b1850","0x0000000000000000","0x0000000000000000","0x00004000007f70a8","0x0000000000000094","0x00004000007fa630","0x00000000000011d0","0x0000000000000003","0x00004000007fa6e0","0x0000000052800096","0x0000000000000007","0x00004000008000c0","0x0000000000403340"],"code_bytes_read":"0xffffffffffffffff","code_hex":""}
+{"event":"T1954_GUARD","reason":"return_guest_base_mismatch","exit":"0x0000000000000094","signal":"0x0000000000000005","si_code":"0x0000000000000000","si_addr":"0x0000000000000000","pc":"0x00000000004007d0","sp":"0x0000000000000000","pstate":"0x0000000000000000","expected_ret_pc":"0x00000000004007d0","guest_base":"0x0000400000812000","pid":"0x0000000000027136","registers":["0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000"],"code_bytes_read":"0xffffffffffffffff","code_hex":""}
+{"event":"T1954_GUARD","reason":"application_guest_base_mismatch","exit":"0x000000000000009a","signal":"0x0000000000000005","si_code":"0x0000000000000000","si_addr":"0x0000000000000000","pc":"0x00000000004007cc","sp":"0x0000000000000000","pstate":"0x0000000000000000","expected_ret_pc":"0x00000000004007d0","guest_base":"0x0000400000812000","pid":"0x0000000000027138","registers":["0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000"],"code_bytes_read":"0xffffffffffffffff","code_hex":""}
+{"event":"T1954_GUARD","reason":"unsupported_displaced_opcode","exit":"0x000000000000009b","signal":"0x0000000000000005","si_code":"0x0000000000000000","si_addr":"0x0000000000000000","pc":"0x00000000004007cc","sp":"0x0000000000000000","pstate":"0x0000000000000000","expected_ret_pc":"0x00000000004007d0","guest_base":"0x0000400000812000","pid":"0x000000000002713a","registers":["0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000000000000000","0x0000400000812000","0x0000000000000000","0x0000000000000000"],"code_bytes_read":"0xffffffffffffffff","code_hex":""}

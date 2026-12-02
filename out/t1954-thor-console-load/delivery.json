@@ -1,0 +1,759 @@
+{
+  "task": "T1954",
+  "status": "DIAGNOSTIC_ONLY_RESTORATION_NOT_ACREDITED",
+  "source_commit": "32a81d26",
+  "binary": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t1954-thor-console-load/lift-host-thor133-t1954",
+    "sha256": "16c8da5e6eb227ace3d79f3e0570d17ac55fdfc1575e71b372cb34cea8564f5b",
+    "bytes": 323093488
+  },
+  "baseline": "7f0e4c17ad7b01262fb5396e26d7904f6fd2bc75",
+  "provenance": "PARTIAL_DIAGNOSTIC; inherited objects retained by hash, not rebuilt",
+  "worlds": [
+    {
+      "eax": 1,
+      "guest_pc": "0xcb0f20",
+      "W": "0x18e26f70",
+      "valid": true,
+      "root_matches_MapNOR01": false,
+      "error": "ok",
+      "nodes": [
+        {
+          "object": "0x18e26f70",
+          "outer": "0x194de2b0",
+          "id": 900614,
+          "number": 0,
+          "entry": "0x2586016",
+          "name": "TheWorld"
+        },
+        {
+          "object": "0x194de2b0",
+          "outer": "0x0",
+          "id": 537781511,
+          "number": 0,
+          "entry": "0x100df567",
+          "name": "entrymenu"
+        }
+      ]
+    },
+    {
+      "eax": 1,
+      "guest_pc": "0xcb0f20",
+      "W": "0x1760c420",
+      "valid": true,
+      "root_matches_MapNOR01": false,
+      "error": "ok",
+      "nodes": [
+        {
+          "object": "0x1760c420",
+          "outer": "0x2a9c8ea0",
+          "id": 900614,
+          "number": 0,
+          "entry": "0x2586016",
+          "name": "TheWorld"
+        },
+        {
+          "object": "0x2a9c8ea0",
+          "outer": "0x0",
+          "id": 537295878,
+          "number": 0,
+          "entry": "0x10068c66",
+          "name": "BIOA_PRO00"
+        }
+      ]
+    }
+  ],
+  "ordered_events": [
+    {
+      "order": 1,
+      "guest_pc": "0xcab1ce",
+      "slot": -1,
+      "source": "0x179f79e0",
+      "world": "0x0",
+      "neutral_count": 0,
+      "array_358": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "order": 2,
+      "guest_pc": "0xcb0f20",
+      "slot": -1,
+      "source": "0x179f79e0",
+      "world": "0x18e26f70",
+      "neutral_count": 0,
+      "array_358": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "order": 3,
+      "guest_pc": "0xcab1ce",
+      "slot": -1,
+      "source": "0x2d8ce2d0",
+      "world": "0x18e26f70",
+      "neutral_count": 0,
+      "array_358": [
+        393242256,
+        243,
+        243
+      ]
+    },
+    {
+      "order": 4,
+      "guest_pc": "0xcb0364",
+      "slot": -1,
+      "source": "0x2d8ce2d0",
+      "world": "0x1760c420",
+      "neutral_count": 0,
+      "array_358": [
+        393242256,
+        243,
+        243
+      ]
+    },
+    {
+      "order": 5,
+      "guest_pc": "0xcb0384",
+      "slot": -1,
+      "source": "0x2d8ce2d0",
+      "world": "0x1760c420",
+      "neutral_count": 0,
+      "array_358": [
+        393242256,
+        243,
+        243
+      ]
+    },
+    {
+      "order": 6,
+      "guest_pc": "0xcb0411",
+      "slot": -1,
+      "source": "0x2d8ce2d0",
+      "world": "0x1760c420",
+      "neutral_count": 0,
+      "array_358": [
+        393242256,
+        243,
+        243
+      ]
+    },
+    {
+      "order": 7,
+      "guest_pc": "0xcb0428",
+      "slot": -1,
+      "source": "0x2d8ce2d0",
+      "world": "0x1760c420",
+      "neutral_count": 0,
+      "array_358": [
+        393242256,
+        243,
+        243
+      ]
+    },
+    {
+      "order": 8,
+      "guest_pc": "0xcb0500",
+      "slot": -1,
+      "source": "0x2d8ce2d0",
+      "world": "0x1760c420",
+      "neutral_count": 0,
+      "array_358": [
+        393242256,
+        243,
+        243
+      ]
+    },
+    {
+      "order": 9,
+      "guest_pc": "0xcb0af2",
+      "slot": -1,
+      "source": "0x2d8ce2d0",
+      "world": "0x1760c420",
+      "neutral_count": 0,
+      "array_358": [
+        393242256,
+        243,
+        243
+      ]
+    },
+    {
+      "order": 10,
+      "guest_pc": "0xcb0f20",
+      "slot": -1,
+      "source": "0x2d8ce2d0",
+      "world": "0x1760c420",
+      "neutral_count": 0,
+      "array_358": [
+        393242256,
+        243,
+        243
+      ]
+    },
+    {
+      "order": 11,
+      "guest_pc": "0x0",
+      "slot": -1,
+      "source": "0x2d8ce2d0",
+      "world": "0x1760c420",
+      "neutral_count": 1,
+      "array_358": [
+        393242256,
+        243,
+        243
+      ]
+    }
+  ],
+  "load_from_save_options": [
+    {
+      "order": 7,
+      "key": "url_option_3",
+      "text": "LoadFromSave"
+    },
+    {
+      "order": 7,
+      "key": "url_option_4",
+      "text": "LoadFromSave"
+    }
+  ],
+  "file_events": [
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BIOGame/OrbisTOC.bin ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BIOGame/CookedOrbis/Coalesced_INT.bin ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/CharTextures.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Textures3.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Lighting0_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/CharTextures2.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Textures5.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Lighting1_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Textures0.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/CharTextures0.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Textures5_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Textures4_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Textures.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/CharTextures1.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Lighting3_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Lighting2.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Lighting1.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Textures1_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/CharTextures2_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/CharTextures0_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Lighting2_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Lighting.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Textures2_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Textures7_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Textures2.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Lighting3.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Textures1.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/CharTextures3.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/CharTextures3_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Textures4.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/CharTextures1_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Textures3_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Textures6.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Lighting0.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Textures6_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Textures0_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Textures7.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/Content/Images/save_data.png ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BIOGame/CookedOrbis/GlobalShaderCache-Orbis.bin ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/Movies/GLO_Relay_LOAD.bik ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Core.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Engine.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/IpDrv.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/GFxUI.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/PlotManagerMap_LOC_INT.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/PlotManagerMap.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/SFXOnlineFoundation.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/SFXGame.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/SFXStrategicAI.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/SFXGameContent_Powers.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/PlotManager.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/PlotManagerDLC_UNC.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOC_Materials.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/SFXWorldResources.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/SFXVehicleResources.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Startup_INT.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/RefShaderCache-Orbis.xxx ret=0x0",
+    "T1943_FILE api=sceKernelOpen path=/savedata0/John00_01.ps4sav ret=0x145800",
+    "T1943_FILE api=sceKernelOpen path=/savedata0/John00_AutoSave.ps4sav ret=0x145800",
+    "T1943_FILE api=sceKernelOpen path=/savedata0/GamerProfile.ps4sav ret=0x145800",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/GuidCache.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/GUI_SF_LoadScreenToolTips.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/EntryMenu_LOC_INT.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/EntryMenu.xxx ret=0x0",
+    "T1943_FILE api=sceKernelOpen path=/savedata0/TrilogyGamerProfile ret=0x145800",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOG_UIWorld.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOG_Male_Player_C_LOC_INT.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOG_Male_Player_C.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/Content/Packages/ISACT/music_bunker.isb ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Textures6_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Textures3_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Textures0_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Textures1_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Textures4_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Textures5_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Textures7_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Textures2_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/CharTextures0_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/CharTextures3_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/CharTextures1_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/CharTextures2_Init.tfc ret=0x0",
+    "T1943_FILE api=sceKernelOpen path=/savedata0/GamerProfile.ps4sav ret=0x145800",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BIOGAME/COOKEDORBIS/AUTOLOAD.INI ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOG_2DA_UNC_GalaxyMap_X.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOG_2DA_UNC_AreaMap_X.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOG_2DA_UNC_Music_X.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOG_2DA_UNC_UI_X.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOG_2DA_UNC_GamerProfile_X.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOG_2DA_UNC_Talents_X.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOG_2DA_UNC_TreasureTables_X.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOG_2DA_UNC_Movement_X.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/PlotManagerAutoDLC_UNC.xxx ret=0x0",
+    "T1943_FILE api=sceKernelOpen path=/savedata0/John00_01.ps4sav ret=0x145800",
+    "T1943_FILE api=sceKernelOpen path=/savedata0/John00_01.ps4sav ret=0x145800",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/Movies/GLO_Relay_LOAD.bik ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_PRO00_LOC_INT.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_PRO00.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/PlotManagerAutoDLC_UNC.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOG_UIWorld.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOG_Male_Player_C_LOC_INT.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOG_Male_Player_C.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOG_HMM_ARM_CTH_R.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOG_HMM_ARM_MED_R.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOG_HMM_HGR_MED_R.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_01_LAY.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_01_ART.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_01_PLC.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_01_DS1_LOC_INT.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_01_DS1.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_01_SND.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_00_LAY.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_00_ART.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_00_PLC_LOC_INT.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_00_PLC.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_00_DS1.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_00_SND.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_02_LAY.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_02_ART.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_02_DS1.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_02_SND.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_03_LAY.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_03_ART.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_03_DS1_LOC_INT.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_03_DS1.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_03_SND.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_04_LAY.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_04_ART.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_04_DS1_LOC_INT.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_04_DS1.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_04_SND.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_PRO10_00_LAY.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_PRO10_00_ART.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_PRO10_00_PLC.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_PRO10_00_DSG_LOC_INT.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_PRO10_00_DSG.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_PRO10_00_SND.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_PRO10_13_LAY.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/CharTextures1_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/CharTextures3_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/CharTextures0_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Textures1_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Textures4_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Lighting2_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Textures7_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Lighting1_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Textures6_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Textures2_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Textures3_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Lighting0_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Lighting3_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/CharTextures2_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Textures5_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Textures0_Init.tfc ret=0x0"
+  ],
+  "guard_diagnosis": "trap-diagnosis.json",
+  "pattern_hits": [
+    {
+      "order": 3,
+      "guest_pc": "0xcab1ce",
+      "window": "source_array_358",
+      "address": "0x17706690",
+      "pattern": "rotation_i32",
+      "offset": 686
+    },
+    {
+      "order": 3,
+      "guest_pc": "0xcab1ce",
+      "window": "source_indirect_388",
+      "address": "0x33cb1b20",
+      "pattern": "rotation_i32",
+      "offset": 51
+    },
+    {
+      "order": 3,
+      "guest_pc": "0xcab1ce",
+      "window": "frame",
+      "address": "0x2faf900",
+      "pattern": "rotation_i32",
+      "offset": 115
+    },
+    {
+      "order": 4,
+      "guest_pc": "0xcb0364",
+      "window": "source_array_358",
+      "address": "0x17706690",
+      "pattern": "rotation_i32",
+      "offset": 686
+    },
+    {
+      "order": 4,
+      "guest_pc": "0xcb0364",
+      "window": "source_indirect_388",
+      "address": "0x33cb1b20",
+      "pattern": "rotation_i32",
+      "offset": 51
+    },
+    {
+      "order": 4,
+      "guest_pc": "0xcb0364",
+      "window": "url_option_3",
+      "address": "0x179d0a30",
+      "pattern": "rotation_i32",
+      "offset": 99
+    },
+    {
+      "order": 4,
+      "guest_pc": "0xcb0364",
+      "window": "url_option_4",
+      "address": "0x179d0a30",
+      "pattern": "rotation_i32",
+      "offset": 99
+    },
+    {
+      "order": 5,
+      "guest_pc": "0xcb0384",
+      "window": "source_array_358",
+      "address": "0x17706690",
+      "pattern": "rotation_i32",
+      "offset": 686
+    },
+    {
+      "order": 5,
+      "guest_pc": "0xcb0384",
+      "window": "source_indirect_388",
+      "address": "0x33cb1b20",
+      "pattern": "rotation_i32",
+      "offset": 51
+    },
+    {
+      "order": 5,
+      "guest_pc": "0xcb0384",
+      "window": "url_option_3",
+      "address": "0x179d0a30",
+      "pattern": "rotation_i32",
+      "offset": 99
+    },
+    {
+      "order": 5,
+      "guest_pc": "0xcb0384",
+      "window": "url_option_4",
+      "address": "0x179d0a30",
+      "pattern": "rotation_i32",
+      "offset": 99
+    },
+    {
+      "order": 6,
+      "guest_pc": "0xcb0411",
+      "window": "source_array_358",
+      "address": "0x17706690",
+      "pattern": "rotation_i32",
+      "offset": 686
+    },
+    {
+      "order": 6,
+      "guest_pc": "0xcb0411",
+      "window": "source_indirect_388",
+      "address": "0x33cb1b20",
+      "pattern": "rotation_i32",
+      "offset": 51
+    },
+    {
+      "order": 6,
+      "guest_pc": "0xcb0411",
+      "window": "url_option_3",
+      "address": "0x179d0a30",
+      "pattern": "rotation_i32",
+      "offset": 99
+    },
+    {
+      "order": 6,
+      "guest_pc": "0xcb0411",
+      "window": "url_option_4",
+      "address": "0x179d0a30",
+      "pattern": "rotation_i32",
+      "offset": 99
+    },
+    {
+      "order": 7,
+      "guest_pc": "0xcb0428",
+      "window": "source_array_358",
+      "address": "0x17706690",
+      "pattern": "rotation_i32",
+      "offset": 686
+    },
+    {
+      "order": 7,
+      "guest_pc": "0xcb0428",
+      "window": "source_indirect_388",
+      "address": "0x33cb1b20",
+      "pattern": "rotation_i32",
+      "offset": 51
+    },
+    {
+      "order": 7,
+      "guest_pc": "0xcb0428",
+      "window": "url_option_3",
+      "address": "0x179d0a30",
+      "pattern": "rotation_i32",
+      "offset": 99
+    },
+    {
+      "order": 7,
+      "guest_pc": "0xcb0428",
+      "window": "url_option_4",
+      "address": "0x179d0a30",
+      "pattern": "rotation_i32",
+      "offset": 99
+    },
+    {
+      "order": 8,
+      "guest_pc": "0xcb0500",
+      "window": "source_array_358",
+      "address": "0x17706690",
+      "pattern": "rotation_i32",
+      "offset": 686
+    },
+    {
+      "order": 8,
+      "guest_pc": "0xcb0500",
+      "window": "source_indirect_388",
+      "address": "0x33cb1b20",
+      "pattern": "rotation_i32",
+      "offset": 51
+    },
+    {
+      "order": 8,
+      "guest_pc": "0xcb0500",
+      "window": "url_option_3",
+      "address": "0x179d0a30",
+      "pattern": "rotation_i32",
+      "offset": 99
+    },
+    {
+      "order": 8,
+      "guest_pc": "0xcb0500",
+      "window": "url_option_4",
+      "address": "0x179d0a30",
+      "pattern": "rotation_i32",
+      "offset": 99
+    },
+    {
+      "order": 9,
+      "guest_pc": "0xcb0af2",
+      "window": "source_array_358",
+      "address": "0x17706690",
+      "pattern": "rotation_i32",
+      "offset": 686
+    },
+    {
+      "order": 9,
+      "guest_pc": "0xcb0af2",
+      "window": "source_indirect_388",
+      "address": "0x33cb1b20",
+      "pattern": "rotation_i32",
+      "offset": 51
+    },
+    {
+      "order": 9,
+      "guest_pc": "0xcb0af2",
+      "window": "url_option_3",
+      "address": "0x179d0a30",
+      "pattern": "rotation_i32",
+      "offset": 99
+    },
+    {
+      "order": 9,
+      "guest_pc": "0xcb0af2",
+      "window": "url_option_4",
+      "address": "0x179d0a30",
+      "pattern": "rotation_i32",
+      "offset": 99
+    },
+    {
+      "order": 10,
+      "guest_pc": "0xcb0f20",
+      "window": "source_array_358",
+      "address": "0x17706690",
+      "pattern": "rotation_i32",
+      "offset": 686
+    },
+    {
+      "order": 10,
+      "guest_pc": "0xcb0f20",
+      "window": "source_indirect_388",
+      "address": "0x33cb1b20",
+      "pattern": "rotation_i32",
+      "offset": 51
+    },
+    {
+      "order": 11,
+      "guest_pc": "0x0",
+      "window": "source_array_358",
+      "address": "0x17706690",
+      "pattern": "rotation_i32",
+      "offset": 686
+    },
+    {
+      "order": 11,
+      "guest_pc": "0x0",
+      "window": "source_indirect_388",
+      "address": "0x33cb1b20",
+      "pattern": "rotation_i32",
+      "offset": 51
+    }
+  ],
+  "pattern_hit_limit": "Unaligned zero-rich rotation patterns are incidental candidates; position pattern absent",
+  "save_checks": [
+    {
+      "relative": "268435457/M1.GamerProfile/sce_sys/param.sfo",
+      "expected": "63e72734a9abeb614eedb2f56d1b079cd57785f89f113f3440c483896c6e8162",
+      "original": "63e72734a9abeb614eedb2f56d1b079cd57785f89f113f3440c483896c6e8162",
+      "seed": "63e72734a9abeb614eedb2f56d1b079cd57785f89f113f3440c483896c6e8162",
+      "after": "63e72734a9abeb614eedb2f56d1b079cd57785f89f113f3440c483896c6e8162"
+    },
+    {
+      "relative": "268435457/M1.GamerProfile/sce_sys/icon0.png",
+      "expected": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa",
+      "original": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa",
+      "seed": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa",
+      "after": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa"
+    },
+    {
+      "relative": "268435457/M1.GamerProfile/GamerProfile.ps4sav",
+      "expected": "a41d0a512fcd33b9f5a80a3b7bdce3a203566047f61852ae3c9cf3df0f9d3a5e",
+      "original": "a41d0a512fcd33b9f5a80a3b7bdce3a203566047f61852ae3c9cf3df0f9d3a5e",
+      "seed": "a41d0a512fcd33b9f5a80a3b7bdce3a203566047f61852ae3c9cf3df0f9d3a5e",
+      "after": "a41d0a512fcd33b9f5a80a3b7bdce3a203566047f61852ae3c9cf3df0f9d3a5e"
+    },
+    {
+      "relative": "268435457/METR.TrilogyGamerProfile/sce_sys/param.sfo",
+      "expected": "d220f5d3e51d840dc21e725a92493ae1cc640779cdeea464c36b8fc12afd91f6",
+      "original": "d220f5d3e51d840dc21e725a92493ae1cc640779cdeea464c36b8fc12afd91f6",
+      "seed": "d220f5d3e51d840dc21e725a92493ae1cc640779cdeea464c36b8fc12afd91f6",
+      "after": "d220f5d3e51d840dc21e725a92493ae1cc640779cdeea464c36b8fc12afd91f6"
+    },
+    {
+      "relative": "268435457/METR.TrilogyGamerProfile/sce_sys/icon0.png",
+      "expected": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa",
+      "original": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa",
+      "seed": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa",
+      "after": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa"
+    },
+    {
+      "relative": "268435457/METR.TrilogyGamerProfile/TrilogyGamerProfile",
+      "expected": "c4616b4b1c811cea473e68fb9dd29b4bdb020cf2f813df29aa509780538e1af6",
+      "original": "c4616b4b1c811cea473e68fb9dd29b4bdb020cf2f813df29aa509780538e1af6",
+      "seed": "c4616b4b1c811cea473e68fb9dd29b4bdb020cf2f813df29aa509780538e1af6",
+      "after": "c4616b4b1c811cea473e68fb9dd29b4bdb020cf2f813df29aa509780538e1af6"
+    },
+    {
+      "relative": "268435457/M1.John00@AutoSave/sce_sys/param.sfo",
+      "expected": "1f5181e66d64e396b9dea32ecc7bb5f764e530d412ea5ed08fa869c4d5dbdff6",
+      "original": "1f5181e66d64e396b9dea32ecc7bb5f764e530d412ea5ed08fa869c4d5dbdff6",
+      "seed": "1f5181e66d64e396b9dea32ecc7bb5f764e530d412ea5ed08fa869c4d5dbdff6",
+      "after": "1f5181e66d64e396b9dea32ecc7bb5f764e530d412ea5ed08fa869c4d5dbdff6"
+    },
+    {
+      "relative": "268435457/M1.John00@AutoSave/sce_sys/icon0.png",
+      "expected": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa",
+      "original": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa",
+      "seed": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa",
+      "after": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa"
+    },
+    {
+      "relative": "268435457/M1.John00@AutoSave/John00_AutoSave.ps4sav",
+      "expected": "c99c2468c62a076152210fc7b5fbb77a34dbb32333c66e67438ad15a16f6cb81",
+      "original": "c99c2468c62a076152210fc7b5fbb77a34dbb32333c66e67438ad15a16f6cb81",
+      "seed": "c99c2468c62a076152210fc7b5fbb77a34dbb32333c66e67438ad15a16f6cb81",
+      "after": "c99c2468c62a076152210fc7b5fbb77a34dbb32333c66e67438ad15a16f6cb81"
+    },
+    {
+      "relative": "268435457/M1.Launcher@Profile/sce_sys/param.sfo",
+      "expected": "3d6c372b68ca86c99c157410d33d13b76fa209a440847a1bac05e38889df8f7d",
+      "original": "3d6c372b68ca86c99c157410d33d13b76fa209a440847a1bac05e38889df8f7d",
+      "seed": "3d6c372b68ca86c99c157410d33d13b76fa209a440847a1bac05e38889df8f7d",
+      "after": "3d6c372b68ca86c99c157410d33d13b76fa209a440847a1bac05e38889df8f7d"
+    },
+    {
+      "relative": "268435457/M1.Launcher@Profile/sce_sys/icon0.png",
+      "expected": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa",
+      "original": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa",
+      "seed": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa",
+      "after": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa"
+    },
+    {
+      "relative": "268435457/M1.Launcher@Profile/Launcher_Profile",
+      "expected": "102f24ff08ebf0eb3c00d567a12bbfd12fcc3b262b1f32a2b71fdee6a696226b",
+      "original": "102f24ff08ebf0eb3c00d567a12bbfd12fcc3b262b1f32a2b71fdee6a696226b",
+      "seed": "102f24ff08ebf0eb3c00d567a12bbfd12fcc3b262b1f32a2b71fdee6a696226b",
+      "after": "102f24ff08ebf0eb3c00d567a12bbfd12fcc3b262b1f32a2b71fdee6a696226b"
+    },
+    {
+      "relative": "268435457/M1.John00@01/sce_sys/param.sfo",
+      "expected": "83463e7aed39152b9fa67b34196897d7f3599c408346125281b2d09e06eba2fd",
+      "original": "83463e7aed39152b9fa67b34196897d7f3599c408346125281b2d09e06eba2fd",
+      "seed": "83463e7aed39152b9fa67b34196897d7f3599c408346125281b2d09e06eba2fd",
+      "after": "83463e7aed39152b9fa67b34196897d7f3599c408346125281b2d09e06eba2fd"
+    },
+    {
+      "relative": "268435457/M1.John00@01/sce_sys/icon0.png",
+      "expected": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa",
+      "original": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa",
+      "seed": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa",
+      "after": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa"
+    },
+    {
+      "relative": "268435457/M1.John00@01/John00_01.ps4sav",
+      "expected": "76b321fd6b0f62715378041982ad5d2541505733a1721e94fb6faedc8d295e99",
+      "original": "76b321fd6b0f62715378041982ad5d2541505733a1721e94fb6faedc8d295e99",
+      "seed": "76b321fd6b0f62715378041982ad5d2541505733a1721e94fb6faedc8d295e99",
+      "after": "76b321fd6b0f62715378041982ad5d2541505733a1721e94fb6faedc8d295e99"
+    }
+  ],
+  "neutral_release_observed": true,
+  "stop": {
+    "returncode": "148",
+    "reason": "exited",
+    "start": "Wed Dec  2 10:26:10 UTC 2026",
+    "end": "Wed Dec  2 10:27:22 UTC 2026"
+  },
+  "source_save_binding": "NOT_DATAFLOW_PROVEN",
+  "logical_map_readback": "NOT_ACREDITED",
+  "applied_transform": "NOT_ACREDITED",
+  "stable_after_release": false,
+  "claims": {
+    "Normandy": false,
+    "restored": false,
+    "stable": false,
+    "physical_Switch": false
+  },
+  "limits": [
+    "Pattern matches are candidates only; not deserialization or transform application proof",
+    "TheWorld root BIOA_PRO00 alone does not prove logical MapNOR01",
+    "No second game attempt; no Switch change or full rebuild"
+  ]
+}

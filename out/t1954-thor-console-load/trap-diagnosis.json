@@ -1,0 +1,97 @@
+{
+  "task": "T1954",
+  "binary_sha256": "16c8da5e6eb227ace3d79f3e0570d17ac55fdfc1575e71b372cb34cea8564f5b",
+  "source_commit": "32a81d26",
+  "guard_records": [
+    {
+      "event": "T1954_GUARD",
+      "reason": "unexpected_pc",
+      "exit": "0x0000000000000094",
+      "signal": "0x0000000000000005",
+      "si_code": "0x0000000000000001",
+      "si_addr": "0x000000000833439c",
+      "pc": "0x000000000833439c",
+      "sp": "0x0000007d645fe460",
+      "pstate": "0x0000000060001000",
+      "expected_ret_pc": "0x0000000004c5bf40",
+      "guest_base": "0x0000007d66aca000",
+      "pid": "0x0000000000003708",
+      "registers": [
+        "0x000000000044ade0",
+        "0x0000000001cf4e80",
+        "0x0000000000000000",
+        "0x0000000000000000",
+        "0x0000000000000001",
+        "0x0000000000000001",
+        "0x000000000ad43100",
+        "0x0000007d68ea4dd0",
+        "0x0000000000027f7d",
+        "0x000000003fe7e480",
+        "0x0000000000000043",
+        "0x0000000001e3d9c0",
+        "0x000000009eacd200",
+        "0x0000000036a1f900",
+        "0x0000000000000004",
+        "0x0000000000025419",
+        "0x0000000060000000",
+        "0x00000000ffffffff",
+        "0x000000000a8db698",
+        "0x0000000000000000",
+        "0x0000000036893350",
+        "0x0000000000000000",
+        "0x0000000000000008",
+        "0x0000000000025419",
+        "0x0000000000025419",
+        "0x00000000069ffcf8",
+        "0x00000000069ffcf8",
+        "0x0000000002ff0400",
+        "0x0000007d66aca000",
+        "0x0000000000000000",
+        "0x0000000008334318"
+      ],
+      "code_bytes_read": "0x0000000000000020",
+      "code_hex_sha256": "e39e1986fd922bba5cccc75e9d8267a7e36f692b53a19d9810e889d0ccc5d66b"
+    }
+  ],
+  "nearest_symbols": [
+    [
+      "L_fn_0x164a280_loc_0x164a292",
+      "0x8334380",
+      "0x1c"
+    ],
+    [
+      "_fn_0x164a2a0",
+      "0x83343c4",
+      "0x28"
+    ]
+  ],
+  "static_instruction_hex": "000020d4",
+  "runtime_instruction_hex": "000020d4",
+  "runtime_matches_elf": true,
+  "instrumented_site": null,
+  "static_is_brk": true,
+  "brk_immediate": 0,
+  "attribution": "PREEXISTING_TRANSLATED_GUEST_UD2_AFTER_NULL_ALLOCATION",
+  "guard_preserved": true,
+  "run_returncode": "148",
+  "limits": [
+    "A rejected trap alone does not establish a game defect",
+    "Static instruction and nearest symbol identify code, not necessarily root cause",
+    "T1953 did not record its rejected PC; this diagnosis is bound to the exact T1954 binary and run, not retrospective proof of T1953 PC."
+  ],
+  "guest_function": "0x164a280",
+  "guest_trap_pc": "0x164a292",
+  "guest_opcode": "UD2",
+  "guest_rax": "0x0",
+  "guest_malloc_import": "0x1cf4e80",
+  "request_candidate_from_guest_rdi": "0x0000000000025419",
+  "request_size_limit": "RDI read at trap, not separately recorded at malloc entry",
+  "root_cause_of_null_allocation": "NOT_PROVEN: exhaustion, fragmentation, corruption and HLE defects not distinguished",
+  "correction": "NONE: do not skip UD2 or relax the guard",
+  "preceding_allocation_errors": [
+    "OODLE ERROR : Oodle_Core_Malloc_Failed ; 446664 bytes",
+    "v:\\devel\\projects\\oodle2\\core\\oodlemalloc.cpp (15) : false",
+    "OODLE ERROR : Oodle_Core_Malloc_Failed ; 446664 bytes",
+    "v:\\devel\\projects\\oodle2\\core\\oodlemalloc.cpp (15) : false"
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "status": "PASS_QEMU",
+  "commit": "32a81d26",
+  "command": [
+    "aarch64-linux-gnu-gcc",
+    "-static",
+    "-O1",
+    "-g",
+    "/mnt/v/masseffect/wt-e1-native-compose/scripts/t1954/test.c",
+    "-o",
+    "/tmp/me1-build/t1954/test"
+  ],
+  "sources": [
+    {
+      "path": "scripts/t1954/test.c",
+      "sha256": "fae6b8dfd8a4cdb43d4e8552927b06c0523668e8beaeb72efca88d5e5e654f82"
+    },
+    {
+      "path": "scripts/t1954/witness.h",
+      "sha256": "9e323b617287aeb7df56e3e12e686947137b6e9f9161c9971e5ccfa3cb0acb79"
+    },
+    {
+      "path": "scripts/t1954/decode.h",
+      "sha256": "88e7edd3e69605fe37b341847accc8faf14fc93a96311029c3e7129f4d2d3d9f"
+    }
+  ],
+  "log_sha256": "9adc7b1b13dffbdb4038f2e25153e5379e6f6450088932389f81fa33ca12a003",
+  "witness": {
+    "eax": 1,
+    "guest_pc": "0xcb0f20",
+    "W": "0x1000",
+    "valid": true,
+    "root_matches_MapNOR01": true,
+    "error": "ok",
+    "nodes": [
+      {
+        "object": "0x1000",
+        "outer": "0x2000",
+        "id": 0,
+        "number": 0,
+        "entry": "0x10000",
+        "name": "TheWorld"
+      },
+      {
+        "object": "0x2000",
+        "outer": "0x0",
+        "id": 32,
+        "number": 0,
+        "entry": "0x10020",
+        "name": "MapNOR01"
+      }
+    ]
+  }
+}
