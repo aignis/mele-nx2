@@ -66,6 +66,48 @@ VALIDACIÓN POR EL AUDITOR
 
 ## Estado
 
+### Estado vigente T2260 (2-dic-2026)
+
+Esta actualizaci?n sustituye las menciones hist?ricas de F2 sin NRO, #5219 en curso y F1 sin prueba f?sica de las adendas inferiores. No declara F2 completa. La entrega de un candidato, sus puertas t?cnicas y la aceptaci?n de una optimizaci?n son estados distintos: sigue siendo necesaria mejora comparable de CPU o memoria con correcci?n preservada (decisi?n805).
+
+| Alcance | Estado actual | Evidencia y l?mites |
+|---|---|---|
+| F1 / 1.1?1.5 | Entregado; captura f?sica disponible | Cierre T2187 conservado; T2205 analiza el run F1 recogido en out/t2197-f1. No atribuye mejora f?sica causal a una subfase. |
+| 1.6 | Descartada por orden del usuario: sin mejora, OFF | T2187; no es una optimizaci?n lograda ni trabajo pendiente de F1. |
+| 3.2a | Descartada por orden del usuario: sin sitios autorizables | T2187/T2081; no es una optimizaci?n lograda. La paridad permanece dentro de F3/3.2?3.3. |
+| F2 / 2.1?2.2 y subconjunto 2.3 | Candidata entregada F2-sinBucket-ME1.nro; captura f?sica disponible; fase parcial | T2181, fuente50623881; SHA256893c8909a89c535f132f70d523ab2690138ecd4b341553aa86bc4415c8b40594; [puertas y alcance](../metadata/tasks/T2181/verification.json). ISA posterior incorporada por397d86eb/T2216. Run recogido out/t2197-f2; T2205 no acredita equivalencia gr?fica ni mejora comparable. |
+| F2a | Control entregable estricto: solo2.1/2.2 sobre F1 | T2191, fuentebb2f5309; F2a-21-22-ME1.nro SHA256e7e25bf65d8bde75c65201dfa8d41f21ee886b8f2a321b7c22031207f7b133cd; [recibo](../metadata/tasks/T2191/verification.json). ISA posterior T2216. Protocolo: F2 primero, F2a si falla o se ve mal; no hay medida f?sica F2a en T2205. |
+| 2.3 / #5112 | Pendiente de port conjunto; correcci?n aislada conservada | T2095/T2138; los prerrequisitos de fetch/recursos/memoria no quedan sustituidos por el NRO parcial. |
+| 2.3 / #5219 | Parcial; bindings pendientes, sin Picked ni BucketEntry | Decisi?n803 y T2182: no se completa el paquete acoplado por entregar F2 sinBucket/sinPicked. |
+| 2.3 / #5277 | Pendiente: RegionManager y prerrequisitos | No se declara port aislado completo sobre MemoryTracker. Los seis cambios de2.3 conservan su alcance original. |
+| 2.4 | Integrada y presencia en objetos enlazados contrastada; aceptaci?n f?sica pendiente | 2dd744a6 y [T2193](../metadata/t2193/verification.json). No duplicar implementaci?n; medir scan_ns antes/despu?s en ventanas comparables. F2a mantiene su alcance estricto. |
+| Diagn?stico ABI2 / F1?F5 | Entrega parcial de medici?n; no optimizaci?n aceptada | T2248/1f653dab: composici?n y puertas; T2257/c149b04a: incorporaci?n ISA exacta, [recibo](../metadata/tasks/T2257/verification.json). Falta run f?sico recogido/verificado y an?lisis T2238. COMPLETE solo acredita integridad; no prueba causalidad ni autoriza adelantar F5. |
+| F3 / 3.1?3.3 | En validaci?n; no conseguida | Orden810:466 objetos regenerados, sin profiler y con paridad nueva; receta T2214/37d20388. Exige validaci?n nueva en emulador, Thor Normandy y consola; no hereda PASS del corpus anterior. |
+
+T2252 se mantiene como l?mite pendiente de contraste documental: su recibo no est? presente en integration/me1 (basec149b04a) ni se ha localizado entre los artefactos consultados para este corte. No se le atribuye un PASS ni un dictamen causal. Los l?mites de identidad, cobertura y causalidad acreditados por T2211 permanecen vigentes; incorporar el testigo exacto T2252 cuando est? disponible no bloquea la composici?n.
+
+### Medidas f?sicas descriptivas T2205 y cobertura T2211
+
+Fuente: [T2205](../metadata/t2205/verification.json), out/t2205-physical/{analysis.json,windows.csv}; diez ventanas133/F1/F2 con duraci?n y dispersi?n por intervalo. Se reproducen sus valores sin repetir la recogida ni los bancos. Publicaciones/s no garantiza FPS mostrados. No hay equivalencia fotogr?fica ni escena estacionaria acreditada; los deltas comparables siguen nulos. Las c?maras y condiciones distintas impiden atribuir diferencias a las optimizaciones.
+
+| Build / secuencias | Duraci?n s | Publicaciones/s | CPU principal ms/frame | CPU renderer ms/frame | GPU ms/frame | scan_ns/frame |
+|---|---|---|---|---|---|---|
+| 133 run1 late [52, 56] | 20.965 | 5.390 | 176.124 | 64.947 | 34.547 | 16897457.558 |
+| 133 run2 late [78, 84] | 31.439 | 4.962 | 192.160 | 31.128 | 20.470 | 7339304.000 |
+| F1 [3, 10] | 36.498 | 28.139 | 21.982 | 1.558 | 2.895 | 0.000 |
+| F1 [18, 29] | 57.606 | 26.872 | no medido | 2.140 | 2.959 | 0.000 |
+| F1 [34, 36] | 10.493 | 3.812 | 115.000 | 123.225 | 50.207 | 9992790.400 |
+| F1 [43, 46] | 15.724 | 4.007 | 114.492 | 130.095 | 48.009 | 22217385.143 |
+| F2 [3, 10] | 36.473 | 28.130 | 21.887 | 1.404 | 2.889 | 0.000 |
+| F2 [21, 29] | 41.923 | 26.835 | no medido | 1.694 | 2.960 | 0.000 |
+| F2 [35, 42] | 36.660 | 4.965 | 105.066 | 77.280 | 48.275 | 14553474.637 |
+| F2 [55, 60] | 26.213 | 5.455 | 105.685 | 69.895 | 53.425 | 13495349.483 |
+
+CPU principal/renderer es tiempo consumido por hilo; no se suma para deducir tiempo de frame. Las lecturas principales cero sin validez quedan ?no medido?; CP puede conservar el delta anterior ante fallo de lectura. GPU/frame agrega consultas completadas as?ncronamente y no representa latencia cr?tica del frame; scan_ns mide tiempo transcurrido del detector, no CPU consumida. Dispersi?n y CV de cada ventana est?n en el recibo T2205; no son tres ensayos equivalentes ni sustituyen THOR-2.
+
+[T2211](../metadata/t2211/verification.json):456 filas de las ocho ventanas F1/F2; SAMPLER solo registra top4 guest. Ausencia no significa cero CPU; faltan inventario completo y generaciones/TID acreditados para todos los hilos. El slot15 hist?rico retorn? antes de las ventanas finales: no identifica al emisor GNM actual ni permite trasladar la identidad de Thor. Las esperas principales y el subconjunto de audio no cubren todos los hilos. No se deduce tiempo bloqueado por resta ni direcci?n causal por compartir objeto; la ruta cr?tica queda no medida hasta testigos suficientes del diagn?stico.
+
+
 Estado vigente T2187 (orden del usuario): 1.1?1.5, F1a y F1 hechos. 1.6: ?sin mejora, queda OFF?; cierre de la candidata independiente, sin declararla optimizaci?n aceptada. Piloto 3.2a: ?sin sitios autorizables?; cerrado sin candidata. La paridad pendiente contin?a en F3/3.2, con sus pruebas y alcance conservados. Las adendas anteriores describen estados hist?ricos y no reabren estas tareas. F2 contin?a sin esperar esta conciliaci?n ni el trabajo de F3. La validaci?n gr?fica de F2 se har? en Switch2 seg?n decisi?n804; Linux/Xvfb y Android no bloquean la entrega. Se mantienen tests r?pidos, compilaci?n coherente, QEMU, check_nro, ISA y revisi?n ?nica. Toda aceptaci?n de optimizaci?n requiere mejora comparable de CPU o memoria con correcci?n preservada (decisi?n805); Thor no acredita rendimiento f?sico Switch.
 
 Estado vigente T2150: F1 subido, prueba fisica pendiente; evidencia FTP/SIZE e inventario SD en metadata/tasks/T2086/. F2 conserva la biblioteca candidata76ecf39c:187 miembros,46 huecos de dependencias cerrados, sin PASS funcional conjunto. #5112 aparcado tras la correccion aislada T2095/T2138; #5219 en curso. El alcance completo de2.3 y la excepcion801 siguen vigentes; evidencias y limites abajo.
