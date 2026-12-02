@@ -1,68 +1,68 @@
-Plan de rendimiento. Sustituye a todo lo anterior sobre rendimiento. Sale de una auditor√≠a externa del 133; los ficheros y l√≠neas que cito son los de la auditor√≠a: confirmadlos al empezar cada tarea y, si alguno no coincide, dec√≠dmelo y seguid.
+Plan de rendimiento. Sustituye a todo lo anterior sobre rendimiento. Sale de una auditorÌa externa del 133; los ficheros y lÌneas que cito son los de la auditorÌa: confirmadlos al empezar cada tarea y, si alguno no coincide, decÌdmelo y seguid.
 
-C√ìMO SE SIGUE
-- Crea un hito ¬´Plan de rendimiento¬ª con un subhito por fase (F0 a F5) y, dentro, un subhito por tarea, en este orden. Toda tarea lleva su hito.
-- Fija una decisi√≥n con estas reglas: (1) las fases se entregan en orden; dentro de una fase las tareas pueden ir en paralelo, y F2 puede prepararse a la vez que F1 porque toca otros ficheros; (2) no se abre ninguna l√≠nea que no est√© en este plan: si alguien propone otra, se apunta en una lista ¬´fuera de plan¬ª y no se hace; (3) tarea atascada m√°s de 60 minutos: se aparca con el motivo y se sigue con la siguiente de la misma fase; (4) agente libre = siguiente tarea del plan, nunca trabajo inventado; (5) una tarea se cierra con su criterio de hecho comprobado, no con un informe.
-- Deja un solo recordatorio cada 30 minutos: ¬´Compara lo que hace cada agente con el subhito en curso del plan de rendimiento. Lo que no sirva a ese subhito, p√°ralo. Si hay agentes libres, dales la siguiente tarea del plan¬ª. Mant√©n el de disco y quita los dem√°s.
-- Cada fase acaba en un NRO sobre la base anterior, con las puertas de arranque de siempre, y cinco l√≠neas para m√≠: qu√© lleva, qu√© hago, qu√© miro. Yo pruebo y os digo FPS en la vista fija.
+C”MO SE SIGUE
+- Crea un hito ´Plan de rendimientoª con un subhito por fase (F0 a F5) y, dentro, un subhito por tarea, en este orden. Toda tarea lleva su hito.
+- Fija una decisiÛn con estas reglas: (1) las fases se entregan en orden; dentro de una fase las tareas pueden ir en paralelo, y F2 puede prepararse a la vez que F1 porque toca otros ficheros; (2) no se abre ninguna lÌnea que no estÈ en este plan: si alguien propone otra, se apunta en una lista ´fuera de planª y no se hace; (3) tarea atascada m·s de 60 minutos: se aparca con el motivo y se sigue con la siguiente de la misma fase; (4) agente libre = siguiente tarea del plan, nunca trabajo inventado; (5) una tarea se cierra con su criterio de hecho comprobado, no con un informe.
+- Deja un solo recordatorio cada 30 minutos: ´Compara lo que hace cada agente con el subhito en curso del plan de rendimiento. Lo que no sirva a ese subhito, p·ralo. Si hay agentes libres, dales la siguiente tarea del planª. MantÈn el de disco y quita los dem·s.
+- Cada fase acaba en un NRO sobre la base anterior, con las puertas de arranque de siempre, y cinco lÌneas para mÌ: quÈ lleva, quÈ hago, quÈ miro. Yo pruebo y os digo FPS en la vista fija.
 
 REPARTO PARA EMPEZAR YA
 - E2 sigue con F0.
-- E3 empieza 1.2 y despu√©s 2.1.
-- El Investigador confirma los ficheros y l√≠neas del plan contra las fuentes y comprueba cu√°les de los seis cambios de shadPS4 de 2.3 aplican sobre nuestra copia.
+- E3 empieza 1.2 y despuÈs 2.1.
+- El Investigador confirma los ficheros y lÌneas del plan contra las fuentes y comprueba cu·les de los seis cambios de shadPS4 de 2.3 aplican sobre nuestra copia.
 - E4 prepara la recogida de registros y la vista fija para mis pruebas.
-- E1 sigue con la Thor seg√∫n el apartado THOR; cuando la suelte, toma 1.3 y 1.4.
+- E1 sigue con la Thor seg˙n el apartado THOR; cuando la suelte, toma 1.3 y 1.4.
 
-F0 ‚Äî BASE DEL 133 (lo que hace E2 ahora)
+F0 ó BASE DEL 133 (lo que hace E2 ahora)
 Criterio de hecho: las unidades de runtime y renderer recompiladas desde integration/me1 coinciden por hash con los objetos del 133; las que no, listadas con el motivo. Todos los NRO del plan salen de esa rama. F1 no espera a F0 para escribir cambios, pero el NRO F1 se compone desde F0. Desde ese commit, toda rama de tarea nace de la punta de integration/me1 y una tarea no se cierra sin integrarla o descartarla.
 
-F1 ‚Äî QUITAR LASTRE DEL RUNTIME (NRO F1)
-1.1 Base: el 133 con la correcci√≥n de cuota de saltos de I02 (el hilo principal no debe caer al camino lento tras 4.095 saltos; lift_threads.c:393-398, dispatch_guest.S:82-86).
-1.2 Corpus sin ganchos del profiler: ning√∫n ¬´bl pf_bridge¬ª en el c√≥digo traducido. Usad el corpus anterior a T1214 si existe; si no, quitad el paso que los inserta. Hecho: 0 apariciones en el ELF.
-1.3 Llamadas al sistema: manejador y cerrojo resueltos una vez por punto de llamada. Una llamada no pasa por los cerrojos de heap, v√≠deo y colas si no es suya, ni despierta a todos los hilos (lift_dispatch.c:362-364, lift_videoout.c:476, lift_equeue.c:381-384, sw_libc_shims125.c:3472-3511). Reutilizad H01 si cubre parte.
+F1 ó QUITAR LASTRE DEL RUNTIME (NRO F1)
+1.1 Base: el 133 con la correcciÛn de cuota de saltos de I02 (el hilo principal no debe caer al camino lento tras 4.095 saltos; lift_threads.c:393-398, dispatch_guest.S:82-86).
+1.2 Corpus sin ganchos del profiler: ning˙n ´bl pf_bridgeª en el cÛdigo traducido. Usad el corpus anterior a T1214 si existe; si no, quitad el paso que los inserta. Hecho: 0 apariciones en el ELF.
+1.3 Llamadas al sistema: manejador y cerrojo resueltos una vez por punto de llamada. Una llamada no pasa por los cerrojos de heap, vÌdeo y colas si no es suya, ni despierta a todos los hilos (lift_dispatch.c:362-364, lift_videoout.c:476, lift_equeue.c:381-384, sw_libc_shims125.c:3472-3511). Reutilizad H01 si cubre parte.
 1.4 Fuera del camino normal: el registro terminal en cada entrada y salida (lift_terminal_record.c:113-128) y los contadores globales compartidos (lift_hle_calls, lift_last_shim, lift_last_site, lift_fast_hle_calls, recomp_lookup_calls); si alguno hace falta, por hilo.
-1.5 Camino r√°pido activado de serie para memcmp, strlen, wcslen, realloc, calloc, id de hilo y contador de tiempo (hoy depende de una variable de entorno que nadie pone, lift_dispatch.c:485-505), y versiones de libc optimizadas en vez de bucles byte a byte (sw_libc_shims125.c:1407-1470).
+1.5 Camino r·pido activado de serie para memcmp, strlen, wcslen, realloc, calloc, id de hilo y contador de tiempo (hoy depende de una variable de entorno que nadie pone, lift_dispatch.c:485-505), y versiones de libc optimizadas en vez de bucles byte a byte (sw_libc_shims125.c:1407-1470).
 1.6 Puente HLE ligero (decision799; candidata independiente, excluida del NRO F1 y sin retrasarlo). Identificar shims sin uso vectorial/FP, empezando por escritores GNM; compilarlos con -mgeneral-regs-only y usar un puente que no guarde v0-v31. Dependencia previa: acreditar la ausencia de uso vectorial/FP en el shim y en toda su cadena de callees, incluidos caminos indirectos/callbacks, y acreditar el contrato ABI y el estado del guest que debe preservarse; los casos no acreditados conservan el puente completo. Criterio de hecho: equivalencia PASS y fila propia THOR-2 antes/despues, con peso del puente medido y condiciones identicas, dispersion y deltas frente a F0/fase anterior. No trasladar la pista CPU Thor a rendimiento fisico Switch.
 
-F2 ‚Äî RENDERER: LASTRE PROPIO Y PONERSE AL D√çA (NRO F2)
-2.1 Quitar del camino por objeto: el fprintf de vk_pipeline_cache.cpp:759, los cerrojos de diagn√≥stico de vk_rasterizer.cpp:277-278 y la consulta al driver por objeto de vk_scheduler.cpp:365.
-2.2 El juego no espera a que el renderer termine el lote anterior al enviar (backend.cpp:566) y las √≥rdenes se copian una vez, no tres (lift_videocore_bridge.c:97,124; backend.cpp:557; liverpool.cpp:1379).
+F2 ó RENDERER: LASTRE PROPIO Y PONERSE AL DÕA (NRO F2)
+2.1 Quitar del camino por objeto: el fprintf de vk_pipeline_cache.cpp:759, los cerrojos de diagnÛstico de vk_rasterizer.cpp:277-278 y la consulta al driver por objeto de vk_scheduler.cpp:365.
+2.2 El juego no espera a que el renderer termine el lote anterior al enviar (backend.cpp:566) y las Ûrdenes se copian una vez, no tres (lift_videocore_bridge.c:97,124; backend.cpp:557; liverpool.cpp:1379).
 2.3 Traer de shadPS4, en este orden y cada uno con su prueba: #5240 (145932bf5), #5112 (c6b24ec1c), #5219 (8e23388af), #5277 (99e33b7e0), #5796 (676ea577a), #5572 (8a66adabf).
-2.4 Detector de cambios: que una invalidaci√≥n no borre todo lo ya revisado (vk_rasterizer.cpp:1289, t8_dirty_scanner.h:105,169).
+2.4 Detector de cambios: que una invalidaciÛn no borre todo lo ya revisado (vk_rasterizer.cpp:1289, t8_dirty_scanner.h:105,169).
 
-F3 ‚Äî CORPUS LIMPIO Y REPRODUCIBLE (NRO F3)
+F3 ó CORPUS LIMPIO Y REPRODUCIBLE (NRO F3)
 3.1 Generador sobre la punta del original (wie-project/PS4Recomp, 166 commits por delante de nuestra base) con nuestros arreglos encima, en una rama del fork.
-3.2 Paridad sin llamada: nada de ¬´bl _recomp_guest_context_v2¬ª por cada comparaci√≥n; la paridad se calcula solo donde se lee.
+3.2 Paridad sin llamada: nada de ´bl _recomp_guest_context_v2ª por cada comparaciÛn; la paridad se calcula solo donde se lee.
 3.2a Piloto aislado autorizado (decision800), sobre F1a86534861: parchear solo sitios con flujo PF y vivacidad acreditados, conservar casos indeterminados. Sin regenerar el corpus ni retrasar F1. Candidata independiente con cuatro puertas: equivalencia PASS, check_nro PASS, ISA PASS y fila propia THOR-2 antes/despues; ninguna se infiere de los bancos de F1.
 3.3 Orden vigente #810: regenerar los 466 objetos con generador/configuraci?n y transformaciones fijados, sin profiler e incorporando la paridad nueva de3.2. Inventario completo sin fallback al corpus anterior y recibo por objeto. Validar de cero en emulador, Thor con guardado real hasta Normandy y consola. Reproducir hashes hist?ricos deja de ser prerrequisito; no se declara equivalencia binaria.
 
-F4 ‚Äî ORDEN DE MEMORIA SOLO DONDE HACE FALTA (NRO F4)
-Aviso: M01 no midi√≥ esto. Quit√≥ DMB que solo est√°n en el camino de accesos que cruzan 16 bytes; el camino normal (add/eor/tbz + ldapr/stlr en cada acceso fuera de la pila) no se ha tocado nunca.
-4.1 Corpus con el orden de memoria desactivado salvo en las instrucciones at√≥micas (LOCK).
-4.2 Localizar las estructuras compartidas sin cerrojo del motor (anillo de √≥rdenes de dibujado, colas entre hilos) y protegerlas con barreras expl√≠citas, como hacen los ports hermanos (fnvOunce, BatmanArkhamCityRecomp).
-4.3 Estr√©s en el banco y en la Thor antes de entregar. Este NRO lo pruebo jugando un rato, no solo quieto.
+F4 ó ORDEN DE MEMORIA SOLO DONDE HACE FALTA (NRO F4)
+Aviso: M01 no midiÛ esto. QuitÛ DMB que solo est·n en el camino de accesos que cruzan 16 bytes; el camino normal (add/eor/tbz + ldapr/stlr en cada acceso fuera de la pila) no se ha tocado nunca.
+4.1 Corpus con el orden de memoria desactivado salvo en las instrucciones atÛmicas (LOCK).
+4.2 Localizar las estructuras compartidas sin cerrojo del motor (anillo de Ûrdenes de dibujado, colas entre hilos) y protegerlas con barreras explÌcitas, como hacen los ports hermanos (fnvOunce, BatmanArkhamCityRecomp).
+4.3 EstrÈs en el banco y en la Thor antes de entregar. Este NRO lo pruebo jugando un rato, no solo quieto.
 
-F5 ‚Äî ESPERAS E HILOS (NRO F5)
-5.1 Mutex, condiciones y sem√°foros por objeto, sin cerrojo √∫nico ni despertar general (sw_libc_shims125.c:109,3475; lift_threads.c:668,747). Reutilizad el banco de sem√°foros de T1875/T1876.
-5.2 Identificar el hilo que gasta un n√∫cleo entero sin frames y los bucles de espera del motor (anillo lleno, espera de f√≠sicas, espera del hilo de dibujado) y hacer que cedan de verdad. Referencia: docs/performance-history.md de nebadasSwifty/masseffect-nx.
-5.3 Prioridad del hilo de dibujado del juego por encima de los dem√°s hilos del juego.
+F5 ó ESPERAS E HILOS (NRO F5)
+5.1 Mutex, condiciones y sem·foros por objeto, sin cerrojo ˙nico ni despertar general (sw_libc_shims125.c:109,3475; lift_threads.c:668,747). Reutilizad el banco de sem·foros de T1875/T1876.
+5.2 Identificar el hilo que gasta un n˙cleo entero sin frames y los bucles de espera del motor (anillo lleno, espera de fÌsicas, espera del hilo de dibujado) y hacer que cedan de verdad. Referencia: docs/performance-history.md de nebadasSwifty/masseffect-nx.
+5.3 Prioridad del hilo de dibujado del juego por encima de los dem·s hilos del juego.
 
-DESPU√âS, NO ANTES
-Generador que emita C o C++ para las funciones calientes, y avanzar el driver (probando antes el fallo conocido al salir al men√∫). El piloto de C++ en curso sigue con un solo agente y no retrasa F1.
+DESPU…S, NO ANTES
+Generador que emita C o C++ para las funciones calientes, y avanzar el driver (probando antes el fallo conocido al salir al men˙). El piloto de C++ en curso sigue con un solo agente y no retrasa F1.
 
 THOR (E1)
-- Para llegar a Normandy, dad m√°s memoria al juego solo en el banco de la Thor (2 GiB o lo que haga falta) y anotadlo como diferencia conocida del banco; no toqu√©is el l√≠mite de la consola. Mi sospecha es que all√≠ la lectura es tan r√°pida que se encola descompresi√≥n m√°s deprisa de lo que se consume; comprobadlo, pero sin frenar por ello.
-- Si en una hora no est√° en Normandy, el banco pasa a otro agente y E1 toma 1.3 y 1.4.
-- Cuando el banco llegue a Normandy, cada fase del plan se valida all√≠ antes de subirme el NRO.
+- Para llegar a Normandy, dad m·s memoria al juego solo en el banco de la Thor (2 GiB o lo que haga falta) y anotadlo como diferencia conocida del banco; no toquÈis el lÌmite de la consola. Mi sospecha es que allÌ la lectura es tan r·pida que se encola descompresiÛn m·s deprisa de lo que se consume; comprobadlo, pero sin frenar por ello.
+- Si en una hora no est· en Normandy, el banco pasa a otro agente y E1 toma 1.3 y 1.4.
+- Cuando el banco llegue a Normandy, cada fase del plan se valida allÌ antes de subirme el NRO.
 
 PROFILER
-El NRO C queda para cuando yo pueda probarlo. Su resultado sirve para ordenar F5 y el ¬´despu√©s¬ª, no para parar este plan.
+El NRO C queda para cuando yo pueda probarlo. Su resultado sirve para ordenar F5 y el ´despuÈsª, no para parar este plan.
 
-VALIDACI√ìN POR EL AUDITOR
-- Guarda este plan tal cual en docs/PLAN-RENDIMIENTO.md y publ√≠calo. A√±√°dele al final una tabla de estado con una fila por tarea: estado, commit, y la evidencia de su criterio de hecho (comando y resultado, o ruta del recibo). La actualizas al cerrar cada subhito, antes de marcarlo como conseguido.
-- Fija esta decisi√≥n, dirigida al Auditor: ¬´Auditor: en cada auditor√≠a valida contra docs/PLAN-RENDIMIENTO.md. (a) Por cada subhito conseguido desde tu auditor√≠a anterior, comprueba t√∫ mismo su criterio de hecho en el repositorio o en los artefactos, no en el informe, y di el comando y el resultado; si no se cumple, pide que se reabra. (b) Lista las tareas abiertas, ramas o NRO que no correspondan a ning√∫n subhito del plan. (c) Comprueba que las fases se entregan en orden y que ning√∫n agente lleva m√°s de 60 minutos atascado sin aparcar la tarea. (d) Empieza tu conclusi√≥n con: Plan: fase en curso, tareas comprobadas de cu√°ntas, y n√∫mero de desv√≠os.¬ª
-- Cuando el Auditor diga que un criterio no se cumple, reabre esa tarea sin discutirlo; si crees que se equivoca, d√≠melo a m√≠ con la evidencia, pero la tarea sigue abierta mientras tanto.
-- Antes de subirme el NRO de cada fase, consulta al Auditor: ¬´valida la fase contra el plan¬ª. No subas el NRO hasta tener su respuesta.
+VALIDACI”N POR EL AUDITOR
+- Guarda este plan tal cual en docs/PLAN-RENDIMIENTO.md y publÌcalo. AÒ·dele al final una tabla de estado con una fila por tarea: estado, commit, y la evidencia de su criterio de hecho (comando y resultado, o ruta del recibo). La actualizas al cerrar cada subhito, antes de marcarlo como conseguido.
+- Fija esta decisiÛn, dirigida al Auditor: ´Auditor: en cada auditorÌa valida contra docs/PLAN-RENDIMIENTO.md. (a) Por cada subhito conseguido desde tu auditorÌa anterior, comprueba t˙ mismo su criterio de hecho en el repositorio o en los artefactos, no en el informe, y di el comando y el resultado; si no se cumple, pide que se reabra. (b) Lista las tareas abiertas, ramas o NRO que no correspondan a ning˙n subhito del plan. (c) Comprueba que las fases se entregan en orden y que ning˙n agente lleva m·s de 60 minutos atascado sin aparcar la tarea. (d) Empieza tu conclusiÛn con: Plan: fase en curso, tareas comprobadas de cu·ntas, y n˙mero de desvÌos.ª
+- Cuando el Auditor diga que un criterio no se cumple, reabre esa tarea sin discutirlo; si crees que se equivoca, dÌmelo a mÌ con la evidencia, pero la tarea sigue abierta mientras tanto.
+- Decision811: consultar al Auditor en paralelo o justo despues de subir no bloquea FTP. Puertas bloqueantes: revision unica, ISA y QEMU/check_nro. Sus hallazgos se corrigen en el siguiente NRO.
 
 ## Estado
 
@@ -84,7 +84,13 @@ Esta actualizaci?n sustituye las menciones hist?ricas de F2 sin NRO, #5219 en cu
 | Diagn?stico ABI2 / F1?F5 | Entrega parcial de medici?n; no optimizaci?n aceptada | T2248/1f653dab: composici?n y puertas; T2257/c149b04a: incorporaci?n ISA exacta, [recibo](../metadata/tasks/T2257/verification.json). Falta run f?sico recogido/verificado y an?lisis T2238. COMPLETE solo acredita integridad; no prueba causalidad ni autoriza adelantar F5. |
 | F3 / 3.1?3.3 | En validaci?n; no conseguida | Orden810:466 objetos regenerados, sin profiler y con paridad nueva; receta T2214/37d20388. Exige validaci?n nueva en emulador, Thor Normandy y consola; no hereda PASS del corpus anterior. |
 
-T2252 se mantiene como l?mite pendiente de contraste documental: su recibo no est? presente en integration/me1 (basec149b04a) ni se ha localizado entre los artefactos consultados para este corte. No se le atribuye un PASS ni un dictamen causal. Los l?mites de identidad, cobertura y causalidad acreditados por T2211 permanecen vigentes; incorporar el testigo exacto T2252 cuando est? disponible no bloquea la composici?n.
+T2252 aprobo T2248/1f653dab como PARTIAL_DIAGNOSTIC, condicionado a ISA y cfg0 (registro Relevo2-dic22:46; tablero T2252). ISA posterior PASS_ISA_ONLY incorporada por T2257/c149b04a. No acredita cobertura universal de hilos/esperas, identidad de nativos no registrados, predicados ni lifecycle renderer. Notificar no prueba despertar; GNM/batch/frame no demuestra causalidad. COMPLETE solo acredita transporte; no ruta critica ni rendimiento fisico.
+
+### Contraste retrospectivo T2268
+
+Auditoria registrada2-dic23:02: F2/c9856893, F2a/d2359677 y diagnostico/1f653dab pasan validacion tecnica; no exige retirar ni recompilar NRO. F2 sigue parcial; quedan cuatro incumplimientos procedimentales. El resumen disponible no los enumera: no se declara su subsanacion ni se sustituye el dictamen integro. Decision811: Auditor no bloquea FTP.
+
+F3: T2258/46ce8899 prepara466/466 sin fallback; T2262/d1a180df acredita seis objetos nuevos OFF, reservando cierre CPU/ABI y corpus/contrato E1. Sin repetir bancos, ocupar Thor ni modificar el diagnostico.
 
 ### Medidas f?sicas descriptivas T2205 y cobertura T2211
 
@@ -129,36 +135,36 @@ F0 y F1a tienen las puertas tecnicas indicadas; preparacion posterior no autoriz
 | 2.2 - Envios y copias | Integrada; contratos T2004 PASS; validacion conjunta pendiente | T2068;T2102 | Queue/tickets CP conservados; no repetir contratos ya PASS. |
 | 2.3 - Seis cambios shadPS4 | Incompleta | T2068;T2138;76ecf39c | #5240 parcial; #5112 aparcado tras correccion aislada, sin cierre completo; #5219 en curso; #5277/#5796/#5572 pendientes. [Recibo T2138](../metadata/tasks/T2138/receipt.json). |
 | 2.4 - Detector de cambios | Integrada; regresiones dirigidas PASS; validacion conjunta pendiente | T2093;76d7206e;32c8648e | Seis consumidores Switch compilados; no equivale a validacion grafica Linux conjunta. |
-| 3.1 ‚Äî Actualizar generador | Pendiente | ‚Äî | Pendiente. |
+| 3.1 ó Actualizar generador | Pendiente | ó | Pendiente. |
 | 3.2 ? Paridad sin llamada | Pendiente en F3; conserva el alcance pendiente del piloto | Orden T2187 | Cero sitios autorizables en 3.2a no acredita paridad implementada ni autoriza relajar exclusiones; F3 contin?a con an?lisis y pruebas propios. |
 | 3.2a - Piloto PF aislado | Sin sitios autorizables; cerrado sin candidata | T2074/T2081;2c8e75ad;hito124 | git show 2c8e75ad:metadata/t2081/selection.json: approved_site_count=0, candidate_created=false, ZERO_APPROVED_NO_CANDIDATE. Evidencia publicada fuera de integration/me1; no se integra la rama. Paridad pendiente en F3/3.2. |
 | 3.3 - Regenerar corpus y paridad | Preparaci?n T2214; generaci?n E1 pendiente | Decisi?n810 | 466 objetos nuevos, generador/configuraci?n/transformaciones fijados, sin profiler ni fallback; validaci?n nueva en emulador, Thor Normandy y consola. No exige reproducir hashes hist?ricos. |
-| 4.1 ‚Äî Orden de memoria | Pendiente | ‚Äî | Pendiente. |
-| 4.2 ‚Äî Estructuras compartidas | Pendiente | ‚Äî | Pendiente. |
-| 4.3 ‚Äî Estr√©s | Pendiente | ‚Äî | Pendiente. |
-| 5.1 ‚Äî Sincronizaci√≥n por objeto | Pendiente | ‚Äî | Pendiente. |
-| 5.2 ‚Äî Esperas activas | Pendiente | ‚Äî | Pendiente. |
-| 5.3 ‚Äî Prioridad de dibujado | Pendiente | ‚Äî | Pendiente. |
+| 4.1 ó Orden de memoria | Pendiente | ó | Pendiente. |
+| 4.2 ó Estructuras compartidas | Pendiente | ó | Pendiente. |
+| 4.3 ó EstrÈs | Pendiente | ó | Pendiente. |
+| 5.1 ó SincronizaciÛn por objeto | Pendiente | ó | Pendiente. |
+| 5.2 ó Esperas activas | Pendiente | ó | Pendiente. |
+| 5.3 ó Prioridad de dibujado | Pendiente | ó | Pendiente. |
 | THOR - Normandy y THOR-2 | Restauracion F0/F1a PASS; medidas CPU 3x60s publicadas; F1 listo para E1, aun sin medir | T2021/56bd9a51;T2048 | out/t2021-f0/,out/t2021-f1a/:16.174+/-0.142 y17.666+/-0.033 SubmitFlip/s; out/t2048-thor-f1/handoff.json. Sin inferencia de rendimiento Switch. |
-| Preparaci√≥n ‚Äî Registros y vista fija | Comprobada (T1970/T1972) | b575be50 | git ls-remote origin refs/heads/entrega/1972-protocolo-plan = b575be50db2c628bf976886b16aa1af90e4a2a56. TARDE.md local/blob: SHA256 9456245b1681112b61f241a3be3fce614964e665ede74a01557a3183b7c70c4e, igualdad exacta. Cuerpo del plan anterior a la tabla id√©ntico a 500fa724: SHA256 3feedb5aa8e5ebc8b2ae97bd60798a2ba9f35640e2fe1774386302647255cf19. Comandos get/ls-batch contrastados con --help; sin prueba ni FTP. |
-| Preparaci√≥n ‚Äî Referencias y aplicabilidad | Parcial (T1968); no conseguido | ‚Äî | F1/F2 contrastadas con capas renderer/base133 de dee06e78; seis objetos contrastados contra out/t1958-rebuild/final-unit-results.json. Pendientes: recuento upstream F3 y ejemplos concretos de barreras F4. |
-| Preparaci√≥n ‚Äî Publicaci√≥n del plan | Comprobada (T1969) | 500fa724 | git ls-remote origin refs/heads/entrega/1969-plan-rendimiento = 500fa72400c41aa548dc17e89529ceb4cee1b0d7; git show del archivo y fuente local: SHA256 2db1b2526d7cce0aa9380a8e4e3be3c25ccc4ea674837acfa50630d5a1881e86, igualdad literal; diff-tree: solo docs/PLAN-RENDIMIENTO.md. |
+| PreparaciÛn ó Registros y vista fija | Comprobada (T1970/T1972) | b575be50 | git ls-remote origin refs/heads/entrega/1972-protocolo-plan = b575be50db2c628bf976886b16aa1af90e4a2a56. TARDE.md local/blob: SHA256 9456245b1681112b61f241a3be3fce614964e665ede74a01557a3183b7c70c4e, igualdad exacta. Cuerpo del plan anterior a la tabla idÈntico a 500fa724: SHA256 3feedb5aa8e5ebc8b2ae97bd60798a2ba9f35640e2fe1774386302647255cf19. Comandos get/ls-batch contrastados con --help; sin prueba ni FTP. |
+| PreparaciÛn ó Referencias y aplicabilidad | Parcial (T1968); no conseguido | ó | F1/F2 contrastadas con capas renderer/base133 de dee06e78; seis objetos contrastados contra out/t1958-rebuild/final-unit-results.json. Pendientes: recuento upstream F3 y ejemplos concretos de barreras F4. |
+| PreparaciÛn ó PublicaciÛn del plan | Comprobada (T1969) | 500fa724 | git ls-remote origin refs/heads/entrega/1969-plan-rendimiento = 500fa72400c41aa548dc17e89529ceb4cee1b0d7; git show del archivo y fuente local: SHA256 2db1b2526d7cce0aa9380a8e4e3be3c25ccc4ea674837acfa50630d5a1881e86, igualdad literal; diff-tree: solo docs/PLAN-RENDIMIENTO.md. |
 
 | F1a - Puertas | Hecho por orden T2187 | T1992/T2000/T2016;9c44c637;71145828;682dc0fc | Puertas y evidencia integradas; checkpoint solo1.1+1.2. No atribuye FPS f?sicos ni mejora individual. |
 | F1 - Puertas actuales | Hecho por orden T2187 | T2033/T2085/T2092;844e2d30;93ac9ec7;13cfdc03 | metadata/tasks/T2078/receipt.json y metadata/tasks/T2086/t2086-upload.json; bancos, THOR-2 y subida acreditados. No PASS global de procedencia del corpus ni atribuci?n f?sica causal. |
 
 ## Fuera de plan
 
-Sin propuestas nuevas registradas. Ninguna l√≠nea anterior de rendimiento se reanuda por estar abierta en el tablero; debe corresponder al plan vigente.
+Sin propuestas nuevas registradas. Ninguna lÌnea anterior de rendimiento se reanuda por estar abierta en el tablero; debe corresponder al plan vigente.
 
 ## Precisiones de referencias (T1968)
 
-- El texto del usuario anterior se conserva sin cambios. Las siguientes precisiones no alteran el orden de entrega ni acreditan implementaci√≥n.
-- Terminal: l√≠neas 119‚Äì127 actualizan estado at√≥mico por llamada; los registros escritos se limitan a familias seleccionadas. El lock de diagn√≥stico de rasterizer est√° en layers/00/t8_oom_diag.cpp:119; el scheduler efectivo est√° en layers/10/vk_scheduler.cpp:365.
-- core/emulator_settings.h:11 devuelve IsCopyGpuBuffers()=true: la tercera copia PM4 est√° activada.
-- 5240 requiere adaptar la optimizaci√≥n a nuestras estructuras, preservando el selector propio de solapamiento. 5112 requiere un port conjunto de fetch, especializaci√≥n/serializaci√≥n, recursos y memoria. 5219 requiere adaptaci√≥n de buckets/LRU, im√°genes, formatos y tiling, conservando GC y dirty scanner.
-- 5277 no aplica aisladamente: nuestra copia usa MemoryTracker y no contiene RegionManager. Sus prerrequisitos deben acreditarse antes de implementarlo. 5796 encaja de forma aislada; 5572 requiere adaptar configuraci√≥n y conservar 0 equivalente por defecto. Ninguno tiene validaci√≥n Switch acreditada por esta investigaci√≥n.
-- La consulta de los ¬´166 commits¬ª de F3 devolvi√≥ HTTP403; los ejemplos concretos de F4 en ambos ports siguen sin verificar. H01, M01, T1875/T1876 y el ELF sin profiler deben comprobarse en sus tareas correspondientes.
+- El texto del usuario anterior se conserva sin cambios. Las siguientes precisiones no alteran el orden de entrega ni acreditan implementaciÛn.
+- Terminal: lÌneas 119ñ127 actualizan estado atÛmico por llamada; los registros escritos se limitan a familias seleccionadas. El lock de diagnÛstico de rasterizer est· en layers/00/t8_oom_diag.cpp:119; el scheduler efectivo est· en layers/10/vk_scheduler.cpp:365.
+- core/emulator_settings.h:11 devuelve IsCopyGpuBuffers()=true: la tercera copia PM4 est· activada.
+- 5240 requiere adaptar la optimizaciÛn a nuestras estructuras, preservando el selector propio de solapamiento. 5112 requiere un port conjunto de fetch, especializaciÛn/serializaciÛn, recursos y memoria. 5219 requiere adaptaciÛn de buckets/LRU, im·genes, formatos y tiling, conservando GC y dirty scanner.
+- 5277 no aplica aisladamente: nuestra copia usa MemoryTracker y no contiene RegionManager. Sus prerrequisitos deben acreditarse antes de implementarlo. 5796 encaja de forma aislada; 5572 requiere adaptar configuraciÛn y conservar 0 equivalente por defecto. Ninguno tiene validaciÛn Switch acreditada por esta investigaciÛn.
+- La consulta de los ´166 commitsª de F3 devolviÛ HTTP403; los ejemplos concretos de F4 en ambos ports siguen sin verificar. H01, M01, T1875/T1876 y el ELF sin profiler deben comprobarse en sus tareas correspondientes.
 
 
 ## Adenda F1a (T1992, 2-dic-2026)

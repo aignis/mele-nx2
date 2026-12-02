@@ -1,0 +1,17 @@
+{
+  "task": "T2268",
+  "status": "PASS_PLAN_CONTRAST_ONLY",
+  "import_commit": "f328764589f0632873bf42bc3dcbbc703ec35f78",
+  "import_blob_sha256": "6c805706c3a1711f074afffa8f7ffd01d4a9c1028622b861c899c3d664161ea7",
+  "evidence": [
+    "Relevo registro22:46 T2252 and23:02 Auditor, tablero T2252 read-only",
+    "scripts/t2253/receipt.json",
+    "metadata/tasks/T2262/verification.json"
+  ],
+  "limits": "Retrospective summary does not enumerate four procedural findings; no claim they are resolved.",
+  "rule811": "Auditor parallel/post-upload; single review, ISA,QEMU/check_nro remain blocking.",
+  "OFF_objects_preserved": true,
+  "NRO_changed": false,
+  "tests_repeated": false,
+  "pending": "E1 final corpus/ABI contract"
+}
