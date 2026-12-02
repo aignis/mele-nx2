@@ -1,6 +1,7 @@
 from pathlib import Path
-import subprocess,json,hashlib,shutil,sys,importlib.util,struct
-R=Path('/mnt/v/masseffect/me1-sw2');W=R/'out/wt-e2-fixed';S=W/'scripts/t1984';O=R/'out/t1984-thor-normandy';T=Path('/tmp/me1-build/t1984');T.mkdir(parents=True,exist_ok=True)
+import os,subprocess,json,hashlib,shutil,sys,importlib.util,struct
+R=Path('/mnt/v/masseffect/me1-sw2');W=R/'out/wt-e2-fixed';S=W/'scripts/t1984';O=R/'out'/os.environ.get('T1984_PACKAGE','t1984-witness-v2');T=Path('/tmp/me1-build/t1984');T.mkdir(parents=True,exist_ok=True)
+O.mkdir(exist_ok=True)
 C=subprocess.check_output(['git','-C',str(R),'rev-parse',sys.argv[1]],text=True).strip()
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 assert shutil.disk_usage('/mnt/c').free>40e9 and shutil.disk_usage('/mnt/v').free>40e9

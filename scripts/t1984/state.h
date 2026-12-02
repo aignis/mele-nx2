@@ -18,6 +18,24 @@ static void t1984_state(unsigned pc,int force) {
  uint64_t group=t1957_q(world+0x90),array=t1957_q(group+0x68),controller=t1957_q(array);
  fprintf(f,"{\"monotonic\":%lld,\"guest_pc\":\"0x%x\",\"neutral\":%u,\"group\":\"0x%llx\",\"controller_array\":\"0x%llx\"",(long long)now.tv_sec,pc,t1957_neutral,(unsigned long long)group,(unsigned long long)array);
  t1984_object(f,"world",world);t1984_object(f,"source",source);t1984_object(f,"controller",controller);
+ /* The first level actor is WorldInfo; the previous field label is historical.
+  * Inspect the bounded actor array, selecting only decoded Pawn/Controller classes. */
+ uint32_t count=0;t1948_read(group+0x70,&count,4);
+ fprintf(f,",\"actor_count\":%u,\"actor_limit\":4096",count);
+ if(count<=4096 && wrange(array,(size_t)count*8,LIFT_GUEST_SIZE))for(uint32_t i=0;i<count;i++){
+  uint64_t a=t1957_q(array+(uint64_t)i*8);struct world_result c=wdecode(t1948_read,LIFT_GUEST_SIZE,t1957_q(a+0x58));
+  if(!c.valid || !(strstr(c.nodes[0].name,"Pawn")||strstr(c.nodes[0].name,"Controller")))continue;
+  char label[40];snprintf(label,sizeof label,"actor_%u",i);t1984_object(f,label,a);
+ }
+ /* Decode candidate FNames with offsets retained; semantic attribution remains
+  * separate from a matching name. Copying names alone never closes restoration. */
+ for(unsigned off=0x4c0;source && off<0x580;off+=4){
+  struct wnode n={0};const char *err="ok";
+  if(!t1948_read(source+off,&n.id,4)||!t1948_read(source+off+4,&n.number,4)||n.number>256)continue;
+  if(wname(t1948_read,LIFT_GUEST_SIZE,&n,&err)){
+   fprintf(f,",\"source_fname_%x\":",off);wjson_string(f,n.name);
+  }
+ }
  /* Source fields include serialized strings/arrays. Copy bounded pointees,
   * retaining offsets so MapName is established by dataflow, not a scan hit. */
  for(unsigned off=0x60;source && off<0x400;off+=8){char label[40];snprintf(label,sizeof label,"source_p_%x",off);t1957_dump(f,label,t1957_q(source+off),128);}

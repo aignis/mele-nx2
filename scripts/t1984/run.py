@@ -27,7 +27,7 @@ def verify_local():
  for x in inv['files']:
   assert sha(Path(inv['original_root'])/x['relative'])==x['sha256']
   assert sha(Path(inv['working_root'])/x['relative'])==x['sha256']
-verify_local();exe=R/'out/t1984-thor-normandy/lift-host-thor133-t1984';assert sha(exe)==m['binary']['sha256']
+verify_local();exe=Path(m['binary']['path'].replace('/mnt/v/','V:/'));assert sha(exe)==m['binary']['sha256']
 assert not shell('ps -A | grep -E "lift-host|pad-input|pad-absent" || true')
 clock=int(shell('date +%s'));assert abs(clock-time.time())<5
 prior=json.loads((R/'out/t1931-thor133/startup-proof.json').read_text());assert shell('sha256sum '+prior['guest_image']['remote']).split()[0]==prior['guest_image']['sha256']

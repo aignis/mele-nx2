@@ -20,7 +20,7 @@ def verify_local():
  for x in inv['files']:
   assert sha(Path(inv['original_root'])/x['relative'])==x['sha256']
   assert sha(Path(inv['working_root'])/x['relative'])==x['sha256']
-m=json.loads((O/'launch-manifest.json').read_text());inv=json.loads((O/'save-inventory.json').read_text());exe=R/'out/t1984-thor-normandy/lift-host-thor133-t1984';remote=(O/'game-attempt.launched').read_text().strip()
+m=json.loads((O/'launch-manifest.json').read_text());inv=json.loads((O/'save-inventory.json').read_text());exe=Path(m['binary']['path'].replace('/mnt/v/','V:/'));remote=(O/'game-attempt.launched').read_text().strip()
 env=dict(json.loads((R/'out/t1931-thor133/startup-proof.json').read_text())['environment']);env.pop('ME1_SAMPLE_MS',None);env['ME1_T1943_RUN_ROOT']=remote;env['ME1_T1948_RET_PC']=m['ret_probe']['host_pc'];env['ME1_T1957_SITES']=','.join(x['host_pc']+':'+x['original']+':'+x['guest_pc'] for x in m['application_probes']+m['task_probes']);env['ME1_PAD_SCRIPT']='+'.join(f'{3+5*i}-{3+5*i+0.3:g}:0x4000' for i in range(120));seconds=900
 assert sha(exe)==m['binary']['sha256']
 while shell('test -f '+remote+'/runner.complete && echo complete || echo running')!='complete':
