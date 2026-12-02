@@ -1,0 +1,69 @@
+{
+  "schema_version": "2.0",
+  "producer_kind": "compile_wrapper",
+  "producer_tool": "compile_with_receipt.py",
+  "started_utc": "2026-12-02T01:50:35.864833Z",
+  "finished_utc": "2026-12-02T01:50:35.888600Z",
+  "duration_s": 0.023806,
+  "cwd": "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-f2c060",
+  "toolchain": {
+    "compiler_path": "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+    "compiler_realpath": "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+    "compiler_sha256": "9504c291350607593defc0bf3d042d5ed5eb61668d2ca0b22594f7174d952a4b",
+    "compiler_version": "aarch64-none-elf-gcc (devkitA64) 15.2.0"
+  },
+  "command": [
+    "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+    "-g",
+    "-Wall",
+    "-Wextra",
+    "-O2",
+    "-ffunction-sections",
+    "-mcpu=cortex-a78c+crypto",
+    "-mtp=soft",
+    "-fPIE",
+    "-D__SWITCH__",
+    "-DLIFT_INDIRECT_CACHE",
+    "-I/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath-on-quota",
+    "-c",
+    "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath-on-quota/bare_dispatch_guest.S",
+    "-o",
+    "/tmp/me1-build/t1810/bare_dispatch_guest.o"
+  ],
+  "compile_returncode": 1,
+  "sources": [
+    {
+      "origin": "git",
+      "repo": "/home/icasula/e1-spin-fastpath/src",
+      "commit": "312733ce752862bec8d0cf4c971543e5e7a29e7e",
+      "git_path": "out/night-20261201/immutable-fastpath-on-quota/bare_dispatch_guest.S",
+      "git_blob_oid": "9ec65b035e82c8fd79eb425ea1e667d956cb5b70",
+      "git_blob_sha256": "e6943db7bc29da03c079d3341e1adbeb44d21560881187888b9066589bf6f3a1",
+      "local_path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath-on-quota/bare_dispatch_guest.S",
+      "sha256_before": "e6943db7bc29da03c079d3341e1adbeb44d21560881187888b9066589bf6f3a1",
+      "sha256_after": "e6943db7bc29da03c079d3341e1adbeb44d21560881187888b9066589bf6f3a1"
+    }
+  ],
+  "headers": [
+    {
+      "origin": "git",
+      "repo": "/home/icasula/e1-spin-fastpath/src",
+      "commit": "312733ce752862bec8d0cf4c971543e5e7a29e7e",
+      "git_path": "out/night-20261201/immutable-fastpath-on-quota/guest_context_asm.h",
+      "git_blob_oid": "e469c5ccca07bdfb360504d1d7e5c2e821ea1d5e",
+      "git_blob_sha256": "ac0861b220f1fcf1d4c60c723ed8ce542c6c8ce582270d97baaab073c3d103b4",
+      "local_path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath-on-quota/guest_context_asm.h",
+      "sha256_before": "ac0861b220f1fcf1d4c60c723ed8ce542c6c8ce582270d97baaab073c3d103b4",
+      "sha256_after": "ac0861b220f1fcf1d4c60c723ed8ce542c6c8ce582270d97baaab073c3d103b4"
+    }
+  ],
+  "depfile": null,
+  "transformations": [],
+  "object": {
+    "name": "bare_dispatch_guest.o",
+    "path": "/tmp/me1-build/t1810/bare_dispatch_guest.o",
+    "sha256": null,
+    "size_bytes": null
+  },
+  "receipt_digest_sha256": "512f236b39dd48159870cba200f3a66adbcc1c277dd60319398615c033038a4e"
+}

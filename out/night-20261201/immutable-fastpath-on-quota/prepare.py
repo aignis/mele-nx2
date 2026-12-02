@@ -1,4 +1,4 @@
-﻿from pathlib import Path
+from pathlib import Path
 import json,hashlib,shutil
 R=Path('/mnt/v/masseffect/me1-sw2');D=Path(__file__).resolve().parent;Q=R/'out/night-20261201/quota-native';F=R/'out/night-20261201/immutable-fastpath'
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
@@ -8,7 +8,7 @@ for ins in ('tbnz x2,#0,','cbnz x3,','cbz x16,'):fast=fast.replace(ins+'.Lcache_
 assert fast.count('.Limmutable_probe\\@')==4
 fast=fast.replace('    /* lift_quota_left','.Limmutable_quota\\@:\n    /* lift_quota_left').replace('.Lcache_miss\\@:', '.Limmutable_probe\\@:\n    IMMUTABLE_PROBE .Limmutable_quota\\@, .Lcache_miss\\@\n.Lcache_miss\\@:')
 undo=fast.replace('.Limmutable_probe\\@','TEMP').replace('TEMP:\n    IMMUTABLE_PROBE .Limmutable_quota\\@, .Lcache_miss\\@\n','').replace('TEMP','.Lcache_miss\\@').replace('.Limmutable_quota\\@:\n','');assert undo==original
-macro=(F/'probe.inc').read_text();combined='#ifdef LIFT_INDIRECT_STATS\n#error T1810 excludes indirect stats\n#endif\n'+s[:start]+macro+'\n'+fast+s[end:]
+macro=(F/'probe.inc').read_text('utf-8-sig');combined='#ifdef LIFT_INDIRECT_STATS\n#error T1810 excludes indirect stats\n#endif\n'+s[:start]+macro+'\n'+fast+s[end:]
 (D/'bare_dispatch_guest.S').write_text(combined)
 for src in [F/'dispatch_gen.c',Q/'guest_context_asm.h',Q/'context.S',Q/'profiler.h']:shutil.copy2(src,D/src.name)
 c=(Q/'candidate.c').read_text();at=c.index('static void baseline_latch(void){')

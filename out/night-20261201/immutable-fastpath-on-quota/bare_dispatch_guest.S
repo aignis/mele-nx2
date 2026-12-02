@@ -46,7 +46,7 @@ recomp_indirect_hits:
     .type lift_quota_left, %tls_object
     .hidden lift_preemptive_mode
     .type lift_preemptive_mode, %tls_object
-﻿/* Shared by production CACHE_FAST and exhaustive nonexecuting ASM oracle. */
+/* Shared by production CACHE_FAST and exhaustive nonexecuting ASM oracle. */
 .macro IMMUTABLE_PROBE success, failure
     eor x17,x0,x0,lsr #12
     movz x16,#0x7c15
