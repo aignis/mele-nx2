@@ -40,4 +40,3 @@ for u in selected:
  (O/(u['unit']+'.log')).write_text(stdout+stderr);assert rc==0,(u['unit'],stderr[-2000:]);assert all(h['git_blob_sha256']==h['sha256_before']==h['sha256_after'] for h in receipt['sources']+receipt['headers'])
  dest=O/u['unit'];shutil.copy2(obj,dest);results.append(dict(unit=u['unit'],path=str(dest),sha256=sha(dest),receipt=str(rec),receipt_sha256=sha(rec)));print('PASS',u['unit'],flush=True)
 (O/'objects.json').write_text(json.dumps(dict(source_commit=commit,scanned=187,affected=len(selected),objects=results,trace=0,archive_or_link=False),indent=2)+'\n')
-
