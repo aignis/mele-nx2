@@ -12,7 +12,8 @@
 #endif
 #if T2217_TRACE
 #ifdef __SWITCH__
-#include <switch.h>
+// Local SVC ABI declaration avoids libnx/libounce global u128 typedefs.
+extern "C" uint32_t svcGetThreadId(uint64_t*, uint32_t);
 #elif defined(__linux__)
 #include <unistd.h>
 #include <sys/syscall.h>
@@ -70,7 +71,7 @@ inline void Stop(){ring.Stop();}
 inline uint64_t Now(){return std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now().time_since_epoch()).count();}
 inline uint64_t Tid(){
 #ifdef __SWITCH__
- u64 tid=0; return R_SUCCEEDED(svcGetThreadId(&tid,CUR_THREAD_HANDLE))?tid:0;
+ uint64_t tid=0; return svcGetThreadId(&tid,0xFFFF8000u)==0?tid:0;
 #elif defined(__linux__)
  return static_cast<uint64_t>(syscall(SYS_gettid));
 #else
