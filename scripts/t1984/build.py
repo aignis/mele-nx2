@@ -1,14 +1,14 @@
 from pathlib import Path
 import subprocess,json,hashlib,shutil,sys,importlib.util,struct
 R=Path('/mnt/v/masseffect/me1-sw2');W=R/'out/wt-e2-fixed';S=W/'scripts/t1984';O=R/'out/t1984-thor-normandy';T=Path('/tmp/me1-build/t1984');T.mkdir(parents=True,exist_ok=True)
-C=subprocess.check_output(['git','-C',str(W),'rev-parse',sys.argv[1]],text=True).strip()
+C=subprocess.check_output(['git','-C',str(R),'rev-parse',sys.argv[1]],text=True).strip()
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 assert shutil.disk_usage('/mnt/c').free>40e9 and shutil.disk_usage('/mnt/v').free>40e9
 base=R/'out/t1966-thor-1g-continuation';m=json.loads((base/'manifest.json').read_text());old=json.loads((base/'main-receipt.json').read_text());cc=old['command'][:]
 cc=[x.replace('/mnt/v/masseffect/wt-e1-native-compose/scripts/t1966',str(S)).replace('/tmp/me1-build/t1966',str(T)) for x in cc]
 obj=T/'main.o';headers=[('scripts/t1984/'+n,str(S/n)) for n in ['witness.h','decode.h','state.h','lift_guest_arena.h']]
 spec=importlib.util.spec_from_file_location('receipt',S/'compile_with_receipt.py');rw=importlib.util.module_from_spec(spec);spec.loader.exec_module(rw)
-rec,rc,out,err=rw.compile_with_receipt(object_path=str(obj),receipt_path=str(O/'main-receipt.json'),command=cc,source_repo=str(W),source_commit=C,sources=[('scripts/t1984/main.c',str(S/'main.c'))],headers=headers,depfile=str(T/'main.d'),depfile_repo_root=str(W))
+rec,rc,out,err=rw.compile_with_receipt(object_path=str(obj),receipt_path=str(O/'main-receipt.json'),command=cc,source_repo=str(R),source_commit=C,sources=[('scripts/t1984/main.c',str(S/'main.c'))],headers=headers,depfile=str(T/'main.d'),depfile_repo_root=str(W))
 (O/'main-build.log').write_text(out+err);assert rc==0,err
 for x in rec['sources']+rec['headers']:assert x['git_blob_sha256']==x['sha256_before']==x['sha256_after'],x
 shutil.copyfile(obj,O/'main.o');cmd=m['link_command'][:];expected={x['path']:x['sha256'] for x in m['retained_inputs']+m['new_objects']};expected[m['savedata_archive']['path']]=m['savedata_archive']['sha256'];retained=[]
