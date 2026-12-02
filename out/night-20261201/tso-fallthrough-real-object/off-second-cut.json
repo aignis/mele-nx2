@@ -1,0 +1,11 @@
+{
+  "command": [
+    "/usr/bin/aarch64-linux-gnu-as",
+    "-march=armv8.4-a",
+    "-o",
+    "/tmp/me1-build/t1885/off242.o",
+    "/home/icasula/e2-t1214-profiler/out/t1214/corpus/code_125.s"
+  ],
+  "exit": 0,
+  "sha256": "8415405feaf990ffcd487fed074ff419cf84d128d06bbe6fc7e569e323798a66"
+}
