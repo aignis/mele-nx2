@@ -1,0 +1,3193 @@
+{
+  "task": "T2161",
+  "integration_commit": "fcbe4532178275cc4db829c7413b65ef985b0d59",
+  "final_delivery_commit": "095e35b927cf7b12f9425c5202cd2a62f2f199cb",
+  "verified_remote": "095e35b927cf7b12f9425c5202cd2a62f2f199cb\trefs/heads/entrega/t2154-bucket-entry-final",
+  "base_archive": {
+    "path": "out/t2152-f2/libvideocore-f2.a",
+    "sha256": "8e9830558647f0e9ef3bdc6c233cdbd854540c8e9ef72d5dd078fc6e2d067c3b",
+    "members": 187
+  },
+  "archive": {
+    "path": "out/t2161-f2/libvideocore-f2.a",
+    "sha256": "bda1e956e860b8bccbad1d0513cdacd854ebad4fb29aae3e036839977507e90b",
+    "members": 187
+  },
+  "replaced": [
+    {
+      "object": {
+        "member": "backend.cpp.o",
+        "path": "/mnt/v/masseffect/me1-sw2/out/t2161-f2/backend.cpp.o",
+        "sha256": "de6a1d5422afbade34d04efdbf2ec150f7cbfca51433d1671ca8b685fc2fb2ca",
+        "receipt": "/mnt/v/masseffect/me1-sw2/out/t2161-f2/backend.cpp.o.receipt.json",
+        "receipt_sha256": "781f1148fd7ee285877fd5a92472ebec1f77526921a2ae6b63b6657064a6e9f5",
+        "source": "/mnt/v/masseffect/me1-sw2/out/t2161-f2/source/renderer/base133/layers/01/backend.cpp",
+        "source_sha256": "e6836435379c481f1ab93c038077c848452724d6f5a344449e2655f7498724fe"
+      },
+      "integrated_inputs": [
+        {
+          "git_path": "renderer/base133/layers/01/backend.cpp",
+          "sha256": "e6836435379c481f1ab93c038077c848452724d6f5a344449e2655f7498724fe"
+        },
+        {
+          "git_path": "renderer/base133/layers/02/t8_guest_memory.h",
+          "sha256": "a872a75b814d3313946e7f52de0e4c885a4375cf248635e3e9a5c319c879541b"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/t2004_owned_submit.h",
+          "sha256": "7ef1d9e0bcdfb3ae41f1d8b1f85cb03b63bfa83f22617cffa55b8d74789a2782"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/lift_videocore_abi.h",
+          "sha256": "9ee55aaa8d6cafc2cf35535cf3be53395ac77a243fc36a6a7d7d61ef462baf59"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/blackbox116.h",
+          "sha256": "4b173bd81690f4e520d30025b57a7f32e22aa8fc5f3a1bb9eedd871f86e79a74"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/va1354.h",
+          "sha256": "c72c8d061d6efc275ec9c96f739d5c67c9e5d985cfd9534f638687c3be2d3967"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/sparse1357.h",
+          "sha256": "f12d0d04b24d02e8769bedd0d98893427c41c6082d9ee0dd9b3e12b55bc74f48"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/journal115.h",
+          "sha256": "4c1d15292eedc77212f4ad53a48d1f5992586851754bc65c65477760061d0d3d"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/candidate115.h",
+          "sha256": "d1abc01a7b0df4cc6ff90200ebdef38aba86817061199ffee239ee506f973d0e"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/lift_session.h",
+          "sha256": "9cd4de4699b41c0795dd0fffd56ae819701a0d03eb86718390be0bb713307ef1"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/t1285_snapshot.h",
+          "sha256": "0240ff5c82b6fee584f5091a548b4711bacba1978fe059f0cbb218a2aa891b52"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/t8_diag_switches.h",
+          "sha256": "65b390eaf0c10193cd1d0fc3c52ab30355aa0d96edbd5c0e00b00ad0a0968914"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/t633_resolution_measure.h",
+          "sha256": "5de61450f1d81472f8f7a0c2b1d1908c3ed6f07b354352eff4faaea6972725d8"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/t8_frame_profile.h",
+          "sha256": "66d7d9e86535a2367e3e3afd74cd1dfa7b10a557c59939576edec55af02d2c77"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/lift_vc_profile.h",
+          "sha256": "9d7d1d15083946b1bf2a4709bae591292e92fcca6a59a17184ff899eb25e28a7"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/lift_2c0.h",
+          "sha256": "b6d49caa2779753b4ebd0786f3aef5bd4d185b2aa484008c32bad2ea4fb1b890"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/t8_hud_measurements.h",
+          "sha256": "b2eea73a4a489ccdb75d3a28ce4c1ffeed9a332a1733a55798b7d3a7b7d6b379"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/t521_vkpc_save.h",
+          "sha256": "5564d406801d3a62dfba2dd03e67bf7ca1dad71bda7b91c734ac85facf7a6194"
+        },
+        {
+          "git_path": "renderer/base133/base/common/elf_info.h",
+          "sha256": "954c4e495f9e9ec7c0c7c5840ac6481f9b9b4ca1b59c9ca8dae492775e9fa9e9"
+        },
+        {
+          "git_path": "renderer/base133/base/common/assert.h",
+          "sha256": "5c2572bc096333d47dbee49cf8fe42a29d0bf791e4e48414d5500713fbdc3b81"
+        },
+        {
+          "git_path": "renderer/base133/base/common/logging/log.h",
+          "sha256": "50e42407d4a39a7b176f98155aba462ad01e48eb0a68bb9921c19782506b28c8"
+        },
+        {
+          "git_path": "renderer/base133/base/common/logging/classes.h",
+          "sha256": "546aa094541d2285c6c3d6531013a7cff535a8e7f462caf080c1258443142dbc"
+        },
+        {
+          "git_path": "renderer/base133/base/common/path_util.h",
+          "sha256": "9495652b0f967b7d9ca5a7c96d91972ef858079c793fd7d74012d20a6a05e538"
+        },
+        {
+          "git_path": "renderer/base133/base/common/thread.h",
+          "sha256": "7679d4d3d21ef2eaafc55677d3af1148d9320ab86ec7e68596f10f328e45c29b"
+        },
+        {
+          "git_path": "renderer/base133/base/common/types.h",
+          "sha256": "d3f683316c81841456578d5faa3796ffda157c693dba7b558e18220a3b12a4bc"
+        },
+        {
+          "git_path": "renderer/base133/base/common/bit_field.h",
+          "sha256": "71661c7f40a8439733a42b8a6a1621afb537c7f50e658a5dd1033e71ea35308b"
+        },
+        {
+          "git_path": "renderer/base133/base/common/singleton.h",
+          "sha256": "b59ba7c4ac6e4ab3442affd6d49c5c8ea5da8a8ff2f00f745732cc4b9e23dc7c"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/t8_cache_io.h",
+          "sha256": "b114e14239b11a89e3a83397bcd53d9e5c81bb40b7e80a73de362c2d9015b4cc"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/t8_cache_identity.h",
+          "sha256": "96bbf3a060a47677a69308b0d5fbe32b4cb5ce3c4cbe65759a940081e960f605"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/t8_build_cache.h",
+          "sha256": "b4693c614d8a428a76702ecf497d1f31c124645b43efc5f01a8d8601f8e7ca90"
+        },
+        {
+          "git_path": "renderer/base133/base/core/memory.h",
+          "sha256": "fca5e8fb24cfc5c4523c98cb65a59bf34e84d887085334f4b2ee0ce6a117aee0"
+        },
+        {
+          "git_path": "renderer/base133/base/core/libraries/gnmdriver/gnmdriver_init.h",
+          "sha256": "72f32223c07163ea7120843f4553a21e50d1ccd3175a3b7dccdbd38b7b8925b6"
+        },
+        {
+          "git_path": "renderer/base133/base/core/libraries/videoout/driver.h",
+          "sha256": "66b2689558d40013104a81281d3ca7047855aeb1c1932aa80be9c1d91578609f"
+        },
+        {
+          "git_path": "renderer/base133/base/common/debug.h",
+          "sha256": "74ce8daf286f5e5cc55bffccc6f51ca3a8f3ea2c8db958867560395c3db1623c"
+        },
+        {
+          "git_path": "renderer/base133/base/common/polyfill_thread.h",
+          "sha256": "3d56b11dee8505dc30ab1f9024c68686f6ef76d1cc193f85bcfc875aa6fcae06"
+        },
+        {
+          "git_path": "renderer/base133/base/core/libraries/videoout/video_out.h",
+          "sha256": "408f5e63b87dfbd170a8bc47ec192c15f6e719e85c3a7c1233991856ef21cdd5"
+        },
+        {
+          "git_path": "renderer/base133/base/core/libraries/system/userservice.h",
+          "sha256": "eec8f98d35c6fb4ac409f0543b97f7243fae957083c82a2cbaeed15e379c7005"
+        },
+        {
+          "git_path": "renderer/base133/base/core/libraries/kernel/equeue.h",
+          "sha256": "52daf84771f521878dd67a6587c46de6585562fd083355ac37eb005daa3b8523"
+        },
+        {
+          "git_path": "renderer/base133/base/core/libraries/videoout/buffer.h",
+          "sha256": "e3911443aeffe2a1d3addfb7328ef638ae2f0a713a3dc61d0ebef423ab48f6e2"
+        },
+        {
+          "git_path": "renderer/base133/base/sdl_window.h",
+          "sha256": "1e0709a8aa2d1e2b64cd8054b2bc60e6f7bc15c26d355fe4fadc4ca23cd61b01"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/amdgpu/liverpool.h",
+          "sha256": "d579167291559e29fbd6aba39eeac487387e997f9928a5a323b3772aae61ec12"
+        },
+        {
+          "git_path": "renderer/base133/base/common/slot_vector.h",
+          "sha256": "42f48c2061a1be895173b742876a2bdcf1a40a86c00a329e48079dc7f60a3553"
+        },
+        {
+          "git_path": "renderer/base133/base/common/unique_function.h",
+          "sha256": "09ced869d94edf9d87309570c9934c789e3c600072251cb443993eced6f8486c"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/amdgpu/cb_db_extent.h",
+          "sha256": "74f2c0a89918d2748b0fe6a883ef681ac8d609a62b184d64c8ccca599dc019d6"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/amdgpu/regs.h",
+          "sha256": "6f134765303521fe9a1c8dbf5629d9bdd79e2ae976643e58a5da00347fd77e21"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/amdgpu/regs_color.h",
+          "sha256": "70b2e26e8af48eabc01061b34272aa7ef20338c11d4143f1823c31c269162c0f"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/amdgpu/pixel_format.h",
+          "sha256": "3a0947318c2a1cad23dc39a5499691ea2af869b00ecbe4d097e45d4c33ce1cba"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/amdgpu/tiling.h",
+          "sha256": "2785d81f9ea5dcb83dc70c3c895b3ae644ebf3cdd0fbab7536bb54b9ca277d07"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/amdgpu/regs_depth.h",
+          "sha256": "1fb24d6c4e6187c649913580e8c6e55bdeb6920a32ff154d669b4783f4fcf4cc"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/amdgpu/regs_primitive.h",
+          "sha256": "41dbb300ada85890e69c9b4a2a4dafbc499e7a409ee72af644effa64774abef7"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/amdgpu/regs_shader.h",
+          "sha256": "cb32f40e438895b7887d425f7623494e4159236dd463d6f32fe9242817127195"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/params.h",
+          "sha256": "982872912f6539af751946cb239639702bf0628433fabf1c46e531f64ca12147"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/amdgpu/regs_texture.h",
+          "sha256": "d39c297e9bd48cce113a4045cd48228dd455599af4734c66c7cfd8994cedcb90"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/amdgpu/regs_vertex.h",
+          "sha256": "85f13f9c4920f339093bf27feb2bcde88160fd25e0db24d3ba25f4d4d7687791"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/cache_storage.h",
+          "sha256": "ccd2852331cee087c392a9c9dc469fdac9d249ab3562682beef4dcb2489a238a"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/renderer_vulkan/vk_instance.h",
+          "sha256": "cd2de3122387db5acec8db6bccc4abef7060b5800d2b273a4dc87d3b64a77b2b"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/renderer_vulkan/vk_platform.h",
+          "sha256": "806c0c6fe051560b2fae77de7a8f75f3dc81caf878c416856f09ed09ce325fd5"
+        },
+        {
+          "git_path": "renderer/base133/base/common/string_literal.h",
+          "sha256": "cdfd5035a3f18f7fe4d2e9b9783d1a3fa6bac30e96ec3c27eb62d389df94d62a"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/renderer_vulkan/vk_common.h",
+          "sha256": "dde74266de65a08a04e7a96cab37c965afcfd5055420ec74b8a44ac1fb7b938d"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/renderer_vulkan/vk_rasterizer.h",
+          "sha256": "f141baab91bdf773eab1a8b9c6e0be6f99cd183071abdc01c07fdebb6849fe08"
+        },
+        {
+          "git_path": "renderer/base133/base/common/recursive_lock.h",
+          "sha256": "775fa8527491228f02a03274375ad27d5207e496682701aea130d2ec9486576c"
+        },
+        {
+          "git_path": "renderer/base133/base/common/shared_first_mutex.h",
+          "sha256": "475bb548174622949f59b1b9a3af334e44261799b49e718d8b51a00e48190be0"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/t8_dirty_scanner.h",
+          "sha256": "419089a39b55ec13b213c9bfa9d14efe3685dcadaccccdc1090231cd7ccb652a"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/t400_metrics.h",
+          "sha256": "23e442f08524811a329d3203a7d348c7bcfe1a2a9f21132e701a8014366f9325"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/buffer_cache/range_set.h",
+          "sha256": "d5b3f83a6cf4e33004559dce036253b17d1b65b9a1c06de79d2a8d915be46bcf"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/buffer_cache/buffer_cache.h",
+          "sha256": "a7cb690f945dbc4dbcdb135314abab64cea5b6d4b4aa4f39baff6143929e753d"
+        },
+        {
+          "git_path": "renderer/base133/base/common/lru_cache.h",
+          "sha256": "487e9f8f4c6708e346f2393023382ddb19d75219b87fdd56c9c9170b33e19a57"
+        },
+        {
+          "git_path": "renderer/base133/layers/03/video_core/buffer_cache/buffer.h",
+          "sha256": "a8872a127688f5d40866dd12973d35be02e0e045394ca40ea1f3c249cbefcb91"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/amdgpu/resource.h",
+          "sha256": "d07b5daf3efe0ddc5b7694a9bc8bb5a2a296b947ad677492bf5a07592b2207a0"
+        },
+        {
+          "git_path": "renderer/base133/base/common/alignment.h",
+          "sha256": "f5822c8e3df7f6a7ca987b31141083a6ae6a4c0c8e9d813bd80d0678ff38f318"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/buffer_cache/fault_manager.h",
+          "sha256": "d361ff4c7854d895e100253126df5bdc39fe21829276a2736890ec80dd5b43a1"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/multi_level_page_table.h",
+          "sha256": "54d15ad28a181df0f309c8cfb2e724d0ebcd82cee8b5cc2fac1d3f92fd28dc48"
+        },
+        {
+          "git_path": "renderer/base133/base/common/object_pool.h",
+          "sha256": "6455ad53fc22b1fbaa9091df0af1374739c65388c40be69348331a6cc75b0734"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/page_manager.h",
+          "sha256": "74647985c0a4e7ae93ad0bafb179e42d0a2dddd2cb4f5ec592e39f85d76dd04d"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/buffer_cache/region_definitions.h",
+          "sha256": "6284afa858aa13702ee54c818cc52eaf79aed1f7246fb117c5e2e300c6233266"
+        },
+        {
+          "git_path": "renderer/base133/base/common/bit_array.h",
+          "sha256": "cc5a488045758339d05a6e6496cca9ec7e2b3261cf2afa613c2b9e8da67245ca"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/renderer_vulkan/vk_pipeline_cache.h",
+          "sha256": "3a880451417f1b18ef6f006e0e41c62cd16972d493458d4e47fe63ae5f74e8cc"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/profile.h",
+          "sha256": "0e9ea41285c2f9e289494acc65f737cb5ca6f9eeaef89bddd6bc611aaa10eafe"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/recompiler.h",
+          "sha256": "c0c06ba83078ee6f59cffb248a5981c2f13a266406209e87f2d5fc6a525588b8"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/ir/basic_block.h",
+          "sha256": "f6b00170f42a540fd97b34b6e0c97bfcf0c9683c24763fecd4cfa72dff242823"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/ir/reg.h",
+          "sha256": "320e8b10dfa8239957823d4f1b7ba47dcf162cc1bb3c038d0c13c82433bf20e3"
+        },
+        {
+          "git_path": "renderer/base133/base/common/enum.h",
+          "sha256": "2e2c6a568e49c02769b9ad55dde408000458cc8f3fddbc9910d5efb4404f61d2"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/ir/type.h",
+          "sha256": "f52374528e7ab9d5eff5f503b162583b65796a0b7d4812b1835dfc59120d5fa6"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/ir/value.h",
+          "sha256": "56103cfec513eb2bb20e573c0407c78ab05e6e72545cce1b659e4cf66d201d3d"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/ir/attribute.h",
+          "sha256": "1f16190f3b183c979b23febab558cbeaeea3cc0ebfb7288f1aea5713867a312e"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/ir/opcodes.h",
+          "sha256": "8719158933e4cb9a086de0c89ade863dc08f76936ebb0eed35b4200f6251751a"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/ir/opcodes.inc",
+          "sha256": "e47a0b6b3d75872dd39f783ee893e022fa1bf199847a4b8b2ea7ffe60f00f182"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/ir/patch.h",
+          "sha256": "9d402c7603e5f95996608ac754e28e3e9d33a4e1859dedf0aad8ca1510dba0b9"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/ir/program.h",
+          "sha256": "b47298f2189d9ced3024d5d507f3bf37fd7ad9b7b01117501a548df838a031aa"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/frontend/instruction.h",
+          "sha256": "100b23f8de90de010a3ff33f1b5f10d1febe9e61f040dc1cbe91f9b28999645c"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/frontend/opcodes.h",
+          "sha256": "060f4459c1f6882dc81e5b66c568befc1fe5ccea33fc1532747ca11f87f3bb8c"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/info.h",
+          "sha256": "bf626f5a4f8412ffc9d1c574ab1fb159a1e2d9aacddc7e693cd60b22495fe71e"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/ir/passes/srt_runtime.h",
+          "sha256": "e934c9b2dc6709c8afe7185f1954b59360626069643896340a818243f77c76dd"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/ir/passes/srt.h",
+          "sha256": "9b48b3f3ebeb4f09e79e1e49f87209d07ea392fe91b744d985f340e46e002650"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/backend/bindings.h",
+          "sha256": "2edf69ff61f5fd87928080306cab8b63309997716ac772ea5355f54b3e875fe0"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/frontend/copy_shader.h",
+          "sha256": "c596809d0097e0794299619f85fb8b26556c1e585b20c770e29168e3f3b4086c"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/frontend/tessellation.h",
+          "sha256": "d4fbfb3646db5dea3d29f4788c310aaac64df996bae78395d70380991133caa1"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/resource.h",
+          "sha256": "1fe6d00e5e6837faa58119964892ba12c474ac84b243e77bb8fe4cb9e02c0819"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/runtime_info.h",
+          "sha256": "7bd26b9aa2a156ddad428887b6695d5867dd95202477047758b1d7139bd62078"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/ir/abstract_syntax_list.h",
+          "sha256": "6543ada90b699565dd42dc853bc52de6353b4039ab26a67cfe47606b68294de1"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/specialization.h",
+          "sha256": "8071ca5c8f754342596eae48848362e0a086e334700bc182519c92ffd7984ccf"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/frontend/fetch_shader.h",
+          "sha256": "0e180d02bb42abd222e65ffe165647664a8aee61b66e6450f4179546fd79ae0c"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/renderer_vulkan/vk_compute_pipeline.h",
+          "sha256": "86550c3dfb701bde40be87c21945070d20fcf3bcc772e6ed2e74d2dc5deec058"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/renderer_vulkan/vk_pipeline_common.h",
+          "sha256": "3ae6e6b62ae01c12a9c31e32c75b83e431b14a2d03df1172ea28907f6072675f"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/renderer_vulkan/vk_graphics_pipeline.h",
+          "sha256": "743c8fa406d12aa37e96ee51e30cdb7d8d122da21e13ecf098ac7da6d6c2ad54"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/renderer_vulkan/vk_resource_pool.h",
+          "sha256": "ec5a9ed2f4f7baa6fe65dd10cc979fb76e6af5f588bf31d25a46d85c20f53e30"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/texture_cache/texture_cache.h",
+          "sha256": "4f3812115ad7e1d33064d7421f2701f2ac2b78f8b1137885f7dbd74cb42e46fa"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/texture_cache/blit_helper.h",
+          "sha256": "0d052f2f147763cdb4f944a17939bed5c42d27b4cb6eee6ea04d0d8002c2299c"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/texture_cache/image.h",
+          "sha256": "13cb484e7dd6e1c6e9c3ba2a0cc4370ae2f1e3d55607841441b1f6bb44c219b5"
+        },
+        {
+          "git_path": "renderer/base133/base/common/incremental_id.h",
+          "sha256": "e01446a9ea4b6f5b2f2b2cd5b52e32c27e1b4301ed632e30ca170a3919ce8612"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/texture_cache/image_info.h",
+          "sha256": "ae2a3a3f8d2b8f1eb891be7f480c13aae5edf420162de02a3d1a73352542e883"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/texture_cache/types.h",
+          "sha256": "34fcf9fa1811e552e9154366483eed0ebcf7b748865f87652449eea98bc7f113"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/texture_cache/image_view.h",
+          "sha256": "5c5ee17f417d603112db77cdef8ce5973147a6c1f6cce94ddf5ddf16bd34b54c"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/texture_cache/sampler.h",
+          "sha256": "ad54d94e9f7f10c60ba69fdb6cc366fb10298de0afbc7f26d9d2b611e34dadb0"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/video_core/texture_cache/tile_manager.h",
+          "sha256": "1ebcb499cfe60c3cde2157ff4cab7f98dd1911794361b4fb1123db2562bc360e"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/renderer_vulkan/vk_scheduler.h",
+          "sha256": "a90723b0dcc1866452adc4e0851b151f4c80810e9591b305ea34b4d39fb5de9b"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/renderer_vulkan/vk_master_semaphore.h",
+          "sha256": "fd6bc9445b938050205768f27830a1903dc89fc78e31aa5cb6cfddd02464ae1d"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/renderer_vulkan/vk_swapchain.h",
+          "sha256": "cabb0538a9c618daa3b9317976cd5b88f1a657514d0b3b5e3c21f775a35b7980"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/commands116.h",
+          "sha256": "f8f36c88b4e26c22bc907fe23b8a8a770844c734c91066260b0999201d7e06e8"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/t8_fps_hud.h",
+          "sha256": "d27e4e49b95560385e34285ed1df0352db727f7d7d53e6ed2547fd695af5a710"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/t961_progress.h",
+          "sha256": "6b83e2790e3c4e9592ffda3189a08abb10a7ba73df544f4885845738b4e35f31"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/t791_prepare.h",
+          "sha256": "311d94b56b848be40a14be6a8489aa3321cd09db59db1f14c17cf038e27dd96e"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/t488_present_slots.h",
+          "sha256": "3693e0a6631eaab30905f837d3f2ba6ded532573f2f0d2c406c90048a963131f"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/t8_invalidation_queue.h",
+          "sha256": "b710eb8eb45195acd459846a501f8040038e4b69ee57d869f984525573b908f8"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/t487_gpu_passes.h",
+          "sha256": "9ce2b92a66e0931fe07719928094cee27eb3652d77db19c91213cf5131c99b30"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/t8_shutdown_guard.h",
+          "sha256": "a1ce8696cafb6b0789a98a47b32c76c50e62a48e711f7a49e6b6978153a6b4bd"
+        },
+        {
+          "git_path": "renderer/base133/base/t8_overlay_bridge.inc",
+          "sha256": "fb605c9d20abe936df1212f8724bef7811c1227b733639db06b5958da08fc00f"
+        },
+        {
+          "git_path": "renderer/base133/base/t662_eos.h",
+          "sha256": "bf6488d7acb210f25f3eeeb974de9fbdb6dffd48f7ccc10b6d1e7348d6d516cd"
+        },
+        {
+          "git_path": "renderer/base133/base/t577_progress.h",
+          "sha256": "74213cc68fe988399a220fd324e3df3c77671c33dba0b49b5c26475c42d3356f"
+        }
+      ]
+    },
+    {
+      "object": {
+        "member": "src__video_core__buffer_cache__buffer_cache.cpp.o",
+        "path": "/mnt/v/masseffect/me1-sw2/out/t2161-f2/src__video_core__buffer_cache__buffer_cache.cpp.o",
+        "sha256": "330bea0cb38c97bf72e7acaa17678e56e256a311d8166011c3311089c841857b",
+        "receipt": "/mnt/v/masseffect/me1-sw2/out/t2161-f2/src__video_core__buffer_cache__buffer_cache.cpp.o.receipt.json",
+        "receipt_sha256": "e0ba378b4ac308f9b4b55ad757694f23ff774b32ecc6df952b2222e5c7206e8e",
+        "source": "/mnt/v/masseffect/me1-sw2/out/t2161-f2/source/renderer/base133/layers/01/buffer_cache.cpp",
+        "source_sha256": "7d7ca6160055c84826c711ab6993e149cb7acf8cf153169c04ef957bcbbfdda7"
+      },
+      "integrated_inputs": [
+        {
+          "git_path": "renderer/base133/layers/01/buffer_cache.cpp",
+          "sha256": "7d7ca6160055c84826c711ab6993e149cb7acf8cf153169c04ef957bcbbfdda7"
+        },
+        {
+          "git_path": "renderer/base133/layers/02/t8_guest_memory.h",
+          "sha256": "a872a75b814d3313946e7f52de0e4c885a4375cf248635e3e9a5c319c879541b"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/blackbox116.h",
+          "sha256": "4b173bd81690f4e520d30025b57a7f32e22aa8fc5f3a1bb9eedd871f86e79a74"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/va1354.h",
+          "sha256": "c72c8d061d6efc275ec9c96f739d5c67c9e5d985cfd9534f638687c3be2d3967"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/sparse1357.h",
+          "sha256": "f12d0d04b24d02e8769bedd0d98893427c41c6082d9ee0dd9b3e12b55bc74f48"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/journal115.h",
+          "sha256": "4c1d15292eedc77212f4ad53a48d1f5992586851754bc65c65477760061d0d3d"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/candidate115.h",
+          "sha256": "d1abc01a7b0df4cc6ff90200ebdef38aba86817061199ffee239ee506f973d0e"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/lift_session.h",
+          "sha256": "9cd4de4699b41c0795dd0fffd56ae819701a0d03eb86718390be0bb713307ef1"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/t1285_snapshot.h",
+          "sha256": "0240ff5c82b6fee584f5091a548b4711bacba1978fe059f0cbb218a2aa891b52"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/t8_diag_switches.h",
+          "sha256": "65b390eaf0c10193cd1d0fc3c52ab30355aa0d96edbd5c0e00b00ad0a0968914"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/amdgpu/liverpool.h",
+          "sha256": "d579167291559e29fbd6aba39eeac487387e997f9928a5a323b3772aae61ec12"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/t8_dirty_scanner.h",
+          "sha256": "419089a39b55ec13b213c9bfa9d14efe3685dcadaccccdc1090231cd7ccb652a"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/t400_metrics.h",
+          "sha256": "23e442f08524811a329d3203a7d348c7bcfe1a2a9f21132e701a8014366f9325"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/t8_frame_profile.h",
+          "sha256": "66d7d9e86535a2367e3e3afd74cd1dfa7b10a557c59939576edec55af02d2c77"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/lift_vc_profile.h",
+          "sha256": "9d7d1d15083946b1bf2a4709bae591292e92fcca6a59a17184ff899eb25e28a7"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/lift_2c0.h",
+          "sha256": "b6d49caa2779753b4ebd0786f3aef5bd4d185b2aa484008c32bad2ea4fb1b890"
+        },
+        {
+          "git_path": "renderer/base133/layers/03/video_core/buffer_cache/buffer.h",
+          "sha256": "a8872a127688f5d40866dd12973d35be02e0e045394ca40ea1f3c249cbefcb91"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/texture_cache/texture_cache.h",
+          "sha256": "4f3812115ad7e1d33064d7421f2701f2ac2b78f8b1137885f7dbd74cb42e46fa"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/video_core/texture_cache/tile_manager.h",
+          "sha256": "1ebcb499cfe60c3cde2157ff4cab7f98dd1911794361b4fb1123db2562bc360e"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/t196_buffer_diag.h",
+          "sha256": "b955bdcf85183c1cefa9c040b5c6e2b45f242c7d9374054dcd5b607dbf474076"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/t209_growth.h",
+          "sha256": "12dc27af108d6890af08bf9f199c88907991226cd97995bf18cfee13e38c1407"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/t249_oom_retry.h",
+          "sha256": "3f523fa96416ecb9d5855993311678a89700b3de34109e7a3b952485b595a27a"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/t198_prealloc_drain.h",
+          "sha256": "4623334cc3d613f92e78e5b91743993acd1e31db09c8c3338f2d354c355f124f"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/t514_budget.h",
+          "sha256": "36223d651c0f4545e32301e06772b5838ef753c5c4951e8c6fc45437b5aaf756"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/t514_budget_snapshot.h",
+          "sha256": "47b9454b886dc6d6a278ab05e571a8936b4a75e2e247cc26fe6a42e735c60a6e"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/t272_stage_diag.h",
+          "sha256": "fb1853db5b32f2d86f04b8486a08f6f995114c2a19931d1de084e14db495b760"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/t292_budget.h",
+          "sha256": "2bbe212aa8ba78f3a16764ae1c975305cae9da1bdf1dffd1e1c2e40cbc2a63de"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/t31_metrics.h",
+          "sha256": "32a2f140d2bc1800c13a8294e747e6bc7257d9811afc7d63338d133fe2d0dc35"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/t32_drain.h",
+          "sha256": "eb79862ddc6ff93f6f82bf43665660170b0a926eab24a97740a2ef2b9c8ab642"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/t351_host_import.h",
+          "sha256": "c4e7ec243afe7a6b7ae4cb99d83931e70c87b400c50cf68155131cae72fda6bd"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/t351_host_import_plan.h",
+          "sha256": "e1378a957f7485076b6cf0c8765343885a05dcb4eadfce4684968ac6d229de00"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/t376_metrics.h",
+          "sha256": "46c7b7697e37a3ab553077844014ce51fab0bdfed890d29a23fa2ab318b66f0a"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/ouncevk_channel_tap.h",
+          "sha256": "5188d6e9cc149a27a9cf696b60b72cb94b95604f141906f1d578a48bcc8e8fca"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/commands116.h",
+          "sha256": "f8f36c88b4e26c22bc907fe23b8a8a770844c734c91066260b0999201d7e06e8"
+        }
+      ]
+    },
+    {
+      "object": {
+        "member": "src__video_core__amdgpu__liverpool.cpp.o",
+        "path": "/mnt/v/masseffect/me1-sw2/out/t2161-f2/src__video_core__amdgpu__liverpool.cpp.o",
+        "sha256": "88a755df0b42591a897d3efff5d320cf98001bf3e5a5a628656cf58829987be5",
+        "receipt": "/mnt/v/masseffect/me1-sw2/out/t2161-f2/src__video_core__amdgpu__liverpool.cpp.o.receipt.json",
+        "receipt_sha256": "172210950d03ae5ba3fc68f6932c7335adbe490263cb19f3602e6ac878558975",
+        "source": "/mnt/v/masseffect/me1-sw2/out/t2161-f2/source/renderer/base133/layers/09/liverpool.cpp",
+        "source_sha256": "a356fbb97fb16f5926adb4f29df77f124b0f02658d4019421e38a54b042c5dbb"
+      },
+      "integrated_inputs": [
+        {
+          "git_path": "renderer/base133/layers/09/liverpool.cpp",
+          "sha256": "a356fbb97fb16f5926adb4f29df77f124b0f02658d4019421e38a54b042c5dbb"
+        },
+        {
+          "git_path": "renderer/base133/layers/09/candidate115.h",
+          "sha256": "d1abc01a7b0df4cc6ff90200ebdef38aba86817061199ffee239ee506f973d0e"
+        },
+        {
+          "git_path": "renderer/base133/layers/09/journal115.h",
+          "sha256": "4c1d15292eedc77212f4ad53a48d1f5992586851754bc65c65477760061d0d3d"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/amdgpu/liverpool.h",
+          "sha256": "d579167291559e29fbd6aba39eeac487387e997f9928a5a323b3772aae61ec12"
+        },
+        {
+          "git_path": "renderer/base133/layers/09/video_core/buffer_cache/buffer.h",
+          "sha256": "a8872a127688f5d40866dd12973d35be02e0e045394ca40ea1f3c249cbefcb91"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/texture_cache/texture_cache.h",
+          "sha256": "4f3812115ad7e1d33064d7421f2701f2ac2b78f8b1137885f7dbd74cb42e46fa"
+        }
+      ]
+    },
+    {
+      "object": {
+        "member": "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+        "path": "/mnt/v/masseffect/me1-sw2/out/t2161-f2/src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+        "sha256": "454557eb70ce544de00a489b4285b8739ff4f631c6215e203987612d1ed42a9e",
+        "receipt": "/mnt/v/masseffect/me1-sw2/out/t2161-f2/src__video_core__renderer_vulkan__vk_rasterizer.cpp.o.receipt.json",
+        "receipt_sha256": "f2aa538dd44e8246f3a3f3663584d52094324bb3b07bfe4f062de57e969e2d97",
+        "source": "/mnt/v/masseffect/me1-sw2/out/t2161-f2/source/renderer/base133/layers/01/vk_rasterizer.cpp",
+        "source_sha256": "6e23a6e518f19d516ccfaa25b604db266d56422018d09f506e6602917e90b1f5"
+      },
+      "integrated_inputs": [
+        {
+          "git_path": "renderer/base133/layers/01/vk_rasterizer.cpp",
+          "sha256": "6e23a6e518f19d516ccfaa25b604db266d56422018d09f506e6602917e90b1f5"
+        },
+        {
+          "git_path": "renderer/base133/layers/02/t8_guest_memory.h",
+          "sha256": "a872a75b814d3313946e7f52de0e4c885a4375cf248635e3e9a5c319c879541b"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/renderer_vulkan/renderer_object_diagnostics.h",
+          "sha256": "b3e0d5ecbcff95d8d15e9f382453c33a94898f92ef6986de323f500e8bd57bcb"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/candidate115.h",
+          "sha256": "d1abc01a7b0df4cc6ff90200ebdef38aba86817061199ffee239ee506f973d0e"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/journal115.h",
+          "sha256": "4c1d15292eedc77212f4ad53a48d1f5992586851754bc65c65477760061d0d3d"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/lift_session.h",
+          "sha256": "9cd4de4699b41c0795dd0fffd56ae819701a0d03eb86718390be0bb713307ef1"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/t1285_snapshot.h",
+          "sha256": "0240ff5c82b6fee584f5091a548b4711bacba1978fe059f0cbb218a2aa891b52"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/t633_resolution_measure.h",
+          "sha256": "5de61450f1d81472f8f7a0c2b1d1908c3ed6f07b354352eff4faaea6972725d8"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/t8_frame_profile.h",
+          "sha256": "66d7d9e86535a2367e3e3afd74cd1dfa7b10a557c59939576edec55af02d2c77"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/lift_vc_profile.h",
+          "sha256": "9d7d1d15083946b1bf2a4709bae591292e92fcca6a59a17184ff899eb25e28a7"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/lift_2c0.h",
+          "sha256": "b6d49caa2779753b4ebd0786f3aef5bd4d185b2aa484008c32bad2ea4fb1b890"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/barrier115.h",
+          "sha256": "b3fc8086d88e9c855c05c21e2cdb4728f82f87b29f67ce8743d47246d586726c"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/renderer_vulkan/vk_common.h",
+          "sha256": "dde74266de65a08a04e7a96cab37c965afcfd5055420ec74b8a44ac1fb7b938d"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/capture116.h",
+          "sha256": "a37d1282eea4b083280694bda9348af166753c18c1c54d5a2147a33d02bd5ae2"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/blackbox116.h",
+          "sha256": "4b173bd81690f4e520d30025b57a7f32e22aa8fc5f3a1bb9eedd871f86e79a74"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/va1354.h",
+          "sha256": "c72c8d061d6efc275ec9c96f739d5c67c9e5d985cfd9534f638687c3be2d3967"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/sparse1357.h",
+          "sha256": "f12d0d04b24d02e8769bedd0d98893427c41c6082d9ee0dd9b3e12b55bc74f48"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/commands116.h",
+          "sha256": "f8f36c88b4e26c22bc907fe23b8a8a770844c734c91066260b0999201d7e06e8"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/t8_diag_switches.h",
+          "sha256": "65b390eaf0c10193cd1d0fc3c52ab30355aa0d96edbd5c0e00b00ad0a0968914"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/t487_gpu_passes.h",
+          "sha256": "9ce2b92a66e0931fe07719928094cee27eb3652d77db19c91213cf5131c99b30"
+        },
+        {
+          "git_path": "renderer/base133/base/common/debug.h",
+          "sha256": "74ce8daf286f5e5cc55bffccc6f51ca3a8f3ea2c8db958867560395c3db1623c"
+        },
+        {
+          "git_path": "renderer/base133/base/core/debug_state.h",
+          "sha256": "74fa2711d06db3eb60ba90a9ae9fa5d6595d512a0a1110ae3d5fa5f31a70887b"
+        },
+        {
+          "git_path": "renderer/base133/base/core/emulator_settings.h",
+          "sha256": "bf10f9f688541227be4bf71662136159dddfee91e0cec18fc2bc26091e8c628f"
+        },
+        {
+          "git_path": "renderer/base133/base/core/memory.h",
+          "sha256": "fca5e8fb24cfc5c4523c98cb65a59bf34e84d887085334f4b2ee0ce6a117aee0"
+        },
+        {
+          "git_path": "renderer/base133/base/common/types.h",
+          "sha256": "d3f683316c81841456578d5faa3796ffda157c693dba7b558e18220a3b12a4bc"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/runtime_info.h",
+          "sha256": "7bd26b9aa2a156ddad428887b6695d5867dd95202477047758b1d7139bd62078"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/frontend/tessellation.h",
+          "sha256": "d4fbfb3646db5dea3d29f4788c310aaac64df996bae78395d70380991133caa1"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/amdgpu/pixel_format.h",
+          "sha256": "3a0947318c2a1cad23dc39a5499691ea2af869b00ecbe4d097e45d4c33ce1cba"
+        },
+        {
+          "git_path": "renderer/base133/base/common/assert.h",
+          "sha256": "5c2572bc096333d47dbee49cf8fe42a29d0bf791e4e48414d5500713fbdc3b81"
+        },
+        {
+          "git_path": "renderer/base133/base/common/logging/log.h",
+          "sha256": "50e42407d4a39a7b176f98155aba462ad01e48eb0a68bb9921c19782506b28c8"
+        },
+        {
+          "git_path": "renderer/base133/base/common/logging/classes.h",
+          "sha256": "546aa094541d2285c6c3d6531013a7cff535a8e7f462caf080c1258443142dbc"
+        },
+        {
+          "git_path": "renderer/base133/base/common/path_util.h",
+          "sha256": "9495652b0f967b7d9ca5a7c96d91972ef858079c793fd7d74012d20a6a05e538"
+        },
+        {
+          "git_path": "renderer/base133/base/common/thread.h",
+          "sha256": "7679d4d3d21ef2eaafc55677d3af1148d9320ab86ec7e68596f10f328e45c29b"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/amdgpu/regs_shader.h",
+          "sha256": "cb32f40e438895b7887d425f7623494e4159236dd463d6f32fe9242817127195"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/params.h",
+          "sha256": "982872912f6539af751946cb239639702bf0628433fabf1c46e531f64ca12147"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/amdgpu/regs_vertex.h",
+          "sha256": "85f13f9c4920f339093bf27feb2bcde88160fd25e0db24d3ba25f4d4d7687791"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/amdgpu/liverpool.h",
+          "sha256": "d579167291559e29fbd6aba39eeac487387e997f9928a5a323b3772aae61ec12"
+        },
+        {
+          "git_path": "renderer/base133/base/common/slot_vector.h",
+          "sha256": "42f48c2061a1be895173b742876a2bdcf1a40a86c00a329e48079dc7f60a3553"
+        },
+        {
+          "git_path": "renderer/base133/base/common/unique_function.h",
+          "sha256": "09ced869d94edf9d87309570c9934c789e3c600072251cb443993eced6f8486c"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/amdgpu/cb_db_extent.h",
+          "sha256": "74f2c0a89918d2748b0fe6a883ef681ac8d609a62b184d64c8ccca599dc019d6"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/amdgpu/regs.h",
+          "sha256": "6f134765303521fe9a1c8dbf5629d9bdd79e2ae976643e58a5da00347fd77e21"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/amdgpu/regs_color.h",
+          "sha256": "70b2e26e8af48eabc01061b34272aa7ef20338c11d4143f1823c31c269162c0f"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/amdgpu/tiling.h",
+          "sha256": "2785d81f9ea5dcb83dc70c3c895b3ae644ebf3cdd0fbab7536bb54b9ca277d07"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/amdgpu/regs_depth.h",
+          "sha256": "1fb24d6c4e6187c649913580e8c6e55bdeb6920a32ff154d669b4783f4fcf4cc"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/amdgpu/regs_primitive.h",
+          "sha256": "41dbb300ada85890e69c9b4a2a4dafbc499e7a409ee72af644effa64774abef7"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/amdgpu/regs_texture.h",
+          "sha256": "d39c297e9bd48cce113a4045cd48228dd455599af4734c66c7cfd8994cedcb90"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/renderer_vulkan/liverpool_to_vk.h",
+          "sha256": "962d2291c227bc0dc0f77f83c367d5183f3748b62eff72e2dc4236e0d37e4275"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/amdgpu/resource.h",
+          "sha256": "d07b5daf3efe0ddc5b7694a9bc8bb5a2a296b947ad677492bf5a07592b2207a0"
+        },
+        {
+          "git_path": "renderer/base133/base/common/alignment.h",
+          "sha256": "f5822c8e3df7f6a7ca987b31141083a6ae6a4c0c8e9d813bd80d0678ff38f318"
+        },
+        {
+          "git_path": "renderer/base133/base/common/bit_field.h",
+          "sha256": "71661c7f40a8439733a42b8a6a1621afb537c7f50e658a5dd1033e71ea35308b"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/renderer_vulkan/vk_instance.h",
+          "sha256": "cd2de3122387db5acec8db6bccc4abef7060b5800d2b273a4dc87d3b64a77b2b"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/renderer_vulkan/vk_platform.h",
+          "sha256": "806c0c6fe051560b2fae77de7a8f75f3dc81caf878c416856f09ed09ce325fd5"
+        },
+        {
+          "git_path": "renderer/base133/base/common/string_literal.h",
+          "sha256": "cdfd5035a3f18f7fe4d2e9b9783d1a3fa6bac30e96ec3c27eb62d389df94d62a"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/renderer_vulkan/vk_rasterizer.h",
+          "sha256": "f141baab91bdf773eab1a8b9c6e0be6f99cd183071abdc01c07fdebb6849fe08"
+        },
+        {
+          "git_path": "renderer/base133/base/common/recursive_lock.h",
+          "sha256": "775fa8527491228f02a03274375ad27d5207e496682701aea130d2ec9486576c"
+        },
+        {
+          "git_path": "renderer/base133/base/common/shared_first_mutex.h",
+          "sha256": "475bb548174622949f59b1b9a3af334e44261799b49e718d8b51a00e48190be0"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/t8_dirty_scanner.h",
+          "sha256": "419089a39b55ec13b213c9bfa9d14efe3685dcadaccccdc1090231cd7ccb652a"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/t400_metrics.h",
+          "sha256": "23e442f08524811a329d3203a7d348c7bcfe1a2a9f21132e701a8014366f9325"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/buffer_cache/range_set.h",
+          "sha256": "d5b3f83a6cf4e33004559dce036253b17d1b65b9a1c06de79d2a8d915be46bcf"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/buffer_cache/buffer_cache.h",
+          "sha256": "a7cb690f945dbc4dbcdb135314abab64cea5b6d4b4aa4f39baff6143929e753d"
+        },
+        {
+          "git_path": "renderer/base133/base/common/lru_cache.h",
+          "sha256": "487e9f8f4c6708e346f2393023382ddb19d75219b87fdd56c9c9170b33e19a57"
+        },
+        {
+          "git_path": "renderer/base133/layers/03/video_core/buffer_cache/buffer.h",
+          "sha256": "a8872a127688f5d40866dd12973d35be02e0e045394ca40ea1f3c249cbefcb91"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/buffer_cache/fault_manager.h",
+          "sha256": "d361ff4c7854d895e100253126df5bdc39fe21829276a2736890ec80dd5b43a1"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/multi_level_page_table.h",
+          "sha256": "54d15ad28a181df0f309c8cfb2e724d0ebcd82cee8b5cc2fac1d3f92fd28dc48"
+        },
+        {
+          "git_path": "renderer/base133/base/common/object_pool.h",
+          "sha256": "6455ad53fc22b1fbaa9091df0af1374739c65388c40be69348331a6cc75b0734"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/page_manager.h",
+          "sha256": "74647985c0a4e7ae93ad0bafb179e42d0a2dddd2cb4f5ec592e39f85d76dd04d"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/buffer_cache/region_definitions.h",
+          "sha256": "6284afa858aa13702ee54c818cc52eaf79aed1f7246fb117c5e2e300c6233266"
+        },
+        {
+          "git_path": "renderer/base133/base/common/bit_array.h",
+          "sha256": "cc5a488045758339d05a6e6496cca9ec7e2b3261cf2afa613c2b9e8da67245ca"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/renderer_vulkan/vk_pipeline_cache.h",
+          "sha256": "3a880451417f1b18ef6f006e0e41c62cd16972d493458d4e47fe63ae5f74e8cc"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/profile.h",
+          "sha256": "0e9ea41285c2f9e289494acc65f737cb5ca6f9eeaef89bddd6bc611aaa10eafe"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/recompiler.h",
+          "sha256": "c0c06ba83078ee6f59cffb248a5981c2f13a266406209e87f2d5fc6a525588b8"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/ir/basic_block.h",
+          "sha256": "f6b00170f42a540fd97b34b6e0c97bfcf0c9683c24763fecd4cfa72dff242823"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/ir/reg.h",
+          "sha256": "320e8b10dfa8239957823d4f1b7ba47dcf162cc1bb3c038d0c13c82433bf20e3"
+        },
+        {
+          "git_path": "renderer/base133/base/common/enum.h",
+          "sha256": "2e2c6a568e49c02769b9ad55dde408000458cc8f3fddbc9910d5efb4404f61d2"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/ir/type.h",
+          "sha256": "f52374528e7ab9d5eff5f503b162583b65796a0b7d4812b1835dfc59120d5fa6"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/ir/value.h",
+          "sha256": "56103cfec513eb2bb20e573c0407c78ab05e6e72545cce1b659e4cf66d201d3d"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/ir/attribute.h",
+          "sha256": "1f16190f3b183c979b23febab558cbeaeea3cc0ebfb7288f1aea5713867a312e"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/ir/opcodes.h",
+          "sha256": "8719158933e4cb9a086de0c89ade863dc08f76936ebb0eed35b4200f6251751a"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/ir/opcodes.inc",
+          "sha256": "e47a0b6b3d75872dd39f783ee893e022fa1bf199847a4b8b2ea7ffe60f00f182"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/ir/patch.h",
+          "sha256": "9d402c7603e5f95996608ac754e28e3e9d33a4e1859dedf0aad8ca1510dba0b9"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/ir/program.h",
+          "sha256": "b47298f2189d9ced3024d5d507f3bf37fd7ad9b7b01117501a548df838a031aa"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/frontend/instruction.h",
+          "sha256": "100b23f8de90de010a3ff33f1b5f10d1febe9e61f040dc1cbe91f9b28999645c"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/frontend/opcodes.h",
+          "sha256": "060f4459c1f6882dc81e5b66c568befc1fe5ccea33fc1532747ca11f87f3bb8c"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/info.h",
+          "sha256": "bf626f5a4f8412ffc9d1c574ab1fb159a1e2d9aacddc7e693cd60b22495fe71e"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/ir/passes/srt_runtime.h",
+          "sha256": "e934c9b2dc6709c8afe7185f1954b59360626069643896340a818243f77c76dd"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/ir/passes/srt.h",
+          "sha256": "9b48b3f3ebeb4f09e79e1e49f87209d07ea392fe91b744d985f340e46e002650"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/backend/bindings.h",
+          "sha256": "2edf69ff61f5fd87928080306cab8b63309997716ac772ea5355f54b3e875fe0"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/frontend/copy_shader.h",
+          "sha256": "c596809d0097e0794299619f85fb8b26556c1e585b20c770e29168e3f3b4086c"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/resource.h",
+          "sha256": "1fe6d00e5e6837faa58119964892ba12c474ac84b243e77bb8fe4cb9e02c0819"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/ir/abstract_syntax_list.h",
+          "sha256": "6543ada90b699565dd42dc853bc52de6353b4039ab26a67cfe47606b68294de1"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/specialization.h",
+          "sha256": "8071ca5c8f754342596eae48848362e0a086e334700bc182519c92ffd7984ccf"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/frontend/fetch_shader.h",
+          "sha256": "0e180d02bb42abd222e65ffe165647664a8aee61b66e6450f4179546fd79ae0c"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/renderer_vulkan/vk_compute_pipeline.h",
+          "sha256": "86550c3dfb701bde40be87c21945070d20fcf3bcc772e6ed2e74d2dc5deec058"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/renderer_vulkan/vk_pipeline_common.h",
+          "sha256": "3ae6e6b62ae01c12a9c31e32c75b83e431b14a2d03df1172ea28907f6072675f"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/renderer_vulkan/vk_graphics_pipeline.h",
+          "sha256": "743c8fa406d12aa37e96ee51e30cdb7d8d122da21e13ecf098ac7da6d6c2ad54"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/renderer_vulkan/vk_resource_pool.h",
+          "sha256": "ec5a9ed2f4f7baa6fe65dd10cc979fb76e6af5f588bf31d25a46d85c20f53e30"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/texture_cache/texture_cache.h",
+          "sha256": "4f3812115ad7e1d33064d7421f2701f2ac2b78f8b1137885f7dbd74cb42e46fa"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/texture_cache/blit_helper.h",
+          "sha256": "0d052f2f147763cdb4f944a17939bed5c42d27b4cb6eee6ea04d0d8002c2299c"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/texture_cache/image.h",
+          "sha256": "13cb484e7dd6e1c6e9c3ba2a0cc4370ae2f1e3d55607841441b1f6bb44c219b5"
+        },
+        {
+          "git_path": "renderer/base133/base/common/incremental_id.h",
+          "sha256": "e01446a9ea4b6f5b2f2b2cd5b52e32c27e1b4301ed632e30ca170a3919ce8612"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/texture_cache/image_info.h",
+          "sha256": "ae2a3a3f8d2b8f1eb891be7f480c13aae5edf420162de02a3d1a73352542e883"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/texture_cache/types.h",
+          "sha256": "34fcf9fa1811e552e9154366483eed0ebcf7b748865f87652449eea98bc7f113"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/texture_cache/image_view.h",
+          "sha256": "5c5ee17f417d603112db77cdef8ce5973147a6c1f6cce94ddf5ddf16bd34b54c"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/texture_cache/sampler.h",
+          "sha256": "ad54d94e9f7f10c60ba69fdb6cc366fb10298de0afbc7f26d9d2b611e34dadb0"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/video_core/texture_cache/tile_manager.h",
+          "sha256": "1ebcb499cfe60c3cde2157ff4cab7f98dd1911794361b4fb1123db2562bc360e"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/renderer_vulkan/vk_scheduler.h",
+          "sha256": "a90723b0dcc1866452adc4e0851b151f4c80810e9591b305ea34b4d39fb5de9b"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/renderer_vulkan/vk_master_semaphore.h",
+          "sha256": "fd6bc9445b938050205768f27830a1903dc89fc78e31aa5cb6cfddd02464ae1d"
+        }
+      ]
+    },
+    {
+      "object": {
+        "member": "src__video_core__renderer_vulkan__vk_shader_hle.cpp.o",
+        "path": "/mnt/v/masseffect/me1-sw2/out/t2161-f2/src__video_core__renderer_vulkan__vk_shader_hle.cpp.o",
+        "sha256": "7963bf966b15c680f65dae2d80d05ced8f12874e8790d69ddc83382f713e3ae4",
+        "receipt": "/mnt/v/masseffect/me1-sw2/out/t2161-f2/src__video_core__renderer_vulkan__vk_shader_hle.cpp.o.receipt.json",
+        "receipt_sha256": "5334ed9b78a406c1128e8a348b1bedb004f56494f40bd7761a2ff7f6f157aee5",
+        "source": "/mnt/v/masseffect/me1-sw2/out/t2161-f2/source/renderer/base133/layers/01/vk_shader_hle.cpp",
+        "source_sha256": "d219eaafded9fb6ae4195494d98c7729da905e340a11406d0b5d5541a1e66719"
+      },
+      "integrated_inputs": [
+        {
+          "git_path": "renderer/base133/layers/01/vk_shader_hle.cpp",
+          "sha256": "d219eaafded9fb6ae4195494d98c7729da905e340a11406d0b5d5541a1e66719"
+        },
+        {
+          "git_path": "renderer/base133/layers/02/t8_guest_memory.h",
+          "sha256": "a872a75b814d3313946e7f52de0e4c885a4375cf248635e3e9a5c319c879541b"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/info.h",
+          "sha256": "bf626f5a4f8412ffc9d1c574ab1fb159a1e2d9aacddc7e693cd60b22495fe71e"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/ir/passes/srt_runtime.h",
+          "sha256": "e934c9b2dc6709c8afe7185f1954b59360626069643896340a818243f77c76dd"
+        },
+        {
+          "git_path": "renderer/base133/base/common/assert.h",
+          "sha256": "5c2572bc096333d47dbee49cf8fe42a29d0bf791e4e48414d5500713fbdc3b81"
+        },
+        {
+          "git_path": "renderer/base133/base/common/logging/log.h",
+          "sha256": "50e42407d4a39a7b176f98155aba462ad01e48eb0a68bb9921c19782506b28c8"
+        },
+        {
+          "git_path": "renderer/base133/base/common/logging/classes.h",
+          "sha256": "546aa094541d2285c6c3d6531013a7cff535a8e7f462caf080c1258443142dbc"
+        },
+        {
+          "git_path": "renderer/base133/base/common/path_util.h",
+          "sha256": "9495652b0f967b7d9ca5a7c96d91972ef858079c793fd7d74012d20a6a05e538"
+        },
+        {
+          "git_path": "renderer/base133/base/common/thread.h",
+          "sha256": "7679d4d3d21ef2eaafc55677d3af1148d9320ab86ec7e68596f10f328e45c29b"
+        },
+        {
+          "git_path": "renderer/base133/base/common/types.h",
+          "sha256": "d3f683316c81841456578d5faa3796ffda157c693dba7b558e18220a3b12a4bc"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/ir/passes/srt.h",
+          "sha256": "9b48b3f3ebeb4f09e79e1e49f87209d07ea392fe91b744d985f340e46e002650"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/backend/bindings.h",
+          "sha256": "2edf69ff61f5fd87928080306cab8b63309997716ac772ea5355f54b3e875fe0"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/frontend/copy_shader.h",
+          "sha256": "c596809d0097e0794299619f85fb8b26556c1e585b20c770e29168e3f3b4086c"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/ir/attribute.h",
+          "sha256": "1f16190f3b183c979b23febab558cbeaeea3cc0ebfb7288f1aea5713867a312e"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/frontend/tessellation.h",
+          "sha256": "d4fbfb3646db5dea3d29f4788c310aaac64df996bae78395d70380991133caa1"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/ir/reg.h",
+          "sha256": "320e8b10dfa8239957823d4f1b7ba47dcf162cc1bb3c038d0c13c82433bf20e3"
+        },
+        {
+          "git_path": "renderer/base133/base/common/bit_field.h",
+          "sha256": "71661c7f40a8439733a42b8a6a1621afb537c7f50e658a5dd1033e71ea35308b"
+        },
+        {
+          "git_path": "renderer/base133/base/common/enum.h",
+          "sha256": "2e2c6a568e49c02769b9ad55dde408000458cc8f3fddbc9910d5efb4404f61d2"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/ir/type.h",
+          "sha256": "f52374528e7ab9d5eff5f503b162583b65796a0b7d4812b1835dfc59120d5fa6"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/amdgpu/pixel_format.h",
+          "sha256": "3a0947318c2a1cad23dc39a5499691ea2af869b00ecbe4d097e45d4c33ce1cba"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/params.h",
+          "sha256": "982872912f6539af751946cb239639702bf0628433fabf1c46e531f64ca12147"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/resource.h",
+          "sha256": "1fe6d00e5e6837faa58119964892ba12c474ac84b243e77bb8fe4cb9e02c0819"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/amdgpu/resource.h",
+          "sha256": "d07b5daf3efe0ddc5b7694a9bc8bb5a2a296b947ad677492bf5a07592b2207a0"
+        },
+        {
+          "git_path": "renderer/base133/base/common/alignment.h",
+          "sha256": "f5822c8e3df7f6a7ca987b31141083a6ae6a4c0c8e9d813bd80d0678ff38f318"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/amdgpu/tiling.h",
+          "sha256": "2785d81f9ea5dcb83dc70c3c895b3ae644ebf3cdd0fbab7536bb54b9ca277d07"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/runtime_info.h",
+          "sha256": "7bd26b9aa2a156ddad428887b6695d5867dd95202477047758b1d7139bd62078"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/amdgpu/regs_shader.h",
+          "sha256": "cb32f40e438895b7887d425f7623494e4159236dd463d6f32fe9242817127195"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/amdgpu/regs_vertex.h",
+          "sha256": "85f13f9c4920f339093bf27feb2bcde88160fd25e0db24d3ba25f4d4d7687791"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/renderer_vulkan/vk_rasterizer.h",
+          "sha256": "f141baab91bdf773eab1a8b9c6e0be6f99cd183071abdc01c07fdebb6849fe08"
+        },
+        {
+          "git_path": "renderer/base133/base/common/recursive_lock.h",
+          "sha256": "775fa8527491228f02a03274375ad27d5207e496682701aea130d2ec9486576c"
+        },
+        {
+          "git_path": "renderer/base133/base/common/shared_first_mutex.h",
+          "sha256": "475bb548174622949f59b1b9a3af334e44261799b49e718d8b51a00e48190be0"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/t8_dirty_scanner.h",
+          "sha256": "419089a39b55ec13b213c9bfa9d14efe3685dcadaccccdc1090231cd7ccb652a"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/t400_metrics.h",
+          "sha256": "23e442f08524811a329d3203a7d348c7bcfe1a2a9f21132e701a8014366f9325"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/t8_diag_switches.h",
+          "sha256": "65b390eaf0c10193cd1d0fc3c52ab30355aa0d96edbd5c0e00b00ad0a0968914"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/buffer_cache/range_set.h",
+          "sha256": "d5b3f83a6cf4e33004559dce036253b17d1b65b9a1c06de79d2a8d915be46bcf"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/t8_frame_profile.h",
+          "sha256": "66d7d9e86535a2367e3e3afd74cd1dfa7b10a557c59939576edec55af02d2c77"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/lift_vc_profile.h",
+          "sha256": "9d7d1d15083946b1bf2a4709bae591292e92fcca6a59a17184ff899eb25e28a7"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/lift_2c0.h",
+          "sha256": "b6d49caa2779753b4ebd0786f3aef5bd4d185b2aa484008c32bad2ea4fb1b890"
+        },
+        {
+          "git_path": "renderer/base133/base/core/memory.h",
+          "sha256": "fca5e8fb24cfc5c4523c98cb65a59bf34e84d887085334f4b2ee0ce6a117aee0"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/buffer_cache/buffer_cache.h",
+          "sha256": "a7cb690f945dbc4dbcdb135314abab64cea5b6d4b4aa4f39baff6143929e753d"
+        },
+        {
+          "git_path": "renderer/base133/base/common/lru_cache.h",
+          "sha256": "487e9f8f4c6708e346f2393023382ddb19d75219b87fdd56c9c9170b33e19a57"
+        },
+        {
+          "git_path": "renderer/base133/base/common/slot_vector.h",
+          "sha256": "42f48c2061a1be895173b742876a2bdcf1a40a86c00a329e48079dc7f60a3553"
+        },
+        {
+          "git_path": "renderer/base133/layers/03/video_core/buffer_cache/buffer.h",
+          "sha256": "a8872a127688f5d40866dd12973d35be02e0e045394ca40ea1f3c249cbefcb91"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/renderer_vulkan/vk_common.h",
+          "sha256": "dde74266de65a08a04e7a96cab37c965afcfd5055420ec74b8a44ac1fb7b938d"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/buffer_cache/fault_manager.h",
+          "sha256": "d361ff4c7854d895e100253126df5bdc39fe21829276a2736890ec80dd5b43a1"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/multi_level_page_table.h",
+          "sha256": "54d15ad28a181df0f309c8cfb2e724d0ebcd82cee8b5cc2fac1d3f92fd28dc48"
+        },
+        {
+          "git_path": "renderer/base133/base/common/object_pool.h",
+          "sha256": "6455ad53fc22b1fbaa9091df0af1374739c65388c40be69348331a6cc75b0734"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/page_manager.h",
+          "sha256": "74647985c0a4e7ae93ad0bafb179e42d0a2dddd2cb4f5ec592e39f85d76dd04d"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/buffer_cache/region_definitions.h",
+          "sha256": "6284afa858aa13702ee54c818cc52eaf79aed1f7246fb117c5e2e300c6233266"
+        },
+        {
+          "git_path": "renderer/base133/base/common/bit_array.h",
+          "sha256": "cc5a488045758339d05a6e6496cca9ec7e2b3261cf2afa613c2b9e8da67245ca"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/renderer_vulkan/vk_pipeline_cache.h",
+          "sha256": "3a880451417f1b18ef6f006e0e41c62cd16972d493458d4e47fe63ae5f74e8cc"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/profile.h",
+          "sha256": "0e9ea41285c2f9e289494acc65f737cb5ca6f9eeaef89bddd6bc611aaa10eafe"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/recompiler.h",
+          "sha256": "c0c06ba83078ee6f59cffb248a5981c2f13a266406209e87f2d5fc6a525588b8"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/ir/basic_block.h",
+          "sha256": "f6b00170f42a540fd97b34b6e0c97bfcf0c9683c24763fecd4cfa72dff242823"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/ir/value.h",
+          "sha256": "56103cfec513eb2bb20e573c0407c78ab05e6e72545cce1b659e4cf66d201d3d"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/ir/opcodes.h",
+          "sha256": "8719158933e4cb9a086de0c89ade863dc08f76936ebb0eed35b4200f6251751a"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/ir/opcodes.inc",
+          "sha256": "e47a0b6b3d75872dd39f783ee893e022fa1bf199847a4b8b2ea7ffe60f00f182"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/ir/patch.h",
+          "sha256": "9d402c7603e5f95996608ac754e28e3e9d33a4e1859dedf0aad8ca1510dba0b9"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/ir/program.h",
+          "sha256": "b47298f2189d9ced3024d5d507f3bf37fd7ad9b7b01117501a548df838a031aa"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/frontend/instruction.h",
+          "sha256": "100b23f8de90de010a3ff33f1b5f10d1febe9e61f040dc1cbe91f9b28999645c"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/frontend/opcodes.h",
+          "sha256": "060f4459c1f6882dc81e5b66c568befc1fe5ccea33fc1532747ca11f87f3bb8c"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/ir/abstract_syntax_list.h",
+          "sha256": "6543ada90b699565dd42dc853bc52de6353b4039ab26a67cfe47606b68294de1"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/specialization.h",
+          "sha256": "8071ca5c8f754342596eae48848362e0a086e334700bc182519c92ffd7984ccf"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/frontend/fetch_shader.h",
+          "sha256": "0e180d02bb42abd222e65ffe165647664a8aee61b66e6450f4179546fd79ae0c"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/renderer_vulkan/vk_compute_pipeline.h",
+          "sha256": "86550c3dfb701bde40be87c21945070d20fcf3bcc772e6ed2e74d2dc5deec058"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/renderer_vulkan/vk_pipeline_common.h",
+          "sha256": "3ae6e6b62ae01c12a9c31e32c75b83e431b14a2d03df1172ea28907f6072675f"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/renderer_vulkan/vk_graphics_pipeline.h",
+          "sha256": "743c8fa406d12aa37e96ee51e30cdb7d8d122da21e13ecf098ac7da6d6c2ad54"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/amdgpu/regs_color.h",
+          "sha256": "70b2e26e8af48eabc01061b34272aa7ef20338c11d4143f1823c31c269162c0f"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/amdgpu/regs_depth.h",
+          "sha256": "1fb24d6c4e6187c649913580e8c6e55bdeb6920a32ff154d669b4783f4fcf4cc"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/amdgpu/regs_primitive.h",
+          "sha256": "41dbb300ada85890e69c9b4a2a4dafbc499e7a409ee72af644effa64774abef7"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/renderer_vulkan/vk_resource_pool.h",
+          "sha256": "ec5a9ed2f4f7baa6fe65dd10cc979fb76e6af5f588bf31d25a46d85c20f53e30"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/texture_cache/texture_cache.h",
+          "sha256": "4f3812115ad7e1d33064d7421f2701f2ac2b78f8b1137885f7dbd74cb42e46fa"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/texture_cache/blit_helper.h",
+          "sha256": "0d052f2f147763cdb4f944a17939bed5c42d27b4cb6eee6ea04d0d8002c2299c"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/texture_cache/image.h",
+          "sha256": "13cb484e7dd6e1c6e9c3ba2a0cc4370ae2f1e3d55607841441b1f6bb44c219b5"
+        },
+        {
+          "git_path": "renderer/base133/base/common/incremental_id.h",
+          "sha256": "e01446a9ea4b6f5b2f2b2cd5b52e32c27e1b4301ed632e30ca170a3919ce8612"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/texture_cache/image_info.h",
+          "sha256": "ae2a3a3f8d2b8f1eb891be7f480c13aae5edf420162de02a3d1a73352542e883"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/amdgpu/cb_db_extent.h",
+          "sha256": "74f2c0a89918d2748b0fe6a883ef681ac8d609a62b184d64c8ccca599dc019d6"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/texture_cache/types.h",
+          "sha256": "34fcf9fa1811e552e9154366483eed0ebcf7b748865f87652449eea98bc7f113"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/texture_cache/image_view.h",
+          "sha256": "5c5ee17f417d603112db77cdef8ce5973147a6c1f6cce94ddf5ddf16bd34b54c"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/texture_cache/sampler.h",
+          "sha256": "ad54d94e9f7f10c60ba69fdb6cc366fb10298de0afbc7f26d9d2b611e34dadb0"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/amdgpu/regs_texture.h",
+          "sha256": "d39c297e9bd48cce113a4045cd48228dd455599af4734c66c7cfd8994cedcb90"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/video_core/texture_cache/tile_manager.h",
+          "sha256": "1ebcb499cfe60c3cde2157ff4cab7f98dd1911794361b4fb1123db2562bc360e"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/renderer_vulkan/vk_scheduler.h",
+          "sha256": "a90723b0dcc1866452adc4e0851b151f4c80810e9591b305ea34b4d39fb5de9b"
+        },
+        {
+          "git_path": "renderer/base133/base/common/unique_function.h",
+          "sha256": "09ced869d94edf9d87309570c9934c789e3c600072251cb443993eced6f8486c"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/renderer_vulkan/vk_master_semaphore.h",
+          "sha256": "fd6bc9445b938050205768f27830a1903dc89fc78e31aa5cb6cfddd02464ae1d"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/commands116.h",
+          "sha256": "f8f36c88b4e26c22bc907fe23b8a8a770844c734c91066260b0999201d7e06e8"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/blackbox116.h",
+          "sha256": "4b173bd81690f4e520d30025b57a7f32e22aa8fc5f3a1bb9eedd871f86e79a74"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/va1354.h",
+          "sha256": "c72c8d061d6efc275ec9c96f739d5c67c9e5d985cfd9534f638687c3be2d3967"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/sparse1357.h",
+          "sha256": "f12d0d04b24d02e8769bedd0d98893427c41c6082d9ee0dd9b3e12b55bc74f48"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/journal115.h",
+          "sha256": "4c1d15292eedc77212f4ad53a48d1f5992586851754bc65c65477760061d0d3d"
+        }
+      ]
+    },
+    {
+      "object": {
+        "member": "src__video_core__texture_cache__texture_cache.cpp.o",
+        "path": "/mnt/v/masseffect/me1-sw2/out/t2161-f2/src__video_core__texture_cache__texture_cache.cpp.o",
+        "sha256": "81a975e5e3256b9b1f28c20eab4ba5e8216254f78279d852fac180d39b743bce",
+        "receipt": "/mnt/v/masseffect/me1-sw2/out/t2161-f2/src__video_core__texture_cache__texture_cache.cpp.o.receipt.json",
+        "receipt_sha256": "0f7566dbd637b7a19d95299c833b2fe03685c6b5c8486f7ebfc0ab371a2eebde",
+        "source": "/mnt/v/masseffect/me1-sw2/out/t2161-f2/source/renderer/base133/layers/01/texture_cache.cpp",
+        "source_sha256": "5f07e9be1020319b8d1a330d4f0f16f49a31486c9920c3e9c20165970bd68463"
+      },
+      "integrated_inputs": [
+        {
+          "git_path": "renderer/base133/layers/01/texture_cache.cpp",
+          "sha256": "5f07e9be1020319b8d1a330d4f0f16f49a31486c9920c3e9c20165970bd68463"
+        },
+        {
+          "git_path": "renderer/base133/layers/02/t8_guest_memory.h",
+          "sha256": "a872a75b814d3313946e7f52de0e4c885a4375cf248635e3e9a5c319c879541b"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/gc1403.h",
+          "sha256": "dd2bdc402bbe4c71d7082f3310b633e12fa0fdbb1df4fc7a84100bda50ec43b1"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/t514_budget_snapshot.h",
+          "sha256": "47b9454b886dc6d6a278ab05e571a8936b4a75e2e247cc26fe6a42e735c60a6e"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/blackbox116.h",
+          "sha256": "4b173bd81690f4e520d30025b57a7f32e22aa8fc5f3a1bb9eedd871f86e79a74"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/va1354.h",
+          "sha256": "c72c8d061d6efc275ec9c96f739d5c67c9e5d985cfd9534f638687c3be2d3967"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/sparse1357.h",
+          "sha256": "f12d0d04b24d02e8769bedd0d98893427c41c6082d9ee0dd9b3e12b55bc74f48"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/journal115.h",
+          "sha256": "4c1d15292eedc77212f4ad53a48d1f5992586851754bc65c65477760061d0d3d"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/candidate115.h",
+          "sha256": "d1abc01a7b0df4cc6ff90200ebdef38aba86817061199ffee239ee506f973d0e"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/lift_session.h",
+          "sha256": "9cd4de4699b41c0795dd0fffd56ae819701a0d03eb86718390be0bb713307ef1"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/t487_gpu_passes.h",
+          "sha256": "9ce2b92a66e0931fe07719928094cee27eb3652d77db19c91213cf5131c99b30"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/t8_diag_switches.h",
+          "sha256": "65b390eaf0c10193cd1d0fc3c52ab30355aa0d96edbd5c0e00b00ad0a0968914"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/t8_frame_profile.h",
+          "sha256": "66d7d9e86535a2367e3e3afd74cd1dfa7b10a557c59939576edec55af02d2c77"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/lift_vc_profile.h",
+          "sha256": "9d7d1d15083946b1bf2a4709bae591292e92fcca6a59a17184ff899eb25e28a7"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/lift_2c0.h",
+          "sha256": "b6d49caa2779753b4ebd0786f3aef5bd4d185b2aa484008c32bad2ea4fb1b890"
+        },
+        {
+          "git_path": "renderer/base133/base/common/assert.h",
+          "sha256": "5c2572bc096333d47dbee49cf8fe42a29d0bf791e4e48414d5500713fbdc3b81"
+        },
+        {
+          "git_path": "renderer/base133/base/common/logging/log.h",
+          "sha256": "50e42407d4a39a7b176f98155aba462ad01e48eb0a68bb9921c19782506b28c8"
+        },
+        {
+          "git_path": "renderer/base133/base/common/logging/classes.h",
+          "sha256": "546aa094541d2285c6c3d6531013a7cff535a8e7f462caf080c1258443142dbc"
+        },
+        {
+          "git_path": "renderer/base133/base/common/path_util.h",
+          "sha256": "9495652b0f967b7d9ca5a7c96d91972ef858079c793fd7d74012d20a6a05e538"
+        },
+        {
+          "git_path": "renderer/base133/base/common/thread.h",
+          "sha256": "7679d4d3d21ef2eaafc55677d3af1148d9320ab86ec7e68596f10f328e45c29b"
+        },
+        {
+          "git_path": "renderer/base133/base/common/types.h",
+          "sha256": "d3f683316c81841456578d5faa3796ffda157c693dba7b558e18220a3b12a4bc"
+        },
+        {
+          "git_path": "renderer/base133/base/common/debug.h",
+          "sha256": "74ce8daf286f5e5cc55bffccc6f51ca3a8f3ea2c8db958867560395c3db1623c"
+        },
+        {
+          "git_path": "renderer/base133/base/common/div_ceil.h",
+          "sha256": "f85599dec2eead00d74bed7603e1772ffa5ff15f3e5e5fc0a438156dc4fb1e29"
+        },
+        {
+          "git_path": "renderer/base133/base/core/emulator_settings.h",
+          "sha256": "bf10f9f688541227be4bf71662136159dddfee91e0cec18fc2bc26091e8c628f"
+        },
+        {
+          "git_path": "renderer/base133/base/core/memory.h",
+          "sha256": "fca5e8fb24cfc5c4523c98cb65a59bf34e84d887085334f4b2ee0ce6a117aee0"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/buffer_cache/buffer_cache.h",
+          "sha256": "a7cb690f945dbc4dbcdb135314abab64cea5b6d4b4aa4f39baff6143929e753d"
+        },
+        {
+          "git_path": "renderer/base133/base/common/lru_cache.h",
+          "sha256": "487e9f8f4c6708e346f2393023382ddb19d75219b87fdd56c9c9170b33e19a57"
+        },
+        {
+          "git_path": "renderer/base133/base/common/slot_vector.h",
+          "sha256": "42f48c2061a1be895173b742876a2bdcf1a40a86c00a329e48079dc7f60a3553"
+        },
+        {
+          "git_path": "renderer/base133/layers/03/video_core/buffer_cache/buffer.h",
+          "sha256": "a8872a127688f5d40866dd12973d35be02e0e045394ca40ea1f3c249cbefcb91"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/amdgpu/resource.h",
+          "sha256": "d07b5daf3efe0ddc5b7694a9bc8bb5a2a296b947ad677492bf5a07592b2207a0"
+        },
+        {
+          "git_path": "renderer/base133/base/common/alignment.h",
+          "sha256": "f5822c8e3df7f6a7ca987b31141083a6ae6a4c0c8e9d813bd80d0678ff38f318"
+        },
+        {
+          "git_path": "renderer/base133/base/common/bit_field.h",
+          "sha256": "71661c7f40a8439733a42b8a6a1621afb537c7f50e658a5dd1033e71ea35308b"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/amdgpu/pixel_format.h",
+          "sha256": "3a0947318c2a1cad23dc39a5499691ea2af869b00ecbe4d097e45d4c33ce1cba"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/amdgpu/tiling.h",
+          "sha256": "2785d81f9ea5dcb83dc70c3c895b3ae644ebf3cdd0fbab7536bb54b9ca277d07"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/renderer_vulkan/vk_common.h",
+          "sha256": "dde74266de65a08a04e7a96cab37c965afcfd5055420ec74b8a44ac1fb7b938d"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/buffer_cache/fault_manager.h",
+          "sha256": "d361ff4c7854d895e100253126df5bdc39fe21829276a2736890ec80dd5b43a1"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/buffer_cache/range_set.h",
+          "sha256": "d5b3f83a6cf4e33004559dce036253b17d1b65b9a1c06de79d2a8d915be46bcf"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/multi_level_page_table.h",
+          "sha256": "54d15ad28a181df0f309c8cfb2e724d0ebcd82cee8b5cc2fac1d3f92fd28dc48"
+        },
+        {
+          "git_path": "renderer/base133/base/common/object_pool.h",
+          "sha256": "6455ad53fc22b1fbaa9091df0af1374739c65388c40be69348331a6cc75b0734"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/page_manager.h",
+          "sha256": "74647985c0a4e7ae93ad0bafb179e42d0a2dddd2cb4f5ec592e39f85d76dd04d"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/buffer_cache/region_definitions.h",
+          "sha256": "6284afa858aa13702ee54c818cc52eaf79aed1f7246fb117c5e2e300c6233266"
+        },
+        {
+          "git_path": "renderer/base133/base/common/bit_array.h",
+          "sha256": "cc5a488045758339d05a6e6496cca9ec7e2b3261cf2afa613c2b9e8da67245ca"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/renderer_vulkan/vk_instance.h",
+          "sha256": "cd2de3122387db5acec8db6bccc4abef7060b5800d2b273a4dc87d3b64a77b2b"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/renderer_vulkan/vk_platform.h",
+          "sha256": "806c0c6fe051560b2fae77de7a8f75f3dc81caf878c416856f09ed09ce325fd5"
+        },
+        {
+          "git_path": "renderer/base133/base/common/string_literal.h",
+          "sha256": "cdfd5035a3f18f7fe4d2e9b9783d1a3fa6bac30e96ec3c27eb62d389df94d62a"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/renderer_vulkan/vk_scheduler.h",
+          "sha256": "a90723b0dcc1866452adc4e0851b151f4c80810e9591b305ea34b4d39fb5de9b"
+        },
+        {
+          "git_path": "renderer/base133/base/common/unique_function.h",
+          "sha256": "09ced869d94edf9d87309570c9934c789e3c600072251cb443993eced6f8486c"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/amdgpu/regs_color.h",
+          "sha256": "70b2e26e8af48eabc01061b34272aa7ef20338c11d4143f1823c31c269162c0f"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/amdgpu/regs_primitive.h",
+          "sha256": "41dbb300ada85890e69c9b4a2a4dafbc499e7a409ee72af644effa64774abef7"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/renderer_vulkan/vk_master_semaphore.h",
+          "sha256": "fd6bc9445b938050205768f27830a1903dc89fc78e31aa5cb6cfddd02464ae1d"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/renderer_vulkan/vk_resource_pool.h",
+          "sha256": "ec5a9ed2f4f7baa6fe65dd10cc979fb76e6af5f588bf31d25a46d85c20f53e30"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/texture_cache/host_compatibility.h",
+          "sha256": "977366a1a1d1eb6ad47dec1a922071fb1aca3b33c31c40c162ec034b1df0dd00"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/t8_dirty_scanner.h",
+          "sha256": "419089a39b55ec13b213c9bfa9d14efe3685dcadaccccdc1090231cd7ccb652a"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/t400_metrics.h",
+          "sha256": "23e442f08524811a329d3203a7d348c7bcfe1a2a9f21132e701a8014366f9325"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/texture_cache/texture_cache.h",
+          "sha256": "4f3812115ad7e1d33064d7421f2701f2ac2b78f8b1137885f7dbd74cb42e46fa"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/resource.h",
+          "sha256": "1fe6d00e5e6837faa58119964892ba12c474ac84b243e77bb8fe4cb9e02c0819"
+        },
+        {
+          "git_path": "renderer/base133/base/shader_recompiler/ir/type.h",
+          "sha256": "f52374528e7ab9d5eff5f503b162583b65796a0b7d4812b1835dfc59120d5fa6"
+        },
+        {
+          "git_path": "renderer/base133/base/common/enum.h",
+          "sha256": "2e2c6a568e49c02769b9ad55dde408000458cc8f3fddbc9910d5efb4404f61d2"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/texture_cache/blit_helper.h",
+          "sha256": "0d052f2f147763cdb4f944a17939bed5c42d27b4cb6eee6ea04d0d8002c2299c"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/texture_cache/image.h",
+          "sha256": "13cb484e7dd6e1c6e9c3ba2a0cc4370ae2f1e3d55607841441b1f6bb44c219b5"
+        },
+        {
+          "git_path": "renderer/base133/base/common/incremental_id.h",
+          "sha256": "e01446a9ea4b6f5b2f2b2cd5b52e32c27e1b4301ed632e30ca170a3919ce8612"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/texture_cache/image_info.h",
+          "sha256": "ae2a3a3f8d2b8f1eb891be7f480c13aae5edf420162de02a3d1a73352542e883"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/amdgpu/cb_db_extent.h",
+          "sha256": "74f2c0a89918d2748b0fe6a883ef681ac8d609a62b184d64c8ccca599dc019d6"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/texture_cache/types.h",
+          "sha256": "34fcf9fa1811e552e9154366483eed0ebcf7b748865f87652449eea98bc7f113"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/texture_cache/image_view.h",
+          "sha256": "5c5ee17f417d603112db77cdef8ce5973147a6c1f6cce94ddf5ddf16bd34b54c"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/amdgpu/regs_depth.h",
+          "sha256": "1fb24d6c4e6187c649913580e8c6e55bdeb6920a32ff154d669b4783f4fcf4cc"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/texture_cache/sampler.h",
+          "sha256": "ad54d94e9f7f10c60ba69fdb6cc366fb10298de0afbc7f26d9d2b611e34dadb0"
+        },
+        {
+          "git_path": "renderer/base133/base/video_core/amdgpu/regs_texture.h",
+          "sha256": "d39c297e9bd48cce113a4045cd48228dd455599af4734c66c7cfd8994cedcb90"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/video_core/texture_cache/tile_manager.h",
+          "sha256": "1ebcb499cfe60c3cde2157ff4cab7f98dd1911794361b4fb1123db2562bc360e"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/t249_oom_retry.h",
+          "sha256": "3f523fa96416ecb9d5855993311678a89700b3de34109e7a3b952485b595a27a"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/t198_prealloc_drain.h",
+          "sha256": "4623334cc3d613f92e78e5b91743993acd1e31db09c8c3338f2d354c355f124f"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/t514_budget.h",
+          "sha256": "36223d651c0f4545e32301e06772b5838ef753c5c4951e8c6fc45437b5aaf756"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/t272_stage_diag.h",
+          "sha256": "fb1853db5b32f2d86f04b8486a08f6f995114c2a19931d1de084e14db495b760"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/t718_image_recovery.h",
+          "sha256": "994af7f66d5b9d46c9784ff205af7d1502b76f7b55056d468355daeb94a190b7"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/t292_budget.h",
+          "sha256": "2bbe212aa8ba78f3a16764ae1c975305cae9da1bdf1dffd1e1c2e40cbc2a63de"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/t31_metrics.h",
+          "sha256": "32a2f140d2bc1800c13a8294e747e6bc7257d9811afc7d63338d133fe2d0dc35"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/t32_drain.h",
+          "sha256": "eb79862ddc6ff93f6f82bf43665660170b0a926eab24a97740a2ef2b9c8ab642"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/t351_host_import.h",
+          "sha256": "c4e7ec243afe7a6b7ae4cb99d83931e70c87b400c50cf68155131cae72fda6bd"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/t351_host_import_plan.h",
+          "sha256": "e1378a957f7485076b6cf0c8765343885a05dcb4eadfce4684968ac6d229de00"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/t376_metrics.h",
+          "sha256": "46c7b7697e37a3ab553077844014ce51fab0bdfed890d29a23fa2ab318b66f0a"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/ouncevk_channel_tap.h",
+          "sha256": "5188d6e9cc149a27a9cf696b60b72cb94b95604f141906f1d578a48bcc8e8fca"
+        },
+        {
+          "git_path": "renderer/base133/layers/01/commands116.h",
+          "sha256": "f8f36c88b4e26c22bc907fe23b8a8a770844c734c91066260b0999201d7e06e8"
+        }
+      ]
+    }
+  ],
+  "consumer_closure": [
+    "backend.cpp.o",
+    "src__video_core__amdgpu__liverpool.cpp.o",
+    "src__video_core__buffer_cache__buffer_cache.cpp.o",
+    "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+    "src__video_core__renderer_vulkan__vk_shader_hle.cpp.o",
+    "src__video_core__texture_cache__texture_cache.cpp.o"
+  ],
+  "unaffected_members": 181,
+  "members": [
+    {
+      "member": "spirv_c_interface.o",
+      "sha256": "5f36858e3e74581a7e952bac5f5c12fba817ee25c5737aafc4c5e8e96b6bead1",
+      "previous_sha256": "5f36858e3e74581a7e952bac5f5c12fba817ee25c5737aafc4c5e8e96b6bead1",
+      "replaced": false
+    },
+    {
+      "member": "disassemble.o",
+      "sha256": "fbc4b83ed9f36a634348ed8e42834820fc4003f9009e81c48dc64607940543d6",
+      "previous_sha256": "fbc4b83ed9f36a634348ed8e42834820fc4003f9009e81c48dc64607940543d6",
+      "replaced": false
+    },
+    {
+      "member": "SpvTools.o",
+      "sha256": "e80f2311588dacdec683a299d9df8c071d81c141ca6d351a14007d425dd80154",
+      "previous_sha256": "e80f2311588dacdec683a299d9df8c071d81c141ca6d351a14007d425dd80154",
+      "replaced": false
+    },
+    {
+      "member": "doc.o",
+      "sha256": "d17c45184e2b624d9186dd854d87ce83a55f6fcd21c9a3d3807797bbda9df63c",
+      "previous_sha256": "d17c45184e2b624d9186dd854d87ce83a55f6fcd21c9a3d3807797bbda9df63c",
+      "replaced": false
+    },
+    {
+      "member": "SpvPostProcess.o",
+      "sha256": "8f6dbca533de641bfb9dcec942a6a7dbb55fc55d74644a472c68625d31d9edf3",
+      "previous_sha256": "8f6dbca533de641bfb9dcec942a6a7dbb55fc55d74644a472c68625d31d9edf3",
+      "replaced": false
+    },
+    {
+      "member": "SpvBuilder.o",
+      "sha256": "dbd8fd9d0d4822d0c8d049a6551f6eae1e16a5e45771877e59049f1ea0ef70fd",
+      "previous_sha256": "dbd8fd9d0d4822d0c8d049a6551f6eae1e16a5e45771877e59049f1ea0ef70fd",
+      "replaced": false
+    },
+    {
+      "member": "Logger.o",
+      "sha256": "b4350261582bd88d863ee318359b575f58493141cdd8b277bd3d8f2f80d561a5",
+      "previous_sha256": "b4350261582bd88d863ee318359b575f58493141cdd8b277bd3d8f2f80d561a5",
+      "replaced": false
+    },
+    {
+      "member": "InReadableOrder.o",
+      "sha256": "6ebe70e2325137bb6bbe3e024b15e622b19a8cc0814a6492b69dd655be917a29",
+      "previous_sha256": "6ebe70e2325137bb6bbe3e024b15e622b19a8cc0814a6492b69dd655be917a29",
+      "replaced": false
+    },
+    {
+      "member": "GlslangToSpv.o",
+      "sha256": "7176524c6e514f91cbcd7178f40752c88eeb7c46729cfc05b447578460631b8c",
+      "previous_sha256": "7176524c6e514f91cbcd7178f40752c88eeb7c46729cfc05b447578460631b8c",
+      "replaced": false
+    },
+    {
+      "member": "propagateNoContraction.o",
+      "sha256": "dbbd6f0d8f5b5c7ac6009db53be666246f9d396d5d728ae0443f5ef258e26613",
+      "previous_sha256": "dbbd6f0d8f5b5c7ac6009db53be666246f9d396d5d728ae0443f5ef258e26613",
+      "replaced": false
+    },
+    {
+      "member": "PpTokens.o",
+      "sha256": "4dcb6b9d1d85236a732d02b282ca6179a278893162adcbc950afb9d93b9a6498",
+      "previous_sha256": "4dcb6b9d1d85236a732d02b282ca6179a278893162adcbc950afb9d93b9a6498",
+      "replaced": false
+    },
+    {
+      "member": "PpScanner.o",
+      "sha256": "fa5784d7cd6791af5cae492258a558ca0e74a26eeaced060fe2c10ce7260ee7c",
+      "previous_sha256": "fa5784d7cd6791af5cae492258a558ca0e74a26eeaced060fe2c10ce7260ee7c",
+      "replaced": false
+    },
+    {
+      "member": "PpContext.o",
+      "sha256": "4290f70f6def66d633a82b9851d50087116a74e249a500a01eba6d9de29aaf90",
+      "previous_sha256": "4290f70f6def66d633a82b9851d50087116a74e249a500a01eba6d9de29aaf90",
+      "replaced": false
+    },
+    {
+      "member": "PpAtom.o",
+      "sha256": "3a2d8aa12169d4b5d156af44c33d35c83025be65467a1390db06aeff3f34c94e",
+      "previous_sha256": "3a2d8aa12169d4b5d156af44c33d35c83025be65467a1390db06aeff3f34c94e",
+      "replaced": false
+    },
+    {
+      "member": "Pp.o",
+      "sha256": "34117e1898f3f29027285a26c0f9158d33ac44ef61f52c6d10396c4c3459ba61",
+      "previous_sha256": "34117e1898f3f29027285a26c0f9158d33ac44ef61f52c6d10396c4c3459ba61",
+      "replaced": false
+    },
+    {
+      "member": "reflection.o",
+      "sha256": "d1f01047f941ff5190576cbbbc767b6fb6088c427c8536c58fdd1d6225fa6dd9",
+      "previous_sha256": "d1f01047f941ff5190576cbbbc767b6fb6088c427c8536c58fdd1d6225fa6dd9",
+      "replaced": false
+    },
+    {
+      "member": "parseConst.o",
+      "sha256": "97760c65139f4869f8382b5e86539b8db0bc5d82d073d77fe348ded5f4424668",
+      "previous_sha256": "97760c65139f4869f8382b5e86539b8db0bc5d82d073d77fe348ded5f4424668",
+      "replaced": false
+    },
+    {
+      "member": "linkValidate.o",
+      "sha256": "96f383b1a6c0fd382932459e88e643da66eb6f47b7c917f162e1950fb6b97c72",
+      "previous_sha256": "96f383b1a6c0fd382932459e88e643da66eb6f47b7c917f162e1950fb6b97c72",
+      "replaced": false
+    },
+    {
+      "member": "limits.o",
+      "sha256": "82004736170b85237a22e81673678264e3e633522743da8564781ca350dc2fed",
+      "previous_sha256": "82004736170b85237a22e81673678264e3e633522743da8564781ca350dc2fed",
+      "replaced": false
+    },
+    {
+      "member": "intermOut.o",
+      "sha256": "7c1176f61a7400d586912a5cfa3178cc23d79c2d3e19a76b4ce216e4862c2c6f",
+      "previous_sha256": "7c1176f61a7400d586912a5cfa3178cc23d79c2d3e19a76b4ce216e4862c2c6f",
+      "replaced": false
+    },
+    {
+      "member": "Versions.o",
+      "sha256": "56ea0b08b8573c9d1034daf90e68aed91a0afd8d02b3ce870f6af127901c2782",
+      "previous_sha256": "56ea0b08b8573c9d1034daf90e68aed91a0afd8d02b3ce870f6af127901c2782",
+      "replaced": false
+    },
+    {
+      "member": "SymbolTable.o",
+      "sha256": "6d28bd3ada60126b8ed6bae8d4ea903d97b14f86df5224388da6cddeeef50a9d",
+      "previous_sha256": "6d28bd3ada60126b8ed6bae8d4ea903d97b14f86df5224388da6cddeeef50a9d",
+      "replaced": false
+    },
+    {
+      "member": "SpirvIntrinsics.o",
+      "sha256": "500772daca31cb9e7145adaacddac3ea2c5cb93e28e80ee337cc5cc7dbb85614",
+      "previous_sha256": "500772daca31cb9e7145adaacddac3ea2c5cb93e28e80ee337cc5cc7dbb85614",
+      "replaced": false
+    },
+    {
+      "member": "ShaderLang.o",
+      "sha256": "11f8b0498acc080e48e9120331d72ebbdca930f11f6ad66c9ab47c723ae733da",
+      "previous_sha256": "11f8b0498acc080e48e9120331d72ebbdca930f11f6ad66c9ab47c723ae733da",
+      "replaced": false
+    },
+    {
+      "member": "Scan.o",
+      "sha256": "617b9011efb6adf2fc62e0cb5bdc46d9c53f5cae6ebb4a73889c054ae59e3105",
+      "previous_sha256": "617b9011efb6adf2fc62e0cb5bdc46d9c53f5cae6ebb4a73889c054ae59e3105",
+      "replaced": false
+    },
+    {
+      "member": "RemoveTree.o",
+      "sha256": "3b9c6c161d809d8f581bd9eb3fdfd15fa50fdd028781d080f5880adfebfbe78e",
+      "previous_sha256": "3b9c6c161d809d8f581bd9eb3fdfd15fa50fdd028781d080f5880adfebfbe78e",
+      "replaced": false
+    },
+    {
+      "member": "PoolAlloc.o",
+      "sha256": "625be56f85c6645745d0f9ff3e6028b7309d0bc088ec7104d754b81efcf98ff5",
+      "previous_sha256": "625be56f85c6645745d0f9ff3e6028b7309d0bc088ec7104d754b81efcf98ff5",
+      "replaced": false
+    },
+    {
+      "member": "ParseHelper.o",
+      "sha256": "434b086fd3dd3eaba2a6eae16fc7f240b6e96d7a92977d38dc13025c5dcefb67",
+      "previous_sha256": "434b086fd3dd3eaba2a6eae16fc7f240b6e96d7a92977d38dc13025c5dcefb67",
+      "replaced": false
+    },
+    {
+      "member": "ParseContextBase.o",
+      "sha256": "5ddb2e82d3ed93b8351f5deb189395a249d4b82d6e3ae11e2647c4ff89e98247",
+      "previous_sha256": "5ddb2e82d3ed93b8351f5deb189395a249d4b82d6e3ae11e2647c4ff89e98247",
+      "replaced": false
+    },
+    {
+      "member": "Intermediate.o",
+      "sha256": "879c35e4b77fba25a11d5a1e61b7548896a64e143ffe022ab1f89afe85a92955",
+      "previous_sha256": "879c35e4b77fba25a11d5a1e61b7548896a64e143ffe022ab1f89afe85a92955",
+      "replaced": false
+    },
+    {
+      "member": "IntermTraverse.o",
+      "sha256": "368158c969235e72166c35801ce3a6557cc48805c2fad290abd14ad7d33f2725",
+      "previous_sha256": "368158c969235e72166c35801ce3a6557cc48805c2fad290abd14ad7d33f2725",
+      "replaced": false
+    },
+    {
+      "member": "Initialize.o",
+      "sha256": "5e16ddfb7a1409bd5bfd7b8a3a63449b6807a6d53f17ccc3355aa4b2e4b8b9a2",
+      "previous_sha256": "5e16ddfb7a1409bd5bfd7b8a3a63449b6807a6d53f17ccc3355aa4b2e4b8b9a2",
+      "replaced": false
+    },
+    {
+      "member": "InfoSink.o",
+      "sha256": "74b5d3fcfb34c8a803480d11d34cc391f4141e2851bd464e196706c13d3a9de6",
+      "previous_sha256": "74b5d3fcfb34c8a803480d11d34cc391f4141e2851bd464e196706c13d3a9de6",
+      "replaced": false
+    },
+    {
+      "member": "iomapper.o",
+      "sha256": "14600c967654558f8d3bfd715a3273d973f3e731fc27f40dacbb413013b875d9",
+      "previous_sha256": "14600c967654558f8d3bfd715a3273d973f3e731fc27f40dacbb413013b875d9",
+      "replaced": false
+    },
+    {
+      "member": "Constant.o",
+      "sha256": "624ed10418014d8ee718f8c1b78cfca95e9aecb275535c1767d2c24e435d68f8",
+      "previous_sha256": "624ed10418014d8ee718f8c1b78cfca95e9aecb275535c1767d2c24e435d68f8",
+      "replaced": false
+    },
+    {
+      "member": "attribute.o",
+      "sha256": "ea896f7fcd2156b03e392cad2a2ef409045a30477b6275f01e69352794c09a80",
+      "previous_sha256": "ea896f7fcd2156b03e392cad2a2ef409045a30477b6275f01e69352794c09a80",
+      "replaced": false
+    },
+    {
+      "member": "glslang_tab.o",
+      "sha256": "ab8e81a7870f8c303bfcd5459052c00e67f0187792e7ecfba916aa9b1112580c",
+      "previous_sha256": "ab8e81a7870f8c303bfcd5459052c00e67f0187792e7ecfba916aa9b1112580c",
+      "replaced": false
+    },
+    {
+      "member": "Link.o",
+      "sha256": "87be649d6c71ac6fb1a97a5507cb5c49571853f26b57a21e678ac93e6ba6a303",
+      "previous_sha256": "87be649d6c71ac6fb1a97a5507cb5c49571853f26b57a21e678ac93e6ba6a303",
+      "replaced": false
+    },
+    {
+      "member": "CodeGen.o",
+      "sha256": "b4f97faf9989fab62bc854a84d0f6719ebec50b52690919cf0f1bb4850f6f923",
+      "previous_sha256": "b4f97faf9989fab62bc854a84d0f6719ebec50b52690919cf0f1bb4850f6f923",
+      "replaced": false
+    },
+    {
+      "member": "glslang_c_interface.o",
+      "sha256": "72e271d9efdd6a289a7a756a543755282004c68910b76d88ae3d2bdf29fae316",
+      "previous_sha256": "72e271d9efdd6a289a7a756a543755282004c68910b76d88ae3d2bdf29fae316",
+      "replaced": false
+    },
+    {
+      "member": "resource_limits_c.o",
+      "sha256": "00f71d9cc521166020fe828812758fa6c2d23fd384f85b73aaf0542b954fb759",
+      "previous_sha256": "00f71d9cc521166020fe828812758fa6c2d23fd384f85b73aaf0542b954fb759",
+      "replaced": false
+    },
+    {
+      "member": "ResourceLimits.o",
+      "sha256": "8ec286bf396d719f5ec38e06d0176cb9acce7c77399c87a213fbbd070912686a",
+      "previous_sha256": "8ec286bf396d719f5ec38e06d0176cb9acce7c77399c87a213fbbd070912686a",
+      "replaced": false
+    },
+    {
+      "member": "backend.cpp.o",
+      "sha256": "de6a1d5422afbade34d04efdbf2ec150f7cbfca51433d1671ca8b685fc2fb2ca",
+      "previous_sha256": "de6a1d5422afbade34d04efdbf2ec150f7cbfca51433d1671ca8b685fc2fb2ca",
+      "replaced": true
+    },
+    {
+      "member": "miniz_zip.c.o",
+      "sha256": "f84d8de4962c23fb55b4a2b5a9d6b7ed5c634105e294c3b9b6cd9991b6624328",
+      "previous_sha256": "f84d8de4962c23fb55b4a2b5a9d6b7ed5c634105e294c3b9b6cd9991b6624328",
+      "replaced": false
+    },
+    {
+      "member": "miniz.c.o",
+      "sha256": "4d2a4be99475edc994e6a14ecdc3f13cd3c9b4d03e5cb06fbf4d8f166b92f09b",
+      "previous_sha256": "4d2a4be99475edc994e6a14ecdc3f13cd3c9b4d03e5cb06fbf4d8f166b92f09b",
+      "replaced": false
+    },
+    {
+      "member": "miniz_tinfl.c.o",
+      "sha256": "55ac61ce74d45dd6c879d82dd4c226234591bad93f33f37f6ae45d8166924be2",
+      "previous_sha256": "55ac61ce74d45dd6c879d82dd4c226234591bad93f33f37f6ae45d8166924be2",
+      "replaced": false
+    },
+    {
+      "member": "miniz_tdef.c.o",
+      "sha256": "610ff8082436c9e2d4023ecc89012509c380be141b4ec0ddfeda42b53470b5a5",
+      "previous_sha256": "610ff8082436c9e2d4023ecc89012509c380be141b4ec0ddfeda42b53470b5a5",
+      "replaced": false
+    },
+    {
+      "member": "externals__spdlog__src__sinks__base_sink.cpp.o",
+      "sha256": "e27d135ff6cef4f9805c2a64b8953d69f5a51b9f5cd264ee9af3456aaa09baff",
+      "previous_sha256": "e27d135ff6cef4f9805c2a64b8953d69f5a51b9f5cd264ee9af3456aaa09baff",
+      "replaced": false
+    },
+    {
+      "member": "externals__spdlog__src__sinks__rotating_file_sink.cpp.o",
+      "sha256": "6b0038c31d1d1c13640cc822477fe0b5bbdd766e985bf9fccc8cbe3d217a1363",
+      "previous_sha256": "6b0038c31d1d1c13640cc822477fe0b5bbdd766e985bf9fccc8cbe3d217a1363",
+      "replaced": false
+    },
+    {
+      "member": "externals__spdlog__src__sinks__ansicolor_sink.cpp.o",
+      "sha256": "53146bbdd1d5ee32c2d57b543436b17d94bc6c61ef937ecd804d324a1cae4591",
+      "previous_sha256": "53146bbdd1d5ee32c2d57b543436b17d94bc6c61ef937ecd804d324a1cae4591",
+      "replaced": false
+    },
+    {
+      "member": "externals__spdlog__src__sinks__async_sink.cpp.o",
+      "sha256": "deab63b5941243712853e8bd97e18194b1aa840004ce645e34607df7908c6391",
+      "previous_sha256": "deab63b5941243712853e8bd97e18194b1aa840004ce645e34607df7908c6391",
+      "replaced": false
+    },
+    {
+      "member": "externals__spdlog__src__sinks__stdout_sinks.cpp.o",
+      "sha256": "5c97561102e38f7d1cdb0996da3b7ba2b9ec5c3c1515cf868aeb27b8a343af1c",
+      "previous_sha256": "5c97561102e38f7d1cdb0996da3b7ba2b9ec5c3c1515cf868aeb27b8a343af1c",
+      "replaced": false
+    },
+    {
+      "member": "externals__spdlog__src__sinks__basic_file_sink.cpp.o",
+      "sha256": "fd9fbe58f378796b6e57d1b98b207288a4e26c27f96bc9ff7865f2dd93366ebb",
+      "previous_sha256": "fd9fbe58f378796b6e57d1b98b207288a4e26c27f96bc9ff7865f2dd93366ebb",
+      "replaced": false
+    },
+    {
+      "member": "externals__spdlog__src__details__os_filesystem.cpp.o",
+      "sha256": "f606951755e1790f1f495fcf27f38a7a399e0674d019ae668e158115bfd6e063",
+      "previous_sha256": "f606951755e1790f1f495fcf27f38a7a399e0674d019ae668e158115bfd6e063",
+      "replaced": false
+    },
+    {
+      "member": "externals__spdlog__src__details__log_msg.cpp.o",
+      "sha256": "d21c3ace662c8c41d24f02cd152b0eab4ebc6aa1847ea2de307b8ba0d6cfc673",
+      "previous_sha256": "d21c3ace662c8c41d24f02cd152b0eab4ebc6aa1847ea2de307b8ba0d6cfc673",
+      "replaced": false
+    },
+    {
+      "member": "externals__spdlog__src__details__err_helper.cpp.o",
+      "sha256": "6fad6728fb23c0e7a99f6eb5432f522c7c7169b5c2a6132fe75943be4eb87665",
+      "previous_sha256": "6fad6728fb23c0e7a99f6eb5432f522c7c7169b5c2a6132fe75943be4eb87665",
+      "replaced": false
+    },
+    {
+      "member": "externals__spdlog__src__details__os_unix.cpp.o",
+      "sha256": "72b925252405ec8e7b189c716e26993e25261321c9e34df102bc8f6767965734",
+      "previous_sha256": "72b925252405ec8e7b189c716e26993e25261321c9e34df102bc8f6767965734",
+      "replaced": false
+    },
+    {
+      "member": "externals__spdlog__src__details__async_log_msg.cpp.o",
+      "sha256": "ccae2905efac8c69cf4c98f4b7e7f3e351f299232c12adc7b55ff36ae6ce1a10",
+      "previous_sha256": "ccae2905efac8c69cf4c98f4b7e7f3e351f299232c12adc7b55ff36ae6ce1a10",
+      "replaced": false
+    },
+    {
+      "member": "externals__spdlog__src__details__file_helper.cpp.o",
+      "sha256": "65d08ae8241a5b745c89c83fed1e015b8adc15f13d2fdf7810cdccfc4063b432",
+      "previous_sha256": "65d08ae8241a5b745c89c83fed1e015b8adc15f13d2fdf7810cdccfc4063b432",
+      "replaced": false
+    },
+    {
+      "member": "externals__spdlog__src__logger.cpp.o",
+      "sha256": "75c6cb1e9a9166abecdcf938740d98873c0daf71c617e81ebb9e9d7270fed319",
+      "previous_sha256": "75c6cb1e9a9166abecdcf938740d98873c0daf71c617e81ebb9e9d7270fed319",
+      "replaced": false
+    },
+    {
+      "member": "externals__spdlog__src__common.cpp.o",
+      "sha256": "05356145184f720faf63f2ab479bb5dae0fa643b8302db468b6bf912596efd45",
+      "previous_sha256": "05356145184f720faf63f2ab479bb5dae0fa643b8302db468b6bf912596efd45",
+      "replaced": false
+    },
+    {
+      "member": "externals__spdlog__src__pattern_formatter.cpp.o",
+      "sha256": "90cbb842fea71dd9472bc91c4f03d45337959d1760e3c402d2224c2d927efecf",
+      "previous_sha256": "90cbb842fea71dd9472bc91c4f03d45337959d1760e3c402d2224c2d927efecf",
+      "replaced": false
+    },
+    {
+      "member": "externals__spdlog__src__spdlog.cpp.o",
+      "sha256": "bbd06e565f15e39658b7dbf31b031878237a4a23bc9c9f97310c422b1ad1a8ee",
+      "previous_sha256": "bbd06e565f15e39658b7dbf31b031878237a4a23bc9c9f97310c422b1ad1a8ee",
+      "replaced": false
+    },
+    {
+      "member": "src__common__spin_lock.cpp.o",
+      "sha256": "a3b2062a33e77a5a3556df381332f31e67e67de2f3e74b7aad1cf1fcaf3193a6",
+      "previous_sha256": "a3b2062a33e77a5a3556df381332f31e67e67de2f3e74b7aad1cf1fcaf3193a6",
+      "replaced": false
+    },
+    {
+      "member": "number_utils.o",
+      "sha256": "bd541ecc9caaba2e2531c29f78fd34659d4181d2ae9ad5c2d84743a2646ae719",
+      "previous_sha256": "bd541ecc9caaba2e2531c29f78fd34659d4181d2ae9ad5c2d84743a2646ae719",
+      "replaced": false
+    },
+    {
+      "member": "recursive_lock.o",
+      "sha256": "b44e867607bb2e65214b609e8e5dd1ecdef6b7bd9b5bc9aef45e32c0dfd3f2d8",
+      "previous_sha256": "b44e867607bb2e65214b609e8e5dd1ecdef6b7bd9b5bc9aef45e32c0dfd3f2d8",
+      "replaced": false
+    },
+    {
+      "member": "io_file.o",
+      "sha256": "2b574bae76dc4e3fa87e9b83cdd5c3f0a8b8bd80777608bcdeaf5162924d6b12",
+      "previous_sha256": "2b574bae76dc4e3fa87e9b83cdd5c3f0a8b8bd80777608bcdeaf5162924d6b12",
+      "replaced": false
+    },
+    {
+      "member": "platform.o",
+      "sha256": "7998bcda6308ed76bf64fbb42f7332ed126af59533920500535111c3a7b7b8ce",
+      "previous_sha256": "7998bcda6308ed76bf64fbb42f7332ed126af59533920500535111c3a7b7b8ce",
+      "replaced": false
+    },
+    {
+      "member": "externals__sirit__src__instructions__barrier.cpp.o",
+      "sha256": "d52fac90a1dedc3f6df41e48e0c9532e888beb6653efec5d57b0c0fdcecedace",
+      "previous_sha256": "d52fac90a1dedc3f6df41e48e0c9532e888beb6653efec5d57b0c0fdcecedace",
+      "replaced": false
+    },
+    {
+      "member": "externals__sirit__src__instructions__flow.cpp.o",
+      "sha256": "ddc11cbcfe9c479a230ae16645c36f3ae4ae07934a2f66343f1ec9c9d8dd0999",
+      "previous_sha256": "ddc11cbcfe9c479a230ae16645c36f3ae4ae07934a2f66343f1ec9c9d8dd0999",
+      "replaced": false
+    },
+    {
+      "member": "externals__sirit__src__instructions__type.cpp.o",
+      "sha256": "2112da8007931a7065d0966d19cba5e72d2308f53c721bd9f5e4a218f4294883",
+      "previous_sha256": "2112da8007931a7065d0966d19cba5e72d2308f53c721bd9f5e4a218f4294883",
+      "replaced": false
+    },
+    {
+      "member": "externals__sirit__src__instructions__misc.cpp.o",
+      "sha256": "ad0fc45061195a5af77aa59afdf6592eaf8c504c9236d22d738f5e6d47fb5514",
+      "previous_sha256": "ad0fc45061195a5af77aa59afdf6592eaf8c504c9236d22d738f5e6d47fb5514",
+      "replaced": false
+    },
+    {
+      "member": "externals__sirit__src__instructions__group.cpp.o",
+      "sha256": "296214a5c71c445550c6f8a52dbf3937b36299fe0eb28ba535ce5d2c1b8e2b5f",
+      "previous_sha256": "296214a5c71c445550c6f8a52dbf3937b36299fe0eb28ba535ce5d2c1b8e2b5f",
+      "replaced": false
+    },
+    {
+      "member": "externals__sirit__src__instructions__function.cpp.o",
+      "sha256": "e10cfc39158eadae6c1ab493783d7ae52c247997c15eaca44adbacf65ba39131",
+      "previous_sha256": "e10cfc39158eadae6c1ab493783d7ae52c247997c15eaca44adbacf65ba39131",
+      "replaced": false
+    },
+    {
+      "member": "externals__sirit__src__instructions__annotation.cpp.o",
+      "sha256": "4a67f6a1900bb4e989843d139728cbc18a44baea45cea3acf2266b172c52ba67",
+      "previous_sha256": "4a67f6a1900bb4e989843d139728cbc18a44baea45cea3acf2266b172c52ba67",
+      "replaced": false
+    },
+    {
+      "member": "externals__sirit__src__instructions__memory.cpp.o",
+      "sha256": "2134f0bb4990aaa19582c59edcd9acd385d99ff4b54c43e2a50eb2728cbe574f",
+      "previous_sha256": "2134f0bb4990aaa19582c59edcd9acd385d99ff4b54c43e2a50eb2728cbe574f",
+      "replaced": false
+    },
+    {
+      "member": "externals__sirit__src__instructions__constant.cpp.o",
+      "sha256": "3dbc733a236c8675f6ca30ee3ff6c90f31eb93469daad361cac9aa5697f412ab",
+      "previous_sha256": "3dbc733a236c8675f6ca30ee3ff6c90f31eb93469daad361cac9aa5697f412ab",
+      "replaced": false
+    },
+    {
+      "member": "externals__sirit__src__instructions__atomic.cpp.o",
+      "sha256": "dbeeeb06963552a9353f0dbfe6a7cd59720279540da049f49d993e73e8934676",
+      "previous_sha256": "dbeeeb06963552a9353f0dbfe6a7cd59720279540da049f49d993e73e8934676",
+      "replaced": false
+    },
+    {
+      "member": "externals__sirit__src__instructions__derivatives.cpp.o",
+      "sha256": "317144e04ae37114181bd12978dd92497b531ddce011d1b4515133513485da42",
+      "previous_sha256": "317144e04ae37114181bd12978dd92497b531ddce011d1b4515133513485da42",
+      "replaced": false
+    },
+    {
+      "member": "externals__sirit__src__instructions__bit.cpp.o",
+      "sha256": "2ad21cc3833e4d94e94e9ad0396dc9bb85313e4a2a6a9ee64eeab9589903e1f6",
+      "previous_sha256": "2ad21cc3833e4d94e94e9ad0396dc9bb85313e4a2a6a9ee64eeab9589903e1f6",
+      "replaced": false
+    },
+    {
+      "member": "externals__sirit__src__instructions__debug.cpp.o",
+      "sha256": "7cf4f134f1f30628f6db925b723e860484520b8aa74ee422ddd1a44c8589e9a1",
+      "previous_sha256": "7cf4f134f1f30628f6db925b723e860484520b8aa74ee422ddd1a44c8589e9a1",
+      "replaced": false
+    },
+    {
+      "member": "externals__sirit__src__instructions__extension.cpp.o",
+      "sha256": "48c0fbaaced5cd60704e75786be3ba28c1a086c671351aafb46c881afccfc4cb",
+      "previous_sha256": "48c0fbaaced5cd60704e75786be3ba28c1a086c671351aafb46c881afccfc4cb",
+      "replaced": false
+    },
+    {
+      "member": "externals__sirit__src__instructions__logical.cpp.o",
+      "sha256": "eecd76efd5782e860f3d702a291214dc28d25995b241763fd80f2a5f081d0406",
+      "previous_sha256": "eecd76efd5782e860f3d702a291214dc28d25995b241763fd80f2a5f081d0406",
+      "replaced": false
+    },
+    {
+      "member": "externals__sirit__src__instructions__arithmetic.cpp.o",
+      "sha256": "0e4d4b34d2354a5e17804630c5867dfa119992e472e31c4ed93149bd4193e693",
+      "previous_sha256": "0e4d4b34d2354a5e17804630c5867dfa119992e472e31c4ed93149bd4193e693",
+      "replaced": false
+    },
+    {
+      "member": "externals__sirit__src__instructions__conversion.cpp.o",
+      "sha256": "67c9a33289e931f892e7ae2896b2079411a2035961dde677f890b6c6ea71c152",
+      "previous_sha256": "67c9a33289e931f892e7ae2896b2079411a2035961dde677f890b6c6ea71c152",
+      "replaced": false
+    },
+    {
+      "member": "externals__sirit__src__instructions__image.cpp.o",
+      "sha256": "0a2add703891b59cc55a2aaa37f5b13433ec4045dbb374351e547fc661932fa7",
+      "previous_sha256": "0a2add703891b59cc55a2aaa37f5b13433ec4045dbb374351e547fc661932fa7",
+      "replaced": false
+    },
+    {
+      "member": "externals__sirit__src__stream.cpp.o",
+      "sha256": "1fa48ff2c66f53f1cf9981024562943653c742c463ac260ad31a65ee19dd6f6e",
+      "previous_sha256": "1fa48ff2c66f53f1cf9981024562943653c742c463ac260ad31a65ee19dd6f6e",
+      "replaced": false
+    },
+    {
+      "member": "externals__sirit__src__sirit.cpp.o",
+      "sha256": "537b05fa3f9bb11ab8bb18ecc5dcc9c639e9d86c1732c3bc3a9411cb8cc036ca",
+      "previous_sha256": "537b05fa3f9bb11ab8bb18ecc5dcc9c639e9d86c1732c3bc3a9411cb8cc036ca",
+      "replaced": false
+    },
+    {
+      "member": "src__shader_recompiler__backend__spirv__emit_spirv_integer.cpp.o",
+      "sha256": "fb23195283b6eb59c77edb59677f5a22b1faaafc9035ffe8948ad05a3351bbd6",
+      "previous_sha256": "fb23195283b6eb59c77edb59677f5a22b1faaafc9035ffe8948ad05a3351bbd6",
+      "replaced": false
+    },
+    {
+      "member": "src__shader_recompiler__backend__spirv__emit_spirv_special.cpp.o",
+      "sha256": "033d4ac3e581f07dcf09411d743a5e15386573c4c9214601a0b25ac061c96a9c",
+      "previous_sha256": "033d4ac3e581f07dcf09411d743a5e15386573c4c9214601a0b25ac061c96a9c",
+      "replaced": false
+    },
+    {
+      "member": "src__shader_recompiler__backend__spirv__emit_spirv_select.cpp.o",
+      "sha256": "c0a6541c9bf02dc9bc3b18dbe338e7bc7a3126f8948b5401134f585a57ddb1a0",
+      "previous_sha256": "c0a6541c9bf02dc9bc3b18dbe338e7bc7a3126f8948b5401134f585a57ddb1a0",
+      "replaced": false
+    },
+    {
+      "member": "src__shader_recompiler__backend__spirv__emit_spirv_bitwise_conversion.cpp.o",
+      "sha256": "ae299b071e175f741677519309a7988284e641be56166bcbe14cb8f525464987",
+      "previous_sha256": "ae299b071e175f741677519309a7988284e641be56166bcbe14cb8f525464987",
+      "replaced": false
+    },
+    {
+      "member": "src__shader_recompiler__backend__spirv__emit_spirv_shared_memory.cpp.o",
+      "sha256": "68ebe5d258a1b24ffa9a7c637afd19c6844cc824d364e7387d12c7029e5881c8",
+      "previous_sha256": "68ebe5d258a1b24ffa9a7c637afd19c6844cc824d364e7387d12c7029e5881c8",
+      "replaced": false
+    },
+    {
+      "member": "src__shader_recompiler__backend__spirv__spirv_emit_context.cpp.o",
+      "sha256": "2dca50b19b7171d9f04aa1b72b8fdbbc342ac300cbbca2a042d40b271dd5b5b4",
+      "previous_sha256": "2dca50b19b7171d9f04aa1b72b8fdbbc342ac300cbbca2a042d40b271dd5b5b4",
+      "replaced": false
+    },
+    {
+      "member": "src__shader_recompiler__backend__spirv__emit_spirv_barriers.cpp.o",
+      "sha256": "0dcc850e5155837dda334e8cbaa7b2ffc7f6c065c0cc2e6ed81cd4667c1627f9",
+      "previous_sha256": "0dcc850e5155837dda334e8cbaa7b2ffc7f6c065c0cc2e6ed81cd4667c1627f9",
+      "replaced": false
+    },
+    {
+      "member": "src__shader_recompiler__backend__spirv__emit_spirv_floating_point.cpp.o",
+      "sha256": "99d4382b5403cdb53ad67ce998ad23e4cbce13aa4a0e6da25070cb10680fffad",
+      "previous_sha256": "99d4382b5403cdb53ad67ce998ad23e4cbce13aa4a0e6da25070cb10680fffad",
+      "replaced": false
+    },
+    {
+      "member": "src__shader_recompiler__backend__spirv__emit_spirv_quad_rect.cpp.o",
+      "sha256": "81f85cc48d7319b356b6fbb7011f9962af6f35def7493150c7a2cabb1e275789",
+      "previous_sha256": "81f85cc48d7319b356b6fbb7011f9962af6f35def7493150c7a2cabb1e275789",
+      "replaced": false
+    },
+    {
+      "member": "src__shader_recompiler__backend__spirv__emit_spirv_context_get_set.cpp.o",
+      "sha256": "e5ac40bbc185e4da2e96727ad770bf3b507045a60c31bf63bfe6bbef4a07ec60",
+      "previous_sha256": "e5ac40bbc185e4da2e96727ad770bf3b507045a60c31bf63bfe6bbef4a07ec60",
+      "replaced": false
+    },
+    {
+      "member": "src__shader_recompiler__backend__spirv__emit_spirv_logical.cpp.o",
+      "sha256": "6e9a89c3396a9cdee77433125e6cb7d4c684080606501fd248ba7212e009c6d6",
+      "previous_sha256": "6e9a89c3396a9cdee77433125e6cb7d4c684080606501fd248ba7212e009c6d6",
+      "replaced": false
+    },
+    {
+      "member": "src__shader_recompiler__backend__spirv__emit_spirv.cpp.o",
+      "sha256": "3f2f509ba8a8bfeb096cf05b1a7718e715eea0b1fdace9bdd637ee9f33fe9ff4",
+      "previous_sha256": "3f2f509ba8a8bfeb096cf05b1a7718e715eea0b1fdace9bdd637ee9f33fe9ff4",
+      "replaced": false
+    },
+    {
+      "member": "src__shader_recompiler__backend__spirv__emit_spirv_convert.cpp.o",
+      "sha256": "c1763565da15f49ac8e64d2c0ae83a245703523ec29eee989c609725549a20ae",
+      "previous_sha256": "c1763565da15f49ac8e64d2c0ae83a245703523ec29eee989c609725549a20ae",
+      "replaced": false
+    },
+    {
+      "member": "src__shader_recompiler__backend__spirv__emit_spirv_undefined.cpp.o",
+      "sha256": "67ffcba3e13b8377c2a23386d945923db5a850024b7edd82b398d6a005fd18d4",
+      "previous_sha256": "67ffcba3e13b8377c2a23386d945923db5a850024b7edd82b398d6a005fd18d4",
+      "replaced": false
+    },
+    {
+      "member": "src__shader_recompiler__backend__spirv__emit_spirv_atomic.cpp.o",
+      "sha256": "72155c8aa54f98bafea4e913c3e064e37b206b522caa2824fa059800dbe63c8c",
+      "previous_sha256": "72155c8aa54f98bafea4e913c3e064e37b206b522caa2824fa059800dbe63c8c",
+      "replaced": false
+    },
+    {
+      "member": "src__shader_recompiler__backend__spirv__emit_spirv_image.cpp.o",
+      "sha256": "ad9ccd334b8bf234883c3a5738049569c69498d8eaba6e04e9b53a73538d657d",
+      "previous_sha256": "ad9ccd334b8bf234883c3a5738049569c69498d8eaba6e04e9b53a73538d657d",
+      "replaced": false
+    },
+    {
+      "member": "src__shader_recompiler__backend__spirv__emit_spirv_composite.cpp.o",
+      "sha256": "66f561630e336acdc83a39fa8f4f3f6ac1ee9d753fd1059e77305794d2a63367",
+      "previous_sha256": "66f561630e336acdc83a39fa8f4f3f6ac1ee9d753fd1059e77305794d2a63367",
+      "replaced": false
+    },
+    {
+      "member": "src__shader_recompiler__backend__spirv__emit_spirv_warp.cpp.o",
+      "sha256": "6c6390daa6c1d345e4ec7d95ace7e9835748c74ecaf4194c2c47dbf83fc3a80e",
+      "previous_sha256": "6c6390daa6c1d345e4ec7d95ace7e9835748c74ecaf4194c2c47dbf83fc3a80e",
+      "replaced": false
+    },
+    {
+      "member": "src__shader_recompiler__backend__spirv__emit_spirv_discard_frag.cpp.o",
+      "sha256": "adaf4bbf9fc17d1f64ed7027416bfd120574f9d5ff7cc18bfb770c00c1d0b50a",
+      "previous_sha256": "adaf4bbf9fc17d1f64ed7027416bfd120574f9d5ff7cc18bfb770c00c1d0b50a",
+      "replaced": false
+    },
+    {
+      "member": "src__shader_recompiler__ir__passes__shared_memory_to_storage_pass.cpp.o",
+      "sha256": "6dd2712e11e6c039fc51b2af5ff25b0fb4a093e8d1df1d1efe92494cbfa2b984",
+      "previous_sha256": "6dd2712e11e6c039fc51b2af5ff25b0fb4a093e8d1df1d1efe92494cbfa2b984",
+      "replaced": false
+    },
+    {
+      "member": "src__shader_recompiler__ir__passes__resource_tracking_pass.cpp.o",
+      "sha256": "a40b8fe2ea3e808098ebedf98df173aaefab73e572eebd827b7d0b4c00c0369f",
+      "previous_sha256": "a40b8fe2ea3e808098ebedf98df173aaefab73e572eebd827b7d0b4c00c0369f",
+      "replaced": false
+    },
+    {
+      "member": "src__shader_recompiler__ir__passes__flatten_extended_userdata_pass.cpp.o",
+      "sha256": "9f6e4111749f44ca5fedc083cce2555ff3295e29d8d271dca070b47811ac4b16",
+      "previous_sha256": "9f6e4111749f44ca5fedc083cce2555ff3295e29d8d271dca070b47811ac4b16",
+      "replaced": false
+    },
+    {
+      "member": "src__shader_recompiler__ir__passes__inject_clip_distance_attributes.cpp.o",
+      "sha256": "cc4cce5808825961a9caaae3dd05472cff28f7a2748f91537ebf3b09c0109c27",
+      "previous_sha256": "cc4cce5808825961a9caaae3dd05472cff28f7a2748f91537ebf3b09c0109c27",
+      "replaced": false
+    },
+    {
+      "member": "src__shader_recompiler__ir__passes__lower_buffer_format_to_raw.cpp.o",
+      "sha256": "9170ab5e54c347d889a2eb777c3bb7d01cf16104063e416b4126e5fd82d24f3c",
+      "previous_sha256": "9170ab5e54c347d889a2eb777c3bb7d01cf16104063e416b4126e5fd82d24f3c",
+      "replaced": false
+    },
+    {
+      "member": "src__shader_recompiler__ir__passes__readlane_elimination_pass.cpp.o",
+      "sha256": "eeafed4e04d764b58364f469395b220d62d392c743d248c2b6bacca1727dd142",
+      "previous_sha256": "eeafed4e04d764b58364f469395b220d62d392c743d248c2b6bacca1727dd142",
+      "replaced": false
+    },
+    {
+      "member": "src__shader_recompiler__ir__passes__identity_removal_pass.cpp.o",
+      "sha256": "141be02bf6d2e275ca9c309394532d3a1724c30f68dc0e44c9753c27e4ffe73c",
+      "previous_sha256": "141be02bf6d2e275ca9c309394532d3a1724c30f68dc0e44c9753c27e4ffe73c",
+      "replaced": false
+    },
+    {
+      "member": "src__shader_recompiler__ir__passes__lower_fp64_to_fp32.cpp.o",
+      "sha256": "2a7d6b20fc1f4f50eba7e320acc849349670cd259ace98ceaf6f94e4b581ecec",
+      "previous_sha256": "2a7d6b20fc1f4f50eba7e320acc849349670cd259ace98ceaf6f94e4b581ecec",
+      "replaced": false
+    },
+    {
+      "member": "src__shader_recompiler__ir__passes__lower_user_clip_planes.cpp.o",
+      "sha256": "9725d0545ac07e958513fde1198210feb5e89dc7ce232250bf442afc44a7850e",
+      "previous_sha256": "9725d0545ac07e958513fde1198210feb5e89dc7ce232250bf442afc44a7850e",
+      "replaced": false
+    },
+    {
+      "member": "src__shader_recompiler__ir__passes__ring_access_elimination.cpp.o",
+      "sha256": "ccbb948f1ef3d8ef2dba3ede1bab172a4f5798dc5dd91d83ee6b2fec3472de26",
+      "previous_sha256": "ccbb948f1ef3d8ef2dba3ede1bab172a4f5798dc5dd91d83ee6b2fec3472de26",
+      "replaced": false
+    },
+    {
+      "member": "src__shader_recompiler__ir__passes__shared_memory_barrier_pass.cpp.o",
+      "sha256": "d291132b2590604bd7b5794ac0023ce30d9f921b95f752cd9200bd7fc276362a",
+      "previous_sha256": "d291132b2590604bd7b5794ac0023ce30d9f921b95f752cd9200bd7fc276362a",
+      "replaced": false
+    },
+    {
+      "member": "src__shader_recompiler__ir__passes__shader_info_collection_pass.cpp.o",
+      "sha256": "6d4eed82af435f0cdbfbfc929ccc46fdf1c05cae95f5e3d87863c5edad3fd2d5",
+      "previous_sha256": "6d4eed82af435f0cdbfbfc929ccc46fdf1c05cae95f5e3d87863c5edad3fd2d5",
+      "replaced": false
+    },
+    {
+      "member": "src__shader_recompiler__ir__passes__hull_shader_transform.cpp.o",
+      "sha256": "583e1931b0771300769d2a77997edf17419c5ed358de644c2e72cf98b62ccff7",
+      "previous_sha256": "583e1931b0771300769d2a77997edf17419c5ed358de644c2e72cf98b62ccff7",
+      "replaced": false
+    },
+    {
+      "member": "src__shader_recompiler__ir__passes__constant_propagation_pass.cpp.o",
+      "sha256": "4f16dce3a373cb67ab91bee83e9432754fa6d8e899dcfbaa242f57dd97136e05",
+      "previous_sha256": "4f16dce3a373cb67ab91bee83e9432754fa6d8e899dcfbaa242f57dd97136e05",
+      "replaced": false
+    },
+    {
+      "member": "src__shader_recompiler__ir__passes__shared_memory_simplify_pass.cpp.o",
+      "sha256": "67e43aa00444dbf25a1ab69cbeaa740bb626e440aa73bc5790f494c3552351d7",
+      "previous_sha256": "67e43aa00444dbf25a1ab69cbeaa740bb626e440aa73bc5790f494c3552351d7",
+      "replaced": false
+    },
+    {
+      "member": "src__shader_recompiler__ir__passes__dead_code_elimination_pass.cpp.o",
+      "sha256": "6f0378f5da69cd34b6145114bcb0a7a035ba7e37390a5caee86fb40bfbb16f8d",
+      "previous_sha256": "6f0378f5da69cd34b6145114bcb0a7a035ba7e37390a5caee86fb40bfbb16f8d",
+      "replaced": false
+    },
+    {
+      "member": "src__shader_recompiler__ir__passes__ssa_rewrite_pass.cpp.o",
+      "sha256": "f828c0fc4cbe2eeaf8961218e0d2136ed86a33e9aa14b285a7f59b95298adc2a",
+      "previous_sha256": "f828c0fc4cbe2eeaf8961218e0d2136ed86a33e9aa14b285a7f59b95298adc2a",
+      "replaced": false
+    },
+    {
+      "member": "src__shader_recompiler__frontend__translate__vector_interpolation.cpp.o",
+      "sha256": "30baa10ee2b81ec2c8dd20d9cdfe92fe940da9281ac1a3fff0c6c2e646962883",
+      "previous_sha256": "30baa10ee2b81ec2c8dd20d9cdfe92fe940da9281ac1a3fff0c6c2e646962883",
+      "replaced": false
+    },
+    {
+      "member": "src__shader_recompiler__frontend__translate__export.cpp.o",
+      "sha256": "f75eed1bf1502aad276b06e3f6922a2522c2a2eb69f8eef996cc9dd05364346b",
+      "previous_sha256": "f75eed1bf1502aad276b06e3f6922a2522c2a2eb69f8eef996cc9dd05364346b",
+      "replaced": false
+    },
+    {
+      "member": "src__shader_recompiler__frontend__translate__scalar_alu.cpp.o",
+      "sha256": "bbc006edf5e0c46d3fe9f9594c33f5ddd0f383c21bab6bec209c0311514ba378",
+      "previous_sha256": "bbc006edf5e0c46d3fe9f9594c33f5ddd0f383c21bab6bec209c0311514ba378",
+      "replaced": false
+    },
+    {
+      "member": "src__shader_recompiler__frontend__translate__scalar_flow.cpp.o",
+      "sha256": "0df68cdfd57257b821474c6b71f3642a75aac841c422884da396a719401d0c7a",
+      "previous_sha256": "0df68cdfd57257b821474c6b71f3642a75aac841c422884da396a719401d0c7a",
+      "replaced": false
+    },
+    {
+      "member": "src__shader_recompiler__frontend__translate__translate.cpp.o",
+      "sha256": "6cd1af084c486f193abf2183b7f2dd1b15932dd4b8993637fcce19ba92d3feea",
+      "previous_sha256": "6cd1af084c486f193abf2183b7f2dd1b15932dd4b8993637fcce19ba92d3feea",
+      "replaced": false
+    },
+    {
+      "member": "src__shader_recompiler__frontend__translate__vector_memory.cpp.o",
+      "sha256": "a7a38bcfa7e7c9a8234b80160a5d7481e9a1bd418a75ea6a71302005605fa0c9",
+      "previous_sha256": "a7a38bcfa7e7c9a8234b80160a5d7481e9a1bd418a75ea6a71302005605fa0c9",
+      "replaced": false
+    },
+    {
+      "member": "src__shader_recompiler__frontend__translate__scalar_memory.cpp.o",
+      "sha256": "cb6dcd55fed0d70e87c30efbc68f3ce9f4ee9fc0ecdc141042b639db31fa3219",
+      "previous_sha256": "cb6dcd55fed0d70e87c30efbc68f3ce9f4ee9fc0ecdc141042b639db31fa3219",
+      "replaced": false
+    },
+    {
+      "member": "src__shader_recompiler__frontend__translate__vector_alu.cpp.o",
+      "sha256": "8ad17b790ae8fb611c9b800bb4745045c159adaec6de4f2744c453d13a96365e",
+      "previous_sha256": "8ad17b790ae8fb611c9b800bb4745045c159adaec6de4f2744c453d13a96365e",
+      "replaced": false
+    },
+    {
+      "member": "src__shader_recompiler__frontend__translate__data_share.cpp.o",
+      "sha256": "65387eb421f2a805532c99fdc7591031aa2fad9c27f15b36cdc3ce83926b46ae",
+      "previous_sha256": "65387eb421f2a805532c99fdc7591031aa2fad9c27f15b36cdc3ce83926b46ae",
+      "replaced": false
+    },
+    {
+      "member": "src__shader_recompiler__ir__microinstruction.cpp.o",
+      "sha256": "c4e2471155748df51fc1bcdd53eb1c0d37aeb8e35e904d230d6394aa960df625",
+      "previous_sha256": "c4e2471155748df51fc1bcdd53eb1c0d37aeb8e35e904d230d6394aa960df625",
+      "replaced": false
+    },
+    {
+      "member": "src__shader_recompiler__ir__post_order.cpp.o",
+      "sha256": "af428fb0a1a43e0d7c4e910f3346266c969beeacf4db5fc0d7cd95a275812390",
+      "previous_sha256": "af428fb0a1a43e0d7c4e910f3346266c969beeacf4db5fc0d7cd95a275812390",
+      "replaced": false
+    },
+    {
+      "member": "src__shader_recompiler__ir__type.cpp.o",
+      "sha256": "09d9d46e1258314c1d03e9472d007ee4414f115075a914b71c18236d6aacba01",
+      "previous_sha256": "09d9d46e1258314c1d03e9472d007ee4414f115075a914b71c18236d6aacba01",
+      "replaced": false
+    },
+    {
+      "member": "src__shader_recompiler__ir__program.cpp.o",
+      "sha256": "7df8377b53bab0539097a38769b701deff220be13ecb741413117fe032bb79d7",
+      "previous_sha256": "7df8377b53bab0539097a38769b701deff220be13ecb741413117fe032bb79d7",
+      "replaced": false
+    },
+    {
+      "member": "src__shader_recompiler__ir__ir_emitter.cpp.o",
+      "sha256": "9041b23f1d831a2d697dcaad30bbf5a003539a42f22f0b50b01d5d48da09bd0d",
+      "previous_sha256": "9041b23f1d831a2d697dcaad30bbf5a003539a42f22f0b50b01d5d48da09bd0d",
+      "replaced": false
+    },
+    {
+      "member": "src__shader_recompiler__ir__patch.cpp.o",
+      "sha256": "e09b53462d76ff13191bc9ad2fd5045bf6794c3d5f3f927cdc25c61b2172cd7e",
+      "previous_sha256": "e09b53462d76ff13191bc9ad2fd5045bf6794c3d5f3f927cdc25c61b2172cd7e",
+      "replaced": false
+    },
+    {
+      "member": "src__shader_recompiler__ir__abstract_syntax_list.cpp.o",
+      "sha256": "6bf218ce01f4190567a7e42ad1539ed1538d54ba39a85f198d5a54c7bc40e8f4",
+      "previous_sha256": "6bf218ce01f4190567a7e42ad1539ed1538d54ba39a85f198d5a54c7bc40e8f4",
+      "replaced": false
+    },
+    {
+      "member": "src__shader_recompiler__ir__basic_block.cpp.o",
+      "sha256": "ee691013f034a66a08b13cc71f90d0ffaa36672195fad80149cd9cdb996656a1",
+      "previous_sha256": "ee691013f034a66a08b13cc71f90d0ffaa36672195fad80149cd9cdb996656a1",
+      "replaced": false
+    },
+    {
+      "member": "src__shader_recompiler__ir__value.cpp.o",
+      "sha256": "06597414a710ff710e868702f17f2e6b3f1892e6599ba507d97bdbf7fe17da87",
+      "previous_sha256": "06597414a710ff710e868702f17f2e6b3f1892e6599ba507d97bdbf7fe17da87",
+      "replaced": false
+    },
+    {
+      "member": "src__shader_recompiler__ir__opcodes.cpp.o",
+      "sha256": "d4d230550dd9ee7ed236fa937cf88ce36c7d27e88001f4806c3bdf1855986e7d",
+      "previous_sha256": "d4d230550dd9ee7ed236fa937cf88ce36c7d27e88001f4806c3bdf1855986e7d",
+      "replaced": false
+    },
+    {
+      "member": "src__shader_recompiler__ir__attribute.cpp.o",
+      "sha256": "89e42e6b71a012f8edc5351bce968fa972104868801652416b8bbeb55861e310",
+      "previous_sha256": "89e42e6b71a012f8edc5351bce968fa972104868801652416b8bbeb55861e310",
+      "replaced": false
+    },
+    {
+      "member": "src__shader_recompiler__frontend__format.cpp.o",
+      "sha256": "91d01f8f37ccb6cf5ae031061306c7d21af4886dce53d45388c1874d2b639a0c",
+      "previous_sha256": "91d01f8f37ccb6cf5ae031061306c7d21af4886dce53d45388c1874d2b639a0c",
+      "replaced": false
+    },
+    {
+      "member": "src__shader_recompiler__frontend__copy_shader.cpp.o",
+      "sha256": "8774c6c2c1f1787fac1a9781f4a38a75f59c55dda2eb1d6370d6c0a6795cdbeb",
+      "previous_sha256": "8774c6c2c1f1787fac1a9781f4a38a75f59c55dda2eb1d6370d6c0a6795cdbeb",
+      "replaced": false
+    },
+    {
+      "member": "src__shader_recompiler__frontend__instruction.cpp.o",
+      "sha256": "40bc8ba1bf1e6dd17d08b1b13a174ddcc8640f2b18a62165e330c1f300177564",
+      "previous_sha256": "40bc8ba1bf1e6dd17d08b1b13a174ddcc8640f2b18a62165e330c1f300177564",
+      "replaced": false
+    },
+    {
+      "member": "src__shader_recompiler__frontend__structured_control_flow.cpp.o",
+      "sha256": "41182caa4237db04f156be4c9f70e76628906f5929d608a71d43d1b9ee16c287",
+      "previous_sha256": "41182caa4237db04f156be4c9f70e76628906f5929d608a71d43d1b9ee16c287",
+      "replaced": false
+    },
+    {
+      "member": "src__shader_recompiler__frontend__fetch_shader.cpp.o",
+      "sha256": "5eab9a0a03c65b359ff242169f60a8e9ce449348234f4c1bb89e6c56d4972345",
+      "previous_sha256": "5eab9a0a03c65b359ff242169f60a8e9ce449348234f4c1bb89e6c56d4972345",
+      "replaced": false
+    },
+    {
+      "member": "src__shader_recompiler__frontend__control_flow_graph.cpp.o",
+      "sha256": "6ddf2a0b0aab4568477221b1b050a78d402d29e0d5bf4932e4544ef8d51e01bb",
+      "previous_sha256": "6ddf2a0b0aab4568477221b1b050a78d402d29e0d5bf4932e4544ef8d51e01bb",
+      "replaced": false
+    },
+    {
+      "member": "src__shader_recompiler__frontend__decode.cpp.o",
+      "sha256": "1760d0ffae3aad1c60e5bb9c558b5f44dabd69675e37667bfd324abd3bd806e1",
+      "previous_sha256": "1760d0ffae3aad1c60e5bb9c558b5f44dabd69675e37667bfd324abd3bd806e1",
+      "replaced": false
+    },
+    {
+      "member": "src__shader_recompiler__recompiler.cpp.o",
+      "sha256": "17d6af354eeda8ed63466319096d1df1550b20581add565c9ef00e633e7c110e",
+      "previous_sha256": "17d6af354eeda8ed63466319096d1df1550b20581add565c9ef00e633e7c110e",
+      "replaced": false
+    },
+    {
+      "member": "src__video_core__buffer_cache__buffer_cache.cpp.o",
+      "sha256": "330bea0cb38c97bf72e7acaa17678e56e256a311d8166011c3311089c841857b",
+      "previous_sha256": "330bea0cb38c97bf72e7acaa17678e56e256a311d8166011c3311089c841857b",
+      "replaced": true
+    },
+    {
+      "member": "src__video_core__buffer_cache__fault_manager.cpp.o",
+      "sha256": "562bb387061242aa5b8fb84d91b2d46cf4a40355a9d9429b6b12ba9a48b5a694",
+      "previous_sha256": "562bb387061242aa5b8fb84d91b2d46cf4a40355a9d9429b6b12ba9a48b5a694",
+      "replaced": false
+    },
+    {
+      "member": "src__video_core__buffer_cache__buffer.cpp.o",
+      "sha256": "6e398f274542743a219a1bb7a1c6923c07a4ee47a71de9c8246656d990bdf371",
+      "previous_sha256": "6e398f274542743a219a1bb7a1c6923c07a4ee47a71de9c8246656d990bdf371",
+      "replaced": false
+    },
+    {
+      "member": "src__video_core__amdgpu__regs.cpp.o",
+      "sha256": "d6ef35f52bf9ae970b38a667cf1642a7b581110692f57faf9caf22c19e239b65",
+      "previous_sha256": "d6ef35f52bf9ae970b38a667cf1642a7b581110692f57faf9caf22c19e239b65",
+      "replaced": false
+    },
+    {
+      "member": "src__video_core__amdgpu__liverpool.cpp.o",
+      "sha256": "88a755df0b42591a897d3efff5d320cf98001bf3e5a5a628656cf58829987be5",
+      "previous_sha256": "95051a12801fbcdc806b96e31a9eaab589d6566603b78cdcedece1b7aa1b2f48",
+      "replaced": true
+    },
+    {
+      "member": "src__video_core__amdgpu__tiling.cpp.o",
+      "sha256": "f9e506d6309668f64e3bd5ac07585f08330abcb75204cfd640ea0861d63cc560",
+      "previous_sha256": "f9e506d6309668f64e3bd5ac07585f08330abcb75204cfd640ea0861d63cc560",
+      "replaced": false
+    },
+    {
+      "member": "src__video_core__amdgpu__pixel_format.cpp.o",
+      "sha256": "b2c91cee3818715a628950a474b03288a9c4d153b19300cda667a65e49a90c52",
+      "previous_sha256": "b2c91cee3818715a628950a474b03288a9c4d153b19300cda667a65e49a90c52",
+      "replaced": false
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_compute_pipeline.cpp.o",
+      "sha256": "080bc78217abd73360e1dee5c293edf6bc414b4111c521aad908cfbf81be04c1",
+      "previous_sha256": "080bc78217abd73360e1dee5c293edf6bc414b4111c521aad908cfbf81be04c1",
+      "replaced": false
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_platform.cpp.o",
+      "sha256": "a00020ca36262e49f06dfc6685a6e74c6f14aa969ff543f3fda47e0777a1c134",
+      "previous_sha256": "a00020ca36262e49f06dfc6685a6e74c6f14aa969ff543f3fda47e0777a1c134",
+      "replaced": false
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_swapchain.cpp.o",
+      "sha256": "e69fef663bb132e6673ceb8965cd396977ee66e88c5226a7074876b693c6ebbd",
+      "previous_sha256": "e69fef663bb132e6673ceb8965cd396977ee66e88c5226a7074876b693c6ebbd",
+      "replaced": false
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_shader_util.cpp.o",
+      "sha256": "4a3084980411540edb469d4a963b3d1ae48140323ccdb955dd735dd7a432d24b",
+      "previous_sha256": "4a3084980411540edb469d4a963b3d1ae48140323ccdb955dd735dd7a432d24b",
+      "replaced": false
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_master_semaphore.cpp.o",
+      "sha256": "0bddb752c78b4515d48d14fafd0e4f747ad3b66bb721e6ecc7f6512d07c3941a",
+      "previous_sha256": "0bddb752c78b4515d48d14fafd0e4f747ad3b66bb721e6ecc7f6512d07c3941a",
+      "replaced": false
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_scheduler.cpp.o",
+      "sha256": "c0ad7d700d33ed40f867abf2a65d1099c7745598b25850a1e0497a1a3359db2c",
+      "previous_sha256": "c0ad7d700d33ed40f867abf2a65d1099c7745598b25850a1e0497a1a3359db2c",
+      "replaced": false
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__liverpool_to_vk.cpp.o",
+      "sha256": "aa690d9856320552efb58014ee712b226050c90ffdb6a7f9193ce5fdb9905f85",
+      "previous_sha256": "aa690d9856320552efb58014ee712b226050c90ffdb6a7f9193ce5fdb9905f85",
+      "replaced": false
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_graphics_pipeline.cpp.o",
+      "sha256": "9e47d1f6d6577d138acb64f9f7ec635a5dca607061bda722f0ceda1983cd7dd6",
+      "previous_sha256": "9e47d1f6d6577d138acb64f9f7ec635a5dca607061bda722f0ceda1983cd7dd6",
+      "replaced": false
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_common.cpp.o",
+      "sha256": "1886de5a5cb82f4821b8e0fd3499095212e0dfc33f59f1edac6beaa419e3904c",
+      "previous_sha256": "1886de5a5cb82f4821b8e0fd3499095212e0dfc33f59f1edac6beaa419e3904c",
+      "replaced": false
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_resource_pool.cpp.o",
+      "sha256": "2c21732e4b9ae3f44340cf5c6cd84eadce0544be285e6936ee003c8f5b2601ae",
+      "previous_sha256": "2c21732e4b9ae3f44340cf5c6cd84eadce0544be285e6936ee003c8f5b2601ae",
+      "replaced": false
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+      "sha256": "454557eb70ce544de00a489b4285b8739ff4f631c6215e203987612d1ed42a9e",
+      "previous_sha256": "454557eb70ce544de00a489b4285b8739ff4f631c6215e203987612d1ed42a9e",
+      "replaced": true
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_instance.cpp.o",
+      "sha256": "096ff2ed3c746898b38d4c3d56881f398fb845cd2e28bd2ee71e06e76df6bd8e",
+      "previous_sha256": "096ff2ed3c746898b38d4c3d56881f398fb845cd2e28bd2ee71e06e76df6bd8e",
+      "replaced": false
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_pipeline_serialization.cpp.o",
+      "sha256": "b69630c1c25b0bc8cf6cdb7862f4c72f427ef1132298310cdc0244c19f1d36f1",
+      "previous_sha256": "b69630c1c25b0bc8cf6cdb7862f4c72f427ef1132298310cdc0244c19f1d36f1",
+      "replaced": false
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_shader_hle.cpp.o",
+      "sha256": "7963bf966b15c680f65dae2d80d05ced8f12874e8790d69ddc83382f713e3ae4",
+      "previous_sha256": "7963bf966b15c680f65dae2d80d05ced8f12874e8790d69ddc83382f713e3ae4",
+      "replaced": true
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_pipeline_common.cpp.o",
+      "sha256": "382e13b3a432d1373042dba7839763b916d85b5351f405a777a5b1a4ceb25a07",
+      "previous_sha256": "382e13b3a432d1373042dba7839763b916d85b5351f405a777a5b1a4ceb25a07",
+      "replaced": false
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_pipeline_cache.cpp.o",
+      "sha256": "7a035cb255b8062a23c2e1045d05fa444a939caed0f10238576f9818a2d0e84a",
+      "previous_sha256": "7a035cb255b8062a23c2e1045d05fa444a939caed0f10238576f9818a2d0e84a",
+      "replaced": false
+    },
+    {
+      "member": "src__video_core__texture_cache__tile_manager.cpp.o",
+      "sha256": "0c7a616d5d8b0bb5f8df5c32d248a1aa1ef7f408675e6307a78183803078698d",
+      "previous_sha256": "0c7a616d5d8b0bb5f8df5c32d248a1aa1ef7f408675e6307a78183803078698d",
+      "replaced": false
+    },
+    {
+      "member": "src__video_core__texture_cache__texture_cache.cpp.o",
+      "sha256": "81a975e5e3256b9b1f28c20eab4ba5e8216254f78279d852fac180d39b743bce",
+      "previous_sha256": "6b3c45c42473eb0781a9c0dd147c8189b40c7546daffda0ca0fb5dc8b37dbc79",
+      "replaced": true
+    },
+    {
+      "member": "src__video_core__texture_cache__blit_helper.cpp.o",
+      "sha256": "09b4ad7e0bdc87cb7f68688f71b651f488b32348e8fd8b47f2fde625650f469a",
+      "previous_sha256": "09b4ad7e0bdc87cb7f68688f71b651f488b32348e8fd8b47f2fde625650f469a",
+      "replaced": false
+    },
+    {
+      "member": "src__video_core__texture_cache__image_view.cpp.o",
+      "sha256": "9743b2185523467c38f3d3aae268241ca91c517087309e0e2690387c27cc2fa1",
+      "previous_sha256": "9743b2185523467c38f3d3aae268241ca91c517087309e0e2690387c27cc2fa1",
+      "replaced": false
+    },
+    {
+      "member": "src__video_core__texture_cache__image_info.cpp.o",
+      "sha256": "93dce0b60994ea9dfebb5fa51ddcc2b634f4cbf12ac0a5e8a099f4824cdb1aa9",
+      "previous_sha256": "93dce0b60994ea9dfebb5fa51ddcc2b634f4cbf12ac0a5e8a099f4824cdb1aa9",
+      "replaced": false
+    },
+    {
+      "member": "src__video_core__texture_cache__host_compatibility.cpp.o",
+      "sha256": "7e63626bf3c6fcc29fee40700a47c33a382195411b62c8c3b43dd77f32d7c626",
+      "previous_sha256": "7e63626bf3c6fcc29fee40700a47c33a382195411b62c8c3b43dd77f32d7c626",
+      "replaced": false
+    },
+    {
+      "member": "src__video_core__texture_cache__sampler.cpp.o",
+      "sha256": "e56fc20e1e844b7382451a8cddd115a996b312e0276a78e6f790e5754a4f38b2",
+      "previous_sha256": "e56fc20e1e844b7382451a8cddd115a996b312e0276a78e6f790e5754a4f38b2",
+      "replaced": false
+    },
+    {
+      "member": "src__video_core__texture_cache__image.cpp.o",
+      "sha256": "4a202617866d332aac5fea157d912cee5dbf53dd69701b633c3d3bed59196426",
+      "previous_sha256": "4a202617866d332aac5fea157d912cee5dbf53dd69701b633c3d3bed59196426",
+      "replaced": false
+    },
+    {
+      "member": "src__video_core__page_manager.cpp.o",
+      "sha256": "8a2e9b2fc27d13d3b078f1da81a0013e86b2f83b5070ffe5db0fd545b6921ae0",
+      "previous_sha256": "8a2e9b2fc27d13d3b078f1da81a0013e86b2f83b5070ffe5db0fd545b6921ae0",
+      "replaced": false
+    },
+    {
+      "member": "src__video_core__cache_storage.cpp.o",
+      "sha256": "500137b55b0dcf0e6326494e466b569281622d1112d918e5fc925413b1515107",
+      "previous_sha256": "500137b55b0dcf0e6326494e466b569281622d1112d918e5fc925413b1515107",
+      "replaced": false
+    },
+    {
+      "member": "t8_diag_switches.cpp.o",
+      "sha256": "372c2666fef135e882aca45fe62bb01b277ed1174dafdbf4c5805ffe09189084",
+      "previous_sha256": "372c2666fef135e882aca45fe62bb01b277ed1174dafdbf4c5805ffe09189084",
+      "replaced": false
+    },
+    {
+      "member": "exit_hooks.cpp.o",
+      "sha256": "24520af6c97ea0090835fe7ae38609f9ab219ce7038114d3bb4276125a9f090c",
+      "previous_sha256": "24520af6c97ea0090835fe7ae38609f9ab219ce7038114d3bb4276125a9f090c",
+      "replaced": false
+    }
+  ],
+  "reused_banks": {
+    "bank": {
+      "status": "PASS",
+      "queries": 153660,
+      "seed": 5240,
+      "sanitizers": [
+        "ASan",
+        "UBSan"
+      ],
+      "literal_iterator_and_selector": true,
+      "one_query_exact": true,
+      "consumer_policy": "buffer_cache untouched",
+      "cases": [
+        "all modes / ensure_valid",
+        "order and size preference",
+        "empty page",
+        "page boundary",
+        "multipage unique visits",
+        "later page overlaps",
+        "unregister/reused IDs",
+        "bool early exit",
+        "stateless stale Picked",
+        "nested traversal independence",
+        "bucket ID order"
+      ],
+      "limits": [
+        "Fake images and page table; no GPU or physical validation"
+      ]
+    },
+    "registration-switch": {
+      "status": "PASS",
+      "source_header_sha256": "4f3812115ad7e1d33064d7421f2701f2ac2b78f8b1137885f7dbd74cb42e46fa",
+      "literal_registration_and_iterator": true,
+      "sanitizers": [
+        "ASan",
+        "UBSan"
+      ],
+      "returncode": 0,
+      "output": "registration/unregistration/ID reuse/order/full address PASS; rejected_reads=0\n"
+    },
+    "registration-linux": {
+      "status": "PASS",
+      "source_header_sha256": "4f3812115ad7e1d33064d7421f2701f2ac2b78f8b1137885f7dbd74cb42e46fa",
+      "literal_registration_and_iterator": true,
+      "sanitizers": [
+        "ASan",
+        "UBSan"
+      ],
+      "returncode": 0,
+      "output": "registration/unregistration/ID reuse/order/full address PASS; rejected_reads=0\n"
+    }
+  },
+  "closure_evidence": {
+    "task": "T2161",
+    "base_archive": {
+      "path": "out/t2152-f2/libvideocore-f2.a",
+      "sha256": "8e9830558647f0e9ef3bdc6c233cdbd854540c8e9ef72d5dd078fc6e2d067c3b",
+      "members": 187
+    },
+    "source_commit": "fcbe4532178275cc4db829c7413b65ef985b0d59",
+    "source_equivalent_to_T2154": "7b41b14e0767d0cb3dc7c9b8eab44c41642ceab2",
+    "renderer_tree_identical": true,
+    "delta": [
+      "renderer/base133/base/video_core/texture_cache/texture_cache.h",
+      "renderer/base133/layers/01/texture_cache.cpp"
+    ],
+    "affected_members": {
+      "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o": [
+        "renderer/base133/base/video_core/texture_cache/texture_cache.h"
+      ],
+      "backend.cpp.o": [
+        "renderer/base133/base/video_core/texture_cache/texture_cache.h"
+      ],
+      "src__video_core__buffer_cache__buffer_cache.cpp.o": [
+        "renderer/base133/base/video_core/texture_cache/texture_cache.h"
+      ],
+      "src__video_core__amdgpu__liverpool.cpp.o": [
+        "renderer/base133/base/video_core/texture_cache/texture_cache.h"
+      ],
+      "src__video_core__renderer_vulkan__vk_shader_hle.cpp.o": [
+        "renderer/base133/base/video_core/texture_cache/texture_cache.h"
+      ],
+      "src__video_core__texture_cache__texture_cache.cpp.o": [
+        "renderer/base133/base/video_core/texture_cache/texture_cache.h",
+        "renderer/base133/layers/01/texture_cache.cpp"
+      ]
+    },
+    "closure": 6,
+    "registration_implementation_member": "src__video_core__texture_cache__texture_cache.cpp.o",
+    "reused_banks": {
+      "bank": {
+        "status": "PASS",
+        "queries": 153660,
+        "seed": 5240,
+        "sanitizers": [
+          "ASan",
+          "UBSan"
+        ],
+        "literal_iterator_and_selector": true,
+        "one_query_exact": true,
+        "consumer_policy": "buffer_cache untouched",
+        "cases": [
+          "all modes / ensure_valid",
+          "order and size preference",
+          "empty page",
+          "page boundary",
+          "multipage unique visits",
+          "later page overlaps",
+          "unregister/reused IDs",
+          "bool early exit",
+          "stateless stale Picked",
+          "nested traversal independence",
+          "bucket ID order"
+        ],
+        "limits": [
+          "Fake images and page table; no GPU or physical validation"
+        ]
+      },
+      "registration-switch": {
+        "status": "PASS",
+        "source_header_sha256": "4f3812115ad7e1d33064d7421f2701f2ac2b78f8b1137885f7dbd74cb42e46fa",
+        "literal_registration_and_iterator": true,
+        "sanitizers": [
+          "ASan",
+          "UBSan"
+        ],
+        "returncode": 0,
+        "output": "registration/unregistration/ID reuse/order/full address PASS; rejected_reads=0\n"
+      },
+      "registration-linux": {
+        "status": "PASS",
+        "source_header_sha256": "4f3812115ad7e1d33064d7421f2701f2ac2b78f8b1137885f7dbd74cb42e46fa",
+        "literal_registration_and_iterator": true,
+        "sanitizers": [
+          "ASan",
+          "UBSan"
+        ],
+        "returncode": 0,
+        "output": "registration/unregistration/ID reuse/order/full address PASS; rejected_reads=0\n"
+      }
+    },
+    "bank_inputs": {
+      "out/wt-e2-fixed/metadata/t2154/verification.json": "a316b41df800406eeb08ba3a7d1d4f619822fe35240ffde0e241cb54a2787eb3",
+      "out/wt-e2-fixed/metadata/t2154/bank.json": "d10b46b76e3ed3ff0b1d1db6b3af086527974cafd7bc8a0d3cdf7a6e8d6aaef2",
+      "out/wt-e2-fixed/metadata/t2154/registration-switch.json": "8fb84955ce81dec417bb1834d8ea938ecf73ba262d84c813c017f011ed007fff",
+      "out/wt-e2-fixed/metadata/t2154/registration-linux.json": "8fb84955ce81dec417bb1834d8ea938ecf73ba262d84c813c017f011ed007fff"
+    },
+    "limits": [
+      "No bank rerun; complete renderer-tree equivalence binds banked delta to integrated sources.",
+      "Closure uses actual selected generated receipts plus previously accredited T2152 closure; inherited members retain their existing provenance limits."
+    ]
+  },
+  "inputs": {
+    "out/wt-e2-fixed/metadata/tasks/T2152/receipt.json": "9a424365f376b73accb497be336bbac02919bcfdde9fc85d23896114ad098311",
+    "out/wt-e2-fixed/metadata/t2154/verification.json": "a316b41df800406eeb08ba3a7d1d4f619822fe35240ffde0e241cb54a2787eb3",
+    "out/t2161-f2/objects.json": "c6d5c7892ffedf9f15967d8bba9968018c67355c5a7f9dedff849712d640c23e",
+    "out/t2161-f2/recipe.json": "b70032370aeb5f89e4a7df091c0eb786a846571efcf1d74fd0a7fc2d3210a3ad",
+    "out/t2161-f2/closure.json": "b970dc9ee651c963b2fa73b99ac765362e593661733304de68f7aa8848437304"
+  },
+  "limits": [
+    "No repeated bank; final T2154 bank evidence reused. Six consumers rebuilt from integrated sources with generated receipts.",
+    "No NRO/FTP or global functional approval; partial #5219 only.",
+    "Inherited dependency/provenance limits remain in T2147/T2152 receipts."
+  ],
+  "utc": "2026-12-02T18:53:11.060581+00:00",
+  "compile_source_remote_verified": "fcbe4532178275cc4db829c7413b65ef985b0d59 refs/heads/e2/t2161-f2-buckets",
+  "temporaries_retained": "/tmp/me1-build/t2161",
+  "disk_free": {
+    "/mnt/c": 229447925760,
+    "/mnt/v": 286068047872,
+    "/": 802318852096
+  }
+}
