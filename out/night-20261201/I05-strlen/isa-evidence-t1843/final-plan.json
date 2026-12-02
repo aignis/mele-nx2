@@ -1,0 +1,12 @@
+{
+  "status": "PENDING_FINAL_ARTIFACTS",
+  "checks": [
+    "Verify definitive verification.json clean_link/check_nro and every artifact hash before/after audit",
+    "Verify final 546 selected inputs and 554 LOAD providers; only ON lift_dispatch.o changed; OFF excluded",
+    "Bind every allocated selected object section and supported relocation to actual linked providers; account for discarded sections and veneers explicitly",
+    "Final executable-section/segment decoder and raw-word coverage; no address-only inheritance",
+    "Revalidate readonly-zero libgcc guards, unwind instructions and wrappers on final ELF",
+    "Compare all mapped NRO bytes against ELF excluding generated 128-byte header; verify zero alignment padding",
+    "Retain partial inherited source-object provenance, no global PASS or physical claim"
+  ]
+}
