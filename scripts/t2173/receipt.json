@@ -1,0 +1,82 @@
+{
+  "task": "T2173",
+  "seed": 5240,
+  "warmup": 5,
+  "repetitions": 21,
+  "limits": [
+    "PC fake images, std::map and vector substitute for small_vector",
+    "CPU includes identical fixture construction, registration and correctness checks; not isolated iterator CPU",
+    "No Switch2 inference; bucket footprint is payload only"
+  ],
+  "before": {
+    "median_ns": 85745000,
+    "mean_ns": 85888000,
+    "stdev_ns": 2749231.238000907,
+    "min_ns": 82508000,
+    "max_ns": 91790000,
+    "sha256": "3bde6b53ad050f2db38420fe8e630127e0faca52a65aa412750a92c260880c2a",
+    "counts_two_caches_with_registration": [
+      18203556,
+      4234528,
+      2117264,
+      40170,
+      160680
+    ]
+  },
+  "walk": {
+    "median_ns": 53460000,
+    "mean_ns": 53743047.61904762,
+    "stdev_ns": 1528905.1467043492,
+    "min_ns": 51727000,
+    "max_ns": 57850000,
+    "sha256": "dbd935f3d00f37573da8ab87b8573e85609c0fb8a6965e3270b8056925d16e5b",
+    "counts_two_caches_with_registration": [
+      16086292,
+      0,
+      0,
+      40170,
+      160680
+    ]
+  },
+  "bucket": {
+    "median_ns": 51967000,
+    "mean_ns": 51541952.38095238,
+    "stdev_ns": 1780701.4481992896,
+    "min_ns": 47851000,
+    "max_ns": 55134000,
+    "sha256": "af9777a8bdcf7663aaf08a7c629a07d5684af008b678fa0f28229f3264295467",
+    "counts_two_caches_with_registration": [
+      14299372,
+      0,
+      0,
+      40170,
+      964080
+    ]
+  },
+  "source_commits": [
+    "84d4b912eda12586f813667aa8a1f93aaa20a2ef",
+    "253348a7b490a76e67a5334ad251611e6d9934b3",
+    "7b41b14e0767d0cb3dc7c9b8eab44c41642ceab2"
+  ],
+  "count_columns": [
+    "slot_reads",
+    "Picked_flag_writes",
+    "temporary_appends",
+    "bucket_entries_one_cache",
+    "bucket_payload_bytes_one_cache"
+  ],
+  "correctness": "Both existing ASan/UBSan banks rerun: 153660 differential queries PASS each; correctness.log",
+  "input_banks": [
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2149-5219-walk/bank/bank.cpp",
+      "sha256": "9236ebe66e7811b06568fa86e38e36822785b538c491d89c7124329b8771b279"
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2154-bucket-entry/bank/bank.cpp",
+      "sha256": "95654d511ecf56e4a5766b0fbb8f2bdfc50300edcd06fe68c41a2a0a62a4428d"
+    }
+  ],
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "conclusion": "Walk median CPU -37.65% vs reference in whole-fixture PC bank; Bucket -2.79% vs Walk, overlapping ranges and dispersion: incremental CPU improvement unconfirmed. Bucket slot reads -11.11%, payload 6x; no physical inference. Series sequential, frequency uncontrolled.",
+  "clock": "std::clock process CPU time, nanoseconds"
+}
