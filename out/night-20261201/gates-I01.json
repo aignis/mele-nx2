@@ -1,0 +1,9 @@
+{
+  "verification_sha256": "42208545815f7fdeb56a5a0558c5c270cffc242645dfc30b013b74773bd2be4d",
+  "nro_sha256": "07be2272ea3355f0d38bccc363c0af52dfd1c3d84a0559617fda49ca3fbc9e54",
+  "dictamens": {
+    "review-final.txt": "5e8344e26187ed2ee8c23e553a8bbe204e7b750317b0ffe0089507af037cbb8d",
+    "startup-review.txt": "d78e4dda821a2bd3155b0fe6f05f32cb59bf4d7cab8ea2fb6f4aa01bc8371789",
+    "isa.json": "d310ab0b8a92b7942d29ffb564965c9d30521bfb37c71bd8edd1b02245b91a2e"
+  }
+}
