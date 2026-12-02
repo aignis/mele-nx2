@@ -1,0 +1,155 @@
+{
+  "task": "T1962",
+  "guest_image_sha256": "f0ebd7260812d4a0e9eab4b81b6c76ba2743bd320ee1803ff2f3b7f90aa6563a",
+  "top_callers": [
+    {
+      "caller": "0x164a28b",
+      "delta_live": 163372096,
+      "delta_blocks": 106711,
+      "live": 309367312,
+      "blocks": 703638,
+      "kind": "direct_rel32",
+      "call_start": "0x164a286",
+      "call_bytes": "e8f5ab6a00",
+      "target": "0x1cf4e80",
+      "post_call": "4885c074025dc30f0b0f0b9090909090"
+    },
+    {
+      "caller": "0x6a0b83",
+      "delta_live": 42732064,
+      "delta_blocks": 102,
+      "live": 119251856,
+      "blocks": 634,
+      "kind": "direct_rel32",
+      "call_start": "0x6a0b7e",
+      "call_bytes": "e8cd406501",
+      "target": "0x1cf4c50",
+      "post_call": "4885c074244889c74181fd0111000044"
+    },
+    {
+      "caller": "0x6f7ef4",
+      "delta_live": 33863728,
+      "delta_blocks": 4854,
+      "live": 33916416,
+      "blocks": 7993,
+      "kind": "indirect_call_RAX_plus_16",
+      "call_start": "0x6f7ef1",
+      "call_bytes": "ff5010",
+      "target": null,
+      "post_call": "498946284c89f74889de4889c24883c4"
+    },
+    {
+      "caller": "0x62e82b",
+      "delta_live": 18239072,
+      "delta_blocks": 129313,
+      "live": 284495392,
+      "blocks": 571564,
+      "kind": "indirect_call_RAX_plus_16",
+      "call_start": "0x62e828",
+      "call_bytes": "ff5010",
+      "target": null,
+      "post_call": "4989064883c4085b415e415f5dc39090"
+    },
+    {
+      "caller": "0xf2d9fa",
+      "delta_live": 8497808,
+      "delta_blocks": 280,
+      "live": 16964992,
+      "blocks": 858,
+      "kind": "indirect_call_RAX_plus_16",
+      "call_start": "0xf2d9f7",
+      "call_bytes": "ff5010",
+      "target": null,
+      "post_call": "488b9d08ffffff488943688b9530ffff"
+    },
+    {
+      "caller": "0xf7dba6",
+      "delta_live": 6197376,
+      "delta_blocks": 118,
+      "live": 7438848,
+      "blocks": 137,
+      "kind": "indirect_call_RAX_plus_16",
+      "call_start": "0xf7dba3",
+      "call_bytes": "ff5010",
+      "target": null,
+      "post_call": "498947108b55cc418b4718418b4f1c01"
+    },
+    {
+      "caller": "0x8fd229",
+      "delta_live": 2416288,
+      "delta_blocks": 225,
+      "live": 2881024,
+      "blocks": 401,
+      "kind": "indirect_call_RAX_plus_16",
+      "call_start": "0x8fd226",
+      "call_bytes": "ff5010",
+      "target": null,
+      "post_call": "498947388b55cc418b4740418b4f4401"
+    },
+    {
+      "caller": "0x177069c",
+      "delta_live": 2283424,
+      "delta_blocks": 84,
+      "live": 2283424,
+      "blocks": 84,
+      "kind": "indirect_call_RAX_plus_16",
+      "call_start": "0x1770699",
+      "call_bytes": "ff5010",
+      "target": null,
+      "post_call": "488b55b8488942388b45cc8b4a408b72"
+    },
+    {
+      "caller": "0xfb86b7",
+      "delta_live": 2075888,
+      "delta_blocks": 84,
+      "live": 2304448,
+      "blocks": 120,
+      "kind": "indirect_call_RAX_plus_16",
+      "call_start": "0xfb86b4",
+      "call_bytes": "ff5010",
+      "target": null,
+      "post_call": "488b4dc0488941108b41188b55cc8b49"
+    },
+    {
+      "caller": "0xfb966d",
+      "delta_live": 1587088,
+      "delta_blocks": 107,
+      "live": 1962240,
+      "blocks": 264,
+      "kind": "indirect_call_RAX_plus_16",
+      "call_start": "0xfb966a",
+      "call_bytes": "ff5010",
+      "target": null,
+      "post_call": "488b7dc0488947108b45cc8b4f188b77"
+    },
+    {
+      "caller": "0x441f8",
+      "delta_live": 893344,
+      "delta_blocks": 2,
+      "live": 893344,
+      "blocks": 2,
+      "kind": "UNDECODED",
+      "call_start": "0x441f0",
+      "call_bytes": "0000004c89ffff10",
+      "target": null,
+      "post_call": "4989c64885c075084c89ffe8e81a0000"
+    },
+    {
+      "caller": "0x8aa9a8",
+      "delta_live": 769696,
+      "delta_blocks": 179,
+      "live": 819856,
+      "blocks": 189,
+      "kind": "indirect_call_RAX_plus_16",
+      "call_start": "0x8aa9a5",
+      "call_bytes": "ff5010",
+      "target": null,
+      "post_call": "498947584d8b67604d85e4750b41c787"
+    }
+  ],
+  "limits": [
+    "Direct return sites proved against exact flat guest image",
+    "No source-level semantic owner inferred",
+    "0x164a28b is checked malloc wrapper; its callers remain unattributed at this depth"
+  ]
+}
