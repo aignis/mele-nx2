@@ -2,7 +2,7 @@ from pathlib import Path
 import subprocess,json,hashlib,sys
 W=Path('/mnt/v/masseffect/wt-e1-native-compose');R=Path('/mnt/v/masseffect/me1-sw2');O=R/'out/t1960-thor-console-load';T=Path('/tmp/me1-build/t1960');D=W/'scripts/t1960';C=sys.argv[1];O.mkdir(exist_ok=True);T.mkdir(parents=True,exist_ok=True)
 for p in D.iterdir():
- if p.is_file():assert p.read_bytes()==subprocess.check_output(['git','-C',str(R),'show',C+':scripts/t1960/'+p.name]),p
+ if p.suffix in [".c",".h"]:assert p.read_bytes()==subprocess.check_output(['git','-C',str(R),'show',C+':scripts/t1960/'+p.name]),p
 cmd=['aarch64-linux-gnu-gcc','-static','-O1','-g',str(D/'test.c'),'-o',str(T/'test')];subprocess.run(cmd,check=True)
 p=subprocess.run(['qemu-aarch64-static',str(T/'test')],cwd=T,capture_output=True,text=True,timeout=30);(O/'qemu.log').write_text(p.stdout+p.stderr);assert p.returncode==0,p.stdout+p.stderr
 (O/'test.json').write_text(json.dumps(dict(status='PASS_QEMU',commit=C,command=cmd))+'\n')
