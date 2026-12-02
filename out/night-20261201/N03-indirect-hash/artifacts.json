@@ -1,0 +1,27 @@
+{
+  "nro": {
+    "path": "out/night-20261201/N03-indirect-hash/N03-indirect-hash-ME1.nro",
+    "sha256": "e32f3d66b43baeafb52cabcd18ebab0a143e864eac275c91d8ff732c659a02a9",
+    "bytes": 190664760
+  },
+  "elf_raw": {
+    "path": "out/night-20261201/N03-indirect-hash/N03-indirect-hash-ME1.elf",
+    "sha256": "a5b2320a5e38ff9e1245c99e0de7ffcb1b4eff6974446bc0f37230bf9ab61dc7",
+    "bytes": 387044216
+  },
+  "elf_final": {
+    "path": "out/night-20261201/N03-indirect-hash/N03-indirect-hash-ME1-nx2.elf",
+    "sha256": "e47f5f3e3020916876133526395939f2b8cd96687e57a7b676bfd4519c711455",
+    "bytes": 387044216
+  },
+  "map": {
+    "path": "out/night-20261201/N03-indirect-hash/N03-indirect-hash-ME1.map",
+    "sha256": "437ea74c61059555d203b28b474fae81759cc8c18cff4fc6fef8a7f5b4620195",
+    "bytes": 29343732
+  },
+  "nacp": {
+    "path": "out/night-20261201/N03-indirect-hash/N03-indirect-hash-ME1.nacp",
+    "sha256": "4d6c52fac33aa0e2ba81b6d82cd1614d5c4f939ffd276a07a88e0ffa009f19a4",
+    "bytes": 16384
+  }
+}

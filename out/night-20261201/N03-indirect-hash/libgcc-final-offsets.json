@@ -1,0 +1,47 @@
+{
+  "status": "PASS",
+  "patches": [
+    {
+      "symbol": "_Unwind_RaiseException_Phase2",
+      "delta": 184,
+      "file_offset": 173033400,
+      "address": 172967864,
+      "before": "0xd53b2521",
+      "after": "0xd503201f"
+    },
+    {
+      "symbol": "_Unwind_ForcedUnwind_Phase2",
+      "delta": 212,
+      "file_offset": 173033748,
+      "address": 172968212,
+      "before": "0xd53b2521",
+      "after": "0xd503201f"
+    },
+    {
+      "symbol": "__arm_za_disable",
+      "delta": 12,
+      "file_offset": 173042108,
+      "address": 172976572,
+      "before": "0xd53bd0ae",
+      "after": "0xd503201f"
+    },
+    {
+      "symbol": "__arm_za_disable",
+      "delta": 32,
+      "file_offset": 173042128,
+      "address": 172976592,
+      "before": "0xd51bd0bf",
+      "after": "0xd503201f"
+    },
+    {
+      "symbol": "__arm_tpidr2_save",
+      "delta": 12,
+      "file_offset": 173042156,
+      "address": 172976620,
+      "before": "0xd53bd0ae",
+      "after": "0xd503201f"
+    }
+  ],
+  "exhaustive_output_equal": true,
+  "script_sha256": "73c69be39afbd14304f8a95e9ae5bb1e9bb4cbb15fb571339b70bf441b9ca8c8"
+}

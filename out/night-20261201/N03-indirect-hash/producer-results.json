@@ -1,0 +1,394 @@
+{
+  "task": "T1781",
+  "status": "BANKS_PASS",
+  "source_commit": "9942c037f6c16eba5c5cd9610beddc4cb6deb4a8",
+  "remote_precompile": "9942c037f6c16eba5c5cd9610beddc4cb6deb4a8",
+  "tests": [
+    {
+      "name": "compile",
+      "command": [
+        "/usr/bin/python3",
+        "/mnt/v/masseffect/wt-e1-native-compose/scripts/compile_with_receipt.py",
+        "--object",
+        "/tmp/me1-build/t1781/dispatch_gen.o",
+        "--output-receipt",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hash/compile-receipt.json",
+        "--source-repo",
+        "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869",
+        "--source-commit",
+        "9942c037f6c16eba5c5cd9610beddc4cb6deb4a8",
+        "--generated-source",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hash/dispatch_gen.c",
+        "--transform-spec",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hash/transform.json",
+        "--",
+        "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-O2",
+        "-ffunction-sections",
+        "-mcpu=cortex-a78c+crypto",
+        "-mtp=soft",
+        "-fPIE",
+        "-D__SWITCH__",
+        "-c",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hash/dispatch_gen.c",
+        "-o",
+        "/tmp/me1-build/t1781/dispatch_gen.o"
+      ],
+      "returncode": 0,
+      "duration_s": 3.9232483060004597
+    },
+    {
+      "name": "build-qemu",
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-O2",
+        "-pthread",
+        "-static",
+        "/tmp/me1-build/t1781/dispatch_gen.o",
+        "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/indirect_hash_n02/counter.c",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/stubs.S",
+        "-o",
+        "/tmp/me1-build/t1781/counter-qemu"
+      ],
+      "returncode": 0,
+      "duration_s": 0.7679738669976359
+    },
+    {
+      "name": "counter-qemu",
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/tmp/me1-build/t1781/counter-qemu"
+      ],
+      "returncode": 0,
+      "duration_s": 0.29647310200016364
+    },
+    {
+      "name": "build-ubsan",
+      "command": [
+        "gcc",
+        "-O2",
+        "-pthread",
+        "-fsanitize=undefined",
+        "-fno-sanitize-recover=all",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hash/dispatch_gen.c",
+        "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/indirect_hash_n02/counter.c",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/stubs.S",
+        "-o",
+        "/tmp/me1-build/t1781/counter-ubsan"
+      ],
+      "returncode": 0,
+      "duration_s": 3.0101716250028403
+    },
+    {
+      "name": "counter-ubsan",
+      "command": [
+        "/tmp/me1-build/t1781/counter-ubsan"
+      ],
+      "returncode": 0,
+      "duration_s": 0.11177498199685942
+    },
+    {
+      "name": "build-asan",
+      "command": [
+        "gcc",
+        "-O2",
+        "-pthread",
+        "-fsanitize=address",
+        "-fno-omit-frame-pointer",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hash/dispatch_gen.c",
+        "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/indirect_hash_n02/counter.c",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/stubs.S",
+        "-o",
+        "/tmp/me1-build/t1781/counter-asan"
+      ],
+      "returncode": 0,
+      "duration_s": 2.877759219998552
+    },
+    {
+      "name": "counter-asan",
+      "command": [
+        "/tmp/me1-build/t1781/counter-asan"
+      ],
+      "returncode": 0,
+      "duration_s": 0.14352737000081106
+    },
+    {
+      "name": "build-fallback",
+      "command": [
+        "gcc",
+        "-O2",
+        "-pthread",
+        "-fsanitize=undefined",
+        "-fno-sanitize-recover=all",
+        "/tmp/me1-build/t1781/forced-fallback.c",
+        "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/indirect_hash_n02/counter.c",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/stubs.S",
+        "-o",
+        "/tmp/me1-build/t1781/fallback"
+      ],
+      "returncode": 0,
+      "duration_s": 3.2742072090004513
+    },
+    {
+      "name": "forced-fallback",
+      "command": [
+        "/tmp/me1-build/t1781/fallback"
+      ],
+      "returncode": 0,
+      "duration_s": 0.18069275400193874
+    },
+    {
+      "name": "build-synthetic",
+      "command": [
+        "gcc",
+        "-O2",
+        "-fsanitize=undefined",
+        "/tmp/me1-build/t1781/synthetic.c",
+        "-o",
+        "/tmp/me1-build/t1781/synthetic"
+      ],
+      "returncode": 0,
+      "duration_s": 0.2200667910001357
+    },
+    {
+      "name": "synthetic",
+      "command": [
+        "/tmp/me1-build/t1781/synthetic"
+      ],
+      "returncode": 0,
+      "duration_s": 0.0041821750019153114
+    },
+    {
+      "name": "build-cache",
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-static",
+        "-no-pie",
+        "-O2",
+        "-DLIFT_INDIRECT_CACHE",
+        "-I/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/cache-adapted.c",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/cache-fixture.S",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/bare_dispatch_guest.S",
+        "/tmp/me1-build/t1781/dispatch_gen.o",
+        "-o",
+        "/tmp/me1-build/t1781/cache"
+      ],
+      "returncode": 0,
+      "duration_s": 0.8151783190005517
+    },
+    {
+      "name": "cache-ABI",
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/tmp/me1-build/t1781/cache"
+      ],
+      "returncode": 0,
+      "duration_s": 0.01920177300053183
+    },
+    {
+      "name": "build-routes",
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-static",
+        "-no-pie",
+        "-O2",
+        "-pthread",
+        "-Wl,-Ttext-segment=0x50000000",
+        "-DLIFT_INDIRECT_CACHE",
+        "-I/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/routes-adapted.c",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/routes-fixture.S",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/bare_dispatch_guest.S",
+        "/tmp/me1-build/t1781/dispatch_gen.o",
+        "-o",
+        "/tmp/me1-build/t1781/routes"
+      ],
+      "returncode": 0,
+      "duration_s": 0.8491070269992633
+    },
+    {
+      "name": "routes-OFF",
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/tmp/me1-build/t1781/routes"
+      ],
+      "returncode": 0,
+      "duration_s": 0.052214801999070914
+    },
+    {
+      "name": "routes-ON",
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/tmp/me1-build/t1781/routes",
+        "on"
+      ],
+      "returncode": 0,
+      "duration_s": 0.05565913200189243
+    },
+    {
+      "name": "isa-object",
+      "command": [
+        "/usr/bin/python3",
+        "/mnt/v/masseffect/me1-sw2/out/isa-candidate-runner/templates/audit.py",
+        "/tmp/me1-build/t1781/dispatch_gen.o",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hash/isa-object.json"
+      ],
+      "returncode": 0,
+      "duration_s": 0.18283771200003684
+    },
+    {
+      "name": "build-tsan",
+      "command": [
+        "gcc",
+        "-O1",
+        "-g",
+        "-pthread",
+        "-fsanitize=thread",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hash/dispatch_gen.c",
+        "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/indirect_hash_n02/counter.c",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/stubs.S",
+        "-o",
+        "/tmp/me1-build/t1781/tsan"
+      ],
+      "returncode": 0,
+      "duration_s": 2.7842994909988192
+    },
+    {
+      "name": "counter-tsan",
+      "command": [
+        "/tmp/me1-build/t1781/tsan"
+      ],
+      "returncode": 0,
+      "duration_s": 0.17526922700199066
+    }
+  ],
+  "analysis": {
+    "rows": 75320,
+    "index_sha256": "52cc7702bd0d60a2dc3b0216541067b6db7f4cb3f0b39370ce6aaa2d8e31c5b5",
+    "max_hit_probes": 12,
+    "longest_cluster": 15,
+    "mapping_sha256": "c3122cf80ddc15fadf0b7b6e851afbd249e25c79e2f0c101e94394810c7cefec",
+    "input_sha256": "05d43782ea4f68e432c517ac3d46060bbd0a4452fcb75313428fb813869aead6",
+    "output_sha256": "83cf695390d6c8baa5fd7c885eccb674e41ba84ba5c1c573c488708635aed28a",
+    "structural_absent_proof": "Only actual row full uint64 equality returns a pointer. No deletions, same insertion/probing order; empty means absent; bounded exhaustion executes original binary search. Applies to every uint64 input; finite tests do not enumerate all 2^64."
+  },
+  "tsan": "PASS",
+  "synthetic_keys": [
+    121388,
+    317758,
+    635517,
+    832227,
+    1149571,
+    1467496,
+    1664454,
+    1981472,
+    2178838,
+    2495513,
+    2813253,
+    3010035,
+    3328908,
+    3645801,
+    3842815,
+    4159807,
+    4357677,
+    4675336,
+    4991026,
+    5187776
+  ],
+  "parent_verification_sha256": "fa10d5d8e6735c566a19e51e662dae4f64c9f6582d801b8a12de4f33002296bd",
+  "limits": [
+    "Local lookup timings only; no Switch FPS extrapolation",
+    "All absent inputs covered structurally; finite cases tested, not all 2^64",
+    "Historical generator provenance incomplete; sealed N02 C input retained",
+    "Host/QEMU fixture targets, no real game or physical weak-order proof",
+    "No link, NRO or FTP"
+  ],
+  "bank_input_hashes": {
+    "out/night-20261201/indirect-counter/stubs.S": "c51f95031daff6166eac870b9dacaff44b29e839f42bd2825971a9b6647e6fc5",
+    "out/night-20261201/indirect-counter/cache-adapted.c": "437cfb3bb330a0c91580d21d3fae50a7a540ccec2c3f35152c492eb6f5293567",
+    "out/night-20261201/indirect-counter/cache-fixture.S": "9f9e32b92ba4860d99d37a361085d5d26620f3b93469712a6bbe6465b89e54cc",
+    "out/night-20261201/indirect-counter/routes-adapted.c": "6a7f041279df3ffadd0da731f977b9ef4d20fcb33ac98851b6090701b18923ae",
+    "out/night-20261201/indirect-counter/routes-fixture.S": "dc2c680cb2161a1bf0f4d4e65301928b47a19ab20e6be253ab72b90a80a20c44",
+    "out/night-20261201/indirect-counter/bare_dispatch_guest.S": "e9d11ce2e4e5afea0ff4834f959768d849be1acc4ffcf75fac51c82d4555ad99",
+    "out/night-20261201/indirect-counter/guest_context_asm.h": "ac0861b220f1fcf1d4c60c723ed8ce542c6c8ce582270d97baaab073c3d103b4",
+    "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/indirect_hash_n02/counter.c": "d67b95d80dfa92e20de1c8b6ec1c3dace824b1a2146a93699b5f5770c449b5b1",
+    "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/indirect_hash_n02/finalize.py": "5f9da993b36c7edf105db7021483d7665ba6d6e08060173748403a01ffb3d2ff",
+    "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/indirect_hash_n02/run.py": "8ad8bc15df24a840d29af2d105a9b4fe4862c0b001f24ed9052176eb22d8b66b",
+    "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/indirect_hash_n02/transform.py": "0ad38bcc2ed12b5be0141e2126adeb435b6335c9cf6cc38946b53b5902a57a75"
+  },
+  "object_delta": {
+    "source_reversible_exact": true,
+    "row_relocations_preserved": 75320,
+    "compiled_index_payload_exact": true,
+    "no_new_initializers_or_TLS": true,
+    "sections_before": {
+      ".text": 0,
+      ".data": 0,
+      ".bss": 16,
+      ".text.recomp_lookup_guest": 320,
+      ".rodata": 8,
+      ".data.rel.ro": 1205120,
+      ".eh_frame": 56
+    },
+    "sections_after": {
+      ".text": 0,
+      ".data": 0,
+      ".bss": 16,
+      ".text.recomp_lookup_guest": 308,
+      ".rodata": 1048584,
+      ".data.rel.ro": 1205120,
+      ".eh_frame": 72
+    },
+    "before_bytes": 9199192,
+    "after_bytes": 10248656
+  },
+  "evidence_sha256": {
+    "dispatch_gen.c": "83cf695390d6c8baa5fd7c885eccb674e41ba84ba5c1c573c488708635aed28a",
+    "transform-analysis.json": "29e1f1adeddda3ee75891ce02b7eb1dc521911ca0496e0ec7ef27a4573a09d7f",
+    "precompile-remote.json": "c007fb36456fd38dd6d5e4aef97d57cf990fb91aaed3f18cd2f4ee9d076faf7c",
+    "transform.json": "248dc10616c4ae2510f9018d30533b09300703fda0886f5851090e5608124b2d",
+    "compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dispatch_gen.c.transform.json": "29e1f1adeddda3ee75891ce02b7eb1dc521911ca0496e0ec7ef27a4573a09d7f",
+    "compile-receipt.json": "fbdff8fdf26e5afdb64248ba2aa77d6ea5fb9271a0e9272d6a7af8d994c72e92",
+    "dispatch_gen.o": "1f38f809955b6c6db3c5ad9ef02d4266328644df66f42c95a3c132bb8baae038",
+    "build-qemu.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "counter-qemu.log": "cb99b25919471276253011d74591d09546184b2672af8b6f2e88544ec8deea80",
+    "build-ubsan.log": "d1491080e9d10c4c9f69ddbd04f1e33ff3aadd55f1bdee48e0078bc4b2f633d4",
+    "counter-ubsan.log": "995599e36b02db8567705554c590c239bb8caf0ef78638a5050c5700dee09287",
+    "build-asan.log": "92f037955b0c612a25f2dadfd6e1f174eba07ae4bff4500061f9cfa7f8308be6",
+    "counter-asan.log": "7d52ccdd70f461387e84ad636aaffbca75dc31363e643fb5476051e958fbefa2",
+    "build-fallback.log": "5e1d95d8e3bf5a975682b8b9c2cf14e81d0101f93e163fde37f4bda97ab0ea79",
+    "forced-fallback.log": "e2ed3ea8cc73fe767d6add2808ad2b1de58e14a539f7a542d02434643256c0ad",
+    "build-synthetic.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "synthetic.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "build-cache.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "cache-ABI.log": "6538d7e716b70fc3bcb5486448bc00e438cb926c07de5959a69e53d79d160fda",
+    "build-routes.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "routes-OFF.log": "3e1be33329fee966124d5d2bc65ff734bdfb93b921758ec59aa8ce1cdb51688a",
+    "routes-ON.log": "181ad690bd7e925d54c152b7befdffa4dd3a98153a57ecfaca0b0244909a299d",
+    "isa-object.json": "f0b600cf77a05da67eeb937a40b153430284ce3015f15dee76ca1b126f8998a3",
+    "isa-object.log": "7ae8ce3e97d55eb021f5c7542411718d2f3b6d6981d1a5bc1d0756a19c43e643",
+    "build-tsan.log": "e47f6da3394349284557ee8addf5c88cee0a7202ada7e20f2dfd4932658c6c9f",
+    "counter-tsan.log": "f6f474d77cd15c3dd1a98898230d51537819e325676bc8c09ba6dd3a89128355",
+    "synthetic.c": "df54c13cbf9b506403c205ad25833a04604de077a0223774797deb818ee09bd2",
+    "forced-fallback.c": "4d7ac085d9914150290f92bee1f4a31f55eb3c51dde2591a67149706ab48d295"
+  },
+  "local_costs": {
+    "counter-qemu.log": "LOCAL hash_seconds=0.026580 binary_seconds=0.109468 sink=0",
+    "counter-ubsan.log": "LOCAL hash_seconds=0.008585 binary_seconds=0.053562 sink=0",
+    "counter-asan.log": "LOCAL hash_seconds=0.010373 binary_seconds=0.067501 sink=0",
+    "counter-tsan.log": "LOCAL hash_seconds=0.012256 binary_seconds=0.049357 sink=0"
+  }
+}
