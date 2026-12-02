@@ -1,0 +1,98 @@
+{
+  "task": "T1936",
+  "source_tree": "47e50ed21771c0bba52c7404a18b0788481a4262",
+  "sources": [
+    {
+      "path": "scripts/t1936/fixtures.py",
+      "sha256": "fc57a3b22fcb8f059fc75e12b92ddc519003e36e778a7e77da22366a9c080acd",
+      "git_blob_oid": "8efd08fa0d9b1c45d0963cd5073930c046d3bfdb",
+      "blob_matches": true
+    },
+    {
+      "path": "scripts/t1936/build.py",
+      "sha256": "34c14c40ca8a9d627736a0bc783368b0f840e0b955fb53a070c1832a182c3031",
+      "git_blob_oid": "8e50c959f38b7da8eaf1fbc4660e81596bd39eef",
+      "blob_matches": true
+    },
+    {
+      "path": "scripts/t1936/contract.c",
+      "sha256": "a1f90f0603a6fd4fc2e22fda6d3c660d3222f59a3ffc8afc941a68ba0935571b",
+      "git_blob_oid": "01059a5cd245b588b6cf5bce7322d0430e9f6a87",
+      "blob_matches": true
+    },
+    {
+      "path": "scripts/t1936/verify.py",
+      "sha256": "2f4fe2b116b11e9c02155f51a1975a81d853f17c26701f64ab0bf9a7e94eb86a",
+      "git_blob_oid": "d2862c421bc5fa8a3b7e95be5d282ff0f7e2dd76",
+      "blob_matches": true
+    },
+    {
+      "path": "scripts/t1936/.gitattributes",
+      "sha256": "8b9c3028d6467ff3be7c793141927841d70f47f52d0590677438f488ca154992",
+      "git_blob_oid": "625449502ba4b4d7c229c6ccee42e3ec41cc780c",
+      "blob_matches": true
+    },
+    {
+      "path": "scripts/t1936/source/lift_savedata.c",
+      "sha256": "5d3a7d64c669aaa6d024a1ff2ee5bf577abc6fa683e1dd58c70fa68f9e014aa5",
+      "git_blob_oid": "ffe98895d0cedbccea26948df737f39e8685040a",
+      "blob_matches": true
+    },
+    {
+      "path": "scripts/t1936/source/lift_savedata.h",
+      "sha256": "c585cfe6a357ff218cab19c4654014f4132904ec4c6b60179971a1ed9f205e3b",
+      "git_blob_oid": "f987fa295aa81235af36b53b8b49267618b99963",
+      "blob_matches": true
+    },
+    {
+      "path": "scripts/t1936/source/lift_savedata_psf.h",
+      "sha256": "3a232a7568c6dd3b408ad7d1cf59e30563f45c44a96b98193357f87b20969934",
+      "git_blob_oid": "39adc9abab0fdd6d730af55a9a08f8b62931601e",
+      "blob_matches": true
+    },
+    {
+      "path": "scripts/t1936/source/lift_savedata_psf.cpp",
+      "sha256": "058c9b03f79f1e10569420b935c98c4fc391f5a6742e5317255dd5910cc1e138",
+      "git_blob_oid": "b103109d7c6355ac94dde4c95276ecdebccba904",
+      "blob_matches": true
+    },
+    {
+      "path": "scripts/t1936/source/check.c",
+      "sha256": "2f51b79dae9916b06d38ff01f85f06851cd6f1cccc6c5d17b93b0505384fb2f1",
+      "git_blob_oid": "9398593fa22139f5aa1673d49022671c7f673c12",
+      "blob_matches": true
+    },
+    {
+      "path": "scripts/t1936/source/psf_upstream/port_assert.h",
+      "sha256": "fc5ec068eeba8d44dc9602426d0ff22fda76dce2fe6469d97a432331288b0a27",
+      "git_blob_oid": "66d738bc5a11a09ed766151ede2b6be22955c87d",
+      "blob_matches": true
+    },
+    {
+      "path": "scripts/t1936/source/psf_upstream/psf.cpp",
+      "sha256": "37a7151762794c3a3ce74ade6b54be4dfbdf9acd8e95f017e9d65e10fad96f66",
+      "git_blob_oid": "10eed66d11e25637c48ab68426b3439ee427414e",
+      "blob_matches": true
+    },
+    {
+      "path": "scripts/t1936/source/psf_upstream/psf.h",
+      "sha256": "1fc55df92dd7f1d2bad068b0b65eb335008238aebebc48cf03554ab27ee2f754",
+      "git_blob_oid": "b9c8d39c7f0896ee4daa0316093b80d8b7f8730e",
+      "blob_matches": true
+    },
+    {
+      "path": "scripts/t1936/source/psf_upstream/common/endian.h",
+      "sha256": "a793cfb31a2039498c2f95c59c4188566ed77a57fce3b359a3f6cdbd0c842275",
+      "git_blob_oid": "4b0b70cdd1615746694389b019e28179a4fa996b",
+      "blob_matches": true
+    },
+    {
+      "path": "scripts/t1936/source/psf_upstream/common/types.h",
+      "sha256": "d3f683316c81841456578d5faa3796ffda157c693dba7b558e18220a3b12a4bc",
+      "git_blob_oid": "c2b7bd35ea2767287a80b84dc756394c72a7af03",
+      "blob_matches": true
+    }
+  ],
+  "artifact_receipt": "out/t1936-thor-savedata/receipt.json",
+  "note": "Frozen source bytes equal Git blobs; compiled source hashes in artifact receipt match frozen files. Existing GNU/Linux toolchain reused, not installed. No claim for inherited Switch source-to-object provenance."
+}
