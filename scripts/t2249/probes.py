@@ -14,7 +14,7 @@ def resolve(sources,symbols,word,probes):
     active=True;guest=None;pc=None
    if not active:continue
    m=re.fullmatch(r'([A-Za-z_][A-Za-z_0-9]*):',s)
-   if m and m[1] in symbols:
+   if m and m[1] in symbols and m[1].startswith(('_fn_','L_fn_')):
     if pc is not None:assert pc==symbols[m[1]],(source.name,lineno,m[1],hex(pc),hex(symbols[m[1]]))
     pc=symbols[m[1]];continue
    m=re.match(r'// 0x([0-9a-f]+):',s)

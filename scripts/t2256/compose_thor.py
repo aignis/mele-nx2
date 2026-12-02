@@ -1,6 +1,6 @@
 """Link only the fresh Thor corpus and dispatch, retaining verified F1 runtime inputs."""
 from pathlib import Path
-import subprocess,json,hashlib,struct,re,shutil
+import subprocess,json,hashlib,struct,re,shutil,sys
 R=Path('/mnt/v/masseffect/me1-sw2');O=R/'out/t2256-f3-complete';sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 assert all(shutil.disk_usage(p).free>40*1024**3 for p in ['/mnt/c','/mnt/v','/tmp'])
 m=json.loads((R/'out/t2048-thor-f1/manifest.json').read_text());new=json.loads((O/'thor-corpus-receipt.json').read_text());assert new['object_count']==466
@@ -16,8 +16,18 @@ for p in m['link_command']:
   inputs.append(dict(path=q,sha256=sha(q),corpus=name in replacements))
  cmd.append(q)
 assert len(selected)==467 and len(inputs)==513
-exe=O/'lift-host-thor-f3-t2256';assert not exe.exists();cmd[cmd.index('-o')+1]=str(exe);cmd=[('-Wl,-Map='+str(O/'thor-link.map')) if x.startswith('-Wl,-Map=') else x for x in cmd]
-p=subprocess.run(cmd,capture_output=True,text=True);(O/'thor-link.log').write_text(p.stdout+p.stderr);assert p.returncode==0,p.stderr[-5000:]
+exe=O/'lift-host-thor-f3-t2256';cmd[cmd.index('-o')+1]=str(exe);cmd=[('-Wl,-Map='+str(O/'thor-link.map')) if x.startswith('-Wl,-Map=') else x for x in cmd]
+if '--reuse-linked-elf' in sys.argv:
+ assert exe.is_file() and (O/'thor-link.log').is_file()
+ loads=[x[5:].strip() for x in (O/'thor-link.map').read_text().splitlines() if x.startswith('LOAD ')]
+ assert {x['path'] for x in inputs}<=set(loads)
+ for p in loads:
+  name=Path(p).name
+  if name.startswith('code_') or name in ('guest_modules_synth.o','dispatch_gen.o','thor-dispatch_gen.o'):assert p in replacements.values(),p
+else:
+ assert not exe.exists()
+ p=subprocess.run(cmd,capture_output=True,text=True);(O/'thor-link.log').write_text(p.stdout+p.stderr);assert p.returncode==0,p.stderr[-5000:]
+
 def syms(p):return {x.split()[-1]:int(x.split()[0],16) for x in subprocess.check_output(['aarch64-linux-gnu-nm',str(p)],text=True).splitlines() if len(x.split())==3}
 s=syms(exe);old=syms(R/'out/t2048-thor-f1/lift-host-thor-f1-t2048');b=exe.read_bytes();off=struct.unpack_from('<Q',b,32)[0];ent,n=struct.unpack_from('<HH',b,54)
 def word(v):
