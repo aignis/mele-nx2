@@ -1,0 +1,45 @@
+{
+  "task": "T2256",
+  "status": "PARTIAL_COMPILE_COMPLETE_QEMU_FAILED_INVESTIGATION_REQUESTED",
+  "generator_commit": "25eaa5c77257eac50b494e61e1f8aad1529aca94",
+  "generation_id": "094ad2c7fb12012d7ee1cd27bb94f393d84d4c2fc8c470dbdbfb9ed732bbaf49",
+  "objects_per_target": 466,
+  "switch_objects_preserved": 465,
+  "switch_objects_recompiled": 1,
+  "dispatch_entries": 75320,
+  "unique_ABI2_per_object": true,
+  "synthetic_body_unchanged": true,
+  "profiler": false,
+  "recipe": "scripts/t2256/package.py and scripts/t2214/receive.py",
+  "delivery_manifest": "/mnt/v/masseffect/me1-sw2/out/t2256-f3-complete/delivery-manifest.json",
+  "delivery_manifest_sha256": "7fea0ed6a27f2080a1e622d391e618e958a830219773d0f530c3b16ab7b49ebd",
+  "compiler_receipts_preserved": true,
+  "input_receiver": "PASS_INPUTS_ONLY",
+  "fresh_Thor_ELF_sha256": "4dabc43e823e0443e38bcde844187266752113b0c21c0c079efd10732ffb183d",
+  "fresh_Thor_link": "PASS",
+  "probe_rebase": "PASS_SOURCE_COMMENT_AND_ELF_WORDS",
+  "QEMU": {
+    "native_cases": 64,
+    "arm_cases": 0,
+    "arm_signal": "SIGTRAP",
+    "failure": "/mnt/v/masseffect/me1-sw2/out/t2256-f3-complete/qemu-failure.json",
+    "failure_sha256": "a40612ab2fd7af572aae16f02b7510d6171b841fefc98f82c4e62abc5e9c95d7"
+  },
+  "Thor_Normandy": "NOT_LAUNCHED_QEMU_GATE_FAILED",
+  "optimization_accepted": false,
+  "artifacts": {
+    "corpus-receipt.json": "4c16c0829dee26b590f61ee812319fe597bbd52a76bbf814a3ac13d294f60dac",
+    "thor-corpus-receipt.json": "ced3581225ba5a17ea270e540154878ca34a0b17cacd7d25212e9270d25cb76c",
+    "dispatch-generation.json": "d99803da757df71d5dc5c7d18bd6bda2959fcfa9445ecf06a70a5cf95df7eb1d",
+    "probe-proof.json": "6d959da0d9d9409894e8ac2b4ee92f76ec89d770db3443753ec89d3a09525d22",
+    "thor-manifest.json": "325e93b6f44412c7b7b8ac15f43e5e16a188e5521ed48301d780c1bb9cb9a87b",
+    "qemu-failure.json": "a40612ab2fd7af572aae16f02b7510d6171b841fefc98f82c4e62abc5e9c95d7"
+  },
+  "limits": [
+    "Two bank attempts preserved: initial native driver address collision fixed; next native64 passed but fresh ARM control flow reaches the explicit unresolved-jump trap. No third attempt.",
+    "Evidence shows fresh indirect branch0x7e595 has no previous local target ladder; target0x7e597 absent from fresh function dispatch. Investigate existing CFG/jumptable recovery before changing generation.",
+    "Compile/input completeness only; emulator semantics, complete PF/AF equivalence, whole-harness QEMU, Normandy restoration, ISA/NRO/consola pending.",
+    "Inherited Thor runtime/support remain conserved by hash, not newly generated source provenance.",
+    "Generator binary records vcs.modified=true; committed Go source bytes were checked against the declared commit, known source-manifest scope remains explicit."
+  ]
+}
