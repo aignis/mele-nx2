@@ -7,6 +7,7 @@ def put(p,s):d=C/p;d.parent.mkdir(parents=True,exist_ok=True);d.write_bytes(s.en
 keep=['shader_recompiler/resource.h',P+'opcodes.inc',P+'srt_gvn_table.h',P+'passes/srt.h',P+'passes/resource_pass.h',*[P+'passes/'+n+'.cpp' for n in ['resource_discover_pass','flatten_extended_userdata_pass','resource_patching_pass']]]
 for p in keep:put(p,(OLD/p).read_text())
 # Preserve local Inst/Identity, SSA and CFG. No RegTag or new structurizer.
+put(P+'opcodes.h',base(P+'opcodes.h'))
 p=P+'value.h';s=base(p).replace('    [[nodiscard]] IR::Inst* TryInstRecursive() const;', '    [[nodiscard]] IR::Inst* TryInstRecursive() const;\n    [[nodiscard]] IR::Inst* TryInst() const { return type == Type::Opaque ? inst : nullptr; }');put(p,s)
 p=P+'reg.h';s=base(p).replace('    BitField<32, 16, u64> pc;', '    BitField<24, 1, u64> sharp_source;\n    BitField<32, 16, u64> pc;\n    BitField<48, 16, u64> flatbuf_off_dw;');put(p,s)
 p=P+'ir_emitter.h';s=base(p).replace('    [[nodiscard]] F32 GetPatch(', '    [[nodiscard]] U32 GetPcLo(const U32& pc);\n    [[nodiscard]] Value ImageHandle(const Value& low, const Value& high);\n\n    [[nodiscard]] F32 GetPatch(');put(p,s)
