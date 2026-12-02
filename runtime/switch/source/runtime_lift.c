@@ -1,3 +1,4 @@
+#include "lift_trace_capture.h"
 #include "partial-mode.h"
 #include "lift_terminal_runtime.h"
 #include "lift_session.h"
@@ -280,6 +281,7 @@ static int stop_here(int n) {
     (void)lift_partial_service();lift_partial_park();
 #endif
     lift_rumble_shutdown();
+    lift_trace_capture_shutdown();
     lift_sampler_stop();
 #ifdef LIFT_VIDEOCORE
     { extern void lift_vc_bridge_stop(void); lift_vc_bridge_stop(); }
@@ -389,6 +391,7 @@ int main(void) {
     mark("LIFT_FAULT_TEST NOT REACHED");
 #endif
     lift_overlay_runtime_init();
+    lift_trace_capture_init();
     { extern void lift_perf_boost_start(void); lift_perf_boost_start(); }
     /* ---- step 4: runtime thread (32 MiB host stack), and in the full build the jump to the guest */
     {
@@ -510,6 +513,7 @@ idle:
     mark("LIFT_TRACE_TAIL_BEGIN");
     lift_trace_tail_flush();
     mark("LIFT_TRACE_TAIL_END");
+    lift_trace_capture_shutdown();
     lift_sampler_stop();
 #ifdef LIFT_VIDEOCORE
     { extern void lift_vc_bridge_stop(void); lift_vc_bridge_stop(); }

@@ -24,6 +24,7 @@ void lift_rt_native_after_close(uint64_t handle,int result);
 void lift_rt_native_register(uint64_t role);
 void lift_rt_native_snapshot(void);
 void lift_threads_trace_snapshot(void);
+void lift_threads_trace_snapshot_final(void);
 void lift_rt_emit(uint64_t kind,uint64_t id,uint64_t generation,uint64_t object,uint64_t value);
 uint64_t lift_rt_wait_begin(const void *object,uint64_t generation,uint64_t timeout);
 void lift_rt_wait_end(uint64_t id,const void *object,uint64_t generation,int result);

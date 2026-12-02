@@ -1105,13 +1105,14 @@ int lift_threads_sample_cpu(char *buf, size_t cap, int final) {
 }
 
 #if LIFT_RUNTIME_TRACE
-void lift_threads_trace_snapshot(void){
+static void threads_trace_snapshot(int force){
  static uint64_t previous;
  if(!lift_rt_active())return;
  lift_rt_native_register(UINT64_MAX);
  uint64_t now=wait_now_ns(),old=__atomic_load_n(&previous,__ATOMIC_RELAXED);
- if(old && now-old<1000000000ull)return;
- if(!__atomic_compare_exchange_n(&previous,&old,now,0,__ATOMIC_RELAXED,__ATOMIC_RELAXED))return;
+ if(!force && old && now-old<1000000000ull)return;
+ if(force)__atomic_store_n(&previous,now,__ATOMIC_RELAXED);
+ else if(!__atomic_compare_exchange_n(&previous,&old,now,0,__ATOMIC_RELAXED,__ATOMIC_RELAXED))return;
  lift_mutex_lock(&thread_lock);
  for(unsigned i=0;i<THREAD_MAX;i++){
   LiftGuestThread *t=&g_threads[i];uint64_t h=0,tid=0;
@@ -1126,4 +1127,6 @@ void lift_threads_trace_snapshot(void){
  lift_mutex_unlock(&thread_lock);
  lift_rt_native_snapshot();
 }
+void lift_threads_trace_snapshot(void){threads_trace_snapshot(0);}
+void lift_threads_trace_snapshot_final(void){threads_trace_snapshot(1);}
 #endif
