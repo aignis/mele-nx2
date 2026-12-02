@@ -1,0 +1,33 @@
+{
+  "task": "T2278",
+  "source_commit": "efc70df11c62f520173dffde663af6e37d4dbd93",
+  "scope": "Only lift_overlay.c menu row count and formatting/viewport; no controller/exporter or renderer changes",
+  "finding": "HUD existing kMaxLines=16. Advanced full list plus internal newlines in resolution/diagnostic rows exceeded visible budget. Capture row was selectable beyond rendered lines; this is not attribution of crash.",
+  "change": "Same count helper for input and rendering; six-row selection-following viewport, labelled range; row content flattened to one line, bounded64 chars plus selection prefix within existing68 columns; missing provider row displays No disponible. Resolution full function unchanged; menu summary flattening only.",
+  "tests": "ASan/UBSan real portable overlay input and production viewport helper: trace0=11 rows and trace1=12 rows; full up/down twice, wrap, first/last, multiline collapse, empty rows. Both PASS; viewport with menu/FPS header remains9 lines before auxiliary HUD text.",
+  "switch": {
+    "source_commit": "efc70df1",
+    "path": "/mnt/v/masseffect/me1-sw2/out/t2278-menu/lift_overlay.o",
+    "sha256": "b42e53fff41339a68dad32ae9b1734c0e2631ff32b4656ac51e4f22dc1d8151d",
+    "receipt": "/mnt/v/masseffect/me1-sw2/out/t2278-menu/lift_overlay.compile.json"
+  },
+  "artifacts": {
+    "tests.log": {
+      "path": "out/t2278-menu/tests.log",
+      "sha256": "8dfa1931113342652c4bcdb7037373b6f05930a5ce11a55713b2bb3ffea37433"
+    },
+    "lift_overlay.compile.json": {
+      "path": "out/t2278-menu/lift_overlay.compile.json",
+      "sha256": "9e3614c3299fd87bf6c099cdd20bafe0b57bbd8a403c9cbf7419a98403096dbe"
+    },
+    "switch.log": {
+      "path": "out/t2278-menu/switch.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "limits": [
+    "No physical console screenshot or acceptance",
+    "No NRO, link, FTP or claim about crash cause",
+    "Only lift_overlay.o rebuilt; no global provenance PASS"
+  ]
+}
