@@ -1,0 +1,6 @@
+{
+  "conflicts_resolved": 2,
+  "policy": "Keep local Identity-aware trivialization; retain source-less cyclic Phi, normalize worklist producers, skip identities already simplified",
+  "sha256": "99dcd6be37b9091bec66c24518304488b1dbdcb3f7faac5e09dd4623149ba99d",
+  "ready": false
+}

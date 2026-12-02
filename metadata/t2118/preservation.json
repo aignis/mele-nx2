@@ -1,0 +1,30 @@
+{
+  "files": [
+    {
+      "source": "/tmp/me1-build/t2118-host/ir_contract",
+      "destination": "out/t2118-ir-contract/preserved-stop/t2118-host/ir_contract",
+      "sha256": "7d5ce0463aad83fc59f8dbbccac38b27b4c5e87e01af29801d52f1ca48c8d059",
+      "bytes": 439848
+    },
+    {
+      "source": "/tmp/me1-build/t2118-pipeline/pipeline",
+      "destination": "out/t2118-ir-contract/preserved-stop/t2118-pipeline/pipeline",
+      "sha256": "5aaa5b247574158048c9dc71dcae20ae6895ea5ef08d1e0e5f677b430b486fba",
+      "bytes": 749000
+    },
+    {
+      "source": "/tmp/me1-build/t2118-cache/serialization.o",
+      "destination": "out/t2118-ir-contract/preserved-stop/t2118-cache/serialization.o",
+      "sha256": "6136eaec0e58559bfd99ea582ce4299b9112a89858fb338d626d4f3fa4c116bc",
+      "bytes": 359984
+    },
+    {
+      "source": "/tmp/me1-build/t2118-sampler/sampler_boundary",
+      "destination": "out/t2118-ir-contract/preserved-stop/t2118-sampler/sampler_boundary",
+      "sha256": "f6851765a0b28e653e4e17f6e65ddbee7b2dafde3f77b53df22657820fcbba4c",
+      "bytes": 1598056
+    }
+  ],
+  "temporary_files_retained": true,
+  "no_deletion": true
+}
