@@ -19,7 +19,8 @@ def main():
  inventory=json.loads((O/'inventory.json').read_text());recovered=[]
  for report in sorted((O/'emitted').glob('code_*/jump-tables.json')):
   recovered += [dict(chunk=report.parent.name,**x) for x in (json.loads(report.read_text()) or [])]
- assert recovered==inventory['rows'] and len(recovered)==8300
+ key=lambda x:(x['chunk'],x['function'],x['site'])
+ assert sorted(recovered,key=key)==sorted(inventory['rows'],key=key) and len(recovered)==8300
  gen=sorted((O/'emitted').glob('code_*/*.s'));assert {p.name for p in gen}=={f'code_{n:03}.s' for n in range(465)}
  sources=gen+[R/'out/t2213-f3-corpus/inputs/guest_modules_synth.s'];assert len(sources)==466
  B.mkdir(parents=True,exist_ok=False);E=O/'elf';E.mkdir(exist_ok=False)
