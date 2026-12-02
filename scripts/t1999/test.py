@@ -43,7 +43,7 @@ static void *worker(void*arg){assert(!lift_hle_calls&&!lift_last_shim&&!lift_las
    log=run('limit-'+mode,['qemu-aarch64-static',exe,'--limit'],41);assert 'FIRST_LIMIT_CALL_RETURNED' in log and 'calls=2' in log
 for mode in ['normal','diag']:
  exe=tmp/('fast-'+mode)
- run('build-fast-'+mode,['aarch64-linux-gnu-gcc',*common,*incs,*(['-DLIFT_CALL_DIAGNOSTICS'] if mode=='diag' else []),here/'fast.c',root/'runtime/host/vc_dispatch_trampoline.S',root/'runtime/switch/source/sw_trampoline.S','-o',exe])
+ run('build-fast-'+mode,['aarch64-linux-gnu-gcc',*common,*incs,*(['-DLIFT_CALL_DIAGNOSTICS'] if mode=='diag' else []),here/'fast.c',here/'registers.S',root/'runtime/switch/source/sw_trampoline.S','-o',exe])
  with open('/tmp/me1-build/qemu-bank.lock','a') as lock:
   fcntl.flock(lock,fcntl.LOCK_EX);run('qemu-fast-'+mode,['qemu-aarch64-static',exe])
 d=[re.search(r'DIGESTS.*',(out/('qemu-'+m+'.log')).read_text())[0] for m in ['base','normal','diag']];assert len(set(d))==1
