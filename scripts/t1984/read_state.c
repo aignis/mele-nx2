@@ -28,7 +28,7 @@ static void strings(const char *label,uint64_t p,unsigned size){
  }
 }
 static void mapfields(const char *label,uint64_t p,unsigned size){
- if(!p)return;strings(label,p,size);
+ if(!p)return;unsigned actual=0;rd(q(p+0x58)+0x80,&actual,4);if(actual>=0x68 && actual<size)size=actual;strings(label,p,size);
  for(unsigned off=0x68;off+8<=size;off+=4){
   struct wnode n={0};const char *err="ok";
   if(!rd(p+off,&n.id,4)||!rd(p+off+4,&n.number,4)||n.number>256)continue;
@@ -38,6 +38,8 @@ static void mapfields(const char *label,uint64_t p,unsigned size){
 }
 static void properties(const char *label,uint64_t obj){
  uint64_t cls=q(obj+0x58);
+ for(unsigned depth=0;cls && depth<16;depth++,cls=q(cls+0x68)){
+ unsigned bytes=0;rd(cls+0x80,&bytes,4);printf("CLASS_SIZE label=%s depth=%u class=0x%llx bytes=0x%x\n",label,depth,(unsigned long long)cls,bytes);
  for(unsigned slot=0x68;slot<0xb0;slot+=8){
   uint64_t p=q(cls+slot);unsigned count=0;
   if(!strcmp(label,"source")) {struct world_result h=wdecode(rd,0x100000000ull,p);printf("SOURCE_CLASS_HEAD slot=0x%x ptr=0x%llx valid=%d name=%s\n",slot,(unsigned long long)p,h.valid,h.count?h.nodes[0].name:"");}
@@ -45,12 +47,13 @@ static void properties(const char *label,uint64_t obj){
    struct world_result a=wdecode(rd,0x100000000ull,p);
    struct world_result c=wdecode(rd,0x100000000ull,q(p+0x58));
    if(!a.valid||!c.valid)break;
-   if(strstr(c.nodes[0].name,"Property") && (strstr(a.nodes[0].name,"Map")||!strcmp(a.nodes[0].name,"Location")||!strcmp(a.nodes[0].name,"Rotation")||!strcmp(a.nodes[0].name,"Pawn")||!strcmp(a.nodes[0].name,"Controller"))){
+   if(strstr(c.nodes[0].name,"Property") && (strstr(a.nodes[0].name,"Map")||strstr(a.nodes[0].name,"Location")||strstr(a.nodes[0].name,"Position")||strstr(a.nodes[0].name,"Rotation")||!strcmp(a.nodes[0].name,"Pawn")||!strcmp(a.nodes[0].name,"Controller"))){
     printf("PROPERTY label=%s class_slot=0x%x name=%s type=%s",label,slot,a.nodes[0].name,c.nodes[0].name);
     for(unsigned off=0x70;off<0xd0;off+=4){unsigned v=0;rd(p+off,&v,4);printf(" w%x=%x",off,v);}puts("");
    }
    uint64_t next=q(p+0x70);if(next==p)break;p=next;
   }
+ }
  }
 }
 int main(int argc,char **argv){
