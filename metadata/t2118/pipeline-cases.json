@@ -1,0 +1,167 @@
+{
+  "task": "T2118",
+  "base_commit": "17feab403969d90aca6a0e206d6b1325fe2f4a70",
+  "source_sha256": "39a918fc227710f965a803d7259ee861082e62a87d74f2568862c6bdefeda72e",
+  "cases": [
+    {
+      "id": "offset_Add",
+      "source_anchor": "third_party/shadps4_shader/tests/srt_reads.cpp:ValueOperations",
+      "op": "Add",
+      "a": 4294967295,
+      "b": 3,
+      "expected": 2,
+      "status": "PENDING_REAL_PIPELINE"
+    },
+    {
+      "id": "offset_Sub",
+      "source_anchor": "third_party/shadps4_shader/tests/srt_reads.cpp:ValueOperations",
+      "op": "Sub",
+      "a": 5,
+      "b": 3,
+      "expected": 2,
+      "status": "PENDING_REAL_PIPELINE"
+    },
+    {
+      "id": "offset_Mul",
+      "source_anchor": "third_party/shadps4_shader/tests/srt_reads.cpp:ValueOperations",
+      "op": "Mul",
+      "a": 2,
+      "b": 3,
+      "expected": 6,
+      "status": "PENDING_REAL_PIPELINE"
+    },
+    {
+      "id": "offset_Shl",
+      "source_anchor": "third_party/shadps4_shader/tests/srt_reads.cpp:ValueOperations",
+      "op": "Shl",
+      "a": 1,
+      "b": 33,
+      "expected": 2,
+      "status": "PENDING_REAL_PIPELINE"
+    },
+    {
+      "id": "offset_Shr",
+      "source_anchor": "third_party/shadps4_shader/tests/srt_reads.cpp:ValueOperations",
+      "op": "Shr",
+      "a": 8,
+      "b": 34,
+      "expected": 2,
+      "status": "PENDING_REAL_PIPELINE"
+    },
+    {
+      "id": "offset_And",
+      "source_anchor": "third_party/shadps4_shader/tests/srt_reads.cpp:ValueOperations",
+      "op": "And",
+      "a": 7,
+      "b": 2,
+      "expected": 2,
+      "status": "PENDING_REAL_PIPELINE"
+    },
+    {
+      "id": "offset_Or",
+      "source_anchor": "third_party/shadps4_shader/tests/srt_reads.cpp:ValueOperations",
+      "op": "Or",
+      "a": 2,
+      "b": 4,
+      "expected": 6,
+      "status": "PENDING_REAL_PIPELINE"
+    },
+    {
+      "id": "offset_Xor",
+      "source_anchor": "third_party/shadps4_shader/tests/srt_reads.cpp:ValueOperations",
+      "op": "Xor",
+      "a": 7,
+      "b": 5,
+      "expected": 2,
+      "status": "PENDING_REAL_PIPELINE"
+    },
+    {
+      "id": "offset_UMin",
+      "source_anchor": "third_party/shadps4_shader/tests/srt_reads.cpp:ValueOperations",
+      "op": "UMin",
+      "a": 4294967295,
+      "b": 2,
+      "expected": 2,
+      "status": "PENDING_REAL_PIPELINE"
+    },
+    {
+      "id": "offset_UMax",
+      "source_anchor": "third_party/shadps4_shader/tests/srt_reads.cpp:ValueOperations",
+      "op": "UMax",
+      "a": 2,
+      "b": 6,
+      "expected": 6,
+      "status": "PENDING_REAL_PIPELINE"
+    },
+    {
+      "id": "nested_pointers",
+      "source_anchor": "ScalarAndPointers",
+      "requirement": "Exact attempted read trace, pointer mask and stack restoration; omit StorePtr from candidate program.",
+      "status": "PENDING_REAL_PIPELINE"
+    },
+    {
+      "id": "unmapped_read",
+      "source_anchor": "FailedReads",
+      "requirement": "Zero/null output, exact attempted addresses and no host raw-memory read.",
+      "status": "PENDING_REAL_PIPELINE"
+    },
+    {
+      "id": "mapped_span",
+      "source_anchor": "T2107/boundary.cpp",
+      "requirement": "Reads require T8::Mapped and GuestToHost; crossing a mapping or overflow fails safely.",
+      "status": "PENDING_REAL_PIPELINE"
+    },
+    {
+      "id": "unknown_phi",
+      "source_anchor": "ir_contract.cpp",
+      "requirement": "Distinct source Phi remains unknown unless upstream provenance and dominance prove a unique source.",
+      "status": "PENDING_REAL_PIPELINE"
+    },
+    {
+      "id": "partial_emission",
+      "source_anchor": "T2112/materialize.py",
+      "requirement": "Unsupported second operand rolls back first operand bytecode; no descriptor partial writes.",
+      "status": "PENDING_REAL_PIPELINE"
+    },
+    {
+      "id": "readconstbuffer_offset",
+      "source_anchor": "T2111",
+      "requirement": "ReadConstBuffer sharp_source dependencies flatten before consumers; no UD[0] fallback.",
+      "status": "PENDING_REAL_PIPELINE"
+    },
+    {
+      "id": "repeat_draw_mutation",
+      "source_anchor": "T2111",
+      "requirement": "Same cached program by value; mutate descriptor backing between draws and observe fresh contents with stable prior ticket data.",
+      "status": "PENDING_REAL_PIPELINE"
+    },
+    {
+      "id": "cache_version",
+      "source_anchor": "T2111",
+      "requirement": "Reject incompatible bytecode/resource metadata before execution.",
+      "status": "PENDING_REAL_PIPELINE"
+    },
+    {
+      "id": "flatbuf_limit",
+      "source_anchor": "T2112/materialize.py",
+      "requirement": "Destination field cannot wrap to zero; unknown propagates to null descriptor.",
+      "status": "PENDING_REAL_PIPELINE"
+    },
+    {
+      "id": "dominance_cfg",
+      "source_anchor": "T2112/prerequisite.json",
+      "requirement": "Exercise branch and loop provenance on the accredited CFG representation, not a synthetic API alias.",
+      "status": "PENDING_REAL_PIPELINE"
+    }
+  ],
+  "ready": false,
+  "scope": "PREPARED_CASES_ONLY; baseline IR execution reported separately; standalone PASS does not satisfy pipeline gates",
+  "excluded_standalone_features": [
+    "StorePtr",
+    "LowerDynamicReadConst",
+    "direct-memory fast path",
+    "CopyBufferDwords",
+    "CollectIndices",
+    "CopyIndexedDwords"
+  ]
+}
