@@ -1,0 +1,118 @@
+{
+  "task": "T2169",
+  "status": "PASS_TARGETED_SEQUENCE_SAFETY_AND_SWITCH_CLOSURE",
+  "ready": true,
+  "branch": "entrega/t2169-periodic-submit",
+  "base_commit": "fe2ed5e661ae4d63a5da6bd0694296f6192daaae",
+  "source_commit": "23255a9d0fae916bcd74dd54248453f3d76b772d",
+  "remote": "4b48766b3204a3504a1e0a6af14dcb5cd8da1dbe",
+  "upstream": "8a66adabf74072e24162b098d7bfd3156b475393",
+  "bank": {
+    "status": "PASS",
+    "cases": 1204,
+    "intervals": [
+      0,
+      1,
+      2,
+      50,
+      4294967295
+    ],
+    "literal_upstream_algorithm": true,
+    "eight_entry_bodies_off_identical": true,
+    "preparation_retirement": "real Candidate115/T1285 headers, mocked scheduler completion",
+    "config": "real parser/loader; missing/malformed OFF; const snapshot",
+    "sanitizers": [
+      "ASan",
+      "UBSan"
+    ],
+    "limits": [
+      "Fake scheduler and command outcomes; no Vulkan queue or graphics validation."
+    ]
+  },
+  "objects": [
+    {
+      "member": "backend.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2169-periodic-submit/backend.cpp.o",
+      "sha256": "d6ac50747396f082091d43dbff7a8088ec630b8a3a4228312d8e537e491eaf0d",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2169-periodic-submit/backend.cpp.o.receipt.json",
+      "receipt_sha256": "20c7c31e26fcf50cff908da6cf09235d44699ce2a57c2fb51ed3cad471e06465",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2169-periodic-submit/source/renderer/base133/layers/01/backend.cpp",
+      "source_sha256": "e6836435379c481f1ab93c038077c848452724d6f5a344449e2655f7498724fe"
+    },
+    {
+      "member": "src__video_core__amdgpu__liverpool.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2169-periodic-submit/src__video_core__amdgpu__liverpool.cpp.o",
+      "sha256": "de7f3663b02349f0d24dbd511a5af7a1ac3b96aec24938680728feb121e49e3b",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2169-periodic-submit/src__video_core__amdgpu__liverpool.cpp.o.receipt.json",
+      "receipt_sha256": "030edca1826517e7527e3daef425d8ca5c9ddf0973bf084e269a94d57a97d0cc",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2169-periodic-submit/source/renderer/base133/layers/09/liverpool.cpp",
+      "source_sha256": "a356fbb97fb16f5926adb4f29df77f124b0f02658d4019421e38a54b042c5dbb"
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2169-periodic-submit/src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+      "sha256": "d011141ee546e145ca7ceae0af6d201665357634f5c5a69d4b34e231f44d1779",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2169-periodic-submit/src__video_core__renderer_vulkan__vk_rasterizer.cpp.o.receipt.json",
+      "receipt_sha256": "2ab0d5a2ef95d8794227b6cba588fa7206b2db5249f2cb9281365a1b8e878767",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2169-periodic-submit/source/renderer/base133/layers/01/vk_rasterizer.cpp",
+      "source_sha256": "bce8f72fc7f476a7c9a88d329ba3695e5dec6a43585d271c0831f4240478a2b5"
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_shader_hle.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2169-periodic-submit/src__video_core__renderer_vulkan__vk_shader_hle.cpp.o",
+      "sha256": "7963bf966b15c680f65dae2d80d05ced8f12874e8790d69ddc83382f713e3ae4",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2169-periodic-submit/src__video_core__renderer_vulkan__vk_shader_hle.cpp.o.receipt.json",
+      "receipt_sha256": "76cb4911dc1dc96d91c90dbd01089eb92e935ae1278d6c4d093f6e11cb9bd4e6",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2169-periodic-submit/source/renderer/base133/layers/01/vk_shader_hle.cpp",
+      "source_sha256": "d219eaafded9fb6ae4195494d98c7729da905e340a11406d0b5d5541a1e66719"
+    }
+  ],
+  "archive": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t2169-periodic-submit/libt2169-consumers.a",
+    "sha256": "9f1e0e5aa37b00d96b41069622297d9ef56639825534c1d665fea25e8ac81584",
+    "members": [
+      "backend.cpp.o",
+      "src__video_core__amdgpu__liverpool.cpp.o",
+      "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+      "src__video_core__renderer_vulkan__vk_shader_hle.cpp.o"
+    ]
+  },
+  "archive_members": {
+    "backend.cpp.o": "d6ac50747396f082091d43dbff7a8088ec630b8a3a4228312d8e537e491eaf0d",
+    "src__video_core__amdgpu__liverpool.cpp.o": "de7f3663b02349f0d24dbd511a5af7a1ac3b96aec24938680728feb121e49e3b",
+    "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o": "d011141ee546e145ca7ceae0af6d201665357634f5c5a69d4b34e231f44d1779",
+    "src__video_core__renderer_vulkan__vk_shader_hle.cpp.o": "7963bf966b15c680f65dae2d80d05ced8f12874e8790d69ddc83382f713e3ae4"
+  },
+  "preserved_retirement_and_scheduler": [
+    "renderer/base133/layers/10/vk_scheduler.cpp",
+    "renderer/base133/base/video_core/renderer_vulkan/vk_scheduler.h",
+    "renderer/base133/layers/01/candidate115.h",
+    "renderer/base133/layers/01/t1285_snapshot.h",
+    "renderer/base133/layers/01/journal115.h"
+  ],
+  "adaptations": [
+    "Local Flush wrapper uses existing SubmitInfo path; algorithm otherwise literal upstream.",
+    "FlushPeriodically precedes both preparation scopes in all four entries on Switch/Linux, including rejected/HLE outcomes.",
+    "Per-game file adapter replaces absent upstream settings; const interval loaded and logged at construction; no hot change."
+  ],
+  "configuration": {
+    "switch": "sdmc:/switch/<serial>-submit-draw-interval.cfg",
+    "linux": "./<serial>-submit-draw-interval.cfg",
+    "format": "Unsigned decimal uint32, optional LF/CRLF; bounded file shorter than 32 bytes.",
+    "default": 0,
+    "absent_or_malformed": 0
+  },
+  "limits": [
+    "Four real Switch consumer objects and scoped archive; no complete NRO link/global F2 PASS.",
+    "Fake scheduler/command outcomes in bank; real preparation headers and byte-identical retirement/scheduler sources.",
+    "No real DeviceLost injection, graphics readback, Switch2 correctness/performance measurement or Thor measurement.",
+    "No expansion of #5219/#5277; neither declared complete.",
+    "Rebuild overlapping consumers from integrated sources before linking."
+  ],
+  "disk": {
+    "utc": "2026-12-02T19:16:40.497386+00:00",
+    "C_free": 215648329728,
+    "V_free": 285422125056,
+    "wsl_df": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sdc       1007G  209G  748G  22% /\n"
+  }
+}
