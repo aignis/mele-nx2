@@ -1,0 +1,37 @@
+{
+    "task":  "T2164",
+    "baseline_commit":  "140ae6394863c9487ca2e29106cb4b498d9b2c03",
+    "binary_sha256":  "a3d0af8548d477fd42b656d2f055ec1b117e0d6c96e85a936e9ee36aaabba15f",
+    "environment":  {
+                        "XDG_DATA_HOME":  "/tmp/me1-build/t2160/xdg",
+                        "SDL_VIDEODRIVER":  "x11",
+                        "SDL_AUDIODRIVER":  "dummy",
+                        "SDL_AUDIO_DRIVER":  "dummy",
+                        "LP_NUM_THREADS":  "1"
+                    },
+    "command":  [
+                    "timeout",
+                    "900",
+                    "xvfb-run",
+                    "-a",
+                    "/tmp/me1-build/t2164/debugger/root/usr/bin/gdb",
+                    "-nx",
+                    "-batch",
+                    "-ex",
+                    "set data-directory /tmp/me1-build/t2164/debugger/root/usr/share/gdb",
+                    "-x",
+                    "/mnt/v/masseffect/me1-sw2/out/t2160-coherent-replay/t2164.gdb",
+                    "--args",
+                    "/tmp/me1-build/t2160/replay",
+                    "/mnt/v/masseffect/me1-sw2/out/jobdump/run-20261122-movie/flip_001.me1cap",
+                    "0x55c20000"
+                ],
+    "execution_attempts":  1,
+    "status":  "CAPTURE_FINISHED",
+    "free_argument":  "last __libc_free entry RDI per GDB thread; abort thread selected",
+    "rc":  0,
+    "seconds":  120.1141172159987,
+    "binary_unchanged":  true,
+    "log_sha256":  "1cf0ee1f2b7560c2d39e8729c25ed521c6018c22f6b4d8ba39bcb4b9230df161",
+    "diagnosis":  "SIGABRT thread 3 shadPS4:GpuComm; free(0x7f097196d920) \u003c- Sirit::Module::~Module \u003c- Shader::Backend::SPIRV::EmitSPIRV \u003c- Vulkan::PipelineCache::CompileModule. malloc_printerr unavailable/pending. Full all-thread stacks and shared libraries captured. No debug locals; no origin/lifetime/ABI conclusion; no fix or rerun."
+}
