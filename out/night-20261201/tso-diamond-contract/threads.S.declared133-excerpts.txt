@@ -1,0 +1,23 @@
+8: //   0   x19,x20   16  x21,x22   32  x23,x24   48  x25,x26   64  x27,x28   80  x29,x30
+9: //   96  host sp   104 nzcv      112..623 q0..q31 (v0-v31: guest xmm and ymm halves)
+11: // x19-x28 are the guest GPRs (x26 = guest RSP, x28 = guest base, x27 = FS), and x8-x15 /
+23:     stp  x25, x26, [x0, #48]
+24:     stp  x27, x28, [x0, #64]
+28:     mrs  x2, nzcv
+76:     ldp  x25, x26, [x1, #48]
+77:     ldp  x27, x28, [x1, #64]
+82:     msr  nzcv, x2
+92:     stp  x25, x26, [sp, #48]
+93:     stp  x27, x28, [sp, #64]
+104:     mov  x28, x1
+113:     mov  x25, xzr
+115:     stp x16, x30, [sp, #-16]!
+117:     mov x4, x16
+118:     ldp x16, x30, [sp], #16
+120:     msr nzcv, x17
+122:     mrs x17, nzcv
+123:     stp x16, x30, [sp, #-16]!
+125:     mov x4, x16
+126:     ldp x16, x30, [sp], #16
+138:     ldp  x27, x28, [sp, #64]
+139:     ldp  x25, x26, [sp, #48]

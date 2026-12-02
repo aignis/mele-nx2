@@ -1,0 +1,3959 @@
+{
+  "task": "T1879",
+  "utc": "2026-12-02T05:44:44.769019+00:00",
+  "status": "CONTRACT_CHARACTERIZED_NO_PRODUCTION_CHANGE",
+  "global_pass": false,
+  "inputs": {
+    "out/133-savedata-names-prepared/133-savedata-names-ME1-nx2.elf": "3105188b5f63864de1a4ab35ffe84c190edc41bee8173031e21a6492e17404a6",
+    "out/133-savedata-names-prepared/133-savedata-names-ME1.map": "251f6052a6c3f3c8fa06a80de5840e9fc206b0e2ddc2be06ee0f6f57c5c8640b",
+    "out/133-memory-order-inventory/report.json": "684f97706944cebcfbdfa45faf35951f5f75abb4f8cb67c10315c7f9e776073e",
+    "out/night-20261201/dmb-other-classification.json": "79dc8b3b49b8fdf8074e7585d8d92b5cc38f67f443eeb5ec37c4788ff664bf66",
+    "out/barriers133/context-exclusivity/analyze_barriers133.py": "9b33b72c61e334912ddb64f1c715132590e809cdf7013889b6f8eebfd47df238"
+  },
+  "counts": {
+    "requested_narrow_diamonds": 1474760,
+    "by_direction": {
+      "load": 888222,
+      "store": 586538
+    },
+    "by_direction_size": {
+      "load_8B": 720873,
+      "load_4B": 149416,
+      "store_4B": 144019,
+      "store_8B": 425626,
+      "load_2B": 17933,
+      "store_2B": 16893
+    },
+    "condition_producers": {
+      "exact_add_eor_x7_x16": 1474760
+    },
+    "per_object": {
+      "code_000.o": {
+        "load_8B": 538,
+        "load_4B": 865,
+        "store_4B": 456,
+        "store_8B": 134,
+        "load_2B": 77,
+        "store_2B": 9
+      },
+      "code_001.o": {
+        "load_8B": 361,
+        "load_4B": 241,
+        "store_4B": 147,
+        "store_8B": 76,
+        "load_2B": 56,
+        "store_2B": 25
+      },
+      "code_002.o": {
+        "load_8B": 881,
+        "load_2B": 4,
+        "store_4B": 272,
+        "load_4B": 367,
+        "store_8B": 358,
+        "store_2B": 20
+      },
+      "code_003.o": {
+        "load_8B": 1626,
+        "store_4B": 235,
+        "store_8B": 419,
+        "load_4B": 362,
+        "store_2B": 10
+      },
+      "code_004.o": {
+        "load_8B": 885,
+        "load_4B": 234,
+        "store_8B": 281,
+        "store_4B": 117,
+        "store_2B": 8,
+        "load_2B": 3
+      },
+      "code_005.o": {
+        "load_8B": 490,
+        "load_4B": 239,
+        "store_8B": 110,
+        "store_4B": 231,
+        "store_2B": 12,
+        "load_2B": 18
+      },
+      "code_006.o": {
+        "load_4B": 339,
+        "store_4B": 229,
+        "load_8B": 439,
+        "store_8B": 124,
+        "load_2B": 14,
+        "store_2B": 8
+      },
+      "code_007.o": {
+        "store_8B": 275,
+        "load_8B": 572,
+        "load_2B": 5,
+        "load_4B": 388,
+        "store_4B": 305,
+        "store_2B": 5
+      },
+      "code_008.o": {
+        "load_4B": 429,
+        "store_8B": 181,
+        "load_8B": 538,
+        "load_2B": 1,
+        "store_4B": 269
+      },
+      "code_009.o": {
+        "load_8B": 391,
+        "load_4B": 189,
+        "store_8B": 120,
+        "store_4B": 59,
+        "load_2B": 5
+      },
+      "code_010.o": {
+        "store_4B": 251,
+        "load_8B": 292,
+        "load_4B": 306,
+        "store_8B": 68,
+        "store_2B": 75,
+        "load_2B": 11
+      },
+      "code_011.o": {
+        "store_4B": 73,
+        "load_8B": 781,
+        "load_4B": 276,
+        "store_8B": 378,
+        "store_2B": 72,
+        "load_2B": 57
+      },
+      "code_012.o": {
+        "load_8B": 380,
+        "load_4B": 84,
+        "store_8B": 227,
+        "load_2B": 160,
+        "store_4B": 49,
+        "store_2B": 9
+      },
+      "code_013.o": {
+        "load_8B": 496,
+        "store_4B": 177,
+        "load_4B": 354,
+        "store_8B": 270,
+        "load_2B": 2,
+        "store_2B": 19
+      },
+      "code_014.o": {
+        "load_8B": 367,
+        "load_4B": 653,
+        "store_4B": 395,
+        "store_8B": 164,
+        "load_2B": 52,
+        "store_2B": 111
+      },
+      "code_015.o": {
+        "load_4B": 800,
+        "store_4B": 631,
+        "load_2B": 111,
+        "store_2B": 130,
+        "load_8B": 482,
+        "store_8B": 365
+      },
+      "code_016.o": {
+        "load_8B": 705,
+        "store_8B": 256,
+        "load_4B": 357,
+        "load_2B": 44,
+        "store_4B": 228,
+        "store_2B": 60
+      },
+      "code_017.o": {
+        "load_4B": 240,
+        "load_8B": 208,
+        "store_4B": 85,
+        "store_8B": 111,
+        "load_2B": 53,
+        "store_2B": 37
+      },
+      "code_018.o": {
+        "load_4B": 504,
+        "load_8B": 415,
+        "store_4B": 499,
+        "load_2B": 231,
+        "store_8B": 262,
+        "store_2B": 106
+      },
+      "code_019.o": {
+        "store_8B": 503,
+        "load_8B": 1149,
+        "load_4B": 612,
+        "store_4B": 525,
+        "load_2B": 2,
+        "store_2B": 3
+      },
+      "code_020.o": {
+        "load_8B": 1183,
+        "load_4B": 600,
+        "store_4B": 709,
+        "store_8B": 413,
+        "store_2B": 10,
+        "load_2B": 8
+      },
+      "code_021.o": {
+        "load_4B": 669,
+        "load_8B": 686,
+        "store_4B": 559,
+        "store_8B": 219,
+        "store_2B": 26,
+        "load_2B": 23
+      },
+      "code_022.o": {
+        "load_8B": 290,
+        "load_4B": 582,
+        "store_4B": 253,
+        "store_8B": 97,
+        "store_2B": 29,
+        "load_2B": 75
+      },
+      "code_023.o": {
+        "load_8B": 499,
+        "load_4B": 338,
+        "store_2B": 5,
+        "store_8B": 166,
+        "store_4B": 205,
+        "load_2B": 16
+      },
+      "code_024.o": {
+        "load_8B": 466,
+        "store_4B": 63,
+        "load_4B": 171,
+        "store_8B": 64,
+        "load_2B": 15
+      },
+      "code_025.o": {
+        "load_4B": 212,
+        "load_8B": 436,
+        "store_8B": 123,
+        "store_4B": 85,
+        "load_2B": 15
+      },
+      "code_026.o": {
+        "load_8B": 398,
+        "load_4B": 223,
+        "store_4B": 99,
+        "store_8B": 215
+      },
+      "code_027.o": {
+        "load_8B": 681,
+        "store_8B": 157,
+        "load_4B": 325,
+        "store_4B": 196,
+        "store_2B": 9,
+        "load_2B": 35
+      },
+      "code_028.o": {
+        "load_8B": 609,
+        "load_4B": 266,
+        "store_4B": 174,
+        "load_2B": 6,
+        "store_8B": 118,
+        "store_2B": 10
+      },
+      "code_029.o": {
+        "load_4B": 199,
+        "store_4B": 102,
+        "store_8B": 116,
+        "load_8B": 439,
+        "store_2B": 16,
+        "load_2B": 35
+      },
+      "code_030.o": {
+        "load_8B": 952,
+        "store_8B": 207,
+        "load_4B": 347,
+        "store_4B": 124,
+        "load_2B": 18,
+        "store_2B": 10
+      },
+      "code_031.o": {
+        "load_4B": 574,
+        "load_8B": 1413,
+        "store_8B": 170,
+        "store_2B": 18,
+        "store_4B": 210,
+        "load_2B": 38
+      },
+      "code_032.o": {
+        "load_8B": 560,
+        "load_4B": 85,
+        "store_4B": 23,
+        "load_2B": 2,
+        "store_8B": 101
+      },
+      "code_033.o": {
+        "store_4B": 51,
+        "load_4B": 28,
+        "load_8B": 389,
+        "store_8B": 102
+      },
+      "code_034.o": {
+        "load_8B": 1590,
+        "load_4B": 122,
+        "store_8B": 99,
+        "store_4B": 27,
+        "load_2B": 5
+      },
+      "code_035.o": {
+        "load_8B": 514,
+        "store_4B": 67,
+        "load_4B": 31,
+        "store_8B": 159,
+        "load_2B": 7,
+        "store_2B": 9
+      },
+      "code_036.o": {
+        "store_4B": 48,
+        "load_4B": 35,
+        "load_8B": 709,
+        "store_8B": 121,
+        "load_2B": 1,
+        "store_2B": 6
+      },
+      "code_037.o": {
+        "load_8B": 1219,
+        "store_8B": 105,
+        "load_4B": 74,
+        "store_4B": 40,
+        "load_2B": 6,
+        "store_2B": 4
+      },
+      "code_038.o": {
+        "load_4B": 53,
+        "load_8B": 345,
+        "store_8B": 91,
+        "store_4B": 35,
+        "store_2B": 3
+      },
+      "code_039.o": {
+        "store_8B": 143,
+        "load_8B": 526,
+        "store_4B": 80,
+        "load_4B": 139,
+        "load_2B": 4
+      },
+      "code_040.o": {
+        "load_8B": 467,
+        "store_8B": 83,
+        "store_4B": 45,
+        "load_4B": 112,
+        "load_2B": 6
+      },
+      "code_041.o": {
+        "load_8B": 290,
+        "store_8B": 17,
+        "store_4B": 72,
+        "load_4B": 145,
+        "load_2B": 5,
+        "store_2B": 9
+      },
+      "code_042.o": {
+        "load_8B": 460,
+        "store_4B": 129,
+        "load_4B": 155,
+        "store_2B": 7,
+        "load_2B": 46,
+        "store_8B": 61
+      },
+      "code_043.o": {
+        "load_8B": 514,
+        "store_4B": 70,
+        "store_8B": 70,
+        "load_4B": 147,
+        "load_2B": 20,
+        "store_2B": 6
+      },
+      "code_044.o": {
+        "load_2B": 4,
+        "load_4B": 77,
+        "store_4B": 43,
+        "store_2B": 2,
+        "load_8B": 271,
+        "store_8B": 159
+      },
+      "code_045.o": {
+        "load_8B": 411,
+        "store_8B": 122,
+        "load_4B": 32,
+        "store_4B": 10
+      },
+      "code_046.o": {
+        "load_8B": 500,
+        "store_4B": 130,
+        "store_8B": 113,
+        "load_4B": 100,
+        "store_2B": 5,
+        "load_2B": 4
+      },
+      "code_047.o": {
+        "store_8B": 65,
+        "load_2B": 15,
+        "store_2B": 10,
+        "load_4B": 140,
+        "store_4B": 44,
+        "load_8B": 361
+      },
+      "code_048.o": {
+        "load_8B": 155,
+        "load_4B": 27,
+        "store_4B": 7,
+        "store_8B": 18
+      },
+      "code_049.o": {
+        "load_8B": 382,
+        "store_4B": 91,
+        "store_8B": 68,
+        "load_4B": 100
+      },
+      "code_050.o": {
+        "load_8B": 341,
+        "store_8B": 125,
+        "load_4B": 105,
+        "store_4B": 95,
+        "load_2B": 2,
+        "store_2B": 4
+      },
+      "code_051.o": {
+        "load_8B": 1793,
+        "load_4B": 107,
+        "store_4B": 34,
+        "load_2B": 5,
+        "store_8B": 63,
+        "store_2B": 6
+      },
+      "code_052.o": {
+        "load_8B": 1739,
+        "store_8B": 93,
+        "store_4B": 31,
+        "store_2B": 8,
+        "load_4B": 20,
+        "load_2B": 2
+      },
+      "code_053.o": {
+        "load_8B": 1006,
+        "store_8B": 48,
+        "store_4B": 34,
+        "store_2B": 6,
+        "load_4B": 53,
+        "load_2B": 16
+      },
+      "code_054.o": {
+        "load_8B": 1630,
+        "store_8B": 198,
+        "load_4B": 76,
+        "store_4B": 52,
+        "store_2B": 3,
+        "load_2B": 1
+      },
+      "code_055.o": {
+        "load_8B": 1943,
+        "store_8B": 33,
+        "load_4B": 6,
+        "store_2B": 4,
+        "store_4B": 4,
+        "load_2B": 3
+      },
+      "code_056.o": {
+        "load_8B": 1776,
+        "load_4B": 82,
+        "store_8B": 80,
+        "store_4B": 41
+      },
+      "code_057.o": {
+        "load_8B": 944,
+        "load_4B": 65,
+        "store_4B": 50,
+        "store_8B": 99,
+        "store_2B": 6,
+        "load_2B": 9
+      },
+      "code_058.o": {
+        "load_8B": 1481,
+        "store_8B": 86,
+        "load_4B": 23,
+        "store_4B": 13,
+        "store_2B": 3,
+        "load_2B": 5
+      },
+      "code_059.o": {
+        "load_8B": 1111,
+        "store_8B": 72,
+        "load_4B": 15,
+        "store_4B": 5
+      },
+      "code_060.o": {
+        "load_8B": 1608,
+        "store_8B": 31,
+        "load_4B": 21,
+        "store_4B": 10
+      },
+      "code_061.o": {
+        "load_8B": 772,
+        "store_8B": 172,
+        "store_4B": 129,
+        "load_4B": 251,
+        "load_2B": 40,
+        "store_2B": 27
+      },
+      "code_062.o": {
+        "load_8B": 452,
+        "load_4B": 215,
+        "store_4B": 131,
+        "store_8B": 88,
+        "load_2B": 48
+      },
+      "code_063.o": {
+        "load_8B": 354,
+        "load_4B": 129,
+        "store_4B": 84,
+        "store_8B": 116,
+        "load_2B": 18,
+        "store_2B": 8
+      },
+      "code_064.o": {
+        "load_8B": 560,
+        "load_4B": 135,
+        "store_4B": 36,
+        "load_2B": 34,
+        "store_8B": 128,
+        "store_2B": 22
+      },
+      "code_065.o": {
+        "load_8B": 471,
+        "store_8B": 146,
+        "load_4B": 110,
+        "store_4B": 64,
+        "store_2B": 32,
+        "load_2B": 36
+      },
+      "code_066.o": {
+        "load_8B": 428,
+        "store_8B": 56,
+        "store_4B": 65,
+        "load_4B": 129,
+        "load_2B": 4,
+        "store_2B": 2
+      },
+      "code_067.o": {
+        "load_8B": 413,
+        "load_4B": 154,
+        "store_8B": 96,
+        "store_4B": 42,
+        "load_2B": 4,
+        "store_2B": 1
+      },
+      "code_068.o": {
+        "load_8B": 720,
+        "load_2B": 2,
+        "load_4B": 261,
+        "store_8B": 133,
+        "store_4B": 77,
+        "store_2B": 4
+      },
+      "code_069.o": {
+        "load_2B": 6,
+        "load_8B": 369,
+        "store_8B": 60,
+        "load_4B": 81,
+        "store_4B": 41
+      },
+      "code_070.o": {
+        "store_8B": 257,
+        "load_8B": 575,
+        "store_4B": 35,
+        "load_4B": 46,
+        "store_2B": 4
+      },
+      "code_071.o": {
+        "load_8B": 497,
+        "store_8B": 98,
+        "store_4B": 108,
+        "load_4B": 223,
+        "load_2B": 1,
+        "store_2B": 5
+      },
+      "code_072.o": {
+        "store_4B": 57,
+        "store_8B": 85,
+        "load_8B": 348,
+        "load_4B": 56,
+        "load_2B": 4,
+        "store_2B": 6
+      },
+      "code_073.o": {
+        "load_8B": 733,
+        "load_4B": 336,
+        "store_4B": 114,
+        "store_8B": 154,
+        "load_2B": 51,
+        "store_2B": 21
+      },
+      "code_074.o": {
+        "load_8B": 477,
+        "load_4B": 269,
+        "store_4B": 26,
+        "store_8B": 64,
+        "load_2B": 77,
+        "store_2B": 25
+      },
+      "code_075.o": {
+        "load_8B": 353,
+        "load_4B": 207,
+        "load_2B": 28,
+        "store_2B": 8,
+        "store_4B": 59,
+        "store_8B": 130
+      },
+      "code_076.o": {
+        "load_8B": 269,
+        "store_8B": 164,
+        "store_4B": 22,
+        "load_4B": 13,
+        "load_2B": 3,
+        "store_2B": 3
+      },
+      "code_077.o": {
+        "load_8B": 724,
+        "store_8B": 195,
+        "load_4B": 183,
+        "store_4B": 110,
+        "load_2B": 32,
+        "store_2B": 7
+      },
+      "code_078.o": {
+        "load_8B": 769,
+        "store_8B": 131,
+        "load_4B": 100,
+        "store_4B": 51
+      },
+      "code_079.o": {
+        "store_8B": 10,
+        "load_8B": 536,
+        "load_4B": 45,
+        "store_4B": 23,
+        "load_2B": 1
+      },
+      "code_080.o": {
+        "load_8B": 196,
+        "load_4B": 110,
+        "store_4B": 104,
+        "store_8B": 66,
+        "store_2B": 2,
+        "load_2B": 1
+      },
+      "code_081.o": {
+        "load_8B": 849,
+        "load_4B": 121,
+        "store_4B": 97,
+        "store_8B": 46,
+        "load_2B": 5,
+        "store_2B": 4
+      },
+      "code_082.o": {
+        "store_8B": 58,
+        "load_4B": 43,
+        "store_4B": 18,
+        "load_8B": 508
+      },
+      "code_083.o": {
+        "load_8B": 499,
+        "load_4B": 129,
+        "store_4B": 60,
+        "store_8B": 23,
+        "load_2B": 5,
+        "store_2B": 3
+      },
+      "code_084.o": {
+        "store_8B": 36,
+        "load_8B": 892,
+        "load_4B": 150,
+        "store_4B": 107,
+        "load_2B": 3,
+        "store_2B": 2
+      },
+      "code_085.o": {
+        "load_4B": 145,
+        "load_8B": 760,
+        "store_4B": 77,
+        "store_2B": 3,
+        "load_2B": 4,
+        "store_8B": 54
+      },
+      "code_086.o": {
+        "load_8B": 386,
+        "load_4B": 78,
+        "store_4B": 42,
+        "store_8B": 50,
+        "store_2B": 2,
+        "load_2B": 1
+      },
+      "code_087.o": {
+        "load_8B": 525,
+        "store_8B": 101,
+        "store_4B": 116,
+        "load_4B": 137,
+        "store_2B": 2
+      },
+      "code_088.o": {
+        "store_8B": 377,
+        "load_8B": 1314,
+        "load_4B": 81,
+        "store_4B": 98,
+        "load_2B": 82,
+        "store_2B": 36
+      },
+      "code_089.o": {
+        "load_8B": 2109,
+        "store_8B": 521,
+        "store_4B": 137,
+        "load_4B": 281,
+        "store_2B": 16,
+        "load_2B": 56
+      },
+      "code_090.o": {
+        "load_8B": 1773,
+        "store_4B": 379,
+        "load_2B": 154,
+        "load_4B": 433,
+        "store_8B": 561,
+        "store_2B": 78
+      },
+      "code_091.o": {
+        "load_4B": 271,
+        "store_4B": 226,
+        "load_8B": 2367,
+        "load_2B": 24,
+        "store_8B": 476,
+        "store_2B": 9
+      },
+      "code_092.o": {
+        "load_8B": 2412,
+        "load_4B": 352,
+        "store_4B": 280,
+        "store_8B": 463,
+        "load_2B": 22,
+        "store_2B": 10
+      },
+      "code_093.o": {
+        "load_8B": 2477,
+        "load_4B": 362,
+        "store_4B": 346,
+        "store_8B": 550,
+        "store_2B": 20,
+        "load_2B": 27
+      },
+      "code_094.o": {
+        "load_8B": 1283,
+        "load_4B": 467,
+        "store_8B": 297,
+        "store_4B": 315,
+        "load_2B": 158,
+        "store_2B": 51
+      },
+      "code_095.o": {
+        "load_8B": 2415,
+        "load_4B": 332,
+        "store_8B": 268,
+        "load_2B": 49,
+        "store_4B": 212,
+        "store_2B": 23
+      },
+      "code_096.o": {
+        "load_8B": 1587,
+        "load_4B": 530,
+        "store_4B": 310,
+        "store_8B": 239,
+        "load_2B": 42,
+        "store_2B": 38
+      },
+      "code_097.o": {
+        "load_8B": 1986,
+        "load_4B": 514,
+        "store_4B": 354,
+        "store_8B": 158,
+        "load_2B": 32,
+        "store_2B": 21
+      },
+      "code_098.o": {
+        "load_8B": 2304,
+        "load_4B": 330,
+        "load_2B": 68,
+        "store_4B": 253,
+        "store_8B": 384,
+        "store_2B": 35
+      },
+      "code_099.o": {
+        "load_8B": 2041,
+        "store_8B": 382,
+        "load_4B": 182,
+        "store_4B": 126
+      },
+      "code_100.o": {
+        "load_8B": 1877,
+        "load_4B": 230,
+        "store_4B": 167,
+        "store_8B": 295,
+        "store_2B": 9
+      },
+      "code_101.o": {
+        "load_8B": 2167,
+        "load_4B": 320,
+        "store_4B": 246,
+        "store_8B": 298
+      },
+      "code_102.o": {
+        "load_8B": 2072,
+        "load_4B": 384,
+        "store_4B": 363,
+        "store_8B": 268,
+        "store_2B": 48,
+        "load_2B": 80
+      },
+      "code_103.o": {
+        "load_8B": 1930,
+        "load_2B": 403,
+        "store_2B": 120,
+        "store_8B": 403,
+        "load_4B": 283,
+        "store_4B": 224
+      },
+      "code_104.o": {
+        "load_8B": 1436,
+        "store_8B": 221,
+        "load_4B": 490,
+        "store_4B": 279,
+        "load_2B": 232,
+        "store_2B": 100
+      },
+      "code_105.o": {
+        "load_8B": 1873,
+        "load_2B": 15,
+        "load_4B": 626,
+        "store_8B": 415,
+        "store_4B": 269
+      },
+      "code_106.o": {
+        "store_8B": 661,
+        "load_8B": 2204,
+        "load_4B": 331,
+        "store_4B": 148,
+        "store_2B": 6,
+        "load_2B": 12
+      },
+      "code_107.o": {
+        "load_8B": 1874,
+        "load_4B": 437,
+        "store_4B": 273,
+        "store_8B": 339,
+        "store_2B": 7,
+        "load_2B": 6
+      },
+      "code_108.o": {
+        "load_8B": 2534,
+        "load_2B": 8,
+        "load_4B": 304,
+        "store_4B": 221,
+        "store_8B": 664,
+        "store_2B": 1
+      },
+      "code_109.o": {
+        "load_8B": 2316,
+        "store_8B": 437,
+        "load_4B": 529,
+        "store_4B": 369,
+        "store_2B": 14,
+        "load_2B": 21
+      },
+      "code_110.o": {
+        "load_4B": 476,
+        "load_2B": 58,
+        "load_8B": 2243,
+        "store_8B": 483,
+        "store_4B": 311,
+        "store_2B": 39
+      },
+      "code_111.o": {
+        "load_8B": 2164,
+        "load_2B": 70,
+        "load_4B": 345,
+        "store_8B": 369,
+        "store_4B": 198,
+        "store_2B": 31
+      },
+      "code_112.o": {
+        "load_8B": 1240,
+        "load_2B": 8,
+        "store_4B": 282,
+        "load_4B": 281,
+        "store_8B": 174,
+        "store_2B": 6
+      },
+      "code_113.o": {
+        "load_8B": 1021,
+        "load_4B": 381,
+        "store_4B": 234,
+        "store_8B": 118,
+        "store_2B": 6,
+        "load_2B": 8
+      },
+      "code_114.o": {
+        "load_8B": 1547,
+        "store_8B": 355,
+        "load_4B": 151,
+        "store_4B": 156
+      },
+      "code_115.o": {
+        "load_8B": 1697,
+        "load_4B": 532,
+        "load_2B": 2,
+        "store_4B": 323,
+        "store_8B": 569,
+        "store_2B": 4
+      },
+      "code_116.o": {
+        "load_8B": 435,
+        "store_8B": 103,
+        "load_4B": 64,
+        "store_4B": 43
+      },
+      "code_117.o": {
+        "load_4B": 131,
+        "load_8B": 395,
+        "store_4B": 78,
+        "store_8B": 66,
+        "load_2B": 3,
+        "store_2B": 1
+      },
+      "code_118.o": {
+        "load_8B": 184,
+        "load_4B": 143,
+        "store_4B": 88,
+        "store_8B": 48,
+        "load_2B": 5,
+        "store_2B": 5
+      },
+      "code_119.o": {
+        "load_8B": 266,
+        "load_4B": 100,
+        "store_8B": 48,
+        "store_4B": 52
+      },
+      "code_120.o": {
+        "load_8B": 279,
+        "load_4B": 78,
+        "store_8B": 94,
+        "store_4B": 45
+      },
+      "code_121.o": {
+        "load_8B": 197,
+        "store_8B": 78,
+        "load_4B": 51,
+        "store_4B": 32
+      },
+      "code_122.o": {
+        "load_8B": 320,
+        "store_8B": 128,
+        "store_4B": 37,
+        "load_4B": 40
+      },
+      "code_123.o": {
+        "load_8B": 615,
+        "store_8B": 185,
+        "load_4B": 638,
+        "store_4B": 361,
+        "store_2B": 57,
+        "load_2B": 116
+      },
+      "code_124.o": {
+        "store_8B": 334,
+        "store_2B": 15,
+        "store_4B": 386,
+        "load_4B": 776,
+        "load_8B": 905,
+        "load_2B": 10
+      },
+      "code_125.o": {
+        "load_4B": 433,
+        "load_8B": 231,
+        "store_8B": 157,
+        "store_4B": 275,
+        "load_2B": 437,
+        "store_2B": 148
+      },
+      "code_126.o": {
+        "load_8B": 1013,
+        "load_4B": 372,
+        "store_8B": 353,
+        "store_4B": 196,
+        "load_2B": 39,
+        "store_2B": 7
+      },
+      "code_127.o": {
+        "load_8B": 574,
+        "load_4B": 267,
+        "store_4B": 67,
+        "store_8B": 99
+      },
+      "code_128.o": {
+        "load_8B": 545,
+        "load_4B": 429,
+        "store_4B": 202,
+        "store_8B": 143,
+        "load_2B": 87,
+        "store_2B": 5
+      },
+      "code_129.o": {
+        "load_8B": 1886,
+        "load_4B": 479,
+        "store_4B": 375,
+        "store_8B": 749,
+        "store_2B": 9,
+        "load_2B": 24
+      },
+      "code_130.o": {
+        "load_8B": 3346,
+        "store_4B": 189,
+        "load_4B": 206,
+        "store_8B": 256,
+        "store_2B": 8,
+        "load_2B": 32
+      },
+      "code_131.o": {
+        "load_8B": 2568,
+        "store_8B": 633,
+        "store_4B": 278,
+        "load_4B": 388,
+        "load_2B": 226,
+        "store_2B": 71
+      },
+      "code_132.o": {
+        "load_8B": 2274,
+        "store_8B": 668,
+        "store_2B": 9,
+        "store_4B": 240,
+        "load_4B": 451,
+        "load_2B": 22
+      },
+      "code_133.o": {
+        "load_4B": 535,
+        "load_8B": 2218,
+        "store_8B": 676,
+        "store_4B": 305,
+        "load_2B": 49,
+        "store_2B": 26
+      },
+      "code_134.o": {
+        "load_8B": 2257,
+        "load_4B": 562,
+        "store_8B": 489,
+        "store_4B": 218,
+        "load_2B": 1
+      },
+      "code_135.o": {
+        "load_8B": 1497,
+        "load_4B": 363,
+        "load_2B": 10,
+        "store_4B": 248,
+        "store_8B": 406,
+        "store_2B": 1
+      },
+      "code_136.o": {
+        "load_8B": 1099,
+        "load_4B": 387,
+        "store_8B": 759,
+        "store_4B": 309,
+        "load_2B": 37,
+        "store_2B": 9
+      },
+      "code_137.o": {
+        "load_8B": 922,
+        "load_2B": 145,
+        "load_4B": 530,
+        "store_4B": 255,
+        "store_8B": 452,
+        "store_2B": 21
+      },
+      "code_138.o": {
+        "load_8B": 1127,
+        "load_2B": 103,
+        "store_8B": 659,
+        "load_4B": 387,
+        "store_4B": 231,
+        "store_2B": 10
+      },
+      "code_139.o": {
+        "store_8B": 593,
+        "load_8B": 1456,
+        "store_4B": 395,
+        "load_4B": 731,
+        "load_2B": 23,
+        "store_2B": 1
+      },
+      "code_140.o": {
+        "load_8B": 1723,
+        "load_4B": 612,
+        "store_4B": 339,
+        "store_8B": 796,
+        "load_2B": 21,
+        "store_2B": 5
+      },
+      "code_141.o": {
+        "load_8B": 1370,
+        "store_4B": 569,
+        "load_4B": 547,
+        "store_8B": 1785,
+        "load_2B": 6
+      },
+      "code_142.o": {
+        "load_4B": 540,
+        "load_8B": 1948,
+        "store_4B": 253,
+        "store_8B": 646,
+        "load_2B": 52
+      },
+      "code_143.o": {
+        "load_8B": 3101,
+        "store_8B": 644,
+        "store_4B": 135,
+        "load_4B": 42,
+        "load_2B": 2
+      },
+      "code_144.o": {
+        "load_8B": 2447,
+        "store_8B": 558,
+        "load_4B": 162,
+        "store_4B": 424,
+        "store_2B": 10,
+        "load_2B": 46
+      },
+      "code_145.o": {
+        "load_8B": 1712,
+        "load_4B": 541,
+        "store_4B": 231,
+        "store_8B": 698,
+        "store_2B": 16,
+        "load_2B": 36
+      },
+      "code_146.o": {
+        "store_4B": 296,
+        "load_8B": 1004,
+        "store_8B": 419,
+        "load_4B": 653,
+        "load_2B": 67,
+        "store_2B": 27
+      },
+      "code_147.o": {
+        "load_2B": 153,
+        "store_4B": 209,
+        "load_8B": 933,
+        "load_4B": 436,
+        "store_8B": 446,
+        "store_2B": 55
+      },
+      "code_148.o": {
+        "load_8B": 1530,
+        "load_4B": 304,
+        "store_8B": 1264,
+        "load_2B": 41,
+        "store_4B": 386,
+        "store_2B": 10
+      },
+      "code_149.o": {
+        "load_8B": 1257,
+        "load_4B": 381,
+        "store_4B": 157,
+        "store_8B": 616,
+        "load_2B": 101,
+        "store_2B": 28
+      },
+      "code_150.o": {
+        "load_8B": 1265,
+        "load_2B": 98,
+        "store_8B": 627,
+        "store_4B": 181,
+        "load_4B": 359,
+        "store_2B": 8
+      },
+      "code_151.o": {
+        "load_4B": 492,
+        "load_8B": 1546,
+        "store_8B": 661,
+        "store_4B": 355,
+        "store_2B": 14,
+        "load_2B": 76
+      },
+      "code_152.o": {
+        "load_8B": 1602,
+        "load_4B": 426,
+        "store_4B": 398,
+        "store_8B": 1019,
+        "load_2B": 54,
+        "store_2B": 3
+      },
+      "code_153.o": {
+        "load_8B": 1471,
+        "load_4B": 319,
+        "store_4B": 360,
+        "store_8B": 1163,
+        "load_2B": 4,
+        "store_2B": 1
+      },
+      "code_154.o": {
+        "load_8B": 1447,
+        "store_8B": 804,
+        "store_4B": 436,
+        "load_4B": 494,
+        "load_2B": 36,
+        "store_2B": 20
+      },
+      "code_155.o": {
+        "load_8B": 2011,
+        "load_2B": 253,
+        "load_4B": 348,
+        "store_8B": 602,
+        "store_4B": 268,
+        "store_2B": 192
+      },
+      "code_156.o": {
+        "load_8B": 1866,
+        "load_4B": 375,
+        "load_2B": 160,
+        "store_4B": 262,
+        "store_8B": 773,
+        "store_2B": 25
+      },
+      "code_157.o": {
+        "store_8B": 527,
+        "load_8B": 1655,
+        "load_4B": 585,
+        "store_4B": 336,
+        "load_2B": 71
+      },
+      "code_158.o": {
+        "store_8B": 961,
+        "load_8B": 1157,
+        "store_4B": 204,
+        "load_4B": 94,
+        "load_2B": 10,
+        "store_2B": 925
+      },
+      "code_159.o": {
+        "load_4B": 234,
+        "load_8B": 1599,
+        "store_8B": 268,
+        "store_2B": 20,
+        "load_2B": 54,
+        "store_4B": 36
+      },
+      "code_160.o": {
+        "load_4B": 428,
+        "load_8B": 2608,
+        "store_8B": 712,
+        "load_2B": 130,
+        "store_2B": 62,
+        "store_4B": 166
+      },
+      "code_161.o": {
+        "load_8B": 1849,
+        "load_4B": 533,
+        "store_4B": 406,
+        "store_8B": 863,
+        "load_2B": 102,
+        "store_2B": 8
+      },
+      "code_162.o": {
+        "load_8B": 1298,
+        "store_8B": 540,
+        "load_4B": 336,
+        "store_4B": 189,
+        "load_2B": 33,
+        "store_2B": 208
+      },
+      "code_163.o": {
+        "load_8B": 1699,
+        "store_4B": 534,
+        "store_8B": 1516,
+        "load_4B": 404,
+        "load_2B": 68,
+        "store_2B": 6
+      },
+      "code_164.o": {
+        "load_8B": 1819,
+        "store_8B": 883,
+        "store_4B": 219,
+        "load_4B": 441,
+        "load_2B": 6,
+        "store_2B": 5
+      },
+      "code_165.o": {
+        "load_8B": 2008,
+        "store_8B": 679,
+        "load_4B": 358,
+        "store_4B": 156
+      },
+      "code_166.o": {
+        "store_8B": 1212,
+        "load_8B": 1739,
+        "load_4B": 590,
+        "store_4B": 447
+      },
+      "code_167.o": {
+        "load_8B": 1509,
+        "load_2B": 13,
+        "load_4B": 524,
+        "store_8B": 560,
+        "store_4B": 121,
+        "store_2B": 3
+      },
+      "code_168.o": {
+        "load_8B": 1481,
+        "load_4B": 364,
+        "store_8B": 430,
+        "load_2B": 25,
+        "store_4B": 159,
+        "store_2B": 4
+      },
+      "code_169.o": {
+        "load_8B": 1542,
+        "load_4B": 471,
+        "load_2B": 59,
+        "store_8B": 864,
+        "store_4B": 276,
+        "store_2B": 37
+      },
+      "code_170.o": {
+        "load_8B": 1376,
+        "load_4B": 527,
+        "store_4B": 384,
+        "store_8B": 632,
+        "load_2B": 21,
+        "store_2B": 4
+      },
+      "code_171.o": {
+        "store_4B": 289,
+        "load_4B": 463,
+        "load_8B": 1595,
+        "store_8B": 561,
+        "load_2B": 119,
+        "store_2B": 430
+      },
+      "code_172.o": {
+        "load_8B": 2504,
+        "store_8B": 607,
+        "store_2B": 344,
+        "store_4B": 139,
+        "load_4B": 358,
+        "load_2B": 36
+      },
+      "code_173.o": {
+        "store_8B": 845,
+        "load_8B": 1729,
+        "store_4B": 388,
+        "load_4B": 490,
+        "store_2B": 37,
+        "load_2B": 54
+      },
+      "code_174.o": {
+        "load_8B": 1711,
+        "store_8B": 830,
+        "load_4B": 377,
+        "store_4B": 310,
+        "load_2B": 29,
+        "store_2B": 10
+      },
+      "code_175.o": {
+        "store_4B": 353,
+        "store_8B": 890,
+        "load_8B": 1958,
+        "load_4B": 638,
+        "load_2B": 58,
+        "store_2B": 13
+      },
+      "code_176.o": {
+        "load_8B": 1684,
+        "load_4B": 613,
+        "load_2B": 63,
+        "store_4B": 346,
+        "store_8B": 485,
+        "store_2B": 1
+      },
+      "code_177.o": {
+        "load_8B": 1806,
+        "store_8B": 735,
+        "load_4B": 377,
+        "store_4B": 311,
+        "store_2B": 787,
+        "load_2B": 62
+      },
+      "code_178.o": {
+        "load_4B": 544,
+        "load_8B": 2636,
+        "store_8B": 911,
+        "load_2B": 59,
+        "store_4B": 225,
+        "store_2B": 1
+      },
+      "code_179.o": {
+        "load_4B": 318,
+        "load_8B": 1211,
+        "load_2B": 30,
+        "store_4B": 584,
+        "store_8B": 1775,
+        "store_2B": 2
+      },
+      "code_180.o": {
+        "load_8B": 1694,
+        "store_4B": 396,
+        "load_4B": 380,
+        "store_8B": 1403,
+        "load_2B": 154
+      },
+      "code_181.o": {
+        "load_8B": 1484,
+        "load_4B": 304,
+        "store_8B": 1011,
+        "load_2B": 91,
+        "store_4B": 126,
+        "store_2B": 318
+      },
+      "code_182.o": {
+        "load_8B": 1223,
+        "store_8B": 871,
+        "store_4B": 58,
+        "store_2B": 1150,
+        "load_2B": 7
+      },
+      "code_183.o": {
+        "load_8B": 1215,
+        "store_8B": 837,
+        "store_4B": 54,
+        "store_2B": 1161
+      },
+      "code_184.o": {
+        "load_8B": 1908,
+        "store_8B": 618,
+        "store_4B": 36,
+        "store_2B": 708,
+        "load_4B": 148,
+        "load_2B": 12
+      },
+      "code_185.o": {
+        "load_8B": 1761,
+        "load_4B": 216,
+        "store_8B": 142
+      },
+      "code_186.o": {
+        "load_8B": 2813,
+        "store_8B": 1443,
+        "load_4B": 85,
+        "store_4B": 219,
+        "store_2B": 12,
+        "load_2B": 5
+      },
+      "code_187.o": {
+        "load_8B": 1727,
+        "store_8B": 2868,
+        "store_4B": 700,
+        "load_4B": 43,
+        "load_2B": 5
+      },
+      "code_188.o": {
+        "load_8B": 1327,
+        "store_8B": 2780,
+        "store_4B": 811,
+        "load_4B": 246,
+        "load_2B": 110,
+        "store_2B": 1
+      },
+      "code_189.o": {
+        "load_8B": 1796,
+        "load_4B": 360,
+        "store_8B": 877,
+        "store_4B": 303,
+        "store_2B": 1,
+        "load_2B": 2
+      },
+      "code_190.o": {
+        "load_8B": 1465,
+        "load_4B": 257,
+        "store_4B": 335,
+        "store_8B": 1240
+      },
+      "code_191.o": {
+        "load_8B": 1135,
+        "load_4B": 460,
+        "store_8B": 411,
+        "store_4B": 251
+      },
+      "code_192.o": {
+        "store_8B": 928,
+        "load_8B": 1336,
+        "load_4B": 415,
+        "store_4B": 358
+      },
+      "code_193.o": {
+        "load_8B": 1446,
+        "store_8B": 469,
+        "load_4B": 728,
+        "store_4B": 369,
+        "store_2B": 6,
+        "load_2B": 5
+      },
+      "code_194.o": {
+        "load_8B": 1965,
+        "load_4B": 438,
+        "load_2B": 19,
+        "store_4B": 350,
+        "store_8B": 1467,
+        "store_2B": 2
+      },
+      "code_195.o": {
+        "load_8B": 1813,
+        "store_8B": 774,
+        "load_4B": 592,
+        "store_4B": 331,
+        "load_2B": 16,
+        "store_2B": 33
+      },
+      "code_196.o": {
+        "load_8B": 1460,
+        "load_4B": 430,
+        "load_2B": 11,
+        "store_8B": 897,
+        "store_4B": 346
+      },
+      "code_197.o": {
+        "store_8B": 1003,
+        "load_8B": 2039,
+        "load_4B": 343,
+        "store_4B": 387,
+        "load_2B": 91,
+        "store_2B": 53
+      },
+      "code_198.o": {
+        "store_4B": 212,
+        "load_8B": 1671,
+        "store_2B": 22,
+        "store_8B": 910,
+        "load_4B": 112,
+        "load_2B": 35
+      },
+      "code_199.o": {
+        "load_8B": 582,
+        "store_8B": 183,
+        "load_4B": 145,
+        "store_4B": 102
+      },
+      "code_200.o": {
+        "load_8B": 1982,
+        "load_4B": 251,
+        "store_4B": 262,
+        "store_8B": 926,
+        "load_2B": 4
+      },
+      "code_201.o": {
+        "load_8B": 2632,
+        "store_8B": 765,
+        "load_4B": 185,
+        "store_4B": 199,
+        "store_2B": 4
+      },
+      "code_202.o": {
+        "load_8B": 3462,
+        "store_8B": 795,
+        "load_4B": 88,
+        "store_4B": 168,
+        "load_2B": 10,
+        "store_2B": 2
+      },
+      "code_203.o": {
+        "load_8B": 3422,
+        "store_8B": 933,
+        "store_4B": 224,
+        "load_4B": 108,
+        "store_2B": 4,
+        "load_2B": 8
+      },
+      "code_204.o": {
+        "load_8B": 3547,
+        "store_8B": 784,
+        "store_4B": 150,
+        "load_4B": 184,
+        "load_2B": 12,
+        "store_2B": 8
+      },
+      "code_205.o": {
+        "load_8B": 3301,
+        "store_8B": 686,
+        "load_4B": 170,
+        "store_4B": 128,
+        "load_2B": 6,
+        "store_2B": 3
+      },
+      "code_206.o": {
+        "load_8B": 3027,
+        "store_8B": 700,
+        "load_4B": 194,
+        "store_4B": 171,
+        "load_2B": 26
+      },
+      "code_207.o": {
+        "load_8B": 3382,
+        "store_8B": 739,
+        "load_4B": 122,
+        "store_4B": 143,
+        "load_2B": 2
+      },
+      "code_208.o": {
+        "load_8B": 3311,
+        "store_8B": 853,
+        "store_4B": 154,
+        "load_2B": 4,
+        "load_4B": 82,
+        "store_2B": 5
+      },
+      "code_209.o": {
+        "load_8B": 1951,
+        "store_8B": 471,
+        "load_4B": 15,
+        "store_4B": 41
+      },
+      "code_210.o": {
+        "load_8B": 1422,
+        "load_4B": 268,
+        "store_4B": 240,
+        "store_8B": 846,
+        "load_2B": 106,
+        "store_2B": 2
+      },
+      "code_211.o": {
+        "load_8B": 1502,
+        "store_8B": 1268,
+        "store_4B": 280,
+        "load_4B": 89,
+        "load_2B": 8
+      },
+      "code_212.o": {
+        "load_8B": 84
+      },
+      "code_213.o": {
+        "load_8B": 21854,
+        "store_8B": 56000,
+        "store_4B": 14876,
+        "load_4B": 242
+      },
+      "code_214.o": {
+        "store_8B": 550,
+        "load_8B": 1402,
+        "store_4B": 166,
+        "load_4B": 463,
+        "load_2B": 65,
+        "store_2B": 4
+      },
+      "code_215.o": {
+        "load_8B": 1308,
+        "store_8B": 644,
+        "load_2B": 169,
+        "load_4B": 272,
+        "store_4B": 210,
+        "store_2B": 10
+      },
+      "code_216.o": {
+        "load_8B": 1716,
+        "store_8B": 865,
+        "store_4B": 303,
+        "load_4B": 499,
+        "load_2B": 93,
+        "store_2B": 8
+      },
+      "code_217.o": {
+        "load_8B": 1705,
+        "load_4B": 355,
+        "store_4B": 416,
+        "store_8B": 1348,
+        "store_2B": 18,
+        "load_2B": 27
+      },
+      "code_218.o": {
+        "load_4B": 378,
+        "store_4B": 375,
+        "load_8B": 1324,
+        "store_8B": 984,
+        "load_2B": 10,
+        "store_2B": 1
+      },
+      "code_219.o": {
+        "load_4B": 245,
+        "load_8B": 1666,
+        "store_8B": 1672,
+        "store_4B": 453,
+        "load_2B": 5
+      },
+      "code_220.o": {
+        "load_8B": 1761,
+        "store_8B": 1256,
+        "store_4B": 302,
+        "load_4B": 215,
+        "load_2B": 1,
+        "store_2B": 2
+      },
+      "code_221.o": {
+        "load_8B": 1473,
+        "store_8B": 981,
+        "store_4B": 363,
+        "load_4B": 411,
+        "load_2B": 9,
+        "store_2B": 1
+      },
+      "code_222.o": {
+        "load_8B": 1271,
+        "load_4B": 452,
+        "store_4B": 280,
+        "store_8B": 744,
+        "load_2B": 5
+      },
+      "code_223.o": {
+        "load_8B": 1285,
+        "load_4B": 616,
+        "store_4B": 385,
+        "store_8B": 595,
+        "store_2B": 5,
+        "load_2B": 35
+      },
+      "code_224.o": {
+        "store_8B": 198,
+        "load_8B": 611,
+        "store_4B": 111,
+        "load_4B": 162,
+        "load_2B": 2,
+        "store_2B": 2
+      },
+      "code_225.o": {
+        "load_8B": 1773,
+        "store_4B": 474,
+        "store_8B": 795,
+        "load_4B": 678,
+        "load_2B": 23,
+        "store_2B": 8
+      },
+      "code_226.o": {
+        "load_8B": 1522,
+        "store_8B": 985,
+        "load_4B": 299,
+        "store_4B": 360,
+        "store_2B": 18,
+        "load_2B": 2
+      },
+      "code_227.o": {
+        "load_8B": 1274,
+        "load_4B": 497,
+        "store_4B": 257,
+        "store_8B": 434,
+        "load_2B": 36,
+        "store_2B": 18
+      },
+      "code_228.o": {
+        "load_8B": 1498,
+        "load_4B": 310,
+        "store_4B": 359,
+        "store_8B": 1144,
+        "store_2B": 40,
+        "load_2B": 4
+      },
+      "code_229.o": {
+        "store_8B": 520,
+        "load_8B": 1235,
+        "store_4B": 281,
+        "load_4B": 423,
+        "load_2B": 8
+      },
+      "code_230.o": {
+        "load_8B": 1590,
+        "load_4B": 321,
+        "store_4B": 515,
+        "store_8B": 1468,
+        "load_2B": 13,
+        "store_2B": 1
+      },
+      "code_231.o": {
+        "load_8B": 2035,
+        "store_8B": 1356,
+        "store_4B": 536,
+        "load_4B": 439,
+        "load_2B": 1,
+        "store_2B": 2
+      },
+      "code_232.o": {
+        "load_8B": 1615,
+        "store_8B": 1256,
+        "load_4B": 277,
+        "store_4B": 320,
+        "load_2B": 52,
+        "store_2B": 1
+      },
+      "code_233.o": {
+        "load_8B": 1694,
+        "load_4B": 150,
+        "store_4B": 243,
+        "load_2B": 54,
+        "store_8B": 1253,
+        "store_2B": 6
+      },
+      "code_234.o": {
+        "load_8B": 1407,
+        "load_4B": 54,
+        "store_8B": 2513,
+        "store_4B": 672,
+        "store_2B": 24,
+        "load_2B": 17
+      },
+      "code_235.o": {
+        "load_4B": 276,
+        "load_8B": 1238,
+        "store_8B": 1425,
+        "store_4B": 392,
+        "load_2B": 21,
+        "store_2B": 20
+      },
+      "code_236.o": {
+        "load_8B": 737,
+        "store_4B": 241,
+        "load_4B": 527,
+        "load_2B": 19,
+        "store_8B": 337,
+        "store_2B": 39
+      },
+      "code_237.o": {
+        "load_8B": 1628,
+        "load_4B": 192,
+        "store_8B": 939,
+        "store_4B": 305,
+        "load_2B": 15,
+        "store_2B": 5
+      },
+      "code_238.o": {
+        "load_8B": 1449,
+        "store_4B": 309,
+        "load_4B": 189,
+        "store_8B": 894,
+        "load_2B": 20,
+        "store_2B": 6
+      },
+      "code_239.o": {
+        "load_8B": 881,
+        "load_4B": 133,
+        "store_8B": 120,
+        "store_4B": 102,
+        "load_2B": 17,
+        "store_2B": 10
+      },
+      "code_240.o": {
+        "load_8B": 1489,
+        "load_4B": 459,
+        "store_4B": 395,
+        "store_8B": 844,
+        "load_2B": 53,
+        "store_2B": 2
+      },
+      "code_241.o": {
+        "load_8B": 1376,
+        "load_4B": 340,
+        "store_4B": 272,
+        "store_8B": 840,
+        "load_2B": 33,
+        "store_2B": 4
+      },
+      "code_242.o": {
+        "load_8B": 1924,
+        "store_8B": 1172,
+        "store_4B": 290,
+        "load_4B": 212,
+        "load_2B": 2,
+        "store_2B": 1
+      },
+      "code_243.o": {
+        "load_8B": 1566,
+        "load_4B": 400,
+        "store_8B": 642,
+        "store_4B": 241,
+        "load_2B": 30,
+        "store_2B": 4
+      },
+      "code_244.o": {
+        "load_8B": 1790,
+        "store_8B": 1285,
+        "store_4B": 371,
+        "load_4B": 254,
+        "load_2B": 41,
+        "store_2B": 7
+      },
+      "code_245.o": {
+        "load_8B": 2264,
+        "store_8B": 965,
+        "load_2B": 33,
+        "store_4B": 327,
+        "load_4B": 339,
+        "store_2B": 5
+      },
+      "code_246.o": {
+        "load_8B": 1465,
+        "store_8B": 2041,
+        "store_4B": 607,
+        "load_4B": 303,
+        "load_2B": 52
+      },
+      "code_247.o": {
+        "load_4B": 438,
+        "store_4B": 634,
+        "load_8B": 1602,
+        "store_8B": 1872,
+        "load_2B": 14,
+        "store_2B": 1
+      },
+      "code_248.o": {
+        "store_8B": 1711,
+        "load_8B": 1856,
+        "load_4B": 375,
+        "store_4B": 483,
+        "store_2B": 4,
+        "load_2B": 6
+      },
+      "code_249.o": {
+        "store_8B": 1351,
+        "load_8B": 1978,
+        "load_4B": 238,
+        "store_4B": 287,
+        "load_2B": 8,
+        "store_2B": 2
+      },
+      "code_250.o": {
+        "store_8B": 1303,
+        "load_8B": 1910,
+        "load_4B": 243,
+        "store_4B": 285,
+        "load_2B": 16
+      },
+      "code_251.o": {
+        "store_8B": 1459,
+        "load_8B": 1624,
+        "load_4B": 91,
+        "store_4B": 210,
+        "load_2B": 2
+      },
+      "code_252.o": {
+        "load_8B": 1861,
+        "store_8B": 1386,
+        "store_4B": 364,
+        "load_4B": 312,
+        "load_2B": 43,
+        "store_2B": 1
+      },
+      "code_253.o": {
+        "load_8B": 377,
+        "load_4B": 221,
+        "store_4B": 123,
+        "store_8B": 111,
+        "load_2B": 7
+      },
+      "code_254.o": {
+        "load_8B": 1639,
+        "load_4B": 248,
+        "store_4B": 293,
+        "store_8B": 1269,
+        "load_2B": 15,
+        "store_2B": 1
+      },
+      "code_255.o": {
+        "load_8B": 985,
+        "load_4B": 375,
+        "store_4B": 278,
+        "store_8B": 602,
+        "load_2B": 6,
+        "store_2B": 6
+      },
+      "code_256.o": {
+        "load_8B": 1105,
+        "load_4B": 520,
+        "store_4B": 323,
+        "store_8B": 458,
+        "store_2B": 15,
+        "load_2B": 12
+      },
+      "code_257.o": {
+        "load_8B": 1664,
+        "load_4B": 441,
+        "store_8B": 563,
+        "store_4B": 278,
+        "store_2B": 6,
+        "load_2B": 4
+      },
+      "code_258.o": {
+        "load_8B": 1320,
+        "store_8B": 375,
+        "store_4B": 247,
+        "load_4B": 538,
+        "load_2B": 79,
+        "store_2B": 24
+      },
+      "code_259.o": {
+        "load_8B": 1806,
+        "load_4B": 789,
+        "store_4B": 349,
+        "store_8B": 577,
+        "store_2B": 27,
+        "load_2B": 12
+      },
+      "code_260.o": {
+        "load_4B": 485,
+        "store_4B": 355,
+        "load_8B": 1841,
+        "store_8B": 1216,
+        "load_2B": 29,
+        "store_2B": 9
+      },
+      "code_261.o": {
+        "load_8B": 1463,
+        "load_4B": 491,
+        "store_8B": 480,
+        "store_4B": 273,
+        "load_2B": 71,
+        "store_2B": 8
+      },
+      "code_262.o": {
+        "load_8B": 1770,
+        "load_4B": 549,
+        "load_2B": 55,
+        "store_8B": 767,
+        "store_4B": 371,
+        "store_2B": 11
+      },
+      "code_263.o": {
+        "load_4B": 459,
+        "store_4B": 312,
+        "load_8B": 1697,
+        "store_8B": 663
+      },
+      "code_264.o": {
+        "load_8B": 1482,
+        "store_8B": 1072,
+        "store_4B": 356,
+        "load_4B": 390,
+        "load_2B": 46,
+        "store_2B": 26
+      },
+      "code_265.o": {
+        "load_8B": 1338,
+        "load_4B": 681,
+        "store_4B": 401,
+        "load_2B": 59,
+        "store_2B": 20,
+        "store_8B": 688
+      },
+      "code_266.o": {
+        "load_8B": 913,
+        "load_4B": 530,
+        "store_4B": 263,
+        "load_2B": 86,
+        "store_8B": 445,
+        "store_2B": 4
+      },
+      "code_267.o": {
+        "load_8B": 1561,
+        "load_4B": 555,
+        "store_8B": 616,
+        "store_4B": 306,
+        "store_2B": 72,
+        "load_2B": 49
+      },
+      "code_268.o": {
+        "store_8B": 566,
+        "load_8B": 1280,
+        "load_4B": 526,
+        "store_4B": 386,
+        "load_2B": 107,
+        "store_2B": 15
+      },
+      "code_269.o": {
+        "load_8B": 1813,
+        "store_8B": 798,
+        "load_2B": 40,
+        "load_4B": 450,
+        "store_4B": 269,
+        "store_2B": 14
+      },
+      "code_270.o": {
+        "load_4B": 450,
+        "load_8B": 1617,
+        "store_4B": 315,
+        "store_8B": 938,
+        "load_2B": 56,
+        "store_2B": 2
+      },
+      "code_271.o": {
+        "load_8B": 1719,
+        "load_4B": 322,
+        "load_2B": 36,
+        "store_4B": 170,
+        "store_8B": 756,
+        "store_2B": 3
+      },
+      "code_272.o": {
+        "load_8B": 988,
+        "load_4B": 345,
+        "load_2B": 6,
+        "store_8B": 373,
+        "store_4B": 134,
+        "store_2B": 2
+      },
+      "code_273.o": {
+        "load_8B": 1407,
+        "load_4B": 408,
+        "store_4B": 184,
+        "store_8B": 219,
+        "load_2B": 5,
+        "store_2B": 4
+      },
+      "code_274.o": {
+        "load_8B": 1983,
+        "store_8B": 773,
+        "store_4B": 262,
+        "load_4B": 373,
+        "load_2B": 11,
+        "store_2B": 1
+      },
+      "code_275.o": {
+        "load_8B": 1747,
+        "store_8B": 813,
+        "store_4B": 314,
+        "load_4B": 603,
+        "store_2B": 7,
+        "load_2B": 3
+      },
+      "code_276.o": {
+        "load_8B": 1539,
+        "store_8B": 372,
+        "store_2B": 12,
+        "store_4B": 346,
+        "load_4B": 659,
+        "load_2B": 134
+      },
+      "code_277.o": {
+        "load_8B": 1234,
+        "load_4B": 569,
+        "store_4B": 288,
+        "store_8B": 677,
+        "load_2B": 30,
+        "store_2B": 11
+      },
+      "code_278.o": {
+        "load_8B": 1937,
+        "load_4B": 234,
+        "store_8B": 1089,
+        "store_4B": 278,
+        "store_2B": 6,
+        "load_2B": 21
+      },
+      "code_279.o": {
+        "load_8B": 1591,
+        "load_4B": 330,
+        "store_4B": 288,
+        "store_8B": 825,
+        "load_2B": 3,
+        "store_2B": 1
+      },
+      "code_280.o": {
+        "load_4B": 414,
+        "load_8B": 1543,
+        "store_4B": 226,
+        "store_8B": 821,
+        "load_2B": 39,
+        "store_2B": 4
+      },
+      "code_281.o": {
+        "load_8B": 1360,
+        "load_4B": 492,
+        "store_4B": 277,
+        "store_8B": 714,
+        "load_2B": 34
+      },
+      "code_282.o": {
+        "load_8B": 1297,
+        "load_4B": 329,
+        "store_4B": 209,
+        "store_8B": 824,
+        "load_2B": 16,
+        "store_2B": 4
+      },
+      "code_283.o": {
+        "load_8B": 1439,
+        "load_4B": 330,
+        "store_4B": 419,
+        "load_2B": 15,
+        "store_8B": 1370,
+        "store_2B": 1
+      },
+      "code_284.o": {
+        "load_8B": 1536,
+        "store_8B": 1004,
+        "load_4B": 356,
+        "store_4B": 281,
+        "load_2B": 53,
+        "store_2B": 1
+      },
+      "code_285.o": {
+        "load_8B": 1625,
+        "load_4B": 347,
+        "load_2B": 30,
+        "store_4B": 443,
+        "store_8B": 1604,
+        "store_2B": 1
+      },
+      "code_286.o": {
+        "store_8B": 1423,
+        "load_8B": 1958,
+        "store_4B": 339,
+        "load_4B": 374,
+        "load_2B": 33,
+        "store_2B": 6
+      },
+      "code_287.o": {
+        "load_8B": 1727,
+        "load_4B": 379,
+        "store_8B": 1208,
+        "load_2B": 4,
+        "store_2B": 1,
+        "store_4B": 312
+      },
+      "code_288.o": {
+        "load_8B": 1837,
+        "store_8B": 1381,
+        "store_4B": 438,
+        "load_2B": 6,
+        "store_2B": 2,
+        "load_4B": 345
+      },
+      "code_289.o": {
+        "load_4B": 383,
+        "store_4B": 249,
+        "load_8B": 1537,
+        "store_8B": 762,
+        "load_2B": 16,
+        "store_2B": 2
+      },
+      "code_290.o": {
+        "load_8B": 1621,
+        "load_4B": 362,
+        "store_8B": 838,
+        "store_4B": 269,
+        "load_2B": 5
+      },
+      "code_291.o": {
+        "load_8B": 1806,
+        "load_4B": 272,
+        "load_2B": 16,
+        "store_4B": 324,
+        "store_8B": 1213
+      },
+      "code_292.o": {
+        "load_8B": 1762,
+        "store_8B": 1367,
+        "store_4B": 405,
+        "load_4B": 319,
+        "store_2B": 2,
+        "load_2B": 27
+      },
+      "code_293.o": {
+        "load_4B": 608,
+        "load_8B": 1105,
+        "store_8B": 776,
+        "store_4B": 300,
+        "load_2B": 53,
+        "store_2B": 7
+      },
+      "code_294.o": {
+        "load_8B": 1422,
+        "load_4B": 364,
+        "load_2B": 19,
+        "store_8B": 1026,
+        "store_4B": 319
+      },
+      "code_295.o": {
+        "load_8B": 1676,
+        "store_8B": 771,
+        "store_4B": 239,
+        "load_2B": 8,
+        "load_4B": 369,
+        "store_2B": 1
+      },
+      "code_296.o": {
+        "store_8B": 1032,
+        "load_8B": 1913,
+        "store_4B": 478,
+        "load_4B": 474,
+        "load_2B": 2,
+        "store_2B": 3
+      },
+      "code_297.o": {
+        "store_8B": 897,
+        "load_8B": 1475,
+        "load_4B": 358,
+        "store_4B": 253,
+        "store_2B": 38
+      },
+      "code_298.o": {
+        "load_8B": 2123,
+        "store_8B": 837,
+        "store_2B": 351,
+        "store_4B": 302,
+        "load_4B": 349,
+        "load_2B": 52
+      },
+      "code_299.o": {
+        "load_8B": 1735,
+        "load_4B": 526,
+        "store_8B": 744,
+        "store_4B": 276,
+        "load_2B": 186,
+        "store_2B": 19
+      },
+      "code_300.o": {
+        "store_8B": 741,
+        "load_8B": 1260,
+        "store_4B": 341,
+        "load_4B": 374,
+        "load_2B": 23,
+        "store_2B": 58
+      },
+      "code_301.o": {
+        "load_8B": 1105,
+        "load_2B": 16,
+        "store_8B": 488,
+        "store_4B": 54,
+        "store_2B": 114,
+        "load_4B": 79
+      },
+      "code_302.o": {
+        "load_8B": 1819,
+        "load_4B": 478,
+        "store_8B": 645,
+        "store_4B": 238,
+        "load_2B": 140,
+        "store_2B": 76
+      },
+      "code_303.o": {
+        "load_8B": 938,
+        "load_4B": 606,
+        "store_4B": 332,
+        "load_2B": 52,
+        "store_8B": 344
+      },
+      "code_304.o": {
+        "load_8B": 1449,
+        "load_4B": 663,
+        "store_4B": 243,
+        "store_8B": 630,
+        "load_2B": 161
+      },
+      "code_305.o": {
+        "load_8B": 2693,
+        "store_8B": 705,
+        "load_4B": 372,
+        "store_4B": 239,
+        "load_2B": 272
+      },
+      "code_306.o": {
+        "load_4B": 221,
+        "load_8B": 1670,
+        "store_8B": 927,
+        "store_4B": 162,
+        "store_2B": 404,
+        "load_2B": 41
+      },
+      "code_307.o": {
+        "load_8B": 1578,
+        "load_4B": 534,
+        "store_8B": 557,
+        "load_2B": 52,
+        "store_4B": 203,
+        "store_2B": 26
+      },
+      "code_308.o": {
+        "load_8B": 1707,
+        "store_8B": 1016,
+        "load_4B": 426,
+        "store_4B": 367,
+        "load_2B": 39,
+        "store_2B": 25
+      },
+      "code_309.o": {
+        "load_8B": 1361,
+        "store_8B": 860,
+        "store_4B": 109,
+        "store_2B": 78,
+        "load_4B": 413,
+        "load_2B": 86
+      },
+      "code_310.o": {
+        "load_8B": 1086,
+        "load_4B": 341,
+        "store_8B": 883,
+        "store_4B": 71,
+        "load_2B": 93
+      },
+      "code_311.o": {
+        "load_8B": 1272,
+        "load_4B": 540,
+        "store_8B": 716,
+        "store_4B": 144,
+        "load_2B": 69
+      },
+      "code_312.o": {
+        "load_4B": 546,
+        "load_8B": 1618,
+        "store_4B": 301,
+        "store_8B": 641,
+        "load_2B": 47,
+        "store_2B": 38
+      },
+      "code_313.o": {
+        "load_8B": 1575,
+        "load_4B": 394,
+        "store_8B": 1274,
+        "store_4B": 427,
+        "load_2B": 229
+      },
+      "code_314.o": {
+        "load_8B": 1884,
+        "load_2B": 215,
+        "store_8B": 861,
+        "load_4B": 273,
+        "store_4B": 173,
+        "store_2B": 74
+      },
+      "code_315.o": {
+        "load_8B": 1323,
+        "load_2B": 21,
+        "store_8B": 768,
+        "store_4B": 116,
+        "store_2B": 892,
+        "load_4B": 2
+      },
+      "code_316.o": {
+        "load_8B": 1611,
+        "load_4B": 100,
+        "store_8B": 738,
+        "store_4B": 85,
+        "store_2B": 1416,
+        "load_2B": 1
+      },
+      "code_317.o": {
+        "load_4B": 606,
+        "load_8B": 3296,
+        "store_8B": 998,
+        "store_2B": 138,
+        "load_2B": 3
+      },
+      "code_318.o": {
+        "store_8B": 856,
+        "load_8B": 3430,
+        "load_4B": 591,
+        "load_2B": 2,
+        "store_2B": 66
+      },
+      "code_319.o": {
+        "load_8B": 1747,
+        "load_4B": 369,
+        "store_8B": 126,
+        "store_4B": 51,
+        "load_2B": 168
+      },
+      "code_320.o": {
+        "load_4B": 277,
+        "store_4B": 122,
+        "load_8B": 583,
+        "store_8B": 61,
+        "load_2B": 93,
+        "store_2B": 1
+      },
+      "code_321.o": {
+        "load_8B": 1580,
+        "load_4B": 641,
+        "store_4B": 370,
+        "store_8B": 280,
+        "load_2B": 10,
+        "store_2B": 4
+      },
+      "code_322.o": {
+        "load_8B": 1699,
+        "load_4B": 745,
+        "store_4B": 538,
+        "store_8B": 890,
+        "load_2B": 21,
+        "store_2B": 42
+      },
+      "code_323.o": {
+        "store_8B": 959,
+        "load_8B": 1803,
+        "load_4B": 337,
+        "store_4B": 280,
+        "store_2B": 11,
+        "load_2B": 78
+      },
+      "code_324.o": {
+        "load_4B": 493,
+        "load_8B": 1502,
+        "store_4B": 370,
+        "store_8B": 655,
+        "load_2B": 66,
+        "store_2B": 48
+      },
+      "code_325.o": {
+        "load_8B": 1848,
+        "load_4B": 388,
+        "store_8B": 848,
+        "store_4B": 300,
+        "load_2B": 129,
+        "store_2B": 50
+      },
+      "code_326.o": {
+        "load_4B": 526,
+        "store_4B": 325,
+        "load_8B": 2280,
+        "store_8B": 605,
+        "load_2B": 98
+      },
+      "code_327.o": {
+        "load_8B": 1607,
+        "load_4B": 298,
+        "store_4B": 371,
+        "store_8B": 1211,
+        "store_2B": 74,
+        "load_2B": 17
+      },
+      "code_328.o": {
+        "load_8B": 2025,
+        "store_8B": 948,
+        "store_2B": 491,
+        "store_4B": 159,
+        "load_4B": 363,
+        "load_2B": 35
+      },
+      "code_329.o": {
+        "store_8B": 1141,
+        "load_8B": 1830,
+        "load_4B": 587,
+        "store_2B": 7,
+        "store_4B": 480,
+        "load_2B": 8
+      },
+      "code_330.o": {
+        "load_8B": 1512,
+        "load_4B": 627,
+        "store_4B": 448,
+        "store_8B": 809,
+        "load_2B": 22,
+        "store_2B": 5
+      },
+      "code_331.o": {
+        "load_8B": 1872,
+        "load_4B": 321,
+        "load_2B": 35,
+        "store_8B": 667,
+        "store_4B": 100,
+        "store_2B": 489
+      },
+      "code_332.o": {
+        "load_8B": 1743,
+        "load_4B": 482,
+        "store_8B": 818,
+        "store_4B": 377,
+        "load_2B": 121,
+        "store_2B": 21
+      },
+      "code_333.o": {
+        "load_8B": 1741,
+        "load_4B": 397,
+        "store_8B": 937,
+        "store_4B": 392,
+        "store_2B": 18,
+        "load_2B": 38
+      },
+      "code_334.o": {
+        "load_8B": 1569,
+        "store_8B": 1766,
+        "store_4B": 683,
+        "load_4B": 461,
+        "load_2B": 27,
+        "store_2B": 8
+      },
+      "code_335.o": {
+        "load_4B": 592,
+        "load_8B": 1456,
+        "store_8B": 660,
+        "store_4B": 430,
+        "load_2B": 64,
+        "store_2B": 31
+      },
+      "code_336.o": {
+        "load_8B": 1531,
+        "load_4B": 324,
+        "store_4B": 222,
+        "store_8B": 703,
+        "load_2B": 30,
+        "store_2B": 30
+      },
+      "code_337.o": {
+        "load_8B": 1435,
+        "store_8B": 589,
+        "store_4B": 257,
+        "load_4B": 627,
+        "store_2B": 104,
+        "load_2B": 9
+      },
+      "code_338.o": {
+        "load_8B": 1045,
+        "load_4B": 323,
+        "load_2B": 47,
+        "store_8B": 619,
+        "store_4B": 267,
+        "store_2B": 22
+      },
+      "code_339.o": {
+        "load_8B": 1292,
+        "store_4B": 328,
+        "load_4B": 611,
+        "store_8B": 310,
+        "store_2B": 1,
+        "load_2B": 55
+      },
+      "code_340.o": {
+        "load_4B": 422,
+        "load_8B": 1962,
+        "store_8B": 1007,
+        "store_4B": 284,
+        "load_2B": 56,
+        "store_2B": 316
+      },
+      "code_341.o": {
+        "store_8B": 1064,
+        "load_8B": 1481,
+        "load_4B": 345,
+        "store_4B": 332,
+        "load_2B": 12,
+        "store_2B": 2
+      },
+      "code_342.o": {
+        "store_8B": 1293,
+        "load_8B": 1630,
+        "load_4B": 455,
+        "store_4B": 389,
+        "load_2B": 20,
+        "store_2B": 73
+      },
+      "code_343.o": {
+        "load_4B": 379,
+        "store_4B": 266,
+        "load_8B": 942,
+        "store_8B": 457,
+        "load_2B": 23
+      },
+      "code_344.o": {
+        "load_8B": 1132,
+        "load_4B": 388,
+        "store_4B": 354,
+        "store_8B": 831,
+        "load_2B": 21,
+        "store_2B": 3
+      },
+      "code_345.o": {
+        "load_8B": 1059,
+        "store_8B": 616,
+        "store_4B": 292,
+        "load_4B": 459,
+        "load_2B": 150,
+        "store_2B": 17
+      },
+      "code_346.o": {
+        "load_4B": 427,
+        "load_8B": 1363,
+        "store_4B": 433,
+        "store_8B": 822,
+        "load_2B": 103,
+        "store_2B": 57
+      },
+      "code_347.o": {
+        "load_8B": 1441,
+        "store_8B": 856,
+        "store_4B": 243,
+        "load_4B": 330,
+        "load_2B": 49,
+        "store_2B": 6
+      },
+      "code_348.o": {
+        "store_8B": 865,
+        "load_8B": 1374,
+        "load_4B": 486,
+        "store_4B": 353,
+        "load_2B": 34,
+        "store_2B": 4
+      },
+      "code_349.o": {
+        "load_8B": 1521,
+        "load_4B": 584,
+        "store_4B": 396,
+        "store_8B": 640,
+        "load_2B": 102,
+        "store_2B": 32
+      },
+      "code_350.o": {
+        "load_8B": 1962,
+        "store_8B": 976,
+        "load_4B": 251,
+        "store_4B": 269,
+        "load_2B": 37,
+        "store_2B": 14
+      },
+      "code_351.o": {
+        "load_8B": 1943,
+        "store_8B": 873,
+        "store_4B": 256,
+        "load_2B": 46,
+        "load_4B": 224,
+        "store_2B": 26
+      },
+      "code_352.o": {
+        "load_8B": 2373,
+        "store_8B": 1782,
+        "store_4B": 422,
+        "load_4B": 91,
+        "load_2B": 10,
+        "store_2B": 2
+      },
+      "code_353.o": {
+        "load_8B": 1661,
+        "store_8B": 677,
+        "load_4B": 281,
+        "store_4B": 250,
+        "load_2B": 18,
+        "store_2B": 3
+      },
+      "code_354.o": {
+        "load_8B": 1422,
+        "load_4B": 446,
+        "store_8B": 664,
+        "store_4B": 229,
+        "load_2B": 66,
+        "store_2B": 33
+      },
+      "code_355.o": {
+        "load_8B": 1813,
+        "load_4B": 329,
+        "store_8B": 1020,
+        "store_4B": 320,
+        "load_2B": 54,
+        "store_2B": 6
+      },
+      "code_356.o": {
+        "store_8B": 1095,
+        "load_8B": 2160,
+        "load_4B": 464,
+        "store_2B": 3,
+        "store_4B": 326,
+        "load_2B": 52
+      },
+      "code_357.o": {
+        "load_8B": 2369,
+        "load_2B": 10,
+        "load_4B": 660,
+        "store_8B": 882,
+        "store_4B": 481
+      },
+      "code_358.o": {
+        "load_8B": 1723,
+        "load_4B": 402,
+        "store_8B": 902,
+        "store_4B": 281,
+        "store_2B": 6,
+        "load_2B": 38
+      },
+      "code_359.o": {
+        "load_8B": 1236,
+        "load_4B": 114,
+        "store_8B": 834,
+        "store_4B": 124,
+        "store_2B": 537
+      },
+      "code_360.o": {
+        "load_8B": 1393,
+        "store_8B": 74,
+        "store_2B": 9,
+        "store_4B": 196,
+        "load_4B": 270,
+        "load_2B": 333
+      },
+      "code_361.o": {
+        "load_8B": 1623,
+        "store_8B": 52,
+        "load_2B": 429,
+        "load_4B": 339,
+        "store_4B": 234
+      },
+      "code_362.o": {
+        "load_8B": 2512,
+        "store_8B": 1359,
+        "load_2B": 246,
+        "load_4B": 208,
+        "store_4B": 471
+      },
+      "code_363.o": {
+        "load_8B": 3401,
+        "store_8B": 928,
+        "store_4B": 211,
+        "load_4B": 92
+      },
+      "code_364.o": {
+        "store_8B": 1129,
+        "load_8B": 818,
+        "load_4B": 55,
+        "store_4B": 272,
+        "store_2B": 6
+      },
+      "code_365.o": {
+        "load_8B": 1560,
+        "store_8B": 2318,
+        "load_4B": 102,
+        "store_4B": 565,
+        "load_2B": 2
+      },
+      "code_366.o": {
+        "load_8B": 1569,
+        "store_8B": 1392,
+        "load_4B": 232,
+        "store_4B": 290,
+        "load_2B": 33,
+        "store_2B": 2
+      },
+      "code_367.o": {
+        "load_8B": 1144,
+        "load_4B": 580,
+        "store_4B": 257,
+        "store_8B": 826,
+        "load_2B": 29,
+        "store_2B": 7
+      },
+      "code_368.o": {
+        "load_8B": 1690,
+        "store_8B": 605,
+        "store_2B": 7,
+        "load_4B": 587,
+        "load_2B": 32,
+        "store_4B": 296
+      },
+      "code_369.o": {
+        "load_8B": 1396,
+        "store_8B": 758,
+        "store_4B": 477,
+        "load_4B": 526,
+        "load_2B": 9,
+        "store_2B": 6
+      },
+      "code_370.o": {
+        "load_8B": 1481,
+        "store_8B": 1425,
+        "load_2B": 41,
+        "store_4B": 456,
+        "load_4B": 264,
+        "store_2B": 4
+      },
+      "code_371.o": {
+        "load_4B": 336,
+        "store_4B": 320,
+        "load_8B": 1898,
+        "store_8B": 1567,
+        "load_2B": 6,
+        "store_2B": 1
+      },
+      "code_372.o": {
+        "load_8B": 1644,
+        "load_4B": 315,
+        "store_8B": 1486,
+        "store_4B": 382,
+        "load_2B": 12
+      },
+      "code_373.o": {
+        "load_8B": 1677,
+        "load_4B": 441,
+        "store_8B": 1290,
+        "store_4B": 393,
+        "load_2B": 12
+      },
+      "code_374.o": {
+        "load_8B": 1775,
+        "load_4B": 303,
+        "store_4B": 236,
+        "store_8B": 829,
+        "store_2B": 5,
+        "load_2B": 2
+      },
+      "code_375.o": {
+        "load_8B": 1733,
+        "store_8B": 1601,
+        "store_4B": 380,
+        "load_4B": 239,
+        "load_2B": 10
+      },
+      "code_376.o": {
+        "load_8B": 1152,
+        "load_4B": 697,
+        "store_8B": 602,
+        "store_4B": 309,
+        "load_2B": 29
+      },
+      "code_377.o": {
+        "load_4B": 418,
+        "load_8B": 1658,
+        "load_2B": 32,
+        "store_4B": 373,
+        "store_8B": 959,
+        "store_2B": 1
+      },
+      "code_378.o": {
+        "load_8B": 1553,
+        "store_8B": 1120,
+        "store_4B": 217,
+        "load_4B": 265,
+        "store_2B": 2,
+        "load_2B": 16
+      },
+      "code_379.o": {
+        "load_8B": 1568,
+        "store_8B": 1262,
+        "store_4B": 224,
+        "load_4B": 254,
+        "load_2B": 8
+      },
+      "code_380.o": {
+        "load_8B": 1593,
+        "store_8B": 1089,
+        "store_4B": 126,
+        "load_4B": 242,
+        "load_2B": 9
+      },
+      "code_381.o": {
+        "load_8B": 1247,
+        "store_8B": 885,
+        "store_4B": 156,
+        "load_4B": 226,
+        "load_2B": 10
+      },
+      "code_382.o": {
+        "load_8B": 1611,
+        "store_8B": 1269,
+        "store_4B": 213,
+        "load_4B": 221,
+        "load_2B": 9
+      },
+      "code_383.o": {
+        "load_8B": 1562,
+        "store_8B": 936,
+        "load_4B": 274,
+        "store_4B": 106,
+        "load_2B": 24
+      },
+      "code_384.o": {
+        "load_8B": 1768,
+        "load_4B": 376,
+        "store_4B": 299,
+        "store_8B": 715,
+        "load_2B": 4,
+        "store_2B": 11
+      },
+      "code_385.o": {
+        "load_8B": 1606,
+        "load_4B": 344,
+        "store_8B": 1386,
+        "store_4B": 403,
+        "store_2B": 1,
+        "load_2B": 60
+      },
+      "code_386.o": {
+        "store_8B": 919,
+        "load_8B": 1895,
+        "load_4B": 394,
+        "store_4B": 231,
+        "load_2B": 10
+      },
+      "code_387.o": {
+        "load_8B": 1774,
+        "load_4B": 277,
+        "store_8B": 1693,
+        "store_4B": 418,
+        "store_2B": 1,
+        "load_2B": 3
+      },
+      "code_388.o": {
+        "load_4B": 350,
+        "store_8B": 1226,
+        "store_4B": 374,
+        "load_8B": 1583,
+        "load_2B": 89,
+        "store_2B": 1
+      },
+      "code_389.o": {
+        "store_8B": 989,
+        "load_8B": 1767,
+        "load_4B": 342,
+        "store_4B": 288,
+        "load_2B": 7,
+        "store_2B": 7
+      },
+      "code_390.o": {
+        "load_8B": 1337,
+        "store_8B": 674,
+        "store_4B": 390,
+        "load_4B": 577,
+        "load_2B": 27,
+        "store_2B": 6
+      },
+      "code_391.o": {
+        "store_8B": 1402,
+        "load_8B": 1297,
+        "load_4B": 234,
+        "load_2B": 21,
+        "store_4B": 377
+      },
+      "code_392.o": {
+        "load_8B": 1694,
+        "load_4B": 231,
+        "store_4B": 508,
+        "store_8B": 1519,
+        "load_2B": 13,
+        "store_2B": 1
+      },
+      "code_393.o": {
+        "load_8B": 1518,
+        "load_4B": 156,
+        "store_4B": 456,
+        "store_8B": 1486,
+        "load_2B": 4,
+        "store_2B": 3
+      },
+      "code_394.o": {
+        "load_8B": 1842,
+        "load_4B": 153,
+        "store_4B": 481,
+        "store_8B": 1645,
+        "store_2B": 2,
+        "load_2B": 2
+      },
+      "code_395.o": {
+        "store_8B": 877,
+        "load_8B": 1857,
+        "store_4B": 303,
+        "load_4B": 431,
+        "store_2B": 1
+      },
+      "code_396.o": {
+        "load_8B": 1656,
+        "store_8B": 828,
+        "load_4B": 548,
+        "load_2B": 2,
+        "store_4B": 299
+      },
+      "code_397.o": {
+        "load_8B": 1642,
+        "store_8B": 1173,
+        "load_4B": 242,
+        "store_4B": 300,
+        "load_2B": 22
+      },
+      "code_398.o": {
+        "load_8B": 1639,
+        "load_4B": 378,
+        "load_2B": 83,
+        "store_4B": 198,
+        "store_8B": 716,
+        "store_2B": 19
+      },
+      "code_399.o": {
+        "load_4B": 295,
+        "store_4B": 297,
+        "load_8B": 2043,
+        "store_8B": 1134,
+        "load_2B": 18,
+        "store_2B": 1
+      },
+      "code_400.o": {
+        "load_8B": 1845,
+        "store_8B": 1231,
+        "store_4B": 239,
+        "load_4B": 188,
+        "load_2B": 20,
+        "store_2B": 13
+      },
+      "code_401.o": {
+        "load_8B": 1828,
+        "load_4B": 231,
+        "store_8B": 1179,
+        "load_2B": 28,
+        "store_4B": 284
+      },
+      "code_402.o": {
+        "load_8B": 2096,
+        "load_4B": 137,
+        "store_8B": 1552,
+        "store_4B": 340,
+        "store_2B": 5,
+        "load_2B": 8
+      },
+      "code_403.o": {
+        "store_8B": 1937,
+        "load_8B": 1727,
+        "store_4B": 436,
+        "load_4B": 110,
+        "load_2B": 2
+      },
+      "code_404.o": {
+        "load_8B": 1717,
+        "load_4B": 297,
+        "store_4B": 315,
+        "store_8B": 842,
+        "load_2B": 4,
+        "store_2B": 7
+      },
+      "code_405.o": {
+        "load_8B": 1516,
+        "store_8B": 1177,
+        "store_4B": 451,
+        "load_4B": 256,
+        "store_2B": 33,
+        "load_2B": 6
+      },
+      "code_406.o": {
+        "store_8B": 1146,
+        "load_8B": 1583,
+        "store_4B": 351,
+        "load_4B": 350,
+        "load_2B": 6,
+        "store_2B": 2
+      },
+      "code_407.o": {
+        "load_8B": 1559,
+        "store_8B": 1385,
+        "store_4B": 454,
+        "load_4B": 374,
+        "load_2B": 11,
+        "store_2B": 3
+      },
+      "code_408.o": {
+        "load_8B": 1689,
+        "load_4B": 284,
+        "store_4B": 403,
+        "store_8B": 1415,
+        "load_2B": 22,
+        "store_2B": 1
+      },
+      "code_409.o": {
+        "load_8B": 1785,
+        "load_4B": 258,
+        "store_4B": 652,
+        "store_8B": 2026,
+        "store_2B": 6,
+        "load_2B": 5
+      },
+      "code_410.o": {
+        "load_8B": 1365,
+        "store_8B": 1516,
+        "store_4B": 480,
+        "load_4B": 314,
+        "load_2B": 19,
+        "store_2B": 3
+      },
+      "code_411.o": {
+        "load_8B": 1612,
+        "load_4B": 300,
+        "store_8B": 1350,
+        "store_4B": 396,
+        "load_2B": 5,
+        "store_2B": 1
+      },
+      "code_412.o": {
+        "load_8B": 1576,
+        "store_8B": 1171,
+        "store_4B": 314,
+        "load_4B": 267,
+        "load_2B": 24
+      },
+      "code_413.o": {
+        "load_8B": 1645,
+        "store_8B": 1467,
+        "load_4B": 274,
+        "store_4B": 384,
+        "store_2B": 3,
+        "load_2B": 3
+      },
+      "code_414.o": {
+        "store_8B": 1323,
+        "load_8B": 2561,
+        "load_4B": 199,
+        "store_4B": 320,
+        "load_2B": 15,
+        "store_2B": 1
+      },
+      "code_415.o": {
+        "load_8B": 3444,
+        "store_8B": 892,
+        "store_4B": 151,
+        "load_4B": 40,
+        "load_2B": 3
+      },
+      "code_416.o": {
+        "load_8B": 3596,
+        "store_8B": 727,
+        "store_4B": 148,
+        "load_4B": 32,
+        "load_2B": 4,
+        "store_2B": 4
+      },
+      "code_417.o": {
+        "load_8B": 3500,
+        "store_8B": 1050,
+        "store_4B": 266,
+        "load_4B": 183,
+        "load_2B": 6,
+        "store_2B": 2
+      },
+      "code_418.o": {
+        "load_8B": 3257,
+        "store_8B": 833,
+        "load_4B": 247,
+        "load_2B": 17,
+        "store_4B": 189,
+        "store_2B": 5
+      },
+      "code_419.o": {
+        "load_8B": 3155,
+        "store_8B": 1079,
+        "store_4B": 194,
+        "load_4B": 114,
+        "load_2B": 4,
+        "store_2B": 4
+      },
+      "code_420.o": {
+        "load_8B": 3620,
+        "store_8B": 1054,
+        "load_4B": 52,
+        "store_4B": 184,
+        "store_2B": 4
+      },
+      "code_421.o": {
+        "load_8B": 3650,
+        "store_8B": 834,
+        "store_4B": 132,
+        "load_4B": 61
+      },
+      "code_422.o": {
+        "load_8B": 3191,
+        "store_8B": 913,
+        "store_4B": 227,
+        "load_4B": 71,
+        "load_2B": 1
+      },
+      "code_423.o": {
+        "load_8B": 3455,
+        "store_8B": 1082,
+        "store_4B": 200,
+        "load_4B": 120,
+        "load_2B": 14
+      },
+      "code_424.o": {
+        "store_8B": 1759,
+        "load_8B": 2036,
+        "store_4B": 536,
+        "load_2B": 6,
+        "store_2B": 3,
+        "load_4B": 110
+      },
+      "code_425.o": {
+        "load_8B": 1326,
+        "store_8B": 992,
+        "store_4B": 280,
+        "load_4B": 47,
+        "load_2B": 3
+      },
+      "code_426.o": {
+        "load_8B": 166
+      },
+      "code_427.o": {
+        "load_8B": 13459,
+        "store_8B": 32287,
+        "store_4B": 8473,
+        "load_4B": 271
+      },
+      "code_428.o": {
+        "store_4B": 767,
+        "store_8B": 3348,
+        "load_8B": 1754
+      },
+      "code_429.o": {
+        "load_8B": 2138,
+        "store_8B": 1862,
+        "store_4B": 235,
+        "load_4B": 43,
+        "store_2B": 1
+      },
+      "code_430.o": {
+        "load_8B": 1823,
+        "store_8B": 1100,
+        "store_4B": 353,
+        "load_4B": 300,
+        "load_2B": 8,
+        "store_2B": 4
+      },
+      "code_431.o": {
+        "load_4B": 244,
+        "store_4B": 339,
+        "load_8B": 1776,
+        "store_8B": 1206,
+        "load_2B": 25,
+        "store_2B": 12
+      },
+      "code_432.o": {
+        "load_8B": 2239,
+        "store_8B": 1037,
+        "load_4B": 258,
+        "store_4B": 308,
+        "load_2B": 5,
+        "store_2B": 3
+      },
+      "code_433.o": {
+        "store_8B": 827,
+        "load_8B": 1522,
+        "load_4B": 302,
+        "store_4B": 274,
+        "load_2B": 20,
+        "store_2B": 9
+      },
+      "code_434.o": {
+        "load_8B": 1060,
+        "load_4B": 230,
+        "store_4B": 316,
+        "store_8B": 1092,
+        "load_2B": 14,
+        "store_2B": 6
+      },
+      "code_435.o": {
+        "store_8B": 1087,
+        "load_8B": 1689,
+        "load_4B": 374,
+        "store_4B": 328,
+        "load_2B": 28,
+        "store_2B": 4
+      },
+      "code_436.o": {
+        "load_8B": 1786,
+        "load_4B": 276,
+        "store_8B": 1464,
+        "store_4B": 387,
+        "load_2B": 14,
+        "store_2B": 3
+      },
+      "code_437.o": {
+        "load_8B": 1394,
+        "store_8B": 1577,
+        "store_4B": 416,
+        "load_4B": 243,
+        "load_2B": 2,
+        "store_2B": 1
+      },
+      "code_438.o": {
+        "load_8B": 1433,
+        "store_8B": 1064,
+        "store_4B": 231,
+        "load_4B": 157,
+        "load_2B": 55
+      },
+      "code_439.o": {
+        "load_8B": 1624,
+        "load_4B": 202,
+        "store_8B": 1231,
+        "load_2B": 76,
+        "store_4B": 348
+      },
+      "code_440.o": {
+        "load_8B": 1784,
+        "load_4B": 177,
+        "load_2B": 17,
+        "store_8B": 1106,
+        "store_4B": 311,
+        "store_2B": 2
+      },
+      "code_441.o": {
+        "load_8B": 1782,
+        "store_8B": 1794,
+        "load_4B": 133,
+        "store_4B": 529,
+        "load_2B": 5,
+        "store_2B": 7
+      },
+      "code_442.o": {
+        "load_8B": 1597,
+        "store_8B": 1328,
+        "store_4B": 319,
+        "load_4B": 145,
+        "load_2B": 66,
+        "store_2B": 2
+      },
+      "code_443.o": {
+        "load_8B": 1835,
+        "store_8B": 1153,
+        "store_4B": 337,
+        "load_4B": 207,
+        "store_2B": 9,
+        "load_2B": 27
+      },
+      "code_444.o": {
+        "load_8B": 1568,
+        "store_8B": 1561,
+        "store_4B": 495,
+        "load_4B": 247,
+        "store_2B": 2
+      },
+      "code_445.o": {
+        "load_8B": 1916,
+        "store_8B": 1129,
+        "store_4B": 423,
+        "load_4B": 431,
+        "load_2B": 9
+      },
+      "code_446.o": {
+        "load_8B": 1944,
+        "load_4B": 307,
+        "store_8B": 1052,
+        "store_4B": 322,
+        "load_2B": 22,
+        "store_2B": 19
+      },
+      "code_447.o": {
+        "load_8B": 2022,
+        "store_8B": 1733,
+        "store_4B": 429,
+        "load_4B": 226,
+        "load_2B": 7,
+        "store_2B": 3
+      },
+      "code_448.o": {
+        "load_8B": 1344,
+        "store_8B": 948,
+        "store_4B": 307,
+        "load_4B": 374,
+        "load_2B": 13,
+        "store_2B": 3
+      },
+      "code_449.o": {
+        "load_8B": 2058,
+        "load_4B": 74,
+        "store_8B": 1993,
+        "store_4B": 444
+      },
+      "code_450.o": {
+        "store_8B": 1385,
+        "load_8B": 1574,
+        "store_4B": 351,
+        "load_4B": 340,
+        "load_2B": 6,
+        "store_2B": 1
+      },
+      "code_451.o": {
+        "load_4B": 385,
+        "store_4B": 355,
+        "load_8B": 1572,
+        "store_8B": 1056,
+        "load_2B": 26
+      },
+      "code_452.o": {
+        "load_8B": 2077,
+        "store_4B": 470,
+        "load_4B": 615,
+        "store_8B": 843,
+        "load_2B": 30
+      },
+      "code_453.o": {
+        "load_8B": 1705,
+        "load_4B": 421,
+        "store_8B": 891,
+        "load_2B": 54,
+        "store_4B": 324,
+        "store_2B": 10
+      },
+      "code_454.o": {
+        "load_8B": 1514,
+        "load_4B": 376,
+        "store_8B": 884,
+        "store_2B": 3,
+        "store_4B": 222,
+        "load_2B": 43
+      },
+      "code_455.o": {
+        "load_8B": 1903,
+        "store_8B": 931,
+        "load_4B": 349,
+        "store_4B": 341,
+        "store_2B": 15,
+        "load_2B": 64
+      },
+      "code_456.o": {
+        "load_8B": 1549,
+        "load_4B": 712,
+        "store_8B": 539,
+        "store_4B": 424,
+        "load_2B": 108,
+        "store_2B": 64
+      },
+      "code_457.o": {
+        "load_8B": 433,
+        "load_4B": 272,
+        "store_4B": 271,
+        "store_8B": 194,
+        "load_2B": 757,
+        "store_2B": 207
+      },
+      "code_458.o": {
+        "load_4B": 1092,
+        "load_8B": 1310,
+        "load_2B": 153,
+        "store_8B": 361,
+        "store_4B": 333,
+        "store_2B": 111
+      },
+      "code_459.o": {
+        "load_8B": 1133,
+        "load_4B": 1203,
+        "store_8B": 270,
+        "store_4B": 439,
+        "load_2B": 137,
+        "store_2B": 49
+      },
+      "code_460.o": {
+        "load_4B": 436,
+        "store_4B": 290,
+        "load_8B": 811,
+        "store_8B": 210,
+        "store_2B": 8,
+        "load_2B": 16
+      },
+      "code_461.o": {
+        "load_8B": 275,
+        "load_4B": 145,
+        "store_4B": 36,
+        "store_8B": 9,
+        "load_2B": 70,
+        "store_2B": 5
+      },
+      "code_462.o": {
+        "load_8B": 201,
+        "load_4B": 156,
+        "store_4B": 64,
+        "load_2B": 7,
+        "store_8B": 18,
+        "store_2B": 1
+      }
+    },
+    "immediately_prior_address_instruction_not_invariance": {
+      "immediate_prior_movwide_x16": 262285,
+      "immediate_prior_mov_x16_x20": 48106,
+      "immediate_prior_mov_x16_x24": 129788,
+      "immediate_prior_addsub_x16_constant": 817419,
+      "immediate_prior_mov_x16_x15": 17816,
+      "immediate_prior_mov_x16_x23": 5396,
+      "immediate_prior_addsub_x16_register": 50334,
+      "immediate_prior_mov_x16_x12": 14486,
+      "immediate_prior_mov_x16_x22": 6411,
+      "immediate_prior_mov_x16_x19": 63415,
+      "immediate_prior_mov_x16_x13": 10465,
+      "immediate_prior_mov_x16_x14": 17186,
+      "immediate_prior_mov_x16_x21": 15048,
+      "other_prior_instruction_not_dataflow_proof": 12302,
+      "immediate_prior_mov_x16_x8": 1466,
+      "immediate_prior_mov_x16_x10": 743,
+      "immediate_prior_mov_x16_x9": 814,
+      "immediate_prior_mov_x16_x27": 544,
+      "immediate_prior_mov_x16_x11": 736
+    },
+    "excluded_alternate_diamond_shapes_in_other_bucket": 12957,
+    "context_PF_AF_conserved": 64910,
+    "reconciliation_to_corpus": {
+      "tso_diamonds": 1474760,
+      "other_bucket": 126319,
+      "context_PF_AF": 64910,
+      "historical_stack_selected": 374824,
+      "unproven_RBP": 25735,
+      "variable_stack_index": 2525,
+      "sum": 2069073,
+      "non_corpus": 49,
+      "elf_sum": 2069122
+    }
+  },
+  "exact_condition": {
+    "instruction": "tbz w7,#4,+16 (0x36200087)",
+    "producer": "add x7,x16,#(N-1); eor x7,x7,x16",
+    "predicate": "fast iff (((guest_va + N - 1) modulo 2^64) XOR guest_va) bit4 == 0; N=2,4,8",
+    "read_registers": [
+      "x16 guest effective address",
+      "x7 local scratch (defined twice immediately before TBZ)",
+      "x28 arena base, consumed by memory paths, not by predicate"
+    ],
+    "read_memory_fields": [],
+    "NZCV": "ADD non-S and EOR non-S; TBZ does not consume NZCV; guest flags must remain preserved",
+    "host_alignment_contract": "Testing guest VA instead of host pointer requires x28 modulo16==0. Existing emitter assumes page-aligned arena. Must establish effective allocation/restore paths before specializing.",
+    "scratch_lifetime": "x7 temporary per access; overwritten ADD then EOR; no calls, loads, context readers or yields between these defining writes and TBZ in certified producer pattern"
+  },
+  "samples": {
+    "load_8B": {
+      "dmb_va": "0xa5f64",
+      "condition_va": "0xa5f5c",
+      "object": "code_000.o",
+      "function": "_fn_0x20",
+      "data_register_number": 16,
+      "raw_words": {
+        "0xa5f54": "0x91001e07",
+        "0xa5f58": "0xca1000e7",
+        "0xa5f5c": "0x36200087",
+        "0xa5f60": "0xf8706b90",
+        "0xa5f64": "0xd50339bf",
+        "0xa5f68": "0x14000003",
+        "0xa5f6c": "0x8b100387",
+        "0xa5f70": "0xf8bfc0f0",
+        "0xa5f74": "0x4a100285",
+        "0xa5f78": "0xeb100283"
+      }
+    },
+    "load_4B": {
+      "dmb_va": "0xa6270",
+      "condition_va": "0xa6268",
+      "object": "code_000.o",
+      "function": "_fn_0x80",
+      "data_register_number": 14,
+      "raw_words": {
+        "0xa6260": "0x91000e07",
+        "0xa6264": "0xca1000e7",
+        "0xa6268": "0x36200087",
+        "0xa626c": "0xb8706b8e",
+        "0xa6270": "0xd50339bf",
+        "0xa6274": "0x14000003",
+        "0xa6278": "0x8b100387",
+        "0xa627c": "0xb8bfc0ee",
+        "0xa6280": "0xaa1703f4",
+        "0xa6284": "0xaa1803f0"
+      }
+    },
+    "store_4B": {
+      "dmb_va": "0xa65c4",
+      "condition_va": "0xa65c0",
+      "object": "code_000.o",
+      "function": "_fn_0xe0",
+      "data_register_number": 17,
+      "raw_words": {
+        "0xa65b8": "0x91000e07",
+        "0xa65bc": "0xca1000e7",
+        "0xa65c0": "0x36200087",
+        "0xa65c4": "0xd5033bbf",
+        "0xa65c8": "0xb8306b91",
+        "0xa65cc": "0x14000003",
+        "0xa65d0": "0x8b100387",
+        "0xa65d4": "0x889ffcf1",
+        "0xa65d8": "0xaa0f03f0"
+      }
+    },
+    "store_8B": {
+      "dmb_va": "0xa788c",
+      "condition_va": "0xa7888",
+      "object": "code_000.o",
+      "function": "_fn_0xe0",
+      "data_register_number": 17,
+      "raw_words": {
+        "0xa7880": "0x91001e07",
+        "0xa7884": "0xca1000e7",
+        "0xa7888": "0x36200087",
+        "0xa788c": "0xd5033bbf",
+        "0xa7890": "0xf8306b91",
+        "0xa7894": "0x14000003",
+        "0xa7898": "0x8b100387",
+        "0xa789c": "0xc89ffcf1",
+        "0xa78a0": "0xd100235a"
+      }
+    },
+    "load_2B": {
+      "dmb_va": "0xaf3b4",
+      "condition_va": "0xaf3ac",
+      "object": "code_000.o",
+      "function": "_fn_0x1520",
+      "data_register_number": 20,
+      "raw_words": {
+        "0xaf3a4": "0x91000607",
+        "0xaf3a8": "0xca1000e7",
+        "0xaf3ac": "0x36200087",
+        "0xaf3b0": "0x78f06b94",
+        "0xaf3b4": "0xd50339bf",
+        "0xaf3b8": "0x14000004",
+        "0xaf3bc": "0x8b100387",
+        "0xaf3c0": "0x78bfc0f4",
+        "0xaf3c4": "0x13003e94",
+        "0xaf3c8": "0x53185e94"
+      }
+    },
+    "store_2B": {
+      "dmb_va": "0xc5844",
+      "condition_va": "0xc5840",
+      "object": "code_000.o",
+      "function": "_fn_0x5520",
+      "data_register_number": 17,
+      "raw_words": {
+        "0xc5838": "0x91000607",
+        "0xc583c": "0xca1000e7",
+        "0xc5840": "0x36200087",
+        "0xc5844": "0xd5033bbf",
+        "0xc5848": "0x78306b91",
+        "0xc584c": "0x14000003",
+        "0xc5850": "0x8b100387",
+        "0xc5854": "0x489ffcf1",
+        "0xc5858": "0xd500401f"
+      }
+    }
+  },
+  "memory": {
+    "slow_load": "plain scalar load [x28,x16], then DMB ISHLD",
+    "slow_store": "DMB ISH, then plain scalar store [x28,x16]",
+    "fast_load": "add x7,x28,x16; LDAPR/LDAPRH, optional sign extension",
+    "fast_store": "add x7,x28,x16; STLR/STLRH",
+    "affected": "N guest bytes at x28+guest_va; read/write widths grouped above, data register in every site row. Not context, TLS or PF/AF fields. No inference that guest data is private.",
+    "preserve": "All existing memory ordering, LOCK/LSE, fences, runtime and PF/AF barriers retained; no interleaving or guest-memory fault semantics certified by arithmetic model."
+  },
+  "condition_lifecycle": {
+    "initialization": "No persistent condition initialization or default. Runtime effective address in x16 is used anew at every access.",
+    "writers": "Exactly local ADD to x7 followed by EOR to x7 for matched producers; access-specific address lowering writes x16 from live guest GPRs/offsets. Width N is encoded immediate, not mutable runtime state.",
+    "changes": "Next access may change x16 or N; guest GPR writes, pointer loads, HLE, callback and scheduler restore can change address inputs. No equality/invariance inherited from TLS/RBP/SP or default configuration.",
+    "callbacks": "No callback inside the three-instruction predicate. Callback may supply different guest arguments/registers; the next original diamond recomputes. Hoisted/cached guards must be revalidated after every possible clobber or callback.",
+    "resume": "No yield inside predicate text; existing save/restore exact scratch behavior and alternate resume/exception edges need separate proof before reusing a condition across instructions. Default implementation requires no cross-resume condition cache.",
+    "provider_reference_files": {
+      "runtime/bare/guest_call.S": {
+        "sha256": "e86c02cb319e6324ff99b7564a8a742fa3e978fec53a301fffc6023b5522db32",
+        "reference_commit": "dcbcc1bc",
+        "binding": "Reference only, no full inherited source->object proof"
+      }
+    },
+    "declared133_runtime_references": {
+      "runtime/bare/guest_call.S": {
+        "reference_commit": "dbf62b5c2a9492767030f44247607f5a8c5bcb3a",
+        "sha256": "e86c02cb319e6324ff99b7564a8a742fa3e978fec53a301fffc6023b5522db32",
+        "excerpt": "out/night-20261201/tso-diamond-contract/guest_call.S.declared133-excerpts.txt",
+        "limit": "Declared CPU reference, inherited source->object provenance incomplete; not proof of effective callback/scheduler equivalence."
+      },
+      "runtime/bare/threads.S": {
+        "reference_commit": "dbf62b5c2a9492767030f44247607f5a8c5bcb3a",
+        "sha256": "e59115d451713dd50c67d8013820ec0b77b11b0e4c4a2b83f6700ac5dee7e8da",
+        "excerpt": "out/night-20261201/tso-diamond-contract/threads.S.declared133-excerpts.txt",
+        "limit": "Declared CPU reference, inherited source->object provenance incomplete; not proof of effective callback/scheduler equivalence."
+      },
+      "runtime/switch/source/sw_trampoline.S": {
+        "reference_commit": "dbf62b5c2a9492767030f44247607f5a8c5bcb3a",
+        "sha256": "ea20f18cefdbdd6a1980371d93b9f380bf7ef9cf85fa48f6f6e1756a7ab5f303",
+        "excerpt": "out/night-20261201/tso-diamond-contract/sw_trampoline.S.declared133-excerpts.txt",
+        "limit": "Declared CPU reference, inherited source->object provenance incomplete; not proof of effective callback/scheduler equivalence."
+      },
+      "runtime/switch/source/lift_threads.c": {
+        "reference_commit": "dbf62b5c2a9492767030f44247607f5a8c5bcb3a",
+        "sha256": "76b4736e50aa9710a8c616b349476546edd6d951db2505d5cc973a87f6ea721e",
+        "excerpt": "out/night-20261201/tso-diamond-contract/lift_threads.c.declared133-excerpts.txt",
+        "limit": "Declared CPU reference, inherited source->object provenance incomplete; not proof of effective callback/scheduler equivalence."
+      },
+      "runtime/switch/source/lift_guest_arena.c": {
+        "reference_commit": "dbf62b5c2a9492767030f44247607f5a8c5bcb3a",
+        "sha256": "6246c8d33472d50ff5f0a77b8e7ceba435eb2302f949d324f8ccd7c779f81c67",
+        "excerpt": "out/night-20261201/tso-diamond-contract/lift_guest_arena.c.declared133-excerpts.txt",
+        "limit": "Declared CPU reference, inherited source->object provenance incomplete; not proof of effective callback/scheduler equivalence."
+      }
+    }
+  },
+  "origin": {
+    "reference_repository": "/mnt/c/src/PS4Recomp",
+    "reference_commit": "ff6cb04e9a7d8c4dd2913bbac408cee7166d922d",
+    "path": "pkg/lifter/arm64_lifter_tso.go",
+    "blob_sha256": "bb0fc51d051fc7d91f99c7cc896a383a72bb6c2a80031cb8521794ac9cd15117",
+    "functions": [
+      "applyTSO: choose unused scratch x7..x0 per lowered instruction",
+      "orderedAccess: width-sensitive bit4 crossing diamond, plain fenced fallback when no scratch"
+    ],
+    "effective_binding": "All counted instruction bytes read from hash-verified final133 ELF, attributed by hash-verified link map to corpus code_NNN.o; sites.tsv.gz includes exact VA/object/function.",
+    "provenance_limit": "Reference emitter matches observed pattern; no source->generated ASM->inherited object compile receipt, so no complete historical provenance claim. Old source comments asserting RBP privacy, unbarriered vectors or context do not override effective ELF audit."
+  },
+  "control_work_options": [
+    {
+      "option": "Fast fallthrough with original ordered and fenced paths",
+      "recommendation": "First control-only layout model; requires code generation/CFG review, not approved for implementation",
+      "change": "Invert TBZ to TBNZ to an outlined slow block; leave original ADD/EOR and fast LDAPR/STLR in fallthrough, slow block keeps original plain+DMB and returns to continuation.",
+      "benefit_scope": "Can avoid a taken fast-path branch while retaining the per-access predicate and every memory primitive; no assumption on runtime branch frequency. A simple inline swap may add an unconditional branch; outline/join placement must be proven.",
+      "preserve": "Every original crossing fallback, LDAPR/STLR width and sign extension, DMB option/placement, NZCV, scratch liveness, all-entry CFG and fault mapping.",
+      "tests": "Independent CFG/relocation/entry proof, forced fast+slow functional traces, signed-load and boundary models, callback/resume/fault controls; physical taken rates before cost claim."
+    },
+    {
+      "option": "Always plain fenced access",
+      "recommendation": "First model candidate, not an accepted optimization",
+      "change": "Remove ADD/EOR/TBZ and branch diamond while retain load+DMB ISHLD or DMB ISH+store on every path. No condition specialization required.",
+      "static_effect_per_access": "Predicate3 instructions plus branch slowpath eliminated; original fast path2 instructions replaced with plain memory+DMB2. More executions of existing slowpath DMB may cost more; cannot infer win.",
+      "required": "Exact all-entry control-flow/relocation proof, preserved data/sign extension/NZCV/scratch and fault behavior, ordering litmus and dynamic frequency/cost before implementation."
+    },
+    {
+      "option": "Reuse or hoist an alignment guard",
+      "recommendation": "BLOCKED until per-site dataflow/entry proof",
+      "contract": "Known x28 aligned16; same exact effective address/size or proven low4 residue over guarded region; all register writes, pointer reloads, aliases/callbacks/resume/exception entries invalidate. On failed/unknown guard execute original complete diamond. Never remove slowpath for unproven crossing.",
+      "preserve": "Slow fenced path; fast LDAPR/STLR; sign extension, guest flags, scratch liveness; all unrelated ordering."
+    },
+    {
+      "option": "Prove constant low4 from generated address",
+      "recommendation": "Only consider with complete effective dataflow proof; no TLS/RBP/SP privacy inference",
+      "contract": "Constant/RIP or alignment facts must survive arithmetic, scales, wrap, all incoming paths and arena alignment; width fixed. Proven fast -> ordered load/store stays; proven slow -> plain+DMB stays."
+    }
+  ],
+  "recommendation": "Model control-only fast-fallthrough/outlined slowpath first, preserving both original memory paths. Always-fenced form is a separate equivalence/cost experiment, not presumed faster. No persistent global-mode condition exists. Guard caching/specialization remains blocked on effective-address invariance, alignment, all-entry and fault/atomicity proofs.",
+  "model": {
+    "arithmetic_cases": 240,
+    "result": "PASS_BOUNDED_FORMULA_ONLY",
+    "not_proved": [
+      "ARM memory model",
+      "fault semantics",
+      "all-entry CFG",
+      "scheduler restoration",
+      "per-site address invariance",
+      "physical benefit"
+    ]
+  },
+  "required_tests": [
+    "Independent decode/width/data/sign-extension validation for every shape, all-entry CFG and relocation audit.",
+    "Address low4 x width exhaustive model, wrap and aligned/misaligned arena controls; guard invalidation mutants for x16, width and x28.",
+    "Callbacks, nested HLE/reentry, scheduler resume and exceptions with changed guest pointers; prohibit cached condition across unknown entries.",
+    "Functional equivalence of registers, NZCV, PF/AF/context, memory and fault outcome; mutation controls for lost slowpath fence, sign extension and stale guard.",
+    "Shared-memory ordering litmus matching actual ISA/hardware capability; existing tests are limited evidence, not whole-game proof.",
+    "Physical hotness, branch taken-rate and fence cost before performance claim.",
+    "Always-fenced variant requires preserved atomicity/tearing for aligned and unaligned noncrossing widths, host alignment/fault semantics and fault observation ordering; sharing remains allowed, never infer privacy.",
+    "Control-only layout: signed TBZ/TBNZ branch displacement within +/-32KiB, relocations/local labels, slow outlined-block reachability and join dominance; no fallthrough into slow block from another path."
+  ],
+  "limits": [
+    "Static counts are not dynamic frequency, FPS or speedup.",
+    "Only the original1474760 narrow diamonds counted;12957 alternate shapes remain distinct in other bucket and are not silently added.",
+    "No patch, compilation, link, NRO or FTP."
+  ],
+  "evidence": {
+    "out/night-20261201/tso-diamond-contract/sites.tsv.gz": {
+      "sha256": "c3fc6012c4b27fc1621a10117664b3a368d504d304617459f8a8e5be19f7192a",
+      "bytes": 11308517
+    },
+    "out/night-20261201/tso-diamond-contract/emitter-reference.txt": {
+      "sha256": "c49c68857c3e2d95e9d042a24b0f0921cbab779523cd304bbe14b2c430f43a3e",
+      "bytes": 4361
+    },
+    "out/night-20261201/tso-diamond-contract/guest_call.S.excerpts.txt": {
+      "sha256": "e316eccd9df9d210173b09d7c9b87a2732099074ffeb8fb8368835294c1d0752",
+      "bytes": 608
+    },
+    "out/night-20261201/tso-diamond-contract/guest_call.S.declared133-excerpts.txt": {
+      "sha256": "e316eccd9df9d210173b09d7c9b87a2732099074ffeb8fb8368835294c1d0752",
+      "bytes": 608
+    },
+    "out/night-20261201/tso-diamond-contract/threads.S.declared133-excerpts.txt": {
+      "sha256": "56edb785b103bc14d202f19aac18a37c36117c8bfc1c5674314aa36c4c94cc2a",
+      "bytes": 851
+    },
+    "out/night-20261201/tso-diamond-contract/sw_trampoline.S.declared133-excerpts.txt": {
+      "sha256": "a664d76266c90366a5040ae20823a902cfa904b48de141f9487393d04fe69d3e",
+      "bytes": 1426
+    },
+    "out/night-20261201/tso-diamond-contract/lift_threads.c.declared133-excerpts.txt": {
+      "sha256": "2c98f0fe4ebe2f23d46aa57cd0d904364abccd3edb2d0c0ce7729c35dbde17a8",
+      "bytes": 3042
+    },
+    "out/night-20261201/tso-diamond-contract/lift_guest_arena.c.declared133-excerpts.txt": {
+      "sha256": "3d4d8ab0eb20efb19566f7086cf887e375e2ce3661160c0f25a7f67ffb71d935",
+      "bytes": 862
+    },
+    "out/night-20261201/tso-diamond-contract/effective-sample-load8.txt": {
+      "sha256": "3a296ca64da25884eb498417f3fb6f8f1fe050204cc00516a3170f80ddb81579",
+      "bytes": 898
+    }
+  },
+  "independent_raw_validation": {
+    "sites": 1474760,
+    "corpus_objects": 463,
+    "fast_slow_data_register_and_width_match": true,
+    "exact_tbz_and_producers": true,
+    "load_shapes": {
+      "plain_shape": 870841,
+      "sign_extension_shape": 17381
+    },
+    "sign_extension_limit": "Shape and matching source/destination fields validated; independent semantic decode of all signed forms remains a required gate."
+  },
+  "corpus_rsp": {
+    "path": "out/133-savedata-names-prepared/corpus.rsp",
+    "sha256": "b449fe5ce1b0ef9e7818150a4825a9892c61c419d0aa47231ae78212908f0af6",
+    "objects": 466
+  },
+  "sample_object_binding": [
+    {
+      "group": "load_8B",
+      "object": "code_000.o",
+      "path": "/home/icasula/e2-t1214-profiler/out/t1214/corpus/code_000.o",
+      "exists": true,
+      "sha256": "2ef6f58f99ef24044e5602256b2c36c0bb784e2d9bada340a03df5a5e92b5633",
+      "object_text_offset": 96,
+      "dmb_bytes_match_final": true
+    },
+    {
+      "group": "load_4B",
+      "object": "code_000.o",
+      "path": "/home/icasula/e2-t1214-profiler/out/t1214/corpus/code_000.o",
+      "exists": true,
+      "sha256": "2ef6f58f99ef24044e5602256b2c36c0bb784e2d9bada340a03df5a5e92b5633",
+      "object_text_offset": 876,
+      "dmb_bytes_match_final": true
+    },
+    {
+      "group": "store_4B",
+      "object": "code_000.o",
+      "path": "/home/icasula/e2-t1214-profiler/out/t1214/corpus/code_000.o",
+      "exists": true,
+      "sha256": "2ef6f58f99ef24044e5602256b2c36c0bb784e2d9bada340a03df5a5e92b5633",
+      "object_text_offset": 1728,
+      "dmb_bytes_match_final": true
+    },
+    {
+      "group": "store_8B",
+      "object": "code_000.o",
+      "path": "/home/icasula/e2-t1214-profiler/out/t1214/corpus/code_000.o",
+      "exists": true,
+      "sha256": "2ef6f58f99ef24044e5602256b2c36c0bb784e2d9bada340a03df5a5e92b5633",
+      "object_text_offset": 6536,
+      "dmb_bytes_match_final": true
+    },
+    {
+      "group": "load_2B",
+      "object": "code_000.o",
+      "path": "/home/icasula/e2-t1214-profiler/out/t1214/corpus/code_000.o",
+      "exists": true,
+      "sha256": "2ef6f58f99ef24044e5602256b2c36c0bb784e2d9bada340a03df5a5e92b5633",
+      "object_text_offset": 38064,
+      "dmb_bytes_match_final": true
+    },
+    {
+      "group": "store_2B",
+      "object": "code_000.o",
+      "path": "/home/icasula/e2-t1214-profiler/out/t1214/corpus/code_000.o",
+      "exists": true,
+      "sha256": "2ef6f58f99ef24044e5602256b2c36c0bb784e2d9bada340a03df5a5e92b5633",
+      "object_text_offset": 129344,
+      "dmb_bytes_match_final": true
+    }
+  ]
+}

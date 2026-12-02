@@ -1,0 +1,118 @@
+255: // applyTSO rewrites the scalar guest memory accesses of lines[start:] (the lowering of inst)
+256: // into acquire loads and release stores.
+257: func (l *Arm64Lifter) applyTSO(inst disasm.Instruction, lines []string, start int) []string {
+258: 	if !tsoApplies(inst.Inst) {
+259: 		return lines
+260: 	}
+261: 	body := lines[start:]
+262: 	hit := false
+263: 	for _, ln := range body {
+264: 		if a, ok := parseScalarAccess(ln); ok && a.addr != "x26" {
+265: 			hit = true
+266: 			break
+267: 		}
+268: 	}
+269: 	if !hit {
+270: 		return lines
+271: 	}
+272: 	var used [8]bool
+273: 	for _, ln := range body {
+274: 		code := ln
+275: 		if i := strings.Index(code, "//"); i >= 0 {
+276: 			code = code[:i]
+277: 		}
+278: 		markScratchUse(code, &used)
+279: 	}
+280: 	// The scratch register is written and consumed inside each rewritten access only, so it
+281: 	// must merely not hold a value of the lowering at that point. A lowering that calls a
+282: 	// helper (bl/blr) passes and receives values in registers it names in its own text (the
+283: 	// helper's other caller-saved registers are dead after the call), so a register absent
+284: 	// from the text is free on both sides of the call as well.
+285: 	scratch := ""
+286: 	for n := 7; n >= 0; n-- {
+287: 		if !used[n] {
+288: 			scratch = "x" + strconv.Itoa(n)
+289: 			break
+290: 		}
+291: 	}
+292: 	out := make([]string, start, len(lines)+4)
+293: 	copy(out, lines[:start])
+294: 	for _, ln := range body {
+295: 		a, ok := parseScalarAccess(ln)
+296: 		if !ok || a.addr == "x26" {
+297: 			out = append(out, ln)
+298: 			continue
+299: 		}
+300: 		out = append(out, l.orderedAccess(a.indent, a.op, a.data, a.addr, scratch, ln)...)
+301: 	}
+302: 	return out
+303: }
+304: 
+305: // orderedAccess returns the acquire/release form of the plain access line (op data, [x28, addr]).
+306: //
+307: // LDAPR/STLR fault on an access that crosses a 16-byte boundary, also with FEAT_LSE2. Such an
+308: // access (the guest address with its last byte differs in bit 4; the memory base is page
+309: // aligned) takes the plain access with a fence instead, as recomp_ld*/recomp_st* did in the C
+310: // backend: DMB ISHLD after a load (acquire), DMB ISH before a store (release). The check needs
+311: // no flags. Byte accesses cannot cross. Without a free scratch register every access takes the
+312: // fenced form.
+313: func (l *Arm64Lifter) orderedAccess(ind, op, data, addr, a, plain string) []string {
+314: 	isLoad := strings.HasPrefix(op, "ldr")
+315: 	fence := func() []string {
+316: 		if isLoad {
+317: 			return []string{plain, ind + "dmb ishld"}
+318: 		}
+319: 		return []string{ind + "dmb ish", plain}
+320: 	}
+321: 	if a == "" {
+322: 		return fence()
+323: 	}
+324: 	var ordered []string
+325: 	w := "w" + data[1:]
+326: 	switch op {
+327: 	case "ldr":
+328: 		ordered = []string{ind + "ldapr " + data + ", [" + a + "]"}
+329: 	case "ldrb", "ldrh":
+330: 		ordered = []string{ind + "ldapr" + op[3:] + " " + data + ", [" + a + "]"}
+331: 	case "ldrsb", "ldrsh":
+332: 		ordered = []string{ind + "ldapr" + op[4:] + " " + w + ", [" + a + "]",
+333: 			ind + "sxt" + op[4:] + " " + data + ", " + w}
+334: 	case "ldrsw":
+335: 		ordered = []string{ind + "ldapr " + w + ", [" + a + "]", ind + "sxtw " + data + ", " + w}
+336: 	case "str":
+337: 		ordered = []string{ind + "stlr " + data + ", [" + a + "]"}
+338: 	default: // strb, strh
+339: 		ordered = []string{ind + "stlr" + op[3:] + " " + data + ", [" + a + "]"}
+340: 	}
+341: 	size := 0
+342: 	switch op {
+343: 	case "ldrb", "ldrsb", "strb":
+344: 		size = 1
+345: 	case "ldrh", "ldrsh", "strh":
+346: 		size = 2
+347: 	case "ldrsw":
+348: 		size = 4
+349: 	}
+350: 	if size == 0 {
+351: 		size = 4
+352: 		if data[0] == 'x' {
+353: 			size = 8
+354: 		}
+355: 	}
+356: 	host := ind + "add " + a + ", x28, " + addr
+357: 	if size == 1 {
+358: 		return append([]string{host}, ordered...)
+359: 	}
+360: 	l.labelCounter++
+361: 	fast := "L_tso_ok_" + uitoa(l.labelCounter)
+362: 	done := "L_tso_done_" + uitoa(l.labelCounter)
+363: 	out := make([]string, 0, len(ordered)+7)
+364: 	out = append(out,
+365: 		ind+"add "+a+", "+addr+", #"+strconv.Itoa(size-1),
+366: 		ind+"eor "+a+", "+a+", "+addr,
+367: 		ind+"tbz "+a+", #4, "+fast, // no 16-byte boundary crossed
+368: 	)
+369: 	out = append(out, fence()...)
+370: 	out = append(out, ind+"b "+done, fast+":", host)
+371: 	out = append(out, ordered...)
+372: 	return append(out, done+":")
