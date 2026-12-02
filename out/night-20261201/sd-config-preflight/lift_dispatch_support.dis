@@ -1,0 +1,19 @@
+
+/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/lift_dispatch_support.o:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+0000000000000000 <lift_stub_common>:
+       0: aa1003e0     	mov	x0, x16
+       4: aa1e03e1     	mov	x1, x30
+       8: 14000000     	b	0x8 <lift_stub_common+0x8>
+		0000000000000008:  R_AARCH64_JUMP26	lift_cpu_helper_fault
+
+000000000000000c <_recomp_unsupported_instruction>:
+       c: aa1e03e3     	mov	x3, x30
+      10: 14000000     	b	0x10 <_recomp_unsupported_instruction+0x4>
+		0000000000000010:  R_AARCH64_JUMP26	lift_cpu_unsupported_fault
+
+0000000000000014 <_recomp_spin_pause>:
+      14: d503203f     	yield
+      18: d65f03c0     	ret

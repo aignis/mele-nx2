@@ -1,0 +1,20 @@
+{
+  "I02-quota-native": {
+    "elf": "/mnt/v/masseffect/me1-sw2/out/night-20261201/I02-quota-native/I02-quota-native-ME1-nx2.elf",
+    "sha256": "0fe38024c6aa53dfd748e8c96916294fcef4ac6a980e6ea9470ee726bd3c7e34",
+    "strings": {
+      "me1-dispatch-capture.cfg": [],
+      "me1-dispatch-isolate.enable": []
+    },
+    "objects": []
+  },
+  "I06-packed-cache": {
+    "elf": "/mnt/v/masseffect/me1-sw2/out/night-20261201/I06-packed-cache/I06-packed-cache-ME1-nx2.elf",
+    "sha256": "d738caca77c58bc799c0e45b60b26cf5edaae789afe226f6d84cae1a7faa5ae9",
+    "strings": {
+      "me1-dispatch-capture.cfg": [],
+      "me1-dispatch-isolate.enable": []
+    },
+    "objects": []
+  }
+}
