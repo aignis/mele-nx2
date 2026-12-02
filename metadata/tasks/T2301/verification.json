@@ -1,0 +1,176 @@
+{
+  "task": "T2301",
+  "status": "CANDIDATE_PARTIAL_DIAGNOSTIC_PENDING_REVIEW_ISA",
+  "source_commit": "5baf264216864d19035f831825bbaec9f91a2866",
+  "link": "PASS",
+  "check_nro": "PASS_STRUCTURAL",
+  "qemu": "PASS64",
+  "selected_runtime_objects": 3,
+  "global_gate": {
+    "elf": "/mnt/v/masseffect/build/t2301-registry-diagnostic/F2-hilos-registro-ME1-nx2.elf",
+    "sha256": "f8d26d9edae8ec794c3198b9e1018cf7a5d3c294fde3b360352aa7145b220260",
+    "mode": "all SHF_EXECINSTR code ranges using ELF $x/$d mapping symbols",
+    "code_words_scanned": 43606402,
+    "pf_bridge_calls": 0,
+    "corpus_calls": 0,
+    "pass_zero_calls": true,
+    "hits": []
+  },
+  "renderer": {
+    "path": "out/t2234-trace-switch/libvideocore-thread-trace.a",
+    "sha256": "7b1f2207481ab24e235835be6609b8590e422c962b72a95d292e78a90b600f76",
+    "members": 187
+  },
+  "artifacts": {
+    "F2-hilos-registro-ME1.elf": {
+      "bytes": 408148176,
+      "sha256": "abcea64698fdfcd05fdada079599fef51993d17018bbce27c60ee7cd6c1e09e2"
+    },
+    "F2-hilos-registro-ME1-nx2.elf": {
+      "bytes": 408148176,
+      "sha256": "f8d26d9edae8ec794c3198b9e1018cf7a5d3c294fde3b360352aa7145b220260"
+    },
+    "F2-hilos-registro-ME1.nro": {
+      "bytes": 182775864,
+      "sha256": "3971ae040e904fdc816ae127cafe7be8f52fa94460a9e5c7054f4bd39de710c7"
+    },
+    "F2-hilos-registro-ME1.map": {
+      "bytes": 28987288,
+      "sha256": "99d323308aa25f323b0ec2f5a6eb8f495015d80f0bbdfd6369e02201feb01f88"
+    }
+  },
+  "configuration": {
+    "feature": 5572,
+    "game": "CUSA19500",
+    "interval": 0,
+    "frozen_at_construction": true,
+    "asset": "/mnt/v/masseffect/me1-sw2/out/t2181-f2/CUSA19500-submit-draw-interval.cfg",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "destination": "/switch/CUSA19500-submit-draw-interval.cfg",
+    "installation_required": true,
+    "console_state": "NOT_INSPECTED_NO_FTP",
+    "evidence": "metadata/t2169/verification.json; metadata/tasks/T2175/receipt.json"
+  },
+  "readiness": {
+    "task": "T2301",
+    "status": "PASS_REGISTRY_MENU_BANK_BINDING_READY_TO_LINK",
+    "base_commit": "1f653dabe56586065005bc3a778d85a79a83cdb6",
+    "source_commit": "5baf264216864d19035f831825bbaec9f91a2866",
+    "objects": [
+      {
+        "member": "lift_sync.o",
+        "path": "/mnt/v/masseffect/me1-sw2/out/t2290-native-registry/lift_sync-1.o",
+        "sha256": "099a87ce9f94bd3e87d42322ca1fdb2a1c4cac1c68ba4753eeec2f5ab16e019e",
+        "receipt": "/mnt/v/masseffect/me1-sw2/out/t2290-native-registry/lift_sync-1.compile.json",
+        "receipt_sha256": "5ab71bd513e285001395b16d0bcb8f4d53d9368d41010f536a94696548fd670e"
+      },
+      {
+        "member": "lift_trace_capture.o",
+        "path": "/mnt/v/masseffect/me1-sw2/out/t2290-native-registry/lift_trace_capture-1.o",
+        "sha256": "3e520cfcda56748b71da539dcc024e85362fcd24b2856a0a1caab859c916122f",
+        "receipt": "/mnt/v/masseffect/me1-sw2/out/t2290-native-registry/lift_trace_capture-1.compile.json",
+        "receipt_sha256": "8fd455ad0c77b1636179b00ec4fa9596b50cdc3c30c6ca4df0174573d2cf3aa6"
+      },
+      {
+        "member": "lift_overlay.o",
+        "path": "/mnt/v/masseffect/me1-sw2/out/t2283-diag-menu/lift_overlay.o",
+        "sha256": "53189b6d2cc938be67faa972ee21915b7fb7bba6b058548fa3d592af4de3e317",
+        "receipt": "/mnt/v/masseffect/me1-sw2/out/t2283-diag-menu/lift_overlay.o.receipt.json",
+        "receipt_sha256": "63f2e8d2489320838f4809df674aa489d3b2f86d99e8a40db328e95fcb0f1059"
+      }
+    ],
+    "complete": true,
+    "ABI_header_change": "Only comment, byte equality after removing block comments; no layout/signature change for retained consumers.",
+    "activation_bank": {
+      "receipt": {
+        "path": "/mnt/v/masseffect/me1-sw2/out/t2290-native-registry/bank.json",
+        "sha256": "bc3ebf5b565467a350e8305a811d65c038e37415bbffbb4be8e4bd0f6ca848c5"
+      },
+      "status": "PASS_REAL_LINUX_BACKEND_CANDIDATE_SWITCH_PATH",
+      "duration_ns": 60008269704,
+      "records": 147230,
+      "source_hashes": {
+        "scripts/t2290/registry.c": "5ea455645584bfc09ee0cc6c64da03cf2d028cc1f98c2b8ed2f1217136296505",
+        "scripts/t2290/platform.c": "73c44335534a62c4db791e294ceda5aceb9801ffb9fbc5e92d48fdf0823b09ce",
+        "scripts/t2290/bank.cpp": "b0800e431b849cd2c296d9f56336b0a30df6f9a74b751d7a6a3f06df5ebbf0f4",
+        "scripts/t2290/linux-libnx/switch.h": "841fb27f4a338b8158d654833c31bff1ea7a0d942d6ceb888bb14166e9bf2ec0",
+        "runtime/switch/source/lift_native_registry.inc": "0eecbc4caa2ca996850924a81337a3e8d576a9c60fe75c745942d37a23581447",
+        "runtime/switch/source/lift_runtime_trace_thread_wrap.c": "0ce39955feaaae55a68b2868b370f82b8dcc2bc8e9ccba7c0ff1cc962d3de899",
+        "runtime/switch/source/lift_trace_capture.c": "d6a6c7d281be34a073fbfcfbaf1ce2528795ce2d648474781fa10f9a6c411903",
+        "runtime/switch/source/lift_runtime_trace_sink.cpp": "6e99ad2d6e9def1768392f641e92e62035bc794c5ec3624afad455e36da99a17",
+        "runtime/switch/source/lift_overlay.c": "b549161792acee6b368039df664cdb8726f6fc01ca7a532c5fd217884fbe231e",
+        "runtime/switch/source/lift_runtime_trace.h": "996af93114f3b3dbe94dc4b580a80f511d736da3e5d2040b2e6e722d51984cbd",
+        "renderer/base133/layers/01/t2217_trace.h": "eb0ddd3b5a0333d068efa6764f7b11de2a384cc98b2286839529f6a71c0ca6b5",
+        "renderer/base133/layers/01/backend.cpp": "1685b6c3f0c3ea1ddcad1d6bc70434e77abc74fa7f921ae1914b9987ffd061d5"
+      },
+      "backend_api_excerpt_sha256": "e133acd1c99eed9586cc43e60cc39a33a64b5be5d3953ae96507c8b4127723da",
+      "export_sha256": "7e1774ca4ed17859c11733088f6bdd7545131828d956190d99426d30bd4e6324",
+      "metadata_sha256": "887982414f205b1a332d50bb3146f5d421c20b48d96105e7e4f5bad25ddc2739",
+      "limits": [
+        "Linux pthread/kernel CPU clock backend, not fabricated ticks or simulated enumeration.",
+        "Exact Switch registry branch, wrappers, sink, controller, UI input and exported ABI2 C API excerpt.",
+        "Guest-slot producer not instantiated; native snapshot adapter forwards to the actual candidate registry.",
+        "Horizon transport/permissions and physical Switch activation remain untested; no debug SVC enumeration.",
+        "Linux dead pthread CPU clocks may return ESRCH; candidate records this result instead of inventing final ticks."
+      ]
+    },
+    "configuration": {
+      "LIFT_RUNTIME_TRACE": 1,
+      "T2217_TRACE": 1,
+      "profiler": "Old profiler OFF",
+      "interval": 0
+    },
+    "limits": [
+      "Registry-observed native lifetimes only, not process-wide enumeration.",
+      "Bank is real Linux CPU/pthreads exercising production Switch registry branch; guest slot producer not instantiated, no Horizon permission or physical performance acceptance.",
+      "No bindings/F3 input admitted."
+    ]
+  },
+  "symbol_gate": "PASS",
+  "ISA": "PENDING_PARALLEL",
+  "review": "PENDING_T2288_SINGLE_REVIEW",
+  "capture_accepted": false,
+  "optimization_accepted": false,
+  "known_provenance_gap": "New runtime sources/headers/object compile receipts and reused renderer receipts accredited. Inherited corpus/support conserved by hash. Repository check_nro supports structural checks only; explicit provenance inventory separate.",
+  "activation_bank": {
+    "receipt": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2290-native-registry/bank.json",
+      "sha256": "bc3ebf5b565467a350e8305a811d65c038e37415bbffbb4be8e4bd0f6ca848c5"
+    },
+    "status": "PASS_REAL_LINUX_BACKEND_CANDIDATE_SWITCH_PATH",
+    "duration_ns": 60008269704,
+    "records": 147230,
+    "source_hashes": {
+      "scripts/t2290/registry.c": "5ea455645584bfc09ee0cc6c64da03cf2d028cc1f98c2b8ed2f1217136296505",
+      "scripts/t2290/platform.c": "73c44335534a62c4db791e294ceda5aceb9801ffb9fbc5e92d48fdf0823b09ce",
+      "scripts/t2290/bank.cpp": "b0800e431b849cd2c296d9f56336b0a30df6f9a74b751d7a6a3f06df5ebbf0f4",
+      "scripts/t2290/linux-libnx/switch.h": "841fb27f4a338b8158d654833c31bff1ea7a0d942d6ceb888bb14166e9bf2ec0",
+      "runtime/switch/source/lift_native_registry.inc": "0eecbc4caa2ca996850924a81337a3e8d576a9c60fe75c745942d37a23581447",
+      "runtime/switch/source/lift_runtime_trace_thread_wrap.c": "0ce39955feaaae55a68b2868b370f82b8dcc2bc8e9ccba7c0ff1cc962d3de899",
+      "runtime/switch/source/lift_trace_capture.c": "d6a6c7d281be34a073fbfcfbaf1ce2528795ce2d648474781fa10f9a6c411903",
+      "runtime/switch/source/lift_runtime_trace_sink.cpp": "6e99ad2d6e9def1768392f641e92e62035bc794c5ec3624afad455e36da99a17",
+      "runtime/switch/source/lift_overlay.c": "b549161792acee6b368039df664cdb8726f6fc01ca7a532c5fd217884fbe231e",
+      "runtime/switch/source/lift_runtime_trace.h": "996af93114f3b3dbe94dc4b580a80f511d736da3e5d2040b2e6e722d51984cbd",
+      "renderer/base133/layers/01/t2217_trace.h": "eb0ddd3b5a0333d068efa6764f7b11de2a384cc98b2286839529f6a71c0ca6b5",
+      "renderer/base133/layers/01/backend.cpp": "1685b6c3f0c3ea1ddcad1d6bc70434e77abc74fa7f921ae1914b9987ffd061d5"
+    },
+    "backend_api_excerpt_sha256": "e133acd1c99eed9586cc43e60cc39a33a64b5be5d3953ae96507c8b4127723da",
+    "export_sha256": "7e1774ca4ed17859c11733088f6bdd7545131828d956190d99426d30bd4e6324",
+    "metadata_sha256": "887982414f205b1a332d50bb3146f5d421c20b48d96105e7e4f5bad25ddc2739",
+    "limits": [
+      "Linux pthread/kernel CPU clock backend, not fabricated ticks or simulated enumeration.",
+      "Exact Switch registry branch, wrappers, sink, controller, UI input and exported ABI2 C API excerpt.",
+      "Guest-slot producer not instantiated; native snapshot adapter forwards to the actual candidate registry.",
+      "Horizon transport/permissions and physical Switch activation remain untested; no debug SVC enumeration.",
+      "Linux dead pthread CPU clocks may return ESRCH; candidate records this result instead of inventing final ticks."
+    ]
+  },
+  "physical_instructions": [
+    "Install distinct F2-hilos-registro-ME1.nro and cfg0 alongside restorable exact F2. Default capture OFF.",
+    "Restore same Normandy/save/camera; stabilize then OFF60s. Hold ZL+ZR+Minus; Avanzado -> Captura runtime OFF [A] iniciar60s.",
+    "Wait automatic Stop/seal/drain and OFF guardado or visible error; measure OFF60s after closure. Repeat3 comparable runs; one capture per process.",
+    "Output reserved sdmc:/me1/runs/<build>/<run>/trace-abi2.bin and trace-abi2.json or .partial on error. Collect/archive completed runs only with tools/sw2_ftp.",
+    "Offline scripts/t2235/analyze.py trace-abi2.json --records-bin trace-abi2.bin --out analysis.json. Preserve losses, errors and unknown TIDs; transport COMPLETE is not complete CPU coverage."
+  ],
+  "activation_gate812": "PASS_REAL60S_SAME_PRODUCTION_NATIVE_PATH_BANK_WITH_EXPLICIT_PLATFORM_AND_GUEST_SLOT_LIMITS"
+}
