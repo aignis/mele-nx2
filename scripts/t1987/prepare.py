@@ -12,6 +12,9 @@ def once(s,a,b):
 shim=get('sw_libc_shims125.c'); start=shim.index('static uint64_t hle_dispatch_body(const char *name'); end=shim.index('\nstatic int has_printf',start)
 body=shim[start:end]
 names=set(re.findall(r'str_eq\(name,\s*"([^"]+)"\)',body))|set(re.findall(r'cached_import_name\(name,&\w+,"([^"]+)"\)',body))
+# H01 mutex aliases are selected by family predicates; include their exact identities
+# and all blocking aliases even when the body keeps its family fallback.
+names.update(re.findall(r'str_eq\((?:name|n),\s*"([^"]+)"\)',shim))
 providers={}
 for kind in ['videoout','equeue']:
  s=get('lift_'+kind+'.c'); a=s.index('static int '+kind+'_dispatch_locked'); b=s.index('\n}',a)+2; chunk=s[a:b]
