@@ -1,0 +1,85 @@
+{
+  "task": "T2247",
+  "status": "CONTROLLER_TARGETED_VALIDATION_PASS_FINAL_NRO_PENDING",
+  "source_commit": "9b8f70cbe5d957a21ca65ac372fa5fceb3e40011",
+  "objects": [
+    {
+      "name": "lift_trace_capture.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2247-trace-controller/lift_trace_capture.o",
+      "sha256": "749c839f05b2ee4832744cc3c49b963c6735a1dc7a5775d37580676a1a274815",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2247-trace-controller/lift_trace_capture.compile.json",
+      "receipt_sha256": "b77439f36278a4d0f3be56ddf71a1327c9feacbd52878da845ccba721e6b1d05"
+    },
+    {
+      "name": "lift_trace_capture_switch.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2247-trace-controller/lift_trace_capture_switch.o",
+      "sha256": "e5811063c704f517358fb8007b921755415697344e8956925ee77c862f74e4fb",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2247-trace-controller/lift_trace_capture_switch.compile.json",
+      "receipt_sha256": "103015dbd85a6d044237990152e554d804f01619e6b481181022c5587e07174a"
+    },
+    {
+      "name": "runtime_lift.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2247-trace-controller/runtime_lift.o",
+      "sha256": "470fa247503902c273fe4f10695b85b9c60c6398f4232c864dcf78b5937d848b",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2247-trace-controller/runtime_lift.compile.json",
+      "receipt_sha256": "41671ffb8280df806c8466d065c1520715280f04d3d6ce6d3a58a2276b7b3d00"
+    },
+    {
+      "name": "lift_overlay.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2247-trace-controller/lift_overlay.o",
+      "sha256": "ec78040374a1ef6bb5999b2eb86d9bfc019d19e3b74aeb9bdc81f7b75e759884",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2247-trace-controller/lift_overlay.compile.json",
+      "receipt_sha256": "284e883ae97e3c23242723cdb5edee3351d2ff2de64b9a43c811f29a72cd855a"
+    },
+    {
+      "name": "lift_threads.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2247-trace-controller/lift_threads.o",
+      "sha256": "1301ebc47a10c16fe7995d5f4b7b421ae6443f4f7db52738c69b069d4de5330e",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2247-trace-controller/lift_threads.compile.json",
+      "receipt_sha256": "fd7ba4751b05f1aa0822ecf8fd9560259eaecef7254e0b2e6212939e4264bcc0"
+    }
+  ],
+  "artifacts": {
+    "switch-check.json": "73d99e90e109f4368f9bbf82d44950beeb3242d17821265a2ab1884f9830a8ea",
+    "libt2247-controller-check.a": "1abee017392a1c36d5f4386aa6ea7917cef70432e3ee0c98aeb4f24aea2463c6",
+    "host-20261202T212729Z\\normal\\trace-abi2.json": "57642964efd9f7c0dfdd88c99196e3f8ba265e288d6e058021cab5d065ca0e1a",
+    "host-20261202T212729Z\\normal\\trace-abi2.bin": "977540b769d81fb9ea93b1bdd2e735a2cd0ca895286fe26950c95589dae60fa5",
+    "host-20261202T212729Z\\normal\\analysis.json": "e21ceda1f524edf63dce7b2bf2d38798425553bfcddfb9ff60859e1a3bc4c500",
+    "host-20261202T212729Z\\write-fail\\trace-abi2.json": "f181811089e4b679f196a0f99d9e7c15884b6d98287d639873c282c8a596e59e",
+    "host-20261202T212729Z\\timeout\\trace-abi2.json": "ab0b5830598a1b3738a7421c20b069619a3e9998abc6a8c3b63b15193d18fbd6",
+    "host-20261202T212729Z\\metadata-fail\\trace-abi2.json.partial": "7ead9bcc82e599905234945a27676b3c4b067c3e427dd1c0b7320ad401dc7337",
+    "qemu-20261202T212640Z\\analysis.json": "5c32d4218c5e15e8091ac652dc5f30130cd361e47d214e2168b3eaf740f213e6"
+  },
+  "checks": [
+    "Host ASan/UBSan OFF/ON/OFF using actual shared ABI2 ring and actual overlay A activation",
+    "33003 records > 16384 capacity without loss, final Stop/seal/drain and binary readback hash match",
+    "ENOSPC => explicit incomplete envelope and analyzer INCOMPLETE",
+    "Seal timeout => explicit ETIMEDOUT, inflight/sealed status and analyzer INCOMPLETE",
+    "Metadata fsync failure => no canonical JSON published; .partial retained and persistent error status",
+    "Consumer startup failure => visible OFF ERROR, activation disabled",
+    "AArch64 QEMU portable controller using explicitly labelled ABI2 double => analyzer COMPLETE",
+    "Five Switch objects compiled; source and discovered project header bytes match committed blobs"
+  ],
+  "integration": [
+    "Apply commits on e1/t2247-trace-controller based on integration/me1/4d885c74; no renderer or corpus changes.",
+    "Add lift_trace_capture.o and lift_trace_capture_switch.o to diagnostic runtime archive; replace runtime_lift.o, lift_overlay.o and lift_threads.o.",
+    "Retain uniform LIFT_RUNTIME_TRACE=1, T2217_TRACE=1 and previous --wrap=threadCreate/--wrap=threadClose. Rebuild full consumer closure in E2.",
+    "Core calls only exported ABI2 functions t2217_trace_status/arm/read/stop. No storage duplication or alternate ring.",
+    "Start from stable restored scene: existing ZL+ZR+Minus hold opens overlay, Avanzado -> Captura runtime OFF [A] iniciar 60s. A arms one capture per boot.",
+    "Capture state/error remains visible even when normal HUD is hidden. Worker owns snapshots/drain/SD IO; UI only sets atomic request.",
+    "Read uses exact consumed cursor and private 64-record copy, releasing ring before SD IO; worker checks 60s deadline and stops, allows 2s seal timeout.",
+    "Forced initial/final thread+native snapshots bypass the normal 1Hz rate limiter. On exit, stop and final drain occur before sampler/renderer/session shutdown.",
+    "In reserved run directory: trace-abi2.bin (little endian 8Q records), trace-abi2.json (11-word status, initial/armed/stopped/sealed witnesses, build/run/config/errors/losses/duration). Metadata is published by rename from .partial only after fsync.",
+    "Offline: python scripts/t2235/analyze.py RUN/trace-abi2.json --records-bin RUN/trace-abi2.bin --out result.json"
+  ],
+  "limits": [
+    "Not final NRO, check_nro, ISA or physical Horizon/SD capture; E2 owns final composition and E4 upload.",
+    "Host 60s deadline driven by deterministic monotonic test clock; not a 60s physical console measurement.",
+    "QEMU verifies portable controller only, using an ABI2 test double; actual ring tested separately on host.",
+    "Synchronous filesystem calls and existing thread snapshot locks can delay worker progress; IO failures are explicit, not treated as zero events.",
+    "No complete CPU or renderer causal claim; unknown TIDs/query errors/registry overflow/loss remain explicit events for analysis.",
+    "Single capture per process follows existing ABI2 one-arm contract; restart required for another capture.",
+    "F3 stopped and preserved: game74216dbc and generator981957f8, published; no complete corpus or F3 candidate."
+  ],
+  "utc": "2026-12-02T21:28:32.308951+00:00"
+}
