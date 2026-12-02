@@ -4,7 +4,7 @@
 // Each invocation owns arguments, return channels and live guest state on SP.
 // No mutable process/TLS mailbox is involved, including nested callbacks/yields.
 .text
-.macro HLE_SAVE
+.macro HLE_SAVE scalar=0
     sub sp,sp,#HLE_BRIDGE_SIZE
     str x0,[sp,#736]
     str x1,[sp,#744]
@@ -36,12 +36,15 @@
     stp x14,x15,[sp,#128]
     stp x27,x28,[sp,#144]
     stp xzr,xzr,[sp,#160]
+.if !\scalar
     stp q0,q1,[sp,#176]
     stp q2,q3,[sp,#208]
     stp q4,q5,[sp,#240]
     stp q6,q7,[sp,#272]
+.endif
     stp xzr,xzr,[sp,#304]
     stp xzr,xzr,[sp,#320]
+.if !\scalar
     stp q8,q9,[sp,#336]
     stp q10,q11,[sp,#368]
     stp q12,q13,[sp,#400]
@@ -54,13 +57,14 @@
     stp q26,q27,[sp,#624]
     stp q28,q29,[sp,#656]
     stp q30,q31,[sp,#688]
+.endif
     bl _recomp_guest_context_v2
     ldr x3,[sp,#832]
     LIFT_MATERIALIZE_GUEST_FLAGS x16,x3
     ldr x3,[x16,#0x98]
     str x3,[sp,#840]
 .endm
-.macro HLE_RETURN
+.macro HLE_RETURN scalar=0, consume=1
     // Callbacks/scheduler initialization may rebind the active CPU context.
     // Restore this activation's flag prefix into the context active on return.
     bl _recomp_guest_context_v2
@@ -68,6 +72,7 @@
     str x3,[x16,#0x98]
     ldr x3,[sp,#832]
     LIFT_MATERIALIZE_GUEST_FLAGS x16,x3
+.if !\scalar
     ldp q0,q1,[sp,#176]
     ldp q2,q3,[sp,#208]
     ldp q4,q5,[sp,#240]
@@ -84,15 +89,22 @@
     ldp q26,q27,[sp,#624]
     ldp q28,q29,[sp,#656]
     ldp q30,q31,[sp,#688]
+.endif
     ldr x16,[sp,#720]
     ldr x17,[sp,#728]
     msr fpcr,x16
     msr fpsr,x17
+.if !\scalar
     ldr x17,[sp,#HLE_CALL_FP_SET]
     cbz x17,1f
     ldr d0,[sp,#HLE_CALL_FP_BITS]
 1:
+.endif
+.if \consume
     ldr x19,[sp,#HLE_CALL_RET]
+.else
+    ldr x19,[sp,#0]
+.endif
     ldr x20,[sp,#8]
     ldp x21,x22,[sp,#16]
     ldp x23,x24,[sp,#32]
@@ -118,12 +130,21 @@
     ldr x16,[sp,#800]
     ldr x17,[sp,#808]
     add sp,sp,#HLE_BRIDGE_SIZE
+.if \scalar
+    add sp,sp,#48  // scalar selector owns this outer activation
+.endif
+.if \consume
     add x26,x26,#8  // consume the one guest CALL return word, exactly once
     ret
+.endif
 .endm
 .global _recomp_call_shim
 .p2align 2
 _recomp_call_shim:
+#ifdef LIFT_LIGHT_GNM
+    b .Lgnm_light_check
+.Lgnm_light_full:
+#endif
     sub sp, sp, #16
     mrs x16, nzcv
     str x16, [sp]
@@ -380,3 +401,70 @@ call_guest_prologue:
     RECOMP_STUB _recomp_vpcmpistri_impl
     RECOMP_STUB _recomp_x87_fcos
     RECOMP_STUB _recomp_x87_fcos_impl
+
+#ifdef LIFT_LIGHT_GNM
+.text
+.Lgnm_light_check:
+    sub sp,sp,#48
+    stp x16,x17,[sp]
+    mrs x16,nzcv
+    str x16,[sp,#16]
+    adrp x16,lift_light_gnm_enabled
+    ldr w16,[x16,:lo12:lift_light_gnm_enabled]
+    cbz w16,.Lgnm_light_reject
+    adrp x16,lift_hle_limit
+    ldr w16,[x16,:lo12:lift_hle_limit]
+    cbnz w16,.Lgnm_light_reject
+    adrp x16,lift_fast_trace_left
+    ldr w16,[x16,:lo12:lift_fast_trace_left]
+    cbnz w16,.Lgnm_light_reject
+    adrp x16,lift_fast_diag_block
+    ldr w16,[x16,:lo12:lift_fast_diag_block]
+    cbnz w16,.Lgnm_light_reject
+    adrp x16,lift_fast_heap_stats_ptr
+    ldr x16,[x16,:lo12:lift_fast_heap_stats_ptr]
+    cbz x16,1f
+    ldr w16,[x16]
+    cbnz w16,.Lgnm_light_reject
+1:
+    adrp x16,lift_fast_plt_base
+    ldr x16,[x16,:lo12:lift_fast_plt_base]
+    subs x17,x1,x16
+    b.lo .Lgnm_light_reject
+    tst x17,#15
+    b.ne .Lgnm_light_reject
+    lsr x17,x17,#4
+    adrp x16,lift_fast_tbl_count
+    ldr x16,[x16,:lo12:lift_fast_tbl_count]
+    cmp x17,x16
+    b.hs .Lgnm_light_reject
+    adrp x16,lift_light_gnm_tbl
+    add x16,x16,:lo12:lift_light_gnm_tbl
+    ldr x16,[x16,x17,lsl #3]
+    cbz x16,.Lgnm_light_reject
+    str x16,[sp,#24]
+    ldr x16,[sp,#16]
+    msr nzcv,x16
+    ldp x16,x17,[sp]
+    HLE_SAVE scalar=1
+    bl lift_hle_try_enter_scalar
+    cbz w0,.Lgnm_light_denied
+    ldr x0,[sp,#HLE_BRIDGE_SIZE+24]
+    mov x1,sp
+    add x2,sp,#HLE_CALL_RET
+    bl me1_gnm_packet_dispatch
+    str x0,[sp,#856]
+    bl lift_hle_leave_scalar
+    ldr x0,[sp,#856]
+    cbz x0,.Lgnm_light_denied
+    HLE_RETURN scalar=1
+.Lgnm_light_denied:
+    HLE_RETURN scalar=1,consume=0
+    b .Lgnm_light_full
+.Lgnm_light_reject:
+    ldr x16,[sp,#16]
+    msr nzcv,x16
+    ldp x16,x17,[sp]
+    add sp,sp,#48
+    b .Lgnm_light_full
+#endif
