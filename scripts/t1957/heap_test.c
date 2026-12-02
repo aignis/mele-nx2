@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <stdint.h>
 #include <string.h>
+#include <sys/mman.h>
 #include "heap_abi.h"
 uint8_t *guest;
 LiftHeap h;
@@ -22,5 +23,12 @@ int main(void){
  assert(!lift_heap_check(&h));
  /* Wrapped path and original entry produce byte-identical allocator state. */
  uint8_t *first=calloc(1,65536),*second=calloc(1,65536);LiftHeap x,y;guest=first;lift_heap_init(&x,first,4096,65536);uint64_t u=lift_heap_malloc(&x,173);guest=second;lift_heap_init(&y,second,4096,65536);uint64_t v=__real_lift_heap_malloc(&y,173);assert(u==v);x.mem=y.mem;assert(!memcmp(&x,&y,sizeof x)&&!memcmp(first,second,65536));
+ /* Recreate the measured free-hole/tail geometry without changing the allocator. */
+ guest=mmap(0,0x40000000,PROT_READ|PROT_WRITE,MAP_PRIVATE|MAP_ANONYMOUS|MAP_NORESERVE,-1,0);assert(guest!=MAP_FAILED);lift_heap_init(&h,guest,0x10001000,0x40000000);
+ uint64_t holes[430];for(int i=0;i<430;i++){uint64_t block=i==0?30000:i==429?5584:272;holes[i]=lift_heap_malloc(&h,block-16);assert(holes[i]);assert(lift_heap_malloc(&h,16));}
+ uint64_t filler=lift_heap_malloc(&h,0x3ffdcf70-h.top-16);assert(filler);for(int i=0;i<430;i++)assert(lift_heap_free(&h,holes[i]));
+ assert(h.top==0x3ffdcf70&&h.free_bytes==152000&&h.free_blocks==430&&h.end-h.top==143504);assert(!lift_heap_malloc(&h,152601));assert(!lift_heap_check(&h));
+ assert(lift_heap_free(&h,filler));assert(lift_heap_malloc(&h,152601));assert(!lift_heap_check(&h));
+ puts("PASS_T1957_EXACT_GEOMETRY: request=152601 alignment=16 need=152624 free=152000 largest=30000 tail=143504; retained core rejects, release restores success");
  puts("PASS_T1957_HEAP: actual retained core; oversized, fragmented, exhausted, bounded-search miss; wrapper return and heap bytes unchanged; dispatch request/caller captured");return 0;
 }

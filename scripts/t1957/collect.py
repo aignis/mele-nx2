@@ -42,5 +42,5 @@ if any(x.startswith('T1948_IDENTITY') for x in lines):
  proof['world_witness']=proof['world_witnesses'][-1]
  proof['neutral_release_observed']=any(x.startswith('T1948_RELEASE') for x in lines)
 proof['application_witnesses']=[json.loads(x) for x in (d/'application-witness.jsonl').read_text().splitlines()]
-proof['application_lines']=[x for x in lines if x.startswith('T1957_','T1957_HEAP')]
+proof['application_lines']=[x for x in lines if x.startswith('T1957_')]
 (O/'startup-proof.json').write_text(json.dumps(proof,indent=2)+'\n');print('RUN_COMPLETE',proof['returncode'],proof['stop_reason'],'pad_masks',proof['pad_masks'],'savedata',len(proof['savedata_lines']))
