@@ -5,7 +5,7 @@ def read(n):return json.loads((O/n).read_text())
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 f=read('functional.json');a=read('instruction-audit.json');r=read('range-tests.json');c=read('compilation.json')
 assert f['paired_cases']==184896 and f['interior_cases']==5376 and f['guard_cases']==4032
-assert f['fault_invocations']==105728 and f['oracle_checks']==469488 and f['predicate_wrap_cases']==8640
+assert f['fault_invocations']==91392 and f['oracle_checks']==481968 and f['predicate_wrap_cases']==8640
 assert a['trace_cases']==4608 and len(a['trace_mutants'])==5 and len(a['fault_PC_witnesses'])==9
 assert len(r['results'])==5 and [x['delta'] for x in r['results'] if x['accepted']]==[-32768,32764]
 mis=next(x for x in r['results'] if x['delta']==2);assert mis['linker_accepted'] and not mis['independent_checker_accepted'] and not mis['executed']
@@ -43,6 +43,7 @@ j={'task':'T1881','utc':datetime.datetime.now(datetime.timezone.utc).isoformat()
  'reproduce':['Use source tree from compiled_source_commit; generate.py is deterministic and inputs must match compile receipts.','python3 out/night-20261201/tso-fallthrough-bank/run.py','python3 out/night-20261201/tso-fallthrough-bank/audit.py','python3 out/night-20261201/tso-fallthrough-bank/finalize.py'],
  'future_gate':['Before any corpus rewrite, certify all real incoming direct/indirect/resume/exception entries and original-PC remapping. Unknown entry => leave original diamond.', 'Validate every final branch displacement and decoded target identity after all linker layout changes; do not rely on linker exit0 or assume alignment.', 'Reserve unreachable-by-fallthrough island capacity, preserve metadata/unwind/fault maps, instruction semantics and x7 state. No scratch-clobbering veneer.', 'Hardware-supported ordering/atomicity/fault litmus plus physical profiling required for target correctness/performance claims.'],
  'free_bytes_at_finalize':{p:shutil.disk_usage(p).free for p in ['/mnt/c','/mnt/v','/']},
+ 'fixture_correction':'Earlier source commit2c29903ceee691ece2fb6d7ed4f031d9d7ef5303 used LDAPR X for signed4B load; superseded. Current compiled source uses LDAPR W + SXTW and independently decodes every memory width; last-valid guard accesses must succeed. Earlier counts/ELF receipts are not the current result.',
  'decision':'Isolated bank passes its bounded functional/trace/layout gates. Production eligibility and physical weak ordering remain unproved; no corpus patch authorized by this result.'}
 (O/'verification.json').write_text(json.dumps(j,indent=2)+'\n')
 print(json.dumps({'status':j['status'],'global_pass':j['global_pass'],'cases':f['paired_cases'],'faults':f['fault_invocations'],'trace_cases':a['trace_cases'],'mutants':len(mutants),'elf':c['elf_sha256']}))

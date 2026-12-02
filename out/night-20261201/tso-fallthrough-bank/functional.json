@@ -3,9 +3,9 @@
   "rows": 36,
   "paired_cases": 184896,
   "interior_cases": 5376,
-  "guard_cases": 3456,
-  "fault_invocations": 105728,
-  "oracle_checks": 469488,
+  "guard_cases": 4032,
+  "fault_invocations": 91392,
+  "oracle_checks": 481968,
   "predicate_wrap_cases": 8640,
   "mutant_mismatches": [
     36,
@@ -13,7 +13,7 @@
     0,
     0,
     18432,
-    2856,
+    2648,
     3456,
     2592
   ],

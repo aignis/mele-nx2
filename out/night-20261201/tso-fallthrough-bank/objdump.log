@@ -2666,7 +2666,7 @@ Disassembly of section .text:
   401f30:	8b100387 	add	x7, x28, x16
 
 0000000000401f34 <s4r14_old_ordered>:
-  401f34:	f8bfc0ee 	ldapr	x14, [x7]
+  401f34:	b8bfc0ee 	ldapr	w14, [x7]
 
 0000000000401f38 <s4r14_old_sign>:
   401f38:	93407dce 	sxtw	x14, w14
@@ -2687,7 +2687,7 @@ Disassembly of section .text:
   401f4c:	8b100387 	add	x7, x28, x16
 
 0000000000401f50 <s4r14_new_ordered>:
-  401f50:	f8bfc0ee 	ldapr	x14, [x7]
+  401f50:	b8bfc0ee 	ldapr	w14, [x7]
 
 0000000000401f54 <s4r14_new_sign>:
   401f54:	93407dce 	sxtw	x14, w14
@@ -2708,7 +2708,7 @@ Disassembly of section .text:
   401f68:	8b100387 	add	x7, x28, x16
 
 0000000000401f6c <s4r14_island_ordered>:
-  401f6c:	f8bfc0ee 	ldapr	x14, [x7]
+  401f6c:	b8bfc0ee 	ldapr	w14, [x7]
 
 0000000000401f70 <s4r14_island_sign>:
   401f70:	93407dce 	sxtw	x14, w14
@@ -2729,7 +2729,7 @@ Disassembly of section .text:
   401f84:	8b100387 	add	x7, x28, x16
 
 0000000000401f88 <s4r14_lost_fence_ordered>:
-  401f88:	f8bfc0ee 	ldapr	x14, [x7]
+  401f88:	b8bfc0ee 	ldapr	w14, [x7]
 
 0000000000401f8c <s4r14_lost_fence_sign>:
   401f8c:	93407dce 	sxtw	x14, w14
@@ -2750,7 +2750,7 @@ Disassembly of section .text:
   401fa0:	8b100387 	add	x7, x28, x16
 
 0000000000401fa4 <s4r14_wrong_cond_ordered>:
-  401fa4:	f8bfc0ee 	ldapr	x14, [x7]
+  401fa4:	b8bfc0ee 	ldapr	w14, [x7]
 
 0000000000401fa8 <s4r14_wrong_cond_sign>:
   401fa8:	93407dce 	sxtw	x14, w14
@@ -2771,7 +2771,7 @@ Disassembly of section .text:
   401fbc:	8b100387 	add	x7, x28, x16
 
 0000000000401fc0 <s4r14_lost_sign_ordered>:
-  401fc0:	f8bfc0ee 	ldapr	x14, [x7]
+  401fc0:	b8bfc0ee 	ldapr	w14, [x7]
 
 0000000000401fc4 <s4r14_lost_sign_sign>:
   401fc4:	d503201f 	nop
@@ -2792,7 +2792,7 @@ Disassembly of section .text:
   401fd8:	8b100387 	add	x7, x28, x16
 
 0000000000401fdc <s4r14_lost_route_ordered>:
-  401fdc:	f8bfc0ee 	ldapr	x14, [x7]
+  401fdc:	b8bfc0ee 	ldapr	w14, [x7]
 
 0000000000401fe0 <s4r14_lost_route_sign>:
   401fe0:	93407dce 	sxtw	x14, w14
@@ -2813,7 +2813,7 @@ Disassembly of section .text:
   401ff4:	8b100387 	add	x7, x28, x16
 
 0000000000401ff8 <s4r14_wrong_island_ordered>:
-  401ff8:	f8bfc0ee 	ldapr	x14, [x7]
+  401ff8:	b8bfc0ee 	ldapr	w14, [x7]
 
 0000000000401ffc <s4r14_wrong_island_sign>:
   401ffc:	93407dce 	sxtw	x14, w14
@@ -2843,7 +2843,7 @@ Disassembly of section .text:
   40201c:	8b100387 	add	x7, x28, x16
 
 0000000000402020 <s4r16_old_ordered>:
-  402020:	f8bfc0f0 	ldapr	x16, [x7]
+  402020:	b8bfc0f0 	ldapr	w16, [x7]
 
 0000000000402024 <s4r16_old_sign>:
   402024:	93407e10 	sxtw	x16, w16
@@ -2864,7 +2864,7 @@ Disassembly of section .text:
   402038:	8b100387 	add	x7, x28, x16
 
 000000000040203c <s4r16_new_ordered>:
-  40203c:	f8bfc0f0 	ldapr	x16, [x7]
+  40203c:	b8bfc0f0 	ldapr	w16, [x7]
 
 0000000000402040 <s4r16_new_sign>:
   402040:	93407e10 	sxtw	x16, w16
@@ -2885,7 +2885,7 @@ Disassembly of section .text:
   402054:	8b100387 	add	x7, x28, x16
 
 0000000000402058 <s4r16_island_ordered>:
-  402058:	f8bfc0f0 	ldapr	x16, [x7]
+  402058:	b8bfc0f0 	ldapr	w16, [x7]
 
 000000000040205c <s4r16_island_sign>:
   40205c:	93407e10 	sxtw	x16, w16
@@ -2906,7 +2906,7 @@ Disassembly of section .text:
   402070:	8b100387 	add	x7, x28, x16
 
 0000000000402074 <s4r16_lost_fence_ordered>:
-  402074:	f8bfc0f0 	ldapr	x16, [x7]
+  402074:	b8bfc0f0 	ldapr	w16, [x7]
 
 0000000000402078 <s4r16_lost_fence_sign>:
   402078:	93407e10 	sxtw	x16, w16
@@ -2927,7 +2927,7 @@ Disassembly of section .text:
   40208c:	8b100387 	add	x7, x28, x16
 
 0000000000402090 <s4r16_wrong_cond_ordered>:
-  402090:	f8bfc0f0 	ldapr	x16, [x7]
+  402090:	b8bfc0f0 	ldapr	w16, [x7]
 
 0000000000402094 <s4r16_wrong_cond_sign>:
   402094:	93407e10 	sxtw	x16, w16
@@ -2948,7 +2948,7 @@ Disassembly of section .text:
   4020a8:	8b100387 	add	x7, x28, x16
 
 00000000004020ac <s4r16_lost_sign_ordered>:
-  4020ac:	f8bfc0f0 	ldapr	x16, [x7]
+  4020ac:	b8bfc0f0 	ldapr	w16, [x7]
 
 00000000004020b0 <s4r16_lost_sign_sign>:
   4020b0:	d503201f 	nop
@@ -2969,7 +2969,7 @@ Disassembly of section .text:
   4020c4:	8b100387 	add	x7, x28, x16
 
 00000000004020c8 <s4r16_lost_route_ordered>:
-  4020c8:	f8bfc0f0 	ldapr	x16, [x7]
+  4020c8:	b8bfc0f0 	ldapr	w16, [x7]
 
 00000000004020cc <s4r16_lost_route_sign>:
   4020cc:	93407e10 	sxtw	x16, w16
@@ -2990,7 +2990,7 @@ Disassembly of section .text:
   4020e0:	8b100387 	add	x7, x28, x16
 
 00000000004020e4 <s4r16_wrong_island_ordered>:
-  4020e4:	f8bfc0f0 	ldapr	x16, [x7]
+  4020e4:	b8bfc0f0 	ldapr	w16, [x7]
 
 00000000004020e8 <s4r16_wrong_island_sign>:
   4020e8:	93407e10 	sxtw	x16, w16
@@ -3020,7 +3020,7 @@ Disassembly of section .text:
   402108:	8b100387 	add	x7, x28, x16
 
 000000000040210c <s4r17_old_ordered>:
-  40210c:	f8bfc0f1 	ldapr	x17, [x7]
+  40210c:	b8bfc0f1 	ldapr	w17, [x7]
 
 0000000000402110 <s4r17_old_sign>:
   402110:	93407e31 	sxtw	x17, w17
@@ -3041,7 +3041,7 @@ Disassembly of section .text:
   402124:	8b100387 	add	x7, x28, x16
 
 0000000000402128 <s4r17_new_ordered>:
-  402128:	f8bfc0f1 	ldapr	x17, [x7]
+  402128:	b8bfc0f1 	ldapr	w17, [x7]
 
 000000000040212c <s4r17_new_sign>:
   40212c:	93407e31 	sxtw	x17, w17
@@ -3062,7 +3062,7 @@ Disassembly of section .text:
   402140:	8b100387 	add	x7, x28, x16
 
 0000000000402144 <s4r17_island_ordered>:
-  402144:	f8bfc0f1 	ldapr	x17, [x7]
+  402144:	b8bfc0f1 	ldapr	w17, [x7]
 
 0000000000402148 <s4r17_island_sign>:
   402148:	93407e31 	sxtw	x17, w17
@@ -3083,7 +3083,7 @@ Disassembly of section .text:
   40215c:	8b100387 	add	x7, x28, x16
 
 0000000000402160 <s4r17_lost_fence_ordered>:
-  402160:	f8bfc0f1 	ldapr	x17, [x7]
+  402160:	b8bfc0f1 	ldapr	w17, [x7]
 
 0000000000402164 <s4r17_lost_fence_sign>:
   402164:	93407e31 	sxtw	x17, w17
@@ -3104,7 +3104,7 @@ Disassembly of section .text:
   402178:	8b100387 	add	x7, x28, x16
 
 000000000040217c <s4r17_wrong_cond_ordered>:
-  40217c:	f8bfc0f1 	ldapr	x17, [x7]
+  40217c:	b8bfc0f1 	ldapr	w17, [x7]
 
 0000000000402180 <s4r17_wrong_cond_sign>:
   402180:	93407e31 	sxtw	x17, w17
@@ -3125,7 +3125,7 @@ Disassembly of section .text:
   402194:	8b100387 	add	x7, x28, x16
 
 0000000000402198 <s4r17_lost_sign_ordered>:
-  402198:	f8bfc0f1 	ldapr	x17, [x7]
+  402198:	b8bfc0f1 	ldapr	w17, [x7]
 
 000000000040219c <s4r17_lost_sign_sign>:
   40219c:	d503201f 	nop
@@ -3146,7 +3146,7 @@ Disassembly of section .text:
   4021b0:	8b100387 	add	x7, x28, x16
 
 00000000004021b4 <s4r17_lost_route_ordered>:
-  4021b4:	f8bfc0f1 	ldapr	x17, [x7]
+  4021b4:	b8bfc0f1 	ldapr	w17, [x7]
 
 00000000004021b8 <s4r17_lost_route_sign>:
   4021b8:	93407e31 	sxtw	x17, w17
@@ -3167,7 +3167,7 @@ Disassembly of section .text:
   4021cc:	8b100387 	add	x7, x28, x16
 
 00000000004021d0 <s4r17_wrong_island_ordered>:
-  4021d0:	f8bfc0f1 	ldapr	x17, [x7]
+  4021d0:	b8bfc0f1 	ldapr	w17, [x7]
 
 00000000004021d4 <s4r17_wrong_island_sign>:
   4021d4:	93407e31 	sxtw	x17, w17
@@ -3197,7 +3197,7 @@ Disassembly of section .text:
   4021f4:	8b100387 	add	x7, x28, x16
 
 00000000004021f8 <s4r20_old_ordered>:
-  4021f8:	f8bfc0f4 	ldapr	x20, [x7]
+  4021f8:	b8bfc0f4 	ldapr	w20, [x7]
 
 00000000004021fc <s4r20_old_sign>:
   4021fc:	93407e94 	sxtw	x20, w20
@@ -3218,7 +3218,7 @@ Disassembly of section .text:
   402210:	8b100387 	add	x7, x28, x16
 
 0000000000402214 <s4r20_new_ordered>:
-  402214:	f8bfc0f4 	ldapr	x20, [x7]
+  402214:	b8bfc0f4 	ldapr	w20, [x7]
 
 0000000000402218 <s4r20_new_sign>:
   402218:	93407e94 	sxtw	x20, w20
@@ -3239,7 +3239,7 @@ Disassembly of section .text:
   40222c:	8b100387 	add	x7, x28, x16
 
 0000000000402230 <s4r20_island_ordered>:
-  402230:	f8bfc0f4 	ldapr	x20, [x7]
+  402230:	b8bfc0f4 	ldapr	w20, [x7]
 
 0000000000402234 <s4r20_island_sign>:
   402234:	93407e94 	sxtw	x20, w20
@@ -3260,7 +3260,7 @@ Disassembly of section .text:
   402248:	8b100387 	add	x7, x28, x16
 
 000000000040224c <s4r20_lost_fence_ordered>:
-  40224c:	f8bfc0f4 	ldapr	x20, [x7]
+  40224c:	b8bfc0f4 	ldapr	w20, [x7]
 
 0000000000402250 <s4r20_lost_fence_sign>:
   402250:	93407e94 	sxtw	x20, w20
@@ -3281,7 +3281,7 @@ Disassembly of section .text:
   402264:	8b100387 	add	x7, x28, x16
 
 0000000000402268 <s4r20_wrong_cond_ordered>:
-  402268:	f8bfc0f4 	ldapr	x20, [x7]
+  402268:	b8bfc0f4 	ldapr	w20, [x7]
 
 000000000040226c <s4r20_wrong_cond_sign>:
   40226c:	93407e94 	sxtw	x20, w20
@@ -3302,7 +3302,7 @@ Disassembly of section .text:
   402280:	8b100387 	add	x7, x28, x16
 
 0000000000402284 <s4r20_lost_sign_ordered>:
-  402284:	f8bfc0f4 	ldapr	x20, [x7]
+  402284:	b8bfc0f4 	ldapr	w20, [x7]
 
 0000000000402288 <s4r20_lost_sign_sign>:
   402288:	d503201f 	nop
@@ -3323,7 +3323,7 @@ Disassembly of section .text:
   40229c:	8b100387 	add	x7, x28, x16
 
 00000000004022a0 <s4r20_lost_route_ordered>:
-  4022a0:	f8bfc0f4 	ldapr	x20, [x7]
+  4022a0:	b8bfc0f4 	ldapr	w20, [x7]
 
 00000000004022a4 <s4r20_lost_route_sign>:
   4022a4:	93407e94 	sxtw	x20, w20
@@ -3344,7 +3344,7 @@ Disassembly of section .text:
   4022b8:	8b100387 	add	x7, x28, x16
 
 00000000004022bc <s4r20_wrong_island_ordered>:
-  4022bc:	f8bfc0f4 	ldapr	x20, [x7]
+  4022bc:	b8bfc0f4 	ldapr	w20, [x7]
 
 00000000004022c0 <s4r20_wrong_island_sign>:
   4022c0:	93407e94 	sxtw	x20, w20

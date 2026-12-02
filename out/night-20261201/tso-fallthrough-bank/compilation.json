@@ -1,17 +1,17 @@
 {
   "task": "T1881",
-  "source_commit": "5b4148d35fee2a5544351c060d34ca19d04a2688",
+  "source_commit": "5a86831225cc101d9de18bcd2e21d86b4ea11a2c",
   "inputs": {
-    "bank.c": "f53b31a929c5c16a0f2a9fe3d2e7f1bb07527182c79f390d044793631886f74b",
+    "bank.c": "6845ce324dcc6eff06451993f8c3d90ccc965fb07377e5f2c7a1416ff452a537",
     "tables.h": "b1ad001e25e7d4c2386ae8ef2cb29615efdfc04ab366891cb198e38261e7676f",
     "capture.S": "04779570f52a0cf88812382fb2741ea02c3ce2278a5e5900fbb4aca9f3fa71e8",
-    "original-candidate.S": "0fa94f7d7db0aeaa4d36f1ee0eeff804a32078a3253fee97e92fb3626fd771cb",
+    "original-candidate.S": "a214d2ac0b71bb6b556878276aa699e79526b5a0955717d55cf06a47d4ffc125",
     "slow-islands.S": "b98b22d9a2348510382b6cb993fcab3fdcdfae0f3dfc92c1773a12eaccc2e0fd"
   },
   "receipts": [
     {
       "source": "out/night-20261201/tso-fallthrough-bank/capture.S",
-      "source_commit": "5b4148d35fee2a5544351c060d34ca19d04a2688",
+      "source_commit": "5a86831225cc101d9de18bcd2e21d86b4ea11a2c",
       "source_sha256": "04779570f52a0cf88812382fb2741ea02c3ce2278a5e5900fbb4aca9f3fa71e8",
       "blob_sha256": "04779570f52a0cf88812382fb2741ea02c3ce2278a5e5900fbb4aca9f3fa71e8",
       "headers": {},
@@ -28,17 +28,17 @@
         "-o",
         "/tmp/me1-build/t1881/capture.S.o"
       ],
-      "start_utc": "2026-12-02T06:07:02.924351+00:00",
-      "end_utc": "2026-12-02T06:07:02.965196+00:00",
+      "start_utc": "2026-12-02T06:11:04.155311+00:00",
+      "end_utc": "2026-12-02T06:11:04.199120+00:00",
       "object_sha256": "cc38daaa0a5b646232bfdd42e862b8dd37757ead45389555d49f3555124c13e7",
       "object": "/tmp/me1-build/t1881/capture.S.o",
       "source_unchanged_after": true
     },
     {
       "source": "out/night-20261201/tso-fallthrough-bank/original-candidate.S",
-      "source_commit": "5b4148d35fee2a5544351c060d34ca19d04a2688",
-      "source_sha256": "0fa94f7d7db0aeaa4d36f1ee0eeff804a32078a3253fee97e92fb3626fd771cb",
-      "blob_sha256": "0fa94f7d7db0aeaa4d36f1ee0eeff804a32078a3253fee97e92fb3626fd771cb",
+      "source_commit": "5a86831225cc101d9de18bcd2e21d86b4ea11a2c",
+      "source_sha256": "a214d2ac0b71bb6b556878276aa699e79526b5a0955717d55cf06a47d4ffc125",
+      "blob_sha256": "a214d2ac0b71bb6b556878276aa699e79526b5a0955717d55cf06a47d4ffc125",
       "headers": {},
       "command": [
         "aarch64-linux-gnu-gcc",
@@ -53,15 +53,15 @@
         "-o",
         "/tmp/me1-build/t1881/original-candidate.S.o"
       ],
-      "start_utc": "2026-12-02T06:07:02.965267+00:00",
-      "end_utc": "2026-12-02T06:07:03.013161+00:00",
-      "object_sha256": "5fef64fe0da8b0d64d6ecf91a1afb9d77040e20087d6dcae73354c75a404452f",
+      "start_utc": "2026-12-02T06:11:04.199194+00:00",
+      "end_utc": "2026-12-02T06:11:04.247554+00:00",
+      "object_sha256": "fbb60b330dcc9251025c2888bc12051d87ab85cdaf9d47fcf3e9d56105de87bd",
       "object": "/tmp/me1-build/t1881/original-candidate.S.o",
       "source_unchanged_after": true
     },
     {
       "source": "out/night-20261201/tso-fallthrough-bank/slow-islands.S",
-      "source_commit": "5b4148d35fee2a5544351c060d34ca19d04a2688",
+      "source_commit": "5a86831225cc101d9de18bcd2e21d86b4ea11a2c",
       "source_sha256": "b98b22d9a2348510382b6cb993fcab3fdcdfae0f3dfc92c1773a12eaccc2e0fd",
       "blob_sha256": "b98b22d9a2348510382b6cb993fcab3fdcdfae0f3dfc92c1773a12eaccc2e0fd",
       "headers": {},
@@ -78,17 +78,17 @@
         "-o",
         "/tmp/me1-build/t1881/slow-islands.S.o"
       ],
-      "start_utc": "2026-12-02T06:07:03.013296+00:00",
-      "end_utc": "2026-12-02T06:07:03.055242+00:00",
+      "start_utc": "2026-12-02T06:11:04.247690+00:00",
+      "end_utc": "2026-12-02T06:11:04.290595+00:00",
       "object_sha256": "96f630fb853bba29f7f961487d6784290fa33f4bfa7a1c7d916fafca6333dfd9",
       "object": "/tmp/me1-build/t1881/slow-islands.S.o",
       "source_unchanged_after": true
     },
     {
       "source": "out/night-20261201/tso-fallthrough-bank/bank.c",
-      "source_commit": "5b4148d35fee2a5544351c060d34ca19d04a2688",
-      "source_sha256": "f53b31a929c5c16a0f2a9fe3d2e7f1bb07527182c79f390d044793631886f74b",
-      "blob_sha256": "f53b31a929c5c16a0f2a9fe3d2e7f1bb07527182c79f390d044793631886f74b",
+      "source_commit": "5a86831225cc101d9de18bcd2e21d86b4ea11a2c",
+      "source_sha256": "6845ce324dcc6eff06451993f8c3d90ccc965fb07377e5f2c7a1416ff452a537",
+      "blob_sha256": "6845ce324dcc6eff06451993f8c3d90ccc965fb07377e5f2c7a1416ff452a537",
       "headers": {
         "tables.h": "b1ad001e25e7d4c2386ae8ef2cb29615efdfc04ab366891cb198e38261e7676f"
       },
@@ -105,9 +105,9 @@
         "-o",
         "/tmp/me1-build/t1881/bank.c.o"
       ],
-      "start_utc": "2026-12-02T06:07:03.055344+00:00",
-      "end_utc": "2026-12-02T06:07:03.452426+00:00",
-      "object_sha256": "5e2038bee8e8088ffd33e6fc3f83e797ef579760556e5cc60c48619c93df1001",
+      "start_utc": "2026-12-02T06:11:04.290717+00:00",
+      "end_utc": "2026-12-02T06:11:04.723778+00:00",
+      "object_sha256": "7f37043add551ca02c79171e1d0e36937c822df408ba2d7c39c4fe64f70aca60",
       "object": "/tmp/me1-build/t1881/bank.c.o",
       "source_unchanged_after": true
     }
@@ -125,11 +125,11 @@
   ],
   "linked_objects": {
     "/tmp/me1-build/t1881/capture.S.o": "cc38daaa0a5b646232bfdd42e862b8dd37757ead45389555d49f3555124c13e7",
-    "/tmp/me1-build/t1881/original-candidate.S.o": "5fef64fe0da8b0d64d6ecf91a1afb9d77040e20087d6dcae73354c75a404452f",
+    "/tmp/me1-build/t1881/original-candidate.S.o": "fbb60b330dcc9251025c2888bc12051d87ab85cdaf9d47fcf3e9d56105de87bd",
     "/tmp/me1-build/t1881/slow-islands.S.o": "96f630fb853bba29f7f961487d6784290fa33f4bfa7a1c7d916fafca6333dfd9",
-    "/tmp/me1-build/t1881/bank.c.o": "5e2038bee8e8088ffd33e6fc3f83e797ef579760556e5cc60c48619c93df1001"
+    "/tmp/me1-build/t1881/bank.c.o": "7f37043add551ca02c79171e1d0e36937c822df408ba2d7c39c4fe64f70aca60"
   },
-  "elf_sha256": "b408b4e53b0ee2cbf386eefbf623f95ef19fc56a78de0abcfaefdbdcc6211bb5",
+  "elf_sha256": "595168ce79e2152a47c5430ac583df00612a23e72658bf4e17cc081d41165355",
   "compiler": "aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
   "qemu": "qemu-aarch64 version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.18)\nCopyright (c) 2003-2023 Fabrice Bellard and the QEMU Project developers\n",
   "runs": [

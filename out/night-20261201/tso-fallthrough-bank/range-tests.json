@@ -9,7 +9,7 @@
     "range-32768.ld": "19f41e431cf2cba7a466c7637e4cbf5cd584335317b4ddffe57b0356ecce3b10",
     "range-2.ld": "4a6aae339a59c721d4da263be9e74558db6d1d4954ae9a7cad4b0d642969910b"
   },
-  "source_commit": "5b4148d35fee2a5544351c060d34ca19d04a2688",
+  "source_commit": "5a86831225cc101d9de18bcd2e21d86b4ea11a2c",
   "compile_commands": [
     [
       "aarch64-linux-gnu-gcc",
@@ -45,7 +45,7 @@
       ],
       "rc": 1,
       "diagnostic": "/tmp/me1-build/t1881/range-a.o: in function `branch_site':\n(.text.a+0x4): relocation truncated to fit: R_AARCH64_TSTBR14 against symbol `target' defined in .text.b section in /tmp/me1-build/t1881/range-b.o\n",
-      "source_commit": "5b4148d35fee2a5544351c060d34ca19d04a2688"
+      "source_commit": "5a86831225cc101d9de18bcd2e21d86b4ea11a2c"
     },
     {
       "delta": -32768,
@@ -61,7 +61,7 @@
       ],
       "rc": 0,
       "diagnostic": "",
-      "source_commit": "5b4148d35fee2a5544351c060d34ca19d04a2688",
+      "source_commit": "5a86831225cc101d9de18bcd2e21d86b4ea11a2c",
       "taken_execution_exit": 0,
       "elf_sha256": "199653465aac53cd131dfc3f07f552c147dceab78664706b0888c88e71a5861d"
     },
@@ -79,7 +79,7 @@
       ],
       "rc": 0,
       "diagnostic": "",
-      "source_commit": "5b4148d35fee2a5544351c060d34ca19d04a2688",
+      "source_commit": "5a86831225cc101d9de18bcd2e21d86b4ea11a2c",
       "taken_execution_exit": 0,
       "elf_sha256": "d0de48cfd568eed00e832a0969897f9f2fd01be81c7a0a5360b356fc5f5eb45d"
     },
@@ -97,7 +97,7 @@
       ],
       "rc": 1,
       "diagnostic": "/tmp/me1-build/t1881/range-a.o: in function `branch_site':\n(.text.a+0x4): relocation truncated to fit: R_AARCH64_TSTBR14 against symbol `target' defined in .text.b section in /tmp/me1-build/t1881/range-b.o\n",
-      "source_commit": "5b4148d35fee2a5544351c060d34ca19d04a2688"
+      "source_commit": "5a86831225cc101d9de18bcd2e21d86b4ea11a2c"
     },
     {
       "delta": 2,
@@ -112,7 +112,7 @@
       ],
       "rc": 0,
       "diagnostic": "",
-      "source_commit": "5b4148d35fee2a5544351c060d34ca19d04a2688",
+      "source_commit": "5a86831225cc101d9de18bcd2e21d86b4ea11a2c",
       "linker_accepted": true,
       "independent_checker_accepted": false,
       "intended_target": 131078,

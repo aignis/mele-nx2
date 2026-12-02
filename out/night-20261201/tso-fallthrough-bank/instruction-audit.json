@@ -2,6 +2,7 @@
   "status": "PASS_BOUNDED_ACTUAL_INSTRUCTION_TRACE",
   "trace_cases": 4608,
   "preserved_primitive_words": true,
+  "independent_all_form_memory_width_decode": true,
   "fast_extra_B": 0,
   "frozen_samples": [
     {

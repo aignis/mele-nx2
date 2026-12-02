@@ -1,6 +1,6 @@
 {
   "task": "T1881",
-  "utc": "2026-12-02T06:09:28.135098+00:00",
+  "utc": "2026-12-02T06:11:31.767615+00:00",
   "status": "PASS_ISOLATED_AARCH64_BANK_BOUNDED",
   "global_pass": false,
   "scope": "Linux/AArch64 synthetic bank only; no corpus/runtime/driver/clock changes, Switch objects, NRO, FTP or FPS claims. 64910 PF/AF barriers untouched because no corpus edited; x4/x5 ABI canaries separately checked.",
@@ -12,7 +12,7 @@
     "out/night-20261201/packed-cache-asm/state.S": "a3deff2c259f9a6a4c9d8d97ad978de50398d7db6194ecac83d497cee73d4b5b"
   },
   "source_identity": {
-    "compiled_source_commit": "5b4148d35fee2a5544351c060d34ca19d04a2688",
+    "compiled_source_commit": "5a86831225cc101d9de18bcd2e21d86b4ea11a2c",
     "source_blob_matches": true,
     "compiled_sources_unchanged_after": true,
     "compilation_receipt": "compilation.json",
@@ -171,9 +171,11 @@
     "functional_paired_cases": 184896,
     "functional_invocations_per_pair": 3,
     "interior_mapped_cases": 5376,
-    "guard_cases": 3456,
-    "total_real_fault_invocations_including_mutants": 105728,
-    "independent_oracle_checks": 469488,
+    "guard_cases": 4032,
+    "last_valid_access_before_guard_checked": true,
+    "independent_all_form_memory_width_decode": true,
+    "total_real_fault_invocations_including_mutants": 91392,
+    "independent_oracle_checks": 481968,
     "predicate_wrap_cases": 8640,
     "actual_instruction_trace_cases": 4608
   },
@@ -887,7 +889,7 @@
     },
     {
       "mutation": "missing signed extension",
-      "functional_mismatches": 2856,
+      "functional_mismatches": 2648,
       "detected_by": "functional signed values and linked operation trace"
     },
     {
@@ -926,7 +928,7 @@
         ],
         "rc": 0,
         "diagnostic": "",
-        "source_commit": "5b4148d35fee2a5544351c060d34ca19d04a2688",
+        "source_commit": "5a86831225cc101d9de18bcd2e21d86b4ea11a2c",
         "linker_accepted": true,
         "independent_checker_accepted": false,
         "intended_target": 131078,
@@ -938,7 +940,7 @@
   ],
   "artifact": {
     "path": "out/night-20261201/tso-fallthrough-bank/bank-aarch64-linux.elf",
-    "sha256": "b408b4e53b0ee2cbf386eefbf623f95ef19fc56a78de0abcfaefdbdcc6211bb5",
+    "sha256": "595168ce79e2152a47c5430ac583df00612a23e72658bf4e17cc081d41165355",
     "tracked_in_git": false
   },
   "reproduce": [
@@ -954,9 +956,10 @@
     "Hardware-supported ordering/atomicity/fault litmus plus physical profiling required for target correctness/performance claims."
   ],
   "free_bytes_at_finalize": {
-    "/mnt/c": 286636797952,
-    "/mnt/v": 323356983296,
-    "/": 804735549440
+    "/mnt/c": 286643965952,
+    "/mnt/v": 323355148288,
+    "/": 804735377408
   },
+  "fixture_correction": "Earlier source commit2c29903ceee691ece2fb6d7ed4f031d9d7ef5303 used LDAPR X for signed4B load; superseded. Current compiled source uses LDAPR W + SXTW and independently decodes every memory width; last-valid guard accesses must succeed. Earlier counts/ELF receipts are not the current result.",
   "decision": "Isolated bank passes its bounded functional/trace/layout gates. Production eligibility and physical weak ordering remain unproved; no corpus patch authorized by this result."
 }
