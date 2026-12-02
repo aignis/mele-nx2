@@ -1,0 +1,20 @@
+
+/mnt/v/masseffect/me1-sw2/out/133-savedata-names-prepared/133-savedata-names-ME1-nx2.elf:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+00000000006899c0 <L_tso_ok_2081>:
+  6899c4:      	ldaprh	w21, [x7]
+
+00000000006899c8 <L_tso_done_2081>:
+  6899c8:      	mov	x16, x23
+  6899cc:      	add	x16, x16, x25, lsl #3
+  6899d0:      	add	x16, x16, #0x5
+  6899d4:      	ldrb	w16, [x28, x16]
+  6899d8:      	dmb	ishld
+  6899dc:      	mov	v0.b[8], w16
+  6899e0:      	uxtb	w1, w21
+  6899e4:      	ubfx	w2, w21, #8, #8
+  6899e8:      	mov	w0, w15
+  6899ec:      	lsr	w0, w0, w1
+  6899f0:      	cmp	w1, #0x20

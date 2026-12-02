@@ -1,0 +1,16 @@
+[
+  {
+    "first_va": "0x3b05a30",
+    "second_va": "0x3b05a3c",
+    "first_category": "standalone_or_other",
+    "second_category": "outside_other_bucket",
+    "object": "code_194.o",
+    "function": "_fn_0xa43a90",
+    "option": "ish",
+    "intervening_words": [
+      "0xaa1903f0",
+      "0xd101e210"
+    ],
+    "status": "LOCAL_PATTERN_ONLY_CFG_ENTRY_PROOF_REQUIRED"
+  }
+]

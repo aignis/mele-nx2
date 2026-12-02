@@ -1,0 +1,18 @@
+
+/mnt/v/masseffect/me1-sw2/out/133-savedata-names-prepared/133-savedata-names-ME1-nx2.elf:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+0000000003b05a18 <L_tso_done_2500>:
+ 3b05a1c:      	sub	x26, x26, #0x8
+ 3b05a20:      	mov	x16, #0x4f90            // =20368
+ 3b05a24:      	movk	x16, #0xa4, lsl #16
+ 3b05a28:      	str	x16, [x28, x26]
+ 3b05a2c:      	bl	0x78a89c <_fn_0x13d030>
+ 3b05a30:      	dmb	ish
+ 3b05a34:      	mov	x16, x25
+ 3b05a38:      	sub	x16, x16, #0x78
+ 3b05a3c:      	dmb	ish
+ 3b05a40:      	str	x14, [x28, x16]
+ 3b05a44:      	mov	x16, x12
+ 3b05a48:      	sub	x16, x16, #0x8

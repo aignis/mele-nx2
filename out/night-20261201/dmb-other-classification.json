@@ -1,0 +1,2011 @@
+{
+  "task": "T1877",
+  "utc": "2026-12-02T05:36:51.575970+00:00",
+  "status": "CLASSIFIED_LOCAL_PATTERNS_ONLY",
+  "global_pass": false,
+  "mode": "Reuse prior category predicates and ELF/map indexes; direct byte search, no full instruction listing; targeted disassembly only",
+  "inputs": {
+    "out/133-savedata-names-prepared/133-savedata-names-ME1-nx2.elf": "3105188b5f63864de1a4ab35ffe84c190edc41bee8173031e21a6492e17404a6",
+    "out/133-savedata-names-prepared/133-savedata-names-ME1.map": "251f6052a6c3f3c8fa06a80de5840e9fc206b0e2ddc2be06ee0f6f57c5c8640b",
+    "out/133-memory-order-inventory/report.json": "684f97706944cebcfbdfa45faf35951f5f75abb4f8cb67c10315c7f9e776073e",
+    "out/barriers133/compose-stack.json": "2eed425cab0b601a31abac3735e25d591e2d87f25e09e83ac4ad4513222349de",
+    "out/barriers133/context-exclusivity/analyze_barriers133.py": "9b33b72c61e334912ddb64f1c715132590e809cdf7013889b6f8eebfd47df238"
+  },
+  "counts": {
+    "elf_dmb": 2069122,
+    "non_corpus": 49,
+    "corpus": 2069073,
+    "tso_diamond": 1474760,
+    "stack_selected_historical_not_privacy_proof": 374824,
+    "rbp_unproven": 25735,
+    "stack_variable": 2525,
+    "context_PF_AF_retained": 64910,
+    "other": 126319,
+    "other_categories": {
+      "imm_or_rip_base": 47,
+      "access_unrecognized_base": 20147,
+      "standalone_or_other": 106119,
+      "other_gpr_base": 6
+    },
+    "other_by_option": {
+      "imm_or_rip_base": {
+        "ish": 47
+      },
+      "access_unrecognized_base": {
+        "ish": 8536,
+        "ishld": 11611
+      },
+      "standalone_or_other": {
+        "ish": 49607,
+        "ishld": 56467,
+        "ishst": 45
+      },
+      "other_gpr_base": {
+        "ishld": 6
+      }
+    }
+  },
+  "reconciliation": {
+    "corpus_sum": 2069073,
+    "other_sum": 126319,
+    "exact_match_existing_inventory": true
+  },
+  "per_object": {
+    "code_000.o": {
+      "imm_or_rip_base": 1,
+      "access_unrecognized_base": 41,
+      "standalone_or_other": 28
+    },
+    "code_001.o": {
+      "standalone_or_other": 34,
+      "access_unrecognized_base": 185
+    },
+    "code_002.o": {
+      "access_unrecognized_base": 2,
+      "standalone_or_other": 55,
+      "imm_or_rip_base": 29
+    },
+    "code_003.o": {
+      "standalone_or_other": 157,
+      "access_unrecognized_base": 438
+    },
+    "code_004.o": {
+      "access_unrecognized_base": 190,
+      "standalone_or_other": 65,
+      "imm_or_rip_base": 3
+    },
+    "code_005.o": {
+      "access_unrecognized_base": 7,
+      "standalone_or_other": 34
+    },
+    "code_006.o": {
+      "standalone_or_other": 32,
+      "access_unrecognized_base": 14
+    },
+    "code_007.o": {
+      "access_unrecognized_base": 195,
+      "standalone_or_other": 130
+    },
+    "code_008.o": {
+      "access_unrecognized_base": 317,
+      "standalone_or_other": 100
+    },
+    "code_009.o": {
+      "standalone_or_other": 164,
+      "access_unrecognized_base": 160
+    },
+    "code_010.o": {
+      "standalone_or_other": 35,
+      "access_unrecognized_base": 489
+    },
+    "code_011.o": {
+      "standalone_or_other": 47,
+      "access_unrecognized_base": 68
+    },
+    "code_012.o": {
+      "standalone_or_other": 142,
+      "access_unrecognized_base": 83
+    },
+    "code_013.o": {
+      "access_unrecognized_base": 37,
+      "standalone_or_other": 181
+    },
+    "code_014.o": {
+      "access_unrecognized_base": 207,
+      "standalone_or_other": 6
+    },
+    "code_015.o": {
+      "standalone_or_other": 8,
+      "access_unrecognized_base": 74
+    },
+    "code_016.o": {
+      "access_unrecognized_base": 263
+    },
+    "code_017.o": {
+      "standalone_or_other": 25,
+      "access_unrecognized_base": 140,
+      "imm_or_rip_base": 2
+    },
+    "code_018.o": {
+      "access_unrecognized_base": 159,
+      "standalone_or_other": 32,
+      "other_gpr_base": 5
+    },
+    "code_019.o": {
+      "standalone_or_other": 57,
+      "access_unrecognized_base": 238,
+      "imm_or_rip_base": 3
+    },
+    "code_020.o": {
+      "access_unrecognized_base": 155,
+      "standalone_or_other": 397
+    },
+    "code_021.o": {
+      "access_unrecognized_base": 737,
+      "standalone_or_other": 191
+    },
+    "code_022.o": {
+      "standalone_or_other": 103,
+      "access_unrecognized_base": 201,
+      "imm_or_rip_base": 1
+    },
+    "code_023.o": {
+      "standalone_or_other": 585,
+      "access_unrecognized_base": 421
+    },
+    "code_024.o": {
+      "standalone_or_other": 1333,
+      "access_unrecognized_base": 35
+    },
+    "code_025.o": {
+      "access_unrecognized_base": 82,
+      "standalone_or_other": 52
+    },
+    "code_026.o": {
+      "standalone_or_other": 75
+    },
+    "code_027.o": {
+      "standalone_or_other": 81
+    },
+    "code_028.o": {
+      "standalone_or_other": 79,
+      "access_unrecognized_base": 577
+    },
+    "code_029.o": {
+      "standalone_or_other": 260
+    },
+    "code_030.o": {
+      "standalone_or_other": 570
+    },
+    "code_031.o": {
+      "standalone_or_other": 331
+    },
+    "code_032.o": {
+      "standalone_or_other": 28
+    },
+    "code_034.o": {
+      "standalone_or_other": 146,
+      "access_unrecognized_base": 1
+    },
+    "code_035.o": {
+      "standalone_or_other": 15
+    },
+    "code_036.o": {
+      "standalone_or_other": 8
+    },
+    "code_037.o": {
+      "standalone_or_other": 99
+    },
+    "code_038.o": {
+      "standalone_or_other": 8
+    },
+    "code_039.o": {
+      "standalone_or_other": 354
+    },
+    "code_040.o": {
+      "standalone_or_other": 1155
+    },
+    "code_041.o": {
+      "standalone_or_other": 2034
+    },
+    "code_042.o": {
+      "standalone_or_other": 845
+    },
+    "code_043.o": {
+      "standalone_or_other": 44
+    },
+    "code_044.o": {
+      "standalone_or_other": 4
+    },
+    "code_045.o": {
+      "standalone_or_other": 24
+    },
+    "code_046.o": {
+      "standalone_or_other": 69
+    },
+    "code_047.o": {
+      "standalone_or_other": 285
+    },
+    "code_048.o": {
+      "standalone_or_other": 146
+    },
+    "code_049.o": {
+      "standalone_or_other": 1278
+    },
+    "code_050.o": {
+      "standalone_or_other": 2318
+    },
+    "code_051.o": {
+      "standalone_or_other": 522
+    },
+    "code_052.o": {
+      "standalone_or_other": 62
+    },
+    "code_053.o": {
+      "standalone_or_other": 382
+    },
+    "code_054.o": {
+      "standalone_or_other": 27
+    },
+    "code_055.o": {
+      "standalone_or_other": 221
+    },
+    "code_056.o": {
+      "standalone_or_other": 108
+    },
+    "code_057.o": {
+      "standalone_or_other": 115
+    },
+    "code_058.o": {
+      "standalone_or_other": 63
+    },
+    "code_059.o": {
+      "standalone_or_other": 53
+    },
+    "code_060.o": {
+      "standalone_or_other": 108
+    },
+    "code_061.o": {
+      "standalone_or_other": 140
+    },
+    "code_062.o": {
+      "standalone_or_other": 2018
+    },
+    "code_063.o": {
+      "standalone_or_other": 1430
+    },
+    "code_064.o": {
+      "standalone_or_other": 118
+    },
+    "code_065.o": {
+      "standalone_or_other": 164
+    },
+    "code_066.o": {
+      "standalone_or_other": 371
+    },
+    "code_067.o": {
+      "standalone_or_other": 1041
+    },
+    "code_068.o": {
+      "standalone_or_other": 772
+    },
+    "code_069.o": {
+      "standalone_or_other": 51,
+      "access_unrecognized_base": 47
+    },
+    "code_071.o": {
+      "standalone_or_other": 503
+    },
+    "code_072.o": {
+      "standalone_or_other": 366
+    },
+    "code_073.o": {
+      "standalone_or_other": 257
+    },
+    "code_074.o": {
+      "standalone_or_other": 887
+    },
+    "code_075.o": {
+      "standalone_or_other": 201
+    },
+    "code_077.o": {
+      "standalone_or_other": 157
+    },
+    "code_078.o": {
+      "standalone_or_other": 1137
+    },
+    "code_081.o": {
+      "standalone_or_other": 113
+    },
+    "code_082.o": {
+      "standalone_or_other": 79
+    },
+    "code_083.o": {
+      "standalone_or_other": 98
+    },
+    "code_084.o": {
+      "standalone_or_other": 130
+    },
+    "code_085.o": {
+      "standalone_or_other": 108
+    },
+    "code_086.o": {
+      "standalone_or_other": 88
+    },
+    "code_087.o": {
+      "standalone_or_other": 59,
+      "access_unrecognized_base": 131
+    },
+    "code_088.o": {
+      "access_unrecognized_base": 5,
+      "standalone_or_other": 13
+    },
+    "code_089.o": {
+      "standalone_or_other": 189,
+      "access_unrecognized_base": 10
+    },
+    "code_090.o": {
+      "standalone_or_other": 58,
+      "access_unrecognized_base": 13
+    },
+    "code_091.o": {
+      "standalone_or_other": 78,
+      "access_unrecognized_base": 15
+    },
+    "code_092.o": {
+      "standalone_or_other": 71,
+      "access_unrecognized_base": 194
+    },
+    "code_093.o": {
+      "standalone_or_other": 146,
+      "access_unrecognized_base": 125
+    },
+    "code_094.o": {
+      "standalone_or_other": 347,
+      "access_unrecognized_base": 29
+    },
+    "code_095.o": {
+      "standalone_or_other": 183,
+      "access_unrecognized_base": 101
+    },
+    "code_096.o": {
+      "standalone_or_other": 237,
+      "access_unrecognized_base": 1
+    },
+    "code_097.o": {
+      "standalone_or_other": 119,
+      "access_unrecognized_base": 12
+    },
+    "code_098.o": {
+      "standalone_or_other": 135,
+      "access_unrecognized_base": 5
+    },
+    "code_099.o": {
+      "standalone_or_other": 26
+    },
+    "code_100.o": {
+      "standalone_or_other": 195,
+      "access_unrecognized_base": 2
+    },
+    "code_101.o": {
+      "standalone_or_other": 167,
+      "access_unrecognized_base": 21
+    },
+    "code_102.o": {
+      "standalone_or_other": 137,
+      "access_unrecognized_base": 4
+    },
+    "code_103.o": {
+      "access_unrecognized_base": 8,
+      "standalone_or_other": 8
+    },
+    "code_104.o": {
+      "standalone_or_other": 682,
+      "access_unrecognized_base": 5
+    },
+    "code_105.o": {
+      "standalone_or_other": 237,
+      "access_unrecognized_base": 6
+    },
+    "code_106.o": {
+      "standalone_or_other": 117,
+      "access_unrecognized_base": 4
+    },
+    "code_107.o": {
+      "standalone_or_other": 88,
+      "access_unrecognized_base": 2
+    },
+    "code_108.o": {
+      "standalone_or_other": 58,
+      "access_unrecognized_base": 19
+    },
+    "code_109.o": {
+      "standalone_or_other": 330,
+      "access_unrecognized_base": 17
+    },
+    "code_110.o": {
+      "standalone_or_other": 182,
+      "imm_or_rip_base": 1,
+      "access_unrecognized_base": 11
+    },
+    "code_111.o": {
+      "standalone_or_other": 248,
+      "access_unrecognized_base": 17
+    },
+    "code_112.o": {
+      "standalone_or_other": 68
+    },
+    "code_113.o": {
+      "standalone_or_other": 96,
+      "access_unrecognized_base": 1
+    },
+    "code_114.o": {
+      "standalone_or_other": 42,
+      "access_unrecognized_base": 1
+    },
+    "code_115.o": {
+      "standalone_or_other": 319,
+      "access_unrecognized_base": 5
+    },
+    "code_116.o": {
+      "standalone_or_other": 90,
+      "access_unrecognized_base": 5
+    },
+    "code_117.o": {
+      "standalone_or_other": 34
+    },
+    "code_118.o": {
+      "standalone_or_other": 103,
+      "access_unrecognized_base": 2
+    },
+    "code_119.o": {
+      "standalone_or_other": 99,
+      "access_unrecognized_base": 52
+    },
+    "code_121.o": {
+      "standalone_or_other": 10
+    },
+    "code_123.o": {
+      "access_unrecognized_base": 553,
+      "standalone_or_other": 10
+    },
+    "code_124.o": {
+      "standalone_or_other": 30,
+      "imm_or_rip_base": 3,
+      "access_unrecognized_base": 11
+    },
+    "code_125.o": {
+      "access_unrecognized_base": 45,
+      "standalone_or_other": 90,
+      "imm_or_rip_base": 1
+    },
+    "code_126.o": {
+      "standalone_or_other": 63,
+      "access_unrecognized_base": 57,
+      "imm_or_rip_base": 2
+    },
+    "code_127.o": {
+      "standalone_or_other": 483,
+      "access_unrecognized_base": 528
+    },
+    "code_128.o": {
+      "access_unrecognized_base": 11,
+      "standalone_or_other": 1008
+    },
+    "code_129.o": {
+      "standalone_or_other": 91,
+      "access_unrecognized_base": 7
+    },
+    "code_130.o": {
+      "standalone_or_other": 202,
+      "access_unrecognized_base": 1
+    },
+    "code_131.o": {
+      "standalone_or_other": 69,
+      "access_unrecognized_base": 27
+    },
+    "code_132.o": {
+      "access_unrecognized_base": 18,
+      "standalone_or_other": 179
+    },
+    "code_133.o": {
+      "access_unrecognized_base": 92,
+      "standalone_or_other": 57
+    },
+    "code_134.o": {
+      "standalone_or_other": 716,
+      "access_unrecognized_base": 27
+    },
+    "code_135.o": {
+      "access_unrecognized_base": 169,
+      "standalone_or_other": 392
+    },
+    "code_136.o": {
+      "standalone_or_other": 161,
+      "access_unrecognized_base": 71
+    },
+    "code_137.o": {
+      "standalone_or_other": 60,
+      "access_unrecognized_base": 7
+    },
+    "code_138.o": {
+      "standalone_or_other": 50,
+      "access_unrecognized_base": 212
+    },
+    "code_139.o": {
+      "standalone_or_other": 28,
+      "access_unrecognized_base": 1
+    },
+    "code_140.o": {
+      "standalone_or_other": 92,
+      "access_unrecognized_base": 1
+    },
+    "code_141.o": {
+      "standalone_or_other": 54,
+      "access_unrecognized_base": 3
+    },
+    "code_142.o": {
+      "standalone_or_other": 39
+    },
+    "code_143.o": {
+      "standalone_or_other": 491
+    },
+    "code_144.o": {
+      "standalone_or_other": 79,
+      "access_unrecognized_base": 33
+    },
+    "code_145.o": {
+      "standalone_or_other": 138,
+      "access_unrecognized_base": 2
+    },
+    "code_146.o": {
+      "standalone_or_other": 128,
+      "access_unrecognized_base": 13
+    },
+    "code_147.o": {
+      "standalone_or_other": 81,
+      "access_unrecognized_base": 18
+    },
+    "code_148.o": {
+      "standalone_or_other": 97,
+      "access_unrecognized_base": 125
+    },
+    "code_149.o": {
+      "standalone_or_other": 70,
+      "access_unrecognized_base": 4
+    },
+    "code_150.o": {
+      "standalone_or_other": 74,
+      "access_unrecognized_base": 8
+    },
+    "code_151.o": {
+      "standalone_or_other": 42,
+      "access_unrecognized_base": 2
+    },
+    "code_152.o": {
+      "standalone_or_other": 54,
+      "access_unrecognized_base": 3
+    },
+    "code_153.o": {
+      "standalone_or_other": 102
+    },
+    "code_154.o": {
+      "standalone_or_other": 556,
+      "access_unrecognized_base": 1
+    },
+    "code_155.o": {
+      "standalone_or_other": 125,
+      "access_unrecognized_base": 113
+    },
+    "code_156.o": {
+      "access_unrecognized_base": 188,
+      "standalone_or_other": 387
+    },
+    "code_157.o": {
+      "standalone_or_other": 104,
+      "access_unrecognized_base": 106
+    },
+    "code_158.o": {
+      "standalone_or_other": 5
+    },
+    "code_159.o": {
+      "standalone_or_other": 45,
+      "access_unrecognized_base": 18
+    },
+    "code_160.o": {
+      "standalone_or_other": 84,
+      "access_unrecognized_base": 54
+    },
+    "code_161.o": {
+      "standalone_or_other": 226,
+      "access_unrecognized_base": 122
+    },
+    "code_162.o": {
+      "standalone_or_other": 264,
+      "access_unrecognized_base": 12
+    },
+    "code_163.o": {
+      "standalone_or_other": 139,
+      "access_unrecognized_base": 18
+    },
+    "code_164.o": {
+      "standalone_or_other": 13
+    },
+    "code_165.o": {
+      "standalone_or_other": 6
+    },
+    "code_166.o": {
+      "standalone_or_other": 88,
+      "access_unrecognized_base": 2
+    },
+    "code_167.o": {
+      "standalone_or_other": 133,
+      "access_unrecognized_base": 21
+    },
+    "code_168.o": {
+      "standalone_or_other": 66
+    },
+    "code_169.o": {
+      "standalone_or_other": 187,
+      "access_unrecognized_base": 6
+    },
+    "code_170.o": {
+      "standalone_or_other": 276,
+      "access_unrecognized_base": 17
+    },
+    "code_171.o": {
+      "standalone_or_other": 95,
+      "access_unrecognized_base": 121
+    },
+    "code_172.o": {
+      "standalone_or_other": 29,
+      "access_unrecognized_base": 12
+    },
+    "code_173.o": {
+      "standalone_or_other": 107,
+      "access_unrecognized_base": 7
+    },
+    "code_174.o": {
+      "standalone_or_other": 715,
+      "access_unrecognized_base": 3
+    },
+    "code_175.o": {
+      "access_unrecognized_base": 32,
+      "standalone_or_other": 65
+    },
+    "code_176.o": {
+      "standalone_or_other": 81,
+      "access_unrecognized_base": 104
+    },
+    "code_177.o": {
+      "standalone_or_other": 47,
+      "access_unrecognized_base": 19
+    },
+    "code_178.o": {
+      "standalone_or_other": 56,
+      "access_unrecognized_base": 95
+    },
+    "code_179.o": {
+      "standalone_or_other": 228,
+      "access_unrecognized_base": 1
+    },
+    "code_180.o": {
+      "standalone_or_other": 364,
+      "access_unrecognized_base": 163
+    },
+    "code_181.o": {
+      "standalone_or_other": 269,
+      "access_unrecognized_base": 135
+    },
+    "code_184.o": {
+      "standalone_or_other": 27,
+      "access_unrecognized_base": 10
+    },
+    "code_186.o": {
+      "standalone_or_other": 12,
+      "access_unrecognized_base": 14
+    },
+    "code_188.o": {
+      "standalone_or_other": 214
+    },
+    "code_189.o": {
+      "standalone_or_other": 146,
+      "access_unrecognized_base": 71
+    },
+    "code_190.o": {
+      "standalone_or_other": 448,
+      "access_unrecognized_base": 3
+    },
+    "code_191.o": {
+      "standalone_or_other": 581,
+      "access_unrecognized_base": 3
+    },
+    "code_192.o": {
+      "standalone_or_other": 95,
+      "access_unrecognized_base": 2
+    },
+    "code_193.o": {
+      "standalone_or_other": 148
+    },
+    "code_194.o": {
+      "standalone_or_other": 193,
+      "access_unrecognized_base": 91
+    },
+    "code_195.o": {
+      "access_unrecognized_base": 142,
+      "standalone_or_other": 363
+    },
+    "code_196.o": {
+      "standalone_or_other": 127
+    },
+    "code_197.o": {
+      "standalone_or_other": 85,
+      "access_unrecognized_base": 172
+    },
+    "code_198.o": {
+      "standalone_or_other": 146,
+      "access_unrecognized_base": 2
+    },
+    "code_199.o": {
+      "standalone_or_other": 60,
+      "access_unrecognized_base": 3
+    },
+    "code_200.o": {
+      "standalone_or_other": 210
+    },
+    "code_201.o": {
+      "standalone_or_other": 749,
+      "access_unrecognized_base": 3
+    },
+    "code_202.o": {
+      "standalone_or_other": 433,
+      "access_unrecognized_base": 1
+    },
+    "code_203.o": {
+      "standalone_or_other": 81,
+      "access_unrecognized_base": 6
+    },
+    "code_204.o": {
+      "standalone_or_other": 309,
+      "access_unrecognized_base": 2
+    },
+    "code_205.o": {
+      "standalone_or_other": 214
+    },
+    "code_206.o": {
+      "standalone_or_other": 223,
+      "access_unrecognized_base": 5
+    },
+    "code_207.o": {
+      "standalone_or_other": 158
+    },
+    "code_208.o": {
+      "standalone_or_other": 118,
+      "access_unrecognized_base": 1
+    },
+    "code_209.o": {
+      "standalone_or_other": 51
+    },
+    "code_210.o": {
+      "standalone_or_other": 12,
+      "access_unrecognized_base": 1
+    },
+    "code_211.o": {
+      "standalone_or_other": 18,
+      "access_unrecognized_base": 8
+    },
+    "code_213.o": {
+      "standalone_or_other": 3489
+    },
+    "code_214.o": {
+      "standalone_or_other": 35,
+      "access_unrecognized_base": 3
+    },
+    "code_215.o": {
+      "standalone_or_other": 12,
+      "access_unrecognized_base": 127
+    },
+    "code_216.o": {
+      "standalone_or_other": 83,
+      "access_unrecognized_base": 1
+    },
+    "code_217.o": {
+      "standalone_or_other": 112,
+      "access_unrecognized_base": 36
+    },
+    "code_218.o": {
+      "standalone_or_other": 316,
+      "access_unrecognized_base": 1
+    },
+    "code_219.o": {
+      "standalone_or_other": 511,
+      "access_unrecognized_base": 1
+    },
+    "code_220.o": {
+      "standalone_or_other": 135,
+      "access_unrecognized_base": 6
+    },
+    "code_221.o": {
+      "standalone_or_other": 121
+    },
+    "code_222.o": {
+      "standalone_or_other": 249,
+      "access_unrecognized_base": 25
+    },
+    "code_223.o": {
+      "standalone_or_other": 129
+    },
+    "code_224.o": {
+      "standalone_or_other": 38,
+      "access_unrecognized_base": 9
+    },
+    "code_225.o": {
+      "access_unrecognized_base": 58,
+      "standalone_or_other": 15
+    },
+    "code_226.o": {
+      "standalone_or_other": 225,
+      "access_unrecognized_base": 27
+    },
+    "code_227.o": {
+      "standalone_or_other": 430,
+      "access_unrecognized_base": 2
+    },
+    "code_228.o": {
+      "standalone_or_other": 173,
+      "access_unrecognized_base": 1
+    },
+    "code_229.o": {
+      "standalone_or_other": 292
+    },
+    "code_230.o": {
+      "standalone_or_other": 136
+    },
+    "code_231.o": {
+      "standalone_or_other": 156,
+      "access_unrecognized_base": 1
+    },
+    "code_232.o": {
+      "standalone_or_other": 330,
+      "access_unrecognized_base": 13
+    },
+    "code_233.o": {
+      "standalone_or_other": 184,
+      "access_unrecognized_base": 9
+    },
+    "code_234.o": {
+      "standalone_or_other": 274,
+      "access_unrecognized_base": 11
+    },
+    "code_235.o": {
+      "standalone_or_other": 602,
+      "access_unrecognized_base": 9
+    },
+    "code_236.o": {
+      "standalone_or_other": 982,
+      "access_unrecognized_base": 12
+    },
+    "code_237.o": {
+      "standalone_or_other": 263,
+      "access_unrecognized_base": 7
+    },
+    "code_238.o": {
+      "standalone_or_other": 252
+    },
+    "code_239.o": {
+      "standalone_or_other": 265
+    },
+    "code_240.o": {
+      "standalone_or_other": 61,
+      "access_unrecognized_base": 3
+    },
+    "code_241.o": {
+      "standalone_or_other": 416,
+      "access_unrecognized_base": 184
+    },
+    "code_242.o": {
+      "standalone_or_other": 42,
+      "access_unrecognized_base": 54
+    },
+    "code_243.o": {
+      "standalone_or_other": 437,
+      "imm_or_rip_base": 1,
+      "access_unrecognized_base": 21
+    },
+    "code_244.o": {
+      "standalone_or_other": 163,
+      "access_unrecognized_base": 12
+    },
+    "code_245.o": {
+      "standalone_or_other": 213,
+      "access_unrecognized_base": 2
+    },
+    "code_246.o": {
+      "standalone_or_other": 86
+    },
+    "code_247.o": {
+      "standalone_or_other": 199
+    },
+    "code_248.o": {
+      "standalone_or_other": 69
+    },
+    "code_249.o": {
+      "standalone_or_other": 153,
+      "access_unrecognized_base": 1
+    },
+    "code_250.o": {
+      "standalone_or_other": 92
+    },
+    "code_251.o": {
+      "standalone_or_other": 6
+    },
+    "code_252.o": {
+      "standalone_or_other": 116
+    },
+    "code_253.o": {
+      "standalone_or_other": 1646,
+      "access_unrecognized_base": 6
+    },
+    "code_254.o": {
+      "standalone_or_other": 313
+    },
+    "code_255.o": {
+      "standalone_or_other": 232,
+      "access_unrecognized_base": 6
+    },
+    "code_256.o": {
+      "access_unrecognized_base": 25,
+      "standalone_or_other": 180
+    },
+    "code_257.o": {
+      "access_unrecognized_base": 19,
+      "standalone_or_other": 476
+    },
+    "code_258.o": {
+      "standalone_or_other": 750,
+      "access_unrecognized_base": 10
+    },
+    "code_259.o": {
+      "standalone_or_other": 105,
+      "access_unrecognized_base": 3
+    },
+    "code_260.o": {
+      "standalone_or_other": 214,
+      "access_unrecognized_base": 11
+    },
+    "code_261.o": {
+      "standalone_or_other": 344,
+      "access_unrecognized_base": 22
+    },
+    "code_262.o": {
+      "standalone_or_other": 96,
+      "access_unrecognized_base": 7
+    },
+    "code_263.o": {
+      "access_unrecognized_base": 1,
+      "standalone_or_other": 46
+    },
+    "code_264.o": {
+      "standalone_or_other": 729,
+      "access_unrecognized_base": 7
+    },
+    "code_265.o": {
+      "standalone_or_other": 376,
+      "access_unrecognized_base": 6,
+      "other_gpr_base": 1
+    },
+    "code_266.o": {
+      "standalone_or_other": 1129,
+      "access_unrecognized_base": 4
+    },
+    "code_267.o": {
+      "standalone_or_other": 453,
+      "access_unrecognized_base": 286
+    },
+    "code_268.o": {
+      "standalone_or_other": 88,
+      "access_unrecognized_base": 101
+    },
+    "code_269.o": {
+      "access_unrecognized_base": 32,
+      "standalone_or_other": 143
+    },
+    "code_270.o": {
+      "standalone_or_other": 64,
+      "access_unrecognized_base": 26
+    },
+    "code_271.o": {
+      "standalone_or_other": 661,
+      "access_unrecognized_base": 5
+    },
+    "code_272.o": {
+      "standalone_or_other": 1031,
+      "access_unrecognized_base": 14
+    },
+    "code_273.o": {
+      "standalone_or_other": 792,
+      "access_unrecognized_base": 2
+    },
+    "code_274.o": {
+      "standalone_or_other": 790,
+      "access_unrecognized_base": 8
+    },
+    "code_275.o": {
+      "standalone_or_other": 580,
+      "access_unrecognized_base": 5
+    },
+    "code_276.o": {
+      "standalone_or_other": 57,
+      "access_unrecognized_base": 47
+    },
+    "code_277.o": {
+      "standalone_or_other": 152,
+      "access_unrecognized_base": 8
+    },
+    "code_278.o": {
+      "standalone_or_other": 750,
+      "access_unrecognized_base": 31
+    },
+    "code_279.o": {
+      "standalone_or_other": 442,
+      "access_unrecognized_base": 2
+    },
+    "code_280.o": {
+      "standalone_or_other": 114,
+      "access_unrecognized_base": 3
+    },
+    "code_281.o": {
+      "standalone_or_other": 62,
+      "access_unrecognized_base": 3
+    },
+    "code_282.o": {
+      "standalone_or_other": 156
+    },
+    "code_283.o": {
+      "standalone_or_other": 77
+    },
+    "code_284.o": {
+      "standalone_or_other": 128,
+      "access_unrecognized_base": 2
+    },
+    "code_285.o": {
+      "standalone_or_other": 84
+    },
+    "code_286.o": {
+      "standalone_or_other": 68,
+      "access_unrecognized_base": 1
+    },
+    "code_287.o": {
+      "standalone_or_other": 117,
+      "access_unrecognized_base": 1
+    },
+    "code_288.o": {
+      "standalone_or_other": 115
+    },
+    "code_289.o": {
+      "standalone_or_other": 88,
+      "access_unrecognized_base": 1
+    },
+    "code_290.o": {
+      "standalone_or_other": 376
+    },
+    "code_291.o": {
+      "standalone_or_other": 209
+    },
+    "code_292.o": {
+      "standalone_or_other": 120
+    },
+    "code_293.o": {
+      "standalone_or_other": 252,
+      "access_unrecognized_base": 2
+    },
+    "code_294.o": {
+      "standalone_or_other": 323,
+      "access_unrecognized_base": 11
+    },
+    "code_295.o": {
+      "standalone_or_other": 153,
+      "access_unrecognized_base": 11
+    },
+    "code_296.o": {
+      "standalone_or_other": 512,
+      "access_unrecognized_base": 97
+    },
+    "code_297.o": {
+      "access_unrecognized_base": 313,
+      "standalone_or_other": 77
+    },
+    "code_298.o": {
+      "standalone_or_other": 178,
+      "access_unrecognized_base": 117
+    },
+    "code_299.o": {
+      "standalone_or_other": 163,
+      "access_unrecognized_base": 226
+    },
+    "code_300.o": {
+      "access_unrecognized_base": 79,
+      "standalone_or_other": 25
+    },
+    "code_302.o": {
+      "access_unrecognized_base": 319,
+      "standalone_or_other": 163
+    },
+    "code_303.o": {
+      "standalone_or_other": 191,
+      "access_unrecognized_base": 238
+    },
+    "code_304.o": {
+      "access_unrecognized_base": 517,
+      "standalone_or_other": 78
+    },
+    "code_305.o": {
+      "access_unrecognized_base": 248,
+      "standalone_or_other": 131
+    },
+    "code_306.o": {
+      "standalone_or_other": 55,
+      "access_unrecognized_base": 52
+    },
+    "code_307.o": {
+      "standalone_or_other": 372,
+      "access_unrecognized_base": 174
+    },
+    "code_308.o": {
+      "access_unrecognized_base": 364,
+      "standalone_or_other": 66
+    },
+    "code_309.o": {
+      "access_unrecognized_base": 301,
+      "standalone_or_other": 219
+    },
+    "code_310.o": {
+      "standalone_or_other": 410,
+      "access_unrecognized_base": 166
+    },
+    "code_311.o": {
+      "standalone_or_other": 303,
+      "access_unrecognized_base": 166
+    },
+    "code_312.o": {
+      "access_unrecognized_base": 95,
+      "standalone_or_other": 38
+    },
+    "code_313.o": {
+      "standalone_or_other": 252,
+      "access_unrecognized_base": 286
+    },
+    "code_314.o": {
+      "access_unrecognized_base": 108,
+      "standalone_or_other": 78
+    },
+    "code_319.o": {
+      "standalone_or_other": 39
+    },
+    "code_320.o": {
+      "standalone_or_other": 185
+    },
+    "code_321.o": {
+      "standalone_or_other": 67
+    },
+    "code_322.o": {
+      "standalone_or_other": 168,
+      "access_unrecognized_base": 3
+    },
+    "code_323.o": {
+      "access_unrecognized_base": 68,
+      "standalone_or_other": 125
+    },
+    "code_324.o": {
+      "access_unrecognized_base": 228,
+      "standalone_or_other": 491
+    },
+    "code_325.o": {
+      "standalone_or_other": 234,
+      "access_unrecognized_base": 78
+    },
+    "code_326.o": {
+      "standalone_or_other": 48,
+      "access_unrecognized_base": 6
+    },
+    "code_327.o": {
+      "standalone_or_other": 338,
+      "access_unrecognized_base": 2
+    },
+    "code_328.o": {
+      "standalone_or_other": 88,
+      "access_unrecognized_base": 11
+    },
+    "code_329.o": {
+      "standalone_or_other": 145,
+      "access_unrecognized_base": 2
+    },
+    "code_330.o": {
+      "standalone_or_other": 224,
+      "access_unrecognized_base": 3
+    },
+    "code_331.o": {
+      "standalone_or_other": 37,
+      "access_unrecognized_base": 10
+    },
+    "code_332.o": {
+      "standalone_or_other": 434,
+      "access_unrecognized_base": 100
+    },
+    "code_333.o": {
+      "standalone_or_other": 190,
+      "access_unrecognized_base": 9
+    },
+    "code_334.o": {
+      "standalone_or_other": 311
+    },
+    "code_335.o": {
+      "standalone_or_other": 316,
+      "access_unrecognized_base": 19
+    },
+    "code_336.o": {
+      "access_unrecognized_base": 55,
+      "standalone_or_other": 513
+    },
+    "code_337.o": {
+      "access_unrecognized_base": 4,
+      "standalone_or_other": 117
+    },
+    "code_338.o": {
+      "standalone_or_other": 322,
+      "access_unrecognized_base": 10
+    },
+    "code_339.o": {
+      "access_unrecognized_base": 121,
+      "standalone_or_other": 176
+    },
+    "code_340.o": {
+      "access_unrecognized_base": 28,
+      "standalone_or_other": 208
+    },
+    "code_341.o": {
+      "standalone_or_other": 226,
+      "access_unrecognized_base": 79
+    },
+    "code_342.o": {
+      "standalone_or_other": 96,
+      "access_unrecognized_base": 37
+    },
+    "code_343.o": {
+      "standalone_or_other": 951,
+      "access_unrecognized_base": 73
+    },
+    "code_344.o": {
+      "standalone_or_other": 449,
+      "access_unrecognized_base": 19
+    },
+    "code_345.o": {
+      "access_unrecognized_base": 40,
+      "standalone_or_other": 383
+    },
+    "code_346.o": {
+      "standalone_or_other": 437,
+      "access_unrecognized_base": 48
+    },
+    "code_347.o": {
+      "standalone_or_other": 545,
+      "access_unrecognized_base": 130
+    },
+    "code_348.o": {
+      "standalone_or_other": 210,
+      "access_unrecognized_base": 2
+    },
+    "code_349.o": {
+      "standalone_or_other": 218
+    },
+    "code_350.o": {
+      "standalone_or_other": 134,
+      "access_unrecognized_base": 18
+    },
+    "code_351.o": {
+      "standalone_or_other": 45,
+      "access_unrecognized_base": 30
+    },
+    "code_352.o": {
+      "standalone_or_other": 207,
+      "access_unrecognized_base": 8
+    },
+    "code_353.o": {
+      "standalone_or_other": 119,
+      "access_unrecognized_base": 267
+    },
+    "code_354.o": {
+      "standalone_or_other": 91,
+      "access_unrecognized_base": 2
+    },
+    "code_355.o": {
+      "standalone_or_other": 36,
+      "access_unrecognized_base": 1
+    },
+    "code_356.o": {
+      "standalone_or_other": 85,
+      "access_unrecognized_base": 16
+    },
+    "code_357.o": {
+      "standalone_or_other": 204,
+      "access_unrecognized_base": 56
+    },
+    "code_358.o": {
+      "standalone_or_other": 179,
+      "access_unrecognized_base": 114
+    },
+    "code_359.o": {
+      "standalone_or_other": 8
+    },
+    "code_360.o": {
+      "access_unrecognized_base": 156
+    },
+    "code_361.o": {
+      "access_unrecognized_base": 221
+    },
+    "code_362.o": {
+      "access_unrecognized_base": 127,
+      "standalone_or_other": 30
+    },
+    "code_363.o": {
+      "standalone_or_other": 62
+    },
+    "code_364.o": {
+      "standalone_or_other": 43
+    },
+    "code_365.o": {
+      "standalone_or_other": 83,
+      "access_unrecognized_base": 81
+    },
+    "code_366.o": {
+      "access_unrecognized_base": 116,
+      "standalone_or_other": 58
+    },
+    "code_367.o": {
+      "standalone_or_other": 111,
+      "access_unrecognized_base": 20
+    },
+    "code_368.o": {
+      "standalone_or_other": 71,
+      "access_unrecognized_base": 448
+    },
+    "code_369.o": {
+      "standalone_or_other": 33,
+      "access_unrecognized_base": 3
+    },
+    "code_370.o": {
+      "access_unrecognized_base": 88,
+      "standalone_or_other": 24
+    },
+    "code_371.o": {
+      "standalone_or_other": 70,
+      "access_unrecognized_base": 21
+    },
+    "code_372.o": {
+      "standalone_or_other": 69
+    },
+    "code_373.o": {
+      "standalone_or_other": 392
+    },
+    "code_374.o": {
+      "standalone_or_other": 69
+    },
+    "code_375.o": {
+      "standalone_or_other": 36,
+      "access_unrecognized_base": 9
+    },
+    "code_376.o": {
+      "standalone_or_other": 9
+    },
+    "code_377.o": {
+      "standalone_or_other": 180,
+      "access_unrecognized_base": 1
+    },
+    "code_378.o": {
+      "standalone_or_other": 47
+    },
+    "code_379.o": {
+      "standalone_or_other": 41
+    },
+    "code_380.o": {
+      "standalone_or_other": 116,
+      "access_unrecognized_base": 6
+    },
+    "code_381.o": {
+      "access_unrecognized_base": 1,
+      "standalone_or_other": 129
+    },
+    "code_382.o": {
+      "standalone_or_other": 108
+    },
+    "code_383.o": {
+      "standalone_or_other": 114
+    },
+    "code_384.o": {
+      "standalone_or_other": 113
+    },
+    "code_385.o": {
+      "standalone_or_other": 293,
+      "access_unrecognized_base": 1
+    },
+    "code_386.o": {
+      "standalone_or_other": 157
+    },
+    "code_387.o": {
+      "standalone_or_other": 73,
+      "access_unrecognized_base": 3
+    },
+    "code_388.o": {
+      "standalone_or_other": 51
+    },
+    "code_389.o": {
+      "standalone_or_other": 159
+    },
+    "code_390.o": {
+      "access_unrecognized_base": 6,
+      "standalone_or_other": 514
+    },
+    "code_391.o": {
+      "standalone_or_other": 146,
+      "access_unrecognized_base": 1
+    },
+    "code_392.o": {
+      "standalone_or_other": 91,
+      "access_unrecognized_base": 12
+    },
+    "code_393.o": {
+      "standalone_or_other": 284,
+      "access_unrecognized_base": 37
+    },
+    "code_394.o": {
+      "standalone_or_other": 183
+    },
+    "code_395.o": {
+      "standalone_or_other": 190,
+      "access_unrecognized_base": 1
+    },
+    "code_396.o": {
+      "standalone_or_other": 39
+    },
+    "code_397.o": {
+      "standalone_or_other": 75,
+      "access_unrecognized_base": 1
+    },
+    "code_398.o": {
+      "standalone_or_other": 70,
+      "access_unrecognized_base": 1
+    },
+    "code_399.o": {
+      "standalone_or_other": 53,
+      "access_unrecognized_base": 13
+    },
+    "code_400.o": {
+      "standalone_or_other": 21,
+      "access_unrecognized_base": 6
+    },
+    "code_401.o": {
+      "standalone_or_other": 35,
+      "access_unrecognized_base": 1
+    },
+    "code_402.o": {
+      "standalone_or_other": 64,
+      "access_unrecognized_base": 18
+    },
+    "code_403.o": {
+      "standalone_or_other": 42
+    },
+    "code_404.o": {
+      "standalone_or_other": 194,
+      "access_unrecognized_base": 6
+    },
+    "code_405.o": {
+      "standalone_or_other": 204,
+      "access_unrecognized_base": 1
+    },
+    "code_406.o": {
+      "standalone_or_other": 266,
+      "access_unrecognized_base": 6
+    },
+    "code_407.o": {
+      "standalone_or_other": 208
+    },
+    "code_408.o": {
+      "standalone_or_other": 345,
+      "access_unrecognized_base": 1
+    },
+    "code_409.o": {
+      "standalone_or_other": 125,
+      "access_unrecognized_base": 3
+    },
+    "code_410.o": {
+      "standalone_or_other": 245
+    },
+    "code_411.o": {
+      "standalone_or_other": 144,
+      "access_unrecognized_base": 1
+    },
+    "code_412.o": {
+      "standalone_or_other": 107,
+      "access_unrecognized_base": 6
+    },
+    "code_413.o": {
+      "standalone_or_other": 258,
+      "access_unrecognized_base": 6
+    },
+    "code_414.o": {
+      "standalone_or_other": 82
+    },
+    "code_415.o": {
+      "standalone_or_other": 69
+    },
+    "code_416.o": {
+      "standalone_or_other": 82
+    },
+    "code_417.o": {
+      "standalone_or_other": 92,
+      "access_unrecognized_base": 2
+    },
+    "code_418.o": {
+      "standalone_or_other": 111
+    },
+    "code_419.o": {
+      "standalone_or_other": 317,
+      "access_unrecognized_base": 6
+    },
+    "code_420.o": {
+      "standalone_or_other": 213,
+      "access_unrecognized_base": 1
+    },
+    "code_421.o": {
+      "standalone_or_other": 65
+    },
+    "code_422.o": {
+      "standalone_or_other": 136
+    },
+    "code_423.o": {
+      "standalone_or_other": 140,
+      "access_unrecognized_base": 3
+    },
+    "code_424.o": {
+      "standalone_or_other": 196
+    },
+    "code_425.o": {
+      "standalone_or_other": 41,
+      "access_unrecognized_base": 2
+    },
+    "code_427.o": {
+      "standalone_or_other": 1742
+    },
+    "code_428.o": {
+      "standalone_or_other": 6
+    },
+    "code_429.o": {
+      "standalone_or_other": 12
+    },
+    "code_430.o": {
+      "standalone_or_other": 175,
+      "access_unrecognized_base": 7
+    },
+    "code_431.o": {
+      "standalone_or_other": 235
+    },
+    "code_432.o": {
+      "standalone_or_other": 264
+    },
+    "code_433.o": {
+      "standalone_or_other": 154,
+      "access_unrecognized_base": 2
+    },
+    "code_434.o": {
+      "standalone_or_other": 1076,
+      "access_unrecognized_base": 6
+    },
+    "code_435.o": {
+      "standalone_or_other": 80,
+      "access_unrecognized_base": 2
+    },
+    "code_436.o": {
+      "standalone_or_other": 88,
+      "access_unrecognized_base": 5
+    },
+    "code_437.o": {
+      "standalone_or_other": 286,
+      "access_unrecognized_base": 52
+    },
+    "code_438.o": {
+      "standalone_or_other": 108
+    },
+    "code_439.o": {
+      "standalone_or_other": 151,
+      "access_unrecognized_base": 4
+    },
+    "code_440.o": {
+      "standalone_or_other": 261,
+      "access_unrecognized_base": 3
+    },
+    "code_441.o": {
+      "standalone_or_other": 376,
+      "access_unrecognized_base": 1
+    },
+    "code_442.o": {
+      "standalone_or_other": 196,
+      "access_unrecognized_base": 2
+    },
+    "code_443.o": {
+      "standalone_or_other": 200,
+      "access_unrecognized_base": 2
+    },
+    "code_444.o": {
+      "standalone_or_other": 198,
+      "access_unrecognized_base": 3
+    },
+    "code_445.o": {
+      "standalone_or_other": 87,
+      "access_unrecognized_base": 7
+    },
+    "code_446.o": {
+      "standalone_or_other": 148
+    },
+    "code_447.o": {
+      "standalone_or_other": 68
+    },
+    "code_448.o": {
+      "standalone_or_other": 71,
+      "access_unrecognized_base": 1
+    },
+    "code_449.o": {
+      "standalone_or_other": 21
+    },
+    "code_450.o": {
+      "standalone_or_other": 40,
+      "access_unrecognized_base": 1
+    },
+    "code_451.o": {
+      "standalone_or_other": 441
+    },
+    "code_452.o": {
+      "standalone_or_other": 58
+    },
+    "code_453.o": {
+      "standalone_or_other": 71,
+      "access_unrecognized_base": 4
+    },
+    "code_454.o": {
+      "standalone_or_other": 92,
+      "access_unrecognized_base": 6
+    },
+    "code_455.o": {
+      "standalone_or_other": 46,
+      "access_unrecognized_base": 67
+    },
+    "code_456.o": {
+      "standalone_or_other": 225,
+      "access_unrecognized_base": 646
+    },
+    "code_457.o": {
+      "standalone_or_other": 624,
+      "access_unrecognized_base": 345
+    },
+    "code_458.o": {
+      "access_unrecognized_base": 128,
+      "standalone_or_other": 45
+    },
+    "code_459.o": {
+      "access_unrecognized_base": 88,
+      "standalone_or_other": 660
+    },
+    "code_460.o": {
+      "standalone_or_other": 965,
+      "access_unrecognized_base": 13
+    },
+    "code_461.o": {
+      "standalone_or_other": 1909,
+      "access_unrecognized_base": 22
+    },
+    "code_462.o": {
+      "standalone_or_other": 778,
+      "access_unrecognized_base": 14
+    }
+  },
+  "local_pairs": {
+    "count": 1,
+    "intervening_instruction_histogram": {
+      "2": 1
+    },
+    "list": "out/night-20261201/dmb-other-classification/local-pairs.json",
+    "exclusions": {
+      "memory_including_context_PF_AF": 61507,
+      "control_or_system": 9726,
+      "unknown_or_unapproved_consumer": 54609,
+      "different_dmb_option": 476
+    },
+    "scope": "Start at every other-category barrier; scan up to64 intervening instructions in same corpus object/function and mapping code. Only allowlisted integer register/immediate instructions; identical DMB option required. Forward local candidates, not removable barriers.",
+    "cfg": "Incoming branch/indirect/resume/exception entries between barriers not certified; second barrier may serve a path bypassing first. Need all-entry proof before any removal.",
+    "max_elimination_claim": 0,
+    "symbols_between_or_at_second_barrier": [],
+    "proof_status": "NOT_CERTIFIED: local register-only pair; global incoming direct/indirect/resume edges unproven, symbols shown as entry warnings rather than proof of reachability."
+  },
+  "examples": [
+    {
+      "category": "imm_or_rip_base",
+      "va": "0xb54cc",
+      "object": "code_000.o",
+      "function": "_fn_0x2cd0",
+      "disassembly": "out/night-20261201/dmb-other-classification/example-00.txt"
+    },
+    {
+      "category": "imm_or_rip_base",
+      "va": "0x19290c",
+      "object": "code_002.o",
+      "function": "_fn_0x28720",
+      "disassembly": "out/night-20261201/dmb-other-classification/example-01.txt"
+    },
+    {
+      "category": "access_unrecognized_base",
+      "va": "0xd1538",
+      "object": "code_000.o",
+      "function": "_fn_0x74b0",
+      "disassembly": "out/night-20261201/dmb-other-classification/example-02.txt"
+    },
+    {
+      "category": "access_unrecognized_base",
+      "va": "0xd15b8",
+      "object": "code_000.o",
+      "function": "_fn_0x74b0",
+      "disassembly": "out/night-20261201/dmb-other-classification/example-03.txt"
+    },
+    {
+      "category": "standalone_or_other",
+      "va": "0xf4708",
+      "object": "code_000.o",
+      "function": "_fn_0xd5b0",
+      "disassembly": "out/night-20261201/dmb-other-classification/example-04.txt"
+    },
+    {
+      "category": "standalone_or_other",
+      "va": "0xf472c",
+      "object": "code_000.o",
+      "function": "_fn_0xd5b0",
+      "disassembly": "out/night-20261201/dmb-other-classification/example-05.txt"
+    },
+    {
+      "category": "other_gpr_base",
+      "va": "0x6892dc",
+      "object": "code_018.o",
+      "function": "_fn_0x110e30",
+      "disassembly": "out/night-20261201/dmb-other-classification/example-06.txt"
+    },
+    {
+      "category": "other_gpr_base",
+      "va": "0x6899d8",
+      "object": "code_018.o",
+      "function": "_fn_0x110e30",
+      "disassembly": "out/night-20261201/dmb-other-classification/example-07.txt"
+    },
+    {
+      "category": "local_pair",
+      "va": "0x3b05a30",
+      "second_va": "0x3b05a3c",
+      "object": "code_194.o",
+      "function": "_fn_0xa43a90",
+      "disassembly": "out/night-20261201/dmb-other-classification/example-08.txt"
+    },
+    {
+      "va": "0xb54cc",
+      "blocked_va": "0xb54d0",
+      "word": "0xf83a6b90",
+      "object": "code_000.o",
+      "function": "_fn_0x2cd0",
+      "category": "memory_including_context_PF_AF",
+      "disassembly": "out/night-20261201/dmb-other-classification/example-09.txt"
+    },
+    {
+      "va": "0xd695c",
+      "blocked_va": "0xd6974",
+      "word": "0x36200087",
+      "object": "code_000.o",
+      "function": "_fn_0x7c60",
+      "category": "control_or_system",
+      "disassembly": "out/night-20261201/dmb-other-classification/example-10.txt"
+    },
+    {
+      "va": "0xf472c",
+      "blocked_va": "0xf4730",
+      "word": "0x4f00e410",
+      "object": "code_000.o",
+      "function": "_fn_0xd5b0",
+      "category": "unknown_or_unapproved_consumer",
+      "disassembly": "out/night-20261201/dmb-other-classification/example-11.txt"
+    },
+    {
+      "va": "0x12749c",
+      "blocked_va": "0x1274b8",
+      "word": "0xd5033bbf",
+      "object": "code_001.o",
+      "function": "_fn_0x16c60",
+      "category": "different_dmb_option",
+      "disassembly": "out/night-20261201/dmb-other-classification/example-12.txt"
+    }
+  ],
+  "semantic_limits": [
+    "Standalone means no recognized adjacent guest memory access, not an actual fence classification or absence of context memory.",
+    "Unknown base is a bounded four-instruction syntactic address recognizer; no alias/privacy inference.",
+    "No TLS/RBP/SP privacy assumption. All64910 context PF/AF barriers retained; context loads/stores reject local sequence.",
+    "No source-to-object provenance claim for inherited inputs; addresses bound to exact ELF/map only.",
+    "Static counts are not dynamic frequency, cost or performance benefit.",
+    "No patch, compile, link, NRO, FTP or production modification."
+  ],
+  "required_tests": [
+    "Independent AArch64 decode of every intervening word, exact raw DMB option/domain and no hidden system/exception effects.",
+    "All-entry CFG proof for second barrier including direct, indirect, local labels, resume and exception paths; only a dominating same-option first DMB permits considering removal of second.",
+    "Architectural memory-model/litmus proof with shared/context/PF_AF accesses outside sequence; preserve all externally observable ordering and possible fault paths.",
+    "Mutation-controlled functional/concurrency regression; exact per-object receipt and final ELF linkage/ISA before any separately authorized production pilot.",
+    "Physical profile/frequency required to prioritize; no performance inference from inventory."
+  ],
+  "evidence": {
+    "out/night-20261201/dmb-other-classification/sites.tsv.gz": {
+      "sha256": "57e3aa0e1ca104d7eafee8d714713d361c64163a5fbf4a8e44d748fd7761f812",
+      "bytes": 498678
+    },
+    "out/night-20261201/dmb-other-classification/local-pairs.json": {
+      "sha256": "753cc17498da8f964fd1911caff7243f2941e30bcbb85dd98040483e553e2185",
+      "bytes": 377
+    },
+    "out/night-20261201/dmb-other-classification/example-00.txt": {
+      "sha256": "3b2b74dd29cab36d0f6e2f225e534683bfc09fe77ef01e6306c3c195510fb647",
+      "bytes": 657
+    },
+    "out/night-20261201/dmb-other-classification/example-01.txt": {
+      "sha256": "62a3e44b3c26c6e495b98e7cc36dfc8ca264b5244ed5ea8f1974ca0da1f1754a",
+      "bytes": 705
+    },
+    "out/night-20261201/dmb-other-classification/example-02.txt": {
+      "sha256": "3f6ebc1fab25686afd211c77f603fa764b3a4be516a6723048aa06b8565b4f36",
+      "bytes": 705
+    },
+    "out/night-20261201/dmb-other-classification/example-03.txt": {
+      "sha256": "5abafc41b33a4c6c5399d68de032b00581ea533004352e2e823a383606d9c1fb",
+      "bytes": 718
+    },
+    "out/night-20261201/dmb-other-classification/example-04.txt": {
+      "sha256": "e0a2f6979452dc3043aa5eb606a5d1fe490586e004f80e982ad6e2c2077de694",
+      "bytes": 645
+    },
+    "out/night-20261201/dmb-other-classification/example-05.txt": {
+      "sha256": "51be6dda9ab6211dc968ba31e947194ddd5466dc00844892ba3bf31db2cae183",
+      "bytes": 644
+    },
+    "out/night-20261201/dmb-other-classification/example-06.txt": {
+      "sha256": "dc379c397dfb07fe5550259a09ae14335a9bee06c09f71b515ced66a9a86ba91",
+      "bytes": 616
+    },
+    "out/night-20261201/dmb-other-classification/example-07.txt": {
+      "sha256": "a94bf105e460d52bd8eb8a10224635a53369d9ce42a64aa8cb69e16075d67ef4",
+      "bytes": 616
+    },
+    "out/night-20261201/dmb-other-classification/example-08.txt": {
+      "sha256": "34b7ce5fac43f768222575601f6c8852e24ae9bddd2dc361040c7831253486ea",
+      "bytes": 613
+    },
+    "out/night-20261201/dmb-other-classification/example-09.txt": {
+      "sha256": "3b2b74dd29cab36d0f6e2f225e534683bfc09fe77ef01e6306c3c195510fb647",
+      "bytes": 657
+    },
+    "out/night-20261201/dmb-other-classification/example-10.txt": {
+      "sha256": "056c4b22bd82a9006c02c2ac8c25cb5af017b4a6ceb05aa55d5edcaf9a99536e",
+      "bytes": 639
+    },
+    "out/night-20261201/dmb-other-classification/example-11.txt": {
+      "sha256": "51be6dda9ab6211dc968ba31e947194ddd5466dc00844892ba3bf31db2cae183",
+      "bytes": 644
+    },
+    "out/night-20261201/dmb-other-classification/example-12.txt": {
+      "sha256": "41c515b68acdce88d77c421566ff804a7b796c78e8bda9fc9accafe58c8c0804",
+      "bytes": 663
+    }
+  },
+  "semantic_subclassification": {
+    "counts": {
+      "scalar_guest_access_address_not_accredited_conserve": 7243,
+      "alternate_tbz_bit4_diamond_shape_conserve": 12957,
+      "adjacent_SIMD_guest_access_conserve": 103997,
+      "ishst_not_scalar_guest_pair_conserve": 45,
+      "unresolved_syntax_conserve": 2077
+    },
+    "by_original_category": {
+      "imm_or_rip_base": {
+        "scalar_guest_access_address_not_accredited_conserve": 47
+      },
+      "access_unrecognized_base": {
+        "alternate_tbz_bit4_diamond_shape_conserve": 12957,
+        "scalar_guest_access_address_not_accredited_conserve": 7190
+      },
+      "standalone_or_other": {
+        "adjacent_SIMD_guest_access_conserve": 103997,
+        "ishst_not_scalar_guest_pair_conserve": 45,
+        "unresolved_syntax_conserve": 2077
+      },
+      "other_gpr_base": {
+        "scalar_guest_access_address_not_accredited_conserve": 6
+      }
+    },
+    "examples": {
+      "scalar_guest_access_address_not_accredited_conserve": {
+        "va": "0xb54cc",
+        "object": "code_000.o",
+        "function": "_fn_0x2cd0",
+        "words_va_minus8_to_plus16": [
+          "0xd100235a",
+          "0xd285b430",
+          "0xd5033bbf",
+          "0xf83a6b90",
+          "0x95f8dfe5",
+          "0x6a130263",
+          "0x4a431064"
+        ]
+      },
+      "alternate_tbz_bit4_diamond_shape_conserve": {
+        "va": "0xd1538",
+        "object": "code_000.o",
+        "function": "_fn_0x74b0",
+        "words_va_minus8_to_plus16": [
+          "0xca1000c6",
+          "0x36200086",
+          "0xd5033bbf",
+          "0x78306b91",
+          "0x14000003",
+          "0x8b100386",
+          "0x489ffcd1"
+        ]
+      },
+      "adjacent_SIMD_guest_access_conserve": {
+        "va": "0xf4708",
+        "object": "code_000.o",
+        "function": "_fn_0xd5b0",
+        "words_va_minus8_to_plus16": [
+          "0xaa1903f0",
+          "0xd1018210",
+          "0xd5033bbf",
+          "0x3cb06b80",
+          "0xd100235a",
+          "0xd29accf0",
+          "0xf83a6b90"
+        ]
+      },
+      "ishst_not_scalar_guest_pair_conserve": {
+        "va": "0x190bc8",
+        "object": "code_002.o",
+        "function": "_fn_0x281b0",
+        "words_va_minus8_to_plus16": [
+          "0x8b100387",
+          "0xc89ffcf4",
+          "0xd5033abf",
+          "0xaa0e03f0",
+          "0x3cb06b80",
+          "0xd5033abf",
+          "0x52800031"
+        ]
+      },
+      "unresolved_syntax_conserve": {
+        "va": "0x191108",
+        "object": "code_002.o",
+        "function": "_fn_0x281b0",
+        "words_va_minus8_to_plus16": [
+          "0x390274c5",
+          "0x54000f24",
+          "0xd50339bf",
+          "0xd2958410",
+          "0xf2a039f0",
+          "0x3cf06b80",
+          "0x4f00e410"
+        ]
+      }
+    },
+    "rules": "SIMD detected by V=1 register-offset guest [x28,x16] encoding adjacent to ISH(store)/ISHLD(load). Alternate diamond is TBZ bit4 +16 with any register and expected unconditional branch shape; shape only, fastpath equivalence not certified. Every category conserved.",
+    "counts_are_disjoint": true
+  },
+  "execution_notes": [
+    "Initial narrow DMB byte filter omitted45 ISHST sites; expanded to all DMB option bytes, final exact reconciliation passes.",
+    "Broad file-location search stopped after existing classifier located; no files modified by search."
+  ]
+}
