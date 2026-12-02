@@ -5,13 +5,14 @@ R=Path('V:/masseffect/me1-sw2');O=R/'out/t1948-thor-console-load';adb='C:/Users/
 DEADLINE=datetime.datetime(2026,12,2,11,10,tzinfo=datetime.timezone.utc).timestamp()
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def remaining():return int(DEADLINE-time.time())
-def call(args,timeout=120):
+def call(args,timeout=240):
  p=subprocess.run([adb,'-s',serial,*args],capture_output=True,text=True,timeout=timeout)
  with (O/'adb.jsonl').open('a',encoding='utf-8') as f:f.write(json.dumps(dict(utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),args=args,rc=p.returncode,stdout=p.stdout,stderr=p.stderr))+'\n')
  assert p.returncode==0,(args,p.stderr)
  return p.stdout.strip()
 def shell(s):return call(['shell',s])
 assert remaining()>60
+assert not (O/'game-attempt.launched').exists(), 'one game attempt only'
 m=json.loads((O/'manifest.json').read_text());inv=json.loads((O/'save-inventory.json').read_text());test=json.loads((R/'out/t1943-thor-console-load/enum-test.json').read_text());assert test['status']=='PASS_ENUM_GATE_QEMU'
 assert inv['originals_verified'] and {x['kind'] for x in inv['slots']}=={'manual','autosave'}
 def verify_local():
@@ -22,7 +23,7 @@ verify_local();exe=O/'lift-host-thor133-t1948';assert sha(exe)==m['binary']['sha
 assert not shell('ps -A | grep -E "lift-host|pad-input|pad-absent" || true')
 clock=int(shell('date +%s'));assert abs(clock-time.time())<5
 prior=json.loads((R/'out/t1931-thor133/startup-proof.json').read_text());assert shell('sha256sum '+prior['guest_image']['remote']).split()[0]==prior['guest_image']['sha256']
-remote='/data/local/tmp/me1-t1948-'+uuid.uuid4().hex;target=remote+'/'+exe.name
+remote='/data/local/tmp/me1-t1943-'+uuid.uuid4().hex;target=remote+'/'+exe.name
 shell('mkdir '+remote+' && mkdir '+remote+'/savedata');call(['push',str(exe),target]);shell('chmod 755 '+target);assert shell('sha256sum '+target).split()[0]==sha(exe)
 call(['push',str(O/'seed/268435457'),remote+'/savedata/'])
 paths=[remote+'/savedata/'+x['relative'] for x in inv['files']];actual=shell('sha256sum '+' '.join(map(shlex.quote,paths)))
@@ -34,7 +35,7 @@ command='env -i PATH=/system/bin:/system/xbin '+' '.join(k+'='+shlex.quote(v) fo
 assert remaining()>30;seconds=min(180,remaining()-20)
 script='#!/system/bin/sh\ncd DIR || exit 1\nexec > runner.log 2>&1\necho $$ > runner.pid\nnow=$(date +%s)\nremaining=$((DEADLINE-now-10))\ntest "$remaining" -gt 0 || exit 2\nseconds=SECONDS\ntest "$seconds" -le "$remaining" || seconds=$remaining\ndate -u > start-utc\nCOMMAND > startup.log 2>&1 &\nguest_pid=$!\necho "$guest_pid" > guest.pid\n( sleep "$seconds"; if kill -0 "$guest_pid" 2>/dev/null; then echo watchdog_timeout > stop-reason; kill -INT "$guest_pid"; sleep 3; kill -KILL "$guest_pid" 2>/dev/null; fi ) &\nwatchdog=$!\nwait "$guest_pid"\nrc=$?\necho "$rc" > returncode\nkill "$watchdog" 2>/dev/null\ntest -f stop-reason || echo exited > stop-reason\ndate -u > end-utc\ntouch runner.complete\n'.replace('DIR',remote).replace('DEADLINE',str(int(DEADLINE))).replace('SECONDS',str(seconds)).replace('COMMAND',command)
 local=O/'run.sh';local.write_bytes(script.encode());call(['push',str(local),remote+'/run.sh']);assert remaining()>seconds+5
-shutil.copyfile(O/'manifest.json',O/'launch-manifest.json');shell('sh '+remote+'/run.sh');d=O/'device';d.mkdir(exist_ok=True)
+shutil.copyfile(O/'manifest.json',O/'launch-manifest.json');(O/'game-attempt.launched').write_text(remote+'\n');shell('sh '+remote+'/run.sh');d=O/'device';d.mkdir(exist_ok=True)
 for name in ['startup.log','runner.log','runner.pid','guest.pid','returncode','stop-reason','runner.complete','start-utc','end-utc']:call(['pull',remote+'/'+name,str(d/name)])
 call(['pull',remote+'/savedata',str(d/'savedata-after')]);verify_local()
 log=(d/'startup.log').read_text(encoding='utf-8',errors='replace');lines=log.splitlines();assert (d/'runner.complete').exists()
