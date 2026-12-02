@@ -1,0 +1,72 @@
+TARGET := lift
+BUILD := build-lift
+TABLE_ELF ?= $(CURDIR)/../../out/me1_arm64.elf
+TABLE_GEN := $(CURDIR)/../../scripts/gen_lift_table.py
+
+APP_TITLE := me1-sw2 lift
+APP_AUTHOR := me1-sw2
+APP_VERSION := 1.0
+
+include $(DEVKITPRO)/libounce/switch2_rules
+
+ARCH := $(SWITCH2_CPU) -mtp=soft -fPIE
+CFLAGS := -g -Wall -Wextra -O2 -ffunction-sections $(ARCH) $(DEFINES)
+CFLAGS += $(INCLUDE) -D__SWITCH__
+LDFLAGS = -specs=$(LIBNX)/switch.specs -g $(ARCH) -Wl,-Map,$(TARGET).map -Wl,--defsym=__lift_begin=_fn_0xb3ded0
+LIBS := -lkaihen -lnx
+LIBDIRS := $(PORTLIBS) $(LIBNX)
+
+ifneq ($(BUILD),$(notdir $(CURDIR)))
+export OUTPUT := $(CURDIR)/$(TARGET)
+export TOPDIR := $(CURDIR)
+export VPATH := $(CURDIR)/source $(CURDIR)/../../out/lift-elf
+export DEPSDIR := $(CURDIR)/$(BUILD)
+export OFILES_SRC := lift_probe.o lift_call.o lift_helper.o
+export OFILES := $(CURDIR)/../../out/lift-elf/code_212.o lift_probe.o lift_call.o lift_helper.o
+export CFLAGS := $(CFLAGS)
+export LDFLAGS := $(LDFLAGS)
+export LIBS := $(LIBS)
+export INCLUDE := $(foreach dir,$(LIBDIRS),-I$(dir)/include) -I$(CURDIR)/$(BUILD)
+export LIBPATHS := $(foreach dir,$(LIBDIRS),-L$(dir)/lib)
+export NROFLAGS += --nacp=$(CURDIR)/$(TARGET).nacp
+include $(DEVKITPRO)/libounce/switch2_rules
+
+.PHONY: all $(BUILD) dist clean
+all: $(BUILD) dist
+
+$(BUILD):
+	@[ -d $@ ] || mkdir -p $@
+	@$(MAKE) --no-print-directory -C $@ -f $(CURDIR)/Makefile.lift
+
+dist: $(BUILD)
+	@mkdir -p ../../dist
+	@cp $(TARGET).nro ../../dist/lift.nro
+
+clean:
+	@rm -rf $(BUILD) $(TARGET).nro $(TARGET).elf $(TARGET).nacp $(TARGET).map ../../dist/lift.nro
+else
+TOPDIR := $(abspath $(CURDIR)/..)
+OUTPUT := $(TOPDIR)/$(TARGET)
+TABLE_ELF := $(abspath $(TOPDIR)/../../out/me1_arm64.elf)
+TABLE_GEN := $(abspath $(TOPDIR)/../../scripts/gen_lift_table.py)
+LDFLAGS := -specs=$(LIBNX)/switch.specs -g $(ARCH) -Wl,-Map,$(TARGET).map -Wl,--defsym=__lift_begin=_fn_0xb3ded0
+VPATH := $(TOPDIR)/source $(TOPDIR)/../../out/lift-elf
+OFILES_SRC := lift_probe.o lift_call.o lift_helper.o
+OFILES := $(TOPDIR)/../../out/lift-elf/code_212.o lift_probe.o lift_call.o lift_helper.o
+INCLUDE := -I$(DEVKITPRO)/libounce/include -I$(DEVKITPRO)/libnx/include -I$(PORTLIBS)/include -I$(BUILD)
+LIBPATHS := -L$(DEVKITPRO)/libounce/lib -L$(DEVKITPRO)/libnx/lib -L$(PORTLIBS)/lib
+LIBS := -lkaihen -lnx
+LD := $(DEVKITPRO)/devkitA64/bin/aarch64-none-elf-gcc
+CC := $(LD)
+CFLAGS += $(INCLUDE) -D__SWITCH__
+include $(DEVKITPRO)/libounce/switch2_rules
+DEPENDS := $(OFILES:.o=.d)
+all: $(OUTPUT).nro
+$(OUTPUT).nro: $(OUTPUT).elf $(OUTPUT).nacp
+$(OUTPUT).elf: $(OFILES)
+lift_table.c: $(TABLE_ELF) $(TABLE_GEN)
+	@python3 $(TABLE_GEN) --elf $(TABLE_ELF) -o lift_table.c
+	@sha256sum lift_table.c | cut -c1-8 | sed 's/.*/#define TABLE_SRC_SHA256 "&"/' > lift_table_meta.h
+lift_probe.o: lift_table.c
+-include $(DEPENDS)
+endif

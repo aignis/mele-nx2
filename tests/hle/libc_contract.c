@@ -1,0 +1,42 @@
+#include <stdint.h>
+#include <stdio.h>
+#include <string.h>
+uint8_t guest[96u * 1024u * 1024u];
+extern uint64_t hle_dispatch(const char *, const uint64_t *);
+static uint64_t call(const char *name, uint64_t di, uint64_t si, uint64_t dx) {
+    uint64_t a[8] = {0}; a[5]=di; a[4]=si; a[3]=dx;
+    return hle_dispatch(name,a);
+}
+int main(int argc,char **argv) {
+    int ok=0;
+    if(argc!=2) return 2;
+    memset(guest+0x100,0xcc,64);
+    memcpy(guest+0x200,"abc",4);
+    if(!strcmp(argv[1],"strlen")) ok=call("strlen",0x200,0,0)==3;
+    else if(!strcmp(argv[1],"memcpy"))
+        ok=call("memcpy",0x100,0x200,4)==0x100 && !memcmp(guest+0x100,"abc",4);
+    else if(!strcmp(argv[1],"strncpy-padding"))
+        ok=call("strncpy",0x100,0x200,6)==0x100 && !memcmp(guest+0x100,"abc\0\0\0",6) && guest[0x106]==0xcc;
+    else if(!strcmp(argv[1],"strcpy-terminator"))
+        ok=call("strcpy",0x100,0x200,0)==0x100 && !memcmp(guest+0x100,"abc",4) && guest[0x104]==0xcc;
+    else if(!strcmp(argv[1],"strcpy-unused-rdx"))
+        ok=call("strcpy",0x100,0x200,UINT64_MAX)==0x100 && !memcmp(guest+0x100,"abc",4);
+    else if(!strcmp(argv[1],"memmove-overlap-right")) {
+        memcpy(guest+0x100,"abcdef",7);
+        ok=call("memmove",0x101,0x100,5)==0x101 && !memcmp(guest+0x100,"aabcde",7);
+    } else if(!strcmp(argv[1],"memmove-overlap-left")) {
+        memcpy(guest+0x100,"abcdef",7);
+        ok=call("memmove",0x100,0x101,5)==0x100 && !memcmp(guest+0x100,"bcdeff",7);
+    } else if(!strcmp(argv[1],"malloc-small")) {
+        uint64_t p=call("malloc",32,0,0),q=call("malloc",32,0,0);
+        ok=p && q>=p+32 && p%16==0 && q+32<=sizeof guest;
+    } else if(!strcmp(argv[1],"calloc-small")) {
+        uint64_t p=call("calloc",3,8,0);
+        unsigned char zeros[24]={0};
+        ok=p && p<=sizeof guest-24 && !memcmp(guest+p,zeros,24);
+    } else if(!strcmp(argv[1],"malloc-overflow")) ok=call("malloc",UINT64_MAX,0,0)==0;
+    else if(!strcmp(argv[1],"calloc-overflow")) ok=call("calloc",UINT64_C(1)<<63,2,0)==0;
+    else return 2;
+    printf("%s: %s\n",argv[1],ok?"PASS":"FAIL");
+    return ok?0:1;
+}

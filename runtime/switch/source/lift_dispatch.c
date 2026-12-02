@@ -1,0 +1,188 @@
+/* Dispatch layer for the lifted corpus, shared by the NRO and the host bench.
+ * Replaces what runtime/bare/pd3_entry.c does around trampoline.S (not edited):
+ *   host_shim_hit  : name resolution + hle_dispatch + visible HOST_HLE_CALL trace
+ *   me1_dispatch_external_c : indirect call to an address with no lifted code (visible)
+ *   lift_patch_imports      : GOT slots -> PLT identity / shim, object cells, stack guard
+ *   lift_stub_hit           : the _recomp_* helpers bare leaves as silent `ret` (decision #11)
+ * recomp_lookup_guest (binary search over the sorted corpus table) comes from the
+ * generated dispatch_gen.c. */
+#include <stdint.h>
+#include <stdio.h>
+#include <string.h>
+#include <unistd.h>
+#include "lift_guest_arena.h"
+#include "import_map.h"
+
+typedef struct { uint64_t vaddr; uint32_t type; void (*fn)(void); const char *name; } import_slot;
+extern const import_slot import_slots[];
+extern const unsigned import_slots_len;
+typedef struct { const char *name; void *fn; } shim_entry;
+extern const shim_entry shim_table[];
+extern const unsigned shim_table_len;
+typedef struct { uint64_t vaddr; const char *name; } obj_slot;
+extern const obj_slot me1_object_slots[];
+extern const unsigned me1_object_slot_count;
+extern const char *me1_name_for(uint64_t site);
+extern uint64_t me1_identity_for(uint64_t slot_vaddr);
+extern uint64_t hle_dispatch(const char *name, const uint64_t *a);
+extern uint64_t shim_args[38];
+extern uint64_t shim_ret;
+extern int me1_current_slot(void);
+
+extern void lift_trace(const char *kind, const char *name, uint64_t a, uint64_t b);
+extern void lift_trace_hle(const char *name, uint64_t site, const uint64_t *a, uint64_t ret);
+#define LIFT_DATA_CELLS_OFF 0x03000000u
+#define LIFT_TRACE_MAX 48u
+
+unsigned lift_hle_calls;           /* crossings through hle_dispatch */
+const char *lift_last_shim;        /* last shim name (diagnostics) */
+uint64_t lift_last_site;
+static unsigned g_trace_left = LIFT_TRACE_MAX;
+static unsigned g_sync_trace_count;
+static unsigned g_wait_trace_count;
+
+static const char *last_shim_load(void) {
+    return __atomic_load_n(&lift_last_shim, __ATOMIC_RELAXED);
+}
+
+void me1_diag_block(uint64_t block) { (void)block; }
+void recomp_note_target(uint64_t rip, unsigned long calls) { (void)rip; (void)calls; }
+
+/* Bench controls (host main sets them): stop at the first placeholder / after N HLE crossings. */
+int lift_stop_on_placeholder;
+unsigned lift_hle_limit;
+void lift_placeholder_hit(const char *what) {
+    const char *last = last_shim_load();
+    printf("LIFT_PLACEHOLDER_HIT %s last_shim=%s\n", what, last ? last : "-");
+    fflush(stdout);
+    if (lift_stop_on_placeholder) { printf("HOST_STOP_AT_PLACEHOLDER %s\n", what); fflush(stdout); _exit(40); }
+}
+
+void lift_stub_hit(const char *name) {
+    static const char *seen[32];
+    static unsigned n;
+    static volatile int seen_lock;
+    while (__atomic_test_and_set(&seen_lock, __ATOMIC_ACQUIRE)) { __asm__ volatile("" ::: "memory"); }
+    for (unsigned i = 0; i < n; i++) {
+        if (seen[i] == name) { __atomic_clear(&seen_lock, __ATOMIC_RELEASE); return; }
+    }
+    if (n < 32) seen[n++] = name;
+    __atomic_clear(&seen_lock, __ATOMIC_RELEASE);
+    printf("LIFT_RECOMP_STUB %s (no-op, first hit)\n", name);
+    fflush(stdout);
+}
+
+static const char *resolve_name(const void *shim, uint64_t site, const char **nid) {
+    const char *name = NULL;
+    for (unsigned i = 0; i < import_slots_len; i++)
+        if ((const void *)import_slots[i].fn == shim) { name = import_slots[i].name; break; }
+    for (unsigned i = 0; !name && i < shim_table_len; i++)
+        if (shim_table[i].fn == shim) name = shim_table[i].name;
+    const Me1Import *imp = me1_import_by_entry(site);
+    if (imp) { *nid = imp->nid; if (imp->resolved_name) name = imp->resolved_name; }
+    const char *t = me1_name_for(site);
+    if (t) name = t;
+    return name;
+}
+
+/* Called from trampoline.S (_recomp_call_shim): x0 = shim, x1 = guest site. */
+void host_shim_hit(const void *shim, uint64_t site) {
+    uint64_t A[38];
+    for (int i = 0; i < 38; i++) A[i] = shim_args[i];
+    const char *nid = "?";
+    static uint64_t nc_site[4096];
+    static const void *nc_shim[4096];
+    static const char *nc_name[4096], *nc_nid[4096];
+    unsigned h = (unsigned)((site >> 4) ^ (site >> 16)) & 4095u;
+    const char *name;
+    if (nc_site[h] == site && nc_shim[h] == shim) { name = nc_name[h]; nid = nc_nid[h]; }
+    else {
+        name = resolve_name(shim, site, &nid);
+        nc_site[h] = site; nc_shim[h] = shim; nc_name[h] = name; nc_nid[h] = nid;
+    }
+    unsigned calls = __atomic_add_fetch(&lift_hle_calls, 1, __ATOMIC_RELAXED);
+    __atomic_store_n(&lift_last_shim, name, __ATOMIC_RELAXED);
+    lift_last_site = site;
+    lift_trace("HLE", name ? name : "(unresolved)", site, A[5]);   /* before the call: last line = culprit */
+    if (!name) {
+        printf("HOST_HLE_UNRESOLVED site=0x%llx shim=%p\n", (unsigned long long)site, shim);
+        fflush(stdout);
+        lift_placeholder_hit("HLE_UNRESOLVED");
+        shim_ret = 0;
+        return;
+    }
+    if (lift_hle_limit && calls > lift_hle_limit) {
+        printf("HOST_HLE_LIMIT calls=%u last_shim=%s\n", calls, name); fflush(stdout); _exit(41);
+    }
+    {   /* libSceVideoOut + sceGnmInsertWaitFlipDone (lift_videoout.c) and the kernel equeues /
+         * VideoOut events (lift_equeue.c), outside runtime/bare */
+        extern int lift_videoout_dispatch(const char *, const uint64_t *, uint64_t *);
+        extern int lift_equeue_dispatch(const char *, const uint64_t *, uint64_t *);
+        uint64_t vo_ret;
+        if (lift_videoout_dispatch(name, A, &vo_ret) || lift_equeue_dispatch(name, A, &vo_ret)) shim_ret = vo_ret;
+        else shim_ret = hle_dispatch(name, A);
+    }
+    lift_trace_hle(name, site, A, shim_ret);
+    if (strstr(name, "Usleep") || strstr(name, "Sleep") || strstr(name, "str_eq")) {
+        unsigned n = __atomic_add_fetch(&g_wait_trace_count, 1, __ATOMIC_RELAXED);
+        if (n <= 64u || (n & 4095u) == 0) {
+            uint64_t sp = A[7], ret = 0;
+            if (sp + 8u <= LIFT_GUEST_SIZE) ret = *(uint64_t *)(void *)(guest + sp);
+            printf("HOST_WAIT_TRACE n=%u name=%s site=0x%llx slot=%d guest_sp=0x%llx guest_ret=0x%llx arg0=0x%llx ret=0x%llx\n",
+                   n, name, (unsigned long long)site, me1_current_slot(),
+                   (unsigned long long)sp, (unsigned long long)ret,
+                   (unsigned long long)A[5], (unsigned long long)shim_ret);
+            fflush(stdout);
+        }
+    }
+    if (strstr(name, "Pthread") || strstr(name, "pthread") || strstr(name, "Sema") ||
+        strstr(name, "Futex") || strstr(name, "futex") || strstr(name, "Cond") ||
+        strstr(name, "cond") || strstr(name, "Usleep") || strstr(name, "Sleep")) {
+        unsigned n = __atomic_add_fetch(&g_sync_trace_count, 1, __ATOMIC_RELAXED);
+        if (n <= 64u || (n & 4095u) == 0) {
+            printf("HOST_SYNC_HLE n=%u slot=%d name=%s ret=0x%llx\n", n, me1_current_slot(), name,
+                   (unsigned long long)shim_ret);
+            fflush(stdout);
+        }
+    }
+    unsigned remaining = __atomic_load_n(&g_trace_left, __ATOMIC_RELAXED);
+    while (remaining && !__atomic_compare_exchange_n(&g_trace_left, &remaining, remaining - 1,
+                                                      0, __ATOMIC_RELAXED, __ATOMIC_RELAXED)) { }
+    if (remaining) {
+        printf("HOST_HLE_CALL %s nid=%s site=0x%llx rdi=0x%llx rsi=0x%llx rdx=0x%llx -> 0x%llx\n",
+               name, nid, (unsigned long long)site, (unsigned long long)A[5], (unsigned long long)A[4],
+               (unsigned long long)A[3], (unsigned long long)shim_ret);
+        fflush(stdout);
+    }
+}
+
+/* Indirect branch to a guest RIP that has no lifted function (trampoline.S). */
+void me1_dispatch_external_c(uint64_t rip, uint64_t gsp) {
+    uint64_t from = (gsp + 8 <= LIFT_GUEST_SIZE) ? *(uint64_t *)(void *)(guest + gsp) : 0;
+    const char *last = last_shim_load();
+    printf("HOST_INDIRECT_UNMAPPED rip=0x%llx from=0x%llx last_shim=%s\n", (unsigned long long)rip,
+           (unsigned long long)from, last ? last : "-");
+    fflush(stdout);
+    lift_placeholder_hit("INDIRECT_UNMAPPED");
+    shim_ret = 0;
+}
+
+/* GOT/slot patching, same policy as pd3_entry.c patch_imports(). */
+int lift_patch_imports(void) {
+    for (unsigned i = 0; i < import_slots_len; i++) {
+        if (import_slots[i].type != 7) continue;
+        uint64_t v = import_slots[i].vaddr;
+        if (v + 8 > LIFT_GUEST_SIZE) continue;
+        uint64_t ident = me1_identity_for(v);
+        *(uint64_t *)(void *)(guest + v) = ident ? ident : (uint64_t)(uintptr_t)import_slots[i].fn;
+    }
+    int rc = me1_apply_function_imports(guest, LIFT_GUEST_SIZE);
+    for (unsigned i = 0; i < me1_object_slot_count; i++) {
+        uint64_t cell = LIFT_DATA_CELLS_OFF + (uint64_t)i * 64u;
+        memset(guest + cell, 0, 64);
+        *(uint64_t *)(void *)(guest + me1_object_slots[i].vaddr) = cell;
+        if (strcmp(me1_object_slots[i].name, "__stack_chk_guard") == 0)
+            *(uint64_t *)(void *)(guest + cell) = 0x5A5A5A5Aull;
+    }
+    return rc;
+}
