@@ -107,7 +107,20 @@ int main(int argc,char**argv){
  for(unsigned i=0;i<7;i++)if(!lift_fast_tbl[i]){fprintf(stderr,"MISSING_DEFAULT_ROUTE %u\n",i);return 77;}
  if(!lift_fast_hle_enabled){fprintf(stderr,"DEFAULT_MASTER_DISABLED\n");return 78;}
  lift_fast_trace_left=0;
- if(argc>2){assert(!mprotect(guest+0xe0000000ULL,4096,PROT_NONE));guest[0xdfffffff]=42;assert(call(1,0xdfffffff,0,0)==1);puts("EDGE_FALLBACK_PASS");return 0;}
+ if(argc>2){
+  extern uint64_t lift_fast_strlen(uint8_t*,uint64_t,uint64_t,uint64_t);
+  assert(!mprotect(guest+0xe0000000ULL,4096,PROT_NONE));
+  guest[0xdffffffe]='A';guest[0xdfffffff]=0;
+  assert(call(1,0xdffffffe,0,0)==1);
+  assert(call(1,0xdfffffff,0,0)==0);
+  lift_fast_hle_enabled=0;
+  assert(call(1,0xdffffffe,0,0)==1);
+  assert(call(1,0xdfffffff,0,0)==0);
+  lift_fast_hle_enabled=1;
+  guest[0xdfffffff]=42;
+  assert(lift_fast_strlen(guest,0xdfffffff,0,0)==UINT64_MAX);
+  puts("PASS edge accessible NUL fast and forced fallback; no-NUL direct sentinel");return 0;
+ }
  guest[0x2000]=4;guest[0x3000]=5;assert(call(0,0x2000,0x3000,1)==UINT64_MAX);
  memcpy(guest+0x2000,"abcd",5);assert(call(1,0x2000,0,0)==4);
  guest[0x2000]=65;guest[0x2001]=0;guest[0x2002]=0;guest[0x2003]=0;assert(call(2,0x2000,0,0)==1);
