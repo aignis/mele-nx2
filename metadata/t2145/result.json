@@ -1,0 +1,41 @@
+{
+  "task": "T2145",
+  "ready": false,
+  "production_modified": false,
+  "candidate_base": "T2118@965df563",
+  "contract": {
+    "indexed_post_op": "DisableAnisoIfSingleLod",
+    "valid_index": "0 <= post_op_tsharp_dw3_off < srt_info.flattened_bufsize_dw",
+    "invalid_index": "post_op_tsharp_dw3_off >= srt_info.flattened_bufsize_dw",
+    "unknown_location": 65535,
+    "invalid_runtime_result": "zero/null sampler without flattened buffer access"
+  },
+  "tests": {
+    "valid_preserved": 2,
+    "invalid_rejected": 2,
+    "host_compile_exit_code": 0,
+    "host_run_exit_code": 0,
+    "host_output": "T2145_SAMPLER_CONTRACT_PASS valid=2 rejected=2 bound=[0,16)",
+    "switch_serializer_compile_exit_code": 0,
+    "serializer_validation_sites": 2,
+    "asan_ubsan": true
+  },
+  "reused_without_rerun": {
+    "ir_evidence": "metadata/t2118/pipeline-cfg-host-result.json",
+    "ir_cases": 11,
+    "three_pass_compile": "metadata/t2118/compile-results.json"
+  },
+  "sha256": {
+    "resource_h": "8bae7ecea82b99a7fe4ea9f404cc339ff1bb8a9ab044564b2fda070db09afae7",
+    "serializer_cpp": "7a103534421ab08e6ba7c9c003211d6273ca7a687dbd7990744b3d49b2d32a58",
+    "fixture": "0860d9a0a06a9a418f09066cffb3037b1a0cb595bb748a611db00014557bb641"
+  },
+  "limits": [
+    "No byte-level Archive roundtrip or corrupt-length fuzzing was run",
+    "No remaining effective renderer consumer compilation was run",
+    "Sampler-image association, submission-ticket lifetime and renderer equivalence remain open",
+    "Candidate remains isolated under out/t2118-ir-contract/candidate; production is unchanged"
+  ],
+  "seconds": 36.978,
+  "status": "PASS_BOUNDED_NOT_READY"
+}

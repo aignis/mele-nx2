@@ -1,0 +1,91 @@
+{
+  "task": "T2145",
+  "status": "DONE_BOUNDED_CANDIDATE_NOT_READY",
+  "ready": false,
+  "integrable": false,
+  "branch": "entrega/t2118-ir-contract",
+  "starting_commit": "965df563",
+  "source_commit_before_receipt": "965df563f6d7feb74a113c0617d0d72b984043c9",
+  "production_modified": false,
+  "correction": {
+    "serializer_rejects": "DisableAnisoIfSingleLod when post_op_tsharp_dw3_off is not in [0, srt_info.flattened_bufsize_dw)",
+    "unknown_location": 65535,
+    "runtime_guard": "invalid metadata returns a zero/null sampler without reading flatbuf",
+    "valid_preserved": "last in-range index and non-indexed post-op",
+    "serializer_validation_sites": 2
+  },
+  "verification": {
+    "valid_preserved": 2,
+    "invalid_rejected": 2,
+    "host_asan_ubsan": "PASS",
+    "switch_serializer_compile": "PASS",
+    "ir_regressions": "REUSED_T2118_NOT_RERUN",
+    "ir_cases": 11,
+    "three_pass_switch_compile": "REUSED_T2118_NOT_RERUN"
+  },
+  "preserved_sources": [
+    {
+      "path": "out/t2145-sampler-contract/candidate/shader_recompiler/resource.h",
+      "sha256": "8bae7ecea82b99a7fe4ea9f404cc339ff1bb8a9ab044564b2fda070db09afae7"
+    },
+    {
+      "path": "out/t2145-sampler-contract/candidate/video_core/renderer_vulkan/vk_pipeline_serialization.cpp",
+      "sha256": "7a103534421ab08e6ba7c9c003211d6273ca7a687dbd7990744b3d49b2d32a58"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "out/t2145-sampler-contract/candidate/shader_recompiler/resource.h",
+      "sha256": "8bae7ecea82b99a7fe4ea9f404cc339ff1bb8a9ab044564b2fda070db09afae7",
+      "bytes": 8148
+    },
+    {
+      "path": "out/t2145-sampler-contract/candidate/video_core/renderer_vulkan/vk_pipeline_serialization.cpp",
+      "sha256": "7a103534421ab08e6ba7c9c003211d6273ca7a687dbd7990744b3d49b2d32a58",
+      "bytes": 33623
+    },
+    {
+      "path": "out/t2145-sampler-contract/host-compile.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "out/t2145-sampler-contract/host-run.log",
+      "sha256": "02473625a62eff18f04704ae2ab9d831ab09ad0edb94bbfb243f577f2d78edaf",
+      "bytes": 61
+    },
+    {
+      "path": "out/t2145-sampler-contract/result.json",
+      "sha256": "709898cf71c24c6d7c064c565780130459ecd75e99ddbe81a4d9eafa04e765fa",
+      "bytes": 1693
+    },
+    {
+      "path": "out/t2145-sampler-contract/switch-serializer-compile.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  ],
+  "reused_evidence": [
+    {
+      "path": "metadata/t2118/pipeline-cfg-host-result.json",
+      "sha256": "4c66a35d37457db919e36fde09118a5d291a622cc92184b8f6b3d5698d078224"
+    },
+    {
+      "path": "metadata/t2118/compile-results.json",
+      "sha256": "7bc4465f65b1fdafb6daea6b45b7e91297ebeb10f92f952b635ea6b75b27372f"
+    }
+  ],
+  "limits": [
+    "No byte-level Archive roundtrip or corrupt-length fuzzing was run",
+    "No remaining effective renderer consumer compilation was run",
+    "Sampler-image association, submission-ticket lifetime and renderer equivalence remain open",
+    "Candidate remains isolated under out/t2118-ir-contract/candidate; production is unchanged"
+  ],
+  "pending_coverage": [
+    "Archive byte roundtrip and corrupt-length fuzzing",
+    "Remaining effective renderer consumers and sampler-image association",
+    "Submission-ticket lifetime",
+    "Renderer/game-shader and physical equivalence"
+  ],
+  "utc": "2026-12-02T17:51:47.203378+00:00"
+}
