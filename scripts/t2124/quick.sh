@@ -1,6 +1,6 @@
 #!/bin/sh
 set -eu
-root=$(git rev-parse --show-toplevel)
+root=$(CDPATH= cd -- "$(dirname -- "$0")/../.." && pwd)
 build=/tmp/me1-build/t2124
 mkdir -p "$build"
 gcc -std=c11 -D_POSIX_C_SOURCE=200809L -O2 -Wall -Wextra -Werror -ffunction-sections -fdata-sections "$root/renderer/probe/test_sparse.c" -Wl,--gc-sections -lvulkan -o "$build/test"
