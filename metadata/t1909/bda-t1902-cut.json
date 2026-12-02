@@ -1,0 +1,70 @@
+{
+  "task": "T1902 stopped by T1909",
+  "utc": "2026-12-02T07:08:47.879135+00:00",
+  "status": "STOPPED_PARTIAL_NO_SCAN_OMISSION_APPROVAL",
+  "scope": "Static analysis only; no renderer change, compilation, NRO, FTP or scanner execution. Existing recipe gates remain closed.",
+  "effective_evidence_rechecked": [
+    {
+      "file": "vk_rasterizer.cpp",
+      "sha256": "8ab239535a6c67b942573ce64a0a09b282ab3cd3a1fac73cec4a20823fc04412",
+      "matches_existing_evidence": true
+    },
+    {
+      "file": "buffer_cache.cpp",
+      "sha256": "7d7ca6160055c84826c711ab6993e149cb7acf8cf153169c04ef957bcbbfdda7",
+      "matches_existing_evidence": true
+    },
+    {
+      "file": "buffer_cache.h",
+      "sha256": "a7cb690f945dbc4dbcdb135314abab64cea5b6d4b4aa4f39baff6143929e753d",
+      "matches_existing_evidence": true
+    },
+    {
+      "file": "fault_manager.cpp",
+      "sha256": "2942a4a6d167872b48ab131df8b724f2908a4ac28e269761cb02faf26b8db71d",
+      "matches_existing_evidence": true
+    },
+    {
+      "file": "t8_dirty_scanner.h",
+      "sha256": "366026fba75f05928fe0c0cc51d2d8579ce27cc076e240468c1c9f269be1affa",
+      "matches_existing_evidence": true
+    }
+  ],
+  "findings": [
+    {
+      "evidence": "vk_rasterizer.cpp:789-794 versus 807-825",
+      "finding": "BdaPagetable/FaultBuffer binding bypasses ordinary writable ObtainBuffer and InvalidateMemoryFromGPU range path; descriptor writable flag alone does not establish a guest payload writer."
+    },
+    {
+      "evidence": "buffer_cache.h:38-46; buffer_cache.cpp:794-827",
+      "finding": "Switch table indexes 16KiB guest caching pages, with 2^22 entries (36-bit arena). Register publishes device addresses; unregister clears entries. This is potential addressability, not the set of actual writes. Scanner pages are 4KiB; a caching page covers four scanner pages."
+    },
+    {
+      "evidence": "fault_manager.cpp:158-170",
+      "finding": "Faults feed FindBuffer asynchronously; not an exhaustive store log and not a visibility-completion event for guest payload. Already mapped destinations cannot be excluded from a future writer set using absence of faults."
+    },
+    {
+      "evidence": "buffer_cache.cpp:106-120,465-518; t8_dirty_scanner.h:208-232",
+      "finding": "Existing imported completion is conditional on gpu_modified_ranges. Unknown BDA writes cannot assume ordinary buffer ownership tracking. Full scanner invocation itself retains GPU-ownership and tracked/safety skips; it is not proof of GPU completion or a promise to hash every page."
+    }
+  ],
+  "supplementary_source_observation": {
+    "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler",
+    "locations": [
+      "backend/spirv/spirv_emit_context.h:147-172",
+      "backend/spirv/spirv_emit_context.cpp:1155-1241",
+      "ir/passes/shader_info_collection_pass.cpp:170-182"
+    ],
+    "observation": "Observed BDA pointer consumer EmitDwordMemoryRead performs OpLoad. DefineReadConst calls it; fault branch writes internal bitmap. is_written=true on BdaPagetable does not prove a guest payload store.",
+    "limitation": "Supplementary source only; correspondence to all inherited linked shader objects was NOT established. No claim that guest BDA stores exist, and no certified absence of them. The repository third_party shader has a different guest-store path and was not treated as effective."
+  },
+  "bounded_range_contract_design_only": {
+    "precondition": "First certify effective shader store/atomic consumers, address derivation and access widths; otherwise destination UNKNOWN.",
+    "range": "Given certified guest store interval [a,a+n) without overflow, invalidate every 4KiB page intersecting it. Without a narrower certified interval, use every reachable nonzero 16KiB table mapping, expanded to four scanner pages, including aliases.",
+    "topology": "A table snapshot is insufficient if register/unregister/reuse or queued table updates can change reachability before execution; retain union across command lifetime or reject narrowing. Cross-page physical access must have proven allocation bounds/translation, not an assumed second table lookup.",
+    "lifetime": "Before issue reject both cache hits and insertion for affected pages; retain busy state through ordered GPU completion AND successful existing CPU visibility/writeback where required. Publish revalidation after visibility. A pre-submit revision alone is insufficient.",
+    "unknown": "Unknown/out-of-table address, uncertain physical extent, unproved writer absence, incomplete lifetime/visibility or topology coverage => bypass entire proposed version cache, retaining existing ScanImage and all current global resets. No new waits, barriers or forced GPU-owned RAM hashes."
+  },
+  "conservative_action_now": "Leave original scanner unchanged and proposed omission cache disabled. Do not narrow using only fault ranges or BdaPagetable.is_written. No implementation authorized by this cut.",
+  "remaining_blocker": "Effective inherited shader writer/atomic consumer set and its completion/visibility coverage remain uncertified; T1909 stops further research. No physical or differential acceptance result."
+}
