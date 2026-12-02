@@ -1,0 +1,72 @@
+[
+  {
+    "path": "shader_recompiler/frontend/translate/scalar_flow.cpp",
+    "clean": true,
+    "sha256": "1885d629c1d9bca5e51d30de7b3fe0e9dbaf6c3b0bc202ae33837a5dc72b1183"
+  },
+  {
+    "path": "shader_recompiler/frontend/translate/vector_memory.cpp",
+    "clean": true,
+    "sha256": "6476409cd526d2a7b843434e7f19f458adb5ff895a25f4c3ea7343c8b1b94b07"
+  },
+  {
+    "path": "shader_recompiler/ir/ir_emitter.cpp",
+    "clean": true,
+    "sha256": "bf307e58080fb80a5f54524959a25af04b12101e6e417661ff7fc13d75fbf2b2"
+  },
+  {
+    "path": "shader_recompiler/ir/passes/constant_propagation_pass.cpp",
+    "clean": true,
+    "sha256": "ed9d0612bf764c3e0cb8f9ddcd07f16aa3e082b25ca6a9516f81cffe1a1a2bdf"
+  },
+  {
+    "path": "shader_recompiler/ir/passes/readlane_elimination_pass.cpp",
+    "clean": false,
+    "sha256": "a42d9b5388bb2cb2f72a861a12aa52b2b625f46f21898b93e61740610e593207"
+  },
+  {
+    "path": "shader_recompiler/ir/passes/shader_info_collection_pass.cpp",
+    "clean": true,
+    "sha256": "3b2a35ab2468323de0f248fcf6ca5148423889defa052af27beea17f351f36d2"
+  },
+  {
+    "path": "shader_recompiler/ir/passes/shared_memory_to_storage_pass.cpp",
+    "clean": true,
+    "sha256": "e56be707a4de4b97c2b5b8f5d01b242cf8d747b3abbbb749f0455425dc0056ea"
+  },
+  {
+    "path": "shader_recompiler/ir/passes/lower_user_clip_planes.cpp",
+    "clean": true,
+    "sha256": "1210926486036a158c1faea6bd6a2b48aa37e77682dd51e0a5c50d5799c0ac51"
+  },
+  {
+    "path": "shader_recompiler/backend/spirv/emit_spirv_context_get_set.cpp",
+    "clean": true,
+    "sha256": "ade21e00e27cb3ca9981806f97e40963dfaa08c6139fe9ab75a7b2558fa4b472"
+  },
+  {
+    "path": "shader_recompiler/backend/spirv/emit_spirv_image.cpp",
+    "clean": true,
+    "sha256": "533502aa826e849551636be6e9662847841fd6dd42773fff3ed81e00aecf4e36"
+  },
+  {
+    "path": "shader_recompiler/backend/spirv/emit_spirv_instructions.h",
+    "clean": true,
+    "sha256": "8eb9b1cea872c89dac2fd03ffc6ac5252af395f23b699c03493d4167b610f5df"
+  },
+  {
+    "path": "shader_recompiler/backend/spirv/spirv_emit_context.cpp",
+    "clean": true,
+    "sha256": "5519e6da3c07fc96c48ade506e3946c4fd19aa272f986e604ad8a01d3ffa10f9"
+  },
+  {
+    "path": "shader_recompiler/info.h",
+    "clean": true,
+    "sha256": "ab5449d8a374b1fecf91bfdd22e164777a44b30ad560847c73f20f12a30f5482"
+  },
+  {
+    "path": "shader_recompiler/ir/basic_block.cpp",
+    "clean": true,
+    "sha256": "786c471392f3db4e0141142688b7d09e5a2fa3ceb463006256c050f00d93d10e"
+  }
+]

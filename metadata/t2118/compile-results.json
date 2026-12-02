@@ -1,0 +1,719 @@
+[
+  {
+    "pass_name": "resource_discover_pass",
+    "command": [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-g++",
+      "-I/mnt/v/masseffect/me1-sw2/out/t2118-ir-contract/candidate",
+      "-I/mnt/v/masseffect/me1-sw2/out/t2107-sharp-fetch/source/header-overlay",
+      "-I/mnt/v/masseffect/me1-sw2/out/t2107-sharp-fetch/source/renderer/base133/layers/10",
+      "-I/mnt/v/masseffect/me1-sw2/out/t2107-sharp-fetch/source/renderer/base133/layers/01",
+      "-I/mnt/v/masseffect/me1-sw2/out/t2107-sharp-fetch/source/renderer/base133/layers/02",
+      "-I/mnt/v/masseffect/me1-sw2/out/t2107-sharp-fetch/source/renderer/base133/layers/03",
+      "-I/mnt/v/masseffect/me1-sw2/out/t2107-sharp-fetch/source/renderer/base133/layers/11",
+      "-I/mnt/v/masseffect/me1-sw2/out/t2107-sharp-fetch/source/renderer/base133/layers/05",
+      "-I/mnt/v/masseffect/me1-sw2/out/t2107-sharp-fetch/source/renderer/base133/layers/06",
+      "-I/mnt/v/masseffect/me1-sw2/out/t2107-sharp-fetch/source/renderer/base133/layers/08",
+      "-I/mnt/v/masseffect/me1-sw2/out/t2107-sharp-fetch/source/renderer/base133/layers/09",
+      "-DT577_ENABLE=1",
+      "-I/mnt/v/masseffect/me1-sw2/out/t2107-sharp-fetch/source/renderer/base133/base",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/vulkan-headers/include",
+      "-I/mnt/v/masseffect/me1-sw2/out/t2107-sharp-fetch/source/renderer/base133/base",
+      "-DLIFT_T73_SIX_CORE",
+      "-DLIFT_SYNC_CHECKS",
+      "-std=gnu++23",
+      "-O2",
+      "-DNDEBUG",
+      "-D__SWITCH__",
+      "-DFMT_HEADER_ONLY",
+      "-DSPDLOG_HEADER_ONLY",
+      "-DVULKAN_HPP_ENABLE_DYNAMIC_LOADER_TOOL=0",
+      "-mcpu=cortex-a78c+crypto",
+      "-mtp=soft",
+      "-fPIE",
+      "-fmax-errors=3",
+      "-Wno-attributes",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-I/home/icasula/e3-t5-f952-20261123/build/shadnet_proto_gen",
+      "-I/home/icasula/e3-t5-f952-20261123/build/src/video_core/host_shaders/include",
+      "-I/home/icasula/e3-t5-f952-20261123/build/src/imgui/renderer/generated_fonts",
+      "-I/home/icasula/e3-t5-f952-20261123/build/_cmrc/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/spdlog/include",
+      "-I/home/icasula/e3-t5-f952-20261123/build/_deps/fmt-src/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/magic_enum/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/toml11/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/robin-map/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/tracy/public",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/renderdoc",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ffmpeg-core/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/dear_imgui",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ImGuiFileDialog",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/gcn/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/half/include",
+      "-I/home/icasula/e3-t5-f952-20261123/build/_deps/zlib-build",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/zlib-ng",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/libpng",
+      "-I/home/icasula/e3-t5-f952-20261123/build/externals/libpng",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/minimp3",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/align/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/range/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/optional/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/utility/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/tuple/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/iterator/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/vma/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/LibAtrac9/C/src",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/src/../include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/externals/SPIRV-Headers/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/vulkan-headers/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/xxhash",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/zydis/include",
+      "-I/home/icasula/e3-t5-f952-20261123/build/externals/zydis",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/zydis/dependencies/zycore/include",
+      "-I/home/icasula/e3-t5-f952-20261123/build/externals/zydis/zycore",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/glslang/glslang/..",
+      "-I/home/icasula/e3-t5-f952-20261123/build/include",
+      "-I/home/icasula/e3-t5-f952-20261123/build/externals/glslang",
+      "-I/home/icasula/e3-t5-f952-20261123/build/externals/sdl3/include-revision",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/sdl3/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/pugixml/src",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/stb",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/hwinfo/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/json/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/miniz",
+      "-I/home/icasula/e3-t5-f952-20261123/build/externals/miniz",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libAACdec/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libFDK/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libSYS/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libArithCoding/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libMpegTPDec/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libSBRdec/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libPCMutils/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libDRCdec/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libSACdec/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/CLI11/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/openal-soft/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/openal-soft/include/AL",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/cpp-httplib",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/miniupnp/miniupnpc/include",
+      "-I/home/icasula/e3-t5-f952-20261123/build/externals/freetype/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/freetype/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/protobuf/src",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/abseil-cpp",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/protobuf/third_party/utf8_range",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/zarchive/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/libusb/libusb",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/discord-rpc/include",
+      "-I/opt/devkitpro/libounce/include",
+      "-I/opt/devkitpro/libnx/include",
+      "-I/opt/devkitpro/portlibs/switch2/include",
+      "-mno-outline-atomics",
+      "-D__SWITCH2__",
+      "-include",
+      "/mnt/v/masseffect/me1-sw2/out/t2107-sharp-fetch/source/renderer/base133/layers/02/t8_guest_memory.h",
+      "-DT292_BUFFER_GC=1",
+      "-DT292_BUDGET_MIB=0",
+      "-DME1_HOST_IMPORT_BUFFERS=1",
+      "-DME1_HOST_IMPORT_BUFFERS=1",
+      "-DXBYAK_DONT_USE_MMAP",
+      "-c",
+      "/mnt/v/masseffect/me1-sw2/out/t2118-ir-contract/candidate/shader_recompiler/ir/passes/resource_discover_pass.cpp",
+      "-o",
+      "/tmp/me1-build/t2118/resource_discover_pass.o"
+    ],
+    "source_sha256": "e7b76687ff02e1a0e08a7e2db216ec372e00e0a9ed4f610c1d61c26fc490013c",
+    "exit_code": 0,
+    "seconds": 17.568472890008707,
+    "log": "out/t2118-ir-contract/resource_discover_pass.log",
+    "object_sha256": "4310bbcf5604d34f93a05c659560dfdc50bfd3fc21227512409bc7bc024dd070",
+    "candidate_manifest": [
+      {
+        "path": "shader_recompiler/backend/spirv/emit_spirv_context_get_set.cpp",
+        "sha256": "ade21e00e27cb3ca9981806f97e40963dfaa08c6139fe9ab75a7b2558fa4b472"
+      },
+      {
+        "path": "shader_recompiler/backend/spirv/emit_spirv_image.cpp",
+        "sha256": "533502aa826e849551636be6e9662847841fd6dd42773fff3ed81e00aecf4e36"
+      },
+      {
+        "path": "shader_recompiler/backend/spirv/emit_spirv_instructions.h",
+        "sha256": "8eb9b1cea872c89dac2fd03ffc6ac5252af395f23b699c03493d4167b610f5df"
+      },
+      {
+        "path": "shader_recompiler/backend/spirv/spirv_emit_context.cpp",
+        "sha256": "5519e6da3c07fc96c48ade506e3946c4fd19aa272f986e604ad8a01d3ffa10f9"
+      },
+      {
+        "path": "shader_recompiler/frontend/translate/scalar_flow.cpp",
+        "sha256": "1885d629c1d9bca5e51d30de7b3fe0e9dbaf6c3b0bc202ae33837a5dc72b1183"
+      },
+      {
+        "path": "shader_recompiler/frontend/translate/vector_memory.cpp",
+        "sha256": "6476409cd526d2a7b843434e7f19f458adb5ff895a25f4c3ea7343c8b1b94b07"
+      },
+      {
+        "path": "shader_recompiler/info.h",
+        "sha256": "ab5449d8a374b1fecf91bfdd22e164777a44b30ad560847c73f20f12a30f5482"
+      },
+      {
+        "path": "shader_recompiler/ir/basic_block.cpp",
+        "sha256": "786c471392f3db4e0141142688b7d09e5a2fa3ceb463006256c050f00d93d10e"
+      },
+      {
+        "path": "shader_recompiler/ir/ir_emitter.cpp",
+        "sha256": "bf307e58080fb80a5f54524959a25af04b12101e6e417661ff7fc13d75fbf2b2"
+      },
+      {
+        "path": "shader_recompiler/ir/ir_emitter.h",
+        "sha256": "c627741b1bc64ed22d9990683447e732a419b2622fbf2e7f3910c4859c5747a1"
+      },
+      {
+        "path": "shader_recompiler/ir/opcodes.h",
+        "sha256": "8719158933e4cb9a086de0c89ade863dc08f76936ebb0eed35b4200f6251751a"
+      },
+      {
+        "path": "shader_recompiler/ir/opcodes.inc",
+        "sha256": "bd93457d55de8166c1bb82b51f4b2f4fe7294c626eebacad719e068887afcaf9"
+      },
+      {
+        "path": "shader_recompiler/ir/passes/constant_propagation_pass.cpp",
+        "sha256": "ed9d0612bf764c3e0cb8f9ddcd07f16aa3e082b25ca6a9516f81cffe1a1a2bdf"
+      },
+      {
+        "path": "shader_recompiler/ir/passes/flatten_extended_userdata_pass.cpp",
+        "sha256": "ef2a410452c458a5b42dfec166e166459441c9eaf47e29c031e9d102a54f4b3d"
+      },
+      {
+        "path": "shader_recompiler/ir/passes/ir_passes.h",
+        "sha256": "668ebeade2940df6d1af9990b0d21d66d68712c1d9d72d1f40f177c97f43358e"
+      },
+      {
+        "path": "shader_recompiler/ir/passes/lower_user_clip_planes.cpp",
+        "sha256": "1210926486036a158c1faea6bd6a2b48aa37e77682dd51e0a5c50d5799c0ac51"
+      },
+      {
+        "path": "shader_recompiler/ir/passes/resource_discover_pass.cpp",
+        "sha256": "e7b76687ff02e1a0e08a7e2db216ec372e00e0a9ed4f610c1d61c26fc490013c"
+      },
+      {
+        "path": "shader_recompiler/ir/passes/resource_pass.h",
+        "sha256": "b831f9c20422c96f81965a691f6be918dbd1d3a0ca54722286c84a1c128ab4a2"
+      },
+      {
+        "path": "shader_recompiler/ir/passes/resource_patching_pass.cpp",
+        "sha256": "77236b509c7b7ee1286d527344b8829a9445e12feccc9733d880447e932ed0e3"
+      },
+      {
+        "path": "shader_recompiler/ir/passes/shader_info_collection_pass.cpp",
+        "sha256": "3b2a35ab2468323de0f248fcf6ca5148423889defa052af27beea17f351f36d2"
+      },
+      {
+        "path": "shader_recompiler/ir/passes/shared_memory_to_storage_pass.cpp",
+        "sha256": "e56be707a4de4b97c2b5b8f5d01b242cf8d747b3abbbb749f0455425dc0056ea"
+      },
+      {
+        "path": "shader_recompiler/ir/passes/srt.h",
+        "sha256": "b64fd1de0d4718fea07e2ce7c5b3de0fd8b22eac0bd20df0d1f047f0e825d7b7"
+      },
+      {
+        "path": "shader_recompiler/ir/passes/srt_runtime.h",
+        "sha256": "4d6ef7fd1703ea204e710985f4f67767a2eb0382b2440ce3b28d4a163a802987"
+      },
+      {
+        "path": "shader_recompiler/ir/reg.h",
+        "sha256": "9fd7a66abf0f4db82787be84e5b69ba45d3d4bb48ba3523d472fa9e8bc74cac2"
+      },
+      {
+        "path": "shader_recompiler/ir/srt_gvn_table.h",
+        "sha256": "bc8d35c503ff16fcdb3a9ef54e1b610cfbbd31436e5f63cba2c81b715991511a"
+      },
+      {
+        "path": "shader_recompiler/ir/value.h",
+        "sha256": "07ca41098a1b8f481775cc0d208d5cbf19279d5c11697149f8d65ee30586deb4"
+      },
+      {
+        "path": "shader_recompiler/resource.h",
+        "sha256": "68a7ad6a138d33762f86308dba4777ebf32e6983d984de6340a7249d6587384f"
+      }
+    ]
+  },
+  {
+    "pass_name": "flatten_extended_userdata_pass",
+    "command": [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-g++",
+      "-I/mnt/v/masseffect/me1-sw2/out/t2118-ir-contract/candidate",
+      "-I/mnt/v/masseffect/me1-sw2/out/t2107-sharp-fetch/source/header-overlay",
+      "-I/mnt/v/masseffect/me1-sw2/out/t2107-sharp-fetch/source/renderer/base133/layers/10",
+      "-I/mnt/v/masseffect/me1-sw2/out/t2107-sharp-fetch/source/renderer/base133/layers/01",
+      "-I/mnt/v/masseffect/me1-sw2/out/t2107-sharp-fetch/source/renderer/base133/layers/02",
+      "-I/mnt/v/masseffect/me1-sw2/out/t2107-sharp-fetch/source/renderer/base133/layers/03",
+      "-I/mnt/v/masseffect/me1-sw2/out/t2107-sharp-fetch/source/renderer/base133/layers/11",
+      "-I/mnt/v/masseffect/me1-sw2/out/t2107-sharp-fetch/source/renderer/base133/layers/05",
+      "-I/mnt/v/masseffect/me1-sw2/out/t2107-sharp-fetch/source/renderer/base133/layers/06",
+      "-I/mnt/v/masseffect/me1-sw2/out/t2107-sharp-fetch/source/renderer/base133/layers/08",
+      "-I/mnt/v/masseffect/me1-sw2/out/t2107-sharp-fetch/source/renderer/base133/layers/09",
+      "-DT577_ENABLE=1",
+      "-I/mnt/v/masseffect/me1-sw2/out/t2107-sharp-fetch/source/renderer/base133/base",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/vulkan-headers/include",
+      "-I/mnt/v/masseffect/me1-sw2/out/t2107-sharp-fetch/source/renderer/base133/base",
+      "-DLIFT_T73_SIX_CORE",
+      "-DLIFT_SYNC_CHECKS",
+      "-std=gnu++23",
+      "-O2",
+      "-DNDEBUG",
+      "-D__SWITCH__",
+      "-DFMT_HEADER_ONLY",
+      "-DSPDLOG_HEADER_ONLY",
+      "-DVULKAN_HPP_ENABLE_DYNAMIC_LOADER_TOOL=0",
+      "-mcpu=cortex-a78c+crypto",
+      "-mtp=soft",
+      "-fPIE",
+      "-fmax-errors=3",
+      "-Wno-attributes",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-I/home/icasula/e3-t5-f952-20261123/build/shadnet_proto_gen",
+      "-I/home/icasula/e3-t5-f952-20261123/build/src/video_core/host_shaders/include",
+      "-I/home/icasula/e3-t5-f952-20261123/build/src/imgui/renderer/generated_fonts",
+      "-I/home/icasula/e3-t5-f952-20261123/build/_cmrc/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/spdlog/include",
+      "-I/home/icasula/e3-t5-f952-20261123/build/_deps/fmt-src/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/magic_enum/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/toml11/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/robin-map/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/tracy/public",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/renderdoc",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ffmpeg-core/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/dear_imgui",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ImGuiFileDialog",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/gcn/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/half/include",
+      "-I/home/icasula/e3-t5-f952-20261123/build/_deps/zlib-build",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/zlib-ng",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/libpng",
+      "-I/home/icasula/e3-t5-f952-20261123/build/externals/libpng",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/minimp3",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/align/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/range/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/optional/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/utility/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/tuple/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/iterator/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/vma/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/LibAtrac9/C/src",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/src/../include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/externals/SPIRV-Headers/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/vulkan-headers/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/xxhash",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/zydis/include",
+      "-I/home/icasula/e3-t5-f952-20261123/build/externals/zydis",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/zydis/dependencies/zycore/include",
+      "-I/home/icasula/e3-t5-f952-20261123/build/externals/zydis/zycore",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/glslang/glslang/..",
+      "-I/home/icasula/e3-t5-f952-20261123/build/include",
+      "-I/home/icasula/e3-t5-f952-20261123/build/externals/glslang",
+      "-I/home/icasula/e3-t5-f952-20261123/build/externals/sdl3/include-revision",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/sdl3/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/pugixml/src",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/stb",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/hwinfo/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/json/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/miniz",
+      "-I/home/icasula/e3-t5-f952-20261123/build/externals/miniz",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libAACdec/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libFDK/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libSYS/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libArithCoding/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libMpegTPDec/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libSBRdec/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libPCMutils/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libDRCdec/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libSACdec/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/CLI11/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/openal-soft/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/openal-soft/include/AL",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/cpp-httplib",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/miniupnp/miniupnpc/include",
+      "-I/home/icasula/e3-t5-f952-20261123/build/externals/freetype/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/freetype/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/protobuf/src",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/abseil-cpp",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/protobuf/third_party/utf8_range",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/zarchive/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/libusb/libusb",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/discord-rpc/include",
+      "-I/opt/devkitpro/libounce/include",
+      "-I/opt/devkitpro/libnx/include",
+      "-I/opt/devkitpro/portlibs/switch2/include",
+      "-mno-outline-atomics",
+      "-D__SWITCH2__",
+      "-include",
+      "/mnt/v/masseffect/me1-sw2/out/t2107-sharp-fetch/source/renderer/base133/layers/02/t8_guest_memory.h",
+      "-DT292_BUFFER_GC=1",
+      "-DT292_BUDGET_MIB=0",
+      "-DME1_HOST_IMPORT_BUFFERS=1",
+      "-DME1_HOST_IMPORT_BUFFERS=1",
+      "-DXBYAK_DONT_USE_MMAP",
+      "-c",
+      "/mnt/v/masseffect/me1-sw2/out/t2118-ir-contract/candidate/shader_recompiler/ir/passes/flatten_extended_userdata_pass.cpp",
+      "-o",
+      "/tmp/me1-build/t2118/flatten_extended_userdata_pass.o"
+    ],
+    "source_sha256": "ef2a410452c458a5b42dfec166e166459441c9eaf47e29c031e9d102a54f4b3d",
+    "exit_code": 0,
+    "seconds": 19.79637163100415,
+    "log": "out/t2118-ir-contract/flatten_extended_userdata_pass.log",
+    "object_sha256": "d7d148966196120d4262acb3df769cf5262580abc783324601fd08b40113e5de",
+    "candidate_manifest": [
+      {
+        "path": "shader_recompiler/backend/spirv/emit_spirv_context_get_set.cpp",
+        "sha256": "ade21e00e27cb3ca9981806f97e40963dfaa08c6139fe9ab75a7b2558fa4b472"
+      },
+      {
+        "path": "shader_recompiler/backend/spirv/emit_spirv_image.cpp",
+        "sha256": "533502aa826e849551636be6e9662847841fd6dd42773fff3ed81e00aecf4e36"
+      },
+      {
+        "path": "shader_recompiler/backend/spirv/emit_spirv_instructions.h",
+        "sha256": "8eb9b1cea872c89dac2fd03ffc6ac5252af395f23b699c03493d4167b610f5df"
+      },
+      {
+        "path": "shader_recompiler/backend/spirv/spirv_emit_context.cpp",
+        "sha256": "5519e6da3c07fc96c48ade506e3946c4fd19aa272f986e604ad8a01d3ffa10f9"
+      },
+      {
+        "path": "shader_recompiler/frontend/translate/scalar_flow.cpp",
+        "sha256": "1885d629c1d9bca5e51d30de7b3fe0e9dbaf6c3b0bc202ae33837a5dc72b1183"
+      },
+      {
+        "path": "shader_recompiler/frontend/translate/vector_memory.cpp",
+        "sha256": "6476409cd526d2a7b843434e7f19f458adb5ff895a25f4c3ea7343c8b1b94b07"
+      },
+      {
+        "path": "shader_recompiler/info.h",
+        "sha256": "ab5449d8a374b1fecf91bfdd22e164777a44b30ad560847c73f20f12a30f5482"
+      },
+      {
+        "path": "shader_recompiler/ir/basic_block.cpp",
+        "sha256": "786c471392f3db4e0141142688b7d09e5a2fa3ceb463006256c050f00d93d10e"
+      },
+      {
+        "path": "shader_recompiler/ir/ir_emitter.cpp",
+        "sha256": "bf307e58080fb80a5f54524959a25af04b12101e6e417661ff7fc13d75fbf2b2"
+      },
+      {
+        "path": "shader_recompiler/ir/ir_emitter.h",
+        "sha256": "c627741b1bc64ed22d9990683447e732a419b2622fbf2e7f3910c4859c5747a1"
+      },
+      {
+        "path": "shader_recompiler/ir/opcodes.h",
+        "sha256": "8719158933e4cb9a086de0c89ade863dc08f76936ebb0eed35b4200f6251751a"
+      },
+      {
+        "path": "shader_recompiler/ir/opcodes.inc",
+        "sha256": "bd93457d55de8166c1bb82b51f4b2f4fe7294c626eebacad719e068887afcaf9"
+      },
+      {
+        "path": "shader_recompiler/ir/passes/constant_propagation_pass.cpp",
+        "sha256": "ed9d0612bf764c3e0cb8f9ddcd07f16aa3e082b25ca6a9516f81cffe1a1a2bdf"
+      },
+      {
+        "path": "shader_recompiler/ir/passes/flatten_extended_userdata_pass.cpp",
+        "sha256": "ef2a410452c458a5b42dfec166e166459441c9eaf47e29c031e9d102a54f4b3d"
+      },
+      {
+        "path": "shader_recompiler/ir/passes/ir_passes.h",
+        "sha256": "668ebeade2940df6d1af9990b0d21d66d68712c1d9d72d1f40f177c97f43358e"
+      },
+      {
+        "path": "shader_recompiler/ir/passes/lower_user_clip_planes.cpp",
+        "sha256": "1210926486036a158c1faea6bd6a2b48aa37e77682dd51e0a5c50d5799c0ac51"
+      },
+      {
+        "path": "shader_recompiler/ir/passes/resource_discover_pass.cpp",
+        "sha256": "e7b76687ff02e1a0e08a7e2db216ec372e00e0a9ed4f610c1d61c26fc490013c"
+      },
+      {
+        "path": "shader_recompiler/ir/passes/resource_pass.h",
+        "sha256": "b831f9c20422c96f81965a691f6be918dbd1d3a0ca54722286c84a1c128ab4a2"
+      },
+      {
+        "path": "shader_recompiler/ir/passes/resource_patching_pass.cpp",
+        "sha256": "77236b509c7b7ee1286d527344b8829a9445e12feccc9733d880447e932ed0e3"
+      },
+      {
+        "path": "shader_recompiler/ir/passes/shader_info_collection_pass.cpp",
+        "sha256": "3b2a35ab2468323de0f248fcf6ca5148423889defa052af27beea17f351f36d2"
+      },
+      {
+        "path": "shader_recompiler/ir/passes/shared_memory_to_storage_pass.cpp",
+        "sha256": "e56be707a4de4b97c2b5b8f5d01b242cf8d747b3abbbb749f0455425dc0056ea"
+      },
+      {
+        "path": "shader_recompiler/ir/passes/srt.h",
+        "sha256": "b64fd1de0d4718fea07e2ce7c5b3de0fd8b22eac0bd20df0d1f047f0e825d7b7"
+      },
+      {
+        "path": "shader_recompiler/ir/passes/srt_runtime.h",
+        "sha256": "4d6ef7fd1703ea204e710985f4f67767a2eb0382b2440ce3b28d4a163a802987"
+      },
+      {
+        "path": "shader_recompiler/ir/reg.h",
+        "sha256": "9fd7a66abf0f4db82787be84e5b69ba45d3d4bb48ba3523d472fa9e8bc74cac2"
+      },
+      {
+        "path": "shader_recompiler/ir/srt_gvn_table.h",
+        "sha256": "bc8d35c503ff16fcdb3a9ef54e1b610cfbbd31436e5f63cba2c81b715991511a"
+      },
+      {
+        "path": "shader_recompiler/ir/value.h",
+        "sha256": "07ca41098a1b8f481775cc0d208d5cbf19279d5c11697149f8d65ee30586deb4"
+      },
+      {
+        "path": "shader_recompiler/resource.h",
+        "sha256": "68a7ad6a138d33762f86308dba4777ebf32e6983d984de6340a7249d6587384f"
+      }
+    ]
+  },
+  {
+    "pass_name": "resource_patching_pass",
+    "command": [
+      "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-g++",
+      "-I/mnt/v/masseffect/me1-sw2/out/t2118-ir-contract/candidate",
+      "-I/mnt/v/masseffect/me1-sw2/out/t2107-sharp-fetch/source/header-overlay",
+      "-I/mnt/v/masseffect/me1-sw2/out/t2107-sharp-fetch/source/renderer/base133/layers/10",
+      "-I/mnt/v/masseffect/me1-sw2/out/t2107-sharp-fetch/source/renderer/base133/layers/01",
+      "-I/mnt/v/masseffect/me1-sw2/out/t2107-sharp-fetch/source/renderer/base133/layers/02",
+      "-I/mnt/v/masseffect/me1-sw2/out/t2107-sharp-fetch/source/renderer/base133/layers/03",
+      "-I/mnt/v/masseffect/me1-sw2/out/t2107-sharp-fetch/source/renderer/base133/layers/11",
+      "-I/mnt/v/masseffect/me1-sw2/out/t2107-sharp-fetch/source/renderer/base133/layers/05",
+      "-I/mnt/v/masseffect/me1-sw2/out/t2107-sharp-fetch/source/renderer/base133/layers/06",
+      "-I/mnt/v/masseffect/me1-sw2/out/t2107-sharp-fetch/source/renderer/base133/layers/08",
+      "-I/mnt/v/masseffect/me1-sw2/out/t2107-sharp-fetch/source/renderer/base133/layers/09",
+      "-DT577_ENABLE=1",
+      "-I/mnt/v/masseffect/me1-sw2/out/t2107-sharp-fetch/source/renderer/base133/base",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/vulkan-headers/include",
+      "-I/mnt/v/masseffect/me1-sw2/out/t2107-sharp-fetch/source/renderer/base133/base",
+      "-DLIFT_T73_SIX_CORE",
+      "-DLIFT_SYNC_CHECKS",
+      "-std=gnu++23",
+      "-O2",
+      "-DNDEBUG",
+      "-D__SWITCH__",
+      "-DFMT_HEADER_ONLY",
+      "-DSPDLOG_HEADER_ONLY",
+      "-DVULKAN_HPP_ENABLE_DYNAMIC_LOADER_TOOL=0",
+      "-mcpu=cortex-a78c+crypto",
+      "-mtp=soft",
+      "-fPIE",
+      "-fmax-errors=3",
+      "-Wno-attributes",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-I/home/icasula/e3-t5-f952-20261123/build/shadnet_proto_gen",
+      "-I/home/icasula/e3-t5-f952-20261123/build/src/video_core/host_shaders/include",
+      "-I/home/icasula/e3-t5-f952-20261123/build/src/imgui/renderer/generated_fonts",
+      "-I/home/icasula/e3-t5-f952-20261123/build/_cmrc/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/spdlog/include",
+      "-I/home/icasula/e3-t5-f952-20261123/build/_deps/fmt-src/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/magic_enum/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/toml11/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/robin-map/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/tracy/public",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/renderdoc",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ffmpeg-core/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/dear_imgui",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ImGuiFileDialog",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/gcn/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/half/include",
+      "-I/home/icasula/e3-t5-f952-20261123/build/_deps/zlib-build",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/zlib-ng",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/libpng",
+      "-I/home/icasula/e3-t5-f952-20261123/build/externals/libpng",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/minimp3",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/align/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/range/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/optional/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/utility/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/tuple/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/iterator/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/vma/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/LibAtrac9/C/src",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/src/../include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/sirit/externals/SPIRV-Headers/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/vulkan-headers/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/xxhash",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/zydis/include",
+      "-I/home/icasula/e3-t5-f952-20261123/build/externals/zydis",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/zydis/dependencies/zycore/include",
+      "-I/home/icasula/e3-t5-f952-20261123/build/externals/zydis/zycore",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/glslang/glslang/..",
+      "-I/home/icasula/e3-t5-f952-20261123/build/include",
+      "-I/home/icasula/e3-t5-f952-20261123/build/externals/glslang",
+      "-I/home/icasula/e3-t5-f952-20261123/build/externals/sdl3/include-revision",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/sdl3/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/pugixml/src",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/stb",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/hwinfo/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/json/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/miniz",
+      "-I/home/icasula/e3-t5-f952-20261123/build/externals/miniz",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libAACdec/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libFDK/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libSYS/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libArithCoding/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libMpegTPDec/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libSBRdec/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libPCMutils/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libDRCdec/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/aacdec/fdk-aac/libSACdec/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/CLI11/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/openal-soft/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/openal-soft/include/AL",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/cpp-httplib",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/miniupnp/miniupnpc/include",
+      "-I/home/icasula/e3-t5-f952-20261123/build/externals/freetype/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/freetype/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/protobuf/src",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/abseil-cpp",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/protobuf/third_party/utf8_range",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/zarchive/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/libusb/libusb",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/discord-rpc/include",
+      "-I/opt/devkitpro/libounce/include",
+      "-I/opt/devkitpro/libnx/include",
+      "-I/opt/devkitpro/portlibs/switch2/include",
+      "-mno-outline-atomics",
+      "-D__SWITCH2__",
+      "-include",
+      "/mnt/v/masseffect/me1-sw2/out/t2107-sharp-fetch/source/renderer/base133/layers/02/t8_guest_memory.h",
+      "-DT292_BUFFER_GC=1",
+      "-DT292_BUDGET_MIB=0",
+      "-DME1_HOST_IMPORT_BUFFERS=1",
+      "-DME1_HOST_IMPORT_BUFFERS=1",
+      "-DXBYAK_DONT_USE_MMAP",
+      "-c",
+      "/mnt/v/masseffect/me1-sw2/out/t2118-ir-contract/candidate/shader_recompiler/ir/passes/resource_patching_pass.cpp",
+      "-o",
+      "/tmp/me1-build/t2118/resource_patching_pass.o"
+    ],
+    "source_sha256": "77236b509c7b7ee1286d527344b8829a9445e12feccc9733d880447e932ed0e3",
+    "exit_code": 0,
+    "seconds": 20.657561148997047,
+    "log": "out/t2118-ir-contract/resource_patching_pass.log",
+    "object_sha256": "290c6e8f8bd0769b21c0edc3fd4782ee05a67fd5388751d75c0a9ef6f139f27e",
+    "candidate_manifest": [
+      {
+        "path": "shader_recompiler/backend/spirv/emit_spirv_context_get_set.cpp",
+        "sha256": "ade21e00e27cb3ca9981806f97e40963dfaa08c6139fe9ab75a7b2558fa4b472"
+      },
+      {
+        "path": "shader_recompiler/backend/spirv/emit_spirv_image.cpp",
+        "sha256": "533502aa826e849551636be6e9662847841fd6dd42773fff3ed81e00aecf4e36"
+      },
+      {
+        "path": "shader_recompiler/backend/spirv/emit_spirv_instructions.h",
+        "sha256": "8eb9b1cea872c89dac2fd03ffc6ac5252af395f23b699c03493d4167b610f5df"
+      },
+      {
+        "path": "shader_recompiler/backend/spirv/spirv_emit_context.cpp",
+        "sha256": "5519e6da3c07fc96c48ade506e3946c4fd19aa272f986e604ad8a01d3ffa10f9"
+      },
+      {
+        "path": "shader_recompiler/frontend/translate/scalar_flow.cpp",
+        "sha256": "1885d629c1d9bca5e51d30de7b3fe0e9dbaf6c3b0bc202ae33837a5dc72b1183"
+      },
+      {
+        "path": "shader_recompiler/frontend/translate/vector_memory.cpp",
+        "sha256": "6476409cd526d2a7b843434e7f19f458adb5ff895a25f4c3ea7343c8b1b94b07"
+      },
+      {
+        "path": "shader_recompiler/info.h",
+        "sha256": "ab5449d8a374b1fecf91bfdd22e164777a44b30ad560847c73f20f12a30f5482"
+      },
+      {
+        "path": "shader_recompiler/ir/basic_block.cpp",
+        "sha256": "786c471392f3db4e0141142688b7d09e5a2fa3ceb463006256c050f00d93d10e"
+      },
+      {
+        "path": "shader_recompiler/ir/ir_emitter.cpp",
+        "sha256": "bf307e58080fb80a5f54524959a25af04b12101e6e417661ff7fc13d75fbf2b2"
+      },
+      {
+        "path": "shader_recompiler/ir/ir_emitter.h",
+        "sha256": "c627741b1bc64ed22d9990683447e732a419b2622fbf2e7f3910c4859c5747a1"
+      },
+      {
+        "path": "shader_recompiler/ir/opcodes.h",
+        "sha256": "8719158933e4cb9a086de0c89ade863dc08f76936ebb0eed35b4200f6251751a"
+      },
+      {
+        "path": "shader_recompiler/ir/opcodes.inc",
+        "sha256": "bd93457d55de8166c1bb82b51f4b2f4fe7294c626eebacad719e068887afcaf9"
+      },
+      {
+        "path": "shader_recompiler/ir/passes/constant_propagation_pass.cpp",
+        "sha256": "ed9d0612bf764c3e0cb8f9ddcd07f16aa3e082b25ca6a9516f81cffe1a1a2bdf"
+      },
+      {
+        "path": "shader_recompiler/ir/passes/flatten_extended_userdata_pass.cpp",
+        "sha256": "ef2a410452c458a5b42dfec166e166459441c9eaf47e29c031e9d102a54f4b3d"
+      },
+      {
+        "path": "shader_recompiler/ir/passes/ir_passes.h",
+        "sha256": "668ebeade2940df6d1af9990b0d21d66d68712c1d9d72d1f40f177c97f43358e"
+      },
+      {
+        "path": "shader_recompiler/ir/passes/lower_user_clip_planes.cpp",
+        "sha256": "1210926486036a158c1faea6bd6a2b48aa37e77682dd51e0a5c50d5799c0ac51"
+      },
+      {
+        "path": "shader_recompiler/ir/passes/resource_discover_pass.cpp",
+        "sha256": "e7b76687ff02e1a0e08a7e2db216ec372e00e0a9ed4f610c1d61c26fc490013c"
+      },
+      {
+        "path": "shader_recompiler/ir/passes/resource_pass.h",
+        "sha256": "b831f9c20422c96f81965a691f6be918dbd1d3a0ca54722286c84a1c128ab4a2"
+      },
+      {
+        "path": "shader_recompiler/ir/passes/resource_patching_pass.cpp",
+        "sha256": "77236b509c7b7ee1286d527344b8829a9445e12feccc9733d880447e932ed0e3"
+      },
+      {
+        "path": "shader_recompiler/ir/passes/shader_info_collection_pass.cpp",
+        "sha256": "3b2a35ab2468323de0f248fcf6ca5148423889defa052af27beea17f351f36d2"
+      },
+      {
+        "path": "shader_recompiler/ir/passes/shared_memory_to_storage_pass.cpp",
+        "sha256": "e56be707a4de4b97c2b5b8f5d01b242cf8d747b3abbbb749f0455425dc0056ea"
+      },
+      {
+        "path": "shader_recompiler/ir/passes/srt.h",
+        "sha256": "b64fd1de0d4718fea07e2ce7c5b3de0fd8b22eac0bd20df0d1f047f0e825d7b7"
+      },
+      {
+        "path": "shader_recompiler/ir/passes/srt_runtime.h",
+        "sha256": "4d6ef7fd1703ea204e710985f4f67767a2eb0382b2440ce3b28d4a163a802987"
+      },
+      {
+        "path": "shader_recompiler/ir/reg.h",
+        "sha256": "9fd7a66abf0f4db82787be84e5b69ba45d3d4bb48ba3523d472fa9e8bc74cac2"
+      },
+      {
+        "path": "shader_recompiler/ir/srt_gvn_table.h",
+        "sha256": "bc8d35c503ff16fcdb3a9ef54e1b610cfbbd31436e5f63cba2c81b715991511a"
+      },
+      {
+        "path": "shader_recompiler/ir/value.h",
+        "sha256": "07ca41098a1b8f481775cc0d208d5cbf19279d5c11697149f8d65ee30586deb4"
+      },
+      {
+        "path": "shader_recompiler/resource.h",
+        "sha256": "68a7ad6a138d33762f86308dba4777ebf32e6983d984de6340a7249d6587384f"
+      }
+    ]
+  }
+]

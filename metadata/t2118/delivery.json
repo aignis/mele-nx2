@@ -1,0 +1,445 @@
+{
+  "task": "T2118",
+  "status": "IN_PROGRESS_CORE_CUT_COMPILES_REAL_PIPELINE_EXECUTION_PENDING",
+  "ready": false,
+  "production_modified": false,
+  "base_commit": "17feab403969d90aca6a0e206d6b1325fe2f4a70",
+  "source_commit": "f636e8aa909fd21115e2d38b2a71b408e89ecf78",
+  "recipe": "T2117_ORCHESTRATOR",
+  "switch_passes_compiled": 3,
+  "common_candidate_manifest": [
+    {
+      "path": "shader_recompiler/backend/spirv/emit_spirv_context_get_set.cpp",
+      "sha256": "ade21e00e27cb3ca9981806f97e40963dfaa08c6139fe9ab75a7b2558fa4b472"
+    },
+    {
+      "path": "shader_recompiler/backend/spirv/emit_spirv_image.cpp",
+      "sha256": "533502aa826e849551636be6e9662847841fd6dd42773fff3ed81e00aecf4e36"
+    },
+    {
+      "path": "shader_recompiler/backend/spirv/emit_spirv_instructions.h",
+      "sha256": "8eb9b1cea872c89dac2fd03ffc6ac5252af395f23b699c03493d4167b610f5df"
+    },
+    {
+      "path": "shader_recompiler/backend/spirv/spirv_emit_context.cpp",
+      "sha256": "5519e6da3c07fc96c48ade506e3946c4fd19aa272f986e604ad8a01d3ffa10f9"
+    },
+    {
+      "path": "shader_recompiler/frontend/translate/scalar_flow.cpp",
+      "sha256": "1885d629c1d9bca5e51d30de7b3fe0e9dbaf6c3b0bc202ae33837a5dc72b1183"
+    },
+    {
+      "path": "shader_recompiler/frontend/translate/vector_memory.cpp",
+      "sha256": "6476409cd526d2a7b843434e7f19f458adb5ff895a25f4c3ea7343c8b1b94b07"
+    },
+    {
+      "path": "shader_recompiler/info.h",
+      "sha256": "ab5449d8a374b1fecf91bfdd22e164777a44b30ad560847c73f20f12a30f5482"
+    },
+    {
+      "path": "shader_recompiler/ir/basic_block.cpp",
+      "sha256": "786c471392f3db4e0141142688b7d09e5a2fa3ceb463006256c050f00d93d10e"
+    },
+    {
+      "path": "shader_recompiler/ir/ir_emitter.cpp",
+      "sha256": "bf307e58080fb80a5f54524959a25af04b12101e6e417661ff7fc13d75fbf2b2"
+    },
+    {
+      "path": "shader_recompiler/ir/ir_emitter.h",
+      "sha256": "c627741b1bc64ed22d9990683447e732a419b2622fbf2e7f3910c4859c5747a1"
+    },
+    {
+      "path": "shader_recompiler/ir/opcodes.h",
+      "sha256": "8719158933e4cb9a086de0c89ade863dc08f76936ebb0eed35b4200f6251751a"
+    },
+    {
+      "path": "shader_recompiler/ir/opcodes.inc",
+      "sha256": "bd93457d55de8166c1bb82b51f4b2f4fe7294c626eebacad719e068887afcaf9"
+    },
+    {
+      "path": "shader_recompiler/ir/passes/constant_propagation_pass.cpp",
+      "sha256": "ed9d0612bf764c3e0cb8f9ddcd07f16aa3e082b25ca6a9516f81cffe1a1a2bdf"
+    },
+    {
+      "path": "shader_recompiler/ir/passes/flatten_extended_userdata_pass.cpp",
+      "sha256": "ef2a410452c458a5b42dfec166e166459441c9eaf47e29c031e9d102a54f4b3d"
+    },
+    {
+      "path": "shader_recompiler/ir/passes/ir_passes.h",
+      "sha256": "668ebeade2940df6d1af9990b0d21d66d68712c1d9d72d1f40f177c97f43358e"
+    },
+    {
+      "path": "shader_recompiler/ir/passes/lower_user_clip_planes.cpp",
+      "sha256": "1210926486036a158c1faea6bd6a2b48aa37e77682dd51e0a5c50d5799c0ac51"
+    },
+    {
+      "path": "shader_recompiler/ir/passes/resource_discover_pass.cpp",
+      "sha256": "e7b76687ff02e1a0e08a7e2db216ec372e00e0a9ed4f610c1d61c26fc490013c"
+    },
+    {
+      "path": "shader_recompiler/ir/passes/resource_pass.h",
+      "sha256": "b831f9c20422c96f81965a691f6be918dbd1d3a0ca54722286c84a1c128ab4a2"
+    },
+    {
+      "path": "shader_recompiler/ir/passes/resource_patching_pass.cpp",
+      "sha256": "77236b509c7b7ee1286d527344b8829a9445e12feccc9733d880447e932ed0e3"
+    },
+    {
+      "path": "shader_recompiler/ir/passes/shader_info_collection_pass.cpp",
+      "sha256": "3b2a35ab2468323de0f248fcf6ca5148423889defa052af27beea17f351f36d2"
+    },
+    {
+      "path": "shader_recompiler/ir/passes/shared_memory_to_storage_pass.cpp",
+      "sha256": "e56be707a4de4b97c2b5b8f5d01b242cf8d747b3abbbb749f0455425dc0056ea"
+    },
+    {
+      "path": "shader_recompiler/ir/passes/srt.h",
+      "sha256": "b64fd1de0d4718fea07e2ce7c5b3de0fd8b22eac0bd20df0d1f047f0e825d7b7"
+    },
+    {
+      "path": "shader_recompiler/ir/passes/srt_runtime.h",
+      "sha256": "4d6ef7fd1703ea204e710985f4f67767a2eb0382b2440ce3b28d4a163a802987"
+    },
+    {
+      "path": "shader_recompiler/ir/reg.h",
+      "sha256": "9fd7a66abf0f4db82787be84e5b69ba45d3d4bb48ba3523d472fa9e8bc74cac2"
+    },
+    {
+      "path": "shader_recompiler/ir/srt_gvn_table.h",
+      "sha256": "bc8d35c503ff16fcdb3a9ef54e1b610cfbbd31436e5f63cba2c81b715991511a"
+    },
+    {
+      "path": "shader_recompiler/ir/value.h",
+      "sha256": "07ca41098a1b8f481775cc0d208d5cbf19279d5c11697149f8d65ee30586deb4"
+    },
+    {
+      "path": "shader_recompiler/resource.h",
+      "sha256": "68a7ad6a138d33762f86308dba4777ebf32e6983d984de6340a7249d6587384f"
+    }
+  ],
+  "runtime_checks": 37,
+  "runtime_scope": "CANDIDATE_MAPPED_RUNTIME_ONLY_NO_PIPELINE_OR_TICKET_PROOF",
+  "pipeline_fixture_compile_exit_code": 0,
+  "pipeline_fixture_scope": "COMPILED_BEFORE_CONSUMER_MERGES_NOT_EXECUTED",
+  "consumer_merges": {
+    "clean": 13,
+    "conflicts": [
+      "shader_recompiler/ir/passes/readlane_elimination_pass.cpp"
+    ],
+    "activation": "ISOLATED_CANDIDATE_ONLY"
+  },
+  "completed": [
+    "Raw TryInst only returns Opaque instructions; existing Resolve/recursive accessors retained",
+    "Canonical GVN keys and SharpReference producer selection via local CFG dominance",
+    "Three real passes compile for Switch with local Inst/Identity/SSA",
+    "Bounded mapped portable runtime validates version, operands, stacks and destinations before writes"
+  ],
+  "pending": [
+    "Accredited host link recipe; auxiliary IR link retries remain paused",
+    "Execute real Discover -> Flatten -> Patching fixture",
+    "Diamond, dominance, ambiguity and ReadLane execution regressions",
+    "Resolve ReadLane merge while preserving Identity semantics",
+    "Compile remaining effective renderer consumers",
+    "Serialized resource metadata/cache version invalidation",
+    "Per-draw ticket lifetime evidence"
+  ],
+  "artifacts": [
+    {
+      "path": "out/t2118-ir-contract/adaptation.json",
+      "sha256": "5d2b1de16eeebca57d1c651047c5f82a0234954c795f76e4d1228242019505a1"
+    },
+    {
+      "path": "out/t2118-ir-contract/attempt-1/adaptation.json",
+      "sha256": "2371a4aa7e4a244404ffc8aa73ac69c9383f7db6f38fe689a9fd33f41bc573ef"
+    },
+    {
+      "path": "out/t2118-ir-contract/attempt-1/compile-results.json",
+      "sha256": "f28e9c24db1eeb33659dc46441793c1336f47df8f53ea0db89d42b0b6593f3aa"
+    },
+    {
+      "path": "out/t2118-ir-contract/attempt-1/flatten_extended_userdata_pass.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "out/t2118-ir-contract/attempt-1/resource_discover_pass.log",
+      "sha256": "47b5f843288f2e88b6e20b56bf974d1d56dc8cb228ec3dd2aa8816efc3a4ab81"
+    },
+    {
+      "path": "out/t2118-ir-contract/attempt-1/resource_patching_pass.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "out/t2118-ir-contract/candidate/shader_recompiler/backend/spirv/emit_spirv_context_get_set.cpp",
+      "sha256": "ade21e00e27cb3ca9981806f97e40963dfaa08c6139fe9ab75a7b2558fa4b472"
+    },
+    {
+      "path": "out/t2118-ir-contract/candidate/shader_recompiler/backend/spirv/emit_spirv_image.cpp",
+      "sha256": "533502aa826e849551636be6e9662847841fd6dd42773fff3ed81e00aecf4e36"
+    },
+    {
+      "path": "out/t2118-ir-contract/candidate/shader_recompiler/backend/spirv/emit_spirv_instructions.h",
+      "sha256": "8eb9b1cea872c89dac2fd03ffc6ac5252af395f23b699c03493d4167b610f5df"
+    },
+    {
+      "path": "out/t2118-ir-contract/candidate/shader_recompiler/backend/spirv/spirv_emit_context.cpp",
+      "sha256": "5519e6da3c07fc96c48ade506e3946c4fd19aa272f986e604ad8a01d3ffa10f9"
+    },
+    {
+      "path": "out/t2118-ir-contract/candidate/shader_recompiler/frontend/translate/scalar_flow.cpp",
+      "sha256": "1885d629c1d9bca5e51d30de7b3fe0e9dbaf6c3b0bc202ae33837a5dc72b1183"
+    },
+    {
+      "path": "out/t2118-ir-contract/candidate/shader_recompiler/frontend/translate/vector_memory.cpp",
+      "sha256": "6476409cd526d2a7b843434e7f19f458adb5ff895a25f4c3ea7343c8b1b94b07"
+    },
+    {
+      "path": "out/t2118-ir-contract/candidate/shader_recompiler/info.h",
+      "sha256": "ab5449d8a374b1fecf91bfdd22e164777a44b30ad560847c73f20f12a30f5482"
+    },
+    {
+      "path": "out/t2118-ir-contract/candidate/shader_recompiler/ir/basic_block.cpp",
+      "sha256": "786c471392f3db4e0141142688b7d09e5a2fa3ceb463006256c050f00d93d10e"
+    },
+    {
+      "path": "out/t2118-ir-contract/candidate/shader_recompiler/ir/ir_emitter.cpp",
+      "sha256": "bf307e58080fb80a5f54524959a25af04b12101e6e417661ff7fc13d75fbf2b2"
+    },
+    {
+      "path": "out/t2118-ir-contract/candidate/shader_recompiler/ir/ir_emitter.h",
+      "sha256": "c627741b1bc64ed22d9990683447e732a419b2622fbf2e7f3910c4859c5747a1"
+    },
+    {
+      "path": "out/t2118-ir-contract/candidate/shader_recompiler/ir/opcodes.h",
+      "sha256": "8719158933e4cb9a086de0c89ade863dc08f76936ebb0eed35b4200f6251751a"
+    },
+    {
+      "path": "out/t2118-ir-contract/candidate/shader_recompiler/ir/opcodes.inc",
+      "sha256": "bd93457d55de8166c1bb82b51f4b2f4fe7294c626eebacad719e068887afcaf9"
+    },
+    {
+      "path": "out/t2118-ir-contract/candidate/shader_recompiler/ir/passes/constant_propagation_pass.cpp",
+      "sha256": "ed9d0612bf764c3e0cb8f9ddcd07f16aa3e082b25ca6a9516f81cffe1a1a2bdf"
+    },
+    {
+      "path": "out/t2118-ir-contract/candidate/shader_recompiler/ir/passes/flatten_extended_userdata_pass.cpp",
+      "sha256": "ef2a410452c458a5b42dfec166e166459441c9eaf47e29c031e9d102a54f4b3d"
+    },
+    {
+      "path": "out/t2118-ir-contract/candidate/shader_recompiler/ir/passes/ir_passes.h",
+      "sha256": "668ebeade2940df6d1af9990b0d21d66d68712c1d9d72d1f40f177c97f43358e"
+    },
+    {
+      "path": "out/t2118-ir-contract/candidate/shader_recompiler/ir/passes/lower_user_clip_planes.cpp",
+      "sha256": "1210926486036a158c1faea6bd6a2b48aa37e77682dd51e0a5c50d5799c0ac51"
+    },
+    {
+      "path": "out/t2118-ir-contract/candidate/shader_recompiler/ir/passes/resource_discover_pass.cpp",
+      "sha256": "e7b76687ff02e1a0e08a7e2db216ec372e00e0a9ed4f610c1d61c26fc490013c"
+    },
+    {
+      "path": "out/t2118-ir-contract/candidate/shader_recompiler/ir/passes/resource_pass.h",
+      "sha256": "b831f9c20422c96f81965a691f6be918dbd1d3a0ca54722286c84a1c128ab4a2"
+    },
+    {
+      "path": "out/t2118-ir-contract/candidate/shader_recompiler/ir/passes/resource_patching_pass.cpp",
+      "sha256": "77236b509c7b7ee1286d527344b8829a9445e12feccc9733d880447e932ed0e3"
+    },
+    {
+      "path": "out/t2118-ir-contract/candidate/shader_recompiler/ir/passes/shader_info_collection_pass.cpp",
+      "sha256": "3b2a35ab2468323de0f248fcf6ca5148423889defa052af27beea17f351f36d2"
+    },
+    {
+      "path": "out/t2118-ir-contract/candidate/shader_recompiler/ir/passes/shared_memory_to_storage_pass.cpp",
+      "sha256": "e56be707a4de4b97c2b5b8f5d01b242cf8d747b3abbbb749f0455425dc0056ea"
+    },
+    {
+      "path": "out/t2118-ir-contract/candidate/shader_recompiler/ir/passes/srt.h",
+      "sha256": "b64fd1de0d4718fea07e2ce7c5b3de0fd8b22eac0bd20df0d1f047f0e825d7b7"
+    },
+    {
+      "path": "out/t2118-ir-contract/candidate/shader_recompiler/ir/passes/srt_runtime.h",
+      "sha256": "4d6ef7fd1703ea204e710985f4f67767a2eb0382b2440ce3b28d4a163a802987"
+    },
+    {
+      "path": "out/t2118-ir-contract/candidate/shader_recompiler/ir/reg.h",
+      "sha256": "9fd7a66abf0f4db82787be84e5b69ba45d3d4bb48ba3523d472fa9e8bc74cac2"
+    },
+    {
+      "path": "out/t2118-ir-contract/candidate/shader_recompiler/ir/srt_gvn_table.h",
+      "sha256": "bc8d35c503ff16fcdb3a9ef54e1b610cfbbd31436e5f63cba2c81b715991511a"
+    },
+    {
+      "path": "out/t2118-ir-contract/candidate/shader_recompiler/ir/value.h",
+      "sha256": "07ca41098a1b8f481775cc0d208d5cbf19279d5c11697149f8d65ee30586deb4"
+    },
+    {
+      "path": "out/t2118-ir-contract/candidate/shader_recompiler/resource.h",
+      "sha256": "68a7ad6a138d33762f86308dba4777ebf32e6983d984de6340a7249d6587384f"
+    },
+    {
+      "path": "out/t2118-ir-contract/cleanup.json",
+      "sha256": "705eda210577d95c8c54fc41f6c6f9517dd9ef5599f1fb7982de79485e6dcffa"
+    },
+    {
+      "path": "out/t2118-ir-contract/cleanup.py",
+      "sha256": "9ede14350d13e5d1859eaa52dde78cb92fc29d33dd1616a1e26ad5976f9f1c7d"
+    },
+    {
+      "path": "out/t2118-ir-contract/compile-results.json",
+      "sha256": "7bc4465f65b1fdafb6daea6b45b7e91297ebeb10f92f952b635ea6b75b27372f"
+    },
+    {
+      "path": "out/t2118-ir-contract/compile.log",
+      "sha256": "2844f7ce839e77fa2ffcd96711caa2659ccfaab6bbc9a86c5e180eccba58f810"
+    },
+    {
+      "path": "out/t2118-ir-contract/compile_fixture.py",
+      "sha256": "364148c1ea7016b2282ef0c1860396a045b2c99b9a70627dce180ad0dab8325a"
+    },
+    {
+      "path": "out/t2118-ir-contract/compile_passes.py",
+      "sha256": "3f123671f9a0d5194df83f67c16db4c39e13a2e0809a7693bd9f6bde0c06dc67"
+    },
+    {
+      "path": "out/t2118-ir-contract/consumer-merges.json",
+      "sha256": "143c85ace5d2de9ac6645d9997c9e716d87ac84dcec6ccadec034feeaa9c5cdd"
+    },
+    {
+      "path": "out/t2118-ir-contract/contract.json",
+      "sha256": "8af4ab2f13c9211e54db72aa918325d40fad95267283784d8612acfe62873662"
+    },
+    {
+      "path": "out/t2118-ir-contract/disk-final.json",
+      "sha256": "8ef8659c059b8081690ba2152b849abd88de56759f44f00a0fc5ea9beb945f5e"
+    },
+    {
+      "path": "out/t2118-ir-contract/disk.json",
+      "sha256": "726ba9f35da43e9c28709ba969188eecb6138959536b04a7ac4b8f9ab056a02f"
+    },
+    {
+      "path": "out/t2118-ir-contract/first-compile.log",
+      "sha256": "4c6b9168bc5b731db7d846253637ef702d3750392311508e8506de463d1552ae"
+    },
+    {
+      "path": "out/t2118-ir-contract/flatten_extended_userdata_pass.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "out/t2118-ir-contract/ir_contract.cpp",
+      "sha256": "525558f718f9300f62fc85684806c93d4676bd5c0662b00a23260eac7bb055bc"
+    },
+    {
+      "path": "out/t2118-ir-contract/merge-conflicts/shader_recompiler/ir/passes/readlane_elimination_pass.cpp",
+      "sha256": "a42d9b5388bb2cb2f72a861a12aa52b2b625f46f21898b93e61740610e593207"
+    },
+    {
+      "path": "out/t2118-ir-contract/merge_consumers.py",
+      "sha256": "cb60ad8c08623d5b62097e62c7d8c25ed9fb382122456f3bb3fbd521ba9d0635"
+    },
+    {
+      "path": "out/t2118-ir-contract/pipeline-cases.json",
+      "sha256": "372ebb024bb5020d2325abb72861bf0e80eda9d99d12748d42d370f2824bc48b"
+    },
+    {
+      "path": "out/t2118-ir-contract/pipeline-fixture-compile.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "out/t2118-ir-contract/pipeline-fixture.json",
+      "sha256": "d34cbdfe389d6a39b6d9b61084d68b39e9ae3bd96878ee6db58a47bc1020f250"
+    },
+    {
+      "path": "out/t2118-ir-contract/pipeline_cases.cpp",
+      "sha256": "a74994f86a7ea4d24c88e409aee83b9084c1e60410233419f8388570282bd432"
+    },
+    {
+      "path": "out/t2118-ir-contract/preparation.json",
+      "sha256": "6ae3320a2ab7bc6e6f5e9ab21ed5409c5bd8aaddaee636bff28bcd74e0a89ea5"
+    },
+    {
+      "path": "out/t2118-ir-contract/preserved/flatten_extended_userdata_pass.o",
+      "sha256": "d7d148966196120d4262acb3df769cf5262580abc783324601fd08b40113e5de"
+    },
+    {
+      "path": "out/t2118-ir-contract/preserved/merges/local",
+      "sha256": "0aea9581dd74e6f0d1ba984407e8d13b9250efb1a8b71dd1b08d8c305ff6dd77"
+    },
+    {
+      "path": "out/t2118-ir-contract/preserved/merges/parent",
+      "sha256": "71452a4eed5c0130d8a461dca0ecbb1c0c65acd3b3d5de914eca780c26466d55"
+    },
+    {
+      "path": "out/t2118-ir-contract/preserved/merges/upstream",
+      "sha256": "a7eaf69e386a22ccbb28760d2e20243651a0593fb257a4b260c80a582c5f5e5a"
+    },
+    {
+      "path": "out/t2118-ir-contract/preserved/pipeline_cases.o",
+      "sha256": "3a39b71e1bef7d889fbe1fe49629da90f22622986001da34169714f3621a0d06"
+    },
+    {
+      "path": "out/t2118-ir-contract/preserved/resource_discover_pass.o",
+      "sha256": "4310bbcf5604d34f93a05c659560dfdc50bfd3fc21227512409bc7bc024dd070"
+    },
+    {
+      "path": "out/t2118-ir-contract/preserved/resource_patching_pass.o",
+      "sha256": "290c6e8f8bd0769b21c0edc3fd4782ee05a67fd5388751d75c0a9ef6f139f27e"
+    },
+    {
+      "path": "out/t2118-ir-contract/preserved/runtime_cases",
+      "sha256": "b46ea6150e26218f7128f92d1009923bad3a3ca67974a0defe1682d317301438"
+    },
+    {
+      "path": "out/t2118-ir-contract/resource_discover_pass.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "out/t2118-ir-contract/resource_patching_pass.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "out/t2118-ir-contract/run.py",
+      "sha256": "c959305ab04fe3c98600c5f5f797e8a4edcd1f7d573bdaddbee3a736447a22b5"
+    },
+    {
+      "path": "out/t2118-ir-contract/runtime-compile.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "out/t2118-ir-contract/runtime-result.json",
+      "sha256": "729316b39cd97beec69ed2d894500b6087114f5d04b7677327d3ea11fe0ac3ac"
+    },
+    {
+      "path": "out/t2118-ir-contract/runtime-run.log",
+      "sha256": "c928dee1e7887c146155085a8c43ac559177b865dbd5d560ad4aedf01cad0f41"
+    },
+    {
+      "path": "out/t2118-ir-contract/runtime_cases.cpp",
+      "sha256": "39ef0239cc853df41bab3a471cfc845591d3749861a1f70815f570b2af52cd41"
+    },
+    {
+      "path": "out/t2118-ir-contract/test_runtime.py",
+      "sha256": "b6bc002a3a9dd896026df90372bf72a123c79e8df9e7e646104cb610c84e2edc"
+    },
+    {
+      "path": "out/t2118-ir-contract/three-passes-compile/adaptation.json",
+      "sha256": "11bb50edbf8ad9f824b3e4e63dfcda80d525e1bf02211f925852fdcbcd915996"
+    },
+    {
+      "path": "out/t2118-ir-contract/three-passes-compile/compile-results.json",
+      "sha256": "23a0065b1bdd7c5fe0d8cbb5ff677f80bfb681a85d91b066a789fb80a5c14236"
+    },
+    {
+      "path": "out/t2118-ir-contract/three-passes-compile/flatten_extended_userdata_pass.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "out/t2118-ir-contract/three-passes-compile/resource_discover_pass.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "out/t2118-ir-contract/three-passes-compile/resource_patching_pass.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "utc": "2026-12-02T17:11:37.343761+00:00"
+}

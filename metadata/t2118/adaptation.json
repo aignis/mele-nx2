@@ -1,0 +1,123 @@
+{
+  "task": "T2118",
+  "recipe": "T2117_ORCHESTRATOR",
+  "base_commit": "17feab403969d90aca6a0e206d6b1325fe2f4a70",
+  "production_modified": false,
+  "ready": false,
+  "files": [
+    {
+      "path": "shader_recompiler\\backend\\spirv\\emit_spirv_context_get_set.cpp",
+      "sha256": "ade21e00e27cb3ca9981806f97e40963dfaa08c6139fe9ab75a7b2558fa4b472"
+    },
+    {
+      "path": "shader_recompiler\\backend\\spirv\\emit_spirv_image.cpp",
+      "sha256": "533502aa826e849551636be6e9662847841fd6dd42773fff3ed81e00aecf4e36"
+    },
+    {
+      "path": "shader_recompiler\\backend\\spirv\\emit_spirv_instructions.h",
+      "sha256": "8eb9b1cea872c89dac2fd03ffc6ac5252af395f23b699c03493d4167b610f5df"
+    },
+    {
+      "path": "shader_recompiler\\backend\\spirv\\spirv_emit_context.cpp",
+      "sha256": "5519e6da3c07fc96c48ade506e3946c4fd19aa272f986e604ad8a01d3ffa10f9"
+    },
+    {
+      "path": "shader_recompiler\\frontend\\translate\\scalar_flow.cpp",
+      "sha256": "1885d629c1d9bca5e51d30de7b3fe0e9dbaf6c3b0bc202ae33837a5dc72b1183"
+    },
+    {
+      "path": "shader_recompiler\\frontend\\translate\\vector_memory.cpp",
+      "sha256": "6476409cd526d2a7b843434e7f19f458adb5ff895a25f4c3ea7343c8b1b94b07"
+    },
+    {
+      "path": "shader_recompiler\\info.h",
+      "sha256": "ab5449d8a374b1fecf91bfdd22e164777a44b30ad560847c73f20f12a30f5482"
+    },
+    {
+      "path": "shader_recompiler\\ir\\basic_block.cpp",
+      "sha256": "786c471392f3db4e0141142688b7d09e5a2fa3ceb463006256c050f00d93d10e"
+    },
+    {
+      "path": "shader_recompiler\\ir\\ir_emitter.cpp",
+      "sha256": "bf307e58080fb80a5f54524959a25af04b12101e6e417661ff7fc13d75fbf2b2"
+    },
+    {
+      "path": "shader_recompiler\\ir\\ir_emitter.h",
+      "sha256": "c627741b1bc64ed22d9990683447e732a419b2622fbf2e7f3910c4859c5747a1"
+    },
+    {
+      "path": "shader_recompiler\\ir\\opcodes.h",
+      "sha256": "8719158933e4cb9a086de0c89ade863dc08f76936ebb0eed35b4200f6251751a"
+    },
+    {
+      "path": "shader_recompiler\\ir\\opcodes.inc",
+      "sha256": "bd93457d55de8166c1bb82b51f4b2f4fe7294c626eebacad719e068887afcaf9"
+    },
+    {
+      "path": "shader_recompiler\\ir\\passes\\constant_propagation_pass.cpp",
+      "sha256": "ed9d0612bf764c3e0cb8f9ddcd07f16aa3e082b25ca6a9516f81cffe1a1a2bdf"
+    },
+    {
+      "path": "shader_recompiler\\ir\\passes\\flatten_extended_userdata_pass.cpp",
+      "sha256": "ef2a410452c458a5b42dfec166e166459441c9eaf47e29c031e9d102a54f4b3d"
+    },
+    {
+      "path": "shader_recompiler\\ir\\passes\\ir_passes.h",
+      "sha256": "668ebeade2940df6d1af9990b0d21d66d68712c1d9d72d1f40f177c97f43358e"
+    },
+    {
+      "path": "shader_recompiler\\ir\\passes\\lower_user_clip_planes.cpp",
+      "sha256": "1210926486036a158c1faea6bd6a2b48aa37e77682dd51e0a5c50d5799c0ac51"
+    },
+    {
+      "path": "shader_recompiler\\ir\\passes\\resource_discover_pass.cpp",
+      "sha256": "e7b76687ff02e1a0e08a7e2db216ec372e00e0a9ed4f610c1d61c26fc490013c"
+    },
+    {
+      "path": "shader_recompiler\\ir\\passes\\resource_pass.h",
+      "sha256": "b831f9c20422c96f81965a691f6be918dbd1d3a0ca54722286c84a1c128ab4a2"
+    },
+    {
+      "path": "shader_recompiler\\ir\\passes\\resource_patching_pass.cpp",
+      "sha256": "77236b509c7b7ee1286d527344b8829a9445e12feccc9733d880447e932ed0e3"
+    },
+    {
+      "path": "shader_recompiler\\ir\\passes\\shader_info_collection_pass.cpp",
+      "sha256": "3b2a35ab2468323de0f248fcf6ca5148423889defa052af27beea17f351f36d2"
+    },
+    {
+      "path": "shader_recompiler\\ir\\passes\\shared_memory_to_storage_pass.cpp",
+      "sha256": "e56be707a4de4b97c2b5b8f5d01b242cf8d747b3abbbb749f0455425dc0056ea"
+    },
+    {
+      "path": "shader_recompiler\\ir\\passes\\srt.h",
+      "sha256": "b64fd1de0d4718fea07e2ce7c5b3de0fd8b22eac0bd20df0d1f047f0e825d7b7"
+    },
+    {
+      "path": "shader_recompiler\\ir\\passes\\srt_runtime.h",
+      "sha256": "4d6ef7fd1703ea204e710985f4f67767a2eb0382b2440ce3b28d4a163a802987"
+    },
+    {
+      "path": "shader_recompiler\\ir\\reg.h",
+      "sha256": "9fd7a66abf0f4db82787be84e5b69ba45d3d4bb48ba3523d472fa9e8bc74cac2"
+    },
+    {
+      "path": "shader_recompiler\\ir\\srt_gvn_table.h",
+      "sha256": "bc8d35c503ff16fcdb3a9ef54e1b610cfbbd31436e5f63cba2c81b715991511a"
+    },
+    {
+      "path": "shader_recompiler\\ir\\value.h",
+      "sha256": "07ca41098a1b8f481775cc0d208d5cbf19279d5c11697149f8d65ee30586deb4"
+    },
+    {
+      "path": "shader_recompiler\\resource.h",
+      "sha256": "68a7ad6a138d33762f86308dba4777ebf32e6983d984de6340a7249d6587384f"
+    }
+  ],
+  "excluded": [
+    "RegTag",
+    "SSARepair",
+    "LowerPhis",
+    "new structurizer"
+  ]
+}
