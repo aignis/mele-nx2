@@ -1,0 +1,3693 @@
+7662: _fn_0x5fc5d0:
+7663:     // PF BEGIN
+7664:     stp x29, x30, [sp, #-16]!
+7665:     bl pf_bridge
+7666:     .word 1, 0
+7667:     .quad 6276560
+7668:     ldp x29, x30, [sp], #16
+7669:     // PF END
+7670:     str x30, [sp, #-16]!
+7671: 
+7672: L_fn_0x5fc5d0_loc_0x5fc5d0:
+7673:     // 0x5fc5d0: PUSH RBP
+7674:     sub x26, x26, #8
+7675:     str x25, [x28, x26]
+7676:     // 0x5fc5d1: PUSH R15
+7677:     sub x26, x26, #8
+7678:     str x15, [x28, x26]
+7679:     // 0x5fc5d3: PUSH R14
+7680:     sub x26, x26, #8
+7681:     str x14, [x28, x26]
+7682:     // 0x5fc5d5: PUSH R13
+7683:     sub x26, x26, #8
+7684:     str x13, [x28, x26]
+7685:     // 0x5fc5d7: PUSH R12
+7686:     sub x26, x26, #8
+7687:     str x12, [x28, x26]
+7688:     // 0x5fc5d9: PUSH RBX
+7689:     sub x26, x26, #8
+7690:     str x20, [x28, x26]
+7691:     // 0x5fc5da: MOV EBP, [RDI+0x10]
+7692:     mov x16, x24
+7693:     add x16, x16, #16
+7694:     add x7, x16, #3
+7695:     eor x7, x7, x16
+7696:     tbz x7, #4, L_tso_ok_157
+7697:     ldr w25, [x28, x16]
+7698:     dmb ishld
+7699:     b L_tso_done_157
+7700: L_tso_ok_157:
+7701:     add x7, x28, x16
+7702:     ldapr w25, [x7]
+7703: L_tso_done_157:
+7704:     // 0x5fc5dd: MOV RAX, [RDI+0x8]
+7705:     mov x16, x24
+7706:     add x16, x16, #8
+7707:     add x7, x16, #7
+7708:     eor x7, x7, x16
+7709:     tbz x7, #4, L_tso_ok_158
+7710:     ldr x19, [x28, x16]
+7711:     dmb ishld
+7712:     b L_tso_done_158
+7713: L_tso_ok_158:
+7714:     add x7, x28, x16
+7715:     ldapr x19, [x7]
+7716: L_tso_done_158:
+7717:     // 0x5fc5e1: MOV [RSP+Reg(0)-0x8], RDI
+7718:     mov x16, x26
+7719:     sub x16, x16, #8
+7720:     str x24, [x28, x16]
+7721:     // 0x5fc5e6: MOV EBX, 0x1f
+7722:     mov w20, #0x1f
+7723:     // 0x5fc5eb: LEA R10, [RIP+0x17419ee]
+7724:     movz x16, #0xdfe0, lsl #0
+7725:     movk x16, #0x1d3, lsl #16
+7726:     mov x10, x16
+7727:     // 0x5fc5f2: MOV [RSP+Reg(0)-0x34], ECX
+7728:     mov x16, x26
+7729:     sub x16, x16, #52
+7730:     str w21, [x28, x16]
+7731:     // 0x5fc5f6: TEST EBP, EBP
+7732:     ands w3, w25, w25
+7733:     eor w4, w3, w3, lsr #4
+7734:     eor w4, w4, w4, lsr #2
+7735:     eor w4, w4, w4, lsr #1
+7736:     eor w4, w4, #1
+7737:     and w4, w4, #1
+7738:     stp x16, x30, [sp, #-16]!
+7739:     bl _recomp_guest_context_v2
+7740:     mov x6, x16
+7741:     ldp x16, x30, [sp], #16
+7742:     strb w4, [x6, #0x9c]
+7743:     // 0x5fc5f8: LEA R14, [RAX+0x4]
+7744:     mov x16, x19
+7745:     add x16, x16, #4
+7746:     mov x14, x16
+7747:     // 0x5fc5fc: LEA R8L, [RBP-0x1]
+7748:     mov x16, x25
+7749:     sub x16, x16, #1
+7750:     mov w8, w16
+7751:     // 0x5fc600: CMOVE RDI, RAX
+7752:     csel x24, x19, x24, eq
+7753:     // 0x5fc604: CMOVNE EBX, R8L
+7754:     csel w20, w8, w20, ne
+7755:     // 0x5fc608: CMOVNE R14, RAX
+7756:     csel x14, x19, x14, ne
+7757:     // 0x5fc60c: XOR EAX, EAX
+7758:     eor w19, w19, w19
+7759:     // 0x5fc60e: MOV R8L, ECX
+7760:     mov w8, w21
+7761:     // 0x5fc611: MOV R15L, [RDI]
+7762:     mov x16, x24
+7763:     add x7, x16, #3
+7764:     eor x7, x7, x16
+7765:     tbz x7, #4, L_tso_ok_159
+7766:     ldr w15, [x28, x16]
+7767:     dmb ishld
+7768:     b L_tso_done_159
+7769: L_tso_ok_159:
+7770:     add x7, x28, x16
+7771:     ldapr w15, [x7]
+7772: L_tso_done_159:
+7773:     // 0x5fc614: MOV R13L, R15L
+7774:     mov w13, w15
+7775:     // 0x5fc617: MOV [RSP+Reg(0)-0x38], R15L
+7776:     mov x16, x26
+7777:     sub x16, x16, #56
+7778:     str w15, [x28, x16]
+7779:     // 0x5fc61c: SHR R13L, 0x1
+7780:     lsr w13, w13, #1
+7781:     // 0x5fc61f: TEST R15B, 0x1
+7782:     and w17, w15, #0xff
+7783:     mov w16, #0x1
+7784:     lsl w17, w17, #24
+7785:     ands w17, w17, w16, lsl #24
+7786:     lsr w17, w17, #24
+7787:     eor w4, w17, w17, lsr #4
+7788:     eor w4, w4, w4, lsr #2
+7789:     eor w4, w4, w4, lsr #1
+7790:     eor w4, w4, #1
+7791:     and w4, w4, #1
+7792:     stp x16, x30, [sp, #-16]!
+7793:     bl _recomp_guest_context_v2
+7794:     mov x6, x16
+7795:     ldp x16, x30, [sp], #16
+7796:     strb w4, [x6, #0x9c]
+7797:     // 0x5fc623: SETE AL
+7798:     cset w16, eq
+7799:     bfi x19, x16, #0, #8
+7800:     // 0x5fc626: XOR R12L, R12L
+7801:     eor w12, w12, w12
+7802:     tst w12, w12
+7803:     eor w4, w12, w12, lsr #4
+7804:     eor w4, w4, w4, lsr #2
+7805:     eor w4, w4, w4, lsr #1
+7806:     eor w4, w4, #1
+7807:     and w4, w4, #1
+7808:     stp x16, x30, [sp, #-16]!
+7809:     bl _recomp_guest_context_v2
+7810:     mov x6, x16
+7811:     ldp x16, x30, [sp], #16
+7812:     strb w4, [x6, #0x9c]
+7813:     // 0x5fc629: LEA RBP, [RAX+2*RAX+0x1]
+7814:     mov x16, x19
+7815:     add x16, x16, x19, lsl #1
+7816:     add x16, x16, #1
+7817:     mov x25, x16
+7818:     // 0x5fc62e: DATA16 NOP
+7819:     nop
+7820:     cfinv
+7821: 
+7822: L_fn_0x5fc5d0_loc_0x5fc630:
+7823:     // 0x5fc630: XOR R9L, R9L
+7824:     eor w9, w9, w9
+7825:     tst w9, w9
+7826:     eor w4, w9, w9, lsr #4
+7827:     eor w4, w4, w4, lsr #2
+7828:     eor w4, w4, w4, lsr #1
+7829:     eor w4, w4, #1
+7830:     and w4, w4, #1
+7831:     stp x16, x30, [sp, #-16]!
+7832:     bl _recomp_guest_context_v2
+7833:     mov x6, x16
+7834:     ldp x16, x30, [sp], #16
+7835:     strb w4, [x6, #0x9c]
+7836:     // 0x5fc633: DATA16 DATA16 DATA16 CS NOP [RAX+RAX]
+7837:     nop
+7838:     cfinv
+7839: 
+7840: L_fn_0x5fc5d0_loc_0x5fc640:
+7841:     // 0x5fc640: CMP EBX, 0xf
+7842:     mov w6, #0xf
+7843:     eor w5, w20, w6
+7844:     subs w3, w20, #15
+7845:     eor w4, w3, w3, lsr #4
+7846:     eor w4, w4, w4, lsr #2
+7847:     eor w4, w4, w4, lsr #1
+7848:     eor w4, w4, #1
+7849:     and w4, w4, #1
+7850:     eor w5, w5, w3
+7851:     ubfx w5, w5, #4, #1
+7852:     stp x16, x30, [sp, #-16]!
+7853:     bl _recomp_guest_context_v2
+7854:     mov x6, x16
+7855:     ldp x16, x30, [sp], #16
+7856:     strb w4, [x6, #0x9c]
+7857:     strb w5, [x6, #0x9d]
+7858:     // 0x5fc643: MOV EAX, R13L
+7859:     mov w19, w13
+7860:     // 0x5fc646: JA .+10
+7861:     b.hi L_fn_0x5fc5d0_loc_0x5fc652
+7862: 
+7863: L_fn_0x5fc5d0_loc_0x5fc648:
+7864:     // 0x5fc648: MOV EAX, [R14]
+7865:     mov x16, x14
+7866:     add x7, x16, #3
+7867:     eor x7, x7, x16
+7868:     tbz x7, #4, L_tso_ok_160
+7869:     ldr w19, [x28, x16]
+7870:     dmb ishld
+7871:     b L_tso_done_160
+7872: L_tso_ok_160:
+7873:     add x7, x28, x16
+7874:     ldapr w19, [x7]
+7875: L_tso_done_160:
+7876:     // 0x5fc64b: MOV ECX, EBX
+7877:     mov w21, w20
+7878:     // 0x5fc64d: SHL EAX, CL
+7879:     and w1, w21, #31
+7880:     mov w4, w19
+7881:     lsl x0, x4, x1
+7882:     cbz w1, L_shift_0x5fc64d_160
+7883:     ubfx x2, x0, #32, #1
+7884:     eor x3, x0, x0, lsr #1
+7885:     ubfx x3, x3, #31, #1
+7886:     eor x2, x2, #1
+7887:     orr x2, x3, x2, lsl #1
+7888:     cmn wzr, w0, lsl #0
+7889:     rmif x2, #0, #3
+7890:     eor w4, w0, w0, lsr #4
+7891:     eor w4, w4, w4, lsr #2
+7892:     eor w4, w4, w4, lsr #1
+7893:     eor w4, w4, #1
+7894:     and w4, w4, #1
+7895:     stp x16, x30, [sp, #-16]!
+7896:     bl _recomp_guest_context_v2
+7897:     mov x6, x16
+7898:     ldp x16, x30, [sp], #16
+7899:     strb w4, [x6, #0x9c]
+7900: L_shift_0x5fc64d_160:
+7901:     mov w19, w0
+7902:     // 0x5fc64f: OR EAX, R13L
+7903:     orr w19, w19, w13
+7904:     tst w19, w19
+7905:     eor w4, w19, w19, lsr #4
+7906:     eor w4, w4, w4, lsr #2
+7907:     eor w4, w4, w4, lsr #1
+7908:     eor w4, w4, #1
+7909:     and w4, w4, #1
+7910:     stp x16, x30, [sp, #-16]!
+7911:     bl _recomp_guest_context_v2
+7912:     mov x6, x16
+7913:     ldp x16, x30, [sp], #16
+7914:     strb w4, [x6, #0x9c]
+7915:     cfinv
+7916: 
+7917: L_fn_0x5fc5d0_loc_0x5fc652:
+7918:     // 0x5fc652: TEST AL, 0xf
+7919:     and w17, w19, #0xff
+7920:     mov w16, #0xf
+7921:     lsl w17, w17, #24
+7922:     ands w17, w17, w16, lsl #24
+7923:     lsr w17, w17, #24
+7924:     eor w4, w17, w17, lsr #4
+7925:     eor w4, w4, w4, lsr #2
+7926:     eor w4, w4, w4, lsr #1
+7927:     eor w4, w4, #1
+7928:     and w4, w4, #1
+7929:     stp x16, x30, [sp, #-16]!
+7930:     bl _recomp_guest_context_v2
+7931:     mov x6, x16
+7932:     ldp x16, x30, [sp], #16
+7933:     strb w4, [x6, #0x9c]
+7934:     // 0x5fc654: JE .+75
+7935:     cfinv
+7936:     b.eq L_fn_0x5fc5d0_loc_0x5fc6a1
+7937: 
+7938: L_fn_0x5fc5d0_loc_0x5fc656:
+7939:     // 0x5fc656: AND EAX, 0x7f
+7940:     mov w16, #0x7f
+7941:     and w19, w19, w16
+7942:     // 0x5fc659: MOVZX EDI, [RAX+R10]
+7943:     mov x16, x19
+7944:     add x16, x16, x10
+7945:     add x7, x28, x16
+7946:     ldaprb w24, [x7]
+7947:     // 0x5fc65e: MOV EAX, EDI
+7948:     mov w19, w24
+7949:     // 0x5fc660: AND EAX, 0x7
+7950:     mov w16, #0x7
+7951:     and w19, w19, w16
+7952:     // 0x5fc663: CMP EBX, EAX
+7953:     eor w5, w20, w19
+7954:     subs w3, w20, w19
+7955:     eor w4, w3, w3, lsr #4
+7956:     eor w4, w4, w4, lsr #2
+7957:     eor w4, w4, w4, lsr #1
+7958:     eor w4, w4, #1
+7959:     and w4, w4, #1
+7960:     eor w5, w5, w3
+7961:     ubfx w5, w5, #4, #1
+7962:     stp x16, x30, [sp, #-16]!
+7963:     bl _recomp_guest_context_v2
+7964:     mov x6, x16
+7965:     ldp x16, x30, [sp], #16
+7966:     strb w4, [x6, #0x9c]
+7967:     strb w5, [x6, #0x9d]
+7968:     // 0x5fc665: JAE .+25
+7969:     b.cs L_fn_0x5fc5d0_loc_0x5fc680
+7970: 
+7971: L_fn_0x5fc5d0_loc_0x5fc667:
+7972:     // 0x5fc667: MOV R13L, [R14]
+7973:     mov x16, x14
+7974:     add x7, x16, #3
+7975:     eor x7, x7, x16
+7976:     tbz x7, #4, L_tso_ok_162
+7977:     ldr w13, [x28, x16]
+7978:     dmb ishld
+7979:     b L_tso_done_162
+7980: L_tso_ok_162:
+7981:     add x7, x28, x16
+7982:     ldapr w13, [x7]
+7983: L_tso_done_162:
+7984:     // 0x5fc66a: MOV ECX, EAX
+7985:     mov w21, w19
+7986:     // 0x5fc66c: ADD R14, 0x4
+7987:     add x14, x14, #4
+7988:     // 0x5fc670: SUB ECX, EBX
+7989:     sub w21, w21, w20
+7990:     // 0x5fc672: ADD EBX, 0x20
+7991:     mov w6, #0x20
+7992:     eor w5, w20, w6
+7993:     adds w20, w20, #32
+7994:     eor w4, w20, w20, lsr #4
+7995:     eor w4, w4, w4, lsr #2
+7996:     eor w4, w4, w4, lsr #1
+7997:     eor w4, w4, #1
+7998:     and w4, w4, #1
+7999:     eor w5, w5, w20
+8000:     ubfx w5, w5, #4, #1
+8001:     stp x16, x30, [sp, #-16]!
+8002:     bl _recomp_guest_context_v2
+8003:     mov x6, x16
+8004:     ldp x16, x30, [sp], #16
+8005:     strb w4, [x6, #0x9c]
+8006:     strb w5, [x6, #0x9d]
+8007:     // 0x5fc675: JMP .+11
+8008:     cfinv
+8009:     b L_fn_0x5fc5d0_loc_0x5fc682
+8010: 
+8011: L_fn_0x5fc5d0_loc_0x5fc680:
+8012:     // 0x5fc680: MOV ECX, EAX
+8013:     mov w21, w19
+8014: 
+8015: L_fn_0x5fc5d0_loc_0x5fc682:
+8016:     // 0x5fc682: SHR R13L, CL
+8017:     and w1, w21, #31
+8018:     mov w4, w13
+8019:     lsr x0, x4, x1
+8020:     cbz w1, L_shift_0x5fc682_162
+8021:     sub x5, x1, #1
+8022:     lsr x2, x4, x5
+8023:     and x2, x2, #1
+8024:     ubfx x3, x4, #31, #1
+8025:     eor x2, x2, #1
+8026:     orr x2, x3, x2, lsl #1
+8027:     cmn wzr, w0, lsl #0
+8028:     rmif x2, #0, #3
+8029:     eor w4, w0, w0, lsr #4
+8030:     eor w4, w4, w4, lsr #2
+8031:     eor w4, w4, w4, lsr #1
+8032:     eor w4, w4, #1
+8033:     and w4, w4, #1
+8034:     stp x16, x30, [sp, #-16]!
+8035:     bl _recomp_guest_context_v2
+8036:     mov x6, x16
+8037:     ldp x16, x30, [sp], #16
+8038:     strb w4, [x6, #0x9c]
+8039: L_shift_0x5fc682_162:
+8040:     mov w13, w0
+8041:     // 0x5fc685: SAR DIB, 0x3
+8042:     and w17, w24, #0xff
+8043:     sxtb x4, w17
+8044:     asr x0, x4, #3
+8045:     bfi x24, x0, #0, #8
+8046:     // 0x5fc689: SUB EBX, EAX
+8047:     sub w20, w20, w19
+8048:     // 0x5fc68b: MOVSX EAX, DIB
+8049:     sxtb w19, w24
+8050:     // 0x5fc68f: MOV [RSP+4*R9-0x18], EAX
+8051:     mov x16, x26
+8052:     add x16, x16, x9, lsl #2
+8053:     sub x16, x16, #24
+8054:     str w19, [x28, x16]
+8055:     // 0x5fc694: INC R9
+8056:     eor w5, w9, #1
+8057:     cset w2, cs
+8058:     adds x9, x9, #1
+8059:     rmif x2, #63, #2
+8060:     eor w4, w9, w9, lsr #4
+8061:     eor w4, w4, w4, lsr #2
+8062:     eor w4, w4, w4, lsr #1
+8063:     eor w4, w4, #1
+8064:     and w4, w4, #1
+8065:     eor w5, w5, w9
+8066:     ubfx w5, w5, #4, #1
+8067:     stp x16, x30, [sp, #-16]!
+8068:     bl _recomp_guest_context_v2
+8069:     mov x6, x16
+8070:     ldp x16, x30, [sp], #16
+8071:     strb w4, [x6, #0x9c]
+8072:     strb w5, [x6, #0x9d]
+8073:     // 0x5fc697: CMP R9, RBP
+8074:     eor w5, w9, w25
+8075:     subs x3, x9, x25
+8076:     eor w4, w3, w3, lsr #4
+8077:     eor w4, w4, w4, lsr #2
+8078:     eor w4, w4, w4, lsr #1
+8079:     eor w4, w4, #1
+8080:     and w4, w4, #1
+8081:     eor w5, w5, w3
+8082:     ubfx w5, w5, #4, #1
+8083:     stp x16, x30, [sp, #-16]!
+8084:     bl _recomp_guest_context_v2
+8085:     mov x6, x16
+8086:     ldp x16, x30, [sp], #16
+8087:     strb w4, [x6, #0x9c]
+8088:     strb w5, [x6, #0x9d]
+8089:     // 0x5fc69a: JB .-92
+8090:     b.cc L_fn_0x5fc5d0_loc_0x5fc640
+8091: 
+8092: L_fn_0x5fc5d0_loc_0x5fc69c:
+8093:     // 0x5fc69c: JMP .+703
+8094:     b L_fn_0x5fc5d0_loc_0x5fc960
+8095: 
+8096: L_fn_0x5fc5d0_loc_0x5fc6a1:
+8097:     // 0x5fc6a1: MOV EDI, EAX
+8098:     mov w24, w19
+8099:     // 0x5fc6a3: SHR EDI, 0x4
+8100:     lsr w24, w24, #4
+8101:     // 0x5fc6a6: MOV ECX, EDI
+8102:     mov w21, w24
+8103:     // 0x5fc6a8: AND CL, 0x1f
+8104:     and w17, w21, #0xff
+8105:     mov w16, #0x1f
+8106:     and w17, w17, w16
+8107:     bfi x21, x17, #0, #8
+8108:     // 0x5fc6ab: CMP CL, 0x1f
+8109:     and w17, w21, #0xff
+8110:     mov w16, #0x1f
+8111:     mov w6, #0x1f
+8112:     eor w5, w17, w6
+8113:     lsl w17, w17, #24
+8114:     subs w17, w17, w16, lsl #24
+8115:     lsr w17, w17, #24
+8116:     eor w4, w17, w17, lsr #4
+8117:     eor w4, w4, w4, lsr #2
+8118:     eor w4, w4, w4, lsr #1
+8119:     eor w4, w4, #1
+8120:     and w4, w4, #1
+8121:     eor w5, w5, w17
+8122:     ubfx w5, w5, #4, #1
+8123:     stp x16, x30, [sp, #-16]!
+8124:     bl _recomp_guest_context_v2
+8125:     mov x6, x16
+8126:     ldp x16, x30, [sp], #16
+8127:     strb w4, [x6, #0x9c]
+8128:     strb w5, [x6, #0x9d]
+8129:     // 0x5fc6ae: JE .+90
+8130:     b.eq L_fn_0x5fc5d0_loc_0x5fc70a
+8131: 
+8132: L_fn_0x5fc5d0_loc_0x5fc6b0:
+8133:     // 0x5fc6b0: AND EDI, 0x1f
+8134:     mov w16, #0x1f
+8135:     and w24, w24, w16
+8136:     // 0x5fc6b3: LEA RCX, [RIP+0x1740d06]
+8137:     movz x16, #0xd3c0, lsl #0
+8138:     movk x16, #0x1d3, lsl #16
+8139:     mov x21, x16
+8140:     // 0x5fc6ba: MOV R11L, R8L
+8141:     mov w11, w8
+8142:     // 0x5fc6bd: MOV R8, RCX
+8143:     mov x8, x21
+8144:     // 0x5fc6c0: MOVSXD RCX, [RCX+4*RDI]
+8145:     mov x16, x21
+8146:     add x16, x16, x24, lsl #2
+8147:     add x7, x16, #3
+8148:     eor x7, x7, x16
+8149:     tbz x7, #4, L_tso_ok_164
+8150:     ldrsw x21, [x28, x16]
+8151:     dmb ishld
+8152:     b L_tso_done_164
+8153: L_tso_ok_164:
+8154:     add x7, x28, x16
+8155:     ldapr w21, [x7]
+8156:     sxtw x21, w21
+8157: L_tso_done_164:
+8158:     // 0x5fc6c4: ADD RCX, R8
+8159:     eor w5, w21, w8
+8160:     adds x21, x21, x8
+8161:     eor w4, w21, w21, lsr #4
+8162:     eor w4, w4, w4, lsr #2
+8163:     eor w4, w4, w4, lsr #1
+8164:     eor w4, w4, #1
+8165:     and w4, w4, #1
+8166:     eor w5, w5, w21
+8167:     ubfx w5, w5, #4, #1
+8168:     stp x16, x30, [sp, #-16]!
+8169:     bl _recomp_guest_context_v2
+8170:     mov x6, x16
+8171:     ldp x16, x30, [sp], #16
+8172:     strb w4, [x6, #0x9c]
+8173:     strb w5, [x6, #0x9d]
+8174:     // 0x5fc6c7: MOV R8L, R11L
+8175:     mov w8, w11
+8176:     // 0x5fc6ca: JMP RCX
+8177:     mov x0, x21
+8178:     cfinv
+8179:     mrs x17, nzcv
+8180:     movz x16, #0xc5d0, lsl #0
+8181:     movk x16, #0x5f, lsl #16
+8182:     cmp x0, x16
+8183:     b.lo L_fn_0x5fc5d0_outside_0x5fc6ca
+8184:     movz x16, #0xcc61, lsl #0
+8185:     movk x16, #0x5f, lsl #16
+8186:     cmp x0, x16
+8187:     b.hs L_fn_0x5fc5d0_outside_0x5fc6ca
+8188:     msr nzcv, x17
+8189:     movz x16, #0xc7c2, lsl #0
+8190:     movk x16, #0x5f, lsl #16
+8191:     eor x16, x16, x0
+8192:     cbz x16, L_fn_0x5fc5d0_loc_0x5fc7c2
+8193:     movz x16, #0xc70a, lsl #0
+8194:     movk x16, #0x5f, lsl #16
+8195:     eor x16, x16, x0
+8196:     cbz x16, L_fn_0x5fc5d0_loc_0x5fc70a
+8197:     movz x16, #0xc6cc, lsl #0
+8198:     movk x16, #0x5f, lsl #16
+8199:     eor x16, x16, x0
+8200:     cbz x16, L_fn_0x5fc5d0_loc_0x5fc6cc
+8201:     movz x16, #0xc748, lsl #0
+8202:     movk x16, #0x5f, lsl #16
+8203:     eor x16, x16, x0
+8204:     cbz x16, L_fn_0x5fc5d0_loc_0x5fc748
+8205:     movz x16, #0xc786, lsl #0
+8206:     movk x16, #0x5f, lsl #16
+8207:     eor x16, x16, x0
+8208:     cbz x16, L_fn_0x5fc5d0_loc_0x5fc786
+8209:     movz x16, #0xc878, lsl #0
+8210:     movk x16, #0x5f, lsl #16
+8211:     eor x16, x16, x0
+8212:     cbz x16, L_fn_0x5fc5d0_loc_0x5fc878
+8213:     b L_fn_0x5fc5d0_not_local_0x5fc6ca
+8214: L_fn_0x5fc5d0_outside_0x5fc6ca:
+8215:     msr nzcv, x17
+8216: L_fn_0x5fc5d0_not_local_0x5fc6ca:
+8217:     ldr x30, [sp], #16
+8218:     // PF BEGIN
+8219:     stp x29, x30, [sp, #-16]!
+8220:     bl pf_bridge
+8221:     .word 9, 0
+8222:     .quad 6276560
+8223:     ldp x29, x30, [sp], #16
+8224:     // PF END
+8225:     b _recomp_indirect_jump
+8226: 
+8227: L_fn_0x5fc5d0_loc_0x5fc6cc:
+8228:     // 0x5fc6cc: MOV EAX, R13L
+8229:     mov w19, w13
+8230:     // 0x5fc6cf: CMP EBX, 0xa
+8231:     mov w6, #0xa
+8232:     eor w5, w20, w6
+8233:     subs w3, w20, #10
+8234:     eor w4, w3, w3, lsr #4
+8235:     eor w4, w4, w4, lsr #2
+8236:     eor w4, w4, w4, lsr #1
+8237:     eor w4, w4, #1
+8238:     and w4, w4, #1
+8239:     eor w5, w5, w3
+8240:     ubfx w5, w5, #4, #1
+8241:     stp x16, x30, [sp, #-16]!
+8242:     bl _recomp_guest_context_v2
+8243:     mov x6, x16
+8244:     ldp x16, x30, [sp], #16
+8245:     strb w4, [x6, #0x9c]
+8246:     strb w5, [x6, #0x9d]
+8247:     // 0x5fc6d2: JA .+26
+8248:     b.hi L_fn_0x5fc5d0_loc_0x5fc6ee
+8249: 
+8250: L_fn_0x5fc5d0_loc_0x5fc6d4:
+8251:     // 0x5fc6d4: MOV EDI, [R14]
+8252:     mov x16, x14
+8253:     add x7, x16, #3
+8254:     eor x7, x7, x16
+8255:     tbz x7, #4, L_tso_ok_165
+8256:     ldr w24, [x28, x16]
+8257:     dmb ishld
+8258:     b L_tso_done_165
+8259: L_tso_ok_165:
+8260:     add x7, x28, x16
+8261:     ldapr w24, [x7]
+8262: L_tso_done_165:
+8263:     // 0x5fc6d7: PREFETCHT0 [R14+0x400]
+8264:     nop
+8265:     // 0x5fc6df: MOV ECX, EBX
+8266:     mov w21, w20
+8267:     // 0x5fc6e1: ADD EBX, 0x20
+8268:     add w20, w20, #32
+8269:     // 0x5fc6e4: ADD R14, 0x4
+8270:     add x14, x14, #4
+8271:     // 0x5fc6e8: SHL RDI, CL
+8272:     and w1, w21, #63
+8273:     lsl x0, x24, x1
+8274:     cbz w1, L_shift_0x5fc6e8_165
+8275:     neg x5, x1
+8276:     lsr x2, x24, x5
+8277:     and x2, x2, #1
+8278:     eor x3, x2, x0, lsr #63
+8279:     eor x2, x2, #1
+8280:     orr x2, x3, x2, lsl #1
+8281:     cmn xzr, x0
+8282:     rmif x2, #0, #3
+8283:     eor w4, w0, w0, lsr #4
+8284:     eor w4, w4, w4, lsr #2
+8285:     eor w4, w4, w4, lsr #1
+8286:     eor w4, w4, #1
+8287:     and w4, w4, #1
+8288:     stp x16, x30, [sp, #-16]!
+8289:     bl _recomp_guest_context_v2
+8290:     mov x6, x16
+8291:     ldp x16, x30, [sp], #16
+8292:     strb w4, [x6, #0x9c]
+8293: L_shift_0x5fc6e8_165:
+8294:     mov x24, x0
+8295:     // 0x5fc6eb: OR RAX, RDI
+8296:     orr x19, x19, x24
+8297:     tst x19, x19
+8298:     eor w4, w19, w19, lsr #4
+8299:     eor w4, w4, w4, lsr #2
+8300:     eor w4, w4, w4, lsr #1
+8301:     eor w4, w4, #1
+8302:     and w4, w4, #1
+8303:     stp x16, x30, [sp, #-16]!
+8304:     bl _recomp_guest_context_v2
+8305:     mov x6, x16
+8306:     ldp x16, x30, [sp], #16
+8307:     strb w4, [x6, #0x9c]
+8308:     cfinv
+8309: 
+8310: L_fn_0x5fc5d0_loc_0x5fc6ee:
+8311:     // 0x5fc6ee: MOV ECX, 0x506
+8312:     mov w21, #0x506
+8313:     // 0x5fc6f3: MOV R13, RAX
+8314:     mov x13, x19
+8315:     // 0x5fc6f6: ADD EBX, -0xb
+8316:     movz w16, #0xfff5
+8317:     movk w16, #0xffff, lsl #16
+8318:     add w20, w20, w16
+8319:     // 0x5fc6f9: Prefix(0xc4) Prefix(0xe2) Prefix(0x70) BEXTR EAX, EAX, ECX
+8320:     ubfx w1, w21, #0, #8
+8321:     ubfx w2, w21, #8, #8
+8322:     mov w0, w19
+8323:     lsr w0, w0, w1
+8324:     cmp w1, #32
+8325:     csel w0, wzr, w0, hs
+8326:     mov w3, #1
+8327:     lsl w3, w3, w2
+8328:     sub w3, w3, #1
+8329:     cmp w2, #32
+8330:     csinv w3, w3, wzr, lo
+8331:     and w0, w0, w3
+8332:     tst w0, w0
+8333:     mov w19, w0
+8334:     // 0x5fc6fe: SHR R13, 0xb
+8335:     lsr x13, x13, #11
+8336:     // 0x5fc702: OR EAX, 0x20
+8337:     mov w16, #0x20
+8338:     orr w19, w19, w16
+8339:     tst w19, w19
+8340:     eor w4, w19, w19, lsr #4
+8341:     eor w4, w4, w4, lsr #2
+8342:     eor w4, w4, w4, lsr #1
+8343:     eor w4, w4, #1
+8344:     and w4, w4, #1
+8345:     stp x16, x30, [sp, #-16]!
+8346:     bl _recomp_guest_context_v2
+8347:     mov x6, x16
+8348:     ldp x16, x30, [sp], #16
+8349:     strb w4, [x6, #0x9c]
+8350:     // 0x5fc705: JMP .+425
+8351:     cfinv
+8352:     b L_fn_0x5fc5d0_loc_0x5fc8b3
+8353: 
+8354: L_fn_0x5fc5d0_loc_0x5fc70a:
+8355:     // 0x5fc70a: MOV EAX, R13L
+8356:     mov w19, w13
+8357:     // 0x5fc70d: CMP EBX, 0x8
+8358:     mov w6, #0x8
+8359:     eor w5, w20, w6
+8360:     subs w3, w20, #8
+8361:     eor w4, w3, w3, lsr #4
+8362:     eor w4, w4, w4, lsr #2
+8363:     eor w4, w4, w4, lsr #1
+8364:     eor w4, w4, #1
+8365:     and w4, w4, #1
+8366:     eor w5, w5, w3
+8367:     ubfx w5, w5, #4, #1
+8368:     stp x16, x30, [sp, #-16]!
+8369:     bl _recomp_guest_context_v2
+8370:     mov x6, x16
+8371:     ldp x16, x30, [sp], #16
+8372:     strb w4, [x6, #0x9c]
+8373:     strb w5, [x6, #0x9d]
+8374:     // 0x5fc710: JA .+26
+8375:     b.hi L_fn_0x5fc5d0_loc_0x5fc72c
+8376: 
+8377: L_fn_0x5fc5d0_loc_0x5fc712:
+8378:     // 0x5fc712: MOV EDI, [R14]
+8379:     mov x16, x14
+8380:     add x7, x16, #3
+8381:     eor x7, x7, x16
+8382:     tbz x7, #4, L_tso_ok_167
+8383:     ldr w24, [x28, x16]
+8384:     dmb ishld
+8385:     b L_tso_done_167
+8386: L_tso_ok_167:
+8387:     add x7, x28, x16
+8388:     ldapr w24, [x7]
+8389: L_tso_done_167:
+8390:     // 0x5fc715: PREFETCHT0 [R14+0x400]
+8391:     nop
+8392:     // 0x5fc71d: MOV ECX, EBX
+8393:     mov w21, w20
+8394:     // 0x5fc71f: ADD EBX, 0x20
+8395:     add w20, w20, #32
+8396:     // 0x5fc722: ADD R14, 0x4
+8397:     add x14, x14, #4
+8398:     // 0x5fc726: SHL RDI, CL
+8399:     and w1, w21, #63
+8400:     lsl x0, x24, x1
+8401:     cbz w1, L_shift_0x5fc726_167
+8402:     neg x5, x1
+8403:     lsr x2, x24, x5
+8404:     and x2, x2, #1
+8405:     eor x3, x2, x0, lsr #63
+8406:     eor x2, x2, #1
+8407:     orr x2, x3, x2, lsl #1
+8408:     cmn xzr, x0
+8409:     rmif x2, #0, #3
+8410:     eor w4, w0, w0, lsr #4
+8411:     eor w4, w4, w4, lsr #2
+8412:     eor w4, w4, w4, lsr #1
+8413:     eor w4, w4, #1
+8414:     and w4, w4, #1
+8415:     stp x16, x30, [sp, #-16]!
+8416:     bl _recomp_guest_context_v2
+8417:     mov x6, x16
+8418:     ldp x16, x30, [sp], #16
+8419:     strb w4, [x6, #0x9c]
+8420: L_shift_0x5fc726_167:
+8421:     mov x24, x0
+8422:     // 0x5fc729: OR RAX, RDI
+8423:     orr x19, x19, x24
+8424:     tst x19, x19
+8425:     eor w4, w19, w19, lsr #4
+8426:     eor w4, w4, w4, lsr #2
+8427:     eor w4, w4, w4, lsr #1
+8428:     eor w4, w4, #1
+8429:     and w4, w4, #1
+8430:     stp x16, x30, [sp, #-16]!
+8431:     bl _recomp_guest_context_v2
+8432:     mov x6, x16
+8433:     ldp x16, x30, [sp], #16
+8434:     strb w4, [x6, #0x9c]
+8435:     cfinv
+8436: 
+8437: L_fn_0x5fc5d0_loc_0x5fc72c:
+8438:     // 0x5fc72c: MOV ECX, 0x405
+8439:     mov w21, #0x405
+8440:     // 0x5fc731: MOV R13, RAX
+8441:     mov x13, x19
+8442:     // 0x5fc734: ADD EBX, -0x9
+8443:     movz w16, #0xfff7
+8444:     movk w16, #0xffff, lsl #16
+8445:     add w20, w20, w16
+8446:     // 0x5fc737: Prefix(0xc4) Prefix(0xe2) Prefix(0x70) BEXTR EAX, EAX, ECX
+8447:     ubfx w1, w21, #0, #8
+8448:     ubfx w2, w21, #8, #8
+8449:     mov w0, w19
+8450:     lsr w0, w0, w1
+8451:     cmp w1, #32
+8452:     csel w0, wzr, w0, hs
+8453:     mov w3, #1
+8454:     lsl w3, w3, w2
+8455:     sub w3, w3, #1
+8456:     cmp w2, #32
+8457:     csinv w3, w3, wzr, lo
+8458:     and w0, w0, w3
+8459:     tst w0, w0
+8460:     mov w19, w0
+8461:     // 0x5fc73c: SHR R13, 0x9
+8462:     lsr x13, x13, #9
+8463:     // 0x5fc740: OR EAX, 0x10
+8464:     mov w16, #0x10
+8465:     orr w19, w19, w16
+8466:     tst w19, w19
+8467:     eor w4, w19, w19, lsr #4
+8468:     eor w4, w4, w4, lsr #2
+8469:     eor w4, w4, w4, lsr #1
+8470:     eor w4, w4, #1
+8471:     and w4, w4, #1
+8472:     stp x16, x30, [sp, #-16]!
+8473:     bl _recomp_guest_context_v2
+8474:     mov x6, x16
+8475:     ldp x16, x30, [sp], #16
+8476:     strb w4, [x6, #0x9c]
+8477:     // 0x5fc743: JMP .+363
+8478:     cfinv
+8479:     b L_fn_0x5fc5d0_loc_0x5fc8b3
+8480: 
+8481: L_fn_0x5fc5d0_loc_0x5fc748:
+8482:     // 0x5fc748: MOV EAX, R13L
+8483:     mov w19, w13
+8484:     // 0x5fc74b: CMP EBX, 0xc
+8485:     mov w6, #0xc
+8486:     eor w5, w20, w6
+8487:     subs w3, w20, #12
+8488:     eor w4, w3, w3, lsr #4
+8489:     eor w4, w4, w4, lsr #2
+8490:     eor w4, w4, w4, lsr #1
+8491:     eor w4, w4, #1
+8492:     and w4, w4, #1
+8493:     eor w5, w5, w3
+8494:     ubfx w5, w5, #4, #1
+8495:     stp x16, x30, [sp, #-16]!
+8496:     bl _recomp_guest_context_v2
+8497:     mov x6, x16
+8498:     ldp x16, x30, [sp], #16
+8499:     strb w4, [x6, #0x9c]
+8500:     strb w5, [x6, #0x9d]
+8501:     // 0x5fc74e: JA .+26
+8502:     b.hi L_fn_0x5fc5d0_loc_0x5fc76a
+8503: 
+8504: L_fn_0x5fc5d0_loc_0x5fc750:
+8505:     // 0x5fc750: MOV EDI, [R14]
+8506:     mov x16, x14
+8507:     add x7, x16, #3
+8508:     eor x7, x7, x16
+8509:     tbz x7, #4, L_tso_ok_169
+8510:     ldr w24, [x28, x16]
+8511:     dmb ishld
+8512:     b L_tso_done_169
+8513: L_tso_ok_169:
+8514:     add x7, x28, x16
+8515:     ldapr w24, [x7]
+8516: L_tso_done_169:
+8517:     // 0x5fc753: PREFETCHT0 [R14+0x400]
+8518:     nop
+8519:     // 0x5fc75b: MOV ECX, EBX
+8520:     mov w21, w20
+8521:     // 0x5fc75d: ADD EBX, 0x20
+8522:     add w20, w20, #32
+8523:     // 0x5fc760: ADD R14, 0x4
+8524:     add x14, x14, #4
+8525:     // 0x5fc764: SHL RDI, CL
+8526:     and w1, w21, #63
+8527:     lsl x0, x24, x1
+8528:     cbz w1, L_shift_0x5fc764_169
+8529:     neg x5, x1
+8530:     lsr x2, x24, x5
+8531:     and x2, x2, #1
+8532:     eor x3, x2, x0, lsr #63
+8533:     eor x2, x2, #1
+8534:     orr x2, x3, x2, lsl #1
+8535:     cmn xzr, x0
+8536:     rmif x2, #0, #3
+8537:     eor w4, w0, w0, lsr #4
+8538:     eor w4, w4, w4, lsr #2
+8539:     eor w4, w4, w4, lsr #1
+8540:     eor w4, w4, #1
+8541:     and w4, w4, #1
+8542:     stp x16, x30, [sp, #-16]!
+8543:     bl _recomp_guest_context_v2
+8544:     mov x6, x16
+8545:     ldp x16, x30, [sp], #16
+8546:     strb w4, [x6, #0x9c]
+8547: L_shift_0x5fc764_169:
+8548:     mov x24, x0
+8549:     // 0x5fc767: OR RAX, RDI
+8550:     orr x19, x19, x24
+8551:     tst x19, x19
+8552:     eor w4, w19, w19, lsr #4
+8553:     eor w4, w4, w4, lsr #2
+8554:     eor w4, w4, w4, lsr #1
+8555:     eor w4, w4, #1
+8556:     and w4, w4, #1
+8557:     stp x16, x30, [sp, #-16]!
+8558:     bl _recomp_guest_context_v2
+8559:     mov x6, x16
+8560:     ldp x16, x30, [sp], #16
+8561:     strb w4, [x6, #0x9c]
+8562:     cfinv
+8563: 
+8564: L_fn_0x5fc5d0_loc_0x5fc76a:
+8565:     // 0x5fc76a: MOV ECX, 0x607
+8566:     mov w21, #0x607
+8567:     // 0x5fc76f: MOV R13, RAX
+8568:     mov x13, x19
+8569:     // 0x5fc772: ADD EBX, -0xd
+8570:     movz w16, #0xfff3
+8571:     movk w16, #0xffff, lsl #16
+8572:     add w20, w20, w16
+8573:     // 0x5fc775: Prefix(0xc4) Prefix(0xe2) Prefix(0x70) BEXTR EAX, EAX, ECX
+8574:     ubfx w1, w21, #0, #8
+8575:     ubfx w2, w21, #8, #8
+8576:     mov w0, w19
+8577:     lsr w0, w0, w1
+8578:     cmp w1, #32
+8579:     csel w0, wzr, w0, hs
+8580:     mov w3, #1
+8581:     lsl w3, w3, w2
+8582:     sub w3, w3, #1
+8583:     cmp w2, #32
+8584:     csinv w3, w3, wzr, lo
+8585:     and w0, w0, w3
+8586:     tst w0, w0
+8587:     mov w19, w0
+8588:     // 0x5fc77a: SHR R13, 0xd
+8589:     lsr x13, x13, #13
+8590:     // 0x5fc77e: OR EAX, 0x40
+8591:     mov w16, #0x40
+8592:     orr w19, w19, w16
+8593:     tst w19, w19
+8594:     eor w4, w19, w19, lsr #4
+8595:     eor w4, w4, w4, lsr #2
+8596:     eor w4, w4, w4, lsr #1
+8597:     eor w4, w4, #1
+8598:     and w4, w4, #1
+8599:     stp x16, x30, [sp, #-16]!
+8600:     bl _recomp_guest_context_v2
+8601:     mov x6, x16
+8602:     ldp x16, x30, [sp], #16
+8603:     strb w4, [x6, #0x9c]
+8604:     // 0x5fc781: JMP .+301
+8605:     cfinv
+8606:     b L_fn_0x5fc5d0_loc_0x5fc8b3
+8607: 
+8608: L_fn_0x5fc5d0_loc_0x5fc786:
+8609:     // 0x5fc786: MOV EAX, R13L
+8610:     mov w19, w13
+8611:     // 0x5fc789: CMP EBX, 0xe
+8612:     mov w6, #0xe
+8613:     eor w5, w20, w6
+8614:     subs w3, w20, #14
+8615:     eor w4, w3, w3, lsr #4
+8616:     eor w4, w4, w4, lsr #2
+8617:     eor w4, w4, w4, lsr #1
+8618:     eor w4, w4, #1
+8619:     and w4, w4, #1
+8620:     eor w5, w5, w3
+8621:     ubfx w5, w5, #4, #1
+8622:     stp x16, x30, [sp, #-16]!
+8623:     bl _recomp_guest_context_v2
+8624:     mov x6, x16
+8625:     ldp x16, x30, [sp], #16
+8626:     strb w4, [x6, #0x9c]
+8627:     strb w5, [x6, #0x9d]
+8628:     // 0x5fc78c: JA .+26
+8629:     b.hi L_fn_0x5fc5d0_loc_0x5fc7a8
+8630: 
+8631: L_fn_0x5fc5d0_loc_0x5fc78e:
+8632:     // 0x5fc78e: MOV EDI, [R14]
+8633:     mov x16, x14
+8634:     add x7, x16, #3
+8635:     eor x7, x7, x16
+8636:     tbz x7, #4, L_tso_ok_171
+8637:     ldr w24, [x28, x16]
+8638:     dmb ishld
+8639:     b L_tso_done_171
+8640: L_tso_ok_171:
+8641:     add x7, x28, x16
+8642:     ldapr w24, [x7]
+8643: L_tso_done_171:
+8644:     // 0x5fc791: PREFETCHT0 [R14+0x400]
+8645:     nop
+8646:     // 0x5fc799: MOV ECX, EBX
+8647:     mov w21, w20
+8648:     // 0x5fc79b: ADD EBX, 0x20
+8649:     add w20, w20, #32
+8650:     // 0x5fc79e: ADD R14, 0x4
+8651:     add x14, x14, #4
+8652:     // 0x5fc7a2: SHL RDI, CL
+8653:     and w1, w21, #63
+8654:     lsl x0, x24, x1
+8655:     cbz w1, L_shift_0x5fc7a2_171
+8656:     neg x5, x1
+8657:     lsr x2, x24, x5
+8658:     and x2, x2, #1
+8659:     eor x3, x2, x0, lsr #63
+8660:     eor x2, x2, #1
+8661:     orr x2, x3, x2, lsl #1
+8662:     cmn xzr, x0
+8663:     rmif x2, #0, #3
+8664:     eor w4, w0, w0, lsr #4
+8665:     eor w4, w4, w4, lsr #2
+8666:     eor w4, w4, w4, lsr #1
+8667:     eor w4, w4, #1
+8668:     and w4, w4, #1
+8669:     stp x16, x30, [sp, #-16]!
+8670:     bl _recomp_guest_context_v2
+8671:     mov x6, x16
+8672:     ldp x16, x30, [sp], #16
+8673:     strb w4, [x6, #0x9c]
+8674: L_shift_0x5fc7a2_171:
+8675:     mov x24, x0
+8676:     // 0x5fc7a5: OR RAX, RDI
+8677:     orr x19, x19, x24
+8678:     tst x19, x19
+8679:     eor w4, w19, w19, lsr #4
+8680:     eor w4, w4, w4, lsr #2
+8681:     eor w4, w4, w4, lsr #1
+8682:     eor w4, w4, #1
+8683:     and w4, w4, #1
+8684:     stp x16, x30, [sp, #-16]!
+8685:     bl _recomp_guest_context_v2
+8686:     mov x6, x16
+8687:     ldp x16, x30, [sp], #16
+8688:     strb w4, [x6, #0x9c]
+8689:     cfinv
+8690: 
+8691: L_fn_0x5fc5d0_loc_0x5fc7a8:
+8692:     // 0x5fc7a8: MOV R13, RAX
+8693:     mov x13, x19
+8694:     // 0x5fc7ab: SHR EAX, 0x8
+8695:     lsr w19, w19, #8
+8696:     // 0x5fc7ae: ADD EBX, -0xf
+8697:     movz w16, #0xfff1
+8698:     movk w16, #0xffff, lsl #16
+8699:     add w20, w20, w16
+8700:     // 0x5fc7b1: OR EAX, 0x80
+8701:     mov w16, #0x80
+8702:     orr w19, w19, w16
+8703:     // 0x5fc7b6: SHR R13, 0xf
+8704:     lsr x0, x13, #15
+8705:     ubfx x2, x13, #14, #1
+8706:     ubfx x3, x13, #63, #1
+8707:     orr x2, x3, x2, lsl #1
+8708:     cmn xzr, x0
+8709:     rmif x2, #0, #3
+8710:     eor w4, w0, w0, lsr #4
+8711:     eor w4, w4, w4, lsr #2
+8712:     eor w4, w4, w4, lsr #1
+8713:     eor w4, w4, #1
+8714:     and w4, w4, #1
+8715:     stp x16, x30, [sp, #-16]!
+8716:     bl _recomp_guest_context_v2
+8717:     mov x6, x16
+8718:     ldp x16, x30, [sp], #16
+8719:     strb w4, [x6, #0x9c]
+8720:     mov x13, x0
+8721:     // 0x5fc7ba: MOVZX EAX, AL
+8722:     uxtb w19, w19
+8723:     // 0x5fc7bd: JMP .+241
+8724:     cfinv
+8725:     b L_fn_0x5fc5d0_loc_0x5fc8b3
+8726: 
+8727: L_fn_0x5fc5d0_loc_0x5fc7c2:
+8728:     // 0x5fc7c2: MOVZX EAX, AX
+8729:     uxth w19, w19
+8730:     // 0x5fc7c5: TEST EAX, EAX
+8731:     ands w3, w19, w19
+8732:     eor w4, w3, w3, lsr #4
+8733:     eor w4, w4, w4, lsr #2
+8734:     eor w4, w4, w4, lsr #1
+8735:     eor w4, w4, #1
+8736:     and w4, w4, #1
+8737:     stp x16, x30, [sp, #-16]!
+8738:     bl _recomp_guest_context_v2
+8739:     mov x6, x16
+8740:     ldp x16, x30, [sp], #16
+8741:     strb w4, [x6, #0x9c]
+8742:     // 0x5fc7c7: JE .+265
+8743:     cfinv
+8744:     b.eq L_fn_0x5fc5d0_loc_0x5fc8d6
+8745: 
+8746: L_fn_0x5fc5d0_loc_0x5fc7cd:
+8747:     // 0x5fc7cd: Prefix(0xc4) Prefix(0xe2) Prefix(0x78) BLSI EAX, EAX
+8748:     mov w0, w19
+8749:     cmp w0, #0
+8750:     cset w2, ne
+8751:     neg w1, w0
+8752:     and w1, w0, w1
+8753:     tst w1, w1
+8754:     rmif x2, #63, #2
+8755:     mov w19, w1
+8756:     // 0x5fc7d2: XOR EDI, EDI
+8757:     eor w24, w24, w24
+8758:     // 0x5fc7d4: MOV R13L, R13L
+8759:     mov w13, w13
+8760:     // 0x5fc7d7: MOV ECX, EAX
+8761:     mov w21, w19
+8762:     // 0x5fc7d9: SHR ECX, 0x8
+8763:     lsr w21, w21, #8
+8764:     // 0x5fc7dc: TEST EAX, 0xff00
+8765:     mov w16, #0xff00
+8766:     ands w3, w19, w16
+8767:     eor w4, w3, w3, lsr #4
+8768:     eor w4, w4, w4, lsr #2
+8769:     eor w4, w4, w4, lsr #1
+8770:     eor w4, w4, #1
+8771:     and w4, w4, #1
+8772:     stp x16, x30, [sp, #-16]!
+8773:     bl _recomp_guest_context_v2
+8774:     mov x6, x16
+8775:     ldp x16, x30, [sp], #16
+8776:     strb w4, [x6, #0x9c]
+8777:     // 0x5fc7e1: CMOVE ECX, EAX
+8778:     csel w21, w19, w21, eq
+8779:     // 0x5fc7e4: SETNE DIB
+8780:     cset w16, ne
+8781:     bfi x24, x16, #0, #8
+8782:     // 0x5fc7e8: MOV EAX, ECX
+8783:     mov w19, w21
+8784:     // 0x5fc7ea: LEA R8L, [8*RDI]
+8785:     lsl x16, x24, #3
+8786:     mov w8, w16
+8787:     // 0x5fc7f2: LEA EDI, [8*RDI+0x4]
+8788:     lsl x16, x24, #3
+8789:     add x16, x16, #4
+8790:     mov w24, w16
+8791:     // 0x5fc7f9: SHR EAX, 0x4
+8792:     lsr w19, w19, #4
+8793:     // 0x5fc7fc: TEST CL, 0xf0
+8794:     and w17, w21, #0xff
+8795:     mov w16, #0xf0
+8796:     lsl w17, w17, #24
+8797:     ands w17, w17, w16, lsl #24
+8798:     lsr w17, w17, #24
+8799:     eor w4, w17, w17, lsr #4
+8800:     eor w4, w4, w4, lsr #2
+8801:     eor w4, w4, w4, lsr #1
+8802:     eor w4, w4, #1
+8803:     and w4, w4, #1
+8804:     stp x16, x30, [sp, #-16]!
+8805:     bl _recomp_guest_context_v2
+8806:     mov x6, x16
+8807:     ldp x16, x30, [sp], #16
+8808:     strb w4, [x6, #0x9c]
+8809:     // 0x5fc7ff: CMOVE EAX, ECX
+8810:     csel w19, w21, w19, eq
+8811:     // 0x5fc802: LEA RCX, [RIP+0x1740b47]
+8812:     movz x16, #0xd350, lsl #0
+8813:     movk x16, #0x1d3, lsl #16
+8814:     mov x21, x16
+8815:     // 0x5fc809: CMOVE EDI, R8L
+8816:     csel w24, w8, w24, eq
+8817:     // 0x5fc80d: MOVSX EAX, [RAX+RCX]
+8818:     mov x16, x19
+8819:     add x16, x16, x21
+8820:     add x7, x28, x16
+8821:     ldaprb w19, [x7]
+8822:     sxtb w19, w19
+8823:     // 0x5fc811: LEA ECX, [RDI+RAX]
+8824:     mov x16, x24
+8825:     add x16, x16, x19
+8826:     mov w21, w16
+8827:     // 0x5fc814: LEA EAX, [RDI+RAX-0x1]
+8828:     mov x16, x24
+8829:     add x16, x16, x19
+8830:     sub x16, x16, #1
+8831:     mov w19, w16
+8832:     // 0x5fc818: MOV [RSP+Reg(0)-0x30], RCX
+8833:     mov x16, x26
+8834:     sub x16, x16, #48
+8835:     str x21, [x28, x16]
+8836:     // 0x5fc81d: MOV [RSP+Reg(0)-0x28], RAX
+8837:     mov x16, x26
+8838:     sub x16, x16, #40
+8839:     str x19, [x28, x16]
+8840:     // 0x5fc822: LEA EAX, [RAX+RCX]
+8841:     mov x16, x19
+8842:     add x16, x16, x21
+8843:     mov w19, w16
+8844:     // 0x5fc825: CMP EBX, EAX
+8845:     eor w5, w20, w19
+8846:     subs w3, w20, w19
+8847:     eor w4, w3, w3, lsr #4
+8848:     eor w4, w4, w4, lsr #2
+8849:     eor w4, w4, w4, lsr #1
+8850:     eor w4, w4, #1
+8851:     and w4, w4, #1
+8852:     eor w5, w5, w3
+8853:     ubfx w5, w5, #4, #1
+8854:     stp x16, x30, [sp, #-16]!
+8855:     bl _recomp_guest_context_v2
+8856:     mov x6, x16
+8857:     ldp x16, x30, [sp], #16
+8858:     strb w4, [x6, #0x9c]
+8859:     strb w5, [x6, #0x9d]
+8860:     // 0x5fc827: JAE .+26
+8861:     b.cs L_fn_0x5fc5d0_loc_0x5fc843
+8862: 
+8863: L_fn_0x5fc5d0_loc_0x5fc829:
+8864:     // 0x5fc829: MOV EDI, [R14]
+8865:     mov x16, x14
+8866:     add x7, x16, #3
+8867:     eor x7, x7, x16
+8868:     tbz x7, #4, L_tso_ok_173
+8869:     ldr w24, [x28, x16]
+8870:     dmb ishld
+8871:     b L_tso_done_173
+8872: L_tso_ok_173:
+8873:     add x7, x28, x16
+8874:     ldapr w24, [x7]
+8875: L_tso_done_173:
+8876:     // 0x5fc82c: PREFETCHT0 [R14+0x400]
+8877:     nop
+8878:     // 0x5fc834: MOV ECX, EBX
+8879:     mov w21, w20
+8880:     // 0x5fc836: ADD EBX, 0x20
+8881:     add w20, w20, #32
+8882:     // 0x5fc839: ADD R14, 0x4
+8883:     add x14, x14, #4
+8884:     // 0x5fc83d: SHL RDI, CL
+8885:     and w1, w21, #63
+8886:     lsl x0, x24, x1
+8887:     cbz w1, L_shift_0x5fc83d_173
+8888:     neg x5, x1
+8889:     lsr x2, x24, x5
+8890:     and x2, x2, #1
+8891:     eor x3, x2, x0, lsr #63
+8892:     eor x2, x2, #1
+8893:     orr x2, x3, x2, lsl #1
+8894:     cmn xzr, x0
+8895:     rmif x2, #0, #3
+8896:     eor w4, w0, w0, lsr #4
+8897:     eor w4, w4, w4, lsr #2
+8898:     eor w4, w4, w4, lsr #1
+8899:     eor w4, w4, #1
+8900:     and w4, w4, #1
+8901:     stp x16, x30, [sp, #-16]!
+8902:     bl _recomp_guest_context_v2
+8903:     mov x6, x16
+8904:     ldp x16, x30, [sp], #16
+8905:     strb w4, [x6, #0x9c]
+8906: L_shift_0x5fc83d_173:
+8907:     mov x24, x0
+8908:     // 0x5fc840: OR R13, RDI
+8909:     orr x13, x13, x24
+8910:     tst x13, x13
+8911:     eor w4, w13, w13, lsr #4
+8912:     eor w4, w4, w4, lsr #2
+8913:     eor w4, w4, w4, lsr #1
+8914:     eor w4, w4, #1
+8915:     and w4, w4, #1
+8916:     stp x16, x30, [sp, #-16]!
+8917:     bl _recomp_guest_context_v2
+8918:     mov x6, x16
+8919:     ldp x16, x30, [sp], #16
+8920:     strb w4, [x6, #0x9c]
+8921:     cfinv
+8922: 
+8923: L_fn_0x5fc5d0_loc_0x5fc843:
+8924:     // 0x5fc843: MOV ECX, EAX
+8925:     mov w21, w19
+8926:     // 0x5fc845: MOV RDI, R13
+8927:     mov x24, x13
+8928:     // 0x5fc848: SUB EBX, EAX
+8929:     sub w20, w20, w19
+8930:     // 0x5fc84a: MOV R8L, R11L
+8931:     mov w8, w11
+8932:     // 0x5fc84d: SHR R13, CL
+8933:     and w1, w21, #63
+8934:     lsr x0, x13, x1
+8935:     cbz w1, L_shift_0x5fc84d_174
+8936:     sub x5, x1, #1
+8937:     lsr x2, x13, x5
+8938:     and x2, x2, #1
+8939:     ubfx x3, x13, #63, #1
+8940:     eor x2, x2, #1
+8941:     orr x2, x3, x2, lsl #1
+8942:     cmn xzr, x0
+8943:     rmif x2, #0, #3
+8944:     eor w4, w0, w0, lsr #4
+8945:     eor w4, w4, w4, lsr #2
+8946:     eor w4, w4, w4, lsr #1
+8947:     eor w4, w4, #1
+8948:     and w4, w4, #1
+8949:     stp x16, x30, [sp, #-16]!
+8950:     bl _recomp_guest_context_v2
+8951:     mov x6, x16
+8952:     ldp x16, x30, [sp], #16
+8953:     strb w4, [x6, #0x9c]
+8954: L_shift_0x5fc84d_174:
+8955:     mov x13, x0
+8956:     // 0x5fc850: MOV ECX, 0x20
+8957:     mov w21, #0x20
+8958:     // 0x5fc855: SUB ECX, EAX
+8959:     sub w21, w21, w19
+8960:     // 0x5fc857: MOV EAX, -0x1
+8961:     movz w19, #0xffff
+8962:     movk w19, #0xffff, lsl #16
+8963:     // 0x5fc85c: SHL EDI, CL
+8964:     and w1, w21, #31
+8965:     mov w4, w24
+8966:     lsl x0, x4, x1
+8967:     cbz w1, L_shift_0x5fc85c_175
+8968:     ubfx x2, x0, #32, #1
+8969:     eor x3, x0, x0, lsr #1
+8970:     ubfx x3, x3, #31, #1
+8971:     eor x2, x2, #1
+8972:     orr x2, x3, x2, lsl #1
+8973:     cmn wzr, w0, lsl #0
+8974:     rmif x2, #0, #3
+8975:     eor w4, w0, w0, lsr #4
+8976:     eor w4, w4, w4, lsr #2
+8977:     eor w4, w4, w4, lsr #1
+8978:     eor w4, w4, #1
+8979:     and w4, w4, #1
+8980:     stp x16, x30, [sp, #-16]!
+8981:     bl _recomp_guest_context_v2
+8982:     mov x6, x16
+8983:     ldp x16, x30, [sp], #16
+8984:     strb w4, [x6, #0x9c]
+8985: L_shift_0x5fc85c_175:
+8986:     mov w24, w0
+8987:     // 0x5fc85e: SHR EDI, CL
+8988:     and w1, w21, #31
+8989:     mov w4, w24
+8990:     lsr x0, x4, x1
+8991:     cbz w1, L_shift_0x5fc85e_176
+8992:     sub x5, x1, #1
+8993:     lsr x2, x4, x5
+8994:     and x2, x2, #1
+8995:     ubfx x3, x4, #31, #1
+8996:     eor x2, x2, #1
+8997:     orr x2, x3, x2, lsl #1
+8998:     cmn wzr, w0, lsl #0
+8999:     rmif x2, #0, #3
+9000:     eor w4, w0, w0, lsr #4
+9001:     eor w4, w4, w4, lsr #2
+9002:     eor w4, w4, w4, lsr #1
+9003:     eor w4, w4, #1
+9004:     and w4, w4, #1
+9005:     stp x16, x30, [sp, #-16]!
+9006:     bl _recomp_guest_context_v2
+9007:     mov x6, x16
+9008:     ldp x16, x30, [sp], #16
+9009:     strb w4, [x6, #0x9c]
+9010: L_shift_0x5fc85e_176:
+9011:     mov w24, w0
+9012:     // 0x5fc860: MOV RCX, [RSP+Reg(0)-0x30]
+9013:     mov x16, x26
+9014:     sub x16, x16, #48
+9015:     ldr x21, [x28, x16]
+9016:     // 0x5fc865: SHR EDI, CL
+9017:     and w1, w21, #31
+9018:     mov w4, w24
+9019:     lsr x0, x4, x1
+9020:     cbz w1, L_shift_0x5fc865_177
+9021:     sub x5, x1, #1
+9022:     lsr x2, x4, x5
+9023:     and x2, x2, #1
+9024:     ubfx x3, x4, #31, #1
+9025:     eor x2, x2, #1
+9026:     orr x2, x3, x2, lsl #1
+9027:     cmn wzr, w0, lsl #0
+9028:     rmif x2, #0, #3
+9029:     eor w4, w0, w0, lsr #4
+9030:     eor w4, w4, w4, lsr #2
+9031:     eor w4, w4, w4, lsr #1
+9032:     eor w4, w4, #1
+9033:     and w4, w4, #1
+9034:     stp x16, x30, [sp, #-16]!
+9035:     bl _recomp_guest_context_v2
+9036:     mov x6, x16
+9037:     ldp x16, x30, [sp], #16
+9038:     strb w4, [x6, #0x9c]
+9039: L_shift_0x5fc865_177:
+9040:     mov w24, w0
+9041:     // 0x5fc867: MOV RCX, [RSP+Reg(0)-0x28]
+9042:     mov x16, x26
+9043:     sub x16, x16, #40
+9044:     ldr x21, [x28, x16]
+9045:     // 0x5fc86c: SHL EAX, CL
+9046:     and w1, w21, #31
+9047:     mov w4, w19
+9048:     lsl x0, x4, x1
+9049:     cbz w1, L_shift_0x5fc86c_178
+9050:     ubfx x2, x0, #32, #1
+9051:     eor x3, x0, x0, lsr #1
+9052:     ubfx x3, x3, #31, #1
+9053:     eor x2, x2, #1
+9054:     orr x2, x3, x2, lsl #1
+9055:     cmn wzr, w0, lsl #0
+9056:     rmif x2, #0, #3
+9057:     eor w4, w0, w0, lsr #4
+9058:     eor w4, w4, w4, lsr #2
+9059:     eor w4, w4, w4, lsr #1
+9060:     eor w4, w4, #1
+9061:     and w4, w4, #1
+9062:     stp x16, x30, [sp, #-16]!
+9063:     bl _recomp_guest_context_v2
+9064:     mov x6, x16
+9065:     ldp x16, x30, [sp], #16
+9066:     strb w4, [x6, #0x9c]
+9067: L_shift_0x5fc86c_178:
+9068:     mov w19, w0
+9069:     // 0x5fc86e: NOT EAX
+9070:     mvn w19, w19
+9071:     // 0x5fc870: ADD EAX, EDI
+9072:     add w19, w19, w24
+9073:     // 0x5fc872: MOV ECX, EAX
+9074:     mov w21, w19
+9075:     // 0x5fc874: SAR ECX, 0x1
+9076:     sxtw x4, w21
+9077:     asr x0, x4, #1
+9078:     ubfx x2, x4, #0, #1
+9079:     mov x3, #0
+9080:     orr x2, x3, x2, lsl #1
+9081:     cmn wzr, w0, lsl #0
+9082:     rmif x2, #0, #3
+9083:     eor w4, w0, w0, lsr #4
+9084:     eor w4, w4, w4, lsr #2
+9085:     eor w4, w4, w4, lsr #1
+9086:     eor w4, w4, #1
+9087:     and w4, w4, #1
+9088:     stp x16, x30, [sp, #-16]!
+9089:     bl _recomp_guest_context_v2
+9090:     mov x6, x16
+9091:     ldp x16, x30, [sp], #16
+9092:     strb w4, [x6, #0x9c]
+9093:     mov w21, w0
+9094:     // 0x5fc876: JMP .+65
+9095:     cfinv
+9096:     b L_fn_0x5fc5d0_loc_0x5fc8b9
+9097: 
+9098: L_fn_0x5fc5d0_loc_0x5fc878:
+9099:     // 0x5fc878: MOV EAX, R13L
+9100:     mov w19, w13
+9101:     // 0x5fc87b: CMP EBX, 0x10
+9102:     mov w6, #0x10
+9103:     eor w5, w20, w6
+9104:     subs w3, w20, #16
+9105:     eor w4, w3, w3, lsr #4
+9106:     eor w4, w4, w4, lsr #2
+9107:     eor w4, w4, w4, lsr #1
+9108:     eor w4, w4, #1
+9109:     and w4, w4, #1
+9110:     eor w5, w5, w3
+9111:     ubfx w5, w5, #4, #1
+9112:     stp x16, x30, [sp, #-16]!
+9113:     bl _recomp_guest_context_v2
+9114:     mov x6, x16
+9115:     ldp x16, x30, [sp], #16
+9116:     strb w4, [x6, #0x9c]
+9117:     strb w5, [x6, #0x9d]
+9118:     // 0x5fc87e: JA .+26
+9119:     b.hi L_fn_0x5fc5d0_loc_0x5fc89a
+9120: 
+9121: L_fn_0x5fc5d0_loc_0x5fc880:
+9122:     // 0x5fc880: MOV EDI, [R14]
+9123:     mov x16, x14
+9124:     add x7, x16, #3
+9125:     eor x7, x7, x16
+9126:     tbz x7, #4, L_tso_ok_180
+9127:     ldr w24, [x28, x16]
+9128:     dmb ishld
+9129:     b L_tso_done_180
+9130: L_tso_ok_180:
+9131:     add x7, x28, x16
+9132:     ldapr w24, [x7]
+9133: L_tso_done_180:
+9134:     // 0x5fc883: PREFETCHT0 [R14+0x400]
+9135:     nop
+9136:     // 0x5fc88b: MOV ECX, EBX
+9137:     mov w21, w20
+9138:     // 0x5fc88d: ADD EBX, 0x20
+9139:     add w20, w20, #32
+9140:     // 0x5fc890: ADD R14, 0x4
+9141:     add x14, x14, #4
+9142:     // 0x5fc894: SHL RDI, CL
+9143:     and w1, w21, #63
+9144:     lsl x0, x24, x1
+9145:     cbz w1, L_shift_0x5fc894_180
+9146:     neg x5, x1
+9147:     lsr x2, x24, x5
+9148:     and x2, x2, #1
+9149:     eor x3, x2, x0, lsr #63
+9150:     eor x2, x2, #1
+9151:     orr x2, x3, x2, lsl #1
+9152:     cmn xzr, x0
+9153:     rmif x2, #0, #3
+9154:     eor w4, w0, w0, lsr #4
+9155:     eor w4, w4, w4, lsr #2
+9156:     eor w4, w4, w4, lsr #1
+9157:     eor w4, w4, #1
+9158:     and w4, w4, #1
+9159:     stp x16, x30, [sp, #-16]!
+9160:     bl _recomp_guest_context_v2
+9161:     mov x6, x16
+9162:     ldp x16, x30, [sp], #16
+9163:     strb w4, [x6, #0x9c]
+9164: L_shift_0x5fc894_180:
+9165:     mov x24, x0
+9166:     // 0x5fc897: OR RAX, RDI
+9167:     orr x19, x19, x24
+9168:     tst x19, x19
+9169:     eor w4, w19, w19, lsr #4
+9170:     eor w4, w4, w4, lsr #2
+9171:     eor w4, w4, w4, lsr #1
+9172:     eor w4, w4, #1
+9173:     and w4, w4, #1
+9174:     stp x16, x30, [sp, #-16]!
+9175:     bl _recomp_guest_context_v2
+9176:     mov x6, x16
+9177:     ldp x16, x30, [sp], #16
+9178:     strb w4, [x6, #0x9c]
+9179:     cfinv
+9180: 
+9181: L_fn_0x5fc5d0_loc_0x5fc89a:
+9182:     // 0x5fc89a: MOV ECX, 0x809
+9183:     mov w21, #0x809
+9184:     // 0x5fc89f: MOV R13, RAX
+9185:     mov x13, x19
+9186:     // 0x5fc8a2: ADD EBX, -0x11
+9187:     movz w16, #0xffef
+9188:     movk w16, #0xffff, lsl #16
+9189:     add w20, w20, w16
+9190:     // 0x5fc8a5: Prefix(0xc4) Prefix(0xe2) Prefix(0x70) BEXTR EAX, EAX, ECX
+9191:     ubfx w1, w21, #0, #8
+9192:     ubfx w2, w21, #8, #8
+9193:     mov w0, w19
+9194:     lsr w0, w0, w1
+9195:     cmp w1, #32
+9196:     csel w0, wzr, w0, hs
+9197:     mov w3, #1
+9198:     lsl w3, w3, w2
+9199:     sub w3, w3, #1
+9200:     cmp w2, #32
+9201:     csinv w3, w3, wzr, lo
+9202:     and w0, w0, w3
+9203:     tst w0, w0
+9204:     mov w19, w0
+9205:     // 0x5fc8aa: SHR R13, 0x11
+9206:     lsr x13, x13, #17
+9207:     // 0x5fc8ae: OR EAX, 0x100
+9208:     mov w16, #0x100
+9209:     orr w19, w19, w16
+9210:     tst w19, w19
+9211:     eor w4, w19, w19, lsr #4
+9212:     eor w4, w4, w4, lsr #2
+9213:     eor w4, w4, w4, lsr #1
+9214:     eor w4, w4, #1
+9215:     and w4, w4, #1
+9216:     stp x16, x30, [sp, #-16]!
+9217:     bl _recomp_guest_context_v2
+9218:     mov x6, x16
+9219:     ldp x16, x30, [sp], #16
+9220:     strb w4, [x6, #0x9c]
+9221:     cfinv
+9222: 
+9223: L_fn_0x5fc5d0_loc_0x5fc8b3:
+9224:     // 0x5fc8b3: DEC EAX
+9225:     eor w5, w19, #1
+9226:     cset w2, cs
+9227:     subs w19, w19, #1
+9228:     rmif x2, #63, #2
+9229:     eor w4, w19, w19, lsr #4
+9230:     eor w4, w4, w4, lsr #2
+9231:     eor w4, w4, w4, lsr #1
+9232:     eor w4, w4, #1
+9233:     and w4, w4, #1
+9234:     eor w5, w5, w19
+9235:     ubfx w5, w5, #4, #1
+9236:     stp x16, x30, [sp, #-16]!
+9237:     bl _recomp_guest_context_v2
+9238:     mov x6, x16
+9239:     ldp x16, x30, [sp], #16
+9240:     strb w4, [x6, #0x9c]
+9241:     strb w5, [x6, #0x9d]
+9242:     // 0x5fc8b5: MOV ECX, EAX
+9243:     mov w21, w19
+9244:     // 0x5fc8b7: SHR ECX, 0x1
+9245:     mov w4, w21
+9246:     lsr x0, x4, #1
+9247:     ubfx x2, x4, #0, #1
+9248:     ubfx x3, x4, #31, #1
+9249:     orr x2, x3, x2, lsl #1
+9250:     cmn wzr, w0, lsl #0
+9251:     rmif x2, #0, #3
+9252:     eor w4, w0, w0, lsr #4
+9253:     eor w4, w4, w4, lsr #2
+9254:     eor w4, w4, w4, lsr #1
+9255:     eor w4, w4, #1
+9256:     and w4, w4, #1
+9257:     stp x16, x30, [sp, #-16]!
+9258:     bl _recomp_guest_context_v2
+9259:     mov x6, x16
+9260:     ldp x16, x30, [sp], #16
+9261:     strb w4, [x6, #0x9c]
+9262:     mov w21, w0
+9263:     cfinv
+9264: 
+9265: L_fn_0x5fc5d0_loc_0x5fc8b9:
+9266:     // 0x5fc8b9: AND EAX, 0x1
+9267:     mov w16, #0x1
+9268:     and w19, w19, w16
+9269:     // 0x5fc8bc: NEG EAX
+9270:     neg w19, w19
+9271:     // 0x5fc8be: XOR EAX, ECX
+9272:     eor w19, w19, w21
+9273:     // 0x5fc8c0: MOV [RSP+4*R9-0x18], EAX
+9274:     mov x16, x26
+9275:     add x16, x16, x9, lsl #2
+9276:     sub x16, x16, #24
+9277:     str w19, [x28, x16]
+9278:     // 0x5fc8c5: INC R9
+9279:     eor w5, w9, #1
+9280:     cset w2, cs
+9281:     adds x9, x9, #1
+9282:     rmif x2, #63, #2
+9283:     eor w4, w9, w9, lsr #4
+9284:     eor w4, w4, w4, lsr #2
+9285:     eor w4, w4, w4, lsr #1
+9286:     eor w4, w4, #1
+9287:     and w4, w4, #1
+9288:     eor w5, w5, w9
+9289:     ubfx w5, w5, #4, #1
+9290:     stp x16, x30, [sp, #-16]!
+9291:     bl _recomp_guest_context_v2
+9292:     mov x6, x16
+9293:     ldp x16, x30, [sp], #16
+9294:     strb w4, [x6, #0x9c]
+9295:     strb w5, [x6, #0x9d]
+9296:     // 0x5fc8c8: CMP R9, RBP
+9297:     eor w5, w9, w25
+9298:     subs x3, x9, x25
+9299:     eor w4, w3, w3, lsr #4
+9300:     eor w4, w4, w4, lsr #2
+9301:     eor w4, w4, w4, lsr #1
+9302:     eor w4, w4, #1
+9303:     and w4, w4, #1
+9304:     eor w5, w5, w3
+9305:     ubfx w5, w5, #4, #1
+9306:     stp x16, x30, [sp, #-16]!
+9307:     bl _recomp_guest_context_v2
+9308:     mov x6, x16
+9309:     ldp x16, x30, [sp], #16
+9310:     strb w4, [x6, #0x9c]
+9311:     strb w5, [x6, #0x9d]
+9312:     // 0x5fc8cb: JB .-657
+9313:     b.cc L_fn_0x5fc5d0_loc_0x5fc640
+9314: 
+9315: L_fn_0x5fc5d0_loc_0x5fc8d1:
+9316:     // 0x5fc8d1: JMP .+138
+9317:     b L_fn_0x5fc5d0_loc_0x5fc960
+9318: 
+9319: L_fn_0x5fc5d0_loc_0x5fc8d6:
+9320:     // 0x5fc8d6: MOV R8, RDX
+9321:     mov x8, x22
+9322:     // 0x5fc8d9: CMP EBX, 0xf
+9323:     mov w6, #0xf
+9324:     eor w5, w20, w6
+9325:     subs w3, w20, #15
+9326:     eor w4, w3, w3, lsr #4
+9327:     eor w4, w4, w4, lsr #2
+9328:     eor w4, w4, w4, lsr #1
+9329:     eor w4, w4, #1
+9330:     and w4, w4, #1
+9331:     eor w5, w5, w3
+9332:     ubfx w5, w5, #4, #1
+9333:     stp x16, x30, [sp, #-16]!
+9334:     bl _recomp_guest_context_v2
+9335:     mov x6, x16
+9336:     ldp x16, x30, [sp], #16
+9337:     strb w4, [x6, #0x9c]
+9338:     strb w5, [x6, #0x9d]
+9339:     // 0x5fc8dc: JA .+18
+9340:     b.hi L_fn_0x5fc5d0_loc_0x5fc8f0
+9341: 
+9342: L_fn_0x5fc5d0_loc_0x5fc8de:
+9343:     // 0x5fc8de: MOV EAX, [R14]
+9344:     mov x16, x14
+9345:     add x7, x16, #3
+9346:     eor x7, x7, x16
+9347:     tbz x7, #4, L_tso_ok_182
+9348:     ldr w19, [x28, x16]
+9349:     dmb ishld
+9350:     b L_tso_done_182
+9351: L_tso_ok_182:
+9352:     add x7, x28, x16
+9353:     ldapr w19, [x7]
+9354: L_tso_done_182:
+9355:     // 0x5fc8e1: MOV ECX, 0x10
+9356:     mov w21, #0x10
+9357:     // 0x5fc8e6: SUB ECX, EBX
+9358:     sub w21, w21, w20
+9359:     // 0x5fc8e8: ADD EBX, 0x10
+9360:     mov w6, #0x10
+9361:     eor w5, w20, w6
+9362:     adds w20, w20, #16
+9363:     eor w4, w20, w20, lsr #4
+9364:     eor w4, w4, w4, lsr #2
+9365:     eor w4, w4, w4, lsr #1
+9366:     eor w4, w4, #1
+9367:     and w4, w4, #1
+9368:     eor w5, w5, w20
+9369:     ubfx w5, w5, #4, #1
+9370:     stp x16, x30, [sp, #-16]!
+9371:     bl _recomp_guest_context_v2
+9372:     mov x6, x16
+9373:     ldp x16, x30, [sp], #16
+9374:     strb w4, [x6, #0x9c]
+9375:     strb w5, [x6, #0x9d]
+9376:     // 0x5fc8eb: SHR RAX, CL
+9377:     and w1, w21, #63
+9378:     lsr x0, x19, x1
+9379:     cbz w1, L_shift_0x5fc8eb_182
+9380:     sub x5, x1, #1
+9381:     lsr x2, x19, x5
+9382:     and x2, x2, #1
+9383:     ubfx x3, x19, #63, #1
+9384:     orr x2, x3, x2, lsl #1
+9385:     cmn xzr, x0
+9386:     rmif x2, #0, #3
+9387:     eor w4, w0, w0, lsr #4
+9388:     eor w4, w4, w4, lsr #2
+9389:     eor w4, w4, w4, lsr #1
+9390:     eor w4, w4, #1
+9391:     and w4, w4, #1
+9392:     stp x16, x30, [sp, #-16]!
+9393:     bl _recomp_guest_context_v2
+9394:     mov x6, x16
+9395:     ldp x16, x30, [sp], #16
+9396:     strb w4, [x6, #0x9c]
+9397: L_shift_0x5fc8eb_182:
+9398:     mov x19, x0
+9399:     // 0x5fc8ee: JMP .+34
+9400:     cfinv
+9401:     b L_fn_0x5fc5d0_loc_0x5fc912
+9402: 
+9403: L_fn_0x5fc5d0_loc_0x5fc8f0:
+9404:     // 0x5fc8f0: MOV EAX, R13L
+9405:     mov w19, w13
+9406:     // 0x5fc8f3: LEA ECX, [RBX-0x10]
+9407:     mov x16, x20
+9408:     sub x16, x16, #16
+9409:     mov w21, w16
+9410:     // 0x5fc8f6: SHR EAX, 0x10
+9411:     lsr w19, w19, #16
+9412:     // 0x5fc8f9: CMP ECX, 0xf
+9413:     mov w6, #0xf
+9414:     eor w5, w21, w6
+9415:     subs w3, w21, #15
+9416:     eor w4, w3, w3, lsr #4
+9417:     eor w4, w4, w4, lsr #2
+9418:     eor w4, w4, w4, lsr #1
+9419:     eor w4, w4, #1
+9420:     and w4, w4, #1
+9421:     eor w5, w5, w3
+9422:     ubfx w5, w5, #4, #1
+9423:     stp x16, x30, [sp, #-16]!
+9424:     bl _recomp_guest_context_v2
+9425:     mov x6, x16
+9426:     ldp x16, x30, [sp], #16
+9427:     strb w4, [x6, #0x9c]
+9428:     strb w5, [x6, #0x9d]
+9429:     // 0x5fc8fc: JA .+26
+9430:     b.hi L_fn_0x5fc5d0_loc_0x5fc918
+9431: 
+9432: L_fn_0x5fc5d0_loc_0x5fc8fe:
+9433:     // 0x5fc8fe: MOV EDI, [R14]
+9434:     mov x16, x14
+9435:     add x7, x16, #3
+9436:     eor x7, x7, x16
+9437:     tbz x7, #4, L_tso_ok_184
+9438:     ldr w24, [x28, x16]
+9439:     dmb ishld
+9440:     b L_tso_done_184
+9441: L_tso_ok_184:
+9442:     add x7, x28, x16
+9443:     ldapr w24, [x7]
+9444: L_tso_done_184:
+9445:     // 0x5fc901: PREFETCHT0 [R14+0x400]
+9446:     nop
+9447:     // 0x5fc909: ADD EBX, 0x10
+9448:     add w20, w20, #16
+9449:     // 0x5fc90c: SHL RDI, CL
+9450:     and w1, w21, #63
+9451:     lsl x0, x24, x1
+9452:     cbz w1, L_shift_0x5fc90c_184
+9453:     neg x5, x1
+9454:     lsr x2, x24, x5
+9455:     and x2, x2, #1
+9456:     eor x3, x2, x0, lsr #63
+9457:     eor x2, x2, #1
+9458:     orr x2, x3, x2, lsl #1
+9459:     cmn xzr, x0
+9460:     rmif x2, #0, #3
+9461:     eor w4, w0, w0, lsr #4
+9462:     eor w4, w4, w4, lsr #2
+9463:     eor w4, w4, w4, lsr #1
+9464:     eor w4, w4, #1
+9465:     and w4, w4, #1
+9466:     stp x16, x30, [sp, #-16]!
+9467:     bl _recomp_guest_context_v2
+9468:     mov x6, x16
+9469:     ldp x16, x30, [sp], #16
+9470:     strb w4, [x6, #0x9c]
+9471: L_shift_0x5fc90c_184:
+9472:     mov x24, x0
+9473:     // 0x5fc90f: OR RAX, RDI
+9474:     orr x19, x19, x24
+9475:     tst x19, x19
+9476:     eor w4, w19, w19, lsr #4
+9477:     eor w4, w4, w4, lsr #2
+9478:     eor w4, w4, w4, lsr #1
+9479:     eor w4, w4, #1
+9480:     and w4, w4, #1
+9481:     stp x16, x30, [sp, #-16]!
+9482:     bl _recomp_guest_context_v2
+9483:     mov x6, x16
+9484:     ldp x16, x30, [sp], #16
+9485:     strb w4, [x6, #0x9c]
+9486:     cfinv
+9487: 
+9488: L_fn_0x5fc5d0_loc_0x5fc912:
+9489:     // 0x5fc912: ADD R14, 0x4
+9490:     mov w6, #0x4
+9491:     eor w5, w14, w6
+9492:     adds x14, x14, #4
+9493:     eor w4, w14, w14, lsr #4
+9494:     eor w4, w4, w4, lsr #2
+9495:     eor w4, w4, w4, lsr #1
+9496:     eor w4, w4, #1
+9497:     and w4, w4, #1
+9498:     eor w5, w5, w14
+9499:     ubfx w5, w5, #4, #1
+9500:     stp x16, x30, [sp, #-16]!
+9501:     bl _recomp_guest_context_v2
+9502:     mov x6, x16
+9503:     ldp x16, x30, [sp], #16
+9504:     strb w4, [x6, #0x9c]
+9505:     strb w5, [x6, #0x9d]
+9506:     // 0x5fc916: MOV ECX, EBX
+9507:     mov w21, w20
+9508:     cfinv
+9509: 
+9510: L_fn_0x5fc5d0_loc_0x5fc918:
+9511:     // 0x5fc918: MOV R13, RAX
+9512:     mov x13, x19
+9513:     // 0x5fc91b: MOVZX EAX, AX
+9514:     uxth w19, w19
+9515:     // 0x5fc91e: MOV R15L, [RSP+Reg(0)-0x38]
+9516:     mov x16, x26
+9517:     sub x16, x16, #56
+9518:     ldr w15, [x28, x16]
+9519:     // 0x5fc923: ADD ECX, -0x10
+9520:     movz w16, #0xfff0
+9521:     movk w16, #0xffff, lsl #16
+9522:     add w21, w21, w16
+9523:     // 0x5fc926: MOV RDX, R8
+9524:     mov x22, x8
+9525:     // 0x5fc929: MOV R8L, R11L
+9526:     mov w8, w11
+9527:     // 0x5fc92c: ADD EAX, 0xffff
+9528:     mov w16, #0xffff
+9529:     add w19, w19, w16
+9530:     // 0x5fc931: SHR R13, 0x10
+9531:     lsr x13, x13, #16
+9532:     // 0x5fc935: MOV EBX, ECX
+9533:     mov w20, w21
+9534:     // 0x5fc937: MOV EDI, EAX
+9535:     mov w24, w19
+9536:     // 0x5fc939: AND EAX, 0x1
+9537:     mov w16, #0x1
+9538:     and w19, w19, w16
+9539:     // 0x5fc93c: SHR EDI, 0x1
+9540:     lsr w24, w24, #1
+9541:     // 0x5fc93e: NEG EAX
+9542:     neg w19, w19
+9543:     // 0x5fc940: XOR EAX, EDI
+9544:     eor w19, w19, w24
+9545:     // 0x5fc942: MOV [RSP+4*R9-0x18], EAX
+9546:     mov x16, x26
+9547:     add x16, x16, x9, lsl #2
+9548:     sub x16, x16, #24
+9549:     str w19, [x28, x16]
+9550:     // 0x5fc947: INC R9
+9551:     eor w5, w9, #1
+9552:     cset w2, cs
+9553:     adds x9, x9, #1
+9554:     rmif x2, #63, #2
+9555:     eor w4, w9, w9, lsr #4
+9556:     eor w4, w4, w4, lsr #2
+9557:     eor w4, w4, w4, lsr #1
+9558:     eor w4, w4, #1
+9559:     and w4, w4, #1
+9560:     eor w5, w5, w9
+9561:     ubfx w5, w5, #4, #1
+9562:     stp x16, x30, [sp, #-16]!
+9563:     bl _recomp_guest_context_v2
+9564:     mov x6, x16
+9565:     ldp x16, x30, [sp], #16
+9566:     strb w4, [x6, #0x9c]
+9567:     strb w5, [x6, #0x9d]
+9568:     // 0x5fc94a: CMP R9, RBP
+9569:     eor w5, w9, w25
+9570:     subs x3, x9, x25
+9571:     eor w4, w3, w3, lsr #4
+9572:     eor w4, w4, w4, lsr #2
+9573:     eor w4, w4, w4, lsr #1
+9574:     eor w4, w4, #1
+9575:     and w4, w4, #1
+9576:     eor w5, w5, w3
+9577:     ubfx w5, w5, #4, #1
+9578:     stp x16, x30, [sp, #-16]!
+9579:     bl _recomp_guest_context_v2
+9580:     mov x6, x16
+9581:     ldp x16, x30, [sp], #16
+9582:     strb w4, [x6, #0x9c]
+9583:     strb w5, [x6, #0x9d]
+9584:     // 0x5fc94d: JB .-787
+9585:     b.cc L_fn_0x5fc5d0_loc_0x5fc640
+9586: 
+9587: L_fn_0x5fc5d0_loc_0x5fc953:
+9588:     // 0x5fc953: DATA16 DATA16 DATA16 CS NOP [RAX+RAX]
+9589:     nop
+9590: 
+9591: L_fn_0x5fc5d0_loc_0x5fc960:
+9592:     // 0x5fc960: MOV ECX, [RSP+Reg(0)-0x18]
+9593:     mov x16, x26
+9594:     sub x16, x16, #24
+9595:     ldr w21, [x28, x16]
+9596:     // 0x5fc964: TEST R15B, 0x1
+9597:     and w17, w15, #0xff
+9598:     mov w16, #0x1
+9599:     lsl w17, w17, #24
+9600:     ands w17, w17, w16, lsl #24
+9601:     lsr w17, w17, #24
+9602:     eor w4, w17, w17, lsr #4
+9603:     eor w4, w4, w4, lsr #2
+9604:     eor w4, w4, w4, lsr #1
+9605:     eor w4, w4, #1
+9606:     and w4, w4, #1
+9607:     stp x16, x30, [sp, #-16]!
+9608:     bl _recomp_guest_context_v2
+9609:     mov x6, x16
+9610:     ldp x16, x30, [sp], #16
+9611:     strb w4, [x6, #0x9c]
+9612:     // 0x5fc968: JNE .+86
+9613:     cfinv
+9614:     b.ne L_fn_0x5fc5d0_loc_0x5fc9c0
+9615: 
+9616: L_fn_0x5fc5d0_loc_0x5fc96a:
+9617:     // 0x5fc96a: MOV R9L, [RSP+Reg(0)-0x14]
+9618:     mov x16, x26
+9619:     sub x16, x16, #20
+9620:     ldr w9, [x28, x16]
+9621:     // 0x5fc96f: MOV R11L, [RSP+Reg(0)-0x10]
+9622:     mov x16, x26
+9623:     sub x16, x16, #16
+9624:     ldr w11, [x28, x16]
+9625:     // 0x5fc974: MOV EDI, [RSP+Reg(0)-0xc]
+9626:     mov x16, x26
+9627:     sub x16, x16, #12
+9628:     ldr w24, [x28, x16]
+9629:     // 0x5fc978: TEST R8B, 0x88
+9630:     and w17, w8, #0xff
+9631:     mov w16, #0x88
+9632:     lsl w17, w17, #24
+9633:     ands w17, w17, w16, lsl #24
+9634:     lsr w17, w17, #24
+9635:     eor w4, w17, w17, lsr #4
+9636:     eor w4, w4, w4, lsr #2
+9637:     eor w4, w4, w4, lsr #1
+9638:     eor w4, w4, #1
+9639:     and w4, w4, #1
+9640:     stp x16, x30, [sp, #-16]!
+9641:     bl _recomp_guest_context_v2
+9642:     mov x6, x16
+9643:     ldp x16, x30, [sp], #16
+9644:     strb w4, [x6, #0x9c]
+9645:     // 0x5fc97c: JE .+105
+9646:     cfinv
+9647:     b.eq L_fn_0x5fc5d0_loc_0x5fc9e7
+9648: 
+9649: L_fn_0x5fc5d0_loc_0x5fc97e:
+9650:     // 0x5fc97e: TEST R8B, 0x20
+9651:     and w17, w8, #0xff
+9652:     mov w16, #0x20
+9653:     lsl w17, w17, #24
+9654:     ands w17, w17, w16, lsl #24
+9655:     lsr w17, w17, #24
+9656:     eor w4, w17, w17, lsr #4
+9657:     eor w4, w4, w4, lsr #2
+9658:     eor w4, w4, w4, lsr #1
+9659:     eor w4, w4, #1
+9660:     and w4, w4, #1
+9661:     stp x16, x30, [sp, #-16]!
+9662:     bl _recomp_guest_context_v2
+9663:     mov x6, x16
+9664:     ldp x16, x30, [sp], #16
+9665:     strb w4, [x6, #0x9c]
+9666:     // 0x5fc982: JE .+275
+9667:     cfinv
+9668:     b.eq L_fn_0x5fc5d0_loc_0x5fca9b
+9669: 
+9670: L_fn_0x5fc5d0_loc_0x5fc988:
+9671:     // 0x5fc988: ADD R9L, ECX
+9672:     add w9, w9, w21
+9673:     // 0x5fc98b: ADD R11L, ECX
+9674:     add w11, w11, w21
+9675:     // 0x5fc98e: MOV EAX, ECX
+9676:     mov w19, w21
+9677:     // 0x5fc990: MOV [RSI], ECX
+9678:     mov x16, x23
+9679:     add x7, x16, #3
+9680:     eor x7, x7, x16
+9681:     tbz x7, #4, L_tso_ok_186
+9682:     dmb ish
+9683:     str w21, [x28, x16]
+9684:     b L_tso_done_186
+9685: L_tso_ok_186:
+9686:     add x7, x28, x16
+9687:     stlr w21, [x7]
+9688: L_tso_done_186:
+9689:     // 0x5fc992: CMP R9L, ECX
+9690:     eor w5, w9, w21
+9691:     subs w3, w9, w21
+9692:     eor w4, w3, w3, lsr #4
+9693:     eor w4, w4, w4, lsr #2
+9694:     eor w4, w4, w4, lsr #1
+9695:     eor w4, w4, #1
+9696:     and w4, w4, #1
+9697:     eor w5, w5, w3
+9698:     ubfx w5, w5, #4, #1
+9699:     stp x16, x30, [sp, #-16]!
+9700:     bl _recomp_guest_context_v2
+9701:     mov x6, x16
+9702:     ldp x16, x30, [sp], #16
+9703:     strb w4, [x6, #0x9c]
+9704:     strb w5, [x6, #0x9d]
+9705:     // 0x5fc995: MOV [RSI+0x8], R9L
+9706:     mov x16, x23
+9707:     add x16, x16, #8
+9708:     add x7, x16, #3
+9709:     eor x7, x7, x16
+9710:     tbz x7, #4, L_tso_ok_187
+9711:     dmb ish
+9712:     str w9, [x28, x16]
+9713:     b L_tso_done_187
+9714: L_tso_ok_187:
+9715:     add x7, x28, x16
+9716:     stlr w9, [x7]
+9717: L_tso_done_187:
+9718:     // 0x5fc999: MOV [RSI+0x10], R11L
+9719:     mov x16, x23
+9720:     add x16, x16, #16
+9721:     add x7, x16, #3
+9722:     eor x7, x7, x16
+9723:     tbz x7, #4, L_tso_ok_188
+9724:     dmb ish
+9725:     str w11, [x28, x16]
+9726:     b L_tso_done_188
+9727: L_tso_ok_188:
+9728:     add x7, x28, x16
+9729:     stlr w11, [x7]
+9730: L_tso_done_188:
+9731:     // 0x5fc99d: CMOVGE EAX, R9L
+9732:     csel w19, w9, w19, ge
+9733:     // 0x5fc9a1: CMOVG R9L, ECX
+9734:     csel w9, w21, w9, gt
+9735:     // 0x5fc9a5: CMP R9L, R11L
+9736:     eor w5, w9, w11
+9737:     subs w3, w9, w11
+9738:     eor w4, w3, w3, lsr #4
+9739:     eor w4, w4, w4, lsr #2
+9740:     eor w4, w4, w4, lsr #1
+9741:     eor w4, w4, #1
+9742:     and w4, w4, #1
+9743:     eor w5, w5, w3
+9744:     ubfx w5, w5, #4, #1
+9745:     stp x16, x30, [sp, #-16]!
+9746:     bl _recomp_guest_context_v2
+9747:     mov x6, x16
+9748:     ldp x16, x30, [sp], #16
+9749:     strb w4, [x6, #0x9c]
+9750:     strb w5, [x6, #0x9d]
+9751:     // 0x5fc9a8: CMOVL R9L, R11L
+9752:     csel w9, w11, w9, lt
+9753:     // 0x5fc9ac: CMP R9L, EAX
+9754:     eor w5, w9, w19
+9755:     subs w3, w9, w19
+9756:     eor w4, w3, w3, lsr #4
+9757:     eor w4, w4, w4, lsr #2
+9758:     eor w4, w4, w4, lsr #1
+9759:     eor w4, w4, #1
+9760:     and w4, w4, #1
+9761:     eor w5, w5, w3
+9762:     ubfx w5, w5, #4, #1
+9763:     stp x16, x30, [sp, #-16]!
+9764:     bl _recomp_guest_context_v2
+9765:     mov x6, x16
+9766:     ldp x16, x30, [sp], #16
+9767:     strb w4, [x6, #0x9c]
+9768:     strb w5, [x6, #0x9d]
+9769:     // 0x5fc9af: CMOVG R9L, EAX
+9770:     csel w9, w19, w9, gt
+9771:     // 0x5fc9b3: ADD R9L, EDI
+9772:     eor w5, w9, w24
+9773:     adds w9, w9, w24
+9774:     eor w4, w9, w9, lsr #4
+9775:     eor w4, w4, w4, lsr #2
+9776:     eor w4, w4, w4, lsr #1
+9777:     eor w4, w4, #1
+9778:     and w4, w4, #1
+9779:     eor w5, w5, w9
+9780:     ubfx w5, w5, #4, #1
+9781:     stp x16, x30, [sp, #-16]!
+9782:     bl _recomp_guest_context_v2
+9783:     mov x6, x16
+9784:     ldp x16, x30, [sp], #16
+9785:     strb w4, [x6, #0x9c]
+9786:     strb w5, [x6, #0x9d]
+9787:     // 0x5fc9b6: MOV ECX, R9L
+9788:     mov w21, w9
+9789:     // 0x5fc9b9: JMP .+625
+9790:     cfinv
+9791:     b L_fn_0x5fc5d0_loc_0x5fcc2f
+9792: 
+9793: L_fn_0x5fc5d0_loc_0x5fc9c0:
+9794:     // 0x5fc9c0: TEST R8B, 0x88
+9795:     and w17, w8, #0xff
+9796:     mov w16, #0x88
+9797:     lsl w17, w17, #24
+9798:     ands w17, w17, w16, lsl #24
+9799:     lsr w17, w17, #24
+9800:     eor w4, w17, w17, lsr #4
+9801:     eor w4, w4, w4, lsr #2
+9802:     eor w4, w4, w4, lsr #1
+9803:     eor w4, w4, #1
+9804:     and w4, w4, #1
+9805:     stp x16, x30, [sp, #-16]!
+9806:     bl _recomp_guest_context_v2
+9807:     mov x6, x16
+9808:     ldp x16, x30, [sp], #16
+9809:     strb w4, [x6, #0x9c]
+9810:     // 0x5fc9c4: JE .+181
+9811:     cfinv
+9812:     b.eq L_fn_0x5fc5d0_loc_0x5fca7f
+9813: 
+9814: L_fn_0x5fc5d0_loc_0x5fc9ca:
+9815:     // 0x5fc9ca: TEST R8B, 0x20
+9816:     and w17, w8, #0xff
+9817:     mov w16, #0x20
+9818:     lsl w17, w17, #24
+9819:     ands w17, w17, w16, lsl #24
+9820:     lsr w17, w17, #24
+9821:     eor w4, w17, w17, lsr #4
+9822:     eor w4, w4, w4, lsr #2
+9823:     eor w4, w4, w4, lsr #1
+9824:     eor w4, w4, #1
+9825:     and w4, w4, #1
+9826:     stp x16, x30, [sp, #-16]!
+9827:     bl _recomp_guest_context_v2
+9828:     mov x6, x16
+9829:     ldp x16, x30, [sp], #16
+9830:     strb w4, [x6, #0x9c]
+9831:     // 0x5fc9ce: JNE .+595
+9832:     cfinv
+9833:     b.ne L_fn_0x5fc5d0_loc_0x5fcc27
+9834: 
+9835: L_fn_0x5fc5d0_loc_0x5fc9d4:
+9836:     // 0x5fc9d4: MOV R9L, [RSI-0x20]
+9837:     mov x16, x23
+9838:     sub x16, x16, #32
+9839:     add x7, x16, #3
+9840:     eor x7, x7, x16
+9841:     tbz x7, #4, L_tso_ok_189
+9842:     ldr w9, [x28, x16]
+9843:     dmb ishld
+9844:     b L_tso_done_189
+9845: L_tso_ok_189:
+9846:     add x7, x28, x16
+9847:     ldapr w9, [x7]
+9848: L_tso_done_189:
+9849:     // 0x5fc9d8: MOV EDI, [RSI-0x18]
+9850:     mov x16, x23
+9851:     sub x16, x16, #24
+9852:     add x7, x16, #3
+9853:     eor x7, x7, x16
+9854:     tbz x7, #4, L_tso_ok_190
+9855:     ldr w24, [x28, x16]
+9856:     dmb ishld
+9857:     b L_tso_done_190
+9858: L_tso_ok_190:
+9859:     add x7, x28, x16
+9860:     ldapr w24, [x7]
+9861: L_tso_done_190:
+9862:     // 0x5fc9db: MOV R11L, R8L
+9863:     mov w11, w8
+9864:     // 0x5fc9de: MOV R8L, [RSI-0x8]
+9865:     mov x16, x23
+9866:     sub x16, x16, #8
+9867:     add x7, x16, #3
+9868:     eor x7, x7, x16
+9869:     tbz x7, #4, L_tso_ok_191
+9870:     ldr w8, [x28, x16]
+9871:     dmb ishld
+9872:     b L_tso_done_191
+9873: L_tso_ok_191:
+9874:     add x7, x28, x16
+9875:     ldapr w8, [x7]
+9876: L_tso_done_191:
+9877:     // 0x5fc9e2: JMP .+546
+9878:     b L_fn_0x5fc5d0_loc_0x5fcc09
+9879: 
+9880: L_fn_0x5fc5d0_loc_0x5fc9e7:
+9881:     // 0x5fc9e7: TEST R8B, 0x20
+9882:     and w17, w8, #0xff
+9883:     mov w16, #0x20
+9884:     lsl w17, w17, #24
+9885:     ands w17, w17, w16, lsl #24
+9886:     lsr w17, w17, #24
+9887:     eor w4, w17, w17, lsr #4
+9888:     eor w4, w4, w4, lsr #2
+9889:     eor w4, w4, w4, lsr #1
+9890:     eor w4, w4, #1
+9891:     and w4, w4, #1
+9892:     stp x16, x30, [sp, #-16]!
+9893:     bl _recomp_guest_context_v2
+9894:     mov x6, x16
+9895:     ldp x16, x30, [sp], #16
+9896:     strb w4, [x6, #0x9c]
+9897:     // 0x5fc9eb: MOV [RSP+Reg(0)-0x30], EDI
+9898:     mov x16, x26
+9899:     sub x16, x16, #48
+9900:     str w24, [x28, x16]
+9901:     // 0x5fc9ef: MOV [RSP+Reg(0)-0x28], R12
+9902:     mov x16, x26
+9903:     sub x16, x16, #40
+9904:     str x12, [x28, x16]
+9905:     // 0x5fc9f4: JE .+326
+9906:     cfinv
+9907:     b.eq L_fn_0x5fc5d0_loc_0x5fcb40
+9908: 
+9909: L_fn_0x5fc5d0_loc_0x5fc9fa:
+9910:     // 0x5fc9fa: MOV EAX, [RDX]
+9911:     mov x16, x22
+9912:     add x7, x16, #3
+9913:     eor x7, x7, x16
+9914:     tbz x7, #4, L_tso_ok_192
+9915:     ldr w19, [x28, x16]
+9916:     dmb ishld
+9917:     b L_tso_done_192
+9918: L_tso_ok_192:
+9919:     add x7, x28, x16
+9920:     ldapr w19, [x7]
+9921: L_tso_done_192:
+9922:     // 0x5fc9fc: MOV R12L, [RDX+0x10]
+9923:     mov x16, x22
+9924:     add x16, x16, #16
+9925:     add x7, x16, #3
+9926:     eor x7, x7, x16
+9927:     tbz x7, #4, L_tso_ok_193
+9928:     ldr w12, [x28, x16]
+9929:     dmb ishld
+9930:     b L_tso_done_193
+9931: L_tso_ok_193:
+9932:     add x7, x28, x16
+9933:     ldapr w12, [x7]
+9934: L_tso_done_193:
+9935:     // 0x5fca00: MOV R8L, [RDX+0x18]
+9936:     mov x16, x22
+9937:     add x16, x16, #24
+9938:     add x7, x16, #3
+9939:     eor x7, x7, x16
+9940:     tbz x7, #4, L_tso_ok_194
+9941:     ldr w8, [x28, x16]
+9942:     dmb ishld
+9943:     b L_tso_done_194
+9944: L_tso_ok_194:
+9945:     add x7, x28, x16
+9946:     ldapr w8, [x7]
+9947: L_tso_done_194:
+9948:     // 0x5fca04: CMP R12L, EAX
+9949:     eor w5, w12, w19
+9950:     subs w3, w12, w19
+9951:     eor w4, w3, w3, lsr #4
+9952:     eor w4, w4, w4, lsr #2
+9953:     eor w4, w4, w4, lsr #1
+9954:     eor w4, w4, #1
+9955:     and w4, w4, #1
+9956:     eor w5, w5, w3
+9957:     ubfx w5, w5, #4, #1
+9958:     stp x16, x30, [sp, #-16]!
+9959:     bl _recomp_guest_context_v2
+9960:     mov x6, x16
+9961:     ldp x16, x30, [sp], #16
+9962:     strb w4, [x6, #0x9c]
+9963:     strb w5, [x6, #0x9d]
+9964:     // 0x5fca07: MOV R15L, EAX
+9965:     mov w15, w19
+9966:     // 0x5fca0a: MOV EDI, R12L
+9967:     mov w24, w12
+9968:     // 0x5fca0d: CMOVLE EAX, R12L
+9969:     csel w19, w12, w19, le
+9970:     // 0x5fca11: CMOVGE R15L, R12L
+9971:     csel w15, w12, w15, ge
+9972:     // 0x5fca15: CMP EAX, R8L
+9973:     eor w5, w19, w8
+9974:     subs w3, w19, w8
+9975:     eor w4, w3, w3, lsr #4
+9976:     eor w4, w4, w4, lsr #2
+9977:     eor w4, w4, w4, lsr #1
+9978:     eor w4, w4, #1
+9979:     and w4, w4, #1
+9980:     eor w5, w5, w3
+9981:     ubfx w5, w5, #4, #1
+9982:     stp x16, x30, [sp, #-16]!
+9983:     bl _recomp_guest_context_v2
+9984:     mov x6, x16
+9985:     ldp x16, x30, [sp], #16
+9986:     strb w4, [x6, #0x9c]
+9987:     strb w5, [x6, #0x9d]
+9988:     // 0x5fca18: CMOVL EAX, R8L
+9989:     csel w19, w8, w19, lt
+9990:     // 0x5fca1c: CMP EAX, R15L
+9991:     eor w5, w19, w15
+9992:     subs w3, w19, w15
+9993:     eor w4, w3, w3, lsr #4
+9994:     eor w4, w4, w4, lsr #2
+9995:     eor w4, w4, w4, lsr #1
+9996:     eor w4, w4, #1
+9997:     and w4, w4, #1
+9998:     eor w5, w5, w3
+9999:     ubfx w5, w5, #4, #1
+10000:     stp x16, x30, [sp, #-16]!
+10001:     bl _recomp_guest_context_v2
+10002:     mov x6, x16
+10003:     ldp x16, x30, [sp], #16
+10004:     strb w4, [x6, #0x9c]
+10005:     strb w5, [x6, #0x9d]
+10006:     // 0x5fca1f: CMOVG EAX, R15L
+10007:     csel w19, w15, w19, gt
+10008:     // 0x5fca23: ADD EAX, ECX
+10009:     add w19, w19, w21
+10010:     // 0x5fca25: CMP R12L, EAX
+10011:     eor w5, w12, w19
+10012:     subs w3, w12, w19
+10013:     eor w4, w3, w3, lsr #4
+10014:     eor w4, w4, w4, lsr #2
+10015:     eor w4, w4, w4, lsr #1
+10016:     eor w4, w4, #1
+10017:     and w4, w4, #1
+10018:     eor w5, w5, w3
+10019:     ubfx w5, w5, #4, #1
+10020:     stp x16, x30, [sp, #-16]!
+10021:     bl _recomp_guest_context_v2
+10022:     mov x6, x16
+10023:     ldp x16, x30, [sp], #16
+10024:     strb w4, [x6, #0x9c]
+10025:     strb w5, [x6, #0x9d]
+10026:     // 0x5fca28: MOV ECX, EAX
+10027:     mov w21, w19
+10028:     // 0x5fca2a: MOV [RSI], EAX
+10029:     mov x16, x23
+10030:     add x7, x16, #3
+10031:     eor x7, x7, x16
+10032:     tbz x7, #4, L_tso_ok_195
+10033:     dmb ish
+10034:     str w19, [x28, x16]
+10035:     b L_tso_done_195
+10036: L_tso_ok_195:
+10037:     add x7, x28, x16
+10038:     stlr w19, [x7]
+10039: L_tso_done_195:
+10040:     // 0x5fca2c: CMOVG EDI, EAX
+10041:     csel w24, w19, w24, gt
+10042:     // 0x5fca2f: CMOVGE ECX, R12L
+10043:     csel w21, w12, w21, ge
+10044:     // 0x5fca33: CMP EDI, R8L
+10045:     eor w5, w24, w8
+10046:     subs w3, w24, w8
+10047:     eor w4, w3, w3, lsr #4
+10048:     eor w4, w4, w4, lsr #2
+10049:     eor w4, w4, w4, lsr #1
+10050:     eor w4, w4, #1
+10051:     and w4, w4, #1
+10052:     eor w5, w5, w3
+10053:     ubfx w5, w5, #4, #1
+10054:     stp x16, x30, [sp, #-16]!
+10055:     bl _recomp_guest_context_v2
+10056:     mov x6, x16
+10057:     ldp x16, x30, [sp], #16
+10058:     strb w4, [x6, #0x9c]
+10059:     strb w5, [x6, #0x9d]
+10060:     // 0x5fca36: CMOVL EDI, R8L
+10061:     csel w24, w8, w24, lt
+10062:     // 0x5fca3a: CMP EDI, ECX
+10063:     eor w5, w24, w21
+10064:     subs w3, w24, w21
+10065:     eor w4, w3, w3, lsr #4
+10066:     eor w4, w4, w4, lsr #2
+10067:     eor w4, w4, w4, lsr #1
+10068:     eor w4, w4, #1
+10069:     and w4, w4, #1
+10070:     eor w5, w5, w3
+10071:     ubfx w5, w5, #4, #1
+10072:     stp x16, x30, [sp, #-16]!
+10073:     bl _recomp_guest_context_v2
+10074:     mov x6, x16
+10075:     ldp x16, x30, [sp], #16
+10076:     strb w4, [x6, #0x9c]
+10077:     strb w5, [x6, #0x9d]
+10078:     // 0x5fca3c: CMOVG EDI, ECX
+10079:     csel w24, w21, w24, gt
+10080:     // 0x5fca3f: MOV ECX, EAX
+10081:     mov w21, w19
+10082:     // 0x5fca41: ADD EDI, R9L
+10083:     add w24, w24, w9
+10084:     // 0x5fca44: CMP EDI, EAX
+10085:     eor w5, w24, w19
+10086:     subs w3, w24, w19
+10087:     eor w4, w3, w3, lsr #4
+10088:     eor w4, w4, w4, lsr #2
+10089:     eor w4, w4, w4, lsr #1
+10090:     eor w4, w4, #1
+10091:     and w4, w4, #1
+10092:     eor w5, w5, w3
+10093:     ubfx w5, w5, #4, #1
+10094:     stp x16, x30, [sp, #-16]!
+10095:     bl _recomp_guest_context_v2
+10096:     mov x6, x16
+10097:     ldp x16, x30, [sp], #16
+10098:     strb w4, [x6, #0x9c]
+10099:     strb w5, [x6, #0x9d]
+10100:     // 0x5fca46: MOV [RSI+0x8], EDI
+10101:     mov x16, x23
+10102:     add x16, x16, #8
+10103:     add x7, x16, #3
+10104:     eor x7, x7, x16
+10105:     tbz x7, #4, L_tso_ok_196
+10106:     dmb ish
+10107:     str w24, [x28, x16]
+10108:     b L_tso_done_196
+10109: L_tso_ok_196:
+10110:     add x7, x28, x16
+10111:     stlr w24, [x7]
+10112: L_tso_done_196:
+10113:     // 0x5fca49: CMOVGE ECX, EDI
+10114:     csel w21, w24, w21, ge
+10115:     // 0x5fca4c: CMOVG EDI, EAX
+10116:     csel w24, w19, w24, gt
+10117:     // 0x5fca4f: CMP EDI, R12L
+10118:     eor w5, w24, w12
+10119:     subs w3, w24, w12
+10120:     eor w4, w3, w3, lsr #4
+10121:     eor w4, w4, w4, lsr #2
+10122:     eor w4, w4, w4, lsr #1
+10123:     eor w4, w4, #1
+10124:     and w4, w4, #1
+10125:     eor w5, w5, w3
+10126:     ubfx w5, w5, #4, #1
+10127:     stp x16, x30, [sp, #-16]!
+10128:     bl _recomp_guest_context_v2
+10129:     mov x6, x16
+10130:     ldp x16, x30, [sp], #16
+10131:     strb w4, [x6, #0x9c]
+10132:     strb w5, [x6, #0x9d]
+10133:     // 0x5fca52: CMOVGE R12L, EDI
+10134:     csel w12, w24, w12, ge
+10135:     // 0x5fca56: CMP R12L, ECX
+10136:     eor w5, w12, w21
+10137:     subs w3, w12, w21
+10138:     eor w4, w3, w3, lsr #4
+10139:     eor w4, w4, w4, lsr #2
+10140:     eor w4, w4, w4, lsr #1
+10141:     eor w4, w4, #1
+10142:     and w4, w4, #1
+10143:     eor w5, w5, w3
+10144:     ubfx w5, w5, #4, #1
+10145:     stp x16, x30, [sp, #-16]!
+10146:     bl _recomp_guest_context_v2
+10147:     mov x6, x16
+10148:     ldp x16, x30, [sp], #16
+10149:     strb w4, [x6, #0x9c]
+10150:     strb w5, [x6, #0x9d]
+10151:     // 0x5fca59: CMOVG R12L, ECX
+10152:     csel w12, w21, w12, gt
+10153:     // 0x5fca5d: ADD R12L, R11L
+10154:     add w12, w12, w11
+10155:     // 0x5fca60: CMP EDI, R12L
+10156:     eor w5, w24, w12
+10157:     subs w3, w24, w12
+10158:     eor w4, w3, w3, lsr #4
+10159:     eor w4, w4, w4, lsr #2
+10160:     eor w4, w4, w4, lsr #1
+10161:     eor w4, w4, #1
+10162:     and w4, w4, #1
+10163:     eor w5, w5, w3
+10164:     ubfx w5, w5, #4, #1
+10165:     stp x16, x30, [sp, #-16]!
+10166:     bl _recomp_guest_context_v2
+10167:     mov x6, x16
+10168:     ldp x16, x30, [sp], #16
+10169:     strb w4, [x6, #0x9c]
+10170:     strb w5, [x6, #0x9d]
+10171:     // 0x5fca63: MOV [RSI+0x10], R12L
+10172:     mov x16, x23
+10173:     add x16, x16, #16
+10174:     add x7, x16, #3
+10175:     eor x7, x7, x16
+10176:     tbz x7, #4, L_tso_ok_197
+10177:     dmb ish
+10178:     str w12, [x28, x16]
+10179:     b L_tso_done_197
+10180: L_tso_ok_197:
+10181:     add x7, x28, x16
+10182:     stlr w12, [x7]
+10183: L_tso_done_197:
+10184:     // 0x5fca67: CMOVGE R12L, EDI
+10185:     csel w12, w24, w12, ge
+10186:     // 0x5fca6b: CMP R12L, ECX
+10187:     eor w5, w12, w21
+10188:     subs w3, w12, w21
+10189:     eor w4, w3, w3, lsr #4
+10190:     eor w4, w4, w4, lsr #2
+10191:     eor w4, w4, w4, lsr #1
+10192:     eor w4, w4, #1
+10193:     and w4, w4, #1
+10194:     eor w5, w5, w3
+10195:     ubfx w5, w5, #4, #1
+10196:     stp x16, x30, [sp, #-16]!
+10197:     bl _recomp_guest_context_v2
+10198:     mov x6, x16
+10199:     ldp x16, x30, [sp], #16
+10200:     strb w4, [x6, #0x9c]
+10201:     strb w5, [x6, #0x9d]
+10202:     // 0x5fca6e: CMOVG R12L, ECX
+10203:     csel w12, w21, w12, gt
+10204:     // 0x5fca72: ADD R12L, [RSP+Reg(0)-0x30]
+10205:     mov x16, x26
+10206:     sub x16, x16, #48
+10207:     ldr w16, [x28, x16]
+10208:     eor w5, w12, w16
+10209:     adds w12, w12, w16
+10210:     eor w4, w12, w12, lsr #4
+10211:     eor w4, w4, w4, lsr #2
+10212:     eor w4, w4, w4, lsr #1
+10213:     eor w4, w4, #1
+10214:     and w4, w4, #1
+10215:     eor w5, w5, w12
+10216:     ubfx w5, w5, #4, #1
+10217:     stp x16, x30, [sp, #-16]!
+10218:     bl _recomp_guest_context_v2
+10219:     mov x6, x16
+10220:     ldp x16, x30, [sp], #16
+10221:     strb w4, [x6, #0x9c]
+10222:     strb w5, [x6, #0x9d]
+10223:     // 0x5fca77: MOV ECX, R12L
+10224:     mov w21, w12
+10225:     // 0x5fca7a: JMP .+366
+10226:     cfinv
+10227:     b L_fn_0x5fc5d0_loc_0x5fcbed
+10228: 
+10229: L_fn_0x5fc5d0_loc_0x5fca7f:
+10230:     // 0x5fca7f: MOV R11L, R8L
+10231:     mov w11, w8
+10232:     // 0x5fca82: TEST R8B, 0x20
+10233:     and w17, w8, #0xff
+10234:     mov w16, #0x20
+10235:     lsl w17, w17, #24
+10236:     ands w17, w17, w16, lsl #24
+10237:     lsr w17, w17, #24
+10238:     eor w4, w17, w17, lsr #4
+10239:     eor w4, w4, w4, lsr #2
+10240:     eor w4, w4, w4, lsr #1
+10241:     eor w4, w4, #1
+10242:     and w4, w4, #1
+10243:     stp x16, x30, [sp, #-16]!
+10244:     bl _recomp_guest_context_v2
+10245:     mov x6, x16
+10246:     ldp x16, x30, [sp], #16
+10247:     strb w4, [x6, #0x9c]
+10248:     // 0x5fca86: JE .+370
+10249:     cfinv
+10250:     b.eq L_fn_0x5fc5d0_loc_0x5fcbfe
+10251: 
+10252: L_fn_0x5fc5d0_loc_0x5fca8c:
+10253:     // 0x5fca8c: MOV R9L, [RDX]
+10254:     mov x16, x22
+10255:     add x7, x16, #3
+10256:     eor x7, x7, x16
+10257:     tbz x7, #4, L_tso_ok_198
+10258:     ldr w9, [x28, x16]
+10259:     dmb ishld
+10260:     b L_tso_done_198
+10261: L_tso_ok_198:
+10262:     add x7, x28, x16
+10263:     ldapr w9, [x7]
+10264: L_tso_done_198:
+10265:     // 0x5fca8f: MOV EDI, [RDX+0x10]
+10266:     mov x16, x22
+10267:     add x16, x16, #16
+10268:     add x7, x16, #3
+10269:     eor x7, x7, x16
+10270:     tbz x7, #4, L_tso_ok_199
+10271:     ldr w24, [x28, x16]
+10272:     dmb ishld
+10273:     b L_tso_done_199
+10274: L_tso_ok_199:
+10275:     add x7, x28, x16
+10276:     ldapr w24, [x7]
+10277: L_tso_done_199:
+10278:     // 0x5fca92: MOV R8L, [RDX+0x18]
+10279:     mov x16, x22
+10280:     add x16, x16, #24
+10281:     add x7, x16, #3
+10282:     eor x7, x7, x16
+10283:     tbz x7, #4, L_tso_ok_200
+10284:     ldr w8, [x28, x16]
+10285:     dmb ishld
+10286:     b L_tso_done_200
+10287: L_tso_ok_200:
+10288:     add x7, x28, x16
+10289:     ldapr w8, [x7]
+10290: L_tso_done_200:
+10291:     // 0x5fca96: JMP .+366
+10292:     b L_fn_0x5fc5d0_loc_0x5fcc09
+10293: 
+10294: L_fn_0x5fc5d0_loc_0x5fca9b:
+10295:     // 0x5fca9b: MOV [RSP+Reg(0)-0x30], EDI
+10296:     mov x16, x26
+10297:     sub x16, x16, #48
+10298:     str w24, [x28, x16]
+10299:     // 0x5fca9f: MOV EDI, [RSI-0x20]
+10300:     mov x16, x23
+10301:     sub x16, x16, #32
+10302:     add x7, x16, #3
+10303:     eor x7, x7, x16
+10304:     tbz x7, #4, L_tso_ok_201
+10305:     ldr w24, [x28, x16]
+10306:     dmb ishld
+10307:     b L_tso_done_201
+10308: L_tso_ok_201:
+10309:     add x7, x28, x16
+10310:     ldapr w24, [x7]
+10311: L_tso_done_201:
+10312:     // 0x5fcaa2: MOV [RSP+Reg(0)-0x28], R12
+10313:     mov x16, x26
+10314:     sub x16, x16, #40
+10315:     str x12, [x28, x16]
+10316:     // 0x5fcaa7: MOV R12L, [RSI-0x18]
+10317:     mov x16, x23
+10318:     sub x16, x16, #24
+10319:     add x7, x16, #3
+10320:     eor x7, x7, x16
+10321:     tbz x7, #4, L_tso_ok_202
+10322:     ldr w12, [x28, x16]
+10323:     dmb ishld
+10324:     b L_tso_done_202
+10325: L_tso_ok_202:
+10326:     add x7, x28, x16
+10327:     ldapr w12, [x7]
+10328: L_tso_done_202:
+10329:     // 0x5fcaab: MOV R8L, [RSI-0x8]
+10330:     mov x16, x23
+10331:     sub x16, x16, #8
+10332:     add x7, x16, #3
+10333:     eor x7, x7, x16
+10334:     tbz x7, #4, L_tso_ok_203
+10335:     ldr w8, [x28, x16]
+10336:     dmb ishld
+10337:     b L_tso_done_203
+10338: L_tso_ok_203:
+10339:     add x7, x28, x16
+10340:     ldapr w8, [x7]
+10341: L_tso_done_203:
+10342:     // 0x5fcaaf: CMP R12L, EDI
+10343:     eor w5, w12, w24
+10344:     subs w3, w12, w24
+10345:     eor w4, w3, w3, lsr #4
+10346:     eor w4, w4, w4, lsr #2
+10347:     eor w4, w4, w4, lsr #1
+10348:     eor w4, w4, #1
+10349:     and w4, w4, #1
+10350:     eor w5, w5, w3
+10351:     ubfx w5, w5, #4, #1
+10352:     stp x16, x30, [sp, #-16]!
+10353:     bl _recomp_guest_context_v2
+10354:     mov x6, x16
+10355:     ldp x16, x30, [sp], #16
+10356:     strb w4, [x6, #0x9c]
+10357:     strb w5, [x6, #0x9d]
+10358:     // 0x5fcab2: MOV EAX, EDI
+10359:     mov w19, w24
+10360:     // 0x5fcab4: MOV R15L, R12L
+10361:     mov w15, w12
+10362:     // 0x5fcab7: CMOVLE EDI, R12L
+10363:     csel w24, w12, w24, le
+10364:     // 0x5fcabb: CMOVGE EAX, R12L
+10365:     csel w19, w12, w19, ge
+10366:     // 0x5fcabf: CMP EDI, R8L
+10367:     eor w5, w24, w8
+10368:     subs w3, w24, w8
+10369:     eor w4, w3, w3, lsr #4
+10370:     eor w4, w4, w4, lsr #2
+10371:     eor w4, w4, w4, lsr #1
+10372:     eor w4, w4, #1
+10373:     and w4, w4, #1
+10374:     eor w5, w5, w3
+10375:     ubfx w5, w5, #4, #1
+10376:     stp x16, x30, [sp, #-16]!
+10377:     bl _recomp_guest_context_v2
+10378:     mov x6, x16
+10379:     ldp x16, x30, [sp], #16
+10380:     strb w4, [x6, #0x9c]
+10381:     strb w5, [x6, #0x9d]
+10382:     // 0x5fcac2: CMOVL EDI, R8L
+10383:     csel w24, w8, w24, lt
+10384:     // 0x5fcac6: CMP EDI, EAX
+10385:     eor w5, w24, w19
+10386:     subs w3, w24, w19
+10387:     eor w4, w3, w3, lsr #4
+10388:     eor w4, w4, w4, lsr #2
+10389:     eor w4, w4, w4, lsr #1
+10390:     eor w4, w4, #1
+10391:     and w4, w4, #1
+10392:     eor w5, w5, w3
+10393:     ubfx w5, w5, #4, #1
+10394:     stp x16, x30, [sp, #-16]!
+10395:     bl _recomp_guest_context_v2
+10396:     mov x6, x16
+10397:     ldp x16, x30, [sp], #16
+10398:     strb w4, [x6, #0x9c]
+10399:     strb w5, [x6, #0x9d]
+10400:     // 0x5fcac8: CMOVG EDI, EAX
+10401:     csel w24, w19, w24, gt
+10402:     // 0x5fcacb: ADD EDI, ECX
+10403:     add w24, w24, w21
+10404:     // 0x5fcacd: CMP R12L, EDI
+10405:     eor w5, w12, w24
+10406:     subs w3, w12, w24
+10407:     eor w4, w3, w3, lsr #4
+10408:     eor w4, w4, w4, lsr #2
+10409:     eor w4, w4, w4, lsr #1
+10410:     eor w4, w4, #1
+10411:     and w4, w4, #1
+10412:     eor w5, w5, w3
+10413:     ubfx w5, w5, #4, #1
+10414:     stp x16, x30, [sp, #-16]!
+10415:     bl _recomp_guest_context_v2
+10416:     mov x6, x16
+10417:     ldp x16, x30, [sp], #16
+10418:     strb w4, [x6, #0x9c]
+10419:     strb w5, [x6, #0x9d]
+10420:     // 0x5fcad0: MOV EAX, EDI
+10421:     mov w19, w24
+10422:     // 0x5fcad2: MOV [RSI], EDI
+10423:     mov x16, x23
+10424:     add x7, x16, #3
+10425:     eor x7, x7, x16
+10426:     tbz x7, #4, L_tso_ok_204
+10427:     dmb ish
+10428:     str w24, [x28, x16]
+10429:     b L_tso_done_204
+10430: L_tso_ok_204:
+10431:     add x7, x28, x16
+10432:     stlr w24, [x7]
+10433: L_tso_done_204:
+10434:     // 0x5fcad4: CMOVG R15L, EDI
+10435:     csel w15, w24, w15, gt
+10436:     // 0x5fcad8: CMOVGE EAX, R12L
+10437:     csel w19, w12, w19, ge
+10438:     // 0x5fcadc: CMP R15L, R8L
+10439:     eor w5, w15, w8
+10440:     subs w3, w15, w8
+10441:     eor w4, w3, w3, lsr #4
+10442:     eor w4, w4, w4, lsr #2
+10443:     eor w4, w4, w4, lsr #1
+10444:     eor w4, w4, #1
+10445:     and w4, w4, #1
+10446:     eor w5, w5, w3
+10447:     ubfx w5, w5, #4, #1
+10448:     stp x16, x30, [sp, #-16]!
+10449:     bl _recomp_guest_context_v2
+10450:     mov x6, x16
+10451:     ldp x16, x30, [sp], #16
+10452:     strb w4, [x6, #0x9c]
+10453:     strb w5, [x6, #0x9d]
+10454:     // 0x5fcadf: CMOVL R15L, R8L
+10455:     csel w15, w8, w15, lt
+10456:     // 0x5fcae3: MOV R8L, [RSP+Reg(0)-0x34]
+10457:     mov x16, x26
+10458:     sub x16, x16, #52
+10459:     ldr w8, [x28, x16]
+10460:     // 0x5fcae8: CMP R15L, EAX
+10461:     eor w5, w15, w19
+10462:     subs w3, w15, w19
+10463:     eor w4, w3, w3, lsr #4
+10464:     eor w4, w4, w4, lsr #2
+10465:     eor w4, w4, w4, lsr #1
+10466:     eor w4, w4, #1
+10467:     and w4, w4, #1
+10468:     eor w5, w5, w3
+10469:     ubfx w5, w5, #4, #1
+10470:     stp x16, x30, [sp, #-16]!
+10471:     bl _recomp_guest_context_v2
+10472:     mov x6, x16
+10473:     ldp x16, x30, [sp], #16
+10474:     strb w4, [x6, #0x9c]
+10475:     strb w5, [x6, #0x9d]
+10476:     // 0x5fcaeb: CMOVG R15L, EAX
+10477:     csel w15, w19, w15, gt
+10478:     // 0x5fcaef: MOV EAX, EDI
+10479:     mov w19, w24
+10480:     // 0x5fcaf1: ADD R15L, R11L
+10481:     add w15, w15, w11
+10482:     // 0x5fcaf4: CMP R15L, EDI
+10483:     eor w5, w15, w24
+10484:     subs w3, w15, w24
+10485:     eor w4, w3, w3, lsr #4
+10486:     eor w4, w4, w4, lsr #2
+10487:     eor w4, w4, w4, lsr #1
+10488:     eor w4, w4, #1
+10489:     and w4, w4, #1
+10490:     eor w5, w5, w3
+10491:     ubfx w5, w5, #4, #1
+10492:     stp x16, x30, [sp, #-16]!
+10493:     bl _recomp_guest_context_v2
+10494:     mov x6, x16
+10495:     ldp x16, x30, [sp], #16
+10496:     strb w4, [x6, #0x9c]
+10497:     strb w5, [x6, #0x9d]
+10498:     // 0x5fcaf7: MOV ECX, R15L
+10499:     mov w21, w15
+10500:     // 0x5fcafa: MOV [RSI+0x10], R15L
+10501:     mov x16, x23
+10502:     add x16, x16, #16
+10503:     add x7, x16, #3
+10504:     eor x7, x7, x16
+10505:     tbz x7, #4, L_tso_ok_205
+10506:     dmb ish
+10507:     str w15, [x28, x16]
+10508:     b L_tso_done_205
+10509: L_tso_ok_205:
+10510:     add x7, x28, x16
+10511:     stlr w15, [x7]
+10512: L_tso_done_205:
+10513:     // 0x5fcafe: CMOVG ECX, EDI
+10514:     csel w21, w24, w21, gt
+10515:     // 0x5fcb01: CMOVGE EAX, R15L
+10516:     csel w19, w15, w19, ge
+10517:     // 0x5fcb05: CMP ECX, R12L
+10518:     eor w5, w21, w12
+10519:     subs w3, w21, w12
+10520:     eor w4, w3, w3, lsr #4
+10521:     eor w4, w4, w4, lsr #2
+10522:     eor w4, w4, w4, lsr #1
+10523:     eor w4, w4, #1
+10524:     and w4, w4, #1
+10525:     eor w5, w5, w3
+10526:     ubfx w5, w5, #4, #1
+10527:     stp x16, x30, [sp, #-16]!
+10528:     bl _recomp_guest_context_v2
+10529:     mov x6, x16
+10530:     ldp x16, x30, [sp], #16
+10531:     strb w4, [x6, #0x9c]
+10532:     strb w5, [x6, #0x9d]
+10533:     // 0x5fcb08: CMOVL ECX, R12L
+10534:     csel w21, w12, w21, lt
+10535:     // 0x5fcb0c: MOV R12, [RSP+Reg(0)-0x28]
+10536:     mov x16, x26
+10537:     sub x16, x16, #40
+10538:     ldr x12, [x28, x16]
+10539:     // 0x5fcb11: CMP ECX, EAX
+10540:     eor w5, w21, w19
+10541:     subs w3, w21, w19
+10542:     eor w4, w3, w3, lsr #4
+10543:     eor w4, w4, w4, lsr #2
+10544:     eor w4, w4, w4, lsr #1
+10545:     eor w4, w4, #1
+10546:     and w4, w4, #1
+10547:     eor w5, w5, w3
+10548:     ubfx w5, w5, #4, #1
+10549:     stp x16, x30, [sp, #-16]!
+10550:     bl _recomp_guest_context_v2
+10551:     mov x6, x16
+10552:     ldp x16, x30, [sp], #16
+10553:     strb w4, [x6, #0x9c]
+10554:     strb w5, [x6, #0x9d]
+10555:     // 0x5fcb13: CMOVG ECX, EAX
+10556:     csel w21, w19, w21, gt
+10557:     // 0x5fcb16: MOV EAX, EDI
+10558:     mov w19, w24
+10559:     // 0x5fcb18: ADD ECX, R9L
+10560:     add w21, w21, w9
+10561:     // 0x5fcb1b: CMP ECX, EDI
+10562:     eor w5, w21, w24
+10563:     subs w3, w21, w24
+10564:     eor w4, w3, w3, lsr #4
+10565:     eor w4, w4, w4, lsr #2
+10566:     eor w4, w4, w4, lsr #1
+10567:     eor w4, w4, #1
+10568:     and w4, w4, #1
+10569:     eor w5, w5, w3
+10570:     ubfx w5, w5, #4, #1
+10571:     stp x16, x30, [sp, #-16]!
+10572:     bl _recomp_guest_context_v2
+10573:     mov x6, x16
+10574:     ldp x16, x30, [sp], #16
+10575:     strb w4, [x6, #0x9c]
+10576:     strb w5, [x6, #0x9d]
+10577:     // 0x5fcb1d: MOV [RSI+0x8], ECX
+10578:     mov x16, x23
+10579:     add x16, x16, #8
+10580:     add x7, x16, #3
+10581:     eor x7, x7, x16
+10582:     tbz x7, #4, L_tso_ok_206
+10583:     dmb ish
+10584:     str w21, [x28, x16]
+10585:     b L_tso_done_206
+10586: L_tso_ok_206:
+10587:     add x7, x28, x16
+10588:     stlr w21, [x7]
+10589: L_tso_done_206:
+10590:     // 0x5fcb20: CMOVGE EAX, ECX
+10591:     csel w19, w21, w19, ge
+10592:     // 0x5fcb23: CMOVG ECX, EDI
+10593:     csel w21, w24, w21, gt
+10594:     // 0x5fcb26: CMP ECX, R15L
+10595:     eor w5, w21, w15
+10596:     subs w3, w21, w15
+10597:     eor w4, w3, w3, lsr #4
+10598:     eor w4, w4, w4, lsr #2
+10599:     eor w4, w4, w4, lsr #1
+10600:     eor w4, w4, #1
+10601:     and w4, w4, #1
+10602:     eor w5, w5, w3
+10603:     ubfx w5, w5, #4, #1
+10604:     stp x16, x30, [sp, #-16]!
+10605:     bl _recomp_guest_context_v2
+10606:     mov x6, x16
+10607:     ldp x16, x30, [sp], #16
+10608:     strb w4, [x6, #0x9c]
+10609:     strb w5, [x6, #0x9d]
+10610:     // 0x5fcb29: CMOVL ECX, R15L
+10611:     csel w21, w15, w21, lt
+10612:     // 0x5fcb2d: MOV R15L, [RSP+Reg(0)-0x38]
+10613:     mov x16, x26
+10614:     sub x16, x16, #56
+10615:     ldr w15, [x28, x16]
+10616:     // 0x5fcb32: CMP ECX, EAX
+10617:     eor w5, w21, w19
+10618:     subs w3, w21, w19
+10619:     eor w4, w3, w3, lsr #4
+10620:     eor w4, w4, w4, lsr #2
+10621:     eor w4, w4, w4, lsr #1
+10622:     eor w4, w4, #1
+10623:     and w4, w4, #1
+10624:     eor w5, w5, w3
+10625:     ubfx w5, w5, #4, #1
+10626:     stp x16, x30, [sp, #-16]!
+10627:     bl _recomp_guest_context_v2
+10628:     mov x6, x16
+10629:     ldp x16, x30, [sp], #16
+10630:     strb w4, [x6, #0x9c]
+10631:     strb w5, [x6, #0x9d]
+10632:     // 0x5fcb34: CMOVG ECX, EAX
+10633:     csel w21, w19, w21, gt
+10634:     // 0x5fcb37: ADD ECX, [RSP+Reg(0)-0x30]
+10635:     mov x16, x26
+10636:     sub x16, x16, #48
+10637:     ldr w16, [x28, x16]
+10638:     eor w5, w21, w16
+10639:     adds w21, w21, w16
+10640:     eor w4, w21, w21, lsr #4
+10641:     eor w4, w4, w4, lsr #2
+10642:     eor w4, w4, w4, lsr #1
+10643:     eor w4, w4, #1
+10644:     and w4, w4, #1
+10645:     eor w5, w5, w21
+10646:     ubfx w5, w5, #4, #1
+10647:     stp x16, x30, [sp, #-16]!
+10648:     bl _recomp_guest_context_v2
+10649:     mov x6, x16
+10650:     ldp x16, x30, [sp], #16
+10651:     strb w4, [x6, #0x9c]
+10652:     strb w5, [x6, #0x9d]
+10653:     // 0x5fcb3b: JMP .+239
+10654:     cfinv
+10655:     b L_fn_0x5fc5d0_loc_0x5fcc2f
+10656: 
+10657: L_fn_0x5fc5d0_loc_0x5fcb40:
+10658:     // 0x5fcb40: MOV [RSP+Reg(0)-0x20], RDX
+10659:     mov x16, x26
+10660:     sub x16, x16, #32
+10661:     str x22, [x28, x16]
+10662:     // 0x5fcb45: MOV EDI, [RSI-0x18]
+10663:     mov x16, x23
+10664:     sub x16, x16, #24
+10665:     add x7, x16, #3
+10666:     eor x7, x7, x16
+10667:     tbz x7, #4, L_tso_ok_207
+10668:     ldr w24, [x28, x16]
+10669:     dmb ishld
+10670:     b L_tso_done_207
+10671: L_tso_ok_207:
+10672:     add x7, x28, x16
+10673:     ldapr w24, [x7]
+10674: L_tso_done_207:
+10675:     // 0x5fcb48: MOV R12L, [RDX-0x8]
+10676:     mov x16, x22
+10677:     sub x16, x16, #8
+10678:     add x7, x16, #3
+10679:     eor x7, x7, x16
+10680:     tbz x7, #4, L_tso_ok_208
+10681:     ldr w12, [x28, x16]
+10682:     dmb ishld
+10683:     b L_tso_done_208
+10684: L_tso_ok_208:
+10685:     add x7, x28, x16
+10686:     ldapr w12, [x7]
+10687: L_tso_done_208:
+10688:     // 0x5fcb4c: MOV EDX, [RSI-0x8]
+10689:     mov x16, x23
+10690:     sub x16, x16, #8
+10691:     add x7, x16, #3
+10692:     eor x7, x7, x16
+10693:     tbz x7, #4, L_tso_ok_209
+10694:     ldr w22, [x28, x16]
+10695:     dmb ishld
+10696:     b L_tso_done_209
+10697: L_tso_ok_209:
+10698:     add x7, x28, x16
+10699:     ldapr w22, [x7]
+10700: L_tso_done_209:
+10701:     // 0x5fcb4f: MOV RAX, [RSP+Reg(0)-0x20]
+10702:     mov x16, x26
+10703:     sub x16, x16, #32
+10704:     ldr x19, [x28, x16]
+10705:     // 0x5fcb54: MOV R15L, [RAX+0x10]
+10706:     mov x16, x19
+10707:     add x16, x16, #16
+10708:     add x7, x16, #3
+10709:     eor x7, x7, x16
+10710:     tbz x7, #4, L_tso_ok_210
+10711:     ldr w15, [x28, x16]
+10712:     dmb ishld
+10713:     b L_tso_done_210
+10714: L_tso_ok_210:
+10715:     add x7, x28, x16
+10716:     ldapr w15, [x7]
+10717: L_tso_done_210:
+10718:     // 0x5fcb58: MOV EAX, EDI
+10719:     mov w19, w24
+10720:     // 0x5fcb5a: CMP R15L, EDI
+10721:     eor w5, w15, w24
+10722:     subs w3, w15, w24
+10723:     eor w4, w3, w3, lsr #4
+10724:     eor w4, w4, w4, lsr #2
+10725:     eor w4, w4, w4, lsr #1
+10726:     eor w4, w4, #1
+10727:     and w4, w4, #1
+10728:     eor w5, w5, w3
+10729:     ubfx w5, w5, #4, #1
+10730:     stp x16, x30, [sp, #-16]!
+10731:     bl _recomp_guest_context_v2
+10732:     mov x6, x16
+10733:     ldp x16, x30, [sp], #16
+10734:     strb w4, [x6, #0x9c]
+10735:     strb w5, [x6, #0x9d]
+10736:     // 0x5fcb5d: MOV R8L, R15L
+10737:     mov w8, w15
+10738:     // 0x5fcb60: CMOVG R8L, EDI
+10739:     csel w8, w24, w8, gt
+10740:     // 0x5fcb64: CMOVGE EAX, R15L
+10741:     csel w19, w15, w19, ge
+10742:     // 0x5fcb68: CMP R8L, R12L
+10743:     eor w5, w8, w12
+10744:     subs w3, w8, w12
+10745:     eor w4, w3, w3, lsr #4
+10746:     eor w4, w4, w4, lsr #2
+10747:     eor w4, w4, w4, lsr #1
+10748:     eor w4, w4, #1
+10749:     and w4, w4, #1
+10750:     eor w5, w5, w3
+10751:     ubfx w5, w5, #4, #1
+10752:     stp x16, x30, [sp, #-16]!
+10753:     bl _recomp_guest_context_v2
+10754:     mov x6, x16
+10755:     ldp x16, x30, [sp], #16
+10756:     strb w4, [x6, #0x9c]
+10757:     strb w5, [x6, #0x9d]
+10758:     // 0x5fcb6b: CMOVL R8L, R12L
+10759:     csel w8, w12, w8, lt
+10760:     // 0x5fcb6f: CMP R8L, EAX
+10761:     eor w5, w8, w19
+10762:     subs w3, w8, w19
+10763:     eor w4, w3, w3, lsr #4
+10764:     eor w4, w4, w4, lsr #2
+10765:     eor w4, w4, w4, lsr #1
+10766:     eor w4, w4, #1
+10767:     and w4, w4, #1
+10768:     eor w5, w5, w3
+10769:     ubfx w5, w5, #4, #1
+10770:     stp x16, x30, [sp, #-16]!
+10771:     bl _recomp_guest_context_v2
+10772:     mov x6, x16
+10773:     ldp x16, x30, [sp], #16
+10774:     strb w4, [x6, #0x9c]
+10775:     strb w5, [x6, #0x9d]
+10776:     // 0x5fcb72: CMOVG R8L, EAX
+10777:     csel w8, w19, w8, gt
+10778:     // 0x5fcb76: MOV RAX, [RSP+Reg(0)-0x20]
+10779:     mov x16, x26
+10780:     sub x16, x16, #32
+10781:     ldr x19, [x28, x16]
+10782:     // 0x5fcb7b: ADD R8L, ECX
+10783:     add w8, w8, w21
+10784:     // 0x5fcb7e: CMP R15L, R8L
+10785:     eor w5, w15, w8
+10786:     subs w3, w15, w8
+10787:     eor w4, w3, w3, lsr #4
+10788:     eor w4, w4, w4, lsr #2
+10789:     eor w4, w4, w4, lsr #1
+10790:     eor w4, w4, #1
+10791:     and w4, w4, #1
+10792:     eor w5, w5, w3
+10793:     ubfx w5, w5, #4, #1
+10794:     stp x16, x30, [sp, #-16]!
+10795:     bl _recomp_guest_context_v2
+10796:     mov x6, x16
+10797:     ldp x16, x30, [sp], #16
+10798:     strb w4, [x6, #0x9c]
+10799:     strb w5, [x6, #0x9d]
+10800:     // 0x5fcb81: MOV ECX, R8L
+10801:     mov w21, w8
+10802:     // 0x5fcb84: MOV [RSI], R8L
+10803:     mov x16, x23
+10804:     add x7, x16, #3
+10805:     eor x7, x7, x16
+10806:     tbz x7, #4, L_tso_ok_211
+10807:     dmb ish
+10808:     str w8, [x28, x16]
+10809:     b L_tso_done_211
+10810: L_tso_ok_211:
+10811:     add x7, x28, x16
+10812:     stlr w8, [x7]
+10813: L_tso_done_211:
+10814:     // 0x5fcb87: CMOVGE ECX, R15L
+10815:     csel w21, w15, w21, ge
+10816:     // 0x5fcb8b: CMOVG R15L, R8L
+10817:     csel w15, w8, w15, gt
+10818:     // 0x5fcb8f: MOV EAX, [RAX+0x18]
+10819:     mov x16, x19
+10820:     add x16, x16, #24
+10821:     add x7, x16, #3
+10822:     eor x7, x7, x16
+10823:     tbz x7, #4, L_tso_ok_212
+10824:     ldr w19, [x28, x16]
+10825:     dmb ishld
+10826:     b L_tso_done_212
+10827: L_tso_ok_212:
+10828:     add x7, x28, x16
+10829:     ldapr w19, [x7]
+10830: L_tso_done_212:
+10831:     // 0x5fcb92: CMP R15L, EAX
+10832:     eor w5, w15, w19
+10833:     subs w3, w15, w19
+10834:     eor w4, w3, w3, lsr #4
+10835:     eor w4, w4, w4, lsr #2
+10836:     eor w4, w4, w4, lsr #1
+10837:     eor w4, w4, #1
+10838:     and w4, w4, #1
+10839:     eor w5, w5, w3
+10840:     ubfx w5, w5, #4, #1
+10841:     stp x16, x30, [sp, #-16]!
+10842:     bl _recomp_guest_context_v2
+10843:     mov x6, x16
+10844:     ldp x16, x30, [sp], #16
+10845:     strb w4, [x6, #0x9c]
+10846:     strb w5, [x6, #0x9d]
+10847:     // 0x5fcb95: CMOVL R15L, EAX
+10848:     csel w15, w19, w15, lt
+10849:     // 0x5fcb99: MOV EAX, R8L
+10850:     mov w19, w8
+10851:     // 0x5fcb9c: CMP R15L, ECX
+10852:     eor w5, w15, w21
+10853:     subs w3, w15, w21
+10854:     eor w4, w3, w3, lsr #4
+10855:     eor w4, w4, w4, lsr #2
+10856:     eor w4, w4, w4, lsr #1
+10857:     eor w4, w4, #1
+10858:     and w4, w4, #1
+10859:     eor w5, w5, w3
+10860:     ubfx w5, w5, #4, #1
+10861:     stp x16, x30, [sp, #-16]!
+10862:     bl _recomp_guest_context_v2
+10863:     mov x6, x16
+10864:     ldp x16, x30, [sp], #16
+10865:     strb w4, [x6, #0x9c]
+10866:     strb w5, [x6, #0x9d]
+10867:     // 0x5fcb9f: CMOVG R15L, ECX
+10868:     csel w15, w21, w15, gt
+10869:     // 0x5fcba3: ADD R15L, R9L
+10870:     add w15, w15, w9
+10871:     // 0x5fcba6: CMP EDI, R8L
+10872:     eor w5, w24, w8
+10873:     subs w3, w24, w8
+10874:     eor w4, w3, w3, lsr #4
+10875:     eor w4, w4, w4, lsr #2
+10876:     eor w4, w4, w4, lsr #1
+10877:     eor w4, w4, #1
+10878:     and w4, w4, #1
+10879:     eor w5, w5, w3
+10880:     ubfx w5, w5, #4, #1
+10881:     stp x16, x30, [sp, #-16]!
+10882:     bl _recomp_guest_context_v2
+10883:     mov x6, x16
+10884:     ldp x16, x30, [sp], #16
+10885:     strb w4, [x6, #0x9c]
+10886:     strb w5, [x6, #0x9d]
+10887:     // 0x5fcba9: CMOVGE EAX, EDI
+10888:     csel w19, w24, w19, ge
+10889:     // 0x5fcbac: CMOVG EDI, R8L
+10890:     csel w24, w8, w24, gt
+10891:     // 0x5fcbb0: MOV [RSI+0x8], R15L
+10892:     mov x16, x23
+10893:     add x16, x16, #8
+10894:     add x7, x16, #3
+10895:     eor x7, x7, x16
+10896:     tbz x7, #4, L_tso_ok_213
+10897:     dmb ish
+10898:     str w15, [x28, x16]
+10899:     b L_tso_done_213
+10900: L_tso_ok_213:
+10901:     add x7, x28, x16
+10902:     stlr w15, [x7]
+10903: L_tso_done_213:
+10904:     // 0x5fcbb4: CMP EDI, EDX
+10905:     eor w5, w24, w22
+10906:     subs w3, w24, w22
+10907:     eor w4, w3, w3, lsr #4
+10908:     eor w4, w4, w4, lsr #2
+10909:     eor w4, w4, w4, lsr #1
+10910:     eor w4, w4, #1
+10911:     and w4, w4, #1
+10912:     eor w5, w5, w3
+10913:     ubfx w5, w5, #4, #1
+10914:     stp x16, x30, [sp, #-16]!
+10915:     bl _recomp_guest_context_v2
+10916:     mov x6, x16
+10917:     ldp x16, x30, [sp], #16
+10918:     strb w4, [x6, #0x9c]
+10919:     strb w5, [x6, #0x9d]
+10920:     // 0x5fcbb6: CMOVL EDI, EDX
+10921:     csel w24, w22, w24, lt
+10922:     // 0x5fcbb9: MOV RDX, [RSP+Reg(0)-0x20]
+10923:     mov x16, x26
+10924:     sub x16, x16, #32
+10925:     ldr x22, [x28, x16]
+10926:     // 0x5fcbbe: CMP EDI, EAX
+10927:     eor w5, w24, w19
+10928:     subs w3, w24, w19
+10929:     eor w4, w3, w3, lsr #4
+10930:     eor w4, w4, w4, lsr #2
+10931:     eor w4, w4, w4, lsr #1
+10932:     eor w4, w4, #1
+10933:     and w4, w4, #1
+10934:     eor w5, w5, w3
+10935:     ubfx w5, w5, #4, #1
+10936:     stp x16, x30, [sp, #-16]!
+10937:     bl _recomp_guest_context_v2
+10938:     mov x6, x16
+10939:     ldp x16, x30, [sp], #16
+10940:     strb w4, [x6, #0x9c]
+10941:     strb w5, [x6, #0x9d]
+10942:     // 0x5fcbc0: CMOVG EDI, EAX
+10943:     csel w24, w19, w24, gt
+10944:     // 0x5fcbc3: MOV EAX, R8L
+10945:     mov w19, w8
+10946:     // 0x5fcbc6: ADD EDI, R11L
+10947:     add w24, w24, w11
+10948:     // 0x5fcbc9: CMP R15L, R8L
+10949:     eor w5, w15, w8
+10950:     subs w3, w15, w8
+10951:     eor w4, w3, w3, lsr #4
+10952:     eor w4, w4, w4, lsr #2
+10953:     eor w4, w4, w4, lsr #1
+10954:     eor w4, w4, #1
+10955:     and w4, w4, #1
+10956:     eor w5, w5, w3
+10957:     ubfx w5, w5, #4, #1
+10958:     stp x16, x30, [sp, #-16]!
+10959:     bl _recomp_guest_context_v2
+10960:     mov x6, x16
+10961:     ldp x16, x30, [sp], #16
+10962:     strb w4, [x6, #0x9c]
+10963:     strb w5, [x6, #0x9d]
+10964:     // 0x5fcbcc: CMOVGE EAX, R15L
+10965:     csel w19, w15, w19, ge
+10966:     // 0x5fcbd0: CMOVG R15L, R8L
+10967:     csel w15, w8, w15, gt
+10968:     // 0x5fcbd4: MOV [RSI+0x10], EDI
+10969:     mov x16, x23
+10970:     add x16, x16, #16
+10971:     add x7, x16, #3
+10972:     eor x7, x7, x16
+10973:     tbz x7, #4, L_tso_ok_214
+10974:     dmb ish
+10975:     str w24, [x28, x16]
+10976:     b L_tso_done_214
+10977: L_tso_ok_214:
+10978:     add x7, x28, x16
+10979:     stlr w24, [x7]
+10980: L_tso_done_214:
+10981:     // 0x5fcbd7: CMP R15L, EDI
+10982:     eor w5, w15, w24
+10983:     subs w3, w15, w24
+10984:     eor w4, w3, w3, lsr #4
+10985:     eor w4, w4, w4, lsr #2
+10986:     eor w4, w4, w4, lsr #1
+10987:     eor w4, w4, #1
+10988:     and w4, w4, #1
+10989:     eor w5, w5, w3
+10990:     ubfx w5, w5, #4, #1
+10991:     stp x16, x30, [sp, #-16]!
+10992:     bl _recomp_guest_context_v2
+10993:     mov x6, x16
+10994:     ldp x16, x30, [sp], #16
+10995:     strb w4, [x6, #0x9c]
+10996:     strb w5, [x6, #0x9d]
+10997:     // 0x5fcbda: CMOVL R15L, EDI
+10998:     csel w15, w24, w15, lt
+10999:     // 0x5fcbde: CMP R15L, EAX
+11000:     eor w5, w15, w19
+11001:     subs w3, w15, w19
+11002:     eor w4, w3, w3, lsr #4
+11003:     eor w4, w4, w4, lsr #2
+11004:     eor w4, w4, w4, lsr #1
+11005:     eor w4, w4, #1
+11006:     and w4, w4, #1
+11007:     eor w5, w5, w3
+11008:     ubfx w5, w5, #4, #1
+11009:     stp x16, x30, [sp, #-16]!
+11010:     bl _recomp_guest_context_v2
+11011:     mov x6, x16
+11012:     ldp x16, x30, [sp], #16
+11013:     strb w4, [x6, #0x9c]
+11014:     strb w5, [x6, #0x9d]
+11015:     // 0x5fcbe1: CMOVG R15L, EAX
+11016:     csel w15, w19, w15, gt
+11017:     // 0x5fcbe5: ADD R15L, [RSP+Reg(0)-0x30]
+11018:     mov x16, x26
+11019:     sub x16, x16, #48
+11020:     ldr w16, [x28, x16]
+11021:     eor w5, w15, w16
+11022:     adds w15, w15, w16
+11023:     eor w4, w15, w15, lsr #4
+11024:     eor w4, w4, w4, lsr #2
+11025:     eor w4, w4, w4, lsr #1
+11026:     eor w4, w4, #1
+11027:     and w4, w4, #1
+11028:     eor w5, w5, w15
+11029:     ubfx w5, w5, #4, #1
+11030:     stp x16, x30, [sp, #-16]!
+11031:     bl _recomp_guest_context_v2
+11032:     mov x6, x16
+11033:     ldp x16, x30, [sp], #16
+11034:     strb w4, [x6, #0x9c]
+11035:     strb w5, [x6, #0x9d]
+11036:     // 0x5fcbea: MOV ECX, R15L
+11037:     mov w21, w15
+11038:     cfinv
+11039: 
+11040: L_fn_0x5fc5d0_loc_0x5fcbed:
+11041:     // 0x5fcbed: MOV R8L, [RSP+Reg(0)-0x34]
+11042:     mov x16, x26
+11043:     sub x16, x16, #52
+11044:     ldr w8, [x28, x16]
+11045:     // 0x5fcbf2: MOV R15L, [RSP+Reg(0)-0x38]
+11046:     mov x16, x26
+11047:     sub x16, x16, #56
+11048:     ldr w15, [x28, x16]
+11049:     // 0x5fcbf7: MOV R12, [RSP+Reg(0)-0x28]
+11050:     mov x16, x26
+11051:     sub x16, x16, #40
+11052:     ldr x12, [x28, x16]
+11053:     // 0x5fcbfc: JMP .+49
+11054:     b L_fn_0x5fc5d0_loc_0x5fcc2f
+11055: 
+11056: L_fn_0x5fc5d0_loc_0x5fcbfe:
+11057:     // 0x5fcbfe: MOV R9L, [RSI-0x18]
+11058:     mov x16, x23
+11059:     sub x16, x16, #24
+11060:     add x7, x16, #3
+11061:     eor x7, x7, x16
+11062:     tbz x7, #4, L_tso_ok_215
+11063:     ldr w9, [x28, x16]
+11064:     dmb ishld
+11065:     b L_tso_done_215
+11066: L_tso_ok_215:
+11067:     add x7, x28, x16
+11068:     ldapr w9, [x7]
+11069: L_tso_done_215:
+11070:     // 0x5fcc02: MOV R8L, [RDX-0x8]
+11071:     mov x16, x22
+11072:     sub x16, x16, #8
+11073:     add x7, x16, #3
+11074:     eor x7, x7, x16
+11075:     tbz x7, #4, L_tso_ok_216
+11076:     ldr w8, [x28, x16]
+11077:     dmb ishld
+11078:     b L_tso_done_216
+11079: L_tso_ok_216:
+11080:     add x7, x28, x16
+11081:     ldapr w8, [x7]
+11082: L_tso_done_216:
+11083:     // 0x5fcc06: MOV EDI, [RDX+0x10]
+11084:     mov x16, x22
+11085:     add x16, x16, #16
+11086:     add x7, x16, #3
+11087:     eor x7, x7, x16
+11088:     tbz x7, #4, L_tso_ok_217
+11089:     ldr w24, [x28, x16]
+11090:     dmb ishld
+11091:     b L_tso_done_217
+11092: L_tso_ok_217:
+11093:     add x7, x28, x16
+11094:     ldapr w24, [x7]
+11095: L_tso_done_217:
+11096: 
+11097: L_fn_0x5fc5d0_loc_0x5fcc09:
+11098:     // 0x5fcc09: CMP EDI, R9L
+11099:     eor w5, w24, w9
+11100:     subs w3, w24, w9
+11101:     eor w4, w3, w3, lsr #4
+11102:     eor w4, w4, w4, lsr #2
+11103:     eor w4, w4, w4, lsr #1
+11104:     eor w4, w4, #1
+11105:     and w4, w4, #1
+11106:     eor w5, w5, w3
+11107:     ubfx w5, w5, #4, #1
+11108:     stp x16, x30, [sp, #-16]!
+11109:     bl _recomp_guest_context_v2
+11110:     mov x6, x16
+11111:     ldp x16, x30, [sp], #16
+11112:     strb w4, [x6, #0x9c]
+11113:     strb w5, [x6, #0x9d]
+11114:     // 0x5fcc0c: MOV EAX, R9L
+11115:     mov w19, w9
+11116:     // 0x5fcc0f: CMOVGE EAX, EDI
+11117:     csel w19, w24, w19, ge
+11118:     // 0x5fcc12: CMOVG EDI, R9L
+11119:     csel w24, w9, w24, gt
+11120:     // 0x5fcc16: CMP EDI, R8L
+11121:     eor w5, w24, w8
+11122:     subs w3, w24, w8
+11123:     eor w4, w3, w3, lsr #4
+11124:     eor w4, w4, w4, lsr #2
+11125:     eor w4, w4, w4, lsr #1
+11126:     eor w4, w4, #1
+11127:     and w4, w4, #1
+11128:     eor w5, w5, w3
+11129:     ubfx w5, w5, #4, #1
+11130:     stp x16, x30, [sp, #-16]!
+11131:     bl _recomp_guest_context_v2
+11132:     mov x6, x16
+11133:     ldp x16, x30, [sp], #16
+11134:     strb w4, [x6, #0x9c]
+11135:     strb w5, [x6, #0x9d]
+11136:     // 0x5fcc19: CMOVL EDI, R8L
+11137:     csel w24, w8, w24, lt
+11138:     // 0x5fcc1d: MOV R8L, R11L
+11139:     mov w8, w11
+11140:     // 0x5fcc20: CMP EDI, EAX
+11141:     eor w5, w24, w19
+11142:     subs w3, w24, w19
+11143:     eor w4, w3, w3, lsr #4
+11144:     eor w4, w4, w4, lsr #2
+11145:     eor w4, w4, w4, lsr #1
+11146:     eor w4, w4, #1
+11147:     and w4, w4, #1
+11148:     eor w5, w5, w3
+11149:     ubfx w5, w5, #4, #1
+11150:     stp x16, x30, [sp, #-16]!
+11151:     bl _recomp_guest_context_v2
+11152:     mov x6, x16
+11153:     ldp x16, x30, [sp], #16
+11154:     strb w4, [x6, #0x9c]
+11155:     strb w5, [x6, #0x9d]
+11156:     // 0x5fcc22: CMOVG EDI, EAX
+11157:     csel w24, w19, w24, gt
+11158:     // 0x5fcc25: ADD ECX, EDI
+11159:     eor w5, w21, w24
+11160:     adds w21, w21, w24
+11161:     eor w4, w21, w21, lsr #4
+11162:     eor w4, w4, w4, lsr #2
+11163:     eor w4, w4, w4, lsr #1
+11164:     eor w4, w4, #1
+11165:     and w4, w4, #1
+11166:     eor w5, w5, w21
+11167:     ubfx w5, w5, #4, #1
+11168:     stp x16, x30, [sp, #-16]!
+11169:     bl _recomp_guest_context_v2
+11170:     mov x6, x16
+11171:     ldp x16, x30, [sp], #16
+11172:     strb w4, [x6, #0x9c]
+11173:     strb w5, [x6, #0x9d]
+11174:     cfinv
+11175: 
+11176: L_fn_0x5fc5d0_loc_0x5fcc27:
+11177:     // 0x5fcc27: MOV [RSI], ECX
+11178:     mov x16, x23
+11179:     add x7, x16, #3
+11180:     eor x7, x7, x16
+11181:     tbz x7, #4, L_tso_ok_218
+11182:     dmb ish
+11183:     str w21, [x28, x16]
+11184:     b L_tso_done_218
+11185: L_tso_ok_218:
+11186:     add x7, x28, x16
+11187:     stlr w21, [x7]
+11188: L_tso_done_218:
+11189:     // 0x5fcc29: MOV [RSI+0x8], ECX
+11190:     mov x16, x23
+11191:     add x16, x16, #8
+11192:     add x7, x16, #3
+11193:     eor x7, x7, x16
+11194:     tbz x7, #4, L_tso_ok_219
+11195:     dmb ish
+11196:     str w21, [x28, x16]
+11197:     b L_tso_done_219
+11198: L_tso_ok_219:
+11199:     add x7, x28, x16
+11200:     stlr w21, [x7]
+11201: L_tso_done_219:
+11202:     // 0x5fcc2c: MOV [RSI+0x10], ECX
+11203:     mov x16, x23
+11204:     add x16, x16, #16
+11205:     add x7, x16, #3
+11206:     eor x7, x7, x16
+11207:     tbz x7, #4, L_tso_ok_220
+11208:     dmb ish
+11209:     str w21, [x28, x16]
+11210:     b L_tso_done_220
+11211: L_tso_ok_220:
+11212:     add x7, x28, x16
+11213:     stlr w21, [x7]
+11214: L_tso_done_220:
+11215: 
+11216: L_fn_0x5fc5d0_loc_0x5fcc2f:
+11217:     // 0x5fcc2f: INC R12L
+11218:     eor w5, w12, #1
+11219:     cset w2, cs
+11220:     adds w12, w12, #1
+11221:     rmif x2, #63, #2
+11222:     eor w4, w12, w12, lsr #4
+11223:     eor w4, w4, w4, lsr #2
+11224:     eor w4, w4, w4, lsr #1
+11225:     eor w4, w4, #1
+11226:     and w4, w4, #1
+11227:     eor w5, w5, w12
+11228:     ubfx w5, w5, #4, #1
+11229:     stp x16, x30, [sp, #-16]!
+11230:     bl _recomp_guest_context_v2
+11231:     mov x6, x16
+11232:     ldp x16, x30, [sp], #16
+11233:     strb w4, [x6, #0x9c]
+11234:     strb w5, [x6, #0x9d]
+11235:     // 0x5fcc32: MOV [RSI+0x18], ECX
+11236:     mov x16, x23
+11237:     add x16, x16, #24
+11238:     add x7, x16, #3
+11239:     eor x7, x7, x16
+11240:     tbz x7, #4, L_tso_ok_221
+11241:     dmb ish
+11242:     str w21, [x28, x16]
+11243:     b L_tso_done_221
+11244: L_tso_ok_221:
+11245:     add x7, x28, x16
+11246:     stlr w21, [x7]
+11247: L_tso_done_221:
+11248:     // 0x5fcc35: ADD RSI, 0x4
+11249:     add x23, x23, #4
+11250:     // 0x5fcc39: ADD RDX, 0x4
+11251:     add x22, x22, #4
+11252:     // 0x5fcc3d: CMP R12L, 0x2
+11253:     mov w6, #0x2
+11254:     eor w5, w12, w6
+11255:     subs w3, w12, #2
+11256:     eor w4, w3, w3, lsr #4
+11257:     eor w4, w4, w4, lsr #2
+11258:     eor w4, w4, w4, lsr #1
+11259:     eor w4, w4, #1
+11260:     and w4, w4, #1
+11261:     eor w5, w5, w3
+11262:     ubfx w5, w5, #4, #1
+11263:     stp x16, x30, [sp, #-16]!
+11264:     bl _recomp_guest_context_v2
+11265:     mov x6, x16
+11266:     ldp x16, x30, [sp], #16
+11267:     strb w4, [x6, #0x9c]
+11268:     strb w5, [x6, #0x9d]
+11269:     // 0x5fcc41: JB .-1559
+11270:     b.cc L_fn_0x5fc5d0_loc_0x5fc630
+11271: 
+11272: L_fn_0x5fc5d0_loc_0x5fcc47:
+11273:     // 0x5fcc47: MOV RAX, [RSP+Reg(0)-0x8]
+11274:     mov x16, x26
+11275:     sub x16, x16, #8
+11276:     ldr x19, [x28, x16]
+11277:     // 0x5fcc4c: MOV [RAX+0x8], R14
+11278:     mov x16, x19
+11279:     add x16, x16, #8
+11280:     add x7, x16, #7
+11281:     eor x7, x7, x16
+11282:     tbz x7, #4, L_tso_ok_222
+11283:     dmb ish
+11284:     str x14, [x28, x16]
+11285:     b L_tso_done_222
+11286: L_tso_ok_222:
+11287:     add x7, x28, x16
+11288:     stlr x14, [x7]
+11289: L_tso_done_222:
+11290:     // 0x5fcc50: MOV [RAX], R13L
+11291:     mov x16, x19
+11292:     add x7, x16, #3
+11293:     eor x7, x7, x16
+11294:     tbz x7, #4, L_tso_ok_223
+11295:     dmb ish
+11296:     str w13, [x28, x16]
+11297:     b L_tso_done_223
+11298: L_tso_ok_223:
+11299:     add x7, x28, x16
+11300:     stlr w13, [x7]
+11301: L_tso_done_223:
+11302:     // 0x5fcc53: MOV [RAX+0x10], EBX
+11303:     mov x16, x19
+11304:     add x16, x16, #16
+11305:     add x7, x16, #3
+11306:     eor x7, x7, x16
+11307:     tbz x7, #4, L_tso_ok_224
+11308:     dmb ish
+11309:     str w20, [x28, x16]
+11310:     b L_tso_done_224
+11311: L_tso_ok_224:
+11312:     add x7, x28, x16
+11313:     stlr w20, [x7]
+11314: L_tso_done_224:
+11315:     // 0x5fcc56: POP RBX
+11316:     ldr x20, [x28, x26]
+11317:     add x26, x26, #8
+11318:     // 0x5fcc57: POP R12
+11319:     ldr x12, [x28, x26]
+11320:     add x26, x26, #8
+11321:     // 0x5fcc59: POP R13
+11322:     ldr x13, [x28, x26]
+11323:     add x26, x26, #8
+11324:     // 0x5fcc5b: POP R14
+11325:     ldr x14, [x28, x26]
+11326:     add x26, x26, #8
+11327:     // 0x5fcc5d: POP R15
+11328:     ldr x15, [x28, x26]
+11329:     add x26, x26, #8
+11330:     // 0x5fcc5f: POP RBP
+11331:     ldr x25, [x28, x26]
+11332:     add x26, x26, #8
+11333:     // 0x5fcc60: RET
+11334:     ldr x16, [x28, x26]
+11335:     add x26, x26, #8
+11336:     ldr x30, [sp], #16
+11337:     // PF BEGIN
+11338:     stp x29, x30, [sp, #-16]!
+11339:     bl pf_bridge
+11340:     .word 2, 0
+11341:     .quad 6276560
+11342:     ldp x29, x30, [sp], #16
+11343:     // PF END
+11344:     ret
+11345:     ldr x30, [sp], #16
+11346:     // PF BEGIN
+11347:     stp x29, x30, [sp, #-16]!
+11348:     bl pf_bridge
+11349:     .word 2, 0
+11350:     .quad 6276560
+11351:     ldp x29, x30, [sp], #16
+11352:     // PF END
+11353:     ret
+11354: 

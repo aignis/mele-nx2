@@ -1,0 +1,35 @@
+[
+  {
+    "va": "0x7eecf18",
+    "expected": "0xa49680c",
+    "words": [
+      "0xd0012d50",
+      "0x91203210",
+      "0xd61f0200",
+      "0x0"
+    ],
+    "status": "UNRESOLVED_INTERMEDIATE_TARGET"
+  },
+  {
+    "va": "0x7eecf38",
+    "expected": "0xa4900c8",
+    "words": [
+      "0x90012d30",
+      "0x91032210",
+      "0xd61f0200",
+      "0x0"
+    ],
+    "status": "UNRESOLVED_INTERMEDIATE_TARGET"
+  },
+  {
+    "va": "0x7eee768",
+    "expected": "0xa48e83c",
+    "words": [
+      "0x90012d10",
+      "0x9120f210",
+      "0xd61f0200",
+      "0x0"
+    ],
+    "status": "UNRESOLVED_INTERMEDIATE_TARGET"
+  }
+]

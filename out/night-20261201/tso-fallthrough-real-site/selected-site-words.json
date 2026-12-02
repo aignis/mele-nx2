@@ -1,0 +1,17 @@
+{
+  "start": "0x21fcf0c",
+  "words": [
+    "0x91000e07",
+    "0xca1000e7",
+    "0x36200087",
+    "0xb8706b99",
+    "0xd50339bf",
+    "0x14000003",
+    "0x8b100387",
+    "0xb8bfc0f9",
+    "0xaa1803f0"
+  ],
+  "independent_width_bytes": 4,
+  "plain_and_ordered_Rt": 25,
+  "ordered_Rt": 25
+}
