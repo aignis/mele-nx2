@@ -1,0 +1,84 @@
+{
+  "task": "T1925",
+  "variant_id": "C-profiler-on133",
+  "status": "READY_FOR_REVIEW_AND_ISA",
+  "artifacts": {
+    "nro": {
+      "path": "out/night-20261201/C-profiler-on133/C-profiler-on133-ME1.nro",
+      "sha256": "e0526d1fb541a3c3d8ba5a3e274096586ac8e5f9b351b5f55937eef8bf69796e",
+      "bytes": 189628472
+    },
+    "elf_raw": {
+      "path": "out/night-20261201/C-profiler-on133/C-profiler-on133-ME1.elf",
+      "sha256": "4b0934ef0250399f27ef631a3be317e241bc5ec4142ca316f188be44bf875d4f",
+      "bytes": 386053360
+    },
+    "elf_final": {
+      "path": "out/night-20261201/C-profiler-on133/C-profiler-on133-ME1-nx2.elf",
+      "sha256": "3c563805cef5dd3486b744373f67b28e771751f6b252abb0578728b8cc8e2ca0",
+      "bytes": 386053360
+    },
+    "map": {
+      "path": "out/night-20261201/C-profiler-on133/C-profiler-on133-ME1.map",
+      "sha256": "696e6e2e8d709bfa200c431e51edebb260668b7b40c0465cd9c0fb84e3bc1b22",
+      "bytes": 28106930
+    },
+    "nacp": {
+      "path": "out/night-20261201/C-profiler-on133/C-profiler-on133-ME1.nacp",
+      "sha256": "4d6c52fac33aa0e2ba81b6d82cd1614d5c4f939ffd276a07a88e0ffa009f19a4",
+      "bytes": 16384
+    }
+  },
+  "recipe": "out/t1923-profiler133/compose-recipe.json",
+  "integration_reference": {
+    "repository": "/home/icasula/e1-spin-fastpath/src",
+    "ref": "integration/me1",
+    "local_commit": "dcbcc1bc2db2b521dc1c2a4ceeef293b4e28e707",
+    "remote": "31710e967d5bd15e9bf03e89605c57af3f8ee952\trefs/heads/integration/me1",
+    "checkout_commit": "cc08692b94775af3365ab0701a71d59cc6c43072",
+    "tree_status": "",
+    "utc": "2026-12-02T07:39:18.845321+00:00",
+    "explanation": "Frozen link only under integration/me1 reference, no checkout source compilation and no ref mutation",
+    "disk_free": {
+      "/mnt/c": 262244835328,
+      "/mnt/v": 321917812736,
+      "/": 804663894016
+    }
+  },
+  "checks": {
+    "clean_link": "PASS",
+    "check_nro": "PASS",
+    "heap_wrappers_LOAD": "heap-load-wrapper-gate.json",
+    "input_selection": "selected-object.json",
+    "post_link": "post-link-input-check.json",
+    "libgcc": "PASS",
+    "banks": "Accepted E1 QEMU T1923, not repeated",
+    "archive_members": "archive-member-check.json",
+    "profiler_symbols": "profiler-symbol-check.json"
+  },
+  "dictionary": "dictionary-receipt.json",
+  "startup_dossier": "startup-dossier.json",
+  "delivery_classification": "PARTIAL_DIAGNOSTIC",
+  "gates": {
+    "review": "PENDING",
+    "isa": "PENDING",
+    "physical": "PENDING",
+    "ftp": false
+  },
+  "ftp": false,
+  "counts": {
+    "inputs": 546,
+    "preserved": 538,
+    "changed": 8,
+    "runtime_changed": 6,
+    "archives_changed": 2,
+    "corpus_preserved": 466,
+    "ordered_LOAD": 554
+  },
+  "limitations": [
+    "Frozen integration/me1 link recipe; local integration ref dcbcc1bc differs from remote31710e96 and clean checkout cc08692b; no checkout sources compiled or refs changed",
+    "Inherited full source-object provenance not accredited",
+    "ThreadCreate/threadStart consumers differ with profiler ON; detailed comparison requires independent review",
+    "Physical activation and durable capture pending"
+  ]
+}

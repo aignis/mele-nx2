@@ -1,0 +1,3834 @@
+{
+  "status": "READY_FOR_REVIEW",
+  "symbols": {
+    "__wrap_nvIoctl": [
+      [
+        " *fill*         0x000000000a4dd698        0x8 ",
+        " .text.__wrap_nvIoctl",
+        "                0x000000000a4dd6a0       0xac ouncevk_channel_tap.o",
+        "                0x000000000a4dd6a0                __wrap_nvIoctl"
+      ]
+    ],
+    "__wrap_nvIoctl2": [
+      [
+        " *fill*         0x000000000a4dd74c       0x14 ",
+        " .text.__wrap_nvIoctl2",
+        "                0x000000000a4dd760       0xb4 ouncevk_channel_tap.o",
+        "                0x000000000a4dd760                __wrap_nvIoctl2"
+      ]
+    ],
+    "__wrap_pthread_create": [
+      [
+        " *fill*         0x000000000a4e96f8        0x8 ",
+        " .text.__wrap_pthread_create",
+        "                0x000000000a4e9700      0x138 lift_vc_pthread_stack.o",
+        "                0x000000000a4e9700                __wrap_pthread_create"
+      ]
+    ],
+    "threadCreate": [
+      [
+        " *fill*         0x000000000acaeb70       0x10 ",
+        " .text.threadCreate",
+        "                0x000000000acaeb80      0x39c /opt/devkitpro/libounce/lib/libounce.a(thread.o)",
+        "                0x000000000acaeb80                threadCreate"
+      ]
+    ],
+    "threadStart": [
+      [
+        " *fill*         0x000000000acaf08c       0x14 ",
+        " .text.threadStart",
+        "                0x000000000acaf0a0        0x8 /opt/devkitpro/libounce/lib/libounce.a(thread.o)",
+        "                0x000000000acaf0a0                threadStart"
+      ]
+    ],
+    "lift_heap_dispatch": [
+      [
+        " *fill*         0x000000000a4de018        0x8 ",
+        " .text.lift_heap_dispatch",
+        "                0x000000000a4de020      0x6c8 lift_heap.o",
+        "                0x000000000a4de020                lift_heap_dispatch"
+      ]
+    ],
+    "_GLOBAL__sub_I_t488_present_requires_finish": [],
+    "_GLOBAL__sub_I_ansicolor_sink.cpp": [],
+    "_GLOBAL__sub_I__ZN6spdlog14level_from_strERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE": [],
+    "_GLOBAL__sub_I__ZN6spdlog17pattern_formatterC2ENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS_17pattern_time_typeES6_St13unordered_mapIcSt10unique_ptrINS_21custom_flag_formatterESt14default_deleteISA_EESt4hashIcESt8equal_toIcESaISt4pairIKcSD_EEE": [],
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV11EmitContextC2ERKNS_7ProfileERKNS_11RuntimeInfoERNS_4InfoERNS0_8BindingsE": [],
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV15EmitGetUserDataERNS1_11EmitContextENS_2IR9ScalarRegE": [],
+    "_GLOBAL__sub_I__ZN6Shader12Optimization27FlattenExtendedUserdataPassERNS_2IR7ProgramE": [],
+    "_GLOBAL__sub_I__ZN6Shader3Gcn8BuildASLERN6Common10ObjectPoolINS_2IR4InstEEERNS2_INS3_5BlockEEERNS0_3CFGERNS_4InfoERKNS_11RuntimeInfoERKNS_7ProfileE": [],
+    "_GLOBAL__sub_I__ZN9VideoCore11BufferCacheC2ERKN6Vulkan8InstanceERNS1_9SchedulerEPN6AmdGpu9LiverpoolERNS_12TextureCacheERNS_11PageManagerE": [],
+    "_GLOBAL__sub_I_t419_eop_finishes": [],
+    "_GLOBAL__sub_I__ZN19VmaBufferImageUsage7UNKNOWNE": [],
+    "_GLOBAL__sub_I_nvkcl.cpp": [],
+    "_GLOBAL__sub_I_eh_alloc.cc": [],
+    "_GLOBAL__sub_I_wlocale_inst.cc": [],
+    "_GLOBAL__sub_I__ZN3PSF4OpenERKSt6vectorIhSaIhEE": [],
+    "_GLOBAL__sub_I_doc.cpp": [],
+    "_GLOBAL__sub_I_Scan.cpp": [],
+    "_GLOBAL__sub_I_base_sink.cpp": [],
+    "_GLOBAL__sub_I_rotating_file_sink.cpp": [],
+    "_GLOBAL__sub_I__ZN6spdlog5sinks10async_sinkC2ENS1_6configE": [],
+    "_GLOBAL__sub_I_stdout_sinks.cpp": [],
+    "_GLOBAL__sub_I_basic_file_sink.cpp": [],
+    "_GLOBAL__sub_I__ZN6spdlog7details2os6removeERKNSt10filesystem7__cxx114pathE": [],
+    "_GLOBAL__sub_I__ZN6spdlog7details7log_msgC2ENSt6chrono10time_pointINS2_3_V212system_clockENS2_8durationIlSt5ratioILl1ELl1000000000EEEEEERKNS_10source_locESt17basic_string_viewIcSt11char_traitsIcEENS_5levelESH_": [],
+    "_GLOBAL__sub_I__ZN6spdlog7details10err_helperC2ERKS1_": [],
+    "_GLOBAL__sub_I__ZN6spdlog7details2os3nowEv": [],
+    "_GLOBAL__sub_I__ZN6spdlog7details13async_log_msgC2ENS1_4typeE": [],
+    "_GLOBAL__sub_I__ZN6spdlog7details11file_helperC2ENS_19file_event_handlersE": [],
+    "_GLOBAL__sub_I__ZN6spdlog6loggerC2ERKS0_": [],
+    "_GLOBAL__sub_I__ZN6spdlog13global_loggerEv": [],
+    "_GLOBAL__sub_I__ZN6Common6Detail17g_recursive_locksE": [],
+    "_GLOBAL__sub_I__ZN6Common2FS6IOFileC2Ev": [],
+    "_GLOBAL__sub_I_XXH_versionNumber": [],
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV10EmitIAdd32ERNS1_11EmitContextEPNS_2IR4InstEN5Sirit2IdES8_": [],
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV12EmitPrologueERNS1_11EmitContextE": [],
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV12EmitSelectU1ERNS1_11EmitContextEN5Sirit2IdES5_S5_": [],
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV17EmitBitCastU16F16ERNS1_11EmitContextEN5Sirit2IdE": [],
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV17EmitLoadSharedU16ERNS1_11EmitContextEN5Sirit2IdE": [],
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV11EmitBarrierERNS1_11EmitContextE": [],
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV8DecorateERNS1_11EmitContextEPNS_2IR4InstEN5Sirit2IdE": [],
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV22EmitAuxilaryTessShaderENS1_13AuxShaderTypeERKNS_19FragmentRuntimeInfoE": [],
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV13EmitLogicalOrERNS1_11EmitContextEN5Sirit2IdES5_": [],
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV9EmitSPIRVERKNS_7ProfileERKNS_11RuntimeInfoERKNS_2IR7ProgramERNS0_8BindingsE": [],
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV17EmitConvertS16F32ERNS1_11EmitContextEN5Sirit2IdE": [],
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV11EmitUndefU1ERNS1_11EmitContextE": [],
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV22EmitSharedAtomicIAdd32ERNS1_11EmitContextEN5Sirit2IdES5_": [],
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV18EmitImageSampleRawERNS1_11EmitContextEPNS_2IR4InstEjN5Sirit2IdES8_S8_S8_": [],
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV27EmitCompositeConstructU32x2ERNS1_11EmitContextEPNS_2IR4InstEN5Sirit2IdES8_": [],
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV13SubgroupScopeERNS1_11EmitContextE": [],
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV25EmitDiscardFragmentShaderESt5arrayIS2_INS_6OutputELm4EELm3EE": [],
+    "_GLOBAL__sub_I__ZN6Shader12Optimization26CalculateSharedMemoryTypesERNS_2IR7ProgramE": [],
+    "_GLOBAL__sub_I__ZN6Shader12Optimization19TryDisableAnisoLod0EPKNS_2IR4InstE": [],
+    "_GLOBAL__sub_I__ZN6Shader28InjectClipDistanceAttributesERNS_2IR7ProgramERNS_11RuntimeInfoE": [],
+    "_GLOBAL__sub_I__ZN6Shader12Optimization22LowerBufferFormatToRawERNS_2IR7ProgramE": [],
+    "_GLOBAL__sub_I__ZN6Shader12Optimization23ReadLaneEliminationPassERNS_2IR7ProgramE": [],
+    "_GLOBAL__sub_I__ZN6Shader12Optimization19IdentityRemovalPassERSt6vectorIPNS_2IR5BlockESaIS4_EE": [],
+    "_GLOBAL__sub_I__ZN6Shader12Optimization14F32ToPackedF64ERNS_2IR9IREmitterERKNS1_5ValueE": [],
+    "_GLOBAL__sub_I__ZN6Shader12Optimization19LowerUserClipPlanesERNS_2IR7ProgramERKNS_11RuntimeInfoE": [],
+    "_GLOBAL__sub_I__ZN6Shader12Optimization21RingAccessEliminationERKNS_2IR7ProgramERKNS_11RuntimeInfoE": [],
+    "_GLOBAL__sub_I__ZN6Shader12Optimization23SharedMemoryBarrierPassERNS_2IR7ProgramERKNS_11RuntimeInfoERKNS_7ProfileE": [],
+    "_GLOBAL__sub_I__ZN6Shader12Optimization5VisitERNS_4InfoERKNS_2IR4InstE": [],
+    "_GLOBAL__sub_I__ZN6Shader12Optimization19HullShaderTransformERNS_2IR7ProgramERKNS_11RuntimeInfoE": [],
+    "_GLOBAL__sub_I__ZN6Shader12Optimization24FoldCompositeExtractImplENS_2IR5ValueENS1_6OpcodeES3_j": [],
+    "_GLOBAL__sub_I__ZN6Shader12Optimization33CalculateSpecialSharedAtomicTypesERNS_2IR7ProgramE": [],
+    "_GLOBAL__sub_I__ZN6Shader12Optimization23DeadCodeEliminationPassERNS_2IR7ProgramE": [],
+    "_GLOBAL__sub_I__ZN6Shader12Optimization14SsaRewritePassERNS_2IR7ProgramE": [],
+    "_GLOBAL__sub_I__ZN6Shader3Gcn10Translator23EmitVectorInterpolationERKNS0_7GcnInstE": [],
+    "_GLOBAL__sub_I_t462_abi_export": [],
+    "_GLOBAL__sub_I__ZN6Shader3Gcn10Translator13EmitScalarAluERKNS0_7GcnInstE": [],
+    "_GLOBAL__sub_I__ZN6Shader3Gcn10Translator15EmitFlowControlERKNS0_7GcnInstE": [],
+    "_GLOBAL__sub_I__ZN6Shader3Gcn10TranslatorC2ERNS_4InfoERKNS_11RuntimeInfoERKNS_7ProfileE": [],
+    "_GLOBAL__sub_I__ZN6Shader3Gcn10Translator16EmitVectorMemoryERKNS0_7GcnInstE": [],
+    "_GLOBAL__sub_I__ZN6Shader3Gcn10Translator16EmitScalarMemoryERKNS0_7GcnInstE": [],
+    "_GLOBAL__sub_I__ZN6Shader3Gcn10Translator13EmitVectorAluERKNS0_7GcnInstE": [],
+    "_GLOBAL__sub_I__ZN6Shader3Gcn10Translator13EmitDataShareERKNS0_7GcnInstE": [],
+    "_GLOBAL__sub_I__ZN6Shader2IR4InstC2ENS0_6OpcodeEj": [],
+    "_GLOBAL__sub_I__ZN6Shader2IR9PostOrderERKNS0_18AbstractSyntaxNodeE": [],
+    "_GLOBAL__sub_I__ZN6Shader2IR6NameOfB5cxx11ENS0_4TypeE": [],
+    "_GLOBAL__sub_I__ZN6Shader2IR11DumpProgramERKNS0_7ProgramERKNS_4InfoERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE": [],
+    "_GLOBAL__sub_I__ZNK6Shader2IR9IREmitter4Imm1Eb": [],
+    "_GLOBAL__sub_I__ZN6Shader2IR6NameOfB5cxx11ENS0_5PatchE": [],
+    "_GLOBAL__sub_I__ZN6Shader2IR11DumpASLNodeB5cxx11ERKNS0_18AbstractSyntaxNodeERKSt3mapIPKNS0_5BlockEmSt4lessIS7_ESaISt4pairIKS7_mEEERKS4_IPKNS0_4InstEmS8_ISJ_ESaISA_IKSJ_mEEE": [],
+    "_GLOBAL__sub_I__ZN6Shader2IR5BlockC2ERN6Common10ObjectPoolINS0_4InstEEE": [],
+    "_GLOBAL__sub_I__ZN6Shader2IR5ValueC2EPNS0_4InstE": [],
+    "_GLOBAL__sub_I__ZN6Shader2IR6NameOfENS0_6OpcodeE": [],
+    "_GLOBAL__sub_I__ZN6Shader2IR6NameOfB5cxx11ENS0_9AttributeE": [],
+    "_GLOBAL__sub_I__ZN6Shader3Gcn17InstructionFormatENS0_12InstEncodingEj": [],
+    "_GLOBAL__sub_I__ZN6Shader15ParseCopyShaderESt4spanIKjLm18446744073709551615EE": [],
+    "_GLOBAL__sub_I__ZNK6Shader3Gcn7GcnInst12BranchTargetEj": [],
+    "_GLOBAL__sub_I__ZN6Shader3Gcn18GetFetchShaderCodeERKNS_4InfoEj": [],
+    "_GLOBAL__sub_I__ZN6Shader3Gcn3CFGC2ERN6Common10ObjectPoolINS0_5BlockEEESt4spanIKNS0_7GcnInstELm18446744073709551615EE": [],
+    "_GLOBAL__sub_I__ZN6Shader3Gcn22GetInstructionEncodingEj": [],
+    "_GLOBAL__sub_I__ZN6Shader14GenerateBlocksERKSt6vectorINS_2IR18AbstractSyntaxNodeESaIS2_EE": [],
+    "_GLOBAL__sub_I__ZN9VideoCore12FaultManagerC2ERKN6Vulkan8InstanceERNS1_9SchedulerERNS_11BufferCacheEjm": [],
+    "_GLOBAL__sub_I_t196_init": [],
+    "_GLOBAL__sub_I__ZN6AmdGpu4Regs11SetDefaultsEv": [],
+    "_GLOBAL__sub_I__ZN6AmdGpu6NameOfENS_8TileModeE": [],
+    "_GLOBAL__sub_I__ZN6AmdGpu6NameOfENS_10DataFormatE": [],
+    "_GLOBAL__sub_I__ZN6Vulkan15ComputePipelineC2ERKNS_8InstanceERNS_9SchedulerERNS_14DescriptorHeapERKN6Shader7ProfileEN2vk13PipelineCacheENS_18ComputePipelineKeyERKNS8_4InfoENSC_12ShaderModuleERNS0_20SerializationSupportEb": [],
+    "_GLOBAL__sub_I__ZN6Vulkan13CreateSurfaceEN2vk8InstanceERKN8Frontend9WindowSDLE": [],
+    "_GLOBAL__sub_I__ZN6Vulkan9SwapchainC2ERKNS_8InstanceERKN8Frontend9WindowSDLE": [],
+    "_GLOBAL__sub_I__ZN6Vulkan7CompileESt17basic_string_viewIcSt11char_traitsIcEEN2vk19ShaderStageFlagBitsENS4_6DeviceESt6vectorINSt7__cxx1112basic_stringIcS2_SaIcEEESaISB_EE": [],
+    "_GLOBAL__sub_I__ZN6Vulkan15MasterSemaphoreC2ERKNS_8InstanceE": [],
+    "_GLOBAL__sub_I__ZN4T48711BeginRenderERN6Vulkan9SchedulerE": [],
+    "_GLOBAL__sub_I__ZN6Vulkan13LiverpoolToVK9StencilOpEN6AmdGpu11StencilFuncE": [],
+    "_GLOBAL__sub_I__ZN6Vulkan16GraphicsPipelineC2ERKNS_8InstanceERNS_9SchedulerERNS_14DescriptorHeapERKN6Shader7ProfileERKNS_19GraphicsPipelineKeyEN2vk13PipelineCacheESt4spanIPKNS8_4InfoELm6EESH_IKNS8_11RuntimeInfoELm6EESt8optionalIKNS8_3Gcn15FetchShaderDataEESH_IKNSF_12ShaderModuleELm18446744073709551615EERNS0_20SerializationSupportEb": [],
+    "_GLOBAL__sub_I__ZN6Vulkan12ResourcePoolC2EPNS_15MasterSemaphoreEm": [],
+    "_GLOBAL__sub_I__ZN6Vulkan10RasterizerC2ERKNS_8InstanceERNS_9SchedulerEPN6AmdGpu9LiverpoolE": [],
+    "_GLOBAL__sub_I__ZN6Vulkan8InstanceC2Ebb": [],
+    "_GLOBAL__sub_I__ZN6Vulkan20RegisterPipelineDataERKNS_18ComputePipelineKeyERNS_15ComputePipeline20SerializationSupportE": [],
+    "_GLOBAL__sub_I__ZN6Vulkan16ExecuteShaderHLEERKN6Shader4InfoERKN6AmdGpu4RegsERKNS4_14ComputeProgramERNS_10RasterizerE": [],
+    "_GLOBAL__sub_I__ZN6Vulkan8PipelineC2ERKNS_8InstanceERNS_9SchedulerERNS_14DescriptorHeapERKN6Shader7ProfileEN2vk13PipelineCacheEb": [],
+    "_GLOBAL__sub_I__ZN6Vulkan13PipelineCache16BuildRuntimeInfoEN6Shader5StageENS1_12LogicalStageE": [],
+    "_GLOBAL__sub_I__ZN9VideoCore11TileManagerC2ERKN6Vulkan8InstanceERNS1_9SchedulerERNS_12StreamBufferE": [],
+    "_GLOBAL__sub_I_t450_gpu_dirty_marks": [],
+    "_GLOBAL__sub_I__ZN9VideoCore10BlitHelperC2ERKN6Vulkan8InstanceERNS1_9SchedulerE": [],
+    "_GLOBAL__sub_I__ZN9VideoCore20ConvertImageViewTypeEN6AmdGpu9ImageTypeE": [],
+    "_GLOBAL__sub_I__ZN9VideoCore9ImageInfoC2ERKN9Libraries8VideoOut20BufferAttributeGroupEm": [],
+    "_GLOBAL__sub_I__ZN9VideoCore24IsVulkanFormatCompatibleEN2vk6FormatES1_": [],
+    "_GLOBAL__sub_I__ZN9VideoCore7SamplerC2ERKN6Vulkan8InstanceERKN6AmdGpu7SamplerENS5_17BorderColorBufferE": [],
+    "_GLOBAL__sub_I__ZN9VideoCore5Image16global_image_uidE": [],
+    "_GLOBAL__sub_I__ZN7Storage9ProcessIOERKSt10stop_token": [],
+    "_GLOBAL__sub_I_lift_abnormal_exit_capture": [],
+    "_GLOBAL__sub_I_eh_globals.cc": [],
+    "_GLOBAL__sub_I_mutex.cc": [],
+    "_GLOBAL__sub_I_GlslangToSpv.cpp": [],
+    "_GLOBAL__sub_I_Initialize.cpp": [],
+    "_GLOBAL__sub_I_cxx11_locale_inst.cc": [],
+    "_GLOBAL__sub_I_cxx11_wlocale_inst.cc": [],
+    "_GLOBAL__sub_I_locale_inst.cc": []
+  },
+  "tls_inputs": [
+    [
+      " .tbss._ZGVN9VideoCore19t400_scanned_imagesE",
+      "                0x0000000000000000        0x8 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__buffer_cache__buffer_cache.cpp.o)",
+      " .bss._ZGVN2T88capturedE"
+    ],
+    [
+      " .tbss._ZN9VideoCore19t400_scanned_imagesE",
+      "                0x0000000000000000       0x38 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__buffer_cache__buffer_cache.cpp.o)",
+      " .tbss._ZN2T87Profile11finish_siteE"
+    ],
+    [
+      " .tbss._ZN2T87Profile11finish_siteE",
+      "                0x0000000000000000        0x4 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__buffer_cache__buffer_cache.cpp.o)",
+      " .bss._ZN2T87Profile18pages_known_rehashE"
+    ],
+    [
+      " .tbss._ZGVN4T24917discard_completedE",
+      "                0x0000000000000000        0x8 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__buffer_cache__buffer.cpp.o)",
+      " .tbss._ZGVN4T2499evict_oldE"
+    ],
+    [
+      " .tbss._ZGVN4T2499evict_oldE",
+      "                0x0000000000000000        0x8 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__buffer_cache__buffer.cpp.o)",
+      " .tbss.__tls_guard"
+    ],
+    [
+      " .tbss.__tls_guard",
+      "                0x0000000000000000        0x1 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__buffer_cache__buffer.cpp.o)",
+      " .bss._ZGVN2T88capturedE"
+    ],
+    [
+      " .tbss._ZN4T2495youngE",
+      "                0x0000000000000000        0x8 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__buffer_cache__buffer.cpp.o)",
+      " .tbss._ZN4T24910recoveringE"
+    ],
+    [
+      " .tbss._ZN4T24910recoveringE",
+      "                0x0000000000000000        0x1 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__buffer_cache__buffer.cpp.o)",
+      " .tbss._ZN4T24914callback_depthE"
+    ],
+    [
+      " .tbss._ZN4T24914callback_depthE",
+      "                0x0000000000000000        0x4 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__buffer_cache__buffer.cpp.o)",
+      " .tbss._ZN4T24910bind_epochE"
+    ],
+    [
+      " .tbss._ZN4T24910bind_epochE",
+      "                0x0000000000000000        0x8 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__buffer_cache__buffer.cpp.o)",
+      " .tbss._ZN4T2495epochE"
+    ],
+    [
+      " .tbss._ZN4T2495epochE",
+      "                0x0000000000000000        0x8 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__buffer_cache__buffer.cpp.o)",
+      " .data._ZN4T24912epoch_sourceE"
+    ],
+    [
+      " .tbss._ZN4T24917discard_completedE",
+      "                0x0000000000000000       0x20 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__buffer_cache__buffer.cpp.o)",
+      " .tbss._ZN4T2499evict_oldE"
+    ],
+    [
+      " .tbss._ZN4T2499evict_oldE",
+      "                0x0000000000000000       0x20 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__buffer_cache__buffer.cpp.o)",
+      " .rodata._ZZN3fmt3v126detail12is_printableEjE7normal1"
+    ],
+    [
+      " .tbss._ZN12Candidate11511preparationE",
+      "                0x0000000000000000        0x8 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__buffer_cache__buffer.cpp.o)",
+      " .bss._ZN12Candidate11516kept_retirementsE"
+    ],
+    [
+      " .tbss._ZGVN9VideoCore19t400_scanned_imagesE",
+      "                0x0000000000000000        0x8 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__amdgpu__liverpool.cpp.o)",
+      " .tbss.__tls_guard"
+    ],
+    [
+      " .tbss.__tls_guard",
+      "                0x0000000000000000        0x1 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__amdgpu__liverpool.cpp.o)",
+      " .bss._ZGVN2T88capturedE"
+    ],
+    [
+      " .tbss._ZN9VideoCore19t400_scanned_imagesE",
+      "                0x0000000000000000       0x38 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__amdgpu__liverpool.cpp.o)",
+      " .bss._ZN4T4007uploadsE"
+    ],
+    [
+      " .tbss._ZN2T87Profile11finish_siteE",
+      "                0x0000000000000000        0x4 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__amdgpu__liverpool.cpp.o)",
+      " .rodata._ZZN3fmt3v126detail12is_printableEjE7normal1"
+    ],
+    [
+      " .tbss._ZGVN4T24917discard_completedE",
+      "                0x0000000000000000        0x8 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_master_semaphore.cpp.o)",
+      " .tbss._ZGVN4T2499evict_oldE"
+    ],
+    [
+      " .tbss._ZGVN4T2499evict_oldE",
+      "                0x0000000000000000        0x8 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_master_semaphore.cpp.o)",
+      " .tbss.__tls_guard"
+    ],
+    [
+      " .tbss.__tls_guard",
+      "                0x0000000000000000        0x1 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_master_semaphore.cpp.o)",
+      " .bss._ZGVN2T88capturedE"
+    ],
+    [
+      " .tbss._ZN4T24917discard_completedE",
+      "                0x0000000000000000       0x20 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_master_semaphore.cpp.o)",
+      " .tbss._ZN4T2499evict_oldE"
+    ],
+    [
+      " .tbss._ZN4T2499evict_oldE",
+      "                0x0000000000000000       0x20 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_master_semaphore.cpp.o)",
+      " .data._ZN2T84Diag7optionsE"
+    ],
+    [
+      " .tbss._ZN4T2726activeE",
+      "                0x0000000000000000        0x1 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_master_semaphore.cpp.o)",
+      " .bss._ZN11Blackbox1169dump_ringE"
+    ],
+    [
+      " .tbss._ZN11Blackbox11611owner_tokenE",
+      "                0x0000000000000000        0x4 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_master_semaphore.cpp.o)",
+      " .bss._ZN11Blackbox11610dump_ownerE"
+    ],
+    [
+      " .tbss._ZGVN4T24917discard_completedE",
+      "                0x0000000000000000        0x8 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_scheduler.cpp.o)",
+      " .tbss._ZGVN4T2499evict_oldE"
+    ],
+    [
+      " .tbss._ZGVN4T2499evict_oldE",
+      "                0x0000000000000000        0x8 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_scheduler.cpp.o)",
+      " .tbss.__tls_guard"
+    ],
+    [
+      " .tbss.__tls_guard",
+      "                0x0000000000000000        0x1 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_scheduler.cpp.o)",
+      " .bss._ZGVN2T88capturedE"
+    ],
+    [
+      " .tbss._ZN3T328in_drainE",
+      "                0x0000000000000000        0x1 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_scheduler.cpp.o)",
+      " .tbss._ZN4T24910recoveringE"
+    ],
+    [
+      " .tbss._ZN4T24910recoveringE",
+      "                0x0000000000000000        0x1 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_scheduler.cpp.o)",
+      " .tbss._ZN4T24912submit_depthE"
+    ],
+    [
+      " .tbss._ZN4T24912submit_depthE",
+      "                0x0000000000000000        0x4 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_scheduler.cpp.o)",
+      " .tbss._ZN4T24914callback_depthE"
+    ],
+    [
+      " .tbss._ZN4T24914callback_depthE",
+      "                0x0000000000000000        0x4 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_scheduler.cpp.o)",
+      " .tbss._ZN4T2495epochE"
+    ],
+    [
+      " .tbss._ZN4T2495epochE",
+      "                0x0000000000000000        0x8 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_scheduler.cpp.o)",
+      " .data._ZN4T24912epoch_sourceE"
+    ],
+    [
+      " .tbss._ZN4T24917discard_completedE",
+      "                0x0000000000000000       0x20 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_scheduler.cpp.o)",
+      " .tbss._ZN4T2499evict_oldE"
+    ],
+    [
+      " .tbss._ZN4T2499evict_oldE",
+      "                0x0000000000000000       0x20 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_scheduler.cpp.o)",
+      " .bss._ZN4T35113pending_mutexE"
+    ],
+    [
+      " .tbss._ZN2T87Profile11finish_siteE",
+      "                0x0000000000000000        0x4 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_scheduler.cpp.o)",
+      " .bss._ZN2T87Profile14gpu_ts_submitsE"
+    ],
+    [
+      " .tdata._ZN4T27214caller_contextE",
+      "                0x0000000000000000        0x8 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_scheduler.cpp.o)",
+      " .tbss._ZN3T639gate_tickE"
+    ],
+    [
+      " .tbss._ZN3T639gate_tickE",
+      "                0x0000000000000000        0x8 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_scheduler.cpp.o)",
+      " .tbss._ZN3T639gate_waitE"
+    ],
+    [
+      " .tbss._ZN3T639gate_waitE",
+      "                0x0000000000000000        0x1 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_scheduler.cpp.o)",
+      " .bss._ZN3T639row_mutexE"
+    ],
+    [
+      " .tbss._ZN11Blackbox11611owner_tokenE",
+      "                0x0000000000000000        0x4 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_scheduler.cpp.o)",
+      " .bss._ZN11Blackbox11610dump_ownerE"
+    ],
+    [
+      " .tbss._ZGVN9VideoCore19t400_scanned_imagesE",
+      "                0x0000000000000000        0x8 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_rasterizer.cpp.o)",
+      " .tbss.__tls_guard"
+    ],
+    [
+      " .tbss.__tls_guard",
+      "                0x0000000000000000        0x1 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_rasterizer.cpp.o)",
+      " .bss._ZGVN2T88capturedE"
+    ],
+    [
+      " .tbss._ZN9VideoCore19t400_scanned_imagesE",
+      "                0x0000000000000000       0x38 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_rasterizer.cpp.o)",
+      " .bss._ZN4T4007uploadsE"
+    ],
+    [
+      " .tdata._ZN4T6339collectorE",
+      "                0x0000000000000000     0x19f8 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_rasterizer.cpp.o)",
+      " .tbss._ZN2T87Profile11finish_siteE"
+    ],
+    [
+      " .tbss._ZN2T87Profile11finish_siteE",
+      "                0x0000000000000000        0x4 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_rasterizer.cpp.o)",
+      " .bss._ZN2T87Profile11unmap_bumpsE"
+    ],
+    [
+      " .tbss._ZN5T128511preparationE",
+      "                0x0000000000000000        0x8 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_rasterizer.cpp.o)",
+      " .bss._ZN5T12856countsE"
+    ],
+    [
+      " .tbss._ZN12Candidate11511preparationE",
+      "                0x0000000000000000        0x8 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_rasterizer.cpp.o)",
+      " .bss._ZN12Candidate11520invalid_destinationsE"
+    ],
+    [
+      " .tbss._ZGVN9VideoCore19t400_scanned_imagesE",
+      "                0x0000000000000000        0x8 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_shader_hle.cpp.o)",
+      " .tbss.__tls_guard"
+    ],
+    [
+      " .tbss.__tls_guard",
+      "                0x0000000000000000        0x1 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_shader_hle.cpp.o)",
+      " .bss._ZGVN2T88capturedE"
+    ],
+    [
+      " .tbss._ZN9VideoCore19t400_scanned_imagesE",
+      "                0x0000000000000000       0x38 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_shader_hle.cpp.o)",
+      " .bss._ZN4T4007uploadsE"
+    ],
+    [
+      " .tbss._ZGVN4T24917discard_completedE",
+      "                0x0000000000000000        0x8 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__texture_cache__texture_cache.cpp.o)",
+      " .tbss._ZGVN4T2499evict_oldE"
+    ],
+    [
+      " .tbss._ZGVN4T2499evict_oldE",
+      "                0x0000000000000000        0x8 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__texture_cache__texture_cache.cpp.o)",
+      " .tbss._ZGVN9VideoCore19t400_scanned_imagesE"
+    ],
+    [
+      " .tbss._ZGVN9VideoCore19t400_scanned_imagesE",
+      "                0x0000000000000000        0x8 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__texture_cache__texture_cache.cpp.o)",
+      " .tbss.__tls_guard"
+    ],
+    [
+      " .tbss.__tls_guard",
+      "                0x0000000000000000        0x1 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__texture_cache__texture_cache.cpp.o)",
+      " .bss._ZGVN2T88capturedE"
+    ],
+    [
+      " .tbss._ZN4T2495youngE",
+      "                0x0000000000000000        0x8 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__texture_cache__texture_cache.cpp.o)",
+      " .tbss._ZN4T24910recoveringE"
+    ],
+    [
+      " .tbss._ZN4T24910recoveringE",
+      "                0x0000000000000000        0x1 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__texture_cache__texture_cache.cpp.o)",
+      " .tbss._ZN4T2495epochE"
+    ],
+    [
+      " .tbss._ZN4T2495epochE",
+      "                0x0000000000000000        0x8 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__texture_cache__texture_cache.cpp.o)",
+      " .data._ZN4T24912epoch_sourceE"
+    ],
+    [
+      " .tbss._ZN4T24912retiring_oldE",
+      "                0x0000000000000000        0x1 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__texture_cache__texture_cache.cpp.o)",
+      " .tbss._ZN4T24917discard_completedE"
+    ],
+    [
+      " .tbss._ZN4T24917discard_completedE",
+      "                0x0000000000000000       0x20 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__texture_cache__texture_cache.cpp.o)",
+      " .tbss._ZN4T2499evict_oldE"
+    ],
+    [
+      " .tbss._ZN4T2499evict_oldE",
+      "                0x0000000000000000       0x20 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__texture_cache__texture_cache.cpp.o)",
+      " .tbss._ZN9VideoCore19t400_scanned_imagesE"
+    ],
+    [
+      " .tbss._ZN9VideoCore19t400_scanned_imagesE",
+      "                0x0000000000000000       0x38 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__texture_cache__texture_cache.cpp.o)",
+      " .bss._ZN4T4007uploadsE"
+    ],
+    [
+      " .tbss._ZN2T87Profile11finish_siteE",
+      "                0x0000000000000000        0x4 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__texture_cache__texture_cache.cpp.o)",
+      " .bss._ZN2T87Profile18pages_known_rehashE"
+    ],
+    [
+      " .tbss._ZN12Candidate11511preparationE",
+      "                0x0000000000000000        0x8 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__texture_cache__texture_cache.cpp.o)",
+      " .bss._ZN12Candidate11516kept_retirementsE"
+    ],
+    [
+      " .tbss._ZGVN4T24917discard_completedE",
+      "                0x0000000000000000        0x8 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__texture_cache__image.cpp.o)",
+      " .tbss._ZGVN4T2499evict_oldE"
+    ],
+    [
+      " .tbss._ZGVN4T2499evict_oldE",
+      "                0x0000000000000000        0x8 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__texture_cache__image.cpp.o)",
+      " .tbss.__tls_guard"
+    ],
+    [
+      " .tbss.__tls_guard",
+      "                0x0000000000000000        0x1 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__texture_cache__image.cpp.o)",
+      " .bss._ZGVN2T88capturedE"
+    ],
+    [
+      " .tbss._ZN4T8816activeE",
+      "                0x0000000000000000        0x8 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__texture_cache__image.cpp.o)",
+      " .tbss._ZN4T7186activeE"
+    ],
+    [
+      " .tbss._ZN4T7186activeE",
+      "                0x0000000000000000        0x8 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__texture_cache__image.cpp.o)",
+      " .bss._ZN4T2499recoveredE"
+    ],
+    [
+      " .tbss._ZN4T2495youngE",
+      "                0x0000000000000000        0x8 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__texture_cache__image.cpp.o)",
+      " .tbss._ZN4T24910recoveringE"
+    ],
+    [
+      " .tbss._ZN4T24910recoveringE",
+      "                0x0000000000000000        0x1 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__texture_cache__image.cpp.o)",
+      " .tbss._ZN4T24914callback_depthE"
+    ],
+    [
+      " .tbss._ZN4T24914callback_depthE",
+      "                0x0000000000000000        0x4 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__texture_cache__image.cpp.o)",
+      " .tbss._ZN4T24910bind_epochE"
+    ],
+    [
+      " .tbss._ZN4T24910bind_epochE",
+      "                0x0000000000000000        0x8 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__texture_cache__image.cpp.o)",
+      " .tbss._ZN4T2495epochE"
+    ],
+    [
+      " .tbss._ZN4T2495epochE",
+      "                0x0000000000000000        0x8 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__texture_cache__image.cpp.o)",
+      " .data._ZN4T24912epoch_sourceE"
+    ],
+    [
+      " .tbss._ZN4T24912retiring_oldE",
+      "                0x0000000000000000        0x1 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__texture_cache__image.cpp.o)",
+      " .tbss._ZN4T24917discard_completedE"
+    ],
+    [
+      " .tbss._ZN4T24917discard_completedE",
+      "                0x0000000000000000       0x20 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__texture_cache__image.cpp.o)",
+      " .tbss._ZN4T2499evict_oldE"
+    ],
+    [
+      " .tbss._ZN4T2499evict_oldE",
+      "                0x0000000000000000       0x20 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__texture_cache__image.cpp.o)",
+      " .tbss._ZN4T2726activeE"
+    ],
+    [
+      " .tbss._ZN4T2726activeE",
+      "                0x0000000000000000        0x1 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__texture_cache__image.cpp.o)",
+      " .bss._ZN4T19815tracking_errorsE"
+    ],
+    [
+      " .tbss._ZN11Blackbox11611owner_tokenE",
+      "                0x0000000000000000        0x4 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(exit_hooks.cpp.o)",
+      " .bss._ZN11Blackbox11610dump_ownerE"
+    ],
+    [
+      " .tbss.rest.12  0x0000000000000000      0x100 /mnt/v/masseffect/me1-sw2/out/121-memory-recovery-prepared/driver/lib/libouncevk.a(vulkan.o)",
+      " .tbss.output.13",
+      "                0x0000000000000000     0x1000 /mnt/v/masseffect/me1-sw2/out/121-memory-recovery-prepared/driver/lib/libouncevk.a(vulkan.o)"
+    ],
+    [
+      " .tbss.output.13",
+      "                0x0000000000000000     0x1000 /mnt/v/masseffect/me1-sw2/out/121-memory-recovery-prepared/driver/lib/libouncevk.a(vulkan.o)",
+      " .data.rel.ro.vk_cmd_enqueue_unless_primary_device_entrypoints"
+    ],
+    [
+      " .tbss.__mi_thread_id_helper",
+      "                0x0000000000000000        0x8 /opt/devkitpro/libounce/lib/libounce.a(malloc.o)",
+      " .comment       0x0000000000000000       0x19 /opt/devkitpro/libounce/lib/libounce.a(malloc.o)"
+    ],
+    [
+      " .tbss.buf.0    0x0000000000000000       0x80 /opt/devkitpro/libounce/lib/libounce.a(resolver.o)",
+      " .tbss.buf.1    0x0000000000000000       0x80 /opt/devkitpro/libounce/lib/libounce.a(resolver.o)",
+      " .tbss.g_resolverDisableDnsCache"
+    ],
+    [
+      " .tbss.buf.1    0x0000000000000000       0x80 /opt/devkitpro/libounce/lib/libounce.a(resolver.o)",
+      " .tbss.g_resolverDisableDnsCache",
+      "                0x0000000000000000        0x1 /opt/devkitpro/libounce/lib/libounce.a(resolver.o)"
+    ],
+    [
+      " .tbss.g_resolverDisableDnsCache",
+      "                0x0000000000000000        0x1 /opt/devkitpro/libounce/lib/libounce.a(resolver.o)",
+      " .tbss.g_resolverDisableServiceDiscovery"
+    ],
+    [
+      " .tbss.g_resolverDisableServiceDiscovery",
+      "                0x0000000000000000        0x1 /opt/devkitpro/libounce/lib/libounce.a(resolver.o)",
+      " .tbss.g_resolverCancelHandle"
+    ],
+    [
+      " .tbss.g_resolverCancelHandle",
+      "                0x0000000000000000        0x4 /opt/devkitpro/libounce/lib/libounce.a(resolver.o)",
+      " .tbss.g_resolverResult"
+    ],
+    [
+      " .tbss.g_resolverResult",
+      "                0x0000000000000000        0x4 /opt/devkitpro/libounce/lib/libounce.a(resolver.o)",
+      " .tbss.h_errno  0x0000000000000000        0x4 /opt/devkitpro/libounce/lib/libounce.a(resolver.o)"
+    ],
+    [
+      " .tbss.h_errno  0x0000000000000000        0x4 /opt/devkitpro/libounce/lib/libounce.a(resolver.o)",
+      " .comment       0x0000000000000000       0x19 /opt/devkitpro/libounce/lib/libounce.a(resolver.o)",
+      " .text          0x0000000000000000        0x0 /opt/devkitpro/libounce/lib/libounce.a(pad.o)"
+    ],
+    [
+      " .tbss.buffer.3",
+      "                0x0000000000000000       0x10 /opt/devkitpro/libounce/lib/libounce.a(inet_addr.o)",
+      " .rodata.in6addr_loopback"
+    ],
+    [
+      " .tdata         0x000000000b4d1810      0x340 guest_context.o",
+      "                0x000000000b4d1810                lift_host_main_context_v2",
+      " .tdata         0x000000000b4d1b50        0xc lift_threads.o"
+    ],
+    [
+      " .tdata         0x000000000b4d1b50        0xc lift_threads.o",
+      "                0x000000000b4d1b54                lift_native_spin_left",
+      "                0x000000000b4d1b58                lift_quota_left"
+    ],
+    [
+      " .tdata._ZN4T6339collectorE",
+      "                0x000000000b4d1b60     0x19f8 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(backend.cpp.o)",
+      "                0x000000000b4d1b60                T633::collector"
+    ],
+    [
+      " .tdata._ZN4T2096policyE",
+      "                0x000000000b4d3558       0x18 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__buffer_cache__buffer_cache.cpp.o)",
+      "                0x000000000b4d3558                T209::policy"
+    ],
+    [
+      " .tdata._ZN4T27214caller_contextE",
+      "                0x000000000b4d3570        0x8 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_master_semaphore.cpp.o)",
+      "                0x000000000b4d3570                T272::caller_context"
+    ],
+    [
+      " .tdata._ZZN9VideoCore12DirtyScanner9ScanImageEmmmE8revision",
+      "                0x000000000b4d3578        0x8 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__texture_cache__texture_cache.cpp.o)",
+      "                0x000000000b4d3578                VideoCore::DirtyScanner::ScanImage(unsigned long, unsigned long, unsigned long)::revision"
+    ],
+    [
+      " .tdata.__mi_thread_locals",
+      "                0x000000000b4d3580        0x8 /opt/devkitpro/libounce/lib/libounce.a(malloc.o)",
+      " .tdata.__mi_theap_cached"
+    ],
+    [
+      " .tdata.__mi_theap_cached",
+      "                0x000000000b4d3588        0x8 /opt/devkitpro/libounce/lib/libounce.a(malloc.o)",
+      " .tdata.__mi_theap_default"
+    ],
+    [
+      " .tdata.__mi_theap_default",
+      "                0x000000000b4d3590        0x8 /opt/devkitpro/libounce/lib/libounce.a(malloc.o)",
+      "                0x000000000b4d3598                . = ALIGN (0x8)"
+    ],
+    [
+      " .tbss          0x000000000b4d35a0       0x10 /mnt/v/masseffect/me1-sw2/out/t1923-profiler133/libguest_profiler_switch.a(profiler.c.o)",
+      " .tbss          0x000000000b4d35b0       0x94 lift_sync.o",
+      "                0x000000000b4d35c0                lift_sync_stack"
+    ],
+    [
+      " .tbss          0x000000000b4d35b0       0x94 lift_sync.o",
+      "                0x000000000b4d35c0                lift_sync_stack",
+      "                0x000000000b4d3640                lift_sync_depth"
+    ],
+    [
+      " .tbss          0x000000000b4d3648        0x8 guest_context.o",
+      "                0x000000000b4d3648                lift_host_active_context_v2",
+      " .tbss          0x000000000b4d3650    0x25000 lift_dispatch.o"
+    ],
+    [
+      " .tbss          0x000000000b4d3650    0x25000 lift_dispatch.o",
+      " .tbss          0x000000000b4f8650      0x108 lift_threads.o",
+      "                0x000000000b4f8670                lift_preemptive_mode"
+    ],
+    [
+      " .tbss          0x000000000b4f8650      0x108 lift_threads.o",
+      "                0x000000000b4f8670                lift_preemptive_mode",
+      " .tbss          0x000000000b4f8758        0x4 lift_nro_io.o"
+    ],
+    [
+      " .tbss          0x000000000b4f8758        0x4 lift_nro_io.o",
+      " .tbss.owner.1  0x000000000b4f875c        0x4 lift_log_paths.o",
+      " .tbss          0x000000000b4f8760     0x2658 lift_audio_diag.o"
+    ],
+    [
+      " .tbss.owner.1  0x000000000b4f875c        0x4 lift_log_paths.o",
+      " .tbss          0x000000000b4f8760     0x2658 lift_audio_diag.o",
+      " .tbss          0x000000000b4fadb8       0x34 lift_terminal_record.o"
+    ],
+    [
+      " .tbss          0x000000000b4f8760     0x2658 lift_audio_diag.o",
+      " .tbss          0x000000000b4fadb8       0x34 lift_terminal_record.o",
+      " *fill*         0x000000000b4fadec        0x4 "
+    ],
+    [
+      " .tbss          0x000000000b4fadb8       0x34 lift_terminal_record.o",
+      " *fill*         0x000000000b4fadec        0x4 ",
+      " .tbss._ZGVZN7glslang12_GLOBAL__N_1L29GetDefaultThreadPoolAllocatorEvE16defaultAllocator"
+    ],
+    [
+      " .tbss._ZGVZN7glslang12_GLOBAL__N_1L29GetDefaultThreadPoolAllocatorEvE16defaultAllocator",
+      "                0x000000000b4fadf0        0x8 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(PoolAlloc.o)",
+      " .tbss._ZZN7glslang12_GLOBAL__N_1L29GetDefaultThreadPoolAllocatorEvE16defaultAllocator"
+    ],
+    [
+      " .tbss._ZZN7glslang12_GLOBAL__N_1L29GetDefaultThreadPoolAllocatorEvE16defaultAllocator",
+      "                0x000000000b4fadf8       0x60 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(PoolAlloc.o)",
+      " .tbss._ZN7glslang12_GLOBAL__N_1L19threadPoolAllocatorE"
+    ],
+    [
+      " .tbss._ZN7glslang12_GLOBAL__N_1L19threadPoolAllocatorE",
+      "                0x000000000b4fae58        0x8 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(PoolAlloc.o)",
+      " .tbss._ZGVN9VideoCore19t400_scanned_imagesE"
+    ],
+    [
+      " .tbss._ZGVN9VideoCore19t400_scanned_imagesE",
+      "                0x000000000b4fae60        0x8 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(backend.cpp.o)",
+      "                0x000000000b4fae60                guard variable for VideoCore::t400_scanned_images"
+    ],
+    [
+      " .tbss.__tls_guard",
+      "                0x000000000b4fae68        0x1 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(backend.cpp.o)",
+      " *fill*         0x000000000b4fae69        0x7 "
+    ],
+    [
+      " .tbss._ZN9VideoCore19t400_scanned_imagesE",
+      "                0x000000000b4fae70       0x38 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(backend.cpp.o)",
+      "                0x000000000b4fae70                VideoCore::t400_scanned_images"
+    ],
+    [
+      " .tbss._ZN4T6339truncatedE",
+      "                0x000000000b4faea8        0x4 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(backend.cpp.o)",
+      "                0x000000000b4faea8                T633::truncated"
+    ],
+    [
+      " .tbss._ZN4T63310batch_sizeE",
+      "                0x000000000b4faeb0        0x8 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(backend.cpp.o)",
+      "                0x000000000b4faeb0                T633::batch_size"
+    ],
+    [
+      " .tbss._ZN4T6335batchE",
+      "                0x000000000b4faeb8     0x8000 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(backend.cpp.o)",
+      "                0x000000000b4faeb8                T633::batch"
+    ],
+    [
+      " .tbss._ZN2T87Profile11finish_siteE",
+      "                0x000000000b502eb8        0x4 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(backend.cpp.o)",
+      "                0x000000000b502eb8                T8::Profile::finish_site"
+    ],
+    [
+      " .tbss._ZGVZN6spdlog7details2os9thread_idEvE3tid",
+      "                0x000000000b502ec0        0x8 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(externals__spdlog__src__details__os_unix.cpp.o)",
+      " .tbss._ZZN6spdlog7details2os9thread_idEvE3tid"
+    ],
+    [
+      " .tbss._ZZN6spdlog7details2os9thread_idEvE3tid",
+      "                0x000000000b502ec8        0x8 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(externals__spdlog__src__details__os_unix.cpp.o)",
+      " .tbss.__tls_guard"
+    ],
+    [
+      " .tbss.__tls_guard",
+      "                0x000000000b502ed0        0x1 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(recursive_lock.o)",
+      " *fill*         0x000000000b502ed1        0x7 "
+    ],
+    [
+      " .tbss._ZN6Common6Detail17g_recursive_locksE",
+      "                0x000000000b502ed8       0x38 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(recursive_lock.o)",
+      "                0x000000000b502ed8                Common::Detail::g_recursive_locks"
+    ],
+    [
+      " .tbss.__tls_guard",
+      "                0x000000000b502f10        0x1 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(platform.o)",
+      " *fill*         0x000000000b502f11        0x7 "
+    ],
+    [
+      " .tbss._ZN6Common14t8_thread_nameB5cxx11E",
+      "                0x000000000b502f18       0x20 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(platform.o)",
+      "                0x000000000b502f18                Common::t8_thread_name[abi:cxx11]"
+    ],
+    [
+      " .tbss._ZGVN4T24917discard_completedE",
+      "                0x000000000b502f38        0x8 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__buffer_cache__buffer_cache.cpp.o)",
+      "                0x000000000b502f38                guard variable for T249::discard_completed"
+    ],
+    [
+      " .tbss._ZGVN4T2499evict_oldE",
+      "                0x000000000b502f40        0x8 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__buffer_cache__buffer_cache.cpp.o)",
+      "                0x000000000b502f40                guard variable for T249::evict_old"
+    ],
+    [
+      " .tbss.__tls_guard",
+      "                0x000000000b502f48        0x1 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__buffer_cache__buffer_cache.cpp.o)",
+      " .tbss._ZN3T328in_drainE"
+    ],
+    [
+      " .tbss._ZN3T328in_drainE",
+      "                0x000000000b502f49        0x1 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__buffer_cache__buffer_cache.cpp.o)",
+      "                0x000000000b502f49                T32::in_drain"
+    ],
+    [
+      " .tbss._ZN4T2495youngE",
+      "                0x000000000b502f50        0x8 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__buffer_cache__buffer_cache.cpp.o)",
+      "                0x000000000b502f50                T249::young"
+    ],
+    [
+      " .tbss._ZN4T24910recoveringE",
+      "                0x000000000b502f58        0x1 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__buffer_cache__buffer_cache.cpp.o)",
+      "                0x000000000b502f58                T249::recovering"
+    ],
+    [
+      " .tbss._ZN4T24912submit_depthE",
+      "                0x000000000b502f5c        0x4 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__buffer_cache__buffer_cache.cpp.o)",
+      "                0x000000000b502f5c                T249::submit_depth"
+    ],
+    [
+      " .tbss._ZN4T24914callback_depthE",
+      "                0x000000000b502f60        0x4 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__buffer_cache__buffer_cache.cpp.o)",
+      "                0x000000000b502f60                T249::callback_depth"
+    ],
+    [
+      " .tbss._ZN4T24910bind_epochE",
+      "                0x000000000b502f68        0x8 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__buffer_cache__buffer_cache.cpp.o)",
+      "                0x000000000b502f68                T249::bind_epoch"
+    ],
+    [
+      " .tbss._ZN4T2495epochE",
+      "                0x000000000b502f70        0x8 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__buffer_cache__buffer_cache.cpp.o)",
+      "                0x000000000b502f70                T249::epoch"
+    ],
+    [
+      " .tbss._ZN4T24917discard_completedE",
+      "                0x000000000b502f78       0x20 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__buffer_cache__buffer_cache.cpp.o)",
+      "                0x000000000b502f78                T249::discard_completed"
+    ],
+    [
+      " .tbss._ZN4T2499evict_oldE",
+      "                0x000000000b502f98       0x20 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__buffer_cache__buffer_cache.cpp.o)",
+      "                0x000000000b502f98                T249::evict_old"
+    ],
+    [
+      " .tbss._ZN4T2098requiredE",
+      "                0x000000000b502fb8       0x10 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__buffer_cache__buffer_cache.cpp.o)",
+      "                0x000000000b502fb8                T209::required"
+    ],
+    [
+      " .tbss._ZN5T128511preparationE",
+      "                0x000000000b502fc8        0x8 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__buffer_cache__buffer_cache.cpp.o)",
+      "                0x000000000b502fc8                T1285::preparation"
+    ],
+    [
+      " .tbss._ZN12Candidate11511preparationE",
+      "                0x000000000b502fd0        0x8 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__buffer_cache__buffer_cache.cpp.o)",
+      "                0x000000000b502fd0                Candidate115::preparation"
+    ],
+    [
+      " .tbss._ZN9VideoCoreL14t249_schedulerE",
+      "                0x000000000b502fd8        0x8 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__buffer_cache__buffer.cpp.o)",
+      " .tbss._ZN12_GLOBAL__N_1L11t33_in_dumpE"
+    ],
+    [
+      " .tbss._ZN12_GLOBAL__N_1L11t33_in_dumpE",
+      "                0x000000000b502fe0        0x1 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__buffer_cache__buffer.cpp.o)",
+      " *fill*         0x000000000b502fe1        0x7 "
+    ],
+    [
+      " .tbss._ZN12_GLOBAL__N_1L12driver_callsE",
+      "                0x000000000b502fe8        0x8 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__buffer_cache__buffer.cpp.o)",
+      " .tbss._ZN12_GLOBAL__N_1L12request_sizeE"
+    ],
+    [
+      " .tbss._ZN12_GLOBAL__N_1L12request_sizeE",
+      "                0x000000000b502ff0        0x8 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__buffer_cache__buffer.cpp.o)",
+      " .tbss._ZN12_GLOBAL__N_1L7requestE"
+    ],
+    [
+      " .tbss._ZN12_GLOBAL__N_1L7requestE",
+      "                0x000000000b502ff8        0x8 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__buffer_cache__buffer.cpp.o)",
+      " .tbss._ZN4T8816activeE"
+    ],
+    [
+      " .tbss._ZN4T8816activeE",
+      "                0x000000000b503000        0x8 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__buffer_cache__buffer.cpp.o)",
+      "                0x000000000b503000                T881::active"
+    ],
+    [
+      " .tbss._ZN4T24912retiring_oldE",
+      "                0x000000000b503008        0x1 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__buffer_cache__buffer.cpp.o)",
+      "                0x000000000b503008                T249::retiring_old"
+    ],
+    [
+      " .tbss._ZN4T2726activeE",
+      "                0x000000000b503009        0x1 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__buffer_cache__buffer.cpp.o)",
+      "                0x000000000b503009                T272::active"
+    ],
+    [
+      " .tbss._ZN11Blackbox11611owner_tokenE",
+      "                0x000000000b50300c        0x4 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__buffer_cache__buffer.cpp.o)",
+      "                0x000000000b50300c                Blackbox116::owner_token"
+    ],
+    [
+      " .tbss._ZN3T639gate_tickE",
+      "                0x000000000b503010        0x8 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_master_semaphore.cpp.o)",
+      "                0x000000000b503010                T63::gate_tick"
+    ],
+    [
+      " .tbss._ZN3T639gate_waitE",
+      "                0x000000000b503018        0x1 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_master_semaphore.cpp.o)",
+      "                0x000000000b503018                T63::gate_wait"
+    ],
+    [
+      " .tbss._ZN11Blackbox1167scratchE",
+      "                0x000000000b503020     0x89c8 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_rasterizer.cpp.o)",
+      "                0x000000000b503020                Blackbox116::scratch"
+    ],
+    [
+      " .tbss._ZN4T19812pending_freeE",
+      "                0x000000000b50b9e8       0x18 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_instance.cpp.o)",
+      "                0x000000000b50b9e8                T198::pending_free"
+    ],
+    [
+      " .tbss._ZN4T7186activeE",
+      "                0x000000000b50ba00        0x8 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__texture_cache__texture_cache.cpp.o)",
+      "                0x000000000b50ba00                T718::active"
+    ],
+    [
+      " .tbss._ZN9VideoCoreL20allocation_schedulerE",
+      "                0x000000000b50ba08        0x8 /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__texture_cache__image.cpp.o)",
+      " .tbss.call_once_context"
+    ],
+    [
+      " .tbss.call_once_context",
+      "                0x000000000b50ba10       0x10 /mnt/v/masseffect/me1-sw2/out/121-memory-recovery-prepared/driver/lib/libouncevk.a(vulkan.o)",
+      " .tbss.__mi_slot_fast"
+    ],
+    [
+      " .tbss.__mi_slot_fast",
+      "                0x000000000b50ba20        0x8 /opt/devkitpro/libounce/lib/libounce.a(malloc.o)",
+      " .tbss.fsdev_last_result"
+    ],
+    [
+      " .tbss.fsdev_last_result",
+      "                0x000000000b50ba28        0x4 /opt/devkitpro/libounce/lib/libounce.a(fs_dev.o)",
+      " .tbss.g_fsPriority"
+    ],
+    [
+      " .tbss.g_fsPriority",
+      "                0x000000000b50ba2c        0x4 /opt/devkitpro/libounce/lib/libounce.a(fs.o)",
+      " .tbss.g_bsdErrno"
+    ],
+    [
+      " .tbss.g_bsdErrno",
+      "                0x000000000b50ba30        0x4 /opt/devkitpro/libounce/lib/libounce.a(bsd.o)",
+      "                0x000000000b50ba30                g_bsdErrno"
+    ],
+    [
+      " .tbss.g_bsdResult",
+      "                0x000000000b50ba34        0x4 /opt/devkitpro/libounce/lib/libounce.a(bsd.o)",
+      "                0x000000000b50ba34                g_bsdResult"
+    ],
+    [
+      " .tbss.__nx_dev_path_buf",
+      "                0x000000000b50ba38      0x401 /opt/devkitpro/libounce/lib/libounce.a(path_buf.o)",
+      "                0x000000000b50ba38                __nx_dev_path_buf"
+    ]
+  ],
+  "missing_direct_map_labels": [
+    "_GLOBAL__sub_I_t488_present_requires_finish",
+    "_GLOBAL__sub_I_ansicolor_sink.cpp",
+    "_GLOBAL__sub_I__ZN6spdlog14level_from_strERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+    "_GLOBAL__sub_I__ZN6spdlog17pattern_formatterC2ENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS_17pattern_time_typeES6_St13unordered_mapIcSt10unique_ptrINS_21custom_flag_formatterESt14default_deleteISA_EESt4hashIcESt8equal_toIcESaISt4pairIKcSD_EEE",
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV11EmitContextC2ERKNS_7ProfileERKNS_11RuntimeInfoERNS_4InfoERNS0_8BindingsE",
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV15EmitGetUserDataERNS1_11EmitContextENS_2IR9ScalarRegE",
+    "_GLOBAL__sub_I__ZN6Shader12Optimization27FlattenExtendedUserdataPassERNS_2IR7ProgramE",
+    "_GLOBAL__sub_I__ZN6Shader3Gcn8BuildASLERN6Common10ObjectPoolINS_2IR4InstEEERNS2_INS3_5BlockEEERNS0_3CFGERNS_4InfoERKNS_11RuntimeInfoERKNS_7ProfileE",
+    "_GLOBAL__sub_I__ZN9VideoCore11BufferCacheC2ERKN6Vulkan8InstanceERNS1_9SchedulerEPN6AmdGpu9LiverpoolERNS_12TextureCacheERNS_11PageManagerE",
+    "_GLOBAL__sub_I_t419_eop_finishes",
+    "_GLOBAL__sub_I__ZN19VmaBufferImageUsage7UNKNOWNE",
+    "_GLOBAL__sub_I_nvkcl.cpp",
+    "_GLOBAL__sub_I_eh_alloc.cc",
+    "_GLOBAL__sub_I_wlocale_inst.cc",
+    "_GLOBAL__sub_I__ZN3PSF4OpenERKSt6vectorIhSaIhEE",
+    "_GLOBAL__sub_I_doc.cpp",
+    "_GLOBAL__sub_I_Scan.cpp",
+    "_GLOBAL__sub_I_base_sink.cpp",
+    "_GLOBAL__sub_I_rotating_file_sink.cpp",
+    "_GLOBAL__sub_I__ZN6spdlog5sinks10async_sinkC2ENS1_6configE",
+    "_GLOBAL__sub_I_stdout_sinks.cpp",
+    "_GLOBAL__sub_I_basic_file_sink.cpp",
+    "_GLOBAL__sub_I__ZN6spdlog7details2os6removeERKNSt10filesystem7__cxx114pathE",
+    "_GLOBAL__sub_I__ZN6spdlog7details7log_msgC2ENSt6chrono10time_pointINS2_3_V212system_clockENS2_8durationIlSt5ratioILl1ELl1000000000EEEEEERKNS_10source_locESt17basic_string_viewIcSt11char_traitsIcEENS_5levelESH_",
+    "_GLOBAL__sub_I__ZN6spdlog7details10err_helperC2ERKS1_",
+    "_GLOBAL__sub_I__ZN6spdlog7details2os3nowEv",
+    "_GLOBAL__sub_I__ZN6spdlog7details13async_log_msgC2ENS1_4typeE",
+    "_GLOBAL__sub_I__ZN6spdlog7details11file_helperC2ENS_19file_event_handlersE",
+    "_GLOBAL__sub_I__ZN6spdlog6loggerC2ERKS0_",
+    "_GLOBAL__sub_I__ZN6spdlog13global_loggerEv",
+    "_GLOBAL__sub_I__ZN6Common6Detail17g_recursive_locksE",
+    "_GLOBAL__sub_I__ZN6Common2FS6IOFileC2Ev",
+    "_GLOBAL__sub_I_XXH_versionNumber",
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV10EmitIAdd32ERNS1_11EmitContextEPNS_2IR4InstEN5Sirit2IdES8_",
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV12EmitPrologueERNS1_11EmitContextE",
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV12EmitSelectU1ERNS1_11EmitContextEN5Sirit2IdES5_S5_",
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV17EmitBitCastU16F16ERNS1_11EmitContextEN5Sirit2IdE",
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV17EmitLoadSharedU16ERNS1_11EmitContextEN5Sirit2IdE",
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV11EmitBarrierERNS1_11EmitContextE",
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV8DecorateERNS1_11EmitContextEPNS_2IR4InstEN5Sirit2IdE",
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV22EmitAuxilaryTessShaderENS1_13AuxShaderTypeERKNS_19FragmentRuntimeInfoE",
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV13EmitLogicalOrERNS1_11EmitContextEN5Sirit2IdES5_",
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV9EmitSPIRVERKNS_7ProfileERKNS_11RuntimeInfoERKNS_2IR7ProgramERNS0_8BindingsE",
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV17EmitConvertS16F32ERNS1_11EmitContextEN5Sirit2IdE",
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV11EmitUndefU1ERNS1_11EmitContextE",
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV22EmitSharedAtomicIAdd32ERNS1_11EmitContextEN5Sirit2IdES5_",
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV18EmitImageSampleRawERNS1_11EmitContextEPNS_2IR4InstEjN5Sirit2IdES8_S8_S8_",
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV27EmitCompositeConstructU32x2ERNS1_11EmitContextEPNS_2IR4InstEN5Sirit2IdES8_",
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV13SubgroupScopeERNS1_11EmitContextE",
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV25EmitDiscardFragmentShaderESt5arrayIS2_INS_6OutputELm4EELm3EE",
+    "_GLOBAL__sub_I__ZN6Shader12Optimization26CalculateSharedMemoryTypesERNS_2IR7ProgramE",
+    "_GLOBAL__sub_I__ZN6Shader12Optimization19TryDisableAnisoLod0EPKNS_2IR4InstE",
+    "_GLOBAL__sub_I__ZN6Shader28InjectClipDistanceAttributesERNS_2IR7ProgramERNS_11RuntimeInfoE",
+    "_GLOBAL__sub_I__ZN6Shader12Optimization22LowerBufferFormatToRawERNS_2IR7ProgramE",
+    "_GLOBAL__sub_I__ZN6Shader12Optimization23ReadLaneEliminationPassERNS_2IR7ProgramE",
+    "_GLOBAL__sub_I__ZN6Shader12Optimization19IdentityRemovalPassERSt6vectorIPNS_2IR5BlockESaIS4_EE",
+    "_GLOBAL__sub_I__ZN6Shader12Optimization14F32ToPackedF64ERNS_2IR9IREmitterERKNS1_5ValueE",
+    "_GLOBAL__sub_I__ZN6Shader12Optimization19LowerUserClipPlanesERNS_2IR7ProgramERKNS_11RuntimeInfoE",
+    "_GLOBAL__sub_I__ZN6Shader12Optimization21RingAccessEliminationERKNS_2IR7ProgramERKNS_11RuntimeInfoE",
+    "_GLOBAL__sub_I__ZN6Shader12Optimization23SharedMemoryBarrierPassERNS_2IR7ProgramERKNS_11RuntimeInfoERKNS_7ProfileE",
+    "_GLOBAL__sub_I__ZN6Shader12Optimization5VisitERNS_4InfoERKNS_2IR4InstE",
+    "_GLOBAL__sub_I__ZN6Shader12Optimization19HullShaderTransformERNS_2IR7ProgramERKNS_11RuntimeInfoE",
+    "_GLOBAL__sub_I__ZN6Shader12Optimization24FoldCompositeExtractImplENS_2IR5ValueENS1_6OpcodeES3_j",
+    "_GLOBAL__sub_I__ZN6Shader12Optimization33CalculateSpecialSharedAtomicTypesERNS_2IR7ProgramE",
+    "_GLOBAL__sub_I__ZN6Shader12Optimization23DeadCodeEliminationPassERNS_2IR7ProgramE",
+    "_GLOBAL__sub_I__ZN6Shader12Optimization14SsaRewritePassERNS_2IR7ProgramE",
+    "_GLOBAL__sub_I__ZN6Shader3Gcn10Translator23EmitVectorInterpolationERKNS0_7GcnInstE",
+    "_GLOBAL__sub_I_t462_abi_export",
+    "_GLOBAL__sub_I__ZN6Shader3Gcn10Translator13EmitScalarAluERKNS0_7GcnInstE",
+    "_GLOBAL__sub_I__ZN6Shader3Gcn10Translator15EmitFlowControlERKNS0_7GcnInstE",
+    "_GLOBAL__sub_I__ZN6Shader3Gcn10TranslatorC2ERNS_4InfoERKNS_11RuntimeInfoERKNS_7ProfileE",
+    "_GLOBAL__sub_I__ZN6Shader3Gcn10Translator16EmitVectorMemoryERKNS0_7GcnInstE",
+    "_GLOBAL__sub_I__ZN6Shader3Gcn10Translator16EmitScalarMemoryERKNS0_7GcnInstE",
+    "_GLOBAL__sub_I__ZN6Shader3Gcn10Translator13EmitVectorAluERKNS0_7GcnInstE",
+    "_GLOBAL__sub_I__ZN6Shader3Gcn10Translator13EmitDataShareERKNS0_7GcnInstE",
+    "_GLOBAL__sub_I__ZN6Shader2IR4InstC2ENS0_6OpcodeEj",
+    "_GLOBAL__sub_I__ZN6Shader2IR9PostOrderERKNS0_18AbstractSyntaxNodeE",
+    "_GLOBAL__sub_I__ZN6Shader2IR6NameOfB5cxx11ENS0_4TypeE",
+    "_GLOBAL__sub_I__ZN6Shader2IR11DumpProgramERKNS0_7ProgramERKNS_4InfoERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE",
+    "_GLOBAL__sub_I__ZNK6Shader2IR9IREmitter4Imm1Eb",
+    "_GLOBAL__sub_I__ZN6Shader2IR6NameOfB5cxx11ENS0_5PatchE",
+    "_GLOBAL__sub_I__ZN6Shader2IR11DumpASLNodeB5cxx11ERKNS0_18AbstractSyntaxNodeERKSt3mapIPKNS0_5BlockEmSt4lessIS7_ESaISt4pairIKS7_mEEERKS4_IPKNS0_4InstEmS8_ISJ_ESaISA_IKSJ_mEEE",
+    "_GLOBAL__sub_I__ZN6Shader2IR5BlockC2ERN6Common10ObjectPoolINS0_4InstEEE",
+    "_GLOBAL__sub_I__ZN6Shader2IR5ValueC2EPNS0_4InstE",
+    "_GLOBAL__sub_I__ZN6Shader2IR6NameOfENS0_6OpcodeE",
+    "_GLOBAL__sub_I__ZN6Shader2IR6NameOfB5cxx11ENS0_9AttributeE",
+    "_GLOBAL__sub_I__ZN6Shader3Gcn17InstructionFormatENS0_12InstEncodingEj",
+    "_GLOBAL__sub_I__ZN6Shader15ParseCopyShaderESt4spanIKjLm18446744073709551615EE",
+    "_GLOBAL__sub_I__ZNK6Shader3Gcn7GcnInst12BranchTargetEj",
+    "_GLOBAL__sub_I__ZN6Shader3Gcn18GetFetchShaderCodeERKNS_4InfoEj",
+    "_GLOBAL__sub_I__ZN6Shader3Gcn3CFGC2ERN6Common10ObjectPoolINS0_5BlockEEESt4spanIKNS0_7GcnInstELm18446744073709551615EE",
+    "_GLOBAL__sub_I__ZN6Shader3Gcn22GetInstructionEncodingEj",
+    "_GLOBAL__sub_I__ZN6Shader14GenerateBlocksERKSt6vectorINS_2IR18AbstractSyntaxNodeESaIS2_EE",
+    "_GLOBAL__sub_I__ZN9VideoCore12FaultManagerC2ERKN6Vulkan8InstanceERNS1_9SchedulerERNS_11BufferCacheEjm",
+    "_GLOBAL__sub_I_t196_init",
+    "_GLOBAL__sub_I__ZN6AmdGpu4Regs11SetDefaultsEv",
+    "_GLOBAL__sub_I__ZN6AmdGpu6NameOfENS_8TileModeE",
+    "_GLOBAL__sub_I__ZN6AmdGpu6NameOfENS_10DataFormatE",
+    "_GLOBAL__sub_I__ZN6Vulkan15ComputePipelineC2ERKNS_8InstanceERNS_9SchedulerERNS_14DescriptorHeapERKN6Shader7ProfileEN2vk13PipelineCacheENS_18ComputePipelineKeyERKNS8_4InfoENSC_12ShaderModuleERNS0_20SerializationSupportEb",
+    "_GLOBAL__sub_I__ZN6Vulkan13CreateSurfaceEN2vk8InstanceERKN8Frontend9WindowSDLE",
+    "_GLOBAL__sub_I__ZN6Vulkan9SwapchainC2ERKNS_8InstanceERKN8Frontend9WindowSDLE",
+    "_GLOBAL__sub_I__ZN6Vulkan7CompileESt17basic_string_viewIcSt11char_traitsIcEEN2vk19ShaderStageFlagBitsENS4_6DeviceESt6vectorINSt7__cxx1112basic_stringIcS2_SaIcEEESaISB_EE",
+    "_GLOBAL__sub_I__ZN6Vulkan15MasterSemaphoreC2ERKNS_8InstanceE",
+    "_GLOBAL__sub_I__ZN4T48711BeginRenderERN6Vulkan9SchedulerE",
+    "_GLOBAL__sub_I__ZN6Vulkan13LiverpoolToVK9StencilOpEN6AmdGpu11StencilFuncE",
+    "_GLOBAL__sub_I__ZN6Vulkan16GraphicsPipelineC2ERKNS_8InstanceERNS_9SchedulerERNS_14DescriptorHeapERKN6Shader7ProfileERKNS_19GraphicsPipelineKeyEN2vk13PipelineCacheESt4spanIPKNS8_4InfoELm6EESH_IKNS8_11RuntimeInfoELm6EESt8optionalIKNS8_3Gcn15FetchShaderDataEESH_IKNSF_12ShaderModuleELm18446744073709551615EERNS0_20SerializationSupportEb",
+    "_GLOBAL__sub_I__ZN6Vulkan12ResourcePoolC2EPNS_15MasterSemaphoreEm",
+    "_GLOBAL__sub_I__ZN6Vulkan10RasterizerC2ERKNS_8InstanceERNS_9SchedulerEPN6AmdGpu9LiverpoolE",
+    "_GLOBAL__sub_I__ZN6Vulkan8InstanceC2Ebb",
+    "_GLOBAL__sub_I__ZN6Vulkan20RegisterPipelineDataERKNS_18ComputePipelineKeyERNS_15ComputePipeline20SerializationSupportE",
+    "_GLOBAL__sub_I__ZN6Vulkan16ExecuteShaderHLEERKN6Shader4InfoERKN6AmdGpu4RegsERKNS4_14ComputeProgramERNS_10RasterizerE",
+    "_GLOBAL__sub_I__ZN6Vulkan8PipelineC2ERKNS_8InstanceERNS_9SchedulerERNS_14DescriptorHeapERKN6Shader7ProfileEN2vk13PipelineCacheEb",
+    "_GLOBAL__sub_I__ZN6Vulkan13PipelineCache16BuildRuntimeInfoEN6Shader5StageENS1_12LogicalStageE",
+    "_GLOBAL__sub_I__ZN9VideoCore11TileManagerC2ERKN6Vulkan8InstanceERNS1_9SchedulerERNS_12StreamBufferE",
+    "_GLOBAL__sub_I_t450_gpu_dirty_marks",
+    "_GLOBAL__sub_I__ZN9VideoCore10BlitHelperC2ERKN6Vulkan8InstanceERNS1_9SchedulerE",
+    "_GLOBAL__sub_I__ZN9VideoCore20ConvertImageViewTypeEN6AmdGpu9ImageTypeE",
+    "_GLOBAL__sub_I__ZN9VideoCore9ImageInfoC2ERKN9Libraries8VideoOut20BufferAttributeGroupEm",
+    "_GLOBAL__sub_I__ZN9VideoCore24IsVulkanFormatCompatibleEN2vk6FormatES1_",
+    "_GLOBAL__sub_I__ZN9VideoCore7SamplerC2ERKN6Vulkan8InstanceERKN6AmdGpu7SamplerENS5_17BorderColorBufferE",
+    "_GLOBAL__sub_I__ZN9VideoCore5Image16global_image_uidE",
+    "_GLOBAL__sub_I__ZN7Storage9ProcessIOERKSt10stop_token",
+    "_GLOBAL__sub_I_lift_abnormal_exit_capture",
+    "_GLOBAL__sub_I_eh_globals.cc",
+    "_GLOBAL__sub_I_mutex.cc",
+    "_GLOBAL__sub_I_GlslangToSpv.cpp",
+    "_GLOBAL__sub_I_Initialize.cpp",
+    "_GLOBAL__sub_I_cxx11_locale_inst.cc",
+    "_GLOBAL__sub_I_cxx11_wlocale_inst.cc",
+    "_GLOBAL__sub_I_locale_inst.cc"
+  ],
+  "symbol_table": {
+    "__wrap_nvIoctl": [
+      18,
+      0,
+      1,
+      172873376,
+      172
+    ],
+    "__wrap_nvIoctl2": [
+      18,
+      0,
+      1,
+      172873568,
+      180
+    ],
+    "__wrap_pthread_create": [
+      18,
+      0,
+      1,
+      172922624,
+      312
+    ],
+    "threadCreate": [
+      18,
+      0,
+      1,
+      181070720,
+      924
+    ],
+    "threadStart": [
+      18,
+      0,
+      1,
+      181072032,
+      8
+    ],
+    "lift_heap_dispatch": [
+      18,
+      0,
+      1,
+      172875808,
+      1736
+    ],
+    "_GLOBAL__sub_I_t488_present_requires_finish": [
+      2,
+      0,
+      1,
+      670304,
+      212
+    ],
+    "_GLOBAL__sub_I_ansicolor_sink.cpp": [
+      2,
+      0,
+      1,
+      670592,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6spdlog14level_from_strERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE": [
+      2,
+      0,
+      1,
+      670944,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6spdlog17pattern_formatterC2ENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS_17pattern_time_typeES6_St13unordered_mapIcSt10unique_ptrINS_21custom_flag_formatterESt14default_deleteISA_EESt4hashIcESt8equal_toIcESaISt4pairIKcSD_EEE": [
+      2,
+      0,
+      1,
+      670976,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV11EmitContextC2ERKNS_7ProfileERKNS_11RuntimeInfoERNS_4InfoERNS0_8BindingsE": [
+      2,
+      0,
+      1,
+      671712,
+      120
+    ],
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV15EmitGetUserDataERNS1_11EmitContextENS_2IR9ScalarRegE": [
+      2,
+      0,
+      1,
+      671936,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6Shader12Optimization27FlattenExtendedUserdataPassERNS_2IR7ProgramE": [
+      2,
+      0,
+      1,
+      672320,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6Shader3Gcn8BuildASLERN6Common10ObjectPoolINS_2IR4InstEEERNS2_INS3_5BlockEEERNS0_3CFGERNS_4InfoERKNS_11RuntimeInfoERKNS_7ProfileE": [
+      2,
+      0,
+      1,
+      673632,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN9VideoCore11BufferCacheC2ERKN6Vulkan8InstanceERNS1_9SchedulerEPN6AmdGpu9LiverpoolERNS_12TextureCacheERNS_11PageManagerE": [
+      2,
+      0,
+      1,
+      673792,
+      440
+    ],
+    "_GLOBAL__sub_I_t419_eop_finishes": [
+      2,
+      0,
+      1,
+      674560,
+      212
+    ],
+    "_GLOBAL__sub_I__ZN19VmaBufferImageUsage7UNKNOWNE": [
+      2,
+      0,
+      1,
+      675264,
+      12
+    ],
+    "_GLOBAL__sub_I_nvkcl.cpp": [
+      2,
+      0,
+      1,
+      677952,
+      36
+    ],
+    "_GLOBAL__sub_I_eh_alloc.cc": [
+      2,
+      0,
+      1,
+      678016,
+      496
+    ],
+    "_GLOBAL__sub_I_wlocale_inst.cc": [
+      2,
+      0,
+      1,
+      679264,
+      244
+    ],
+    "_GLOBAL__sub_I__ZN3PSF4OpenERKSt6vectorIhSaIhEE": [
+      2,
+      0,
+      1,
+      666800,
+      4
+    ],
+    "_GLOBAL__sub_I_doc.cpp": [
+      2,
+      0,
+      1,
+      666816,
+      436
+    ],
+    "_GLOBAL__sub_I_Scan.cpp": [
+      2,
+      0,
+      1,
+      667296,
+      1616
+    ],
+    "_GLOBAL__sub_I_base_sink.cpp": [
+      2,
+      0,
+      1,
+      670528,
+      20
+    ],
+    "_GLOBAL__sub_I_rotating_file_sink.cpp": [
+      2,
+      0,
+      1,
+      670560,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6spdlog5sinks10async_sinkC2ENS1_6configE": [
+      2,
+      0,
+      1,
+      670624,
+      20
+    ],
+    "_GLOBAL__sub_I_stdout_sinks.cpp": [
+      2,
+      0,
+      1,
+      670656,
+      20
+    ],
+    "_GLOBAL__sub_I_basic_file_sink.cpp": [
+      2,
+      0,
+      1,
+      670688,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6spdlog7details2os6removeERKNSt10filesystem7__cxx114pathE": [
+      2,
+      0,
+      1,
+      670720,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6spdlog7details7log_msgC2ENSt6chrono10time_pointINS2_3_V212system_clockENS2_8durationIlSt5ratioILl1ELl1000000000EEEEEERKNS_10source_locESt17basic_string_viewIcSt11char_traitsIcEENS_5levelESH_": [
+      2,
+      0,
+      1,
+      670752,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6spdlog7details10err_helperC2ERKS1_": [
+      2,
+      0,
+      1,
+      670784,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6spdlog7details2os3nowEv": [
+      2,
+      0,
+      1,
+      670816,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6spdlog7details13async_log_msgC2ENS1_4typeE": [
+      2,
+      0,
+      1,
+      670848,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6spdlog7details11file_helperC2ENS_19file_event_handlersE": [
+      2,
+      0,
+      1,
+      670880,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6spdlog6loggerC2ERKS0_": [
+      2,
+      0,
+      1,
+      670912,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6spdlog13global_loggerEv": [
+      2,
+      0,
+      1,
+      671008,
+      412
+    ],
+    "_GLOBAL__sub_I__ZN6Common6Detail17g_recursive_locksE": [
+      2,
+      0,
+      1,
+      671424,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6Common2FS6IOFileC2Ev": [
+      2,
+      0,
+      1,
+      671456,
+      20
+    ],
+    "_GLOBAL__sub_I_XXH_versionNumber": [
+      2,
+      0,
+      1,
+      671488,
+      60
+    ],
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV10EmitIAdd32ERNS1_11EmitContextEPNS_2IR4InstEN5Sirit2IdES8_": [
+      2,
+      0,
+      1,
+      671552,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV12EmitPrologueERNS1_11EmitContextE": [
+      2,
+      0,
+      1,
+      671584,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV12EmitSelectU1ERNS1_11EmitContextEN5Sirit2IdES5_S5_": [
+      2,
+      0,
+      1,
+      671616,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV17EmitBitCastU16F16ERNS1_11EmitContextEN5Sirit2IdE": [
+      2,
+      0,
+      1,
+      671648,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV17EmitLoadSharedU16ERNS1_11EmitContextEN5Sirit2IdE": [
+      2,
+      0,
+      1,
+      671680,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV11EmitBarrierERNS1_11EmitContextE": [
+      2,
+      0,
+      1,
+      671840,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV8DecorateERNS1_11EmitContextEPNS_2IR4InstEN5Sirit2IdE": [
+      2,
+      0,
+      1,
+      671872,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV22EmitAuxilaryTessShaderENS1_13AuxShaderTypeERKNS_19FragmentRuntimeInfoE": [
+      2,
+      0,
+      1,
+      671904,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV13EmitLogicalOrERNS1_11EmitContextEN5Sirit2IdES5_": [
+      2,
+      0,
+      1,
+      671968,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV9EmitSPIRVERKNS_7ProfileERKNS_11RuntimeInfoERKNS_2IR7ProgramERNS0_8BindingsE": [
+      2,
+      0,
+      1,
+      672000,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV17EmitConvertS16F32ERNS1_11EmitContextEN5Sirit2IdE": [
+      2,
+      0,
+      1,
+      672032,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV11EmitUndefU1ERNS1_11EmitContextE": [
+      2,
+      0,
+      1,
+      672064,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV22EmitSharedAtomicIAdd32ERNS1_11EmitContextEN5Sirit2IdES5_": [
+      2,
+      0,
+      1,
+      672096,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV18EmitImageSampleRawERNS1_11EmitContextEPNS_2IR4InstEjN5Sirit2IdES8_S8_S8_": [
+      2,
+      0,
+      1,
+      672128,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV27EmitCompositeConstructU32x2ERNS1_11EmitContextEPNS_2IR4InstEN5Sirit2IdES8_": [
+      2,
+      0,
+      1,
+      672160,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV13SubgroupScopeERNS1_11EmitContextE": [
+      2,
+      0,
+      1,
+      672192,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV25EmitDiscardFragmentShaderESt5arrayIS2_INS_6OutputELm4EELm3EE": [
+      2,
+      0,
+      1,
+      672224,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6Shader12Optimization26CalculateSharedMemoryTypesERNS_2IR7ProgramE": [
+      2,
+      0,
+      1,
+      672256,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6Shader12Optimization19TryDisableAnisoLod0EPKNS_2IR4InstE": [
+      2,
+      0,
+      1,
+      672288,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6Shader28InjectClipDistanceAttributesERNS_2IR7ProgramERNS_11RuntimeInfoE": [
+      2,
+      0,
+      1,
+      672352,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6Shader12Optimization22LowerBufferFormatToRawERNS_2IR7ProgramE": [
+      2,
+      0,
+      1,
+      672384,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6Shader12Optimization23ReadLaneEliminationPassERNS_2IR7ProgramE": [
+      2,
+      0,
+      1,
+      672416,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6Shader12Optimization19IdentityRemovalPassERSt6vectorIPNS_2IR5BlockESaIS4_EE": [
+      2,
+      0,
+      1,
+      672448,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6Shader12Optimization14F32ToPackedF64ERNS_2IR9IREmitterERKNS1_5ValueE": [
+      2,
+      0,
+      1,
+      672480,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6Shader12Optimization19LowerUserClipPlanesERNS_2IR7ProgramERKNS_11RuntimeInfoE": [
+      2,
+      0,
+      1,
+      672512,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6Shader12Optimization21RingAccessEliminationERKNS_2IR7ProgramERKNS_11RuntimeInfoE": [
+      2,
+      0,
+      1,
+      672544,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6Shader12Optimization23SharedMemoryBarrierPassERNS_2IR7ProgramERKNS_11RuntimeInfoERKNS_7ProfileE": [
+      2,
+      0,
+      1,
+      672576,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6Shader12Optimization5VisitERNS_4InfoERKNS_2IR4InstE": [
+      2,
+      0,
+      1,
+      672608,
+      120
+    ],
+    "_GLOBAL__sub_I__ZN6Shader12Optimization19HullShaderTransformERNS_2IR7ProgramERKNS_11RuntimeInfoE": [
+      2,
+      0,
+      1,
+      672736,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6Shader12Optimization24FoldCompositeExtractImplENS_2IR5ValueENS1_6OpcodeES3_j": [
+      2,
+      0,
+      1,
+      672768,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6Shader12Optimization33CalculateSpecialSharedAtomicTypesERNS_2IR7ProgramE": [
+      2,
+      0,
+      1,
+      672800,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6Shader12Optimization23DeadCodeEliminationPassERNS_2IR7ProgramE": [
+      2,
+      0,
+      1,
+      672832,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6Shader12Optimization14SsaRewritePassERNS_2IR7ProgramE": [
+      2,
+      0,
+      1,
+      672864,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6Shader3Gcn10Translator23EmitVectorInterpolationERKNS0_7GcnInstE": [
+      2,
+      0,
+      1,
+      672896,
+      20
+    ],
+    "_GLOBAL__sub_I_t462_abi_export": [
+      2,
+      0,
+      1,
+      672928,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6Shader3Gcn10Translator13EmitScalarAluERKNS0_7GcnInstE": [
+      2,
+      0,
+      1,
+      672960,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6Shader3Gcn10Translator15EmitFlowControlERKNS0_7GcnInstE": [
+      2,
+      0,
+      1,
+      672992,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6Shader3Gcn10TranslatorC2ERNS_4InfoERKNS_11RuntimeInfoERKNS_7ProfileE": [
+      2,
+      0,
+      1,
+      673024,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6Shader3Gcn10Translator16EmitVectorMemoryERKNS0_7GcnInstE": [
+      2,
+      0,
+      1,
+      673056,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6Shader3Gcn10Translator16EmitScalarMemoryERKNS0_7GcnInstE": [
+      2,
+      0,
+      1,
+      673088,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6Shader3Gcn10Translator13EmitVectorAluERKNS0_7GcnInstE": [
+      2,
+      0,
+      1,
+      673120,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6Shader3Gcn10Translator13EmitDataShareERKNS0_7GcnInstE": [
+      2,
+      0,
+      1,
+      673152,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6Shader2IR4InstC2ENS0_6OpcodeEj": [
+      2,
+      0,
+      1,
+      673184,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6Shader2IR9PostOrderERKNS0_18AbstractSyntaxNodeE": [
+      2,
+      0,
+      1,
+      673216,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6Shader2IR6NameOfB5cxx11ENS0_4TypeE": [
+      2,
+      0,
+      1,
+      673248,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6Shader2IR11DumpProgramERKNS0_7ProgramERKNS_4InfoERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE": [
+      2,
+      0,
+      1,
+      673280,
+      20
+    ],
+    "_GLOBAL__sub_I__ZNK6Shader2IR9IREmitter4Imm1Eb": [
+      2,
+      0,
+      1,
+      673312,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6Shader2IR6NameOfB5cxx11ENS0_5PatchE": [
+      2,
+      0,
+      1,
+      673344,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6Shader2IR11DumpASLNodeB5cxx11ERKNS0_18AbstractSyntaxNodeERKSt3mapIPKNS0_5BlockEmSt4lessIS7_ESaISt4pairIKS7_mEEERKS4_IPKNS0_4InstEmS8_ISJ_ESaISA_IKSJ_mEEE": [
+      2,
+      0,
+      1,
+      673376,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6Shader2IR5BlockC2ERN6Common10ObjectPoolINS0_4InstEEE": [
+      2,
+      0,
+      1,
+      673408,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6Shader2IR5ValueC2EPNS0_4InstE": [
+      2,
+      0,
+      1,
+      673440,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6Shader2IR6NameOfENS0_6OpcodeE": [
+      2,
+      0,
+      1,
+      673472,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6Shader2IR6NameOfB5cxx11ENS0_9AttributeE": [
+      2,
+      0,
+      1,
+      673504,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6Shader3Gcn17InstructionFormatENS0_12InstEncodingEj": [
+      2,
+      0,
+      1,
+      673536,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6Shader15ParseCopyShaderESt4spanIKjLm18446744073709551615EE": [
+      2,
+      0,
+      1,
+      673568,
+      20
+    ],
+    "_GLOBAL__sub_I__ZNK6Shader3Gcn7GcnInst12BranchTargetEj": [
+      2,
+      0,
+      1,
+      673600,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6Shader3Gcn18GetFetchShaderCodeERKNS_4InfoEj": [
+      2,
+      0,
+      1,
+      673664,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6Shader3Gcn3CFGC2ERN6Common10ObjectPoolINS0_5BlockEEESt4spanIKNS0_7GcnInstELm18446744073709551615EE": [
+      2,
+      0,
+      1,
+      673696,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6Shader3Gcn22GetInstructionEncodingEj": [
+      2,
+      0,
+      1,
+      673728,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6Shader14GenerateBlocksERKSt6vectorINS_2IR18AbstractSyntaxNodeESaIS2_EE": [
+      2,
+      0,
+      1,
+      673760,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN9VideoCore12FaultManagerC2ERKN6Vulkan8InstanceERNS1_9SchedulerERNS_11BufferCacheEjm": [
+      2,
+      0,
+      1,
+      674240,
+      152
+    ],
+    "_GLOBAL__sub_I_t196_init": [
+      2,
+      0,
+      1,
+      674400,
+      112
+    ],
+    "_GLOBAL__sub_I__ZN6AmdGpu4Regs11SetDefaultsEv": [
+      2,
+      0,
+      1,
+      674528,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6AmdGpu6NameOfENS_8TileModeE": [
+      2,
+      0,
+      1,
+      674784,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6AmdGpu6NameOfENS_10DataFormatE": [
+      2,
+      0,
+      1,
+      674816,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6Vulkan15ComputePipelineC2ERKNS_8InstanceERNS_9SchedulerERNS_14DescriptorHeapERKN6Shader7ProfileEN2vk13PipelineCacheENS_18ComputePipelineKeyERKNS8_4InfoENSC_12ShaderModuleERNS0_20SerializationSupportEb": [
+      2,
+      0,
+      1,
+      674848,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6Vulkan13CreateSurfaceEN2vk8InstanceERKN8Frontend9WindowSDLE": [
+      2,
+      0,
+      1,
+      674880,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6Vulkan9SwapchainC2ERKNS_8InstanceERKN8Frontend9WindowSDLE": [
+      2,
+      0,
+      1,
+      674912,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6Vulkan7CompileESt17basic_string_viewIcSt11char_traitsIcEEN2vk19ShaderStageFlagBitsENS4_6DeviceESt6vectorINSt7__cxx1112basic_stringIcS2_SaIcEEESaISB_EE": [
+      2,
+      0,
+      1,
+      674944,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6Vulkan15MasterSemaphoreC2ERKNS_8InstanceE": [
+      2,
+      0,
+      1,
+      674976,
+      52
+    ],
+    "_GLOBAL__sub_I__ZN4T48711BeginRenderERN6Vulkan9SchedulerE": [
+      2,
+      0,
+      1,
+      675040,
+      92
+    ],
+    "_GLOBAL__sub_I__ZN6Vulkan13LiverpoolToVK9StencilOpEN6AmdGpu11StencilFuncE": [
+      2,
+      0,
+      1,
+      675136,
+      96
+    ],
+    "_GLOBAL__sub_I__ZN6Vulkan16GraphicsPipelineC2ERKNS_8InstanceERNS_9SchedulerERNS_14DescriptorHeapERKN6Shader7ProfileERKNS_19GraphicsPipelineKeyEN2vk13PipelineCacheESt4spanIPKNS8_4InfoELm6EESH_IKNS8_11RuntimeInfoELm6EESt8optionalIKNS8_3Gcn15FetchShaderDataEESH_IKNSF_12ShaderModuleELm18446744073709551615EERNS0_20SerializationSupportEb": [
+      2,
+      0,
+      1,
+      675232,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6Vulkan12ResourcePoolC2EPNS_15MasterSemaphoreEm": [
+      2,
+      0,
+      1,
+      675296,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6Vulkan10RasterizerC2ERKNS_8InstanceERNS_9SchedulerEPN6AmdGpu9LiverpoolE": [
+      2,
+      0,
+      1,
+      675328,
+      212
+    ],
+    "_GLOBAL__sub_I__ZN6Vulkan8InstanceC2Ebb": [
+      2,
+      0,
+      1,
+      675552,
+      112
+    ],
+    "_GLOBAL__sub_I__ZN6Vulkan20RegisterPipelineDataERKNS_18ComputePipelineKeyERNS_15ComputePipeline20SerializationSupportE": [
+      2,
+      0,
+      1,
+      675680,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN6Vulkan16ExecuteShaderHLEERKN6Shader4InfoERKN6AmdGpu4RegsERKNS4_14ComputeProgramERNS_10RasterizerE": [
+      2,
+      0,
+      1,
+      675712,
+      212
+    ],
+    "_GLOBAL__sub_I__ZN6Vulkan8PipelineC2ERKNS_8InstanceERNS_9SchedulerERNS_14DescriptorHeapERKN6Shader7ProfileEN2vk13PipelineCacheEb": [
+      2,
+      0,
+      1,
+      675936,
+      52
+    ],
+    "_GLOBAL__sub_I__ZN6Vulkan13PipelineCache16BuildRuntimeInfoEN6Shader5StageENS1_12LogicalStageE": [
+      2,
+      0,
+      1,
+      676000,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN9VideoCore11TileManagerC2ERKN6Vulkan8InstanceERNS1_9SchedulerERNS_12StreamBufferE": [
+      2,
+      0,
+      1,
+      676032,
+      20
+    ],
+    "_GLOBAL__sub_I_t450_gpu_dirty_marks": [
+      2,
+      0,
+      1,
+      676064,
+      272
+    ],
+    "_GLOBAL__sub_I__ZN9VideoCore10BlitHelperC2ERKN6Vulkan8InstanceERNS1_9SchedulerE": [
+      2,
+      0,
+      1,
+      676352,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN9VideoCore20ConvertImageViewTypeEN6AmdGpu9ImageTypeE": [
+      2,
+      0,
+      1,
+      676384,
+      52
+    ],
+    "_GLOBAL__sub_I__ZN9VideoCore9ImageInfoC2ERKN9Libraries8VideoOut20BufferAttributeGroupEm": [
+      2,
+      0,
+      1,
+      676448,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN9VideoCore24IsVulkanFormatCompatibleEN2vk6FormatES1_": [
+      2,
+      0,
+      1,
+      676480,
+      868
+    ],
+    "_GLOBAL__sub_I__ZN9VideoCore7SamplerC2ERKN6Vulkan8InstanceERKN6AmdGpu7SamplerENS5_17BorderColorBufferE": [
+      2,
+      0,
+      1,
+      677376,
+      20
+    ],
+    "_GLOBAL__sub_I__ZN9VideoCore5Image16global_image_uidE": [
+      2,
+      0,
+      1,
+      677408,
+      60
+    ],
+    "_GLOBAL__sub_I__ZN7Storage9ProcessIOERKSt10stop_token": [
+      2,
+      0,
+      1,
+      677472,
+      388
+    ],
+    "_GLOBAL__sub_I_lift_abnormal_exit_capture": [
+      2,
+      0,
+      1,
+      677888,
+      36
+    ],
+    "_GLOBAL__sub_I_eh_globals.cc": [
+      2,
+      0,
+      1,
+      678528,
+      56
+    ],
+    "_GLOBAL__sub_I_mutex.cc": [
+      2,
+      0,
+      1,
+      679232,
+      20
+    ],
+    "_GLOBAL__sub_I_GlslangToSpv.cpp": [
+      2,
+      0,
+      1,
+      667264,
+      16
+    ],
+    "_GLOBAL__sub_I_Initialize.cpp": [
+      2,
+      0,
+      1,
+      668928,
+      1352
+    ],
+    "_GLOBAL__sub_I_cxx11_locale_inst.cc": [
+      2,
+      0,
+      1,
+      678592,
+      164
+    ],
+    "_GLOBAL__sub_I_cxx11_wlocale_inst.cc": [
+      2,
+      0,
+      1,
+      678784,
+      164
+    ],
+    "_GLOBAL__sub_I_locale_inst.cc": [
+      2,
+      0,
+      1,
+      678976,
+      244
+    ]
+  },
+  "resolved_by_containing_input": {
+    "_GLOBAL__sub_I_t488_present_requires_finish": {
+      "address": "0xa3a60",
+      "containing_inputs": [
+        [
+          658074,
+          51921,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SymbolTable.o)"
+        ],
+        [
+          670304,
+          212,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(backend.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I_ansicolor_sink.cpp": {
+      "address": "0xa3b80",
+      "containing_inputs": [
+        [
+          658074,
+          51921,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SymbolTable.o)"
+        ],
+        [
+          670592,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(externals__spdlog__src__sinks__ansicolor_sink.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6spdlog14level_from_strERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE": {
+      "address": "0xa3ce0",
+      "containing_inputs": [
+        [
+          658074,
+          51921,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SymbolTable.o)"
+        ],
+        [
+          670944,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(externals__spdlog__src__common.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6spdlog17pattern_formatterC2ENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS_17pattern_time_typeES6_St13unordered_mapIcSt10unique_ptrINS_21custom_flag_formatterESt14default_deleteISA_EESt4hashIcESt8equal_toIcESaISt4pairIKcSD_EEE": {
+      "address": "0xa3d00",
+      "containing_inputs": [
+        [
+          658074,
+          51921,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SymbolTable.o)"
+        ],
+        [
+          670976,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(externals__spdlog__src__pattern_formatter.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV11EmitContextC2ERKNS_7ProfileERKNS_11RuntimeInfoERNS_4InfoERNS0_8BindingsE": {
+      "address": "0xa3fe0",
+      "containing_inputs": [
+        [
+          658074,
+          51921,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SymbolTable.o)"
+        ],
+        [
+          671712,
+          120,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__shader_recompiler__backend__spirv__spirv_emit_context.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV15EmitGetUserDataERNS1_11EmitContextENS_2IR9ScalarRegE": {
+      "address": "0xa40c0",
+      "containing_inputs": [
+        [
+          658074,
+          51921,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SymbolTable.o)"
+        ],
+        [
+          671936,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__shader_recompiler__backend__spirv__emit_spirv_context_get_set.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Shader12Optimization27FlattenExtendedUserdataPassERNS_2IR7ProgramE": {
+      "address": "0xa4240",
+      "containing_inputs": [
+        [
+          658074,
+          51921,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SymbolTable.o)"
+        ],
+        [
+          672320,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__shader_recompiler__ir__passes__flatten_extended_userdata_pass.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Shader3Gcn8BuildASLERN6Common10ObjectPoolINS_2IR4InstEEERNS2_INS3_5BlockEEERNS0_3CFGERNS_4InfoERKNS_11RuntimeInfoERKNS_7ProfileE": {
+      "address": "0xa4760",
+      "containing_inputs": [
+        [
+          673632,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__shader_recompiler__frontend__structured_control_flow.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN9VideoCore11BufferCacheC2ERKN6Vulkan8InstanceERNS1_9SchedulerEPN6AmdGpu9LiverpoolERNS_12TextureCacheERNS_11PageManagerE": {
+      "address": "0xa4800",
+      "containing_inputs": [
+        [
+          673792,
+          440,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__buffer_cache__buffer_cache.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I_t419_eop_finishes": {
+      "address": "0xa4b00",
+      "containing_inputs": [
+        [
+          674560,
+          212,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__amdgpu__liverpool.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN19VmaBufferImageUsage7UNKNOWNE": {
+      "address": "0xa4dc0",
+      "containing_inputs": [
+        [
+          675264,
+          12,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_common.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I_nvkcl.cpp": {
+      "address": "0xa5840",
+      "containing_inputs": [
+        [
+          675578,
+          117311,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SpvPostProcess.o)"
+        ],
+        [
+          677952,
+          36,
+          "/mnt/v/masseffect/me1-sw2/out/121-memory-recovery-prepared/driver/lib/libouncevk.a(vulkan.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I_eh_alloc.cc": {
+      "address": "0xa5880",
+      "containing_inputs": [
+        [
+          675578,
+          117311,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SpvPostProcess.o)"
+        ],
+        [
+          678016,
+          496,
+          "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libstdc++.a(eh_alloc.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I_wlocale_inst.cc": {
+      "address": "0xa5d60",
+      "containing_inputs": [
+        [
+          675578,
+          117311,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SpvPostProcess.o)"
+        ],
+        [
+          679264,
+          244,
+          "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libstdc++.a(wlocale-inst.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN3PSF4OpenERKSt6vectorIhSaIhEE": {
+      "address": "0xa2cb0",
+      "containing_inputs": [
+        [
+          658074,
+          51921,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SymbolTable.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I_doc.cpp": {
+      "address": "0xa2cc0",
+      "containing_inputs": [
+        [
+          658074,
+          51921,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SymbolTable.o)"
+        ],
+        [
+          666816,
+          436,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(doc.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I_Scan.cpp": {
+      "address": "0xa2ea0",
+      "containing_inputs": [
+        [
+          658074,
+          51921,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SymbolTable.o)"
+        ],
+        [
+          667296,
+          1616,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(Scan.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I_base_sink.cpp": {
+      "address": "0xa3b40",
+      "containing_inputs": [
+        [
+          658074,
+          51921,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SymbolTable.o)"
+        ],
+        [
+          670528,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(externals__spdlog__src__sinks__base_sink.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I_rotating_file_sink.cpp": {
+      "address": "0xa3b60",
+      "containing_inputs": [
+        [
+          658074,
+          51921,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SymbolTable.o)"
+        ],
+        [
+          670560,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(externals__spdlog__src__sinks__rotating_file_sink.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6spdlog5sinks10async_sinkC2ENS1_6configE": {
+      "address": "0xa3ba0",
+      "containing_inputs": [
+        [
+          658074,
+          51921,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SymbolTable.o)"
+        ],
+        [
+          670624,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(externals__spdlog__src__sinks__async_sink.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I_stdout_sinks.cpp": {
+      "address": "0xa3bc0",
+      "containing_inputs": [
+        [
+          658074,
+          51921,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SymbolTable.o)"
+        ],
+        [
+          670656,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(externals__spdlog__src__sinks__stdout_sinks.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I_basic_file_sink.cpp": {
+      "address": "0xa3be0",
+      "containing_inputs": [
+        [
+          658074,
+          51921,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SymbolTable.o)"
+        ],
+        [
+          670688,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(externals__spdlog__src__sinks__basic_file_sink.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6spdlog7details2os6removeERKNSt10filesystem7__cxx114pathE": {
+      "address": "0xa3c00",
+      "containing_inputs": [
+        [
+          658074,
+          51921,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SymbolTable.o)"
+        ],
+        [
+          670720,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(externals__spdlog__src__details__os_filesystem.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6spdlog7details7log_msgC2ENSt6chrono10time_pointINS2_3_V212system_clockENS2_8durationIlSt5ratioILl1ELl1000000000EEEEEERKNS_10source_locESt17basic_string_viewIcSt11char_traitsIcEENS_5levelESH_": {
+      "address": "0xa3c20",
+      "containing_inputs": [
+        [
+          658074,
+          51921,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SymbolTable.o)"
+        ],
+        [
+          670752,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(externals__spdlog__src__details__log_msg.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6spdlog7details10err_helperC2ERKS1_": {
+      "address": "0xa3c40",
+      "containing_inputs": [
+        [
+          658074,
+          51921,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SymbolTable.o)"
+        ],
+        [
+          670784,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(externals__spdlog__src__details__err_helper.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6spdlog7details2os3nowEv": {
+      "address": "0xa3c60",
+      "containing_inputs": [
+        [
+          658074,
+          51921,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SymbolTable.o)"
+        ],
+        [
+          670816,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(externals__spdlog__src__details__os_unix.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6spdlog7details13async_log_msgC2ENS1_4typeE": {
+      "address": "0xa3c80",
+      "containing_inputs": [
+        [
+          658074,
+          51921,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SymbolTable.o)"
+        ],
+        [
+          670848,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(externals__spdlog__src__details__async_log_msg.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6spdlog7details11file_helperC2ENS_19file_event_handlersE": {
+      "address": "0xa3ca0",
+      "containing_inputs": [
+        [
+          658074,
+          51921,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SymbolTable.o)"
+        ],
+        [
+          670880,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(externals__spdlog__src__details__file_helper.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6spdlog6loggerC2ERKS0_": {
+      "address": "0xa3cc0",
+      "containing_inputs": [
+        [
+          658074,
+          51921,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SymbolTable.o)"
+        ],
+        [
+          670912,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(externals__spdlog__src__logger.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6spdlog13global_loggerEv": {
+      "address": "0xa3d20",
+      "containing_inputs": [
+        [
+          658074,
+          51921,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SymbolTable.o)"
+        ],
+        [
+          671008,
+          412,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(externals__spdlog__src__spdlog.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Common6Detail17g_recursive_locksE": {
+      "address": "0xa3ec0",
+      "containing_inputs": [
+        [
+          658074,
+          51921,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SymbolTable.o)"
+        ],
+        [
+          671424,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(recursive_lock.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Common2FS6IOFileC2Ev": {
+      "address": "0xa3ee0",
+      "containing_inputs": [
+        [
+          658074,
+          51921,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SymbolTable.o)"
+        ],
+        [
+          671456,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(io_file.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I_XXH_versionNumber": {
+      "address": "0xa3f00",
+      "containing_inputs": [
+        [
+          658074,
+          51921,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SymbolTable.o)"
+        ],
+        [
+          671488,
+          60,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(platform.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV10EmitIAdd32ERNS1_11EmitContextEPNS_2IR4InstEN5Sirit2IdES8_": {
+      "address": "0xa3f40",
+      "containing_inputs": [
+        [
+          658074,
+          51921,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SymbolTable.o)"
+        ],
+        [
+          671552,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__shader_recompiler__backend__spirv__emit_spirv_integer.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV12EmitPrologueERNS1_11EmitContextE": {
+      "address": "0xa3f60",
+      "containing_inputs": [
+        [
+          658074,
+          51921,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SymbolTable.o)"
+        ],
+        [
+          671584,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__shader_recompiler__backend__spirv__emit_spirv_special.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV12EmitSelectU1ERNS1_11EmitContextEN5Sirit2IdES5_S5_": {
+      "address": "0xa3f80",
+      "containing_inputs": [
+        [
+          658074,
+          51921,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SymbolTable.o)"
+        ],
+        [
+          671616,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__shader_recompiler__backend__spirv__emit_spirv_select.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV17EmitBitCastU16F16ERNS1_11EmitContextEN5Sirit2IdE": {
+      "address": "0xa3fa0",
+      "containing_inputs": [
+        [
+          658074,
+          51921,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SymbolTable.o)"
+        ],
+        [
+          671648,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__shader_recompiler__backend__spirv__emit_spirv_bitwise_conversion.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV17EmitLoadSharedU16ERNS1_11EmitContextEN5Sirit2IdE": {
+      "address": "0xa3fc0",
+      "containing_inputs": [
+        [
+          658074,
+          51921,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SymbolTable.o)"
+        ],
+        [
+          671680,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__shader_recompiler__backend__spirv__emit_spirv_shared_memory.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV11EmitBarrierERNS1_11EmitContextE": {
+      "address": "0xa4060",
+      "containing_inputs": [
+        [
+          658074,
+          51921,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SymbolTable.o)"
+        ],
+        [
+          671840,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__shader_recompiler__backend__spirv__emit_spirv_barriers.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV8DecorateERNS1_11EmitContextEPNS_2IR4InstEN5Sirit2IdE": {
+      "address": "0xa4080",
+      "containing_inputs": [
+        [
+          658074,
+          51921,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SymbolTable.o)"
+        ],
+        [
+          671872,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__shader_recompiler__backend__spirv__emit_spirv_floating_point.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV22EmitAuxilaryTessShaderENS1_13AuxShaderTypeERKNS_19FragmentRuntimeInfoE": {
+      "address": "0xa40a0",
+      "containing_inputs": [
+        [
+          658074,
+          51921,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SymbolTable.o)"
+        ],
+        [
+          671904,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__shader_recompiler__backend__spirv__emit_spirv_quad_rect.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV13EmitLogicalOrERNS1_11EmitContextEN5Sirit2IdES5_": {
+      "address": "0xa40e0",
+      "containing_inputs": [
+        [
+          658074,
+          51921,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SymbolTable.o)"
+        ],
+        [
+          671968,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__shader_recompiler__backend__spirv__emit_spirv_logical.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV9EmitSPIRVERKNS_7ProfileERKNS_11RuntimeInfoERKNS_2IR7ProgramERNS0_8BindingsE": {
+      "address": "0xa4100",
+      "containing_inputs": [
+        [
+          658074,
+          51921,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SymbolTable.o)"
+        ],
+        [
+          672000,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__shader_recompiler__backend__spirv__emit_spirv.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV17EmitConvertS16F32ERNS1_11EmitContextEN5Sirit2IdE": {
+      "address": "0xa4120",
+      "containing_inputs": [
+        [
+          658074,
+          51921,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SymbolTable.o)"
+        ],
+        [
+          672032,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__shader_recompiler__backend__spirv__emit_spirv_convert.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV11EmitUndefU1ERNS1_11EmitContextE": {
+      "address": "0xa4140",
+      "containing_inputs": [
+        [
+          658074,
+          51921,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SymbolTable.o)"
+        ],
+        [
+          672064,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__shader_recompiler__backend__spirv__emit_spirv_undefined.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV22EmitSharedAtomicIAdd32ERNS1_11EmitContextEN5Sirit2IdES5_": {
+      "address": "0xa4160",
+      "containing_inputs": [
+        [
+          658074,
+          51921,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SymbolTable.o)"
+        ],
+        [
+          672096,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__shader_recompiler__backend__spirv__emit_spirv_atomic.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV18EmitImageSampleRawERNS1_11EmitContextEPNS_2IR4InstEjN5Sirit2IdES8_S8_S8_": {
+      "address": "0xa4180",
+      "containing_inputs": [
+        [
+          658074,
+          51921,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SymbolTable.o)"
+        ],
+        [
+          672128,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__shader_recompiler__backend__spirv__emit_spirv_image.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV27EmitCompositeConstructU32x2ERNS1_11EmitContextEPNS_2IR4InstEN5Sirit2IdES8_": {
+      "address": "0xa41a0",
+      "containing_inputs": [
+        [
+          658074,
+          51921,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SymbolTable.o)"
+        ],
+        [
+          672160,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__shader_recompiler__backend__spirv__emit_spirv_composite.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV13SubgroupScopeERNS1_11EmitContextE": {
+      "address": "0xa41c0",
+      "containing_inputs": [
+        [
+          658074,
+          51921,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SymbolTable.o)"
+        ],
+        [
+          672192,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__shader_recompiler__backend__spirv__emit_spirv_warp.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV25EmitDiscardFragmentShaderESt5arrayIS2_INS_6OutputELm4EELm3EE": {
+      "address": "0xa41e0",
+      "containing_inputs": [
+        [
+          658074,
+          51921,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SymbolTable.o)"
+        ],
+        [
+          672224,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__shader_recompiler__backend__spirv__emit_spirv_discard_frag.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Shader12Optimization26CalculateSharedMemoryTypesERNS_2IR7ProgramE": {
+      "address": "0xa4200",
+      "containing_inputs": [
+        [
+          658074,
+          51921,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SymbolTable.o)"
+        ],
+        [
+          672256,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__shader_recompiler__ir__passes__shared_memory_to_storage_pass.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Shader12Optimization19TryDisableAnisoLod0EPKNS_2IR4InstE": {
+      "address": "0xa4220",
+      "containing_inputs": [
+        [
+          658074,
+          51921,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SymbolTable.o)"
+        ],
+        [
+          672288,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__shader_recompiler__ir__passes__resource_tracking_pass.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Shader28InjectClipDistanceAttributesERNS_2IR7ProgramERNS_11RuntimeInfoE": {
+      "address": "0xa4260",
+      "containing_inputs": [
+        [
+          658074,
+          51921,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SymbolTable.o)"
+        ],
+        [
+          672352,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__shader_recompiler__ir__passes__inject_clip_distance_attributes.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Shader12Optimization22LowerBufferFormatToRawERNS_2IR7ProgramE": {
+      "address": "0xa4280",
+      "containing_inputs": [
+        [
+          658074,
+          51921,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SymbolTable.o)"
+        ],
+        [
+          672384,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__shader_recompiler__ir__passes__lower_buffer_format_to_raw.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Shader12Optimization23ReadLaneEliminationPassERNS_2IR7ProgramE": {
+      "address": "0xa42a0",
+      "containing_inputs": [
+        [
+          658074,
+          51921,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SymbolTable.o)"
+        ],
+        [
+          672416,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__shader_recompiler__ir__passes__readlane_elimination_pass.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Shader12Optimization19IdentityRemovalPassERSt6vectorIPNS_2IR5BlockESaIS4_EE": {
+      "address": "0xa42c0",
+      "containing_inputs": [
+        [
+          658074,
+          51921,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SymbolTable.o)"
+        ],
+        [
+          672448,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__shader_recompiler__ir__passes__identity_removal_pass.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Shader12Optimization14F32ToPackedF64ERNS_2IR9IREmitterERKNS1_5ValueE": {
+      "address": "0xa42e0",
+      "containing_inputs": [
+        [
+          658074,
+          51921,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SymbolTable.o)"
+        ],
+        [
+          672480,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__shader_recompiler__ir__passes__lower_fp64_to_fp32.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Shader12Optimization19LowerUserClipPlanesERNS_2IR7ProgramERKNS_11RuntimeInfoE": {
+      "address": "0xa4300",
+      "containing_inputs": [
+        [
+          658074,
+          51921,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SymbolTable.o)"
+        ],
+        [
+          672512,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__shader_recompiler__ir__passes__lower_user_clip_planes.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Shader12Optimization21RingAccessEliminationERKNS_2IR7ProgramERKNS_11RuntimeInfoE": {
+      "address": "0xa4320",
+      "containing_inputs": [
+        [
+          658074,
+          51921,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SymbolTable.o)"
+        ],
+        [
+          672544,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__shader_recompiler__ir__passes__ring_access_elimination.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Shader12Optimization23SharedMemoryBarrierPassERNS_2IR7ProgramERKNS_11RuntimeInfoERKNS_7ProfileE": {
+      "address": "0xa4340",
+      "containing_inputs": [
+        [
+          658074,
+          51921,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SymbolTable.o)"
+        ],
+        [
+          672576,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__shader_recompiler__ir__passes__shared_memory_barrier_pass.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Shader12Optimization5VisitERNS_4InfoERKNS_2IR4InstE": {
+      "address": "0xa4360",
+      "containing_inputs": [
+        [
+          658074,
+          51921,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SymbolTable.o)"
+        ],
+        [
+          672608,
+          120,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__shader_recompiler__ir__passes__shader_info_collection_pass.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Shader12Optimization19HullShaderTransformERNS_2IR7ProgramERKNS_11RuntimeInfoE": {
+      "address": "0xa43e0",
+      "containing_inputs": [
+        [
+          658074,
+          51921,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SymbolTable.o)"
+        ],
+        [
+          672736,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__shader_recompiler__ir__passes__hull_shader_transform.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Shader12Optimization24FoldCompositeExtractImplENS_2IR5ValueENS1_6OpcodeES3_j": {
+      "address": "0xa4400",
+      "containing_inputs": [
+        [
+          658074,
+          51921,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SymbolTable.o)"
+        ],
+        [
+          672768,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__shader_recompiler__ir__passes__constant_propagation_pass.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Shader12Optimization33CalculateSpecialSharedAtomicTypesERNS_2IR7ProgramE": {
+      "address": "0xa4420",
+      "containing_inputs": [
+        [
+          658074,
+          51921,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SymbolTable.o)"
+        ],
+        [
+          672800,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__shader_recompiler__ir__passes__shared_memory_simplify_pass.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Shader12Optimization23DeadCodeEliminationPassERNS_2IR7ProgramE": {
+      "address": "0xa4440",
+      "containing_inputs": [
+        [
+          658074,
+          51921,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SymbolTable.o)"
+        ],
+        [
+          672832,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__shader_recompiler__ir__passes__dead_code_elimination_pass.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Shader12Optimization14SsaRewritePassERNS_2IR7ProgramE": {
+      "address": "0xa4460",
+      "containing_inputs": [
+        [
+          658074,
+          51921,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SymbolTable.o)"
+        ],
+        [
+          672864,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__shader_recompiler__ir__passes__ssa_rewrite_pass.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Shader3Gcn10Translator23EmitVectorInterpolationERKNS0_7GcnInstE": {
+      "address": "0xa4480",
+      "containing_inputs": [
+        [
+          658074,
+          51921,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SymbolTable.o)"
+        ],
+        [
+          672896,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__shader_recompiler__frontend__translate__vector_interpolation.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I_t462_abi_export": {
+      "address": "0xa44a0",
+      "containing_inputs": [
+        [
+          658074,
+          51921,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SymbolTable.o)"
+        ],
+        [
+          672928,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__shader_recompiler__frontend__translate__export.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Shader3Gcn10Translator13EmitScalarAluERKNS0_7GcnInstE": {
+      "address": "0xa44c0",
+      "containing_inputs": [
+        [
+          658074,
+          51921,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SymbolTable.o)"
+        ],
+        [
+          672960,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__shader_recompiler__frontend__translate__scalar_alu.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Shader3Gcn10Translator15EmitFlowControlERKNS0_7GcnInstE": {
+      "address": "0xa44e0",
+      "containing_inputs": [
+        [
+          658074,
+          51921,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SymbolTable.o)"
+        ],
+        [
+          672992,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__shader_recompiler__frontend__translate__scalar_flow.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Shader3Gcn10TranslatorC2ERNS_4InfoERKNS_11RuntimeInfoERKNS_7ProfileE": {
+      "address": "0xa4500",
+      "containing_inputs": [
+        [
+          658074,
+          51921,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SymbolTable.o)"
+        ],
+        [
+          673024,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__shader_recompiler__frontend__translate__translate.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Shader3Gcn10Translator16EmitVectorMemoryERKNS0_7GcnInstE": {
+      "address": "0xa4520",
+      "containing_inputs": [
+        [
+          658074,
+          51921,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SymbolTable.o)"
+        ],
+        [
+          673056,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__shader_recompiler__frontend__translate__vector_memory.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Shader3Gcn10Translator16EmitScalarMemoryERKNS0_7GcnInstE": {
+      "address": "0xa4540",
+      "containing_inputs": [
+        [
+          658074,
+          51921,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SymbolTable.o)"
+        ],
+        [
+          673088,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__shader_recompiler__frontend__translate__scalar_memory.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Shader3Gcn10Translator13EmitVectorAluERKNS0_7GcnInstE": {
+      "address": "0xa4560",
+      "containing_inputs": [
+        [
+          658074,
+          51921,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SymbolTable.o)"
+        ],
+        [
+          673120,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__shader_recompiler__frontend__translate__vector_alu.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Shader3Gcn10Translator13EmitDataShareERKNS0_7GcnInstE": {
+      "address": "0xa4580",
+      "containing_inputs": [
+        [
+          658074,
+          51921,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SymbolTable.o)"
+        ],
+        [
+          673152,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__shader_recompiler__frontend__translate__data_share.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Shader2IR4InstC2ENS0_6OpcodeEj": {
+      "address": "0xa45a0",
+      "containing_inputs": [
+        [
+          658074,
+          51921,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SymbolTable.o)"
+        ],
+        [
+          673184,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__shader_recompiler__ir__microinstruction.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Shader2IR9PostOrderERKNS0_18AbstractSyntaxNodeE": {
+      "address": "0xa45c0",
+      "containing_inputs": [
+        [
+          673216,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__shader_recompiler__ir__post_order.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Shader2IR6NameOfB5cxx11ENS0_4TypeE": {
+      "address": "0xa45e0",
+      "containing_inputs": [
+        [
+          673248,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__shader_recompiler__ir__type.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Shader2IR11DumpProgramERKNS0_7ProgramERKNS_4InfoERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE": {
+      "address": "0xa4600",
+      "containing_inputs": [
+        [
+          673280,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__shader_recompiler__ir__program.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZNK6Shader2IR9IREmitter4Imm1Eb": {
+      "address": "0xa4620",
+      "containing_inputs": [
+        [
+          673312,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__shader_recompiler__ir__ir_emitter.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Shader2IR6NameOfB5cxx11ENS0_5PatchE": {
+      "address": "0xa4640",
+      "containing_inputs": [
+        [
+          673344,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__shader_recompiler__ir__patch.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Shader2IR11DumpASLNodeB5cxx11ERKNS0_18AbstractSyntaxNodeERKSt3mapIPKNS0_5BlockEmSt4lessIS7_ESaISt4pairIKS7_mEEERKS4_IPKNS0_4InstEmS8_ISJ_ESaISA_IKSJ_mEEE": {
+      "address": "0xa4660",
+      "containing_inputs": [
+        [
+          673376,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__shader_recompiler__ir__abstract_syntax_list.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Shader2IR5BlockC2ERN6Common10ObjectPoolINS0_4InstEEE": {
+      "address": "0xa4680",
+      "containing_inputs": [
+        [
+          673408,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__shader_recompiler__ir__basic_block.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Shader2IR5ValueC2EPNS0_4InstE": {
+      "address": "0xa46a0",
+      "containing_inputs": [
+        [
+          673440,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__shader_recompiler__ir__value.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Shader2IR6NameOfENS0_6OpcodeE": {
+      "address": "0xa46c0",
+      "containing_inputs": [
+        [
+          673472,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__shader_recompiler__ir__opcodes.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Shader2IR6NameOfB5cxx11ENS0_9AttributeE": {
+      "address": "0xa46e0",
+      "containing_inputs": [
+        [
+          673504,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__shader_recompiler__ir__attribute.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Shader3Gcn17InstructionFormatENS0_12InstEncodingEj": {
+      "address": "0xa4700",
+      "containing_inputs": [
+        [
+          673536,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__shader_recompiler__frontend__format.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Shader15ParseCopyShaderESt4spanIKjLm18446744073709551615EE": {
+      "address": "0xa4720",
+      "containing_inputs": [
+        [
+          673568,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__shader_recompiler__frontend__copy_shader.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZNK6Shader3Gcn7GcnInst12BranchTargetEj": {
+      "address": "0xa4740",
+      "containing_inputs": [
+        [
+          673600,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__shader_recompiler__frontend__instruction.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Shader3Gcn18GetFetchShaderCodeERKNS_4InfoEj": {
+      "address": "0xa4780",
+      "containing_inputs": [
+        [
+          673664,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__shader_recompiler__frontend__fetch_shader.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Shader3Gcn3CFGC2ERN6Common10ObjectPoolINS0_5BlockEEESt4spanIKNS0_7GcnInstELm18446744073709551615EE": {
+      "address": "0xa47a0",
+      "containing_inputs": [
+        [
+          673696,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__shader_recompiler__frontend__control_flow_graph.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Shader3Gcn22GetInstructionEncodingEj": {
+      "address": "0xa47c0",
+      "containing_inputs": [
+        [
+          673728,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__shader_recompiler__frontend__decode.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Shader14GenerateBlocksERKSt6vectorINS_2IR18AbstractSyntaxNodeESaIS2_EE": {
+      "address": "0xa47e0",
+      "containing_inputs": [
+        [
+          673760,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__shader_recompiler__recompiler.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN9VideoCore12FaultManagerC2ERKN6Vulkan8InstanceERNS1_9SchedulerERNS_11BufferCacheEjm": {
+      "address": "0xa49c0",
+      "containing_inputs": [
+        [
+          674240,
+          152,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__buffer_cache__fault_manager.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I_t196_init": {
+      "address": "0xa4a60",
+      "containing_inputs": [
+        [
+          674400,
+          112,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__buffer_cache__buffer.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6AmdGpu4Regs11SetDefaultsEv": {
+      "address": "0xa4ae0",
+      "containing_inputs": [
+        [
+          674528,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__amdgpu__regs.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6AmdGpu6NameOfENS_8TileModeE": {
+      "address": "0xa4be0",
+      "containing_inputs": [
+        [
+          674784,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__amdgpu__tiling.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6AmdGpu6NameOfENS_10DataFormatE": {
+      "address": "0xa4c00",
+      "containing_inputs": [
+        [
+          674816,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__amdgpu__pixel_format.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Vulkan15ComputePipelineC2ERKNS_8InstanceERNS_9SchedulerERNS_14DescriptorHeapERKN6Shader7ProfileEN2vk13PipelineCacheENS_18ComputePipelineKeyERKNS8_4InfoENSC_12ShaderModuleERNS0_20SerializationSupportEb": {
+      "address": "0xa4c20",
+      "containing_inputs": [
+        [
+          674848,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_compute_pipeline.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Vulkan13CreateSurfaceEN2vk8InstanceERKN8Frontend9WindowSDLE": {
+      "address": "0xa4c40",
+      "containing_inputs": [
+        [
+          674880,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_platform.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Vulkan9SwapchainC2ERKNS_8InstanceERKN8Frontend9WindowSDLE": {
+      "address": "0xa4c60",
+      "containing_inputs": [
+        [
+          674912,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_swapchain.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Vulkan7CompileESt17basic_string_viewIcSt11char_traitsIcEEN2vk19ShaderStageFlagBitsENS4_6DeviceESt6vectorINSt7__cxx1112basic_stringIcS2_SaIcEEESaISB_EE": {
+      "address": "0xa4c80",
+      "containing_inputs": [
+        [
+          674944,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_shader_util.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Vulkan15MasterSemaphoreC2ERKNS_8InstanceE": {
+      "address": "0xa4ca0",
+      "containing_inputs": [
+        [
+          674976,
+          52,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_master_semaphore.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN4T48711BeginRenderERN6Vulkan9SchedulerE": {
+      "address": "0xa4ce0",
+      "containing_inputs": [
+        [
+          675040,
+          92,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_scheduler.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Vulkan13LiverpoolToVK9StencilOpEN6AmdGpu11StencilFuncE": {
+      "address": "0xa4d40",
+      "containing_inputs": [
+        [
+          675136,
+          96,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__liverpool_to_vk.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Vulkan16GraphicsPipelineC2ERKNS_8InstanceERNS_9SchedulerERNS_14DescriptorHeapERKN6Shader7ProfileERKNS_19GraphicsPipelineKeyEN2vk13PipelineCacheESt4spanIPKNS8_4InfoELm6EESH_IKNS8_11RuntimeInfoELm6EESt8optionalIKNS8_3Gcn15FetchShaderDataEESH_IKNSF_12ShaderModuleELm18446744073709551615EERNS0_20SerializationSupportEb": {
+      "address": "0xa4da0",
+      "containing_inputs": [
+        [
+          675232,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_graphics_pipeline.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Vulkan12ResourcePoolC2EPNS_15MasterSemaphoreEm": {
+      "address": "0xa4de0",
+      "containing_inputs": [
+        [
+          675296,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_resource_pool.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Vulkan10RasterizerC2ERKNS_8InstanceERNS_9SchedulerEPN6AmdGpu9LiverpoolE": {
+      "address": "0xa4e00",
+      "containing_inputs": [
+        [
+          675328,
+          212,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_rasterizer.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Vulkan8InstanceC2Ebb": {
+      "address": "0xa4ee0",
+      "containing_inputs": [
+        [
+          675552,
+          112,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_instance.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Vulkan20RegisterPipelineDataERKNS_18ComputePipelineKeyERNS_15ComputePipeline20SerializationSupportE": {
+      "address": "0xa4f60",
+      "containing_inputs": [
+        [
+          675578,
+          117311,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SpvPostProcess.o)"
+        ],
+        [
+          675680,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_pipeline_serialization.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Vulkan16ExecuteShaderHLEERKN6Shader4InfoERKN6AmdGpu4RegsERKNS4_14ComputeProgramERNS_10RasterizerE": {
+      "address": "0xa4f80",
+      "containing_inputs": [
+        [
+          675578,
+          117311,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SpvPostProcess.o)"
+        ],
+        [
+          675712,
+          212,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_shader_hle.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Vulkan8PipelineC2ERKNS_8InstanceERNS_9SchedulerERNS_14DescriptorHeapERKN6Shader7ProfileEN2vk13PipelineCacheEb": {
+      "address": "0xa5060",
+      "containing_inputs": [
+        [
+          675578,
+          117311,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SpvPostProcess.o)"
+        ],
+        [
+          675936,
+          52,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_pipeline_common.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN6Vulkan13PipelineCache16BuildRuntimeInfoEN6Shader5StageENS1_12LogicalStageE": {
+      "address": "0xa50a0",
+      "containing_inputs": [
+        [
+          675578,
+          117311,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SpvPostProcess.o)"
+        ],
+        [
+          676000,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_pipeline_cache.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN9VideoCore11TileManagerC2ERKN6Vulkan8InstanceERNS1_9SchedulerERNS_12StreamBufferE": {
+      "address": "0xa50c0",
+      "containing_inputs": [
+        [
+          675578,
+          117311,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SpvPostProcess.o)"
+        ],
+        [
+          676032,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__texture_cache__tile_manager.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I_t450_gpu_dirty_marks": {
+      "address": "0xa50e0",
+      "containing_inputs": [
+        [
+          675578,
+          117311,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SpvPostProcess.o)"
+        ],
+        [
+          676064,
+          272,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__texture_cache__texture_cache.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN9VideoCore10BlitHelperC2ERKN6Vulkan8InstanceERNS1_9SchedulerE": {
+      "address": "0xa5200",
+      "containing_inputs": [
+        [
+          675578,
+          117311,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SpvPostProcess.o)"
+        ],
+        [
+          676352,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__texture_cache__blit_helper.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN9VideoCore20ConvertImageViewTypeEN6AmdGpu9ImageTypeE": {
+      "address": "0xa5220",
+      "containing_inputs": [
+        [
+          675578,
+          117311,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SpvPostProcess.o)"
+        ],
+        [
+          676384,
+          52,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__texture_cache__image_view.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN9VideoCore9ImageInfoC2ERKN9Libraries8VideoOut20BufferAttributeGroupEm": {
+      "address": "0xa5260",
+      "containing_inputs": [
+        [
+          675578,
+          117311,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SpvPostProcess.o)"
+        ],
+        [
+          676448,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__texture_cache__image_info.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN9VideoCore24IsVulkanFormatCompatibleEN2vk6FormatES1_": {
+      "address": "0xa5280",
+      "containing_inputs": [
+        [
+          675578,
+          117311,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SpvPostProcess.o)"
+        ],
+        [
+          676480,
+          868,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__texture_cache__host_compatibility.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN9VideoCore7SamplerC2ERKN6Vulkan8InstanceERKN6AmdGpu7SamplerENS5_17BorderColorBufferE": {
+      "address": "0xa5600",
+      "containing_inputs": [
+        [
+          675578,
+          117311,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SpvPostProcess.o)"
+        ],
+        [
+          677376,
+          20,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__texture_cache__sampler.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN9VideoCore5Image16global_image_uidE": {
+      "address": "0xa5620",
+      "containing_inputs": [
+        [
+          675578,
+          117311,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SpvPostProcess.o)"
+        ],
+        [
+          677408,
+          60,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__texture_cache__image.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I__ZN7Storage9ProcessIOERKSt10stop_token": {
+      "address": "0xa5660",
+      "containing_inputs": [
+        [
+          675578,
+          117311,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SpvPostProcess.o)"
+        ],
+        [
+          677472,
+          388,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(src__video_core__cache_storage.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I_lift_abnormal_exit_capture": {
+      "address": "0xa5800",
+      "containing_inputs": [
+        [
+          675578,
+          117311,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SpvPostProcess.o)"
+        ],
+        [
+          677888,
+          36,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(exit_hooks.cpp.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I_eh_globals.cc": {
+      "address": "0xa5a80",
+      "containing_inputs": [
+        [
+          675578,
+          117311,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SpvPostProcess.o)"
+        ],
+        [
+          678528,
+          56,
+          "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libstdc++.a(eh_globals.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I_mutex.cc": {
+      "address": "0xa5d40",
+      "containing_inputs": [
+        [
+          675578,
+          117311,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SpvPostProcess.o)"
+        ],
+        [
+          679232,
+          20,
+          "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libstdc++.a(mutex.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I_GlslangToSpv.cpp": {
+      "address": "0xa2e80",
+      "containing_inputs": [
+        [
+          658074,
+          51921,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SymbolTable.o)"
+        ],
+        [
+          667264,
+          16,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(GlslangToSpv.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I_Initialize.cpp": {
+      "address": "0xa3500",
+      "containing_inputs": [
+        [
+          658074,
+          51921,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SymbolTable.o)"
+        ],
+        [
+          668928,
+          1352,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(Initialize.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I_cxx11_locale_inst.cc": {
+      "address": "0xa5ac0",
+      "containing_inputs": [
+        [
+          675578,
+          117311,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SpvPostProcess.o)"
+        ],
+        [
+          678592,
+          164,
+          "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libstdc++.a(cxx11-locale-inst.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I_cxx11_wlocale_inst.cc": {
+      "address": "0xa5b80",
+      "containing_inputs": [
+        [
+          675578,
+          117311,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SpvPostProcess.o)"
+        ],
+        [
+          678784,
+          164,
+          "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libstdc++.a(cxx11-wlocale-inst.o)"
+        ]
+      ]
+    },
+    "_GLOBAL__sub_I_locale_inst.cc": {
+      "address": "0xa5c40",
+      "containing_inputs": [
+        [
+          675578,
+          117311,
+          "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a(SpvPostProcess.o)"
+        ],
+        [
+          678976,
+          244,
+          "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libstdc++.a(locale-inst.o)"
+        ]
+      ]
+    }
+  },
+  "unresolved_providers": []
+}

@@ -1,0 +1,32 @@
+{
+  "status": "PASS_STATIC_HEAP_LOAD_SYMBOL_GATE",
+  "loads": 554,
+  "explicit_deltas": {
+    "LOAD /home/icasula/e2-t1214-profiler/out/t1214/off/libguest_profiler_switch.a": "LOAD /mnt/v/masseffect/me1-sw2/out/t1923-profiler133/libguest_profiler_switch.a",
+    "LOAD /mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a": "LOAD /mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a"
+  },
+  "symbols": {
+    "lift_heap_dispatch": [
+      "000000000a4de020",
+      "T",
+      "lift_heap_dispatch"
+    ],
+    "__wrap_nvIoctl": [
+      "000000000a4dd6a0",
+      "T",
+      "__wrap_nvIoctl"
+    ],
+    "__wrap_nvIoctl2": [
+      "000000000a4dd760",
+      "T",
+      "__wrap_nvIoctl2"
+    ],
+    "__wrap_pthread_create": [
+      "000000000a4e9700",
+      "T",
+      "__wrap_pthread_create"
+    ]
+  },
+  "functional_capture": "NOT_ESTABLISHED",
+  "review_ISA": "PENDING"
+}
