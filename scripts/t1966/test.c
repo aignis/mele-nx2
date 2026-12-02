@@ -45,6 +45,10 @@ int main(void){
  assert(u.uc_mcontext.pstate==0xa0000000&&!t1957_emulate(&u,0xd5033bbf));
  t1948_done=0;setenv("ME1_PAD_SCRIPT","3-3.3:0x4000",1);memcpy(guest+0x1002c,"BIOA_PRO00",11);probe(guest,0x3000,1);assert(t1948_done&&!*getenv("ME1_PAD_SCRIPT"));
 
+ /* BIOA and a short-lived Normandy decode must not terminate observation. */
+ t1957_neutral=100;for(int k=0;k<200;k++)t1966_check_stability();
+ memcpy(guest+0x1002c,"MapNOR01",9);for(int k=0;k<200;k++)t1966_check_stability();
+ memcpy(guest+0x1002c,"BIOA_PRO00",11);t1966_check_stability();
  /* Direct handler comparisons verify every integer register, SP and NZCV. */
  uint32_t ops[]={0xaa0f03f0,0xd28d3510,0x52800096};
  for(unsigned k=0;k<3;k++)for(unsigned flags=0;flags<16;flags++){
