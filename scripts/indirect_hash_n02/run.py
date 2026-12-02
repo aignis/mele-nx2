@@ -25,8 +25,9 @@ src=O/'dispatch_gen.c';info=transform(B/'dispatch_gen_patched.c',src);again=T/'r
 commit=subprocess.check_output(['git','-C',str(repo),'rev-parse','HEAD'],text=True).strip();remote=read(O/'precompile-remote.json')['remote_sha'];assert commit==remote
 spec=dict(name='N02-immutable-hash-1b',script=dict(local_path=str(H/'transform.py'),git_path='scripts/indirect_hash_n02/transform.py'),inputs=[dict(local_path=str(B/'dispatch_gen_patched.c'))],outputs=[str(src)],command=[sys.executable,str(H/'transform.py'),str(B/'dispatch_gen_patched.c'),str(src)])
 (O/'transform.json').write_text(json.dumps(spec,indent=2))
+assert sha('/mnt/v/masseffect/wt-e1-native-compose/scripts/compile_with_receipt.py')=='85bafafe37899a5b26a22deccf58e758e0e06eb1d23ecc6325cc24367487385d'
 flags=read(B/'compile-receipt.json')['command'];flags=flags[:flags.index('-c')];obj=T/'dispatch_gen.o'
-run('compile',[sys.executable,R/'scripts/compile_with_receipt.py','--object',obj,'--output-receipt',O/'compile-receipt.json','--source-repo',repo,'--source-commit',commit,'--generated-source',src,'--transform-spec',O/'transform.json','--',*flags,'-c',src,'-o',obj])
+run('compile',[sys.executable,Path('/mnt/v/masseffect/wt-e1-native-compose/scripts/compile_with_receipt.py'),'--object',obj,'--output-receipt',O/'compile-receipt.json','--source-repo',repo,'--source-commit',commit,'--generated-source',src,'--transform-spec',O/'transform.json','--',*flags,'-c',src,'-o',obj])
 shutil.copy2(obj,O/'dispatch_gen.o')
 for mode,cc,extra in [('qemu','aarch64-linux-gnu-gcc',['-static']),('ubsan','gcc',['-fsanitize=undefined','-fno-sanitize-recover=all']),('asan','gcc',['-fsanitize=address','-fno-omit-frame-pointer'])]:
  exe=T/('counter-'+mode)
