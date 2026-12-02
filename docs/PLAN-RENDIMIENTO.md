@@ -34,7 +34,7 @@ F3 — CORPUS LIMPIO Y REPRODUCIBLE (NRO F3)
 3.1 Generador sobre la punta del original (wie-project/PS4Recomp, 166 commits por delante de nuestra base) con nuestros arreglos encima, en una rama del fork.
 3.2 Paridad sin llamada: nada de «bl _recomp_guest_context_v2» por cada comparación; la paridad se calcula solo donde se lee.
 3.2a Piloto aislado autorizado (decision800), sobre F1a86534861: parchear solo sitios con flujo PF y vivacidad acreditados, conservar casos indeterminados. Sin regenerar el corpus ni retrasar F1. Candidata independiente con cuatro puertas: equivalencia PASS, check_nro PASS, ISA PASS y fila propia THOR-2 antes/despues; ninguna se infiere de los bancos de F1.
-3.3 Regenerar los 466 objetos con ese generador, con versión y opciones anotadas en un recibo por objeto. Hecho: banco QEMU en verde y los 464 objetos sin procedencia dejan de existir.
+3.3 Orden vigente #810: regenerar los 466 objetos con generador/configuraci?n y transformaciones fijados, sin profiler e incorporando la paridad nueva de3.2. Inventario completo sin fallback al corpus anterior y recibo por objeto. Validar de cero en emulador, Thor con guardado real hasta Normandy y consola. Reproducir hashes hist?ricos deja de ser prerrequisito; no se declara equivalencia binaria.
 
 F4 — ORDEN DE MEMORIA SOLO DONDE HACE FALTA (NRO F4)
 Aviso: M01 no midió esto. Quitó DMB que solo están en el camino de accesos que cruzan 16 bytes; el camino normal (add/eor/tbz + ldapr/stlr en cada acceso fuera de la pila) no se ha tocado nunca.
@@ -90,7 +90,7 @@ F0 y F1a tienen las puertas tecnicas indicadas; preparacion posterior no autoriz
 | 3.1 — Actualizar generador | Pendiente | — | Pendiente. |
 | 3.2 ? Paridad sin llamada | Pendiente en F3; conserva el alcance pendiente del piloto | Orden T2187 | Cero sitios autorizables en 3.2a no acredita paridad implementada ni autoriza relajar exclusiones; F3 contin?a con an?lisis y pruebas propios. |
 | 3.2a - Piloto PF aislado | Sin sitios autorizables; cerrado sin candidata | T2074/T2081;2c8e75ad;hito124 | git show 2c8e75ad:metadata/t2081/selection.json: approved_site_count=0, candidate_created=false, ZERO_APPROVED_NO_CANDIDATE. Evidencia publicada fuera de integration/me1; no se integra la rama. Paridad pendiente en F3/3.2. |
-| 3.3 — Regenerar corpus | Pendiente | — | Hueco conocido conservado: 464 objetos sin versión de generador acreditada; se aborda en F3. |
+| 3.3 - Regenerar corpus y paridad | Preparaci?n T2214; generaci?n E1 pendiente | Decisi?n810 | 466 objetos nuevos, generador/configuraci?n/transformaciones fijados, sin profiler ni fallback; validaci?n nueva en emulador, Thor Normandy y consola. No exige reproducir hashes hist?ricos. |
 | 4.1 — Orden de memoria | Pendiente | — | Pendiente. |
 | 4.2 — Estructuras compartidas | Pendiente | — | Pendiente. |
 | 4.3 — Estrés | Pendiente | — | Pendiente. |
@@ -389,3 +389,7 @@ Solo documentaci?n desde integration/me1; ninguna rama antigua integrada ni trab
 | 3.2a #124; T2081 y selecci?n T2074 que consume | Piloto cerrado sin candidata por orden; resultado publicado2c8e75ad:metadata/t2081/selection.json (0 sitios). No integrado: se descarta para esta entrega, conservando los artefactos; F3/3.2 sigue pendiente. |
 
 Comprobaci?n de pertenencia: `git merge-base --is-ancestor <commit> integration/me1` retorna0 para9c44c637,71145828,0f17de30,5acdfdc9,fea1d058,844e2d30,93ac9ec7,13cfdc03 y4461849d; retorna1 para2c8e75ad. La integraci?n de deltas o recibos no supone incorporar el historial entero de las ramas originales. No se propone cerrar F2 ni F3 ni retirar trabajo pendiente; sus validaciones y entregas siguen por separado.
+
+## T2214: composici?n F3/3.3 por orden810
+
+La paridad nueva de3.2 se incorpora dentro de la regeneraci?n completa3.3. Esta orden sustituye cualquier requisito hist?rico de reproducir el corpus anterior antes de avanzar. [Receta de recepci?n y composici?n](../metadata/tasks/T2214/recipe.json) basada en T2190: inventario de466 miembros, recibos nuevos, soporte dispatch/tablas de la misma generaci?n y objetivos Switch/Thor coherentes. E1 conserva generador y regeneraci?n; E2 prepara recepci?n sin ejecutar variantes. No hay PASS heredado para objetos nuevos. Se mantienen F2/F2a y su prioridad de entrega.
