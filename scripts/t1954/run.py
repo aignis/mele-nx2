@@ -18,6 +18,7 @@ def shell(s):return call(['shell',s])
 assert remaining()>60
 assert not (O/'game-attempt.launched').exists(), 'one game attempt only'
 m=json.loads((O/'manifest.json').read_text());inv=json.loads((O/'save-inventory.json').read_text());test=json.loads((R/'out/t1943-thor-console-load/enum-test.json').read_text());assert test['status']=='PASS_ENUM_GATE_QEMU'
+q=json.loads((O/'test.json').read_text());assert q['status']=='PASS_QEMU' and q['commit']==m['source_commit']
 assert inv['originals_verified'] and {x['kind'] for x in inv['slots']}=={'manual','autosave'}
 def verify_local():
  for x in inv['files']:
