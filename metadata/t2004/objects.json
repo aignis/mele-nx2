@@ -1,0 +1,36 @@
+{
+  "task": "T2004",
+  "source_commit": "bd33f1ec23fafcc596931ddd61a3f6c6c48fb516",
+  "objects": [
+    {
+      "member": "lift_videocore_bridge.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2004-f2-owned-submit/lift_videocore_bridge.o",
+      "sha256": "8387c61201c2cbdfdf6734c240659930569d4a86984cc7830ced6c40c6ac95d3",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2004-f2-owned-submit/lift_videocore_bridge.o.receipt.json",
+      "receipt_sha256": "009a7e42dc2e7324efdf1bde9cce662cf80c14a468e47bcd6782b198ed7954cf",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2004-f2-owned-submit/source/runtime/switch/source/lift_videocore_bridge.c",
+      "source_sha256": "9d213a2e388418f3218858dd9d6dd941f80d462ed291049a016ca98b9171c873"
+    },
+    {
+      "member": "backend.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2004-f2-owned-submit/backend.cpp.o",
+      "sha256": "b9858e874f0056843cb213703c806afc5c1293ba77fcb7460a48a7a07a3f3fbf",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2004-f2-owned-submit/backend.cpp.o.receipt.json",
+      "receipt_sha256": "7ed00c2a3781a4038f5f4eec17817a4747101a9a4fa8a428ebdf9433b7324656",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2004-f2-owned-submit/source/renderer/base133/layers/01/backend.cpp",
+      "source_sha256": "e6836435379c481f1ab93c038077c848452724d6f5a344449e2655f7498724fe"
+    },
+    {
+      "member": "src__video_core__amdgpu__liverpool.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2004-f2-owned-submit/src__video_core__amdgpu__liverpool.cpp.o",
+      "sha256": "4e2ae141a3698167eef52e794ae9f70495c7d1e9ab29e80ab51037bfe8de6fa7",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2004-f2-owned-submit/src__video_core__amdgpu__liverpool.cpp.o.receipt.json",
+      "receipt_sha256": "85cc7fead5432815253685cad06f324810a80f027374d7ec12f7d392be7b4d12",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2004-f2-owned-submit/source/renderer/base133/layers/09/liverpool.cpp",
+      "source_sha256": "a356fbb97fb16f5926adb4f29df77f124b0f02658d4019421e38a54b042c5dbb"
+    }
+  ],
+  "status": "PASS_TARGETED_OBJECTS",
+  "nro": false,
+  "physical": false
+}
