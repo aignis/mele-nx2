@@ -1,0 +1,53 @@
+{
+  "task": "T2181",
+  "source_commit": "506238816c9fae32768354fa0b1a5591f562cff0",
+  "link": "PASS",
+  "check_nro": "PASS",
+  "global_gate": {
+    "elf": "/mnt/v/masseffect/build/t2181-f2/F2-sinBucket-ME1-nx2.elf",
+    "sha256": "5c5ff2aaa07d9238b13e85679b441d4c1014505b50007ce95ef99b7a277f71d8",
+    "mode": "all SHF_EXECINSTR code ranges using ELF $x/$d mapping symbols",
+    "code_words_scanned": 43601682,
+    "pf_bridge_calls": 0,
+    "corpus_calls": 0,
+    "pass_zero_calls": true,
+    "hits": []
+  },
+  "qemu": "PASS",
+  "artifacts": {
+    "F2-sinBucket-ME1.elf": {
+      "bytes": 408070848,
+      "sha256": "b9ea3b50c246a5c941a472ee7448b335197c6e53e2caf30d457a3f75a2d79727"
+    },
+    "F2-sinBucket-ME1-nx2.elf": {
+      "bytes": 408070848,
+      "sha256": "5c5ff2aaa07d9238b13e85679b441d4c1014505b50007ce95ef99b7a277f71d8"
+    },
+    "F2-sinBucket-ME1.nro": {
+      "bytes": 182751288,
+      "sha256": "893c8909a89c535f132f70d523ab2690138ecd4b341553aa86bc4415c8b40594"
+    },
+    "F2-sinBucket-ME1.map": {
+      "bytes": 27940554,
+      "sha256": "efca18ebbc2401e388aab4265a299bb5dc124169b6acc43ad6d4ddfca6ce632c"
+    }
+  },
+  "configuration": {
+    "feature": 5572,
+    "game": "CUSA19500",
+    "interval": 0,
+    "frozen_at_construction": true,
+    "asset": "/mnt/v/masseffect/me1-sw2/out/t2181-f2/CUSA19500-submit-draw-interval.cfg",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "destination": "/switch/CUSA19500-submit-draw-interval.cfg",
+    "installation_required": true,
+    "console_state": "NOT_INSPECTED_NO_FTP",
+    "evidence": "metadata/t2169/verification.json; metadata/tasks/T2175/receipt.json"
+  },
+  "FTP": false,
+  "review": "PENDING",
+  "ISA": "PENDING",
+  "candidate_only": true,
+  "scope": "F2 sinBucket and sinPicked; #5572 OFF deployment asset required; graphics/performance pending Switch2",
+  "known_provenance_gap": "Inherited objects retained by hash; no global source-to-object PASS"
+}

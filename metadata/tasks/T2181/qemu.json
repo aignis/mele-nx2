@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "cases": 64,
+  "results": [
+    {
+      "command": [
+        "/mnt/v/masseffect/me1-sw2/out/127-cpu-jumptables/t1511/qemu/native",
+        "/mnt/v/masseffect/me1-sw2/out/126-cpu-jumptable/guest_image.bin",
+        "/mnt/v/masseffect/me1-sw2/out/t2181-f2/qemu-0.bin"
+      ],
+      "sha256": "bdb71a9fcbaefc7f8b6deda69a86d869bc62ae1ac34ce478ac22798c01b3f740",
+      "rc": 0
+    },
+    {
+      "command": [
+        "qemu-aarch64-static",
+        "/mnt/v/masseffect/me1-sw2/out/127-cpu-jumptables/t1511/qemu/arm",
+        "/mnt/v/masseffect/me1-sw2/out/126-cpu-jumptable/guest_image.bin",
+        "/mnt/v/masseffect/me1-sw2/out/t2181-f2/qemu-1.bin"
+      ],
+      "sha256": "bdb71a9fcbaefc7f8b6deda69a86d869bc62ae1ac34ce478ac22798c01b3f740",
+      "rc": 0
+    }
+  ],
+  "scope": "Directed inherited table-dispatch bank; not Horizon or GPU validation"
+}
