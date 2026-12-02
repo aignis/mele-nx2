@@ -1,0 +1,170 @@
+{
+  "task": "T1943",
+  "utc": "2026-12-02T09:41:38.874353+00:00",
+  "source_manifest_sha256": "bee874b9c703560acba88b9969260da08f09d5b2f83bc490fbf9f92855cd0573",
+  "original_root": "V:\\masseffect\\me1-sw2\\out\\thor-console-saves-20261202",
+  "working_root": "V:\\masseffect\\me1-sw2\\out\\t1948-thor-console-load\\seed",
+  "files": [
+    {
+      "relative": "268435457/M1.GamerProfile/sce_sys/param.sfo",
+      "sha256": "63e72734a9abeb614eedb2f56d1b079cd57785f89f113f3440c483896c6e8162",
+      "bytes": 1596
+    },
+    {
+      "relative": "268435457/M1.GamerProfile/sce_sys/icon0.png",
+      "sha256": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa",
+      "bytes": 52866
+    },
+    {
+      "relative": "268435457/M1.GamerProfile/GamerProfile.ps4sav",
+      "sha256": "a41d0a512fcd33b9f5a80a3b7bdce3a203566047f61852ae3c9cf3df0f9d3a5e",
+      "bytes": 2629
+    },
+    {
+      "relative": "268435457/METR.TrilogyGamerProfile/sce_sys/param.sfo",
+      "sha256": "d220f5d3e51d840dc21e725a92493ae1cc640779cdeea464c36b8fc12afd91f6",
+      "bytes": 1596
+    },
+    {
+      "relative": "268435457/METR.TrilogyGamerProfile/sce_sys/icon0.png",
+      "sha256": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa",
+      "bytes": 52866
+    },
+    {
+      "relative": "268435457/METR.TrilogyGamerProfile/TrilogyGamerProfile",
+      "sha256": "c4616b4b1c811cea473e68fb9dd29b4bdb020cf2f813df29aa509780538e1af6",
+      "bytes": 129
+    },
+    {
+      "relative": "268435457/M1.John00@AutoSave/sce_sys/param.sfo",
+      "sha256": "1f5181e66d64e396b9dea32ecc7bb5f764e530d412ea5ed08fa869c4d5dbdff6",
+      "bytes": 1596
+    },
+    {
+      "relative": "268435457/M1.John00@AutoSave/sce_sys/icon0.png",
+      "sha256": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa",
+      "bytes": 52866
+    },
+    {
+      "relative": "268435457/M1.John00@AutoSave/John00_AutoSave.ps4sav",
+      "sha256": "c99c2468c62a076152210fc7b5fbb77a34dbb32333c66e67438ad15a16f6cb81",
+      "bytes": 1051
+    },
+    {
+      "relative": "268435457/M1.Launcher@Profile/sce_sys/param.sfo",
+      "sha256": "3d6c372b68ca86c99c157410d33d13b76fa209a440847a1bac05e38889df8f7d",
+      "bytes": 1596
+    },
+    {
+      "relative": "268435457/M1.Launcher@Profile/sce_sys/icon0.png",
+      "sha256": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa",
+      "bytes": 52866
+    },
+    {
+      "relative": "268435457/M1.Launcher@Profile/Launcher_Profile",
+      "sha256": "102f24ff08ebf0eb3c00d567a12bbfd12fcc3b262b1f32a2b71fdee6a696226b",
+      "bytes": 122
+    },
+    {
+      "relative": "268435457/M1.John00@01/sce_sys/param.sfo",
+      "sha256": "83463e7aed39152b9fa67b34196897d7f3599c408346125281b2d09e06eba2fd",
+      "bytes": 1596
+    },
+    {
+      "relative": "268435457/M1.John00@01/sce_sys/icon0.png",
+      "sha256": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa",
+      "bytes": 52866
+    },
+    {
+      "relative": "268435457/M1.John00@01/John00_01.ps4sav",
+      "sha256": "76b321fd6b0f62715378041982ad5d2541505733a1721e94fb6faedc8d295e99",
+      "bytes": 1054
+    }
+  ],
+  "slots": [
+    {
+      "directory": "M1.John00@01",
+      "kind": "manual",
+      "psf": {
+        "MAINTITLE": "MASS EFFECT",
+        "SUBTITLE": "Save-0001",
+        "DETAIL": "John00_01",
+        "SAVEDATA_DIRECTORY": "M1.John00@01",
+        "SAVEDATA_LIST_PARAM": 0,
+        "TITLE_ID": "CUSA19500"
+      },
+      "payload_sha256": "9094abbaf544e7d0d7c1310303fd82562f10fc4ee0da6e2de2c74be9bda6d155",
+      "saved_map_strings": [
+        "MapNOR01",
+        "Level BIOA_NOR10_05_LAY.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_05_ART.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_05_DS1.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_05_SND.TheWorld:PersistentLevel",
+        "Level BIOA_GLO00_A_Opening_Flyby_CIN.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_13_LAY.TheWorld:PersistentLevel",
+        "Level BIOA_PRO00.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_01_LAY.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_01_ART.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_01_PLC.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_01_DS1.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_00_LAY.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_00_ART.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_00_PLC.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_00_DS1.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_00_SND.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_02_LAY.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_02_ART.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_02_DS1.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_02_SND.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_03_LAY.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_03_ART.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_03_DS1.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_03_SND.TheWorld:PersistentLevel"
+      ],
+      "limits": "Saved content only; not observed loaded guest state"
+    },
+    {
+      "directory": "M1.John00@AutoSave",
+      "kind": "autosave",
+      "psf": {
+        "MAINTITLE": "MASS EFFECT",
+        "SUBTITLE": " Auto Save",
+        "DETAIL": "John00_AutoSave",
+        "SAVEDATA_DIRECTORY": "M1.John00@AutoSave",
+        "SAVEDATA_LIST_PARAM": 0,
+        "TITLE_ID": "CUSA19500"
+      },
+      "payload_sha256": "19ad1be9f8fd626e745fb03871ad2df41480eaeee8965b782590ddb881eb0943",
+      "saved_map_strings": [
+        "MapNOR01",
+        "Level BIOA_NOR10_05_LAY.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_05_ART.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_05_DS1.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_05_SND.TheWorld:PersistentLevel",
+        "Level BIOA_GLO00_A_Opening_Flyby_CIN.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_13_LAY.TheWorld:PersistentLevel",
+        "Level BIOA_PRO00.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_01_LAY.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_01_ART.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_01_PLC.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_01_DS1.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_00_LAY.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_00_ART.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_00_PLC.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_00_DS1.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_00_SND.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_02_LAY.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_02_ART.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_02_DS1.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_02_SND.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_03_LAY.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_03_ART.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_03_DS1.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_03_SND.TheWorld:PersistentLevel"
+      ],
+      "limits": "Saved content only; not observed loaded guest state"
+    }
+  ],
+  "originals_verified": true,
+  "script_started": false
+}

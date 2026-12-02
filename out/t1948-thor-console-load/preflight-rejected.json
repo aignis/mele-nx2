@@ -1,0 +1,6 @@
+{
+  "returncode": "9",
+  "guest_entered": false,
+  "reason": "Preserved T1943 provider rejected a T1948 directory prefix before guest initialization",
+  "startup_log_sha256": "8c7fd57787dffdcc4d204af673a4a231acba6d44efa1900a30e745c4b90d6019"
+}

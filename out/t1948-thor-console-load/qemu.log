@@ -1,0 +1,5 @@
+T1948_ARMED guest_pc=0xcb0f20 host_pc=0x4007c4 original=f87a6b90 replacement=brk0 eax=x19
+T1948_RETURN guest_pc=0xcb0f20 eax=0 W=0x1000 host_pc=0x4007c4
+T1948_RETURN guest_pc=0xcb0f20 eax=1 W=0x1000 host_pc=0x4007c4
+T1948_IDENTITY valid=1 root=MapNOR01 match=1 error=ok script=disabled await_neutral_pad=1
+PASS_QEMU: FName ASCII/UTF16/suffix; null/range/unreadable/cycle/length; exact trap fail+success and LDR replay; script disabled
