@@ -37,6 +37,6 @@ for row in rows:
  nm=subprocess.check_output(['/opt/devkitpro/devkitA64/bin/aarch64-none-elf-nm',row['path']],text=True)
  assert not any(token in nm for token in ['t2217_trace_','lift_rt_emit','lift_rt_active','__wrap_threadCreate','__wrap_threadClose']),row['member']
 v=dict(task='T2309',status='PASS_FRESH_OFF_RUNTIME_CLOSURE',source_commit=r['source_commit'],configuration=r['configuration'],objects=rows,reserved=r['reserved'],symbol_gate='No ABI2 trace ring/hooks or lifecycle wrapper symbols in selected OFF objects',project_header_gate='Current committed CPU/context headers captured in compiler receipts; ABI validation at link',pending=['Link F3 corpus and dispatch; QEMU/check_nro/global_gate/review/ISA before upload'],NRO=False,Thor_used=False,tests_repeated=False)
-dump('verification.json',v);M=W/'metadata/tasks/T2262';M.mkdir(parents=True,exist_ok=True)
+dump('verification.json',v);M=W/'metadata/tasks/T2309';M.mkdir(parents=True,exist_ok=True)
 for n in ['recipe.json','objects.json','verification.json']:shutil.copy2(O/n,M/n)
-print('PASS6_OFF_SUBSET_NO_LINK',flush=True)
+print('PASS55_OFF_RUNTIME_NO_LINK',flush=True)
