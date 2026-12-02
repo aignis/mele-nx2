@@ -13,7 +13,7 @@ for u in recipe['units']:
  probe=cmd.copy(); probe[probe.index('-c')]='-M';probe[probe.index('-o')+1]=str(W/'dependencies.txt')
  result=subprocess.run(probe,cwd=W,stdout=subprocess.DEVNULL,stderr=subprocess.PIPE);assert result.returncode==0,result.stderr.decode()[-2000:]
  deps=dep.read_text().replace('\\\n',' ').split(':',1)[1].split()
- before={p:sha(p) for p in deps if pathlib.Path(p).is_file()}; headers=[(pathlib.Path(p).relative_to(R).as_posix(),p) for p in before if pathlib.Path(p).is_relative_to(R) and p!=str(src)]
+ before={p:sha(p) for p in deps if pathlib.Path(p).is_file()}; headers=[(pathlib.Path(p).relative_to(R).as_posix().replace('header-overlay/','renderer/base133/base/'),p) for p in before if pathlib.Path(p).is_relative_to(R) and p!=str(src)]
  rec=O/(u['unit']+'.receipt.json')
  receipt,rc,stdout,stderr=compile_with_receipt(object_path=str(obj),object_name=u['unit'],receipt_path=str(rec),command=cmd,source_repo=recipe['source_repo'],source_commit=recipe['source_commit'],sources=[(gp,str(src))],headers=headers,depfile=str(dep),depfile_repo_root=str(R))
  (O/(u['unit']+'.log')).write_text(stdout+stderr);assert rc==0,(u['unit'],stderr[-2000:])
