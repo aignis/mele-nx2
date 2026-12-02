@@ -1,5 +1,5 @@
 {
-  "task": "T1774",
+  "task": "T1776",
   "status": "WAITING_FINAL_LINK_VERIFICATION",
   "verdict": "PENDING",
   "global_pass": false,
@@ -131,5 +131,7 @@
     "Object ISA only; no final PASS or upload approval",
     "No renderer changes, compilation, link, FTP or repeated functional banks",
     "Inherited source-object provenance remains outside this ISA preparation"
-  ]
+  ],
+  "blocking_input": "/mnt/v/masseffect/me1-sw2/out/night-20261201/L01-renderer-lab/verification.json",
+  "prepared_script_sha256": "a10aaef5cf75dea41f140d8bc0b2bd2c12a654a5a5a5bd91eb0d7a2c8b864306"
 }
