@@ -1,0 +1,10 @@
+{
+  "elf": "/mnt/v/masseffect/me1-sw2/out/t2000-thor-f1a/lift-host-thor-f1a-t2000",
+  "sha256": "b963a5cd437ab5347937fdd85a62019bb4d7d0fa48887585384e4dda50d217cf",
+  "mode": "all SHF_EXECINSTR code ranges using ELF $x/$d mapping symbols",
+  "code_words_scanned": 41498311,
+  "pf_bridge_calls": 0,
+  "corpus_calls": 0,
+  "pass_zero_calls": true,
+  "hits": []
+}
