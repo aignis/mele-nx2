@@ -1,0 +1,10 @@
+{
+  "I06-packed-cache": {
+    "sha256": "036d90b1398ff3e9246cd9e079c51796e6aef969d7eb86bdc33766b338883b0a",
+    "path": "out/night-20261201/I06-packed-cache/I06-packed-cache-ME1.nro"
+  },
+  "I07-hit-prologue": {
+    "sha256": "e8fd78e3dc4cf00bb874da89d49f4d8250c26bd0d1f9af0296bed68d3779612e",
+    "path": "out/night-20261201/I07-hit-prologue/I07-hit-prologue-ME1.nro"
+  }
+}

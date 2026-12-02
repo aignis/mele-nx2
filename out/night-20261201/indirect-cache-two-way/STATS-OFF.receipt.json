@@ -1,0 +1,72 @@
+{
+  "schema_version": "2.0",
+  "producer_kind": "compile_wrapper",
+  "producer_tool": "compile_with_receipt.py",
+  "started_utc": "2026-12-02T04:53:37.375195Z",
+  "finished_utc": "2026-12-02T04:53:37.399534Z",
+  "duration_s": 0.024379,
+  "cwd": "/tmp/me1-build/t1870",
+  "toolchain": {
+    "compiler_path": "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+    "compiler_realpath": "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+    "compiler_sha256": "9504c291350607593defc0bf3d042d5ed5eb61668d2ca0b22594f7174d952a4b",
+    "compiler_version": "aarch64-none-elf-gcc (devkitA64) 15.2.0"
+  },
+  "command": [
+    "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+    "-g",
+    "-Wall",
+    "-Wextra",
+    "-O2",
+    "-ffunction-sections",
+    "-mcpu=cortex-a78c+crypto",
+    "-mtp=soft",
+    "-fPIE",
+    "-D__SWITCH__",
+    "-DLIFT_INDIRECT_CACHE",
+    "-DLIFT_INDIRECT_PACKED_CACHE=1",
+    "-I/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-cache-two-way",
+    "-DLIFT_INDIRECT_HIT_PROLOGUE=1",
+    "-DLIFT_INDIRECT_STATS",
+    "-c",
+    "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-cache-two-way/candidate.S",
+    "-o",
+    "/tmp/me1-build/t1870/STATS-OFF.o"
+  ],
+  "compile_returncode": 0,
+  "sources": [
+    {
+      "origin": "git",
+      "repo": "/home/icasula/e1-spin-fastpath/src",
+      "commit": "0a2d90df2e1c14bb6c032e07c089b08b14d89fc7",
+      "git_path": "out/night-20261201/indirect-cache-two-way/candidate.S",
+      "git_blob_oid": "cf7b43978e188549ec49248998b5f5ac7bdf8dac",
+      "git_blob_sha256": "bb906b3dfbcfbee50565b8c7a10c5e1c0d9eb38fb9f37c19a949465d1642a1b1",
+      "local_path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-cache-two-way/candidate.S",
+      "sha256_before": "bb906b3dfbcfbee50565b8c7a10c5e1c0d9eb38fb9f37c19a949465d1642a1b1",
+      "sha256_after": "bb906b3dfbcfbee50565b8c7a10c5e1c0d9eb38fb9f37c19a949465d1642a1b1"
+    }
+  ],
+  "headers": [
+    {
+      "origin": "git",
+      "repo": "/home/icasula/e1-spin-fastpath/src",
+      "commit": "0a2d90df2e1c14bb6c032e07c089b08b14d89fc7",
+      "git_path": "out/night-20261201/indirect-cache-two-way/guest_context_asm.h",
+      "git_blob_oid": "e469c5ccca07bdfb360504d1d7e5c2e821ea1d5e",
+      "git_blob_sha256": "ac0861b220f1fcf1d4c60c723ed8ce542c6c8ce582270d97baaab073c3d103b4",
+      "local_path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-cache-two-way/guest_context_asm.h",
+      "sha256_before": "ac0861b220f1fcf1d4c60c723ed8ce542c6c8ce582270d97baaab073c3d103b4",
+      "sha256_after": "ac0861b220f1fcf1d4c60c723ed8ce542c6c8ce582270d97baaab073c3d103b4"
+    }
+  ],
+  "depfile": null,
+  "transformations": [],
+  "object": {
+    "name": "STATS-OFF.o",
+    "path": "/tmp/me1-build/t1870/STATS-OFF.o",
+    "sha256": "9db484c70f3a544bff992966ca09c00820acb1e222b2246763ac9a4af6473271",
+    "size_bytes": 5272
+  },
+  "receipt_digest_sha256": "1b02cbca18f7c945025381f3b4adbcd660e9c641f9e51200bea689986d77ae5f"
+}
