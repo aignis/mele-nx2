@@ -1,0 +1,11 @@
+/mnt/v/masseffect/wt-e1-native-compose/scripts/t1948/main.c: In function ‘main’:
+/mnt/v/masseffect/wt-e1-native-compose/scripts/t1948/main.c:207:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  207 |         if(++intervals>120)return 8;p=*e?e+1:e;
+      |         ^~
+/mnt/v/masseffect/wt-e1-native-compose/scripts/t1948/main.c:207:37: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  207 |         if(++intervals>120)return 8;p=*e?e+1:e;
+      |                                     ^
+/mnt/v/masseffect/wt-e1-native-compose/scripts/t1948/main.c: At top level:
+/mnt/v/masseffect/wt-e1-native-compose/scripts/t1948/main.c:167:13: warning: ‘host_enable_samples’ defined but not used [-Wunused-function]
+  167 | static void host_enable_samples(void) {
+      |             ^~~~~~~~~~~~~~~~~~~

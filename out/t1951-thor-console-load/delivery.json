@@ -1,0 +1,364 @@
+{
+  "task": "T1951",
+  "status": "BOUNDED_NO_NORMANDY_RETURN",
+  "binary": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t1951-thor-console-load/lift-host-thor133-t1951",
+    "sha256": "73001d8be850bf6a7ee3ab1313f94ab581820e4924c82a4a32a1e2c5bdafbd46",
+    "bytes": 323005928
+  },
+  "reference_commit": "5c7be91761e224069b64ce5c5207cb4826908cd8",
+  "source_commit": "cae2b07d",
+  "compile_blob_checks": [
+    {
+      "path": "scripts/t1948/main.c",
+      "commit": "cae2b07d64e5b7809121562c22432270af9ddc2e",
+      "sha256": "98c14afcfbf450c8cff0d21ee83badd0c2e5b506141beaee22841e8935575a79"
+    },
+    {
+      "path": "scripts/t1948/witness.h",
+      "commit": "cae2b07d64e5b7809121562c22432270af9ddc2e",
+      "sha256": "c9c5e247e7f44a597e0f4c53cb3e769e6b272fcdb536c85fdc1eca1e32886e9e"
+    },
+    {
+      "path": "scripts/t1948/decode.h",
+      "commit": "cae2b07d64e5b7809121562c22432270af9ddc2e",
+      "sha256": "88e7edd3e69605fe37b341847accc8faf14fc93a96311029c3e7129f4d2d3d9f"
+    },
+    {
+      "path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_guest_arena.h",
+      "commit": "cae2b07d64e5b7809121562c22432270af9ddc2e",
+      "sha256": "4578bbf0db7907a2262619fa2e4e84969634d596a6c2942edb8059744af60aac"
+    }
+  ],
+  "provenance": "PARTIAL_DIAGNOSTIC; inherited objects retained by hash, not rebuilt",
+  "corpus_count": 466,
+  "table_count": 8,
+  "ret_probe": {
+    "success_symbol": "L_fn_0xcab110_loc_0xcb0efa",
+    "success_host_pc": "0x4c4cfc4",
+    "guest_ret": "0xcb0f20",
+    "host_pc": "0x4c4d0e0",
+    "original": "f87a6b90",
+    "method": "BRK; SIGTRAP emulates LDR X16,[X28,X26]; other registers and NZCV preserved"
+  },
+  "success_return_observed": true,
+  "active_world": {
+    "eax": 1,
+    "guest_pc": "0xcb0f20",
+    "W": "0x30536b00",
+    "valid": true,
+    "root_matches_MapNOR01": false,
+    "error": "ok",
+    "nodes": [
+      {
+        "object": "0x30536b00",
+        "outer": "0x2f0b7c10",
+        "id": 900614,
+        "number": 0,
+        "entry": "0x2586016",
+        "name": "TheWorld"
+      },
+      {
+        "object": "0x2f0b7c10",
+        "outer": "0x0",
+        "id": 537295878,
+        "number": 0,
+        "entry": "0x10068c66",
+        "name": "BIOA_PRO00"
+      }
+    ]
+  },
+  "all_return_worlds": [
+    {
+      "eax": 1,
+      "guest_pc": "0xcb0f20",
+      "W": "0x34338c20",
+      "valid": true,
+      "root_matches_MapNOR01": false,
+      "error": "ok",
+      "nodes": [
+        {
+          "object": "0x34338c20",
+          "outer": "0x2c19b770",
+          "id": 900614,
+          "number": 0,
+          "entry": "0x2586016",
+          "name": "TheWorld"
+        },
+        {
+          "object": "0x2c19b770",
+          "outer": "0x0",
+          "id": 537781511,
+          "number": 0,
+          "entry": "0x100df567",
+          "name": "entrymenu"
+        }
+      ]
+    },
+    {
+      "eax": 1,
+      "guest_pc": "0xcb0f20",
+      "W": "0x30536b00",
+      "valid": true,
+      "root_matches_MapNOR01": false,
+      "error": "ok",
+      "nodes": [
+        {
+          "object": "0x30536b00",
+          "outer": "0x2f0b7c10",
+          "id": 900614,
+          "number": 0,
+          "entry": "0x2586016",
+          "name": "TheWorld"
+        },
+        {
+          "object": "0x2f0b7c10",
+          "outer": "0x0",
+          "id": 537295878,
+          "number": 0,
+          "entry": "0x10068c66",
+          "name": "BIOA_PRO00"
+        }
+      ]
+    }
+  ],
+  "world_at_cut": [
+    "T1948_CUT W=0x30536b00 valid=1 error=ok success_observed=0 script=disabled",
+    "T1948_CUT_NODE index=0 object=0x30536b00 outer=0x2f0b7c10 id=900614 number=0 name=TheWorld",
+    "T1948_CUT_NODE index=1 object=0x2f0b7c10 outer=0x0 id=537295878 number=0 name=BIOA_PRO00"
+  ],
+  "save_metadata": [
+    {
+      "kind": "manual",
+      "psf": {
+        "MAINTITLE": "MASS EFFECT",
+        "SUBTITLE": "Save-0001",
+        "DETAIL": "John00_01",
+        "SAVEDATA_DIRECTORY": "M1.John00@01",
+        "SAVEDATA_LIST_PARAM": 0,
+        "TITLE_ID": "CUSA19500"
+      },
+      "saved_map_strings": [
+        "MapNOR01",
+        "Level BIOA_NOR10_05_LAY.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_05_ART.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_05_DS1.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_05_SND.TheWorld:PersistentLevel",
+        "Level BIOA_GLO00_A_Opening_Flyby_CIN.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_13_LAY.TheWorld:PersistentLevel",
+        "Level BIOA_PRO00.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_01_LAY.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_01_ART.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_01_PLC.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_01_DS1.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_00_LAY.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_00_ART.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_00_PLC.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_00_DS1.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_00_SND.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_02_LAY.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_02_ART.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_02_DS1.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_02_SND.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_03_LAY.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_03_ART.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_03_DS1.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_03_SND.TheWorld:PersistentLevel"
+      ]
+    },
+    {
+      "kind": "autosave",
+      "psf": {
+        "MAINTITLE": "MASS EFFECT",
+        "SUBTITLE": " Auto Save",
+        "DETAIL": "John00_AutoSave",
+        "SAVEDATA_DIRECTORY": "M1.John00@AutoSave",
+        "SAVEDATA_LIST_PARAM": 0,
+        "TITLE_ID": "CUSA19500"
+      },
+      "saved_map_strings": [
+        "MapNOR01",
+        "Level BIOA_NOR10_05_LAY.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_05_ART.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_05_DS1.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_05_SND.TheWorld:PersistentLevel",
+        "Level BIOA_GLO00_A_Opening_Flyby_CIN.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_13_LAY.TheWorld:PersistentLevel",
+        "Level BIOA_PRO00.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_01_LAY.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_01_ART.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_01_PLC.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_01_DS1.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_00_LAY.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_00_ART.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_00_PLC.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_00_DS1.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_00_SND.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_02_LAY.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_02_ART.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_02_DS1.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_02_SND.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_03_LAY.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_03_ART.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_03_DS1.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_03_SND.TheWorld:PersistentLevel"
+      ]
+    }
+  ],
+  "comparison": {
+    "expected_root": "MapNOR01",
+    "observed_root": "BIOA_PRO00",
+    "match": false,
+    "observed_package_in_saved_levels": [
+      {
+        "kind": "manual",
+        "matching_strings": [
+          "Level BIOA_PRO00.TheWorld:PersistentLevel"
+        ]
+      },
+      {
+        "kind": "autosave",
+        "matching_strings": [
+          "Level BIOA_PRO00.TheWorld:PersistentLevel"
+        ]
+      }
+    ]
+  },
+  "neutral_release_observed": false,
+  "start_utc": "Wed Dec  2 09:48:10 UTC 2026",
+  "end_utc": "Wed Dec  2 09:58:10 UTC 2026",
+  "watchdog_seconds": 600,
+  "deadline_utc": "2026-12-02T11:10:00Z",
+  "returncode": "124",
+  "stop_reason": "watchdog_timeout",
+  "pad_masks": [
+    "0x0",
+    "0x4000"
+  ],
+  "fatal_lines": [],
+  "originals_unchanged": true,
+  "save_files_unchanged": [
+    {
+      "path": "268435457/M1.GamerProfile/sce_sys/param.sfo",
+      "before_sha256": "63e72734a9abeb614eedb2f56d1b079cd57785f89f113f3440c483896c6e8162",
+      "after_sha256": "63e72734a9abeb614eedb2f56d1b079cd57785f89f113f3440c483896c6e8162"
+    },
+    {
+      "path": "268435457/M1.GamerProfile/sce_sys/icon0.png",
+      "before_sha256": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa",
+      "after_sha256": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa"
+    },
+    {
+      "path": "268435457/M1.GamerProfile/GamerProfile.ps4sav",
+      "before_sha256": "a41d0a512fcd33b9f5a80a3b7bdce3a203566047f61852ae3c9cf3df0f9d3a5e",
+      "after_sha256": "a41d0a512fcd33b9f5a80a3b7bdce3a203566047f61852ae3c9cf3df0f9d3a5e"
+    },
+    {
+      "path": "268435457/METR.TrilogyGamerProfile/sce_sys/param.sfo",
+      "before_sha256": "d220f5d3e51d840dc21e725a92493ae1cc640779cdeea464c36b8fc12afd91f6",
+      "after_sha256": "d220f5d3e51d840dc21e725a92493ae1cc640779cdeea464c36b8fc12afd91f6"
+    },
+    {
+      "path": "268435457/METR.TrilogyGamerProfile/sce_sys/icon0.png",
+      "before_sha256": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa",
+      "after_sha256": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa"
+    },
+    {
+      "path": "268435457/METR.TrilogyGamerProfile/TrilogyGamerProfile",
+      "before_sha256": "c4616b4b1c811cea473e68fb9dd29b4bdb020cf2f813df29aa509780538e1af6",
+      "after_sha256": "c4616b4b1c811cea473e68fb9dd29b4bdb020cf2f813df29aa509780538e1af6"
+    },
+    {
+      "path": "268435457/M1.John00@AutoSave/sce_sys/param.sfo",
+      "before_sha256": "1f5181e66d64e396b9dea32ecc7bb5f764e530d412ea5ed08fa869c4d5dbdff6",
+      "after_sha256": "1f5181e66d64e396b9dea32ecc7bb5f764e530d412ea5ed08fa869c4d5dbdff6"
+    },
+    {
+      "path": "268435457/M1.John00@AutoSave/sce_sys/icon0.png",
+      "before_sha256": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa",
+      "after_sha256": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa"
+    },
+    {
+      "path": "268435457/M1.John00@AutoSave/John00_AutoSave.ps4sav",
+      "before_sha256": "c99c2468c62a076152210fc7b5fbb77a34dbb32333c66e67438ad15a16f6cb81",
+      "after_sha256": "c99c2468c62a076152210fc7b5fbb77a34dbb32333c66e67438ad15a16f6cb81"
+    },
+    {
+      "path": "268435457/M1.Launcher@Profile/sce_sys/param.sfo",
+      "before_sha256": "3d6c372b68ca86c99c157410d33d13b76fa209a440847a1bac05e38889df8f7d",
+      "after_sha256": "3d6c372b68ca86c99c157410d33d13b76fa209a440847a1bac05e38889df8f7d"
+    },
+    {
+      "path": "268435457/M1.Launcher@Profile/sce_sys/icon0.png",
+      "before_sha256": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa",
+      "after_sha256": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa"
+    },
+    {
+      "path": "268435457/M1.Launcher@Profile/Launcher_Profile",
+      "before_sha256": "102f24ff08ebf0eb3c00d567a12bbfd12fcc3b262b1f32a2b71fdee6a696226b",
+      "after_sha256": "102f24ff08ebf0eb3c00d567a12bbfd12fcc3b262b1f32a2b71fdee6a696226b"
+    },
+    {
+      "path": "268435457/M1.John00@01/sce_sys/param.sfo",
+      "before_sha256": "83463e7aed39152b9fa67b34196897d7f3599c408346125281b2d09e06eba2fd",
+      "after_sha256": "83463e7aed39152b9fa67b34196897d7f3599c408346125281b2d09e06eba2fd"
+    },
+    {
+      "path": "268435457/M1.John00@01/sce_sys/icon0.png",
+      "before_sha256": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa",
+      "after_sha256": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa"
+    },
+    {
+      "path": "268435457/M1.John00@01/John00_01.ps4sav",
+      "before_sha256": "76b321fd6b0f62715378041982ad5d2541505733a1721e94fb6faedc8d295e99",
+      "after_sha256": "76b321fd6b0f62715378041982ad5d2541505733a1721e94fb6faedc8d295e99"
+    }
+  ],
+  "trace": {
+    "path": "device/startup.log.gz",
+    "sha256": "ecfe7e85fa08e07bbc4e96536ce1d0d0fd3675d564978149b92eeea2490cb166",
+    "uncompressed_sha256": "440fe92e680c1a89b27142428333c6cb6a5d6e4d4537c57b9cddb60ff87da8ed"
+  },
+  "claims": {
+    "Normandy": false,
+    "restored": false,
+    "sampling": false,
+    "physical_Switch": false
+  },
+  "limits": [
+    "One game attempt; entrymenu keeps CROSS enabled, only successful MapNOR01 disables it",
+    "No profile, renderer, NRO or alternative navigation",
+    "Opening NOR packages and TheWorld publication alone are not certification"
+  ],
+  "cut_thread_states": [
+    "HOST_FLAG_FINAL value=0x00000000 reads=0 changes=0 current_slot=-1 last_hle=scePthreadMutexUnlock",
+    "HOST_THREAD_STATE main= RUNNING fn=0x80 hle=see_wait_trace",
+    "HOST_THREAD_STATE slot=0 state=RUNNING fn=0x2d4b0 sp=0x60ffe00 hle=not-in-HLE current=0",
+    "HOST_THREAD_STATE slot=1 state=RUNNING fn=0x2d4b0 sp=0x61ffe00 hle=not-in-HLE current=0",
+    "HOST_THREAD_STATE slot=2 state=RUNNING fn=0x2d4b0 sp=0x62ffe00 hle=not-in-HLE current=0",
+    "HOST_THREAD_STATE slot=3 state=RUNNING fn=0x2d4b0 sp=0x63ffe00 hle=not-in-HLE current=0",
+    "HOST_THREAD_STATE slot=4 state=RUNNING fn=0x163f490 sp=0x64ffe00 hle=not-in-HLE current=0",
+    "HOST_THREAD_STATE slot=5 state=RUNNING fn=0x163f490 sp=0x65ffe00 hle=not-in-HLE current=0",
+    "HOST_THREAD_STATE slot=6 state=RUNNING fn=0x163f490 sp=0x66ffe00 hle=not-in-HLE current=0",
+    "HOST_THREAD_STATE slot=7 state=RUNNING fn=0x163f490 sp=0x67ffe00 hle=not-in-HLE current=0",
+    "HOST_THREAD_STATE slot=8 state=RUNNING fn=0x16446c0 sp=0x68ffe00 hle=not-in-HLE current=0",
+    "HOST_THREAD_STATE slot=9 state=RUNNING fn=0x16446c0 sp=0x69ffe00 hle=not-in-HLE current=0",
+    "HOST_THREAD_STATE slot=10 state=RUNNING fn=0x11c960 sp=0x6affe00 hle=not-in-HLE current=0",
+    "HOST_THREAD_STATE slot=11 state=RUNNING fn=0x60b6d0 sp=0x6bffe00 hle=not-in-HLE current=0",
+    "HOST_THREAD_STATE slot=12 state=RUNNING fn=0x60b6d0 sp=0x6cffe00 hle=not-in-HLE current=0",
+    "HOST_THREAD_STATE slot=13 state=RUNNING fn=0x60b6d0 sp=0x6dffe00 hle=not-in-HLE current=0",
+    "HOST_THREAD_STATE slot=14 state=RUNNING fn=0x60b6d0 sp=0x6effe00 hle=not-in-HLE current=0",
+    "HOST_THREAD_STATE slot=15 state=RUNNING fn=0x16446c0 sp=0x6fffe00 hle=not-in-HLE current=0",
+    "HOST_THREAD_STATE slot=18 state=RUNNING fn=0x64d2a0 sp=0x72ffe00 hle=not-in-HLE current=0",
+    "HOST_THREAD_STATE slot=19 state=RUNNING fn=0x669e20 sp=0x73ffe00 hle=not-in-HLE current=0",
+    "HOST_THREAD_STATE slot=20 state=RUNNING fn=0x163f490 sp=0x74ffe00 hle=not-in-HLE current=0",
+    "HOST_THREAD_STATE slot=21 state=RUNNING fn=0x163f490 sp=0x75ffe00 hle=not-in-HLE current=0",
+    "HOST_THREAD_STATE slot=22 state=RUNNING fn=0x163f490 sp=0x76ffe00 hle=not-in-HLE current=0",
+    "HOST_THREAD_STATE slot=23 state=RUNNING fn=0x163f490 sp=0x77ffe00 hle=not-in-HLE current=0",
+    "HOST_THREAD_STATE slot=24 state=RUNNING fn=0x205010 sp=0x78ffe00 hle=not-in-HLE current=0",
+    "HOST_THREAD_STATE slot=25 state=RUNNING fn=0x205010 sp=0x79ffe00 hle=not-in-HLE current=0",
+    "HOST_THREAD_STATE slot=26 state=RUNNING fn=0x205010 sp=0x7affe00 hle=not-in-HLE current=0",
+    "HOST_THREAD_STATE slot=27 state=RUNNING fn=0x11c970 sp=0x7bffe00 hle=not-in-HLE current=0"
+  ],
+  "cut_success_flag_meaning": "T1948_CUT success_observed is the Normandy goal latch, not any successful guest return"
+}

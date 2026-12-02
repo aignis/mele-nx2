@@ -1,0 +1,260 @@
+T1948_ARMED guest_pc=0xcb0f20 host_pc=0x4c4d0e0 original=f87a6b90 replacement=brk0 eax=x19
+T1948_RETURN guest_pc=0xcb0f20 eax=1 W=0x34338c20 host_pc=0x4c4d0e0
+T1948_IDENTITY valid=1 root=entrymenu match=0 error=ok script=continues await_neutral_pad=0
+T1948_RETURN guest_pc=0xcb0f20 eax=1 W=0x30536b00 host_pc=0x4c4d0e0
+T1948_IDENTITY valid=1 root=BIOA_PRO00 match=0 error=ok script=continues await_neutral_pad=0
+T1948_CUT W=0x30536b00 valid=1 error=ok success_observed=0 script=disabled
+T1948_CUT_NODE index=0 object=0x30536b00 outer=0x2f0b7c10 id=900614 number=0 name=TheWorld
+T1948_CUT_NODE index=1 object=0x2f0b7c10 outer=0x0 id=537295878 number=0 name=BIOA_PRO00
+T1943_ENUM_INIT handled=1 ret=0x0
+T1943_ENUM_RESULT handled=1 ret=0x0 hits=2 count=2
+T1943_SAVE_ENUM M1.John00@01
+T1943_SAVE_ENUM M1.John00@AutoSave
+T1943_ENUM_GATE manual=1 autosave=1 terminate_handled=1 terminate_ret=0x0 script=permitted
+PAD_SCRIPT first_readT1943_HLE sceKernelGetProcessTimeCounter site=0x1cf4ce0 ret=0x4b36c4db354 rsp=0x6fffd60 a3=0x3e80 a4=0x129eb788 a5=0x120762c0
+PAD_SCRIPT t=3.02 mask=0x4000 reads=120
+PAD_SCRIPT t=3.32 mask=0x0 reads=136
+PAD_SCRIPT t=8.02 mask=0x4000 reads=396
+PAD_SCRIPT t=8.31 mask=0x0 reads=412
+PAD_SCRIPT t=13.00 mask=0x4000 reads=632
+PAD_SCRIPT t=18.32 mask=0x0 reads=634
+PAD_SCRIPT t=33.06 mask=0x4000 reads=648
+PAD_SCRIPT t=33.31 mask=0x0 reads=652
+PAD_SCRIPT t=38.07 mask=0x4000 reads=716
+PAD_SCRIPT t=38.32 mask=0x0 reads=720
+PAD_SCRIPT t=43.02 mask=0x4000 reads=787
+PAD_SCRIPT t=43.35 mask=0x0 reads=791
+PAD_SCRIPT t=48.04 mask=0x4000 reads=869
+PAD_SCRIPT t=48.35 mask=0x0 reads=874
+PAD_SCRIPT t=53.03 mask=0x4000 reads=952
+PAD_SCRIPT t=53.32 mask=0x0 reads=957
+PAD_SCRIPT t=58.03 mask=0x4000 reads=1037
+PAD_SCRIPT t=58.33 mask=0x0 reads=1042
+PAD_SCRIPT t=63.02 mask=0x4000 reads=1123
+PAD_SCRIPT t=63.32 mask=0x0 reads=1128
+PAD_SCRIPT t=68.03 mask=0x4000 reads=1209
+PAD_SCRIPT t=68.31 mask=0x0 reads=1214
+PAD_SCRIPT t=73.01 mask=0x4000 reads=1294
+PAD_SCRIPT t=73.36 mask=0x0 reads=1300
+PAD_SCRIPT t=78.03 mask=0x4000 reads=1382
+PAD_SCRIPT t=78.31 mask=0x0 reads=1387
+PAD_SCRIPT t=83.02 mask=0x4000 reads=1468
+PAD_SCRIPT t=83.30 mask=0x0 reads=1473
+PAD_SCRIPT t=88.02 mask=0x4000 reads=1555
+PAD_SCRIPT t=88.32 mask=0x0 reads=1560
+PAD_SCRIPT t=93.01 mask=0x4000 reads=1641
+PAD_SCRIPT t=93.34 mask=0x0 reads=1647
+PAD_SCRIPT t=98.01 mask=0x4000 reads=1727
+PAD_SCRIPT t=98.36 mask=0x0 reads=1733
+PAD_SCRIPT t=103.03 mask=0x4000 reads=1814
+PAD_SCRIPT t=103.32 mask=0x0 reads=1819
+PAD_SCRIPT t=108.05 mask=0x4000 reads=1902
+PAD_SCRIPT t=108.33 mask=0x0 reads=1907
+PAD_SCRIPT t=113.05 mask=0x4000 reads=1989
+PAD_SCRIPT t=113.34 mask=0x0 reads=1994
+PAD_SCRIPT t=118.02 mask=0x4000 reads=2074
+PAD_SCRIPT t=118.36 mask=0x0 reads=2080
+PAD_SCRIPT t=123.05 mask=0x4000 reads=2160
+PAD_SCRIPT t=123.32 mask=0x0 reads=2165
+PAD_SCRIPT t=128.03 mask=0x4000 reads=2246
+PAD_SCRIPT t=128.33 mask=0x0 reads=2251
+PAD_SCRIPT t=133.01 mask=0x4000 reads=2332
+PAD_SCRIPT t=133.35 mask=0x0 reads=2338
+PAD_SCRIPT t=138.00 mask=0x4000 reads=2419
+PAD_SCRIPT t=138.30 mask=0x0 reads=2424
+PAD_SCRIPT t=143.00 mask=0x4000 reads=2505
+PAD_SCRIPT t=143.32 mask=0x0 reads=2510
+PAD_SCRIPT t=148.04 mask=0x4000 reads=2592
+PAD_SCRIPT t=148.33 mask=0x0 reads=2597
+PAD_SCRIPT t=153.02 mask=0x4000 reads=2678
+PAD_SCRIPT t=153.33 mask=0x0 reads=2683
+PAD_SCRIPT t=158.01 mask=0x4000 reads=2765
+PAD_SCRIPT t=158.35 mask=0x0 reads=2771
+PAD_SCRIPT t=163.01 mask=0x4000 reads=2852
+PAD_SCRIPT t=163.30 mask=0x0 reads=2857
+PAD_SCRIPT t=168.01 mask=0x4000 reads=2938
+PAD_SCRIPT t=168.30 mask=0x0 reads=2943
+PAD_SCRIPT t=173.02 mask=0x4000 reads=3024
+PAD_SCRIPT t=173.31 mask=0x0 reads=3029
+PAD_SCRIPT t=178.05 mask=0x4000 reads=3112
+PAD_SCRIPT t=178.35 mask=0x0 reads=3117
+PAD_SCRIPT t=183.05 mask=0x4000 reads=3198
+PAD_SCRIPT t=183.34 mask=0x0 reads=3203
+PAD_SCRIPT t=188.01 mask=0x4000 reads=3284
+PAD_SCRIPT t=188.35 mask=0x0 reads=3290
+PAD_SCRIPT t=193.01 mask=0x4000 reads=3371
+PAD_SCRIPT t=193.34 mask=0x0 reads=3377
+PAD_SCRIPT t=198.03 mask=0x4000 reads=3459
+PAD_SCRIPT t=198.32 mask=0x0 reads=3464
+PAD_SCRIPT t=203.05 mask=0x4000 reads=3546
+PAD_SCRIPT t=203.33 mask=0x0 reads=3551
+PAD_SCRIPT t=208.02 mask=0x4000 reads=3632
+PAD_SCRIPT t=208.31 mask=0x0 reads=3637
+PAD_SCRIPT t=213.04 mask=0x4000 reads=3717
+PAD_SCRIPT t=213.32 mask=0x0 reads=3722
+PAD_SCRIPT t=218.05 mask=0x4000 reads=3803
+PAD_SCRIPT t=218.34 mask=0x0 reads=3808
+PAD_SCRIPT t=223.02 mask=0x4000 reads=3888
+PAD_SCRIPT t=223.32 mask=0x0 reads=3893
+PAD_SCRIPT t=228.04 mask=0x4000 reads=3975
+PAD_SCRIPT t=228.35 mask=0x0 reads=3980
+PAD_SCRIPT t=233.00 mask=0x4000 reads=4061
+PAD_SCRIPT t=233.35 mask=0x0 reads=4067
+PAD_SCRIPT t=238.02 mask=0x4000 reads=4150
+PAD_SCRIPT t=238.30 mask=0x0 reads=4155
+PAD_SCRIPT t=243.00 mask=0x4000 reads=4236
+PAD_SCRIPT t=243.35 mask=0x0 reads=4242
+PAD_SCRIPT t=248.03 mask=0x4000 reads=4323
+PAD_SCRIPT t=248.33 mask=0x0 reads=4328
+PAD_SCRIPT t=253.05 mask=0x4000 reads=4409
+PAD_SCRIPT t=253.34 mask=0x0 reads=4414
+PAD_SCRIPT t=258.05 mask=0x4000 reads=4496
+PAD_SCRIPT t=258.34 mask=0x0 reads=4501
+PAD_SCRIPT t=263.02 mask=0x4000 reads=4583
+PAD_SCRIPT t=263.32 mask=0x0 reads=4588
+PAD_SCRIPT t=268.03 mask=0x4000 reads=4668
+PAD_SCRIPT t=268.32 mask=0x0 reads=4673
+PAD_SCRIPT t=273.02 mask=0x4000 reads=4753
+PAD_SCRIPT t=273.31 mask=0x0 reads=4758
+PAD_SCRIPT t=278.04 mask=0x4000 reads=4840
+PAD_SCRIPT t=278.33 mask=0x0 reads=4845
+PAD_SCRIPT t=283.05 mask=0x4000 reads=4927
+PAD_SCRIPT t=283.34 mask=0x0 reads=4932
+PAD_SCRIPT t=288.02 mask=0x4000 reads=5012
+PAD_SCRIPT t=288.30 mask=0x0 reads=5017
+PAD_SCRIPT t=293.03 mask=0x4000 reads=5099
+PAD_SCRIPT t=293.33 mask=0x0 reads=5104
+PAD_SCRIPT t=298.05 mask=0x4000 reads=5186
+PAD_SCRIPT t=298.30 mask=0x0 reads=5191
+PAD_SCRIPT t=303.04 mask=0x4000 reads=5272
+PAD_SCRIPT t=303.34 mask=0x0 reads=5277
+PAD_SCRIPT t=308.00 mask=0x4000 reads=5358
+PAD_SCRIPT t=308.35 mask=0x0 reads=5364
+PAD_SCRIPT t=313.04 mask=0x4000 reads=5445
+PAD_SCRIPT t=313.33 mask=0x0 reads=5450
+PAD_SCRIPT t=318.00 mask=0x4000 reads=5531
+PAD_SCRIPT t=318.31 mask=0x0 reads=5536
+PAD_SCRIPT t=323.05 mask=0x4000 reads=5618
+PAD_SCRIPT t=323.30 mask=0x0 reads=5622
+PAD_SCRIPT t=328.00 mask=0x4000 reads=5704
+PAD_SCRIPT t=328.35 mask=0x0 reads=5710
+PAD_SCRIPT t=333.01 mask=0x4000 reads=5789
+PAD_SCRIPT t=333.34 mask=0x0 reads=5795
+PAD_SCRIPT t=338.01 mask=0x4000 reads=5876
+PAD_SCRIPT t=338.31 mask=0x0 reads=5881
+PAD_SCRIPT t=343.02 mask=0x4000 reads=5963
+PAD_SCRIPT t=343.32 mask=0x0 reads=5968
+PAD_SCRIPT t=348.01 mask=0x4000 reads=6050
+PAD_SCRIPT t=348.31 mask=0x0 reads=6055
+PAD_SCRIPT t=353.01 mask=0x4000 reads=6137
+PAD_SCRIPT t=353.35 mask=0x0 reads=6143
+PAD_SCRIPT t=358.05 mask=0x4000 reads=6224
+PAD_SCRIPT t=358.34 mask=0x0 reads=6229
+PAD_SCRIPT t=363.04 mask=0x4000 reads=6309
+PAD_SCRIPT t=363.34 mask=0x0 reads=6314
+PAD_SCRIPT t=368.01 mask=0x4000 reads=6393
+PAD_SCRIPT t=368.31 mask=0x0 reads=6398
+PAD_SCRIPT t=373.05 mask=0x4000 reads=6479
+PAD_SCRIPT t=373.35 mask=0x0 reads=6484
+PAD_SCRIPT t=378.02 mask=0x4000 reads=6564
+PAD_SCRIPT t=378.32 mask=0x0 reads=6569
+PAD_SCRIPT t=383.04 mask=0x4000 reads=6651
+PAD_SCRIPT t=383.32 mask=0x0 reads=6656
+PAD_SCRIPT t=388.06 mask=0x4000 reads=6738
+PAD_SCRIPT t=388.35 mask=0x0 reads=6743
+PAD_SCRIPT t=393.01 mask=0x4000 reads=6823
+PAD_SCRIPT t=393.31 mask=0x0 reads=6828
+PAD_SCRIPT t=398.00 mask=0x4000 reads=6909
+PAD_SCRIPT t=398.31 mask=0x0 reads=6914
+PAD_SCRIPT t=403.06 mask=0x4000 reads=6996
+PAD_SCRIPT t=403.31 mask=0x0 reads=7000
+PAD_SCRIPT t=408.05 mask=0x4000 reads=7082
+PAD_SCRIPT t=408.34 mask=0x0 reads=7087
+PAD_SCRIPT t=413.02 mask=0x4000 reads=7168
+PAD_SCRIPT t=413.32 mask=0x0 reads=7173
+PAD_SCRIPT t=418.04 mask=0x4000 reads=7254
+PAD_SCRIPT t=418.34 mask=0x0 reads=7259
+PAD_SCRIPT t=423.02 mask=0x4000 reads=7341
+PAD_SCRIPT t=423.31 mask=0x0 reads=7346
+PAD_SCRIPT t=428.03 mask=0x4000 reads=7427
+PAD_SCRIPT t=428.33 mask=0x0 reads=7432
+PAD_SCRIPT t=433.01 mask=0x4000 reads=7511
+PAD_SCRIPT t=433.31 mask=0x0 reads=7516
+PAD_SCRIPT t=438.03 mask=0x4000 reads=7598
+PAD_SCRIPT t=438.33 mask=0x0 reads=7603
+PAD_SCRIPT t=443.02 mask=0x4000 reads=7684
+PAD_SCRIPT t=443.30 mask=0x0 reads=7689
+PAD_SCRIPT t=448.05 mask=0x4000 reads=7772
+PAD_SCRIPT t=448.32 mask=0x0 reads=7777
+PAD_SCRIPT t=453.00 mask=0x4000 reads=7856
+PAD_SCRIPT t=453.30 mask=0x0 reads=7861
+PAD_SCRIPT t=458.01 mask=0x4000 reads=7943
+PAD_SCRIPT t=458.35 mask=0x0 reads=7949
+PAD_SCRIPT t=463.00 mask=0x4000 reads=8030
+PAD_SCRIPT t=463.30 mask=0x0 reads=8035
+PAD_SCRIPT t=468.01 mask=0x4000 reads=8116
+PAD_SCRIPT t=468.31 mask=0x0 reads=8121
+PAD_SCRIPT t=473.05 mask=0x4000 reads=8204
+PAD_SCRIPT t=473.32 mask=0x0 reads=8209
+PAD_SCRIPT t=478.01 mask=0x4000 reads=8292
+PAD_SCRIPT t=478.32 mask=0x0 reads=8297
+PAD_SCRIPT t=483.06 mask=0x4000 reads=8378
+PAD_SCRIPT t=483.35 mask=0x0 reads=8383
+PAD_SCRIPT t=488.05 mask=0x4000 reads=8463
+PAD_SCRIPT t=488.35 mask=0x0 reads=8468
+PAD_SCRIPT t=493.05 mask=0x4000 reads=8550
+PAD_SCRIPT t=493.35 mask=0x0 reads=8555
+PAD_SCRIPT t=498.02 mask=0x4000 reads=8636
+PAD_SCRIPT t=498.32 mask=0x0 reads=8641
+PAD_SCRIPT t=503.00 mask=0x4000 reads=8723
+PAD_SCRIPT t=503.34 mask=0x0 reads=8729
+PAD_SCRIPT t=508.03 mask=0x4000 reads=8809
+PAD_SCRIPT t=508.32 mask=0x0 reads=8814
+PAD_SCRIPT t=513.04 mask=0x4000 reads=8894
+PAD_SCRIPT t=513.31 mask=0x0 reads=8899
+PAD_SCRIPT t=518.04 mask=0x4000 reads=8981
+PAD_SCRIPT t=518.34 mask=0x0 reads=8986
+PAD_SCRIPT t=523.01 mask=0x4000 reads=9066
+PAD_SCRIPT t=523.34 mask=0x0 reads=9072
+PAD_SCRIPT t=528.05 mask=0x4000 reads=9154
+PAD_SCRIPT t=528.35 mask=0x0 reads=9159
+PAD_SCRIPT t=533.01 mask=0x4000 reads=9239
+PAD_SCRIPT t=533.31 mask=0x0 reads=9244
+PAD_SCRIPT t=538.02 mask=0x4000 reads=9325
+PAD_SCRIPT t=538.32 mask=0x0 reads=9330
+PAD_SCRIPT t=543.06 mask=0x4000 reads=9411
+PAD_SCRIPT t=543.34 mask=0x0 reads=9416
+PAD_SCRIPT t=548.04 mask=0x4000 reads=9497
+PAD_SCRIPT t=548.33 mask=0x0 reads=9502
+PAD_SCRIPT t=553.06 mask=0x4000 reads=9586
+PAD_SCRIPT t=553.35 mask=0x0 reads=9591
+PAD_SCRIPT t=558.03 mask=0x4000 reads=9672
+PAD_SCRIPT t=558.32 mask=0x0 reads=9677
+HOST_FLAG_FINAL value=0x00000000 reads=0 changes=0 current_slot=-1 last_hle=scePthreadMutexUnlock
+HOST_THREAD_STATE main= RUNNING fn=0x80 hle=see_wait_trace
+HOST_THREAD_STATE slot=0 state=RUNNING fn=0x2d4b0 sp=0x60ffe00 hle=not-in-HLE current=0
+HOST_THREAD_STATE slot=1 state=RUNNING fn=0x2d4b0 sp=0x61ffe00 hle=not-in-HLE current=0
+HOST_THREAD_STATE slot=2 state=RUNNING fn=0x2d4b0 sp=0x62ffe00 hle=not-in-HLE current=0
+HOST_THREAD_STATE slot=3 state=RUNNING fn=0x2d4b0 sp=0x63ffe00 hle=not-in-HLE current=0
+HOST_THREAD_STATE slot=4 state=RUNNING fn=0x163f490 sp=0x64ffe00 hle=not-in-HLE current=0
+HOST_THREAD_STATE slot=5 state=RUNNING fn=0x163f490 sp=0x65ffe00 hle=not-in-HLE current=0
+HOST_THREAD_STATE slot=6 state=RUNNING fn=0x163f490 sp=0x66ffe00 hle=not-in-HLE current=0
+HOST_THREAD_STATE slot=7 state=RUNNING fn=0x163f490 sp=0x67ffe00 hle=not-in-HLE current=0
+HOST_THREAD_STATE slot=8 state=RUNNING fn=0x16446c0 sp=0x68ffe00 hle=not-in-HLE current=0
+HOST_THREAD_STATE slot=9 state=RUNNING fn=0x16446c0 sp=0x69ffe00 hle=not-in-HLE current=0
+HOST_THREAD_STATE slot=10 state=RUNNING fn=0x11c960 sp=0x6affe00 hle=not-in-HLE current=0
+HOST_THREAD_STATE slot=11 state=RUNNING fn=0x60b6d0 sp=0x6bffe00 hle=not-in-HLE current=0
+HOST_THREAD_STATE slot=12 state=RUNNING fn=0x60b6d0 sp=0x6cffe00 hle=not-in-HLE current=0
+HOST_THREAD_STATE slot=13 state=RUNNING fn=0x60b6d0 sp=0x6dffe00 hle=not-in-HLE current=0
+HOST_THREAD_STATE slot=14 state=RUNNING fn=0x60b6d0 sp=0x6effe00 hle=not-in-HLE current=0
+HOST_THREAD_STATE slot=15 state=RUNNING fn=0x16446c0 sp=0x6fffe00 hle=not-in-HLE current=0
+HOST_THREAD_STATE slot=18 state=RUNNING fn=0x64d2a0 sp=0x72ffe00 hle=not-in-HLE current=0
+HOST_THREAD_STATE slot=19 state=RUNNING fn=0x669e20 sp=0x73ffe00 hle=not-in-HLE current=0
+HOST_THREAD_STATE slot=20 state=RUNNING fn=0x163f490 sp=0x74ffe00 hle=not-in-HLE current=0
+HOST_THREAD_STATE slot=21 state=RUNNING fn=0x163f490 sp=0x75ffe00 hle=not-in-HLE current=0
+HOST_THREAD_STATE slot=22 state=RUNNING fn=0x163f490 sp=0x76ffe00 hle=not-in-HLE current=0
+HOST_THREAD_STATE slot=23 state=RUNNING fn=0x163f490 sp=0x77ffe00 hle=not-in-HLE current=0
+HOST_THREAD_STATE slot=24 state=RUNNING fn=0x205010 sp=0x78ffe00 hle=not-in-HLE current=0
+HOST_THREAD_STATE slot=25 state=RUNNING fn=0x205010 sp=0x79ffe00 hle=not-in-HLE current=0
+HOST_THREAD_STATE slot=26 state=RUNNING fn=0x205010 sp=0x7affe00 hle=not-in-HLE current=0
+HOST_THREAD_STATE slot=27 state=RUNNING fn=0x11c970 sp=0x7bffe00 hle=not-in-HLE current=0

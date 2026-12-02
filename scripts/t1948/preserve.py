@@ -26,10 +26,15 @@ metadata=[dict(kind=x['kind'],psf=x['psf'],saved_map_strings=x['saved_map_string
 assert all(any('MapNOR01' in s for s in x['saved_map_strings']) for x in metadata)
 log=O/'device/startup.log'
 with log.open('rb') as src,(O/'device/startup.log.gz').open('wb') as dst:
- with gzip.GzipFile(filename='',fileobj=dst,mode='wb',mtime=0) as z:shutil.copyfileobj(src,z)
-excerpt=run['witness_lines']+run['enum_lines']+run['pad_edges']+run['fatal_lines']
+ with gzip.GzipFile(filename='',fileobj=dst,mode='wb',mtime=0,compresslevel=1) as z:shutil.copyfileobj(src,z)
+with log.open('rb') as f:
+ f.seek(max(0,log.stat().st_size-65536));tail=f.read().decode('utf-8','replace').splitlines()
+cut_threads=[x for x in tail if x.startswith(('HOST_FLAG_FINAL','HOST_THREAD_STATE'))]
+excerpt=run['witness_lines']+run['enum_lines']+run['pad_edges']+run['fatal_lines']+cut_threads
 (O/'witness-excerpt.log').write_text('\n'.join(excerpt)+'\n')
 record=dict(task='T1951',status='SUCCESS_WORLD_MATCH' if match else 'BOUNDED_NO_NORMANDY_RETURN',binary=m['binary'],reference_commit='5c7be91761e224069b64ce5c5207cb4826908cd8',source_commit=m['source_commit'],compile_blob_checks=checks,provenance='PARTIAL_DIAGNOSTIC; inherited objects retained by hash, not rebuilt',corpus_count=len(m['corpus']),table_count=len(m['tables133']),ret_probe=m['ret_probe'],success_return_observed=success,active_world=world,all_return_worlds=run.get('world_witnesses',[]),world_at_cut=[s for s in run['witness_lines'] if s.startswith('T1948_CUT')],save_metadata=metadata,comparison=dict(expected_root='MapNOR01',observed_root=world['nodes'][-1]['name'] if world and world['valid'] else None,match=bool(match)),neutral_release_observed=run.get('neutral_release_observed',False),start_utc=run['start_utc'],end_utc=run['end_utc'],watchdog_seconds=run['watchdog_seconds'],deadline_utc=run['deadline_utc'],returncode=run['returncode'],stop_reason=run['stop_reason'],pad_masks=run['pad_masks'],fatal_lines=run['fatal_lines'],originals_unchanged=True,save_files_unchanged=changes,trace=dict(path='device/startup.log.gz',sha256=sha(O/'device/startup.log.gz'),uncompressed_sha256=sha(log)),claims=dict(Normandy=bool(match),restored=bool(match),sampling=False,physical_Switch=False),limits=['One game attempt; entrymenu keeps CROSS enabled, only successful MapNOR01 disables it','No profile, renderer, NRO or alternative navigation','Opening NOR packages and TheWorld publication alone are not certification'])
+record['cut_thread_states']=cut_threads
+record['cut_success_flag_meaning']='T1948_CUT success_observed is the Normandy goal latch, not any successful guest return'
 root=record['comparison']['observed_root']
 record['comparison']['observed_package_in_saved_levels']=[dict(kind=x['kind'],matching_strings=[s for s in x['saved_map_strings'] if root and ('Level '+root+'.') in s]) for x in metadata]
 (O/'delivery.json').write_text(json.dumps(record,indent=2)+'\n')
