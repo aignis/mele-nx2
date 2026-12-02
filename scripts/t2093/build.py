@@ -5,7 +5,12 @@ R=O/'source'; recipe=json.loads((O/'recipe.json').read_text()); sys.path.insert(
 from compile_with_receipt import compile_with_receipt
 sha=lambda p:hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()
 for p in ['/mnt/c','/mnt/v','/tmp']:assert shutil.disk_usage(p).free>40*1024**3,p
-subprocess.run(['python3',str(R/'scripts/t2093/bank.py'),str(R),str(O/'bank')],check=True)
+bank=json.loads((O/'bank-final/bank.json').read_text())
+assert bank['status']=='PASS_SCANNER_CONTRACTS_AND_CONTROLLED_CPU_WORKLOAD'
+assert bank['candidate_header_sha256']==sha(R/'renderer/base133/layers/01/t8_dirty_scanner.h')
+assert bank['base_commit']==recipe['base_commit']
+# Test-only refinement already ran against identical header; never repeat it for objects.
+
 rows=[]
 for u in recipe['units']:
  cmd=u['command'];src=pathlib.Path(cmd[cmd.index('-c')+1]);obj=pathlib.Path(cmd[cmd.index('-o')+1]);dep=pathlib.Path(cmd[cmd.index('-MF')+1]);gp=src.relative_to(R).as_posix()
