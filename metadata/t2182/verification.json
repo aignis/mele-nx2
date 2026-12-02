@@ -1,7 +1,7 @@
 {
   "task": "T2182",
   "status": "PASS_PC_MEMORY_COMPARISON",
-  "base_commit": "ee1f8c8abf5bd162fd96ca3f71efcb3ac74f6378",
+  "base_commit": "46d4b88e4e950683c5d0f4a1c8f494300c7ebb0e",
   "measurement_script_commit": "a06c73fe294ce826a2e5774288ca263e5c57637f",
   "comparison": {
     "commits": {
