@@ -1,0 +1,224 @@
+{
+  "task": "T1943",
+  "status": "SAVE_READS_VERIFIED_RESTORE_STATE_UNOBSERVED",
+  "restore_assessment_sha256": "6af24ff2fde192290afcdd10fb7ad9ead515ac0b2d920ebcddf12e96e35cdf07",
+  "ELF": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t1943-thor-console-load/lift-host-thor133-t1943",
+    "sha256": "e2233d8e29a06e1cebfd335f196b0a22780fafa909afe8222d0986e732f3a604",
+    "bytes": 323054720
+  },
+  "source_blob_checks": [
+    {
+      "path": "scripts/t1943/main.c",
+      "commit": "410a0439c44db154d38f85913f939c37618a069b",
+      "sha256": "efd542399b5895e22cc7fa9e03febdbff639ec47e354a2d9e8e1108460200e18"
+    },
+    {
+      "path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_guest_arena.h",
+      "commit": "410a0439c44db154d38f85913f939c37618a069b",
+      "sha256": "4578bbf0db7907a2262619fa2e4e84969634d596a6c2942edb8059744af60aac"
+    },
+    {
+      "path": "scripts/t1943/platform.c",
+      "commit": "410a0439c44db154d38f85913f939c37618a069b",
+      "sha256": "0457676099a93d5b3e1cd091cb8f1d5e869f0c45fae8ff96d787d21dbf5ce22a"
+    }
+  ],
+  "compile_manifest_sha256": "3616e9dd512441e157d34f2dbeefdf394a2035bb177753a2f84ab0a86372ce19",
+  "startup_proof_sha256": "833087902a385ab4b60445880d4fd2b8de49fcf4feae490e442c950146e65224",
+  "inventory_sha256": "f5a323046ac4808e6292fe48b090f5d4f485223934620ede680957fbff2bf758",
+  "QEMU_test_sha256": "cd9b4091886864ef4722a40c36281abdcd65893e12c74adba2184ddaccde9f0e",
+  "provider_counts": {
+    "lift_savedata_dialog_respond": 1,
+    "lift_savedata_hle": 1,
+    "lift_savedata_set_app_root": 1,
+    "lift_savedata_set_root": 1
+  },
+  "corpus_count": 466,
+  "table_count": 8,
+  "LR16": [
+    {
+      "old_path": "/mnt/v/masseffect/me1-sw2/out/t1931-thor133/objects/native_off.o",
+      "old_sha256": "0d8db573d85844c08c397449b0bb3795295e24ba21d13b50fc25505e10d2491e",
+      "new_path": "/mnt/v/masseffect/me1-sw2/out/t1935-thor-sigill/corrected/native_off_S.o",
+      "new_sha256": "b90bae5ab4714a18884d3cf96ade91d4e457355e0c6f838c6eba8c02a08e5808",
+      "reason": "pf_bridge must advance LR by16 across inline event metadata even when profiling is OFF; actual Switch bridge OFF disassembly and QEMU differential fixture establish contract."
+    }
+  ],
+  "savedata_calls": [
+    "T1943_HLE sceSaveDataInitialize3 site=0x1cf5340 ret=0x0 rsp=0x2faf198 a3=0x0 a4=0x1 a5=0x0",
+    "T1943_HLE sceSaveDataDirNameSearch site=0x1cf5e00 ret=0x0 rsp=0x68ff2f8 a3=0x8 a4=0x68ff920 a5=0x68ff960",
+    "T1943_HLE sceSaveDataMount2 site=0x1cf6030 ret=0x0 rsp=0x68ff4f8 a3=0xffffff6d a4=0x68ff760 a5=0x68ff7b8",
+    "T1943_HLE sceSaveDataUmount site=0x1cf5db0 ret=0x0 rsp=0x68ff558 a3=0x41e a4=0x29a94000 a5=0x68ff760",
+    "T1943_HLE sceSaveDataMount2 site=0x1cf6030 ret=0x0 rsp=0x68ff4f8 a3=0xffffff6d a4=0x68ff760 a5=0x68ff7b8",
+    "T1943_HLE sceSaveDataUmount site=0x1cf5db0 ret=0x0 rsp=0x68ff558 a3=0x41b a4=0x158cf0c0 a5=0x68ff760",
+    "T1943_HLE sceSaveDataMount2 site=0x1cf6030 ret=0x0 rsp=0x68ff4f8 a3=0xffffff6d a4=0x68ff760 a5=0x68ff7b8",
+    "T1943_HLE sceSaveDataUmount site=0x1cf5db0 ret=0x0 rsp=0x68ff558 a3=0xa45 a4=0x158cf0c0 a5=0x68ff760",
+    "T1943_HLE sceSaveDataMount2 site=0x1cf6030 ret=0x0 rsp=0x2f68878 a3=0xffffff70 a4=0x2f68ae0 a5=0x2f68b38",
+    "T1943_HLE sceSaveDataUmount site=0x1cf5db0 ret=0x0 rsp=0x2f688d8 a3=0x81 a4=0x182de300 a5=0x2f68ae0",
+    "T1943_HLE sceSaveDataMount2 site=0x1cf6030 ret=0x0 rsp=0x68ff5f8 a3=0xffffff6d a4=0x68ff860 a5=0x68ff8b8",
+    "T1943_HLE sceSaveDataUmount site=0x1cf5db0 ret=0x0 rsp=0x68ff658 a3=0xa45 a4=0x17db5f90 a5=0x68ff860",
+    "T1943_HLE sceSaveDataMount2 site=0x1cf6030 ret=0x0 rsp=0x68ff5f8 a3=0xffffff6d a4=0x68ff860 a5=0x68ff8b8",
+    "T1943_HLE sceSaveDataUmount site=0x1cf5db0 ret=0x0 rsp=0x68ff658 a3=0x41e a4=0x2f2f1e40 a5=0x68ff860",
+    "T1943_HLE sceSaveDataMount2 site=0x1cf6030 ret=0x0 rsp=0x68ff5f8 a3=0xffffff6d a4=0x68ff860 a5=0x68ff8b8",
+    "T1943_HLE sceSaveDataUmount site=0x1cf5db0 ret=0x0 rsp=0x68ff658 a3=0x41e a4=0x2aabff20 a5=0x68ff860"
+  ],
+  "save_files": [
+    "T1943_FILE api=sceKernelOpen path=/savedata0/John00_01.ps4sav ret=0x145800",
+    "T1943_FILE api=sceKernelOpen path=/savedata0/John00_AutoSave.ps4sav ret=0x145800",
+    "T1943_FILE api=sceKernelOpen path=/savedata0/GamerProfile.ps4sav ret=0x145800",
+    "T1943_FILE api=sceKernelOpen path=/savedata0/TrilogyGamerProfile ret=0x145800",
+    "T1943_FILE api=sceKernelOpen path=/savedata0/GamerProfile.ps4sav ret=0x145800",
+    "T1943_FILE api=sceKernelOpen path=/savedata0/John00_01.ps4sav ret=0x145800",
+    "T1943_FILE api=sceKernelOpen path=/savedata0/John00_01.ps4sav ret=0x145800"
+  ],
+  "map_requests": [
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_01_LAY.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_01_ART.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_01_PLC.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_01_DS1_LOC_INT.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_01_DS1.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_01_SND.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_00_LAY.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_00_ART.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_00_PLC_LOC_INT.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_00_PLC.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_00_DS1.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_00_SND.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_02_LAY.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_02_ART.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_02_DS1.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_02_SND.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_03_LAY.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_03_ART.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_03_DS1_LOC_INT.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_03_DS1.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_03_SND.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_04_LAY.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_04_ART.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_04_DS1_LOC_INT.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_04_DS1.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_04_SND.xxx ret=0x0"
+  ],
+  "pad_edges": [
+    "PAD_SCRIPT first_read",
+    "PAD_SCRIPT t=3.01 mask=0x4000 reads=120",
+    "PAD_SCRIPT t=3.32 mask=0x0 reads=137",
+    "PAD_SCRIPT t=8.02 mask=0x4000 reads=399",
+    "PAD_SCRIPT t=8.31 mask=0x0 reads=415",
+    "PAD_SCRIPT t=13.02 mask=0x4000 reads=638",
+    "PAD_SCRIPT t=25.79 mask=0x0 reads=641",
+    "PAD_SCRIPT t=33.04 mask=0x4000 reads=651",
+    "PAD_SCRIPT t=33.31 mask=0x0 reads=655",
+    "PAD_SCRIPT t=38.03 mask=0x4000 reads=717",
+    "PAD_SCRIPT t=38.39 mask=0x0 reads=722",
+    "PAD_SCRIPT t=43.10 mask=0x4000 reads=788",
+    "PAD_SCRIPT t=43.36 mask=0x0 reads=792",
+    "PAD_SCRIPT t=48.06 mask=0x4000 reads=868",
+    "PAD_SCRIPT t=48.33 mask=0x0 reads=873"
+  ],
+  "pad_masks": [
+    "0x0",
+    "0x4000"
+  ],
+  "fatal_lines": [],
+  "start_utc": "Wed Dec  2 09:19:15 UTC 2026",
+  "end_utc": "Wed Dec  2 09:20:45 UTC 2026",
+  "deadline_utc": "2026-12-02T11:10:00Z",
+  "stop_reason": "watchdog_timeout",
+  "returncode": "137",
+  "originals_unchanged": true,
+  "working_copy_hashes_after": [
+    {
+      "path": "268435457/M1.GamerProfile/sce_sys/param.sfo",
+      "before_sha256": "63e72734a9abeb614eedb2f56d1b079cd57785f89f113f3440c483896c6e8162",
+      "after_sha256": "63e72734a9abeb614eedb2f56d1b079cd57785f89f113f3440c483896c6e8162"
+    },
+    {
+      "path": "268435457/M1.GamerProfile/sce_sys/icon0.png",
+      "before_sha256": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa",
+      "after_sha256": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa"
+    },
+    {
+      "path": "268435457/M1.GamerProfile/GamerProfile.ps4sav",
+      "before_sha256": "a41d0a512fcd33b9f5a80a3b7bdce3a203566047f61852ae3c9cf3df0f9d3a5e",
+      "after_sha256": "a41d0a512fcd33b9f5a80a3b7bdce3a203566047f61852ae3c9cf3df0f9d3a5e"
+    },
+    {
+      "path": "268435457/METR.TrilogyGamerProfile/sce_sys/param.sfo",
+      "before_sha256": "d220f5d3e51d840dc21e725a92493ae1cc640779cdeea464c36b8fc12afd91f6",
+      "after_sha256": "d220f5d3e51d840dc21e725a92493ae1cc640779cdeea464c36b8fc12afd91f6"
+    },
+    {
+      "path": "268435457/METR.TrilogyGamerProfile/sce_sys/icon0.png",
+      "before_sha256": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa",
+      "after_sha256": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa"
+    },
+    {
+      "path": "268435457/METR.TrilogyGamerProfile/TrilogyGamerProfile",
+      "before_sha256": "c4616b4b1c811cea473e68fb9dd29b4bdb020cf2f813df29aa509780538e1af6",
+      "after_sha256": "c4616b4b1c811cea473e68fb9dd29b4bdb020cf2f813df29aa509780538e1af6"
+    },
+    {
+      "path": "268435457/M1.John00@AutoSave/sce_sys/param.sfo",
+      "before_sha256": "1f5181e66d64e396b9dea32ecc7bb5f764e530d412ea5ed08fa869c4d5dbdff6",
+      "after_sha256": "1f5181e66d64e396b9dea32ecc7bb5f764e530d412ea5ed08fa869c4d5dbdff6"
+    },
+    {
+      "path": "268435457/M1.John00@AutoSave/sce_sys/icon0.png",
+      "before_sha256": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa",
+      "after_sha256": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa"
+    },
+    {
+      "path": "268435457/M1.John00@AutoSave/John00_AutoSave.ps4sav",
+      "before_sha256": "c99c2468c62a076152210fc7b5fbb77a34dbb32333c66e67438ad15a16f6cb81",
+      "after_sha256": "c99c2468c62a076152210fc7b5fbb77a34dbb32333c66e67438ad15a16f6cb81"
+    },
+    {
+      "path": "268435457/M1.Launcher@Profile/sce_sys/param.sfo",
+      "before_sha256": "3d6c372b68ca86c99c157410d33d13b76fa209a440847a1bac05e38889df8f7d",
+      "after_sha256": "3d6c372b68ca86c99c157410d33d13b76fa209a440847a1bac05e38889df8f7d"
+    },
+    {
+      "path": "268435457/M1.Launcher@Profile/sce_sys/icon0.png",
+      "before_sha256": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa",
+      "after_sha256": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa"
+    },
+    {
+      "path": "268435457/M1.Launcher@Profile/Launcher_Profile",
+      "before_sha256": "102f24ff08ebf0eb3c00d567a12bbfd12fcc3b262b1f32a2b71fdee6a696226b",
+      "after_sha256": "102f24ff08ebf0eb3c00d567a12bbfd12fcc3b262b1f32a2b71fdee6a696226b"
+    },
+    {
+      "path": "268435457/M1.John00@01/sce_sys/param.sfo",
+      "before_sha256": "83463e7aed39152b9fa67b34196897d7f3599c408346125281b2d09e06eba2fd",
+      "after_sha256": "83463e7aed39152b9fa67b34196897d7f3599c408346125281b2d09e06eba2fd"
+    },
+    {
+      "path": "268435457/M1.John00@01/sce_sys/icon0.png",
+      "before_sha256": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa",
+      "after_sha256": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa"
+    },
+    {
+      "path": "268435457/M1.John00@01/John00_01.ps4sav",
+      "before_sha256": "76b321fd6b0f62715378041982ad5d2541505733a1721e94fb6faedc8d295e99",
+      "after_sha256": "76b321fd6b0f62715378041982ad5d2541505733a1721e94fb6faedc8d295e99"
+    }
+  ],
+  "trace": {
+    "path": "device/startup.log.gz",
+    "sha256": "72854b484bdc3f353fb9262a46b2b47476bedd4ea5dec7c2b337d5fbc59b0126",
+    "uncompressed_sha256": "b6a96d32a1e3ba44a0f84d10e833e32c6b63d5dd157daa60a2656a07c41b48dd"
+  },
+  "claims": {
+    "Normandy": false,
+    "restored": false,
+    "sampling": false
+  },
+  "limits": [
+    "Saved metadata is not observed guest map state",
+    "File requests and SubmitFlip alone do not prove restoration",
+    "No alternative route, new game or dialogue response was requested by the runner",
+    "No further device attempt after this bounded run"
+  ]
+}

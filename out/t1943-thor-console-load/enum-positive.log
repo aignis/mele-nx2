@@ -1,0 +1,6 @@
+T1943_ENUM_INIT handled=1 ret=0x0
+T1943_ENUM_RESULT handled=1 ret=0x0 hits=2 count=2
+T1943_SAVE_ENUM M1.John00@01
+T1943_SAVE_ENUM M1.John00@AutoSave
+T1943_ENUM_GATE manual=1 autosave=1 terminate_handled=1 terminate_ret=0x0 script=permitted
+T1943_ENUM_TEST rc=0

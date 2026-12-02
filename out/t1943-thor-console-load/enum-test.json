@@ -1,0 +1,47 @@
+{
+  "task": "T1943",
+  "status": "PASS_ENUM_GATE_QEMU",
+  "compile_command": [
+    "aarch64-linux-gnu-gcc",
+    "-O1",
+    "-g",
+    "-c",
+    "/mnt/v/masseffect/wt-e1-native-compose/scripts/t1943/enum_test.c",
+    "-o",
+    "/tmp/me1-build/t1943/enum-test.o"
+  ],
+  "link_command": [
+    "aarch64-linux-gnu-gcc",
+    "-static",
+    "-pthread",
+    "/tmp/me1-build/t1943/enum-test.o",
+    "/mnt/v/masseffect/me1-sw2/out/t1943-thor-console-load/platform.o",
+    "/mnt/v/masseffect/me1-sw2/out/t1936-thor-savedata/aarch64-linux/libthor_savedata.a",
+    "-L/home/icasula/e2-t238-toolchain/usr/lib/gcc-cross/aarch64-linux-gnu/13",
+    "-lstdc++",
+    "-o",
+    "/tmp/me1-build/t1943/enum-test"
+  ],
+  "source_commit": "410a0439",
+  "source_sha256": "34014e24143a6b442095f3846ef96593fb342a63345ddbaff5056a7eec37e5ab",
+  "platform_sha256": "ab41710dcebc0e38a4d83a6a72b3a29ed0ecd752d7ae2715317ade5a4b4a8717",
+  "archive": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t1936-thor-savedata/aarch64-linux/libthor_savedata.a",
+    "sha256": "68ace85efdad2774210614b9ba6a3bbff4e79196cba47b97278e173a4ca5d338"
+  },
+  "executable_sha256": "7c29975c83e1d199fc49ba8e538fb1a6889048bba015b6bdcd6004fc7d3779e2",
+  "cases": [
+    {
+      "name": "enum-positive",
+      "returncode": 0,
+      "log_sha256": "5f58e7e9bb70a83f34bc602119b18181594a6ef153e3ef1860867d23a5adbf83",
+      "test_root": "/tmp/me1-build/t1943/enum-positive-hi96xxyu/savedata"
+    },
+    {
+      "name": "enum-negative",
+      "returncode": 1,
+      "log_sha256": "2b83e7dec974d8a9bdf1d6018d8496e918553cf056f96fcaa2d32422ed1c0235",
+      "test_root": "/tmp/me1-build/t1943/enum-negative-0r1sfp19/savedata"
+    }
+  ]
+}

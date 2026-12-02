@@ -1,0 +1,69 @@
+T1943_ENUM_INIT handled=1 ret=0x0
+T1943_ENUM_RESULT handled=1 ret=0x0 hits=2 count=2
+T1943_SAVE_ENUM M1.John00@01
+T1943_SAVE_ENUM M1.John00@AutoSave
+T1943_ENUM_GATE manual=1 autosave=1 terminate_handled=1 terminate_ret=0x0 script=permitted
+T1943_HLE sceSaveDataInitialize3 site=0x1cf5340 ret=0x0 rsp=0x2faf198 a3=0x0 a4=0x1 a5=0x0
+T1943_HLE sceSaveDataDirNameSearch site=0x1cf5e00 ret=0x0 rsp=0x68ff2f8 a3=0x8 a4=0x68ff920 a5=0x68ff960
+T1943_HLE sceSaveDataMount2 site=0x1cf6030 ret=0x0 rsp=0x68ff4f8 a3=0xffffff6d a4=0x68ff760 a5=0x68ff7b8
+T1943_HLE sceSaveDataUmount site=0x1cf5db0 ret=0x0 rsp=0x68ff558 a3=0x41e a4=0x29a94000 a5=0x68ff760
+T1943_HLE sceSaveDataMount2 site=0x1cf6030 ret=0x0 rsp=0x68ff4f8 a3=0xffffff6d a4=0x68ff760 a5=0x68ff7b8
+T1943_HLE sceSaveDataUmount site=0x1cf5db0 ret=0x0 rsp=0x68ff558 a3=0x41b a4=0x158cf0c0 a5=0x68ff760
+T1943_HLE sceSaveDataMount2 site=0x1cf6030 ret=0x0 rsp=0x68ff4f8 a3=0xffffff6d a4=0x68ff760 a5=0x68ff7b8
+T1943_HLE sceSaveDataUmount site=0x1cf5db0 ret=0x0 rsp=0x68ff558 a3=0xa45 a4=0x158cf0c0 a5=0x68ff760
+T1943_HLE sceSaveDataMount2 site=0x1cf6030 ret=0x0 rsp=0x2f68878 a3=0xffffff70 a4=0x2f68ae0 a5=0x2f68b38
+T1943_HLE sceSaveDataUmount site=0x1cf5db0 ret=0x0 rsp=0x2f688d8 a3=0x81 a4=0x182de300 a5=0x2f68ae0
+T1943_HLE sceSaveDataMount2 site=0x1cf6030 ret=0x0 rsp=0x68ff5f8 a3=0xffffff6d a4=0x68ff860 a5=0x68ff8b8
+T1943_HLE sceSaveDataUmount site=0x1cf5db0 ret=0x0 rsp=0x68ff658 a3=0xa45 a4=0x17db5f90 a5=0x68ff860
+T1943_HLE sceSaveDataMount2 site=0x1cf6030 ret=0x0 rsp=0x68ff5f8 a3=0xffffff6d a4=0x68ff860 a5=0x68ff8b8
+T1943_HLE sceSaveDataUmount site=0x1cf5db0 ret=0x0 rsp=0x68ff658 a3=0x41e a4=0x2f2f1e40 a5=0x68ff860
+T1943_HLE sceSaveDataMount2 site=0x1cf6030 ret=0x0 rsp=0x68ff5f8 a3=0xffffff6d a4=0x68ff860 a5=0x68ff8b8
+T1943_HLE sceSaveDataUmount site=0x1cf5db0 ret=0x0 rsp=0x68ff658 a3=0x41e a4=0x2aabff20 a5=0x68ff860
+T1943_FILE api=sceKernelOpen path=/savedata0/John00_01.ps4sav ret=0x145800
+T1943_FILE api=sceKernelOpen path=/savedata0/John00_AutoSave.ps4sav ret=0x145800
+T1943_FILE api=sceKernelOpen path=/savedata0/GamerProfile.ps4sav ret=0x145800
+T1943_FILE api=sceKernelOpen path=/savedata0/TrilogyGamerProfile ret=0x145800
+T1943_FILE api=sceKernelOpen path=/savedata0/GamerProfile.ps4sav ret=0x145800
+T1943_FILE api=sceKernelOpen path=/savedata0/John00_01.ps4sav ret=0x145800
+T1943_FILE api=sceKernelOpen path=/savedata0/John00_01.ps4sav ret=0x145800
+T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_01_LAY.xxx ret=0x0
+T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_01_ART.xxx ret=0x0
+T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_01_PLC.xxx ret=0x0
+T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_01_DS1_LOC_INT.xxx ret=0x0
+T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_01_DS1.xxx ret=0x0
+T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_01_SND.xxx ret=0x0
+T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_00_LAY.xxx ret=0x0
+T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_00_ART.xxx ret=0x0
+T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_00_PLC_LOC_INT.xxx ret=0x0
+T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_00_PLC.xxx ret=0x0
+T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_00_DS1.xxx ret=0x0
+T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_00_SND.xxx ret=0x0
+T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_02_LAY.xxx ret=0x0
+T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_02_ART.xxx ret=0x0
+T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_02_DS1.xxx ret=0x0
+T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_02_SND.xxx ret=0x0
+T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_03_LAY.xxx ret=0x0
+T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_03_ART.xxx ret=0x0
+T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_03_DS1_LOC_INT.xxx ret=0x0
+T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_03_DS1.xxx ret=0x0
+T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_03_SND.xxx ret=0x0
+T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_04_LAY.xxx ret=0x0
+T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_04_ART.xxx ret=0x0
+T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_04_DS1_LOC_INT.xxx ret=0x0
+T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_04_DS1.xxx ret=0x0
+T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_04_SND.xxx ret=0x0
+PAD_SCRIPT first_read
+PAD_SCRIPT t=3.01 mask=0x4000 reads=120
+PAD_SCRIPT t=3.32 mask=0x0 reads=137
+PAD_SCRIPT t=8.02 mask=0x4000 reads=399
+PAD_SCRIPT t=8.31 mask=0x0 reads=415
+PAD_SCRIPT t=13.02 mask=0x4000 reads=638
+PAD_SCRIPT t=25.79 mask=0x0 reads=641
+PAD_SCRIPT t=33.04 mask=0x4000 reads=651
+PAD_SCRIPT t=33.31 mask=0x0 reads=655
+PAD_SCRIPT t=38.03 mask=0x4000 reads=717
+PAD_SCRIPT t=38.39 mask=0x0 reads=722
+PAD_SCRIPT t=43.10 mask=0x4000 reads=788
+PAD_SCRIPT t=43.36 mask=0x0 reads=792
+PAD_SCRIPT t=48.06 mask=0x4000 reads=868
+PAD_SCRIPT t=48.33 mask=0x0 reads=873

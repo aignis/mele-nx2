@@ -1,0 +1,3 @@
+/mnt/v/masseffect/wt-e1-native-compose/scripts/t1943/main.c:163:13: warning: ‘host_enable_samples’ defined but not used [-Wunused-function]
+  163 | static void host_enable_samples(void) {
+      |             ^~~~~~~~~~~~~~~~~~~

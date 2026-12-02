@@ -1,0 +1,56 @@
+{
+  "schema_version": "2.0",
+  "producer_kind": "compile_wrapper",
+  "producer_tool": "compile_with_receipt.py",
+  "started_utc": "2026-12-02T09:17:18.211355Z",
+  "finished_utc": "2026-12-02T09:17:18.308137Z",
+  "duration_s": 0.096812,
+  "cwd": "/mnt/v/masseffect/me1-sw2",
+  "toolchain": {
+    "compiler_path": "aarch64-linux-gnu-gcc",
+    "compiler_realpath": "/usr/bin/aarch64-linux-gnu-gcc-13",
+    "compiler_sha256": "cd90adc7801f4595267f61a5d25bd3a0c6beb2f9f1f107ab919a97a12972dc9a",
+    "compiler_version": "aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+  },
+  "command": [
+    "aarch64-linux-gnu-gcc",
+    "-pthread",
+    "-O2",
+    "-g",
+    "-c",
+    "/mnt/v/masseffect/wt-e1-native-compose/scripts/t1943/platform.c",
+    "-o",
+    "/tmp/me1-build/t1943/platform.o",
+    "-MMD",
+    "-MF",
+    "/tmp/me1-build/t1943/platform.d"
+  ],
+  "compile_returncode": 0,
+  "sources": [
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "410a0439c44db154d38f85913f939c37618a069b",
+      "git_path": "scripts/t1943/platform.c",
+      "git_blob_oid": "adaefa799ef686736e947ea2ccb30f3579252711",
+      "git_blob_sha256": "0457676099a93d5b3e1cd091cb8f1d5e869f0c45fae8ff96d787d21dbf5ce22a",
+      "local_path": "/mnt/v/masseffect/wt-e1-native-compose/scripts/t1943/platform.c",
+      "sha256_before": "0457676099a93d5b3e1cd091cb8f1d5e869f0c45fae8ff96d787d21dbf5ce22a",
+      "sha256_after": "0457676099a93d5b3e1cd091cb8f1d5e869f0c45fae8ff96d787d21dbf5ce22a"
+    }
+  ],
+  "headers": [],
+  "depfile": {
+    "path": "/tmp/me1-build/t1943/platform.d",
+    "sha256": "db02b3e75e56fc19b9e6124061b2d6313d7cdaa84fe2871548acdb3e72bc81e6",
+    "headers_discovered": []
+  },
+  "transformations": [],
+  "object": {
+    "name": "platform.o",
+    "path": "/tmp/me1-build/t1943/platform.o",
+    "sha256": "ab41710dcebc0e38a4d83a6a72b3a29ed0ecd752d7ae2715317ade5a4b4a8717",
+    "size_bytes": 25720
+  },
+  "receipt_digest_sha256": "083af2d68a28fe50397bf2af0eca8a03a0a773ebb81cb07d609339e7e9842dfb"
+}
