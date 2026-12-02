@@ -404,6 +404,7 @@ call_guest_prologue:
 
 #ifdef LIFT_LIGHT_GNM
 .text
+.p2align 2
 .Lgnm_light_check:
     sub sp,sp,#48
     stp x16,x17,[sp]
