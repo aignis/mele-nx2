@@ -201,8 +201,11 @@ with open('/tmp/me1-build/qemu-bank.lock','w') as lock:
 (out / 'qemu.log').write_text(q.stdout+q.stderr)
 sha=lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
 report=dict(status='PASS' if q.returncode==0 else 'FAIL',returncode=q.returncode,command=command,
-            inputs={str(p):sha(p) for p in (trampoline,Path(__file__),out/'probe.c',out/'probe.S',binary)},
-            scope='Bridge ABI adversary; synthetic context binding/callback, no production scheduler or GNM coverage.')
+            inputs={str(p):sha(p) for p in (trampoline,Path(__file__),out/'probe.c',out/'probe.S',binary,*map(Path,extra))},
+            scope=('Actual Switch bridge/hooks/writers and retained ctx_switch assembly; synthetic callback/context scaffolding, not full scheduler or Horizon execution.' if scalar else
+                   'Bridge ABI adversary; synthetic context binding/callback, no production scheduler or GNM coverage.'))
+if scalar:
+    report['original_objects']={str(p):sha(p) for p in (hooks,writer,baseline,fiber_object)}
 (out/'receipt.json').write_text(json.dumps(report,indent=2)+'\n')
 print(q.stdout+q.stderr)
 raise SystemExit(q.returncode)
