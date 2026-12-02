@@ -1,0 +1,266 @@
+{
+  "status": "PASS_ABSTRACT_ONLY",
+  "checks": 10266,
+  "race_permutations": [
+    {
+      "order": [
+        "signal",
+        "timeout",
+        "cancel",
+        "delete"
+      ],
+      "winner": "ok"
+    },
+    {
+      "order": [
+        "signal",
+        "timeout",
+        "delete",
+        "cancel"
+      ],
+      "winner": "ok"
+    },
+    {
+      "order": [
+        "signal",
+        "cancel",
+        "timeout",
+        "delete"
+      ],
+      "winner": "ok"
+    },
+    {
+      "order": [
+        "signal",
+        "cancel",
+        "delete",
+        "timeout"
+      ],
+      "winner": "ok"
+    },
+    {
+      "order": [
+        "signal",
+        "delete",
+        "timeout",
+        "cancel"
+      ],
+      "winner": "ok"
+    },
+    {
+      "order": [
+        "signal",
+        "delete",
+        "cancel",
+        "timeout"
+      ],
+      "winner": "ok"
+    },
+    {
+      "order": [
+        "timeout",
+        "signal",
+        "cancel",
+        "delete"
+      ],
+      "winner": "timeout"
+    },
+    {
+      "order": [
+        "timeout",
+        "signal",
+        "delete",
+        "cancel"
+      ],
+      "winner": "timeout"
+    },
+    {
+      "order": [
+        "timeout",
+        "cancel",
+        "signal",
+        "delete"
+      ],
+      "winner": "timeout"
+    },
+    {
+      "order": [
+        "timeout",
+        "cancel",
+        "delete",
+        "signal"
+      ],
+      "winner": "timeout"
+    },
+    {
+      "order": [
+        "timeout",
+        "delete",
+        "signal",
+        "cancel"
+      ],
+      "winner": "timeout"
+    },
+    {
+      "order": [
+        "timeout",
+        "delete",
+        "cancel",
+        "signal"
+      ],
+      "winner": "timeout"
+    },
+    {
+      "order": [
+        "cancel",
+        "signal",
+        "timeout",
+        "delete"
+      ],
+      "winner": "cancel"
+    },
+    {
+      "order": [
+        "cancel",
+        "signal",
+        "delete",
+        "timeout"
+      ],
+      "winner": "cancel"
+    },
+    {
+      "order": [
+        "cancel",
+        "timeout",
+        "signal",
+        "delete"
+      ],
+      "winner": "cancel"
+    },
+    {
+      "order": [
+        "cancel",
+        "timeout",
+        "delete",
+        "signal"
+      ],
+      "winner": "cancel"
+    },
+    {
+      "order": [
+        "cancel",
+        "delete",
+        "signal",
+        "timeout"
+      ],
+      "winner": "cancel"
+    },
+    {
+      "order": [
+        "cancel",
+        "delete",
+        "timeout",
+        "signal"
+      ],
+      "winner": "cancel"
+    },
+    {
+      "order": [
+        "delete",
+        "signal",
+        "timeout",
+        "cancel"
+      ],
+      "winner": "delete"
+    },
+    {
+      "order": [
+        "delete",
+        "signal",
+        "cancel",
+        "timeout"
+      ],
+      "winner": "delete"
+    },
+    {
+      "order": [
+        "delete",
+        "timeout",
+        "signal",
+        "cancel"
+      ],
+      "winner": "delete"
+    },
+    {
+      "order": [
+        "delete",
+        "timeout",
+        "cancel",
+        "signal"
+      ],
+      "winner": "delete"
+    },
+    {
+      "order": [
+        "delete",
+        "cancel",
+        "signal",
+        "timeout"
+      ],
+      "winner": "delete"
+    },
+    {
+      "order": [
+        "delete",
+        "cancel",
+        "timeout",
+        "signal"
+      ],
+      "winner": "delete"
+    }
+  ],
+  "mutant_counterexamples": {
+    "wake_one_wrong_waiter": {
+      "needs": [
+        2,
+        1
+      ],
+      "signal": 1,
+      "resolved": [
+        1
+      ],
+      "host_wakes": [
+        0
+      ],
+      "stranded": [
+        1
+      ]
+    },
+    "wake_one_multiple_grants": {
+      "needs": [
+        1,
+        1
+      ],
+      "signal": 2,
+      "resolved": [
+        0,
+        1
+      ],
+      "host_wakes": [
+        0
+      ],
+      "stranded": [
+        1
+      ]
+    },
+    "no_lifetime_pin": "delete destroys mutex/cond before waiter reacquires => use-after-destroy schedule",
+    "reinit_cond_at_reuse": "delete marks slot free; create reinitializes cond while old waiter waits => invalid lifetime",
+    "timeout_outside_lock": "signal and timeout can both resolve/unlink/consume unless serialized",
+    "no_predicate_loop": "spurious or unrelated wake incorrectly returns success"
+  },
+  "limits": [
+    "Sequential atomic transitions assumed under object mutex; no native threads or weak-memory execution",
+    "No QEMU, console, production or sanitizer runs",
+    "No scheduler fairness, binary equivalence or lifetime implementation proof"
+  ]
+}

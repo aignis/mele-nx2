@@ -1,0 +1,41 @@
+{
+  "method": "ELF64 section/symbol bytes; each AArch64 relocation instruction masked as four bytes; relocation encodings not independently verified",
+  "results": [
+    {
+      "symbol": "sema_wait_core",
+      "final_address": "0xa4c7f00",
+      "bytes": 2296,
+      "masked_relocation_bytes": 448,
+      "nonrelocated_bytes_equal": true
+    },
+    {
+      "symbol": "me1_sema_signal_n",
+      "final_address": "0xa4c9a00",
+      "bytes": 740,
+      "masked_relocation_bytes": 160,
+      "nonrelocated_bytes_equal": true
+    },
+    {
+      "symbol": "me1_sema_create_ex",
+      "final_address": "0xa4c97a0",
+      "bytes": 552,
+      "masked_relocation_bytes": 144,
+      "nonrelocated_bytes_equal": true
+    },
+    {
+      "symbol": "me1_sema_cancel",
+      "final_address": "0xa4c9d20",
+      "bytes": 552,
+      "masked_relocation_bytes": 120,
+      "nonrelocated_bytes_equal": true
+    },
+    {
+      "symbol": "me1_sema_delete",
+      "final_address": "0xa4c9f60",
+      "bytes": 572,
+      "masked_relocation_bytes": 132,
+      "nonrelocated_bytes_equal": true
+    }
+  ],
+  "scope": "Binds unchanged instruction bytes from hash-verified object to final functions; does not establish compile provenance"
+}

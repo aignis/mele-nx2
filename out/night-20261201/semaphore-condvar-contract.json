@@ -1,0 +1,239 @@
+{
+  "task": "T1875",
+  "utc": "2026-12-02T05:19:21.182916+00:00",
+  "status": "RESEARCH_FIRST_CUT_PROPOSAL_ONLY",
+  "global_pass": false,
+  "scope": "I06 effective lift_threads.o semaphore contract; no production edits/build/NRO/FTP",
+  "binding": {
+    "object": {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/lift_threads.o",
+      "sha256": "fcf3a473ab9ac3cdd49c538fd4f1d2942e2da02ef36dc9e7c658909492dca2b2",
+      "bytes": 376424
+    },
+    "object_hash_match": true,
+    "elf": "/mnt/v/masseffect/me1-sw2/out/night-20261201/I06-packed-cache/I06-packed-cache-ME1-nx2.elf",
+    "elf_sha256": "d738caca77c58bc799c0e45b60b26cf5edaae789afe226f6d84cae1a7faa5ae9",
+    "verification_sha256": "906abcf59804580eee2ffc0d6def5505e92fc7d7a3f4185dbaa18347ba1eb445",
+    "reference_commit": "dcbcc1bc2db2b521dc1c2a4ceeef293b4e28e707",
+    "source_hashes": {
+      "lift_threads.c": "a1563c394545a3e59ca41f9f6797c4bf2993b7e290d30a9c6092085419e4e340",
+      "lift_sync.c": "09add0e17213d9d026268da6033af56550ce618ec162399445a5ee4fe93dfcd1",
+      "lift_sync.h": "c5e2d23b543f8c186edd75a5435942336f47e604195fab8d6c857b95064de3ad"
+    },
+    "provenance": "Inherited object verified by hash; source reference corroborates semantics, no compile receipt establishing source->object",
+    "map_hits": 5
+  },
+  "instruction_binding": "semaphore-condvar-contract/instruction-binding.json",
+  "finding": "Global semaphore mutex and condition remain in effective I06 code; source reference corroborated, inherited source->object compile provenance unavailable. Physical contention and speedup NOT demonstrated.",
+  "effective_binary": {
+    "sema_lock": "0xb516248",
+    "sema_changed": "0xb9b3790",
+    "sema_cond_ready": "0xb9b3788",
+    "g_semas": "0xb9b4138",
+    "signal_mutex_call": "0xa4c9a84 mutexLock, x0=0xb516248",
+    "signal_broadcast": "0xa4c9c94 w1=-1; 0xa4c9c98 x0=0xb9b3790; 0xa4c9c9c svcSignalProcessWideKey",
+    "wait": "0xa4c861c condvarWaitTimeout; common condition stored earlier from b9b3000+0x20+0x770",
+    "delete_broadcasts": [
+      "0xa4ca150",
+      "0xa4ca190"
+    ],
+    "notes": "sema_release_all inlined: no standalone nonzero symbol; no missing-symbol inference"
+  },
+  "upstream": [
+    {
+      "repository": "shadps4-emu/shadPS4",
+      "commit": "8317cf44e0ac0a8f2bcde36f369ede568a1bc5a1",
+      "truncated": false,
+      "candidates": [
+        "src/core/libraries/kernel/sync/semaphore.h",
+        "src/core/libraries/kernel/threads/semaphore.cpp",
+        "src/video_core/renderer_vulkan/vk_semaphore.cpp",
+        "src/video_core/renderer_vulkan/vk_semaphore.h"
+      ],
+      "files": [
+        {
+          "path": "src/core/libraries/kernel/sync/semaphore.h",
+          "saved": "shadPS4-src_core_libraries_kernel_sync_semaphore.h",
+          "sha256": "72ba61f2df3aaac5363561b78e10985d362e2af362b0e48446158c1acd1361f6",
+          "url": "https://github.com/shadps4-emu/shadPS4/blob/8317cf44e0ac0a8f2bcde36f369ede568a1bc5a1/src/core/libraries/kernel/sync/semaphore.h"
+        },
+        {
+          "path": "src/core/libraries/kernel/threads/semaphore.cpp",
+          "saved": "shadPS4-src_core_libraries_kernel_threads_semaphore.cpp",
+          "sha256": "3e527f858bf42fafe1f648ec82f6489a468ff413d4528f427280ebaebaa808cd",
+          "url": "https://github.com/shadps4-emu/shadPS4/blob/8317cf44e0ac0a8f2bcde36f369ede568a1bc5a1/src/core/libraries/kernel/threads/semaphore.cpp"
+        },
+        {
+          "path": "src/video_core/renderer_vulkan/vk_semaphore.cpp",
+          "saved": "shadPS4-src_video_core_renderer_vulkan_vk_semaphore.cpp",
+          "sha256": "137df18254306406df3162cf2b4ba5fd548cfb20fd7b2a02696ba61ba68fec14",
+          "url": "https://github.com/shadps4-emu/shadPS4/blob/8317cf44e0ac0a8f2bcde36f369ede568a1bc5a1/src/video_core/renderer_vulkan/vk_semaphore.cpp"
+        },
+        {
+          "path": "src/video_core/renderer_vulkan/vk_semaphore.h",
+          "saved": "shadPS4-src_video_core_renderer_vulkan_vk_semaphore.h",
+          "sha256": "e0b7c583bbdfa864895df42387008d66a4617ac88730464033793a3c0272882f",
+          "url": "https://github.com/shadps4-emu/shadPS4/blob/8317cf44e0ac0a8f2bcde36f369ede568a1bc5a1/src/video_core/renderer_vulkan/vk_semaphore.h"
+        }
+      ]
+    },
+    {
+      "repository": "obhq/obliteration",
+      "commit": "d9a9a8c6fa094f4c116dbf3d258940d2da238f5c",
+      "truncated": false,
+      "candidates": [],
+      "files": []
+    },
+    {
+      "repository": "red-prig/fpPS4",
+      "commit": "04cefd43e6fddd1ab033e7980cd356d14c964905",
+      "truncated": false,
+      "candidates": [
+        "kernel/ps4_sema.pas",
+        "sys/sys_kernel.pas"
+      ],
+      "files": [
+        {
+          "path": "kernel/ps4_sema.pas",
+          "saved": "fpPS4-kernel_ps4_sema.pas",
+          "sha256": "2f39dfa3bf8e3009a8f19748f3ebd48e9366fbbc398f4846df5fa27cfe6a0b67",
+          "url": "https://github.com/red-prig/fpPS4/blob/04cefd43e6fddd1ab033e7980cd356d14c964905/kernel/ps4_sema.pas"
+        },
+        {
+          "path": "sys/sys_kernel.pas",
+          "saved": "fpPS4-sys_sys_kernel.pas",
+          "sha256": "4eb40db41a4bd2f2503b53880d0ce7ef115a0c238d73d5393efcc7cd391c20ea",
+          "url": "https://github.com/red-prig/fpPS4/blob/04cefd43e6fddd1ab033e7980cd356d14c964905/sys/sys_kernel.pas"
+        }
+      ]
+    },
+    {
+      "repository": "InoriRus/Kyty",
+      "commit": "4733b7e1c91b10554a52007903d74dc76c39a230",
+      "truncated": false,
+      "candidates": [
+        "source/3rdparty/vulkan/source/extinst.nonsemantic.vulkan.debuginfo.100.grammar.json",
+        "source/3rdparty/vulkan/source/gen/NonSemanticVulkanDebugInfo100.h",
+        "source/3rdparty/vulkan/source/gen/nonsemantic.clspvreflection.insts.inc",
+        "source/3rdparty/vulkan/source/gen/nonsemantic.vulkan.debuginfo.100.insts.inc",
+        "source/3rdparty/vulkan/source/spirv/unified1/NonSemanticClspvReflection.h",
+        "source/3rdparty/vulkan/source/spirv/unified1/NonSemanticDebugPrintf.h",
+        "source/3rdparty/vulkan/source/spirv/unified1/NonSemanticShaderDebugInfo100.h",
+        "source/3rdparty/vulkan/source/spirv/unified1/extinst.nonsemantic.clspvreflection.grammar.json",
+        "source/3rdparty/vulkan/source/spirv/unified1/extinst.nonsemantic.debugprintf.grammar.json",
+        "source/3rdparty/vulkan/source/spirv/unified1/extinst.nonsemantic.shader.debuginfo.100.grammar.json",
+        "source/3rdparty/vulkan/source/val/validate_memory_semantics.cpp",
+        "source/3rdparty/vulkan/source/val/validate_memory_semantics.h",
+        "source/3rdparty/winpthread/include/semaphore.h",
+        "source/emulator/include/Emulator/Kernel/Semaphore.h",
+        "source/emulator/src/Kernel/Semaphore.cpp"
+      ],
+      "files": [
+        {
+          "path": "source/3rdparty/vulkan/source/gen/NonSemanticVulkanDebugInfo100.h",
+          "saved": "Kyty-source_3rdparty_vulkan_source_gen_NonSemanticVulkanDebugInfo100.h",
+          "sha256": "459cbcbcdd40de5c0c813a3aa44279e012311257f9203d3bf665f46805e9ed88",
+          "url": "https://github.com/InoriRus/Kyty/blob/4733b7e1c91b10554a52007903d74dc76c39a230/source/3rdparty/vulkan/source/gen/NonSemanticVulkanDebugInfo100.h"
+        },
+        {
+          "path": "source/3rdparty/vulkan/source/spirv/unified1/NonSemanticClspvReflection.h",
+          "saved": "Kyty-source_3rdparty_vulkan_source_spirv_unified1_NonSemanticClspvReflection.h",
+          "sha256": "45cff5cda0660cb999f6e60f4f539c172ffec97af8b2a261b0c1a919106892eb",
+          "url": "https://github.com/InoriRus/Kyty/blob/4733b7e1c91b10554a52007903d74dc76c39a230/source/3rdparty/vulkan/source/spirv/unified1/NonSemanticClspvReflection.h"
+        },
+        {
+          "path": "source/3rdparty/vulkan/source/spirv/unified1/NonSemanticDebugPrintf.h",
+          "saved": "Kyty-source_3rdparty_vulkan_source_spirv_unified1_NonSemanticDebugPrintf.h",
+          "sha256": "d7562ed52341d4619ca2f384ca7190d6faef7cc18897d96cd3e3ef95c5448aa1",
+          "url": "https://github.com/InoriRus/Kyty/blob/4733b7e1c91b10554a52007903d74dc76c39a230/source/3rdparty/vulkan/source/spirv/unified1/NonSemanticDebugPrintf.h"
+        },
+        {
+          "path": "source/3rdparty/vulkan/source/spirv/unified1/NonSemanticShaderDebugInfo100.h",
+          "saved": "Kyty-source_3rdparty_vulkan_source_spirv_unified1_NonSemanticShaderDebugInfo100.h",
+          "sha256": "59c2fe95a2aff71f03ea0f1a71ca83dcff306248cef2ee99a192da633989b821",
+          "url": "https://github.com/InoriRus/Kyty/blob/4733b7e1c91b10554a52007903d74dc76c39a230/source/3rdparty/vulkan/source/spirv/unified1/NonSemanticShaderDebugInfo100.h"
+        },
+        {
+          "path": "source/3rdparty/vulkan/source/val/validate_memory_semantics.cpp",
+          "saved": "Kyty-source_3rdparty_vulkan_source_val_validate_memory_semantics.cpp",
+          "sha256": "3627ea8f7dacd29cc8fff9f7a2cb7fbefbc5f52e446621510f985ba6325a215e",
+          "url": "https://github.com/InoriRus/Kyty/blob/4733b7e1c91b10554a52007903d74dc76c39a230/source/3rdparty/vulkan/source/val/validate_memory_semantics.cpp"
+        },
+        {
+          "path": "source/3rdparty/vulkan/source/val/validate_memory_semantics.h",
+          "saved": "Kyty-source_3rdparty_vulkan_source_val_validate_memory_semantics.h",
+          "sha256": "4a500c273ef3831002649ae93869c7aa8300d62831b1a6a336db2e0bc59320d9",
+          "url": "https://github.com/InoriRus/Kyty/blob/4733b7e1c91b10554a52007903d74dc76c39a230/source/3rdparty/vulkan/source/val/validate_memory_semantics.h"
+        },
+        {
+          "path": "source/emulator/src/Kernel/Semaphore.cpp",
+          "saved": "Kyty-Semaphore.cpp",
+          "sha256": "9c8cfb1b2f0b38c2193f2751ac89c64f118ba84f5b1e00639822acbd616c17fe",
+          "url": "https://raw.githubusercontent.com/InoriRus/Kyty/4733b7e1c91b10554a52007903d74dc76c39a230/source/emulator/src/Kernel/Semaphore.cpp"
+        }
+      ]
+    }
+  ],
+  "upstream_assessment": {
+    "shadPS4": "Preferred reference: OrbisSem at recorded commit, lines159-309. Per-object mutex; waiter-local persistent BinarySemaphore; grants assigned in queue under mutex then targeted release; Cancel/Delete resolve pending only. Current lift source already attributes shadPS4 f952. Adapt architecture, not wholesale host-specific POSIX layer. Review license/dependencies and SlotContainer lifetime before reuse.",
+    "fpPS4": "kernel/ps4_sema.pas: waiter nodes/events and serialized count/list logic, _sem_wait/_wakeup; platform-specific Pascal/NT dependencies make direct transplantation unsuitable. No complete equivalence certification in this cut.",
+    "Kyty": "Semaphore.cpp: per-object Core::Mutex/CondVar, SignalAll; Cancel/destructor drain waiting list with sleep/unlock polling. Confirms object-domain pattern; do not copy drain polling or assume current queue policy equivalent.",
+    "Obliteration": "Recursive untruncated tree at recorded commit: no sema-named blob. Filename search only; no claim implementation absent under other names. Search budget stops here."
+  },
+  "current_contract": {
+    "storage": "512 static slots, valid IDs1..511, count/max/init/fifo/generation/list; global lock rank SERVICE50. Native condition initialized once under same mutex; stable until process end.",
+    "wait": "Snapshot priority under thread_lock then release it before sema_lock. Immediate take when count>=need even if queue nonempty; poll EBUSY. Pending stack waiter linked while blocked. Result, not count, is wait predicate after enqueue. Need validation at HLE boundary not exhaustively audited.",
+    "signal": "Under global lock: reject int64(count)+n>max; add n, scan ordered queue, skip need>count, detach eligible nodes, debit count and store OK. Broadcast only when granted>0. Wake order is not scheduler execution order. Negative/invalid counts rely on caller validation; do not silently alter ABI.",
+    "cancel": "Resolve and detach pending waiters ECANCELED; report pending count; reset count to init for negative set_count else requested count. Prior grants remain OK and are no longer in list.",
+    "delete": "Resolve/detach pending EACCES; used=0,count=0, generation increment; broadcast in release_all if waiters then unconditional broadcast => possible duplicate. Invalid delete returns legacy -1, unlike full wait ESRCH.",
+    "timeout": "Monotonic saturating deadline; infinite UINT64_MAX; zero timeout immediate/poll then ETIMEDOUT on EBUSY; loop rechecks result after reacquire even when native ETIMEDOUT. First lock-serialized resolution wins. Pending removes self on timeout; unexpected native wait error currently maps pending to timeout. elapsed/writeback success subtracts floor(us), clamp0; errors write0; immediate success elapsed0. Preserve or separately justify change. Cooperative mode uses yield bound, ignores timeout/writeback.",
+    "id_reuse_lifetime": "Small integer handles reused; generation tracked but not encoded/validated by wait. Delete resolves all pending before freeing slot; detached old waiter returns its local terminal result, no old-list mutation. Existing stable global condition survives reuse. Stale external id can name new object (inherited limitation). Generation wrap not addressed.",
+    "ordering_priority": "FIFO attr path append; priority ascending numeric, equal priority stable FIFO; snapshot on enqueue, Setprio does not resort; skip unsatisfied head (no strict head-of-line blocking); immediate arrivals may bypass waiters, starvation freedom not guaranteed. Main priority700.",
+    "memory_order": "All queue, token and result transitions serialized by mutex; cond wait atomically releases and reacquires native mutex, predicate loop handles spurious/global wakes. Notification itself does not replace publication under mutex. No new relaxed atomic proposal."
+  },
+  "proposal": {
+    "phase1": "Stable per-slot object mutex + condition initialized once, preserving broadcast within that semaphore. Separate short registry lock for allocation/lookup/retire; operations pin object/generation before dropping registry. No nested same-rank locks; release registry before object lock. Revalidate retiring flag under object lock; define linearization of concurrent delete/create. Defer slot reuse until all pins/old waiters gone, or allocate refcounted generation object; do not reinitialize live native synchronization. Keep lock checks and service-owner accounting.",
+    "phase2_optional": "shadPS4-style waiter-local persistent event/binary semaphore. Under object mutex assign result, unlink and debit; notify every resolved waiter exactly once while node pinned. Waiter reacquires mutex before deciding timeout or freeing stack event; publisher must finish notification before unlock or retain a separate pin. Cancel/Delete notify all affected pending waiters; do not notify unrelated objects. Persistent event prevents lost notification between enqueue and park.",
+    "progress": "Do NOT replace broadcast with arbitrary signal on shared/per-object CV. needs[2,1],tokens0,signal1 resolves waiter1 while host may wake waiter0; waiter1 can remain asleep indefinitely. signal2 can resolve two need1 waiters and wake_one strands one. Targeted notification is valid only when each resolved waiter has its own persistent event/lifetime contract.",
+    "compatibility": "First experimental delta should preserve guest IDs/errors/queue and cooperative paths; drain-before-reuse can change create capacity/latency and requires explicit tests; generation IDs would alter guest ABI and are not proposed. Standard per-object domain is architecture recommendation, not implementation authorization."
+  },
+  "avoidable_work": {
+    "structural": [
+      "Signal on semaphore A wakes native sleepers of B..N, which reacquire global mutex then find own result pending. Conditional on such sleepers existing.",
+      "Independent semaphore operations serialize on one mutex; registry scanning allocation can remain separately serialized.",
+      "Delete can issue two broadcasts in effective code.",
+      "Priority snapshot currently also on FIFO/immediate/poll paths; potential extra thread lock, defer until measured and semantically reviewed.",
+      "Per-object broadcast still wakes ungranted waiters of same semaphore; phase2 would target resolved waiters."
+    ],
+    "physical_evidence": "No run logs, lock-acquire latency, concurrent waiter occupancy or wake counts examined in this bounded cut; source comment that old delete absence starved slot29 is historical correctness context, not current contention measurement.",
+    "measurement_plan": "Separate call frequency, lock wait/hold distributions per operation/id, pending/granted/woken/repark counts and unrelated wake ratio; include scheduling latency in wake-to-return. Sample or batch data; measure observer overhead in control; compare same run segment and report variance. No FPS estimate or gain claim."
+  },
+  "model": {
+    "path": "semaphore-condvar-contract/model.py",
+    "results": "semaphore-condvar-contract/model-results.json",
+    "checks": 10266,
+    "interpretation": "Abstract serialized count/grant enumeration plus terminal-order permutations and illustrative mutant witnesses; no native stress execution, no weak-memory/lifetime proof."
+  },
+  "stress_plan": [
+    "Differential trace oracle: current code versus per-object broadcast; initial0..max, need1..max, signal batches, FIFO/prio ties and priority changes; compare grant sequence/result/count, not scheduling return order.",
+    "2..511 independent semaphores,1..64 native waiters, mixed need1/2/max, randomized signals/polls/timeouts and injected spurious wakes; enforce token conservation and bounded completion of already granted waiters under fair host scheduling.",
+    "Deterministic barriers around enqueue/park and notification: signal before park; signal versus timeout at deadline; cancel/delete versus signal; replay all terminal ordering cases; ensure exactly one result, unlink and debit.",
+    "Repeated delete/recreate of same ID with old granted/canceled/deleted waiter delayed before return; pin/refcount assertions, no reinit/use-after-destroy/list corruption; stale IDs explicitly tested as inherited limitation.",
+    "Validate timeout NULL,0,1us,UINT32_MAX, repeated spurious wakes, monotonic deadline saturation, remaining-us clamp; cooperative tries0/1/N and unchanged errors.",
+    "Host ASan/UBSan and TSan once implementation authorized, test host predicate/lifetime only; AArch64/native libnx stress separately required; model cannot substitute.",
+    "Mutants to kill: arbitrary wake_one; wrong priority comparator; stop at large head; reinit condition on reuse; missing pin; timeout unlink outside mutex; missing predicate loop; early unlock before notification without pin. Only illustrative model witnesses run now."
+  ],
+  "open_gates": [
+    "Full compile provenance for inherited lift_threads.o",
+    "Registry and operation lifetime design plus lock-rank plan reviewed",
+    "HLE validation/caller ABI and all auxiliary semaphore consumers including diagnostics checked",
+    "Native stress/differential/sanitizer tests after implementation authorization",
+    "Physical occupancy and contention measurements before performance claim"
+  ],
+  "command_budget": "Bounded first cut; fewer than20 shell/web invocations; helper subprocesses batched for hashes/disassembly; no compile or production run",
+  "disk_control": {
+    "C_free_bytes": 285297823744,
+    "V_free_bytes": 323744432128,
+    "vhdx": "Not measured: registered Ubuntu BasePath does not exist; last handoff size228244586496 not revalidated. No compilation."
+  }
+}

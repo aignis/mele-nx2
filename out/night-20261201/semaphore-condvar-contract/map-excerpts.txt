@@ -1,0 +1,20 @@
+ .text.sema_wait_core
+                0x000000000a4c7f00      0x8f8 lift_threads.o
+ *fill*         0x000000000a4c87f8        0x8 
+ .text.me1_thread_create
+ .text.me1_sema_create_ex
+                0x000000000a4c97a0      0x228 lift_threads.o
+                0x000000000a4c97a0                me1_sema_create_ex
+ *fill*         0x000000000a4c99c8       0x18 
+ .text.me1_sema_signal_n
+                0x000000000a4c9a00      0x2e4 lift_threads.o
+                0x000000000a4c9a00                me1_sema_signal_n
+ *fill*         0x000000000a4c9ce4       0x1c 
+ .text.me1_sema_cancel
+                0x000000000a4c9d20      0x228 lift_threads.o
+                0x000000000a4c9d20                me1_sema_cancel
+ *fill*         0x000000000a4c9f48       0x18 
+ .text.me1_sema_delete
+                0x000000000a4c9f60      0x23c lift_threads.o
+                0x000000000a4c9f60                me1_sema_delete
+ *fill*         0x000000000a4ca19c        0x4 

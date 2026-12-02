@@ -1,0 +1,135 @@
+[
+  {
+    "repository": "shadps4-emu/shadPS4",
+    "commit": "8317cf44e0ac0a8f2bcde36f369ede568a1bc5a1",
+    "truncated": false,
+    "candidates": [
+      "src/core/libraries/kernel/sync/semaphore.h",
+      "src/core/libraries/kernel/threads/semaphore.cpp",
+      "src/video_core/renderer_vulkan/vk_semaphore.cpp",
+      "src/video_core/renderer_vulkan/vk_semaphore.h"
+    ],
+    "files": [
+      {
+        "path": "src/core/libraries/kernel/sync/semaphore.h",
+        "saved": "shadPS4-src_core_libraries_kernel_sync_semaphore.h",
+        "sha256": "72ba61f2df3aaac5363561b78e10985d362e2af362b0e48446158c1acd1361f6",
+        "url": "https://github.com/shadps4-emu/shadPS4/blob/8317cf44e0ac0a8f2bcde36f369ede568a1bc5a1/src/core/libraries/kernel/sync/semaphore.h"
+      },
+      {
+        "path": "src/core/libraries/kernel/threads/semaphore.cpp",
+        "saved": "shadPS4-src_core_libraries_kernel_threads_semaphore.cpp",
+        "sha256": "3e527f858bf42fafe1f648ec82f6489a468ff413d4528f427280ebaebaa808cd",
+        "url": "https://github.com/shadps4-emu/shadPS4/blob/8317cf44e0ac0a8f2bcde36f369ede568a1bc5a1/src/core/libraries/kernel/threads/semaphore.cpp"
+      },
+      {
+        "path": "src/video_core/renderer_vulkan/vk_semaphore.cpp",
+        "saved": "shadPS4-src_video_core_renderer_vulkan_vk_semaphore.cpp",
+        "sha256": "137df18254306406df3162cf2b4ba5fd548cfb20fd7b2a02696ba61ba68fec14",
+        "url": "https://github.com/shadps4-emu/shadPS4/blob/8317cf44e0ac0a8f2bcde36f369ede568a1bc5a1/src/video_core/renderer_vulkan/vk_semaphore.cpp"
+      },
+      {
+        "path": "src/video_core/renderer_vulkan/vk_semaphore.h",
+        "saved": "shadPS4-src_video_core_renderer_vulkan_vk_semaphore.h",
+        "sha256": "e0b7c583bbdfa864895df42387008d66a4617ac88730464033793a3c0272882f",
+        "url": "https://github.com/shadps4-emu/shadPS4/blob/8317cf44e0ac0a8f2bcde36f369ede568a1bc5a1/src/video_core/renderer_vulkan/vk_semaphore.h"
+      }
+    ]
+  },
+  {
+    "repository": "obhq/obliteration",
+    "commit": "d9a9a8c6fa094f4c116dbf3d258940d2da238f5c",
+    "truncated": false,
+    "candidates": [],
+    "files": []
+  },
+  {
+    "repository": "red-prig/fpPS4",
+    "commit": "04cefd43e6fddd1ab033e7980cd356d14c964905",
+    "truncated": false,
+    "candidates": [
+      "kernel/ps4_sema.pas",
+      "sys/sys_kernel.pas"
+    ],
+    "files": [
+      {
+        "path": "kernel/ps4_sema.pas",
+        "saved": "fpPS4-kernel_ps4_sema.pas",
+        "sha256": "2f39dfa3bf8e3009a8f19748f3ebd48e9366fbbc398f4846df5fa27cfe6a0b67",
+        "url": "https://github.com/red-prig/fpPS4/blob/04cefd43e6fddd1ab033e7980cd356d14c964905/kernel/ps4_sema.pas"
+      },
+      {
+        "path": "sys/sys_kernel.pas",
+        "saved": "fpPS4-sys_sys_kernel.pas",
+        "sha256": "4eb40db41a4bd2f2503b53880d0ce7ef115a0c238d73d5393efcc7cd391c20ea",
+        "url": "https://github.com/red-prig/fpPS4/blob/04cefd43e6fddd1ab033e7980cd356d14c964905/sys/sys_kernel.pas"
+      }
+    ]
+  },
+  {
+    "repository": "InoriRus/Kyty",
+    "commit": "4733b7e1c91b10554a52007903d74dc76c39a230",
+    "truncated": false,
+    "candidates": [
+      "source/3rdparty/vulkan/source/extinst.nonsemantic.vulkan.debuginfo.100.grammar.json",
+      "source/3rdparty/vulkan/source/gen/NonSemanticVulkanDebugInfo100.h",
+      "source/3rdparty/vulkan/source/gen/nonsemantic.clspvreflection.insts.inc",
+      "source/3rdparty/vulkan/source/gen/nonsemantic.vulkan.debuginfo.100.insts.inc",
+      "source/3rdparty/vulkan/source/spirv/unified1/NonSemanticClspvReflection.h",
+      "source/3rdparty/vulkan/source/spirv/unified1/NonSemanticDebugPrintf.h",
+      "source/3rdparty/vulkan/source/spirv/unified1/NonSemanticShaderDebugInfo100.h",
+      "source/3rdparty/vulkan/source/spirv/unified1/extinst.nonsemantic.clspvreflection.grammar.json",
+      "source/3rdparty/vulkan/source/spirv/unified1/extinst.nonsemantic.debugprintf.grammar.json",
+      "source/3rdparty/vulkan/source/spirv/unified1/extinst.nonsemantic.shader.debuginfo.100.grammar.json",
+      "source/3rdparty/vulkan/source/val/validate_memory_semantics.cpp",
+      "source/3rdparty/vulkan/source/val/validate_memory_semantics.h",
+      "source/3rdparty/winpthread/include/semaphore.h",
+      "source/emulator/include/Emulator/Kernel/Semaphore.h",
+      "source/emulator/src/Kernel/Semaphore.cpp"
+    ],
+    "files": [
+      {
+        "path": "source/3rdparty/vulkan/source/gen/NonSemanticVulkanDebugInfo100.h",
+        "saved": "Kyty-source_3rdparty_vulkan_source_gen_NonSemanticVulkanDebugInfo100.h",
+        "sha256": "459cbcbcdd40de5c0c813a3aa44279e012311257f9203d3bf665f46805e9ed88",
+        "url": "https://github.com/InoriRus/Kyty/blob/4733b7e1c91b10554a52007903d74dc76c39a230/source/3rdparty/vulkan/source/gen/NonSemanticVulkanDebugInfo100.h"
+      },
+      {
+        "path": "source/3rdparty/vulkan/source/spirv/unified1/NonSemanticClspvReflection.h",
+        "saved": "Kyty-source_3rdparty_vulkan_source_spirv_unified1_NonSemanticClspvReflection.h",
+        "sha256": "45cff5cda0660cb999f6e60f4f539c172ffec97af8b2a261b0c1a919106892eb",
+        "url": "https://github.com/InoriRus/Kyty/blob/4733b7e1c91b10554a52007903d74dc76c39a230/source/3rdparty/vulkan/source/spirv/unified1/NonSemanticClspvReflection.h"
+      },
+      {
+        "path": "source/3rdparty/vulkan/source/spirv/unified1/NonSemanticDebugPrintf.h",
+        "saved": "Kyty-source_3rdparty_vulkan_source_spirv_unified1_NonSemanticDebugPrintf.h",
+        "sha256": "d7562ed52341d4619ca2f384ca7190d6faef7cc18897d96cd3e3ef95c5448aa1",
+        "url": "https://github.com/InoriRus/Kyty/blob/4733b7e1c91b10554a52007903d74dc76c39a230/source/3rdparty/vulkan/source/spirv/unified1/NonSemanticDebugPrintf.h"
+      },
+      {
+        "path": "source/3rdparty/vulkan/source/spirv/unified1/NonSemanticShaderDebugInfo100.h",
+        "saved": "Kyty-source_3rdparty_vulkan_source_spirv_unified1_NonSemanticShaderDebugInfo100.h",
+        "sha256": "59c2fe95a2aff71f03ea0f1a71ca83dcff306248cef2ee99a192da633989b821",
+        "url": "https://github.com/InoriRus/Kyty/blob/4733b7e1c91b10554a52007903d74dc76c39a230/source/3rdparty/vulkan/source/spirv/unified1/NonSemanticShaderDebugInfo100.h"
+      },
+      {
+        "path": "source/3rdparty/vulkan/source/val/validate_memory_semantics.cpp",
+        "saved": "Kyty-source_3rdparty_vulkan_source_val_validate_memory_semantics.cpp",
+        "sha256": "3627ea8f7dacd29cc8fff9f7a2cb7fbefbc5f52e446621510f985ba6325a215e",
+        "url": "https://github.com/InoriRus/Kyty/blob/4733b7e1c91b10554a52007903d74dc76c39a230/source/3rdparty/vulkan/source/val/validate_memory_semantics.cpp"
+      },
+      {
+        "path": "source/3rdparty/vulkan/source/val/validate_memory_semantics.h",
+        "saved": "Kyty-source_3rdparty_vulkan_source_val_validate_memory_semantics.h",
+        "sha256": "4a500c273ef3831002649ae93869c7aa8300d62831b1a6a336db2e0bc59320d9",
+        "url": "https://github.com/InoriRus/Kyty/blob/4733b7e1c91b10554a52007903d74dc76c39a230/source/3rdparty/vulkan/source/val/validate_memory_semantics.h"
+      },
+      {
+        "path": "source/emulator/src/Kernel/Semaphore.cpp",
+        "saved": "Kyty-Semaphore.cpp",
+        "sha256": "9c8cfb1b2f0b38c2193f2751ac89c64f118ba84f5b1e00639822acbd616c17fe",
+        "url": "https://raw.githubusercontent.com/InoriRus/Kyty/4733b7e1c91b10554a52007903d74dc76c39a230/source/emulator/src/Kernel/Semaphore.cpp"
+      }
+    ]
+  }
+]
