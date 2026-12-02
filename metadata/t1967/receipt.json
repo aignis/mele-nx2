@@ -9247,5 +9247,7 @@
     "Run python3 out/t1967/tools/verify_elf.py FINAL_UNSTRIPPED_F1.elf --json out/t1967/final-elf-gate.json; expected exit 0 and pf_bridge_calls=0. This criterion is still OPEN.",
     "133 has exactly one additional runtime bl pf_bridge, in bare_guest_call callback trampoline. E2 must remove this certified runtime hook in its effective F0 source; corpus-only replacement cannot satisfy whole-ELF zero.",
     "Run F1 guest bank, startup and normal NRO gates; retain guest coverage 75320 entries. No physical or whole-game correctness claim here."
-  ]
+  ],
+  "preparation_base_commit": "81575e604c40558178c1f7ef52dd61b8a2e51861",
+  "integration_note": "Prepared from integration/me1 as observed before F0 consolidation; cherry-pick task-only commits into the completed F0, never substitute its runtime/link configuration."
 }
