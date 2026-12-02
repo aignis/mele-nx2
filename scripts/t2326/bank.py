@@ -5,10 +5,15 @@ O=Path('/mnt/v/masseffect/me1-sw2/out/t2326-af');O.mkdir(exist_ok=True,parents=T
 B=Path('/tmp/me1-build/t2326-bank');B.mkdir(exist_ok=True,parents=True)
 assert all(shutil.disk_usage(p).free>40*1024**3 for p in ['/mnt/c','/mnt/v','/tmp'])
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+commands=[]
 def run(cmd):
+ inputs={str(Path(a)):sha(a) for a in cmd if isinstance(a,str) and Path(a).is_file()}
  p=subprocess.run(cmd,capture_output=True,text=True,timeout=120)
  if p.returncode: print(p.stdout,p.stderr,flush=True)
- p.check_returncode();return p
+ p.check_returncode()
+ assert all(sha(k)==v for k,v in inputs.items()),'Source changed during command'
+ commands.append(dict(command=cmd,inputs_before_after_sha256=inputs))
+ return p
 rows=json.loads((O/'cases.json').read_text())
 regs=['rax','rcx','rdx','rbx','rsp','rbp','rsi','rdi','r8','r9','r10','r11','r12','r13','r14','r15']
 pins=['x19','x21','x22','x20','x26','x25','x23','x24','x8','x9','x10','x11','x12','x13','x14','x15']
@@ -76,5 +81,5 @@ for mode in ['off','on']:
 print('PASS',len(rows)*128,'states per mode; defined AF/PF/CF/ZF/SF/OF, 16 GPRs, memory')
 
 assert (O/'on-nzcv.bin').read_bytes()==(O/'off-nzcv.bin').read_bytes(), 'NZCV on/off'
-(O/'result.json').write_text(json.dumps(dict(task='T2326',status='PASS_DIRECTED_BANK',cases=len(rows),states_per_mode=len(rows)*128,outputs={p.name:sha(p) for p in O.glob('*.bin')},inputs={p.name:sha(p) for p in [O/'cases.json',Path(__file__)]},scope='16 GPRs, 64 memory bytes, defined arithmetic flags via PUSHFQ; raw NZCV on/off; LAHF/PUSHFQ/SAHF/SETP/CMOVP/CMOVNP/JP/JNP/LOOP. Helper model output-only-x16 ABI; not runtime TLS, corpus, whole-game or physical performance.'),indent=2)+'\n')
+(O/'result.json').write_text(json.dumps(dict(task='T2326',status='PASS_DIRECTED_BANK',commands=commands,toolchains={c:run([c,'--version']).stdout.splitlines()[0] for c in ['gcc','aarch64-linux-gnu-gcc','qemu-aarch64-static']},binaries={name:sha(B/name) for name in ['native','off','on']},generated_sources={p.name:sha(p) for p in B.iterdir() if p.suffix in ['.c','.S']},cases=len(rows),states_per_mode=len(rows)*128,outputs={p.name:sha(p) for p in O.glob('*.bin')},inputs={p.name:sha(p) for p in [O/'cases.json',Path(__file__)]},scope='16 GPRs, 64 memory bytes, defined arithmetic flags via PUSHFQ; raw NZCV on/off; LAHF/PUSHFQ/SAHF/SETP/CMOVP/CMOVNP/JP/JNP/LOOP. Helper model output-only-x16 ABI; not runtime TLS, corpus, whole-game or physical performance.'),indent=2)+'\n')
 print('PASS_RAW_NZCV_ON_OFF')
