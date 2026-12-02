@@ -1,0 +1,126 @@
+[
+  {
+    "repository": "/mnt/c/src/PS4Recomp",
+    "ref": "revision/t1950-133-source",
+    "commit": "5ad5602af07c93624507e7c4380a815e25db7dcc",
+    "files": 1010,
+    "excluded": [
+      {
+        "path": ".github/workflows/ci.yml",
+        "signals": [
+          "asset/binary/workflow exclusion"
+        ]
+      },
+      {
+        "path": ".github/workflows/release.yml",
+        "signals": [
+          "asset/binary/workflow exclusion"
+        ]
+      },
+      {
+        "path": "hello_world.elf",
+        "signals": [
+          "non-UTF8",
+          "binary NUL"
+        ]
+      },
+      {
+        "path": "images/blood_test_01.jpg",
+        "signals": [
+          "non-UTF8",
+          "binary NUL"
+        ]
+      },
+      {
+        "path": "images/blood_test_02.jpg",
+        "signals": [
+          "non-UTF8",
+          "binary NUL"
+        ]
+      },
+      {
+        "path": "images/graphics_test_01.png",
+        "signals": [
+          "non-UTF8",
+          "binary NUL"
+        ]
+      },
+      {
+        "path": "images/graphics_test_02.png",
+        "signals": [
+          "non-UTF8",
+          "binary NUL"
+        ]
+      },
+      {
+        "path": "images/last_test_01.jpg",
+        "signals": [
+          "non-UTF8",
+          "binary NUL"
+        ]
+      },
+      {
+        "path": "images/silk_test_01.png",
+        "signals": [
+          "non-UTF8",
+          "binary NUL"
+        ]
+      },
+      {
+        "path": "images/uncharted_test_01.jpg",
+        "signals": [
+          "non-UTF8",
+          "binary NUL"
+        ]
+      },
+      {
+        "path": "images/uncharted_test_02.jpg",
+        "signals": [
+          "non-UTF8",
+          "binary NUL"
+        ]
+      },
+      {
+        "path": "images/yakuza_test_01.jpg",
+        "signals": [
+          "non-UTF8",
+          "binary NUL"
+        ]
+      },
+      {
+        "path": "images/yakuza_test_02.jpg",
+        "signals": [
+          "non-UTF8",
+          "binary NUL"
+        ]
+      },
+      {
+        "path": "pkg/elfloader/known_names.txt.gz",
+        "signals": [
+          "non-UTF8",
+          "binary NUL"
+        ]
+      }
+    ]
+  },
+  {
+    "repository": "/mnt/c/src/PS4Recomp",
+    "ref": "respaldo/t1950-sin-workflows-25556bf7e1",
+    "commit": "0d286bf2232efa733dad8d387e2a60856641fece",
+    "files": 935,
+    "excluded": [
+      ".github/workflows/ci.yml",
+      ".github/workflows/release.yml"
+    ]
+  },
+  {
+    "repository": "/mnt/v/masseffect/me1-sw2",
+    "ref": "revision/t1950-map133",
+    "commit": "5353bd10e8658c112adf8f897ae36469509ff3a4",
+    "files": 1,
+    "bytes": 29334058,
+    "sha256": "251f6052a6c3f3c8fa06a80de5840e9fc206b0e2ddc2be06ee0f6f57c5c8640b",
+    "lines": 284733,
+    "audit": "Entire text scanned; linker sections/symbols/object-size metadata only; no disassembly, binary NULs, game table payload or credentials"
+  }
+]

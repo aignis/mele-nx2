@@ -1,0 +1,543 @@
+{
+  "repository": "/mnt/c/src/PS4Recomp",
+  "source_state": "Untracked point-in-time text snapshot, no historical compilation claim",
+  "files": [],
+  "excluded": [
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/.ninja_deps",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/.ninja_log",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeCache.txt",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/4.4.4/CMakeCCompiler.cmake",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/4.4.4/CMakeCXXCompiler.cmake",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/4.4.4/CMakeDetermineCompilerABI_C.bin",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/4.4.4/CMakeDetermineCompilerABI_CXX.bin",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/4.4.4/CMakeRCCompiler.cmake",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/4.4.4/CMakeSystem.cmake",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/4.4.4/CompilerIdC/CMakeCCompilerId.c",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/4.4.4/CompilerIdC/a.exe",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/4.4.4/CompilerIdCXX/CMakeCXXCompilerId.cpp",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/4.4.4/CompilerIdCXX/a.exe",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/CMakeConfigureLog.yaml",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/InstallScripts.json",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/ShowIncludes/foo.h",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/ShowIncludes/main.c",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/TargetDirectories.txt",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/VerifyGlobs.cmake",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/cmake.check_cache",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/cmake.verify_globs",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/feature_tests.bin",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/externals/fmt/src/format.cc.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/externals/sirit/src/instructions/annotation.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/externals/sirit/src/instructions/arithmetic.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/externals/sirit/src/instructions/atomic.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/externals/sirit/src/instructions/barrier.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/externals/sirit/src/instructions/bit.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/externals/sirit/src/instructions/constant.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/externals/sirit/src/instructions/conversion.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/externals/sirit/src/instructions/debug.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/externals/sirit/src/instructions/derivatives.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/externals/sirit/src/instructions/extension.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/externals/sirit/src/instructions/flow.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/externals/sirit/src/instructions/function.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/externals/sirit/src/instructions/group.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/externals/sirit/src/instructions/image.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/externals/sirit/src/instructions/logical.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/externals/sirit/src/instructions/memory.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/externals/sirit/src/instructions/misc.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/externals/sirit/src/instructions/type.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/externals/sirit/src/sirit.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/externals/sirit/src/stream.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/api/gcn_msl.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/api/gcn_recompiler.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/api/gcn_rectlist.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/api/gcn_shader_cache.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/api/gcn_spirv_geometry.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/compat/shim.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/shader_recompiler/backend/spirv/emit_spirv.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/shader_recompiler/backend/spirv/emit_spirv_atomic.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/shader_recompiler/backend/spirv/emit_spirv_barriers.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/shader_recompiler/backend/spirv/emit_spirv_bitwise_conversion.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/shader_recompiler/backend/spirv/emit_spirv_composite.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/shader_recompiler/backend/spirv/emit_spirv_context_get_set.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/shader_recompiler/backend/spirv/emit_spirv_convert.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/shader_recompiler/backend/spirv/emit_spirv_discard_frag.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/shader_recompiler/backend/spirv/emit_spirv_floating_point.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/shader_recompiler/backend/spirv/emit_spirv_image.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/shader_recompiler/backend/spirv/emit_spirv_integer.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/shader_recompiler/backend/spirv/emit_spirv_logical.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/shader_recompiler/backend/spirv/emit_spirv_quad_rect.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/shader_recompiler/backend/spirv/emit_spirv_select.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/shader_recompiler/backend/spirv/emit_spirv_shared_memory.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/shader_recompiler/backend/spirv/emit_spirv_special.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/shader_recompiler/backend/spirv/emit_spirv_undefined.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/shader_recompiler/backend/spirv/emit_spirv_warp.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/shader_recompiler/backend/spirv/spirv_emit_context.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/shader_recompiler/frontend/control_flow_graph.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/shader_recompiler/frontend/copy_shader.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/shader_recompiler/frontend/decode.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/shader_recompiler/frontend/fetch_shader.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/shader_recompiler/frontend/format.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/shader_recompiler/frontend/instruction.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/shader_recompiler/frontend/structured_control_flow.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/shader_recompiler/frontend/translate/data_share.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/shader_recompiler/frontend/translate/export.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/shader_recompiler/frontend/translate/scalar_alu.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/shader_recompiler/frontend/translate/scalar_flow.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/shader_recompiler/frontend/translate/scalar_memory.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/shader_recompiler/frontend/translate/translate.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/shader_recompiler/frontend/translate/vector_alu.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/shader_recompiler/frontend/translate/vector_interpolation.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/shader_recompiler/frontend/translate/vector_memory.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/shader_recompiler/ir/abstract_syntax_list.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/shader_recompiler/ir/attribute.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/shader_recompiler/ir/basic_block.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/shader_recompiler/ir/dominance.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/shader_recompiler/ir/ir_emitter.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/shader_recompiler/ir/microinstruction.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/shader_recompiler/ir/opcodes.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/shader_recompiler/ir/passes/constant_propagation_pass.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/shader_recompiler/ir/passes/dead_code_elimination_pass.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/shader_recompiler/ir/passes/flatten_extended_userdata_pass.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/shader_recompiler/ir/passes/hull_shader_transform.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/shader_recompiler/ir/passes/inject_clip_distance_attributes.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/shader_recompiler/ir/passes/inverse_ballot_elimination_pass.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/shader_recompiler/ir/passes/lower_buffer_format_to_raw.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/shader_recompiler/ir/passes/lower_fp64_to_fp32.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/shader_recompiler/ir/passes/lower_hardware_intrinsics.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/shader_recompiler/ir/passes/lower_phis_to_regs_pass.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/shader_recompiler/ir/passes/lower_user_clip_planes.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/shader_recompiler/ir/passes/lower_wave64_pass.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/shader_recompiler/ir/passes/phi_simplification_pass.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/shader_recompiler/ir/passes/predicate_wave64_pass.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/shader_recompiler/ir/passes/readlane_elimination_pass.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/shader_recompiler/ir/passes/resource_discover_pass.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/shader_recompiler/ir/passes/resource_patching_pass.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/shader_recompiler/ir/passes/ring_access_elimination.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/shader_recompiler/ir/passes/shader_info_collection_pass.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/shader_recompiler/ir/passes/shared_memory_barrier_pass.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/shader_recompiler/ir/passes/shared_memory_simplify_pass.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/shader_recompiler/ir/passes/shared_memory_to_storage_pass.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/shader_recompiler/ir/passes/ssa_repair_pass.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/shader_recompiler/ir/passes/ssa_rewrite_pass.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/shader_recompiler/ir/patch.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/shader_recompiler/ir/post_order.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/shader_recompiler/ir/program.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/shader_recompiler/ir/type.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/shader_recompiler/ir/value.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/shader_recompiler/recompiler.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/gcn_recompiler.dir/src/video_core/amdgpu/pixel_format.cpp.obj",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/CMakeFiles/rules.ninja",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/build.ninja",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/cmake_install.cmake",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/gcn_build_id.h",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/gcn_build_id_inputs.txt",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "3rdparty/gcn-recompiler/build-me1/gcn_recompiler.lib",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "cmd/lifter-difftest-me1/main.go",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "pkg/cli/procgroup_unix.go",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "pkg/cli/procgroup_windows.go",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "ps4-recomp.exe",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "ps4-recomp.pre-cap.exe",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "ps4-recomp.pre-difftest.exe",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    }
+  ]
+}

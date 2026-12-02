@@ -1,0 +1,1136 @@
+{
+  "repository": "/mnt/v/masseffect/me1-sw2",
+  "source_state": "Untracked point-in-time text snapshot, no historical compilation claim",
+  "files": [
+    {
+      "path": "comp_pause_check.sh",
+      "origin": "/mnt/v/masseffect/me1-sw2/comp_pause_check.sh (untracked snapshot)",
+      "sha256": "0f39f8ea33fda62bb8c57c4ccbf886f92b52f222e374ffe2ed74ad3241bfa145",
+      "bytes": 355
+    },
+    {
+      "path": "compile.txt",
+      "origin": "/mnt/v/masseffect/me1-sw2/compile.txt (untracked snapshot)",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "control.log",
+      "origin": "/mnt/v/masseffect/me1-sw2/control.log (untracked snapshot)",
+      "sha256": "181b7ba216acea021fcb2dccddd90f275568117863eb49e2ab92e31e7ddab5fd",
+      "bytes": 47
+    },
+    {
+      "path": "docs/limpieza-20261124/inventario-e3.md",
+      "origin": "/mnt/v/masseffect/me1-sw2/docs/limpieza-20261124/inventario-e3.md (untracked snapshot)",
+      "sha256": "fdbcf0f98b23cf1404230b21f03a22beca5f7d099c50064523c272c39bfbf544",
+      "bytes": 32417
+    },
+    {
+      "path": "docs/reviews/20261124-congelar-alcance-nro10.md",
+      "origin": "/mnt/v/masseffect/me1-sw2/docs/reviews/20261124-congelar-alcance-nro10.md (untracked snapshot)",
+      "sha256": "c531ead94a6c86fa541ef5e470ddea024567f32c18fdbf1861814fc10f22e7de",
+      "bytes": 2863
+    },
+    {
+      "path": "docs/reviews/20261124-mensaje-orquestador.md",
+      "origin": "/mnt/v/masseffect/me1-sw2/docs/reviews/20261124-mensaje-orquestador.md (untracked snapshot)",
+      "sha256": "a5046fc3843590569aac8cd42a1ebd17d2df6813b1a92e140f4e8e8734728f57",
+      "bytes": 2709
+    },
+    {
+      "path": "docs/reviews/20261124-multicore-gc-followup.md",
+      "origin": "/mnt/v/masseffect/me1-sw2/docs/reviews/20261124-multicore-gc-followup.md (untracked snapshot)",
+      "sha256": "be022f97a5a9e48651501a8ab4820e903a2a21809195de53c54adb634a91062d",
+      "bytes": 8295
+    },
+    {
+      "path": "docs/reviews/20261124-multicore-gc-g4-respuestas.md",
+      "origin": "/mnt/v/masseffect/me1-sw2/docs/reviews/20261124-multicore-gc-g4-respuestas.md (untracked snapshot)",
+      "sha256": "dfa8913c144c7ffe06785f1612c71c2f9d2dcdcf1ba92801a46ddbc6d3336e07",
+      "bytes": 9059
+    },
+    {
+      "path": "docs/reviews/20261124-multicore-gc-review.md",
+      "origin": "/mnt/v/masseffect/me1-sw2/docs/reviews/20261124-multicore-gc-review.md (untracked snapshot)",
+      "sha256": "5a46d11837367949f2327a7d61b716d0a79463ea29fed38e630cbeaa2ff07c47",
+      "bytes": 30021
+    },
+    {
+      "path": "docs/reviews/20261124-nro10-camino-critico.md",
+      "origin": "/mnt/v/masseffect/me1-sw2/docs/reviews/20261124-nro10-camino-critico.md (untracked snapshot)",
+      "sha256": "357fa7e57628e9c139dfc0b875848091b9a0e9ac52bccd64e4554e012e3c9051",
+      "bytes": 16050
+    },
+    {
+      "path": "docs/reviews/20261124-opensource-aprovechable.md",
+      "origin": "/mnt/v/masseffect/me1-sw2/docs/reviews/20261124-opensource-aprovechable.md (untracked snapshot)",
+      "sha256": "9fa1f93774de5a92d104b9b3e262cfc16fab6ea133fe37768a0d370a4f44e14c",
+      "bytes": 8523
+    },
+    {
+      "path": "docs/reviews/20261125-validacion-multicore-pc.md",
+      "origin": "/mnt/v/masseffect/me1-sw2/docs/reviews/20261125-validacion-multicore-pc.md (untracked snapshot)",
+      "sha256": "446707e1458dcc4afcb277101aef510eea03e78674b1cceaa02d5ce3c6dc02bb",
+      "bytes": 2989
+    },
+    {
+      "path": "docs/reviews/20261129-emulador-generico-ps4-horizon.md",
+      "origin": "/mnt/v/masseffect/me1-sw2/docs/reviews/20261129-emulador-generico-ps4-horizon.md (untracked snapshot)",
+      "sha256": "7752a170caa85a99036b81a25e1a1ec4ef697c166216424f896a57f735a49ebf",
+      "bytes": 9237
+    },
+    {
+      "path": "docs/reviews/20261129-fnvounce-mejoras-cpu.md",
+      "origin": "/mnt/v/masseffect/me1-sw2/docs/reviews/20261129-fnvounce-mejoras-cpu.md (untracked snapshot)",
+      "sha256": "4dafe90956f5b50355966c39d7a4403fe1c7e65f099957c47ea510f9221b452c",
+      "bytes": 9230
+    },
+    {
+      "path": "docs/reviews/20261130-shaders-modelo-melee.md",
+      "origin": "/mnt/v/masseffect/me1-sw2/docs/reviews/20261130-shaders-modelo-melee.md (untracked snapshot)",
+      "sha256": "a299080a369dfa26c98dbf940309e019cea7d435b40b6f8de8f87a3fe9c104c7",
+      "bytes": 6033
+    },
+    {
+      "path": "docs/reviews/20261201-hipotesis-memoria-rendimiento-133.md",
+      "origin": "/mnt/v/masseffect/me1-sw2/docs/reviews/20261201-hipotesis-memoria-rendimiento-133.md (untracked snapshot)",
+      "sha256": "b88ad9a3a462757fa302afeca391b637e9529033b328ff63d3220b789f32782e",
+      "bytes": 14289
+    },
+    {
+      "path": "lo_cmake.txt",
+      "origin": "/mnt/v/masseffect/me1-sw2/lo_cmake.txt (untracked snapshot)",
+      "sha256": "266511b8581df0855d183024f0e6201d8ce3742429582af7b3ec54f7aeca28b0",
+      "bytes": 12030
+    },
+    {
+      "path": "runtime/host/test_heap.c",
+      "origin": "/mnt/v/masseffect/me1-sw2/runtime/host/test_heap.c (untracked snapshot)",
+      "sha256": "fa0be8a90ad078484925b7fb6f33543633fa229a6a6a3b5d409f69a7972394b0",
+      "bytes": 9872
+    },
+    {
+      "path": "runtime/switch/source/lift_heap.c",
+      "origin": "/mnt/v/masseffect/me1-sw2/runtime/switch/source/lift_heap.c (untracked snapshot)",
+      "sha256": "14b948ef4a9f4796dd5c367111ad2929d518ea686f9c55c23dea696c0102e2fe",
+      "bytes": 9856
+    },
+    {
+      "path": "runtime/switch/source/lift_heap_core.c",
+      "origin": "/mnt/v/masseffect/me1-sw2/runtime/switch/source/lift_heap_core.c (untracked snapshot)",
+      "sha256": "32084e5e919c84757aea8f8e60a4190c012799650c91e2f1fa05620789fe55c2",
+      "bytes": 11658
+    },
+    {
+      "path": "runtime/switch/source/lift_heap_core.h",
+      "origin": "/mnt/v/masseffect/me1-sw2/runtime/switch/source/lift_heap_core.h (untracked snapshot)",
+      "sha256": "7be46b6b0d3a7831e3dc580f96bc2ade436b207f9bd9cd2ab02a816b60966f03",
+      "bytes": 2129
+    },
+    {
+      "path": "scripts/t1743_blackbox/.gitattributes",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1743_blackbox/.gitattributes (untracked snapshot)",
+      "sha256": "dfa86bbaafac0a3b5344a1b0b2e21e627f9a0cc12306fe08f571b82c84b04252",
+      "bytes": 88
+    },
+    {
+      "path": "scripts/t1743_blackbox/audit.py",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1743_blackbox/audit.py (untracked snapshot)",
+      "sha256": "ed205c59e10a20d45927f94b3801d210b3d246c51626073a3f8a92d0af3f461d",
+      "bytes": 3860
+    },
+    {
+      "path": "scripts/t1743_blackbox/bench.cpp",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1743_blackbox/bench.cpp (untracked snapshot)",
+      "sha256": "04a1d175b9eb3336888961edc5c23a6df1b0bd65d789ff0e5766fe2f1b558521",
+      "bytes": 1739
+    },
+    {
+      "path": "scripts/t1743_blackbox/blackbox.patch",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1743_blackbox/blackbox.patch (untracked snapshot)",
+      "sha256": "04ea9e77e275c861b69e4baaa587689245ef36c1a39cf333caab09dcb6e96606",
+      "bytes": 42692
+    },
+    {
+      "path": "scripts/t1743_blackbox/changes.json",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1743_blackbox/changes.json (untracked snapshot)",
+      "sha256": "75ad2bb7341d617b316d7fcede37d3e1be64ef145c0934eecf065509a265594c",
+      "bytes": 2511
+    },
+    {
+      "path": "scripts/t1743_blackbox/costs.py",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1743_blackbox/costs.py (untracked snapshot)",
+      "sha256": "ca3503e57cb9ada895c0dcb7c0abb0eb68c59820ce4460aa9718b441868ab575",
+      "bytes": 2324
+    },
+    {
+      "path": "scripts/t1743_blackbox/forwarding.cpp",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1743_blackbox/forwarding.cpp (untracked snapshot)",
+      "sha256": "644f632b4f24f894b610ea294a0c8a3e935ceb15aa46e70bcda706f81a834a11",
+      "bytes": 5643
+    },
+    {
+      "path": "scripts/t1743_blackbox/prepare.py",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1743_blackbox/prepare.py (untracked snapshot)",
+      "sha256": "01e464487bb5238ecd40aea7a8c0aa71d28aba5595fa30843fd56a9903f60410",
+      "bytes": 3924
+    },
+    {
+      "path": "scripts/t1743_blackbox/prepare_tests.py",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1743_blackbox/prepare_tests.py (untracked snapshot)",
+      "sha256": "73a8db0d183caa8c0169864d41527f94f0ee02a6e792fa2710db2ed1a54680f2",
+      "bytes": 2245
+    },
+    {
+      "path": "scripts/t1743_blackbox/renderer_lab_impl.h",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1743_blackbox/renderer_lab_impl.h (untracked snapshot)",
+      "sha256": "dd97031c95e57b248173f1b898af60f953c8b80c87c2f477ddd72b661cb5ff15",
+      "bytes": 981
+    },
+    {
+      "path": "scripts/t1743_blackbox/renderer_lab_state.h",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1743_blackbox/renderer_lab_state.h (untracked snapshot)",
+      "sha256": "474d419b0f95df2c2f9e41dc5336af78537087329a4b767b3d6dd215b7da4278",
+      "bytes": 656
+    },
+    {
+      "path": "scripts/t1743_blackbox/renderer_lab_v1.h",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1743_blackbox/renderer_lab_v1.h (untracked snapshot)",
+      "sha256": "766a7374d9623b5b9b209048f8e0ed059ee1fdea428e43a44a058df6354d019d",
+      "bytes": 2085
+    },
+    {
+      "path": "scripts/t1743_blackbox/stress.cpp",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1743_blackbox/stress.cpp (untracked snapshot)",
+      "sha256": "fe18b084eb1c651b172f5dee0fb26c4df19e267762e11be084bd90af9466829a",
+      "bytes": 1657
+    },
+    {
+      "path": "scripts/t1743_blackbox/t1743_blackbox/audit.py",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1743_blackbox/t1743_blackbox/audit.py (untracked snapshot)",
+      "sha256": "f12fddc439247414120ff62d106d936ae1dbf3e093def717d20ed21f14b03381",
+      "bytes": 3898
+    },
+    {
+      "path": "scripts/t1743_blackbox/t1743_blackbox/bench.cpp",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1743_blackbox/t1743_blackbox/bench.cpp (untracked snapshot)",
+      "sha256": "04a1d175b9eb3336888961edc5c23a6df1b0bd65d789ff0e5766fe2f1b558521",
+      "bytes": 1739
+    },
+    {
+      "path": "scripts/t1743_blackbox/t1743_blackbox/blackbox.patch",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1743_blackbox/t1743_blackbox/blackbox.patch (untracked snapshot)",
+      "sha256": "04ea9e77e275c861b69e4baaa587689245ef36c1a39cf333caab09dcb6e96606",
+      "bytes": 42692
+    },
+    {
+      "path": "scripts/t1743_blackbox/t1743_blackbox/changes.json",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1743_blackbox/t1743_blackbox/changes.json (untracked snapshot)",
+      "sha256": "75ad2bb7341d617b316d7fcede37d3e1be64ef145c0934eecf065509a265594c",
+      "bytes": 2511
+    },
+    {
+      "path": "scripts/t1743_blackbox/t1743_blackbox/costs.py",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1743_blackbox/t1743_blackbox/costs.py (untracked snapshot)",
+      "sha256": "ca3503e57cb9ada895c0dcb7c0abb0eb68c59820ce4460aa9718b441868ab575",
+      "bytes": 2324
+    },
+    {
+      "path": "scripts/t1743_blackbox/t1743_blackbox/finalize.py",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1743_blackbox/t1743_blackbox/finalize.py (untracked snapshot)",
+      "sha256": "eeee215c35a5f259ebd2dba9c2e346bc566fac8009286196f1665381ab3d4c88",
+      "bytes": 8069
+    },
+    {
+      "path": "scripts/t1743_blackbox/t1743_blackbox/forwarding.cpp",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1743_blackbox/t1743_blackbox/forwarding.cpp (untracked snapshot)",
+      "sha256": "644f632b4f24f894b610ea294a0c8a3e935ceb15aa46e70bcda706f81a834a11",
+      "bytes": 5643
+    },
+    {
+      "path": "scripts/t1743_blackbox/t1743_blackbox/prepare.py",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1743_blackbox/t1743_blackbox/prepare.py (untracked snapshot)",
+      "sha256": "01e464487bb5238ecd40aea7a8c0aa71d28aba5595fa30843fd56a9903f60410",
+      "bytes": 3924
+    },
+    {
+      "path": "scripts/t1743_blackbox/t1743_blackbox/prepare_cross.py",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1743_blackbox/t1743_blackbox/prepare_cross.py (untracked snapshot)",
+      "sha256": "266e7a99b2202cdd62e04ded40851ecf0ddbb885d8664b3fd44b3647c67e7032",
+      "bytes": 713
+    },
+    {
+      "path": "scripts/t1743_blackbox/t1743_blackbox/prepare_tests.py",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1743_blackbox/t1743_blackbox/prepare_tests.py (untracked snapshot)",
+      "sha256": "7b2ad112385102e39c5793a0bd9344e406ae4dd8f732b3d10e727d11a705412b",
+      "bytes": 3249
+    },
+    {
+      "path": "scripts/t1743_blackbox/t1743_blackbox/renderer_lab_impl.h",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1743_blackbox/t1743_blackbox/renderer_lab_impl.h (untracked snapshot)",
+      "sha256": "dd97031c95e57b248173f1b898af60f953c8b80c87c2f477ddd72b661cb5ff15",
+      "bytes": 981
+    },
+    {
+      "path": "scripts/t1743_blackbox/t1743_blackbox/renderer_lab_state.h",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1743_blackbox/t1743_blackbox/renderer_lab_state.h (untracked snapshot)",
+      "sha256": "474d419b0f95df2c2f9e41dc5336af78537087329a4b767b3d6dd215b7da4278",
+      "bytes": 656
+    },
+    {
+      "path": "scripts/t1743_blackbox/t1743_blackbox/renderer_lab_v1.h",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1743_blackbox/t1743_blackbox/renderer_lab_v1.h (untracked snapshot)",
+      "sha256": "766a7374d9623b5b9b209048f8e0ed059ee1fdea428e43a44a058df6354d019d",
+      "bytes": 2085
+    },
+    {
+      "path": "scripts/t1743_blackbox/t1743_blackbox/sanitize_fatal.py",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1743_blackbox/t1743_blackbox/sanitize_fatal.py (untracked snapshot)",
+      "sha256": "926e655fdb8c61a634c839a64df9eb050924d2c2fedf2697401b9c90e2ef0a29",
+      "bytes": 2126
+    },
+    {
+      "path": "scripts/t1743_blackbox/t1743_blackbox/stress.cpp",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1743_blackbox/t1743_blackbox/stress.cpp (untracked snapshot)",
+      "sha256": "fe18b084eb1c651b172f5dee0fb26c4df19e267762e11be084bd90af9466829a",
+      "bytes": 1657
+    },
+    {
+      "path": "scripts/t1743_blackbox/t1743_blackbox/test.py",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1743_blackbox/t1743_blackbox/test.py (untracked snapshot)",
+      "sha256": "46662316ceff5ec7ac67470b7aa32c92ca8e559f50a3373e5370fd8ef2dfac94",
+      "bytes": 6219
+    },
+    {
+      "path": "scripts/t1743_blackbox/test.py",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1743_blackbox/test.py (untracked snapshot)",
+      "sha256": "3b202a8e13f01fd6f767b37e5e3b30211d0c3a015fdb598417928466e460cfc4",
+      "bytes": 6076
+    },
+    {
+      "path": "scripts/t1756/audit.py",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1756/audit.py (untracked snapshot)",
+      "sha256": "4692ab1b2307cce3237033fb578d829e35722a96df8d525b6ec21ba325713519",
+      "bytes": 1778
+    },
+    {
+      "path": "scripts/t1756/changes.json",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1756/changes.json (untracked snapshot)",
+      "sha256": "407170417cf86d2ea52b2a2f4b3d2073dc09f96c24a402431b53cb5cd074d46d",
+      "bytes": 517
+    },
+    {
+      "path": "scripts/t1756/finalize.py",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1756/finalize.py (untracked snapshot)",
+      "sha256": "bca1113042a8ae82f0e164a1384ad1700ca12f22f20d0ac445a3c69ab2803b4e",
+      "bytes": 5783
+    },
+    {
+      "path": "scripts/t1756/prepare.py",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1756/prepare.py (untracked snapshot)",
+      "sha256": "a8d64fa82d559f6d9a2f9ec8fd294ecdd7471c7ff0621e739de7396b626ae03a",
+      "bytes": 1276
+    },
+    {
+      "path": "scripts/t1756/renderer_lab_impl.h",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1756/renderer_lab_impl.h (untracked snapshot)",
+      "sha256": "240723585cef4e2ff6195385ad58d9c3ff31d79dd49055a3d436312e10512907",
+      "bytes": 901
+    },
+    {
+      "path": "scripts/t1756/renderer_lab_state.h",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1756/renderer_lab_state.h (untracked snapshot)",
+      "sha256": "642fba2a9e0f6b791314caf64f7417eb5e2a443f2a01acd6c9d01f252af3538f",
+      "bytes": 1396
+    },
+    {
+      "path": "scripts/t1756/renderer_lab_v1.h",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1756/renderer_lab_v1.h (untracked snapshot)",
+      "sha256": "8e3c260edf54b764580b04a819a0958c7511b7131cf5e1830a4dc705a90226d6",
+      "bytes": 1699
+    },
+    {
+      "path": "scripts/t1756/t1756/changes.json",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1756/t1756/changes.json (untracked snapshot)",
+      "sha256": "407170417cf86d2ea52b2a2f4b3d2073dc09f96c24a402431b53cb5cd074d46d",
+      "bytes": 517
+    },
+    {
+      "path": "scripts/t1756/t1756/differential.cpp",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1756/t1756/differential.cpp (untracked snapshot)",
+      "sha256": "440e362a79faf33fea596009036292bb3b69f1950300e6e9a27e9df2dbc940b6",
+      "bytes": 4629
+    },
+    {
+      "path": "scripts/t1756/t1756/finalize.py",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1756/t1756/finalize.py (untracked snapshot)",
+      "sha256": "fe65806f7c0463942169cda4d9dda321072ff7229125d814eb90b9100cf39a25",
+      "bytes": 4988
+    },
+    {
+      "path": "scripts/t1756/t1756/prepare.py",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1756/t1756/prepare.py (untracked snapshot)",
+      "sha256": "a8d64fa82d559f6d9a2f9ec8fd294ecdd7471c7ff0621e739de7396b626ae03a",
+      "bytes": 1276
+    },
+    {
+      "path": "scripts/t1756/t1756/prepare_cross.py",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1756/t1756/prepare_cross.py (untracked snapshot)",
+      "sha256": "4579ac2a1f635ab291ff5ce8e38dd1f53c6c96000eb397a05504160ef64d0327",
+      "bytes": 714
+    },
+    {
+      "path": "scripts/t1756/t1756/renderer_lab_impl.h",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1756/t1756/renderer_lab_impl.h (untracked snapshot)",
+      "sha256": "240723585cef4e2ff6195385ad58d9c3ff31d79dd49055a3d436312e10512907",
+      "bytes": 901
+    },
+    {
+      "path": "scripts/t1756/t1756/renderer_lab_state.h",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1756/t1756/renderer_lab_state.h (untracked snapshot)",
+      "sha256": "642fba2a9e0f6b791314caf64f7417eb5e2a443f2a01acd6c9d01f252af3538f",
+      "bytes": 1396
+    },
+    {
+      "path": "scripts/t1756/t1756/renderer_lab_v1.h",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1756/t1756/renderer_lab_v1.h (untracked snapshot)",
+      "sha256": "8e3c260edf54b764580b04a819a0958c7511b7131cf5e1830a4dc705a90226d6",
+      "bytes": 1699
+    },
+    {
+      "path": "scripts/t1756/t1756/t1756.patch",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1756/t1756/t1756.patch (untracked snapshot)",
+      "sha256": "b7f7daeb7d86f90ff693d784c2a08e0183edc023124641cd884c3fbc1b519c35",
+      "bytes": 3452
+    },
+    {
+      "path": "scripts/t1756/t1756/test.py",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1756/t1756/test.py (untracked snapshot)",
+      "sha256": "eb64cb156a9bca77276f5ae4f3b421e533b9fad16f1baad76334db4ba0af2532",
+      "bytes": 6155
+    },
+    {
+      "path": "scripts/t1833/bank.py",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1833/bank.py (untracked snapshot)",
+      "sha256": "aa8776c152067e5fd48a642988da894f5a5de0847a62af32634422b46d1d7a55",
+      "bytes": 2585
+    },
+    {
+      "path": "scripts/t1833/baseline/t1816/body-sanitize.c",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1833/baseline/t1816/body-sanitize.c (untracked snapshot)",
+      "sha256": "56d8a02c3da81e3d7fb3078d4d2880ef069ff7c6312f76ce2342d7466843ba06",
+      "bytes": 2430
+    },
+    {
+      "path": "scripts/t1833/baseline/t1816/body_sanitizer.py",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1833/baseline/t1816/body_sanitizer.py (untracked snapshot)",
+      "sha256": "5329fbae5739f31481c9ed94cd72ee00f200cb89c838da33aa661143ac729874",
+      "bytes": 3508
+    },
+    {
+      "path": "scripts/t1833/baseline/t1816/bridge.c",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1833/baseline/t1816/bridge.c (untracked snapshot)",
+      "sha256": "5331a4de847df10048168d6875a28fd105d9a31dc08ea0585a6fafcf560abdc5",
+      "bytes": 2079
+    },
+    {
+      "path": "scripts/t1833/baseline/t1816/bridge_build.py",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1833/baseline/t1816/bridge_build.py (untracked snapshot)",
+      "sha256": "639c3d3ad46f878e1b2876cd566951455171854b6cd40930073328a96e161d55",
+      "bytes": 3503
+    },
+    {
+      "path": "scripts/t1833/baseline/t1816/callback.S",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1833/baseline/t1816/callback.S (untracked snapshot)",
+      "sha256": "3c5284d0f01fb42b695881cda7756e50191d2e481809dcef602a14e183b94c1e",
+      "bytes": 199
+    },
+    {
+      "path": "scripts/t1833/baseline/t1816/candidate-lift_dispatch.c",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1833/baseline/t1816/candidate-lift_dispatch.c (untracked snapshot)",
+      "sha256": "b325ba5071000a9d1e7c2f89c947eb726293860e3aee9e5266823c8535eca860",
+      "bytes": 28498
+    },
+    {
+      "path": "scripts/t1833/baseline/t1816/compile_switch.py",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1833/baseline/t1816/compile_switch.py (untracked snapshot)",
+      "sha256": "75eade9300c737e0d1977bccc45e5b9eb6b53d250cebc1aa79fe717601742de6",
+      "bytes": 2704
+    },
+    {
+      "path": "scripts/t1833/baseline/t1816/dependencies.S",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1833/baseline/t1816/dependencies.S (untracked snapshot)",
+      "sha256": "95899c0a4eeac48c533aa4e3823c97fc563dba7d5d2ce162e63d2df4eb9ed846",
+      "bytes": 1009
+    },
+    {
+      "path": "scripts/t1833/baseline/t1816/explore_bank.py",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1833/baseline/t1816/explore_bank.py (untracked snapshot)",
+      "sha256": "98e9bb6bc073d9a21f678bd1385dff6e66efa63fbcfe94382fa9a6ea96214874",
+      "bytes": 1014
+    },
+    {
+      "path": "scripts/t1833/baseline/t1816/extend_pair.py",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1833/baseline/t1816/extend_pair.py (untracked snapshot)",
+      "sha256": "8d68e019d58769c060ddaac9e0696a55f58a7412a33077b36cb5aaf49e45f2a0",
+      "bytes": 5465
+    },
+    {
+      "path": "scripts/t1833/baseline/t1816/extract_savedata.py",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1833/baseline/t1816/extract_savedata.py (untracked snapshot)",
+      "sha256": "9a73189f6035262355e8bbacaa26e3fc9bb884d7dbbe2f0bb0ae1df73d6b426c",
+      "bytes": 2156
+    },
+    {
+      "path": "scripts/t1833/baseline/t1816/finalize.py",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1833/baseline/t1816/finalize.py (untracked snapshot)",
+      "sha256": "76c3fc087f1092f5b590e5b5518191c3768e4d53ba5b9e53d59d4768f4c0af07",
+      "bytes": 5159
+    },
+    {
+      "path": "scripts/t1833/baseline/t1816/freeze_headers.py",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1833/baseline/t1816/freeze_headers.py (untracked snapshot)",
+      "sha256": "dd17d572f27af40af6d9bd6d74bb69fe8658eff781420b5d07740b9518026882",
+      "bytes": 837
+    },
+    {
+      "path": "scripts/t1833/baseline/t1816/history_bank.py",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1833/baseline/t1816/history_bank.py (untracked snapshot)",
+      "sha256": "71990b20fa76a84ef364e987a0cb8a8a69a686bfb87ecb4ed276a5fa2b74a446",
+      "bytes": 1065
+    },
+    {
+      "path": "scripts/t1833/baseline/t1816/include/hle_call.h",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1833/baseline/t1816/include/hle_call.h (untracked snapshot)",
+      "sha256": "7dd123f9e75f2830a53a43ec0cd1415922b46399e2624ca54718eaa06e173a6d",
+      "bytes": 1240
+    },
+    {
+      "path": "scripts/t1833/baseline/t1816/include/import_map.h",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1833/baseline/t1816/include/import_map.h (untracked snapshot)",
+      "sha256": "c2020ecbeebb93257ab0c3214e92773cc3f09edbc9e7626353f28b38d5098741",
+      "bytes": 1035
+    },
+    {
+      "path": "scripts/t1833/baseline/t1816/include/lift_audio_diag.h",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1833/baseline/t1816/include/lift_audio_diag.h (untracked snapshot)",
+      "sha256": "6b8ea3158ea02cafe4c7b7b1ee02ef626d7df479a3204a6d0458bd91d15d42bd",
+      "bytes": 4031
+    },
+    {
+      "path": "scripts/t1833/baseline/t1816/include/lift_audio_timing.h",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1833/baseline/t1816/include/lift_audio_timing.h (untracked snapshot)",
+      "sha256": "acb211d63c0ba0b0d865521261e5c0fb1337c55401889df5ec2ab87d7945c987",
+      "bytes": 2084
+    },
+    {
+      "path": "scripts/t1833/baseline/t1816/include/lift_diag.h",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1833/baseline/t1816/include/lift_diag.h (untracked snapshot)",
+      "sha256": "c706138a2dff48d5554f5f5f17c99222ebd212bb3aeb6792e4519da3e220aefc",
+      "bytes": 2872
+    },
+    {
+      "path": "scripts/t1833/baseline/t1816/include/lift_guest_arena.h",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1833/baseline/t1816/include/lift_guest_arena.h (untracked snapshot)",
+      "sha256": "4578bbf0db7907a2262619fa2e4e84969634d596a6c2942edb8059744af60aac",
+      "bytes": 1062
+    },
+    {
+      "path": "scripts/t1833/baseline/t1816/include/lift_hle_observer.h",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1833/baseline/t1816/include/lift_hle_observer.h (untracked snapshot)",
+      "sha256": "0e164bbc40d99f41e0092f3a6d1e5e3f6d63eeac7d6902cea9f6b04ac3e2e56e",
+      "bytes": 1414
+    },
+    {
+      "path": "scripts/t1833/baseline/t1816/include/lift_hle_observer_impl.h",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1833/baseline/t1816/include/lift_hle_observer_impl.h (untracked snapshot)",
+      "sha256": "181cafbcdf8135234b28f740658afd5fed7200a8deeca3f3bcffa661b9fe884a",
+      "bytes": 3973
+    },
+    {
+      "path": "scripts/t1833/baseline/t1816/include/lift_terminal_runtime.h",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1833/baseline/t1816/include/lift_terminal_runtime.h (untracked snapshot)",
+      "sha256": "5e8afe1e8dde9a6a9a5506abbb090877068b309275eb1c5b95e346ad5fc8926b",
+      "bytes": 942
+    },
+    {
+      "path": "scripts/t1833/baseline/t1816/include/lift_videocore_abi.h",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1833/baseline/t1816/include/lift_videocore_abi.h (untracked snapshot)",
+      "sha256": "64b5fbbb055062e69029dfd34af8e6608749430afb34a5634ef8d5f9c67465a2",
+      "bytes": 1475
+    },
+    {
+      "path": "scripts/t1833/baseline/t1816/include/lift_videocore_bridge.h",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1833/baseline/t1816/include/lift_videocore_bridge.h (untracked snapshot)",
+      "sha256": "62ce067e55e4ec67a1bfb412220933dd120f8ef2bc3cc74e09ea1cdd2f780293",
+      "bytes": 907
+    },
+    {
+      "path": "scripts/t1833/baseline/t1816/include/lift_videocore_invalidate.h",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1833/baseline/t1816/include/lift_videocore_invalidate.h (untracked snapshot)",
+      "sha256": "ce6b5f946faed45573137bec35f2f7aa90d291155c2a59e6a5b1ab22ff92f13c",
+      "bytes": 1902
+    },
+    {
+      "path": "scripts/t1833/baseline/t1816/include/lift_wait_graph.h",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1833/baseline/t1816/include/lift_wait_graph.h (untracked snapshot)",
+      "sha256": "eb855127c9b1c66cdf77bacd3276e0c4f46c702ddbbe065b2889f5d122284804",
+      "bytes": 971
+    },
+    {
+      "path": "scripts/t1833/baseline/t1816/include/terminal_record.h",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1833/baseline/t1816/include/terminal_record.h (untracked snapshot)",
+      "sha256": "8904dfadbf8d3220947203fcb29786b50d9e9a01e20eea407dec18a5b1ca5b46",
+      "bytes": 1661
+    },
+    {
+      "path": "scripts/t1833/baseline/t1816/mutants.py",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1833/baseline/t1816/mutants.py (untracked snapshot)",
+      "sha256": "8b097afcd701d86621cdb9eff60751df71b4da32fd95ae13cdf7b38f26bbd84b",
+      "bytes": 2172
+    },
+    {
+      "path": "scripts/t1833/baseline/t1816/paired-dependencies.S",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1833/baseline/t1816/paired-dependencies.S (untracked snapshot)",
+      "sha256": "7cf6a700d1288a48b3f3e09daef05c0dce515e1cb474e6822e57d101b89ff43f",
+      "bytes": 939
+    },
+    {
+      "path": "scripts/t1833/baseline/t1816/paired-fixture.c",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1833/baseline/t1816/paired-fixture.c (untracked snapshot)",
+      "sha256": "487238f0679f20514ade4b163b97525b79e151ec7640ba3187ba527847fda8cf",
+      "bytes": 7497
+    },
+    {
+      "path": "scripts/t1833/baseline/t1816/paired_bank.py",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1833/baseline/t1816/paired_bank.py (untracked snapshot)",
+      "sha256": "aea2e558ec1c8107b3edf74c678ac6cb4074905fbd4c8e4a5f51bde20caa61bb",
+      "bytes": 2285
+    },
+    {
+      "path": "scripts/t1833/baseline/t1816/prepare.py",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1833/baseline/t1816/prepare.py (untracked snapshot)",
+      "sha256": "83f055aeb22cbe5faf4d68aec34bac504cf03db1085ca045882ad3ecb6bf75eb",
+      "bytes": 873
+    },
+    {
+      "path": "scripts/t1833/baseline/t1816/probe.S",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1833/baseline/t1816/probe.S (untracked snapshot)",
+      "sha256": "8b9205bfc46c57f59ac1279edbb6a9a6062ee70964f4253233ff10cb475e73f1",
+      "bytes": 7313
+    },
+    {
+      "path": "scripts/t1833/baseline/t1816/provider-lift_dispatch.c",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1833/baseline/t1816/provider-lift_dispatch.c (untracked snapshot)",
+      "sha256": "078534f35d4db92cc76f81410a07db446855383c63bb65b84edf6d0701d2fcff",
+      "bytes": 28355
+    },
+    {
+      "path": "scripts/t1833/baseline/t1816/provider_binding.py",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1833/baseline/t1816/provider_binding.py (untracked snapshot)",
+      "sha256": "2cca24280d9a1d6251c3135efebb71d96cf3fbe6303036f3b232ccc1e77f06dd",
+      "bytes": 697
+    },
+    {
+      "path": "scripts/t1833/baseline/t1816/publish_object.py",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1833/baseline/t1816/publish_object.py (untracked snapshot)",
+      "sha256": "33a667dc56b75644bb3ab135b28dbe9bba73ff7b3123193c6970450fdb5e0c75",
+      "bytes": 3568
+    },
+    {
+      "path": "scripts/t1833/baseline/t1816/read_body.py",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1833/baseline/t1816/read_body.py (untracked snapshot)",
+      "sha256": "fd8b06154aa2a0ef78c6bfc4942e8d61742456a01adeda7e9ef21c2e6779ce10",
+      "bytes": 231
+    },
+    {
+      "path": "scripts/t1833/baseline/t1816/reproduce.py",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1833/baseline/t1816/reproduce.py (untracked snapshot)",
+      "sha256": "d1c59838ce5b5f8ac73b2b720f3b142d1f50aa6a80f06287da6584c420539d89",
+      "bytes": 1763
+    },
+    {
+      "path": "scripts/t1833/baseline/t1816/savedata-decline.c",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1833/baseline/t1816/savedata-decline.c (untracked snapshot)",
+      "sha256": "52a8c51bb4f906aafaefcbd50e391becf11ca2673fdc1ea08d8f3de2a3a373d0",
+      "bytes": 1261
+    },
+    {
+      "path": "scripts/t1833/baseline/t1816/savedata_bank.py",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1833/baseline/t1816/savedata_bank.py (untracked snapshot)",
+      "sha256": "ee3543e99b501590fb2b1922f94a7c2f957dbde5eb9a5f09952f580084c25099",
+      "bytes": 1153
+    },
+    {
+      "path": "scripts/t1833/baseline/t1816/savedata_test.c",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1833/baseline/t1816/savedata_test.c (untracked snapshot)",
+      "sha256": "68e9bfc9b0ce366d9ea329d99f0d9905320bc2ab081d70fad0935fc604c61f54",
+      "bytes": 2530
+    },
+    {
+      "path": "scripts/t1833/baseline/t1816/selector.c",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1833/baseline/t1816/selector.c (untracked snapshot)",
+      "sha256": "cb036cba05a8a7c7e020bc3d60bf419c198d1f732546bcda56e267a5ba0c2102",
+      "bytes": 3124
+    },
+    {
+      "path": "scripts/t1833/baseline/t1816/selector_bank.py",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1833/baseline/t1816/selector_bank.py (untracked snapshot)",
+      "sha256": "ce16da269401d75af5261504df6c6006ea45aa5b6fc3f3406c7ee5aea78bc914",
+      "bytes": 2653
+    },
+    {
+      "path": "scripts/t1833/baseline/t1828/activation-fixture.c",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1833/baseline/t1828/activation-fixture.c (untracked snapshot)",
+      "sha256": "7c449d1f2c1c46acbd1141e8a58e18e0391de25b2b46593ecb7591b94f31e7a3",
+      "bytes": 5870
+    },
+    {
+      "path": "scripts/t1833/baseline/t1828/bank.py",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1833/baseline/t1828/bank.py (untracked snapshot)",
+      "sha256": "a152b39db707a28dcc7f50b9b41a6b2d36217880186c1aa78ad4634e736aa4cd",
+      "bytes": 2546
+    },
+    {
+      "path": "scripts/t1833/baseline/t1828/candidate-lift_dispatch.c",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1833/baseline/t1828/candidate-lift_dispatch.c (untracked snapshot)",
+      "sha256": "d6832e8855f44fc4b5921f400799ec31c934193844d933ebb0018da2dd9a0c0c",
+      "bytes": 28606
+    },
+    {
+      "path": "scripts/t1833/baseline/t1828/compile_switch.py",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1833/baseline/t1828/compile_switch.py (untracked snapshot)",
+      "sha256": "6e801717fdfe982da2dd089c81f66b81e164e059e07b2b8024b7d1944c32322c",
+      "bytes": 3833
+    },
+    {
+      "path": "scripts/t1833/baseline/t1828/prepare.py",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1833/baseline/t1828/prepare.py (untracked snapshot)",
+      "sha256": "2be58c45c830ed23abddc51efe2e72eb7b48b5f988b01520d1ddd9e50436fba9",
+      "bytes": 2150
+    },
+    {
+      "path": "scripts/t1833/baseline/t1828/prepare_bank.py",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1833/baseline/t1828/prepare_bank.py (untracked snapshot)",
+      "sha256": "c83b7f0483595917cf5abb1357993cc60d6fabbd4c4e34e50e6b023ce6ebd5f6",
+      "bytes": 4512
+    },
+    {
+      "path": "scripts/t1833/baseline/t1828/selector.c",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1833/baseline/t1828/selector.c (untracked snapshot)",
+      "sha256": "235361ee4f037899787e0b55156708d561d95ad2816f809965ecd74f9c100d5a",
+      "bytes": 3015
+    },
+    {
+      "path": "scripts/t1833/body-sanitize.c",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1833/body-sanitize.c (untracked snapshot)",
+      "sha256": "119e64901302b5ad988aed43507d92d03a68bc28a4063517d68d5010fc18f8d4",
+      "bytes": 2430
+    },
+    {
+      "path": "scripts/t1833/bridge.c",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1833/bridge.c (untracked snapshot)",
+      "sha256": "383c426e64dae99942b21983f20bc148a90410b507b23ee315b396e40885dce3",
+      "bytes": 7558
+    },
+    {
+      "path": "scripts/t1833/callback.S",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1833/callback.S (untracked snapshot)",
+      "sha256": "4a4505c86ed5b27a157ae1382fe7d5b987aba612c95339dbe76efcb2cdd0a5df",
+      "bytes": 199
+    },
+    {
+      "path": "scripts/t1833/candidate-lift_dispatch.c",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1833/candidate-lift_dispatch.c (untracked snapshot)",
+      "sha256": "467e285748528b95481e1017991c08c261d531045f710260883608b92213bcec",
+      "bytes": 28599
+    },
+    {
+      "path": "scripts/t1833/compile.py",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1833/compile.py (untracked snapshot)",
+      "sha256": "a24b6eda67d8df628d83c29496f2d1fecd112e641945779f427f3d51315fed38",
+      "bytes": 4169
+    },
+    {
+      "path": "scripts/t1833/finalize.py",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1833/finalize.py (untracked snapshot)",
+      "sha256": "2cfcba92d68c0d44739446838bfe765fbe931cb4f5b0cf42b7cfe88c13e89cd6",
+      "bytes": 7195
+    },
+    {
+      "path": "scripts/t1833/mutants.py",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1833/mutants.py (untracked snapshot)",
+      "sha256": "e77a41378b681187f8ff3a64f9eba0010a479ec304d9328511453ed6f4c94593",
+      "bytes": 2501
+    },
+    {
+      "path": "scripts/t1833/publish.py",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1833/publish.py (untracked snapshot)",
+      "sha256": "acb627dbcf29248f634a385b50205630d2441a9fe4769244bd3322c7c2e17ba7",
+      "bytes": 2508
+    },
+    {
+      "path": "scripts/t1833/sanitize.py",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1833/sanitize.py (untracked snapshot)",
+      "sha256": "83b4f7cdbb506916af488fd889dff7f9181da140ce33a8d64e4cc402f1f2d587",
+      "bytes": 3227
+    },
+    {
+      "path": "scripts/t1833/savedata-decline.c",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1833/savedata-decline.c (untracked snapshot)",
+      "sha256": "52a8c51bb4f906aafaefcbd50e391becf11ca2673fdc1ea08d8f3de2a3a373d0",
+      "bytes": 1261
+    },
+    {
+      "path": "scripts/t1833/savedata_bank.py",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1833/savedata_bank.py (untracked snapshot)",
+      "sha256": "97c57b7648d29c68941f1759d624aabad6b9ca3096489680e89a0b213a719ac0",
+      "bytes": 1150
+    },
+    {
+      "path": "scripts/t1833/savedata_test.c",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1833/savedata_test.c (untracked snapshot)",
+      "sha256": "f101d4260b43c2f9b43a0bd07aae826eed82c95971aca08ad70b3ea80d2d7618",
+      "bytes": 2527
+    },
+    {
+      "path": "scripts/t1833/selector.c",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1833/selector.c (untracked snapshot)",
+      "sha256": "cdc9e01751d82cb123491194736077531138ca394c26900eeb781dd0127341e6",
+      "bytes": 3019
+    },
+    {
+      "path": "scripts/t1936/.gitattributes",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1936/.gitattributes (untracked snapshot)",
+      "sha256": "8b9c3028d6467ff3be7c793141927841d70f47f52d0590677438f488ca154992",
+      "bytes": 9
+    },
+    {
+      "path": "scripts/t1936/contract.c",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1936/contract.c (untracked snapshot)",
+      "sha256": "a1f90f0603a6fd4fc2e22fda6d3c660d3222f59a3ffc8afc941a68ba0935571b",
+      "bytes": 2136
+    },
+    {
+      "path": "scripts/t1936/fixtures.py",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1936/fixtures.py (untracked snapshot)",
+      "sha256": "fc57a3b22fcb8f059fc75e12b92ddc519003e36e778a7e77da22366a9c080acd",
+      "bytes": 2352
+    },
+    {
+      "path": "scripts/t1936/source/check.c",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1936/source/check.c (untracked snapshot)",
+      "sha256": "2f51b79dae9916b06d38ff01f85f06851cd6f1cccc6c5d17b93b0505384fb2f1",
+      "bytes": 10192
+    },
+    {
+      "path": "scripts/t1936/source/lift_savedata.c",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1936/source/lift_savedata.c (untracked snapshot)",
+      "sha256": "5d3a7d64c669aaa6d024a1ff2ee5bf577abc6fa683e1dd58c70fa68f9e014aa5",
+      "bytes": 29353
+    },
+    {
+      "path": "scripts/t1936/source/lift_savedata.h",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1936/source/lift_savedata.h (untracked snapshot)",
+      "sha256": "c585cfe6a357ff218cab19c4654014f4132904ec4c6b60179971a1ed9f205e3b",
+      "bytes": 1420
+    },
+    {
+      "path": "scripts/t1936/source/lift_savedata_psf.cpp",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1936/source/lift_savedata_psf.cpp (untracked snapshot)",
+      "sha256": "058c9b03f79f1e10569420b935c98c4fc391f5a6742e5317255dd5910cc1e138",
+      "bytes": 5568
+    },
+    {
+      "path": "scripts/t1936/source/lift_savedata_psf.h",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1936/source/lift_savedata_psf.h (untracked snapshot)",
+      "sha256": "3a232a7568c6dd3b408ad7d1cf59e30563f45c44a96b98193357f87b20969934",
+      "bytes": 833
+    },
+    {
+      "path": "scripts/t1936/source/psf_upstream/common/endian.h",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1936/source/psf_upstream/common/endian.h (untracked snapshot)",
+      "sha256": "a793cfb31a2039498c2f95c59c4188566ed77a57fce3b359a3f6cdbd0c842275",
+      "bytes": 6726
+    },
+    {
+      "path": "scripts/t1936/source/psf_upstream/common/types.h",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1936/source/psf_upstream/common/types.h (untracked snapshot)",
+      "sha256": "d3f683316c81841456578d5faa3796ffda157c693dba7b558e18220a3b12a4bc",
+      "bytes": 932
+    },
+    {
+      "path": "scripts/t1936/source/psf_upstream/port_assert.h",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1936/source/psf_upstream/port_assert.h (untracked snapshot)",
+      "sha256": "fc5ec068eeba8d44dc9602426d0ff22fda76dce2fe6469d97a432331288b0a27",
+      "bytes": 197
+    },
+    {
+      "path": "scripts/t1936/source/psf_upstream/psf.cpp",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1936/source/psf_upstream/psf.cpp (untracked snapshot)",
+      "sha256": "37a7151762794c3a3ce74ade6b54be4dfbdf9acd8e95f017e9d65e10fad96f66",
+      "bytes": 9584
+    },
+    {
+      "path": "scripts/t1936/source/psf_upstream/psf.h",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1936/source/psf_upstream/psf.h (untracked snapshot)",
+      "sha256": "1fc55df92dd7f1d2bad068b0b65eb335008238aebebc48cf03554ab27ee2f754",
+      "bytes": 2866
+    },
+    {
+      "path": "scripts/t1936/verify.py",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1936/verify.py (untracked snapshot)",
+      "sha256": "2f4fe2b116b11e9c02155f51a1975a81d853f17c26701f64ab0bf9a7e94eb86a",
+      "bytes": 1303
+    },
+    {
+      "path": "scripts/t1944/enumerate.c",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1944/enumerate.c (untracked snapshot)",
+      "sha256": "7bc07ece494754008af091113e1aa1de445129b4bcbb8955d364329feb742c6f",
+      "bytes": 1204
+    },
+    {
+      "path": "scripts/t1944/run.py",
+      "origin": "/mnt/v/masseffect/me1-sw2/scripts/t1944/run.py (untracked snapshot)",
+      "sha256": "70be5d1afea533ddd1d814b541cc5bf3dd590e651a2b075a4e828baf9b899c55",
+      "bytes": 3115
+    },
+    {
+      "path": "tools/sw2_ftp",
+      "origin": "/mnt/v/masseffect/me1-sw2/tools/sw2_ftp (untracked snapshot)",
+      "sha256": "61b3bba74634ed12466c88884d3025c42d3e35a2b3809dc9baf9ddb3f48f66b8",
+      "bytes": 49814
+    }
+  ],
+  "excluded": [
+    {
+      "path": ".sentry-native/installation_id",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "comp",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "scripts/t1743_blackbox/build.py",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "scripts/t1743_blackbox/generated/.gitattributes",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "scripts/t1743_blackbox/generated/1b83dd07496f8033/vk_rasterizer.cpp",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "scripts/t1743_blackbox/generated/2c9312f18a2c0dcb/render116.h",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "scripts/t1743_blackbox/generated/4365c6f0a6063dec/vk_master_semaphore.cpp",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "scripts/t1743_blackbox/generated/4918a85cdc460601/commands116.h",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "scripts/t1743_blackbox/generated/64f9045ed330bac2/buffer.cpp",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "scripts/t1743_blackbox/generated/6acbc50433e3e91a/backend.cpp",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "scripts/t1743_blackbox/generated/6b47c3b01164d882/blackbox116.h",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "scripts/t1743_blackbox/generated/799e37ce90915e6d/commands116.h",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "scripts/t1743_blackbox/generated/836827a377a47168/image.cpp",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "scripts/t1743_blackbox/generated/848a3e1acad81e0a/blackbox116.h",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "scripts/t1743_blackbox/generated/89d626d29fd8987b/t8_oom_diag.cpp",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "scripts/t1743_blackbox/generated/97d8ae1525b6321d/blackbox116.h",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "scripts/t1743_blackbox/generated/a08a944a4a2e7eae/buffer_cache.cpp",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "scripts/t1743_blackbox/generated/aa67b55559c9b06f/vk_scheduler.cpp",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "scripts/t1743_blackbox/generated/b3813826f23b3877/capture116.h",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "scripts/t1743_blackbox/generated/cd949cbc23fcff4e/blackbox116.h",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "scripts/t1743_blackbox/generated/ceb10f4dcd948e08/commands116.h",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "scripts/t1743_blackbox/generated/d4d3ca2c06db583f/texture_cache.cpp",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "scripts/t1743_blackbox/generated/e9b7288bf7a1de5c/image_view.cpp",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "scripts/t1743_blackbox/t1743_blackbox/build.py",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "scripts/t1743_blackbox/t1743_blackbox/generated/.gitattributes",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "scripts/t1743_blackbox/t1743_blackbox/generated/1b83dd07496f8033/vk_rasterizer.cpp",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "scripts/t1743_blackbox/t1743_blackbox/generated/2c9312f18a2c0dcb/render116.h",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "scripts/t1743_blackbox/t1743_blackbox/generated/4365c6f0a6063dec/vk_master_semaphore.cpp",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "scripts/t1743_blackbox/t1743_blackbox/generated/4918a85cdc460601/commands116.h",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "scripts/t1743_blackbox/t1743_blackbox/generated/64f9045ed330bac2/buffer.cpp",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "scripts/t1743_blackbox/t1743_blackbox/generated/6acbc50433e3e91a/backend.cpp",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "scripts/t1743_blackbox/t1743_blackbox/generated/6b47c3b01164d882/blackbox116.h",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "scripts/t1743_blackbox/t1743_blackbox/generated/799e37ce90915e6d/commands116.h",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "scripts/t1743_blackbox/t1743_blackbox/generated/836827a377a47168/image.cpp",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "scripts/t1743_blackbox/t1743_blackbox/generated/848a3e1acad81e0a/blackbox116.h",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "scripts/t1743_blackbox/t1743_blackbox/generated/89d626d29fd8987b/t8_oom_diag.cpp",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "scripts/t1743_blackbox/t1743_blackbox/generated/97d8ae1525b6321d/blackbox116.h",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "scripts/t1743_blackbox/t1743_blackbox/generated/a08a944a4a2e7eae/buffer_cache.cpp",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "scripts/t1743_blackbox/t1743_blackbox/generated/aa67b55559c9b06f/vk_scheduler.cpp",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "scripts/t1743_blackbox/t1743_blackbox/generated/b3813826f23b3877/capture116.h",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "scripts/t1743_blackbox/t1743_blackbox/generated/cd949cbc23fcff4e/blackbox116.h",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "scripts/t1743_blackbox/t1743_blackbox/generated/ceb10f4dcd948e08/commands116.h",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "scripts/t1743_blackbox/t1743_blackbox/generated/d4d3ca2c06db583f/texture_cache.cpp",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "scripts/t1743_blackbox/t1743_blackbox/generated/e9b7288bf7a1de5c/image_view.cpp",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "scripts/t1756/build.py",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "scripts/t1756/generated/.gitattributes",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "scripts/t1756/generated/1b8a65f11f31e734/t351_host_import.h",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "scripts/t1756/generated/383a55702e4bd144/t351_host_import.h",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "scripts/t1756/generated/6acbc50433e3e91a/backend.cpp",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "scripts/t1756/generated/7fa239b9466b5931/t351_host_import.h",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "scripts/t1756/t1756/build.py",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "scripts/t1756/t1756/generated/.gitattributes",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "scripts/t1756/t1756/generated/1b8a65f11f31e734/t351_host_import.h",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "scripts/t1756/t1756/generated/383a55702e4bd144/t351_host_import.h",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "scripts/t1756/t1756/generated/6acbc50433e3e91a/backend.cpp",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "scripts/t1756/t1756/generated/7fa239b9466b5931/t351_host_import.h",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    },
+    {
+      "path": "scripts/t1936/build.py",
+      "reason": "private installation state, build/generated artifact or non-source extension"
+    }
+  ]
+}

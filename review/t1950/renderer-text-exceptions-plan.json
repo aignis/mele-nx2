@@ -1,0 +1,43 @@
+{
+  "commit": "b65762ce3f82e9b56f296a7c8c32939c31a1ac78",
+  "parent": "3906814f31d82cc348b04a7134ac97f17bb49260",
+  "files": [
+    {
+      "path": "renderer133/base-t964/common/aes.h",
+      "origin": "/home/icasula/e3-t964-graphics72-import/out/t964/tree/common/aes.h",
+      "sha256": "bb02cf8e8ad9628fa922da5d90730a9be46b4f833dbf06627adf54d5164f46e1",
+      "original_sha256": "bb02cf8e8ad9628fa922da5d90730a9be46b4f833dbf06627adf54d5164f46e1",
+      "bytes": 39892,
+      "transformation": "none",
+      "review": "Generic public AES/AMD FSR math tables or handwritten GLSL shader source; no emitted game code/binary; np_manager comment encoding repaired"
+    },
+    {
+      "path": "renderer133/base-t964/video_core/host_shaders/fsr/ffx_a.h",
+      "origin": "/home/icasula/e3-t964-graphics72-import/out/t964/tree/video_core/host_shaders/fsr/ffx_a.h",
+      "sha256": "15b37af42560bd2f2d748d71b84fc3b0ba7ccf7c14fca013e3bac9dd8cf8b704",
+      "original_sha256": "15b37af42560bd2f2d748d71b84fc3b0ba7ccf7c14fca013e3bac9dd8cf8b704",
+      "bytes": 181935,
+      "transformation": "none",
+      "review": "Generic public AES/AMD FSR math tables or handwritten GLSL shader source; no emitted game code/binary; np_manager comment encoding repaired"
+    },
+    {
+      "path": "renderer133/base-t964/video_core/host_shaders/fsr_comp.h",
+      "origin": "/home/icasula/e3-t964-graphics72-import/out/t964/tree/video_core/host_shaders/fsr_comp.h",
+      "sha256": "466cd1a7db9b95fbffeaad1e25de187bea5562bddfddf94b971d1822a5ab74fb",
+      "original_sha256": "466cd1a7db9b95fbffeaad1e25de187bea5562bddfddf94b971d1822a5ab74fb",
+      "bytes": 245736,
+      "transformation": "none",
+      "review": "Generic public AES/AMD FSR math tables or handwritten GLSL shader source; no emitted game code/binary; np_manager comment encoding repaired"
+    },
+    {
+      "path": "renderer133/base-t964/core/libraries/np/np_manager.cpp",
+      "origin": "/home/icasula/e3-t964-graphics72-import/out/t964/tree/core/libraries/np/np_manager.cpp",
+      "sha256": "8886d5e48917b402f0b18ef41cf567d5108290e5540d9337f35de052e62b02cc",
+      "original_sha256": "aefb455a6b19e486459862760688c64745614affd60a3788662b526968aa40c3",
+      "bytes": 53206,
+      "transformation": "Single cp1252 character in line comment converted to UTF-8; original SHA256 retained",
+      "review": "Generic public AES/AMD FSR math tables or handwritten GLSL shader source; no emitted game code/binary; np_manager comment encoding repaired"
+    }
+  ],
+  "excluded": 1948
+}

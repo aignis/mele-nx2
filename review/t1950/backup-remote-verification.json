@@ -1,0 +1,208 @@
+[
+  {
+    "url": "https://github.com/aignis/mele-nx2.git",
+    "branches": [
+      {
+        "ref": "refs/heads/respaldo/t1947-06b9387416",
+        "commit": "a871e99eae1e862c7e1209ce25fc03941d1cce8b",
+        "source_ref": "refs/heads/respaldo/t1947-06b9387416",
+        "remote": "a871e99eae1e862c7e1209ce25fc03941d1cce8b",
+        "verified": true
+      },
+      {
+        "ref": "refs/heads/respaldo/t1947-0fbe475648",
+        "commit": "55f02b6b720a867a009d2b3c98167f1da5117be6",
+        "source_ref": "refs/heads/respaldo/t1947-0fbe475648",
+        "remote": "55f02b6b720a867a009d2b3c98167f1da5117be6",
+        "verified": true
+      },
+      {
+        "ref": "refs/heads/respaldo/t1947-2875a22153",
+        "commit": "9529abe52420fe816526076f425daa8393f143ce",
+        "source_ref": "refs/heads/respaldo/t1947-2875a22153",
+        "remote": "9529abe52420fe816526076f425daa8393f143ce",
+        "verified": true
+      },
+      {
+        "ref": "refs/heads/respaldo/t1950-filtrado-39f0dcb310",
+        "commit": "d1f2ab287defefc88179e44b2d962c435baf8715",
+        "source_ref": "refs/heads/respaldo/t1947-39f0dcb310",
+        "remote": "d1f2ab287defefc88179e44b2d962c435baf8715",
+        "verified": true
+      },
+      {
+        "ref": "refs/heads/respaldo/t1947-444036a2b9",
+        "commit": "6d2910d46d9c3808e5f09a178f6b583dbe8ba8fb",
+        "source_ref": "refs/heads/respaldo/t1947-444036a2b9",
+        "remote": "6d2910d46d9c3808e5f09a178f6b583dbe8ba8fb",
+        "verified": true
+      },
+      {
+        "ref": "refs/heads/respaldo/t1947-7cd45ba13f",
+        "commit": "e4f32b2acd773f8986e9286beee06faba53c4064",
+        "source_ref": "refs/heads/respaldo/t1947-7cd45ba13f",
+        "remote": "e4f32b2acd773f8986e9286beee06faba53c4064",
+        "verified": true
+      },
+      {
+        "ref": "refs/heads/respaldo/t1947-880b3b201d",
+        "commit": "36945d4c0c31409c1a956730ebae124a9ce20f8d",
+        "source_ref": "refs/heads/respaldo/t1947-880b3b201d",
+        "remote": "36945d4c0c31409c1a956730ebae124a9ce20f8d",
+        "verified": true
+      },
+      {
+        "ref": "refs/heads/respaldo/t1947-9084db505d",
+        "commit": "ca0eb053ab7c00c6f65cab065d68e41ae8041a91",
+        "source_ref": "refs/heads/respaldo/t1947-9084db505d",
+        "remote": "ca0eb053ab7c00c6f65cab065d68e41ae8041a91",
+        "verified": true
+      },
+      {
+        "ref": "refs/heads/respaldo/t1947-a433ddc56a",
+        "commit": "199e014ecd4a2aada90b72be18222df660760a66",
+        "source_ref": "refs/heads/respaldo/t1947-a433ddc56a",
+        "remote": "199e014ecd4a2aada90b72be18222df660760a66",
+        "verified": true
+      },
+      {
+        "ref": "refs/heads/respaldo/t1947-acdd206a3c",
+        "commit": "37962e28e4b17cf11c8975e42842bbe0b7180edc",
+        "source_ref": "refs/heads/respaldo/t1947-acdd206a3c",
+        "remote": "37962e28e4b17cf11c8975e42842bbe0b7180edc",
+        "verified": true
+      },
+      {
+        "ref": "refs/heads/respaldo/t1947-baf568cdf6",
+        "commit": "8da463424780594040ad2134c37b8bd220a3ce27",
+        "source_ref": "refs/heads/respaldo/t1947-baf568cdf6",
+        "remote": "8da463424780594040ad2134c37b8bd220a3ce27",
+        "verified": true
+      },
+      {
+        "ref": "refs/heads/respaldo/t1947-bfdc8127b5",
+        "commit": "c528c067c3fcbd39f451afe4e7addfe06570a16c",
+        "source_ref": "refs/heads/respaldo/t1947-bfdc8127b5",
+        "remote": "c528c067c3fcbd39f451afe4e7addfe06570a16c",
+        "verified": true
+      },
+      {
+        "ref": "refs/heads/respaldo/t1947-c385aa96a4",
+        "commit": "7a000ed855f72c6def7ae5357962d51570865dbe",
+        "source_ref": "refs/heads/respaldo/t1947-c385aa96a4",
+        "remote": "7a000ed855f72c6def7ae5357962d51570865dbe",
+        "verified": true
+      },
+      {
+        "ref": "refs/heads/respaldo/t1947-c8b0a878f2",
+        "commit": "a218d35ed1d953115f1188910f3080b31d238d02",
+        "source_ref": "refs/heads/respaldo/t1947-c8b0a878f2",
+        "remote": "a218d35ed1d953115f1188910f3080b31d238d02",
+        "verified": true
+      },
+      {
+        "ref": "refs/heads/respaldo/t1947-cda468a1c1",
+        "commit": "721ca65dc7d92a6177b85f42aeb584e6cc4540bc",
+        "source_ref": "refs/heads/respaldo/t1947-cda468a1c1",
+        "remote": "721ca65dc7d92a6177b85f42aeb584e6cc4540bc",
+        "verified": true
+      },
+      {
+        "ref": "refs/heads/respaldo/t1947-d4d179d0a0",
+        "commit": "59de1b6e72ac9b4d78f6d3c888556e39913cccfa",
+        "source_ref": "refs/heads/respaldo/t1947-d4d179d0a0",
+        "remote": "59de1b6e72ac9b4d78f6d3c888556e39913cccfa",
+        "verified": true
+      },
+      {
+        "ref": "refs/heads/respaldo/t1947-e46bbbb0de",
+        "commit": "78d74d3614626016094d13daa97856ecf806a6cc",
+        "source_ref": "refs/heads/respaldo/t1947-e46bbbb0de",
+        "remote": "78d74d3614626016094d13daa97856ecf806a6cc",
+        "verified": true
+      },
+      {
+        "ref": "refs/heads/respaldo/t1947-f5247a2a49",
+        "commit": "f957edc246bcbc9b6613b61926776d31ee0e6336",
+        "source_ref": "refs/heads/respaldo/t1947-f5247a2a49",
+        "remote": "f957edc246bcbc9b6613b61926776d31ee0e6336",
+        "verified": true
+      },
+      {
+        "ref": "refs/heads/respaldo/t1947-004d7405c5",
+        "commit": "99ae48c589b2a5dbee83bc776b0781ee43a06eb1",
+        "source_ref": "refs/heads/respaldo/t1947-004d7405c5",
+        "remote": "99ae48c589b2a5dbee83bc776b0781ee43a06eb1",
+        "verified": true
+      },
+      {
+        "ref": "refs/heads/respaldo/t1947-05040420ef",
+        "commit": "34d5b461309cc561cc37db4ed8b1cff00d2fe32d",
+        "source_ref": "refs/heads/respaldo/t1947-05040420ef",
+        "remote": "34d5b461309cc561cc37db4ed8b1cff00d2fe32d",
+        "verified": true
+      },
+      {
+        "ref": "refs/heads/respaldo/t1947-4cbac44af6",
+        "commit": "def5410d5daedcb98f5dd7a2a062a3f0e341ad7c",
+        "source_ref": "refs/heads/respaldo/t1947-4cbac44af6",
+        "remote": "def5410d5daedcb98f5dd7a2a062a3f0e341ad7c",
+        "verified": true
+      },
+      {
+        "ref": "refs/heads/respaldo/t1947-9e0c1023b0",
+        "commit": "c71bb37f4549bb8ddc00a1d216120469170647d7",
+        "source_ref": "refs/heads/respaldo/t1947-9e0c1023b0",
+        "remote": "c71bb37f4549bb8ddc00a1d216120469170647d7",
+        "verified": true
+      },
+      {
+        "ref": "refs/heads/respaldo/t1947-b957aa16a9",
+        "commit": "f2072d28e61a5a5f1386cd400206f5a64bcd899d",
+        "source_ref": "refs/heads/respaldo/t1947-b957aa16a9",
+        "remote": "f2072d28e61a5a5f1386cd400206f5a64bcd899d",
+        "verified": true
+      },
+      {
+        "ref": "refs/heads/respaldo/t1947-c930726053",
+        "commit": "62cfaa3407f335efa26176f5a55296523baa9f7f",
+        "source_ref": "refs/heads/respaldo/t1947-c930726053",
+        "remote": "62cfaa3407f335efa26176f5a55296523baa9f7f",
+        "verified": true
+      },
+      {
+        "ref": "refs/heads/respaldo/t1947-ec912897ac",
+        "commit": "d55b15f91eebc331e75fe8424e9aaccdb7f91b0c",
+        "source_ref": "refs/heads/respaldo/t1947-ec912897ac",
+        "remote": "d55b15f91eebc331e75fe8424e9aaccdb7f91b0c",
+        "verified": true
+      },
+      {
+        "ref": "refs/heads/respaldo/t1947-e2fb62ee73",
+        "commit": "d42283b98d32d7be905f3826a9307ecfb277a04c",
+        "source_ref": "refs/heads/respaldo/t1947-e2fb62ee73",
+        "remote": "d42283b98d32d7be905f3826a9307ecfb277a04c",
+        "verified": true
+      }
+    ]
+  },
+  {
+    "url": "https://github.com/aignis/PS4Recomp.git",
+    "branches": [
+      {
+        "ref": "refs/heads/respaldo/t1950-sin-workflows-25556bf7e1",
+        "commit": "0d286bf2232efa733dad8d387e2a60856641fece",
+        "source_ref": "refs/heads/respaldo/t1947-25556bf7e1",
+        "remote": "0d286bf2232efa733dad8d387e2a60856641fece",
+        "verified": true
+      },
+      {
+        "ref": "refs/heads/respaldo/t1947-8013128e0d",
+        "commit": "62d2f63d17de95f17a6e0b04556e4db346024b42",
+        "source_ref": "refs/heads/respaldo/t1947-8013128e0d",
+        "remote": "62d2f63d17de95f17a6e0b04556e4db346024b42",
+        "verified": true
+      }
+    ]
+  }
+]

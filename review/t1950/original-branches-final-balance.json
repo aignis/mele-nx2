@@ -1,0 +1,3116 @@
+[
+  {
+    "repository": "/mnt/v/masseffect/me1-sw2",
+    "ref": "refs/heads/e1/t1683-ab-deltas",
+    "commit": "3acbcfba4740a4ba1ba4f592bc2f5b8344d89903",
+    "objects": 0,
+    "new_blob_count": 0,
+    "exclusions": [],
+    "publication_hold": false,
+    "safe": true,
+    "new_history_empty": true,
+    "status": "Published audited original branch to mele-nx2"
+  },
+  {
+    "repository": "/mnt/v/masseffect/me1-sw2",
+    "ref": "refs/heads/e1/t1736-lifter142",
+    "commit": "1c941e030274ae6a6d7b6797bd598ea2cb278f31",
+    "objects": 0,
+    "new_blob_count": 0,
+    "exclusions": [],
+    "publication_hold": false,
+    "safe": true,
+    "new_history_empty": true,
+    "status": "Published audited original branch to mele-nx2"
+  },
+  {
+    "repository": "/mnt/v/masseffect/me1-sw2",
+    "ref": "refs/heads/e2/t1900-H01-hle-indexed",
+    "commit": "7a60ae3684ac2045247149367f9e03adb28166a9",
+    "objects": 32,
+    "new_blob_count": 26,
+    "exclusions": [],
+    "publication_hold": true,
+    "safe": false,
+    "new_history_empty": false,
+    "status": "Explicit H01 publication hold retained"
+  },
+  {
+    "repository": "/mnt/v/masseffect/me1-sw2",
+    "ref": "refs/heads/integration/me1",
+    "commit": "81575e604c40558178c1f7ef52dd61b8a2e51861",
+    "objects": 0,
+    "new_blob_count": 0,
+    "exclusions": [],
+    "publication_hold": false,
+    "safe": true,
+    "new_history_empty": true,
+    "status": "Remote ref diverges or is ahead; no normal fast-forward established, no forced update"
+  },
+  {
+    "repository": "/mnt/v/masseffect/me1-sw2",
+    "ref": "refs/heads/master",
+    "commit": "cfb966e03a5087e848998651fd24b94600755dc1",
+    "objects": 0,
+    "new_blob_count": 0,
+    "exclusions": [],
+    "publication_hold": false,
+    "safe": true,
+    "new_history_empty": true,
+    "status": "Remote ref diverges or is ahead; no normal fast-forward established, no forced update"
+  },
+  {
+    "repository": "/mnt/v/masseffect/me1-sw2",
+    "ref": "refs/heads/review/me1-ui-9ca95d7",
+    "commit": "38865076626b7e236bd04fc22266955473215b18",
+    "objects": 0,
+    "new_blob_count": 0,
+    "exclusions": [],
+    "publication_hold": false,
+    "safe": true,
+    "new_history_empty": true,
+    "status": "Remote ref diverges or is ahead; no normal fast-forward established, no forced update"
+  },
+  {
+    "repository": "/mnt/v/masseffect/e1-t772-win",
+    "ref": "refs/heads/e2/t1715-cached-ui-v2",
+    "commit": "7e2cfbaf7bce52e3b8d1c38ecefdca3b610c968d",
+    "objects": 11,
+    "new_blob_count": 6,
+    "exclusions": [],
+    "publication_hold": false,
+    "safe": true,
+    "new_history_empty": false,
+    "status": "Published audited original branch to mele-nx2"
+  },
+  {
+    "repository": "/mnt/v/masseffect/e1-t772-win",
+    "ref": "refs/heads/entrega/t1729-profiler-c",
+    "commit": "98aa7bdc9e2ef75e538c148a1563dab82e29bb5b",
+    "objects": 0,
+    "new_blob_count": 0,
+    "exclusions": [],
+    "publication_hold": false,
+    "safe": true,
+    "new_history_empty": true,
+    "status": "Remote ref diverges or is ahead; no normal fast-forward established, no forced update"
+  },
+  {
+    "repository": "/mnt/v/masseffect/e1-t772-win",
+    "ref": "refs/heads/integration/me1",
+    "commit": "dcbcc1bc2db2b521dc1c2a4ceeef293b4e28e707",
+    "objects": 0,
+    "new_blob_count": 0,
+    "exclusions": [],
+    "publication_hold": false,
+    "safe": true,
+    "new_history_empty": true,
+    "status": "Remote ref diverges or is ahead; no normal fast-forward established, no forced update"
+  },
+  {
+    "repository": "/mnt/v/masseffect/e1-t772-win",
+    "ref": "refs/heads/master",
+    "commit": "2b1a2a0dcd4adc8737cb707ff6305c2265896788",
+    "objects": 0,
+    "new_blob_count": 0,
+    "exclusions": [],
+    "publication_hold": false,
+    "safe": true,
+    "new_history_empty": true,
+    "status": "Remote ref diverges or is ahead; no normal fast-forward established, no forced update"
+  },
+  {
+    "repository": "/mnt/c/src/PS4Recomp",
+    "ref": "refs/heads/e1/t1490-jumptable",
+    "commit": "e32103bffb6efefa06f4979c29e33fb4a71e095a",
+    "objects": 0,
+    "new_blob_count": 0,
+    "exclusions": [],
+    "publication_hold": false,
+    "safe": true,
+    "new_history_empty": true,
+    "destination": "https://github.com/aignis/PS4Recomp.git",
+    "status": "Verified against public fork, no new reachable objects"
+  },
+  {
+    "repository": "/mnt/c/src/PS4Recomp",
+    "ref": "refs/heads/e1/t1504-jumptables",
+    "commit": "5793054bb91ba193cca990e24f585e2314c9fe41",
+    "objects": 0,
+    "new_blob_count": 0,
+    "exclusions": [],
+    "publication_hold": false,
+    "safe": true,
+    "new_history_empty": true,
+    "destination": "https://github.com/aignis/PS4Recomp.git",
+    "status": "Verified against public fork, no new reachable objects"
+  },
+  {
+    "repository": "/mnt/c/src/PS4Recomp",
+    "ref": "refs/heads/e1/t1511-scan-exclusions",
+    "commit": "ff6cb04e9a7d8c4dd2913bbac408cee7166d922d",
+    "objects": 0,
+    "new_blob_count": 0,
+    "exclusions": [],
+    "publication_hold": false,
+    "safe": true,
+    "new_history_empty": true,
+    "destination": "https://github.com/aignis/PS4Recomp.git",
+    "status": "Verified against public fork, no new reachable objects"
+  },
+  {
+    "repository": "/mnt/c/src/PS4Recomp",
+    "ref": "refs/heads/e1/t1517-safe-dispatch",
+    "commit": "5816b964bb2904d6ed7b5512edb36a9b87213afe",
+    "objects": 0,
+    "new_blob_count": 0,
+    "exclusions": [],
+    "publication_hold": false,
+    "safe": true,
+    "new_history_empty": true,
+    "destination": "https://github.com/aignis/PS4Recomp.git",
+    "status": "Verified against public fork, no new reachable objects"
+  },
+  {
+    "repository": "/mnt/c/src/PS4Recomp",
+    "ref": "refs/heads/e1/t1535-safe-flags",
+    "commit": "678cff3b700afc93bde0397657c897e433f83310",
+    "objects": 0,
+    "new_blob_count": 0,
+    "exclusions": [],
+    "publication_hold": false,
+    "safe": true,
+    "new_history_empty": true,
+    "destination": "https://github.com/aignis/PS4Recomp.git",
+    "status": "Verified against public fork, no new reachable objects"
+  },
+  {
+    "repository": "/mnt/c/src/PS4Recomp",
+    "ref": "refs/heads/e1/t1540-flags-extended",
+    "commit": "8a063e901d83ef3d49c40ac4a6b04cdadbffeacf",
+    "objects": 0,
+    "new_blob_count": 0,
+    "exclusions": [],
+    "publication_hold": false,
+    "safe": true,
+    "new_history_empty": true,
+    "destination": "https://github.com/aignis/PS4Recomp.git",
+    "status": "Verified against public fork, no new reachable objects"
+  },
+  {
+    "repository": "/mnt/c/src/PS4Recomp",
+    "ref": "refs/heads/e1/t1736-lifter142",
+    "commit": "75807b293c823f16fb0a861cda66e37941bfc67c",
+    "objects": 0,
+    "new_blob_count": 0,
+    "exclusions": [],
+    "publication_hold": false,
+    "safe": true,
+    "new_history_empty": true,
+    "destination": "https://github.com/aignis/PS4Recomp.git",
+    "status": "Verified against public fork, no new reachable objects"
+  },
+  {
+    "repository": "/mnt/c/src/PS4Recomp",
+    "ref": "refs/heads/e1/t1747-lifter142",
+    "commit": "d8b4a59c8e74ce6ce23efacba61e4992ee424157",
+    "objects": 0,
+    "new_blob_count": 0,
+    "exclusions": [],
+    "publication_hold": false,
+    "safe": true,
+    "new_history_empty": true,
+    "destination": "https://github.com/aignis/PS4Recomp.git",
+    "status": "Verified against public fork, no new reachable objects"
+  },
+  {
+    "repository": "/mnt/c/src/PS4Recomp",
+    "ref": "refs/heads/e2/t1783-dead-flags",
+    "commit": "d1821bde3019f8d40ba2ac9315d518ff52771827",
+    "objects": 0,
+    "new_blob_count": 0,
+    "exclusions": [],
+    "publication_hold": false,
+    "safe": true,
+    "new_history_empty": true,
+    "destination": "https://github.com/aignis/PS4Recomp.git",
+    "status": "Verified against public fork, no new reachable objects"
+  },
+  {
+    "repository": "/mnt/c/src/PS4Recomp",
+    "ref": "refs/heads/entrega/133-savedata-names",
+    "commit": "ff6cb04e9a7d8c4dd2913bbac408cee7166d922d",
+    "objects": 0,
+    "new_blob_count": 0,
+    "exclusions": [],
+    "publication_hold": false,
+    "safe": true,
+    "new_history_empty": true,
+    "destination": "https://github.com/aignis/PS4Recomp.git",
+    "status": "Verified against public fork, no new reachable objects"
+  },
+  {
+    "repository": "/mnt/c/src/PS4Recomp",
+    "ref": "refs/heads/entrega/1747-lifter142",
+    "commit": "d8b4a59c8e74ce6ce23efacba61e4992ee424157",
+    "objects": 0,
+    "new_blob_count": 0,
+    "exclusions": [],
+    "publication_hold": false,
+    "safe": true,
+    "new_history_empty": true,
+    "destination": "https://github.com/aignis/PS4Recomp.git",
+    "status": "Verified against public fork, no new reachable objects"
+  },
+  {
+    "repository": "/mnt/c/src/PS4Recomp",
+    "ref": "refs/heads/main",
+    "commit": "4516e7a6b476ab149c8143f47bee4289a14f9aed",
+    "objects": 0,
+    "new_blob_count": 0,
+    "exclusions": [],
+    "publication_hold": false,
+    "safe": true,
+    "new_history_empty": true,
+    "destination": "https://github.com/aignis/PS4Recomp.git",
+    "status": "Already published and verified; main left ahead on remote"
+  },
+  {
+    "repository": "/mnt/c/src/shadPS4",
+    "ref": "refs/heads/main",
+    "commit": "9ac8b23bdc0f278d5b41ae5b0181cf142deba0f9",
+    "objects": 1241,
+    "new_blob_count": 1100,
+    "exclusions": [
+      {
+        "oid": "7ad301d4c66869ba0dd40378ca461ab5bc5f67d8",
+        "type": "blob",
+        "path": ".github/shadps4.png",
+        "bytes": 133377,
+        "reasons": [
+          "binary/generated or large new object"
+        ]
+      },
+      {
+        "oid": "11bb4868b394ed2dd8d7c014e04fda6a03cb73a6",
+        "type": "blob",
+        "path": "documents/Screenshots/1.png",
+        "bytes": 1653426,
+        "reasons": [
+          "binary/generated or large new object"
+        ]
+      },
+      {
+        "oid": "7f701916a5f696ce671ef18bc611b09ad3060ba6",
+        "type": "blob",
+        "path": "documents/Screenshots/2.png",
+        "bytes": 1170138,
+        "reasons": [
+          "binary/generated or large new object"
+        ]
+      },
+      {
+        "oid": "e6e83bf9d5452fdd3b811b0e24cd9f4338c5b07a",
+        "type": "blob",
+        "path": "documents/Screenshots/3.png",
+        "bytes": 1034261,
+        "reasons": [
+          "binary/generated or large new object"
+        ]
+      },
+      {
+        "oid": "1268795a9ffd123642750bcb7f81972eefc40881",
+        "type": "blob",
+        "path": "documents/Screenshots/4.png",
+        "bytes": 1967974,
+        "reasons": [
+          "binary/generated or large new object"
+        ]
+      },
+      {
+        "oid": "3dd5ef92b39960dcf98cf22d47f3895d84884581",
+        "type": "blob",
+        "path": "documents/Screenshots/Linux/1.png",
+        "bytes": 11447,
+        "reasons": [
+          "binary/generated or large new object"
+        ]
+      },
+      {
+        "oid": "fc5ff3b534773394c892a9d026a4d5e553ed2cfa",
+        "type": "blob",
+        "path": "documents/Screenshots/Linux/2.png",
+        "bytes": 20159,
+        "reasons": [
+          "binary/generated or large new object"
+        ]
+      },
+      {
+        "oid": "c1c6d42de328102b2ebd9118fbdfaf3d7d9c4842",
+        "type": "blob",
+        "path": "documents/Screenshots/Linux/3.png",
+        "bytes": 25540,
+        "reasons": [
+          "binary/generated or large new object"
+        ]
+      },
+      {
+        "oid": "6e8a3b6c1e9a39d06bfc9ec0364db3b1f0b7a5bc",
+        "type": "blob",
+        "path": "documents/Screenshots/Linux/4.png",
+        "bytes": 16845,
+        "reasons": [
+          "binary/generated or large new object"
+        ]
+      },
+      {
+        "oid": "737674606fd934e3bb269e7c00b844d7b6960237",
+        "type": "blob",
+        "path": "documents/Screenshots/Linux/5.png",
+        "bytes": 26893,
+        "reasons": [
+          "binary/generated or large new object"
+        ]
+      },
+      {
+        "oid": "b8427b80b4756464d7f3d4229bd9ce289cd3e6a4",
+        "type": "blob",
+        "path": "documents/Screenshots/Windows/vscode-ext-1.png",
+        "bytes": 34370,
+        "reasons": [
+          "binary/generated or large new object"
+        ]
+      },
+      {
+        "oid": "082e478a4d4a29f0b28e057a98b2337733fec779",
+        "type": "blob",
+        "path": "documents/Screenshots/Windows/vscode-ext-2.png",
+        "bytes": 30300,
+        "reasons": [
+          "binary/generated or large new object"
+        ]
+      },
+      {
+        "oid": "c362d6490d00325f5080f68d80a0d2c418469c05",
+        "type": "blob",
+        "path": "documents/Screenshots/Windows/vscode-ext-3.png",
+        "bytes": 43535,
+        "reasons": [
+          "binary/generated or large new object"
+        ]
+      },
+      {
+        "oid": "fc0d9d8a112840134bb9e8c4fe6f1d0d5a6cfc1d",
+        "type": "blob",
+        "path": "externals/dr_flac/dr_flac.h",
+        "bytes": 532864,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "e4b32ed1bc32ef9c962acbf47a9d10af01939e08",
+        "type": "blob",
+        "path": "externals/stb/stb_image_write.h",
+        "bytes": 71221,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "64ee32ea2a8ffd1247beb852e96f1345dbac8a23",
+        "type": "blob",
+        "path": "scripts/aerolib.inl",
+        "bytes": 9375906,
+        "reasons": [
+          "binary/generated or large new object"
+        ]
+      },
+      {
+        "oid": "6f95cc734e6ca1ca7b7d6dfa8fc281a0b895d852",
+        "type": "blob",
+        "path": "scripts/ps4_names.txt",
+        "bytes": 7044700,
+        "reasons": [
+          "binary/generated or large new object"
+        ]
+      },
+      {
+        "oid": "5ca0096bdcedc2f83917b15252174e00dacacf35",
+        "type": "blob",
+        "path": "src/common/aes.h",
+        "bytes": 39892,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "d2ba6d5d16f6b35d42abdc7c80fc07b9e05cf4a4",
+        "type": "blob",
+        "path": "src/dist/net.shadps4.shadPS4.png",
+        "bytes": 32458,
+        "reasons": [
+          "binary/generated or large new object"
+        ]
+      },
+      {
+        "oid": "870569def13a9afb256f30a9c4f4d5e7a58da677",
+        "type": "blob",
+        "path": "src/dist/shadps4.ico",
+        "bytes": 410598,
+        "reasons": [
+          "non-UTF8",
+          "binary NUL"
+        ]
+      },
+      {
+        "oid": "b48f1f22e25a8de2dde2fc6a72a069ba7bd38b68",
+        "type": "blob",
+        "path": "src/imgui/renderer/fonts/NotoSans-Regular.ttf",
+        "bytes": 806344,
+        "reasons": [
+          "non-UTF8",
+          "binary NUL"
+        ]
+      },
+      {
+        "oid": "ce21d4f5ac8765b51b9eedb1bb5c0069ee8115a4",
+        "type": "blob",
+        "path": "src/imgui/renderer/fonts/NotoSansArabic-Regular.ttf",
+        "bytes": 240456,
+        "reasons": [
+          "non-UTF8",
+          "binary NUL"
+        ]
+      },
+      {
+        "oid": "a2033d0e4e53f568c3f418a7d5d8c951af3f76c1",
+        "type": "blob",
+        "path": "src/imgui/renderer/fonts/NotoSansCJK-Regular.ttc",
+        "bytes": 19484784,
+        "reasons": [
+          "binary/generated or large new object"
+        ]
+      },
+      {
+        "oid": "d786ee8fd3e7d6b0c431ab10fdcab0003fd27897",
+        "type": "blob",
+        "path": "src/imgui/renderer/fonts/NotoSansSymbols2-Regular.ttf",
+        "bytes": 656852,
+        "reasons": [
+          "non-UTF8",
+          "binary NUL"
+        ]
+      },
+      {
+        "oid": "47c3fa8d536c10c2fd170e0cfe215fbbf0815e08",
+        "type": "blob",
+        "path": "src/imgui/renderer/fonts/NotoSansThai-Regular.ttf",
+        "bytes": 37752,
+        "reasons": [
+          "non-UTF8",
+          "binary NUL"
+        ]
+      },
+      {
+        "oid": "0865b65616b84963c8cb91e3e077dd8ad09e6d01",
+        "type": "blob",
+        "path": "src/imgui/renderer/fonts/ProggyVector-Regular.ttf",
+        "bytes": 399528,
+        "reasons": [
+          "non-UTF8",
+          "binary NUL"
+        ]
+      },
+      {
+        "oid": "c361e089901b0b6d20f7c941b1e2db79e588cfa5",
+        "type": "blob",
+        "path": "src/resources/amd_rcp_index_table.bin.zstd",
+        "bytes": 1170,
+        "reasons": [
+          "non-UTF8",
+          "binary NUL"
+        ]
+      },
+      {
+        "oid": "7b31b9534802d82b7790a6f7a21793a316a63dbe",
+        "type": "blob",
+        "path": "src/resources/amd_rsqrt_index_table.bin.zstd",
+        "bytes": 1707,
+        "reasons": [
+          "non-UTF8",
+          "binary NUL"
+        ]
+      },
+      {
+        "oid": "398aa176af49f929c9c67ac8f03b6dee29ce36af",
+        "type": "blob",
+        "path": "src/resources/big_picture/controller.png",
+        "bytes": 2295,
+        "reasons": [
+          "binary/generated or large new object"
+        ]
+      },
+      {
+        "oid": "8f789dd608934ea48a41408018bae356178cfbb4",
+        "type": "blob",
+        "path": "src/resources/big_picture/experimental.png",
+        "bytes": 4299,
+        "reasons": [
+          "binary/generated or large new object"
+        ]
+      },
+      {
+        "oid": "d36d2440d1a7de6fa4a588d346edd019d67e7328",
+        "type": "blob",
+        "path": "src/resources/big_picture/folder.png",
+        "bytes": 2838,
+        "reasons": [
+          "binary/generated or large new object"
+        ]
+      },
+      {
+        "oid": "66fce3d4f7ae9113b13f3bee85563dbad2831573",
+        "type": "blob",
+        "path": "src/resources/big_picture/graphics.png",
+        "bytes": 993,
+        "reasons": [
+          "binary/generated or large new object"
+        ]
+      },
+      {
+        "oid": "dc215c328f614790dd5175c07b59fd6bf94230da",
+        "type": "blob",
+        "path": "src/resources/big_picture/log.png",
+        "bytes": 2173,
+        "reasons": [
+          "binary/generated or large new object"
+        ]
+      },
+      {
+        "oid": "ba8b9942d841759871395fe60e84b3b9906053d7",
+        "type": "blob",
+        "path": "src/resources/big_picture/profiles.png",
+        "bytes": 1792,
+        "reasons": [
+          "binary/generated or large new object"
+        ]
+      },
+      {
+        "oid": "b2dbed3ee66db083cc624864b9d12c722f5b1109",
+        "type": "blob",
+        "path": "src/resources/big_picture/settings.png",
+        "bytes": 2838,
+        "reasons": [
+          "binary/generated or large new object"
+        ]
+      },
+      {
+        "oid": "2fbce890106ca798665e785522480d347f58d94c",
+        "type": "blob",
+        "path": "src/resources/big_picture/trophy.png",
+        "bytes": 2643,
+        "reasons": [
+          "binary/generated or large new object"
+        ]
+      },
+      {
+        "oid": "65aa2fb695121ab29fa68c37e35553afcbae3e2d",
+        "type": "blob",
+        "path": "src/resources/bronze.png",
+        "bytes": 40833,
+        "reasons": [
+          "binary/generated or large new object"
+        ]
+      },
+      {
+        "oid": "1af7023f5854f5778dd4f52bb4da51bbf1ec83c3",
+        "type": "blob",
+        "path": "src/resources/gold.png",
+        "bytes": 43997,
+        "reasons": [
+          "binary/generated or large new object"
+        ]
+      },
+      {
+        "oid": "c217fdd024371812ef6286d00920a9beb766129e",
+        "type": "blob",
+        "path": "src/resources/platinum.png",
+        "bytes": 44931,
+        "reasons": [
+          "binary/generated or large new object"
+        ]
+      },
+      {
+        "oid": "037732e3b14d6a97574ce29956c703a6ce7089ac",
+        "type": "blob",
+        "path": "src/resources/shadps4.png",
+        "bytes": 35291,
+        "reasons": [
+          "binary/generated or large new object"
+        ]
+      },
+      {
+        "oid": "0d9ff8ff6b0b33a535ecb9cc14f5c4114dd22c07",
+        "type": "blob",
+        "path": "src/resources/silver.png",
+        "bytes": 33459,
+        "reasons": [
+          "binary/generated or large new object"
+        ]
+      },
+      {
+        "oid": "7952954f1bd87f1d5b16095a9e4e5de20bb4c38a",
+        "type": "blob",
+        "path": "src/resources/trophy.wav",
+        "bytes": 326654,
+        "reasons": [
+          "non-UTF8",
+          "binary NUL"
+        ]
+      },
+      {
+        "oid": "882b0381c4f3da9df375a4ee34e00e79209c8508",
+        "type": "blob",
+        "path": "src/video_core/host_shaders/fsr/ffx_a.h",
+        "bytes": 181935,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "cf0939508ffc8d0e2b516369cf40dc5325fa10e0",
+        "type": "blob",
+        "path": "tests/network/test_http_uri.cpp",
+        "bytes": 16772,
+        "reasons": [
+          "credential URL"
+        ]
+      }
+    ],
+    "publication_hold": false,
+    "safe": false,
+    "new_history_empty": false,
+    "status": "Original history excluded: individually enumerated binary/generated/credential-like or mixed guest objects; no wholesale push"
+  },
+  {
+    "repository": "/home/icasula/e3-t764-mobipeg-external",
+    "ref": "refs/heads/master",
+    "commit": "555da86bb36c65228332a958f4cbd44e14a3359b",
+    "objects": 11474,
+    "new_blob_count": 11324,
+    "exclusions": [
+      {
+        "oid": "182b78f9ca68814f668393a7e6fd760f5b397ae8",
+        "type": "blob",
+        "path": "__pycache__/gui_smoke.cpython-314.pyc",
+        "bytes": 12475,
+        "reasons": [
+          "non-UTF8",
+          "binary NUL"
+        ]
+      },
+      {
+        "oid": "128bacfdf19b4e564e5cb3c69cac89d5eb47713d",
+        "type": "blob",
+        "path": "libavcodec/aactab.c",
+        "bytes": 193357,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "dbb4a62b74d355d6e29e308a45d7400f7f3f0c69",
+        "type": "blob",
+        "path": "libavcodec/ac3.c",
+        "bytes": 10308,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "3aa08c30c0975986d2ba9e50bab57f7ab1bf1a5e",
+        "type": "blob",
+        "path": "libavcodec/asv.c",
+        "bytes": 3680,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "05ae2b78a9ba8736583a5cac078c5d7538afd23d",
+        "type": "blob",
+        "path": "libavcodec/atrac3plus_data.h",
+        "bytes": 94964,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "57619beee2a6e875db4db96074f3da1f8f56f7b0",
+        "type": "blob",
+        "path": "libavcodec/binkdata.h",
+        "bytes": 33884,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "b6ebe913a5f127f9d6396cc0783c6f078682bc70",
+        "type": "blob",
+        "path": "libavcodec/bsf/eia608_to_smpte436m.c",
+        "bytes": 14425,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "37d5eb3bb5365683e73017b6408fe1e4ee826c7d",
+        "type": "blob",
+        "path": "libavcodec/clearvideodata.h",
+        "bytes": 47506,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "cf744df31cfcf797fe4d45e71114e49de5ee8407",
+        "type": "blob",
+        "path": "libavcodec/faxcompr.c",
+        "bytes": 16047,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "62907f528a94e352ff2f2b45de6a06b4b8aff954",
+        "type": "blob",
+        "path": "libavcodec/gemdec.c",
+        "bytes": 13115,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "7093221c2acff090564835d977a5c3418ac7cf10",
+        "type": "blob",
+        "path": "libavcodec/hca_data.h",
+        "bytes": 9791,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "9981a3b2c0296ae5eb80a919fb7c55104a053fc7",
+        "type": "blob",
+        "path": "libavcodec/indeo2data.h",
+        "bytes": 10114,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "a6217d0bf822ed77063c303aa59564745f25299d",
+        "type": "blob",
+        "path": "libavcodec/indeo5data.h",
+        "bytes": 8439,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "7106f66df03cd57607126b964f9af7b7c193dc81",
+        "type": "blob",
+        "path": "libavcodec/jpegtabs.h",
+        "bytes": 3831,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "9a5c8f0e47ee5daa3a66b769171fda7c98f2e90a",
+        "type": "blob",
+        "path": "libavcodec/lagarith.c",
+        "bytes": 24343,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "9a25da4964102c78d0a9fff34322f19cbff8c8b6",
+        "type": "blob",
+        "path": "libavcodec/mathtables.c",
+        "bytes": 11296,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "e9f77d90d957b2f10e94d13ba89f169c18760a86",
+        "type": "blob",
+        "path": "libavcodec/mimic.c",
+        "bytes": 16028,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "ff5e560348f5104871f82ec3736296c17830d6d2",
+        "type": "blob",
+        "path": "libavcodec/mobiclip.c",
+        "bytes": 51459,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "c6608f92d81b7c40c3fafdd07bc4be0ded2aad74",
+        "type": "blob",
+        "path": "libavcodec/mpegaudiodec_common.c",
+        "bytes": 23569,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "a25eb956ff01d4063884b005278b3cb1a6b09250",
+        "type": "blob",
+        "path": "libavcodec/msmpeg4_vc1_data.c",
+        "bytes": 14283,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "9a84e45a3297d35147bd3381f3f252507a11c84b",
+        "type": "blob",
+        "path": "libavcodec/ralfdata.h",
+        "bytes": 627117,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "4509e1feed0fda3a5a785df7b44b23adea43c0a3",
+        "type": "blob",
+        "path": "libavcodec/rv34data.h",
+        "bytes": 3881,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "fec47ff4ad1e081ba7086406237a46e5b58a2f64",
+        "type": "blob",
+        "path": "libavcodec/rv40vlc2.h",
+        "bytes": 31249,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "ecacf0a751b8ce3b8a6b073d818b852def7cbbb2",
+        "type": "blob",
+        "path": "libavcodec/snow.c",
+        "bytes": 24174,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "d84d851768c129cdd195c14dd7905d3c36a6cda5",
+        "type": "blob",
+        "path": "libavcodec/sp5x.h",
+        "bytes": 5994,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "9a78c34fc14e655296fc889c219d6b95a5140fa0",
+        "type": "blob",
+        "path": "libavcodec/svq1dec.c",
+        "bytes": 28779,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "9f21a93637c9ebbe2e3a9679569e954a40916bee",
+        "type": "blob",
+        "path": "libavcodec/tests/x86/dct.c",
+        "bytes": 4288,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "c5652c68893d54a177254aec6d769a40e25f5cb3",
+        "type": "blob",
+        "path": "libavcodec/ulti.c",
+        "bytes": 15200,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "7061d839a8f567c8ad0913fabddf9f564351ccbc",
+        "type": "blob",
+        "path": "libavcodec/ulti_cb.h",
+        "bytes": 115666,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "05976011137c14ecebc197b6742dde7ac2f91e9f",
+        "type": "blob",
+        "path": "libavcodec/vx.c",
+        "bytes": 52403,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "1c777afc1993d36d0d4ef6ad7cb227853f561d81",
+        "type": "blob",
+        "path": "libavcodec/wavpackdata.c",
+        "bytes": 4160,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "fce62e5590f6af97558c2f15509f21b25645b48d",
+        "type": "blob",
+        "path": "libavcodec/x86/idctdsp_init.c",
+        "bytes": 5618,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "416e33c42039c6d729678b3ae50c229d4f9f2bc6",
+        "type": "blob",
+        "path": "libavcodec/xan.c",
+        "bytes": 20103,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "184c17417754ba84e2563c477b13edc6a2d304be",
+        "type": "blob",
+        "path": "libavcodec/xface.c",
+        "bytes": 12875,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "44cbfa712a80896640dd5b6b47767c429f45be3a",
+        "type": "blob",
+        "path": "libavcodec/ylc.c",
+        "bytes": 16489,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "f5c105565469c04cfa870877650ea7b57fe2ee27",
+        "type": "blob",
+        "path": "libavfilter/af_hdcd.c",
+        "bytes": 181043,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "e5ea0cab670fddc254824269b612d7f1df957e1d",
+        "type": "blob",
+        "path": "libavfilter/palette.c",
+        "bytes": 10334,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "b1fb2726f642761750d48e519a81b4df0e3e5b48",
+        "type": "blob",
+        "path": "libavformat/demux_utils.c",
+        "bytes": 13355,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "6275d4849a1e164de7bcadf83f7959e5c79f61ae",
+        "type": "blob",
+        "path": "libavformat/moenc.c",
+        "bytes": 74800,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "bf2208ecff5d062353f10bb807ef9ddcb797cacc",
+        "type": "blob",
+        "path": "libavformat/ppmflipenc.c",
+        "bytes": 19236,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "e50d147cacedfecc346992a1ff542f72084838ad",
+        "type": "blob",
+        "path": "libavformat/smacker.c",
+        "bytes": 13704,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "b45e0d678c3461091c595d28eb001218fe82ca79",
+        "type": "blob",
+        "path": "libavformat/tests/codecstring.c",
+        "bytes": 8147,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "77139a539c8ae966c095dfa77e3992792434fee8",
+        "type": "blob",
+        "path": "libavformat/tests/rtmpdh.c",
+        "bytes": 6718,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "8644a3e8267d3a5a1134b17af6ddac02cf5d064f",
+        "type": "blob",
+        "path": "libavformat/tests/url.c",
+        "bytes": 8899,
+        "reasons": [
+          "credential URL"
+        ]
+      },
+      {
+        "oid": "3bcd1e74dd8b5e5f5a92b6c50f699c8a79feb943",
+        "type": "blob",
+        "path": "libavformat/tls_openssl.c",
+        "bytes": 32781,
+        "reasons": [
+          "private key"
+        ]
+      },
+      {
+        "oid": "a6c21b05e72abbcb89f037ba07558c830772c3ed",
+        "type": "blob",
+        "path": "libavutil/base64.c",
+        "bytes": 5124,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "335448f8db8860627250874fec728ae56888b572",
+        "type": "blob",
+        "path": "libavutil/crc.c",
+        "bytes": 26105,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "105eb03dda4c30952541347c6e6f7f2feb4f2f30",
+        "type": "blob",
+        "path": "libavutil/reverse.c",
+        "bytes": 2187,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "9f9687eccbaef2f634c14704f47b96ecaf01ae86",
+        "type": "blob",
+        "path": "libavutil/twofish.c",
+        "bytes": 14672,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "dbd1bbb48a670fe727723bc5aca3a826d3f082d3",
+        "type": "blob",
+        "path": "libavutil/xga_font_data.c",
+        "bytes": 38365,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "17602000b41444c725ebf44a9926f55ebf1c3fa0",
+        "type": "blob",
+        "path": "logo.icns",
+        "bytes": 444913,
+        "reasons": [
+          "non-UTF8",
+          "binary NUL"
+        ]
+      },
+      {
+        "oid": "cbb3089439c634cf62da2cb011e1599ef518d69b",
+        "type": "blob",
+        "path": "logo.ico",
+        "bytes": 45143,
+        "reasons": [
+          "non-UTF8",
+          "binary NUL"
+        ]
+      },
+      {
+        "oid": "94db6c8701ade92e3c14c5c93c06341a7de6e63b",
+        "type": "blob",
+        "path": "logo.png",
+        "bytes": 32796,
+        "reasons": [
+          "binary/generated or large new object"
+        ]
+      },
+      {
+        "oid": "00c845b520e2fe240216401dae13a5be28046e40",
+        "type": "blob",
+        "path": "mobipeg.png",
+        "bytes": 62781,
+        "reasons": [
+          "binary/generated or large new object"
+        ]
+      },
+      {
+        "oid": "a7481f73d40211731ba019684e806b0e3f1f4930",
+        "type": "blob",
+        "path": "tests/checkasm/mpegvideo_unquantize.c",
+        "bytes": 10222,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "fbcd3e5ae654976fe3cbc9c4ed483acd70aa4f25",
+        "type": "blob",
+        "path": "tests/frontend/__pycache__/test_encode.cpython-314.pyc",
+        "bytes": 11468,
+        "reasons": [
+          "non-UTF8",
+          "binary NUL"
+        ]
+      },
+      {
+        "oid": "3740fcd143fbd2a11f7c2648c03aa002c48f4a38",
+        "type": "blob",
+        "path": "tests/mobiclip/__pycache__/make_fixtures.cpython-314.pyc",
+        "bytes": 9172,
+        "reasons": [
+          "non-UTF8",
+          "binary NUL"
+        ]
+      },
+      {
+        "oid": "53efa5ca24936ae977ae1a7a62d885ec5758a4b9",
+        "type": "blob",
+        "path": "tests/mobiclip/__pycache__/test_mobiclip.cpython-314.pyc",
+        "bytes": 40491,
+        "reasons": [
+          "non-UTF8",
+          "binary NUL"
+        ]
+      },
+      {
+        "oid": "d40443b5255f95633eab53b412e1378bab06d0a7",
+        "type": "blob",
+        "path": "tests/mobiclip/samples/mo_adpcm.mo",
+        "bytes": 46080,
+        "reasons": [
+          "non-UTF8",
+          "binary NUL"
+        ]
+      },
+      {
+        "oid": "751bafa565ff97bf891d82b35e58e2c16f58b79d",
+        "type": "blob",
+        "path": "tests/mobiclip/samples/mo_fastaudio.mo",
+        "bytes": 84528,
+        "reasons": [
+          "non-UTF8",
+          "binary NUL"
+        ]
+      },
+      {
+        "oid": "0f3c0df9f7f57204776cad9b9c9cb0f1816378dc",
+        "type": "blob",
+        "path": "tests/mobiclip/samples/mo_multitrack.mo",
+        "bytes": 167156,
+        "reasons": [
+          "non-UTF8",
+          "binary NUL"
+        ]
+      },
+      {
+        "oid": "0dc7f4578efd231c45b9cd69f353466cad2185d9",
+        "type": "blob",
+        "path": "tests/mobiclip/samples/mo_pcm.mo",
+        "bytes": 32092,
+        "reasons": [
+          "non-UTF8",
+          "binary NUL"
+        ]
+      },
+      {
+        "oid": "e643f206b8c8b29cf8c384d6143951d7136febe1",
+        "type": "blob",
+        "path": "tests/mobiclip/samples/mo_vorbis.mo",
+        "bytes": 138216,
+        "reasons": [
+          "non-UTF8",
+          "binary NUL"
+        ]
+      },
+      {
+        "oid": "4c2de58097521dd846aa1c8b17c422e6d9dbdc6b",
+        "type": "blob",
+        "path": "tests/mobiclip/samples/mo_vorbis_aa.mo",
+        "bytes": 42604,
+        "reasons": [
+          "non-UTF8",
+          "binary NUL"
+        ]
+      },
+      {
+        "oid": "b273e286f1ea9d6b5a997a4605c3c0ca87c232a9",
+        "type": "blob",
+        "path": "tests/mobiclip/samples/mods_adpcm.mods",
+        "bytes": 82672,
+        "reasons": [
+          "non-UTF8",
+          "binary NUL"
+        ]
+      },
+      {
+        "oid": "533875d2dee1f82e6287f6e76faedd7326949111",
+        "type": "blob",
+        "path": "tests/mobiclip/samples/mods_fastaudio_mono.mods",
+        "bytes": 78688,
+        "reasons": [
+          "non-UTF8",
+          "binary NUL"
+        ]
+      },
+      {
+        "oid": "fb4294c2c860bc1b19a2cbc3a2bd4f9c5c442076",
+        "type": "blob",
+        "path": "tests/mobiclip/samples/mods_fastaudio_stereo.mods",
+        "bytes": 44652,
+        "reasons": [
+          "non-UTF8",
+          "binary NUL"
+        ]
+      },
+      {
+        "oid": "8b293f6c53e0500a88decb52ffb2c3c7683342c0",
+        "type": "blob",
+        "path": "tests/mobiclip/samples/mods_noaudio.mods",
+        "bytes": 67020,
+        "reasons": [
+          "non-UTF8",
+          "binary NUL"
+        ]
+      },
+      {
+        "oid": "f09aadcff8d29f9703e01407b2b6f55130637b12",
+        "type": "blob",
+        "path": "tests/mobiclip/samples/mods_sx.mods",
+        "bytes": 40980,
+        "reasons": [
+          "non-UTF8",
+          "binary NUL"
+        ]
+      },
+      {
+        "oid": "b5eb51e21b9437ee1e609863a3814881c205b3b8",
+        "type": "blob",
+        "path": "tests/mobiclip/samples/moflex_adpcm.moflex",
+        "bytes": 98304,
+        "reasons": [
+          "non-UTF8",
+          "binary NUL"
+        ]
+      },
+      {
+        "oid": "2863f1bf01dc1e910e283715d818c1ffcc948e77",
+        "type": "blob",
+        "path": "tests/mobiclip/samples/moflex_noaudio.moflex",
+        "bytes": 81920,
+        "reasons": [
+          "non-UTF8",
+          "binary NUL"
+        ]
+      },
+      {
+        "oid": "bf4227e81cbc13aae426593ff5525c833e0f7abf",
+        "type": "blob",
+        "path": "tests/nintendo/__pycache__/test_ast_packets.cpython-314.pyc",
+        "bytes": 11555,
+        "reasons": [
+          "non-UTF8",
+          "binary NUL"
+        ]
+      },
+      {
+        "oid": "1e94ded079eb3167803b27a827cd2f06a0519013",
+        "type": "blob",
+        "path": "tests/nintendo/__pycache__/test_dsp_loops.cpython-314.pyc",
+        "bytes": 16208,
+        "reasons": [
+          "non-UTF8",
+          "binary NUL"
+        ]
+      },
+      {
+        "oid": "160b9d1c5c6d4e7f1bd69eec80acb37fb77c6b77",
+        "type": "blob",
+        "path": "tests/nintendo/__pycache__/test_formats.cpython-314.pyc",
+        "bytes": 18721,
+        "reasons": [
+          "non-UTF8",
+          "binary NUL"
+        ]
+      },
+      {
+        "oid": "6c733343b2e82e99d67bf3e9a48ffc0ff429a83f",
+        "type": "blob",
+        "path": "tests/nintendo/__pycache__/test_stream_loops.cpython-314.pyc",
+        "bytes": 23016,
+        "reasons": [
+          "non-UTF8",
+          "binary NUL"
+        ]
+      },
+      {
+        "oid": "bbe580838769d3f33dee9b49e4583585e34a3f36",
+        "type": "blob",
+        "path": "tests/nintendo/__pycache__/test_wave_formats.cpython-314.pyc",
+        "bytes": 14964,
+        "reasons": [
+          "non-UTF8",
+          "binary NUL"
+        ]
+      },
+      {
+        "oid": "1cfc78d7788fa9f296c461e0d996b0a70fe74661",
+        "type": "blob",
+        "path": "tests/nintendo/test_kwz.py",
+        "bytes": 12205,
+        "reasons": [
+          "private key"
+        ]
+      },
+      {
+        "oid": "4e2d0a531b237825605b0be54f00f96a33e8ec70",
+        "type": "blob",
+        "path": "tests/ref/fate/caf-opus-large-priming",
+        "bytes": 176,
+        "reasons": [
+          "disassembly"
+        ]
+      },
+      {
+        "oid": "8489d109684af0a827aa3c649fccee18d87a1322",
+        "type": "blob",
+        "path": "tests/ref/fate/url",
+        "bytes": 10194,
+        "reasons": [
+          "credential URL"
+        ]
+      },
+      {
+        "oid": "d375c18fc0045075778ba4267646c1e9843386dd",
+        "type": "blob",
+        "path": "tests/ref/lavf/apng.png",
+        "bytes": 146,
+        "reasons": [
+          "binary/generated or large new object"
+        ]
+      },
+      {
+        "oid": "db7562a05ff93b82e8c057d4d0466a8af7b0bd51",
+        "type": "blob",
+        "path": "tests/ref/lavf/gray16be.png",
+        "bytes": 198,
+        "reasons": [
+          "binary/generated or large new object"
+        ]
+      },
+      {
+        "oid": "89f4b647334a1cb6b80c6a0900fd2e953f2455df",
+        "type": "blob",
+        "path": "tests/ref/lavf/rgb48be.png",
+        "bytes": 193,
+        "reasons": [
+          "binary/generated or large new object"
+        ]
+      },
+      {
+        "oid": "e81bd7c2efd0b06f0dc57d242df740c62569af9f",
+        "type": "blob",
+        "path": "tests/reference.pnm",
+        "bytes": 196662,
+        "reasons": [
+          "non-UTF8",
+          "binary NUL"
+        ]
+      },
+      {
+        "oid": "4600702b10fb69b310cfcb246984e5177fc6f8cf",
+        "type": "blob",
+        "path": "tools/clean-diff",
+        "bytes": 325,
+        "reasons": [
+          "non-UTF8"
+        ]
+      },
+      {
+        "oid": "a9de236658a5e440cfe398264c2ba7a6fda1ffdf",
+        "type": "blob",
+        "path": "tools/gba_video/vx_sim.py",
+        "bytes": 14625,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "22d74a66ead9e83a0ab452a19d31e4fda278ef2d",
+        "type": "blob",
+        "path": "tools/smoflex/smoflex_gui.py",
+        "bytes": 48040,
+        "reasons": [
+          "credential assignment"
+        ]
+      }
+    ],
+    "publication_hold": false,
+    "safe": false,
+    "new_history_empty": false,
+    "status": "Original history excluded: individually enumerated binary/generated/credential-like or mixed guest objects; no wholesale push"
+  },
+  {
+    "repository": "/home/icasula/e3-t80-ffmpeg",
+    "ref": "refs/heads/master",
+    "commit": "bf11bea4dcb4578b53906d1f5290f5b6bcae2dc2",
+    "objects": 89828,
+    "new_blob_count": 36520,
+    "exclusions": [
+      {
+        "oid": "550c662a1f94ddcd8d91f9874edc4b68d73fa7c7",
+        "type": "commit",
+        "path": "",
+        "bytes": 1417,
+        "reasons": [
+          "disassembly"
+        ]
+      },
+      {
+        "oid": "128bacfdf19b4e564e5cb3c69cac89d5eb47713d",
+        "type": "blob",
+        "path": "libavcodec/aactab.c",
+        "bytes": 193357,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "dbb4a62b74d355d6e29e308a45d7400f7f3f0c69",
+        "type": "blob",
+        "path": "libavcodec/ac3.c",
+        "bytes": 10308,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "b6ebe913a5f127f9d6396cc0783c6f078682bc70",
+        "type": "blob",
+        "path": "libavcodec/bsf/eia608_to_smpte436m.c",
+        "bytes": 14425,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "cf744df31cfcf797fe4d45e71114e49de5ee8407",
+        "type": "blob",
+        "path": "libavcodec/faxcompr.c",
+        "bytes": 16047,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "62907f528a94e352ff2f2b45de6a06b4b8aff954",
+        "type": "blob",
+        "path": "libavcodec/gemdec.c",
+        "bytes": 13115,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "9a5c8f0e47ee5daa3a66b769171fda7c98f2e90a",
+        "type": "blob",
+        "path": "libavcodec/lagarith.c",
+        "bytes": 24343,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "9a25da4964102c78d0a9fff34322f19cbff8c8b6",
+        "type": "blob",
+        "path": "libavcodec/mathtables.c",
+        "bytes": 11296,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "e9f77d90d957b2f10e94d13ba89f169c18760a86",
+        "type": "blob",
+        "path": "libavcodec/mimic.c",
+        "bytes": 16028,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "8e8fe448000347a8ccf986be22610aa8d447a80e",
+        "type": "blob",
+        "path": "libavcodec/mobiclip.c",
+        "bytes": 42008,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "c6608f92d81b7c40c3fafdd07bc4be0ded2aad74",
+        "type": "blob",
+        "path": "libavcodec/mpegaudiodec_common.c",
+        "bytes": 23569,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "ecacf0a751b8ce3b8a6b073d818b852def7cbbb2",
+        "type": "blob",
+        "path": "libavcodec/snow.c",
+        "bytes": 24174,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "9a78c34fc14e655296fc889c219d6b95a5140fa0",
+        "type": "blob",
+        "path": "libavcodec/svq1dec.c",
+        "bytes": 28779,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "9f21a93637c9ebbe2e3a9679569e954a40916bee",
+        "type": "blob",
+        "path": "libavcodec/tests/x86/dct.c",
+        "bytes": 4288,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "fce62e5590f6af97558c2f15509f21b25645b48d",
+        "type": "blob",
+        "path": "libavcodec/x86/idctdsp_init.c",
+        "bytes": 5618,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "416e33c42039c6d729678b3ae50c229d4f9f2bc6",
+        "type": "blob",
+        "path": "libavcodec/xan.c",
+        "bytes": 20103,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "44cbfa712a80896640dd5b6b47767c429f45be3a",
+        "type": "blob",
+        "path": "libavcodec/ylc.c",
+        "bytes": 16489,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "f5c105565469c04cfa870877650ea7b57fe2ee27",
+        "type": "blob",
+        "path": "libavfilter/af_hdcd.c",
+        "bytes": 181043,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "e5ea0cab670fddc254824269b612d7f1df957e1d",
+        "type": "blob",
+        "path": "libavfilter/palette.c",
+        "bytes": 10334,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "b1fb2726f642761750d48e519a81b4df0e3e5b48",
+        "type": "blob",
+        "path": "libavformat/demux_utils.c",
+        "bytes": 13355,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "e50d147cacedfecc346992a1ff542f72084838ad",
+        "type": "blob",
+        "path": "libavformat/smacker.c",
+        "bytes": 13704,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "b45e0d678c3461091c595d28eb001218fe82ca79",
+        "type": "blob",
+        "path": "libavformat/tests/codecstring.c",
+        "bytes": 8147,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "d582c8beba1cf37347508a87066cecb7f5e36620",
+        "type": "blob",
+        "path": "libavformat/tests/hlsenc.c",
+        "bytes": 5400,
+        "reasons": [
+          "credential URL"
+        ]
+      },
+      {
+        "oid": "3bcd1e74dd8b5e5f5a92b6c50f699c8a79feb943",
+        "type": "blob",
+        "path": "libavformat/tls_openssl.c",
+        "bytes": 32781,
+        "reasons": [
+          "private key"
+        ]
+      },
+      {
+        "oid": "a6c21b05e72abbcb89f037ba07558c830772c3ed",
+        "type": "blob",
+        "path": "libavutil/base64.c",
+        "bytes": 5124,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "335448f8db8860627250874fec728ae56888b572",
+        "type": "blob",
+        "path": "libavutil/crc.c",
+        "bytes": 26105,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "dbd1bbb48a670fe727723bc5aca3a826d3f082d3",
+        "type": "blob",
+        "path": "libavutil/xga_font_data.c",
+        "bytes": 38365,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "a7481f73d40211731ba019684e806b0e3f1f4930",
+        "type": "blob",
+        "path": "tests/checkasm/mpegvideo_unquantize.c",
+        "bytes": 10222,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "4e2d0a531b237825605b0be54f00f96a33e8ec70",
+        "type": "blob",
+        "path": "tests/ref/fate/caf-opus-large-priming",
+        "bytes": 176,
+        "reasons": [
+          "disassembly"
+        ]
+      },
+      {
+        "oid": "7475a12db8886cc462435254a50b9681fb6b6c38",
+        "type": "blob",
+        "path": "tests/ref/fate/hlsenc-filenames",
+        "bytes": 17788,
+        "reasons": [
+          "credential URL"
+        ]
+      },
+      {
+        "oid": "d375c18fc0045075778ba4267646c1e9843386dd",
+        "type": "blob",
+        "path": "tests/ref/lavf/apng.png",
+        "bytes": 146,
+        "reasons": [
+          "binary/generated or large new object"
+        ]
+      },
+      {
+        "oid": "db7562a05ff93b82e8c057d4d0466a8af7b0bd51",
+        "type": "blob",
+        "path": "tests/ref/lavf/gray16be.png",
+        "bytes": 198,
+        "reasons": [
+          "binary/generated or large new object"
+        ]
+      },
+      {
+        "oid": "89f4b647334a1cb6b80c6a0900fd2e953f2455df",
+        "type": "blob",
+        "path": "tests/ref/lavf/rgb48be.png",
+        "bytes": 193,
+        "reasons": [
+          "binary/generated or large new object"
+        ]
+      },
+      {
+        "oid": "bba34a429e22ce91cf93dc0f712c66e57ffc9221",
+        "type": "blob",
+        "path": "libavformat/tests/codecstring.c",
+        "bytes": 7616,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "091bf045522b0e8acd98b7b1cc5e35319324f5af",
+        "type": "blob",
+        "path": "libavformat/tests/codecstring.c",
+        "bytes": 7089,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "36e57bbec228d95f0fd09818cadfd48ff5e5b69d",
+        "type": "blob",
+        "path": "libavcodec/bsf/eia608_to_smpte436m.c",
+        "bytes": 9655,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "c1927d7d3b3bffc002000c161cf3906238354175",
+        "type": "blob",
+        "path": "libavcodec/svq1dec.c",
+        "bytes": 28733,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "e9ed1a9b7c5eae857314f2ac5ca55157cf50e1b2",
+        "type": "blob",
+        "path": "libavcodec/mimic.c",
+        "bytes": 16028,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "07f01a24a112195cffdcc2a5d57b7a2d08830fca",
+        "type": "blob",
+        "path": "libavcodec/gemdec.c",
+        "bytes": 13075,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "0075288d617f33a52a7f85ea5e79a410dd78030c",
+        "type": "blob",
+        "path": "libavformat/tls_openssl.c",
+        "bytes": 32349,
+        "reasons": [
+          "private key"
+        ]
+      },
+      {
+        "oid": "789dae48a0c488182be5ef27c3ce43fbb0496796",
+        "type": "blob",
+        "path": "libavformat/tls_openssl.c",
+        "bytes": 32257,
+        "reasons": [
+          "private key"
+        ]
+      },
+      {
+        "oid": "f41795340478ffee222377de595b8f5af60ba327",
+        "type": "blob",
+        "path": "libavformat/tls_openssl.c",
+        "bytes": 32028,
+        "reasons": [
+          "private key"
+        ]
+      },
+      {
+        "oid": "48b4a2226a0efc8fda99007e22b543386e370dde",
+        "type": "blob",
+        "path": "libavformat/tls_openssl.c",
+        "bytes": 31928,
+        "reasons": [
+          "private key"
+        ]
+      },
+      {
+        "oid": "08e250961e374a2b96b818a50679b8a8ede5a12b",
+        "type": "blob",
+        "path": "libavcodec/mimic.c",
+        "bytes": 15815,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "56675dbbb183d7d3ad9b4ae494b337eb6b015634",
+        "type": "blob",
+        "path": "libavcodec/xan.c",
+        "bytes": 20045,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "69e11e6f5e1d6c49833914acd863ac18f953be9b",
+        "type": "blob",
+        "path": "libavutil/base64.c",
+        "bytes": 5558,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "0f22304e56a8185c93f72fb365e957b692975a11",
+        "type": "blob",
+        "path": "libavformat/demux_utils.c",
+        "bytes": 12347,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "38570645b7be986d7cd20be95347950efa7439d9",
+        "type": "blob",
+        "path": "libavcodec/snow.c",
+        "bytes": 24172,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "f879ab1d42c94a4ec4165818ea9802c31b52c590",
+        "type": "blob",
+        "path": "libavcodec/tests/x86/dct.c",
+        "bytes": 4264,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "9de0bb428442e130c15592736cf2e792c54a5b2a",
+        "type": "blob",
+        "path": "tests/checkasm/mpegvideo_unquantize.c",
+        "bytes": 10257,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "5d3be96fbbdb1b21a99fb1206cd0b84e00ffd42d",
+        "type": "blob",
+        "path": "libavformat/tls_openssl.c",
+        "bytes": 30676,
+        "reasons": [
+          "private key"
+        ]
+      },
+      {
+        "oid": "55e6e6b628fae278cb5b290e8b0c486be05d177e",
+        "type": "blob",
+        "path": "libavformat/tls_openssl.c",
+        "bytes": 30656,
+        "reasons": [
+          "private key"
+        ]
+      },
+      {
+        "oid": "639fed35fdb1aeeed9422133adbaccba8c268ed0",
+        "type": "blob",
+        "path": "libavformat/demux_utils.c",
+        "bytes": 12362,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "e4b21760f8b48b37a83cd60be0572a0cb6ca04c4",
+        "type": "blob",
+        "path": "libavutil/xga_font_data.c",
+        "bytes": 38473,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "7596a1a40539834f65f8b11fd90c574b268d56e9",
+        "type": "blob",
+        "path": "libavformat/tls_openssl.c",
+        "bytes": 30501,
+        "reasons": [
+          "private key"
+        ]
+      },
+      {
+        "oid": "220711fb69a5f78a338d5d92e955e855107068da",
+        "type": "blob",
+        "path": "libavformat/tls_openssl.c",
+        "bytes": 33432,
+        "reasons": [
+          "private key"
+        ]
+      },
+      {
+        "oid": "7c1289c595d1a8f7ae49048f0433caac02a01314",
+        "type": "blob",
+        "path": "libavformat/tls_openssl.c",
+        "bytes": 31366,
+        "reasons": [
+          "private key"
+        ]
+      },
+      {
+        "oid": "5c13709b5cad299742afb39d710d707c2ba06c66",
+        "type": "blob",
+        "path": "libavcodec/snow.c",
+        "bytes": 24214,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "096acb596c9e78eaabf4f032d728b9f5858a026c",
+        "type": "blob",
+        "path": "libavcodec/bsf/eia608_to_smpte436m.c",
+        "bytes": 9622,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "f030b6a59cbe238fc92691ce460418614c340066",
+        "type": "blob",
+        "path": "libavformat/tls_openssl.c",
+        "bytes": 31394,
+        "reasons": [
+          "private key"
+        ]
+      },
+      {
+        "oid": "eade59b5d5379c32b23f8fb6ecb3e4a31daa34c1",
+        "type": "blob",
+        "path": "libavformat/tls_openssl.c",
+        "bytes": 31363,
+        "reasons": [
+          "private key"
+        ]
+      },
+      {
+        "oid": "0969448eda4e5eec04b9461ace286f07d6005694",
+        "type": "blob",
+        "path": "libavcodec/lagarith.c",
+        "bytes": 24261,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "9325c7599f958334865734370212df4fea4949fe",
+        "type": "blob",
+        "path": "libavcodec/svq1dec.c",
+        "bytes": 28709,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "5505b896a25ca3ce6d650dccce595fc0c2a92dcb",
+        "type": "blob",
+        "path": "libavcodec/svq1dec.c",
+        "bytes": 28375,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "e61f4f726a81dba33d1ccbea661ac23a01c92d13",
+        "type": "blob",
+        "path": "libavcodec/snow.c",
+        "bytes": 24212,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "0430e20354e31b33b58672962f874f97960acec3",
+        "type": "blob",
+        "path": "tests/checkasm/mpegvideo_unquantize.c",
+        "bytes": 10257,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "76dcdd548806afcade3f46a2c82beaecdd3ff4c2",
+        "type": "blob",
+        "path": "libavcodec/snow.c",
+        "bytes": 24227,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "b6aa94e1ce0efeb08cd2ca4cf148a02daaa403ac",
+        "type": "blob",
+        "path": "libavcodec/snow.c",
+        "bytes": 24230,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "fa191c08c00369dad66f639da9460c3f52973f21",
+        "type": "blob",
+        "path": "libavcodec/snow.c",
+        "bytes": 24144,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "b2850356efce63dacc41ce991af877606d0d6d85",
+        "type": "blob",
+        "path": "libavcodec/snow.c",
+        "bytes": 24105,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "780874f8fe4e06730e15c12157b54ba939ff74da",
+        "type": "blob",
+        "path": "libavformat/tls_openssl.c",
+        "bytes": 30134,
+        "reasons": [
+          "private key"
+        ]
+      },
+      {
+        "oid": "c8ccaf816211f5d38cef0d2c6abd950c87eaa36c",
+        "type": "blob",
+        "path": "libavutil/crc.c",
+        "bytes": 25987,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "774aad67905feb598493ea677d86ca7574426970",
+        "type": "blob",
+        "path": "libavformat/smacker.c",
+        "bytes": 13698,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "094b893c96341640e60a022ca06cb2da6367f597",
+        "type": "blob",
+        "path": "libavcodec/snow.c",
+        "bytes": 24104,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "65d486567d0fceae21582ba088b2d4cdc1082542",
+        "type": "blob",
+        "path": "libavformat/tls_openssl.c",
+        "bytes": 30132,
+        "reasons": [
+          "private key"
+        ]
+      },
+      {
+        "oid": "0ae0980cc3d7327b87e7a22789efcc1a1dcefe3c",
+        "type": "blob",
+        "path": "libavformat/tls_openssl.c",
+        "bytes": 30144,
+        "reasons": [
+          "private key"
+        ]
+      },
+      {
+        "oid": "006d84d8cede5fd5e77e56d26bb81cf628b3379a",
+        "type": "blob",
+        "path": "libavcodec/snow.c",
+        "bytes": 24356,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "34b6ba4ac7c9aba0b2c7a39d263e26d75ca07987",
+        "type": "blob",
+        "path": "libavformat/demux_utils.c",
+        "bytes": 11839,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "b6322774606006a3d9f8cb3377124aead145da7c",
+        "type": "blob",
+        "path": "libavformat/demux_utils.c",
+        "bytes": 11778,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "821f9ffd041b41986b9f5b06851db3a10b5131d5",
+        "type": "blob",
+        "path": "libavformat/tls_openssl.c",
+        "bytes": 30823,
+        "reasons": [
+          "private key"
+        ]
+      },
+      {
+        "oid": "c7d6ff6cf4405f5746b0d0b0f6e15b61c70875cc",
+        "type": "blob",
+        "path": "libavformat/tls_openssl.c",
+        "bytes": 30823,
+        "reasons": [
+          "private key"
+        ]
+      },
+      {
+        "oid": "6bded8ef7409a8fe90b232012c097320ce263fa5",
+        "type": "blob",
+        "path": "libavfilter/af_hdcd.c",
+        "bytes": 181029,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "2925aa50f7c9fb662971b92fda062a600a05576c",
+        "type": "blob",
+        "path": "libavcodec/mimic.c",
+        "bytes": 15776,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "0b8d66d86dd133940d45346f3cfbce5ad1fdf840",
+        "type": "blob",
+        "path": "libavutil/crc.c",
+        "bytes": 25742,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "34f507ead8fa7b04df0ee76dcc5002867302b17e",
+        "type": "blob",
+        "path": "libavutil/crc.c",
+        "bytes": 25231,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "60c61b217b5943a066c703a702499cdb78ec2a48",
+        "type": "blob",
+        "path": "tests/checkasm/mpegvideo_unquantize.c",
+        "bytes": 10220,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "220a743a96e428c717c800e50e3475378bea0092",
+        "type": "blob",
+        "path": "tests/checkasm/mpegvideo_unquantize.c",
+        "bytes": 10202,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "837606e60e7e22f6c9110cecac7a2b5b95040ab7",
+        "type": "blob",
+        "path": "tests/checkasm/mpegvideo_unquantize.c",
+        "bytes": 10224,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "9c7f235b3f599aac4a279e1d1d9050c58279713e",
+        "type": "blob",
+        "path": "libavcodec/x86/idctdsp_init.c",
+        "bytes": 5614,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "e864de690411db047132703eee85ddd114626876",
+        "type": "blob",
+        "path": "libavcodec/tests/x86/dct.c",
+        "bytes": 4263,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "281d143adedd8d89eec546d4947bb9e367df1798",
+        "type": "blob",
+        "path": "libavcodec/x86/idctdsp_init.c",
+        "bytes": 5613,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "7800abc7f7207b65403d0550b333b510f31f6b86",
+        "type": "blob",
+        "path": "libavcodec/tests/x86/dct.c",
+        "bytes": 4143,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "7026f1bc6e802555b38f271ba6c2c13dcc1de789",
+        "type": "blob",
+        "path": "tests/ref/lavf/gray16be.png",
+        "bytes": 198,
+        "reasons": [
+          "binary/generated or large new object"
+        ]
+      },
+      {
+        "oid": "e0ce83eb9c72494a7f168693e06ed6b052e29ae9",
+        "type": "blob",
+        "path": "libavcodec/snow.c",
+        "bytes": 20768,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "c2adaa38d17639a44ff1076e8c7e7adbc74fbeed",
+        "type": "blob",
+        "path": "libavformat/tls_openssl.c",
+        "bytes": 30822,
+        "reasons": [
+          "private key"
+        ]
+      },
+      {
+        "oid": "5fc0b639d70fedcdec6ef3b13b3cc4abdb1e942f",
+        "type": "blob",
+        "path": "libavformat/tls_openssl.c",
+        "bytes": 30804,
+        "reasons": [
+          "private key"
+        ]
+      },
+      {
+        "oid": "86b4d21799b0bf6239614d6b1c1c54abae886d5e",
+        "type": "blob",
+        "path": "libavformat/tls_openssl.c",
+        "bytes": 30874,
+        "reasons": [
+          "private key"
+        ]
+      },
+      {
+        "oid": "edfd657a3ff3b34960b181dc2d54ed6ee25bfead",
+        "type": "blob",
+        "path": "libavformat/tls_openssl.c",
+        "bytes": 30824,
+        "reasons": [
+          "private key"
+        ]
+      },
+      {
+        "oid": "db7147e4915ad8073c64ae1cec9f74054425ab35",
+        "type": "blob",
+        "path": "libavformat/tls_openssl.c",
+        "bytes": 30850,
+        "reasons": [
+          "private key"
+        ]
+      },
+      {
+        "oid": "133a835ad1f3d3210e1b23c6e1d06b7cc12e10e9",
+        "type": "blob",
+        "path": "libavcodec/mobiclip.c",
+        "bytes": 41966,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "57cac8ee7bb3a6936e2aa150be1b9dfe69aae2b3",
+        "type": "blob",
+        "path": "libavcodec/svq1dec.c",
+        "bytes": 28333,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "0f2dbc8da62a65ad4d9b61f60d730ce56ca02771",
+        "type": "blob",
+        "path": "libavformat/tls_openssl.c",
+        "bytes": 31001,
+        "reasons": [
+          "private key"
+        ]
+      },
+      {
+        "oid": "ba5895316a7a81a7b8a75dd5b3369941f3d0810f",
+        "type": "blob",
+        "path": "libavformat/tls_openssl.c",
+        "bytes": 31988,
+        "reasons": [
+          "private key"
+        ]
+      },
+      {
+        "oid": "a1073da216b1cdb0a96703c4817ebf1862e712ee",
+        "type": "blob",
+        "path": "libavformat/tls_openssl.c",
+        "bytes": 32901,
+        "reasons": [
+          "private key"
+        ]
+      },
+      {
+        "oid": "bab2e711c6d934b578db32db405bec87dfb00ad9",
+        "type": "blob",
+        "path": "libavformat/tls_openssl.c",
+        "bytes": 32914,
+        "reasons": [
+          "private key"
+        ]
+      },
+      {
+        "oid": "65b296668850318b1088204272fe97f9a0986bf7",
+        "type": "blob",
+        "path": "libavformat/tls_openssl.c",
+        "bytes": 32899,
+        "reasons": [
+          "private key"
+        ]
+      },
+      {
+        "oid": "769731341fb5293b2f0222d38a93baded9b0ebe0",
+        "type": "blob",
+        "path": "libavcodec/bsf/eia608_to_smpte436m.c",
+        "bytes": 9623,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "c1db49d3344a3133e581973775f15d423650bb3f",
+        "type": "blob",
+        "path": "libavformat/tls_openssl.c",
+        "bytes": 32861,
+        "reasons": [
+          "private key"
+        ]
+      },
+      {
+        "oid": "3df6e3f0a1238a5870bdc80b095c3925074ad646",
+        "type": "blob",
+        "path": "libavformat/tls_openssl.c",
+        "bytes": 32791,
+        "reasons": [
+          "private key"
+        ]
+      },
+      {
+        "oid": "d6d8afd96b247a8660befcd52e8bf3794bd843ef",
+        "type": "blob",
+        "path": "libavformat/tls_openssl.c",
+        "bytes": 32799,
+        "reasons": [
+          "private key"
+        ]
+      },
+      {
+        "oid": "9f7b46c3ca2c119a44e54d52c8a4d2bf77061059",
+        "type": "blob",
+        "path": "libavformat/tls_openssl.c",
+        "bytes": 32903,
+        "reasons": [
+          "private key"
+        ]
+      },
+      {
+        "oid": "499cd19ef5763f5a36230ff133632a1d04894937",
+        "type": "blob",
+        "path": "libavformat/tls_openssl.c",
+        "bytes": 32903,
+        "reasons": [
+          "private key"
+        ]
+      },
+      {
+        "oid": "0a7998210fe5dd25b019af4ff78d2b4c4d31c4d8",
+        "type": "blob",
+        "path": "libavformat/tls_openssl.c",
+        "bytes": 33107,
+        "reasons": [
+          "private key"
+        ]
+      },
+      {
+        "oid": "49f26860b1835cf54565b59ef8501efd3beb7abe",
+        "type": "blob",
+        "path": "libavformat/tls_openssl.c",
+        "bytes": 32821,
+        "reasons": [
+          "private key"
+        ]
+      },
+      {
+        "oid": "7845335811749443c8d2c3a530916375ee220b25",
+        "type": "blob",
+        "path": "libavformat/tls_openssl.c",
+        "bytes": 32646,
+        "reasons": [
+          "private key"
+        ]
+      },
+      {
+        "oid": "a6b358d8f94a88ac882ed1a0362cec0ca11b89b1",
+        "type": "blob",
+        "path": "libavformat/tls_openssl.c",
+        "bytes": 32333,
+        "reasons": [
+          "private key"
+        ]
+      },
+      {
+        "oid": "780867ab79ba329ba4ab2515b0e58cf8859e51ae",
+        "type": "blob",
+        "path": "libavformat/tls_openssl.c",
+        "bytes": 32269,
+        "reasons": [
+          "private key"
+        ]
+      },
+      {
+        "oid": "2a969b27f1868a35cda373f59ce9dfe3c8bbae13",
+        "type": "blob",
+        "path": "libavformat/tls_openssl.c",
+        "bytes": 32453,
+        "reasons": [
+          "private key"
+        ]
+      },
+      {
+        "oid": "e7792575c30f587ee2afec3466f6e3d2a35c6310",
+        "type": "blob",
+        "path": "libavformat/tls_openssl.c",
+        "bytes": 32478,
+        "reasons": [
+          "private key"
+        ]
+      },
+      {
+        "oid": "d6d102f8bbd74a61d499558da61fa1638987ca7b",
+        "type": "blob",
+        "path": "libavformat/tls_openssl.c",
+        "bytes": 32418,
+        "reasons": [
+          "private key"
+        ]
+      },
+      {
+        "oid": "8200c644a9850a6948df2abc288733206b0c2b52",
+        "type": "blob",
+        "path": "libavformat/tls_openssl.c",
+        "bytes": 32518,
+        "reasons": [
+          "private key"
+        ]
+      },
+      {
+        "oid": "07d1af40d87a883abf8c2a0c6ad742dca0867109",
+        "type": "blob",
+        "path": "libavformat/tls_openssl.c",
+        "bytes": 32518,
+        "reasons": [
+          "private key"
+        ]
+      },
+      {
+        "oid": "48d8edb08ac830d32075a02bf611993ac124ec8c",
+        "type": "blob",
+        "path": "libavformat/tls_openssl.c",
+        "bytes": 31665,
+        "reasons": [
+          "private key"
+        ]
+      },
+      {
+        "oid": "cd11419feee2f83b23740f8be3261bbeea9ced1e",
+        "type": "blob",
+        "path": "libavformat/tls_openssl.c",
+        "bytes": 31567,
+        "reasons": [
+          "private key"
+        ]
+      },
+      {
+        "oid": "34dd22daf7fc53d17b7bd5546ec771f177de6de4",
+        "type": "blob",
+        "path": "libavformat/tls_openssl.c",
+        "bytes": 31643,
+        "reasons": [
+          "private key"
+        ]
+      },
+      {
+        "oid": "c58044b46b771d95475f0b6904e1365b50644889",
+        "type": "blob",
+        "path": "libavformat/tls_openssl.c",
+        "bytes": 31196,
+        "reasons": [
+          "private key"
+        ]
+      },
+      {
+        "oid": "63fc085e28fee531946fc481568371d05baa4c69",
+        "type": "blob",
+        "path": "libavformat/tls_openssl.c",
+        "bytes": 31334,
+        "reasons": [
+          "private key"
+        ]
+      },
+      {
+        "oid": "a497d4dfd87ce6c4e7f3b19975144fd3230ab8f7",
+        "type": "blob",
+        "path": "libavformat/tls_openssl.c",
+        "bytes": 31330,
+        "reasons": [
+          "private key"
+        ]
+      },
+      {
+        "oid": "bb9a5b805465ef246a773e4e32df9471b544669a",
+        "type": "blob",
+        "path": "libavformat/tls_openssl.c",
+        "bytes": 31602,
+        "reasons": [
+          "private key"
+        ]
+      },
+      {
+        "oid": "8326762592c2edf7d66dce755ba4d0967adf9b5e",
+        "type": "blob",
+        "path": "libavformat/tls_openssl.c",
+        "bytes": 32454,
+        "reasons": [
+          "private key"
+        ]
+      },
+      {
+        "oid": "900ee0f5abe6dba7a70ed1f92fd7d332abe1b205",
+        "type": "blob",
+        "path": "libavformat/tls_openssl.c",
+        "bytes": 32365,
+        "reasons": [
+          "private key"
+        ]
+      },
+      {
+        "oid": "f116b5eac644c8378f608daa2e2b4329c507c9a5",
+        "type": "blob",
+        "path": "libavformat/tls_openssl.c",
+        "bytes": 32341,
+        "reasons": [
+          "private key"
+        ]
+      },
+      {
+        "oid": "81b2f066c94cba1ff3c4dad81b98ed2a31869ca7",
+        "type": "blob",
+        "path": "libavformat/tls_openssl.c",
+        "bytes": 32298,
+        "reasons": [
+          "private key"
+        ]
+      },
+      {
+        "oid": "54213c4090cee6c8e4341b94be37e62816d489a7",
+        "type": "blob",
+        "path": "libavformat/tls_openssl.c",
+        "bytes": 32627,
+        "reasons": [
+          "private key"
+        ]
+      },
+      {
+        "oid": "f6826222f90d0c7900869158791c345d5fab9e33",
+        "type": "blob",
+        "path": "libavformat/tls_openssl.c",
+        "bytes": 32533,
+        "reasons": [
+          "private key"
+        ]
+      },
+      {
+        "oid": "2a01fb387dad8376447b0f9cef61e9d0384fd9fa",
+        "type": "blob",
+        "path": "libavformat/tls_openssl.c",
+        "bytes": 31889,
+        "reasons": [
+          "private key"
+        ]
+      },
+      {
+        "oid": "c126c87af4135ae7cb5df4a8f3cf9958bfedfa6b",
+        "type": "blob",
+        "path": "libavformat/tls_openssl.c",
+        "bytes": 31778,
+        "reasons": [
+          "private key"
+        ]
+      },
+      {
+        "oid": "a0fa3285d51f130694d8cd8d95a2ad49019167b2",
+        "type": "blob",
+        "path": "libavformat/tls_openssl.c",
+        "bytes": 31591,
+        "reasons": [
+          "private key"
+        ]
+      },
+      {
+        "oid": "3724de72839f2d1d6c60c598bfb4c7d6886ec63e",
+        "type": "blob",
+        "path": "libavformat/tls_openssl.c",
+        "bytes": 31457,
+        "reasons": [
+          "private key"
+        ]
+      },
+      {
+        "oid": "18df55f9fc67a21fceeb049bec0f670e435f2cad",
+        "type": "blob",
+        "path": "libavformat/tls_openssl.c",
+        "bytes": 31466,
+        "reasons": [
+          "private key"
+        ]
+      },
+      {
+        "oid": "404d2186f15b59cb940e3dbe1ef348fbbd369e6f",
+        "type": "blob",
+        "path": "libavformat/tls_openssl.c",
+        "bytes": 31520,
+        "reasons": [
+          "private key"
+        ]
+      },
+      {
+        "oid": "bec9b24f08a4cc36c220de49532e896dd60f0b62",
+        "type": "blob",
+        "path": "libavformat/tls_openssl.c",
+        "bytes": 31566,
+        "reasons": [
+          "private key"
+        ]
+      },
+      {
+        "oid": "65c644c30e2d7d17dc16f27e5337ed4b1452b314",
+        "type": "blob",
+        "path": "libavformat/tls_openssl.c",
+        "bytes": 31364,
+        "reasons": [
+          "private key"
+        ]
+      },
+      {
+        "oid": "9ea1a9f515bc675a134cbe9be1e07238ef85bf04",
+        "type": "blob",
+        "path": "libavformat/tls_openssl.c",
+        "bytes": 31405,
+        "reasons": [
+          "private key"
+        ]
+      },
+      {
+        "oid": "08527418b06d3d457149e0c30f0fa30fe3543b74",
+        "type": "blob",
+        "path": "libavformat/tls_openssl.c",
+        "bytes": 35883,
+        "reasons": [
+          "private key"
+        ]
+      },
+      {
+        "oid": "51aabfb53bbf245618b5e9652ebe522d68f6770e",
+        "type": "blob",
+        "path": "libavformat/tls_openssl.c",
+        "bytes": 35978,
+        "reasons": [
+          "private key"
+        ]
+      },
+      {
+        "oid": "2a3905891d197ad7e9679338c59ea80e393c11f6",
+        "type": "blob",
+        "path": "libavformat/tls_openssl.c",
+        "bytes": 36043,
+        "reasons": [
+          "private key"
+        ]
+      },
+      {
+        "oid": "3ebc146b066bc04343b2a52dc66fb15026f92dd5",
+        "type": "blob",
+        "path": "libavcodec/mathtables.c",
+        "bytes": 7443,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "86e8935fee96de36bdcfabc5170f576c73c2860f",
+        "type": "blob",
+        "path": "libavformat/tls_openssl.c",
+        "bytes": 35789,
+        "reasons": [
+          "private key"
+        ]
+      },
+      {
+        "oid": "b589d5d90a4b725672606959ad49868d96899cef",
+        "type": "blob",
+        "path": "libavformat/tls_openssl.c",
+        "bytes": 35612,
+        "reasons": [
+          "private key"
+        ]
+      },
+      {
+        "oid": "4e2739ecb13e0d76bfe6170bc44a314de16e5943",
+        "type": "blob",
+        "path": "libavcodec/aactab.c",
+        "bytes": 193694,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "48d3b0087833389a97403bea39979d89947680ce",
+        "type": "blob",
+        "path": "tests/ref/lavf/gray16be.png",
+        "bytes": 198,
+        "reasons": [
+          "binary/generated or large new object"
+        ]
+      },
+      {
+        "oid": "8d4587d24143d60726dcf2125143b378cc47339a",
+        "type": "blob",
+        "path": "libavcodec/aactab.c",
+        "bytes": 194713,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "5ece2e2ee3ed7901a0c851547a5f168c0bc47c25",
+        "type": "blob",
+        "path": "libavcodec/gemdec.c",
+        "bytes": 13208,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "9aae521c6c90e7f70954b9aa381d579d90890822",
+        "type": "blob",
+        "path": "libavformat/demux_utils.c",
+        "bytes": 12114,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "7998ee27f7ef48f7cb95175ad74a7d153f1f4e4c",
+        "type": "blob",
+        "path": "libavcodec/snow.c",
+        "bytes": 20985,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "af6214d07781b79060761ebae8c157109083b944",
+        "type": "blob",
+        "path": "libavcodec/snow.c",
+        "bytes": 21143,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "c9d992d0170ea020805bbeec6955c701ec9bde6b",
+        "type": "blob",
+        "path": "libavfilter/af_hdcd.c",
+        "bytes": 181029,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "311b1844f8770e51f1a643609203052117cd111a",
+        "type": "blob",
+        "path": "tests/ref/lavf/apng.png",
+        "bytes": 146,
+        "reasons": [
+          "binary/generated or large new object"
+        ]
+      },
+      {
+        "oid": "2f58c7f2e1697ff13d5bb320c2505764ff00a5d2",
+        "type": "blob",
+        "path": "tests/ref/lavf/gray16be.png",
+        "bytes": 199,
+        "reasons": [
+          "binary/generated or large new object"
+        ]
+      },
+      {
+        "oid": "4e2c77002dcfddf55c5a1dab3b57f70d70bea8a2",
+        "type": "blob",
+        "path": "tests/ref/lavf/rgb48be.png",
+        "bytes": 193,
+        "reasons": [
+          "binary/generated or large new object"
+        ]
+      },
+      {
+        "oid": "fd0424524b9aae06c82e0624b1b3460570387fc2",
+        "type": "blob",
+        "path": "libavformat/demux_utils.c",
+        "bytes": 12077,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "86f551245be6038705bfbb8ae5393189da7bece1",
+        "type": "blob",
+        "path": "libavformat/demux_utils.c",
+        "bytes": 12030,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "40d62c8793bb90a47a5b1b6b42469141e871a104",
+        "type": "blob",
+        "path": "libavfilter/af_hdcd.c",
+        "bytes": 181098,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "90831d5b2a04e6ab5049ca13892422538ad37848",
+        "type": "blob",
+        "path": "libavfilter/af_hdcd.c",
+        "bytes": 181120,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "0285362d43963d841b034fd9e031de7768af3121",
+        "type": "blob",
+        "path": "libavcodec/snow.c",
+        "bytes": 21139,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "7b040531aae7deed354fb916c0c5ea30fb105912",
+        "type": "blob",
+        "path": "libavcodec/aactab.c",
+        "bytes": 194504,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "18afa69badeefef0c0dab8be5dba3efcec2bd59d",
+        "type": "blob",
+        "path": "libavcodec/aactab.c",
+        "bytes": 192110,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "dfb2dfd98d555fbcc886c7c3447744bed31b6bfc",
+        "type": "blob",
+        "path": "libavcodec/aactab.c",
+        "bytes": 188727,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      },
+      {
+        "oid": "8928f24022e1a013f6668e705b25962334b828e4",
+        "type": "blob",
+        "path": "libavcodec/mimic.c",
+        "bytes": 16296,
+        "reasons": [
+          "large embedded byte array"
+        ]
+      }
+    ],
+    "publication_hold": false,
+    "safe": false,
+    "new_history_empty": false,
+    "status": "Original history excluded: individually enumerated binary/generated/credential-like or mixed guest objects; no wholesale push"
+  },
+  {
+    "repository": "/home/icasula/e3-t5-f952-20261123/upstream",
+    "ref": "refs/heads/main",
+    "commit": "b7c0f18bc3189065161074cec46f0e246d66c461",
+    "objects": 445,
+    "new_blob_count": 156,
+    "exclusions": [],
+    "publication_hold": false,
+    "safe": true,
+    "new_history_empty": false,
+    "status": "Credential URL signal resolved as variable template, not literal secret; original source head not published: no user-owned shadPS4 destination available",
+    "false_positive": "canary-merge.js uses an interpolated credential variable; no literal credential found"
+  },
+  {
+    "repository": "/home/icasula/e2-ouncevk-va-reserve-06d7dbd/src",
+    "ref": "refs/heads/e1/t1368-driver-link",
+    "commit": "c84b20af97bdacb296d5b61a5ff9f4846a89ae4d",
+    "objects": 46,
+    "new_blob_count": 29,
+    "exclusions": [],
+    "publication_hold": false,
+    "safe": true,
+    "new_history_empty": false,
+    "destination": "https://github.com/aignis/ouncevk.git",
+    "status": "All four original heads already match public fork, ls-remote verified"
+  },
+  {
+    "repository": "/home/icasula/e2-ouncevk-va-reserve-06d7dbd/src",
+    "ref": "refs/heads/e1/t1370-cache-horizon",
+    "commit": "a904c24b81fa569a1bae34ac0b7b49ebbf47b295",
+    "objects": 51,
+    "new_blob_count": 32,
+    "exclusions": [],
+    "publication_hold": false,
+    "safe": true,
+    "new_history_empty": false,
+    "destination": "https://github.com/aignis/ouncevk.git",
+    "status": "All four original heads already match public fork, ls-remote verified"
+  },
+  {
+    "repository": "/home/icasula/e2-ouncevk-va-reserve-06d7dbd/src",
+    "ref": "refs/heads/e1/t1370-recovery-diag",
+    "commit": "c3415e58af2872ee46e3c12280e94edc020ea921",
+    "objects": 74,
+    "new_blob_count": 44,
+    "exclusions": [],
+    "publication_hold": false,
+    "safe": true,
+    "new_history_empty": false,
+    "destination": "https://github.com/aignis/ouncevk.git",
+    "status": "All four original heads already match public fork, ls-remote verified"
+  },
+  {
+    "repository": "/home/icasula/e2-ouncevk-va-reserve-06d7dbd/src",
+    "ref": "refs/heads/e2/t1359-va-reserve",
+    "commit": "1fb6605799fd48c0508ad08eb54693e671819dff",
+    "objects": 38,
+    "new_blob_count": 25,
+    "exclusions": [],
+    "publication_hold": false,
+    "safe": true,
+    "new_history_empty": false,
+    "destination": "https://github.com/aignis/ouncevk.git",
+    "status": "All four original heads already match public fork, ls-remote verified"
+  }
+]
