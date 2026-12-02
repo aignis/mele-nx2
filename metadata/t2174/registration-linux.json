@@ -1,0 +1,11 @@
+{
+  "status": "PASS_ID_BUCKETS",
+  "source_header_sha256": "2cb4ec2510792a6f79b1d0a15854724e98087f279eaf5e335394028a57c1208d",
+  "literal_registration_and_iterator": true,
+  "sanitizers": [
+    "ASan",
+    "UBSan"
+  ],
+  "returncode": 17,
+  "output": "registration/unregistration/ID reuse/order/full address PASS; rejected_reads=6\n"
+}

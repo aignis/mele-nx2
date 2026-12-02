@@ -1,0 +1,135 @@
+{
+  "task": "T2174",
+  "ready": true,
+  "status": "PASS_SCOPED_EQUIVALENCE_AND_SIX_SWITCH_CONSUMERS",
+  "base_commit": "0cffd1228b5127214ebe26d168e374a8210a2452",
+  "source_commit": "1b30f57886b8226759d5ae712bc3791791cae5d8",
+  "branch": "entrega/t2174-id-buckets",
+  "delta": [
+    "renderer/base133/base/video_core/texture_cache/texture_cache.h",
+    "renderer/base133/layers/01/texture_cache.cpp"
+  ],
+  "exact_reverse_T2154": true,
+  "exact_T2149_productive_blobs": true,
+  "banks": {
+    "bank": {
+      "status": "PASS",
+      "queries": 153660,
+      "seed": 5240,
+      "sanitizers": [
+        "ASan",
+        "UBSan"
+      ],
+      "literal_iterator_and_selector": true,
+      "one_query_exact": true,
+      "consumer_policy": "buffer_cache untouched",
+      "cases": [
+        "all modes / ensure_valid",
+        "order and size preference",
+        "empty page",
+        "page boundary",
+        "multipage unique visits",
+        "later page overlaps",
+        "unregister/reused IDs",
+        "bool early exit",
+        "stateless stale Picked",
+        "nested traversal independence",
+        "bucket ID order"
+      ],
+      "limits": [
+        "Fake images and page table; no GPU or physical validation"
+      ]
+    },
+    "registration-switch": {
+      "status": "PASS_ID_BUCKETS",
+      "source_header_sha256": "2cb4ec2510792a6f79b1d0a15854724e98087f279eaf5e335394028a57c1208d",
+      "literal_registration_and_iterator": true,
+      "sanitizers": [
+        "ASan",
+        "UBSan"
+      ],
+      "returncode": 17,
+      "output": "registration/unregistration/ID reuse/order/full address PASS; rejected_reads=6\n"
+    },
+    "registration-linux": {
+      "status": "PASS_ID_BUCKETS",
+      "source_header_sha256": "2cb4ec2510792a6f79b1d0a15854724e98087f279eaf5e335394028a57c1208d",
+      "literal_registration_and_iterator": true,
+      "sanitizers": [
+        "ASan",
+        "UBSan"
+      ],
+      "returncode": 17,
+      "output": "registration/unregistration/ID reuse/order/full address PASS; rejected_reads=6\n"
+    }
+  },
+  "objects": [
+    {
+      "member": "backend.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2174-id-buckets/backend.cpp.o",
+      "sha256": "de6a1d5422afbade34d04efdbf2ec150f7cbfca51433d1671ca8b685fc2fb2ca",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2174-id-buckets/backend.cpp.o.receipt.json",
+      "receipt_sha256": "134a792d3ea0ca512c4dd03e4f760c7313ab4bc8e54f3db59d9979bcca9eeed9",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2174-id-buckets/source/renderer/base133/layers/01/backend.cpp",
+      "source_sha256": "e6836435379c481f1ab93c038077c848452724d6f5a344449e2655f7498724fe"
+    },
+    {
+      "member": "src__video_core__buffer_cache__buffer_cache.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2174-id-buckets/src__video_core__buffer_cache__buffer_cache.cpp.o",
+      "sha256": "330bea0cb38c97bf72e7acaa17678e56e256a311d8166011c3311089c841857b",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2174-id-buckets/src__video_core__buffer_cache__buffer_cache.cpp.o.receipt.json",
+      "receipt_sha256": "30f9daf4ce8f9691b7a1de549da6c61ea71ac8d127235ccd50b9ed2b53ab17e9",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2174-id-buckets/source/renderer/base133/layers/01/buffer_cache.cpp",
+      "source_sha256": "7d7ca6160055c84826c711ab6993e149cb7acf8cf153169c04ef957bcbbfdda7"
+    },
+    {
+      "member": "src__video_core__amdgpu__liverpool.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2174-id-buckets/src__video_core__amdgpu__liverpool.cpp.o",
+      "sha256": "7105fd87d99a9208f113519ef5293d1ab12ab9f489a8beaf74fb02a81f5a1e0d",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2174-id-buckets/src__video_core__amdgpu__liverpool.cpp.o.receipt.json",
+      "receipt_sha256": "9c3d34b154c72bb15cc1a4ed9cc4ece5e8f4bfd0eb8b152afbf0e7e6eab0f92e",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2174-id-buckets/source/renderer/base133/layers/09/liverpool.cpp",
+      "source_sha256": "a356fbb97fb16f5926adb4f29df77f124b0f02658d4019421e38a54b042c5dbb"
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2174-id-buckets/src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+      "sha256": "454557eb70ce544de00a489b4285b8739ff4f631c6215e203987612d1ed42a9e",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2174-id-buckets/src__video_core__renderer_vulkan__vk_rasterizer.cpp.o.receipt.json",
+      "receipt_sha256": "58dc10df358133e3f70a041d1616e0a320b40dc51ea2f7cb59c535dde284acb9",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2174-id-buckets/source/renderer/base133/layers/01/vk_rasterizer.cpp",
+      "source_sha256": "6e23a6e518f19d516ccfaa25b604db266d56422018d09f506e6602917e90b1f5"
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_shader_hle.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2174-id-buckets/src__video_core__renderer_vulkan__vk_shader_hle.cpp.o",
+      "sha256": "7963bf966b15c680f65dae2d80d05ced8f12874e8790d69ddc83382f713e3ae4",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2174-id-buckets/src__video_core__renderer_vulkan__vk_shader_hle.cpp.o.receipt.json",
+      "receipt_sha256": "3c350305c43099c6cb97997d13f05e05496228e0ee627576d75ca1a5c55b01a4",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2174-id-buckets/source/renderer/base133/layers/01/vk_shader_hle.cpp",
+      "source_sha256": "d219eaafded9fb6ae4195494d98c7729da905e340a11406d0b5d5541a1e66719"
+    },
+    {
+      "member": "src__video_core__texture_cache__texture_cache.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2174-id-buckets/src__video_core__texture_cache__texture_cache.cpp.o",
+      "sha256": "6b3c45c42473eb0781a9c0dd147c8189b40c7546daffda0ca0fb5dc8b37dbc79",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2174-id-buckets/src__video_core__texture_cache__texture_cache.cpp.o.receipt.json",
+      "receipt_sha256": "cae64885461c75e21124389be2c30c2655427031c71dd6bf59578ca88ba06e5c",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2174-id-buckets/source/renderer/base133/layers/01/texture_cache.cpp",
+      "source_sha256": "306e8095f202388cd121bfba48231fd0c19ccba926704baceb89889f2ced89fe"
+    }
+  ],
+  "preserved_comparison": "out/t2154-bucket-entry/verification.json",
+  "limits": [
+    "Candidate only; no comparable CPU/memory measurement or accepted optimization.",
+    "No NRO, link, FTP or physical validation.",
+    "F2 remaining scope unchanged; no expansion of #5219.",
+    "ID buckets intentionally restore rejected/duplicate image slot reads; six in directed registration fixture.",
+    "Six affected Switch consumers rebuilt; overlapping objects must be rebuilt from integrated sources before linking."
+  ],
+  "disk": {
+    "utc": "2026-12-02T19:29:05.297568+00:00",
+    "C_free": 215633784832,
+    "V_free": 284951314432
+  }
+}
