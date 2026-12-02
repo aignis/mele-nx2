@@ -1,0 +1,880 @@
+{
+  "task": "T2109",
+  "source": "V:\\masseffect\\me1-sw2\\out\\t2109-vulkan-contract\\upstream-instance.txt",
+  "source_lf_sha256": "d2da4cc1d10419fcd02f776e64dc5e21706df75fbd63521855b5e9fec7e2dfaa",
+  "inventory_sha256": "a7534ce80249885913f6ccf190df926762b1f65b29db0a26b6ada578afb8aa81",
+  "device": "Adreno (TM) 740",
+  "api_requirement": "1.3",
+  "api_supported": true,
+  "extensions": [
+    {
+      "requirement": "VK_KHR_SWAPCHAIN_EXTENSION_NAME",
+      "kind": "mandatory",
+      "present": true,
+      "advertised_name": "VK_KHR_swapchain",
+      "line": 241
+    },
+    {
+      "requirement": "VK_KHR_PUSH_DESCRIPTOR_EXTENSION_NAME",
+      "kind": "mandatory",
+      "present": true,
+      "advertised_name": "VK_KHR_push_descriptor",
+      "line": 243
+    },
+    {
+      "requirement": "VK_EXT_VERTEX_ATTRIBUTE_DIVISOR_EXTENSION_NAME",
+      "kind": "mandatory",
+      "present": true,
+      "advertised_name": "VK_EXT_vertex_attribute_divisor",
+      "line": 245
+    },
+    {
+      "requirement": "VK_EXT_ROBUSTNESS_2_EXTENSION_NAME",
+      "kind": "mandatory",
+      "present": true,
+      "advertised_name": "VK_EXT_robustness2",
+      "line": 248
+    },
+    {
+      "requirement": "VK_KHR_MAINTENANCE_8_EXTENSION_NAME",
+      "kind": "optional",
+      "present": false,
+      "advertised_name": null,
+      "line": 260
+    },
+    {
+      "requirement": "VK_EXT_ATTACHMENT_FEEDBACK_LOOP_LAYOUT_EXTENSION_NAME",
+      "kind": "optional",
+      "present": false,
+      "advertised_name": null,
+      "line": 261
+    },
+    {
+      "requirement": "VK_EXT_ATTACHMENT_FEEDBACK_LOOP_DYNAMIC_STATE_EXTENSION_NAME",
+      "kind": "optional",
+      "present": false,
+      "advertised_name": null,
+      "line": 264
+    },
+    {
+      "requirement": "VK_EXT_DEPTH_RANGE_UNRESTRICTED_EXTENSION_NAME",
+      "kind": "optional",
+      "present": false,
+      "advertised_name": null,
+      "line": 270
+    },
+    {
+      "requirement": "VK_EXT_EXTENDED_DYNAMIC_STATE_3_EXTENSION_NAME",
+      "kind": "optional",
+      "present": false,
+      "advertised_name": null,
+      "line": 271
+    },
+    {
+      "requirement": "VK_EXT_CUSTOM_BORDER_COLOR_EXTENSION_NAME",
+      "kind": "optional",
+      "present": true,
+      "advertised_name": "VK_EXT_custom_border_color",
+      "line": 278
+    },
+    {
+      "requirement": "VK_EXT_DEPTH_CLIP_CONTROL_EXTENSION_NAME",
+      "kind": "optional",
+      "present": true,
+      "advertised_name": "VK_EXT_depth_clip_control",
+      "line": 279
+    },
+    {
+      "requirement": "VK_EXT_DEPTH_CLIP_ENABLE_EXTENSION_NAME",
+      "kind": "optional",
+      "present": true,
+      "advertised_name": "VK_EXT_depth_clip_enable",
+      "line": 280
+    },
+    {
+      "requirement": "VK_EXT_VERTEX_INPUT_DYNAMIC_STATE_EXTENSION_NAME",
+      "kind": "optional",
+      "present": true,
+      "advertised_name": "VK_EXT_vertex_input_dynamic_state",
+      "line": 281
+    },
+    {
+      "requirement": "VK_EXT_PRIMITIVE_TOPOLOGY_LIST_RESTART_EXTENSION_NAME",
+      "kind": "optional",
+      "present": true,
+      "advertised_name": "VK_EXT_primitive_topology_list_restart",
+      "line": 282
+    },
+    {
+      "requirement": "VK_AMD_SHADER_EXPLICIT_VERTEX_PARAMETER_EXTENSION_NAME",
+      "kind": "optional",
+      "present": false,
+      "advertised_name": null,
+      "line": 292
+    },
+    {
+      "requirement": "VK_KHR_FRAGMENT_SHADER_BARYCENTRIC_EXTENSION_NAME",
+      "kind": "optional",
+      "present": false,
+      "advertised_name": null,
+      "line": 295
+    },
+    {
+      "requirement": "VK_EXT_PROVOKING_VERTEX_EXTENSION_NAME",
+      "kind": "optional",
+      "present": true,
+      "advertised_name": "VK_EXT_provoking_vertex",
+      "line": 297
+    },
+    {
+      "requirement": "VK_EXT_SHADER_STENCIL_EXPORT_EXTENSION_NAME",
+      "kind": "optional",
+      "present": true,
+      "advertised_name": "VK_EXT_shader_stencil_export",
+      "line": 298
+    },
+    {
+      "requirement": "VK_AMD_SHADER_IMAGE_LOAD_STORE_LOD_EXTENSION_NAME",
+      "kind": "optional",
+      "present": false,
+      "advertised_name": null,
+      "line": 299
+    },
+    {
+      "requirement": "VK_AMD_GCN_SHADER_EXTENSION_NAME",
+      "kind": "optional",
+      "present": false,
+      "advertised_name": null,
+      "line": 300
+    },
+    {
+      "requirement": "VK_AMD_SHADER_TRINARY_MINMAX_EXTENSION_NAME",
+      "kind": "optional",
+      "present": false,
+      "advertised_name": null,
+      "line": 301
+    },
+    {
+      "requirement": "VK_NV_FRAMEBUFFER_MIXED_SAMPLES_EXTENSION_NAME",
+      "kind": "optional",
+      "present": false,
+      "advertised_name": null,
+      "line": 302
+    },
+    {
+      "requirement": "VK_AMD_MIXED_ATTACHMENT_SAMPLES_EXTENSION_NAME",
+      "kind": "optional",
+      "present": false,
+      "advertised_name": null,
+      "line": 303
+    },
+    {
+      "requirement": "VK_EXT_SHADER_ATOMIC_FLOAT_EXTENSION_NAME",
+      "kind": "optional",
+      "present": true,
+      "advertised_name": "VK_EXT_shader_atomic_float",
+      "line": 304
+    },
+    {
+      "requirement": "VK_EXT_SHADER_ATOMIC_FLOAT_2_EXTENSION_NAME",
+      "kind": "optional",
+      "present": false,
+      "advertised_name": null,
+      "line": 305
+    },
+    {
+      "requirement": "VK_KHR_WORKGROUP_MEMORY_EXPLICIT_LAYOUT_EXTENSION_NAME",
+      "kind": "optional",
+      "present": false,
+      "advertised_name": null,
+      "line": 315
+    },
+    {
+      "requirement": "VK_EXT_IMAGE_2D_VIEW_OF_3D_EXTENSION_NAME",
+      "kind": "optional",
+      "present": false,
+      "advertised_name": null,
+      "line": 328
+    },
+    {
+      "requirement": "VK_EXT_IMAGE_VIEW_MIN_LOD_EXTENSION_NAME",
+      "kind": "optional",
+      "present": true,
+      "advertised_name": "VK_EXT_image_view_min_lod",
+      "line": 337
+    },
+    {
+      "requirement": "VK_EXT_MEMORY_BUDGET_EXTENSION_NAME",
+      "kind": "optional",
+      "present": false,
+      "advertised_name": null,
+      "line": 338
+    },
+    {
+      "requirement": "VK_EXT_CALIBRATED_TIMESTAMPS_EXTENSION_NAME",
+      "kind": "optional",
+      "present": false,
+      "advertised_name": null,
+      "line": 340
+    }
+  ],
+  "features": [
+    {
+      "requirement": "robustBufferAccess",
+      "structure": "PhysicalDeviceFeatures2",
+      "assignment": ".robustBufferAccess = features.robustBufferAccess,",
+      "inventory_value": 1.0,
+      "extension_gate": null,
+      "policy": "queried capability; not forced true",
+      "status": "SUPPORTED"
+    },
+    {
+      "requirement": "imageCubeArray",
+      "structure": "PhysicalDeviceFeatures2",
+      "assignment": ".imageCubeArray = features.imageCubeArray,",
+      "inventory_value": 1.0,
+      "extension_gate": null,
+      "policy": "queried capability; not forced true",
+      "status": "SUPPORTED"
+    },
+    {
+      "requirement": "independentBlend",
+      "structure": "PhysicalDeviceFeatures2",
+      "assignment": ".independentBlend = features.independentBlend,",
+      "inventory_value": 1.0,
+      "extension_gate": null,
+      "policy": "queried capability; not forced true",
+      "status": "SUPPORTED"
+    },
+    {
+      "requirement": "geometryShader",
+      "structure": "PhysicalDeviceFeatures2",
+      "assignment": ".geometryShader = features.geometryShader,",
+      "inventory_value": 1.0,
+      "extension_gate": null,
+      "policy": "queried capability; not forced true",
+      "status": "SUPPORTED"
+    },
+    {
+      "requirement": "tessellationShader",
+      "structure": "PhysicalDeviceFeatures2",
+      "assignment": ".tessellationShader = features.tessellationShader,",
+      "inventory_value": 1.0,
+      "extension_gate": null,
+      "policy": "queried capability; not forced true",
+      "status": "SUPPORTED"
+    },
+    {
+      "requirement": "sampleRateShading",
+      "structure": "PhysicalDeviceFeatures2",
+      "assignment": ".sampleRateShading = features.sampleRateShading,",
+      "inventory_value": 1.0,
+      "extension_gate": null,
+      "policy": "queried capability; not forced true",
+      "status": "SUPPORTED"
+    },
+    {
+      "requirement": "dualSrcBlend",
+      "structure": "PhysicalDeviceFeatures2",
+      "assignment": ".dualSrcBlend = features.dualSrcBlend,",
+      "inventory_value": 1.0,
+      "extension_gate": null,
+      "policy": "queried capability; not forced true",
+      "status": "SUPPORTED"
+    },
+    {
+      "requirement": "logicOp",
+      "structure": "PhysicalDeviceFeatures2",
+      "assignment": ".logicOp = features.logicOp,",
+      "inventory_value": 1.0,
+      "extension_gate": null,
+      "policy": "queried capability; not forced true",
+      "status": "SUPPORTED"
+    },
+    {
+      "requirement": "multiDrawIndirect",
+      "structure": "PhysicalDeviceFeatures2",
+      "assignment": ".multiDrawIndirect = features.multiDrawIndirect,",
+      "inventory_value": 1.0,
+      "extension_gate": null,
+      "policy": "queried capability; not forced true",
+      "status": "SUPPORTED"
+    },
+    {
+      "requirement": "depthClamp",
+      "structure": "PhysicalDeviceFeatures2",
+      "assignment": ".depthClamp = features.depthClamp,",
+      "inventory_value": 1.0,
+      "extension_gate": null,
+      "policy": "queried capability; not forced true",
+      "status": "SUPPORTED"
+    },
+    {
+      "requirement": "depthBiasClamp",
+      "structure": "PhysicalDeviceFeatures2",
+      "assignment": ".depthBiasClamp = features.depthBiasClamp,",
+      "inventory_value": 1.0,
+      "extension_gate": null,
+      "policy": "queried capability; not forced true",
+      "status": "SUPPORTED"
+    },
+    {
+      "requirement": "fillModeNonSolid",
+      "structure": "PhysicalDeviceFeatures2",
+      "assignment": ".fillModeNonSolid = features.fillModeNonSolid,",
+      "inventory_value": 1.0,
+      "extension_gate": null,
+      "policy": "queried capability; not forced true",
+      "status": "SUPPORTED"
+    },
+    {
+      "requirement": "depthBounds",
+      "structure": "PhysicalDeviceFeatures2",
+      "assignment": ".depthBounds = features.depthBounds,",
+      "inventory_value": 1.0,
+      "extension_gate": null,
+      "policy": "queried capability; not forced true",
+      "status": "SUPPORTED"
+    },
+    {
+      "requirement": "wideLines",
+      "structure": "PhysicalDeviceFeatures2",
+      "assignment": ".wideLines = features.wideLines,",
+      "inventory_value": 1.0,
+      "extension_gate": null,
+      "policy": "queried capability; not forced true",
+      "status": "SUPPORTED"
+    },
+    {
+      "requirement": "multiViewport",
+      "structure": "PhysicalDeviceFeatures2",
+      "assignment": ".multiViewport = features.multiViewport,",
+      "inventory_value": 1.0,
+      "extension_gate": null,
+      "policy": "queried capability; not forced true",
+      "status": "SUPPORTED"
+    },
+    {
+      "requirement": "samplerAnisotropy",
+      "structure": "PhysicalDeviceFeatures2",
+      "assignment": ".samplerAnisotropy = features.samplerAnisotropy,",
+      "inventory_value": 1.0,
+      "extension_gate": null,
+      "policy": "queried capability; not forced true",
+      "status": "SUPPORTED"
+    },
+    {
+      "requirement": "vertexPipelineStoresAndAtomics",
+      "structure": "PhysicalDeviceFeatures2",
+      "assignment": ".vertexPipelineStoresAndAtomics = features.vertexPipelineStoresAndAtomics,",
+      "inventory_value": 1.0,
+      "extension_gate": null,
+      "policy": "queried capability; not forced true",
+      "status": "SUPPORTED"
+    },
+    {
+      "requirement": "fragmentStoresAndAtomics",
+      "structure": "PhysicalDeviceFeatures2",
+      "assignment": ".fragmentStoresAndAtomics = features.fragmentStoresAndAtomics,",
+      "inventory_value": 1.0,
+      "extension_gate": null,
+      "policy": "queried capability; not forced true",
+      "status": "SUPPORTED"
+    },
+    {
+      "requirement": "shaderImageGatherExtended",
+      "structure": "PhysicalDeviceFeatures2",
+      "assignment": ".shaderImageGatherExtended = features.shaderImageGatherExtended,",
+      "inventory_value": 1.0,
+      "extension_gate": null,
+      "policy": "queried capability; not forced true",
+      "status": "SUPPORTED"
+    },
+    {
+      "requirement": "shaderStorageImageExtendedFormats",
+      "structure": "PhysicalDeviceFeatures2",
+      "assignment": ".shaderStorageImageExtendedFormats = features.shaderStorageImageExtendedFormats,",
+      "inventory_value": 1.0,
+      "extension_gate": null,
+      "policy": "queried capability; not forced true",
+      "status": "SUPPORTED"
+    },
+    {
+      "requirement": "shaderStorageImageMultisample",
+      "structure": "PhysicalDeviceFeatures2",
+      "assignment": ".shaderStorageImageMultisample = features.shaderStorageImageMultisample,",
+      "inventory_value": 0.0,
+      "extension_gate": null,
+      "policy": "queried capability; not forced true",
+      "status": "UNSUPPORTED_CAPABILITY_NOT_AUTOMATIC_STARTUP_FAILURE"
+    },
+    {
+      "requirement": "shaderClipDistance",
+      "structure": "PhysicalDeviceFeatures2",
+      "assignment": ".shaderClipDistance = features.shaderClipDistance,",
+      "inventory_value": 1.0,
+      "extension_gate": null,
+      "policy": "queried capability; not forced true",
+      "status": "SUPPORTED"
+    },
+    {
+      "requirement": "shaderFloat64",
+      "structure": "PhysicalDeviceFeatures2",
+      "assignment": ".shaderFloat64 = features.shaderFloat64,",
+      "inventory_value": 0.0,
+      "extension_gate": null,
+      "policy": "queried capability; not forced true",
+      "status": "UNSUPPORTED_CAPABILITY_NOT_AUTOMATIC_STARTUP_FAILURE"
+    },
+    {
+      "requirement": "shaderInt64",
+      "structure": "PhysicalDeviceFeatures2",
+      "assignment": ".shaderInt64 = features.shaderInt64,",
+      "inventory_value": 0.0,
+      "extension_gate": null,
+      "policy": "queried capability; not forced true",
+      "status": "UNSUPPORTED_CAPABILITY_NOT_AUTOMATIC_STARTUP_FAILURE"
+    },
+    {
+      "requirement": "shaderInt16",
+      "structure": "PhysicalDeviceFeatures2",
+      "assignment": ".shaderInt16 = features.shaderInt16,",
+      "inventory_value": 1.0,
+      "extension_gate": null,
+      "policy": "queried capability; not forced true",
+      "status": "SUPPORTED"
+    },
+    {
+      "requirement": "storageBuffer16BitAccess",
+      "structure": "PhysicalDeviceVulkan11Features",
+      "assignment": ".storageBuffer16BitAccess = vk11_features.storageBuffer16BitAccess,",
+      "inventory_value": 1.0,
+      "extension_gate": null,
+      "policy": "queried capability; not forced true",
+      "status": "SUPPORTED"
+    },
+    {
+      "requirement": "shaderDrawParameters",
+      "structure": "PhysicalDeviceVulkan11Features",
+      "assignment": ".shaderDrawParameters = vk11_features.shaderDrawParameters,",
+      "inventory_value": 1.0,
+      "extension_gate": null,
+      "policy": "queried capability; not forced true",
+      "status": "SUPPORTED"
+    },
+    {
+      "requirement": "samplerMirrorClampToEdge",
+      "structure": "PhysicalDeviceVulkan12Features",
+      "assignment": ".samplerMirrorClampToEdge = vk12_features.samplerMirrorClampToEdge,",
+      "inventory_value": 1.0,
+      "extension_gate": null,
+      "policy": "queried capability; not forced true",
+      "status": "SUPPORTED"
+    },
+    {
+      "requirement": "drawIndirectCount",
+      "structure": "PhysicalDeviceVulkan12Features",
+      "assignment": ".drawIndirectCount = vk12_features.drawIndirectCount,",
+      "inventory_value": 1.0,
+      "extension_gate": null,
+      "policy": "queried capability; not forced true",
+      "status": "SUPPORTED"
+    },
+    {
+      "requirement": "storageBuffer8BitAccess",
+      "structure": "PhysicalDeviceVulkan12Features",
+      "assignment": ".storageBuffer8BitAccess = vk12_features.storageBuffer8BitAccess,",
+      "inventory_value": 1.0,
+      "extension_gate": null,
+      "policy": "queried capability; not forced true",
+      "status": "SUPPORTED"
+    },
+    {
+      "requirement": "shaderBufferInt64Atomics",
+      "structure": "PhysicalDeviceVulkan12Features",
+      "assignment": ".shaderBufferInt64Atomics = vk12_features.shaderBufferInt64Atomics,",
+      "inventory_value": 0.0,
+      "extension_gate": null,
+      "policy": "queried capability; not forced true",
+      "status": "UNSUPPORTED_CAPABILITY_NOT_AUTOMATIC_STARTUP_FAILURE"
+    },
+    {
+      "requirement": "shaderSharedInt64Atomics",
+      "structure": "PhysicalDeviceVulkan12Features",
+      "assignment": ".shaderSharedInt64Atomics = vk12_features.shaderSharedInt64Atomics,",
+      "inventory_value": 0.0,
+      "extension_gate": null,
+      "policy": "queried capability; not forced true",
+      "status": "UNSUPPORTED_CAPABILITY_NOT_AUTOMATIC_STARTUP_FAILURE"
+    },
+    {
+      "requirement": "shaderFloat16",
+      "structure": "PhysicalDeviceVulkan12Features",
+      "assignment": ".shaderFloat16 = vk12_features.shaderFloat16,",
+      "inventory_value": 1.0,
+      "extension_gate": null,
+      "policy": "queried capability; not forced true",
+      "status": "SUPPORTED"
+    },
+    {
+      "requirement": "shaderInt8",
+      "structure": "PhysicalDeviceVulkan12Features",
+      "assignment": ".shaderInt8 = vk12_features.shaderInt8,",
+      "inventory_value": 1.0,
+      "extension_gate": null,
+      "policy": "queried capability; not forced true",
+      "status": "SUPPORTED"
+    },
+    {
+      "requirement": "scalarBlockLayout",
+      "structure": "PhysicalDeviceVulkan12Features",
+      "assignment": ".scalarBlockLayout = vk12_features.scalarBlockLayout,",
+      "inventory_value": 1.0,
+      "extension_gate": null,
+      "policy": "queried capability; not forced true",
+      "status": "SUPPORTED"
+    },
+    {
+      "requirement": "uniformBufferStandardLayout",
+      "structure": "PhysicalDeviceVulkan12Features",
+      "assignment": ".uniformBufferStandardLayout = vk12_features.uniformBufferStandardLayout,",
+      "inventory_value": 1.0,
+      "extension_gate": null,
+      "policy": "queried capability; not forced true",
+      "status": "SUPPORTED"
+    },
+    {
+      "requirement": "separateDepthStencilLayouts",
+      "structure": "PhysicalDeviceVulkan12Features",
+      "assignment": ".separateDepthStencilLayouts = vk12_features.separateDepthStencilLayouts,",
+      "inventory_value": 1.0,
+      "extension_gate": null,
+      "policy": "queried capability; not forced true",
+      "status": "SUPPORTED"
+    },
+    {
+      "requirement": "hostQueryReset",
+      "structure": "PhysicalDeviceVulkan12Features",
+      "assignment": ".hostQueryReset = vk12_features.hostQueryReset,",
+      "inventory_value": 1.0,
+      "extension_gate": null,
+      "policy": "queried capability; not forced true",
+      "status": "SUPPORTED"
+    },
+    {
+      "requirement": "timelineSemaphore",
+      "structure": "PhysicalDeviceVulkan12Features",
+      "assignment": ".timelineSemaphore = vk12_features.timelineSemaphore,",
+      "inventory_value": 1.0,
+      "extension_gate": null,
+      "policy": "queried capability; not forced true",
+      "status": "SUPPORTED"
+    },
+    {
+      "requirement": "bufferDeviceAddress",
+      "structure": "PhysicalDeviceVulkan12Features",
+      "assignment": ".bufferDeviceAddress = vk12_features.bufferDeviceAddress,",
+      "inventory_value": 1.0,
+      "extension_gate": null,
+      "policy": "queried capability; not forced true",
+      "status": "SUPPORTED"
+    },
+    {
+      "requirement": "shaderOutputLayer",
+      "structure": "PhysicalDeviceVulkan12Features",
+      "assignment": ".shaderOutputLayer = vk12_features.shaderOutputLayer,",
+      "inventory_value": 0.0,
+      "extension_gate": null,
+      "policy": "queried capability; not forced true",
+      "status": "UNSUPPORTED_CAPABILITY_NOT_AUTOMATIC_STARTUP_FAILURE"
+    },
+    {
+      "requirement": "robustImageAccess",
+      "structure": "PhysicalDeviceVulkan13Features",
+      "assignment": ".robustImageAccess = vk13_features.robustImageAccess,",
+      "inventory_value": 1.0,
+      "extension_gate": null,
+      "policy": "queried capability; not forced true",
+      "status": "SUPPORTED"
+    },
+    {
+      "requirement": "shaderDemoteToHelperInvocation",
+      "structure": "PhysicalDeviceVulkan13Features",
+      "assignment": ".shaderDemoteToHelperInvocation = vk13_features.shaderDemoteToHelperInvocation,",
+      "inventory_value": 1.0,
+      "extension_gate": null,
+      "policy": "queried capability; not forced true",
+      "status": "SUPPORTED"
+    },
+    {
+      "requirement": "subgroupSizeControl",
+      "structure": "PhysicalDeviceVulkan13Features",
+      "assignment": ".subgroupSizeControl = vk13_features.subgroupSizeControl,",
+      "inventory_value": 1.0,
+      "extension_gate": null,
+      "policy": "queried capability; not forced true",
+      "status": "SUPPORTED"
+    },
+    {
+      "requirement": "synchronization2",
+      "structure": "PhysicalDeviceVulkan13Features",
+      "assignment": ".synchronization2 = vk13_features.synchronization2,",
+      "inventory_value": 1.0,
+      "extension_gate": null,
+      "policy": "queried capability; not forced true",
+      "status": "SUPPORTED"
+    },
+    {
+      "requirement": "dynamicRendering",
+      "structure": "PhysicalDeviceVulkan13Features",
+      "assignment": ".dynamicRendering = vk13_features.dynamicRendering,",
+      "inventory_value": 1.0,
+      "extension_gate": null,
+      "policy": "queried capability; not forced true",
+      "status": "SUPPORTED"
+    },
+    {
+      "requirement": "maintenance4",
+      "structure": "PhysicalDeviceVulkan13Features",
+      "assignment": ".maintenance4 = vk13_features.maintenance4,",
+      "inventory_value": 1.0,
+      "extension_gate": null,
+      "policy": "queried capability; not forced true",
+      "status": "SUPPORTED"
+    },
+    {
+      "requirement": "customBorderColors",
+      "structure": "PhysicalDeviceCustomBorderColorFeaturesEXT",
+      "assignment": ".customBorderColors = true,",
+      "inventory_value": null,
+      "extension_gate": "VK_EXT_custom_border_color",
+      "policy": "forced true when structure retained; extension gate may unlink",
+      "status": "UNKNOWN_NOT_IN_T2108"
+    },
+    {
+      "requirement": "customBorderColorWithoutFormat",
+      "structure": "PhysicalDeviceCustomBorderColorFeaturesEXT",
+      "assignment": ".customBorderColorWithoutFormat = true,",
+      "inventory_value": null,
+      "extension_gate": "VK_EXT_custom_border_color",
+      "policy": "forced true when structure retained; extension gate may unlink",
+      "status": "UNKNOWN_NOT_IN_T2108"
+    },
+    {
+      "requirement": "extendedDynamicState3ColorWriteMask",
+      "structure": "PhysicalDeviceExtendedDynamicState3FeaturesEXT",
+      "assignment": ".extendedDynamicState3ColorWriteMask = dynamic_state_3_features.extendedDynamicState3ColorWriteMask,",
+      "inventory_value": null,
+      "extension_gate": "VK_EXT_extended_dynamic_state3",
+      "policy": "queried capability; not forced true",
+      "status": "NOT_ENABLED_EXTENSION_ABSENT"
+    },
+    {
+      "requirement": "depthClipControl",
+      "structure": "PhysicalDeviceDepthClipControlFeaturesEXT",
+      "assignment": ".depthClipControl = true,",
+      "inventory_value": null,
+      "extension_gate": "VK_EXT_depth_clip_control",
+      "policy": "forced true when structure retained; extension gate may unlink",
+      "status": "UNKNOWN_NOT_IN_T2108"
+    },
+    {
+      "requirement": "depthClipEnable",
+      "structure": "PhysicalDeviceDepthClipEnableFeaturesEXT",
+      "assignment": ".depthClipEnable = true,",
+      "inventory_value": null,
+      "extension_gate": "VK_EXT_depth_clip_enable",
+      "policy": "forced true when structure retained; extension gate may unlink",
+      "status": "UNKNOWN_NOT_IN_T2108"
+    },
+    {
+      "requirement": "robustBufferAccess2",
+      "structure": "PhysicalDeviceRobustness2FeaturesEXT",
+      "assignment": ".robustBufferAccess2 = true,",
+      "inventory_value": null,
+      "extension_gate": null,
+      "policy": "forced true when structure retained; extension gate may unlink",
+      "status": "UNKNOWN_NOT_IN_T2108"
+    },
+    {
+      "requirement": "robustImageAccess2",
+      "structure": "PhysicalDeviceRobustness2FeaturesEXT",
+      "assignment": ".robustImageAccess2 = true,",
+      "inventory_value": null,
+      "extension_gate": null,
+      "policy": "forced true when structure retained; extension gate may unlink",
+      "status": "UNKNOWN_NOT_IN_T2108"
+    },
+    {
+      "requirement": "nullDescriptor",
+      "structure": "PhysicalDeviceRobustness2FeaturesEXT",
+      "assignment": ".nullDescriptor = true,",
+      "inventory_value": null,
+      "extension_gate": null,
+      "policy": "forced true when structure retained; extension gate may unlink",
+      "status": "UNKNOWN_NOT_IN_T2108"
+    },
+    {
+      "requirement": "vertexInputDynamicState",
+      "structure": "PhysicalDeviceVertexInputDynamicStateFeaturesEXT",
+      "assignment": ".vertexInputDynamicState = true,",
+      "inventory_value": null,
+      "extension_gate": "VK_EXT_vertex_input_dynamic_state",
+      "policy": "forced true when structure retained; extension gate may unlink",
+      "status": "UNKNOWN_NOT_IN_T2108"
+    },
+    {
+      "requirement": "primitiveTopologyListRestart",
+      "structure": "PhysicalDevicePrimitiveTopologyListRestartFeaturesEXT",
+      "assignment": ".primitiveTopologyListRestart = list_restart_features.primitiveTopologyListRestart,",
+      "inventory_value": null,
+      "extension_gate": "VK_EXT_primitive_topology_list_restart",
+      "policy": "queried capability; not forced true",
+      "status": "UNKNOWN_NOT_IN_T2108"
+    },
+    {
+      "requirement": "primitiveTopologyPatchListRestart",
+      "structure": "PhysicalDevicePrimitiveTopologyListRestartFeaturesEXT",
+      "assignment": ".primitiveTopologyPatchListRestart = list_restart_features.primitiveTopologyPatchListRestart,",
+      "inventory_value": null,
+      "extension_gate": "VK_EXT_primitive_topology_list_restart",
+      "policy": "queried capability; not forced true",
+      "status": "UNKNOWN_NOT_IN_T2108"
+    },
+    {
+      "requirement": "fragmentShaderBarycentric",
+      "structure": "PhysicalDeviceFragmentShaderBarycentricFeaturesKHR",
+      "assignment": ".fragmentShaderBarycentric = true,",
+      "inventory_value": null,
+      "extension_gate": "VK_KHR_fragment_shader_barycentric",
+      "policy": "forced true when structure retained; extension gate may unlink",
+      "status": "NOT_ENABLED_EXTENSION_ABSENT"
+    },
+    {
+      "requirement": "provokingVertexLast",
+      "structure": "PhysicalDeviceProvokingVertexFeaturesEXT",
+      "assignment": ".provokingVertexLast = true,",
+      "inventory_value": null,
+      "extension_gate": "VK_EXT_provoking_vertex",
+      "policy": "forced true when structure retained; extension gate may unlink",
+      "status": "UNKNOWN_NOT_IN_T2108"
+    },
+    {
+      "requirement": "vertexAttributeInstanceRateDivisor",
+      "structure": "PhysicalDeviceVertexAttributeDivisorFeatures",
+      "assignment": ".vertexAttributeInstanceRateDivisor = true,",
+      "inventory_value": null,
+      "extension_gate": null,
+      "policy": "forced true when structure retained; extension gate may unlink",
+      "status": "UNKNOWN_NOT_IN_T2108"
+    },
+    {
+      "requirement": "maintenance8",
+      "structure": "PhysicalDeviceMaintenance8FeaturesKHR",
+      "assignment": ".maintenance8 = true,",
+      "inventory_value": null,
+      "extension_gate": "VK_KHR_maintenance8",
+      "policy": "forced true when structure retained; extension gate may unlink",
+      "status": "NOT_ENABLED_EXTENSION_ABSENT"
+    },
+    {
+      "requirement": "attachmentFeedbackLoopLayout",
+      "structure": "PhysicalDeviceAttachmentFeedbackLoopLayoutFeaturesEXT",
+      "assignment": ".attachmentFeedbackLoopLayout = true,",
+      "inventory_value": null,
+      "extension_gate": "VK_EXT_attachment_feedback_loop_layout",
+      "policy": "forced true when structure retained; extension gate may unlink",
+      "status": "NOT_ENABLED_EXTENSION_ABSENT"
+    },
+    {
+      "requirement": "attachmentFeedbackLoopDynamicState",
+      "structure": "PhysicalDeviceAttachmentFeedbackLoopDynamicStateFeaturesEXT",
+      "assignment": ".attachmentFeedbackLoopDynamicState = true,",
+      "inventory_value": null,
+      "extension_gate": "VK_EXT_attachment_feedback_loop_dynamic_state",
+      "policy": "forced true when structure retained; extension gate may unlink",
+      "status": "NOT_ENABLED_EXTENSION_ABSENT"
+    },
+    {
+      "requirement": "shaderBufferFloat32AtomicMinMax",
+      "structure": "PhysicalDeviceShaderAtomicFloat2FeaturesEXT",
+      "assignment": ".shaderBufferFloat32AtomicMinMax = shader_atomic_float2_features.shaderBufferFloat32AtomicMinMax,",
+      "inventory_value": null,
+      "extension_gate": "VK_EXT_shader_atomic_float2",
+      "policy": "queried capability; not forced true",
+      "status": "NOT_ENABLED_EXTENSION_ABSENT"
+    },
+    {
+      "requirement": "shaderImageFloat32AtomicMinMax",
+      "structure": "PhysicalDeviceShaderAtomicFloat2FeaturesEXT",
+      "assignment": ".shaderImageFloat32AtomicMinMax = shader_atomic_float2_features.shaderImageFloat32AtomicMinMax,",
+      "inventory_value": null,
+      "extension_gate": "VK_EXT_shader_atomic_float2",
+      "policy": "queried capability; not forced true",
+      "status": "NOT_ENABLED_EXTENSION_ABSENT"
+    },
+    {
+      "requirement": "workgroupMemoryExplicitLayout",
+      "structure": "PhysicalDeviceWorkgroupMemoryExplicitLayoutFeaturesKHR",
+      "assignment": ".workgroupMemoryExplicitLayout = workgroup_memory_explicit_layout_features.workgroupMemoryExplicitLayout,",
+      "inventory_value": null,
+      "extension_gate": "VK_KHR_workgroup_memory_explicit_layout",
+      "policy": "queried capability; not forced true",
+      "status": "NOT_ENABLED_EXTENSION_ABSENT"
+    },
+    {
+      "requirement": "workgroupMemoryExplicitLayout16BitAccess",
+      "structure": "PhysicalDeviceWorkgroupMemoryExplicitLayoutFeaturesKHR",
+      "assignment": ".workgroupMemoryExplicitLayout16BitAccess = workgroup_memory_explicit_layout_features.workgroupMemoryExplicitLayout16BitAccess,",
+      "inventory_value": null,
+      "extension_gate": "VK_KHR_workgroup_memory_explicit_layout",
+      "policy": "queried capability; not forced true",
+      "status": "NOT_ENABLED_EXTENSION_ABSENT"
+    },
+    {
+      "requirement": "image2DViewOf3D",
+      "structure": "PhysicalDeviceImage2DViewOf3DFeaturesEXT",
+      "assignment": ".image2DViewOf3D = image_2d_view_of_3d_features.image2DViewOf3D,",
+      "inventory_value": null,
+      "extension_gate": "VK_EXT_image_2d_view_of_3d",
+      "policy": "queried capability; not forced true",
+      "status": "NOT_ENABLED_EXTENSION_ABSENT"
+    },
+    {
+      "requirement": "sampler2DViewOf3D",
+      "structure": "PhysicalDeviceImage2DViewOf3DFeaturesEXT",
+      "assignment": ".sampler2DViewOf3D = image_2d_view_of_3d_features.sampler2DViewOf3D,",
+      "inventory_value": null,
+      "extension_gate": "VK_EXT_image_2d_view_of_3d",
+      "policy": "queried capability; not forced true",
+      "status": "NOT_ENABLED_EXTENSION_ABSENT"
+    },
+    {
+      "requirement": "minLod",
+      "structure": "PhysicalDeviceImageViewMinLodFeaturesEXT",
+      "assignment": ".minLod = true,",
+      "inventory_value": null,
+      "extension_gate": "VK_EXT_image_view_min_lod",
+      "policy": "forced true when structure retained; extension gate may unlink",
+      "status": "UNKNOWN_NOT_IN_T2108"
+    }
+  ],
+  "mandatory_unknown": [
+    "robustBufferAccess2",
+    "robustImageAccess2",
+    "nullDescriptor",
+    "vertexAttributeInstanceRateDivisor"
+  ],
+  "presentation": {
+    "android_surface": true,
+    "linux_xlib": false,
+    "linux_wayland": false,
+    "backend": "lift_vc_init requires native_window and unconditionally constructs Swapchain; CreateSurface has no Android branch and rejects null surface.",
+    "clarification": "Headless Instance enumeration does not require VK_EXT_headless_surface; current replay presentation path still requires a real surface."
+  },
+  "conclusion": "NO_FULL_GPU_COMPATIBILITY_PASS: mandatory extensions/API present, required extension feature bits absent from inventory; existing Linux presentation path incompatible.",
+  "limits": [
+    "No vkCreateDevice/render/format/limit coverage claim. Extension presence does not prove its feature bits.",
+    "Base133 source contract and existing E2 linked upstream contract are reported separately; source inspection is not source-to-object provenance."
+  ]
+}

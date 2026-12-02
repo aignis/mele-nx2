@@ -1,0 +1,33 @@
+{
+  "task": "T2114",
+  "utc": "2026-12-02T16:41:09.753740+00:00",
+  "repository_commit": "2c688bb4a29f6cdd6474c2078b62289629ca7cc3",
+  "source_path": "renderer/probe/vulkan_probe.c",
+  "source_sha256": "d12781bfd3af1e10d420eb201da95877cbd07bae433ccd098f7d679a2b5835c0",
+  "compiler": "C:\\Users\\halco\\AppData\\Local\\Android\\Sdk\\ndk\\28.2.13676358\\toolchains\\llvm\\prebuilt\\windows-x86_64\\bin\\clang.exe",
+  "compiler_sha256": "7d31c6f6fad98987b6c9d21b800afaa8b3e37f052e94aaddc941d42ff2a35579",
+  "compiler_version": "Android (13624864, based on r530567e) clang version 19.0.1 (https://android.googlesource.com/toolchain/llvm-project 97a699bf4812a18fb657c2779f5296a4ab2694d2)\nTarget: x86_64-w64-windows-gnu\nThread model: posix\nInstalledDir: C:/Users/halco/AppData/Local/Android/Sdk/ndk/28.2.13676358/toolchains/llvm/prebuilt/windows-x86_64/bin\n",
+  "ndk": "Pkg.Desc = Android NDK\nPkg.Revision = 28.2.13676358\nPkg.BaseRevision = 28.2.13676358\nPkg.ReleaseName = r28c\n",
+  "header_sha256": "3dba3ef8adaff8f24e9080e74d365fc64b5fe53ec8bda607c29c103e15888fcf",
+  "binary_sha256": "c1f1a820b7940e1a73e5eef6336b8b9d296c250e08d3409401bcdb1485e98ffc",
+  "remote": "/data/local/tmp/me1-t2114-vulkan-c1f1a820b794",
+  "remote_sha256": "c1f1a820b7940e1a73e5eef6336b8b9d296c250e08d3409401bcdb1485e98ffc",
+  "device": "Adreno (TM) 740",
+  "bits": {
+    "robustBufferAccess2": true,
+    "robustImageAccess2": true,
+    "nullDescriptor": true,
+    "vertexAttributeInstanceRateDivisor": true
+  },
+  "repeat_identical": true,
+  "method": "Existing query-only renderer/probe/vulkan_probe.c; vkGetPhysicalDeviceFeatures2 pNext chain with VkPhysicalDeviceRobustness2FeaturesEXT and VkPhysicalDeviceVertexAttributeDivisorFeaturesEXT; each guarded by advertised extension.",
+  "existing_tools": "cmd gpu help exposes vkjson only; T2108 vkjson lacks both extension structures; no vulkaninfo found in PATH or checked conventional paths. Existing repository probe extended, not duplicated.",
+  "status": "PASS_FOUR_REQUIRED_FEATURE_BITS",
+  "limitations": "No logical device/surface/swapchain/rendering test. T2108/T2109 Linux ABI/WSI blockers remain. Probe copied only into /data/local/tmp; no package installation or system configuration.",
+  "artifacts": {
+    "query-0.json": "9d0863feb68bbc3fd7724f5296466da0c69ff44a246be0d13706eff75185291f",
+    "query-1.json": "9d0863feb68bbc3fd7724f5296466da0c69ff44a246be0d13706eff75185291f",
+    "elf.txt": "a63e20a69c6228eaa0daec308ea9078234ab1ecd2563980b72c2cdf922c52829",
+    "commands.json": "a1ca4350dd6c42982a4b0486f650b5c59a3b3b1cc9b99811afdaa9da2026c655"
+  }
+}
