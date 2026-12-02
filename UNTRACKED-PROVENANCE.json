@@ -1,0 +1,19 @@
+{
+  "repository": "/mnt/c/src/shadPS4",
+  "source_state": "Untracked point-in-time text snapshot, no historical compilation claim",
+  "files": [
+    {
+      "path": "src/framecap_runner.cpp",
+      "origin": "/mnt/c/src/shadPS4/src/framecap_runner.cpp (untracked snapshot)",
+      "sha256": "624adbde57577ae202e30adb7e3e3a44f9e4ddcd8572cf5cfdde3f9d4ac789d6",
+      "bytes": 15430
+    },
+    {
+      "path": "src/framecap_runner.h",
+      "origin": "/mnt/c/src/shadPS4/src/framecap_runner.h (untracked snapshot)",
+      "sha256": "5c9ec87a18cffd538a4640e76dcacf28c66d3c1c8f9818f2d499aa22b4d57fe4",
+      "bytes": 458
+    }
+  ],
+  "excluded": []
+}
