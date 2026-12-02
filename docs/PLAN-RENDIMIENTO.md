@@ -345,3 +345,10 @@ F1 THOR-2:19.995 +/-0.156 SubmitFlip/s; CV0.781%; delta F0 +23.623%, F1a +13.185
 | F2:2.3 conjunto | Pendiente; #5240 no completa los seis cambios | Restan #5112/#5219/#5277/#5796/#5572 |
 
 T2021/19af371d completado con sus nueve scripts. T2049/5ede81e7 integrado integramente por evidencia/scripts y delta documental; sin runtime ni banco E1. T2055 ya integrado. NRO/paquete F1 y biblioteca F2 conservados; sin enlaces ni bancos repetidos.
+
+
+## T2079: diagnostico strlen y banco F1
+
+T2075/9c131bf1 identifica el SIGSEGV como entrada sin NUL accesible:42 en el ultimo byte del arena y pagina siguiente PROT_NONE; exigir strlen=1 era invalido. Positivos A,NUL y NUL final PASS por fast y fallback forzado; negativo directo UINT64_MAX PASS. No acredita aceptar cadenas sin terminador. Fixture corregido scripts/t2075/; dependencias y control historico scripts/t2065/ desde e88bac3b. Sin cambios runtime ni recompilacion del NRO.
+
+Estado vigente F1: THOR-2 completado19.995 +/-0.156; diagnostico de la entrada resuelto, pero entrega RETENIDA hasta cierre de objecion del banco Switch exacto y recibo completo de E1. El PASS dirigido T2075 no equivale a cierre del banco ni PASS global de procedencia. NRO f1bd614cd22b1f17075a2597d787d57e10f24311e09ed67b5f638eeba02aa264 conservado. Las indicaciones anteriores de diagnostico strlen pendiente quedan sustituidas por esta espera de cierre.
