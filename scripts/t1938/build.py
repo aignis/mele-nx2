@@ -40,15 +40,25 @@ for name,source in [('main','main.c'),('sw_libc_shims','sw_libc_shims.c'),('plat
     assert sha(x['local_path'])==x['sha256'];headers.append((x['git_path'],str(W/x['git_path'])))
  else:cmd=['aarch64-linux-gnu-gcc','-pthread','-O2','-g','-c',str(src),'-o',str(obj)]
  cmd+=['-MMD','-MF',str(dep)]
- rec,rc,out,err=rw.compile_with_receipt(object_path=str(obj),receipt_path=str(O/(name+'-receipt.json')),command=cmd,source_repo=str(R),source_commit=C,sources=[('scripts/t1938/'+source,str(src))],headers=headers,depfile=str(dep),depfile_repo_root=str(R))
- (O/(name+'-build.log')).write_text(out+err);assert rc==0,err
+ if '--reuse-receipts' in sys.argv:
+  rec=json.loads((O/(name+'-receipt.json')).read_text());assert rec['compile_returncode']==0
+  assert sha(O/obj.name)==rec['object']['sha256']
+  for x in rec['sources']+rec['headers']:
+   assert sha(x['local_path'])==x['sha256_after']==x['git_blob_sha256']
+   blob=subprocess.check_output(['git','-C',str(R),'show',C+':'+x['git_path']]);assert hashlib.sha256(blob).hexdigest()==x['git_blob_sha256']
+  obj=O/obj.name
+ else:
+  rec,rc,out,err=rw.compile_with_receipt(object_path=str(obj),receipt_path=str(O/(name+'-receipt.json')),command=cmd,source_repo=str(R),source_commit=C,sources=[('scripts/t1938/'+source,str(src))],headers=headers,depfile=str(dep),depfile_repo_root=str(R))
+  (O/(name+'-build.log')).write_text(out+err);assert rc==0,err
  for x in rec['sources']+rec['headers']:assert x['git_blob_sha256']==x['sha256_before']==x['sha256_after'],x
- dest=O/obj.name;shutil.copyfile(obj,dest)
+ dest=O/obj.name
+ if obj!=dest:shutil.copyfile(obj,dest)
  old=next(p for p in old_cmd if Path(p).name==obj.name);replacements[old]=str(dest)
  receipts.append(dict(path=str(dest),sha256=sha(dest),receipt=name+'-receipt.json'))
-cmd=[replacements.get(x,x) for x in old_cmd];cmd[0]='/home/icasula/e2-t238-toolchain/usr/bin/aarch64-linux-gnu-g++-13';cmd[1:1]=['-B/usr/lib/gcc-cross/aarch64-linux-gnu/13/','-B/usr/aarch64-linux-gnu/lib/','-B/usr/aarch64-linux-gnu/bin/','-L/home/icasula/e2-t238-toolchain/usr/lib/gcc-cross/aarch64-linux-gnu/13'];binary=O/'lift-host-thor133-t1938';cmd[cmd.index('-o')+1]=str(binary)
+cmd=[replacements.get(x,x) for x in old_cmd];cmd[0]='aarch64-linux-gnu-gcc';cmd[1:1]=['-B/usr/lib/gcc-cross/aarch64-linux-gnu/13/','-B/usr/aarch64-linux-gnu/lib/','-B/usr/aarch64-linux-gnu/bin/','-L/home/icasula/e2-t238-toolchain/usr/lib/gcc-cross/aarch64-linux-gnu/13'];binary=O/'lift-host-thor133-t1938';cmd[cmd.index('-o')+1]=str(binary)
 cmd=[('-Wl,-Map='+str(O/'link.map')) if x.startswith('-Wl,-Map=') else x for x in cmd]
-# Archive follows all consumers; C++ runtime follows archive, in libc's existing group.
+# GCC keeps explicit libc/libm before the corpus. G++ specs relocate these libraries
+# after corpus and exceed CALL26 range for libc IFUNC calls. Supply libstdc++ explicitly.
 i=cmd.index('-Wl,--start-group');cmd[i:i]=['-Wl,--whole-archive',str(lib),'-Wl,--no-whole-archive']
 cmd.insert(cmd.index('-lgcc'),'-lstdc++')
 # Four public provider definitions must come only from the T1936 archive.
