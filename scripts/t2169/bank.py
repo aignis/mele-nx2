@@ -78,7 +78,7 @@ c.FlushPeriodically();assert(Candidate115::preparation==nullptr&&T1285::preparat
 }
 c.scheduler.Pop();assert(!retired);c.scheduler.done=c.scheduler.tick;c.scheduler.Pop();assert(retired);
 {
- T1285::Preparation p;struct Pool{u64* out;};Pool pool{&sealed};
+ struct Pool{u64* out;};Pool pool{&sealed};T1285::Preparation p;
  p.Track(&pool,[](void* v,u64 tick){*static_cast<Pool*>(v)->out=tick;});
  p.Consumed(c.scheduler.tick);
 }assert(sealed==c.scheduler.tick);
@@ -86,7 +86,8 @@ c.scheduler.Pop();assert(!retired);c.scheduler.done=c.scheduler.tick;c.scheduler
 Candidate failed(1);failed.scheduler.fail=true;try{Entry(failed,0,0);assert(false);}catch(int){}
 assert(Candidate115::preparation==nullptr&&T1285::preparation==nullptr);assert(failed.scheduler.events.size()==1);
 using namespace Vulkan::SubmitDrawConfig;u32 v=77;
-for(auto s:{"","-1","+1"," 2","2x","4294967296","1\n2","1\0x"}){assert(!Parse(s,v)&&v==0);}
+for(auto s:{"","-1","+1"," 2","2x","4294967296","1\n2"}){assert(!Parse(s,v)&&v==0);}
+assert(!Parse(std::string_view{"1\0x",3},v)&&v==0);
 for(auto s:{"0","1","2","50","4294967295","50\n","2\r\n"})assert(Parse(s,v));
 std::filesystem::current_path(argv[1]);
 assert(Load("T2169ABSENT")==0);assert(Load("../BAD")==0);
