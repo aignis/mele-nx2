@@ -1,0 +1,179 @@
+{
+  "status": "PASS_SCANNER_CONTRACTS_AND_CONTROLLED_CPU_WORKLOAD",
+  "base_commit": "13cfdc03cbdf06317dc058e309d22104c0e6f8f0",
+  "source_commit": "4f28b98abf5c5fe2a713360f1c4e1e2f5e94d105",
+  "baseline_header_sha256": "366026fba75f05928fe0c0cc51d2d8579ce27cc076e240468c1c9f269be1affa",
+  "candidate_header_sha256": "419089a39b55ec13b213c9bfa9d14efe3685dcadaccccdc1090231cd7ccb652a",
+  "results": {
+    "baseline": {
+      "samples": [
+        {
+          "pages_visited": 307200,
+          "scan_ns": 7644880,
+          "invalidations": 600,
+          "wall_ns": 17341639
+        },
+        {
+          "pages_visited": 307200,
+          "scan_ns": 6168180,
+          "invalidations": 600,
+          "wall_ns": 12970929
+        },
+        {
+          "pages_visited": 307200,
+          "scan_ns": 4585090,
+          "invalidations": 600,
+          "wall_ns": 10932771
+        },
+        {
+          "pages_visited": 307200,
+          "scan_ns": 4353527,
+          "invalidations": 600,
+          "wall_ns": 9970921
+        },
+        {
+          "pages_visited": 307200,
+          "scan_ns": 3667347,
+          "invalidations": 600,
+          "wall_ns": 8664963
+        }
+      ],
+      "median_scan_ns": 4585090,
+      "median_wall_ns": 10932771
+    },
+    "candidate": {
+      "samples": [
+        {
+          "pages_visited": 2400,
+          "scan_ns": 236250,
+          "invalidations": 600,
+          "wall_ns": 1282447
+        },
+        {
+          "pages_visited": 2400,
+          "scan_ns": 211202,
+          "invalidations": 600,
+          "wall_ns": 1191802
+        },
+        {
+          "pages_visited": 2400,
+          "scan_ns": 211643,
+          "invalidations": 600,
+          "wall_ns": 1198094
+        },
+        {
+          "pages_visited": 2400,
+          "scan_ns": 216105,
+          "invalidations": 600,
+          "wall_ns": 1315492
+        },
+        {
+          "pages_visited": 2400,
+          "scan_ns": 241521,
+          "invalidations": 600,
+          "wall_ns": 1491484
+        }
+      ],
+      "median_scan_ns": 216105,
+      "median_wall_ns": 1282447
+    },
+    "sanitized": {
+      "samples": [
+        {
+          "pages_visited": 2400,
+          "scan_ns": 1929609,
+          "invalidations": 600,
+          "wall_ns": 46867878
+        }
+      ],
+      "median_scan_ns": 1929609,
+      "median_wall_ns": 46867878
+    }
+  },
+  "commands": [
+    [
+      "g++",
+      "-std=c++23",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-DT2093_SCANNER_ONLY",
+      "-DT8_DIRTY_SCANNER_TEST",
+      "-DXXH_INLINE_ALL",
+      "-I/tmp/me1-build/t2093/bank/stubs",
+      "-I/mnt/v/masseffect/me1-sw2/out/t2093-f2-dirty-ranges/final-bank-input/source/renderer/base133/layers/01",
+      "-I/mnt/v/masseffect/me1-sw2/out/t2093-f2-dirty-ranges/final-bank-input/source/renderer/base133/base",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/xxhash",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/align/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/range/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/optional/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/utility/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/tuple/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/iterator/include",
+      "-DT2093_HEADER=\"/tmp/me1-build/t2093/bank/baseline.h\"",
+      "-DT2093_REFERENCE",
+      "/mnt/v/masseffect/me1-sw2/out/t2093-f2-dirty-ranges/final-bank-input/source/renderer/switch_videocore/tests/dirty_scanner_regressions.cpp",
+      "-o",
+      "/tmp/me1-build/t2093/bank/baseline"
+    ],
+    [
+      "g++",
+      "-std=c++23",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-DT2093_SCANNER_ONLY",
+      "-DT8_DIRTY_SCANNER_TEST",
+      "-DXXH_INLINE_ALL",
+      "-I/tmp/me1-build/t2093/bank/stubs",
+      "-I/mnt/v/masseffect/me1-sw2/out/t2093-f2-dirty-ranges/final-bank-input/source/renderer/base133/layers/01",
+      "-I/mnt/v/masseffect/me1-sw2/out/t2093-f2-dirty-ranges/final-bank-input/source/renderer/base133/base",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/xxhash",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/align/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/range/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/optional/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/utility/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/tuple/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/iterator/include",
+      "-DT2093_HEADER=\"/mnt/v/masseffect/me1-sw2/out/t2093-f2-dirty-ranges/final-bank-input/source/renderer/base133/layers/01/t8_dirty_scanner.h\"",
+      "/mnt/v/masseffect/me1-sw2/out/t2093-f2-dirty-ranges/final-bank-input/source/renderer/switch_videocore/tests/dirty_scanner_regressions.cpp",
+      "-o",
+      "/tmp/me1-build/t2093/bank/candidate"
+    ],
+    [
+      "g++",
+      "-std=c++23",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-DT2093_SCANNER_ONLY",
+      "-DT8_DIRTY_SCANNER_TEST",
+      "-DXXH_INLINE_ALL",
+      "-I/tmp/me1-build/t2093/bank/stubs",
+      "-I/mnt/v/masseffect/me1-sw2/out/t2093-f2-dirty-ranges/final-bank-input/source/renderer/base133/layers/01",
+      "-I/mnt/v/masseffect/me1-sw2/out/t2093-f2-dirty-ranges/final-bank-input/source/renderer/base133/base",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/xxhash",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/align/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/range/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/optional/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/utility/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/tuple/include",
+      "-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost/libs/iterator/include",
+      "-DT2093_HEADER=\"/mnt/v/masseffect/me1-sw2/out/t2093-f2-dirty-ranges/final-bank-input/source/renderer/base133/layers/01/t8_dirty_scanner.h\"",
+      "-O1",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "/mnt/v/masseffect/me1-sw2/out/t2093-f2-dirty-ranges/final-bank-input/source/renderer/switch_videocore/tests/dirty_scanner_regressions.cpp",
+      "-o",
+      "/tmp/me1-build/t2093/bank/sanitized"
+    ]
+  ],
+  "scope": "Real effective header, real RangeSet/xxhash/profile; fixture memory and invalidation callbacks. Existing full Vulkan-device branch preserved, not executed.",
+  "limits": [
+    "Synthetic CPU workload; no GPU/visual equivalence or physical performance claim.",
+    "Five benchmark runs per variant; ASan/UBSan candidate once. No TSAN run."
+  ]
+}

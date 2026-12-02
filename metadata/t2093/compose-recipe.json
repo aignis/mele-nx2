@@ -1,0 +1,76 @@
+{
+  "task": "T2093",
+  "ready": true,
+  "branch": "entrega/t2093-f2-dirty-ranges",
+  "base_commit": "13cfdc03cbdf06317dc058e309d22104c0e6f8f0",
+  "source_commit": "1f83f901ca84a0859f87115ec2c51bc8b89d4d6b",
+  "delta": [
+    "renderer/base133/layers/01/t8_dirty_scanner.h"
+  ],
+  "verification": "out/t2093-f2-dirty-ranges/verification.json",
+  "objects": [
+    {
+      "member": "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2093-f2-dirty-ranges/src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+      "sha256": "454557eb70ce544de00a489b4285b8739ff4f631c6215e203987612d1ed42a9e",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2093-f2-dirty-ranges/src__video_core__renderer_vulkan__vk_rasterizer.cpp.o.receipt.json",
+      "receipt_sha256": "7c0fea62c89943b714a0aef8ebb370b0963b82df10d7ed9c322e4380b8db001f",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2093-f2-dirty-ranges/source/renderer/base133/layers/01/vk_rasterizer.cpp",
+      "source_sha256": "6e23a6e518f19d516ccfaa25b604db266d56422018d09f506e6602917e90b1f5",
+      "verified_elf": "ELF64 little-endian AArch64 ET_REL"
+    },
+    {
+      "member": "backend.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2093-f2-dirty-ranges/backend.cpp.o",
+      "sha256": "de6a1d5422afbade34d04efdbf2ec150f7cbfca51433d1671ca8b685fc2fb2ca",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2093-f2-dirty-ranges/backend.cpp.o.receipt.json",
+      "receipt_sha256": "a246cf52910ebdad27d6c05ced3c3625d24b3293a1522b15575e7e2413b7e995",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2093-f2-dirty-ranges/source/renderer/base133/layers/01/backend.cpp",
+      "source_sha256": "e6836435379c481f1ab93c038077c848452724d6f5a344449e2655f7498724fe",
+      "verified_elf": "ELF64 little-endian AArch64 ET_REL"
+    },
+    {
+      "member": "src__video_core__buffer_cache__buffer_cache.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2093-f2-dirty-ranges/src__video_core__buffer_cache__buffer_cache.cpp.o",
+      "sha256": "330bea0cb38c97bf72e7acaa17678e56e256a311d8166011c3311089c841857b",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2093-f2-dirty-ranges/src__video_core__buffer_cache__buffer_cache.cpp.o.receipt.json",
+      "receipt_sha256": "af045da43edc685d428e2df4e9101455eaeca7792993b4d9e559ff1cae44f6d3",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2093-f2-dirty-ranges/source/renderer/base133/layers/01/buffer_cache.cpp",
+      "source_sha256": "7d7ca6160055c84826c711ab6993e149cb7acf8cf153169c04ef957bcbbfdda7",
+      "verified_elf": "ELF64 little-endian AArch64 ET_REL"
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_shader_hle.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2093-f2-dirty-ranges/src__video_core__renderer_vulkan__vk_shader_hle.cpp.o",
+      "sha256": "3da328a08a9780ff3be5de6a487d17b60026a256839db1084158c2d0bdc57c2f",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2093-f2-dirty-ranges/src__video_core__renderer_vulkan__vk_shader_hle.cpp.o.receipt.json",
+      "receipt_sha256": "02e39c067e79867c3b5add0a5901de1e92f1aebd630e2c5c5a8b4dd106e3afc8",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2093-f2-dirty-ranges/source/renderer/base133/layers/01/vk_shader_hle.cpp",
+      "source_sha256": "d219eaafded9fb6ae4195494d98c7729da905e340a11406d0b5d5541a1e66719",
+      "verified_elf": "ELF64 little-endian AArch64 ET_REL"
+    },
+    {
+      "member": "src__video_core__texture_cache__texture_cache.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2093-f2-dirty-ranges/src__video_core__texture_cache__texture_cache.cpp.o",
+      "sha256": "03bf62773691e5b5182d723168896117c466531ce1edc9b0b1b6cb6d9756554b",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2093-f2-dirty-ranges/src__video_core__texture_cache__texture_cache.cpp.o.receipt.json",
+      "receipt_sha256": "a503da918c38e63e2b423d2a72d9ab4fa4b2f0f7c19de7b284231249b6d789e7",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2093-f2-dirty-ranges/source/renderer/base133/layers/01/texture_cache.cpp",
+      "source_sha256": "306e8095f202388cd121bfba48231fd0c19ccba926704baceb89889f2ced89fe",
+      "verified_elf": "ELF64 little-endian AArch64 ET_REL"
+    }
+  ],
+  "constraints": [
+    "Merge production header and test/scripts evidence; no NRO composed.",
+    "Replace exactly these five library members after verifying compiled source/header blob identities against integrated sources.",
+    "If overlapping F2 files changed since the pinned base, rebuild affected objects using the combined T2068 recipe; never discard earlier F2 changes.",
+    "Full renderer equivalence, visual validation and Switch/THOR-2 performance remain pending."
+  ],
+  "reproduce": [
+    "python scripts/t2093/prepare.py",
+    "python scripts/t2093/prepare_bank.py",
+    "wsl -d Ubuntu -- python3 /mnt/v/masseffect/me1-sw2/out/t2093-f2-dirty-ranges/final-bank-input/source/scripts/t2093/bank.py /mnt/v/masseffect/me1-sw2/out/t2093-f2-dirty-ranges/final-bank-input/source /mnt/v/masseffect/me1-sw2/out/t2093-f2-dirty-ranges/bank-final",
+    "wsl -d Ubuntu -- python3 /mnt/v/masseffect/me1-sw2/out/t2093-f2-dirty-ranges/source/scripts/t2093/build.py",
+    "python scripts/t2093/publish.py"
+  ]
+}
