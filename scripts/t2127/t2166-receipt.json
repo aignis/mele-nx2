@@ -1,0 +1,66 @@
+{
+  "task": "T2166",
+  "baseline": "140ae639",
+  "status": "PARKED_RUNTIME",
+  "module_definition": {
+    "path": "/tmp/me1-build/t2166/sirit/include/sirit/sirit.h",
+    "sha256": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2"
+  },
+  "module_definition_origin": {
+    "path": "/tmp/me1-build/t2144/source/renderer/base133/base/sirit/sirit.h",
+    "sha256": "885bb47329022a2b505cd4c50220aff11bffe38d3ffa63991e9f768ef10b06d2",
+    "git_blob": "6eb99d4a82c1101ecf93d2be2d345b138aa82a14"
+  },
+  "bank_source_commit": "62626b7c37ec423e075e86f2b459ab9d3f056104",
+  "sirit_commit": "282083a595dcca86814dedab2f2b0363ef38f1ec",
+  "binary": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t2166-coherent-sirit/replay",
+    "sha256": "4606b0d5179547ac899013dab2cdb4eb86848102d02f9b01e94fd346d1449e79"
+  },
+  "archive": {
+    "path": "/tmp/me1-build/t2166/libsirit.a",
+    "sha256": "fa78f1a3307c7ad4c22a580a295da36894add954f31622060c3db9a6e1a3d604"
+  },
+  "run": {
+    "command": [
+      "timeout",
+      "300",
+      "xvfb-run",
+      "-a",
+      "/mnt/v/masseffect/me1-sw2/out/t2166-coherent-sirit/replay",
+      "/mnt/v/masseffect/me1-sw2/out/jobdump/run-20261122-movie/flip_001.me1cap",
+      "0x55c20000"
+    ],
+    "rc": 134,
+    "seconds": 160.7255281329999
+  },
+  "phases": {
+    "init": "PASS",
+    "register": "PASS",
+    "submit": "PASS",
+    "present": "NOT_REACHED_OR_FAILED",
+    "readback": "NOT_REACHED_OR_FAILED",
+    "drain": "NOT_REACHED_OR_FAILED"
+  },
+  "environment": {
+    "XDG_DATA_HOME": "/tmp/me1-build/t2160/xdg",
+    "SDL_VIDEODRIVER": "x11",
+    "SDL_AUDIODRIVER": "dummy",
+    "SDL_AUDIO_DRIVER": "dummy",
+    "LP_NUM_THREADS": "1"
+  },
+  "log": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t2166-coherent-sirit/replay.log",
+    "sha256": "d2d75ff5a0519c38a24cd04c1402eeb2fd31f69515e1216076523dc4e2784028"
+  },
+  "attribution": "Frozen T2160 bank; only Sirit and 19 Module consumers rebuilt; no production edits.",
+  "commands_count": 38,
+  "module_physical_definitions": 1,
+  "compile_seconds": 109.3428990390239,
+  "inherited_input_count": 520,
+  "full_receipt": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t2166-coherent-sirit/result.json",
+    "sha256": "382db3646b974bc967ab0ee5f030464ecc74028bca7b7ea1c9c343ed271b0dac"
+  },
+  "limitation": "Sirit abort passed; next failure vk::CommandBuffer::copyImageToBuffer assertion d.getVkHeaderVersion() == VK_HEADER_VERSION; present/readback/final drain incomplete; no fix or rerun"
+}
