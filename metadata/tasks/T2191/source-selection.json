@@ -1,0 +1,22 @@
+{
+  "task": "T2191",
+  "source_commit": "bb2f53099c61e7840c99c045dda4fdcd94458ef4",
+  "integration_start": "aa9681111e488fac531d6ef2e3a4ff1f4234464d",
+  "physical_F1_source": "fea1d05837fb69e1f1e253ba177c9105d9c35e0b",
+  "allowed_production_delta": [
+    "renderer/base133/base/video_core/amdgpu/liverpool.h",
+    "renderer/base133/base/video_core/renderer_vulkan/renderer_object_diagnostics.h",
+    "renderer/base133/base/video_core/renderer_vulkan/vk_pipeline_cache.cpp",
+    "renderer/base133/base/video_core/renderer_vulkan/vk_scheduler.h",
+    "renderer/base133/layers/01/backend.cpp",
+    "renderer/base133/layers/01/lift_videocore_abi.h",
+    "renderer/base133/layers/01/t2004_owned_submit.h",
+    "renderer/base133/layers/01/vk_rasterizer.cpp",
+    "renderer/base133/layers/09/liverpool.cpp",
+    "renderer/base133/layers/10/vk_scheduler.cpp",
+    "runtime/switch/source/lift_videocore_abi.h",
+    "runtime/switch/source/lift_videocore_bridge.c",
+    "runtime/switch/source/lift_videocore_bridge.h"
+  ],
+  "excluded": "All 2.3 and subsequent renderer/runtime changes; F1 unaffected"
+}
