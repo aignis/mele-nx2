@@ -17,7 +17,7 @@ def elf(path):
   sym=sections['.symtab'];names=content(headers[sym[6]]);raw=content(sym);symbols={}
   for i in range(0,len(raw),sym[9]):
    name,info,other,index,value,size=struct.unpack_from('<IBBHQQ',raw,i)
-   symbols[names[name:].split(b'\0')[0].decode()]=dict(value=value,size=size,section=index)
+   symbols[names[name:names.find(b'\0',name)].decode()]=dict(value=value,size=size,section=index)
   return sections,symbols,headers
 
 binary=T/'lift-host-thor-light-gnm'
