@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "rejected": [
+    "cset w8, cs",
+    "mrs x8, nzcv",
+    "adc x8, x8, x9",
+    "sbc x8, x8, x9",
+    "cfinv",
+    "ccmp x8, x9, #0, eq",
+    "ldr x8, [x9]",
+    "str x8, [x9]",
+    "inside:",
+    "bl helper",
+    "b outside",
+    "cbz x8, outside",
+    "mov w4, w1",
+    "mov w5, w1",
+    "strb w4, [x6, #0x9c]",
+    ".word 0",
+    "unknown x0",
+    "killer=setf8 w3",
+    "killer=setf16 w3",
+    "killer=rmif x3, #0, #8",
+    "killer=nop"
+  ],
+  "accepted_sites": 1,
+  "other_inventory_sites_enabled": 0,
+  "policy": "Exact eight-instruction whitelist; no generalized liveness"
+}

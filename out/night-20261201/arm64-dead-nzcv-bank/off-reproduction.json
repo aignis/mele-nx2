@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "start": "2026-12-02T03:56:20.171526+00:00",
+  "end": "2026-12-02T03:56:21.158447+00:00",
+  "command": [
+    "/usr/bin/clang-19",
+    "--target=aarch64-none-elf",
+    "-march=armv8.5-a+rcpc",
+    "-c",
+    "/home/icasula/e2-t1214-profiler/out/t1214/corpus/code_125.s",
+    "-o",
+    "/tmp/me1-build/t1860/code_125-off.o"
+  ],
+  "source_sha256": "360cc6550eeda511f6a970db7490dee37459c231f8c483d232a7b46000d412b3",
+  "toolchain_sha256": "f6d5286a52de10b1e3e8841457c9903a1ea28f222ac0f58cd616697d0dcd9db3",
+  "original_sha256": "23c3e095125f50c7a95b43736bd5263292c8c8b3f5428e821bf78be246d1afd7",
+  "off_sha256": "23c3e095125f50c7a95b43736bd5263292c8c8b3f5428e821bf78be246d1afd7",
+  "whole_file_equal": true,
+  "allocated_sections": [
+    ".text"
+  ],
+  "symbols_equal": true,
+  "relocations_equal": [
+    ".rela.text"
+  ],
+  "nonallocated_differences": [],
+  "free_bytes": {
+    "/mnt/c": 285953581056,
+    "/mnt/v": 328029700096,
+    "/tmp": 805083897856
+  }
+}

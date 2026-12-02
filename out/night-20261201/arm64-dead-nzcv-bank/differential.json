@@ -1,0 +1,33 @@
+{
+  "status": "PASS_QEMU_BOUNDED",
+  "command": [
+    "qemu-aarch64-static",
+    "-cpu",
+    "max",
+    "/tmp/me1-build/t1860/bank"
+  ],
+  "build_command": [
+    "aarch64-linux-gnu-gcc",
+    "-static",
+    "-O2",
+    "-march=armv8.5-a",
+    "-Wall",
+    "-Wextra",
+    "/mnt/v/masseffect/me1-sw2/out/night-20261201/arm64-dead-nzcv-bank/state.c",
+    "/mnt/v/masseffect/me1-sw2/out/night-20261201/arm64-dead-nzcv-bank/state.S",
+    "-o",
+    "/tmp/me1-build/t1860/bank"
+  ],
+  "output": "PASS cases_per_mode=65664 core=0 full=0 consumer_negative=32878 partial_negative=32734 all31GPR_SP_NZCV_PFAF_canaries\n",
+  "seeds": 16,
+  "cases_per_mode": 65664,
+  "modes": [
+    "arbitrary entry RMIF to ANDS",
+    "full BLSI to ANDS",
+    "negative CSET consumer",
+    "negative partial RMIF killer"
+  ],
+  "registers": "all x0..x30 plus SP and NZCV; PF/AF x4/x5 and context-memory canaries",
+  "rng": "xorshift64 seed0x1860deadc0defeed",
+  "bank_sha256": "71a875d818c1ba9446931bb8300c21b28f3f3c7380015d5f5bb520c1808efd3b"
+}
