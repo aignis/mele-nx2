@@ -1,0 +1,89 @@
+{
+  "task": "T2095",
+  "ready": true,
+  "partial": true,
+  "source_commit": "05487e8ee1cbea107c09b9589d8f937f88466fdc",
+  "base_commit": "76d7206e063db2ff92281e498fdbdd98695cc086",
+  "recipe": "out/t2095-fetch-parser/recipe.json",
+  "verification": "out/t2095-fetch-parser/verification.json",
+  "objects": [
+    {
+      "member": "backend.cpp.o",
+      "path": "out/t2095-fetch-parser/backend.cpp.o",
+      "sha256": "de6a1d5422afbade34d04efdbf2ec150f7cbfca51433d1671ca8b685fc2fb2ca"
+    },
+    {
+      "member": "src__shader_recompiler__backend__spirv__spirv_emit_context.cpp.o",
+      "path": "out/t2095-fetch-parser/src__shader_recompiler__backend__spirv__spirv_emit_context.cpp.o",
+      "sha256": "2dca50b19b7171d9f04aa1b72b8fdbbc342ac300cbbca2a042d40b271dd5b5b4"
+    },
+    {
+      "member": "src__shader_recompiler__frontend__translate__translate.cpp.o",
+      "path": "out/t2095-fetch-parser/src__shader_recompiler__frontend__translate__translate.cpp.o",
+      "sha256": "6cd1af084c486f193abf2183b7f2dd1b15932dd4b8993637fcce19ba92d3feea"
+    },
+    {
+      "member": "src__shader_recompiler__frontend__fetch_shader.cpp.o",
+      "path": "out/t2095-fetch-parser/src__shader_recompiler__frontend__fetch_shader.cpp.o",
+      "sha256": "5eab9a0a03c65b359ff242169f60a8e9ce449348234f4c1bb89e6c56d4972345"
+    },
+    {
+      "member": "src__video_core__buffer_cache__buffer_cache.cpp.o",
+      "path": "out/t2095-fetch-parser/src__video_core__buffer_cache__buffer_cache.cpp.o",
+      "sha256": "330bea0cb38c97bf72e7acaa17678e56e256a311d8166011c3311089c841857b"
+    },
+    {
+      "member": "src__video_core__amdgpu__liverpool.cpp.o",
+      "path": "out/t2095-fetch-parser/src__video_core__amdgpu__liverpool.cpp.o",
+      "sha256": "356516adfdb9f3656ed0039db2bf4b3c0875a61b817d4805743393ed1c9c2c9f"
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_graphics_pipeline.cpp.o",
+      "path": "out/t2095-fetch-parser/src__video_core__renderer_vulkan__vk_graphics_pipeline.cpp.o",
+      "sha256": "9e47d1f6d6577d138acb64f9f7ec635a5dca607061bda722f0ceda1983cd7dd6"
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+      "path": "out/t2095-fetch-parser/src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+      "sha256": "454557eb70ce544de00a489b4285b8739ff4f631c6215e203987612d1ed42a9e"
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_pipeline_serialization.cpp.o",
+      "path": "out/t2095-fetch-parser/src__video_core__renderer_vulkan__vk_pipeline_serialization.cpp.o",
+      "sha256": "b69630c1c25b0bc8cf6cdb7862f4c72f427ef1132298310cdc0244c19f1d36f1"
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_shader_hle.cpp.o",
+      "path": "out/t2095-fetch-parser/src__video_core__renderer_vulkan__vk_shader_hle.cpp.o",
+      "sha256": "3da328a08a9780ff3be5de6a487d17b60026a256839db1084158c2d0bdc57c2f"
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_pipeline_common.cpp.o",
+      "path": "out/t2095-fetch-parser/src__video_core__renderer_vulkan__vk_pipeline_common.cpp.o",
+      "sha256": "382e13b3a432d1373042dba7839763b916d85b5351f405a777a5b1a4ceb25a07"
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_pipeline_cache.cpp.o",
+      "path": "out/t2095-fetch-parser/src__video_core__renderer_vulkan__vk_pipeline_cache.cpp.o",
+      "sha256": "7a035cb255b8062a23c2e1045d05fa444a939caed0f10238576f9818a2d0e84a"
+    },
+    {
+      "member": "src__video_core__cache_storage.cpp.o",
+      "path": "out/t2095-fetch-parser/src__video_core__cache_storage.cpp.o",
+      "sha256": "500137b55b0dcf0e6326494e466b569281622d1112d918e5fc925413b1515107"
+    }
+  ],
+  "reproduction": [
+    "python scripts/t2095/prepare.py 05487e8ee1cbea107c09b9589d8f937f88466fdc",
+    "wsl -d Ubuntu -- python3 /mnt/v/masseffect/me1-sw2/out/t2095-fetch-parser/build-driver-final.py"
+  ],
+  "integration": "Rebuild overlapping objects after integration if any compiled dependency changes; no NRO for this task.",
+  "notes": [
+    "Preserves optional API, vector attribute layout and semantic order for existing consumers.",
+    "inst_offset remains u8, including upstream truncation of 12-bit offsets, explicitly covered by differential bank.",
+    "No SharpFetch, Runtime, BackingPages, zlib, inlining or #5219."
+  ],
+  "build_driver_sha256": "e9b9027c5545d7b2ffb350601c78985facbb7d227f9e43f56e173ca312e987a1",
+  "build_driver_source": "scripts/t2095/build.py",
+  "cleanup": "out/t2095-fetch-parser/cleanup.json"
+}
