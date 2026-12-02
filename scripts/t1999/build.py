@@ -19,7 +19,7 @@ for u in units:
  extra=[]
  if u['unit']=='dispatch_gen.o':
   src=tmp/'dispatch_gen_patched.c'
-  spec={'name':'sealed-table-T1999','script':{'git_path':'scripts/patch_dispatch_counter.py','local_path':str(snapshot/'scripts/patch_dispatch_counter.py')},'inputs':[{'local_path':frozen+'/out/lift-gen/dispatch_gen.c'}], 'outputs':[str(src)], 'command':[sys.executable,str(snapshot/'scripts/t1999/transform.py'),str(snapshot/'scripts/patch_dispatch_counter.py'),frozen+'/out/lift-gen/dispatch_gen.c',str(src)]}
+  spec={'name':'sealed-table-T1999','script':{'git_path':'scripts/patch_dispatch_counter.py','local_path':str(snapshot/'scripts/patch_dispatch_counter.py')},'inputs':[{'local_path':frozen+'/out/lift-gen/dispatch_gen.c'},{'git_path':'scripts/t1999/transform.py','local_path':str(snapshot/'scripts/t1999/transform.py')}], 'outputs':[str(src)], 'command':[sys.executable,str(snapshot/'scripts/t1999/transform.py'),str(snapshot/'scripts/patch_dispatch_counter.py'),frozen+'/out/lift-gen/dispatch_gen.c',str(src)]}
   sp=tmp/'transform.json';sp.write_text(json.dumps(spec));extra=['--generated-source',str(src),'--transform-spec',str(sp)]
  else:
   src=Path(cmd[cmd.index('-c')+1].replace(frozen,str(snapshot)))

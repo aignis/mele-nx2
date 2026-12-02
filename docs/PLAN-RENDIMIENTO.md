@@ -72,7 +72,7 @@ Ningún criterio técnico de las fases está todavía acreditado. Preparar cambi
 | 1.1 — Cuota I02 | Pendiente | — | Pendiente. |
 | 1.2 — Corpus sin profiler | En preparación, E3 (T1967) | — | Pendiente: cero llamadas bl pf_bridge en el ELF. |
 | 1.3 — Resolución HLE y locks | Implementada; contratos comprobados T1987; arranque de fase pendiente | a54fdeec | out/t1987-hle-routing/receipt.json y compose-recipe.json; scripts/t1987/verify.py: cinco objetos y 58 entradas fuente/cabecera Git verificadas. QEMU base/candidato: 27.200 contratos por variante, ocho hilos, digests iguales; strlen pasa de 3 locks/1 broadcast a 0/0; consulta equeue 1 lock propio/0 broadcasts. Aliases, colisiones, callbacks, espera/borrado, fallback heap debil y mutante comprobados; savedata real ASan/UBSan write/read/errors. Riesgo: TLS +98.304 bytes por hilo nativo; sustituir los cinco objetos juntos; sin NRO ni arranque fisico. |
-| 1.4 — Terminal y contadores | Pendiente de E1 tras Thor | — | Pendiente. |
+| 1.4 — Terminal y contadores | T1999, rama e1/t1999-terminal-counters; delta para E2 | QEMU: digests base/OFF/ON iguales, limite HLE global, 32000 fast/variante, TLS lifecycle y 4194304 lookup hits; cinco objetos Switch | Banco dirigido PASS; integracion exclusiva E2 y arranque fisico de fase pendientes. Diagnostico por llamada: LIFT_CALL_DIAGNOSTICS; contadores TLS de hilo nativo, no de fibra. |
 | 1.5 — Fast path y libc | Pendiente | — | Pendiente. |
 | 2.1 — Diagnóstico por objeto | Después de 1.2, E3 | — | Pendiente. |
 | 2.2 — Envíos y copias | Pendiente | — | Pendiente. |

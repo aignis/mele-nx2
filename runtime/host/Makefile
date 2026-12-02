@@ -146,8 +146,7 @@ $(BUILD)/sw_trampoline.S: $(BARE)/trampoline.S $(BARE)/guest_context_asm.h $(ROO
 $(BUILD)/sw_trampoline.o: $(BUILD)/sw_trampoline.S
 	$(CC) $(CFLAGS) -c $< -o $@
 $(BUILD)/sw_threads_asm.S: $(BARE)/threads.S | $(BUILD)
-	@sed -e '1s/^﻿//' -e 's/
-$$//' $< > $@
+	@sed -e '1s/^﻿//' -e 's/$$//' $< > $@
 $(BUILD)/sw_threads_asm.o: $(BUILD)/sw_threads_asm.S
 	$(CC) $(CFLAGS) -c $< -o $@
 # gnm driver: guest pointer + semihosting `sh` replaced by the platform's (see lift_hle_platform.c)
