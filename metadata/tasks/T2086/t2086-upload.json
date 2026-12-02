@@ -1,0 +1,14 @@
+{
+  "host": "192.168.1.36",
+  "port": 5000,
+  "source": "V:\\masseffect\\me1-sw2\\out\\t2033-f1\\F1-runtime-ME1.nro",
+  "remote": "/switch/F1-runtime-ME1.nro",
+  "t_start": "2026-12-02T15:35:55.998728+00:00",
+  "t_end": "2026-12-02T15:36:46.746590+00:00",
+  "elapsed_s": 50.74763959995471,
+  "bytes": 182743096,
+  "remote_size": 182743096,
+  "mbps": 3.4341971080743083,
+  "sha256": "f1bd614cd22b1f17075a2597d787d57e10f24311e09ed67b5f638eeba02aa264",
+  "verification": true
+}

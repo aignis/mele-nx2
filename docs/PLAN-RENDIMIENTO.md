@@ -66,6 +66,8 @@ VALIDACIÓN POR EL AUDITOR
 
 ## Estado
 
+Estado vigente T2092: F1 subido, prueba fisica pendiente; evidencia FTP/SIZE e inventario SD en metadata/tasks/T2086/. #5112 bloqueado por prerrequisitos, ready=false en metadata/t2082/verification.json; solo diagnostico, sin produccion ni objetos nuevos. No completa2.3.
+
 Estado vigente T2085: F1 cumple1.1-1.5, QEMU/check_nro, ISA, THOR-2 y banco exacto. Investigador T2080 cierra T2037; el dictamen definitivo del Auditor autoriza FTP; la retencion T2079 queda retirada. Evidencia final T2078/0d346434 integrada sin repetir pruebas. ISA PASS es solo ISA, no PASS global de procedencia; corpus heredado conserva sus huecos. Thor mide CPU, no rendimiento fisico Switch; strlen exige NUL accesible; direccion causal de espera UNKNOWN. Las retenciones en adendas anteriores son historicas.
 
 F0 y F1a tienen las puertas tecnicas indicadas; preparacion posterior no autoriza entrega fuera de orden.
@@ -342,7 +344,7 @@ F1 THOR-2:19.995 +/-0.156 SubmitFlip/s; CV0.781%; delta F0 +23.623%, F1a +13.185
 
 | Alcance | Estado | Evidencia |
 |---|---|---|
-| F1 | 1.1-1.5 y puertas cumplidas; dictamen definitivo del Auditor autoriza FTP | metadata/tasks/T2078/receipt.json; T2080 cierra T2037 |
+| F1 | subido, prueba fisica pendiente | metadata/tasks/T2086/t2086-upload.json; SIZE remoto182743096; SHA256 f1bd614c |
 | F2:2.1/2.2/#5240 | Parcial, biblioteca acumulada preparada; sin NRO | metadata/t2068/package.json |
 | F2:2.3 conjunto | Pendiente; #5240 no completa los seis cambios | Restan #5112/#5219/#5277/#5796/#5572 |
 
@@ -358,3 +360,8 @@ Estado vigente F1: THOR-2 completado19.995 +/-0.156; diagnostico de la entrada r
 ## T2085: cierre documental F1
 
 Recibo final T2078 y tres scripts reproducibles incorporados desde0d346434. Se retira la retencion T2079 por cierre T2080 de la objecion T2037. NRO f1bd614c y paquete F1 intactos; ninguna prueba o enlace repetidos. F1a: T2000 y evidencias ISA T1995/T1997 integradas mediante T2016. F1: integraciones T2019/T2025/T2027/T2031/T2033/T2048/T2055/T2067/T2076/T2077/T2079 y recibo T2078 disponibles en integration/me1 para cierre administrativo de su contenido integrado; no se convierte T2055/1.6 en implementacion completada.
+
+
+## T2092: entrega FTP y diagnostico F2
+
+Incorporados metadata/tasks/T2086/t2086-upload.json y t2086-sd-inventory.json desde92b6307d; scripts/t2082/assess.py y metadata/t2082/verification.json desdea355e97c. Transferencia F1 verificada por SIZE182743096, SHA256 local f1bd614cd22b1f17075a2597d787d57e10f24311e09ed67b5f638eeba02aa264; prueba fisica pendiente. #5112 no directamente aplicable: faltan SharpFetch/ConstructSharpFetch, Runtime/BarrierTracker y backing pages AddressSpace; ready=false. Sin produccion, compilacion, enlace ni banco repetido.
