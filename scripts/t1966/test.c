@@ -51,11 +51,12 @@ int main(void){
  t1957_neutral=100;for(int k=0;k<200;k++)t1966_check_stability();
  memcpy(guest+0x1002c,"MapNOR01",9);for(int k=0;k<200;k++)t1966_check_stability();
  memcpy(guest+0x1002c,"BIOA_PRO00",11);t1966_check_stability();
- pid_t stable_child=fork();assert(stable_child>=0);if(!stable_child){
-  memcpy(guest+0x1002c,"MapNOR01",9);t1966_check_stability();simulated_time+=29;t1966_check_stability();
-  simulated_time+=1;t1966_check_stability();_exit(98);
+ for(int duration=29;duration<=30;duration++){
+  pid_t stable_child=fork();assert(stable_child>=0);if(!stable_child){
+   memcpy(guest+0x1002c,"MapNOR01",9);t1966_check_stability();simulated_time+=duration;t1966_check_stability();_exit(98);
+  }
+  int stable_status;assert(waitpid(stable_child,&stable_status,0)==stable_child);assert(WIFEXITED(stable_status)&&WEXITSTATUS(stable_status)==(duration==29?98:0));
  }
- int stable_status;assert(waitpid(stable_child,&stable_status,0)==stable_child);assert(WIFEXITED(stable_status)&&WEXITSTATUS(stable_status)==0);
  /* Direct handler comparisons verify every integer register, SP and NZCV. */
  uint32_t ops[]={0xaa0f03f0,0xd28d3510,0x52800096};
  for(unsigned k=0;k<3;k++)for(unsigned flags=0;flags<16;flags++){
