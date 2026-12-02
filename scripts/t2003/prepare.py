@@ -11,6 +11,6 @@ assert len(units)==3
 for u in units:
  u['command']=[a.replace('/tmp/me1-build/t1958/final-src/renderer/base133','/mnt/v/masseffect/me1-sw2/out/t2003-f2-diagnostics/source/renderer/base133').replace('/tmp/me1-build/t1958/final-renderer','/tmp/me1-build/t2003/objects') for a in u['command']]
  u['cwd']='/tmp/me1-build/t2003'
-recipe=dict(task='T2003',base_commit=subprocess.check_output(['git','merge-base','HEAD','integration/me1'],text=True).strip(),source_commit=commit,source_repo='/mnt/c/'+str(R)[3:].replace('\\','/'),units=units,reused_research='T1979',preserved_lab_commit='1a16e5151db99aa20577f505c5f8d65939597aef',limits=['Targeted objects only; no NRO, link, FTP or physical validation.','External compiler dependencies inherited from F0, hashed before/after; not a hermetic rebuild.'])
+recipe=dict(task='T2003',base_commit=subprocess.check_output(['git','merge-base','HEAD','integration/me1'],text=True).strip(),source_commit=commit,source_repo='/mnt/v/masseffect/me1-sw2',units=units,reused_research='T1979',preserved_lab_commit='1a16e5151db99aa20577f505c5f8d65939597aef',limits=['Targeted objects only; no NRO, link, FTP or physical validation.','External compiler dependencies inherited from F0, hashed before/after; not a hermetic rebuild.'])
 (O/'recipe.json').write_text(json.dumps(recipe,indent=2))
 print(commit)

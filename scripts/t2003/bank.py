@@ -1,7 +1,7 @@
 """Exercise the actual Switch scheduler retirement bodies against a fake driver."""
 import pathlib, re, subprocess, json, sys
 R=pathlib.Path(sys.argv[1]); O=pathlib.Path(sys.argv[2]);O.mkdir(parents=True,exist_ok=True)
-s=(R/'renderer/base133/layers/10/vk_scheduler.cpp').read_text().split('#else')[0] if False else (R/'renderer/base133/layers/10/vk_scheduler.cpp').read_text()
+s=(R/'renderer/base133/layers/10/vk_scheduler.cpp').read_text()
 a=s.index('void Scheduler::PopPendingOperations()');b=s.index('void Scheduler::AllocateWorkerCommandBuffers()',a);bodies=s[a:b]
 assert 'Refresh' not in bodies.split('void Scheduler::PopPendingOperationsCached()')[1]
 r=(R/'renderer/base133/layers/01/vk_rasterizer.cpp').read_text()
