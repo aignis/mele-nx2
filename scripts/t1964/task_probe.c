@@ -22,7 +22,7 @@ static unsigned gate,ready;
 static __thread uint64_t active;
 static void lock(void){while(__atomic_exchange_n(&gate,1,__ATOMIC_ACQUIRE)){} }
 static void unlock(void){__atomic_store_n(&gate,0,__ATOMIC_RELEASE);}
-static int rd(uint64_t a,void*p,size_t n){if(a>0x80000000ull-n)return 0;struct iovec x={p,n},y={guest+a,n};return process_vm_readv(getpid(),&x,1,&y,1,0)==(ssize_t)n;}
+static int rd(uint64_t a,void*p,size_t n){if(a>0x80000000ull-n)return 0;struct iovec x={p,n},y={guest+a,n};ssize_t got=process_vm_readv(getpid(),&x,1,&y,1,0);if(got<0&&errno==ENOSYS){int fd=open("/proc/self/mem",O_RDONLY);if(fd>=0){got=pread(fd,p,n,(off_t)(uintptr_t)(guest+a));close(fd);}}return got==(ssize_t)n;}
 static uint64_t q(uint64_t a){uint64_t v=0;if(!rd(a,&v,8))read_fail++;return v;}
 static int32_t i32(uint64_t a){int32_t v=0;if(!rd(a,&v,4))read_fail++;return v;}
 static struct task*find(uint64_t a,int create){unsigned i=(unsigned)((a>>4)*2654435761u)&(TN-1);for(unsigned n=0;n<TN;n++,i=(i+1)&(TN-1)){if(tasks[i].object==a)return &tasks[i];if(!tasks[i].object){if(create){tasks[i].object=a;return &tasks[i];}return 0;}}overflow++;return 0;}

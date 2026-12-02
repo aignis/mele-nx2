@@ -20,6 +20,7 @@ assert not (O/'game-attempt.launched').exists(), 'one game attempt only'
 m=json.loads((O/'manifest.json').read_text());inv=json.loads((O/'save-inventory.json').read_text());test=json.loads((R/'out/t1943-thor-console-load/enum-test.json').read_text());assert test['status']=='PASS_ENUM_GATE_QEMU'
 q=json.loads((O/'test.json').read_text());assert q['status']=='PASS_QEMU' and q['binary_sha256']==m['binary']['sha256']
 hq=json.loads((O/'heap-test.json').read_text());assert hq['status']=='PASS_QEMU' and hq['binary_sha256']==m['binary']['sha256']
+tq=json.loads((O/'task-test.json').read_text());assert tq['status']=='PASS_QEMU_TASK_LIFECYCLE' and tq['binary_sha256']==m['binary']['sha256']
 assert inv['originals_verified'] and {x['kind'] for x in inv['slots']}=={'manual','autosave'}
 def verify_local():
  for x in inv['files']:
