@@ -15,7 +15,7 @@ int main(void){
  guest=calloc(1,1<<20);assert(guest);lift_heap_init(&h,guest,4096,65536);
  uint64_t a[8]={0},r;a[5]=0x25419;a[7]=64;uint64_t retpc=0x164a28b;memcpy(guest+64,&retpc,8);assert(lift_heap_dispatch("malloc",a,&r)&&!r);
  assert(!lift_heap_malloc(&h,65537));
- uint64_t p=lift_heap_malloc(&h,20000),q=lift_heap_malloc(&h,20000),s=lift_heap_malloc(&h,20000);assert(p&&q&&s);assert(lift_heap_free(&h,q));assert(!lift_heap_malloc(&h,22000)); /* total fits, no contiguous hole */
+ uint64_t p=lift_heap_malloc(&h,20000),q=lift_heap_malloc(&h,20000),s=lift_heap_malloc(&h,20000);assert(p&&q&&s);assert(lift_heap_free(&h,q));assert(!lift_heap_malloc(&h,21000)); /* total fits, no contiguous hole */
  assert(!lift_heap_malloc(&h,50000)); /* total does not fit */
  assert(!lift_heap_check(&h));
  lift_heap_init(&h,guest,4096,1<<20);uint64_t fit=lift_heap_malloc(&h,1500);assert(lift_heap_malloc(&h,16));uint64_t small[65];
