@@ -1,0 +1,197 @@
+/* Cooperative guest threads (fibers) for the lifted corpus: NRO + host bench.
+ * Replaces runtime/bare/threads.c (not edited). Same model: every guest thread owns a host
+ * stack and a guest stack, and blocking HLE calls hand the CPU to the next runnable one.
+ * Differences from bare: (1) no timer-IRQ preemption, (2) me1_thread_create publishes a
+ * complete context and the host shim calls me1_switch_to only after pthread_create returns,
+ * (3) deterministic
+ * round-robin, so host logs are reproducible, (4) every first start / finish is logged
+ * (LIFT_THREAD ...). ctx_switch / call_guest_thread come from bare/threads.S (assembled
+ * from a sed copy). Guest memory is `guest` (arena pointer). */
+#include <stdint.h>
+#include <stdio.h>
+#include <string.h>
+#include "lift_guest_arena.h"
+
+#define THREAD_MAX 48
+#define HOST_STACK_SIZE (256u * 1024u)
+#define GUEST_STACK_SIZE 0x100000u
+#define GUEST_STACK_BASE 0x06000000u
+#define TLS_BLOCK 0x200u
+enum { TH_FREE, TH_RUNNABLE, TH_RUNNING, TH_DONE };
+
+typedef struct { uint64_t gpr[12], sp, nzcv, vec[64]; } ThreadCtx;
+typedef struct {
+    ThreadCtx ctx;
+    uint64_t guest_fn, guest_arg, guest_sp, tls_off, result;
+    unsigned run_count;
+    int state, detached;
+    char host_stack[HOST_STACK_SIZE] __attribute__((aligned(16)));
+} Thread;
+
+void me1_yield(void);
+extern void ctx_switch(ThreadCtx *from, ThreadCtx *to);
+extern uint64_t call_guest_thread(uint64_t fn, uint64_t base, uint64_t sp, uint64_t fs, uint64_t arg);
+extern void *recomp_lookup_guest(uint64_t rip);
+
+static Thread g_threads[THREAD_MAX];
+static ThreadCtx g_main_ctx;
+static uint64_t g_tls_base;
+static int g_started, g_current_idx = -1, g_main_state = TH_RUNNING;
+unsigned lift_thread_switches;
+static unsigned g_thread_events;
+static uint64_t g_last_time_value;
+static unsigned g_time_calls, g_time_same, g_time_yields;
+
+static void thread_event(const char *kind, int slot, int aux) {
+    if (g_thread_events < 4096u)
+        printf("HOST_THREAD_EVENT n=%u kind=%s slot=%d aux=%d\n", ++g_thread_events, kind, slot, aux);
+}
+
+void me1_threads_init(uint64_t tls_base) {
+    g_tls_base = tls_base; g_started = 1; g_current_idx = -1; g_main_state = TH_RUNNING; g_thread_events = 0;
+    for (int i = 0; i < THREAD_MAX; i++) g_threads[i].state = TH_FREE;
+}
+static ThreadCtx *slot_ctx(int idx) { return idx < 0 ? &g_main_ctx : &g_threads[idx].ctx; }
+
+static void thread_start(void) {
+    Thread *t = &g_threads[g_current_idx];
+    t->run_count++;
+    printf("LIFT_THREAD start slot=%d run=%u fn=0x%llx arg=0x%llx\n", g_current_idx, t->run_count,
+           (unsigned long long)t->guest_fn, (unsigned long long)t->guest_arg);
+    t->state = TH_RUNNING;
+    uint64_t host_fn = (uint64_t)(uintptr_t)recomp_lookup_guest(t->guest_fn);
+    if (host_fn) t->result = call_guest_thread(host_fn, (uint64_t)(uintptr_t)guest, t->guest_sp, t->tls_off, t->guest_arg);
+    else printf("LIFT_THREAD no_lifted_code fn=0x%llx\n", (unsigned long long)t->guest_fn);
+    t->state = t->detached ? TH_FREE : TH_DONE;
+    printf("LIFT_THREAD done slot=%d result=0x%llx\n", g_current_idx, (unsigned long long)t->result);
+    for (;;) me1_yield();
+}
+
+void me1_yield(void) {
+    if (!g_started) return;
+    int cur = g_current_idx, next = -2;
+    for (int k = 1; k <= THREAD_MAX + 1; k++) {
+        int c = ((cur + 1 + k) % (THREAD_MAX + 1)) - 1;
+        if (c == cur) continue;
+        if (c == -1 ? g_main_state == TH_RUNNABLE : g_threads[c].state == TH_RUNNABLE) { next = c; break; }
+    }
+    if (next == -2) { thread_event("yield_no_runnable", cur, -1); return; }
+    if (cur == -1) g_main_state = TH_RUNNABLE;
+    else if (g_threads[cur].state == TH_RUNNING) g_threads[cur].state = TH_RUNNABLE;
+    if (next == -1) g_main_state = TH_RUNNING; else g_threads[next].state = TH_RUNNING;
+    g_current_idx = next;
+    lift_thread_switches++;
+    thread_event("yield", cur, next);
+    ctx_switch(slot_ctx(cur), slot_ctx(next));
+}
+
+/* The worker is fully published by me1_thread_create before this call.  Switch now, as bare
+ * does, but never expose a partially initialized context to the worker. */
+void me1_switch_to(int idx) {
+    int cur = g_current_idx;
+    if (!g_started || idx < 0 || idx >= THREAD_MAX) return;
+    if (g_threads[idx].state != TH_RUNNABLE) return;
+    if (cur == -1) g_main_state = TH_RUNNABLE;
+    else if (g_threads[cur].state == TH_RUNNING) g_threads[cur].state = TH_RUNNABLE;
+    g_threads[idx].state = TH_RUNNING;
+    g_current_idx = idx;
+    thread_event("switch_to", cur, idx);
+    lift_thread_switches++;
+    ctx_switch(slot_ctx(cur), &g_threads[idx].ctx);
+}
+
+int me1_thread_create(uint64_t fn, uint64_t arg) {
+    if (!g_started) return -1;
+    for (int i = 0; i < THREAD_MAX; i++) {
+        Thread *t = &g_threads[i];
+        if (t->state != TH_FREE) continue;
+        uint64_t gsp = GUEST_STACK_BASE + (uint64_t)i * GUEST_STACK_SIZE + GUEST_STACK_SIZE - 0x200;
+        uint64_t tls = g_tls_base + (uint64_t)(i + 1) * TLS_BLOCK;
+        if (gsp + 0x1000 > LIFT_GUEST_SIZE || tls + 0x400 > LIFT_GUEST_SIZE) return -1;
+        memset(guest + tls, 0, TLS_BLOCK);
+        *(uint64_t *)(void *)(guest + tls) = tls;             /* FS:[0] TCB self pointer */
+        *(uint64_t *)(void *)(guest + tls + 0x70) = tls;
+        memset(&t->ctx, 0, sizeof t->ctx);
+        t->guest_fn = fn; t->guest_arg = arg; t->guest_sp = gsp; t->tls_off = tls; t->result = 0; t->detached = 0;
+        t->run_count = 0;
+        t->ctx.gpr[11] = (uint64_t)(uintptr_t)thread_start;
+        t->ctx.sp = (uint64_t)(uintptr_t)(t->host_stack + HOST_STACK_SIZE - 16);
+        t->ctx.gpr[8] = tls;
+        t->ctx.gpr[9] = (uint64_t)(uintptr_t)guest;
+        t->state = TH_RUNNABLE;
+        printf("LIFT_THREAD created slot=%d fn=0x%llx\n", i, (unsigned long long)fn);
+        thread_event("created", i, (int)(fn & 0x7fffffff));
+        return i;
+    }
+    printf("LIFT_THREAD create_failed no free slot\n");
+    return -1;
+}
+
+int me1_thread_join(int idx) {
+    if (idx < 0 || idx >= THREAD_MAX) return -1;
+    Thread *t = &g_threads[idx];
+    for (int guard = 0; t->state != TH_DONE && guard < 100000; guard++) me1_yield();
+    int rc = (int)t->result;
+    t->state = TH_FREE;
+    return rc;
+}
+int me1_thread_detach(int idx) {
+    if (idx < 0 || idx >= THREAD_MAX) return -1;
+    if (g_threads[idx].state == TH_DONE) g_threads[idx].state = TH_FREE; else g_threads[idx].detached = 1;
+    return 0;
+}
+int me1_current_slot(void) { return g_current_idx; }
+uint64_t me1_threads_current_guest_fn(void) {
+    return g_current_idx < 0 ? UINT64_C(0x80) : g_threads[g_current_idx].guest_fn;
+}
+int me1_thread_count(void) { int n = 0; for (int i = 0; i < THREAD_MAX; i++) n += g_threads[i].state != TH_FREE; return n; }
+
+/* Host and NRO cooperative equivalent of the bare timer preemption around
+ * tight time-poll loops.  Yield periodically even when CNTVCT advances, and
+ * immediately after a few unchanged reads. */
+void me1_time_yield(uint64_t value) {
+    if (value == g_last_time_value) g_time_same++; else g_time_same = 0;
+    g_last_time_value = value;
+    g_time_calls++;
+    if ((g_time_calls & 63u) == 0 || g_time_same >= 4u) {
+        if (g_time_yields < 16u)
+            printf("HOST_TIME_YIELD n=%u slot=%d value=0x%llx same=%u\n", ++g_time_yields,
+                   me1_current_slot(), (unsigned long long)value, g_time_same);
+        me1_yield();
+    }
+}
+
+/* TLS keys */
+#define KEY_MAX 64
+static uint64_t g_tls_values[THREAD_MAX + 1][KEY_MAX];
+static int g_key_next = 1;
+int me1_key_create(void) { return g_key_next >= KEY_MAX ? -1 : g_key_next++; }
+void me1_key_set(int key, uint64_t v) { if (key > 0 && key < KEY_MAX) g_tls_values[g_current_idx < 0 ? THREAD_MAX : g_current_idx][key] = v; }
+uint64_t me1_key_get(int key) { return (key > 0 && key < KEY_MAX) ? g_tls_values[g_current_idx < 0 ? THREAD_MAX : g_current_idx][key] : 0; }
+
+/* Semaphores: consume a token or yield and retry; never blocks forever. */
+#define SEMA_MAX 64
+static struct { int count, used; } g_semas[SEMA_MAX];
+int me1_sema_create(int initial) {
+    for (int i = 1; i < SEMA_MAX; i++) if (!g_semas[i].used) {
+        g_semas[i].used = 1; g_semas[i].count = initial;
+        thread_event("sema_create", me1_current_slot(), i);
+        return i;
+    }
+    return -1;
+}
+int me1_sema_signal(int id) { if (id <= 0 || id >= SEMA_MAX || !g_semas[id].used) return -1; g_semas[id].count++; thread_event("sema_signal", me1_current_slot(), id); return 0; }
+int me1_sema_wait(int id, int tries) {
+    if (id <= 0 || id >= SEMA_MAX || !g_semas[id].used) return -1;
+    /* The guest HLE contract uses this PS4 error for an unsatisfied finite wait.  A
+     * successful return here makes callers continue as if a producer signalled and can
+     * leave all workers parked on the same empty semaphore. */
+    const int timeout = (int)0x8002003c;
+    for (int k = 0; k < tries; k++) {
+        if (g_semas[id].count > 0) { g_semas[id].count--; thread_event("sema_wait_ok", me1_current_slot(), id); return 0; }
+        thread_event("sema_wait_yield", me1_current_slot(), id);
+        me1_yield();
+    }
+    thread_event("sema_wait_timeout", me1_current_slot(), id);
+    return timeout;
+}
