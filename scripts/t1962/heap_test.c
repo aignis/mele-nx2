@@ -15,9 +15,10 @@ extern uint64_t lift_fast_heap_realloc(uint8_t*,uint64_t,uint64_t,uint64_t);
 extern uint64_t lift_fast_heap_calloc(uint8_t*,uint64_t,uint64_t,uint64_t);
 extern int lift_heap_stats_on;
 extern void t1962_cut(const char *);
-static uint64_t dispatch(const char*n,uint64_t p,uint64_t z){uint64_t a[8]={0},r;a[5]=p;a[4]=z;assert(lift_heap_dispatch(n,a,&r));return r;}
+static uint64_t dispatch(const char*n,uint64_t p,uint64_t z){uint64_t a[8]={0},r;a[5]=p;a[4]=z;a[7]=0x1000;assert(lift_heap_dispatch(n,a,&r));return r;}
 int main(void){
  guest=mmap(0,0x80000000ull,PROT_READ|PROT_WRITE,MAP_PRIVATE|MAP_ANONYMOUS|MAP_NORESERVE,-1,0);assert(guest!=MAP_FAILED);
+ *(uint64_t*)(guest+0x1000)=0x123456;__asm__ volatile("mov x26,%0"::"r"(0x1000ull):"x26");
  t1962_cut("entry");uint64_t p=dispatch("malloc",64,0);assert(p);t1962_cut("malloc");
  uint64_t guard=lift_fast_heap_malloc(guest,64,0,0);assert(guard!=UINT64_MAX&&guard);memset(guest+p,0x57,64);
  uint64_t q=lift_fast_heap_realloc(guest,p,4096,0);assert(q&&q!=UINT64_MAX&&q!=p);for(int i=0;i<64;i++)assert(guest[q+i]==0x57);t1962_cut("moved");

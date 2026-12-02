@@ -18,3 +18,22 @@ for line in p.stdout.splitlines():
   assert int(x['block_add'])-int(x['block_del'])==int(x['blocks']),x
 by={x['phase']:x for x in cuts};assert int(by['moved']['moves'])==1;assert by['failed_preserved']['live']==by['shrink']['live'];assert int(by['bad_free']['bad_free'])>0;assert int(by['final']['live'])==int(by['final']['blocks'])==0;assert int(by['final']['alloc'])==int(by['final']['free'])
 (O/'heap-test.json').write_text(json.dumps(dict(status='PASS_QEMU',commit=C,command=cmd,cuts=cuts,coverage=['real provider lock','HLE malloc/free','fast malloc/free/calloc/realloc','moved realloc preserves payload','in-place shrink','failed realloc keeps original','zero-size realloc keeps block (original semantics)','bad free','byte and block balances at every cut','HEAP_STATS remains off']),indent=2)+'\n');print('PASS_QEMU_TRAPS_AND_REAL_HEAP_BALANCE')
+
+tracks=[];owner_rows=[]
+for line in p.stdout.splitlines():
+ if line.startswith('T1962_TRACK '):
+  x=dict(t.split('=',1) for t in line.split()[1:]);tracks.append(x)
+  assert x['live']==x['heap_live']==x['scanned_live'],x
+  assert x['blocks']==x['heap_blocks']==x['scanned_blocks'],x
+  for k in ['missing_free','overflow','duplicate','group_lost','unknown_caller']:assert int(x[k])==0,x
+ elif line.startswith('T1962_OWNER '):owner_rows.append(dict(t.split('=',1) for t in line.split()[1:]))
+for x in tracks:
+ rows=[r for r in owner_rows if r['phase']==x['phase']]
+ assert sum(int(r['live']) for r in rows)==int(x['live'])
+ assert sum(int(r['blocks']) for r in rows)==int(x['blocks'])
+ assert all(r['caller']=='0x123456' for r in rows)
+assert {r['route'] for r in owner_rows}>={'1','2','3','4'}
+assert any(r['phase']=='moved' and r['n']=='4096' and r['route']=='4' for r in owner_rows)
+assert not any(r['phase']=='moved' and r['route']=='1' for r in owner_rows)
+(O/'owner-test.json').write_text(json.dumps(dict(status='PASS_QEMU_LIVE_OWNERS',commit=C,tracks=tracks,rows=owner_rows),indent=2)+'\n')
+print('PASS_QEMU_LIVE_OWNERS')
