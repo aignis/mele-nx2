@@ -1,0 +1,1242 @@
+# Progreso del Proyecto Mass Effect 1 (PS4 → Switch 2)
+
+## Directriz del proyecto
+- **Destino:** Nintendo Switch 2 (PS4 → Switch 2), no PC: ARM64, GPU NVIDIA, ~12 GB de memoria unificada, de los que ~9-10 GB quedan para el juego.
+- **Gráficos:** Vulkan es el único backend gráfico.
+- **Producto:** el runtime bare-metal AArch64 es el camino de producto; QEMU es solo banco de pruebas.
+- **Rendimiento:** los 60 fps se miden en el dispositivo, no en QEMU ni en PC.
+
+### Banco host: ventana de arranque ampliada (2026-11-19)
+
+- Freeze QEMU (`out/qemu_regs-freeze.txt`, `out/diag-freeze-20261119.txt`): el primer bloqueo reproducible es la espera de `sceKernelWaitSema` desde `_fn_0x2f190` (return guest `0x2f786`), que llama al thunk `_fn_0x11cc40`. El handle se lee de la ranura guest `[RBP-0x58]` y luego `[sema_ptr]`; corresponde al único `sceKernelCreateSema` observado en hit 26150. Los cuatro workers 0--3 repiten el wait y el contador `global_blocks=0x3a5a2ac` queda fijo. Los señalizadores previstos son `_fn_0x11a4a0` (call `_fn_0x11cc30` en guest `0x11c24f`) y `_fn_0x135c20` (call `_fn_0x11cc30` en `0x136669`), pero dejan de progresar antes del freeze. La corrección debe ser de plataforma: timeout efectivo de `me1_sema_wait` (no devolver éxito tras 64 yields si no hubo señal) y preempción/yield seguro para que el señalizador pueda correr; no editar `runtime/bare`.
+- Corrección host: `lift_threads.c` devuelve `0x8002003c` tras agotar el wait finito y conserva la cesión round-robin; `host_libc_patch.sed` publica el handle antes de `me1_switch_to`, con el contexto/TLS completamente inicializados. La corrida QEMU única de 60 s (`runtime/host/build/sema-fix-qemu.log`) observó 10 señales y 10 workers iniciados, sin `sema_wait_timeout`, pero no alcanzó `GlobalShaderCache-Orbis.bin`, submit ni flip dentro de la ventana; no se regeneró `out/me1_arm64.elf`.
+- Verificación larga host/QEMU: la primera corrida de 900 s quedó invalidada por la propia traza sin límite de `HOST_SYNC_HLE` (899 muestras en `write`). Tras limitarla a 64 eventos y luego cada 4096, `runtime/host/build/qemu-900s-fixed.log` completó 900 s/899 muestras: 10 workers iniciados, 10 señales, 0 timeouts, 0 `GlobalShaderCache`, 0 submit y 0 flip. La última fase sigue siendo localización posterior a `LODDistanceRatio` (línea 5695), alternando `str_eq`/HLE y `sceKernelUsleep`; no hubo regeneración de `out/me1_arm64.elf`.
+- Causa del sondeo host identificada: `HOST_WAIT_TRACE` en `runtime/host/build/qemu-stack-900s.log` muestra `_fn_0x1644320`, retorno guest `0x16446a3`, repitiendo `sceKernelUsleep(0)` con retorno 0 mientras `[R12+0x2c] == 0`. `me1_sleep_ns(0)` no cedía en el scheduler cooperativo host; bare sí progresa por su timer. El parche host en `host_libc_patch.sed` convierte sólo `usleep(0)` en `me1_yield()` y mantiene retorno 0. La verificación `runtime/host/build/qemu-usleep0-fix.log` muestra que el bucle termina, workers y FIOS avanzan; a 300 s aún no alcanza `GlobalShaderCache-Orbis.bin`/submit (0/0), sin crash ni timeout de semáforo.
+
+- Comparación host/bare: las primeras 16 llamadas observables a `vsnwprintf_s` tienen el mismo formato y salida UTF-16 en `runtime/host/build/sample-o2-120.log` y `out/run-e2-recap.txt`. El formatter host escribe `uint16_t` con `osz=2` y `wcscmp` compara unidades UTF-16; no usa `wchar_t` de la libc host. El guard de 64 Ki no aparece en las claves observadas. Se añadió `-fshort-wchar` a la compilación host como defensa adicional; una ejecución de 35 s confirmó la misma traza hasta `LODDistanceRatio`, sin alcanzar `GlobalShaderCache-Orbis.bin`. `runtime/bare` no se tocó.
+
+- Diagnóstico por muestreo del banco (`ME1_SAMPLE_MS=5000`, ventana de 120 s): no hay un PC único inmóvil. Tras la última clave visible de UnrealEd (`StaticMeshToolTips.StaticMeshToolTip_LODDistanceRatio`), las muestras alternan entre `hle_dispatch`, `str_eq`, `wpf_format`/`vsnwprintf_s` y el contador; no hay FIOS, espera de semáforo ni submit GNM. La captura bare sí cruza esta misma localización, abre `GlobalShaderCache-Orbis.bin` y alcanza el primer submit. Por tanto el banco está repitiendo trabajo de formato/localización dentro de la capa HLE, no esperando E/S ni simplemente renderizando lentamente. El muestreo de PC host se añade de forma opt-in en `runtime/host/main.c`; las direcciones se resuelven con `aarch64-linux-gnu-addr2line`. La copia HLE del banco se compila ahora a `-O2`, igual que el runtime bare; no bastó para cruzar localización en 120 s.
+
+- `ME1_ENTRY=0x80` se ejecutÃ³ durante cinco minutos con el volcado real. No hubo `HOST_BLOCK_FAULT`, `HOST_HLE_UNIMPL`, placeholder ni llamada a `sceGnmSubmitCommandBuffers`/`sceVideoOutSubmitFlip`. Tras crear los hilos cooperativos iniciales, el Ãºltimo hito observable es la formaciÃ³n de rutas y claves de localizaciÃ³n de UnrealEd. QEMU permaneciÃ³ al 98--99 % de CPU; agotÃ³ el tope sin terminar ni caer.
+- SÃ³lo en la copia generada del banco host se acotÃ³ el escaneo de formato de `wpf_format_x` a 64 Ki caracteres: antes podÃ­a recorrer los 3,5 GiB de arena si un formato UTF-16 no acababa en NUL. Una repeticiÃ³n de dos minutos alcanzÃ³ el mismo punto y tambiÃ©n agotÃ³ el tope, asÃ­ que ese escaneo sin lÃ­mite no explica esta espera. `runtime/bare` permanece intacto.
+- No aparece ninguna llamada HLE sin implementar. Las ausencias observadas son `Binaries/EpicInternal.txt` y `Data/SKU.ini`; FIOS las informa como MISS y el corpus continÃºa.
+
+## Objetivo
+
+### Primer módulo Switch 2: E/S y consola
+- Añadido `runtime/switch/`, un NRO de diagnóstico construido con libnx/libounce: monta SD,
+  lee `probe.ini` (`file=<ruta>`) o usa `sdmc:/switch/runtime-io.bin`, y reutiliza
+  `runtime/vfs` + `Me1GuestFiles` para leer los primeros 64 KiB.
+- La consola usa libnx y `nxlinkStdio`; el diagnóstico también se escribe con flush por línea
+  en `sdmc:/rtio.log`. Informa tamaño, bytes leídos, tiempo y primeros 16 bytes hexadecimales,
+  muestra `pulsa + para salir` y tiene timeout de 60 s. No toca `runtime/bare/`.
+- Verificación en WSL con `/opt/devkitpro`: `make -C runtime/switch` produjo
+  `dist/runtime-io.nro` mediante `elf2nro`, sin errores.
+
+### Tabla de despacho del corpus liftado (Ejecutor 2, 2026-11-18)
+- `scripts/gen_lift_table.py` genera, desde `out/me1_arm64.elf` (la salida del enlace de
+  `scripts/build-runtime.ps1`; el map `out/me1_arm64.map` lleva las mismas direcciones de
+  símbolo), la tabla compacta `{ uint32_t guest_addr; uint32_t offset; }` — 8 B por fila,
+  ordenada por `guest_addr` ascendente — en `out/lift_table.c`.
+- `offset` es la distancia en bytes desde `__lift_begin` (marcador que la capa de plataforma
+  define justo antes del corpus) hasta el inicio de cada función `_fn_0x…`; `__lift_end` cierra
+  el corpus y se usa para validar que todo offset esté en rango. Recuento: **75.320 entradas**
+  (una por `_fn_0x…` definida) y corpus de **115.915.696 bytes** (`__lift_begin..__lift_end`);
+  467 `.o` en `out/lift-elf/` (465 `code_*.o` + `guest_modules_synth.o` + `trampoline_arm64.o`).
+- Ejecutar: `python scripts/gen_lift_table.py` (→ `out/lift_table.c`) y
+  `python scripts/test_gen_lift_table.py` (9 tests; falla con guest_addr duplicado u offset
+  fuera de rango, y comprueba el ELF real). Determinista: dos ejecuciones byte a byte.
+- `scripts/check_nro.py` comprueba NRO/ELF de Switch 2 (ET_DYN+RELR, CPU cortex-a78c si es legible, libounce `OUN0`/`__ounce_platform`, `-lkaihen`, NACP `me1-sw2 probe/me1-sw2/1.0`); `python scripts/test_check_nro.py` (15 tests: `probe` y `runtime-io` reales pasan como Switch 2, y un NRO libnx/switch_rules sintético falla en libounce).
+
+### Causa raíz del memcpy r89: pool GPU fantasma de 2 GB (Ejecutor 1, 2026-11-18)
+- Conclusión **(a)**: el guest hace una copia legítima (subida de textura) a un destino incorrecto por un fallo nuestro.
+- `out/r89-copy-before-20261118-172820/debug.log` (breakpoint justo antes de la llamada, ya terminado; QEMU liberado): `dest=0x10036800 src=0x1dcbae00 bytes=0x100000`; tamaño = retorno virtual `1` × `[obj+0xc]=0x100000`. El descriptor `0x2f573700` es un T# GNM: word0 `0x00100368` → base `0x10036800`, formato 10 (8_8_8_8), 512×512 → 512·512·4 = `0x100000`. El tamaño cuadra con la textura y los datos de origen (`0xffa4a4a4ff707070`) son píxeles RGBA. La cabecera de 16 bytes antes del destino es texto (`abotage_RangeInc`): no es un bloque malloc de 1 MiB, sino el heap vivo (`HEAP_OFF=0x10000000`).
+- Origen de la dirección: `_fn_0x1630c90` crea un pool GPU con `MOV ESI,0x80000000` (`0x1630deb`) y llama al helper `_fn_0x162bcc0`. Nuestro `sceKernelAllocateDirectMemory` falla (`run.log:1016 [dm] ALLOC FAILED len=0x80000000`: el arena directo es de 1 GB, `0x40000000..0x80000000`). El helper pone `R15=0` (`0x162be35`/`0x162be76`) y aun así registra el chunk `{base=0, size=0x80000000}` y el nodo libre `{1,size,base=0}` (`0x162bf28..0x162c006`). El pool reparte entonces direcciones desde 0: la textura cae en el offset `0x10036800` del chunk fantasma = nuestro heap malloc, y el memcpy pisa el nodo `0x1004fc74`.
+- El HLE memcpy es correcto (x0-x2 = dest/src/len; el bucle `stp q0,q1` avanza 32 B dentro de `0x100000`). No hizo falta QEMU nuevo.
+- Siguiente paso: que `sceKernelAllocateDirectMemory` pueda satisfacer ≥2,25 GB (`0xb800000 + 0x80000000 + 0x4000000`), lo que requiere ampliar la ventana guest (`GUEST_SIZE` 2 GB, `mmu_l1` y `-m` de QEMU) o un mapeo perezoso; y que `sceKernelGetDirectMemorySize` devuelva un tamaño coherente.
+
+### Origen de R14 corrupto en r89 (Ejecutor 1)
+- La traza `out/r89-source-20261118-163457/debug.log` capturó la lectura del enlace guest `0x1004fc74` (host `0x598fdc74`) con valor `0xffa4a4a4ff707070` en `_fn_0x6bc220`, tras la carga guest `0x6bc310`.
+- Con un único watchpoint en esa celda, `out/r89-watch-20261118-171204/watch-followup.log` capturó el cambio exacto de `0x1004598e` al valor corrupto. El stop es `hle_dispatch`/`memcpy` en `libc_shims.c:1114`; el store vectorial del ELF exacto es `0x4000f424`, llamado por el guest `_fn_0x9059e0` en `0x905d66` (`memcpy` PLT `0x1cf6700`).
+- Registros del memcpy: destino guest `0x10036800`, origen `0x1ddcfb50`, tamaño `0x100000`; la celda pisada cae a offset `0x19474`, correspondiente a origen `0x1dde8fc4`. La escritura la realiza HLE por una petición guest; queda por investigar por qué ese destino solapa el nodo vivo y de dónde proceden los datos del origen. QEMU se liberó.
+
+### Arranque del runtime final hasta excepción (Ejecutor 1)
+- Una instancia QEMU con el ELF y mapa archivados en `out/boot-final-20261118-162456/` avanzó hasta al menos 23.984.083 crossings y 1533 flips (`0x5fd`). No se observó `EntryMenu` ni captura del menú.
+- Primera excepción en `run.log:15953`: Data Abort EL1, `FAR=0xffa4a4a548fb5070`, `ELR=0x416eaa18`. El desensamblado del ELF archivado sitúa el fallo en `_fn_0x6bc220`, instrucción guest `0x6bc32b` (`MOV EAX,[R14]`); el offset impreso por el runtime no es un desplazamiento guest fiable.
+- El puntero `R14`/`x14` es `0xffa4a4a4ff707070`. La causa de su corrupción aún no está identificada. QEMU se detuvo y quedó liberado.
+
+### Verificación de cesión Bink con inyección (Ejecutor 1)
+- Una instancia del ELF final archivado en `out/bink-yield-verify-20261118-162255/` alcanzó la cola Bink índice 1 con estado 1. El depurador inyectó estado 0 durante un reintento y lo restauró a 1 antes de continuar; no se modificó el ELF ni el runtime final.
+- `debug.log:27-29` registra la inyección, `retry_helper ... error=0x1d3ce14 result=0x0` y `retry_yield reached slot=11`. Se ejecutó un paso de instrucción dentro de `me1_yield` y se continuó el mismo QEMU.
+- `run.log` alcanzó 2.000.000 crossings sin `[exc]`, superando 1.250.000; QEMU se liberó. La prueba de la rama es inducida, no una afirmación de que el error ocurriera de forma natural.
+
+### Verificación runtime final Bink (Ejecutor 1)
+- Commit `4d49a42`: build correcta y contratos libc 11/11. Una instancia del ELF normal alcanzó `hits=8000000` sin `[exc]`; log, ELF y mapa en `out/bink-final-20261118-161904/`.
+- El depurador observó `[trace] queue_drain slot=11 index=1 state=0`, pero el breakpoint de la rama de cesión no estaba aún habilitado. La reconexión al mismo QEMU falló con `failed to get reply to handshake packet within timeout of 0.0 seconds`; por tanto la ejecución real de `me1_yield` para ese error sigue sin demostrarse. QEMU liberado.
+
+### Arranque cooperativo de la cola Bink (Ejecutor 1)
+- `pthread_create` deja el hilo en estado ejecutable y devuelve al creador sin `me1_switch_to` inmediato. El parche reproducible de `tools/patch_hle_fn.py` añade una cesión en el drenaje Bink solo cuando la lectura falla con el error guest `Thread number not started.`; el puente AArch64 preserva registros enteros y vectoriales.
+- Una instancia QEMU con `-NoPreempt` y depurador registró en `out/bink-start-fixed-20261118-161435/debug.log`: `pthread_create returned ... result=0x0`, `started_store ... index=1 value=1`, y `queue_drain slot=11 index=1 state=1`. El run avanzó hasta al menos 1.250.000 crossings con `preempts=0`, superando el bloqueo previo de 1.202.722.
+- La condición de cesión en el error se verificó en código y parche generado; no se observó dinámicamente esa rama en este run exitoso. Después de la prueba se amplió la preservación de registros vectoriales y se recompiló el runtime normal con código 0; queda por probar dinámicamente esa versión final y la rama de error.
+
+### Inicio de cola Bink índice 1 (Ejecutor 1)
+- La traza de depurador `out/bink-start-debug-20261118-161018/debug.log` muestra: `queue_start caller_slot=-1 index=1`, llamada a `pthread_create` con entry `0x60b6d0`, ejecución de `thread_start slot=11` y entrada en `queue_drain slot=11 index=1 state=0`.
+- El campo `index=49` impreso en la línea `thread_start` procede de una lectura especulativa del objeto y no representa el índice Bink; el índice fiable es el argumento observado en `queue_drain`.
+- El creador principal no alcanzó el breakpoint de retorno de `pthread_create` ni el store `started=1` en guest `0x5f1803`: `me1_switch_to` cede al nuevo hilo antes de devolver y, sin preempción, el trabajador gira en la cola cuyo estado aún es cero. No se observó un código de retorno de `pthread_create`.
+- Se usó una sola instancia y se liberó QEMU. La traza utilizó el ELF diagnóstico archivado anterior a una eventual integración de condvars; no demuestra el comportamiento de una build posterior.
+
+### Traza de cola Bink sin preempción (Ejecutor 1)
+- El run instrumentado `out/bink-trace-20261118-160336/run.log:1114` muestra `slot=11 index=1 result=0 error=0x1d3ce14 state=0 initialized=1 error_text=Thread number not started.` La lectura vuelve inmediatamente porque el estado del índice Bink 1 es cero; el campo independiente de inicialización vale 1.
+- El log registra una llamada `scePthreadCondSignal` previa (línea 847, caller slot principal, cond `0x1224ac80`), pero no se ha demostrado que corresponda a esa cola. El camino observado devuelve antes de la espera en condvar, así que el bucle observado no prueba que falte una señal del productor.
+- `preempts=0` en el mismo log; ELF, mapa, código y objeto instrumentados archivados junto al run. QEMU liberado; objeto generado original restaurado y build normal terminada con código 0.
+
+### Run r89 sin preempción (Ejecutor 1)
+- Ejecutado ELF diagnóstico archivado en `out/r89-nopreempt-ready-20261118-153338/`; log y mapa permanecen junto al ELF. El log confirma `ticks=2962 preempts=0`.
+- El log dejó de avanzar tras `pthread_setschedparam` en 1.202.722 crossings; QEMU siguió consumiendo CPU y se detuvo tras 151 s. No hubo `[exc]` ni `EntryMenu`, pero tampoco se alcanzó la zona del fallo de r89 (~49 millones), por lo que no se puede atribuir ni descartar una carrera de preempción. QEMU fue liberado.
+
+### Discriminador de preempción preparado (Ejecutor 1)
+- `me1_irq` comprueba `me1_preempt_enabled` antes de incrementar `irq_preempts` y hacer `me1_yield`. `build-runtime.ps1 -NoPreempt` crea una build diagnóstica sin cambiar el valor predeterminado.
+- Build diagnóstica y build normal terminadas con código 0. ELF y mapa diagnósticos archivados en `out/r89-nopreempt-ready-20261118-153338/`; el ELF habitual se recompiló con preempción habilitada.
+- Desensamblado confirma inicialización a cero y salto que evita `me1_yield`; el contador `preempts=0` queda por verificar en el próximo run. No se lanzó QEMU, reservado al Ejecutor 2.
+
+### Diagnóstico r89: discriminador de preempción (Ejecutor 1)
+- Build con símbolos `-g` y mapa de enlace; se conserva el ELF y mapa exactos de la prueba en `out/r89-nopreempt-20261118-152944/` junto con `run.log`.
+- Poner `me1_preempt_enabled=0` en `timer_start` no desactiva la preempción: `me1_irq` sigue llamando a `me1_yield` sin comprobar esa variable. El log mostró 638 preempts; la prueba fue detenida por inválida antes de poder descartar una carrera.
+- QEMU liberado para Ejecutor 2. Se restauró `me1_preempt_enabled=1` y se reconstruyó el ELF normal con código 0. Falta una prueba futura que además impida el yield desde IRQ; no se ha identificado la causa del abort original.
+
+### Monitorización QEMU de tres minutos (Ejecutor 1)
+- Con el runtime principal, `EntryMenu` no apareció en 181 s; último `SubmitFlip` registrado `0x27d` (637), byte de secuencia final 125 (contador de 8 bits).
+- Payload PM4 variable: primer cambio observado a 5444 bytes con secuencia muestreada 46; también se observaron 8716, 7276 y 4724 bytes. Las muestras de tamaño y secuencia no son atómicas y se tomaron cada 5 s.
+
+### End-to-end live con runtime recompilado (Ejecutor 1)
+- `build-runtime.ps1` terminó con código 0 y generó `out/me1_arm64.elf` a las 15:00:44; el canal se limpió antes del ensayo.
+- `test-end-to-end.ps1` terminó con código 0: ambos procesos seguían vivos tras 10 s, secuencia inicial observada 3 y secuencia final 45. El replay escribe stdout en `out/live-replay.log` y stderr en `out/live-replay.err`.
+- El log registra `[live] frame 3 size=8716 pkts=432 op0=0x58` y `live PM4 processed: 432 packets`. La imagen PS resuelta sigue con `nonzero=0`; el resultado no demuestra render gráfico correcto.
+
+### Preparación de prueba end-to-end (Ejecutor 1)
+- `scripts/test-end-to-end.ps1` lanza QEMU directamente con los parámetros del runtime, espera una secuencia nueva >= 3 (hasta 180 s), inicia el replay live y comprueba ambos procesos 10 s después. Cierra únicamente sus propios procesos.
+- Comprobado `-Simulated` sin QEMU: espera aislada de 2 s y código 1 por timeout, como se esperaba. La prueba real queda pendiente de la señal del orquestador.
+
+- Siguiente prueba: end-to-end QEMU + `me1_replay --live` tras el aviso del orquestador de que finalizó el smoke del Ejecutor 2. El dump actual es cero; de-tiling macro queda pendiente de parámetros GPU y datos reales.
+
+### Diagnóstico T# y de-tiling (Ejecutor 1)
+- Implementados lectura lineal, micro-tiling 1D de 32 bits y conversión de canales float sin signo; los modos no soportados producen diagnóstico sin detener el replay.
+- El T# real PS1 indica base `0xb520000`, pitch 1920, tile mode 14 (`Thin2DThin`, macro-tiled). En shadPS4 los bits 115:112 son `last_level`, no `array_mode`; este se deriva del tile mode. Se necesita de-tiling macro de shadPS4 antes de poder validar los 16 píxeles reales.
+- Build y `--headless` terminan con código 0; el log informa `VRAM decode unavailable: unsupported GCN tile mode 14`. No se han afirmado valores de píxeles todavía.
+
+### Smoke test live simplificado (Ejecutor 1)
+- `scripts/test-live-feed.ps1 -Simulated` comprueba que el proceso vive 5 segundos y lo termina al finalizar, sin depender de `MainWindowHandle`. Build y prueba terminan con código 0; no verifica recepción PM4 ni presentación visual.
+
+### Prueba de ventana live (Ejecutor 1)
+- `scripts/test-live-feed.ps1` espera hasta 30 s a `MainWindowHandle`, solicita cierre limpio y utiliza terminación forzada solo para limpiar si no responde.
+- En el entorno de Relevo la ventana no obtuvo `MainWindowHandle` en 30 s; el smoke simulado no supera todavía la prueba y no se ha validado el cierre limpio.
+
+### Replay PM4 en vivo (Ejecutor 1)
+- `--live` consulta `C:/Temp/me1_seq` y carga `C:/Temp/me1_frame.pm4` (longitud LE y PM4), mantiene el estado de registros y reproduce los draws mediante el pipeline Vulkan existente en la ventana Win32.
+- La memoria de shaders y recursos procede de `out/gnm/frame.me1cap`: es una captura estática, por lo que frames posteriores pueden contener direcciones o recursos no disponibles o desactualizados. Los errores se registran y la ventana sigue abierta.
+- Comprobación: build host código 0; sin QEMU ventana viva; con `submit_002_0_dcb.pm4` simulado en el canal, 432 paquetes procesados, framebuffer Vulkan generado y proceso vivo. Ficheros temporales de prueba retirados.
+
+### Live feed QEMU â†’ Win32 (Ejecutor 1, 2026-11-18)
+- `runtime/bare/gnm/gnm_driver.c` exporta en cada `SubmitFlip` el buffer activo mediante el semihost existente, sin syscalls nuevas.
+- El formato de `out/gnm/me1_fb.raw` es fijo: un byte de secuencia seguido de `1920*1080*4` bytes RGBA. El lector solo acepta el fichero completo, evitando mostrar una escritura parcial.
+- `me1_replay.exe --live` abre la ventana Win32/GDI, pinta negro si todavía no existe el fichero y lo consulta cada 16 ms; ESC/cierre termina limpiamente. `--headless` mantiene el replay Vulkan y `out/frame20.ppm`.
+- Comprobación: `build-me1-replay.ps1` código 0; `--headless` código 0 y PPM de 6.220.817 bytes; `--live` permaneció vivo 3 s sin QEMU (`live_process_alive=True`); `build-runtime.ps1` código 0 y produjo `out/me1_arm64.elf` de 317,4 MiB.
+
+- **Meta final:** Ejecutar el binario PS4 de ME1 en Nintendo Switch 2 (PS4 → Switch 2) a 60 fps estables.
+- **Fase 1 (Actual):** Menú principal funcional (fondo, texto, logotipos, responde a entrada, navegable sin cuelgues).
+
+## Estado Actual
+- **Hito alcanzado (P-D41):** Captura offline completa `out/gnm/frame.me1cap` (673 MB) con las páginas de shaders incluidas; el recompiler de shadPS4 genera SPIR-V válido para el VS y PS reales del frame.
+- **Bloqueo actual:** El ejecutable stock de shadPS4 no acepta `ME1FRAME` como entrada: su CLI exige SELF/ELF. Aún falta un modo runner que inicialice su `Liverpool`/`Presenter`, cargue los rangos de la captura y presente o vuelque el framebuffer.
+
+### Tarea completada — andamiaje `me1_replay` (Ejecutor 1, 2026-11-18)
+- Añadidos `renderer/replay/me1_replay.cpp` y `renderer/replay/CMakeLists.txt`.
+- Añadido `scripts/build-me1-replay.ps1` para compilar el binario host sin dependencias de shadPS4/Vulkan.
+- El lector implementa la cabecera `ME1FRAME`, tabla de submits, rangos de memoria y resolución segura de direcciones huésped.
+- El parser recorre el DCB completo: 432 paquetes PM4, estado/configuración, shaders VS/PS, targets de color, DMA, eventos, draws y dispatches.
+- Comprobación: `out/me1-replay/me1_replay.exe out/gnm/frame.me1cap` termina con `unknown=0`, `DRAW_INDEX_AUTO=1`, `DRAW_INDEX_2=1`, `DISPATCH_DIRECT=18`, VS=2, PS=2 y 3 rangos validados.
+
+### Tarea completada — pad virtual y stubs sceAudioOut (Ejecutor 2, 2026-11-18)
+- Implementado soporte para inyección de botones virtuales en `scePad` (`runtime/bare/libc_shims.c`) mediante buzón fijo y API host `me1_pad_set_buttons`.
+- Implementados stubs HLE completos de `sceAudioOut` (16 puertos, consumo de samples, simulación de estado y volumen).
+- Verificado y fusionado en `master` (commit `51b796e`).
+
+### Tarea completada — respuesta a rutas largas con response file (Ejecutor 2, 2026-11-18)
+- Modificado `scripts/build-runtime.ps1` para generar `out/link-objects.rsp` con los 466 objetos del corpus AArch64.
+- Evita el límite de 32 KiB de línea de comandos en Windows al enlazar desde rutas largas.
+- Integrado y fusionado en `master` (commit `d0fc203`).
+
+### Tarea completada — stubs sceSaveData y diálogo de guardado (Ejecutor 2, 2026-11-18)
+- Implementadas llamadas HLE de `sceSaveData*` (`sceSaveDataMount`, `DirNameSearch`, etc.) devolviendo `NOT_FOUND` / 0 partidas para evitar bloqueos por I/O.
+- Implementada máquina de estados del diálogo de guardado con auto-cancelación limpia.
+- Integrado y fusionado en `master` (commit `8e39405`).
+
+### Tarea completada — stubs offline sceNet, sceNetCtl, sceNp y sceNpTrophy (Ejecutor 2, 2026-11-18)
+- Implementadas llamadas de red y PlayStation Network devolviendo estado offline (`DISCONNECTED`, sockets fallando limpiamente con `ENETDOWN`, diálogos cancelados, cuenta signed-out).
+- Verificado en QEMU: el motor ejecuta el flujo real de inicialización de red y continúa sin bloqueos hacia `sceSystemServiceHideSplashScreen` y `sceSysmoduleLoadModule`.
+- Integrado y fusionado en `master` (commit `5dae8bb`).
+
+### Tarea completada — stubs sceSysmodule y sceSystemService (Ejecutor 2, 2026-11-18)
+- Implementado soporte para `sceSysmoduleLoadModule`, `IsLoaded`, `UnloadModule`.
+- Implementado `sceSystemServiceReceiveEvent` devolviendo `NO_EVENT` (`0x80A10004`) para evitar bucles infinitos de pump.
+- Comprobación en QEMU (smoke 90s): supera los 1,37 millones de hits y entra en el bucle principal de render (`sceAudioOutOutput`, `sceGnmDrawIndexAuto`, `sceVideoOutSubmitFlip`, `sceKernelWaitEqueue`).
+- Integrado y fusionado en `master` (commit `bfb1177`).
+
+### Saltar el splash legal de 15 s (Ejecutor 2, 2026-11-18)
+- Qué hace: cuando FIOS lee `CookedOrbis/Coalesced_INT.bin` (555.580 B, una sola lectura completa), `fios_patch_coalesced()` cambia **solo en el buffer del guest** los 4 bytes del offset `0x77442` (`SFXGame.BioSFHandler_Splash.fShowLegalTime`, UTF-16LE) de `31 00 35 00` ("15") a `30 00 31 00` ("01"). Nunca "00", que rompería el timer. El fichero del juego no se modifica.
+- Solo parchea si el buffer contiene exactamente "15"; si no, deja el buffer intacto y registra `[cfg] fShowLegalTime patch SKIPPED (mismatch) read=<valor>`. Si se aplica, registra `[cfg] fShowLegalTime 15->01 read=0x00350031`. Se registra una sola vez.
+- Dónde: `runtime/bare/libc_shims.c:1822` (la llamada en `sceFiosFHReadSync`/`PreadSync`, justo tras `fios_hread`); la función está en `runtime/bare/libc_shims.c:857`.
+- Verificación: la línea `[cfg] fShowLegalTime 15->01` en el log, y el delta entre `[fios] FHOpenSync .../EntryMenu.xxx` y el primer flip con draw de `MainMenu_I*` (debería bajar unos 14 s).
+
+## Reparto y Próximos Pasos
+- **Ejecutor 1 (Codex):** Preparar `me1_replay` para ejecutar pipelines compute y recibir el frame 150.
+- **Ejecutor 2 (DeepSeek):** Ejecución en curso en QEMU hasta submit 150 (~12:18-12:20) para escribir `out/gnm/frame.me1cap`.
+- **Investigador (Codex):** Soporte en shadPS4 para replay directo de capturas PM4.
+
+### Integración del recompiler de shadPS4 (Ejecutor 1, 2026-11-18)
+- Ampliada la captura de `runtime/bare/gnm/gnm_driver.c` hasta `0x10000000` para conservar las direcciones de programa GCN (`0xa403800`, `0x9c08000`, etc.).
+- Añadido `tools/framecap_gcn_probe.c`: reconstruye los registros PM4 del DCB, alimenta `gcn_runtime_info_from_regs`/`gcn_stage_from_regs` y llama al recompiler existente con el lector de memoria de `ME1FRAME`.
+- Añadido `scripts/build-framecap-gcn-probe.ps1` para reproducir el ejecutable host.
+- Comprobación: `out/framecap_gcn_probe.exe out/gnm/frame.me1cap` genera `captured_vs.spv` (863 palabras) y `captured_ps.spv` (808 palabras); `spirv-val --target-env vulkan1.3` devuelve 0 para ambos.
+- Build comprobada: `C:\src\shadPS4\build\shadps4.exe` existe (60.7 MB) y `--help` funciona. Ejecutarlo con `frame.me1cap` inicializa Vulkan pero rechaza la captura como no-ELF, confirmando que hace falta el runner dedicado.
+
+### Replay Vulkan mínimo en `me1_replay` (Ejecutor 1, 2026-11-18)
+- `renderer/replay/me1_replay.cpp` reconstruye el registro Liverpool del primer draw, llama directamente a `gcn-recompiler` y escribe los módulos `me1_replay_vs.spv` y `me1_replay_ps.spv`.
+- `scripts/build-me1-replay.ps1` enlaza ahora el recompiler y Vulkan SDK; se usa runtime MSVC dinámico para compatibilidad con `gcn_recompiler.lib`.
+- Añadido un backend Vulkan headless mínimo: dispositivo/cola gráfica, render pass, pipeline con los módulos traducidos, descriptor set, vertex buffer y framebuffer RGBA8 de 1920x1080.
+- Comprobación: `out/me1-replay/me1_replay.exe out/gnm/frame.me1cap` termina con código 0 y genera `out/frame20.ppm` (6,220,817 bytes). `spirv-val --target-env vulkan1.3` devuelve 0 para ambos módulos.
+- Limitación conocida: los PS de los dos draws capturados no declaran ninguna salida de color en SPIR-V; por eso el PPM actual contiene únicamente el clear color. El pipeline sí ejecuta los shaders traducidos, pero aún falta reproducir los recursos/draws completos para obtener la imagen de juego.
+
+### Replay Vulkan multi-draw y salida de color (Ejecutor 1, 2026-11-18)
+- `renderer/replay/me1_replay.cpp` ahora recorre los dos `DrawSnapshot` de `frame.me1cap`, traduce y escribe VS/PS independientes (`me1_replay_*_0.spv` y `me1_replay_*_1.spv`) y crea/enlaza dos pipelines dentro del mismo render pass.
+- El segundo PS (`0x9c08000`) conserva su export de color y rasteriza sobre un quad host. El VS capturado se traduce y valida, pero su estado de fetch no está incluido en la captura y produce una posición degenerada; por eso el replay usa un VS host mínimo solo para ese segundo draw, sin sustituir el módulo GCN generado.
+- `renderer/replay/me1_quad.vert` y `scripts/build-me1-replay.ps1` generan el módulo host reproducible. Se inicializan el SSBO, la textura de prueba y los push constants para que el PS no lea memoria indefinida.
+- Comprobación: build y ejecución terminan con código 0; `spirv-val --target-env vulkan1.3` devuelve 0 para los cuatro módulos GCN y el VS host; `out/frame20.ppm` y `out/frame20.png` se generan a 1920x1080. El PPM contiene 2 colores: 1.679.616 píxeles negros del draw y 393.984 píxeles del clear gris, confirmando rasterización no uniforme.
+
+### Resolución de recursos reales del PS1 (Ejecutor 1, 2026-11-18)
+- El recompiler expone y decodifica los descriptores del segundo PS: `fs_img0` → guest `0xb520000`, 1920×1080, `Format10_11_11`; `ssbo_1` → guest `0x3c8a280`, 80 bytes, stride 16; ambos proceden de `user_data`/flatbuf del draw, no de valores inventados.
+- `me1_replay` lee esos rangos desde `ME1FRAME`, crea una imagen Vulkan `VK_FORMAT_B10G11R11_UFLOAT_PACK32`, sube la textura por staging y copia el buffer real al SSBO. Se elimina el dummy 1×1 del PS1.
+- Comprobación: el log informa `resolved PS image ... bytes=8294400 nonzero=0` y `resolved PS buffer ... bytes=80`; la ejecución termina con código 0 y genera PPM/PNG. El bloqueo externo es que la captura contiene el target `0xb520000` completamente a cero (también `out/gnm/frame20-target/guest_0xb520000_0x7ef000.bin`), por lo que no existe contenido gráfico real que el PS pueda mostrar aún; hace falta una captura posterior a los writes GPU o una extracción de VRAM post-submit.
+
+### Esqueleto de lector VRAM y de-tiling (Ejecutor 1, 2026-11-18)
+- Añadidos `VramRegion` y `load_vram_region(path, base_addr, size)` en `renderer/replay/me1_replay.cpp` para cargar dumps post-submit con comprobación de tamaño y acceso por dirección huésped.
+- Añadido `decode_gcn_image(t_sharp, vram, width, height, x, y)`: actualmente devuelve el píxel lineal RGBA8 (`width * 4`) con límites seguros.
+- TODO explícito para el Investigador: decodificar base/pitch/formato/tile mode del T# y sustituir el offset lineal por la fórmula AMD GCN de de-tiling; el stub todavía no se usa para afirmar que el framebuffer sea válido.
+
+### Presentación Win32 del framebuffer (Ejecutor 1, 2026-11-18)
+- SDL2 no está disponible en el entorno; añadido un presenter Win32/GDI en `me1_replay.cpp` que copia el readback RGBA a un DIB BGRA y lo pinta en una ventana de 1920×1080.
+- El modo normal (`me1_replay.exe out/gnm/frame.me1cap`) mantiene la ventana hasta ESC o cierre. `--headless` evita crearla y conserva el volcado `out/frame20.ppm`.
+- `scripts/build-me1-replay.ps1` enlaza `User32.Lib` y `Gdi32.Lib` del Windows SDK x64.
+- Comprobación: build código 0; modo `--headless` código 0 y PPM actualizado; prueba del modo ventana dejó el proceso vivo durante 3 segundos (`window_process_alive=True`) y luego fue cerrado controladamente.
+
+### Cierre — volcado VRAM `0xb520000` (Ejecutor 2, 2026-11-18)
+- `out/gnm/vram_0xb520000.bin` (8.294.400 B = 0x7e9000) generado tras el primer `sceVideoOutSubmitFlip`.
+- La región está **completamente a cero**: primera dword `0x00000000` y 0 bytes no nulos en todo el fichero. Es correcto y esperado: QEMU no ejecuta comandos GNM en una GPU real; el HLE solo modela los efectos de memoria de los paquetes CPU (EOP/labels/WRITE_DATA, DMA) y no rasteriza, por lo que no hay escrituras de píxeles a VRAM.
+- El volcado sirve como prueba del mecanismo de dump; **no se usa para el replay**.
+- Corrección: el hash FNV-1a `0x5e509dc5` de los buffers era el hash de 64 KiB de ceros, no evidencia de píxeles reales.
+
+### Diagnóstico de copia en `0x905d66` (Ejecutor 1, 2026-11-18)
+- Ejecutada una sola instancia de QEMU con `out/me1_arm64.elf` (arena directa de 2,5 GB) y LLDB conectado al `bl` runtime `0x41fe863c`, correspondiente a la llamada guest `0x905d66`.
+- Primer golpe capturado: destino `0x5b736800`, origen `0x1dd36e20`, tamaño `0x100000`; contexto `x19=1`, `x12=0x100000`, recurso `0x2f5ec080`.
+- El destino está fuera del heap bajo `0x10000000` y dentro de la ventana guest ampliada; la copia solicitada por el guest es de 1 MiB y no pisa el heap. No hubo `[exc]` ni `EntryMenu` antes de parar.
+- El run terminó por `breakpoint-hit`, conservando `out/r89-copy-short-20261118-185858/run.log`, logs de LLDB y `exit-reason.txt`. No se lanzó el run largo.
+
+### Comprobación de carga de `EntryMenu.xxx` (Ejecutor 1, 2026-11-18)
+- Añadida la marca `[ENTRYMENU] open` en la rama real de `sceFiosFHOpenSync`; build correcta de `out/me1_arm64.elf`.
+- Una sola instancia de QEMU terminó por tope de tiempo guest: `302367 ms`, `1038` flips. No apareció `[ENTRYMENU]` ni `[exc]`.
+- Las últimas aperturas fueron `SFXWorldResources.xxx`, `SFXVehicleResources.xxx`, `Startup_INT.xxx`, `Core.xxx` y `RefShaderCache-Orbis.xxx`. La arena directa tuvo éxito (`[dm] alloc len=0x80000000`, mapeada desde `0x40000000`).
+- Log y progreso: `out/entrymenu-20261118-191138/run.log` y `progress.log`. No se ejecutó ningún run largo.
+
+### Diagnóstico posterior a `RefShaderCache-Orbis.xxx` (Ejecutor 1, 2026-11-18)
+- Añadida telemetría diagnóstica sin cambiar planificación ni respuestas HLE: `[diag]` cada ~5 s guest con PC/símbolo, hilo actual y último HLE; `[thrdiag]` con estados de slots.
+- Run único `out/entrymenu-diag-20261118-192043/run.log`: se cubrieron `guest_ms=120000..300000` sin `[exc]` ni `[ENTRYMENU]`. Hubo 18 hilos durante toda la ventana; en la muestra de `300000 ms`, main actual (`current=0xffff`) y los 17 slots guest en `RUNNABLE`/main `RUNNING`, sin slots `DONE` ni espera bloqueada.
+- El PC alterna scheduler/runtime (`recomp_lookup_guest`, `memcpy`) y código lifted (`_fn_0x108e2b0+0x458`, `_fn_0x0736300`, `_fn_0x0736500`, `_fn_0x1619f30`), no permanece en una espera HLE única. En HLE dominan `memcpy`, locks/unlocks, `sceKernelUsleep`; `sceFiosFHPreadSync` aparece solo durante carga y luego desaparece. `scePthreadCondWait`/semaforos son bajos y no bloquean todos los hilos.
+- `GLO_Relay_LOAD.bik` se abre y lee completamente (`0xF3982C` bytes) antes de la carga de módulos; no continúa como movie de carga. Tras `RefShaderCache-Orbis.xxx` (tamaño de índice `227812456`) no se abre ningún fichero nuevo; los últimos progresos llegan a `0xD000000`.
+- Los flips de toda la ventana conservan `hash=0x5e509dc5` y `changed=0`, por lo que siguen siendo el mismo frame/quad de carga. Conclusión: el juego está **muy lento/ocupado procesando el shader cache en CPU**, no esperando un fichero o syscall nuestro; no se aplicó ningún fix de flujo.
+- Evidencia adicional: `out/entrymenu-diag-20261118-192043/run.log`, sin QEMU activo al cerrar.
+
+### Coste post-`RefShaderCache` y run largo (Ejecutor 1, 2026-11-18)
+- La build actual conserva el parche de splash en `master` (`3516a71`, `runtime: patch Coalesced fShowLegalTime 15->01 in FIOS read`). La instrumentación añadida solo cuenta llamadas y muestrea PC; no cambia respuestas HLE ni planificación.
+- Ventana guest `120000..300000` del run `out/cost-long-20261118-193707/run.log`: `16.5 M` crossings (`~91.7 k/s`), `12,255,711` llamadas `memcpy` (`~68.1 k/s`) y `29,600,934` llamadas `recomp_lookup_guest` (`~164.4 k/s`). No es un porcentaje de ciclos: el log no tiene contadores de CPU; son proxies de actividad. Los PC muestreados dieron 6/37 muestras en `recomp_lookup_guest`, 2/37 en `_recomp_indirect_jump` y 8/37 en funciones lifted identificables, sin una única espera dominante.
+- Top de actividad HLE/lifted agregada en esa ventana: `memcpy 12,255,710`, `wcscmp 2,191,857`, `malloc 702,797`, `_Towctrans 232,064`, `scePthreadMutexLock 156,852`, `scePthreadMutexUnlock 156,850`, `memset 127,070`, `wcslen 90,335`, `sceKernelUsleep 79,957`, `free 75,935`.
+- Histograma de `memcpy` en la ventana: `<16`: `12,063,716` (98.433%); `16-64`: `67,204` (0.548%); `64-256`: `45,583` (0.372%); `256-4K`: `73,084` (0.596%); `>4K`: `6,124` (0.050%). El predominio de copias diminutas hace plausible que un shim rápido reduzca overhead, pero queda pendiente de benchmark; no se aplicó optimización.
+- Run único detenido después de estancarse: el tiempo guest llegó a `415000 ms`; el último PC fue `_recomp_indirect_jump` (`0x400222ec`) con CPU activa, sin `[exc]`, `[ENTRYMENU]` ni `GuidCache.xxx`. Sí hubo una apertura nueva posterior a `RefShaderCache`: `PlotManagerMap_LOC_INT.xxx` alrededor de `265000..270000 ms`. No se alcanzó `EntryMenu`.
+- Veredicto: **no termina en tiempo razonable con la build actual**. No hay una estimación finita de minutos: el guest deja de avanzar en `415 s` y entra en el bucle de dispatch, así que extrapolar el ritmo anterior sería inválido. El run fue parado manualmente tras confirmar ese no-progreso y no se lanzó el run de 40 minutos.
+
+### Muestreo por hilo del estancamiento (Ejecutor 1, 2026-11-18)
+- Instrumentación solo diagnóstica: cada salto indirecto registra el bloque guest objetivo por hilo; la IRQ toma una muestra por segundo con estado, bloque, bloques ejecutados, cambios y repeticiones. Build correcta y run único `out/threaddiag-20261118-200107/run.log`; se recogieron 61+ muestras, sin `[exc]`.
+- En la ventana: el hilo principal (`slot=0xffff`) ejecutó `9,619,892` bloques, con `9,196,264` cambios y `423,627` repeticiones. El worker `slot=14` hizo `9,255` bloques casi repetidos (`9,253` repeticiones, `1` cambio), pero `slot=15` hizo `16,784` bloques (`14,615` cambios) y `slot=17` `8,066` (`8,065` cambios). Los demás slots muestran actividad o permanecen RUNNABLE sin monopolizar el planificador.
+- Top-5 bloques por aparición en muestras: `0x163fdb0` (`fn_0x163fdb0`), `0x31480` (`fn_0x31480`), `0x5f21d0` (`fn_0x5f21d0`), `0x15ade60` (`fn_0x15ade60`) y `0x11a4a0` (`fn_0x11a4a0`). El PC host `0x400222ec` es `_recomp_indirect_jump` de `runtime/bare/dispatch_guest.S`; no es un bloque guest.
+- Conclusión binaria: **(a) hay progreso**, no (b) starvation ni (c) deadlock funcional. Un worker tiene un tramo de repetición/spin, pero otros workers y el principal continúan cambiando de bloque; el problema observado es coste de CPU/dispatch, no espera global.
+- Higiene: `git status --porcelain --untracked-files=all` no muestra binarios del juego, `.xxx`, logs ni artefactos; `out/` ya está excluido por `.gitignore`, y el juego está fuera del repositorio. No se añadió una regla innecesaria.
+
+### Live feed PM4 para `me1_replay --live` (Ejecutor 2, 2026-11-18)
+- `runtime/bare/gnm/gnm_driver.c` acumula los DCB/CCB enviados (`live_append`) y en `sceVideoOutSubmitFlip` escribe `C:\Temp\me1_frame.pm4` con formato `u32 LE tamaño + bytes PM4 raw`, seguido de `C:\Temp\me1_seq` (1 byte de secuencia incrementado por frame).
+- El puntero del ring se resetea tras cada flush; el contador de secuencia se actualiza solo cuando el fichero de frame ya está escrito.
+- Requiere que `C:\Temp` exista en el host.
+- Directorio configurable: `scripts/run-runtime.ps1 -LiveDir <dir>` (por defecto `C:\Temp\`) crea el directorio, exporta `ME1_LIVE_DIR` y lo pasa al guest como `-semihosting-config ...,arg=ME1_LIVE_DIR=<dir>`; `gnm_driver.c` lo lee con `SYS_GET_CMDLINE` en el primer flip (el runtime bare-metal no ve el entorno del host). Sin el argumento usa `C:/Temp/`. Para dos QEMU simultáneos, usar directorios distintos y sin espacios (p. ej. `-LiveDir C:\Temp\me1a` y `-LiveDir C:\Temp\me1b`); `me1_replay --live` debe leer del mismo directorio. El log muestra `[live] frame path <ruta>`.
+- Prueba (2026-11-18, commit `ebce666`):
+  - Instancia única `run-runtime.ps1 -Seconds 100 -LiveDir C:\Temp\me1a -Log out\run-a.txt`: el log muestra `[live] frame path C:/Temp/me1a/me1_frame.pm4` y en `C:\Temp\me1a` aparecen `me1_frame.pm4` y `me1_seq`. Sin `-LiveDir` (ruta por defecto) se llega a 3 flips en 77 s, como antes.
+  - Dos instancias en paralelo desde el mismo worktree (`me1a`/`run-a.txt` y `me1b`/`run-b.txt`): ninguna falla (sin `[exc]`, stderr vacío) y cada una escribe solo su log, pero **las dos avanzan unas 8 veces más despacio** (~0,4 KB/s de log cada una frente a ~3,2 KB/s en solitario). Ninguna llega al primer flip ni en 100 s ni en 200 s, así que no se crea ningún `me1_seq` y la independencia de los dos canales aún no está comprobada en ejecución. Cada QEMU usa un núcleo completo y hay memoria libre (14,7 GB). La causa está sin aislar: puede ser que las dos instancias compartan los ficheros relativos del worktree (`out/gnm/*` y lecturas de datos del juego) o el mismo ELF.
+  - Estado: dos instancias en paralelo: ~8× más lentas y sin flips; causa no identificada, probable contención; pendiente. `-LiveDir` se deja como está (la separación de canales es correcta por diseño).
+### Inventario de port a NRO Switch 2 (Ejecutor 1, 2026-11-18)
+- Añadido `docs/switch2-port.md`, sin cambios de código: tabla de acoplamientos bare/QEMU → libnx/OunceVK para arranque EL0, memoria, SD/FS, hilos, IRQ/reloj, contexto, Bink, GNM/Vulkan y AOT/JIT.
+- El documento fija el orden de portado y distingue bloqueantes del esqueleto. Marca como pendientes de confirmar contra el SDK los nombres específicos de surface OunceVK y code-memory; no se inventan APIs locales inexistentes.
+### Verificación contra SDK Switch 2 (Ejecutor 1, 2026-11-18)
+- Inspeccionado `/opt/devkitpro` en WSL: `libounce/include/switch/kernel/jit.h` declara `JitType_CodeMemory`, `jitCreate`, `jitTransitionToWritable`, `jitTransitionToExecutable`, `jitGetRwAddr`, `jitGetRxAddr` y `jitClose`.
+- `libounce/include/switch/kernel/svc.h` confirma que `svcSetMemoryPermission` prohíbe `Perm_X`; `libounce` implementa la ruta JIT mediante CodeMemory o los hooks `__nx_jit_*`. `portlibs/switch2/include/kaihen.h` confirma `kaihenMapJitAlias`, `kaihenPublishJitAlias` y `kaihenJitPublishRanges`.
+- OunceVK verificado: `vulkan/vulkan_vi.h` declara `vkCreateViSurfaceNN`; `switch/display/native_window.h` declara `nwindowGetDefault`; `switch2/services/vi2.h` declara `vi2Initialize`, `vi2OpenDefaultDisplay`, `vi2CreateLayer` y `vi2PresentLayer`. `docs/switch2-port.md` actualizado con estas rutas y el veredicto **JIT sí: `jitCreate` + transiciones `jitTransition*`**.
+
+### Lanzamiento por NetLoader con log (Ejecutor 2, 2026-11-18)
+- `scripts/nxlink_run.sh [--dry-run] <nombre> [IP]` lanza `dist/<nombre>.nro` por NetLoader con `nxlink` y guarda la salida en `out/nxlink-<nombre>-<YYYYmmdd-HHMMSS>.log` (tee), imprimiendo al final la ruta del log. `<nombre>` es cualquier nombre base de NRO en `dist/` (sin lista blanca; solo se rechazan nombres vacíos, `.`, `..` o con `/`/`\`). IP por defecto `192.168.1.36` o `$SWITCH_IP`.
+- `--list` imprime los NRO de `dist/` con su veredicto del checker (PASS/FAIL). Antes de lanzar comprueba que `nxlink` existe (`/opt/devkitpro/tools/bin/nxlink`, o `$NXLINK`) y que el NRO pasa `scripts/check_nro.py` (un `FAIL` en `libounce`/NACP/… aborta); avisa de pulsar **Y** (NetLoader) en hbmenu. `--dry-run` imprime el comando exacto y la ruta del log sin lanzar nada.
+- WSL está en **red reflejada** (NAT de Windows, sin `portproxy`): la Switch alcanza el host por la IP de Windows (`192.168.1.36`), no hace falta abrir puertos.
+- `nxlinkStdio` solo emite si el NRO llega por NetLoader: la salida redirigida por `nxlinkStdio` se ve en el tee únicamente cuando hbmenu recibe el NRO vía `nxlink -s`, no al lanzarlo desde la SD.
+
+### Módulo de memoria ejecutable JIT (Ejecutor 1, 2026-11-18)
+- Añadido `runtime/switch/source/jit.c` y `runtime/switch/Makefile.jit`; el NRO crea un buffer `Jit` de 4 KiB, obtiene el alias RW, genera `mov w0,#42; ret`, hace `armDCacheFlush`, publica RW→RX, ejecuta el alias RX y registra tiempos.
+- Cada error de montaje, `jitCreate` o transición queda en `sdmc:/jit.log` como `JIT_FAIL <paso> 0x<Result>`; el éxito queda como `JIT_OK <valor> create_ms=<ms> rx_ms=<ms>`. No se usa `mprotect` ni `svcSetMemoryPermission(Perm_X)`.
+- Build limpia en WSL: `make -f Makefile.jit clean all` con `/opt/devkitpro`; genera `dist/jit.nro`, ELF AArch64, tamaño **344120 bytes**, sin warnings. No se ejecutó en Windows ni en consola; queda pendiente copiar el NRO a la SD y confirmar la línea de `jit.log` en hardware.
+
+### Medición de arena JIT, segundo hilo y reciclaje (Ejecutor 1, 2026-11-18)
+- Ampliado `runtime/switch/source/jit.c`: fase A hace una única `jitCreate` de **32 MiB** y registra `ARENA_OK` con objeto, RW y RX, o `ARENA_FAIL jitCreate 0x<Result>`.
+- Tras publicar la arena con `armDCacheFlush` sobre los 32 MiB y transición RW→RX, fase B crea el hilo con `svcCreateThread`, arranca y espera el hilo; este ejecuta el stub RX y registra `THREAD_OK value=42` con los `Result` de create/start/wait/close, o `THREAD_FAIL <paso> 0x<Result>`.
+- Fase C cierra la arena y ejecuta `jitCreate` de 8 MiB; registra `RECYCLE_OK` solo si la creación y cierre de reciclaje funcionan, o `RECYCLE_FAIL <paso> 0x<Result>`.
+- Build limpia WSL: `make -f Makefile.jit clean all`, sin warnings nuevos; `dist/jit.nro` AArch64 de **368696 bytes**. Verificadas las cadenas de las tres familias de líneas y ausencia de `mprotect`, `svcSetMemoryPermission`, semihosting y MMIO QEMU. La ejecución real y `sdmc:/jit.log` quedan pendientes de consola.
+
+### Hito #4: NRO mínimo con corpus liftado (Ejecutor 1, 2026-11-18)
+- Seleccionado `out/lift-elf/code_212.o`: `nm -u` muestra una sola dependencia, `_fn_0x1cf4d00`; se evita `runtime/bare/` y se proporciona un stub local que deja el retorno guest `x19=0`. El primer bloque real es `_fn_0xb3ded0` (guest `0xb3ded0`). `code_426.o` también tenía una dependencia, pero no se incluyó.
+- Añadidos `runtime/switch/source/lift_probe.c`, `lift_call.S`, `lift_helper.S` y `Makefile.lift`. El wrapper inicializa `x28` al estado guest de 64 MiB y `x26` a `0x1000`; la tabla es `{u32 guest_addr, u32 offset}` y se localiza por `guest_addr` antes de llamar al bloque.
+- `__lift_begin` se define como el símbolo relocable `_fn_0xb3ded0`, al borde del corpus seleccionado; el offset observado es cero. El enlace es PIE `ET_DYN`, AArch64 y contiene `.relr.dyn`; no se usa `.symtab` ni `runtime/bare/`.
+- Build WSL limpia: `make -f Makefile.lift clean all`, sin warnings nuevos; `dist/lift.nro` mide **356408 bytes**. Verificadas cadenas `TABLE_OK`, `BLOCK_OK`, `BLOCK_FAIL` y ausencia de referencias a `runtime/bare`/semihosting en el NRO. Falta ejecutar en consola para confirmar la línea requerida `BLOCK_OK` en `sdmc:/lift.log`.
+- 2026-11-18 — Alineación de NROs con el probe Switch 2: la comparación real mostró que
+  `probe/nro/Makefile` usa `libounce/switch2_rules`, `SWITCH2_CPU` (`cortex-a78c+crypto`),
+  specs de libounce y `-lkaihen -lnx`, mientras `runtime/switch` usaba las reglas/specs
+  de libnx y `cortex-a57`. `Makefile`, `Makefile.jit` y `Makefile.lift` ahora replican
+  las reglas Switch 2, overlay de portlibs y enlace kaiHEN; los tres NACP usan la misma
+  metadata que el probe (`me1-sw2 probe`, `me1-sw2`, `1.0`). Builds limpias de los tres
+  NRO terminaron sin warnings nuevos. `readelf` confirma `ET_DYN`, PIE y RELR en
+  `lift/jit/runtime-io`, y sus NACP contienen la metadata del probe. La verificación en
+  consola queda pendiente; no se solicita hasta confirmar que desapareció el aviso.
+- 2026-11-18 — Instrumentado `probe/nro`: `probe_mark` escribe y cierra cada
+  marcador en `sdmc:/probe.partial`; registra `BOOT`, `SD_OK` y `SEC01`–`SEC14`
+  con `BEGIN` y `OK`/`FAIL 0x...` alrededor de cada bloque, sin alterar el orden
+  ni la lógica. `probe/nro/Makefile` ahora publica `dist/probe.nro`. Build limpia
+  con `/opt/devkitpro` terminada sin warnings nuevos. Falta confirmar en consola
+  que `probe.partial` conserva la última sección al morir el proceso.
+- 2026-11-18 — `runtime/switch/Makefile.lift` regenera `build-lift/lift_table.c`
+  con `scripts/gen_lift_table.py --elf out/me1_arm64.elf` antes de compilar
+  `lift_probe.o`; se eliminó la tabla manual. La tabla contiene **75320** entradas,
+  hash corto **81e271d0**, y para `0xb3ded0` genera offset **0x028f45ac**.
+  Comprobación independiente: `__lift_begin=0x40035fb0` y
+  `_fn_0xb3ded0=0x4292a55c` en el ELF, diferencia `0x028f45ac`. El NRO registra
+  `TABLE_SRC <n> <hash>` y la build limpia termina sin warnings.
+
+### Instrumentación pre-main del probe (Ejecutor 1, 2026-11-18)
+- `probe_mark` es visible desde `probe.h` y `userAppInit` escribe `APPINIT_OK`
+  como marcador mínimo del hook que libounce invoca al final de `__appInit`.
+  `MAIN` es la primera marca de `main`: su ausencia indica bloqueo antes de
+  entrar en `main`; la ausencia de `APPINIT_OK` indica bloqueo anterior a ese
+  hook. `CONSOLE_OK` confirma el retorno de `consoleInit` y `PAD_OK` confirma
+  la configuración HID, que ahora se difiere hasta `show_summary`.
+- `blk_entorno` escribe `B1_SETSYS`, `B1_KAIHEN` y `B1_SET` inmediatamente antes
+  de las tres inicializaciones/IPC correspondientes. La última marca presente
+  acota el bloqueo dentro de la sección 1 sin cambiar sus retornos.
+- En `run_block`, `SECxx_TIMEOUT` se persiste antes de `out_write_pending` y de
+  `file_appendf`, para que sobreviva aunque la escritura del log se bloquee.
+  `SECxx_OK`/`SECxx_FAIL` mantienen su significado para los demás estados.
+- Build limpia: `make clean && make` en `probe/nro` con `/opt/devkitpro`, sin
+  warnings nuevos; `dist/probe.nro` contiene todas las cadenas. No se ejecutó
+  en consola; la observación de `probe.partial` sigue pendiente.
+
+### NRO smoke incremental pre-`main` (Ejecutor 1, 2026-11-18)
+
+| Variante | Qué inicializa | Si vuelve al menú / si cuelga |
+|---|---|---|
+| `SMOKE0` (`SMOKE_LEVEL=0`, `dist/smoke.nro`) | `__appInit` solo retorna; `main` solo duerme 5 s con `svcSleepThread` | Si vuelve, el loader y la entrada/salida a `main` sobreviven sin servicios; si se congela, el fallo está antes de cualquier llamada de aplicación. |
+| `SMOKE1` (`SMOKE_LEVEL=1`) | Añade únicamente `smInitialize` en `__appInit` | Si SMOKE0 vuelve y SMOKE1 se congela, el aislamiento apunta a `sm`; si vuelve, `sm` no es la causa. |
+| `SMOKE2` (`SMOKE_LEVEL=2`) | Añade `nxlinkStdio` a SMOKE1 | Si SMOKE1 vuelve y SMOKE2 se congela, el aislamiento apunta a socket/nxlink; si vuelve, esa ruta no es la causa. |
+| `SMOKE3` (`SMOKE_LEVEL=3`) | Añade `consoleInit`, texto y `consoleUpdate` en `main` a SMOKE2 | Si SMOKE2 vuelve y SMOKE3 se congela, el aislamiento apunta a consola; si vuelve, la consola tampoco es la causa. |
+| `probe-v1` | Inicialización completa de libounce y montaje SD | Comparar con la primera variante que falle acota el servicio añadido; `fsdevMountSdmc` solo queda implicado si SMOKE3 vuelve y `probe-v1` se congela. |
+
+El smoke se construye con `switch2_rules`, `SWITCH2_CPU`, `-D__SWITCH2__`,
+`-lkaihen -lnx` y `SMOKE_LEVEL` (por defecto `0`). Para regenerar la variante
+por defecto: `make clean && make` desde `probe/smoke` (o, desde el repositorio,
+`make -C probe/smoke clean all`). Para las variantes posteriores, usar
+`make -C probe/smoke clean all SMOKE_LEVEL=1`, `=2` o `=3`; cada nivel añade
+una sola dependencia al anterior. La SMOKE0 comprobada en `smoke.elf` tiene
+`__appInit` como `ret` inmediato y no contiene referencias a
+`smInitialize`, `socketInitializeDefault`, `nxlinkStdio`, `fsInitialize` ni
+`fsdevMountSdmc`; `dist/smoke.nro` contiene `OUN0` exactamente en el offset
+304. Build limpia sin warnings; no se ejecutó en consola ni se probó FTP.
+
+Para dejar las tres variantes ejecutables a la vez se usa `make dist-all` desde
+`probe/smoke`: genera `dist/smoke.nro` (SMOKE0), `dist/smoke2.nro` (SMOKE2) y
+`dist/smoke3.nro` (SMOKE3), y recompila SMOKE0 al final para conservar el
+artefacto por defecto. SMOKE2 y SMOKE3 marcan por `write(1,...)`, sin `printf`
+bufferizado, en este orden: `M_SM` antes de `smInitialize`, `M_NX` después de
+`nxlinkStdio`, `M_SLEEP` antes de `svcSleepThread` y `M_DONE` al regresar.
+La prueba se ejecuta siempre en el orden 0 → 2 → 3: si SMOKE0 se congela, el
+fallo es previo a servicios de aplicación; si 0 vuelve y 2 no, la última marca
+(`M_SM` o `M_NX`) identifica `sm` o `nxlink`; si 2 vuelve y 3 no, el fallo está
+en `consoleInit`/presentación. Si 3 vuelve, se puede continuar con `probe-v1`
+para aislar `fs` y `fsdevMountSdmc`.
+
+### NRO Vulkan de presentación (Ejecutor 1, 2026-11-18)
+
+- Base: `ouncebrew/ounce-devkit/examples/vulkan-clear` en el commit MIT
+  `5e957599bd498643d82e5470aec80da67a12685d`. El ejemplo no estaba instalado
+  bajo `/opt/devkitpro`; se contrastó la copia pública fijada antes de adaptar
+  `runtime/switch/Makefile.present` y `runtime/switch/source/present.c`.
+- La adaptación elimina `freopen` a `sdmc:/vulkan-clear.log`, no usa ROMFS ni
+  assets, consulta capabilities/formats/extents/modes, prefiere tres imágenes
+  `R8G8B8A8_UNORM`/`SRGB_NONLINEAR` y `MAILBOX`/`FIFO`, y limpia cada imagen con
+  un patrón RGB animado. Las esperas de fence y acquire están limitadas a 1 s;
+  el bucle dura aproximadamente 5 s y termina limpiamente.
+- Los fallos escriben directamente por `write(1,...)` como
+  `PRESENT_FAIL <etapa> 0x<Result>`; cada segundo se registra
+  `PRESENT_OK frame=N` por nxlink. No se toca `runtime/bare`.
+- Regeneración: `source /opt/devkitpro/devkita64.sh && make -C runtime/switch -f Makefile.present all`.
+  Prueba de formato previa a consola: `python scripts/check_nro.py
+  dist/present.nro`. Debe dar `RESULT: PASS`; en consola se espera un patrón
+  de color cambiante y una línea `PRESENT_OK frame=N` por segundo durante unos
+  5 s, seguido de salida limpia.
+- Comprobado: `dist/present.nro` es PIE/RELR Switch 2, contiene `OUN0` en
+  `304`, y contiene `PRESENT_OK`/`PRESENT_FAIL`. También terminaron en verde
+  las builds de `runtime-io`, `jit` y `lift`; esta última regeneró sus 75320
+  entradas como de costumbre.
+
+### NRO Vulkan escalonado (Ejecutor 1, 2026-11-18)
+
+- Añadido `dist/vkdiag.nro` con `runtime/switch/Makefile.vkdiag` y
+  `source/vkdiag.c`. La sonda incluye `present.c` con `VKDIAG`, por lo que
+  comparte toda la implementación Vulkan y no cambia el comportamiento de
+  `present.nro`.
+- La secuencia por `write(1,...)` es exactamente
+  `VK_INSTANCE_OK`, `VK_DEVICE_OK`, `VK_SWAPCHAIN_OK`, `VK_FRAME_OK` y
+  `VK_DONE`. Los errores salen como `VK_FAIL <etapa> 0x<Result>` y terminan
+  con código no cero. Ejecuta tres frames y destruye los recursos sin esperar
+  cinco segundos.
+- Orden de prueba en consola: primero `vkdiag.nro`, después `present.nro`.
+  Si se detiene antes de `VK_INSTANCE_OK`, el problema está en la creación
+  del driver/instance (`nv`); tras esa marca y antes de `VK_DEVICE_OK`, en
+  selección de dispositivo/cola; tras `VK_DEVICE_OK` y antes de
+  `VK_SWAPCHAIN_OK`, en WSI (capabilities, formato, extent o present mode);
+  tras `VK_SWAPCHAIN_OK` y antes de `VK_FRAME_OK`, en acquire/commands/submit
+  o la primera presentación. `VK_DONE` confirma la salida limpia de la sonda.
+- Regeneración: `source /opt/devkitpro/devkita64.sh && make -C runtime/switch
+  -f Makefile.vkdiag clean all`. Verificación previa: `python
+  scripts/check_nro.py dist/vkdiag.nro` y `strings dist/vkdiag.nro` para las
+  cinco marcas. No se toca `runtime/bare` ni la funcionalidad de `lift`,
+  `jit` o `runtime-io`.
+
+## Protocolo de prueba en consola
+
+Ejecutar las filas en este orden, siempre con el NRO indicado y leyendo el
+log que guarda `scripts/nxlink_run.sh` en `out/nxlink-<nombre>-*.log`. El
+script comprueba el formato antes de lanzar cada artefacto. Cuando se use la
+comprobación local, `--dry-run` va antes del nombre: `bash
+scripts/nxlink_run.sh --dry-run probe`.
+
+| Orden | Comando | Log esperado | Interpretación de fallo o cuelgue |
+|---:|---|---|---|
+| 1 | `bash scripts/nxlink_run.sh probe` | `APPINIT_OK`, `MAIN`, `CONSOLE_OK`, `BOOT`, `SD_OK`, `PAD_OK` y la familia `SEC_` (los nombres `SEC01_BEGIN`/`SEC01_OK` hasta `SEC14_*` se forman dinámicamente). Log SD: `sdmc:/probe.txt` (ya existente). | Sin `APPINIT_OK`: bloqueo en `__appInit`/libounce; sin `MAIN`: antes de `main`; sin `CONSOLE_OK`: consola; falta `SD_OK`: montaje/log SD; un marcador dinámico `SEC_` de timeout identifica el bloque HID/servicio que cuelga. |
+| 2 | `bash scripts/nxlink_run.sh smoke` | No hay marcas de servicio; vuelve tras la espera de 5 s. | Si no vuelve, el fallo es anterior a servicios de aplicación; esta variante no prueba nxlink. |
+| 3 | `bash scripts/nxlink_run.sh smoke2` | `M_SM`, `M_NX`, `M_SLEEP`, `M_DONE`. | Falta `M_SM`: `smInitialize`; falta `M_NX`: `nxlinkStdio`/socket; falta `M_DONE`: espera o retorno del proceso. |
+| 4 | `bash scripts/nxlink_run.sh smoke3` | Las marcas de `smoke2` y texto `SMOKE3 OK`; vuelve tras la espera. | Si `smoke2` termina pero `smoke3` cuelga, el problema está en `consoleInit`/presentación básica. |
+| 5 | `bash scripts/nxlink_run.sh vkdiag` | `VK_INSTANCE_OK`, `VK_DEVICE_OK`, `VK_SWAPCHAIN_OK`, `VK_FRAME_OK`, `VK_DONE`; espejo SD: `sdmc:/vkdiag.log` (append, flush/fsync por línea). | Antes de `VK_INSTANCE_OK`: driver/instance (`nv`); antes de `VK_DEVICE_OK`: dispositivo/cola; antes de `VK_SWAPCHAIN_OK`: WSI/capabilities/formato/extent; antes de `VK_FRAME_OK`: acquire, comandos, submit o primera presentación. `VK_FAIL <etapa> 0x<Result>` da el error Vulkan. |
+| 6 | `bash scripts/nxlink_run.sh present` | Patrón cambiante y `PRESENT_OK frame=N` aproximadamente cada segundo durante ~5 s; salida limpia; espejo SD: `sdmc:/present.log` (append, flush/fsync por línea). | `PRESENT_FAIL <etapa> 0x<Result>` identifica la etapa Vulkan; si `vkdiag` pasó pero aquí falla, revisar el bucle/esperas de presentación. |
+| 7 | `bash scripts/nxlink_run.sh pad` | `PAD_INIT_OK style=... active=...`, `PAD_STYLE ...`, `PAD_STICKS lx=... ly=... rx=... ry=...`; al pulsar botones, un `PAD_BTN <nombre>` por transición; `PAD_NO_INPUT` si no hay fuente tras ~3 s; `PAD_DONE` a ~10 s; espejo SD: `sdmc:/pad.log` (append, flush/fsync por línea). | Sin `PAD_INIT_OK`: init/canal nxlink; `PAD_NO_INPUT`: no hay mando/fuente activa (la máscara y estilos distinguen HID sin fuente); sticks siempre cero con mando conectado: HID mudo; `PAD_FAIL 0x<Result>`: fallo de nxlink con código no cero. |
+| 8 | `bash scripts/nxlink_run.sh lift` | `TABLE_SRC`, `TABLE_OK`, `BLOCK_OK`; después vuelve al menú tras la espera de `+`. Log SD: `sdmc:/lift.log` (ya existente). | `TABLE_FAIL fsdevMountSdmc`: SD/FS; falta `TABLE_OK`: tabla PIE/RELR; `BLOCK_FAIL`: dirección no está en la tabla; cuelgue tras `BLOCK_OK`: corpus liftado o wrapper. |
+| 9 | `bash scripts/nxlink_run.sh runtime` | `APPINIT_OK`, `MAIN`, `RUNTIME_SM_OK`, `RUNTIME_NXLINK_OK`, `RUNTIME_CONSOLE_OK`, `RUNTIME_PAD_OK`, `RUNTIME_FS_OK`, `RUNTIME_NATIVE_OK`, `RUNTIME_NATIVE_DONE`, `RUNTIME_READY`, `RUNTIME_FRAME_OK` y `RUNTIME_DONE`; además presenta frames hasta pulsar `+` o terminar el límite. Espejo SD: `sdmc:/runtime.log` (append, flush/fsync por línea; sustituye al antiguo `runtime.partial`). | Falta `RUNTIME_NATIVE_OK`: despacho nativo; falta `RUNTIME_READY`: Vulkan; falta `RUNTIME_FRAME_OK`: acquire/submit/present; el corpus PIE/RELR aún no está enlazado en este esqueleto. |
+| 10 | `bash scripts/nxlink_run.sh io` | `IO_SD_OK`, `IO_PATH` o `IO_NOPATH`, `IO_OPEN_OK`, `IO_STAT <tamaño>`, `IO_READ_OK`, `IO_HASH <fnv1a64>` y `IO_DONE`; espejo SD: `sdmc:/io.log` (flush por línea). Lee la ruta de `sdmc:/me1_io_path.txt` (por defecto `me1/BioGame/CookedOrbis/Coalesced_INT.bin`). | `IO_SD_FAIL`: SD/fs; `IO_OPEN_FAIL`/`IO_NOTFOUND`: fichero no encontrado; `IO_READ_SHORT`: lectura corta; `IO_READ_FAIL`: error de lectura; el `IO_HASH` se contrasta con el FNV-1a 64 de los primeros 64 KiB calculado en host. |
+
+`runtime-io` y `jit` son comprobaciones funcionales posteriores si las filas
+anteriores pasan: `bash scripts/nxlink_run.sh runtime-io` debe mostrar
+`runtime-io: sdmc mounted`, tamaño/lectura y `pulsa + para salir`; un
+`ERROR:` identifica FS, configuración o VFS. `bash scripts/nxlink_run.sh jit`
+debe mostrar `ARENA_OK` y `THREAD_OK`; `ARENA_FAIL` identifica SD/JIT y
+`THREAD_FAIL` identifica transición, creación, espera o retorno del hilo.
+
+### Hito #3: esqueleto nativo `runtime.nro` (Ejecutor 1, 2026-11-18)
+
+- Añadidos `runtime/switch/source/runtime.c` y `Makefile.runtime`. El NRO
+  reutiliza la implementación Vulkan de `present.c` sin duplicarla, inicializa
+  SM/socket (`smInitialize` + `nxlinkStdio`), consola, HID con ocho jugadores,
+  SD y el bucle `padUpdate` + presentación.
+- `userAppInit` y `main` dejan `APPINIT_OK`/`MAIN`; la ejecución publica
+  `RUNTIME_SM_OK`, `RUNTIME_NXLINK_OK`, `RUNTIME_CONSOLE_OK`, `RUNTIME_PAD_OK`,
+  `RUNTIME_FS_OK`, `RUNTIME_NATIVE_OK`, `RUNTIME_NATIVE_DONE`, `RUNTIME_READY`,
+  `RUNTIME_FRAME_OK` y `RUNTIME_DONE` en `sdmc:/runtime.log` (append con
+  flush/fsync) y por nxlink. Si falla el montaje SD, conserva stdout y emite
+  `RUNTIME_FS_FAIL` sin abortar por esa causa; si falla nxlink, continúa con
+  stdout y emite `RUNTIME_NXLINK_FAIL`.
+- `RUNTIME_NATIVE_OK` procede de un despacho nativo mínimo aislado; el corpus
+  liftado todavía no se enlaza en este NRO. Queda pendiente conectarlo como
+  PIE/RELR cuando se cierre su frontera de imports, sin tocar `runtime/bare/`.
+- Build limpia: `source /opt/devkitpro/devkita64.sh && make -f Makefile.runtime
+  clean all` sin warnings. `dist/runtime.nro` pasa `scripts/check_nro.py` y
+  contiene las marcas anteriores; las builds de `runtime-io`, `present`,
+  `pad`, `vkdiag`, `lift` y `jit` también terminan sin warnings nuevos.
+- Prueba: `bash scripts/nxlink_run.sh runtime`. Log esperado:
+  `out/nxlink-runtime-*.log` con las marcas anteriores y un frame visible;
+  pulsar `+` termina el bucle. La ausencia de `RUNTIME_FRAME_OK` acota el
+  fallo a acquire/submit/presentación.
+
+### NRO de E/S de assets `io.nro` (Ejecutor 2, 2026-11-19)
+
+- Añadidos `runtime/switch/source/io_probe.c` y `runtime/switch/Makefile.io`
+  (sin tocar los demás `Makefile.*` ni fuentes). El NRO monta SD
+  (`fsdevMountSdmc`), lee la ruta objetivo de `sdmc:/me1_io_path.txt` (una
+  línea, sin `\r`; si no existe usa la ruta por defecto
+  `me1/BioGame/CookedOrbis/Coalesced_INT.bin` y marca `IO_NOPATH`), la abre con
+  `me1_io_open` del backend switch (`runtime/vfs/me1_io_switch.c`, fs de
+  libounce con raíz `sdmc:/`), informa `me1_io_stat` (tamaño), lee los primeros
+  64 KiB y registra el hash FNV-1a 64 (`IO_HASH`) para contrastarlo con el host.
+- Registro línea a línea con flush en `sdmc:/io.log` y por stdout (nxlink) si
+  está disponible. Cada error tiene una marca propia y ninguna ruta crashea:
+  `IO_SD_FAIL` (SD ausente), `IO_OPEN_FAIL`/`IO_NOTFOUND` (fichero no
+  encontrado), `IO_READ_SHORT` (lectura corta), `IO_READ_FAIL` (error de
+  lectura).
+- Build limpia WSL: `make -f Makefile.io clean all` sin warnings; `dist/io.nro`
+  (352312 bytes) pasa `scripts/check_nro.py`, contiene todas las marcas
+  (`strings`) y `bash scripts/nxlink_run.sh --dry-run io` resuelve. Las builds
+  de `runtime-io`, `jit`, `lift`, `pad`, `present`, `vkdiag` y `runtime`
+  también terminan sin warnings.
+- Contraste del hash en host (primeros 64 KiB del mismo fichero, FNV-1a 64 con
+  offset `0xcbf29ce484222325` y primo `0x100000001b3`):
+
+      python3 -c "import functools,pathlib,sys;b=pathlib.Path(sys.argv[1]).read_bytes()[:65536];print(f'{functools.reduce(lambda h,c:((h^c)*1099511628211)&0xffffffffffffffff,b,14695981039346656037):016x}')" <fichero>
+
+- Prueba: `bash scripts/nxlink_run.sh io`. Log esperado: `out/nxlink-io-*.log`
+  con las marcas; quedan en la tarjeta `sdmc:/io.log` y
+  `sdmc:/me1_io_path.txt`. El `IO_HASH` debe coincidir con el FNV-1a 64 de los
+  primeros 64 KiB calculado en host.
+
+### Análisis de logs de la microSD (Ejecutor 2, 2026-11-19)
+
+- `python scripts/analyze_sd_logs.py --dir <carpeta-con-logs> [--file <ruta>]`
+  resume los logs copiados de la microSD (`probe.txt`, `lift.log`,
+  `present.log`, `vkdiag.log`, `pad.log`, `runtime.log`, `io.log`) con una
+  línea por prueba (`PASS`, `FAIL (falta X)`, `FAIL (X)` o `NO EJECUTADO`; los
+  ausentes son «no ejecutado», nunca fallo) y, con `--file`, contrasta el
+  `IO_HASH` de `io.log` contra el FNV-1a 64 de los primeros 64 KiB; la tabla del
+  protocolo es la fuente de verdad y el test `tests/test_analyze_sd_logs.py`
+  falla si `PROGRESS.md` menciona una marca que el script no conoce.
+### Incidente del volumen (2026-11-19 00:18)
+
+- Se perdió el historial local de Git (`.git` quedó con 0 objetos), junto con
+  `out/`, `dist/`, las capturas y el volcado del juego.
+- Sobrevive el árbol restaurado de 832 ficheros idénticos al último master;
+  el worktree de E2 conserva `out/` y `dist/` como copia de recuperación.
+- Procedimiento seguido: copiar desde el worktree de E2 `dist/`, `out/gnm/`,
+  `out/lift/`, `out/lift-elf/`, `out/lift-gen/`, `out/lift_table.c`,
+  `out/link-objects.rsp` y `out/me1_arm64.elf` sin borrar el origen; ejecutar
+  `git init`, conservar la configuración de identidad disponible, hacer
+  `git add -A` y crear el commit baseline; documentar este incidente y
+  confirmarlo en un commit separado. `out/` y `dist/` permanecen excluidos por
+  `.gitignore`.
+### Reconstrucción del corpus completo `runtime-lift.nro` (2026-11-19)
+
+- Reconstruidos el target aislado `runtime/switch/Makefile.runtime-lift`,
+  `runtime_lift.c`, `runtime_lift_support.S` y el cambio final de
+  `tools/gen_shims.py`; no se tocó `runtime/bare/` ni los Makefiles de los
+  ocho NRO existentes.
+- `tools/gen_shims.py` genera 1.556 stubs y coincide exactamente con los
+  1.556 `_shim_*` indefinidos del corpus; `_shim_host` del superviviente era
+  un falso positivo de `trampoline_arm64.s`.
+- Build aislado: `make -f Makefile.runtime-lift all` completado en WSL.
+  `dist/runtime-lift.nro` pasa `scripts/check_nro.py` como PIE/RELR y
+  `OUN0 platform=2`; tamaño: 901176 bytes. `strings` contiene
+  `LIFT_LINK_OK entries=75320`, `LIFT_BLOCK_ISOLATED` y
+  `LIFT_BLOCK_NOT_EXECUTED`. El ELF enlazado tiene 0 `_shim_*` indefinidos.
+
+### Anclaje del corpus completo (2026-11-19)
+
+- Se actualizo `runtime_lift.c` para pasar la direccion real de
+  `_fn_0xb3ded0` a `LIFT_BLOCK_ISOLATED` y se anadio
+  `-Wl,--no-gc-sections` despues de `switch.specs` en ambas fases del target.
+- Se anadieron placeholders en `lift_placeholders.c` para esos dos simbolos:
+  registran `LIFT_HLE_UNIMPL` una vez, hacen yield en `me1_yield` y devuelven
+  cero en Oodle. El enlace completo queda cerrado sin incorporar la HLE real.
+- Tras borrar solo los dos outputs explicitos, el build produjo un ELF de
+  254300440 bytes y `dist/runtime-lift.nro` de 117407800 bytes. `_fn_0xb3ded0`
+  esta definido y el mapa tiene 0 objetos `out/lift-elf/code_*.o` descartados.
+- `check_nro.py` pasa y el NRO contiene `LIFT_LINK_OK entries=75320`,
+  `LIFT_BLOCK_ISOLATED` y `LIFT_BLOCK_NOT_EXECUTED`. La HLE real (`libc_shims.c`,
+  `threads.c`, `pd3_entry.c`, `ooz_glue.cpp`) queda pendiente antes de ejecutar
+  bloques.
+
+### Primer arranque en consola (2026-11-19, bloqueado por conectividad)
+
+- El re-gate de `dist/runtime-lift.nro` paso: NRO de 117407800 bytes y
+  `scripts/check_nro.py` con `RESULT: PASS`.
+- La sonda TCP al endpoint FTP/nxlink `192.168.1.36:1337` no llego a la
+  consola: Python `socket.connect_ex` devolvio `TCP_RC=113` (No route to
+  host). Se detuvo el procedimiento sin copiar ni lanzar el NRO.
+
+### Inventario de dispatches compute y fix SPIR-V (2026-11-19, E2)
+
+- `renderer/replay/me1_replay.cpp`: el contador de shaders CS leia el offset SH
+  `0x208` (`COMPUTE_NUM_THREAD_Y`) en vez de `0x20c` (`COMPUTE_PGM_LO`); con la
+  correccion el replay cuenta los 18 `DISPATCH_DIRECT` y los 7 shaders CS unicos
+  de `out/gnm/frame.me1cap`.
+- `third_party/shadps4_shader/.../emit_spirv.cpp`: se anade
+  `SpvCapabilityGroupNonUniformVote` (los 6 shaders que emiten
+  `OpGroupNonUniformAny` la requerian). Los 7 modulos recompilados pasan
+  `spirv-val --target-env vulkan1.3` 7/7.
+- Documentado en `docs/cs-dispatch-inventory.md` (tabla de dispatches, shaders
+  unicos y veredicto).
+
+### Ejecución de los 18 DISPATCH_DIRECT en el replay (2026-11-19, E2)
+
+- `renderer/replay/me1_replay.cpp` ahora traduce los 7 shaders CS y graba los 18
+  `DISPATCH_DIRECT` en el command buffer Vulkan (`record_compute_passes`), un
+  descriptor set por dispatch (buffers guest/flatbuf, imágenes sampled/storage y
+  sampler). Los descriptores no resueltos (flatbuf parcial) se atan a dummy
+  zeroed (buffer 16 MiB, imágenes 4x32) para que el dispatch siga corriendo.
+- Para que los shaders (perfil Metal de shadPS4) ejecuten en desktop se habilita
+  en el device `robustBufferAccess`, `VK_EXT_image_robustness`, `shaderInt8/16/64`,
+  `storageBuffer8/16BitAccess` y `shaderStorageImageWriteWithoutFormat`. El push
+  constant `gcn_push_data` (280 B) supera los 256 B de NVIDIA: se recorta a
+  `maxPushConstantsSize` (estos shaders solo leen `buf_sizes[0..6]`). El formato
+  de imagen se elige por `is_integer` (R32G32B32A32_UINT/SFLOAT) para que el tipo
+  numérico case con el `OpTypeImage` (u32/f32).
+- Resultado: `me1_replay --headless` corre los 18 dispatches sin perder el device
+  (antes `VK_ERROR_DEVICE_LOST`). El PPM es idéntico al de `--no-compute`
+  (hash `d6c3b2f3…`): en el replay el compute escribe en imágenes Vulkan que el
+  draw no relee, así que la imagen no cambia; en el juego sí depende (el draw 0
+  muestrea `0xea06000`, salida de los dispatches 12/14/16).
+
+### Harness host AArch64 del bloque 0xb3ded0 (2026-11-19, pendiente)
+
+- Creado `runtime/host/` con Makefile, README, main y el include minimo de
+  Switch para compilar los placeholders; enlaza los 465 objetos presentes en
+  `out/lift-elf/`, `shims_gen.c`, soporte de dispatch, placeholders y los dos
+  trampolines bare que necesita el corpus. No se modificaron `runtime/bare/`,
+  `runtime/switch/Makefile*` ni `renderer/`.
+- Comando reproducible: `make -C runtime/host run`. Usa
+  `aarch64-linux-gnu-gcc` y `qemu-aarch64-static` con `-L /usr/aarch64-linux-gnu`.
+- Dos ejecuciones produjeron exactamente:
+  `HOST_LINK_OK`; `HOST_BLOCK_ENTER guest=0xb3ded0 entry=0x2d5a140`;
+  `HOST_BLOCK_FAULT signal=11 address=0x7726248`. El bloque falla al entrar,
+  antes de tocar HLE; inventario de placeholders tocados: ninguno.
+
+## runtime-lift: HLE real enlazada (lotes 1-2, 2026-11-19)
+`runtime/switch/Makefile.runtime-lift` enlaza ahora, sin editar `runtime/bare`:
+- **ooz real**: `runtime/bare/ooz/ooz_glue.cpp` (g++ devkitA64, `-DOOZ_HOST`) + `source/lift_hle_oodle.c` (reescritura del
+  wrapper `me1_oodle_decompress_guest` sin los `mem*` de `oodle_hle.c`, que chocarían con newlib; `ooz_malloc/free` -> malloc/free).
+- **libc_shims.c, libm_shims.c, heapwatch.c reales** (`hle_dispatch`, `me1_math_dispatch`, `me1_heapwatch_*`), compilados desde una
+  copia generada `sw_*.c` en la que solo cambia `extern uint8_t guest[];` -> `extern uint8_t *guest;` (el array de 3,5 GB de bare no cabe en un NRO).
+- `source/lift_hle_platform.c`: `guest` (puntero, **NULL: falta mapear la arena**), `me1_log/puts`, `me1_trace_budget`,
+  `me1_memcpy_note`, `shim_fret_bits/set`, blobs `toc_blob_*`/`filelist_*` vacíos (start==end).
+Build: NRO 117.551.160 B, enlaza sin undefined ni duplicados; `check_nro.py` PASS. Sin probar en consola.
+
+**Placeholders restantes** (`lift_placeholders.c`, cada uno imprime `LIFT_HLE_UNIMPL <sym>` una vez): `me1_yield`,
+`me1_current_slot`, `me1_thread_create/join/detach`, `me1_switch_to`, `me1_key_create/set/get`, `me1_sema_create/signal/wait`
+(threads.c/.S, planificador cooperativo de bare -> reescribir con hilos libounce); `recomp_lookup_guest`, `call_guest_cb`
+(guest_call.S/dispatch_guest.S -> despacho); `me1_gnm_dispatch` (gnm_driver.c, zona del renderer).
+**Sin enlazar aún**: `pd3_entry.c` (arranque/dispatch de bare), `trampoline.S` (enlace shim->hle_dispatch: los `_shim__*` de
+`shims_gen.c` siguen vacíos, así que `hle_dispatch` no se invoca todavía), `exceptions.S`, blobs reales (OrbisTOC.bin, filelist).
+**Bloqueante de diseño**: mapear la arena `guest` (3,5 GB) y fijar x28/mem_base coherente con el corpus liftado.
+
+## Arena guest + banco de host (lote 3, 2026-11-19)
+- `runtime/switch/source/lift_guest_arena.{h,c}` (portable): `lift_arena_map` (host: `mmap` 3,5 GiB NORESERVE; Switch: override de
+  `__libnx_initheap` con un único `svcSetHeapSize(arena + 192 MiB)`, la cola va a malloc; **sin probar en consola**),
+  `lift_arena_load_image` (imagen plana `out/lift/guest_image.bin`, offsets desde 0, x28 = base) y `lift_arena_init_state`
+  (argc/argv, TLS `[tcb+0x70]`, flag crt 0x2646958; mismas constantes que `pd3_entry.c`: ARGS 0x02F00000, STACK 0x02FB0000, TLS 0x02FEF000).
+- El `signal=11` en `0x7726248` era `x28` sin inicializar (el harness llamaba al bloque sin base). Ahora se entra con `call_guest_cb`
+  real (`runtime/bare/guest_call.S`, enlazado tal cual; se quita su placeholder) que fija x28/x27/x26 y preserva x19-x30/d8-d15.
+- `make -C runtime/host run` (2 ejecuciones idénticas): `HOST_ARENA_MAP rc=0 ... size=0xe0000000`, `HOST_IMAGE_LOAD bytes=41426944`,
+  `HOST_BLOCK_ENTER`, `HOST_BLOCK_DONE rax=0x2625d68`. Límite: con la celda `0x2625d60` a cero el bloque sale por el camino corto
+  (`JE` tras el primer load), así que **no se ha ejercitado `_fn_0x1cf4d00`/shims**; `_recomp_*` siguen siendo stubs silenciosos que devuelven 0.
+  El fallo SIGSEGV del harness imprime ahora addr, host_pc, x28, x26 y dirección relativa a la arena.
+- Host: `me1_oodle_decompress_guest` es un stub visible (`HOST_HLE_UNIMPL`); el real solo está en el NRO.
+- NRO: `runtime_lift.c` mapea la arena y carga `sdmc:/me1/guest_image.bin` (marcas `LIFT_ARENA`/`LIFT_IMAGE`); sigue sin ejecutar el bloque.
+  `runtime-lift.nro` 117.555.256 B, enlaza limpio, `check_nro.py` PASS. La imagen no se versiona (`out/` ignorado).
+- Pendiente (lote 4): `patch_imports` (slots GOT -> shims), enlazar `_shim__*` -> `hle_dispatch`, y `_recomp_indirect_*`/`recomp_lookup_guest` reales.
+
+## Despacho real + banco de host (lote 4, 2026-11-19)
+- **Corrección al lote 3**: la celda `0x2625d60` NO era cero; el bloque entraba en el bucle y llamaba a `_fn_0x1cf4d00` (= `wcscmp`,
+  NID `pNtJdE3x49E`), pero el stub silencioso de `_recomp_call_shim` devolvía 0 y daba un "acierto" falso (`rax=0x2625d68`).
+- Enlazado tal cual desde bare (copias `sw_*`/`bare_*` generadas con `sed`: sin BOM/CRLF, sin editar `runtime/bare`): `trampoline.S`
+  (`_recomp_call_shim` -> `host_shim_hit`), `dispatch_guest.S` (`_recomp_indirect_call/jump` -> `recomp_lookup_guest`) y `guest_call.S`.
+- Nuevos en `runtime/switch/source/`: `lift_dispatch.c` (`host_shim_hit` = resolución de nombre + `hle_dispatch` + traza `HOST_HLE_CALL
+  <shim> nid=.. site=..`; `me1_dispatch_external_c` visible `HOST_INDIRECT_UNMAPPED`; `lift_patch_imports` = GOT->identidad PLT, celdas de
+  objetos, guard de pila) y `lift_dispatch_support.S` (`lift_stub_common`: los `_recomp_*` que bare deja en `ret` -- spin_pause,
+  unsupported_instruction, vaeskeygenassist, vpcmp*, x87_fcos, save_jmp_record, setjmp/longjmp... -- ahora imprimen una vez
+  `LIFT_RECOMP_STUB <nombre>` preservando registros y flags; reemplaza a `runtime_lift_support.S`, eliminado).
+- `recomp_lookup_guest` = búsqueda binaria sobre `out/lift-gen/dispatch_gen.c` (75.320 filas, generado con
+  `tools/gen_dispatch_table.py out/lift out/lift-gen`, ya en el target `shims`); misma cuenta que `lift_table.c`. Se usa esta tabla
+  de punteros (reloc. PIE) y no `lift_table.c` porque los offsets de esta última dependen del layout del ELF de bare.
+- Entradas de import (`import_slots`, `me1_import_by_entry`, `me1_name_for`, `me1_identity_for`, `import_map`): generadas por
+  `tools/gen_imports.py`, `gen_objects.py`, `build_import_map.py`; sus entradas (manifest.json, import_map.json) faltaban en el árbol
+  restaurado y se copiaron a `out/pd3-gen`, `out/codex-imports/final`, `out/codex-guest/verified/manifest.json` desde el worktree de E2
+  (`out/` está ignorado: no versionado; hay que repetir la copia en un checkout limpio).
+- Host: se añade `guest_modules_synth.o` (5.201 shims sintéticos en `0x2782000+`) y la HLE real (`libc_shims`, `libm_shims`, `heapwatch`).
+  `ooz` real sigue solo en el NRO (no hay `aarch64-linux-gnu-g++` en WSL): en host `me1_oodle_decompress_guest` es stub visible.
+- Resultado `make -C runtime/host run` (2 ejecuciones, mismo md5 de las líneas `HOST_*`): `HOST_PATCH_IMPORTS rc=0`, 19 líneas
+  `HOST_HLE_CALL wcscmp nid=pNtJdE3x49E site=0x1cf4d00` (rdi=0x2f00000, rsi=0x1da7942..0x1da804e, ret=-104), `HOST_BLOCK_DONE rax=0x0`,
+  `HOST_SUMMARY hle_calls=19 last_shim=wcscmp`. rax=0 porque ninguna entrada de la tabla coincide con la cadena de prueba; no hay
+  placeholders HLE tocados ni `LIFT_RECOMP_STUB`.
+- NRO: `runtime-lift.nro` 119.136.312 B, enlaza sin undefined/duplicados, `check_nro.py` PASS; `runtime_lift.c` llama a
+  `lift_patch_imports` (marca `LIFT_PATCH_IMPORTS`) pero sigue sin ejecutar el bloque. Sin probar en consola.
+- Pendiente: hilos reales (`me1_thread_*`, `me1_yield`, claves, semáforos) sobre libounce; `call_guest_cb`/`me1_gnm_dispatch`;
+  ooz en host; ejecutar el bloque en el NRO; arrancar `_fn_0x80` en el banco y ver el primer placeholder tocado.
+
+## runtime-lift lote 5: hilos cooperativos, GNM real, controles del banco (2026-11-19)
+
+## Banco host: ruta de error FIOS y NULL en 0x6b6fd0 (2026-11-19)
+
+### Causa aislada (seguimiento)
+
+- La vtable del objeto global `0x2777c00` es `0x23dab98`; el slot virtual `+0xe8` es `_fn_0x16b5ab0`. Éste llama a `_fn_0x16b03f0` y propaga su estado negativo. En `_fn_0x161c7e0`, la comprobación `JS` inmediatamente posterior toma `L_fn_0x161c7e0_loc_0x161cbde`, fuerza `RBX=0` y retorna ese NULL al llamador. `code_137.o:0x6b6fd0` lo desreferencia y produce el `FAR=0`.
+- La ruta se comprobó con instrumentación temporal limitada a esas dos salidas y el log marcó `HOST_161C7E0_ZERO_PATH 2`; se retiró antes de reconstruir el banco. Por ello la causa no es una lectura mal mapeada ni un retorno inventado por FIOS: es la propagación del error de backend de archivo hacia un llamador que no comprueba NULL.
+- `sceFiosFileGetSizeSync` ya devuelve `FIOS_E_BAD_PATH` (`0xffffffff80820005`) para un fichero ausente; no fabrica tamaño, handle ni contenido. El corpus toma el resultado negativo y continúa: tras el MISS de `EpicInternal.txt` alcanza dos MISS de `BIOGame/CookedOrbis/Coalesced_INT.bin`.
+- Se corrigió la copia de plataforma de `dispatch_guest.S` (host y NRO, sin editar `runtime/bare`): tras `me1_diag_block`, `_recomp_indirect_call/jump` recargan `x0` desde el frame antes de `recomp_lookup_guest`. El hook ya no depende de que el diagnóstico preserve ese registro.
+- Con el despacho corregido, la llamada indirecta desde `0x6b6fca` se resuelve al corpus `0x161c7e0` (no es memoria mal mapeada). Esa función recibe `RDI=0x2777c00`, `RSI=0x1224c850`, `RDX=0`, devuelve `RAX=0`, y `0x6b6fd0` intenta desreferenciar ese retorno (`MOV RAX,[RAX]`): `FAR=0`, reproducido dos veces. Falta aislar por qué `0x161c7e0` retorna NULL; no se cambió FIOS para fingir que existen assets.
+
+- `lift_threads.c` (hilos/claves/semáforos cooperativos sobre `bare/threads.S` copiado), `gnm_driver.c` real con stub visible de semihosting, controles `ME1_ENTRY`, `ME1_STOP_AT_PLACEHOLDER`, `ME1_HLE_LIMIT` en el banco.
+- Banco de host compilado limpio. `ME1_ENTRY=0x80 ME1_STOP_AT_PLACEHOLDER=1 make -C runtime/host run` ejecutado 2 veces: logs de 309 líneas idénticos (`cmp`).
+- Ambas ejecuciones terminan igual: tras `FileGetSizeSync` MISS de `/app0/Binaries/EpicInternal.txt` -> `HOST_BLOCK_FAULT signal=11 addr=0x0 host_pc=0x1b1d640` (`L_tso_done_84`, code_137.o), x26=0x2faf520, 48 llamadas HLE. NO se llegó a ningún placeholder; el fallo (NULL deref tras fichero ausente) está pendiente de diagnóstico.
+
+### TCB/TLS del banco tras FIOS (2026-11-19)
+
+- La firma restante no era un HLE de directorio: `_fn_0x1633210` lee `FS:[0]` (`x27` es la base TLS) y escribía mediante ese puntero; el TCB host tenía cero en ese campo y causaba `guest_rel=-0x10`. La capa de plataforma inicializa ahora el TCB principal y los de hilos como auto-referenciales (`TCB[0] = offset TLS`), además del campo existente `+0x70`.
+- Verificación: el banco deja de emitir `HOST_BLOCK_FAULT`; siguió vivo durante dos ventanas de 25 s y progresó desde los TFC de CookedOrbis hasta la carga/localización de UnrealEd. El proceso se detuvo después de la comprobación; no se hizo captura ni se cambió `runtime/bare`.
+
+### Índice FIOS de directorios del banco (2026-11-19)
+
+- Causa del primer `guest_rel=-0x10`: la ruta host ya abría/medía/leía ficheros reales por POSIX, pero `filelist_start/end` eran vacíos. Por ello el HLE de `sceFiosDHOpen*` no reconocía directorios existentes. El banco genera `runtime/host/build/filelist.txt` desde el volcado real y lo enlaza sólo en `lift-host`; no se guarda ni sube ningún asset.
+- Verificación: el índice contiene 5.568 ficheros y registra `DHOpen OK`/`DHOpenSync OK` para `/app0/BIOGame/CookedOrbis`; después abre, mide y lee los `CharTextures*_Init.tfc`, `Lighting*_Init.tfc` y `Textures*_Init.tfc` reales. El punto anterior (`L_tso_done_84`) queda superado.
+- La nueva repetición conserva una firma `guest_rel=-0x10`, pero no en una llamada HLE: `addr2line` sitúa `host_pc=0x5802fd4` en `_fn_0x1633210` (`code_368.o`). La instrucción guest `0x1633266` almacena en `[RAX-0x10]` con `RAX=0` (`x16=-0x10`); sucede después de lecturas correctas de la enumeración. Es el segundo intento sobre esta firma, por lo que se requiere investigación antes de cambiar semántica del corpus o del HLE.
+
+### Banco host tras volcado de assets (2026-11-19)
+
+- `Coalesced_INT.bin` está presente y el banco lo abre, mide y lee completo (`0x87a3c` bytes); el MISS de `Binaries/EpicInternal.txt` continúa sin ser fatal. Por tanto supera `code_137.o:L_tso_done_84` sin el antiguo NULL/FAR=0.
+- Nueva firma: `HOST_BLOCK_FAULT signal=11 addr=0x400000811ff0 host_pc=0x5802ebc x28=0x400000812000 x26=0x2faf7c0 guest_rel=0xfffffffffffffff0`; `x16=-0x10`. Sucede después de la exploración FIOS de directorios, no al cargar el coalesced.
+
+### Captura GNM robusta (2026-11-19)
+
+- Se incorporó el rango bajo `{0x0, 0x400000}` a `full_capture` (cuatro rangos y cabecera `nrange=4`) para conservar las tablas V# de compute.
+- Las escrituras de captura ahora se trocean a 16 MiB y validan el retorno de cada `SYS_WRITE` (cero bytes no escritos); ante error registran el fallo y cierran el descriptor. Evita el corte de QEMU al pasar una petición de más de `INT32_MAX`.
+- Verificado compilando la copia host: `make -C runtime/host build/sw_gnm_driver.o`.
+
+### Integridad posterior a `make -B` (2026-11-19)
+
+- El corpus contiene **465** fuentes `code_*.s` y **465** objetos `code_*.o`; los 465 objetos son ELF AArch64 (`e_machine=183`), sin objetos x86 ni ausencias.
+- Comparado por SHA-256 contra el worktree de respaldo, sólo difieren `code_124.o` y `code_366.o`, ambos recompilados deliberadamente durante la instrumentación reciente. Los otros 463 objetos coinciden exactamente con la copia base.
+- `runtime/host/build/lift-host` es ELF64 AArch64 y el Makefile enlaza directamente `out/lift-elf/code_*.o`. No fue necesaria recuperación ni borrado; el único árbol de build candidato habría sido `runtime/host/build`.
+
+### Causa del estado negativo y puente de archivos del banco (2026-11-19)
+
+- El estado negativo que `_fn_0x16b03f0` entrega a `_fn_0x16b5ab0` procede de la ruta FIOS de error: el último recurso obligatorio de esa secuencia es `/app0/BIOGame/CookedOrbis/Coalesced_INT.bin`. `sceFiosFileGetSizeSync` devuelve `FIOS_E_BAD_PATH` porque no puede abrirlo; `_fn_0x161c7e0` convierte ese estado en NULL y `code_137.o:L_tso_done_84` lo desreferencia. `EpicInternal.txt` también falta, pero el corpus continúa tras él; el fallo determinista llega tras el segundo intento de `Coalesced_INT.bin`.
+- Se corrigió el HLE del **banco host**, sin editar `runtime/bare`: la copia `sw_libc_shims.c` sustituye sólo `sh_call` por `host_sh_call`, que implementa open/read/seek/size/cierre POSIX. Antes, el AArch64 Linux bajo QEMU emitía `hlt #0xf000` sin semihosting y devolvía -1 para cualquier fichero externo. Ahora registra `HOST_FIOS_OPEN_MISS` con la ruta concreta y no fabrica datos.
+- Verificación: `ME1_ENTRY=0x80 ME1_STOP_AT_PLACEHOLDER=1 make -C runtime/host run` enlaza el banco y registra `HOST_FIOS_OPEN_MISS /mnt/v/masseffect/UP0006-CUSA19500_00-METR000000000000-A0100-V0100/ME1/BIOGame/CookedOrbis/Coalesced_INT.bin`, seguido del mismo `FAR=0`. Una comprobación del árbol confirma que ese archivo (y `Binaries/EpicInternal.txt`) no existe bajo esa raíz de assets. El siguiente paso requiere proporcionar los assets reales; no se ha creado contenido sintético.
+
+### Re-captura completa y draw pass sin errores de validación (2026-11-19)
+
+- Re-captura con una sola instancia de QEMU y el troceado de `full_capture` (`b7c34fa`): `out/gnm/frame.me1cap` = 2,82 GB, `nrange=4`, los cuatro rangos completos (el rango 3, `0x40000000`+`0x8b800000`, ya no está truncado) y la suma de rangos coincide con el tamaño del fichero. `tools/framecap.py` no muestra direcciones fuera de rango (shaders `0x4b803900/a00`, `0x55408000`, `0x57424200`; targets `0x55c20000`, `0x56c20000`).
+- Dos capturas limpias consecutivas dan **9** `DISPATCH_DIRECT` (no 18: la captura anterior de 18 era truncada y de una ejecución con dos instancias). Con ambas: 9 `CS_DISPATCH`, 0 `CS_DESC_UNRESOLVED`.
+- `renderer/replay/me1_replay.cpp`: el dispositivo habilita `shaderDrawParameters`, `sampleRateShading` y `VK_KHR_fragment_shader_barycentric` (con su feature) si el driver los ofrece; layouts de descriptores y pipeline layouts **por draw**, con los tipos de binding leídos del SPIR-V (PS[0] usa 2 imágenes + 2 samplers, PS[1] 1 imagen + 1 sampler en bindings distintos); el bloque de push constants (280 B) se ajusta a `maxPushConstantsSize` con `fit_push_block` en VS y PS y el rango es de ese tamaño; draw 0 renderiza a un target intermedio que draw 1 muestrea (como en el PM4: PS[1] lee `0x56c20000`).
+- Verificación: `VK_INSTANCE_LAYERS=VK_LAYER_KHRONOS_validation out/me1-replay/me1_replay.exe --headless out/gnm/frame.me1cap` → código 0, **0** `Validation Error` (antes 10). `out/frame20-compute.ppm`: 1.755.096 píxeles no nulos de 2.073.600 (antes 638.518) y 61 colores; sin compute, 393.984 y 2 colores.
+
+### Qué es el frame capturado (submit 150 y 600) y por qué el PPM no es una imagen del juego
+- **9 vs 18 dispatches**: no se perdió nada ni es otro estado del juego. Los submits alternan dos formas con el mismo flujo (2 draws): DCB de 5444 B con 9 `DISPATCH_DIRECT` y DCB de 8716 B con 18 (en los 12 submits de `out/gnm/submit_*` salen 18,9,18,18,18,9,18,9,9,18,18,9). El submit 150 es de los de 9; la captura antigua de 18 caía en uno de 18. (Corrige la nota anterior, que lo atribuía solo al truncado.)
+- **Los 2 draws** (idénticos en todos los submits hasta ≥825): tras los compute, draw 0 (`DRAW_INDEX_AUTO`, 4 vértices, VS `0x4b803a00`, PS `0x57424200`) lee dos imágenes, Y 2880x1632 fmt 1 (`0x5a106000`) y CbCr 1440x816 fmt 3 (`0x5a581800`), con dos samplers, y escribe `0x56c20000` (1920x1080); draw 1 (`DRAW_INDEX_2`, 6 vértices, VS `0x4b803900`, PS `0x55408000`) muestrea `0x56c20000` y escribe el buffer de flip `0x55c20000`. Es un pase de composición de vídeo por planos YCbCr decodificados por compute, no un menú ni un splash con texturas.
+- **Entradas a cero**: Y/CbCr, las referencias (`0x58ba0700`, `0x5901bf00`) y `0x56c20000` son salidas de la GPU; en QEMU no hay GPU, así que siempre llegan a cero. El flujo de entrada de los compute (`0x5a7f50c0`, `0x5b184730`) tiene solo ~1 % de bytes no nulos. No es captura temprana: el hash del buffer de flip (`0x5e509dc5`) es el mismo en 806 de 806 flips y todos los submits llevan exactamente 2 draws.
+- **Re-captura en submit 600** (`FULLCAP_AT` 600 temporal, una instancia, ~4 min de pared, flip 618, 2,9 GB): mismo PM4, mismos shaders y targets; solo cambian las constantes (`0x4f482400`, antes cero) y el replay da 0 errores de validación y un PPM de ruido (azul con trazas rosas y una banda negra) sin logo ni texto. QEMU siguió hasta ≥825 flips (~330 s de reloj del guest) sin que el patrón cambiara; se detuvo ahí.
+- Cómo obtenerlo: cambiar `FULLCAP_AT` en `runtime/bare/gnm/gnm_driver.c`, `scripts/build-runtime.ps1`, `scripts/run-runtime.ps1 -Seconds 2700 -LiveDir C:/Temp/<dir>/ -Log out/<log>.txt` y `me1_replay.exe --headless out/gnm/frame.me1cap`. El valor del repo se deja en 150. Para ver contenido real hace falta que el motor avance más allá de este bucle de composición (decodificación/arranque), no un submit posterior.
+
+## runtime-lift.nro ejecutable en consola (2026-11-19, E2)
+- `runtime/switch/Makefile.runtime-lift` (WSL: `source /opt/devkitpro/devkita64.sh; make -f Makefile.runtime-lift all`) produce `dist/runtime-lift.nro` (118.784.056 B, PIE/RELR, `check_nro.py` PASS, libounce platform=2). `dist/` es ignorado: el NRO no se versiona.
+- Enlaza corpus + HLE real de bare (copias `sw_*` por sed: libc_shims, libm_shims, heapwatch, gnm_driver, threads.S) + hilos/despacho de `runtime/switch/source`. `runtime/bare` y `runtime/host` sin tocar.
+- `sh_call` (semihosting) -> `nro_sh_call` en `lift_nro_io.c`: stdio sobre `sdmc:/me1/ME1/<ruta>` (la carpeta ME1 del volcado copiada tal cual). El índice FIOS de directorios se genera en el build con `tools/gen_filelist.py` desde `../UP0006-.../ME1`.
+- `runtime_lift.c`: sin `consoleInit` (decisión #13). Marcas: `LIFT_APPINIT_OK`, `LIFT_MAIN` (primera línea), FS, NXLINK, ARENA, IMAGE, PATCH_IMPORTS, RUNTIME_THREAD, y `LIFT_PHASE` FIRST_FILE_OPEN / LOCALIZATION / GLOBALSHADERCACHE / GNM_FIRST_SUBMIT. El juego corre en un hilo de 32 MiB (`_fn_0x80` vía `call_guest_prologue`).
+- Log: `sdmc:/runtime-lift.log` (RAM -> SD cada segundo con fsync) + nxlink stdio (TCP 28771) si se lanza con `nxlink`. Cada segundo `LIFT_SAMPLE` (bloques, HLE, cambios de hilo, última shim, `FROZEN_BLOCKS_UNCHANGED` tras 3 s sin avance) y `LIFT_THREAD_SAMPLE` por hilo (bloques, delta, último bloque guest). Cuenta bloques desde `lift_diag_block` (la copia de dispatch_guest.S llama a ese símbolo en vez de `me1_diag_block`).
+- SD necesaria: `/me1/guest_image.bin` (= `out/lift/guest_image.bin`) y `/me1/ME1/` (BIOGame, Binaries...). Salir con +.
+- Dependencia: la copia de libc_shims aplica `runtime/host/host_libc_patch.sed` y se enlaza `lift_threads.c` con `me1_switch_to` (cambios de E1 aún sin commitear en este árbol cuando se construyó). Sin probar en consola.
+
+### Bisect del arranque de runtime-lift.nro (2026-11-19, E2)
+- Estático (`dist/runtime-lift.nro` frente a `dist/probe.nro`): mismo crt0, mismo `OUN0` platform=2 (offset 0x130), MOD0 en 0xf0, cabecera NRO coherente. Diferencia: imagen 0x7144000 (113 MiB; text 0x6f3e000 = 111 MiB, ro 0xaa000, data 0x15c000) + `.bss` 0x1160000 (17 MiB) frente a 0x92f000 + 0x95000 del probe. RELR correcto (89.432 relocs, 2.794 entradas, todas en el segmento data, ninguna en text/ro, valores dentro de la imagen); no hay RELA. `check_nro.py` (sin flag -v, no existe) no emite WARN, solo `SKIP cpu`.
+- NRO de bisect (mismo enlace, `main` solo escribe `sdmc:/runtime-lift-min.log`): `make -f Makefile.runtime-lift MIN=1 all` -> `dist/runtime-lift-min.nro` (con `__libnx_initheap` propio de 3,7 GiB); `MIN=2` -> `dist/runtime-lift-min2.nro` (sin `lift_guest_arena.o`, heap estándar de libnx). Ambos pasan `check_nro.py`.
+
+### min3 y log fiable (2026-11-19, E2)
+- Causa probable de que `min`/`min2` no dejaran log: libounce ya monta `sdmc:` antes de `main` (el probe escribe desde `userAppInit` sin montar). Mi `main` trataba un fallo de `fsdevMountSdmc()` (montaje duplicado) como fatal y salía en silencio sin abrir el fichero. Ahora se abre primero y solo se monta si el `open` falla.
+- `dist/runtime-lift-min3.nro` (`make -f Makefile.runtime-lift MIN=3 all`, mismo enlace que min2, heap estándar): `userAppInit` y primera línea de `main` añaden marcas a `sdmc:/runtime-lift-min3.partial` (open+close por marca) y a `svcOutputDebugString`; `main` escribe `sdmc:/runtime-lift-min3.log` y `sdmc:/switch/runtime-lift-min3.log` con errno y Result de `fsdevMountSdmc`, y nxlink; retorno 0 si algún fichero se escribió, si no `0x10|2|4|8` según el fallo.
+- `runtime-lift.nro` completo: mismo arreglo (`lift_log_open_sd` abre sin depender del Result del montaje, cae a `sdmc:/switch/runtime-lift.log`, y las marcas previas van a `sdmc:/runtime-lift.partial` + `svcOutputDebugString`).
+
+### Arena sin `svcSetHeapSize` (2026-11-19, E2, tras informe del Investigador)
+- El loader entrega el heap completo (~9,5 GB) como override; el `__libnx_initheap` propio de `lift_guest_arena.c` llamaba a `svcSetHeapSize` sobre esa región ya comprometida y libounce abortaba con `0x2B20F` (LibnxError_HeapAllocFailed) antes de `main`. Es coherente con que `min2`/`min3` (sin ese objeto) arranquen y `min`/completo no. Se elimina el override: `lift_arena_map` hace un único `aligned_alloc(2 MiB, 3,5 GiB)` sobre el heap existente (sin tocar páginas; tope fiable medido por la sonda: 5,75 GiB simultáneos).
+- `dist/runtime-lift.nro` y `dist/runtime-lift-min.nro` reconstruidos (check_nro PASS). `min` ahora abre el log antes de montar y escribe `LIFT_ARENA rc=... base=...`.
+
+### Arena: reserva robusta y diagnóstico (2026-11-19, E2)
+- Consola: `aligned_alloc(2 MiB, 0xe0000000)` -> ENOMEM con heap override 0x22e75d000 (`out/console/*.log-0`). `lift_arena_map` ahora prueba `malloc(size+2 MiB)` alineado a mano, luego `aligned_alloc(64 KiB)` y `aligned_alloc(2 MiB)`; registra cada intento con errno (`LIFT_ARENA_TRY`) y el heap libre aproximado antes y después (`LIFT_HEAP`: `svcGetInfo` total/used + `mallinfo`). Si todo falla, solo SONDEA 3,0/2,5/2,0 GiB y el total en trozos de 64 MiB (`LIFT_ARENA_PROBE`); no se ejecuta el guest con una arena menor: el guest necesita exactamente 0xe0000000 (`GUEST_SIZE` fijo en libc_shims/heapwatch; la arena de memoria directa es 0x40000000..0xE0000000 y los buffers GNM caen ahí).
+- `runtime-lift-min` escribe ese log en `sdmc:/runtime-lift-min.heap.log` (más nxlink si hay).
+
+### Sondeo dinámico de la bandera 0x26012b8 (20-nov-2026)
+- Corrida única `runtime/host/build/qemu-flag-120s.log`: `ME1_ENTRY=0x80`, muestreo de 1 s, 124 lecturas host durante ~120 s. La bandera cambió una vez de `0xffffffff` a `0x00000000` y permaneció en cero; valor final `0x00000000`.
+- En la parada, el hilo principal está `RUNNABLE` en su función `0x80`; los 15 workers vivos son slots 0--14 `RUNNABLE` y slot 15 `RUNNING` en `_fn_0x16446c0`. El slot 15 tenía como último HLE `sceKernelGetProcessTimeCounter`; los demás no estaban dentro de un HLE en el instante del volcado.
+- Las trazas de espera muestran al principal repitiendo `sceKernelUsleep(1)` desde `_fn_0x256b0`/retorno `0x256ea`; no aparece `HOST_HLE_UNIMPL`. El run no demuestra un setter bloqueado: dinámicamente no se observa ningún hilo detenido en HLE ausente ni una escritura posterior de la bandera.
+
+### Cesión en sondeos de tiempo (20-nov-2026)
+- Añadí en host y `lift_threads.c` `me1_time_yield`: los HLE de contador/tiempo llaman a una cesión cada 64 lecturas (o tras lecturas idénticas), y las creaciones/inicios registran `slot`, `run` y `entry`.
+- Corrida única `runtime/host/build/qemu-time-yield-120s.log`: no existe una creación con entry `_fn_0x25630`; sí corren los entries observados hasta `_fn_0x16446c0` (cada uno `run=1`).
+- El cambio deja correr el sondeo: aparecen ocho `HOST_TIME_YIELD` y el banco alcanza `GlobalShaderCache-Orbis.bin` (apertura/lectura). La bandera solo registra `0xffffffff -> 0x00000000`; nunca se observa `1` ni la salida completa del rendezvous.
+- La corrida termina con `SIGSEGV` en guest (`host_pc=0x2411390`, `guest_sp=0x2fab4a8`) después de avanzar a nuevos workers; no es un HLE ausente (`HOST_HLE_UNIMPL` no aparece). Queda pendiente aislar ese fallo antes de afirmar la secuencia `0->1->2->0`.
+
+### Diagnóstico del SIGSEGV tras GlobalShaderCache (20-nov-2026)
+- `host_pc=0x2411390` resuelve a `_fn_0x8fe140+0x250` (`code_174.o`), en `L_tso_done_3083`: el dispatcher virtual carga `[R14]` y después `[R19+0x38]`. El retorno guest `0xa77405` identifica al caller `_fn_0xa77370` (`code_197.o`). El fault fue `si_addr=0`, con `x19=0x48535641e5894855` (basura interpretada como vtable), no un acceso fuera de la arena.
+- La traza host previa mostraba `FileGetSizeSync OK /app0/`, `FHOpenSync OK /app0/` y lecturas de directorio con `got=0`; bare no abre `/app0/` como fichero: tras el shader abre `/app0/BioGame/CookedOrbis/Core.xxx` y continúa hasta `sceGnmDispatchDirect`/`SubmitFlip`.
+- Corrección host en `host_libc_patch.sed`: `fios_size_of` y `fios_open_path` rechazan directorios POSIX mediante `fl_is_dir`/`fios_is_dir`, igualando el contrato FIOS. Corrida final `runtime/host/build/qemu-fios-dirfix2-120s.log`: desaparece el SIGSEGV y `/app0/` pasa a MISS; el guest termina en `SIGTRAP` de `appErrorf` porque el banco aún no construye/carga `Core.xxx`.
+- Conclusión: el SIGSEGV era un dato inválido generado por el HLE FIOS que trataba un directorio como fichero, no una estructura shader corrupta ni una arena insuficiente. Queda como siguiente bloqueo la construcción del nombre/paquete `Core.xxx`; no se implementó un HLE ausente.
+# Verificación QEMU posterior al sondeo (20-nov-2026)
+- Corrida válida única `runtime/host/build/qemu-next-300s.log`: `ME1_ENTRY=0x80`, `ME1_SAMPLE_MS=1000`, 300 s nominales, 309 muestras y 64 trazas de espera; no se regeneró el corpus.
+- Tras finalizar `_fn_0x1644320`, el hilo principal queda en `_fn_0x256b0`, bucle en `0x256e0`, llamando `sceKernelUsleep(1)` desde retorno guest `0x256ea` y esperando que la bandera global guest `0x26012b8` deje de ser cero. No alcanza `GlobalShaderCache-Orbis.bin`, submit ni flip.
+- La llamada HLE dominante posterior al sondeo es `sceKernelUsleep` (argumento `1`); no aparece `HOST_HLE_UNIMPL` ni otro HLE faltante que implementar.
+- Los workers se crean y arrancan (slots 0--15, incluidos los de FIOS/localización), pero no hay `LIFT_THREAD done` para ellos durante la ventana; el rastro de planificación alcanza su límite de 4096 eventos y muestra yields alternos. La causa concreta de la bandera no se cambia en esta tarea.
+
+
+### Familia `runtime-lift-sN`, marcas inmediatas y crash report (2026-11-20, E2)
+- Cada marca de `main` va al instante a `sdmc:/<nombre>.partial` (open+append+close) y a `svcOutputDebugString`; marcas antes/después de arena, lectura de imagen (`LIFT_IMAGE_FOPEN/FREAD/FREAD_DONE`), `init_state`, patch de imports, creación/arranque del hilo y salto a `_fn_0x80`. El `.log` y el `.partial` llevan el nombre del build (`runtime-lift`, `runtime-lift-s1`...).
+- `make -f Makefile.runtime-lift STOP=n all`: `runtime-lift-s1` (hasta la arena), `s2` (tras `guest_image.bin`), `s3` (tras init_state + patch imports), `s4` (hilo del runtime creado y arrancado sin saltar al guest; espera su fin) y el completo. Salen limpios (`LIFT_STOP_n`, `LIFT_EXIT`).
+- `crash_report.c` (patrón de OpenBLOPS-NX `src/nx/nx_main.cpp`, GPL-3.0): handler de excepciones con pila propia de 32 KiB que escribe con `write()` al fd del log: desc, pc/lr/fp como `elf+0x`, far, esr, 29 GPR y 32 palabras de pila que apuntan a `.text`; termina siempre con `svcExitProcess`. `stdout`/`stderr` sin buffer.
+- Revisión de pasos (sin hardware): el crash tras `LIFT_SD_LOG_OPEN` no es localizable con el log anterior (las marcas de `main` solo iban al ring volcado cada segundo). Candidatos por orden: (1) `threadCreate` de 32 MiB (libounce/libnx mapea la pila con `svcMapMemory`; el probe solo usó <=1 MiB), que `s4` aísla; (2) el salto al guest, cuyo fallo dejará pc/far en el crash report; (3) la lectura de 41 MiB de imagen sobre la arena sin tocar. El mapa guest (ARGS 0x02F00000, STACK 0x02FB0000, TLS 0x02FEF000, celdas 0x03000000, pilas de hilos desde 0x06000000) cabe en los 0xe0000000 y la imagen (0x2788000) no los pisa; no vi ningún error evidente que corregir.
+
+### Diagnóstico de appErrorf/Core.xxx en host (2026-11-20)
+- `runtime/host/build/filelist.txt` contiene `BioGame/CookedOrbis/Core.xxx` (25260 bytes), pero la corrida anterior mostró `sceFiosDHOpen("/app0/BioGame/Cache")` como MISS: el índice host solo enumera ficheros y pierde el directorio Cache vacío que sí existe en bare.
+- `runtime/host/host_libc_patch.sed` reconoce explícitamente `biogame/cache/` como directorio y añade traza `[appErrorf]` del mensaje formateado y función guest del hilo activo; `runtime/switch/source/lift_threads.c` expone `me1_threads_current_guest_fn()` para mantener paridad host/NRO.
+- La copia host recompila correctamente sin errores con `make -C runtime/host build/lift-host`.
+- Corridas nuevas: `runtime/host/build/qemu-core-cachefix-120s.log` y `qemu-core-cachefix-make-120s.log`; ambas terminaron prematuramente en inicialización con 19 `wcscmp`, antes de FIOS, sin verificar todavía Core.xxx, submits ni flips.
+- Queda pendiente reproducir el entorno exacto de las corridas anteriores antes de afirmar que el arreglo llega a `sceGnmDispatchDirect`/`SubmitFlip`.
+- Corrida correcta `qemu-core-cachefix-entry80-120s.log` (una instancia, `ME1_ENTRY=0x80`): termina por SIGTRAP de `appErrorf`, no timeout ni SIGSEGV; `Cache` abre OK, pero después `FileGetSizeSync MISS /app0/`. El mensaje es `Failed to find file for package Core for async preloading.` y el hilo actual es la entrada guest `0x80`.
+- Causa adicional localizada en `fios_dir_read`: `offsetToName` se escribía como desplazamiento desde `fullPath`, aunque el consumidor lo interpreta desde el inicio de `SceFiosDirEntry`; queda corregido a `0x18 + m + h->klen` en el parche host. La nueva función compartida con el NRO se llama exactamente `me1_threads_current_guest_fn`.
+- Corrida posterior al arreglo: `runtime/host/build/qemu-core-offsetfix-entry80-120s.log`, una sola instancia con `ME1_ENTRY=0x80`. Llega a `GlobalShaderCache-Orbis.bin` y abre `Cache` (`DHOpen`/`DHOpenSync OK`), pero no abre `Core.xxx`; vuelve a `FileGetSizeSync MISS /app0/` y SIGTRAP de `appErrorf` con `Failed to find file for package Core for async preloading.`
+- No hay `sceGnmDispatchDirect`, `SubmitFlip`, submits, flips ni hash de framebuffer en esta corrida. La última fase es precarga asíncrona en el hilo principal guest `0x80`; no es regresión de inicialización.
+- `offsetToName` también existe en `runtime/bare/libc_shims.c`, dentro de `fios_dir_read`; ese fichero está fuera de alcance y no se modificó. E2 debe portar el mismo ajuste a su copia NRO; el parche host está en `runtime/host/host_libc_patch.sed`, commit `7d5c2e3`.
+
+### Comparación bare/host de precarga Core (2026-11-20)
+- No existe `out/run150.txt` en este árbol; la traza bare disponible comparable es `out/capture-full2-console.log`.
+- Bare, tras las lecturas de `GlobalShaderCache-Orbis.bin`, registra `FHOpenSync OK /app0/BioGame/CookedOrbis/Core.xxx` y lectura de 0x62ac bytes; continúa con `Engine.xxx`, `IpDrv.xxx`, `GFxUI.xxx` y los demás paquetes hasta `sceGnmDispatchDirect`.
+- El banco `qemu-core-offsetfix-entry80-120s.log` registra `DHOpen`/`DHOpenSync OK` para `/app0/BioGame/Cache` y `/app0/BIOGame/CookedOrbis`, pero no registra `DHReadSync`; después del shader hace `FileGetSizeSync MISS /app0/` y llama a `appErrorf` para Core. Primera divergencia observable: la consulta de tamaño a la raíz antes de cualquier `FHOpenSync Core.xxx`.
+- En el bare disponible no aparece una consulta `FileGetSizeSync /app0/`; sí aparecen MISS de `Binaries/EpicInternal.txt` y `Data/SKU.ini`, que no detienen el juego. Por tanto no se puede atribuir al bare un retorno distinto de `/app0/` sin `run150`; la diferencia firme es que el banco llega a esa consulta y no continúa.
+- El HLE host afectado sigue siendo `runtime/host/host_libc_patch.sed`; `runtime/bare/libc_shims.c` contiene la implementación fuente de `fios_dir_read` pero no se tocó. E2 debe incluir el arreglo `offsetToName` en su copia NRO: `int name_off = 0x18 + m + h->klen` (commit `7d5c2e3`).
+
+### Análisis estático de la enumeración FIOS (2026-11-20)
+- `_fn_0x161e3f0` (`out/lift/code_366.s`) hace `sceFiosDHOpen` async, `sceFiosOpWait`, `sceFiosOpGetActualCount`, `sceFiosDHOpenSync` y después un bucle `sceFiosDHReadSync`; la condición de fin es retorno `EAX == 0` para procesar una entrada y retorno no-cero para terminar, no un contador externo.
+- El host, tras volver a `offsetToName = m + h->klen` para igualar literalmente `runtime/bare/libc_shims.c`, sigue reproduciendo `DHOpen`/`DHOpenSync OK` para `Cache` y `CookedOrbis`, pero no llega a `Core.xxx`; la corrida es `runtime/host/build/qemu-core-bare-offset-entry80-120s.log`.
+- La traza bare disponible no imprime `DHReadSync` ni sus estructuras; no se puede demostrar todavía si divergen número/orden/tipo/nombre o el terminador. Debe pedirse a E2 una captura bare instrumentada de `DHReadSync`.
+
+### Directorios en la ruta FIOS del NRO (2026-11-20, E2)
+- La copia `sw_libc_shims.c` del NRO ya aplica `runtime/host/host_libc_patch.sed` (E1, 69996a4: `fios_size_of`/`fios_open_path` devuelven -1 para directorios; `/app0/` es directorio por el índice `filelist`). Hueco que quedaba: `nro_sh_call` (op 1) hacía `fopen(dir,"rb")` sin comprobar, y `/app0/` mapea a `sdmc:/me1/ME1/`. Nuevo `lift_fs_guard.c` (`stat` previo, ignora barra final): devuelve -1 igual que bare para directorios y log `LIFT_FILE open ... DIR_REJECTED`. `main` imprime `LIFT_FIOS_SELFCHECK` para `sdmc:/me1/ME1/`, `sdmc:/me1/ME1`, `sdmc:/me1/` (esperado -1) y `guest_image.bin` (0).
+- Test de host: `runtime/switch/test/test_fs_guard.c` (8 comprobaciones, PASSED): `aarch64-linux-gnu-gcc -static test_fs_guard.c ../source/lift_fs_guard.c` y `qemu-aarch64-static ./t <dir> <fichero>`.
+- Makefile: el `sed -f host_libc_patch.sed` inserta `extern me1_time_yield` con `2i`, que caía dentro del comentario de cabecera de libc_shims; ahora la copia del NRO quita el BOM y antepone `#include <stdint.h>` antes del parche.
+
+### Aislamiento de GetProcessTimeCounter (E2, 20-nov)
+- Las tres variantes temporales se construyeron en `out/wt-gptc`, worktree separado basado en `b469dd9`; sus cambios no se incorporan al árbol principal. Se reutilizaron el corpus y los artefactos generados de `out/`, y el índice de archivos se generó desde el volcado real de ME1 (5568 archivos).
+- El parche temporal de `runtime/host/host_libc_patch.sed` sustituye exclusivamente el cuerpo HLE de `sceKernelGetProcessTimeCounter` por `lift_gptc_value`, sin `me1_time_yield`. Los modos devuelven respectivamente un contador incrementado en 1000, `cnt_value()` o `armGetSystemTick()`; la primera invocación escribe y sincroniza `GPTC_BODY_BEFORE` y `GPTC_BODY_AFTER` en su propio `.partial`. El trace usa `write` y `fsync` para cada registro.
+- En WSL, desde `out/wt-gptc/runtime/switch`, cargar `/opt/devkitpro/devkita64.sh`, establecer `DEVKITPRO=/opt/devkitpro` y ejecutar `make -f Makefile.runtime-lift TARGET=runtime-lift-gptc-const BUILD=build-gptc-const DEFINES=-DGPTC_MODE=1 DUMP_ME1=/mnt/v/masseffect/UP0006-CUSA19500_00-METR000000000000-A0100-V0100/ME1 all`; para las otras variantes usar `TARGET=runtime-lift-gptc-cnt BUILD=build-gptc-cnt DEFINES=-DGPTC_MODE=2` o `TARGET=runtime-lift-gptc-armtick BUILD=build-gptc-armtick DEFINES=-DGPTC_MODE=3`, conservando el mismo `DUMP_ME1`.
+- Los NRO quedan en `out/wt-gptc/dist/`; cada uno tiene su `LIFT_BUILD` y nombres de log derivados de su `TARGET`. `scripts/check_nro.py` dio PASS en los tres; ejecución en consola pendiente.
+
+### Diagnóstico de crash sobre lite (E2, 20-nov)
+- `out/wt-lite` contiene el parche reproducible `runtime/switch/runtime-lift-crash-b469dd9.patch`, basado en `b469dd9` con `a10901b` y corrección del contador `8594597`. Variantes `out/wt-lite/dist/runtime-lift-crash.nro` y `runtime-lift-crash-fault.nro`; ambas pasaron `scripts/check_nro.py` sin FAIL. La variante fault escribe deliberadamente a dirección 0 desde main.
+- El manejador conserva pila de excepción de 128 KiB, emite registros mediante `write` y hace un recorrido de hasta 32 frame pointers solo si `svcQueryMemory` confirma memoria legible y alineada. Su ejecución real y el informe siguen sin verificar: las pruebas deliberadas anteriores no llegaron al manejador.
+- Cada marca guarda un registro fijo (secuencia y ocho caracteres de hito) en un anillo de 64 registros `sdmc:/runtime-lift.crumbs.bin`, con `write` y `fsync`; al siguiente arranque se exporta a `sdmc:/runtime-lift.previous.crumbs.txt`. El sampler usa pila de 2 MiB y registra `LIFT_WATCHDOG_FROZEN` tras tres sondeos sin progreso de bloques ni HLE una vez iniciado el guest. Probar fault y después normal para recuperar las migas.
+
+### Revisión estática de la regresión de instrumentación (E2, 20-nov)
+- El diff `b469dd9..0f51137` no modifica `lift_dispatch.c`: el primer filtrado y recuento de nombres sucede al entrar en `lift_trace("HLE", ...)`, después de entrar en `host_shim_hit`. En `NORING=1`, `trace_record` descarta todos los registros, por lo que la ausencia de `.trace.tail` y la última marca `LIFT_CALL_PROLOGUE_BEGIN` no demuestran que no se alcanzara el primer HLE.
+- Riesgo concreto sin confirmar: `trace_count_name` modifica `g_trace_name_n` y `g_trace_names` en el hilo guest mientras el sampler lee esas estructuras y nombres sin mutex ni atómicos. Esto es una carrera de datos C; el sampler puede observar una tabla incoherente. La tabla debe protegerse o copiarse con sincronización antes de reactivar `LIFT_HLE_TOP`. No hay evidencia estática suficiente para atribuirle el crash previo al primer HLE.
+- Otros riesgos: `trace_record` asigna la secuencia antes de bloquear, y `lift_trace_tail_flush` trunca el fichero antes de escribir el volcado; el primer problema puede desordenar o perder entradas concurrentes y el segundo perder el volcado si el proceso muere durante la escritura. El anillo está en `.bss` y su mutex se inicializa en `lift_trace_open` antes de arrancar el sampler; no se detectó un mutex del anillo sin inicializar. El sampler pasó de 64 KiB a 2 MiB en `0f51137`.
+
+### Trace ring y muestreo de HLE (E2, 20-nov)
+- El trace por defecto usa un anillo de 4096 registros en memoria y vuelca los Ãºltimos eventos a `sdmc:/runtime-lift.trace.tail` cada 2 s y al salir; `TRACE_FULL=1` conserva el trace completo opcional, desactivado por defecto.
+- Se excluyen del anillo `sinf`, `strlen`, `strcpy`, `wcslen`, `scePthreadMutexLock/Unlock` y `scePthreadGetthreadid`, pero se cuentan y se muestran las 10 llamadas mÃ¡s frecuentes en `LIFT_HLE_TOP`.
+- `LIFT_SAMPLE` incluye `hle_rate` y solo marca `FROZEN_BLOCKS_UNCHANGED` si ni bloques ni HLE avanzan durante 3 s.
+
+### Traza completa y robustez del informe de excepciones (E2, 20-nov)
+- `lift_nro_io.c` ya no limita el `.trace` a 400 eventos; cada HLE y bloque indirecto se escribe con secuencia y `armGetSystemTick()` directamente al fd, con `fsync` cada 4 registros y un `Mutex` para serializar escritores.
+- Cada retorno HLE registra nombre, sitio, `rdi`, `rsi`, `rdx` y valor de retorno (`HLE_RET`); el primer bloque posterior queda marcado `BLK_AFTER_HLE`.
+- `crash_report.c` conserva el símbolo fuerte `__libnx_exception_handler` confirmado en el ELF, amplía `__nx_exception_stack` a 128 KiB, sincroniza la línea `LIFT_CRASH desc` inmediatamente y omite el escaneo especulativo de pila.
+- `dist/runtime-lift.nro` reconstruido; `scripts/check_nro.py` da `RESULT: PASS` (PIE, RELR, OUN0/platform=2, kaiHEN y NACP).
+
+## replay.nro: GNM replay en la pantalla de la consola (2026-11-20, E2)
+### Estado del renderer antes del port
+- `renderer/replay/me1_replay.cpp` (da7412e, 0 errores de validación en PC) hace: lee `frame.me1cap` (cabecera + 4 rangos guest, 2,8 GB), recorre el DCB, traduce VS/PS/CS con `libgcn_recompiler` (shadPS4 GCN -> SPIR-V), ejecuta los compute y los 2 draws en un framebuffer offscreen 1920x1080 y lo lee a CPU (PPM). Dependencias de PC: `windows.h` (solo ventana GDI), rutas relativas `out/...`, el SPIR-V del VS host leído de fichero, `gcn_recompiler.lib` MSVC y `vulkan-1.lib`. No usa Vulkan para presentar (ventana Win32 con los píxeles).
+- `present.nro` / `vkdiag.nro` (`runtime/switch/source/present.c`, adaptado de ounce-devkit `vulkan-clear`): instancia `VK_KHR_surface` + `VK_NN_vi_surface`, `vkCreateViSurfaceNN(nwindowGetDefault())`, swapchain con `TRANSFER_DST`, bucle de clear; sin `consoleInit`. Es el patrón de presentación que se reutiliza.
+### Qué se hizo
+- `runtime/switch/Makefile.gcnlib`: cross-compila el recompilador GCN completo (99 ficheros + sirit + fmt, C++23) con devkitA64 a `build-gcnlib/libgcn_recompiler.a`, sin cambios de código (único hueco: el subconjunto de boost vendorizado no trae `boost/limits.hpp`; shim en `runtime/switch/gcn_shim`). `gcn_build_id.h` se reutiliza del build de PC.
+- `me1_replay.cpp` con guardas `__SWITCH__` (el build de PC no cambia: mismo `frame_hash` b44e7e0b... antes y después): `Capture` lee los rangos del fichero bajo demanda (sin cargar 2,8 GB; también en PC), VS host embebido (`me1_quad_vert_spv.h`), salidas/dumps a `sdmc:/me1/replay-<nombre>`, instancia con VI surface, cola con soporte de presentación, `VK_KHR_swapchain`, y `switch_present_loop` (blit del `color` final al swapchain, FIFO, hasta + o 30 s). Marcas `REPLAY_*` por fase: `CAPTURE_OPEN`, `CAPTURE_PARSED`, `VK_INSTANCE_OK`, `VK_SURFACE_OK`, `DRAW_SHADERS_COMPILED`, `COMPUTE_SHADERS_COMPILED`, `VK_DEVICE_OK`, `SUBMIT_BEGIN/DONE`, `PRESENT_BEGIN`, `SWAPCHAIN_OK`, `FIRST_PRESENT_OK`, `PRESENT_END`, `ERROR`.
+- `runtime/switch/source/replay_nro.c` + `Makefile.replay` -> `dist/replay.nro` (11.509.816 B, `check_nro.py` PASS): mismo log que runtime-lift (`.partial` instantáneo, `sdmc:/replay.log`, nxlink, `crash_report.c`), sin `consoleInit`.
+- SD: `sdmc:/me1/frame.me1cap` (de `out/gnm/frame.me1cap`, 2,8 GB). Logs: `sdmc:/replay.log`, `sdmc:/replay.partial`. Salidas: `sdmc:/me1/replay-*.spv` y `replay-frame20-compute.ppm`.
+- Pendiente de consola: no se ha ejecutado. Riesgos: excepciones C++ / `thread_local` del recompilador sobre libounce, características Vulkan (int8/16/64, subgrupos) en OunceVK, lectura de 2,8 GB desde la SD.
+
+### Crash tras LIFT_JUMP_FN80: instrumentación (E2, 20-nov)
+- `runtime-lift.nro` ahora: `memset` a cero de la arena en pasos de 256 MiB (`LIFT_ARENA_ZERO ... t=ms`), `sdmc:/runtime-lift.trace` (write+fsync, primeras 400 llamadas HLE `HLE nombre sitio rdi` y saltos indirectos `BLK`), y `LIFT_REGS` (x28, x26, x27, rdi/rsi, sp host, tpidr_el0, fn) antes del salto.
+- `runtime-lift-a.nro` / `-b.nro`: fallo deliberado (escritura a 0) en el hilo runtime / en main, para ver si `__libnx_exception_handler` funciona en Switch 2. Si no deja `LIFT_CRASH`, el canal es `.trace`.
+- Hallazgos: el corpus usa `ldapr` (RCpc) y x18 en ~40.000 líneas; RELR descartado (lift.nro dio BLOCK_OK). La primera marca del hilo runtime sale corrupta en `.log` y falta en `.partial` (también en s4).
+### Banco sin LSE2 y copia del corpus (2026-11-20)
+- El banco usa `qemu-aarch64-static` (runtime/host/Makefile), no qemu-system. La version instalada rechaza `-cpu max,help`, `max,lse2=off` y `neoverse-n1,flagm=on`/`cortex-a76,flagm=on`: esas propiedades no existen.
+- `tests/arm64/qemu_acquire_alignment.c`, compilado AArch64 estatico, prueba `CFINV` y `LDAPR` de 32 bits en direccion impar: A76/N1 dan SIGILL en CFINV; omitiendo CFINV dan SIGBUS en LDAPR. Max, A710, N2 y V1 ejecutan ambas instrucciones y no fallan en LDAPR impar. Todavia no se dispone de un modelo QEMU con RCpc+LSE+FlagM sin LSE2; por tanto no se ejecuto el banco ni se reprodujo el punto 0x42310 con el modelo solicitado.
+- `tools/rewrite_acquire_release.py` produce copia aislada de `out/lift-elf/code_*.s`: LDAPR w/x -> LDR + DMB ISHLD; STLR w/x -> DMB ISH + STR. Conserva las guardas, las variantes byte/halfword y las RMW. `python -m unittest tests/test_rewrite_acquire_release.py` PASS; `out/lift-elf-nolse2/code_004.s` ensambla con clang.
+- Copia completa `out/lift-elf-nolse2`: 465 chunks, 152123 LDAPR w + 725886 LDAPR x + 146530 STLR w + 427586 STLR x = 1452125 sustituciones; sin tocar 4320 LDADDAL, 142 SWPAL y 23 CASPAL. Accesos RMW desalineados pueden fallar y no se pueden sustituir por operaciones no atomicas. LDR/STR desalineados pueden perder atomicidad x86.
+- Falta que el Investigador encuentre una forma comprobada de configurar QEMU con RCpc+LSE+FlagM sin LSE2; despues ejecutar banco original y copia, una instancia cada vez, con ME1_ENTRY=0x80. La copia usa los `.s` cacheados existentes y requiere auditar/reaplicar tambien el parche de CNTxCT antes de enlazar; no se ha afirmado que pase 0x42310.
+
+### Alineacion del bloque 0x42310 y corpus (2026-11-20)
+- `_fn_0x42310` contiene dos `ldapr w17` y dos `stlr w17`, sin `ldaddal` ni `caspal`: direccion `guest_base + RDI + 4*EAX + 12`, o `guest_base + RDI + 140` cuando EDX=0. La arena esta alineada; si RDI=0x2fafde4, ambos accesos son multiplos de 4. Ese RDI corresponde a `strstr` previo, no se ha observado en el salto, y BLK_AFTER_HLE se emite antes de resolver el destino.
+- Recuento de `out/lift/code_*.s` por mnemonico/tamano con guarda exacta `tbz #4` y etiqueta `L_tso_ok`: LDAPRH 16=18.341, LDAPR 32=152.123, LDAPR 64=725.886; STLRH 16=17.249, STLR 32=146.530, STLR 64=427.586. Los 81.147 LDAPRB y 30.765 STLRB no necesitan alineacion mayor que un byte. El patron solo comprueba cruce de 16 bytes, no alineacion natural.
+- No se observo esa guarda inmediatamente asociada a los 4.317 LDADDAL de 32 bits, 3 LDADDAL de 64 bits ni 23 CASPAL de 128 bits; no implica que sus direcciones no esten alineadas, solo que esta busqueda no lo demuestra. El conteo no determina alineacion estatica ni pruebas naturales fuera del patron exacto.
+- Propuesta sin implementar: en el conversor Mach-O a ELF o el emisor del lifter, cambiar la seleccion a una prueba de alineacion natural por tamano antes del acceso acquire/release, manteniendo la rama existente de LDR+DMB ISHLD / DMB ISH+STR para desalineados; regenerar y reensamblar el corpus, pues el ensamblador reutiliza objetos. Sustituir globalmente por cargas y stores normales simplifica el experimento, pero no garantiza atomicidad x86 de accesos desalineados ni sustituye operaciones RMW; LDADDAL/CASPAL necesitan tratamiento atomico separado y probado.
+- Arm describe FEAT_LSE2 como relajacion de reglas de alineacion (https://developer.arm.com/community/arm-community-blogs/b/architectures-and-processors-blog/posts/armv8-sequential-consistency); no se ha confirmado FEAT_LSE2 del T239 ni que la excepcion observada sea de alineacion. Faltan PC/FAR o prueba aislada en consola para atribuirle run12.
+
+### Analisis inicial del bloque 0x42310 (run12, 2026-11-20)
+- `out/console/run12/runtime-lift-lite.trace` termina en T53382 `BLK_AFTER_HLE guest 0x42310` tras dos `strstr` retornando 0. Las agujas de la imagen guest son `-checktick` y `-delaySEMD`; los RDI/RSI/RDX de `HLE_RET` son anteriores al siguiente salto y no prueban sus argumentos.
+- La marca se emite desde `lift_diag_block` antes de `recomp_lookup_guest` y del salto indirecto; solo indica el destino solicitado, no demuestra que se haya alcanzado la primera instruccion de `_fn_0x42310` ni localiza el PC de fallo.
+- `out/lift/code_004.s:32830`: si EDX>8 o tiene mas de un bit, retorna; si no, incrementa el contador guest `[RDI+4*RAX+0xc]` (0x42340 o 0x42356) y salta a `_fn_0x612580`. Riesgo concreto: el emisor selecciona `LDAPR`/`STLR` de 32 bits comprobando solo el cruce de limite de 16 bytes (`(addr ^ (addr+3))` bit 4), no su alineacion natural de 4; una direccion terminada en 1 o 2 dentro de la linea puede provocar excepcion. No hay evidencia de que RDI tuviera esa alineacion en run12.
+- Para discriminar lookup, instruccion de acceso y destino posterior hacen falta marcas/registros de entrada (x24/RDI, x22/RDX, x26/RSP, x28/base y LR), y marca despues de resolver antes del salto; un PC/FAR de excepcion seria concluyente. No se ha construido ni probado una correccion del bloque.
+
+### Allowlist de registros ajustada (2026-11-20)
+- Por decision del equipo, se permiten lecturas `CTR_EL0` y `DCZID_EL0` de libnx/libounce, presentes tambien en el probe probado en consola; sus escrituras continuan rechazadas. `CNTFRQ_EL0` ya estaba permitido. Los demas registros fuera de lista, incluido CNTVCT, siguen siendo FAIL.
+- `python scripts/check_nro.py dist/runtime-lift.nro out/wt-lite/dist/runtime-lift-lite.nro`: ambos PASS. Trece pruebas sinteticas pasan, incluidas lecturas permitidas y escrituras prohibidas de CTR/DCZID.
+
+### Comprobacion de registros EL0 y limites del banco QEMU (2026-11-20)
+- `scripts/check_nro.py` revisa palabras alineadas del segmento text NRO y falla ante MRS/MSR de registros fuera de la lista especificada; no confunde SVC, barreras ni SYS/DC con MRS/MSR. Literal pools u otros datos dentro de text pueden parecer instrucciones y causar falsos positivos; las instrucciones fuera de text no se inspeccionan.
+- El NRO diagnostico `out/wt-gptc/dist/runtime-lift-gptc-cnt.nro` falla: 18 lecturas CNTVCT y otras cinco lecturas de registros no autorizados. El NRO actual `dist/runtime-lift.nro` tambien falla por cinco instrucciones reales, no datos: `mrs ctr_el0` en 0x6eddfdc/0x6ede028/0x6ede074/0x6ede0c0 (funciones libnx de cache) y `mrs dczid_el0` en 0x6f23e98 (`memset`); se verificaron contra `runtime/switch/runtime-lift.elf` con `aarch64-linux-gnu-objdump`. Por tanto, la allowlist estricta y aceptar el NRO actual son incompatibles.
+- Test: 13 pruebas sinteticas pasan, con MRS/MSR permitidos y prohibidos, limites del segmento y operaciones de sistema que no son MRS/MSR. Los permisos reales dependen de la configuracion EL0; el checker aplica la politica pedida y no prueba ejecucion ni accesibilidad.
+- Banco QEMU, cobertura: HLE, scheduler cooperativo, FIOS y logica de tiempo si se usan como banco de compatibilidad; no representa fielmente heap/loader Switch 2, permisos de registros EL0, tratamiento de excepciones, ni el stack Vulkan/controlador fisico de consola. Los resultados de esos cuatro requieren pruebas en hardware o herramienta especifica.
+
+### Cambio preparado a CNTPCT (2026-11-20)
+- Hipotesis pendiente de consola: CNTVCT_EL0 puede fallar en EL0. `runtime/host/host_libc_patch.sed` sustituye esa lectura por CNTPCT_EL0 en libc generada para host AArch64 y NRO; en host x86 permanece el fallback previo.
+- GNM tiene otras dos lecturas, `runtime/bare/gnm/gnm_driver.c:237,493`: `runtime/host/host_timer_patch.sed` las sustituye y `runtime/host/Makefile` lo aplica a la copia del banco. Para el NRO E2 debe anadir `$(ROOT)/runtime/host/host_timer_patch.sed` como dependencia de `sw_gnm_driver.c` y agregar `| sed -f $(ROOT)/runtime/host/host_timer_patch.sed` antes de `> $@` en la receta de `runtime/switch/Makefile.runtime-lift:117`; no se edito su Makefile.
+- Las dos lecturas de `out/lift/code_006.s:60979,61065` implementan RDTSC guest 0x67860/0x6789d en `_fn_0x67850`, no son trampolin. `tools/macho_asm_to_elf.py` ahora las convierte a CNTPCT; E2 debe regenerar `out/lift-elf/code_006.s` y su objeto `code_006.o` antes de enlazar, pues los scripts omiten cache ya existente. Evitar reemplazar objetos mientras otra build los use.
+- Verificacion: `python tests/test_thread_time_yield.py` PASS; banco `make -C runtime/host build/lift-host` PASS; convertir/ensamblar `out/lift/code_006.s` a `out/code_006-cntpct-check.o` muestra exactamente dos instrucciones `mrs ... cntpct_el0`. Las copias host generadas de libc y GNM ya usan CNTPCT.
+- El trampolin generado y `runtime/bare/trampoline.S` capturan q0-q7 como argumentos en `shim_args`, pero no los restauran tras C: posible corrupcion general SIMD. Para `sinf`, `me1_math_dispatch` pone resultado float en `shim_fret_bits` y `shim_fret_set`, y el trampolin carga `d0`; `ret=0` en trace es solo RAX, no el resultado float. No se probo el valor final en consola.
+- E2 debe reconstruir libc generada, GNM generada, el objeto del corpus citado y el NRO, y pasar `scripts/check_nro.py` antes de probarlo. El arreglo depende de confirmar en consola que CNTPCT esta permitido.
+
+### Analisis estatico del primer ProcessTimeCounter en consola (2026-11-20)
+- `out/console/run6/runtime-lift.trace`: T53096 registra `__cxa_atexit` con RDI=0x6c38f0 (un destructor registrado, no el llamador), T53098/T53099 `sceKernelGetTscFrequency` devuelve 0x1dcd650 = 31.250.000 Hz, T53100 entra en `sceKernelGetProcessTimeCounter` sin HLE_RET.
+- El llamador es `_fn_0x6c30c0`, `out/lift/code_137.s`: guest 0x6c35bc llama GetTscFrequency, 0x6c35c1-0x6c35de convierte el entero sin signo a double, 0x6c35e2 calcula 1.0/frecuencia y 0x6c35e6 guarda el periodo en guest 0x2686590. Para 31.250.000 es 3.2e-8 s; QEMU con 62.500.000 produce 1.6e-8 s. No hay division entera ni divisor cero en ese tramo.
+- 0x6c35ee llama al contador; tras retornar, 0x6c35f3-0x6c3608 convierte el resultado a double y 0x6c360c lo guarda en 0x2686598. Luego lee otra vez el contador y multiplica la diferencia por el periodo. La ausencia de HLE_RET apunta antes de este codigo, aunque tambien podria fallar el registro de retorno.
+- Copias generadas NRO/host (`runtime/switch/build-runtime-lift/sw_libc_shims.c:126,1999`, `runtime/host/build/sw_libc_shims.c:123,2000`): ambas leen `cntvct_el0`, llaman `me1_time_yield` y devuelven el contador. Desensamblado de `sw_libc_shims.o` confirma `mrs ..., cntvct_el0` inmediatamente antes de la llamada al yield. En cambio `lift_nro_io.o` lee `cntpct_el0` para las marcas; las marcas de run6 demuestran que el reloj de la traza funciona. Hipotesis concreta, no confirmada: acceso EL0 a CNTVCT causa excepcion en Switch 2; comprobar con probe aislado CNTVCT/CNTPCT y ESR o sustituir CNTVCT por el contador fisico de libounce en un build diagnostico. QEMU no prueba permisos del hardware real.
+- En ambas copias `sw_trampoline.S` la ruta `_recomp_call_shim` es identica: host SP -112 (alineado 16), x8-x15 y LR guardados, `host_shim_hit`, `shim_ret` -> x19/RAX y guest SP x26 +8; x27/x28 sobreviven por ABI AArch64. No hay ruta especifica ni acceso TLS en el trampolin del contador; NRO y host difieren en trazado/compilacion y por ello no se puede afirmar identidad binaria. Riesgo general independiente: se capturan q0-q7 en `shim_args` pero no se restauran tras C; registros SIMD volatiles pueden corromperse en otras llamadas, no evidencia de este crash.
+
+### Guardado de scheduler en arranque sin workers (2026-11-20)
+- `me1_yield` ya evitaba `ctx_switch` sin runnable, pero `me1_time_yield` seguia actualizando contadores y llamando a `me1_yield` con `g_current_idx=-1`; esto producia `HOST_TIME_YIELD`/`yield_no_runnable` durante el arranque slot-less.
+- `runtime/switch/source/lift_threads.c` ahora usa `has_runnable_other`: ambos caminos retornan antes de acceder a contextos o estado temporal cuando no hay otro hilo runnable. Con un worker runnable, la cesion normal no cambia.
+- Regresion nativa: `python tests/test_thread_time_yield.py` pasa tras 200 llamadas. Compilando el `lift_threads.c` de `HEAD` anterior, el mismo caso produjo 16 `HOST_TIME_YIELD` y 196 eventos `yield_no_runnable`, demostrando el fallo previo.
+- `make -C runtime/host build/lift-host` termina correctamente. No se construyo NRO; `Makefile.runtime-lift` y fuentes de E2 ya tenian cambios ajenos y no se tocaron. No aparecen otras rutas de tiempo en `runtime/switch/source`.
+
+### Comparacion de arranque consola/QEMU (2026-11-20)
+- Se compararon `out/console/run5/runtime-lift.trace` y `runtime-lift.log` contra `runtime/host/build/qemu-core-bare-offset-entry80-120s.log`, sin ejecutar QEMU nuevo. La consola contiene 230 llamadas HLE en `.trace`; ambos logs tienen 48 lineas explicitas `HOST_HLE_CALL` por el limite de ese canal.
+- La primera divergencia por orden es la llamada 11, `sceKernelGetProcessTimeCounterFrequency`: consola, `out/console/run5/runtime-lift.log:61`, devuelve `0x1dcd650` (30 MHz); QEMU, `runtime/host/build/qemu-core-bare-offset-entry80-120s.log:24`, devuelve `0x3b9aca0` (62.5 MHz). Nombre, `site=0x1cf6760` y `rdi/rsi/rdx` son identicos.
+- Hasta esa llamada coinciden nombres, argumentos y retornos; no hay punteros fuera de la arena. Despues tambien coinciden los `malloc` (`0x10001010`, `0x10001030`, `0x10001060`) y `scePthreadGetthreadid` devuelve `0xff` en ambos (`runtime-lift.log:93,99`; QEMU:54,60). La diferencia temporal es la primera causa de estado divergente y puede alterar todos los timeouts/contadores posteriores.
+- El ultimo `HOST_HLE_CALL` explicito de consola es `wcslen` sobre `0x1e32782` (`runtime-lift.log:109`), con retorno `9`; en el banco le siguen `scePthreadGetthreadid` (`qemu-core-bare-offset-entry80-120s.log:71`, `0xff`), `scePthreadMutexLock` y `scePthreadMutexUnlock`. La traza de consola continua hasta 230 HLE, pero su `.log` no contiene retornos posteriores para comparar.
+
+### Intento de traza FIOS bare (2026-11-20)
+- Se añadió temporalmente traza exclusiva a `runtime/bare/libc_shims.c` para `Cache` y `CookedOrbis` (`fios_dir_read`/`sceFiosDHReadSync`): retorno, tamaño, tipo, `nameLength`, `fullPathLength`, `offsetToName`, nombre y terminador.
+- `scripts/build-runtime.ps1` reconstruyó correctamente `out/me1_arm64.elf` (318,2 MB). Se ejecutó una única instancia QEMU de 120 s y se guardó `out/bare-fios-dir-entry80-120s.log` (107.833 bytes).
+- La corrida bare no alcanzó FIOS: terminó en una excepción guest antes de `GlobalShaderCache-Orbis.bin`, con `ELR=0x4001fd74`, durante `scePthreadCondWait`; por ello no existe traza `DHReadSync` de `Cache`/`CookedOrbis` ni evidencia nueva para modificar el banco.
+- La instrumentación se revirtió exclusivamente con `git checkout -- runtime/bare/libc_shims.c`; `pd3_entry.c` y `threads.c` no se tocaron. El banco queda sin cambios en esta tarea y no se puede afirmar el criterio de `Core.xxx`/`sceGnmDispatchDirect`.
+
+### Migas por instruccion en `_fn_0x42310` (runtime-lift-c42, 2026-11-20)
+- NRO de diagnostico `dist/runtime-lift-c42.nro` (118.825.016 B), construido en `out/wt-c42` (worktree en `b469dd9` + parche crash de wt-lite + `runtime/switch/runtime-lift-c42-b469dd9.patch`). `check_nro.py` PASS (sysregs sin `cntvct_el0`, PIE, RELR, platform=2). No es el NRO estandar.
+- `tools/instrument_crumbs.py` copia los chunks `code_002/004/126.s` de `out/lift-elf` e inserta `stp x0,x30; movz w0,#ID; bl lift_crumb_asm; ldp` antes de cada instruccion que puede fallar (todo salvo ALU de registros) y como minimo cada 3, en `_fn_0x42310`, `0x612580`, `0x6122b0`, `0x612ab0`, `0x6109c0`, `0x2c7c0`, `0x2c840`, `0x2c970`: 1.593 migas (0x42310 = ids 233-290). El ensamblado del chunk original reproduce el `.o` bit a bit; el helper conserva x1-x18, v0-v31, NZCV y FPSR. Mapa: `runtime/switch/runtime-lift-c42.crumbs.map.tsv`.
+- Las migas se activan solo tras `strstr` con `rsi=0x1cf74cb` (el ultimo HLE de run12); desde ahi tambien se registra cada despacho indirecto (id 0, x16 = bloque guest). Cada miga es una linea de 96 B con `write`+`fsync` en `sdmc:/runtime-lift-c42.c42.txt` (anillo de 8192, campos seq, id, hilo, sp, x16, x26). Incluye `__nx_exception_ignoredebug=1`.
+- Lectura: `python tools/read_crumbs.py runtime-lift-c42.c42.txt runtime/switch/runtime-lift-c42.crumbs.map.tsv`; la ultima linea (mayor seq) es la instruccion siguiente a la ultima que se ejecuto. Si el fichero no existe, no se llego a armar (el strstr no ocurrio o cambio su argumento). Pendiente: ejecucion en consola.
+
+### Datos ME1 en la SD (2026-11-20)
+- `scripts/sd_upload.py` (rutas solo por argumentos, aborta si faltan o quedan fuera de `ME1` / `/me1/ME1`; nunca borra; excluye ME2, ME3, eboot.bin, launcher, guest_image.bin y frame.me1cap) compara por ruta y tamano con LIST y sube con reintento y REST. El FTP de kaiHEN admite SIZE y REST STREAM, pero no MLSD.
+- Antes habia 5.533 de 5.568 ficheros; faltaban 35 `.tfc` de `BioGame/CookedOrbis` (5.264.429.443 B). Se subieron 35, sin fallos ni reintentos, en 1.045 s (5,04 MB/s). La verificacion final da 5.568/5.568 tamanos iguales (15.221.982.923 B). Registro: `out/sd-upload/upload.log`.
+- Desde Git Bash, `/me1/ME1` se convierte en `C:/Program Files/Git/me1/ME1` y el script lo rechaza: hay que lanzarlo desde PowerShell.
+
+### Reemplazo de FEAT_FlagM2 preparado (2026-11-20, sin consola)
+- `tools/rewrite_flagm2.py out/lift-elf out/lift-elf-noflagm2` genera una copia en la que `axflag` (18.243 sitios, todos con el patron `fcmp; cset w2,vs; axflag; rmif x2,#0,#1` de COMISS/UCOMISS) se sustituye por 6 instrucciones ARMv8.0 (`mrs x17,nzcv; and x7,x17,#0x10000000; orr x17,x17,x7,lsl#2; bic x17,x17,x7,lsl#1; and x17,x17,#0x60000000; msr nzcv,x17`). `xaflag` (0 sitios) usa 13 instrucciones con x7/x16/x17. `out/lift-elf` y `out/lift` no se tocan.
+- Correcciones a la propuesta del Investigador: la mascara `#0x6FFFFFFF` no se puede codificar como inmediato logico y se usa `#0x60000000` (los bits de NZCV distintos de 28-31 son RES0); su `xaflag` usaba x8/x9, que son R8/R9 del guest, y su semantica (N=0, Z=C, C=Z, V=N) es incorrecta. La de la Arm ARM es N=~C&~Z, Z=Z&C, C=C|Z, V=~C&Z, confirmada en QEMU.
+- Vida de los scratch: analisis hacia atras sobre el CFG de cada funcion (etiquetas locales, ramas condicionales, llamadas transparentes). Resultado: 18.243/18.243 sitios con x7 y x17 muertos, y 0 funciones que necesiten x7, x16 o x17 a la entrada (`out/test-flagm2/check.log`). Un primer analisis lineal daba falsos positivos porque x16/x17 cruzan las etiquetas `L_tso_*` y porque `ldaddal Rs, Rt` escribe Rt; ambos casos estan cubiertos en los tests.
+- Test: `python tests/test_rewrite_flagm2.py` (5 casos). La equivalencia se compila con `aarch64-linux-gnu-gcc -static` y se ejecuta con `qemu-aarch64-static -cpu max` con la secuencia exacta que emite el transformador: MATCH 32/32 (`axflag` y `xaflag` para los 16 NZCV).
+- Copia lista: `out/lift-elf-noflagm2`, 465 `.s`, 0 `axflag`, sin `.o`. Para ensamblar: `ELF_DIR=out/lift-elf-noflagm2 bash scripts/assemble-lift-parallel.sh` (el script admite ahora `ELF_DIR`, con `out/lift-elf` por defecto). Solo se comprobo la sintaxis de `code_002.s` a un directorio de pruebas; no se ha ensamblado ni subido nada.
+
+### Muerte de runtime-lift-c42-noflagm2 tras save_data.png (run14, 2026-11-20)
+- Ficheros de la SD en `out/console/run14/`. En `.trace.tail`, `HLE sceFiosFHOpenSync 0x1cf57b0 0x0` significa site=0x1cf57b0 (el stub de FHOpenSync, junto a FHSeek en 0x1cf57a0) y rdi=0 (`pAttr=NULL`). La ruta va en rdx y no aparece en esa linea.
+- `.trace.tail` y `.log` no marcan el punto de muerte: el sampler vuelca la cola cada 2 s (`lift_nro_io.c:346-360`) y el log de la SD solo se escribe en `lift_log_flush`, una vez por segundo. La cola es una foto de sec=2, tomada mientras el hilo principal abria `save_data.png`.
+- Por el log, ese open da OK: `LIFT_FILE open sdmc:/me1/ME1/BioGame/Content/Images/save_data.png -> 1` (existe, 52.866 B), seguido de `FileGetSizeSync OK`. Despues no hay ningun `[fios] read` ni muestra de sec=3. El guest vivio unos 2-3 s (169.165 bloques en el hilo principal, slot -1; los workers 0-8 estan parados en 0x31480/0x163fdb0) y murio en menos de 1 s tras dimensionar el PNG. Lo que paso en ese tramo se perdio en ambos canales.
+- No se ve ningun HLE ausente ni ruta fatal. Los 31 MISS son esperables (DLC y directorios de desarrollo inexistentes, `Data/SKU.ini` y `Binaries/EpicInternal.txt`, que no estan en el dump) y el arranque continua tras ellos.
+- Diagnostico: `dist/runtime-lift-fios.nro`, construido en `out/wt-fios` (HEAD `456371a` + `runtime/switch/runtime-lift-fios-456371a.patch`, `LIFT_OBJ_DIR=lift-elf-noflagm2`). Desde el open de `save_data.png`, cada linea de stdout y cada registro de traza, incluidos los HLE ruidosos, se escribe con write+fsync en `sdmc:/runtime-lift-fios.armed.txt`. `check_nro.py` PASS, 0 `axflag`. Ira lento tras armarse; la ultima linea del fichero es lo ultimo que se ejecuto.
+
+### runtime-lift-fios (run15): el armado no llego al punto de muerte (2026-11-20)
+- `out/console/run15/runtime-lift-fios.armed.txt` (35.100 lineas). Tras el open de `save_data.png` el guest lee el PNG entero (`len=0xce82`, 52.866 B) y entra en la carga de config y registro de clases nativas de UE3: recorre en orden alfabetico las clases de SFXGame (de `BioShopSaveObject`/`BioSeqAct_A...` a `BioSeqCond_CheckChunkStatus`, 117 nombres distintos decodificados de `image.bin`), compara con `strcasecmp` contra `SFXGame`/`Engine` y resuelve rutas con `wcsstr '.'`/`':'`. Avanza; no es un bucle sin fin.
+- Con fsync por registro iba a ~110 HLE/s (frente a 300.000-600.000/s sin armar): en 15 min solo ~15.500 HLE y ~2.300 bloques (de 169.150 a 171.452 en el hilo principal), unos 35 ms de ejecucion normal. `noflagm2` murio hasta 1 s despues de este punto (hasta ~65.000 bloques), asi que la ejecucion armada no lo alcanzo: que no muriera no prueba una carrera. Las muestras `hle_rate=0 FROZEN` se deben a que el hilo principal espera al mutex del fichero armado mientras el sampler escribe.
+- Hipotesis, de mas a menos probable: (H1) pila de host del hilo principal (32 MiB) agotada por el anidamiento de `blr` en `_recomp_indirect_jump` (608 B por salto hasta el RET guest): determinista por numero de bloques y sin informe; (H2) fallo determinista posterior del guest o de un HLE; (H3) carrera con el sampler (el volcado de `trace.tail` retiene `g_trace_lock`; printf concurrentes); (H4) logica guest dependiente del tiempo con los workers parados.
+- NRO de prueba (mismo parche `runtime/switch/runtime-lift-fios-456371a.patch`, ahora con opciones): `dist/runtime-lift-fios64.nro` (`-DLIFT_ARMED_SYNC=64`: write por registro, fsync cada 64; anade `stack_depth` a `LIFT_THREAD_SAMPLE` y, una vez armado, el sp de host en las lineas BLK) y `dist/runtime-lift-fios64-nosamp.nro` (lo mismo con `-DLIFT_NO_SAMPLER`, sin hilo sampler). Los dos pasan `check_nro.py` y tienen 0 `axflag`; comprobado en el desensamblado `tst #0x3f` + fsync y `lift_sampler_start` vacio en nosamp.
+- Lectura del resultado: si `fios64` muere con `stack_depth` o sp cerca de 32 MiB es H1; si muere con la pila baja, la ultima linea de `armed.txt` da H2; si `fios64` muere y `nosamp` no, es H3.
+
+### runtime-lift-c42-nolog y cerrojos compartidos (2026-11-20)
+- Correccion sobre #39: `fios64` llego a 172.978 bloques, solo ~3.800 mas que los 169.165 que tenia `noflagm2` vivo a sec=2; `noflagm2` murio antes de sec=3, es decir hasta ~65.000 bloques despues. `fios64` tampoco alcanzo esa ventana, asi que su `stack_depth` (2.576 B) no mide la pila en el punto de muerte y H1 sigue sin descartar.
+- Cerrojos que el guest comparte con el sampler en la build que moria (`noflagm2`, trace ring activo): `g_trace_lock` (Mutex de libnx), que toma el hilo guest en cada HLE/BLK trazado y el sampler cada 2 s en `lift_trace_tail_flush` mientras escribe hasta 4.096 registros mas fsync en la SD (el guest se bloquea ese rato); y `g_ring_lock` (spinlock con `svcSleepThread(1000)`), compartido por los printf del guest y del sampler y por `lift_log_flush` (memcpy de hasta 512 KiB bajo el cerrojo). Sin cerrojo: `g_blocks`/`g_last_block` y `g_trace_names`, que escribe el guest y lee el sampler (carreras solo de lectura).
+- Los limites que hacen `_exit` en `lift_dispatch.c` (`lift_hle_limit`, `lift_stop_on_placeholder`) valen 0 y no se activan. `abort` (0x1cf5300), `exit` (0x1cf63b0) y `__stack_chk_fail` (0x1cf63c0) son imports del guest sin HLE propio.
+- `dist/runtime-lift-c42-nolog.nro` (worktree `out/wt-nolog`, parche `runtime/switch/runtime-lift-nolog-260ecd7.patch`, `NORING=1 DEFINES=-DLIFT_NOLOG LIFT_OBJ_DIR=lift-elf-noflagm2`): sin hilo sampler, sin trace ring ni `trace.tail`. El propio hilo guest escribe `LIFT_CRUMB` (bloques, HLE, ultimo bloque y shim, slot, sp, tick) cada 10.000 despachos o 50.000 HLE, y `LIFT_GUEST_TERMINATE` si el guest llama a abort/exit/__stack_chk_fail; ambos vuelcan el log con fsync en `sdmc:/runtime-lift-c42-nolog.log`. `check_nro.py` PASS, 0 `axflag`, 0 `cntvct_el0`.
+- Lectura: si muere, el ultimo `LIFT_CRUMB` acota el punto a menos de 10.000 despachos y su sp da la profundidad de pila (H1). Si no muere, la muerte depende del sampler o de sus cerrojos (H3). Si aparece `LIFT_GUEST_TERMINATE`, es una terminacion del guest (H2/H4).
+
+### VideoOut fuera de runtime/bare (2026-11-20)
+- `runtime/switch/source/lift_videoout.c` (adaptado de shadPS4 `videoout/video_out.cpp`, `driver.cpp` y `gnmdriver.cpp:1185`, con atribucion): puerto unico (handle 1), `Open/Close`, `ConfigureOutputMode_`, `ModeSetAny_`, `GetDeviceCapabilityInfo_`, `GetResolutionStatus` (1920x1080, 59,94 Hz), `Register/UnregisterBuffers`, `SubmitChangeBufferAttribute`, `GetBufferLabelAddress` (16 etiquetas u64 en heap guest, rc=16), `SubmitFlip/SubmitEopFlip` sincronos con `GetFlipStatus` (64 B) e `IsFlipPending`, `GetVblankStatus`/`WaitVblank` a 59,94 Hz por reloj monotono (cede con `me1_yield`) y `AddVblankEvent` (aceptado, sin entrega: el equeue de libc_shims solo modela flips). `sceGnmInsertWaitFlipDone` emite WAIT_REG_MEM (0x13, ref 0) sobre `labels[buf]` en lugar de la etiqueta fija.
+- Protocolo de etiquetas de shadPS4: RegisterBuffers las pone a 0; el DCB (flip EOP) escribe 1; cada flip pone a 0 la del buffer mostrado antes, aunque sea el mismo indice. Un SubmitFlip de CPU no escribe 1.
+- Enganche en `host_shim_hit` (`lift_dispatch.c`) antes de `hle_dispatch`. Siguen como estaban `SetBufferAttribute` (gnm_driver) y `AddFlipEvent`/`SetFlipRate`/equeue (libc_shims). RegisterBuffers y SubmitFlip se reenvian despues a `me1_gnm_dispatch`, que conserva el hash, el feed en vivo, el ring PM4 y la senal de flip.
+- Bug anotado sin corregir (runtime/bare): `gnm_driver.c:452` lee el `attr` de RegisterBuffers de `a[1]` (RBX); el quinto argumento es R8 = `a[10]`. Su log `attr dw=` es basura (base: `0x88740000`).
+- Test: `runtime/switch/test/test_videoout.c` (aarch64-linux-gnu-gcc -static + qemu-aarch64-static): 45/45, sin cuelgue (alarm 10 s), WaitVblank 13 ms. Recorre Open, RegisterBuffers, GetBufferLabelAddress, InsertWaitFlipDone, la secuencia de flips con etiquetas bloqueadas y liberadas un flip despues, EOP, WaitVblank, Unregister, Close y reapertura.
+- Banco de QEMU: estaba roto en master por dos motivos previos a este cambio: `lift_dispatch.c` llama a `lift_trace`/`lift_trace_hle` (solo en el NRO) y el Makefile no reconstruia `lift_dispatch.o` desde la fuente (se usaba un objeto del 19-nov); y el `cntvct->cntpct` de `host_libc_patch.sed`/`host_timer_patch.sed` da SIGILL en qemu-user (comprobado aislado: CNTPCT_EL0 SIGILL, CNTVCT ok). Arreglado solo en el banco: regla `lift_%.o` desde `runtime/switch/source`, stubs debiles en `runtime/host/main.c` y `sed` de vuelta a CNTVCT en las copias del banco. Los `.sed` de la consola no cambian.
+- Comparacion (mismo Makefile y corpus, `ME1_ENTRY=0x80`, 120 s, una instancia cada vez; logs en `out/wt-videoout/runtime/host/build-{base,vo}/qemu-entry80-120s.log`): las dos llegan al mismo final, el assert `UnLinker.cpp(5818)` tras `Failed to find file for package Core for async preloading` (brk, exit 133), con 111 operaciones FIOS identicas y el mismo HLE muestreado (n=53.248). En `vo` el guest llama a `sceVideoOutOpen` y registra dos framebuffers 1920x1080 en 0x55c20000/0x56420000; con un handle real hay mas cambios de hilo (tope de 4.096 HOST_THREAD_EVENT frente a 3.781). Sin regresion.
+
+### Equeue propia fuera de runtime/bare (2026-11-20)
+- Comprobado: `lift_videoout.c` lee el `attr` de RegisterBuffers de R8 (`a[10]`), y su valor de retorno no depende de `gnm_driver.c:452`. El observador de gnm (que lee `a[1]`/RBX) solo alimenta su log y el tamano del volcado de VRAM. El bug sigue anotado, pero no afecta a la ruta liftada.
+- `runtime/switch/source/lift_equeue.c` (adaptado de shadPS4 `kernel/equeue.cpp`/`equeue.h` y `videoout/video_out.cpp`/`driver.cpp`, con atribucion), enganchado en `host_shim_hit` tras `lift_videoout_dispatch` y antes de `hle_dispatch`. Cubre `sceKernelCreate/Delete/WaitEqueue`, `Add/Trigger/DeleteUserEvent`, `AddUserEventEdge`, `GetEventId/Filter/Data/UserData/Fflags`, `sceVideoOutAdd/DeleteFlipEvent`, `Add/DeleteVblankEvent` y `GetEventId/Count/Data`. Handles 0xEA00+i (bare usaba 0xE000).
+- Semantica de shadPS4: eventos por (ident, filtro) en orden de insercion; anadir uno existente lo actualiza; EV_CLEAR interno salvo en User, asi que un User de nivel se entrega en cada wait y uno de flanco (`Edge`) una sola vez; varios eventos por wait hasta `num`; `TriggerDisplay` con data = tiempo[11:0] | cuenta[15:12] (satura en 15) | arg<<16. Cada flip completado (SubmitFlip/SubmitEopFlip) dispara los eventos de flip del puerto; los de vblank se generan al esperar o sondear, desde el reloj de 59,94 Hz de `lift_videoout.c`.
+- Desviaciones: si un wait infinito no puede liberarse (ningun otro fiber ejecutable, comprobado con `me1_has_runnable_other()` nuevo en `lift_threads.c`, y ningun vblank registrado), devuelve ETIMEDOUT y loguea `LIFT_EQUEUE_DEADLOCK` en vez de colgarse. `DeleteFlip/VblankEvent` borran por ident (0x6/0x7); shadPS4 usa el handle como ident y nunca encuentra el evento.
+- Test: `runtime/switch/test/test_equeue.c` (con `lift_videoout.c`, aarch64-linux-gnu-gcc -static + qemu-aarch64-static) da 67/67 sin cuelgue (alarm 10 s): errores, poll, timeout de 3 ms, guarda de deadlock, nivel frente a flanco, varios eventos por wait, wait infinito liberado por otro fiber, flips coalescidos (count 2, data = ultimo arg, arg -1 con extension de signo) en dos colas, vblank en 15 ms y DeleteFlipEvent. `test_videoout.c` da 44/44: `AddVblankEvent` paso a la equeue y cada flip dispara eventos.
+- Banco QEMU (`ME1_ENTRY=0x80`, 120 s, una instancia cada vez, mismo `BARE` del worktree; logs en `out/wt-videoout/runtime/host/build-{head,eq}/qemu-entry80-120s.log`): HEAD y equeue acaban igual, con el assert `UnLinker.cpp(5818)` (exit 133), 911 lineas FIOS, `HOST_SYNC_HLE` hasta 53.248 y la misma secuencia create/delete de colas. En `eq` las colas se llaman `EAThread Timer Queue` x8 y `VideoOutQueue`, y el `AddFlipEvent` va a esta ultima. Solo cambia el numero de `HOST_THREAD_EVENT` (llega al tope de 4.096 frente a 3.724), como ya pasaba con VideoOut. Sin regresion.
+- Pendiente: `sceGnmSubmitAndFlipCommandBuffers` (gnm_driver) cuenta el flip pero no llama a `vo_flip`, asi que no dispara eventos de flip ni etiquetas.
+
+### Retoma: negativo de `_fn_0x16b03f0` (2026-11-20)
+- El diagnostico anterior de esta misma firma quedo documentado arriba: con el indice FIOS vacio el banco no reconocia directorios; el commit `1c0e36b` incorporo el indice del volcado real y `runtime/host/build/dir-index-run.log` registra lecturas posteriores de `CharTextures0_Init.tfc`, superando el NULL de `L_tso_done_84`. Es evidencia historica, no identifica por si sola el retorno negativo de la ejecucion mas reciente.
+- `runtime/host/build/filelist.txt` contiene `BioGame/CookedOrbis/Coalesced_INT.bin` (555580 bytes). `runtime/host/filelist_blob.S` usa `.incbin "build/filelist.txt"` relativo al directorio de ensamblado, no a la variable `BUILD`; al comparar bancos en directorios alternativos hay que verificar el indice realmente enlazado, no solo el fichero en su directorio de salida.
+- Pendiente: capturar el retorno y la ruta exacta de `_fn_0x16b03f0` en la ejecucion reciente y confirmar el indice enlazado; no se puede atribuir el negativo a un asset ausente ni dar el diagnostico por cerrado con la evidencia historica.
+
+### Diagnostico armlate para ventana 230000-240000 (2026-11-20)
+- `dist/runtime-lift-c42-armlate.nro` (119164984 bytes): base `260ecd7` + `runtime/switch/runtime-lift-armlate-260ecd7.patch`, corpus `lift-elf-noflagm2`, `NORING=1`, `LIFT_NOLOG` y `LIFT_ARMLATE`. Sin sampler ni trace ring; antes de armar, migas cada 10000 despachos, sin las migas intermedias de HLE. Se arma al alcanzar 225000 despachos del hilo principal (slot -1).
+- Desde ese punto, `sdmc:/runtime-lift-c42-armlate.armed.txt` registra cada bloque y HLE, incluidos los ruidosos, y stdout con write+fsync por registro. La entrada HLE incluye site y RDI/RSI/RDX antes de ejecutar, y el retorno incluye resultado; si falla la apertura se indica `LIFT_ARMLATE_OPEN_FAIL` en el log. La ejecucion armada sera muy lenta y puede alterar el ritmo o enmascarar una carrera.
+- `_fn_0x6db710` carga objeto en RDI+0x90 y despacha por vtable+0x10. `_fn_0x1619f30` copia tramos al destino: origen objeto+0xc0+campo[0xb0]-campo[0xbc], longitud positiva limitada al restante y al tramo disponible; actualiza punteros y contadores. La identidad de las clases UE3 no queda probada por estos bloques solos.
+- `memcpy` de `runtime/bare/libc_shims.c` comprueba origen y destino completos contra GUEST_SIZE=0xe0000000 antes de copiar y retorna 0 si salen de la arena. Una corrupcion de metadatos o el uso posterior del retorno sigue siendo posible; faltan argumentos observados del punto mortal.
+- Verificado: `scripts/check_nro.py` PASS, barrido de palabras alineadas del texto: 0 `axflag` y 0 `cntvct_el0`; `git diff --check` del parche sin errores. Pendiente ejecutar en consola y recoger `.armed.txt`, `.log` y `.partial`.
+
+### Correccion: supuesto negativo de `_fn_0x16b03f0` (2026-11-20)
+- Decision #51: el Investigador no encontro un retorno negativo registrado en los logs y trazas disponibles. La instrumentacion historica `HOST_161C7E0_ZERO_PATH` solo conto un camino y fue retirada; no prueba el valor retornado por `_fn_0x16b03f0`.
+- El analisis del corpus indica que `_fn_0x16b03f0` retorna un puntero en RAX y sus llamadores prueban NULL y desreferencian el resultado. Las afirmaciones anteriores de este fichero sobre un estado negativo propagado por esa funcion quedan corregidas; atribuirlo a FIOS o a un asset seria especulativo.
+- La tarea activa es la ventana de muerte de `runtime-lift-c42-nolog`: la build `runtime-lift-c42-armlate.nro` ya esta preparada; pendiente su ejecucion en consola y lectura de la traza armada.
+
+### Despliegue y analizador armlate (2026-11-20)
+- Subido por FTP a `/switch/runtime-lift-c42-armlate.nro`; SIZE remoto 119164984 bytes, igual al archivo de `dist/`. La consola debe ejecutar el NRO manualmente el usuario.
+- Preparado `scripts/analyze_armlate.py`: `python scripts/analyze_armlate.py <archivo.armed.txt> [archivo.trace] -n 30`. Muestra la ultima linea, ultimas llamadas y retornos HLE, y valida los intervalos de cualquier ultimo `memcpy` pendiente contra el limite y las reglas de `gok`. El emparejamiento carece de ID de hilo y es orientativo; ausencia de retorno no prueba la causa del corte. `.trace` es opcional porque `armlate` no habilita su anillo.
+- El analizador no se ejecuto, como se solicito. Pendiente la ejecucion manual en consola y recoger sus archivos.
+
+### VideoOut: etiquetas, eventos y limite PM4 (2026-11-20)
+- El Makefile del NRO enlaza `lift_videoout.o` y `lift_equeue.o`, y `host_shim_hit` despacha a ambos antes de `hle_dispatch`. Open ya reservaba etiquetas en memoria guest; GetBufferLabelAddress ya devolvia su direccion con rc=16; InsertWaitFlipDone ya emitia WAIT_REG_MEM con direccion del buffer, raw=0x13, ref=0, mask=0xffffffff y poll=10; WaitVblank ya devolvia 0.
+- `SubmitFlip`/`SubmitEopFlip` ahora liberan la etiqueta anterior y marcan la nueva a 1, incluidos flips repetidos del mismo buffer; el primero no limpia ninguna anterior. Un handle invalido de InsertWaitFlipDone ya no cae al emisor bare de etiqueta ficticia. `GetEventId` asigna 0x6/0x7/0x51/0x54 a 0/1/8/12 y devuelve -EINVAL con otro filtro. El evento de flip utiliza el mismo TSC de VideoOut y empaqueta sus bits bajos, contador y flipArg.
+- Tests AArch64 estaticos bajo qemu-user: `test_videoout.c` 46/46 (Open, registro, flip, WAIT_REG_MEM pendiente, flip siguiente y condicion satisfecha; sin escrituras manuales de etiquetas), `test_equeue.c` 73/73 (incluye mapeos y empaquetado exacto con TSC de prueba). El banco QEMU reconstruido llega al mismo assert conocido de precarga del paquete Core (`out/videoout-bench-check.log`) que el registro anterior; no llega a VideoOut, por lo que no prueba ejecucion grafica real.
+- Limite descubierto: el caminador PM4 de `runtime/bare/gnm/gnm_driver.c`, usado mediante copia de plataforma por el NRO, no implementa el caso IT_WAIT_REG_MEM y lo descarta por `default`. El test evalua la condicion del paquete en host, no demuestra espera real del procesador PM4. Queda pendiente investigar un patron existente y enlazar/probar ejecucion de la espera sin modificar `runtime/bare`; no dar por cerrado ese camino.
+
+### Revision estatica del analizador armlate (2026-11-20)
+- Comparado `scripts/analyze_armlate.py` con el emisor real de `out/wt-nolog/runtime/switch/source/lift_nro_io.c`: reconoce `HLE` y `HLE_RET` con `site`, `rdi`, `rsi`, `rdx` y `ret` hexadecimales; los campos de entrada de memcpy permiten validar ambos intervalos con la misma regla de `gok` y limite 0xe0000000.
+- La ultima linea queda marcada y, si no termina en salto, se senala como posiblemente parcial. El formato no contiene identificador de hilo: el emparejamiento por nombre y site es orientativo. No se ejecuto el analizador ni se leyo el fichero que la consola mantiene abierto; queda preparado para el volcado final.
+
+
+### Analisis armlate: assert de Core anterior al malloc fallido (2026-11-20)
+- `out/console/armlate/runtime-lift-c42-armlate.armed.txt`: lineas 51560-51668 contienen `Failed to find file for package Core for async preloading` y `UnLinker.cpp(5818): Assertion failed`, ANTES de la consulta final a `/app0/` (51795) y el malloc fallido (51809). El volcado local real contiene `BioGame/CookedOrbis/Core.xxx`, 25260 bytes, y la verificacion previa SD lo incluyo; el motivo de que el guest no lo encuentre todavia no esta aislado. El mismo `/app0/` con MISS ocurre antes en las lineas 44744-44758 en slot 0x10 y la ejecucion continua.
+- `_fn_0x1621990`: 0x1621afa guarda el resultado FIOS en R14; tras liberar temporales, 0x1621b9e hace TEST R14L,R14L, 0x1621ba1 pone EAX=-1 y 0x1621ba9 solo sustituye EAX por R14L si es positivo. El resultado negativo `0xffffffff80820005` se convierte pues en `0x00000000ffffffff`. En 0x748691-0x74869e se usa como longitud alternativa cuando R12L=-1, y 0x7486d3 pasa EBX como ESI al asignador virtual; `_fn_0x164a280` 0x164a284 lo mueve a EDI y llama a malloc. Tras malloc=0, 0x164a28b-0x164a292 ejecuta explicitamente `UD2`/`brk #0`; no hay prueba de desreferencia NULL.
+- La ruta nace de una cadena UTF-16 vacia en guest 0x1e3480e (`wcslen` devuelve 0 en la traza). La imagen tiene literales UTF-16 `/hostapp/` en 0x1dea946 y `/app0/` en 0x1dea95a; los `memcpy` copian respectivamente 0x14 y 0xe bytes y despues copian intactos los 0xe bytes de `/app0/`. Las copias y rangos son validos: la raiz es el resultado esperado de prefijar la entrada vacia, no evidencia de corrupcion; no demuestra que el guest deseara un archivo en la raiz.
+- `runtime/bare/libc_shims.c:1834` reduce todo fallo de `fios_size_of` a BAD_PATH (0x80820005). La tabla publica https://www.psdevwiki.com/ps4/CE define BAD_PATH como fichero no encontrado, BAD_SIZE como tamano de argumento invalido y NOT_A_FILE (0x8082000e) como operacion de fichero sobre directorio. Propuesta limitada, pendiente de contrastar la semantica exacta de esta API: preservar errores de `fios_path`, comprobar `fios_is_dir(p)` y devolver NOT_A_FILE para un directorio real, manteniendo BAD_PATH para ruta inexistente. No inventar un tamano ni tratar BAD_SIZE como tamano requerido; tampoco esperar que cambiar un error negativo por otro suprima el -1 del guest.
+- Para corregir la causa previa hay que aislar por que el indice/recorrido de paquetes no produce Core.xxx en la consola; revisar con E2 la enumeracion FIOS y comparar con bare, que si abre el archivo. No se edito FIOS.
+
+
+### Host bench: índice FIOS por BUILD y assert de precarga Core (2026-11-20)
+- `runtime/host/filelist_blob.S` ahora incluye `FILELIST_PATH`; `runtime/host/Makefile` lo define desde `$(BUILD)/filelist.txt`. Se compiló el banco en `BUILD=build-e2-core-index`, dentro de este worktree, sin tocar el banco de E1.
+- El índice se generó desde `/mnt/v/masseffect/UP0006-CUSA19500_00-METR000000000000-A0100-V0100/ME1` (5.568 archivos). El `.rodata` de `filelist_blob.o` coincide byte a byte con `filelist.txt`; una segunda generación desde ese árbol también da `cmp` idéntico. Incluye `BioGame/CookedOrbis/Core.xxx` (25.260 B) y `BioGame/Content/Images/save_data.png` (52.866 B), ambos presentes en el árbol.
+- QEMU con `ME1_ENTRY=0x80` reproduce `UnLinker.cpp(5818)`, `Failed to find file for package Core for async preloading` (SIGTRAP), en `runtime/host/build-e2-core-index/qemu-core-dirlisting.log`. El guest abre y lee `save_data.png` entero (`0xce82` B), y después lee `GlobalShaderCache-Orbis.bin`.
+- La enumeración `sceFiosDHReadSync` devuelve `/app0/BioGame/CookedOrbis/Core.xxx` con `size=25260`, `flags=2` (archivo legible), `name_len=8`, `name_off=26`; aparece dos veces por dos recorridos de la carpeta. El guest no hace `FHOpenSync` ni `FileGetSizeSync` de `Core.xxx` antes del assert. Esto descarta que falte la entrada del índice o el archivo en el VFS.
+- La traza también registra `sceFiosFileGetSizeSync("/app0/")` como MISS, con retorno `FIOS_E_BAD_PATH = 0xffffffff80820005`. La cadena de entrada vacía puede producir esa raíz y la misma consulta ya se ha visto continuar en otra ejecución; no es el tamaño ni la ruta de `Core.xxx`, así que no se toma como causa demostrada del assert. El fallo queda después de que el VFS entregue la entrada correcta: el guest no abre el paquete y termina en su assert de precarga.
+- Se dejó stdout sin buffer en `runtime/host/main.c` para preservar las últimas llamadas cuando QEMU trap-ea. `Data/SKU.ini` también da MISS, pero el guest continúa desde ahí.
+### WAIT_REG_MEM cooperativo en walker de plataforma (2026-11-20)
+- `lift_pm4_queue.c` mantiene submissions FIFO y pila de buffers indirectos, conserva el PC de WAIT_REG_MEM y reanuda al liberar una etiqueta de VideoOut, al volver a enviar comandos y desde `me1_yield`. El walker existente se usa para ejecutar cada paquete no WAIT, mediante la copia generada de `gnm_driver.c`; `runtime/bare` no se modifica. Modelo de cola y suspension basado en `out/lift/runtime/modules/libSceGnmDriver/ps4_gnm_metal.mm`.
+- La comparacion lee memoria guest alineada, aplica el selector de intercambio de bytes de los dos bits bajos, mascara y comparador PM4. Una etiqueta de flip en uso suspende la cola si otra fibra puede progresar; si no, cede hasta 2 s; otras esperas ceden hasta 50 ms. La reanudacion posterior tambien comprueba el plazo y registra una linea al vencer. No usa sleep ni primitivas bloqueantes de host.
+- Pruebas QEMU AArch64: `test_pm4_queue.c` pasa con condicion satisfecha, suspension, orden de submissions, pila IB, los cuatro selectores de bytes, y plazos general/flip; `test_pm4_videoout.c` pasa Open/Register/Submit/WAIT y reanudacion por el flip que libera la etiqueta. VideoOut 46/46 y equeue 73/73 siguen pasando. El NRO de prueba enlaza y ambas copias generadas llaman a `lift_pm4_enqueue`.
+- Banco host recompilado alcanza el mismo assert conocido de Core (`out/videoout-bench-check.log`); aun no llega a ejecutar submits graficos y por tanto la prueba de ausencia de regresion no cubre el juego con GPU. Los buffers guest deben permanecer validos mientras la cola los procese; la falta de memoria de host para encolar se registra y devuelve error desde `lift_pm4_enqueue`, pero la copia actual de `submit` aun no lo propaga al guest.
+
+### Propagacion de error al encolar PM4 (2026-11-20)
+- La copia de plataforma del driver ahora transforma `submit` a retorno entero y propaga `-1` de `lift_pm4_enqueue` por `me1_gnm_dispatch` para las cuatro variantes SubmitCommandBuffers/SubmitAndFlipCommandBuffers, incluidas las de workload; en caso de fallo tampoco incrementa el contador de flip. Las transformaciones se comprueban en `scripts/patch_pm4_driver.py` y se usan en las dos builds, sin editar FIOS ni runtime/bare.
+- `test_pm4_submit_oom.c`, enlazado con el driver host generado y la cola real, fuerza `calloc` a fallar: las cuatro variantes devuelven -1 al guest y una siguiente operacion exitosa ejecuta WRITE_DATA. Ademas mantiene una espera previa, falla una nueva reserva y comprueba que la espera previa se reanuda correctamente. Si una llamada multibuffer falla despues de aceptar buffers anteriores, esos buffers ya aceptados no se revierten.
+- NRO recompilado y `check_nro.py` PASS; banco `out/pm4-oom-bench.log` alcanza el mismo assert de precarga de Core (`UnLinker.cpp:5818`), sin llegar a submits graficos. Sigue vigente la decision #55: el assert no prueba que Core falte en el VFS.
+
+### Submit PM4 multibuffer atomico ante fallo de reserva (2026-11-20)
+- La copia de plataforma toma una instantanea de las descripciones CCB/DCB y reserva por adelantado todos los trabajos en una lista local. Si alguna reserva o rango falla, libera solo esa lista, devuelve -1 y no reanuda ni modifica la cola global ni las etiquetas. Si todas tienen exito, publica cada trabajo en el orden anterior, manteniendo el camino normal de procesamiento.
+- `test_pm4_submit_oom.c` fuerza el fallo en la tercera reserva de tres DCB: verifica -1, liberacion de las dos reservas preparadas, ausencia de escrituras de los tres DCB y que una espera anterior ya satisfecha no avance durante el fallo; despues la reanuda y un submit posterior procesa los tres. Pasan tambien el resto de pruebas de cola, VideoOut (46/46) y equeue (73/73).
+- Banco `out/pm4-batch-bench.log`: mismo assert de Core en UnLinker.cpp:5818; no alcanza submits graficos reales. NRO de prueba enlazado, `check_nro.py` PASS. No se toco FIOS ni el indice.
+- Los borrados automaticos anteriores provenian de GNU make al considerar intermedios los `.c` generados por las reglas `sw_%.c` -> `sw_%.o`, no de una regla de diagnostico explicita. `.SECONDARY:` en ambos Makefiles conserva esos archivos; comprobado que `sw_libm_shims.c` y `sw_heapwatch.c` quedan en `build-pm4-batch` y que los dos logs de build no contienen `rm`. No ejecutar los targets `clean` sin autorizacion.
+
+### Sonda aislada de la resolucion de Core (2026-11-20)
+- Banco `runtime/host/build-e1-core-probe`, sin usar el build ni los worktrees de E2. `Makefile.core-probe`, `core_probe.S`, `core_probe.c` y `tools/instrument_core_probe.py` instrumentan copias de `code_146`, `code_366` y `code_407`; preservan registros, SIMD, NZCV y FPCR/FPSR. El filelist se genera en el BUILD propio. El flag de fichero de DHRead solo se cambia en la copia generada de diagnostico (`PROBE_FILE_FLAG=0` o `2`), sin editar FIOS fuente.
+- `out/e1-core-probe4.log` (flags fichero 0): 8140 DHRead OK, 8136 de CookedOrbis (4068 x 2), `Core.xxx` entregado dos veces con size 25260/flags 0; 0 entradas a la rama de archivos de `0x161eee0`. El corpus prueba el bit 0x2 en `0x161eed7` y lo requiere para entrar en esa rama; contradice la parte de #58 que afirma que el consumidor nunca prueba ese bit. Esto no demuestra que el valor 2 este documentado por FIOS ni que sea la solucion.
+- `out/e1-core-probe8.log` (flags fichero 2): 8136 entradas a `0x161eee0`, dos recorridos de 4068. `Core.xxx` aparece en las posiciones 3667 y 7735 (una basadas), ruta `/app0/BioGame/CookedOrbis/Core.xxx`, `name_off=26`, nombre `Core.xxx`. Aun asi el guest termina con el mismo assert de `Core`; cambiar flags por si solo no lo soluciona.
+- En ambas corridas hay 0 llamadas a `0x161ecbd`. Ese sitio no es el consumidor de cada entrada: llama al slot +0x20 de vtable `0x23dadc8`, que apunta a `_fn_0x164a2e0` y salta a `free`; se usa para liberar un buffer temporal de ruta cuando no es el buffer local. La sonda por entrada correcta se coloca antes de `0x161eee0`, donde el guest comienza la conversion del path FIOS.
+- En `0x747dda`, con nombre UTF-16 `Core`, objeto `0x124d48a0`, vtable `0x243e780`, slot +0x10 `_fn_0x18c67a0`. Esta funcion busca `Core_INT.sfm`, `Core.sfm`, `Core_INT.xxx`, `Core.xxx` en el objeto `0x2777c00` por vtable `0x23dab98` slot +0xd8 `_fn_0x16b54e0`. En las cuatro llamadas `[obj+0x200]=0` y `[obj+0x208]=0`; el corpus comprueba el contador en `0x16b5577` y, al estar vacio, sigue a `0x16b5a31` y retorna falso. Falta identificar quien debe llenar esa lista de entradas de 48 bytes y por que no lo hace; no hay arreglo suficientemente probado para aplicar.
+- Reproducir en WSL desde `runtime/host`: `make -f Makefile.core-probe ROOT=/mnt/v/masseffect/me1-sw2 BUILD=build-e1-core-probe PROBE_FILE_FLAG=2 TARGET=build-e1-core-probe/lift-host-N build-e1-core-probe/lift-host-N`, seguido de QEMU con `ME1_GUEST_IMAGE=.../out/lift/guest_image.bin` y `ME1_ENTRY=0x80`. La sonda no se incluyo en el NRO.
+
+### Sonda Core para consola (2026-11-20)
+- Construido dist/runtime-lift-c42-coreprobe.nro sobre los objetos de runtime-lift-c42-noflagm2, instrumentando solo code_146 y code_366; check_nro.py RESULT PASS, 119164984 bytes.
+- Log sdmc:/runtime-lift-c42-coreprobe.armed.txt: CORE_PROBE_ENTRY con RSI ANSI en 0x161ecbd y CORE_PROBE_RESOLVER con objeto, vtable y slot +0x10 en 0x747dda; cada linea usa fsync. QEMU anterior out/e1-core-probe8.log no alcanzo 0x161ecbd; CORE_PROBE_ITER captura nombres en 0x161eee0.
+- La subida FTP a 192.168.1.36:5000 estaba inaccesible en el primer intento; pendiente verificar segundo intento y tamano remoto.
+- Construccion reproducible: bash runtime/host/build_coreprobe_switch.sh en WSL con devkitPro; reutiliza build-runtime-lift-c42-noflagm2 y sus objetos, sin modificar fuentes de E2.
+
+### Sonda de lista Core y espera experimental (2026-11-20)
+- Banco aislado flags=2, out/e1-core-probe9.log: 8136 entradas en 0x161eee0, todas con [0x2777c00+0x200]=0 y [0x2777c00+0x208]=0; termina en assert conocido de Core.
+- Cambio experimental sin commit en lift_threads.c y host_libc_patch.sed: espera usa plazo monotono indicado por puntero guest, no 64 iteraciones; falta validar semantica completa y preempcion segura antes de considerarlo terminado.
+- out/e1-core-probe11.log, una sola instancia QEMU con el cambio experimental: timeouts observados en semaforos 9-12, enumera shader cache y termina en el mismo assert de Core, sin submit ni flip registrado. No mide global_blocks=0x3a5a2ac ni identifica un senalizador ausente; las funciones 0x11a4a0/0x135c20 no aparecen como entradas de hilo en este registro.
+- dist/runtime-lift-c42-coreprobe.nro confirmado 119164984 bytes y check_nro PASS; el orquestador realiza la subida por FTP.
+
+### Actividad por hilo en el banco (2026-11-20)
+- `out/e1-thread-probe2.log`: ejecucion unica QEMU con flags 2 y espera original de 64 cesiones; termina en assert Core. La instrumentacion solo cuenta despachos indirectos de `me1_diag_block`, no todos los bloques ni llamadas directas; no permite demostrar inanicion por un contador bajo.
+- Se crearon 16 slots y todos registran inicio y al menos un despacho indirecto. Main: 232534. Slots 0-3 (0x2d4b0): 5,5,2,2; los slots 0 y 1 acumulan tambien sus anteriores hilos 0x2d3e0. Slots 4-7 (0x163f490): 1,6,6,2. Slots 8-9 (0x16446c0): 3,7. Slot 10 (0x11c960): 1, ultimo destino 0x11a4a0. Slots 11-14 (0x60b6d0): 1 cada uno, ultimo destino 0x5f21d0. Slot 15 (0x16446c0): 3162.
+- El slot 10 entro en la funcion 0x11a4a0 por despacho indirecto; eso no prueba que alcanzara su instruccion de senal. Cifras por slot hasta consulta Core; los bloques directos, estado de espera y progreso posterior no se han medido. `runtime/host/Makefile.thread-probe` y `thread_probe.c` reproducen el banco sin modificar el shim original, usando la espera anterior en la copia generada.
+
+### Identificacion del slot 15 (2026-11-20)
+- `out/e1-thread-detail2.log`, QEMU unico, espera original y flags=2: hilo slot 15 entra en 0x16446c0 (tambien usado por slots 8 y 9), con argumento 0x12a66c90. Se ejecuta y cede repetidamente; ultima cesion registrada precede la consulta Core y el assert del hilo main (0x80). No hay LIFT_THREAD done slot=15 antes de morir el proceso; no se puede observar actividad posterior.
+- Resolutor 0x16b54e0 se llama cuatro veces desde slot 15 con `glo_relay_load_4k_INT.bik`, `glo_relay_load_4k.bik`, `glo_relay_load_INT.bik`, `glo_relay_load.bik`: busca el video de carga Bink por la misma familia de resolucion de ficheros, no se demuestra que inserte paquetes. Se capturo RSI invitado en el dispatch ARM y se verifico el tail branch de me1_diag_block en objdump.
+- El unico HLE FIOS del slot registrado hasta el assert es sceFiosFileGetSizeSync, import 0x1cf5420, con ruta /app0/, MISS, retorno guest 0x1621afa; la lectura GlobalShaderCache la hizo otro hilo. No se observaron accesos Core ni CookedOrbis desde el slot 15 en estos HLE; la ausencia de HLE no descarta acceso indirecto por otra fibra.
+- Otros destinos indirectos frecuentes: 0x8f9050/0x8e7e90/0x7d6970/0x8e8610/0x8f8ff0 (330 cada uno), 0x164a280 (373), 0x164a2a0 (721), 0x16389d0 (262), 0x164a2e0 (58); 0x163fdb0 consulta sceKernelGetProcessTimeCounter 0x1cf4ce0. La sonda agrega HLE por slot y destinos al volcar en la consulta Core, sin contar todos los bloques directos.
+
+### Quien construye la lista de paquetes y destino del escaner FIOS (2026-11-20)
+- Sonda ampliada en el banco aislado (build-e1-core-probe): `instrument_core_probe.py` instrumenta ademas `code_376.s` (constructor `_fn_0x16b0c40`, consultas `_fn_0x16b3e70` y `_fn_0x16b54e0`) y el hook de `0x161ecbd` pasa a `scanner_vcall_asm` (vuelca nombre ANSI, vtable, destino real y slot). `Makefile.core-probe` anade `code_376` a CORPUS. Build: `make -f Makefile.thread-probe TARGET=build-e1-core-probe/lift-host-listprobe`; log `out/e1-listprobe.log` (QEMU 180 s, espera original, flags=2, termina en assert Core UnLinker.cpp:5818).
+- Constructor `_fn_0x16b0c40`: 0 llamadas en toda la corrida (LIST_CTOR no aparece). Sus unicos llamadores son directos: `_fn_0x16d3470`@0x16d362c y `_fn_0x1ae30f0`@0x1ae326e/0x1ae32bc (ambos dentro de bucles con INC RBX); ninguno alcanza a ejecutar la llamada. El objeto `0x2777c00` se consulta sin construirse: su lista `[+0x200]`/`[+0x208]` queda en el cero de BSS, no porque el constructor la pusiera a cero.
+- Consulta `_fn_0x16b3e70`: 1 llamada, slot -1 (main), gret 0x16b3cbf (llamador `_fn_0x16b3c40`), rsi ancho `..\..\BIOGame\`. Consulta `_fn_0x16b54e0`: 72 llamadas contra obj `0x2777c00` (array=0 count=0 en todas): 68 en slot -1 y 4 en slot 15 (las cuatro variantes de `glo_relay_load*.bik`); gret 0x18c6f0b x36 y 0x18c7104 x36, los dos retornos del resolutor `_fn_0x18c67a0` tras `CALL [RAX+0xd8]` en 0x18c6f05/0x18c70fe. Confirma #61: el resolutor solo lee, nadie inserta.
+- La vcall del escaner `0x161ecbd` no se ejecuta nunca (SCANNER_VCALL=0, igual que `entries=0` en core-probe8); el consumidor real por entrada es la rama directa `0x161eee0` (iter=8136, dos recorridos de 4068). No existe un consumidor virtual que apunte a thunks de asignador: esa vcall es codigo muerto en esta corrida. Con esto no hace falta el watchpoint de `[+0x200]`/`[+0x208]`: la lista esta vacia porque nunca se construye ni se inserta, no por una carrera entre hilos.
+
+### Por que no corre el constructor de la lista de paquetes (2026-11-20)
+- `.init_array` del binario original (LTCG-BioGame.elf, SELF): `INIT_ARRAY=0x2645558`, `INIT_ARRAYSZ=0x0` (y PREINIT/FINI igual, tamano 0); el `guest_image.bin` en 0x2645558 esta a ceros. El `out/me1_arm64.elf` levantado no tiene seccion `.init_array` (solo .text/.rodata/.got/.data/.bss/debug). El constructor `_fn_0x16b0c40` no es un inicializador estatico: la lista de `.init_array` esta vacia.
+- `lift_arena_init_state` (LIFT_INIT_STATE) no itera `.init_array` (solo TLS/args/flag crt); cuenta 0 inicializadores declarados frente a 0 ejecutados. El arranque de inicializadores visto en #28 no viene de `.init_array`.
+- Sonda de entrada en `_fn_0x16d3470`, `_fn_0x1ae30f0` y el metodo virtual superior `_fn_0x17e3920` (`out/e1-entryprobe.log`, mismo banco, assert de Core): FN_ENTRY=0, LIST_CTOR=0, LIST_QUERY=73. Ninguno de los tres se ejecuta; la cadena que construye la lista esta muerta.
+- Los llamadores son metodos virtuales (punteros en vtables del guest_image): `_fn_0x17e3920` en 0x2409c18; `_fn_0x1ae30f0` en 0x246b2d8/0x247f208/0x2481f58; `_fn_0x1692160` en 0x23e7808/0x2442510/0x24430e0; `_fn_0x1b7ffd0` en 0x24864a0; `_fn_0x1b87de0` en 0x2488e60. El constructor `_fn_0x16b0c40` y `_fn_0x16d3470` no aparecen en ninguna tabla (solo llamadas directas). La cadena no se alcanza porque esos metodos virtuales no se invocan, no por un inicializador omitido.
+- Reproducir: `make -f Makefile.thread-probe ROOT=/mnt/v/masseffect/me1-sw2 BUILD=build-e1-core-probe TARGET=build-e1-core-probe/lift-host-entryprobe ...` + QEMU con ME1_ENTRY=0x80. El analisis del SELF se hace con `python -I tools/ps4elf.py <LTCG-BioGame.elf>`.
+
+### Donde va lo que el escaner FIOS lee (2026-11-20)
+- La rama por entrada `0x161eee0` (`_fn_0x161e3f0`) no escribe nada: la escritura real esta en `0x161efd1`, dentro de un TArray con puntero+cuenta+capacidad (`[base]`=datos, `[base+8]`=contador 32b, `[base+0xc]`=capacidad 32b) y stride fijo 0x10 (elemento de 16 B: u64 + u32 + u32). El contador se incrementa en `0x161ef96` antes de escribir en `datos + count*0x10`.
+- Sonda `out/e1-tarray.log` (QEMU, assert de Core): TARRAY_WRITE=0 en toda la corrida. El contador nunca pasa de 0. Los nombres no acaban en ninguna estructura: la escritura esta apagada.
+- La compuerta `0x161ef58`/`0x161ef61` muestra por que: `GATE_759760_TOTAL total=8136 r13_zero=8101 nonzero=35 flag_set=8136`. El flag `[RBP-0x4b8]&1` (byte R9, sexto argumento de `_fn_0x161e3f0`) vale 1 para las 8.136 entradas, y `0x161ef61: TEST [RBP-0x4b8],1; JNE 0x161f020` salta la escritura en todas. Los 35 con retorno distinto de 0 de `_fn_0x759760` (n=3646-3654, 3749-3757, 4036-4052, todos en la primera pasada) tambien quedan bloqueados por el flag.
+- Objeto base del TArray (arg2 de `_fn_0x161e3f0`, local de pila del llamador): `0x2faf640` en la pasada 1 y `0x2faf630` en la pasada 2. `_fn_0x161e3f0` es metodo virtual (slot +0x38 de vtable `0x23d8e00`, puntero en `0x23d8e38`), sin llamador directo en el corpus.
+- Conclusion: lo que lee el escaner no coincide con lo que consulta el resolutor. El resolutor lee `0x2777c00+0x200/+0x208`; el escaner escribiria en un TArray distinto (arg2) y ni siquiera lo hace porque se llama con R9=1 (pasada seca). La lista del resolutor esta vacia por esa pasada seca, no porque los nombres vayan a otra parte.
+
+### Quien invoca _fn_0x161e3f0 y por que R9=1 (2026-11-20)
+- Sonda de invocacion en `_fn_0x161e3f0` (slot +0x70 del objeto 0x2777c00): `out/e1-tarray.log` registra 34 invocaciones, todas en slot -1 (hilo main) y con arg1=0x2777c00 (el objeto), arg4=1, arg5=0.
+- 32 secas (R9=1) desde `_fn_0xcbec10` (code_217, `MOV R9L,0x1` literal en 0xcbed8f): 16 con gret 0xcbed70 (arg2 0x2faf640) y 16 con gret 0xcbeda2 (arg2 0x2faf630). R9 es un literal del llamador (solo contar), no un campo de configuracion.
+- 2 de llenado (R9=0): `_fn_0x164bc50` (code_370, `XOR R9L,R9L` en 0x1650388, gret 0x165038f, arg2 0x2faf8c0) y `_fn_0x768d30` (code_148, gret 0x768dec, arg2 0x2faf5b0).
+- La pasada de llenado SI se dispara (no falta), pero enumera 0 entradas: tras las dos invocaciones R9=0 no hay ningun GATE con flag=0 ni TARRAY_WRITE (flag_set=8136, todas de las secas). Las 8.136 entradas las consumen las 32 pasadas secas.
+- Conclusion: el segundo pase no falta; corre despues de las pasadas de conteo y no recibe entradas (handle FIOS ya agotado o no reabierto). Siguiente incognita: por que la enumeracion de llenado entrega 0 entradas, apuntando a FIOS (re-apertura/rewind del directorio) antes que a la lista.
+
+### FIOS en las dos pasadas de llenado (2026-11-20)
+- Instrumentacion en el shim FIOS (runtime/bare/libc_shims.c, region de directorios): log de DHOpen/DHOpenSync (path, plen, blen, rc, count, dh, gret) y de DHReadSync EOF / DHCloseSync con el numero de entradas leidas por handle.
+- Las dos pasadas de llenado (R9=0, gret 0x165038f y 0x768dec, arg2 0x2faf8c0 y 0x2faf5b0) piden ambas `/app0/BIOGame/Cache` (plen=19). DHOpen async (blen=0) devuelve rc=0x80820008 (BAD_SIZE) con count=0x1000; DHOpenSync (blen=0x1000) devuelve rc=0 y dh=1 (handle valido). DHReadSync devuelve EOF inmediato: reads=0.
+- La hipotesis se descarta: no es reabrir/rebobinar ni un handle agotado o erroneo. `/app0/BIOGame/Cache` es un directorio de cache escribible y vacio; `host_libc_patch.sed` fuerza `fl_is_dir("biogame/cache/")=1` para que FIOS lo enumere, pero el indice de solo ficheros no tiene nada bajo `cache/`, por eso 0 entradas.
+- Las pasadas secas (R9=1) enumeran `/app0/BIOGame/Content` (2 entradas, subdirectorios Images/Packages) y `/app0/BIOGame/CookedOrbis` (4068 x2 = 8136, el total del gate) ademas de DLCs (BAD_PATH). El relleno (R9=0) es para Cache, no para CookedOrbis.
+- Orden (2026-11-20): la traza `[fiosd]` y el contador de lecturas por handle quedan bajo `#if FIOS_TRACE` (por defecto 0; activar con `-DFIOS_TRACE=1`). Con 0 se recupera el `fios_log` original de DHOpen. Comprobado: `sw_libc_shims.o` del banco con FIOS_TRACE=0 tiene `.text`/`.rodata`/`.data`/`.bss` identicos al objeto compilado desde `465c3cf^` (solo difiere la info de depuracion); con FIOS_TRACE=1 compila y contiene las 4 cadenas `[fiosd]`. `runtime/host/build-*/` pasa a `.gitignore` (los builds de diagnostico siguen en disco).
+
+### Causa del assert de Core: TOC embebido vacio (2026-11-20)
+- Sondas (banco aislado `build-e1-core-probe`, solo `Makefile.core-probe`/`Makefile.thread-probe`): `FFileManager::Init` SI corre. `_fn_0x7610a0` (appInit, hilo main) llama al slot +0x00 en `0x761914` con `this=0x2777c00`, vtable `0x23dab98`, destino `_fn_0x16b3c40`; pasa los dos cortes (`[this+8]=0`, byte `0x269de64`=0) y llama a `_fn_0x16b3e70` con `..\..\BIOGame\`, que abre `/app0/BIOGame/OrbisTOC.bin`. Log `out/e1-initprobe.log`.
+- Ventana de HLE desde el FHOpenSync del TOC (`out/e1-initprobe3.log`): `sceFiosFileGetSizeSync(OrbisTOC.bin)` devuelve **0**. El lector reserva 0 bytes, no hay lectura, falla la magia `0x3ab70c13` (`0x16b406c`) y la lista `+0x200/+0x208` (el TOC) queda vacia; de ahi `_fn_0x16b54e0` -> falso -> assert UnLinker.cpp:5818.
+- Origen: `fios_init_table` (libc_shims.c:784) registra `OrbisTOC.bin` como blob embebido y `fios_find` lo prioriza por sufijo; en el NRO y en el banco `toc_blob_end` es alias de `toc_blob_start` (`runtime/switch/source/lift_hle_platform.c:28-29`), tamano 0. El fichero real (458.840 B) existe en el dump y en el indice.
+- Prueba: `PROBE_TOC_HOST=1` (copia generada del shim; la tabla solo registra el blob si no esta vacio) -> GetSize devuelve 0x70058, 0 asserts, el juego abre Core.xxx, Engine.xxx, SFXGame.xxx ... Startup_INT.xxx (`out/e1-tochost.log`, 180 s).
+- Arreglo propuesto (pendiente de decision): no registrar el blob vacio en `fios_init_table` (o quitar la entrada en plataforma) para que el TOC salga del fichero real; en Switch, el TOC tiene que estar en la SD con el resto del dump.
+### Arreglo del TOC vacio y NRO `runtime-lift-c42-toc` (2026-11-20)
+- Arreglo (commit `7e73de2`): regla en `runtime/host/host_libc_patch.sed` (`fios_nfiles = fios_files[0].size ? 1 : 0`), aplicada a las copias de shim del banco y del NRO; `runtime/bare` intacto. El TOC sale del fichero real.
+- Banco QEMU 300 s (`out/e1-toc.log`, build `runtime/host/build-e1-toc`, corpus `lift-elf`): 0 asserts, sin `appErrorf`, sin HLE sin implementar (solo el aviso de semihosting). Abre 37 ficheros: Coalesced_INT.bin, los `*_Init.tfc`, GLO_Relay_LOAD.bik, Core.xxx, Engine.xxx, IpDrv, GFxUI, PlotManagerMap*, SFXOnlineFoundation, SFXGame, SFXStrategicAI, SFXGameContent_Powers, PlotManager*, BIOC_Materials, SFXWorldResources, SFXVehicleResources y Startup_INT.xxx (lectura completa, 0x2c29eed B). El log acaba ahi: los 300 s se agotan procesando (sin fallo ni assert); no se ha medido si avanza con mas tiempo.
+- `dist/runtime-lift-c42-toc.nro` (119.173.176 B, `.gitignore` lo excluye): HEAD `7e73de2` + parche `runtime/switch/runtime-lift-armlate-7e73de2.patch` (armlate rebasado; el de `260ecd7` ya no aplicaba), corpus `lift-elf-noflagm2`, `NORING=1 DEFINES="-DLIFT_NOLOG -DLIFT_ARMLATE"`: sin sampler ni trace ring, migas con fsync cada 10.000 bloques, armado con fsync desde 225.000 bloques del hilo principal (`sdmc:/runtime-lift-c42-toc.armed.txt`). Worktree `out/wt-toc`. `check_nro.py` PASS; escaneo de palabras: 0 `axflag`, 0 `xaflag`, 0 `mrs cntvct_el0` (52 `cntpct_el0`, 8.210 `cfinv`, valido segun #38).
+- SD: `OrbisTOC.bin` (458.840 B) y `OrbisTOC.txt` (38 B) estan en el dump local (`BIOGame/`). No verificado en la SD de la consola: 192.168.1.36 responde a ping pero el FTP del puerto 5000 da timeout (ftpd no activo).
+- `scripts/bench_core_check.sh` recibe repo, raiz de artefactos, build, guest image y log; compila el banco con `Makefile.core-probe` y limita QEMU a 120 s.
+- Un lock por build y el chequeo de `qemu-aarch64-st` impiden QEMU concurrente; `timeout` termina la instancia y stdout produce solo la linea de veredicto.
+- Antes de #68, QEMU reprodujo `CORE_LIST=EMPTY`, assert `UnLinker.cpp(5818)` y 72 consultas a `_fn_0x16b54e0`; tras #68, `origin/master` da `CORE_LIST=OK`, `assert=NONE` y 133 consultas en 120 s.
+
+
+### Replay: fuente de memoria guest en memoria (plan grafico, paso 5) (2026-11-20)
+- `renderer/replay/me1_replay.cpp`: `Capture` tiene un segundo constructor `Capture(guest_base, guest_size, submits, ranges)` donde la direccion guest A es `guest_base[A]` (como `guest + addr` del runtime). `read()` valida contra `ranges` igual que antes y copia de memoria en vez de leer el fichero; el camino de fichero no cambia. Nada de `runtime/bare` ni del NRO.
+- Test de host: `me1_replay --headless --from-memory out/gnm/frame.me1cap` carga los rangos en una imagen plana dispersa (VirtualAlloc, ~3 GB, solo Windows) y repite el replay leyendo de ese buffer.
+- Comprobar: `powershell scripts/build-me1-replay.ps1` y despues `powershell scripts/test-me1-replay-memory.ps1` (imprime ambos hashes y PASS/FAIL). Resultado: fichero y memoria dan `frame_hash=b44e7e0b76cbf4493494ebbc9b7ea5226bfc90217df46c05c0cd7f139f71c86b` (identico al baseline `out/me1-replay/baseline.txt`); la salida completa de ambos modos es identica salvo la linea de marca. Fichero ~2,5 s, memoria ~30 s (carga de 2,8 GB).
+
+### HLE de entrada, audio y UserService como maquinas de estado (2026-11-20)
+- Cambios sin commit revisados: `runtime/switch/source/lift_threads.c` (+`me1_sema_wait_guest`, espera de semaforo con el timeout del guest, `thread_event`) y las dos reglas de `runtime/host/host_libc_patch.sed` que la llaman (`me1_sema_wait` -> `me1_sema_wait_guest`) son el experimento de semaforos de la sesion anterior (core-probe11, ~21:15): no son parte del arreglo del TOC (`7e73de2`) ni de `armlate`. Siguen sin commit. Aviso: el banco que corri para #70 se construyo desde el arbol de trabajo, o sea CON ese experimento; el NRO `runtime-lift-c42-toc` se construyo desde un worktree limpio de HEAD, sin el. `Makefile.thread-probe` lo desactiva explicitamente.
+- Nuevo `runtime/switch/source/lift_hle_io.{c,h}` (GPL-2.0-or-later por la procedencia, atribucion a shadPS4 en la cabecera; transcrito de memoria de `pad.h`/`pad.cpp`/`audioout.cpp`/`userservice.cpp`, constantes por reverificar contra las fuentes): `scePad*` con `OrbisPadData` completo (botones, sticks, L2/R2, orientacion, aceleracion, giroscopio, touch, `connected`, timestamp en us, `connectedCount`), `scePadRead` devuelve 1, validacion de handle/puntero/contador, `scePadGetControllerInformation` (densidad 44,86, 1920x950, zonas muertas 2, `connected`); mapeo HidNpad -> Orbis (`me1_pad_buttons_from_hid`, `me1_pad_sample_from_hid`: B=Cross, A=Circle, Y=Square, X=Triangle, ZL/ZR=L2/R2 con analogico 0xff, Plus=Options, Minus=TouchPad, sticks s16 con la Y invertida); `sceAudioOut*` como puertos silenciosos (Open/Output/Close/SetVolume/GetPortState de 24 B/GetLastOutputTime/Outputs) que nunca bloquean y devuelven los codigos del SDK (NOT_OPENED, INVALID_PORT, PORT_FULL, ...); `sceUserService*` con Initialize/Terminate, un LOGIN por Initialize y NO_EVENT despues.
+- Modo por defecto indulgente (acepta lo que el HLE antiguo aceptaba, para no convertir un arranque que funciona en una ruta de error); `me1_io_set_strict(1)` devuelve los errores del SDK (llamada antes de Init, formato/frecuencia/tamano/puntero invalidos, ALREADY_INITIALIZED...).
+- Test de host `runtime/host/test_io_hle.c` (234 comprobaciones, sin guest): nativo Windows `clang -DME1_IO_NO_MAILBOX -I../switch/source test_io_hle.c ../switch/source/lift_hle_io.c` = PASS; aarch64: `make -C runtime/host -f Makefile.iotest run` (qemu-aarch64-static, lanzado cuando el slot de QEMU quedo libre) = PASS, 234 comprobaciones, 0 fallos (`out/io-hle-test-a64.log`).
+- Banco: `make -C runtime/host IO_HLE=1 BUILD=build-e1-io TARGET=build-e1-io/lift-host` compila y enlaza (`host_io_patch.sed` inserta la llamada a `me1_io_hle` antes del bloque `sceUserService` de la copia generada del shim; `runtime/bare` no se toca). Por defecto `IO_HLE=0` y el banco es identico (comprobado: build por defecto compila, 0 referencias a `me1_io_hle`). No he ejecutado el guest con `IO_HLE=1`. El NRO no se ha tocado: para adoptarlo, anadir `lift_hle_io.o` a `OFILES` de `Makefile.runtime-lift`, aplicar `host_io_patch.sed` en su receta de `sw_libc_shims.c` y fijar el muestreador con `me1_io_set_pad_sampler` desde `HidNpad`.
+- Correcciones tras la revision del Investigador contra shadPS4 (`pad.h`, `pad.cpp`, `audioout.cpp`): `OrbisPadData` mide 120 B (antes se escribian 128, 8 de mas fuera del buffer guest); `OrbisPadControllerInformation` 28 B con pixelDensity 1.0, resolucion 1920x942 y zonas muertas 1/1; `OrbisAudioOutPortState` 32 B (`rerouteCounter`@6, `flag`@8, `reserved64[2]`@16, a cero); handle de AudioOut `0x20000000 | (type << 16) | indice` (antes `0x10000+i`); tipos de puerto validos 0-8, 14, 126, 127; `scePadOpen` con tipo distinto de 0 en modo estricto devuelve `INVALID_ARG` (antes `INVALID_PORT`). Test de host ampliado a 244 comprobaciones. Confirmados sin cambios: bits de botones, errores de PAD/UserService/AudioOut y `scePadOpen` = 1.
+
+### SubmitAndFlip por VideoOut y jobs de render por flip (plan grafico, paso 6a) (2026-11-20)
+- Cerrado el pendiente de `sceGnmSubmitAndFlipCommandBuffers`: `lift_videoout.c` lo atiende (y la variante `ForWorkload`) antes que el driver: reenvia el submit a `me1_gnm_dispatch` (si falla, error propagado y sin flip), lee `buffer_index`, `flip_mode` y `flip_arg` de la pila guest (`a[7]+8..`; el handle va en R9, o en la pila en la variante workload) y llama a `vo_flip`, o sea eventos de flip, liberacion/marcado de etiquetas, `FlipStatus` y reanudacion de la cola. `flip_mode` se acepta y se ignora. Test `runtime/switch/test/test_gnm_submit_flip.c` (32 comprobaciones).
+- Interfaz de jobs: `runtime/switch/source/lift_render_job.{h,c}` (C valido tambien como C++, sin ficheros). Productores con llamadas debiles, asi que una build que no enlaza el modulo no cambia: `lift_pm4_queue.c` (`lift_pm4_batch_commit_next` -> `lift_render_note_pm4(addr, dwords)`, el pm4 ring) y `lift_videoout.c` (`vo_flip` -> `lift_render_flip(index, arg)`). El consumidor se registra con `lift_render_set_sink` y recibe `LiftRenderJob` {flip_id, buffer_index, flip_arg, spans[], guest, guest_size}: un job por flip con los streams PM4 encolados desde el flip anterior (ring acotado a 256, cuenta los descartes). Test `test_render_job.c` (9 comprobaciones). Para usarlo en el NRO falta enlazar `lift_render_job.o`, llamar a `lift_render_set_guest(guest, LIFT_GUEST_SIZE)` y registrar un sink; no se ha tocado el NRO ni `runtime/bare`.
+- Consumidor de PC (`renderer/replay/me1_replay.cpp`): el cuerpo del replay pasa a `replay_capture(cap, opciones)` (devuelve el hash; el CLI normal lo usa igual que antes), `ShaderCache` indexada por (etapa, direccion de codigo, huella de runtime-info+user-data) que conserva los `gcn_shader` y solo recompila si cambia la clave (los recursos por draw se reconstruyen siempre con la memoria guest actual), `translate_stage`/`translate_cs` aceptan cache y `emit_files=false`, VS host embebido (`me1_quad_vert_spv.h`) y sin PPM ni volcados SPIR-V en la ruta de jobs; `JobRenderer` envuelve `job.guest` en una `Capture` en memoria (rango 0..guest_size) y reproduce los spans.
+- Comprobar: `powershell scripts/build-me1-replay.ps1`, luego `powershell scripts/test-gnm-render.ps1` (anade `-Qemu` para repetir en aarch64 las pruebas de VideoOut: regresion `test_videoout`, submit+flip y job ring; espera a que la unica instancia QEMU este libre). `me1_replay --job-test --expect-hash <hash> out/gnm/frame.me1cap` carga el `frame.me1cap` en una imagen guest en memoria, anota los DCB como el pm4 ring, hace dos flips y exige el mismo hash en ambos. Resultado: `frame_hash=b44e7e0b76cbf4493494ebbc9b7ea5226bfc90217df46c05c0cd7f139f71c86b` en los dos jobs, cache 11 fallos (primer flip) y 11 aciertos (segundo); el replay normal y `test-me1-replay-memory.ps1` siguen dando el mismo hash.
+- Limites: la caja negra de `Capture` en memoria asume que todo `[0, guest_size)` es valido; los spans del ring no distinguen CCB de DCB (el replay los trata todos como streams PM4, los paquetes de constant-engine solo cuentan como desconocidos); cada job crea y destruye su propia instancia Vulkan (ruta lenta, sin reutilizar device).
+
+
+### NRO de render por flip `runtime-lift-c42-toc-gfx` (plan grafico, paso 7) (2026-11-21)
+- Variante aparte, desactivada por defecto: `GFX=1` en `runtime/switch/Makefile.runtime-lift` (envoltorio `Makefile.runtime-lift-gfx`). Con `GFX` sin definir, las variables del make interno (`OFILES`, `LIBS`, `LIBPATHS`, `LDFLAGS`, `LD`, `CFLAGS`, `VPATH`, `INCLUDE`) son identicas a las del Makefile anterior (comparado con `make -pn`), asi que `runtime-lift-c42-toc` no cambia.
+- Con `GFX=1` se enlazan `lift_render_job.o`, `lift_gfx.o`, `overlay.o`, `me1_replay.o` (compilado con `-DLIFT_GFX`, `__SWITCH__`) y `-lgcn_recompiler`; enlaza con g++ y el NRO pasa por `scripts/patch_replay_libgcc.py` (5 accesos SME/GCS parcheados, el mismo parche verificado de `replay.nro`). El enlace del corpus exige `--no-gc-sections`, y por eso el lado Rust de libouncevk deja referencias sin resolver (`pread`, `pwrite`, `getrandom`, `nir_*_compiler_rs_extern`...) que `replay.nro` descarta por gc; `lift_gfx.c` las define debiles (las NIR hacen trap): no son alcanzables en ejecucion.
+- `runtime_lift.c` (solo con `LIFT_GFX`): tras `LIFT_PATCH_IMPORTS` llama a `lift_gfx_install(guest, 0xe0000000, 240)` (marca `LIFT_GFX_SINK_ON`). El sink (`me1_replay.cpp`, `gfx_sink`) corre cada job (un flip) en un hilo con pila de 32 MiB y espera a que acabe (el job solo vale durante la llamada), llama a `JobRenderer::render` y presenta con `switch_present_loop` durante 240 fotogramas (~4 s), sin `consoleInit`. Muestra como maximo 6 flips con draws reconocidos y deja de intentar tras 40 fallos (flips sin draw, p. ej. pantallas de carga); `+` lo para. El overlay de texto con las ultimas lineas del log sale solo (`lift_nro_io.c` ya alimenta `overlay_log_append`). Cada intento escribe `GFX_JOB flip=N spans=N OK|FAIL ...` al log y `GFX_JOB_OK|FAIL` a `sdmc:/runtime-lift-c42-toc-gfx.partial`.
+- Arreglo colateral: `me1_replay_main` usaba `GuestImage` (solo host) sin guarda, asi que `replay.nro` no compilaba desde `f45a981`; ahora esta bajo `#if !defined(__SWITCH__)` y `replay.nro` vuelve a construirse. `JobRenderer` ya no es solo de host (el test `--job-test` sigue siendolo).
+- Comprobado: `scripts/build-me1-replay.ps1` + `scripts/test-gnm-render.ps1` ALL PASS (hash `b44e7e0b...`); `Makefile.replay` construye; `check_nro.py` PASS sobre el NRO nuevo; escaneo de palabras: 0 `axflag`, 0 `xaflag`, 0 `cntvct_el0`, 0 `gcspr_el0`, 0 `tpidr2_el0` (71 `cntpct_el0`, 8.210 `cfinv`). Nada se ha probado en consola: la ruta real (hilo de render, device Vulkan creado por job, swapchain por job) es nueva.
+- Construccion (worktree limpio `out/wt-gfx` de HEAD, para no arrastrar el experimento de semaforos sin commit): `NORING=1 DEFINES=-DLIFT_NOLOG LIFT_OBJ_DIR=lift-elf-noflagm2 GFX_TARGET=runtime-lift-c42-toc-gfx GCNLIB_DIR=<build-gcnlib> make -f Makefile.runtime-lift-gfx build-runtime-lift-c42-toc-gfx` (el objetivo `shims` pisa `out/lift-gen/shims_gen.c` si no existe `out/lift`: se invoca el objetivo del build directamente). Necesita `runtime/switch/build-gcnlib/libgcn_recompiler.a` (`make -f Makefile.gcnlib`).
+
+- Contexto Vulkan compartido entre jobs (2026-11-21): `me1_replay.cpp` tiene `VkContext` (instancia, superficie VI en Switch, physical, device, cola, command pool y `VkPipelineCache`). `render_vulkan_frame` recibe un `VkContext*` opcional (`ReplayOptions::vk`): sin el, crea uno propio y lo destruye al terminar, como antes (el replay normal da el mismo `frame_hash=b44e7e0b...`). `JobRenderer` posee uno: el primer job lo crea y los siguientes lo reutilizan; se destruye con el renderer; un job fallido no lo destruye. La `VkPipelineCache` persiste, de modo que los pipelines graficos identicos no se recompilan; lo que sigue siendo por job son las imagenes, buffers, render passes, descriptores y los objetos `VkPipeline` (dependen del SPIR-V y de los recursos del job). El swapchain de `switch_present_loop` sigue creandose por presentacion sobre la superficie persistente.
+- Comprobado: `scripts/test-gnm-render.ps1` ALL PASS, `frame_hash` `b44e7e0b...` en los 2 flips, `JOB_TEST device_creations=1` (el test lo exige) y una sola linea `VK_DEVICE_CREATED #1` en el log del job-test (`out/me1-replay/me1_replay.exe --job-test out/gnm/frame.me1cap`). `check_nro.py` PASS en `replay.nro` (recompilado en `out/wt-gfx`) y en `dist/runtime-lift-c42-toc-gfx.nro` (reconstruido; 0 `axflag`, 0 `cntvct_el0`, 0 `gcspr_el0`/`tpidr2_el0`). Sin probar en consola.
+
+### Pendiente de subir (NRO en `dist/`, sin commitear, no subidos; FTP no disponible, #69)
+- `dist/runtime-lift-c42-toc.nro` (119.173.176 B): debe pasar Core y cargar los paquetes. Esperar migas en `sdmc:/runtime-lift-c42-toc.log` y traza armada desde 225.000 bloques en `sdmc:/runtime-lift-c42-toc.armed.txt`. Antes comprobar que `OrbisTOC.bin` y `OrbisTOC.txt` estan en `sdmc:/me1/ME1/BioGame/`.
+- `dist/runtime-lift-c42-toc-gfx.nro` (132.812.856 B): mismo arranque que `c42-toc` sin armlate (migas `nolog` cada 10.000 bloques) mas el sink de render. Probar solo despues de `c42-toc`. Esperar en `sdmc:/runtime-lift-c42-toc-gfx.log`: `LIFT_GFX_SINK_ON` tras `LIFT_PATCH_IMPORTS`; mientras el juego no llegue a dibujar, lineas `GFX_JOB ... FAIL capture contains no recognized draw` (inofensivas, hasta 40). Si llega a un flip con draws: `GFX_JOB ... OK hash=...` y la imagen en pantalla ~4 s con el overlay de texto arriba a la izquierda; `GFX_JOB ... FAIL` con otro error (shader sin traducir, formato de imagen no soportado) es informacion util igualmente. Si no se ve nada y el log no avanza, mirar `sdmc:/runtime-lift-c42-toc-gfx.partial` (`GFX_INSTALLED`, `GFX_JOB_OK/FAIL`, `REPLAY_*`).
+
+### Veredicto host despues del arreglo TOC (#68, 2026-11-21)
+- Reproducir en WSL desde este worktree: `make -C runtime/host -f Makefile ROOT=$PWD ARTIFACT_ROOT=/mnt/v/masseffect/me1-sw2 BUILD=runtime/host/build-e2-toc-plain IMAGE=/mnt/v/masseffect/me1-sw2/out/lift/guest_image.bin all`; ejecutar `timeout --signal=INT --kill-after=5s 600s qemu-aarch64-static -L /usr/aarch64-linux-gnu -E ME1_GUEST_IMAGE=<imagen> -E ME1_ENTRY=0x80 -E ME1_STOP_AT_PLACEHOLDER=1 runtime/host/build-e2-toc-plain/lift-host`.
+- Resultado en `out/e2-toc-latest-600.log` (host reconstruido tras `086464e`, mismo código host hasta `c095b7d`): abre 37 ficheros y lee completo `Startup_INT.xxx` (líneas 2473-2486, 0x2c29eed B); a 600 s sigue procesando, timeout envia SIGINT y host vuelca `current_slot=-1`, hilo main RUNNING y slots guest RUNNABLE (2501-2520).
+- No se observan assert, `HOST_HLE_UNRESOLVED` ni `HOST_INDIRECT_UNMAPPED`; la unica `LIFT_HLE_UNIMPL` es `sh(semihosting)` conocido (1933). Muestreo de 1 s en `out/e2-toc-sample1s-60.log` solo muestra actividad guest en `0x742379/0x74238f` y `0x6da5ed`, sin parada; por tanto hay 0/5 bloqueos posteriores identificados y no se inventa una lista de asserts/HLE ausentes.
+
+### Repeticion del veredicto TOC desde HEAD limpio (2026-11-21)
+- Repetido `scripts/bench_core_check.sh` desde el worktree limpio `out/wt-clean`, sin el experimento sin commit de semaforos (`lift_threads.c` y reglas de `host_libc_patch.sed`). HEAD probado: `b3d11cd5c2f281cd58c419fea3c7b83f935eba62`.
+- Resultado a 120 s: `CORE_LIST=OK`, `assert="NONE"`, 133 consultas; QEMU terminó por timeout (`run_rc=124`). El resultado anterior se mantiene sin cambios.
+- Log: `out/e2-clean-check.log`; build aislado: `out/e2-clean-check-build`. No quedó ningún proceso QEMU activo.
+
+### Banco host despues de Startup_INT, 600 s desde `wt-clean` (2026-11-21)
+- En `out/e2-post-startup-600.log`, build normal desde `wt-clean` en `e01aff5`, sin `SYNC_FLAG_PROBE`; el dispatcher ya limita `HOST_HLE_CALL` a 48 registros. QEMU corrió una única instancia hasta el timeout de 600 s.
+- `Startup_INT.xxx` termina de leerse (líneas 2573-2586, 0x2c29eed B); después no hay otro `FHOpenSync` ni acceso a otro fichero. No aparecen `SubmitCommandBuffers`, `sceVideoOutSubmitFlip` ni `sceGnm*`.
+- Frente a `out/e2-clean-check.log` (120 s), los 48 nombres `HOST_HLE_CALL` son iguales; no aparece un nombre HLE nuevo en esos registros. La única `LIFT_HLE_UNIMPL` sigue siendo `sh(semihosting)` (línea 2033); no hay `HOST_HLE_UNRESOLVED`, assert ni `HOST_INDIRECT_UNMAPPED`. Las muestras de sincronizacion siguen siendo pthread mutex/getthreadid; p. ej. `HOST_SYNC_HLE` líneas 2228-2229.
+- Se inicia el trabajador número 18 (slot 17) en líneas 2322-2329; no se crea slot 18. Al timeout, el principal sigue RUNNING y los 18 slots 0-17 están RUNNABLE (líneas 2601-2620). Conclusión: no muere ni alcanza submit; permanece en procesamiento guest CPU-bound tras Startup, sin progreso observable a nuevos ficheros. No se demuestra un HLE bloqueado.
+
+
+### Plan de pruebas para la consola (2026-11-21; nada subido a la SD)
+Pendientes en `dist/` (verificados el 21-nov: existen, `check_nro.py` RESULT: PASS, tamano igual al anotado): `runtime-lift-c42-toc.nro` 119.173.176 B y `runtime-lift-c42-toc-gfx.nro` 132.812.856 B. No hay otro NRO sin probar: el resto de `dist/runtime-lift-*` ya se corrio (noflagm2, fios, fios64, nolog, armlate, coreprobe, ...). Antes de empezar, en la SD: `sdmc:/me1/guest_image.bin` y `sdmc:/me1/ME1/BioGame/OrbisTOC.bin` (458.840 B) y `OrbisTOC.txt` (38 B); sin ellos el TOC vuelve a llegar vacio y reaparece el assert de Core. Cerrar siempre con `+` (LIFT_EXIT limpio) y bajar los ficheros de la SD antes de la siguiente prueba.
+
+1. `runtime-lift-c42-toc.nro` (la prueba principal). Duracion maxima 15 min (los hilos de fsync van lentos tras armarse; si el ultimo `LIFT_CRUMB` no avanza 3 min, darlo por colgado y cerrar).
+   - Deja en la SD: `sdmc:/runtime-lift-c42-toc.log` (migas cada 10.000 bloques, con fsync), `sdmc:/runtime-lift-c42-toc.partial` (marcas tempranas) y `sdmc:/runtime-lift-c42-toc.armed.txt` (traza completa con fsync desde los 225.000 bloques del hilo principal; puede crecer a varios MB).
+   - Exito, de menos a mas: (a) `LIFT_CRUMB ... blocks=` pasa de 230.000 (sin el assert de Core, como en #50); (b) en `.armed.txt` ya no hay `UnLinker.cpp` ni `appErrorf`, y aparece `[fios] ... OK` con `FHOpenSync` seguido de `read` de `/app0/BioGame/CookedOrbis/Startup_INT.xxx` con `got=0x2c29eed` (es lo que hace el banco QEMU, #70); (c) `LIFT_PHASE LOCALIZATION`, `LIFT_PHASE GLOBALSHADERCACHE` y sobre todo `LIFT_PHASE GNM_FIRST_SUBMIT` (primer `sceGnmSubmitCommandBuffers`) en el `.log`.
+   - Fallo: `LIFT_CRASH` (pc/lr en el `.log`); `LIFT_GUEST_TERMINATE abort|exit|__stack_chk_fail`; `assert`/`UnLinker.cpp(5818)` o `malloc(0xffffffff)` en el `.armed.txt` (el TOC sigue vacio: revisar los dos ficheros de la SD); el `.log` se queda en una miga sin `LIFT_EXIT` y sin avanzar (muerte sin informe: anotar la ultima miga y la ultima linea del `.armed.txt`).
+2. `runtime-lift-c42-toc-gfx.nro` (solo si la 1 llego mas alla de Core; mismo arranque sin armlate, mas el renderer). Duracion maxima 10 min (cada flip con draws se muestra ~4 s; maximo 6 flips mostrados).
+   - Deja: `sdmc:/runtime-lift-c42-toc-gfx.log`, `sdmc:/runtime-lift-c42-toc-gfx.partial`; no hay `.armed.txt` (no lleva armlate).
+   - Exito: `LIFT_GFX_SINK_ON` tras `LIFT_PATCH_IMPORTS`; `LIFT_PHASE GNM_FIRST_SUBMIT`; una linea `GFX_JOB flip=N spans=N OK hash=...`; en el `.partial` `REPLAY_VK_DEVICE_OK`, `REPLAY_SUBMIT_DONE`, `REPLAY_FIRST_PRESENT_OK` y `GFX_JOB_OK`; en pantalla la imagen ~4 s con el overlay de texto arriba a la izquierda. Una sola `REPLAY_VK_DEVICE_OK` aunque haya varios jobs (contexto compartido).
+   - No es fallo: hasta 40 lineas `GFX_JOB ... FAIL capture contains no recognized draw` mientras el juego no dibuje, y no ver imagen si no llega ningun flip con draws. Fallo del renderer (informacion util, enviar el `.log`): `GFX_JOB ... FAIL` con otro texto (shader sin traducir, formato no soportado), `GFX_JOB flip=N thread create failed`, `LIFT_CRASH` con pc dentro de `me1_replay`/libgcn, o pantalla negra/congelada con el `.partial` parado tras `REPLAY_PRESENT_BEGIN` (swapchain: `REPLAY_SWAPCHAIN_OK` y `REPLAY_FIRST_PRESENT_OK` no aparecen).
+   - Si el arranque no llega ni a `LIFT_GFX_SINK_ON` pero la prueba 1 si llego: es regresion de la variante GFX, no del juego; mandar `.log` y `.partial`.
+3. En caso de duda (la 1 falla de forma rara, o no se sabe si la SD esta bien): `runtime-lift-c42-toc.nro` es el NRO de referencia; para aislar la SD y el binario sin el juego, `probe.nro`/`replay.nro` ya probados (`replay.nro` repite la captura de un frame, `REPLAY_FIRST_PRESENT_OK` en `sdmc:/replay.partial`; ojo: el `replay.nro` de `dist/` es del 20-nov 13:39, anterior al arreglo de compilacion de `GuestImage`, y no incluye el contexto compartido; sirve igual para esa comprobacion).
+
+### Sonda de espera en 0x742a70 (QEMU, 180 s, 2026-11-21)
+- Sonda opt-in `LOOP_PROBE=1` en `runtime/host/Makefile.core-probe`: registra cada 4096 lecturas de `[R12+0x78]` el R12 guest, el valor, tick monotónico y bloques; `HOST_SAMPLE` añade bloques de main y workers.
+- Corrida única: `out/e2-loop-probe-180.log`. Muestras `HOST_LOOP_PROBE` líneas 2746-39466: las 36.381 lecturas muestran siempre `R12=0x185984b0`, `value=0x20264`; main `blocks_main` sube de 180.771 a 447.218.211. `HOST_SAMPLE` línea 2624 (muestra 9) a 39422 (179): 168.365 a 446.700.148 bloques en 170 s, ~2.626.658 bloques/s; workers llegan a 4.047 y no avanzan más.
+- Veredicto: gira en `_fn_0x73ffe0`, bucle de `0x742a70`; `test edx,edx; jle` solo sale si el valor se hace no positivo. La ubicación inicial del contador de salidas quedó tras un salto incondicional, por lo que `exits=0` de esta corrida no es evidencia; se corrigió para futuras corridas y se recompiló, sin repetir QEMU. El valor observado permaneció positivo y constante, así que no se ve progreso del main ni bloqueo causado por workers.
+- Al timeout: 18 workers (slots 0-17), 4.047 bloques acumulados; `HOST_LOOP_FINAL` línea 39487. Build: `out/e2-loop-probe-build/lift-host`.
+
+## Análisis de velocidad: consola vs QEMU (E1, 22-nov, solo datos existentes, sin cambios de código)
+
+Datos: consola = migas `LIFT_CRUMB` de `out/console/run17/runtime-lift-c42-toc-yield-padfix9-gfx.log` (los logs `padfix4/5` no están en local; este cubre 2.017 migas = 20 M bloques, 203 s de reloj, `tick` a 19,2 MHz; es el NRO gfx con jobs de render). QEMU = `HOST_SAMPLE` (1 por segundo, solo bloques; no hay HLE ni ticks) de `out/padtest/long1.log`, `out/e1-spin.log`, `out/e1-padfix2-1700.log`. Scripts: `out/scan/crumbs.py`, `out/scan/qsamp.py`.
+
+| fase | consola bloques/s | consola HLE/s | ticks/HLE | bloques/HLE | QEMU bloques/s (main) |
+|---|---|---|---|---|---|
+| arranque (primeros 70 s, 2,3 M bloques) | 33.000 | 35.000 | 544 (28 µs) | 0,94 | ~330.000 |
+| intermedio (70-117 s) | 66.000-179.000 | 56.000-105.000 | 183-340 | 0,6-3,2 | 370.000-600.000 |
+| estable (117-203 s) | 148.000 | 73.000 | 262 (13,6 µs) | 2,0 | 130.000-220.000 (+ 40.000-65.000 en workers) |
+
+- Reparto de shims en las migas (la miga guarda el último shim HLE llamado, así que mide frecuencia, no tiempo): memcpy 90,1 %, wcscmp 2,9 %, malloc 2,6 %, free 1,1 %, memset 1,0 %, `_Towctrans` 0,6 %, `sceKernelUsleep` 0,5 %; `scePthreadMutexLock/Unlock` 0,3 %; `sceKernelReadTsc` y FIOS no aparecen. Las migas por HLE (53) caen sobre wcscmp 58 %, `_Towctrans` 21 %.
+- `Startup_INT.xxx` (0x2c29eed B = 46 MB): apertura y lectura completa (`got=0x2c29eed`) caen entre dos migas consecutivas (n=36 y n=37), 0,66 s en total incluyendo 10.000 bloques y 12.249 HLE. Cota superior: ≥70 MB/s de lectura efectiva. No es I/O de la SD.
+- La cifra de ~2,6 M bloques/s de QEMU (#73) es del bucle de espera (`e2-loop-probe-180`); en la carga real QEMU hace 0,3-0,6 M/s y en régimen ~0,2 M/s. La consola está a 2-4× de QEMU en régimen estable, no 20×.
+- Conclusión: en régimen estable (2 bloques por HLE, ~14 µs por HLE, memcpy como shim dominante) el coste lo llevan las llamadas HLE y la copia, no el I/O. La mayor diferencia está en el arranque (33 k vs ~330 k bloques/s, 28 µs/HLE): 10× más lento que QEMU, con 65 aperturas de fichero y mucha traza `[fios]`; el motivo no se puede separar con estos datos (candidatos: escritura de log a la SD con fsync, coste de memcpy por tamaño, o el registro de FIOS).
+- Mide para saber: (1) ticks acumulados dentro de cada shim (al menos memcpy, malloc y los de FIOS/log) en la miga, con `cntvct` solo en la consola; (2) contador HLE periódico en `HOST_SAMPLE` de QEMU para comparar HLE/s; (3) un log del NRO sin las trazas `[fios]` en el arranque para ver si el escribir a la SD es lo que frena esa fase.
+
+## Ventana 256-821 s de combo5: qué hace el guest en los ~9 min del menú (E1, 22-nov, solo lectura del log)
+
+Datos: `out/console/run19/combo5.log`; migas `LIFT_CRUMB` (una cada 10.000 dispatches indirectos, con el ultimo shim llamado) y lineas `GFX_JOB`/`GFX_SKIP`/`[vo] SubmitFlip`. Scripts de apoyo en `out/scan/e1_win*.py` (out/ esta ignorado por git). Reloj a 19,2 MHz.
+
+- Fases: a 256,4 s se leen los `Textures0..7_Init.tfc` y `music_bunker.isb`; de 256,4 a 821,0 s no hay ninguna apertura de fichero; a 821 s empiezan los `BIOG_2DA_UNC_*` del mapa/UI. En la ventana: 114,36 M dispatches (202 k/s), 66,08 M HLE (117 k/s, 0,58 HLE/dispatch), 6.591 `[vo] SubmitFlip` (11,7 fps). Descontando los 54 jobs gfx (204,9 s, 36 % de la ventana) quedan ~18,3 fps. Por frame: ~17.350 dispatches, ~10.000 HLE, 168 `sceGnmDrawIndex` y 36 `sceGnmDispatchDirect`.
+- No es una carga ni un bucle de espera: el guest esta renderizando el menu de forma continua (sube de 8,6 a 12,6 fps a lo largo de la ventana); no hay I/O, ni Bink, ni `strlen` masivo.
+- Reparto de HLE por frecuencia (migas ponderadas por delta de HLE): memset 27,1 %, memmove 18,1 %, memcpy 7,2 % (52,4 % en funciones de memoria), `scePthreadMutexUnlock` 10,0 %, `scePthreadGetthreadid` 9,1 %, `scePthreadMutexLock` 2,0 %, malloc 4,6 % + free 3,9 % + realloc 1,8 % (10,3 %), `sceKernelGetProcessTimeCounter` 3,6 %, matematicas 4,1 % (sincosf 1,6, roundf 1,5, fmodf 0,8, acosf 0,2), `sceGnmDrawIndex` 1,7 %, `sceGnmDispatchDirect` 0,4 %. Los intervalos con mas de 8.000 HLE/10.000 dispatches son 88 % memmove: el exceso de HLE son rafagas de memmove.
+- Hilo secundario: el slot 15 emite el 16 % de las migas y va dominado por `GetProcessTimeCounter`, `Getthreadid`, memcpy, sincosf y `sceGnmDrawIndex`; es el hilo que arma/entrega el frame. El hilo principal (slot -1, 84 %) lleva el grueso de memoria y heap.
+- No hay compilacion de shaders del guest. El sumidero traduce ~3 CS por job (156 en la ventana, sin cache) y ejecuta 4.606 `DRAW_PS` (~85/job) pero 0 `CS_DISPATCH`: no ejecuta los 36 dispatches/frame del guest. De los 54 jobs de la ventana, 27 presentan negro y 27 una imagen persistida vieja; 0 imagenes frescas; 431 `CHAIN_FAIL`.
+- Causa probable: el reloj por HLE (8,5 us de media en la ventana, incluyendo el codigo guest intercalado) y la densidad de HLE (~1 cruce cada 1,7 dispatches) limitan el frame; la mitad son funciones de memoria pequenas, mas mutex/getthreadid y malloc/free/realloc. Para 10.000 HLE/frame, a ~5 us por cruce salen ~50 ms/frame = 20 fps, el orden observado. Si el 12 fps es aceptable para el menu o hay que atacar los cruces es decision aparte.
+- Medir en combo6/perf2: (1) ticks de host por shim y por hilo (tabla nombre + ciclos + cuenta) al salir; (2) histograma de tamanos de memcpy/memset/memmove (<16/<64/<256/<1K/<4K/>=64K + bytes totales); el hook `me1_memcpy_note` ya existe y es no-op en el NRO; (3) LR/return address del guest al entrar en los 8 shims mas frecuentes, para simbolizar el bucle caliente; (4) contadores por flip (draws, dispatches, memcpy) ya en el guest; (5) en el sink, por job: tiempo render/present y si produjo imagen fresca.
