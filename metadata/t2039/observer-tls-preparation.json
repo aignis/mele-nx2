@@ -1,0 +1,18 @@
+{
+  "task": "T2039",
+  "status": "ADAPTATION_PREPARED_NOT_COMPILED_OR_LINKED",
+  "utc": "2026-12-02T14:48:24.572314+00:00",
+  "main_source": "7059cb85:scripts/t1984/main.c",
+  "changes": [
+    "main.c lift_hle_calls and lift_last_shim declared _Thread_local",
+    "lift_thread_switches remains global per producer",
+    "startup scope record identifies native_tid and local TLS scope",
+    "thread observer marks nonlocal HLE status unobserved, not idle"
+  ],
+  "visibility_loss": "HOST_SUMMARY hle_calls and last_shim describe calling native thread only. No global HLE aggregate. Cross-thread current HLE cannot be reconstructed from another thread TLS; no global counters restored. Typed MapNOR01/pawn/control/transform witness unchanged.",
+  "next": "Wait complete E4 TLS consumer inventory before any compilation or next link",
+  "unresolved_previous": "Need include main.o replacement and effective generated dispatcher1.4 in next recipe; do not run current compose.py yet",
+  "production_changed": false,
+  "NRO_changed": false,
+  "device_used": false
+}

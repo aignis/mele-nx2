@@ -1062,6 +1062,6 @@ static const char *host_thread_state(int s) { return s == TH_RUNNABLE ? "RUNNABL
 void me1_host_dump_threads(uint64_t flag, unsigned reads, unsigned changes) {
     printf("HOST_FLAG_FINAL value=0x%08llx reads=%u changes=%u current_slot=%d last_hle=%s\n", (unsigned long long)flag, reads, changes, g_current_idx, lift_last_shim ? lift_last_shim : "-");
     printf("HOST_THREAD_STATE main= %s fn=0x80 hle=see_wait_trace\n", host_thread_state(g_main_state));
-    for (int i = 0; i < THREAD_MAX; i++) if (g_threads[i].state != TH_FREE) printf("HOST_THREAD_STATE slot=%d state=%s fn=0x%llx sp=0x%llx hle=%s current=%d\n", i, host_thread_state(g_threads[i].state), (unsigned long long)g_threads[i].guest_fn, (unsigned long long)g_threads[i].guest_sp, i == g_current_idx && lift_last_shim ? lift_last_shim : "not-in-HLE", i == g_current_idx);
+    for (int i = 0; i < THREAD_MAX; i++) if (g_threads[i].state != TH_FREE) printf("HOST_THREAD_STATE slot=%d state=%s fn=0x%llx sp=0x%llx hle=%s current=%d\n", i, host_thread_state(g_threads[i].state), (unsigned long long)g_threads[i].guest_fn, (unsigned long long)g_threads[i].guest_sp, i == g_current_idx && lift_last_shim ? lift_last_shim : "unobserved-other-thread-or-no-local-HLE", i == g_current_idx);
     fflush(stdout);
 }
