@@ -1,0 +1,54 @@
+{
+  "commit": "ff6cb04e9a7d8c4dd2913bbac408cee7166d922d",
+  "snapshot": "V:\\masseffect\\build\\t1783-off-producer",
+  "files": [
+    {
+      "source": "cmd/t1511/main.go",
+      "historical_sha256": "8fb5b822c87d114bc12e7e5d48509ba4c826a15cfe3023ee6cf64a953e018ad9",
+      "blob_sha256": "c63937203d1212fb47c2ff8c01cf8f3d7312b8d383cb76cdceb9b5e476d01e58",
+      "only_checkout_eol_difference": true
+    },
+    {
+      "source": "pkg/disasm/cfg.go",
+      "historical_sha256": "09cbaf5661fd078d4ddd39e6ade701b7b2554fdfcc14e17d32edac9beb1cdcd2",
+      "blob_sha256": "09cbaf5661fd078d4ddd39e6ade701b7b2554fdfcc14e17d32edac9beb1cdcd2",
+      "only_checkout_eol_difference": false
+    },
+    {
+      "source": "pkg/disasm/carry_liveness.go",
+      "historical_sha256": "77c321668a1cb7b479e075c0b2b973e001f2dfe3942d58c0aa0d5e8825dd0be9",
+      "blob_sha256": "77c321668a1cb7b479e075c0b2b973e001f2dfe3942d58c0aa0d5e8825dd0be9",
+      "only_checkout_eol_difference": false
+    },
+    {
+      "source": "pkg/disasm/carry_liveness_test.go",
+      "historical_sha256": "79a681d65776352cb0828c123445675c97490a1b284e6fae5205877bd94c6f8f",
+      "blob_sha256": "79a681d65776352cb0828c123445675c97490a1b284e6fae5205877bd94c6f8f",
+      "only_checkout_eol_difference": false
+    },
+    {
+      "source": "pkg/lifter/arm64_lifter_alu.go",
+      "historical_sha256": "af82f5b8f8a53c7c9063450cee7560d071dee28a2b281a5435b33743ce3638a9",
+      "blob_sha256": "af82f5b8f8a53c7c9063450cee7560d071dee28a2b281a5435b33743ce3638a9",
+      "only_checkout_eol_difference": false
+    },
+    {
+      "source": "pkg/emitter/asm_emitter.go",
+      "historical_sha256": "0f896ab2e3af144a0edcdae8fc2349a902bcd3c02deda3a95d5585677fcaa330",
+      "blob_sha256": "0f896ab2e3af144a0edcdae8fc2349a902bcd3c02deda3a95d5585677fcaa330",
+      "only_checkout_eol_difference": false
+    },
+    {
+      "source": "cmd/lifter-difftest-asm/main.go",
+      "historical_sha256": "d613e89c14a14c5dfa9bbae3bbea1cb53c644046edfe12f411412632cee03d42",
+      "blob_sha256": "d613e89c14a14c5dfa9bbae3bbea1cb53c644046edfe12f411412632cee03d42",
+      "only_checkout_eol_difference": false
+    },
+    {
+      "source": "LICENSE",
+      "historical_sha256": "189b1af95d661151e054cea10c91b3d754e4de4d3fecfb074c1fb29476f7167b",
+      "blob_sha256": "189b1af95d661151e054cea10c91b3d754e4de4d3fecfb074c1fb29476f7167b",
+      "only_checkout_eol_difference": false
+    }
+  ]
+}

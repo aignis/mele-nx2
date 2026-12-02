@@ -1,0 +1,12 @@
+{
+  "task": "T1783",
+  "interface": "dead-flags-pilot-v1",
+  "objects_ready": false,
+  "status": "OFF_REPRODUCTION_PENDING",
+  "scope": "14 pairs only in _fn_0x7b330; parent N02; retain N01 DMB removal, profile and hooks",
+  "parent": "out/night-20261201/N02-indirect-counter/verification.json",
+  "research_recipe": "out/night-20261201/dead-flags-recipe.json",
+  "no_link": true,
+  "no_ftp": true,
+  "utc": "2026-12-02T00:49:40.341640+00:00"
+}

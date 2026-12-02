@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "mutants": [
+    {
+      "mutant": "overflow-observer",
+      "detected": true,
+      "mismatching_cases": 352,
+      "scope": "Test-only deliberate observation between INC and killer; rejected by actual admission tests"
+    },
+    {
+      "mutant": "callback-observer",
+      "detected": true,
+      "mismatching_cases": 627,
+      "scope": "Test-only deliberate observation between INC and killer; rejected by actual admission tests"
+    }
+  ],
+  "sanitizers": {
+    "native_C_harness": "ASan+UBSan PASS",
+    "assembly": "not instrumentable; fresh state differential PASS",
+    "Go_admission": "memory-safe Go; directed tests PASS"
+  }
+}

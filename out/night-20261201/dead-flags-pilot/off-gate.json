@@ -1,0 +1,29 @@
+{
+  "task": "T1783",
+  "status": "PASS_OFF_EXACT_N02",
+  "raw_generated_sha256": "15833b230f6c76143bc23c5155d465933ea216a6dffca86c56d54f54cce6eb65",
+  "elf_slice_sha256": "d71d8372fd78fe0333478f10dacc946a4ada1c0e5fab80bc1042235364ee89f2",
+  "profiled_slice_sha256": "8ed746b658caba609f6725c6398e065e7f269a9d29df893d0abb9251742eca20",
+  "original_object_sha256": "6aea01cab1b75f1c43e7f4d02921c64e4c61c7c603b87498303271fc40e575bc",
+  "effective_N02_object": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/barriers133/stack/objects/code_008.o",
+    "sha256": "9999c11895d4db2243777841bf700fac3dc5d7a837deb3d5d7f55425403657ea",
+    "bytes": 634824
+  },
+  "N01_DMB_patches_preserved": 1193,
+  "compile_command": [
+    "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+    "-c",
+    "-mcpu=cortex-a78c+crypto",
+    "/mnt/v/masseffect/me1-sw2/out/night-20261201/dead-flags-pilot/off-code_008.s",
+    "-o",
+    "/tmp/me1-build/t1783/off-code_008.o"
+  ],
+  "profile": {
+    "entries": 1,
+    "returns": 2,
+    "unknown": 0,
+    "tails": 8
+  },
+  "hooks_unchanged": true
+}
