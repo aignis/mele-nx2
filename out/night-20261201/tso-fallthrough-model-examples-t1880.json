@@ -1,0 +1,1842 @@
+{
+  "(('load', 2, False, 32), True, False)": {
+    "shape": [
+      "load",
+      2,
+      false,
+      32
+    ],
+    "address": "0x0",
+    "arena": "0x100000",
+    "value": "0x0",
+    "outcome": {
+      "regs": {
+        "7": 1048576,
+        "16": 0,
+        "28": 1048576,
+        "14": 0
+      },
+      "nzcv": 0,
+      "trace": [
+        [
+          "LDAPR",
+          2,
+          1048576,
+          14
+        ]
+      ],
+      "writes": [],
+      "fault": false
+    },
+    "old_control": [
+      [
+        "tbz",
+        true
+      ],
+      [
+        "fall",
+        true
+      ]
+    ],
+    "new_control": [
+      [
+        "tbnz",
+        false
+      ],
+      [
+        "fall",
+        true
+      ]
+    ]
+  },
+  "(('load', 2, False, 32), True, True)": {
+    "shape": [
+      "load",
+      2,
+      false,
+      32
+    ],
+    "address": "0x0",
+    "arena": "0x100000",
+    "value": "0x0",
+    "outcome": {
+      "regs": {
+        "7": 1048576,
+        "16": 0,
+        "28": 1048576,
+        "14": 12379813738877118345
+      },
+      "nzcv": 0,
+      "trace": [
+        [
+          "LDAPR",
+          2,
+          1048576,
+          14
+        ]
+      ],
+      "writes": [],
+      "fault": true,
+      "fault_op": "LDAPR"
+    },
+    "old_control": [
+      [
+        "tbz",
+        true
+      ]
+    ],
+    "new_control": [
+      [
+        "tbnz",
+        false
+      ]
+    ]
+  },
+  "(('load', 2, False, 32), False, False)": {
+    "shape": [
+      "load",
+      2,
+      false,
+      32
+    ],
+    "address": "0xf",
+    "arena": "0x100000",
+    "value": "0x0",
+    "outcome": {
+      "regs": {
+        "7": 31,
+        "16": 15,
+        "28": 1048576,
+        "14": 0
+      },
+      "nzcv": 15,
+      "trace": [
+        [
+          "LDR",
+          2,
+          1048591,
+          14
+        ],
+        [
+          "DMB",
+          "ishld"
+        ]
+      ],
+      "writes": [],
+      "fault": false
+    },
+    "old_control": [
+      [
+        "tbz",
+        false
+      ],
+      [
+        "b",
+        true
+      ]
+    ],
+    "new_control": [
+      [
+        "tbnz",
+        true
+      ],
+      [
+        "b",
+        true
+      ]
+    ]
+  },
+  "(('load', 2, False, 32), False, True)": {
+    "shape": [
+      "load",
+      2,
+      false,
+      32
+    ],
+    "address": "0xf",
+    "arena": "0x100000",
+    "value": "0x0",
+    "outcome": {
+      "regs": {
+        "7": 31,
+        "16": 15,
+        "28": 1048576,
+        "14": 12379813738877118345
+      },
+      "nzcv": 15,
+      "trace": [
+        [
+          "LDR",
+          2,
+          1048591,
+          14
+        ]
+      ],
+      "writes": [],
+      "fault": true,
+      "fault_op": "LDR"
+    },
+    "old_control": [
+      [
+        "tbz",
+        false
+      ]
+    ],
+    "new_control": [
+      [
+        "tbnz",
+        true
+      ]
+    ]
+  },
+  "(('load', 2, True, 32), True, False)": {
+    "shape": [
+      "load",
+      2,
+      true,
+      32
+    ],
+    "address": "0x0",
+    "arena": "0x100000",
+    "value": "0x0",
+    "outcome": {
+      "regs": {
+        "7": 1048576,
+        "16": 0,
+        "28": 1048576,
+        "14": 0
+      },
+      "nzcv": 0,
+      "trace": [
+        [
+          "LDAPR",
+          2,
+          1048576,
+          14
+        ]
+      ],
+      "writes": [],
+      "fault": false
+    },
+    "old_control": [
+      [
+        "tbz",
+        true
+      ],
+      [
+        "fall",
+        true
+      ]
+    ],
+    "new_control": [
+      [
+        "tbnz",
+        false
+      ],
+      [
+        "fall",
+        true
+      ]
+    ]
+  },
+  "(('load', 2, True, 32), True, True)": {
+    "shape": [
+      "load",
+      2,
+      true,
+      32
+    ],
+    "address": "0x0",
+    "arena": "0x100000",
+    "value": "0x0",
+    "outcome": {
+      "regs": {
+        "7": 1048576,
+        "16": 0,
+        "28": 1048576,
+        "14": 12379813738877118345
+      },
+      "nzcv": 0,
+      "trace": [
+        [
+          "LDAPR",
+          2,
+          1048576,
+          14
+        ]
+      ],
+      "writes": [],
+      "fault": true,
+      "fault_op": "LDAPR"
+    },
+    "old_control": [
+      [
+        "tbz",
+        true
+      ]
+    ],
+    "new_control": [
+      [
+        "tbnz",
+        false
+      ]
+    ]
+  },
+  "(('load', 2, True, 32), False, False)": {
+    "shape": [
+      "load",
+      2,
+      true,
+      32
+    ],
+    "address": "0xf",
+    "arena": "0x100000",
+    "value": "0x0",
+    "outcome": {
+      "regs": {
+        "7": 31,
+        "16": 15,
+        "28": 1048576,
+        "14": 0
+      },
+      "nzcv": 15,
+      "trace": [
+        [
+          "LDR_signed",
+          2,
+          1048591,
+          14
+        ],
+        [
+          "DMB",
+          "ishld"
+        ]
+      ],
+      "writes": [],
+      "fault": false
+    },
+    "old_control": [
+      [
+        "tbz",
+        false
+      ],
+      [
+        "b",
+        true
+      ]
+    ],
+    "new_control": [
+      [
+        "tbnz",
+        true
+      ],
+      [
+        "b",
+        true
+      ]
+    ]
+  },
+  "(('load', 2, True, 32), False, True)": {
+    "shape": [
+      "load",
+      2,
+      true,
+      32
+    ],
+    "address": "0xf",
+    "arena": "0x100000",
+    "value": "0x0",
+    "outcome": {
+      "regs": {
+        "7": 31,
+        "16": 15,
+        "28": 1048576,
+        "14": 12379813738877118345
+      },
+      "nzcv": 15,
+      "trace": [
+        [
+          "LDR_signed",
+          2,
+          1048591,
+          14
+        ]
+      ],
+      "writes": [],
+      "fault": true,
+      "fault_op": "LDR_signed"
+    },
+    "old_control": [
+      [
+        "tbz",
+        false
+      ]
+    ],
+    "new_control": [
+      [
+        "tbnz",
+        true
+      ]
+    ]
+  },
+  "(('load', 2, True, 64), True, False)": {
+    "shape": [
+      "load",
+      2,
+      true,
+      64
+    ],
+    "address": "0x0",
+    "arena": "0x100000",
+    "value": "0x0",
+    "outcome": {
+      "regs": {
+        "7": 1048576,
+        "16": 0,
+        "28": 1048576,
+        "14": 0
+      },
+      "nzcv": 0,
+      "trace": [
+        [
+          "LDAPR",
+          2,
+          1048576,
+          14
+        ]
+      ],
+      "writes": [],
+      "fault": false
+    },
+    "old_control": [
+      [
+        "tbz",
+        true
+      ],
+      [
+        "fall",
+        true
+      ]
+    ],
+    "new_control": [
+      [
+        "tbnz",
+        false
+      ],
+      [
+        "fall",
+        true
+      ]
+    ]
+  },
+  "(('load', 2, True, 64), True, True)": {
+    "shape": [
+      "load",
+      2,
+      true,
+      64
+    ],
+    "address": "0x0",
+    "arena": "0x100000",
+    "value": "0x0",
+    "outcome": {
+      "regs": {
+        "7": 1048576,
+        "16": 0,
+        "28": 1048576,
+        "14": 12379813738877118345
+      },
+      "nzcv": 0,
+      "trace": [
+        [
+          "LDAPR",
+          2,
+          1048576,
+          14
+        ]
+      ],
+      "writes": [],
+      "fault": true,
+      "fault_op": "LDAPR"
+    },
+    "old_control": [
+      [
+        "tbz",
+        true
+      ]
+    ],
+    "new_control": [
+      [
+        "tbnz",
+        false
+      ]
+    ]
+  },
+  "(('load', 2, True, 64), False, False)": {
+    "shape": [
+      "load",
+      2,
+      true,
+      64
+    ],
+    "address": "0xf",
+    "arena": "0x100000",
+    "value": "0x0",
+    "outcome": {
+      "regs": {
+        "7": 31,
+        "16": 15,
+        "28": 1048576,
+        "14": 0
+      },
+      "nzcv": 15,
+      "trace": [
+        [
+          "LDR_signed",
+          2,
+          1048591,
+          14
+        ],
+        [
+          "DMB",
+          "ishld"
+        ]
+      ],
+      "writes": [],
+      "fault": false
+    },
+    "old_control": [
+      [
+        "tbz",
+        false
+      ],
+      [
+        "b",
+        true
+      ]
+    ],
+    "new_control": [
+      [
+        "tbnz",
+        true
+      ],
+      [
+        "b",
+        true
+      ]
+    ]
+  },
+  "(('load', 2, True, 64), False, True)": {
+    "shape": [
+      "load",
+      2,
+      true,
+      64
+    ],
+    "address": "0xf",
+    "arena": "0x100000",
+    "value": "0x0",
+    "outcome": {
+      "regs": {
+        "7": 31,
+        "16": 15,
+        "28": 1048576,
+        "14": 12379813738877118345
+      },
+      "nzcv": 15,
+      "trace": [
+        [
+          "LDR_signed",
+          2,
+          1048591,
+          14
+        ]
+      ],
+      "writes": [],
+      "fault": true,
+      "fault_op": "LDR_signed"
+    },
+    "old_control": [
+      [
+        "tbz",
+        false
+      ]
+    ],
+    "new_control": [
+      [
+        "tbnz",
+        true
+      ]
+    ]
+  },
+  "(('load', 4, False, 32), True, False)": {
+    "shape": [
+      "load",
+      4,
+      false,
+      32
+    ],
+    "address": "0x0",
+    "arena": "0x100000",
+    "value": "0x0",
+    "outcome": {
+      "regs": {
+        "7": 1048576,
+        "16": 0,
+        "28": 1048576,
+        "14": 0
+      },
+      "nzcv": 0,
+      "trace": [
+        [
+          "LDAPR",
+          4,
+          1048576,
+          14
+        ]
+      ],
+      "writes": [],
+      "fault": false
+    },
+    "old_control": [
+      [
+        "tbz",
+        true
+      ],
+      [
+        "fall",
+        true
+      ]
+    ],
+    "new_control": [
+      [
+        "tbnz",
+        false
+      ],
+      [
+        "fall",
+        true
+      ]
+    ]
+  },
+  "(('load', 4, False, 32), True, True)": {
+    "shape": [
+      "load",
+      4,
+      false,
+      32
+    ],
+    "address": "0x0",
+    "arena": "0x100000",
+    "value": "0x0",
+    "outcome": {
+      "regs": {
+        "7": 1048576,
+        "16": 0,
+        "28": 1048576,
+        "14": 12379813738877118345
+      },
+      "nzcv": 0,
+      "trace": [
+        [
+          "LDAPR",
+          4,
+          1048576,
+          14
+        ]
+      ],
+      "writes": [],
+      "fault": true,
+      "fault_op": "LDAPR"
+    },
+    "old_control": [
+      [
+        "tbz",
+        true
+      ]
+    ],
+    "new_control": [
+      [
+        "tbnz",
+        false
+      ]
+    ]
+  },
+  "(('load', 4, False, 32), False, False)": {
+    "shape": [
+      "load",
+      4,
+      false,
+      32
+    ],
+    "address": "0xd",
+    "arena": "0x100000",
+    "value": "0x0",
+    "outcome": {
+      "regs": {
+        "7": 29,
+        "16": 13,
+        "28": 1048576,
+        "14": 0
+      },
+      "nzcv": 13,
+      "trace": [
+        [
+          "LDR",
+          4,
+          1048589,
+          14
+        ],
+        [
+          "DMB",
+          "ishld"
+        ]
+      ],
+      "writes": [],
+      "fault": false
+    },
+    "old_control": [
+      [
+        "tbz",
+        false
+      ],
+      [
+        "b",
+        true
+      ]
+    ],
+    "new_control": [
+      [
+        "tbnz",
+        true
+      ],
+      [
+        "b",
+        true
+      ]
+    ]
+  },
+  "(('load', 4, False, 32), False, True)": {
+    "shape": [
+      "load",
+      4,
+      false,
+      32
+    ],
+    "address": "0xd",
+    "arena": "0x100000",
+    "value": "0x0",
+    "outcome": {
+      "regs": {
+        "7": 29,
+        "16": 13,
+        "28": 1048576,
+        "14": 12379813738877118345
+      },
+      "nzcv": 13,
+      "trace": [
+        [
+          "LDR",
+          4,
+          1048589,
+          14
+        ]
+      ],
+      "writes": [],
+      "fault": true,
+      "fault_op": "LDR"
+    },
+    "old_control": [
+      [
+        "tbz",
+        false
+      ]
+    ],
+    "new_control": [
+      [
+        "tbnz",
+        true
+      ]
+    ]
+  },
+  "(('load', 4, True, 64), True, False)": {
+    "shape": [
+      "load",
+      4,
+      true,
+      64
+    ],
+    "address": "0x0",
+    "arena": "0x100000",
+    "value": "0x0",
+    "outcome": {
+      "regs": {
+        "7": 1048576,
+        "16": 0,
+        "28": 1048576,
+        "14": 0
+      },
+      "nzcv": 0,
+      "trace": [
+        [
+          "LDAPR",
+          4,
+          1048576,
+          14
+        ]
+      ],
+      "writes": [],
+      "fault": false
+    },
+    "old_control": [
+      [
+        "tbz",
+        true
+      ],
+      [
+        "fall",
+        true
+      ]
+    ],
+    "new_control": [
+      [
+        "tbnz",
+        false
+      ],
+      [
+        "fall",
+        true
+      ]
+    ]
+  },
+  "(('load', 4, True, 64), True, True)": {
+    "shape": [
+      "load",
+      4,
+      true,
+      64
+    ],
+    "address": "0x0",
+    "arena": "0x100000",
+    "value": "0x0",
+    "outcome": {
+      "regs": {
+        "7": 1048576,
+        "16": 0,
+        "28": 1048576,
+        "14": 12379813738877118345
+      },
+      "nzcv": 0,
+      "trace": [
+        [
+          "LDAPR",
+          4,
+          1048576,
+          14
+        ]
+      ],
+      "writes": [],
+      "fault": true,
+      "fault_op": "LDAPR"
+    },
+    "old_control": [
+      [
+        "tbz",
+        true
+      ]
+    ],
+    "new_control": [
+      [
+        "tbnz",
+        false
+      ]
+    ]
+  },
+  "(('load', 4, True, 64), False, False)": {
+    "shape": [
+      "load",
+      4,
+      true,
+      64
+    ],
+    "address": "0xd",
+    "arena": "0x100000",
+    "value": "0x0",
+    "outcome": {
+      "regs": {
+        "7": 29,
+        "16": 13,
+        "28": 1048576,
+        "14": 0
+      },
+      "nzcv": 13,
+      "trace": [
+        [
+          "LDR_signed",
+          4,
+          1048589,
+          14
+        ],
+        [
+          "DMB",
+          "ishld"
+        ]
+      ],
+      "writes": [],
+      "fault": false
+    },
+    "old_control": [
+      [
+        "tbz",
+        false
+      ],
+      [
+        "b",
+        true
+      ]
+    ],
+    "new_control": [
+      [
+        "tbnz",
+        true
+      ],
+      [
+        "b",
+        true
+      ]
+    ]
+  },
+  "(('load', 4, True, 64), False, True)": {
+    "shape": [
+      "load",
+      4,
+      true,
+      64
+    ],
+    "address": "0xd",
+    "arena": "0x100000",
+    "value": "0x0",
+    "outcome": {
+      "regs": {
+        "7": 29,
+        "16": 13,
+        "28": 1048576,
+        "14": 12379813738877118345
+      },
+      "nzcv": 13,
+      "trace": [
+        [
+          "LDR_signed",
+          4,
+          1048589,
+          14
+        ]
+      ],
+      "writes": [],
+      "fault": true,
+      "fault_op": "LDR_signed"
+    },
+    "old_control": [
+      [
+        "tbz",
+        false
+      ]
+    ],
+    "new_control": [
+      [
+        "tbnz",
+        true
+      ]
+    ]
+  },
+  "(('load', 8, False, 64), True, False)": {
+    "shape": [
+      "load",
+      8,
+      false,
+      64
+    ],
+    "address": "0x0",
+    "arena": "0x100000",
+    "value": "0x0",
+    "outcome": {
+      "regs": {
+        "7": 1048576,
+        "16": 0,
+        "28": 1048576,
+        "14": 0
+      },
+      "nzcv": 0,
+      "trace": [
+        [
+          "LDAPR",
+          8,
+          1048576,
+          14
+        ]
+      ],
+      "writes": [],
+      "fault": false
+    },
+    "old_control": [
+      [
+        "tbz",
+        true
+      ],
+      [
+        "fall",
+        true
+      ]
+    ],
+    "new_control": [
+      [
+        "tbnz",
+        false
+      ],
+      [
+        "fall",
+        true
+      ]
+    ]
+  },
+  "(('load', 8, False, 64), True, True)": {
+    "shape": [
+      "load",
+      8,
+      false,
+      64
+    ],
+    "address": "0x0",
+    "arena": "0x100000",
+    "value": "0x0",
+    "outcome": {
+      "regs": {
+        "7": 1048576,
+        "16": 0,
+        "28": 1048576,
+        "14": 12379813738877118345
+      },
+      "nzcv": 0,
+      "trace": [
+        [
+          "LDAPR",
+          8,
+          1048576,
+          14
+        ]
+      ],
+      "writes": [],
+      "fault": true,
+      "fault_op": "LDAPR"
+    },
+    "old_control": [
+      [
+        "tbz",
+        true
+      ]
+    ],
+    "new_control": [
+      [
+        "tbnz",
+        false
+      ]
+    ]
+  },
+  "(('load', 8, False, 64), False, False)": {
+    "shape": [
+      "load",
+      8,
+      false,
+      64
+    ],
+    "address": "0x9",
+    "arena": "0x100000",
+    "value": "0x0",
+    "outcome": {
+      "regs": {
+        "7": 25,
+        "16": 9,
+        "28": 1048576,
+        "14": 0
+      },
+      "nzcv": 9,
+      "trace": [
+        [
+          "LDR",
+          8,
+          1048585,
+          14
+        ],
+        [
+          "DMB",
+          "ishld"
+        ]
+      ],
+      "writes": [],
+      "fault": false
+    },
+    "old_control": [
+      [
+        "tbz",
+        false
+      ],
+      [
+        "b",
+        true
+      ]
+    ],
+    "new_control": [
+      [
+        "tbnz",
+        true
+      ],
+      [
+        "b",
+        true
+      ]
+    ]
+  },
+  "(('load', 8, False, 64), False, True)": {
+    "shape": [
+      "load",
+      8,
+      false,
+      64
+    ],
+    "address": "0x9",
+    "arena": "0x100000",
+    "value": "0x0",
+    "outcome": {
+      "regs": {
+        "7": 25,
+        "16": 9,
+        "28": 1048576,
+        "14": 12379813738877118345
+      },
+      "nzcv": 9,
+      "trace": [
+        [
+          "LDR",
+          8,
+          1048585,
+          14
+        ]
+      ],
+      "writes": [],
+      "fault": true,
+      "fault_op": "LDR"
+    },
+    "old_control": [
+      [
+        "tbz",
+        false
+      ]
+    ],
+    "new_control": [
+      [
+        "tbnz",
+        true
+      ]
+    ]
+  },
+  "(('store', 2, False, 32), True, False)": {
+    "shape": [
+      "store",
+      2,
+      false,
+      32
+    ],
+    "address": "0x0",
+    "arena": "0x100000",
+    "value": "0x0",
+    "outcome": {
+      "regs": {
+        "7": 1048576,
+        "16": 0,
+        "28": 1048576,
+        "14": 0
+      },
+      "nzcv": 0,
+      "trace": [
+        [
+          "STLR",
+          2,
+          1048576,
+          14
+        ]
+      ],
+      "writes": [
+        [
+          1048576,
+          0
+        ],
+        [
+          1048577,
+          0
+        ]
+      ],
+      "fault": false
+    },
+    "old_control": [
+      [
+        "tbz",
+        true
+      ],
+      [
+        "fall",
+        true
+      ]
+    ],
+    "new_control": [
+      [
+        "tbnz",
+        false
+      ],
+      [
+        "fall",
+        true
+      ]
+    ]
+  },
+  "(('store', 2, False, 32), True, True)": {
+    "shape": [
+      "store",
+      2,
+      false,
+      32
+    ],
+    "address": "0x0",
+    "arena": "0x100000",
+    "value": "0x0",
+    "outcome": {
+      "regs": {
+        "7": 1048576,
+        "16": 0,
+        "28": 1048576,
+        "14": 0
+      },
+      "nzcv": 0,
+      "trace": [
+        [
+          "STLR",
+          2,
+          1048576,
+          14
+        ]
+      ],
+      "writes": [],
+      "fault": true,
+      "fault_op": "STLR"
+    },
+    "old_control": [
+      [
+        "tbz",
+        true
+      ]
+    ],
+    "new_control": [
+      [
+        "tbnz",
+        false
+      ]
+    ]
+  },
+  "(('store', 2, False, 32), False, False)": {
+    "shape": [
+      "store",
+      2,
+      false,
+      32
+    ],
+    "address": "0xf",
+    "arena": "0x100000",
+    "value": "0x0",
+    "outcome": {
+      "regs": {
+        "7": 31,
+        "16": 15,
+        "28": 1048576,
+        "14": 0
+      },
+      "nzcv": 15,
+      "trace": [
+        [
+          "DMB",
+          "ish"
+        ],
+        [
+          "STR",
+          2,
+          1048591,
+          14
+        ]
+      ],
+      "writes": [
+        [
+          1048591,
+          0
+        ],
+        [
+          1048592,
+          0
+        ]
+      ],
+      "fault": false
+    },
+    "old_control": [
+      [
+        "tbz",
+        false
+      ],
+      [
+        "b",
+        true
+      ]
+    ],
+    "new_control": [
+      [
+        "tbnz",
+        true
+      ],
+      [
+        "b",
+        true
+      ]
+    ]
+  },
+  "(('store', 2, False, 32), False, True)": {
+    "shape": [
+      "store",
+      2,
+      false,
+      32
+    ],
+    "address": "0xf",
+    "arena": "0x100000",
+    "value": "0x0",
+    "outcome": {
+      "regs": {
+        "7": 31,
+        "16": 15,
+        "28": 1048576,
+        "14": 0
+      },
+      "nzcv": 15,
+      "trace": [
+        [
+          "DMB",
+          "ish"
+        ],
+        [
+          "STR",
+          2,
+          1048591,
+          14
+        ]
+      ],
+      "writes": [],
+      "fault": true,
+      "fault_op": "STR"
+    },
+    "old_control": [
+      [
+        "tbz",
+        false
+      ]
+    ],
+    "new_control": [
+      [
+        "tbnz",
+        true
+      ]
+    ]
+  },
+  "(('store', 4, False, 32), True, False)": {
+    "shape": [
+      "store",
+      4,
+      false,
+      32
+    ],
+    "address": "0x0",
+    "arena": "0x100000",
+    "value": "0x0",
+    "outcome": {
+      "regs": {
+        "7": 1048576,
+        "16": 0,
+        "28": 1048576,
+        "14": 0
+      },
+      "nzcv": 0,
+      "trace": [
+        [
+          "STLR",
+          4,
+          1048576,
+          14
+        ]
+      ],
+      "writes": [
+        [
+          1048576,
+          0
+        ],
+        [
+          1048577,
+          0
+        ],
+        [
+          1048578,
+          0
+        ],
+        [
+          1048579,
+          0
+        ]
+      ],
+      "fault": false
+    },
+    "old_control": [
+      [
+        "tbz",
+        true
+      ],
+      [
+        "fall",
+        true
+      ]
+    ],
+    "new_control": [
+      [
+        "tbnz",
+        false
+      ],
+      [
+        "fall",
+        true
+      ]
+    ]
+  },
+  "(('store', 4, False, 32), True, True)": {
+    "shape": [
+      "store",
+      4,
+      false,
+      32
+    ],
+    "address": "0x0",
+    "arena": "0x100000",
+    "value": "0x0",
+    "outcome": {
+      "regs": {
+        "7": 1048576,
+        "16": 0,
+        "28": 1048576,
+        "14": 0
+      },
+      "nzcv": 0,
+      "trace": [
+        [
+          "STLR",
+          4,
+          1048576,
+          14
+        ]
+      ],
+      "writes": [],
+      "fault": true,
+      "fault_op": "STLR"
+    },
+    "old_control": [
+      [
+        "tbz",
+        true
+      ]
+    ],
+    "new_control": [
+      [
+        "tbnz",
+        false
+      ]
+    ]
+  },
+  "(('store', 4, False, 32), False, False)": {
+    "shape": [
+      "store",
+      4,
+      false,
+      32
+    ],
+    "address": "0xd",
+    "arena": "0x100000",
+    "value": "0x0",
+    "outcome": {
+      "regs": {
+        "7": 29,
+        "16": 13,
+        "28": 1048576,
+        "14": 0
+      },
+      "nzcv": 13,
+      "trace": [
+        [
+          "DMB",
+          "ish"
+        ],
+        [
+          "STR",
+          4,
+          1048589,
+          14
+        ]
+      ],
+      "writes": [
+        [
+          1048589,
+          0
+        ],
+        [
+          1048590,
+          0
+        ],
+        [
+          1048591,
+          0
+        ],
+        [
+          1048592,
+          0
+        ]
+      ],
+      "fault": false
+    },
+    "old_control": [
+      [
+        "tbz",
+        false
+      ],
+      [
+        "b",
+        true
+      ]
+    ],
+    "new_control": [
+      [
+        "tbnz",
+        true
+      ],
+      [
+        "b",
+        true
+      ]
+    ]
+  },
+  "(('store', 4, False, 32), False, True)": {
+    "shape": [
+      "store",
+      4,
+      false,
+      32
+    ],
+    "address": "0xd",
+    "arena": "0x100000",
+    "value": "0x0",
+    "outcome": {
+      "regs": {
+        "7": 29,
+        "16": 13,
+        "28": 1048576,
+        "14": 0
+      },
+      "nzcv": 13,
+      "trace": [
+        [
+          "DMB",
+          "ish"
+        ],
+        [
+          "STR",
+          4,
+          1048589,
+          14
+        ]
+      ],
+      "writes": [],
+      "fault": true,
+      "fault_op": "STR"
+    },
+    "old_control": [
+      [
+        "tbz",
+        false
+      ]
+    ],
+    "new_control": [
+      [
+        "tbnz",
+        true
+      ]
+    ]
+  },
+  "(('store', 8, False, 64), True, False)": {
+    "shape": [
+      "store",
+      8,
+      false,
+      64
+    ],
+    "address": "0x0",
+    "arena": "0x100000",
+    "value": "0x0",
+    "outcome": {
+      "regs": {
+        "7": 1048576,
+        "16": 0,
+        "28": 1048576,
+        "14": 0
+      },
+      "nzcv": 0,
+      "trace": [
+        [
+          "STLR",
+          8,
+          1048576,
+          14
+        ]
+      ],
+      "writes": [
+        [
+          1048576,
+          0
+        ],
+        [
+          1048577,
+          0
+        ],
+        [
+          1048578,
+          0
+        ],
+        [
+          1048579,
+          0
+        ],
+        [
+          1048580,
+          0
+        ],
+        [
+          1048581,
+          0
+        ],
+        [
+          1048582,
+          0
+        ],
+        [
+          1048583,
+          0
+        ]
+      ],
+      "fault": false
+    },
+    "old_control": [
+      [
+        "tbz",
+        true
+      ],
+      [
+        "fall",
+        true
+      ]
+    ],
+    "new_control": [
+      [
+        "tbnz",
+        false
+      ],
+      [
+        "fall",
+        true
+      ]
+    ]
+  },
+  "(('store', 8, False, 64), True, True)": {
+    "shape": [
+      "store",
+      8,
+      false,
+      64
+    ],
+    "address": "0x0",
+    "arena": "0x100000",
+    "value": "0x0",
+    "outcome": {
+      "regs": {
+        "7": 1048576,
+        "16": 0,
+        "28": 1048576,
+        "14": 0
+      },
+      "nzcv": 0,
+      "trace": [
+        [
+          "STLR",
+          8,
+          1048576,
+          14
+        ]
+      ],
+      "writes": [],
+      "fault": true,
+      "fault_op": "STLR"
+    },
+    "old_control": [
+      [
+        "tbz",
+        true
+      ]
+    ],
+    "new_control": [
+      [
+        "tbnz",
+        false
+      ]
+    ]
+  },
+  "(('store', 8, False, 64), False, False)": {
+    "shape": [
+      "store",
+      8,
+      false,
+      64
+    ],
+    "address": "0x9",
+    "arena": "0x100000",
+    "value": "0x0",
+    "outcome": {
+      "regs": {
+        "7": 25,
+        "16": 9,
+        "28": 1048576,
+        "14": 0
+      },
+      "nzcv": 9,
+      "trace": [
+        [
+          "DMB",
+          "ish"
+        ],
+        [
+          "STR",
+          8,
+          1048585,
+          14
+        ]
+      ],
+      "writes": [
+        [
+          1048585,
+          0
+        ],
+        [
+          1048586,
+          0
+        ],
+        [
+          1048587,
+          0
+        ],
+        [
+          1048588,
+          0
+        ],
+        [
+          1048589,
+          0
+        ],
+        [
+          1048590,
+          0
+        ],
+        [
+          1048591,
+          0
+        ],
+        [
+          1048592,
+          0
+        ]
+      ],
+      "fault": false
+    },
+    "old_control": [
+      [
+        "tbz",
+        false
+      ],
+      [
+        "b",
+        true
+      ]
+    ],
+    "new_control": [
+      [
+        "tbnz",
+        true
+      ],
+      [
+        "b",
+        true
+      ]
+    ]
+  },
+  "(('store', 8, False, 64), False, True)": {
+    "shape": [
+      "store",
+      8,
+      false,
+      64
+    ],
+    "address": "0x9",
+    "arena": "0x100000",
+    "value": "0x0",
+    "outcome": {
+      "regs": {
+        "7": 25,
+        "16": 9,
+        "28": 1048576,
+        "14": 0
+      },
+      "nzcv": 9,
+      "trace": [
+        [
+          "DMB",
+          "ish"
+        ],
+        [
+          "STR",
+          8,
+          1048585,
+          14
+        ]
+      ],
+      "writes": [],
+      "fault": true,
+      "fault_op": "STR"
+    },
+    "old_control": [
+      [
+        "tbz",
+        false
+      ]
+    ],
+    "new_control": [
+      [
+        "tbnz",
+        true
+      ]
+    ]
+  }
+}

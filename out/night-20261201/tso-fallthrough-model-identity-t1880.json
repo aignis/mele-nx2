@@ -1,0 +1,18 @@
+{
+  "task": "T1880",
+  "utc": "2026-12-02T05:54:38.270747+00:00",
+  "parent": "87c1114a4325012939e897c734f4a4b4b5b88981",
+  "head": "cc08692b94775af3365ab0701a71d59cc6c43072",
+  "status_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "status_entries": 0,
+  "integration": "dcbcc1bc2db2b521dc1c2a4ceeef293b4e28e707",
+  "integration_remote": "31710e967d5bd15e9bf03e89605c57af3f8ee952\trefs/heads/integration/me1",
+  "free_bytes": {
+    "/mnt/c": 286628753408,
+    "/mnt/v": 323409936384,
+    "/": 804739272704
+  },
+  "df_root": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sdc       1007G  207G  750G  22% /\n",
+  "windows_disk": "out/night-20261201/tso-fallthrough-model-windows-disk-t1880.json",
+  "scope": "Isolated model only; isolated index/commit-tree, no checkout/integration changes, no compilation."
+}
