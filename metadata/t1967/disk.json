@@ -1,0 +1,18 @@
+{
+  "utc": "2026-12-02T12:41:10.061240+00:00",
+  "volumes": [
+    {
+      "Name": "C",
+      "Free": 250357997568
+    },
+    {
+      "Name": "V",
+      "Free": 305343496192
+    }
+  ],
+  "wsl_df": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sdc       1007G  208G  749G  22% /\n",
+  "vhdx": {
+    "FullName": "C:\\Users\\halco\\AppData\\Local\\Packages\\CanonicalGroupLimited.Ubuntu_79rhkp1fndgsc\\LocalState\\ext4.vhdx",
+    "Length": 229720981504
+  }
+}
