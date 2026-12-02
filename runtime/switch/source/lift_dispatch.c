@@ -507,8 +507,9 @@ static void lift_fast_init(void) {
         if (me1_import_map[i].guest_entry < lift_fast_plt_base)
             lift_fast_plt_base=me1_import_map[i].guest_entry;
     if (lift_fast_plt_base == UINT64_MAX || (lift_fast_plt_base & 15)) return;
+    /* Tier 2 is the production default; keep an explicit diagnostic opt-out. */
     const char *tier2_env=getenv("ME1_FAST_TIER2");
-    int tier2=tier2_env && tier2_env[0]=='1' && !tier2_env[1];
+    int tier2=!(tier2_env && tier2_env[0]=='0' && !tier2_env[1]);
     for (size_t i=0;i<me1_import_map_count;i++) {
         const Me1Import *m=&me1_import_map[i];
         if (m->guest_entry < lift_fast_plt_base || ((m->guest_entry-lift_fast_plt_base)&15)) continue;
