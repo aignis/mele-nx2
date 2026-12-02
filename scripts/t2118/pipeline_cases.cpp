@@ -8,8 +8,13 @@
 #include "shader_recompiler/ir/srt_gvn_table.h"
 #include "shader_recompiler/profile.h"
 using namespace Shader;
-static void Check(bool ok){if(!ok)std::abort();}
+static unsigned checks;
+struct Read {u64 address,size;bool operator==(const Read&) const=default;};
+static std::vector<Read> trace;
+void T2118ObserveRead(u64 a,u64 n){trace.push_back({a,n});}
+static void Check(bool ok){++checks;if(!ok){std::fprintf(stderr,"FAIL pipeline check=%u\n",checks);std::abort();}}
 static void Pipeline(bool extended,bool unknown){
+ trace.clear();std::printf("PIPELINE extended=%d unknown=%d\n",extended,unknown);std::fflush(stdout);
  Common::ObjectPool<IR::Inst> pool(128);IR::Block block(pool);Gcn::Block cfg{};block.cfg_block=&cfg;
  Info info{};IR::Program program(info);program.blocks.push_back(&block);program.post_order_blocks.push_back(&block);Profile profile{};
  std::array<u32,16> ud{};std::array<u32,128> arena{};T8::guest_base=reinterpret_cast<unsigned char*>(arena.data());T8::guest_size=sizeof(arena);T8::mapped={{0x100,0x140}};
@@ -29,7 +34,8 @@ static void Pipeline(bool extended,bool unknown){
  Check(load->Arg(0).IsImmediate() && info.buffers.size()>=1);
  auto result=info.buffers[load->Arg(0).U32()].GetSharp(info);
  if(unknown)Check(result==AmdGpu::Buffer::Null());else Check(result==sharp);
- if(extended&&!unknown){auto first=info.flattened_ud_buf;arena[0x100/4]=0x380;info.RefreshFlatBuf();Check(info.buffers[load->Arg(0).U32()].GetSharp(info).base_address==0x380);Check(first!=info.flattened_ud_buf);}
+ if(extended)Check(trace==std::vector<Read>{{0x100,4},{0x104,4},{0x108,4},{0x10c,4}});else Check(trace.empty());
+ if(extended&&!unknown){auto first=info.flattened_ud_buf;trace.clear();arena[0x100/4]=0x380;info.RefreshFlatBuf();Check(info.buffers[load->Arg(0).U32()].GetSharp(info).base_address==0x380);Check(first!=info.flattened_ud_buf);Check(trace==std::vector<Read>{{0x100,4},{0x104,4},{0x108,4},{0x10c,4}});}
  for(auto& inst:block)inst.ClearArgs();
 }
 int main(){Pipeline(false,false);Pipeline(true,false);Pipeline(false,true);std::puts("REAL_DISCOVER_FLATTEN_PATCHING_PASS");}
