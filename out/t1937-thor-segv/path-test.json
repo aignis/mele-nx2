@@ -1,0 +1,6 @@
+{
+  "rc": 0,
+  "stdout": "T1937_PATH_RESOLVED /tmp/t1937-path-iqSOjQ/BIOGame/coalesced_int.BIN => /tmp/t1937-path-iqSOjQ/BioGame/Coalesced_INT.bin\nPASS exact/folded bytes, missing failure, ambiguous failure, exact wins\n",
+  "stderr": "",
+  "binary_sha256": "4a5dbc0964d1037369b0535845e7ede259183b261800a287b29679b3c8c0165b"
+}

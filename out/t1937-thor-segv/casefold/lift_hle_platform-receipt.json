@@ -1,0 +1,81 @@
+{
+  "schema_version": "2.0",
+  "producer_kind": "compile_wrapper",
+  "producer_tool": "compile_with_receipt.py",
+  "started_utc": "2026-12-02T08:48:15.479096Z",
+  "finished_utc": "2026-12-02T08:48:15.742431Z",
+  "duration_s": 0.263363,
+  "cwd": "/mnt/v/masseffect/me1-sw2",
+  "toolchain": {
+    "compiler_path": "aarch64-linux-gnu-gcc",
+    "compiler_realpath": "/usr/bin/aarch64-linux-gnu-gcc-13",
+    "compiler_sha256": "cd90adc7801f4595267f61a5d25bd3a0c6beb2f9f1f107ab919a97a12972dc9a",
+    "compiler_version": "aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+  },
+  "command": [
+    "aarch64-linux-gnu-gcc",
+    "-pthread",
+    "-O2",
+    "-g",
+    "-Wall",
+    "-Wextra",
+    "-Wno-unused-parameter",
+    "-fshort-wchar",
+    "-DME1_HOST_BENCH",
+    "-I/home/icasula/e2-t1178-hle-thor/runtime/bare",
+    "-Iinclude",
+    "-I/home/icasula/e2-t1178-hle-thor/runtime/switch/source",
+    "-I/mnt/v/masseffect/me1-sw2/out/codex-imports/final",
+    "-I/mnt/v/masseffect/me1-sw2/out/pd3-gen",
+    "-DME1_HOST_REAL_OODLE",
+    "-c",
+    "/mnt/v/masseffect/wt-e1-native-compose/scripts/t1937/platform.c",
+    "-o",
+    "/tmp/me1-build/t1937/casefold-lift_hle_platform.o",
+    "-MMD",
+    "-MF",
+    "/tmp/me1-build/t1937/casefold-lift_hle_platform.d"
+  ],
+  "compile_returncode": 0,
+  "sources": [
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "8849aa7ff9433546f295a24a27d6a88f1f245e8c",
+      "git_path": "scripts/t1937/platform.c",
+      "git_blob_oid": "8acc594d09ef0ae9ed4e8385994c4aa241b42c8b",
+      "git_blob_sha256": "50ac07dd171fe05256e9a4ea48b24fdfc8fd6acbf7c4817cb10e9ed89baf4c84",
+      "local_path": "/mnt/v/masseffect/wt-e1-native-compose/scripts/t1937/platform.c",
+      "sha256_before": "50ac07dd171fe05256e9a4ea48b24fdfc8fd6acbf7c4817cb10e9ed89baf4c84",
+      "sha256_after": "50ac07dd171fe05256e9a4ea48b24fdfc8fd6acbf7c4817cb10e9ed89baf4c84"
+    }
+  ],
+  "headers": [
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "8849aa7ff9433546f295a24a27d6a88f1f245e8c",
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_diag.h",
+      "git_blob_oid": "d3989b4ce0a8d8cb9408e39c334d0679710ab6e8",
+      "git_blob_sha256": "c706138a2dff48d5554f5f5f17c99222ebd212bb3aeb6792e4519da3e220aefc",
+      "local_path": "/mnt/v/masseffect/wt-e1-native-compose/scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_diag.h",
+      "sha256_before": "c706138a2dff48d5554f5f5f17c99222ebd212bb3aeb6792e4519da3e220aefc",
+      "sha256_after": "c706138a2dff48d5554f5f5f17c99222ebd212bb3aeb6792e4519da3e220aefc"
+    }
+  ],
+  "depfile": {
+    "path": "/tmp/me1-build/t1937/casefold-lift_hle_platform.d",
+    "sha256": "10804e4259eb5188eb7c7a7c37ae411382a4754cfc20fc3fb7195deeeee01471",
+    "headers_discovered": [
+      "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_diag.h"
+    ]
+  },
+  "transformations": [],
+  "object": {
+    "name": "casefold-lift_hle_platform.o",
+    "path": "/tmp/me1-build/t1937/casefold-lift_hle_platform.o",
+    "sha256": "b007e780f84da5a342fc9620a0b34750c12b3d5287daad5ba35e5ac6cde14a80",
+    "size_bytes": 26872
+  },
+  "receipt_digest_sha256": "a9ed1ddf886176728b44c9a78ff8748832629e6e221eca66bec076d5b3df1013"
+}

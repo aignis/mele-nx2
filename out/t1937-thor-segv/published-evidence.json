@@ -1,0 +1,137 @@
+{
+  "task": "T1937",
+  "utc": "2026-12-02T08:52:30.254544+00:00",
+  "files": [
+    {
+      "path": "caller-guest-disassembly.txt",
+      "bytes": 703,
+      "sha256": "6af85007aa78b37ce96533b633f4fa0671d8ace9a405d525b3583bb7c13431be"
+    },
+    {
+      "path": "casefold/adb.jsonl",
+      "bytes": 7049,
+      "sha256": "ed1fa09b5e84d2f3b1c069e917c0563d7beead193376198280e0528172788611"
+    },
+    {
+      "path": "casefold/device-capabilities.txt",
+      "bytes": 2977,
+      "sha256": "49e15a401d4b4b9b4e2a865a2dc74ec288db8c8dc2fbef62e7e9be8214f8a36a"
+    },
+    {
+      "path": "casefold/launch-manifest.json",
+      "bytes": 238372,
+      "sha256": "bd7efde8851b63493a0885fe331181c1000f44d70239b7a93ec0bcae12ae2ae5"
+    },
+    {
+      "path": "casefold/lift_hle_platform-receipt.json",
+      "bytes": 3306,
+      "sha256": "1f29ef1bb5498829d1cc372766bd0798d5cf764ff2dc9e7448c2f28470900fbf"
+    },
+    {
+      "path": "casefold/main-receipt.json",
+      "bytes": 3250,
+      "sha256": "5824d34234f62fece194ab1c28e58ae008ed4b26f2f3b2dcde74cdd54b37e535"
+    },
+    {
+      "path": "casefold/manifest.json",
+      "bytes": 238372,
+      "sha256": "bd7efde8851b63493a0885fe331181c1000f44d70239b7a93ec0bcae12ae2ae5"
+    },
+    {
+      "path": "casefold/pf_bridge.txt",
+      "bytes": 336,
+      "sha256": "875004bf8174dd2e46262e2f017e8d5987454b6398071428fa704c21095ea126"
+    },
+    {
+      "path": "casefold/run.sh",
+      "bytes": 811,
+      "sha256": "feff6530a6b45f0b8bfd3612a718ce9fbc3d2f5015afa6c728e78d0de609998c"
+    },
+    {
+      "path": "casefold/startup-proof.json",
+      "bytes": 1316,
+      "sha256": "d91f7b02f9122aab6223eeeebc3585fb42101ab442b1ac2d425e27e99653a43c"
+    },
+    {
+      "path": "casefold/startup.log.gz",
+      "bytes": 144822,
+      "sha256": "17cd19c8242ddbd570c07a7f02399afa77d3b2c88ca852ef4720790161ca225f"
+    },
+    {
+      "path": "diagnostic/adb.jsonl",
+      "bytes": 7080,
+      "sha256": "187263f9c61c0b0116dae768f40ca6e3f06ded3f39c2bdde7eacb31a32f5216f"
+    },
+    {
+      "path": "diagnostic/device-capabilities.txt",
+      "bytes": 2977,
+      "sha256": "49e15a401d4b4b9b4e2a865a2dc74ec288db8c8dc2fbef62e7e9be8214f8a36a"
+    },
+    {
+      "path": "diagnostic/launch-manifest.json",
+      "bytes": 237772,
+      "sha256": "2c6ae2efb255e17f1cf16c56d348132744901c1ee18c82be83e23b34be355384"
+    },
+    {
+      "path": "diagnostic/main-receipt.json",
+      "bytes": 3260,
+      "sha256": "2316e82d6f7b1e614a4fed4608d2f1adc13a1903f5122f1dc12302e2dc2ce4b6"
+    },
+    {
+      "path": "diagnostic/manifest.json",
+      "bytes": 237772,
+      "sha256": "2c6ae2efb255e17f1cf16c56d348132744901c1ee18c82be83e23b34be355384"
+    },
+    {
+      "path": "diagnostic/pf_bridge.txt",
+      "bytes": 338,
+      "sha256": "206dbc39f64c7d4337451af66a9f8dc52e48f6e51b26a3f96af99c8a6e7216f6"
+    },
+    {
+      "path": "diagnostic/run.sh",
+      "bytes": 815,
+      "sha256": "cfe9bb493473a2109a98b4750dee5de031a226e250918f74d065499ae03e6319"
+    },
+    {
+      "path": "diagnostic/startup-proof.json",
+      "bytes": 1310,
+      "sha256": "497e22519487c849c25cef281c5fcac2d3bf022c8dde60288e5fc16e616d0f5f"
+    },
+    {
+      "path": "diagnostic/startup.log.gz",
+      "bytes": 3899,
+      "sha256": "54d4859e13d9b7cbae3b36e120a2acb4778d40f23475c0a085fc8a8960209c9a"
+    },
+    {
+      "path": "filesystem-proof.txt",
+      "bytes": 291,
+      "sha256": "1a0a0ca25f543215b152381cef42a853c7b8e66c0796872fece17bcf42c8d576"
+    },
+    {
+      "path": "manifest.json",
+      "bytes": 7211,
+      "sha256": "ee9bc953a093b9c441ac1088b31bd91c7e679c5942b153acd5e239b44eaa71ce"
+    },
+    {
+      "path": "original-fault-disassembly.txt",
+      "bytes": 2073,
+      "sha256": "be7d52335bdb28f39626c5956acb712d1141c720cd33a697a3cd7c4d7c3eaa2f"
+    },
+    {
+      "path": "path-test-receipt.json",
+      "bytes": 3742,
+      "sha256": "61814c12b8c23ddd2d69f5d81b0e44e7bced4d6962b3fb04a3a0f15d47842585"
+    },
+    {
+      "path": "path-test.json",
+      "bytes": 328,
+      "sha256": "fe85b7ac6de5546338b3ac930f7e5b8b21de17aafa8ff0e7d88b7efe297264ab"
+    },
+    {
+      "path": "reader-guest-disassembly.txt",
+      "bytes": 7790,
+      "sha256": "64f2691f0925e391060c5759a7b33e3cebcafb11761f5b38e593f56e5be94de9"
+    }
+  ],
+  "scope": "Evidence only; ELF, objects, raw logs and maps remain outside Git at canonical out/t1937-thor-segv/"
+}

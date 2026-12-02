@@ -1,0 +1,158 @@
+
+/tmp/me1-build/t1937/reader.bin:     file format binary
+
+
+Disassembly of section .data:
+
+000000000161cb70 <.data>:
+ 161cb70:	48 8d b5 3c ff ff ff 	lea    -0xc4(%rbp),%rsi
+ 161cb77:	48 8d 8d 20 ff ff ff 	lea    -0xe0(%rbp),%rcx
+ 161cb7e:	31 ff                	xor    %edi,%edi
+ 161cb80:	48 89 55 c8          	mov    %rdx,-0x38(%rbp)
+ 161cb84:	e8 27 8c 6d 00       	call   0x1cf57b0
+ 161cb89:	48 8b 5d c8          	mov    -0x38(%rbp),%rbx
+ 161cb8d:	41 89 c6             	mov    %eax,%r14d
+ 161cb90:	48 8d 85 44 ff ff ff 	lea    -0xbc(%rbp),%rax
+ 161cb97:	4d 89 ec             	mov    %r13,%r12
+ 161cb9a:	48 39 c3             	cmp    %rax,%rbx
+ 161cb9d:	74 3a                	je     0x161cbd9
+ 161cb9f:	48 85 db             	test   %rbx,%rbx
+ 161cba2:	74 35                	je     0x161cbd9
+ 161cba4:	48 8b 3d 75 19 06 01 	mov    0x1061975(%rip),%rdi        # 0x267e520
+ 161cbab:	48 85 ff             	test   %rdi,%rdi
+ 161cbae:	75 1e                	jne    0x161cbce
+ 161cbb0:	bf 08 00 00 00       	mov    $0x8,%edi
+ 161cbb5:	e8 c6 82 6d 00       	call   0x1cf4e80
+ 161cbba:	48 89 c7             	mov    %rax,%rdi
+ 161cbbd:	48 8d 0d 04 e2 db 00 	lea    0xdbe204(%rip),%rcx        # 0x23dadc8
+ 161cbc4:	48 89 0f             	mov    %rcx,(%rdi)
+ 161cbc7:	48 89 3d 52 19 06 01 	mov    %rdi,0x1061952(%rip)        # 0x267e520
+ 161cbce:	48 8b 07             	mov    (%rdi),%rax
+ 161cbd1:	48 89 de             	mov    %rbx,%rsi
+ 161cbd4:	31 d2                	xor    %edx,%edx
+ 161cbd6:	ff 50 20             	call   *0x20(%rax)
+ 161cbd9:	45 85 f6             	test   %r14d,%r14d
+ 161cbdc:	74 07                	je     0x161cbe5
+ 161cbde:	31 db                	xor    %ebx,%ebx
+ 161cbe0:	e9 89 01 00 00       	jmp    0x161cd6e
+ 161cbe5:	48 8b bd f0 fe ff ff 	mov    -0x110(%rbp),%rdi
+ 161cbec:	4c 89 e6             	mov    %r12,%rsi
+ 161cbef:	48 8b 07             	mov    (%rdi),%rax
+ 161cbf2:	ff 90 e8 00 00 00    	call   *0xe8(%rax)
+ 161cbf8:	85 c0                	test   %eax,%eax
+ 161cbfa:	78 e2                	js     0x161cbde
+ 161cbfc:	48 8b 3d 1d 19 06 01 	mov    0x106191d(%rip),%rdi        # 0x267e520
+ 161cc03:	41 89 c7             	mov    %eax,%r15d
+ 161cc06:	48 85 ff             	test   %rdi,%rdi
+ 161cc09:	75 1e                	jne    0x161cc29
+ 161cc0b:	bf 08 00 00 00       	mov    $0x8,%edi
+ 161cc10:	e8 6b 82 6d 00       	call   0x1cf4e80
+ 161cc15:	48 89 c7             	mov    %rax,%rdi
+ 161cc18:	48 8d 0d a9 e1 db 00 	lea    0xdbe1a9(%rip),%rcx        # 0x23dadc8
+ 161cc1f:	48 89 0f             	mov    %rcx,(%rdi)
+ 161cc22:	48 89 3d f7 18 06 01 	mov    %rdi,0x10618f7(%rip)        # 0x267e520
+ 161cc29:	48 8b 07             	mov    (%rdi),%rax
+ 161cc2c:	be c0 00 01 00       	mov    $0x100c0,%esi
+ 161cc31:	ba 08 00 00 00       	mov    $0x8,%edx
+ 161cc36:	31 c9                	xor    %ecx,%ecx
+ 161cc38:	45 31 ed             	xor    %r13d,%r13d
+ 161cc3b:	ff 50 08             	call   *0x8(%rax)
+ 161cc3e:	48 89 c3             	mov    %rax,%rbx
+ 161cc41:	8b 85 3c ff ff ff    	mov    -0xc4(%rbp),%eax
+ 161cc47:	48 b9 ac 02 00 00 05 	movabs $0xc05000002ac,%rcx
+ 161cc4e:	0c 00 00 
+ 161cc51:	48 be 01 00 00 00 01 	movabs $0x100000001,%rsi
+ 161cc58:	00 00 00 
+ 161cc5b:	48 8d 15 d6 bc db 00 	lea    0xdbbcd6(%rip),%rdx        # 0x23d8938
+ 161cc62:	c5 f8 57 c0          	vxorps %xmm0,%xmm0,%xmm0
+ 161cc66:	49 89 de             	mov    %rbx,%r14
+ 161cc69:	48 89 4b 08          	mov    %rcx,0x8(%rbx)
+ 161cc6d:	c7 43 10 ab 00 00 00 	movl   $0xab,0x10(%rbx)
+ 161cc74:	c7 43 3c 00 00 00 00 	movl   $0x0,0x3c(%rbx)
+ 161cc7b:	c5 f8 11 43 14       	vmovups %xmm0,0x14(%rbx)
+ 161cc80:	48 c7 43 24 00 00 00 	movq   $0x0,0x24(%rbx)
+ 161cc87:	00 
+ 161cc88:	48 89 73 2c          	mov    %rsi,0x2c(%rbx)
+ 161cc8c:	48 c7 43 34 01 00 00 	movq   $0x1,0x34(%rbx)
+ 161cc93:	00 
+ 161cc94:	c5 f8 57 c0          	vxorps %xmm0,%xmm0,%xmm0
+ 161cc98:	c5 fc 11 43 40       	vmovups %ymm0,0x40(%rbx)
+ 161cc9d:	c7 43 60 01 00 00 00 	movl   $0x1,0x60(%rbx)
+ 161cca4:	c5 fc 11 43 64       	vmovups %ymm0,0x64(%rbx)
+ 161cca9:	48 c7 83 84 00 00 00 	movq   $0x0,0x84(%rbx)
+ 161ccb0:	00 00 00 00 
+ 161ccb4:	48 89 13             	mov    %rdx,(%rbx)
+ 161ccb7:	49 81 c6 98 00 00 00 	add    $0x98,%r14
+ 161ccbe:	4d 85 e4             	test   %r12,%r12
+ 161ccc1:	89 83 8c 00 00 00    	mov    %eax,0x8c(%rbx)
+ 161ccc7:	c7 83 90 00 00 00 00 	movl   $0x0,0x90(%rbx)
+ 161ccce:	00 00 00 
+ 161ccd1:	74 16                	je     0x161cce9
+ 161ccd3:	66 41 83 3c 24 00    	cmpw   $0x0,(%r12)
+ 161ccd9:	74 0e                	je     0x161cce9
+ 161ccdb:	4c 89 e7             	mov    %r12,%rdi
+ 161ccde:	e8 1d 7c 6d 00       	call   0x1cf4900
+ 161cce3:	49 89 c5             	mov    %rax,%r13
+ 161cce6:	41 ff c5             	inc    %r13d
+ 161cce9:	4c 89 f7             	mov    %r14,%rdi
+ 161ccec:	44 89 ee             	mov    %r13d,%esi
+ 161ccef:	ba 02 00 00 00       	mov    $0x2,%edx
+ 161ccf4:	48 c7 83 98 00 00 00 	movq   $0x0,0x98(%rbx)
+ 161ccfb:	00 00 00 00 
+ 161ccff:	44 89 ab a0 00 00 00 	mov    %r13d,0xa0(%rbx)
+ 161cd06:	44 89 ab a4 00 00 00 	mov    %r13d,0xa4(%rbx)
+ 161cd0d:	e8 be 1a 01 ff       	call   0x62e7d0
+ 161cd12:	48 63 93 a0 00 00 00 	movslq 0xa0(%rbx),%rdx
+ 161cd19:	48 85 d2             	test   %rdx,%rdx
+ 161cd1c:	74 0e                	je     0x161cd2c
+ 161cd1e:	49 8b 3e             	mov    (%r14),%rdi
+ 161cd21:	48 01 d2             	add    %rdx,%rdx
+ 161cd24:	4c 89 e6             	mov    %r12,%rsi
+ 161cd27:	e8 d4 99 6d 00       	call   0x1cf6700
+ 161cd2c:	48 8b 85 f8 fe ff ff 	mov    -0x108(%rbp),%rax
+ 161cd33:	48 8d 0d f6 bc db 00 	lea    0xdbbcf6(%rip),%rcx        # 0x23d8a30
+ 161cd3a:	48 89 83 a8 00 00 00 	mov    %rax,0xa8(%rbx)
+ 161cd41:	48 c7 83 b0 00 00 00 	movq   $0x0,0xb0(%rbx)
+ 161cd48:	00 00 00 00 
+ 161cd4c:	48 89 0b             	mov    %rcx,(%rbx)
+ 161cd4f:	44 89 bb b8 00 00 00 	mov    %r15d,0xb8(%rbx)
+ 161cd56:	c7 83 bc 00 00 00 00 	movl   $0x0,0xbc(%rbx)
+ 161cd5d:	00 00 00 
+ 161cd60:	c7 43 28 01 00 00 00 	movl   $0x1,0x28(%rbx)
+ 161cd67:	c7 43 14 01 00 00 00 	movl   $0x1,0x14(%rbx)
+ 161cd6e:	48 c7 85 18 ff ff ff 	movq   $0x0,-0xe8(%rbp)
+ 161cd75:	00 00 00 00 
+ 161cd79:	4c 8b b5 10 ff ff ff 	mov    -0xf0(%rbp),%r14
+ 161cd80:	4d 85 f6             	test   %r14,%r14
+ 161cd83:	74 40                	je     0x161cdc5
+ 161cd85:	48 8b 3d 94 17 06 01 	mov    0x1061794(%rip),%rdi        # 0x267e520
+ 161cd8c:	48 85 ff             	test   %rdi,%rdi
+ 161cd8f:	75 1e                	jne    0x161cdaf
+ 161cd91:	bf 08 00 00 00       	mov    $0x8,%edi
+ 161cd96:	e8 e5 80 6d 00       	call   0x1cf4e80
+ 161cd9b:	48 89 c7             	mov    %rax,%rdi
+ 161cd9e:	48 8d 0d 23 e0 db 00 	lea    0xdbe023(%rip),%rcx        # 0x23dadc8
+ 161cda5:	48 89 0f             	mov    %rcx,(%rdi)
+ 161cda8:	48 89 3d 71 17 06 01 	mov    %rdi,0x1061771(%rip)        # 0x267e520
+ 161cdaf:	48 8b 07             	mov    (%rdi),%rax
+ 161cdb2:	4c 89 f6             	mov    %r14,%rsi
+ 161cdb5:	31 d2                	xor    %edx,%edx
+ 161cdb7:	ff 50 20             	call   *0x20(%rax)
+ 161cdba:	48 c7 85 10 ff ff ff 	movq   $0x0,-0xf0(%rbp)
+ 161cdc1:	00 00 00 00 
+ 161cdc5:	48 8b 35 34 dd f7 00 	mov    0xf7dd34(%rip),%rsi        # 0x259ab00
+ 161cdcc:	48 8b 06             	mov    (%rsi),%rax
+ 161cdcf:	48 3b 45 d0          	cmp    -0x30(%rbp),%rax
+ 161cdd3:	75 15                	jne    0x161cdea
+ 161cdd5:	48 89 d8             	mov    %rbx,%rax
+ 161cdd8:	48 81 c4 e8 00 00 00 	add    $0xe8,%rsp
+ 161cddf:	5b                   	pop    %rbx
+ 161cde0:	41 5c                	pop    %r12
+ 161cde2:	41 5d                	pop    %r13
+ 161cde4:	41 5e                	pop    %r14
+ 161cde6:	41 5f                	pop    %r15
+ 161cde8:	5d                   	pop    %rbp
+ 161cde9:	c3                   	ret
+ 161cdea:	e8 d1 95 6d 00       	call   0x1cf63c0
+ 161cdef:	0f 0b                	ud2
+ 161cdf1:	90                   	nop

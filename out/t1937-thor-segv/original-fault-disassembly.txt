@@ -1,0 +1,60 @@
+
+/mnt/v/masseffect/me1-sw2/out/t1935-thor-sigill/corrected/lift-host-thor133-corrected:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+0000000002a5a8a0 <L_tso_done_82+0x44>:
+ 2a5a8a0:	aa1303f0 	mov	x16, x19
+ 2a5a8a4:	91002210 	add	x16, x16, #0x8
+ 2a5a8a8:	91001e07 	add	x7, x16, #0x7
+ 2a5a8ac:	ca1000e7 	eor	x7, x7, x16
+ 2a5a8b0:	36200087 	tbz	w7, #4, 2a5a8c0 <L_tso_ok_83>
+ 2a5a8b4:	f8706b80 	ldr	x0, [x28, x16]
+ 2a5a8b8:	d50339bf 	dmb	ishld
+ 2a5a8bc:	14000003 	b	2a5a8c8 <L_tso_done_83>
+
+0000000002a5a8c0 <L_tso_ok_83>:
+ 2a5a8c0:	8b100387 	add	x7, x28, x16
+ 2a5a8c4:	f8bfc0e0 	ldapr	x0, [x7]
+
+0000000002a5a8c8 <L_tso_done_83>:
+ 2a5a8c8:	d100235a 	sub	x26, x26, #0x8
+ 2a5a8cc:	d28df9b0 	mov	x16, #0x6fcd                	// #28621
+ 2a5a8d0:	f2a00d70 	movk	x16, #0x6b, lsl #16
+ 2a5a8d4:	f83a6b90 	str	x16, [x28, x26]
+ 2a5a8d8:	97669985 	bl	400eec <_recomp_indirect_call>
+ 2a5a8dc:	aa1303f4 	mov	x20, x19
+ 2a5a8e0:	aa1303f0 	mov	x16, x19
+ 2a5a8e4:	91001e07 	add	x7, x16, #0x7
+ 2a5a8e8:	ca1000e7 	eor	x7, x7, x16
+ 2a5a8ec:	36200087 	tbz	w7, #4, 2a5a8fc <L_tso_ok_84>
+ 2a5a8f0:	f8706b93 	ldr	x19, [x28, x16]
+ 2a5a8f4:	d50339bf 	dmb	ishld
+ 2a5a8f8:	14000003 	b	2a5a904 <L_tso_done_84>
+
+0000000002a5a8fc <L_tso_ok_84>:
+ 2a5a8fc:	8b100387 	add	x7, x28, x16
+ 2a5a900:	f8bfc0f3 	ldapr	x19, [x7]
+
+0000000002a5a904 <L_tso_done_84>:
+ 2a5a904:	aa1403f8 	mov	x24, x20
+ 2a5a908:	aa1303f0 	mov	x16, x19
+ 2a5a90c:	91018210 	add	x16, x16, #0x60
+ 2a5a910:	91001e07 	add	x7, x16, #0x7
+ 2a5a914:	ca1000e7 	eor	x7, x7, x16
+ 2a5a918:	36200087 	tbz	w7, #4, 2a5a928 <L_tso_ok_85>
+ 2a5a91c:	f8706b80 	ldr	x0, [x28, x16]
+ 2a5a920:	d50339bf 	dmb	ishld
+ 2a5a924:	14000003 	b	2a5a930 <L_tso_done_85>
+
+0000000002a5a928 <L_tso_ok_85>:
+ 2a5a928:	8b100387 	add	x7, x28, x16
+ 2a5a92c:	f8bfc0e0 	ldapr	x0, [x7]
+
+0000000002a5a930 <L_tso_done_85>:
+ 2a5a930:	d100235a 	sub	x26, x26, #0x8
+ 2a5a934:	d28dfb30 	mov	x16, #0x6fd9                	// #28633
+ 2a5a938:	f2a00d70 	movk	x16, #0x6b, lsl #16
+ 2a5a93c:	f83a6b90 	str	x16, [x28, x26]
+ 2a5a940:	9766996b 	bl	400eec <_recomp_indirect_call>

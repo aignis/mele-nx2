@@ -1,0 +1,146 @@
+{
+  "task": "T1937",
+  "status": "CAUSE_DEMONSTRATED_EXECUTION_PASSED",
+  "baseline_commit": "c6c50c6e7f77351b24a236e9b3bb29e639e58edc",
+  "baseline_binary": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t1935-thor-sigill/corrected/lift-host-thor133-corrected",
+    "sha256": "7c421c8e3458e5f077b3d743df4e832d38135867b102f5a2c3c444d1b969e4d8",
+    "bytes": 321078416
+  },
+  "cause": "Linux host FIOS exact-case open rejects BIOGame while dump directory is BioGame; ENOENT makes guest reader method return NULL and caller dereferences it without check. Read-only host adapter resolves unique case-insensitive components after exact ENOENT. No file data fabricated or disk content changed.",
+  "attribution": {
+    "observed_original_pc": "0x2a5a91c",
+    "symbol": "L_tso_done_84+0x18",
+    "object": "code_137.o",
+    "object_text_offset": "0x3470",
+    "guest_function": "_fn_0x6b6490",
+    "guest_instruction": "0x6b6fd6 call *0x60(%rax)",
+    "native_instruction": "0xf8706b80 ldr x0,[x28,x16]",
+    "null_origin": "guest RAX=0 returned by method 0x161c7e0 via global vtable 0x23dab98+8; guest 0x6b6fcd moves RAX to RBX; 0x6b6fd0 reads guest[0], ASCII /libexec; next load uses /libexec+0x60.",
+    "original_registers": {
+      "x28": "0x7acb2f6000",
+      "x26": "0x2faf520",
+      "x19": "0x6365786562696c2f",
+      "x16": "0x6365786562696c8f",
+      "x20": "0x0",
+      "x24": "0x0"
+    },
+    "original_si_addr": "0x6578e02d98cc8f",
+    "address_explanation": "AArch64 top-byte ignore: (x28+x16)&0x00ffffffffffffff equals reported si_addr. Lower 56 bits match exactly.",
+    "prior_HLE": "sceFiosFHOpenSync, guest call 0x161cb84 return 0x161cb89, result 0xffffffff80820005; guest tests R14D at0x161cbd9, sets EBX=0 at0x161cbde, moves RBX into RAX at0x161cdd5.",
+    "diagnostic_pc": "0x2a5aa1c (same object offset after diagnostic main growth)",
+    "classification": {
+      "provider": "host filesystem path spelling mismatch",
+      "ABI_corruption": "not observed; correct vtable and method preserved; corpus and bridge unchanged",
+      "guest_memory": "NULL reader, not arbitrary heap corruption; guest[0] matches exact image interpreter string",
+      "content": "file present and readable under actual spelling; not evidence of malformed Coalesced contents"
+    }
+  },
+  "variants": {
+    "diagnostic": {
+      "binary": {
+        "path": "/mnt/v/masseffect/me1-sw2/out/t1937-thor-segv/diagnostic/lift-host-thor133-t1937",
+        "sha256": "df1f7a184242c17c29117eec64b5592e4c2c6641388045cf01e4cef331961647",
+        "bytes": 321079448
+      },
+      "manifest_sha256": "2c6ae2efb255e17f1cf16c56d348132744901c1ee18c82be83e23b34be355384",
+      "startup": {
+        "task": "T1937",
+        "variant": "diagnostic",
+        "serial": "ff1a3e43",
+        "binary_sha256": "df1f7a184242c17c29117eec64b5592e4c2c6641388045cf01e4cef331961647",
+        "launch_manifest_sha256": "2c6ae2efb255e17f1cf16c56d348132744901c1ee18c82be83e23b34be355384",
+        "environment": {
+          "ME1_ENTRY": "0x80",
+          "ME1_GUEST_IMAGE": "/data/local/tmp/me1-bank/guest_image.bin",
+          "ME1_NATIVE_THREADS": "1",
+          "ME1_YIELD_QUOTA": "4096",
+          "ME1_HLE_LIMIT": "0",
+          "ME1_STOP_AT_PLACEHOLDER": "1",
+          "ME1_HEAP_ALLOC": "1",
+          "ME1_RENDER_STATS": "0",
+          "ME1_PAD_SCRIPT": "0.3-0.8:0x4010+1.2-1.7:0x2040"
+        },
+        "guest_image": {
+          "local": "V:\\masseffect\\me1-sw2\\out\\lift\\guest_image.bin",
+          "remote": "/data/local/tmp/me1-bank/guest_image.bin",
+          "sha256": "f0ebd7260812d4a0e9eab4b81b6c76ba2743bd320ee1803ff2f3b7f90aa6563a"
+        },
+        "remote": "/data/local/tmp/me1-t1937-diagnostic-1796201282",
+        "returncode": "139",
+        "stop_reason": "exited",
+        "startup_log_sha256": "44a51eedd8dd45754425ecbddec4f342bbe3b85044a7d8cd5416de6f107c3e4b",
+        "device_capabilities_sha256": "49e15a401d4b4b9b4e2a865a2dc74ec288db8c8dc2fbef62e7e9be8214f8a36a",
+        "fatal_lines": [],
+        "capability_lines": [],
+        "scope": "bounded CPU/HLE startup only; no sampling, renderer or physical equivalence"
+      },
+      "replaced_objects": [
+        "main.o"
+      ],
+      "faults": [
+        "HOST_BLOCK_FAULT signal=11 addr=0x6578e2a3187c8f host_pc=0x2a5aa1c x28=0x7d40af1000 x26=0x2faf520 guest_rel=0x65786562696c8f"
+      ],
+      "submitflip_count": 0
+    },
+    "casefold": {
+      "binary": {
+        "path": "/mnt/v/masseffect/me1-sw2/out/t1937-thor-segv/casefold/lift-host-thor133-t1937",
+        "sha256": "665d36c4f3b07955ad76b8eae76456cd7365e4c81a600d0e0dcf48d4b5c5297b",
+        "bytes": 321083528
+      },
+      "manifest_sha256": "bd7efde8851b63493a0885fe331181c1000f44d70239b7a93ec0bcae12ae2ae5",
+      "startup": {
+        "task": "T1937",
+        "variant": "casefold",
+        "serial": "ff1a3e43",
+        "binary_sha256": "665d36c4f3b07955ad76b8eae76456cd7365e4c81a600d0e0dcf48d4b5c5297b",
+        "launch_manifest_sha256": "bd7efde8851b63493a0885fe331181c1000f44d70239b7a93ec0bcae12ae2ae5",
+        "environment": {
+          "ME1_ENTRY": "0x80",
+          "ME1_GUEST_IMAGE": "/data/local/tmp/me1-bank/guest_image.bin",
+          "ME1_NATIVE_THREADS": "1",
+          "ME1_YIELD_QUOTA": "4096",
+          "ME1_HLE_LIMIT": "0",
+          "ME1_STOP_AT_PLACEHOLDER": "1",
+          "ME1_HEAP_ALLOC": "1",
+          "ME1_RENDER_STATS": "0",
+          "ME1_PAD_SCRIPT": "0.3-0.8:0x4010+1.2-1.7:0x2040"
+        },
+        "guest_image": {
+          "local": "V:\\masseffect\\me1-sw2\\out\\lift\\guest_image.bin",
+          "remote": "/data/local/tmp/me1-bank/guest_image.bin",
+          "sha256": "f0ebd7260812d4a0e9eab4b81b6c76ba2743bd320ee1803ff2f3b7f90aa6563a"
+        },
+        "remote": "/data/local/tmp/me1-t1937-casefold-1796201343",
+        "returncode": "137",
+        "stop_reason": "watchdog_timeout",
+        "startup_log_sha256": "4b6666fa81e3309b3a1b60ae128dda8bc17bf7889d2c9073e076ae631fb34887",
+        "device_capabilities_sha256": "49e15a401d4b4b9b4e2a865a2dc74ec288db8c8dc2fbef62e7e9be8214f8a36a",
+        "fatal_lines": [],
+        "capability_lines": [],
+        "scope": "bounded CPU/HLE startup only; no sampling, renderer or physical equivalence"
+      },
+      "replaced_objects": [
+        "lift_hle_platform.o",
+        "main.o"
+      ],
+      "faults": [],
+      "submitflip_count": 1611
+    }
+  },
+  "preserved": [
+    "466 corpus133 objects",
+    "8 tables133",
+    "LR+16 native_off provider",
+    "all other providers including unavailable PSF"
+  ],
+  "proof": "Same main diagnostic in A/B; only casefold B replaces lift_hle_platform.o. Successful Coalesced read 0x87a3c, subsequent package reads and SubmitFlip calls; 45s controlled watchdog termination, no fault.",
+  "limitations": [
+    "No visual renderer or menu claim",
+    "No save/load, Normandy or physical Switch equivalence",
+    "Inherited config-in-memory patches and placeholders remain",
+    "Historical inherited objects retained by hash only; PARTIAL_DIAGNOSTIC provenance"
+  ],
+  "disk": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sdc       1007G  207G  750G  22% /\nC:\\             931G  687G  244G  74% /mnt/c\nV:\\             932G  636G  296G  69% /mnt/v\n"
+}

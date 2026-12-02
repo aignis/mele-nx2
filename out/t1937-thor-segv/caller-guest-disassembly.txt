@@ -1,0 +1,18 @@
+
+/tmp/me1-build/t1937/caller.bin:     file format binary
+
+
+Disassembly of section .data:
+
+00000000006b6fb7 <.data>:
+  6b6fb7:	48 8b 05 42 0c 0c 02 	mov    0x20c0c42(%rip),%rax        # 0x2777c00
+  6b6fbe:	48 8d 0d d3 73 fc 01 	lea    0x1fc73d3(%rip),%rcx        # 0x267e398
+  6b6fc5:	4c 89 fe             	mov    %r15,%rsi
+  6b6fc8:	31 d2                	xor    %edx,%edx
+  6b6fca:	ff 50 08             	call   *0x8(%rax)
+  6b6fcd:	48 89 c3             	mov    %rax,%rbx
+  6b6fd0:	48 8b 00             	mov    (%rax),%rax
+  6b6fd3:	48 89 df             	mov    %rbx,%rdi
+  6b6fd6:	ff 50 60             	call   *0x60(%rax)
+  6b6fd9:	48                   	rex.W
+  6b6fda:	8b                   	.byte 0x8b

@@ -1,0 +1,15 @@
+
+/mnt/v/masseffect/me1-sw2/out/t1937-thor-segv/diagnostic/lift-host-thor133-t1937:     file format elf64-littleaarch64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+0000000000446104 <pf_bridge>:
+  446104:	910043de 	add	x30, x30, #0x10
+  446108:	d65f03c0 	ret
+
+Disassembly of section .fini:

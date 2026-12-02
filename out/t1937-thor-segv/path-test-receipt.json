@@ -1,0 +1,83 @@
+{
+  "schema_version": "2.0",
+  "producer_kind": "compile_wrapper",
+  "producer_tool": "compile_with_receipt.py",
+  "started_utc": "2026-12-02T08:49:03.598874Z",
+  "finished_utc": "2026-12-02T08:49:04.257592Z",
+  "duration_s": 0.658762,
+  "cwd": "/mnt/v/masseffect/me1-sw2",
+  "toolchain": {
+    "compiler_path": "aarch64-linux-gnu-gcc",
+    "compiler_realpath": "/usr/bin/aarch64-linux-gnu-gcc-13",
+    "compiler_sha256": "cd90adc7801f4595267f61a5d25bd3a0c6beb2f9f1f107ab919a97a12972dc9a",
+    "compiler_version": "aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+  },
+  "command": [
+    "aarch64-linux-gnu-gcc",
+    "-O2",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-I/mnt/v/masseffect/wt-e1-native-compose/scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/switch/source",
+    "-MMD",
+    "-MF",
+    "/tmp/me1-build/t1937/path_test.d",
+    "-c",
+    "/mnt/v/masseffect/wt-e1-native-compose/scripts/t1937/path_test.c",
+    "-o",
+    "/tmp/me1-build/t1937/path_test.o"
+  ],
+  "compile_returncode": 0,
+  "sources": [
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "ff2bd979809e926d08bf58cbbb9c35935d1fb55c",
+      "git_path": "scripts/t1937/path_test.c",
+      "git_blob_oid": "7ce9df9a7d37f8de0e63ba6ac979ca96897d49ae",
+      "git_blob_sha256": "d221ea45e7903e3c3c2d9bdd74167c8fa1f96f419204c02de0fe699dad707ebd",
+      "local_path": "/mnt/v/masseffect/wt-e1-native-compose/scripts/t1937/path_test.c",
+      "sha256_before": "d221ea45e7903e3c3c2d9bdd74167c8fa1f96f419204c02de0fe699dad707ebd",
+      "sha256_after": "d221ea45e7903e3c3c2d9bdd74167c8fa1f96f419204c02de0fe699dad707ebd"
+    }
+  ],
+  "headers": [
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "ff2bd979809e926d08bf58cbbb9c35935d1fb55c",
+      "git_path": "scripts/t1937/platform.c",
+      "git_blob_oid": "8acc594d09ef0ae9ed4e8385994c4aa241b42c8b",
+      "git_blob_sha256": "50ac07dd171fe05256e9a4ea48b24fdfc8fd6acbf7c4817cb10e9ed89baf4c84",
+      "local_path": "/mnt/v/masseffect/wt-e1-native-compose/scripts/t1937/platform.c",
+      "sha256_before": "50ac07dd171fe05256e9a4ea48b24fdfc8fd6acbf7c4817cb10e9ed89baf4c84",
+      "sha256_after": "50ac07dd171fe05256e9a4ea48b24fdfc8fd6acbf7c4817cb10e9ed89baf4c84"
+    },
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "ff2bd979809e926d08bf58cbbb9c35935d1fb55c",
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_diag.h",
+      "git_blob_oid": "d3989b4ce0a8d8cb9408e39c334d0679710ab6e8",
+      "git_blob_sha256": "c706138a2dff48d5554f5f5f17c99222ebd212bb3aeb6792e4519da3e220aefc",
+      "local_path": "/mnt/v/masseffect/wt-e1-native-compose/scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_diag.h",
+      "sha256_before": "c706138a2dff48d5554f5f5f17c99222ebd212bb3aeb6792e4519da3e220aefc",
+      "sha256_after": "c706138a2dff48d5554f5f5f17c99222ebd212bb3aeb6792e4519da3e220aefc"
+    }
+  ],
+  "depfile": {
+    "path": "/tmp/me1-build/t1937/path_test.d",
+    "sha256": "7a67df9f85b65a7dc1deab31947bf9148690aec3136b7a0d2bff1307de377f9f",
+    "headers_discovered": [
+      "/mnt/v/masseffect/wt-e1-native-compose/scripts/t1937/platform.c",
+      "/mnt/v/masseffect/wt-e1-native-compose/scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_diag.h"
+    ]
+  },
+  "transformations": [],
+  "object": {
+    "name": "path_test.o",
+    "path": "/tmp/me1-build/t1937/path_test.o",
+    "sha256": "d177f03df2d4424bb8d3351456a31a50616bc02f4d56104875b9f8078bc93147",
+    "size_bytes": 13480
+  },
+  "receipt_digest_sha256": "a5ac1ab8bac8c984ebf991d1befd279ef6fffebce1700a3d32043f2bdaee92d5"
+}
