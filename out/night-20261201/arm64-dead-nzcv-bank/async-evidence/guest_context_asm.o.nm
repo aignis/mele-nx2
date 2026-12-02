@@ -1,0 +1,14 @@
+0000000000000000 t $x
+0000000000000000 b .bss
+0000000000000000 d .data
+0000000000000000 N .debug_abbrev
+0000000000000000 N .debug_aranges
+0000000000000000 N .debug_info
+0000000000000000 N .debug_line
+0000000000000000 N .debug_line_str
+0000000000000000 N .debug_str
+0000000000000000 n .me1.cpuabi
+0000000000000000 t .text
+0000000000000000 T _recomp_guest_context_v2
+                 U lift_host_active_context_v2
+                 U lift_host_main_context_v2

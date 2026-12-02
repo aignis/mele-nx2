@@ -1,0 +1,7 @@
+
+/mnt/v/masseffect/me1-sw2/out/night-20261201/I02-quota-native/I02-quota-native-ME1-nx2.elf:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+000000000a4a1800 <_shim_sceKernelInstallExceptionHandler>:
+ a4a1800: d65f03c0     	ret

@@ -1,0 +1,11 @@
+0000000000000000 d $d
+0000000000000000 t $x
+0000000000000000 b .bss
+0000000000000000 d .data
+0000000000000000 t .text
+0000000000000000 D _g_dispatch_l1
+0000000000000014 T _recomp_spin_pause
+000000000000000c T _recomp_unsupported_instruction
+                 U lift_cpu_helper_fault
+                 U lift_cpu_unsupported_fault
+0000000000000000 T lift_stub_common

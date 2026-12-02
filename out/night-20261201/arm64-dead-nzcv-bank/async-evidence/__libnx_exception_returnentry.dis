@@ -1,0 +1,56 @@
+
+/mnt/v/masseffect/me1-sw2/out/night-20261201/I02-quota-native/I02-quota-native-ME1-nx2.elf:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+000000000ac958a4 <__libnx_exception_returnentry>:
+ ac958a4: 97e0fa0f     	bl	0xa4d40e0 <__libnx_exception_handler>
+ ac958a8: 2a1f03e0     	mov	w0, wzr
+ ac958ac: d2800001     	mov	x1, #0x0                // =0
+ ac958b0: d2800002     	mov	x2, #0x0                // =0
+ ac958b4: 97e14e53     	bl	0xa4e9200 <__wrap_svcBreak>
+ ac958b8: 14000000     	b	0xac958b8 <__libnx_exception_returnentry+0x14>
+
+000000000ac958bc <svcSetHeapSize>:
+ ac958bc: f81f0fe0     	str	x0, [sp, #-0x10]!
+ ac958c0: d4000021     	svc	#0x1
+ ac958c4: f84107e2     	ldr	x2, [sp], #0x10
+ ac958c8: f9000041     	str	x1, [x2]
+ ac958cc: d65f03c0     	ret
+
+000000000ac958d0 <svcSetMemoryPermission>:
+ ac958d0: d4000041     	svc	#0x2
+ ac958d4: d65f03c0     	ret
+
+000000000ac958d8 <svcSetMemoryAttribute>:
+ ac958d8: d4000061     	svc	#0x3
+ ac958dc: d65f03c0     	ret
+
+000000000ac958e0 <svcMapMemory>:
+ ac958e0: d4000081     	svc	#0x4
+ ac958e4: d65f03c0     	ret
+
+000000000ac958e8 <svcUnmapMemory>:
+ ac958e8: d40000a1     	svc	#0x5
+ ac958ec: d65f03c0     	ret
+
+000000000ac958f0 <svcQueryMemory>:
+ ac958f0: f81f0fe1     	str	x1, [sp, #-0x10]!
+ ac958f4: d40000c1     	svc	#0x6
+ ac958f8: f84107e2     	ldr	x2, [sp], #0x10
+ ac958fc: b9000041     	str	w1, [x2]
+ ac95900: d65f03c0     	ret
+
+000000000ac95904 <svcExitProcess>:
+ ac95904: d40000e1     	svc	#0x7
+ ac95908: d65f03c0     	ret
+
+000000000ac9590c <svcCreateThread>:
+ ac9590c: f81f0fe0     	str	x0, [sp, #-0x10]!
+ ac95910: d4000101     	svc	#0x8
+ ac95914: f84107e2     	ldr	x2, [sp], #0x10
+ ac95918: b9000041     	str	w1, [x2]
+ ac9591c: d65f03c0     	ret
+
+000000000ac95920 <svcStartThread>:
+ ac95920: d4000121     	svc	#0x9

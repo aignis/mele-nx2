@@ -1,0 +1,172 @@
+[
+  {
+    "source": {
+      "path": "runtime/switch/source/runtime_lift.c",
+      "commit": "dcbcc1bc2db2b521dc1c2a4ceeef293b4e28e707",
+      "sha256": "39045c2c22d464f76fab67f892ed76e34727e0d3a8fad3ffeb78b74178ec4ea6",
+      "snapshot": "/mnt/v/masseffect/me1-sw2/out/night-20261201/arm64-dead-nzcv-bank/async-evidence/runtime_lift.c"
+    },
+    "selected_inputs": [
+      {
+        "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/runtime_lift.o",
+        "sha256": "f15d6e2b8848f243aa255b0c0a376be146fde00d46536fed2e6d6b141ef206fc",
+        "bytes": 88720
+      }
+    ],
+    "source_to_object": "INHERITED_UNACCREDITED; frozen commit snapshot and matching object role are corroboration only, not a compilation receipt",
+    "binary_evidence": "Final ELF disassembly controls conclusions"
+  },
+  {
+    "source": {
+      "path": "runtime/switch/source/lift_cpu_fault.c",
+      "commit": "dcbcc1bc2db2b521dc1c2a4ceeef293b4e28e707",
+      "sha256": "613e93bfe2d7adc44c82467e8f885437c352234221d0770d0f7b6116a42166d8",
+      "snapshot": "/mnt/v/masseffect/me1-sw2/out/night-20261201/arm64-dead-nzcv-bank/async-evidence/lift_cpu_fault.c"
+    },
+    "selected_inputs": [
+      {
+        "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/lift_cpu_fault.o",
+        "sha256": "f8c40373b75bf39ffb1be6d4865071e3f36324ff7512341005cca2eff36a0c33",
+        "bytes": 14336
+      }
+    ],
+    "source_to_object": "INHERITED_UNACCREDITED; frozen commit snapshot and matching object role are corroboration only, not a compilation receipt",
+    "binary_evidence": "Final ELF disassembly controls conclusions"
+  },
+  {
+    "source": {
+      "path": "runtime/switch/source/crash_report.c",
+      "commit": "dcbcc1bc2db2b521dc1c2a4ceeef293b4e28e707",
+      "sha256": "d63ca3db79609843d2c6f0da0dbebaa6fb785fb8ee0b4a307a4c13b28cfb4b71",
+      "snapshot": "/mnt/v/masseffect/me1-sw2/out/night-20261201/arm64-dead-nzcv-bank/async-evidence/crash_report.c"
+    },
+    "selected_inputs": [
+      {
+        "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/crash_report.o",
+        "sha256": "330d9c341d9f384b264f372a73578849e7e130661dcf2b11ef9308633fd74f7c",
+        "bytes": 55904
+      }
+    ],
+    "source_to_object": "INHERITED_UNACCREDITED; frozen commit snapshot and matching object role are corroboration only, not a compilation receipt",
+    "binary_evidence": "Final ELF disassembly controls conclusions"
+  },
+  {
+    "source": {
+      "path": "runtime/switch/source/lift_threads.c",
+      "commit": "dcbcc1bc2db2b521dc1c2a4ceeef293b4e28e707",
+      "sha256": "a1563c394545a3e59ca41f9f6797c4bf2993b7e290d30a9c6092085419e4e340",
+      "snapshot": "/mnt/v/masseffect/me1-sw2/out/night-20261201/arm64-dead-nzcv-bank/async-evidence/lift_threads.c"
+    },
+    "selected_inputs": [
+      {
+        "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/lift_threads.o",
+        "sha256": "fcf3a473ab9ac3cdd49c538fd4f1d2942e2da02ef36dc9e7c658909492dca2b2",
+        "bytes": 376424
+      }
+    ],
+    "source_to_object": "INHERITED_UNACCREDITED; frozen commit snapshot and matching object role are corroboration only, not a compilation receipt",
+    "binary_evidence": "Final ELF disassembly controls conclusions"
+  },
+  {
+    "source": {
+      "path": "runtime/switch/source/lift_profile_integration.c",
+      "commit": "dcbcc1bc2db2b521dc1c2a4ceeef293b4e28e707",
+      "sha256": "6e4e9f3514e32a13883d91dddd7b654fb95de245ea13d8dfee7d1da330a1f469",
+      "snapshot": "/mnt/v/masseffect/me1-sw2/out/night-20261201/arm64-dead-nzcv-bank/async-evidence/lift_profile_integration.c"
+    },
+    "selected_inputs": [
+      {
+        "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/lift_profile_integration.o",
+        "sha256": "90d9de32f66dd97d1928be9d3fded12340472db37b5e7ae6cbe435d1b6cb6064",
+        "bytes": 32072
+      }
+    ],
+    "source_to_object": "INHERITED_UNACCREDITED; frozen commit snapshot and matching object role are corroboration only, not a compilation receipt",
+    "binary_evidence": "Final ELF disassembly controls conclusions"
+  },
+  {
+    "source": {
+      "path": "runtime/switch/source/lift_terminal_record.c",
+      "commit": "dcbcc1bc2db2b521dc1c2a4ceeef293b4e28e707",
+      "sha256": "2f8aaac946a115e8ade83fce63568fe00c7aa12da4e365117734349e8de89190",
+      "snapshot": "/mnt/v/masseffect/me1-sw2/out/night-20261201/arm64-dead-nzcv-bank/async-evidence/lift_terminal_record.c"
+    },
+    "selected_inputs": [
+      {
+        "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/lift_terminal_record.o",
+        "sha256": "27af285c9fe0b2f69789eff2d58c374f6e1d1eaaeab0b1e39b530264cc6858f1",
+        "bytes": 115248
+      }
+    ],
+    "source_to_object": "INHERITED_UNACCREDITED; frozen commit snapshot and matching object role are corroboration only, not a compilation receipt",
+    "binary_evidence": "Final ELF disassembly controls conclusions"
+  },
+  {
+    "source": {
+      "path": "runtime/bare/threads.S",
+      "commit": "dcbcc1bc2db2b521dc1c2a4ceeef293b4e28e707",
+      "sha256": "e59115d451713dd50c67d8013820ec0b77b11b0e4c4a2b83f6700ac5dee7e8da",
+      "snapshot": "/mnt/v/masseffect/me1-sw2/out/night-20261201/arm64-dead-nzcv-bank/async-evidence/threads.S"
+    },
+    "selected_inputs": [
+      {
+        "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/sw_threads_asm.o",
+        "sha256": "d8f959f54b7ebb21ea3acd9fc6d37d2f2092b229351dfd5f3d415ba02cac8fab",
+        "bytes": 2992
+      }
+    ],
+    "source_to_object": "INHERITED_UNACCREDITED; frozen commit snapshot and matching object role are corroboration only, not a compilation receipt",
+    "binary_evidence": "Final ELF disassembly controls conclusions"
+  },
+  {
+    "source": {
+      "path": "runtime/bare/guest_context.S",
+      "commit": "dcbcc1bc2db2b521dc1c2a4ceeef293b4e28e707",
+      "sha256": "2ebf68008d49ff67c4f748b61a13e370cee87cbdb73d81e3fd98b22c934a345c",
+      "snapshot": "/mnt/v/masseffect/me1-sw2/out/night-20261201/arm64-dead-nzcv-bank/async-evidence/guest_context.S"
+    },
+    "selected_inputs": [
+      {
+        "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/guest_context_asm.o",
+        "sha256": "2b2f86d583c68a7aa06f31fbd87fa0222b384e5de29c44b89543869fa33b505f",
+        "bytes": 2832
+      }
+    ],
+    "source_to_object": "INHERITED_UNACCREDITED; frozen commit snapshot and matching object role are corroboration only, not a compilation receipt",
+    "binary_evidence": "Final ELF disassembly controls conclusions"
+  },
+  {
+    "source": {
+      "path": "runtime/bare/guest_context.c",
+      "commit": "dcbcc1bc2db2b521dc1c2a4ceeef293b4e28e707",
+      "sha256": "30f46fb21400660dd54f8a381abe975da86bebff7f34897e7c13fbb024f4871f",
+      "snapshot": "/mnt/v/masseffect/me1-sw2/out/night-20261201/arm64-dead-nzcv-bank/async-evidence/guest_context.c"
+    },
+    "selected_inputs": [
+      {
+        "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/guest_context.o",
+        "sha256": "bfdd59d76a2028f22366e99b052808ad56b936b96d40628b10c5c685452480f1",
+        "bytes": 11872
+      }
+    ],
+    "source_to_object": "INHERITED_UNACCREDITED; frozen commit snapshot and matching object role are corroboration only, not a compilation receipt",
+    "binary_evidence": "Final ELF disassembly controls conclusions"
+  },
+  {
+    "source": {
+      "path": "runtime/bare/guest_context.h",
+      "commit": "dcbcc1bc2db2b521dc1c2a4ceeef293b4e28e707",
+      "sha256": "e169e474f36e5912a0b8cc39d838542344ade2e80fb5e92374ee5a6443894270",
+      "snapshot": "/mnt/v/masseffect/me1-sw2/out/night-20261201/arm64-dead-nzcv-bank/async-evidence/guest_context.h"
+    },
+    "selected_inputs": [
+      {
+        "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/guest_context.o",
+        "sha256": "bfdd59d76a2028f22366e99b052808ad56b936b96d40628b10c5c685452480f1",
+        "bytes": 11872
+      }
+    ],
+    "source_to_object": "INHERITED_UNACCREDITED; frozen commit snapshot and matching object role are corroboration only, not a compilation receipt",
+    "binary_evidence": "Final ELF disassembly controls conclusions"
+  }
+]

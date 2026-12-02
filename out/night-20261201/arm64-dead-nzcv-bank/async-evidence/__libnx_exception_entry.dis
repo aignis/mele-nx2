@@ -1,0 +1,123 @@
+
+/mnt/v/masseffect/me1-sw2/out/night-20261201/I02-quota-native/I02-quota-native-ME1-nx2.elf:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+000000000ac956e4 <__libnx_exception_entry>:
+ ac956e4: f100003f     	cmp	x1, #0x0
+ ac956e8: 54000d80     	b.eq	0xac95898 <__libnx_exception_entry_abort>
+ ac956ec: 90004405     	adrp	x5, 0xb515000 <__got_start__+0x1a48>
+ ac956f0: f94124a5     	ldr	x5, [x5, #0x248]
+ ac956f4: f10000bf     	cmp	x5, #0x0
+ ac956f8: 54000d00     	b.eq	0xac95898 <__libnx_exception_entry_abort>
+ ac956fc: a9bf2be9     	stp	x9, x10, [sp, #-0x10]!
+ ac95700: a9bf33eb     	stp	x11, x12, [sp, #-0x10]!
+ ac95704: a9bf3bed     	stp	x13, x14, [sp, #-0x10]!
+ ac95708: a9bf43ef     	stp	x15, x16, [sp, #-0x10]!
+ ac9570c: a9bf4bf1     	stp	x17, x18, [sp, #-0x10]!
+ ac95710: a9bf53f3     	stp	x19, x20, [sp, #-0x10]!
+ ac95714: f81f0ff5     	str	x21, [sp, #-0x10]!
+ ac95718: a9bf07e0     	stp	x0, x1, [sp, #-0x10]!
+ ac9571c: d10043ff     	sub	sp, sp, #0x10
+ ac95720: 910003e0     	mov	x0, sp
+ ac95724: d2800101     	mov	x1, #0x8                // =8
+ ac95728: 2a1f03e2     	mov	w2, wzr
+ ac9572c: d2800003     	mov	x3, #0x0                // =0
+ ac95730: 940000c0     	bl	0xac95a30 <svcGetInfo>
+ ac95734: 2a0003e6     	mov	w6, w0
+ ac95738: f84107e7     	ldr	x7, [sp], #0x10
+ ac9573c: a8c107e0     	ldp	x0, x1, [sp], #0x10
+ ac95740: f84107f5     	ldr	x21, [sp], #0x10
+ ac95744: a8c153f3     	ldp	x19, x20, [sp], #0x10
+ ac95748: a8c14bf1     	ldp	x17, x18, [sp], #0x10
+ ac9574c: a8c143ef     	ldp	x15, x16, [sp], #0x10
+ ac95750: a8c13bed     	ldp	x13, x14, [sp], #0x10
+ ac95754: a8c133eb     	ldp	x11, x12, [sp], #0x10
+ ac95758: a8c12be9     	ldp	x9, x10, [sp], #0x10
+ ac9575c: 350009e6     	cbnz	w6, 0xac95898 <__libnx_exception_entry_abort>
+ ac95760: 9001e0e6     	adrp	x6, 0xe8b1000 <g_threadStacks+0x1900>
+ ac95764: b94b50c5     	ldr	w5, [x6, #0xb50]
+ ac95768: 35000045     	cbnz	w5, 0xac95770 <__libnx_exception_entry_start>
+ ac9576c: b5000967     	cbnz	x7, 0xac95898 <__libnx_exception_entry_abort>
+
+000000000ac95770 <__libnx_exception_entry_start>:
+ ac95770: 9001e0e2     	adrp	x2, 0xe8b1000 <g_threadStacks+0x1900>
+ ac95774: 91204042     	add	x2, x2, #0x810
+ ac95778: aa0203e5     	mov	x5, x2
+ ac9577c: b8004440     	str	w0, [x2], #0x4
+ ac95780: b800445f     	str	wzr, [x2], #0x4
+ ac95784: b800445f     	str	wzr, [x2], #0x4
+ ac95788: b800445f     	str	wzr, [x2], #0x4
+ ac9578c: a9401023     	ldp	x3, x4, [x1]
+ ac95790: f8010425     	str	x5, [x1], #0x10
+ ac95794: a8811043     	stp	x3, x4, [x2], #0x10
+ ac95798: a8c11023     	ldp	x3, x4, [x1], #0x10
+ ac9579c: a8811043     	stp	x3, x4, [x2], #0x10
+ ac957a0: a8c11023     	ldp	x3, x4, [x1], #0x10
+ ac957a4: a8811043     	stp	x3, x4, [x2], #0x10
+ ac957a8: a8c11023     	ldp	x3, x4, [x1], #0x10
+ ac957ac: a8811043     	stp	x3, x4, [x2], #0x10
+ ac957b0: f8408423     	ldr	x3, [x1], #0x8
+ ac957b4: f8008443     	str	x3, [x2], #0x8
+ ac957b8: f8008449     	str	x9, [x2], #0x8
+ ac957bc: a8812c4a     	stp	x10, x11, [x2], #0x10
+ ac957c0: a881344c     	stp	x12, x13, [x2], #0x10
+ ac957c4: a8813c4e     	stp	x14, x15, [x2], #0x10
+ ac957c8: a8814450     	stp	x16, x17, [x2], #0x10
+ ac957cc: a8814c52     	stp	x18, x19, [x2], #0x10
+ ac957d0: a8815454     	stp	x20, x21, [x2], #0x10
+ ac957d4: a8815c56     	stp	x22, x23, [x2], #0x10
+ ac957d8: a8816458     	stp	x24, x25, [x2], #0x10
+ ac957dc: a8816c5a     	stp	x26, x27, [x2], #0x10
+ ac957e0: f800845c     	str	x28, [x2], #0x8
+ ac957e4: f800845d     	str	x29, [x2], #0x8
+ ac957e8: f8408423     	ldr	x3, [x1], #0x8
+ ac957ec: f8008443     	str	x3, [x2], #0x8
+ ac957f0: b000d364     	adrp	x4, 0xc702000 <g_dump+0x40>
+ ac957f4: 910c0084     	add	x4, x4, #0x300
+ ac957f8: b0004405     	adrp	x5, 0xb516000 <lift_fast_trace_left>
+ ac957fc: f94158a5     	ldr	x5, [x5, #0x2b0]
+ ac95800: 8b050084     	add	x4, x4, x5
+ ac95804: f9400023     	ldr	x3, [x1]
+ ac95808: f8008424     	str	x4, [x1], #0x8
+ ac9580c: f8008443     	str	x3, [x2], #0x8
+ ac95810: 90000004     	adrp	x4, 0xac95000 <heapGetFreeSize+0xa0>
+ ac95814: 91229084     	add	x4, x4, #0x8a4
+ ac95818: f9400023     	ldr	x3, [x1]
+ ac9581c: f8008424     	str	x4, [x1], #0x8
+ ac95820: f8008443     	str	x3, [x2], #0x8
+ ac95824: f800845f     	str	xzr, [x2], #0x8
+ ac95828: ac810440     	stp	q0, q1, [x2], #0x20
+ ac9582c: ac810c42     	stp	q2, q3, [x2], #0x20
+ ac95830: ac811444     	stp	q4, q5, [x2], #0x20
+ ac95834: ac811c46     	stp	q6, q7, [x2], #0x20
+ ac95838: ac812448     	stp	q8, q9, [x2], #0x20
+ ac9583c: ac812c4a     	stp	q10, q11, [x2], #0x20
+ ac95840: ac81344c     	stp	q12, q13, [x2], #0x20
+ ac95844: ac813c4e     	stp	q14, q15, [x2], #0x20
+ ac95848: ac814450     	stp	q16, q17, [x2], #0x20
+ ac9584c: ac814c52     	stp	q18, q19, [x2], #0x20
+ ac95850: ac815454     	stp	q20, q21, [x2], #0x20
+ ac95854: ac815c56     	stp	q22, q23, [x2], #0x20
+ ac95858: ac816458     	stp	q24, q25, [x2], #0x20
+ ac9585c: ac816c5a     	stp	q26, q27, [x2], #0x20
+ ac95860: ac81745c     	stp	q28, q29, [x2], #0x20
+ ac95864: ac817c5e     	stp	q30, q31, [x2], #0x20
+ ac95868: b8404423     	ldr	w3, [x1], #0x4
+ ac9586c: b8004443     	str	w3, [x2], #0x4
+ ac95870: b8404423     	ldr	w3, [x1], #0x4
+ ac95874: b8004443     	str	w3, [x2], #0x4
+ ac95878: b8404423     	ldr	w3, [x1], #0x4
+ ac9587c: b8004443     	str	w3, [x2], #0x4
+ ac95880: b8404423     	ldr	w3, [x1], #0x4
+ ac95884: b8004443     	str	w3, [x2], #0x4
+ ac95888: f8408423     	ldr	x3, [x1], #0x8
+ ac9588c: f8008443     	str	x3, [x2], #0x8
+ ac95890: 2a1f03e0     	mov	w0, wzr
+ ac95894: 14000002     	b	0xac9589c <__libnx_exception_entry_end>
+
+000000000ac95898 <__libnx_exception_entry_abort>:
+ ac95898: 529f0020     	mov	w0, #0xf801             // =63489
+
+000000000ac9589c <__libnx_exception_entry_end>:
+ ac9589c: 94000063     	bl	0xac95a28 <svcReturnFromException>

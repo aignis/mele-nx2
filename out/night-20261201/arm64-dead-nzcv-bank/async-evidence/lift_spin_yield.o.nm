@@ -1,0 +1,9 @@
+0000000000000000 t $x
+0000000000000000 b .bss
+0000000000000000 d .data
+0000000000000000 t .text
+                 U lift_native_spin_left
+                 U lift_preemptive_mode
+                 U lift_quota_left
+0000000000000000 T lift_spin_yield_asm
+                 U lift_spin_yield_c

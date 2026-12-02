@@ -1,0 +1,72 @@
+
+/mnt/v/masseffect/me1-sw2/out/night-20261201/I02-quota-native/I02-quota-native-ME1-nx2.elf:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+000000000a4d5058 <ctx_switch>:
+ a4d5058: a9005013     	stp	x19, x20, [x0]
+ a4d505c: a9015815     	stp	x21, x22, [x0, #0x10]
+ a4d5060: a9026017     	stp	x23, x24, [x0, #0x20]
+ a4d5064: a9036819     	stp	x25, x26, [x0, #0x30]
+ a4d5068: a904701b     	stp	x27, x28, [x0, #0x40]
+ a4d506c: a905781d     	stp	x29, x30, [x0, #0x50]
+ a4d5070: 910003e2     	mov	x2, sp
+ a4d5074: f9003002     	str	x2, [x0, #0x60]
+ a4d5078: d53b4202     	mrs	x2, NZCV
+ a4d507c: f9003402     	str	x2, [x0, #0x68]
+ a4d5080: ad038400     	stp	q0, q1, [x0, #0x70]
+ a4d5084: ad048c02     	stp	q2, q3, [x0, #0x90]
+ a4d5088: ad059404     	stp	q4, q5, [x0, #0xb0]
+ a4d508c: ad069c06     	stp	q6, q7, [x0, #0xd0]
+ a4d5090: ad07a408     	stp	q8, q9, [x0, #0xf0]
+ a4d5094: ad08ac0a     	stp	q10, q11, [x0, #0x110]
+ a4d5098: ad09b40c     	stp	q12, q13, [x0, #0x130]
+ a4d509c: ad0abc0e     	stp	q14, q15, [x0, #0x150]
+ a4d50a0: ad0bc410     	stp	q16, q17, [x0, #0x170]
+ a4d50a4: ad0ccc12     	stp	q18, q19, [x0, #0x190]
+ a4d50a8: ad0dd414     	stp	q20, q21, [x0, #0x1b0]
+ a4d50ac: ad0edc16     	stp	q22, q23, [x0, #0x1d0]
+ a4d50b0: ad0fe418     	stp	q24, q25, [x0, #0x1f0]
+ a4d50b4: ad10ec1a     	stp	q26, q27, [x0, #0x210]
+ a4d50b8: ad11f41c     	stp	q28, q29, [x0, #0x230]
+ a4d50bc: ad12fc1e     	stp	q30, q31, [x0, #0x250]
+ a4d50c0: d53b4402     	mrs	x2, FPCR
+ a4d50c4: f9013802     	str	x2, [x0, #0x270]
+ a4d50c8: d53b4422     	mrs	x2, FPSR
+ a4d50cc: f9013c02     	str	x2, [x0, #0x278]
+ a4d50d0: ad438420     	ldp	q0, q1, [x1, #0x70]
+ a4d50d4: ad448c22     	ldp	q2, q3, [x1, #0x90]
+ a4d50d8: ad459424     	ldp	q4, q5, [x1, #0xb0]
+ a4d50dc: ad469c26     	ldp	q6, q7, [x1, #0xd0]
+ a4d50e0: ad47a428     	ldp	q8, q9, [x1, #0xf0]
+ a4d50e4: ad48ac2a     	ldp	q10, q11, [x1, #0x110]
+ a4d50e8: ad49b42c     	ldp	q12, q13, [x1, #0x130]
+ a4d50ec: ad4abc2e     	ldp	q14, q15, [x1, #0x150]
+ a4d50f0: ad4bc430     	ldp	q16, q17, [x1, #0x170]
+ a4d50f4: ad4ccc32     	ldp	q18, q19, [x1, #0x190]
+ a4d50f8: ad4dd434     	ldp	q20, q21, [x1, #0x1b0]
+ a4d50fc: ad4edc36     	ldp	q22, q23, [x1, #0x1d0]
+ a4d5100: ad4fe438     	ldp	q24, q25, [x1, #0x1f0]
+ a4d5104: ad50ec3a     	ldp	q26, q27, [x1, #0x210]
+ a4d5108: ad51f43c     	ldp	q28, q29, [x1, #0x230]
+ a4d510c: ad52fc3e     	ldp	q30, q31, [x1, #0x250]
+ a4d5110: f9413822     	ldr	x2, [x1, #0x270]
+ a4d5114: d51b4402     	msr	FPCR, x2
+ a4d5118: f9413c22     	ldr	x2, [x1, #0x278]
+ a4d511c: d51b4422     	msr	FPSR, x2
+ a4d5120: a9405033     	ldp	x19, x20, [x1]
+ a4d5124: a9415835     	ldp	x21, x22, [x1, #0x10]
+ a4d5128: a9426037     	ldp	x23, x24, [x1, #0x20]
+ a4d512c: a9436839     	ldp	x25, x26, [x1, #0x30]
+ a4d5130: a944703b     	ldp	x27, x28, [x1, #0x40]
+ a4d5134: a945783d     	ldp	x29, x30, [x1, #0x50]
+ a4d5138: f9403022     	ldr	x2, [x1, #0x60]
+ a4d513c: 9100005f     	mov	sp, x2
+ a4d5140: f9403422     	ldr	x2, [x1, #0x68]
+ a4d5144: d51b4202     	msr	NZCV, x2
+ a4d5148: d65f03c0     	ret
+
+000000000a4d514c <call_guest_thread>:
+ a4d514c: a9b553f3     	stp	x19, x20, [sp, #-0xb0]!
+ a4d5150: a9015bf5     	stp	x21, x22, [sp, #0x10]
+ a4d5154: a90263f7     	stp	x23, x24, [sp, #0x20]

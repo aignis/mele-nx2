@@ -1,0 +1,40 @@
+
+/mnt/v/masseffect/me1-sw2/out/night-20261201/I02-quota-native/I02-quota-native-ME1-nx2.elf:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+000000000a48e83c <pf_bridge>:
+ a48e83c: a9bf47f0     	stp	x16, x17, [sp, #-0x10]!
+ a48e840: d0008a10     	adrp	x16, 0xb5d0000 <__tdata_lma+0x1b30>
+ a48e844: b942d610     	ldr	w16, [x16, #0x2d4]
+ a48e848: 35000090     	cbnz	w16, 0xa48e858 <L_pf_on>
+ a48e84c: a8c147f0     	ldp	x16, x17, [sp], #0x10
+ a48e850: 910043de     	add	x30, x30, #0x10
+ a48e854: d65f03c0     	ret
+
+000000000a48e858 <L_pf_on>:
+ a48e858: a8c147f0     	ldp	x16, x17, [sp], #0x10
+ a48e85c: d10c83ff     	sub	sp, sp, #0x320
+ a48e860: a90007e0     	stp	x0, x1, [sp]
+ a48e864: a9010fe2     	stp	x2, x3, [sp, #0x10]
+ a48e868: a90217e4     	stp	x4, x5, [sp, #0x20]
+ a48e86c: a9031fe6     	stp	x6, x7, [sp, #0x30]
+ a48e870: a90427e8     	stp	x8, x9, [sp, #0x40]
+ a48e874: a9052fea     	stp	x10, x11, [sp, #0x50]
+ a48e878: a90637ec     	stp	x12, x13, [sp, #0x60]
+ a48e87c: a9073fee     	stp	x14, x15, [sp, #0x70]
+ a48e880: a90847f0     	stp	x16, x17, [sp, #0x80]
+ a48e884: a9094ff2     	stp	x18, x19, [sp, #0x90]
+ a48e888: a90a57f4     	stp	x20, x21, [sp, #0xa0]
+ a48e88c: a90b5ff6     	stp	x22, x23, [sp, #0xb0]
+ a48e890: a90c67f8     	stp	x24, x25, [sp, #0xc0]
+ a48e894: a90d6ffa     	stp	x26, x27, [sp, #0xd0]
+ a48e898: a90e77fc     	stp	x28, x29, [sp, #0xe0]
+ a48e89c: f9007bfe     	str	x30, [sp, #0xf0]
+ a48e8a0: d53b4209     	mrs	x9, NZCV
+ a48e8a4: d53b440a     	mrs	x10, FPCR
+ a48e8a8: d53b442b     	mrs	x11, FPSR
+ a48e8ac: a90fabe9     	stp	x9, x10, [sp, #0xf8]
+ a48e8b0: f90087eb     	str	x11, [sp, #0x108]
+ a48e8b4: ad0887e0     	stp	q0, q1, [sp, #0x110]
+ a48e8b8: ad098fe2     	stp	q2, q3, [sp, #0x130]
