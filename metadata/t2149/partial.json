@@ -1,0 +1,59 @@
+{
+  "task": "T2149",
+  "status": "PARTIAL_SWITCH_RECIPE_BLOCKED",
+  "ready": false,
+  "base_commit": "84d4b912eda12586f813667aa8a1f93aaa20a2ef",
+  "source_commit": "253348a7b490a76e67a5334ad251611e6d9934b3",
+  "bank": {
+    "status": "PASS",
+    "queries": 153660,
+    "seed": 5240,
+    "sanitizers": [
+      "ASan",
+      "UBSan"
+    ],
+    "literal_iterator_and_selector": true,
+    "one_query_exact": true,
+    "consumer_policy": "buffer_cache untouched",
+    "cases": [
+      "all modes / ensure_valid",
+      "order and size preference",
+      "empty page",
+      "page boundary",
+      "multipage unique visits",
+      "later page overlaps",
+      "unregister/reused IDs",
+      "bool early exit",
+      "stateless stale Picked",
+      "nested traversal independence",
+      "bucket ID order"
+    ],
+    "limits": [
+      "Fake images and page table; no GPU or physical validation"
+    ]
+  },
+  "objects": [
+    {
+      "member": "backend.cpp.o",
+      "sha256": "de6a1d5422afbade34d04efdbf2ec150f7cbfca51433d1671ca8b685fc2fb2ca",
+      "receipt_sha256": "80734271ff608ed681a25e72266b77d80e45e93ad9b7854ab3d2c60aa3f5c1b9"
+    },
+    {
+      "member": "src__video_core__buffer_cache__buffer_cache.cpp.o",
+      "sha256": "330bea0cb38c97bf72e7acaa17678e56e256a311d8166011c3311089c841857b",
+      "receipt_sha256": "356447281ffa81238d7457f2bb01dc0a907a80060f84cefd968e832ec0fbe241"
+    },
+    {
+      "member": "src__video_core__amdgpu__liverpool.cpp.o",
+      "sha256": "8d4a3c60f6ce68f135b78c93b6db4892f0a3db2cf1cef10290b1018582a463e3",
+      "receipt_sha256": "1f73111a431c240aff88d6a3f58685e40103e3c48c5f87794c7f69bc8e1b4739"
+    }
+  ],
+  "failure": "Inherited compiler recipe misses video_core/renderer_vulkan/renderer_object_diagnostics.h for vk_rasterizer; request coherent recipe after two header-coherence failures.",
+  "limits": [
+    "Three of six consumers compiled; no complete Switch PASS.",
+    "No NRO or graphics validation.",
+    "GC, scanner, locks, registration unchanged.",
+    "ForEachPage preexisting bool return-type detection fixed; early-stop is tested against contract, not old broken behavior."
+  ]
+}
