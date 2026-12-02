@@ -1,0 +1,3 @@
+﻿"""Resolve the inherited diagnostics include using existing files; no backend changes."""
+import pathlib,json,subprocess
+O=pathlib.Path('/mnt/v/masseffect/me1-sw2/out/t2099-linux-f2');S=pathlib.Path('/tmp/me1-build/t2099/source');d=json.loads((O/'probe.json').read_text());r=next(x for x in d['results'] if 'buffer_cache' in x['unit']);cmd=r['command'].copy();cmd.insert(1,'-I'+str(S/'renderer/switch_videocore/diagnostics'));p=subprocess.run(cmd,cwd='/home/icasula/e3-t5-f952-20261123/build',capture_output=True,text=True);(O/'buffer-corrected.log').write_text(p.stdout+p.stderr);(O/'buffer-corrected.json').write_text(json.dumps(dict(command=cmd,rc=p.returncode,diagnostic=p.stderr),indent=2));print('BUFFER_DIAGNOSTICS_INCLUDE',p.returncode)
