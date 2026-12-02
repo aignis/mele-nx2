@@ -4,7 +4,7 @@ import hashlib,json,datetime,shutil
 H=Path(__file__).resolve().parent;R=Path('/mnt/v/masseffect/me1-sw2');O=R/'out/night-20261201/fast-memcmp';I=R/'out/night-20261201/I02-quota-native';B=Path('/tmp/me1-build/t1816')
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def read(p):return json.loads(Path(p).read_text('utf-8-sig'))
-required=['off-reproduction.json','lift_dispatch.o.receipt.json','lift_dispatch.o.isa.json','selector-results.json','history-results.json','paired-results.json','savedata-contract-recipe.json','savedata-extraction.json','savedata-results.json','body-sanitize-results.json','mutant-results.json','paired-terminal.log']
+required=['off-reproduction.json','lift_dispatch.o.receipt.json','lift_dispatch.o.isa.json','selector-results.json','history-results.json','paired-results.json','savedata-contract-recipe.json','savedata-extraction.json','savedata-results.json','body-sanitize-results.json','mutant-results.json','paired-terminal.log','header-normalization.json']
 for x in ['selector-results.json','history-results.json','paired-results.json','body-sanitize-results.json']:assert read(O/x)['returncode']==0
 assert all(x['returncode']==0 for x in read(O/'savedata-results.json'));assert len(read(O/'mutant-results.json'))==5 and all(x['rejected'] for x in read(O/'mutant-results.json'))
 receipt=read(O/'lift_dispatch.o.receipt.json');assert receipt['object']['sha256']==sha(O/'lift_dispatch.o')

@@ -2,9 +2,9 @@
   "schema_version": "2.0",
   "producer_kind": "compile_wrapper",
   "producer_tool": "compile_with_receipt.py",
-  "started_utc": "2026-12-02T02:12:47.721484Z",
-  "finished_utc": "2026-12-02T02:12:48.048549Z",
-  "duration_s": 0.327124,
+  "started_utc": "2026-12-02T02:24:32.644453Z",
+  "finished_utc": "2026-12-02T02:24:32.952282Z",
+  "duration_s": 0.307867,
   "cwd": "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869",
   "toolchain": {
     "compiler_path": "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
@@ -89,7 +89,7 @@
     {
       "origin": "git",
       "repo": "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869",
-      "commit": "2b5e39f218e56f734e3c2798bc0ef04f21a852da",
+      "commit": "0a3a27d44af403c2033dbfdce4888fcc7e96d7a4",
       "git_path": "scripts/t1816/candidate-lift_dispatch.c",
       "git_blob_oid": "3e3a0ce72224b198cad3959026506f02bda120d5",
       "git_blob_sha256": "b325ba5071000a9d1e7c2f89c947eb726293860e3aee9e5266823c8535eca860",
@@ -102,7 +102,7 @@
     {
       "origin": "git",
       "repo": "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869",
-      "commit": "2b5e39f218e56f734e3c2798bc0ef04f21a852da",
+      "commit": "0a3a27d44af403c2033dbfdce4888fcc7e96d7a4",
       "git_path": "scripts/t1816/include/lift_terminal_runtime.h",
       "git_blob_oid": "ecd714f494a47bfba6c93e3a3867e85f5bdcd78e",
       "git_blob_sha256": "5e8afe1e8dde9a6a9a5506abbb090877068b309275eb1c5b95e346ad5fc8926b",
@@ -113,7 +113,7 @@
     {
       "origin": "git",
       "repo": "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869",
-      "commit": "2b5e39f218e56f734e3c2798bc0ef04f21a852da",
+      "commit": "0a3a27d44af403c2033dbfdce4888fcc7e96d7a4",
       "git_path": "scripts/t1816/include/terminal_record.h",
       "git_blob_oid": "4a258d1cf685398beb1bdeee52ff285700a087b0",
       "git_blob_sha256": "8904dfadbf8d3220947203fcb29786b50d9e9a01e20eea407dec18a5b1ca5b46",
@@ -124,7 +124,7 @@
     {
       "origin": "git",
       "repo": "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869",
-      "commit": "2b5e39f218e56f734e3c2798bc0ef04f21a852da",
+      "commit": "0a3a27d44af403c2033dbfdce4888fcc7e96d7a4",
       "git_path": "scripts/t1816/include/lift_videocore_invalidate.h",
       "git_blob_oid": "e74aa89508bb20fa39bf3ebc3d343199c4c92b15",
       "git_blob_sha256": "ce6b5f946faed45573137bec35f2f7aa90d291155c2a59e6a5b1ab22ff92f13c",
@@ -135,7 +135,7 @@
     {
       "origin": "git",
       "repo": "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869",
-      "commit": "2b5e39f218e56f734e3c2798bc0ef04f21a852da",
+      "commit": "0a3a27d44af403c2033dbfdce4888fcc7e96d7a4",
       "git_path": "scripts/t1816/include/lift_videocore_abi.h",
       "git_blob_oid": "897f4a563c52be0d80179c7354fcf0ec5b5ed54e",
       "git_blob_sha256": "64b5fbbb055062e69029dfd34af8e6608749430afb34a5634ef8d5f9c67465a2",
@@ -146,7 +146,7 @@
     {
       "origin": "git",
       "repo": "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869",
-      "commit": "2b5e39f218e56f734e3c2798bc0ef04f21a852da",
+      "commit": "0a3a27d44af403c2033dbfdce4888fcc7e96d7a4",
       "git_path": "scripts/t1816/include/lift_videocore_bridge.h",
       "git_blob_oid": "70fcf831659f8a7cb6f91b5a919985f803e954a9",
       "git_blob_sha256": "62ce067e55e4ec67a1bfb412220933dd120f8ef2bc3cc74e09ea1cdd2f780293",
@@ -157,7 +157,7 @@
     {
       "origin": "git",
       "repo": "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869",
-      "commit": "2b5e39f218e56f734e3c2798bc0ef04f21a852da",
+      "commit": "0a3a27d44af403c2033dbfdce4888fcc7e96d7a4",
       "git_path": "scripts/t1816/include/lift_diag.h",
       "git_blob_oid": "d3989b4ce0a8d8cb9408e39c334d0679710ab6e8",
       "git_blob_sha256": "c706138a2dff48d5554f5f5f17c99222ebd212bb3aeb6792e4519da3e220aefc",
@@ -168,7 +168,7 @@
     {
       "origin": "git",
       "repo": "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869",
-      "commit": "2b5e39f218e56f734e3c2798bc0ef04f21a852da",
+      "commit": "0a3a27d44af403c2033dbfdce4888fcc7e96d7a4",
       "git_path": "scripts/t1816/include/hle_call.h",
       "git_blob_oid": "cb6cc9e789e9adf84878abb668289f0c8173b08a",
       "git_blob_sha256": "7dd123f9e75f2830a53a43ec0cd1415922b46399e2624ca54718eaa06e173a6d",
@@ -179,7 +179,7 @@
     {
       "origin": "git",
       "repo": "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869",
-      "commit": "2b5e39f218e56f734e3c2798bc0ef04f21a852da",
+      "commit": "0a3a27d44af403c2033dbfdce4888fcc7e96d7a4",
       "git_path": "scripts/t1816/include/lift_audio_diag.h",
       "git_blob_oid": "27dd785e346cae92ea195b974dbb4637b17cb21d",
       "git_blob_sha256": "6b8ea3158ea02cafe4c7b7b1ee02ef626d7df479a3204a6d0458bd91d15d42bd",
@@ -190,7 +190,7 @@
     {
       "origin": "git",
       "repo": "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869",
-      "commit": "2b5e39f218e56f734e3c2798bc0ef04f21a852da",
+      "commit": "0a3a27d44af403c2033dbfdce4888fcc7e96d7a4",
       "git_path": "scripts/t1816/include/lift_audio_timing.h",
       "git_blob_oid": "5772ce48956ca46fe7cc2667d4471487203a6d2f",
       "git_blob_sha256": "acb211d63c0ba0b0d865521261e5c0fb1337c55401889df5ec2ab87d7945c987",
@@ -201,7 +201,7 @@
     {
       "origin": "git",
       "repo": "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869",
-      "commit": "2b5e39f218e56f734e3c2798bc0ef04f21a852da",
+      "commit": "0a3a27d44af403c2033dbfdce4888fcc7e96d7a4",
       "git_path": "scripts/t1816/include/lift_wait_graph.h",
       "git_blob_oid": "2e21447699e3bcc716ca63da46c02b8bbbd0801c",
       "git_blob_sha256": "eb855127c9b1c66cdf77bacd3276e0c4f46c702ddbbe065b2889f5d122284804",
@@ -212,7 +212,7 @@
     {
       "origin": "git",
       "repo": "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869",
-      "commit": "2b5e39f218e56f734e3c2798bc0ef04f21a852da",
+      "commit": "0a3a27d44af403c2033dbfdce4888fcc7e96d7a4",
       "git_path": "scripts/t1816/include/lift_hle_observer_impl.h",
       "git_blob_oid": "367487b8b93718ac0767c9bd6312db8cc82f4f5f",
       "git_blob_sha256": "181cafbcdf8135234b28f740658afd5fed7200a8deeca3f3bcffa661b9fe884a",
@@ -223,7 +223,7 @@
     {
       "origin": "git",
       "repo": "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869",
-      "commit": "2b5e39f218e56f734e3c2798bc0ef04f21a852da",
+      "commit": "0a3a27d44af403c2033dbfdce4888fcc7e96d7a4",
       "git_path": "scripts/t1816/include/lift_hle_observer.h",
       "git_blob_oid": "fa7c691829d0e1d1424e2f53440a7dc64bc5fcbd",
       "git_blob_sha256": "0e164bbc40d99f41e0092f3a6d1e5e3f6d63eeac7d6902cea9f6b04ac3e2e56e",
@@ -234,7 +234,7 @@
     {
       "origin": "git",
       "repo": "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869",
-      "commit": "2b5e39f218e56f734e3c2798bc0ef04f21a852da",
+      "commit": "0a3a27d44af403c2033dbfdce4888fcc7e96d7a4",
       "git_path": "scripts/t1816/include/lift_guest_arena.h",
       "git_blob_oid": "9263afb544098edfe6ed89447c9c97027d63bc6f",
       "git_blob_sha256": "4578bbf0db7907a2262619fa2e4e84969634d596a6c2942edb8059744af60aac",
@@ -245,13 +245,13 @@
     {
       "origin": "git",
       "repo": "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869",
-      "commit": "2b5e39f218e56f734e3c2798bc0ef04f21a852da",
+      "commit": "0a3a27d44af403c2033dbfdce4888fcc7e96d7a4",
       "git_path": "scripts/t1816/include/import_map.h",
       "git_blob_oid": "acffa0731e58de18b437a4513a9af73435930281",
       "git_blob_sha256": "c2020ecbeebb93257ab0c3214e92773cc3f09edbc9e7626353f28b38d5098741",
       "local_path": "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/t1816/include/import_map.h",
-      "sha256_before": "8d840033e0bd09a2394277c543f897f0e4f4341067faba9fcdd1021333710f84",
-      "sha256_after": "8d840033e0bd09a2394277c543f897f0e4f4341067faba9fcdd1021333710f84"
+      "sha256_before": "c2020ecbeebb93257ab0c3214e92773cc3f09edbc9e7626353f28b38d5098741",
+      "sha256_after": "c2020ecbeebb93257ab0c3214e92773cc3f09edbc9e7626353f28b38d5098741"
     }
   ],
   "depfile": {
@@ -322,5 +322,5 @@
     "sha256": "bc785352bce4a3b2e9a05f7f2d8db3698593da8092634521d9cc1cd3a411357e",
     "size_bytes": 78104
   },
-  "receipt_digest_sha256": "b7fc88292ed6db50e2f3cd766b2ce39278194b48f307382d153eadb70ba8ade3"
+  "receipt_digest_sha256": "35141e04d77c7a00bd999ba097fe47e658590037b654b19f7bc5429ec1d01a7e"
 }

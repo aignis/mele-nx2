@@ -1,0 +1,9 @@
+{
+  "header": "scripts/t1816/include/import_map.h",
+  "operation": "CRLF to LF, byte-exact Git blob used as compile header",
+  "original_sha256": "8d840033e0bd09a2394277c543f897f0e4f4341067faba9fcdd1021333710f84",
+  "compiled_sha256": "c2020ecbeebb93257ab0c3214e92773cc3f09edbc9e7626353f28b38d5098741",
+  "pre_recompile_object_sha256": "bc785352bce4a3b2e9a05f7f2d8db3698593da8092634521d9cc1cd3a411357e",
+  "post_recompile_object_sha256": "bc785352bce4a3b2e9a05f7f2d8db3698593da8092634521d9cc1cd3a411357e",
+  "object_unchanged": true
+}

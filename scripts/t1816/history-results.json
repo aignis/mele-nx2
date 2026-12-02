@@ -1,0 +1,24 @@
+{
+  "command": [
+    "aarch64-linux-gnu-gcc",
+    "-DME1_HLE_HISTORY",
+    "-static",
+    "-no-pie",
+    "-O2",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-DME1_HOST_BENCH",
+    "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/t1816/include",
+    "-I/home/icasula/e2-t1173-hle-indexed/runtime/bare",
+    "-I/home/icasula/e2-t1173-hle-indexed/runtime/switch/source",
+    "-I/home/icasula/e2-t72-all-in-one/out/codex-imports/final",
+    "/tmp/me1-build/t1816/history.c",
+    "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/t1816/candidate-lift_dispatch.c",
+    "/home/icasula/e2-t1173-hle-indexed/runtime/switch/source/lift_fast_libc.c",
+    "-Wl,--gc-sections",
+    "-o",
+    "/tmp/me1-build/t1816/history"
+  ],
+  "returncode": 0,
+  "stdout": "HISTORY_VETO_PASS SELECTOR_MATRIX_PASS default/off/exact1/invalid/global-veto/tier2-compatibility other11unchanged untagged\n"
+}

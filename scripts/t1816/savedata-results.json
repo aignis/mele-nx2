@@ -1,0 +1,39 @@
+[
+  {
+    "name": "savedata-qemu",
+    "returncode": 0,
+    "command": [
+      "aarch64-linux-gnu-gcc",
+      "-O1",
+      "-g",
+      "-static",
+      "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/t1816/savedata_test.c",
+      "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/t1816/savedata-decline.c",
+      "-Wl,--wrap=pthread_mutex_lock",
+      "-Wl,--wrap=pthread_mutex_unlock",
+      "-pthread",
+      "-o",
+      "/tmp/me1-build/t1816/savedata-qemu"
+    ],
+    "stdout": "SAVEDATA_DOMAIN_PASS canary/nulls/size0/real_mutex_contention/recognized9trap\n"
+  },
+  {
+    "name": "savedata-asan-ubsan",
+    "returncode": 0,
+    "command": [
+      "gcc",
+      "-O1",
+      "-g",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/t1816/savedata_test.c",
+      "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/t1816/savedata-decline.c",
+      "-Wl,--wrap=pthread_mutex_lock",
+      "-Wl,--wrap=pthread_mutex_unlock",
+      "-pthread",
+      "-o",
+      "/tmp/me1-build/t1816/savedata-asan-ubsan"
+    ],
+    "stdout": "SAVEDATA_DOMAIN_PASS canary/nulls/size0/real_mutex_contention/recognized9trap\n"
+  }
+]

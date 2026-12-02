@@ -1,0 +1,59 @@
+{
+  "delivery": "out/night-20261201/fast-memcmp/savedata-contract-recipe.json",
+  "task": "T1819",
+  "for": "Ejecutor 3",
+  "status": "RESEARCH_COMPLETE_FIXTURE_RECIPE_NOT_EXECUTED",
+  "conclusion": "Use real savedata provider or guarded exact-source extraction preserving its mutex. memcmp is unhandled but is not a no-op: valid calls acquire/release savedata mutex before declining.",
+  "evidence_sha256": {
+    "out/night-20261201/fast-memcmp/fixture-blocker.json": "26beed6e4de195c13c3cb3588896b3d38a5fee185136967912ea89ec66651cfe",
+    "out/night-20261201/I02-quota-native/frozen-inputs.json": "081000982da2b8c1c646d6656e5412f8cc6bb0adffe0d2c01f424984155c1b2c",
+    "out/133-savedata-names-prepared/compile-command.json": "73acdd2de81e98d2e43961ae98a402d9c04f6d2279e42a9aa0ad76e9dd53f7f2",
+    "out/133-savedata-names-prepared/source/lift_savedata.c": "5d3a7d64c669aaa6d024a1ff2ee5bf577abc6fa683e1dd58c70fa68f9e014aa5"
+  },
+  "provider": {
+    "object": "/mnt/v/masseffect/build/t128b-on133/build-128b-driver-profile-on133-ME1/lift_savedata.o",
+    "sha256": "c71cfb5af275e206d2a47842c34e2128494a799c1def480e0d113fade5204372",
+    "independently_recomputed": true,
+    "manifest": "out/night-20261201/I02-quota-native/frozen-inputs.json:2648",
+    "map": "out/night-20261201/I02-quota-native/I02-quota-native-ME1.map",
+    "linked_symbol": "lift_savedata_hle 0xa4ec5e8",
+    "object_symbol": "lift_savedata_hle offset0x3368 size152; dispatch offset0xf84",
+    "effective_source": "out/133-savedata-names-prepared/source/lift_savedata.c",
+    "effective_source_sha256": "5d3a7d64c669aaa6d024a1ff2ee5bf577abc6fa683e1dd58c70fa68f9e014aa5",
+    "compile_recipe": "out/133-savedata-names-prepared/compile-command.json",
+    "source_warning": "Do not use /home/icasula/e2-t1582-compose133/runtime/switch/savedata/lift_savedata.c directly: hash ea3882b5... is older and lacks effective sceKernelStat/name changes. Actual prepared source hash is 5d3a7d64.... No source-to-object rebuild done here; frozen object entry disassembled and matches decline/mutex contract.",
+    "header_sha256": "c585cfe6a357ff218cab19c4654014f4132904ec4c6b60179971a1ed9f205e3b"
+  },
+  "contract": {
+    "signature": "int lift_savedata_hle(const char *n,const uint64_t *a,uint8_t *g,uint64_t size,uint64_t *result)",
+    "entry": "out/133-savedata-names-prepared/source/lift_savedata.c:492",
+    "filter": "out/133-savedata-names-prepared/source/lift_savedata.c:456-461",
+    "route": "host_shim_hit -> hle_dispatch_frame -> hle_dispatch_body -> lift_savedata_hle (effective sw_libc_shims125.c:1347-1349) -> mutex lock -> dispatch -> two prefix checks + exact kernel whitelist -> return0 -> mutex unlock -> caller continues -> memcmp body at1450. Fast memcmp bypasses this slow mutex as well as common bridge.",
+    "return": "int handled=0; this is NOT memcmp return value. *result remains untouched on decline; caller must not read savedata_result unless handled!=0. No requirement to initialize result to zero.",
+    "effects": "For valid arguments and name memcmp: one pthread_mutex_lock and unlock on static PTHREAD_MUTEX_INITIALIZER mutex. May contend/block. Only name bytes compared; no guest byte/argument-element/result reads or writes on decline, no savedata state changes, FS I/O, PSF, allocation, callbacks or errno writes by dispatch. Mutex API errors are ignored by real provider; do not invent error propagation.",
+    "invalid": "If any n/a/g/result pointer is NULL return0 before locking; size0 alone is not rejected. Nonnull pointers assumed valid; do not claim arbitrary bad host pointers safe.",
+    "reachable_dependencies": "Valid memcmp path: pthread_mutex_lock/unlock, strncmp(name,sceSaveDataDialog,17), strncmp(name,sceSaveData,11), strcmp against effective seven kernel names including sceKernelStat. Source short-circuits. Whole-object link additionally references filesystem/libc/PSF; those are not dynamically reachable for memcmp."
+  },
+  "preferred_fixture": [
+    "Remove only fixture definition/trap for lift_savedata_hle. Compile complete effective prepared source and its headers for fixture target, using real pthread implementation (-pthread), not libnx/newlib object directly inside glibc QEMU bank. Keep full provider source unchanged and hash-check before build. This is a future executor action; no compilation done in research.",
+    "For full-source linkage use existing /home/icasula/e2-t1582-compose133/runtime/switch/savedata/lift_savedata_psf.cpp and psf_upstream sources with real implementation, or fixture build existing PSF integration. Resolve all symbols normally; no no-op unresolved-symbol suppression. Non-Switch host build is a platform adaptation, not binary equality; only decline path claimed equivalent.",
+    "Bank provider separately with valid nonnull args, guest buffer and result canary, name memcmp; verify handled0, result/args/guest unchanged, mutex lock/unlock once. Include null-argument no-lock controls and concurrent real-pthread contention. Then resume original paired bridge bank without changing its oracles. Do not initialize savedata or touch real SD roots."
+  ],
+  "bounded_extraction_alternative": {
+    "purpose": "Avoid unrelated FS/PSF link expansion while preserving actual decline path, not unconditional no-op.",
+    "recipe": "Generate fixture-only translation unit from hash-checked effective source: preserve #include string.h/pthread.h/stdint.h, exact EQ macro and static mutex declaration; copy exact dispatch prefix from function signature through the whitelist return0 line inclusive (:456-461), append fail-closed trap for any recognized name, close function; copy exact full lift_savedata_hle line492. Preserve all conditional checks/order and real pthread operations. Assert source span hashes and generator anchors; publish extraction text/hash in executor receipt. No extraction implemented here.",
+    "domain": "Only unhandled names (in bank memcmp). Recognized savedata/kernel names must trap, never return0 silently. Explicit trap is domain guard, not replacement handler. No other savedata entry points exported.",
+    "controls": "Check memcmp canary/unmodified guest, mutex contention, each recognized prefix/kernel whitelist traps, null cases decline before mutex; unknown non-memcmp names decline only according to actual copied filter. Use real pthread; wrappers may count calls while forwarding real operations.",
+    "abi_limit": "Host pthread demonstrates lock semantics but not Horizon mutex implementation/performance. Keep this limitation separate from actual ARM64 trampoline ABI test."
+  },
+  "blockers": [
+    "Executor must bind real provider/full source or publish verified extraction and rerun bank. This report does not mark bank PASS.",
+    "Paired fast/slow differ in lock acquisition; functional equivalence domain must require stable guest data and no callbacks in memcmp body. Do not infer no synchronization effect or FPS.",
+    "Broader savedata/import testing requires full provider; bounded extraction traps recognized paths intentionally."
+  ],
+  "license": {
+    "effective_source": "GPL-2.0-or-later SPDX; retain provenance comment and notices. Existing local port, not new external recommendation.",
+    "maturity": "Provider already linked in133/I02; Linux fixture adaptation/extraction not executed or validated here. Full PSF dependency license must retain its own existing notices if linked."
+  },
+  "actions": "Header and this recipe only; 15 commands, no source changes, compilation, bank repetition or FTP."
+}

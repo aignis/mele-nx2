@@ -1,0 +1,32 @@
+[
+  {
+    "name": "sign-extension",
+    "returncode": -6,
+    "mutant_sha256": "51b3388a7fb21dffa86170215c80ebf474a9abb8117301e27ec4c34041e86e61",
+    "rejected": true
+  },
+  {
+    "name": "bounds",
+    "returncode": -11,
+    "mutant_sha256": "9d58f1eda1785e0e3a26a8e5d7c5a2489d5df2e8850ae5a57c2024c0b41b1738",
+    "rejected": true
+  },
+  {
+    "name": "nzcv",
+    "returncode": -6,
+    "mutant_sha256": "35799cac2bed7d32b9fa1c02c7f25639431e979a12244f4120f911c599cb3666",
+    "rejected": true
+  },
+  {
+    "name": "memcmp-tag",
+    "returncode": -6,
+    "mutant_sha256": "6eb7e61a20ea9b4ff1ca4ede75bc35d3ae19c9354679d31210fd47256b702a3e",
+    "rejected": true
+  },
+  {
+    "name": "enable-all-tier2",
+    "returncode": 1,
+    "mutant_sha256": "f77ad2b7bf082d57470dedf86df951f3e10f2aa7a1a9924d79af26dd1e67a28e",
+    "rejected": true
+  }
+]
