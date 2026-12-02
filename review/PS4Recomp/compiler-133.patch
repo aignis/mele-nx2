@@ -1,0 +1,306 @@
+diff --git a/pkg/disasm/jumptable.go b/pkg/disasm/jumptable.go
+index d3d7896..46ba80e 100644
+--- a/pkg/disasm/jumptable.go
++++ b/pkg/disasm/jumptable.go
+@@ -26,6 +26,8 @@ type ResolvedJumpTable struct {
+ 	TableAddr uint64
+ 	BaseAddr  uint64
+ 	Count     int
++	// IndexMask filters holes in a bounded AND-indexed table; zero means no filter.
++	IndexMask uint64
+ 	// Cap bounds the scan of a table whose length is not proven (Count <= 0): the scan still
+ 	// stops at the first entry that does not look like a target of the function, but reads
+ 	// no more than Cap entries (see byteIndexCap). 0 = no cap besides maxJumpTableEntries.
+@@ -251,6 +253,7 @@ func matchJumpTable(
+ 					Format:    TableFormatAbs64,
+ 					TableAddr: tableAddr,
+ 					Count:     count,
++					IndexMask: switchIndexMask(window[:n-1], mem.Index),
+ 					Cap:       capOf(window[:n-1], mem.Index),
+ 				}, true
+ 			}
+@@ -282,6 +285,7 @@ func matchJumpTable(
+ 							Format:    TableFormatAbs64,
+ 							TableAddr: tableAddr,
+ 							Count:     count,
++							IndexMask: switchIndexMask(window[:i], mem.Index),
+ 							Cap:       capOf(window[:i], mem.Index),
+ 						}, true
+ 					}
+@@ -342,6 +346,7 @@ func matchJumpTable(
+ 
+ 	// Trace the offset load before addIdx
+ 	loadIdx := -1
++	baseCopied := false
+ 	var tableReg, idxReg x86asm.Reg
+ 	var format JumpTableFormat
+ 	for i := addIdx - 1; i >= lo; i-- {
+@@ -366,9 +371,19 @@ func matchJumpTable(
+ 				}
+ 			}
+ 		}
+-		if modifiesReg(inst, offReg) || modifiesReg(inst, baseReg) {
++		if modifiesReg(inst, offReg) {
+ 			break
+ 		}
++		if modifiesReg(inst, baseReg) {
++			dst, ok0 := inst.Args[0].(x86asm.Reg)
++			src, ok1 := inst.Args[1].(x86asm.Reg)
++			// A full-width base copy is transparent to the offset slice. Its
++			// value must be proven equal to the table base below.
++			if inst.Op != x86asm.MOV || !ok0 || !ok1 || dst < x86asm.RAX || dst > x86asm.R15 || src < x86asm.RAX || src > x86asm.R15 {
++				break
++			}
++			baseCopied = true
++		}
+ 	}
+ 	if loadIdx < 0 {
+ 		return none, false
+@@ -387,6 +402,9 @@ func matchJumpTable(
+ 		return none, false
+ 	}
+ 
++	if baseCopied && (!foundBase || codeBase != tableAddr) {
++		return none, false
++	}
+ 	var baseAddr uint64
+ 	switch {
+ 	case sameGPR(baseReg, tableReg):
+@@ -409,6 +427,7 @@ func matchJumpTable(
+ 		TableAddr: tableAddr,
+ 		BaseAddr:  baseAddr,
+ 		Count:     count,
++		IndexMask: switchIndexMask(window[:loadIdx], idxReg),
+ 		Cap:       capOf(window[:loadIdx], idxReg),
+ 	}, true
+ }
+@@ -608,9 +627,12 @@ func switchTableCountKill(window []Instruction, idxReg x86asm.Reg) (int, bool, x
+ 		if inst.Op == x86asm.AND {
+ 			if dst, ok := inst.Args[0].(x86asm.Reg); ok && sameGPR(dst, idxReg) {
+ 				if imm, ok := instImm(inst.Args[1]); ok && imm > 0 && imm < maxJumpTableEntries {
+-					if (imm & (imm + 1)) == 0 {
+-						return int(imm + 1), false, idxReg
++					if imm&(imm+1) != 0 && !fullIndexMaskWrite(dst) {
++						break
+ 					}
++					// An AND bounds the table span even when the mask has holes.
++					// readResolvedTargets filters the unreachable indices.
++					return int(imm + 1), false, idxReg
+ 				}
+ 				break
+ 			}
+@@ -671,6 +693,36 @@ func switchTableCountKill(window []Instruction, idxReg x86asm.Reg) (int, bool, x
+ 	return 0, i >= 0, idxReg
+ }
+ 
++// A 32-bit mask zero-extends the result; a partial-register write does not bound
++// the full address index and must not justify sparse-table recovery.
++func fullIndexMaskWrite(dst x86asm.Reg) bool {
++	return dst >= x86asm.EAX && dst <= x86asm.R15L || dst >= x86asm.RAX && dst <= x86asm.R15
++}
++
++// switchIndexMask finds the AND defining an index in the current straight-line run.
++// Register copies are transparent; any other write invalidates an older mask.
++func switchIndexMask(window []Instruction, idx x86asm.Reg) uint64 {
++	for i := len(window) - 1; i >= 0; i-- {
++		inst := window[i].Inst
++		if !modifiesReg(inst, idx) {
++			continue
++		}
++		if inst.Op == x86asm.AND && fullIndexMaskWrite(inst.Args[0].(x86asm.Reg)) {
++			if imm, ok := instImm(inst.Args[1]); ok && imm > 0 && imm < maxJumpTableEntries {
++				return uint64(imm)
++			}
++		}
++		if inst.Op == x86asm.MOV {
++			if src, ok := inst.Args[1].(x86asm.Reg); ok && gprFamily(src) != 0 {
++				idx = src
++				continue
++			}
++		}
++		return 0
++	}
++	return 0
++}
++
+ // byteIndexCap returns 256 when the index register of a jump table was last written by a
+ // zero-extended byte load from memory (an interpreter's bytecode dispatch: movzx eax, byte
+ // [pc]; movsxd rax, [rcx+4*rax]; add rax, rcx; jmp rax), which has no bounds check. That only
+@@ -742,6 +794,9 @@ func (d *Disassembler) readResolvedTargets(sw ResolvedJumpTable, fnStart, fnEnd
+ 	seen := make(map[uint64]struct{}, 8)
+ 
+ 	for i := 0; i < limit; i++ {
++		if sw.IndexMask != 0 && uint64(i)&sw.IndexMask != uint64(i) {
++			continue
++		}
+ 		off := sw.TableAddr + uint64(i)*entrySize
+ 		if off+entrySize > uint64(len(img)) {
+ 			break
+diff --git a/pkg/lifter/arm64_lifter_ext.go b/pkg/lifter/arm64_lifter_ext.go
+index 66fc5c1..84eef80 100644
+--- a/pkg/lifter/arm64_lifter_ext.go
++++ b/pkg/lifter/arm64_lifter_ext.go
+@@ -464,7 +464,8 @@ func (l *Arm64Lifter) liftVphminposuw(inst disasm.Instruction, nextPC uint64, li
+ 		"    str x16, [sp, #-16]!",
+ 		// Find min unsigned 16-bit word
+ 		fmt.Sprintf("    uminv h20, %s.8h", sLow),
+-		fmt.Sprintf("    mov   %s.h[0], v20.h[0]", dLowV),
++		// me1: dst.h[0] is written after the index search; with dst == src the search used to
++		// read the already-overwritten word 0 and always reported index 0.
+ 		// Search for index
+ 		"    umov  w17, v20.h[0]",
+ 		"    mov   v20.h[1], wzr",
+@@ -481,6 +482,7 @@ func (l *Arm64Lifter) liftVphminposuw(inst disasm.Instruction, nextPC uint64, li
+ 		)
+ 	}
+ 	lines = append(lines,
++		fmt.Sprintf("    mov   %s.h[0], v20.h[0]", dLowV),
+ 		fmt.Sprintf("    mov   %s.h[1], v20.h[1]", dLowV),
+ 		fmt.Sprintf("    mov   %s.s[1], wzr", dLowV),
+ 		fmt.Sprintf("    mov   %s.d[1], xzr", dLowV),
+@@ -812,14 +814,11 @@ func (l *Arm64Lifter) liftVphsubd(inst disasm.Instruction, nextPC uint64, lines
+ 	}
+ 
+ 	lines = append(lines,
+-		fmt.Sprintf("    trn1 v20.4s, %s.4s, %s.4s", s1LowV, s1LowV),
+-		fmt.Sprintf("    trn2 v21.4s, %s.4s, %s.4s", s1LowV, s1LowV),
+-		"    sub  v22.4s, v20.4s, v21.4s",
+-		fmt.Sprintf("    trn1 v20.4s, %s.4s, %s.4s", s2Low, s2Low),
+-		fmt.Sprintf("    trn2 v21.4s, %s.4s, %s.4s", s2Low, s2Low),
+-		"    sub  v23.4s, v20.4s, v21.4s",
+-		fmt.Sprintf("    mov  %s.d[0], v22.d[0]", dLowV),
+-		fmt.Sprintf("    mov  %s.d[1], v23.d[0]", dLowV),
++		// me1: dst = {s1[0]-s1[1], s1[2]-s1[3], s2[0]-s2[1], s2[2]-s2[3]}. The previous trn1/trn2
++		// pairing produced {s1[0]-s1[1], s1[0]-s1[1], ...} (lanes 1 and 3 wrong).
++		fmt.Sprintf("    uzp1 v20.4s, %s.4s, %s.4s", s1LowV, s2Low),
++		fmt.Sprintf("    uzp2 v21.4s, %s.4s, %s.4s", s1LowV, s2Low),
++		fmt.Sprintf("    sub  %s.4s, v20.4s, v21.4s", dLowV),
+ 	)
+ 	if isAvx {
+ 		lines = append(lines, fmt.Sprintf("    movi %s.16b, #0", dHighV))
+diff --git a/pkg/lifter/arm64_lifter_fp.go b/pkg/lifter/arm64_lifter_fp.go
+index 631a0f9..17734b8 100644
+--- a/pkg/lifter/arm64_lifter_fp.go
++++ b/pkg/lifter/arm64_lifter_fp.go
+@@ -1186,6 +1186,13 @@ func (l *Arm64Lifter) liftCvtdq(inst disasm.Instruction, nextPC uint64, lines []
+ 			lines = append(lines, "    ldr d30, [x28, x16]")
+ 		} else {
+ 			lines = append(lines, "    ldr q30, [x28, x16]")
++			// me1: a 256-bit memory source never had its upper half loaded (sHighV stayed v31,
++			// garbage). It goes to v28, which packedFpToInt32X86 does not use as scratch.
++			if dstYmm && (op == x86asm.CVTDQ2PS || op == x86asm.VCVTDQ2PS || op == x86asm.CVTTPS2DQ ||
++				op == x86asm.VCVTTPS2DQ || op == x86asm.CVTPS2DQ || op == x86asm.VCVTPS2DQ) {
++				lines = append(lines, "    add x17, x16, #16", "    ldr q28, [x28, x17]")
++				sHighV = "v28"
++			}
+ 			if op == x86asm.CVTTPD2DQ || op == x86asm.VCVTTPD2DQ || op == x86asm.CVTPD2PS || op == x86asm.VCVTPD2PS {
+ 				// If AVX instruction operating on YMM memory (256-bit to 128-bit)
+ 				// For memory operands, x86asm doesn't have YMM register for src, but we check if dst is YMM or prefix is 256-bit
+@@ -1210,9 +1217,23 @@ func (l *Arm64Lifter) liftCvtdq(inst disasm.Instruction, nextPC uint64, lines []
+ 
+ 	case x86asm.CVTTPS2DQ, x86asm.VCVTTPS2DQ, x86asm.CVTPS2DQ, x86asm.VCVTPS2DQ:
+ 		trunc := op == x86asm.CVTTPS2DQ || op == x86asm.VCVTTPS2DQ
+-		lines = append(lines, packedFpToInt32X86(dLowV, sLowV, trunc)...)
++		// me1: packedFpToInt32X86 writes its NaN mask to v30 before converting, so a memory source
++		// (loaded into v30) was replaced by the mask. Move it out of the way first.
++		lowS := sLowV
++		if lowS == "v30" {
++			lines = append(lines, "    mov v29.16b, v30.16b")
++			lowS = "v29"
++		}
++		// The low conversion uses v29-v31 as scratch: an upper source held there (YMM13-15)
++		// is saved in v28 first.
++		highS := sHighV
++		if isYmm && (highS == "v29" || highS == "v30" || highS == "v31") {
++			lines = append(lines, fmt.Sprintf("    mov v28.16b, %s.16b", highS))
++			highS = "v28"
++		}
++		lines = append(lines, packedFpToInt32X86(dLowV, lowS, trunc)...)
+ 		if isYmm {
+-			lines = append(lines, packedFpToInt32X86(dHighV, sHighV, trunc)...)
++			lines = append(lines, packedFpToInt32X86(dHighV, highS, trunc)...)
+ 		} else if isAvx {
+ 			lines = append(lines, fmt.Sprintf("    movi %s.16b, #0", dHighV))
+ 		}
+diff --git a/pkg/lifter/arm64_lifter_simd.go b/pkg/lifter/arm64_lifter_simd.go
+index 9db1932..bbc614c 100644
+--- a/pkg/lifter/arm64_lifter_simd.go
++++ b/pkg/lifter/arm64_lifter_simd.go
+@@ -2079,6 +2079,9 @@ func (l *Arm64Lifter) liftRcp(inst disasm.Instruction, nextPC uint64, lines []st
+ 	}
+ 
+ 	if isScalar {
++		// me1: the reciprocal is computed before dst is overwritten with src1; with dst == src2
++		// (vrcpss xmm1, xmm0, xmm1) the old order took the reciprocal of src1.
++		lines = append(lines, x86Recip(false, "v16", sLowV)...)
+ 		if isAvx {
+ 			if s1Reg, okS1 := inst.Inst.Args[1].(x86asm.Reg); okS1 {
+ 				if _, _, _, s1Low, _, _, _, okS1D := getVectorDesc(s1Reg); okS1D && dLowV != s1Low {
+@@ -2086,7 +2089,6 @@ func (l *Arm64Lifter) liftRcp(inst disasm.Instruction, nextPC uint64, lines []st
+ 				}
+ 			}
+ 		}
+-		lines = append(lines, x86Recip(false, "v16", sLowV)...)
+ 		lines = append(lines, fmt.Sprintf("    mov %s.s[0], v16.s[0]", dLowV))
+ 		if isAvx {
+ 			lines = append(lines, fmt.Sprintf("    movi %s.16b, #0", dHighV))
+@@ -2811,8 +2813,9 @@ func (l *Arm64Lifter) liftVpermil(inst disasm.Instruction, nextPC uint64, isDoub
+ 			lines = append(lines, fmt.Sprintf("    mov %s.16b, v18.16b", dLowV))
+ 
+ 			if isYmm {
+-				lines = append(lines, fmt.Sprintf("    mov v19.d[0], %s.d[%d]", sHigh, sel0))
+-				lines = append(lines, fmt.Sprintf("    mov v19.d[1], %s.d[%d]", sHigh, sel1))
++				// me1: the upper 128-bit lane is selected by imm8 bits 2 and 3 (not 0 and 1)
++				lines = append(lines, fmt.Sprintf("    mov v19.d[0], %s.d[%d]", sHigh, (imm8>>2)&1))
++				lines = append(lines, fmt.Sprintf("    mov v19.d[1], %s.d[%d]", sHigh, (imm8>>3)&1))
+ 				lines = append(lines, fmt.Sprintf("    mov %s.16b, v19.16b", dHighV))
+ 			} else {
+ 				lines = append(lines, fmt.Sprintf("    movi %s.16b, #0", dHighV))
+@@ -3518,7 +3521,12 @@ func (l *Arm64Lifter) liftFpVectorCmp(inst disasm.Instruction, nextPC uint64, li
+ 		return lines, nil
+ 	}
+ 
+-	pred := uint8(imm) & 7
++	// me1: AVX predicates 8-31 were folded onto 0-7 (imm & 7), so e.g. TRUE_UQ (0xf) became ORD
++	// and failed on NaN lanes. Bit 4 only selects signaling/quiet behaviour (same result).
++	pred := uint8(imm) & 0xf
++	if !isAvx {
++		pred &= 7
++	}
+ 	lane := "4s"
+ 	if isDouble {
+ 		lane = "2d"
+@@ -3560,6 +3568,33 @@ func (l *Arm64Lifter) liftFpVectorCmp(inst disasm.Instruction, nextPC uint64, li
+ 				fmt.Sprintf("    fcmeq v29.%s, %s.%s, %s.%s", lane, op2V, lane, op2V, lane),
+ 				fmt.Sprintf("    and %s.16b, v28.16b, v29.16b", targetV),
+ 			)
++		case 8, 12: // EQ_UQ: !(op1 < op2 || op1 > op2);  NEQ_OQ: op1 < op2 || op1 > op2
++			lines = append(lines,
++				fmt.Sprintf("    fcmgt v29.%s, %s.%s, %s.%s", lane, op1V, lane, op2V, lane),
++				fmt.Sprintf("    fcmgt v28.%s, %s.%s, %s.%s", lane, op2V, lane, op1V, lane),
++				fmt.Sprintf("    orr %s.16b, v28.16b, v29.16b", targetV),
++			)
++			if pred == 8 {
++				lines = append(lines, fmt.Sprintf("    mvn %s.16b, %s.16b", targetV, targetV))
++			}
++		case 9: // NGE_US: !(op1 >= op2)
++			lines = append(lines,
++				fmt.Sprintf("    fcmge %s.%s, %s.%s, %s.%s", targetV, lane, op1V, lane, op2V, lane),
++				fmt.Sprintf("    mvn %s.16b, %s.16b", targetV, targetV),
++			)
++		case 10: // NGT_US: !(op1 > op2)
++			lines = append(lines,
++				fmt.Sprintf("    fcmgt %s.%s, %s.%s, %s.%s", targetV, lane, op1V, lane, op2V, lane),
++				fmt.Sprintf("    mvn %s.16b, %s.16b", targetV, targetV),
++			)
++		case 11: // FALSE_OQ
++			lines = append(lines, fmt.Sprintf("    movi %s.16b, #0", targetV))
++		case 13: // GE_OS: op1 >= op2
++			lines = append(lines, fmt.Sprintf("    fcmge %s.%s, %s.%s, %s.%s", targetV, lane, op1V, lane, op2V, lane))
++		case 14: // GT_OS: op1 > op2
++			lines = append(lines, fmt.Sprintf("    fcmgt %s.%s, %s.%s, %s.%s", targetV, lane, op1V, lane, op2V, lane))
++		case 15: // TRUE_UQ
++			lines = append(lines, fmt.Sprintf("    movi %s.16b, #0xff", targetV))
+ 		}
+ 	}
+ 

@@ -1,0 +1,15 @@
+{
+  "repository": "https://github.com/wie-project/PS4Recomp",
+  "base": "4516e7a6b476ab149c8143f47bee4289a14f9aed",
+  "tip": "ff6cb04e9a7d8c4dd2913bbac408cee7166d922d",
+  "files": [
+    "pkg/disasm/jumptable.go",
+    "pkg/lifter/arm64_lifter_ext.go",
+    "pkg/lifter/arm64_lifter_fp.go",
+    "pkg/lifter/arm64_lifter_simd.go"
+  ],
+  "sha256": "c1974c1bd1205e76d3222769f679149d581cc3763bc4442c7be64a4c91f3f281",
+  "kind": "Original generic compiler modifications, no emitted game code",
+  "excluded": "Tests and game-specific diagnostic commands require separate audit",
+  "provenance": "Branch metadata only; does not establish historical compiler identity for inherited corpus"
+}
