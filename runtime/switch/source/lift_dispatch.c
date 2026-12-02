@@ -1,5 +1,9 @@
 #include "lift_hle_route.h"
 #include "partial-mode.h"
+#include "lift_runtime_trace.h"
+#if LIFT_RUNTIME_TRACE
+extern uint64_t me1_terminal_generation(void);
+#endif
 #include "lift_terminal_runtime.h"
 #include "lift_videocore_invalidate.h"
 #ifdef LIFT_VIDEOCORE
@@ -309,6 +313,10 @@ static void host_shim_hit_inner(const void *shim, uint64_t site, LiftHleCall *ca
     lift_terminal_hle_enter(name,site,A,guest,LIFT_GUEST_SIZE);
     lift_last_shim = name;
     lift_last_site = site;
+#endif
+#if LIFT_RUNTIME_TRACE
+    if(name && (!strncmp(name,"sceGnm",6) || !strncmp(name,"sceVideoOutSubmitFlip",21)))
+        lift_rt_emit(LIFT_RT_GNM,(uint64_t)(me1_current_slot()+1),me1_terminal_generation(),site,0);
 #endif
     lift_trace("HLE", name ? name : "(unresolved)", site, A[5]);   /* before the call: last line = culprit */
     if (fl & F_STK) {

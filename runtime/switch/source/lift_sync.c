@@ -146,3 +146,71 @@ void lift_wg_start(void){
  wg_start_ns=lift_wait_clock_ns(0);dprintf(1,"WG_START mono_ns=%llu budget_s=%u stall_s=%u\n",(unsigned long long)wg_start_ns,wg_budget(),wg_stall());pthread_t t;if(pthread_create(&t,NULL,wg_monitor,NULL))abort();pthread_detach(t);
 }
 #endif
+
+#if LIFT_RUNTIME_TRACE
+static uint64_t rt_wait_ids,rt_object_ids;
+uint64_t lift_rt_object_id(void){return __atomic_add_fetch(&rt_object_ids,1,__ATOMIC_RELAXED);}
+static _Thread_local uint64_t rt_wait_stack[16];
+static _Thread_local unsigned rt_wait_depth;
+uint64_t lift_rt_wait_begin(const void *object,uint64_t generation,uint64_t timeout) {
+ uint64_t id=__atomic_add_fetch(&rt_wait_ids,1,__ATOMIC_RELAXED);
+ uint64_t parent=rt_wait_depth && rt_wait_depth<=16?rt_wait_stack[rt_wait_depth-1]:0;
+ lift_rt_emit(LIFT_RT_WAIT_BEGIN,id,generation,(uintptr_t)object,parent);
+ lift_rt_emit(LIFT_RT_TIMEOUT,id,generation,(uintptr_t)object,timeout);
+ if(rt_wait_depth<16)rt_wait_stack[rt_wait_depth]=id;
+ else lift_rt_emit(LIFT_RT_PARENT,id,generation,(uintptr_t)object,UINT64_MAX);
+ ++rt_wait_depth;return id;
+}
+void lift_rt_wait_end(uint64_t id,const void *object,uint64_t generation,int result) {
+ lift_rt_emit(LIFT_RT_WAIT_END,id,generation,(uintptr_t)object,(uint64_t)(int64_t)result);
+ if(rt_wait_depth)--rt_wait_depth;
+}
+#endif
+
+#if LIFT_RUNTIME_TRACE
+#include <stdatomic.h>
+#ifndef __SWITCH__
+#include <unistd.h>
+#include <sys/syscall.h>
+#endif
+typedef struct {atomic_uint ready;uint64_t tid,handle,role;} RtNative;
+static RtNative rt_natives[256];
+static _Atomic unsigned rt_native_count;
+static _Thread_local unsigned rt_native_index;
+void lift_rt_native_register(uint64_t role){
+ if(rt_native_index)return;
+ unsigned i=atomic_fetch_add_explicit(&rt_native_count,1,memory_order_relaxed);
+ if(i>=256){lift_rt_emit(LIFT_RT_UNTRACKED_NATIVE,0,0,0,1);return;}
+ RtNative *r=&rt_natives[i];r->role=role;
+#ifdef __SWITCH__
+ Thread *self=threadGetSelf();r->handle=self?self->handle:0;u64 tid=0;svcGetThreadId(&tid,CUR_THREAD_HANDLE);r->tid=tid;
+#else
+ r->tid=(uint64_t)syscall(SYS_gettid);r->handle=0;
+#endif
+ atomic_store_explicit(&r->ready,1,memory_order_release);rt_native_index=i+1;
+ lift_rt_emit(LIFT_RT_NATIVE,r->tid,i+1,r->handle,r->role);
+}
+void lift_rt_native_snapshot(void){
+ unsigned n=atomic_load_explicit(&rt_native_count,memory_order_acquire);
+ if(n>256){lift_rt_emit(LIFT_RT_UNTRACKED_NATIVE,0,0,0,n-256);n=256;}
+#ifdef __SWITCH__
+ u64 tids[256];s32 count=0;Result list_rc=svcGetThreadList(&count,tids,256,CUR_PROCESS_HANDLE);
+ lift_rt_emit(LIFT_RT_UNTRACKED_NATIVE,0,0,(uint64_t)(uint32_t)list_rc,(uint64_t)(uint32_t)count);
+ if(!list_rc)for(unsigned j=0;j<(unsigned)count && j<256;j++){
+  int found=0;for(unsigned i=0;i<n;i++)if(atomic_load_explicit(&rt_natives[i].ready,memory_order_acquire)&&rt_natives[i].tid==tids[j]){found=1;break;}
+  if(!found)lift_rt_emit(LIFT_RT_UNTRACKED_NATIVE,tids[j],0,0,UINT64_MAX);
+ }
+#endif
+ for(unsigned i=0;i<n;i++){
+  RtNative *r=&rt_natives[i];if(!atomic_load_explicit(&r->ready,memory_order_acquire))continue;
+  lift_rt_emit(LIFT_RT_NATIVE,r->tid,i+1,r->handle,r->role);
+#ifdef __SWITCH__
+  u64 tid=0,ticks=0;Result rc=r->handle?svcGetThreadId(&tid,(Handle)r->handle):1;
+  if(!rc && tid!=r->tid)rc=2; /* Never attribute a recycled handle to the old TID. */
+  if(!rc)rc=svcGetInfo(&ticks,InfoType_ThreadTickCount,(Handle)r->handle,TickCountInfo_Total);
+  lift_rt_emit(LIFT_RT_CPU_RESULT,r->tid,i+1,r->handle,rc);
+  if(!rc)lift_rt_emit(LIFT_RT_CPU,r->tid,i+1,r->handle,ticks);
+#endif
+ }
+}
+#endif
