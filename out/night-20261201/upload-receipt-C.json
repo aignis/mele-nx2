@@ -1,0 +1,14 @@
+{
+  "host": "192.168.1.36",
+  "port": 5000,
+  "source": "V:\\masseffect\\me1-sw2\\out\\night-20261201\\C-profiler-on133\\C-profiler-on133-ME1.nro",
+  "remote": "/switch/C-profiler-on133-ME1.nro",
+  "t_start": "2026-12-02T08:07:45.047794+00:00",
+  "t_end": "2026-12-02T08:08:34.398555+00:00",
+  "elapsed_s": 49.35042629996315,
+  "bytes": 189628472,
+  "remote_size": 189628472,
+  "mbps": 3.664483105101298,
+  "sha256": "e0526d1fb541a3c3d8ba5a3e274096586ac8e5f9b351b5f55937eef8bf69796e",
+  "verification": true
+}

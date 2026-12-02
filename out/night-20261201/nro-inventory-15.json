@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-02T06:56:17.107873+00:00",
+  "timestamp": "2026-12-02T08:08:43.167932+00:00",
   "host": "192.168.1.36",
   "remote_modified": false,
   "directories": [
@@ -18,6 +18,7 @@
         "133-savedata-names-ME1.nro",
         "135-cached-upload-on133-ME1.nro",
         "136-profile-owner-fixed-on133-ME1.nro",
+        "C-profiler-on133-ME1.nro",
         "I02-quota-native-ME1.nro",
         "I03-immutable-fastpath-ME1.nro",
         "I04-memcmp-ME1.nro",
