@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "cases": 1204,
+  "intervals": [
+    0,
+    1,
+    2,
+    50,
+    4294967295
+  ],
+  "literal_upstream_algorithm": true,
+  "eight_entry_bodies_off_identical": true,
+  "preparation_retirement": "real Candidate115/T1285 headers, mocked scheduler completion",
+  "config": "real parser/loader; missing/malformed OFF; const snapshot",
+  "sanitizers": [
+    "ASan",
+    "UBSan"
+  ],
+  "limits": [
+    "Fake scheduler and command outcomes; no Vulkan queue or graphics validation."
+  ]
+}
