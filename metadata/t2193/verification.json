@@ -1,0 +1,166 @@
+{
+  "task": "T2193",
+  "status": "PASS_FROZEN_LINK_SELECTION_AUDIT",
+  "utc": "2026-12-02T20:03:07.932478+00:00",
+  "source_ref": "entrega/t2193-dirty-invalidation",
+  "base_commit": "aa9681111e488fac531d6ef2e3a4ff1f4234464d",
+  "delta": {
+    "integration": "2dd744a6fec223a651749d6c289263032170c618",
+    "path": "renderer/base133/layers/01/t8_dirty_scanner.h",
+    "old_sha256": "366026fba75f05928fe0c0cc51d2d8579ce27cc076e240468c1c9f269be1affa",
+    "new_sha256": "419089a39b55ec13b213c9bfa9d14efe3685dcadaccccdc1090231cd7ccb652a"
+  },
+  "builds": {
+    "F1": {
+      "archive": "/tmp/me1-build/t1980/libvideocore.a",
+      "archive_sha256": "d8d04672863ce2b7f37ba239ab35130442ee7d1ac1d27b26394a7b3217e13ef7",
+      "artifacts": {
+        "/mnt/v/masseffect/me1-sw2/out/t2033-f1/F1-runtime-ME1.nro": "f1bd614cd22b1f17075a2597d787d57e10f24311e09ed67b5f638eeba02aa264",
+        "/mnt/v/masseffect/me1-sw2/out/t2033-f1/F1-runtime-ME1.map": "dacb6effc0a8de277df01e04201248901b3bc034bc5b29b7e1d424c23b1196da",
+        "/mnt/v/masseffect/me1-sw2/out/t2033-f1/F1-runtime-ME1-nx2.elf": "76e6b4fecbf9dd6572fec4387730c30a8018bd819cfd8ae4bec9457eace43771"
+      },
+      "scanner_sha256": "366026fba75f05928fe0c0cc51d2d8579ce27cc076e240468c1c9f269be1affa",
+      "includes_T2093": false,
+      "linked_DrainImageWrites": false,
+      "objects": [
+        {
+          "member": "backend.cpp.o",
+          "sha256": "c02165bf47ebee8fe99ff3c467be0f8b9f9622745f7093a20cdf6d6302f74d5b",
+          "receipt": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/final-unit-results.json",
+          "receipt_sha256": "0c1b82144289fa54abfd7ef1e8ed377d6f9ecf7a13bf011511b6527816058e51",
+          "source_commit": "dee06e78c1f1456bbf099e025a3da482cc36c7a0",
+          "scanner_sha256": "366026fba75f05928fe0c0cc51d2d8579ce27cc076e240468c1c9f269be1affa"
+        },
+        {
+          "member": "src__video_core__buffer_cache__buffer_cache.cpp.o",
+          "sha256": "023f7082d7f4c591048a3197101664e0150df3796b32e71dbcfea48b42788cb1",
+          "receipt": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/final-unit-results.json",
+          "receipt_sha256": "0c1b82144289fa54abfd7ef1e8ed377d6f9ecf7a13bf011511b6527816058e51",
+          "source_commit": "dee06e78c1f1456bbf099e025a3da482cc36c7a0",
+          "scanner_sha256": "366026fba75f05928fe0c0cc51d2d8579ce27cc076e240468c1c9f269be1affa"
+        },
+        {
+          "member": "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+          "sha256": "6e464ddeeac34670be0ac88071bc34a3dccdcd67aca228c6c072ffef83b38e1b",
+          "receipt": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/final-unit-results.json",
+          "receipt_sha256": "0c1b82144289fa54abfd7ef1e8ed377d6f9ecf7a13bf011511b6527816058e51",
+          "source_commit": "dee06e78c1f1456bbf099e025a3da482cc36c7a0",
+          "scanner_sha256": "366026fba75f05928fe0c0cc51d2d8579ce27cc076e240468c1c9f269be1affa"
+        },
+        {
+          "member": "src__video_core__renderer_vulkan__vk_shader_hle.cpp.o",
+          "sha256": "a4896820ad3e01a2e113b7c082d73f651cebe04da087b750495432398b22221c",
+          "receipt": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/final-unit-results.json",
+          "receipt_sha256": "0c1b82144289fa54abfd7ef1e8ed377d6f9ecf7a13bf011511b6527816058e51",
+          "source_commit": "dee06e78c1f1456bbf099e025a3da482cc36c7a0",
+          "scanner_sha256": "366026fba75f05928fe0c0cc51d2d8579ce27cc076e240468c1c9f269be1affa"
+        },
+        {
+          "member": "src__video_core__texture_cache__texture_cache.cpp.o",
+          "sha256": "0541f11560131f62c0977cdb09c332280ddbf407ab29a3febbb7d8112f1b4bc2",
+          "receipt": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/final-unit-results.json",
+          "receipt_sha256": "0c1b82144289fa54abfd7ef1e8ed377d6f9ecf7a13bf011511b6527816058e51",
+          "source_commit": "dee06e78c1f1456bbf099e025a3da482cc36c7a0",
+          "scanner_sha256": "366026fba75f05928fe0c0cc51d2d8579ce27cc076e240468c1c9f269be1affa"
+        }
+      ],
+      "link_index_sha256": "fc83177b5b5be1e6ec75e724b8d43696f7822be0376f16871f18731022794bc9"
+    },
+    "F2": {
+      "archive": "/mnt/v/masseffect/me1-sw2/out/t2181-f2/libvideocore-f2.a",
+      "archive_sha256": "c39c5846ddac01e902a4a15c75c0e75d1e44a327c702003aa2bdfd1dbb838579",
+      "artifacts": {
+        "/mnt/v/masseffect/me1-sw2/out/t2181-f2/F2-sinBucket-ME1.nro": "893c8909a89c535f132f70d523ab2690138ecd4b341553aa86bc4415c8b40594",
+        "/mnt/v/masseffect/me1-sw2/out/t2181-f2/F2-sinBucket-ME1.map": "efca18ebbc2401e388aab4265a299bb5dc124169b6acc43ad6d4ddfca6ce632c",
+        "/mnt/v/masseffect/me1-sw2/out/t2181-f2/F2-sinBucket-ME1-nx2.elf": "5c5ff2aaa07d9238b13e85679b441d4c1014505b50007ce95ef99b7a277f71d8"
+      },
+      "scanner_sha256": "419089a39b55ec13b213c9bfa9d14efe3685dcadaccccdc1090231cd7ccb652a",
+      "includes_T2093": true,
+      "linked_DrainImageWrites": true,
+      "objects": [
+        {
+          "member": "backend.cpp.o",
+          "sha256": "d6ac50747396f082091d43dbff7a8088ec630b8a3a4228312d8e537e491eaf0d",
+          "receipt": "/mnt/v/masseffect/me1-sw2/out/t2181-f2/backend.cpp.o.receipt.json",
+          "receipt_sha256": "c0189b29fc70d83e547497cf5a1b722ca0556eded2cf9d0c5e3a48721fa07728",
+          "source_commit": "506238816c9fae32768354fa0b1a5591f562cff0",
+          "scanner_sha256": "419089a39b55ec13b213c9bfa9d14efe3685dcadaccccdc1090231cd7ccb652a"
+        },
+        {
+          "member": "src__video_core__buffer_cache__buffer_cache.cpp.o",
+          "sha256": "330bea0cb38c97bf72e7acaa17678e56e256a311d8166011c3311089c841857b",
+          "receipt": "/mnt/v/masseffect/me1-sw2/out/t2181-f2/src__video_core__buffer_cache__buffer_cache.cpp.o.receipt.json",
+          "receipt_sha256": "73bed6003d02e3a9fd0783161b5ca13389e46f45dec9a8943952879d876e86c2",
+          "source_commit": "506238816c9fae32768354fa0b1a5591f562cff0",
+          "scanner_sha256": "419089a39b55ec13b213c9bfa9d14efe3685dcadaccccdc1090231cd7ccb652a"
+        },
+        {
+          "member": "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+          "sha256": "d011141ee546e145ca7ceae0af6d201665357634f5c5a69d4b34e231f44d1779",
+          "receipt": "/mnt/v/masseffect/me1-sw2/out/t2181-f2/src__video_core__renderer_vulkan__vk_rasterizer.cpp.o.receipt.json",
+          "receipt_sha256": "9cc2d80242847a816616a54fcb974c6df83a3af905a7c2dba109dc78c5026afb",
+          "source_commit": "506238816c9fae32768354fa0b1a5591f562cff0",
+          "scanner_sha256": "419089a39b55ec13b213c9bfa9d14efe3685dcadaccccdc1090231cd7ccb652a"
+        },
+        {
+          "member": "src__video_core__renderer_vulkan__vk_shader_hle.cpp.o",
+          "sha256": "7963bf966b15c680f65dae2d80d05ced8f12874e8790d69ddc83382f713e3ae4",
+          "receipt": "/mnt/v/masseffect/me1-sw2/out/t2181-f2/src__video_core__renderer_vulkan__vk_shader_hle.cpp.o.receipt.json",
+          "receipt_sha256": "9c6fe75aa568c7f2fb08fb37239c660893546916f9157c9ffe34c4146b76e201",
+          "source_commit": "506238816c9fae32768354fa0b1a5591f562cff0",
+          "scanner_sha256": "419089a39b55ec13b213c9bfa9d14efe3685dcadaccccdc1090231cd7ccb652a"
+        },
+        {
+          "member": "src__video_core__texture_cache__texture_cache.cpp.o",
+          "sha256": "6b3c45c42473eb0781a9c0dd147c8189b40c7546daffda0ca0fb5dc8b37dbc79",
+          "receipt": "/mnt/v/masseffect/me1-sw2/out/t2181-f2/src__video_core__texture_cache__texture_cache.cpp.o.receipt.json",
+          "receipt_sha256": "4c450a822dd43e382c489fc20b21080aaa805cb77b106a373fbfe2b6c6aab641",
+          "source_commit": "506238816c9fae32768354fa0b1a5591f562cff0",
+          "scanner_sha256": "419089a39b55ec13b213c9bfa9d14efe3685dcadaccccdc1090231cd7ccb652a"
+        }
+      ],
+      "link_index_sha256": "2fa1765eec5b527c03a948a5659156fbb78f408b61dd5d2a40174ede5e377402"
+    }
+  },
+  "reused_bank": {
+    "path": "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/metadata/t2093/bank.json",
+    "sha256": "5f09b0792941cb7bd5f9c6a39b35166da7047ce1149e19298ba766bc46f0b103",
+    "log_hashes": {
+      "/mnt/v/masseffect/me1-sw2/out/t2093-f2-dirty-ranges/bank-final/baseline-0.log": "f4315bf582542ee68088225049b1bcb1081c4639d97dd6ba103c6cee95a66849",
+      "/mnt/v/masseffect/me1-sw2/out/t2093-f2-dirty-ranges/bank-final/baseline-1.log": "be7ba3974ebbeb8b91e05372226f484c4414f22ac738091c207ca70ba1f2640d",
+      "/mnt/v/masseffect/me1-sw2/out/t2093-f2-dirty-ranges/bank-final/baseline-2.log": "1285f99e4071ecc9912bfabf876d6679259219deeb204722d9599d883de18d91",
+      "/mnt/v/masseffect/me1-sw2/out/t2093-f2-dirty-ranges/bank-final/baseline-3.log": "6e10244dec9edabd9e82703b0a1fd9416b935f499cab4c75b8a52b13bdb349c0",
+      "/mnt/v/masseffect/me1-sw2/out/t2093-f2-dirty-ranges/bank-final/baseline-4.log": "66a6ae3b42799174aab9781e7ee06a1d00f34412316e3fc9f41c53b0ba412b0b",
+      "/mnt/v/masseffect/me1-sw2/out/t2093-f2-dirty-ranges/bank-final/candidate-0.log": "665852a40be4974d03e4f1bd2ec24e22c20bc0f342281888244fdc31ddd82db0",
+      "/mnt/v/masseffect/me1-sw2/out/t2093-f2-dirty-ranges/bank-final/candidate-1.log": "4f0a9ae647d35aa6c82c388af83187fd3207530d0b8d9ae2e81c62039d90ca39",
+      "/mnt/v/masseffect/me1-sw2/out/t2093-f2-dirty-ranges/bank-final/candidate-2.log": "e9757c2631e6a7f68d9fc407933a861223054f78db7ebb41f3e3255a467f97b8",
+      "/mnt/v/masseffect/me1-sw2/out/t2093-f2-dirty-ranges/bank-final/candidate-3.log": "bbcdc7a4ba356255159d0b05481914aba579ee96bb560ea3f2e4756e213e7a38",
+      "/mnt/v/masseffect/me1-sw2/out/t2093-f2-dirty-ranges/bank-final/candidate-4.log": "a7e3e70d4327479f6f0101e1f2ab18f22e73740aa7aea7f192869b49c704d7d8",
+      "/mnt/v/masseffect/me1-sw2/out/t2093-f2-dirty-ranges/bank-final/sanitized-0.log": "8a2d6e169a22c6bdfb000013a69683444cc96573c5c539d678f17ccb3f27f406"
+    },
+    "scope": "Real effective header, real RangeSet/xxhash/profile; fixture memory and invalidation callbacks. Existing full Vulkan-device branch preserved, not executed.",
+    "limits": [
+      "Synthetic CPU workload; no GPU/visual equivalence or physical performance claim.",
+      "Five benchmark runs per variant; ASan/UBSan candidate once. No TSAN run."
+    ],
+    "rerun": false
+  },
+  "physical": {
+    "status": "PENDING_COMPARABLE_RUNS",
+    "scan_ns": null,
+    "attribution": "F1 lacks T2093 and F2 includes it, but F2 changes other renderer components: aggregate F1/F2 scan_ns alone cannot isolate 2.4 causality."
+  },
+  "E2_F2a": "Use the F1 old scanner hash; only 2.1/2.2 deltas. Do not copy the current integration scanner into rebuilt F2a consumers.",
+  "limits": [
+    "No production changes, builds, new NRO, FTP or timing estimates.",
+    "F1 evidence uses recorded T1958 compile results, dependency list, frozen header/blob and exact linked archive member identity; not new generated per-object provenance.",
+    "Map and link-index attest selected archive members; no global corpus provenance PASS."
+  ],
+  "disk": {
+    "utc": "2026-12-02T20:03:41.575940+00:00",
+    "C_free_bytes": 224608854016,
+    "V_free_bytes": 282277183488,
+    "vhdx_bytes": 231230930944,
+    "wsl_df": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sdc       1007G  209G  748G  22% /\n"
+  }
+}
