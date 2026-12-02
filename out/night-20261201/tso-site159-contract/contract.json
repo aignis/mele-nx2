@@ -1,0 +1,244 @@
+{
+  "task": "T1899",
+  "utc": "2026-12-02T07:04:00.503208+00:00",
+  "status": "PASS_SITE159_R1_R5_MODEL_BOUNDED",
+  "global_pass": false,
+  "activation_allowed": false,
+  "identity": {
+    "source": "/home/icasula/e2-t1214-profiler/out/t1214/corpus/code_125.s",
+    "source_sha256": "360cc6550eeda511f6a970db7490dee37459c231f8c483d232a7b46000d412b3",
+    "object": "/home/icasula/e2-t1214-profiler/out/t1214/corpus/code_125.o",
+    "object_sha256": "23c3e095125f50c7a95b43736bd5263292c8c8b3f5428e821bf78be246d1afd7",
+    "object_text_base": "0x21f6f8c",
+    "function_start": "0x21fceb4",
+    "function_end": "0x21ffcf4",
+    "function_bytes": 11840,
+    "nonrelocated_bytes_match": true,
+    "source_labels_and_layout_match_object": true,
+    "historical_source_to_object_receipt": false,
+    "limit": "Frozen source structure/labels/operation words at selected site match object; no claim that current source generated inherited object.",
+    "relocation_records_inventoried": 120,
+    "direct_relocation_targets_resolved": 0,
+    "intermediate_targets_unresolved": 0,
+    "veneer_targets_resolved": 3
+  },
+  "site": {
+    "label": "L_tso_ok_159",
+    "guest_pc": "0x5fc611",
+    "destination": "w15",
+    "width_bytes": 4,
+    "address": "x28+x16; x16=x24 (guest RDI)",
+    "old_test_offset": "0x6054",
+    "candidate_slow_offset": "0x8d5c",
+    "candidate_join_offset": "0x6060",
+    "old_ok_offset": "0x6064",
+    "candidate_ok_offset": "0x6058",
+    "size_delta": 0,
+    "fast": [
+      "add x7, x28, x16",
+      "ldapr w15, [x7]"
+    ],
+    "slow": [
+      "ldr w15, [x28, x16]",
+      "dmb ishld",
+      "b L_tso_done_159"
+    ],
+    "predicate": "x7=(x16+3)^x16; bit4=0 fast, bit4=1 slow",
+    "state": "Preserve NZCV; w15 write zero-extends x15; x7 remains predicate on slow, host address on fast; no added calls or memory primitives."
+  },
+  "base": "Original frozen133 code_125.o, NOT the T1885 candidate; pilot157 and all other sites unchanged.",
+  "obligations": [
+    {
+      "id": "R1",
+      "result": "MAPPED_NOT_EMITTED",
+      "labels": 184,
+      "operations": 2944,
+      "relocations": 120,
+      "direct_edges": 169,
+      "rule": "Labels follow original operations; invert only test159, move slow triple after final RET; reencode every affected static branch and relocation. Total size delta zero."
+    },
+    {
+      "id": "R2",
+      "result": "REUSED_EFFECTIVE_COLD_START_ENTRY_CONTRACT",
+      "evidence": {
+        "rows_total": 75320,
+        "dispatch_rows": [
+          {
+            "index": 25273,
+            "row_va": "0xb32af20",
+            "guest_pc": "0x5fc5d0",
+            "host_pc": "0x21fceb4"
+          }
+        ],
+        "nonexec_aligned_pointers": [
+          {
+            "section": ".data.rel.ro",
+            "va": "0xb32af28",
+            "target": "0x21fceb4"
+          }
+        ],
+        "external_direct_branches": [
+          {
+            "pc": "0x21dec40",
+            "target": "0x21fceb4",
+            "kind": "BL"
+          },
+          {
+            "pc": "0x21e0a38",
+            "target": "0x21fceb4",
+            "kind": "BL"
+          },
+          {
+            "pc": "0x21eb0a0",
+            "target": "0x21fceb4",
+            "kind": "BL"
+          },
+          {
+            "pc": "0x21eb314",
+            "target": "0x21fceb4",
+            "kind": "BL"
+          }
+        ],
+        "limits": "Allocated non-exec PROGBITS aligned 64-bit absolute pointer scan; executable B/BL only, not encoded/computed arbitrary pointers."
+      },
+      "loader": {
+        "relr_locations": 116326,
+        "function_pointer_locations": [
+          {
+            "location": "0xb32af28",
+            "target": "0x21fceb4",
+            "relr_relocated": true
+          }
+        ],
+        "contract": "Cold-start loader applies image base to table host pointer via RELR; static entry address is linked-image-relative. No migration of old cached PCs."
+      },
+      "rule": "Global entry unchanged; four external BLs and sole table pointer retain entry. Regenerate link relocations; new-image caches only."
+    },
+    {
+      "id": "R3",
+      "result": "MAPPED_NOT_EMITTED",
+      "native_call_producers": 119,
+      "descriptors": 4,
+      "rule": "All BL/LR/resume and four inline 16-byte descriptors move together. No call/yield in selected diamond. Same-image stacks/ThreadCtx only; CFI absent in frozen object/function."
+    },
+    {
+      "id": "R4",
+      "result": "REUSED_TERMINAL_HANDLER_WITH_NEW_ATTRIBUTION_MAP",
+      "moved_loads": [
+        {
+          "old_offset": 24664,
+          "candidate_offset": 36188,
+          "old_pc": "0x21fcfe4",
+          "candidate_pc": "0x21ffce8",
+          "operation": "ldr w15, [x28, x16]"
+        },
+        {
+          "old_offset": 24680,
+          "candidate_offset": 24668,
+          "old_pc": "0x21fcff4",
+          "candidate_pc": "0x21fcfe8",
+          "operation": "ldapr w15, [x7]"
+        }
+      ],
+      "rule": "Raw host PC/LR necessarily change with layout. Keep build-specific candidate-PC -> original-operation map for diagnostic attribution; do not mask, rewrite or require raw diagnostic PC equality.",
+      "handler": "svcReturnFromException at0xac9587c exists in libnx entry: before it,0xac957f0..0xac95800 replace accepted exception-context PC with0xac95884 (__libnx_exception_returnentry), while copying original fault PC into dump. This returns into terminal handler on its exception stack, not to faulting LDR/LDAPR. Debug/rejected-entry path has separate error status and is not certified as guest fault recovery.",
+      "limit": "Accepted effective custom handler terminal; debug/rejected handler path not certified as guest recovery. Raw PC/LR differ; no address masking."
+    },
+    {
+      "id": "R5",
+      "result": "REUSED_PLATFORM_CONTRACT_ONLY",
+      "rule": "Ordinary OS preemption resumes current-image host context under existing platform contract, independently of terminal custom exception path. No platform kernel implementation audit.",
+      "image_lifetime": {
+        "new_image": "Supported scope: cold start of newly linked image; loader relocations/table pointers regenerated, BSS cache/context state initialized for that image.",
+        "hot_patch": "Not requested or certified; old host stacks, suspended contexts, cache payloads and debugger PCs would need translation/invalidation/quiescence. No effective consumer restoring another-image host PCs established by bounded audit; this compatibility is not a gate for cold start.",
+        "savedata": "No claim that guest save data contains host PCs; no such consumer identified in inspected paths."
+      }
+    }
+  ],
+  "inputs": {
+    "out/133-savedata-names-prepared/133-savedata-names-ME1-nx2.elf": "3105188b5f63864de1a4ab35ffe84c190edc41bee8173031e21a6492e17404a6",
+    "out/133-savedata-names-prepared/133-savedata-names-ME1.map": "251f6052a6c3f3c8fa06a80de5840e9fc206b0e2ddc2be06ee0f6f57c5c8640b",
+    "out/night-20261201/tso-diamond-contract.json": "5365c13cec3f572633cab249c2ef428de6b38b3a62af1fc38883faba1d3dfa3d",
+    "out/night-20261201/tso-fallthrough-model.json": "8e64e6a5b6167ab6d8b2abee6eab7c3f1022f1951f0827651f98326bba1cbe94",
+    "out/night-20261201/tso-fallthrough-bank/verification.json": "977dbfa6e4cfc1f62f038622043f63628acdab9329156781053dad04013df647",
+    "out/night-20261201/tso-fallthrough-real-site/analyze.py": "6ddcd8a746b55221eab12790cddaf36a8458cc4b30b2026a0d2e29d7a8210f10",
+    "out/night-20261201/tso-fallthrough-real-site/inventory.json": "dcdb85fd3280743cd3866829373dc0110183cfa2f9fa164141570a92af7e92eb",
+    "out/night-20261201/tso-fallthrough-real-site/function-original.txt": "97af86284998a13d5125999349a9a7b17b323fa0aadc10f92c7a35a6aab2a4e1",
+    "out/night-20261201/tso-fallthrough-real-site/finalize.py": "901b3cb31d387806f4a3282928460dfeeb980099424cbb70ead42720d8e5b4df",
+    "out/night-20261201/tso-fallthrough-real-site/linked-intermediate-targets.json": "f0a6a9be0a3b7d919731780fb39fcadce1469a0f0567147cd4ce2bbe46edb975",
+    "out/night-20261201/tso-fallthrough-real-site/selected-site-words.json": "c46fc79396b4932dc57b55bbe40e121e3a128683be6e23c5c42f1dab42fc2f83",
+    "out/night-20261201/tso-fallthrough-real-site.json": "29008d732d8ab0948c2ccc344e033dbe0a6ad638e28ee4a78a0e7b8801fd1670",
+    "out/night-20261201/arm64-dead-nzcv-bank/async-contract.json": "eeaafeb8f1a7b5b44cbeac9ec181b8a36d7ed885a10d4b28fa7982a1bd72838d",
+    "out/night-20261201/tso-fallthrough-entry-fault-contract/lift_dispatch.c": "60a65e590e8a5d734c4e5d5a14be49e66a12f4129b835d761ddd8275a61b0d8f",
+    "out/night-20261201/tso-fallthrough-entry-fault-contract/dispatch_guest.S": "e5ac2c914e1cc691306e1a8a1e657432ea51c0d05a0888ad884ae6fe936b0e07",
+    "out/night-20261201/tso-fallthrough-entry-fault-contract/lift_dispatch_support.S": "2f8600d66973a89cf9fc162728d33f327b879b3f762887a320f26eae3c0c1959",
+    "out/night-20261201/tso-fallthrough-entry-fault-contract/gen_dispatch_table.py": "f0a539154452b118ac67132ede659daa0bed399d112dfeb638f55280b28bcc9b",
+    "out/night-20261201/tso-fallthrough-entry-fault-contract/__libnx_exception_handler.dis": "df635fc247d4df95551ccbf720fc41dfb5ae37366c83c35c249099cd5ee8ad75",
+    "out/night-20261201/tso-fallthrough-entry-fault-contract/__libnx_exception_entry.dis": "195d5deb4e74034fda1cebe0122e2d3c0a57225ea48b9cc1a823607314cf5c7d",
+    "out/night-20261201/tso-fallthrough-entry-fault-contract/__libnx_exception_returnentry.dis": "e1902a654f4b9223231aef56a42465dbe98768cbcab5433d5474756407eddddc",
+    "out/night-20261201/tso-fallthrough-entry-fault-contract/recomp_lookup_guest.dis": "c04b19ad129cc8e7afb099c5d93afd609d2639b16cec7b08f4ba17f8a43737e4",
+    "out/night-20261201/tso-fallthrough-entry-fault-contract/ctx_switch.dis": "02fc79be51699d302c530d0b5628d8f26f0e910212ab18f14b6b6300bf189068",
+    "out/night-20261201/tso-fallthrough-entry-fault-contract/_recomp_indirect_call.dis": "501464723ab262523f5c661c19720215706aa643eee5ad992e4e3076f2aa4b00",
+    "out/night-20261201/tso-fallthrough-entry-fault-contract/_recomp_indirect_jump.dis": "addaa192090d8bce933a54b12a72193a1c698cec1e086746f174026448821977",
+    "out/night-20261201/tso-fallthrough-entry-fault-contract/lift_terminal_fault.dis": "4a33523316419fb621dca83e0645ba1a1b5efd136cbf78a6fd8f0982d7573ccc",
+    "out/night-20261201/tso-fallthrough-entry-fault-contract/analyze.py": "72e8d302c79d4c477e1cbb496bc2c8990ab702e2b8dbd73637b072d64f438492",
+    "out/night-20261201/tso-fallthrough-entry-fault-contract/elf-entry-scan.json": "1575c62678a480d5d6110bf74ac7959fdd923b319ac591f8f15ca63c867ab92a",
+    "out/night-20261201/tso-fallthrough-entry-fault-contract/corpus-relocation-scan.json": "c01b9036a152db87dadcf5ff6c90488cb16687f2805681ec13d0bd9dbf942759",
+    "out/night-20261201/tso-fallthrough-entry-fault-contract/remap-obligations.json": "738c1f842f892fd3e681cf7cbb32a4b6fcbc1827ca981309c45b208b5778555a",
+    "out/night-20261201/tso-fallthrough-entry-fault-contract/pf_bridge.dis": "e2525c69cce26b7eb93c978f08b1aa465459d2364b05bba5d50e84ac77ba28a8",
+    "out/night-20261201/tso-fallthrough-entry-fault-contract/_recomp_guest_context_v2.dis": "3ebdc89b29d88387dd77ccef0973792285950f5264cc44de31cd90cf050f0a69",
+    "out/night-20261201/tso-fallthrough-entry-fault-contract/call_guest_thread.dis": "a233a7a43d25c3cbd596d47b7f51ca5fac0d6fcb082db1f0d891400decd5d4b6",
+    "out/night-20261201/tso-fallthrough-entry-fault-contract/thread-context-producers.txt": "f9a818dd1f2ca9d0371afd1efb8c7d71c8e692da1cdcfa5dc79bf52438e91a80",
+    "out/night-20261201/tso-fallthrough-entry-fault-contract/finalize_model.py": "6efba53ff7c31c4676046eca8b2d1f168e6f2df8dc906480f108946a9bf7e41f",
+    "out/night-20261201/tso-fallthrough-entry-fault-contract/loader-relocation-contract.json": "c4a7c88f040b3aecfa61cef234701e0cc4c8afa750bb3975041caf62f623361f",
+    "out/night-20261201/tso-fallthrough-entry-fault-contract/publish.py": "3d12aaeba92dc72ea68d1baf540ba9e71f461636ef25ea7b2e2298631870ffef",
+    "out/night-20261201/arm64-dead-nzcv-bank/async-evidence/threads.S": "e59115d451713dd50c67d8013820ec0b77b11b0e4c4a2b83f6700ac5dee7e8da",
+    "out/night-20261201/arm64-dead-nzcv-bank/async-evidence/lift_threads.c": "a1563c394545a3e59ca41f9f6797c4bf2993b7e290d30a9c6092085419e4e340",
+    "out/night-20261201/arm64-dead-nzcv-bank/async-evidence/guest_context.S": "2ebf68008d49ff67c4f748b61a13e370cee87cbdb73d81e3fd98b22c934a345c",
+    "out/night-20261201/arm64-dead-nzcv-bank/async-evidence/guest_context.h": "e169e474f36e5912a0b8cc39d838542344ade2e80fb5e92374ee5a6443894270",
+    "out/night-20261201/arm64-dead-nzcv-bank/async-evidence/crash_report.c": "d63ca3db79609843d2c6f0da0dbebaa6fb785fb8ee0b4a307a4c13b28cfb4b71",
+    "out/night-20261201/arm64-dead-nzcv-bank/async-evidence/lift_terminal_record.c": "2f8aaac946a115e8ade83fce63568fe00c7aa12da4e365117734349e8de89190",
+    "out/night-20261201/tso-fallthrough-real-object/generate.py": "6f6e7fef3845e47c2a9462bb0ea1ff56001ab2f232e5a632f4b4460e4da2b82a",
+    "out/night-20261201/tso-fallthrough-real-object/single-site.patch": "c9f7582c06b87a216f7423e985ade7288531d44b4c4f501dc319f0651dde4a62",
+    "out/night-20261201/tso-fallthrough-real-object/emitted-remap.json": "09eaf345134163766f92e6004170113bb7d6bf38c64b0ec0d8909bb546866f93",
+    "out/night-20261201/tso-fallthrough-real-object/decoded-edges.json": "20b6ceeee0769958a18d2dd69c38d54e162a4e7a7d4144c935f3528a67c93631",
+    "out/night-20261201/tso-fallthrough-real-object/independent_audit.py": "cb1672fe1716a07976d14a13a3b89bbc3ac4d4dc24dfe790f49dbd577643d6cf",
+    "out/night-20261201/tso-fallthrough-real-object/independent-audit.json": "72e8943a615a01ffc67720df27c7c30dd987e66cee941ce820b25fdb035f450b",
+    "out/night-20261201/tso-fallthrough-entry-fault-contract.json": "3c0b45c74bfa3a9eb2ea02c918c99574f170985d6a509f1a821f5eeeeb0e2111",
+    "out/night-20261201/tso-fallthrough-real-object/verification.json": "239cae12aeaeed5af693c5237d41970646394c9db943a53543ee0d542e651304"
+  },
+  "differences": {
+    "pilot": "load32 w25 at guest0x5fc5da, x16=x24+16, site157",
+    "selected": "load32 w15 at guest0x5fc611, x16=x24, site159",
+    "map": "Do not reuse inventory candidate_instruction_offset_map or T1885 emitted map; delete/append only site159 slow triple. Earlier calls/descriptors before159 stay fixed.",
+    "word_offsets_differing_from_pilot": 54,
+    "calls_before_site159_unchanged": 2,
+    "labels_before_site159_unchanged": 6,
+    "displacement_to_slow": 11528,
+    "displacement_back": -11524,
+    "cumulative": "Composition with site157 not analyzed or authorized."
+  },
+  "validation": {
+    "source_and_object_hash_verified": true,
+    "upstream_evidence_hashes": 50,
+    "word_map_bijective": true,
+    "branch_ranges_and_roundtrip": true,
+    "all_original_words_bound": true,
+    "fallthroughs_verified": 2872,
+    "PC_plus_2_rejections": 2944,
+    "inline_data_and_outside_PCs_rejected": true,
+    "mapping_sha256": "6c1fc0f720bdada2e66cd7631d2ee2923f84995f65691652118630d4c99915d4",
+    "checker_sha256": "750fe9bec5d7490ee8054126328104e4c2336c6aa18d31b2a8324d6df62dc354",
+    "execution": "Static Python model checks only; no ASM generation, assembly, linking, QEMU, NRO or FTP."
+  },
+  "remaining": [
+    "Future authorization required to emit single-site object and independently decode every edge, label, relocation, continuation and descriptor.",
+    "Future link requires candidate-base rebasing and effective entry/handler identity check; no production activation.",
+    "Historical source-to-object receipt absent. No exhaustive computed-pointer graph, kernel audit, corpus-wide approval, physical ordering or performance claim."
+  ],
+  "free_bytes": {
+    "/mnt/c": 262296555520,
+    "/mnt/v": 323225387008,
+    "/": 804675985408
+  }
+}
