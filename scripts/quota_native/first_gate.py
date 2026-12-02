@@ -25,6 +25,10 @@ static void baseline_latch(void){
  pthread_mutex_lock(&fixture_lock);
  assert(lift_preemptive_mode==1);
  lift_quota_left=2;cache_call(0x20); /* populate; may be cold */
+ lift_quota_left=4096;unsigned start=diag_calls;
+ for(unsigned i=0;i<4095;i++)cache_jump(0x20);
+ assert(lift_quota_left==1 && diag_calls==start);
+ cache_call(0x20);assert(lift_quota_left==1 && diag_calls==start+1);
  lift_quota_left=2;unsigned d=diag_calls;cache_call(0x20);
  assert(lift_quota_left==1 && diag_calls==d);
  for(unsigned i=0;i<32;i++){cache_call(0x20);cache_jump(0x20);}
