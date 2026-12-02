@@ -29,6 +29,7 @@
     "Final F1 executable and physical guest execution pending E2 composition from F0.",
     "Historical source-to-object provenance of reused objects remains unaccredited; no global PASS.",
     "Runtime callback bridge contains a separate pf_bridge call; not part of corpus.",
+    "compile_with_receipt.py absent in inspected integration/me1 and canonical tree; per-command generated-source/compiler/object receipts provided instead; not a global provenance PASS.",
     "compile_with_receipt.py absent in inspected integration/me1 and canonical tree; per-command generated-source/compiler/object receipts provided instead; not a global provenance PASS."
   ],
   "rows": [
@@ -8975,35 +8976,35 @@
       "pf_bridge_relocations": 0
     }
   ],
-  "recipe_commit": "d7b81e64967b98ff4763a2c56cc5e61b8011a446",
+  "recipe_commit": "634c50a16602c00ad259360e0577ee8b6ac94272",
   "recipe_repository": "https://github.com/aignis/mele-nx2.git",
   "scripts": {
     "bind_changed.py": {
-      "commit": "d7b81e64967b98ff4763a2c56cc5e61b8011a446",
+      "commit": "634c50a16602c00ad259360e0577ee8b6ac94272",
       "blob_sha256": "57c3ed2b97dd30d3303224e96dab7383623cd447900183bfbbb7eb935eb19096"
     },
     "build.py": {
-      "commit": "d7b81e64967b98ff4763a2c56cc5e61b8011a446",
+      "commit": "634c50a16602c00ad259360e0577ee8b6ac94272",
       "blob_sha256": "f9b6c80d9e6100aebef9d593c21f2602787cd37acc03d6eb2989a563bfef5bee"
     },
     "elf.py": {
-      "commit": "d7b81e64967b98ff4763a2c56cc5e61b8011a446",
+      "commit": "634c50a16602c00ad259360e0577ee8b6ac94272",
       "blob_sha256": "7ea35f2df223d0bfe12e8f7e39691ca17eb9bc55f9f77f613051c9313c8959b2"
     },
     "publish.py": {
-      "commit": "d7b81e64967b98ff4763a2c56cc5e61b8011a446",
-      "blob_sha256": "f02c2fd8d1a2221de738e049f571a2172e573fc994a97cfb49e30c1be717c91a"
+      "commit": "634c50a16602c00ad259360e0577ee8b6ac94272",
+      "blob_sha256": "218e3a2268742cb5eddaf1ae404e13a971ce716f472e9dac39c2531c3f9e34af"
     },
     "test_gate.py": {
-      "commit": "d7b81e64967b98ff4763a2c56cc5e61b8011a446",
+      "commit": "634c50a16602c00ad259360e0577ee8b6ac94272",
       "blob_sha256": "00013f6e611c002a310047500316b7483a50ea1759a31f35ddde63cbfd6fbd52"
     },
     "verify_elf.py": {
-      "commit": "d7b81e64967b98ff4763a2c56cc5e61b8011a446",
+      "commit": "634c50a16602c00ad259360e0577ee8b6ac94272",
       "blob_sha256": "64cbec5b9f4650b17c128e27a18f623abb6804220f630d9a95429ac0ae7bdb69"
     },
     "verify_package.py": {
-      "commit": "d7b81e64967b98ff4763a2c56cc5e61b8011a446",
+      "commit": "634c50a16602c00ad259360e0577ee8b6ac94272",
       "blob_sha256": "a9fe2ccc05ed10aa14f1a814cb78af92eebd8a007fb49dd148d6ad5c7f52c9cc"
     }
   },
@@ -9249,5 +9250,5 @@
     "Run F1 guest bank, startup and normal NRO gates; retain guest coverage 75320 entries. No physical or whole-game correctness claim here."
   ],
   "preparation_base_commit": "81575e604c40558178c1f7ef52dd61b8a2e51861",
-  "integration_note": "Prepared from integration/me1 as observed before F0 consolidation; cherry-pick task-only commits into the completed F0, never substitute its runtime/link configuration."
+  "integration_note": "Prepared before F0 consolidation; cherry-pick only task commits into F0, preserving its runtime and link configuration."
 }
