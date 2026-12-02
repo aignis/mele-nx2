@@ -1,0 +1,15 @@
+{
+  "task": "T1869",
+  "parent": "6b6ce67b0928b12124b153ed352335152635bdd3",
+  "utc": "2026-12-02T04:49:53.418902+00:00",
+  "head": "cc08692b94775af3365ab0701a71d59cc6c43072",
+  "integration_local": "dcbcc1bc2db2b521dc1c2a4ceeef293b4e28e707",
+  "integration_remote": "31710e967d5bd15e9bf03e89605c57af3f8ee952\trefs/heads/integration/me1",
+  "free_bytes": {
+    "/mnt/c": 285689229312,
+    "/mnt/v": 325938053120,
+    "/": 804913430528
+  },
+  "df_root": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sdc       1007G  207G  750G  22% /\n",
+  "scope": "Isolated index publication only, no checkout or integration changes"
+}
