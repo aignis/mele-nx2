@@ -323,6 +323,7 @@ void me1_threads_complete_current(uint64_t result) {
 #endif
  fprintf(stderr,"LIFT_NATIVE_PROGRESS slot=%d generation=%llu events=%llu event=done\n",g_current_idx,(unsigned long long)g_threads[g_current_idx].generation,(unsigned long long)native_progress_count);
  lift_mutex_lock(&thread_lock);LiftGuestThread *t=&g_threads[g_current_idx];
+ lift_rt_emit(LIFT_RT_RETIRE,g_current_idx+1,t->generation,0,result);
  t->result=result;t->native_bound=0;
  __atomic_store_n(&t->state,t->detached && !t->native_created?TH_FREE:TH_DONE,__ATOMIC_RELEASE);
  if(thread_cond_ready)lift_cond_broadcast(&thread_changed);
@@ -553,6 +554,7 @@ int me1_thread_create(uint64_t fn, uint64_t arg)
 #endif
         __atomic_store_n(&g_hle_depth[i+1],0,__ATOMIC_RELAXED);
         state_set(t,TH_RUNNABLE);
+        lift_rt_emit(LIFT_RT_ENTRY,i+1,t->generation,0,fn);
         LIFT_DIAG_PRINTF("LIFT_THREAD created slot=%d fn=0x%llx\n", i, (unsigned long long)fn);
         thread_event("created", i, (int)(fn & 0x7fffffff));
         lift_mutex_unlock(&thread_lock);
@@ -738,6 +740,9 @@ static int sema_wait_core(int id,int need,int can_block,uint64_t ns,int coop_tri
  if(g_semas[id].count>=need){g_semas[id].count-=need;thread_event("sema_wait_ok",me1_current_slot(),id);lift_mutex_unlock(&sema_lock);return SCE_SEMA_OK;}
  if(!can_block){lift_mutex_unlock(&sema_lock);return SCE_SEMA_EBUSY;}
  if(lift_preemptive_mode && ns==0){lift_mutex_unlock(&sema_lock);return SCE_SEMA_ETIMEDOUT;}
+ uint64_t trace_generation=g_semas[id].generation;
+ uint64_t trace_wait=lift_rt_wait_begin(&g_semas[id],trace_generation,ns);
+ lift_rt_emit(LIFT_RT_PREDICATE,trace_wait,trace_generation,(uintptr_t)&g_semas[id],(uint64_t)(g_semas[id].count>=need));
  SemaWaiter w={NULL,need,g_semas[id].fifo?0:priority,SEMA_PENDING};
 #ifdef LIFT_WG_ENABLED
  w.diag_slot=me1_current_slot();w.diag_deadline=until;
@@ -760,6 +765,8 @@ static int sema_wait_core(int id,int need,int can_block,uint64_t ns,int coop_tri
  /* Still pending means still linked in this slot's list: Cancel/Delete would have resolved it. */
  if(w.result==SEMA_PENDING){sema_remove_waiter(id,&w);w.result=SCE_SEMA_ETIMEDOUT;thread_event("sema_wait_timeout",me1_current_slot(),id);}
  if(elapsed_ns)*elapsed_ns=wait_now_ns()-start;
+ lift_rt_emit(LIFT_RT_PREDICATE,trace_wait,trace_generation,(uintptr_t)&g_semas[id],(uint64_t)(w.result!=SEMA_PENDING));
+ lift_rt_wait_end(trace_wait,&g_semas[id],trace_generation,w.result);
  lift_mutex_unlock(&sema_lock);return w.result;
 }
 /* sceKernelWaitSema: timeout_us NULL = infinite; remaining time written back like OrbisSem::WaitingThread::Wait. */
@@ -835,6 +842,7 @@ static void native_entry_body(void *opaque) {
 #ifdef __SWITCH__
  if(native_verify_affinity(slot,t->native_core,t->generation))abort();
 #endif
+ lift_rt_native_register(UINT64_C(0x100)+slot);
  if(me1_threads_bind_current(slot))abort();
  uint64_t fn=t->guest_fn,arg=t->guest_arg,gsp=t->guest_sp,fs=t->tls_off;
  fprintf(stderr,"LIFT_NATIVE_START slot=%d fn=0x%llx fs=0x%llx\n",slot,(unsigned long long)fn,(unsigned long long)fs);
@@ -1039,6 +1047,7 @@ void me1_wg_dump_threads(void){
 /* T466 step (c): per-thread CPU tick delta sampler (called only from SAMPLER thread,
  * zero locks on guest/GPU hot paths). */
 int lift_threads_sample_cpu(char *buf, size_t cap, int final) {
+ lift_threads_trace_snapshot();
 #ifdef __SWITCH__
  static LiftThreadTickPrev prev_main, prev_cp, prev_pend, prev_guest[THREAD_MAX];
  static uint64_t last_cp, last_pend;
@@ -1094,3 +1103,27 @@ int lift_threads_sample_cpu(char *buf, size_t cap, int final) {
  return 0;
 #endif
 }
+
+#if LIFT_RUNTIME_TRACE
+void lift_threads_trace_snapshot(void){
+ static uint64_t previous;
+ if(!lift_rt_active())return;
+ lift_rt_native_register(UINT64_MAX);
+ uint64_t now=wait_now_ns(),old=__atomic_load_n(&previous,__ATOMIC_RELAXED);
+ if(old && now-old<1000000000ull)return;
+ if(!__atomic_compare_exchange_n(&previous,&old,now,0,__ATOMIC_RELAXED,__ATOMIC_RELAXED))return;
+ lift_mutex_lock(&thread_lock);
+ for(unsigned i=0;i<THREAD_MAX;i++){
+  LiftGuestThread *t=&g_threads[i];uint64_t h=0,tid=0;
+#ifdef __SWITCH__
+  h=__atomic_load_n(&g_thread_os_handles[i],__ATOMIC_ACQUIRE);
+  if(h)svcGetThreadId(&tid,(Handle)h);
+#endif
+  lift_rt_emit(LIFT_RT_SLOT,i+1,t->generation,h,tid);
+  lift_rt_emit(LIFT_RT_ENTRY,i+1,t->generation,0,t->guest_fn);
+  lift_rt_emit(LIFT_RT_SLOT_STATE,i+1,t->generation,h,t->state);
+ }
+ lift_mutex_unlock(&thread_lock);
+ lift_rt_native_snapshot();
+}
+#endif

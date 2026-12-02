@@ -1,3 +1,4 @@
+#include "t2217_trace.h"
 #include "t2004_owned_submit.h"
 #include "blackbox116.h"
 #include "candidate115.h"
@@ -537,6 +538,8 @@ extern "C" int lift_vc_register_buffers(uint32_t start,uint32_t count,const uint
 #endif // T8B_SUBMIT_TEST: the real entry point below is shared with the host fixture.
 extern "C" int lift_vc_submit_gfx_capture(const LiftVcSpan* dcbs,uint32_t nd,const LiftVcSpan* ccbs,uint32_t nc,
                                              LiftVcCapture capture,LiftVcRelease release,void* opaque){
+ T2217::Bind trace_bind{T2217::NewBatch()};
+ T2217::Scope trace_scope{T2217::BridgeEnter,T2217::BridgeExit};
  return invoke("submit_gfx",[&]{
   auto& c=active();
 #ifndef T8B_SUBMIT_TEST
@@ -554,6 +557,8 @@ extern "C" int lift_vc_submit_gfx(const LiftVcSpan* dcbs,uint32_t nd,const LiftV
 }
 #ifndef T8B_SUBMIT_TEST
 extern "C" int lift_vc_present(uint32_t index,uint64_t flip_arg){
+ T2217::Bind trace_bind{T2217::NewFrame()};
+ T2217::Scope trace_scope{T2217::FrameEnter,T2217::FrameExit,0,flip_arg};
  return invoke("present",[&]{auto& c=active();apply_invalidations(c);require(index<c.buffers.size() && c.buffers[index].has_value(),"unregistered present index");c.wait_pending();c.gpu->WaitGpuIdle();
   output_buffer(c,index,"present",true);
   VideoCore::DirtyScanner::Counters dc{};
@@ -734,3 +739,17 @@ extern "C" void t497_cp_counters(uint64_t* dst, size_t count) {
   &T8::Profile::cp_upload_ns, &T8::Profile::cp_detile_ns, &T8::Profile::cp_stencil_ns, &T8::Profile::cp_submit_ns};
  for (size_t i=0; i<6; ++i) dst[i]=counters[i]->load(std::memory_order_relaxed);
 }
+
+// Versioned pull ABI: no reset while producers are live, no allocation or IO.
+extern "C" uint64_t t2217_trace_status(uint64_t* out,uint64_t count){
+ if(!out || count<11)return 0;
+ out[0]=2;out[1]=T2217_TRACE;out[2]=sizeof(T2217::Event);out[3]=T2217::Capacity;
+ out[4]=T2217::Attempts();out[5]=T2217::Lost();out[6]=T2217::Armed();out[7]=T2217::Consumed();out[8]=T2217::Reserved();out[9]=T2217::Inflight();out[10]=T2217::Sealed();return 11;
+}
+extern "C" int t2217_trace_read(uint64_t index,T2217::Event* out){
+ return out && T2217::Read(index,*out);
+}
+
+extern "C" int t2217_trace_arm(){return T2217::Arm();}
+
+extern "C" void t2217_trace_stop(){T2217::Stop();}
