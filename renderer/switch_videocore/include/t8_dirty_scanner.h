@@ -1,0 +1,419 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+#pragma once
+#include "t400_metrics.h"
+#include <unordered_set>
+
+#include <atomic>
+#include <array>
+#include <cstdint>
+#include <cstdio>
+#include <limits>
+#include <memory>
+#include <mutex>
+#include <thread>
+#include <vector>
+#ifdef T8_DIRTY_SCANNER_TEST
+#include <functional>
+#endif
+
+#include <xxhash.h>
+#include "t8_frame_profile.h"
+#include "common/assert.h"
+#include "common/types.h"
+#include "core/memory.h"
+#ifdef __SWITCH__
+#include "t8_guest_memory.h"
+#endif
+
+namespace Vulkan {
+class Rasterizer;
+}
+
+namespace VideoCore {
+#ifdef T8_DIRTY_SCANNER_TEST
+inline u64 t8_test_fresh_image_addr = 0;
+inline unsigned t8_test_fresh_image_checks = 0;
+#endif
+
+inline thread_local std::unordered_set<u64> t400_scanned_images;
+
+class DirtyScanner {
+public:
+    static constexpr u64 PageBits = 12;
+    static constexpr u64 PageSize = u64{1} << PageBits;
+    static constexpr u64 PageMask = PageSize - 1;
+    static constexpr u64 L2Bits = 12; // 4096 pages = 16 MiB per L2 chunk
+    static constexpr u64 L2Size = u64{1} << L2Bits;
+    static constexpr u64 L2Mask = L2Size - 1;
+    static constexpr u64 L1Bits = 16; // 16 + 12 + 12 = 40-bit VA space
+    static constexpr u64 L1Size = u64{1} << L1Bits;
+
+    enum class PageState : u8 {
+        NEVER = 0,
+        KNOWN = 1,
+    };
+
+    struct ShadowEntry {
+        u64 hash{};
+        u64 gen{};
+        PageState state{PageState::NEVER};
+    };
+
+    struct Counters {
+        u64 bytes_hashed{};
+        u64 invalidations{};
+        u64 gen_skips{};
+        u64 t8_scan_unmapped{};
+        u64 t8_never_gpu_modified{};
+        u64 t8_upload_unscanned{};
+    };
+
+    using InvalidateFn = bool (*)(Vulkan::Rasterizer*, VAddr, u64);
+    using IsGpuModifiedFn = bool (*)(Vulkan::Rasterizer*, VAddr, u64);
+    using IsGpuThreadFn = bool (*)(const void*);
+
+    DirtyScanner() : l1(L1Size) {}
+
+    void Bind(Vulkan::Rasterizer* rasterizer_, InvalidateFn invalidate_fn_,
+              IsGpuModifiedFn is_gpu_modified_fn_, const void* gpu_ctx_,
+              IsGpuThreadFn is_gpu_thread_fn_) noexcept {
+        rasterizer = rasterizer_;
+        invalidate_fn = invalidate_fn_;
+        is_gpu_modified_fn = is_gpu_modified_fn_;
+        gpu_ctx = gpu_ctx_;
+        is_gpu_thread_fn = is_gpu_thread_fn_;
+    }
+
+    void NotifyExternalChange() noexcept {
+        g_ext_epoch.fetch_add(1, std::memory_order_release);
+    }
+
+    std::atomic<u64> unmap_bumps{0}, pages_never{0}, pages_known_rehash{0};
+
+    void OnUnmap(VAddr addr, u64 size) {
+        if (!size) {
+            NotifyExternalChange();
+            return;
+        }
+        unmap_bumps.fetch_add(1, std::memory_order_relaxed);
+        if (IsOnGpuThread()) {
+            ApplyUnmapReset(addr, size);
+            return;
+        }
+        {
+            std::scoped_lock lk{pending_unmaps_mutex};
+            if (pending_unmaps.size() >= 1024) {
+                NotifyExternalChange();
+                return;
+            }
+            if (pending_unmaps.size() >= 1024) {
+                NotifyExternalChange();
+                return;
+            }
+            pending_unmaps.push_back(UnmapRange{addr, size});
+            has_pending_unmaps.store(true, std::memory_order_release);
+        }
+    }
+
+    void AdvanceGen() {
+        AssertGpuThread("AdvanceGen");
+        ++g_gen;
+    }
+
+    u64 CurrentGen() const {
+        AssertGpuThread("CurrentGen");
+        return g_gen;
+    }
+
+    // Present defines the scan round; explicit range invalidations remain immediate.
+    void AdvanceFrame() {
+        AssertGpuThread("AdvanceFrame");
+        ++g_gen;
+        t400_scanned_images.clear();
+    }
+
+    void ScanImage(u64 uid, VAddr addr, u64 size) {
+        AssertGpuThread("ScanImage");
+        const u64 ext = g_ext_epoch.load(std::memory_order_acquire);
+        if (ext != last_ext) { last_ext = ext; ++g_gen; t400_scanned_images.clear(); }
+        DrainPendingUnmaps();
+        DrainPendingUnmaps();
+        if (!t400_scanned_images.insert(uid).second) return;
+        Scan(addr, size);
+    }
+
+    void Scan(VAddr addr, u64 size) {
+        if (!size || !rasterizer || !invalidate_fn) {
+            return;
+        }
+        T8::Profile::Scope timer{T8::Profile::scan};
+        AssertGpuThread("Scan");
+
+        const u64 ext = g_ext_epoch.load(std::memory_order_acquire);
+        if (ext != last_ext) {
+            last_ext = ext;
+            ++g_gen;
+        }
+
+        DrainPendingUnmaps();
+
+        const u64 start_page = addr & ~PageMask;
+        const u64 end_addr = (size > std::numeric_limits<u64>::max() - addr)
+                                 ? std::numeric_limits<u64>::max()
+                                 : (addr + size);
+        if (end_addr <= start_page) {
+            return;
+        }
+        const u64 last_page = (end_addr - 1) & ~PageMask;
+
+        for (u64 p = start_page;; p += PageSize) {
+            if (!IsPageReadable(p)) {
+                ++flip_counters.t8_scan_unmapped;
+                ++total_counters.t8_scan_unmapped;
+                if (p == last_page) {
+                    break;
+                }
+                continue;
+            }
+
+            ShadowEntry& entry = GetOrCreateEntry(p);
+            if (entry.state == PageState::KNOWN && entry.gen == g_gen) {
+                ++flip_counters.gen_skips;
+                ++total_counters.gen_skips;
+                if (p == last_page) {
+                    break;
+                }
+                continue;
+            }
+
+            const u64 h = XXH3_64bits(PageHostPtr(p), PageSize);
+            flip_counters.bytes_hashed += PageSize;
+            total_counters.bytes_hashed += PageSize;
+
+            if (entry.state == PageState::NEVER) {
+                pages_never.fetch_add(1, std::memory_order_relaxed);
+                ++T400::scan_initial;
+                if (is_gpu_modified_fn && is_gpu_modified_fn(rasterizer, p, PageSize)) {
+                    ++flip_counters.t8_never_gpu_modified;
+                    ++total_counters.t8_never_gpu_modified;
+                }
+                const bool ok = invalidate_fn(rasterizer, p, PageSize);
+                if (ok) {
+                    entry.hash = h;
+                    entry.gen = g_gen;
+                    entry.state = PageState::KNOWN;
+                    ++flip_counters.invalidations;
+                    ++total_counters.invalidations;
+                } else {
+                    ++flip_counters.t8_scan_unmapped;
+                    ++total_counters.t8_scan_unmapped;
+                }
+            } else {
+                pages_known_rehash.fetch_add(1, std::memory_order_relaxed);
+                if (h == entry.hash) {
+                    entry.gen = g_gen;
+                } else {
+                    ++T400::scan_changed;
+                    const bool ok = invalidate_fn(rasterizer, p, PageSize);
+                    if (ok) {
+                        entry.hash = h;
+                        entry.gen = g_gen;
+                        entry.state = PageState::KNOWN;
+                        ++flip_counters.invalidations;
+                        ++total_counters.invalidations;
+                    } else {
+                        ++flip_counters.t8_scan_unmapped;
+                        ++total_counters.t8_scan_unmapped;
+                    }
+                }
+            }
+
+            if (p == last_page) {
+                break;
+            }
+        }
+    }
+
+    void OnUploadStaged(VAddr device_addr, const u8* staging_ptr, u64 size) {
+        if (!size || !staging_ptr) {
+            return;
+        }
+        T8::Profile::Scope timer{T8::Profile::upload};
+        AssertGpuThread("OnUploadStaged");
+        for (u64 off = 0; off + PageSize <= size; off += PageSize) {
+            const VAddr p = device_addr + off;
+            ShadowEntry* entry = FindEntry(p);
+            if (!entry || entry->state != PageState::KNOWN) {
+                ++flip_counters.t8_upload_unscanned;
+                ++total_counters.t8_upload_unscanned;
+                continue;
+            }
+            // R3b: update ONLY hash from staged bytes; never touch gen (only Scan writes gen).
+            entry->hash = XXH3_64bits(staging_ptr + off, PageSize);
+            flip_counters.bytes_hashed += PageSize;
+            total_counters.bytes_hashed += PageSize;
+        }
+    }
+
+    Counters TakeFlipCounters() {
+        AssertGpuThread("TakeFlipCounters");
+        const Counters out = flip_counters;
+        flip_counters = {};
+        return out;
+    }
+
+    Counters GetTotalCounters() const {
+        AssertGpuThread("GetTotalCounters");
+        return total_counters;
+    }
+
+    Counters GetFlipCounters() const {
+        AssertGpuThread("GetFlipCounters");
+        return flip_counters;
+    }
+
+    const ShadowEntry* InspectEntryForTest(VAddr page_addr) const {
+        AssertGpuThread("InspectEntryForTest");
+        return FindEntry(page_addr & ~PageMask);
+    }
+
+#ifdef T8_DIRTY_SCANNER_TEST
+    std::function<void(VAddr, u64)> after_copy_sparse_hook;
+#endif
+
+private:
+    using L2Table = std::array<ShadowEntry, L2Size>;
+    struct UnmapRange {
+        VAddr addr;
+        u64 size;
+    };
+
+    bool IsOnGpuThread() const noexcept {
+        return gpu_ctx && is_gpu_thread_fn && is_gpu_thread_fn(gpu_ctx);
+    }
+
+    void AssertGpuThread(const char* op) const {
+        ASSERT_MSG(IsOnGpuThread(), "DirtyScanner::{} called outside GpuCommandProcessor thread",
+                   op);
+    }
+
+    static bool IsPageReadable(VAddr page_addr) {
+#ifdef __SWITCH__
+        return page_addr >= Core::MemoryManager::ManagedMinimum &&
+               T8::Mapped(page_addr, PageSize);
+#else
+        auto* mem = Core::Memory::Instance();
+        return mem && mem->IsValidMapping(page_addr, PageSize);
+#endif
+    }
+
+    static const u8* PageHostPtr(VAddr page_addr) {
+#ifdef __SWITCH__
+        return T8::GuestToHost(page_addr, PageSize);
+#else
+        return reinterpret_cast<const u8*>(page_addr);
+#endif
+    }
+
+    ShadowEntry& GetOrCreateEntry(VAddr page_addr) {
+        const u64 page_idx = page_addr >> PageBits;
+        const u64 l1_idx = (page_idx >> L2Bits) & (L1Size - 1);
+        const u64 l2_idx = page_idx & L2Mask;
+        auto& table = l1[l1_idx];
+        if (!table) {
+            table = std::make_unique<L2Table>();
+        }
+        return (*table)[l2_idx];
+    }
+
+    ShadowEntry* FindEntry(VAddr page_addr) {
+        const u64 page_idx = page_addr >> PageBits;
+        const u64 l1_idx = (page_idx >> L2Bits) & (L1Size - 1);
+        const u64 l2_idx = page_idx & L2Mask;
+        auto& table = l1[l1_idx];
+        if (!table) {
+            return nullptr;
+        }
+        return &(*table)[l2_idx];
+    }
+
+    const ShadowEntry* FindEntry(VAddr page_addr) const {
+        const u64 page_idx = page_addr >> PageBits;
+        const u64 l1_idx = (page_idx >> L2Bits) & (L1Size - 1);
+        const u64 l2_idx = page_idx & L2Mask;
+        const auto& table = l1[l1_idx];
+        if (!table) {
+            return nullptr;
+        }
+        return &(*table)[l2_idx];
+    }
+
+    void DrainPendingUnmaps() {
+        if (!has_pending_unmaps.load(std::memory_order_acquire)) {
+            return;
+        }
+        std::vector<UnmapRange> ranges;
+        {
+            std::scoped_lock lk{pending_unmaps_mutex};
+            ranges.swap(pending_unmaps);
+            has_pending_unmaps.store(false, std::memory_order_release);
+        }
+        for (const auto& r : ranges) {
+            ApplyUnmapReset(r.addr, r.size);
+        }
+    }
+
+    void ApplyUnmapReset(VAddr addr, u64 size) {
+        AssertGpuThread("ApplyUnmapReset");
+        t400_scanned_images.clear();
+        if (!size) {
+            return;
+        }
+        const u64 start_page = addr & ~PageMask;
+        const u64 end_addr = (size > std::numeric_limits<u64>::max() - addr)
+                                 ? std::numeric_limits<u64>::max()
+                                 : (addr + size);
+        if (end_addr <= start_page) {
+            return;
+        }
+        const u64 last_page = (end_addr - 1) & ~PageMask;
+        for (u64 p = start_page;; p += PageSize) {
+            const u64 page_idx = p >> PageBits;
+            const u64 l1_idx = (page_idx >> L2Bits) & (L1Size - 1);
+            if (!l1[l1_idx]) {
+                const u64 next_chunk_page = ((page_idx >> L2Bits) + 1) << (L2Bits + PageBits);
+                if (next_chunk_page <= p || next_chunk_page > last_page) {
+                    break;
+                }
+                p = next_chunk_page - PageSize;
+                continue;
+            }
+            const u64 l2_idx = page_idx & L2Mask;
+            (*l1[l1_idx])[l2_idx] = ShadowEntry{};
+            if (p == last_page) {
+                break;
+            }
+        }
+    }
+
+    Vulkan::Rasterizer* rasterizer{};
+    InvalidateFn invalidate_fn{};
+    IsGpuModifiedFn is_gpu_modified_fn{};
+    const void* gpu_ctx{};
+    IsGpuThreadFn is_gpu_thread_fn{};
+
+    // Exclusive to GpuCommandProcessor thread (no lock).
+    std::vector<std::unique_ptr<L2Table>> l1;
+    u64 g_gen{1};
+    u64 last_ext{0};
+    Counters flip_counters{};
+    Counters total_counters{};
+
+    // Cross-thread notification channel only.
+    std::atomic<u64> g_ext_epoch{0};
+    std::atomic<bool> has_pending_unmaps{false};
+    std::mutex pending_unmaps_mutex;
+    std::vector<UnmapRange> pending_unmaps;
+};
+
+} // namespace VideoCore
