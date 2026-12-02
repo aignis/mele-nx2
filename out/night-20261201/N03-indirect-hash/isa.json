@@ -1,0 +1,59 @@
+{
+  "task": "T1787",
+  "status": "WAITING_FINAL_LINK_VERIFICATION",
+  "verdict": "PENDING",
+  "global_pass": false,
+  "utc": "2026-12-02T01:01:56.981816+00:00",
+  "preflight_sha256": "26374d1725a5e1ad242dfaf197c92e406855d610b81716295dd00fad3e3ffa35",
+  "parent_isa_sha256": "8c3b4c4c239070e85abaf46dbd3f77da130d9842f76dff51f22531d8726377d3",
+  "object_sha256": "1f38f809955b6c6db3c5ad9ef02d4266328644df66f42c95a3c132bb8baae038",
+  "receipt_sha256": "fbdff8fdf26e5afdb64248ba2aa77d6ea5fb9271a0e9272d6a7af8d994c72e92",
+  "comparison": {
+    "total": 546,
+    "unchanged": 545,
+    "changed": [
+      "dispatch_gen.o"
+    ],
+    "ordered_LOAD_expected": 554
+  },
+  "reused_object_audit": {
+    "decoded_words": 77,
+    "executable_sections": [
+      "Disassembly of section .text.recomp_lookup_guest:"
+    ],
+    "mode": "full llvm-objdump -d; no symbol/address filter",
+    "elf": "/tmp/me1-build/t1781/dispatch_gen.o",
+    "prohibited": [],
+    "observed_sme_sve": [],
+    "note": "Compare guarded libgcc and unwinder cntd instructions against accepted 08; five unwinder cntd have no proven guard."
+  },
+  "coverage_and_binding": {
+    "status": "PREPARED_NOT_EXECUTED",
+    "inherited_parent_isa_sha256": "8c3b4c4c239070e85abaf46dbd3f77da130d9842f76dff51f22531d8726377d3",
+    "object_sha256": "1f38f809955b6c6db3c5ad9ef02d4266328644df66f42c95a3c132bb8baae038",
+    "object_decoded_words": 77,
+    "object_text_bytes": 308,
+    "checks_required": [
+      "verification.json clean_link and check_nro PASS; hash every definitive artifact before and after audit",
+      "Exact 554 ordered map LOAD records and 546 selected-input hashes; only dispatch_gen.o differs",
+      "Final map attributes lookup, table and index to selected object; check lookup relocations, 75320 row target identities and exact index payload",
+      "Final ELF executable-section and PT_LOAD coverage, raw ISA sweep and inherited libgcc guard proof; layout moves forbid inheriting final-address scans",
+      "NRO executable/RO/data segments match definitive ELF excluding NRO header; zero padding verified",
+      "Retain PARTIAL_DIAGNOSTIC provenance and ISA-only limit; independent startup/functional review separate"
+    ]
+  },
+  "blocking_input": "/mnt/v/masseffect/me1-sw2/out/night-20261201/N03-indirect-hash/verification.json",
+  "evidence": {
+    "out/night-20261201/N03-indirect-hash/isa-evidence-t1787/input-comparison.json": "7c25905c22a055754323dd53c088959e742c123b216ca3513b70134572739c04",
+    "out/night-20261201/N03-indirect-hash/isa-evidence-t1787/coverage-and-binding-plan.json": "b14e00ee707d823234c425e570e6ffc0cb0261d3df8e0ebf56811582a30e367c"
+  },
+  "producer_handoff": {
+    "T1781": "dbbdd910074f573e88e5b161aae05c7cf7ab12cc",
+    "T1785": "4e4291a230a49a3c8aa34c25bc4e53028e5fea38"
+  },
+  "limits": [
+    "Preparation only; no final ELF/NRO ISA approval",
+    "No compilation, link, FTP or repeated functional banks",
+    "Inherited source-object provenance remains PARTIAL_DIAGNOSTIC"
+  ]
+}

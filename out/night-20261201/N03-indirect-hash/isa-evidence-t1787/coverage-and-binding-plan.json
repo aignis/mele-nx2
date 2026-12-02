@@ -1,0 +1,15 @@
+{
+  "status": "PREPARED_NOT_EXECUTED",
+  "inherited_parent_isa_sha256": "8c3b4c4c239070e85abaf46dbd3f77da130d9842f76dff51f22531d8726377d3",
+  "object_sha256": "1f38f809955b6c6db3c5ad9ef02d4266328644df66f42c95a3c132bb8baae038",
+  "object_decoded_words": 77,
+  "object_text_bytes": 308,
+  "checks_required": [
+    "verification.json clean_link and check_nro PASS; hash every definitive artifact before and after audit",
+    "Exact 554 ordered map LOAD records and 546 selected-input hashes; only dispatch_gen.o differs",
+    "Final map attributes lookup, table and index to selected object; check lookup relocations, 75320 row target identities and exact index payload",
+    "Final ELF executable-section and PT_LOAD coverage, raw ISA sweep and inherited libgcc guard proof; layout moves forbid inheriting final-address scans",
+    "NRO executable/RO/data segments match definitive ELF excluding NRO header; zero padding verified",
+    "Retain PARTIAL_DIAGNOSTIC provenance and ISA-only limit; independent startup/functional review separate"
+  ]
+}
