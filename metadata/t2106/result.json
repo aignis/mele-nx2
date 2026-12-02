@@ -1,0 +1,48 @@
+{
+  "task": "T2106",
+  "source_commit": "17feab403969d90aca6a0e206d6b1325fe2f4a70",
+  "status": "NEXT_BLOCKER_EXACT",
+  "contracts": {
+    "session_reserved": "PASS",
+    "session_unreserved": "PASS",
+    "profiler_off": "PASS: PF_BUILD_ENABLE=0; zero task-create/open/write wrapper calls",
+    "memory_mapping": "NOT_REACHED: lift_vc_init is correctly before first MapMemory, but backend initialization aborts while creating its Vulkan presentation surface"
+  },
+  "link": {
+    "mapping_map": "/mnt/v/masseffect/me1-sw2/out/t2106-linux/mapping.map",
+    "mapping_map_sha256": "f274c9086288fccced48eae888652394a747399e2de7f56b784b3bac3d209205",
+    "mapping_symbols": [
+      "lift_vc_init",
+      "Core::MemoryManager::MapMemory"
+    ],
+    "session_symbols": [
+      "pf_switch_stop",
+      "lift_session_end",
+      "lift_session_reserve"
+    ],
+    "session_map": "/mnt/v/masseffect/me1-sw2/out/t2106-linux/session.map",
+    "session_map_sha256": "3410e048a9afd390087b5fedc21b8ce9bde9838ffc865bd58ce46918a1692567"
+  },
+  "blocker": {
+    "operation": "lift_vc_init -> Vulkan::Swapchain -> CreateSurface",
+    "exact": "Presentation not supported on this platform",
+    "environment": "SDL offscreen creates the llvmpipe Vulkan device; X11 driver unavailable",
+    "replay": {
+      "submit": "NOT_RUN",
+      "present": "NOT_RUN",
+      "readback": "NOT_RUN",
+      "drain": "NOT_RUN"
+    }
+  },
+  "artifacts": {
+    "result": "/mnt/v/masseffect/me1-sw2/out/t2106-linux/result.json",
+    "mapping_log": "/mnt/v/masseffect/me1-sw2/out/t2106-linux/mapping-run.log",
+    "session_reserved_log": "/mnt/v/masseffect/me1-sw2/out/t2106-linux/session-reserved.log",
+    "session_unreserved_log": "/mnt/v/masseffect/me1-sw2/out/t2106-linux/session-unreserved.log"
+  },
+  "production_modified": false,
+  "network": false,
+  "installations": false,
+  "thor": false,
+  "nro": false
+}
