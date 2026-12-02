@@ -1,0 +1,90 @@
+[0;37m[Kernel.Vmm] <Info> (minimal) address_space.cpp:687 Impl: System managed virtual memory region: 0x400000 - 0x7ffffbfff[m
+[0;37m[Kernel.Vmm] <Info> (minimal) address_space.cpp:690 Impl: System reserved virtual memory region: 0x7ffffc000 - 0xfffffffff[m
+[0;37m[Kernel.Vmm] <Info> (minimal) address_space.cpp:692 Impl: User virtual memory region: 0x1000000000 - 0x54ffffffffff[m
+[0;37m[Kernel.Vmm] <Info> (minimal) memory.cpp:19 MemoryManager: Virtual memory space initialized with regions:[m
+[0;37m[Kernel.Vmm] <Info> (minimal) memory.cpp:27 MemoryManager: 0x400000 - 0x550000000000[m
+T2102_MEMORY_BEGIN
+T2102_MEMORY_READY m=0x564cefc2f9e0
+T2103_OP !m->IsMappedRange(a,1)
+T2103_OP !m->IsMappedRange(0,1)
+T2103_OP !m->IsMappedRange(UINT64_MAX-8,16)
+T2103_OP !m->IsMappedRange(a,0)
+T2103_OP physical!=PAddr(-1)
+T2103_REQUEST va=0x6800000000 size=0x10000 fixed_nooverwrite=1 physical=0
+T2103_SIGNAL sig=11 addr=0x7c0 PC=564ce1833f15 base=0x564cde29b000 offset=3598f15 RAX=6800010000 RDI=18 RSI=6800000000 RDX=10000 RCX=18 RBX=0
+/tmp/me1-build/t2103/minimal(+0x36e2371)[0x564ce197d371]
+/lib/x86_64-linux-gnu/libc.so.6(+0x45330)[0x7f0f339c5330]
+/tmp/me1-build/t2103/minimal(_ZN9VideoCore11BufferCache16InvalidateMemoryEmm+0x25)[0x564ce1833f15]
+/tmp/me1-build/t2103/minimal(_ZN6Vulkan10Rasterizer11UnmapMemoryEmm+0x1f)[0x564ce18cbf9f]
+/tmp/me1-build/t2103/minimal(_ZN4Core13MemoryManager9MapMemoryEPPvmmNS_10MemoryProtENS_14MemoryMapFlagsENS_7VMATypeENSt3__117basic_string_viewIcNS6_11char_traitsIcEEEEbmm+0x54a)[0x564ce16ffdea]
+/tmp/me1-build/t2103/minimal(+0x36e2295)[0x564ce197d295]
+/tmp/me1-build/t2103/minimal(main+0x2ba)[0x564ce197d1fa]
+/lib/x86_64-linux-gnu/libc.so.6(+0x2a1ca)[0x7f0f339aa1ca]
+/lib/x86_64-linux-gnu/libc.so.6(__libc_start_main+0x8b)[0x7f0f339aa28b]
+/tmp/me1-build/t2103/minimal(_start+0x25)[0x564ce0e655e5]
+00400000-550000000000 rw-p 00000000 00:00 0 
+564cde29b000-564ce0e62000 r--p 00000000 08:20 1482186                    /tmp/me1-build/t2103/minimal
+564ce0e62000-564ce2835000 r-xp 02bc6000 08:20 1482186                    /tmp/me1-build/t2103/minimal
+564ce2835000-564ce2a79000 r--p 04598000 08:20 1482186                    /tmp/me1-build/t2103/minimal
+564ce2a79000-564ce2ace000 rw-p 047db000 08:20 1482186                    /tmp/me1-build/t2103/minimal
+564ce2ace000-564ce3e9e000 rw-p 00000000 00:00 0 
+564cefbdb000-564cefc77000 rw-p 00000000 00:00 0                          [heap]
+7f0d1c000000-7f0f2c000000 rw-s 00000000 00:01 6251                       /memfd:BackingDmem (deleted)
+7f0f2c000000-7f0f2c021000 rw-p 00000000 00:00 0 
+7f0f2c021000-7f0f30000000 ---p 00000000 00:00 0 
+7f0f30e4a000-7f0f30e4b000 ---p 00000000 00:00 0 
+7f0f30e4b000-7f0f3164b000 rw-p 00000000 00:00 0 
+7f0f3196c000-7f0f3396c000 rwxp 00000000 00:00 0 
+7f0f3396c000-7f0f33973000 rw-p 00000000 00:00 0 
+7f0f33973000-7f0f33976000 r--p 00000000 08:20 11526                      /usr/lib/x86_64-linux-gnu/libcap.so.2.66
+7f0f33976000-7f0f3397c000 r-xp 00003000 08:20 11526                      /usr/lib/x86_64-linux-gnu/libcap.so.2.66
+7f0f3397c000-7f0f3397e000 r--p 00009000 08:20 11526                      /usr/lib/x86_64-linux-gnu/libcap.so.2.66
+7f0f3397e000-7f0f3397f000 r--p 0000b000 08:20 11526                      /usr/lib/x86_64-linux-gnu/libcap.so.2.66
+7f0f3397f000-7f0f33980000 rw-p 0000c000 08:20 11526                      /usr/lib/x86_64-linux-gnu/libcap.so.2.66
+7f0f33980000-7f0f339a8000 r--p 00000000 08:20 11888                      /usr/lib/x86_64-linux-gnu/libc.so.6
+7f0f339a8000-7f0f33b31000 r-xp 00028000 08:20 11888                      /usr/lib/x86_64-linux-gnu/libc.so.6
+7f0f33b31000-7f0f33b80000 r--p 001b1000 08:20 11888                      /usr/lib/x86_64-linux-gnu/libc.so.6
+7f0f33b80000-7f0f33b84000 r--p 001ff000 08:20 11888                      /usr/lib/x86_64-linux-gnu/libc.so.6
+7f0f33b84000-7f0f33b86000 rw-p 00203000 08:20 11888                      /usr/lib/x86_64-linux-gnu/libc.so.6
+7f0f33b86000-7f0f33b93000 rw-p 00000000 00:00 0 
+7f0f33b93000-7f0f33b97000 r--p 00000000 08:20 47984                      /usr/lib/x86_64-linux-gnu/libgcc_s.so.1
+7f0f33b97000-7f0f33bbb000 r-xp 00004000 08:20 47984                      /usr/lib/x86_64-linux-gnu/libgcc_s.so.1
+7f0f33bbb000-7f0f33bbf000 r--p 00028000 08:20 47984                      /usr/lib/x86_64-linux-gnu/libgcc_s.so.1
+7f0f33bbf000-7f0f33bc0000 r--p 0002b000 08:20 47984                      /usr/lib/x86_64-linux-gnu/libgcc_s.so.1
+7f0f33bc0000-7f0f33bc1000 rw-p 0002c000 08:20 47984                      /usr/lib/x86_64-linux-gnu/libgcc_s.so.1
+7f0f33bc1000-7f0f33bcd000 r-xp 00000000 08:20 78495                      /usr/lib/llvm-19/lib/libunwind.so.1.0
+7f0f33bcd000-7f0f33bce000 r--p 0000b000 08:20 78495                      /usr/lib/llvm-19/lib/libunwind.so.1.0
+7f0f33bce000-7f0f33bcf000 rw-p 0000c000 08:20 78495                      /usr/lib/llvm-19/lib/libunwind.so.1.0
+7f0f33bcf000-7f0f33bd1000 rw-p 00000000 00:00 0 
+7f0f33bd1000-7f0f33c07000 r-xp 00000000 08:20 78510                      /usr/lib/llvm-19/lib/libc++abi.so.1.0
+7f0f33c07000-7f0f33c08000 ---p 00036000 08:20 78510                      /usr/lib/llvm-19/lib/libc++abi.so.1.0
+7f0f33c08000-7f0f33c0c000 r--p 00036000 08:20 78510                      /usr/lib/llvm-19/lib/libc++abi.so.1.0
+7f0f33c0c000-7f0f33c0d000 rw-p 0003a000 08:20 78510                      /usr/lib/llvm-19/lib/libc++abi.so.1.0
+7f0f33c0d000-7f0f33d00000 r-xp 00000000 08:20 78525                      /usr/lib/llvm-19/lib/libc++.so.1.0
+7f0f33d00000-7f0f33d06000 r--p 000f2000 08:20 78525                      /usr/lib/llvm-19/lib/libc++.so.1.0
+7f0f33d06000-7f0f33d07000 rw-p 000f8000 08:20 78525                      /usr/lib/llvm-19/lib/libc++.so.1.0
+7f0f33d07000-7f0f33d0e000 rw-p 00000000 00:00 0 
+7f0f33d0e000-7f0f33d13000 r--p 00000000 08:20 2067                       /usr/lib/x86_64-linux-gnu/libudev.so.1.7.8
+7f0f33d13000-7f0f33d35000 r-xp 00005000 08:20 2067                       /usr/lib/x86_64-linux-gnu/libudev.so.1.7.8
+7f0f33d35000-7f0f33d3f000 r--p 00027000 08:20 2067                       /usr/lib/x86_64-linux-gnu/libudev.so.1.7.8
+7f0f33d3f000-7f0f33d40000 r--p 00031000 08:20 2067                       /usr/lib/x86_64-linux-gnu/libudev.so.1.7.8
+7f0f33d40000-7f0f33d41000 rw-p 00032000 08:20 2067                       /usr/lib/x86_64-linux-gnu/libudev.so.1.7.8
+7f0f33d41000-7f0f33d51000 r--p 00000000 08:20 11891                      /usr/lib/x86_64-linux-gnu/libm.so.6
+7f0f33d51000-7f0f33dd0000 r-xp 00010000 08:20 11891                      /usr/lib/x86_64-linux-gnu/libm.so.6
+7f0f33dd0000-7f0f33e28000 r--p 0008f000 08:20 11891                      /usr/lib/x86_64-linux-gnu/libm.so.6
+7f0f33e28000-7f0f33e29000 r--p 000e7000 08:20 11891                      /usr/lib/x86_64-linux-gnu/libm.so.6
+7f0f33e29000-7f0f33e2a000 rw-p 000e8000 08:20 11891                      /usr/lib/x86_64-linux-gnu/libm.so.6
+7f0f33e2a000-7f0f33e2c000 r--p 00000000 08:20 2003                       /usr/lib/x86_64-linux-gnu/libuuid.so.1.3.0
+7f0f33e2c000-7f0f33e31000 r-xp 00002000 08:20 2003                       /usr/lib/x86_64-linux-gnu/libuuid.so.1.3.0
+7f0f33e31000-7f0f33e32000 r--p 00007000 08:20 2003                       /usr/lib/x86_64-linux-gnu/libuuid.so.1.3.0
+7f0f33e32000-7f0f33e33000 r--p 00007000 08:20 2003                       /usr/lib/x86_64-linux-gnu/libuuid.so.1.3.0
+7f0f33e33000-7f0f33e34000 rw-p 00008000 08:20 2003                       /usr/lib/x86_64-linux-gnu/libuuid.so.1.3.0
+7f0f33e3c000-7f0f33e3e000 rw-p 00000000 00:00 0 
+7f0f33e3e000-7f0f33e3f000 r--p 00000000 08:20 11885                      /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+7f0f33e3f000-7f0f33e6a000 r-xp 00001000 08:20 11885                      /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+7f0f33e6a000-7f0f33e74000 r--p 0002c000 08:20 11885                      /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+7f0f33e74000-7f0f33e76000 r--p 00036000 08:20 11885                      /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+7f0f33e76000-7f0f33e78000 rw-p 00038000 08:20 11885                      /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+7ffce1b15000-7ffce1b36000 rw-p 00000000 00:00 0                          [stack]
+7ffce1b9b000-7ffce1b9f000 r--p 00000000 00:00 0                          [vvar]
+7ffce1b9f000-7ffce1ba1000 r-xp 00000000 00:00 0                          [vdso]

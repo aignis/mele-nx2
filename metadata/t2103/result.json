@@ -1,0 +1,56 @@
+{
+  "task": "T2103",
+  "status": "CAUSE_ACCREDITED",
+  "signal": 11,
+  "pc": "564ce1833f15",
+  "elf_pc": "0x3598f15",
+  "fault_address": "0x7c0",
+  "instruction": "mov 0x7a8(%rcx),%r9",
+  "registers": {
+    "rcx": "0x18",
+    "rbx": "0x0",
+    "rdi": "0x18",
+    "rsi": "0x6800000000",
+    "rdx": "0x10000"
+  },
+  "first_failed_operation": "First MapMemory fixed/nooverwrite, VA0x6800000000 size0x10000 physical0; before return and VMA creation",
+  "checks_before_fault": "Four negative range checks and physical allocation pass.",
+  "backtrace": [
+    "BufferCache::InvalidateMemory+0x25",
+    "Rasterizer::UnmapMemory+0x1f",
+    "MemoryManager::MapMemory+0x54a",
+    "main"
+  ],
+  "cause": "Fixture constructs MemoryManager without a rasterizer. MapMemory calls rasterizer->UnmapMemory for GPU-valid address (<1TiB) without a null guard. Null rasterizer plus embedded buffer-cache offset0x18 yields this0x18, then load at0x18+0x7a8 faults0x7c0.",
+  "mappings": {
+    "request": "VA0x6800000000 size0x10000 inside reserved arena and GPU40-bit range",
+    "actual": "proc maps shows anonymous arena0x400000-0x550000000000, not a completed identity-backed requested VMA; IsMappedRange correctly reports false before the call."
+  },
+  "correction": "Follow tests/t8b_native/main.cpp ordering: initialize the existing Linux backend via lift_vc_init(window,1920,1080,nullptr,0x100000000ULL) before Allocate/MapMemory; backend installs the real rasterizer with SetRasterizer. Keep the existing manager, fixed mappings and hole checks. No production null-guard or substitute manager proposed.",
+  "fixture": "tests/t8b_native/main.cpp",
+  "fixture_sha256": "5a76ba1ec1c75f47ca8452e425b4fe6378324902168b9aad5bd0380f37a6e001",
+  "upstream_memory_cpp": "/home/icasula/e3-t5-f952-20261123/upstream/src/core/memory.cpp",
+  "upstream_memory_sha256": "cda7f9aa2d48a7ec4fec69c3c2e49b196f91382bda3743f74c5c3aaeb6d3ab3e",
+  "binary": "/mnt/v/masseffect/me1-sw2/out/t2103-memory-crash/minimal",
+  "binary_sha256": "8bb0c09b38033839dc633aca5f1f3dad6e496c2996d44abb5ae6518ddc8689b8",
+  "minimal_source": "/mnt/v/masseffect/me1-sw2/out/t2103-memory-crash/minimal.cpp",
+  "minimal_source_sha256": "a6d349ffd28a051d08378ee72a25ca1d3e830c962d1d40bd51865984abc94075",
+  "disassembly": {
+    "fault": {
+      "symbol": "0000000003598ef0 T _ZN9VideoCore11BufferCache16InvalidateMemoryEmm",
+      "disassembly": "/mnt/v/masseffect/me1-sw2/out/t2103-memory-crash/fault-disassembly.txt"
+    },
+    "rasterizer": {
+      "symbol": "0000000003630f80 T _ZN6Vulkan10Rasterizer11UnmapMemoryEmm",
+      "disassembly": "/mnt/v/masseffect/me1-sw2/out/t2103-memory-crash/rasterizer-disassembly.txt"
+    },
+    "mapping": {
+      "symbol": "00000000034648a0 T _ZN4Core13MemoryManager9MapMemoryEPPvmmNS_10MemoryProtENS_14MemoryMapFlagsENS_7VMATypeENSt3__117basic_string_viewIcNS6_11char_traitsIcEEEEbmm",
+      "disassembly": "/mnt/v/masseffect/me1-sw2/out/t2103-memory-crash/mapping-disassembly.txt"
+    }
+  },
+  "replay": false,
+  "renderer_recompiled": false,
+  "production_modified": false,
+  "correction_executed": false
+}

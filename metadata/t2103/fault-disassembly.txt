@@ -1,0 +1,18 @@
+
+/tmp/me1-build/t2103/minimal:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000003598f05 <VideoCore::BufferCache::InvalidateMemory(unsigned long, unsigned long)+0x15>:
+ 3598f05:	04 32                	add    $0x32,%al
+ 3598f07:	48 39 f0             	cmp    %rsi,%rax
+ 3598f0a:	0f 86 71 03 00 00    	jbe    3599281 <VideoCore::BufferCache::InvalidateMemory(unsigned long, unsigned long)+0x391>
+ 3598f10:	48 8b 4c 24 08       	mov    0x8(%rsp),%rcx
+ 3598f15:	4c 8b 89 a8 07 00 00 	mov    0x7a8(%rcx),%r9
+ 3598f1c:	4d 85 c9             	test   %r9,%r9
+ 3598f1f:	0f 84 5c 03 00 00    	je     3599281 <VideoCore::BufferCache::InvalidateMemory(unsigned long, unsigned long)+0x391>
+ 3598f25:	49 89 f6             	mov    %rsi,%r14
+ 3598f28:	48 8b 4c 24 08       	mov    0x8(%rsp),%rcx
+ 3598f2d:	48 8d b1 a8 07 00 00 	lea    0x7a8(%rcx),%rsi
+ 3598f34:	48                   	rex.W

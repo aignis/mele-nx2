@@ -1,0 +1,355 @@
+
+/tmp/me1-build/t2103/minimal:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000034648a0 <Core::MemoryManager::MapMemory(void**, unsigned long, unsigned long, Core::MemoryProt, Core::MemoryMapFlags, Core::VMAType, std::__1::basic_string_view<char, std::__1::char_traits<char> >, bool, unsigned long, unsigned long)>:
+ 34648a0:	55                   	push   %rbp
+ 34648a1:	41 57                	push   %r15
+ 34648a3:	41 56                	push   %r14
+ 34648a5:	41 55                	push   %r13
+ 34648a7:	41 54                	push   %r12
+ 34648a9:	53                   	push   %rbx
+ 34648aa:	48 81 ec 58 01 00 00 	sub    $0x158,%rsp
+ 34648b1:	45 89 cc             	mov    %r9d,%r12d
+ 34648b4:	44 89 84 24 ac 00 00 	mov    %r8d,0xac(%rsp)
+ 34648bb:	00 
+ 34648bc:	49 89 cd             	mov    %rcx,%r13
+ 34648bf:	49 89 d7             	mov    %rdx,%r15
+ 34648c2:	48 8b 9c 24 b0 01 00 	mov    0x1b0(%rsp),%rbx
+ 34648c9:	00 
+ 34648ca:	48 89 94 24 98 00 00 	mov    %rdx,0x98(%rsp)
+ 34648d1:	00 
+ 34648d2:	48 89 4c 24 28       	mov    %rcx,0x28(%rsp)
+ 34648d7:	83 bc 24 90 01 00 00 	cmpl   $0x3,0x190(%rsp)
+ 34648de:	03 
+ 34648df:	48 89 7c 24 08       	mov    %rdi,0x8(%rsp)
+ 34648e4:	0f 85 d3 01 00 00    	jne    3464abd <Core::MemoryManager::MapMemory(void**, unsigned long, unsigned long, Core::MemoryProt, Core::MemoryMapFlags, Core::VMAType, std::__1::basic_string_view<char, std::__1::char_traits<char> >, bool, unsigned long, unsigned long)+0x21d>
+ 34648ea:	48 8b 87 20 01 00 00 	mov    0x120(%rdi),%rax
+ 34648f1:	4c 01 e8             	add    %r13,%rax
+ 34648f4:	48 3b 87 18 01 00 00 	cmp    0x118(%rdi),%rax
+ 34648fb:	0f 86 bc 01 00 00    	jbe    3464abd <Core::MemoryManager::MapMemory(void**, unsigned long, unsigned long, Core::MemoryProt, Core::MemoryMapFlags, Core::VMAType, std::__1::basic_string_view<char, std::__1::char_traits<char> >, bool, unsigned long, unsigned long)+0x21d>
+ 3464901:	48 8d 05 67 04 69 ff 	lea    -0x96fb99(%rip),%rax        # 2af4d6f <.L.str>
+ 3464908:	48 89 84 24 d0 00 00 	mov    %rax,0xd0(%rsp)
+ 346490f:	00 
+ 3464910:	48 c7 84 24 d8 00 00 	movq   $0xa,0xd8(%rsp)
+ 3464917:	00 0a 00 00 00 
+ 346491c:	48 8d b4 24 d0 00 00 	lea    0xd0(%rsp),%rsi
+ 3464923:	00 
+ 3464924:	48 89 74 24 50       	mov    %rsi,0x50(%rsp)
+ 3464929:	48 8d 3d 20 3c 3d 01 	lea    0x13d3c20(%rip),%rdi        # 4838550 <Common::Log::ALL_LOGGERS>
+ 3464930:	48 8d 15 f9 21 9b fd 	lea    -0x264de07(%rip),%rdx        # e16b30 <std::__1::piecewise_construct>
+ 3464937:	48 8d 4c 24 50       	lea    0x50(%rsp),%rcx
+ 346493c:	4c 8d 44 24 70       	lea    0x70(%rsp),%r8
+ 3464941:	e8 ba 35 78 ff       	call   2be7f00 <std::__1::pair<std::__1::__hash_iterator<std::__1::__hash_node<std::__1::__hash_value_type<std::__1::basic_string_view<char, std::__1::char_traits<char> >, std::__1::shared_ptr<spdlog::logger> >, void*>*>, bool> std::__1::__hash_table<std::__1::__hash_value_type<std::__1::basic_string_view<char, std::__1::char_traits<char> >, std::__1::shared_ptr<spdlog::logger> >, std::__1::__unordered_map_hasher<std::__1::basic_string_view<char, std::__1::char_traits<char> >, std::__1::__hash_value_type<std::__1::basic_string_view<char, std::__1::char_traits<char> >, std::__1::shared_ptr<spdlog::logger> >, std::__1::hash<std::__1::basic_string_view<char, std::__1::char_traits<char> > >, std::__1::equal_to<std::__1::basic_string_view<char, std::__1::char_traits<char> > >, true>, std::__1::__unordered_map_equal<std::__1::basic_string_view<char, std::__1::char_traits<char> >, std::__1::__hash_value_type<std::__1::basic_string_view<char, std::__1::char_traits<char> >, std::__1::shared_ptr<spdlog::logger> >, std::__1::equal_to<std::__1::basic_string_view<char, std::__1::char_traits<char> > >, std::__1::hash<std::__1::basic_string_view<char, std::__1::char_traits<char> > >, true>, std::__1::allocator<std::__1::__hash_value_type<std::__1::basic_string_view<char, std::__1::char_traits<char> >, std::__1::shared_ptr<spdlog::logger> > > >::__emplace_unique_key_args<std::__1::basic_string_view<char, std::__1::char_traits<char> >, std::__1::piecewise_construct_t const&, std::__1::tuple<std::__1::basic_string_view<char, std::__1::char_traits<char> >&&>, std::__1::tuple<> >(std::__1::basic_string_view<char, std::__1::char_traits<char> > const&, std::__1::piecewise_construct_t const&, std::__1::tuple<std::__1::basic_string_view<char, std::__1::char_traits<char> >&&>&&, std::__1::tuple<>&&)>
+ 3464946:	4c 8b 78 20          	mov    0x20(%rax),%r15
+ 346494a:	4c 89 7c 24 40       	mov    %r15,0x40(%rsp)
+ 346494f:	48 8b 58 28          	mov    0x28(%rax),%rbx
+ 3464953:	48 89 5c 24 48       	mov    %rbx,0x48(%rsp)
+ 3464958:	48 85 db             	test   %rbx,%rbx
+ 346495b:	74 05                	je     3464962 <Core::MemoryManager::MapMemory(void**, unsigned long, unsigned long, Core::MemoryProt, Core::MemoryMapFlags, Core::VMAType, std::__1::basic_string_view<char, std::__1::char_traits<char> >, bool, unsigned long, unsigned long)+0xc2>
+ 346495d:	f0 48 ff 43 08       	lock incq 0x8(%rbx)
+ 3464962:	4d 85 ff             	test   %r15,%r15
+ 3464965:	0f 84 20 01 00 00    	je     3464a8b <Core::MemoryManager::MapMemory(void**, unsigned long, unsigned long, Core::MemoryProt, Core::MemoryMapFlags, Core::VMAType, std::__1::basic_string_view<char, std::__1::char_traits<char> >, bool, unsigned long, unsigned long)+0x1eb>
+ 346496b:	48 8d 05 61 30 46 ff 	lea    -0xb9cf9f(%rip),%rax        # 28c79d3 <.L.str.10>
+ 3464972:	48 89 44 24 30       	mov    %rax,0x30(%rsp)
+ 3464977:	48 c7 44 24 38 05 00 	movq   $0x5,0x38(%rsp)
+ 346497e:	00 00 
+ 3464980:	4c 8d 64 24 50       	lea    0x50(%rsp),%r12
+ 3464985:	4c 89 e7             	mov    %r12,%rdi
+ 3464988:	e8 03 ba 7e ff       	call   2c50390 <Common::GetCurrentThreadName()>
+ 346498d:	48 8d 05 7d 83 e8 fe 	lea    -0x1177c83(%rip),%rax        # 22ecd11 <.L.str.2>
+ 3464994:	48 8d 0d 77 83 e8 fe 	lea    -0x1177c89(%rip),%rcx        # 22ecd12 <.L.str.2+0x1>
+ 346499b:	48 8b 74 24 08       	mov    0x8(%rsp),%rsi
+ 34649a0:	eb 14                	jmp    34649b6 <Core::MemoryManager::MapMemory(void**, unsigned long, unsigned long, Core::MemoryProt, Core::MemoryMapFlags, Core::VMAType, std::__1::basic_string_view<char, std::__1::char_traits<char> >, bool, unsigned long, unsigned long)+0x116>
+ 34649a2:	66 66 66 66 66 2e 0f 	data16 data16 data16 data16 cs nopw 0x0(%rax,%rax,1)
+ 34649a9:	1f 84 00 00 00 00 00 
+ 34649b0:	48 89 c8             	mov    %rcx,%rax
+ 34649b3:	48 ff c1             	inc    %rcx
+ 34649b6:	0f b6 51 ff          	movzbl -0x1(%rcx),%edx
+ 34649ba:	83 fa 2f             	cmp    $0x2f,%edx
+ 34649bd:	74 f1                	je     34649b0 <Core::MemoryManager::MapMemory(void**, unsigned long, unsigned long, Core::MemoryProt, Core::MemoryMapFlags, Core::VMAType, std::__1::basic_string_view<char, std::__1::char_traits<char> >, bool, unsigned long, unsigned long)+0x110>
+ 34649bf:	85 d2                	test   %edx,%edx
+ 34649c1:	75 f0                	jne    34649b3 <Core::MemoryManager::MapMemory(void**, unsigned long, unsigned long, Core::MemoryProt, Core::MemoryMapFlags, Core::VMAType, std::__1::basic_string_view<char, std::__1::char_traits<char> >, bool, unsigned long, unsigned long)+0x113>
+ 34649c3:	48 89 84 24 88 00 00 	mov    %rax,0x88(%rsp)
+ 34649ca:	00 
+ 34649cb:	c7 44 24 24 0b 02 00 	movl   $0x20b,0x24(%rsp)
+ 34649d2:	00 
+ 34649d3:	48 8d 05 b5 5b 21 ff 	lea    -0xdea44b(%rip),%rax        # 267a58f <.L__func__._ZN4Core13MemoryManager9MapMemoryEPPvmmNS_10MemoryProtENS_14MemoryMapFlagsENS_7VMATypeENSt3__117basic_string_viewIcNS6_11char_traitsIcEEEEbmm>
+ 34649da:	48 89 44 24 18       	mov    %rax,0x18(%rsp)
+ 34649df:	48 8b 86 18 01 00 00 	mov    0x118(%rsi),%rax
+ 34649e6:	48 2b 86 20 01 00 00 	sub    0x120(%rsi),%rax
+ 34649ed:	48 89 44 24 10       	mov    %rax,0x10(%rsp)
+ 34649f2:	48 8d 05 55 c1 2b ff 	lea    -0xd43eab(%rip),%rax        # 2720b4e <.L.str.24>
+ 34649f9:	48 89 44 24 70       	mov    %rax,0x70(%rsp)
+ 34649fe:	48 c7 44 24 78 69 00 	movq   $0x69,0x78(%rsp)
+ 3464a05:	00 00 
+ 3464a07:	41 0f b6 47 30       	movzbl 0x30(%r15),%eax
+ 3464a0c:	3c 04                	cmp    $0x4,%al
+ 3464a0e:	77 61                	ja     3464a71 <Core::MemoryManager::MapMemory(void**, unsigned long, unsigned long, Core::MemoryProt, Core::MemoryMapFlags, Core::VMAType, std::__1::basic_string_view<char, std::__1::char_traits<char> >, bool, unsigned long, unsigned long)+0x1d1>
+ 3464a10:	c5 f8 57 c0          	vxorps %xmm0,%xmm0,%xmm0
+ 3464a14:	c5 fc 11 84 24 d0 00 	vmovups %ymm0,0xd0(%rsp)
+ 3464a1b:	00 00 
+ 3464a1d:	48 8d 44 24 28       	lea    0x28(%rsp),%rax
+ 3464a22:	4c 8d 54 24 10       	lea    0x10(%rsp),%r10
+ 3464a27:	4c 8d 5c 24 18       	lea    0x18(%rsp),%r11
+ 3464a2c:	4c 8d 74 24 24       	lea    0x24(%rsp),%r14
+ 3464a31:	4c 8d ac 24 88 00 00 	lea    0x88(%rsp),%r13
+ 3464a38:	00 
+ 3464a39:	4c 8d 05 40 5c 2c 01 	lea    0x12c5c40(%rip),%r8        # 472a680 <Common::Log::Class::Kernel_Vmm>
+ 3464a40:	48 8d b4 24 d0 00 00 	lea    0xd0(%rsp),%rsi
+ 3464a47:	00 
+ 3464a48:	48 8d 4c 24 70       	lea    0x70(%rsp),%rcx
+ 3464a4d:	4c 8d 4c 24 30       	lea    0x30(%rsp),%r9
+ 3464a52:	4c 89 ff             	mov    %r15,%rdi
+ 3464a55:	ba 04 00 00 00       	mov    $0x4,%edx
+ 3464a5a:	50                   	push   %rax
+ 3464a5b:	41 52                	push   %r10
+ 3464a5d:	41 53                	push   %r11
+ 3464a5f:	41 56                	push   %r14
+ 3464a61:	41 55                	push   %r13
+ 3464a63:	41 54                	push   %r12
+ 3464a65:	c5 f8 77             	vzeroupper
+ 3464a68:	e8 93 19 8d ff       	call   2d36400 <void spdlog::logger::log_with_format_<char const* const&, std::__1::basic_string_view<char, std::__1::char_traits<char> >, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char> >, char const*, int, char const*, unsigned long, unsigned long&>(spdlog::source_loc const&, spdlog::level, fmt::v12::fstring<char const* const&, std::__1::basic_string_view<char, std::__1::char_traits<char> >, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char> >, char const*, int, char const*, unsigned long, unsigned long&>::t const&, char const* const&, std::__1::basic_string_view<char, std::__1::char_traits<char> >&&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char> >&&, char const*&&, int&&, char const*&&, unsigned long&&, unsigned long&)>
+ 3464a6d:	48 83 c4 30          	add    $0x30,%rsp
+ 3464a71:	f6 44 24 50 01       	testb  $0x1,0x50(%rsp)
+ 3464a76:	74 13                	je     3464a8b <Core::MemoryManager::MapMemory(void**, unsigned long, unsigned long, Core::MemoryProt, Core::MemoryMapFlags, Core::VMAType, std::__1::basic_string_view<char, std::__1::char_traits<char> >, bool, unsigned long, unsigned long)+0x1eb>
+ 3464a78:	48 8b 74 24 50       	mov    0x50(%rsp),%rsi
+ 3464a7d:	48 8b 7c 24 60       	mov    0x60(%rsp),%rdi
+ 3464a82:	48 83 e6 fe          	and    $0xfffffffffffffffe,%rsi
+ 3464a86:	e8 45 41 76 ff       	call   2bc8bd0 <_ZdlPvm$plt>
+ 3464a8b:	48 85 db             	test   %rbx,%rbx
+ 3464a8e:	74 23                	je     3464ab3 <Core::MemoryManager::MapMemory(void**, unsigned long, unsigned long, Core::MemoryProt, Core::MemoryMapFlags, Core::VMAType, std::__1::basic_string_view<char, std::__1::char_traits<char> >, bool, unsigned long, unsigned long)+0x213>
+ 3464a90:	48 c7 c0 ff ff ff ff 	mov    $0xffffffffffffffff,%rax
+ 3464a97:	f0 48 0f c1 43 08    	lock xadd %rax,0x8(%rbx)
+ 3464a9d:	48 85 c0             	test   %rax,%rax
+ 3464aa0:	75 11                	jne    3464ab3 <Core::MemoryManager::MapMemory(void**, unsigned long, unsigned long, Core::MemoryProt, Core::MemoryMapFlags, Core::VMAType, std::__1::basic_string_view<char, std::__1::char_traits<char> >, bool, unsigned long, unsigned long)+0x213>
+ 3464aa2:	48 8b 03             	mov    (%rbx),%rax
+ 3464aa5:	48 89 df             	mov    %rbx,%rdi
+ 3464aa8:	ff 50 10             	call   *0x10(%rax)
+ 3464aab:	48 89 df             	mov    %rbx,%rdi
+ 3464aae:	e8 dd 35 76 ff       	call   2bc8090 <_ZNSt3__119__shared_weak_count14__release_weakEv$plt>
+ 3464ab3:	bb 16 00 02 80       	mov    $0x80020016,%ebx
+ 3464ab8:	e9 7a 12 00 00       	jmp    3465d37 <Core::MemoryManager::MapMemory(void**, unsigned long, unsigned long, Core::MemoryProt, Core::MemoryMapFlags, Core::VMAType, std::__1::basic_string_view<char, std::__1::char_traits<char> >, bool, unsigned long, unsigned long)+0x1497>
+ 3464abd:	48 89 b4 24 50 01 00 	mov    %rsi,0x150(%rsp)
+ 3464ac4:	00 
+ 3464ac5:	48 8d af e8 00 00 00 	lea    0xe8(%rdi),%rbp
+ 3464acc:	48 89 ef             	mov    %rbp,%rdi
+ 3464acf:	e8 7c 33 76 ff       	call   2bc7e50 <_ZNSt3__15mutex4lockEv$plt>
+ 3464ad4:	48 83 fb ff          	cmp    $0xffffffffffffffff,%rbx
+ 3464ad8:	0f 84 80 02 00 00    	je     3464d5e <Core::MemoryManager::MapMemory(void**, unsigned long, unsigned long, Core::MemoryProt, Core::MemoryMapFlags, Core::VMAType, std::__1::basic_string_view<char, std::__1::char_traits<char> >, bool, unsigned long, unsigned long)+0x4be>
+ 3464ade:	4a 8d 04 2b          	lea    (%rbx,%r13,1),%rax
+ 3464ae2:	48 8b 54 24 08       	mov    0x8(%rsp),%rdx
+ 3464ae7:	48 39 82 10 01 00 00 	cmp    %rax,0x110(%rdx)
+ 3464aee:	0f 83 9c 01 00 00    	jae    3464c90 <Core::MemoryManager::MapMemory(void**, unsigned long, unsigned long, Core::MemoryProt, Core::MemoryMapFlags, Core::VMAType, std::__1::basic_string_view<char, std::__1::char_traits<char> >, bool, unsigned long, unsigned long)+0x3f0>
+ 3464af4:	48 8d 05 74 02 69 ff 	lea    -0x96fd8c(%rip),%rax        # 2af4d6f <.L.str>
+ 3464afb:	48 89 84 24 d0 00 00 	mov    %rax,0xd0(%rsp)
+ 3464b02:	00 
+ 3464b03:	48 c7 84 24 d8 00 00 	movq   $0xa,0xd8(%rsp)
+ 3464b0a:	00 0a 00 00 00 
+ 3464b0f:	48 8d b4 24 d0 00 00 	lea    0xd0(%rsp),%rsi
+ 3464b16:	00 
+ 3464b17:	48 89 74 24 50       	mov    %rsi,0x50(%rsp)
+ 3464b1c:	48 8d 3d 2d 3a 3d 01 	lea    0x13d3a2d(%rip),%rdi        # 4838550 <Common::Log::ALL_LOGGERS>
+ 3464b23:	48 8d 15 06 20 9b fd 	lea    -0x264dffa(%rip),%rdx        # e16b30 <std::__1::piecewise_construct>
+ 3464b2a:	48 8d 4c 24 50       	lea    0x50(%rsp),%rcx
+ 3464b2f:	4c 8d 44 24 70       	lea    0x70(%rsp),%r8
+ 3464b34:	e8 c7 33 78 ff       	call   2be7f00 <std::__1::pair<std::__1::__hash_iterator<std::__1::__hash_node<std::__1::__hash_value_type<std::__1::basic_string_view<char, std::__1::char_traits<char> >, std::__1::shared_ptr<spdlog::logger> >, void*>*>, bool> std::__1::__hash_table<std::__1::__hash_value_type<std::__1::basic_string_view<char, std::__1::char_traits<char> >, std::__1::shared_ptr<spdlog::logger> >, std::__1::__unordered_map_hasher<std::__1::basic_string_view<char, std::__1::char_traits<char> >, std::__1::__hash_value_type<std::__1::basic_string_view<char, std::__1::char_traits<char> >, std::__1::shared_ptr<spdlog::logger> >, std::__1::hash<std::__1::basic_string_view<char, std::__1::char_traits<char> > >, std::__1::equal_to<std::__1::basic_string_view<char, std::__1::char_traits<char> > >, true>, std::__1::__unordered_map_equal<std::__1::basic_string_view<char, std::__1::char_traits<char> >, std::__1::__hash_value_type<std::__1::basic_string_view<char, std::__1::char_traits<char> >, std::__1::shared_ptr<spdlog::logger> >, std::__1::equal_to<std::__1::basic_string_view<char, std::__1::char_traits<char> > >, std::__1::hash<std::__1::basic_string_view<char, std::__1::char_traits<char> > >, true>, std::__1::allocator<std::__1::__hash_value_type<std::__1::basic_string_view<char, std::__1::char_traits<char> >, std::__1::shared_ptr<spdlog::logger> > > >::__emplace_unique_key_args<std::__1::basic_string_view<char, std::__1::char_traits<char> >, std::__1::piecewise_construct_t const&, std::__1::tuple<std::__1::basic_string_view<char, std::__1::char_traits<char> >&&>, std::__1::tuple<> >(std::__1::basic_string_view<char, std::__1::char_traits<char> > const&, std::__1::piecewise_construct_t const&, std::__1::tuple<std::__1::basic_string_view<char, std::__1::char_traits<char> >&&>&&, std::__1::tuple<>&&)>
+ 3464b39:	4c 8b 70 20          	mov    0x20(%rax),%r14
+ 3464b3d:	4c 89 74 24 40       	mov    %r14,0x40(%rsp)
+ 3464b42:	48 8b 58 28          	mov    0x28(%rax),%rbx
+ 3464b46:	48 89 5c 24 48       	mov    %rbx,0x48(%rsp)
+ 3464b4b:	48 85 db             	test   %rbx,%rbx
+ 3464b4e:	74 05                	je     3464b55 <Core::MemoryManager::MapMemory(void**, unsigned long, unsigned long, Core::MemoryProt, Core::MemoryMapFlags, Core::VMAType, std::__1::basic_string_view<char, std::__1::char_traits<char> >, bool, unsigned long, unsigned long)+0x2b5>
+ 3464b50:	f0 48 ff 43 08       	lock incq 0x8(%rbx)
+ 3464b55:	4d 85 f6             	test   %r14,%r14
+ 3464b58:	0f 84 fd 00 00 00    	je     3464c5b <Core::MemoryManager::MapMemory(void**, unsigned long, unsigned long, Core::MemoryProt, Core::MemoryMapFlags, Core::VMAType, std::__1::basic_string_view<char, std::__1::char_traits<char> >, bool, unsigned long, unsigned long)+0x3bb>
+ 3464b5e:	48 8d 05 6e 2e 46 ff 	lea    -0xb9d192(%rip),%rax        # 28c79d3 <.L.str.10>
+ 3464b65:	48 89 44 24 30       	mov    %rax,0x30(%rsp)
+ 3464b6a:	48 c7 44 24 38 05 00 	movq   $0x5,0x38(%rsp)
+ 3464b71:	00 00 
+ 3464b73:	4c 8d 7c 24 50       	lea    0x50(%rsp),%r15
+ 3464b78:	4c 89 ff             	mov    %r15,%rdi
+ 3464b7b:	e8 10 b8 7e ff       	call   2c50390 <Common::GetCurrentThreadName()>
+ 3464b80:	48 8d 05 8a 81 e8 fe 	lea    -0x1177e76(%rip),%rax        # 22ecd11 <.L.str.2>
+ 3464b87:	48 8d 0d 84 81 e8 fe 	lea    -0x1177e7c(%rip),%rcx        # 22ecd12 <.L.str.2+0x1>
+ 3464b8e:	eb 06                	jmp    3464b96 <Core::MemoryManager::MapMemory(void**, unsigned long, unsigned long, Core::MemoryProt, Core::MemoryMapFlags, Core::VMAType, std::__1::basic_string_view<char, std::__1::char_traits<char> >, bool, unsigned long, unsigned long)+0x2f6>
+ 3464b90:	48 89 c8             	mov    %rcx,%rax
+ 3464b93:	48 ff c1             	inc    %rcx
+ 3464b96:	0f b6 51 ff          	movzbl -0x1(%rcx),%edx
+ 3464b9a:	83 fa 2f             	cmp    $0x2f,%edx
+ 3464b9d:	74 f1                	je     3464b90 <Core::MemoryManager::MapMemory(void**, unsigned long, unsigned long, Core::MemoryProt, Core::MemoryMapFlags, Core::VMAType, std::__1::basic_string_view<char, std::__1::char_traits<char> >, bool, unsigned long, unsigned long)+0x2f0>
+ 3464b9f:	85 d2                	test   %edx,%edx
+ 3464ba1:	75 f0                	jne    3464b93 <Core::MemoryManager::MapMemory(void**, unsigned long, unsigned long, Core::MemoryProt, Core::MemoryMapFlags, Core::VMAType, std::__1::basic_string_view<char, std::__1::char_traits<char> >, bool, unsigned long, unsigned long)+0x2f3>
+ 3464ba3:	48 89 84 24 88 00 00 	mov    %rax,0x88(%rsp)
+ 3464baa:	00 
+ 3464bab:	c7 44 24 10 15 02 00 	movl   $0x215,0x10(%rsp)
+ 3464bb2:	00 
+ 3464bb3:	48 8d 05 d5 59 21 ff 	lea    -0xdea62b(%rip),%rax        # 267a58f <.L__func__._ZN4Core13MemoryManager9MapMemoryEPPvmmNS_10MemoryProtENS_14MemoryMapFlagsENS_7VMATypeENSt3__117basic_string_viewIcNS6_11char_traitsIcEEEEbmm>
+ 3464bba:	48 89 44 24 18       	mov    %rax,0x18(%rsp)
+ 3464bbf:	48 8d 05 5e aa 3f ff 	lea    -0xc055a2(%rip),%rax        # 285f624 <.L.str.25>
+ 3464bc6:	48 89 44 24 70       	mov    %rax,0x70(%rsp)
+ 3464bcb:	48 c7 44 24 78 4c 00 	movq   $0x4c,0x78(%rsp)
+ 3464bd2:	00 00 
+ 3464bd4:	41 0f b6 46 30       	movzbl 0x30(%r14),%eax
+ 3464bd9:	3c 04                	cmp    $0x4,%al
+ 3464bdb:	77 64                	ja     3464c41 <Core::MemoryManager::MapMemory(void**, unsigned long, unsigned long, Core::MemoryProt, Core::MemoryMapFlags, Core::VMAType, std::__1::basic_string_view<char, std::__1::char_traits<char> >, bool, unsigned long, unsigned long)+0x3a1>
+ 3464bdd:	c5 f8 57 c0          	vxorps %xmm0,%xmm0,%xmm0
+ 3464be1:	c5 fc 11 84 24 d0 00 	vmovups %ymm0,0xd0(%rsp)
+ 3464be8:	00 00 
+ 3464bea:	48 8d 84 24 b0 01 00 	lea    0x1b0(%rsp),%rax
+ 3464bf1:	00 
+ 3464bf2:	4c 8d 54 24 28       	lea    0x28(%rsp),%r10
+ 3464bf7:	4c 8d 5c 24 18       	lea    0x18(%rsp),%r11
+ 3464bfc:	4c 8d 64 24 10       	lea    0x10(%rsp),%r12
+ 3464c01:	4c 8d ac 24 88 00 00 	lea    0x88(%rsp),%r13
+ 3464c08:	00 
+ 3464c09:	4c 8d 05 70 5a 2c 01 	lea    0x12c5a70(%rip),%r8        # 472a680 <Common::Log::Class::Kernel_Vmm>
+ 3464c10:	48 8d b4 24 d0 00 00 	lea    0xd0(%rsp),%rsi
+ 3464c17:	00 
+ 3464c18:	48 8d 4c 24 70       	lea    0x70(%rsp),%rcx
+ 3464c1d:	4c 8d 4c 24 30       	lea    0x30(%rsp),%r9
+ 3464c22:	4c 89 f7             	mov    %r14,%rdi
+ 3464c25:	ba 04 00 00 00       	mov    $0x4,%edx
+ 3464c2a:	50                   	push   %rax
+ 3464c2b:	41 52                	push   %r10
+ 3464c2d:	41 53                	push   %r11
+ 3464c2f:	41 54                	push   %r12
+ 3464c31:	41 55                	push   %r13
+ 3464c33:	41 57                	push   %r15
+ 3464c35:	c5 f8 77             	vzeroupper
+ 3464c38:	e8 f3 59 a3 ff       	call   2e9a630 <void spdlog::logger::log_with_format_<char const* const&, std::__1::basic_string_view<char, std::__1::char_traits<char> >, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char> >, char const*, int, char const*, unsigned long&, unsigned long&>(spdlog::source_loc const&, spdlog::level, fmt::v12::fstring<char const* const&, std::__1::basic_string_view<char, std::__1::char_traits<char> >, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char> >, char const*, int, char const*, unsigned long&, unsigned long&>::t const&, char const* const&, std::__1::basic_string_view<char, std::__1::char_traits<char> >&&, std::__1::basic_string<char, std::__1::char_traits<char>, std::__1::allocator<char> >&&, char const*&&, int&&, char const*&&, unsigned long&, unsigned long&)>
+ 3464c3d:	48 83 c4 30          	add    $0x30,%rsp
+ 3464c41:	f6 44 24 50 01       	testb  $0x1,0x50(%rsp)
+ 3464c46:	74 13                	je     3464c5b <Core::MemoryManager::MapMemory(void**, unsigned long, unsigned long, Core::MemoryProt, Core::MemoryMapFlags, Core::VMAType, std::__1::basic_string_view<char, std::__1::char_traits<char> >, bool, unsigned long, unsigned long)+0x3bb>
+ 3464c48:	48 8b 74 24 50       	mov    0x50(%rsp),%rsi
+ 3464c4d:	48 8b 7c 24 60       	mov    0x60(%rsp),%rdi
+ 3464c52:	48 83 e6 fe          	and    $0xfffffffffffffffe,%rsi
+ 3464c56:	e8 75 3f 76 ff       	call   2bc8bd0 <_ZdlPvm$plt>
+ 3464c5b:	48 85 db             	test   %rbx,%rbx
+ 3464c5e:	0f 84 50 01 00 00    	je     3464db4 <Core::MemoryManager::MapMemory(void**, unsigned long, unsigned long, Core::MemoryProt, Core::MemoryMapFlags, Core::VMAType, std::__1::basic_string_view<char, std::__1::char_traits<char> >, bool, unsigned long, unsigned long)+0x514>
+ 3464c64:	48 c7 c0 ff ff ff ff 	mov    $0xffffffffffffffff,%rax
+ 3464c6b:	f0 48 0f c1 43 08    	lock xadd %rax,0x8(%rbx)
+ 3464c71:	48 85 c0             	test   %rax,%rax
+ 3464c74:	0f 85 3a 01 00 00    	jne    3464db4 <Core::MemoryManager::MapMemory(void**, unsigned long, unsigned long, Core::MemoryProt, Core::MemoryMapFlags, Core::VMAType, std::__1::basic_string_view<char, std::__1::char_traits<char> >, bool, unsigned long, unsigned long)+0x514>
+ 3464c7a:	48 8b 03             	mov    (%rbx),%rax
+ 3464c7d:	48 89 df             	mov    %rbx,%rdi
+ 3464c80:	ff 50 10             	call   *0x10(%rax)
+ 3464c83:	48 89 df             	mov    %rbx,%rdi
+ 3464c86:	e8 05 34 76 ff       	call   2bc8090 <_ZNSt3__119__shared_weak_count14__release_weakEv$plt>
+ 3464c8b:	e9 24 01 00 00       	jmp    3464db4 <Core::MemoryManager::MapMemory(void**, unsigned long, unsigned long, Core::MemoryProt, Core::MemoryMapFlags, Core::VMAType, std::__1::basic_string_view<char, std::__1::char_traits<char> >, bool, unsigned long, unsigned long)+0x514>
+ 3464c90:	48 8d 4a 48          	lea    0x48(%rdx),%rcx
+ 3464c94:	48 8b 52 48          	mov    0x48(%rdx),%rdx
+ 3464c98:	48 89 ce             	mov    %rcx,%rsi
+ 3464c9b:	48 85 d2             	test   %rdx,%rdx
+ 3464c9e:	74 40                	je     3464ce0 <Core::MemoryManager::MapMemory(void**, unsigned long, unsigned long, Core::MemoryProt, Core::MemoryMapFlags, Core::VMAType, std::__1::basic_string_view<char, std::__1::char_traits<char> >, bool, unsigned long, unsigned long)+0x440>
+ 3464ca0:	48 89 ce             	mov    %rcx,%rsi
+ 3464ca3:	66 66 66 66 2e 0f 1f 	data16 data16 data16 cs nopw 0x0(%rax,%rax,1)
+ 3464caa:	84 00 00 00 00 00 
+ 3464cb0:	31 ff                	xor    %edi,%edi
+ 3464cb2:	48 39 5a 20          	cmp    %rbx,0x20(%rdx)
+ 3464cb6:	48 0f 47 f2          	cmova  %rdx,%rsi
+ 3464cba:	40 0f 96 c7          	setbe  %dil
+ 3464cbe:	48 8b 14 fa          	mov    (%rdx,%rdi,8),%rdx
+ 3464cc2:	48 85 d2             	test   %rdx,%rdx
+ 3464cc5:	75 e9                	jne    3464cb0 <Core::MemoryManager::MapMemory(void**, unsigned long, unsigned long, Core::MemoryProt, Core::MemoryMapFlags, Core::VMAType, std::__1::basic_string_view<char, std::__1::char_traits<char> >, bool, unsigned long, unsigned long)+0x410>
+ 3464cc7:	48 8b 3e             	mov    (%rsi),%rdi
+ 3464cca:	48 85 ff             	test   %rdi,%rdi
+ 3464ccd:	74 11                	je     3464ce0 <Core::MemoryManager::MapMemory(void**, unsigned long, unsigned long, Core::MemoryProt, Core::MemoryMapFlags, Core::VMAType, std::__1::basic_string_view<char, std::__1::char_traits<char> >, bool, unsigned long, unsigned long)+0x440>
+ 3464ccf:	90                   	nop
+ 3464cd0:	48 89 fa             	mov    %rdi,%rdx
+ 3464cd3:	48 8b 7f 08          	mov    0x8(%rdi),%rdi
+ 3464cd7:	48 85 ff             	test   %rdi,%rdi
+ 3464cda:	75 f4                	jne    3464cd0 <Core::MemoryManager::MapMemory(void**, unsigned long, unsigned long, Core::MemoryProt, Core::MemoryMapFlags, Core::VMAType, std::__1::basic_string_view<char, std::__1::char_traits<char> >, bool, unsigned long, unsigned long)+0x430>
+ 3464cdc:	eb 0e                	jmp    3464cec <Core::MemoryManager::MapMemory(void**, unsigned long, unsigned long, Core::MemoryProt, Core::MemoryMapFlags, Core::VMAType, std::__1::basic_string_view<char, std::__1::char_traits<char> >, bool, unsigned long, unsigned long)+0x44c>
+ 3464cde:	66 90                	xchg   %ax,%ax
+ 3464ce0:	48 8b 56 10          	mov    0x10(%rsi),%rdx
+ 3464ce4:	48 39 32             	cmp    %rsi,(%rdx)
+ 3464ce7:	48 89 d6             	mov    %rdx,%rsi
+ 3464cea:	74 f4                	je     3464ce0 <Core::MemoryManager::MapMemory(void**, unsigned long, unsigned long, Core::MemoryProt, Core::MemoryMapFlags, Core::VMAType, std::__1::basic_string_view<char, std::__1::char_traits<char> >, bool, unsigned long, unsigned long)+0x440>
+ 3464cec:	48 39 ca             	cmp    %rcx,%rdx
+ 3464cef:	74 6d                	je     3464d5e <Core::MemoryManager::MapMemory(void**, unsigned long, unsigned long, Core::MemoryProt, Core::MemoryMapFlags, Core::VMAType, std::__1::basic_string_view<char, std::__1::char_traits<char> >, bool, unsigned long, unsigned long)+0x4be>
+ 3464cf1:	0f b6 b4 24 a8 01 00 	movzbl 0x1a8(%rsp),%esi
+ 3464cf8:	00 
+ 3464cf9:	eb 0d                	jmp    3464d08 <Core::MemoryManager::MapMemory(void**, unsigned long, unsigned long, Core::MemoryProt, Core::MemoryMapFlags, Core::VMAType, std::__1::basic_string_view<char, std::__1::char_traits<char> >, bool, unsigned long, unsigned long)+0x468>
+ 3464cfb:	0f 1f 44 00 00       	nopl   0x0(%rax,%rax,1)
+ 3464d00:	48 89 fa             	mov    %rdi,%rdx
+ 3464d03:	48 39 cf             	cmp    %rcx,%rdi
+ 3464d06:	74 56                	je     3464d5e <Core::MemoryManager::MapMemory(void**, unsigned long, unsigned long, Core::MemoryProt, Core::MemoryMapFlags, Core::VMAType, std::__1::basic_string_view<char, std::__1::char_traits<char> >, bool, unsigned long, unsigned long)+0x4be>
+ 3464d08:	48 39 42 28          	cmp    %rax,0x28(%rdx)
+ 3464d0c:	73 50                	jae    3464d5e <Core::MemoryManager::MapMemory(void**, unsigned long, unsigned long, Core::MemoryProt, Core::MemoryMapFlags, Core::VMAType, std::__1::basic_string_view<char, std::__1::char_traits<char> >, bool, unsigned long, unsigned long)+0x4be>
+ 3464d0e:	8b 7a 3c             	mov    0x3c(%rdx),%edi
+ 3464d11:	83 ff 01             	cmp    $0x1,%edi
+ 3464d14:	74 12                	je     3464d28 <Core::MemoryManager::MapMemory(void**, unsigned long, unsigned long, Core::MemoryProt, Core::MemoryMapFlags, Core::VMAType, std::__1::basic_string_view<char, std::__1::char_traits<char> >, bool, unsigned long, unsigned long)+0x488>
+ 3464d16:	83 ff 02             	cmp    $0x2,%edi
+ 3464d19:	0f 85 88 0c 00 00    	jne    34659a7 <Core::MemoryManager::MapMemory(void**, unsigned long, unsigned long, Core::MemoryProt, Core::MemoryMapFlags, Core::VMAType, std::__1::basic_string_view<char, std::__1::char_traits<char> >, bool, unsigned long, unsigned long)+0x1107>
+ 3464d1f:	40 84 f6             	test   %sil,%sil
+ 3464d22:	0f 85 50 0d 00 00    	jne    3465a78 <Core::MemoryManager::MapMemory(void**, unsigned long, unsigned long, Core::MemoryProt, Core::MemoryMapFlags, Core::VMAType, std::__1::basic_string_view<char, std::__1::char_traits<char> >, bool, unsigned long, unsigned long)+0x11d8>
+ 3464d28:	4c 8b 42 08          	mov    0x8(%rdx),%r8
+ 3464d2c:	4d 85 c0             	test   %r8,%r8
+ 3464d2f:	74 1f                	je     3464d50 <Core::MemoryManager::MapMemory(void**, unsigned long, unsigned long, Core::MemoryProt, Core::MemoryMapFlags, Core::VMAType, std::__1::basic_string_view<char, std::__1::char_traits<char> >, bool, unsigned long, unsigned long)+0x4b0>
+ 3464d31:	66 66 66 66 66 66 2e 	data16 data16 data16 data16 data16 cs nopw 0x0(%rax,%rax,1)
+ 3464d38:	0f 1f 84 00 00 00 00 
+ 3464d3f:	00 
+ 3464d40:	4c 89 c7             	mov    %r8,%rdi
+ 3464d43:	4d 8b 00             	mov    (%r8),%r8
+ 3464d46:	4d 85 c0             	test   %r8,%r8
+ 3464d49:	75 f5                	jne    3464d40 <Core::MemoryManager::MapMemory(void**, unsigned long, unsigned long, Core::MemoryProt, Core::MemoryMapFlags, Core::VMAType, std::__1::basic_string_view<char, std::__1::char_traits<char> >, bool, unsigned long, unsigned long)+0x4a0>
+ 3464d4b:	eb b3                	jmp    3464d00 <Core::MemoryManager::MapMemory(void**, unsigned long, unsigned long, Core::MemoryProt, Core::MemoryMapFlags, Core::VMAType, std::__1::basic_string_view<char, std::__1::char_traits<char> >, bool, unsigned long, unsigned long)+0x460>
+ 3464d4d:	0f 1f 00             	nopl   (%rax)
+ 3464d50:	48 8b 7a 10          	mov    0x10(%rdx),%rdi
+ 3464d54:	48 39 17             	cmp    %rdx,(%rdi)
+ 3464d57:	48 89 fa             	mov    %rdi,%rdx
+ 3464d5a:	75 f4                	jne    3464d50 <Core::MemoryManager::MapMemory(void**, unsigned long, unsigned long, Core::MemoryProt, Core::MemoryMapFlags, Core::VMAType, std::__1::basic_string_view<char, std::__1::char_traits<char> >, bool, unsigned long, unsigned long)+0x4b0>
+ 3464d5c:	eb a2                	jmp    3464d00 <Core::MemoryManager::MapMemory(void**, unsigned long, unsigned long, Core::MemoryProt, Core::MemoryMapFlags, Core::VMAType, std::__1::basic_string_view<char, std::__1::char_traits<char> >, bool, unsigned long, unsigned long)+0x460>
+ 3464d5e:	41 f6 c4 10          	test   $0x10,%r12b
+ 3464d62:	75 5a                	jne    3464dbe <Core::MemoryManager::MapMemory(void**, unsigned long, unsigned long, Core::MemoryProt, Core::MemoryMapFlags, Core::VMAType, std::__1::basic_string_view<char, std::__1::char_traits<char> >, bool, unsigned long, unsigned long)+0x51e>
+ 3464d64:	48 8b 84 24 b8 01 00 	mov    0x1b8(%rsp),%rax
+ 3464d6b:	00 
+ 3464d6c:	4d 85 ff             	test   %r15,%r15
+ 3464d6f:	48 be 00 00 00 00 02 	movabs $0x200000000,%rsi
+ 3464d76:	00 00 00 
+ 3464d79:	49 0f 45 f7          	cmovne %r15,%rsi
+ 3464d7d:	48 85 c0             	test   %rax,%rax
+ 3464d80:	48 89 b4 24 98 00 00 	mov    %rsi,0x98(%rsp)
+ 3464d87:	00 
+ 3464d88:	b9 00 40 00 00       	mov    $0x4000,%ecx
+ 3464d8d:	0f 45 c8             	cmovne %eax,%ecx
+ 3464d90:	48 8b 5c 24 08       	mov    0x8(%rsp),%rbx
+ 3464d95:	48 89 df             	mov    %rbx,%rdi
+ 3464d98:	4c 89 ea             	mov    %r13,%rdx
+ 3464d9b:	e8 40 13 00 00       	call   34660e0 <Core::MemoryManager::SearchFree(unsigned long, unsigned long, unsigned int)>
+ 3464da0:	48 89 d9             	mov    %rbx,%rcx
+ 3464da3:	49 89 c7             	mov    %rax,%r15
+ 3464da6:	48 89 84 24 98 00 00 	mov    %rax,0x98(%rsp)
+ 3464dad:	00 
+ 3464dae:	48 83 f8 ff          	cmp    $0xffffffffffffffff,%rax
+ 3464db2:	75 18                	jne    3464dcc <Core::MemoryManager::MapMemory(void**, unsigned long, unsigned long, Core::MemoryProt, Core::MemoryMapFlags, Core::VMAType, std::__1::basic_string_view<char, std::__1::char_traits<char> >, bool, unsigned long, unsigned long)+0x52c>
+ 3464db4:	bb 0c 00 02 80       	mov    $0x8002000c,%ebx
+ 3464db9:	e9 71 0f 00 00       	jmp    3465d2f <Core::MemoryManager::MapMemory(void**, unsigned long, unsigned long, Core::MemoryProt, Core::MemoryMapFlags, Core::VMAType, std::__1::basic_string_view<char, std::__1::char_traits<char> >, bool, unsigned long, unsigned long)+0x148f>
+ 3464dbe:	45 84 e4             	test   %r12b,%r12b
+ 3464dc1:	48 8b 4c 24 08       	mov    0x8(%rsp),%rcx
+ 3464dc6:	0f 88 8b 07 00 00    	js     3465557 <Core::MemoryManager::MapMemory(void**, unsigned long, unsigned long, Core::MemoryProt, Core::MemoryMapFlags, Core::VMAType, std::__1::basic_string_view<char, std::__1::char_traits<char> >, bool, unsigned long, unsigned long)+0xcb7>
+ 3464dcc:	48 8b 54 24 28       	mov    0x28(%rsp),%rdx
+ 3464dd1:	4a 8d 04 3a          	lea    (%rdx,%r15,1),%rax
+ 3464dd5:	48 c1 e8 28          	shr    $0x28,%rax
+ 3464dd9:	75 14                	jne    3464def <Core::MemoryManager::MapMemory(void**, unsigned long, unsigned long, Core::MemoryProt, Core::MemoryMapFlags, Core::VMAType, std::__1::basic_string_view<char, std::__1::char_traits<char> >, bool, unsigned long, unsigned long)+0x54f>
+ 3464ddb:	48 8b b9 38 01 00 00 	mov    0x138(%rcx),%rdi
+ 3464de2:	4c 89 fe             	mov    %r15,%rsi
+ 3464de5:	e8 96 c1 1c 00       	call   3630f80 <Vulkan::Rasterizer::UnmapMemory(unsigned long, unsigned long)>
+ 3464dea:	48 8b 4c 24 08       	mov    0x8(%rsp),%rcx
+ 3464def:	48 8d 99 88 00 00 00 	lea    0x88(%rcx),%rbx
+ 3464df6:	48 89 5c 24 40       	mov    %rbx,0x40(%rsp)
+ 3464dfb:	c6 44 24 48 01       	movb   $0x1,0x48(%rsp)
+ 3464e00:	48 89 9c 24 d0 00 00 	mov    %rbx,0xd0(%rsp)
+ 3464e07:	00 
+ 3464e08:	c6 84 24 d8 00 00 00 	movb   $0x1,0xd8(%rsp)
+ 3464e0f:	01 
+ 3464e10:	48 89 df             	mov    %rbx,%rdi
+ 3464e13:	49 89 cd             	mov    %rcx,%r13
+ 3464e16:	e8 35 30 76 ff       	call   2bc7e50 <_ZNSt3__15mutex4lockEv$plt>
+ 3464e1b:	4c                   	rex.WR
+ 3464e1c:	8d                   	.byte 0x8d
+ 3464e1d:	b4 24                	mov    $0x24,%ah
+ 3464e1f:	98                   	cwtl
