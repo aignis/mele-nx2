@@ -1,0 +1,192 @@
+{
+  "task": "T2219",
+  "status": "RECIPE_ONLY_WAITING_E1_E3_NO_LINK",
+  "integration_start": "16001742275c7c0dc8a4097aab560f5d0b4fcf4b",
+  "reference_commit": "c9856893f1301d2aaed188e560e06a13599a8154",
+  "reference_inventory": {
+    "path": "metadata/tasks/T2190/recipe.json",
+    "git_blob": "41dac7f23885b958d7dc3e837e378201f7fd87f0",
+    "sha256": "219ae8e7bd69bb3a622c68d77b0c827eee253de0f567191251b4619a1fbd77d5",
+    "switch_inputs": 535
+  },
+  "reference_artifacts": {
+    "out/t2181-f2/F2-sinBucket-ME1.elf": {
+      "bytes": 408070848,
+      "sha256": "b9ea3b50c246a5c941a472ee7448b335197c6e53e2caf30d457a3f75a2d79727"
+    },
+    "out/t2181-f2/F2-sinBucket-ME1-nx2.elf": {
+      "bytes": 408070848,
+      "sha256": "5c5ff2aaa07d9238b13e85679b441d4c1014505b50007ce95ef99b7a277f71d8"
+    },
+    "out/t2181-f2/F2-sinBucket-ME1.nro": {
+      "bytes": 182751288,
+      "sha256": "893c8909a89c535f132f70d523ab2690138ecd4b341553aa86bc4415c8b40594"
+    },
+    "out/t2181-f2/F2-sinBucket-ME1.map": {
+      "bytes": 27940554,
+      "sha256": "efca18ebbc2401e388aab4265a299bb5dc124169b6acc43ad6d4ddfca6ce632c"
+    },
+    "out/t2181-f2/libvideocore-f2.a": {
+      "bytes": 163357376,
+      "sha256": "c39c5846ddac01e902a4a15c75c0e75d1e44a327c702003aa2bdfd1dbb838579"
+    },
+    "out/t2181-f2/link-command.json": {
+      "bytes": 10695,
+      "sha256": "101fa91b44a5a77888d5ce06cec9c5f804ff98bff0f7dbbbbbef52efc30960c5"
+    },
+    "out/t2181-f2/link-index.json": {
+      "bytes": 72374,
+      "sha256": "2fa1765eec5b527c03a948a5659156fbb78f408b61dd5d2a40174ede5e377402"
+    },
+    "out/t2181-f2/configuration.json": {
+      "bytes": 488,
+      "sha256": "c638b92c3e21ac95fd85a4027f201b6761a5cb46f34b3687c87da23d89d59b79"
+    },
+    "out/t2181-f2/CUSA19500-submit-draw-interval.cfg": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "out/t2181-f2/objects.json": {
+      "bytes": 4177,
+      "sha256": "d5871562fe7363395b4ef86a4e0d30b679f7579fa1fb20abcda58eaf1dcf9cc0"
+    },
+    "out/t2181-f2/recipe.json": {
+      "bytes": 66198,
+      "sha256": "cfbd270ae11e7298c0714b96218f3ab8921ff7b010e619f71a2a650117486d37"
+    },
+    "out/t2181-f2/qemu.json": {
+      "bytes": 873,
+      "sha256": "c8f855cb4795935f991d60ab9807e501fc7a0a24c6abc10abdce2d86ea898c92"
+    },
+    "out/t2181-f2/check_nro.log": {
+      "bytes": 1326,
+      "sha256": "46539985648bf713583d4af40cb8050f5a03465a663dcac9b2b4aea7048fd20d"
+    },
+    "out/t2181-f2/startup-dossier.json": {
+      "bytes": 11767,
+      "sha256": "2196c424ece6b7be65e902dc35a3fad17b3941facb9352e67296dc5338f646a3"
+    },
+    "out/t2181-f2/accumulated-delta.json": {
+      "bytes": 56841,
+      "sha256": "6caec36fb66ae93ce82eece98446de3d7b7aaf1aacadb26f89c78cb447fc8db2"
+    },
+    "out/t2181-f2/receipt.json": {
+      "bytes": 147374,
+      "sha256": "6a1260a75a707cb02582d7280755f5fb0f544894bddfce7567b51e078088d5e4"
+    },
+    "out/t2181-f2/backend.cpp.o": {
+      "bytes": 1476976,
+      "sha256": "d6ac50747396f082091d43dbff7a8088ec630b8a3a4228312d8e537e491eaf0d"
+    },
+    "out/t2181-f2/backend.cpp.o.receipt.json": {
+      "bytes": 235116,
+      "sha256": "c0189b29fc70d83e547497cf5a1b722ca0556eded2cf9d0c5e3a48721fa07728"
+    },
+    "out/t2181-f2/src__video_core__buffer_cache__buffer_cache.cpp.o": {
+      "bytes": 1621600,
+      "sha256": "330bea0cb38c97bf72e7acaa17678e56e256a311d8166011c3311089c841857b"
+    },
+    "out/t2181-f2/src__video_core__buffer_cache__buffer_cache.cpp.o.receipt.json": {
+      "bytes": 166037,
+      "sha256": "73bed6003d02e3a9fd0783161b5ca13389e46f45dec9a8943952879d876e86c2"
+    },
+    "out/t2181-f2/src__video_core__amdgpu__liverpool.cpp.o": {
+      "bytes": 525184,
+      "sha256": "86b0089f961bfcf0b5977a9dd4991895093b906a5be2d7b3eed88e6fc6a9649c"
+    },
+    "out/t2181-f2/src__video_core__amdgpu__liverpool.cpp.o.receipt.json": {
+      "bytes": 149189,
+      "sha256": "c84377bcd570cf0ded073376be37d963ec38b0aead08722bcddff02ceb074f0f"
+    },
+    "out/t2181-f2/src__video_core__renderer_vulkan__vk_rasterizer.cpp.o": {
+      "bytes": 420016,
+      "sha256": "d011141ee546e145ca7ceae0af6d201665357634f5c5a69d4b34e231f44d1779"
+    },
+    "out/t2181-f2/src__video_core__renderer_vulkan__vk_rasterizer.cpp.o.receipt.json": {
+      "bytes": 221430,
+      "sha256": "9cc2d80242847a816616a54fcb974c6df83a3af905a7c2dba109dc78c5026afb"
+    },
+    "out/t2181-f2/src__video_core__renderer_vulkan__vk_shader_hle.cpp.o": {
+      "bytes": 215952,
+      "sha256": "7963bf966b15c680f65dae2d80d05ced8f12874e8790d69ddc83382f713e3ae4"
+    },
+    "out/t2181-f2/src__video_core__renderer_vulkan__vk_shader_hle.cpp.o.receipt.json": {
+      "bytes": 205037,
+      "sha256": "9c6fe75aa568c7f2fb08fb37239c660893546916f9157c9ffe34c4146b76e201"
+    },
+    "out/t2181-f2/src__video_core__texture_cache__texture_cache.cpp.o": {
+      "bytes": 683088,
+      "sha256": "6b3c45c42473eb0781a9c0dd147c8189b40c7546daffda0ca0fb5dc8b37dbc79"
+    },
+    "out/t2181-f2/src__video_core__texture_cache__texture_cache.cpp.o.receipt.json": {
+      "bytes": 190303,
+      "sha256": "4c450a822dd43e382c489fc20b21080aaa805cb77b106a373fbfe2b6c6aab641"
+    }
+  },
+  "reference_configuration": {
+    "recipe": "metadata/tasks/T2181/recipe.json",
+    "link": "out/t2181-f2/link-command.json",
+    "index": "out/t2181-f2/link-index.json",
+    "interval": 0,
+    "configuration": "out/t2181-f2/configuration.json",
+    "sd_configuration": "/switch/CUSA19500-submit-draw-interval.cfg",
+    "old_profiler": "Retain exact F2 OFF archive; no historical active profiler, SIGALRM sampler or profiler template substitution."
+  },
+  "pending_deliveries": {
+    "E3": "T2217 instrumentation object manifest, compile receipts, approved member-level replacement/addition list, dependencies and capture API contract",
+    "E1": "Validated runtime manifest, compile receipts, fast semantic tests, capture API compatibility and approved object-level replacement/addition list"
+  },
+  "substitution_policy": [
+    "No link until BOTH deliveries are complete, published and validated; absence is a hard failure, never fallback.",
+    "Create an explicit allowlist from reviewed E3 instrumentation and E1 runtime manifests before composition; this recipe authorizes no guessed object names.",
+    "For each replacement record role, archive/member or response token index, old/new SHA256, source repository/commit, object path, compile receipt and approval. Additions require explicit dependency justification and role.",
+    "Retain exact corpus and dispatch/function tables by hash and order. No regeneration, PF, F3, scheduler optimization, renderer behavior change, flags change or unrelated object replacement.",
+    "Archive edits must preserve every unapproved member byte/hash and member order; record duplicate member names by occurrence and reject ambiguous replacement. Hash equality of an entire changed archive alone is insufficient.",
+    "Verify clean source blob identity, remote commits and compile_with_receipt coverage for every new/changed object, including headers/toolchain/ABI; reject undeclared dependencies or symbol collisions.",
+    "Record all inherited inputs as conserved by hash, source-to-object provenance unaccredited where applicable; PARTIAL_DIAGNOSTIC only, no global provenance PASS."
+  ],
+  "capture_contract": {
+    "state": "PROPOSED_REQUIRE_E1_E3_IMPLEMENTATION_RECEIPTS_NOT_AVAILABLE_YET",
+    "activation": "Default disabled. Require an explicit user capture request, validated by runtime, with unique run_id and bounded duration/capacity. No automatic capture on boot. Exact config filename, key syntax and button binding must be supplied and tested by E1/E3, not assumed by this recipe.",
+    "sd_output": "Dedicated sdmc:/me1/runs/<build_id>/<run_id>/; use exclusive creation, reject reused/unsafe IDs, never overwrite a prior run. Emit initial manifest/status before collection and terminal manifest on stop/error; flush/close and expose completed marker before collection/archive by tools/sw2_ftp.",
+    "identity": [
+      "task T2219, reference F2 commit/NRO hash, diagnostic build commit/NRO hash supplied at packaging, object-manifest hash",
+      "unique run_id, capture settings and activation reason, start/end monotonic ticks and clock frequency, game/save/camera/window identity",
+      "thread TID plus lifetime/generation and role evidence; unknown identity remains unknown, no TID reuse conflation"
+    ],
+    "events": [
+      "thread lifecycle and CPU accounting for every enumerated application thread; expose OS/system-thread visibility limitations",
+      "wait begin/end and type/resource identity, missing pairs and unknown waits; distinguish wall wait from CPU samples and lock PCs",
+      "timestamp, producer thread, sequence number, event schema/version; cross-thread clock consistency"
+    ],
+    "quality": [
+      "per-thread/event attempted, recorded, dropped and buffer high-water counts, overflow policy, missing pairs and coverage gaps",
+      "enumerated versus observed threads and reasons for absent measurements; never replace unavailable values with zero",
+      "capture and writer CPU time, memory/buffer size, bytes/write rate, flush latency, timer resolution and event cost; output I/O included in overhead",
+      "visible startup self-check and state/error/result until user button acknowledgement; disabled/failed/stopped states logged, no silent inactive run"
+    ],
+    "failure_policy": "Invalid activation, SD unavailable, overflow or writer failure must be visible and recorded where possible; preserve game semantics, bound buffers and document losses. No optimization or claim of critical path from incomplete traces."
+  },
+  "composition_steps": [
+    "Verify reference_artifacts and all 535 Switch inputs against frozen T2190 inventory; reject drift before substitution. Keep original F2 NRO and cfg unchanged and independently restorable.",
+    "Clone T2181 link-command command/env, response token order, wrappers, libraries, NACP and configuration. Do not execute scripts/t2181/compose.py unchanged (it rebuilds historical sources).",
+    "Materialize only approved input substitutions into fresh response files; retain corpus.rsp content exactly. Keep all other tokens except output/map/fresh response paths unchanged. Record complete token diff.",
+    "Objects/temporaries /tmp/me1-build/t2219; link outputs /mnt/v/masseffect/build/t2219; preserved finals out/t2219-thread-diagnostic. No writing F2/F3 artifacts.",
+    "Clean run-link, same scripts/patch_replay_libgcc.py and elf2nro/NACP as T2181; capture raw/patched ELF, NRO/map hashes and selected object hashes before/after link.",
+    "Package diagnostic under distinct filename alongside F2 reference. Reversal selects exact F2/893c8909 NRO and cfg0 and removes only diagnostic activation request after backing it up; do not overwrite reference or existing runs."
+  ],
+  "gates": {
+    "tests": "E1 runtime and E3 instrumentation focused tests, including capture OFF/ON, thread reuse, missing events, overflow, SD errors and visible self-check. No inherited PASS for changed objects.",
+    "qemu": "Replay all commands in out/t2181-f2/qemu.json to fresh outputs and compare every expected hash (64 cases); runtime/instrumentation-specific equivalence supplied by owners.",
+    "check_nro": "scripts/check_nro.py with new ELF/NRO, compile receipts/provenance manifest and --diagnostic-delivery --visible-self-check; expose inherited gaps.",
+    "isa": "Fresh full executable ISA audit via scripts/t2176/audit.py (materialize dependency as needed), changed-object audit and startup/global-call gates; no inherited ISA PASS.",
+    "startup": "T2181 startup template: 554 LOAD baseline, 3 PT_LOAD, resolved strong lift_heap_dispatch, constructors/wrappers and no active old profiler; explain any diagnostic-only delta.",
+    "review": "One review bound to exact final hashes before E4 delivery; no incomplete candidate.",
+    "physical": "Same restored Normandy save/camera and stationary windows: F2 baseline, diagnostic capture OFF, diagnostic capture ON; 3x60s after stabilization. Report SubmitFlip/s, CPU per thread/frame, waits, dispersion, losses, buffer memory and capture/writer overhead. No optimization acceptance sought."
+  },
+  "limits": [
+    "This recipe performs no compilation, link, generation, console capture, upload or F3 modification.",
+    "All-threads coverage and wait completeness must be demonstrated by delivered implementation; this recipe does not claim either.",
+    "Thor CPU evidence and physical Switch evidence remain separate; no unmeasured critical-path or performance conclusion."
+  ]
+}
