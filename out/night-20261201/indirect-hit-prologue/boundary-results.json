@@ -1,0 +1,294 @@
+{
+  "status": "PASS_FULL_ABI_REJECT_BOUNDARIES_AND_MUTANTS",
+  "cases_per_mode": 2304,
+  "seeds": 8,
+  "NZCV": 16,
+  "branches": 2,
+  "routes": 9,
+  "mutants_killed": 7,
+  "tests": [
+    {
+      "name": "build-boundary-OFF",
+      "rc": 0,
+      "expected_failure": false,
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-static",
+        "-no-pie",
+        "-O2",
+        "-DLIFT_INDIRECT_CACHE",
+        "-DLIFT_INDIRECT_PACKED_CACHE=1",
+        "-I/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hit-prologue",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hit-prologue/boundary.c",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hit-prologue/boundary-fixture.S",
+        "-DLIFT_INDIRECT_HIT_PROLOGUE=0",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hit-prologue/boundary-candidate.S",
+        "-o",
+        "/tmp/me1-build/t1865/boundary-OFF"
+      ]
+    },
+    {
+      "name": "boundary-OFF",
+      "rc": 0,
+      "expected_failure": false,
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/tmp/me1-build/t1865/boundary-OFF"
+      ]
+    },
+    {
+      "name": "build-boundary-ON",
+      "rc": 0,
+      "expected_failure": false,
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-static",
+        "-no-pie",
+        "-O2",
+        "-DLIFT_INDIRECT_CACHE",
+        "-DLIFT_INDIRECT_PACKED_CACHE=1",
+        "-I/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hit-prologue",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hit-prologue/boundary.c",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hit-prologue/boundary-fixture.S",
+        "-DLIFT_INDIRECT_HIT_PROLOGUE=1",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hit-prologue/boundary-candidate.S",
+        "-o",
+        "/tmp/me1-build/t1865/boundary-ON"
+      ]
+    },
+    {
+      "name": "boundary-ON",
+      "rc": 0,
+      "expected_failure": false,
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/tmp/me1-build/t1865/boundary-ON"
+      ]
+    },
+    {
+      "name": "build-mutant-omit-restore",
+      "rc": 0,
+      "expected_failure": false,
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-static",
+        "-no-pie",
+        "-O2",
+        "-DLIFT_INDIRECT_CACHE",
+        "-DLIFT_INDIRECT_PACKED_CACHE=1",
+        "-I/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hit-prologue",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hit-prologue/boundary.c",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hit-prologue/boundary-fixture.S",
+        "-DLIFT_INDIRECT_HIT_PROLOGUE=1",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hit-prologue/mutant-omit-restore.S",
+        "-o",
+        "/tmp/me1-build/t1865/mutant-omit-restore"
+      ]
+    },
+    {
+      "name": "mutant-omit-restore",
+      "rc": -6,
+      "expected_failure": true,
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/tmp/me1-build/t1865/mutant-omit-restore"
+      ]
+    },
+    {
+      "name": "build-mutant-clobber-x3",
+      "rc": 0,
+      "expected_failure": false,
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-static",
+        "-no-pie",
+        "-O2",
+        "-DLIFT_INDIRECT_CACHE",
+        "-DLIFT_INDIRECT_PACKED_CACHE=1",
+        "-I/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hit-prologue",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hit-prologue/boundary.c",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hit-prologue/boundary-fixture.S",
+        "-DLIFT_INDIRECT_HIT_PROLOGUE=1",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hit-prologue/mutant-clobber-x3.S",
+        "-o",
+        "/tmp/me1-build/t1865/mutant-clobber-x3"
+      ]
+    },
+    {
+      "name": "mutant-clobber-x3",
+      "rc": -6,
+      "expected_failure": true,
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/tmp/me1-build/t1865/mutant-clobber-x3"
+      ]
+    },
+    {
+      "name": "build-mutant-clobber-x17",
+      "rc": 0,
+      "expected_failure": false,
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-static",
+        "-no-pie",
+        "-O2",
+        "-DLIFT_INDIRECT_CACHE",
+        "-DLIFT_INDIRECT_PACKED_CACHE=1",
+        "-I/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hit-prologue",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hit-prologue/boundary.c",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hit-prologue/boundary-fixture.S",
+        "-DLIFT_INDIRECT_HIT_PROLOGUE=1",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hit-prologue/mutant-clobber-x17.S",
+        "-o",
+        "/tmp/me1-build/t1865/mutant-clobber-x17"
+      ]
+    },
+    {
+      "name": "mutant-clobber-x17",
+      "rc": -6,
+      "expected_failure": true,
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/tmp/me1-build/t1865/mutant-clobber-x17"
+      ]
+    },
+    {
+      "name": "build-mutant-wrong-stack",
+      "rc": 0,
+      "expected_failure": false,
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-static",
+        "-no-pie",
+        "-O2",
+        "-DLIFT_INDIRECT_CACHE",
+        "-DLIFT_INDIRECT_PACKED_CACHE=1",
+        "-I/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hit-prologue",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hit-prologue/boundary.c",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hit-prologue/boundary-fixture.S",
+        "-DLIFT_INDIRECT_HIT_PROLOGUE=1",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hit-prologue/mutant-wrong-stack.S",
+        "-o",
+        "/tmp/me1-build/t1865/mutant-wrong-stack"
+      ]
+    },
+    {
+      "name": "mutant-wrong-stack",
+      "rc": -11,
+      "expected_failure": true,
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/tmp/me1-build/t1865/mutant-wrong-stack"
+      ]
+    },
+    {
+      "name": "build-mutant-low32-key",
+      "rc": 0,
+      "expected_failure": false,
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-static",
+        "-no-pie",
+        "-O2",
+        "-DLIFT_INDIRECT_CACHE",
+        "-DLIFT_INDIRECT_PACKED_CACHE=1",
+        "-I/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hit-prologue",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hit-prologue/boundary.c",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hit-prologue/boundary-fixture.S",
+        "-DLIFT_INDIRECT_HIT_PROLOGUE=1",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hit-prologue/mutant-low32-key.S",
+        "-o",
+        "/tmp/me1-build/t1865/mutant-low32-key"
+      ]
+    },
+    {
+      "name": "mutant-low32-key",
+      "rc": -6,
+      "expected_failure": true,
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/tmp/me1-build/t1865/mutant-low32-key"
+      ]
+    },
+    {
+      "name": "build-mutant-omit-diag",
+      "rc": 0,
+      "expected_failure": false,
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-static",
+        "-no-pie",
+        "-O2",
+        "-DLIFT_INDIRECT_CACHE",
+        "-DLIFT_INDIRECT_PACKED_CACHE=1",
+        "-I/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hit-prologue",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hit-prologue/boundary.c",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hit-prologue/boundary-fixture.S",
+        "-DLIFT_INDIRECT_HIT_PROLOGUE=1",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hit-prologue/mutant-omit-diag.S",
+        "-o",
+        "/tmp/me1-build/t1865/mutant-omit-diag"
+      ]
+    },
+    {
+      "name": "mutant-omit-diag",
+      "rc": -6,
+      "expected_failure": true,
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/tmp/me1-build/t1865/mutant-omit-diag"
+      ]
+    },
+    {
+      "name": "build-mutant-clobber-flags",
+      "rc": 0,
+      "expected_failure": false,
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-static",
+        "-no-pie",
+        "-O2",
+        "-DLIFT_INDIRECT_CACHE",
+        "-DLIFT_INDIRECT_PACKED_CACHE=1",
+        "-I/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hit-prologue",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hit-prologue/boundary.c",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hit-prologue/boundary-fixture.S",
+        "-DLIFT_INDIRECT_HIT_PROLOGUE=1",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hit-prologue/mutant-clobber-flags.S",
+        "-o",
+        "/tmp/me1-build/t1865/mutant-clobber-flags"
+      ]
+    },
+    {
+      "name": "mutant-clobber-flags",
+      "rc": -6,
+      "expected_failure": true,
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/tmp/me1-build/t1865/mutant-clobber-flags"
+      ]
+    }
+  ],
+  "limits": [
+    "Reject-cut interception is a test-only branch after actual macro restore; does not replace real provider slow-route banks",
+    "Linux TLS; no Horizon exception delivery claim"
+  ]
+}

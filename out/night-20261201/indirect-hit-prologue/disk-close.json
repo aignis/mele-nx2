@@ -1,0 +1,13 @@
+﻿{
+    "free_bytes":  {
+                       "V":  327961804800,
+                       "C":  285766393856
+                   },
+    "utc":  "2026-12-02T04:20:10.5439370Z",
+    "ubuntu_vhdx":  [
+                        {
+                            "FullName":  "C:\\Users\\halco\\AppData\\Local\\Packages\\CanonicalGroupLimited.Ubuntu_79rhkp1fndgsc\\LocalState\\ext4.vhdx",
+                            "Length":  228244586496
+                        }
+                    ]
+}

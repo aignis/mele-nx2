@@ -1,8 +1,8 @@
 {
   "task": "T1865",
   "interface": "indirect-hit-prologue-compose-v1",
-  "status": "HEADER_PREPARING_ISOLATED_PILOT",
-  "objects_ready": false,
+  "status": "OBJECTS_READY_ISOLATED_BANKS_PASS",
+  "objects_ready": true,
   "global_pass": false,
   "parent": "out/night-20261201/I06-packed-cache/verification.json",
   "parent_source": "out/night-20261201/packed-cache-asm/candidate.S",
@@ -10,5 +10,43 @@
   "activation": "LIFT_INDIRECT_HIT_PROLOGUE default0; active only packed=1 and STATS undefined; otherwise exact parent path",
   "allowed_substitution": "bare_dispatch_guest.o only, NOT COMPOSED",
   "scope": "isolated objects and real ABI banks; no link/NRO/FTP/I06 edits",
-  "utc": "2026-12-02T04:13:37.619338+00:00"
+  "utc": "2026-12-02T04:13:37.619338+00:00",
+  "delivery_classification": "PARTIAL_DIAGNOSTIC",
+  "source_commit": "0c67dacf83744a4d56ccba82d82c88c0a7b6a4ae",
+  "substitution": [
+    {
+      "name": "bare_dispatch_guest.o",
+      "before": {
+        "path": "out/night-20261201/packed-cache-asm/ON.o",
+        "sha256": "0133e8219a8a5275a1a1bb96786b67212dc037d2c8c03b476561fc53a6518df3"
+      },
+      "after": {
+        "path": "out/night-20261201/indirect-hit-prologue/ON.o",
+        "sha256": "e4d336e7904bacd30ef1f50a2e23b0d4ba2ec5cebd33c63ec265373653f22d5b"
+      },
+      "receipt": "out/night-20261201/indirect-hit-prologue/ON.receipt.json"
+    }
+  ],
+  "evidence": {
+    "bank-results.json": "73cc2d9c75630c051e93f52d7815c7582d15051a94fcd1957bd7bcb252a679ab",
+    "boundary-results.json": "f8aea453e1224fefc61a120aca2deeb9fa90ad29a6842e2a64a11f78784a47b0",
+    "object-equivalence.json": "89cc63e45677de698bcb6fd762a6d46c8ce1408b8627fe038ca318d4f42cf34a",
+    "stack-cfg.json": "e53a408f1f60bc57a0e81bbd872eceb2c107c2f2aec472da00e19c9e9a907ba4",
+    "async-contract.json": "508c097560ce22817e4953c5155f8b7253e3a478e0159fe1d47913bf91666952",
+    "ON.isa.json": "4c09be1387ef926aaee23dd3de59fb50e293d93aaab6a3bafecbf8850aa3ba37"
+  },
+  "I06_unchanged": true,
+  "OFF_identity": "Allocated sections, symbols and executable relocations identical; debug information differs due isolated source lines/path.",
+  "static_only_savings": "3 instructions per packed hit (2 spill/load plus1 address ADD); no cycles/FPS claim",
+  "remaining_gates": [
+    "No composition authorized or performed; eventual link/check_nro/ISA/final layout/startup inherited gates",
+    "Inherited I06 objects not all source-to-object accredited; global_pass remains false"
+  ],
+  "limits": [
+    "No physical asynchronous capture/resume or fault injection run; Linux/QEMU functional banks plus emitted CFG and inherited platform contract only.",
+    "No claim that externally modified context, arbitrary longjmp from debugger or manual resume from fatal exception handler is supported.",
+    "No generic CFI/unwind certification beyond unchanged actual terminal diagnostic path; final linked addresses/ISA/startup remain later composition gates.",
+    "T1861 old RMIF activation restriction is not changed by this task."
+  ],
+  "object_receipts_verified": true
 }

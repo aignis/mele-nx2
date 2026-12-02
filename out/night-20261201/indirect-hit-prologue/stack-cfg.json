@@ -1,0 +1,449 @@
+{
+  "status": "PASS_ALL_EMITTED_FAST_CFG_EDGES",
+  "functions": [
+    {
+      "symbol": "_recomp_indirect_call",
+      "root": "0x0",
+      "reachable_states": [
+        {
+          "offset": "0x0",
+          "instruction": "stp x1, x2, [sp, #-16]!",
+          "sp_delta_before": 0
+        },
+        {
+          "offset": "0x4",
+          "instruction": "adrp x1, 0 <lift_fast_diag_block>",
+          "sp_delta_before": -16
+        },
+        {
+          "offset": "0x8",
+          "instruction": "add x1, x1, #0x0",
+          "sp_delta_before": -16
+        },
+        {
+          "offset": "0xc",
+          "instruction": "ldar w2, [x1]",
+          "sp_delta_before": -16
+        },
+        {
+          "offset": "0x10",
+          "instruction": "cbnz w2, 98 <_recomp_indirect_call+0x98>",
+          "sp_delta_before": -16
+        },
+        {
+          "offset": "0x14",
+          "instruction": "adrp x1, 0 <recomp_sample_enabled>",
+          "sp_delta_before": -16
+        },
+        {
+          "offset": "0x18",
+          "instruction": "add x1, x1, #0x0",
+          "sp_delta_before": -16
+        },
+        {
+          "offset": "0x1c",
+          "instruction": "ldar w2, [x1]",
+          "sp_delta_before": -16
+        },
+        {
+          "offset": "0x20",
+          "instruction": "cbnz w2, 98 <_recomp_indirect_call+0x98>",
+          "sp_delta_before": -16
+        },
+        {
+          "offset": "0x24",
+          "instruction": "eor x16, x0, x0, lsr #12",
+          "sp_delta_before": -16
+        },
+        {
+          "offset": "0x28",
+          "instruction": "and x16, x16, #0xfff",
+          "sp_delta_before": -16
+        },
+        {
+          "offset": "0x2c",
+          "instruction": "adrp x1, 20000 <recomp_indirect_packed_cache>",
+          "sp_delta_before": -16
+        },
+        {
+          "offset": "0x30",
+          "instruction": "add x1, x1, #0x0",
+          "sp_delta_before": -16
+        },
+        {
+          "offset": "0x34",
+          "instruction": "ldr x2, [x1, x16, lsl #3]",
+          "sp_delta_before": -16
+        },
+        {
+          "offset": "0x38",
+          "instruction": "mov w16, w2",
+          "sp_delta_before": -16
+        },
+        {
+          "offset": "0x3c",
+          "instruction": "eor x16, x16, x0",
+          "sp_delta_before": -16
+        },
+        {
+          "offset": "0x40",
+          "instruction": "cbnz x16, 98 <_recomp_indirect_call+0x98>",
+          "sp_delta_before": -16
+        },
+        {
+          "offset": "0x44",
+          "instruction": "lsr x16, x2, #32",
+          "sp_delta_before": -16
+        },
+        {
+          "offset": "0x48",
+          "instruction": "cbz x16, 98 <_recomp_indirect_call+0x98>",
+          "sp_delta_before": -16
+        },
+        {
+          "offset": "0x4c",
+          "instruction": "adrp x1, 0 <_start>",
+          "sp_delta_before": -16
+        },
+        {
+          "offset": "0x50",
+          "instruction": "add x1, x1, #0x0",
+          "sp_delta_before": -16
+        },
+        {
+          "offset": "0x54",
+          "instruction": "add x16, x1, x16",
+          "sp_delta_before": -16
+        },
+        {
+          "offset": "0x58",
+          "instruction": "mrs x1, tpidrro_el0",
+          "sp_delta_before": -16
+        },
+        {
+          "offset": "0x5c",
+          "instruction": "ldr x1, [x1, #504]",
+          "sp_delta_before": -16
+        },
+        {
+          "offset": "0x60",
+          "instruction": "mov x2, x1",
+          "sp_delta_before": -16
+        },
+        {
+          "offset": "0x64",
+          "instruction": "add x2, x2, #0x0, lsl #12",
+          "sp_delta_before": -16
+        },
+        {
+          "offset": "0x68",
+          "instruction": "add x2, x2, #0x0",
+          "sp_delta_before": -16
+        },
+        {
+          "offset": "0x6c",
+          "instruction": "ldr w2, [x2]",
+          "sp_delta_before": -16
+        },
+        {
+          "offset": "0x70",
+          "instruction": "cbnz w2, 90 <_recomp_indirect_call+0x90>",
+          "sp_delta_before": -16
+        },
+        {
+          "offset": "0x74",
+          "instruction": "add x1, x1, #0x0, lsl #12",
+          "sp_delta_before": -16
+        },
+        {
+          "offset": "0x78",
+          "instruction": "add x1, x1, #0x0",
+          "sp_delta_before": -16
+        },
+        {
+          "offset": "0x7c",
+          "instruction": "ldr w2, [x1]",
+          "sp_delta_before": -16
+        },
+        {
+          "offset": "0x80",
+          "instruction": "cbz w2, 98 <_recomp_indirect_call+0x98>",
+          "sp_delta_before": -16
+        },
+        {
+          "offset": "0x84",
+          "instruction": "sub w2, w2, #0x1",
+          "sp_delta_before": -16
+        },
+        {
+          "offset": "0x88",
+          "instruction": "cbz w2, 98 <_recomp_indirect_call+0x98>",
+          "sp_delta_before": -16
+        },
+        {
+          "offset": "0x8c",
+          "instruction": "str w2, [x1]",
+          "sp_delta_before": -16
+        },
+        {
+          "offset": "0x90",
+          "instruction": "ldp x1, x2, [sp], #16",
+          "sp_delta_before": -16
+        },
+        {
+          "offset": "0x94",
+          "instruction": "br x16",
+          "sp_delta_before": 0
+        },
+        {
+          "offset": "0x98",
+          "instruction": "ldp x1, x2, [sp], #16",
+          "sp_delta_before": -16
+        },
+        {
+          "offset": "0x9c",
+          "instruction": "sub sp, sp, #0x260",
+          "sp_delta_before": 0
+        }
+      ],
+      "exits": [
+        {
+          "kind": "hit",
+          "offset": "0x94",
+          "sp_delta": 0
+        },
+        {
+          "kind": "reject_to_SAVE",
+          "offset": "0x9c",
+          "sp_delta": 0
+        }
+      ],
+      "all_paths_balanced": true,
+      "all_intermediate_SP_aligned": true,
+      "no_NZCV_writes": true,
+      "x3_x17_untouched": true
+    },
+    {
+      "symbol": "_recomp_indirect_jump",
+      "root": "0x23c",
+      "reachable_states": [
+        {
+          "offset": "0x0",
+          "instruction": "stp x1, x2, [sp, #-16]!",
+          "sp_delta_before": 0
+        },
+        {
+          "offset": "0x4",
+          "instruction": "adrp x1, 0 <lift_fast_diag_block>",
+          "sp_delta_before": -16
+        },
+        {
+          "offset": "0x8",
+          "instruction": "add x1, x1, #0x0",
+          "sp_delta_before": -16
+        },
+        {
+          "offset": "0xc",
+          "instruction": "ldar w2, [x1]",
+          "sp_delta_before": -16
+        },
+        {
+          "offset": "0x10",
+          "instruction": "cbnz w2, 2d4 <_recomp_indirect_jump+0x98>",
+          "sp_delta_before": -16
+        },
+        {
+          "offset": "0x14",
+          "instruction": "adrp x1, 0 <recomp_sample_enabled>",
+          "sp_delta_before": -16
+        },
+        {
+          "offset": "0x18",
+          "instruction": "add x1, x1, #0x0",
+          "sp_delta_before": -16
+        },
+        {
+          "offset": "0x1c",
+          "instruction": "ldar w2, [x1]",
+          "sp_delta_before": -16
+        },
+        {
+          "offset": "0x20",
+          "instruction": "cbnz w2, 2d4 <_recomp_indirect_jump+0x98>",
+          "sp_delta_before": -16
+        },
+        {
+          "offset": "0x24",
+          "instruction": "eor x16, x0, x0, lsr #12",
+          "sp_delta_before": -16
+        },
+        {
+          "offset": "0x28",
+          "instruction": "and x16, x16, #0xfff",
+          "sp_delta_before": -16
+        },
+        {
+          "offset": "0x2c",
+          "instruction": "adrp x1, 20000 <recomp_indirect_packed_cache>",
+          "sp_delta_before": -16
+        },
+        {
+          "offset": "0x30",
+          "instruction": "add x1, x1, #0x0",
+          "sp_delta_before": -16
+        },
+        {
+          "offset": "0x34",
+          "instruction": "ldr x2, [x1, x16, lsl #3]",
+          "sp_delta_before": -16
+        },
+        {
+          "offset": "0x38",
+          "instruction": "mov w16, w2",
+          "sp_delta_before": -16
+        },
+        {
+          "offset": "0x3c",
+          "instruction": "eor x16, x16, x0",
+          "sp_delta_before": -16
+        },
+        {
+          "offset": "0x40",
+          "instruction": "cbnz x16, 2d4 <_recomp_indirect_jump+0x98>",
+          "sp_delta_before": -16
+        },
+        {
+          "offset": "0x44",
+          "instruction": "lsr x16, x2, #32",
+          "sp_delta_before": -16
+        },
+        {
+          "offset": "0x48",
+          "instruction": "cbz x16, 2d4 <_recomp_indirect_jump+0x98>",
+          "sp_delta_before": -16
+        },
+        {
+          "offset": "0x4c",
+          "instruction": "adrp x1, 0 <_start>",
+          "sp_delta_before": -16
+        },
+        {
+          "offset": "0x50",
+          "instruction": "add x1, x1, #0x0",
+          "sp_delta_before": -16
+        },
+        {
+          "offset": "0x54",
+          "instruction": "add x16, x1, x16",
+          "sp_delta_before": -16
+        },
+        {
+          "offset": "0x58",
+          "instruction": "mrs x1, tpidrro_el0",
+          "sp_delta_before": -16
+        },
+        {
+          "offset": "0x5c",
+          "instruction": "ldr x1, [x1, #504]",
+          "sp_delta_before": -16
+        },
+        {
+          "offset": "0x60",
+          "instruction": "mov x2, x1",
+          "sp_delta_before": -16
+        },
+        {
+          "offset": "0x64",
+          "instruction": "add x2, x2, #0x0, lsl #12",
+          "sp_delta_before": -16
+        },
+        {
+          "offset": "0x68",
+          "instruction": "add x2, x2, #0x0",
+          "sp_delta_before": -16
+        },
+        {
+          "offset": "0x6c",
+          "instruction": "ldr w2, [x2]",
+          "sp_delta_before": -16
+        },
+        {
+          "offset": "0x70",
+          "instruction": "cbnz w2, 2cc <_recomp_indirect_jump+0x90>",
+          "sp_delta_before": -16
+        },
+        {
+          "offset": "0x74",
+          "instruction": "add x1, x1, #0x0, lsl #12",
+          "sp_delta_before": -16
+        },
+        {
+          "offset": "0x78",
+          "instruction": "add x1, x1, #0x0",
+          "sp_delta_before": -16
+        },
+        {
+          "offset": "0x7c",
+          "instruction": "ldr w2, [x1]",
+          "sp_delta_before": -16
+        },
+        {
+          "offset": "0x80",
+          "instruction": "cbz w2, 2d4 <_recomp_indirect_jump+0x98>",
+          "sp_delta_before": -16
+        },
+        {
+          "offset": "0x84",
+          "instruction": "sub w2, w2, #0x1",
+          "sp_delta_before": -16
+        },
+        {
+          "offset": "0x88",
+          "instruction": "cbz w2, 2d4 <_recomp_indirect_jump+0x98>",
+          "sp_delta_before": -16
+        },
+        {
+          "offset": "0x8c",
+          "instruction": "str w2, [x1]",
+          "sp_delta_before": -16
+        },
+        {
+          "offset": "0x90",
+          "instruction": "ldp x1, x2, [sp], #16",
+          "sp_delta_before": -16
+        },
+        {
+          "offset": "0x94",
+          "instruction": "br x16",
+          "sp_delta_before": 0
+        },
+        {
+          "offset": "0x98",
+          "instruction": "ldp x1, x2, [sp], #16",
+          "sp_delta_before": -16
+        },
+        {
+          "offset": "0x9c",
+          "instruction": "sub sp, sp, #0x260",
+          "sp_delta_before": 0
+        }
+      ],
+      "exits": [
+        {
+          "kind": "hit",
+          "offset": "0x94",
+          "sp_delta": 0
+        },
+        {
+          "kind": "reject_to_SAVE",
+          "offset": "0x9c",
+          "sp_delta": 0
+        }
+      ],
+      "all_paths_balanced": true,
+      "all_intermediate_SP_aligned": true,
+      "no_NZCV_writes": true,
+      "x3_x17_untouched": true
+    }
+  ]
+}

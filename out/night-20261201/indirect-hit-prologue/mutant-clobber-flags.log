@@ -1,0 +1,2 @@
+mutant-clobber-flags: /mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hit-prologue/boundary.c:37: main: Assertion `captured.nzcv==flag_seed && captured.fpcr==0x400000 && captured.fpsr==0x10' failed.
+qemu: uncaught target signal 6 (Aborted) - core dumped
