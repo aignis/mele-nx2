@@ -12,13 +12,30 @@ extern void t8_diag_reset(void) __attribute__((weak));
 extern unsigned lift_overlay_diagnostic_count(void) __attribute__((weak));
 extern void lift_overlay_diagnostic_action(unsigned index,int delta) __attribute__((weak));
 extern void lift_overlay_diagnostic_line(unsigned index,char *dst,size_t size) __attribute__((weak));
+/* Keep the selectable range and visible viewport identical for input and HUD.
+ * Six single-line rows leave room inside the existing 16-line HUD budget. */
+static unsigned overlay_menu_count(unsigned sub) { return sub?(LIFT_RUNTIME_TRACE?12u:11u):6u; }
+static void overlay_menu_rows(char *dst,size_t n,char rows[][128],unsigned sub,unsigned sel) {
+ const unsigned count=overlay_menu_count(sub), visible=6;
+ if(sel>=count)sel=0;
+ unsigned first=sel>=visible?sel-visible+1:0;
+ if(first+visible>count)first=count>visible?count-visible:0;
+ size_t used=strlen(dst);
+ if(used<n)snprintf(dst+used,n-used,"\n%s %u-%u/%u",sub?"Avanzado":"Opciones",first+1,first+visible<count?first+visible:count,count);
+ for(unsigned i=first;i<count && i<first+visible;i++) {
+  char line[65];unsigned j=0;
+  for(;j<sizeof(line)-1 && rows[i][j];j++)line[j]=(rows[i][j]=='\n'||rows[i][j]=='\r')?' ':rows[i][j];
+  line[j]=0;
+  used=strlen(dst);if(used<n)snprintf(dst+used,n-used,"\n%c %s",sel==i?'>':' ',line[0]?line:"No disponible");
+ }
+}
 void lift_overlay_init(LiftOverlay *s) { memset(s,0,sizeof(*s)); s->config.hud=1; s->config.fps=60; s->config.refresh_ms=1000; }
 uint32_t lift_overlay_input(LiftOverlay *s,uint32_t b,uint64_t now) {
  const uint32_t chord=OVERLAY_ZL|OVERLAY_ZR|OVERLAY_MINUS, nav=OVERLAY_UP|OVERLAY_DOWN|OVERLAY_LEFT|OVERLAY_RIGHT|OVERLAY_A|OVERLAY_B;
  uint32_t down=b & ~(uint32_t)s->previous; s->previous=b;
  if ((b&chord)==chord) { if (!s->chord_armed) { s->chord_start=now; s->chord_armed=1; } else if(s->chord_armed==1 && now>=s->chord_start && now-s->chord_start>=1000000000ull) { s->open=!s->open; s->chord_armed=2; } } else s->chord_armed=0;
  if(s->open) {
-  const unsigned count=s->submenu?(LIFT_RUNTIME_TRACE?12:11):6; if(s->selected>=count)s->selected=0;
+  const unsigned count=overlay_menu_count(s->submenu); if(s->selected>=count)s->selected=0;
   if(down&OVERLAY_B) { if(s->submenu){s->submenu=0;s->selected=4;} else s->open=0; }
   else {
    if(down&OVERLAY_UP) s->selected=(s->selected+count-1)%count;
@@ -312,8 +329,8 @@ void lift_overlay_get_hud_lines(char *dst,size_t n) {
   if(sub && lift_overlay_diagnostic_line)lift_overlay_diagnostic_line(9,rows[9],128);
   if(sub)lift_overlay_resolution_line(rows[10],128,__atomic_load_n(&g_resolution_pending,__ATOMIC_ACQUIRE),g_resolution_applied);
   if(sub && LIFT_RUNTIME_TRACE)lift_trace_capture_line(rows[11],128);
-  size_t used=strlen(dst);if(used<n)snprintf(dst+used,n-used,"\n%s",sub?"Avanzado":"Opciones");
-  for(unsigned i=0;i<(sub?(LIFT_RUNTIME_TRACE?12u:11u):6u);i++){used=strlen(dst);if(used<n)snprintf(dst+used,n-used,"\n%c %s",sel==i?'>':' ',rows[i]);}
+  overlay_menu_rows(dst,n,rows,sub,sel);
+  size_t used;
   if(__atomic_load_n(&g_config_save_error,__ATOMIC_ACQUIRE)){used=strlen(dst);if(used<n)snprintf(dst+used,n-used,"\nERROR config no guardada; reintente cambio");}
   if(sub && __atomic_load_n(&g_resolution_error,__ATOMIC_ACQUIRE)){used=strlen(dst);if(used<n)snprintf(dst+used,n-used,"\nERROR perfil rechazado; ver log");}
  }
