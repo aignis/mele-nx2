@@ -1,4 +1,5 @@
 #include "lift_trace_capture.h"
+#include "lift_overlay.h"
 #include "t2217_trace.h"
 #include <cassert>
 #include <cstdio>
@@ -7,7 +8,10 @@
 #include <cerrno>
 #include <unistd.h>
 static const char *root;
-static bool fail_write,hold_seal;
+static bool fail_write,hold_seal,fail_metadata;
+static unsigned sync_calls;
+extern "C" int __real_fsync(int);
+extern "C" int __wrap_fsync(int fd){if(fail_metadata && ++sync_calls==2){errno=EIO;return -1;}return __real_fsync(fd);}
 extern "C" ssize_t __real_write(int,const void*,size_t);
 extern "C" ssize_t __wrap_write(int fd,const void *p,size_t n){if(fail_write){fail_write=false;errno=ENOSPC;return -1;}return __real_write(fd,p,n);}
 extern "C" const char *lift_session_build(){return "T2247-host";}
@@ -29,8 +33,9 @@ int main(int argc,char **argv){
  lift_trace_capture_step(100);assert(!T2217::Armed());assert(T2217::Attempts()==0);lift_trace_capture_line(line,sizeof line);assert(strstr(line,"OFF"));
  if(!strcmp(mode,"off")){lift_trace_capture_action();lift_trace_capture_step(200);assert(!T2217::Armed());return 0;}
  if(!strcmp(mode,"worker-fail")){lift_trace_capture_worker_failed();lift_trace_capture_line(line,sizeof line);assert(strstr(line,"ERROR"));lift_trace_capture_action();lift_trace_capture_step(200);assert(!T2217::Armed());return 0;}
- lift_trace_capture_action();lift_trace_capture_step(1000000000);assert(T2217::Armed());lift_trace_capture_line(line,sizeof line);assert(strstr(line,"ON"));
+ LiftOverlay ui;lift_overlay_init(&ui);ui.open=1;ui.submenu=1;ui.selected=11;lift_overlay_input(&ui,OVERLAY_A,1000000000);lift_trace_capture_step(1000000000);assert(T2217::Armed());lift_trace_capture_line(line,sizeof line);assert(strstr(line,"ON"));
  if(!strcmp(mode,"write-fail"))fail_write=true;
+ if(!strcmp(mode,"metadata-fail"))fail_metadata=true;
  for(unsigned i=1;i<=1000;i++){
   for(unsigned j=0;j<32;j++)T2217::Emit(static_cast<T2217::Kind>(139),0,j);
   lift_trace_capture_step(1000000000ull+i*1000000ull);
