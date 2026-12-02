@@ -62,6 +62,10 @@ for setting in ['off','on']:
    period=sum(x['period'] for x in matched)
    groups[group]=dict(samples=sum(x['samples'] for x in matched),cpu_percent_thread=100*period/total,
                       sampled_cpu_ms_flip=period/1e6/duration/j['summary']['submitflip_s']['mean'])
+  matched=[x for x in xs if x['symbol'] in ['lift_hle_try_enter_scalar','lift_hle_leave_scalar']]
+  period=sum(x['period'] for x in matched)
+  groups['scalar_hooks']=dict(samples=sum(x['samples'] for x in matched),cpu_percent_thread=100*period/total,
+                             sampled_cpu_ms_flip=period/1e6/duration/j['summary']['submitflip_s']['mean'])
   profiles[setting]['roles'][role]=dict(tid=tid,total_samples=sum(x['samples'] for x in xs),groups=groups)
  snapshots=[json.loads(l) for l in (p/'snapshots.jsonl').read_text().splitlines()]
  rss=[];tset=set()
@@ -73,11 +77,12 @@ for setting in ['off','on']:
  transforms[setting]=next(iter(tset))
  profiles[setting]['process_rss_MiB']=dict(min=min(rss),max=max(rss),mean=statistics.mean(rss))
 assert transforms['off']==transforms['on']
-assert profiles['on']['roles']['draw-submit']['groups']['scalar_bridge']['samples']>0
-assert profiles['off']['roles']['draw-submit']['groups']['scalar_bridge']['samples']==0
+assert profiles['on']['roles']['draw-submit']['groups']['scalar_hooks']['samples']>0
+assert profiles['off']['roles']['draw-submit']['groups']['scalar_hooks']['samples']==0
 report=dict(status='PASS_THOR2_PAIRED_CPU_ONLY',rows=rows,profiles=profiles,ranges=ranges,identical_transform_hex=transforms['off'],
             result='Small descriptive gain with overlapping window dispersion; retain opt-in, no demonstrated material throughput improvement.',
             limits=['Sequential OFF then ON, 3x60s each after 30s stabilization; not an interleaved or randomized trial.',
+                    'Scalar bridge region includes its selector, which also runs with the option OFF. Hook PCs prove ON admission.',
                     'Bridge self regions exclude callees; shared context accessor cost cannot all be charged to GNM.',
                     'OFF/ON changes dispatcher admission and bookkeeping as well as vector spills; do not attribute total delta or prior 5.19% to SIMD saving.',
                     'Retired TLS call counters remain unavailable/null; no zero-call claim. Thor is CPU evidence, not Switch performance.'])
