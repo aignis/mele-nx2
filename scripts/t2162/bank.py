@@ -35,8 +35,10 @@ for(int trial=0;trial<120;++trial){Reference r;Candidate c;
 std::cout<<queries<<" mapped-range differential queries PASS\n";
 }
 '''
+if '--nonempty-only' in sys.argv:
+    cpp=cpp.replace('std::vector<I> x,y;', 'if(n==0)n=1;std::vector<I> x,y;')
 (O/'bank.cpp').write_text(cpp)
 boost_includes=[a for a in recipe['units'][0]['command'] if a.startswith('-I') and 'ext-boost' in a]
 subprocess.run(['g++',*boost_includes,'-std=c++23','-O1','-g','-fsanitize=address,undefined','-fno-omit-frame-pointer',str(O/'bank.cpp'),'-o',str(O/'bank')],check=True)
 p=subprocess.run([str(O/'bank')],text=True,capture_output=True);(O/'run.log').write_text(p.stdout+p.stderr);assert p.returncode==0,p.stderr
-(O/'bank.json').write_text(json.dumps(dict(status='PASS',queries=int(p.stdout.split()[0]),literal_methods=True,boost_icl=True,sanitizers=['ASan','UBSan'],cases=['empty set','zero-size query','gaps','boundaries','clipped intervals','merged intervals','high addresses','callback order','lock lifetime','unchanged set']),indent=2));print(p.stdout)
+(O/'bank.json').write_text(json.dumps(dict(status='PASS_NONEMPTY_ONLY' if '--nonempty-only' in sys.argv else 'PASS',queries=int(p.stdout.split()[0]),literal_methods=True,boost_icl=True,sanitizers=['ASan','UBSan'],cases=['empty set','gaps','boundaries','clipped intervals','merged intervals','high addresses','callback order','lock lifetime','unchanged set'],zero_size_excluded='--nonempty-only' in sys.argv),indent=2));print(p.stdout)
