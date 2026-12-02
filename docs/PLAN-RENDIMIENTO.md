@@ -1,4 +1,4 @@
-﻿Plan de rendimiento. Sustituye a todo lo anterior sobre rendimiento. Sale de una auditoría externa del 133; los ficheros y líneas que cito son los de la auditoría: confirmadlos al empezar cada tarea y, si alguno no coincide, decídmelo y seguid.
+Plan de rendimiento. Sustituye a todo lo anterior sobre rendimiento. Sale de una auditoría externa del 133; los ficheros y líneas que cito son los de la auditoría: confirmadlos al empezar cada tarea y, si alguno no coincide, decídmelo y seguid.
 
 CÓMO SE SIGUE
 - Crea un hito «Plan de rendimiento» con un subhito por fase (F0 a F5) y, dentro, un subhito por tarea, en este orden. Toda tarea lleva su hito.

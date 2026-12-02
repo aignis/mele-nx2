@@ -1,4 +1,4 @@
-﻿# Protocolo de pruebas por fase (T1970)
+# Protocolo de pruebas por fase (T1970)
 
 Usar el plan vigente docs/PLAN-RENDIMIENTO.md y respetar el orden de fases; las restricciones de T1930 quedan sustituidas.
 
