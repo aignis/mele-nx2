@@ -301,7 +301,9 @@ __attribute__((target("general-regs-only"))) int lift_hle_try_enter_scalar(void)
 #if defined(LIFT_CALL_DIAGNOSTICS) || defined(LIFT_HLE_OBSERVER) || defined(LIFT_WG_ENABLED) || (defined(LIFT_SAFE_PARTIAL_MODE) && LIFT_SAFE_PARTIAL_MODE)
  return 0;
 #else
+#ifndef LIFT_HLE_PROFILER_OFF
  if(!&pf_enabled || pf_enabled)return 0;
+#endif
  int s=__atomic_load_n(&g_current_idx,__ATOMIC_RELAXED)+1;
  if(s<0 || s>THREAD_MAX || __atomic_load_n(&g_hle_depth[s],__ATOMIC_RELAXED))return 0;
  if(lift_preemptive_mode) {
