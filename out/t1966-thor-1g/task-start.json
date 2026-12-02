@@ -1,0 +1,16 @@
+{
+  "task": "T1966",
+  "start_utc": "2026-12-02T11:59:26Z",
+  "cutoff_utc": "2026-12-02T12:59:26Z",
+  "plan": "docs/PLAN-RENDIMIENTO.md THOR",
+  "base": "8f464fc3735ffd4b546a861ab19a2e61ab8ad3af",
+  "known_difference": {
+    "arena": 4294967296,
+    "heap_start": 268439552,
+    "heap_end": 1342181376,
+    "direct_start": 1344274432,
+    "direct_end": 4294967296
+  },
+  "switch_unchanged": true,
+  "reason": "2GiB trial stalled before world/pad with no heap rejection; test smaller map keeping direct pointers below 4GiB"
+}

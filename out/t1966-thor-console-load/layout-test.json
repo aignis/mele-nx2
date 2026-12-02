@@ -1,0 +1,22 @@
+{
+  "status": "PASS_QEMU_LAYOUT",
+  "command": [
+    "aarch64-linux-gnu-gcc",
+    "-static",
+    "-O1",
+    "/mnt/v/masseffect/wt-e1-native-compose/scripts/t1966/layout_test.c",
+    "/mnt/v/masseffect/me1-sw2/out/t1966-thor-console-load/lift_guest_arena.o",
+    "/mnt/v/masseffect/me1-sw2/out/t1931-thor133/objects/lift_heap_core.o",
+    "-o",
+    "/tmp/me1-build/t1966/layout_test"
+  ],
+  "result": "PASS_5G_ARENA_2G_HEAP_EXACT_BOUNDARY_DIRECT_SENTINELS",
+  "coverage": [
+    "real arena provider mapping 5GiB",
+    "original retained core, exact 2GiB capacity",
+    "last heap byte writable",
+    "no room and UINT64_MAX rejected",
+    "free consistency",
+    "direct start and last arena byte sentinels preserved"
+  ]
+}

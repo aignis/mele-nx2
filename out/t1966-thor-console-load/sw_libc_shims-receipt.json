@@ -1,0 +1,153 @@
+{
+  "schema_version": "2.0",
+  "producer_kind": "compile_wrapper",
+  "producer_tool": "compile_with_receipt.py",
+  "started_utc": "2026-12-02T12:02:33.404454Z",
+  "finished_utc": "2026-12-02T12:02:40.888799Z",
+  "duration_s": 7.484403,
+  "cwd": "/mnt/v/masseffect/me1-sw2",
+  "toolchain": {
+    "compiler_path": "aarch64-linux-gnu-gcc",
+    "compiler_realpath": "/usr/bin/aarch64-linux-gnu-gcc-13",
+    "compiler_sha256": "cd90adc7801f4595267f61a5d25bd3a0c6beb2f9f1f107ab919a97a12972dc9a",
+    "compiler_version": "aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+  },
+  "command": [
+    "aarch64-linux-gnu-gcc",
+    "-I/mnt/v/masseffect/wt-e1-native-compose/scripts/t1966",
+    "-DME1_HOST_BENCH",
+    "-pthread",
+    "-I/home/icasula/e2-t1178-hle-thor/runtime/bare",
+    "-O2",
+    "-g",
+    "-w",
+    "-fshort-wchar",
+    "-DME1_HOST_BENCH",
+    "-DME1_HOST_ROOT=\"/data/local/tmp/me1-bank/game/\"",
+    "-I/home/icasula/e2-t1178-hle-thor/runtime/switch/source",
+    "-I/mnt/v/masseffect/me1-sw2/out/codex-imports/final",
+    "-I/mnt/v/masseffect/me1-sw2/out/pd3-gen",
+    "-I/mnt/v/masseffect/me1-sw2/out/lift-gen",
+    "-c",
+    "/mnt/v/masseffect/wt-e1-native-compose/scripts/t1966/sw_libc_shims.c",
+    "-o",
+    "/tmp/me1-build/t1966/sw_libc_shims.o",
+    "-MMD",
+    "-MF",
+    "/tmp/me1-build/t1966/sw_libc_shims.d"
+  ],
+  "compile_returncode": 0,
+  "sources": [
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "b15ede7797a503fcfc05b7d138ba1286a2361ff1",
+      "git_path": "scripts/t1966/sw_libc_shims.c",
+      "git_blob_oid": "d60d273dcd33b4810d5d57270c52924e3de64d94",
+      "git_blob_sha256": "297a7a817b36ff89c0db04fba75a2a38b859af976c41ce9f6423ac1b4f214e88",
+      "local_path": "/mnt/v/masseffect/wt-e1-native-compose/scripts/t1966/sw_libc_shims.c",
+      "sha256_before": "297a7a817b36ff89c0db04fba75a2a38b859af976c41ce9f6423ac1b4f214e88",
+      "sha256_after": "297a7a817b36ff89c0db04fba75a2a38b859af976c41ce9f6423ac1b4f214e88"
+    }
+  ],
+  "headers": [
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "b15ede7797a503fcfc05b7d138ba1286a2361ff1",
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/bare/hle_call.h",
+      "git_blob_oid": "872853b022f18a1a507d437e1e3de4ad975a4c77",
+      "git_blob_sha256": "eacb9e2308101960bbda05c887d890814bb64b9065e863b7d7e8707e0e6edeee",
+      "local_path": "/mnt/v/masseffect/wt-e1-native-compose/scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/bare/hle_call.h",
+      "sha256_before": "eacb9e2308101960bbda05c887d890814bb64b9065e863b7d7e8707e0e6edeee",
+      "sha256_after": "eacb9e2308101960bbda05c887d890814bb64b9065e863b7d7e8707e0e6edeee"
+    },
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "b15ede7797a503fcfc05b7d138ba1286a2361ff1",
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/bare/hle_service_locks.h",
+      "git_blob_oid": "6d67be8fce5a62160af8a1f67e170a6c75ee62df",
+      "git_blob_sha256": "32d9eb16079a912e458f60ff8c12158279b33a4ab1b3d7e57d9556a2b21e42a6",
+      "local_path": "/mnt/v/masseffect/wt-e1-native-compose/scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/bare/hle_service_locks.h",
+      "sha256_before": "32d9eb16079a912e458f60ff8c12158279b33a4ab1b3d7e57d9556a2b21e42a6",
+      "sha256_after": "32d9eb16079a912e458f60ff8c12158279b33a4ab1b3d7e57d9556a2b21e42a6"
+    },
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "b15ede7797a503fcfc05b7d138ba1286a2361ff1",
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_sync.h",
+      "git_blob_oid": "ea544843a0571c35fb0e8b5368e252e817af8b1f",
+      "git_blob_sha256": "c5e2d23b543f8c186edd75a5435942336f47e604195fab8d6c857b95064de3ad",
+      "local_path": "/mnt/v/masseffect/wt-e1-native-compose/scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_sync.h",
+      "sha256_before": "c5e2d23b543f8c186edd75a5435942336f47e604195fab8d6c857b95064de3ad",
+      "sha256_after": "c5e2d23b543f8c186edd75a5435942336f47e604195fab8d6c857b95064de3ad"
+    },
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "b15ede7797a503fcfc05b7d138ba1286a2361ff1",
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_service_owner.h",
+      "git_blob_oid": "495dab61c9ae269071c22c2a31a77ffe2a28fc13",
+      "git_blob_sha256": "39322d4d41c9f9a7c6bf97684e42ea1889f3301b42362720fc0069b421804f3d",
+      "local_path": "/mnt/v/masseffect/wt-e1-native-compose/scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_service_owner.h",
+      "sha256_before": "39322d4d41c9f9a7c6bf97684e42ea1889f3301b42362720fc0069b421804f3d",
+      "sha256_after": "39322d4d41c9f9a7c6bf97684e42ea1889f3301b42362720fc0069b421804f3d"
+    },
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "b15ede7797a503fcfc05b7d138ba1286a2361ff1",
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_wait_graph.h",
+      "git_blob_oid": "2e21447699e3bcc716ca63da46c02b8bbbd0801c",
+      "git_blob_sha256": "eb855127c9b1c66cdf77bacd3276e0c4f46c702ddbbe065b2889f5d122284804",
+      "local_path": "/mnt/v/masseffect/wt-e1-native-compose/scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_wait_graph.h",
+      "sha256_before": "eb855127c9b1c66cdf77bacd3276e0c4f46c702ddbbe065b2889f5d122284804",
+      "sha256_after": "eb855127c9b1c66cdf77bacd3276e0c4f46c702ddbbe065b2889f5d122284804"
+    },
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "b15ede7797a503fcfc05b7d138ba1286a2361ff1",
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/bare/lift_resolution_config.h",
+      "git_blob_oid": "422229a7c1dd90859233cf4fb605cf8b8404f3ae",
+      "git_blob_sha256": "b8a3d5c81244e5fc01b3dd20e22083123b0c708ab066798f629e823bd5b30426",
+      "local_path": "/mnt/v/masseffect/wt-e1-native-compose/scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/bare/lift_resolution_config.h",
+      "sha256_before": "b8a3d5c81244e5fc01b3dd20e22083123b0c708ab066798f629e823bd5b30426",
+      "sha256_after": "b8a3d5c81244e5fc01b3dd20e22083123b0c708ab066798f629e823bd5b30426"
+    },
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "b15ede7797a503fcfc05b7d138ba1286a2361ff1",
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/bare/lift_resolution_log.h",
+      "git_blob_oid": "7202784f5c38cb9cbbdf00d01777fe2547c2f49d",
+      "git_blob_sha256": "4d412bc181f9d593addfda63587160240338e2efd84ad096dc35b8937746368c",
+      "local_path": "/mnt/v/masseffect/wt-e1-native-compose/scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/bare/lift_resolution_log.h",
+      "sha256_before": "4d412bc181f9d593addfda63587160240338e2efd84ad096dc35b8937746368c",
+      "sha256_after": "4d412bc181f9d593addfda63587160240338e2efd84ad096dc35b8937746368c"
+    }
+  ],
+  "depfile": {
+    "path": "/tmp/me1-build/t1966/sw_libc_shims.d",
+    "sha256": "bb916160242f9605f304eed1cb59db9e65eb9f000384b33c51ac190ceec255d4",
+    "headers_discovered": [
+      "/home/icasula/e2-t1178-hle-thor/runtime/bare/hle_call.h",
+      "/home/icasula/e2-t1178-hle-thor/runtime/bare/hle_service_locks.h",
+      "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_sync.h",
+      "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_service_owner.h",
+      "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_wait_graph.h",
+      "/home/icasula/e2-t1178-hle-thor/runtime/bare/lift_resolution_config.h",
+      "/home/icasula/e2-t1178-hle-thor/runtime/bare/lift_resolution_log.h"
+    ]
+  },
+  "transformations": [],
+  "object": {
+    "name": "sw_libc_shims.o",
+    "path": "/tmp/me1-build/t1966/sw_libc_shims.o",
+    "sha256": "762d7e0f1574d798463c71ec9f9b33508dcf206ce5c66a8c8ce28dceee9bde26",
+    "size_bytes": 788592
+  },
+  "receipt_digest_sha256": "caf635f799db240929ab1c191296bc9cb6b55a05028590952bcebb492f25ecf0"
+}

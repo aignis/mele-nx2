@@ -1,0 +1,30 @@
+{
+  "status": "PASS_ONLY_MAIN_OBJECT_CHANGED",
+  "baseline": "out/t1966-thor-1g/manifest.json",
+  "same": [
+    {
+      "object": "heap_probe.o",
+      "sha256": "0725bb281e4a11959e6c617d22cf978f3a03db0fb4cd25a9a7829565e9bb5212"
+    },
+    {
+      "object": "task_probe.o",
+      "sha256": "e44ad06caee22407ff98ac702f3bca727c0fe194604c3d91e9fd8fc282e45309"
+    },
+    {
+      "object": "lift_heap.o",
+      "sha256": "1b2296da91aa964b7130ce6847e0f634230a6f03b4d79b0ba4c44e64094cfe0b"
+    },
+    {
+      "object": "sw_libc_shims.o",
+      "sha256": "eff4b89c7caf5dc115e5a38d4729f49a8cb43c92c49fcfeb9ad4d0f6e86a703d"
+    },
+    {
+      "object": "lift_guest_arena.o",
+      "sha256": "83a804e2cfaf328f7239fd667a8bc2e7ed062c1fbc43efdc51cc29e916da232b"
+    }
+  ],
+  "changed": [
+    "main.o"
+  ],
+  "scope": "Observation termination only; same 1GiB heap and 4GiB arena; corpus/core unchanged"
+}

@@ -1,0 +1,222 @@
+{
+  "task": "T1966",
+  "hito": 97,
+  "status": "BANK_READY_RESTORATION_NOT_ACCREDITED",
+  "source_commit": "a3cfa61ac7a3a168e03e7b23310aeaec7512dee0",
+  "recipe_commit": "95e5293b731e5cc6ce09f74b3550b12e050d3f5f",
+  "start_utc": "2026-12-02T11:59:26Z",
+  "cutoff_utc": "2026-12-02T12:59:26Z",
+  "receipt_utc": "2026-12-02T12:45:27.906860+00:00",
+  "plan": {
+    "path": "docs/PLAN-RENDIMIENTO.md",
+    "sha256": "cf72e450c93f5ca03cffe4b2ae00e167d1ca6bfd94f9a8096aadc7b83cf30987",
+    "section": "THOR (E1)",
+    "next": [
+      "1.3",
+      "1.4"
+    ],
+    "criterion_closed": false,
+    "discrepancies": [
+      "F0 consolidation untouched; explicit task baseline is 8f464fc3",
+      "Exact MapNOR01 root remains an inherited predicate, not proof of logical map identity; savedata also contains BIOA_PRO00 persistent level"
+    ]
+  },
+  "configuration": {
+    "arena": 4294967296,
+    "heap_start": 268439552,
+    "heap_end": 1342181376,
+    "direct_start": 1344274432,
+    "direct_end": 4294967296
+  },
+  "binary": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t1966-thor-1g-continuation/lift-host-thor133-t1966",
+    "sha256": "8de254fb6c989ec73e4b408683a81d89e02114546f36e859957d4eb5f4c9beda",
+    "bytes": 323233784
+  },
+  "control": {
+    "binary_sha256": "587ce3562aa626a77ca8024f18b636db59b21365ec65b731f523270372449d6b",
+    "expected_original_sha256": "587ce3562aa626a77ca8024f18b636db59b21365ec65b731f523270372449d6b",
+    "returncode": "148",
+    "rejection": "T1957_HEAP seq=29 tid=18361 route=hle_dispatch op=malloc provider=lift_heap_core core=malloc n=234987 align=16 entry_size=234987 entry_align=16 guest_rsp=0x69ffcf0 guest_caller=0x164a28b host_caller=0x407f8c ret=0x0 reason=fragmentation_no_contiguous_fit base=0x10001000 end=0x40000000 top=0x3ffe5b40 tail=107712 live=784273616 live_blocks=1287695 free=317824 free_blocks=494 largest_free=141520 walk_valid=1 walk_blocks=1288189 n_fail=1 need=235008",
+    "start_utc": "Wed Dec  2 12:36:47 UTC 2026",
+    "end_utc": "Wed Dec  2 12:38:02 UTC 2026"
+  },
+  "continuation": {
+    "returncode": "124",
+    "start_utc": "Wed Dec  2 12:24:00 UTC 2026",
+    "end_utc": "Wed Dec  2 12:34:00 UTC 2026",
+    "world": {
+      "eax": 1,
+      "guest_pc": "0xcb0f20",
+      "W": "0x2e76b7a0",
+      "valid": true,
+      "root_matches_MapNOR01": false,
+      "error": "ok",
+      "nodes": [
+        {
+          "object": "0x2e76b7a0",
+          "outer": "0x2f7457e0",
+          "id": 900614,
+          "number": 0,
+          "entry": "0x2586016",
+          "name": "TheWorld"
+        },
+        {
+          "object": "0x2f7457e0",
+          "outer": "0x0",
+          "id": 537295878,
+          "number": 0,
+          "entry": "0x10068c66",
+          "name": "BIOA_PRO00"
+        }
+      ]
+    },
+    "neutral_release": true,
+    "final_cut": [
+      "T1948_CUT W=0x2e76b7a0 valid=1 error=ok success_observed=1 script=disabled",
+      "T1948_CUT_NODE index=0 object=0x2e76b7a0 outer=0x2f7457e0 id=900614 number=0 name=TheWorld",
+      "T1948_CUT_NODE index=1 object=0x2f7457e0 outer=0x0 id=537295878 number=0 name=BIOA_PRO00"
+    ],
+    "queue": {
+      "samples": 519,
+      "last": {
+        "phase": "finish",
+        "enqueue": "42246",
+        "enter": "42242",
+        "decomp_in": "42246",
+        "decomp_out": "42244",
+        "finish": "42240",
+        "freed": "18853",
+        "waiting": "4",
+        "running": "2",
+        "done_live": "1",
+        "waiting_bytes": "402545",
+        "running_bytes": "253458",
+        "done_bytes": "108890",
+        "missing": "0",
+        "overflow": "0",
+        "reused": "33673",
+        "read_fail": "0",
+        "bad_order": "0",
+        "P": "0x2777e28",
+        "pending": "4",
+        "idle": "0"
+      },
+      "peak_waiting": 2449,
+      "first_backlog": {
+        "phase": "enqueue",
+        "enqueue": "2816",
+        "enter": "2708",
+        "decomp_in": "2710",
+        "decomp_out": "2707",
+        "finish": "2705",
+        "freed": "1382",
+        "waiting": "108",
+        "running": "3",
+        "done_live": "0",
+        "waiting_bytes": "5147170",
+        "running_bytes": "395158",
+        "done_bytes": "0",
+        "missing": "0",
+        "overflow": "0",
+        "reused": "446",
+        "read_fail": "0",
+        "bad_order": "0",
+        "P": "0x2777e28",
+        "pending": "107",
+        "idle": "0"
+      },
+      "last_backlog": {
+        "phase": "finish",
+        "enqueue": "12689",
+        "enter": "12546",
+        "decomp_in": "12550",
+        "decomp_out": "12548",
+        "finish": "12544",
+        "freed": "6084",
+        "waiting": "143",
+        "running": "2",
+        "done_live": "1",
+        "waiting_bytes": "9923143",
+        "running_bytes": "115469",
+        "done_bytes": "60959",
+        "missing": "0",
+        "overflow": "0",
+        "reused": "5350",
+        "read_fail": "0",
+        "bad_order": "0",
+        "P": "0x2777e28",
+        "pending": "143",
+        "idle": "0"
+      },
+      "limits": "Counts/order only; no wallclock per event and no causal inference of reading speed. Prior T1964 demonstrates production exceeding consumption over its backlog interval.",
+      "enqueue_delta": 9873,
+      "finish_delta": 9839
+    }
+  },
+  "evidence": [
+    {
+      "package": "out/t1966-thor-console-load",
+      "manifest_sha256": "f8522adf734c0fd45c429cf4475960f6127e7273d666a34fe23edcf6f317f52a",
+      "proof_sha256": "edbdd24c47ffff20a0123323606999164890fb79e27de4618bdcdda28f37c52a",
+      "verification_sha256": "9304411c0336a93bb598bed97a74522494a137433baf18b75a63f1edb4bf80fb",
+      "verified_files": 17
+    },
+    {
+      "package": "out/t1966-thor-1g",
+      "manifest_sha256": "0320986ffbef25c671ce0de0092f23aaf57bffae5069d0a39a3421c838d30e36",
+      "proof_sha256": "349c3b49e5c8c69777fea57e1272e8fbbc173bf7dd034baa5f5356db04d38962",
+      "verification_sha256": "0968372ede31e25b28b3ce332819bc9daae2ba7811147da660e444733eedf029",
+      "verified_files": 19
+    },
+    {
+      "package": "out/t1966-thor-1g-continuation",
+      "manifest_sha256": "871aef9feb99be41728f69ab350bc257f85aacdfc4203b63626c1d846e00ef0e",
+      "proof_sha256": "b1aef6eac6a4d21a89129e697e49e691a3981d7a53ec69dd81afc92a799f276e",
+      "verification_sha256": "9da59a146cdb118d01ece10289ffa14f5f31e4d8496cd17bc69a9c5dc36f7048",
+      "verified_files": 19
+    },
+    {
+      "package": "out/t1966-control",
+      "manifest_sha256": "8452c479bbbd7edf7a1a3933b263f88c55d0168e42df39f26b680a5740fbc81f",
+      "proof_sha256": "307ca23cc9c1c7aa6e5daa64cbae726b00484dc750f71b963fb2bbd293f32c95",
+      "verification_sha256": "9fa198250995b77622f20c700dff1a7d43c92bb48ce637aa2db9eb4375a5c9c1",
+      "verified_files": 19
+    }
+  ],
+  "claims": {
+    "Switch_changed": false,
+    "original_core_changed": false,
+    "profiler_added": false,
+    "guard_weakened": false,
+    "Normandy_accredited": false,
+    "restored_state_accredited": false
+  },
+  "limits": [
+    "1GiB bank observed 10 minutes without allocator rejection; not console equivalence",
+    "2GiB/5GiB trial linked and QEMU passed but Thor stalled before world/pad; cause not isolated",
+    "LoadFromSave and application-stage hooks observed; no selected-save to logical MapName/pawn transform dataflow proof",
+    "Queue growth with ongoing consumption observed; I/O speed causality remains unproven",
+    "Inherited corpus preserved by hash, no global provenance PASS",
+    "No live Thor process remains after bounded attempts"
+  ],
+  "reproduce": {
+    "begin": "python scripts/t1966/begin.py t1966-successor-UNIQUE AUTHORIZED_DEADLINE_UTC",
+    "environment": [
+      "Set T1966_PACKAGE and T1966_DEADLINE_EPOCH from begin output, in Windows and WSL"
+    ],
+    "source": "Checkout recipe_commit; pass its explicit hash to build.py, test.py and test_tasks.py, never HEAD from main repo",
+    "sequence": [
+      "prepare.py (Windows)",
+      "build.py COMMIT (WSL)",
+      "test.py COMMIT (WSL)",
+      "test_tasks.py COMMIT (WSL)",
+      "test_layout.py (WSL)",
+      "run.py (Windows)",
+      "collect.py (Windows)",
+      "verify_collection.py (Windows)",
+      "finalize.py (WSL)"
+    ],
+    "preservation": "Fresh output and remote directory only. Existing game-attempt.launched refuses rebuild/rerun. Originals and prior candidates unchanged."
+  }
+}

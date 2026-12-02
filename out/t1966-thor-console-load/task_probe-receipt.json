@@ -1,0 +1,72 @@
+{
+  "schema_version": "2.0",
+  "producer_kind": "compile_wrapper",
+  "producer_tool": "compile_with_receipt.py",
+  "started_utc": "2026-12-02T12:02:29.106101Z",
+  "finished_utc": "2026-12-02T12:02:29.643342Z",
+  "duration_s": 0.537278,
+  "cwd": "/mnt/v/masseffect/me1-sw2",
+  "toolchain": {
+    "compiler_path": "aarch64-linux-gnu-gcc",
+    "compiler_realpath": "/usr/bin/aarch64-linux-gnu-gcc-13",
+    "compiler_sha256": "cd90adc7801f4595267f61a5d25bd3a0c6beb2f9f1f107ab919a97a12972dc9a",
+    "compiler_version": "aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+  },
+  "command": [
+    "aarch64-linux-gnu-gcc",
+    "-I/mnt/v/masseffect/wt-e1-native-compose/scripts/t1966",
+    "-DME1_HOST_BENCH",
+    "-pthread",
+    "-O2",
+    "-g",
+    "-c",
+    "/mnt/v/masseffect/wt-e1-native-compose/scripts/t1966/task_probe.c",
+    "-o",
+    "/tmp/me1-build/t1966/task_probe.o",
+    "-ffixed-x26",
+    "-ffixed-x28",
+    "-MMD",
+    "-MF",
+    "/tmp/me1-build/t1966/task_probe.d"
+  ],
+  "compile_returncode": 0,
+  "sources": [
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "b15ede7797a503fcfc05b7d138ba1286a2361ff1",
+      "git_path": "scripts/t1966/task_probe.c",
+      "git_blob_oid": "06ebe2068e4eeab8644ef31aa96cc9233a735680",
+      "git_blob_sha256": "4d9518450f7ec009458e1dd9bb13be3cdae57722579aca13d49e2580029d201a",
+      "local_path": "/mnt/v/masseffect/wt-e1-native-compose/scripts/t1966/task_probe.c",
+      "sha256_before": "4d9518450f7ec009458e1dd9bb13be3cdae57722579aca13d49e2580029d201a",
+      "sha256_after": "4d9518450f7ec009458e1dd9bb13be3cdae57722579aca13d49e2580029d201a"
+    }
+  ],
+  "headers": [
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "b15ede7797a503fcfc05b7d138ba1286a2361ff1",
+      "git_path": "scripts/t1966/heap_abi.h",
+      "git_blob_oid": "611b85e84a2f5f113a2ff5b3b005bd4741a6dbd0",
+      "git_blob_sha256": "4cd8845632404fa7a7b6cc4a4c488b1a9c73bbdd58ec4e3da837af471fd2e02c",
+      "local_path": "/mnt/v/masseffect/wt-e1-native-compose/scripts/t1966/heap_abi.h",
+      "sha256_before": "4cd8845632404fa7a7b6cc4a4c488b1a9c73bbdd58ec4e3da837af471fd2e02c",
+      "sha256_after": "4cd8845632404fa7a7b6cc4a4c488b1a9c73bbdd58ec4e3da837af471fd2e02c"
+    }
+  ],
+  "depfile": {
+    "path": "/tmp/me1-build/t1966/task_probe.d",
+    "sha256": "213a7e5a8d7bde09b4b8307eaf83b91948951e32c806e54b7392976dcfbed9e8",
+    "headers_discovered": []
+  },
+  "transformations": [],
+  "object": {
+    "name": "task_probe.o",
+    "path": "/tmp/me1-build/t1966/task_probe.o",
+    "sha256": "9fb6fceed678c6a9e58df16b4417319e0b20509b479c27f9bec9dcd6d7976ca6",
+    "size_bytes": 76696
+  },
+  "receipt_digest_sha256": "cd8c2ad53ac3941e63c2f5fdf4ccf1be7e5b193eb1e779f6c99e06104afc613c"
+}

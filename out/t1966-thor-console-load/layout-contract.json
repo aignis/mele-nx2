@@ -1,0 +1,75 @@
+{
+  "status": "PASS_LAYOUT_BOUNDS",
+  "regions": [
+    {
+      "name": "image_args_main_stack_tls",
+      "start": "0x0",
+      "end": "0x3000000"
+    },
+    {
+      "name": "48_guest_thread_stacks",
+      "start": "0x6000000",
+      "end": "0x9000000"
+    },
+    {
+      "name": "libc_tables_scratch",
+      "start": "0xc000000",
+      "end": "0xd000000"
+    },
+    {
+      "name": "bare_reserved_heap_prefix",
+      "start": "0x10000000",
+      "end": "0x10001000"
+    },
+    {
+      "name": "heap",
+      "start": "0x10001000",
+      "end": "0x90001000"
+    },
+    {
+      "name": "direct",
+      "start": "0x90200000",
+      "end": "0x140000000"
+    }
+  ],
+  "heap_capacity": 2147483648,
+  "direct_capacity": 2950692864,
+  "prior_observed_direct_allocations": [
+    [
+      "0x90200000",
+      "0x9ba00000"
+    ],
+    [
+      "0x9ba00000",
+      "0x11ba00000"
+    ],
+    [
+      "0x11ba00000",
+      "0x11fa00000"
+    ],
+    [
+      "0x11fa00000",
+      "0x123a00000"
+    ],
+    [
+      "0x123a00000",
+      "0x127a00000"
+    ],
+    [
+      "0x127a00000",
+      "0x12ba00000"
+    ]
+  ],
+  "direct_tail_bytes": 341835776,
+  "source_evidence": {
+    "threads": "scripts/t1931/frozen/tmp/me1-build/t1931/providers/lift_threads.c: THREAD_MAX=48, stack_base=0x06000000, size=1MiB",
+    "libc": "scripts/t1938/sw_libc_shims.c: LIBC_TABLES_OFF=0x0c000000; 16MiB reserved in this contract",
+    "image": "guest_image 41426944 bytes below args at 0x02f00000"
+  },
+  "limits": [
+    "Inherited GNM shim GNM_GUEST_SIZE=0x80000000; renderer not expanded or accredited",
+    "Inherited threads provider arena bounds remain 3.5GiB; its stack/TLS addresses remain below heap",
+    "No corpus regeneration or global provenance PASS",
+    "Contract uses observed allocation sequence, not a proof of all future direct requests"
+  ]
+}

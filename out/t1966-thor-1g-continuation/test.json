@@ -1,0 +1,1 @@
+{"status": "PASS_QEMU", "commit": "95e5293b", "binary_sha256": "8de254fb6c989ec73e4b408683a81d89e02114546f36e859957d4eb5f4c9beda", "command": ["aarch64-linux-gnu-gcc", "-static", "-O1", "-g", "/mnt/v/masseffect/wt-e1-native-compose/scripts/t1966/test.c", "-o", "/tmp/me1-build/t1966/test"]}
