@@ -49,7 +49,8 @@ for(int trial=0;trial<800;++trial){Reference r;Candidate c;
  for(size_t id=0;id<r.slot_images.size();++id){assert(r.slot_images[id].flags==c.slot_images[id].flags);assert(!(c.slot_images[id].flags&ImageFlagBits::Picked));}++cases;
  }
  // Verify callback order and short-circuit cleanup of the shared generic iterator.
- std::vector<int> x,y;r.ForEachImageInRegion(0,12<<20,[&](int id,Image&){x.push_back(id);return x.size()==7;});c.ForEachImageInRegion(0,12<<20,[&](int id,Image&){y.push_back(id);return y.size()==7;});if(x!=y){std::cerr<<"trial="<<trial<<" reference:";for(int id:x)std::cerr<<' '<<id;std::cerr<<" candidate:";for(int id:y)std::cerr<<' '<<id;std::cerr<<'\n';}assert(x==y);
+ std::vector<int> x,y;r.ForEachImageInRegion(0,12<<20,[&](int id,Image&){x.push_back(id);});c.ForEachImageInRegion(0,12<<20,[&](int id,Image&){y.push_back(id);});assert(x==y);
+ y.clear();c.ForEachImageInRegion(0,12<<20,[&](int id,Image&){y.push_back(id);return y.size()==7;});assert(y==std::vector<int>(x.begin(),x.begin()+7));
  for(size_t id=0;id<c.slot_images.size();++id)assert(c.slot_images[id].flags==r.slot_images[id].flags);
 }
 // Explicit empty first page, candidate overlaps from a later page, same-address size order.
