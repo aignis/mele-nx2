@@ -78,12 +78,14 @@ static void regressions(){
 }
 static void benchmark(){Fixture e;constexpr unsigned Images=128,Pages=4,Rounds=600;
     for(unsigned i=0;i<Images;++i)e.image(i,Pages*i,Pages);
+    auto expected=e.invalidated;
     auto inv=e.scanner.GetTotalCounters().invalidations,visits=e.visits();auto ns=T8::Profile::scan.load();
     auto wall=std::chrono::steady_clock::now();
-    for(unsigned r=0;r<Rounds;++r){unsigned target=r%Images;e.write(Pages*target,u8(*(u8*)e.a(Pages*target)^0xff));for(unsigned i=0;i<Images;++i)e.image(i,Pages*i,Pages);}
+    for(unsigned r=0;r<Rounds;++r){unsigned target=r%Images;++expected[e.a(Pages*target)];e.write(Pages*target,u8(*(u8*)e.a(Pages*target)^0xff));for(unsigned i=0;i<Images;++i)e.image(i,Pages*i,Pages);}
     auto elapsed=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-wall).count();
     auto delta=e.scanner.GetTotalCounters().invalidations-inv;
     require(delta==Rounds,"benchmark missed necessary invalidations");
+    require(e.invalidated==expected,"benchmark invalidated wrong page or wrong number of times");
     std::cout<<"BENCH "<<e.visits()-visits<<" "<<T8::Profile::scan.load()-ns<<" "<<delta<<" "<<elapsed<<"\n";
 }
 int main(){try{regressions();benchmark();return 0;}catch(const std::exception& e){std::cerr<<e.what()<<"\n";return 1;}}
