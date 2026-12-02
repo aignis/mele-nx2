@@ -1,6 +1,6 @@
 """Run frozen targeted Switch compiler recipes with generated provenance receipts."""
 import pathlib, json, subprocess, hashlib, shutil, sys, time
-O=pathlib.Path('/mnt/v/masseffect/me1-sw2/out/t2068-f2'); W=pathlib.Path('/tmp/me1-build/t2068');(W/'objects').mkdir(parents=True,exist_ok=True)
+O=pathlib.Path(sys.argv[1]) if len(sys.argv)>1 else pathlib.Path('/mnt/v/masseffect/me1-sw2/out/t2068-f2'); W=pathlib.Path('/tmp/me1-build')/('t2098' if len(sys.argv)>1 else 't2068');(W/'objects').mkdir(parents=True,exist_ok=True)
 R=O/'source'; recipe=json.loads((O/'recipe.json').read_text()); sys.path.insert(0,str(R/'scripts/t1987'))
 from compile_with_receipt import compile_with_receipt
 sha=lambda p:hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()
@@ -21,4 +21,4 @@ for u in recipe['units']:
  (O/(u['unit']+'.dependencies.json')).write_text(json.dumps(before,indent=2))
  target=O/u['unit'];shutil.copy2(obj,target);rows.append(dict(member=u['unit'],path=str(target),sha256=sha(target),receipt=str(rec),receipt_sha256=sha(rec),source=str(src),source_sha256=sha(src)))
  print('PASS compiled',u['unit'],flush=True)
-(O/'objects.json').write_text(json.dumps(dict(task='T2068',source_commit=recipe['source_commit'],objects=rows,status='PASS_TARGETED_OBJECTS',nro=False,physical=False),indent=2))
+(O/'objects.json').write_text(json.dumps(dict(task=recipe.get('task','T2068'),source_commit=recipe['source_commit'],objects=rows,status='PASS_TARGETED_OBJECTS',nro=False,physical=False),indent=2))

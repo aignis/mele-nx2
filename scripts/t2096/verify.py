@@ -1,9 +1,9 @@
-﻿"""Verify Liverpool include precedence using dependencies only; no object emission."""
-import hashlib,json,pathlib,subprocess
+"""Verify Liverpool include precedence using dependencies only; no object emission."""
+import hashlib,json,pathlib,subprocess,sys
 R=pathlib.Path('/mnt/v/masseffect/me1-sw2');W=R/'out/wt-e2-fixed';O=R/'out/t2096-liverpool-include';O.mkdir(parents=True,exist_ok=True)
 git=lambda *a:subprocess.check_output(['git','--git-dir='+str(R/'.git'),*a])
 sha=lambda p:hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()
-commit=git('rev-parse','integration/me1').decode().strip();gp='renderer/base133/layers/01/t8_dirty_scanner.h'
+commit=git('rev-parse',sys.argv[1] if len(sys.argv)>1 else 'integration/me1').decode().strip();gp='renderer/base133/layers/01/t8_dirty_scanner.h'
 blob=git('show',commit+':'+gp);inc=O/'include';inc.mkdir(exist_ok=True);header=inc/'t8_dirty_scanner.h';header.write_bytes(blob)
 recipe=json.loads((W/'metadata/t2094/preparation.json').read_text());row=next(x for x in recipe['affected'] if 'liverpool' in x['unit'])
 cmd=row['command'].copy();flag='-I'+str(inc)
