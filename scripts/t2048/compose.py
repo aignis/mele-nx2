@@ -16,9 +16,17 @@ main=S/'scripts/t2039/main.c';incs=['-I'+str(S/'scripts/t2039'),'-I/home/icasula
 compile('main',['aarch64-linux-gnu-gcc','-g','-O2','-pthread','-fshort-wchar','-DME1_HOST_BENCH','-DME1_HOST_REAL_OODLE',*incs],[str(main),'--source','scripts/t2039/main.c='+str(main)])
 orig=Path('/tmp/me1-build/t1958/final-src/out/lift-gen/dispatch_gen.c');patched=B/'dispatch_gen.c';spec={'name':'T2048-T1999-dispatch-counter','script':{'git_path':'scripts/patch_dispatch_counter.py','local_path':str(S/'scripts/patch_dispatch_counter.py')},'inputs':[{'local_path':str(orig)},{'git_path':'scripts/t1999/transform.py','local_path':str(S/'scripts/t1999/transform.py')}],'outputs':[str(patched)],'command':['python3',str(S/'scripts/t1999/transform.py'),str(S/'scripts/patch_dispatch_counter.py'),str(orig),str(patched)]};sp=B/'transform.json';sp.write_text(json.dumps(spec))
 compile('dispatch_gen',['aarch64-linux-gnu-gcc','-g','-O2','-fPIE'],[str(patched),'--generated-source',str(patched),'--transform-spec',str(sp)])
-a=orig.read_text();b=patched.read_text();entries=lambda x:re.findall(r'\{\s*(0x[0-9a-fA-F]+)(?:ull|ULL|ul|UL)?\s*,\s*(_fn_0x[0-9a-fA-F]+)\s*\}',x);assert entries(a)==entries(b) and len(entries(a))>75000
+a=orig.read_text();b=patched.read_text()
+def table(x):
+ start=x.index('dispatch_row recomp_dispatch_rows[]');end=x.index('};',start)+2;return x[start:end]
+entries=lambda x:re.findall(r'_fn_0x[0-9a-fA-F]+',table(x));assert table(a)==table(b) and len(entries(a))>75000
 (O/'dispatch-table.json').write_text(json.dumps(dict(entries=len(entries(a)),unchanged=True,source_sha256=sha(orig),patched_sha256=sha(patched)))+'\n')
+support=S/'scripts/t2048/observer_support.c';compile('observer_support',['aarch64-linux-gnu-gcc','-g','-O2'],[str(support),'--source','scripts/t2048/observer_support.c='+str(support)])
+terminal=S/'runtime/switch/source/lift_terminal_record.c';compile('terminal_record',['aarch64-linux-gnu-gcc','-g','-O2','-pthread','-I'+str(S/'runtime/switch/source')],[str(terminal),'--source','runtime/switch/source/lift_terminal_record.c='+str(terminal)])
+combined=O/'main-effective.o';rcmd=['aarch64-linux-gnu-gcc','-r',str(O/'main.o'),str(O/'observer_support.o'),str(O/'terminal_record.o'),'-o',str(combined)];p=subprocess.run(rcmd,capture_output=True,text=True);assert p.returncode==0,p.stderr
+(O/'main-composition.json').write_text(json.dumps(dict(command=rcmd,inputs={str(O/(n+'.o')):sha(O/(n+'.o')) for n in ['main','observer_support','terminal_record']},output=str(combined),sha256=sha(combined)),indent=2)+'\n')
 m=json.loads((R/'out/t2000-thor-f1a/manifest.json').read_text());replacements={n+'.o':R/'out/t2030-fast-path/linux-objects'/(n+'.o') for n in ['lift_dispatch','lift_fast_libc','lift_heap_core','lift_sync','lift_equeue','lift_videoout','sw_trampoline']};replacements.update({n+'.o':R/'out/t2039-thor-f1'/(n+'.o') for n in ['lift_heap','sw_libc_shims','lift_threads']});replacements.update({n+'.o':O/(n+'.o') for n in ['main','dispatch_gen']})
+replacements['main.o']=combined
 assert sha(replacements['lift_threads.o'])=='a89edcb7577bb7741879fb51cf924e11f9864d1145db76f73c6ded48bc317388';assert sha(replacements['sw_trampoline.o'])=='a979fded41aba797c86e605e19c0628334d6416551e43236a7500b63c8d42641'
 expected={x['path']:x['sha256'] for x in m['retained_inputs']};cmd=[];inputs=[];replaced=[]
 for p in m['link_command']:
