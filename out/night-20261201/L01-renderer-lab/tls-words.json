@@ -1,0 +1,2660 @@
+[
+  {
+    "tdata_offset": 7520,
+    "changed_byte_offsets": [
+      7520,
+      7521
+    ],
+    "TLS_symbol": "_ZN4T27214caller_contextE",
+    "provider": "src__video_core__renderer_vulkan__vk_master_semaphore.cpp.o",
+    "base_value": "0xad6a538",
+    "candidate_value": "0xad6ca10",
+    "TLS_symbol_layout": [
+      {
+        "name": "_ZN4T27214caller_contextE",
+        "info": 38,
+        "other": 0,
+        "section": 22,
+        "value": 7520,
+        "size": 8
+      },
+      {
+        "name": "_ZN4T27214caller_contextE",
+        "info": 38,
+        "other": 0,
+        "section": 22,
+        "value": 7520,
+        "size": 8
+      }
+    ],
+    "object_relocations": [
+      {
+        "section": ".tdata._ZN4T27214caller_contextE",
+        "section_index": 735,
+        "offset": 0,
+        "type": 257,
+        "symbol": {
+          "name": "",
+          "info": 3,
+          "other": 0,
+          "section": 734,
+          "value": 0,
+          "size": 0
+        },
+        "addend": 0
+      },
+      {
+        "section": ".tdata._ZN4T27214caller_contextE",
+        "section_index": 736,
+        "offset": 0,
+        "type": 257,
+        "symbol": {
+          "name": "",
+          "info": 3,
+          "other": 0,
+          "section": 735,
+          "value": 0,
+          "size": 0
+        },
+        "addend": 0
+      }
+    ],
+    "final_RELR_sites": [
+      "0xb4d0230",
+      "0xb4d2270"
+    ],
+    "loader_meaning": "RELR adds the runtime module base to this pointer; same semantic target in each ELF",
+    "target": {
+      "kind": "mergeable string",
+      "bytes_hex": "756e73636f70656400",
+      "text": "unscoped",
+      "provider": "src__video_core__renderer_vulkan__vk_master_semaphore.cpp.o",
+      "relocation_target_section": ".rodata.str1.8"
+    }
+  },
+  {
+    "tdata_offset": 7536,
+    "changed_byte_offsets": [
+      7536,
+      7537
+    ],
+    "TLS_symbol": "__mi_thread_locals",
+    "provider": "malloc.o",
+    "base_value": "0xe7947c0",
+    "candidate_value": "0xe796870",
+    "TLS_symbol_layout": [
+      {
+        "name": "__mi_thread_locals",
+        "info": 6,
+        "other": 0,
+        "section": 22,
+        "value": 7536,
+        "size": 8
+      },
+      {
+        "name": "__mi_thread_locals",
+        "info": 6,
+        "other": 0,
+        "section": 22,
+        "value": 7536,
+        "size": 8
+      }
+    ],
+    "object_relocations": [
+      {
+        "section": ".tdata.__mi_thread_locals",
+        "section_index": 1244,
+        "offset": 0,
+        "type": 257,
+        "symbol": {
+          "name": "",
+          "info": 3,
+          "other": 0,
+          "section": 1246,
+          "value": 0,
+          "size": 0
+        },
+        "addend": 0
+      },
+      {
+        "section": ".tdata.__mi_thread_locals",
+        "section_index": 1244,
+        "offset": 0,
+        "type": 257,
+        "symbol": {
+          "name": "",
+          "info": 3,
+          "other": 0,
+          "section": 1246,
+          "value": 0,
+          "size": 0
+        },
+        "addend": 0
+      }
+    ],
+    "final_RELR_sites": [
+      "0xb4d0240",
+      "0xb4d2280"
+    ],
+    "loader_meaning": "RELR adds the runtime module base to this pointer; same semantic target in each ELF",
+    "target": {
+      "symbol": "mi_thread_locals_empty",
+      "provider": "libounce.a(malloc.o)",
+      "size": 48,
+      "initial_contents_sha256": [
+        "17b0761f87b081d5cf10757ccc89f12be355c70e2e29df288b65b30710dcbcd1",
+        "17b0761f87b081d5cf10757ccc89f12be355c70e2e29df288b65b30710dcbcd1"
+      ],
+      "normalized_nonpointer_contents_sha256": "17b0761f87b081d5cf10757ccc89f12be355c70e2e29df288b65b30710dcbcd1",
+      "internal_RELR_pointers": [],
+      "target_sections": [
+        ".bss",
+        ".bss"
+      ]
+    }
+  },
+  {
+    "tdata_offset": 7544,
+    "changed_byte_offsets": [
+      7544,
+      7545
+    ],
+    "TLS_symbol": "__mi_theap_cached",
+    "provider": "malloc.o",
+    "base_value": "0xb2c5c00",
+    "candidate_value": "0xb2c7bc0",
+    "TLS_symbol_layout": [
+      {
+        "name": "__mi_theap_cached",
+        "info": 6,
+        "other": 2,
+        "section": 22,
+        "value": 7544,
+        "size": 8
+      },
+      {
+        "name": "__mi_theap_cached",
+        "info": 6,
+        "other": 2,
+        "section": 22,
+        "value": 7544,
+        "size": 8
+      }
+    ],
+    "object_relocations": [
+      {
+        "section": ".tdata.__mi_theap_cached",
+        "section_index": 1287,
+        "offset": 0,
+        "type": 257,
+        "symbol": {
+          "name": "_mi_theap_empty",
+          "info": 1,
+          "other": 2,
+          "section": 1283,
+          "value": 0,
+          "size": 8848
+        },
+        "addend": 0
+      },
+      {
+        "section": ".tdata.__mi_theap_cached",
+        "section_index": 1287,
+        "offset": 0,
+        "type": 257,
+        "symbol": {
+          "name": "_mi_theap_empty",
+          "info": 1,
+          "other": 2,
+          "section": 1283,
+          "value": 0,
+          "size": 8848
+        },
+        "addend": 0
+      }
+    ],
+    "final_RELR_sites": [
+      "0xb4d0248",
+      "0xb4d2288"
+    ],
+    "loader_meaning": "RELR adds the runtime module base to this pointer; same semantic target in each ELF",
+    "target": {
+      "symbol": "_mi_theap_empty",
+      "provider": "libounce.a(malloc.o)",
+      "size": 8848,
+      "initial_contents_sha256": [
+        "f243fa3c5ccea7a5856c8c0b2f806ec28d845c2b96502b6b7415f8a22a100988",
+        "bbb51dca9cb72095b7fbf0a88a1da09f12135d46ee04323eaa3f2f54a10e7644"
+      ],
+      "normalized_nonpointer_contents_sha256": "25d03e366b75664ca40b2ee2425a8a278c868a2c02e687876e6fcddd735df24a",
+      "internal_RELR_pointers": [
+        {
+          "offset": 0,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 8,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 16,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 24,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 32,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 40,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 48,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 56,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 64,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 72,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 80,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 88,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 96,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 104,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 112,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 120,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 128,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 136,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 144,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 152,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 160,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 168,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 176,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 184,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 192,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 200,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 208,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 216,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 224,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 232,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 240,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 248,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 256,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 264,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 272,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 280,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 288,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 296,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 304,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 312,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 320,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 328,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 336,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 344,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 352,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 360,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 368,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 376,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 384,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 392,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 400,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 408,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 416,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 424,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 432,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 440,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 448,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 456,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 464,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 472,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 480,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 488,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 496,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 504,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 512,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 520,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 528,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 536,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 544,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 552,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 560,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 568,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 576,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 584,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 592,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 600,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 608,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 616,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 624,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 632,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 640,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 648,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 656,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 664,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 672,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 680,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 688,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 696,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 704,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 712,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 720,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 728,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 736,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 744,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 752,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 760,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 768,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 776,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 784,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 792,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 800,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 808,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 816,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 824,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 832,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 840,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 848,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 856,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 864,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 872,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 880,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 888,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 896,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 904,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 912,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 920,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 928,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 936,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 944,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 952,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 960,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 968,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 976,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 984,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 992,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 1000,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 1008,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 1016,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 1024,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 1032,
+          "symbol": "mi_tld_detached",
+          "symbol_offset": 0,
+          "values": [
+            189575552,
+            189583808
+          ]
+        }
+      ],
+      "target_sections": [
+        ".data.rel.ro",
+        ".data.rel.ro"
+      ]
+    }
+  },
+  {
+    "tdata_offset": 7552,
+    "changed_byte_offsets": [
+      7552,
+      7553
+    ],
+    "TLS_symbol": "__mi_theap_default",
+    "provider": "malloc.o",
+    "base_value": "0xb2c5c00",
+    "candidate_value": "0xb2c7bc0",
+    "TLS_symbol_layout": [
+      {
+        "name": "__mi_theap_default",
+        "info": 6,
+        "other": 2,
+        "section": 22,
+        "value": 7552,
+        "size": 8
+      },
+      {
+        "name": "__mi_theap_default",
+        "info": 6,
+        "other": 2,
+        "section": 22,
+        "value": 7552,
+        "size": 8
+      }
+    ],
+    "object_relocations": [
+      {
+        "section": ".tdata.__mi_theap_default",
+        "section_index": 1289,
+        "offset": 0,
+        "type": 257,
+        "symbol": {
+          "name": "_mi_theap_empty",
+          "info": 1,
+          "other": 2,
+          "section": 1283,
+          "value": 0,
+          "size": 8848
+        },
+        "addend": 0
+      },
+      {
+        "section": ".tdata.__mi_theap_default",
+        "section_index": 1289,
+        "offset": 0,
+        "type": 257,
+        "symbol": {
+          "name": "_mi_theap_empty",
+          "info": 1,
+          "other": 2,
+          "section": 1283,
+          "value": 0,
+          "size": 8848
+        },
+        "addend": 0
+      }
+    ],
+    "final_RELR_sites": [
+      "0xb4d0250",
+      "0xb4d2290"
+    ],
+    "loader_meaning": "RELR adds the runtime module base to this pointer; same semantic target in each ELF",
+    "target": {
+      "symbol": "_mi_theap_empty",
+      "provider": "libounce.a(malloc.o)",
+      "size": 8848,
+      "initial_contents_sha256": [
+        "f243fa3c5ccea7a5856c8c0b2f806ec28d845c2b96502b6b7415f8a22a100988",
+        "bbb51dca9cb72095b7fbf0a88a1da09f12135d46ee04323eaa3f2f54a10e7644"
+      ],
+      "normalized_nonpointer_contents_sha256": "25d03e366b75664ca40b2ee2425a8a278c868a2c02e687876e6fcddd735df24a",
+      "internal_RELR_pointers": [
+        {
+          "offset": 0,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 8,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 16,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 24,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 32,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 40,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 48,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 56,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 64,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 72,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 80,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 88,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 96,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 104,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 112,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 120,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 128,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 136,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 144,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 152,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 160,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 168,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 176,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 184,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 192,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 200,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 208,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 216,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 224,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 232,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 240,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 248,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 256,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 264,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 272,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 280,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 288,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 296,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 304,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 312,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 320,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 328,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 336,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 344,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 352,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 360,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 368,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 376,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 384,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 392,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 400,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 408,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 416,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 424,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 432,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 440,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 448,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 456,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 464,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 472,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 480,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 488,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 496,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 504,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 512,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 520,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 528,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 536,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 544,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 552,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 560,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 568,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 576,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 584,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 592,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 600,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 608,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 616,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 624,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 632,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 640,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 648,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 656,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 664,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 672,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 680,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 688,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 696,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 704,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 712,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 720,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 728,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 736,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 744,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 752,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 760,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 768,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 776,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 784,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 792,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 800,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 808,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 816,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 824,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 832,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 840,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 848,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 856,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 864,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 872,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 880,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 888,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 896,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 904,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 912,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 920,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 928,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 936,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 944,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 952,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 960,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 968,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 976,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 984,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 992,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 1000,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 1008,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 1016,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 1024,
+          "symbol": "mi_page_empty",
+          "symbol_offset": 0,
+          "values": [
+            186061376,
+            186071808
+          ]
+        },
+        {
+          "offset": 1032,
+          "symbol": "mi_tld_detached",
+          "symbol_offset": 0,
+          "values": [
+            189575552,
+            189583808
+          ]
+        }
+      ],
+      "target_sections": [
+        ".data.rel.ro",
+        ".data.rel.ro"
+      ]
+    }
+  }
+]
