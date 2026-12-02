@@ -1,0 +1,25 @@
+--- frozen/code_125.s
++++ t1885/code_125-on.s
+@@ -7693,10 +7693,7 @@
+     add x16, x16, #16
+     add x7, x16, #3
+     eor x7, x7, x16
+-    tbz x7, #4, L_tso_ok_157
+-    ldr w25, [x28, x16]
+-    dmb ishld
+-    b L_tso_done_157
++    tbnz x7, #4, L_t1885_slow_157
+ L_tso_ok_157:
+     add x7, x28, x16
+     ldapr w25, [x7]
+@@ -11352,6 +11349,10 @@
+     // PF END
+     ret
+ 
++L_t1885_slow_157:
++    ldr w25, [x28, x16]
++    dmb ishld
++    b L_tso_done_157
+ .globl _fn_0x5fcc70
+ _fn_0x5fcc70:
+     // PF BEGIN

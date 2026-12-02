@@ -33,9 +33,11 @@ def main():
  assert rejects==len(opmap)
  lines=s.read_text().splitlines(keepends=True);test=next(x for x in inv['operations'] if x['text']=='tbz x7, #4, L_tso_ok_157');i=test['line']-1;assert [x.strip() for x in lines[i+1:i+4]]==['ldr w25, [x28, x16]','dmb ishld','b L_tso_done_157'];j=next(k for k in range(i+1,len(lines)) if lines[k].startswith('.globl '));assert lines[j].strip()=='.globl _fn_0x5fcc70'
  slow=lines[i+1:i+4];new=lines[:i]+['    tbnz x7, #4, L_t1885_slow_157\n']+lines[i+4:j]+['L_t1885_slow_157:\n']+slow+lines[j:]
- TMP.mkdir(parents=True,exist_ok=True);on_source=TMP/'code_125-on.s';assert not on_source.exists(),'Do not overwrite a previous prototype';on_source.write_text(''.join(new));patch=''.join(difflib.unified_diff(lines,new,fromfile='frozen/code_125.s',tofile='t1885/code_125-on.s'));(D/'single-site.patch').write_text(patch)
+ TMP.mkdir(parents=True,exist_ok=True);on_source=TMP/'code_125-on.s'
+ if on_source.exists():assert on_source.read_text()==''.join(new),'Existing source must match exactly'
+ else:on_source.write_text(''.join(new));patch=''.join(difflib.unified_diff(lines,new,fromfile='frozen/code_125.s',tofile='t1885/code_125-on.s'));(D/'single-site.patch').write_text(patch)
  before=dict(source=sha(s),object=sha(obj),tool=sha(tool),generated=sha(on_source),generator=sha(Path(__file__)))
- command=[str(tool),'--target=aarch64-none-elf','-march=armv8.5-a+rcpc','-c',str(on_source),'-o',str(TMP/'code_125-on.o')];beg=datetime.datetime.now(datetime.timezone.utc).isoformat();output=cmd(command);(D/'on-build.log').write_bytes(output);on=ELF(TMP/'code_125-on.o');nt=on.data(on.names.index('.text'));assert len(nt)==len(text);assert text[:start]==nt[:start] and text[end:]==nt[end:]
+ command=[str(tool),'--target=aarch64-none-elf','-march=armv8.5-a+rcpc','-c',str(on_source),'-o',str(TMP/'code_125-on.o')];beg=datetime.datetime.now(datetime.timezone.utc).isoformat();output=cmd(command) if not (TMP/'code_125-on.o').exists() else b'REUSED existing object; validation-only retry\n';(D/'on-build.log').write_bytes(output);on=ELF(TMP/'code_125-on.o');nt=on.data(on.names.index('.text'));assert len(nt)==len(text);assert text[:start]==nt[:start] and text[end:]==nt[end:]
  # All original named entries follow their original operations; sizes/bindings/sections retained.
  syms=collections.defaultdict(list)
  for x in on.symbols:syms[x['name']].append(x)
@@ -70,7 +72,7 @@ def main():
   if oldt and pc not in rel_offsets:
    dest=mp(oldt[0]);dest=end-12 if pc==t else dest;assert newt and newt[0]==dest,(hex(pc),hex(np),oldt,newt,dest)
    mask=oldt[2];assert (w&~mask)^(nw&~mask)==(0x1000000 if pc==t else 0)
-   mnem,oper=decoded[np];decoded_dest=int(oper.split(',')[-1].strip().split()[0],16);assert decoded_dest==dest,(np,decoded[np],dest)
+   mnem,oper=decoded[np];decoded_dest=int(oper.split('//')[0].split(',')[-1].strip().split()[0],16);assert decoded_dest==dest,(np,decoded[np],dest)
    assert dest%4==0;edges.append(dict(old_offset=pc,candidate_offset=np,target=dest,kind=newt[1],decoder=decoded[np]));reencoded+=w!=nw
   else:assert w==nw,(hex(pc),op['text'],hex(w),hex(nw))
   if pc!=t:assert decoded[np][0]!='.inst',(np,decoded[np])
