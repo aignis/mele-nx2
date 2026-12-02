@@ -1,0 +1,181 @@
+{
+  "status": "PASS_TEXT_ONLY",
+  "objects": [
+    {
+      "oid": "625449502ba4b4d7c229c6ccee42e3ec41cc780c",
+      "path": "out/t1984-witness-v2/.gitattributes",
+      "bytes": 9
+    },
+    {
+      "oid": "e4d01f8c525cd4f84c84bd43b315f47e561b30e4",
+      "path": "out/t1984-witness-v2/process-stop.json",
+      "bytes": 340
+    },
+    {
+      "oid": "301537e2e31937e15cc640e8e5ebfa09fd1a9109",
+      "path": "out/t1984-witness-v2/receipt.json",
+      "bytes": 5174
+    },
+    {
+      "oid": "a8d857a50f3bff3d01b5d7b09204ac1638546c6b",
+      "path": "scripts/t1984/analyze.py",
+      "bytes": 2470
+    },
+    {
+      "oid": "6e46aa4eb3cacf64778b745c1c2f751efaa25240",
+      "path": "scripts/t1984/build.py",
+      "bytes": 3699
+    },
+    {
+      "oid": "8ba7eca082077712b95e43e6656d1c8e77f55ef1",
+      "path": "scripts/t1984/build_reader.py",
+      "bytes": 1191
+    },
+    {
+      "oid": "aa37d30ae91f5eb79f37d750d7ce16f90f7d60a5",
+      "path": "scripts/t1984/collect.py",
+      "bytes": 5784
+    },
+    {
+      "oid": "bfc48aafd0fa313a99859eb2e64f5669af69caa6",
+      "path": "scripts/t1984/compile_with_receipt.py",
+      "bytes": 16786
+    },
+    {
+      "oid": "0dd08397561463d12ffe8d721292dc874e72c3ab",
+      "path": "scripts/t1984/decode.h",
+      "bytes": 2702
+    },
+    {
+      "oid": "26a09b992a3844369fc80754cbc0b2aa3af6d4d8",
+      "path": "scripts/t1984/finalize.py",
+      "bytes": 4987
+    },
+    {
+      "oid": "21c82028d65f102e4f49487ffbdcf09cae96af33",
+      "path": "scripts/t1984/lift_guest_arena.h",
+      "bytes": 1069
+    },
+    {
+      "oid": "8b7b4f21ce9ec75aa070eed37f28617ee714d2d0",
+      "path": "scripts/t1984/main.c",
+      "bytes": 14957
+    },
+    {
+      "oid": "242bb17483e44f3b0dca17b7da48e3d379812cd5",
+      "path": "scripts/t1984/observe.py",
+      "bytes": 1360
+    },
+    {
+      "oid": "8806fc742f01c7974221c87cb1d4fa710af9c357",
+      "path": "scripts/t1984/read_state.c",
+      "bytes": 5491
+    },
+    {
+      "oid": "f137adb92b92f96cce796ec18979f7a1bd882f03",
+      "path": "scripts/t1984/run.py",
+      "bytes": 5190
+    },
+    {
+      "oid": "8a5b86a3546843f0e1011ae69834d1833873c832",
+      "path": "scripts/t1984/semantic.c",
+      "bytes": 3579
+    },
+    {
+      "oid": "dca923e3771190811737ba5e92ad5aced1cd040d",
+      "path": "scripts/t1984/state.h",
+      "bytes": 3659
+    },
+    {
+      "oid": "5af4c5b08c454eabf52ba4475845fb1d3c0c5d4e",
+      "path": "scripts/t1984/test.c",
+      "bytes": 7455
+    },
+    {
+      "oid": "e8ee58d33eeff77933828a5ddab7bc7b99364034",
+      "path": "scripts/t1984/witness.h",
+      "bytes": 12522
+    },
+    {
+      "oid": "a69b02d72a484139943b6faeb39832ce01b1a4de",
+      "path": "scripts/t1984/analyze.py",
+      "bytes": 2495
+    },
+    {
+      "oid": "6f802da4cd6acc0f8f58035383d7e1ca05860e03",
+      "path": "scripts/t1984/build_reader.py",
+      "bytes": 1122
+    },
+    {
+      "oid": "04879c5526ba5cf8d51edb652f03bb41f7790aa2",
+      "path": "scripts/t1984/read_state.c",
+      "bytes": 5149
+    },
+    {
+      "oid": "082ff2be14b6fa7c12ee4a8e053b2dc8354f5453",
+      "path": "scripts/t1984/read_state.c",
+      "bytes": 4934
+    },
+    {
+      "oid": "71ccead21c0766efe7e2e45aefe2556de02a4dbd",
+      "path": "scripts/t1984/read_state.c",
+      "bytes": 3988
+    },
+    {
+      "oid": "4bdc87062c62c630d1631fab98df24891be34a88",
+      "path": "scripts/t1984/read_state.c",
+      "bytes": 2671
+    },
+    {
+      "oid": "61d6b4769fe56b76f2267a813e438989e3cf7bec",
+      "path": "scripts/t1984/test.c",
+      "bytes": 7210
+    },
+    {
+      "oid": "325b8e69d193225f49cac5653077a78bab2548a8",
+      "path": "scripts/t1984/build.py",
+      "bytes": 3641
+    },
+    {
+      "oid": "e7a74639bcb4cdf235c0e45bbbb266885d7f0c51",
+      "path": "scripts/t1984/collect.py",
+      "bytes": 5785
+    },
+    {
+      "oid": "1778d8eab3550485973623a6953d66d32d385a5e",
+      "path": "scripts/t1984/run.py",
+      "bytes": 5191
+    },
+    {
+      "oid": "407360842642667b0e32572965b694f8543c9d15",
+      "path": "scripts/t1984/state.h",
+      "bytes": 2447
+    },
+    {
+      "oid": "bfc4ebaec1a4d412cdb1efb05f1a6db17dd052e8",
+      "path": "scripts/t1984/collect.py",
+      "bytes": 5726
+    },
+    {
+      "oid": "f06318f609c25ab5aa771de0b4e9893511d265d8",
+      "path": "scripts/t1984/run.py",
+      "bytes": 5132
+    },
+    {
+      "oid": "4e76067719d8746c3f490a3b37259d0b5814ccd6",
+      "path": "scripts/t1984/main.c",
+      "bytes": 14673
+    },
+    {
+      "oid": "d7e99a4652297bafdd6cdd5e947686cfbb7c51ee",
+      "path": "scripts/t1984/witness.h",
+      "bytes": 12361
+    },
+    {
+      "oid": "964b47a69a0d408aac74432378c1c9db55721023",
+      "path": "scripts/t1984/build.py",
+      "bytes": 3608
+    }
+  ],
+  "excluded": "No binaries, save payloads, raw guest snapshots, translated corpus or disassembly included."
+}

@@ -1,0 +1,2868 @@
+{
+  "corpus_preserved": 466,
+  "units_preserved": [
+    {
+      "group": "runtime",
+      "unit": "lift_savedata.o",
+      "selected_artifact": "out/t1958-rebuild/objects/runtime/lift_savedata.o",
+      "selected_sha256": "c71cfb5af275e206d2a47842c34e2128494a799c1def480e0d113fade5204372",
+      "historical": {
+        "reference_sha256": "c71cfb5af275e206d2a47842c34e2128494a799c1def480e0d113fade5204372",
+        "t1958_artifact": "out/t1958-rebuild/objects/runtime/lift_savedata.o"
+      },
+      "provider": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_savedata.o"
+    },
+    {
+      "group": "runtime",
+      "unit": "nro_filelist.o",
+      "selected_artifact": "out/t1958-rebuild/objects/runtime/nro_filelist.o",
+      "selected_sha256": "3ed4f1f7dfbfb75da1b5869c12a8b2fa99ec316546e4438a366865c5d54b5344",
+      "historical": {
+        "reference_sha256": "3ed4f1f7dfbfb75da1b5869c12a8b2fa99ec316546e4438a366865c5d54b5344",
+        "t1958_artifact": "out/t1958-rebuild/objects/runtime/nro_filelist.o"
+      },
+      "provider": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/nro_filelist.o"
+    },
+    {
+      "group": "runtime",
+      "unit": "psf.o",
+      "selected_artifact": "out/t1958-rebuild/objects/runtime/psf.o",
+      "selected_sha256": "ed37eec0797a4b72dbf56473a8b7c682290819a79597e65ee81676fa3a16ce7a",
+      "historical": {
+        "reference_sha256": "ed37eec0797a4b72dbf56473a8b7c682290819a79597e65ee81676fa3a16ce7a",
+        "t1958_artifact": "out/t1958-rebuild/objects/runtime/psf.o"
+      },
+      "provider": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/psf.o"
+    },
+    {
+      "group": "runtime",
+      "unit": "lift_spin_yield.o",
+      "selected_artifact": "out/t1958-rebuild/objects/runtime/lift_spin_yield.o",
+      "selected_sha256": "5dc299619d2494881ed90b708dab3cb96d124fb406e327b917616a9801880bcd",
+      "historical": {
+        "reference_sha256": "5dc299619d2494881ed90b708dab3cb96d124fb406e327b917616a9801880bcd",
+        "t1958_artifact": "out/t1958-rebuild/objects/runtime/lift_spin_yield.o"
+      },
+      "provider": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_spin_yield.o"
+    },
+    {
+      "group": "runtime",
+      "unit": "lift_savedata_psf.o",
+      "selected_artifact": "out/t1958-rebuild/objects/runtime/lift_savedata_psf.o",
+      "selected_sha256": "e548ffd560ee24b56046733e04b615ff94f3bb0ffcf47c2a2656673a15ccd75f",
+      "historical": {
+        "reference_sha256": "e548ffd560ee24b56046733e04b615ff94f3bb0ffcf47c2a2656673a15ccd75f",
+        "t1958_artifact": "out/t1958-rebuild/objects/runtime/lift_savedata_psf.o"
+      },
+      "provider": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_savedata_psf.o"
+    },
+    {
+      "group": "runtime",
+      "unit": "lift_fixed720_probe.o",
+      "selected_artifact": "out/t1958-rebuild/objects/runtime/lift_fixed720_probe.o",
+      "selected_sha256": "ce2e8385d010b6cec890cbf0591e5c449a30ec083cf9f2389638c061d9972744",
+      "historical": {
+        "reference_sha256": "ce2e8385d010b6cec890cbf0591e5c449a30ec083cf9f2389638c061d9972744",
+        "t1958_artifact": "out/t1958-rebuild/objects/runtime/lift_fixed720_probe.o"
+      },
+      "provider": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_fixed720_probe.o"
+    },
+    {
+      "group": "runtime",
+      "unit": "lift_dispatch_support.o",
+      "selected_artifact": "out/t1958-rebuild/objects/runtime/lift_dispatch_support.o",
+      "selected_sha256": "62dbc7d96d8914d644517f5496fd884933e0c8e10d72585cbb4d33547f1386fa",
+      "historical": {
+        "reference_sha256": "62dbc7d96d8914d644517f5496fd884933e0c8e10d72585cbb4d33547f1386fa",
+        "t1958_artifact": "out/t1958-rebuild/objects/runtime/lift_dispatch_support.o"
+      },
+      "provider": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_dispatch_support.o"
+    },
+    {
+      "group": "renderer",
+      "unit": "backend.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/backend.cpp.o",
+      "selected_sha256": "c02165bf47ebee8fe99ff3c467be0f8b9f9622745f7093a20cdf6d6302f74d5b",
+      "historical": {
+        "reference_sha256": "c02165bf47ebee8fe99ff3c467be0f8b9f9622745f7093a20cdf6d6302f74d5b",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/backend.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(backend.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "miniz_zip.c.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/miniz_zip.c.o",
+      "selected_sha256": "f84d8de4962c23fb55b4a2b5a9d6b7ed5c634105e294c3b9b6cd9991b6624328",
+      "historical": {
+        "reference_sha256": "f84d8de4962c23fb55b4a2b5a9d6b7ed5c634105e294c3b9b6cd9991b6624328",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/miniz_zip.c.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(miniz_zip.c.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "miniz.c.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/miniz.c.o",
+      "selected_sha256": "4d2a4be99475edc994e6a14ecdc3f13cd3c9b4d03e5cb06fbf4d8f166b92f09b",
+      "historical": {
+        "reference_sha256": "4d2a4be99475edc994e6a14ecdc3f13cd3c9b4d03e5cb06fbf4d8f166b92f09b",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/miniz.c.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(miniz.c.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "miniz_tinfl.c.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/miniz_tinfl.c.o",
+      "selected_sha256": "55ac61ce74d45dd6c879d82dd4c226234591bad93f33f37f6ae45d8166924be2",
+      "historical": {
+        "reference_sha256": "55ac61ce74d45dd6c879d82dd4c226234591bad93f33f37f6ae45d8166924be2",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/miniz_tinfl.c.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(miniz_tinfl.c.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "miniz_tdef.c.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/miniz_tdef.c.o",
+      "selected_sha256": "610ff8082436c9e2d4023ecc89012509c380be141b4ec0ddfeda42b53470b5a5",
+      "historical": {
+        "reference_sha256": "610ff8082436c9e2d4023ecc89012509c380be141b4ec0ddfeda42b53470b5a5",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/miniz_tdef.c.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(miniz_tdef.c.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "externals__spdlog__src__sinks__base_sink.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/externals__spdlog__src__sinks__base_sink.cpp.o",
+      "selected_sha256": "e27d135ff6cef4f9805c2a64b8953d69f5a51b9f5cd264ee9af3456aaa09baff",
+      "historical": {
+        "reference_sha256": "e27d135ff6cef4f9805c2a64b8953d69f5a51b9f5cd264ee9af3456aaa09baff",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/externals__spdlog__src__sinks__base_sink.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(externals__spdlog__src__sinks__base_sink.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "externals__spdlog__src__sinks__rotating_file_sink.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/externals__spdlog__src__sinks__rotating_file_sink.cpp.o",
+      "selected_sha256": "6b0038c31d1d1c13640cc822477fe0b5bbdd766e985bf9fccc8cbe3d217a1363",
+      "historical": {
+        "reference_sha256": "6b0038c31d1d1c13640cc822477fe0b5bbdd766e985bf9fccc8cbe3d217a1363",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/externals__spdlog__src__sinks__rotating_file_sink.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(externals__spdlog__src__sinks__rotating_file_sink.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "externals__spdlog__src__sinks__ansicolor_sink.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/externals__spdlog__src__sinks__ansicolor_sink.cpp.o",
+      "selected_sha256": "53146bbdd1d5ee32c2d57b543436b17d94bc6c61ef937ecd804d324a1cae4591",
+      "historical": {
+        "reference_sha256": "53146bbdd1d5ee32c2d57b543436b17d94bc6c61ef937ecd804d324a1cae4591",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/externals__spdlog__src__sinks__ansicolor_sink.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(externals__spdlog__src__sinks__ansicolor_sink.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "externals__spdlog__src__sinks__async_sink.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/externals__spdlog__src__sinks__async_sink.cpp.o",
+      "selected_sha256": "deab63b5941243712853e8bd97e18194b1aa840004ce645e34607df7908c6391",
+      "historical": {
+        "reference_sha256": "deab63b5941243712853e8bd97e18194b1aa840004ce645e34607df7908c6391",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/externals__spdlog__src__sinks__async_sink.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(externals__spdlog__src__sinks__async_sink.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "externals__spdlog__src__sinks__stdout_sinks.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/externals__spdlog__src__sinks__stdout_sinks.cpp.o",
+      "selected_sha256": "5c97561102e38f7d1cdb0996da3b7ba2b9ec5c3c1515cf868aeb27b8a343af1c",
+      "historical": {
+        "reference_sha256": "5c97561102e38f7d1cdb0996da3b7ba2b9ec5c3c1515cf868aeb27b8a343af1c",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/externals__spdlog__src__sinks__stdout_sinks.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(externals__spdlog__src__sinks__stdout_sinks.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "externals__spdlog__src__sinks__basic_file_sink.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/externals__spdlog__src__sinks__basic_file_sink.cpp.o",
+      "selected_sha256": "fd9fbe58f378796b6e57d1b98b207288a4e26c27f96bc9ff7865f2dd93366ebb",
+      "historical": {
+        "reference_sha256": "fd9fbe58f378796b6e57d1b98b207288a4e26c27f96bc9ff7865f2dd93366ebb",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/externals__spdlog__src__sinks__basic_file_sink.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(externals__spdlog__src__sinks__basic_file_sink.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "externals__spdlog__src__details__os_filesystem.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/externals__spdlog__src__details__os_filesystem.cpp.o",
+      "selected_sha256": "f606951755e1790f1f495fcf27f38a7a399e0674d019ae668e158115bfd6e063",
+      "historical": {
+        "reference_sha256": "f606951755e1790f1f495fcf27f38a7a399e0674d019ae668e158115bfd6e063",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/externals__spdlog__src__details__os_filesystem.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(externals__spdlog__src__details__os_filesystem.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "externals__spdlog__src__details__log_msg.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/externals__spdlog__src__details__log_msg.cpp.o",
+      "selected_sha256": "d21c3ace662c8c41d24f02cd152b0eab4ebc6aa1847ea2de307b8ba0d6cfc673",
+      "historical": {
+        "reference_sha256": "d21c3ace662c8c41d24f02cd152b0eab4ebc6aa1847ea2de307b8ba0d6cfc673",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/externals__spdlog__src__details__log_msg.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(externals__spdlog__src__details__log_msg.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "externals__spdlog__src__details__err_helper.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/externals__spdlog__src__details__err_helper.cpp.o",
+      "selected_sha256": "6fad6728fb23c0e7a99f6eb5432f522c7c7169b5c2a6132fe75943be4eb87665",
+      "historical": {
+        "reference_sha256": "6fad6728fb23c0e7a99f6eb5432f522c7c7169b5c2a6132fe75943be4eb87665",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/externals__spdlog__src__details__err_helper.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(externals__spdlog__src__details__err_helper.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "externals__spdlog__src__details__os_unix.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/externals__spdlog__src__details__os_unix.cpp.o",
+      "selected_sha256": "72b925252405ec8e7b189c716e26993e25261321c9e34df102bc8f6767965734",
+      "historical": {
+        "reference_sha256": "72b925252405ec8e7b189c716e26993e25261321c9e34df102bc8f6767965734",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/externals__spdlog__src__details__os_unix.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(externals__spdlog__src__details__os_unix.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "externals__spdlog__src__details__async_log_msg.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/externals__spdlog__src__details__async_log_msg.cpp.o",
+      "selected_sha256": "ccae2905efac8c69cf4c98f4b7e7f3e351f299232c12adc7b55ff36ae6ce1a10",
+      "historical": {
+        "reference_sha256": "ccae2905efac8c69cf4c98f4b7e7f3e351f299232c12adc7b55ff36ae6ce1a10",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/externals__spdlog__src__details__async_log_msg.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(externals__spdlog__src__details__async_log_msg.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "externals__spdlog__src__details__file_helper.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/externals__spdlog__src__details__file_helper.cpp.o",
+      "selected_sha256": "65d08ae8241a5b745c89c83fed1e015b8adc15f13d2fdf7810cdccfc4063b432",
+      "historical": {
+        "reference_sha256": "65d08ae8241a5b745c89c83fed1e015b8adc15f13d2fdf7810cdccfc4063b432",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/externals__spdlog__src__details__file_helper.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(externals__spdlog__src__details__file_helper.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "externals__spdlog__src__logger.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/externals__spdlog__src__logger.cpp.o",
+      "selected_sha256": "75c6cb1e9a9166abecdcf938740d98873c0daf71c617e81ebb9e9d7270fed319",
+      "historical": {
+        "reference_sha256": "75c6cb1e9a9166abecdcf938740d98873c0daf71c617e81ebb9e9d7270fed319",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/externals__spdlog__src__logger.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(externals__spdlog__src__logger.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "externals__spdlog__src__common.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/externals__spdlog__src__common.cpp.o",
+      "selected_sha256": "05356145184f720faf63f2ab479bb5dae0fa643b8302db468b6bf912596efd45",
+      "historical": {
+        "reference_sha256": "05356145184f720faf63f2ab479bb5dae0fa643b8302db468b6bf912596efd45",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/externals__spdlog__src__common.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(externals__spdlog__src__common.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "externals__spdlog__src__pattern_formatter.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/externals__spdlog__src__pattern_formatter.cpp.o",
+      "selected_sha256": "90cbb842fea71dd9472bc91c4f03d45337959d1760e3c402d2224c2d927efecf",
+      "historical": {
+        "reference_sha256": "90cbb842fea71dd9472bc91c4f03d45337959d1760e3c402d2224c2d927efecf",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/externals__spdlog__src__pattern_formatter.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(externals__spdlog__src__pattern_formatter.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "externals__spdlog__src__spdlog.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/externals__spdlog__src__spdlog.cpp.o",
+      "selected_sha256": "bbd06e565f15e39658b7dbf31b031878237a4a23bc9c9f97310c422b1ad1a8ee",
+      "historical": {
+        "reference_sha256": "bbd06e565f15e39658b7dbf31b031878237a4a23bc9c9f97310c422b1ad1a8ee",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/externals__spdlog__src__spdlog.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(externals__spdlog__src__spdlog.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__common__spin_lock.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__common__spin_lock.cpp.o",
+      "selected_sha256": "a3b2062a33e77a5a3556df381332f31e67e67de2f3e74b7aad1cf1fcaf3193a6",
+      "historical": {
+        "reference_sha256": "a3b2062a33e77a5a3556df381332f31e67e67de2f3e74b7aad1cf1fcaf3193a6",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__common__spin_lock.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__common__spin_lock.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "number_utils.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/number_utils.o",
+      "selected_sha256": "bd541ecc9caaba2e2531c29f78fd34659d4181d2ae9ad5c2d84743a2646ae719",
+      "historical": {
+        "reference_sha256": "bd541ecc9caaba2e2531c29f78fd34659d4181d2ae9ad5c2d84743a2646ae719",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/number_utils.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(number_utils.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "recursive_lock.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/recursive_lock.o",
+      "selected_sha256": "b44e867607bb2e65214b609e8e5dd1ecdef6b7bd9b5bc9aef45e32c0dfd3f2d8",
+      "historical": {
+        "reference_sha256": "b44e867607bb2e65214b609e8e5dd1ecdef6b7bd9b5bc9aef45e32c0dfd3f2d8",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/recursive_lock.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(recursive_lock.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "io_file.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/io_file.o",
+      "selected_sha256": "2b574bae76dc4e3fa87e9b83cdd5c3f0a8b8bd80777608bcdeaf5162924d6b12",
+      "historical": {
+        "reference_sha256": "2b574bae76dc4e3fa87e9b83cdd5c3f0a8b8bd80777608bcdeaf5162924d6b12",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/io_file.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(io_file.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "platform.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/platform.o",
+      "selected_sha256": "7998bcda6308ed76bf64fbb42f7332ed126af59533920500535111c3a7b7b8ce",
+      "historical": {
+        "reference_sha256": "7998bcda6308ed76bf64fbb42f7332ed126af59533920500535111c3a7b7b8ce",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/platform.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(platform.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "externals__sirit__src__instructions__barrier.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/externals__sirit__src__instructions__barrier.cpp.o",
+      "selected_sha256": "d52fac90a1dedc3f6df41e48e0c9532e888beb6653efec5d57b0c0fdcecedace",
+      "historical": {
+        "reference_sha256": "d52fac90a1dedc3f6df41e48e0c9532e888beb6653efec5d57b0c0fdcecedace",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/externals__sirit__src__instructions__barrier.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(externals__sirit__src__instructions__barrier.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "externals__sirit__src__instructions__flow.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/externals__sirit__src__instructions__flow.cpp.o",
+      "selected_sha256": "ddc11cbcfe9c479a230ae16645c36f3ae4ae07934a2f66343f1ec9c9d8dd0999",
+      "historical": {
+        "reference_sha256": "ddc11cbcfe9c479a230ae16645c36f3ae4ae07934a2f66343f1ec9c9d8dd0999",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/externals__sirit__src__instructions__flow.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(externals__sirit__src__instructions__flow.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "externals__sirit__src__instructions__type.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/externals__sirit__src__instructions__type.cpp.o",
+      "selected_sha256": "2112da8007931a7065d0966d19cba5e72d2308f53c721bd9f5e4a218f4294883",
+      "historical": {
+        "reference_sha256": "2112da8007931a7065d0966d19cba5e72d2308f53c721bd9f5e4a218f4294883",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/externals__sirit__src__instructions__type.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(externals__sirit__src__instructions__type.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "externals__sirit__src__instructions__misc.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/externals__sirit__src__instructions__misc.cpp.o",
+      "selected_sha256": "ad0fc45061195a5af77aa59afdf6592eaf8c504c9236d22d738f5e6d47fb5514",
+      "historical": {
+        "reference_sha256": "ad0fc45061195a5af77aa59afdf6592eaf8c504c9236d22d738f5e6d47fb5514",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/externals__sirit__src__instructions__misc.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(externals__sirit__src__instructions__misc.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "externals__sirit__src__instructions__group.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/externals__sirit__src__instructions__group.cpp.o",
+      "selected_sha256": "296214a5c71c445550c6f8a52dbf3937b36299fe0eb28ba535ce5d2c1b8e2b5f",
+      "historical": {
+        "reference_sha256": "296214a5c71c445550c6f8a52dbf3937b36299fe0eb28ba535ce5d2c1b8e2b5f",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/externals__sirit__src__instructions__group.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(externals__sirit__src__instructions__group.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "externals__sirit__src__instructions__function.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/externals__sirit__src__instructions__function.cpp.o",
+      "selected_sha256": "e10cfc39158eadae6c1ab493783d7ae52c247997c15eaca44adbacf65ba39131",
+      "historical": {
+        "reference_sha256": "e10cfc39158eadae6c1ab493783d7ae52c247997c15eaca44adbacf65ba39131",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/externals__sirit__src__instructions__function.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(externals__sirit__src__instructions__function.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "externals__sirit__src__instructions__annotation.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/externals__sirit__src__instructions__annotation.cpp.o",
+      "selected_sha256": "4a67f6a1900bb4e989843d139728cbc18a44baea45cea3acf2266b172c52ba67",
+      "historical": {
+        "reference_sha256": "4a67f6a1900bb4e989843d139728cbc18a44baea45cea3acf2266b172c52ba67",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/externals__sirit__src__instructions__annotation.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(externals__sirit__src__instructions__annotation.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "externals__sirit__src__instructions__memory.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/externals__sirit__src__instructions__memory.cpp.o",
+      "selected_sha256": "2134f0bb4990aaa19582c59edcd9acd385d99ff4b54c43e2a50eb2728cbe574f",
+      "historical": {
+        "reference_sha256": "2134f0bb4990aaa19582c59edcd9acd385d99ff4b54c43e2a50eb2728cbe574f",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/externals__sirit__src__instructions__memory.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(externals__sirit__src__instructions__memory.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "externals__sirit__src__instructions__constant.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/externals__sirit__src__instructions__constant.cpp.o",
+      "selected_sha256": "3dbc733a236c8675f6ca30ee3ff6c90f31eb93469daad361cac9aa5697f412ab",
+      "historical": {
+        "reference_sha256": "3dbc733a236c8675f6ca30ee3ff6c90f31eb93469daad361cac9aa5697f412ab",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/externals__sirit__src__instructions__constant.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(externals__sirit__src__instructions__constant.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "externals__sirit__src__instructions__atomic.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/externals__sirit__src__instructions__atomic.cpp.o",
+      "selected_sha256": "dbeeeb06963552a9353f0dbfe6a7cd59720279540da049f49d993e73e8934676",
+      "historical": {
+        "reference_sha256": "dbeeeb06963552a9353f0dbfe6a7cd59720279540da049f49d993e73e8934676",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/externals__sirit__src__instructions__atomic.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(externals__sirit__src__instructions__atomic.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "externals__sirit__src__instructions__derivatives.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/externals__sirit__src__instructions__derivatives.cpp.o",
+      "selected_sha256": "317144e04ae37114181bd12978dd92497b531ddce011d1b4515133513485da42",
+      "historical": {
+        "reference_sha256": "317144e04ae37114181bd12978dd92497b531ddce011d1b4515133513485da42",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/externals__sirit__src__instructions__derivatives.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(externals__sirit__src__instructions__derivatives.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "externals__sirit__src__instructions__bit.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/externals__sirit__src__instructions__bit.cpp.o",
+      "selected_sha256": "2ad21cc3833e4d94e94e9ad0396dc9bb85313e4a2a6a9ee64eeab9589903e1f6",
+      "historical": {
+        "reference_sha256": "2ad21cc3833e4d94e94e9ad0396dc9bb85313e4a2a6a9ee64eeab9589903e1f6",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/externals__sirit__src__instructions__bit.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(externals__sirit__src__instructions__bit.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "externals__sirit__src__instructions__debug.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/externals__sirit__src__instructions__debug.cpp.o",
+      "selected_sha256": "7cf4f134f1f30628f6db925b723e860484520b8aa74ee422ddd1a44c8589e9a1",
+      "historical": {
+        "reference_sha256": "7cf4f134f1f30628f6db925b723e860484520b8aa74ee422ddd1a44c8589e9a1",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/externals__sirit__src__instructions__debug.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(externals__sirit__src__instructions__debug.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "externals__sirit__src__instructions__extension.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/externals__sirit__src__instructions__extension.cpp.o",
+      "selected_sha256": "48c0fbaaced5cd60704e75786be3ba28c1a086c671351aafb46c881afccfc4cb",
+      "historical": {
+        "reference_sha256": "48c0fbaaced5cd60704e75786be3ba28c1a086c671351aafb46c881afccfc4cb",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/externals__sirit__src__instructions__extension.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(externals__sirit__src__instructions__extension.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "externals__sirit__src__instructions__logical.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/externals__sirit__src__instructions__logical.cpp.o",
+      "selected_sha256": "eecd76efd5782e860f3d702a291214dc28d25995b241763fd80f2a5f081d0406",
+      "historical": {
+        "reference_sha256": "eecd76efd5782e860f3d702a291214dc28d25995b241763fd80f2a5f081d0406",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/externals__sirit__src__instructions__logical.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(externals__sirit__src__instructions__logical.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "externals__sirit__src__instructions__arithmetic.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/externals__sirit__src__instructions__arithmetic.cpp.o",
+      "selected_sha256": "0e4d4b34d2354a5e17804630c5867dfa119992e472e31c4ed93149bd4193e693",
+      "historical": {
+        "reference_sha256": "0e4d4b34d2354a5e17804630c5867dfa119992e472e31c4ed93149bd4193e693",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/externals__sirit__src__instructions__arithmetic.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(externals__sirit__src__instructions__arithmetic.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "externals__sirit__src__instructions__conversion.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/externals__sirit__src__instructions__conversion.cpp.o",
+      "selected_sha256": "67c9a33289e931f892e7ae2896b2079411a2035961dde677f890b6c6ea71c152",
+      "historical": {
+        "reference_sha256": "67c9a33289e931f892e7ae2896b2079411a2035961dde677f890b6c6ea71c152",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/externals__sirit__src__instructions__conversion.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(externals__sirit__src__instructions__conversion.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "externals__sirit__src__instructions__image.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/externals__sirit__src__instructions__image.cpp.o",
+      "selected_sha256": "0a2add703891b59cc55a2aaa37f5b13433ec4045dbb374351e547fc661932fa7",
+      "historical": {
+        "reference_sha256": "0a2add703891b59cc55a2aaa37f5b13433ec4045dbb374351e547fc661932fa7",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/externals__sirit__src__instructions__image.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(externals__sirit__src__instructions__image.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "externals__sirit__src__stream.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/externals__sirit__src__stream.cpp.o",
+      "selected_sha256": "1fa48ff2c66f53f1cf9981024562943653c742c463ac260ad31a65ee19dd6f6e",
+      "historical": {
+        "reference_sha256": "1fa48ff2c66f53f1cf9981024562943653c742c463ac260ad31a65ee19dd6f6e",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/externals__sirit__src__stream.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(externals__sirit__src__stream.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "externals__sirit__src__sirit.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/externals__sirit__src__sirit.cpp.o",
+      "selected_sha256": "537b05fa3f9bb11ab8bb18ecc5dcc9c639e9d86c1732c3bc3a9411cb8cc036ca",
+      "historical": {
+        "reference_sha256": "537b05fa3f9bb11ab8bb18ecc5dcc9c639e9d86c1732c3bc3a9411cb8cc036ca",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/externals__sirit__src__sirit.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(externals__sirit__src__sirit.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__shader_recompiler__backend__spirv__emit_spirv_integer.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__backend__spirv__emit_spirv_integer.cpp.o",
+      "selected_sha256": "fb23195283b6eb59c77edb59677f5a22b1faaafc9035ffe8948ad05a3351bbd6",
+      "historical": {
+        "reference_sha256": "fb23195283b6eb59c77edb59677f5a22b1faaafc9035ffe8948ad05a3351bbd6",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__backend__spirv__emit_spirv_integer.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__shader_recompiler__backend__spirv__emit_spirv_integer.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__shader_recompiler__backend__spirv__emit_spirv_special.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__backend__spirv__emit_spirv_special.cpp.o",
+      "selected_sha256": "033d4ac3e581f07dcf09411d743a5e15386573c4c9214601a0b25ac061c96a9c",
+      "historical": {
+        "reference_sha256": "033d4ac3e581f07dcf09411d743a5e15386573c4c9214601a0b25ac061c96a9c",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__backend__spirv__emit_spirv_special.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__shader_recompiler__backend__spirv__emit_spirv_special.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__shader_recompiler__backend__spirv__emit_spirv_select.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__backend__spirv__emit_spirv_select.cpp.o",
+      "selected_sha256": "c0a6541c9bf02dc9bc3b18dbe338e7bc7a3126f8948b5401134f585a57ddb1a0",
+      "historical": {
+        "reference_sha256": "c0a6541c9bf02dc9bc3b18dbe338e7bc7a3126f8948b5401134f585a57ddb1a0",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__backend__spirv__emit_spirv_select.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__shader_recompiler__backend__spirv__emit_spirv_select.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__shader_recompiler__backend__spirv__emit_spirv_bitwise_conversion.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__backend__spirv__emit_spirv_bitwise_conversion.cpp.o",
+      "selected_sha256": "ae299b071e175f741677519309a7988284e641be56166bcbe14cb8f525464987",
+      "historical": {
+        "reference_sha256": "ae299b071e175f741677519309a7988284e641be56166bcbe14cb8f525464987",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__backend__spirv__emit_spirv_bitwise_conversion.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__shader_recompiler__backend__spirv__emit_spirv_bitwise_conversion.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__shader_recompiler__backend__spirv__emit_spirv_shared_memory.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__backend__spirv__emit_spirv_shared_memory.cpp.o",
+      "selected_sha256": "68ebe5d258a1b24ffa9a7c637afd19c6844cc824d364e7387d12c7029e5881c8",
+      "historical": {
+        "reference_sha256": "68ebe5d258a1b24ffa9a7c637afd19c6844cc824d364e7387d12c7029e5881c8",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__backend__spirv__emit_spirv_shared_memory.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__shader_recompiler__backend__spirv__emit_spirv_shared_memory.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__shader_recompiler__backend__spirv__spirv_emit_context.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__backend__spirv__spirv_emit_context.cpp.o",
+      "selected_sha256": "2dca50b19b7171d9f04aa1b72b8fdbbc342ac300cbbca2a042d40b271dd5b5b4",
+      "historical": {
+        "reference_sha256": "2dca50b19b7171d9f04aa1b72b8fdbbc342ac300cbbca2a042d40b271dd5b5b4",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__backend__spirv__spirv_emit_context.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__shader_recompiler__backend__spirv__spirv_emit_context.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__shader_recompiler__backend__spirv__emit_spirv_barriers.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__backend__spirv__emit_spirv_barriers.cpp.o",
+      "selected_sha256": "0dcc850e5155837dda334e8cbaa7b2ffc7f6c065c0cc2e6ed81cd4667c1627f9",
+      "historical": {
+        "reference_sha256": "0dcc850e5155837dda334e8cbaa7b2ffc7f6c065c0cc2e6ed81cd4667c1627f9",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__backend__spirv__emit_spirv_barriers.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__shader_recompiler__backend__spirv__emit_spirv_barriers.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__shader_recompiler__backend__spirv__emit_spirv_floating_point.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__backend__spirv__emit_spirv_floating_point.cpp.o",
+      "selected_sha256": "99d4382b5403cdb53ad67ce998ad23e4cbce13aa4a0e6da25070cb10680fffad",
+      "historical": {
+        "reference_sha256": "99d4382b5403cdb53ad67ce998ad23e4cbce13aa4a0e6da25070cb10680fffad",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__backend__spirv__emit_spirv_floating_point.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__shader_recompiler__backend__spirv__emit_spirv_floating_point.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__shader_recompiler__backend__spirv__emit_spirv_quad_rect.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__backend__spirv__emit_spirv_quad_rect.cpp.o",
+      "selected_sha256": "81f85cc48d7319b356b6fbb7011f9962af6f35def7493150c7a2cabb1e275789",
+      "historical": {
+        "reference_sha256": "81f85cc48d7319b356b6fbb7011f9962af6f35def7493150c7a2cabb1e275789",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__backend__spirv__emit_spirv_quad_rect.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__shader_recompiler__backend__spirv__emit_spirv_quad_rect.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__shader_recompiler__backend__spirv__emit_spirv_context_get_set.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__backend__spirv__emit_spirv_context_get_set.cpp.o",
+      "selected_sha256": "e5ac40bbc185e4da2e96727ad770bf3b507045a60c31bf63bfe6bbef4a07ec60",
+      "historical": {
+        "reference_sha256": "e5ac40bbc185e4da2e96727ad770bf3b507045a60c31bf63bfe6bbef4a07ec60",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__backend__spirv__emit_spirv_context_get_set.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__shader_recompiler__backend__spirv__emit_spirv_context_get_set.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__shader_recompiler__backend__spirv__emit_spirv_logical.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__backend__spirv__emit_spirv_logical.cpp.o",
+      "selected_sha256": "6e9a89c3396a9cdee77433125e6cb7d4c684080606501fd248ba7212e009c6d6",
+      "historical": {
+        "reference_sha256": "6e9a89c3396a9cdee77433125e6cb7d4c684080606501fd248ba7212e009c6d6",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__backend__spirv__emit_spirv_logical.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__shader_recompiler__backend__spirv__emit_spirv_logical.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__shader_recompiler__backend__spirv__emit_spirv.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__backend__spirv__emit_spirv.cpp.o",
+      "selected_sha256": "3f2f509ba8a8bfeb096cf05b1a7718e715eea0b1fdace9bdd637ee9f33fe9ff4",
+      "historical": {
+        "reference_sha256": "3f2f509ba8a8bfeb096cf05b1a7718e715eea0b1fdace9bdd637ee9f33fe9ff4",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__backend__spirv__emit_spirv.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__shader_recompiler__backend__spirv__emit_spirv.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__shader_recompiler__backend__spirv__emit_spirv_convert.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__backend__spirv__emit_spirv_convert.cpp.o",
+      "selected_sha256": "c1763565da15f49ac8e64d2c0ae83a245703523ec29eee989c609725549a20ae",
+      "historical": {
+        "reference_sha256": "c1763565da15f49ac8e64d2c0ae83a245703523ec29eee989c609725549a20ae",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__backend__spirv__emit_spirv_convert.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__shader_recompiler__backend__spirv__emit_spirv_convert.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__shader_recompiler__backend__spirv__emit_spirv_undefined.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__backend__spirv__emit_spirv_undefined.cpp.o",
+      "selected_sha256": "67ffcba3e13b8377c2a23386d945923db5a850024b7edd82b398d6a005fd18d4",
+      "historical": {
+        "reference_sha256": "67ffcba3e13b8377c2a23386d945923db5a850024b7edd82b398d6a005fd18d4",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__backend__spirv__emit_spirv_undefined.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__shader_recompiler__backend__spirv__emit_spirv_undefined.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__shader_recompiler__backend__spirv__emit_spirv_atomic.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__backend__spirv__emit_spirv_atomic.cpp.o",
+      "selected_sha256": "72155c8aa54f98bafea4e913c3e064e37b206b522caa2824fa059800dbe63c8c",
+      "historical": {
+        "reference_sha256": "72155c8aa54f98bafea4e913c3e064e37b206b522caa2824fa059800dbe63c8c",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__backend__spirv__emit_spirv_atomic.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__shader_recompiler__backend__spirv__emit_spirv_atomic.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__shader_recompiler__backend__spirv__emit_spirv_image.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__backend__spirv__emit_spirv_image.cpp.o",
+      "selected_sha256": "ad9ccd334b8bf234883c3a5738049569c69498d8eaba6e04e9b53a73538d657d",
+      "historical": {
+        "reference_sha256": "ad9ccd334b8bf234883c3a5738049569c69498d8eaba6e04e9b53a73538d657d",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__backend__spirv__emit_spirv_image.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__shader_recompiler__backend__spirv__emit_spirv_image.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__shader_recompiler__backend__spirv__emit_spirv_composite.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__backend__spirv__emit_spirv_composite.cpp.o",
+      "selected_sha256": "66f561630e336acdc83a39fa8f4f3f6ac1ee9d753fd1059e77305794d2a63367",
+      "historical": {
+        "reference_sha256": "66f561630e336acdc83a39fa8f4f3f6ac1ee9d753fd1059e77305794d2a63367",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__backend__spirv__emit_spirv_composite.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__shader_recompiler__backend__spirv__emit_spirv_composite.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__shader_recompiler__backend__spirv__emit_spirv_warp.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__backend__spirv__emit_spirv_warp.cpp.o",
+      "selected_sha256": "6c6390daa6c1d345e4ec7d95ace7e9835748c74ecaf4194c2c47dbf83fc3a80e",
+      "historical": {
+        "reference_sha256": "6c6390daa6c1d345e4ec7d95ace7e9835748c74ecaf4194c2c47dbf83fc3a80e",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__backend__spirv__emit_spirv_warp.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__shader_recompiler__backend__spirv__emit_spirv_warp.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__shader_recompiler__backend__spirv__emit_spirv_discard_frag.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__backend__spirv__emit_spirv_discard_frag.cpp.o",
+      "selected_sha256": "adaf4bbf9fc17d1f64ed7027416bfd120574f9d5ff7cc18bfb770c00c1d0b50a",
+      "historical": {
+        "reference_sha256": "adaf4bbf9fc17d1f64ed7027416bfd120574f9d5ff7cc18bfb770c00c1d0b50a",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__backend__spirv__emit_spirv_discard_frag.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__shader_recompiler__backend__spirv__emit_spirv_discard_frag.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__shader_recompiler__ir__passes__shared_memory_to_storage_pass.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__ir__passes__shared_memory_to_storage_pass.cpp.o",
+      "selected_sha256": "6dd2712e11e6c039fc51b2af5ff25b0fb4a093e8d1df1d1efe92494cbfa2b984",
+      "historical": {
+        "reference_sha256": "6dd2712e11e6c039fc51b2af5ff25b0fb4a093e8d1df1d1efe92494cbfa2b984",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__ir__passes__shared_memory_to_storage_pass.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__shader_recompiler__ir__passes__shared_memory_to_storage_pass.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__shader_recompiler__ir__passes__resource_tracking_pass.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__ir__passes__resource_tracking_pass.cpp.o",
+      "selected_sha256": "a40b8fe2ea3e808098ebedf98df173aaefab73e572eebd827b7d0b4c00c0369f",
+      "historical": {
+        "reference_sha256": "a40b8fe2ea3e808098ebedf98df173aaefab73e572eebd827b7d0b4c00c0369f",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__ir__passes__resource_tracking_pass.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__shader_recompiler__ir__passes__resource_tracking_pass.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__shader_recompiler__ir__passes__flatten_extended_userdata_pass.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__ir__passes__flatten_extended_userdata_pass.cpp.o",
+      "selected_sha256": "9f6e4111749f44ca5fedc083cce2555ff3295e29d8d271dca070b47811ac4b16",
+      "historical": {
+        "reference_sha256": "9f6e4111749f44ca5fedc083cce2555ff3295e29d8d271dca070b47811ac4b16",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__ir__passes__flatten_extended_userdata_pass.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__shader_recompiler__ir__passes__flatten_extended_userdata_pass.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__shader_recompiler__ir__passes__inject_clip_distance_attributes.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__ir__passes__inject_clip_distance_attributes.cpp.o",
+      "selected_sha256": "cc4cce5808825961a9caaae3dd05472cff28f7a2748f91537ebf3b09c0109c27",
+      "historical": {
+        "reference_sha256": "cc4cce5808825961a9caaae3dd05472cff28f7a2748f91537ebf3b09c0109c27",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__ir__passes__inject_clip_distance_attributes.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__shader_recompiler__ir__passes__inject_clip_distance_attributes.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__shader_recompiler__ir__passes__lower_buffer_format_to_raw.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__ir__passes__lower_buffer_format_to_raw.cpp.o",
+      "selected_sha256": "9170ab5e54c347d889a2eb777c3bb7d01cf16104063e416b4126e5fd82d24f3c",
+      "historical": {
+        "reference_sha256": "9170ab5e54c347d889a2eb777c3bb7d01cf16104063e416b4126e5fd82d24f3c",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__ir__passes__lower_buffer_format_to_raw.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__shader_recompiler__ir__passes__lower_buffer_format_to_raw.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__shader_recompiler__ir__passes__readlane_elimination_pass.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__ir__passes__readlane_elimination_pass.cpp.o",
+      "selected_sha256": "eeafed4e04d764b58364f469395b220d62d392c743d248c2b6bacca1727dd142",
+      "historical": {
+        "reference_sha256": "eeafed4e04d764b58364f469395b220d62d392c743d248c2b6bacca1727dd142",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__ir__passes__readlane_elimination_pass.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__shader_recompiler__ir__passes__readlane_elimination_pass.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__shader_recompiler__ir__passes__identity_removal_pass.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__ir__passes__identity_removal_pass.cpp.o",
+      "selected_sha256": "141be02bf6d2e275ca9c309394532d3a1724c30f68dc0e44c9753c27e4ffe73c",
+      "historical": {
+        "reference_sha256": "141be02bf6d2e275ca9c309394532d3a1724c30f68dc0e44c9753c27e4ffe73c",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__ir__passes__identity_removal_pass.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__shader_recompiler__ir__passes__identity_removal_pass.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__shader_recompiler__ir__passes__lower_fp64_to_fp32.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__ir__passes__lower_fp64_to_fp32.cpp.o",
+      "selected_sha256": "2a7d6b20fc1f4f50eba7e320acc849349670cd259ace98ceaf6f94e4b581ecec",
+      "historical": {
+        "reference_sha256": "2a7d6b20fc1f4f50eba7e320acc849349670cd259ace98ceaf6f94e4b581ecec",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__ir__passes__lower_fp64_to_fp32.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__shader_recompiler__ir__passes__lower_fp64_to_fp32.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__shader_recompiler__ir__passes__lower_user_clip_planes.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__ir__passes__lower_user_clip_planes.cpp.o",
+      "selected_sha256": "9725d0545ac07e958513fde1198210feb5e89dc7ce232250bf442afc44a7850e",
+      "historical": {
+        "reference_sha256": "9725d0545ac07e958513fde1198210feb5e89dc7ce232250bf442afc44a7850e",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__ir__passes__lower_user_clip_planes.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__shader_recompiler__ir__passes__lower_user_clip_planes.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__shader_recompiler__ir__passes__ring_access_elimination.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__ir__passes__ring_access_elimination.cpp.o",
+      "selected_sha256": "ccbb948f1ef3d8ef2dba3ede1bab172a4f5798dc5dd91d83ee6b2fec3472de26",
+      "historical": {
+        "reference_sha256": "ccbb948f1ef3d8ef2dba3ede1bab172a4f5798dc5dd91d83ee6b2fec3472de26",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__ir__passes__ring_access_elimination.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__shader_recompiler__ir__passes__ring_access_elimination.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__shader_recompiler__ir__passes__shared_memory_barrier_pass.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__ir__passes__shared_memory_barrier_pass.cpp.o",
+      "selected_sha256": "d291132b2590604bd7b5794ac0023ce30d9f921b95f752cd9200bd7fc276362a",
+      "historical": {
+        "reference_sha256": "d291132b2590604bd7b5794ac0023ce30d9f921b95f752cd9200bd7fc276362a",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__ir__passes__shared_memory_barrier_pass.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__shader_recompiler__ir__passes__shared_memory_barrier_pass.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__shader_recompiler__ir__passes__shader_info_collection_pass.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__ir__passes__shader_info_collection_pass.cpp.o",
+      "selected_sha256": "6d4eed82af435f0cdbfbfc929ccc46fdf1c05cae95f5e3d87863c5edad3fd2d5",
+      "historical": {
+        "reference_sha256": "6d4eed82af435f0cdbfbfc929ccc46fdf1c05cae95f5e3d87863c5edad3fd2d5",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__ir__passes__shader_info_collection_pass.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__shader_recompiler__ir__passes__shader_info_collection_pass.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__shader_recompiler__ir__passes__hull_shader_transform.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__ir__passes__hull_shader_transform.cpp.o",
+      "selected_sha256": "583e1931b0771300769d2a77997edf17419c5ed358de644c2e72cf98b62ccff7",
+      "historical": {
+        "reference_sha256": "583e1931b0771300769d2a77997edf17419c5ed358de644c2e72cf98b62ccff7",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__ir__passes__hull_shader_transform.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__shader_recompiler__ir__passes__hull_shader_transform.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__shader_recompiler__ir__passes__constant_propagation_pass.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__ir__passes__constant_propagation_pass.cpp.o",
+      "selected_sha256": "4f16dce3a373cb67ab91bee83e9432754fa6d8e899dcfbaa242f57dd97136e05",
+      "historical": {
+        "reference_sha256": "4f16dce3a373cb67ab91bee83e9432754fa6d8e899dcfbaa242f57dd97136e05",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__ir__passes__constant_propagation_pass.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__shader_recompiler__ir__passes__constant_propagation_pass.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__shader_recompiler__ir__passes__shared_memory_simplify_pass.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__ir__passes__shared_memory_simplify_pass.cpp.o",
+      "selected_sha256": "67e43aa00444dbf25a1ab69cbeaa740bb626e440aa73bc5790f494c3552351d7",
+      "historical": {
+        "reference_sha256": "67e43aa00444dbf25a1ab69cbeaa740bb626e440aa73bc5790f494c3552351d7",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__ir__passes__shared_memory_simplify_pass.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__shader_recompiler__ir__passes__shared_memory_simplify_pass.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__shader_recompiler__ir__passes__dead_code_elimination_pass.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__ir__passes__dead_code_elimination_pass.cpp.o",
+      "selected_sha256": "6f0378f5da69cd34b6145114bcb0a7a035ba7e37390a5caee86fb40bfbb16f8d",
+      "historical": {
+        "reference_sha256": "6f0378f5da69cd34b6145114bcb0a7a035ba7e37390a5caee86fb40bfbb16f8d",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__ir__passes__dead_code_elimination_pass.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__shader_recompiler__ir__passes__dead_code_elimination_pass.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__shader_recompiler__ir__passes__ssa_rewrite_pass.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__ir__passes__ssa_rewrite_pass.cpp.o",
+      "selected_sha256": "f828c0fc4cbe2eeaf8961218e0d2136ed86a33e9aa14b285a7f59b95298adc2a",
+      "historical": {
+        "reference_sha256": "f828c0fc4cbe2eeaf8961218e0d2136ed86a33e9aa14b285a7f59b95298adc2a",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__ir__passes__ssa_rewrite_pass.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__shader_recompiler__ir__passes__ssa_rewrite_pass.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__shader_recompiler__frontend__translate__vector_interpolation.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__frontend__translate__vector_interpolation.cpp.o",
+      "selected_sha256": "30baa10ee2b81ec2c8dd20d9cdfe92fe940da9281ac1a3fff0c6c2e646962883",
+      "historical": {
+        "reference_sha256": "30baa10ee2b81ec2c8dd20d9cdfe92fe940da9281ac1a3fff0c6c2e646962883",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__frontend__translate__vector_interpolation.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__shader_recompiler__frontend__translate__vector_interpolation.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__shader_recompiler__frontend__translate__export.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__frontend__translate__export.cpp.o",
+      "selected_sha256": "f75eed1bf1502aad276b06e3f6922a2522c2a2eb69f8eef996cc9dd05364346b",
+      "historical": {
+        "reference_sha256": "f75eed1bf1502aad276b06e3f6922a2522c2a2eb69f8eef996cc9dd05364346b",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__frontend__translate__export.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__shader_recompiler__frontend__translate__export.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__shader_recompiler__frontend__translate__scalar_alu.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__frontend__translate__scalar_alu.cpp.o",
+      "selected_sha256": "bbc006edf5e0c46d3fe9f9594c33f5ddd0f383c21bab6bec209c0311514ba378",
+      "historical": {
+        "reference_sha256": "bbc006edf5e0c46d3fe9f9594c33f5ddd0f383c21bab6bec209c0311514ba378",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__frontend__translate__scalar_alu.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__shader_recompiler__frontend__translate__scalar_alu.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__shader_recompiler__frontend__translate__scalar_flow.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__frontend__translate__scalar_flow.cpp.o",
+      "selected_sha256": "0df68cdfd57257b821474c6b71f3642a75aac841c422884da396a719401d0c7a",
+      "historical": {
+        "reference_sha256": "0df68cdfd57257b821474c6b71f3642a75aac841c422884da396a719401d0c7a",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__frontend__translate__scalar_flow.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__shader_recompiler__frontend__translate__scalar_flow.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__shader_recompiler__frontend__translate__translate.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__frontend__translate__translate.cpp.o",
+      "selected_sha256": "6cd1af084c486f193abf2183b7f2dd1b15932dd4b8993637fcce19ba92d3feea",
+      "historical": {
+        "reference_sha256": "6cd1af084c486f193abf2183b7f2dd1b15932dd4b8993637fcce19ba92d3feea",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__frontend__translate__translate.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__shader_recompiler__frontend__translate__translate.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__shader_recompiler__frontend__translate__vector_memory.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__frontend__translate__vector_memory.cpp.o",
+      "selected_sha256": "a7a38bcfa7e7c9a8234b80160a5d7481e9a1bd418a75ea6a71302005605fa0c9",
+      "historical": {
+        "reference_sha256": "a7a38bcfa7e7c9a8234b80160a5d7481e9a1bd418a75ea6a71302005605fa0c9",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__frontend__translate__vector_memory.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__shader_recompiler__frontend__translate__vector_memory.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__shader_recompiler__frontend__translate__scalar_memory.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__frontend__translate__scalar_memory.cpp.o",
+      "selected_sha256": "cb6dcd55fed0d70e87c30efbc68f3ce9f4ee9fc0ecdc141042b639db31fa3219",
+      "historical": {
+        "reference_sha256": "cb6dcd55fed0d70e87c30efbc68f3ce9f4ee9fc0ecdc141042b639db31fa3219",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__frontend__translate__scalar_memory.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__shader_recompiler__frontend__translate__scalar_memory.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__shader_recompiler__frontend__translate__vector_alu.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__frontend__translate__vector_alu.cpp.o",
+      "selected_sha256": "8ad17b790ae8fb611c9b800bb4745045c159adaec6de4f2744c453d13a96365e",
+      "historical": {
+        "reference_sha256": "8ad17b790ae8fb611c9b800bb4745045c159adaec6de4f2744c453d13a96365e",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__frontend__translate__vector_alu.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__shader_recompiler__frontend__translate__vector_alu.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__shader_recompiler__frontend__translate__data_share.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__frontend__translate__data_share.cpp.o",
+      "selected_sha256": "65387eb421f2a805532c99fdc7591031aa2fad9c27f15b36cdc3ce83926b46ae",
+      "historical": {
+        "reference_sha256": "65387eb421f2a805532c99fdc7591031aa2fad9c27f15b36cdc3ce83926b46ae",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__frontend__translate__data_share.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__shader_recompiler__frontend__translate__data_share.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__shader_recompiler__ir__microinstruction.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__ir__microinstruction.cpp.o",
+      "selected_sha256": "c4e2471155748df51fc1bcdd53eb1c0d37aeb8e35e904d230d6394aa960df625",
+      "historical": {
+        "reference_sha256": "c4e2471155748df51fc1bcdd53eb1c0d37aeb8e35e904d230d6394aa960df625",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__ir__microinstruction.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__shader_recompiler__ir__microinstruction.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__shader_recompiler__ir__post_order.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__ir__post_order.cpp.o",
+      "selected_sha256": "af428fb0a1a43e0d7c4e910f3346266c969beeacf4db5fc0d7cd95a275812390",
+      "historical": {
+        "reference_sha256": "af428fb0a1a43e0d7c4e910f3346266c969beeacf4db5fc0d7cd95a275812390",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__ir__post_order.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__shader_recompiler__ir__post_order.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__shader_recompiler__ir__type.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__ir__type.cpp.o",
+      "selected_sha256": "09d9d46e1258314c1d03e9472d007ee4414f115075a914b71c18236d6aacba01",
+      "historical": {
+        "reference_sha256": "09d9d46e1258314c1d03e9472d007ee4414f115075a914b71c18236d6aacba01",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__ir__type.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__shader_recompiler__ir__type.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__shader_recompiler__ir__program.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__ir__program.cpp.o",
+      "selected_sha256": "7df8377b53bab0539097a38769b701deff220be13ecb741413117fe032bb79d7",
+      "historical": {
+        "reference_sha256": "7df8377b53bab0539097a38769b701deff220be13ecb741413117fe032bb79d7",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__ir__program.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__shader_recompiler__ir__program.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__shader_recompiler__ir__ir_emitter.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__ir__ir_emitter.cpp.o",
+      "selected_sha256": "9041b23f1d831a2d697dcaad30bbf5a003539a42f22f0b50b01d5d48da09bd0d",
+      "historical": {
+        "reference_sha256": "9041b23f1d831a2d697dcaad30bbf5a003539a42f22f0b50b01d5d48da09bd0d",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__ir__ir_emitter.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__shader_recompiler__ir__ir_emitter.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__shader_recompiler__ir__patch.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__ir__patch.cpp.o",
+      "selected_sha256": "e09b53462d76ff13191bc9ad2fd5045bf6794c3d5f3f927cdc25c61b2172cd7e",
+      "historical": {
+        "reference_sha256": "e09b53462d76ff13191bc9ad2fd5045bf6794c3d5f3f927cdc25c61b2172cd7e",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__ir__patch.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__shader_recompiler__ir__patch.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__shader_recompiler__ir__abstract_syntax_list.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__ir__abstract_syntax_list.cpp.o",
+      "selected_sha256": "6bf218ce01f4190567a7e42ad1539ed1538d54ba39a85f198d5a54c7bc40e8f4",
+      "historical": {
+        "reference_sha256": "6bf218ce01f4190567a7e42ad1539ed1538d54ba39a85f198d5a54c7bc40e8f4",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__ir__abstract_syntax_list.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__shader_recompiler__ir__abstract_syntax_list.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__shader_recompiler__ir__basic_block.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__ir__basic_block.cpp.o",
+      "selected_sha256": "ee691013f034a66a08b13cc71f90d0ffaa36672195fad80149cd9cdb996656a1",
+      "historical": {
+        "reference_sha256": "ee691013f034a66a08b13cc71f90d0ffaa36672195fad80149cd9cdb996656a1",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__ir__basic_block.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__shader_recompiler__ir__basic_block.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__shader_recompiler__ir__value.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__ir__value.cpp.o",
+      "selected_sha256": "06597414a710ff710e868702f17f2e6b3f1892e6599ba507d97bdbf7fe17da87",
+      "historical": {
+        "reference_sha256": "06597414a710ff710e868702f17f2e6b3f1892e6599ba507d97bdbf7fe17da87",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__ir__value.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__shader_recompiler__ir__value.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__shader_recompiler__ir__opcodes.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__ir__opcodes.cpp.o",
+      "selected_sha256": "d4d230550dd9ee7ed236fa937cf88ce36c7d27e88001f4806c3bdf1855986e7d",
+      "historical": {
+        "reference_sha256": "d4d230550dd9ee7ed236fa937cf88ce36c7d27e88001f4806c3bdf1855986e7d",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__ir__opcodes.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__shader_recompiler__ir__opcodes.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__shader_recompiler__ir__attribute.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__ir__attribute.cpp.o",
+      "selected_sha256": "89e42e6b71a012f8edc5351bce968fa972104868801652416b8bbeb55861e310",
+      "historical": {
+        "reference_sha256": "89e42e6b71a012f8edc5351bce968fa972104868801652416b8bbeb55861e310",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__ir__attribute.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__shader_recompiler__ir__attribute.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__shader_recompiler__frontend__format.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__frontend__format.cpp.o",
+      "selected_sha256": "91d01f8f37ccb6cf5ae031061306c7d21af4886dce53d45388c1874d2b639a0c",
+      "historical": {
+        "reference_sha256": "91d01f8f37ccb6cf5ae031061306c7d21af4886dce53d45388c1874d2b639a0c",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__frontend__format.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__shader_recompiler__frontend__format.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__shader_recompiler__frontend__copy_shader.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__frontend__copy_shader.cpp.o",
+      "selected_sha256": "8774c6c2c1f1787fac1a9781f4a38a75f59c55dda2eb1d6370d6c0a6795cdbeb",
+      "historical": {
+        "reference_sha256": "8774c6c2c1f1787fac1a9781f4a38a75f59c55dda2eb1d6370d6c0a6795cdbeb",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__frontend__copy_shader.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__shader_recompiler__frontend__copy_shader.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__shader_recompiler__frontend__instruction.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__frontend__instruction.cpp.o",
+      "selected_sha256": "40bc8ba1bf1e6dd17d08b1b13a174ddcc8640f2b18a62165e330c1f300177564",
+      "historical": {
+        "reference_sha256": "40bc8ba1bf1e6dd17d08b1b13a174ddcc8640f2b18a62165e330c1f300177564",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__frontend__instruction.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__shader_recompiler__frontend__instruction.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__shader_recompiler__frontend__structured_control_flow.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__frontend__structured_control_flow.cpp.o",
+      "selected_sha256": "41182caa4237db04f156be4c9f70e76628906f5929d608a71d43d1b9ee16c287",
+      "historical": {
+        "reference_sha256": "41182caa4237db04f156be4c9f70e76628906f5929d608a71d43d1b9ee16c287",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__frontend__structured_control_flow.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__shader_recompiler__frontend__structured_control_flow.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__shader_recompiler__frontend__fetch_shader.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__frontend__fetch_shader.cpp.o",
+      "selected_sha256": "f4a551e3be8677d691e423c8d1dcf621087a0d7140b2e3ef4994eb3d93697318",
+      "historical": {
+        "reference_sha256": "f4a551e3be8677d691e423c8d1dcf621087a0d7140b2e3ef4994eb3d93697318",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__frontend__fetch_shader.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__shader_recompiler__frontend__fetch_shader.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__shader_recompiler__frontend__control_flow_graph.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__frontend__control_flow_graph.cpp.o",
+      "selected_sha256": "6ddf2a0b0aab4568477221b1b050a78d402d29e0d5bf4932e4544ef8d51e01bb",
+      "historical": {
+        "reference_sha256": "6ddf2a0b0aab4568477221b1b050a78d402d29e0d5bf4932e4544ef8d51e01bb",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__frontend__control_flow_graph.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__shader_recompiler__frontend__control_flow_graph.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__shader_recompiler__frontend__decode.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__frontend__decode.cpp.o",
+      "selected_sha256": "1760d0ffae3aad1c60e5bb9c558b5f44dabd69675e37667bfd324abd3bd806e1",
+      "historical": {
+        "reference_sha256": "1760d0ffae3aad1c60e5bb9c558b5f44dabd69675e37667bfd324abd3bd806e1",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__frontend__decode.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__shader_recompiler__frontend__decode.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__shader_recompiler__recompiler.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__recompiler.cpp.o",
+      "selected_sha256": "17d6af354eeda8ed63466319096d1df1550b20581add565c9ef00e633e7c110e",
+      "historical": {
+        "reference_sha256": "17d6af354eeda8ed63466319096d1df1550b20581add565c9ef00e633e7c110e",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__shader_recompiler__recompiler.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__shader_recompiler__recompiler.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__video_core__buffer_cache__buffer_cache.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__video_core__buffer_cache__buffer_cache.cpp.o",
+      "selected_sha256": "023f7082d7f4c591048a3197101664e0150df3796b32e71dbcfea48b42788cb1",
+      "historical": {
+        "reference_sha256": "023f7082d7f4c591048a3197101664e0150df3796b32e71dbcfea48b42788cb1",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__video_core__buffer_cache__buffer_cache.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__video_core__buffer_cache__buffer_cache.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__video_core__buffer_cache__fault_manager.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__video_core__buffer_cache__fault_manager.cpp.o",
+      "selected_sha256": "e76415b31967616548dbd13e9b618ed82d92f398944f3206a9a8d1223bd373a7",
+      "historical": {
+        "reference_sha256": "e76415b31967616548dbd13e9b618ed82d92f398944f3206a9a8d1223bd373a7",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__video_core__buffer_cache__fault_manager.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__video_core__buffer_cache__fault_manager.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__video_core__buffer_cache__buffer.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__video_core__buffer_cache__buffer.cpp.o",
+      "selected_sha256": "6e398f274542743a219a1bb7a1c6923c07a4ee47a71de9c8246656d990bdf371",
+      "historical": {
+        "reference_sha256": "6e398f274542743a219a1bb7a1c6923c07a4ee47a71de9c8246656d990bdf371",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__video_core__buffer_cache__buffer.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__video_core__buffer_cache__buffer.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__video_core__amdgpu__regs.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__video_core__amdgpu__regs.cpp.o",
+      "selected_sha256": "d6ef35f52bf9ae970b38a667cf1642a7b581110692f57faf9caf22c19e239b65",
+      "historical": {
+        "reference_sha256": "d6ef35f52bf9ae970b38a667cf1642a7b581110692f57faf9caf22c19e239b65",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__video_core__amdgpu__regs.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__video_core__amdgpu__regs.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__video_core__amdgpu__liverpool.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__video_core__amdgpu__liverpool.cpp.o",
+      "selected_sha256": "991ab422f85ef773fcd7a89871577c063dd44b4d5a0aee5d20c8194cdffff09b",
+      "historical": {
+        "reference_sha256": "991ab422f85ef773fcd7a89871577c063dd44b4d5a0aee5d20c8194cdffff09b",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__video_core__amdgpu__liverpool.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__video_core__amdgpu__liverpool.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__video_core__amdgpu__tiling.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__video_core__amdgpu__tiling.cpp.o",
+      "selected_sha256": "f9e506d6309668f64e3bd5ac07585f08330abcb75204cfd640ea0861d63cc560",
+      "historical": {
+        "reference_sha256": "f9e506d6309668f64e3bd5ac07585f08330abcb75204cfd640ea0861d63cc560",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__video_core__amdgpu__tiling.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__video_core__amdgpu__tiling.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__video_core__amdgpu__pixel_format.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__video_core__amdgpu__pixel_format.cpp.o",
+      "selected_sha256": "b2c91cee3818715a628950a474b03288a9c4d153b19300cda667a65e49a90c52",
+      "historical": {
+        "reference_sha256": "b2c91cee3818715a628950a474b03288a9c4d153b19300cda667a65e49a90c52",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__video_core__amdgpu__pixel_format.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__video_core__amdgpu__pixel_format.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__video_core__renderer_vulkan__vk_compute_pipeline.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__video_core__renderer_vulkan__vk_compute_pipeline.cpp.o",
+      "selected_sha256": "080bc78217abd73360e1dee5c293edf6bc414b4111c521aad908cfbf81be04c1",
+      "historical": {
+        "reference_sha256": "080bc78217abd73360e1dee5c293edf6bc414b4111c521aad908cfbf81be04c1",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__video_core__renderer_vulkan__vk_compute_pipeline.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__video_core__renderer_vulkan__vk_compute_pipeline.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__video_core__renderer_vulkan__vk_platform.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__video_core__renderer_vulkan__vk_platform.cpp.o",
+      "selected_sha256": "a00020ca36262e49f06dfc6685a6e74c6f14aa969ff543f3fda47e0777a1c134",
+      "historical": {
+        "reference_sha256": "a00020ca36262e49f06dfc6685a6e74c6f14aa969ff543f3fda47e0777a1c134",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__video_core__renderer_vulkan__vk_platform.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__video_core__renderer_vulkan__vk_platform.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__video_core__renderer_vulkan__vk_swapchain.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__video_core__renderer_vulkan__vk_swapchain.cpp.o",
+      "selected_sha256": "e69fef663bb132e6673ceb8965cd396977ee66e88c5226a7074876b693c6ebbd",
+      "historical": {
+        "reference_sha256": "e69fef663bb132e6673ceb8965cd396977ee66e88c5226a7074876b693c6ebbd",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__video_core__renderer_vulkan__vk_swapchain.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__video_core__renderer_vulkan__vk_swapchain.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__video_core__renderer_vulkan__vk_shader_util.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__video_core__renderer_vulkan__vk_shader_util.cpp.o",
+      "selected_sha256": "4a3084980411540edb469d4a963b3d1ae48140323ccdb955dd735dd7a432d24b",
+      "historical": {
+        "reference_sha256": "4a3084980411540edb469d4a963b3d1ae48140323ccdb955dd735dd7a432d24b",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__video_core__renderer_vulkan__vk_shader_util.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__video_core__renderer_vulkan__vk_shader_util.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__video_core__renderer_vulkan__vk_master_semaphore.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__video_core__renderer_vulkan__vk_master_semaphore.cpp.o",
+      "selected_sha256": "0bddb752c78b4515d48d14fafd0e4f747ad3b66bb721e6ecc7f6512d07c3941a",
+      "historical": {
+        "reference_sha256": "0bddb752c78b4515d48d14fafd0e4f747ad3b66bb721e6ecc7f6512d07c3941a",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__video_core__renderer_vulkan__vk_master_semaphore.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__video_core__renderer_vulkan__vk_master_semaphore.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__video_core__renderer_vulkan__vk_scheduler.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__video_core__renderer_vulkan__vk_scheduler.cpp.o",
+      "selected_sha256": "e85b7823dc55a4b088beb33d096f20a18fab10a5816e957ffc58739dddbe7b9a",
+      "historical": {
+        "reference_sha256": "e85b7823dc55a4b088beb33d096f20a18fab10a5816e957ffc58739dddbe7b9a",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__video_core__renderer_vulkan__vk_scheduler.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__video_core__renderer_vulkan__vk_scheduler.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__video_core__renderer_vulkan__liverpool_to_vk.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__video_core__renderer_vulkan__liverpool_to_vk.cpp.o",
+      "selected_sha256": "aa690d9856320552efb58014ee712b226050c90ffdb6a7f9193ce5fdb9905f85",
+      "historical": {
+        "reference_sha256": "aa690d9856320552efb58014ee712b226050c90ffdb6a7f9193ce5fdb9905f85",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__video_core__renderer_vulkan__liverpool_to_vk.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__video_core__renderer_vulkan__liverpool_to_vk.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__video_core__renderer_vulkan__vk_graphics_pipeline.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__video_core__renderer_vulkan__vk_graphics_pipeline.cpp.o",
+      "selected_sha256": "2a4ad66ab6b03ba6ba2ee596d941210ab2d6f0bbd84ee01536362df08e8a9c53",
+      "historical": {
+        "reference_sha256": "2a4ad66ab6b03ba6ba2ee596d941210ab2d6f0bbd84ee01536362df08e8a9c53",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__video_core__renderer_vulkan__vk_graphics_pipeline.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__video_core__renderer_vulkan__vk_graphics_pipeline.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__video_core__renderer_vulkan__vk_common.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__video_core__renderer_vulkan__vk_common.cpp.o",
+      "selected_sha256": "1886de5a5cb82f4821b8e0fd3499095212e0dfc33f59f1edac6beaa419e3904c",
+      "historical": {
+        "reference_sha256": "1886de5a5cb82f4821b8e0fd3499095212e0dfc33f59f1edac6beaa419e3904c",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__video_core__renderer_vulkan__vk_common.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__video_core__renderer_vulkan__vk_common.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__video_core__renderer_vulkan__vk_resource_pool.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__video_core__renderer_vulkan__vk_resource_pool.cpp.o",
+      "selected_sha256": "2c21732e4b9ae3f44340cf5c6cd84eadce0544be285e6936ee003c8f5b2601ae",
+      "historical": {
+        "reference_sha256": "2c21732e4b9ae3f44340cf5c6cd84eadce0544be285e6936ee003c8f5b2601ae",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__video_core__renderer_vulkan__vk_resource_pool.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__video_core__renderer_vulkan__vk_resource_pool.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+      "selected_sha256": "6e464ddeeac34670be0ac88071bc34a3dccdcd67aca228c6c072ffef83b38e1b",
+      "historical": {
+        "reference_sha256": "6e464ddeeac34670be0ac88071bc34a3dccdcd67aca228c6c072ffef83b38e1b",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__video_core__renderer_vulkan__vk_rasterizer.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__video_core__renderer_vulkan__vk_rasterizer.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__video_core__renderer_vulkan__vk_instance.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__video_core__renderer_vulkan__vk_instance.cpp.o",
+      "selected_sha256": "096ff2ed3c746898b38d4c3d56881f398fb845cd2e28bd2ee71e06e76df6bd8e",
+      "historical": {
+        "reference_sha256": "096ff2ed3c746898b38d4c3d56881f398fb845cd2e28bd2ee71e06e76df6bd8e",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__video_core__renderer_vulkan__vk_instance.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__video_core__renderer_vulkan__vk_instance.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__video_core__renderer_vulkan__vk_pipeline_serialization.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__video_core__renderer_vulkan__vk_pipeline_serialization.cpp.o",
+      "selected_sha256": "770056829a2f37df943ccd6c25959605800179bd10b99f44c1320dcee78092e5",
+      "historical": {
+        "reference_sha256": "770056829a2f37df943ccd6c25959605800179bd10b99f44c1320dcee78092e5",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__video_core__renderer_vulkan__vk_pipeline_serialization.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__video_core__renderer_vulkan__vk_pipeline_serialization.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__video_core__renderer_vulkan__vk_shader_hle.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__video_core__renderer_vulkan__vk_shader_hle.cpp.o",
+      "selected_sha256": "a4896820ad3e01a2e113b7c082d73f651cebe04da087b750495432398b22221c",
+      "historical": {
+        "reference_sha256": "a4896820ad3e01a2e113b7c082d73f651cebe04da087b750495432398b22221c",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__video_core__renderer_vulkan__vk_shader_hle.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__video_core__renderer_vulkan__vk_shader_hle.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__video_core__renderer_vulkan__vk_pipeline_common.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__video_core__renderer_vulkan__vk_pipeline_common.cpp.o",
+      "selected_sha256": "382e13b3a432d1373042dba7839763b916d85b5351f405a777a5b1a4ceb25a07",
+      "historical": {
+        "reference_sha256": "382e13b3a432d1373042dba7839763b916d85b5351f405a777a5b1a4ceb25a07",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__video_core__renderer_vulkan__vk_pipeline_common.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__video_core__renderer_vulkan__vk_pipeline_common.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__video_core__renderer_vulkan__vk_pipeline_cache.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__video_core__renderer_vulkan__vk_pipeline_cache.cpp.o",
+      "selected_sha256": "342c10a1db2b6645ba1cc575082c61f106427fe6e6b9e9fdb23e8659b8f6d7c6",
+      "historical": {
+        "reference_sha256": "342c10a1db2b6645ba1cc575082c61f106427fe6e6b9e9fdb23e8659b8f6d7c6",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__video_core__renderer_vulkan__vk_pipeline_cache.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__video_core__renderer_vulkan__vk_pipeline_cache.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__video_core__texture_cache__tile_manager.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__video_core__texture_cache__tile_manager.cpp.o",
+      "selected_sha256": "b5dc499c7646e615e2faa525369538db673619dba6e2393bc5aaf16f38b16c44",
+      "historical": {
+        "reference_sha256": "b5dc499c7646e615e2faa525369538db673619dba6e2393bc5aaf16f38b16c44",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__video_core__texture_cache__tile_manager.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__video_core__texture_cache__tile_manager.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__video_core__texture_cache__texture_cache.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__video_core__texture_cache__texture_cache.cpp.o",
+      "selected_sha256": "0541f11560131f62c0977cdb09c332280ddbf407ab29a3febbb7d8112f1b4bc2",
+      "historical": {
+        "reference_sha256": "0541f11560131f62c0977cdb09c332280ddbf407ab29a3febbb7d8112f1b4bc2",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__video_core__texture_cache__texture_cache.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__video_core__texture_cache__texture_cache.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__video_core__texture_cache__blit_helper.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__video_core__texture_cache__blit_helper.cpp.o",
+      "selected_sha256": "09b4ad7e0bdc87cb7f68688f71b651f488b32348e8fd8b47f2fde625650f469a",
+      "historical": {
+        "reference_sha256": "09b4ad7e0bdc87cb7f68688f71b651f488b32348e8fd8b47f2fde625650f469a",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__video_core__texture_cache__blit_helper.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__video_core__texture_cache__blit_helper.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__video_core__texture_cache__image_view.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__video_core__texture_cache__image_view.cpp.o",
+      "selected_sha256": "9743b2185523467c38f3d3aae268241ca91c517087309e0e2690387c27cc2fa1",
+      "historical": {
+        "reference_sha256": "9743b2185523467c38f3d3aae268241ca91c517087309e0e2690387c27cc2fa1",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__video_core__texture_cache__image_view.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__video_core__texture_cache__image_view.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__video_core__texture_cache__image_info.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__video_core__texture_cache__image_info.cpp.o",
+      "selected_sha256": "93dce0b60994ea9dfebb5fa51ddcc2b634f4cbf12ac0a5e8a099f4824cdb1aa9",
+      "historical": {
+        "reference_sha256": "93dce0b60994ea9dfebb5fa51ddcc2b634f4cbf12ac0a5e8a099f4824cdb1aa9",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__video_core__texture_cache__image_info.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__video_core__texture_cache__image_info.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__video_core__texture_cache__host_compatibility.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__video_core__texture_cache__host_compatibility.cpp.o",
+      "selected_sha256": "7e63626bf3c6fcc29fee40700a47c33a382195411b62c8c3b43dd77f32d7c626",
+      "historical": {
+        "reference_sha256": "7e63626bf3c6fcc29fee40700a47c33a382195411b62c8c3b43dd77f32d7c626",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__video_core__texture_cache__host_compatibility.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__video_core__texture_cache__host_compatibility.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__video_core__texture_cache__sampler.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__video_core__texture_cache__sampler.cpp.o",
+      "selected_sha256": "e56fc20e1e844b7382451a8cddd115a996b312e0276a78e6f790e5754a4f38b2",
+      "historical": {
+        "reference_sha256": "e56fc20e1e844b7382451a8cddd115a996b312e0276a78e6f790e5754a4f38b2",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__video_core__texture_cache__sampler.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__video_core__texture_cache__sampler.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__video_core__texture_cache__image.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__video_core__texture_cache__image.cpp.o",
+      "selected_sha256": "4a202617866d332aac5fea157d912cee5dbf53dd69701b633c3d3bed59196426",
+      "historical": {
+        "reference_sha256": "4a202617866d332aac5fea157d912cee5dbf53dd69701b633c3d3bed59196426",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__video_core__texture_cache__image.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__video_core__texture_cache__image.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__video_core__page_manager.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__video_core__page_manager.cpp.o",
+      "selected_sha256": "8a2e9b2fc27d13d3b078f1da81a0013e86b2f83b5070ffe5db0fd545b6921ae0",
+      "historical": {
+        "reference_sha256": "8a2e9b2fc27d13d3b078f1da81a0013e86b2f83b5070ffe5db0fd545b6921ae0",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__video_core__page_manager.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__video_core__page_manager.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "src__video_core__cache_storage.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/src__video_core__cache_storage.cpp.o",
+      "selected_sha256": "500137b55b0dcf0e6326494e466b569281622d1112d918e5fc925413b1515107",
+      "historical": {
+        "reference_sha256": "500137b55b0dcf0e6326494e466b569281622d1112d918e5fc925413b1515107",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/src__video_core__cache_storage.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(src__video_core__cache_storage.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "t8_diag_switches.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/t8_diag_switches.cpp.o",
+      "selected_sha256": "372c2666fef135e882aca45fe62bb01b277ed1174dafdbf4c5805ffe09189084",
+      "historical": {
+        "reference_sha256": "372c2666fef135e882aca45fe62bb01b277ed1174dafdbf4c5805ffe09189084",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/t8_diag_switches.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(t8_diag_switches.cpp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "exit_hooks.cpp.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/exit_hooks.cpp.o",
+      "selected_sha256": "24520af6c97ea0090835fe7ae38609f9ab219ce7038114d3bb4276125a9f090c",
+      "historical": {
+        "reference_sha256": "24520af6c97ea0090835fe7ae38609f9ab219ce7038114d3bb4276125a9f090c",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/exit_hooks.cpp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(exit_hooks.cpp.o)"
+    }
+  ],
+  "units_changed": [
+    {
+      "group": "runtime",
+      "unit": "lift_audio3d.o",
+      "selected_artifact": "out/t1958-rebuild/objects/runtime/lift_audio3d.o",
+      "selected_sha256": "471cfc62bf92420d9f955dd48172623e02a0dff809dfff446a3d66ea2e5cd2b7",
+      "historical": {
+        "reference_sha256": "169df5b13fa4c31ced32828666f07a603fab28833a66cb8931fd531aa2906a5d",
+        "t1958_artifact": "out/t1958-rebuild/objects/runtime/lift_audio3d.o"
+      },
+      "provider": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_audio3d.o"
+    },
+    {
+      "group": "runtime",
+      "unit": "lift_guest_arena.o",
+      "selected_artifact": "out/t1958-rebuild/objects/runtime/lift_guest_arena.o",
+      "selected_sha256": "302a0340e92494b5bbe40472ebb9ede147e5e9dd4910f69a31515c8befb0df9a",
+      "historical": {
+        "reference_sha256": "f5882607c239bdfda72cf9fb5a50a4ee406330beec8d1a81a156b43d3959b1b9",
+        "t1958_artifact": "out/t1958-rebuild/objects/runtime/lift_guest_arena.o"
+      },
+      "provider": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_guest_arena.o"
+    },
+    {
+      "group": "runtime",
+      "unit": "lift_cpu_fault.o",
+      "selected_artifact": "out/t1958-rebuild/objects/runtime/lift_cpu_fault.o",
+      "selected_sha256": "7ac0d6b1989b4592ceb7b04085a21f78977c0875694c05e76dc3636780db4d51",
+      "historical": {
+        "reference_sha256": "f8c40373b75bf39ffb1be6d4865071e3f36324ff7512341005cca2eff36a0c33",
+        "t1958_artifact": "out/t1958-rebuild/objects/runtime/lift_cpu_fault.o"
+      },
+      "provider": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_cpu_fault.o"
+    },
+    {
+      "group": "runtime",
+      "unit": "bare_guest_call.o",
+      "selected_artifact": "out/t1958-rebuild/objects/runtime/bare_guest_call.o",
+      "selected_sha256": "24f540e44034e3a524256ba498b1736a02eef8ff10336db8cce5093eba288586",
+      "historical": {
+        "reference_sha256": "c2c84cf6a199c1c74fd5668bf8cae70e55c0dfb9bb9571a7d83e0122e6f2cc10",
+        "t1958_artifact": "out/t1958-rebuild/objects/runtime/bare_guest_call.o"
+      },
+      "provider": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/bare_guest_call.o"
+    },
+    {
+      "group": "runtime",
+      "unit": "lift_hle_platform.o",
+      "selected_artifact": "out/t1958-rebuild/objects/runtime/lift_hle_platform.o",
+      "selected_sha256": "fa5f4e05ecb0c519f3ae401aef2a51fe5a375a80969b9b27b843bc74b9adda71",
+      "historical": {
+        "reference_sha256": "d03df46aa0dda01a8384c8b9495d72a569f44af5609f05ccb908f73ae6548edf",
+        "t1958_artifact": "out/t1958-rebuild/objects/runtime/lift_hle_platform.o"
+      },
+      "provider": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_hle_platform.o"
+    },
+    {
+      "group": "runtime",
+      "unit": "lift_heap_core.o",
+      "selected_artifact": "out/t1958-rebuild/objects/runtime/lift_heap_core.o",
+      "selected_sha256": "dba5b26bd0bed79bf349a37aea73603f5bd9e8a0a6a8cd189964f47143ccb570",
+      "historical": {
+        "reference_sha256": "f39cacd5de5a4a108d23a3612e54f34bf82fa174ca6c9429b954eadbf1cbae28",
+        "t1958_artifact": "out/t1958-rebuild/objects/runtime/lift_heap_core.o"
+      },
+      "provider": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_heap_core.o"
+    },
+    {
+      "group": "runtime",
+      "unit": "lift_dispatch.o",
+      "selected_artifact": "out/t1958-rebuild/objects/runtime/lift_dispatch.o",
+      "selected_sha256": "e35bca1cdd3b40e1fc37acc89a29c38eb6f71a7ced49253f01c0794074f4e098",
+      "historical": {
+        "reference_sha256": "056fcc88283b6d9b885f15fcaa5aebbd53d0240f27442f84b952c2cf8eefa437",
+        "t1958_artifact": "out/t1958-rebuild/objects/runtime/lift_dispatch.o"
+      },
+      "provider": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_dispatch.o"
+    },
+    {
+      "group": "runtime",
+      "unit": "lift_audio_sw2.o",
+      "selected_artifact": "out/t1958-rebuild/objects/runtime/lift_audio_sw2.o",
+      "selected_sha256": "a3244efb1aafe46f29e8b8119bbdbe6c5dec00995c8dcc2a640b818cc272c658",
+      "historical": {
+        "reference_sha256": "e60860619286eb98cf5cfc974e23c6a6b35f536dcf3d59e44f39f9a9256cbbf3",
+        "t1958_artifact": "out/t1958-rebuild/objects/runtime/lift_audio_sw2.o"
+      },
+      "provider": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_audio_sw2.o"
+    },
+    {
+      "group": "runtime",
+      "unit": "bare_dispatch_guest.o",
+      "selected_artifact": "out/t1958-rebuild/objects/runtime/bare_dispatch_guest.o",
+      "selected_sha256": "776a09be61dac8007fa14af7f12aac34e3f55d1a2fbc603b653723362179a334",
+      "historical": {
+        "reference_sha256": "d0db8daf78896c1bf47905df01729c34ddcc065eb564e8bf4154666dc7caac0f",
+        "t1958_artifact": "out/t1958-rebuild/objects/runtime/bare_dispatch_guest.o"
+      },
+      "provider": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/bare_dispatch_guest.o"
+    },
+    {
+      "group": "runtime",
+      "unit": "crash_report.o",
+      "selected_artifact": "out/t1958-rebuild/objects/runtime/crash_report.o",
+      "selected_sha256": "13969f540017df73c22aecd58e9c9b20e41b32b13fc4db8cdf4fa5c9b3c4f6d5",
+      "historical": {
+        "reference_sha256": "330d9c341d9f384b264f372a73578849e7e130661dcf2b11ef9308633fd74f7c",
+        "t1958_artifact": "out/t1958-rebuild/objects/runtime/crash_report.o"
+      },
+      "provider": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/crash_report.o"
+    },
+    {
+      "group": "runtime",
+      "unit": "shims_gen.o",
+      "selected_artifact": "out/t1958-rebuild/objects/runtime/shims_gen.o",
+      "selected_sha256": "05df806bf0307a244d37e25b00838cf332ee2460c1636c8ccfe06a06dd406ef3",
+      "historical": {
+        "reference_sha256": "039375c199c5a58308dee54385f86547967c93f382506e2e4a0ef009fb29e0f6",
+        "t1958_artifact": "out/t1958-rebuild/objects/runtime/shims_gen.o"
+      },
+      "provider": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/shims_gen.o"
+    },
+    {
+      "group": "runtime",
+      "unit": "sw_libm_shims.o",
+      "selected_artifact": "out/t1958-rebuild/objects/runtime/sw_libm_shims.o",
+      "selected_sha256": "ea717051c3d278887349df1d1d400f4a696592d75739db9b212ced81be49a8ae",
+      "historical": {
+        "reference_sha256": "59cfdd272b2bb4c6540b6ed878efcfda9044de022617487c781e5347d4306506",
+        "t1958_artifact": "out/t1958-rebuild/objects/runtime/sw_libm_shims.o"
+      },
+      "provider": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/sw_libm_shims.o"
+    },
+    {
+      "group": "runtime",
+      "unit": "lift_profile_integration.o",
+      "selected_artifact": "out/t1958-rebuild/objects/runtime/lift_profile_integration.o",
+      "selected_sha256": "aa6865c8d1ce423f3ce4b7a3e267850f1850c3c96ed166a3bcfe32493d1e4fbb",
+      "historical": {
+        "reference_sha256": "90d9de32f66dd97d1928be9d3fded12340472db37b5e7ae6cbe435d1b6cb6064",
+        "t1958_artifact": "out/t1958-rebuild/objects/runtime/lift_profile_integration.o"
+      },
+      "provider": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_profile_integration.o"
+    },
+    {
+      "group": "runtime",
+      "unit": "lift_log_paths.o",
+      "selected_artifact": "out/t1958-rebuild/objects/runtime/lift_log_paths.o",
+      "selected_sha256": "429a395369a133181691a6f30198d6b9952a72978ab8173c1b21a7159780babc",
+      "historical": {
+        "reference_sha256": "25627e55c78b47e934a50ecac5532399576e82f21c9f83dc2a84f5877e6fe23b",
+        "t1958_artifact": "out/t1958-rebuild/objects/runtime/lift_log_paths.o"
+      },
+      "provider": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_log_paths.o"
+    },
+    {
+      "group": "runtime",
+      "unit": "ouncevk_channel_tap.o",
+      "selected_artifact": "out/t1958-rebuild/objects/runtime/ouncevk_channel_tap.o",
+      "selected_sha256": "34216f42529cfcefd0742d1af6895e1567ba61db284446f70f350e7227134c5f",
+      "historical": {
+        "reference_sha256": "5a8e97171075e740217d8c240c4092ac6465aeda05f52531b976c2f12bd0483b",
+        "t1958_artifact": "out/t1958-rebuild/objects/runtime/ouncevk_channel_tap.o"
+      },
+      "provider": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/ouncevk_channel_tap.o"
+    },
+    {
+      "group": "runtime",
+      "unit": "lift_nro_io.o",
+      "selected_artifact": "out/t1958-rebuild/objects/runtime/lift_nro_io.o",
+      "selected_sha256": "34cb9291928ef8108921d2269961ffb5c3e280b25ae6eaaee68828232b5e43d6",
+      "historical": {
+        "reference_sha256": "5919a9f5ed2e962250ec79bfc132437068e3e52c9ba5846dc4c5972dda020e92",
+        "t1958_artifact": "out/t1958-rebuild/objects/runtime/lift_nro_io.o"
+      },
+      "provider": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_nro_io.o"
+    },
+    {
+      "group": "runtime",
+      "unit": "lift_pm4_queue.o",
+      "selected_artifact": "out/t1958-rebuild/objects/runtime/lift_pm4_queue.o",
+      "selected_sha256": "2d97fdd989a1233b9a9ecaa65c5f8a29f43dd3048203b03051b149d2ee4040ed",
+      "historical": {
+        "reference_sha256": "be19771396602deccc4a706444a48abc243c5cbfc59dcbd8a4da2ed110311ede",
+        "t1958_artifact": "out/t1958-rebuild/objects/runtime/lift_pm4_queue.o"
+      },
+      "provider": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_pm4_queue.o"
+    },
+    {
+      "group": "runtime",
+      "unit": "lift_hle_io.o",
+      "selected_artifact": "out/t1958-rebuild/objects/runtime/lift_hle_io.o",
+      "selected_sha256": "b0d33b88f584607881ffcc5cbb28e5f2bd313a6e135511b63540661df474b973",
+      "historical": {
+        "reference_sha256": "5166ede20545f595779da266b9f4549833c141b2e39ffd2475e5b187e19b5c2f",
+        "t1958_artifact": "out/t1958-rebuild/objects/runtime/lift_hle_io.o"
+      },
+      "provider": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_hle_io.o"
+    },
+    {
+      "group": "runtime",
+      "unit": "sw_trampoline.o",
+      "selected_artifact": "out/t1958-rebuild/objects/runtime/sw_trampoline.o",
+      "selected_sha256": "8e0aff20fca5054747d2279b711b42e41866110f57f76e5dbb9ac6a5aec685cb",
+      "historical": {
+        "reference_sha256": "4ab2a330e9483335bf111622712e1b72c7e1a699d7ab6802e054614ad520b9e2",
+        "t1958_artifact": "out/t1958-rebuild/objects/runtime/sw_trampoline.o"
+      },
+      "provider": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/sw_trampoline.o"
+    },
+    {
+      "group": "runtime",
+      "unit": "guest_context_asm.o",
+      "selected_artifact": "out/t1958-rebuild/objects/runtime/guest_context_asm.o",
+      "selected_sha256": "6bc4e3227f1a94d5ae44c159eb676d614c455e4952f02fac576a394350b9ae96",
+      "historical": {
+        "reference_sha256": "2b2f86d583c68a7aa06f31fbd87fa0222b384e5de29c44b89543869fa33b505f",
+        "t1958_artifact": "out/t1958-rebuild/objects/runtime/guest_context_asm.o"
+      },
+      "provider": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/guest_context_asm.o"
+    },
+    {
+      "group": "runtime",
+      "unit": "lift_audio_core.o",
+      "selected_artifact": "out/t1958-rebuild/objects/runtime/lift_audio_core.o",
+      "selected_sha256": "6817cef6ea52635a02798b4aae23ce3190e33a8ea0fb96d3b7a289784d1453b3",
+      "historical": {
+        "reference_sha256": "b1398f9e69850125736becf33982757adb9bff236c61d5a6fdf78c15b413d1da",
+        "t1958_artifact": "out/t1958-rebuild/objects/runtime/lift_audio_core.o"
+      },
+      "provider": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_audio_core.o"
+    },
+    {
+      "group": "runtime",
+      "unit": "lift_vc_pthread_stack.o",
+      "selected_artifact": "out/t1958-rebuild/objects/runtime/lift_vc_pthread_stack.o",
+      "selected_sha256": "0f062d029ad7a6bfe572ee188ab770d9c8724aa86bd7cbc0228e902b9ddf743c",
+      "historical": {
+        "reference_sha256": "7dc72febcf69e8bd4c678a37645454e04e16cc6c75dbd8f0eed1409dc53f4c7c",
+        "t1958_artifact": "out/t1958-rebuild/objects/runtime/lift_vc_pthread_stack.o"
+      },
+      "provider": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_vc_pthread_stack.o"
+    },
+    {
+      "group": "runtime",
+      "unit": "ooz_glue.o",
+      "selected_artifact": "out/t1958-rebuild/objects/runtime/ooz_glue.o",
+      "selected_sha256": "62bbc78fa30cb032ead21bd3a9b4c3f2cc8e4dfe04fa1eb02de35ac65c269d3a",
+      "historical": {
+        "reference_sha256": "c1041c9a49bdd2209bff74b29362d2995a90f94ece1e3cfaf47b58ff95b49b8b",
+        "t1958_artifact": "out/t1958-rebuild/objects/runtime/ooz_glue.o"
+      },
+      "provider": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/ooz_glue.o"
+    },
+    {
+      "group": "runtime",
+      "unit": "lift_audio_session.o",
+      "selected_artifact": "out/t1958-rebuild/objects/runtime/lift_audio_session.o",
+      "selected_sha256": "b3ceee3e7c5459fa6437c34618948afb03a72cdd013d5efc8d4c3e5043d50ba5",
+      "historical": {
+        "reference_sha256": "b652739b38348d763ba07692b6dfe71b1eab98e62c460755ac5e47d953b79c92",
+        "t1958_artifact": "out/t1958-rebuild/objects/runtime/lift_audio_session.o"
+      },
+      "provider": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_audio_session.o"
+    },
+    {
+      "group": "runtime",
+      "unit": "sw_threads_asm.o",
+      "selected_artifact": "out/t1958-rebuild/objects/runtime/sw_threads_asm.o",
+      "selected_sha256": "d7c2905674d86ea1f48757e2beb2b9fc24cfe59cfe95031764c8e189d26eef01",
+      "historical": {
+        "reference_sha256": "d8f959f54b7ebb21ea3acd9fc6d37d2f2092b229351dfd5f3d415ba02cac8fab",
+        "t1958_artifact": "out/t1958-rebuild/objects/runtime/sw_threads_asm.o"
+      },
+      "provider": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/sw_threads_asm.o"
+    },
+    {
+      "group": "runtime",
+      "unit": "lift_fast_libc.o",
+      "selected_artifact": "out/t1958-rebuild/objects/runtime/lift_fast_libc.o",
+      "selected_sha256": "3945f61217f147fb6a1d742a326e9ce0001e6484aaa2ff38ce636ce4b37ff381",
+      "historical": {
+        "reference_sha256": "cf9a1dfa1542e2eee0562aa6b4aca0210d9a86da3f77f31598f62a549022420e",
+        "t1958_artifact": "out/t1958-rebuild/objects/runtime/lift_fast_libc.o"
+      },
+      "provider": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_fast_libc.o"
+    },
+    {
+      "group": "runtime",
+      "unit": "lift_terminal_record.o",
+      "selected_artifact": "out/t1958-rebuild/objects/runtime/lift_terminal_record.o",
+      "selected_sha256": "e503dd1482eb038ec622b25e7af4523d31637640cff27268eaa08dc7eac0c95b",
+      "historical": {
+        "reference_sha256": "27af285c9fe0b2f69789eff2d58c374f6e1d1eaaeab0b1e39b530264cc6858f1",
+        "t1958_artifact": "out/t1958-rebuild/objects/runtime/lift_terminal_record.o"
+      },
+      "provider": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_terminal_record.o"
+    },
+    {
+      "group": "runtime",
+      "unit": "runtime_lift.o",
+      "selected_artifact": "out/t1958-rebuild/objects/runtime/runtime_lift.o",
+      "selected_sha256": "576dcae103257365ee6efd7db04c1a1f4b8a477043597933bc74d59cb56e93f7",
+      "historical": {
+        "reference_sha256": "f15d6e2b8848f243aa255b0c0a376be146fde00d46536fed2e6d6b141ef206fc",
+        "t1958_artifact": "out/t1958-rebuild/objects/runtime/runtime_lift.o"
+      },
+      "provider": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/runtime_lift.o"
+    },
+    {
+      "group": "runtime",
+      "unit": "lift_perf.o",
+      "selected_artifact": "out/t1958-rebuild/objects/runtime/lift_perf.o",
+      "selected_sha256": "081d72f6411f1b380482b75d7ec06e5e16c29a32afd92a82d3bc92c55feedceb",
+      "historical": {
+        "reference_sha256": "0110bf4d251db36c633c4d33aef75019f2b717226a4e9117e27db2ad2b7deff2",
+        "t1958_artifact": "out/t1958-rebuild/objects/runtime/lift_perf.o"
+      },
+      "provider": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_perf.o"
+    },
+    {
+      "group": "runtime",
+      "unit": "lift_heap.o",
+      "selected_artifact": "out/t1958-rebuild/objects/runtime/lift_heap.o",
+      "selected_sha256": "0f577fb4e25042bdc4aff6b4c648fe6494ff19d2d9df20a688d0b062970c0d36",
+      "historical": {
+        "reference_sha256": "a09222b3b912c2925be053d3e11d059e335413bb2433c999308aa1f971eb3c4b",
+        "t1958_artifact": "out/t1958-rebuild/objects/runtime/lift_heap.o"
+      },
+      "provider": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_heap.o"
+    },
+    {
+      "group": "runtime",
+      "unit": "import_map.o",
+      "selected_artifact": "out/t1958-rebuild/objects/runtime/import_map.o",
+      "selected_sha256": "41d84a308944b5e0a41377c160e16cb22eb1957f910743962739b716fb32e397",
+      "historical": {
+        "reference_sha256": "d2fae8b1dcfd9d75b43ebf091ab68f007535abfa298b702f6f452a5ce7bef5c5",
+        "t1958_artifact": "out/t1958-rebuild/objects/runtime/import_map.o"
+      },
+      "provider": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/import_map.o"
+    },
+    {
+      "group": "runtime",
+      "unit": "bare_oodle_hle.o",
+      "selected_artifact": "out/t1958-rebuild/objects/runtime/bare_oodle_hle.o",
+      "selected_sha256": "0173927646622c4f3c1c226a5715a3285ec2bf32416dd65b7aa90a1aa73e70ba",
+      "historical": {
+        "reference_sha256": "09bdd2dfe064a2fb1ecb76603a89b46a5c7b775617eaa1f2b78b7095e166654d",
+        "t1958_artifact": "out/t1958-rebuild/objects/runtime/bare_oodle_hle.o"
+      },
+      "provider": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/bare_oodle_hle.o"
+    },
+    {
+      "group": "runtime",
+      "unit": "import_ids.o",
+      "selected_artifact": "out/t1958-rebuild/objects/runtime/import_ids.o",
+      "selected_sha256": "a37b934e919e6d8d729c63c9acb45b0077940f1b2c167148c43917efc5d50747",
+      "historical": {
+        "reference_sha256": "c96dc3a01b8db773126b813a9962b75aa5cd38e443b6b5bfe809f33f910cb40e",
+        "t1958_artifact": "out/t1958-rebuild/objects/runtime/import_ids.o"
+      },
+      "provider": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/import_ids.o"
+    },
+    {
+      "group": "runtime",
+      "unit": "bare_bink_yield.o",
+      "selected_artifact": "out/t1958-rebuild/objects/runtime/bare_bink_yield.o",
+      "selected_sha256": "12693d083fcfed0d16a1573d6bd35c4cca198867cd0ca2f37c14b2a8d2439076",
+      "historical": {
+        "reference_sha256": "4af448d585f4976e8fc64ca6e18276471fcadcf33657c2d34f88239e7d110c41",
+        "t1958_artifact": "out/t1958-rebuild/objects/runtime/bare_bink_yield.o"
+      },
+      "provider": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/bare_bink_yield.o"
+    },
+    {
+      "group": "runtime",
+      "unit": "lift_2c0.o",
+      "selected_artifact": "out/t1958-rebuild/objects/runtime/lift_2c0.o",
+      "selected_sha256": "cb8cf66fd75baad4ad28863e75ab398b64ea86caf8dbb76e80d445d4224c49bb",
+      "historical": {
+        "reference_sha256": "4e22804da2ceeb2f8879794d06f5fc9c3a91e1ead4503c7e9b39266bac14a3dd",
+        "t1958_artifact": "out/t1958-rebuild/objects/runtime/lift_2c0.o"
+      },
+      "provider": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_2c0.o"
+    },
+    {
+      "group": "runtime",
+      "unit": "lift_videocore_stubs.o",
+      "selected_artifact": "out/t1958-rebuild/objects/runtime/lift_videocore_stubs.o",
+      "selected_sha256": "05e721e9d6312babbe61a1df8ec4b019e51d01acd6d3db55ccbf7ef2fdfd63ac",
+      "historical": {
+        "reference_sha256": "90827ec4704e24dd3a2b2cc0e29b2a1ee3bc160988b97f54ea06393b263d879b",
+        "t1958_artifact": "out/t1958-rebuild/objects/runtime/lift_videocore_stubs.o"
+      },
+      "provider": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_videocore_stubs.o"
+    },
+    {
+      "group": "runtime",
+      "unit": "lift_overlay.o",
+      "selected_artifact": "out/t1958-rebuild/objects/runtime/lift_overlay.o",
+      "selected_sha256": "9820e39054ddf368b88a680c6bc73c0b34d2e559755c365d6ccb99c7c91fa032",
+      "historical": {
+        "reference_sha256": "b52aaf376d5ede2988d759848dbab7b1b8edc89bd867c2cc5894b403730b7111",
+        "t1958_artifact": "out/t1958-rebuild/objects/runtime/lift_overlay.o"
+      },
+      "provider": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_overlay.o"
+    },
+    {
+      "group": "runtime",
+      "unit": "import_names.o",
+      "selected_artifact": "out/t1958-rebuild/objects/runtime/import_names.o",
+      "selected_sha256": "b315908d735941d0fa84931dbb68fd7a213dc005492bde68f9008970e3a795df",
+      "historical": {
+        "reference_sha256": "cdf85719ef642a888c5c2542c0ad88bb297a6b642cad3fa1428fd6f93ab1f626",
+        "t1958_artifact": "out/t1958-rebuild/objects/runtime/import_names.o"
+      },
+      "provider": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/import_names.o"
+    },
+    {
+      "group": "runtime",
+      "unit": "dispatch_gen.o",
+      "selected_artifact": "out/t1958-rebuild/objects/runtime/dispatch_gen.o",
+      "selected_sha256": "5ae2b1b64eeff80641b5df282ae2acde4b2ba87156623becdb859403e1f35715",
+      "historical": {
+        "reference_sha256": "c5a5820fd488a85d2e0aaa5819c6c3d60953efc0a4de3bdd0eec2f5d0d079f91",
+        "t1958_artifact": "out/t1958-rebuild/objects/runtime/dispatch_gen.o"
+      },
+      "provider": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/dispatch_gen.o"
+    },
+    {
+      "group": "runtime",
+      "unit": "lift_audio_diag.o",
+      "selected_artifact": "out/t1958-rebuild/objects/runtime/lift_audio_diag.o",
+      "selected_sha256": "492c9222001d26066d1492df0266433d3c90cfb0d2c3ec9c297980705c5e5769",
+      "historical": {
+        "reference_sha256": "de77de21fbda0e9db1983839c9b7dbda0bcea2b558c4ee48d69942127f9a0006",
+        "t1958_artifact": "out/t1958-rebuild/objects/runtime/lift_audio_diag.o"
+      },
+      "provider": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_audio_diag.o"
+    },
+    {
+      "group": "runtime",
+      "unit": "lift_rumble_hid.o",
+      "selected_artifact": "out/t1958-rebuild/objects/runtime/lift_rumble_hid.o",
+      "selected_sha256": "23c1554fffb474a51f9ce234608c57f9e40771247f6261b71964e1cb172f3228",
+      "historical": {
+        "reference_sha256": "e7f8870b889508aae3111847e5fae34f77da66df7b456265c83677860e8240d3",
+        "t1958_artifact": "out/t1958-rebuild/objects/runtime/lift_rumble_hid.o"
+      },
+      "provider": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_rumble_hid.o"
+    },
+    {
+      "group": "runtime",
+      "unit": "lift_terminal_exit.o",
+      "selected_artifact": "out/t1958-rebuild/objects/runtime/lift_terminal_exit.o",
+      "selected_sha256": "45302a2ed63a2f1cd0a8bfa4adb668201c5abe9679e9dfb35f5194ccb205ebf2",
+      "historical": {
+        "reference_sha256": "2544bf42a8565e684dcf16131c2fef69c678a68b7011bcebba17413e95e86bc1",
+        "t1958_artifact": "out/t1958-rebuild/objects/runtime/lift_terminal_exit.o"
+      },
+      "provider": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_terminal_exit.o"
+    },
+    {
+      "group": "runtime",
+      "unit": "lift_equeue.o",
+      "selected_artifact": "out/t1958-rebuild/objects/runtime/lift_equeue.o",
+      "selected_sha256": "d795311da46c3b2ca260550369066c8f50504afbd1cd26ae280c3526e822f340",
+      "historical": {
+        "reference_sha256": "ec5dec364af6b268df563bdccc04b4e4afc8c589372a366420f5ad92cdf32cf7",
+        "t1958_artifact": "out/t1958-rebuild/objects/runtime/lift_equeue.o"
+      },
+      "provider": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_equeue.o"
+    },
+    {
+      "group": "runtime",
+      "unit": "lift_videoout.o",
+      "selected_artifact": "out/t1958-rebuild/objects/runtime/lift_videoout.o",
+      "selected_sha256": "e62951f6986176cb3bcf957eee09ad531b300a015d75e6673f5bf0442fbee074",
+      "historical": {
+        "reference_sha256": "89503ea44512b62c1dfc91de68f58f440d6891264613d66408f778cf984f6dd0",
+        "t1958_artifact": "out/t1958-rebuild/objects/runtime/lift_videoout.o"
+      },
+      "provider": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_videoout.o"
+    },
+    {
+      "group": "runtime",
+      "unit": "lift_render_job.o",
+      "selected_artifact": "out/t1958-rebuild/objects/runtime/lift_render_job.o",
+      "selected_sha256": "09ea4674f62d1cdce787993903489cc6b3f08d534a01777483020c077ca5c41d",
+      "historical": {
+        "reference_sha256": "c2efdc9573a73d28d5325dd22a14fbc2c3f353fb612641c88b9a8d79c2f334b3",
+        "t1958_artifact": "out/t1958-rebuild/objects/runtime/lift_render_job.o"
+      },
+      "provider": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_render_job.o"
+    },
+    {
+      "group": "runtime",
+      "unit": "objects_gen.o",
+      "selected_artifact": "out/t1958-rebuild/objects/runtime/objects_gen.o",
+      "selected_sha256": "5226360ae69d8d9c80d7ec5e3fd67e80de34b6a33d84a882fa2a9eddb4aa4c6f",
+      "historical": {
+        "reference_sha256": "93f5ba23aa9a9d57b99fc92fc105d3411463fa609261cc3d0c5d5a5957bad59a",
+        "t1958_artifact": "out/t1958-rebuild/objects/runtime/objects_gen.o"
+      },
+      "provider": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/objects_gen.o"
+    },
+    {
+      "group": "runtime",
+      "unit": "lift_session.o",
+      "selected_artifact": "out/t1958-rebuild/objects/runtime/lift_session.o",
+      "selected_sha256": "e896eefe6374dea69d792b10c1653b3cee78c95ff284379aa674a8c588d80691",
+      "historical": {
+        "reference_sha256": "13c0664ecd48b1286894a2891a0d19f8b3595759dcaef0b6c2629f290ba0c770",
+        "t1958_artifact": "out/t1958-rebuild/objects/runtime/lift_session.o"
+      },
+      "provider": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_session.o"
+    },
+    {
+      "group": "runtime",
+      "unit": "guest_context.o",
+      "selected_artifact": "out/t1958-rebuild/objects/runtime/guest_context.o",
+      "selected_sha256": "262ff0c2e3ee52516f464d37e5f081e19c66b26be25566f8e0597f92f901c28b",
+      "historical": {
+        "reference_sha256": "bfdd59d76a2028f22366e99b052808ad56b936b96d40628b10c5c685452480f1",
+        "t1958_artifact": "out/t1958-rebuild/objects/runtime/guest_context.o"
+      },
+      "provider": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/guest_context.o"
+    },
+    {
+      "group": "runtime",
+      "unit": "imports_gen.o",
+      "selected_artifact": "out/t1958-rebuild/objects/runtime/imports_gen.o",
+      "selected_sha256": "aa908e9cbf0ff545e027462187b66a182d0dc0241ff4526dab808c97e2ead489",
+      "historical": {
+        "reference_sha256": "525eaeaaf229b09f45577914c12770947c6dabe8eee1b032a1c6182de436d2d7",
+        "t1958_artifact": "out/t1958-rebuild/objects/runtime/imports_gen.o"
+      },
+      "provider": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/imports_gen.o"
+    },
+    {
+      "group": "runtime",
+      "unit": "sw_gnm_driver.o",
+      "selected_artifact": "out/t1958-rebuild/objects/runtime/sw_gnm_driver.o",
+      "selected_sha256": "7b412db2eb3c084ef22ea40b7ad59404413ccbae1c37ddbc488b253330d8a5c0",
+      "historical": {
+        "reference_sha256": "a95d5fa7a352879281e2fddfccc66164826aa939e0e6c411c4d45c279cc86b76",
+        "t1958_artifact": "out/t1958-rebuild/objects/runtime/sw_gnm_driver.o"
+      },
+      "provider": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/sw_gnm_driver.o"
+    },
+    {
+      "group": "runtime",
+      "unit": "lift_videocore_bridge.o",
+      "selected_artifact": "out/t1958-rebuild/objects/runtime/lift_videocore_bridge.o",
+      "selected_sha256": "a27b111c85ba656cc23281e49ece6fb6513e9f0597ea16fd8a4499d14e0245f9",
+      "historical": {
+        "reference_sha256": "445761e3f4e6fd27880d0d506c0a537e72a48ecf905c1a618fcbbcec63bbcfc8",
+        "t1958_artifact": "out/t1958-rebuild/objects/runtime/lift_videocore_bridge.o"
+      },
+      "provider": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_videocore_bridge.o"
+    },
+    {
+      "group": "runtime",
+      "unit": "sw_libc_shims.o",
+      "selected_artifact": "out/t1958-rebuild/objects/runtime/sw_libc_shims.o",
+      "selected_sha256": "c381f92c2d807b8cb8f84729d138811f9c25083d28675ce512693013d70a1c86",
+      "historical": {
+        "reference_sha256": "62920b28d275d58d3aef323ceb23bf3c979ace8ad924c171355e7aabf4ce5570",
+        "t1958_artifact": "out/t1958-rebuild/objects/runtime/sw_libc_shims.o"
+      },
+      "provider": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/sw_libc_shims.o"
+    },
+    {
+      "group": "runtime",
+      "unit": "sw_heapwatch.o",
+      "selected_artifact": "out/t1958-rebuild/objects/runtime/sw_heapwatch.o",
+      "selected_sha256": "003bd9315c75c842edda745cd63e02f42aa9ceaa5578a643b44eebfbc5de0df2",
+      "historical": {
+        "reference_sha256": "96d46eb38abd95c3b6758d415a062595d7d2a150cf251a63118d51683b734150",
+        "t1958_artifact": "out/t1958-rebuild/objects/runtime/sw_heapwatch.o"
+      },
+      "provider": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/sw_heapwatch.o"
+    },
+    {
+      "group": "runtime",
+      "unit": "lift_rumble.o",
+      "selected_artifact": "out/t1958-rebuild/objects/runtime/lift_rumble.o",
+      "selected_sha256": "14242bec73a07cdc1518f7fa3f31b284670e493661885133aae88b328b9b5d0b",
+      "historical": {
+        "reference_sha256": "06427c0befd8403578b08d4c9e4a771deecfdd330c61da506e52c63f7c7eade4",
+        "t1958_artifact": "out/t1958-rebuild/objects/runtime/lift_rumble.o"
+      },
+      "provider": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_rumble.o"
+    },
+    {
+      "group": "runtime",
+      "unit": "lift_hle_oodle.o",
+      "selected_artifact": "out/t1958-rebuild/objects/runtime/lift_hle_oodle.o",
+      "selected_sha256": "6cd5ab66ee319a88db55b4998ce871019953ed4671ada69d49a96fa607e4e7e1",
+      "historical": {
+        "reference_sha256": "0dcf4e614e2bb01a80e9bef017bab65fbaf5e7c1619d9424f2b46b56d512e5cd",
+        "t1958_artifact": "out/t1958-rebuild/objects/runtime/lift_hle_oodle.o"
+      },
+      "provider": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_hle_oodle.o"
+    },
+    {
+      "group": "runtime",
+      "unit": "lift_placeholders.o",
+      "selected_artifact": "out/t1958-rebuild/objects/runtime/lift_placeholders.o",
+      "selected_sha256": "90f20b7d4bdaab77ad76f032fece79184c34e5ab218cbddc6350d05cd9a2189d",
+      "historical": {
+        "reference_sha256": "c1a5dceb7b2d54ff8ef78d7af30039f261a1c8e26968cb6b0af82519dce4e595",
+        "t1958_artifact": "out/t1958-rebuild/objects/runtime/lift_placeholders.o"
+      },
+      "provider": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_placeholders.o"
+    },
+    {
+      "group": "runtime",
+      "unit": "lift_sync.o",
+      "selected_artifact": "out/t1958-rebuild/objects/runtime/lift_sync.o",
+      "selected_sha256": "86828059c19f008eb0c399feeb5880619451cbc74335cae9dea1270312d521f5",
+      "historical": {
+        "reference_sha256": "b77e8de841d8afc964149f9d1be11a996432bd46b02e3f7f2914664d1c786fea",
+        "t1958_artifact": "out/t1958-rebuild/objects/runtime/lift_sync.o"
+      },
+      "provider": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_sync.o"
+    },
+    {
+      "group": "runtime",
+      "unit": "lift_threads.o",
+      "selected_artifact": "out/t1958-rebuild/objects/runtime/lift_threads.o",
+      "selected_sha256": "8ab67aebca02869df16d45a6fb0fcb9e1285b4c9e499eb4c6db98606214d6d7a",
+      "historical": {
+        "reference_sha256": "fcf3a473ab9ac3cdd49c538fd4f1d2942e2da02ef36dc9e7c658909492dca2b2",
+        "t1958_artifact": "out/t1958-rebuild/objects/runtime/lift_threads.o"
+      },
+      "provider": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_threads.o"
+    },
+    {
+      "group": "runtime",
+      "unit": "lift_fs_guard.o",
+      "selected_artifact": "out/t1958-rebuild/objects/runtime/lift_fs_guard.o",
+      "selected_sha256": "becb05927e5f0da514e2338a525dd56bfa92061e5049a3057d1f71c62dcfca3b",
+      "historical": {
+        "reference_sha256": "faf4128a282234bb060180f3690e8ba846d180e2f0048da89e29fea96ab0d772",
+        "t1958_artifact": "out/t1958-rebuild/objects/runtime/lift_fs_guard.o"
+      },
+      "provider": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_fs_guard.o"
+    },
+    {
+      "group": "renderer",
+      "unit": "spirv_c_interface.o",
+      "selected_artifact": "out/t1975-f0/objects/renderer/spirv_c_interface.o",
+      "selected_sha256": "5f36858e3e74581a7e952bac5f5c12fba817ee25c5737aafc4c5e8e96b6bead1",
+      "historical": {
+        "reference_sha256": "c331cb6f27ae21c4245322293e7743e1e5159e59f4c2ae4193bb76a81fef5288",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/spirv_c_interface.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(spirv_c_interface.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "disassemble.o",
+      "selected_artifact": "out/t1975-f0/objects/renderer/disassemble.o",
+      "selected_sha256": "fbc4b83ed9f36a634348ed8e42834820fc4003f9009e81c48dc64607940543d6",
+      "historical": {
+        "reference_sha256": "a78a574c45340469bbd79a454e90a426b81822c95aaca8206fb305f9d80378c0",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/disassemble.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(disassemble.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "SpvTools.o",
+      "selected_artifact": "out/t1958-rebuild/objects/renderer/SpvTools.o",
+      "selected_sha256": "e80f2311588dacdec683a299d9df8c071d81c141ca6d351a14007d425dd80154",
+      "historical": {
+        "reference_sha256": "f7e5e4e4119f1fd36b0dd61ba597cacb2e340e3f7ee063cf3b02976796627fb0",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/SpvTools.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(SpvTools.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "doc.o",
+      "selected_artifact": "out/t1975-f0/objects/renderer/doc.o",
+      "selected_sha256": "d17c45184e2b624d9186dd854d87ce83a55f6fcd21c9a3d3807797bbda9df63c",
+      "historical": {
+        "reference_sha256": "228003a89b896dbc9f49a59ff44b97efe33aaf32407cd4724ff470c0c8b60d82",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/doc.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(doc.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "SpvPostProcess.o",
+      "selected_artifact": "out/t1975-f0/objects/renderer/SpvPostProcess.o",
+      "selected_sha256": "8f6dbca533de641bfb9dcec942a6a7dbb55fc55d74644a472c68625d31d9edf3",
+      "historical": {
+        "reference_sha256": "c6db83a807c388ecdd6095328a12ddfde5a6ee6e20923b235332b4533468719f",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/SpvPostProcess.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(SpvPostProcess.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "SpvBuilder.o",
+      "selected_artifact": "out/t1975-f0/objects/renderer/SpvBuilder.o",
+      "selected_sha256": "dbd8fd9d0d4822d0c8d049a6551f6eae1e16a5e45771877e59049f1ea0ef70fd",
+      "historical": {
+        "reference_sha256": "6ddfbec1e594a57fe0db0d395de76eefdeed1d33140c17d975cc637ca195145a",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/SpvBuilder.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(SpvBuilder.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "Logger.o",
+      "selected_artifact": "out/t1975-f0/objects/renderer/Logger.o",
+      "selected_sha256": "b4350261582bd88d863ee318359b575f58493141cdd8b277bd3d8f2f80d561a5",
+      "historical": {
+        "reference_sha256": "b952861485dc120f65bdfd84292706d25e7e40dd7238e275c3d0331146d6519d",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/Logger.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(Logger.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "InReadableOrder.o",
+      "selected_artifact": "out/t1975-f0/objects/renderer/InReadableOrder.o",
+      "selected_sha256": "6ebe70e2325137bb6bbe3e024b15e622b19a8cc0814a6492b69dd655be917a29",
+      "historical": {
+        "reference_sha256": "82790e0063ba2a6ea7fff380b0ccc183512976a0f98e4dd32f7a9d1c7b6a74e0",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/InReadableOrder.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(InReadableOrder.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "GlslangToSpv.o",
+      "selected_artifact": "out/t1975-f0/objects/renderer/GlslangToSpv.o",
+      "selected_sha256": "7176524c6e514f91cbcd7178f40752c88eeb7c46729cfc05b447578460631b8c",
+      "historical": {
+        "reference_sha256": "7596b40ad4b1f331b615834f64d287fa71fe19da062897669c177e107ee3b9b3",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/GlslangToSpv.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(GlslangToSpv.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "propagateNoContraction.o",
+      "selected_artifact": "out/t1975-f0/objects/renderer/propagateNoContraction.o",
+      "selected_sha256": "dbbd6f0d8f5b5c7ac6009db53be666246f9d396d5d728ae0443f5ef258e26613",
+      "historical": {
+        "reference_sha256": "3aa19d0baed5c74c30d755bc5fc675c3efe0f94770629b8b44bf0ed95005a41b",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/propagateNoContraction.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(propagateNoContraction.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "PpTokens.o",
+      "selected_artifact": "out/t1975-f0/objects/renderer/PpTokens.o",
+      "selected_sha256": "4dcb6b9d1d85236a732d02b282ca6179a278893162adcbc950afb9d93b9a6498",
+      "historical": {
+        "reference_sha256": "66237c61ea09deef6e0c1c650cdbe3f46a8db0a3906a40ae2e6ef2a151be2c5f",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/PpTokens.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(PpTokens.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "PpScanner.o",
+      "selected_artifact": "out/t1975-f0/objects/renderer/PpScanner.o",
+      "selected_sha256": "fa5784d7cd6791af5cae492258a558ca0e74a26eeaced060fe2c10ce7260ee7c",
+      "historical": {
+        "reference_sha256": "b0f9136f45e5ac0200668415f78dce084d0d16ed564dd56817dbc4241b32945b",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/PpScanner.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(PpScanner.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "PpContext.o",
+      "selected_artifact": "out/t1975-f0/objects/renderer/PpContext.o",
+      "selected_sha256": "4290f70f6def66d633a82b9851d50087116a74e249a500a01eba6d9de29aaf90",
+      "historical": {
+        "reference_sha256": "8f5324f82855c29023b7bc18a76ca9a0c833972da651971963c876cebe6329a5",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/PpContext.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(PpContext.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "PpAtom.o",
+      "selected_artifact": "out/t1975-f0/objects/renderer/PpAtom.o",
+      "selected_sha256": "3a2d8aa12169d4b5d156af44c33d35c83025be65467a1390db06aeff3f34c94e",
+      "historical": {
+        "reference_sha256": "7c5765804dd77f8a59057fe5d56ce3730c7f545e2fb9cbb438a10953be84f26c",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/PpAtom.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(PpAtom.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "Pp.o",
+      "selected_artifact": "out/t1975-f0/objects/renderer/Pp.o",
+      "selected_sha256": "34117e1898f3f29027285a26c0f9158d33ac44ef61f52c6d10396c4c3459ba61",
+      "historical": {
+        "reference_sha256": "7da604a9361c4c237c09069a5e5eea3d907d6d6329f8b8d21704e240b93ed0ad",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/Pp.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(Pp.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "reflection.o",
+      "selected_artifact": "out/t1975-f0/objects/renderer/reflection.o",
+      "selected_sha256": "d1f01047f941ff5190576cbbbc767b6fb6088c427c8536c58fdd1d6225fa6dd9",
+      "historical": {
+        "reference_sha256": "c4ed84524914c6cea418e4be10be2259e7ea7f20bcfc0cf7d179f3d86ea1230c",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/reflection.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(reflection.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "parseConst.o",
+      "selected_artifact": "out/t1975-f0/objects/renderer/parseConst.o",
+      "selected_sha256": "97760c65139f4869f8382b5e86539b8db0bc5d82d073d77fe348ded5f4424668",
+      "historical": {
+        "reference_sha256": "569dea7cb6a432bae4f83a186d70a3b8361067573c6a09b42e5c1d6e3f2c6012",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/parseConst.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(parseConst.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "linkValidate.o",
+      "selected_artifact": "out/t1975-f0/objects/renderer/linkValidate.o",
+      "selected_sha256": "96f383b1a6c0fd382932459e88e643da66eb6f47b7c917f162e1950fb6b97c72",
+      "historical": {
+        "reference_sha256": "ce6e4e8050eeee9dba9b7afd32fc768ef5f97853db330f2f819decad69a3dfa9",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/linkValidate.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(linkValidate.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "limits.o",
+      "selected_artifact": "out/t1975-f0/objects/renderer/limits.o",
+      "selected_sha256": "82004736170b85237a22e81673678264e3e633522743da8564781ca350dc2fed",
+      "historical": {
+        "reference_sha256": "2f8897869f425c8840067d8aab7fb1e2162f98608281f93b476c41e59f586f8c",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/limits.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(limits.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "intermOut.o",
+      "selected_artifact": "out/t1975-f0/objects/renderer/intermOut.o",
+      "selected_sha256": "7c1176f61a7400d586912a5cfa3178cc23d79c2d3e19a76b4ce216e4862c2c6f",
+      "historical": {
+        "reference_sha256": "8508598810aa5add3638cc8ff2ca428ffee31fcd54bbd33d9fc9402d52e8c8aa",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/intermOut.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(intermOut.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "Versions.o",
+      "selected_artifact": "out/t1975-f0/objects/renderer/Versions.o",
+      "selected_sha256": "56ea0b08b8573c9d1034daf90e68aed91a0afd8d02b3ce870f6af127901c2782",
+      "historical": {
+        "reference_sha256": "dbe1ca7f3abf9e579ba6421ff567ce3e57f88d624d7d3df3805cb983ecb73b19",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/Versions.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(Versions.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "SymbolTable.o",
+      "selected_artifact": "out/t1975-f0/objects/renderer/SymbolTable.o",
+      "selected_sha256": "6d28bd3ada60126b8ed6bae8d4ea903d97b14f86df5224388da6cddeeef50a9d",
+      "historical": {
+        "reference_sha256": "caa885b0ac72b40278a5d5de2de323dcff7ff53b35d6f1f4f88b04a92d745636",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/SymbolTable.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(SymbolTable.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "SpirvIntrinsics.o",
+      "selected_artifact": "out/t1975-f0/objects/renderer/SpirvIntrinsics.o",
+      "selected_sha256": "500772daca31cb9e7145adaacddac3ea2c5cb93e28e80ee337cc5cc7dbb85614",
+      "historical": {
+        "reference_sha256": "1eda3b7a61eaf7f8aa5ab52cc809899d2860b9ba056b6160ed6d492ac33939f2",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/SpirvIntrinsics.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(SpirvIntrinsics.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "ShaderLang.o",
+      "selected_artifact": "out/t1975-f0/objects/renderer/ShaderLang.o",
+      "selected_sha256": "11f8b0498acc080e48e9120331d72ebbdca930f11f6ad66c9ab47c723ae733da",
+      "historical": {
+        "reference_sha256": "028f5fc03d4f0af161b8f95073cff54f29c8636d3be9f8f8fc4f0cd3627d00b4",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/ShaderLang.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(ShaderLang.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "Scan.o",
+      "selected_artifact": "out/t1975-f0/objects/renderer/Scan.o",
+      "selected_sha256": "617b9011efb6adf2fc62e0cb5bdc46d9c53f5cae6ebb4a73889c054ae59e3105",
+      "historical": {
+        "reference_sha256": "4dc18e2a78c15c504b13bb42b819d835d061cf3734c3139419d9bda99bd45e75",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/Scan.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(Scan.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "RemoveTree.o",
+      "selected_artifact": "out/t1975-f0/objects/renderer/RemoveTree.o",
+      "selected_sha256": "3b9c6c161d809d8f581bd9eb3fdfd15fa50fdd028781d080f5880adfebfbe78e",
+      "historical": {
+        "reference_sha256": "e4ea21f1d6f7f483d238c136f0cda907c5236bddc37c57c914fbe04bf3192a7d",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/RemoveTree.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(RemoveTree.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "PoolAlloc.o",
+      "selected_artifact": "out/t1975-f0/objects/renderer/PoolAlloc.o",
+      "selected_sha256": "625be56f85c6645745d0f9ff3e6028b7309d0bc088ec7104d754b81efcf98ff5",
+      "historical": {
+        "reference_sha256": "f051905b965c790ca0503415d74fbc5d1e343182c3dc605a0b7122d953965579",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/PoolAlloc.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(PoolAlloc.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "ParseHelper.o",
+      "selected_artifact": "out/t1975-f0/objects/renderer/ParseHelper.o",
+      "selected_sha256": "434b086fd3dd3eaba2a6eae16fc7f240b6e96d7a92977d38dc13025c5dcefb67",
+      "historical": {
+        "reference_sha256": "6a10d563efabba7600b0614eb7b43b901244f4ec825e3cae051ff27c5a1dccc0",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/ParseHelper.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(ParseHelper.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "ParseContextBase.o",
+      "selected_artifact": "out/t1975-f0/objects/renderer/ParseContextBase.o",
+      "selected_sha256": "5ddb2e82d3ed93b8351f5deb189395a249d4b82d6e3ae11e2647c4ff89e98247",
+      "historical": {
+        "reference_sha256": "cd5436edc28c7c0ffd10d28e555db15f2e3647c10a21db57b5273459cc528b04",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/ParseContextBase.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(ParseContextBase.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "Intermediate.o",
+      "selected_artifact": "out/t1975-f0/objects/renderer/Intermediate.o",
+      "selected_sha256": "879c35e4b77fba25a11d5a1e61b7548896a64e143ffe022ab1f89afe85a92955",
+      "historical": {
+        "reference_sha256": "7a4d02a48c1013ab26bb8137f9e23b6c40c54271d5db1273438be4a11e94c352",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/Intermediate.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(Intermediate.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "IntermTraverse.o",
+      "selected_artifact": "out/t1975-f0/objects/renderer/IntermTraverse.o",
+      "selected_sha256": "368158c969235e72166c35801ce3a6557cc48805c2fad290abd14ad7d33f2725",
+      "historical": {
+        "reference_sha256": "adf0803af158591ed3f084b3ced68c6ed16c2265ac5118451a6b11149ae0f640",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/IntermTraverse.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(IntermTraverse.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "Initialize.o",
+      "selected_artifact": "out/t1975-f0/objects/renderer/Initialize.o",
+      "selected_sha256": "5e16ddfb7a1409bd5bfd7b8a3a63449b6807a6d53f17ccc3355aa4b2e4b8b9a2",
+      "historical": {
+        "reference_sha256": "e09e166e481915f47a170f57f0d2a23c1de625a04bdda0cfa212b64887b02bc5",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/Initialize.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(Initialize.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "InfoSink.o",
+      "selected_artifact": "out/t1975-f0/objects/renderer/InfoSink.o",
+      "selected_sha256": "74b5d3fcfb34c8a803480d11d34cc391f4141e2851bd464e196706c13d3a9de6",
+      "historical": {
+        "reference_sha256": "c74d811b7beea41c9dcbdc915530c3da9adc785a605374e35797dd77929e4d68",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/InfoSink.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(InfoSink.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "iomapper.o",
+      "selected_artifact": "out/t1975-f0/objects/renderer/iomapper.o",
+      "selected_sha256": "14600c967654558f8d3bfd715a3273d973f3e731fc27f40dacbb413013b875d9",
+      "historical": {
+        "reference_sha256": "e783c905ddc617c4f92ce115db611cdbfc270992bec7cdabad5588700434e8ea",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/iomapper.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(iomapper.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "Constant.o",
+      "selected_artifact": "out/t1975-f0/objects/renderer/Constant.o",
+      "selected_sha256": "624ed10418014d8ee718f8c1b78cfca95e9aecb275535c1767d2c24e435d68f8",
+      "historical": {
+        "reference_sha256": "efa4ae498d2e59e30764f08ec5e0366a937eac00bba759871f90d50271f2247c",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/Constant.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(Constant.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "attribute.o",
+      "selected_artifact": "out/t1975-f0/objects/renderer/attribute.o",
+      "selected_sha256": "ea896f7fcd2156b03e392cad2a2ef409045a30477b6275f01e69352794c09a80",
+      "historical": {
+        "reference_sha256": "2e67fa51ad67ac408743470c95b949040e6e8f3d19be4a189255ea880172a3e4",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/attribute.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(attribute.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "glslang_tab.o",
+      "selected_artifact": "out/t1975-f0/objects/renderer/glslang_tab.o",
+      "selected_sha256": "ab8e81a7870f8c303bfcd5459052c00e67f0187792e7ecfba916aa9b1112580c",
+      "historical": {
+        "reference_sha256": "e9e6c023abb0a12491598aeef82b26712ab33ad80f81ee2cd9268a87a9949bc0",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/glslang_tab.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(glslang_tab.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "Link.o",
+      "selected_artifact": "out/t1975-f0/objects/renderer/Link.o",
+      "selected_sha256": "87be649d6c71ac6fb1a97a5507cb5c49571853f26b57a21e678ac93e6ba6a303",
+      "historical": {
+        "reference_sha256": "f196d4af02e3335a36e453b7b3fc1fff921783cd3e22073d5546917efad8596d",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/Link.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(Link.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "CodeGen.o",
+      "selected_artifact": "out/t1975-f0/objects/renderer/CodeGen.o",
+      "selected_sha256": "b4f97faf9989fab62bc854a84d0f6719ebec50b52690919cf0f1bb4850f6f923",
+      "historical": {
+        "reference_sha256": "e11bd48ccb902738cc9a612b31fa6aa50542eb9a4ef142b4b56652ef05f0c00a",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/CodeGen.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(CodeGen.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "glslang_c_interface.o",
+      "selected_artifact": "out/t1975-f0/objects/renderer/glslang_c_interface.o",
+      "selected_sha256": "72e271d9efdd6a289a7a756a543755282004c68910b76d88ae3d2bdf29fae316",
+      "historical": {
+        "reference_sha256": "5beb725940ed8c95eade7c5a7dee31cbdc3acd0b37184d3c039ec8b671916a1b",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/glslang_c_interface.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(glslang_c_interface.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "resource_limits_c.o",
+      "selected_artifact": "out/t1975-f0/objects/renderer/resource_limits_c.o",
+      "selected_sha256": "00f71d9cc521166020fe828812758fa6c2d23fd384f85b73aaf0542b954fb759",
+      "historical": {
+        "reference_sha256": "afd966861a762acd6dbb2d2f68a1e02f4b01927ba119509b355c9a7e7f3adeb9",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/resource_limits_c.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(resource_limits_c.o)"
+    },
+    {
+      "group": "renderer",
+      "unit": "ResourceLimits.o",
+      "selected_artifact": "out/t1975-f0/objects/renderer/ResourceLimits.o",
+      "selected_sha256": "8ec286bf396d719f5ec38e06d0176cb9acce7c77399c87a213fbbd070912686a",
+      "historical": {
+        "reference_sha256": "f3442e5f817a73a5ef06434ff7cd3f159157f6ed0754559fcec37089e1cd35dc",
+        "t1958_artifact": "out/t1958-rebuild/objects/renderer/ResourceLimits.o"
+      },
+      "provider": "/tmp/me1-build/t1980/libvideocore.a(ResourceLimits.o)"
+    }
+  ],
+  "external_archives": [
+    {
+      "path": "/home/icasula/e2-t1214-profiler/out/t1214/off/libguest_profiler_switch.a",
+      "sha256": "858187e103fa22767be0ed3735867f8a4d73fdc36663c4550e7473dd2ea315bf"
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/121-memory-recovery-prepared/driver/lib/libouncevk.a",
+      "sha256": "0860cb732797d06236708c195934a1a0a601d0e3468bffd5e245eb79727cfa1f"
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/121-memory-recovery-prepared/driver/lib/libvulkan.a",
+      "sha256": "9aba20c1ad32b3df8fdbcba8d459df222d36fbc8e39173f2a81bd4a477683ea4"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libc.a",
+      "sha256": "9bf41282aadf7957fe18b8c1fc71394bf255fca6175c8b449fd3f23ff387a362"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libg.a",
+      "sha256": "9bf41282aadf7957fe18b8c1fc71394bf255fca6175c8b449fd3f23ff387a362"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libm.a",
+      "sha256": "e9d2e4ae3376222d8cac21f6f5143481e4ef5b58f51ba48c6d4b24b9e2c7bad7"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libstdc++.a",
+      "sha256": "6e1841249b7dad3b0b9a290c33dadfe58befbe41dda8a95cb32f4d84bf11a359"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libsysbase.a",
+      "sha256": "6e616a27169f07402bfd1a2df0693778b248c84597d1220a912b3a21f91f8026"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/pic/libgcc.a",
+      "sha256": "0e3e6fcb85dc96548fc6421f0b756c7b55776c360300e83795e6280b3475f2db"
+    },
+    {
+      "path": "/opt/devkitpro/libounce/lib/libnx.a",
+      "sha256": "371e42ce7ddf34169b86adc52180fe08c7c1727e2f462008c51963296e36a1d4"
+    },
+    {
+      "path": "/opt/devkitpro/libounce/lib/libounce.a",
+      "sha256": "d61f7706841512fef961010114b56d226a0ac2d2a6c12287d2d65ddee929bd71"
+    },
+    {
+      "path": "/opt/devkitpro/portlibs/switch2/lib/libkaihen.a",
+      "sha256": "de434c67f306392d9c08c9f5ecc9702f170c675109671bcd2a10141f45658df6"
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t1417-unwinder-nosve/libgcc.a",
+      "sha256": "8c0b9ef883abc9db134c03b50573abf2d509edc93b325978717736dcc087f8d0"
+    }
+  ],
+  "CRT": [
+    {
+      "path": "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/pic/crti.o",
+      "sha256": "e9d32b155bcf5eaec12ffbe438f473652dc735b59b74253b9b0507f8707d4403"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/pic/crtbegin.o",
+      "sha256": "33a17aed6673d6ee83ff7a89632a60984eb43bad065b114ebcf911b6376870c4"
+    },
+    {
+      "path": "/opt/devkitpro/portlibs/switch2/lib/kaihen-jit.o",
+      "sha256": "b54b73a12186af9e3d845f9ec5089e59e5af6a13204fb226aff7aace70bb2062"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/pic/crtend.o",
+      "sha256": "42ed838c1903a6fc72e7b5adc9c4dc6234bdc327364f51369dd1774f3cc16314"
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/pic/crtn.o",
+      "sha256": "7a5bf17e62e16e86b67b465b906ed3ae4b8ef9bcaa89c3d9e53cdc26d32fad07"
+    }
+  ],
+  "LOAD_count": 554,
+  "all_loads_accounted": true
+}

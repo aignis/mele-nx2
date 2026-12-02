@@ -109,3 +109,13 @@ Sin propuestas nuevas registradas. Ninguna línea anterior de rendimiento se rea
 ## Adenda F1a (T1992, 2-dic-2026)
 
 Checkpoint intermedio autorizado: solo 1.1 (cuota nativa T1977) y 1.2 (corpus T1967 y ultimo hook runtime de E3). No incluye 1.3, 1.4 ni 1.5; F1 completa sigue pendiente. Desde integration/me1/F0 se integran deltas de fuentes sin historiales divergentes. Criterio: ELF global con cero bl pf_bridge, QEMU/check_nro PASS, hashes e indice reproducible de enlace. Revision unica e ISA en paralelo y Auditor antes de FTP. El cuerpo anterior se conserva byte a byte.
+
+
+## T1998: estado documental F0/F1a
+
+| Checkpoint | Estado | Evidencia |
+|---|---|---|
+| F0 | Tecnico validado por Auditor segun orden T1998; ISA T1985 PASS; T1993 explica 337168 bytes .text, residuo cero. Sin prueba fisica atribuida. | out/t1980-f0/startup-dossier.json; metadata/t1985/ |
+| F1a 1.1+1.2 | QEMU64/check_nro y cero bl pf_bridge PASS; objecion documental T1996 resuelta. ISA/Auditor F1a independientes. | out/t1992-f1a/ |
+
+Renderer efectivo /tmp/me1-build/t1980/libvideocore.a; rasterizer real 8ab239535a6c67b942573ce64a0a09b282ab3cd3a1fac73cec4a20823fc04412. Referencias erroneas conservadas como historicas en expediente F0. Traspaso Thor: out/t1988-thor-handoff/handoff.json.
