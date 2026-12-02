@@ -1,0 +1,23 @@
+T1953_ARMED guest_pc=0xcb0364 host_pc=0x4007c4 original=d28d3510
+T1948_ARMED guest_pc=0xcb0f20 host_pc=0x4007c8 original=f87a6b90 replacement=brk0 eax=x19
+T1953_EVENT order=1 slot=-1 guest_pc=0xcb0364 W=0x1000 source=0x0 neutral=0
+T1953_EVENT order=2 slot=-1 guest_pc=0xcb0f20 W=0x1000 source=0x0 neutral=0
+T1948_RETURN guest_pc=0xcb0f20 eax=0 W=0x1000 host_pc=0x4007c8
+T1948_IDENTITY valid=1 root=MapNOR01 match=0 error=ok script=continues await_neutral_pad=0
+T1953_EVENT order=3 slot=-1 guest_pc=0xcb0364 W=0x1000 source=0x0 neutral=0
+T1953_EVENT order=4 slot=-1 guest_pc=0xcb0f20 W=0x1000 source=0x0 neutral=0
+T1948_RETURN guest_pc=0xcb0f20 eax=1 W=0x1000 host_pc=0x4007c8
+T1948_IDENTITY valid=1 root=entrymenu match=0 error=ok script=continues await_neutral_pad=0
+T1953_EVENT order=5 slot=-1 guest_pc=0xcb0364 W=0x1000 source=0x0 neutral=0
+T1953_EVENT order=6 slot=-1 guest_pc=0xcb0f20 W=0x1000 source=0x0 neutral=0
+T1948_RETURN guest_pc=0xcb0f20 eax=0 W=0x1000 host_pc=0x4007c8
+T1948_IDENTITY valid=1 root=MapNOR01 match=0 error=ok script=continues await_neutral_pad=0
+T1953_EVENT order=7 slot=-1 guest_pc=0xcb0364 W=0x1000 source=0x0 neutral=0
+T1953_EVENT order=8 slot=-1 guest_pc=0xcb0f20 W=0x1000 source=0x0 neutral=0
+T1948_RETURN guest_pc=0xcb0f20 eax=1 W=0x1000 host_pc=0x4007c8
+T1948_IDENTITY valid=1 root=MapNOR01 match=1 error=ok script=disabled await_neutral_pad=1
+T1953_EVENT order=9 slot=-1 guest_pc=0xcb0364 W=0x1000 source=0x0 neutral=0
+T1953_EVENT order=10 slot=-1 guest_pc=0xcb0f20 W=0x1000 source=0x0 neutral=0
+T1948_RETURN guest_pc=0xcb0f20 eax=1 W=0x1000 host_pc=0x4007c8
+T1948_IDENTITY valid=1 root=BIOA_PRO00 match=0 error=ok script=continues await_neutral_pad=0
+PASS_QEMU: FName ASCII/UTF16/suffix; null/range/unreadable/cycle/length; exact trap fail+success and LDR replay; entrymenu continues; only successful Normandy disables script

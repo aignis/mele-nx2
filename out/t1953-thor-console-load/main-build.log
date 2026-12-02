@@ -1,0 +1,26 @@
+In file included from /mnt/v/masseffect/wt-e1-native-compose/scripts/t1953/main.c:12:
+/mnt/v/masseffect/wt-e1-native-compose/scripts/t1953/witness.h: In function ‘t1953_dump’:
+/mnt/v/masseffect/wt-e1-native-compose/scripts/t1953/witness.h:33:2: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   33 |  if(ok)for(size_t i=0;i<n;i++)fprintf(f,"%02x",bytes[i]);fprintf(f,"\"}");
+      |  ^~
+/mnt/v/masseffect/wt-e1-native-compose/scripts/t1953/witness.h:33:58: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   33 |  if(ok)for(size_t i=0;i<n;i++)fprintf(f,"%02x",bytes[i]);fprintf(f,"\"}");
+      |                                                          ^~~~~~~
+/mnt/v/masseffect/wt-e1-native-compose/scripts/t1953/witness.h: In function ‘t1953_snapshot’:
+/mnt/v/masseffect/wt-e1-native-compose/scripts/t1953/witness.h:40:2: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+   40 |  if(u)for(int i=0;i<31;i++)fprintf(f,"%s\"0x%llx\"",i?",":"",(unsigned long long)u->uc_mcontext.regs[i]);fprintf(f,"]");
+      |  ^~
+/mnt/v/masseffect/wt-e1-native-compose/scripts/t1953/witness.h:40:106: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+   40 |  if(u)for(int i=0;i<31;i++)fprintf(f,"%s\"0x%llx\"",i?",":"",(unsigned long long)u->uc_mcontext.regs[i]);fprintf(f,"]");
+      |                                                                                                          ^~~~~~~
+/mnt/v/masseffect/wt-e1-native-compose/scripts/t1953/main.c: In function ‘main’:
+/mnt/v/masseffect/wt-e1-native-compose/scripts/t1953/main.c:207:9: warning: this ‘if’ clause does not guard... [-Wmisleading-indentation]
+  207 |         if(++intervals>120)return 8;p=*e?e+1:e;
+      |         ^~
+/mnt/v/masseffect/wt-e1-native-compose/scripts/t1953/main.c:207:37: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the ‘if’
+  207 |         if(++intervals>120)return 8;p=*e?e+1:e;
+      |                                     ^
+/mnt/v/masseffect/wt-e1-native-compose/scripts/t1953/main.c: At top level:
+/mnt/v/masseffect/wt-e1-native-compose/scripts/t1953/main.c:167:13: warning: ‘host_enable_samples’ defined but not used [-Wunused-function]
+  167 | static void host_enable_samples(void) {
+      |             ^~~~~~~~~~~~~~~~~~~

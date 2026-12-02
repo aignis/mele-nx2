@@ -1,0 +1,23 @@
+T1943_FILE api=sceKernelOpen path=/savedata0/John00_01.ps4sav ret=0x145800
+T1943_FILE api=sceKernelOpen path=/savedata0/John00_AutoSave.ps4sav ret=0x145800
+T1943_FILE api=sceKernelOpen path=/savedata0/GamerProfile.ps4sav ret=0x145800
+T1953_EVENT order=1 slot=-1 guest_pc=0xcab1ce W=0x0 source=0x2c1405c0 neutral=0
+T1943_FILE api=sceKernelOpen path=/savedata0/TrilogyGamerProfile ret=0x145800
+T1953_EVENT order=2 slot=-1 guest_pc=0xcb0f20 W=0x2fdfd290 source=0x2c1405c0 neutral=0
+T1948_RETURN guest_pc=0xcb0f20 eax=1 W=0x2fdfd290 host_pc=0x4c5ba40
+T1948_IDENTITY valid=1 root=entrymenu match=0 error=ok script=continues await_neutral_pad=0
+T1943_FILE api=sceKernelOpen path=/savedata0/GamerProfile.ps4sav ret=0x145800
+T1943_FILE api=sceKernelOpen path=/savedata0/John00_01.ps4sav ret=0x145800
+T1943_FILE api=sceKernelOpen path=/savedata0/John00_01.ps4sav ret=0x145800
+T1953_EVENT order=3 slot=-1 guest_pc=0xcab1ce W=0x2fdfd290 source=0x2c77c4e0 neutral=0
+T1953_EVENT order=4 slot=-1 guest_pc=0xcb0364 W=0x2c46e380 source=0x2c77c4e0 neutral=0
+T1953_EVENT order=5 slot=-1 guest_pc=0xcb0384 W=0x2c46e380 source=0x2c77c4e0 neutral=0
+T1953_EVENT order=6 slot=-1 guest_pc=0xcb0411 W=0x2c46e380 source=0x2c77c4e0 neutral=0
+T1953_EVENT order=7 slot=-1 guest_pc=0xcb0428 W=0x2c46e380 source=0x2c77c4e0 neutral=0
+T1953_EVENT order=8 slot=-1 guest_pc=0xcb0500 W=0x2c46e380 source=0x2c77c4e0 neutral=0
+T1953_EVENT order=9 slot=-1 guest_pc=0xcb0af2 W=0x2c46e380 source=0x2c77c4e0 neutral=0
+T1953_EVENT order=10 slot=-1 guest_pc=0xcb0f20 W=0x2c46e380 source=0x2c77c4e0 neutral=0
+T1948_RETURN guest_pc=0xcb0f20 eax=1 W=0x2c46e380 host_pc=0x4c5ba40
+T1948_IDENTITY valid=1 root=BIOA_PRO00 match=0 error=ok script=continues await_neutral_pad=0
+T1953_EVENT order=11 slot=-1 guest_pc=0x0 W=0x2c46e380 source=0x2c77c4e0 neutral=1
+T1948_RELEASE observed=0 script=disabled neutral_count=1

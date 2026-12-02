@@ -1,0 +1,22 @@
+{
+  "source_inventory_sha256": "c08535019b78af2f3d3bf660d485079dd6bbb98f8bbd16959439c39bf4f774f6",
+  "remote": "/data/local/tmp/me1-t1943-f84706cb009147aaa503db6175809e39",
+  "verified_files": {
+    "/data/local/tmp/me1-t1943-f84706cb009147aaa503db6175809e39/savedata/268435457/M1.GamerProfile/sce_sys/param.sfo": "63e72734a9abeb614eedb2f56d1b079cd57785f89f113f3440c483896c6e8162",
+    "/data/local/tmp/me1-t1943-f84706cb009147aaa503db6175809e39/savedata/268435457/M1.GamerProfile/sce_sys/icon0.png": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa",
+    "/data/local/tmp/me1-t1943-f84706cb009147aaa503db6175809e39/savedata/268435457/M1.GamerProfile/GamerProfile.ps4sav": "a41d0a512fcd33b9f5a80a3b7bdce3a203566047f61852ae3c9cf3df0f9d3a5e",
+    "/data/local/tmp/me1-t1943-f84706cb009147aaa503db6175809e39/savedata/268435457/METR.TrilogyGamerProfile/sce_sys/param.sfo": "d220f5d3e51d840dc21e725a92493ae1cc640779cdeea464c36b8fc12afd91f6",
+    "/data/local/tmp/me1-t1943-f84706cb009147aaa503db6175809e39/savedata/268435457/METR.TrilogyGamerProfile/sce_sys/icon0.png": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa",
+    "/data/local/tmp/me1-t1943-f84706cb009147aaa503db6175809e39/savedata/268435457/METR.TrilogyGamerProfile/TrilogyGamerProfile": "c4616b4b1c811cea473e68fb9dd29b4bdb020cf2f813df29aa509780538e1af6",
+    "/data/local/tmp/me1-t1943-f84706cb009147aaa503db6175809e39/savedata/268435457/M1.John00@AutoSave/sce_sys/param.sfo": "1f5181e66d64e396b9dea32ecc7bb5f764e530d412ea5ed08fa869c4d5dbdff6",
+    "/data/local/tmp/me1-t1943-f84706cb009147aaa503db6175809e39/savedata/268435457/M1.John00@AutoSave/sce_sys/icon0.png": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa",
+    "/data/local/tmp/me1-t1943-f84706cb009147aaa503db6175809e39/savedata/268435457/M1.John00@AutoSave/John00_AutoSave.ps4sav": "c99c2468c62a076152210fc7b5fbb77a34dbb32333c66e67438ad15a16f6cb81",
+    "/data/local/tmp/me1-t1943-f84706cb009147aaa503db6175809e39/savedata/268435457/M1.Launcher@Profile/sce_sys/param.sfo": "3d6c372b68ca86c99c157410d33d13b76fa209a440847a1bac05e38889df8f7d",
+    "/data/local/tmp/me1-t1943-f84706cb009147aaa503db6175809e39/savedata/268435457/M1.Launcher@Profile/sce_sys/icon0.png": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa",
+    "/data/local/tmp/me1-t1943-f84706cb009147aaa503db6175809e39/savedata/268435457/M1.Launcher@Profile/Launcher_Profile": "102f24ff08ebf0eb3c00d567a12bbfd12fcc3b262b1f32a2b71fdee6a696226b",
+    "/data/local/tmp/me1-t1943-f84706cb009147aaa503db6175809e39/savedata/268435457/M1.John00@01/sce_sys/param.sfo": "83463e7aed39152b9fa67b34196897d7f3599c408346125281b2d09e06eba2fd",
+    "/data/local/tmp/me1-t1943-f84706cb009147aaa503db6175809e39/savedata/268435457/M1.John00@01/sce_sys/icon0.png": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa",
+    "/data/local/tmp/me1-t1943-f84706cb009147aaa503db6175809e39/savedata/268435457/M1.John00@01/John00_01.ps4sav": "76b321fd6b0f62715378041982ad5d2541505733a1721e94fb6faedc8d295e99"
+  },
+  "utc": "2026-12-02T10:16:26.336034+00:00"
+}

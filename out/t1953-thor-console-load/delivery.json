@@ -1,0 +1,595 @@
+{
+  "task": "T1953",
+  "status": "BOUNDED_PARTIAL_RETURN_THEN_TRAP_GUARD_148",
+  "source_commit": "e51d3b1a3cbcc5f7696df7cbd9e0db7998b202fb",
+  "baseline_commit": "b4f080ffb3cd1c0532a51f66d727ee6a8d0bc3ba",
+  "binary": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t1953-thor-console-load/lift-host-thor133-t1953",
+    "sha256": "8e170be88b12de998c21c47f12c308d13527e6b70646fd45983b3948e5f79e85",
+    "bytes": 323085312
+  },
+  "compile_blob_checks": [
+    {
+      "path": "scripts/t1953/main.c",
+      "commit": "e51d3b1a3cbcc5f7696df7cbd9e0db7998b202fb",
+      "sha256": "ecb3a24254aac3880d290658a81d77bb870922c8d67bbb71894eeb706021c7e0"
+    },
+    {
+      "path": "scripts/t1953/witness.h",
+      "commit": "e51d3b1a3cbcc5f7696df7cbd9e0db7998b202fb",
+      "sha256": "4c508864133292e677213e0b98631374840806ff5b0ec37676092a2c72a12e2b"
+    },
+    {
+      "path": "scripts/t1953/decode.h",
+      "commit": "e51d3b1a3cbcc5f7696df7cbd9e0db7998b202fb",
+      "sha256": "88e7edd3e69605fe37b341847accc8faf14fc93a96311029c3e7129f4d2d3d9f"
+    },
+    {
+      "path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_guest_arena.h",
+      "commit": "e51d3b1a3cbcc5f7696df7cbd9e0db7998b202fb",
+      "sha256": "4578bbf0db7907a2262619fa2e4e84969634d596a6c2942edb8059744af60aac"
+    }
+  ],
+  "provenance": "PARTIAL_DIAGNOSTIC; inherited objects retained by hash, not rebuilt",
+  "corpus_count": 466,
+  "table_count": 8,
+  "ret_probe": {
+    "success_symbol": "L_fn_0xcab110_loc_0xcb0efa",
+    "success_host_pc": "0x4c5b924",
+    "guest_ret": "0xcb0f20",
+    "host_pc": "0x4c5ba40",
+    "original": "f87a6b90",
+    "method": "BRK; SIGTRAP emulates LDR X16,[X28,X26]; other registers and NZCV preserved"
+  },
+  "application_probes": [
+    {
+      "symbol": "L_fn_0xcab110_loc_0xcab1ce",
+      "guest_pc": "0xcab1ce",
+      "host_pc": "0x4c3b2cc",
+      "original": "0xd2951010",
+      "method": "BRK; exact MOVZ or MOV-register emulation; NZCV unchanged"
+    },
+    {
+      "symbol": "L_fn_0xcab110_loc_0xcb0364",
+      "guest_pc": "0xcb0364",
+      "host_pc": "0x4c57480",
+      "original": "0xd28d3510",
+      "method": "BRK; exact MOVZ or MOV-register emulation; NZCV unchanged"
+    },
+    {
+      "symbol": "L_fn_0xcab110_loc_0xcb0384",
+      "guest_pc": "0xcb0384",
+      "host_pc": "0x4c57538",
+      "original": "0xd2951010",
+      "method": "BRK; exact MOVZ or MOV-register emulation; NZCV unchanged"
+    },
+    {
+      "symbol": "L_fn_0xcab110_loc_0xcb0411",
+      "guest_pc": "0xcb0411",
+      "host_pc": "0x4c57850",
+      "original": "0xaa1903f0",
+      "method": "BRK; exact MOVZ or MOV-register emulation; NZCV unchanged"
+    },
+    {
+      "symbol": "L_fn_0xcab110_loc_0xcb0428",
+      "guest_pc": "0xcb0428",
+      "host_pc": "0x4c578bc",
+      "original": "0xaa0f03f0",
+      "method": "BRK; exact MOVZ or MOV-register emulation; NZCV unchanged"
+    },
+    {
+      "symbol": "L_fn_0xcab110_loc_0xcb0500",
+      "guest_pc": "0xcb0500",
+      "host_pc": "0x4c57edc",
+      "original": "0xaa0f03f0",
+      "method": "BRK; exact MOVZ or MOV-register emulation; NZCV unchanged"
+    },
+    {
+      "symbol": "L_fn_0xcab110_loc_0xcb0af2",
+      "guest_pc": "0xcb0af2",
+      "host_pc": "0x4c5a3a8",
+      "original": "0xd29bd210",
+      "method": "BRK; exact MOVZ or MOV-register emulation; NZCV unchanged"
+    }
+  ],
+  "ordered_events": [
+    {
+      "order": 1,
+      "slot": -1,
+      "guest_pc": "0xcab1ce",
+      "world": "0x0",
+      "source": "0x2c1405c0",
+      "neutral_count": 0
+    },
+    {
+      "order": 2,
+      "slot": -1,
+      "guest_pc": "0xcb0f20",
+      "world": "0x2fdfd290",
+      "source": "0x2c1405c0",
+      "neutral_count": 0
+    },
+    {
+      "order": 3,
+      "slot": -1,
+      "guest_pc": "0xcab1ce",
+      "world": "0x2fdfd290",
+      "source": "0x2c77c4e0",
+      "neutral_count": 0
+    },
+    {
+      "order": 4,
+      "slot": -1,
+      "guest_pc": "0xcb0364",
+      "world": "0x2c46e380",
+      "source": "0x2c77c4e0",
+      "neutral_count": 0
+    },
+    {
+      "order": 5,
+      "slot": -1,
+      "guest_pc": "0xcb0384",
+      "world": "0x2c46e380",
+      "source": "0x2c77c4e0",
+      "neutral_count": 0
+    },
+    {
+      "order": 6,
+      "slot": -1,
+      "guest_pc": "0xcb0411",
+      "world": "0x2c46e380",
+      "source": "0x2c77c4e0",
+      "neutral_count": 0
+    },
+    {
+      "order": 7,
+      "slot": -1,
+      "guest_pc": "0xcb0428",
+      "world": "0x2c46e380",
+      "source": "0x2c77c4e0",
+      "neutral_count": 0
+    },
+    {
+      "order": 8,
+      "slot": -1,
+      "guest_pc": "0xcb0500",
+      "world": "0x2c46e380",
+      "source": "0x2c77c4e0",
+      "neutral_count": 0
+    },
+    {
+      "order": 9,
+      "slot": -1,
+      "guest_pc": "0xcb0af2",
+      "world": "0x2c46e380",
+      "source": "0x2c77c4e0",
+      "neutral_count": 0
+    },
+    {
+      "order": 10,
+      "slot": -1,
+      "guest_pc": "0xcb0f20",
+      "world": "0x2c46e380",
+      "source": "0x2c77c4e0",
+      "neutral_count": 0
+    },
+    {
+      "order": 11,
+      "slot": -1,
+      "guest_pc": "0x0",
+      "world": "0x2c46e380",
+      "source": "0x2c77c4e0",
+      "neutral_count": 1
+    }
+  ],
+  "load_from_save_options": [
+    {
+      "snapshot": "url_option_0",
+      "address": "0x2f16f380",
+      "text": "Name=Player"
+    },
+    {
+      "snapshot": "url_option_1",
+      "address": "0x2db977f0",
+      "text": "team=255"
+    },
+    {
+      "snapshot": "url_option_2",
+      "address": "0x30768880",
+      "text": "Class=SFXGame.BioPlayerController"
+    },
+    {
+      "snapshot": "url_option_3",
+      "address": "0x15dd8cb0",
+      "text": "LoadFromSave"
+    },
+    {
+      "snapshot": "url_option_4",
+      "address": "0x15dd8cb0",
+      "text": "LoadFromSave"
+    },
+    {
+      "snapshot": "url_option_5",
+      "address": "0x2982",
+      "text": "\uc789\u8389\u07cc"
+    }
+  ],
+  "array_copy": {
+    "source": "0x2c77c4e0",
+    "r15": "0x2c77c4e0",
+    "destination": "0x29bb9a30",
+    "source_count": 243,
+    "before_count": 242,
+    "after_count": 243,
+    "before_capacity": 287,
+    "after_capacity": 243,
+    "source_data": "0x194ec390",
+    "destination_data": "0x303bcd60",
+    "payload_equal": null
+  },
+  "save_evidence": [
+    {
+      "kind": "manual",
+      "directory": "M1.John00@01",
+      "file_sha256": "76b321fd6b0f62715378041982ad5d2541505733a1721e94fb6faedc8d295e99",
+      "payload_sha256": "9094abbaf544e7d0d7c1310303fd82562f10fc4ee0da6e2de2c74be9bda6d155",
+      "expected_position_byte_offset": 2397,
+      "expected_rotation_byte_offset": 721,
+      "saved_map_strings": [
+        "MapNOR01",
+        "Level BIOA_NOR10_05_LAY.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_05_ART.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_05_DS1.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_05_SND.TheWorld:PersistentLevel",
+        "Level BIOA_GLO00_A_Opening_Flyby_CIN.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_13_LAY.TheWorld:PersistentLevel",
+        "Level BIOA_PRO00.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_01_LAY.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_01_ART.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_01_PLC.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_01_DS1.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_00_LAY.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_00_ART.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_00_PLC.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_00_DS1.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_00_SND.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_02_LAY.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_02_ART.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_02_DS1.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_02_SND.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_03_LAY.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_03_ART.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_03_DS1.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_03_SND.TheWorld:PersistentLevel"
+      ]
+    },
+    {
+      "kind": "autosave",
+      "directory": "M1.John00@AutoSave",
+      "file_sha256": "c99c2468c62a076152210fc7b5fbb77a34dbb32333c66e67438ad15a16f6cb81",
+      "payload_sha256": "19ad1be9f8fd626e745fb03871ad2df41480eaeee8965b782590ddb881eb0943",
+      "expected_position_byte_offset": 2393,
+      "expected_rotation_byte_offset": 721,
+      "saved_map_strings": [
+        "MapNOR01",
+        "Level BIOA_NOR10_05_LAY.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_05_ART.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_05_DS1.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_05_SND.TheWorld:PersistentLevel",
+        "Level BIOA_GLO00_A_Opening_Flyby_CIN.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_13_LAY.TheWorld:PersistentLevel",
+        "Level BIOA_PRO00.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_01_LAY.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_01_ART.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_01_PLC.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_01_DS1.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_00_LAY.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_00_ART.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_00_PLC.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_00_DS1.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_00_SND.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_02_LAY.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_02_ART.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_02_DS1.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_02_SND.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_03_LAY.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_03_ART.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_03_DS1.TheWorld:PersistentLevel",
+        "Level BIOA_NOR10_03_SND.TheWorld:PersistentLevel"
+      ]
+    }
+  ],
+  "source_save_binding": {
+    "status": "TEMPORAL_ONLY_NOT_DATAFLOW_PROVEN",
+    "observed_source": "0x2c77c4e0",
+    "latest_open_before_load": "John00_01.ps4sav",
+    "file_events_and_witness_order": [
+      {
+        "line": 158915,
+        "text": "T1943_FILE api=sceKernelOpen path=/savedata0/John00_01.ps4sav ret=0x145800"
+      },
+      {
+        "line": 159277,
+        "text": "T1943_FILE api=sceKernelOpen path=/savedata0/John00_AutoSave.ps4sav ret=0x145800"
+      },
+      {
+        "line": 159664,
+        "text": "T1943_FILE api=sceKernelOpen path=/savedata0/GamerProfile.ps4sav ret=0x145800"
+      },
+      {
+        "line": 173601,
+        "text": "T1953_EVENT order=1 slot=-1 guest_pc=0xcab1ce W=0x0 source=0x2c1405c0 neutral=0"
+      },
+      {
+        "line": 201239,
+        "text": "T1943_FILE api=sceKernelOpen path=/savedata0/TrilogyGamerProfile ret=0x145800"
+      },
+      {
+        "line": 234171,
+        "text": "T1953_EVENT order=2 slot=-1 guest_pc=0xcb0f20 W=0x2fdfd290 source=0x2c1405c0 neutral=0"
+      },
+      {
+        "line": 234172,
+        "text": "T1948_RETURN guest_pc=0xcb0f20 eax=1 W=0x2fdfd290 host_pc=0x4c5ba40"
+      },
+      {
+        "line": 234173,
+        "text": "T1948_IDENTITY valid=1 root=entrymenu match=0 error=ok script=continues await_neutral_pad=0"
+      },
+      {
+        "line": 1186627,
+        "text": "T1943_FILE api=sceKernelOpen path=/savedata0/GamerProfile.ps4sav ret=0x145800"
+      },
+      {
+        "line": 1430912,
+        "text": "T1943_FILE api=sceKernelOpen path=/savedata0/John00_01.ps4sav ret=0x145800"
+      },
+      {
+        "line": 1431295,
+        "text": "T1943_FILE api=sceKernelOpen path=/savedata0/John00_01.ps4sav ret=0x145800"
+      },
+      {
+        "line": 1431702,
+        "text": "T1953_EVENT order=3 slot=-1 guest_pc=0xcab1ce W=0x2fdfd290 source=0x2c77c4e0 neutral=0"
+      },
+      {
+        "line": 1447177,
+        "text": "T1953_EVENT order=4 slot=-1 guest_pc=0xcb0364 W=0x2c46e380 source=0x2c77c4e0 neutral=0"
+      },
+      {
+        "line": 1447181,
+        "text": "T1953_EVENT order=5 slot=-1 guest_pc=0xcb0384 W=0x2c46e380 source=0x2c77c4e0 neutral=0"
+      },
+      {
+        "line": 1447185,
+        "text": "T1953_EVENT order=6 slot=-1 guest_pc=0xcb0411 W=0x2c46e380 source=0x2c77c4e0 neutral=0"
+      },
+      {
+        "line": 1447188,
+        "text": "T1953_EVENT order=7 slot=-1 guest_pc=0xcb0428 W=0x2c46e380 source=0x2c77c4e0 neutral=0"
+      },
+      {
+        "line": 1447190,
+        "text": "T1953_EVENT order=8 slot=-1 guest_pc=0xcb0500 W=0x2c46e380 source=0x2c77c4e0 neutral=0"
+      },
+      {
+        "line": 1447192,
+        "text": "T1953_EVENT order=9 slot=-1 guest_pc=0xcb0af2 W=0x2c46e380 source=0x2c77c4e0 neutral=0"
+      },
+      {
+        "line": 1459079,
+        "text": "T1953_EVENT order=10 slot=-1 guest_pc=0xcb0f20 W=0x2c46e380 source=0x2c77c4e0 neutral=0"
+      },
+      {
+        "line": 1459080,
+        "text": "T1948_RETURN guest_pc=0xcb0f20 eax=1 W=0x2c46e380 host_pc=0x4c5ba40"
+      },
+      {
+        "line": 1459081,
+        "text": "T1948_IDENTITY valid=1 root=BIOA_PRO00 match=0 error=ok script=continues await_neutral_pad=0"
+      },
+      {
+        "line": 1459109,
+        "text": "T1953_EVENT order=11 slot=-1 guest_pc=0x0 W=0x2c46e380 source=0x2c77c4e0 neutral=1"
+      },
+      {
+        "line": 1459110,
+        "text": "T1948_RELEASE observed=0 script=disabled neutral_count=1"
+      }
+    ],
+    "limits": "Both save slots were opened during enumeration; no deserialization buffer-to-object hook; slot binding is not certified"
+  },
+  "transform": {
+    "expected_position": [
+      -5195,
+      10688.1045,
+      -36077.84375
+    ],
+    "expected_rotation": [
+      0,
+      16384,
+      0
+    ],
+    "source_window_bytes": 1280,
+    "position_offset_in_window": -1,
+    "rotation_offset_in_window": -1,
+    "applied_transform": null,
+    "status": "NOT_ACREDITED",
+    "reason": "0xcb0411-0xcb0488 copies array source+0x358 to destination+0x68; counts are not actor position or rotation. Payload memory and actual transform target were not read back."
+  },
+  "all_return_worlds": [
+    {
+      "eax": 1,
+      "guest_pc": "0xcb0f20",
+      "W": "0x2fdfd290",
+      "valid": true,
+      "root_matches_MapNOR01": false,
+      "error": "ok",
+      "nodes": [
+        {
+          "object": "0x2fdfd290",
+          "outer": "0x2c124090",
+          "id": 900614,
+          "number": 0,
+          "entry": "0x2586016",
+          "name": "TheWorld"
+        },
+        {
+          "object": "0x2c124090",
+          "outer": "0x0",
+          "id": 537781511,
+          "number": 0,
+          "entry": "0x100df567",
+          "name": "entrymenu"
+        }
+      ]
+    },
+    {
+      "eax": 1,
+      "guest_pc": "0xcb0f20",
+      "W": "0x2c46e380",
+      "valid": true,
+      "root_matches_MapNOR01": false,
+      "error": "ok",
+      "nodes": [
+        {
+          "object": "0x2c46e380",
+          "outer": "0x17b437b0",
+          "id": 900614,
+          "number": 0,
+          "entry": "0x2586016",
+          "name": "TheWorld"
+        },
+        {
+          "object": "0x17b437b0",
+          "outer": "0x0",
+          "id": 537295878,
+          "number": 0,
+          "entry": "0x10068c66",
+          "name": "BIOA_PRO00"
+        }
+      ]
+    }
+  ],
+  "neutral_release_observed": true,
+  "neutral_snapshots": [
+    {
+      "order": 11,
+      "world": "0x2c46e380",
+      "source": "0x2c77c4e0",
+      "count": 1
+    }
+  ],
+  "stable_after_release": false,
+  "stop": {
+    "returncode": "148",
+    "start_utc": "Wed Dec  2 10:16:28 UTC 2026",
+    "end_utc": "Wed Dec  2 10:17:40 UTC 2026",
+    "guard": "148 is t1948_trap rejecting unexpected PC or guest-base mismatch",
+    "pc": null,
+    "reason": "Legacy guard exits without logging unexpected context; exact PC not captured; no attribution to game failure or witness bug"
+  },
+  "fatal_lines": [],
+  "trace": {
+    "path": "device/startup.log.gz",
+    "sha256": "e8e05946cfbdd6c195e46309a5f4eb5837cc3659243abaee692a9461b93a918f",
+    "bytes": 11590951,
+    "remote_size_verified": 11590951
+  },
+  "originals_unchanged": true,
+  "save_files_unchanged": [
+    {
+      "path": "268435457/M1.GamerProfile/sce_sys/param.sfo",
+      "before_sha256": "63e72734a9abeb614eedb2f56d1b079cd57785f89f113f3440c483896c6e8162",
+      "after_sha256": "63e72734a9abeb614eedb2f56d1b079cd57785f89f113f3440c483896c6e8162"
+    },
+    {
+      "path": "268435457/M1.GamerProfile/sce_sys/icon0.png",
+      "before_sha256": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa",
+      "after_sha256": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa"
+    },
+    {
+      "path": "268435457/M1.GamerProfile/GamerProfile.ps4sav",
+      "before_sha256": "a41d0a512fcd33b9f5a80a3b7bdce3a203566047f61852ae3c9cf3df0f9d3a5e",
+      "after_sha256": "a41d0a512fcd33b9f5a80a3b7bdce3a203566047f61852ae3c9cf3df0f9d3a5e"
+    },
+    {
+      "path": "268435457/METR.TrilogyGamerProfile/sce_sys/param.sfo",
+      "before_sha256": "d220f5d3e51d840dc21e725a92493ae1cc640779cdeea464c36b8fc12afd91f6",
+      "after_sha256": "d220f5d3e51d840dc21e725a92493ae1cc640779cdeea464c36b8fc12afd91f6"
+    },
+    {
+      "path": "268435457/METR.TrilogyGamerProfile/sce_sys/icon0.png",
+      "before_sha256": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa",
+      "after_sha256": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa"
+    },
+    {
+      "path": "268435457/METR.TrilogyGamerProfile/TrilogyGamerProfile",
+      "before_sha256": "c4616b4b1c811cea473e68fb9dd29b4bdb020cf2f813df29aa509780538e1af6",
+      "after_sha256": "c4616b4b1c811cea473e68fb9dd29b4bdb020cf2f813df29aa509780538e1af6"
+    },
+    {
+      "path": "268435457/M1.John00@AutoSave/sce_sys/param.sfo",
+      "before_sha256": "1f5181e66d64e396b9dea32ecc7bb5f764e530d412ea5ed08fa869c4d5dbdff6",
+      "after_sha256": "1f5181e66d64e396b9dea32ecc7bb5f764e530d412ea5ed08fa869c4d5dbdff6"
+    },
+    {
+      "path": "268435457/M1.John00@AutoSave/sce_sys/icon0.png",
+      "before_sha256": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa",
+      "after_sha256": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa"
+    },
+    {
+      "path": "268435457/M1.John00@AutoSave/John00_AutoSave.ps4sav",
+      "before_sha256": "c99c2468c62a076152210fc7b5fbb77a34dbb32333c66e67438ad15a16f6cb81",
+      "after_sha256": "c99c2468c62a076152210fc7b5fbb77a34dbb32333c66e67438ad15a16f6cb81"
+    },
+    {
+      "path": "268435457/M1.Launcher@Profile/sce_sys/param.sfo",
+      "before_sha256": "3d6c372b68ca86c99c157410d33d13b76fa209a440847a1bac05e38889df8f7d",
+      "after_sha256": "3d6c372b68ca86c99c157410d33d13b76fa209a440847a1bac05e38889df8f7d"
+    },
+    {
+      "path": "268435457/M1.Launcher@Profile/sce_sys/icon0.png",
+      "before_sha256": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa",
+      "after_sha256": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa"
+    },
+    {
+      "path": "268435457/M1.Launcher@Profile/Launcher_Profile",
+      "before_sha256": "102f24ff08ebf0eb3c00d567a12bbfd12fcc3b262b1f32a2b71fdee6a696226b",
+      "after_sha256": "102f24ff08ebf0eb3c00d567a12bbfd12fcc3b262b1f32a2b71fdee6a696226b"
+    },
+    {
+      "path": "268435457/M1.John00@01/sce_sys/param.sfo",
+      "before_sha256": "83463e7aed39152b9fa67b34196897d7f3599c408346125281b2d09e06eba2fd",
+      "after_sha256": "83463e7aed39152b9fa67b34196897d7f3599c408346125281b2d09e06eba2fd"
+    },
+    {
+      "path": "268435457/M1.John00@01/sce_sys/icon0.png",
+      "before_sha256": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa",
+      "after_sha256": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa"
+    },
+    {
+      "path": "268435457/M1.John00@01/John00_01.ps4sav",
+      "before_sha256": "76b321fd6b0f62715378041982ad5d2541505733a1721e94fb6faedc8d295e99",
+      "after_sha256": "76b321fd6b0f62715378041982ad5d2541505733a1721e94fb6faedc8d295e99"
+    }
+  ],
+  "pad_masks": [
+    "0x0",
+    "0x4000"
+  ],
+  "claims": {
+    "Normandy": false,
+    "restored": false,
+    "stable": false,
+    "sampling": false,
+    "physical_Switch": false
+  },
+  "limits": [
+    "One Thor game attempt only; no rerun after guard exit",
+    "Legacy T1948_IDENTITY match/script fields still describe exact MapNOR01 predicate; BIOA candidate separately disables CROSS, evidenced by neutral read",
+    "Return frame locals and entry original_url are not valid URL evidence; URL options captured at 0xcb0428 are valid",
+    "No source object to selected save dataflow proof; no logical MapName readback; no actual transform application readback",
+    "No profile, renderer, NRO or Switch changes"
+  ]
+}

@@ -1,0 +1,2475 @@
+{
+  "task": "T1953",
+  "serial": "ff1a3e43",
+  "remote": "/data/local/tmp/me1-t1943-f84706cb009147aaa503db6175809e39",
+  "deadline_utc": "2026-12-02T11:10:00Z",
+  "watchdog_seconds": 600,
+  "source_manifest_sha256": "b725ab04b1ef4d2a8404de68a9bb463901e510556d42ed8246db0bd879181ea9",
+  "source_inventory_sha256": "c08535019b78af2f3d3bf660d485079dd6bbb98f8bbd16959439c39bf4f774f6",
+  "binary_sha256": "8e170be88b12de998c21c47f12c308d13527e6b70646fd45983b3948e5f79e85",
+  "environment": {
+    "ME1_ENTRY": "0x80",
+    "ME1_GUEST_IMAGE": "/data/local/tmp/me1-bank/guest_image.bin",
+    "ME1_NATIVE_THREADS": "1",
+    "ME1_YIELD_QUOTA": "4096",
+    "ME1_HLE_LIMIT": "0",
+    "ME1_STOP_AT_PLACEHOLDER": "1",
+    "ME1_HEAP_ALLOC": "1",
+    "ME1_RENDER_STATS": "0",
+    "ME1_PAD_SCRIPT": "3-3.3:0x4000+8-8.3:0x4000+13-13.3:0x4000+18-18.3:0x4000+23-23.3:0x4000+28-28.3:0x4000+33-33.3:0x4000+38-38.3:0x4000+43-43.3:0x4000+48-48.3:0x4000+53-53.3:0x4000+58-58.3:0x4000+63-63.3:0x4000+68-68.3:0x4000+73-73.3:0x4000+78-78.3:0x4000+83-83.3:0x4000+88-88.3:0x4000+93-93.3:0x4000+98-98.3:0x4000+103-103.3:0x4000+108-108.3:0x4000+113-113.3:0x4000+118-118.3:0x4000+123-123.3:0x4000+128-128.3:0x4000+133-133.3:0x4000+138-138.3:0x4000+143-143.3:0x4000+148-148.3:0x4000+153-153.3:0x4000+158-158.3:0x4000+163-163.3:0x4000+168-168.3:0x4000+173-173.3:0x4000+178-178.3:0x4000+183-183.3:0x4000+188-188.3:0x4000+193-193.3:0x4000+198-198.3:0x4000+203-203.3:0x4000+208-208.3:0x4000+213-213.3:0x4000+218-218.3:0x4000+223-223.3:0x4000+228-228.3:0x4000+233-233.3:0x4000+238-238.3:0x4000+243-243.3:0x4000+248-248.3:0x4000+253-253.3:0x4000+258-258.3:0x4000+263-263.3:0x4000+268-268.3:0x4000+273-273.3:0x4000+278-278.3:0x4000+283-283.3:0x4000+288-288.3:0x4000+293-293.3:0x4000+298-298.3:0x4000+303-303.3:0x4000+308-308.3:0x4000+313-313.3:0x4000+318-318.3:0x4000+323-323.3:0x4000+328-328.3:0x4000+333-333.3:0x4000+338-338.3:0x4000+343-343.3:0x4000+348-348.3:0x4000+353-353.3:0x4000+358-358.3:0x4000+363-363.3:0x4000+368-368.3:0x4000+373-373.3:0x4000+378-378.3:0x4000+383-383.3:0x4000+388-388.3:0x4000+393-393.3:0x4000+398-398.3:0x4000+403-403.3:0x4000+408-408.3:0x4000+413-413.3:0x4000+418-418.3:0x4000+423-423.3:0x4000+428-428.3:0x4000+433-433.3:0x4000+438-438.3:0x4000+443-443.3:0x4000+448-448.3:0x4000+453-453.3:0x4000+458-458.3:0x4000+463-463.3:0x4000+468-468.3:0x4000+473-473.3:0x4000+478-478.3:0x4000+483-483.3:0x4000+488-488.3:0x4000+493-493.3:0x4000+498-498.3:0x4000+503-503.3:0x4000+508-508.3:0x4000+513-513.3:0x4000+518-518.3:0x4000+523-523.3:0x4000+528-528.3:0x4000+533-533.3:0x4000+538-538.3:0x4000+543-543.3:0x4000+548-548.3:0x4000+553-553.3:0x4000+558-558.3:0x4000+563-563.3:0x4000+568-568.3:0x4000+573-573.3:0x4000+578-578.3:0x4000+583-583.3:0x4000+588-588.3:0x4000+593-593.3:0x4000+598-598.3:0x4000",
+    "ME1_T1943_RUN_ROOT": "/data/local/tmp/me1-t1943-f84706cb009147aaa503db6175809e39",
+    "ME1_T1948_RET_PC": "0x4c5ba40",
+    "ME1_T1953_SITES": "0x4c3b2cc:0xd2951010:0xcab1ce,0x4c57480:0xd28d3510:0xcb0364,0x4c57538:0xd2951010:0xcb0384,0x4c57850:0xaa1903f0:0xcb0411,0x4c578bc:0xaa0f03f0:0xcb0428,0x4c57edc:0xaa0f03f0:0xcb0500,0x4c5a3a8:0xd29bd210:0xcb0af2"
+  },
+  "returncode": "148",
+  "stop_reason": "exited",
+  "start_utc": "Wed Dec  2 10:16:28 UTC 2026",
+  "end_utc": "Wed Dec  2 10:17:40 UTC 2026",
+  "startup_log_gz_sha256": "e8e05946cfbdd6c195e46309a5f4eb5837cc3659243abaee692a9461b93a918f",
+  "remote_gzip_bytes": 11590951,
+  "fatal_lines": [],
+  "enum_lines": [
+    "T1943_ENUM_INIT handled=1 ret=0x0",
+    "T1943_ENUM_RESULT handled=1 ret=0x0 hits=2 count=2",
+    "T1943_SAVE_ENUM M1.John00@01",
+    "T1943_SAVE_ENUM M1.John00@AutoSave",
+    "T1943_ENUM_GATE manual=1 autosave=1 terminate_handled=1 terminate_ret=0x0 script=permitted"
+  ],
+  "savedata_lines": [
+    "T1943_HLE sceSaveDataInitialize3 site=0x1cf5340 ret=0x0 rsp=0x2faf198 a3=0x0 a4=0x1 a5=0x0",
+    "T1943_HLE sceSaveDataDirNameSearch site=0x1cf5e00 ret=0x0 rsp=0x68ff2f8 a3=0x8 a4=0x68ff920 a5=0x68ff960",
+    "T1943_HLE sceSaveDataMount2 site=0x1cf6030 ret=0x0 rsp=0x68ff4f8 a3=0xffffff6d a4=0x68ff760 a5=0x68ff7b8",
+    "T1943_HLE sceSaveDataUmount site=0x1cf5db0 ret=0x0 rsp=0x68ff558 a3=0x41e a4=0x298bb140 a5=0x68ff760",
+    "T1943_HLE sceSaveDataMount2 site=0x1cf6030 ret=0x0 rsp=0x68ff4f8 a3=0xffffff6d a4=0x68ff760 a5=0x68ff7b8",
+    "T1943_HLE sceSaveDataUmount site=0x1cf5db0 ret=0x0 rsp=0x68ff558 a3=0x41b a4=0x2c142580 a5=0x68ff760",
+    "T1943_HLE sceSaveDataMount2 site=0x1cf6030 ret=0x0 rsp=0x68ff4f8 a3=0xffffff6d a4=0x68ff760 a5=0x68ff7b8",
+    "T1943_HLE sceSaveDataUmount site=0x1cf5db0 ret=0x0 rsp=0x68ff558 a3=0xa45 a4=0x2c142580 a5=0x68ff760",
+    "T1943_HLE sceSaveDataMount2 site=0x1cf6030 ret=0x0 rsp=0x2f68878 a3=0xffffff70 a4=0x2f68ae0 a5=0x2f68b38",
+    "T1943_HLE sceSaveDataUmount site=0x1cf5db0 ret=0x0 rsp=0x2f688d8 a3=0x81 a4=0x2f141cc0 a5=0x2f68ae0",
+    "T1943_HLE sceSaveDataMount2 site=0x1cf6030 ret=0x0 rsp=0x68ff5f8 a3=0xffffff6d a4=0x68ff860 a5=0x68ff8b8",
+    "T1943_HLE sceSaveDataUmount site=0x1cf5db0 ret=0x0 rsp=0x68ff658 a3=0xa45 a4=0x174cb430 a5=0x68ff860",
+    "T1943_HLE sceSaveDataMount2 site=0x1cf6030 ret=0x0 rsp=0x68ff5f8 a3=0xffffff6d a4=0x68ff860 a5=0x68ff8b8",
+    "T1943_HLE sceSaveDataUmount site=0x1cf5db0 ret=0x0 rsp=0x68ff658 a3=0x41e a4=0x2d0a2bb0 a5=0x68ff860",
+    "T1943_HLE sceSaveDataMount2 site=0x1cf6030 ret=0x0 rsp=0x68ff5f8 a3=0xffffff6d a4=0x68ff860 a5=0x68ff8b8",
+    "T1943_HLE sceSaveDataUmount site=0x1cf5db0 ret=0x0 rsp=0x68ff658 a3=0x41e a4=0x2d0a2bb0 a5=0x68ff860"
+  ],
+  "file_lines": [
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BIOGame/OrbisTOC.bin ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BIOGame/CookedOrbis/Coalesced_INT.bin ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/CharTextures.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Textures3.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Lighting0_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/CharTextures2.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Textures5.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Lighting1_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Textures0.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/CharTextures0.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Textures5_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Textures4_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Textures.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/CharTextures1.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Lighting3_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Lighting2.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Lighting1.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Textures1_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/CharTextures2_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/CharTextures0_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Lighting2_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Lighting.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Textures2_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Textures7_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Textures2.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Lighting3.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Textures1.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/CharTextures3.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/CharTextures3_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Textures4.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/CharTextures1_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Textures3_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Textures6.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Lighting0.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Textures6_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Textures0_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Textures7.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/Content/Images/save_data.png ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BIOGame/CookedOrbis/GlobalShaderCache-Orbis.bin ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/Movies/GLO_Relay_LOAD.bik ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Core.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Engine.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/IpDrv.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/GFxUI.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/PlotManagerMap_LOC_INT.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/PlotManagerMap.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/SFXOnlineFoundation.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/SFXGame.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/SFXStrategicAI.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/SFXGameContent_Powers.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/PlotManager.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/PlotManagerDLC_UNC.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOC_Materials.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/SFXWorldResources.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/SFXVehicleResources.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Startup_INT.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/RefShaderCache-Orbis.xxx ret=0x0",
+    "T1943_FILE api=sceKernelOpen path=/savedata0/John00_01.ps4sav ret=0x145800",
+    "T1943_FILE api=sceKernelOpen path=/savedata0/John00_AutoSave.ps4sav ret=0x145800",
+    "T1943_FILE api=sceKernelOpen path=/savedata0/GamerProfile.ps4sav ret=0x145800",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/GuidCache.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/GUI_SF_LoadScreenToolTips.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/EntryMenu_LOC_INT.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/EntryMenu.xxx ret=0x0",
+    "T1943_FILE api=sceKernelOpen path=/savedata0/TrilogyGamerProfile ret=0x145800",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOG_UIWorld.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOG_Male_Player_C_LOC_INT.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOG_Male_Player_C.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/Content/Packages/ISACT/music_bunker.isb ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Textures6_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Textures3_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Textures0_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Textures1_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Textures4_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Textures5_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Textures7_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Textures2_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/CharTextures0_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/CharTextures3_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/CharTextures1_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/CharTextures2_Init.tfc ret=0x0",
+    "T1943_FILE api=sceKernelOpen path=/savedata0/GamerProfile.ps4sav ret=0x145800",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BIOGAME/COOKEDORBIS/AUTOLOAD.INI ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOG_2DA_UNC_GalaxyMap_X.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOG_2DA_UNC_AreaMap_X.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOG_2DA_UNC_Music_X.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOG_2DA_UNC_UI_X.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOG_2DA_UNC_GamerProfile_X.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOG_2DA_UNC_Talents_X.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOG_2DA_UNC_TreasureTables_X.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOG_2DA_UNC_Movement_X.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/PlotManagerAutoDLC_UNC.xxx ret=0x0",
+    "T1943_FILE api=sceKernelOpen path=/savedata0/John00_01.ps4sav ret=0x145800",
+    "T1943_FILE api=sceKernelOpen path=/savedata0/John00_01.ps4sav ret=0x145800",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/Movies/GLO_Relay_LOAD.bik ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_PRO00_LOC_INT.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_PRO00.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/PlotManagerAutoDLC_UNC.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOG_UIWorld.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOG_Male_Player_C_LOC_INT.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOG_Male_Player_C.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOG_HMM_ARM_CTH_R.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOG_HMM_ARM_MED_R.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOG_HMM_HGR_MED_R.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_01_LAY.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_01_ART.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_01_PLC.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_01_DS1_LOC_INT.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_01_DS1.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_01_SND.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_00_LAY.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_00_ART.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_00_PLC_LOC_INT.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_00_PLC.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_00_DS1.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_00_SND.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_02_LAY.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_02_ART.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_02_DS1.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_02_SND.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_03_LAY.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_03_ART.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_03_DS1_LOC_INT.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_03_DS1.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_03_SND.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_04_LAY.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_04_ART.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_04_DS1_LOC_INT.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_04_DS1.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_NOR10_04_SND.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_PRO10_00_LAY.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_PRO10_00_ART.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_PRO10_00_PLC.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_PRO10_00_DSG_LOC_INT.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_PRO10_00_DSG.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_PRO10_00_SND.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/BIOA_PRO10_13_LAY.xxx ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Textures5_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Textures0_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Textures1_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/CharTextures0_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/CharTextures1_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/CharTextures3_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Textures4_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Textures6_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Lighting2_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Textures7_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Lighting1_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Textures2_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Textures3_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Lighting0_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/Lighting3_Init.tfc ret=0x0",
+    "T1943_FILE api=sceFiosFHOpenSync path=/app0/BioGame/CookedOrbis/CharTextures2_Init.tfc ret=0x0"
+  ],
+  "pad_edges": [
+    "PAD_SCRIPT first_readT1943_HLE sceKernelGetProcessTimeCounter site=0x1cf4ce0 ret=0x4bb034ca15e rsp=0x6fffd40 a3=0x3e80 a4=0x129eb788 a5=0x129e7e00",
+    "PAD_SCRIPT t=3.00 mask=0x4000 reads=120",
+    "PAD_SCRIPT t=3.31 mask=0x0 reads=136",
+    "PAD_SCRIPT t=8.02 mask=0x4000 reads=402",
+    "PAD_SCRIPT t=8.32 mask=0x0 reads=420",
+    "PAD_SCRIPT t=13.01 mask=0x4000 reads=643"
+  ],
+  "pad_masks": [
+    "0x0",
+    "0x4000"
+  ],
+  "originals_unchanged": true,
+  "local_working_seed_unchanged": true,
+  "claims": {
+    "Normandy": false,
+    "restored": false,
+    "sampling": false
+  },
+  "scope": "Only console-save working copy and CROSS-only intervals; no alternate route, renderer or NRO",
+  "witness_lines": [
+    "T1953_ARMED guest_pc=0xcab1ce host_pc=0x4c3b2cc original=d2951010",
+    "T1953_ARMED guest_pc=0xcb0364 host_pc=0x4c57480 original=d28d3510",
+    "T1953_ARMED guest_pc=0xcb0384 host_pc=0x4c57538 original=d2951010",
+    "T1953_ARMED guest_pc=0xcb0411 host_pc=0x4c57850 original=aa1903f0",
+    "T1953_ARMED guest_pc=0xcb0428 host_pc=0x4c578bc original=aa0f03f0",
+    "T1953_ARMED guest_pc=0xcb0500 host_pc=0x4c57edc original=aa0f03f0",
+    "T1953_ARMED guest_pc=0xcb0af2 host_pc=0x4c5a3a8 original=d29bd210",
+    "T1948_ARMED guest_pc=0xcb0f20 host_pc=0x4c5ba40 original=f87a6b90 replacement=brk0 eax=x19",
+    "T1953_EVENT order=1 slot=-1 guest_pc=0xcab1ce W=0x0 source=0x2c1405c0 neutral=0",
+    "T1953_EVENT order=2 slot=-1 guest_pc=0xcb0f20 W=0x2fdfd290 source=0x2c1405c0 neutral=0",
+    "T1948_RETURN guest_pc=0xcb0f20 eax=1 W=0x2fdfd290 host_pc=0x4c5ba40",
+    "T1948_IDENTITY valid=1 root=entrymenu match=0 error=ok script=continues await_neutral_pad=0",
+    "T1953_EVENT order=3 slot=-1 guest_pc=0xcab1ce W=0x2fdfd290 source=0x2c77c4e0 neutral=0",
+    "T1953_EVENT order=4 slot=-1 guest_pc=0xcb0364 W=0x2c46e380 source=0x2c77c4e0 neutral=0",
+    "T1953_EVENT order=5 slot=-1 guest_pc=0xcb0384 W=0x2c46e380 source=0x2c77c4e0 neutral=0",
+    "T1953_EVENT order=6 slot=-1 guest_pc=0xcb0411 W=0x2c46e380 source=0x2c77c4e0 neutral=0",
+    "T1953_EVENT order=7 slot=-1 guest_pc=0xcb0428 W=0x2c46e380 source=0x2c77c4e0 neutral=0",
+    "T1953_EVENT order=8 slot=-1 guest_pc=0xcb0500 W=0x2c46e380 source=0x2c77c4e0 neutral=0",
+    "T1953_EVENT order=9 slot=-1 guest_pc=0xcb0af2 W=0x2c46e380 source=0x2c77c4e0 neutral=0",
+    "T1953_EVENT order=10 slot=-1 guest_pc=0xcb0f20 W=0x2c46e380 source=0x2c77c4e0 neutral=0",
+    "T1948_RETURN guest_pc=0xcb0f20 eax=1 W=0x2c46e380 host_pc=0x4c5ba40",
+    "T1948_IDENTITY valid=1 root=BIOA_PRO00 match=0 error=ok script=continues await_neutral_pad=0",
+    "T1953_EVENT order=11 slot=-1 guest_pc=0x0 W=0x2c46e380 source=0x2c77c4e0 neutral=1",
+    "T1948_RELEASE observed=0 script=disabled neutral_count=1"
+  ],
+  "world_witnesses": [
+    {
+      "eax": 1,
+      "guest_pc": "0xcb0f20",
+      "W": "0x2fdfd290",
+      "valid": true,
+      "root_matches_MapNOR01": false,
+      "error": "ok",
+      "nodes": [
+        {
+          "object": "0x2fdfd290",
+          "outer": "0x2c124090",
+          "id": 900614,
+          "number": 0,
+          "entry": "0x2586016",
+          "name": "TheWorld"
+        },
+        {
+          "object": "0x2c124090",
+          "outer": "0x0",
+          "id": 537781511,
+          "number": 0,
+          "entry": "0x100df567",
+          "name": "entrymenu"
+        }
+      ]
+    },
+    {
+      "eax": 1,
+      "guest_pc": "0xcb0f20",
+      "W": "0x2c46e380",
+      "valid": true,
+      "root_matches_MapNOR01": false,
+      "error": "ok",
+      "nodes": [
+        {
+          "object": "0x2c46e380",
+          "outer": "0x17b437b0",
+          "id": 900614,
+          "number": 0,
+          "entry": "0x2586016",
+          "name": "TheWorld"
+        },
+        {
+          "object": "0x17b437b0",
+          "outer": "0x0",
+          "id": 537295878,
+          "number": 0,
+          "entry": "0x10068c66",
+          "name": "BIOA_PRO00"
+        }
+      ]
+    }
+  ],
+  "world_witness": {
+    "eax": 1,
+    "guest_pc": "0xcb0f20",
+    "W": "0x2c46e380",
+    "valid": true,
+    "root_matches_MapNOR01": false,
+    "error": "ok",
+    "nodes": [
+      {
+        "object": "0x2c46e380",
+        "outer": "0x17b437b0",
+        "id": 900614,
+        "number": 0,
+        "entry": "0x2586016",
+        "name": "TheWorld"
+      },
+      {
+        "object": "0x17b437b0",
+        "outer": "0x0",
+        "id": 537295878,
+        "number": 0,
+        "entry": "0x10068c66",
+        "name": "BIOA_PRO00"
+      }
+    ]
+  },
+  "neutral_release_observed": true,
+  "application_witnesses": [
+    {
+      "order": 1,
+      "slot": -1,
+      "guest_pc": "0xcab1ce",
+      "world": "0x0",
+      "manager": "0x155531e0",
+      "source": "0x2c1405c0",
+      "neutral_count": 0,
+      "registers": [
+        "0x4498e0",
+        "0x1cf4bb0",
+        "0x0",
+        "0x164a2e0",
+        "0xaacb350",
+        "0xaacb360",
+        "0xc69ee",
+        "0xc69ed",
+        "0x0",
+        "0x2c00000800002400",
+        "0x7",
+        "0x1e3d9c0",
+        "0x2fabba0",
+        "0x2c13de00",
+        "0x2c141190",
+        "0x33c861b0",
+        "0x2fab880",
+        "0x0",
+        "0xaac1cd0",
+        "0x0",
+        "0x33c87030",
+        "0x42",
+        "0x0",
+        "0x33c87030",
+        "0x33c87030",
+        "0x2fab8f0",
+        "0x2fab750",
+        "0x2fef000",
+        "0x777ff3a000",
+        "0x0",
+        "0x4c3b2b8"
+      ],
+      "source_bytes": {
+        "address": "0x2c1405c0",
+        "readable": true,
+        "hex": "e86a590200000000e7dd010000000000080010000000000090907a180000000030af2c150000000000000000000000000000000000000000ffffffffffffffffffffffff00000000f0fd951200000000b5f60c0001000000f0fd9512000000006000961200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "source_indirect_300": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_310": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_320": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_330": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_340": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_350": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_360": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_370": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_380": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_390": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_3a0": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_3b0": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_3c0": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_3d0": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_3e0": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_3f0": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "frame": {
+        "address": "0x2fab780",
+        "readable": true,
+        "hex": "5a5a5a5a00000000c0b7fa020000000000586f34000000008000000300000000d0b8fa0200000000000400000000000000b8fa02000000007048620100000000000000000000000000000000000000005a5a5a5a000000002be8620000000000000000000000000088bafa0200000000000400000000000064c5d6010000000020b9fa020000000023f674000000000080b8fa02000000009082221200000000607c391200000000807c3912000000000000000000000000704b39120000000020b9fa0200000000f9b56b000000000000000000000000000000000000000000398ee3bf00000000000000000000000000000000000000002be86200000000000000000000000000000000000000000000bbfa0200000000b0b8fa0200000000f0b9fa02000000005de500010000000045006e007400720079004d0065006e005a5a5a5a000000000c00000000000000000000000000000080000003000000009011142c00000000b061c83300000000"
+      },
+      "url_argument": {
+        "address": "0x2faba88",
+        "readable": true,
+        "hex": "b061c83300000000070000000700000000000000000000000000000000000000d061c833000000000a0000000a0000000062c83300000000030000000300000000000000000000000000000000000000611e00000100000020bbfa0200000000a2446e0000000000d05ec83300000000070000000700000000000000000000000000000000000000f05ec833000000000a0000000a000000205fc83300000000030000000400000000000000000000000000000000000000611e00000100000070bd481200000000070000000700000000000000000000000000000000000000f060c833000000000a0000000a000000c05dc833000000000300000004000000"
+      },
+      "url_argument_text": {
+        "address": "0x33c861b0",
+        "readable": true,
+        "hex": "75006e007200650061006c00000000003300000000000000600000000000000045006e007400720079004d0065006e007500000061006d0065002e004200690043000000000000007900650072004300106fc833000000000c0000000c000000406fc833000000000900000009000000706fc833000000002200000022000000830000000000000040000000000000002e002e005c00420069006f00470061006d0065005c0043006f006f006b00650064004f0072006200690073005c004700550049005f00530046005f004c006f0061006400530063007200650065006e0054006f006f006c0054006900700073002e007800780078000000720065006500"
+      },
+      "original_url": {
+        "address": "0xc80",
+        "readable": true,
+        "hex": "e9ac0100004183bf8006000002757a418b87840600003d6c6e6f2b75334c89ffe87b2700004c89ff31f6e8312200004c89ffbe01000000e8242200004c89ffbe02000000e817220000418b878406000025000000ff3d0000002d7423be6e6e6f6331ff31d231c94531c0e8314a0000413987840600007407418987840600004183bf8006000002741d410fb68787060000c1e0183d0000002d750b41c78780060000020000004180bff907000000740a4180bff807000000744a488b053f4864"
+      },
+      "url_options": {
+        "address": "0x68087c7410b752d",
+        "readable": false,
+        "hex": ""
+      },
+      "url_option_0": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "url_option_1": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "url_option_2": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "url_option_3": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "url_option_4": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "url_option_5": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "url_option_6": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "url_option_7": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "r15_source": {
+        "address": "0x33c861b0",
+        "readable": true,
+        "hex": "75006e007200650061006c00000000003300000000000000600000000000000045006e007400720079004d0065006e007500000061006d0065002e004200690043000000000000007900650072004300106fc833000000000c0000000c000000406fc833000000000900000009000000706fc833000000002200000022000000830000000000000040000000000000002e002e005c00420069006f00470061006d0065005c0043006f006f006b00650064004f0072006200690073005c004700550049005f00530046005f004c006f0061006400530063007200650065006e0054006f006f006c0054006900700073002e00780078007800000072006500650003010000000000006c00540069007000307c230200000000ac020000050c0000ab00000001000000000000000000000000000000000000000100000001000000010000000100000000000000000000000100000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000065006500c063c833000000003500000035000000b80300002b070000f702000085000000000000002b0700000000000000000000704d6f3400000000000000000000000000000000000000001066c8330000000000000000000400006c0054006900700093000000000000005400000049004e002e002e005c00420069006f00470061006d0065005c0043006f006f006b00650064004f0072006200690073005c004700550049005f00530046005f004c006f0061006400530063007200650065006e0054006f006f006c0054006900700073002e0078007800780000002e00780078007800000000000000b001000000000000d3000000000000009000000000000000f0973c020000000011de0100000000001800100004000f00d0fb20140000000050f8132a0000000000000000000000002065c8330000000000000000000000000000000000000000b05fc833000000003c940e2000000000901a8d1200000000001d8d120000000030546f3400000000b7030000b7030000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000800000008000000080f307000000000000d00000000000000050ce23020000000010de0100000000000000100004400000402a6c18000000002038f9140000000000000000000000000000000000000000ffffffffffffffffffffffff0000000090952c1200000000dbf3070013000000a07f2c120000000030c72c1200000000b05fc83300000000c1832a9eac02ab00f7020000090088a250de6e340000000005000000050000000f00000085000000030000001b0200000600000073010000eb020000f7020000000000000000000000000000857196ac26c2d04e867910661127057a00000000e03f2a19000000000100000001000000ef1800006b000100000400002a872cbae0d56e34000000000100000001000000000015000000150000000000000000000000000000000000606ec833000000000f0000000f000000f072c833000000000600000006000000106dc833000000000300000003000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "rbx_destination": {
+        "address": "0x33c87030",
+        "readable": true,
+        "hex": "000000000000000079004d0065006e0075003f004e0061006d0065003d0050006c0061007900650072003f007400650061006d003d003200350035003f0043006c006100730073003d00530046005800470061006d0065002e00420069006f0050006c00610079006500720043006f006e00740072006f006c006c00650072000000edc4629785d2d0c6c480521fcd659050ba04b28c2cb90909090a0a0705079201000000000000090a0a0c0c0b0a092f863c02000000000100000000000000"
+      }
+    },
+    {
+      "order": 2,
+      "slot": -1,
+      "guest_pc": "0xcb0f20",
+      "world": "0x2fdfd290",
+      "manager": "0x155531e0",
+      "source": "0x2c1405c0",
+      "neutral_count": 0,
+      "registers": [
+        "0x4498e0",
+        "0x1cf4bb0",
+        "0x1",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0xaaf99f0",
+        "0x7782f3a080",
+        "0x0",
+        "0x63cfb0",
+        "0x0",
+        "0x2c644460",
+        "0x0",
+        "0x3000080",
+        "0x2c141190",
+        "0x33c861b0",
+        "0xcaa93d",
+        "0x41",
+        "0xaac1cd0",
+        "0x1",
+        "0xc",
+        "0x5a5a5a5a",
+        "0x0",
+        "0x2c4e7f50",
+        "0x2c4e7f50",
+        "0x2fab9f0",
+        "0x2fab8f8",
+        "0x2fef000",
+        "0x777ff3a000",
+        "0x0",
+        "0x4c5bca4"
+      ],
+      "source_bytes": {
+        "address": "0x2c1405c0",
+        "readable": true,
+        "hex": "e86a590200000000e7dd010000000000080010000000000090907a180000000030af2c150000000000000000000000000000000000000000ffffffffffffffffffffffff00000000f0fd951200000000b5f60c0001000000f0fd9512000000006000961200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "source_indirect_300": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_310": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_320": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_330": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_340": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_350": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_360": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_370": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_380": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_390": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_3a0": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_3b0": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_3c0": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_3d0": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_3e0": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_3f0": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "frame": {
+        "address": "0x2fab880",
+        "readable": true,
+        "hex": "010000000000000000000000000000000002000002040000b0b8fa0200000000f0b9fa02000000005de5000100000000000000000000000000000000000000005a5a5a5a000000000c00000000000000000000000000000080000003000000009011142c00000000b061c83300000000f0b9fa02000000003da9ca000000000010bbfa0200000000200000000000000030bbfa02000000002000000000000000a0bbfa020000000000de132c0000000088bafa0200000000010000000000000000000000010000002be862000000000003000000000000002000000000000000205fc833000000000200000000000000c0b9fa0200000000f2186c00000000000100000000000000030000000300000020bbfa020000000088bafa0200000000030000000000000088bafa0200000000f0bafa0200000000c8bafa02000000005a5a5a5a0000000000de132c000000000100000000000000b0442d120000000088bafa02000000000000000000000000"
+      },
+      "url_argument": {
+        "address": "0x33c861b0",
+        "readable": true,
+        "hex": "75006e007200650061006c00000000003300000000000000600000000000000045006e007400720079004d0065006e007500000061006d0065002e004200690043000000000000007900650072004300106fc833000000000c0000000c000000406fc833000000000900000009000000706fc8330000000022000000220000002300000000000000400000000000000030435b190000000000000000000000002300000000000000000000000000000080455b1900000000000000000000000033000000000000000000000000000000d0475b190000000000000000000000000000000000000000000000000000000023000000000000003000000000000000"
+      },
+      "url_argument_text": {
+        "address": "0x650072006e0075",
+        "readable": false,
+        "hex": ""
+      },
+      "original_url": {
+        "address": "0x2fac270",
+        "readable": true,
+        "hex": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "url_options": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "url_option_0": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "url_option_1": {
+        "address": "0x1583fa30",
+        "readable": true,
+        "hex": "205123020000000001ffdff728080e22a0a26a340000000040653b3000000000caffdff72a0888a8000000000000000000000000028a8aa800000000000000000000000000800a82010000000800028800ffdff70228220affffdff7000000802300000000000000ffffdff78282aa02303823020000000000ffdff782a222aa"
+      },
+      "url_option_2": {
+        "address": "0x48535641e5894856",
+        "readable": false,
+        "hex": ""
+      },
+      "url_option_3": {
+        "address": "0x4c1e730259aabb1d",
+        "readable": false,
+        "hex": ""
+      },
+      "url_option_4": {
+        "address": "0x73f3394c08c38348",
+        "readable": false,
+        "hex": ""
+      },
+      "url_option_5": {
+        "address": "0x1d8d48ebebd0ffef",
+        "readable": false,
+        "hex": ""
+      },
+      "url_option_6": {
+        "address": "0x48038b48f8c38348",
+        "readable": false,
+        "hex": ""
+      },
+      "url_option_7": {
+        "address": "0x415beaebd0ff0474",
+        "readable": false,
+        "hex": ""
+      },
+      "r15_source": {
+        "address": "0x33c861b0",
+        "readable": true,
+        "hex": "75006e007200650061006c00000000003300000000000000600000000000000045006e007400720079004d0065006e007500000061006d0065002e004200690043000000000000007900650072004300106fc833000000000c0000000c000000406fc833000000000900000009000000706fc8330000000022000000220000002300000000000000400000000000000030435b190000000000000000000000002300000000000000000000000000000080455b1900000000000000000000000033000000000000000000000000000000d0475b1900000000000000000000000000000000000000000000000000000000230000000000000030000000000000000050c3460050c3460050c3460050c34633010000000000002000000000000000cda1853e00000000000000000000000000000000000000007a4cb03e8bb0a03c00000000000000000000000000000000b07fe33e000000000000000000000000000000000000000071590b3f0000000000000000000000000000000000000000c5ae203f3b765c3d000000000000000000000000000000006d594b3f00000000000000000000000000000000000000004937693f00000000000000000000000000000000000000007168813feb5a233d000000000000000000000000000000002b249d3f0000000000000000000000000000000000000000d3cec73f0000000000000000000000000000000000000000c1bdd63f7aafa33c0000000000000000000000000000000045c50140000000000000000000000000000000000000000063010000000000000b0000000000000056809cbe3322992700000000000000000000000000000000ae0264bd9b2dcc3d000000000000000000000000000000008f39343c0000000000000000000000000000000000000000cda1853e00000000000000000000000000000000000000007a4cb03e8bb0a03d00000000000000000000000000000000b07fe33ebfb08d3a000000000000000000000000000000003d26183fd31c273e000000000000000000000000000000006d594b3f00000000000000000000000000000000000000004937693f000000000000000000000000000000000000000009029b3fc243e13d00000000000000000000000000000000f7f0a93f0000000000000000000000000000000000000000d3cec73f0000000000000000000000000000000000000000c1bdd63f7aafa33d0000000000000000000000000000000045c50140000000000000000000000000000000000000000063010000000000000b0000000000000056809cbe5d368b2700000000000000000000000000000000ae0264bdd39db93d000000000000000000000000000000008f39343c0000000000000000000000000000000000000000cda1853e00000000000000000000000000000000000000007a4cb03e9dc6b43d00000000000000000000000000000000b07fe33e3afc593a000000000000000000000000000000003d26183faa7f0a3e000000000000000000000000000000006d594b3f00000000000000000000000000000000000000004937693f00000000000000000000000000000000000000007168813f87a3f53d00000000000000000000000000000000f7f0a93f0000000000000000000000000000000000000000d3cec73f0000000000000000000000000000000000000000c1bdd63f6a25b83d0000000000000000000000000000000045c501400000000000000000000000000000000000000000"
+      },
+      "rbx_destination": {
+        "address": "0xc",
+        "readable": true,
+        "hex": "656c662e30fa83150000000030fa831500000000564889e5415653488d1d2a556402483b1dbbaa5902731e4c8d351a556402eb094883c3084c39f3730c488b034885c074efffd0ebeb488d1ddc546402eb0666904883c3f8488b034885c074f44883f8ff7404ffd0ebea5b415e5dc30000000000554889e5415741565350448b374889f34c8d7f08e8e762cf014889dfe8ef62cf01488d3db847cf01e8e362cf01e86effffff4489f74c89fe31d2e8e1e1620189c789c3e8d862cf0189dfe8e1"
+      }
+    },
+    {
+      "order": 3,
+      "slot": -1,
+      "guest_pc": "0xcab1ce",
+      "world": "0x2fdfd290",
+      "manager": "0x155531e0",
+      "source": "0x2c77c4e0",
+      "neutral_count": 0,
+      "registers": [
+        "0x4498e0",
+        "0x1cf4bb0",
+        "0x0",
+        "0x164a2e0",
+        "0xaacb350",
+        "0xaacb360",
+        "0x1394f0",
+        "0x1394ef",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x20",
+        "0x2fafcf0",
+        "0x2c13de00",
+        "0x2c141190",
+        "0x2b33faa0",
+        "0x2fafa00",
+        "0x0",
+        "0xaac1cd0",
+        "0x0",
+        "0x1cf6ca10",
+        "0x5e",
+        "0x0",
+        "0x1cf6ca10",
+        "0x1cf6ca10",
+        "0x2fafa70",
+        "0x2faf8d0",
+        "0x2fef000",
+        "0x777ff3a000",
+        "0x0",
+        "0x4c3b2b8"
+      ],
+      "source_bytes": {
+        "address": "0x2c77c4e0",
+        "readable": true,
+        "hex": "e86a590200000000bf22020000000000000010000000000000f0f41800000000902eb4140000000000000000000000000000000000000000ffffffffffffffffffffffff0000000000de132c00000000b5f60c0005000000f0fd951200000000600096120000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006081c4170000000005000000050000000000000000000000000000000000000000000000000000000000000000000000d0b49e1200000000050000000500000090e6f317000000000b0000000b000000a098c617000000000500000005000000d03c0518000000000400000004000000000000000000000000000000000000003015af15000000002a0000002a000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006f010001000000000010420100000077e90100030000000000000032000000050000000000a04000007041ffffffff0a0000000000a040cdcc8c3f00000000320000003200000032000000320000000000000000000000000000000000d24200000000000000000000000000000000000301000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000090c34e1900000000f3000000f300000000a0b72d0000000030000000300000000000000000000000000000000000000070c74e19000000000100000001000000d0e2442f000000000100000001000000d0254e2c000000000400000004000000e0dd292a00000000040000000400000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008099c6170000000011000000110000000000000000000000000000000000000000d6dd2900000000800000008000000040403a30000000000700000007000000c08e20170000000009000000090000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006d0200000100000001000000ea0700002e0100000100000001000000ea070000"
+      },
+      "source_indirect_300": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_310": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_320": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_330": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_340": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_350": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_360": {
+        "address": "0xf3000000f3",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_370": {
+        "address": "0x3000000030",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_380": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_390": {
+        "address": "0x100000001",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_3a0": {
+        "address": "0x100000001",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_3b0": {
+        "address": "0x400000004",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_3c0": {
+        "address": "0x400000004",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_3d0": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_3e0": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_3f0": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "frame": {
+        "address": "0x2faf900",
+        "readable": true,
+        "hex": "0000000000000000ffffffffffffffff000000000000000000000000000000007f169ac5d9704e46f91c1cc7d8210000feffffff000000009011f515000000008cf9fa02000000000010f5150000000090f9fa020000000098b7f61500000000000000000000000040fcfa02000000000c000000000000004000000000000000501f7e2b00000000101f7e2b00000000f0f9fa0200000000bde7000100000000000000000c000000030000000000000040fcfa020000000070fcfa020000000032fafa02000000002be86200000000000a0000000000000060fcfa020000000050fcfa020000000000fafa020000000070fbfa02000000005de500010000000000000000000000000000000000000000300030000000420069006f005400720061006e0073006900740069006f006e0000004c006f006100c7a26401000000005a5a5a5a000000000c00000000000000000000000000000080000003000000009011142c00000000a0fa332b00000000"
+      },
+      "url_argument": {
+        "address": "0x2fafc40",
+        "readable": true,
+        "hex": "a0fa332b00000000070000000700000000000000000000000000000000000000e086cb34000000000b0000000b000000101f7e2b00000000050000000c00000000000000000000000000000000000000611e000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000c7a264010000000000fdfa02000000002be8620000000000010000000000000001000000000000000000000000000000000000000000000050fdfa0200000000dc17f90000000000e0d34e2c000000000200000000000000c0e4670200000000a8e46702000000000048642c000000002600000026000000"
+      },
+      "url_argument_text": {
+        "address": "0x2b33faa0",
+        "readable": true,
+        "hex": "75006e007200650061006c000000000043000000000000002000000000000000010000000024000000b0075c00000000f09d332b00000000f080d02a00000000b0b9cf2a00000000c076d02a00000000c300000000000000400000000000000018a93d020000000000d04555000000009010771200000000bc040000bc04000000040000f87f0020000000000200000000000000000000000000000000000000000000000000000000000000000000000000000003000000010000000000000001000000bc04000040a93d0200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003000000"
+      },
+      "original_url": {
+        "address": "0x88c",
+        "readable": true,
+        "hex": "f90700000041c78780060000000000004180bffb070000000f845f0400004c89ff41c687fb07000000e8b61e0000418b8f8006000083f9010f85bb030000be6e6e6f6331ff31d231c94531c0e8434e00003d6c6e6f2b754f418b87840600003d726e657e7e613d736e657e0f84d50000003d776e657e0f844b0100003d6573707e0f85270300004c89ffe8752e000085c00f841003000041c787840600006c6e6f2be90003000089c181e1000000ff81f90000002d0f853e0300004189878406"
+      },
+      "url_options": {
+        "address": "0x6e6c0000068487c7",
+        "readable": false,
+        "hex": ""
+      },
+      "url_option_0": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "url_option_1": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "url_option_2": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "url_option_3": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "url_option_4": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "url_option_5": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "url_option_6": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "url_option_7": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "r15_source": {
+        "address": "0x2b33faa0",
+        "readable": true,
+        "hex": "75006e007200650061006c000000000043000000000000002000000000000000010000000024000000b0075c00000000f09d332b00000000f080d02a00000000b0b9cf2a00000000c076d02a00000000c300000000000000400000000000000018a93d020000000000d04555000000009010771200000000bc040000bc04000000040000f87f0020000000000200000000000000000000000000000000000000000000000000000000000000000000000000000003000000010000000000000001000000bc04000040a93d020000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000300000070a93d0200000000010000008cdcaf26730000000000000078e5fe549ee874b84083472b000000008084472b000000005085472b000000007086472b000000005087472b000000008088472b00000000508a472b00000000208b472b00000000f08b472b00000000c08c472b000000000000000000000000ffffffff020000003300000000000000ffffffffffffffff5087472b00000000208b472b00000000f08b472b00000000c08c472b0000000073000000000000003000000000000000407ec52a00000000807fc52a000000006080c52a000000003081c52a000000005082c52a000000003083c52a000000000084c52a000000003085c52a00000000a0df552b000000001086c52a00000000bd363365f614331506560881060ba44c230000000000000070000000000000000000e0400000e0400000e0400000e0402300000000000000376c378c0362a2020000803f0000803f0000803f0000803f23010000000000002a893256c49465d3e00f2e0200000000d2bc0100000000001840100000000700a0162114000000005076dd140000000000000000000000000000000000000000ffffffffffffffff3304000000000000607cc52a000000001e1d0b00c602000020cc82120000000090ce8212000000000000000000000000000000000000000010d3332b000000000a0000000c00000080d3332b00000000030000000400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000060fc332b000000000a0000000a000000000000000000000030fe332b0000000000000000000000002088c52a0000000002000000030000000300000094e9f73e9f4d29b365fffff5f300000000000000060cfdd1007076f6b0093a0200000000d3bc0100000000001840100001000700e022061500000000b01ac52a0000000000000000000000000000000000000000ffffffffffffffffd30500000000000030de552b00000000d2280b0029010000e09e83120000000050a1831200000000c0000000040000000300000000000000000101010000000090ff332b000000000400000004000000000000000000000000000000000000000001010100000000b0ff332b00000000040000000400000000000000000000000000000000000000000000000000000000000000000000000045eeba5217878e730000000000000012a8a84b89b83c2bb001342b00000000f002342b00000000d003342b00000000a004342b00000000c005342b00000000a006342b000000007007342b000000005008342b00000000a0df552b000000001086c52a000000006197fec7280a68b257481b95bf3b1b4d2300000000000000700000000000000000004040000040400000404000004040"
+      },
+      "rbx_destination": {
+        "address": "0x1cf6ca10",
+        "readable": true,
+        "hex": "00000000000000005f00500052004f00300030003f004e0061006d0065003d0050006c0061007900650072003f007400650061006d003d003200350035003f0043006c006100730073003d00530046005800470061006d0065002e00420069006f0050006c00610079006500720043006f006e00740072006f006c006c00650072003f00420069006f005400720061006e0073006900740069006f006e003f004c006f0061006400460072006f006d005300610076006500000000000c000000"
+      }
+    },
+    {
+      "order": 4,
+      "slot": -1,
+      "guest_pc": "0xcb0364",
+      "world": "0x2c46e380",
+      "manager": "0x155531e0",
+      "source": "0x2c77c4e0",
+      "neutral_count": 0,
+      "registers": [
+        "0x3d",
+        "0x1cf54a0",
+        "0x0",
+        "0x0",
+        "0x1",
+        "0x1",
+        "0xaaf99f0",
+        "0x7795d12cc8",
+        "0x1d12800",
+        "0x30",
+        "0x7b90000",
+        "0x50",
+        "0x1db43fc",
+        "0x15dd8cb0",
+        "0x3",
+        "0x18",
+        "0x0",
+        "0x0",
+        "0xaac1cd0",
+        "0x0",
+        "0x65",
+        "0x30",
+        "0x0",
+        "0x1",
+        "0x65",
+        "0x2fafa70",
+        "0x2faf8d0",
+        "0x2fef000",
+        "0x777ff3a000",
+        "0x0",
+        "0x4c57248"
+      ],
+      "source_bytes": {
+        "address": "0x2c77c4e0",
+        "readable": true,
+        "hex": "e86a590200000000bf22020000000000000010000000000000f0f41800000000902eb4140000000000000000000000000000000000000000ffffffffffffffffffffffff0000000000de132c00000000b5f60c0005000000f0fd951200000000600096120000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006081c4170000000005000000050000000000000000000000000000000000000000000000000000000000000000000000d0b49e1200000000050000000500000090e6f317000000000b0000000b000000a098c617000000000500000005000000d03c0518000000000400000004000000000000000000000000000000000000003015af15000000002a0000002a000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006f010001000000000010420100000077e90100030000000000000032000000050000000000a04000007041ffffffff0a0000000000a040cdcc8c3f00000000320000003200000032000000320000000000000000000000000000000000d24200000000000000000000000000000000000301000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000090c34e1900000000f3000000f300000000a0b72d0000000030000000300000000000000000000000000000000000000070c74e19000000000100000001000000d0e2442f000000000100000001000000d0254e2c000000000400000004000000e0dd292a00000000040000000400000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008099c6170000000011000000110000000000000000000000000000000000000000d6dd2900000000800000008000000040403a30000000000700000007000000c08e20170000000009000000090000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006d0200000100000001000000ea0700002e0100000100000001000000ea070000"
+      },
+      "source_indirect_300": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_310": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_320": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_330": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_340": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_350": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_360": {
+        "address": "0xf3000000f3",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_370": {
+        "address": "0x3000000030",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_380": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_390": {
+        "address": "0x100000001",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_3a0": {
+        "address": "0x100000001",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_3b0": {
+        "address": "0x400000004",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_3c0": {
+        "address": "0x400000004",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_3d0": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_3e0": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_3f0": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "frame": {
+        "address": "0x2faf900",
+        "readable": true,
+        "hex": "0000000000000000ffffffffffffffff00000000000000000000000000000000e8e6132c00000000f91c1cc7d821000000000000000000009011f515000000008cf9fa02000000000010f51500000000f0fcfa020000000098b7f61500000000000000000000000040fcfa020000000000de132c000000004000000000000000501f7e2b00000000101f7e2b00000000f0f9fa0200000000bde7000100000000000000000c000000030000000000000040fcfa020000000070fcfa020000000032fafa02000000002be86200000000000a0000000000000060fcfa020000000050fcfa020000000000fafa020000000070fbfa02000000005de500010000000000000000000000000000000000000000000200000204000069006f005400720061006e0073006900740069006f006e00000000000000000000000000000000005a5a5a5a000000000c00000000000000000000000000000080000003000000009011142c00000000a0fa332b00000000"
+      },
+      "url_argument": {
+        "address": "0x2fafc40",
+        "readable": true,
+        "hex": "a0fa332b00000000070000000700000000000000000000000000000000000000e086cb34000000000b0000000b000000101f7e2b00000000050000000c00000000000000000000000000000000000000611e000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000c7a264010000000000fdfa02000000002be8620000000000010000000000000001000000000000000000000000000000000000000000000050fdfa0200000000dc17f90000000000e0d34e2c000000000200000000000000c0e4670200000000a8e46702000000000048642c000000002600000026000000"
+      },
+      "url_argument_text": {
+        "address": "0x2b33faa0",
+        "readable": true,
+        "hex": "75006e007200650061006c000000000043000000000000002000000000000000010000000024000000b0075c00000000f09d332b00000000f080d02a00000000b0b9cf2a00000000c076d02a00000000c300000000000000400000000000000018a93d020000000000d04555000000009010771200000000bc040000bc04000000040000f87f0020000000000200000000000000000000000000000000000000000000000000000000000000000000000000000003000000010000000000000001000000bc04000040a93d0200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003000000"
+      },
+      "original_url": {
+        "address": "0x2c13e680",
+        "readable": true,
+        "hex": "ffc4ffff80ff80ff00000000000000000000344200401c46000000410000003e6f12833a000010000000f0410000000000000000840302000302000076010000400d030000004843cdcccc3dcdcccc3d000000000000000000001000f651c461000000000000000060a60d2c0000000007000000070000000000000000000000000000000000000070b0b82d000000000b0000000b000000c053c83400000000040000000500000000000000000000000000000000000000611e000001000000"
+      },
+      "url_options": {
+        "address": "0x34c853c0",
+        "readable": true,
+        "hex": "80f3162f000000000c0000000c000000f077b92d00000000090000000900000080887630000000002200000022000000b08cdd15000000000d0000000d000000b08cdd15000000000d0000000d00000082290000000000000000000000000000df2607029bdd5c000000000000000000000000000000000000000000ffffffff2000000000000000400000000000000000cfb7010000000001000000000000006200000000000000200000000000000005844c02fc78d10180ba992c00000000d0bb992c0000000020bd992c0000000032000000000000003000000000000000810eb301a598c9011307070e2c070f071335171a07371307071313350713070f"
+      },
+      "url_option_0": {
+        "address": "0x2f16f380",
+        "readable": true,
+        "hex": "4e0061006d0065003d0050006c0061007900650072000000650057006500610023000000000000003000000000000000307797190000000073000000000000004300000000000000200000000000000001000000006800000018718100000000609bbb1f0000000050eb7f2a00000000f021b92a00000000606f443000000000"
+      },
+      "url_option_1": {
+        "address": "0x2db977f0",
+        "readable": true,
+        "hex": "7400650061006d003d0032003500350000006500720000006f006e0065007200230000000000000030000000000000004f00750074000000730000007300000033000000000000002000000000000000007eaa49000000000000000000000000c0b1812b00000000000000000000000023000000000000003000000000000000"
+      },
+      "url_option_2": {
+        "address": "0x30768880",
+        "readable": true,
+        "hex": "43006c006100730073003d00530046005800470061006d0065002e00420069006f0050006c00610079006500720043006f006e00740072006f006c006c0065007200000000000000000000000000000023000000000000006000000000000000b01b2c1200000000000000000000000023020000000000002000000000000000"
+      },
+      "url_option_3": {
+        "address": "0x15dd8cb0",
+        "readable": true,
+        "hex": "4c006f0061006400460072006f006d005300610076006500000000000000000093000000000000003000000000000000f8a73d02000000000000000000000000804d1d2b0000000000d84a9e0000000090531d2b0000000000680100006801000001000070b10d00000000000200000000680100000100000700000001030000"
+      },
+      "url_option_4": {
+        "address": "0x15dd8cb0",
+        "readable": true,
+        "hex": "4c006f0061006400460072006f006d005300610076006500000000000000000093000000000000003000000000000000f8a73d02000000000000000000000000804d1d2b0000000000d84a9e0000000090531d2b0000000000680100006801000001000070b10d00000000000200000000680100000100000700000001030000"
+      },
+      "url_option_5": {
+        "address": "0x2982",
+        "readable": true,
+        "hex": "89c78983cc070000e881220000be6373696431ff31d231c94531c0e8ee400000b8ffffffffb96563732d898b84060000498b0f483b4de0750b4883c4185b415e415f5dc3e8f539cf010f0b909090554889e5415741564155415453504885d20f84fb0000004189f631f639baa80000004889d34189ff742a4439bb20020000be"
+      },
+      "url_option_6": {
+        "address": "0x5cdd9b020726df",
+        "readable": false,
+        "hex": ""
+      },
+      "url_option_7": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "r15_source": {
+        "address": "0x18",
+        "readable": true,
+        "hex": "30fa831500000000564889e5415653488d1d2a556402483b1dbbaa5902731e4c8d351a556402eb094883c3084c39f3730c488b034885c074efffd0ebeb488d1ddc546402eb0666904883c3f8488b034885c074f44883f8ff7404ffd0ebea5b415e5dc30000000000554889e5415741565350448b374889f34c8d7f08e8e762cf014889dfe8ef62cf01488d3db847cf01e8e362cf01e86effffff4489f74c89fe31d2e8e1e1620189c789c3e8d862cf0189dfe8e162cf010f0b909090909090909090909090909090554889e54157415653504989ffe87edc010085c00f88b604000048833d7e546402007405e8b70400004c89ffe85fdb010089c1b8ffffffff85c90f85900400004183bfd8000000027517418bbfdc000000e8ba62cf0141c787d800000000000000418bbfdc00000085ff7410e80f62cf0141c787dc00000000000000418b876c01000083f801741183f8027517418bbf70010000e86762cf0141c7876c01000000000000418bbf7001000085ff7410e8cc62cf0141c7877001000000000000418b878001000083f801741183f8027517418bbf84010000e82462cf0141c7878001000000000000418bbf8401000085ff7410e88962cf0141c78784010000000000004183bf50020000027517418bbf54020000e8f861cf0141c7875002000000000000418bbf5402000085ff7410e84d61cf0141c7875402000000000000418b87e402000083f801741183f8027517418bbfe8020000e8a561cf0141c787e402000000000000418bbfe802000085ff7410e80a62cf0141c787e802000000000000418b87f802000083f801741183f8027517418bbffc020000e86261cf0141c787f802000000000000418bbffc02000085ff7410e8c761cf0141c787fc020000000000004183bfc8030000027517418bbfcc030000e83661cf0141c787c803000000000000418bbfcc03000085ff7410e88b60cf0141c787cc03000000000000418b875c04000083f801741183f8027517418bbf60040000e8e360cf0141c7875c04000000000000418bbf6004000085ff7410e84861cf0141c7876004000000000000418b877004000083f801741183f8027517418bbf74040000e8a060cf0141c7877004000000000000418bbf7404000085ff7410e80561cf0141c78774040000000000004183bf40050000027517418bbf44050000e87460cf0141c7874005000000000000418bbf4405000085ff7410e8c95fcf0141c7874405000000000000418b87d405000083f801741183f8027517418bbfd8050000e82160cf0141c787d405000000000000418bbfd805000085ff7410e88660cf0141c787d805000000000000418b87e805000083f801741183f8027517418bbfec050000e8de5fcf0141c787e805000000000000418bbfec05000085ff7410e84360cf0141c787ec05000000000000498bbf980600004885ff7410e8c7e7010049c7879806000000000000e827ab0000e812af0100488d3dab0300004c89fee823d40100e8ded401004180bff8070000007517418bbfd0070000e86860cf0141c787d00700000000000041c687f90700000049c787e0070000000000004983bff00700000074504d8d77704c89f7e8a4450200498bbff00700004885ff74250f1f840000000000418b17498b4f08488b5f08be6e6f636ee8ab9976004885db4889df75e34c89f749c787f007000000000000e8d0450200498b7f784885ff7405e8324d020031ffe81b490000488d3d54090000e8ef4b0200e8ca4a0200e8a5"
+      },
+      "rbx_destination": {
+        "address": "0x65",
+        "readable": true,
+        "hex": "8b034885c074f44883f8ff7404ffd0ebea5b415e5dc30000000000554889e5415741565350448b374889f34c8d7f08e8e762cf014889dfe8ef62cf01488d3db847cf01e8e362cf01e86effffff4489f74c89fe31d2e8e1e1620189c789c3e8d862cf0189dfe8e162cf010f0b909090909090909090909090909090554889e54157415653504989ffe87edc010085c00f88b604000048833d7e546402007405e8b70400004c89ffe85fdb010089c1b8ffffffff85c90f85900400004183bfd800"
+      }
+    },
+    {
+      "order": 5,
+      "slot": -1,
+      "guest_pc": "0xcb0384",
+      "world": "0x2c46e380",
+      "manager": "0x155531e0",
+      "source": "0x2c77c4e0",
+      "neutral_count": 0,
+      "registers": [
+        "0x3d",
+        "0x1cf54a0",
+        "0x0",
+        "0x2c77c4e0",
+        "0x0",
+        "0x1",
+        "0xaaf99f0",
+        "0x779548d3d0",
+        "0x1d12800",
+        "0x30",
+        "0x7b90000",
+        "0x50",
+        "0x1db43fc",
+        "0x15dd8cb0",
+        "0x3",
+        "0x2c77c4e0",
+        "0x155533d0",
+        "0x0",
+        "0xaac1cd0",
+        "0x155531e0",
+        "0x65",
+        "0x30",
+        "0x0",
+        "0x1",
+        "0x65",
+        "0x2fafa70",
+        "0x2faf8d0",
+        "0x2fef000",
+        "0x777ff3a000",
+        "0x0",
+        "0x4c57248"
+      ],
+      "source_bytes": {
+        "address": "0x2c77c4e0",
+        "readable": true,
+        "hex": "e86a590200000000bf22020000000000000010000000000000f0f41800000000902eb4140000000000000000000000000000000000000000ffffffffffffffffffffffff0000000000de132c00000000b5f60c0005000000f0fd951200000000600096120000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006081c4170000000005000000050000000000000000000000000000000000000000000000000000000000000000000000d0b49e1200000000050000000500000090e6f317000000000b0000000b000000a098c617000000000500000005000000d03c0518000000000400000004000000000000000000000000000000000000003015af15000000002a0000002a000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006f010001000000000010420100000077e90100030000000000000032000000050000000000a04000007041ffffffff0a0000000000a040cdcc8c3f00000000320000003200000032000000320000000000000000000000000000000000d24200000000000000000000000000000000000301000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000090c34e1900000000f3000000f300000000a0b72d0000000030000000300000000000000000000000000000000000000070c74e19000000000100000001000000d0e2442f000000000100000001000000d0254e2c000000000400000004000000e0dd292a00000000040000000400000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008099c6170000000011000000110000000000000000000000000000000000000000d6dd2900000000800000008000000040403a30000000000700000007000000c08e20170000000009000000090000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006d0200000100000001000000ea0700002e0100000100000001000000ea070000"
+      },
+      "source_indirect_300": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_310": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_320": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_330": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_340": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_350": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_360": {
+        "address": "0xf3000000f3",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_370": {
+        "address": "0x3000000030",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_380": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_390": {
+        "address": "0x100000001",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_3a0": {
+        "address": "0x100000001",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_3b0": {
+        "address": "0x400000004",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_3c0": {
+        "address": "0x400000004",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_3d0": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_3e0": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_3f0": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "frame": {
+        "address": "0x2faf900",
+        "readable": true,
+        "hex": "0000000000000000ffffffffffffffff00000000000000000000000000000000e8e6132c00000000f91c1cc7d821000000000000000000009011f515000000008cf9fa02000000000010f51500000000f0fcfa020000000098b7f61500000000000000000000000040fcfa020000000000de132c000000004000000000000000501f7e2b00000000101f7e2b00000000f0f9fa0200000000bde7000100000000000000000c000000030000000000000040fcfa020000000070fcfa020000000032fafa02000000002be86200000000000a0000000000000060fcfa020000000050fcfa020000000000fafa020000000070fbfa02000000005de500010000000000000000000000000000000000000000000200000204000069006f005400720061006e0073006900740069006f006e00000000000000000000000000000000005a5a5a5a000000000c00000000000000000000000000000080000003000000009011142c00000000a0fa332b00000000"
+      },
+      "url_argument": {
+        "address": "0x2fafc40",
+        "readable": true,
+        "hex": "a0fa332b00000000070000000700000000000000000000000000000000000000e086cb34000000000b0000000b000000101f7e2b00000000050000000c00000000000000000000000000000000000000611e000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000c7a264010000000000fdfa02000000002be8620000000000010000000000000001000000000000000000000000000000000000000000000050fdfa0200000000dc17f90000000000e0d34e2c000000000200000000000000c0e4670200000000a8e46702000000000048642c000000002600000026000000"
+      },
+      "url_argument_text": {
+        "address": "0x2b33faa0",
+        "readable": true,
+        "hex": "75006e007200650061006c000000000043000000000000002000000000000000010000000024000000b0075c00000000f09d332b00000000f080d02a00000000b0b9cf2a00000000c076d02a00000000c300000000000000400000000000000018a93d020000000000d04555000000009010771200000000bc040000bc04000000040000f87f0020000000000200000000000000000000000000000000000000000000000000000000000000000000000000000003000000010000000000000001000000bc04000040a93d0200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003000000"
+      },
+      "original_url": {
+        "address": "0x2c13e680",
+        "readable": true,
+        "hex": "ffc4ffff80ff80ff00000000000000000000344200401c46000000410000003e6f12833a000010000000f0410000000000000000840302000302000076010000400d030000004843cdcccc3dcdcccc3d000000000000000000001000f651c461000000000000000060a60d2c0000000007000000070000000000000000000000000000000000000070b0b82d000000000b0000000b000000c053c83400000000040000000500000000000000000000000000000000000000611e000001000000"
+      },
+      "url_options": {
+        "address": "0x34c853c0",
+        "readable": true,
+        "hex": "80f3162f000000000c0000000c000000f077b92d00000000090000000900000080887630000000002200000022000000b08cdd15000000000d0000000d000000b08cdd15000000000d0000000d00000082290000000000000000000000000000df2607029bdd5c000000000000000000000000000000000000000000ffffffff2000000000000000400000000000000000cfb7010000000001000000000000006200000000000000200000000000000005844c02fc78d10180ba992c00000000d0bb992c0000000020bd992c0000000032000000000000003000000000000000810eb301a598c9011307070e2c070f071335171a07371307071313350713070f"
+      },
+      "url_option_0": {
+        "address": "0x2f16f380",
+        "readable": true,
+        "hex": "4e0061006d0065003d0050006c0061007900650072000000650057006500610023000000000000003000000000000000307797190000000073000000000000004300000000000000200000000000000001000000006800000018718100000000609bbb1f0000000050eb7f2a00000000f021b92a00000000606f443000000000"
+      },
+      "url_option_1": {
+        "address": "0x2db977f0",
+        "readable": true,
+        "hex": "7400650061006d003d0032003500350000006500720000006f006e0065007200230000000000000030000000000000004f00750074000000730000007300000033000000000000002000000000000000007eaa49000000000000000000000000c0b1812b00000000000000000000000023000000000000003000000000000000"
+      },
+      "url_option_2": {
+        "address": "0x30768880",
+        "readable": true,
+        "hex": "43006c006100730073003d00530046005800470061006d0065002e00420069006f0050006c00610079006500720043006f006e00740072006f006c006c0065007200000000000000000000000000000023000000000000006000000000000000b01b2c1200000000000000000000000023020000000000002000000000000000"
+      },
+      "url_option_3": {
+        "address": "0x15dd8cb0",
+        "readable": true,
+        "hex": "4c006f0061006400460072006f006d005300610076006500000000000000000093000000000000003000000000000000f8a73d02000000000000000000000000804d1d2b0000000000d84a9e0000000090531d2b0000000000680100006801000001000070b10d00000000000200000000680100000100000700000001030000"
+      },
+      "url_option_4": {
+        "address": "0x15dd8cb0",
+        "readable": true,
+        "hex": "4c006f0061006400460072006f006d005300610076006500000000000000000093000000000000003000000000000000f8a73d02000000000000000000000000804d1d2b0000000000d84a9e0000000090531d2b0000000000680100006801000001000070b10d00000000000200000000680100000100000700000001030000"
+      },
+      "url_option_5": {
+        "address": "0x2982",
+        "readable": true,
+        "hex": "89c78983cc070000e881220000be6373696431ff31d231c94531c0e8ee400000b8ffffffffb96563732d898b84060000498b0f483b4de0750b4883c4185b415e415f5dc3e8f539cf010f0b909090554889e5415741564155415453504885d20f84fb0000004189f631f639baa80000004889d34189ff742a4439bb20020000be"
+      },
+      "url_option_6": {
+        "address": "0x5cdd9b020726df",
+        "readable": false,
+        "hex": ""
+      },
+      "url_option_7": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "r15_source": {
+        "address": "0x2c77c4e0",
+        "readable": true,
+        "hex": "e86a590200000000bf22020000000000000010000000000000f0f41800000000902eb4140000000000000000000000000000000000000000ffffffffffffffffffffffff0000000000de132c00000000b5f60c0005000000f0fd951200000000600096120000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006081c4170000000005000000050000000000000000000000000000000000000000000000000000000000000000000000d0b49e1200000000050000000500000090e6f317000000000b0000000b000000a098c617000000000500000005000000d03c0518000000000400000004000000000000000000000000000000000000003015af15000000002a0000002a000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006f010001000000000010420100000077e90100030000000000000032000000050000000000a04000007041ffffffff0a0000000000a040cdcc8c3f00000000320000003200000032000000320000000000000000000000000000000000d24200000000000000000000000000000000000301000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000090c34e1900000000f3000000f300000000a0b72d0000000030000000300000000000000000000000000000000000000070c74e19000000000100000001000000d0e2442f000000000100000001000000d0254e2c000000000400000004000000e0dd292a00000000040000000400000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008099c6170000000011000000110000000000000000000000000000000000000000d6dd2900000000800000008000000040403a30000000000700000007000000c08e20170000000009000000090000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006d0200000100000001000000ea0700002e0100000100000001000000ea070000"
+      },
+      "rbx_destination": {
+        "address": "0x65",
+        "readable": true,
+        "hex": "8b034885c074f44883f8ff7404ffd0ebea5b415e5dc30000000000554889e5415741565350448b374889f34c8d7f08e8e762cf014889dfe8ef62cf01488d3db847cf01e8e362cf01e86effffff4489f74c89fe31d2e8e1e1620189c789c3e8d862cf0189dfe8e162cf010f0b909090909090909090909090909090554889e54157415653504989ffe87edc010085c00f88b604000048833d7e546402007405e8b70400004c89ffe85fdb010089c1b8ffffffff85c90f85900400004183bfd800"
+      }
+    },
+    {
+      "order": 6,
+      "slot": -1,
+      "guest_pc": "0xcb0411",
+      "world": "0x2c46e380",
+      "manager": "0x155531e0",
+      "source": "0x2c77c4e0",
+      "neutral_count": 0,
+      "registers": [
+        "0x3d",
+        "0x1cf54a0",
+        "0x0",
+        "0x0",
+        "0x1",
+        "0x0",
+        "0xaaf99f0",
+        "0x77b02cfe18",
+        "0x1d12800",
+        "0x30",
+        "0x7b90000",
+        "0x50",
+        "0x1db43fc",
+        "0x15dd8cb0",
+        "0x3",
+        "0x2c77c4e0",
+        "0x30395e18",
+        "0x0",
+        "0xaac1cd0",
+        "0x12927e20",
+        "0x65",
+        "0x12927e20",
+        "0x0",
+        "0x1",
+        "0x65",
+        "0x2fafa70",
+        "0x2faf8d0",
+        "0x2fef000",
+        "0x777ff3a000",
+        "0x0",
+        "0x4c57248"
+      ],
+      "source_bytes": {
+        "address": "0x2c77c4e0",
+        "readable": true,
+        "hex": "e86a590200000000bf22020000000000000010000000000000f0f41800000000902eb4140000000000000000000000000000000000000000ffffffffffffffffffffffff0000000000de132c00000000b5f60c0005000000f0fd951200000000600096120000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006081c4170000000005000000050000000000000000000000000000000000000000000000000000000000000000000000d0b49e1200000000050000000500000090e6f317000000000b0000000b000000a098c617000000000500000005000000d03c0518000000000400000004000000000000000000000000000000000000003015af15000000002a0000002a000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006f010001000000000010420100000077e90100030000000000000032000000050000000000a04000007041ffffffff0a0000000000a040cdcc8c3f00000000320000003200000032000000320000000000000000000000000000000000d24200000000000000000000000000000000000301000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000090c34e1900000000f3000000f300000000a0b72d0000000030000000300000000000000000000000000000000000000070c74e19000000000100000001000000d0e2442f000000000100000001000000d0254e2c000000000400000004000000e0dd292a00000000040000000400000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008099c6170000000011000000110000000000000000000000000000000000000000d6dd2900000000800000008000000040403a30000000000700000007000000c08e20170000000009000000090000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006d0200000100000001000000ea0700002e0100000100000001000000ea070000"
+      },
+      "source_indirect_300": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_310": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_320": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_330": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_340": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_350": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_360": {
+        "address": "0xf3000000f3",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_370": {
+        "address": "0x3000000030",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_380": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_390": {
+        "address": "0x100000001",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_3a0": {
+        "address": "0x100000001",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_3b0": {
+        "address": "0x400000004",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_3c0": {
+        "address": "0x400000004",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_3d0": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_3e0": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_3f0": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "frame": {
+        "address": "0x2faf900",
+        "readable": true,
+        "hex": "0000000000000000ffffffffffffffff00000000000000000000000000000000e8e6132c00000000f91c1cc7d821000000000000000000009011f51500000000c05d3930000000000010f51500000000f0fcfa020000000098b7f61500000000000000000000000040fcfa020000000000de132c000000004000000000000000501f7e2b00000000101f7e2b00000000f0f9fa0200000000bde7000100000000000000000c000000030000000000000040fcfa020000000070fcfa020000000032fafa02000000002be86200000000000a0000000000000060fcfa020000000050fcfa020000000000fafa020000000070fbfa02000000005de500010000000000000000000000000000000000000000000200000204000069006f005400720061006e0073006900740069006f006e00000000000000000000000000000000005a5a5a5a000000000c00000000000000000000000000000080000003000000009011142c00000000a0fa332b00000000"
+      },
+      "url_argument": {
+        "address": "0x2fafc40",
+        "readable": true,
+        "hex": "a0fa332b00000000070000000700000000000000000000000000000000000000e086cb34000000000b0000000b000000101f7e2b00000000050000000c00000000000000000000000000000000000000611e000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000c7a264010000000000fdfa02000000002be8620000000000010000000000000001000000000000000000000000000000000000000000000050fdfa0200000000dc17f90000000000e0d34e2c000000000200000000000000c0e4670200000000a8e46702000000000048642c000000002600000026000000"
+      },
+      "url_argument_text": {
+        "address": "0x2b33faa0",
+        "readable": true,
+        "hex": "75006e007200650061006c000000000043000000000000002000000000000000010000000024000000b0075c00000000f09d332b00000000f080d02a00000000b0b9cf2a00000000c076d02a00000000c300000000000000400000000000000018a93d020000000000d04555000000009010771200000000bc040000bc04000000040000f87f0020000000000200000000000000000000000000000000000000000000000000000000000000000000000000000003000000010000000000000001000000bc04000040a93d0200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003000000"
+      },
+      "original_url": {
+        "address": "0x2c13e680",
+        "readable": true,
+        "hex": "ffc4ffff80ff80ff00000000000000000000344200401c46000000410000003e6f12833a000010000000f0410000000000000000840302000302000076010000400d030000004843cdcccc3dcdcccc3d000000000000000000001000f651c461000000000000000060a60d2c0000000007000000070000000000000000000000000000000000000070b0b82d000000000b0000000b000000c053c83400000000040000000500000000000000000000000000000000000000611e000001000000"
+      },
+      "url_options": {
+        "address": "0x34c853c0",
+        "readable": true,
+        "hex": "80f3162f000000000c0000000c000000f077b92d00000000090000000900000080887630000000002200000022000000b08cdd15000000000d0000000d000000b08cdd15000000000d0000000d00000082290000000000000000000000000000df2607029bdd5c000000000000000000000000000000000000000000ffffffff2000000000000000400000000000000000cfb7010000000001000000000000006200000000000000200000000000000005844c02fc78d10180ba992c00000000d0bb992c0000000020bd992c0000000032000000000000003000000000000000810eb301a598c9011307070e2c070f071335171a07371307071313350713070f"
+      },
+      "url_option_0": {
+        "address": "0x2f16f380",
+        "readable": true,
+        "hex": "4e0061006d0065003d0050006c0061007900650072000000650057006500610023000000000000003000000000000000307797190000000073000000000000004300000000000000200000000000000001000000006800000018718100000000609bbb1f0000000050eb7f2a00000000f021b92a00000000606f443000000000"
+      },
+      "url_option_1": {
+        "address": "0x2db977f0",
+        "readable": true,
+        "hex": "7400650061006d003d0032003500350000006500720000006f006e0065007200230000000000000030000000000000004f00750074000000730000007300000033000000000000002000000000000000007eaa49000000000000000000000000c0b1812b00000000000000000000000023000000000000003000000000000000"
+      },
+      "url_option_2": {
+        "address": "0x30768880",
+        "readable": true,
+        "hex": "43006c006100730073003d00530046005800470061006d0065002e00420069006f0050006c00610079006500720043006f006e00740072006f006c006c0065007200000000000000000000000000000023000000000000006000000000000000b01b2c1200000000000000000000000023020000000000002000000000000000"
+      },
+      "url_option_3": {
+        "address": "0x15dd8cb0",
+        "readable": true,
+        "hex": "4c006f0061006400460072006f006d005300610076006500000000000000000093000000000000003000000000000000f8a73d02000000000000000000000000804d1d2b0000000000d84a9e0000000090531d2b0000000000680100006801000001000070b10d00000000000200000000680100000100000700000001030000"
+      },
+      "url_option_4": {
+        "address": "0x15dd8cb0",
+        "readable": true,
+        "hex": "4c006f0061006400460072006f006d005300610076006500000000000000000093000000000000003000000000000000f8a73d02000000000000000000000000804d1d2b0000000000d84a9e0000000090531d2b0000000000680100006801000001000070b10d00000000000200000000680100000100000700000001030000"
+      },
+      "url_option_5": {
+        "address": "0x2982",
+        "readable": true,
+        "hex": "89c78983cc070000e881220000be6373696431ff31d231c94531c0e8ee400000b8ffffffffb96563732d898b84060000498b0f483b4de0750b4883c4185b415e415f5dc3e8f539cf010f0b909090554889e5415741564155415453504885d20f84fb0000004189f631f639baa80000004889d34189ff742a4439bb20020000be"
+      },
+      "url_option_6": {
+        "address": "0x5cdd9b020726df",
+        "readable": false,
+        "hex": ""
+      },
+      "url_option_7": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "r15_source": {
+        "address": "0x2c77c4e0",
+        "readable": true,
+        "hex": "e86a590200000000bf22020000000000000010000000000000f0f41800000000902eb4140000000000000000000000000000000000000000ffffffffffffffffffffffff0000000000de132c00000000b5f60c0005000000f0fd951200000000600096120000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006081c4170000000005000000050000000000000000000000000000000000000000000000000000000000000000000000d0b49e1200000000050000000500000090e6f317000000000b0000000b000000a098c617000000000500000005000000d03c0518000000000400000004000000000000000000000000000000000000003015af15000000002a0000002a000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006f010001000000000010420100000077e90100030000000000000032000000050000000000a04000007041ffffffff0a0000000000a040cdcc8c3f00000000320000003200000032000000320000000000000000000000000000000000d24200000000000000000000000000000000000301000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000090c34e1900000000f3000000f300000000a0b72d0000000030000000300000000000000000000000000000000000000070c74e19000000000100000001000000d0e2442f000000000100000001000000d0254e2c000000000400000004000000e0dd292a00000000040000000400000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008099c6170000000011000000110000000000000000000000000000000000000000d6dd2900000000800000008000000040403a30000000000700000007000000c08e20170000000009000000090000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006d0200000100000001000000ea0700002e0100000100000001000000ea070000"
+      },
+      "rbx_destination": {
+        "address": "0x65",
+        "readable": true,
+        "hex": "8b034885c074f44883f8ff7404ffd0ebea5b415e5dc30000000000554889e5415741565350448b374889f34c8d7f08e8e762cf014889dfe8ef62cf01488d3db847cf01e8e362cf01e86effffff4489f74c89fe31d2e8e1e1620189c789c3e8d862cf0189dfe8e162cf010f0b909090909090909090909090909090554889e54157415653504989ffe87edc010085c00f88b604000048833d7e546402007405e8b70400004c89ffe85fdb010089c1b8ffffffff85c90f85900400004183bfd800"
+      }
+    },
+    {
+      "order": 7,
+      "slot": -1,
+      "guest_pc": "0xcb0428",
+      "world": "0x2c46e380",
+      "manager": "0x155531e0",
+      "source": "0x2c77c4e0",
+      "neutral_count": 0,
+      "registers": [
+        "0x3d",
+        "0x1cf54a0",
+        "0x0",
+        "0x29bb9a30",
+        "0x1",
+        "0x0",
+        "0xaaf99f0",
+        "0x77b02d0918",
+        "0x1d12800",
+        "0x30",
+        "0x7b90000",
+        "0x50",
+        "0x1db43fc",
+        "0x15dd8cb0",
+        "0x3",
+        "0x2c77c4e0",
+        "0x30396918",
+        "0x0",
+        "0xaac1cd0",
+        "0x30395dc0",
+        "0x29bb9a30",
+        "0x12927e20",
+        "0x0",
+        "0x1",
+        "0x65",
+        "0x2fafa70",
+        "0x2faf8d0",
+        "0x2fef000",
+        "0x777ff3a000",
+        "0x0",
+        "0x4c57248"
+      ],
+      "source_bytes": {
+        "address": "0x2c77c4e0",
+        "readable": true,
+        "hex": "e86a590200000000bf22020000000000000010000000000000f0f41800000000902eb4140000000000000000000000000000000000000000ffffffffffffffffffffffff0000000000de132c00000000b5f60c0005000000f0fd951200000000600096120000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006081c4170000000005000000050000000000000000000000000000000000000000000000000000000000000000000000d0b49e1200000000050000000500000090e6f317000000000b0000000b000000a098c617000000000500000005000000d03c0518000000000400000004000000000000000000000000000000000000003015af15000000002a0000002a000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006f010001000000000010420100000077e90100030000000000000032000000050000000000a04000007041ffffffff0a0000000000a040cdcc8c3f00000000320000003200000032000000320000000000000000000000000000000000d24200000000000000000000000000000000000301000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000090c34e1900000000f3000000f300000000a0b72d0000000030000000300000000000000000000000000000000000000070c74e19000000000100000001000000d0e2442f000000000100000001000000d0254e2c000000000400000004000000e0dd292a00000000040000000400000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008099c6170000000011000000110000000000000000000000000000000000000000d6dd2900000000800000008000000040403a30000000000700000007000000c08e20170000000009000000090000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006d0200000100000001000000ea0700002e0100000100000001000000ea070000"
+      },
+      "source_indirect_300": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_310": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_320": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_330": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_340": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_350": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_360": {
+        "address": "0xf3000000f3",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_370": {
+        "address": "0x3000000030",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_380": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_390": {
+        "address": "0x100000001",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_3a0": {
+        "address": "0x100000001",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_3b0": {
+        "address": "0x400000004",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_3c0": {
+        "address": "0x400000004",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_3d0": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_3e0": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_3f0": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "frame": {
+        "address": "0x2faf900",
+        "readable": true,
+        "hex": "0000000000000000ffffffffffffffff00000000000000000000000000000000e8e6132c00000000f91c1cc7d821000000000000000000009011f51500000000c05d3930000000000010f51500000000f0fcfa020000000098b7f61500000000000000000000000040fcfa020000000000de132c000000004000000000000000501f7e2b00000000101f7e2b00000000f0f9fa0200000000bde7000100000000000000000c000000030000000000000040fcfa020000000070fcfa020000000032fafa02000000002be86200000000000a0000000000000060fcfa020000000050fcfa020000000000fafa020000000070fbfa02000000005de500010000000000000000000000000000000000000000000200000204000069006f005400720061006e0073006900740069006f006e00000000000000000000000000000000005a5a5a5a000000000c00000000000000000000000000000080000003000000009011142c00000000a0fa332b00000000"
+      },
+      "url_argument": {
+        "address": "0x2fafc40",
+        "readable": true,
+        "hex": "a0fa332b00000000070000000700000000000000000000000000000000000000e086cb34000000000b0000000b000000101f7e2b00000000050000000c00000000000000000000000000000000000000611e000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000c7a264010000000000fdfa02000000002be8620000000000010000000000000001000000000000000000000000000000000000000000000050fdfa0200000000dc17f90000000000e0d34e2c000000000200000000000000c0e4670200000000a8e46702000000000048642c000000002600000026000000"
+      },
+      "url_argument_text": {
+        "address": "0x2b33faa0",
+        "readable": true,
+        "hex": "75006e007200650061006c000000000043000000000000002000000000000000010000000024000000b0075c00000000f09d332b00000000f080d02a00000000b0b9cf2a00000000c076d02a00000000c300000000000000400000000000000018a93d020000000000d04555000000009010771200000000bc040000bc04000000040000f87f0020000000000200000000000000000000000000000000000000000000000000000000000000000000000000000003000000010000000000000001000000bc04000040a93d0200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003000000"
+      },
+      "original_url": {
+        "address": "0x2c13e680",
+        "readable": true,
+        "hex": "ffc4ffff80ff80ff00000000000000000000344200401c46000000410000003e6f12833a000010000000f0410000000000000000840302000302000076010000400d030000004843cdcccc3dcdcccc3d000000000000000000001000f651c461000000000000000060a60d2c0000000007000000070000000000000000000000000000000000000070b0b82d000000000b0000000b000000c053c83400000000040000000500000000000000000000000000000000000000611e000001000000"
+      },
+      "url_options": {
+        "address": "0x34c853c0",
+        "readable": true,
+        "hex": "80f3162f000000000c0000000c000000f077b92d00000000090000000900000080887630000000002200000022000000b08cdd15000000000d0000000d000000b08cdd15000000000d0000000d00000082290000000000000000000000000000df2607029bdd5c000000000000000000000000000000000000000000ffffffff2000000000000000400000000000000000cfb7010000000001000000000000006200000000000000200000000000000005844c02fc78d10180ba992c00000000d0bb992c0000000020bd992c0000000032000000000000003000000000000000810eb301a598c9011307070e2c070f071335171a07371307071313350713070f"
+      },
+      "url_option_0": {
+        "address": "0x2f16f380",
+        "readable": true,
+        "hex": "4e0061006d0065003d0050006c0061007900650072000000650057006500610023000000000000003000000000000000307797190000000073000000000000004300000000000000200000000000000001000000006800000018718100000000609bbb1f0000000050eb7f2a00000000f021b92a00000000606f443000000000"
+      },
+      "url_option_1": {
+        "address": "0x2db977f0",
+        "readable": true,
+        "hex": "7400650061006d003d0032003500350000006500720000006f006e0065007200230000000000000030000000000000004f00750074000000730000007300000033000000000000002000000000000000007eaa49000000000000000000000000c0b1812b00000000000000000000000023000000000000003000000000000000"
+      },
+      "url_option_2": {
+        "address": "0x30768880",
+        "readable": true,
+        "hex": "43006c006100730073003d00530046005800470061006d0065002e00420069006f0050006c00610079006500720043006f006e00740072006f006c006c0065007200000000000000000000000000000023000000000000006000000000000000b01b2c1200000000000000000000000023020000000000002000000000000000"
+      },
+      "url_option_3": {
+        "address": "0x15dd8cb0",
+        "readable": true,
+        "hex": "4c006f0061006400460072006f006d005300610076006500000000000000000093000000000000003000000000000000f8a73d02000000000000000000000000804d1d2b0000000000d84a9e0000000090531d2b0000000000680100006801000001000070b10d00000000000200000000680100000100000700000001030000"
+      },
+      "url_option_4": {
+        "address": "0x15dd8cb0",
+        "readable": true,
+        "hex": "4c006f0061006400460072006f006d005300610076006500000000000000000093000000000000003000000000000000f8a73d02000000000000000000000000804d1d2b0000000000d84a9e0000000090531d2b0000000000680100006801000001000070b10d00000000000200000000680100000100000700000001030000"
+      },
+      "url_option_5": {
+        "address": "0x2982",
+        "readable": true,
+        "hex": "89c78983cc070000e881220000be6373696431ff31d231c94531c0e8ee400000b8ffffffffb96563732d898b84060000498b0f483b4de0750b4883c4185b415e415f5dc3e8f539cf010f0b909090554889e5415741564155415453504885d20f84fb0000004189f631f639baa80000004889d34189ff742a4439bb20020000be"
+      },
+      "url_option_6": {
+        "address": "0x5cdd9b020726df",
+        "readable": false,
+        "hex": ""
+      },
+      "url_option_7": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "r15_source": {
+        "address": "0x2c77c4e0",
+        "readable": true,
+        "hex": "e86a590200000000bf22020000000000000010000000000000f0f41800000000902eb4140000000000000000000000000000000000000000ffffffffffffffffffffffff0000000000de132c00000000b5f60c0005000000f0fd951200000000600096120000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006081c4170000000005000000050000000000000000000000000000000000000000000000000000000000000000000000d0b49e1200000000050000000500000090e6f317000000000b0000000b000000a098c617000000000500000005000000d03c0518000000000400000004000000000000000000000000000000000000003015af15000000002a0000002a000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006f010001000000000010420100000077e90100030000000000000032000000050000000000a04000007041ffffffff0a0000000000a040cdcc8c3f00000000320000003200000032000000320000000000000000000000000000000000d24200000000000000000000000000000000000301000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000090c34e1900000000f3000000f300000000a0b72d0000000030000000300000000000000000000000000000000000000070c74e19000000000100000001000000d0e2442f000000000100000001000000d0254e2c000000000400000004000000e0dd292a00000000040000000400000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008099c6170000000011000000110000000000000000000000000000000000000000d6dd2900000000800000008000000040403a30000000000700000007000000c08e20170000000009000000090000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006d0200000100000001000000ea0700002e0100000100000001000000ea070000"
+      },
+      "rbx_destination": {
+        "address": "0x29bb9a30",
+        "readable": true,
+        "hex": "40c3400200000000ccf8000000000000184010008400070070a28b1800000000508542180000000000000000000000000000000000000000ffffffffffffffff967100000000000090809212000000002c8e062000000000202e951200000000903095120000000060cd3b3000000000f20000001f01000000000000000000000000000000000000000000000000000000000000000000006074891800000000d3000000000000001cbfea8d2effa855d80c410200000000cdf8000000000000"
+      }
+    },
+    {
+      "order": 8,
+      "slot": -1,
+      "guest_pc": "0xcb0500",
+      "world": "0x2c46e380",
+      "manager": "0x155531e0",
+      "source": "0x2c77c4e0",
+      "neutral_count": 0,
+      "registers": [
+        "0x43e480",
+        "0x1cf6700",
+        "0x0",
+        "0x0",
+        "0x1",
+        "0x0",
+        "0xaaf99f0",
+        "0x77a9af3aa0",
+        "0x0",
+        "0x30",
+        "0x7b90000",
+        "0x50",
+        "0x1db43fc",
+        "0x15dd8cb0",
+        "0x3",
+        "0x2c77c4e0",
+        "0x29bb9aa0",
+        "0x40000000",
+        "0xaac1cd0",
+        "0xf3",
+        "0x29bb9a30",
+        "0x8",
+        "0x3cc",
+        "0x194ec390",
+        "0x303bcd60",
+        "0x2fafa70",
+        "0x2faf8d0",
+        "0x2fef000",
+        "0x777ff3a000",
+        "0x0",
+        "0x4c57b1c"
+      ],
+      "source_bytes": {
+        "address": "0x2c77c4e0",
+        "readable": true,
+        "hex": "e86a590200000000bf22020000000000000010000000000000f0f41800000000902eb4140000000000000000000000000000000000000000ffffffffffffffffffffffff0000000000de132c00000000b5f60c0005000000f0fd951200000000600096120000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006081c4170000000005000000050000000000000000000000000000000000000000000000000000000000000000000000d0b49e1200000000050000000500000090e6f317000000000b0000000b000000a098c617000000000500000005000000d03c0518000000000400000004000000000000000000000000000000000000003015af15000000002a0000002a000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006f010001000000000010420100000077e90100030000000000000032000000050000000000a04000007041ffffffff0a0000000000a040cdcc8c3f00000000320000003200000032000000320000000000000000000000000000000000d24200000000000000000000000000000000000301000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000090c34e1900000000f3000000f300000000a0b72d0000000030000000300000000000000000000000000000000000000070c74e19000000000100000001000000d0e2442f000000000100000001000000d0254e2c000000000400000004000000e0dd292a00000000040000000400000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008099c6170000000011000000110000000000000000000000000000000000000000d6dd2900000000800000008000000040403a30000000000700000007000000c08e20170000000009000000090000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006d0200000100000001000000ea0700002e0100000100000001000000ea070000"
+      },
+      "source_indirect_300": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_310": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_320": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_330": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_340": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_350": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_360": {
+        "address": "0xf3000000f3",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_370": {
+        "address": "0x3000000030",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_380": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_390": {
+        "address": "0x100000001",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_3a0": {
+        "address": "0x100000001",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_3b0": {
+        "address": "0x400000004",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_3c0": {
+        "address": "0x400000004",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_3d0": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_3e0": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_3f0": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "frame": {
+        "address": "0x2faf900",
+        "readable": true,
+        "hex": "0000000000000000ffffffffffffffff00000000000000000000000000000000e8e6132c00000000f91c1cc7d821000000000000000000009011f51500000000c05d3930000000000010f51500000000f0fcfa020000000098b7f61500000000000000000000000040fcfa020000000000de132c000000004000000000000000501f7e2b00000000101f7e2b00000000f0f9fa0200000000bde7000100000000000000000c000000030000000000000040fcfa020000000070fcfa020000000032fafa02000000002be86200000000000a0000000000000060fcfa020000000050fcfa020000000000fafa020000000070fbfa02000000005de500010000000000000000000000000000000000000000000200000204000069006f005400720061006e0073006900740069006f006e00000000000000000000000000000000005a5a5a5a000000000c00000000000000000000000000000080000003000000009011142c00000000a0fa332b00000000"
+      },
+      "url_argument": {
+        "address": "0x2fafc40",
+        "readable": true,
+        "hex": "a0fa332b00000000070000000700000000000000000000000000000000000000e086cb34000000000b0000000b000000101f7e2b00000000050000000c00000000000000000000000000000000000000611e000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000c7a264010000000000fdfa02000000002be8620000000000010000000000000001000000000000000000000000000000000000000000000050fdfa0200000000dc17f90000000000e0d34e2c000000000200000000000000c0e4670200000000a8e46702000000000048642c000000002600000026000000"
+      },
+      "url_argument_text": {
+        "address": "0x2b33faa0",
+        "readable": true,
+        "hex": "75006e007200650061006c000000000043000000000000002000000000000000010000000024000000b0075c00000000f09d332b00000000f080d02a00000000b0b9cf2a00000000c076d02a00000000c300000000000000400000000000000018a93d020000000000d04555000000009010771200000000bc040000bc04000000040000f87f0020000000000200000000000000000000000000000000000000000000000000000000000000000000000000000003000000010000000000000001000000bc04000040a93d0200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003000000"
+      },
+      "original_url": {
+        "address": "0x2c13e680",
+        "readable": true,
+        "hex": "ffc4ffff80ff80ff00000000000000000000344200401c46000000410000003e6f12833a000010000000f0410000000000000000840302000302000076010000400d030000004843cdcccc3dcdcccc3d000000000000000000001000f651c461000000000000000060a60d2c0000000007000000070000000000000000000000000000000000000070b0b82d000000000b0000000b000000c053c83400000000040000000500000000000000000000000000000000000000611e000001000000"
+      },
+      "url_options": {
+        "address": "0x34c853c0",
+        "readable": true,
+        "hex": "80f3162f000000000c0000000c000000f077b92d00000000090000000900000080887630000000002200000022000000b08cdd15000000000d0000000d000000b08cdd15000000000d0000000d00000082290000000000000000000000000000df2607029bdd5c000000000000000000000000000000000000000000ffffffff2000000000000000400000000000000000cfb7010000000001000000000000006200000000000000200000000000000005844c02fc78d10180ba992c00000000d0bb992c0000000020bd992c0000000032000000000000003000000000000000810eb301a598c9011307070e2c070f071335171a07371307071313350713070f"
+      },
+      "url_option_0": {
+        "address": "0x2f16f380",
+        "readable": true,
+        "hex": "4e0061006d0065003d0050006c0061007900650072000000650057006500610023000000000000003000000000000000307797190000000073000000000000004300000000000000200000000000000001000000006800000018718100000000609bbb1f0000000050eb7f2a00000000f021b92a00000000606f443000000000"
+      },
+      "url_option_1": {
+        "address": "0x2db977f0",
+        "readable": true,
+        "hex": "7400650061006d003d0032003500350000006500720000006f006e0065007200230000000000000030000000000000004f00750074000000730000007300000033000000000000002000000000000000007eaa49000000000000000000000000c0b1812b00000000000000000000000023000000000000003000000000000000"
+      },
+      "url_option_2": {
+        "address": "0x30768880",
+        "readable": true,
+        "hex": "43006c006100730073003d00530046005800470061006d0065002e00420069006f0050006c00610079006500720043006f006e00740072006f006c006c0065007200000000000000000000000000000023000000000000006000000000000000b01b2c1200000000000000000000000023020000000000002000000000000000"
+      },
+      "url_option_3": {
+        "address": "0x15dd8cb0",
+        "readable": true,
+        "hex": "4c006f0061006400460072006f006d005300610076006500000000000000000093000000000000003000000000000000f8a73d02000000000000000000000000804d1d2b0000000000d84a9e0000000090531d2b0000000000680100006801000001000070b10d00000000000200000000680100000100000700000001030000"
+      },
+      "url_option_4": {
+        "address": "0x15dd8cb0",
+        "readable": true,
+        "hex": "4c006f0061006400460072006f006d005300610076006500000000000000000093000000000000003000000000000000f8a73d02000000000000000000000000804d1d2b0000000000d84a9e0000000090531d2b0000000000680100006801000001000070b10d00000000000200000000680100000100000700000001030000"
+      },
+      "url_option_5": {
+        "address": "0x2982",
+        "readable": true,
+        "hex": "89c78983cc070000e881220000be6373696431ff31d231c94531c0e8ee400000b8ffffffffb96563732d898b84060000498b0f483b4de0750b4883c4185b415e415f5dc3e8f539cf010f0b909090554889e5415741564155415453504885d20f84fb0000004189f631f639baa80000004889d34189ff742a4439bb20020000be"
+      },
+      "url_option_6": {
+        "address": "0x5cdd9b020726df",
+        "readable": false,
+        "hex": ""
+      },
+      "url_option_7": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "r15_source": {
+        "address": "0x2c77c4e0",
+        "readable": true,
+        "hex": "e86a590200000000bf22020000000000000010000000000000f0f41800000000902eb4140000000000000000000000000000000000000000ffffffffffffffffffffffff0000000000de132c00000000b5f60c0005000000f0fd951200000000600096120000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006081c4170000000005000000050000000000000000000000000000000000000000000000000000000000000000000000d0b49e1200000000050000000500000090e6f317000000000b0000000b000000a098c617000000000500000005000000d03c0518000000000400000004000000000000000000000000000000000000003015af15000000002a0000002a000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006f010001000000000010420100000077e90100030000000000000032000000050000000000a04000007041ffffffff0a0000000000a040cdcc8c3f00000000320000003200000032000000320000000000000000000000000000000000d24200000000000000000000000000000000000301000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000090c34e1900000000f3000000f300000000a0b72d0000000030000000300000000000000000000000000000000000000070c74e19000000000100000001000000d0e2442f000000000100000001000000d0254e2c000000000400000004000000e0dd292a00000000040000000400000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008099c6170000000011000000110000000000000000000000000000000000000000d6dd2900000000800000008000000040403a30000000000700000007000000c08e20170000000009000000090000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006d0200000100000001000000ea0700002e0100000100000001000000ea070000"
+      },
+      "rbx_destination": {
+        "address": "0x29bb9a30",
+        "readable": true,
+        "hex": "40c3400200000000ccf8000000000000184010008400070070a28b1800000000508542180000000000000000000000000000000000000000ffffffffffffffff967100000000000090809212000000002c8e062000000000202e951200000000903095120000000060cd3b3000000000f3000000f300000000000000000000000000000000000000000000000000000000000000000000006074891800000000d3000000000000001cbfea8d2effa855d80c410200000000cdf8000000000000"
+      }
+    },
+    {
+      "order": 9,
+      "slot": -1,
+      "guest_pc": "0xcb0af2",
+      "world": "0x2c46e380",
+      "manager": "0x155531e0",
+      "source": "0x2c77c4e0",
+      "neutral_count": 0,
+      "registers": [
+        "0x4498e0",
+        "0x1cf4bb0",
+        "0x1",
+        "0x0",
+        "0x1",
+        "0x0",
+        "0xaaf99f0",
+        "0x77ac6b6890",
+        "0x0",
+        "0x20",
+        "0x0",
+        "0x8",
+        "0x2c4c5a30",
+        "0x0",
+        "0x4",
+        "0x240c690",
+        "0x2c77c890",
+        "0x0",
+        "0xaac1cd0",
+        "0x4",
+        "0x2c77c4e0",
+        "0x20",
+        "0x0",
+        "0x2c4c5a30",
+        "0x2c4c5a30",
+        "0x2fafa70",
+        "0x2faf8d0",
+        "0x2fef000",
+        "0x777ff3a000",
+        "0x0",
+        "0x4c59c58"
+      ],
+      "source_bytes": {
+        "address": "0x2c77c4e0",
+        "readable": true,
+        "hex": "e86a590200000000bf22020000000000000010000000000000f0f41800000000902eb4140000000000000000000000000000000000000000ffffffffffffffffffffffff0000000000de132c00000000b5f60c0005000000f0fd951200000000600096120000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006081c4170000000005000000050000000000000000000000000000000000000000000000000000000000000000000000d0b49e1200000000050000000500000090e6f317000000000b0000000b000000a098c617000000000500000005000000d03c0518000000000400000004000000000000000000000000000000000000003015af15000000002a0000002a000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006f010001000000000010420100000077e90100030000000000000032000000050000000000a04000007041ffffffff0a0000000000a040cdcc8c3f00000000320000003200000032000000320000000000000000000000000000000000d24200000000000000000000000000000000000301000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000090c34e1900000000f3000000f300000000a0b72d0000000030000000300000000000000000000000000000000000000070c74e19000000000100000001000000d0e2442f000000000100000001000000d0254e2c000000000400000004000000e0dd292a00000000040000000400000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008099c6170000000011000000110000000000000000000000000000000000000000d6dd2900000000800000008000000040403a30000000000700000007000000c08e20170000000009000000090000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006d0200000100000001000000ea0700002e0100000100000001000000ea070000"
+      },
+      "source_indirect_300": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_310": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_320": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_330": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_340": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_350": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_360": {
+        "address": "0xf3000000f3",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_370": {
+        "address": "0x3000000030",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_380": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_390": {
+        "address": "0x100000001",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_3a0": {
+        "address": "0x100000001",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_3b0": {
+        "address": "0x400000004",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_3c0": {
+        "address": "0x400000004",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_3d0": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_3e0": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_3f0": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "frame": {
+        "address": "0x2faf900",
+        "readable": true,
+        "hex": "0000000000000000ffffffffffffffffe0c4772c000000000000000000000000e8e6132c00000000f91c1cc7d821000000000000000000009011f51500000000c05d3930000000000010f51500000000f0fcfa0200000000030000000000000008264e2c0000000040fcfa020000000000de132c000000004000000000000000501f7e2b00000000101f7e2b00000000f0f9fa0200000000bde7000100000000000000000c000000030000000000000040fcfa020000000070fcfa020000000032fafa02000000002be86200000000000a0000000000000060fcfa020000000050fcfa020000000000fafa020000000070fbfa02000000005de500010000000090c64002000000000000000000000000000000000000000000000000000000000000000000000000740069006f006e00003800000000000000fafa02000000005a5a5a5a000000000c00000000000000000000000000000080000003000000009011142c00000000a0fa332b00000000"
+      },
+      "url_argument": {
+        "address": "0x2fafc40",
+        "readable": true,
+        "hex": "a0fa332b00000000070000000700000000000000000000000000000000000000e086cb34000000000b0000000b000000101f7e2b00000000050000000c00000000000000000000000000000000000000611e000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000c7a264010000000000fdfa02000000002be8620000000000010000000000000001000000000000000000000000000000000000000000000050fdfa0200000000dc17f90000000000e0d34e2c000000000200000000000000c0e4670200000000a8e46702000000000048642c000000002600000026000000"
+      },
+      "url_argument_text": {
+        "address": "0x2b33faa0",
+        "readable": true,
+        "hex": "75006e007200650061006c000000000043000000000000002000000000000000010000000024000000b0075c00000000f09d332b00000000f080d02a00000000b0b9cf2a00000000c076d02a00000000c300000000000000400000000000000018a93d020000000000d04555000000009010771200000000bc040000bc04000000040000f87f0020000000000200000000000000000000000000000000000000000000000000000000000000000000000000000003000000010000000000000001000000bc04000040a93d0200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003000000"
+      },
+      "original_url": {
+        "address": "0x2c13e680",
+        "readable": true,
+        "hex": "ffc4ffff80ff80ff00000000000000000000344200401c46000000410000003e6f12833a000010000000f0410000000000000000840302000302000076010000400d030000004843cdcccc3dcdcccc3d000000000000000000001000f651c461000000000000000060a60d2c0000000007000000070000000000000000000000000000000000000070b0b82d000000000b0000000b000000c053c83400000000040000000500000000000000000000000000000000000000611e000001000000"
+      },
+      "url_options": {
+        "address": "0x34c853c0",
+        "readable": true,
+        "hex": "80f3162f000000000c0000000c000000f077b92d00000000090000000900000080887630000000002200000022000000b08cdd15000000000d0000000d000000b08cdd15000000000d0000000d00000082290000000000000000000000000000df2607029bdd5c000000000000000000000000000000000000000000ffffffff2000000000000000400000000000000000cfb7010000000001000000000000006200000000000000200000000000000005844c02fc78d10180ba992c00000000d0bb992c0000000020bd992c0000000032000000000000003000000000000000810eb301a598c9011307070e2c070f071335171a07371307071313350713070f"
+      },
+      "url_option_0": {
+        "address": "0x2f16f380",
+        "readable": true,
+        "hex": "4e0061006d0065003d0050006c0061007900650072000000650057006500610023000000000000003000000000000000307797190000000073000000000000004300000000000000200000000000000001000000006800000018718100000000609bbb1f0000000050eb7f2a00000000f021b92a00000000606f443000000000"
+      },
+      "url_option_1": {
+        "address": "0x2db977f0",
+        "readable": true,
+        "hex": "7400650061006d003d0032003500350000006500720000006f006e0065007200230000000000000030000000000000004f00750074000000730000007300000033000000000000002000000000000000007eaa49000000000000000000000000c0b1812b00000000000000000000000023000000000000003000000000000000"
+      },
+      "url_option_2": {
+        "address": "0x30768880",
+        "readable": true,
+        "hex": "43006c006100730073003d00530046005800470061006d0065002e00420069006f0050006c00610079006500720043006f006e00740072006f006c006c0065007200000000000000000000000000000023000000000000006000000000000000b01b2c1200000000000000000000000023020000000000002000000000000000"
+      },
+      "url_option_3": {
+        "address": "0x15dd8cb0",
+        "readable": true,
+        "hex": "4c006f0061006400460072006f006d005300610076006500000000000000000093000000000000003000000000000000f8a73d02000000000000000000000000804d1d2b0000000000d84a9e0000000090531d2b0000000000680100006801000001000070b10d00000000000200000000680100000100000700000001030000"
+      },
+      "url_option_4": {
+        "address": "0x15dd8cb0",
+        "readable": true,
+        "hex": "4c006f0061006400460072006f006d005300610076006500000000000000000093000000000000003000000000000000f8a73d02000000000000000000000000804d1d2b0000000000d84a9e0000000090531d2b0000000000680100006801000001000070b10d00000000000200000000680100000100000700000001030000"
+      },
+      "url_option_5": {
+        "address": "0x2982",
+        "readable": true,
+        "hex": "89c78983cc070000e881220000be6373696431ff31d231c94531c0e8ee400000b8ffffffffb96563732d898b84060000498b0f483b4de0750b4883c4185b415e415f5dc3e8f539cf010f0b909090554889e5415741564155415453504885d20f84fb0000004189f631f639baa80000004889d34189ff742a4439bb20020000be"
+      },
+      "url_option_6": {
+        "address": "0x5cdd9b020726df",
+        "readable": false,
+        "hex": ""
+      },
+      "url_option_7": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "r15_source": {
+        "address": "0x240c690",
+        "readable": true,
+        "hex": "20de7f010000000080087601000000000000000000000000000000000000000020da7f010000000080087601000000000000000000000000000000000000000020da7f010000000080df7f010000000030e07f010000000040e07f010000000090e07f0100000000a0e07f01000000000000000000000000000000000000000020da7f0100000000f0e07f010000000080e17f010000000090e17f0100000000e0e17f0100000000f0e17f01000000000000000000000000000000000000000020e27f010000000030e27f010000000000e37f010000000010e37f010000000060e37f010000000070e37f01000000000000000000000000000000000000000020da7f0100000000f0e37f0100000000a0e47f0100000000b0e47f010000000000e57f010000000010e57f01000000000000000000000000000000000000000000e87f010000000010e87f0100000000e0e87f0100000000f0e87f010000000040e97f010000000050e97f01000000000000000000000000000000000000000020da7f0100000000d0e97f0100000000a0ea7f0100000000b0ea7f010000000000eb7f010000000010eb7f01000000000000000000000000000000000000000020da7f0100000000d0ee7f0100000000a0ef7f0100000000b0ef7f010000000000f07f010000000010f07f01000000000000000000000000000000000000000020da7f0100000000b0f07f010000000080f17f010000000090f17f0100000000e0f17f0100000000f0f17f01000000000000000000000000000000000000000020da7f010000000090f27f010000000070f37f0100000000e0f37f010000000080f47f010000000090f47f010000000000000000000000000000000000000000b0f57f010000000020f77f010000000030db63000000000040db63000000000050db63000000000000a176000000000090a276000000000060359f000000000000a376000000000010a376000000000060db63000000000070db63000000000020a376000000000080db63000000000000a776000000000010c676000000000080d2760000000000f0dc630000000000b0d476000000000070dd630000000000c0d476000000000010de9e0000000000f0d476000000000010d576000000000030d576000000000040d576000000000050d576000000000080dd63000000000090dd63000000000060d576000000000070d576000000000080d576000000000090d5760000000000a0d5760000000000b0d5760000000000a0dc760000000000b0de760000000000a0dd630000000000c0e076000000000070e6760000000000b0dd630000000000c0dd630000000000d0dd630000000000e0dd63000000000010df63000000000070df63000000000080df63000000000090df630000000000a0df630000000000f08de500000000008090e5000000000080e6760000000000d0f3760000000000b0df630000000000c0df630000000000d0df630000000000e0df630000000000e0f776000000000020e063000000000000f976000000000010f976000000000050fa76000000000030e063000000000040e063000000000050e063000000000060e063000000000070e0630000000000a00577000000000080e0630000000000d0e0630000000000e0e06300000000008006770000000000500777000000000030e1630000000000a00c730000000000b010730000000000a011730000000000b011730000000000700777000000000090fe720000000000"
+      },
+      "rbx_destination": {
+        "address": "0x2c77c4e0",
+        "readable": true,
+        "hex": "e86a590200000000bf22020000000000000010000000000000f0f41800000000902eb4140000000000000000000000000000000000000000ffffffffffffffffffffffff0000000000de132c00000000b5f60c0005000000f0fd951200000000600096120000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "order": 10,
+      "slot": -1,
+      "guest_pc": "0xcb0f20",
+      "world": "0x2c46e380",
+      "manager": "0x155531e0",
+      "source": "0x2c77c4e0",
+      "neutral_count": 0,
+      "registers": [
+        "0x4498e0",
+        "0x1cf4bb0",
+        "0x1",
+        "0x0",
+        "0x1",
+        "0x0",
+        "0xaaf99f0",
+        "0x7782f3a080",
+        "0x0",
+        "0x63cfb0",
+        "0x0",
+        "0x2db8d460",
+        "0x0",
+        "0x3000080",
+        "0x2c141190",
+        "0x2b33faa0",
+        "0xcaa93d",
+        "0x61",
+        "0xaac1cd0",
+        "0x1",
+        "0xc",
+        "0x5a5a5a5a",
+        "0x0",
+        "0x29bfe540",
+        "0x29bfe540",
+        "0x2fafb70",
+        "0x2fafa78",
+        "0x2fef000",
+        "0x777ff3a000",
+        "0x0",
+        "0x4c5bca4"
+      ],
+      "source_bytes": {
+        "address": "0x2c77c4e0",
+        "readable": true,
+        "hex": "e86a590200000000bf22020000000000000010000000000000f0f41800000000902eb4140000000000000000000000000000000000000000ffffffffffffffffffffffff0000000000de132c00000000b5f60c0005000000f0fd951200000000600096120000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006081c4170000000005000000050000000000000000000000000000000000000000000000000000000000000000000000d0b49e1200000000050000000500000090e6f317000000000b0000000b000000a098c617000000000500000005000000d03c0518000000000400000004000000000000000000000000000000000000003015af15000000002a0000002a000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006f010001000000000010420100000077e90100030000000000000032000000050000000000a04000007041ffffffff0a0000000000a040cdcc8c3f00000000320000003200000032000000320000000000000000000000000000000000d24200000000000000000000000000000000000301000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000090c34e1900000000f3000000f300000000a0b72d0000000030000000300000000000000000000000000000000000000070c74e19000000000100000001000000d0e2442f000000000100000001000000d0254e2c000000000400000004000000e0dd292a00000000040000000400000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008099c6170000000011000000110000000000000000000000000000000000000000d6dd2900000000800000008000000040403a30000000000700000007000000c08e20170000000009000000090000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006d0200000100000001000000ea0700002e0100000100000001000000ea070000"
+      },
+      "source_indirect_300": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_310": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_320": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_330": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_340": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_350": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_360": {
+        "address": "0xf3000000f3",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_370": {
+        "address": "0x3000000030",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_380": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_390": {
+        "address": "0x100000001",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_3a0": {
+        "address": "0x100000001",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_3b0": {
+        "address": "0x400000004",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_3c0": {
+        "address": "0x400000004",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_3d0": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_3e0": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_3f0": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "frame": {
+        "address": "0x2fafa00",
+        "readable": true,
+        "hex": "01000000000000000000000000000000000000000000000000000000000000000000000000000000740069006f006e00003800000000000000fafa02000000005a5a5a5a000000000c00000000000000000000000000000080000003000000009011142c00000000a0fa332b0000000070fbfa02000000003da9ca000000000060fcfa0200000000200000000000000080fcfa02000000000000000000000000f0fcfa020000000000de132c0000000040fcfa020000000001000000000000000000000001000000e8e6132c0000000080000003000000009022992c0000000070fbfa0200000000f70f7300000000000000000000000000e0b923020000000001000000000000000100000000c08c3b50ecd813000000009022992c0000000088edd813000000000000000000000000000000000000000000000000000000005a5a5a5a000000000048642c0000000000de132c000000008c45e30100000000260000000000000040fcfa0200000000"
+      },
+      "url_argument": {
+        "address": "0x2b33faa0",
+        "readable": true,
+        "hex": "75006e007200650061006c000000000043000000000000002000000000000000010000000024000000b0075c00000000f09d332b00000000f080d02a00000000b0b9cf2a00000000c076d02a00000000c300000000000000400000000000000018a93d020000000000d04555000000009010771200000000bc040000bc04000000040000f87f0020000000000200000000000000000000000000000000000000000000000000000000000000000000000000000003000000010000000000000001000000bc04000040a93d0200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003000000"
+      },
+      "url_argument_text": {
+        "address": "0x650072006e0075",
+        "readable": false,
+        "hex": ""
+      },
+      "original_url": {
+        "address": "0x2fb03f0",
+        "readable": true,
+        "hex": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "url_options": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "url_option_0": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "url_option_1": {
+        "address": "0x1583fa30",
+        "readable": true,
+        "hex": "205123020000000001ffdff728080e22a0a26a3400000000700c3e30000000001901e0f72a0888a8000000000000000000000000028a8aa800000000000000000000000000800a82010000000800028800ffdff70228220affffdff7000000802300000000000000ffffdff78282aa02303823020000000000ffdff782a222aa"
+      },
+      "url_option_2": {
+        "address": "0x48535641e5894856",
+        "readable": false,
+        "hex": ""
+      },
+      "url_option_3": {
+        "address": "0x4c1e730259aabb1d",
+        "readable": false,
+        "hex": ""
+      },
+      "url_option_4": {
+        "address": "0x73f3394c08c38348",
+        "readable": false,
+        "hex": ""
+      },
+      "url_option_5": {
+        "address": "0x1d8d48ebebd0ffef",
+        "readable": false,
+        "hex": ""
+      },
+      "url_option_6": {
+        "address": "0x48038b48f8c38348",
+        "readable": false,
+        "hex": ""
+      },
+      "url_option_7": {
+        "address": "0x415beaebd0ff0474",
+        "readable": false,
+        "hex": ""
+      },
+      "r15_source": {
+        "address": "0x2b33faa0",
+        "readable": true,
+        "hex": "75006e007200650061006c000000000043000000000000002000000000000000010000000024000000b0075c00000000f09d332b00000000f080d02a00000000b0b9cf2a00000000c076d02a00000000c300000000000000400000000000000018a93d020000000000d04555000000009010771200000000bc040000bc04000000040000f87f0020000000000200000000000000000000000000000000000000000000000000000000000000000000000000000003000000010000000000000001000000bc04000040a93d020000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000300000070a93d0200000000010000008cdcaf26730000000000000078e5fe549ee874b84083472b000000008084472b000000005085472b000000007086472b000000005087472b000000008088472b00000000508a472b00000000208b472b00000000f08b472b00000000c08c472b000000000000000000000000ffffffff020000003300000000000000ffffffffffffffff5087472b00000000208b472b00000000f08b472b00000000c08c472b0000000073000000000000003000000000000000407ec52a00000000807fc52a000000006080c52a000000003081c52a000000005082c52a000000003083c52a000000000084c52a000000003085c52a00000000a0df552b000000001086c52a00000000bd363365f614331506560881060ba44c230000000000000070000000000000000000e0400000e0400000e0400000e0402300000000000000376c378c0362a2020000803f0000803f0000803f0000803f23010000000000002a893256c49465d3e00f2e0200000000d2bc0100000000001840100000000700a0162114000000005076dd140000000000000000000000000000000000000000ffffffffffffffff3304000000000000607cc52a000000001e1d0b00c602000020cc82120000000090ce8212000000000000000000000000000000000000000010d3332b000000000a0000000c00000080d3332b00000000030000000400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000060fc332b000000000a0000000a000000000000000000000030fe332b0000000000000000000000002088c52a0000000002000000030000000300000094e9f73e9f4d29b365fffff5f300000000000000060cfdd1007076f6b0093a0200000000d3bc0100000000001840100001000700e022061500000000b01ac52a0000000000000000000000000000000000000000ffffffffffffffffd30500000000000030de552b00000000d2280b0029010000e09e83120000000050a1831200000000c0000000040000000300000000000000000101010000000090ff332b000000000400000004000000000000000000000000000000000000000001010100000000b0ff332b00000000040000000400000000000000000000000000000000000000000000000000000000000000000000000045eeba5217878e730000000000000012a8a84b89b83c2bb001342b00000000f002342b00000000d003342b00000000a004342b00000000c005342b00000000a006342b000000007007342b000000005008342b00000000a0df552b000000001086c52a000000006197fec7280a68b257481b95bf3b1b4d2300000000000000700000000000000000004040000040400000404000004040"
+      },
+      "rbx_destination": {
+        "address": "0xc",
+        "readable": true,
+        "hex": "656c662e30fa83150000000030fa831500000000564889e5415653488d1d2a556402483b1dbbaa5902731e4c8d351a556402eb094883c3084c39f3730c488b034885c074efffd0ebeb488d1ddc546402eb0666904883c3f8488b034885c074f44883f8ff7404ffd0ebea5b415e5dc30000000000554889e5415741565350448b374889f34c8d7f08e8e762cf014889dfe8ef62cf01488d3db847cf01e8e362cf01e86effffff4489f74c89fe31d2e8e1e1620189c789c3e8d862cf0189dfe8e1"
+      }
+    },
+    {
+      "order": 11,
+      "slot": -1,
+      "guest_pc": "0x0",
+      "world": "0x2c46e380",
+      "manager": "0x155531e0",
+      "source": "0x2c77c4e0",
+      "neutral_count": 1,
+      "registers": [],
+      "source_bytes": {
+        "address": "0x2c77c4e0",
+        "readable": true,
+        "hex": "e86a590200000000bf22020000000000000010000000000000f0f41800000000902eb4140000000000000000000000000000000000000000ffffffffffffffffffffffff0000000000de132c00000000b5f60c0005000000f0fd951200000000600096120000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006081c4170000000005000000050000000000000000000000000000000000000000000000000000000000000000000000d0b49e1200000000050000000500000090e6f317000000000b0000000b000000a098c617000000000500000005000000d03c0518000000000400000004000000000000000000000000000000000000003015af15000000002a0000002a000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006f010001000000000010420100000077e90100030000000000000032000000050000000000a04000007041ffffffff0a0000000000a040cdcc8c3f00000000320000003200000032000000320000000000000000000000000000000000d24200000000000000000000000000000000000301000000010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000090c34e1900000000f3000000f300000000a0b72d0000000030000000300000000000000000000000000000000000000070c74e19000000000100000001000000d0e2442f000000000100000001000000d0254e2c000000000400000004000000e0dd292a00000000040000000400000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008099c6170000000011000000110000000000000000000000000000000000000000d6dd2900000000800000008000000040403a30000000000700000007000000c08e20170000000009000000090000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006d0200000100000001000000ea0700002e0100000100000001000000ea070000"
+      },
+      "source_indirect_300": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_310": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_320": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_330": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_340": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_350": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_360": {
+        "address": "0xf3000000f3",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_370": {
+        "address": "0x3000000030",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_380": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_390": {
+        "address": "0x100000001",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_3a0": {
+        "address": "0x100000001",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_3b0": {
+        "address": "0x400000004",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_3c0": {
+        "address": "0x400000004",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_3d0": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_3e0": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      },
+      "source_indirect_3f0": {
+        "address": "0x0",
+        "readable": false,
+        "hex": ""
+      }
+    }
+  ],
+  "application_lines": [
+    "T1953_ARMED guest_pc=0xcab1ce host_pc=0x4c3b2cc original=d2951010",
+    "T1953_ARMED guest_pc=0xcb0364 host_pc=0x4c57480 original=d28d3510",
+    "T1953_ARMED guest_pc=0xcb0384 host_pc=0x4c57538 original=d2951010",
+    "T1953_ARMED guest_pc=0xcb0411 host_pc=0x4c57850 original=aa1903f0",
+    "T1953_ARMED guest_pc=0xcb0428 host_pc=0x4c578bc original=aa0f03f0",
+    "T1953_ARMED guest_pc=0xcb0500 host_pc=0x4c57edc original=aa0f03f0",
+    "T1953_ARMED guest_pc=0xcb0af2 host_pc=0x4c5a3a8 original=d29bd210",
+    "T1953_EVENT order=1 slot=-1 guest_pc=0xcab1ce W=0x0 source=0x2c1405c0 neutral=0",
+    "T1953_EVENT order=2 slot=-1 guest_pc=0xcb0f20 W=0x2fdfd290 source=0x2c1405c0 neutral=0",
+    "T1953_EVENT order=3 slot=-1 guest_pc=0xcab1ce W=0x2fdfd290 source=0x2c77c4e0 neutral=0",
+    "T1953_EVENT order=4 slot=-1 guest_pc=0xcb0364 W=0x2c46e380 source=0x2c77c4e0 neutral=0",
+    "T1953_EVENT order=5 slot=-1 guest_pc=0xcb0384 W=0x2c46e380 source=0x2c77c4e0 neutral=0",
+    "T1953_EVENT order=6 slot=-1 guest_pc=0xcb0411 W=0x2c46e380 source=0x2c77c4e0 neutral=0",
+    "T1953_EVENT order=7 slot=-1 guest_pc=0xcb0428 W=0x2c46e380 source=0x2c77c4e0 neutral=0",
+    "T1953_EVENT order=8 slot=-1 guest_pc=0xcb0500 W=0x2c46e380 source=0x2c77c4e0 neutral=0",
+    "T1953_EVENT order=9 slot=-1 guest_pc=0xcb0af2 W=0x2c46e380 source=0x2c77c4e0 neutral=0",
+    "T1953_EVENT order=10 slot=-1 guest_pc=0xcb0f20 W=0x2c46e380 source=0x2c77c4e0 neutral=0",
+    "T1953_EVENT order=11 slot=-1 guest_pc=0x0 W=0x2c46e380 source=0x2c77c4e0 neutral=1"
+  ]
+}
