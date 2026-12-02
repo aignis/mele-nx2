@@ -1,5 +1,6 @@
 /* Host-only bookkeeping. Called exclusively under the existing provider lock.
- * Exact requested size and latest allocation/reallocation caller; no guest bytes changed.
+ * Exact requested size and latest allocation/reallocation caller;
+ * Checked malloc wrapper 0x164a280 uses its caller at guest RSP+16, proven by frozen bytes; no guest bytes changed.
  * No interception of internal same-object realloc calls: outer successful realloc replaces ownership.
  */
 #define OWNER_N (1u<<22)
@@ -16,9 +17,9 @@ static void owners_add(uint64_t p,uint64_t usable,uint64_t n){
  for(uint32_t k=0;k<OWNER_N;k++,i=(i+1)&(OWNER_N-1)){
   struct owner *o=&owners[i];if(o->p==p){owner_duplicate++;return;}
   if(o->p==UINT32_MAX && first==OWNER_N)first=i;
-  if(!o->p){if(first!=OWNER_N)o=&owners[first];*o=(struct owner){(uint32_t)p,owner_route(),usable,n,ctx.caller};owner_live+=usable;owner_blocks++;owner_adds++;return;}
+  if(!o->p){if(first!=OWNER_N)o=&owners[first];*o=(struct owner){(uint32_t)p,owner_route(),usable,n,ctx.owner_caller};owner_live+=usable;owner_blocks++;owner_adds++;return;}
  }
- if(first!=OWNER_N){owners[first]=(struct owner){(uint32_t)p,owner_route(),usable,n,ctx.caller};owner_live+=usable;owner_blocks++;owner_adds++;return;}owner_overflow++;
+ if(first!=OWNER_N){owners[first]=(struct owner){(uint32_t)p,owner_route(),usable,n,ctx.owner_caller};owner_live+=usable;owner_blocks++;owner_adds++;return;}owner_overflow++;
 }
 static void owners_del(uint64_t p){
  uint32_t i=(uint32_t)mix(p>>4)&(OWNER_N-1);

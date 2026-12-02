@@ -1,6 +1,6 @@
 from pathlib import Path
 import subprocess,json,hashlib,sys
-W=Path('/mnt/v/masseffect/wt-e1-native-compose');R=Path('/mnt/v/masseffect/me1-sw2');O=R/'out/t1962-thor-console-load';T=Path('/tmp/me1-build/t1962');D=W/'scripts/t1962';C=sys.argv[1];m=json.loads((O/'manifest.json').read_text());binary_sha=m['binary']['sha256'];O.mkdir(exist_ok=True);T.mkdir(parents=True,exist_ok=True)
+W=Path('/mnt/v/masseffect/wt-e1-native-compose');R=Path('/mnt/v/masseffect/me1-sw2');O=R/'out/t1962b-thor-console-load';T=Path('/tmp/me1-build/t1962');D=W/'scripts/t1962';C=sys.argv[1];m=json.loads((O/'manifest.json').read_text());binary_sha=m['binary']['sha256'];O.mkdir(exist_ok=True);T.mkdir(parents=True,exist_ok=True)
 for p in D.iterdir():
  if p.suffix in [".c",".h"]:assert p.read_bytes()==subprocess.check_output(['git','-C',str(R),'show',C+':scripts/t1962/'+p.name]),p
 cmd=['aarch64-linux-gnu-gcc','-static','-O1','-g',str(D/'test.c'),'-o',str(T/'test')];subprocess.run(cmd,check=True)
@@ -31,7 +31,7 @@ for x in tracks:
  rows=[r for r in owner_rows if r['phase']==x['phase']]
  assert sum(int(r['live']) for r in rows)==int(x['live'])
  assert sum(int(r['blocks']) for r in rows)==int(x['blocks'])
- assert all(r['caller']=='0x123456' for r in rows)
+ assert all(r['caller']==('0xabcdef' if x['phase']=='checked_wrapper_parent' else '0x123456') for r in rows)
 assert {r['route'] for r in owner_rows}>={'1','2','3','4'}
 assert any(r['phase']=='moved' and r['n']=='4096' and r['route']=='4' for r in owner_rows)
 assert not any(r['phase']=='moved' and r['route']=='1' for r in owner_rows)

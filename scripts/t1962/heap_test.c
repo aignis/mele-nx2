@@ -27,5 +27,6 @@ int main(void){
  assert(!lift_fast_heap_free(guest,q,0,0));dispatch("free",guard,0);t1962_cut("freed");
  dispatch("free",q,0);t1962_cut("bad_free");
  uint64_t c=lift_fast_heap_calloc(guest,8,16,0);assert(c&&c!=UINT64_MAX);for(int i=0;i<128;i++)assert(!guest[c+i]);t1962_cut("calloc");assert(lift_fast_heap_realloc(guest,c,0,0)==c);t1962_cut("zero_size_keeps_block");assert(!lift_fast_heap_free(guest,c,0,0));
+ *(uint64_t*)(guest+0x1000)=0x164a28b;*(uint64_t*)(guest+0x1010)=0xabcdef;uint64_t w=dispatch("malloc",77,0);assert(w);t1962_cut("checked_wrapper_parent");dispatch("free",w,0);
  t1962_cut("final");assert(!lift_heap_stats_on);puts("PASS_T1962_REAL_PROVIDER_FAST_AND_HLE");return 0;
 }

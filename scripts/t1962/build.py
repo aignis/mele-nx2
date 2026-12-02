@@ -1,7 +1,7 @@
 """Two incremental providers over T1938; exact corpus, PSF and LR+16 retained."""
 from pathlib import Path
 import sys,json,hashlib,subprocess,shutil,importlib.util,collections
-R=Path('/mnt/v/masseffect/me1-sw2');W=Path('/mnt/v/masseffect/wt-e1-native-compose');O=R/'out/t1962-thor-console-load';T=Path('/tmp/me1-build/t1962');C=sys.argv[1]
+R=Path('/mnt/v/masseffect/me1-sw2');W=Path('/mnt/v/masseffect/wt-e1-native-compose');O=R/'out/t1962b-thor-console-load';T=Path('/tmp/me1-build/t1962');C=sys.argv[1]
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 assert shutil.disk_usage('/mnt/c').free>40e9 and shutil.disk_usage('/mnt/v').free>40e9
 T.mkdir(parents=True,exist_ok=True);O.mkdir(exist_ok=True)
