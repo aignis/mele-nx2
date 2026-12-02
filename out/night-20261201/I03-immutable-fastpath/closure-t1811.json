@@ -1,0 +1,20 @@
+{
+  "task": "T1811",
+  "utc": "2026-12-02T01:59:15.218233+00:00",
+  "verification_sha256": "f3827ff648d754b4f8731b726c826c5b3029056f1cedcdc99a1eee6a28f737fc",
+  "free_bytes": {
+    "/mnt/c": 286624985088,
+    "/mnt/v": 335058829312,
+    "/": 805250015232
+  },
+  "commands": [
+    "python3 compose-t1811.py",
+    "python3 finalize-t1811.py",
+    "python3 providers-t1811.py",
+    "python3 close-t1811.py",
+    "python3 publish-t1811.py"
+  ],
+  "pending": [
+    "Independent final review and ISA; no FTP"
+  ]
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "name": "bare_dispatch_guest.o",
+    "before": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/quota-native/bare_dispatch_guest.o",
+      "sha256": "d998b9a530500cf08f6f321d504ac58941bd8dab9c4aab1f3b4ebf0bd35e384e",
+      "bytes": 4944
+    },
+    "after": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath-on-quota/bare_dispatch_guest.o",
+      "sha256": "e02adab6889a562d8cd0d47ef1c9e39c2294086579f85f01b5d6810f2bbf7b66",
+      "bytes": 5480
+    },
+    "receipt": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath-on-quota/bare_dispatch_guest.o.receipt.json",
+      "sha256": "6cc9e2fc12ddb29c6049e99c92c0db7d79b2316c2b7ccc7065e2713352e75b6a",
+      "bytes": 2980
+    }
+  },
+  {
+    "name": "dispatch_gen.o",
+    "before": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hash/dispatch_gen.o",
+      "sha256": "1f38f809955b6c6db3c5ad9ef02d4266328644df66f42c95a3c132bb8baae038",
+      "bytes": 10248656
+    },
+    "after": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath-on-quota/dispatch_gen.o",
+      "sha256": "e5521d72d9d4bccf5ab1349f868c92196968912907fbd16c2569fc52b77bc002",
+      "bytes": 10248664
+    },
+    "receipt": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath-on-quota/dispatch_gen.o.receipt.json",
+      "sha256": "79f781dd4da0cfd24ba6338f4678abcd1a7d12e097742d9e7a32e8ca0a3013e5",
+      "bytes": 2138
+    }
+  }
+]
