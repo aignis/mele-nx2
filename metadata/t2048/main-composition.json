@@ -1,0 +1,18 @@
+{
+  "command": [
+    "aarch64-linux-gnu-gcc",
+    "-r",
+    "/mnt/v/masseffect/me1-sw2/out/t2048-thor-f1/main.o",
+    "/mnt/v/masseffect/me1-sw2/out/t2048-thor-f1/observer_support.o",
+    "/mnt/v/masseffect/me1-sw2/out/t2048-thor-f1/terminal_record.o",
+    "-o",
+    "/mnt/v/masseffect/me1-sw2/out/t2048-thor-f1/main-effective.o"
+  ],
+  "inputs": {
+    "/mnt/v/masseffect/me1-sw2/out/t2048-thor-f1/main.o": "b6f787a52b183f0c7c24ae9687b9324efc8daee738de59b03873021ecaf00ae9",
+    "/mnt/v/masseffect/me1-sw2/out/t2048-thor-f1/observer_support.o": "53b8ea73329342884a3531f73b85c6fa8ba86eb36819406ff233d715643710a1",
+    "/mnt/v/masseffect/me1-sw2/out/t2048-thor-f1/terminal_record.o": "92a30c00543ac7765bfa33ed7bfafd615b75a320c218198e57e282cb81a460df"
+  },
+  "output": "/mnt/v/masseffect/me1-sw2/out/t2048-thor-f1/main-effective.o",
+  "sha256": "fec3bac16246375c297b1984b69ed3a00a798cf94b1ce215db7aa10c09419b39"
+}

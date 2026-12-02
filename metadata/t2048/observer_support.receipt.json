@@ -1,0 +1,55 @@
+{
+  "schema_version": "2.0",
+  "producer_kind": "compile_wrapper",
+  "producer_tool": "compile_with_receipt.py",
+  "started_utc": "2026-12-02T15:02:29.529606Z",
+  "finished_utc": "2026-12-02T15:02:29.584410Z",
+  "duration_s": 0.054856,
+  "cwd": "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-f2c060",
+  "toolchain": {
+    "compiler_path": "aarch64-linux-gnu-gcc",
+    "compiler_realpath": "/usr/bin/aarch64-linux-gnu-gcc-13",
+    "compiler_sha256": "cd90adc7801f4595267f61a5d25bd3a0c6beb2f9f1f107ab919a97a12972dc9a",
+    "compiler_version": "aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+  },
+  "command": [
+    "aarch64-linux-gnu-gcc",
+    "-g",
+    "-O2",
+    "-c",
+    "/tmp/me1-build/t2048/source/scripts/t2048/observer_support.c",
+    "-o",
+    "/mnt/v/masseffect/me1-sw2/out/t2048-thor-f1/observer_support.o",
+    "-MMD",
+    "-MF",
+    "/tmp/me1-build/t2048/observer_support.d"
+  ],
+  "compile_returncode": 0,
+  "sources": [
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "1157470b3ac88fb78db4a1f2efdb45da910e18d2",
+      "git_path": "scripts/t2048/observer_support.c",
+      "git_blob_oid": "776ab5a696be4d9579f99b3233f155f092d84357",
+      "git_blob_sha256": "d647675ee941404386462d8d707586d724febbda43297566090735037349320d",
+      "local_path": "/tmp/me1-build/t2048/source/scripts/t2048/observer_support.c",
+      "sha256_before": "d647675ee941404386462d8d707586d724febbda43297566090735037349320d",
+      "sha256_after": "d647675ee941404386462d8d707586d724febbda43297566090735037349320d"
+    }
+  ],
+  "headers": [],
+  "depfile": {
+    "path": "/tmp/me1-build/t2048/observer_support.d",
+    "sha256": "2d70635a85768fe3c06c20eb593c1328a7898b88fec96570b7301866f4afb21f",
+    "headers_discovered": []
+  },
+  "transformations": [],
+  "object": {
+    "name": "observer_support.o",
+    "path": "/mnt/v/masseffect/me1-sw2/out/t2048-thor-f1/observer_support.o",
+    "sha256": "53b8ea73329342884a3531f73b85c6fa8ba86eb36819406ff233d715643710a1",
+    "size_bytes": 5600
+  },
+  "receipt_digest_sha256": "0803546fcd72db8686f7d65cccdd92c35155e3d505e9a43eba3d4991754cdbb8"
+}

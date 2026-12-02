@@ -1,0 +1,104 @@
+{
+  "task": "T2048",
+  "status": "LINKED_CPU_THOR_PACKAGE_READY_FOR_E1_NOT_EXECUTED",
+  "utc": "2026-12-02T15:05:13.216532+00:00",
+  "recipient": "E1",
+  "binary": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t2048-thor-f1/lift-host-thor-f1-t2048",
+    "sha256": "de05426a3dbbe5ce1dd7b62e846bb3a5925f13298400de9ead7beb3f372db798",
+    "bytes": 345151064
+  },
+  "manifest": "out/t2048-thor-f1/manifest.json",
+  "manifest_sha256": "0d34ac2e03eadf7fc0165a1762a9a04dc1904f70bdf1fa6e036982908a22d1f6",
+  "environment": {
+    "ME1_ENTRY": "0x80",
+    "ME1_GUEST_IMAGE": "/data/local/tmp/me1-bank/guest_image.bin",
+    "ME1_NATIVE_THREADS": "1",
+    "ME1_YIELD_QUOTA": "4096",
+    "ME1_HLE_LIMIT": "0",
+    "ME1_STOP_AT_PLACEHOLDER": "1",
+    "ME1_HEAP_ALLOC": "1",
+    "ME1_RENDER_STATS": "0",
+    "ME1_PAD_SCRIPT": "0.3-0.8:0x4010+1.2-1.7:0x2040",
+    "ME1_FAST_HLE": "1",
+    "ME1_FAST_TIER2": "1"
+  },
+  "source_repositories": {
+    "me1-sw2": "1157470b3ac88fb78db4a1f2efdb45da910e18d2"
+  },
+  "F1_source": "844e2d30/fea1d058 production;59e6f053 source bytes reused in T2030 Linux objects",
+  "phase_sources": {
+    "1.1": "T2000 dispatch_guest.o retained from57a7502b",
+    "1.2": "466 T1967 objects and final hook-free guest_call retained T2000",
+    "1.3": "T2030 providers and T2039 host shim with current HLE routing; Thor heap adapter",
+    "1.4": "current TLS dispatcher/trampoline; main TLS; T1999 patch applied to intact75320-entry generated table",
+    "1.5": "T2030 current libc,seven routes; explicit Linux activation equivalent to Switch ON"
+  },
+  "input_objects": 513,
+  "replacements": 12,
+  "selected_thread_sha256": "a89edcb7577bb7741879fb51cf924e11f9864d1145db76f73c6ded48bc317388",
+  "selected_trampoline_sha256": "a979fded41aba797c86e605e19c0628334d6416551e43236a7500b63c8d42641",
+  "relocation_audit": {
+    "status": "PASS_LINKED_TLS_CONTRACT",
+    "symbols": {
+      "lift_thread_switches": {
+        "type": "OBJECT",
+        "binding": "GLOBAL",
+        "index": "20",
+        "value": "000000001326a070"
+      },
+      "recomp_lookup_calls": {
+        "type": "TLS",
+        "binding": "GLOBAL",
+        "index": "13",
+        "value": "000000000003a520"
+      },
+      "lift_hle_calls": {
+        "type": "TLS",
+        "binding": "GLOBAL",
+        "index": "13",
+        "value": "000000000003a3e0"
+      },
+      "lift_last_shim": {
+        "type": "TLS",
+        "binding": "GLOBAL",
+        "index": "13",
+        "value": "000000000003a3d8"
+      }
+    },
+    "unresolved_strong": [],
+    "relocations": "Static libc IRELATIVE retained; link succeeded",
+    "executed": false
+  },
+  "table": {
+    "entries": 75320,
+    "unchanged": true,
+    "source_sha256": "a5487af87b7b565df5729a7880f7bff267db773e7a9e91a05007fab314048d73",
+    "patched_sha256": "e7fadab4eff1889060bdaa3a810fd0c86ebe950f0e12650de9d1e18e05acbf66"
+  },
+  "observer": "T1984 typed metadata, MapNOR01 and transform witnesses;15 BRK sites re-resolved and opcode-checked; same semantic-reader out/t1984-witness-v2/semantic-reader",
+  "visibility": "HLE/lookup counters are TLS and diagnostics disabled: mark global HLE/fast/lookup per frame unavailable, never zero; HOST_SUMMARY local thread only. Thread switch counter remains global. Phase marks now native_tid-scoped; legacy cut aggregate removed. Exact a89edcb7 thread dump retains legacy label not-in-HLE, which cannot establish idle or blocking for other native threads.",
+  "Linux_Switch_differences": [
+    "CPU-only; no Vulkan/renderer or physical FPS equivalence",
+    "Inherited Thor1GiB heap,4GiB arena,POSIX files/console saves; Switch heap/platform unchanged",
+    "Linux TPIDR_EL0 and POSIX threads; Switch libnx TLS/platform ABI",
+    "Linux ME1_FAST_HLE=1 and ME1_FAST_TIER2=1 explicit to match Switch defaults",
+    "Inherited T2030 test-flag objects retained by hash: ME1_SERVICE_TEST has no active branch in selected AArch64 provider units; isolated fixtures not linked",
+    "Real terminal sink linked in observer composite, left uninitialized/disabled matching prior no terminal sink; no terminal heartbeat enabled"
+  ],
+  "reproduce": [
+    "python3 scripts/t2048/compose.py 1157470b",
+    "Use scripts/t2021/recipe.json with fresh output/remote directories and this manifest/environment; no old launched marker",
+    "Copy savedata seed from out/t1984-witness-v2/seed to fresh working directory; verify save-inventory.json; never write originals",
+    "E1 performs typed restoration,neutral input,30s stabilization,3x60s and cumulative table before FTP"
+  ],
+  "saves_originals": "out/thor-console-saves-20261202/",
+  "NRO_unchanged": "f1bd614cd22b1f17075a2597d787d57e10f24311e09ed67b5f638eeba02aa264",
+  "device_used": false,
+  "tests_repeated": false,
+  "global_provenance": "PARTIAL inherited corpus generator gap; no global source-to-object PASS",
+  "disk_free_bytes": {
+    "C": 249452892160,
+    "V": 291491020800
+  }
+}

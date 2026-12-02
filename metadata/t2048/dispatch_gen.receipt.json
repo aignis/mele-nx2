@@ -1,0 +1,102 @@
+{
+  "schema_version": "2.0",
+  "producer_kind": "compile_wrapper",
+  "producer_tool": "compile_with_receipt.py",
+  "started_utc": "2026-12-02T15:02:25.170728Z",
+  "finished_utc": "2026-12-02T15:02:27.977497Z",
+  "duration_s": 2.806802,
+  "cwd": "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-f2c060",
+  "toolchain": {
+    "compiler_path": "aarch64-linux-gnu-gcc",
+    "compiler_realpath": "/usr/bin/aarch64-linux-gnu-gcc-13",
+    "compiler_sha256": "cd90adc7801f4595267f61a5d25bd3a0c6beb2f9f1f107ab919a97a12972dc9a",
+    "compiler_version": "aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+  },
+  "command": [
+    "aarch64-linux-gnu-gcc",
+    "-g",
+    "-O2",
+    "-fPIE",
+    "-c",
+    "/tmp/me1-build/t2048/dispatch_gen.c",
+    "-o",
+    "/mnt/v/masseffect/me1-sw2/out/t2048-thor-f1/dispatch_gen.o",
+    "-MMD",
+    "-MF",
+    "/tmp/me1-build/t2048/dispatch_gen.d"
+  ],
+  "compile_returncode": 0,
+  "sources": [
+    {
+      "origin": "generated",
+      "local_path": "/tmp/me1-build/t2048/dispatch_gen.c",
+      "sha256_before": "e7fadab4eff1889060bdaa3a810fd0c86ebe950f0e12650de9d1e18e05acbf66",
+      "sha256_after": "e7fadab4eff1889060bdaa3a810fd0c86ebe950f0e12650de9d1e18e05acbf66"
+    }
+  ],
+  "headers": [],
+  "depfile": {
+    "path": "/tmp/me1-build/t2048/dispatch_gen.d",
+    "sha256": "dfc241d0614fac7a9dd72d66cc4829416ef954a5519e4d878af5b652e196fcd4",
+    "headers_discovered": []
+  },
+  "transformations": [
+    {
+      "name": "T2048-T1999-dispatch-counter",
+      "command": [
+        "python3",
+        "/tmp/me1-build/t2048/source/scripts/t1999/transform.py",
+        "/tmp/me1-build/t2048/source/scripts/patch_dispatch_counter.py",
+        "/tmp/me1-build/t1958/final-src/out/lift-gen/dispatch_gen.c",
+        "/tmp/me1-build/t2048/dispatch_gen.c"
+      ],
+      "started_utc": "2026-12-02T15:02:25.058028Z",
+      "finished_utc": "2026-12-02T15:02:25.151236Z",
+      "returncode": 0,
+      "script": {
+        "origin": "git",
+        "repo": "/mnt/v/masseffect/me1-sw2",
+        "commit": "1157470b3ac88fb78db4a1f2efdb45da910e18d2",
+        "git_path": "scripts/patch_dispatch_counter.py",
+        "git_blob_oid": "6b0e715652dab0ba475d5735addccfb7256d5b47",
+        "git_blob_sha256": "7ff93399ed954a17d84e40d566c6a01407899918945bc1b7f8f84426fd1aeb45",
+        "local_path": "/tmp/me1-build/t2048/source/scripts/patch_dispatch_counter.py",
+        "sha256_before": "7ff93399ed954a17d84e40d566c6a01407899918945bc1b7f8f84426fd1aeb45",
+        "sha256_after": "7ff93399ed954a17d84e40d566c6a01407899918945bc1b7f8f84426fd1aeb45"
+      },
+      "inputs": [
+        {
+          "origin": "local",
+          "local_path": "/tmp/me1-build/t1958/final-src/out/lift-gen/dispatch_gen.c",
+          "sha256_before": "a5487af87b7b565df5729a7880f7bff267db773e7a9e91a05007fab314048d73",
+          "sha256_after": "a5487af87b7b565df5729a7880f7bff267db773e7a9e91a05007fab314048d73"
+        },
+        {
+          "origin": "git",
+          "repo": "/mnt/v/masseffect/me1-sw2",
+          "commit": "1157470b3ac88fb78db4a1f2efdb45da910e18d2",
+          "git_path": "scripts/t1999/transform.py",
+          "git_blob_oid": "34fcf30f92cfe1fa77c5a88cb59e99e67e2fd4a1",
+          "git_blob_sha256": "84f7ad1d318eef6e442256d838909069bf4a2a94cd135288d0e78c2fad89529b",
+          "local_path": "/tmp/me1-build/t2048/source/scripts/t1999/transform.py",
+          "sha256_before": "84f7ad1d318eef6e442256d838909069bf4a2a94cd135288d0e78c2fad89529b",
+          "sha256_after": "84f7ad1d318eef6e442256d838909069bf4a2a94cd135288d0e78c2fad89529b"
+        }
+      ],
+      "outputs": [
+        {
+          "local_path": "/tmp/me1-build/t2048/dispatch_gen.c",
+          "sha256_after": "e7fadab4eff1889060bdaa3a810fd0c86ebe950f0e12650de9d1e18e05acbf66",
+          "size_bytes": 5813123
+        }
+      ]
+    }
+  ],
+  "object": {
+    "name": "dispatch_gen.o",
+    "path": "/mnt/v/masseffect/me1-sw2/out/t2048-thor-f1/dispatch_gen.o",
+    "sha256": "205a4f33c2df0ebe2a0e33ad873e28a8f92a374604b5cd9d3c1e3a45a8bab5fb",
+    "size_bytes": 9198496
+  },
+  "receipt_digest_sha256": "9af49056a91dfea26230af67a20937d0653cc5f5d5252b90be5811b7573dd8e2"
+}
