@@ -55,8 +55,10 @@ def analyze(d, contract):
     kinds={int(v):k for k,v in abi['kind_codes'].items()}
     runtime=json.loads((Path(__file__).resolve().parents[2]/'scripts/t2221/receipt.json').read_text())
     rt_kinds={int(v):k for k,v in runtime['kind_codes'].items()}
+    lifecycle=json.loads((Path(__file__).resolve().parents[2]/'scripts/t2221/lifecycle-receipt.json').read_text())
+    rt_kinds.update({int(v):k for k,v in lifecycle['new_kinds'].items()})
     kinds.update(rt_kinds)
-    rt_rows=[]; rt_pending={}; rt_spans=[]
+    rt_rows=[]; rt_pending={}; rt_spans=[]; native_lifetimes={}
     stacks=collections.defaultdict(list); spans=[]; edges=[]; index=collections.defaultdict(list)
     def identity(r,field,table):
         matches=[x for x in d.get(table,[]) if x.get(field)==r[field] and x.get('start_ns',2**64)<=r['ns']<x.get('end_ns',2**64)]
@@ -68,10 +70,21 @@ def analyze(d, contract):
         if k in rt_kinds:
             # Runtime id/generation occupy renderer batch/frame words: never frame hints.
             row=dict(serial=r['serial'],ns=r['ns'],emitter_tid=r['tid'],kind=rt_kinds[k],id=r['batch'],generation=r['frame'],object=r['object'],value=r['value'])
-            if k in (129,138,141):row['signed_result']=r['value'] if r['value']<2**63 else r['value']-2**64
+            if k in (129,138,141,144):row['signed_result']=r['value'] if r['value']<2**63 else r['value']-2**64
             if k==131:row['causal_wakeup']='no medido'
-            if k in (136,137,138):row['sampled_tid']=r['batch']
+            if k in (136,137,138,143,144,145,146):row['sampled_tid']=r['batch']
             if k==134:row['sampled_tid']=r['value']
+            if k==145:row.update(raw_final_cpu_ticks=r['value'],cpu_ns=None)
+            if k==147:row['tick_frequency_hz']=r['value']
+            if k in (136,137,138,143,144,145,146):
+                nk=(r['batch'],r['frame'],r['object'])
+                native=native_lifetimes.setdefault(nk,dict(sampled_tid=nk[0],generation=nk[1],handle=nk[2],events=[],retirement_observed=False,close_results=[],final_ticks=[],entry=None))
+                native['events'].append(r['serial'])
+                if k==143:native['retirement_observed']=True
+                if k==144:native['close_results'].append(dict(serial=r['serial'],result=row['signed_result']))
+                if k==145:native['final_ticks'].append(dict(serial=r['serial'],ticks=r['value']))
+                if k==146:native['entry']=r['value']
+                # NATIVE snapshots also include retired entries: they never resurrect a lifetime.
             rt_rows.append(row)
             key=(r['tid'],r['batch'],r['frame'],r['object'])
             if k==128:
@@ -103,7 +116,7 @@ def analyze(d, contract):
         for r in st:gaps.append(dict(serial=r['serial'],reason='unpaired begin'))
     for r in rt_pending.values():gaps.append(dict(serial=r['serial'],reason='unpaired runtime wait begin'))
     groups=[dict(tid=k[0],thread_generation=k[1],object=k[2],object_generation=k[3],batch=k[4],frame_hint=k[5],serials=v) for k,v in index.items()]
-    return dict(status='INCOMPLETE' if errors else 'COMPLETE',errors=errors,final_status=s,runtime_event_contract=runtime['event_mapping'],runtime_kind_codes=runtime['kind_codes'],runtime_events=rt_rows,runtime_wait_spans=rt_spans,groups=groups,spans=spans,observed_edges=edges,gaps=gaps,
+    return dict(status='INCOMPLETE' if errors else 'COMPLETE',errors=errors,final_status=s,runtime_event_contract=runtime['event_mapping'],native_lifetimes=list(native_lifetimes.values()),lifecycle_kind_codes=lifecycle['new_kinds'],runtime_kind_codes=runtime['kind_codes'],runtime_events=rt_rows,runtime_wait_spans=rt_spans,groups=groups,spans=spans,observed_edges=edges,gaps=gaps,
         limits=['Frame is epoch hint, not displayed-frame membership','Serial is reservation order, not scheduling/time order','Groups are observed shared identifiers, not proven critical path','Missing lifecycle and unpaired spans remain no medido','No waits inferred by subtraction; no GPU duration inferred from submit'],contract_source=SOURCE)
 
 def main():
