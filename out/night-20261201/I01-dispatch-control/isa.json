@@ -1,0 +1,430 @@
+{
+  "task": "T1797",
+  "status": "PASS_ISA_ONLY",
+  "verdict": "PASS",
+  "global_pass": false,
+  "utc": "2026-12-02T01:27:30.799745+00:00",
+  "hashes": {
+    "artifacts": {
+      "nro": "07be2272ea3355f0d38bccc363c0af52dfd1c3d84a0559617fda49ca3fbc9e54",
+      "elf_raw": "dab3d8c2d99777c00a7945d44482ba8d1c78ba3f59195afb866d31d7ae397481",
+      "elf_final": "17d6475678cab645bee68694745c6e2f7bfb84039c182b75f8d5a0bb1f9827bd",
+      "map": "84f9e0efa67de5f75f29c3bad4598cd42637151a0bb636ed3457f6c396e52dc3",
+      "nacp": "4d6c52fac33aa0e2ba81b6d82cd1614d5c4f939ffd276a07a88e0ffa009f19a4"
+    },
+    "verification": "42208545815f7fdeb56a5a0558c5c270cffc242645dfc30b013b74773bd2be4d",
+    "parent_isa": "7666aa139a0fcab54054184435a5510afd3b75e96f855cd29058b1fd9cd7356c",
+    "auditor": "0c40c3f946e7d863f2bb951fa408d0171466e9a19cee81f743f4b6405913984c"
+  },
+  "scope": "FULL_FINAL_ELF_PLUS_RAW_SWEEP_AND_INCREMENTAL_DISPATCH_RELOCATION_BINDING",
+  "full_elf_audit": {
+    "decoded_words": 44266832,
+    "executable_sections": [
+      "Disassembly of section .fini:",
+      "Disassembly of section .init:",
+      "Disassembly of section .text:"
+    ],
+    "mode": "full llvm-objdump -d; no symbol/address filter",
+    "elf": "/mnt/v/masseffect/me1-sw2/out/night-20261201/I01-dispatch-control/I01-dispatch-control-ME1-nx2.elf",
+    "prohibited": [],
+    "observed_sme_sve": [
+      [
+        "__libgcc_arm_za_disable",
+        "a4f69d4: d503447f     \tsmstop\tza"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6a14: e1206200     \tstr\tza[w15, 0], [x16]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6a18: e1206201     \tstr\tza[w15, 1], [x16, #0x1, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6a1c: e1206202     \tstr\tza[w15, 2], [x16, #0x2, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6a20: e1206203     \tstr\tza[w15, 3], [x16, #0x3, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6a24: e1206204     \tstr\tza[w15, 4], [x16, #0x4, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6a28: e1206205     \tstr\tza[w15, 5], [x16, #0x5, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6a2c: e1206206     \tstr\tza[w15, 6], [x16, #0x6, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6a30: e1206207     \tstr\tza[w15, 7], [x16, #0x7, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6a34: e1206208     \tstr\tza[w15, 8], [x16, #0x8, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6a38: e1206209     \tstr\tza[w15, 9], [x16, #0x9, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6a3c: e120620a     \tstr\tza[w15, 10], [x16, #0xa, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6a40: e120620b     \tstr\tza[w15, 11], [x16, #0xb, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6a44: e120620c     \tstr\tza[w15, 12], [x16, #0xc, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6a48: e120620d     \tstr\tza[w15, 13], [x16, #0xd, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6a4c: e120620e     \tstr\tza[w15, 14], [x16, #0xe, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6a50: e120620f     \tstr\tza[w15, 15], [x16, #0xf, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6a58: 04305a10     \taddsvl\tx16, x16, #0x10"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6a70: 04e0e3f0     \tcntd\tx16"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6a78: d503467f     \tsmstop"
+      ]
+    ],
+    "note": "Compare guarded libgcc and unwinder cntd instructions against accepted 08; five unwinder cntd have no proven guard."
+  },
+  "executable_coverage": {
+    "sections": [
+      {
+        "name": ".text",
+        "bytes": 181284088,
+        "words": 45321022,
+        "aligned": true
+      },
+      {
+        "name": ".init",
+        "bytes": 56,
+        "words": 14,
+        "aligned": true
+      },
+      {
+        "name": ".plt",
+        "bytes": 0,
+        "words": 0,
+        "aligned": true
+      },
+      {
+        "name": ".fini",
+        "bytes": 56,
+        "words": 14,
+        "aligned": true
+      }
+    ],
+    "expected_words": 45321050,
+    "decoded_instruction_words": 44266832,
+    "raw_all_executable_words": 45321050,
+    "full_disassembly_no_filters": true,
+    "note": "Raw sweep includes embedded data; disassembly follows ELF mapping symbols."
+  },
+  "guards": {
+    "readonly_zero": true,
+    "address": "0xaf203e8",
+    "proofs": [
+      {
+        "symbol": "__arm_za_disable",
+        "entry": "0xa4f69b0",
+        "guard_address": "0xaf203e8",
+        "branch_to_ret": "0xa4f69dc"
+      },
+      {
+        "symbol": "__arm_tpidr2_save",
+        "entry": "0xa4f69e0",
+        "guard_address": "0xaf203e8",
+        "branch_to_ret": "0xa4f6a64"
+      }
+    ]
+  },
+  "raw_word_scan": {
+    "words": 45321050,
+    "pattern_counts": {
+      "0xd500401f": 541558,
+      "0xd503447f": 1,
+      "0xe1206200": 1,
+      "0xe1206201": 1,
+      "0xe1206202": 1,
+      "0xe1206203": 1,
+      "0xe1206204": 1,
+      "0xe1206205": 1,
+      "0xe1206206": 1,
+      "0xe1206207": 1,
+      "0xe1206208": 1,
+      "0xe1206209": 1,
+      "0xe120620a": 1,
+      "0xe120620b": 1,
+      "0xe120620c": 1,
+      "0xe120620d": 1,
+      "0xe120620e": 1,
+      "0xe120620f": 1,
+      "0x4305a10": 1,
+      "0x4e0e3f0": 1,
+      "0xd503467f": 1
+    },
+    "hits": [
+      {
+        "address": "0xa4f69d4",
+        "word": "0xd503447f"
+      },
+      {
+        "address": "0xa4f6a14",
+        "word": "0xe1206200"
+      },
+      {
+        "address": "0xa4f6a18",
+        "word": "0xe1206201"
+      },
+      {
+        "address": "0xa4f6a1c",
+        "word": "0xe1206202"
+      },
+      {
+        "address": "0xa4f6a20",
+        "word": "0xe1206203"
+      },
+      {
+        "address": "0xa4f6a24",
+        "word": "0xe1206204"
+      },
+      {
+        "address": "0xa4f6a28",
+        "word": "0xe1206205"
+      },
+      {
+        "address": "0xa4f6a2c",
+        "word": "0xe1206206"
+      },
+      {
+        "address": "0xa4f6a30",
+        "word": "0xe1206207"
+      },
+      {
+        "address": "0xa4f6a34",
+        "word": "0xe1206208"
+      },
+      {
+        "address": "0xa4f6a38",
+        "word": "0xe1206209"
+      },
+      {
+        "address": "0xa4f6a3c",
+        "word": "0xe120620a"
+      },
+      {
+        "address": "0xa4f6a40",
+        "word": "0xe120620b"
+      },
+      {
+        "address": "0xa4f6a44",
+        "word": "0xe120620c"
+      },
+      {
+        "address": "0xa4f6a48",
+        "word": "0xe120620d"
+      },
+      {
+        "address": "0xa4f6a4c",
+        "word": "0xe120620e"
+      },
+      {
+        "address": "0xa4f6a50",
+        "word": "0xe120620f"
+      },
+      {
+        "address": "0xa4f6a58",
+        "word": "0x4305a10"
+      },
+      {
+        "address": "0xa4f6a70",
+        "word": "0x4e0e3f0"
+      },
+      {
+        "address": "0xa4f6a78",
+        "word": "0xd503467f"
+      }
+    ]
+  },
+  "executable_segment_coverage": {
+    "status": "PASS",
+    "executable_segments": [
+      {
+        "address": "0x0",
+        "bytes": 181284200,
+        "section_bytes": 181284200,
+        "padding_bytes": 0,
+        "sections": [
+          ".text",
+          ".init",
+          ".fini"
+        ]
+      }
+    ],
+    "all_executable_segments_covered": true
+  },
+  "preservation": {
+    "status": "PASS",
+    "base": "133",
+    "unchanged_inputs": 545,
+    "LOAD_count": 554,
+    "dispatcher_sha256": "1f38f809955b6c6db3c5ad9ef02d4266328644df66f42c95a3c132bb8baae038",
+    "all_DMB_preserved_by_exact_corpus_hash": true
+  },
+  "linked_dispatcher": {
+    "status": "PASS",
+    "object_sha256": "1f38f809955b6c6db3c5ad9ef02d4266328644df66f42c95a3c132bb8baae038",
+    "entry": "0xa496a60",
+    "bytes": 308,
+    "relocations": [
+      {
+        "offset": 0,
+        "type": 275,
+        "symbol": ".bss",
+        "target": "0xb7597d0"
+      },
+      {
+        "offset": 16,
+        "type": 277,
+        "symbol": ".bss",
+        "target": "0xb7597d0"
+      },
+      {
+        "offset": 36,
+        "type": 275,
+        "symbol": ".rodata",
+        "target": "0xae04380"
+      },
+      {
+        "offset": 44,
+        "type": 275,
+        "symbol": "recomp_dispatch_rows",
+        "target": "0xb3c8390"
+      },
+      {
+        "offset": 60,
+        "type": 277,
+        "symbol": ".rodata",
+        "target": "0xae04380"
+      },
+      {
+        "offset": 64,
+        "type": 277,
+        "symbol": "recomp_dispatch_rows",
+        "target": "0xb3c8390"
+      },
+      {
+        "offset": 136,
+        "type": 277,
+        "symbol": "recomp_dispatch_rows",
+        "target": "0xb3c8390"
+      },
+      {
+        "offset": 200,
+        "type": 277,
+        "symbol": "recomp_dispatch_rows",
+        "target": "0xb3c8390"
+      },
+      {
+        "offset": 272,
+        "type": 283,
+        "symbol": "recomp_note_target",
+        "target": "0xa4902c0"
+      }
+    ]
+  },
+  "linked_rows_index": {
+    "status": "PASS",
+    "row_relocations": 75320,
+    "index_bytes": 1048576,
+    "index_sha256": "52cc7702bd0d60a2dc3b0216541067b6db7f4cb3f0b39370ce6aaa2d8e31c5b5"
+  },
+  "binding": {
+    "status": "PASS",
+    "segments": [
+      {
+        "offset": 0,
+        "bytes": 181284864,
+        "elf_bytes": 181284200,
+        "header_skip": 128,
+        "padding_zero": true
+      },
+      {
+        "offset": 181284864,
+        "bytes": 6676480,
+        "elf_bytes": 6672984,
+        "header_skip": 0,
+        "padding_zero": true
+      },
+      {
+        "offset": 187961344,
+        "bytes": 2686976,
+        "elf_bytes": 2683480,
+        "header_skip": 0,
+        "padding_zero": true
+      }
+    ],
+    "excluded": "First 128 bytes are generated NRO header; all remaining mapped bytes verified"
+  },
+  "evidence": {
+    "out/night-20261201/I01-dispatch-control/isa-evidence-t1797/scan.py": "d7631f5936dbc538c8ef495f3ac550a5231f08945213e0edeb87ee16fe0f2937",
+    "out/night-20261201/I01-dispatch-control/isa-evidence-t1797/full-elf.log": "61901e344ac365f42c832645f639397d04928137b47028c4251d63d101ccf429",
+    "out/night-20261201/I01-dispatch-control/isa-evidence-t1797/binding.py": "b13879657fb6a47696992d18e50e2758ca9480d156846f34475d435362eb5069",
+    "out/night-20261201/I01-dispatch-control/isa-evidence-t1797/input-preservation.json": "ecd3dfe9539b665ddbca630550a3980f2bb102ed983f46e81b3f690a8496dad5",
+    "out/night-20261201/I01-dispatch-control/isa-evidence-t1797/nro-elf-binding.json": "24326e3d2c457b2ef8f746f45f8607a800af722fa957e8e960f7dd370d20550b",
+    "out/night-20261201/I01-dispatch-control/isa-evidence-t1797/segment-coverage.json": "5e4454baa6d57dd97c33dc5bc67412426bc15d58ade3cfc2e5ae05c74d07bca8",
+    "out/night-20261201/I01-dispatch-control/isa-evidence-t1797/linked-dispatcher.json": "0ecb85ec7bd79ed941370dbcf89b615693b6f99d409b33ee1980ae4269c96208",
+    "out/night-20261201/I01-dispatch-control/isa-evidence-t1797/linked-table-index.json": "f66484e0ac2492f0d10435a12d863f2cf90199a2ca0b5b8e7558032eb5cf50b9",
+    "out/night-20261201/I01-dispatch-control/isa-evidence-t1797/libgcc-final.json": "19328e1f6e5c84a1885759ff33357b6d1c118acd4e79e4f1aff7da02792e0ad2",
+    "out/night-20261201/I01-dispatch-control/isa-evidence-t1797/finalize.py": "5e3c50cd69eeffccd90df936b8503da0d0cfcc580d885c74752e019d2807cc96",
+    "out/night-20261201/I01-dispatch-control/isa-evidence-t1797/publish.py": "0bda05141b6f5a51c0345437960b4bfe23da6e8123b7b05b4e00beb69acff2f6",
+    "out/night-20261201/I01-dispatch-control/isa-evidence-t1797/isa.json": "fcc032bd33f85660bdf69e89d959916037cbabfc54b9571d279c6a3c6d866a27",
+    "out/night-20261201/I01-dispatch-control/isa-evidence-t1797/coverage.json": "e8c631bd1b8598b38c8020741b68ecd9fefd80afcd26deffe336b71769f14e95",
+    "out/night-20261201/I01-dispatch-control/isa-evidence-t1797/raw-word-scan.json": "e55c79412026696d8006ee61addd09a33e1f608eec3bb8d94df2b8312e43b1f9",
+    "out/night-20261201/I01-dispatch-control/isa-evidence-t1797/__arm_za_disable.dis": "7bbb26880f051255e06b5cad472ed8bf0241d5ff97407ed8e933e2b90663df8b",
+    "out/night-20261201/I01-dispatch-control/isa-evidence-t1797/__arm_tpidr2_save.dis": "fd8e64f43f09851732567edba4f7382c599e4268f5e2c490f4e85404740e4fca",
+    "out/night-20261201/I01-dispatch-control/isa-evidence-t1797/guards.json": "1f68269db4d77f303e65472d0b3b4de9d0452c8733c5f3a1ed6c2b97675ecf53"
+  },
+  "composition_evidence": {
+    "out/night-20261201/I01-dispatch-control/preflight.json": "5a5dfbbc15c3356ef28345e4e612fc70b6180f33aa5c69e970d1c855466b2276",
+    "out/night-20261201/I01-dispatch-control/frozen-inputs.json": "be6d20cf08c5b2dc4fd55f4ae3a064d6a449a2824db104bb7f4e0bf0c585d541",
+    "out/night-20261201/I01-dispatch-control/crt-inputs.json": "65856e26185c124d6a44f950f1a1018a673cdfe4d0dc3817b36cb4c4bed77596",
+    "out/night-20261201/I01-dispatch-control/provider-map.json": "b351a8992cf89d3c4c8e9ef88af06b5d04a1d281e0dba6b3561b7681fcb769da",
+    "out/night-20261201/I01-dispatch-control/producer/compile-receipt.json": "fbdff8fdf26e5afdb64248ba2aa77d6ea5fb9271a0e9272d6a7af8d994c72e92",
+    "out/night-20261201/I01-dispatch-control/producer/compose-recipe.json": "e39ffc10c0a5b06cdb7a6432b6a6ddc49b2a6cc2605795ebdceb2ad9ccc4d977",
+    "out/night-20261201/I01-dispatch-control/libgcc-final-offsets.json": "0c9fcebcbeb7de2bd9a9d3b582bf7180c3183713cd81f664c05a5130158768ea"
+  },
+  "candidate_modified": false,
+  "physical_validation": false,
+  "limits": [
+    "ISA compatibility only; no physical startup, performance, functional correctness or memory-ordering proof",
+    "PARTIAL_DIAGNOSTIC inherited source-object provenance; exact hash preservation does not prove complete source-object correspondence",
+    "20 SME/SVE observations exclusively in readonly-zero guarded libgcc helpers; no unwinder cntd exception",
+    "First 128 NRO bytes are generated header; all remaining mapped bytes and zero alignment padding match ELF",
+    "Independent adversarial/startup review remains separate; no compilation, link, repeated functional banks or FTP"
+  ]
+}
