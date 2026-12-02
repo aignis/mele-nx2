@@ -1,0 +1,53 @@
+{
+  "task": "T2109",
+  "base_commit": "17feab403969d90aca6a0e206d6b1325fe2f4a70",
+  "base_source": "renderer/base133/layers/10/vk_instance.cpp",
+  "base_lf_sha256": "e2a6bf315fb47b834b268c862c8ac3c20d1cc20dc31c615f6bc4993368db3cf5",
+  "e2_existing_source": "/home/icasula/e3-t5-f952-20261123/upstream/src/video_core/renderer_vulkan/vk_instance.cpp",
+  "e2_upstream_commit": "f952ac205b8b31f52e47c37a15e0b22b9558f2aa",
+  "e2_source_sha256": "d2da4cc1d10419fcd02f776e64dc5e21706df75fbd63521855b5e9fec7e2dfaa",
+  "e2_link_evidence": "out/t2106-linux/mapping.map:10531 identifies CMakeFiles/shadps4.dir/src/video_core/renderer_vulkan/vk_instance.cpp.o; inherited object source provenance not independently certified",
+  "verified": [
+    "T2099 staged instance/platform source hashes equal base133 Git source bytes after CRLF normalization",
+    "Both contracts require API1.3 and four extensions; all advertised",
+    "71 device-chain feature assignments extracted per contract",
+    "No writes or new executables on Thor"
+  ],
+  "unknown_required": [
+    "robustBufferAccess2",
+    "robustImageAccess2",
+    "nullDescriptor",
+    "vertexAttributeInstanceRateDivisor"
+  ],
+  "unknown_optional_enabled_true": [
+    "customBorderColors",
+    "customBorderColorWithoutFormat",
+    "depthClipControl",
+    "depthClipEnable",
+    "vertexInputDynamicState",
+    "provokingVertexLast",
+    "minLod"
+  ],
+  "absent_capabilities": [
+    "shaderStorageImageMultisample",
+    "shaderFloat64",
+    "shaderInt64",
+    "shaderBufferInt64Atomics",
+    "shaderSharedInt64Atomics",
+    "shaderOutputLayer"
+  ],
+  "absent_policy": "All six copied from queried support into device request, not forced true. Int64/Float64 support propagates into shader profile in vk_pipeline_cache.cpp. No universal rendering correctness claim.",
+  "presentation_evidence": [
+    "backend.cpp:476 constructs Instance; backend.cpp:487 constructs Swapchain unconditionally",
+    "vk_platform.cpp:439 CreateSurface Linux branch implements Win32/Xlib/Wayland/Metal, no Android; rejects null surface at line496",
+    "sdl_window.h:40 Linux WindowSystemType has no Android",
+    "Headless Instance constructor is enumeration path, not proof replay can run without Swapchain"
+  ],
+  "status": "REQUIREMENT_MATRIX_COMPLETE_COMPATIBILITY_UNACCREDITED",
+  "next_gate": "Need read-only vkGetPhysicalDeviceFeatures2 extension-bit query in an already available Android-capable tool, or separately authorized native probe; no false bit inferred from omitted data.",
+  "immutable": "F1 and 997a6d1b unchanged; no backend adaptation, installation, or device configuration",
+  "artifacts": {
+    "base133.json": "e56bf9bb64cfd3c8ed1b741688473cd2a78dbba4a18cd70e06af230237d7c226",
+    "e2-existing-link.json": "2658263506dcf9980b10fe5f9f6ab22c7a8ce1d35a87aa26ae6633befd5b5940"
+  }
+}
