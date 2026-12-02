@@ -1,0 +1,479 @@
+{
+  "task": "T2253",
+  "status": "PASS_ISA_ONLY",
+  "global_pass": false,
+  "utc": "2026-12-02T21:53:16.332589+00:00",
+  "reference": "ccb764cb8240218f750560ae4c4bdbf2c581d6fc7ed1f54cb384f42f22113bd2",
+  "artifacts": {
+    "F2-hilos-ABI2-ME1.elf": "d10cf72a37ccaa4b31f9bb00a1704db6d57792f9d52edd71c426ef005c7d0702",
+    "F2-hilos-ABI2-ME1-nx2.elf": "4d7bbd3801b03cc757af44d04cbbff2903ab806571d38f9efc3e9a2595212d3c",
+    "F2-hilos-ABI2-ME1.nro": "95e1763093c174dc67b7f1719813e5c2b6aa013fdabc486cbaa754a837c415b0",
+    "F2-hilos-ABI2-ME1.map": "0a1c5bf248491f693b126f8b73bbc152df7afb86f78978c679da8579dc182c85"
+  },
+  "verification_sha256": "29d869776a29e4565def319f0472e6d80a540e51cbdbfc962d0cd381fc8ea1b3",
+  "link_index_sha256": "d879ea77b44e264eef373ac5522d3f038c7f0222977169fff895924ce7247d86",
+  "ordered_LOAD_count": 558,
+  "unique_inputs": 555,
+  "unchanged_direct_inputs": 535,
+  "changed_objects": [
+    {
+      "owner": "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/runtime_lift.o",
+      "sha256": "0404eb364c57775502857bd8ff86b5496545b1e527a00b6e0b744182de6faff6",
+      "decoded_words": 887,
+      "report": "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/isa-evidence-t2253/object-00.json"
+    },
+    {
+      "owner": "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/lift_sync.o",
+      "sha256": "44b6d5aee3a240f4e455539d7875be44d55e88d9c771e1cfd28711d93b72d3b7",
+      "decoded_words": 766,
+      "report": "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/isa-evidence-t2253/object-01.json"
+    },
+    {
+      "owner": "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/lift_dispatch.o",
+      "sha256": "b29175187c337bd180cc8596e1c5701bc19ee03493e882be068ac1bcdf52e60f",
+      "decoded_words": 1316,
+      "report": "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/isa-evidence-t2253/object-02.json"
+    },
+    {
+      "owner": "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/lift_videoout.o",
+      "sha256": "48bc5157be646a5ac28bf8eba69166d4bae5dbbc2fe696868fa69da22e0c9f35",
+      "decoded_words": 2289,
+      "report": "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/isa-evidence-t2253/object-03.json"
+    },
+    {
+      "owner": "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/lift_equeue.o",
+      "sha256": "fcf0f91f6567caf77217802cfdc6fc4648fc337165b986fb69629f2ded294fdf",
+      "decoded_words": 1721,
+      "report": "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/isa-evidence-t2253/object-04.json"
+    },
+    {
+      "owner": "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/lift_pm4_queue.o",
+      "sha256": "d8521900072dffaebb58e8ee023c30c8b6143bba0f9df1c99c6d619889e4ce55",
+      "decoded_words": 671,
+      "report": "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/isa-evidence-t2253/object-05.json"
+    },
+    {
+      "owner": "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/lift_overlay.o",
+      "sha256": "894ffc66ae17fbe8766aff492aaed105e1852740f5407cdcf9ce247a8096beb6",
+      "decoded_words": 2607,
+      "report": "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/isa-evidence-t2253/object-06.json"
+    },
+    {
+      "owner": "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/lift_hle_io.o",
+      "sha256": "4d7bc035cbfc80266fac6ddad236c815631c6bc8ff8c143d676b11340e60adb1",
+      "decoded_words": 3147,
+      "report": "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/isa-evidence-t2253/object-07.json"
+    },
+    {
+      "owner": "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/sw_libc_shims.o",
+      "sha256": "4fb616da118362f739f3d4646ff72dc5b6827bab3128b10785602a2b7f924f9a",
+      "decoded_words": 16226,
+      "report": "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/isa-evidence-t2253/object-08.json"
+    },
+    {
+      "owner": "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/lift_threads.o",
+      "sha256": "a083ae1ab0091d0ff1b2946509854f719fe677f924be4b6997f11b0aa1986568",
+      "decoded_words": 7508,
+      "report": "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/isa-evidence-t2253/object-09.json"
+    },
+    {
+      "owner": "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/lift_2c0.o",
+      "sha256": "7b8d2d8b68460d8fcc4f86edd2e6eabca4f8a3f3dc5b83dfd5016ae4cb374309",
+      "decoded_words": 540,
+      "report": "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/isa-evidence-t2253/object-10.json"
+    },
+    {
+      "owner": "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/lift_nro_io.o",
+      "sha256": "2cef667084b2e5f263e3ce9ceaf138f10b1afc505fdbd66f3766dc56b8385be2",
+      "decoded_words": 3117,
+      "report": "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/isa-evidence-t2253/object-11.json"
+    },
+    {
+      "owner": "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/lift_render_job.o",
+      "sha256": "b46896fda9df76866c452d177926834a826bf96b1cf1e0030e9f913122bd199f",
+      "decoded_words": 705,
+      "report": "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/isa-evidence-t2253/object-12.json"
+    },
+    {
+      "owner": "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/lift_videocore_bridge.o",
+      "sha256": "97a0a95d51137d06333c176fd6885ad5c9d9547dc87dd754cd21e2d87be60405",
+      "decoded_words": 857,
+      "report": "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/isa-evidence-t2253/object-13.json"
+    },
+    {
+      "owner": "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/lift_heap.o",
+      "sha256": "8a7fb206f31d165bda972753ccc759610e111bd315fe1e627d4d0ac3023db229",
+      "decoded_words": 1614,
+      "report": "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/isa-evidence-t2253/object-14.json"
+    },
+    {
+      "owner": "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/lift_runtime_trace_sink.o",
+      "sha256": "a22583a0a0f112789ec9cda0dc1584a973f1f6b29871b13e5ed1ade560cd2fc3",
+      "decoded_words": 148,
+      "report": "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/isa-evidence-t2253/object-15.json"
+    },
+    {
+      "owner": "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/lift_runtime_trace_thread_wrap.o",
+      "sha256": "8d0fec9522b7127d8c7d2d0844f072a00c957192619d7e2d8acf7acc9394e9df",
+      "decoded_words": 55,
+      "report": "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/isa-evidence-t2253/object-16.json"
+    },
+    {
+      "owner": "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/lift_trace_capture.o",
+      "sha256": "cf9008ef9b90a8d22ad7c1f63d30b0194ea4405a28c1aa61da74cff0f2c54e90",
+      "decoded_words": 839,
+      "report": "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/isa-evidence-t2253/object-17.json"
+    },
+    {
+      "owner": "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/lift_trace_capture_switch.o",
+      "sha256": "ea4663d73780bd63d3941e4156cd0b0e46241654e600fdab55f9457649d8e70f",
+      "decoded_words": 99,
+      "report": "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/isa-evidence-t2253/object-18.json"
+    },
+    {
+      "owner": "/mnt/v/masseffect/me1-sw2/out/t2234-trace-switch/libvideocore-thread-trace.a(backend.cpp.o)",
+      "sha256": "4b3b54af5ed3e3495ae4b8234be694045dbc5b3d124fb0fc238c06f4667392d4",
+      "decoded_words": 39550,
+      "report": "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/isa-evidence-t2253/object-19.json"
+    },
+    {
+      "owner": "/mnt/v/masseffect/me1-sw2/out/t2234-trace-switch/libvideocore-thread-trace.a(src__video_core__buffer_cache__buffer_cache.cpp.o)",
+      "sha256": "1649cc774647b1f507da7ba2da757ab0bec3e42a2b6b747f746db35fdd3ea352",
+      "decoded_words": 56315,
+      "report": "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/isa-evidence-t2253/object-20.json"
+    },
+    {
+      "owner": "/mnt/v/masseffect/me1-sw2/out/t2234-trace-switch/libvideocore-thread-trace.a(src__video_core__amdgpu__liverpool.cpp.o)",
+      "sha256": "c6537db7b4cfdedfbe658da64d2fb4b6ee3b16e9e1075a7de739b737dda60772",
+      "decoded_words": 38603,
+      "report": "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/isa-evidence-t2253/object-21.json"
+    },
+    {
+      "owner": "/mnt/v/masseffect/me1-sw2/out/t2234-trace-switch/libvideocore-thread-trace.a(src__video_core__renderer_vulkan__vk_scheduler.cpp.o)",
+      "sha256": "30ba3595c1aea61270d34fef2cd1bd08c16d914b6a50c211022d7e864b5eec06",
+      "decoded_words": 44058,
+      "report": "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/isa-evidence-t2253/object-22.json"
+    },
+    {
+      "owner": "/mnt/v/masseffect/me1-sw2/out/t2234-trace-switch/libvideocore-thread-trace.a(src__video_core__renderer_vulkan__vk_rasterizer.cpp.o)",
+      "sha256": "c90d2223a13da4a0bf04c256bed0aeeb52d14d2f4e2b274e3b8b72d4b6c45323",
+      "decoded_words": 36979,
+      "report": "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/isa-evidence-t2253/object-23.json"
+    },
+    {
+      "owner": "/mnt/v/masseffect/me1-sw2/out/t2234-trace-switch/libvideocore-thread-trace.a(src__video_core__renderer_vulkan__vk_pipeline_cache.cpp.o)",
+      "sha256": "e8706028826d3e55b32e7672004d299f81ae0e4b188bdeb128b2cf10f4bde3cd",
+      "decoded_words": 49188,
+      "report": "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/isa-evidence-t2253/object-24.json"
+    }
+  ],
+  "archive_counts": [
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2234-trace-switch/libvideocore-thread-trace.a",
+      "members": 187,
+      "unchanged": 181
+    }
+  ],
+  "coverage": {
+    "sections": [
+      {
+        "name": ".text",
+        "bytes": 174425912,
+        "words": 43606478,
+        "aligned": true
+      },
+      {
+        "name": ".init",
+        "bytes": 56,
+        "words": 14,
+        "aligned": true
+      },
+      {
+        "name": ".plt",
+        "bytes": 0,
+        "words": 0,
+        "aligned": true
+      },
+      {
+        "name": ".fini",
+        "bytes": 56,
+        "words": 14,
+        "aligned": true
+      }
+    ],
+    "expected_words": 43606506,
+    "decoded_instruction_words": 43533235,
+    "raw_all_executable_words": 43606506,
+    "full_disassembly_no_filters": true,
+    "note": "Raw sweep includes embedded data; disassembly follows ELF mapping symbols."
+  },
+  "guards": {
+    "readonly_zero": true,
+    "address": "0xa796f88",
+    "proofs": [
+      {
+        "symbol": "__arm_za_disable",
+        "entry": "0x9e687d0",
+        "guard_address": "0xa796f88",
+        "branch_to_ret": "0x9e687fc"
+      },
+      {
+        "symbol": "__arm_tpidr2_save",
+        "entry": "0x9e68800",
+        "guard_address": "0xa796f88",
+        "branch_to_ret": "0x9e68884"
+      }
+    ]
+  },
+  "raw_scan": {
+    "words": 43606506,
+    "pattern_counts": {
+      "0xd500401f": 541558,
+      "0xd503447f": 1,
+      "0xe1206200": 1,
+      "0xe1206201": 1,
+      "0xe1206202": 1,
+      "0xe1206203": 1,
+      "0xe1206204": 1,
+      "0xe1206205": 1,
+      "0xe1206206": 1,
+      "0xe1206207": 1,
+      "0xe1206208": 1,
+      "0xe1206209": 1,
+      "0xe120620a": 1,
+      "0xe120620b": 1,
+      "0xe120620c": 1,
+      "0xe120620d": 1,
+      "0xe120620e": 1,
+      "0xe120620f": 1,
+      "0x4305a10": 1,
+      "0x4e0e3f0": 1,
+      "0xd503467f": 1
+    },
+    "hits": [
+      {
+        "address": "0x9e687f4",
+        "word": "0xd503447f"
+      },
+      {
+        "address": "0x9e68834",
+        "word": "0xe1206200"
+      },
+      {
+        "address": "0x9e68838",
+        "word": "0xe1206201"
+      },
+      {
+        "address": "0x9e6883c",
+        "word": "0xe1206202"
+      },
+      {
+        "address": "0x9e68840",
+        "word": "0xe1206203"
+      },
+      {
+        "address": "0x9e68844",
+        "word": "0xe1206204"
+      },
+      {
+        "address": "0x9e68848",
+        "word": "0xe1206205"
+      },
+      {
+        "address": "0x9e6884c",
+        "word": "0xe1206206"
+      },
+      {
+        "address": "0x9e68850",
+        "word": "0xe1206207"
+      },
+      {
+        "address": "0x9e68854",
+        "word": "0xe1206208"
+      },
+      {
+        "address": "0x9e68858",
+        "word": "0xe1206209"
+      },
+      {
+        "address": "0x9e6885c",
+        "word": "0xe120620a"
+      },
+      {
+        "address": "0x9e68860",
+        "word": "0xe120620b"
+      },
+      {
+        "address": "0x9e68864",
+        "word": "0xe120620c"
+      },
+      {
+        "address": "0x9e68868",
+        "word": "0xe120620d"
+      },
+      {
+        "address": "0x9e6886c",
+        "word": "0xe120620e"
+      },
+      {
+        "address": "0x9e68870",
+        "word": "0xe120620f"
+      },
+      {
+        "address": "0x9e68878",
+        "word": "0x4305a10"
+      },
+      {
+        "address": "0x9e68890",
+        "word": "0x4e0e3f0"
+      },
+      {
+        "address": "0x9e68898",
+        "word": "0xd503467f"
+      }
+    ]
+  },
+  "full_elf": {
+    "decoded_words": 43533235,
+    "executable_sections": [
+      "Disassembly of section .fini:",
+      "Disassembly of section .init:",
+      "Disassembly of section .text:"
+    ],
+    "mode": "full llvm-objdump -d; no symbol/address filter",
+    "elf": "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/F2-hilos-ABI2-ME1-nx2.elf",
+    "prohibited": [],
+    "observed_sme_sve": [
+      [
+        "__libgcc_arm_za_disable",
+        "9e687f4: d503447f     \tsmstop\tza"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "9e68834: e1206200     \tstr\tza[w15, 0], [x16]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "9e68838: e1206201     \tstr\tza[w15, 1], [x16, #0x1, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "9e6883c: e1206202     \tstr\tza[w15, 2], [x16, #0x2, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "9e68840: e1206203     \tstr\tza[w15, 3], [x16, #0x3, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "9e68844: e1206204     \tstr\tza[w15, 4], [x16, #0x4, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "9e68848: e1206205     \tstr\tza[w15, 5], [x16, #0x5, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "9e6884c: e1206206     \tstr\tza[w15, 6], [x16, #0x6, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "9e68850: e1206207     \tstr\tza[w15, 7], [x16, #0x7, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "9e68854: e1206208     \tstr\tza[w15, 8], [x16, #0x8, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "9e68858: e1206209     \tstr\tza[w15, 9], [x16, #0x9, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "9e6885c: e120620a     \tstr\tza[w15, 10], [x16, #0xa, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "9e68860: e120620b     \tstr\tza[w15, 11], [x16, #0xb, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "9e68864: e120620c     \tstr\tza[w15, 12], [x16, #0xc, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "9e68868: e120620d     \tstr\tza[w15, 13], [x16, #0xd, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "9e6886c: e120620e     \tstr\tza[w15, 14], [x16, #0xe, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "9e68870: e120620f     \tstr\tza[w15, 15], [x16, #0xf, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "9e68878: 04305a10     \taddsvl\tx16, x16, #0x10"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "9e68890: 04e0e3f0     \tcntd\tx16"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "9e68898: d503467f     \tsmstop"
+      ]
+    ],
+    "note": "Compare guarded libgcc and unwinder cntd instructions against accepted 08; five unwinder cntd have no proven guard."
+  },
+  "proof_sha256": {
+    "__arm_tpidr2_save.dis": "d9c228b2af789e01a5e3acad2d1ca805213de28846e7e5949a6bdd1752c631b7",
+    "__arm_za_disable.dis": "7a4ef45d445621032c570f21f9b25d61c86adf7f9b9cde10da517003372e2647",
+    "changed-input-binding.json": "c57370584214cd1005936698d2cfbeba0053edf3761544ee52e48f99ea24252d",
+    "coverage.json": "aee0776e000b9297512cec04ad3b1b8ae7640ee2c8f6143bde819ff4dc15792b",
+    "full-elf.log": "61901e344ac365f42c832645f639397d04928137b47028c4251d63d101ccf429",
+    "guards.json": "0bfed1d16fcfa762ae03a7e7b414d9f743e0a30efbd7fe262c7545a44c988c51",
+    "identity-summary.json": "63268fc0fe0c173ac8907a6a127a5e28500f525d85c876f422ffec7b67ce515a",
+    "input-delta.json": "2d1a719e1c6958316ab8ae76ca21e629d9d44a69649fca9d6df3096aa9e6f25f",
+    "isa.json": "2ebc2691d6e17aeb5dd2e917065a31a2485b53ffac4f7068df60560a8a310298",
+    "libgcc-final.json": "d04571b6fcd01919b74b48e70eba1859cf4a8d0788284027392c86abd2cf60b3",
+    "nro-elf-binding.json": "6c2c6b86629e632ebc305d0d43240f12a354ca84b2193a14d9ad5d839ebde24b",
+    "object-00.json": "533e4e0b9f6ed29a6f6900f0b1cc9e45205e6587b8957ce06e1b16ddcf9c54ca",
+    "object-01.json": "9ec2000d47dbcc7a72ec044015a4edff9159638645837b43e585c08c33c72a89",
+    "object-02.json": "4224b441567aec185f3e97b99e37bf982ea233dce66e99f8dfff75e990da8006",
+    "object-03.json": "e0e6f6122cc356d1400260edf30070f9725e2ac7c596239f9552ccd93b2678a4",
+    "object-04.json": "41cec8cd09d4c333777f6705e6f6196088dd74bcb66cdf2b656b227e41f50299",
+    "object-05.json": "b6d510a53bf2abeecadba7b70e425413459f508a4a83e41c1345a2ff0fdd001d",
+    "object-06.json": "0603a33e954baeb3c8b6ad1e53a3f739c61c35171554d1bf10ea9cb1214c0a79",
+    "object-07.json": "e469b3cf9a82314493465bc28e4351d7dad860dfc249154600b3e89374c0bd6d",
+    "object-08.json": "ddf22e455870e590a24a81dd9056379a00c5e17a54be1fec1d875ef84f855ed3",
+    "object-09.json": "a59112b7f4df9b4ea9febc9298a0fd571e1a9a74d0bd48ecc7127cbc6485ac44",
+    "object-10.json": "6c4421967f4c8251f233239be7ae639c7bdc8194fdce2b1a58dc4be9e79096f4",
+    "object-11.json": "4ad351106dc5eb19e2c9464beebb11afd47fea43fd820cff5526a98069af846d",
+    "object-12.json": "f1f113865da317edc774b9c52ace39c2bc11152b95e5f00e579cb45d34b26ccf",
+    "object-13.json": "f4a34e05e348f038e4eac1b44b0f14224053cfd29e3ace8992715117d59363e6",
+    "object-14.json": "a3db8dc616580ce44a2f61aa3b4206e5ec52e5c191a661416c3bb438cd308767",
+    "object-15.json": "22b95895db04d628007b50406383dc7198cc7a133c13e8acc21184fb92f76633",
+    "object-16.json": "8114d3887f76395ba1aa3d0e9bd8406293cbc3f56f17e3f40428ed63cdfccc71",
+    "object-17.json": "4218c07de5d642e12d430ab0cc6c3522f6c0c361df76f002e81753375def22c1",
+    "object-18.json": "8dedad3998bf676cf9168d4fcdb2bbc58047381a7cc7cad2e25aa7a83c6b520c",
+    "object-19.json": "52a33b4babc6c20841bb30eb6ee7af908d831132845b6af911ac7e33b723eddc",
+    "object-20.json": "8d35e925581d0ad512ea8e7abafc4c8f8524e4f34cdd8f5b47cc536cd60409b6",
+    "object-21.json": "091f89e0690f71c412ee6c0734f3b18e870f9186f82da7219ce97b0e7baf9dd6",
+    "object-22.json": "154eb9753f6289975a06431429b252bc2f8f152eb690fb097b43c6d1209d8552",
+    "object-23.json": "fd189d10cdd01db9a9556e66152f97799ca2f8a12581d20ebb5544bb1b2c9534",
+    "object-24.json": "dd4727ddf7f5dd11313c461f02cfa7babd747855495028416a4f3627f3e0b40c",
+    "raw-word-scan.json": "a3d37e1dda1bfbfdf49bd14b03ecff8a9ade6882dd0678e90d7927fbf25d90af",
+    "segment-coverage.json": "ab2b9f2b9cb1031c8b8a2d16587b3c170ac7370340184c35b09b97cf45d62bdd"
+  },
+  "evidence_directory": "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/isa-evidence-t2253",
+  "limits": [
+    "ISA-only; no functional, performance, physical or global provenance PASS.",
+    "Unchanged inputs inherited by exact whole-file/member hashes; no source-to-object claim.",
+    "Selected T2041 architecture masks are not exhaustive extension/control-flow proof.",
+    "Map provider/address/size binds changed sections or records discard; final ELF resolves relocations.",
+    "No build or repeated functional review. Existing E2 QEMU/check_nro gates reused; F3 background work is separate.",
+    "First 0x10..0x80 NRO metadata excluded by verified entry branch; assets not executed."
+  ]
+}
