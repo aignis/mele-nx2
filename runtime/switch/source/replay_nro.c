@@ -16,8 +16,9 @@ extern int lift_log_attach_nxlink(void);
 extern void lift_log_flush(void);
 
 /* symbols lift_nro_io.c expects from the runtime-lift build (unused here) */
-unsigned lift_hle_calls, lift_thread_switches;
-const char *lift_last_shim;
+_Thread_local unsigned lift_hle_calls;
+unsigned lift_thread_switches;
+_Thread_local const char *lift_last_shim;
 int me1_current_slot(void) { return -1; }
 
 static PadState g_pad;

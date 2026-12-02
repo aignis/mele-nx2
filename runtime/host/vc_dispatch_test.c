@@ -4,7 +4,8 @@
 #include <string.h>
 #include "import_map.h"
 extern uint8_t *guest;
-extern unsigned lift_fast_trace_left,lift_fast_hle_calls;
+extern unsigned lift_fast_trace_left;
+extern _Thread_local unsigned lift_fast_hle_calls;
 extern unsigned long long lift_tier2_counts[7];
 extern uint64_t test_enter_trampoline(uint8_t *,uint64_t,uint64_t,uint64_t,uint64_t);
 static uint64_t entry(const char *name){for(size_t i=0;i<me1_import_map_count;i++)if(me1_import_map[i].resolved_name&&!strcmp(me1_import_map[i].resolved_name,name))return me1_import_map[i].guest_entry;return 0;}

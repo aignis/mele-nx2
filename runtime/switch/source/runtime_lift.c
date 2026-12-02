@@ -159,8 +159,9 @@ static int nro_pad_sampler(Me1PadSample *s) {
 extern void _fn_0x80(void);
 extern int lift_patch_imports(void);
 extern uint64_t call_guest_prologue(void *fn, uint64_t base, uint64_t sp, uint64_t fs, uint64_t rdi, uint64_t rsi);
-extern unsigned lift_hle_calls, lift_thread_switches;
-extern const char *lift_last_shim;
+extern _Thread_local unsigned lift_hle_calls;
+extern unsigned lift_thread_switches;
+extern _Thread_local const char *lift_last_shim;
 extern void lift_log_early(const char *s);
 extern int lift_early_mark(const char *tag);
 extern void lift_log_open_sd(const char *path);
@@ -475,7 +476,7 @@ idle:
             unsigned hle = __atomic_load_n(&lift_hle_calls, __ATOMIC_RELAXED);
             unsigned switches = __atomic_load_n(&lift_thread_switches, __ATOMIC_RELAXED);
             const char *last_shim = __atomic_load_n(&lift_last_shim, __ATOMIC_RELAXED);
-            snprintf(m, sizeof m, "LIFT_ENTRY_DONE rax=0x%llx hle=%u switches=%u last_shim=%s",
+            snprintf(m, sizeof m, "LIFT_ENTRY_DONE rax=0x%llx thread_hle=%u switches=%u thread_last_shim=%s",
                      (unsigned long long)g_entry_rax, hle, switches, last_shim ? last_shim : "-");
             mark(m);
             mark("LIFT_ENTRY_DONE_MARK_END");

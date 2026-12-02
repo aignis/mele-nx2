@@ -53,9 +53,9 @@ extern void lift_trace_hle(const char *name, uint64_t site, const uint64_t *a, u
 #define LIFT_TRACE_MAX 48u
 #endif
 
-unsigned lift_hle_calls;           /* crossings through hle_dispatch */
-const char *lift_last_shim;        /* last shim name (diagnostics) */
-uint64_t lift_last_site;
+_Thread_local unsigned lift_hle_calls;           /* crossings through hle_dispatch */
+_Thread_local const char *lift_last_shim;        /* last shim name (diagnostics) */
+_Thread_local uint64_t lift_last_site;
 unsigned lift_fast_trace_left = LIFT_TRACE_MAX;
 static unsigned g_sync_trace_count;
 static unsigned g_wait_trace_count;
@@ -179,6 +179,9 @@ void recomp_note_target(uint64_t rip, unsigned long calls) { (void)rip; (void)ca
 /* Bench controls (host main sets them): stop at the first placeholder / after N HLE crossings. */
 int lift_stop_on_placeholder;
 unsigned lift_hle_limit;
+/* Process-wide budget is touched only when the explicit HLE limit is enabled.
+ * Diagnostic counters are OS-thread local and zero-initialized by native TLS. */
+static unsigned lift_hle_budget_calls;
 void lift_placeholder_hit(const char *what) {
     const char *last = last_shim_load();
     fprintf(stderr, "LIFT_PLACEHOLDER_HIT %s last_shim=%s\n", what, last ? last : "-");
@@ -298,10 +301,15 @@ static void host_shim_hit_inner(const void *shim, uint64_t site, LiftHleCall *ca
 #ifdef LIFT_WG_ENABLED
     lift_wg_name(name);
 #endif
-    unsigned calls = __atomic_add_fetch(&lift_hle_calls, 1, __ATOMIC_RELAXED);
+    unsigned calls = 0;
+    if (lift_hle_limit)
+        calls = __atomic_add_fetch(&lift_hle_budget_calls, 1, __ATOMIC_RELAXED);
+#ifdef LIFT_CALL_DIAGNOSTICS
+    ++lift_hle_calls;
     lift_terminal_hle_enter(name,site,A,guest,LIFT_GUEST_SIZE);
-    __atomic_store_n(&lift_last_shim, name, __ATOMIC_RELAXED);
-    __atomic_store_n(&lift_last_site,site,__ATOMIC_RELAXED);
+    lift_last_shim = name;
+    lift_last_site = site;
+#endif
     lift_trace("HLE", name ? name : "(unresolved)", site, A[5]);   /* before the call: last line = culprit */
     if (fl & F_STK) {
         /* The corpus uses an imported global guard, not FS:0x28.  Capture
@@ -408,7 +416,9 @@ static void host_shim_hit_inner(const void *shim, uint64_t site, LiftHleCall *ca
             lift_usleep_pause();
         }
     }
+#ifdef LIFT_CALL_DIAGNOSTICS
     lift_terminal_hle_leave(name,site,A,call->result.value,guest,LIFT_GUEST_SIZE);
+#endif
     lift_trace_hle(name, site, A, call->result.value);
 #ifdef ME1_HLE_HISTORY
     host_hle_history_record(name, site, A, call->result.value);
@@ -479,7 +489,11 @@ extern uint64_t lift_fast_heap_calloc(uint8_t *,uint64_t,uint64_t,uint64_t) __at
 #define FAST_TABLE_SIZE 8192u
 uintptr_t lift_fast_tbl[FAST_TABLE_SIZE];
 uint64_t lift_fast_plt_base, lift_fast_tbl_count;
-unsigned lift_fast_hle_enabled, lift_fast_hle_calls, lift_fast_diag_block;
+unsigned lift_fast_hle_enabled, lift_fast_diag_block;
+_Thread_local unsigned lift_fast_hle_calls;
+#ifdef LIFT_CALL_DIAGNOSTICS
+void lift_fast_count_local(void) { ++lift_fast_hle_calls; }
+#endif
 int *lift_fast_heap_stats_ptr;
 static void lift_fast_init(void) {
     memset(lift_fast_tbl,0,sizeof lift_fast_tbl);
