@@ -1,0 +1,47 @@
+{
+  "task": "T1926",
+  "status": "PASS_ISOLATED_NATIVE_INPUT",
+  "control": "out/night-20261201/T1921-Thor133/manifest.json",
+  "build_commit": "fabfc510",
+  "provider133": {
+    "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/lift_hle_io.o",
+    "sha256": "5166ede20545f595779da266b9f4549833c141b2e39ffd2475e5b187e19b5c2f",
+    "bytes": 188536
+  },
+  "script": "ME1_PAD_SCRIPT=0.3-0.8:0x4010+1.2-1.7:0x2040",
+  "provider": "fixture supplies strong me1_pad_get_buttons returning neutral, g_sampler explicitly NULL; IO reads actual environment and monotonic clock",
+  "checks": [
+    "scePadRead: neutral, CROSS+UP, release, CIRCLE+DOWN, release",
+    "missing weak provider blocks script",
+    "unset script leaves neutral through resolved provider"
+  ],
+  "scope": {
+    "corpus_linked": false,
+    "boot133": false,
+    "menu": false,
+    "Normandy": false,
+    "sampling": false,
+    "renderer": false
+  },
+  "limitations": [
+    "Historical133 source-to-object receipt absent: object/source association uses equal retained object hashes and DWARF compilation-unit path, not a reproduced Switch compilation. Native receipts certify the newly compiled host objects only.",
+    "Host platform branches use POSIX pthreads, audio OFF and existing diagnostic defaults; does not certify full133 runtime ABI or physical controller."
+  ],
+  "files": {
+    "build-manifest.json": "d5551c66bea7ef7d571893d4b142a6cb1c938603bfc164f33989ee7fc4e04ee4",
+    "input-proof.json": "1b8954ed81e30855766dbc9786d728900f1e3b10de8e098fab39d8f1af92aa0c",
+    "baseline-dwarf.txt": "ba397cd521dc36dc0d8c1a4eabbfc7ba27ddeb9835a030758f93426abc0e3335",
+    "io-receipt.json": "5edc02cf7b59c330d2fc9e748afcf2f6bfff171001ebdb8cdbdb3144fd698a8f",
+    "rumble-receipt.json": "19f40fead71e5f0e906abd2b319268c9bfab0d7fbdfe5d47961b47d61f9b2b9f",
+    "probe-receipt.json": "ea7fd411f7df200d982b6f97361c1a0fa1888c4d2a2328ee80197b4f27919124",
+    "absent-receipt.json": "ab69703e1fe500be9f483ac1c56570d129ea707859f376d5887ffacb4e27d990",
+    "input.map": "ddc4d87d9099effef58296b5d2c5e5396aa8721982127f62d5545740de008e03",
+    "input-symbols.txt": "98d39dfb4255f7ba9056366a2033afeadf74c2d6a3e2289fa4173b84cd21ec67",
+    "input-elf.txt": "fb351fd0086fee64376db69832268773606b8ef272416b353340967abc5f7ad7",
+    "input-link.log": "592ae68af5cda21d819c394825b08377ed1018e9f6af5fb64341d03c4df935e8",
+    "absent.map": "95f67b95c70c87e47c692d9474cfbabb832f2867082650437268cc968fe398dc",
+    "absent-symbols.txt": "32001454060399a5f3c2bf37d1c61a48cd9314dcea5f3e5be6e809c10d83fc30",
+    "absent-elf.txt": "9265cae086bf1ad188fe9f55d42c45f62111a3948afa6616627f5d2eaba47f61",
+    "absent-link.log": "5250121656d375a3a67772fd07fcb4ad44f84f063a6dc732e2366711a6704e6f"
+  }
+}

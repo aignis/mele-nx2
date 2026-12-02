@@ -1,0 +1,73 @@
+{
+  "schema_version": "2.0",
+  "producer_kind": "compile_wrapper",
+  "producer_tool": "compile_with_receipt.py",
+  "started_utc": "2026-12-02T07:49:58.533759Z",
+  "finished_utc": "2026-12-02T07:49:58.564334Z",
+  "duration_s": 0.030604,
+  "cwd": "/mnt/v/masseffect/me1-sw2",
+  "toolchain": {
+    "compiler_path": "aarch64-linux-gnu-gcc",
+    "compiler_realpath": "/usr/bin/aarch64-linux-gnu-gcc-13",
+    "compiler_sha256": "cd90adc7801f4595267f61a5d25bd3a0c6beb2f9f1f107ab919a97a12972dc9a",
+    "compiler_version": "aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+  },
+  "command": [
+    "aarch64-linux-gnu-gcc",
+    "-O2",
+    "-g",
+    "-pthread",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-I/home/icasula/e2-t72-all-in-one/runtime/switch/source",
+    "-MMD",
+    "-MF",
+    "/tmp/me1-build/t1926/rumble.d",
+    "-c",
+    "/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_rumble.c",
+    "-o",
+    "/tmp/me1-build/t1926/rumble.o"
+  ],
+  "compile_returncode": 0,
+  "sources": [
+    {
+      "origin": "git",
+      "repo": "/home/icasula/e2-t72-all-in-one",
+      "commit": "885e92889c517e24e5069126df3cbdaa8ea9ae30",
+      "git_path": "runtime/switch/source/lift_rumble.c",
+      "git_blob_oid": "e2eeba01727c0cb11492601cac8848f6d08cc9e5",
+      "git_blob_sha256": "0210e026d22fc0e37af77999a4f284fd559cf297903fb0829a269aaf559265cf",
+      "local_path": "/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_rumble.c",
+      "sha256_before": "0210e026d22fc0e37af77999a4f284fd559cf297903fb0829a269aaf559265cf",
+      "sha256_after": "0210e026d22fc0e37af77999a4f284fd559cf297903fb0829a269aaf559265cf"
+    }
+  ],
+  "headers": [
+    {
+      "origin": "git",
+      "repo": "/home/icasula/e2-t72-all-in-one",
+      "commit": "885e92889c517e24e5069126df3cbdaa8ea9ae30",
+      "git_path": "runtime/switch/source/lift_rumble.h",
+      "git_blob_oid": "7b85d741e3cf0ea53c6c4cb3d52868a9cd4267c5",
+      "git_blob_sha256": "cd958e0967dee9daff5dad15fb9bc950b94824a47d941c98f40b76cbbdd26329",
+      "local_path": "/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_rumble.h",
+      "sha256_before": "cd958e0967dee9daff5dad15fb9bc950b94824a47d941c98f40b76cbbdd26329",
+      "sha256_after": "cd958e0967dee9daff5dad15fb9bc950b94824a47d941c98f40b76cbbdd26329"
+    }
+  ],
+  "depfile": {
+    "path": "/tmp/me1-build/t1926/rumble.d",
+    "sha256": "9f59eb39eed2cfd776b88014aa35443d66679e9437cd137f01e0e3429d524502",
+    "headers_discovered": [
+      "/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_rumble.h"
+    ]
+  },
+  "transformations": [],
+  "object": {
+    "name": "rumble.o",
+    "path": "/tmp/me1-build/t1926/rumble.o",
+    "sha256": "7b7211e285f3ea85db3094d6046bd5528420e0a1735c36cb45c0886622e5fd31",
+    "size_bytes": 9336
+  },
+  "receipt_digest_sha256": "df9356ac336d7c3d3adc8c3a3df05e0a4209842e1cc91091d5d2e164116af0a1"
+}

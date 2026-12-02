@@ -1,0 +1,520 @@
+{
+  "task": "T1926",
+  "status": "ISOLATED_SOURCE_PROVIDER_PROOF",
+  "scope": {
+    "corpus_linked": false,
+    "boot133": false,
+    "menu": false,
+    "Normandy": false,
+    "sampling": false,
+    "renderer": false
+  },
+  "source_repo": "/home/icasula/e2-t72-all-in-one",
+  "source_commit": "885e92889c517e24e5069126df3cbdaa8ea9ae30",
+  "source_tree": "",
+  "source_remote": "warning: safe.directory ''*'' not absolute\nwarning: safe.directory ''*'' not absolute\n885e92889c517e24e5069126df3cbdaa8ea9ae30\trefs/heads/e2/t72-all-in-one\n",
+  "harness_commit": "fabfc510",
+  "sources": [
+    {
+      "origin": "git",
+      "repo": "/home/icasula/e2-t72-all-in-one",
+      "commit": "885e92889c517e24e5069126df3cbdaa8ea9ae30",
+      "git_path": "runtime/switch/source/lift_hle_io.c",
+      "git_blob_oid": "2fe97155376ff164aa43066af8f5adc5d49d153d",
+      "git_blob_sha256": "a7d2924c1694b1bab9329beb45b79ddf39f9befbeb0876cccc741a74c46fe2f2",
+      "local_path": "/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_hle_io.c",
+      "sha256_before": "a7d2924c1694b1bab9329beb45b79ddf39f9befbeb0876cccc741a74c46fe2f2",
+      "sha256_after": "a7d2924c1694b1bab9329beb45b79ddf39f9befbeb0876cccc741a74c46fe2f2"
+    },
+    {
+      "origin": "git",
+      "repo": "/home/icasula/e2-t72-all-in-one",
+      "commit": "885e92889c517e24e5069126df3cbdaa8ea9ae30",
+      "git_path": "runtime/switch/source/lift_hle_io.h",
+      "git_blob_oid": "247b9ade236e9b65cb75c0a7ea6dcaafa1cd6c16",
+      "git_blob_sha256": "eaa289c4abf7cd7dd5d5482fc58cd2c3107bcfb6c87b0b2050c09e806932ab0f",
+      "local_path": "/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_hle_io.h",
+      "sha256_before": "eaa289c4abf7cd7dd5d5482fc58cd2c3107bcfb6c87b0b2050c09e806932ab0f",
+      "sha256_after": "eaa289c4abf7cd7dd5d5482fc58cd2c3107bcfb6c87b0b2050c09e806932ab0f"
+    },
+    {
+      "origin": "git",
+      "repo": "/home/icasula/e2-t72-all-in-one",
+      "commit": "885e92889c517e24e5069126df3cbdaa8ea9ae30",
+      "git_path": "runtime/switch/source/lift_audio_timing.h",
+      "git_blob_oid": "5772ce48956ca46fe7cc2667d4471487203a6d2f",
+      "git_blob_sha256": "acb211d63c0ba0b0d865521261e5c0fb1337c55401889df5ec2ab87d7945c987",
+      "local_path": "/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_audio_timing.h",
+      "sha256_before": "acb211d63c0ba0b0d865521261e5c0fb1337c55401889df5ec2ab87d7945c987",
+      "sha256_after": "acb211d63c0ba0b0d865521261e5c0fb1337c55401889df5ec2ab87d7945c987"
+    },
+    {
+      "origin": "git",
+      "repo": "/home/icasula/e2-t72-all-in-one",
+      "commit": "885e92889c517e24e5069126df3cbdaa8ea9ae30",
+      "git_path": "runtime/switch/source/lift_audio_cadence.h",
+      "git_blob_oid": "0c8b0ee2019e6d134d4695c38e2376c6576675df",
+      "git_blob_sha256": "54dbc704bea901742a2fd8ace151f0445c7bd1ca9cacdc96561a6dd0132690d6",
+      "local_path": "/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_audio_cadence.h",
+      "sha256_before": "54dbc704bea901742a2fd8ace151f0445c7bd1ca9cacdc96561a6dd0132690d6",
+      "sha256_after": "54dbc704bea901742a2fd8ace151f0445c7bd1ca9cacdc96561a6dd0132690d6"
+    },
+    {
+      "origin": "git",
+      "repo": "/home/icasula/e2-t72-all-in-one",
+      "commit": "885e92889c517e24e5069126df3cbdaa8ea9ae30",
+      "git_path": "runtime/switch/source/lift_rumble.h",
+      "git_blob_oid": "7b85d741e3cf0ea53c6c4cb3d52868a9cd4267c5",
+      "git_blob_sha256": "cd958e0967dee9daff5dad15fb9bc950b94824a47d941c98f40b76cbbdd26329",
+      "local_path": "/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_rumble.h",
+      "sha256_before": "cd958e0967dee9daff5dad15fb9bc950b94824a47d941c98f40b76cbbdd26329",
+      "sha256_after": "cd958e0967dee9daff5dad15fb9bc950b94824a47d941c98f40b76cbbdd26329"
+    },
+    {
+      "origin": "git",
+      "repo": "/home/icasula/e2-t72-all-in-one",
+      "commit": "885e92889c517e24e5069126df3cbdaa8ea9ae30",
+      "git_path": "runtime/switch/source/lift_sync.h",
+      "git_blob_oid": "ea544843a0571c35fb0e8b5368e252e817af8b1f",
+      "git_blob_sha256": "c5e2d23b543f8c186edd75a5435942336f47e604195fab8d6c857b95064de3ad",
+      "local_path": "/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_sync.h",
+      "sha256_before": "c5e2d23b543f8c186edd75a5435942336f47e604195fab8d6c857b95064de3ad",
+      "sha256_after": "c5e2d23b543f8c186edd75a5435942336f47e604195fab8d6c857b95064de3ad"
+    },
+    {
+      "origin": "git",
+      "repo": "/home/icasula/e2-t72-all-in-one",
+      "commit": "885e92889c517e24e5069126df3cbdaa8ea9ae30",
+      "git_path": "runtime/switch/source/lift_service_owner.h",
+      "git_blob_oid": "495dab61c9ae269071c22c2a31a77ffe2a28fc13",
+      "git_blob_sha256": "39322d4d41c9f9a7c6bf97684e42ea1889f3301b42362720fc0069b421804f3d",
+      "local_path": "/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_service_owner.h",
+      "sha256_before": "39322d4d41c9f9a7c6bf97684e42ea1889f3301b42362720fc0069b421804f3d",
+      "sha256_after": "39322d4d41c9f9a7c6bf97684e42ea1889f3301b42362720fc0069b421804f3d"
+    },
+    {
+      "origin": "git",
+      "repo": "/home/icasula/e2-t72-all-in-one",
+      "commit": "885e92889c517e24e5069126df3cbdaa8ea9ae30",
+      "git_path": "runtime/switch/source/lift_wait_graph.h",
+      "git_blob_oid": "2e21447699e3bcc716ca63da46c02b8bbbd0801c",
+      "git_blob_sha256": "eb855127c9b1c66cdf77bacd3276e0c4f46c702ddbbe065b2889f5d122284804",
+      "local_path": "/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_wait_graph.h",
+      "sha256_before": "eb855127c9b1c66cdf77bacd3276e0c4f46c702ddbbe065b2889f5d122284804",
+      "sha256_after": "eb855127c9b1c66cdf77bacd3276e0c4f46c702ddbbe065b2889f5d122284804"
+    },
+    {
+      "origin": "git",
+      "repo": "/home/icasula/e2-t72-all-in-one",
+      "commit": "885e92889c517e24e5069126df3cbdaa8ea9ae30",
+      "git_path": "runtime/switch/source/overlay.h",
+      "git_blob_oid": "2256eaa3fc666141f7f26e3bd01ced4d792140cf",
+      "git_blob_sha256": "1b516a80169d42a89f2fe4e6795703d22f3dc90650fd1ed4942987993ea46a19",
+      "local_path": "/home/icasula/e2-t72-all-in-one/runtime/switch/source/overlay.h",
+      "sha256_before": "1b516a80169d42a89f2fe4e6795703d22f3dc90650fd1ed4942987993ea46a19",
+      "sha256_after": "1b516a80169d42a89f2fe4e6795703d22f3dc90650fd1ed4942987993ea46a19"
+    },
+    {
+      "origin": "git",
+      "repo": "/home/icasula/e2-t72-all-in-one",
+      "commit": "885e92889c517e24e5069126df3cbdaa8ea9ae30",
+      "git_path": "runtime/switch/source/lift_diag.h",
+      "git_blob_oid": "d3989b4ce0a8d8cb9408e39c334d0679710ab6e8",
+      "git_blob_sha256": "c706138a2dff48d5554f5f5f17c99222ebd212bb3aeb6792e4519da3e220aefc",
+      "local_path": "/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_diag.h",
+      "sha256_before": "c706138a2dff48d5554f5f5f17c99222ebd212bb3aeb6792e4519da3e220aefc",
+      "sha256_after": "c706138a2dff48d5554f5f5f17c99222ebd212bb3aeb6792e4519da3e220aefc"
+    },
+    {
+      "origin": "git",
+      "repo": "/home/icasula/e2-t72-all-in-one",
+      "commit": "885e92889c517e24e5069126df3cbdaa8ea9ae30",
+      "git_path": "runtime/switch/source/lift_rumble.c",
+      "git_blob_oid": "e2eeba01727c0cb11492601cac8848f6d08cc9e5",
+      "git_blob_sha256": "0210e026d22fc0e37af77999a4f284fd559cf297903fb0829a269aaf559265cf",
+      "local_path": "/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_rumble.c",
+      "sha256_before": "0210e026d22fc0e37af77999a4f284fd559cf297903fb0829a269aaf559265cf",
+      "sha256_after": "0210e026d22fc0e37af77999a4f284fd559cf297903fb0829a269aaf559265cf"
+    },
+    {
+      "origin": "git",
+      "repo": "/home/icasula/e2-t72-all-in-one",
+      "commit": "885e92889c517e24e5069126df3cbdaa8ea9ae30",
+      "git_path": "runtime/switch/source/lift_rumble.h",
+      "git_blob_oid": "7b85d741e3cf0ea53c6c4cb3d52868a9cd4267c5",
+      "git_blob_sha256": "cd958e0967dee9daff5dad15fb9bc950b94824a47d941c98f40b76cbbdd26329",
+      "local_path": "/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_rumble.h",
+      "sha256_before": "cd958e0967dee9daff5dad15fb9bc950b94824a47d941c98f40b76cbbdd26329",
+      "sha256_after": "cd958e0967dee9daff5dad15fb9bc950b94824a47d941c98f40b76cbbdd26329"
+    },
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "fabfc5108d27c634b1f98e8c6454771bb7dd0332",
+      "git_path": "scripts/t1926/pad_probe.c",
+      "git_blob_oid": "27dfe6910ce6eed76e8f277ea078f1127f2c1a5d",
+      "git_blob_sha256": "08f06340160f64fb90677625432d9478efd6df9d9478154a8c403c24bdd7278f",
+      "local_path": "/tmp/me1-build/t1926/probe.c",
+      "sha256_before": "08f06340160f64fb90677625432d9478efd6df9d9478154a8c403c24bdd7278f",
+      "sha256_after": "08f06340160f64fb90677625432d9478efd6df9d9478154a8c403c24bdd7278f"
+    },
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "fabfc5108d27c634b1f98e8c6454771bb7dd0332",
+      "git_path": "scripts/t1926/pad_probe.c",
+      "git_blob_oid": "27dfe6910ce6eed76e8f277ea078f1127f2c1a5d",
+      "git_blob_sha256": "08f06340160f64fb90677625432d9478efd6df9d9478154a8c403c24bdd7278f",
+      "local_path": "/tmp/me1-build/t1926/absent.c",
+      "sha256_before": "08f06340160f64fb90677625432d9478efd6df9d9478154a8c403c24bdd7278f",
+      "sha256_after": "08f06340160f64fb90677625432d9478efd6df9d9478154a8c403c24bdd7278f"
+    }
+  ],
+  "objects": [
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t1926-thor133-input/io.o",
+      "sha256": "e57680119fbdb72154fe1e818abe959840b12b1d647374c42cee99725c3cfacd",
+      "receipt": "io-receipt.json"
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t1926-thor133-input/rumble.o",
+      "sha256": "7b7211e285f3ea85db3094d6046bd5528420e0a1735c36cb45c0886622e5fd31",
+      "receipt": "rumble-receipt.json"
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t1926-thor133-input/probe.o",
+      "sha256": "9de031a78aeaad100b3493572a794258a2fdf0378bdb2c0ba0443346faf596ad",
+      "receipt": "probe-receipt.json"
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t1926-thor133-input/absent.o",
+      "sha256": "52458d0bcd69b1896e579089049e485ed4b50fbf2d3c021f8945c4f88f9907fe",
+      "receipt": "absent-receipt.json"
+    }
+  ],
+  "executables": {
+    "input": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t1926-thor133-input/pad-input",
+      "sha256": "30769ff1f8bc1d51ef169c5e0d12b62fbd416f18cb1cbb649bbc5ab1684844c3"
+    },
+    "absent": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t1926-thor133-input/pad-absent",
+      "sha256": "c2fee91a8ebd6a400f7615dae1be3d07bc3b0783ef927a13a0d2882fa459524c"
+    }
+  },
+  "commands": [
+    [
+      "aarch64-linux-gnu-gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-I/home/icasula/e2-t72-all-in-one/runtime/switch/source",
+      "-MMD",
+      "-MF",
+      "/tmp/me1-build/t1926/io.d",
+      "-c",
+      "/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_hle_io.c",
+      "-o",
+      "/tmp/me1-build/t1926/io.o"
+    ],
+    [
+      "aarch64-linux-gnu-gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-I/home/icasula/e2-t72-all-in-one/runtime/switch/source",
+      "-MMD",
+      "-MF",
+      "/tmp/me1-build/t1926/rumble.d",
+      "-c",
+      "/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_rumble.c",
+      "-o",
+      "/tmp/me1-build/t1926/rumble.o"
+    ],
+    [
+      "aarch64-linux-gnu-gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-I/home/icasula/e2-t72-all-in-one/runtime/switch/source",
+      "-MMD",
+      "-MF",
+      "/tmp/me1-build/t1926/probe.d",
+      "-c",
+      "/tmp/me1-build/t1926/probe.c",
+      "-o",
+      "/tmp/me1-build/t1926/probe.o"
+    ],
+    [
+      "aarch64-linux-gnu-gcc",
+      "-O2",
+      "-g",
+      "-pthread",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-I/home/icasula/e2-t72-all-in-one/runtime/switch/source",
+      "-DABSENT_PROVIDER",
+      "-MMD",
+      "-MF",
+      "/tmp/me1-build/t1926/absent.d",
+      "-c",
+      "/tmp/me1-build/t1926/absent.c",
+      "-o",
+      "/tmp/me1-build/t1926/absent.o"
+    ],
+    [
+      "aarch64-linux-gnu-gcc",
+      "-static",
+      "-pthread",
+      "-Wl,-t",
+      "-Wl,-Map=/mnt/v/masseffect/me1-sw2/out/t1926-thor133-input/input.map",
+      "-o",
+      "/mnt/v/masseffect/me1-sw2/out/t1926-thor133-input/pad-input",
+      "/tmp/me1-build/t1926/probe.o",
+      "/tmp/me1-build/t1926/io.o",
+      "/tmp/me1-build/t1926/rumble.o"
+    ],
+    [
+      "aarch64-linux-gnu-gcc",
+      "-static",
+      "-pthread",
+      "-Wl,-t",
+      "-Wl,-Map=/mnt/v/masseffect/me1-sw2/out/t1926-thor133-input/absent.map",
+      "-o",
+      "/mnt/v/masseffect/me1-sw2/out/t1926-thor133-input/pad-absent",
+      "/tmp/me1-build/t1926/absent.o",
+      "/tmp/me1-build/t1926/io.o",
+      "/tmp/me1-build/t1926/rumble.o"
+    ]
+  ],
+  "limitations": [
+    "Historical133 source-to-object receipt absent: object/source association uses equal retained object hashes and DWARF compilation-unit path, not a reproduced Switch compilation. Native receipts certify the newly compiled host objects only.",
+    "Host platform branches use POSIX pthreads, audio OFF and existing diagnostic defaults; does not certify full133 runtime ABI or physical controller."
+  ],
+  "baseline133_provider": {
+    "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/lift_hle_io.o",
+    "sha256": "5166ede20545f595779da266b9f4549833c141b2e39ffd2475e5b187e19b5c2f",
+    "bytes": 188536
+  },
+  "retained_T72_object": {
+    "path": "/home/icasula/e2-t72-all-in-one/runtime/switch/build-72-all-in-one-ME1/lift_hle_io.o",
+    "sha256": "5166ede20545f595779da266b9f4549833c141b2e39ffd2475e5b187e19b5c2f"
+  },
+  "T1921_manifest_sha256": "7e42585c34e85e790921ad94c2d9ade8ad85cc9b4919e252a5d287221ed9549f",
+  "probe_external_header": {
+    "path": "/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_hle_io.h",
+    "sha256": "eaa289c4abf7cd7dd5d5482fc58cd2c3107bcfb6c87b0b2050c09e806932ab0f",
+    "repo": "/home/icasula/e2-t72-all-in-one",
+    "commit": "885e92889c517e24e5069126df3cbdaa8ea9ae30"
+  },
+  "link_inputs": [
+    {
+      "variant": "input",
+      "path": "/usr/lib/gcc-cross/aarch64-linux-gnu/13/../../../../aarch64-linux-gnu/lib/../lib/crt1.o",
+      "sha256": "332a510b4afece51376517d3c9b3d5a210e27c38a73cf946bf0daac3dfc4e724"
+    },
+    {
+      "variant": "input",
+      "path": "/usr/lib/gcc-cross/aarch64-linux-gnu/13/../../../../aarch64-linux-gnu/lib/../lib/crti.o",
+      "sha256": "93bb05d2d87f3464fd89a70d26d8ed29f0797e4b97a60786a2724a7e3ffbeba5"
+    },
+    {
+      "variant": "input",
+      "path": "/usr/lib/gcc-cross/aarch64-linux-gnu/13/crtbeginT.o",
+      "sha256": "772152265b97c58d4d0df6ec4ecbf27265b1ec62bfdcb6edcef7400854cc9927"
+    },
+    {
+      "variant": "input",
+      "path": "/tmp/me1-build/t1926/probe.o",
+      "sha256": "9de031a78aeaad100b3493572a794258a2fdf0378bdb2c0ba0443346faf596ad"
+    },
+    {
+      "variant": "input",
+      "path": "/tmp/me1-build/t1926/io.o",
+      "sha256": "e57680119fbdb72154fe1e818abe959840b12b1d647374c42cee99725c3cfacd"
+    },
+    {
+      "variant": "input",
+      "path": "/tmp/me1-build/t1926/rumble.o",
+      "sha256": "7b7211e285f3ea85db3094d6046bd5528420e0a1735c36cb45c0886622e5fd31"
+    },
+    {
+      "variant": "input",
+      "path": "/usr/lib/gcc-cross/aarch64-linux-gnu/13/libgcc.a",
+      "sha256": "4bc354241987926aa0489ba1d925e8b10356556323307944f08209f370a28ad6"
+    },
+    {
+      "variant": "input",
+      "path": "/usr/lib/gcc-cross/aarch64-linux-gnu/13/libgcc_eh.a",
+      "sha256": "ba85797b21e8eb241afccce977b0b2ca607a9764e3ae15bb966415824a8ee8a4"
+    },
+    {
+      "variant": "input",
+      "path": "/usr/lib/gcc-cross/aarch64-linux-gnu/13/../../../../aarch64-linux-gnu/lib/../lib/libpthread.a",
+      "sha256": "f0a17a43c74d2fe5474fa2fd29c8f14799e777d7d75a2cc4d11c20a6e7b161c5"
+    },
+    {
+      "variant": "input",
+      "path": "/usr/lib/gcc-cross/aarch64-linux-gnu/13/../../../../aarch64-linux-gnu/lib/../lib/libc.a",
+      "sha256": "84d7ae225e8eafaee13344c74ff19bc42189f68a6c704a979ccb0924902fc996"
+    },
+    {
+      "variant": "input",
+      "path": "/usr/lib/gcc-cross/aarch64-linux-gnu/13/libgcc.a",
+      "sha256": "4bc354241987926aa0489ba1d925e8b10356556323307944f08209f370a28ad6"
+    },
+    {
+      "variant": "input",
+      "path": "/usr/lib/gcc-cross/aarch64-linux-gnu/13/libgcc_eh.a",
+      "sha256": "ba85797b21e8eb241afccce977b0b2ca607a9764e3ae15bb966415824a8ee8a4"
+    },
+    {
+      "variant": "input",
+      "path": "/usr/lib/gcc-cross/aarch64-linux-gnu/13/../../../../aarch64-linux-gnu/lib/../lib/libpthread.a",
+      "sha256": "f0a17a43c74d2fe5474fa2fd29c8f14799e777d7d75a2cc4d11c20a6e7b161c5"
+    },
+    {
+      "variant": "input",
+      "path": "/usr/lib/gcc-cross/aarch64-linux-gnu/13/../../../../aarch64-linux-gnu/lib/../lib/libc.a",
+      "sha256": "84d7ae225e8eafaee13344c74ff19bc42189f68a6c704a979ccb0924902fc996"
+    },
+    {
+      "variant": "input",
+      "path": "/usr/lib/gcc-cross/aarch64-linux-gnu/13/libgcc.a",
+      "sha256": "4bc354241987926aa0489ba1d925e8b10356556323307944f08209f370a28ad6"
+    },
+    {
+      "variant": "input",
+      "path": "/usr/lib/gcc-cross/aarch64-linux-gnu/13/libgcc_eh.a",
+      "sha256": "ba85797b21e8eb241afccce977b0b2ca607a9764e3ae15bb966415824a8ee8a4"
+    },
+    {
+      "variant": "input",
+      "path": "/usr/lib/gcc-cross/aarch64-linux-gnu/13/../../../../aarch64-linux-gnu/lib/../lib/libpthread.a",
+      "sha256": "f0a17a43c74d2fe5474fa2fd29c8f14799e777d7d75a2cc4d11c20a6e7b161c5"
+    },
+    {
+      "variant": "input",
+      "path": "/usr/lib/gcc-cross/aarch64-linux-gnu/13/../../../../aarch64-linux-gnu/lib/../lib/libc.a",
+      "sha256": "84d7ae225e8eafaee13344c74ff19bc42189f68a6c704a979ccb0924902fc996"
+    },
+    {
+      "variant": "input",
+      "path": "/usr/lib/gcc-cross/aarch64-linux-gnu/13/crtend.o",
+      "sha256": "3da9c42040eca63e3432014ee4b0a98a24ea1f7c4a33e1b40c2b02cc7a15c208"
+    },
+    {
+      "variant": "input",
+      "path": "/usr/lib/gcc-cross/aarch64-linux-gnu/13/../../../../aarch64-linux-gnu/lib/../lib/crtn.o",
+      "sha256": "1c741c1f9499461b6f1e531e21fc5f86a216cc5d0c49d18bdcf97d7d922342d5"
+    },
+    {
+      "variant": "absent",
+      "path": "/usr/lib/gcc-cross/aarch64-linux-gnu/13/../../../../aarch64-linux-gnu/lib/../lib/crt1.o",
+      "sha256": "332a510b4afece51376517d3c9b3d5a210e27c38a73cf946bf0daac3dfc4e724"
+    },
+    {
+      "variant": "absent",
+      "path": "/usr/lib/gcc-cross/aarch64-linux-gnu/13/../../../../aarch64-linux-gnu/lib/../lib/crti.o",
+      "sha256": "93bb05d2d87f3464fd89a70d26d8ed29f0797e4b97a60786a2724a7e3ffbeba5"
+    },
+    {
+      "variant": "absent",
+      "path": "/usr/lib/gcc-cross/aarch64-linux-gnu/13/crtbeginT.o",
+      "sha256": "772152265b97c58d4d0df6ec4ecbf27265b1ec62bfdcb6edcef7400854cc9927"
+    },
+    {
+      "variant": "absent",
+      "path": "/tmp/me1-build/t1926/absent.o",
+      "sha256": "52458d0bcd69b1896e579089049e485ed4b50fbf2d3c021f8945c4f88f9907fe"
+    },
+    {
+      "variant": "absent",
+      "path": "/tmp/me1-build/t1926/io.o",
+      "sha256": "e57680119fbdb72154fe1e818abe959840b12b1d647374c42cee99725c3cfacd"
+    },
+    {
+      "variant": "absent",
+      "path": "/tmp/me1-build/t1926/rumble.o",
+      "sha256": "7b7211e285f3ea85db3094d6046bd5528420e0a1735c36cb45c0886622e5fd31"
+    },
+    {
+      "variant": "absent",
+      "path": "/usr/lib/gcc-cross/aarch64-linux-gnu/13/libgcc.a",
+      "sha256": "4bc354241987926aa0489ba1d925e8b10356556323307944f08209f370a28ad6"
+    },
+    {
+      "variant": "absent",
+      "path": "/usr/lib/gcc-cross/aarch64-linux-gnu/13/libgcc_eh.a",
+      "sha256": "ba85797b21e8eb241afccce977b0b2ca607a9764e3ae15bb966415824a8ee8a4"
+    },
+    {
+      "variant": "absent",
+      "path": "/usr/lib/gcc-cross/aarch64-linux-gnu/13/../../../../aarch64-linux-gnu/lib/../lib/libpthread.a",
+      "sha256": "f0a17a43c74d2fe5474fa2fd29c8f14799e777d7d75a2cc4d11c20a6e7b161c5"
+    },
+    {
+      "variant": "absent",
+      "path": "/usr/lib/gcc-cross/aarch64-linux-gnu/13/../../../../aarch64-linux-gnu/lib/../lib/libc.a",
+      "sha256": "84d7ae225e8eafaee13344c74ff19bc42189f68a6c704a979ccb0924902fc996"
+    },
+    {
+      "variant": "absent",
+      "path": "/usr/lib/gcc-cross/aarch64-linux-gnu/13/libgcc.a",
+      "sha256": "4bc354241987926aa0489ba1d925e8b10356556323307944f08209f370a28ad6"
+    },
+    {
+      "variant": "absent",
+      "path": "/usr/lib/gcc-cross/aarch64-linux-gnu/13/libgcc_eh.a",
+      "sha256": "ba85797b21e8eb241afccce977b0b2ca607a9764e3ae15bb966415824a8ee8a4"
+    },
+    {
+      "variant": "absent",
+      "path": "/usr/lib/gcc-cross/aarch64-linux-gnu/13/../../../../aarch64-linux-gnu/lib/../lib/libpthread.a",
+      "sha256": "f0a17a43c74d2fe5474fa2fd29c8f14799e777d7d75a2cc4d11c20a6e7b161c5"
+    },
+    {
+      "variant": "absent",
+      "path": "/usr/lib/gcc-cross/aarch64-linux-gnu/13/../../../../aarch64-linux-gnu/lib/../lib/libc.a",
+      "sha256": "84d7ae225e8eafaee13344c74ff19bc42189f68a6c704a979ccb0924902fc996"
+    },
+    {
+      "variant": "absent",
+      "path": "/usr/lib/gcc-cross/aarch64-linux-gnu/13/libgcc.a",
+      "sha256": "4bc354241987926aa0489ba1d925e8b10356556323307944f08209f370a28ad6"
+    },
+    {
+      "variant": "absent",
+      "path": "/usr/lib/gcc-cross/aarch64-linux-gnu/13/libgcc_eh.a",
+      "sha256": "ba85797b21e8eb241afccce977b0b2ca607a9764e3ae15bb966415824a8ee8a4"
+    },
+    {
+      "variant": "absent",
+      "path": "/usr/lib/gcc-cross/aarch64-linux-gnu/13/../../../../aarch64-linux-gnu/lib/../lib/libpthread.a",
+      "sha256": "f0a17a43c74d2fe5474fa2fd29c8f14799e777d7d75a2cc4d11c20a6e7b161c5"
+    },
+    {
+      "variant": "absent",
+      "path": "/usr/lib/gcc-cross/aarch64-linux-gnu/13/../../../../aarch64-linux-gnu/lib/../lib/libc.a",
+      "sha256": "84d7ae225e8eafaee13344c74ff19bc42189f68a6c704a979ccb0924902fc996"
+    },
+    {
+      "variant": "absent",
+      "path": "/usr/lib/gcc-cross/aarch64-linux-gnu/13/crtend.o",
+      "sha256": "3da9c42040eca63e3432014ee4b0a98a24ea1f7c4a33e1b40c2b02cc7a15c208"
+    },
+    {
+      "variant": "absent",
+      "path": "/usr/lib/gcc-cross/aarch64-linux-gnu/13/../../../../aarch64-linux-gnu/lib/../lib/crtn.o",
+      "sha256": "1c741c1f9499461b6f1e531e21fc5f86a216cc5d0c49d18bdcf97d7d922342d5"
+    }
+  ],
+  "toolchain": "aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+  "disk": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sdc       1007G  207G  750G  22% /\nC:\\             931G  687G  245G  74% /mnt/c\nV:\\             932G  634G  298G  69% /mnt/v\n"
+}

@@ -1,0 +1,62 @@
+{
+  "schema_version": "2.0",
+  "producer_kind": "compile_wrapper",
+  "producer_tool": "compile_with_receipt.py",
+  "started_utc": "2026-12-02T07:50:00.057126Z",
+  "finished_utc": "2026-12-02T07:50:00.116435Z",
+  "duration_s": 0.059341,
+  "cwd": "/mnt/v/masseffect/me1-sw2",
+  "toolchain": {
+    "compiler_path": "aarch64-linux-gnu-gcc",
+    "compiler_realpath": "/usr/bin/aarch64-linux-gnu-gcc-13",
+    "compiler_sha256": "cd90adc7801f4595267f61a5d25bd3a0c6beb2f9f1f107ab919a97a12972dc9a",
+    "compiler_version": "aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+  },
+  "command": [
+    "aarch64-linux-gnu-gcc",
+    "-O2",
+    "-g",
+    "-pthread",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-I/home/icasula/e2-t72-all-in-one/runtime/switch/source",
+    "-DABSENT_PROVIDER",
+    "-MMD",
+    "-MF",
+    "/tmp/me1-build/t1926/absent.d",
+    "-c",
+    "/tmp/me1-build/t1926/absent.c",
+    "-o",
+    "/tmp/me1-build/t1926/absent.o"
+  ],
+  "compile_returncode": 0,
+  "sources": [
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "fabfc5108d27c634b1f98e8c6454771bb7dd0332",
+      "git_path": "scripts/t1926/pad_probe.c",
+      "git_blob_oid": "27dfe6910ce6eed76e8f277ea078f1127f2c1a5d",
+      "git_blob_sha256": "08f06340160f64fb90677625432d9478efd6df9d9478154a8c403c24bdd7278f",
+      "local_path": "/tmp/me1-build/t1926/absent.c",
+      "sha256_before": "08f06340160f64fb90677625432d9478efd6df9d9478154a8c403c24bdd7278f",
+      "sha256_after": "08f06340160f64fb90677625432d9478efd6df9d9478154a8c403c24bdd7278f"
+    }
+  ],
+  "headers": [],
+  "depfile": {
+    "path": "/tmp/me1-build/t1926/absent.d",
+    "sha256": "2aca482f3d2f76af0c6f6f25d206abeaaf4b6f64f82c0e84020d437f1d5100ca",
+    "headers_discovered": [
+      "/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_hle_io.h"
+    ]
+  },
+  "transformations": [],
+  "object": {
+    "name": "absent.o",
+    "path": "/tmp/me1-build/t1926/absent.o",
+    "sha256": "52458d0bcd69b1896e579089049e485ed4b50fbf2d3c021f8945c4f88f9907fe",
+    "size_bytes": 18592
+  },
+  "receipt_digest_sha256": "d0e7aa7e12f0ba7cd7dbedc55a519cb7c4a68cf4986cc8cd3dd7b4b593a60863"
+}

@@ -1,0 +1,53 @@
+{
+  "task": "T1926",
+  "status": "PASS_ISOLATED_NATIVE_INPUT",
+  "serial": "ff1a3e43",
+  "scope": {
+    "corpus_linked": false,
+    "boot133": false,
+    "menu": false,
+    "Normandy": false,
+    "sampling": false,
+    "renderer": false
+  },
+  "cases": [
+    {
+      "case": "script",
+      "environment": {
+        "ME1_PAD_SCRIPT": "0.3-0.8:0x4010+1.2-1.7:0x2040"
+      },
+      "returncode": "0",
+      "stdout": "T1926 isolated IO fixture; no corpus, traversal or sampling\nPAD_SCRIPT first_read\nSCE_PAD_READ t=0.000 mask=0x0 provider_calls=1\nPAD_SCRIPT t=0.30 mask=0x4010 reads=31\nSCE_PAD_READ t=0.304 mask=0x4010 provider_calls=31\nPAD_SCRIPT t=0.80 mask=0x0 reads=79\nSCE_PAD_READ t=0.801 mask=0x0 provider_calls=79\nPAD_SCRIPT t=1.20 mask=0x2040 reads=118\nSCE_PAD_READ t=1.205 mask=0x2040 provider_calls=118\nPAD_SCRIPT t=1.70 mask=0x0 reads=166\nSCE_PAD_READ t=1.701 mask=0x0 provider_calls=166\nPASS transitions=5 calls=244\n",
+      "log_sha256": "76e9798eea71cb64f5f2e8aef54d460319420e0950fdb93524126c6d5e2b1250",
+      "remote": "/data/local/tmp/me1-t1926-1796198072/script"
+    },
+    {
+      "case": "absent",
+      "environment": {
+        "ME1_PAD_SCRIPT": "0.3-0.8:0x4010+1.2-1.7:0x2040"
+      },
+      "returncode": "0",
+      "stdout": "T1926 isolated IO fixture; no corpus, traversal or sampling\nSCE_PAD_READ t=0.000 mask=0x0 provider_calls=0\nPASS absent provider blocks script\n",
+      "log_sha256": "ee18ba8bb99b34e12779d2bd111cae295313dfc1141b4a796192206a3a887b07",
+      "remote": "/data/local/tmp/me1-t1926-1796198072/absent"
+    },
+    {
+      "case": "unset",
+      "environment": {},
+      "returncode": "0",
+      "stdout": "T1926 isolated IO fixture; no corpus, traversal or sampling\nSCE_PAD_READ t=0.000 mask=0x0 provider_calls=1\nPASS transitions=1 calls=243\n",
+      "log_sha256": "4bca1f3935b13aa9c8040b53d0b93afd89b680d22139e4d0e9957a4b5446d209",
+      "remote": "/data/local/tmp/me1-t1926-1796198072/unset"
+    }
+  ],
+  "build_manifest_sha256": "d5551c66bea7ef7d571893d4b142a6cb1c938603bfc164f33989ee7fc4e04ee4",
+  "runner_reference": {
+    "path": "out/t1178-hle-thor-series04/sources/run.py",
+    "sha256": "34f8c3c359458d901ec0a3178f9562cf4a5116e79fbb8c64968ce51e153e9cdf",
+    "reuse": "ADB serial, hash gates, env-i, runner rc/stop/complete markers and watchdog; independent fixture environment, no historical link lists or snapshot gate."
+  },
+  "physical_controller": false,
+  "clock_changes": false,
+  "device": "Linux localhost 5.15.123-android13-8-gafd857749d1f #1 SMP PREEMPT Thu Feb 5 07:59:03 UTC 2026 aarch64 Toybox\n4096\nFilesystem       1K-blocks      Used Available Use% Mounted on\n/dev/block/dm-14 987519344 116334916 871053356  12% /mnt/installer/0/emulated/0/Android/obb",
+  "remote": "/data/local/tmp/me1-t1926-1796198072"
+}

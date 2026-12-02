@@ -1,0 +1,61 @@
+{
+  "schema_version": "2.0",
+  "producer_kind": "compile_wrapper",
+  "producer_tool": "compile_with_receipt.py",
+  "started_utc": "2026-12-02T07:49:59.325560Z",
+  "finished_utc": "2026-12-02T07:49:59.385809Z",
+  "duration_s": 0.060274,
+  "cwd": "/mnt/v/masseffect/me1-sw2",
+  "toolchain": {
+    "compiler_path": "aarch64-linux-gnu-gcc",
+    "compiler_realpath": "/usr/bin/aarch64-linux-gnu-gcc-13",
+    "compiler_sha256": "cd90adc7801f4595267f61a5d25bd3a0c6beb2f9f1f107ab919a97a12972dc9a",
+    "compiler_version": "aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+  },
+  "command": [
+    "aarch64-linux-gnu-gcc",
+    "-O2",
+    "-g",
+    "-pthread",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-I/home/icasula/e2-t72-all-in-one/runtime/switch/source",
+    "-MMD",
+    "-MF",
+    "/tmp/me1-build/t1926/probe.d",
+    "-c",
+    "/tmp/me1-build/t1926/probe.c",
+    "-o",
+    "/tmp/me1-build/t1926/probe.o"
+  ],
+  "compile_returncode": 0,
+  "sources": [
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "fabfc5108d27c634b1f98e8c6454771bb7dd0332",
+      "git_path": "scripts/t1926/pad_probe.c",
+      "git_blob_oid": "27dfe6910ce6eed76e8f277ea078f1127f2c1a5d",
+      "git_blob_sha256": "08f06340160f64fb90677625432d9478efd6df9d9478154a8c403c24bdd7278f",
+      "local_path": "/tmp/me1-build/t1926/probe.c",
+      "sha256_before": "08f06340160f64fb90677625432d9478efd6df9d9478154a8c403c24bdd7278f",
+      "sha256_after": "08f06340160f64fb90677625432d9478efd6df9d9478154a8c403c24bdd7278f"
+    }
+  ],
+  "headers": [],
+  "depfile": {
+    "path": "/tmp/me1-build/t1926/probe.d",
+    "sha256": "3f15b5f3c50ef904fea62a21cd151384e0fec29786d925e7e423eb8a861d0316",
+    "headers_discovered": [
+      "/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_hle_io.h"
+    ]
+  },
+  "transformations": [],
+  "object": {
+    "name": "probe.o",
+    "path": "/tmp/me1-build/t1926/probe.o",
+    "sha256": "9de031a78aeaad100b3493572a794258a2fdf0378bdb2c0ba0443346faf596ad",
+    "size_bytes": 20144
+  },
+  "receipt_digest_sha256": "14dfec4804978c485b88c3e6e3f230d4a44eb8b8756b6fa710525be7db7188c1"
+}
