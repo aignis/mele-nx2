@@ -420,7 +420,7 @@ void host_shim_hit(const void *shim, uint64_t site, LiftHleCall *call) {
                 pc[bi] = 0;   /* reset: each report covers the last window */
             }
             for (unsigned k = 0; k < 512; k++) pc[k] = 0;
-            { extern unsigned long recomp_lookup_calls;
+            { extern _Thread_local unsigned long recomp_lookup_calls;
               puts_uart(" [diagstats] memcpy="); putdec(diag_memcpy_total);
               puts_uart(" bins="); putdec(diag_memcpy_bins[0]); puts_uart(",");
               putdec(diag_memcpy_bins[1]); puts_uart(","); putdec(diag_memcpy_bins[2]); puts_uart(",");

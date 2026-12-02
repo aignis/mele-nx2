@@ -189,7 +189,8 @@ _recomp_call_shim:
     str x2, [sp, #592]
     str x3, [sp, #600]
     orr x29, x1, x17, lsl #63
-    // Permanent last-HLE metadata only; all guest FP state is already saved.
+#ifdef LIFT_CALL_DIAGNOSTICS
+    // Opt-in per-call terminal metadata; all guest FP state is already saved.
     sub sp,sp,#16
     str x16,[sp]
     and x0,x29,#0x7fffffffffffffff
@@ -198,6 +199,7 @@ _recomp_call_shim:
     bl lift_terminal_fast_enter
     ldr x16,[sp]
     add sp,sp,#16
+#endif
     mov x0, x28
     mov x1, x24
     mov x2, x23
@@ -237,14 +239,10 @@ _recomp_call_shim:
     b .Lfast_slow
 .Lfast_success:
     mov x19, x0
+#ifdef LIFT_CALL_DIAGNOSTICS
     bl lift_terminal_fast_leave
-    adrp x2, lift_fast_hle_calls
-    add x2, x2, :lo12:lift_fast_hle_calls
-.Lfast_count:
-    ldxr w3, [x2]
-    add w3, w3, #1
-    stxr w4, w3, [x2]
-    cbnz w4, .Lfast_count
+    bl lift_fast_count_local
+#endif
     ldr x2, [sp, #592]
     ldr x3, [sp, #600]
     msr fpcr, x2

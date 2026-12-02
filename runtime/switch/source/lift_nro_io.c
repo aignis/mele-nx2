@@ -61,8 +61,9 @@ static void lift_final_build_id(char out[33]) {
 #define LIFT_STR(x) LIFT_STR2(x)
 
 extern int me1_current_slot(void);
-extern unsigned lift_hle_calls, lift_thread_switches;
-extern const char *lift_last_shim;
+extern _Thread_local unsigned lift_hle_calls;
+extern unsigned lift_thread_switches;
+extern _Thread_local const char *lift_last_shim;
 
 /* ---------------------------------------------------------------- log */
 #define LOG_RING (512u * 1024u)
@@ -810,7 +811,7 @@ static uint64_t g_nolog_blocks;
 static unsigned g_nolog_hle, g_nolog_n;
 static void nolog_crumb(const char *why, uint64_t block) {
     g_nolog_hle = lift_hle_calls;
-    printf("LIFT_CRUMB n=%u why=%s blocks=%llu hle=%u last=0x%llx shim=%s slot=%d sp=0x%llx tick=%llu\n",
+    printf("LIFT_CRUMB n=%u why=%s blocks=%llu thread_hle=%u last=0x%llx shim=%s slot=%d sp=0x%llx tick=%llu\n",
            ++g_nolog_n, why, (unsigned long long)g_nolog_blocks, lift_hle_calls, (unsigned long long)block,
            lift_last_shim ? lift_last_shim : "-", me1_current_slot(),
            (unsigned long long)(uintptr_t)__builtin_frame_address(0), (unsigned long long)armGetSystemTick());
@@ -884,7 +885,7 @@ static void sampler_main(void *arg) {
         static uint64_t last_total;
         same = (total == last_total && hle_now == prev_hle) ? same + 1 : 0;
         last_total = total;
-        printf("LIFT_SAMPLE sec=%u blocks=%llu hle=%u hle_rate=%u/s switches=%u last_shim=%s slot=%d%s\n", sec,
+        printf("LIFT_SAMPLE sec=%u blocks=%llu thread_hle=%u thread_hle_rate=%u/s switches=%u thread_last_shim=%s slot=%d%s\n", sec,
                (unsigned long long)total, hle_now, hle_now - prev_hle,
                __atomic_load_n(&lift_thread_switches, __ATOMIC_RELAXED),
                __atomic_load_n(&lift_last_shim, __ATOMIC_RELAXED) ? __atomic_load_n(&lift_last_shim, __ATOMIC_RELAXED) : "-",

@@ -1,0 +1,8 @@
+{
+  "sealed_input_sha256": "a5487af87b7b565df5729a7880f7bff267db773e7a9e91a05007fab314048d73",
+  "migrated_sha256": "e7fadab4eff1889060bdaa3a810fd0c86ebe950f0e12650de9d1e18e05acbf66",
+  "entries_byte_identical": true,
+  "atomic_and_plain_inputs": true,
+  "idempotent": true,
+  "unknown_rejected": true
+}

@@ -21,8 +21,9 @@ __attribute__((weak)) void lift_trace_hle(const char *name, uint64_t site, const
 
 extern void _fn_0xb3ded0(void);
 extern int lift_patch_imports(void);
-extern unsigned lift_hle_calls, lift_thread_switches;
-extern const char *lift_last_shim;
+extern _Thread_local unsigned lift_hle_calls;
+extern unsigned lift_thread_switches;
+extern _Thread_local const char *lift_last_shim;
 extern void me1_host_dump_threads(uint64_t flag, unsigned reads, unsigned changes);
 extern uint64_t me1_host_loop_probe_blocks(int slot) __attribute__((weak));
 extern void me1_host_loop_probe_dump(void) __attribute__((weak));

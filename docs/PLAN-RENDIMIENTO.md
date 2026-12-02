@@ -72,7 +72,7 @@ F0 y F1a tienen las puertas tecnicas indicadas; preparacion posterior no autoriz
 | 1.1 - Cuota I02 | Tecnico F1a y Thor PASS | 9c44c637;71145828 | out/t1992-f1a/link-index.json; out/t2000-thor-f1a/dispatch-receipt.json y receipt.json. |
 | 1.2 - Sin profiler | Cero llamadas en ELF Switch y Thor | 9c44c637;71145828 | out/t1992-f1a/global-call-gate.json:43603762 instrucciones; out/t2000-thor-f1a/global-call-gate.json:41498311; cero bl pf_bridge. |
 | 1.3 - HLE y locks | Integrada en0f17de30; excluida F1a; pendiente aprobacion conjunto F1 | 0f17de30 | out/t1987-hle-routing/receipt.json y compose-recipe.json; retenida en integration/me1 sin reset ni reversion. |
-| 1.4 — Terminal y contadores | Pendiente de E1 tras Thor | — | Pendiente. |
+| 1.4 - Terminal y contadores | Delta c7546183 integrado T2019; bancos dirigidos PASS; fase pendiente de enlace/arranque/Thor | c7546183 | out/t1999-terminal-counters/receipt.json y compose-recipe.json; seleccionar los cinco objetos como conjunto, lift_dispatch.o sustituye la version T1987. |
 | 1.5 — Fast path y libc | Pendiente | — | Pendiente. |
 | 2.1 — Diagnóstico por objeto | Después de 1.2, E3 | — | Pendiente. |
 | 2.2 — Envíos y copias | Pendiente | — | Pendiente. |
