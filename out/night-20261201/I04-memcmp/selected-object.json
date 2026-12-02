@@ -1,0 +1,20 @@
+[
+  {
+    "name": "lift_dispatch.o",
+    "before": {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/lift_dispatch.o",
+      "sha256": "056fcc88283b6d9b885f15fcaa5aebbd53d0240f27442f84b952c2cf8eefa437",
+      "bytes": 77248
+    },
+    "after": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/fast-memcmp-active/ON/lift_dispatch.o",
+      "sha256": "c032e68048e2b1418805f1743dbdcde935ee448ab27a5380a8793e66c0d23a22",
+      "bytes": 78160
+    },
+    "receipt": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/fast-memcmp-active/ON/lift_dispatch.o.receipt.json",
+      "sha256": "b4cf441bf677c4a967e6b267ce64353d70370fa3b2b90e3e4ac57157e4ba7ec5",
+      "bytes": 22703
+    }
+  }
+]

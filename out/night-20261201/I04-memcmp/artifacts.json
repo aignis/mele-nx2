@@ -1,0 +1,27 @@
+{
+  "nro": {
+    "path": "out/night-20261201/I04-memcmp/I04-memcmp-ME1.nro",
+    "sha256": "c301f95e4ae1f05ee98481007dd80aa5fe7aa5bfc923c28cda25782ccee7e1e5",
+    "bytes": 190664760
+  },
+  "elf_raw": {
+    "path": "out/night-20261201/I04-memcmp/I04-memcmp-ME1.elf",
+    "sha256": "238793e7e353c1b4c694007bcd01fab3b5bc9159412b7cc914b5bf91deaf98c2",
+    "bytes": 387044928
+  },
+  "elf_final": {
+    "path": "out/night-20261201/I04-memcmp/I04-memcmp-ME1-nx2.elf",
+    "sha256": "5b4be8682bee805f25bce782cb7028101b6f197f6f47da3be9ba87a6a26fc20e",
+    "bytes": 387044928
+  },
+  "map": {
+    "path": "out/night-20261201/I04-memcmp/I04-memcmp-ME1.map",
+    "sha256": "856451ae6b4d250ee69081633f9539c6819236303e8e8db1cfd70e8ea25c81b0",
+    "bytes": 29334154
+  },
+  "nacp": {
+    "path": "out/night-20261201/I04-memcmp/I04-memcmp-ME1.nacp",
+    "sha256": "4d6c52fac33aa0e2ba81b6d82cd1614d5c4f939ffd276a07a88e0ffa009f19a4",
+    "bytes": 16384
+  }
+}
