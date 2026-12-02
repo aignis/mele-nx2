@@ -17,9 +17,9 @@ for x in selected.values():
 manifest=read(R/'out/t2273-jump-metadata/delivery-manifest.json')
 for x in manifest['targets']['switch']['objects']+manifest['targets']['switch']['support']:assert sha(x['path'])==x['sha256'] and sha(x['receipt'])==x['receipt_sha256']
 support=manifest['targets']['switch']['support'];assert len(support)==1
-selected['dispatch_gen.o']=support[0]
+selected['dispatch_gen.o']=read(O/'dispatch.json')
 sys.path.insert(0,str(W/'scripts'));from cpu_abi import require
-abi_report=require([x['path'] for x in manifest['targets']['switch']['objects']+support]);runtime_abi={}
+abi_report=require([x['path'] for x in manifest['targets']['switch']['objects']+support]);require([selected['dispatch_gen.o']['path']]);runtime_abi={}
 for x in objs['objects']:
  rec=read(x['receipt'])
  if any(y['git_path'].endswith(('guest_context.h','guest_context_abi.h')) for y in rec['headers']) or x['member'] in ['guest_context.o','guest_context_asm.o']:
@@ -37,7 +37,7 @@ for t in m['command']:
 new=set(selected)-seen
 at=next(i for i,t in enumerate(cmd) if t.startswith('-L'));cmd[at:at]=[selected[n]['path'] for n in sorted(new)]
 renderer=dict(path='out/t2181-f2/libvideocore-f2.a',sha256=sha(R/'out/t2181-f2/libvideocore-f2.a'))
-raw=F/(T+'.elf');assert not raw.exists(),'Refuse overwrite'
+raw=F/(T+'.elf');assert not raw.exists() or '--resume' in sys.argv,'Refuse overwrite'
 cmd[cmd.index('-o')+1]=str(raw);cmd=[('-Wl,-Map,'+str(F/(T+'.map'))) if t.startswith('-Wl,-Map,') else t for t in cmd]
 inputs=[t for t in cmd if t.endswith(('.o','.a'))];rsp=[]
 for t in cmd:
@@ -60,7 +60,7 @@ run(['python3',str(R/'out/t1967/tools/verify_elf.py'),str(elf),'--json',str(O/'g
 gate=read(O/'global-call-gate.json');assert gate['pass_zero_calls'] and gate['pf_bridge_calls']==0 and gate['corpus_calls']==0
 q=read(R/'out/t2305-f3-semantic/qemu64.json');results=[]
 for i,row in enumerate(q['results']):
- qc=row['command'][:];target=O/('qemu-'+str(i)+'.bin');qc[-1]=str(target);run(qc,'qemu-'+str(i)+'.log');h=sha(target);assert h==row['output_sha256'];results.append(dict(command=qc,sha256=h,rc=0))
+ qc=row['command'][:];assert sha(qc[0] if row['target']=='native' else qc[3])==row['binary_sha256'];target=O/('qemu-'+str(i)+'.bin');qc[-1]=str(target);run(qc,'qemu-'+str(i)+'.log');h=sha(target);assert h==row['output_sha256'];results.append(dict(command=qc,sha256=h,rc=0))
 dump('qemu.json',dict(status='PASS',cases=64,results=results,scope='Fresh F3 directed table-dispatch excerpts, not whole-harness equivalence or graphics'))
 artifacts={}
 for p in [raw,elf,nro,F/(T+'.map')]:shutil.copy2(p,O/p.name);artifacts[p.name]=dict(bytes=p.stat().st_size,sha256=sha(p))
@@ -68,5 +68,5 @@ config=read(R/'out/t2181-f2/configuration.json');assert Path(config['asset']).re
 proof=read(R/'out/t2305-f3-semantic/result.json');assert proof['stable_seconds']>=60 and proof['binary']['sha256']==manifest['fresh_Thor_ELF']['sha256']
 r=dict(task='T2309',status='CANDIDATE_PENDING_REVIEW_ISA',source_commit=objs['source_commit'],link='PASS',check_nro='PASS_STRUCTURAL',qemu='PASS64_DIRECTED_EXCERPTS',global_gate=gate,renderer=renderer,artifacts=artifacts,configuration=config,ISA='PENDING',review='PENDING',runtime_OFF=True,diagnostic_symbols=False,corpus_objects=466,dispatch=1,Thor=proof,optimization_accepted=False,provenance_limit='Fresh runtime and corpus receipts. Inherited generated imports/platform support and renderer frozen by hash; no complete provenance PASS claimed.',whole_harness_QEMU='NOT_RUN; directed64 only')
 dump('verification.json',r);M=W/'metadata/tasks/T2309';M.mkdir(parents=True,exist_ok=True)
-for n in ['cpu-abi.json','verification.json','objects.json','link-command.json','link-index.json','linked-symbols.json','qemu.json','global-call-gate.json']:shutil.copy2(O/n,M/n)
+for n in ['dispatch.json','cpu-abi.json','verification.json','objects.json','link-command.json','link-index.json','linked-symbols.json','qemu.json','global-call-gate.json']:shutil.copy2(O/n,M/n)
 print('CANDIDATE_READY',json.dumps(artifacts[T+'.nro']),flush=True)
