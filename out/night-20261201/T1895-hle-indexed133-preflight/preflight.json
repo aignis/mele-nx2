@@ -1,0 +1,149 @@
+{
+  "task": "T1895",
+  "utc": "2026-12-02T06:58:15.567678+00:00",
+  "status": "PREFLIGHT_COMPLETE_LINK_BLOCKED",
+  "composition_ready": false,
+  "link_authorized": false,
+  "control": {
+    "NRO": {
+      "path": "out/133-savedata-names-prepared/133-savedata-names-ME1.nro",
+      "sha256": "bdb64be6207ab7fb2566762072c8681e94cf1369e59353343dfcb673aa6d5bbe",
+      "bytes": 189616184,
+      "expected": "bdb64be6207ab7fb2566762072c8681e94cf1369e59353343dfcb673aa6d5bbe",
+      "matches": true
+    },
+    "ELF": {
+      "path": "out/133-savedata-names-prepared/133-savedata-names-ME1-nx2.elf",
+      "sha256": "3105188b5f63864de1a4ab35ffe84c190edc41bee8173031e21a6492e17404a6",
+      "bytes": 385995072,
+      "expected": "3105188b5f63864de1a4ab35ffe84c190edc41bee8173031e21a6492e17404a6",
+      "matches": true
+    }
+  },
+  "control_receipt": {
+    "path": "out/133-savedata-names-prepared/receipt.json",
+    "sha256": "1814b745b93607a1fba5491181af12cf8e46402c298e9f288fdf6e69652c3c90",
+    "bytes": 209934
+  },
+  "control_inputs": {
+    "path": "out/night-20261201/T1895-hle-indexed133-preflight/control-inputs133.json",
+    "sha256": "a58e00252d2756b7c524d2bc60a3fc412bc88242b86e88d1041770389e26da7e",
+    "bytes": 73480
+  },
+  "reuse": {
+    "T1771": {
+      "path": "out/night-20261201/N03-hle-indexed/preflight.json",
+      "sha256": "cd66235ae482a53291bbfed9066bea867f0918b0c1feba975eaa73ba46b05cdd",
+      "bytes": 5891
+    },
+    "cpu_active_recipe": {
+      "path": "out/night-20261201/cpu-active-recipe.json",
+      "sha256": "503cf7001ee6c546f8c47d8e9f778b4c8cfaee1d09b9970413021ae3f65c0af8",
+      "bytes": 370014
+    },
+    "inherited": "Gate structure only; no repeated QEMU/check_nro/ISA/banks",
+    "rejected_parent": "T1771 N02 parent and frozen-inputs contain N01 corpus and N02 counter; cannot be used for isolated133",
+    "baseline_link_command": {
+      "path": "out/133-savedata-names-prepared/link-command.json",
+      "sha256": "8fcc9b04080328a1053575f0511e632c90d679905e5b0c071b2ddf49445d3c20",
+      "bytes": 4940
+    }
+  },
+  "effective_recipe": {
+    "path": "out/night-20261201/hle-indexed-133/compose-recipe.json",
+    "sha256": "f44128692530d74eb7af4ab8ba62e9ce92126ae40097a62d37b090797c2348d0",
+    "bytes": 9484
+  },
+  "snapshot": {
+    "path": "out/night-20261201/T1895-hle-indexed133-preflight/recipe-snapshot.json",
+    "sha256": "73e247e9d0ed23545c8e45079e90b39d704bd9c66fc7c6dabb934bdaf2a1fb6a",
+    "bytes": 9625
+  },
+  "objects": [
+    {
+      "object": "sw_libc_shims.o",
+      "baseline_sha256": "62920b28d275d58d3aef323ceb23bf3c979ace8ad924c171355e7aabf4ce5570",
+      "candidate": {
+        "path": "out/night-20261201/hle-indexed-133/ON-sw_libc_shims.o",
+        "sha256": "f2041a62a4c5326f6430799243a68dced6d0a5a99a5625dee3aac96282ca3cc6",
+        "bytes": 830248
+      },
+      "compile_receipt": {
+        "path": "out/night-20261201/hle-indexed-133/shim-compile-receipt.json",
+        "sha256": "117a1010cb9a79d00e1eb9130a3a393db6b50f7dad47bc591b429d6d625812e0",
+        "bytes": 6771
+      },
+      "receipt_object_sha256": "f2041a62a4c5326f6430799243a68dced6d0a5a99a5625dee3aac96282ca3cc6",
+      "matches_recipe_and_receipt": true,
+      "compile_returncode": 0,
+      "release_status": "PRESENT_NOT_ACCEPTED_PENDING_CORRECTED_BANKS_AND_E1_READY",
+      "OFF_executable_sections_identical_reported": true,
+      "TLS_sizes_identical_reported": true
+    },
+    {
+      "object": "lift_dispatch.o",
+      "baseline_sha256": "056fcc88283b6d9b885f15fcaa5aebbd53d0240f27442f84b952c2cf8eefa437",
+      "candidate": {
+        "path": "out/night-20261201/hle-indexed-133/ON-lift_dispatch.o",
+        "sha256": "bd075d7fe6e430a4e71c9b7fa87ef8f411b7003fd20002f904620135631b912d",
+        "bytes": 77432
+      },
+      "compile_receipt": {
+        "path": "out/night-20261201/hle-indexed-133/dispatch-compile-receipt.json",
+        "sha256": "7c6b65984f4cbe6fa00b8b8ab71ff37a3b22b8074956698fb095548f383fce33",
+        "bytes": 6691
+      },
+      "receipt_object_sha256": "bd075d7fe6e430a4e71c9b7fa87ef8f411b7003fd20002f904620135631b912d",
+      "matches_recipe_and_receipt": true,
+      "compile_returncode": 0,
+      "release_status": "PRESENT_NOT_ACCEPTED_PENDING_CORRECTED_BANKS_AND_E1_READY",
+      "OFF_executable_sections_identical_reported": true,
+      "TLS_sizes_identical_reported": true
+    }
+  ],
+  "abi": {
+    "path": "out/night-20261201/T1895-hle-indexed133-preflight/abi-evidence.json",
+    "sha256": "720fe0eaca5c9435102fb44abd373dd8c3c00ca455b8ee2a9a7b6511918fe154",
+    "bytes": 4845
+  },
+  "pending": [
+    "E1 corrected paired same-prestate banks and explicit ready/accepted object package; existing bounded PASS not treated as approval",
+    "Bind corrected banks to these exact objects/provider or replace recipe and object hashes",
+    "At authorization, recheck baseline-selected inputs and replace only lift_dispatch.o/sw_libc_shims.o",
+    "Clean link with 554 ordered LOAD normalized against133, check_nro provenance diagnostic, incremental ISA/review, startup dossier"
+  ],
+  "preserve": [
+    "133 exact control",
+    "133 dispatch_gen.o c5a5820fd488a85d2e0aaa5819c6c3d60953efc0a4de3bdd0eec2f5d0d079f91",
+    "133 corpus all objects",
+    "all other133 runtime/archive/config inputs",
+    "wrappers nvIoctl/nvIoctl2/pthread_create",
+    "profiler OFF and startup/UI",
+    "T1885 inactive and artifacts preserved"
+  ],
+  "excluded": [
+    "I02",
+    "I07",
+    "TSO",
+    "flags",
+    "renderer"
+  ],
+  "provenance": "PARTIAL_DIAGNOSTIC; inherited preserved by receipt hash, no global source-object claim; new receipts inspected, not independently accepted",
+  "existing_E1_test_identity": {
+    "path": "out/night-20261201/hle-indexed-133/test-identity.json",
+    "sha256": "b80b7104e0fb9ee232b50fbeeeb5e1cc0d80151962ff59be18a61b1b430e867c",
+    "bytes": 2382
+  },
+  "execution": {
+    "banks_repeated": false,
+    "compilation": false,
+    "link": false,
+    "NRO": false,
+    "FTP": false
+  },
+  "limits": [
+    "Hashes of control ELF/NRO and changed objects checked now; full baseline input rehash deferred until authorized composition",
+    "No readiness inferred from objects existing or recipe bounded PASS",
+    "No performance claim"
+  ]
+}
