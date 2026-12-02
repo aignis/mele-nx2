@@ -1,0 +1,21 @@
+{
+  "decoded_words": 885,
+  "executable_sections": [
+    "Disassembly of section .text.mark:",
+    "Disassembly of section .text.markf.constprop.0:",
+    "Disassembly of section .text.me1_swkbd_close:",
+    "Disassembly of section .text.me1_swkbd_open:",
+    "Disassembly of section .text.me1_swkbd_poll:",
+    "Disassembly of section .text.name_keyboard_accept:",
+    "Disassembly of section .text.name_keyboard_cancel:",
+    "Disassembly of section .text.nro_pad_sampler:",
+    "Disassembly of section .text.runtime_thread:",
+    "Disassembly of section .text.startup.main:",
+    "Disassembly of section .text.userAppInit:"
+  ],
+  "mode": "full llvm-objdump -d; no symbol/address filter",
+  "elf": "/mnt/v/masseffect/me1-sw2/out/profile-owner-fix/runtime_lift.o",
+  "prohibited": [],
+  "observed_sme_sve": [],
+  "note": "Compare guarded libgcc and unwinder cntd instructions against accepted 08; five unwinder cntd have no proven guard."
+}

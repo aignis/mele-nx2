@@ -1,0 +1,18 @@
+
+/mnt/v/masseffect/me1-sw2/out/night-20261201/C-profiler-on133/C-profiler-on133-ME1-nx2.elf:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+000000000a4f8bd0 <__libgcc_arm_za_disable>:
+ a4f8bd0: f000494e     	adrp	x14, 0xae23000 <filelist_end+0x45f>
+ a4f8bd4: 3973e1ce     	ldrb	w14, [x14, #0xcf8]
+ a4f8bd8: 3400012e     	cbz	w14, 0xa4f8bfc <__libgcc_arm_za_disable+0x2c>
+ a4f8bdc: d503201f     	nop
+ a4f8be0: b40000ee     	cbz	x14, 0xa4f8bfc <__libgcc_arm_za_disable+0x2c>
+ a4f8be4: a9bf7bfd     	stp	x29, x30, [sp, #-0x10]!
+ a4f8be8: 910003fd     	mov	x29, sp
+ a4f8bec: 94000005     	bl	0xa4f8c00 <__libgcc_arm_tpidr2_save>
+ a4f8bf0: d503201f     	nop
+ a4f8bf4: d503447f     	smstop	za
+ a4f8bf8: a8c17bfd     	ldp	x29, x30, [sp], #0x10
+ a4f8bfc: d65f03c0     	ret

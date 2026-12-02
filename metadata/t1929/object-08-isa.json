@@ -1,0 +1,23 @@
+{
+  "decoded_words": 782,
+  "executable_sections": [
+    "Disassembly of section .text.pf_activate:",
+    "Disassembly of section .text.pf_configure:",
+    "Disassembly of section .text.pf_event:",
+    "Disassembly of section .text.pf_failures:",
+    "Disassembly of section .text.pf_hle_publish:",
+    "Disassembly of section .text.pf_lost:",
+    "Disassembly of section .text.pf_records:",
+    "Disassembly of section .text.pf_rejections:",
+    "Disassembly of section .text.pf_reset:",
+    "Disassembly of section .text.pf_sample:",
+    "Disassembly of section .text.pf_sample_thread.part.0:",
+    "Disassembly of section .text.pf_sample_thread:",
+    "Disassembly of section .text.pf_wait_publish:"
+  ],
+  "mode": "full llvm-objdump -d; no symbol/address filter",
+  "elf": "/mnt/v/masseffect/me1-sw2/out/night-20261201/C-profiler-on133/isa-evidence-t1929/libguest_profiler_switch--profiler.c.o",
+  "prohibited": [],
+  "observed_sme_sve": [],
+  "note": "Compare guarded libgcc and unwinder cntd instructions against accepted 08; five unwinder cntd have no proven guard."
+}

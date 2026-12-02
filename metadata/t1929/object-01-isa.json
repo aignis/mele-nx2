@@ -1,0 +1,25 @@
+{
+  "decoded_words": 1576,
+  "executable_sections": [
+    "Disassembly of section .text.hle_clear:",
+    "Disassembly of section .text.hle_publish:",
+    "Disassembly of section .text.host_shim_hit:",
+    "Disassembly of section .text.lift_hle_observer_enter:",
+    "Disassembly of section .text.lift_hle_observer_leave:",
+    "Disassembly of section .text.lift_hle_observer_read:",
+    "Disassembly of section .text.lift_hle_observer_reset:",
+    "Disassembly of section .text.lift_hle_observer_resolve:",
+    "Disassembly of section .text.lift_hle_observer_retire:",
+    "Disassembly of section .text.lift_patch_imports:",
+    "Disassembly of section .text.lift_placeholder_hit:",
+    "Disassembly of section .text.lift_terminal_resolve_fast:",
+    "Disassembly of section .text.me1_diag_block:",
+    "Disassembly of section .text.me1_dispatch_external_c:",
+    "Disassembly of section .text.recomp_note_target:"
+  ],
+  "mode": "full llvm-objdump -d; no symbol/address filter",
+  "elf": "/mnt/v/masseffect/me1-sw2/out/128-normandy-profile-runtime/objects/lift_dispatch.o",
+  "prohibited": [],
+  "observed_sme_sve": [],
+  "note": "Compare guarded libgcc and unwinder cntd instructions against accepted 08; five unwinder cntd have no proven guard."
+}

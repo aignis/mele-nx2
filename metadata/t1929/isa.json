@@ -1,0 +1,2402 @@
+{
+  "task": "T1929",
+  "status": "PASS_ISA_ONLY",
+  "verdict": "PASS",
+  "global_pass": false,
+  "utc": "2026-12-02T08:02:38.348280+00:00",
+  "scope": "538 inputs inherited by exact133 hash; all 8 changed inputs expanded to 11 executable objects/members; full final-ELF disassembly and raw executable-word sweep",
+  "hashes": {
+    "artifacts": {
+      "nro": "e0526d1fb541a3c3d8ba5a3e274096586ac8e5f9b351b5f55937eef8bf69796e",
+      "elf_raw": "4b0934ef0250399f27ef631a3be317e241bc5ec4142ca316f188be44bf875d4f",
+      "elf_final": "3c563805cef5dd3486b744373f67b28e771751f6b252abb0578728b8cc8e2ca0",
+      "map": "696e6e2e8d709bfa200c431e51edebb260668b7b40c0465cd9c0fb84e3bc1b22",
+      "nacp": "4d6c52fac33aa0e2ba81b6d82cd1614d5c4f939ffd276a07a88e0ffa009f19a4"
+    },
+    "verification": "2debf67c65ba534a289841724a001e30590320bc52495b5e33cc2a85a278e1e6",
+    "parent_isa": "7666aa139a0fcab54054184435a5510afd3b75e96f855cd29058b1fd9cd7356c",
+    "auditor": "0c40c3f946e7d863f2bb951fa408d0171466e9a19cee81f743f4b6405913984c"
+  },
+  "inheritance": {
+    "parent": "133",
+    "parent_ELF_sha256": "3105188b5f63864de1a4ab35ffe84c190edc41bee8173031e21a6492e17404a6",
+    "parent_NRO_sha256": "bdb64be6207ab7fb2566762072c8681e94cf1369e59353343dfcb673aa6d5bbe",
+    "preserved_inputs": 538,
+    "changed_inputs": 8,
+    "corpus_preserved": 466,
+    "ordered_LOAD": 554,
+    "crt_hashes_verified": true
+  },
+  "coverage": {
+    "sections": [
+      {
+        "name": ".text",
+        "bytes": 181293368,
+        "words": 45323342,
+        "aligned": true
+      },
+      {
+        "name": ".init",
+        "bytes": 56,
+        "words": 14,
+        "aligned": true
+      },
+      {
+        "name": ".plt",
+        "bytes": 0,
+        "words": 0,
+        "aligned": true
+      },
+      {
+        "name": ".fini",
+        "bytes": 56,
+        "words": 14,
+        "aligned": true
+      }
+    ],
+    "expected_words": 45323370,
+    "decoded_instruction_words": 44269049,
+    "raw_all_executable_words": 45323370,
+    "full_disassembly_no_filters": true,
+    "note": "Raw sweep includes embedded data; disassembly follows ELF mapping symbols."
+  },
+  "segment_coverage": {
+    "status": "PASS",
+    "executable_segments": [
+      {
+        "address": "0x0",
+        "bytes": 181293480,
+        "section_bytes": 181293480,
+        "padding_bytes": 0,
+        "sections": [
+          ".text",
+          ".init",
+          ".fini"
+        ]
+      }
+    ],
+    "all_executable_segments_covered": true
+  },
+  "full_elf_audit": {
+    "decoded_words": 44269049,
+    "executable_sections": [
+      "Disassembly of section .fini:",
+      "Disassembly of section .init:",
+      "Disassembly of section .text:"
+    ],
+    "mode": "full llvm-objdump -d; no symbol/address filter",
+    "elf": "/mnt/v/masseffect/me1-sw2/out/night-20261201/C-profiler-on133/C-profiler-on133-ME1-nx2.elf",
+    "prohibited": [],
+    "observed_sme_sve": [
+      [
+        "__libgcc_arm_za_disable",
+        "a4f8bf4: d503447f     \tsmstop\tza"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f8c34: e1206200     \tstr\tza[w15, 0], [x16]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f8c38: e1206201     \tstr\tza[w15, 1], [x16, #0x1, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f8c3c: e1206202     \tstr\tza[w15, 2], [x16, #0x2, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f8c40: e1206203     \tstr\tza[w15, 3], [x16, #0x3, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f8c44: e1206204     \tstr\tza[w15, 4], [x16, #0x4, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f8c48: e1206205     \tstr\tza[w15, 5], [x16, #0x5, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f8c4c: e1206206     \tstr\tza[w15, 6], [x16, #0x6, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f8c50: e1206207     \tstr\tza[w15, 7], [x16, #0x7, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f8c54: e1206208     \tstr\tza[w15, 8], [x16, #0x8, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f8c58: e1206209     \tstr\tza[w15, 9], [x16, #0x9, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f8c5c: e120620a     \tstr\tza[w15, 10], [x16, #0xa, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f8c60: e120620b     \tstr\tza[w15, 11], [x16, #0xb, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f8c64: e120620c     \tstr\tza[w15, 12], [x16, #0xc, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f8c68: e120620d     \tstr\tza[w15, 13], [x16, #0xd, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f8c6c: e120620e     \tstr\tza[w15, 14], [x16, #0xe, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f8c70: e120620f     \tstr\tza[w15, 15], [x16, #0xf, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f8c78: 04305a10     \taddsvl\tx16, x16, #0x10"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f8c90: 04e0e3f0     \tcntd\tx16"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f8c98: d503467f     \tsmstop"
+      ]
+    ],
+    "note": "Compare guarded libgcc and unwinder cntd instructions against accepted 08; five unwinder cntd have no proven guard."
+  },
+  "changed_objects": [
+    {
+      "object": "runtime_lift.o",
+      "sha256": "bc0816982f0d5f380d112a012ae8171cd4f7765ec9792e169112ed7027a4b9bb",
+      "standalone_decoded_words": 885,
+      "executable_sections_total": 11,
+      "discarded_executable_sections": [],
+      "all_executable_input_sections_accounted": true,
+      "linked_executable_spans": [
+        {
+          "section": ".text.startup.main",
+          "address": "0xa2180",
+          "bytes": 1664
+        },
+        {
+          "section": ".text.name_keyboard_cancel",
+          "address": "0xa48fbc0",
+          "bytes": 16
+        },
+        {
+          "section": ".text.name_keyboard_accept",
+          "address": "0xa48fbe0",
+          "bytes": 112
+        },
+        {
+          "section": ".text.nro_pad_sampler",
+          "address": "0xa48fc60",
+          "bytes": 76
+        },
+        {
+          "section": ".text.mark",
+          "address": "0xa48fcc0",
+          "bytes": 148
+        },
+        {
+          "section": ".text.runtime_thread",
+          "address": "0xa48fd60",
+          "bytes": 452
+        },
+        {
+          "section": ".text.markf.constprop.0",
+          "address": "0xa48ff40",
+          "bytes": 80
+        },
+        {
+          "section": ".text.me1_swkbd_open",
+          "address": "0xa48ffa0",
+          "bytes": 428
+        },
+        {
+          "section": ".text.me1_swkbd_poll",
+          "address": "0xa490160",
+          "bytes": 460
+        },
+        {
+          "section": ".text.me1_swkbd_close",
+          "address": "0xa490340",
+          "bytes": 92
+        },
+        {
+          "section": ".text.userAppInit",
+          "address": "0xa4903a0",
+          "bytes": 12
+        }
+      ],
+      "linked_bytes": 3540,
+      "linkage": "Exact selected input hash plus final map provider/section/size; linked ISA covered by full final scan"
+    },
+    {
+      "object": "lift_dispatch.o",
+      "sha256": "fe48ccc49986608fff138633b6c6c6b916fc4cf8c55606f913e1b04a5c1385c1",
+      "standalone_decoded_words": 1576,
+      "executable_sections_total": 15,
+      "discarded_executable_sections": [
+        ".text.lift_hle_observer_read",
+        ".text.me1_diag_block"
+      ],
+      "all_executable_input_sections_accounted": true,
+      "linked_executable_spans": [
+        {
+          "section": ".text.hle_publish",
+          "address": "0xa490fc0",
+          "bytes": 416
+        },
+        {
+          "section": ".text.hle_clear",
+          "address": "0xa491160",
+          "bytes": 92
+        },
+        {
+          "section": ".text.lift_hle_observer_enter",
+          "address": "0xa4911c0",
+          "bytes": 160
+        },
+        {
+          "section": ".text.lift_hle_observer_resolve",
+          "address": "0xa491260",
+          "bytes": 72
+        },
+        {
+          "section": ".text.lift_hle_observer_leave",
+          "address": "0xa4912c0",
+          "bytes": 112
+        },
+        {
+          "section": ".text.lift_hle_observer_reset",
+          "address": "0xa491340",
+          "bytes": 8
+        },
+        {
+          "section": ".text.lift_hle_observer_retire",
+          "address": "0xa491360",
+          "bytes": 8
+        },
+        {
+          "section": ".text.recomp_note_target",
+          "address": "0xa491380",
+          "bytes": 4
+        },
+        {
+          "section": ".text.lift_placeholder_hit",
+          "address": "0xa4913a0",
+          "bytes": 176
+        },
+        {
+          "section": ".text.host_shim_hit",
+          "address": "0xa491460",
+          "bytes": 3444
+        },
+        {
+          "section": ".text.me1_dispatch_external_c",
+          "address": "0xa4921e0",
+          "bytes": 256
+        },
+        {
+          "section": ".text.lift_patch_imports",
+          "address": "0xa4922e0",
+          "bytes": 1264
+        },
+        {
+          "section": ".text.lift_terminal_resolve_fast",
+          "address": "0xa4927e0",
+          "bytes": 64
+        }
+      ],
+      "linked_bytes": 6076,
+      "linkage": "Exact selected input hash plus final map provider/section/size; linked ISA covered by full final scan"
+    },
+    {
+      "object": "lift_perf.o",
+      "sha256": "eedf74cdb15e99990d03b07abbe2655686ba5ef76addee81e6a90ecc47dc6c02",
+      "standalone_decoded_words": 593,
+      "executable_sections_total": 8,
+      "discarded_executable_sections": [
+        ".text.lift_perf_status_format"
+      ],
+      "all_executable_input_sections_accounted": true,
+      "linked_executable_spans": [
+        {
+          "section": ".text.sample_clocks",
+          "address": "0xa4a9ac0",
+          "bytes": 976
+        },
+        {
+          "section": ".text.transition",
+          "address": "0xa4a9ea0",
+          "bytes": 604
+        },
+        {
+          "section": ".text.lift_overlay_clk_gpu_mhz",
+          "address": "0xa4aa100",
+          "bytes": 20
+        },
+        {
+          "section": ".text.lift_perf_clock_format",
+          "address": "0xa4aa120",
+          "bytes": 52
+        },
+        {
+          "section": ".text.lift_perf_boost_start",
+          "address": "0xa4aa160",
+          "bytes": 92
+        },
+        {
+          "section": ".text.lift_perf_note_open",
+          "address": "0xa4aa1c0",
+          "bytes": 4
+        },
+        {
+          "section": ".text.lift_perf_overlay_tick",
+          "address": "0xa4aa1e0",
+          "bytes": 536
+        }
+      ],
+      "linked_bytes": 2284,
+      "linkage": "Exact selected input hash plus final map provider/section/size; linked ISA covered by full final scan"
+    },
+    {
+      "object": "lift_overlay.o",
+      "sha256": "6540ec66b830d4203e61a32521d96187053071448b08bf86cf0460c8b24d813e",
+      "standalone_decoded_words": 3084,
+      "executable_sections_total": 43,
+      "discarded_executable_sections": [
+        ".text.lift_instrumentation_set",
+        ".text.lift_overlay_apm_want",
+        ".text.lift_overlay_auto_boost",
+        ".text.lift_overlay_boot_resolution",
+        ".text.lift_overlay_disk_read_bytes",
+        ".text.lift_overlay_filter_pad",
+        ".text.lift_overlay_format",
+        ".text.lift_overlay_format_change",
+        ".text.lift_overlay_format_mark",
+        ".text.lift_overlay_hud_mode",
+        ".text.lift_overlay_init",
+        ".text.lift_overlay_menu_count",
+        ".text.lift_overlay_menu_row",
+        ".text.lift_overlay_pace",
+        ".text.lift_overlay_resolution_line",
+        ".text.lift_overlay_selected_row"
+      ],
+      "all_executable_input_sections_accounted": true,
+      "linked_executable_spans": [
+        {
+          "section": ".text.overlay_menu_move",
+          "address": "0xa4aa400",
+          "bytes": 204
+        },
+        {
+          "section": ".text.lift_instrumentation_state",
+          "address": "0xa4aa4e0",
+          "bytes": 16
+        },
+        {
+          "section": ".text.lift_overlay_input",
+          "address": "0xa4aa500",
+          "bytes": 1104
+        },
+        {
+          "section": ".text.lift_overlay_frame",
+          "address": "0xa4aa960",
+          "bytes": 136
+        },
+        {
+          "section": ".text.lift_overlay_low_ns",
+          "address": "0xa4aaa00",
+          "bytes": 180
+        },
+        {
+          "section": ".text.lift_overlay_parse",
+          "address": "0xa4aaac0",
+          "bytes": 588
+        },
+        {
+          "section": ".text.lift_overlay_log",
+          "address": "0xa4aad20",
+          "bytes": 244
+        },
+        {
+          "section": ".text.config_remove",
+          "address": "0xa4aae20",
+          "bytes": 128
+        },
+        {
+          "section": ".text.config_read",
+          "address": "0xa4aaea0",
+          "bytes": 580
+        },
+        {
+          "section": ".text.lift_overlay_load",
+          "address": "0xa4ab100",
+          "bytes": 240
+        },
+        {
+          "section": ".text.lift_overlay_save",
+          "address": "0xa4ab200",
+          "bytes": 1744
+        },
+        {
+          "section": ".text.runtime_save",
+          "address": "0xa4ab8e0",
+          "bytes": 220
+        },
+        {
+          "section": ".text.lift_overlay_runtime_filter_pad",
+          "address": "0xa4ab9c0",
+          "bytes": 96
+        },
+        {
+          "section": ".text.lift_overlay_refresh_ms",
+          "address": "0xa4aba20",
+          "bytes": 16
+        },
+        {
+          "section": ".text.lift_overlay_resolution_result",
+          "address": "0xa4aba40",
+          "bytes": 28
+        },
+        {
+          "section": ".text.lift_overlay_resolution_mode",
+          "address": "0xa4aba60",
+          "bytes": 12
+        },
+        {
+          "section": ".text.lift_overlay_runtime_init",
+          "address": "0xa4aba80",
+          "bytes": 456
+        },
+        {
+          "section": ".text.lift_overlay_runtime_input",
+          "address": "0xa4abc60",
+          "bytes": 1284
+        },
+        {
+          "section": ".text.lift_overlay_note_disk_read",
+          "address": "0xa4ac180",
+          "bytes": 84
+        },
+        {
+          "section": ".text.lift_overlay_disk_read_time",
+          "address": "0xa4ac1e0",
+          "bytes": 20
+        },
+        {
+          "section": ".text.lift_overlay_is_open",
+          "address": "0xa4ac200",
+          "bytes": 20
+        },
+        {
+          "section": ".text.lift_overlay_revision",
+          "address": "0xa4ac220",
+          "bytes": 20
+        },
+        {
+          "section": ".text.lift_overlay_apm_mode",
+          "address": "0xa4ac240",
+          "bytes": 20
+        },
+        {
+          "section": ".text.lift_overlay_set_apm_result",
+          "address": "0xa4ac260",
+          "bytes": 36
+        },
+        {
+          "section": ".text.lift_overlay_present",
+          "address": "0xa4ac2a0",
+          "bytes": 528
+        },
+        {
+          "section": ".text.lift_overlay_get_hud_lines",
+          "address": "0xa4ac4c0",
+          "bytes": 3192
+        },
+        {
+          "section": ".text.lift_overlay_sample_system",
+          "address": "0xa4ad140",
+          "bytes": 308
+        }
+      ],
+      "linked_bytes": 11504,
+      "linkage": "Exact selected input hash plus final map provider/section/size; linked ISA covered by full final scan"
+    },
+    {
+      "object": "lift_threads.o",
+      "sha256": "973913f7e2d65d6a138213599df57eaad568412afa17acc378eeacc40c7c80b4",
+      "standalone_decoded_words": 6811,
+      "executable_sections_total": 56,
+      "discarded_executable_sections": [
+        ".text.me1_switch_to",
+        ".text.me1_thread_count",
+        ".text.me1_thread_join_ns"
+      ],
+      "all_executable_input_sections_accounted": true,
+      "linked_executable_spans": [
+        {
+          "section": ".text.lift_mutex_lock",
+          "address": "0xa4c74c0",
+          "bytes": 144
+        },
+        {
+          "section": ".text.native_progress.part.0",
+          "address": "0xa4c7560",
+          "bytes": 156
+        },
+        {
+          "section": ".text.lift_mutex_unlock",
+          "address": "0xa4c7600",
+          "bytes": 104
+        },
+        {
+          "section": ".text.native_verify_affinity",
+          "address": "0xa4c7680",
+          "bytes": 616
+        },
+        {
+          "section": ".text.native_join_result",
+          "address": "0xa4c7900",
+          "bytes": 1608
+        },
+        {
+          "section": ".text.lift_wait_begin",
+          "address": "0xa4c7f60",
+          "bytes": 240
+        },
+        {
+          "section": ".text.lift_wait_end",
+          "address": "0xa4c8060",
+          "bytes": 272
+        },
+        {
+          "section": ".text.native_pause",
+          "address": "0xa4c8180",
+          "bytes": 304
+        },
+        {
+          "section": ".text.lift_wait_finish_sample",
+          "address": "0xa4c82c0",
+          "bytes": 20
+        },
+        {
+          "section": ".text.lift_wait_snapshot",
+          "address": "0xa4c82e0",
+          "bytes": 48
+        },
+        {
+          "section": ".text.lift_audio_thread_sample",
+          "address": "0xa4c8320",
+          "bytes": 168
+        },
+        {
+          "section": ".text.me1_wait_concurrent",
+          "address": "0xa4c83e0",
+          "bytes": 40
+        },
+        {
+          "section": ".text.me1_native_threads_enabled",
+          "address": "0xa4c8420",
+          "bytes": 12
+        },
+        {
+          "section": ".text.lift_hle_enter",
+          "address": "0xa4c8440",
+          "bytes": 168
+        },
+        {
+          "section": ".text.lift_hle_leave",
+          "address": "0xa4c8500",
+          "bytes": 116
+        },
+        {
+          "section": ".text.me1_threads_bind_current",
+          "address": "0xa4c8580",
+          "bytes": 556
+        },
+        {
+          "section": ".text.me1_terminal_generation",
+          "address": "0xa4c87c0",
+          "bytes": 84
+        },
+        {
+          "section": ".text.me1_threads_complete_current",
+          "address": "0xa4c8820",
+          "bytes": 608
+        },
+        {
+          "section": ".text.native_entry_body",
+          "address": "0xa4c8a80",
+          "bytes": 772
+        },
+        {
+          "section": ".text.me1_thread_join_value",
+          "address": "0xa4c8da0",
+          "bytes": 12
+        },
+        {
+          "section": ".text.me1_has_runnable_other",
+          "address": "0xa4c8dc0",
+          "bytes": 404
+        },
+        {
+          "section": ".text.me1_threads_activate_main",
+          "address": "0xa4c8f60",
+          "bytes": 200
+        },
+        {
+          "section": ".text.me1_threads_init",
+          "address": "0xa4c9040",
+          "bytes": 868
+        },
+        {
+          "section": ".text.me1_yield",
+          "address": "0xa4c93c0",
+          "bytes": 1308
+        },
+        {
+          "section": ".text.lift_quota_tick",
+          "address": "0xa4c98e0",
+          "bytes": 652
+        },
+        {
+          "section": ".text.thread_start",
+          "address": "0xa4c9b80",
+          "bytes": 452
+        },
+        {
+          "section": ".text.sema_wait_core",
+          "address": "0xa4c9d60",
+          "bytes": 2296
+        },
+        {
+          "section": ".text.me1_thread_create",
+          "address": "0xa4ca660",
+          "bytes": 1520
+        },
+        {
+          "section": ".text.me1_thread_join",
+          "address": "0xa4cac60",
+          "bytes": 780
+        },
+        {
+          "section": ".text.me1_thread_detach",
+          "address": "0xa4caf80",
+          "bytes": 392
+        },
+        {
+          "section": ".text.me1_current_slot",
+          "address": "0xa4cb120",
+          "bytes": 32
+        },
+        {
+          "section": ".text.me1_threads_current_guest_fn",
+          "address": "0xa4cb140",
+          "bytes": 72
+        },
+        {
+          "section": ".text.me1_time_yield",
+          "address": "0xa4cb1a0",
+          "bytes": 744
+        },
+        {
+          "section": ".text.me1_key_create",
+          "address": "0xa4cb4a0",
+          "bytes": 68
+        },
+        {
+          "section": ".text.me1_key_set",
+          "address": "0xa4cb500",
+          "bytes": 124
+        },
+        {
+          "section": ".text.me1_key_get",
+          "address": "0xa4cb580",
+          "bytes": 136
+        },
+        {
+          "section": ".text.me1_sema_create_ex",
+          "address": "0xa4cb620",
+          "bytes": 552
+        },
+        {
+          "section": ".text.me1_sema_create",
+          "address": "0xa4cb860",
+          "bytes": 12
+        },
+        {
+          "section": ".text.me1_sema_signal_n",
+          "address": "0xa4cb880",
+          "bytes": 740
+        },
+        {
+          "section": ".text.me1_sema_signal",
+          "address": "0xa4cbb80",
+          "bytes": 32
+        },
+        {
+          "section": ".text.me1_sema_cancel",
+          "address": "0xa4cbba0",
+          "bytes": 552
+        },
+        {
+          "section": ".text.me1_sema_delete",
+          "address": "0xa4cbde0",
+          "bytes": 572
+        },
+        {
+          "section": ".text.me1_sema_wait_full",
+          "address": "0xa4cc020",
+          "bytes": 256
+        },
+        {
+          "section": ".text.me1_sema_poll",
+          "address": "0xa4cc120",
+          "bytes": 20
+        },
+        {
+          "section": ".text.me1_sema_wait",
+          "address": "0xa4cc140",
+          "bytes": 132
+        },
+        {
+          "section": ".text.me1_sema_wait_ns",
+          "address": "0xa4cc1e0",
+          "bytes": 64
+        },
+        {
+          "section": ".text.lift_spin_yield_c",
+          "address": "0xa4cc220",
+          "bytes": 96
+        },
+        {
+          "section": ".text.me1_thread_exit",
+          "address": "0xa4cc280",
+          "bytes": 512
+        },
+        {
+          "section": ".text.me1_thread_launch",
+          "address": "0xa4cc480",
+          "bytes": 1312
+        },
+        {
+          "section": ".text.me1_thread_apply_attr",
+          "address": "0xa4cc9a0",
+          "bytes": 432
+        },
+        {
+          "section": ".text.me1_thread_metadata",
+          "address": "0xa4ccb60",
+          "bytes": 2768
+        },
+        {
+          "section": ".text.me1_native_main_start",
+          "address": "0xa4cd640",
+          "bytes": 568
+        },
+        {
+          "section": ".text.lift_threads_sample_cpu",
+          "address": "0xa4cd880",
+          "bytes": 1688
+        }
+      ],
+      "linked_bytes": 26404,
+      "linkage": "Exact selected input hash plus final map provider/section/size; linked ISA covered by full final scan"
+    },
+    {
+      "object": "lift_session.o",
+      "sha256": "20c43b80ee1e18e36c28dee0f586621bd08e9532c9bdb5a7b3b90f0db5425c12",
+      "standalone_decoded_words": 5322,
+      "executable_sections_total": 42,
+      "discarded_executable_sections": [
+        ".text.lift_profile_write_failed",
+        ".text.lift_session_buffer_failure",
+        ".text.lift_telemetry_errno",
+        ".text.lift_threads_sample_cpu",
+        ".text.t633_sink"
+      ],
+      "all_executable_input_sections_accounted": true,
+      "linked_executable_spans": [
+        {
+          "section": ".text.em_text",
+          "address": "0xa4d12c0",
+          "bytes": 104
+        },
+        {
+          "section": ".text.raw_record",
+          "address": "0xa4d1340",
+          "bytes": 220
+        },
+        {
+          "section": ".text.telemetry_report",
+          "address": "0xa4d1420",
+          "bytes": 180
+        },
+        {
+          "section": ".text.lift_session_boot_trace",
+          "address": "0xa4d14e0",
+          "bytes": 2900
+        },
+        {
+          "section": ".text.session_write_all",
+          "address": "0xa4d2040",
+          "bytes": 276
+        },
+        {
+          "section": ".text.telemetry_write",
+          "address": "0xa4d2160",
+          "bytes": 256
+        },
+        {
+          "section": ".text.fixed720_drain.constprop.0",
+          "address": "0xa4d2260",
+          "bytes": 900
+        },
+        {
+          "section": ".text.session_line",
+          "address": "0xa4d2600",
+          "bytes": 204
+        },
+        {
+          "section": ".text.sync_dir",
+          "address": "0xa4d26e0",
+          "bytes": 212
+        },
+        {
+          "section": ".text.directory",
+          "address": "0xa4d27c0",
+          "bytes": 196
+        },
+        {
+          "section": ".text.session_path_line.constprop.0",
+          "address": "0xa4d28a0",
+          "bytes": 736
+        },
+        {
+          "section": ".text.lift_session_end",
+          "address": "0xa4d2b80",
+          "bytes": 428
+        },
+        {
+          "section": ".text.lift_t633_enqueue",
+          "address": "0xa4d2d40",
+          "bytes": 292
+        },
+        {
+          "section": ".text.lift_fixed720_probe",
+          "address": "0xa4d2e80",
+          "bytes": 1288
+        },
+        {
+          "section": ".text.lift_t633_sample",
+          "address": "0xa4d33a0",
+          "bytes": 468
+        },
+        {
+          "section": ".text.lift_session_log_line",
+          "address": "0xa4d3580",
+          "bytes": 224
+        },
+        {
+          "section": ".text.lift_session_build",
+          "address": "0xa4d3660",
+          "bytes": 32
+        },
+        {
+          "section": ".text.lift_session_run",
+          "address": "0xa4d3680",
+          "bytes": 32
+        },
+        {
+          "section": ".text.lift_session_append_audio",
+          "address": "0xa4d36a0",
+          "bytes": 192
+        },
+        {
+          "section": ".text.lift_session_append_profile",
+          "address": "0xa4d3760",
+          "bytes": 368
+        },
+        {
+          "section": ".text.lift_profile_register",
+          "address": "0xa4d38e0",
+          "bytes": 56
+        },
+        {
+          "section": ".text.lift_profile_sample",
+          "address": "0xa4d3920",
+          "bytes": 732
+        },
+        {
+          "section": ".text.lift_session_start",
+          "address": "0xa4d3c00",
+          "bytes": 572
+        },
+        {
+          "section": ".text.lift_session_attach_log",
+          "address": "0xa4d3e40",
+          "bytes": 72
+        },
+        {
+          "section": ".text.lift_session_directory",
+          "address": "0xa4d3ea0",
+          "bytes": 28
+        },
+        {
+          "section": ".text.lift_session_path",
+          "address": "0xa4d3ec0",
+          "bytes": 260
+        },
+        {
+          "section": ".text.lift_session_attach_path",
+          "address": "0xa4d3fe0",
+          "bytes": 480
+        },
+        {
+          "section": ".text.lift_session_emergency_fd",
+          "address": "0xa4d41c0",
+          "bytes": 12
+        },
+        {
+          "section": ".text.lift_session_fatal_write",
+          "address": "0xa4d41e0",
+          "bytes": 108
+        },
+        {
+          "section": ".text.lift_session_record_write",
+          "address": "0xa4d4260",
+          "bytes": 88
+        },
+        {
+          "section": ".text.lift_session_failure",
+          "address": "0xa4d42c0",
+          "bytes": 2348
+        },
+        {
+          "section": ".text.lift_session_phase",
+          "address": "0xa4d4c00",
+          "bytes": 728
+        },
+        {
+          "section": ".text.lift_session_mark",
+          "address": "0xa4d4ee0",
+          "bytes": 732
+        },
+        {
+          "section": ".text.lift_session_reserve",
+          "address": "0xa4d51c0",
+          "bytes": 1392
+        },
+        {
+          "section": ".text.lift_pf_open",
+          "address": "0xa4d5740",
+          "bytes": 180
+        },
+        {
+          "section": ".text.lift_pf_write",
+          "address": "0xa4d5800",
+          "bytes": 104
+        },
+        {
+          "section": ".text.lift_pf_close",
+          "address": "0xa4d5880",
+          "bytes": 300
+        }
+      ],
+      "linked_bytes": 17700,
+      "linkage": "Exact selected input hash plus final map provider/section/size; linked ISA covered by full final scan"
+    },
+    {
+      "object": "libguest_profiler_switch.a(bridge.S.o)",
+      "sha256": "6d8aaa19dae87a86646c0bf5fee5d2d0201757b1aff73124f9f3d4b730e66739",
+      "standalone_decoded_words": 90,
+      "executable_sections_total": 1,
+      "discarded_executable_sections": [],
+      "all_executable_input_sections_accounted": true,
+      "linked_executable_spans": [
+        {
+          "section": ".text",
+          "address": "0xa48fa54",
+          "bytes": 360
+        }
+      ],
+      "linked_bytes": 360,
+      "linkage": "Exact selected input hash plus final map provider/section/size; linked ISA covered by full final scan"
+    },
+    {
+      "object": "libguest_profiler_switch.a(capture.c.o)",
+      "sha256": "3aa2d44df1874bc8d52e7ea355ddbfcdd1f818d49a52c8b72f3c3e82608f9275",
+      "standalone_decoded_words": 319,
+      "executable_sections_total": 1,
+      "discarded_executable_sections": [],
+      "all_executable_input_sections_accounted": true,
+      "linked_executable_spans": [
+        {
+          "section": ".text",
+          "address": "0xa48e9c0",
+          "bytes": 1276
+        }
+      ],
+      "linked_bytes": 1276,
+      "linkage": "Exact selected input hash plus final map provider/section/size; linked ISA covered by full final scan"
+    },
+    {
+      "object": "libguest_profiler_switch.a(profiler.c.o)",
+      "sha256": "0cd0ae2355cb314edc40317f646533ebaae4ca536fb7f9852d2bd32aaa739157",
+      "standalone_decoded_words": 782,
+      "executable_sections_total": 13,
+      "discarded_executable_sections": [
+        ".text.pf_failures",
+        ".text.pf_sample"
+      ],
+      "all_executable_input_sections_accounted": true,
+      "linked_executable_spans": [
+        {
+          "section": ".text.pf_sample_thread.part.0",
+          "address": "0xa48dde0",
+          "bytes": 672
+        },
+        {
+          "section": ".text.pf_configure",
+          "address": "0xa48e080",
+          "bytes": 92
+        },
+        {
+          "section": ".text.pf_activate",
+          "address": "0xa48e0e0",
+          "bytes": 500
+        },
+        {
+          "section": ".text.pf_rejections",
+          "address": "0xa48e2e0",
+          "bytes": 44
+        },
+        {
+          "section": ".text.pf_reset",
+          "address": "0xa48e320",
+          "bytes": 184
+        },
+        {
+          "section": ".text.pf_event",
+          "address": "0xa48e3e0",
+          "bytes": 1060
+        },
+        {
+          "section": ".text.pf_hle_publish",
+          "address": "0xa48e820",
+          "bytes": 124
+        },
+        {
+          "section": ".text.pf_wait_publish",
+          "address": "0xa48e8a0",
+          "bytes": 176
+        },
+        {
+          "section": ".text.pf_sample_thread",
+          "address": "0xa48e960",
+          "bytes": 20
+        },
+        {
+          "section": ".text.pf_records",
+          "address": "0xa48e980",
+          "bytes": 32
+        },
+        {
+          "section": ".text.pf_lost",
+          "address": "0xa48e9a0",
+          "bytes": 20
+        }
+      ],
+      "linked_bytes": 2924,
+      "linkage": "Exact selected input hash plus final map provider/section/size; linked ISA covered by full final scan"
+    },
+    {
+      "object": "libguest_profiler_switch.a(switch_capture.c.o)",
+      "sha256": "b3cf42f91426c09bc50215e9dd6df79ed0b0957cf0b8a889d20ae0f0a9b61d97",
+      "standalone_decoded_words": 719,
+      "executable_sections_total": 9,
+      "discarded_executable_sections": [
+        ".text.now"
+      ],
+      "all_executable_input_sections_accounted": true,
+      "linked_executable_spans": [
+        {
+          "section": ".text.writer",
+          "address": "0xa48eec0",
+          "bytes": 960
+        },
+        {
+          "section": ".text.sample",
+          "address": "0xa48f280",
+          "bytes": 620
+        },
+        {
+          "section": ".text.pf_switch_mark",
+          "address": "0xa48f500",
+          "bytes": 92
+        },
+        {
+          "section": ".text.pf_switch_status",
+          "address": "0xa48f560",
+          "bytes": 136
+        },
+        {
+          "section": ".text.pf_switch_init",
+          "address": "0xa48f600",
+          "bytes": 420
+        },
+        {
+          "section": ".text.pf_switch_principal",
+          "address": "0xa48f7c0",
+          "bytes": 336
+        },
+        {
+          "section": ".text.pf_switch_failure",
+          "address": "0xa48f920",
+          "bytes": 152
+        },
+        {
+          "section": ".text.pf_switch_stop",
+          "address": "0xa48f9c0",
+          "bytes": 148
+        }
+      ],
+      "linked_bytes": 2864,
+      "linkage": "Exact selected input hash plus final map provider/section/size; linked ISA covered by full final scan"
+    },
+    {
+      "object": "libshadps4_videocore_sw2.a(src__video_core__buffer_cache__buffer_cache.cpp.o)",
+      "sha256": "80676ab3cda5e1eae70004488b619443a757b65904e7672511b93dfde2620ba0",
+      "standalone_decoded_words": 56075,
+      "executable_sections_total": 315,
+      "discarded_executable_sections": [
+        ".text._ZN11Blackbox11613RecordCommandIN2vk19ImageMemoryBarrier2EEEvmmmmmRKT_m",
+        ".text._ZN11Blackbox11613RecordCommandIN2vk20BufferMemoryBarrier2EEEvmmmmmRKT_m",
+        ".text._ZN3fmt3v1212format_errorD0Ev",
+        ".text._ZN3fmt3v1212format_errorD2Ev",
+        ".text._ZN3fmt3v1212format_facetISt6localeED0Ev",
+        ".text._ZN3fmt3v1212format_facetISt6localeED2Ev",
+        ".text._ZN3fmt3v1219basic_memory_bufferIcLm250ENS0_6detail9allocatorIcEEE4growERNS2_6bufferIcEEm",
+        ".text._ZN3fmt3v1219basic_memory_bufferIcLm500ENS0_6detail9allocatorIcEEE4growERNS2_6bufferIcEEm",
+        ".text._ZN3fmt3v1219basic_memory_bufferIiLm500ENS0_6detail9allocatorIiEEE4growERNS2_6bufferIiEEm",
+        ".text._ZN3fmt3v1219basic_memory_bufferIjLm32ENS0_6detail9allocatorIjEEE4growERNS2_6bufferIjEEm",
+        ".text._ZN3fmt3v126detail10to_pointerIcEEPT_NS0_14basic_appenderIS3_EEm",
+        ".text._ZN3fmt3v126detail10vformat_toERNS1_6bufferIcEENS0_17basic_string_viewIcEENS0_17basic_format_argsINS0_7contextEEENS0_10locale_refE",
+        ".text._ZN3fmt3v126detail10write_charIcNS0_14basic_appenderIcEEEET0_S5_T_RKNS0_12format_specsE",
+        ".text._ZN3fmt3v126detail11add_compareERKNS1_6bigintES4_S4_",
+        ".text._ZN3fmt3v126detail11write_fixedIcNS1_14digit_groupingIcEENS0_14basic_appenderIcEENS1_14big_decimal_fpEEET1_S8_RKT2_iT_RKNS0_12format_specsENS0_4signENS0_10locale_refE",
+        ".text._ZN3fmt3v126detail11write_fixedIcNS1_14digit_groupingIcEENS0_14basic_appenderIcEENS1_9dragonbox10decimal_fpIdEEEET1_SA_RKT2_iT_RKNS0_12format_specsENS0_4signENS0_10locale_refE",
+        ".text._ZN3fmt3v126detail11write_fixedIcNS1_14digit_groupingIcEENS0_14basic_appenderIcEENS1_9dragonbox10decimal_fpIfEEEET1_SA_RKT2_iT_RKNS0_12format_specsENS0_4signENS0_10locale_refE",
+        ".text._ZN3fmt3v126detail12format_floatIdEEiT_iRKNS0_12format_specsEbRNS1_6bufferIcEE",
+        ".text._ZN3fmt3v126detail12needs_escapeEj",
+        ".text._ZN3fmt3v126detail12write_paddedIcLNS0_5alignE2ENS0_14basic_appenderIcEERZNS1_11write_fixedIcNS1_23fallback_digit_groupingIcEES5_NS1_9dragonbox10decimal_fpIdEEEET1_SC_RKT2_iT_RKNS0_12format_specsENS0_4signENS0_10locale_refEEUlS5_E_EESC_SC_SJ_mmOSD_",
+        ".text._ZN3fmt3v126detail12write_paddedIcLNS0_5alignE2ENS0_14basic_appenderIcEERZNS1_11write_fixedIcNS1_23fallback_digit_groupingIcEES5_NS1_9dragonbox10decimal_fpIfEEEET1_SC_RKT2_iT_RKNS0_12format_specsENS0_4signENS0_10locale_refEEUlS5_E_EESC_SC_SJ_mmOSD_",
+        ".text._ZN3fmt3v126detail13copy_noinlineIcPKcNS0_14basic_appenderIcEEEET1_T0_S8_S7_",
+        ".text._ZN3fmt3v126detail13copy_noinlineIcPcNS0_14basic_appenderIcEEEET1_T0_S7_S6_",
+        ".text._ZN3fmt3v126detail13format_dragonENS1_8basic_fpIoEEjiRNS1_6bufferIcEERi.isra.0",
+        ".text._ZN3fmt3v126detail14digit_groupingIcEC2ENS0_10locale_refEb",
+        ".text._ZN3fmt3v126detail14do_write_floatIcNS1_14digit_groupingIcEENS0_14basic_appenderIcEENS1_14big_decimal_fpEEET1_S8_RKT2_RKNS0_12format_specsENS0_4signEiNS0_10locale_refE",
+        ".text._ZN3fmt3v126detail14do_write_floatIcNS1_14digit_groupingIcEENS0_14basic_appenderIcEENS1_9dragonbox10decimal_fpIdEEEET1_SA_RKT2_RKNS0_12format_specsENS0_4signEiNS0_10locale_refE",
+        ".text._ZN3fmt3v126detail14do_write_floatIcNS1_14digit_groupingIcEENS0_14basic_appenderIcEENS1_9dragonbox10decimal_fpIfEEEET1_SA_RKT2_RKNS0_12format_specsENS0_4signEiNS0_10locale_refE",
+        ".text._ZN3fmt3v126detail14format_decimalIcjNS0_14basic_appenderIcEELi0EEET1_S5_T0_i",
+        ".text._ZN3fmt3v126detail14format_decimalIcmNS0_14basic_appenderIcEELi0EEET1_S5_T0_i",
+        ".text._ZN3fmt3v126detail14format_decimalIcoNS0_14basic_appenderIcEELi0EEET1_S5_T0_i",
+        ".text._ZN3fmt3v126detail14format_handlerIcE15on_format_specsEiPKcS5_",
+        ".text._ZN3fmt3v126detail14write_exponentIcNS0_14basic_appenderIcEEEET0_iS5_",
+        ".text._ZN3fmt3v126detail15counting_bufferIcE4growERNS1_6bufferIcEEm",
+        ".text._ZN3fmt3v126detail15format_hexfloatIdLi0EEEvT_NS0_12format_specsERNS1_6bufferIcEE.isra.0",
+        ".text._ZN3fmt3v126detail15write_codepointILm2EcNS0_14basic_appenderIcEEEET1_S5_cj",
+        ".text._ZN3fmt3v126detail15write_codepointILm2EcZNS1_5writeIcNS0_14basic_appenderIcEELi0EEET0_S6_NS0_17basic_string_viewIT_EERKNS0_12format_specsEE23bounded_output_iteratorEET1_SE_cj",
+        ".text._ZN3fmt3v126detail15write_nonfiniteIcNS0_14basic_appenderIcEEEET0_S5_bNS0_12format_specsENS0_4signE",
+        ".text._ZN3fmt3v126detail16write_escaped_cpINS0_14basic_appenderIcEEcEET_S5_RKNS1_18find_escape_resultIT0_EE",
+        ".text._ZN3fmt3v126detail16write_escaped_cpIZNS1_5writeIcNS0_14basic_appenderIcEELi0EEET0_S6_NS0_17basic_string_viewIT_EERKNS0_12format_specsEE23bounded_output_iteratorcEES8_S8_RKNS1_18find_escape_resultIS6_EE",
+        ".text._ZN3fmt3v126detail17do_format_decimalIcjEEPT_S4_T0_i",
+        ".text._ZN3fmt3v126detail17do_format_decimalIcmEEPT_S4_T0_i",
+        ".text._ZN3fmt3v126detail18parse_dynamic_specIcEENS1_25parse_dynamic_spec_resultIT_EEPKS4_S7_RiRNS1_7arg_refIS4_EERNS0_13parse_contextIS4_EE",
+        ".text._ZN3fmt3v126detail18parse_format_specsIcEEPKT_S5_S5_RNS1_20dynamic_format_specsIS3_EERNS0_13parse_contextIS3_EENS1_4typeE",
+        ".text._ZN3fmt3v126detail18write_int_noinlineIcNS0_14basic_appenderIcEEjEET0_S5_NS1_13write_int_argIT1_EERKNS0_12format_specsE",
+        ".text._ZN3fmt3v126detail18write_int_noinlineIcNS0_14basic_appenderIcEEmEET0_S5_NS1_13write_int_argIT1_EERKNS0_12format_specsE.isra.0",
+        ".text._ZN3fmt3v126detail18write_int_noinlineIcNS0_14basic_appenderIcEEoEET0_S5_NS1_13write_int_argIT1_EERKNS0_12format_specsE.isra.0",
+        ".text._ZN3fmt3v126detail19handle_dynamic_specINS0_7contextEEEvNS0_11arg_id_kindERiRKNS1_7arg_refINT_9char_typeEEERS7_",
+        ".text._ZN3fmt3v126detail19parse_format_stringIcNS1_14format_handlerIcEEEEvNS0_17basic_string_viewIT_EEOT0_",
+        ".text._ZN3fmt3v126detail20write_escaped_stringIcNS0_14basic_appenderIcEEEET0_S5_NS0_17basic_string_viewIT_EE",
+        ".text._ZN3fmt3v126detail20write_escaped_stringIcZNS1_5writeIcNS0_14basic_appenderIcEELi0EEET0_S6_NS0_17basic_string_viewIT_EERKNS0_12format_specsEE23bounded_output_iteratorEES6_S6_S9_",
+        ".text._ZN3fmt3v126detail21default_arg_formatterIcEclIbLi0EEEvT_",
+        ".text._ZN3fmt3v126detail4fillIcNS0_14basic_appenderIcEEEET0_S5_mRKNS0_11basic_specsE",
+        ".text._ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEELi0EEET0_S5_NS0_17basic_string_viewIT_EERKNS0_12format_specsE",
+        ".text._ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEEdLi0EEET0_S5_T1_.isra.0",
+        ".text._ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEEeLi0EEET0_S5_T1_NS0_12format_specsENS0_10locale_refE",
+        ".text._ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEEfLi0EEET0_S5_T1_.isra.0",
+        ".text._ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEEiLi0EEET0_S5_T1_.isra.0",
+        ".text._ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEEjLi0EEET0_S5_T1_.isra.0",
+        ".text._ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEEnLi0EEET0_S5_T1_.isra.0",
+        ".text._ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEEoLi0EEET0_S5_T1_.isra.0",
+        ".text._ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEExLi0EEET0_S5_T1_.isra.0",
+        ".text._ZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEEyLi0EEET0_S5_T1_.isra.0",
+        ".text._ZN3fmt3v126detail6bigint8multiplyEj",
+        ".text._ZN3fmt3v126detail6bigintlSEi.isra.0",
+        ".text._ZN3fmt3v126detail6bufferIcE6appendIcEEvPKT_S7_",
+        ".text._ZN3fmt3v126detail6bufferIcE9push_backERKc",
+        ".text._ZN3fmt3v126detail7reserveIcEENS0_14basic_appenderIT_EES5_m",
+        ".text._ZN3fmt3v126detail9dragonbox10to_decimalIdEENS2_10decimal_fpIT_EES5_",
+        ".text._ZN3fmt3v126detail9dragonbox10to_decimalIfEENS2_10decimal_fpIT_EES5_",
+        ".text._ZN3fmt3v126detail9write_intINS0_14basic_appenderIcEEmcEET_S5_T0_jRKNS0_12format_specsERKNS1_14digit_groupingIT1_EE.isra.0",
+        ".text._ZN3fmt3v126detail9write_intINS0_14basic_appenderIcEEocEET_S5_T0_jRKNS0_12format_specsERKNS1_14digit_groupingIT1_EE.isra.0",
+        ".text._ZN3fmt3v126detail9write_locENS0_14basic_appenderIcEENS0_9loc_valueERKNS0_12format_specsENS0_10locale_refE",
+        ".text._ZN3fmt3v126detail9write_ptrIcNS0_14basic_appenderIcEEmEET0_S5_T1_PKNS0_12format_specsE",
+        ".text._ZN3fmt3v127vformatB5cxx11ENS0_17basic_string_viewIcEENS0_17basic_format_argsINS0_7contextEEE",
+        ".text._ZN5boost9container12length_errorD0Ev",
+        ".text._ZN5boost9container12length_errorD2Ev",
+        ".text._ZN5boost9container6vectorIN2vk10BufferCopyENS0_22small_vector_allocatorIS3_NS0_13new_allocatorIvEEvEEvE37priv_insert_forward_range_no_capacityINS0_3dtl20insert_emplace_proxyIS7_JS3_EEEEENS0_12vec_iteratorIPS3_Lb0EEESE_mT_NS_11move_detail17integral_constantIjLj1EEE.isra.0",
+        ".text._ZN5boost9container9bad_allocD0Ev",
+        ".text._ZN5boost9container9bad_allocD2Ev",
+        ".text._ZN5boost9container9exceptionD0Ev",
+        ".text._ZN5boost9container9exceptionD2Ev",
+        ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool11SendCommandILb1EZN9VideoCore11BufferCache10ReadMemoryEmmbEUlvE0_EEvOT0_EUlvE_ED0Ev",
+        ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool11SendCommandILb1EZN9VideoCore11BufferCache10ReadMemoryEmmbEUlvE0_EEvOT0_EUlvE_ED2Ev",
+        ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool11SendCommandILb1EZN9VideoCore11BufferCache10ReadMemoryEmmbEUlvE0_EEvOT0_EUlvE_EclEv",
+        ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool11SendCommandILb1EZN9VideoCore11BufferCache10ReadMemoryEmmbEUlvE_EEvOT0_EUlvE_ED0Ev",
+        ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool11SendCommandILb1EZN9VideoCore11BufferCache10ReadMemoryEmmbEUlvE_EEvOT0_EUlvE_ED2Ev",
+        ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool11SendCommandILb1EZN9VideoCore11BufferCache10ReadMemoryEmmbEUlvE_EEvOT0_EUlvE_EclEv",
+        ".text._ZN6spdlog6logger3logIJRKPKcSt17basic_string_viewIcSt11char_traitsIcEENSt7__cxx1112basic_stringIcS8_SaIcEEES3_iS3_EEEvNS_5levelEN3fmt3v127fstringIJDpT_EE1tEDpOSI_",
+        ".text._ZN6spdlog6logger8sink_it_ERKNS_7details7log_msgE",
+        ".text._ZN9VideoCore11BufferCache10ReadMemoryEmmb",
+        ".text._ZN9VideoCore11BufferCache10UnregisterEN6Common6SlotIdE",
+        ".text._ZN9VideoCore11BufferCache11TouchBufferERKNS_6BufferE",
+        ".text._ZN9VideoCore11BufferCache18IsRegionRegisteredEmm",
+        ".text._ZN9VideoCore11BufferCache19IsRegionCpuModifiedEmm",
+        ".text._ZN9VideoCore11BufferCache20DownloadBufferMemoryILb0EEEvRNS_6BufferEmm",
+        ".text._ZN9VideoCore11BufferCache8RegisterEN6Common6SlotIdE",
+        ".text._ZN9VideoCore13RegionManager20ForEachModifiedRangeILNS_4TypeE1ELb0ERZNS_11BufferCache20DownloadBufferMemoryILb0EEEvRNS_6BufferEmmEUlmmE_EEvmlOT1_",
+        ".text._ZNK3fmt3v1212format_facetISt6localeE6do_putENS0_14basic_appenderIcEENS0_9loc_valueERKNS0_12format_specsE",
+        ".text._ZNK3fmt3v126detail14digit_groupingIcE5applyINS0_14basic_appenderIcEEcEET_S7_NS0_17basic_string_viewIT0_EE",
+        ".text._ZNK5boost9container9exception4whatEv",
+        ".text._ZNK9VideoCore12DirtyScanner15AssertGpuThreadEPKc",
+        ".text._ZNSt10_HashtableISt17basic_string_viewIcSt11char_traitsIcEESt4pairIKS3_St10shared_ptrIN6spdlog6loggerEEESaISA_ENSt8__detail10_Select1stESt8equal_toIS3_ESt4hashIS3_ENSC_18_Mod_range_hashingENSC_20_Default_ranged_hashENSC_20_Prime_rehash_policyENSC_17_Hashtable_traitsILb1ELb0ELb1EEEE21_M_insert_unique_nodeEmmPNSC_10_Hash_nodeISA_Lb1EEEm",
+        ".text._ZNSt12_Vector_baseIN2T85RangeESaIS1_EED2Ev",
+        ".text._ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE10_M_releaseEv",
+        ".text._ZNSt16_Sp_counted_baseILN9__gnu_cxx12_Lock_policyE2EE24_M_release_last_use_coldEv",
+        ".text._ZNSt5dequeIN6Common14UniqueFunctionIvJEEESaIS2_EE17_M_reallocate_mapEmb",
+        ".text._ZNSt5dequeIN6Vulkan9Scheduler9PendingOpESaIS2_EE17_M_reallocate_mapEmb",
+        ".text._ZNSt6vectorIjSaIjEE17_M_default_appendEm",
+        ".text._ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_disposeEv",
+        ".text._ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE10_M_replaceEmmPKcm",
+        ".text._ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE12_M_constructILb1EEEvPKcm",
+        ".text._ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE9_M_mutateEmmPKcm",
+        ".text._ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2EOS4_",
+        ".text._ZNSt7jthreadD2Ev",
+        ".text._ZNSt8__detail18__to_chars_10_implIjEEvPcjT_",
+        ".text._ZNSt8__detail9_Map_baseISt17basic_string_viewIcSt11char_traitsIcEESt4pairIKS4_St10shared_ptrIN6spdlog6loggerEEESaISB_ENS_10_Select1stESt8equal_toIS4_ESt4hashIS4_ENS_18_Mod_range_hashingENS_20_Default_ranged_hashENS_20_Prime_rehash_policyENS_17_Hashtable_traitsILb1ELb0ELb1EEELb1EEixEOS4_",
+        ".text._ZSt26__atomic_wait_address_bareIZNSt18__atomic_semaphore10_M_acquireEvEUlvE_EvPKmT_",
+        ".text._ZZN3fmt3v126detail14do_write_floatIcNS1_14digit_groupingIcEENS0_14basic_appenderIcEENS1_9dragonbox10decimal_fpIdEEEET1_SA_RKT2_RKNS0_12format_specsENS0_4signEiNS0_10locale_refEENKUlS6_E_clES6_",
+        ".text._ZZN3fmt3v126detail14do_write_floatIcNS1_14digit_groupingIcEENS0_14basic_appenderIcEENS1_9dragonbox10decimal_fpIfEEEET1_SA_RKT2_RKNS0_12format_specsENS0_4signEiNS0_10locale_refEENKUlS6_E_clES6_",
+        ".text._ZZN3fmt3v126detail5writeIcNS0_14basic_appenderIcEELi0EEET0_S5_NS0_17basic_string_viewIT_EERKNS0_12format_specsEENKUljNS6_IcEEE_clEjSC_",
+        ".text._ZZN9VideoCore11BufferCache10ReadMemoryEmmbENKUlvE_clEv",
+        ".text._ZZN9VideoCore11BufferCache20DownloadBufferMemoryILb0EEEvRNS_6BufferEmmENKUlvE_clEv",
+        ".text.__tcf_ZZNSt8__detail18__waiter_pool_base6_S_forEPKvE3__w",
+        ".text.unlikely._ZN3fmt3v1212report_errorEPKc",
+        ".text.unlikely._ZN5boost9container15throw_bad_allocEv",
+        ".text.unlikely._ZN5boost9container18throw_length_errorEPKc"
+      ],
+      "all_executable_input_sections_accounted": true,
+      "linked_executable_spans": [
+        {
+          "section": ".text.unlikely._ZN5boost15throw_exceptionISt9bad_allocEEvRKT_.isra.0",
+          "address": "0x760",
+          "bytes": 80
+        },
+        {
+          "section": ".text.unlikely._ZNK5boost10wrapexceptISt9bad_allocE7rethrowEv",
+          "address": "0x7b0",
+          "bytes": 188
+        },
+        {
+          "section": ".text.unlikely._ZSt20__throw_format_errorPKc",
+          "address": "0x86c",
+          "bytes": 92
+        },
+        {
+          "section": ".text.unlikely._ZNSt8__format39__conflicting_indexing_in_format_stringEv",
+          "address": "0x8c8",
+          "bytes": 20
+        },
+        {
+          "section": ".text.unlikely._ZNSt8__format33__invalid_arg_id_in_format_stringEv",
+          "address": "0x8dc",
+          "bytes": 20
+        },
+        {
+          "section": ".text.unlikely._ZNSt8__format29__failed_to_parse_format_specEv",
+          "address": "0x8f0",
+          "bytes": 20
+        },
+        {
+          "section": ".text.exit._GLOBAL__sub_D__ZN9VideoCore11BufferCacheC2ERKN6Vulkan8InstanceERNS1_9SchedulerEPN6AmdGpu9LiverpoolERNS_12TextureCacheERNS_11PageManagerE",
+          "address": "0xa0080",
+          "bytes": 700
+        },
+        {
+          "section": ".text.startup._GLOBAL__sub_I__ZN9VideoCore11BufferCacheC2ERKN6Vulkan8InstanceERNS1_9SchedulerEPN6AmdGpu9LiverpoolERNS_12TextureCacheERNS_11PageManagerE",
+          "address": "0xa4800",
+          "bytes": 440
+        },
+        {
+          "section": ".text._ZNSt8__format5_SinkIcE10_M_reserveEm",
+          "address": "0xa74a760",
+          "bytes": 128
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIKZN9VideoCore11BufferCache12DeleteBufferENS_6SlotIdEEUlvE_ED2Ev",
+          "address": "0xa74a7e0",
+          "bytes": 4
+        },
+        {
+          "section": ".text._ZNSt8__format5_SinkIcE7_M_bumpEm",
+          "address": "0xa74a800",
+          "bytes": 16
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN9VideoCore11BufferCache12DeleteBufferENS_6SlotIdEEUlvE0_ED2Ev",
+          "address": "0xa74a820",
+          "bytes": 4
+        },
+        {
+          "section": ".text._ZNSt23_Sp_counted_ptr_inplaceIN12Candidate1155LeaseESaIvELN9__gnu_cxx12_Lock_policyE2EED2Ev",
+          "address": "0xa74a840",
+          "bytes": 4
+        },
+        {
+          "section": ".text._ZNSt23_Sp_counted_ptr_inplaceIN12Candidate1155LeaseESaIvELN9__gnu_cxx12_Lock_policyE2EE10_M_disposeEv",
+          "address": "0xa74a860",
+          "bytes": 4
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN9VideoCore11BufferCache15WriteDataBufferERNS3_6BufferEmPKvjEUlvE_EclEv",
+          "address": "0xa74a880",
+          "bytes": 4
+        },
+        {
+          "section": ".text._ZNSt8__format14_Fixedbuf_sinkIcE11_M_overflowEv",
+          "address": "0xa74a8a0",
+          "bytes": 12
+        },
+        {
+          "section": ".text._ZNSt23_Sp_counted_ptr_inplaceIN12Candidate1155LeaseESaIvELN9__gnu_cxx12_Lock_policyE2EED0Ev",
+          "address": "0xa74a8c0",
+          "bytes": 8
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIKZN9VideoCore11BufferCache12DeleteBufferENS_6SlotIdEEUlvE_ED0Ev",
+          "address": "0xa74a8e0",
+          "bytes": 8
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN9VideoCore11BufferCache12DeleteBufferENS_6SlotIdEEUlvE0_ED0Ev",
+          "address": "0xa74a900",
+          "bytes": 8
+        },
+        {
+          "section": ".text._ZNSt23_Sp_counted_ptr_inplaceIN12Candidate1155LeaseESaIvELN9__gnu_cxx12_Lock_policyE2EE10_M_destroyEv",
+          "address": "0xa74a920",
+          "bytes": 8
+        },
+        {
+          "section": ".text._ZNSt12format_errorD2Ev",
+          "address": "0xa74a940",
+          "bytes": 16
+        },
+        {
+          "section": ".text._ZNSt12format_errorD0Ev",
+          "address": "0xa74a960",
+          "bytes": 52
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN9VideoCore11BufferCache15WriteDataBufferERNS3_6BufferEmPKvjEUlvE_ED2Ev",
+          "address": "0xa74a9a0",
+          "bytes": 16
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN9VideoCore11BufferCache15WriteDataBufferERNS3_6BufferEmPKvjEUlvE_ED0Ev",
+          "address": "0xa74a9c0",
+          "bytes": 52
+        },
+        {
+          "section": ".text._ZZN9VideoCore11BufferCache12ObtainBufferEmjbbN6Common6SlotIdEENUlPvmE_4_FUNES3_m",
+          "address": "0xa74aa00",
+          "bytes": 4
+        },
+        {
+          "section": ".text._ZNSt23_Sp_counted_ptr_inplaceIN12Candidate1155LeaseESaIvELN9__gnu_cxx12_Lock_policyE2EE14_M_get_deleterERKSt9type_info",
+          "address": "0xa74aa20",
+          "bytes": 112
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN9VideoCore11BufferCache12UploadCopiesERNS3_6BufferESt4spanIN2vk10BufferCopyELm18446744073709551615EEmEUlvE_EclEv",
+          "address": "0xa74aaa0",
+          "bytes": 52
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN9VideoCore11BufferCache12UploadCopiesERNS3_6BufferESt4spanIN2vk10BufferCopyELm18446744073709551615EEmEUlvE_ED2Ev",
+          "address": "0xa74aae0",
+          "bytes": 60
+        },
+        {
+          "section": ".text._ZNSt8__detail9_Map_baseIPKvSt4pairIKS2_mESaIS5_ENS_10_Select1stESt8equal_toIS2_ESt4hashIS2_ENS_18_Mod_range_hashingENS_20_Default_ranged_hashENS_20_Prime_rehash_policyENS_17_Hashtable_traitsILb0ELb0ELb1EEELb1EEixERS4_.isra.0",
+          "address": "0xa74ab20",
+          "bytes": 608
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN9VideoCore11BufferCache12UploadCopiesERNS3_6BufferESt4spanIN2vk10BufferCopyELm18446744073709551615EEmEUlvE_ED0Ev",
+          "address": "0xa74ad80",
+          "bytes": 88
+        },
+        {
+          "section": ".text._ZN5boost10wrapexceptISt9bad_allocED2Ev",
+          "address": "0xa74ade0",
+          "bytes": 284
+        },
+        {
+          "section": ".text._ZN5boost10wrapexceptISt9bad_allocED0Ev",
+          "address": "0xa74af00",
+          "bytes": 320
+        },
+        {
+          "section": ".text._ZN9VideoCoreL14imported_rangeEPKNS_11BufferCacheEmm",
+          "address": "0xa74b040",
+          "bytes": 224
+        },
+        {
+          "section": ".text._ZN9VideoCore13MemoryTracker12IteratePagesILb0EZNS0_23MarkRegionAsCpuModifiedEmmEUlPNS_13RegionManagerEmmE_EEbmmOT0_.isra.0",
+          "address": "0xa74b120",
+          "bytes": 540
+        },
+        {
+          "section": ".text._ZN4Core13MemoryManager16CopySparseMemoryEmPhm.isra.0",
+          "address": "0xa74b340",
+          "bytes": 408
+        },
+        {
+          "section": ".text._ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEC2IS3_EEPKcRKS3_.constprop.0",
+          "address": "0xa74b4e0",
+          "bytes": 212
+        },
+        {
+          "section": ".text._ZNSt8_Rb_treeIN5boost3icl17discrete_intervalImSt4lessEES4_St9_IdentityIS4_ENS1_19exclusive_less_thanIS4_EENS0_19fast_pool_allocatorIS4_NS0_33default_user_allocator_new_deleteESt5mutexLj1024ELj2048EEEE8_M_eraseEPSt13_Rb_tree_nodeIS4_E.isra.0",
+          "address": "0xa74b5c0",
+          "bytes": 180
+        },
+        {
+          "section": ".text._ZNSt8_Rb_treeIN5boost3icl17discrete_intervalImSt4lessEESt4pairIKS4_N6Common6SlotIdEESt10_Select1stIS9_ENS1_19exclusive_less_thanIS4_EENS0_19fast_pool_allocatorIS9_NS0_33default_user_allocator_new_deleteESt5mutexLj1024ELj2048EEEE8_M_eraseEPSt13_Rb_tree_nodeIS9_E.isra.0",
+          "address": "0xa74b680",
+          "bytes": 180
+        },
+        {
+          "section": ".text._ZN9VideoCore13MemoryTracker12IteratePagesILb0EZNS0_19IsRegionGpuModifiedEmmEUlPNS_13RegionManagerEmmE_EEbmmOT0_.isra.0",
+          "address": "0xa74b740",
+          "bytes": 436
+        },
+        {
+          "section": ".text._ZSt16__introsort_loopIN5boost9container12vec_iteratorIPZN9VideoCore11BufferCache17BindVertexBuffersERKN6Vulkan16GraphicsPipelineERNS1_12small_vectorIN2vk20BufferMemoryBarrier2ELm16EvvEEE11BufferRangeLb0EEElN9__gnu_cxx5__ops15_Iter_comp_iterIZNSt6ranges8__detail16__make_comp_projIZNS4_17BindVertexBuffersES8_SD_EUlRKSE_SO_E_St8identityEEDaRT_RT0_EUlOSR_OST_E_EEEvSR_SR_ST_T1_",
+          "address": "0xa74b900",
+          "bytes": 1328
+        },
+        {
+          "section": ".text._ZNSt8__format19_Formatting_scannerINS_10_Sink_iterIcEEcE11_M_on_charsEPKc",
+          "address": "0xa74be40",
+          "bytes": 224
+        },
+        {
+          "section": ".text._ZN2T811GuestToHostEmm",
+          "address": "0xa74bf20",
+          "bytes": 128
+        },
+        {
+          "section": ".text._ZNKSt8__format5_SpecIcE12_M_get_widthISt20basic_format_contextINS_10_Sink_iterIcEEcEEEmRT_.part.0.isra.0",
+          "address": "0xa74bfa0",
+          "bytes": 260
+        },
+        {
+          "section": ".text._ZN11Blackbox1164LifeEmmmmmmm",
+          "address": "0xa74c0c0",
+          "bytes": 724
+        },
+        {
+          "section": ".text._ZZN9VideoCore11BufferCache12DeleteBufferEN6Common6SlotIdEENKUlvE_clEv",
+          "address": "0xa74c3a0",
+          "bytes": 420
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIKZN9VideoCore11BufferCache12DeleteBufferENS_6SlotIdEEUlvE_EclEv",
+          "address": "0xa74c560",
+          "bytes": 8
+        },
+        {
+          "section": ".text._ZN5T128511Preparation5TrackEPvPFvS1_mE",
+          "address": "0xa74c580",
+          "bytes": 476
+        },
+        {
+          "section": ".text._ZN5T12857WrittenEmm",
+          "address": "0xa74c760",
+          "bytes": 580
+        },
+        {
+          "section": ".text._ZN2T87Profile5ScopeD2Ev",
+          "address": "0xa74c9c0",
+          "bytes": 24
+        },
+        {
+          "section": ".text._ZN5boost9container6vectorImNS0_22small_vector_allocatorImNS0_13new_allocatorIvEEvEEvE37priv_insert_forward_range_no_capacityINS0_3dtl20insert_emplace_proxyIS5_JRKmEEEEENS0_12vec_iteratorIPmLb0EEESE_mT_NS_11move_detail17integral_constantIjLj1EEE.isra.0",
+          "address": "0xa74c9e0",
+          "bytes": 424
+        },
+        {
+          "section": ".text._ZN5boost9container6vectorIN2vk15BufferImageCopyENS0_22small_vector_allocatorIS3_NS0_13new_allocatorIvEEvEEvE37priv_insert_forward_range_no_capacityINS0_3dtl20insert_emplace_proxyIS7_JS3_EEEEENS0_12vec_iteratorIPS3_Lb0EEESE_mT_NS_11move_detail17integral_constantIjLj1EEE.isra.0",
+          "address": "0xa74cba0",
+          "bytes": 512
+        },
+        {
+          "section": ".text._ZN5boost9container6vectorIN6Common6SlotIdENS0_22small_vector_allocatorIS3_NS0_13new_allocatorIvEEvEEvE37priv_insert_forward_range_no_capacityINS0_3dtl20insert_emplace_proxyIS7_JRKS3_EEEEENS0_12vec_iteratorIPS3_Lb0EEESG_mT_NS_11move_detail17integral_constantIjLj1EEE.isra.0",
+          "address": "0xa74cda0",
+          "bytes": 420
+        },
+        {
+          "section": ".text._ZN5boost9container6vectorIN2vk10BufferCopyENS0_22small_vector_allocatorIS3_NS0_13new_allocatorIvEEvEEvE37priv_insert_forward_range_no_capacityINS0_3dtl20insert_emplace_proxyIS7_JRmmSC_EEEEENS0_12vec_iteratorIPS3_Lb0EEESF_mT_NS_11move_detail17integral_constantIjLj1EEE.isra.0",
+          "address": "0xa74cf60",
+          "bytes": 444
+        },
+        {
+          "section": ".text._ZN9VideoCore13RegionManager20ForEachModifiedRangeILNS_4TypeE0ELb1ERZNS_11BufferCache17SynchronizeBufferERNS_6BufferEmjbbEUlmmE0_EEvmlOT1_",
+          "address": "0xa74d120",
+          "bytes": 1484
+        },
+        {
+          "section": ".text._ZN5boost9container6vectorIN2vk20BufferMemoryBarrier2ENS0_22small_vector_allocatorIS3_NS0_13new_allocatorIvEEvEEvE37priv_insert_forward_range_no_capacityINS0_3dtl20insert_emplace_proxyIS7_JRS3_EEEEENS0_12vec_iteratorIPS3_Lb0EEESF_mT_NS_11move_detail17integral_constantIjLj1EEE.isra.0",
+          "address": "0xa74d700",
+          "bytes": 488
+        },
+        {
+          "section": ".text._ZNSt8__format8_ScannerIcE7_M_scanEv",
+          "address": "0xa74d900",
+          "bytes": 1180
+        },
+        {
+          "section": ".text._ZNSt9__unicode13_Utf_iteratorIcDiPKcS2_NS_5_ReplEE12_M_read_utf8Ev",
+          "address": "0xa74dda0",
+          "bytes": 452
+        },
+        {
+          "section": ".text._ZNSt8__format5_SpecIcE27_S_parse_width_or_precisionEPKcS3_RtRbRSt26basic_format_parse_contextIcE",
+          "address": "0xa74df80",
+          "bytes": 556
+        },
+        {
+          "section": ".text._ZNSt8__format15__formatter_intIcE11_M_do_parseERSt26basic_format_parse_contextIcENS_10_Pres_typeE",
+          "address": "0xa74e1c0",
+          "bytes": 1528
+        },
+        {
+          "section": ".text._ZN4T29210BlockBytesEP14VmaAllocator_T",
+          "address": "0xa74e7c0",
+          "bytes": 68
+        },
+        {
+          "section": ".text._ZN4T35110QueueFlushEmm",
+          "address": "0xa74e820",
+          "bytes": 764
+        },
+        {
+          "section": ".text._ZN9VideoCore12FaultManagerD2Ev",
+          "address": "0xa74eb20",
+          "bytes": 120
+        },
+        {
+          "section": ".text._ZN9VideoCore12StreamBufferD2Ev",
+          "address": "0xa74eba0",
+          "bytes": 72
+        },
+        {
+          "section": ".text._ZN9VideoCore11BufferCache19IsRegionGpuModifiedEmm",
+          "address": "0xa74ec00",
+          "bytes": 436
+        },
+        {
+          "section": ".text._ZN9VideoCore11BufferCache18ProcessFaultBufferEv",
+          "address": "0xa74edc0",
+          "bytes": 8
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIN12Candidate11510RetirementIN6Vulkan9SchedulerEZN9VideoCore11BufferCache12DeleteBufferENS_6SlotIdEEUlvE0_EEED2Ev",
+          "address": "0xa74ede0",
+          "bytes": 116
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIN12Candidate11510RetirementIN6Vulkan9SchedulerEZN9VideoCore11BufferCache15WriteDataBufferERNS7_6BufferEmPKvjEUlvE_EEED2Ev",
+          "address": "0xa74ee60",
+          "bytes": 156
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIN12Candidate11510RetirementIN6Vulkan9SchedulerEZN9VideoCore11BufferCache12DeleteBufferENS_6SlotIdEEUlvE0_EEED0Ev",
+          "address": "0xa74ef00",
+          "bytes": 168
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIN12Candidate11510RetirementIN6Vulkan9SchedulerEZN9VideoCore11BufferCache15WriteDataBufferERNS7_6BufferEmPKvjEUlvE_EEED0Ev",
+          "address": "0xa74efc0",
+          "bytes": 172
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIN12Candidate11510RetirementIN6Vulkan9SchedulerEZN9VideoCore11BufferCache12UploadCopiesERNS7_6BufferESt4spanIN2vk10BufferCopyELm18446744073709551615EEmEUlvE_EEED2Ev",
+          "address": "0xa74f080",
+          "bytes": 172
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIN12Candidate11510RetirementIN6Vulkan9SchedulerEZN9VideoCore11BufferCache12UploadCopiesERNS7_6BufferESt4spanIN2vk10BufferCopyELm18446744073709551615EEmEUlvE_EEED0Ev",
+          "address": "0xa74f140",
+          "bytes": 180
+        },
+        {
+          "section": ".text._ZNSt8__format9_Seq_sinkINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE11_M_overflowEv",
+          "address": "0xa74f200",
+          "bytes": 268
+        },
+        {
+          "section": ".text._ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE14_M_replace_auxEmmmc.isra.0",
+          "address": "0xa74f320",
+          "bytes": 328
+        },
+        {
+          "section": ".text._ZNSt8__format9_Seq_sinkINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE10_M_reserveEm",
+          "address": "0xa74f480",
+          "bytes": 564
+        },
+        {
+          "section": ".text._ZNSt8__format9_Seq_sinkINSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEEE7_M_bumpEm",
+          "address": "0xa74f6c0",
+          "bytes": 280
+        },
+        {
+          "section": ".text._ZN5boost3icl10intersectsINS0_12interval_setImSt4lessNS0_17discrete_intervalImS3_EEN9VideoCore18RangeSetsAllocatorEEES5_EENS_9enable_ifINS_3mpl4and_INS0_21is_interval_containerIT_EENS_7is_sameIT0_NS0_16interval_type_ofISD_E4typeEEEN4mpl_5bool_ILb1EEESN_SN_EEbE4typeERKSD_RKSG_",
+          "address": "0xa74f7e0",
+          "bytes": 224
+        },
+        {
+          "section": ".text._ZN11Blackbox11613RecordCommandIN2vk10BufferCopyEEEvmmmmmRKT_m",
+          "address": "0xa74f8c0",
+          "bytes": 1228
+        },
+        {
+          "section": ".text._ZN11Blackbox1167Command10copyBufferEN2vk6BufferES2_NS1_10ArrayProxyIKNS1_10BufferCopyEEE.isra.0",
+          "address": "0xa74fda0",
+          "bytes": 732
+        },
+        {
+          "section": ".text._ZN6Common10SlotVectorIN9VideoCore6BufferEED2Ev",
+          "address": "0xa750080",
+          "bytes": 232
+        },
+        {
+          "section": ".text._ZNSt6vectorIN6Common10ObjectPoolISt5arrayIN9VideoCore11BufferCache8PageDataELm1024EEE5ChunkESaIS8_EED2Ev",
+          "address": "0xa750180",
+          "bytes": 124
+        },
+        {
+          "section": ".text._ZN5boost9container6vectorIN6Common6SlotIdENS0_22small_vector_allocatorIS3_NS0_13new_allocatorIvEEvEEvED2Ev",
+          "address": "0xa750200",
+          "bytes": 36
+        },
+        {
+          "section": ".text._ZN5boost9container6vectorIN2vk10BufferCopyENS0_22small_vector_allocatorIS3_NS0_13new_allocatorIvEEvEEvED2Ev",
+          "address": "0xa750240",
+          "bytes": 40
+        },
+        {
+          "section": ".text._ZNSt10unique_ptrIN6Common14UniqueFunctionIvJEE12CallableBaseESt14default_deleteIS3_EED2Ev",
+          "address": "0xa750280",
+          "bytes": 28
+        },
+        {
+          "section": ".text._ZNSt16basic_format_argISt20basic_format_contextINSt8__format10_Sink_iterIcEEcEE8_M_visitIZNS1_15__do_vformat_toIS3_cS4_EET_S8_St17basic_string_viewIT0_St11char_traitsISA_EERKSt17basic_format_argsIT1_EPKSt6localeEUlRS8_E_EEDcOS8_NS1_6_Arg_tE",
+          "address": "0xa7502a0",
+          "bytes": 3164
+        },
+        {
+          "section": ".text._ZSt7vformatB5cxx11St17basic_string_viewIcSt11char_traitsIcEESt17basic_format_argsISt20basic_format_contextINSt8__format10_Sink_iterIcEEcEE",
+          "address": "0xa750f00",
+          "bytes": 740
+        },
+        {
+          "section": ".text._ZNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEE7reserveEm",
+          "address": "0xa751200",
+          "bytes": 304
+        },
+        {
+          "section": ".text._ZNSt10_HashtableImmSaImENSt8__detail9_IdentityESt8equal_toImESt4hashImENS1_18_Mod_range_hashingENS1_20_Default_ranged_hashENS1_20_Prime_rehash_policyENS1_17_Hashtable_traitsILb0ELb1ELb1EEEE5clearEv",
+          "address": "0xa751340",
+          "bytes": 96
+        },
+        {
+          "section": ".text._ZN5boost16exception_detail12refcount_ptrINS0_20error_info_containerEE7releaseEv",
+          "address": "0xa7513a0",
+          "bytes": 60
+        },
+        {
+          "section": ".text._ZNK5boost10wrapexceptISt9bad_allocE5cloneEv",
+          "address": "0xa7513e0",
+          "bytes": 564
+        },
+        {
+          "section": ".text._ZN5boost3icl8is_emptyINS0_17discrete_intervalImSt4lessEEEENS_9enable_ifINS0_20is_discrete_intervalIT_EEbE4typeERKS7_",
+          "address": "0xa751620",
+          "bytes": 84
+        },
+        {
+          "section": ".text._ZN5boost3icl14right_subtractINS0_17discrete_intervalImSt4lessEEEENS_9enable_ifINS0_18has_dynamic_boundsIT_EES7_E4typeES7_RKS7_",
+          "address": "0xa751680",
+          "bytes": 280
+        },
+        {
+          "section": ".text._ZN5boost3icl13left_subtractINS0_17discrete_intervalImSt4lessEEEENS_9enable_ifINS0_18has_dynamic_boundsIT_EES7_E4typeES7_RKS7_",
+          "address": "0xa7517a0",
+          "bytes": 228
+        },
+        {
+          "section": ".text._ZN5boost3icl4hullINS0_17discrete_intervalImSt4lessEEEENS_9enable_ifINS0_18has_dynamic_boundsIT_EES7_E4typeES7_RKS7_",
+          "address": "0xa7518a0",
+          "bytes": 400
+        },
+        {
+          "section": ".text._ZN5boost3icl9segmental9join_leftINS0_12interval_setImSt4lessNS0_17discrete_intervalImS4_EEN9VideoCore18RangeSetsAllocatorEEEEENT_8iteratorERSA_RSB_.isra.0",
+          "address": "0xa751a40",
+          "bytes": 348
+        },
+        {
+          "section": ".text._ZNSt11_Deque_baseIN6Common22LeastRecentlyUsedCacheINS0_6SlotIdEmE4ItemESaIS4_EED2Ev",
+          "address": "0xa751ba0",
+          "bytes": 104
+        },
+        {
+          "section": ".text._ZNSt11_Deque_baseImSaImEED2Ev",
+          "address": "0xa751c20",
+          "bytes": 104
+        },
+        {
+          "section": ".text._ZN9VideoCore11BufferCacheD2Ev",
+          "address": "0xa751ca0",
+          "bytes": 1832
+        },
+        {
+          "section": ".text._ZNSt12_Vector_baseIPSt5arrayIN9VideoCore11BufferCache8PageDataELm1024EESaIS5_EED2Ev",
+          "address": "0xa7523e0",
+          "bytes": 28
+        },
+        {
+          "section": ".text._ZN5boost3icl10intersectsINS0_18split_interval_mapImN6Common6SlotIdENS0_14total_absorberESt4lessNS0_16inplace_identityENS0_13inter_sectionENS0_17discrete_intervalImS6_EEN9VideoCore18RangeSetsAllocatorEEESA_EENS_9enable_ifINS_3mpl4and_INS0_21is_interval_containerIT_EENS_7is_sameIT0_NS0_16interval_type_ofISI_E4typeEEEN4mpl_5bool_ILb1EEESS_SS_EEbE4typeERKSI_RKSL_",
+          "address": "0xa752400",
+          "bytes": 224
+        },
+        {
+          "section": ".text._ZN9VideoCore11BufferCache16InvalidateMemoryEmm",
+          "address": "0xa7524e0",
+          "bytes": 600
+        },
+        {
+          "section": ".text._ZNSt8__detail18__to_chars_10_implIoEEvPcjT_",
+          "address": "0xa752740",
+          "bytes": 304
+        },
+        {
+          "section": ".text._ZNSt6vectorIN6Common10ObjectPoolISt5arrayIN9VideoCore11BufferCache8PageDataELm1024EEE5ChunkESaIS8_EE12emplace_backIJRmEEERS8_DpOT_",
+          "address": "0xa752880",
+          "bytes": 448
+        },
+        {
+          "section": ".text._ZN9VideoCore11BufferCache15ResolveOverlapsEmj",
+          "address": "0xa752a40",
+          "bytes": 1284
+        },
+        {
+          "section": ".text._ZNSt6vectorImSaImEE17_M_default_appendEm",
+          "address": "0xa752f60",
+          "bytes": 380
+        },
+        {
+          "section": ".text._ZN6Common10SlotVectorIN9VideoCore6BufferEE7ReserveEm",
+          "address": "0xa7530e0",
+          "bytes": 556
+        },
+        {
+          "section": ".text._ZNSt8_Rb_treeIN5boost3icl17discrete_intervalImSt4lessEES4_St9_IdentityIS4_ENS1_19exclusive_less_thanIS4_EENS0_19fast_pool_allocatorIS4_NS0_33default_user_allocator_new_deleteESt5mutexLj1024ELj2048EEEE12_M_erase_auxESt23_Rb_tree_const_iteratorIS4_ESF_",
+          "address": "0xa753320",
+          "bytes": 280
+        },
+        {
+          "section": ".text._ZNSt5dequeISt5arrayIN9VideoCore13RegionManagerELm32EESaIS3_EE17_M_reallocate_mapEmb",
+          "address": "0xa753440",
+          "bytes": 412
+        },
+        {
+          "section": ".text._ZNSt5dequeISt5arrayIN9VideoCore13RegionManagerELm32EESaIS3_EE16_M_push_back_auxIJEEEvDpOT_",
+          "address": "0xa7535e0",
+          "bytes": 388
+        },
+        {
+          "section": ".text._ZN9VideoCore13MemoryTracker12CreateRegionEm",
+          "address": "0xa753780",
+          "bytes": 828
+        },
+        {
+          "section": ".text._ZN6Vulkan9Scheduler14DeferOperationEON6Common14UniqueFunctionIvJEEE",
+          "address": "0xa753ac0",
+          "bytes": 380
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIN12Candidate11510RetirementIN6Vulkan9SchedulerEZN9VideoCore11BufferCache12UploadCopiesERNS7_6BufferESt4spanIN2vk10BufferCopyELm18446744073709551615EEmEUlvE_EEEclEv",
+          "address": "0xa753c40",
+          "bytes": 264
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIN12Candidate11510RetirementIN6Vulkan9SchedulerEZN9VideoCore11BufferCache15WriteDataBufferERNS7_6BufferEmPKvjEUlvE_EEEclEv",
+          "address": "0xa753d60",
+          "bytes": 316
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIN12Candidate11510RetirementIN6Vulkan9SchedulerEZN9VideoCore11BufferCache12DeleteBufferENS_6SlotIdEEUlvE0_EEEclEv",
+          "address": "0xa753ea0",
+          "bytes": 428
+        },
+        {
+          "section": ".text._ZN9VideoCore11BufferCache15WriteDataBufferERNS_6BufferEmPKvj",
+          "address": "0xa754060",
+          "bytes": 1824
+        },
+        {
+          "section": ".text._ZN6Common14UniqueFunctionIvJEE8CallableIZN9VideoCore11BufferCache12DeleteBufferENS_6SlotIdEEUlvE0_EclEv",
+          "address": "0xa754780",
+          "bytes": 244
+        },
+        {
+          "section": ".text._ZNSt10_HashtableIPKN9VideoCore11BufferCacheESt4pairIKS3_N6Common6SlotIdEESaIS8_ENSt8__detail10_Select1stESt8equal_toIS3_ESt4hashIS3_ENSA_18_Mod_range_hashingENSA_20_Default_ranged_hashENSA_20_Prime_rehash_policyENSA_17_Hashtable_traitsILb0ELb0ELb1EEEE21_M_insert_unique_nodeEmmPNSA_10_Hash_nodeIS8_Lb0EEEm",
+          "address": "0xa754880",
+          "bytes": 436
+        },
+        {
+          "section": ".text._ZN5boost3icl9segmental10join_rightINS0_12interval_setImSt4lessNS0_17discrete_intervalImS4_EEN9VideoCore18RangeSetsAllocatorEEEEENT_8iteratorERSA_RSB_",
+          "address": "0xa754a40",
+          "bytes": 336
+        },
+        {
+          "section": ".text._ZN5boost3icl17interval_base_setINS0_12interval_setImSt4lessNS0_17discrete_intervalImS3_EEN9VideoCore18RangeSetsAllocatorEEEmS3_S5_S7_E4_addERKS5_.part.0",
+          "address": "0xa754ba0",
+          "bytes": 456
+        },
+        {
+          "section": ".text._ZNSt5dequeImSaImEE17_M_reallocate_mapEmb",
+          "address": "0xa754d80",
+          "bytes": 408
+        },
+        {
+          "section": ".text._ZNSt5dequeIN6Common22LeastRecentlyUsedCacheINS0_6SlotIdEmE4ItemESaIS4_EE17_M_reallocate_mapEmb",
+          "address": "0xa754f20",
+          "bytes": 408
+        },
+        {
+          "section": ".text._ZNSt5dequeIN6Common22LeastRecentlyUsedCacheINS0_6SlotIdEmE4ItemESaIS4_EE16_M_push_back_auxIJEEEvDpOT_",
+          "address": "0xa7550c0",
+          "bytes": 220
+        },
+        {
+          "section": ".text._ZNSt8_Rb_treeIN5boost3icl17discrete_intervalImSt4lessEESt4pairIKS4_N6Common6SlotIdEESt10_Select1stIS9_ENS1_19exclusive_less_thanIS4_EENS0_19fast_pool_allocatorIS9_NS0_33default_user_allocator_new_deleteESt5mutexLj1024ELj2048EEEE24_M_get_insert_unique_posERS6_",
+          "address": "0xa7551a0",
+          "bytes": 212
+        },
+        {
+          "section": ".text._ZNSt8_Rb_treeIN5boost3icl17discrete_intervalImSt4lessEESt4pairIKS4_N6Common6SlotIdEESt10_Select1stIS9_ENS1_19exclusive_less_thanIS4_EENS0_19fast_pool_allocatorIS9_NS0_33default_user_allocator_new_deleteESt5mutexLj1024ELj2048EEEE29_M_get_insert_hint_unique_posESt23_Rb_tree_const_iteratorIS9_ERS6_",
+          "address": "0xa755280",
+          "bytes": 436
+        },
+        {
+          "section": ".text._ZN6Vulkan13SetObjectNameIN2vk6BufferEEEvNS1_6DeviceERKT_St17basic_string_viewIcSt11char_traitsIcEE.isra.0",
+          "address": "0xa755440",
+          "bytes": 2484
+        },
+        {
+          "section": ".text._ZN6Vulkan13SetObjectNameIN2vk6BufferEJEEEvNS1_6DeviceERKT_PKcDpRKT0_",
+          "address": "0xa755e00",
+          "bytes": 144
+        },
+        {
+          "section": ".text._ZN9VideoCore11BufferCache12UploadCopiesERNS_6BufferESt4spanIN2vk10BufferCopyELm18446744073709551615EEm",
+          "address": "0xa755ea0",
+          "bytes": 1580
+        },
+        {
+          "section": ".text._ZN6spdlog6logger16log_with_format_IJRKPKcSt17basic_string_viewIcSt11char_traitsIcEENSt7__cxx1112basic_stringIcS8_SaIcEEES3_iS3_EEEvRKNS_10source_locENS_5levelERKN3fmt3v127fstringIJDpT_EE1tEDpOSL_.isra.0",
+          "address": "0xa7564e0",
+          "bytes": 484
+        },
+        {
+          "section": ".text._ZZN4T3516CreateEP18VkPhysicalDevice_TP10VkDevice_TPvmjbENKUlPKc8VkResultbE_clES6_S7_b.isra.0",
+          "address": "0xa7566e0",
+          "bytes": 1180
+        },
+        {
+          "section": ".text._ZN4T3516CreateEP18VkPhysicalDevice_TP10VkDevice_TPvmjb",
+          "address": "0xa756b80",
+          "bytes": 1864
+        },
+        {
+          "section": ".text._ZNK9VideoCore6Buffer19BufferDeviceAddressEv",
+          "address": "0xa7572e0",
+          "bytes": 548
+        },
+        {
+          "section": ".text._ZN5boost4poolINS_33default_user_allocator_new_deleteEE18malloc_need_resizeEv",
+          "address": "0xa757520",
+          "bytes": 372
+        },
+        {
+          "section": ".text._ZN5boost3icl17interval_base_mapINS0_18split_interval_mapImN6Common6SlotIdENS0_14total_absorberESt4lessNS0_16inplace_identityENS0_13inter_sectionENS0_17discrete_intervalImS6_EEN9VideoCore18RangeSetsAllocatorEEEmS4_S5_S6_S7_S8_SA_SC_E9add_frontERKSA_RSt17_Rb_tree_iteratorISt4pairISF_S4_EE",
+          "address": "0xa7576a0",
+          "bytes": 728
+        },
+        {
+          "section": ".text._ZNSt3setIN5boost3icl17discrete_intervalImSt4lessEENS1_19exclusive_less_thanIS4_EENS0_19fast_pool_allocatorIS4_NS0_33default_user_allocator_new_deleteESt5mutexLj1024ELj2048EEEE6insertERKS4_",
+          "address": "0xa757980",
+          "bytes": 576
+        },
+        {
+          "section": ".text._ZN5boost3icl17interval_base_setINS0_12interval_setImSt4lessNS0_17discrete_intervalImS3_EEN9VideoCore18RangeSetsAllocatorEEEmS3_S5_S7_E8subtractERKS5_.isra.0",
+          "address": "0xa757bc0",
+          "bytes": 580
+        },
+        {
+          "section": ".text._ZN9VideoCore11BufferCache26SynchronizeBufferFromImageERNS_6BufferEmj",
+          "address": "0xa757e20",
+          "bytes": 2140
+        },
+        {
+          "section": ".text._ZNSt8_Rb_treeIN5boost3icl17discrete_intervalImSt4lessEESt4pairIKS4_N6Common6SlotIdEESt10_Select1stIS9_ENS1_19exclusive_less_thanIS4_EENS0_19fast_pool_allocatorIS9_NS0_33default_user_allocator_new_deleteESt5mutexLj1024ELj2048EEEE10_M_insert_IS9_NSI_11_Alloc_nodeEEESt17_Rb_tree_iteratorIS9_EPSt18_Rb_tree_node_baseSO_OT_RT0_.isra.0",
+          "address": "0xa758680",
+          "bytes": 340
+        },
+        {
+          "section": ".text._ZN9VideoCore11BufferCache14ChangeRegisterILb0EEEvN6Common6SlotIdE",
+          "address": "0xa7587e0",
+          "bytes": 1764
+        },
+        {
+          "section": ".text._ZN9VideoCore11BufferCache12DeleteBufferEN6Common6SlotIdE",
+          "address": "0xa758ee0",
+          "bytes": 928
+        },
+        {
+          "section": ".text._ZN9VideoCore11BufferCache11JoinOverlapEN6Common6SlotIdES2_b",
+          "address": "0xa759280",
+          "bytes": 1420
+        },
+        {
+          "section": ".text._ZN9VideoCore11BufferCache19RunGarbageCollectorEv",
+          "address": "0xa759820",
+          "bytes": 1796
+        },
+        {
+          "section": ".text._ZN5boost3icl17interval_base_mapINS0_18split_interval_mapImN6Common6SlotIdENS0_14total_absorberESt4lessNS0_16inplace_identityENS0_13inter_sectionENS0_17discrete_intervalImS6_EEN9VideoCore18RangeSetsAllocatorEEEmS4_S5_S6_S7_S8_SA_SC_E8add_rearINS7_IS4_EEEEvRKSA_RKS4_RSt17_Rb_tree_iteratorISt4pairISH_S4_EE",
+          "address": "0xa759f40",
+          "bytes": 1240
+        },
+        {
+          "section": ".text._ZN9VideoCore11BufferCache14ChangeRegisterILb1EEEvN6Common6SlotIdE",
+          "address": "0xa75a420",
+          "bytes": 2532
+        },
+        {
+          "section": ".text._ZN9VideoCore11BufferCacheC2ERKN6Vulkan8InstanceERNS1_9SchedulerEPN6AmdGpu9LiverpoolERNS_12TextureCacheERNS_11PageManagerE",
+          "address": "0xa75ae20",
+          "bytes": 2932
+        },
+        {
+          "section": ".text._ZN9VideoCore11BufferCache12CreateBufferEmj",
+          "address": "0xa75b9a0",
+          "bytes": 968
+        },
+        {
+          "section": ".text._ZN9VideoCore11BufferCache10FindBufferEmj",
+          "address": "0xa75bd80",
+          "bytes": 1228
+        },
+        {
+          "section": ".text.__tls_init",
+          "address": "0xa75c260",
+          "bytes": 196
+        },
+        {
+          "section": ".text._ZN9VideoCore12DirtyScanner18DrainPendingUnmapsEv",
+          "address": "0xa75c340",
+          "bytes": 488
+        },
+        {
+          "section": ".text._ZN9VideoCore12DirtyScanner4ScanEmm",
+          "address": "0xa75c540",
+          "bytes": 1528
+        },
+        {
+          "section": ".text._ZN9VideoCore11BufferCache17SynchronizeBufferERNS_6BufferEmjbb",
+          "address": "0xa75cb40",
+          "bytes": 3272
+        },
+        {
+          "section": ".text._ZN9VideoCore11BufferCache10CopyBufferEmmjbb",
+          "address": "0xa75d820",
+          "bytes": 1184
+        },
+        {
+          "section": ".text._ZN9VideoCore11BufferCache12ObtainBufferEmjbbN6Common6SlotIdE",
+          "address": "0xa75dcc0",
+          "bytes": 2780
+        },
+        {
+          "section": ".text._ZN9VideoCore11BufferCache17BindVertexBuffersERKN6Vulkan16GraphicsPipelineERN5boost9container12small_vectorIN2vk20BufferMemoryBarrier2ELm16EvvEE",
+          "address": "0xa75e7a0",
+          "bytes": 2812
+        },
+        {
+          "section": ".text._ZN9VideoCore11BufferCache15BindIndexBufferEjRN5boost9container12small_vectorIN2vk20BufferMemoryBarrier2ELm16EvvEE",
+          "address": "0xa75f2a0",
+          "bytes": 768
+        },
+        {
+          "section": ".text._ZN9VideoCore11BufferCache10FillBufferEmjjb",
+          "address": "0xa75f5a0",
+          "bytes": 1208
+        },
+        {
+          "section": ".text._ZN9VideoCore11BufferCache20ObtainBufferForImageEmjb",
+          "address": "0xa75fa60",
+          "bytes": 3672
+        },
+        {
+          "section": ".text._ZN9VideoCore11BufferCache25SynchronizeBuffersInRangeEmm",
+          "address": "0xa7608c0",
+          "bytes": 312
+        },
+        {
+          "section": ".text._ZNSt8__format7__writeINS_10_Sink_iterIcEEcEET_S3_St17basic_string_viewIT0_St11char_traitsIS5_EE",
+          "address": "0xa760a00",
+          "bytes": 216
+        },
+        {
+          "section": ".text._ZNSt9formatterIPKvcE5parseERSt26basic_format_parse_contextIcE",
+          "address": "0xa760ae0",
+          "bytes": 948
+        },
+        {
+          "section": ".text._ZNSt8__format14__formatter_fpIcE5parseERSt26basic_format_parse_contextIcE",
+          "address": "0xa760ea0",
+          "bytes": 1804
+        },
+        {
+          "section": ".text._ZNSt8__format15__formatter_strIcE5parseERSt26basic_format_parse_contextIcE",
+          "address": "0xa7615c0",
+          "bytes": 1036
+        },
+        {
+          "section": ".text._ZNSt8__format14__write_paddedINS_10_Sink_iterIcEEcEET_S3_St17basic_string_viewIT0_St11char_traitsIS5_EENS_6_AlignEmDi",
+          "address": "0xa7619e0",
+          "bytes": 3132
+        },
+        {
+          "section": ".text._ZNSt8__format22__write_padded_as_specIcNS_10_Sink_iterIcEEEET0_St17basic_string_viewINSt13type_identityIT_E4typeESt11char_traitsIS8_EEmRSt20basic_format_contextIS3_S6_ERKNS_5_SpecIS6_EENS_6_AlignE",
+          "address": "0xa762620",
+          "bytes": 504
+        },
+        {
+          "section": ".text._ZNKSt9formatterIPKvcE6formatINSt8__format10_Sink_iterIcEEEENSt20basic_format_contextIT_cE8iteratorES1_RS9_",
+          "address": "0xa762820",
+          "bytes": 976
+        },
+        {
+          "section": ".text._ZNKSt8__format5_SpecIcE16_M_get_precisionISt20basic_format_contextINS_10_Sink_iterIcEEcEEEmRT_",
+          "address": "0xa762c00",
+          "bytes": 284
+        },
+        {
+          "section": ".text._ZSt14__add_groupingIcEPT_S1_S0_PKcmPKS0_S5_",
+          "address": "0xa762d20",
+          "bytes": 372
+        },
+        {
+          "section": ".text._ZNKSt8__format15__formatter_intIcE13_M_format_intINS_10_Sink_iterIcEEEENSt20basic_format_contextIT_cE8iteratorESt17basic_string_viewIcSt11char_traitsIcEEmRS7_",
+          "address": "0xa762ea0",
+          "bytes": 1068
+        },
+        {
+          "section": ".text._ZNKSt8__format15__formatter_intIcE6formatIhNS_10_Sink_iterIcEEEENSt20basic_format_contextIT0_cE8iteratorET_RS7_",
+          "address": "0xa7632e0",
+          "bytes": 1024
+        },
+        {
+          "section": ".text._ZNKSt8__format15__formatter_intIcE6formatINS_10_Sink_iterIcEEEENSt20basic_format_contextIT_cE8iteratorEbRS7_",
+          "address": "0xa7636e0",
+          "bytes": 788
+        },
+        {
+          "section": ".text._ZNKSt8__format15__formatter_intIcE6formatIiNS_10_Sink_iterIcEEEENSt20basic_format_contextIT0_cE8iteratorET_RS7_",
+          "address": "0xa763a00",
+          "bytes": 1444
+        },
+        {
+          "section": ".text._ZNKSt8__format15__formatter_intIcE6formatIjNS_10_Sink_iterIcEEEENSt20basic_format_contextIT0_cE8iteratorET_RS7_",
+          "address": "0xa763fc0",
+          "bytes": 1200
+        },
+        {
+          "section": ".text._ZNKSt8__format15__formatter_intIcE6formatIxNS_10_Sink_iterIcEEEENSt20basic_format_contextIT0_cE8iteratorET_RS7_",
+          "address": "0xa764480",
+          "bytes": 1608
+        },
+        {
+          "section": ".text._ZNKSt8__format15__formatter_intIcE6formatIyNS_10_Sink_iterIcEEEENSt20basic_format_contextIT0_cE8iteratorET_RS7_",
+          "address": "0xa764ae0",
+          "bytes": 1400
+        },
+        {
+          "section": ".text._ZNKSt8__format15__formatter_intIcE6formatInNS_10_Sink_iterIcEEEENSt20basic_format_contextIT0_cE8iteratorET_RS7_",
+          "address": "0xa765060",
+          "bytes": 1620
+        },
+        {
+          "section": ".text._ZNKSt8__format15__formatter_intIcE6formatIoNS_10_Sink_iterIcEEEENSt20basic_format_contextIT0_cE8iteratorET_RS7_",
+          "address": "0xa7656c0",
+          "bytes": 1360
+        },
+        {
+          "section": ".text._ZNKSt8__format14__formatter_fpIcE11_M_localizeB5cxx11ESt17basic_string_viewIcSt11char_traitsIcEEcRKSt6locale.isra.0",
+          "address": "0xa765c20",
+          "bytes": 652
+        },
+        {
+          "section": ".text._ZNKSt8__format14__formatter_fpIcE6formatIeNS_10_Sink_iterIcEEEENSt20basic_format_contextIT0_cE8iteratorET_RS7_",
+          "address": "0xa765ec0",
+          "bytes": 2892
+        },
+        {
+          "section": ".text._ZNKSt8__format14__formatter_fpIcE6formatIdNS_10_Sink_iterIcEEEENSt20basic_format_contextIT0_cE8iteratorET_RS7_",
+          "address": "0xa766a20",
+          "bytes": 2776
+        },
+        {
+          "section": ".text._ZNKSt8__format14__formatter_fpIcE6formatIfNS_10_Sink_iterIcEEEENSt20basic_format_contextIT0_cE8iteratorET_RS7_",
+          "address": "0xa767500",
+          "bytes": 2776
+        },
+        {
+          "section": ".text._ZNSt8__format18__write_escape_seqINS_10_Sink_iterIcEEcEET_S3_jSt17basic_string_viewIT0_St11char_traitsIS5_EE",
+          "address": "0xa767fe0",
+          "bytes": 636
+        },
+        {
+          "section": ".text._ZNSt8__format20__write_escaped_charINS_10_Sink_iterIcEEcEET_S3_T0_",
+          "address": "0xa768260",
+          "bytes": 596
+        },
+        {
+          "section": ".text._ZNSt8__format23__write_escaped_unicodeIcNS_10_Sink_iterIcEEEET0_S3_St17basic_string_viewIT_St11char_traitsIS5_EENS_10_Term_charE",
+          "address": "0xa7684c0",
+          "bytes": 1248
+        },
+        {
+          "section": ".text._ZNSt8__format15__write_escapedIcNS_10_Sink_iterIcEEEET0_S3_St17basic_string_viewIT_St11char_traitsIS5_EENS_10_Term_charE",
+          "address": "0xa7689a0",
+          "bytes": 224
+        },
+        {
+          "section": ".text._ZZNSt8__format19_Formatting_scannerINS_10_Sink_iterIcEEcE13_M_format_argEmENKUlRT_E_clIcEEDaS5_",
+          "address": "0xa768a80",
+          "bytes": 448
+        },
+        {
+          "section": ".text._ZNKSt9__unicode9__v16_0_022_Grapheme_cluster_viewISt17basic_string_viewIcSt11char_traitsIcEEE9_Iterator11_M_is_breakENS0_13_Gcb_propertyES8_NS_13_Utf_iteratorIcDiPKcSB_NS_5_ReplEEE",
+          "address": "0xa768c40",
+          "bytes": 912
+        },
+        {
+          "section": ".text._ZNSt9__unicode9__v16_0_022_Grapheme_cluster_viewISt17basic_string_viewIcSt11char_traitsIcEEE9_IteratorppEv",
+          "address": "0xa768fe0",
+          "bytes": 784
+        },
+        {
+          "section": ".text._ZNKSt8__format15__formatter_strIcE6formatINS_10_Sink_iterIcEEEET_St17basic_string_viewIcSt11char_traitsIcEERSt20basic_format_contextIS5_cE",
+          "address": "0xa769300",
+          "bytes": 3480
+        },
+        {
+          "section": ".text._ZNSt16basic_format_argISt20basic_format_contextINSt8__format10_Sink_iterIcEEcEE8_M_visitIZNS1_19_Formatting_scannerIS3_cE13_M_format_argEmEUlRT_E_EEDcOS9_NS1_6_Arg_tE",
+          "address": "0xa76a0a0",
+          "bytes": 1196
+        },
+        {
+          "section": ".text._ZNSt8__format19_Formatting_scannerINS_10_Sink_iterIcEEcE13_M_format_argEm",
+          "address": "0xa76a560",
+          "bytes": 220
+        }
+      ],
+      "linked_bytes": 129868,
+      "linkage": "Exact selected input hash plus final map provider/section/size; linked ISA covered by full final scan"
+    }
+  ],
+  "archive_deltas": [
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t1923-profiler133/libguest_profiler_switch.a",
+      "before_members": 4,
+      "after_members": 4,
+      "changed_vs_exact133": [
+        "bridge.S.o",
+        "capture.c.o",
+        "profiler.c.o",
+        "switch_capture.c.o"
+      ],
+      "unchanged": 0
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a",
+      "before_members": 187,
+      "after_members": 187,
+      "changed_vs_exact133": [
+        "src__video_core__buffer_cache__buffer_cache.cpp.o"
+      ],
+      "unchanged": 186
+    }
+  ],
+  "auditor_note_clarification": "Legacy note describes historical unwinder findings, not this candidate: five unguarded unwinder cntd are absent; all 20 present raw hits match the guarded helper observations",
+  "binding": {
+    "status": "PASS",
+    "segments": [
+      {
+        "offset": 0,
+        "bytes": 181297152,
+        "elf_bytes": 181293480,
+        "generated_header_bytes": 128,
+        "padding_zero": true
+      },
+      {
+        "offset": 181297152,
+        "bytes": 5627904,
+        "elf_bytes": 5627816,
+        "generated_header_bytes": 0,
+        "padding_zero": true
+      },
+      {
+        "offset": 186925056,
+        "bytes": 2686976,
+        "elf_bytes": 2684312,
+        "generated_header_bytes": 0,
+        "padding_zero": true
+      }
+    ],
+    "entry_preamble_equal": true,
+    "entry_branch_target": "0x80",
+    "generated_metadata_range": [
+      "0x10",
+      "0x80"
+    ],
+    "limitation": "First 16 bytes including entry branch equal; +0x10..+0x80 is generated NRO metadata skipped by entry; all remaining mapped bytes verified, assets not executable"
+  },
+  "libgcc": {
+    "status": "PASS",
+    "exact_five_guarded_patch_output": true,
+    "patcher_sha256": "73c69be39afbd14304f8a95e9ae5bb1e9bb4cbb15fb571339b70bf441b9ca8c8",
+    "archive_sha256": "8c0b9ef883abc9db134c03b50573abf2d509edc93b325978717736dcc087f8d0"
+  },
+  "guards": {
+    "readonly_zero": true,
+    "address": "0xae23cf8",
+    "proofs": [
+      {
+        "symbol": "__arm_za_disable",
+        "entry": "0xa4f8bd0",
+        "guard_address": "0xae23cf8",
+        "branch_to_ret": "0xa4f8bfc"
+      },
+      {
+        "symbol": "__arm_tpidr2_save",
+        "entry": "0xa4f8c00",
+        "guard_address": "0xae23cf8",
+        "branch_to_ret": "0xa4f8c84"
+      }
+    ]
+  },
+  "dictionary": {
+    "status": "PASS",
+    "sha256": "80ea095adc73a4f2142a1f1d567802aecfd99be49c54aad1901fca7415cfa512",
+    "build_id": "28f02265ff2fee8d1bbe9eb87d665e2b6de8a795",
+    "guest_functions": 75320,
+    "exact_final_ELF_symbols": true,
+    "native_addresses_inherited": false,
+    "native_symbol_index_sha256": "362ab9d85290f19a0a9e52f6e76b6ac886f488c6dca9d779ef80aa9bc285863a",
+    "native_symbol_index_entries": 1344027,
+    "native_symbol_index_complete": true,
+    "limits": "697 guest import metadata entries inherited; not a native symbol dictionary; no runtime relocation/physical capture validated"
+  },
+  "findings": [
+    "All four profiler archive members differ from exact133 OFF, although composition receipt lists two versus an intermediate ON archive; all four audited here",
+    "Renderer archive: 1 changed member, 186 preserved by member hash",
+    "20 remaining SME/SVE observations confined to readonly-zero guarded libgcc helpers; sole cntd is guarded, historical unwinder cntd absent",
+    "Every nonempty executable section of all 11 changed objects/members is accounted as linked or explicitly discarded by final map"
+  ],
+  "limits": [
+    "ISA-only result, not a global provenance/functional/physical PASS; delivery remains PARTIAL_DIAGNOSTIC",
+    "Inherited full source-to-object provenance not accredited; identities inherit the accepted133 manifest and ISA receipt",
+    "ISA detection uses the existing accredited auditor and raw-word policy masks, not exhaustive proof of all architecture extensions or runtime control flow",
+    "Changed-object link evidence is exact selected input/member hash plus map provider, section and size; no independent replay of every linker relocation",
+    "ELF mapping symbols distinguish instructions and embedded data; raw sweep covers every executable word including data and reports selected policy encodings",
+    "Guest imports metadata inherited; ELF dictionary addresses verified before runtime relocation; no physical activation/durable capture checked",
+    "Generated NRO metadata +0x10..+0x80 skipped by verified entry branch; all mapped code/RO/data outside metadata compared byte-for-byte; no complete asset regeneration"
+  ],
+  "candidate_modified": false,
+  "candidate_recompiled": false,
+  "FTP": false,
+  "banks_repeated": false,
+  "evidence_directory": "out/night-20261201/C-profiler-on133/isa-evidence-t1929",
+  "proof_sha256": {
+    "__arm_tpidr2_save.dis": "7abb378cbd23db33eafc8e22ad39b7b7f5a4247447057911a54619327aae179b",
+    "__arm_za_disable.dis": "f7924ea4726a3f9f29fcf9fe5bd1b3d9dc90f8f80491a9bf5acde46b61ffd289",
+    "archive-deltas.json": "8c145ef80e6524d824ec003edcce22e82476c87317acc5162de88e39c0d1c385",
+    "binding.py": "9bb575377240ac5232cfd3e649e7107c5069662474ad0539d6f53122fed82623",
+    "changed-object-audits.json": "099a34351927d14b4ff751a4e492a43638d8c7bf7058e975a1cd9b2d95683d61",
+    "coverage.json": "90870a126e37c6ad7069fdfacd812c7c44f02de643bccff50dee1580f9a840ce",
+    "dictionary-binding.json": "7fbc2e62ed135b66ce122c4c791268d031413dcc4240ae0f05c316630ee8df1d",
+    "disk-close.json": "385d5c104c43d222b3d419b5cff0a5ddc6912dc6d3277ebde14dbe9cf4983e80",
+    "full-elf.log": "61901e344ac365f42c832645f639397d04928137b47028c4251d63d101ccf429",
+    "guards.json": "76053a81578175a85053255a30d0c096d5a74b7e062bb28bc898dc026c8c8468",
+    "input-preservation.json": "0a82f9e9faaaba03f15b4d8b52da8b5d1da9b39f12acbb67509f52523912a2d1",
+    "isa.json": "70f0d226bcf3c4a044f511ca232e9d41752d51361550ce06262149f3afd8ca74",
+    "libgcc-final.json": "d04571b6fcd01919b74b48e70eba1859cf4a8d0788284027392c86abd2cf60b3",
+    "nro-elf-binding.json": "dffcc100bd9576e197ab5702324bec7ec1c21d1b20bf6c22e334e50810f4a690",
+    "object-00-isa.json": "a89bc98946e0f46cf24f0fc310624cc8a158d8ac49a3233dc4e2596344ab1098",
+    "object-01-isa.json": "0cbc05543e005dfd6809c53aba19f583d6185ecfbdd3da8419336fdb6a55b886",
+    "object-02-isa.json": "88b3497c25e4b7458d1eb16ab2b30ced2a2460a78bc6164f0aba30ef7b92b2ff",
+    "object-03-isa.json": "b36eafcd53797959141010f9df46af400dc7b04ca76d1175ed2a893a2ca7dd8f",
+    "object-04-isa.json": "d3503b171b4d8f1153047def5b2af9db2a1bb698d744089caf52f71b78fec7a8",
+    "object-05-isa.json": "d089fcadbe7a450f3eaa233c6145e32faef7456e88ce9ca50fd08b6a7866fe52",
+    "object-06-isa.json": "e7f664870afda7aff5182490ffca8d6a3fdc665e4ab0834abd3891f6d630a3d4",
+    "object-07-isa.json": "3a0adc11ab0ec512fd612ba9c509d5c28ae3aa391d63d18ea3027b824ce9f7e9",
+    "object-08-isa.json": "8a4f26be75a38417015e5a94a1bcaa6a296558958fa507197b33aade1d9986c1",
+    "object-09-isa.json": "63f9f6af42a2a5a9d3ba7e4877065a8adb16277c5d62baca5e17c53ef3eeebd4",
+    "object-10-isa.json": "bc668b2711305b8d013ddecb1b093c418c934c8fa768d665944758dc9e40e05b",
+    "publish.py": "ad08d6b426043d1cf8f0f678471b159b523814b9f1bd44e38a8e7661065f226a",
+    "raw-word-scan.json": "88ac76b212c8f3ce50720fcefda20f7a5451a130e09e13f678a4fd85f05a4fbb",
+    "scan.py": "00077c6a59f3aee64ee4ca8ee3d38db2c794116e4066b601d6d01c1956c85553",
+    "segment-coverage.json": "df99bd75384e9e16b364b28a8c71efe6f7e9c2c5b6ed436014b5fe1ee9b3f195"
+  }
+}
