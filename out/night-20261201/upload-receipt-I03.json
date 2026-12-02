@@ -1,0 +1,37 @@
+{
+  "host": "192.168.1.36",
+  "port": 5000,
+  "source": "/mnt/v/masseffect/me1-sw2/out/night-20261201/I03-immutable-fastpath/I03-immutable-fastpath-ME1.nro",
+  "remote": "/switch/I03-immutable-fastpath-ME1.nro",
+  "t_start": "2026-12-02T02:09:14.741121+00:00",
+  "t_end": "2026-12-02T02:09:59.161617+00:00",
+  "elapsed_s": 44.41235534799853,
+  "bytes": 190664760,
+  "remote_size": 190664760,
+  "mbps": 4.094177920333066,
+  "sha256": "6fdb49be81e6633e30c6267c72dc48e7dd6ad622766830b72b44695b84bcca7f",
+  "verification": true,
+  "task": "T1818",
+  "gates": {
+    "verification_sha256": "f3827ff648d754b4f8731b726c826c5b3029056f1cedcdc99a1eee6a28f737fc",
+    "nro_sha256": "6fdb49be81e6633e30c6267c72dc48e7dd6ad622766830b72b44695b84bcca7f",
+    "dictamens": {
+      "review-final.txt": "40458dc9497c6099e7eef8ea029f77da54585fbb939e210ee7d174187f4a0472",
+      "startup-review.txt": "18c34fff9daeb7bdc75121a591bb012a1972c47bebd87653e787c23467be5aaf",
+      "isa.json": "8a24858f7356bdf5c4c6abe4fda1dc30b1761eb1049dd6e3074ed84fc3efeff2"
+    }
+  },
+  "sd_new_candidates": [
+    "I01-dispatch-control-ME1.nro",
+    "I02-quota-native-ME1.nro",
+    "I03-immutable-fastpath-ME1.nro",
+    "M01-140-no-corpus-dmb-ME1.nro",
+    "N01-139-no-stack-dmb-ME1.nro",
+    "N02-indirect-counter-ME1.nro",
+    "N03-indirect-hash-ME1.nro"
+  ],
+  "sd_new_count": 7,
+  "limit": 10,
+  "classification": "PARTIAL_DIAGNOSTIC",
+  "physical_validation": false
+}
