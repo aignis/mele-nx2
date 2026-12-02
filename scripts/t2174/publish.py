@@ -7,7 +7,7 @@ r=json.loads((O/'recipe.json').read_text());o=json.loads((O/'objects.json').read
 paths=['renderer/base133/base/video_core/texture_cache/texture_cache.h','renderer/base133/layers/01/texture_cache.cpp']
 git=lambda *a:subprocess.check_output(['git',*a])
 for p in paths:assert git('show',r['source_commit']+':'+p)==git('show','bdd0f4f7:'+p)
-base='fe2ed5e661ae4d63a5da6bd0694296f6192daaae'
+base='0cffd1228b5127214ebe26d168e374a8210a2452'
 assert sorted(git('diff','--name-only',base,r['source_commit'],'--','renderer').decode().splitlines())==sorted(paths)
 original=git('diff','bdd0f4f7','095e35b9','--','renderer')
 rollback=git('diff',r['source_commit'],base,'--','renderer')
@@ -27,3 +27,4 @@ v=dict(task='T2174',ready=True,status='PASS_SCOPED_EQUIVALENCE_AND_SIX_SWITCH_CO
 for n in ['recipe.json','objects.json','verification.json']:shutil.copy2(O/n,M/n)
 for n,b in banks.items():(M/(n+'.json')).write_text(json.dumps(b,indent=2))
 print(v['status'])
+
