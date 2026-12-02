@@ -1,0 +1,14 @@
+{
+  "task": "T1938",
+  "milestone": 13,
+  "trace": {
+    "path": "device/startup.log.gz",
+    "sha256": "43e7c30dbc153298f63e255b8fb08774b8cf6cbfa7549da4c344fa3aa434dc9a",
+    "bytes": 128854
+  },
+  "uncompressed_sha256": "5e7ad6fc8f304bf258b015a479c9997010764f13bbd9df73b48023a7b7308951",
+  "pad_buffer_count": 364,
+  "button_values": [
+    "0x0"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "task": "T1938",
+  "status": "PASS_ROOT_ISOLATION_QEMU",
+  "inputs": [
+    {
+      "path": "scripts/t1938/roots_test.c",
+      "sha256": "f55738d659422a1282ad525a8dffa2123a4af8aba99ea003d6b7379e5f8afed9",
+      "commit": "fce6ac17"
+    },
+    {
+      "path": "scripts/t1938/platform.c",
+      "sha256": "c8447a3113558bfb0003e84df00f46cf6b9ef29aad400ea40de634d04941b673",
+      "commit": "fce6ac17"
+    }
+  ],
+  "command": [
+    "aarch64-linux-gnu-gcc",
+    "-static",
+    "-O1",
+    "-g",
+    "/mnt/v/masseffect/wt-e1-native-compose/scripts/t1938/platform.c",
+    "/mnt/v/masseffect/wt-e1-native-compose/scripts/t1938/roots_test.c",
+    "-Wl,--wrap=mkdir",
+    "-o",
+    "/tmp/me1-build/t1938/roots-test"
+  ],
+  "compiler": "aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+  "test_sha256": "2957b809e601e752802d5817356cebfac70289236b53b1eca668a78649ede5d0",
+  "log_sha256": "4b1318a1dd715368d71552078cc73dddc24a9d84be8aa1f8ca36be25cbb1a1cd",
+  "returncode": 0,
+  "real_filesystem_access": false
+}

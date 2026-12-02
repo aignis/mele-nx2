@@ -1,0 +1,5 @@
+T1938_ROOTS save=/data/local/tmp/me1-t1938-abc123/savedata app=/data/local/tmp/me1-bank/game/ save_rc=-1 app_rc=0 dialog=external_only
+T1938_ROOTS save=/data/local/tmp/me1-t1938-abc123/savedata app=/data/local/tmp/me1-bank/game/ save_rc=0 app_rc=-1 dialog=external_only
+T1938_ROOTS save=/data/local/tmp/me1-t1938-abc123/savedata app=/data/local/tmp/me1-bank/game/ save_rc=0 app_rc=0 dialog=external_only
+T1938_ROOT_TEST_PASS invalid=6 existing=reject save_error=reject app_error=reject fresh=pass filesystem=wrapped
+T1938 mkdir savedata: File exists

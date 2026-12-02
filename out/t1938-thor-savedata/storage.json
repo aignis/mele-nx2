@@ -1,0 +1,18 @@
+{
+  "utc": "2026-12-02T09:10:48.738374+00:00",
+  "C_free": 261829890048,
+  "V_free": 319397822464,
+  "wsl_df_command": [
+    "wsl",
+    "-d",
+    "Ubuntu",
+    "--",
+    "df",
+    "-B1",
+    "/",
+    "/tmp"
+  ],
+  "wsl_df_returncode": 0,
+  "wsl_df_stdout": "Filesystem         1B-blocks         Used    Available Use% Mounted on\n/dev/sdc       1081101176832 221476958208 804631863296  22% /\n/dev/sdc       1081101176832 221476958208 804631863296  22% /\n",
+  "wsl_df_stderr": ""
+}

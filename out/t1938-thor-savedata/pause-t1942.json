@@ -1,0 +1,13 @@
+{
+  "command": [
+    "C:/Users/halco/AppData/Local/Android/Sdk/platform-tools/adb.exe",
+    "-s",
+    "ff1a3e43",
+    "shell",
+    "if test -f /data/local/tmp/me1-t1938-03a5e25cbbc848e993b64a25586e24b4/runner.complete; then echo ALREADY_COMPLETE; else p=$(cat /data/local/tmp/me1-t1938-03a5e25cbbc848e993b64a25586e24b4/guest.pid); case \"$p\" in \"\"|*[!0-9]*) exit 2;; esac; if test -r /proc/$p/cmdline && tr \"\\000\" \" \" < /proc/$p/cmdline | grep -F \"/data/local/tmp/me1-t1938-03a5e25cbbc848e993b64a25586e24b4/lift-host-thor133-t1938\" >/dev/null; then echo instruction_T1942_pause > /data/local/tmp/me1-t1938-03a5e25cbbc848e993b64a25586e24b4/stop-reason; kill -KILL \"$p\"; echo STOP_REQUESTED; else echo GUEST_ALREADY_EXITED; fi; fi"
+  ],
+  "returncode": 0,
+  "stdout": "ALREADY_COMPLETE\n",
+  "stderr": "",
+  "utc": "2026-12-02T09:09:20.235560+00:00"
+}

@@ -1,0 +1,270 @@
+{
+  "task": "T1938",
+  "status": "PARTIAL_DIAGNOSTIC_INTEGRATED",
+  "ELF": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t1938-thor-savedata/lift-host-thor133-t1938",
+    "sha256": "9484f838eba68dc72f2d776306aef11614ddf31ff884a5362aa5a2ceae0c4e84",
+    "bytes": 322982408
+  },
+  "link_manifest_sha256": "4519d78ed35552fb31b46b463b7845636c6b198f641f46f8acea04fa4ebb5620",
+  "startup_proof_sha256": "996fa57da5d7690766b5c5ddc8eae424dd3773dd9fde0b06dc14880b4d95283a",
+  "roots_test_sha256": "c9498eadc2e00f058c014a6315ce62cb659efc943bbddeba497f9bd1d1de733e",
+  "compiled_source_blob_checks": [
+    {
+      "path": "scripts/t1938/main.c",
+      "commit": "99c2ed3fc08657e6610f6e05c1ea22e3c52c5f69",
+      "sha256": "47cddd462bdff16c32c4b1d4d19ae67663d594e482837fcb8f1945cb3f02120b"
+    },
+    {
+      "path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_guest_arena.h",
+      "commit": "99c2ed3fc08657e6610f6e05c1ea22e3c52c5f69",
+      "sha256": "4578bbf0db7907a2262619fa2e4e84969634d596a6c2942edb8059744af60aac"
+    },
+    {
+      "path": "scripts/t1938/sw_libc_shims.c",
+      "commit": "99c2ed3fc08657e6610f6e05c1ea22e3c52c5f69",
+      "sha256": "7e84c7e8876482ff29bad89c6e3251e60c28bb7faadbbac480c844ea4db34d39"
+    },
+    {
+      "path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/bare/hle_call.h",
+      "commit": "99c2ed3fc08657e6610f6e05c1ea22e3c52c5f69",
+      "sha256": "eacb9e2308101960bbda05c887d890814bb64b9065e863b7d7e8707e0e6edeee"
+    },
+    {
+      "path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/bare/hle_service_locks.h",
+      "commit": "99c2ed3fc08657e6610f6e05c1ea22e3c52c5f69",
+      "sha256": "32d9eb16079a912e458f60ff8c12158279b33a4ab1b3d7e57d9556a2b21e42a6"
+    },
+    {
+      "path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_sync.h",
+      "commit": "99c2ed3fc08657e6610f6e05c1ea22e3c52c5f69",
+      "sha256": "c5e2d23b543f8c186edd75a5435942336f47e604195fab8d6c857b95064de3ad"
+    },
+    {
+      "path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_service_owner.h",
+      "commit": "99c2ed3fc08657e6610f6e05c1ea22e3c52c5f69",
+      "sha256": "39322d4d41c9f9a7c6bf97684e42ea1889f3301b42362720fc0069b421804f3d"
+    },
+    {
+      "path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_wait_graph.h",
+      "commit": "99c2ed3fc08657e6610f6e05c1ea22e3c52c5f69",
+      "sha256": "eb855127c9b1c66cdf77bacd3276e0c4f46c702ddbbe065b2889f5d122284804"
+    },
+    {
+      "path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/bare/lift_resolution_config.h",
+      "commit": "99c2ed3fc08657e6610f6e05c1ea22e3c52c5f69",
+      "sha256": "b8a3d5c81244e5fc01b3dd20e22083123b0c708ab066798f629e823bd5b30426"
+    },
+    {
+      "path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/bare/lift_resolution_log.h",
+      "commit": "99c2ed3fc08657e6610f6e05c1ea22e3c52c5f69",
+      "sha256": "4d412bc181f9d593addfda63587160240338e2efd84ad096dc35b8937746368c"
+    },
+    {
+      "path": "scripts/t1938/platform.c",
+      "commit": "99c2ed3fc08657e6610f6e05c1ea22e3c52c5f69",
+      "sha256": "c8447a3113558bfb0003e84df00f46cf6b9ef29aad400ea40de634d04941b673"
+    }
+  ],
+  "roots": [
+    "T1938_ROOTS save=/data/local/tmp/me1-t1938-03a5e25cbbc848e993b64a25586e24b4/savedata app=/data/local/tmp/me1-bank/game/ save_rc=0 app_rc=0 dialog=external_only"
+  ],
+  "savedata_calls": [
+    "T1938_HLE sceSaveDataInitialize3 site=0x1cf5340 ret=0x0 rsp=0x2faf198 a3=0x0 a4=0x1 a5=0x0",
+    "T1938_HLE sceSaveDataDirNameSearch site=0x1cf5e00 ret=0x0 rsp=0x68ff2f8 a3=0x8 a4=0x68ff920 a5=0x68ff960",
+    "T1938_HLE sceSaveDataDirNameSearch site=0x1cf5e00 ret=0x0 rsp=0x68ff0d8 a3=0x8 a4=0x68ff700 a5=0x68ff740",
+    "T1938_HLE sceSaveDataMount2 site=0x1cf6030 ret=0x809f0008 rsp=0x2f68878 a3=0xffffff70 a4=0x2f68ae0 a5=0x2f68b38"
+  ],
+  "pad_call_count": 730,
+  "pad_buffer_count": 364,
+  "savedata_initialization": [
+    "T1938_HLE sceSaveDataInitialize3 site=0x1cf5340 ret=0x0 rsp=0x2faf198 a3=0x0 a4=0x1 a5=0x0"
+  ],
+  "stop_reason": "watchdog_timeout",
+  "returncode": "137",
+  "corpus_count": 466,
+  "table_count": 8,
+  "LR16": [
+    {
+      "old_path": "/mnt/v/masseffect/me1-sw2/out/t1931-thor133/objects/native_off.o",
+      "old_sha256": "0d8db573d85844c08c397449b0bb3795295e24ba21d13b50fc25505e10d2491e",
+      "new_path": "/mnt/v/masseffect/me1-sw2/out/t1935-thor-sigill/corrected/native_off_S.o",
+      "new_sha256": "b90bae5ab4714a18884d3cf96ade91d4e457355e0c6f838c6eba8c02a08e5808",
+      "reason": "pf_bridge must advance LR by16 across inline event metadata even when profiling is OFF; actual Switch bridge OFF disassembly and QEMU differential fixture establish contract."
+    }
+  ],
+  "provider_symbols": [
+    "lift_savedata_hle",
+    "lift_savedata_set_root",
+    "lift_savedata_set_app_root",
+    "lift_savedata_dialog_respond"
+  ],
+  "claims": {
+    "menu": false,
+    "save_load": false,
+    "Normandy": false
+  },
+  "limits": [
+    "Inherited corpus retained and verified by hash, not rebuilt source-to-object",
+    "No real saves accessed; every run owns a new empty directory",
+    "No dialog response or scripted navigation; SubmitFlip is not a menu criterion",
+    "No renderer, sampling, clocks, NRO or physical Switch equivalence"
+  ],
+  "artifacts": [
+    {
+      "path": "adb.jsonl",
+      "sha256": "b2859d7dbc28ce6e819b9b876c4a747931a8410f23d72874441be024a1050741",
+      "bytes": 7256
+    },
+    {
+      "path": "build-console.log",
+      "sha256": "97d7751544913b447ad7e678b5bfeba7cf396bdcdebe1149cf25f107c6c413b7",
+      "bytes": 148
+    },
+    {
+      "path": "device\\guest.pid",
+      "sha256": "8064a5f9cf0514a94fc61e5637292a63dc11b32eb10a945203b24868a1bd061d",
+      "bytes": 6
+    },
+    {
+      "path": "device\\returncode",
+      "sha256": "e3b9c2844b5a5c2677b3a2279db2ec8487491dd9a23d6b22fac153391b3bb63c",
+      "bytes": 4
+    },
+    {
+      "path": "device\\runner.complete",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "device\\runner.log",
+      "sha256": "d9a7dfd990cd5b9436a9934a81c69ba846fdb1a9d427d4ff9a973020659d5f68",
+      "bytes": 8
+    },
+    {
+      "path": "device\\runner.pid",
+      "sha256": "3f71a730c470d31fc47c3a19c9213e00f407b553529c66fec9d3bf03cd66ace6",
+      "bytes": 6
+    },
+    {
+      "path": "device\\startup.log",
+      "sha256": "5e7ad6fc8f304bf258b015a479c9997010764f13bbd9df73b48023a7b7308951",
+      "bytes": 2062177
+    },
+    {
+      "path": "device\\stop-reason",
+      "sha256": "b43d7820d663bb64c53bd39cb191e74dcc070c6dbe0a99d8676805ebdd45cb49",
+      "bytes": 17
+    },
+    {
+      "path": "device-capabilities.txt",
+      "sha256": "49e15a401d4b4b9b4e2a865a2dc74ec288db8c8dc2fbef62e7e9be8214f8a36a",
+      "bytes": 2977
+    },
+    {
+      "path": "launch-manifest.json",
+      "sha256": "4519d78ed35552fb31b46b463b7845636c6b198f641f46f8acea04fa4ebb5620",
+      "bytes": 314452
+    },
+    {
+      "path": "lift-host-thor133-t1938",
+      "sha256": "9484f838eba68dc72f2d776306aef11614ddf31ff884a5362aa5a2ceae0c4e84",
+      "bytes": 322982408
+    },
+    {
+      "path": "link-attempt1.log",
+      "sha256": "a5c69fc4a50656bc641bfb3c2ad94190139cb53952d2b1d9bea70ae1cbe0b8ab",
+      "bytes": 34215
+    },
+    {
+      "path": "link.log",
+      "sha256": "528946c0e354b4304ca1674b8808b69bbc0f2872c9d96a048b17a7afea74ac62",
+      "bytes": 32486
+    },
+    {
+      "path": "link.map",
+      "sha256": "d3e89aa10e69f5ddec48191e6ce98d5f3f27e6833a6b7490b66b2b2110c6bf04",
+      "bytes": 6770617
+    },
+    {
+      "path": "main-build.log",
+      "sha256": "339a4fa906c2566c097b81e9925ffd7522bb2db6dc97a1ab4064c1b4b9bb0648",
+      "bytes": 232
+    },
+    {
+      "path": "main-receipt.json",
+      "sha256": "7051804c11f62fe57118f85c2f885696d50752b4e0fcde2448913c5c9cf88cee",
+      "bytes": 3205
+    },
+    {
+      "path": "main.o",
+      "sha256": "546db4308d8323e79b2c49304a6b0b6ad9ef89c44414ce1f9ed8c28a2c30af73",
+      "bytes": 45344
+    },
+    {
+      "path": "manifest.json",
+      "sha256": "4519d78ed35552fb31b46b463b7845636c6b198f641f46f8acea04fa4ebb5620",
+      "bytes": 314452
+    },
+    {
+      "path": "pause-t1942.json",
+      "sha256": "2a96a428e480fef48c94336743affe6b586b95b0438088eb71517995831dda0f",
+      "bytes": 875
+    },
+    {
+      "path": "platform-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "platform-receipt.json",
+      "sha256": "abfb49eda8a402f28eaaee738f9ed3fed5f50b605e80f47f4b2ebaad16d63d3a",
+      "bytes": 2031
+    },
+    {
+      "path": "platform.o",
+      "sha256": "66a234132450bb6da0b2e40a5bc010384bd973b9b132eb581b1e932e1eb0a795",
+      "bytes": 10744
+    },
+    {
+      "path": "preflight.json",
+      "sha256": "a7cc69e46a086aaf6a5ba72d6171318bae643ea23ed518f8bf268084d9432953",
+      "bytes": 97182
+    },
+    {
+      "path": "roots-test.json",
+      "sha256": "c9498eadc2e00f058c014a6315ce62cb659efc943bbddeba497f9bd1d1de733e",
+      "bytes": 1225
+    },
+    {
+      "path": "roots-test.log",
+      "sha256": "4b1318a1dd715368d71552078cc73dddc24a9d84be8aa1f8ca36be25cbb1a1cd",
+      "bytes": 550
+    },
+    {
+      "path": "run.sh",
+      "sha256": "2153853fff7b5e3c599c016151335a4fb28da88b7747c7b6560d4c5ab047c9c5",
+      "bytes": 870
+    },
+    {
+      "path": "startup-proof.json",
+      "sha256": "996fa57da5d7690766b5c5ddc8eae424dd3773dd9fde0b06dc14880b4d95283a",
+      "bytes": 106134
+    },
+    {
+      "path": "sw_libc_shims-build.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "sw_libc_shims-receipt.json",
+      "sha256": "c50e29afedc49295278cca31cab06d5cf30e76c2a28c61e2c79e418c371e54d3",
+      "bytes": 8145
+    },
+    {
+      "path": "sw_libc_shims.o",
+      "sha256": "a32b943a3ab89a49234352677ec369104c4e0befa53a10db917ef538a5ed8c43",
+      "bytes": 787808
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+T1938_ROOTS save=/data/local/tmp/me1-t1938-03a5e25cbbc848e993b64a25586e24b4/savedata app=/data/local/tmp/me1-bank/game/ save_rc=0 app_rc=0 dialog=external_only
+T1938_HLE sceSaveDataInitialize3 site=0x1cf5340 ret=0x0 rsp=0x2faf198 a3=0x0 a4=0x1 a5=0x0
+T1938_HLE sceSaveDataDirNameSearch site=0x1cf5e00 ret=0x0 rsp=0x68ff2f8 a3=0x8 a4=0x68ff920 a5=0x68ff960
+T1938_HLE sceSaveDataDirNameSearch site=0x1cf5e00 ret=0x0 rsp=0x68ff0d8 a3=0x8 a4=0x68ff700 a5=0x68ff740
+T1938_HLE sceSaveDataMount2 site=0x1cf6030 ret=0x809f0008 rsp=0x2f68878 a3=0xffffff70 a4=0x2f68ae0 a5=0x2f68b38
+T1938_PAD_BUFFER api=scePadReadState dst=0x2fafa88 buttons=0x0 ret=0x0
+T1938_PAD_BUFFER api=scePadReadState dst=0x2fafa88 buttons=0x0 ret=0x0
+T1938_PAD_BUFFER api=scePadReadState dst=0x2fafa88 buttons=0x0 ret=0x0
