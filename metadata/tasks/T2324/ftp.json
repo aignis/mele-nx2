@@ -1,0 +1,14 @@
+{
+  "host": "192.168.1.36",
+  "port": 5000,
+  "source": "V:\\masseffect\\me1-sw2\\out\\t2309-f3\\F3-paridad-ME1.nro",
+  "remote": "/switch/F3-paridad-ME1.nro",
+  "t_start": "2026-12-02T23:32:31.907405+00:00",
+  "t_end": "2026-12-02T23:33:19.354089+00:00",
+  "elapsed_s": 47.44416039995849,
+  "bytes": 171446328,
+  "remote_size": 171446328,
+  "mbps": 3.4462399224142404,
+  "sha256": "cec8b768e253bff5da1c700c7c459846407f3fab3e630f5ad12def0022234296",
+  "verification": true
+}

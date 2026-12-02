@@ -1,6 +1,6 @@
 {
   "task": "T2309",
-  "status": "CANDIDATE_REVIEW_ISA_PASS_PHYSICAL_PENDING",
+  "status": "DELIVERED_F3_PHYSICAL_VALIDATION_PENDING",
   "source_commit": "db8e7046bf8e7958acd2f90ae532f7238aaae64f",
   "link": "PASS",
   "check_nro": "PASS_STRUCTURAL",
@@ -146,5 +146,21 @@
   "provenance_limit": "Fresh runtime and corpus receipts. Inherited generated imports/platform support and renderer frozen by hash; no complete provenance PASS claimed.",
   "whole_harness_QEMU": "NOT_RUN; directed64 only",
   "physical_validation": "PENDING",
-  "FTP": "AUTHORIZED; receipt integration does not block"
+  "FTP": {
+    "status": "DELIVERED_SIZE_VERIFIED",
+    "receipt": "metadata/tasks/T2324/ftp.json",
+    "remote": "/switch/F3-paridad-ME1.nro"
+  },
+  "cfg0": {
+    "status": "DOWNLOADED_BYTES_VERIFIED_LOCALLY",
+    "receipt": "metadata/tasks/T2324/cfg-read.json",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "transport_scope": "transfer_only; downloaded content equals 0 newline"
+  },
+  "SD_inventory": "metadata/tasks/T2324/sd-inventory.json",
+  "phase_3_3": "DELIVERED_PHYSICAL_PENDING",
+  "phase_3_2": {
+    "status": "INCOMPLETE",
+    "remaining_calls": 773583
+  }
 }

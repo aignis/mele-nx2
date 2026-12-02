@@ -82,7 +82,7 @@ Esta actualizaci?n sustituye las menciones hist?ricas de F2 sin NRO, #5219 en cu
 | 2.3 / #5277 | Pendiente: RegionManager y prerrequisitos | No se declara port aislado completo sobre MemoryTracker. Los seis cambios de2.3 conservan su alcance original. |
 | 2.4 | Integrada y presencia en objetos enlazados contrastada; aceptaci?n f?sica pendiente | 2dd744a6 y [T2193](../metadata/t2193/verification.json). No duplicar implementaci?n; medir scan_ns antes/despu?s en ventanas comparables. F2a mantiene su alcance estricto. |
 | Diagn?stico ABI2 / F1?F5 | Entrega parcial de medici?n; no optimizaci?n aceptada | T2248/1f653dab: composici?n y puertas; T2257/c149b04a: incorporaci?n ISA exacta, [recibo](../metadata/tasks/T2257/verification.json). Falta run f?sico recogido/verificado y an?lisis T2238. COMPLETE solo acredita integridad; no prueba causalidad ni autoriza adelantar F5. |
-| F3 / 3.1?3.3 | En validaci?n; no conseguida | Orden810:466 objetos regenerados, sin profiler y con paridad nueva; receta T2214/37d20388. Exige validaci?n nueva en emulador, Thor Normandy y consola; no hereda PASS del corpus anterior. |
+| F3 / 3.1-3.3 | Entregado; 3.3 pendiente fisico, 3.2 incompleto | T2309/T2324:466 objetos+dispatch; enlace, check_nro, global_gate, QEMU64 dirigido, revision e ISA PASS. FTP T2321 SIZE171446328; cfg0 descargado y comprobado. 773583 llamadas pendientes en3.2. |
 
 T2252 aprobo T2248/1f653dab como PARTIAL_DIAGNOSTIC, condicionado a ISA y cfg0 (registro Relevo2-dic22:46; tablero T2252). ISA posterior PASS_ISA_ONLY incorporada por T2257/c149b04a. No acredita cobertura universal de hilos/esperas, identidad de nativos no registrados, predicados ni lifecycle renderer. Notificar no prueba despertar; GNM/batch/frame no demuestra causalidad. COMPLETE solo acredita transporte; no ruta critica ni rendimiento fisico.
 
@@ -450,3 +450,10 @@ F3 cf3bddd0 conservado sin recompilar: SHA256 cec8b768e253bff5da1c700c7c45984640
 THOR-2 T2310: 30s estabilizacion y 3x60s; F0 16.1743, F1a 17.6659, F1 19.9952 y F3 21.9478 SubmitFlip/s (F3 SD0.0964, CV0.4392%, +9.7658% frente F1). Son solicitudes SubmitFlip y CPU Thor; no FPS renderizados, ganancia fisica Switch ni atribucion aislada a PF. F0/F1a son contexto historico; F2 no aplica al renderer. Contadores HLE/lookup ausentes son null, no cero. Evidencia y condiciones: metadata/tasks/T2319/thor-comparison.json.
 
 Diagnostico T2301: ISA570278d4 y revision T2306/T2316 8a90fa26 incorporadas; FTP T2312 acredita SIZE182775864 y SHA local3971ae04. Banco parcial: sin productor guest real, consumidor dedicado Switch, HUD/input fisico ni Horizon; no censo completo y limite256 registros de vida. No acredita causa del crash previo ni rendimiento fisico. Recibo exacto: metadata/tasks/T2316/review.json.
+
+
+## T2324: F3 entregado
+
+F3 subido mediante FTP T2321 a /switch/F3-paridad-ME1.nro; SIZE remoto171446328 y SHA local cec8b768e253bff5da1c700c7c459846407f3fab3e630f5ad12def0022234296. cfg0 descargado: contenido0 con salto de linea, hash verificado localmente; recibo de transporte transfer_only, no validacion funcional. Inventario E4 T2325 incorporado. Recibos: metadata/tasks/T2324/. Sin recompilacion ni cambio del NRO.
+
+3.3 sigue pendiente de validacion fisica Switch; 3.2 permanece incompleto con773583 llamadas. QEMU64 solo acredita extractos dirigidos, no equivalencia integral ni PF/AF exhaustiva. Thor acredita restauracion tipada y banco CPU Linux, no runtime/graficos Switch, FPS renderizados ni ganancia fisica. Procedencia heredada parcial y limites de revision/ISA conservados; no se declara optimizacion aceptada.
