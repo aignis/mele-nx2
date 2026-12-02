@@ -1,0 +1,7 @@
+AArch64 aba_reentry
+{uint64_t x=0;uint64_t y=0;uint64_t data=0;uint64_t start=0;uint64_t 0:X1=x;uint64_t 0:X0=4294967297;uint64_t 0:X3=8589934594;uint64_t 1:X1=x;uint64_t 1:X2;uint64_t 1:X4;uint64_t 1:X5;}
+P0 | P1 ;
+STR X0,[X1] | LDR X2,[X1] ;
+STR X3,[X1] | LDR X4,[X1] ;
+STR X0,[X1] | LDR X5,[X1] ;
+exists (1:X2=4294967298 \/ 1:X4=8589934593 \/ 1:X5=4294967298)

@@ -1,0 +1,6 @@
+C c11_atomic64
+{ uint64_t x=0; }
+P0(uint64_t *x) { atomic_store_explicit(x,4294967297,memory_order_relaxed); }
+P1(uint64_t *x) { atomic_store_explicit(x,8589934594,memory_order_relaxed); }
+P2(uint64_t *x) { uint64_t r0=atomic_load_explicit(x,memory_order_relaxed); }
+exists (2:r0=4294967298 \/ 2:r0=8589934593)

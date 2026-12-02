@@ -1,0 +1,7 @@
+AArch64 split_store
+{uint64_t x=0;uint64_t y=0;uint64_t data=0;uint64_t start=0;uint64_t 0:X1=x;uint64_t 0:X3=y;uint64_t 1:X1=x;uint64_t 1:X3=y;uint64_t 2:X1=x;uint64_t 2:X3=y;uint64_t 2:X2;uint64_t 2:X4;}
+P0 | P1 | P2 ;
+MOV W0,#1 | MOV W0,#2 | LDR W2,[X1] ;
+STR W0,[X1] | STR W0,[X1] | LDR W4,[X3] ;
+STR W0,[X3] | STR W0,[X3] | NOP ;
+exists (2:X2=1 /\ 2:X4=2)

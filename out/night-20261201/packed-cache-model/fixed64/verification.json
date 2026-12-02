@@ -1,0 +1,264 @@
+{
+  "task": "T1823",
+  "status": "BLOCKED_C11_64_AND_EXACT_SPLIT_MUTANTS",
+  "candidate_ready": false,
+  "global_pass": false,
+  "utc": "2026-12-02T02:21:06.196291+00:00",
+  "original_verification_sha256": "a6a8350932d0a2c65c5e6bef6c555cd3b8ad5d01357930284e15b8e8d1349527",
+  "originals_preserved": true,
+  "width_fix": {
+    "memory": "uint64_t x/y/data/start (8 bytes)",
+    "input_registers": "explicit uint64_t all initialized X registers",
+    "observed_registers": "explicit uint64_t all observed X registers",
+    "effective_control": "STR X0 / LDR X2; value4294967297=0x0000000100000001; Always, both halves1",
+    "reason": "Herd output/condition locations default int width; typing only memory and using X mnemonics did not type observed registers",
+    "reference": "https://www.cl.cam.ac.uk/~pes20/multicore-sewell-notes-2026.pdf page13: explicit uint64_t register declarations; local herd7 -help machsize and mixed options inspected"
+  },
+  "results": {
+    "tool_version": "7.58, Rev: exported\n",
+    "results": [
+      {
+        "name": "control64",
+        "command": [
+          "/home/icasula/tools/herd79/libc/usr/lib64/ld-linux-x86-64.so.2",
+          "--library-path",
+          "/home/icasula/tools/herd79/libc/usr/lib/x86_64-linux-gnu",
+          "/home/icasula/tools/herd79/usr/bin/herd7",
+          "-I",
+          "/home/icasula/tools/herd79/usr/share/herdtools7/herd",
+          "-machsize",
+          "quad",
+          "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/fixed64/control64.litmus"
+        ],
+        "expected": "Always",
+        "returncode": 0,
+        "pass_or_mutant_rejected": true,
+        "fixture_sha256": "6a0be7c322fb2a4f898d5755848c7689d7c537be8515c28504a1441624695c83"
+      },
+      {
+        "name": "atomic64",
+        "command": [
+          "/home/icasula/tools/herd79/libc/usr/lib64/ld-linux-x86-64.so.2",
+          "--library-path",
+          "/home/icasula/tools/herd79/libc/usr/lib/x86_64-linux-gnu",
+          "/home/icasula/tools/herd79/usr/bin/herd7",
+          "-I",
+          "/home/icasula/tools/herd79/usr/share/herdtools7/herd",
+          "-machsize",
+          "quad",
+          "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/fixed64/atomic64.litmus"
+        ],
+        "expected": "Never",
+        "returncode": 0,
+        "pass_or_mutant_rejected": true,
+        "fixture_sha256": "fbe1230eeaefd80b334999f236b57d2b5ad31db42a094b05148a0126a21ff2e0"
+      },
+      {
+        "name": "split_store",
+        "command": [
+          "/home/icasula/tools/herd79/libc/usr/lib64/ld-linux-x86-64.so.2",
+          "--library-path",
+          "/home/icasula/tools/herd79/libc/usr/lib/x86_64-linux-gnu",
+          "/home/icasula/tools/herd79/usr/bin/herd7",
+          "-I",
+          "/home/icasula/tools/herd79/usr/share/herdtools7/herd",
+          "-machsize",
+          "quad",
+          "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/fixed64/split_store.litmus"
+        ],
+        "expected": "Sometimes",
+        "returncode": 0,
+        "pass_or_mutant_rejected": true,
+        "fixture_sha256": "089edd55b5fd630843759a43d631302f7baef8c53826f1dd4c97c8881dba4eb3"
+      },
+      {
+        "name": "split_read",
+        "command": [
+          "/home/icasula/tools/herd79/libc/usr/lib64/ld-linux-x86-64.so.2",
+          "--library-path",
+          "/home/icasula/tools/herd79/libc/usr/lib/x86_64-linux-gnu",
+          "/home/icasula/tools/herd79/usr/bin/herd7",
+          "-I",
+          "/home/icasula/tools/herd79/usr/share/herdtools7/herd",
+          "-machsize",
+          "quad",
+          "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/fixed64/split_read.litmus"
+        ],
+        "expected": "Sometimes",
+        "returncode": 0,
+        "pass_or_mutant_rejected": true,
+        "fixture_sha256": "1f8de719415b28666df68aae3d2cbeb88362c8fe617cd920bed16d9d3cf8258d"
+      },
+      {
+        "name": "aba_reentry",
+        "command": [
+          "/home/icasula/tools/herd79/libc/usr/lib64/ld-linux-x86-64.so.2",
+          "--library-path",
+          "/home/icasula/tools/herd79/libc/usr/lib/x86_64-linux-gnu",
+          "/home/icasula/tools/herd79/usr/bin/herd7",
+          "-I",
+          "/home/icasula/tools/herd79/usr/share/herdtools7/herd",
+          "-machsize",
+          "quad",
+          "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/fixed64/aba_reentry.litmus"
+        ],
+        "expected": "Never",
+        "returncode": 0,
+        "pass_or_mutant_rejected": true,
+        "fixture_sha256": "dd33be7073902fcf42115d19b01ef07caa76446abbabdd3ba5ef1620f713546f"
+      },
+      {
+        "name": "prepublication",
+        "command": [
+          "/home/icasula/tools/herd79/libc/usr/lib64/ld-linux-x86-64.so.2",
+          "--library-path",
+          "/home/icasula/tools/herd79/libc/usr/lib/x86_64-linux-gnu",
+          "/home/icasula/tools/herd79/usr/bin/herd7",
+          "-I",
+          "/home/icasula/tools/herd79/usr/share/herdtools7/herd",
+          "-machsize",
+          "quad",
+          "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/fixed64/prepublication.litmus"
+        ],
+        "expected": "Never",
+        "returncode": 0,
+        "pass_or_mutant_rejected": true,
+        "fixture_sha256": "139baa1d9cba0de3f92a70f3a3be2f1aba81f4b56beb7e36e586998f3d1e4440"
+      },
+      {
+        "name": "late_init_relaxed",
+        "command": [
+          "/home/icasula/tools/herd79/libc/usr/lib64/ld-linux-x86-64.so.2",
+          "--library-path",
+          "/home/icasula/tools/herd79/libc/usr/lib/x86_64-linux-gnu",
+          "/home/icasula/tools/herd79/usr/bin/herd7",
+          "-I",
+          "/home/icasula/tools/herd79/usr/share/herdtools7/herd",
+          "-machsize",
+          "quad",
+          "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/fixed64/late_init_relaxed.litmus"
+        ],
+        "expected": "Sometimes",
+        "returncode": 0,
+        "pass_or_mutant_rejected": true,
+        "fixture_sha256": "84b42fd9ad034272adb405020bbfe623c946947bfea4c5b408fdd8c6cfc8ffe7"
+      },
+      {
+        "name": "c11_atomic64",
+        "command": [
+          "/home/icasula/tools/herd79/libc/usr/lib64/ld-linux-x86-64.so.2",
+          "--library-path",
+          "/home/icasula/tools/herd79/libc/usr/lib/x86_64-linux-gnu",
+          "/home/icasula/tools/herd79/usr/bin/herd7",
+          "-I",
+          "/home/icasula/tools/herd79/usr/share/herdtools7/herd",
+          "-machsize",
+          "quad",
+          "-model",
+          "/home/icasula/tools/herd79/usr/share/herdtools7/herd/c11_orig.cat",
+          "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/fixed64/c11_atomic64.litmus"
+        ],
+        "expected": "Never",
+        "returncode": 2,
+        "pass_or_mutant_rejected": false,
+        "fixture_sha256": "57677453691856db67da4f0c293c27924d66d420934a49304c7bdd46207fa7bb"
+      },
+      {
+        "name": "split_store64",
+        "command": [
+          "/home/icasula/tools/herd79/libc/usr/lib64/ld-linux-x86-64.so.2",
+          "--library-path",
+          "/home/icasula/tools/herd79/libc/usr/lib/x86_64-linux-gnu",
+          "/home/icasula/tools/herd79/usr/bin/herd7",
+          "-I",
+          "/home/icasula/tools/herd79/usr/share/herdtools7/herd",
+          "-machsize",
+          "quad",
+          "-variant",
+          "mixed",
+          "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/fixed64/split_store64.litmus"
+        ],
+        "expected": "Sometimes",
+        "returncode": 0,
+        "pass_or_mutant_rejected": false,
+        "fixture_sha256": "21ee7730da7badd8e592a0e3248e88e3c633b71f3f9cadc57cebe6e144013ce6"
+      },
+      {
+        "name": "split_read64",
+        "command": [
+          "/home/icasula/tools/herd79/libc/usr/lib64/ld-linux-x86-64.so.2",
+          "--library-path",
+          "/home/icasula/tools/herd79/libc/usr/lib/x86_64-linux-gnu",
+          "/home/icasula/tools/herd79/usr/bin/herd7",
+          "-I",
+          "/home/icasula/tools/herd79/usr/share/herdtools7/herd",
+          "-machsize",
+          "quad",
+          "-variant",
+          "mixed",
+          "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/fixed64/split_read64.litmus"
+        ],
+        "expected": "Sometimes",
+        "returncode": 0,
+        "pass_or_mutant_rejected": false,
+        "fixture_sha256": "67b55985801b53d82ac42e8d2b78f9e6108f4d87d6c5e69df406a847c9e64f82"
+      }
+    ],
+    "all_pass": false
+  },
+  "interpretation": {
+    "control64": "PASS Always exact64",
+    "atomic64": "PASS Never mixed4294967298/8589934593; oracle unchanged",
+    "aba_reentry": "PASS Never mixed; abstract deterministic A/B/A only, no callback ABI proof",
+    "prepublication": "PASS Never stale data after modeled release/acquire start",
+    "late_init_relaxed": "Mutant rejected: Sometimes stale data",
+    "split_store": "Original separate-location abstraction admits mixed halves; mutant rejected",
+    "split_read": "Original abstraction admits mixed halves; not isolated whole-store/split-load proof",
+    "c11_atomic64": "BLOCKED Int32.of_string on64 constants despite uint64_t memory/parameters/result",
+    "split_store64": "BLOCKED syntax x+4 in init unsupported; not executed model",
+    "split_read64": "BLOCKED same x+4 init syntax; not executed model"
+  },
+  "blockers": [
+    "Need investigation of existing herd7 C11 scalar backend: Int32.of_string for genuine64 constants. Do not reduce constants/oracle.",
+    "Need documented pointer-offset syntax or ADD-address fixture for isolated mixed-size mutants; current parser rejects x+4. No further attempts in this bounded task."
+  ],
+  "scope": "AArch6464 publication/control and ABA width correction valid; combined first model gate remains blocked",
+  "inherited_bounds": {
+    "path": "out/night-20261201/packed-cache-model/bounds-I02.json",
+    "sha256": "d7398eb636025c3f6f5285f661623d69a4fc044b715b51dfd10509de0576f8e2",
+    "not_repeated": true
+  },
+  "limits": [
+    "Model only; not a ready NRO",
+    "Actual packed macro/storage not implemented",
+    "Physical ARM alignment/Normal coherent mapping, reentry/stress and ASLR pending",
+    "Provider/lifetime/reset-alias inventory remains partial",
+    "No runtime edits, installations, production compilation, link, FTP or Thor"
+  ],
+  "evidence": {
+    "run-model.py": "ea3a5db8494d0d66d83d8f4a324d5718f2e5caf85d1b04e482676f1b3461dc6d",
+    "control64.litmus": "6a0be7c322fb2a4f898d5755848c7689d7c537be8515c28504a1441624695c83",
+    "control64.log": "c2854e600ca2b674ddc650ed7a906ead3e023f9b3032ed78e7befc98d04208c4",
+    "atomic64.litmus": "fbe1230eeaefd80b334999f236b57d2b5ad31db42a094b05148a0126a21ff2e0",
+    "atomic64.log": "185dc01a415972bf4c23110c93340c498069057c01467af47190d40399bfac38",
+    "split_store.litmus": "089edd55b5fd630843759a43d631302f7baef8c53826f1dd4c97c8881dba4eb3",
+    "split_store.log": "80bc383e5c9ee07f414840f0809ba19a7ada91c6e12e21e0a362ecafa8bc5349",
+    "split_read.litmus": "1f8de719415b28666df68aae3d2cbeb88362c8fe617cd920bed16d9d3cf8258d",
+    "split_read.log": "24f0006171c77b11de4457c97c223da47c6f17629abf86dbf54e45801e949857",
+    "aba_reentry.litmus": "dd33be7073902fcf42115d19b01ef07caa76446abbabdd3ba5ef1620f713546f",
+    "aba_reentry.log": "b95865cfdac89fe28d7cafc905c80185cb16b7265fb4a014cef19e5d7244ad17",
+    "prepublication.litmus": "139baa1d9cba0de3f92a70f3a3be2f1aba81f4b56beb7e36e586998f3d1e4440",
+    "prepublication.log": "bcc6164cc97ceb0f85cb87875120cfbfe7317c8a59dad660fb42526171362173",
+    "late_init_relaxed.litmus": "84b42fd9ad034272adb405020bbfe623c946947bfea4c5b408fdd8c6cfc8ffe7",
+    "late_init_relaxed.log": "cba6156930c4563c5a9217b45917d8bfa05c34cd62acdbd5997e4b5b4ab2530c",
+    "c11_atomic64.litmus": "57677453691856db67da4f0c293c27924d66d420934a49304c7bdd46207fa7bb",
+    "c11_atomic64.log": "e5eaaf3d9fa3e71cb3ad19939f21fce594eee29c4b08db2720459d5de116a750",
+    "model-results.json": "d5f0b7c851dd3673b99b68384fea19229ebf905ae8ef3643bcd1016e13c13a5f",
+    "split_store64.litmus": "21ee7730da7badd8e592a0e3248e88e3c633b71f3f9cadc57cebe6e144013ce6",
+    "split_store64.log": "44d2fdca058b11fff7f930facfb3444f37f991949af5ee6c47a30afbbaab7d71",
+    "split_read64.litmus": "67b55985801b53d82ac42e8d2b78f9e6108f4d87d6c5e69df406a847c9e64f82",
+    "split_read64.log": "710bca7a12a1c7db5ccc3580ce983a6d296ebb61b7895b7d9a1fc0bb022d2990",
+    "close.py": "03c2bd084c0a981132ed6794e2970e1e6ddecafd9ddc6535c4e4d861c0e3e3f9",
+    "publish.py": "9da8e105db02fb17647b0a31ef3f94cef8d7a640e882fd00d14e81433bf43a4e"
+  }
+}

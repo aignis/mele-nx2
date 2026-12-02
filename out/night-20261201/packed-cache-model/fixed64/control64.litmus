@@ -1,0 +1,6 @@
+AArch64 control64
+{uint64_t x=0;uint64_t y=0;uint64_t data=0;uint64_t start=0;uint64_t 0:X1=x;uint64_t 0:X0=4294967297;uint64_t 0:X2;}
+P0 ;
+STR X0,[X1] ;
+LDR X2,[X1] ;
+exists (0:X2=4294967297)

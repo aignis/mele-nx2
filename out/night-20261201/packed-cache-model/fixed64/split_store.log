@@ -1,0 +1,19 @@
+Test split_store Allowed
+States 9
+2:X2=0; 2:X4=0;
+2:X2=0; 2:X4=1;
+2:X2=0; 2:X4=2;
+2:X2=1; 2:X4=0;
+2:X2=1; 2:X4=1;
+2:X2=1; 2:X4=2;
+2:X2=2; 2:X4=0;
+2:X2=2; 2:X4=1;
+2:X2=2; 2:X4=2;
+Ok
+Witnesses
+Positive: 4 Negative: 32
+Condition exists (2:X2=1 /\ 2:X4=2)
+Observation split_store Sometimes 4 32
+Time split_store 0.04
+Hash=38a6a90b492a30031d6eb26bbc4ae41e
+

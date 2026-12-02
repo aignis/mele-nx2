@@ -1,0 +1,11 @@
+Test control64 Allowed
+States 1
+0:X2=4294967297;
+Ok
+Witnesses
+Positive: 1 Negative: 0
+Condition exists (0:X2=4294967297)
+Observation control64 Always 1 0
+Time control64 0.01
+Hash=907ed023ce85129e2b9062fc56923574
+
