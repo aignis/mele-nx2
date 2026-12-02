@@ -80,7 +80,7 @@ static void benchmark(){Fixture e;constexpr unsigned Images=128,Pages=4,Rounds=6
     for(unsigned i=0;i<Images;++i)e.image(i,Pages*i,Pages);
     auto inv=e.scanner.GetTotalCounters().invalidations,visits=e.visits();auto ns=T8::Profile::scan.load();
     auto wall=std::chrono::steady_clock::now();
-    for(unsigned r=0;r<Rounds;++r){unsigned target=r%Images;e.write(Pages*target,u8(1+r%200));for(unsigned i=0;i<Images;++i)e.image(i,Pages*i,Pages);}
+    for(unsigned r=0;r<Rounds;++r){unsigned target=r%Images;e.write(Pages*target,u8(*(u8*)e.a(Pages*target)^0xff));for(unsigned i=0;i<Images;++i)e.image(i,Pages*i,Pages);}
     auto elapsed=std::chrono::duration_cast<std::chrono::nanoseconds>(std::chrono::steady_clock::now()-wall).count();
     auto delta=e.scanner.GetTotalCounters().invalidations-inv;
     require(delta==Rounds,"benchmark missed necessary invalidations");
