@@ -173,12 +173,12 @@ void lift_rt_wait_end(uint64_t id,const void *object,uint64_t generation,int res
 #include <unistd.h>
 #include <sys/syscall.h>
 #endif
-typedef struct {atomic_uint ready;uint64_t tid,handle,role;} RtNative;
+typedef struct {atomic_uint ready;uint64_t tid,handle;_Atomic uint64_t role;} RtNative;
 static RtNative rt_natives[256];
 static _Atomic unsigned rt_native_count;
 static _Thread_local unsigned rt_native_index;
 void lift_rt_native_register(uint64_t role){
- if(rt_native_index)return;
+ if(rt_native_index){if(role!=UINT64_MAX)atomic_store_explicit(&rt_natives[rt_native_index-1].role,role,memory_order_relaxed);return;}
  unsigned i=atomic_fetch_add_explicit(&rt_native_count,1,memory_order_relaxed);
  if(i>=256){lift_rt_emit(LIFT_RT_UNTRACKED_NATIVE,0,0,0,1);return;}
  RtNative *r=&rt_natives[i];r->role=role;

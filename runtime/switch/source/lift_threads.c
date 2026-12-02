@@ -1108,6 +1108,7 @@ int lift_threads_sample_cpu(char *buf, size_t cap, int final) {
 void lift_threads_trace_snapshot(void){
  static uint64_t previous;
  if(!lift_rt_active())return;
+ lift_rt_native_register(UINT64_MAX);
  uint64_t now=wait_now_ns(),old=__atomic_load_n(&previous,__ATOMIC_RELAXED);
  if(old && now-old<1000000000ull)return;
  if(!__atomic_compare_exchange_n(&previous,&old,now,0,__ATOMIC_RELAXED,__ATOMIC_RELAXED))return;
