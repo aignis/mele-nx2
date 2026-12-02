@@ -18,8 +18,17 @@ static void names(const char *label,uint64_t p){
  printf("OBJECT label=%s ptr=0x%llx valid=%d",label,(unsigned long long)p,w.valid);
  for(unsigned i=0;i<w.count;i++)printf(" name%u=%s",i,w.nodes[i].name);puts("");
 }
+static void strings(const char *label,uint64_t p,unsigned size){
+ for(unsigned off=0x68;p && off+16<=size;off+=8){
+  uint64_t a=q(p+off);unsigned n=0,cap=0;rd(p+off+8,&n,4);rd(p+off+12,&cap,4);
+  if(!n||n>256||cap<n||cap>65536)continue;
+  uint16_t b[256];if(!rd(a,b,n*2))continue;char text[257];unsigned i;
+  for(i=0;i<n && b[i]>=32 && b[i]<127;i++)text[i]=b[i];text[i]=0;
+  if(strstr(text,"MapNOR")||strstr(text,"BIOA_NOR"))printf("MAP_STRING label=%s offset=0x%x pointer=0x%llx count=%u text=%s\n",label,off,(unsigned long long)a,n,text);
+ }
+}
 static void mapfields(const char *label,uint64_t p,unsigned size){
- if(!p)return;
+ if(!p)return;strings(label,p,size);
  for(unsigned off=0x68;off+8<=size;off+=4){
   struct wnode n={0};const char *err="ok";
   if(!rd(p+off,&n.id,4)||!rd(p+off+4,&n.number,4)||n.number>256)continue;
@@ -42,7 +51,18 @@ int main(int argc,char **argv){
    names(cn,a);mapfields(cn,a,0x1800);
   }
  }
- uint64_t source=q(q(0x27569a8)+0x1f0);names("source",source);mapfields("source",source,0x528);
+ uint64_t manager=q(0x27569a8),source=q(manager+0x1f0);names("manager",manager);mapfields("manager",manager,0x2000);names("source",source);mapfields("source",source,0x528);
+ uint64_t engine=q(source+0x48);names("engine",engine);mapfields("engine",engine,0x4000);
+ uint64_t info=q(actors);
+ for(unsigned off=0x68;info && off<0x1800;off+=8){
+  uint64_t a=q(info+off);struct world_result c=wdecode(rd,0x100000000ull,q(a+0x58));
+  struct world_result obj=wdecode(rd,0x100000000ull,a);
+  if(!c.valid||!obj.valid)continue;
+  const char *cn=c.nodes[0].name;
+  if(strstr(cn,"Map")||strstr(cn,"Streaming")||strstr(cn,"Game")){
+   printf("INFO_OBJECT offset=0x%x class=%s\n",off,cn);names(cn,a);mapfields(cn,a,0x2000);
+  }
+ }
  /* UWorld arrays are identified by decoded Level/LevelStreaming class, not
   * assumed offsets. Retain the array field and index for every accepted node. */
  for(unsigned off=0x98;off<0x600;off+=8){
@@ -50,7 +70,7 @@ int main(int argc,char **argv){
   if(!n||n>128||!wrange(a,(size_t)n*8,0x100000000ull))continue;
   for(unsigned i=0;i<n;i++){
    uint64_t p=q(a+8ull*i);struct world_result c=wdecode(rd,0x100000000ull,q(p+0x58));
-   if(c.valid && strstr(c.nodes[0].name,"Level")){
+   if(c.valid && (!strcmp(c.nodes[0].name,"Level")||!strncmp(c.nodes[0].name,"LevelStreaming",14))){
     printf("LEVEL_ARRAY offset=0x%x index=%u class=%s\n",off,i,c.nodes[0].name);names("level",p);
    }
   }
