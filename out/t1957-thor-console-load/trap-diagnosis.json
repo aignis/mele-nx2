@@ -1,0 +1,91 @@
+{
+  "task": "T1957",
+  "binary_sha256": "71807535e065d089b293320f5645c8e026fd261365dacd688f2a81ab19a82627",
+  "source_commit": "71d9da56",
+  "guard_records": [
+    {
+      "event": "T1957_GUARD",
+      "reason": "unexpected_pc",
+      "exit": "0x0000000000000094",
+      "signal": "0x0000000000000005",
+      "si_code": "0x0000000000000001",
+      "si_addr": "0x000000000833911c",
+      "pc": "0x000000000833911c",
+      "sp": "0x000000785ea56420",
+      "pstate": "0x0000000060001000",
+      "expected_ret_pc": "0x0000000004c60cc0",
+      "guest_base": "0x0000007860f22000",
+      "pid": "0x00000000000038c6",
+      "registers": [
+        "0x000000000044ab20",
+        "0x0000000001cf4e80",
+        "0x0000000000000000",
+        "0x0000000000000000",
+        "0x0000000000000001",
+        "0x0000000000000001",
+        "0x000000000ad43100",
+        "0x00000078632fcdd0",
+        "0x0000000000027f7d",
+        "0x000000003ffb4ff0",
+        "0x0000000000000043",
+        "0x0000000001e3d9c0",
+        "0x000000009eacd200",
+        "0x0000000039be4d60",
+        "0x0000000000000004",
+        "0x0000000000025419",
+        "0x0000000060000000",
+        "0x00000000ffffffff",
+        "0x000000000a8e05a0",
+        "0x0000000000000000",
+        "0x000000002dbe2e50",
+        "0x0000000000000000",
+        "0x0000000000000008",
+        "0x0000000000025419",
+        "0x0000000000025419",
+        "0x00000000069ffcf8",
+        "0x00000000069ffcf8",
+        "0x0000000002ff0400",
+        "0x0000007860f22000",
+        "0x0000000000000000",
+        "0x0000000008339098"
+      ],
+      "code_bytes_read": "0x0000000000000020",
+      "code_hex_sha256": "64a4924273595028b156b3945a2b481a836163561ee2a0e6b33ec6165103e9e1"
+    }
+  ],
+  "nearest_symbols": [
+    [
+      "L_fn_0x164a280_loc_0x164a292",
+      "0x8339100",
+      "0x1c"
+    ],
+    [
+      "_fn_0x164a2a0",
+      "0x8339144",
+      "0x28"
+    ]
+  ],
+  "static_instruction_hex": "000020d4",
+  "runtime_instruction_hex": "000020d4",
+  "runtime_matches_elf": true,
+  "instrumented_site": null,
+  "static_is_brk": true,
+  "brk_immediate": 0,
+  "attribution": "PREEXISTING_TRANSLATED_GUEST_UD2_AFTER_NULL_ALLOCATION",
+  "guard_preserved": true,
+  "run_returncode": "148",
+  "limits": [
+    "A rejected trap alone does not establish a game defect",
+    "Static instruction and nearest symbol identify code, not necessarily root cause"
+  ],
+  "guest_function": "0x164a280",
+  "guest_trap_pc": "0x164a292",
+  "guest_opcode": "UD2",
+  "guest_rax": "0x0",
+  "guest_malloc_import": "0x1cf4e80",
+  "request_candidate_from_guest_rdi": "0x0000000000025419",
+  "request_size_limit": "RDI read at trap, not separately recorded at malloc entry",
+  "root_cause_of_null_allocation": "NOT_PROVEN: exhaustion, fragmentation, corruption and HLE defects not distinguished",
+  "correction": "NONE: do not skip UD2 or relax the guard",
+  "preceding_allocation_errors": []
+}

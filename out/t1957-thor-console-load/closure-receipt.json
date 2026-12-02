@@ -1,0 +1,163 @@
+{
+  "task": "T1957",
+  "utc": "2026-12-02T10:46:23.761544+00:00",
+  "source_commit": "71d9da56",
+  "source_blob_checks": [
+    {
+      "path": "scripts/t1957/main.c",
+      "sha256": "7cf39cfdcded067b3064471d766dc9d46fcd5441297b4d26c39bf6ee4fe7496e",
+      "matches_declared_blob": true
+    },
+    {
+      "path": "scripts/t1957/witness.h",
+      "sha256": "48ee5b6f49a507769169edf7b209196b6a0d476143954b66afced00d83fda398",
+      "matches_declared_blob": true
+    },
+    {
+      "path": "scripts/t1957/decode.h",
+      "sha256": "88e7edd3e69605fe37b341847accc8faf14fc93a96311029c3e7129f4d2d3d9f",
+      "matches_declared_blob": true
+    },
+    {
+      "path": "scripts/t1957/heap_probe.c",
+      "sha256": "cf249386e5973350946fcc9607ed28861f7fbb1e678543c5d7f9426d1816ad12",
+      "matches_declared_blob": true
+    },
+    {
+      "path": "scripts/t1957/heap_abi.h",
+      "sha256": "4cd8845632404fa7a7b6cc4a4c488b1a9c73bbdd58ec4e3da837af471fd2e02c",
+      "matches_declared_blob": true
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "out/t1957-thor-console-load/manifest.json",
+      "bytes": 316630,
+      "sha256": "6f3660ce5872cb819ab8919ada8d400573f0a2b455a33d65f116b4a393a552ad"
+    },
+    {
+      "path": "out/t1957-thor-console-load/main-receipt.json",
+      "bytes": 4565,
+      "sha256": "dcd478fc2afd3fcf4f8452783040c1368d2ad8c6f7cea89a254e5db6be4983e5"
+    },
+    {
+      "path": "out/t1957-thor-console-load/heap_probe-receipt.json",
+      "bytes": 2775,
+      "sha256": "6da25e6edde756048b611ea72c47794ca67380f3ac678251541c8020790cf4db"
+    },
+    {
+      "path": "out/t1957-thor-console-load/test.json",
+      "bytes": 1258,
+      "sha256": "30a7ecc5122e88e5a181fd3b086306a350a014ec15c8186e59e9a763db93211f"
+    },
+    {
+      "path": "out/t1957-thor-console-load/heap-test.json",
+      "bytes": 1169,
+      "sha256": "b5dd45f1e592ea85256f0619fbb60cd5c1d2795f6da895b658a1d71945554058"
+    },
+    {
+      "path": "out/t1957-thor-console-load/qemu.log",
+      "bytes": 10400,
+      "sha256": "8f7f38aba89cf6674820102693d45390d0dc8f53ed1da867601b021295101b7a"
+    },
+    {
+      "path": "out/t1957-thor-console-load/heap-qemu.log",
+      "bytes": 3158,
+      "sha256": "98a1473c37315e7819f190d034b3f5775a25e9208fedf3a5bd01c972d573f3a3"
+    },
+    {
+      "path": "out/t1957-thor-console-load/qemu-guards.json",
+      "bytes": 5597,
+      "sha256": "90a93e35bbd7e0afe1e07e9b554d3556f601f2fc19195a7085bb0df134ca758f"
+    },
+    {
+      "path": "out/t1957-thor-console-load/collection-verification.json",
+      "bytes": 7444,
+      "sha256": "aeaa5427599124dfde0e3afe0159f403dad30b851d68c5014f62114620e91a26"
+    },
+    {
+      "path": "out/t1957-thor-console-load/startup-proof.json",
+      "bytes": 256407,
+      "sha256": "8577286e7dbd3831bf601272429f11f2a5b2bf521b03d3d3a8368bf3f4568414"
+    },
+    {
+      "path": "out/t1957-thor-console-load/device/trap-guard.jsonl",
+      "bytes": 1133,
+      "sha256": "c57997ec4766cd0d9d9b3613018ed24aa6837f733d759a0914f6a5dd208164f3"
+    },
+    {
+      "path": "out/t1957-thor-console-load/device/startup.log.gz",
+      "bytes": 10998044,
+      "sha256": "05548b61b9f5b718783d2e0fd4bf25f8010c6464b66ba9ec2b047eeebdc9b968"
+    },
+    {
+      "path": "out/t1957-thor-console-load/device/world-witness.jsonl",
+      "bytes": 651,
+      "sha256": "72ef74831a43b521ee390deffc36cf688738723727cdd1aeda5876d72478f582"
+    },
+    {
+      "path": "out/t1957-thor-console-load/device/application-witness.jsonl",
+      "bytes": 174365,
+      "sha256": "1378908d41c2063f70a4825a6520b28fdbfb6d099fd17ca5cd8633dbccf34a3d"
+    },
+    {
+      "path": "out/t1957-thor-console-load/lift-host-thor133-t1957",
+      "bytes": 323173976,
+      "sha256": "71807535e065d089b293320f5645c8e026fd261365dacd688f2a81ab19a82627"
+    },
+    {
+      "path": "out/t1957-thor-console-load/main.o",
+      "bytes": 138664,
+      "sha256": "9e9d10ddd575d0bd3a0bec6922a336619545c4b0e8a886d72ec4b64cd92c07e6"
+    },
+    {
+      "path": "out/t1957-thor-console-load/heap_probe.o",
+      "bytes": 38792,
+      "sha256": "631b30992f24b62a322b03e409774de27b0cfb00f1ae88774232d0dfdda3960b"
+    },
+    {
+      "path": "out/t1957-thor-console-load/save-inventory.json",
+      "bytes": 7331,
+      "sha256": "8180d522417830ebd77536c8432796f4f20703da0975a4a80bdb347b8eb32342"
+    },
+    {
+      "path": "out/t1957-thor-console-load/seed-proof.json",
+      "bytes": 3118,
+      "sha256": "c20f68a4780116734eac938e390846defe211803067b680e75361ff0f435aec3"
+    },
+    {
+      "path": "out/t1957-thor-console-load/heap-binding.json",
+      "bytes": 2871,
+      "sha256": "857f51aa3c014e85cdbef2369f57882dc9f3445652adcfc73e09d213b28adacf"
+    },
+    {
+      "path": "out/t1957-thor-console-load/malloc-diagnosis.json",
+      "bytes": 51141,
+      "sha256": "2c239f10df11b02bf0c8edc32a6796204d9eacacbd30b610bc3545928803ca43"
+    },
+    {
+      "path": "out/t1957-thor-console-load/trap-diagnosis.json",
+      "bytes": 2890,
+      "sha256": "a67ca3dd0acdaf5b28ceeb838884d47d07733077242881eeee3646395e2a8ba0"
+    },
+    {
+      "path": "out/t1957-thor-console-load/delivery.json",
+      "bytes": 32844,
+      "sha256": "d711a2bf82b524f69ce45685239adcf7d292eb3a778c23e6d08576fc471d99e1"
+    }
+  ],
+  "provenance": "PARTIAL_DIAGNOSTIC; inherited objects retained by hash without new source-to-object accreditation",
+  "one_game_attempt": true,
+  "all_15_originals_unchanged": true,
+  "space": {
+    "C_free": 253420265472,
+    "V_free": 311026778112,
+    "Ubuntu_vhdx_bytes": 229016338432
+  },
+  "scope": "Host main.o and observer only; no allocator replacement, guard relaxation, Switch change, FTP, full rebuild or second Thor attempt",
+  "validation": {
+    "before_Thor": "Trap and heap QEMU suites passed against source 71d9da56; run.py required both PASS and matching source commit before launch",
+    "after_Thor": "Directed heap-only geometry replay passed at 5abb61cd; heap-test.json and heap-qemu.log now describe this expanded replay",
+    "limitation": "Earlier heap test files were replaced by the expanded replay; prelaunch PASS is recorded in agent execution trace, not a second retained log"
+  }
+}

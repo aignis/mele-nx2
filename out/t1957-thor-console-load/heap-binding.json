@@ -1,0 +1,98 @@
+{
+  "binary_sha256": "71807535e065d089b293320f5645c8e026fd261365dacd688f2a81ab19a82627",
+  "symbols": {
+    "__wrap_lift_fast_heap_calloc": {
+      "address": "0000000000401d80",
+      "binding": "T"
+    },
+    "__wrap_lift_fast_heap_malloc": {
+      "address": "0000000000401ca0",
+      "binding": "T"
+    },
+    "__wrap_lift_fast_heap_realloc": {
+      "address": "0000000000401e70",
+      "binding": "T"
+    },
+    "__wrap_lift_heap_calloc": {
+      "address": "00000000004018f4",
+      "binding": "T"
+    },
+    "__wrap_lift_heap_dispatch": {
+      "address": "00000000004019f0",
+      "binding": "T"
+    },
+    "__wrap_lift_heap_malloc": {
+      "address": "0000000000401830",
+      "binding": "T"
+    },
+    "__wrap_lift_heap_memalign": {
+      "address": "0000000000401890",
+      "binding": "T"
+    },
+    "__wrap_lift_heap_realloc": {
+      "address": "0000000000401970",
+      "binding": "T"
+    },
+    "lift_fast_heap_calloc": {
+      "address": "0000000000406730",
+      "binding": "T"
+    },
+    "lift_fast_heap_malloc": {
+      "address": "0000000000405ab4",
+      "binding": "T"
+    },
+    "lift_fast_heap_realloc": {
+      "address": "0000000000406620",
+      "binding": "T"
+    },
+    "lift_heap_calloc": {
+      "address": "0000000000406cc4",
+      "binding": "T"
+    },
+    "lift_heap_dispatch": {
+      "address": "0000000000405ca0",
+      "binding": "T"
+    },
+    "lift_heap_malloc": {
+      "address": "0000000000406b04",
+      "binding": "T"
+    },
+    "lift_heap_memalign": {
+      "address": "0000000000406e40",
+      "binding": "T"
+    },
+    "lift_heap_realloc": {
+      "address": "0000000000406fe0",
+      "binding": "T"
+    }
+  },
+  "external_calls": {
+    "lift_heap_dispatch": {
+      "target": "__wrap_lift_heap_malloc",
+      "disassembly_sha256": "5e1f728d749553b2108238385d61949b1269bbae7dbbb7bb53577657c9169e7a"
+    },
+    "lift_fast_heap_malloc": {
+      "target": "__wrap_lift_heap_malloc",
+      "disassembly_sha256": "68b12f5ffbc98bc8187cb4e16fefe50de150a09e7a81e8a49fd91f9838f4583e"
+    },
+    "lift_fast_heap_calloc": {
+      "target": "__wrap_lift_heap_calloc",
+      "disassembly_sha256": "739377eeae950960605904c9a18421182c7a1102f569d600b0e93444fe90d282"
+    },
+    "host_shim_hit": {
+      "target": "__wrap_lift_heap_dispatch",
+      "disassembly_sha256": "0f340bc5b37c379edd5ca8e5814577dffc2ee75473634622891ce89ec5f5f76e"
+    }
+  },
+  "retained_provider_objects": [
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t1931-thor133/objects/lift_heap.o",
+      "sha256": "ca3cbfb4eb41e39714e3d2f18339f90b813d642e714c62b9768bd5cadeed258a"
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t1931-thor133/objects/lift_heap_core.o",
+      "sha256": "db44ef89e45f9a58d7fcf8f785dce3683ed0962cc576fc435017561de92ca5bf"
+    }
+  ],
+  "header_abi_sha256": "4cd8845632404fa7a7b6cc4a4c488b1a9c73bbdd58ec4e3da837af471fd2e02c"
+}
