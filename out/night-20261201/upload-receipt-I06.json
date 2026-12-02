@@ -1,0 +1,14 @@
+{
+  "host": "192.168.1.36",
+  "port": 5000,
+  "source": "V:\\masseffect\\me1-sw2\\out\\night-20261201\\I06-packed-cache\\I06-packed-cache-ME1.nro",
+  "remote": "/switch/I06-packed-cache-ME1.nro",
+  "t_start": "2026-12-02T06:49:46.333498+00:00",
+  "t_end": "2026-12-02T06:50:34.813978+00:00",
+  "elapsed_s": 48.45989700010978,
+  "bytes": 190664760,
+  "remote_size": 190664760,
+  "mbps": 3.752217728720096,
+  "sha256": "036d90b1398ff3e9246cd9e079c51796e6aef969d7eb86bdc33766b338883b0a",
+  "verification": true
+}
