@@ -1,0 +1,1332 @@
+{
+  "task": "T2144",
+  "base": "62626b7c37ec423e075e86f2b459ab9d3f056104",
+  "status": "BLOCKED_LINK",
+  "closure_objects": 185,
+  "successful_objects": [
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/debug_state.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/00478e52647d0ca7d622.o",
+      "sha256": "a0f55cd2f7b6d7fc81e0b06b0cd26d84f8c68089b2fddb5cb4fcaa1a60e2cc5d",
+      "dependency_count": 2011,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/video_core/amdgpu/regs.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/b10fb3a9e68bb60fe369.o",
+      "sha256": "76753e348bab1ba0b1ec114d33681dbc3ac00bfa47ab4029ad91556b8db1e65f",
+      "dependency_count": 988,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/video_core/buffer_cache/buffer.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/b1b80d5f30addf4d1d9d.o",
+      "sha256": "42f9001a2b23065f0038f0a3cfe02667e50df30d4482b3aac63f2d2ecfac6393",
+      "dependency_count": 1585,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/video_core/buffer_cache/buffer_cache.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/090960b5e80b351cd550.o",
+      "sha256": "d82830aca9dc8298aaa27f277117b76c584733c23d4cd6df7c7d744fa7f55aae",
+      "dependency_count": 2063,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/video_core/buffer_cache/fault_manager.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/b8e9ce778098cdca7913.o",
+      "sha256": "48714f4c88ec6bf9fba801ad40be5118fe51fcd3fe8173a99c46997a95d462f6",
+      "dependency_count": 1753,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/video_core/cache_storage.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/66638136aba5f5f0852b.o",
+      "sha256": "69ffadc8c717b799c0cfb58ae67b4b28858ae8924d133c246a9de11814f76524",
+      "dependency_count": 1902,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/video_core/page_manager.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/26a7069e488215b0d021.o",
+      "sha256": "52ac793774d0146c125a6272ea5bb697fd4948dfc23c9e4efd2880767f65adbe",
+      "dependency_count": 2024,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/video_core/renderdoc.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/ecbea85536ae452d791e.o",
+      "sha256": "1bae4a996df05aca6b9343df55deff038344334bff05ffd7b0b76474ef9a70cf",
+      "dependency_count": 1085,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/video_core/renderer_vulkan/host_passes/fsr_pass.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/6abbc1fe202320236c02.o",
+      "sha256": "15d1ab07b3c72e934caa526bc6f63bf0c81feb3d9f065186617ed5d911900bee",
+      "dependency_count": 1280,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/video_core/renderer_vulkan/host_passes/pp_pass.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/26787951c8abfbf25306.o",
+      "sha256": "2c2453bf5cf864db0e86d5f19a0b26ea86e0939d7133e369ff388a5928212f27",
+      "dependency_count": 1712,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/video_core/renderer_vulkan/vk_compute_pipeline.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/53d9b68347e91b901605.o",
+      "sha256": "0410399ec34ae6b444f4ac8628ea5cc6e8dbdc70d6edcd1adb39efe97dedf60e",
+      "dependency_count": 1698,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/video_core/renderer_vulkan/vk_graphics_pipeline.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/ee26a333e4746e648401.o",
+      "sha256": "e3490feac5469c0f2e74acf1b2d4e6750a702fd5be340563433429e98bc5ad1e",
+      "dependency_count": 1705,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/video_core/renderer_vulkan/vk_instance.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/a692dcc84a7c451a2628.o",
+      "sha256": "ce9b5bc80ebdbc061fd3f2f0bc6257bcbc74ee3f982b83343753c96b653f70ae",
+      "dependency_count": 1172,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/video_core/renderer_vulkan/vk_master_semaphore.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/f5cee4987a5f38d1ba07.o",
+      "sha256": "61d72dfea8f8d3142153348348a0b2b996205f64676c54be2d34bc018ab78bc5",
+      "dependency_count": 1053,
+      "reused": false
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/video_core/renderer_vulkan/vk_pipeline_cache.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/ac293fb2a09a3a7c8289.o",
+      "sha256": "9724bcae99078ab5a1a6bd4fe0adab2e23e4b51d0bf7519870105711ca2d5c5b",
+      "dependency_count": 1934,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/video_core/renderer_vulkan/vk_pipeline_common.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/89495606fdee38906eab.o",
+      "sha256": "74ae394d6b08d1a5455cb0d41b6e82e8cb46e219b51563fd9047984ea5723d69",
+      "dependency_count": 1735,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/video_core/renderer_vulkan/vk_pipeline_serialization.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/0d0de3184da7c26dc32c.o",
+      "sha256": "54d0130cca1175fa520ca30becb060f7df6eeb6ea822aa38357348e78ba7f466",
+      "dependency_count": 1787,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/video_core/renderer_vulkan/vk_platform.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/f7228d9cafcc2bef2ef7.o",
+      "sha256": "c966f2121e61428925021ff8a4e9c9fdc69f159bdeca656c3d6299f89f5c506d",
+      "dependency_count": 1135,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/video_core/renderer_vulkan/vk_presenter.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/72997671e915acced866.o",
+      "sha256": "1ccd27a7361736294f879d48e9417231a84d68edc65055149642be13e8a9fadd",
+      "dependency_count": 2121,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/video_core/renderer_vulkan/vk_rasterizer.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/bd6f413d3d016339a94d.o",
+      "sha256": "2baf668f0442e8b3c59060cd69df5d902812ba4e85c87fe86e8fb375d91d1346",
+      "dependency_count": 2101,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/video_core/renderer_vulkan/vk_resource_pool.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/6ddf2573a0c1a00c0ee7.o",
+      "sha256": "8a2f93c30d2d4a71d73e6beb83c8674fd65248b76b6723edf7f88a46fd89e155",
+      "dependency_count": 1149,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/video_core/renderer_vulkan/vk_scheduler.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/e3ca3c9f3883f0dd94d3.o",
+      "sha256": "a290c8994d57d52ae9e2e1bf0d0bc381dfefea23ec5453e83aa671b4e37573d7",
+      "dependency_count": 1190,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/video_core/renderer_vulkan/vk_shader_hle.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/d83f9814cfda493a7e42.o",
+      "sha256": "eaed7dabc133ec2a90392728c6e1aa389abd0602abf4bffce9cbd8e42a77dd17",
+      "dependency_count": 2003,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/video_core/renderer_vulkan/vk_swapchain.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/c43e3a22ed40452e44dc.o",
+      "sha256": "80173d93160265ce04fc5cfbf5c8bfa6f9bdb4573d9c0c5a12b3bfb0464560b1",
+      "dependency_count": 1138,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/video_core/texture_cache/blit_helper.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/424d92811f43d0298e0e.o",
+      "sha256": "0941dff9514e18beb00ea5efe64d07fbcab345562a40e397ac70f767bd67e644",
+      "dependency_count": 1188,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/video_core/texture_cache/image.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/ad04cafd9de7da5f3b5b.o",
+      "sha256": "48040c5c68f9c3ec5932f42518abfec57cd664b3c179c4aba0d806ca025fcd46",
+      "dependency_count": 1220,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/video_core/texture_cache/image_view.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/17c3a57b3b65945b5761.o",
+      "sha256": "664c3d9709dda6e56556148859bd013d20258dd7ba9cca160c5fe304028936ba",
+      "dependency_count": 1189,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/video_core/texture_cache/sampler.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/e60a2a8c3bdb4f330896.o",
+      "sha256": "1b703af33e69b9149f3b3503962c5c76e90bafa8ba50de33de38b05a3aacaf53",
+      "dependency_count": 1021,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/video_core/texture_cache/texture_cache.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/59d698b58277966efa6d.o",
+      "sha256": "0701fd6a21fc35e6776180851cc48eb170a488522cdd2573a1f70a6017474a3a",
+      "dependency_count": 1970,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/video_core/texture_cache/tile_manager.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/d5f1678d6a47b04234c3.o",
+      "sha256": "c9dedc698c927dc743d4cfd3e0afb2fbaca3c393846ba5e58ae8d9b93c09734a",
+      "dependency_count": 1620,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/backend/spirv/emit_spirv.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/df9d9c53dbd74f887d68.o",
+      "sha256": "a592cce3a096d668792cd12727f0482e18b32ae9e662223ae7a8fe47f73d650f",
+      "dependency_count": 1674,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/backend/spirv/emit_spirv_atomic.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/3d97de22b19e4348225a.o",
+      "sha256": "799fcdc8173f49dfac9ab0f272dd4d12dcb0dd1f6967e9584ef71cc7b48c97bb",
+      "dependency_count": 1662,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/backend/spirv/emit_spirv_barriers.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/275506258fb73985ced5.o",
+      "sha256": "394c392928a879dce8b67ffcc21dad6b0d3a9ac1cd7e80a79d4dee50b0a94b34",
+      "dependency_count": 1662,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/backend/spirv/emit_spirv_bitwise_conversion.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/8a6557d4812b73dc9be0.o",
+      "sha256": "42e4a1fd4165929228c5a37d99c6dcff4c6cfbc4984e4d045b322a5fb140ef92",
+      "dependency_count": 1662,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/backend/spirv/emit_spirv_composite.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/99fbcece569d3fee03ea.o",
+      "sha256": "ebbbfe0ed402e91481c88c56fe223064a801592c64ec1beeaf69422d98578426",
+      "dependency_count": 1662,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/backend/spirv/emit_spirv_context_get_set.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/4506ffc6e62c67025a65.o",
+      "sha256": "3da7c9da85be2e3d565acccdeb30929f8ce6bd5d0a086dd38f1bb71284ba0400",
+      "dependency_count": 1727,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/backend/spirv/emit_spirv_convert.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/b854d6af59673fe5caaa.o",
+      "sha256": "1d539fe0e53ecbc4347ad42ac48125412b1d606df11d528e0c8b463622d654f3",
+      "dependency_count": 1662,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/backend/spirv/emit_spirv_discard_frag.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/d4c850a9869c1655df4c.o",
+      "sha256": "c4e6259a7c963966e36fbe177d75672bfa811dbabb8ffb8e7455ea4dbb407c63",
+      "dependency_count": 1024,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/backend/spirv/emit_spirv_floating_point.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/7d6cd216dd3e1b0093c3.o",
+      "sha256": "dfc8a7d61a97b0c78fe4e70a11677ec8790fcf4aa5a719533cd0905c3f3b0055",
+      "dependency_count": 1662,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/backend/spirv/emit_spirv_image.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/f8ad679a27897d0c9b32.o",
+      "sha256": "8442a4faddbe96df356efbcc505a062a16d6f32e04d69e59bd6206dfd28d8bb5",
+      "dependency_count": 1662,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/backend/spirv/emit_spirv_integer.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/e2636f2908b9901802b4.o",
+      "sha256": "b05be352b1e333b4542b57215213843ebb133988d5a9947147a15b976264b8e3",
+      "dependency_count": 1662,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/backend/spirv/emit_spirv_logical.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/6a502b66bf4c2f0f2233.o",
+      "sha256": "cbe161e00da77f4f8a7a81e5801395353813fce4c357cae1611dd14bfe5b131f",
+      "dependency_count": 1662,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/backend/spirv/emit_spirv_quad_rect.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/341c1f8bf5f6c1a445ba.o",
+      "sha256": "720d3236aa649866f28cd002f69fcd107c92fb7f20637b480dabfaaf2221b349",
+      "dependency_count": 1023,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/backend/spirv/emit_spirv_select.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/f583974b19560504d4c1.o",
+      "sha256": "456ff5512228da73fcb2be0bbcac7b1c5b7a52c23765d5f76c4c2a014bcf9032",
+      "dependency_count": 1662,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/backend/spirv/emit_spirv_shared_memory.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/ed80e535dd3c8ad9768d.o",
+      "sha256": "0874cbe4f6168fb3e73091abda2903075930230ee401df2033ac6edc6d4d651d",
+      "dependency_count": 1662,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/backend/spirv/emit_spirv_special.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/17a7dded248c0f1da42a.o",
+      "sha256": "c42260365c0ed84e4f839d8adf17874ea6fcb4cf0cea12dd093eef6116dfea38",
+      "dependency_count": 1663,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/backend/spirv/emit_spirv_undefined.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/4ed48a571c0f313c9b0b.o",
+      "sha256": "6d5df13b5ef8b47690ca3c962675835b12b1510e4794ec446690d29bc503287a",
+      "dependency_count": 1662,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/backend/spirv/emit_spirv_warp.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/187a1cc2abdfdea25584.o",
+      "sha256": "658a6e7c4ab1eeb738a3e56a2076cb8cd2a66a2a55c4ee87d63213b7a591da60",
+      "dependency_count": 1662,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/backend/spirv/spirv_emit_context.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/786e9f9714e94c266a72.o",
+      "sha256": "ec46a1d83903db1ca9055a875fd01e29a445f53c88cd56ab930d91292e559c72",
+      "dependency_count": 1847,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/frontend/fetch_shader.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/cd6fe0fec0707d57155a.o",
+      "sha256": "6f481a72eb00ee2e52bd5d40261e4bdee0f57692615aaaf1eb8b8da3083970bc",
+      "dependency_count": 1652,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/frontend/structured_control_flow.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/d1d9d9408bc3af9bba82.o",
+      "sha256": "a2da09fd6478eae794480c6202fda5bcce7fb5ee963f8da3f09f6687651e601c",
+      "dependency_count": 1669,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/frontend/translate/data_share.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/23a6072c9d81a71ef93f.o",
+      "sha256": "b377a8a6983ef1477832fca1f23aac53c22892ed25b5edf0f32d2d40ef4b7cf5",
+      "dependency_count": 1665,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/frontend/translate/export.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/40dcf7374e9b1b02334f.o",
+      "sha256": "efec554cc7d3f8fd9642098fd689ec96309aab150ecfd77513308a62e7b47af7",
+      "dependency_count": 1668,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/frontend/translate/scalar_alu.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/7334739b739c48a35592.o",
+      "sha256": "85ef27cdd96f50e1733ffeafa82613fd496e0d3da76bdcd17f2a39a52faedb51",
+      "dependency_count": 1665,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/frontend/translate/scalar_flow.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/8dc4f35f2a320843800a.o",
+      "sha256": "7fb99cab334e93dc929de844429c1c98e6f8c71bef13d44609c13b8fc9dd8740",
+      "dependency_count": 1665,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/frontend/translate/scalar_memory.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/81fba5abf51addbd0666.o",
+      "sha256": "d02b74e7240900138e158242063fd0841e6fe13ad29621767beb41b29293ac16",
+      "dependency_count": 1665,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/frontend/translate/translate.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/a46c26bb6669837ad906.o",
+      "sha256": "68b3b7925fe3640be0541f76d17df9564d125fcae1fc991274f41c9c463dd556",
+      "dependency_count": 1736,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/frontend/translate/vector_alu.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/d8738f73e92f19931f8e.o",
+      "sha256": "0579c21225ce68b4ff0d35ba047e3f867600054e7009cc9d2a8de645bd4ab3b0",
+      "dependency_count": 1666,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/frontend/translate/vector_interpolation.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/523825b01ebbd1c35400.o",
+      "sha256": "ad3f21fb49d018cb052627ef93e5fdb5d03f3055594b1338c6d48cac0b1fbcdd",
+      "dependency_count": 1666,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/frontend/translate/vector_memory.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/6950798bdbc05cdf2e0b.o",
+      "sha256": "9a8e2e102b6acc1764464bcf919fead1481b736592eb6d0ea3bab1dc1fcf7969",
+      "dependency_count": 1665,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/ir/passes/dead_code_elimination_pass.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/c85270a314a9d61e81d1.o",
+      "sha256": "40bcedf226e2aef3a932469d5e4129911fe23504936ef7f817b1e8a0cda71f4e",
+      "dependency_count": 1664,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/ir/passes/flatten_extended_userdata_pass.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/51c230fbac8677137ce6.o",
+      "sha256": "2ab228031b193b7b90d037c9249de3bdcfc70dfe64e9837af8b42b262b185651",
+      "dependency_count": 1813,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/ir/passes/hull_shader_transform.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/182c87a8de4933f39b27.o",
+      "sha256": "64d70cf6abecf96d8ed3057267a1b03e16bd4f16ce58937750f1b86a7ef5301b",
+      "dependency_count": 1672,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/ir/passes/identity_removal_pass.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/1da4a43368091630aa43.o",
+      "sha256": "fa1b7fa82e91575c61b301f42d41fa1787e4f6082184c29fffd9769f7b97d178",
+      "dependency_count": 1664,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/ir/passes/inject_clip_distance_attributes.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/012ad4e120940ab6a8b2.o",
+      "sha256": "67ca032c2ac86b8699365e964dec032117e75324bd78497dd18301a65264768d",
+      "dependency_count": 1666,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/ir/passes/lower_buffer_format_to_raw.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/9d393ab2607ded37c4bd.o",
+      "sha256": "222529a949a8643339bdfbfde541f5e44c00a8f4bbed61170e8654420f9c4060",
+      "dependency_count": 1667,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/ir/passes/lower_fp64_to_fp32.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/dbb6f0ae1c2d10205e8b.o",
+      "sha256": "bec4c06a8a002f7533bd28e8182a5f8769749f2b3d811f4d593aae75057c033c",
+      "dependency_count": 1666,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/ir/passes/lower_user_clip_planes.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/f82a3fbc9a3f0b140088.o",
+      "sha256": "8a6f03c68580b5a8c81a2bbd54dc40ff9606f861ffa10a874bf55f37c5009d38",
+      "dependency_count": 1666,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/ir/passes/readlane_elimination_pass.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/e42dfab5ca5c89c8a9a4.o",
+      "sha256": "152c8f6a955cb3e7f931a05cd8eea2ce91eb5fc8eba89b5f837404da9daec771",
+      "dependency_count": 1666,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/ir/passes/resource_tracking_pass.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/ef6b53c99baa0f12744f.o",
+      "sha256": "07c2b04d826d140b89feea6db7dd90cf14e2e730f18e90a85e31324f903347b9",
+      "dependency_count": 1674,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/ir/passes/ring_access_elimination.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/fa8d10677b46fc2ccdca.o",
+      "sha256": "b80a88946ed5c0a96eb9943ec8a859206705bedfcdd330718d82fed5ee42a3d3",
+      "dependency_count": 1669,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/ir/passes/shader_info_collection_pass.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/393db97a87adac4823f1.o",
+      "sha256": "62c7c02e5cbf0adca062a236db656cbff4dde70c5cc2738cfad135a4f88eaba8",
+      "dependency_count": 1897,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/ir/passes/shared_memory_barrier_pass.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/48709f435e3e19e02581.o",
+      "sha256": "c8d5065bc96881e73925ca4adcfbfdd29587a481614c70a5668b60e8cd86960b",
+      "dependency_count": 1671,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/ir/passes/shared_memory_simplify_pass.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/6173e99f3f1e38fc465f.o",
+      "sha256": "6df7c27946b8539b19690b6219e2765760e8bc35f34254c5cf096b790c52437f",
+      "dependency_count": 1667,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/ir/passes/shared_memory_to_storage_pass.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/2b085c320ff1c435ffe1.o",
+      "sha256": "108ee75b8c5f03f0de8cfa93b3dd162d4e4623266f0708d44f57dad27d9dc50d",
+      "dependency_count": 1667,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/ir/passes/ssa_rewrite_pass.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/6f8b52899040d0c2a2f8.o",
+      "sha256": "b7da4591bb86869750daa7510c43602a95b5812af5c70fcbfc344072e39af053",
+      "dependency_count": 1664,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/ir/program.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/f4d8ae26fcf604742ea3.o",
+      "sha256": "9ffae6191502770eabd45442987f744a6ff7b76d0792c032121e0c213b22be57",
+      "dependency_count": 1730,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/recompiler.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/bf0eb845a6884c76131c.o",
+      "sha256": "50d0ab6178f970e31e63dfd3497a7a28f7ca04323be8182ddd5590ee93bdd4a8",
+      "dependency_count": 1673,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/common/logging/log.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/eac02775a4af72d5eb1d.o",
+      "sha256": "806dd54cf47cadc28d288a6a5727f8e6bacd450f40df829920ce569f6e35277b",
+      "dependency_count": 1119,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/common/native_clock.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/41037b8d7802154683c2.o",
+      "sha256": "1edb35839be94691f882e32100950ec64f764dd9f2ddf2cc102719723514508b",
+      "dependency_count": 636,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/common/rdtsc.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/1dd8289c34dbaed204e4.o",
+      "sha256": "d8488fde3f2f964c2ea53c8c366c47c2f053730b57b1b6907c518770d80e47c6",
+      "dependency_count": 561,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/address_space.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/0cc7275992a66c84975b.o",
+      "sha256": "03784a58a6354006e60452bb5cf684bf8d7c01cb986c71afcc61e6d6636f1d64",
+      "dependency_count": 1579,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/devtools/layer.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/6310472ffb1b7669b151.o",
+      "sha256": "5c9fad8ee4ec5030675b9a67882673f3c73a9eae78ff993af804312fcdb4d963",
+      "dependency_count": 1888,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/devtools/options.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/501d670c342eceb9ee36.o",
+      "sha256": "e552b8eefcab5d49509a8e9fac96678eb6aab7f4df2dfcd7aa68d2ed203be9ba",
+      "dependency_count": 1628,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/devtools/widget/cmd_list.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/0f8a824eccce570538ac.o",
+      "sha256": "d7cb37cac232254307cd808eaadeff46726331af01a53a7ae59cae82c05d82c1",
+      "dependency_count": 1539,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/devtools/widget/frame_dump.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/4725d33373a8ea3dfff3.o",
+      "sha256": "19841f63693440e9556e3058ffa5059c54eea5d3aaa807702e8ab14d16763345",
+      "dependency_count": 1203,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/devtools/widget/frame_graph.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/0af8ed5321888f91b55b.o",
+      "sha256": "4d7c5eb61c10720f5e484286288639f0675d543e6216b33c93f917116c80283f",
+      "dependency_count": 1254,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/devtools/widget/memory_map.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/ac13545103f81ab9f9d2.o",
+      "sha256": "e7dfa656291792fd0b27e39354243640f3a10f4ebab77216273913d2819c145c",
+      "dependency_count": 1573,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/devtools/widget/module_list.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/153ef7cf9d4a56faba31.o",
+      "sha256": "c00a07505432eb1f39d07a8eedf7fb2c87d277b44a95ab5fb0448ebe5db84d1f",
+      "dependency_count": 1263,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/devtools/widget/reg_popup.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/7f17fce18a6a34b0f8b7.o",
+      "sha256": "31d3a5b9d64cd0401643572ace96389476c6b1433980edda587f9e9973e93d5b",
+      "dependency_count": 1202,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/devtools/widget/reg_view.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/6b0582a13f54cc6556d4.o",
+      "sha256": "1483565c67fab64ad553e46dc81aa44993855a49404b1995f0355215abc302cc",
+      "dependency_count": 1202,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/devtools/widget/shader_list.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/036319c1547eabfb54da.o",
+      "sha256": "a0b9f1549494d2ddabdb0439b28d0a930165da0d5fbcfcc3694a1caa23d9a4ab",
+      "dependency_count": 2109,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/emulator_settings.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/a210db31dc4e0d3eb62e.o",
+      "sha256": "24acb3032f4239861cea50308fed60953ea72469e463e7dca11796bfa70894fe",
+      "dependency_count": 1207,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/ipc/ipc.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/633535634b1c6c329d91.o",
+      "sha256": "11c307cb1da93edeeaa0bf6ae6e69466074ef624914a1876384977ec9e1a073a",
+      "dependency_count": 1831,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/app_content/app_content.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/557390cae7ef8c04f0b9.o",
+      "sha256": "5ee3d4f04e6cca1790a0e4f14a2a0397cc946fc5081d0e7c326368adec9413e1",
+      "dependency_count": 1110,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/audio/audioout.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/b9f67dd7762ff7e20660.o",
+      "sha256": "0be27f54a20f3869ccbd54f757351a103e2ef2afb685bfd5cc90cb57d9200fb2",
+      "dependency_count": 1152,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/audio/openal_audio_out.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/30d5972c57e280f30bd0.o",
+      "sha256": "2090668959b28254925d2ec1ced71ad8352275bc602d1c7ba927ac39d4c3db50",
+      "dependency_count": 1246,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/audio/sdl_audio_in.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/d3fae0b64aca5d7d15f1.o",
+      "sha256": "e67cd87c6d76864f0987e8fc2b3a9200f5a5494e022ca4d563d0f6e820ad497f",
+      "dependency_count": 1141,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/audio/sdl_audio_out.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/c49c15ec3ad2b1f21d2d.o",
+      "sha256": "68402febb55e6f4ae1f5b516f1ee62b1c2896bad627dcef2d342d7de1da6a3fb",
+      "dependency_count": 1250,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/audio3d/audio3d_openal.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/af7dba53ab1e42937a0c.o",
+      "sha256": "75cf4b705e477885eb7d2580d1ef424203db999a28399aa2f1e23ae7ceb5cf0d",
+      "dependency_count": 1162,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/avplayer/avplayer_source.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/7ae759c159e5bafb1558.o",
+      "sha256": "95fcd74e153c0a141aad3f462fb6f7de8c7833bb4932ece2cc5f1796a8b37a8a",
+      "dependency_count": 1574,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/camera/camera.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/6e7c7e4f50eae4f11dc9.o",
+      "sha256": "47d15b6ef967334487790f585ecb67687b4a898abe0f08066cc04eb9b2e97fbb",
+      "dependency_count": 1119,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/font/font.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/0043d0362180a71439c3.o",
+      "sha256": "2b0d77f049104117f2debad43d681dc1af2d355308e7067b575212d0a74b312e",
+      "dependency_count": 1647,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/font/font_internal.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/5a6be3c20b7c41304aa2.o",
+      "sha256": "c795044ad65b70f8b2db2a8a92ba3e5aa6f150b96f02a3c0f76cc5cd73d78e9c",
+      "dependency_count": 1193,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/font/fontft_internal.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/3b4a879e1708714401fb.o",
+      "sha256": "22da006b6edf923fa84b577a4b3455a460c851d2f72b96e7e726d939e7ccbb4f",
+      "dependency_count": 1184,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/gnmdriver/gnmdriver.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/349cc91862725186d02f.o",
+      "sha256": "63bb4642ff1a56feaaefd232f940e05e783f46578115304c24b351bd71853e8c",
+      "dependency_count": 2031,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/ime/ime_dialog.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/433c7dd839176630a43c.o",
+      "sha256": "cc4255ad19fe9705c9e3412a5a4c67e5f6ce99d720970c6a2c50ea395786cbf3",
+      "dependency_count": 1165,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/ime/ime_dialog_ui.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/99c1d16fbc1f49f85494.o",
+      "sha256": "c0a21282c8060a29a088e9048876592ce24e01bf1af1ea4cd2f603b4f98855d8",
+      "dependency_count": 1682,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/ime/ime_kb_layout.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/616c008e277d348252f1.o",
+      "sha256": "e8f9f6b88e9535869078fb77d7f6fe28c092e462978b53c9d3324139f8d7597d",
+      "dependency_count": 1193,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/ime/ime_ui.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/536a57ea2dbc673138c1.o",
+      "sha256": "35be998ebc21f5ca26c810095b404194c3192022391353579f67b8b501b6861f",
+      "dependency_count": 1160,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/kernel/aio.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/a354c1ea40d59d19b586.o",
+      "sha256": "646fa78673ebe7f8b850d87acd47de67c31452d3a28c96e828d9af1910beb651",
+      "dependency_count": 1331,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/kernel/equeue.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/0fd7d3f8dffd39338601.o",
+      "sha256": "b909b5634deea5863b135ed3ffe1c5ce5c0ea711cba41861b676249d6bb4e4e6",
+      "dependency_count": 1454,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/kernel/file_system.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/5d10378c2861077e62a5.o",
+      "sha256": "2c220818f283df4d2204c22dd388ca04eff0f9636615f4daaaa331fd7df66cf4",
+      "dependency_count": 1686,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/kernel/kernel.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/38c469983642ef13b386.o",
+      "sha256": "77830e9b7fbf4fe1bf8ae4889b4063b8327e03f20df85f735f7ecda358a87739",
+      "dependency_count": 1473,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/kernel/memory.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/93529b32c24a595eefa2.o",
+      "sha256": "bb902d16e3c372f683b89e2f911410b1cc346c89d7bb3539a7a56f3b0b65772f",
+      "dependency_count": 1618,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/kernel/process.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/409ecc4e28b879429f01.o",
+      "sha256": "cebbae7eb025188141ee0ec7fb425efaacbff7ec8077b21bfbdfb27fff3af864",
+      "dependency_count": 1161,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/kernel/threads.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/ba12264eb08ea89989f5.o",
+      "sha256": "2f84e56f92cf735b4b220102667ac14e0027e4a1c93ef9acb76ae77b47d73532",
+      "dependency_count": 1149,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/kernel/threads/condvar.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/b6884f5cb7d2f5f9bb23.o",
+      "sha256": "df61d7f4e826e786bbd848e9112ca61cc5c075e43d91d77c6a99da28c6144f41",
+      "dependency_count": 1245,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/kernel/threads/exception.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/0087dcca52d862469105.o",
+      "sha256": "a0361103cc87b86f1b948b367ff64f393567b4f451c80440a6218efc60e09858",
+      "dependency_count": 1157,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/kernel/threads/mutex.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/16f9139215d9d3633388.o",
+      "sha256": "3d2c842fd958e105c4b8358532a5cb1fdd8d6c71114c699f3417b328c5bd1329",
+      "dependency_count": 1152,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/kernel/threads/pthread.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/24409cb1754297a8bd13.o",
+      "sha256": "c3ed09a475dd74aec4d8f2a575aede14099d4fe1d122653f738714d9e4b26dc1",
+      "dependency_count": 1662,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/kernel/threads/pthread_attr.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/2ed759b632f72e8eaacd.o",
+      "sha256": "77c84273c310b0f95d372bf45671cf87bd12bbe68784d44894091077bae33fae",
+      "dependency_count": 1158,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/kernel/threads/pthread_spec.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/3c5543c37f9580de7582.o",
+      "sha256": "bf748c149a1ab58f69ffed84eeec68f3ba798b1b9882abbc524c6b9ef61e4040",
+      "dependency_count": 1151,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/kernel/threads/rwlock.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/52ffbc0f9e311a8c00e4.o",
+      "sha256": "341ee16430ed2169478f66da973836c67c0339ae11c9f9f03eba8fd56a7df067",
+      "dependency_count": 1155,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/kernel/threads/semaphore.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/65319d45856dd331234e.o",
+      "sha256": "932812789565f7a382e94c16c609652359cdc78145e77ef8ed247f4d4a024048",
+      "dependency_count": 1152,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/kernel/threads/stack.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/21fc18d80d87fb561786.o",
+      "sha256": "ea0c9d5586860445a6bc320904d63b04eda20807c90ff7a9b15476094a9b54ee",
+      "dependency_count": 1502,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/kernel/threads/tcb.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/5a774e284091008ad5f0.o",
+      "sha256": "ded34c9731860b8ff5a31e42fbd198c73c74917b4222de295e9b24d8e6745c75",
+      "dependency_count": 1148,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/kernel/threads/thread_state.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/c9203a002ef7694bf4f4.o",
+      "sha256": "9652e0530df3c325367e45018983724660d8cea3a747e49d8de5bcdaba157a2b",
+      "dependency_count": 1598,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/kernel/time.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/135aecf0513b4e65240a.o",
+      "sha256": "6d2f9740550d50581e19dad7f4a4d3f4eb07a2bd0d8df65dab13c0ef90abbd36",
+      "dependency_count": 1156,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/libc_internal/libc_internal_io.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/4c390cddf5da46b36552.o",
+      "sha256": "681fc4eefd97c6f519d38499c0a3c9da80c6d08b77eb2b8998ded0c185c84d23",
+      "dependency_count": 1163,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/libs.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/c0d6966422d3fcc5516c.o",
+      "sha256": "b9aba2de29dd7a1920e322d166803accb85f4633ae00bf60d7967eac7c1b818f",
+      "dependency_count": 1552,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/mouse/mouse.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/bae187a9b3c1b8cdb4a9.o",
+      "sha256": "a891da8b713794ce2676f0aa7b93c2e647d607bea472b97dcf3e5d420f9dc6e8",
+      "dependency_count": 1119,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/mouse/sdl_mouse.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/365fb99060d6900490eb.o",
+      "sha256": "3eded62adb6d86124440d27b29fe2a95699164d725e4b5392a999c22f37fc6af",
+      "dependency_count": 1114,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/network/http.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/638cbf95db07dbe70851.o",
+      "sha256": "c309fa566939f901012b97a38131b0ccac438796f07282be2081475e17d7a052",
+      "dependency_count": 1280,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/network/net.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/b9564e975f337204eda9.o",
+      "sha256": "83564520b42d5ef2d4d85d34b86e67137008c1b675dffb3cc858fc491ec104da",
+      "dependency_count": 1206,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/network/net_ctl_obj.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/dc3d6ece7f5c516b77cf.o",
+      "sha256": "528c4ac707073688a98e0946344d6e22e0df36ec1ddf8ca204b831d3c4a00241",
+      "dependency_count": 1081,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/network/net_resolver.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/8b74af770aba7a42d9ee.o",
+      "sha256": "fd80e168486308c48fde3d4ec267b393dec83fb11b1ab1592038e8a54754fef9",
+      "dependency_count": 1087,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/network/netctl.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/663c76443a1f9a719726.o",
+      "sha256": "c09100b7a46fc9a1a8dedb9a0d830e9c4afa03e7d236dffbd14da6bbaab29962",
+      "dependency_count": 1125,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/network/p2p_sockets.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/972d1d5dd691de4528fb.o",
+      "sha256": "1802c9b7e3b01441f89233f8a6ad232e3e7924916533805763c056ffbd9c3223",
+      "dependency_count": 1187,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/network/posix_sockets.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/d095d3e7bb783522c7e3.o",
+      "sha256": "553affbb7c0c4b06ba54b3374d2d99874eecd861ca4895d1a8d8cf1afb5b9dad",
+      "dependency_count": 1201,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/network/sys_net.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/e91927fad52fe64ad8c3.o",
+      "sha256": "e0054d5f0c0f0b828ca1137e814536a473521a3217d9d69c614bf25dfd61c098",
+      "dependency_count": 1199,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/network/unix_sockets.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/7677b64a900bff775c4d.o",
+      "sha256": "9f820a718e2096426a28c58f136192a6a60d69bfc4d4fe349c75d04c5cb96b57",
+      "dependency_count": 1202,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/ngs2/ngs2_impl.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/7d2c0faee091df586186.o",
+      "sha256": "320877231791f177fb0603fe39fdef5ec87e665a8959b2dd846f8d8b4f14c244",
+      "dependency_count": 1152,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/np/np_auth.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/3ec29ac62d50928b7489.o",
+      "sha256": "3e43172d156cc5c567d65a7335889458c832769166c10ec49fc2e0926107117e",
+      "dependency_count": 1092,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/np/np_common.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/48db25f239551fdb4eec.o",
+      "sha256": "8f82433be0acbb5c6b29be3ac643d94ce53060403c641540b04f5ba0a53fcedc",
+      "dependency_count": 1154,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/np/np_handler.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/2611f64d123633d46818.o",
+      "sha256": "3f312c41e1de9ef761ba950e0a7a3c1eb74b3fd2b854fe11b5b931fbfd43adf3",
+      "dependency_count": 1504,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/np/np_manager.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/c725822dc7e4df2547df.o",
+      "sha256": "29e86b4149d0c8881265e7aa24dc922dca7aa1dfb8aad41523b7ec62b58a24cc",
+      "dependency_count": 1159,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/np/np_matching2/np_matching2.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/49e10c3247f82ec6e61d.o",
+      "sha256": "4c54a54de4ba2f2fe66ca224beb4cd9a798bd8f9503a62a9de4ab976a46b25eb",
+      "dependency_count": 1194,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/np/np_signaling/np_signaling_helpers.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/728cd09fa89458b33788.o",
+      "sha256": "2f9e7222b2a6f9c71b07be971c0c68fbc71270cafc94a4c2199848183909a6e3",
+      "dependency_count": 1167,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/np/np_signaling/np_signaling_state.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/6913370aa1ac1d3dccdb.o",
+      "sha256": "daff29b2b31490622fec5b4af1069560ca93bb350b539bb0411e148c4d0d481e",
+      "dependency_count": 1198,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/np/np_trophy.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/c05c91e16e01d501580b.o",
+      "sha256": "1912253eb343afbadfb348af47888fad24f0173fd2d1a14a65c422e4c2a1eb3f",
+      "dependency_count": 1604,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/np/np_web_api/np_web_api_internal.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/d4a7c1c730836fe9bbf2.o",
+      "sha256": "85cc0c467138eb0947fd5fee63b93e7671c7f7f8373e44e2c907e5cde42579e3",
+      "dependency_count": 1194,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/np/np_web_api2/np_web_api2.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/7d31bf34e3171f248f12.o",
+      "sha256": "c7433978dececd045f4cf9dd6ad676c3c652458abbc0e86c9c385a2d52c78b4b",
+      "dependency_count": 1094,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/np/np_web_api2/np_web_api2_internal.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/7751110f0d839ab24980.o",
+      "sha256": "06e4594bb45227e4b6e7619707b882c91077f04fac9f92c843b78eadd1da61b1",
+      "dependency_count": 1089,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/np/trophy_ui.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/e6c03732373d3632cb46.o",
+      "sha256": "83e0526970e548bd05e793883704bf5580a68ac7048f37e992dc9ec8efdfa928",
+      "dependency_count": 1220,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/pad/pad.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/a1660826c9f17d017c71.o",
+      "sha256": "3dbf56f7e047021b8a896fec00218ae9bbab0b74246e66eba6ce72c8c3240415",
+      "dependency_count": 1150,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/rtc/rtc.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/b839ce51a01f05bb869d.o",
+      "sha256": "537faf3826bf343021be614cd65f6e63d6008f4377f2db0b49c627f49d5ed068",
+      "dependency_count": 1153,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/save_data/save_instance.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/566f472514dfd4527ffc.o",
+      "sha256": "7b62ea855d588cff2b0ecf7fa2532bfed90868ba03a941749010f3d32ce161e4",
+      "dependency_count": 1101,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/save_data/savedata.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/f8cf64e904fc616f5e42.o",
+      "sha256": "d17d9abc00acbd03932a705d668db8d9cf6b5490d276f78140f53cb84186d754",
+      "dependency_count": 1128,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/sysmodule/sysmodule.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/b59772448c30e92ac9cc.o",
+      "sha256": "d264ad4d96675916b6af00be4ba053142c6f38a1287f17dd4add07ba4ca242bf",
+      "dependency_count": 1156,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/sysmodule/sysmodule_internal.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/0bd356e17b1b3f959cd2.o",
+      "sha256": "8f20f4292945d1e89094be4cedd01f02e82a98b49bf4b70b4a86f6a5fd0d807f",
+      "dependency_count": 1200,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/system/systemservice.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/8a21cd683a1ebec51bdd.o",
+      "sha256": "cce9243eb741b473b95e9e3408a45b03f7e9d0b1204963fc5650b4fc8307c184",
+      "dependency_count": 1186,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/system/userservice.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/558f29ec669eacd6f62f.o",
+      "sha256": "387472bc950db5e81b0dff611b4dbbe7df503d4323986659303b7bc794815f9b",
+      "dependency_count": 1176,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/usbd/usbd.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/d14596e9eb9551a83c14.o",
+      "sha256": "d9944c62e5235c2de54289460734d87e16570e4362e7d363615c865f9bacfc3a",
+      "dependency_count": 1098,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/videoout/driver.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/e87d1195a1594aee2fb5.o",
+      "sha256": "d7a17496ed66f4d033578e77ae9d80a3d56d09273ccbf54df05a3acd36a208fd",
+      "dependency_count": 2017,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/videoout/video_out.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/52db303fd113d300f8d5.o",
+      "sha256": "c7ddb5a89d47c621e437d48353e1d61f2cd047fca1580dabb6cabf5fb8b80e19",
+      "dependency_count": 2012,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/vr_tracker/vr_tracker.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/21f528c6fe1ef6f44251.o",
+      "sha256": "64c0e5dd7a43bbac1031f554710b3a3b152872d956f21d8ed4043b2ea6daf947",
+      "dependency_count": 1520,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/linker.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/95a19062ed2df03a4b70.o",
+      "sha256": "e09f592bb88b8767b15368809bf774a0baad7fdb38e5df0d34489cb3cd0b062f",
+      "dependency_count": 1633,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/memory.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/800d21b20e99749d427e.o",
+      "sha256": "ef297c4e492fcc7b58045019b477bb69d4010f59e747f91fbee71e97165cd8a5",
+      "dependency_count": 2053,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/module.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/2bb0d1ea058d9b9137b8.o",
+      "sha256": "d47d64ac1bf1fa7890ccb50f339135de711af113a15dd5d39dce640c880f362f",
+      "dependency_count": 1576,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/signals.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/8581ac9891ffd476b1ab.o",
+      "sha256": "a3dbad6e85552f1a7aaa90e309930ad4c3e169567a2441bc49231397a5446275",
+      "dependency_count": 1206,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/user_manager.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/65c149a8a3cc2798b76e.o",
+      "sha256": "865b6ad2c5bcaa9f9c95cc19eca7b4d99db03bca2b38400342080d598cb41f2d",
+      "dependency_count": 1098,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/emulator.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/c82c5ee7c2595ea93cde.o",
+      "sha256": "cb4a7128ca914f7371044e1ce58978de8c9750c41f4692a371ce13f895779905",
+      "dependency_count": 1684,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/imgui/big_picture/big_picture.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/ad4345d9a16673721792.o",
+      "sha256": "e6599f1c91bc61dbffce8326f878ffe7f9209d2e71e7f8b38c53ac2dbef8d468",
+      "dependency_count": 1336,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/imgui/big_picture/settings_dialog_imgui.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/1dff37eaa5fde4bb5d95.o",
+      "sha256": "d72a4eb3bba0353e909d288d20ed0647b56a874f5349bae2a2b4e50829c97282",
+      "dependency_count": 1269,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/imgui/big_picture/settings_dialog_layer.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/d7af2248ae0b17612dc7.o",
+      "sha256": "9a9eb02c8b8d52bf27b2289ecbdfc957cc423d35bec34a4916fc4fcc33c87d22",
+      "dependency_count": 1245,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/imgui/imgui_translations.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/855b55fbda5c201d913c.o",
+      "sha256": "b580d32c9d67b63deb84d9b9f3ad8aab0fc4be951b98fe48711d3833d895b80b",
+      "dependency_count": 1079,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/imgui/invitation_prompt_layer.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/f4940f47144562e9ae07.o",
+      "sha256": "6927f0c4b9d3fa1616745a951d334a5a2faeff88e84458840c73e4a42c038093",
+      "dependency_count": 1086,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/imgui/renderer/imgui_core.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/543dba0b0975ed202335.o",
+      "sha256": "ef9290d58e7ec6335c9ea2eb1e0bf94910ffd980cc6657ce5d0566d384966b92",
+      "dependency_count": 1877,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/imgui/renderer/imgui_impl_sdl3.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/a89f94c95d7b2310e268.o",
+      "sha256": "b1ca17e5f2d6ea7605da92a9a5a59276437ffe2a5af817472567485221b18cda",
+      "dependency_count": 1699,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/imgui/renderer/texture_manager.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/cd28229187e4679721d3.o",
+      "sha256": "bdc6f40fee92bb51ce8740fe92cb0c4f0150115ead1f99ae516f615fdf61e2b3",
+      "dependency_count": 1135,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/input/controller.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/4f5a159b9c3679a54be1.o",
+      "sha256": "85c79da9310946a41f012481378282b9292553f65caf13959249cef90c1847e2",
+      "dependency_count": 1148,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/input/input_handler.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/09a3f55fb4f9be09b50b.o",
+      "sha256": "ed5f6a51e59896e6cbb3c2cb4b881ec17060250da9185aec9c05b533ff811652",
+      "dependency_count": 1165,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/input/input_mouse.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/c3a7bdb34d062ff41d16.o",
+      "sha256": "be96ed0e6fc2fa03fbf99a32edcf73568d98c4a20bb7a4e151f00004ca134587",
+      "dependency_count": 1216,
+      "reused": true
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/sdl_window.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2144-linux-command/objects/3b20980852f162e57c50.o",
+      "sha256": "ea07b7b8583b34816b4c92a603c60e567a3baba2bd1492114e31c792152511ab",
+      "dependency_count": 1249,
+      "reused": true
+    }
+  ],
+  "shim": {
+    "path": "/tmp/me1-build/t2144/linux_commands.h",
+    "sha256": "c3d2f26d3b7d5140dc0cadb7c8fddfaa138df240b8bd387f2f9c00fffae5cc21",
+    "provenance": "inherited dependency bytes, not source-to-object accredited"
+  },
+  "contract": "Unmodified commands116.h, force-included after vk_common.h only in consumers that call Blackbox116::Command. sizeof(Command)==sizeof(vk::CommandBuffer) compile assertion. No __SWITCH__ macro.",
+  "first_blocker": [
+    "t272_mark",
+    "lift_terminal_record",
+    "lift_terminal_clock_ns"
+  ],
+  "phases": {
+    "init": "NOT_REACHED",
+    "register": "NOT_REACHED",
+    "submit": "NOT_REACHED",
+    "present": "NOT_REACHED",
+    "readback": "NOT_REACHED",
+    "drain": "NOT_REACHED"
+  },
+  "source_selection": "base -> layer01 headers recursively -> upstream; imported scheduler and master semaphore providers selected from layer10, missing support headers filled without replacing canonical higher-priority definitions.",
+  "pending": "Add existing runtime diagnostic providers to the Linux bank with effective ABI/provenance checks; no diagnostic consumers suppressed. Original custom backend/Liverpool/readback/replay/runtime objects remain inherited and require final header/provenance review before global coherence PASS.",
+  "global_provenance": "PARTIAL_DIAGNOSTIC; inherited custom objects are not newly compiled in T2144; link failed so no executable or renderer PASS.",
+  "artifacts": {
+    "result.json.gz": "ca1c5753d99c96e8eafead7c4ee818a187ff05a541d1afafbe66e75c70cf2366",
+    "source-identity.json": "91f3a625c57862e4c98bdcec3cd883f28e9dd55e1517929706f5bb1e02b571a2",
+    "source.tar": "89cd025d9a496d503c1329fa1eb364eaf85ac944dffb73ec445912a7a15d9283",
+    "blobs.txt": "c8becbb65041e242f308785a3eda3d9795cd9fad4f6390b2cf9abb4fcbb2c163",
+    "link.log": "e85a6359af17486043e0d70e3974da8687a77da4d394e8c121a849f38be5af5f"
+  }
+}
