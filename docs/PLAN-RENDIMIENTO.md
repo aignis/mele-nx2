@@ -66,7 +66,7 @@ VALIDACIÓN POR EL AUDITOR
 
 ## Estado
 
-Estado vigente T2085: F1 cumple1.1-1.5, QEMU/check_nro, ISA, THOR-2 y banco exacto. Auditor T2080 cierra T2037 y autoriza FTP; la retencion T2079 queda retirada. Evidencia final T2078/0d346434 integrada sin repetir pruebas. ISA PASS es solo ISA, no PASS global de procedencia; corpus heredado conserva sus huecos. Thor mide CPU, no rendimiento fisico Switch; strlen exige NUL accesible; direccion causal de espera UNKNOWN. Las retenciones en adendas anteriores son historicas.
+Estado vigente T2085: F1 cumple1.1-1.5, QEMU/check_nro, ISA, THOR-2 y banco exacto. Investigador T2080 cierra T2037; el dictamen definitivo del Auditor autoriza FTP; la retencion T2079 queda retirada. Evidencia final T2078/0d346434 integrada sin repetir pruebas. ISA PASS es solo ISA, no PASS global de procedencia; corpus heredado conserva sus huecos. Thor mide CPU, no rendimiento fisico Switch; strlen exige NUL accesible; direccion causal de espera UNKNOWN. Las retenciones en adendas anteriores son historicas.
 
 F0 y F1a tienen las puertas tecnicas indicadas; preparacion posterior no autoriza entrega fuera de orden.
 
@@ -75,7 +75,7 @@ F0 y F1a tienen las puertas tecnicas indicadas; preparacion posterior no autoriz
 | F0 - Base133 | Tecnico PASS; Auditor comunicado T1998; fisica no atribuida | 4626c210;57a7502b | out/t1975-f0/:253 unidades,152 iguales y101 solo DWARF; out/t1980-f0/:QEMU64/check_nro/554 LOAD/3 PT_LOAD PASS; metadata/t1985/:ISA PASS. |
 | 1.1 - Cuota I02 | Tecnico F1a y Thor PASS | 9c44c637;71145828 | out/t1992-f1a/link-index.json; out/t2000-thor-f1a/dispatch-receipt.json y receipt.json. |
 | 1.2 - Sin profiler | Cero llamadas en ELF Switch y Thor | 9c44c637;71145828 | out/t1992-f1a/global-call-gate.json:43603762 instrucciones; out/t2000-thor-f1a/global-call-gate.json:41498311; cero bl pf_bridge. |
-| 1.3 - HLE y locks | Cumplida F1; banco exacto PASS; Auditor autoriza FTP | 0f17de30;T2078;T2080 | metadata/tasks/T2078/receipt.json; T2080 cierra T2037. |
+| 1.3 - HLE y locks | Cumplida F1; banco exacto PASS; Auditor autoriza FTP | 0f17de30;T2078;T2080 | metadata/tasks/T2078/receipt.json; Investigador T2080 cierra T2037. |
 | 1.4 - Terminal y contadores | Cumplida F1; QEMU/check_nro, ISA, THOR-2 y banco exacto | c7546183;844e2d30;T2080 | out/t2033-f1/;metadata/t2041/;metadata/tasks/T2049/;metadata/tasks/T2078/. |
 | 1.5 - Fast path/libc | Cumplida F1; banco exacto cerrado; FTP autorizado | fea1d058;0d346434;T2080 | metadata/tasks/T2078/receipt.json: PASS_DIRECTED_CONTRACTS_ADAPTED_PLATFORM; cadenas NUL validas. |
 | 1.6 - Puente HLE ligero | Autorizada; candidata independiente, excluida del NRO F1; implementacion y validacion pendientes | T2055; decision799 | Empezar por escritores GNM; shims -mgeneral-regs-only, puente sin guardar v0-v31. Antes de habilitar: callees transitivos y ABI acreditados. Hecho: equivalencia PASS y fila propia THOR-2 antes/despues con peso del puente,3x60s, dispersion y deltas; no bloquea F1. |
@@ -342,7 +342,7 @@ F1 THOR-2:19.995 +/-0.156 SubmitFlip/s; CV0.781%; delta F0 +23.623%, F1a +13.185
 
 | Alcance | Estado | Evidencia |
 |---|---|---|
-| F1 | 1.1-1.5 y puertas cumplidas; Auditor T2080 autoriza FTP | metadata/tasks/T2078/receipt.json; T2080 cierra T2037 |
+| F1 | 1.1-1.5 y puertas cumplidas; dictamen definitivo del Auditor autoriza FTP | metadata/tasks/T2078/receipt.json; T2080 cierra T2037 |
 | F2:2.1/2.2/#5240 | Parcial, biblioteca acumulada preparada; sin NRO | metadata/t2068/package.json |
 | F2:2.3 conjunto | Pendiente; #5240 no completa los seis cambios | Restan #5112/#5219/#5277/#5796/#5572 |
 
