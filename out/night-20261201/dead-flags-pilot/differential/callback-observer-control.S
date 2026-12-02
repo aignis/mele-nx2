@@ -89,9 +89,7 @@ case0:
     cset w2, cs
     adds w21, w21, #1
     rmif x2, #63, #2
-    mrs x0,nzcv
-    adrp x16,context
-    str x0,[x16,:lo12:context]
+    bl callback_observer
     // 0x7ccdf: ADD RDX, RDI
     adds x22, x22, x24
 
@@ -336,4 +334,9 @@ ldp x23,x24,[sp],#16
 ldp x21,x22,[sp],#16
 ldp x19,x20,[sp],#16
 ret
+callback_observer:
+    mrs x0,nzcv
+    adrp x16,context
+    str x0,[x16,:lo12:context]
+    ret
 .section .note.GNU-stack,"",@progbits

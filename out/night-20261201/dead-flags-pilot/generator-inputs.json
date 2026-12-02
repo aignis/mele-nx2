@@ -1,0 +1,32 @@
+{
+  "status": "PASS_INPUT_HASHES",
+  "inputs_and_transforms": [
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\126-cpu-jumptable\\guest_image.bin",
+      "bytes": 41426944,
+      "sha256": "f0ebd7260812d4a0e9eab4b81b6c76ba2743bd320ee1803ff2f3b7f90aa6563a"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\126-cpu-jumptable\\known.txt",
+      "bytes": 556364,
+      "sha256": "08be42a8b393cbbb9ae7e9b237ed9be4cf74a9b1ea794e64fbcc70ad13e271cc"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\night-20261201\\dead-flags-pilot\\prepare-object.py",
+      "bytes": 2591,
+      "sha256": "4a6f2c2522bee0a8684fa7a265063dc51b70023f680c24d48075ee9d5e645619"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\night-20261201\\dead-flags-pilot\\off-gate.py",
+      "bytes": 2792,
+      "sha256": "51aaa4f0c44fb36239ed6558c579b9640932d9a1d9a307816e811f763da9a80b"
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\night-20261201\\dead-flags-pilot\\build.py",
+      "bytes": 1111,
+      "sha256": "d212a1ccdebfb38dbe4ef27bd72ab332b5b941bed1cb26401ccced402bef8f1a"
+    }
+  ],
+  "transform_chain": "Pinned producer OFF/ON -> Mach-O/ELF conversion -> unique scratch labels -> FlagM2 rewrite -> exact profiler -> preserve N01 DMB patches by source-line mapping -> compile wrapper",
+  "fresh_OFF_reproduced_all_historical_stages": true
+}
