@@ -1,0 +1,43 @@
+{
+  "unchanged_inputs": 545,
+  "CRT_inputs": 5,
+  "all_inputs_hash_checked": true,
+  "named_payload_references": [
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-asm/ON.o",
+      "sha256": "0133e8219a8a5275a1a1bb96786b67212dc037d2c8c03b476561fc53a6518df3",
+      "bytes": 5224
+    }
+  ],
+  "symbol_overlaps": [],
+  "direct_ADRP_ADD_payload_hits": [
+    {
+      "ADRP": "0xa4965ec",
+      "ADD": "0xa4965f0",
+      "address": "0xb759800",
+      "register": 1
+    },
+    {
+      "ADRP": "0xa496750",
+      "ADD": "0xa496754",
+      "address": "0xb759800",
+      "register": 4
+    },
+    {
+      "ADRP": "0xa496838",
+      "ADD": "0xa49683c",
+      "address": "0xb759800",
+      "register": 1
+    },
+    {
+      "ADRP": "0xa49699c",
+      "ADD": "0xa4969a0",
+      "address": "0xb759800",
+      "register": 4
+    }
+  ],
+  "limits": [
+    "ADRP+ADD scan is direct address construction only, not a general alias proof",
+    "No post-initialization reset identifiable by payload symbol/relocation or these direct address constructions; unidentified indirect callbacks remain separate"
+  ]
+}

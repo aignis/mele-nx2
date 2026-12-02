@@ -1,0 +1,497 @@
+{
+  "task": "T1847",
+  "status": "BOUNDED_ISOLATION_AND_LOADER_CONTRACT_RECORDED_STARTUP_INDIRECTS_OPEN",
+  "utc": "2026-12-02 03:35:13.954274+00:00",
+  "candidate_modified": false,
+  "artifact_hashes": {
+    "nro": {
+      "path": "out/night-20261201/I06-packed-cache/I06-packed-cache-ME1.nro",
+      "sha256": "036d90b1398ff3e9246cd9e079c51796e6aef969d7eb86bdc33766b338883b0a",
+      "bytes": 190664760
+    },
+    "elf_raw": {
+      "path": "out/night-20261201/I06-packed-cache/I06-packed-cache-ME1.elf",
+      "sha256": "93b8ee999736ef7f30ddd04f9bc5c596d5f39b7a388e10e1572f4ac1fd4c3baa",
+      "bytes": 387044504
+    },
+    "elf_final": {
+      "path": "out/night-20261201/I06-packed-cache/I06-packed-cache-ME1-nx2.elf",
+      "sha256": "d738caca77c58bc799c0e45b60b26cf5edaae789afe226f6d84cae1a7faa5ae9",
+      "bytes": 387044504
+    },
+    "map": {
+      "path": "out/night-20261201/I06-packed-cache/I06-packed-cache-ME1.map",
+      "sha256": "81bd948cbacf38a121c88ed7c5e1b9cf327b33de9029f42195ca78d38a65c1ab",
+      "bytes": 29334153
+    },
+    "nacp": {
+      "path": "out/night-20261201/I06-packed-cache/I06-packed-cache-ME1.nacp",
+      "sha256": "4d6c52fac33aa0e2ba81b6d82cd1614d5c4f939ffd276a07a88e0ffa009f19a4",
+      "bytes": 16384
+    }
+  },
+  "verification_sha256": "906abcf59804580eee2ffc0d6def5505e92fc7d7a3f4185dbaa18347ba1eb445",
+  "startup": {
+    "roots": 132,
+    "named_CPP_constructors": 130,
+    "visited_functions": 5030,
+    "unresolved_indirect_count": 4230,
+    "dispatch_paths": [],
+    "threadStart_paths": [
+      [
+        {
+          "address": "0xa2180",
+          "symbol": "main"
+        },
+        {
+          "address": "0xacacc60",
+          "symbol": "threadStart"
+        }
+      ]
+    ],
+    "known_init_array_indirect": "__libc_init_array indirect iteration accounted by all132 explicit roots; other indirects remain open",
+    "unresolved_provider_counts": {
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(externals__spdlog__src__spdlog.cpp.o)": 4,
+      "UNRESOLVED_MAP_PROVIDER": 13,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(backend.cpp.o)": 248,
+      "/mnt/v/masseffect/me1-sw2/out/t1417-unwinder-nosve/libgcc.a(unwind-dw2.o)": 14,
+      "/opt/devkitpro/libounce/lib/libounce.a(malloc.o)": 17,
+      "lift_2c0.o": 1,
+      "/mnt/v/masseffect/me1-sw2/out/121-memory-recovery-prepared/driver/lib/libouncevk.a(vulkan.o)": 41,
+      "/opt/devkitpro/libounce/lib/libounce.a(env.o)": 1,
+      "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libg.a(libc_a-init.o)": 2,
+      "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libg.a(libc_a-svfprintf.o)": 2,
+      "/opt/devkitpro/libounce/lib/libounce.a(applet.o)": 8,
+      "lift_session.o": 1,
+      "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libsysbase.a(libsysbase_libsysbase_a-handle_manager.o)": 1,
+      "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libsysbase.a(libsysbase_libsysbase_a-pthread.o)": 1,
+      "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libstdc++.a(eh_terminate.o)": 2,
+      "/home/icasula/e2-t1214-profiler/out/t1214/off/libguest_profiler_switch.a(switch_capture.c.o)": 1,
+      "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libg.a(libc_a-vfprintf.o)": 2,
+      "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libg.a(libc_a-fwalk.o)": 1,
+      "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libstdc++.a(system_error.o)": 1,
+      "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libg.a(libc_a-wcrtomb.o)": 2,
+      "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libsysbase.a(libsysbase_libsysbase_a-write.o)": 1,
+      "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libg.a(libc_a-fclose.o)": 1,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(externals__spdlog__src__pattern_formatter.cpp.o)": 3,
+      "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libg.a(libc_a-fvwrite.o)": 3,
+      "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libg.a(libc_a-fflush.o)": 3,
+      "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libsysbase.a(libsysbase_libsysbase_a-fstat.o)": 1,
+      "/opt/devkitpro/libounce/lib/libounce.a(wait.o)": 3,
+      "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libstdc++.a(eh_ptr.o)": 1,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_rasterizer.cpp.o)": 60,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(src__video_core__cache_storage.cpp.o)": 21,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(src__video_core__amdgpu__liverpool.cpp.o)": 48,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_common.cpp.o)": 108,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_swapchain.cpp.o)": 32,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_scheduler.cpp.o)": 71,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_instance.cpp.o)": 727,
+      "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libg.a(libc_a-fseeko.o)": 4,
+      "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libg.a(libc_a-ftello.o)": 1,
+      "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libg.a(libc_a-refill.o)": 1,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(platform.o)": 10,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(externals__spdlog__src__details__err_helper.cpp.o)": 5,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(externals__spdlog__src__sinks__base_sink.cpp.o)": 2,
+      "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libg.a(libc_a-wcsnrtombs.o)": 1,
+      "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libsysbase.a(libsysbase_libsysbase_a-rename.o)": 1,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(externals__spdlog__src__logger.cpp.o)": 1,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_pipeline_cache.cpp.o)": 23,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(src__video_core__buffer_cache__buffer_cache.cpp.o)": 80,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_resource_pool.cpp.o)": 19,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_master_semaphore.cpp.o)": 11,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(externals__spdlog__src__sinks__basic_file_sink.cpp.o)": 8,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(externals__spdlog__src__sinks__rotating_file_sink.cpp.o)": 5,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_platform.cpp.o)": 739,
+      "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libg.a(libc_a-signal.o)": 1,
+      "/mnt/v/masseffect/me1-sw2/out/t1417-unwinder-nosve/libgcc.a(unwind-dw2-fde.o)": 5,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(src__video_core__buffer_cache__buffer.cpp.o)": 17,
+      "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libg.a(libc_a-svfscanf.o)": 5,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(recursive_lock.o)": 2,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(src__video_core__texture_cache__sampler.cpp.o)": 8,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(src__video_core__texture_cache__image_view.cpp.o)": 8,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(src__video_core__texture_cache__tile_manager.cpp.o)": 24,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(src__video_core__texture_cache__blit_helper.cpp.o)": 44,
+      "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libstdc++.a(fs_path.o)": 1,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(externals__spdlog__src__details__file_helper.cpp.o)": 8,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_graphics_pipeline.cpp.o)": 27,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_shader_util.cpp.o)": 6,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(src__video_core__buffer_cache__fault_manager.cpp.o)": 28,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_pipeline_serialization.cpp.o)": 7,
+      "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libg.a(libc_a-strftime.o)": 1,
+      "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libg.a(libc_a-vfiprintf.o)": 2,
+      "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libg.a(libc_a-mbrtowc.o)": 2,
+      "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libsysbase.a(libsysbase_libsysbase_a-unlink.o)": 1,
+      "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libsysbase.a(libsysbase_libsysbase_a-rmdir.o)": 1,
+      "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libstdc++.a(locale.o)": 6,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(GlslangToSpv.o)": 314,
+      "lift_videoout.o": 1,
+      "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libstdc++.a(dyncast.o)": 2,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(ShaderLang.o)": 40,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(SpvBuilder.o)": 15,
+      "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libstdc++.a(ios-inst.o)": 2,
+      "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libstdc++.a(ostream-inst.o)": 16,
+      "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libstdc++.a(fstream-inst.o)": 5,
+      "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libstdc++.a(istream-string.o)": 7,
+      "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libstdc++.a(ctype.o)": 1,
+      "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libstdc++.a(istream-inst.o)": 5,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_pipeline_common.cpp.o)": 8,
+      "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libg.a(libc_a-svfiprintf.o)": 2,
+      "/opt/devkitpro/libounce/lib/libounce.a(service_list.o)": 1,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(externals__spdlog__src__common.cpp.o)": 1,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(PpContext.o)": 3,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(SymbolTable.o)": 32,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(Versions.o)": 11,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(PpScanner.o)": 18,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(intermOut.o)": 2,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(Intermediate.o)": 3,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(linkValidate.o)": 632,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(SpvPostProcess.o)": 8,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(InReadableOrder.o)": 5,
+      "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libstdc++.a(ios.o)": 1,
+      "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libstdc++.a(fs_dir.o)": 4,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(src__video_core__texture_cache__texture_cache.cpp.o)": 33,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(src__video_core__texture_cache__image.cpp.o)": 54,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__liverpool_to_vk.cpp.o)": 5,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_compute_pipeline.cpp.o)": 16,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(src__video_core__renderer_vulkan__vk_shader_hle.cpp.o)": 3,
+      "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libg.a(libc_a-mbstowcs_r.o)": 1,
+      "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libstdc++.a(eh_personality.o)": 2,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(Pp.o)": 94,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(propagateNoContraction.o)": 28,
+      "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libstdc++.a(basic_file.o)": 1,
+      "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libstdc++.a(cxx11-ios_failure.o)": 1,
+      "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libsysbase.a(libsysbase_libsysbase_a-dirent.o)": 2,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(src__video_core__amdgpu__tiling.cpp.o)": 1,
+      "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libg.a(libc_a-svfiscanf.o)": 4,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(IntermTraverse.o)": 6,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(PpTokens.o)": 4,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(src__shader_recompiler__backend__spirv__emit_spirv_discard_frag.cpp.o)": 3,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(src__video_core__texture_cache__image_info.cpp.o)": 5,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(src__shader_recompiler__ir__passes__flatten_extended_userdata_pass.cpp.o)": 3,
+      "/opt/devkitpro/libounce/lib/libounce.a(nv.o)": 1,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(src__shader_recompiler__frontend__fetch_shader.cpp.o)": 3,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(src__shader_recompiler__recompiler.cpp.o)": 3,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(src__shader_recompiler__backend__spirv__emit_spirv.cpp.o)": 15,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(ParseHelper.o)": 1,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(reflection.o)": 2,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(SpirvIntrinsics.o)": 10,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(src__shader_recompiler__frontend__structured_control_flow.cpp.o)": 5,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(src__shader_recompiler__ir__post_order.cpp.o)": 3,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(src__shader_recompiler__ir__passes__lower_fp64_to_fp32.cpp.o)": 1,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(src__shader_recompiler__ir__passes__ssa_rewrite_pass.cpp.o)": 14,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(src__shader_recompiler__ir__passes__shared_memory_simplify_pass.cpp.o)": 2,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(src__shader_recompiler__ir__passes__shared_memory_to_storage_pass.cpp.o)": 4,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(src__shader_recompiler__ir__passes__lower_user_clip_planes.cpp.o)": 2,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(externals__sirit__src__sirit.cpp.o)": 1,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(io_file.o)": 3,
+      "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libstdc++.a(cow-shim_facets.o)": 47,
+      "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libstdc++.a(monetary_members.o)": 4,
+      "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libstdc++.a(numeric_members.o)": 2,
+      "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libstdc++.a(cxx11-shim_facets.o)": 46,
+      "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libstdc++.a(monetary_members_cow.o)": 4,
+      "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libstdc++.a(numeric_members_cow.o)": 2,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(src__shader_recompiler__ir__passes__constant_propagation_pass.cpp.o)": 1,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(src__shader_recompiler__ir__passes__readlane_elimination_pass.cpp.o)": 2,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(src__shader_recompiler__ir__passes__resource_tracking_pass.cpp.o)": 7,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(src__shader_recompiler__ir__passes__lower_buffer_format_to_raw.cpp.o)": 2,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(src__shader_recompiler__backend__spirv__spirv_emit_context.cpp.o)": 3,
+      "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libg.a(libc_a-strerror.o)": 1,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(src__shader_recompiler__frontend__format.cpp.o)": 3,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(src__shader_recompiler__frontend__instruction.cpp.o)": 1,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(src__shader_recompiler__ir__basic_block.cpp.o)": 2,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(src__shader_recompiler__frontend__translate__translate.cpp.o)": 24,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(src__shader_recompiler__ir__attribute.cpp.o)": 1,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(src__shader_recompiler__frontend__translate__vector_memory.cpp.o)": 6,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(src__shader_recompiler__backend__spirv__emit_spirv_warp.cpp.o)": 1,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(src__shader_recompiler__backend__spirv__emit_spirv_floating_point.cpp.o)": 1,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(src__shader_recompiler__frontend__decode.cpp.o)": 1,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(src__shader_recompiler__frontend__translate__scalar_alu.cpp.o)": 6,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(src__shader_recompiler__ir__value.cpp.o)": 1,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(src__shader_recompiler__backend__spirv__emit_spirv_context_get_set.cpp.o)": 2,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(src__shader_recompiler__backend__spirv__emit_spirv_atomic.cpp.o)": 10,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(src__shader_recompiler__frontend__translate__data_share.cpp.o)": 2,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(src__shader_recompiler__frontend__translate__vector_alu.cpp.o)": 10,
+      "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a(src__shader_recompiler__frontend__translate__vector_interpolation.cpp.o)": 1,
+      "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libsysbase.a(libsysbase_libsysbase_a-pathconf.o)": 1
+    }
+  },
+  "memory": {
+    "payload": {
+      "symbol": [
+        17,
+        2,
+        24,
+        192256000,
+        32768
+      ],
+      "old_symbol": [
+        17,
+        2,
+        24,
+        192124928,
+        131072
+      ],
+      "hidden": true,
+      "bytes": 32768,
+      "alignment": 64,
+      "bss": true,
+      "same_RW_PT_LOAD": true,
+      "program_header": [
+        1,
+        6,
+        188026880,
+        187961344,
+        187961344,
+        2683480,
+        56311392,
+        65536
+      ]
+    },
+    "exact_interval": [
+      "0xb759800",
+      "0xb761800"
+    ],
+    "named_references": [
+      {
+        "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-asm/ON.o",
+        "sha256": "0133e8219a8a5275a1a1bb96786b67212dc037d2c8c03b476561fc53a6518df3"
+      }
+    ],
+    "mapping_symbols": [
+      "____nx_dynamic_veneer",
+      "svcMapSharedMemory",
+      "svcSetMemoryPermission",
+      "svcSetMemoryAttribute",
+      "svcUnmapMemory",
+      "__nx_dynamic",
+      "svcMapMemory"
+    ],
+    "effective_reachable_mapping_calls": [
+      {
+        "owner": "_start",
+        "site": "0xa8",
+        "kind": "BL",
+        "target": "0xac9d8e0",
+        "symbol": "__nx_dynamic",
+        "veneer": "0x7ef0658"
+      },
+      {
+        "owner": "__nx_dynamic",
+        "site": "0xac9da00",
+        "kind": "BL",
+        "target": "0xac958b0",
+        "symbol": "svcSetMemoryPermission",
+        "veneer": null
+      },
+      {
+        "owner": "__nx_dynamic",
+        "site": "0xac9da1c",
+        "kind": "B",
+        "target": "0xac958b8",
+        "symbol": "svcSetMemoryAttribute",
+        "veneer": null
+      },
+      {
+        "owner": "threadCreate",
+        "site": "0xacac820",
+        "kind": "BL",
+        "target": "0xac958c0",
+        "symbol": "svcMapMemory",
+        "veneer": null
+      },
+      {
+        "owner": "threadCreate",
+        "site": "0xacac90c",
+        "kind": "BL",
+        "target": "0xac958c8",
+        "symbol": "svcUnmapMemory",
+        "veneer": null
+      },
+      {
+        "owner": "virtmemSetup",
+        "site": "0xacae7ec",
+        "kind": "BL",
+        "target": "0xac958c8",
+        "symbol": "svcUnmapMemory",
+        "veneer": null
+      },
+      {
+        "owner": "threadClose",
+        "site": "0xacacd18",
+        "kind": "BL",
+        "target": "0xac958c8",
+        "symbol": "svcUnmapMemory",
+        "veneer": null
+      },
+      {
+        "owner": "shmemMap",
+        "site": "0xacacfec",
+        "kind": "BL",
+        "target": "0xac95964",
+        "symbol": "svcMapSharedMemory",
+        "veneer": null
+      },
+      {
+        "owner": "_threadReleaseExited",
+        "site": "0xacac630",
+        "kind": "BL",
+        "target": "0xac958c8",
+        "symbol": "svcUnmapMemory",
+        "veneer": null
+      },
+      {
+        "owner": "nvkmd_nvgpu_native_backing_restore_abandoned",
+        "site": "0xa902cac",
+        "kind": "BL",
+        "target": "0xac958b8",
+        "symbol": "svcSetMemoryAttribute",
+        "veneer": null
+      },
+      {
+        "owner": "nvkmd_nvgpu_native_backing_release",
+        "site": "0xa902f28",
+        "kind": "BL",
+        "target": "0xac958b8",
+        "symbol": "svcSetMemoryAttribute",
+        "veneer": null
+      }
+    ],
+    "platform_assumption": "PT_LOAD RW and BSS imply ordinary loader allocation under libnx/hbloader contract; physical attributes/aliases are not certified by ELF alone",
+    "loader_interval_evidence": {
+      "status": "PASS_IDENTIFIED_STARTUP_RESET_AND_RELRO_INTERVAL_ONLY",
+      "MOD0": "0xf0",
+      "BSS_zero_interval": [
+        "0xb5d0280",
+        "0xe8f4e60"
+      ],
+      "payload_interval": [
+        "0xb759800",
+        "0xb761800"
+      ],
+      "payload_covered_by_startup_memset": true,
+      "reset_site": "__nx_dynamic+0x44 at0xac9d924: memset(BSS_start,0,BSS_end-BSS_start), before init/main",
+      "RELRO": {
+        "interval": [
+          "0xb341000",
+          "0xb516000"
+        ],
+        "disjoint_payload": true,
+        "permission": 1,
+        "attribute_mask": 16,
+        "attribute_value": 16
+      },
+      "RELR_slots": 116326,
+      "RELR_payload_writes": 0,
+      "ordering": [
+        "_start+0xa8 __nx_dynamic: BSS memset and relocation then RELRO permission/attribute",
+        "_start+0xc0 __libnx_init",
+        "__libnx_init tail __libc_init_array",
+        "_start+0xdc main",
+        "main+0x648 first threadStart at0xa27c8"
+      ],
+      "unresolved_mapping_intervals": [
+        "threadCreate svcMapMemory/UnmapMemory stack addresses depend on runtime allocations",
+        "nvkmd_nvgpu_native_backing_restore_abandoned and backing_release call svcSetMemoryAttribute on backing allocations; pointer-range disjointness with payload not yet traced",
+        "shmemMap svcMapSharedMemory dynamic chosen virtual address; not a named reference to payload"
+      ],
+      "platform_assumption": "Explicit inherited hbloader/Horizon contract, pending physical validation; not an ELF gate"
+    },
+    "RELRO_covers_dispatch_rows_and_ends_before_BSS": true,
+    "Normal_cacheable_coherent": "Explicit inherited hbloader/Horizon contract, pending physical validation; not an ELF gate",
+    "identified_interval_uses": "Initial BSS memset and four ASM payload address constructions only. No identified payload interval use in GPU import/attribute calls; dynamic allocations are not treated as arbitrary aliases.",
+    "status": "PASS_BOUNDED_STATIC_INVENTORY_WITH_INHERITED_LOADER_CONTRACT",
+    "post_initial_BSS_reset": "None identified: only initial __nx_dynamic memset interval and the two ASM writer expansions refer to payload; no named or direct address reset after publication identified. Does not resolve outstanding startup callback targets."
+  },
+  "blocks": [
+    "Startup target sets remain unresolved at enumerated BR/BLR sites in effective providers; no direct path to dispatcher is insufficient to exclude callback/vtable intermediary paths."
+  ],
+  "evidence": {
+    "out\\night-20261201\\I06-packed-cache\\final-gate-evidence-t1846\\startup-callgraph.json": "1c59adddf457c1d404c15e7fccd03385f9c9192533ef140217da34ec509062ff",
+    "out\\night-20261201\\I06-packed-cache\\final-gate-evidence-t1846\\payload-named-references.json": "1e86b9fabb519b989d15f10b19223613325cf6a4a6a80c52e2071f2e398b924f",
+    "out\\night-20261201\\I06-packed-cache\\final-gate-evidence-t1846\\__nx_dynamic.dis": "c2cf554ea819e5a6f71e9766f099349082c92b92e7e2805a1ac452636d5c71c2",
+    "out\\night-20261201\\I06-packed-cache\\final-gate-evidence-t1846\\__libc_init_array.dis": "1ef1835ab2f6d1f5aaf8807da18d3bf7c3256e046a419eb30c92c096bb3a8b1a",
+    "out\\night-20261201\\I06-packed-cache\\final-gate-evidence-t1846\\svcSetMemoryAttribute.dis": "73241ec71507434697547df06dc99e29f8cadf89e1d78837d8315f14a286cd11",
+    "out\\night-20261201\\I06-packed-cache\\final-gate-evidence-t1846\\svcMapMemory.dis": "6169f575e4b0d38b6a1891706f3ca520e6c78448d3b1ee45a4d0e77b4380a48e",
+    "out\\night-20261201\\I06-packed-cache\\final-gate-evidence-t1846\\svcUnmapMemory.dis": "a04bb7870077727e8c843a726248709440267df03f19039d636f77fa850df88c",
+    "out\\night-20261201\\I06-packed-cache\\final-gate-evidence-t1846\\svcSetMemoryPermission.dis": "e83d552ef0ae916f95256361f707f78d071d08dedb45af5ef8dcf8d4b3ca3c16",
+    "out\\night-20261201\\I06-packed-cache\\final-gate-evidence-t1846\\virtmemSetup.dis": "c2087e8d28abfbf4b73be71bf5b1a0fe573f21d8c60d67b39c6585ddf280ed60",
+    "out\\night-20261201\\I06-packed-cache\\final-gate-evidence-t1846\\__libnx_initheap.dis": "193ea2fc0621fa211b2a6de752f39c30faf30a9b30f6419ae40c14de5c3c1fb4",
+    "out\\night-20261201\\I06-packed-cache\\final-gate-evidence-t1846\\start-landing.dis": "93c1630ec5c52cc78d5ee5a67e543661621efe898e7a68ab3625cf9884cd207b",
+    "out\\night-20261201\\I06-packed-cache\\final-gate-evidence-t1846\\loader-symbols.json": "19dba0df8a4815315d06373b578ac0fe84d02d9bfc3715aea4d395f54cc078a2",
+    "out\\night-20261201\\I06-packed-cache\\final-gate-evidence-t1846\\loader-intervals.json": "e83d19c82921511c3c5a2cbe43ef9b06bd5972f941a43b202c0841f616c48db1",
+    "out\\night-20261201\\I06-packed-cache\\final-gate-evidence-t1846\\first-cut-evidence.json": "cd8bc1f4486d6d8dd124b8dd55bb5d8d6eea0340a92cae627625abf5cfa6f1dc",
+    "out\\night-20261201\\I06-packed-cache\\final-gate-evidence-t1846\\isolation.json": "87bd73ca7cf00dea59a14cee9a2684b4a1fee12ad952036e0035df896fd7fd54",
+    "out\\night-20261201\\I06-packed-cache\\final-gate-evidence-t1846\\indirect-providers.json": "fdd08d7cbb5efaff9de53f3a87767a2da7fef1393d73acf24849c02f8aa582d0",
+    "out/night-20261201/I06-packed-cache/final-gate-evidence-t1846/startup-callgraph.json.gz": "9db42b7a00dc0b005cb02c42ce92ce4b4800962f63abedebc648bcfbc35d811d"
+  },
+  "limits": [
+    "Static first cut, no banks/FTP/recompile",
+    "Named-reference inventory is not an arbitrary-corruption requirement",
+    "Review and ISA pending; candidate remains blocked"
+  ],
+  "supersedes_scope": "T1846 first cut retained; no global alias or arbitrary-corruption proof required",
+  "isolation": {
+    "unchanged_inputs": 545,
+    "CRT_inputs": 5,
+    "all_inputs_hash_checked": true,
+    "named_payload_references": [
+      {
+        "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-asm/ON.o",
+        "sha256": "0133e8219a8a5275a1a1bb96786b67212dc037d2c8c03b476561fc53a6518df3",
+        "bytes": 5224
+      }
+    ],
+    "symbol_overlaps": [],
+    "direct_ADRP_ADD_payload_hits": [
+      {
+        "ADRP": "0xa4965ec",
+        "ADD": "0xa4965f0",
+        "address": "0xb759800",
+        "register": 1
+      },
+      {
+        "ADRP": "0xa496750",
+        "ADD": "0xa496754",
+        "address": "0xb759800",
+        "register": 4
+      },
+      {
+        "ADRP": "0xa496838",
+        "ADD": "0xa49683c",
+        "address": "0xb759800",
+        "register": 1
+      },
+      {
+        "ADRP": "0xa49699c",
+        "ADD": "0xa4969a0",
+        "address": "0xb759800",
+        "register": 4
+      }
+    ],
+    "limits": [
+      "ADRP+ADD scan is direct address construction only, not a general alias proof",
+      "No post-initialization reset identifiable by payload symbol/relocation or these direct address constructions; unidentified indirect callbacks remain separate"
+    ]
+  },
+  "tasks": [
+    "T1846",
+    "T1847"
+  ],
+  "delivery_allowed": false,
+  "review": "PENDING",
+  "ISA": "PENDING",
+  "team_permissions": "Ejecutor1, Ejecutor3 and Investigador stopped by Relevo permissions; no retry or dependency wait",
+  "close_utc": "2026-12-02 03:38:19.348460+00:00",
+  "disk_free": {
+    "C:/": 285907611648,
+    "V:/": 328616378368
+  },
+  "compression": {
+    "raw_sha256": "1c59adddf457c1d404c15e7fccd03385f9c9192533ef140217da34ec509062ff",
+    "gzip_sha256": "9db42b7a00dc0b005cb02c42ce92ce4b4800962f63abedebc648bcfbc35d811d",
+    "raw_bytes": 229962330,
+    "gzip_bytes": 6011794,
+    "raw_retained_on_disk": true
+  },
+  "publication_note": "Original graph retained on disk; gzip copy published after normal push rejected >100MB raw file. No force push."
+}

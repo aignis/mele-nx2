@@ -1,0 +1,86 @@
+
+/mnt/v/masseffect/me1-sw2/out/night-20261201/I06-packed-cache/I06-packed-cache-ME1-nx2.elf:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+000000000acae760 <virtmemSetup>:
+ acae760: a9bd7bfd     	stp	x29, x30, [sp, #-0x30]!
+ acae764: 910003fd     	mov	x29, sp
+ acae768: 52800062     	mov	w2, #0x3                // =3
+ acae76c: 52800041     	mov	w1, #0x2                // =2
+ acae770: f9000bf3     	str	x19, [sp, #0x10]
+ acae774: f001e053     	adrp	x19, 0xe8b9000 <g_threadStacks+0x1900>
+ acae778: 9131c273     	add	x19, x19, #0xc70
+ acae77c: aa1303e0     	mov	x0, x19
+ acae780: 97ffff70     	bl	0xacae540 <_memregionInitWithInfo>
+ acae784: 35000860     	cbnz	w0, 0xacae890 <virtmemSetup+0x130>
+ acae788: d2800003     	mov	x3, #0x0                // =0
+ acae78c: 128fffc2     	mov	w2, #-0x7fff            // =-32767
+ acae790: 52800381     	mov	w1, #0x1c               // =28
+ acae794: 9100a3e0     	add	x0, sp, #0x28
+ acae798: 97ff9c9e     	bl	0xac95a10 <svcGetInfo>
+ acae79c: 340004c0     	cbz	w0, 0xacae834 <virtmemSetup+0xd4>
+ acae7a0: f001e040     	adrp	x0, 0xe8b9000 <g_threadStacks+0x1900>
+ acae7a4: 528000a2     	mov	w2, #0x5                // =5
+ acae7a8: 52800081     	mov	w1, #0x4                // =4
+ acae7ac: 91318000     	add	x0, x0, #0xc60
+ acae7b0: 97ffff64     	bl	0xacae540 <_memregionInitWithInfo>
+ acae7b4: 35000720     	cbnz	w0, 0xacae898 <virtmemSetup+0x138>
+ acae7b8: f001e053     	adrp	x19, 0xe8b9000 <g_threadStacks+0x1900>
+ acae7bc: 528001a2     	mov	w2, #0xd                // =13
+ acae7c0: 91314273     	add	x19, x19, #0xc50
+ acae7c4: 52800181     	mov	w1, #0xc                // =12
+ acae7c8: aa1303e0     	mov	x0, x19
+ acae7cc: 97ffff5d     	bl	0xacae540 <_memregionInitWithInfo>
+ acae7d0: 340003c0     	cbz	w0, 0xacae848 <virtmemSetup+0xe8>
+ acae7d4: f001e040     	adrp	x0, 0xe8b9000 <g_threadStacks+0x1900>
+ acae7d8: 52800021     	mov	w1, #0x1                // =1
+ acae7dc: d2820002     	mov	x2, #0x1000             // =4096
+ acae7e0: 3930c001     	strb	w1, [x0, #0xc30]
+ acae7e4: b2735be1     	mov	x1, #0xfffffe000        // =68719468544
+ acae7e8: 9283ffe0     	mov	x0, #-0x2000            // =-8192
+ acae7ec: 97ff9c37     	bl	0xac958c8 <svcUnmapMemory>
+ acae7f0: 12005400     	and	w0, w0, #0x3fffff
+ acae7f4: 529a8021     	mov	w1, #0xd401             // =54273
+ acae7f8: 6b01001f     	cmp	w0, w1
+ acae7fc: 54000360     	b.eq	0xacae868 <virtmemSetup+0x108>
+ acae800: 529b8021     	mov	w1, #0xdc01             // =56321
+ acae804: 6b01001f     	cmp	w0, w1
+ acae808: 54000441     	b.ne	0xacae890 <virtmemSetup+0x130>
+ acae80c: d2a10001     	mov	x1, #0x8000000          // =134217728
+ acae810: d2c00200     	mov	x0, #0x1000000000       // =68719476736
+ acae814: d2b00002     	mov	x2, #0x80000000         // =2147483648
+ acae818: a9000261     	stp	x1, x0, [x19]
+ acae81c: f001e040     	adrp	x0, 0xe8b9000 <g_threadStacks+0x1900>
+ acae820: 91310000     	add	x0, x0, #0xc40
+ acae824: a9000801     	stp	x1, x2, [x0]
+ acae828: f9400bf3     	ldr	x19, [sp, #0x10]
+ acae82c: a8c37bfd     	ldp	x29, x30, [sp], #0x30
+ acae830: d65f03c0     	ret
+ acae834: f9400660     	ldr	x0, [x19, #0x8]
+ acae838: f94017e1     	ldr	x1, [sp, #0x28]
+ acae83c: cb010000     	sub	x0, x0, x1
+ acae840: f9000660     	str	x0, [x19, #0x8]
+ acae844: 17ffffd7     	b	0xacae7a0 <virtmemSetup+0x40>
+ acae848: f001e040     	adrp	x0, 0xe8b9000 <g_threadStacks+0x1900>
+ acae84c: 528001e2     	mov	w2, #0xf                // =15
+ acae850: 528001c1     	mov	w1, #0xe                // =14
+ acae854: 91310000     	add	x0, x0, #0xc40
+ acae858: 97ffff3a     	bl	0xacae540 <_memregionInitWithInfo>
+ acae85c: 34fffe60     	cbz	w0, 0xacae828 <virtmemSetup+0xc8>
+ acae860: 52812b20     	mov	w0, #0x959              // =2393
+ acae864: 97ffbc9f     	bl	0xac9dae0 <diagAbortWithResult>
+ acae868: d2a00401     	mov	x1, #0x200000           // =2097152
+ acae86c: d2c00020     	mov	x0, #0x100000000        // =4294967296
+ acae870: d2a80002     	mov	x2, #0x40000000         // =1073741824
+ acae874: a9000261     	stp	x1, x0, [x19]
+ acae878: f001e040     	adrp	x0, 0xe8b9000 <g_threadStacks+0x1900>
+ acae87c: 91310000     	add	x0, x0, #0xc40
+ acae880: a9000801     	stp	x1, x2, [x0]
+ acae884: f9400bf3     	ldr	x19, [sp, #0x10]
+ acae888: a8c37bfd     	ldp	x29, x30, [sp], #0x30
+ acae88c: d65f03c0     	ret
+ acae890: 52892b20     	mov	w0, #0x4959             // =18777
+ acae894: 97ffbc93     	bl	0xac9dae0 <diagAbortWithResult>
+ acae898: 52816b20     	mov	w0, #0xb59              // =2905
+ acae89c: 97ffbc91     	bl	0xac9dae0 <diagAbortWithResult>

@@ -1,0 +1,260 @@
+{
+  "task": "T1846",
+  "status": "FIRST_CUT_BLOCKED_WITH_CONCRETE_INDIRECT_AND_MAPPING_GAPS",
+  "utc": "2026-12-02 03:35:13.954274+00:00",
+  "candidate_modified": false,
+  "artifact_hashes": {
+    "nro": {
+      "path": "out/night-20261201/I06-packed-cache/I06-packed-cache-ME1.nro",
+      "sha256": "036d90b1398ff3e9246cd9e079c51796e6aef969d7eb86bdc33766b338883b0a",
+      "bytes": 190664760
+    },
+    "elf_raw": {
+      "path": "out/night-20261201/I06-packed-cache/I06-packed-cache-ME1.elf",
+      "sha256": "93b8ee999736ef7f30ddd04f9bc5c596d5f39b7a388e10e1572f4ac1fd4c3baa",
+      "bytes": 387044504
+    },
+    "elf_final": {
+      "path": "out/night-20261201/I06-packed-cache/I06-packed-cache-ME1-nx2.elf",
+      "sha256": "d738caca77c58bc799c0e45b60b26cf5edaae789afe226f6d84cae1a7faa5ae9",
+      "bytes": 387044504
+    },
+    "map": {
+      "path": "out/night-20261201/I06-packed-cache/I06-packed-cache-ME1.map",
+      "sha256": "81bd948cbacf38a121c88ed7c5e1b9cf327b33de9029f42195ca78d38a65c1ab",
+      "bytes": 29334153
+    },
+    "nacp": {
+      "path": "out/night-20261201/I06-packed-cache/I06-packed-cache-ME1.nacp",
+      "sha256": "4d6c52fac33aa0e2ba81b6d82cd1614d5c4f939ffd276a07a88e0ffa009f19a4",
+      "bytes": 16384
+    }
+  },
+  "verification_sha256": "906abcf59804580eee2ffc0d6def5505e92fc7d7a3f4185dbaa18347ba1eb445",
+  "startup": {
+    "roots": 132,
+    "named_CPP_constructors": 130,
+    "visited_functions": 5030,
+    "unresolved_indirect_count": 4230,
+    "dispatch_paths": [],
+    "threadStart_paths": [
+      [
+        {
+          "address": "0xa2180",
+          "symbol": "main"
+        },
+        {
+          "address": "0xacacc60",
+          "symbol": "threadStart"
+        }
+      ]
+    ],
+    "known_init_array_indirect": "__libc_init_array indirect iteration accounted by all132 explicit roots; other indirects remain open"
+  },
+  "memory": {
+    "payload": {
+      "symbol": [
+        17,
+        2,
+        24,
+        192256000,
+        32768
+      ],
+      "old_symbol": [
+        17,
+        2,
+        24,
+        192124928,
+        131072
+      ],
+      "hidden": true,
+      "bytes": 32768,
+      "alignment": 64,
+      "bss": true,
+      "same_RW_PT_LOAD": true,
+      "program_header": [
+        1,
+        6,
+        188026880,
+        187961344,
+        187961344,
+        2683480,
+        56311392,
+        65536
+      ]
+    },
+    "exact_interval": [
+      "0xb759800",
+      "0xb761800"
+    ],
+    "named_references": [
+      {
+        "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-asm/ON.o",
+        "sha256": "0133e8219a8a5275a1a1bb96786b67212dc037d2c8c03b476561fc53a6518df3"
+      }
+    ],
+    "mapping_symbols": [
+      "____nx_dynamic_veneer",
+      "svcMapSharedMemory",
+      "svcSetMemoryPermission",
+      "svcSetMemoryAttribute",
+      "svcUnmapMemory",
+      "__nx_dynamic",
+      "svcMapMemory"
+    ],
+    "effective_reachable_mapping_calls": [
+      {
+        "owner": "_start",
+        "site": "0xa8",
+        "kind": "BL",
+        "target": "0xac9d8e0",
+        "symbol": "__nx_dynamic",
+        "veneer": "0x7ef0658"
+      },
+      {
+        "owner": "__nx_dynamic",
+        "site": "0xac9da00",
+        "kind": "BL",
+        "target": "0xac958b0",
+        "symbol": "svcSetMemoryPermission",
+        "veneer": null
+      },
+      {
+        "owner": "__nx_dynamic",
+        "site": "0xac9da1c",
+        "kind": "B",
+        "target": "0xac958b8",
+        "symbol": "svcSetMemoryAttribute",
+        "veneer": null
+      },
+      {
+        "owner": "threadCreate",
+        "site": "0xacac820",
+        "kind": "BL",
+        "target": "0xac958c0",
+        "symbol": "svcMapMemory",
+        "veneer": null
+      },
+      {
+        "owner": "threadCreate",
+        "site": "0xacac90c",
+        "kind": "BL",
+        "target": "0xac958c8",
+        "symbol": "svcUnmapMemory",
+        "veneer": null
+      },
+      {
+        "owner": "virtmemSetup",
+        "site": "0xacae7ec",
+        "kind": "BL",
+        "target": "0xac958c8",
+        "symbol": "svcUnmapMemory",
+        "veneer": null
+      },
+      {
+        "owner": "threadClose",
+        "site": "0xacacd18",
+        "kind": "BL",
+        "target": "0xac958c8",
+        "symbol": "svcUnmapMemory",
+        "veneer": null
+      },
+      {
+        "owner": "shmemMap",
+        "site": "0xacacfec",
+        "kind": "BL",
+        "target": "0xac95964",
+        "symbol": "svcMapSharedMemory",
+        "veneer": null
+      },
+      {
+        "owner": "_threadReleaseExited",
+        "site": "0xacac630",
+        "kind": "BL",
+        "target": "0xac958c8",
+        "symbol": "svcUnmapMemory",
+        "veneer": null
+      },
+      {
+        "owner": "nvkmd_nvgpu_native_backing_restore_abandoned",
+        "site": "0xa902cac",
+        "kind": "BL",
+        "target": "0xac958b8",
+        "symbol": "svcSetMemoryAttribute",
+        "veneer": null
+      },
+      {
+        "owner": "nvkmd_nvgpu_native_backing_release",
+        "site": "0xa902f28",
+        "kind": "BL",
+        "target": "0xac958b8",
+        "symbol": "svcSetMemoryAttribute",
+        "veneer": null
+      }
+    ],
+    "platform_assumption": "PT_LOAD RW and BSS imply ordinary loader allocation under libnx/hbloader contract; physical attributes/aliases are not certified by ELF alone",
+    "loader_interval_evidence": {
+      "status": "PASS_IDENTIFIED_STARTUP_RESET_AND_RELRO_INTERVAL_ONLY",
+      "MOD0": "0xf0",
+      "BSS_zero_interval": [
+        "0xb5d0280",
+        "0xe8f4e60"
+      ],
+      "payload_interval": [
+        "0xb759800",
+        "0xb761800"
+      ],
+      "payload_covered_by_startup_memset": true,
+      "reset_site": "__nx_dynamic+0x44 at0xac9d924: memset(BSS_start,0,BSS_end-BSS_start), before init/main",
+      "RELRO": {
+        "interval": [
+          "0xb341000",
+          "0xb516000"
+        ],
+        "disjoint_payload": true,
+        "permission": 1,
+        "attribute_mask": 16,
+        "attribute_value": 16
+      },
+      "RELR_slots": 116326,
+      "RELR_payload_writes": 0,
+      "ordering": [
+        "_start+0xa8 __nx_dynamic: BSS memset and relocation then RELRO permission/attribute",
+        "_start+0xc0 __libnx_init",
+        "__libnx_init tail __libc_init_array",
+        "_start+0xdc main",
+        "main+0x648 first threadStart at0xa27c8"
+      ],
+      "unresolved_mapping_intervals": [
+        "threadCreate svcMapMemory/UnmapMemory stack addresses depend on runtime allocations",
+        "nvkmd_nvgpu_native_backing_restore_abandoned and backing_release call svcSetMemoryAttribute on backing allocations; pointer-range disjointness with payload not yet traced",
+        "shmemMap svcMapSharedMemory dynamic chosen virtual address; not a named reference to payload"
+      ],
+      "platform_assumption": "hbloader/Horizon map ordinary NRO BSS as CPU Normal coherent memory; absent exact installed loader identity/runtime mapping readback, not physical certification"
+    }
+  },
+  "blocks": [
+    "Unresolved indirect callsites enumerated in startup-callgraph.json prevent exhaustive pre-threadStart non-consumer certification",
+    "BSS zero and RELRO interval now resolved: startup memset covers payload; RELRO and RELR do not touch it. Remaining dynamic stack/shared/driver-backing mapping intervals and installed-loader Normal coherent contract are not yet bound to exact runtime ranges."
+  ],
+  "evidence": {
+    "out/night-20261201/I06-packed-cache/final-gate-evidence-t1846/startup-callgraph.json": "1c59adddf457c1d404c15e7fccd03385f9c9192533ef140217da34ec509062ff",
+    "out/night-20261201/I06-packed-cache/final-gate-evidence-t1846/payload-named-references.json": "1e86b9fabb519b989d15f10b19223613325cf6a4a6a80c52e2071f2e398b924f",
+    "out/night-20261201/I06-packed-cache/final-gate-evidence-t1846/__nx_dynamic.dis": "c2cf554ea819e5a6f71e9766f099349082c92b92e7e2805a1ac452636d5c71c2",
+    "out/night-20261201/I06-packed-cache/final-gate-evidence-t1846/__libc_init_array.dis": "1ef1835ab2f6d1f5aaf8807da18d3bf7c3256e046a419eb30c92c096bb3a8b1a",
+    "out/night-20261201/I06-packed-cache/final-gate-evidence-t1846/svcSetMemoryAttribute.dis": "73241ec71507434697547df06dc99e29f8cadf89e1d78837d8315f14a286cd11",
+    "out/night-20261201/I06-packed-cache/final-gate-evidence-t1846/svcMapMemory.dis": "6169f575e4b0d38b6a1891706f3ca520e6c78448d3b1ee45a4d0e77b4380a48e",
+    "out/night-20261201/I06-packed-cache/final-gate-evidence-t1846/svcUnmapMemory.dis": "a04bb7870077727e8c843a726248709440267df03f19039d636f77fa850df88c",
+    "out/night-20261201/I06-packed-cache/final-gate-evidence-t1846/svcSetMemoryPermission.dis": "e83d552ef0ae916f95256361f707f78d071d08dedb45af5ef8dcf8d4b3ca3c16",
+    "out/night-20261201/I06-packed-cache/final-gate-evidence-t1846/virtmemSetup.dis": "c2087e8d28abfbf4b73be71bf5b1a0fe573f21d8c60d67b39c6585ddf280ed60",
+    "out/night-20261201/I06-packed-cache/final-gate-evidence-t1846/__libnx_initheap.dis": "193ea2fc0621fa211b2a6de752f39c30faf30a9b30f6419ae40c14de5c3c1fb4",
+    "out/night-20261201/I06-packed-cache/final-gate-evidence-t1846/start-landing.dis": "93c1630ec5c52cc78d5ee5a67e543661621efe898e7a68ab3625cf9884cd207b",
+    "out/night-20261201/I06-packed-cache/final-gate-evidence-t1846/loader-symbols.json": "19dba0df8a4815315d06373b578ac0fe84d02d9bfc3715aea4d395f54cc078a2",
+    "out/night-20261201/I06-packed-cache/final-gate-evidence-t1846/loader-intervals.json": "e83d19c82921511c3c5a2cbe43ef9b06bd5972f941a43b202c0841f616c48db1"
+  },
+  "limits": [
+    "Static first cut, no banks/FTP/recompile",
+    "Named-reference inventory is not an arbitrary-corruption requirement",
+    "Review and ISA pending; candidate remains blocked"
+  ]
+}

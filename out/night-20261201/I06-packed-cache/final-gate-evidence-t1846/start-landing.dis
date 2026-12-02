@@ -1,0 +1,40 @@
+
+/mnt/v/masseffect/me1-sw2/out/night-20261201/I06-packed-cache/I06-packed-cache-ME1-nx2.elf:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+      80: f100001f     	cmp	x0, #0x0
+      84: ba411824     	ccmn	x1, #0x1, #0x4, ne
+      88: 54000040     	b.eq	0x90 <_start+0x90>
+      8c: 15fbbd5f     	b	0x7eef608 <____libnx_exception_entry_veneer>
+      90: aa0003f9     	mov	x25, x0
+      94: aa0103fa     	mov	x26, x1
+      98: aa1e03fb     	mov	x27, x30
+      9c: 910003fc     	mov	x28, sp
+      a0: 10fffb00     	adr	x0, 0x0 <_start>
+      a4: 10000261     	adr	x1, 0xf0 <__nx_mod0>
+      a8: 95fbc16c     	bl	0x7ef0658 <____nx_dynamic_veneer>
+      ac: d0074549     	adrp	x9, 0xe8aa000 <mi_process_heap_main+0x1700>
+      b0: f901393c     	str	x28, [x9, #0x270]
+      b4: aa1903e0     	mov	x0, x25
+      b8: aa1a03e1     	mov	x1, x26
+      bc: aa1b03e2     	mov	x2, x27
+      c0: 95fbb41a     	bl	0x7eed128 <____libnx_init_veneer>
+      c4: d00745a0     	adrp	x0, 0xe8b6000 <fsdev_fsdevices+0x1ba0>
+      c8: b94d2800     	ldr	w0, [x0, #0xd28]
+      cc: d00745a1     	adrp	x1, 0xe8b6000 <fsdev_fsdevices+0x1ba0>
+      d0: f9469021     	ldr	x1, [x1, #0xd20]
+      d4: b005a8be     	adrp	x30, 0xb515000 <__got_start__+0x1a48>
+      d8: f9420bde     	ldr	x30, [x30, #0x410]
+      dc: 14028829     	b	0xa2180 <main>
+
+00000000000000e0 <__nx_exit>:
+      e0: d0074548     	adrp	x8, 0xe8aa000 <mi_process_heap_main+0x1700>
+      e4: f9413908     	ldr	x8, [x8, #0x270]
+      e8: 9100011f     	mov	sp, x8
+      ec: d61f0020     	br	x1
+
+00000000000000f0 <__nx_mod0>:
+      f0: 4d 4f 44 30  	.word	0x30444f4d
+      f4: 78 33 51 0b  	.word	0x0b513378
+      f8: 90 01 5d 0b  	.word	0x0b5d0190
+      fc: 70 4d 8f 0e  	.word	0x0e8f4d70

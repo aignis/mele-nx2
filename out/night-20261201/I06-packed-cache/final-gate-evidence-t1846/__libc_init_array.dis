@@ -1,0 +1,47 @@
+
+/mnt/v/masseffect/me1-sw2/out/night-20261201/I06-packed-cache/I06-packed-cache-ME1-nx2.elf:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+000000000acc9240 <__libc_init_array>:
+ acc9240: a9bd7bfd     	stp	x29, x30, [sp, #-0x30]!
+ acc9244: 910003fd     	mov	x29, sp
+ acc9248: a90153f3     	stp	x19, x20, [sp, #0x10]
+ acc924c: 90004274     	adrp	x20, 0xb515000 <__got_start__+0x1a48>
+ acc9250: f9440e94     	ldr	x20, [x20, #0x818]
+ acc9254: f90013f5     	str	x21, [sp, #0x20]
+ acc9258: f0004255     	adrp	x21, 0xb514000 <__got_start__+0xa48>
+ acc925c: f94436b5     	ldr	x21, [x21, #0x868]
+ acc9260: eb15029f     	cmp	x20, x21
+ acc9264: 54000180     	b.eq	0xacc9294 <__libc_init_array+0x54>
+ acc9268: cb150294     	sub	x20, x20, x21
+ acc926c: d2800013     	mov	x19, #0x0               // =0
+ acc9270: 9343fe94     	asr	x20, x20, #3
+ acc9274: d503201f     	nop
+ acc9278: d503201f     	nop
+ acc927c: d503201f     	nop
+ acc9280: f8737aa0     	ldr	x0, [x21, x19, lsl #3]
+ acc9284: 91000673     	add	x19, x19, #0x1
+ acc9288: d63f0000     	blr	x0
+ acc928c: eb13029f     	cmp	x20, x19
+ acc9290: 54ffff88     	b.hi	0xacc9280 <__libc_init_array+0x40>
+ acc9294: f0004254     	adrp	x20, 0xb514000 <__got_start__+0xa48>
+ acc9298: f9421e94     	ldr	x20, [x20, #0x438]
+ acc929c: 94006697     	bl	0xace2cf8 <_init>
+ acc92a0: f0004255     	adrp	x21, 0xb514000 <__got_start__+0xa48>
+ acc92a4: f942bab5     	ldr	x21, [x21, #0x570]
+ acc92a8: eb15029f     	cmp	x20, x21
+ acc92ac: 54000140     	b.eq	0xacc92d4 <__libc_init_array+0x94>
+ acc92b0: cb150294     	sub	x20, x20, x21
+ acc92b4: d2800013     	mov	x19, #0x0               // =0
+ acc92b8: 9343fe94     	asr	x20, x20, #3
+ acc92bc: d503201f     	nop
+ acc92c0: f8737aa0     	ldr	x0, [x21, x19, lsl #3]
+ acc92c4: 91000673     	add	x19, x19, #0x1
+ acc92c8: d63f0000     	blr	x0
+ acc92cc: eb13029f     	cmp	x20, x19
+ acc92d0: 54ffff88     	b.hi	0xacc92c0 <__libc_init_array+0x80>
+ acc92d4: f94013f5     	ldr	x21, [sp, #0x20]
+ acc92d8: a94153f3     	ldp	x19, x20, [sp, #0x10]
+ acc92dc: a8c37bfd     	ldp	x29, x30, [sp], #0x30
+ acc92e0: d65f03c0     	ret

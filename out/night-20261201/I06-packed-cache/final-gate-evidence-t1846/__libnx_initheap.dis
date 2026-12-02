@@ -1,0 +1,58 @@
+
+/mnt/v/masseffect/me1-sw2/out/night-20261201/I06-packed-cache/I06-packed-cache-ME1-nx2.elf:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+000000000acad920 <__libnx_initheap>:
+ acad920: a9bc7bfd     	stp	x29, x30, [sp, #-0x40]!
+ acad924: 910003fd     	mov	x29, sp
+ acad928: a9037fff     	stp	xzr, xzr, [sp, #0x30]
+ acad92c: 97ffbfa5     	bl	0xac9d7c0 <envHasHeapOverride>
+ acad930: 37000520     	tbnz	w0, #0x0, 0xacad9d4 <__libnx_initheap+0xb4>
+ acad934: f0004320     	adrp	x0, 0xb514000 <__got_start__+0xa48>
+ acad938: f9463c00     	ldr	x0, [x0, #0xc78]
+ acad93c: f9400001     	ldr	x1, [x0]
+ acad940: b4000201     	cbz	x1, 0xacad980 <__libnx_initheap+0x60>
+ acad944: 9100a3e0     	add	x0, sp, #0x28
+ acad948: f9000fe1     	str	x1, [sp, #0x18]
+ acad94c: 97ff9fd4     	bl	0xac9589c <svcSetHeapSize>
+ acad950: f9400fe1     	ldr	x1, [sp, #0x18]
+ acad954: 350004a0     	cbnz	w0, 0xacad9e8 <__libnx_initheap+0xc8>
+ acad958: f94017e2     	ldr	x2, [sp, #0x28]
+ acad95c: 90004340     	adrp	x0, 0xb515000 <__got_start__+0x1a48>
+ acad960: f9433000     	ldr	x0, [x0, #0x660]
+ acad964: f9000002     	str	x2, [x0]
+ acad968: 8b010042     	add	x2, x2, x1
+ acad96c: 90004340     	adrp	x0, 0xb515000 <__got_start__+0x1a48>
+ acad970: f942bc00     	ldr	x0, [x0, #0x578]
+ acad974: f9000002     	str	x2, [x0]
+ acad978: a8c47bfd     	ldp	x29, x30, [sp], #0x40
+ acad97c: d65f03c0     	ret
+ acad980: d2800003     	mov	x3, #0x0                // =0
+ acad984: 128fffc2     	mov	w2, #-0x7fff            // =-32767
+ acad988: 528000c1     	mov	w1, #0x6                // =6
+ acad98c: 9100c3e0     	add	x0, sp, #0x30
+ acad990: 97ffa020     	bl	0xac95a10 <svcGetInfo>
+ acad994: d2800003     	mov	x3, #0x0                // =0
+ acad998: 128fffc2     	mov	w2, #-0x7fff            // =-32767
+ acad99c: 528000e1     	mov	w1, #0x7                // =7
+ acad9a0: 9100e3e0     	add	x0, sp, #0x38
+ acad9a4: 97ffa01b     	bl	0xac95a10 <svcGetInfo>
+ acad9a8: a9430be0     	ldp	x0, x2, [sp, #0x30]
+ acad9ac: d2a40001     	mov	x1, #0x20000000         // =536870912
+ acad9b0: 91480043     	add	x3, x2, #0x200, lsl #12 // =0x200000
+ acad9b4: eb00007f     	cmp	x3, x0
+ acad9b8: 54fffc62     	b.hs	0xacad944 <__libnx_initheap+0x24>
+ acad9bc: d1480000     	sub	x0, x0, #0x200, lsl #12 // =0x200000
+ acad9c0: cb020000     	sub	x0, x0, x2
+ acad9c4: f26ba801     	ands	x1, x0, #0xffffffffffe00000
+ acad9c8: d2a40000     	mov	x0, #0x20000000         // =536870912
+ acad9cc: 9a801021     	csel	x1, x1, x0, ne
+ acad9d0: 17ffffdd     	b	0xacad944 <__libnx_initheap+0x24>
+ acad9d4: 97ffbf83     	bl	0xac9d7e0 <envGetHeapOverrideAddr>
+ acad9d8: f90017e0     	str	x0, [sp, #0x28]
+ acad9dc: 97ffbf89     	bl	0xac9d800 <envGetHeapOverrideSize>
+ acad9e0: aa0003e1     	mov	x1, x0
+ acad9e4: 17ffffdd     	b	0xacad958 <__libnx_initheap+0x38>
+ acad9e8: 5283eb20     	mov	w0, #0x1f59             // =8025
+ acad9ec: 97ffc03d     	bl	0xac9dae0 <diagAbortWithResult>
