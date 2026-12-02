@@ -1,0 +1,129 @@
+{
+  "task": "T1984",
+  "hito": 97,
+  "status": "PASS_CPU_NORMANDY_RESTORATION",
+  "utc": "2026-12-02T13:33:23.158991+00:00",
+  "base_commit": "4626c2106b6a83c9a83fff48d82fbe3fdd224ed4",
+  "inherited_delivery": "8c8598e93b4d1f92602a92a4038e5d15669b5c4b",
+  "bank_binary": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t1984-witness-v2/lift-host-thor133-t1984",
+    "sha256": "975d4e0253998df295844ce477fb4a50e0996820b185a44321d38bd9c70539ac",
+    "bytes": 323244192
+  },
+  "heap": {
+    "bytes": 1073741824,
+    "evidence": "out/t1966-thor-1g-continuation/handoff.json",
+    "original_600s_heap_test_reused": true
+  },
+  "restoration": {
+    "logical_map": "MapNOR01",
+    "logical_map_property": "SFXSaveGame.m_sMapName",
+    "logical_map_offset": 1088,
+    "base_package": "BIOA_PRO00",
+    "world": "0x2ea57f50",
+    "controller": "0x2aa625d0",
+    "pawn": "0x2a969c30",
+    "property_offsets": {
+      "controller_pawn_offset": 1000,
+      "pawn_controller_offset": 1056,
+      "location_offset": 272,
+      "rotation_offset": 284
+    },
+    "manual_save_sha256": "76b321fd6b0f62715378041982ad5d2541505733a1721e94fb6faedc8d295e99",
+    "position": [
+      -5195.0,
+      10688.1044921875,
+      -36077.84375
+    ],
+    "rotation": [
+      0,
+      16384,
+      0
+    ],
+    "same_serialized_and_pawn_transform": true,
+    "stable_seconds": 32,
+    "typed_property_metadata_checked": true,
+    "source_property_size": 1344,
+    "semantic_observations": [
+      {
+        "path": "out/t1984-witness-v2/semantic-01.json",
+        "sha256": "87fffaf6af138ab99afff4d797e62f0b633b4b8e8364c6d2a7e4945dc2205287"
+      },
+      {
+        "path": "out/t1984-witness-v2/semantic-02.json",
+        "sha256": "27af3af1625d1ede5a93306947646120aa49900541ce76030918f6eeed44f4ac"
+      }
+    ]
+  },
+  "start_utc": "Wed Dec  2 13:21:16 UTC 2026",
+  "end_utc": "Wed Dec  2 13:31:09 UTC 2026",
+  "returncode": "124",
+  "stop_reason": "Controlled SIGINT after criterion passed; runtime returns 124 on stop",
+  "fatal_lines": [],
+  "processes_stopped": true,
+  "qemu": {
+    "status": "PASS",
+    "log_sha256": "1a64d3b86757a3c8592d19f9fd6dc86aa9f511da13d4fdd1461f57413f34c8ea"
+  },
+  "new_compile_receipts": [
+    {
+      "path": "out\\t1984-witness-v2\\main-receipt.json",
+      "sha256": "2f0fe165dc1f3b6db947a8b9816ec777170e476d0d2e1db9bb7f8d06d659b7ee",
+      "source_commit": "b85a83ae74b7145c285e62aa7862f4daf1592da3"
+    },
+    {
+      "path": "out\\t1984-witness-v2\\read-state-receipt.json",
+      "sha256": "dec1bc33dc99d128f71249c5ccd9b919ede21ba2689801ccb3abccc18bc26ad9",
+      "source_commit": "e8fbf62672dd35b32af1244b3775e0970bdd98a0"
+    },
+    {
+      "path": "out\\t1984-witness-v2\\read-state-v2-receipt.json",
+      "sha256": "4e60347c7095584efde4cbd8eefc5635291a93b5c4669fac29916567f2f75d8a",
+      "source_commit": "71ce14f6e1917de99ce611f1c8e24d84663a0dfa"
+    },
+    {
+      "path": "out\\t1984-witness-v2\\read-state-v3-receipt.json",
+      "sha256": "b6c549e2c1b04921e66817be25663ae3a3617f414edd32265a2e00c73e62d9ac",
+      "source_commit": "53d29e0807b2fd9fc2b254b387475f7f34c41673"
+    },
+    {
+      "path": "out\\t1984-witness-v2\\read-state-v4-receipt.json",
+      "sha256": "99bb057ae906e740dff750b59a3d14bc3b5fd062e2306a3aebf3c20189141d9c",
+      "source_commit": "bcd2c60010ae76b269bd584a04a7ea5a6560f636"
+    },
+    {
+      "path": "out\\t1984-witness-v2\\read-state-v5-receipt.json",
+      "sha256": "ed2b135584c11e91fc6d1cb6c84882add898a29b81da39be7484006d2470fecd",
+      "source_commit": "e2a3012d3b38fe1a6e9f1c80f61b98cfefe435a2"
+    },
+    {
+      "path": "out\\t1984-witness-v2\\semantic-reader-receipt.json",
+      "sha256": "282e31f89c145a9f058bd86796fa2e452cd9508a76b4b2243d87cae235ee496e",
+      "source_commit": "8ab2995138285f3b256499b9a45a6749e65e311a"
+    }
+  ],
+  "local_v_inputs_reverified": 48,
+  "console_originals_verified": 15,
+  "claims": {
+    "CPU_Normandy_restoration": true,
+    "Switch_equivalence": false,
+    "renderer_equivalence": false,
+    "profiling": false
+  },
+  "limits": [
+    "CPU loading bank only; 1GiB heap differs from console.",
+    "SFXSaveGame.m_sMapName is logical identity; BIOA_PRO00 root alone was never used as proof.",
+    "Exploratory engine+0x3cc8 hit is outside reflected class size0xa89 and is excluded.",
+    "Corpus inherited by hash retains known provenance gap.",
+    "First input schedule rejected before guest entry; first observer attempt stopped to replace WorldInfo label with typed actor enumeration.",
+    "Stable stationary state does not establish movement, rendering or performance."
+  ],
+  "evidence": {
+    "startup_log": "out/t1984-witness-v2/device/startup.log.gz",
+    "startup_log_sha256": "056c2cb39891091d6908d1ec37f6726e8ec51a9f28b461683d4326f3d6ea65c5",
+    "state_witness": "out/t1984-witness-v2/device/t1984-state.jsonl",
+    "state_witness_sha256": "efe525f9570edfd602bb9225b6f4270f2f5473945ca60d91dcd2a1a670a57908",
+    "process_stop": "out/t1984-witness-v2/process-stop.json"
+  },
+  "next": "Handoff to E4 under T1988; F1a only1.1+1.2 next"
+}

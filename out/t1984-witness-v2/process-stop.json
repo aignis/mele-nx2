@@ -1,0 +1,11 @@
+{
+  "task": "T1988",
+  "utc": "2026-12-02T13:32:12.080206+00:00",
+  "serial": "ff1a3e43",
+  "remote": "/data/local/tmp/me1-t1943-df28704c399d40c6a6ffccf2cec92c49",
+  "command": "ps -A | grep -E \"lift-host|read-state|semantic-reader|pad-input|pad-absent\" || true",
+  "rc": 0,
+  "stdout": "",
+  "stderr": "",
+  "stopped": true
+}
