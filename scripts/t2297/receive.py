@@ -18,9 +18,8 @@ for target in ['switch','thor']:
   assert raw['sources'] and raw['sources'][0]['sha256_before']==raw['sources'][0]['sha256_after']==env['source_sha256'];assert sha(raw['sources'][0]['local_path'])==env['source_sha256']
   assert tags(row['path'])==[ABI_ID],row['member']
   if row in m['targets'][target]['objects']:
-   if True:
-    isnew='/out/t2273-jump-metadata/' in rp
-    fresh+=int(isnew);preserved+=int(not isnew)
+   isnew='/out/t2273-jump-metadata/' in rp
+   fresh+=int(isnew);preserved+=int(not isnew)
    bindings[row['member']]=env['source_sha256']
  counts[target]=dict(objects=466,support=len(m['targets'][target]['support']),new_compile_receipts=fresh,preserved_equivalent=preserved)
  print('PASS_TARGET',target,counts[target],flush=True)
