@@ -1,0 +1,167 @@
+{
+  "task": "T1999",
+  "milestone": 101,
+  "base": "0f17de30d6bca785c63c52b2b29383b883f85d25",
+  "compiled_commit": "208104364462f5090ecac33d6666137eaea49db3",
+  "status": "DIRECTED_PASS_PENDING_E2_INTEGRATION_AND_PHASE_BOOT",
+  "objects": [
+    {
+      "object": "lift_dispatch.o",
+      "sha256": "2676310a9b665ecbd3a6788f457e255ac37ae40b290d3e3a66a32072b659b2de",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t1999-terminal-counters/objects/20810436/lift_dispatch.o.receipt.json"
+    },
+    {
+      "object": "lift_nro_io.o",
+      "sha256": "c2b8c1f57a1cfed92aef78d5495899540f8bea09407b21d3bf61ea79b0cbaac1",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t1999-terminal-counters/objects/20810436/lift_nro_io.o.receipt.json"
+    },
+    {
+      "object": "sw_trampoline.o",
+      "sha256": "4d2840500ae5c729a285bf7e648e6f7ed7e37a6cc792aa041bc498d49461b46e",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t1999-terminal-counters/objects/20810436/sw_trampoline.o.receipt.json"
+    },
+    {
+      "object": "runtime_lift.o",
+      "sha256": "c90bda2ca0c20d29bcf6f0505f85480fb0ae97ac46d960a06e5ea6691e8f6a56",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t1999-terminal-counters/objects/20810436/runtime_lift.o.receipt.json"
+    },
+    {
+      "object": "dispatch_gen.o",
+      "sha256": "b9acf0c75cc4888d0f783095d807bdce2f7aea74f3a0620f76883d146ba5807a",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t1999-terminal-counters/objects/20810436/dispatch_gen.o.receipt.json"
+    }
+  ],
+  "verified_git_source_header_entries": 45,
+  "effective_sources": {
+    "runtime/switch/source/lift_dispatch.c": [
+      {
+        "line": 56,
+        "text": "_Thread_local unsigned lift_hle_calls;           /* crossings through hle_dispatch */"
+      },
+      {
+        "line": 57,
+        "text": "_Thread_local const char *lift_last_shim;        /* last shim name (diagnostics) */"
+      },
+      {
+        "line": 58,
+        "text": "_Thread_local uint64_t lift_last_site;"
+      },
+      {
+        "line": 184,
+        "text": "static unsigned lift_hle_budget_calls;"
+      },
+      {
+        "line": 306,
+        "text": "        calls = __atomic_add_fetch(&lift_hle_budget_calls, 1, __ATOMIC_RELAXED);"
+      },
+      {
+        "line": 307,
+        "text": "#ifdef LIFT_CALL_DIAGNOSTICS"
+      },
+      {
+        "line": 419,
+        "text": "#ifdef LIFT_CALL_DIAGNOSTICS"
+      },
+      {
+        "line": 493,
+        "text": "_Thread_local unsigned lift_fast_hle_calls;"
+      },
+      {
+        "line": 494,
+        "text": "#ifdef LIFT_CALL_DIAGNOSTICS"
+      }
+    ],
+    "runtime/switch/source/sw_trampoline.S": [
+      {
+        "line": 192,
+        "text": "#ifdef LIFT_CALL_DIAGNOSTICS"
+      },
+      {
+        "line": 199,
+        "text": "    bl lift_terminal_fast_enter"
+      },
+      {
+        "line": 242,
+        "text": "#ifdef LIFT_CALL_DIAGNOSTICS"
+      },
+      {
+        "line": 243,
+        "text": "    bl lift_terminal_fast_leave"
+      },
+      {
+        "line": 244,
+        "text": "    bl lift_fast_count_local"
+      }
+    ],
+    "tools/gen_dispatch_table.py": [
+      {
+        "line": 76,
+        "text": "_Thread_local unsigned long recomp_lookup_calls;"
+      },
+      {
+        "line": 77,
+        "text": "int recomp_sample_enabled;  /* 0: no per-sample UART traffic (it throttles execution) */"
+      },
+      {
+        "line": 80,
+        "text": "    if (__atomic_load_n(&recomp_sample_enabled, __ATOMIC_RELAXED)) {"
+      },
+      {
+        "line": 81,
+        "text": "        unsigned long calls = ++recomp_lookup_calls;"
+      }
+    ],
+    "scripts/patch_dispatch_counter.py": [
+      {
+        "line": 11,
+        "text": "    if (recomp_sample_enabled && (recomp_lookup_calls & 0xFFFFul) == 0)"
+      },
+      {
+        "line": 14,
+        "text": "    if (__atomic_load_n(&recomp_sample_enabled, __ATOMIC_RELAXED) && (calls & 0xFFFFul) == 0)"
+      },
+      {
+        "line": 16,
+        "text": "new = \"\"\"    if (__atomic_load_n(&recomp_sample_enabled, __ATOMIC_RELAXED)) {"
+      },
+      {
+        "line": 26,
+        "text": "if \"_Thread_local unsigned long recomp_lookup_calls;\" not in s:"
+      },
+      {
+        "line": 29,
+        "text": "    s = s.replace(\"unsigned long recomp_lookup_calls;\", \"_Thread_local unsigned long recomp_lookup_calls;\")"
+      }
+    ]
+  },
+  "switch_tls_abi": "Replace all five objects together. Native TLS, not guest-fiber state. Rebuild host consumers with the updated TLS declarations.",
+  "diagnostics": "LIFT_CALL_DIAGNOSTICS on both dispatcher and trampoline opts in to per-call terminal and per-native-thread counters. Default OFF. Sampler/main fields explicitly scoped to their own thread, not process totals. recomp_sample_enabled separately enables TLS lookup sampling.",
+  "hle_limit": "Startup-configured process-wide budget retained; shared budget atomic only when lift_hle_limit is nonzero. No normal-path budget write.",
+  "coverage_limits": [
+    "No NRO link, physical boot, equivalence-global or performance claim.",
+    "Sealed generated dispatch-table input retained by SHA256, original generation lineage not accredited; entry bytes preserved by transformation.",
+    "Terminal context retains existing reentry/fiber limitations in opt-in diagnosis; no new guest-fiber lifecycle claim."
+  ],
+  "evidence": {
+    "build-base.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "qemu-base.log": "dcbcb2d09e53390aa1cd15077ddde4e1c7b5429bceaf4db1ee6449453e2cc287",
+    "build-normal.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "qemu-normal.log": "24d9f0c05093f6798fd955bf428b6632e579b69c653b3aa0c85d51b361e20c61",
+    "limit-normal.log": "81f119461ca094179aba9b550e348ecb0585aca309dbf9ce7e8b68dc502a8662",
+    "build-diag.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "qemu-diag.log": "24d9f0c05093f6798fd955bf428b6632e579b69c653b3aa0c85d51b361e20c61",
+    "limit-diag.log": "81f119461ca094179aba9b550e348ecb0585aca309dbf9ce7e8b68dc502a8662",
+    "build-fast-normal.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "qemu-fast-normal.log": "b2c625258f14d858f31b445306e4abadae0201c55cea664bd1ce26d247252096",
+    "build-fast-diag.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "qemu-fast-diag.log": "b2c625258f14d858f31b445306e4abadae0201c55cea664bd1ce26d247252096",
+    "lookup-generate.log": "8403ea75f3914cc1de2a2ca58a18241b7fb29615d2b19783b06205db6a6a3761",
+    "lookup-idempotent.log": "27cd9ab725b6eea3b02995a4f12d89f20ee31907c56c7bb0a2b61815c8aeda44",
+    "lookup-migrate.log": "e7fadab4eff1889060bdaa3a810fd0c86ebe950f0e12650de9d1e18e05acbf66",
+    "lookup-migrate-idempotent.log": "e7fadab4eff1889060bdaa3a810fd0c86ebe950f0e12650de9d1e18e05acbf66",
+    "lookup-atomic-migrate.log": "e7fadab4eff1889060bdaa3a810fd0c86ebe950f0e12650de9d1e18e05acbf66",
+    "lookup-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "lookup-qemu.log": "aab7e989da2de14a1aa4d9c441fc3a426a84ab65990ef0d9d44b152265d0ba5a"
+  },
+  "finished_utc": "2026-12-02T14:03:56.422600+00:00"
+}
