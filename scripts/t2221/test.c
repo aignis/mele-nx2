@@ -16,6 +16,13 @@ int main(void){
  LiftMutex m;LiftCond c;assert(!lift_mutex_init(&m,1));assert(!lift_cond_init(&c));uint64_t gen=LIFT_RT_GEN(&c);assert(gen);
  lift_mutex_lock(&m);assert(lift_cond_wait_ns(&c,&m,1000000)==ETIMEDOUT);lift_cond_signal(&c);lift_cond_broadcast(&c);lift_mutex_unlock(&m);
  assert(!lift_cond_destroy(&c));assert(!lift_cond_init(&c));assert(LIFT_RT_GEN(&c)!=gen);assert(!lift_cond_destroy(&c));assert(!lift_mutex_destroy(&m));
+ uint64_t first=lift_rt_native_created(0x9001,7001,0x1234);assert(first);
+ lift_rt_native_before_close(0x9001);lift_rt_native_after_close(0x9001,EINVAL);
+ lift_rt_native_after_close(0x9001,0);
+ uint64_t second=lift_rt_native_created(0x9001,7002,0x2345);assert(second>first);
+ lift_rt_native_snapshot();
+ unsigned retired=0;for(unsigned i=0;i<atomic_load(&rows);i++)if(events[i].kind==LIFT_RT_NATIVE_RETIRED && events[i].object==0x9001){assert(events[i].id==7001 && events[i].generation==first);++retired;}
+ assert(retired==2); /* Successful close event and explicit retired inventory row. */
  pthread_t t[4];for(unsigned i=0;i<4;i++)assert(!pthread_create(&t[i],0,worker,0));for(unsigned i=0;i<4;i++)assert(!pthread_join(t[i],0));assert(count==4000);
  unsigned begins=0,ends=0,timeouts=0,signals=0;uint64_t seen[65536]={0};
  for(unsigned i=0;i<atomic_load(&rows);i++){LiftRtEvent *e=&events[i];if(e->kind==LIFT_RT_WAIT_BEGIN){assert(e->id<65536 && !seen[e->id]);seen[e->id]=1;++begins;}if(e->kind==LIFT_RT_WAIT_END){assert(e->id<65536 && seen[e->id]);seen[e->id]=2;++ends;if(e->value==ETIMEDOUT)++timeouts;}if(e->kind==LIFT_RT_SIGNAL)++signals;}

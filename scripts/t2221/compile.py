@@ -18,5 +18,8 @@ for name in ['lift_sync','lift_threads','lift_2c0','lift_dispatch']:
  assert p.returncode==0,(name,(O/(name+'.switch.log')).read_text()[-2500:])
  assert hashlib.sha256(source.read_bytes()).hexdigest()==before
  rows.append(dict(source=str(source),source_sha256=before,command=cmd,object=str(B/(name+'.o')),sha256=hashlib.sha256((B/(name+'.o')).read_bytes()).hexdigest()))
-(O/'switch-check.json').write_text(json.dumps(dict(status='TARGETED_COMPILE_PASS',units=rows,limits=['Not final NRO provenance; E2 must compile the complete LiftMutex/LiftCond header closure with uniform diagnostic macros.','Shared sink compile awaits immutable T2230 contract.']),indent=2)+'\n')
+cmd=['/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc','-D__SWITCH__','-DLIFT_RUNTIME_TRACE=1','-I/opt/devkitpro/libnx/include','-I'+str(W/'runtime/switch/source'),'-mcpu=cortex-a78c+crypto','-O2','-c',str(W/'runtime/switch/source/lift_runtime_trace_thread_wrap.c'),'-o',str(B/'lift_runtime_trace_thread_wrap.o')]
+subprocess.run(cmd,check=True)
+rows.append(dict(source=str(W/'runtime/switch/source/lift_runtime_trace_thread_wrap.c'),command=cmd,object=str(B/'lift_runtime_trace_thread_wrap.o'),sha256=hashlib.sha256((B/'lift_runtime_trace_thread_wrap.o').read_bytes()).hexdigest()))
+(O/'switch-check.json').write_text(json.dumps(dict(status='TARGETED_COMPILE_PASS',units=rows,limits=['Not final NRO provenance; E2 must compile the complete LiftMutex/LiftCond header closure with uniform diagnostic macros.','Shared sink separately validated against fcffee02 by sink.py.']),indent=2)+'\n')
 print('SWITCH_COMPILE_PASS',len(rows))

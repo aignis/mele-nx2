@@ -1,0 +1,55 @@
+{
+  "task": "T2221",
+  "status": "INCREMENTAL_LIFECYCLE_CANDIDATE_NOT_FINAL_NRO",
+  "source_commit": "dae385e3",
+  "parent_delivery": "1ac14c4d",
+  "renderer_contract": "fcffee02; E3 owns ring/drain/Stop",
+  "required_link_flags": [
+    "-Wl,--wrap=threadCreate",
+    "-Wl,--wrap=threadClose"
+  ],
+  "new_object": "lift_runtime_trace_thread_wrap.o",
+  "runtime_macro": "LIFT_RUNTIME_TRACE=1; off0 creates no wrapper implementation",
+  "checks": {
+    "portable_host": "PASS OFF/ON,4x1000 concurrent lock operations, timeout, generation reuse and failed/successful retirement",
+    "wrapper_contract": "PASS: exact original create parameters and success/error returns, using a labelled libnx test double",
+    "aarch64_qemu": "PASS portable lifecycle/concurrency bank; no Horizon SVC execution",
+    "switch": "PASS five runtime C objects and shared C++ sink"
+  },
+  "new_kinds": {
+    "NATIVE_RETIRED": 143,
+    "CLOSE_RESULT": 144,
+    "CPU_FINAL": 145,
+    "NATIVE_ENTRY": 146,
+    "CPU_FREQUENCY": 147
+  },
+  "coverage": [
+    "threadCreate records the actual returned native handle/TID/entry before threadStart, including service threads using libnx.",
+    "Existing bind hooks attach native role to an already registered TID without duplicating its generation.",
+    "threadClose reads final ticks before calling the real close; records its exact result and retires only on success.",
+    "Native CPU reads validate TID before AND after tick query; a close/reused handle race produces an error marker rather than attributed CPU.",
+    "The same numeric handle reused for a different native TID receives a new registry generation.",
+    "Retired natives remain in inventory as retired rows and are no longer sampled as live.",
+    "Clock frequency is emitted explicitly with the 1Hz native snapshot."
+  ],
+  "integration": [
+    "Add the new object and both linker wrap flags in E2 diagnostic composition only.",
+    "Keep the complete uniform LiftMutex/LiftCond header rebuild requirement from parent receipt.",
+    "Verify the linked map and selected symbol providers actually route native creation/close through wrappers; compiling alone does not prove interception.",
+    "Drain/Stop/export use E3 ABI v2 unchanged; no runtime ring or export storage was added.",
+    "Take the final native snapshot before Stop to delimit the last CPU interval."
+  ],
+  "limits": [
+    "Not final NRO, check_nro/ISA or physical validation.",
+    "Complete native CPU coverage remains conditional on zero unknown kernel TIDs, successful list/CPU queries, zero registry overflow and zero shared trace loss.",
+    "Thread creation or closure bypassing libnx wrappers remains explicitly untracked; do not infer missing CPU as zero.",
+    "Generic wait predicates and ownership are not fully instrumented; only previously stated semaphore predicate coverage is claimed.",
+    "The existing GNM marker witnesses HLE dispatch entry; actual renderer ingress is the separate E3 BridgeEnter witness.",
+    "No synchronization behavior, priority, timeout result, heap, F2/F2a artifact or F3 corpus was changed."
+  ],
+  "archive": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t2221-runtime-trace/libt2221-lifecycle-check.a",
+    "sha256": "3ffe4df610dba552fcc5ec9871feba3c1c125f050ed7dde2eb2df8cb5122d5ed"
+  },
+  "switch_receipt_sha256": "00e98ffe478d2202590286b2a570f586140c6db2978893ac22adabbd26a19865"
+}

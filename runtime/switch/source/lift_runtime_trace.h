@@ -14,10 +14,13 @@ extern "C" {
 typedef struct { uint64_t serial,ns,tid,kind,id,generation,object,value; } LiftRtEvent;
 enum { LIFT_RT_WAIT_BEGIN=128,LIFT_RT_WAIT_END,LIFT_RT_TIMEOUT,LIFT_RT_SIGNAL,
  LIFT_RT_PREDICATE,LIFT_RT_PARENT,LIFT_RT_SLOT,LIFT_RT_ENTRY,LIFT_RT_NATIVE,
- LIFT_RT_CPU,LIFT_RT_CPU_RESULT,LIFT_RT_GNM,LIFT_RT_SLOT_STATE,LIFT_RT_RETIRE,LIFT_RT_UNTRACKED_NATIVE };
+ LIFT_RT_CPU,LIFT_RT_CPU_RESULT,LIFT_RT_GNM,LIFT_RT_SLOT_STATE,LIFT_RT_RETIRE,LIFT_RT_UNTRACKED_NATIVE,LIFT_RT_NATIVE_RETIRED,LIFT_RT_CLOSE_RESULT,LIFT_RT_CPU_FINAL,LIFT_RT_NATIVE_ENTRY,LIFT_RT_CPU_FREQUENCY };
 #if LIFT_RUNTIME_TRACE
 uint64_t lift_rt_object_id(void);
 int lift_rt_active(void);
+uint64_t lift_rt_native_created(uint64_t handle,uint64_t tid,uint64_t entry);
+void lift_rt_native_before_close(uint64_t handle);
+void lift_rt_native_after_close(uint64_t handle,int result);
 void lift_rt_native_register(uint64_t role);
 void lift_rt_native_snapshot(void);
 void lift_threads_trace_snapshot(void);
