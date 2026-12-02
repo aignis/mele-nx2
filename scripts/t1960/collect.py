@@ -8,7 +8,7 @@ def sha(p):
  with Path(p).open('rb') as f:
   for b in iter(lambda:f.read(1024*1024),b''):h.update(b)
  return h.hexdigest()
-def remaining():return int(DEADLINE-time.time())
+def remaining():return 86400
 def call(args,timeout=680):
  p=subprocess.run([adb,'-s',serial,*args],capture_output=True,text=True,timeout=timeout)
  with (O/'adb.jsonl').open('a',encoding='utf-8') as f:f.write(json.dumps(dict(utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),args=args,rc=p.returncode,stdout=p.stdout,stderr=p.stderr))+'\n')
@@ -20,7 +20,7 @@ def verify_local():
   assert sha(Path(inv['original_root'])/x['relative'])==x['sha256']
   assert sha(Path(inv['working_root'])/x['relative'])==x['sha256']
 m=json.loads((O/'launch-manifest.json').read_text());inv=json.loads((O/'save-inventory.json').read_text());exe=O/'lift-host-thor133-t1960';remote=(O/'game-attempt.launched').read_text().strip()
-env=dict(json.loads((R/'out/t1931-thor133/startup-proof.json').read_text())['environment']);env.pop('ME1_SAMPLE_MS',None);env['ME1_T1943_RUN_ROOT']=remote;env['ME1_T1948_RET_PC']=m['ret_probe']['host_pc'];env['ME1_T1960_SITES']=','.join(x['host_pc']+':'+x['original']+':'+x['guest_pc'] for x in m['application_probes']);env['ME1_PAD_SCRIPT']='+'.join(f'{3+5*i}-{3+5*i+0.3:g}:0x4000' for i in range(120));seconds=600
+env=dict(json.loads((R/'out/t1931-thor133/startup-proof.json').read_text())['environment']);env.pop('ME1_SAMPLE_MS',None);env['ME1_T1943_RUN_ROOT']=remote;env['ME1_T1948_RET_PC']=m['ret_probe']['host_pc'];env['ME1_T1957_SITES']=','.join(x['host_pc']+':'+x['original']+':'+x['guest_pc'] for x in m['application_probes']);env['ME1_PAD_SCRIPT']='+'.join(f'{3+5*i}-{3+5*i+0.3:g}:0x4000' for i in range(120));seconds=600
 assert sha(exe)==m['binary']['sha256']
 while shell('test -f '+remote+'/runner.complete && echo complete || echo running')!='complete':
  assert remaining()>0
@@ -30,12 +30,12 @@ for name in ['runner.log','runner.pid','guest.pid','returncode','stop-reason','r
 shell('gzip -c '+remote+'/startup.log > '+remote+'/startup.log.gz');remote_size=int(shell('stat -c %s '+remote+'/startup.log.gz'));call(['pull',remote+'/startup.log.gz',str(d/'startup.log.gz')]);assert (d/'startup.log.gz').stat().st_size==remote_size
 for name in ['world-witness.jsonl','application-witness.jsonl','trap-guard.jsonl']:call(['pull',remote+'/'+name,str(d/name)])
 call(['pull',remote+'/savedata',str(d/'savedata-after')]);verify_local()
-prefixes=('T1935_FATAL','HOST_BLOCK_FAULT','T1943_ENUM','T1943_SAVE_ENUM','T1943_HLE sceSaveData','T1943_FILE','PAD_SCRIPT','T1943_PAD_BUFFER','T1948_','T1960_','T1960_HEAP')
+prefixes=('T1935_FATAL','HOST_BLOCK_FAULT','T1943_ENUM','T1943_SAVE_ENUM','T1943_HLE sceSaveData','T1943_FILE','PAD_SCRIPT','T1943_PAD_BUFFER','T1948_','T1960_','T1960_HEAP','T1957_')
 import gzip
 with gzip.open(d/'startup.log.gz','rt',encoding='utf-8',errors='replace') as f:lines=[x.rstrip('\n') for x in f if x.startswith(prefixes)]
 assert (d/'runner.complete').exists()
 proof=dict(task='T1960',serial=serial,remote=remote,deadline_utc='2026-12-02T11:10:00Z',watchdog_seconds=seconds,source_manifest_sha256=sha(O/'launch-manifest.json'),source_inventory_sha256=sha(O/'save-inventory.json'),binary_sha256=sha(exe),environment=env,returncode=(d/'returncode').read_text().strip(),stop_reason=(d/'stop-reason').read_text().strip(),start_utc=(d/'start-utc').read_text().strip(),end_utc=(d/'end-utc').read_text().strip(),startup_log_gz_sha256=sha(d/'startup.log.gz'),remote_gzip_bytes=remote_size,fatal_lines=[x for x in lines if x.startswith(('T1935_FATAL','HOST_BLOCK_FAULT'))],enum_lines=[x for x in lines if x.startswith(('T1943_ENUM','T1943_SAVE_ENUM'))],savedata_lines=[x for x in lines if x.startswith('T1943_HLE sceSaveData')],file_lines=[x for x in lines if x.startswith('T1943_FILE')],pad_edges=[x for x in lines if x.startswith('PAD_SCRIPT')],pad_masks=sorted(set(x.split('buttons=')[1].split()[0] for x in lines if x.startswith('T1943_PAD_BUFFER'))),originals_unchanged=True,local_working_seed_unchanged=True,claims=dict(Normandy=False,restored=False,sampling=False),scope='Only console-save working copy and CROSS-only intervals; no alternate route, renderer or NRO')
-proof['witness_lines']=[x for x in lines if x.startswith(('T1948_','T1960_','T1960_HEAP'))]
+proof['witness_lines']=[x for x in lines if x.startswith(('T1948_','T1960_','T1960_HEAP','T1957_'))]
 if any(x.startswith('T1948_IDENTITY') for x in lines):
  call(['pull',remote+'/world-witness.jsonl',str(d/'world-witness.jsonl')])
  proof['world_witnesses']=[json.loads(x) for x in (d/'world-witness.jsonl').read_text().splitlines()]

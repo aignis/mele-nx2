@@ -1,0 +1,30 @@
+#define _GNU_SOURCE
+#include <assert.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <string.h>
+#include <sys/mman.h>
+#include "heap_abi.h"
+uint8_t *guest;
+unsigned long long lift_tier2_counts[7];
+uint64_t me1_heap_top(void){return 0x10001000;}
+extern int lift_heap_dispatch(const char*,const uint64_t*,uint64_t*);
+extern uint64_t lift_fast_heap_malloc(uint8_t*,uint64_t,uint64_t,uint64_t);
+extern uint64_t lift_fast_heap_free(uint8_t*,uint64_t,uint64_t,uint64_t);
+extern uint64_t lift_fast_heap_realloc(uint8_t*,uint64_t,uint64_t,uint64_t);
+extern uint64_t lift_fast_heap_calloc(uint8_t*,uint64_t,uint64_t,uint64_t);
+extern int lift_heap_stats_on;
+extern void t1960_cut(const char *);
+static uint64_t dispatch(const char*n,uint64_t p,uint64_t z){uint64_t a[8]={0},r;a[5]=p;a[4]=z;assert(lift_heap_dispatch(n,a,&r));return r;}
+int main(void){
+ guest=mmap(0,0x80000000ull,PROT_READ|PROT_WRITE,MAP_PRIVATE|MAP_ANONYMOUS|MAP_NORESERVE,-1,0);assert(guest!=MAP_FAILED);
+ t1960_cut("entry");uint64_t p=dispatch("malloc",64,0);assert(p);t1960_cut("malloc");
+ uint64_t guard=lift_fast_heap_malloc(guest,64,0,0);assert(guard!=UINT64_MAX&&guard);memset(guest+p,0x57,64);
+ uint64_t q=lift_fast_heap_realloc(guest,p,4096,0);assert(q&&q!=UINT64_MAX&&q!=p);for(int i=0;i<64;i++)assert(guest[q+i]==0x57);t1960_cut("moved");
+ assert(lift_fast_heap_realloc(guest,q,32,0)==q);t1960_cut("shrink");
+ assert(!lift_fast_heap_realloc(guest,q,0x80000000ull,0));t1960_cut("failed_preserved");
+ assert(!lift_fast_heap_free(guest,q,0,0));dispatch("free",guard,0);t1960_cut("freed");
+ dispatch("free",q,0);t1960_cut("bad_free");
+ uint64_t c=lift_fast_heap_calloc(guest,8,16,0);assert(c&&c!=UINT64_MAX);for(int i=0;i<128;i++)assert(!guest[c+i]);assert(!lift_fast_heap_realloc(guest,c,0,0));
+ t1960_cut("final");assert(!lift_heap_stats_on);puts("PASS_T1960_REAL_PROVIDER_FAST_AND_HLE");return 0;
+}
