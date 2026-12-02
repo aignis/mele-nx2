@@ -1,0 +1,177 @@
+{
+  "task": "T1615 (ISA completa del 133)",
+  "origin_task": "T1601 (ISA del 133)",
+  "verdict": "PASS",
+  "status": "PASS",
+  "scope": "FULL",
+  "scope_policy": "#745",
+  "candidate_dir": "out/133-savedata-names-prepared",
+  "auxiliary_dir": "out/133-savedata-names-isa",
+  "published_verdict_path": "out/133-savedata-names-prepared/isa-final.json",
+  "composition_commit": "397a90ed6231fc7f7e61787ab247d828ce6d0403",
+  "build_id": "0a0188029f3b5ef2f4e10a360d589b1f",
+  "hashes": {
+    "nro_sha256": "bdb64be6207ab7fb2566762072c8681e94cf1369e59353343dfcb673aa6d5bbe",
+    "elf_sha256": "3105188b5f63864de1a4ab35ffe84c190edc41bee8173031e21a6492e17404a6",
+    "map_sha256": "251f6052a6c3f3c8fa06a80de5840e9fc206b0e2ddc2be06ee0f6f57c5c8640b",
+    "identity_effective_sha256": "1814b745b93607a1fba5491181af12cf8e46402c298e9f288fdf6e69652c3c90",
+    "candidate_sha256sums_sha256": "531e51d75c99db20d01c5b961206853d38734d903c2051e3d38af9839f29afaa",
+    "auditor_sha256": "0c40c3f946e7d863f2bb951fa408d0171466e9a19cee81f743f4b6405913984c",
+    "accredited_auditor_sha256": "0c40c3f946e7d863f2bb951fa408d0171466e9a19cee81f743f4b6405913984c",
+    "base_131_nro_sha256": "307424f402f9c4bdcf4a4f23d83c9690286bbe8c6ca35d4539e92bea868f24c0",
+    "base_131_elf_sha256": "5e52429bbf1127b63db9a63b1f35cd74961f90f0e314a737452b4e025a62a0e9",
+    "changed_lift_savedata_o_sha256": "c71cfb5af275e206d2a47842c34e2128494a799c1def480e0d113fade5204372",
+    "unwinder_archive_sha256": "8c0b9ef883abc9db134c03b50573abf2d509edc93b325978717736dcc087f8d0",
+    "unwinder_object_sha256": "ac30395e6ac9503da227c79b3d65428a069ed659915116f520fdd57af6cbad2b"
+  },
+  "differential_vs_131": {
+    "reference_nro_id": "131",
+    "reference_isa_result_path": "out/131-work-isa/result.json",
+    "reference_isa_status": "PASS",
+    "reference_nro_sha256": "307424f402f9c4bdcf4a4f23d83c9690286bbe8c6ca35d4539e92bea868f24c0",
+    "reference_elf_sha256": "5e52429bbf1127b63db9a63b1f35cd74961f90f0e314a737452b4e025a62a0e9",
+    "reference_composition_commit": "d73b6aabf561f7fdb354e20c0d8a427e3e446e1b",
+    "corpus_identical": true,
+    "corpus_object_count": 466,
+    "effective_archives_identical": true,
+    "effective_archive_count": 14,
+    "configs_identical": true,
+    "controls_identical": true,
+    "runtime_total_objects": 66,
+    "runtime_unchanged_objects": 65,
+    "runtime_changed_objects": {
+      "lift_savedata.o": {
+        "sha256_131": "888b24824b2aa2312ef30bb03cb6c2df79e6f92eecb9fd6a2ed97678f7a40132",
+        "sha256_133": "c71cfb5af275e206d2a47842c34e2128494a799c1def480e0d113fade5204372"
+      }
+    },
+    "policy_745_scope_selected": "FULL",
+    "policy_745_reason": "Decision #745 requires full ISA audit when corpus, runtime, or driver changes. In 133, runtime object lift_savedata.o changed (1 of 66 runtime objects); corpus (466 objects), driver/archives (14), configs, controls, and 65/66 runtime objects match approved 131 by SHA256. Both full final-ELF ISA audit and dedicated changed-object audit (standalone lift_savedata.o and linked .text range) were executed."
+  },
+  "changed_object_audit": {
+    "status": "PASS",
+    "object": "lift_savedata.o",
+    "object_sha256": "c71cfb5af275e206d2a47842c34e2128494a799c1def480e0d113fade5204372",
+    "standalone_decoded_words": 3328,
+    "standalone_prohibited": 0,
+    "standalone_observed_sme_sve": 0,
+    "linked_text_address": "0xa4e9260",
+    "linked_text_bytes": 13312,
+    "linked_text_decoded_words": 3328,
+    "linked_prohibited": 0,
+    "linked_observed_sme_sve": 0
+  },
+  "binding": {
+    "status": "PASS",
+    "entire_conversion_equal": true,
+    "nro_sha256": "bdb64be6207ab7fb2566762072c8681e94cf1369e59353343dfcb673aa6d5bbe",
+    "elf_sha256": "3105188b5f63864de1a4ab35ffe84c190edc41bee8173031e21a6492e17404a6"
+  },
+  "coverage": {
+    "sections": [
+      {
+        "name": ".text",
+        "bytes": 181284088,
+        "words": 45321022,
+        "aligned": true
+      },
+      {
+        "name": ".init",
+        "bytes": 56,
+        "words": 14,
+        "aligned": true
+      },
+      {
+        "name": ".plt",
+        "bytes": 0,
+        "words": 0,
+        "aligned": true
+      },
+      {
+        "name": ".fini",
+        "bytes": 56,
+        "words": 14,
+        "aligned": true
+      }
+    ],
+    "expected_words": 45321050,
+    "decoded_instruction_words": 44266835,
+    "raw_all_executable_words": 45321050,
+    "full_disassembly_no_filters": true,
+    "note": "Raw sweep includes embedded data; disassembly follows ELF mapping symbols."
+  },
+  "segment_coverage": {
+    "status": "PASS",
+    "executable_segments": [
+      {
+        "address": "0x0",
+        "bytes": 181284200,
+        "words": 45321050,
+        "sections": [
+          ".text",
+          ".init",
+          ".plt",
+          ".fini"
+        ],
+        "section_words": 45321050,
+        "padding_words": 0,
+        "padding_only_zero_or_A64_NOP": true
+      }
+    ],
+    "all_executable_segments_covered_by_audited_sections_and_padding": true,
+    "metadata130_absent": true,
+    "candidate_modified": false,
+    "binding": {
+      "/mnt/v/masseffect/me1-sw2/out/133-savedata-names-prepared/133-savedata-names-ME1-nx2.elf": "3105188b5f63864de1a4ab35ffe84c190edc41bee8173031e21a6492e17404a6",
+      "/mnt/v/masseffect/me1-sw2/out/133-savedata-names-prepared/133-savedata-names-ME1.nro": "bdb64be6207ab7fb2566762072c8681e94cf1369e59353343dfcb673aa6d5bbe"
+    },
+    "physical_validation": false
+  },
+  "prohibited_count": 0,
+  "unguarded_unwinder_cntd": 0,
+  "isa_exception_active": false,
+  "remaining_conditional_observations": 20,
+  "guard": {
+    "symbol": "__aarch64_have_sme",
+    "address": "0xae203e8",
+    "value": 0,
+    "segment_flags": 4,
+    "readonly": true
+  },
+  "guard_proofs": [
+    {
+      "symbol": "__arm_za_disable",
+      "entry": "0xa4f69b0",
+      "guard_address": "0xae203e8",
+      "branch_to_ret": "0xa4f69dc"
+    },
+    {
+      "symbol": "__arm_tpidr2_save",
+      "entry": "0xa4f69e0",
+      "guard_address": "0xae203e8",
+      "branch_to_ret": "0xa4f6a64"
+    }
+  ],
+  "unwinder": {
+    "status": "PASS",
+    "archive": "/mnt/v/masseffect/me1-sw2/out/t1417-unwinder-nosve/libgcc.a",
+    "archive_sha256": "8c0b9ef883abc9db134c03b50573abf2d509edc93b325978717736dcc087f8d0",
+    "object_sha256": "ac30395e6ac9503da227c79b3d65428a069ed659915116f520fdd57af6cbad2b",
+    "member_exact": true,
+    "sve_sme_observations": [],
+    "map_references": 52,
+    "scope": "Exact accepted replacement member; full linked image checked separately by audit.py."
+  },
+  "input_manifest": {
+    "status": "PASS",
+    "files": 31,
+    "unchanged_after_audit": true,
+    "sha256": "531e51d75c99db20d01c5b961206853d38734d903c2051e3d38af9839f29afaa",
+    "note": "Only out/133-savedata-names-prepared/isa-final.json was added per T1601/T1615; all 31 candidate files and SHA256SUMS are unchanged."
+  },
+  "candidate_modified": false,
+  "candidate_recompiled": false,
+  "physical_validation": false,
+  "auditor_note_clarification": "Legacy auditor note preserved verbatim; five historical unwinder cntd absent. Sole remaining cntd is in readonly-zero guarded helper.",
+  "reproduce": "wsl -d Ubuntu -- python3 /mnt/v/masseffect/me1-sw2/out/isa-candidate-runner/runner.py <candidate133.json> && python3 scripts/t1601/finalize133.py"
+}
