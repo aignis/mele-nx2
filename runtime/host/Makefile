@@ -154,7 +154,7 @@ $(BUILD)/sw_gnm_driver.c: $(BARE)/gnm/gnm_driver.c host_timer_patch.sed $(SRC)/l
 	@sed -e 's/^extern uint8_t guest\[\];/extern uint8_t *guest;/' -e 's/^static int64_t sh(uint64_t op, void \*blk);/int64_t sh(uint64_t op, void *blk);/' -e 's/^static int64_t sh(uint64_t op, void \*blk) {/static int64_t sh_unused(uint64_t op, void *blk) {/' $< | sed -f host_timer_patch.sed | sed -e $(HOST_COUNTER_SED) -e 's/if (ca \&\& cs) process_locked(ca, cs \/ 4, 0);/if (ca \&\& cs) lift_pm4_enqueue(ca, cs \/ 4);/' -e 's/if (da \&\& ds) process_locked(da, ds \/ 4, 0);/if (da \&\& ds) lift_pm4_enqueue(da, ds \/ 4);/' -e '1i #include "lift_pm4_queue.h"' | python3 $(ROOT)/scripts/patch_pm4_driver.py > $@
 	@printf "\nvoid lift_pm4_execute_packet(uint64_t addr, uint64_t dwords) { process(addr, dwords, 0); }\n" >> $@
 $(BUILD)/sw_gnm_driver.o: $(BUILD)/sw_gnm_driver.c $(BARE)/label_access.h Makefile
-	$(CC) $(GENCFLAGS) -fno-strict-aliasing -I$(BARE)/gnm -c $< -o $@
+	$(CC) $(GENCFLAGS) -mgeneral-regs-only -fno-tree-loop-distribute-patterns -fno-strict-aliasing -I$(BARE)/gnm -c $< -o $@
 $(BUILD)/sw_libc_shims.c: $(BARE)/libc_shims.c Makefile host_libc_patch.sed host_io_patch.sed | $(BUILD)
 	@sed 's/^extern uint8_t guest\[\];/extern uint8_t *guest;/' $< | awk '\
 		BEGIN { host = 0 } \

@@ -326,7 +326,7 @@ sw_gnm_driver.c: $(ROOT)/runtime/bare/gnm/gnm_driver.c $(ROOT)/runtime/host/host
 lift_pm4_queue.o: $(TOPDIR)/source/lift_pm4_queue.c $(ROOT)/runtime/bare/label_access.h $(TOPDIR)/Makefile.runtime-lift
 	@$(CC) $(CFLAGS) $(INCLUDE) -fno-strict-aliasing -c $< -o $@
 sw_gnm_driver.o: sw_gnm_driver.c $(ROOT)/runtime/bare/label_access.h $(TOPDIR)/Makefile.runtime-lift
-	@$(CC) $(CFLAGS) -fno-strict-aliasing -w -I$(TOPDIR)/source -I$(ROOT)/runtime/bare/gnm -c $< -o $@
+	@$(CC) $(CFLAGS) -mgeneral-regs-only -fno-tree-loop-distribute-patterns -fno-strict-aliasing -w -I$(TOPDIR)/source -I$(ROOT)/runtime/bare/gnm -c $< -o $@
 sw_threads_asm.S: $(ROOT)/runtime/bare/threads.S
 	@sed -e '1s/^\xEF\xBB\xBF//' -e 's/\r$$//' $< > $@
 sw_threads_asm.o: sw_threads_asm.S

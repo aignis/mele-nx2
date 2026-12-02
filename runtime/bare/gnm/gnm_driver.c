@@ -608,10 +608,10 @@ static int me1_videoout_observe(const char *n,const uint64_t *a){
 }
 
 /* Returns 1 if `name` is a GnmDriver import handled here (*ret = RAX). a[] as in hle_dispatch. */
-int me1_gnm_dispatch(const char *name, const uint64_t *a, uint64_t *ret) {
-    if (name[0] == 's' && name[1] == 'c' && name[2] == 'e' && name[3] == 'V' && name[4] == 'i' &&
-        name[5] == 'd' && name[6] == 'e' && name[7] == 'o' && name[8] == 'O' && name[9] == 'u' && name[10] == 't')
-        return me1_videoout_observe(name + 11, a);
+/* Scalar packet writers have a closed call chain; submit/VideoOut/capture stay
+ * in the full dispatcher. The light bridge must also exclude route overrides
+ * (notably InsertWaitFlipDone) before selecting this entry. */
+int me1_gnm_packet_dispatch(const char *name, const uint64_t *a, uint64_t *ret) {
     if (name[0] != 's' || name[1] != 'c' || name[2] != 'e' || name[3] != 'G' || name[4] != 'n' || name[5] != 'm')
         return 0;
     const char *n = name + 6;
@@ -759,7 +759,31 @@ int me1_gnm_dispatch(const char *name, const uint64_t *a, uint64_t *ret) {
     } else if (IS("InsertPopMarker")) {
         if (c && size == 6) { c[0] = hdr(IT_NOP, 4, 0, 0); c[1] = MARKER_POP; c[2] = c[3] = c[4] = c[5] = 0; }
         else r = -1;
-    } else if (IS("SubmitCommandBuffers") || IS("SubmitCommandBuffersForWorkload")) {
+    } else {
+        return 0;
+    }
+#undef IS
+    *ret = (uint64_t)r;
+    return 1;
+}
+
+int me1_gnm_dispatch(const char *name, const uint64_t *a, uint64_t *ret) {
+    if (name[0] == 's' && name[1] == 'c' && name[2] == 'e' && name[3] == 'V' && name[4] == 'i' &&
+        name[5] == 'd' && name[6] == 'e' && name[7] == 'o' && name[8] == 'O' && name[9] == 'u' && name[10] == 't')
+        return me1_videoout_observe(name + 11, a);
+    if (me1_gnm_packet_dispatch(name, a, ret)) return 1;
+    if (name[0] != 's' || name[1] != 'c' || name[2] != 'e' || name[3] != 'G' || name[4] != 'n' || name[5] != 'm')
+        return 0;
+    const char *n = name + 6;
+#define IS(s) seq(n, s)
+    uint64_t rdi = a[5], rsi = a[4], rdx = a[3], rcx = a[2], r8 = a[10], r9 = a[11];
+    uint64_t sp = a[7];
+    uint32_t *c = gok(rdi, 4) ? gp32(rdi) : 0;
+    uint32_t size = (uint32_t)rsi;
+    int64_t r = 0;
+    const uint32_t *regs = gok(rdx, 64) ? gp32(rdx) : 0;
+
+    if (IS("SubmitCommandBuffers") || IS("SubmitCommandBuffersForWorkload")) {
         int wl = IS("SubmitCommandBuffersForWorkload");   /* (workload, count, dcb, dcbsz, ccb, ccbsz) */
         if (wl) submit((uint32_t)rsi, rdx, rcx, r8, r9);
         else submit((uint32_t)rdi, rsi, rdx, rcx, r8);
