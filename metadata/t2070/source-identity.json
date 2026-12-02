@@ -1,0 +1,16 @@
+{
+  "commit": "8eeb1639891744bf1a545593faaa77bea871812f",
+  "remote": "8eeb1639891744bf1a545593faaa77bea871812f\trefs/heads/entrega/t2070-pf-range-equivalence",
+  "sources": [
+    {
+      "git_path": "scripts/t2070/bank.c",
+      "blob_sha256": "cf604f10af9ce93fe99b1e85f3a144af035bec428546cb4e8138823836f36e9a",
+      "compiled_or_executed_path": "out/t2070-pf-range-equivalence/tools/bank.c"
+    },
+    {
+      "git_path": "scripts/t2070/run_bank.py",
+      "blob_sha256": "cec60562b9ac00515a3e1a491c9430a167f94c0e5514f5ae02bb1ab4754a5b6d",
+      "compiled_or_executed_path": "out/t2070-pf-range-equivalence/tools/run_bank.py"
+    }
+  ]
+}

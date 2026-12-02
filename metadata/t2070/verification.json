@@ -1,7 +1,7 @@
 {
   "task": "T2070",
   "status": "PASS_ISOLATED_RANGE_EQUIVALENCE",
-  "utc": "2026-12-02T15:17:05.974215+00:00",
+  "utc": "2026-12-02T15:18:46.219825+00:00",
   "base_elf_sha256": "1e1423ff8439778ffc352dfd0a40b4fc495974fdfdf2281ceb07837b992e5981",
   "function": "_fn_0x1520",
   "range": [
@@ -147,15 +147,32 @@
     "original-continuation.bin": "c881fbf1e81b39e9a1bfc0e26de0e9b01b1766ca27cbcd8a7a0a50aacea729a4",
     "original-helper.bin": "ba1c5d82898fc9362b2586e81c9c191d424f4b05d6a0873dee5aad4b2a9975db",
     "fixture.S": "c4e0de1a7fb130818435ea8140046735004d7e0625ce967950ada592e5b056bb",
-    "bank.c": "006d539a1709c96d4adb4b881b3d4f95bdcd9be003830c5d0ccb5275a8a86759",
+    "bank.c": "cf604f10af9ce93fe99b1e85f3a144af035bec428546cb4e8138823836f36e9a",
     "compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "run.log": "23ceda9a47f2412366c40b66c45bde53792e6a33a2649b0a733fb478042b0bce",
-    "equivalence-bank": "e704086562c75f4196a837bce64407890fad715d3a3bc75cfd4bcc420fcd1539"
+    "equivalence-bank": "48405ba107bb4bc3264add24cd2be0acf17bcc59ec0512d8900a2998453032f2",
+    "source-identity.json": "decd5770d7147e771500bca0cd9d2d5dc0794b706fa4fa30e06d38ab47444cc4"
+  },
+  "source_identity": {
+    "commit": "8eeb1639891744bf1a545593faaa77bea871812f",
+    "remote": "8eeb1639891744bf1a545593faaa77bea871812f\trefs/heads/entrega/t2070-pf-range-equivalence",
+    "sources": [
+      {
+        "git_path": "scripts/t2070/bank.c",
+        "blob_sha256": "cf604f10af9ce93fe99b1e85f3a144af035bec428546cb4e8138823836f36e9a",
+        "compiled_or_executed_path": "out/t2070-pf-range-equivalence/tools/bank.c"
+      },
+      {
+        "git_path": "scripts/t2070/run_bank.py",
+        "blob_sha256": "cec60562b9ac00515a3e1a491c9430a167f94c0e5514f5ae02bb1ab4754a5b6d",
+        "compiled_or_executed_path": "out/t2070-pf-range-equivalence/tools/run_bank.py"
+      }
+    ]
   },
   "disk": {
-    "utc": "2026-12-02T15:17:49.648024+00:00",
-    "C_free": 248842452992,
-    "V_free": 291224944640,
+    "utc": "2026-12-02T15:19:05.429909+00:00",
+    "C_free": 248845426688,
+    "V_free": 291194273792,
     "vhdx_bytes": 230056525824,
     "wsl_df": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sdc       1007G  208G  749G  22% /"
   }
