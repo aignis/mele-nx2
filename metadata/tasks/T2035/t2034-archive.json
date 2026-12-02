@@ -1,0 +1,39 @@
+{
+  "host": "192.168.1.36",
+  "port": 5000,
+  "complete": true,
+  "files": [
+    {
+      "source": "/switch/I02-quota-native-ME1.nro",
+      "destination": "/switch/old/I02-quota-native-ME1.nro",
+      "archived": true
+    },
+    {
+      "source": "/switch/I03-immutable-fastpath-ME1.nro",
+      "destination": "/switch/old/I03-immutable-fastpath-ME1.nro",
+      "archived": true
+    },
+    {
+      "source": "/switch/I04-memcmp-ME1.nro",
+      "destination": "/switch/old/I04-memcmp-ME1.nro",
+      "archived": true
+    },
+    {
+      "source": "/switch/I05-strlen-ME1.nro",
+      "destination": "/switch/old/I05-strlen-ME1.nro",
+      "archived": true
+    },
+    {
+      "source": "/switch/I06-packed-cache-ME1.nro",
+      "destination": "/switch/old/I06-packed-cache-ME1.nro",
+      "archived": true
+    },
+    {
+      "source": "/switch/I07-hit-prologue-ME1.nro",
+      "destination": "/switch/old/I07-hit-prologue-ME1.nro",
+      "archived": true
+    }
+  ],
+  "t_start": "2026-12-02T14:34:06.530833+00:00",
+  "t_end": "2026-12-02T14:34:38.638070+00:00"
+}
