@@ -1,0 +1,11 @@
+{
+  "task": "T2319",
+  "F3_commit": "cf3bddd097a41e6b62824f06518a0c8e1d553d33",
+  "F3_sha256": "cec8b768e253bff5da1c700c7c459846407f3fab3e630f5ad12def0022234296",
+  "compiled": false,
+  "THOR2_evidence_verified": true,
+  "diagnostic_review": "8a90fa26",
+  "diagnostic_ISA": "570278d4",
+  "FTP": "T2312 diagnostic only; not F3",
+  "F3_review_ISA": "independent pending receipts; metadata does not block FTP"
+}

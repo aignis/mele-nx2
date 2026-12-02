@@ -441,3 +441,12 @@ Comprobaci?n de pertenencia: `git merge-base --is-ancestor <commit> integration/
 ## T2214: composici?n F3/3.3 por orden810
 
 La paridad nueva de3.2 se incorpora dentro de la regeneraci?n completa3.3. Esta orden sustituye cualquier requisito hist?rico de reproducir el corpus anterior antes de avanzar. [Receta de recepci?n y composici?n](../metadata/tasks/T2214/recipe.json) basada en T2190: inventario de466 miembros, recibos nuevos, soporte dispatch/tablas de la misma generaci?n y objetivos Switch/Thor coherentes. E1 conserva generador y regeneraci?n; E2 prepara recepci?n sin ejecutar variantes. No hay PASS heredado para objetos nuevos. Se mantienen F2/F2a y su prioridad de entrega.
+
+
+## T2319: evidencia F3 y diagnostico
+
+F3 cf3bddd0 conservado sin recompilar: SHA256 cec8b768e253bff5da1c700c7c459846407f3fab3e630f5ad12def0022234296. Enlace limpio, check_nro, global_gate y QEMU64 dirigido PASS; no equivale a banco integral ni procedencia global. Revision unica e ISA F3 siguen independientes; estos tramites no bloquean FTP.
+
+THOR-2 T2310: 30s estabilizacion y 3x60s; F0 16.1743, F1a 17.6659, F1 19.9952 y F3 21.9478 SubmitFlip/s (F3 SD0.0964, CV0.4392%, +9.7658% frente F1). Son solicitudes SubmitFlip y CPU Thor; no FPS renderizados, ganancia fisica Switch ni atribucion aislada a PF. F0/F1a son contexto historico; F2 no aplica al renderer. Contadores HLE/lookup ausentes son null, no cero. Evidencia y condiciones: metadata/tasks/T2319/thor-comparison.json.
+
+Diagnostico T2301: ISA570278d4 y revision T2306/T2316 8a90fa26 incorporadas; FTP T2312 acredita SIZE182775864 y SHA local3971ae04. Banco parcial: sin productor guest real, consumidor dedicado Switch, HUD/input fisico ni Horizon; no censo completo y limite256 registros de vida. No acredita causa del crash previo ni rendimiento fisico. Recibo exacto: metadata/tasks/T2316/review.json.
