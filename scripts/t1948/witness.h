@@ -8,7 +8,10 @@ static uintptr_t t1948_pc;
 static int t1948_read(uint64_t off,void *dst,size_t n) {
  if(!wrange(off,n,LIFT_GUEST_SIZE))return 0;
  struct iovec local={dst,n},remote={guest+off,n};
- return process_vm_readv(getpid(),&local,1,&remote,1,0)==(ssize_t)n;
+ ssize_t got=process_vm_readv(getpid(),&local,1,&remote,1,0);
+ if(got==(ssize_t)n)return 1;
+ if(got<0 && errno==ENOSYS) { int fd=open("/proc/self/mem",O_RDONLY);if(fd<0)return 0;got=pread(fd,dst,n,(off_t)(uintptr_t)(guest+off));close(fd);return got==(ssize_t)n; }
+ return 0;
 }
 static void wjson_string(FILE *f,const char *s) {
  fputc('"',f);for(const unsigned char *p=(const unsigned char*)s;*p;p++) {
@@ -39,6 +42,13 @@ static void t1948_trap(int sig,siginfo_t *si,void *v) {
  }
  fprintf(f,"]}\n");fclose(f);
  dprintf(1,"T1948_IDENTITY valid=%d root=%s match=%d error=%s script=disabled await_neutral_pad=1\n",r.valid,root,match,r.error);
+}
+static void t1948_timeout(void) {
+ uint64_t world=0;if(!t1948_read(0x275a880,&world,8)) {dprintf(1,"T1948_CUT world_unreadable success_observed=0\n");return;}
+ struct world_result r=wdecode(t1948_read,LIFT_GUEST_SIZE,world);
+ char *script=getenv("ME1_PAD_SCRIPT");if(script)*script=0;
+ dprintf(1,"T1948_CUT W=0x%llx valid=%d error=%s success_observed=%d script=disabled\n",(unsigned long long)world,r.valid,r.error,(int)t1948_done);
+ for(unsigned i=0;i<r.count;i++)dprintf(1,"T1948_CUT_NODE index=%u object=0x%llx outer=0x%llx id=%u number=%u name=%s\n",i,(unsigned long long)r.nodes[i].object,(unsigned long long)r.nodes[i].outer,r.nodes[i].id,r.nodes[i].number,r.nodes[i].name);
 }
 static int t1948_install(void) {
  const char *s=getenv("ME1_T1948_RET_PC");if(!s)return 1;t1948_pc=strtoull(s,0,0);

@@ -27,7 +27,7 @@ int main(void){
  q(0x2048,0x1000);r=wdecode(t1948_read,LIFT_GUEST_SIZE,0x1000);assert(!r.valid&&!strcmp(r.error,"outer_cycle"));q(0x2048,0);
  r=wdecode(t1948_read,LIFT_GUEST_SIZE,0);assert(!r.valid&&!strcmp(r.error,"null_world"));r=wdecode(t1948_read,LIFT_GUEST_SIZE,LIFT_GUEST_SIZE-4);assert(!r.valid&&!strcmp(r.error,"object_range"));
  q(0x263cea0,0);r=wdecode(t1948_read,LIFT_GUEST_SIZE,0x1000);assert(!r.valid);q(0x263cea0,0x10000);
- assert(mprotect(guest+0x10000,4096,PROT_NONE)==0);r=wdecode(t1948_read,LIFT_GUEST_SIZE,0x1000);assert(!r.valid);assert(mprotect(guest+0x10000,4096,PROT_READ|PROT_WRITE)==0);
+ assert(munmap(guest+0x10000,4096)==0);r=wdecode(t1948_read,LIFT_GUEST_SIZE,0x1000);assert(!r.valid);assert(mmap(guest+0x10000,4096,PROT_READ|PROT_WRITE,MAP_PRIVATE|MAP_ANONYMOUS|MAP_FIXED,-1,0)==guest+0x10000);memcpy(guest+0x1000c,"TheWorld",9);memcpy(guest+0x1002c,"MapNOR01",9);
  char addr[32];snprintf(addr,sizeof addr,"%p",probe_instruction);setenv("ME1_T1948_RET_PC",addr,1);setenv("ME1_PAD_SCRIPT","3-3.3:0x4000",1);q(0x3000,123);q(0x275a880,0x1000);
  assert(!t1948_install());probe(guest,0x3000,0);assert(!t1948_done);probe(guest,0x3000,1);assert(t1948_done&&!*getenv("ME1_PAD_SCRIPT"));
  puts("PASS_QEMU: FName ASCII/UTF16/suffix; null/range/unreadable/cycle/length; exact trap fail+success and LDR replay; script disabled");return 0;

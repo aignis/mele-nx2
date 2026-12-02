@@ -127,6 +127,7 @@ static void host_flag_observe(void) {
 }
 static void host_stop(int signal_number) {
     (void)signal_number;
+    t1948_timeout();
     me1_host_dump_threads(host_flag_last, (unsigned)host_flag_reads, (unsigned)host_flag_changes);
     if (me1_host_loop_probe_dump) me1_host_loop_probe_dump();
     _exit(124);
