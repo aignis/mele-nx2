@@ -1,4 +1,4 @@
-"""Two incremental providers over T1938; exact corpus, PSF and LR+16 retained."""
+"""Expanded Thor-only layout over T1964; corpus, savedata and guards retained."""
 from pathlib import Path
 import sys,json,hashlib,subprocess,shutil,importlib.util,collections
 R=Path('/mnt/v/masseffect/me1-sw2');W=Path('/mnt/v/masseffect/wt-e1-native-compose');O=R/'out/t1966-thor-console-load';T=Path('/tmp/me1-build/t1966');C=sys.argv[1]
