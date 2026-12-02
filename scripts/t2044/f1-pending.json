@@ -1,0 +1,34 @@
+{
+  "task": "T2044",
+  "state": "WAIT_VALID_E2_PACKAGE",
+  "execute": false,
+  "reference_recipe": "out/t2021-f0/recipe.json",
+  "reference_scripts_commit": "56bd9a51584eff22621052448807736ff3fee633",
+  "pending_package": "out/t2039-thor-f1",
+  "rejection": "blocked.json:BLOCKED_TLS_CONSUMERS; no valid linked ELF or measurement PASS",
+  "required_before_execution": [
+    "E2 provides linked ELF+SHA256, manifest, compile receipts for every changed bank object, complete TLS-consumer inventory and corrected T1984 main observer.",
+    "Confirm generated dispatcher represents1.4 and no old shared-global counter writes survive in normal path.",
+    "QEMU/ABI/restoration bank gates and provider fast-tier gates from E2 receipt; known inherited provenance gap stays explicit.",
+    "Confirm same1GiB heap,4GiB arena, native threads, POSIX IO, savedata originals, neutral input and observer/source identities as T2021.",
+    "Verify host ME1_FAST_HLE=1 and ME1_FAST_TIER2=1 as required by E2, recording as phase activation rather than hidden config equivalence.",
+    "Counters retired by1.4 must be null/unavailable unless a validated per-thread aggregation observer is provided; never interpret frozen globals as zero calls.",
+    "Re-resolve counters/threads symbols from actual ELF; validate thread layout and every live TID; identify drawing dynamically, not by an assumed slot.",
+    "Fresh attempt directory; preserve originals; only after valid package run console save+CROSS, typed Normandy restoration,30s stabilization,3x60s same stationary state,185s cpu-clock:u99Hz on explicit TIDs,60s posterior unsampled control; verify stop and logs.",
+    "Append F1 row with mean, sampleSD, range,CV and deltas against F0 and F1a. No physical FPS claim."
+  ],
+  "frozen": {
+    "serial": "ff1a3e43",
+    "heap_bytes": 1073741824,
+    "save_sha256": "76b321fd6b0f62715378041982ad5d2541505733a1721e94fb6faedc8d295e99",
+    "transform_hex": "0058a2c56b002746d8ed0cc7000000000040000000000000",
+    "stabilization_seconds": 30,
+    "windows": 3,
+    "sleep_seconds": 60,
+    "denominator": "actual elapsed wall time including sequential boundary reads, as T2021",
+    "sample_event": "cpu-clock:u",
+    "sample_hz": 99,
+    "sample_seconds": 185,
+    "extra_control_seconds": 60
+  }
+}

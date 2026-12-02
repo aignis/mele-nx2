@@ -131,3 +131,54 @@ Traspaso1.4/1.5: tomar fuentes/recetas de entrega/1999-terminal-counters (1.4) y
 ## T2033: candidato F1 completo
 
 F1-runtime-ME1.nro:182743096 bytes, SHA256 f1bd614cd22b1f17075a2597d787d57e10f24311e09ed67b5f638eeba02aa264. Receta e inputs:out/t2033-f1/. Solo desde integration/me1/fea1d058, conserva1.3 y1.4 y aplica delta limpio59e6f053. Candidato para revision unica e ISA paralelas; THOR-2 antes de FTP. F1a86534861 conservado. No PASS global de procedencia por hueco heredado del corpus.
+
+
+## THOR-2: interpretacion y tabla acumulativa (T2044)
+
+Analisis exclusivamente offline de out/t2021-f0 y out/t2021-f1a. No se ha relanzado el juego. La adenda detallada T2021 y sus scripts estan publicados en56bd9a51; esta ampliacion nace de integration/me1/a52b0842 y conserva integro el cuerpo anterior.
+
+El80-82% del principal usa UN nucleo logico como denominador: CPU ejecutada por TID / tiempo de pared. No es el80-82% de toda la CPU de Thor. En F0 el principal representa28,75-30,52% del tiempo CPU total del proceso; principal y envio GNM consumen cada uno aproximadamente0,81-0,82 nucleos. El resto agregado supera un nucleo porque suma varios TID.
+
+| F0, TID | CPU % de un nucleo (tres ventanas) | CPU ms/SubmitFlip, media +/- SD |
+|---|---|---|
+| main | 80.33, 81.28, 81.56 | 50.114 +/- 0.102 |
+| draw-submit | 81.78, 81.68, 82.18 | 50.626 +/- 0.351 |
+| other | 117.35, 108.20, 103.52 | 67.845 +/- 4.950 |
+
+Principal: PID/TID21278, entrada guest0x80. Envio GNM: TID21319, slot15, corroborado por muestras me1_gnm_dispatch. No confundir este hilo CPU del juego con un renderer GPU: Thor no ejecuta nuestro renderer Switch.
+
+Costes principales F0: porcentajes de periodos cpu-clock:u DENTRO de cada TID, exclusivos por simbolo de PC, sin callgraph. No son porcentajes de pared ni duraciones de espera.
+
+| Simbolo | Principal % CPU usuario | Envio GNM % CPU usuario |
+|---|---|---|
+| `service_lock.part.0` | 9.00 | 4.48 |
+| `_recomp_indirect_call` | 6.60 | 2.80 |
+| `__aarch64_cas4_acq` | 4.85 | 4.79 |
+| `_recomp_guest_context_v2` | 4.40 | 5.14 |
+| `recomp_lookup_guest` | 3.83 | fuera del top20 |
+| `_recomp_call_shim` | 3.42 | 5.19 |
+| `hle_dispatch_body` | 3.15 | 2.63 |
+| `host_shim_hit` | 1.92 | 3.46 |
+| `__aarch64_swp4_rel` | 1.82 | 2.05 |
+| `___pthread_mutex_lock` | 1.42 | 1.83 |
+| `__pthread_mutex_unlock_usercnt` | 1.46 | 1.61 |
+
+Interpretacion: el mayor simbolo del principal es service_lock(9,00% de CPU usuario); tambien destacan salto indirecto(6,60%), CAS(4,85%), contexto(4,40%), lookup(3,83%) y puente HLE(3,42%). En envio GNM destacan puente HLE(5,19%), contexto(5,14%), CAS(4,79%) y service_lock(4,48%). Son costes activos de runtime/sincronizacion y candidatos dentro del plan F1; CAS, mutex y service_lock no acreditan por si solos contencion ni un propietario concreto. No sumar costes inclusivos ni atribuirlos al renderer.
+
+Espera frente a actividad: schedstat mide ejecucion usuario+kernel y cola runnable aparte; cpu-clock:u muestrea solamente ejecucion de usuario. La observacion independiente de60 lecturas del principal encontro54 estados R y6 S, con8 wchan futex (lecturas secuenciales). Hay esperas ocasionales, pero el principal permanece mayoritariamente activo. El resto de pared tras ejecucion y cola no es una medicion exacta de bloqueo: incluye incertidumbre y periodos no clasificados. Un PC en lock representa CPU activa muestreada, no tiempo dormido.
+
+No queda demostrado un unico hilo o funcion que limite SubmitFlip: ambos hilos estan calientes y faltan dependencias por frame, propietario del lock y traza del camino critico. Los costes anteriores identifican donde se gasta CPU; no prueban cual serializa la cadencia. No hay medicion GPU, equivalencia fisica ni atribucion causal del delta a un cambio individual.
+
+Tabla acumulativa #797. Mismo guardado y transformacion, heap1GiB, configuracion semantica,30s de estabilizacion y3x60s de espera con denominador real (~60,7s); muestreo185s a99Hz en ambas variantes. SD muestral, n=3.
+
+| Fase | SubmitFlip/s media +/- SD | CV % | Delta F0 % | Delta fase anterior % | Estado |
+|---|---|---|---|---|---|
+| F0 | 16.174 +/- 0.142 | 0.875 | +0.000 | referencia | Banco CPU, no FPS fisicos |
+| F1a | 17.666 +/- 0.033 | 0.186 | +9.223 | +9.223 | Banco CPU, no FPS fisicos |
+| F1 | pendiente | pendiente | pendiente | pendiente | Espera paquete valido E2; no ejecutado |
+
+Limites conservados: trazas y sondas heredadas, contadores globales con carreras, sin equivalencia de camara por pixeles, muestreo solo usuario. El control unico posterior sin muestreo no separa sobrecoste y deriva (F0:+2,07% y F1a:+1,38% solicitudes/s frente al tramo muestreado). La mejora descriptiva F1a/F0 no es una medicion fisica Switch ni separa1.1 de1.2.
+
+Preparacion F1: scripts/t2044/f1-pending.json fija protocolo e identidades y execute=false. out/t2039-thor-f1/blocked.json acredita BLOCKED_TLS_CONSUMERS y ausencia de ELF valido. Se espera manifiesto, ELF y recibos de E2 con consumidores TLS y observador corregidos; E1 no modifica produccion ni integra. La activacion host ME1_FAST_HLE=1/ME1_FAST_TIER2=1 debe quedar declarada. Los contadores retirados por1.4 figuraran no disponibles salvo agregador por hilo validado: no reutilizar los globales congelados del lector T2021 como cero llamadas. Resolver de nuevo simbolos/TID y corroborar envio GNM antes de medir.
+
+Receta offline: python scripts/t2044/interpret.py RAIZ_PROYECTO out/t2044-thor-interpretation; python scripts/t2044/verify.py RAIZ_PROYECTO. Resultados y evidencia: out/t2044-thor-interpretation/interpretation.json. La fila F1 se anade solo tras recibir y validar el paquete de E2; se conserva siempre F0/F1a y se calculan ambos deltas.
