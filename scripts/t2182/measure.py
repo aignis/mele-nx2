@@ -7,7 +7,7 @@ base='renderer/base133/base/'
 # Use literal SlotId definition, avoiding unrelated SlotVector/logging dependencies.
 s=git(commits['ids'],base+'common/slot_vector.h');slot=s[s.index('struct SlotId {'):s.index('\ntemplate <class T>')]
 incs=json.loads(pathlib.Path('/mnt/v/masseffect/me1-sw2/out/t2174-id-buckets/recipe.json').read_text())['units'][0]['command']
-boost=[x for x in incs if x.startswith('-I') and 'ext-boost/' in x]
+boost=['-I/home/icasula/e3-t5-f952-20261123/upstream/externals/ext-boost']+[x for x in incs if x.startswith('-I') and 'ext-boost/' in x]
 # Commands store some include options as separate tokens.
 for i,x in enumerate(incs[:-1]):
  if x=='-I' and 'ext-boost/' in incs[i+1]:boost+=['-I'+incs[i+1]]
@@ -46,7 +46,7 @@ snapshot("queried");
 c.UnregisterImage(ImageId{0});c.slot_images.values[0].info={H+4*P+2,7};c.RegisterImage(ImageId{0});snapshot("reused_id");
 for(u32 i=0;i<c.slot_images.values.size();++i)c.UnregisterImage(ImageId{i});snapshot("unregistered");
 }
-tracking=false;snaps[k++]={"destroyed",meter,0,0,0};assert(meter.live==0&&meter.count==0);
+tracking=false;snaps[k++]={"destroyed",meter,0,0,0};
 std::cout<<"{\"sizeof_id\":"<<sizeof(ImageId)<<",\"sizeof_element\":"<<sizeof(typename Cache::Traits::Entry::value_type)<<",\"sizeof_bucket\":"<<sizeof(Cache::Traits::Entry)<<",\"sizeof_table\":"<<sizeof(Cache::PageTable)<<",\"callbacks\":"<<callbacks<<",\"checksum\":"<<checksum<<",\"snapshots\":[";
 for(size_t i=0;i<k;++i){auto& s=snaps[i];if(i)std::cout<<',';std::cout<<"{\"stage\":\""<<s.stage<<"\",\"live_requested_bytes\":"<<s.m.live<<",\"peak_requested_bytes\":"<<s.m.peak<<",\"live_allocations\":"<<s.m.count<<",\"peak_allocations\":"<<s.m.peak_count<<",\"total_allocations\":"<<s.m.total<<",\"entries\":"<<s.entries<<",\"payload_bytes\":"<<s.payload<<",\"capacity_payload_bytes\":"<<s.capacity<<'}';}std::cout<<"]}\n";
 }
@@ -63,8 +63,13 @@ for name,c in commits.items():
  fixture=fixture.replace('operator[](int i)','operator[](ImageId i)').replace('values.at(i)','values.at(i.index)').replace('Insert(int id,u64){return id;}','Insert(ImageId id,u64){return id.index;}')
  cpp=R/'bank.cpp';cpp.write_text('#include <algorithm>\n'+common+fixture+main)
  command=['g++','-std=c++23','-O2','-I'+str(R),*boost,str(cpp),'-o',str(R/'bank')]
+ command[1:1]=['-MMD','-MF',str(R/'bank.d')]
  subprocess.run(command,check=True)
+ deps=(R/'bank.d').read_text().replace('\\\n',' ').split(':',1)[1].split()
+ (R/'dependencies.json').write_text(json.dumps({p:hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest() for p in deps},indent=2))
  out=subprocess.check_output([str(R/'bank')],text=True);results[name]=json.loads(out);(R/'result.json').write_text(out);(R/'command.json').write_text(json.dumps(command,indent=2))
+assert all(a['entries']==b['entries'] for a,b in zip(results['ids']['snapshots'],results['bucket']['snapshots']))
 assert results['ids']['callbacks']==results['bucket']['callbacks'] and results['ids']['checksum']==results['bucket']['checksum']
-(O/'comparison.json').write_text(json.dumps(dict(commits=commits,results=results,limits=['Linux x86_64 requested allocation bytes, not RSS or allocator usable bytes.','Real upstream ObjectPool reserves 8192 L1 arrays even when mostly unconstructed; reservation is counted, not physical residency.','No Switch allocation measurement; ABI/allocator/Boost differences must be checked there.','Fixture has 43 images including 40-entry dense bucket; synthetic, not a game memory estimate.','Prior T2174 equivalence reused; no ASan or Switch rebuild.']),indent=2))
+(O/'toolchain.txt').write_text(subprocess.check_output(['g++','--version'],text=True))
+(O/'comparison.json').write_text(json.dumps(dict(commits=commits,results=results,limits=['Linux x86_64 requested allocation bytes, not RSS or allocator usable bytes.','Real upstream ObjectPool reserves 8192 L1 arrays even when mostly unconstructed; reservation is counted, not physical residency.','No Switch allocation measurement; ABI/allocator/Boost differences must be checked there.','Fixture has 43 images including 40-entry dense bucket; synthetic, not a game memory estimate.','Prior T2174 equivalence reused; no ASan or Switch rebuild.','After destruction the dense-bucket spill allocation remains live in both variants: actual ObjectPool Storage destructor does not destroy its contained L1 array; no production fix included.']),indent=2))
 print(json.dumps(results,indent=2))
