@@ -1,0 +1,8 @@
+
+/mnt/v/masseffect/me1-sw2/out/night-20261201/I02-quota-native/I02-quota-native-ME1-nx2.elf:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+000000000acacc80 <threadStart>:
+ acacc80: b9400000     	ldr	w0, [x0]
+ acacc84: 17ffa327     	b	0xac95920 <svcStartThread>

@@ -1,0 +1,18 @@
+
+/mnt/v/masseffect/me1-sw2/out/night-20261201/I02-quota-native/I02-quota-native-ME1-nx2.elf:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+000000000acadba0 <__libnx_init>:
+ acadba0: a9bf7bfd     	stp	x29, x30, [sp, #-0x10]!
+ acadba4: 910003fd     	mov	x29, sp
+ acadba8: 97ffbe6e     	bl	0xac9d560 <envSetup>
+ acadbac: 97ffbe2d     	bl	0xac9d460 <newlibSetup>
+ acadbb0: 940002f4     	bl	0xacae780 <virtmemSetup>
+ acadbb4: 97ffff63     	bl	0xacad940 <__libnx_initheap>
+ acadbb8: 97fffaba     	bl	0xacac6a0 <__libnx_init_thread>
+ acadbbc: 97ffbfd9     	bl	0xac9db20 <argvSetup>
+ acadbc0: 97ff9ca8     	bl	0xac94e60 <_mallocInitialize>
+ acadbc4: 97ffff97     	bl	0xacada20 <__appInit>
+ acadbc8: a8c17bfd     	ldp	x29, x30, [sp], #0x10
+ acadbcc: 14006dad     	b	0xacc9280 <__libc_init_array>

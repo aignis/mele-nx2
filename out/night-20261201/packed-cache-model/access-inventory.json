@@ -1,0 +1,253 @@
+{
+  "task": "T1827",
+  "status": "PARTIAL_ACCESS_INVENTORY_WITH_EXPLICIT_LIFETIME_GAPS",
+  "candidate_ready": false,
+  "global_pass": false,
+  "utc": "2026-12-02T02:29:22.424242+00:00",
+  "recipe_sha256": "87032d5c7c8b43bd2d13f9a22d5b0f2f20f88e0e1f708fdefeb83c6d044b4992",
+  "parent_verification_sha256": "b26581bdedfe580767ae172b3ff39ade82913f2d5cccb72da8bc9212da63acd9",
+  "parent_artifacts": {
+    "nro": "4bbbc087d915b8c7fe9faf4e210cd9fdc41dc897b0869e9719302c7c54470f6b",
+    "elf_raw": "574e3b6f402417838a18b7c15c2426160d494fb5aea53c647442588646865b67",
+    "elf_final": "0fe38024c6aa53dfd748e8c96916294fcef4ac6a980e6ea9470ee726bd3c7e34",
+    "map": "24cbd2f69de32cc769af05f2a130551aeacc02af34baabbacd59827fc8d27c71",
+    "nacp": "4d6c52fac33aa0e2ba81b6d82cd1614d5c4f939ffd276a07a88e0ffa009f19a4"
+  },
+  "bounds_ASLR_reused": {
+    "path": "out/night-20261201/packed-cache-model/bounds-I02.json",
+    "sha256": "d7398eb636025c3f6f5285f661623d69a4fc044b715b51dfd10509de0576f8e2",
+    "not_repeated": true
+  },
+  "claims": [
+    {
+      "id": "initial_publication",
+      "status": "PASS_STATIC_ORDER",
+      "symbols": [
+        "_start",
+        "__nx_dynamic",
+        "__libnx_init",
+        "main",
+        "threadStart"
+      ],
+      "evidence": [
+        "access-_start.dis",
+        "access-__nx_dynamic.dis",
+        "access-__libnx_init.dis",
+        "access-main.dis",
+        "access-threadStart.dis",
+        "access-map-providers.json"
+      ],
+      "claim": "_start+0xa8 invokes dynamic/BSS/relocation before init at+0xc0 and main at+0xdc; main lift_patch_imports at0xa2744 precedes threadCreate0xa27a8/threadStart0xa27c8; threadStart branches svcStartThread. RELR row slots certified in inherited bounds.",
+      "unknown": "OS thread-start visibility semantics and all constructors creating early threads not exhaustively audited; static order is not hardware publication proof"
+    },
+    {
+      "id": "old_cache_access",
+      "status": "PASS_NAMED_REFERENCES_ONLY",
+      "symbols": [
+        "recomp_indirect_cache",
+        "_recomp_indirect_call",
+        "_recomp_indirect_jump"
+      ],
+      "source": "out/night-20261201/quota-native/bare_dispatch_guest.S",
+      "sha256": "3d9f73e4d6d2ca0084198bf2f4fa36209811a22b1cda2fa83b940ce826bfa114",
+      "references": [
+        {
+          "line": 26,
+          "text": "    .global recomp_indirect_cache"
+        },
+        {
+          "line": 27,
+          "text": "    .hidden recomp_indirect_cache"
+        },
+        {
+          "line": 28,
+          "text": "    .type recomp_indirect_cache, %object"
+        },
+        {
+          "line": 29,
+          "text": "recomp_indirect_cache:"
+        },
+        {
+          "line": 33,
+          "text": "    .size recomp_indirect_cache, .-recomp_indirect_cache"
+        },
+        {
+          "line": 46,
+          "text": "    .macro CACHE_FAST slow"
+        },
+        {
+          "line": 60,
+          "text": "    adrp x1,recomp_indirect_cache"
+        },
+        {
+          "line": 61,
+          "text": "    add x1,x1,:lo12:recomp_indirect_cache"
+        },
+        {
+          "line": 64,
+          "text": "    ldar x2,[x1]"
+        },
+        {
+          "line": 66,
+          "text": "    ldr x3,[x17]"
+        },
+        {
+          "line": 69,
+          "text": "    ldr x16,[x17,#8]"
+        },
+        {
+          "line": 112,
+          "text": "    .macro CACHE_STORE"
+        },
+        {
+          "line": 117,
+          "text": "    adrp x4,recomp_indirect_cache"
+        },
+        {
+          "line": 118,
+          "text": "    add x4,x4,:lo12:recomp_indirect_cache"
+        },
+        {
+          "line": 132,
+          "text": "    str x3,[x4]"
+        },
+        {
+          "line": 133,
+          "text": "    str x16,[x4,#8]"
+        },
+        {
+          "line": 135,
+          "text": "    stlr x6,[x5]"
+        },
+        {
+          "line": 143,
+          "text": "    .macro CACHE_FAST slow"
+        },
+        {
+          "line": 145,
+          "text": "    .macro CACHE_STORE"
+        },
+        {
+          "line": 215,
+          "text": "    CACHE_FAST 0"
+        },
+        {
+          "line": 222,
+          "text": "    CACHE_STORE"
+        },
+        {
+          "line": 246,
+          "text": "    CACHE_FAST 0"
+        },
+        {
+          "line": 253,
+          "text": "    CACHE_STORE"
+        }
+      ],
+      "claim": "CALL/JMP CACHE_FAST readers; slow CALL/JMP CACHE_STORE writers; writer publishes key/target under existing sequence protocol. No replacement/removal authorized.",
+      "unknown": "Named-reference scan cannot exclude anonymous/derived-pointer writes"
+    },
+    {
+      "id": "new_cache_separation",
+      "status": "NOT_IMPLEMENTED",
+      "symbols": [
+        "recomp_indirect_packed_cache"
+      ],
+      "claim": "Absent from final I02 symbols and every selected input named-symbol inventory. Recipe requires separate32768-byte BSS aligned64; old131072-byte cache remains distinct.",
+      "evidence": [
+        "access-symbol-references.txt",
+        "access-map-providers.json"
+      ],
+      "unknown": "Future storage/layout/alignment/access widths not certified; no new readers/writers exist"
+    },
+    {
+      "id": "immutable_mapping",
+      "status": "PASS_DECLARATIONS_AND_STATIC_DESTINATIONS_ONLY",
+      "symbols": [
+        "recomp_dispatch_rows",
+        "recomp_dispatch_index",
+        "recomp_lookup_guest"
+      ],
+      "source": "out/night-20261201/indirect-hash/dispatch_gen.c",
+      "sha256": "83cf695390d6c8baa5fd7c885eccb674e41ba84ba5c1c573c488708635aed28a",
+      "references": [
+        {
+          "line": 75330,
+          "text": "const dispatch_row recomp_dispatch_rows[] = {"
+        },
+        {
+          "line": 150660,
+          "text": "static const uint32_t recomp_dispatch_index[262144] = {"
+        },
+        {
+          "line": 167046,
+          "text": "void *recomp_lookup_guest(uint64_t rip) {"
+        },
+        {
+          "line": 167057,
+          "text": "            return (void *)recomp_dispatch_rows[slot - 1].fn;"
+        },
+        {
+          "line": 167069,
+          "text": "        return (void *)recomp_dispatch_rows[lo].fn;"
+        }
+      ],
+      "claim": "Linked generated const rows and const index; lookup returns row fn; index read-only, rows in writable PT_LOAD .data.rel.ro after relocation. Existing75320 rows/RELR/executable destinations reused.",
+      "unknown": "Const is not hardware protection; no whole-program alias or guest-host corruption proof"
+    },
+    {
+      "id": "aliases_resets",
+      "status": "PARTIAL_NO_EXPLICIT_NAMED_RESET",
+      "symbols": [
+        "recomp_indirect_cache",
+        "__nx_dynamic"
+      ],
+      "claim": "BSS startup memset is an identified initial write. No other named cache references outside provider object among546 effective inputs; no overlapping sized symbols found if list empty.",
+      "overlapping_symbols": [],
+      "evidence": [
+        "access-symbol-references.txt",
+        "access-__nx_dynamic.dis"
+      ],
+      "unknown": "Symbol absence excludes neither generic memset nor pointer arithmetic, external debugger/DMA or erroneous writes. Reset while guests active remains forbidden and not proven impossible."
+    },
+    {
+      "id": "rebind_unload",
+      "status": "UNKNOWN_ABSOLUTE_ABSENCE",
+      "symbols": [
+        "recomp_lookup_guest",
+        "_start"
+      ],
+      "claim": "Static linked map supplies deterministic lookup; inspected tracked runtime/scripts show no named dlopen/dlclose implementation and no table/cache mutation by symbol. This is bounded evidence, not proof of no unload.",
+      "evidence": [
+        "access-source-excerpts.json",
+        "access-symbol-references.txt"
+      ],
+      "unknown": "No authoritative loader lifetime contract or exhaustive indirect/alias writer audit; unload/rebind/base change must block packed variant until excluded."
+    }
+  ],
+  "selected_inputs_rehashed": 546,
+  "source_provenance": "New dispatch objects have receipts; inherited runtime sources in access-source-excerpts.json are contextual Git blobs only, not certified source-to-selected-object bindings",
+  "limits": [
+    "No models repeated while waiting herd64 recipe",
+    "No runtime edits, compilation, link, FTP or installations",
+    "No future packed layout or Normal coherent memory mapping proof",
+    "No physical ARM publication/ASLR validation"
+  ],
+  "evidence": {
+    "inventory-probe-t1827.py": "5304558113edb9547079f39dc112fee6545ca88f9bf493065c72f1192bf53f14",
+    "access-symbol-references.txt": "c6d14023c5e992e8745c7f82b6d7b6b953c671bde74bdc7a48e47e355b3fcc22",
+    "access-_start.dis": "2b7e8f0059b0e8a3ddde349f617d5593389ed5f3e4a4c079bdc4663545abbd64",
+    "access-source-excerpts.json": "2b182cc2129b4a525f1ab91892b48d03178264da378c451fc82b746396e9d131",
+    "access-__nx_dynamic.dis": "72f86a061abd513bae5da5ac7854ef6f98c805d961741601b1e115e660d90c48",
+    "access-__libnx_init.dis": "81469ef3cd8cd916e994fce3fe9030b5cc6f4ad0632d767062611b71ef02e4e8",
+    "access-main.dis": "805e32ae2ed655a6e1ebc906afaa9766a83e67d67de95dac213c2937ec5fe688",
+    "access-runtime_thread.dis": "2f60e3a2f118b587e3995f7c6a76bac3fa1ff117e6e5dae34b78361a16171efe",
+    "access-threadStart.dis": "f09a40b7c76d6b06631b05e938130ee55d3dc3774fd2d1cda3d8ab31ef839d64",
+    "access-me1_threads_init.dis": "83fcc274a3267024f4ad41a3b630c723549fbd1bc260afc7858cc7714268346f",
+    "access-me1_thread_create.dis": "3de98dfda8604c67f0d7511e602e01fcde7d569cdef32b10b1eb9411d76a50c6",
+    "access-recomp_lookup_guest.dis": "3788ebaa7ad7290f2950b40e414b189adacf1be86f92d61418ba010c4ed50996",
+    "access-_recomp_indirect_call.dis": "be125e9699c977a3815654a7f2c71bf776e4df79e2df3d9887abe25be852f2a6",
+    "access-_recomp_indirect_jump.dis": "f5aa5e2d642a1e73ba16ef610d7818fb2a0076b3d7414130f3183b8b8282d638",
+    "access-map-providers.json": "39b0ae4153944a5330d4dfea9bee67870a631dbe3ef171c616aa9f3dab502877"
+  }
+}

@@ -1,0 +1,119 @@
+
+/mnt/v/masseffect/me1-sw2/out/night-20261201/I02-quota-native/I02-quota-native-ME1-nx2.elf:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+000000000a48f0a0 <runtime_thread>:
+ a48f0a0: d10543ff     	sub	sp, sp, #0x150
+ a48f0a4: a9027bfd     	stp	x29, x30, [sp, #0x20]
+ a48f0a8: 910083fd     	add	x29, sp, #0x20
+ a48f0ac: a90353f3     	stp	x19, x20, [sp, #0x30]
+ a48f0b0: f0009493     	adrp	x19, 0xb722000 <fibers+0xc1d28>
+ a48f0b4: 91160273     	add	x19, x19, #0x580
+ a48f0b8: a9045bf5     	stp	x21, x22, [sp, #0x40]
+ a48f0bc: a90563f7     	stp	x23, x24, [sp, #0x50]
+ a48f0c0: aa1e03f8     	mov	x24, x30
+ a48f0c4: 52800037     	mov	w23, #0x1               // =1
+ a48f0c8: 9400e026     	bl	0xa4c7160 <me1_threads_activate_main>
+ a48f0cc: f00042e0     	adrp	x0, 0xacee000 <anon.babff3ed5ba41b6aea7a56471886a9bc.7.llvm.12079279551870384636+0x330>
+ a48f0d0: b9042277     	str	w23, [x19, #0x420]
+ a48f0d4: 910f8000     	add	x0, x0, #0x3e0
+ a48f0d8: 97ffffca     	bl	0xa48f000 <mark>
+ a48f0dc: f00042e0     	adrp	x0, 0xacee000 <anon.babff3ed5ba41b6aea7a56471886a9bc.7.llvm.12079279551870384636+0x330>
+ a48f0e0: 91100000     	add	x0, x0, #0x400
+ a48f0e4: 97ffffc7     	bl	0xa48f000 <mark>
+ a48f0e8: 910003e1     	mov	x1, sp
+ a48f0ec: b0008436     	adrp	x22, 0xb514000 <__got_start__+0xa48>
+ a48f0f0: f943ded6     	ldr	x22, [x22, #0x7b8]
+ a48f0f4: d2a05e06     	mov	x6, #0x2f00000          // =49283072
+ a48f0f8: d2800807     	mov	x7, #0x40               // =64
+ a48f0fc: d53bd060     	mrs	x0, TPIDRRO_EL0
+ a48f100: d0008435     	adrp	x21, 0xb515000 <__got_start__+0x1a48>
+ a48f104: f94286b5     	ldr	x21, [x21, #0x508]
+ a48f108: f00042e2     	adrp	x2, 0xacee000 <anon.babff3ed5ba41b6aea7a56471886a9bc.7.llvm.12079279551870384636+0x330>
+ a48f10c: f2a05e07     	movk	x7, #0x2f0, lsl #16
+ a48f110: a90003e1     	stp	x1, x0, [sp]
+ a48f114: 9143bcc5     	add	x5, x6, #0xef, lsl #12  // =0xef000
+ a48f118: d2a05f64     	mov	x4, #0x2fb0000          // =50003968
+ a48f11c: 91104042     	add	x2, x2, #0x410
+ a48f120: d2801e01     	mov	x1, #0xf0               // =240
+ a48f124: 910183e0     	add	x0, sp, #0x60
+ a48f128: f9000bf5     	str	x21, [sp, #0x10]
+ a48f12c: f94002c3     	ldr	x3, [x22]
+ a48f130: 9420c2cc     	bl	0xacbfc60 <snprintf>
+ a48f134: 910183e0     	add	x0, sp, #0x60
+ a48f138: 97ffffb2     	bl	0xa48f000 <mark>
+ a48f13c: f00042e0     	adrp	x0, 0xacee000 <anon.babff3ed5ba41b6aea7a56471886a9bc.7.llvm.12079279551870384636+0x330>
+ a48f140: 91124000     	add	x0, x0, #0x490
+ a48f144: 97ffffaf     	bl	0xa48f000 <mark>
+ a48f148: f00042e0     	adrp	x0, 0xacee000 <anon.babff3ed5ba41b6aea7a56471886a9bc.7.llvm.12079279551870384636+0x330>
+ a48f14c: 91128000     	add	x0, x0, #0x4a0
+ a48f150: 97ffffac     	bl	0xa48f000 <mark>
+ a48f154: f00042e1     	adrp	x1, 0xacee000 <anon.babff3ed5ba41b6aea7a56471886a9bc.7.llvm.12079279551870384636+0x330>
+ a48f158: f00042e0     	adrp	x0, 0xacee000 <anon.babff3ed5ba41b6aea7a56471886a9bc.7.llvm.12079279551870384636+0x330>
+ a48f15c: f94002c3     	ldr	x3, [x22]
+ a48f160: aa1503e2     	mov	x2, x21
+ a48f164: 9112e021     	add	x1, x1, #0x4b8
+ a48f168: 91132000     	add	x0, x0, #0x4c8
+ a48f16c: 9400ff65     	bl	0xa4cef00 <lift_trace>
+ a48f170: f00042e0     	adrp	x0, 0xacee000 <anon.babff3ed5ba41b6aea7a56471886a9bc.7.llvm.12079279551870384636+0x330>
+ a48f174: 91134000     	add	x0, x0, #0x4d0
+ a48f178: 97ffffa2     	bl	0xa48f000 <mark>
+ a48f17c: f00042e0     	adrp	x0, 0xacee000 <anon.babff3ed5ba41b6aea7a56471886a9bc.7.llvm.12079279551870384636+0x330>
+ a48f180: 9113a000     	add	x0, x0, #0x4e8
+ a48f184: 97ffff9f     	bl	0xa48f000 <mark>
+ a48f188: 9400f196     	bl	0xa4cb7e0 <me1_native_main_start>
+ a48f18c: 35000580     	cbnz	w0, 0xa48f23c <runtime_thread+0x19c>
+ a48f190: f00042e0     	adrp	x0, 0xacee000 <anon.babff3ed5ba41b6aea7a56471886a9bc.7.llvm.12079279551870384636+0x330>
+ a48f194: 9114a000     	add	x0, x0, #0x528
+ a48f198: 97ffff9a     	bl	0xa48f000 <mark>
+ a48f19c: 97ffff41     	bl	0xa48eea0 <pf_switch_principal>
+ a48f1a0: d2800002     	mov	x2, #0x0                // =0
+ a48f1a4: d2800001     	mov	x1, #0x0                // =0
+ a48f1a8: 528000c0     	mov	w0, #0x6                // =6
+ a48f1ac: 97fffc4d     	bl	0xa48e2e0 <pf_event>
+ a48f1b0: f00042e0     	adrp	x0, 0xacee000 <anon.babff3ed5ba41b6aea7a56471886a9bc.7.llvm.12079279551870384636+0x330>
+ a48f1b4: d2800002     	mov	x2, #0x0                // =0
+ a48f1b8: d2800001     	mov	x1, #0x0                // =0
+ a48f1bc: 91152000     	add	x0, x0, #0x548
+ a48f1c0: 94016220     	bl	0xa4e7a40 <lift_terminal_record>
+ a48f1c4: f94002c1     	ldr	x1, [x22]
+ a48f1c8: d2800805     	mov	x5, #0x40               // =64
+ a48f1cc: d29e0003     	mov	x3, #0xf000             // =61440
+ a48f1d0: f2a05e05     	movk	x5, #0x2f0, lsl #16
+ a48f1d4: d2a05e04     	mov	x4, #0x2f00000          // =49283072
+ a48f1d8: f2a05fc3     	movk	x3, #0x2fe, lsl #16
+ a48f1dc: d2a05f62     	mov	x2, #0x2fb0000          // =50003968
+ a48f1e0: aa1503e0     	mov	x0, x21
+ a48f1e4: 94001c4c     	bl	0xa496314 <call_guest_prologue>
+ a48f1e8: d2800002     	mov	x2, #0x0                // =0
+ a48f1ec: d2800001     	mov	x1, #0x0                // =0
+ a48f1f0: f9021660     	str	x0, [x19, #0x428]
+ a48f1f4: 528000e0     	mov	w0, #0x7                // =7
+ a48f1f8: 97fffc3a     	bl	0xa48e2e0 <pf_event>
+ a48f1fc: f00042e0     	adrp	x0, 0xacee000 <anon.babff3ed5ba41b6aea7a56471886a9bc.7.llvm.12079279551870384636+0x330>
+ a48f200: f9421661     	ldr	x1, [x19, #0x428]
+ a48f204: aa1803fe     	mov	x30, x24
+ a48f208: d2800004     	mov	x4, #0x0                // =0
+ a48f20c: d50320ff     	xpaclri
+ a48f210: d2800003     	mov	x3, #0x0                // =0
+ a48f214: aa1e03e2     	mov	x2, x30
+ a48f218: 91158000     	add	x0, x0, #0x560
+ a48f21c: 940164c1     	bl	0xa4e8520 <lift_terminal_values>
+ a48f220: b9042677     	str	w23, [x19, #0x424]
+ a48f224: a9427bfd     	ldp	x29, x30, [sp, #0x20]
+ a48f228: a94353f3     	ldp	x19, x20, [sp, #0x30]
+ a48f22c: a9445bf5     	ldp	x21, x22, [sp, #0x40]
+ a48f230: a94563f7     	ldp	x23, x24, [sp, #0x50]
+ a48f234: 910543ff     	add	sp, sp, #0x150
+ a48f238: d65f03c0     	ret
+ a48f23c: f00042e0     	adrp	x0, 0xacee000 <anon.babff3ed5ba41b6aea7a56471886a9bc.7.llvm.12079279551870384636+0x330>
+ a48f240: 91144000     	add	x0, x0, #0x510
+ a48f244: 97ffff6f     	bl	0xa48f000 <mark>
+ a48f248: b9042677     	str	w23, [x19, #0x424]
+ a48f24c: a9427bfd     	ldp	x29, x30, [sp, #0x20]
+ a48f250: a94353f3     	ldp	x19, x20, [sp, #0x30]
+ a48f254: a9445bf5     	ldp	x21, x22, [sp, #0x40]
+ a48f258: a94563f7     	ldp	x23, x24, [sp, #0x50]
+ a48f25c: 910543ff     	add	sp, sp, #0x150
+ a48f260: d65f03c0     	ret

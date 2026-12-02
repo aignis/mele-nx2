@@ -1,0 +1,134 @@
+
+/mnt/v/masseffect/me1-sw2/out/night-20261201/I02-quota-native/I02-quota-native-ME1-nx2.elf:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+000000000ac9d900 <__nx_dynamic>:
+ ac9d900: b9400022     	ldr	w2, [x1]
+ ac9d904: aa0003e4     	mov	x4, x0
+ ac9d908: 5289e9a0     	mov	w0, #0x4f4d             // =20301
+ ac9d90c: 72a60880     	movk	w0, #0x3044, lsl #16
+ ac9d910: 6b00005f     	cmp	w2, w0
+ ac9d914: 54000a21     	b.ne	0xac9da58 <__nx_dynamic+0x158>
+ ac9d918: a9be7bfd     	stp	x29, x30, [sp, #-0x20]!
+ ac9d91c: 910003fd     	mov	x29, sp
+ ac9d920: aa0103e8     	mov	x8, x1
+ ac9d924: 69410820     	ldpsw	x0, x2, [x1, #0x8]
+ ac9d928: 8b000020     	add	x0, x1, x0
+ ac9d92c: 8b020022     	add	x2, x1, x2
+ ac9d930: eb00005f     	cmp	x2, x0
+ ac9d934: 540000c0     	b.eq	0xac9d94c <__nx_dynamic+0x4c>
+ ac9d938: cb000042     	sub	x2, x2, x0
+ ac9d93c: 52800001     	mov	w1, #0x0                // =0
+ ac9d940: a90123e4     	stp	x4, x8, [sp, #0x10]
+ ac9d944: 9400796f     	bl	0xacbbf00 <memset>
+ ac9d948: a94123e4     	ldp	x4, x8, [sp, #0x10]
+ ac9d94c: b9800500     	ldrsw	x0, [x8, #0x4]
+ ac9d950: f8606902     	ldr	x2, [x8, x0]
+ ac9d954: 8b000105     	add	x5, x8, x0
+ ac9d958: b4000402     	cbz	x2, 0xac9d9d8 <__nx_dynamic+0xd8>
+ ac9d95c: b201f3e1     	mov	x1, #-0x5555555555555556 // =-6148914691236517206
+ ac9d960: d2800007     	mov	x7, #0x0                // =0
+ ac9d964: d2800006     	mov	x6, #0x0                // =0
+ ac9d968: d2800000     	mov	x0, #0x0                // =0
+ ac9d96c: d2800003     	mov	x3, #0x0                // =0
+ ac9d970: f2955561     	movk	x1, #0xaaab
+ ac9d974: 1400000a     	b	0xac9d99c <__nx_dynamic+0x9c>
+ ac9d978: f1001c5f     	cmp	x2, #0x7
+ ac9d97c: 54000680     	b.eq	0xac9da4c <__nx_dynamic+0x14c>
+ ac9d980: f100205f     	cmp	x2, #0x8
+ ac9d984: 54000081     	b.ne	0xac9d994 <__nx_dynamic+0x94>
+ ac9d988: f94004a0     	ldr	x0, [x5, #0x8]
+ ac9d98c: 9bc17c00     	umulh	x0, x0, x1
+ ac9d990: d344fc00     	lsr	x0, x0, #4
+ ac9d994: f8410ca2     	ldr	x2, [x5, #0x10]!
+ ac9d998: b4000142     	cbz	x2, 0xac9d9c0 <__nx_dynamic+0xc0>
+ ac9d99c: f1008c5f     	cmp	x2, #0x23
+ ac9d9a0: 54000500     	b.eq	0xac9da40 <__nx_dynamic+0x140>
+ ac9d9a4: 54fffead     	b.le	0xac9d978 <__nx_dynamic+0x78>
+ ac9d9a8: f100905f     	cmp	x2, #0x24
+ ac9d9ac: 54ffff41     	b.ne	0xac9d994 <__nx_dynamic+0x94>
+ ac9d9b0: f94004a6     	ldr	x6, [x5, #0x8]
+ ac9d9b4: f8410ca2     	ldr	x2, [x5, #0x10]!
+ ac9d9b8: 8b060086     	add	x6, x4, x6
+ ac9d9bc: b5ffff02     	cbnz	x2, 0xac9d99c <__nx_dynamic+0x9c>
+ ac9d9c0: f100007f     	cmp	x3, #0x0
+ ac9d9c4: fa401804     	ccmp	x0, #0x0, #0x4, ne
+ ac9d9c8: 54000581     	b.ne	0xac9da78 <__nx_dynamic+0x178>
+ ac9d9cc: f10000df     	cmp	x6, #0x0
+ ac9d9d0: fa4018e4     	ccmp	x7, #0x0, #0x4, ne
+ ac9d9d4: 540005e1     	b.ne	0xac9da90 <__nx_dynamic+0x190>
+ ac9d9d8: b9401d01     	ldr	w1, [x8, #0x1c]
+ ac9d9dc: 5289c980     	mov	w0, #0x4e4c             // =20044
+ ac9d9e0: 72a60b20     	movk	w0, #0x3059, lsl #16
+ ac9d9e4: 6b00003f     	cmp	w1, w0
+ ac9d9e8: 54000060     	b.eq	0xac9d9f4 <__nx_dynamic+0xf4>
+ ac9d9ec: a8c27bfd     	ldp	x29, x30, [sp], #0x20
+ ac9d9f0: d65f03c0     	ret
+ ac9d9f4: b9402901     	ldr	w1, [x8, #0x28]
+ ac9d9f8: 5289c980     	mov	w0, #0x4e4c             // =20044
+ ac9d9fc: 72a62b20     	movk	w0, #0x3159, lsl #16
+ ac9da00: 6b00003f     	cmp	w1, w0
+ ac9da04: 54ffff41     	b.ne	0xac9d9ec <__nx_dynamic+0xec>
+ ac9da08: 69458500     	ldpsw	x0, x1, [x8, #0x2c]
+ ac9da0c: 52800022     	mov	w2, #0x1                // =1
+ ac9da10: cb000021     	sub	x1, x1, x0
+ ac9da14: 8b000108     	add	x8, x8, x0
+ ac9da18: aa0803e0     	mov	x0, x8
+ ac9da1c: a90107e8     	stp	x8, x1, [sp, #0x10]
+ ac9da20: 97ffdfac     	bl	0xac958d0 <svcSetMemoryPermission>
+ ac9da24: f9400fe1     	ldr	x1, [sp, #0x18]
+ ac9da28: 350006a0     	cbnz	w0, 0xac9dafc <__nx_dynamic+0x1fc>
+ ac9da2c: 52800203     	mov	w3, #0x10               // =16
+ ac9da30: f9400be0     	ldr	x0, [sp, #0x10]
+ ac9da34: 2a0303e2     	mov	w2, w3
+ ac9da38: a8c27bfd     	ldp	x29, x30, [sp], #0x20
+ ac9da3c: 17ffdfa7     	b	0xac958d8 <svcSetMemoryAttribute>
+ ac9da40: f94004a7     	ldr	x7, [x5, #0x8]
+ ac9da44: d343fce7     	lsr	x7, x7, #3
+ ac9da48: 17ffffd3     	b	0xac9d994 <__nx_dynamic+0x94>
+ ac9da4c: f94004a3     	ldr	x3, [x5, #0x8]
+ ac9da50: 8b030083     	add	x3, x4, x3
+ ac9da54: 17ffffd0     	b	0xac9d994 <__nx_dynamic+0x94>
+ ac9da58: d65f03c0     	ret
+ ac9da5c: f9400861     	ldr	x1, [x3, #0x10]
+ ac9da60: f9400062     	ldr	x2, [x3]
+ ac9da64: 8b040021     	add	x1, x1, x4
+ ac9da68: f8246841     	str	x1, [x2, x4]
+ ac9da6c: f1000400     	subs	x0, x0, #0x1
+ ac9da70: 91006063     	add	x3, x3, #0x18
+ ac9da74: 54fffac0     	b.eq	0xac9d9cc <__nx_dynamic+0xcc>
+ ac9da78: b9400861     	ldr	w1, [x3, #0x8]
+ ac9da7c: b4ffff81     	cbz	x1, 0xac9da6c <__nx_dynamic+0x16c>
+ ac9da80: f1100c3f     	cmp	x1, #0x403
+ ac9da84: 54fffec0     	b.eq	0xac9da5c <__nx_dynamic+0x15c>
+ ac9da88: 52806b20     	mov	w0, #0x359              // =857
+ ac9da8c: 9400001d     	bl	0xac9db00 <diagAbortWithResult>
+ ac9da90: 8b070cc1     	add	x1, x6, x7, lsl #3
+ ac9da94: d2800005     	mov	x5, #0x0                // =0
+ ac9da98: d2800029     	mov	x9, #0x1                // =1
+ ac9da9c: 14000009     	b	0xac9dac0 <__nx_dynamic+0x1c0>
+ ac9daa0: f8626880     	ldr	x0, [x4, x2]
+ ac9daa4: 8b020085     	add	x5, x4, x2
+ ac9daa8: 910020a5     	add	x5, x5, #0x8
+ ac9daac: 8b040000     	add	x0, x0, x4
+ ac9dab0: f8226880     	str	x0, [x4, x2]
+ ac9dab4: 910020c6     	add	x6, x6, #0x8
+ ac9dab8: eb0100df     	cmp	x6, x1
+ ac9dabc: 54fff8e0     	b.eq	0xac9d9d8 <__nx_dynamic+0xd8>
+ ac9dac0: f94000c2     	ldr	x2, [x6]
+ ac9dac4: 3607fee2     	tbz	w2, #0x0, 0xac9daa0 <__nx_dynamic+0x1a0>
+ ac9dac8: d341fc42     	lsr	x2, x2, #1
+ ac9dacc: b4000142     	cbz	x2, 0xac9daf4 <__nx_dynamic+0x1f4>
+ ac9dad0: dac00043     	rbit	x3, x2
+ ac9dad4: dac01063     	clz	x3, x3
+ ac9dad8: 9ac32127     	lsl	x7, x9, x3
+ ac9dadc: d37df063     	lsl	x3, x3, #3
+ ac9dae0: f86368a0     	ldr	x0, [x5, x3]
+ ac9dae4: ea270042     	bics	x2, x2, x7
+ ac9dae8: 8b040000     	add	x0, x0, x4
+ ac9daec: f82368a0     	str	x0, [x5, x3]
+ ac9daf0: 54ffff01     	b.ne	0xac9dad0 <__nx_dynamic+0x1d0>
+ ac9daf4: 9107e0a5     	add	x5, x5, #0x1f8
+ ac9daf8: 17ffffef     	b	0xac9dab4 <__nx_dynamic+0x1b4>
+ ac9dafc: 94000001     	bl	0xac9db00 <diagAbortWithResult>

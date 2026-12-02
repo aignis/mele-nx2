@@ -1,0 +1,140 @@
+
+/mnt/v/masseffect/me1-sw2/out/night-20261201/I02-quota-native/I02-quota-native-ME1-nx2.elf:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+0000000000000000 <_start>:
+       0: 14000020     	b	0x80 <_start+0x80>
+       4: f0 00 00 00  	.word	0x000000f0
+       8: 48 4f 4d 45  	.word	0x454d4f48
+       c: 42 52 45 57  	.word	0x57455242
+      10: 00 00 00 00  	.word	0x00000000
+      14: 00 00 00 00  	.word	0x00000000
+      18: 00 00 00 00  	.word	0x00000000
+      1c: 00 00 00 00  	.word	0x00000000
+      20: 00 00 00 00  	.word	0x00000000
+      24: 00 00 00 00  	.word	0x00000000
+      28: 00 00 00 00  	.word	0x00000000
+      2c: 00 00 00 00  	.word	0x00000000
+      30: 00 00 00 00  	.word	0x00000000
+      34: 00 00 00 00  	.word	0x00000000
+      38: 00 00 00 00  	.word	0x00000000
+      3c: 00 00 00 00  	.word	0x00000000
+      40: 00 00 00 00  	.word	0x00000000
+      44: 00 00 00 00  	.word	0x00000000
+      48: 00 00 00 00  	.word	0x00000000
+      4c: 00 00 00 00  	.word	0x00000000
+      50: 00 00 00 00  	.word	0x00000000
+      54: 00 00 00 00  	.word	0x00000000
+      58: 00 00 00 00  	.word	0x00000000
+      5c: 00 00 00 00  	.word	0x00000000
+      60: 00 00 00 00  	.word	0x00000000
+      64: 00 00 00 00  	.word	0x00000000
+      68: 00 00 00 00  	.word	0x00000000
+      6c: 00 00 00 00  	.word	0x00000000
+      70: 00 00 00 00  	.word	0x00000000
+      74: 00 00 00 00  	.word	0x00000000
+      78: 00 00 00 00  	.word	0x00000000
+      7c: 00 00 00 00  	.word	0x00000000
+      80: f100001f     	cmp	x0, #0x0
+      84: ba411824     	ccmn	x1, #0x1, #0x4, ne
+      88: 54000040     	b.eq	0x90 <_start+0x90>
+      8c: 15fbbd5f     	b	0x7eef608 <____libnx_exception_entry_veneer>
+      90: aa0003f9     	mov	x25, x0
+      94: aa0103fa     	mov	x26, x1
+      98: aa1e03fb     	mov	x27, x30
+      9c: 910003fc     	mov	x28, sp
+      a0: 10fffb00     	adr	x0, 0x0 <_start>
+      a4: 10000261     	adr	x1, 0xf0 <__nx_mod0>
+      a8: 95fbc16c     	bl	0x7ef0658 <____nx_dynamic_veneer>
+      ac: d0074509     	adrp	x9, 0xe8a2000 <mi_process_heap_main+0x1700>
+      b0: f901393c     	str	x28, [x9, #0x270]
+      b4: aa1903e0     	mov	x0, x25
+      b8: aa1a03e1     	mov	x1, x26
+      bc: aa1b03e2     	mov	x2, x27
+      c0: 95fbb41a     	bl	0x7eed128 <____libnx_init_veneer>
+      c4: d0074560     	adrp	x0, 0xe8ae000 <fsdev_fsdevices+0x1ba0>
+      c8: b94d2800     	ldr	w0, [x0, #0xd28]
+      cc: d0074561     	adrp	x1, 0xe8ae000 <fsdev_fsdevices+0x1ba0>
+      d0: f9469021     	ldr	x1, [x1, #0xd20]
+      d4: b005a8be     	adrp	x30, 0xb515000 <__got_start__+0x1a48>
+      d8: f9420bde     	ldr	x30, [x30, #0x410]
+      dc: 14028829     	b	0xa2180 <main>
+
+00000000000000e0 <__nx_exit>:
+      e0: d0074508     	adrp	x8, 0xe8a2000 <mi_process_heap_main+0x1700>
+      e4: f9413908     	ldr	x8, [x8, #0x270]
+      e8: 9100011f     	mov	sp, x8
+      ec: d61f0020     	br	x1
+
+00000000000000f0 <__nx_mod0>:
+      f0: 4d 4f 44 30  	.word	0x30444f4d
+      f4: 78 33 51 0b  	.word	0x0b513378
+      f8: 90 01 5d 0b  	.word	0x0b5d0190
+      fc: 70 cd 8e 0e  	.word	0x0e8ecd70
+     100: 7d 5c 28 0b  	.word	0x0b285c7d
+     104: 7d 5c 28 0b  	.word	0x0b285c7d
+     108: 00 00 00 00  	.word	0x00000000
+     10c: 4c 4e 59 30  	.word	0x30594e4c
+     110: c8 34 51 0b  	.word	0x0b5134c8
+     114: 98 59 51 0b  	.word	0x0b515998
+     118: 4c 4e 59 31  	.word	0x31594e4c
+     11c: 10 0f 34 0b  	.word	0x0b340f10
+     120: 10 5f 51 0b  	.word	0x0b515f10
+     124: 4c 4e 59 32  	.word	0x32594e4c
+     128: 01 00 00 00  	.word	0x00000001
+     12c: 00 00 00 00  	.word	0x00000000
+     130: 4f 55 4e 30  	.word	0x304e554f
+     134: 02 00 00 00  	.word	0x00000002
+     138: 01 00 00 00  	.word	0x00000001
+
+000000000000013c <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcEN7glslang14pool_allocatorIcEEE15_M_replace_coldEPcmPKcmm>:
+     13c: a9bc7bfd     	stp	x29, x30, [sp, #-0x40]!
+     140: 910003fd     	mov	x29, sp
+     144: d1000480     	sub	x0, x4, #0x1
+     148: a90153f3     	stp	x19, x20, [sp, #0x10]
+     14c: aa0103f3     	mov	x19, x1
+     150: aa0403f4     	mov	x20, x4
+     154: a9025bf5     	stp	x21, x22, [sp, #0x20]
+     158: aa0303f5     	mov	x21, x3
+     15c: aa0503f6     	mov	x22, x5
+     160: f9001bf7     	str	x23, [sp, #0x30]
+     164: aa0203f7     	mov	x23, x2
+     168: eb00005f     	cmp	x2, x0
+     16c: 54000149     	b.ls	0x194 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcEN7glslang14pool_allocatorIcEEE15_M_replace_coldEPcmPKcmm+0x58>
+     170: f100049f     	cmp	x4, #0x1
+     174: 54000081     	b.ne	0x184 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcEN7glslang14pool_allocatorIcEEE15_M_replace_coldEPcmPKcmm+0x48>
+     178: 39400060     	ldrb	w0, [x3]
+     17c: 39000020     	strb	w0, [x1]
+     180: 14000005     	b	0x194 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcEN7glslang14pool_allocatorIcEEE15_M_replace_coldEPcmPKcmm+0x58>
+     184: aa0403e2     	mov	x2, x4
+     188: aa0303e1     	mov	x1, x3
+     18c: aa1303e0     	mov	x0, x19
+     190: 95fbbb4e     	bl	0x7eeeec8 <__memmove_veneer>
+     194: f10002df     	cmp	x22, #0x0
+     198: fa571284     	ccmp	x20, x23, #0x4, ne
+     19c: 54000140     	b.eq	0x1c4 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcEN7glslang14pool_allocatorIcEEE15_M_replace_coldEPcmPKcmm+0x88>
+     1a0: 8b140260     	add	x0, x19, x20
+     1a4: 8b170261     	add	x1, x19, x23
+     1a8: f10006df     	cmp	x22, #0x1
+     1ac: 54000081     	b.ne	0x1bc <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcEN7glslang14pool_allocatorIcEEE15_M_replace_coldEPcmPKcmm+0x80>
+     1b0: 38776a60     	ldrb	w0, [x19, x23]
+     1b4: 38346a60     	strb	w0, [x19, x20]
+     1b8: 14000003     	b	0x1c4 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcEN7glslang14pool_allocatorIcEEE15_M_replace_coldEPcmPKcmm+0x88>
+     1bc: aa1603e2     	mov	x2, x22
+     1c0: 95fbbb42     	bl	0x7eeeec8 <__memmove_veneer>
+     1c4: eb17029f     	cmp	x20, x23
+     1c8: 54000709     	b.ls	0x2a8 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcEN7glslang14pool_allocatorIcEEE15_M_replace_coldEPcmPKcmm+0x16c>
+     1cc: 8b170276     	add	x22, x19, x23
+     1d0: 8b1402a0     	add	x0, x21, x20
+     1d4: eb0002df     	cmp	x22, x0
+     1d8: 540001c3     	b.lo	0x210 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcEN7glslang14pool_allocatorIcEEE15_M_replace_coldEPcmPKcmm+0xd4>
+     1dc: f100069f     	cmp	x20, #0x1
+     1e0: 54000081     	b.ne	0x1f0 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcEN7glslang14pool_allocatorIcEEE15_M_replace_coldEPcmPKcmm+0xb4>
+     1e4: 394002a0     	ldrb	w0, [x21]
+     1e8: 39000260     	strb	w0, [x19]
+     1ec: 1400002f     	b	0x2a8 <_ZNSt7__cxx1112basic_stringIcSt11char_traitsIcEN7glslang14pool_allocatorIcEEE15_M_replace_coldEPcmPKcmm+0x16c>
+     1f0: f9401bf7     	ldr	x23, [sp, #0x30]
+     1f4: aa1403e2     	mov	x2, x20
+     1f8: aa1503e1     	mov	x1, x21
+     1fc: aa1303e0     	mov	x0, x19

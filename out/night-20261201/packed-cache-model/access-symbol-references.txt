@@ -1,0 +1,9 @@
+/mnt/v/masseffect/me1-sw2/out/night-20261201/quota-native/bare_dispatch_guest.o:0000000000000000 B recomp_indirect_cache
+/mnt/v/masseffect/me1-sw2/out/night-20261201/quota-native/bare_dispatch_guest.o:                 U recomp_lookup_guest
+/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hash/dispatch_gen.o:0000000000000000 r recomp_dispatch_index
+/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hash/dispatch_gen.o:0000000000000000 D recomp_dispatch_rows
+/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hash/dispatch_gen.o:0000000000000000 T recomp_lookup_guest
+/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/sw_libc_shims.o:                 U recomp_lookup_guest
+/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/lift_threads.o:                 U recomp_lookup_guest
+/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/lift_nro_io.o:                 U _start
+/opt/devkitpro/libounce/lib/libounce.a:switch_crt0.o:0000000000000000 T _start
