@@ -35,7 +35,7 @@ for row in rows:
  for line in subprocess.check_output(['aarch64-linux-gnu-nm','--defined-only',row['object']],text=True).splitlines():
   p=line.split()
   if len(p)==3 and p[2].startswith('_fn_0x'):defs.add(p[2])
-text=(D/'dispatch_gen.c').read_text();table=set(re.findall(r'^void (_fn_0x[0-9a-f]+)\(void\);',text,re.M));assert table==defs,(len(table),len(defs))
+text=(D/'dispatch_gen.c').read_text();old_dispatch=(R/'out/t2256-f3-complete/dispatch/dispatch_gen.c').read_text();assert text==old_dispatch,'Global dispatch changed';table=set(re.findall(r'^void (_fn_0x[0-9a-f]+)\(void\);',text,re.M));assert table==defs,(len(table),len(defs))
 support=[]
 header=W/'runtime/bare/guest_context_abi.h';blob=subprocess.check_output(['git','-C',str(W),'show',commit+':runtime/bare/guest_context_abi.h']);assert header.read_bytes().replace(b'\r\n',b'\n')==blob;header.write_bytes(blob)
 for target,compiler in [('switch','/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc'),('thor','aarch64-linux-gnu-gcc')]:
