@@ -1,0 +1,18 @@
+
+/mnt/v/masseffect/me1-sw2/out/night-20261201/I06-packed-cache/I06-packed-cache-ME1-nx2.elf:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+000000000a4f69b0 <__libgcc_arm_za_disable>:
+ a4f69b0: d000514e     	adrp	x14, 0xaf20000 <filelist_end+0xd6f>
+ a4f69b4: 394fa1ce     	ldrb	w14, [x14, #0x3e8]
+ a4f69b8: 3400012e     	cbz	w14, 0xa4f69dc <__libgcc_arm_za_disable+0x2c>
+ a4f69bc: d503201f     	nop
+ a4f69c0: b40000ee     	cbz	x14, 0xa4f69dc <__libgcc_arm_za_disable+0x2c>
+ a4f69c4: a9bf7bfd     	stp	x29, x30, [sp, #-0x10]!
+ a4f69c8: 910003fd     	mov	x29, sp
+ a4f69cc: 94000005     	bl	0xa4f69e0 <__libgcc_arm_tpidr2_save>
+ a4f69d0: d503201f     	nop
+ a4f69d4: d503447f     	smstop	za
+ a4f69d8: a8c17bfd     	ldp	x29, x30, [sp], #0x10
+ a4f69dc: d65f03c0     	ret

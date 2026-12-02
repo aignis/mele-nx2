@@ -1,0 +1,177 @@
+{
+  "task": "T1856",
+  "status": "PASS_ISA_ONLY",
+  "verdict": "PASS",
+  "global_pass": false,
+  "utc": "2026-12-02T03:53:31.065695+00:00",
+  "hashes": {
+    "artifacts": {
+      "nro": "036d90b1398ff3e9246cd9e079c51796e6aef969d7eb86bdc33766b338883b0a",
+      "elf_raw": "93b8ee999736ef7f30ddd04f9bc5c596d5f39b7a388e10e1572f4ac1fd4c3baa",
+      "elf_final": "d738caca77c58bc799c0e45b60b26cf5edaae789afe226f6d84cae1a7faa5ae9",
+      "map": "81bd948cbacf38a121c88ed7c5e1b9cf327b33de9029f42195ca78d38a65c1ab",
+      "nacp": "4d6c52fac33aa0e2ba81b6d82cd1614d5c4f939ffd276a07a88e0ffa009f19a4"
+    },
+    "verification": "906abcf59804580eee2ffc0d6def5505e92fc7d7a3f4185dbaa18347ba1eb445",
+    "parent_isa": "f9d8db0aadb39eb1e211f292d26066d8564694617e63d86d5b5263e17d93e7dc",
+    "recipe": "d8b7ee912cd0bb42d80a78764dbc978bd68eafae04c1b59bf8b3a296673ad346"
+  },
+  "scope": "HASH_INHERITED_I02_PLUS_CHANGED_ASM_RELOCATION_REPLAY_AND_FULL_FINAL_SCAN",
+  "full_elf_audit": {
+    "decoded_words": 44266830,
+    "executable_sections": [
+      "Disassembly of section .fini:",
+      "Disassembly of section .init:",
+      "Disassembly of section .text:"
+    ],
+    "mode": "full llvm-objdump -d; no symbol/address filter",
+    "elf": "/mnt/v/masseffect/me1-sw2/out/night-20261201/I06-packed-cache/I06-packed-cache-ME1-nx2.elf",
+    "prohibited": [],
+    "observed_sme_sve": [
+      [
+        "__libgcc_arm_za_disable",
+        "a4f69d4: d503447f     \tsmstop\tza"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6a14: e1206200     \tstr\tza[w15, 0], [x16]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6a18: e1206201     \tstr\tza[w15, 1], [x16, #0x1, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6a1c: e1206202     \tstr\tza[w15, 2], [x16, #0x2, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6a20: e1206203     \tstr\tza[w15, 3], [x16, #0x3, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6a24: e1206204     \tstr\tza[w15, 4], [x16, #0x4, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6a28: e1206205     \tstr\tza[w15, 5], [x16, #0x5, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6a2c: e1206206     \tstr\tza[w15, 6], [x16, #0x6, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6a30: e1206207     \tstr\tza[w15, 7], [x16, #0x7, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6a34: e1206208     \tstr\tza[w15, 8], [x16, #0x8, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6a38: e1206209     \tstr\tza[w15, 9], [x16, #0x9, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6a3c: e120620a     \tstr\tza[w15, 10], [x16, #0xa, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6a40: e120620b     \tstr\tza[w15, 11], [x16, #0xb, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6a44: e120620c     \tstr\tza[w15, 12], [x16, #0xc, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6a48: e120620d     \tstr\tza[w15, 13], [x16, #0xd, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6a4c: e120620e     \tstr\tza[w15, 14], [x16, #0xe, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6a50: e120620f     \tstr\tza[w15, 15], [x16, #0xf, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6a58: 04305a10     \taddsvl\tx16, x16, #0x10"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6a70: 04e0e3f0     \tcntd\tx16"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6a78: d503467f     \tsmstop"
+      ]
+    ],
+    "note": "Compare guarded libgcc and unwinder cntd instructions against accepted 08; five unwinder cntd have no proven guard."
+  },
+  "guards": {
+    "readonly_zero": true,
+    "address": "0xaf203e8",
+    "proofs": [
+      {
+        "symbol": "__arm_za_disable",
+        "entry": "0xa4f69b0",
+        "guard_address": "0xaf203e8",
+        "branch_to_ret": "0xa4f69dc"
+      },
+      {
+        "symbol": "__arm_tpidr2_save",
+        "entry": "0xa4f69e0",
+        "guard_address": "0xaf203e8",
+        "branch_to_ret": "0xa4f6a64"
+      }
+    ]
+  },
+  "preservation": {
+    "total": 546,
+    "unchanged": 545,
+    "changed": [
+      "bare_dispatch_guest.o ON"
+    ]
+  },
+  "evidence": {
+    "out/night-20261201/I06-packed-cache/isa-evidence-t1856/binding.py": "098f98608ed596b3f85cbac69cbb539b9a165dd1575120d43e500d02d1e001c7",
+    "out/night-20261201/I06-packed-cache/isa-evidence-t1856/scan.py": "5d06157aa896daf18ecb95d851924fbb81673b1a8cc527159337f1c2acef4911",
+    "out/night-20261201/I06-packed-cache/isa-evidence-t1856/packed-binding.py": "8468eb89b73c30d387bff719847b09d4cbb4e3ec95d25bf04244f8c5926b1bc2",
+    "out/night-20261201/I06-packed-cache/isa-evidence-t1856/input-preservation.json": "b77e73d06d02e6b28333bd27b221d959a8d827ff52bb13c025cea2c708e7f0d5",
+    "out/night-20261201/I06-packed-cache/isa-evidence-t1856/nro-elf-binding.json": "24326e3d2c457b2ef8f746f45f8607a800af722fa957e8e960f7dd370d20550b",
+    "out/night-20261201/I06-packed-cache/isa-evidence-t1856/segment-coverage.json": "5e4454baa6d57dd97c33dc5bc67412426bc15d58ade3cfc2e5ae05c74d07bca8",
+    "out/night-20261201/I06-packed-cache/isa-evidence-t1856/linked-dispatcher.json": "d9134ac5056ae8d20ed566699486c515aca20e288cf48da4c8e646b486a5c0cb",
+    "out/night-20261201/I06-packed-cache/isa-evidence-t1856/linked-table-index.json": "f66484e0ac2492f0d10435a12d863f2cf90199a2ca0b5b8e7558032eb5cf50b9",
+    "out/night-20261201/I06-packed-cache/isa-evidence-t1856/libgcc-final.json": "19328e1f6e5c84a1885759ff33357b6d1c118acd4e79e4f1aff7da02792e0ad2",
+    "out/night-20261201/I06-packed-cache/isa-evidence-t1856/full-elf.log": "61901e344ac365f42c832645f639397d04928137b47028c4251d63d101ccf429",
+    "out/night-20261201/I06-packed-cache/isa-evidence-t1856/linked-quota-dispatch.json": "f685aeb6edba5046068b1aae9a0605837ba3c950dddf335987a1148934324dce",
+    "out/night-20261201/I06-packed-cache/isa-evidence-t1856/packed64.py": "d504b7c68a4e12758d496307d20affb57a448074da0fa466a533b054a65a7ce6",
+    "out/night-20261201/I06-packed-cache/isa-evidence-t1856/packed64.json": "cc678d24d0cc3e5a1b6689bced273a4f327a4264a9f723fd5edb8e2705740a5e",
+    "out/night-20261201/I06-packed-cache/isa-evidence-t1856/final.py": "ebe11fc7b2a02089cc4eb7720fb5284f00b868e4f1202334ac554ff58ce8d8e4",
+    "out/night-20261201/I06-packed-cache/isa-evidence-t1856/publish.py": "82eec872416dedb49c5e086f034f9a5c5a39d352c6fa8c9e861fbba757918d8c",
+    "out/night-20261201/I06-packed-cache/isa-evidence-t1856/isa.json": "74da6e08447561a84386f098e75da52d8127af0f33afc2efe4b44499b2b1ebec",
+    "out/night-20261201/I06-packed-cache/isa-evidence-t1856/coverage.json": "e638535f22a64facea0974b96b20febc276fb4c794c56f86b277c7e7e1fc27bd",
+    "out/night-20261201/I06-packed-cache/isa-evidence-t1856/raw-word-scan.json": "e55c79412026696d8006ee61addd09a33e1f608eec3bb8d94df2b8312e43b1f9",
+    "out/night-20261201/I06-packed-cache/isa-evidence-t1856/__arm_za_disable.dis": "789a559a8598aae4d117a067e1ab766d56adb0865a0630bcc202b68d48583f77",
+    "out/night-20261201/I06-packed-cache/isa-evidence-t1856/__arm_tpidr2_save.dis": "5c0b0fcfea0840d1f9ec0c3070cb9e70ba69fe2549f368e00c4cb7e884f28852",
+    "out/night-20261201/I06-packed-cache/isa-evidence-t1856/guards.json": "1f68269db4d77f303e65472d0b3b4de9d0452c8733c5f3a1ed6c2b97675ecf53",
+    "out/night-20261201/I06-packed-cache/isa-evidence-t1856/object-isa.json": "666653376c4ac19449101e3c1bd35578e82d930a336a0a8dbc380e179971de36",
+    "out/night-20261201/I06-packed-cache/isa-evidence-t1856/packed-final.dis": "f0ce89b506ed6b8ab4da6e53110f6427ad5bee8e2a0181894b5db7e4174a02bb",
+    "out/night-20261201/I06-packed-cache/isa-evidence-t1856/packed-access64.json": "e05d33fffdfec6cd64f7123a14aab291306d8c9faaafa909882850570cf3ae05"
+  },
+  "candidate_modified": false,
+  "physical_validation": false,
+  "limits": [
+    "ISA only; functional correctness, weak ordering, lifetime and performance are separate",
+    "PARTIAL_DIAGNOSTIC inherited source-object provenance; no global PASS",
+    "20 SME/SVE observations exclusively in independently revalidated readonly-zero guarded libgcc helpers; no unwinder cntd exception",
+    "Final libgcc five-patch replay exact; no parent address inheritance",
+    "ELF mapped bytes match NRO except generated first128-byte header; alignment padding zero",
+    "All changed ASM text relocations replayed, including TLS ABI TCB16; 75320 full64 keys/RVAs and executable destinations checked",
+    "Prepublication evidence in preconstructor-publication.json; sole independent review pending Investigator permission block",
+    "No build, banks, FTP or physical validation"
+  ]
+}

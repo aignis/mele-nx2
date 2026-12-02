@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "accesses": [
+    " a4965f8: f9400222     \tldr\tx2, [x17]",
+    " a49675c: f9000086     \tstr\tx6, [x4]",
+    " a496844: f9400222     \tldr\tx2, [x17]",
+    " a4969a8: f9000086     \tstr\tx6, [x4]"
+  ],
+  "word_bytes": 8,
+  "object_text_all_relocations_replayed": true
+}

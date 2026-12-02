@@ -1,0 +1,46 @@
+
+/mnt/v/masseffect/me1-sw2/out/night-20261201/I06-packed-cache/I06-packed-cache-ME1-nx2.elf:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+000000000a4f69e0 <__libgcc_arm_tpidr2_save>:
+ a4f69e0: d000514e     	adrp	x14, 0xaf20000 <filelist_end+0xd6f>
+ a4f69e4: 394fa1ce     	ldrb	w14, [x14, #0x3e8]
+ a4f69e8: 340003ee     	cbz	w14, 0xa4f6a64 <__libgcc_arm_tpidr2_save+0x84>
+ a4f69ec: d503201f     	nop
+ a4f69f0: b40003ae     	cbz	x14, 0xa4f6a64 <__libgcc_arm_tpidr2_save+0x84>
+ a4f69f4: 794015cf     	ldrh	w15, [x14, #0xa]
+ a4f69f8: b9400dd0     	ldr	w16, [x14, #0xc]
+ a4f69fc: 2a1001ef     	orr	w15, w15, w16
+ a4f6a00: 3500034f     	cbnz	w15, 0xa4f6a68 <__libgcc_arm_tpidr2_save+0x88>
+ a4f6a04: f94001d0     	ldr	x16, [x14]
+ a4f6a08: b40002f0     	cbz	x16, 0xa4f6a64 <__libgcc_arm_tpidr2_save+0x84>
+ a4f6a0c: 794011d1     	ldrh	w17, [x14, #0x8]
+ a4f6a10: 340002b1     	cbz	w17, 0xa4f6a64 <__libgcc_arm_tpidr2_save+0x84>
+ a4f6a14: e1206200     	str	za[w15, 0], [x16]
+ a4f6a18: e1206201     	str	za[w15, 1], [x16, #0x1, mul vl]
+ a4f6a1c: e1206202     	str	za[w15, 2], [x16, #0x2, mul vl]
+ a4f6a20: e1206203     	str	za[w15, 3], [x16, #0x3, mul vl]
+ a4f6a24: e1206204     	str	za[w15, 4], [x16, #0x4, mul vl]
+ a4f6a28: e1206205     	str	za[w15, 5], [x16, #0x5, mul vl]
+ a4f6a2c: e1206206     	str	za[w15, 6], [x16, #0x6, mul vl]
+ a4f6a30: e1206207     	str	za[w15, 7], [x16, #0x7, mul vl]
+ a4f6a34: e1206208     	str	za[w15, 8], [x16, #0x8, mul vl]
+ a4f6a38: e1206209     	str	za[w15, 9], [x16, #0x9, mul vl]
+ a4f6a3c: e120620a     	str	za[w15, 10], [x16, #0xa, mul vl]
+ a4f6a40: e120620b     	str	za[w15, 11], [x16, #0xb, mul vl]
+ a4f6a44: e120620c     	str	za[w15, 12], [x16, #0xc, mul vl]
+ a4f6a48: e120620d     	str	za[w15, 13], [x16, #0xd, mul vl]
+ a4f6a4c: e120620e     	str	za[w15, 14], [x16, #0xe, mul vl]
+ a4f6a50: e120620f     	str	za[w15, 15], [x16, #0xf, mul vl]
+ a4f6a54: 110041ef     	add	w15, w15, #0x10
+ a4f6a58: 04305a10     	addsvl	x16, x16, #0x10
+ a4f6a5c: 6b0f023f     	cmp	w17, w15
+ a4f6a60: 54fffda8     	b.hi	0xa4f6a14 <__libgcc_arm_tpidr2_save+0x34>
+ a4f6a64: d65f03c0     	ret
+ a4f6a68: a9be7bfd     	stp	x29, x30, [sp, #-0x20]!
+ a4f6a6c: 910003fd     	mov	x29, sp
+ a4f6a70: 04e0e3f0     	cntd	x16
+ a4f6a74: f9000bf0     	str	x16, [sp, #0x10]
+ a4f6a78: d503467f     	smstop
+ a4f6a7c: 97ff7395     	bl	0xa4d38d0 <__wrap_abort>

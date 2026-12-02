@@ -1,0 +1,66 @@
+{
+  "status": "PASS",
+  "storage_hidden_aligned64": true,
+  "payload_bytes": 32768,
+  "start_hidden_zero": true,
+  "rows": 75320,
+  "keys_full64_range": [
+    32,
+    41458800
+  ],
+  "rva_full64_range": [
+    679684,
+    172547336
+  ],
+  "executable_aligned_targets": true,
+  "payload_relocations": [
+    {
+      "offset": "0x30",
+      "type": 275,
+      "symbol": "recomp_indirect_packed_cache",
+      "target": "0xb759800"
+    },
+    {
+      "offset": "0x34",
+      "type": 277,
+      "symbol": "recomp_indirect_packed_cache",
+      "target": "0xb759800"
+    },
+    {
+      "offset": "0x194",
+      "type": 275,
+      "symbol": "recomp_indirect_packed_cache",
+      "target": "0xb759800"
+    },
+    {
+      "offset": "0x198",
+      "type": 277,
+      "symbol": "recomp_indirect_packed_cache",
+      "target": "0xb759800"
+    },
+    {
+      "offset": "0x27c",
+      "type": 275,
+      "symbol": "recomp_indirect_packed_cache",
+      "target": "0xb759800"
+    },
+    {
+      "offset": "0x280",
+      "type": 277,
+      "symbol": "recomp_indirect_packed_cache",
+      "target": "0xb759800"
+    },
+    {
+      "offset": "0x3e0",
+      "type": 275,
+      "symbol": "recomp_indirect_packed_cache",
+      "target": "0xb759800"
+    },
+    {
+      "offset": "0x3e4",
+      "type": 277,
+      "symbol": "recomp_indirect_packed_cache",
+      "target": "0xb759800"
+    }
+  ]
+}
