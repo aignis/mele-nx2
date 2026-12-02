@@ -1,7 +1,7 @@
 from pathlib import Path
-import subprocess,json,hashlib,shutil,struct,tarfile,io
+import sys,subprocess,json,hashlib,shutil,struct,tarfile,io
 R=Path('/mnt/v/masseffect/me1-sw2');W=R/'out/wt-e2-fixed';O=R/'out/t2039-thor-f1';O.mkdir(exist_ok=True);B=Path('/tmp/me1-build/t2039');B.mkdir(exist_ok=True,parents=True);S=B/'source';S.mkdir(exist_ok=True)
-C='CURRENT_COMMIT';sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+C=sys.argv[1];sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 assert shutil.disk_usage('/mnt/c').free>40e9 and shutil.disk_usage('/mnt/v').free>40e9
 with tarfile.open(fileobj=io.BytesIO(subprocess.check_output(['git','-C',str(R),'archive',C,'runtime','scripts/t2039','scripts/t1987']))) as f:f.extractall(S,filter='data')
 incs=['-I'+str(p) for p in [S/'scripts/t2039',Path('/home/icasula/e2-t1178-hle-thor/runtime/switch/source'),S/'runtime/switch/source',S/'runtime/switch/savedata',S/'runtime/bare',R/'out/codex-imports/final',R/'out/pd3-gen',R/'out/lift-gen']]
