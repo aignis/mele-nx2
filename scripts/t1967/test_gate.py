@@ -1,4 +1,4 @@
-﻿"""Exercise linked ELF gate with code and inline data, plus malformed hook rejection."""
+"""Exercise linked ELF gate with code and inline data, plus malformed hook rejection."""
 from pathlib import Path
 import subprocess,json
 from verify_elf import check
@@ -11,4 +11,4 @@ for called in [False,True]:
  subprocess.run([cc,'-nostdlib','-Wl,-e,_start',str(src),'-o',str(elf)],check=True)
  r=check(elf);assert r['pf_bridge_calls']==int(called),r;results.append(r)
  bad=b'    // PF BEGIN\n    bl pf_bridge\n    // PF END\n';assert PAT.sub(b'',bad)==bad
- out=Path('/mnt/v/masseffect/me1-sw2/out/t1967/gate-tests.json');out.write_text(json.dumps(dict(status='PASS',cases=results,malformed_hook_not_removed=True),indent=2)+'\n');print('PASS linked clean/calling/data gates and malformed hook')
+out=Path('/mnt/v/masseffect/me1-sw2/out/t1967/gate-tests.json');out.write_text(json.dumps(dict(status='PASS',cases=results,malformed_hook_not_removed=True),indent=2)+'\n');print('PASS linked clean/calling/data gates and malformed hook')
