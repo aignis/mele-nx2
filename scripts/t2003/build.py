@@ -11,7 +11,7 @@ for u in recipe['units']:
  cmd=u['command'];src=pathlib.Path(cmd[cmd.index('-c')+1]);obj=pathlib.Path(cmd[cmd.index('-o')+1]);dep=pathlib.Path(cmd[cmd.index('-MF')+1]);gp=src.relative_to(R).as_posix()
  # Discover and snapshot all real compiler dependencies before compilation.
  probe=cmd.copy(); probe[probe.index('-c')]='-M';probe[probe.index('-o')+1]=str(W/'dependencies.txt')
- subprocess.run(probe,cwd=W,check=True,stdout=subprocess.DEVNULL,stderr=subprocess.PIPE)
+ result=subprocess.run(probe,cwd=W,stdout=subprocess.DEVNULL,stderr=subprocess.PIPE);assert result.returncode==0,result.stderr.decode()[-2000:]
  deps=dep.read_text().replace('\\\n',' ').split(':',1)[1].split()
  before={p:sha(p) for p in deps if pathlib.Path(p).is_file()}; headers=[(pathlib.Path(p).relative_to(R).as_posix(),p) for p in before if pathlib.Path(p).is_relative_to(R) and p!=str(src)]
  rec=O/(u['unit']+'.receipt.json')
