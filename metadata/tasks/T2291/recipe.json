@@ -1,0 +1,89 @@
+{
+  "task": "T2291",
+  "status": "WAIT_E1_OWN_REGISTRY_ENUMERATION_NO_FINAL_LINK",
+  "base_commit": "1f653dabe56586065005bc3a778d85a79a83cdb6",
+  "reference_NRO": {
+    "path": "out/t2248-diagnostic/F2-hilos-ABI2-ME1.nro",
+    "bytes": 182775864,
+    "sha256": "95e1763093c174dc67b7f1719813e5c2b6aa013fdabc486cbaa754a837c415b0"
+  },
+  "base_link": "metadata/tasks/T2248/link-command.json",
+  "base_inputs": "metadata/tasks/T2248/link-index.json",
+  "base_inputs_blob_sha256": "d879ea77b44e264eef373ac5522d3f038c7f0222977169fff895924ce7247d86",
+  "source_commit": "06ddc9301fe642d99884b243a1e11d02e5bc7ca4",
+  "menu_delivery": "9be953eaac21c5353352266368835fc94d84ff04",
+  "closure": [
+    "lift_overlay.o"
+  ],
+  "configuration": {
+    "LIFT_RUNTIME_TRACE": 1,
+    "T2217_TRACE": 1,
+    "profiler": "Original old-profiler OFF archive",
+    "interval": 0
+  },
+  "menu_object": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t2283-diag-menu/lift_overlay.o",
+    "sha256": "53189b6d2cc938be67faa972ee21915b7fb7bba6b058548fa3d592af4de3e317",
+    "receipt": "/mnt/v/masseffect/me1-sw2/out/t2283-diag-menu/lift_overlay.o.receipt.json",
+    "receipt_sha256": "63f2e8d2489320838f4809df674aa489d3b2f86d99e8a40db328e95fcb0f1059",
+    "replaces": "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/lift_overlay.o",
+    "previous_sha256": "894ffc66ae17fbe8766aff492aaed105e1852740f5407cdcf9ce247a8096beb6"
+  },
+  "SVC_reservation": "Accept only final published E1 registry-based enumeration correction and its accredited consumer closure; no debug-SVC enumeration or hinted-only fallback.",
+  "composition": [
+    "Clone exact diagnostic T2248 link command and all input hashes; replace menu and only final accredited E1 fix closure.",
+    "Retain diagnostic runtime trace wrappers, ABI2 renderer and corpus. Do not select bindings T2271 archive or F3/T2262 OFF objects.",
+    "Fresh clean diagnostic link under new filename after E1 final receipt; never overwrite approved bindings or prior diagnostic.",
+    "Revalidate ABI and native thread/SVC argument contracts, map providers, all retained hashes, QEMU/check_nro/global_gate; one review and ISA parallel before FTP. Auditor parallel/post-upload under811.",
+    "Capture remains explicit bounded60s OFF/ON/OFF and cfg0; visibility improvement is not a fix or explanation for the SVC crash."
+  ],
+  "pending": [
+    "Final E1 own-registry enumeration fix not received",
+    "Same-production-path activation receipt not received",
+    "No corrected diagnostic NRO linked"
+  ],
+  "decision": 812,
+  "integration_base": "547b10c364582d0fac7838058ea0d4e37115db21",
+  "supersedes": "T2286 SVC receipt requirements; menu object T2283 remains frozen, no previous envIsSyscallHinted-only candidate allowed.",
+  "enumeration_contract": {
+    "source": "Own threadCreate/threadClose registry with native TID/handle, entry, role, generation, retirement and explicit capacity/loss/query errors.",
+    "forbidden": [
+      "svcGetThreadList in any reachable sampling/activation path",
+      "Debug SVC calls in any reachable sampling/activation path",
+      "envIsSyscallHinted as the sole fix while retaining debug enumeration",
+      "Untracked native threads silently treated as zero CPU or claimed as all kernel threads"
+    ],
+    "coverage": "Registry-observed lifetimes only; wrappers bypassed or pre-registration native threads remain outside demonstrated inventory. No kernel-wide completeness claim without independent authorized evidence.",
+    "calls_audit": "Record source and decoded-call witnesses for production activation/sampler/registry path. Unused libnx export symbols alone neither demonstrate nor refute a reachable call.",
+    "closure": "E1 explicit old/new object/source/header hashes, ABI contract, complete consumer dependencies and compile_with_receipt records; rebuild menu if shared ABI changes invalidate frozen headers."
+  },
+  "activation_gate": {
+    "required_before_FTP": true,
+    "environment": "Thor or bank, explicitly identified; no Thor reservation until source delivery is complete.",
+    "same_path": [
+      "actual menu activation action",
+      "actual capture worker/controller step",
+      "actual initial/periodic/final thread/native snapshot",
+      "actual new registry collector and lifecycle registration/retirement",
+      "actual shared ABI2 Arm/Read/Stop/seal/drain and export path"
+    ],
+    "evidence": [
+      "Bind production source/headers, macro configuration, generator/toolchain where applicable, compile receipts and source/object hashes to the candidate closure.",
+      "Record starting inventory, created/closed/reused identities and generations, attempted/recorded/lost counters, errors and persisted event consistency.",
+      "Test successful activation, Stop/drain/export, unavailable CPU-query path and overflow/loss/error reporting; no illegal debug SVC attempted.",
+      "Label platform primitives/doubles and limits; a standalone collector implementation or ABI2 double alone does not demonstrate the complete candidate activation path.",
+      "If candidate source/object closure changes after the witness, demonstrate equivalence or renew the affected same-path evidence."
+    ],
+    "scope": "Pre-upload functional witness only; not physical Switch overhead, universal CPU coverage or causal critical path."
+  },
+  "candidate_gates": [
+    "Final E1 own-registry delivery and complete ABI/consumer/provenance closure",
+    "Clean diagnostic-only link from1f653dab+menu+E1 fix, retain all other inputs by hash",
+    "QEMU/check_nro and explicit global call gate",
+    "Single review T2285 and ISA in parallel, tied to exact artifact hashes",
+    "Decision812 same-production-path activation witness before FTP",
+    "Decision811 Auditor parallel or post-upload, nonblocking"
+  ],
+  "bindings_independent": true,
+  "F3_unchanged": true
+}
