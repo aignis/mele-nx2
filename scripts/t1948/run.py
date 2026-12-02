@@ -3,7 +3,11 @@ from pathlib import Path
 import json,hashlib,subprocess,shlex,time,datetime,uuid,shutil
 R=Path('V:/masseffect/me1-sw2');O=R/'out/t1951-thor-console-load';adb='C:/Users/halco/AppData/Local/Android/Sdk/platform-tools/adb.exe';serial='ff1a3e43'
 DEADLINE=datetime.datetime(2026,12,2,11,10,tzinfo=datetime.timezone.utc).timestamp()
-sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def sha(p):
+ h=hashlib.sha256()
+ with Path(p).open('rb') as f:
+  for b in iter(lambda:f.read(1024*1024),b''):h.update(b)
+ return h.hexdigest()
 def remaining():return int(DEADLINE-time.time())
 def call(args,timeout=680):
  p=subprocess.run([adb,'-s',serial,*args],capture_output=True,text=True,timeout=timeout)
@@ -38,7 +42,9 @@ local=O/'run.sh';local.write_bytes(script.encode());call(['push',str(local),remo
 shutil.copyfile(O/'manifest.json',O/'launch-manifest.json');(O/'game-attempt.launched').write_text(remote+'\n');shell('sh '+remote+'/run.sh');d=O/'device';d.mkdir(exist_ok=True)
 for name in ['startup.log','runner.log','runner.pid','guest.pid','returncode','stop-reason','runner.complete','start-utc','end-utc']:call(['pull',remote+'/'+name,str(d/name)])
 call(['pull',remote+'/savedata',str(d/'savedata-after')]);verify_local()
-log=(d/'startup.log').read_text(encoding='utf-8',errors='replace');lines=log.splitlines();assert (d/'runner.complete').exists()
+prefixes=('T1935_FATAL','HOST_BLOCK_FAULT','T1943_ENUM','T1943_SAVE_ENUM','T1943_HLE sceSaveData','T1943_FILE','PAD_SCRIPT','T1943_PAD_BUFFER','T1948_')
+with (d/'startup.log').open(encoding='utf-8',errors='replace') as f:lines=[x.rstrip('\n') for x in f if x.startswith(prefixes)]
+assert (d/'runner.complete').exists()
 proof=dict(task='T1951',serial=serial,remote=remote,deadline_utc='2026-12-02T11:10:00Z',watchdog_seconds=seconds,source_manifest_sha256=sha(O/'launch-manifest.json'),source_inventory_sha256=sha(O/'save-inventory.json'),binary_sha256=sha(exe),environment=env,returncode=(d/'returncode').read_text().strip(),stop_reason=(d/'stop-reason').read_text().strip(),start_utc=(d/'start-utc').read_text().strip(),end_utc=(d/'end-utc').read_text().strip(),startup_log_sha256=sha(d/'startup.log'),fatal_lines=[x for x in lines if x.startswith(('T1935_FATAL','HOST_BLOCK_FAULT'))],enum_lines=[x for x in lines if x.startswith(('T1943_ENUM','T1943_SAVE_ENUM'))],savedata_lines=[x for x in lines if x.startswith('T1943_HLE sceSaveData')],file_lines=[x for x in lines if x.startswith('T1943_FILE')],pad_edges=[x for x in lines if x.startswith('PAD_SCRIPT')],pad_masks=sorted(set(x.split('buttons=')[1].split()[0] for x in lines if x.startswith('T1943_PAD_BUFFER'))),originals_unchanged=True,local_working_seed_unchanged=True,claims=dict(Normandy=False,restored=False,sampling=False),scope='Only console-save working copy and CROSS-only intervals; no alternate route, renderer or NRO')
 proof['witness_lines']=[x for x in lines if x.startswith('T1948_')]
 if any(x.startswith('T1948_IDENTITY') for x in lines):

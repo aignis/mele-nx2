@@ -1,0 +1,41 @@
+"""One bounded console-save working-copy attempt; CROSS only, no dialog response."""
+from pathlib import Path
+import json,hashlib,subprocess,shlex,time,datetime,uuid,shutil
+R=Path('V:/masseffect/me1-sw2');O=R/'out/t1951-thor-console-load';adb='C:/Users/halco/AppData/Local/Android/Sdk/platform-tools/adb.exe';serial='ff1a3e43'
+DEADLINE=datetime.datetime(2026,12,2,11,10,tzinfo=datetime.timezone.utc).timestamp()
+def sha(p):
+ h=hashlib.sha256()
+ with Path(p).open('rb') as f:
+  for b in iter(lambda:f.read(1024*1024),b''):h.update(b)
+ return h.hexdigest()
+def remaining():return int(DEADLINE-time.time())
+def call(args,timeout=680):
+ p=subprocess.run([adb,'-s',serial,*args],capture_output=True,text=True,timeout=timeout)
+ with (O/'adb.jsonl').open('a',encoding='utf-8') as f:f.write(json.dumps(dict(utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),args=args,rc=p.returncode,stdout=p.stdout,stderr=p.stderr))+'\n')
+ assert p.returncode==0,(args,p.stderr)
+ return p.stdout.strip()
+def shell(s):return call(['shell',s])
+def verify_local():
+ for x in inv['files']:
+  assert sha(Path(inv['original_root'])/x['relative'])==x['sha256']
+  assert sha(Path(inv['working_root'])/x['relative'])==x['sha256']
+m=json.loads((O/'launch-manifest.json').read_text());inv=json.loads((O/'save-inventory.json').read_text());exe=O/'lift-host-thor133-t1951';remote=(O/'game-attempt.launched').read_text().strip()
+env=dict(json.loads((R/'out/t1931-thor133/startup-proof.json').read_text())['environment']);env.pop('ME1_SAMPLE_MS',None);env['ME1_T1943_RUN_ROOT']=remote;env['ME1_T1948_RET_PC']=m['ret_probe']['host_pc'];env['ME1_PAD_SCRIPT']='+'.join(f'{3+5*i}-{3+5*i+0.3:g}:0x4000' for i in range(120));seconds=600
+assert sha(exe)==m['binary']['sha256']
+while shell('test -f '+remote+'/runner.complete && echo complete || echo running')!='complete':
+ assert remaining()>0
+ print('WAIT_EXISTING_RUN',remote,flush=True);time.sleep(40)
+d=O/'device';d.mkdir(exist_ok=True)
+for name in ['startup.log','runner.log','runner.pid','guest.pid','returncode','stop-reason','runner.complete','start-utc','end-utc']:call(['pull',remote+'/'+name,str(d/name)])
+call(['pull',remote+'/savedata',str(d/'savedata-after')]);verify_local()
+prefixes=('T1935_FATAL','HOST_BLOCK_FAULT','T1943_ENUM','T1943_SAVE_ENUM','T1943_HLE sceSaveData','T1943_FILE','PAD_SCRIPT','T1943_PAD_BUFFER','T1948_')
+with (d/'startup.log').open(encoding='utf-8',errors='replace') as f:lines=[x.rstrip('\n') for x in f if x.startswith(prefixes)]
+assert (d/'runner.complete').exists()
+proof=dict(task='T1951',serial=serial,remote=remote,deadline_utc='2026-12-02T11:10:00Z',watchdog_seconds=seconds,source_manifest_sha256=sha(O/'launch-manifest.json'),source_inventory_sha256=sha(O/'save-inventory.json'),binary_sha256=sha(exe),environment=env,returncode=(d/'returncode').read_text().strip(),stop_reason=(d/'stop-reason').read_text().strip(),start_utc=(d/'start-utc').read_text().strip(),end_utc=(d/'end-utc').read_text().strip(),startup_log_sha256=sha(d/'startup.log'),fatal_lines=[x for x in lines if x.startswith(('T1935_FATAL','HOST_BLOCK_FAULT'))],enum_lines=[x for x in lines if x.startswith(('T1943_ENUM','T1943_SAVE_ENUM'))],savedata_lines=[x for x in lines if x.startswith('T1943_HLE sceSaveData')],file_lines=[x for x in lines if x.startswith('T1943_FILE')],pad_edges=[x for x in lines if x.startswith('PAD_SCRIPT')],pad_masks=sorted(set(x.split('buttons=')[1].split()[0] for x in lines if x.startswith('T1943_PAD_BUFFER'))),originals_unchanged=True,local_working_seed_unchanged=True,claims=dict(Normandy=False,restored=False,sampling=False),scope='Only console-save working copy and CROSS-only intervals; no alternate route, renderer or NRO')
+proof['witness_lines']=[x for x in lines if x.startswith('T1948_')]
+if any(x.startswith('T1948_IDENTITY') for x in lines):
+ call(['pull',remote+'/world-witness.jsonl',str(d/'world-witness.jsonl')])
+ proof['world_witnesses']=[json.loads(x) for x in (d/'world-witness.jsonl').read_text().splitlines()]
+ proof['world_witness']=proof['world_witnesses'][-1]
+ proof['neutral_release_observed']=any(x.startswith('T1948_RELEASE') for x in lines)
+(O/'startup-proof.json').write_text(json.dumps(proof,indent=2)+'\n');print('RUN_COMPLETE',proof['returncode'],proof['stop_reason'],'pad_masks',proof['pad_masks'],'savedata',len(proof['savedata_lines']))

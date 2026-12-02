@@ -1,7 +1,11 @@
 from pathlib import Path
 import hashlib,json,subprocess,gzip,shutil,datetime
 R=Path('V:/masseffect/me1-sw2');W=Path('V:/masseffect/wt-e1-native-compose');O=R/'out/t1951-thor-console-load';D=W/'out/t1951-thor-console-load';D.mkdir(exist_ok=True)
-sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def sha(p):
+ h=hashlib.sha256()
+ with Path(p).open('rb') as f:
+  for b in iter(lambda:f.read(1024*1024),b''):h.update(b)
+ return h.hexdigest()
 m=json.loads((O/'manifest.json').read_text());run=json.loads((O/'startup-proof.json').read_text());inv=json.loads((O/'save-inventory.json').read_text());test=json.loads((O/'test.json').read_text());rec=json.loads((O/'main-receipt.json').read_text())
 assert test['status']=='PASS_QEMU' and rec['compile_returncode']==0
 assert sha(O/'lift-host-thor133-t1951')==m['binary']['sha256']==run['binary_sha256']
