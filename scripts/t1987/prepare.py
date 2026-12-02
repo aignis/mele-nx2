@@ -15,6 +15,8 @@ names=set(re.findall(r'str_eq\(name,\s*"([^"]+)"\)',body))|set(re.findall(r'cach
 # H01 mutex aliases are selected by family predicates; include their exact identities
 # and all blocking aliases even when the body keeps its family fallback.
 names.update(re.findall(r'str_eq\((?:name|n),\s*"([^"]+)"\)',shim))
+suffixes=set(re.findall(r'str_eq\(op,\s*"([^"]+)"\)',body))
+names.update(prefix+suffix for prefix in ['scePthread','pthread_'] for suffix in suffixes)
 providers={}
 for kind in ['videoout','equeue']:
  s=get('lift_'+kind+'.c'); a=s.index('static int '+kind+'_dispatch_locked'); b=s.index('\n}',a)+2; chunk=s[a:b]
@@ -49,6 +51,7 @@ h+='enum { LIFT_OP_UNKNOWN=0,\n'+''.join(op(n)+'='+str(ids[n])+',\n' for n in na
 # conditions and provider order remain verbatim; unknown names retain fallback behavior.
 body=re.sub(r'str_eq\(name,\s*"([^"]+)"\)',lambda m:'(operation=='+op(m[1])+')',body)
 body=re.sub(r'cached_import_name\(name,&\w+,"([^"]+)"\)',lambda m:'(operation=='+op(m[1])+')',body)
+body=re.sub(r'str_eq\(op,\s*"([^"]+)"\)',lambda m:'(operation=='+op('scePthread'+m[1])+' || operation=='+op('pthread_'+m[1])+')',body)
 body=body.replace('HleServiceActivation *activation) {','HleServiceActivation *activation,unsigned operation) {')
 shim=shim[:start]+body+shim[end:]
 shim=once(shim,'HleServiceActivation*);','HleServiceActivation*,unsigned);')

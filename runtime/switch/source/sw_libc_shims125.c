@@ -3269,23 +3269,23 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         /* attribute objects: nothing to keep (all mutexes are recursive) */
         if (str_pref(op, "Mutexattr") || str_pref(op, "mutexattr") ||
             str_pref(op, "Condattr") || str_pref(op, "condattr")) {
-            if ((str_eq(op, "MutexattrInit") || str_eq(op, "mutexattr_init") ||
-                 str_eq(op, "CondattrInit") || str_eq(op, "condattr_init")) && rdi && gok(rdi, 8))
+            if (((operation==LIFT_OP_scePthreadMutexattrInit || operation==LIFT_OP_pthread_MutexattrInit) || (operation==LIFT_OP_scePthreadmutexattr_init || operation==LIFT_OP_pthread_mutexattr_init) ||
+                 (operation==LIFT_OP_scePthreadCondattrInit || operation==LIFT_OP_pthread_CondattrInit) || (operation==LIFT_OP_scePthreadcondattr_init || operation==LIFT_OP_pthread_condattr_init)) && rdi && gok(rdi, 8))
                 *(uint64_t *)(void *)(guest + rdi) = 0x41545452ull;   /* "RTTA", opaque */
             return 0;
         }
         int is_cond = str_pref(op, "Cond") || str_pref(op, "cond_");
         if (!rdi || !gok(rdi, 8)) return 0x80020016ull;              /* EINVAL */
         uint64_t *slot = (uint64_t *)(void *)(guest + rdi);
-        if (str_eq(op, "MutexInit") || str_eq(op, "mutex_init") ||
-            str_eq(op, "CondInit") || str_eq(op, "cond_init")) {
+        if ((operation==LIFT_OP_scePthreadMutexInit || operation==LIFT_OP_pthread_MutexInit) || (operation==LIFT_OP_scePthreadmutex_init || operation==LIFT_OP_pthread_mutex_init) ||
+            (operation==LIFT_OP_scePthreadCondInit || operation==LIFT_OP_pthread_CondInit) || (operation==LIFT_OP_scePthreadcond_init || operation==LIFT_OP_pthread_cond_init)) {
             int h = sync_alloc(is_cond);
             if (h < 0) return 0x8002000cull;                        /* ENOMEM */
             *slot = SYNC_TAG | (uint64_t)h;
             return 0;
         }
-        if (str_eq(op, "MutexDestroy") || str_eq(op, "mutex_destroy") ||
-            str_eq(op, "CondDestroy") || str_eq(op, "cond_destroy")) {
+        if ((operation==LIFT_OP_scePthreadMutexDestroy || operation==LIFT_OP_pthread_MutexDestroy) || (operation==LIFT_OP_scePthreadmutex_destroy || operation==LIFT_OP_pthread_mutex_destroy) ||
+            (operation==LIFT_OP_scePthreadCondDestroy || operation==LIFT_OP_pthread_CondDestroy) || (operation==LIFT_OP_scePthreadcond_destroy || operation==LIFT_OP_pthread_cond_destroy)) {
             int h = sync_handle(slot, is_cond, 0);
             if (h >= 0) { sync_used[h] = 0; sync_destroy_notify(h); }
             *slot = 0;
@@ -3295,9 +3295,9 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         if (h < 0) return 0x8002000cull;
         uint64_t generation=sync_generation[h];
         if (!is_cond) {
-            if (str_eq(op, "MutexLock") || str_eq(op, "mutex_lock") ||
-                str_eq(op, "MutexTimedlock") || str_eq(op, "mutex_timedlock")) {
-                int timed = str_eq(op, "MutexTimedlock") || str_eq(op, "mutex_timedlock");
+            if ((operation==LIFT_OP_scePthreadMutexLock || operation==LIFT_OP_pthread_MutexLock) || (operation==LIFT_OP_scePthreadmutex_lock || operation==LIFT_OP_pthread_mutex_lock) ||
+                (operation==LIFT_OP_scePthreadMutexTimedlock || operation==LIFT_OP_pthread_MutexTimedlock) || (operation==LIFT_OP_scePthreadmutex_timedlock || operation==LIFT_OP_pthread_mutex_timedlock)) {
+                int timed = (operation==LIFT_OP_scePthreadMutexTimedlock || operation==LIFT_OP_pthread_MutexTimedlock) || (operation==LIFT_OP_scePthreadmutex_timedlock || operation==LIFT_OP_pthread_mutex_timedlock);
                 uint64_t until=UINT64_MAX;
                 if(lift_wait_concurrent() && timed) { int bad=0;until=native_until(native_timeout_ns(posix,rsi,&bad));if(bad)return posix?22u:0x80020016ull; }
                 for (unsigned spin = 0; sync_owner[h] != SYNC_FREE && sync_owner[h] != me; spin++) {
@@ -3317,13 +3317,13 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
                 sync_count[h]++;
                 return 0;
             }
-            if (str_eq(op, "MutexTrylock") || str_eq(op, "mutex_trylock")) {
+            if ((operation==LIFT_OP_scePthreadMutexTrylock || operation==LIFT_OP_pthread_MutexTrylock) || (operation==LIFT_OP_scePthreadmutex_trylock || operation==LIFT_OP_pthread_mutex_trylock)) {
                 if (sync_owner[h] != SYNC_FREE && sync_owner[h] != me) return posix ? 16u : 0x80020010ull; /* EBUSY */
                 sync_owner[h] = me;
                 sync_count[h]++;
                 return 0;
             }
-            if (str_eq(op, "MutexUnlock") || str_eq(op, "mutex_unlock")) {
+            if ((operation==LIFT_OP_scePthreadMutexUnlock || operation==LIFT_OP_pthread_MutexUnlock) || (operation==LIFT_OP_scePthreadmutex_unlock || operation==LIFT_OP_pthread_mutex_unlock)) {
                 if (sync_owner[h] != me) return posix ? 1u : 0x80020001ull;   /* EPERM */
                 if (--sync_count[h] <= 0) { sync_count[h] = 0; sync_owner[h] = SYNC_FREE; sync_notify(h); }
                 return 0;
@@ -3332,9 +3332,9 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
         }
         /* condition variables: a sequence number; Signal == Broadcast (POSIX allows
          * spurious wake-ups, every caller re-checks its predicate) */
-        if (str_eq(op, "CondSignal") || str_eq(op, "cond_signal") ||
-            str_eq(op, "CondBroadcast") || str_eq(op, "cond_broadcast") ||
-            str_eq(op, "CondSignalto")) {
+        if ((operation==LIFT_OP_scePthreadCondSignal || operation==LIFT_OP_pthread_CondSignal) || (operation==LIFT_OP_scePthreadcond_signal || operation==LIFT_OP_pthread_cond_signal) ||
+            (operation==LIFT_OP_scePthreadCondBroadcast || operation==LIFT_OP_pthread_CondBroadcast) || (operation==LIFT_OP_scePthreadcond_broadcast || operation==LIFT_OP_pthread_cond_broadcast) ||
+            (operation==LIFT_OP_scePthreadCondSignalto || operation==LIFT_OP_pthread_CondSignalto)) {
             sync_count[h]++;
             sync_notify(h);
             cond_signals++;
@@ -3342,9 +3342,9 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
                      rdi, me, ~0ull);
             return 0;
         }
-        if (str_eq(op, "CondWait") || str_eq(op, "cond_wait") ||
-            str_eq(op, "CondTimedwait") || str_eq(op, "cond_timedwait")) {
-            int timed = str_eq(op, "CondTimedwait") || str_eq(op, "cond_timedwait");
+        if ((operation==LIFT_OP_scePthreadCondWait || operation==LIFT_OP_pthread_CondWait) || (operation==LIFT_OP_scePthreadcond_wait || operation==LIFT_OP_pthread_cond_wait) ||
+            (operation==LIFT_OP_scePthreadCondTimedwait || operation==LIFT_OP_pthread_CondTimedwait) || (operation==LIFT_OP_scePthreadcond_timedwait || operation==LIFT_OP_pthread_cond_timedwait)) {
+            int timed = (operation==LIFT_OP_scePthreadCondTimedwait || operation==LIFT_OP_pthread_CondTimedwait) || (operation==LIFT_OP_scePthreadcond_timedwait || operation==LIFT_OP_pthread_cond_timedwait);
             if (!rsi || !gok(rsi, 8)) return 0x80020016ull;
             uint64_t *mslot = (uint64_t *)(void *)(guest + rsi);
             int m = sync_handle(mslot, 0, 1);
@@ -3562,9 +3562,29 @@ void hle_resolve_route(const char *name,LiftHleRoute *route) {
 {"nanosleep",LIFT_OP_nanosleep},
 {"perror",LIFT_OP_perror},
 {"printf",LIFT_OP_printf},
+{"pthread_CondBroadcast",LIFT_OP_pthread_CondBroadcast},
+{"pthread_CondDestroy",LIFT_OP_pthread_CondDestroy},
+{"pthread_CondInit",LIFT_OP_pthread_CondInit},
+{"pthread_CondSignal",LIFT_OP_pthread_CondSignal},
+{"pthread_CondSignalto",LIFT_OP_pthread_CondSignalto},
+{"pthread_CondTimedwait",LIFT_OP_pthread_CondTimedwait},
+{"pthread_CondWait",LIFT_OP_pthread_CondWait},
+{"pthread_CondattrInit",LIFT_OP_pthread_CondattrInit},
+{"pthread_MutexDestroy",LIFT_OP_pthread_MutexDestroy},
+{"pthread_MutexInit",LIFT_OP_pthread_MutexInit},
+{"pthread_MutexLock",LIFT_OP_pthread_MutexLock},
+{"pthread_MutexTimedlock",LIFT_OP_pthread_MutexTimedlock},
+{"pthread_MutexTrylock",LIFT_OP_pthread_MutexTrylock},
+{"pthread_MutexUnlock",LIFT_OP_pthread_MutexUnlock},
+{"pthread_MutexattrInit",LIFT_OP_pthread_MutexattrInit},
 {"pthread_attr_getstack",LIFT_OP_pthread_attr_getstack},
+{"pthread_cond_broadcast",LIFT_OP_pthread_cond_broadcast},
+{"pthread_cond_destroy",LIFT_OP_pthread_cond_destroy},
+{"pthread_cond_init",LIFT_OP_pthread_cond_init},
+{"pthread_cond_signal",LIFT_OP_pthread_cond_signal},
 {"pthread_cond_timedwait",LIFT_OP_pthread_cond_timedwait},
 {"pthread_cond_wait",LIFT_OP_pthread_cond_wait},
+{"pthread_condattr_init",LIFT_OP_pthread_condattr_init},
 {"pthread_create",LIFT_OP_pthread_create},
 {"pthread_detach",LIFT_OP_pthread_detach},
 {"pthread_equal",LIFT_OP_pthread_equal},
@@ -3573,8 +3593,13 @@ void hle_resolve_route(const char *name,LiftHleRoute *route) {
 {"pthread_getthreadid_np",LIFT_OP_pthread_getthreadid_np},
 {"pthread_join",LIFT_OP_pthread_join},
 {"pthread_key_create",LIFT_OP_pthread_key_create},
+{"pthread_mutex_destroy",LIFT_OP_pthread_mutex_destroy},
+{"pthread_mutex_init",LIFT_OP_pthread_mutex_init},
 {"pthread_mutex_lock",LIFT_OP_pthread_mutex_lock},
 {"pthread_mutex_timedlock",LIFT_OP_pthread_mutex_timedlock},
+{"pthread_mutex_trylock",LIFT_OP_pthread_mutex_trylock},
+{"pthread_mutex_unlock",LIFT_OP_pthread_mutex_unlock},
+{"pthread_mutexattr_init",LIFT_OP_pthread_mutexattr_init},
 {"pthread_self",LIFT_OP_pthread_self},
 {"pthread_setschedparam",LIFT_OP_pthread_setschedparam},
 {"pthread_setspecific",LIFT_OP_pthread_setspecific},
@@ -3772,8 +3797,14 @@ void hle_resolve_route(const char *name,LiftHleRoute *route) {
 {"scePthreadAttrGetstack",LIFT_OP_scePthreadAttrGetstack},
 {"scePthreadAttrGetstackaddr",LIFT_OP_scePthreadAttrGetstackaddr},
 {"scePthreadCancel",LIFT_OP_scePthreadCancel},
+{"scePthreadCondBroadcast",LIFT_OP_scePthreadCondBroadcast},
+{"scePthreadCondDestroy",LIFT_OP_scePthreadCondDestroy},
+{"scePthreadCondInit",LIFT_OP_scePthreadCondInit},
+{"scePthreadCondSignal",LIFT_OP_scePthreadCondSignal},
+{"scePthreadCondSignalto",LIFT_OP_scePthreadCondSignalto},
 {"scePthreadCondTimedwait",LIFT_OP_scePthreadCondTimedwait},
 {"scePthreadCondWait",LIFT_OP_scePthreadCondWait},
+{"scePthreadCondattrInit",LIFT_OP_scePthreadCondattrInit},
 {"scePthreadCreate",LIFT_OP_scePthreadCreate},
 {"scePthreadDetach",LIFT_OP_scePthreadDetach},
 {"scePthreadEqual",LIFT_OP_scePthreadEqual},
@@ -3786,8 +3817,13 @@ void hle_resolve_route(const char *name,LiftHleRoute *route) {
 {"scePthreadJoin",LIFT_OP_scePthreadJoin},
 {"scePthreadKeyCreate",LIFT_OP_scePthreadKeyCreate},
 {"scePthreadKeyDelete",LIFT_OP_scePthreadKeyDelete},
+{"scePthreadMutexDestroy",LIFT_OP_scePthreadMutexDestroy},
+{"scePthreadMutexInit",LIFT_OP_scePthreadMutexInit},
 {"scePthreadMutexLock",LIFT_OP_scePthreadMutexLock},
 {"scePthreadMutexTimedlock",LIFT_OP_scePthreadMutexTimedlock},
+{"scePthreadMutexTrylock",LIFT_OP_scePthreadMutexTrylock},
+{"scePthreadMutexUnlock",LIFT_OP_scePthreadMutexUnlock},
+{"scePthreadMutexattrInit",LIFT_OP_scePthreadMutexattrInit},
 {"scePthreadRename",LIFT_OP_scePthreadRename},
 {"scePthreadSelf",LIFT_OP_scePthreadSelf},
 {"scePthreadSetaffinity",LIFT_OP_scePthreadSetaffinity},
@@ -3796,6 +3832,20 @@ void hle_resolve_route(const char *name,LiftHleRoute *route) {
 {"scePthreadSetschedparam",LIFT_OP_scePthreadSetschedparam},
 {"scePthreadSetspecific",LIFT_OP_scePthreadSetspecific},
 {"scePthreadYield",LIFT_OP_scePthreadYield},
+{"scePthreadcond_broadcast",LIFT_OP_scePthreadcond_broadcast},
+{"scePthreadcond_destroy",LIFT_OP_scePthreadcond_destroy},
+{"scePthreadcond_init",LIFT_OP_scePthreadcond_init},
+{"scePthreadcond_signal",LIFT_OP_scePthreadcond_signal},
+{"scePthreadcond_timedwait",LIFT_OP_scePthreadcond_timedwait},
+{"scePthreadcond_wait",LIFT_OP_scePthreadcond_wait},
+{"scePthreadcondattr_init",LIFT_OP_scePthreadcondattr_init},
+{"scePthreadmutex_destroy",LIFT_OP_scePthreadmutex_destroy},
+{"scePthreadmutex_init",LIFT_OP_scePthreadmutex_init},
+{"scePthreadmutex_lock",LIFT_OP_scePthreadmutex_lock},
+{"scePthreadmutex_timedlock",LIFT_OP_scePthreadmutex_timedlock},
+{"scePthreadmutex_trylock",LIFT_OP_scePthreadmutex_trylock},
+{"scePthreadmutex_unlock",LIFT_OP_scePthreadmutex_unlock},
+{"scePthreadmutexattr_init",LIFT_OP_scePthreadmutexattr_init},
 {"sceRandomGetRandomNumber",LIFT_OP_sceRandomGetRandomNumber},
 {"sceRtcGetCurrentClock",LIFT_OP_sceRtcGetCurrentClock},
 {"sceRtcGetCurrentClockLocalTime",LIFT_OP_sceRtcGetCurrentClockLocalTime},
