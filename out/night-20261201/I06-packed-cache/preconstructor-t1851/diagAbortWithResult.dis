@@ -1,0 +1,13 @@
+
+/mnt/v/masseffect/me1-sw2/out/night-20261201/I06-packed-cache/I06-packed-cache-ME1-nx2.elf:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+000000000ac9dae0 <diagAbortWithResult>:
+ ac9dae0: a9be7bfd     	stp	x29, x30, [sp, #-0x20]!
+ ac9dae4: 910003fd     	mov	x29, sp
+ ac9dae8: d2800082     	mov	x2, #0x4                // =4
+ ac9daec: 910073e1     	add	x1, sp, #0x1c
+ ac9daf0: b9001fe0     	str	w0, [sp, #0x1c]
+ ac9daf4: 52800000     	mov	w0, #0x0                // =0
+ ac9daf8: 97e12dba     	bl	0xa4e91e0 <__wrap_svcBreak>

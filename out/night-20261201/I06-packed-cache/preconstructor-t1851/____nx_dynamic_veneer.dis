@@ -1,0 +1,9 @@
+
+/mnt/v/masseffect/me1-sw2/out/night-20261201/I06-packed-cache/I06-packed-cache-ME1-nx2.elf:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+0000000007ef0658 <____nx_dynamic_veneer>:
+ 7ef0658: b0016d70     	adrp	x16, 0xac9d000 <__syscall_tls_delete>
+ 7ef065c: 91238210     	add	x16, x16, #0x8e0
+ 7ef0660: d61f0200     	br	x16

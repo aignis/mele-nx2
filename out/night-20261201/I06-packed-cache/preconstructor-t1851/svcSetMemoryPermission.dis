@@ -1,0 +1,8 @@
+
+/mnt/v/masseffect/me1-sw2/out/night-20261201/I06-packed-cache/I06-packed-cache-ME1-nx2.elf:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+000000000ac958b0 <svcSetMemoryPermission>:
+ ac958b0: d4000041     	svc	#0x2
+ ac958b4: d65f03c0     	ret

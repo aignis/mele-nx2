@@ -1,0 +1,71 @@
+
+/mnt/v/masseffect/me1-sw2/out/night-20261201/I06-packed-cache/I06-packed-cache-ME1-nx2.elf:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+000000000acbbec0 <memset>:
+ acbbec0: d503245f     	bti	c
+ acbbec4: 4e010c20     	dup	v0.16b, w1
+ acbbec8: 8b020004     	add	x4, x0, x2
+ acbbecc: f101805f     	cmp	x2, #0x60
+ acbbed0: 54000388     	b.hi	0xacbbf40 <memset+0x80>
+ acbbed4: f100405f     	cmp	x2, #0x10
+ acbbed8: 540001e2     	b.hs	0xacbbf14 <memset+0x54>
+ acbbedc: 4e083c01     	mov	x1, v0.d[0]
+ acbbee0: 36180082     	tbz	w2, #0x3, 0xacbbef0 <memset+0x30>
+ acbbee4: f9000001     	str	x1, [x0]
+ acbbee8: f81f8081     	stur	x1, [x4, #-0x8]
+ acbbeec: d65f03c0     	ret
+ acbbef0: 36100082     	tbz	w2, #0x2, 0xacbbf00 <memset+0x40>
+ acbbef4: b9000001     	str	w1, [x0]
+ acbbef8: b81fc081     	stur	w1, [x4, #-0x4]
+ acbbefc: d65f03c0     	ret
+ acbbf00: b4000082     	cbz	x2, 0xacbbf10 <memset+0x50>
+ acbbf04: 39000001     	strb	w1, [x0]
+ acbbf08: 36080042     	tbz	w2, #0x1, 0xacbbf10 <memset+0x50>
+ acbbf0c: 781fe081     	sturh	w1, [x4, #-0x2]
+ acbbf10: d65f03c0     	ret
+ acbbf14: 3d800000     	str	q0, [x0]
+ acbbf18: 373000c2     	tbnz	w2, #0x6, 0xacbbf30 <memset+0x70>
+ acbbf1c: 3c9f0080     	stur	q0, [x4, #-0x10]
+ acbbf20: 36280062     	tbz	w2, #0x5, 0xacbbf2c <memset+0x6c>
+ acbbf24: 3d800400     	str	q0, [x0, #0x10]
+ acbbf28: 3c9e0080     	stur	q0, [x4, #-0x20]
+ acbbf2c: d65f03c0     	ret
+ acbbf30: 3d800400     	str	q0, [x0, #0x10]
+ acbbf34: ad010000     	stp	q0, q0, [x0, #0x20]
+ acbbf38: ad3f0080     	stp	q0, q0, [x4, #-0x20]
+ acbbf3c: d65f03c0     	ret
+ acbbf40: 12001c21     	and	w1, w1, #0xff
+ acbbf44: 927cec03     	and	x3, x0, #0xfffffffffffffff0
+ acbbf48: 3d800000     	str	q0, [x0]
+ acbbf4c: f102805f     	cmp	x2, #0xa0
+ acbbf50: 7a402820     	ccmp	w1, #0x0, #0x0, hs
+ acbbf54: 54000241     	b.ne	0xacbbf9c <memset+0xdc>
+ acbbf58: d53b00e5     	mrs	x5, DCZID_EL0
+ acbbf5c: 924010a5     	and	x5, x5, #0x1f
+ acbbf60: f10010bf     	cmp	x5, #0x4
+ acbbf64: 540001c1     	b.ne	0xacbbf9c <memset+0xdc>
+ acbbf68: 3d800460     	str	q0, [x3, #0x10]
+ acbbf6c: ad010060     	stp	q0, q0, [x3, #0x20]
+ acbbf70: 927ae463     	and	x3, x3, #0xffffffffffffffc0
+ acbbf74: cb030082     	sub	x2, x4, x3
+ acbbf78: d1020042     	sub	x2, x2, #0x80
+ acbbf7c: d503201f     	nop
+ acbbf80: 91010063     	add	x3, x3, #0x40
+ acbbf84: d50b7423     	dc	zva, x3
+ acbbf88: f1010042     	subs	x2, x2, #0x40
+ acbbf8c: 54ffffa8     	b.hi	0xacbbf80 <memset+0xc0>
+ acbbf90: ad3e0080     	stp	q0, q0, [x4, #-0x40]
+ acbbf94: ad3f0080     	stp	q0, q0, [x4, #-0x20]
+ acbbf98: d65f03c0     	ret
+ acbbf9c: cb030082     	sub	x2, x4, x3
+ acbbfa0: d1004063     	sub	x3, x3, #0x10
+ acbbfa4: d1014042     	sub	x2, x2, #0x50
+ acbbfa8: ad010060     	stp	q0, q0, [x3, #0x20]
+ acbbfac: ad820060     	stp	q0, q0, [x3, #0x40]!
+ acbbfb0: f1010042     	subs	x2, x2, #0x40
+ acbbfb4: 54ffffa8     	b.hi	0xacbbfa8 <memset+0xe8>
+ acbbfb8: ad3e0080     	stp	q0, q0, [x4, #-0x40]
+ acbbfbc: ad3f0080     	stp	q0, q0, [x4, #-0x20]
+ acbbfc0: d65f03c0     	ret
