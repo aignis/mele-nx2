@@ -1,6 +1,6 @@
 {
   "task": "T2030",
-  "status": "FAIL_DEFAULT_MASTER_DISABLED",
+  "status": "PARTIAL_LINUX_PASS_DEFAULT_MODEL_MISMATCH",
   "production_commit": "59e6f0534bb8a217da39e127a8b58a2824a3471d",
   "objects": [
     {
@@ -92,5 +92,5 @@
   "T2020_legacy": "PASS",
   "T2031_edges": "PASS fast and forced fallback, final-byte NUL, direct no-NUL UINT64_MAX",
   "scope": "Eight Linux test objects with ME1_SERVICE_TEST, no Switch object PASS and no NRO",
-  "failure_for_E4": "Tier2 routes enabled but lift_fast_hle_enabled remains disabled without ME1_FAST_HLE; production default activation requirement fails"
+  "failure_for_E4": "Linux default bank returns78 because production auto-enable is guarded by __SWITCH__ && ME1_FAST_HLE. This does not establish a Switch production failure; final Switch flags/diagnostic vetoes still need validation."
 }
