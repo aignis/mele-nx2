@@ -1,0 +1,22 @@
+{
+  "task": "T1772",
+  "status": "PASS_INCREMENTAL_ADAPTER",
+  "source_commit": "a5376125276095b2aaee98b1716f8a4ed17007b6",
+  "objects": [
+    {
+      "member": "renderer_overlay.o",
+      "sha256": "654f11d33ff41b7e5662b0b06a487cd66d914e4ed3da9bb8f8f90adcbe78caba",
+      "bytes": 4672
+    },
+    {
+      "member": "lift_overlay.o",
+      "sha256": "83b4c3cfad435947febf639ac02a3d1589be209287e51d672d2646347a87ec51",
+      "bytes": 42232
+    }
+  ],
+  "constructors_tls_sections_absent": true,
+  "physical_validation": false,
+  "renderer_library_dependency": "E3 ABI1 pending; mock provider tests only",
+  "test_command": "gcc test_overlay.c renderer_overlay.c lift_overlay.c; test; ASan/UBSan separately",
+  "limits": "Inherited 133 objects conserved by hash only; no global provenance PASS, no NRO or FTP"
+}

@@ -385,3 +385,6 @@ void lift_overlay_sample_system(void) {
  s32 temp; if(R_SUCCEEDED(tsInitialize())) { if(R_SUCCEEDED(tsGetTemperatureMilliC(TsLocation_Internal,&temp))) __atomic_store_n(&g_temp,temp,__ATOMIC_RELAXED); else __atomic_store_n(&g_temp,-100000,__ATOMIC_RELAXED); tsExit(); }
 }
 #endif
+
+/* T1772: keep helper in existing LOAD entry. */
+#include "renderer_overlay.c"
