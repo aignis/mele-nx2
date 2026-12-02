@@ -8,6 +8,8 @@ keep=['shader_recompiler/resource.h',P+'opcodes.inc',P+'srt_gvn_table.h',P+'pass
 for p in keep:put(p,(OLD/p).read_text())
 # Preserve local Inst/Identity, SSA and CFG. No RegTag or new structurizer.
 put(P+'opcodes.h',base(P+'opcodes.h'))
+put(P+'passes/srt_runtime.h',(R/'scripts/t2118/srt_runtime.h').read_text())
+p=P+'passes/srt.h';s=(C/p).read_text().replace('inline constexpr u32 SRT_PROGRAM_VERSION = 2;', 'inline constexpr u32 SRT_PROGRAM_MAGIC = 0x53525432;\ninline constexpr u32 SRT_PROGRAM_VERSION = 2;');put(p,s)
 p=P+'value.h';s=base(p).replace('    [[nodiscard]] IR::Inst* TryInstRecursive() const;', '    [[nodiscard]] IR::Inst* TryInstRecursive() const;\n    [[nodiscard]] IR::Inst* TryInst() const { return type == Type::Opaque ? inst : nullptr; }');put(p,s)
 p=P+'reg.h';s=base(p).replace('    BitField<32, 16, u64> pc;', '    BitField<24, 1, u64> sharp_source;\n    BitField<32, 16, u64> pc;\n    BitField<48, 16, u64> flatbuf_off_dw;');put(p,s)
 p=P+'ir_emitter.h';s=base(p).replace('    [[nodiscard]] F32 GetPatch(', '    [[nodiscard]] U32 GetPcLo(const U32& pc);\n    [[nodiscard]] Value ImageHandle(const Value& low, const Value& high);\n\n    [[nodiscard]] F32 GetPatch(');put(p,s)
@@ -51,6 +53,6 @@ for name,expr in [('prod0','inst->Arg(0)'),('prod0_arg0','prod0->Arg(0)'),('prod
 s=s.replace('    ASSERT(prod0_arg0->GetOpcode() != IR::Opcode::Phi);','    if (!prod0_arg0 || prod0_arg0->GetOpcode() == IR::Opcode::Phi) return {value, {}, false};').replace('    ASSERT(prod2->GetOpcode() != IR::Opcode::Phi);','    if (!prod2 || prod2->GetOpcode() == IR::Opcode::Phi) return {value, {}, false};')
 s=s.replace('prod1->GetOpcode() != IR::Opcode::BitwiseAnd32 || prod1->Arg(1).U32()', 'prod1->GetOpcode() != IR::Opcode::BitwiseAnd32 || !prod1->Arg(1).IsImmediate() || prod1->Arg(1).U32()')
 put(p,s)
-p=P+'passes/flatten_extended_userdata_pass.cpp';s=(C/p).read_text().replace('.TryInst()', '.Resolve().TryInst()').replace('.Inst()', '.InstRecursive()').replace('user_list[inst->Arg(1)]','user_list[inst->Arg(1).Resolve()]');put(p,s)
+p=P+'passes/flatten_extended_userdata_pass.cpp';s=(C/p).read_text().replace('.TryInst()', '.Resolve().TryInst()').replace('.Inst()', '.InstRecursive()').replace('user_list[inst->Arg(1)]','user_list[inst->Arg(1).Resolve()]').replace('info.srt_info.program.clear();','info.srt_info.program = {SRT_PROGRAM_MAGIC,SRT_PROGRAM_VERSION};');put(p,s)
 p=P+'passes/resource_patching_pass.cpp';s=(C/p).read_text().replace('.TryInst()', '.Resolve().TryInst()').replace('.Inst()', '.InstRecursive()').replace('auto dword = sharp.dwords[i];','auto dword = sharp.dwords[i].Resolve();\n        if (dword.IsEmpty()) { sharp_fetch.offsets[i] = UNKNOWN_LOCATION; continue; }');put(p,s)
 record=dict(task='T2118',recipe='T2117_ORCHESTRATOR',base_commit=B,production_modified=False,ready=False,files=[dict(path=str(p.relative_to(C)),sha256=hashlib.sha256(p.read_bytes()).hexdigest()) for p in sorted(C.rglob('*')) if p.is_file()],excluded=['RegTag','SSARepair','LowerPhis','new structurizer']);(O/'adaptation.json').write_text(json.dumps(record,indent=2));print('candidate files',len(record['files']))
