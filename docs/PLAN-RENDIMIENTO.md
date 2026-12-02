@@ -64,14 +64,14 @@ VALIDACIÓN POR EL AUDITOR
 
 ## Estado
 
-Ningún criterio técnico de las fases está todavía acreditado. Preparar cambios de fases posteriores no autoriza entregarlas fuera de orden.
+F0 y F1a tienen las puertas tecnicas indicadas; preparacion posterior no autoriza entrega fuera de orden.
 
 | Tarea | Estado | Commit | Evidencia del criterio de hecho |
 |---|---|---|---|
-| F0 ? Base del 133 | Conseguido, E2 (T1975); comparaci?n de objetos, sin NRO | Rama integration/me1, entrega/1975-f0 | out/t1975-f0/receipt.json y final-unit-results.json: 253 unidades; 152 SHA256 ?ntegros iguales y 101 solo DWARF (objcopy --strip-debug id?ntico); 41 recetas glslang restauradas desde DWARF133 y verificadas; cero diferencias funcionales pendientes. Corpus464 fuera de alcance F0. |
-| 1.1 — Cuota I02 | Pendiente | — | Pendiente. |
-| 1.2 — Corpus sin profiler | En preparación, E3 (T1967) | — | Pendiente: cero llamadas bl pf_bridge en el ELF. |
-| 1.3 — Resolución HLE y locks | Implementada; contratos comprobados T1987; arranque de fase pendiente | a54fdeec | out/t1987-hle-routing/receipt.json y compose-recipe.json; scripts/t1987/verify.py: cinco objetos y 58 entradas fuente/cabecera Git verificadas. QEMU base/candidato: 27.200 contratos por variante, ocho hilos, digests iguales; strlen pasa de 3 locks/1 broadcast a 0/0; consulta equeue 1 lock propio/0 broadcasts. Aliases, colisiones, callbacks, espera/borrado, fallback heap debil y mutante comprobados; savedata real ASan/UBSan write/read/errors. Riesgo: TLS +98.304 bytes por hilo nativo; sustituir los cinco objetos juntos; sin NRO ni arranque fisico. |
+| F0 - Base133 | Tecnico PASS; Auditor comunicado T1998; fisica no atribuida | 4626c210;57a7502b | out/t1975-f0/:253 unidades,152 iguales y101 solo DWARF; out/t1980-f0/:QEMU64/check_nro/554 LOAD/3 PT_LOAD PASS; metadata/t1985/:ISA PASS. |
+| 1.1 - Cuota I02 | Tecnico F1a y Thor PASS | 9c44c637;71145828 | out/t1992-f1a/link-index.json; out/t2000-thor-f1a/dispatch-receipt.json y receipt.json. |
+| 1.2 - Sin profiler | Cero llamadas en ELF Switch y Thor | 9c44c637;71145828 | out/t1992-f1a/global-call-gate.json:43603762 instrucciones; out/t2000-thor-f1a/global-call-gate.json:41498311; cero bl pf_bridge. |
+| 1.3 - HLE y locks | Integrada en0f17de30; excluida F1a; pendiente aprobacion conjunto F1 | 0f17de30 | out/t1987-hle-routing/receipt.json y compose-recipe.json; retenida en integration/me1 sin reset ni reversion. |
 | 1.4 — Terminal y contadores | Pendiente de E1 tras Thor | — | Pendiente. |
 | 1.5 — Fast path y libc | Pendiente | — | Pendiente. |
 | 2.1 — Diagnóstico por objeto | Después de 1.2, E3 | — | Pendiente. |
@@ -87,10 +87,12 @@ Ningún criterio técnico de las fases está todavía acreditado. Preparar cambi
 | 5.1 — Sincronización por objeto | Pendiente | — | Pendiente. |
 | 5.2 — Esperas activas | Pendiente | — | Pendiente. |
 | 5.3 — Prioridad de dibujado | Pendiente | — | Pendiente. |
-| THOR — Restauración en Normandy | En curso, E1 (T1966); ampliación exclusiva del banco autorizada | — | Carga previa no acreditada; límite y diferencia del banco nuevos por registrar. Reasignar el banco si E1 no llega tras una hora. |
+| THOR - Normandy | PASS restauracion CPU base y F1a; procesos detenidos | 7059cb85;71145828 | out/t2000-thor-f1a/receipt.json:MapNOR01 reflejado, enlaces reciprocos, transformacion exacta,52s estable,heap1GiB. No acredita rendimiento/render ni10min fisicos. |
 | Preparación — Registros y vista fija | Comprobada (T1970/T1972) | b575be50 | git ls-remote origin refs/heads/entrega/1972-protocolo-plan = b575be50db2c628bf976886b16aa1af90e4a2a56. TARDE.md local/blob: SHA256 9456245b1681112b61f241a3be3fce614964e665ede74a01557a3183b7c70c4e, igualdad exacta. Cuerpo del plan anterior a la tabla idéntico a 500fa724: SHA256 3feedb5aa8e5ebc8b2ae97bd60798a2ba9f35640e2fe1774386302647255cf19. Comandos get/ls-batch contrastados con --help; sin prueba ni FTP. |
 | Preparación — Referencias y aplicabilidad | Parcial (T1968); no conseguido | — | F1/F2 contrastadas con capas renderer/base133 de dee06e78; seis objetos contrastados contra out/t1958-rebuild/final-unit-results.json. Pendientes: recuento upstream F3 y ejemplos concretos de barreras F4. |
 | Preparación — Publicación del plan | Comprobada (T1969) | 500fa724 | git ls-remote origin refs/heads/entrega/1969-plan-rendimiento = 500fa72400c41aa548dc17e89529ceb4cee1b0d7; git show del archivo y fuente local: SHA256 2db1b2526d7cce0aa9380a8e4e3be3c25ccc4ea674837acfa50630d5a1881e86, igualdad literal; diff-tree: solo docs/PLAN-RENDIMIENTO.md. |
+
+| F1a - Puertas | Enlace/QEMU64/check_nro/arranque/ISA/Thor PASS; fisica pendiente | T1992/T1995/T1997/T2000 | metadata/t1997/:PASS_ISA_ONLY, no PASS global de procedencia. Por orden794 solo Thor retenia FTP; E4 asume subida por T2011. |
 
 ## Fuera de plan
 
@@ -119,3 +121,9 @@ Checkpoint intermedio autorizado: solo 1.1 (cuota nativa T1977) y 1.2 (corpus T1
 | F1a 1.1+1.2 | QEMU64/check_nro y cero bl pf_bridge PASS; objecion documental T1996 resuelta. ISA/Auditor F1a independientes. | out/t1992-f1a/ |
 
 Renderer efectivo /tmp/me1-build/t1980/libvideocore.a; rasterizer real 8ab239535a6c67b942573ce64a0a09b282ab3cd3a1fac73cec4a20823fc04412. Referencias erroneas conservadas como historicas en expediente F0. Traspaso Thor: out/t1988-thor-handoff/handoff.json.
+
+## T2016: corte y traspaso F1
+
+F1a queda fijada en57a7502b mas inputs acreditados T1992/T2000, solo1.1+1.2. NRO86534861 intacto. 0f17de30 se conserva como ancestro;1.3 permanece para F1 completa. Integradas evidencias T1995,T1997 y Thor T2000; conservadas T1980,T1985,T1988,T1998. La tabla T1998 anterior es historica; esta tabla Estado incorpora ISA y Thor posteriores.
+
+Traspaso1.4/1.5: tomar fuentes/recetas de entrega/1999-terminal-counters (1.4) y la entrega de produccion1.5 de E4 cuando sea aceptada; banco separado de E1 no sustituye produccion. Comparar deltas desde integration/me1 vigente, preservar1.3, integrar solo tareas aceptadas y registrar objetos efectivos y recibos incrementales. No componer candidato ni reutilizar el corte F1a para F1 completa. Pendientes aprobacion del conjunto F1 y sus puertas.

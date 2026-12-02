@@ -1,0 +1,27 @@
+{
+  "task": "T2016",
+  "utc": "2026-12-02T14:19:59.125183+00:00",
+  "F1a_cut": "57a7502b",
+  "retained_1_3": "0f17de30",
+  "integrated_evidence": [
+    "T1995",
+    "T1997",
+    "T2000"
+  ],
+  "previous_evidence": [
+    "T1980",
+    "T1985",
+    "T1988",
+    "T1998"
+  ],
+  "hashes_unchanged": {
+    "F1a-quota-no-profiler-ME1.elf": "e24deffe0cf93733514427517645f8e20f5654eda59cf97f46a96ba2585523ff",
+    "F1a-quota-no-profiler-ME1-nx2.elf": "1e1423ff8439778ffc352dfd0a40b4fc495974fdfdf2281ceb07837b992e5981",
+    "F1a-quota-no-profiler-ME1.nro": "86534861b6b60512baed8b46c979a674bf1ad81557ec8ca823e3a33b5a4c7054",
+    "F1a-quota-no-profiler-ME1.map": "a492e12f2b9308c9245b244791fe35b989d026ebf22cbf6fd44b2f9c48b1365f"
+  },
+  "NRO_composed": false,
+  "FTP": false,
+  "handoff_1_4": "entrega/1999-terminal-counters; pending acceptance",
+  "handoff_1_5": "E4 production delivery pending; E1 isolated bank separate"
+}
