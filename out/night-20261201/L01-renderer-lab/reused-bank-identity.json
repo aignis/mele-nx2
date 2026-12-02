@@ -1,0 +1,59 @@
+{
+  "status": "PASS_ARTIFACT_HASHES",
+  "recipe": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/renderer-lab/blackbox/compose-recipe.json",
+    "sha256": "d082c34805e0b823ef13a0c25967c17f075eee409062ff5cb67fdfff20ad0222",
+    "bytes": 15474
+  },
+  "artifacts": {
+    "out/night-20261201/renderer-lab/blackbox/renderer_lab_v1.h": {
+      "sha256": "af6047b23c6a465842c097fb998cda93a38a15b0a4061c0593dfab71036596a1",
+      "bytes": 2084
+    },
+    "out/night-20261201/renderer-lab/blackbox/blackbox.patch": {
+      "sha256": "4078f3713cc9cc5cf4e1a69ea47e4436cc4d9c89c2a06c8b058e676272c6c429",
+      "bytes": 42136
+    },
+    "out/night-20261201/renderer-lab/blackbox/audit.json": {
+      "sha256": "5c4d97959ef1a3d561df48c9196de4a251232e668a15fab2d427a0ca416962a1",
+      "bytes": 7350
+    },
+    "out/night-20261201/renderer-lab/blackbox/objects.json": {
+      "sha256": "4fff19ccdc98aada47ba8804d196dcdb4a633982d84c7e0e25d2efcc51959b6a",
+      "bytes": 6675
+    },
+    "out/night-20261201/renderer-lab/blackbox/tests/results.json": {
+      "sha256": "5b5b28fffd8393e47d8bffa06405c6e161b12e9c10956299c716c3132f477778",
+      "bytes": 20254
+    },
+    "out/night-20261201/renderer-lab/blackbox/tests/costs.json": {
+      "sha256": "7edb44fe7a00f10c6bd78ec36dde14fb1bf21db045489c40dfd0dddf573ccb1e",
+      "bytes": 6163
+    },
+    "out/night-20261201/renderer-lab/blackbox/tests/fatal-sanitized.json": {
+      "sha256": "e5afa0cf617d74a5d10bb56fa2d7522526f1fb4a5accf5e65c042bb58f144246",
+      "bytes": 6568
+    },
+    "out/night-20261201/renderer-lab/blackbox/tests/fatal-evidence.tar.gz": {
+      "sha256": "9fa4bc33306eb644252b41d9655a44c77fe75e1e1aab293bbfbf8aa3a5a742c1",
+      "bytes": 166925
+    },
+    "out/night-20261201/renderer-lab/blackbox/tests/fatal-sanitized-evidence.tar.gz": {
+      "sha256": "7bd540a2a455f0516b53c1977b6b1dffee623b765df84a3afdb867ca248fa472",
+      "bytes": 84136
+    }
+  },
+  "tests": {
+    "results": "out/night-20261201/renderer-lab/blackbox/tests/results.json",
+    "fatal_host_qemu_cases": 88,
+    "fatal_asan_ubsan_cases": 44,
+    "concurrency": "Four writers, 100000 boundaries; live registry restore",
+    "mutants": [
+      "Dropped Vulkan fill command rejected",
+      "Stopped registry maintenance while suppressed rejected"
+    ],
+    "sanitizers": "ASan/UBSan functional and all fatal modes; TSan status is recorded in results.json",
+    "audit": "out/night-20261201/renderer-lab/blackbox/audit.json"
+  },
+  "limits": "Banks reused, not repeated; physical coverage remains unproved"
+}

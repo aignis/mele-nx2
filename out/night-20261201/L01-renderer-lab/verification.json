@@ -1,0 +1,70 @@
+{
+  "task": "T1772",
+  "variant_id": "L01-renderer-lab",
+  "status": "READY_FOR_PARALLEL_REVIEW_AND_ISA",
+  "artifacts": {
+    "nro": {
+      "path": "out/night-20261201/L01-renderer-lab/L01-renderer-lab-ME1.nro",
+      "sha256": "eef8cad91c63626973c0e5e4e0d5e3691a840667a5a4c6da085fc37cdfda9ad9",
+      "bytes": 189624376
+    },
+    "elf_raw": {
+      "path": "out/night-20261201/L01-renderer-lab/L01-renderer-lab-ME1.elf",
+      "sha256": "11282c58f35bb2f63afab3307c9bfcce72a7e4a0316dd10f1295f10148ba2acd",
+      "bytes": 385959864
+    },
+    "elf_final": {
+      "path": "out/night-20261201/L01-renderer-lab/L01-renderer-lab-ME1-nx2.elf",
+      "sha256": "0937a83c00ca5e6aacbb65eab5577bdd210d796bb1907127950fc41f074d1ffa",
+      "bytes": 385959864
+    },
+    "map": {
+      "path": "out/night-20261201/L01-renderer-lab/L01-renderer-lab-ME1.map",
+      "sha256": "e8e476bd04cf89600b876cd707cf95477d009fc7f022e292ef3a0d2be25efe74",
+      "bytes": 27076504
+    },
+    "nacp": {
+      "path": "out/night-20261201/L01-renderer-lab/L01-renderer-lab-ME1.nacp",
+      "sha256": "4d6c52fac33aa0e2ba81b6d82cd1614d5c4f939ffd276a07a88e0ffa009f19a4",
+      "bytes": 16384
+    }
+  },
+  "integration_reference": {
+    "repository": "/home/icasula/e1-spin-fastpath/src",
+    "ref": "integration/me1",
+    "commit": "dcbcc1bc2db2b521dc1c2a4ceeef293b4e28e707",
+    "remote": "31710e967d5bd15e9bf03e89605c57af3f8ee952\trefs/heads/integration/me1",
+    "checkout_unmodified": true
+  },
+  "base": "133 exact effective objects; corrected wrapper link options inherited from accepted 139",
+  "checks": {
+    "clean_link": "PASS",
+    "check_nro": "PASS",
+    "ordered_LOAD_554": "PASS",
+    "archive_unchanged_members": "PASS",
+    "adapter": "PASS_HOST_ASAN_UBSAN updated ABI104 bit2, T351 rejected, OFF initial",
+    "renderer_banks": "Reused valid producer banks by artifact hashes; CPU/GPU doubles, not physical transitions"
+  },
+  "recipe": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/renderer-lab/blackbox/compose-recipe.json",
+    "sha256": "d082c34805e0b823ef13a0c25967c17f075eee409062ff5cb67fdfff20ad0222",
+    "bytes": 15474
+  },
+  "selected_objects": "out/night-20261201/L01-renderer-lab/selected-objects.json",
+  "startup_dossier": "out/night-20261201/L01-renderer-lab/startup-dossier.json",
+  "wrapper_consumers": "out/night-20261201/L01-renderer-lab/wrapper-consumers.json",
+  "delivery_classification": "PARTIAL_DIAGNOSTIC",
+  "gates": {
+    "review": "PENDING",
+    "isa": "PENDING",
+    "physical": "PENDING",
+    "ftp": false
+  },
+  "pending_fields": {
+    "physical_diagnostic_ms": null,
+    "global_savings_percent": null,
+    "physical_OFF_equivalence": null
+  },
+  "gain": "Global savings and 5 percent threshold not accredited",
+  "ftp": false
+}

@@ -1,0 +1,27 @@
+{
+  "decoded_words": 2180,
+  "executable_sections": [
+    "Disassembly of section .text._ZN10Journal1156RecordEiPKc:",
+    "Disassembly of section .text._ZN11Blackbox1164DumpIZNS_4DumpEPKcEUlvE_EENS_10DumpResultES2_T_b.isra.0:",
+    "Disassembly of section .text._ZN11Blackbox1167PersistEPKcimmS1_S1_:",
+    "Disassembly of section .text._ZN11Blackbox1168DumpRingINS_10CommandRowEEEbRNS_4RingIT_EEm:",
+    "Disassembly of section .text._ZN11Blackbox1168DumpRingINS_5EventEEEbRNS_4RingIT_EEm:",
+    "Disassembly of section .text._ZN11Blackbox1168DumpRingINS_8DispatchEEEbRNS_4RingIT_EEm:",
+    "Disassembly of section .text._ZN6VA13544DumpEPKc:",
+    "Disassembly of section .text._ZN6VA13544EmitERKNS_3RowEPKc:",
+    "Disassembly of section .text._ZNSt12_Vector_baseIN2T85RangeESaIS1_EED2Ev:",
+    "Disassembly of section .text._ZNSt7jthreadD2Ev:",
+    "Disassembly of section .text.__tcf_ZZNSt8__detail18__waiter_pool_base6_S_forEPKvE3__w:",
+    "Disassembly of section .text.__wrap__Z16assert_fail_implv:",
+    "Disassembly of section .text.__wrap__Z16unreachable_implv:",
+    "Disassembly of section .text.__wrap___assert_func:",
+    "Disassembly of section .text.exit._GLOBAL__sub_D_lift_abnormal_exit_capture:",
+    "Disassembly of section .text.lift_abnormal_exit_capture:",
+    "Disassembly of section .text.startup._GLOBAL__sub_I_lift_abnormal_exit_capture:"
+  ],
+  "mode": "full llvm-objdump -d; no symbol/address filter",
+  "elf": "/mnt/v/masseffect/me1-sw2/out/night-20261201/renderer-lab/blackbox/exit_hooks.cpp.o",
+  "prohibited": [],
+  "observed_sme_sve": [],
+  "note": "Compare guarded libgcc and unwinder cntd instructions against accepted 08; five unwinder cntd have no proven guard."
+}

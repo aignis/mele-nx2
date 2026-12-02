@@ -1,0 +1,137 @@
+{
+  "task": "T1776",
+  "status": "WAITING_FINAL_LINK_VERIFICATION",
+  "verdict": "PENDING",
+  "global_pass": false,
+  "utc": "2026-12-02T00:34:23.299563+00:00",
+  "recipe_sha256": "d082c34805e0b823ef13a0c25967c17f075eee409062ff5cb67fdfff20ad0222",
+  "selected_objects_sha256": "5bfe7a1b0c2231722f2c36a3f4b9dfa1de2db4865a6e29b57f713a8b62485f24",
+  "link_command_sha256": "680b8359eac85cc33acf7e8eaafdee3bf87e5390cb815ddcba624629e0c51b2d",
+  "auditor_sha256": "0c40c3f946e7d863f2bb951fa408d0171466e9a19cee81f743f4b6405913984c",
+  "objects": [
+    {
+      "object": "/mnt/v/masseffect/me1-sw2/out/night-20261201/renderer-lab/blackbox/backend.cpp.o",
+      "sha256": "2cf751881cd181aae33ca72d75e750ee1e0aaf0693bd9eb2a79718988850ecf7",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/night-20261201/renderer-lab/blackbox/backend.cpp.o.receipt.json",
+      "receipt_sha256": "e9a4556e8ae8537a51e2d41baa12d5d7d647d9dfae6bbfc7896ab714542971cd",
+      "decoded_words": 38053,
+      "scan_sha256": "54a090ac5b01af9b46afffa4768111397e870a580c2a0639bbdbd9026f7e5ddb"
+    },
+    {
+      "object": "/mnt/v/masseffect/me1-sw2/out/night-20261201/renderer-lab/blackbox/src__video_core__buffer_cache__buffer_cache.cpp.o",
+      "sha256": "edebd734cd1de1aeb0cd39bb336b26deca9b80f7c97cdc61f74fa076416fd16f",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/night-20261201/renderer-lab/blackbox/src__video_core__buffer_cache__buffer_cache.cpp.o.receipt.json",
+      "receipt_sha256": "f5752bd9bf0b3144e45e34297cc59f5bcbc6e8d1fefbf0946adc72f5af2196f6",
+      "decoded_words": 56234,
+      "scan_sha256": "4f7d53ae5aacdccdee710ef00fb887a432f7fd40934725e3d3f8194a4700f96b"
+    },
+    {
+      "object": "/mnt/v/masseffect/me1-sw2/out/night-20261201/renderer-lab/blackbox/src__video_core__buffer_cache__buffer.cpp.o",
+      "sha256": "04a367734db4c287c8776e09cbdc7a49fcec7d39fe8252928ba289882bcf396b",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/night-20261201/renderer-lab/blackbox/src__video_core__buffer_cache__buffer.cpp.o.receipt.json",
+      "receipt_sha256": "d245e2e60626a6a2f55e2811e75b2e443fe8dbd06b0b5a4a2b0d6048270f10bd",
+      "decoded_words": 45072,
+      "scan_sha256": "91d0737abcfaa19fbc5974dca88c8a9628cf85bad5a512a77b54792fc832bb0a"
+    },
+    {
+      "object": "/mnt/v/masseffect/me1-sw2/out/night-20261201/renderer-lab/blackbox/src__video_core__renderer_vulkan__vk_master_semaphore.cpp.o",
+      "sha256": "7b413ec173c8f0440400955a116bbc6441ffb585eb9fe9004500a927bef82a31",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/night-20261201/renderer-lab/blackbox/src__video_core__renderer_vulkan__vk_master_semaphore.cpp.o.receipt.json",
+      "receipt_sha256": "c9a5b026846d52f8df877e1fb8fa152d4907d20e51c53ecabc53914f2d44816a",
+      "decoded_words": 36051,
+      "scan_sha256": "7e3adc07628b6a93b899ba8d41b09a38fb6e5e4f551dbb7d1609226e8827022e"
+    },
+    {
+      "object": "/mnt/v/masseffect/me1-sw2/out/night-20261201/renderer-lab/blackbox/src__video_core__renderer_vulkan__vk_scheduler.cpp.o",
+      "sha256": "853e81d2c6658beb973d78a23590ef8c415a276b68750eac6a5deec2b22db652",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/night-20261201/renderer-lab/blackbox/src__video_core__renderer_vulkan__vk_scheduler.cpp.o.receipt.json",
+      "receipt_sha256": "e82d636eb84cd76586f2e8bfde01953215ac10b94c8d1a7f4e80e861024196f7",
+      "decoded_words": 43669,
+      "scan_sha256": "ca6cffa95a07b2ccb3e0c05388b8fa7a0f5e196b16af40009f81fb140b362130"
+    },
+    {
+      "object": "/mnt/v/masseffect/me1-sw2/out/night-20261201/renderer-lab/blackbox/src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+      "sha256": "aa11eaf1d475df96f862d6c7d2f51d35a45c3e01ed41891083588ea2ec415fb6",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/night-20261201/renderer-lab/blackbox/src__video_core__renderer_vulkan__vk_rasterizer.cpp.o.receipt.json",
+      "receipt_sha256": "2882aa98f61b90f9c118d65e0a1f9805cf919c8a2dd78c35604515baf8dccb6d",
+      "decoded_words": 36238,
+      "scan_sha256": "69e7486f9e7290cfddb3b0ff8b5eb0d2aad77bba047d6627f043d3748244201c"
+    },
+    {
+      "object": "/mnt/v/masseffect/me1-sw2/out/night-20261201/renderer-lab/blackbox/src__video_core__texture_cache__texture_cache.cpp.o",
+      "sha256": "3b9bd8d191e751ebd00ee48a45922e617546d19817e4f309e1b16d01da594a71",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/night-20261201/renderer-lab/blackbox/src__video_core__texture_cache__texture_cache.cpp.o.receipt.json",
+      "receipt_sha256": "7d1dba8e675fab16604f61ca4d20c5026e71f4e0e4fb673ddf588a286df6a3c2",
+      "decoded_words": 53941,
+      "scan_sha256": "26fcf5559ac3f8844f39166ca83ebdfb1875d57c9161f7e870796bce4a38d4c0"
+    },
+    {
+      "object": "/mnt/v/masseffect/me1-sw2/out/night-20261201/renderer-lab/blackbox/src__video_core__texture_cache__image_view.cpp.o",
+      "sha256": "7d575d3fe4ea46cf198e492286ff3af9018ae5179e0ea689e18c4e0a1fd1eaff",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/night-20261201/renderer-lab/blackbox/src__video_core__texture_cache__image_view.cpp.o.receipt.json",
+      "receipt_sha256": "3fde1f1b39ebdd9205e5f30338f44643c088a8a58d9ff75dc7880efa21b91c25",
+      "decoded_words": 37320,
+      "scan_sha256": "c36a5bd2b1c87dab9b12cfe958c99d9a552358eabc8aef49b95ae4424af820d6"
+    },
+    {
+      "object": "/mnt/v/masseffect/me1-sw2/out/night-20261201/renderer-lab/blackbox/src__video_core__texture_cache__image.cpp.o",
+      "sha256": "bf64af647f1bff0b331f145cd350b2c0a320eb7195e991ed8837be5f2521e64f",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/night-20261201/renderer-lab/blackbox/src__video_core__texture_cache__image.cpp.o.receipt.json",
+      "receipt_sha256": "79f12332a76a422a12d9e74fe5a7a3b04cb996e83ee3311d9b39a3a591e31a97",
+      "decoded_words": 54753,
+      "scan_sha256": "8271c7c9b15a5a72ed02e456f219d8f03669943a6b29a197f8cf4c37808ab2fe"
+    },
+    {
+      "object": "/mnt/v/masseffect/me1-sw2/out/night-20261201/renderer-lab/blackbox/src__video_core__buffer_cache__fault_manager.cpp.o",
+      "sha256": "59211f73ca5921cdbbb9e60a0d2358a36cc9d1bb0ab184d7671c6560a47f0e06",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/night-20261201/renderer-lab/blackbox/src__video_core__buffer_cache__fault_manager.cpp.o.receipt.json",
+      "receipt_sha256": "a2ed730d5a055bd1623bf351a1f0c6afd435819b79bc4d03179857e4433275f2",
+      "decoded_words": 39841,
+      "scan_sha256": "79363bcbd761a75f9b2ebf4416804e7075bacc5b4f04117b7b5a70126d7a98fb"
+    },
+    {
+      "object": "/mnt/v/masseffect/me1-sw2/out/night-20261201/renderer-lab/blackbox/src__video_core__renderer_vulkan__vk_shader_hle.cpp.o",
+      "sha256": "cef87b579bbd3047404002b880cbe0b1dcc3c6394608d2d167449ed04acc268c",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/night-20261201/renderer-lab/blackbox/src__video_core__renderer_vulkan__vk_shader_hle.cpp.o.receipt.json",
+      "receipt_sha256": "c6b2fbc51599fc77905f6e1c955180bfe435448c289b38319fd96537a8d0c343",
+      "decoded_words": 20808,
+      "scan_sha256": "54a02f9f931918223547577acf8c8d91253b725fd4a5f2ae6417662e3a3b551b"
+    },
+    {
+      "object": "/mnt/v/masseffect/me1-sw2/out/night-20261201/renderer-lab/blackbox/src__video_core__renderer_vulkan__vk_pipeline_common.cpp.o",
+      "sha256": "c7451d1b299ead49c63e322909cf7a8768eec2c53699fe5fba319ca9268ccc1c",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/night-20261201/renderer-lab/blackbox/src__video_core__renderer_vulkan__vk_pipeline_common.cpp.o.receipt.json",
+      "receipt_sha256": "99470a741151f0efdf31316bdf1a6f34a5611b40a0aaffa8bfc1bc178c4dd863",
+      "decoded_words": 19838,
+      "scan_sha256": "c749fa6b1c65f41e08575c89d518cdae1d0e41c66ee637bd6571e46bae5fa627"
+    },
+    {
+      "object": "/mnt/v/masseffect/me1-sw2/out/night-20261201/renderer-lab/blackbox/exit_hooks.cpp.o",
+      "sha256": "24520af6c97ea0090835fe7ae38609f9ab219ce7038114d3bb4276125a9f090c",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/night-20261201/renderer-lab/blackbox/exit_hooks.cpp.o.receipt.json",
+      "receipt_sha256": "2aeeb3b3ab30449b91586b4c9d1c156f8a563ef44d37f0bd081f3a3c39b8399a",
+      "decoded_words": 2180,
+      "scan_sha256": "e6528029d3425e6b6b23117ac23213d8c82b33e378a2c42b7ddc99600d2d9e1b"
+    }
+  ],
+  "overlay_selection_current": false,
+  "coverage": {
+    "objects": 13,
+    "decoded_words": 483998,
+    "final_executable": false
+  },
+  "pending": [
+    "E2 verification.json with clean link/check_nro",
+    "Full final ELF disassembly and raw executable-section/segment coverage",
+    "Inherited SME readonly guard and unwinder verification",
+    "ELF to NRO executable binding",
+    "All modified selected objects bound to final linked sections, including overlay"
+  ],
+  "limits": [
+    "Object ISA only; no final PASS or upload approval",
+    "No renderer changes, compilation, link, FTP or repeated functional banks",
+    "Inherited source-object provenance remains outside this ISA preparation"
+  ],
+  "blocking_input": "/mnt/v/masseffect/me1-sw2/out/night-20261201/L01-renderer-lab/verification.json",
+  "prepared_script_sha256": "a10aaef5cf75dea41f140d8bc0b2bd2c12a654a5a5a5bd91eb0d7a2c8b864306"
+}

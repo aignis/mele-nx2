@@ -1,11 +1,11 @@
 {
   "task": "T1772",
   "status": "PASS_INCREMENTAL_ADAPTER",
-  "source_commit": "318d47ed6",
+  "source_commit": "fbe4084177b686c746e31a97e7c8490e698ab569",
   "objects": [
     {
       "member": "lift_overlay.o",
-      "sha256": "518288c49ecfef71d9444e384a8f61d624b7868f230de8f4d9764bcc61976560",
+      "sha256": "09f6e700f6d3e25ba30e2656e39e2850d1e29d58608a2d88e9303810bf52c978",
       "bytes": 45552
     }
   ],

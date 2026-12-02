@@ -22,7 +22,7 @@
       "stderr": "",
       "sources": {
         "test_overlay.c": "e7d88a38ac0fe038921e7134d2b7c37056324eedf81d3a91e5a3b0d3ca6e642a",
-        "lift_overlay.c": "b4a1e2604f8fa9ce546869607cd6a20d007eede3559a2ad947b1ec298b6945a3"
+        "lift_overlay.c": "02c62092888c2e40a73058f160b3cb822aeb00c0a8d3043d51d89e8b69c90d25"
       }
     },
     {

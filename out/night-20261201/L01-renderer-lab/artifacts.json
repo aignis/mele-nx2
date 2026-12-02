@@ -1,0 +1,27 @@
+{
+  "nro": {
+    "path": "out/night-20261201/L01-renderer-lab/L01-renderer-lab-ME1.nro",
+    "sha256": "eef8cad91c63626973c0e5e4e0d5e3691a840667a5a4c6da085fc37cdfda9ad9",
+    "bytes": 189624376
+  },
+  "elf_raw": {
+    "path": "out/night-20261201/L01-renderer-lab/L01-renderer-lab-ME1.elf",
+    "sha256": "11282c58f35bb2f63afab3307c9bfcce72a7e4a0316dd10f1295f10148ba2acd",
+    "bytes": 385959864
+  },
+  "elf_final": {
+    "path": "out/night-20261201/L01-renderer-lab/L01-renderer-lab-ME1-nx2.elf",
+    "sha256": "0937a83c00ca5e6aacbb65eab5577bdd210d796bb1907127950fc41f074d1ffa",
+    "bytes": 385959864
+  },
+  "map": {
+    "path": "out/night-20261201/L01-renderer-lab/L01-renderer-lab-ME1.map",
+    "sha256": "e8e476bd04cf89600b876cd707cf95477d009fc7f022e292ef3a0d2be25efe74",
+    "bytes": 27076504
+  },
+  "nacp": {
+    "path": "out/night-20261201/L01-renderer-lab/L01-renderer-lab-ME1.nacp",
+    "sha256": "4d6c52fac33aa0e2ba81b6d82cd1614d5c4f939ffd276a07a88e0ffa009f19a4",
+    "bytes": 16384
+  }
+}
