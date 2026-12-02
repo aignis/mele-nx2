@@ -1,0 +1,136 @@
+{
+  "task": "T2217",
+  "source_base_commit": "16001742275c7c0dc8a4097aab560f5d0b4fcf4b",
+  "source_F2_identity": [
+    {
+      "path": "renderer/base133/layers/01/backend.cpp",
+      "base_sha256": "e6836435379c481f1ab93c038077c848452724d6f5a344449e2655f7498724fe",
+      "f2_frozen_sha256": "e6836435379c481f1ab93c038077c848452724d6f5a344449e2655f7498724fe",
+      "candidate_sha256": "cc5f9fce7031f3e720395bf06fdb890959930be80e5fd0459864c6727116e2cf"
+    },
+    {
+      "path": "renderer/base133/layers/09/liverpool.cpp",
+      "base_sha256": "a356fbb97fb16f5926adb4f29df77f124b0f02658d4019421e38a54b042c5dbb",
+      "f2_frozen_sha256": "a356fbb97fb16f5926adb4f29df77f124b0f02658d4019421e38a54b042c5dbb",
+      "candidate_sha256": "ac43c5ada6d8404ffecb915668b5af99324c8b47b79c32f868305c25fb4f9aa0"
+    },
+    {
+      "path": "renderer/base133/layers/10/vk_scheduler.cpp",
+      "base_sha256": "a520ff4e79eadab796ccf3d70a42c4c5a86bd4cec5cf7b096d41710c41e833ed",
+      "f2_frozen_sha256": "a520ff4e79eadab796ccf3d70a42c4c5a86bd4cec5cf7b096d41710c41e833ed",
+      "candidate_sha256": "e610c3533db386bcbc89a9918ea34ce439c94dedd813dd18525380f33cdc3291"
+    },
+    {
+      "path": "renderer/base133/base/video_core/amdgpu/liverpool.h",
+      "base_sha256": "d579167291559e29fbd6aba39eeac487387e997f9928a5a323b3772aae61ec12",
+      "f2_frozen_sha256": "d579167291559e29fbd6aba39eeac487387e997f9928a5a323b3772aae61ec12",
+      "candidate_sha256": "0883dcc3d30b24b76299c4c93812bd46e14ff3a1d8a8035ebdb7e87179797026"
+    }
+  ],
+  "recipe_F2_sha256": "cfbd270ae11e7298c0714b96218f3ab8921ff7b010e619f71a2a650117486d37",
+  "artifacts": {
+    "trace-absent.log": {
+      "path": "out/t2217-trace/trace-absent.log",
+      "sha256": "9f61813e6c5e76b99473263a1f3d5ce924c5730781c269be46c92911ad4b7ba7",
+      "bytes": 80
+    },
+    "trace-0.log": {
+      "path": "out/t2217-trace/trace-0.log",
+      "sha256": "61a3b2f79a612c4063414a6c832ef36741ad89e1fc68e6231e47d558a0eb15be",
+      "bytes": 80
+    },
+    "trace-1.log": {
+      "path": "out/t2217-trace/trace-1.log",
+      "sha256": "f0be412957c4499928c784fed127dddeb8554a826a583f6f436e589e86e9d535",
+      "bytes": 95
+    },
+    "worker-0.log": {
+      "path": "out/t2217-trace/worker-0.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "worker-1.log": {
+      "path": "out/t2217-trace/worker-1.log",
+      "sha256": "3d876bcba272e6d33f8fe5d2260b6b403f2a47a26e2f0212b5ab25e8bcbf7ed8",
+      "bytes": 171
+    },
+    "worker-bank.json": {
+      "path": "out/t2217-trace/worker-bank.json",
+      "sha256": "907b3b3c9b457eb9a6e05378c2dbd6250625c63a1a000b1161298018078bbecc",
+      "bytes": 762
+    },
+    "worker-bank.log": {
+      "path": "out/t2217-trace/worker-bank.log",
+      "sha256": "f2d14fcd12d398cf3c8f712bb8bedb585a267d3c4eeae50460a1b0d295d323a3",
+      "bytes": 197
+    },
+    "tests.json": {
+      "path": "out/t2217-trace/tests.json",
+      "sha256": "efcc20a8df6efc16adb248c14aa20a84fbc173fc8bc2e7af2185f36679df6c93",
+      "bytes": 1811
+    },
+    "target-smoke.log": {
+      "path": "out/t2217-trace/target-smoke.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "cost-absent.log": {
+      "path": "out/t2217-trace/cost-absent.log",
+      "sha256": "90dd14b75464d5002d00ff931a4b2a3a40b702cae1f285d136b7e9e7f21f68eb",
+      "bytes": 63
+    },
+    "cost-0.log": {
+      "path": "out/t2217-trace/cost-0.log",
+      "sha256": "90dd14b75464d5002d00ff931a4b2a3a40b702cae1f285d136b7e9e7f21f68eb",
+      "bytes": 63
+    },
+    "cost-1.log": {
+      "path": "out/t2217-trace/cost-1.log",
+      "sha256": "7fee8aecd96757b5c7683fb73278a9ebd06eab75d44be2b69ce94c59a4781205",
+      "bytes": 69
+    },
+    "bank-0.log": {
+      "path": "out/t2217-trace/bank-0.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "bank-1.log": {
+      "path": "out/t2217-trace/bank-1.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "bank-2.log": {
+      "path": "out/t2217-trace/bank-2.log",
+      "sha256": "b98c437276e8311d1fdb22a68510ace3e8f90446c912288a23c4de8c68dbd414",
+      "bytes": 174
+    },
+    "bank.json": {
+      "path": "out/t2217-trace/bank.json",
+      "sha256": "f3f71074277ca10be2abb3bbba171565a482a0da4433d36e127307ded958858c",
+      "bytes": 2126
+    },
+    "backend-bank.log": {
+      "path": "out/t2217-trace/backend-bank.log",
+      "sha256": "4e8e62f46b271d50dd0fb697c2c00749d9523afbafd14f70d92fbb1c28d27a5c",
+      "bytes": 192
+    },
+    "contract.json": {
+      "path": "out/t2217-trace/contract.json",
+      "sha256": "3962f5f9953b9ec0f78d83a95159cc99aff2abed44f00f21520cbc14ea943d4d",
+      "bytes": 6363
+    }
+  },
+  "tests": "PASS fast host/sanitizer banks and Switch header smoke; full target closure pending, no binary delivery",
+  "cost_logs": {
+    "cost-absent.log": "COST enabled=0 successful_capture_ns_per_call=0.009 attempts=0",
+    "cost-0.log": "COST enabled=0 successful_capture_ns_per_call=0.009 attempts=0",
+    "cost-1.log": "COST enabled=1 successful_capture_ns_per_call=220.622 attempts=10000"
+  },
+  "new_source_files": {
+    "renderer/base133/layers/01/t2217_trace.h": "dfec4138d9ffc02b48736f24fd607b059fc0919100898f682158dbeb63379a8a",
+    "scripts/t2217/test.py": "ef8259fcad26fef084e0fafffc650c0385c7ea1ed94b2c26b808aaead0a4af15",
+    "scripts/t2217/test_trace.cpp": "60f15020a7d995d9a307f5aab7e8bf81cf93fdb05b96123cae352fd2f5fbe380"
+  },
+  "OFF_nm": "PASS no trace storage symbols in optimized OFF binary",
+  "runtime_edited": false
+}
