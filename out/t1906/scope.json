@@ -1,0 +1,76 @@
+{
+  "task": "T1906",
+  "utc": "2026-12-02T07:09:26.218261+00:00",
+  "status": "BLOCKED_IDENTITY_AND_INPUT",
+  "read_only": true,
+  "commands": [
+    {
+      "args": [
+        "devices",
+        "-l"
+      ],
+      "rc": 0,
+      "stdout": "List of devices attached\nff1a3e43               device product:kalama model:AYN_Thor device:kalama transport_id:164\n\n",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "-s",
+        "ff1a3e43",
+        "shell",
+        "uname -a; ps -A | grep lift-host; ls /data/local/tmp; ls /data/local/tmp/me1-bank/lift-host*; find /data/local/tmp -maxdepth 2 -type f -name \"*133*\"; sha256sum /data/local/tmp/me1-bank/lift-host-t1178-case-control /data/local/tmp/me1-bank/guest_image.bin"
+      ],
+      "rc": 0,
+      "stdout": "Linux localhost 5.15.123-android13-8-gafd857749d1f #1 SMP PREEMPT Thu Feb 5 07:59:03 UTC 2026 aarch64 Toybox\nme1-bank\nme1-t1205\nme1-t1205-utility\nr_left.bin\nr_right.bin\nr_up.bin\n/data/local/tmp/me1-bank/lift-host-1086exact84candidate\n/data/local/tmp/me1-bank/lift-host-1086exact84control\n/data/local/tmp/me1-bank/lift-host-84candidate\n/data/local/tmp/me1-bank/lift-host-84control\n/data/local/tmp/me1-bank/lift-host-t1018A\n/data/local/tmp/me1-bank/lift-host-t1018B\n/data/local/tmp/me1-bank/lift-host-t1076\n/data/local/tmp/me1-bank/lift-host-t1086\n/data/local/tmp/me1-bank/lift-host-t1087\n/data/local/tmp/me1-bank/lift-host-t1087-cpp\n/data/local/tmp/me1-bank/lift-host-t1178-candidate\n/data/local/tmp/me1-bank/lift-host-t1178-case-candidate\n/data/local/tmp/me1-bank/lift-host-t1178-case-control\n/data/local/tmp/me1-bank/lift-host-t1178-control\n/data/local/tmp/me1-bank/lift-host-t1178-thor-candidate\n/data/local/tmp/me1-bank/lift-host-t1178-thor-control\n/data/local/tmp/me1-bank/lift-host-t935\n/data/local/tmp/me1-bank/lift-host-t976\n/data/local/tmp/me1-bank/lift-host-t984\n/data/local/tmp/me1-bank/lift-host-t999A\n/data/local/tmp/me1-bank/lift-host-t999B\n35262cc24ac6d87fe4972916b41828b26f89ed3a4a46c6411482938bf91e1337  /data/local/tmp/me1-bank/lift-host-t1178-case-control\nf0ebd7260812d4a0e9eab4b81b6c76ba2743bd320ee1803ff2f3b7f90aa6563a  /data/local/tmp/me1-bank/guest_image.bin\n",
+      "stderr": ""
+    }
+  ],
+  "pins": {
+    "out/t1178-hle-thor-series04/preregistration.json": "c50c1a73132437c86cf162da0f27badf6c03aa844c6f36451e4d8b1b494e55ec",
+    "out/t1178-hle-thor-series04/sources/run.py": "34f8c3c359458d901ec0a3178f9562cf4a5116e79fbb8c64968ce51e153e9cdf",
+    "out/t1178-hle-thor-series04/sources/build_thor.py": "c5bcf927218a1a17b6fd6788e233b8de1268cc1f92f243ca0aec82ab8c316462",
+    "out/night-20261201/cpu-active-recipe.json": "503cf7001ee6c546f8c47d8e9f778b4c8cfaee1d09b9970413021ae3f65c0af8",
+    "out/133-savedata-names-prepared/receipt.json": "1814b745b93607a1fba5491181af12cf8e46402c298e9f288fdf6e69652c3c90",
+    "tools/send_pad_input.py": "9fe2bddb95d43936e13491afb563ff1001471520a7fd43d26f7420fe755dbcc9"
+  },
+  "historical_control": {
+    "binary": "/home/icasula/e2-t1178-hle-thor/out/t1178/build-case/control/lift-host",
+    "sha256": "35262cc24ac6d87fe4972916b41828b26f89ed3a4a46c6411482938bf91e1337",
+    "manifest": "/home/icasula/e2-t1178-hle-thor/out/t1178/build-case/build.json",
+    "remote": "/data/local/tmp/me1-bank/lift-host-t1178-case-control"
+  },
+  "historical_environment": {
+    "ME1_ENTRY": "0x80",
+    "ME1_YIELD_QUOTA": "4096",
+    "ME1_HLE_LIMIT": "0",
+    "ME1_STOP_AT_PLACEHOLDER": "0",
+    "ME1_HEAP_ALLOC": "1",
+    "ME1_RENDER_STATS": "0",
+    "ME1_CROSS_PERIODIC": "1",
+    "ME1_FAST_HLE": "1",
+    "ME1_FAST_TIER2": "0",
+    "ME1_GUEST_IMAGE": "/data/local/tmp/me1-bank/guest_image.bin",
+    "T84_SEED": "101",
+    "T84_HANG_AT": "0",
+    "ME1_NATIVE_THREADS": "1",
+    "T84_MODE": "passive",
+    "T899_CAPTURE": "1",
+    "T923_HLE_COUNTS": "0",
+    "ME1_GAME_ROOT": "/data/local/tmp/me1-bank/game"
+  },
+  "scope133": {
+    "boot": "NOT_TESTED_IDENTITY_GATE_BLOCKED",
+    "menu": "NOT_TESTED_IDENTITY_GATE_BLOCKED",
+    "load": "NOT_TESTED_IDENTITY_GATE_BLOCKED",
+    "Normandy": "NOT_TESTED_IDENTITY_GATE_BLOCKED"
+  },
+  "blockers": [
+    "No certified Thor adaptation of current133 located in deployed bank; historical T1178 control is explicitly84, not133. Filename search alone does not establish identity of all device files.",
+    "Located input writer tools/send_pad_input.py requires QEMU GDB stub; existing native Thor runner has no such endpoint or input injection step. Android input is not evidence of guest input."
+  ],
+  "next_required": "Provide existing current133 native adaptation manifest/binary and established native guest input path; no new bank constructed.",
+  "launches": 0,
+  "sampling": false,
+  "comparisons": false,
+  "historical_remote_hash_matches": true
+}
