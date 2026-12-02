@@ -1,0 +1,39 @@
+{
+  "task": "T2227",
+  "status": "BLOCKED_SWITCH_HEADER_TYPE_CONFLICT",
+  "source_commit": "b50386758ebb5c2abcdcb8d413c2c3081080e4a2",
+  "E3_commit": "a6d26d854233fb85495d9f2f00f38d5c115bff9e",
+  "contract_sha256": "0e175960070132af06d9da4ca0f5c544eb3d218f4ae582bf23e7c8b163a899cc",
+  "reference_commit": "c9856893f1301d2aaed188e560e06a13599a8154",
+  "closure_scanned": 187,
+  "affected_members": [
+    "backend.cpp.o",
+    "src__video_core__buffer_cache__buffer_cache.cpp.o",
+    "src__video_core__amdgpu__liverpool.cpp.o",
+    "src__video_core__renderer_vulkan__vk_scheduler.cpp.o",
+    "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+    "src__video_core__renderer_vulkan__vk_pipeline_cache.cpp.o"
+  ],
+  "failed_member": "backend.cpp.o",
+  "error": "t2217_trace.h includes switch.h: libounce switch/types.h u128 conflicts with common/types.h u128 in F2",
+  "receipt": {
+    "path": "out/t2227-trace-switch/backend.cpp.o.receipt.json",
+    "sha256": "3d42146397b35fc17e8541a414bac8fc75b1cabd7521a85d46143b1f3a35b0e3",
+    "returncode": 1
+  },
+  "log": {
+    "path": "out/t2227-trace-switch/backend.cpp.o.log",
+    "sha256": "2284cb84efc16872e5e813d82f9930b0b3006e538c13d25b10140355c5b1aebc"
+  },
+  "recipe_sha256": "9441910f5335b3bdd31f67e9476472fa9640d7142cacb0ea505e800e52f2347d",
+  "closure_sha256": "d1d1fc292e681cd35dee625db3d0c7d392e1647ddd3802b6b91ace858bd66bb1",
+  "link": false,
+  "nro": false,
+  "integration": "Not advanced: integration/me1 remains 83b78f21; source and scripts retained on task branch pending E3 fix",
+  "next": "E3 must deliver corrected Switch-compatible trace header without changing F2 common/types.h. Restart frozen source/closure from new commit; retain failed evidence.",
+  "limits": [
+    "Dependency scans are preprocessing only, not a compilation PASS.",
+    "Other 181 archive members were not rebuilt or replaced.",
+    "No runtime substitution, QEMU, check_nro, ISA, FTP or F3 changes."
+  ]
+}
