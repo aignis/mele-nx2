@@ -1,0 +1,54 @@
+{
+  "task": "T2140",
+  "base": "25b206be3f2d1cc59851f69a300811116efd33d4",
+  "status": "BLOCKED_COMPILE",
+  "closure_objects": 185,
+  "successful_objects": [
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/debug_state.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2140-unified-replay/objects/0.o",
+      "sha256": "7a7513f05f6be97536d2baf2840e1ce208bbd461422a666837cca9788aea08c4",
+      "dependency_count": 2011,
+      "original_upstream_source_headers": 0
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/video_core/amdgpu/regs.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2140-unified-replay/objects/b10fb3a9e68bb60fe369.o",
+      "sha256": "76753e348bab1ba0b1ec114d33681dbc3ac00bfa47ab4029ad91556b8db1e65f",
+      "dependency_count": 988,
+      "original_upstream_source_headers": 0
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/video_core/buffer_cache/buffer.cpp.o",
+      "output": "/mnt/v/masseffect/me1-sw2/out/t2140-unified-replay/objects/b1b80d5f30addf4d1d9d.o",
+      "sha256": "42f9001a2b23065f0038f0a3cfe02667e50df30d4482b3aac63f2d2ecfac6393",
+      "dependency_count": 1585,
+      "original_upstream_source_headers": 0
+    }
+  ],
+  "first_blocker": "CMakeFiles/shadps4.dir/src/video_core/buffer_cache/buffer_cache.cpp.o",
+  "phases": {
+    "init": "NOT_REACHED",
+    "register": "NOT_REACHED",
+    "submit": "NOT_REACHED",
+    "present": "NOT_REACHED",
+    "readback": "NOT_REACHED",
+    "drain": "NOT_REACHED"
+  },
+  "cause": "Linux buffer_cache.cpp calls Blackbox116::Command, but commands116.h is included only within the __SWITCH__ branch (line36); first unguarded Linux call at line1328. Canonical headers compile core/debug_state.cpp successfully.",
+  "no_source_patch": true,
+  "changes": [
+    "One copied upstream src tree with overlay bytes; quoted includes and search roots resolve there",
+    "Select upstream definitions for the three Linux include_next forwarders",
+    "Place existing T2106 memory shim at canonical core/memory.h; remove separate shim include root",
+    "Redirect upstream project root includes to unified project root",
+    "Add existing diagnostics include directory for t32_pc_bank.inc"
+  ],
+  "next_step": "Resolve missing Linux Blackbox116::Command declaration in the bank recipe using existing definitions, or authorize source correction; remaining closure/link/replay not validated.",
+  "artifacts": {
+    "result.json": "6cdc34a1b24bed15546c70c58a8abd7ee764ca8c64ccac0bff9f4c327f64a1c9",
+    "source-identity.json": "eefce2ed059d1fbfccbbc8cc4b386b09011dcae256a39a7d3c31132f655575a9",
+    "source.tar": "e2b06f994559d29efae5d3ce8e867aa1aa463a8d67dd2b17aa746185c692b451",
+    "blobs.txt": "fcedfa7b3a8ad9ca3edabc098cbedbb0f6dcedfcb2087007525352c9f0258185"
+  }
+}
