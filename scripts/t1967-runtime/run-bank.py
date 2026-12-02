@@ -9,8 +9,8 @@ sys.path.insert(0,str(O.parent/'tools'));from elf import Elf
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def load(p):return json.loads(Path(p).read_text())
 cmds=[]
-def run(cmd,name):
- start=datetime.datetime.now(datetime.timezone.utc).isoformat();r=subprocess.run(cmd,capture_output=True,text=True);(O/(name+'.log')).write_text(r.stdout+r.stderr);cmds.append(dict(command=cmd,start=start,end=datetime.datetime.now(datetime.timezone.utc).isoformat(),rc=r.returncode,output=r.stdout,log=name+'.log'));assert r.returncode==0,(name,r.stderr,r.stdout);return r.stdout
+def run(cmd,name,expected=0):
+ start=datetime.datetime.now(datetime.timezone.utc).isoformat();r=subprocess.run(cmd,capture_output=True,text=True);(O/(name+'.log')).write_text(r.stdout+r.stderr);cmds.append(dict(command=cmd,start=start,end=datetime.datetime.now(datetime.timezone.utc).isoformat(),rc=r.returncode,output=r.stdout,log=name+'.log'));assert r.returncode==expected,(name,r.stderr,r.stdout);return r.stdout
 f=load(O/'frozen.json');before={n:sha(O/n) for n in ('guest_call.S','original.S','abi-bank.S')}
 assert before['guest_call.S']==f['sources'][0]['source_sha256']==f['sources'][0]['blob_sha256'];assert before['abi-bank.S']==f['sources'][1]['source_sha256'];assert before['original.S']==f['original_sha256']
 old=(O/'original.S').read_bytes();new=(O/'guest_call.S').read_bytes();start=old.index(b'    // PF BEGIN\n');end=old.index(b'    // PF END\n',start)+len(b'    // PF END\n');assert old[:start]+old[end:]==new
@@ -43,7 +43,12 @@ for label,hook in [('original',1),('clean',0)]:
  exe=T/('abi-'+label);run(['/usr/bin/aarch64-linux-gnu-gcc','-nostdlib','-static','-Wl,--build-id=none','-DEXPECT_HOOK='+str(hook),str(O/'abi-bank.S'),str(objects[label]),'-o',str(exe)],'link-bank-'+label)
  output=run(['/usr/bin/qemu-aarch64-static',str(exe)],'qemu-'+label);assert output=='ABI_GUEST_CALLBACK_PASS 128\n',repr(output)
  shutil.copy2(exe,O/exe.name)
+# Global executable checker must detect original hook while accepting the clean bank.
+for label,expected in [('original',1),('clean',0)]:
+ run(['python3',str(O.parent/'tools/verify_elf.py'),str(O/('abi-'+label)),'--json',str(O/('bank-'+label+'-calls.json'))],'verify-bank-'+label,expected)
+ result=load(O/('bank-'+label+'-calls.json'));assert result['pf_bridge_calls']==expected
 # Existing zero-call checker treats any ET_REL reference as failure.
+
 run(['python3',str(O.parent/'tools/verify_elf.py'),str(objects['clean']),'--json',str(O/'object-zero-calls.json')],'verify-object')
 assert {n:sha(O/n) for n in before}==before
 for t in tools.values():assert sha(t['path'])==t['sha256']
