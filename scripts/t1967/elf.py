@@ -1,4 +1,4 @@
-﻿"""Minimal strict ELF64 LE AArch64 reader for symbols, sections and RELA."""
+"""Minimal strict ELF64 LE AArch64 reader for symbols, sections and RELA."""
 from pathlib import Path
 import struct
 class Elf:
@@ -6,7 +6,7 @@ class Elf:
   self.data=Path(path).read_bytes();b=self.data
   assert b[:6]==b'\x7fELF\x02\x01'
   h=struct.unpack_from('<16sHHIQQQIHHHHHH',b);assert h[2]==183
-  self.type=h[1];self.sections=[struct.unpack_from('<IIQQQQIIQQ',b,h[6]+i*h[11]) for i in range(h[12])];self.tables={}
+  self.shstr=h[13];self.type=h[1];self.sections=[struct.unpack_from('<IIQQQQIIQQ',b,h[6]+i*h[11]) for i in range(h[12])];self.tables={}
   for i,s in enumerate(self.sections):
    if s[1] not in (2,11):continue
    strings=self.payload(self.sections[s[6]]);a=[]
@@ -16,6 +16,8 @@ class Elf:
     a.append(dict(name=name,info=info,idx=idx,value=val,size=size))
    self.tables[i]=a
  def payload(self,s):return self.data[s[4]:s[4]+s[5]]
+ def secname(self,i):
+  b=self.payload(self.sections[self.shstr]);n=self.sections[i][0];return b[n:b.index(0,n)].decode()
  def symbols(self):return next(v for k,v in self.tables.items() if self.sections[k][1]==2)
  def refs(self,name):
   hits=[]

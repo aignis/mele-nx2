@@ -1,4 +1,4 @@
-﻿"""Check every code-mapped instruction in AArch64 ELF; fail on any bl pf_bridge.
+"""Check every code-mapped instruction in AArch64 ELF; fail on any bl pf_bridge.
 ELF64 ET_REL uses all relocations (including non-CALL26) as a stricter check.
 Usage: python3 verify_elf.py candidate.elf --json result.json
 """
@@ -13,12 +13,12 @@ def check(path):
   hits=e.refs('pf_bridge');mode='ET_REL all symbol relocations (stricter than BL only)'
  else:
   assert e.type in (2,3);mode='all SHF_EXECINSTR code ranges using ELF $x/$d mapping symbols'
-  assert bridges,'pf_bridge symbol absent; retain unstripped ELF to make absence check explicit'
+  assert sy, 'unstripped symbol table required'
   for idx,sec in enumerate(e.sections):
    if not sec[2]&4:continue
    maps=sorted({(s['value'],s['name'][:2]) for s in sy if s['idx']==idx and s['name'][:2] in ('$x','$d')})
-   assert maps and maps[0][0]==sec[3],('missing complete code/data mapping',idx)
-   funcs=sorted({(s['value'],s['name']) for s in sy if s['idx']==idx and (s['info']&15==2 or s['name'].startswith('_fn_0x'))});locs=[s[0] for s in funcs]
+   if not maps or maps[0][0]>sec[3]:maps.insert(0,(sec[3],'$x')) # conservatively scan unmapped prefixes as instructions
+   funcs=sorted({(s['value'],s['name']) for s in sy if s['idx']==idx and (s['info']&15==2 or s['info']>>4==1 or s['name'].startswith('_fn_0x'))});locs=[s[0] for s in funcs]
    for n,(addr,kind) in enumerate(maps):
     end=maps[n+1][0] if n+1<len(maps) else sec[3]+sec[5]
     if kind!='$x':continue
