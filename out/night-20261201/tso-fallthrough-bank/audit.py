@@ -99,11 +99,18 @@ assert all(shutil.disk_usage(p).free>40*1024**3 for p in ['/mnt/c','/mnt/v','/tm
 for name in ['a','b']:
  cmd=['aarch64-linux-gnu-gcc','-c',O/f'range-{name}.S','-o',T/f'range-{name}.o'];p=subprocess.run(list(map(str,cmd)),capture_output=True,text=True);(O/f'range-{name}-compile.log').write_text(p.stdout+p.stderr);assert p.returncode==0
 for delta in [-32772,-32768,32764,32768,2]:
- cmd=['aarch64-linux-gnu-ld','-T',O/f'range-{delta}.ld',T/'range-a.o',*([T/'range-b.o'] if delta!=2 else []),'-o',T/f'range-{delta}.elf'];p=subprocess.run(list(map(str,cmd)),capture_output=True,text=True);(O/f'range-{delta}-link.log').write_text(p.stdout+p.stderr);accepted=delta in [-32768,32764];assert (p.returncode==0)==accepted
+ cmd=['aarch64-linux-gnu-ld','-T',O/f'range-{delta}.ld',T/'range-a.o',*([T/'range-b.o'] if delta!=2 else []),'-o',T/f'range-{delta}.elf'];p=subprocess.run(list(map(str,cmd)),capture_output=True,text=True);(O/f'range-{delta}-link.log').write_text(p.stdout+p.stderr);accepted=delta in [-32768,32764];assert (p.returncode==0)==(accepted or delta==2)
  row={'delta':delta,'accepted':accepted,'command':list(map(str,cmd)),'rc':p.returncode,'diagnostic':p.stderr,'source_commit':commit}
  if accepted:
   q=subprocess.run(['qemu-aarch64-static','-cpu','max',str(T/f'range-{delta}.elf')],capture_output=True,text=True,timeout=10);assert q.returncode==0,(delta,q.stderr);row['taken_execution_exit']=q.returncode;row['elf_sha256']=sha(T/f'range-{delta}.elf')
   nm=subprocess.check_output(['aarch64-linux-gnu-nm',str(T/f'range-{delta}.elf')],text=True);ss={l.split()[2]:int(l.split()[0],16) for l in nm.splitlines() if len(l.split())==3};assert ss['target']-ss['branch_site']==delta
+ elif delta==2:
+  # GNU ld accepts an unaligned absolute symbol and truncates its low bits.
+  dis=subprocess.check_output(['aarch64-linux-gnu-objdump','-d',str(T/f'range-{delta}.elf')],text=True)
+  (O/'range-2-disassembly.log').write_text(dis)
+  m=re.search(r'20004:\s+([0-9a-f]{8})',dis);assert m
+  decoded=target(0x20004,int(m[1],16));assert decoded==0x20004 and decoded!=0x20006
+  row.update(linker_accepted=True,independent_checker_accepted=False,intended_target=0x20006,decoded_target=decoded,executed=False,reason='Unaligned absolute target silently truncated to self-loop; final target equality/alignment gate rejects')
  else:assert 'relocation' in p.stderr.lower()
  ranges.append(row)
 assert all(sha(O/n)==h for n,h in sources.items())
