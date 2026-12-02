@@ -19,6 +19,7 @@ enum { LIFT_RT_WAIT_BEGIN=128,LIFT_RT_WAIT_END,LIFT_RT_TIMEOUT,LIFT_RT_SIGNAL,
 uint64_t lift_rt_object_id(void);
 int lift_rt_active(void);
 uint64_t lift_rt_native_created(uint64_t handle,uint64_t tid,uint64_t entry);
+/* Paired lifetime lease: before_close -> real close -> after_close, same thread. */
 void lift_rt_native_before_close(uint64_t handle);
 void lift_rt_native_after_close(uint64_t handle,int result);
 void lift_rt_native_register(uint64_t role);
