@@ -84,6 +84,12 @@ for kind,accepted in providers.items():
  s=s[:a]+resolver+wrapper+s[a:]
  a=s.index('int lift_'+kind+'_dispatch_op(unsigned operation,const char *name');b=s.index('{',a)
  s=s[:b+1]+'\n if(!operation)return 0;'+s[b+1:]
+ if kind=='heap':
+  a=s.index('static int lift_heap_dispatch_locked');b=s.index('\n}',a)+2;chunk=s[a:b]
+  chunk=chunk.replace('HeapNotifications *notes) {','HeapNotifications *notes,unsigned operation) {')
+  chunk=re.sub(r'!strcmp\(op, "([^"]+)"\)',lambda m:'(operation=='+op(('sceLibcMspace' if m[1][0].isupper() else '')+m[1])+')',chunk)
+  s=s[:a]+chunk+s[b:]
+  s=once(s,'lift_heap_dispatch_locked(name,a,ret,&notes);','lift_heap_dispatch_locked(name,a,ret,&notes,operation);')
  if kind in ['videoout','equeue']:
   a=s.index('static int '+kind+'_dispatch_locked');b=s.index('\n}',a)+2;chunk=s[a:b]
   chunk=chunk.replace('uint64_t *ret) {','uint64_t *ret,unsigned operation) {')

@@ -147,19 +147,19 @@ static uint64_t lift_fast_heap_calloc_locked(uint8_t *base, uint64_t n, uint64_t
 }
 
 /* a[5]=rdi a[4]=rsi a[3]=rdx a[2]=rcx (shim_args order of host_shim_hit). Returns 1 if the call was served. */
-static int lift_heap_dispatch_locked(const char *name, const uint64_t *a, uint64_t *ret, HeapNotifications *notes) {
+static int lift_heap_dispatch_locked(const char *name, const uint64_t *a, uint64_t *ret, HeapNotifications *notes,unsigned operation) {
     if (!lift_heap_enabled || !name) return 0;
     const char *op = name;
     uint64_t p0 = a[5], p1 = a[4], p2 = a[3];
     int ms = 0;
     if (!strncmp(name, "sceLibcMspace", 13)) { op = name + 13; ms = 1; p0 = a[4]; p1 = a[3]; p2 = a[2]; }
-    if (ms ? (!strcmp(op, "Malloc")) : (!strcmp(op, "malloc"))) {
+    if (ms ? ((operation==LIFT_OP_sceLibcMspaceMalloc)) : ((operation==LIFT_OP_malloc))) {
         *ret = lift_heap_malloc(heap(), p0);
         /* ME1_HEAP_ZERO=1: hand out zeroed blocks like the old bump allocator did (fresh arena = zero); the guest may rely on it. */
         if (g_heap_zero && *ret && p0 && *ret + p0 <= LIFT_GUEST_SIZE) memset(guest + *ret, 0, (size_t)p0);
         return 1;
     }
-    if (ms ? (!strcmp(op, "Free")) : (!strcmp(op, "free"))) {
+    if (ms ? ((operation==LIFT_OP_sceLibcMspaceFree)) : ((operation==LIFT_OP_free))) {
         LiftHeap *h = heap();
 #ifdef LIFT_VIDEOCORE
         uint64_t old_size = p0 ? lift_heap_usable_size(h, p0) : 0;
@@ -180,8 +180,8 @@ static int lift_heap_dispatch_locked(const char *name, const uint64_t *a, uint64
         *ret = 0;
         return 1;
     }
-    if (ms ? (!strcmp(op, "Calloc")) : (!strcmp(op, "calloc"))) { *ret = heap_calloc_notify(heap(), p0, p1,notes); return 1; }
-    if (ms ? (!strcmp(op, "Realloc")) : (!strcmp(op, "realloc"))) {
+    if (ms ? ((operation==LIFT_OP_sceLibcMspaceCalloc)) : ((operation==LIFT_OP_calloc))) { *ret = heap_calloc_notify(heap(), p0, p1,notes); return 1; }
+    if (ms ? ((operation==LIFT_OP_sceLibcMspaceRealloc)) : ((operation==LIFT_OP_realloc))) {
         LiftHeap *h = heap();
         uint64_t bad0 = h->n_bad_free;
         *ret = heap_realloc_notify(h, p0, p1,notes);
@@ -196,15 +196,15 @@ static int lift_heap_dispatch_locked(const char *name, const uint64_t *a, uint64
         }
         return 1;
     }
-    if (ms ? (!strcmp(op, "Memalign")) : (!strcmp(op, "memalign") || !strcmp(op, "aligned_alloc"))) {
+    if (ms ? ((operation==LIFT_OP_sceLibcMspaceMemalign)) : ((operation==LIFT_OP_memalign) || (operation==LIFT_OP_aligned_alloc))) {
         *ret = lift_heap_memalign(heap(), p0, p1);
         return 1;
     }
     if (!ms) {
-        if (!strcmp(op, "malloc_usable_size")) { *ret = lift_heap_usable_size(heap(), p0); return 1; }
+        if ((operation==LIFT_OP_malloc_usable_size)) { *ret = lift_heap_usable_size(heap(), p0); return 1; }
         return 0;
     }
-    if (!strcmp(op, "Reallocalign")) {                          /* (msp, ptr, size, align) */
+    if ((operation==LIFT_OP_sceLibcMspaceReallocalign)) {                          /* (msp, ptr, size, align) */
         LiftHeap *h = heap();
         if (!p0) { *ret = lift_heap_memalign(h, p2, p1); return 1; }
         uint64_t old = lift_heap_usable_size(h, p0);
@@ -222,13 +222,13 @@ static int lift_heap_dispatch_locked(const char *name, const uint64_t *a, uint64
         *ret = np;
         return 1;
     }
-    if (!strcmp(op, "PosixMemalign")) {                         /* (msp, void **out, align, size) */
+    if ((operation==LIFT_OP_sceLibcMspacePosixMemalign)) {                         /* (msp, void **out, align, size) */
         uint64_t pp = lift_heap_memalign(heap(), p1, p2);
         if (p0 && p0 + 8 <= LIFT_GUEST_SIZE) *(uint64_t *)(void *)(guest + p0) = pp;
         *ret = pp ? 0 : 12;                                     /* ENOMEM */
         return 1;
     }
-    if (!strcmp(op, "MallocUsableSize")) { *ret = lift_heap_usable_size(heap(), p0); return 1; }
+    if ((operation==LIFT_OP_sceLibcMspaceMallocUsableSize)) { *ret = lift_heap_usable_size(heap(), p0); return 1; }
     return 0;                                                   /* Create/Destroy/MallocStats...: bare, no allocation */
 }
 
@@ -373,7 +373,7 @@ int lift_heap_dispatch_op(unsigned operation,const char *name, const uint64_t *a
  if(!operation)return 0;
  HeapNotifications notes={0};
  lift_mutex_lock(&g_heap_lock);
- int result=lift_heap_dispatch_locked(name,a,ret,&notes);
+ int result=lift_heap_dispatch_locked(name,a,ret,&notes,operation);
  __atomic_store_n(&g_published_top,g_ready ? g_heap.top : 0,__ATOMIC_RELEASE);
  lift_mutex_unlock(&g_heap_lock);
  heap_notify_flush(&notes);
