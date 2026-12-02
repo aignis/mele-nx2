@@ -972,8 +972,9 @@ void TextureCache::RegisterImage(ImageId image_id) {
     total_used_memory += Common::AlignUp(image.info.guest_size, 1024);
     T32::image_bytes += Common::AlignUp(image.info.guest_size,1024);
     image.lru_id = lru_cache.Insert(image_id, gc_tick);
-    ForEachPage(image.info.guest_address, image.info.guest_size,
-                [this, image_id](u64 page) { page_table[page].push_back(image_id); });
+    const BucketEntry entry{image.info.guest_address, image.info.guest_size, image_id};
+    ForEachPage(entry.address, entry.size,
+                [this, entry](u64 page) { page_table[page].push_back(entry); });
 }
 
 void TextureCache::UnregisterImage(ImageId image_id) {
@@ -992,7 +993,7 @@ void TextureCache::UnregisterImage(ImageId image_id) {
             return;
         }
         auto& image_ids = *page_it;
-        const auto vector_it = std::ranges::find(image_ids, image_id);
+        const auto vector_it = std::ranges::find(image_ids, image_id, &BucketEntry::id);
         if (vector_it == image_ids.end()) {
             ASSERT_MSG(false, "Unregistering unregistered image in page=0x{:x}", page << PageShift);
             return;
@@ -2229,8 +2230,9 @@ void TextureCache::RegisterImage(ImageId image_id) {
     total_used_memory += Common::AlignUp(image.info.guest_size, 1024);
     T32::image_bytes += Common::AlignUp(image.info.guest_size,1024);
     image.lru_id = lru_cache.Insert(image_id, gc_tick);
-    ForEachPage(image.info.guest_address, image.info.guest_size,
-                [this, image_id](u64 page) { page_table[page].push_back(image_id); });
+    const BucketEntry entry{image.info.guest_address, image.info.guest_size, image_id};
+    ForEachPage(entry.address, entry.size,
+                [this, entry](u64 page) { page_table[page].push_back(entry); });
 }
 
 void TextureCache::UnregisterImage(ImageId image_id) {
@@ -2249,7 +2251,7 @@ void TextureCache::UnregisterImage(ImageId image_id) {
             return;
         }
         auto& image_ids = *page_it;
-        const auto vector_it = std::ranges::find(image_ids, image_id);
+        const auto vector_it = std::ranges::find(image_ids, image_id, &BucketEntry::id);
         if (vector_it == image_ids.end()) {
             ASSERT_MSG(false, "Unregistering unregistered image in page=0x{:x}", page << PageShift);
             return;

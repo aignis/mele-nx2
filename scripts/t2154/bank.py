@@ -15,7 +15,10 @@ a=h.index('    template <',h.index('void RunGarbageCollector();')); b=h.index(' 
 walk=h[a:b].replace('private:','public:')
 registration=''
 for name in ['RegisterImage','UnregisterImage']:
-    a=c.index('void TextureCache::'+name+'('); b=c.index('\n}',a)+2
+    marker='void TextureCache::'+name+'('
+    a=c.index(marker)
+    if '--linux' in sys.argv: a=c.index(marker,a+len(marker))
+    b=c.index('\n}',a)+2
     registration+=c[a:b].replace('TextureCache::','')+'\n'
 common=r'''
 #include <algorithm>
@@ -48,6 +51,9 @@ assert(T31::registered==3);
 std::vector<int> seen;
 c.ForEachImageInRegion(H,3*P,[&](int id,Image&){seen.push_back(id);});
 assert((seen==std::vector<int>{0,1}));
+c.slot_images.reads=0;
+c.ForEachImageInRegion(H,3*P,[&](int,Image&){});
+int duplicate_reads=c.slot_images.reads-2;
 c.UnregisterImage(0);c.slot_images.values[0].info={H+4*P+2,7};c.RegisterImage(0);
 seen.clear();c.ForEachImageInRegion(H,3*P,[&](int id,Image&){seen.push_back(id);});
 assert((seen==std::vector<int>{1}));
@@ -59,12 +65,17 @@ c.ForEachImageInRegion<true>(H+4*P+1,1,[&](int id,Image&){seen.push_back(id);});
 assert(seen.empty());int rejected_reads=c.slot_images.reads;
 // Region misses in an occupied bucket also need zero image accesses.
 c.slot_images.reads=0;c.ForEachImageInRegion(H+4*P+100,1,[&](int,Image&){assert(false);});
-rejected_reads+=c.slot_images.reads;
+rejected_reads+=c.slot_images.reads+duplicate_reads;
 // Repeated buckets for a multi-page entry must be rejected before the slot lookup.
 c.slot_images.reads=0;seen.clear();
 c.ForEachImageInRegion(H+19,2,[&](int id,Image&){seen.push_back(id);});assert((seen==std::vector<int>{1}));
 for(int i=0;i<3;++i)c.UnregisterImage(i);
 assert(T31::registered==0&&T32::image_bytes==0&&c.total_used_memory==0);
+for(auto& [p,entries]:c.page_table.pages)assert(entries.empty());
+// Size must also retain bits above 32: exercise a tail beyond 4 GiB.
+c.slot_images.values[0].info={H,(1ULL<<32)+P+31};c.RegisterImage(0);
+seen.clear();c.ForEachImageInRegion(H+(1ULL<<32)+P+30,1,[&](int id,Image&){seen.push_back(id);});
+assert((seen==std::vector<int>{0}));c.UnregisterImage(0);
 for(auto& [p,entries]:c.page_table.pages)assert(entries.empty());
 std::cout<<"registration/unregistration/ID reuse/order/full address PASS; rejected_reads="<<rejected_reads<<'\n';
 return rejected_reads?17:0;
