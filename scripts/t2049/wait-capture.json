@@ -1,0 +1,32 @@
+{
+  "task": "T2049",
+  "state": "PREPARED_NOT_EXECUTED",
+  "window": "15s diagnostic after three timing windows and185s CPU sampler and unsampled60s control",
+  "maximum_seconds": 30,
+  "period_ns": 10000000,
+  "inputs": [
+    "verified live guest PID",
+    "drawing TID dynamically corroborated by GNM samples",
+    "vo_flips address from actual linked ELF symbols"
+  ],
+  "columns": [
+    "begin monotonic ns",
+    "SubmitFlip before",
+    "TID",
+    "syscall including futex address/op and host PC",
+    "wchan",
+    "stat",
+    "SubmitFlip after",
+    "end monotonic ns"
+  ],
+  "observer": "External read-only process_vm_readv and /proc; never attaches or stops target",
+  "failure": "Any memory read failure rejects capture. Per-field ERR means unavailable, never evidence of no wait.",
+  "interpretation": [
+    "Only bracketed nondecreasing flips correlate with per-TID wait-site samples; fields are sequential.",
+    "Map observed futex address to actual ELF symbol/object range. sync_changed membership alone is not ownership or dependency.",
+    "At10ms sampling, short waits and flips between observations are missed. Durations/edge direction remain unknown without validated entry/exit events or object ownership.",
+    "Report direction UNKNOWN unless same object/wakeup relationship and frame boundary ordering can be demonstrated.",
+    "This diagnostic is outside timed windows; report its own elapsed/read cost and progress, never fold into baseline."
+  ],
+  "f1_gate": "No launch before valid E2 package; TLS-safe main and1.4 dispatcher, explicit fast flags and unavailable retired counters mandatory."
+}
