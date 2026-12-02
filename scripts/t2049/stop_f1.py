@@ -9,6 +9,13 @@ pid=int(shell('cat '+remote+'/guest.pid'));m=json.loads((O/'manifest.json').read
 assert shell('sha256sum '+exe).split()[0]==m['binary']['sha256']
 if '--collect' not in sys.argv:
  assert shell('readlink /proc/'+str(pid)+'/exe').strip()==exe
+ if (O/'pipeline-measured').exists():
+  try:
+   helper=R/'out/t2049-thor-f1-profile/wait-capture';expected=json.loads((R/'out/t2049-thor-f1-profile/capture-test.json').read_text())['aarch64_sha256'];assert hashlib.sha256(helper.read_bytes()).hexdigest()==expected
+   call(['push',str(helper),remote+'/wait-capture']);shell('chmod 755 '+remote+'/wait-capture');assert shell('sha256sum '+remote+'/wait-capture').split()[0]==expected
+   draw=json.loads((O/'top20.json').read_text())['draw-submit']['tid'];flip=json.loads((O/'symbols.json').read_text())['vo_flips']
+   tsv=shell(remote+'/wait-capture '+str(pid)+' '+str(draw)+' '+hex(flip)+' 15');(O/'wait-capture.tsv').write_text(tsv)
+  except Exception as e:(O/'wait-capture-error.json').write_text(json.dumps(dict(error=str(e))))
  shell('kill -INT '+str(pid))
 for i in range(10):
  if shell('test -e '+remote+'/runner.complete && echo done || true').strip():break
