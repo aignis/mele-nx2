@@ -1,0 +1,259 @@
+{
+  "task": "T2182",
+  "status": "PASS_PC_MEMORY_COMPARISON",
+  "base_commit": "46d4b88e4e950683c5d0f4a1c8f494300c7ebb0e",
+  "measurement_script_commit": "a06c73fe294ce826a2e5774288ca263e5c57637f",
+  "comparison": {
+    "commits": {
+      "ids": "1b30f57886b8226759d5ae712bc3791791cae5d8",
+      "bucket": "7b41b14e0767d0cb3dc7c9b8eab44c41642ceab2"
+    },
+    "results": {
+      "ids": {
+        "sizeof_id": 4,
+        "sizeof_element": 4,
+        "sizeof_bucket": 88,
+        "sizeof_table": 64,
+        "callbacks": 1472,
+        "checksum": 12101353292493165248,
+        "snapshots": [
+          {
+            "stage": "constructed",
+            "live_requested_bytes": 738205728,
+            "peak_requested_bytes": 738205728,
+            "live_allocations": 3,
+            "peak_allocations": 3,
+            "total_allocations": 3,
+            "entries": 0,
+            "payload_bytes": 0,
+            "capacity_payload_bytes": 0
+          },
+          {
+            "stage": "registered",
+            "live_requested_bytes": 738205888,
+            "peak_requested_bytes": 738205988,
+            "live_allocations": 4,
+            "peak_allocations": 5,
+            "total_allocations": 5,
+            "entries": 45,
+            "payload_bytes": 180,
+            "capacity_payload_bytes": 65632
+          },
+          {
+            "stage": "queried",
+            "live_requested_bytes": 738205888,
+            "peak_requested_bytes": 738205988,
+            "live_allocations": 4,
+            "peak_allocations": 5,
+            "total_allocations": 5,
+            "entries": 45,
+            "payload_bytes": 180,
+            "capacity_payload_bytes": 65632
+          },
+          {
+            "stage": "reused_id",
+            "live_requested_bytes": 738205888,
+            "peak_requested_bytes": 738205988,
+            "live_allocations": 4,
+            "peak_allocations": 5,
+            "total_allocations": 5,
+            "entries": 43,
+            "payload_bytes": 172,
+            "capacity_payload_bytes": 65632
+          },
+          {
+            "stage": "unregistered",
+            "live_requested_bytes": 738205888,
+            "peak_requested_bytes": 738205988,
+            "live_allocations": 4,
+            "peak_allocations": 5,
+            "total_allocations": 5,
+            "entries": 0,
+            "payload_bytes": 0,
+            "capacity_payload_bytes": 65632
+          },
+          {
+            "stage": "destroyed",
+            "live_requested_bytes": 160,
+            "peak_requested_bytes": 738205988,
+            "live_allocations": 1,
+            "peak_allocations": 5,
+            "total_allocations": 5,
+            "entries": 0,
+            "payload_bytes": 0,
+            "capacity_payload_bytes": 0
+          }
+        ]
+      },
+      "bucket": {
+        "sizeof_id": 4,
+        "sizeof_element": 24,
+        "sizeof_bucket": 408,
+        "sizeof_table": 64,
+        "callbacks": 1472,
+        "checksum": 12101353292493165248,
+        "snapshots": [
+          {
+            "stage": "constructed",
+            "live_requested_bytes": 3422560288,
+            "peak_requested_bytes": 3422560288,
+            "live_allocations": 3,
+            "peak_allocations": 3,
+            "total_allocations": 3,
+            "entries": 0,
+            "payload_bytes": 0,
+            "capacity_payload_bytes": 0
+          },
+          {
+            "stage": "registered",
+            "live_requested_bytes": 3422561248,
+            "peak_requested_bytes": 3422561848,
+            "live_allocations": 4,
+            "peak_allocations": 5,
+            "total_allocations": 5,
+            "entries": 45,
+            "payload_bytes": 1080,
+            "capacity_payload_bytes": 393792
+          },
+          {
+            "stage": "queried",
+            "live_requested_bytes": 3422561248,
+            "peak_requested_bytes": 3422561848,
+            "live_allocations": 4,
+            "peak_allocations": 5,
+            "total_allocations": 5,
+            "entries": 45,
+            "payload_bytes": 1080,
+            "capacity_payload_bytes": 393792
+          },
+          {
+            "stage": "reused_id",
+            "live_requested_bytes": 3422561248,
+            "peak_requested_bytes": 3422561848,
+            "live_allocations": 4,
+            "peak_allocations": 5,
+            "total_allocations": 5,
+            "entries": 43,
+            "payload_bytes": 1032,
+            "capacity_payload_bytes": 393792
+          },
+          {
+            "stage": "unregistered",
+            "live_requested_bytes": 3422561248,
+            "peak_requested_bytes": 3422561848,
+            "live_allocations": 4,
+            "peak_allocations": 5,
+            "total_allocations": 5,
+            "entries": 0,
+            "payload_bytes": 0,
+            "capacity_payload_bytes": 393792
+          },
+          {
+            "stage": "destroyed",
+            "live_requested_bytes": 960,
+            "peak_requested_bytes": 3422561848,
+            "live_allocations": 1,
+            "peak_allocations": 5,
+            "total_allocations": 5,
+            "entries": 0,
+            "payload_bytes": 0,
+            "capacity_payload_bytes": 0
+          }
+        ]
+      }
+    },
+    "limits": [
+      "Linux x86_64 requested allocation bytes, not RSS or allocator usable bytes.",
+      "Real upstream ObjectPool reserves 8192 L1 arrays even when mostly unconstructed; reservation is counted, not physical residency.",
+      "No Switch allocation measurement; ABI/allocator/Boost differences must be checked there.",
+      "Fixture has 43 images including 40-entry dense bucket; synthetic, not a game memory estimate.",
+      "Prior T2174 equivalence reused; no ASan or Switch rebuild.",
+      "After destruction the dense-bucket spill allocation remains live in both variants: actual ObjectPool Storage destructor does not destroy its contained L1 array; no production fix included."
+    ]
+  },
+  "savings": [
+    {
+      "stage": "constructed",
+      "payload_saved_bytes": 0,
+      "live_requested_saved_bytes": 2684354560,
+      "peak_requested_saved_bytes": 2684354560,
+      "live_allocation_count_delta": 0,
+      "peak_allocation_count_delta": 0
+    },
+    {
+      "stage": "registered",
+      "payload_saved_bytes": 900,
+      "live_requested_saved_bytes": 2684355360,
+      "peak_requested_saved_bytes": 2684355860,
+      "live_allocation_count_delta": 0,
+      "peak_allocation_count_delta": 0
+    },
+    {
+      "stage": "queried",
+      "payload_saved_bytes": 900,
+      "live_requested_saved_bytes": 2684355360,
+      "peak_requested_saved_bytes": 2684355860,
+      "live_allocation_count_delta": 0,
+      "peak_allocation_count_delta": 0
+    },
+    {
+      "stage": "reused_id",
+      "payload_saved_bytes": 860,
+      "live_requested_saved_bytes": 2684355360,
+      "peak_requested_saved_bytes": 2684355860,
+      "live_allocation_count_delta": 0,
+      "peak_allocation_count_delta": 0
+    },
+    {
+      "stage": "unregistered",
+      "payload_saved_bytes": 0,
+      "live_requested_saved_bytes": 2684355360,
+      "peak_requested_saved_bytes": 2684355860,
+      "live_allocation_count_delta": 0,
+      "peak_allocation_count_delta": 0
+    },
+    {
+      "stage": "destroyed",
+      "payload_saved_bytes": 0,
+      "live_requested_saved_bytes": 800,
+      "peak_requested_saved_bytes": 2684355860,
+      "live_allocation_count_delta": 0,
+      "peak_allocation_count_delta": 0
+    }
+  ],
+  "artifacts": {
+    "comparison.json": "df120a0b960437e5b329925499d3ed1d87f73f3afa03502f5c49a9dff78a4538",
+    "toolchain.txt": "59d1cbef41d4ae78d5063d525b7aa13d18dc0493ea00537efc19b2ee398cb5a8",
+    "ids\\bank.cpp": "e6377649c95385be837b683100b39c0b97db57361a405921b4d2881a734cc219",
+    "ids\\result.json": "90b212b6d95c67b3e66f0cb8662490ac7feebeb0995fd6f95ee3125dcfb8ec67",
+    "ids\\command.json": "1bc63adacc38fd133fbba4119521eace565543bcbe10e478dc12dab9a4e41f12",
+    "ids\\bank.d": "2e4b80af128bf4a9432fa53c097ce033cec355f3470be655df4d91e0ffbfa72e",
+    "ids\\bank": "5aeab87ddc7872cce008f62947ab8ba54c9040087e8a745d5f285f3d9cbd5882",
+    "ids\\dependencies.json": "ffa7431751b467e58e4d765896cf45b5af2963f611d40ded8a41288cf83be73d",
+    "bucket\\bank.cpp": "c977c2f2039185e193f739dfe4bc819d56201906aff7af41502855d89fefe6c4",
+    "bucket\\result.json": "5cdc81ba2ecd84f791c8f8b1f6f0b03c5c62c322afb7c057fd267c9f29c640aa",
+    "bucket\\command.json": "dd287022be78f986b44913422690a45277bf30fe17afbf8d8a20bf9b1d43a9f9",
+    "bucket\\bank.d": "bc12cd9029452f1b160726089186c94f216a1b36c4f41e0bf18fb0f79df9845f",
+    "bucket\\bank": "6124d585749bf3a8e3965761f393288b1c3ae5aba18f3f2e2ad4419937dd382b",
+    "bucket\\dependencies.json": "6d2d66229622dc7271623ff624f0419d07b7aaad5062c2b1c61a6ef379edc75f",
+    "bucket\\common\\types.h": "d3f683316c81841456578d5faa3796ffda157c693dba7b558e18220a3b12a4bc",
+    "bucket\\common\\object_pool.h": "6455ad53fc22b1fbaa9091df0af1374739c65388c40be69348331a6cc75b0734",
+    "bucket\\video_core\\multi_level_page_table.h": "54d15ad28a181df0f309c8cfb2e724d0ebcd82cee8b5cc2fac1d3f92fd28dc48",
+    "ids\\common\\types.h": "d3f683316c81841456578d5faa3796ffda157c693dba7b558e18220a3b12a4bc",
+    "ids\\common\\object_pool.h": "6455ad53fc22b1fbaa9091df0af1374739c65388c40be69348331a6cc75b0734",
+    "ids\\video_core\\multi_level_page_table.h": "54d15ad28a181df0f309c8cfb2e724d0ebcd82cee8b5cc2fac1d3f92fd28dc48"
+  },
+  "prior_equivalence": {
+    "path": "out/t2174-id-buckets/verification.json",
+    "sha256": "7667d1b16d422751eef428791291268d020dd1b313c10484f84964cb3546b877"
+  },
+  "production_changed": false,
+  "physical_switch_memory_measured": false,
+  "allocation_scope": "Requested bytes passed to global new/new[], including ObjectPool reserves and array cookies; excludes meter headers, allocator overhead, RSS and prebuilt image fixture storage.",
+  "fixture": "43 images / 45 bucket entries; original high-address registration fixture plus 40-entry dense bucket; 160 region queries / 1472 callbacks, ID reuse and unregister.",
+  "disk": {
+    "utc": "2026-12-02T19:33:11.566264+00:00",
+    "C_free": 224868515840,
+    "V_free": 284800057344
+  }
+}
