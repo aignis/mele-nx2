@@ -1,0 +1,9 @@
+{
+  "pid": 25990,
+  "exe": "/data/local/tmp/me1-t1943-6c622117ca934150b9575fa87d4235c6/lift-host-thor-light-gnm",
+  "remote": "/data/local/tmp/me1-t1943-6c622117ca934150b9575fa87d4235c6",
+  "log_sha256": "41a4f7757169e431f3e546a9cbe61cbb4ccdcdfd42034f036a35c4b7a32166d4",
+  "verified": true,
+  "method": "SIGINT",
+  "returncode": "124"
+}

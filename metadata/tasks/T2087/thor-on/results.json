@@ -1,0 +1,1256 @@
+{
+  "status": "MEASURED_CPU_BANK_ONLY",
+  "windows": [
+    {
+      "seconds": 60.7567270998843,
+      "flips": 1219,
+      "submitflip_s": 20.063621893193147,
+      "cpu_ms_frame": {
+        "main": 34.10256390401969,
+        "draw-submit": 37.93885545365053,
+        "other": 59.47720004922067
+      },
+      "calls_frame": {
+        "lift_hle_calls": null,
+        "lift_fast_hle_calls": null,
+        "recomp_lookup_calls": null
+      },
+      "threads": {
+        "25990": {
+          "role": "main",
+          "guest_fn": "0x80",
+          "slot": -1,
+          "cpu_ms_frame": 34.10256390401969,
+          "cpu_percent": 68.42209477587078,
+          "runqueue_ms_frame": 1.467780623461854,
+          "start_state": "R",
+          "end_state": "R",
+          "start_wchan": "0",
+          "end_wchan": "0"
+        },
+        "25995": {
+          "role": "other",
+          "guest_fn": "0x2d4b0",
+          "slot": 0,
+          "cpu_ms_frame": 9.112194092698934,
+          "cpu_percent": 18.282361689329957,
+          "runqueue_ms_frame": 5.126191506972928,
+          "start_state": "S",
+          "end_state": "S",
+          "start_wchan": "futex_wait_queue_me",
+          "end_wchan": "futex_wait_queue_me"
+        },
+        "25996": {
+          "role": "other",
+          "guest_fn": "0x2d4b0",
+          "slot": 1,
+          "cpu_ms_frame": 7.6070002707137,
+          "cpu_percent": 15.26239771730176,
+          "runqueue_ms_frame": 5.742549988515177,
+          "start_state": "R",
+          "end_state": "S",
+          "start_wchan": "0",
+          "end_wchan": "futex_wait_queue_me"
+        },
+        "25997": {
+          "role": "other",
+          "guest_fn": "0x2d4b0",
+          "slot": 2,
+          "cpu_ms_frame": 5.73018170221493,
+          "cpu_percent": 11.496819905253425,
+          "runqueue_ms_frame": 6.374476860541428,
+          "start_state": "R",
+          "end_state": "R",
+          "start_wchan": "0",
+          "end_wchan": "0"
+        },
+        "25998": {
+          "role": "other",
+          "guest_fn": "0x2d4b0",
+          "slot": 3,
+          "cpu_ms_frame": 5.446340461033635,
+          "cpu_percent": 10.927331571177808,
+          "runqueue_ms_frame": 6.488044154224775,
+          "start_state": "S",
+          "end_state": "S",
+          "start_wchan": "futex_wait_queue_me",
+          "end_wchan": "futex_wait_queue_me"
+        },
+        "25999": {
+          "role": "other",
+          "guest_fn": "0x163f490",
+          "slot": 4,
+          "cpu_ms_frame": 2.478829706316653,
+          "cpu_percent": 4.973430196515234,
+          "runqueue_ms_frame": 0.06850714273995077,
+          "start_state": "S",
+          "end_state": "S",
+          "start_wchan": "futex_wait_queue_me",
+          "end_wchan": "futex_wait_queue_me"
+        },
+        "26000": {
+          "role": "other",
+          "guest_fn": "0x163f490",
+          "slot": 5,
+          "cpu_ms_frame": 2.415275391304348,
+          "cpu_percent": 4.845917221906456,
+          "runqueue_ms_frame": 0.10076624528301886,
+          "start_state": "R",
+          "end_state": "S",
+          "start_wchan": "0",
+          "end_wchan": "futex_wait_queue_me"
+        },
+        "26001": {
+          "role": "other",
+          "guest_fn": "0x163f490",
+          "slot": 6,
+          "cpu_ms_frame": 2.431411983593109,
+          "cpu_percent": 4.878293070539088,
+          "runqueue_ms_frame": 0.08189054716981133,
+          "start_state": "S",
+          "end_state": "S",
+          "start_wchan": "futex_wait_queue_me",
+          "end_wchan": "futex_wait_queue_me"
+        },
+        "26002": {
+          "role": "other",
+          "guest_fn": "0x163f490",
+          "slot": 7,
+          "cpu_ms_frame": 3.106151956521739,
+          "cpu_percent": 6.232065839845429,
+          "runqueue_ms_frame": 3.0921292526661195,
+          "start_state": "S",
+          "end_state": "R",
+          "start_wchan": "hrtimer_nanosleep",
+          "end_wchan": "hrtimer_nanosleep"
+        },
+        "26006": {
+          "role": "other",
+          "guest_fn": "0x16446c0",
+          "slot": 8,
+          "cpu_ms_frame": 0.0,
+          "cpu_percent": 0.0,
+          "runqueue_ms_frame": 0.0,
+          "start_state": "S",
+          "end_state": "S",
+          "start_wchan": "futex_wait_queue_me",
+          "end_wchan": "futex_wait_queue_me"
+        },
+        "26008": {
+          "role": "other",
+          "guest_fn": "0x16446c0",
+          "slot": 9,
+          "cpu_ms_frame": 0.6112910205086136,
+          "cpu_percent": 1.2264711902189,
+          "runqueue_ms_frame": 0.002936363412633306,
+          "start_state": "S",
+          "end_state": "S",
+          "start_wchan": "futex_wait_queue_me",
+          "end_wchan": "futex_wait_queue_me"
+        },
+        "26009": {
+          "role": "other",
+          "guest_fn": "0x11c960",
+          "slot": 10,
+          "cpu_ms_frame": 2.4867940270713698,
+          "cpu_percent": 4.989409508541109,
+          "runqueue_ms_frame": 0.8490919745693191,
+          "start_state": "S",
+          "end_state": "S",
+          "start_wchan": "futex_wait_queue_me",
+          "end_wchan": "futex_wait_queue_me"
+        },
+        "26010": {
+          "role": "other",
+          "guest_fn": "0x60b6d0",
+          "slot": 11,
+          "cpu_ms_frame": 0.0,
+          "cpu_percent": 0.0,
+          "runqueue_ms_frame": 0.0,
+          "start_state": "S",
+          "end_state": "S",
+          "start_wchan": "futex_wait_queue_me",
+          "end_wchan": "futex_wait_queue_me"
+        },
+        "26011": {
+          "role": "other",
+          "guest_fn": "0x60b6d0",
+          "slot": 12,
+          "cpu_ms_frame": 0.0,
+          "cpu_percent": 0.0,
+          "runqueue_ms_frame": 0.0,
+          "start_state": "S",
+          "end_state": "S",
+          "start_wchan": "futex_wait_queue_me",
+          "end_wchan": "futex_wait_queue_me"
+        },
+        "26012": {
+          "role": "other",
+          "guest_fn": "0x60b6d0",
+          "slot": 13,
+          "cpu_ms_frame": 0.0,
+          "cpu_percent": 0.0,
+          "runqueue_ms_frame": 0.0,
+          "start_state": "S",
+          "end_state": "S",
+          "start_wchan": "futex_wait_queue_me",
+          "end_wchan": "futex_wait_queue_me"
+        },
+        "26013": {
+          "role": "other",
+          "guest_fn": "0x60b6d0",
+          "slot": 14,
+          "cpu_ms_frame": 0.0,
+          "cpu_percent": 0.0,
+          "runqueue_ms_frame": 0.0,
+          "start_state": "S",
+          "end_state": "S",
+          "start_wchan": "futex_wait_queue_me",
+          "end_wchan": "futex_wait_queue_me"
+        },
+        "26050": {
+          "role": "other",
+          "guest_fn": "0x64d2a0",
+          "slot": 18,
+          "cpu_ms_frame": 5.115008687448729,
+          "cpu_percent": 10.262560028536944,
+          "runqueue_ms_frame": 5.7378318843314196,
+          "start_state": "R",
+          "end_state": "S",
+          "start_wchan": "0",
+          "end_wchan": "hrtimer_nanosleep"
+        },
+        "26051": {
+          "role": "other",
+          "guest_fn": "0x669e20",
+          "slot": 19,
+          "cpu_ms_frame": 3.106996473338802,
+          "cpu_percent": 6.233760246455429,
+          "runqueue_ms_frame": 3.1492930328137816,
+          "start_state": "S",
+          "end_state": "S",
+          "start_wchan": "hrtimer_nanosleep",
+          "end_wchan": "hrtimer_nanosleep"
+        },
+        "26052": {
+          "role": "draw-submit",
+          "guest_fn": "0x16446c0",
+          "slot": 15,
+          "cpu_ms_frame": 37.93885545365053,
+          "cpu_percent": 76.1190850882553,
+          "runqueue_ms_frame": 1.1562862362592288,
+          "start_state": "R",
+          "end_state": "R",
+          "start_wchan": "0",
+          "end_wchan": "0"
+        },
+        "26060": {
+          "role": "other",
+          "guest_fn": "0x163f490",
+          "slot": 20,
+          "cpu_ms_frame": 0.038142520098441345,
+          "cpu_percent": 0.07652771013086475,
+          "runqueue_ms_frame": 0.002686329778506973,
+          "start_state": "S",
+          "end_state": "S",
+          "start_wchan": "futex_wait_queue_me",
+          "end_wchan": "futex_wait_queue_me"
+        },
+        "26061": {
+          "role": "other",
+          "guest_fn": "0x163f490",
+          "slot": 21,
+          "cpu_ms_frame": 0.023916248564397048,
+          "cpu_percent": 0.047984656829968574,
+          "runqueue_ms_frame": 0.0032932132895816244,
+          "start_state": "S",
+          "end_state": "S",
+          "start_wchan": "futex_wait_queue_me",
+          "end_wchan": "futex_wait_queue_me"
+        },
+        "26062": {
+          "role": "other",
+          "guest_fn": "0x163f490",
+          "slot": 22,
+          "cpu_ms_frame": 0.019886599671862182,
+          "cpu_percent": 0.039899721655754165,
+          "runqueue_ms_frame": 0.004384443806398687,
+          "start_state": "S",
+          "end_state": "S",
+          "start_wchan": "futex_wait_queue_me",
+          "end_wchan": "futex_wait_queue_me"
+        },
+        "26063": {
+          "role": "other",
+          "guest_fn": "0x163f490",
+          "slot": 23,
+          "cpu_ms_frame": 0.04127003527481542,
+          "cpu_percent": 0.08280263832726402,
+          "runqueue_ms_frame": 0.00405032403609516,
+          "start_state": "S",
+          "end_state": "S",
+          "start_wchan": "futex_wait_queue_me",
+          "end_wchan": "futex_wait_queue_me"
+        },
+        "26101": {
+          "role": "other",
+          "guest_fn": "0x205010",
+          "slot": 24,
+          "cpu_ms_frame": 3.289510407711239,
+          "cpu_percent": 6.599949303404192,
+          "runqueue_ms_frame": 0.22372971616078752,
+          "start_state": "S",
+          "end_state": "S",
+          "start_wchan": "futex_wait_queue_me",
+          "end_wchan": "futex_wait_queue_me"
+        },
+        "26102": {
+          "role": "other",
+          "guest_fn": "0x205010",
+          "slot": 25,
+          "cpu_ms_frame": 0.9803577653814602,
+          "cpu_percent": 1.9669527524669375,
+          "runqueue_ms_frame": 0.4496921050041017,
+          "start_state": "S",
+          "end_state": "S",
+          "start_wchan": "futex_wait_queue_me",
+          "end_wchan": "futex_wait_queue_me"
+        },
+        "26103": {
+          "role": "other",
+          "guest_fn": "0x205010",
+          "slot": 26,
+          "cpu_ms_frame": 0.3139338457752256,
+          "cpu_percent": 0.6298649981110137,
+          "runqueue_ms_frame": 0.4801722477440525,
+          "start_state": "S",
+          "end_state": "S",
+          "start_wchan": "futex_wait_queue_me",
+          "end_wchan": "futex_wait_queue_me"
+        },
+        "26108": {
+          "role": "other",
+          "guest_fn": "0x11c970",
+          "slot": 27,
+          "cpu_ms_frame": 5.122706853978671,
+          "cpu_percent": 10.278005338789704,
+          "runqueue_ms_frame": 3.9112873363412635,
+          "start_state": "S",
+          "end_state": "S",
+          "start_wchan": "futex_wait_queue_me",
+          "end_wchan": "futex_wait_queue_me"
+        }
+      },
+      "boundary_observer_seconds": [
+        0.7539001998957247,
+        0.727839499944821
+      ]
+    },
+    {
+      "seconds": 60.66986989998259,
+      "flips": 1211,
+      "submitflip_s": 19.960484536993338,
+      "cpu_ms_frame": {
+        "main": 34.27811424938068,
+        "draw-submit": 38.1011911758877,
+        "other": 59.6770359702725
+      },
+      "calls_frame": {
+        "lift_hle_calls": null,
+        "lift_fast_hle_calls": null,
+        "recomp_lookup_calls": null
+      },
+      "threads": {
+        "25990": {
+          "role": "main",
+          "guest_fn": "0x80",
+          "slot": -1,
+          "cpu_ms_frame": 34.27811424938068,
+          "cpu_percent": 68.42077694320541,
+          "runqueue_ms_frame": 1.373975675474814,
+          "start_state": "S",
+          "end_state": "S",
+          "start_wchan": "0",
+          "end_wchan": "hrtimer_nanosleep"
+        },
+        "25995": {
+          "role": "other",
+          "guest_fn": "0x2d4b0",
+          "slot": 0,
+          "cpu_ms_frame": 9.26738797853014,
+          "cpu_percent": 18.498155444376884,
+          "runqueue_ms_frame": 4.990326012386458,
+          "start_state": "S",
+          "end_state": "S",
+          "start_wchan": "futex_wait_queue_me",
+          "end_wchan": "futex_wait_queue_me"
+        },
+        "25996": {
+          "role": "other",
+          "guest_fn": "0x2d4b0",
+          "slot": 1,
+          "cpu_ms_frame": 7.621377358381503,
+          "cpu_percent": 15.212638491256511,
+          "runqueue_ms_frame": 5.705640328654005,
+          "start_state": "S",
+          "end_state": "S",
+          "start_wchan": "futex_wait_queue_me",
+          "end_wchan": "futex_wait_queue_me"
+        },
+        "25997": {
+          "role": "other",
+          "guest_fn": "0x2d4b0",
+          "slot": 2,
+          "cpu_ms_frame": 5.749996871180842,
+          "cpu_percent": 11.477272363496528,
+          "runqueue_ms_frame": 6.402485847233692,
+          "start_state": "S",
+          "end_state": "S",
+          "start_wchan": "futex_wait_queue_me",
+          "end_wchan": "futex_wait_queue_me"
+        },
+        "25998": {
+          "role": "other",
+          "guest_fn": "0x2d4b0",
+          "slot": 3,
+          "cpu_ms_frame": 5.463740604459124,
+          "cpu_percent": 10.9058909849449,
+          "runqueue_ms_frame": 6.482199892650701,
+          "start_state": "S",
+          "end_state": "R",
+          "start_wchan": "futex_wait_queue_me",
+          "end_wchan": "0"
+        },
+        "25999": {
+          "role": "other",
+          "guest_fn": "0x163f490",
+          "slot": 4,
+          "cpu_ms_frame": 2.4218749735755574,
+          "cpu_percent": 4.834179796058606,
+          "runqueue_ms_frame": 0.09000583897605285,
+          "start_state": "R",
+          "end_state": "S",
+          "start_wchan": "0",
+          "end_wchan": "futex_wait_queue_me"
+        },
+        "26000": {
+          "role": "other",
+          "guest_fn": "0x163f490",
+          "slot": 5,
+          "cpu_ms_frame": 2.4521692361684555,
+          "cpu_percent": 4.894648612063123,
+          "runqueue_ms_frame": 0.05399299091659786,
+          "start_state": "S",
+          "end_state": "S",
+          "start_wchan": "futex_wait_queue_me",
+          "end_wchan": "futex_wait_queue_me"
+        },
+        "26001": {
+          "role": "other",
+          "guest_fn": "0x163f490",
+          "slot": 6,
+          "cpu_ms_frame": 2.4083970982658958,
+          "cpu_percent": 4.807277303887604,
+          "runqueue_ms_frame": 0.08566559785301404,
+          "start_state": "S",
+          "end_state": "S",
+          "start_wchan": "futex_wait_queue_me",
+          "end_wchan": "futex_wait_queue_me"
+        },
+        "26002": {
+          "role": "other",
+          "guest_fn": "0x163f490",
+          "slot": 7,
+          "cpu_ms_frame": 3.136206796036334,
+          "cpu_percent": 6.260020725709666,
+          "runqueue_ms_frame": 2.8985779677952106,
+          "start_state": "R",
+          "end_state": "S",
+          "start_wchan": "0",
+          "end_wchan": "0"
+        },
+        "26006": {
+          "role": "other",
+          "guest_fn": "0x16446c0",
+          "slot": 8,
+          "cpu_ms_frame": 0.0,
+          "cpu_percent": 0.0,
+          "runqueue_ms_frame": 0.0,
+          "start_state": "S",
+          "end_state": "S",
+          "start_wchan": "futex_wait_queue_me",
+          "end_wchan": "futex_wait_queue_me"
+        },
+        "26008": {
+          "role": "other",
+          "guest_fn": "0x16446c0",
+          "slot": 9,
+          "cpu_ms_frame": 0.610862970272502,
+          "cpu_percent": 1.21931208723461,
+          "runqueue_ms_frame": 0.0034417093311312963,
+          "start_state": "S",
+          "end_state": "S",
+          "start_wchan": "futex_wait_queue_me",
+          "end_wchan": "futex_wait_queue_me"
+        },
+        "26009": {
+          "role": "other",
+          "guest_fn": "0x11c960",
+          "slot": 10,
+          "cpu_ms_frame": 2.491655070189926,
+          "cpu_percent": 4.973464250004707,
+          "runqueue_ms_frame": 0.783525676300578,
+          "start_state": "S",
+          "end_state": "R",
+          "start_wchan": "futex_wait_queue_me",
+          "end_wchan": "0"
+        },
+        "26010": {
+          "role": "other",
+          "guest_fn": "0x60b6d0",
+          "slot": 11,
+          "cpu_ms_frame": 0.0,
+          "cpu_percent": 0.0,
+          "runqueue_ms_frame": 0.0,
+          "start_state": "S",
+          "end_state": "S",
+          "start_wchan": "futex_wait_queue_me",
+          "end_wchan": "futex_wait_queue_me"
+        },
+        "26011": {
+          "role": "other",
+          "guest_fn": "0x60b6d0",
+          "slot": 12,
+          "cpu_ms_frame": 0.0,
+          "cpu_percent": 0.0,
+          "runqueue_ms_frame": 0.0,
+          "start_state": "S",
+          "end_state": "S",
+          "start_wchan": "futex_wait_queue_me",
+          "end_wchan": "futex_wait_queue_me"
+        },
+        "26012": {
+          "role": "other",
+          "guest_fn": "0x60b6d0",
+          "slot": 13,
+          "cpu_ms_frame": 0.0,
+          "cpu_percent": 0.0,
+          "runqueue_ms_frame": 0.0,
+          "start_state": "S",
+          "end_state": "S",
+          "start_wchan": "futex_wait_queue_me",
+          "end_wchan": "futex_wait_queue_me"
+        },
+        "26013": {
+          "role": "other",
+          "guest_fn": "0x60b6d0",
+          "slot": 14,
+          "cpu_ms_frame": 0.0,
+          "cpu_percent": 0.0,
+          "runqueue_ms_frame": 0.0,
+          "start_state": "S",
+          "end_state": "S",
+          "start_wchan": "futex_wait_queue_me",
+          "end_wchan": "futex_wait_queue_me"
+        },
+        "26050": {
+          "role": "other",
+          "guest_fn": "0x64d2a0",
+          "slot": 18,
+          "cpu_ms_frame": 5.165419653179191,
+          "cpu_percent": 10.310427911436474,
+          "runqueue_ms_frame": 5.811330638315441,
+          "start_state": "R",
+          "end_state": "S",
+          "start_wchan": "0",
+          "end_wchan": "hrtimer_nanosleep"
+        },
+        "26051": {
+          "role": "other",
+          "guest_fn": "0x669e20",
+          "slot": 19,
+          "cpu_ms_frame": 3.0683317217175885,
+          "cpu_percent": 6.124538788571008,
+          "runqueue_ms_frame": 2.877752117258464,
+          "start_state": "S",
+          "end_state": "S",
+          "start_wchan": "hrtimer_nanosleep",
+          "end_wchan": "hrtimer_nanosleep"
+        },
+        "26052": {
+          "role": "draw-submit",
+          "guest_fn": "0x16446c0",
+          "slot": 15,
+          "cpu_ms_frame": 38.1011911758877,
+          "cpu_percent": 76.05182373073333,
+          "runqueue_ms_frame": 1.1350802981007433,
+          "start_state": "R",
+          "end_state": "R",
+          "start_wchan": "0",
+          "end_wchan": "0"
+        },
+        "26060": {
+          "role": "other",
+          "guest_fn": "0x163f490",
+          "slot": 20,
+          "cpu_ms_frame": 0.01880703055326177,
+          "cpu_percent": 0.03753974425451428,
+          "runqueue_ms_frame": 0.0013717151114781172,
+          "start_state": "S",
+          "end_state": "S",
+          "start_wchan": "futex_wait_queue_me",
+          "end_wchan": "futex_wait_queue_me"
+        },
+        "26061": {
+          "role": "other",
+          "guest_fn": "0x163f490",
+          "slot": 21,
+          "cpu_ms_frame": 0.020139821635012385,
+          "cpu_percent": 0.04020005983234686,
+          "runqueue_ms_frame": 0.00517448142031379,
+          "start_state": "S",
+          "end_state": "S",
+          "start_wchan": "futex_wait_queue_me",
+          "end_wchan": "futex_wait_queue_me"
+        },
+        "26062": {
+          "role": "other",
+          "guest_fn": "0x163f490",
+          "slot": 22,
+          "cpu_ms_frame": 0.018118248554913296,
+          "cpu_percent": 0.03616490201177487,
+          "runqueue_ms_frame": 0.0024579388934764658,
+          "start_state": "S",
+          "end_state": "S",
+          "start_wchan": "futex_wait_queue_me",
+          "end_wchan": "futex_wait_queue_me"
+        },
+        "26063": {
+          "role": "other",
+          "guest_fn": "0x163f490",
+          "slot": 23,
+          "cpu_ms_frame": 0.018972436829066887,
+          "cpu_percent": 0.03786990319556725,
+          "runqueue_ms_frame": 0.0060350825763831545,
+          "start_state": "S",
+          "end_state": "S",
+          "start_wchan": "futex_wait_queue_me",
+          "end_wchan": "futex_wait_queue_me"
+        },
+        "26101": {
+          "role": "other",
+          "guest_fn": "0x205010",
+          "slot": 24,
+          "cpu_ms_frame": 3.2775902609413707,
+          "cpu_percent": 6.54222897221202,
+          "runqueue_ms_frame": 0.19217746407927333,
+          "start_state": "R",
+          "end_state": "S",
+          "start_wchan": "0",
+          "end_wchan": "futex_wait_queue_me"
+        },
+        "26102": {
+          "role": "other",
+          "guest_fn": "0x205010",
+          "slot": 25,
+          "cpu_ms_frame": 0.969243926507019,
+          "cpu_percent": 1.934657840761806,
+          "runqueue_ms_frame": 0.48501221387283233,
+          "start_state": "S",
+          "end_state": "S",
+          "start_wchan": "futex_wait_queue_me",
+          "end_wchan": "futex_wait_queue_me"
+        },
+        "26103": {
+          "role": "other",
+          "guest_fn": "0x205010",
+          "slot": 26,
+          "cpu_ms_frame": 0.3112036151940545,
+          "cpu_percent": 0.621177494893735,
+          "runqueue_ms_frame": 0.4178881882741536,
+          "start_state": "S",
+          "end_state": "S",
+          "start_wchan": "futex_wait_queue_me",
+          "end_wchan": "futex_wait_queue_me"
+        },
+        "26108": {
+          "role": "other",
+          "guest_fn": "0x11c970",
+          "slot": 27,
+          "cpu_ms_frame": 5.185540298100744,
+          "cpu_percent": 10.350589693619572,
+          "runqueue_ms_frame": 4.17934456234517,
+          "start_state": "S",
+          "end_state": "S",
+          "start_wchan": "futex_wait_queue_me",
+          "end_wchan": "futex_wait_queue_me"
+        }
+      },
+      "boundary_observer_seconds": [
+        0.6678185001946986,
+        0.6981145001482219
+      ]
+    },
+    {
+      "seconds": 60.69468740001321,
+      "flips": 1219,
+      "submitflip_s": 20.08413013096324,
+      "cpu_ms_frame": {
+        "main": 33.95820033223954,
+        "draw-submit": 37.87234216652994,
+        "other": 59.08059402132896
+      },
+      "calls_frame": {
+        "lift_hle_calls": null,
+        "lift_fast_hle_calls": null,
+        "recomp_lookup_calls": null
+      },
+      "threads": {
+        "25990": {
+          "role": "main",
+          "guest_fn": "0x80",
+          "slot": -1,
+          "cpu_ms_frame": 33.95820033223954,
+          "cpu_percent": 68.20209144860179,
+          "runqueue_ms_frame": 1.5537920139458572,
+          "start_state": "S",
+          "end_state": "R",
+          "start_wchan": "hrtimer_nanosleep",
+          "end_wchan": "futex_wait_queue_me"
+        },
+        "25995": {
+          "role": "other",
+          "guest_fn": "0x2d4b0",
+          "slot": 0,
+          "cpu_ms_frame": 9.07884135028712,
+          "cpu_percent": 18.234063111753652,
+          "runqueue_ms_frame": 4.940410050861361,
+          "start_state": "S",
+          "end_state": "S",
+          "start_wchan": "futex_wait_queue_me",
+          "end_wchan": "futex_wait_queue_me"
+        },
+        "25996": {
+          "role": "other",
+          "guest_fn": "0x2d4b0",
+          "slot": 1,
+          "cpu_ms_frame": 7.472877977030353,
+          "cpu_percent": 15.008625374348691,
+          "runqueue_ms_frame": 5.6117026300246104,
+          "start_state": "S",
+          "end_state": "R",
+          "start_wchan": "futex_wait_queue_me",
+          "end_wchan": "futex_wait_queue_me"
+        },
+        "25997": {
+          "role": "other",
+          "guest_fn": "0x2d4b0",
+          "slot": 2,
+          "cpu_ms_frame": 5.63804412797375,
+          "cpu_percent": 11.323521195033791,
+          "runqueue_ms_frame": 6.346477506152584,
+          "start_state": "S",
+          "end_state": "S",
+          "start_wchan": "futex_wait_queue_me",
+          "end_wchan": "futex_wait_queue_me"
+        },
+        "25998": {
+          "role": "other",
+          "guest_fn": "0x2d4b0",
+          "slot": 3,
+          "cpu_ms_frame": 5.387649396226416,
+          "cpu_percent": 10.820625157381684,
+          "runqueue_ms_frame": 6.314706305168171,
+          "start_state": "S",
+          "end_state": "S",
+          "start_wchan": "futex_wait_queue_me",
+          "end_wchan": "futex_wait_queue_me"
+        },
+        "25999": {
+          "role": "other",
+          "guest_fn": "0x163f490",
+          "slot": 4,
+          "cpu_ms_frame": 2.454964465135357,
+          "cpu_percent": 4.930582578466907,
+          "runqueue_ms_frame": 0.0857128753076292,
+          "start_state": "S",
+          "end_state": "S",
+          "start_wchan": "futex_wait_queue_me",
+          "end_wchan": "futex_wait_queue_me"
+        },
+        "26000": {
+          "role": "other",
+          "guest_fn": "0x163f490",
+          "slot": 5,
+          "cpu_ms_frame": 2.428945351107465,
+          "cpu_percent": 4.878325451264052,
+          "runqueue_ms_frame": 0.07576412633305989,
+          "start_state": "S",
+          "end_state": "S",
+          "start_wchan": "futex_wait_queue_me",
+          "end_wchan": "futex_wait_queue_me"
+        },
+        "26001": {
+          "role": "other",
+          "guest_fn": "0x163f490",
+          "slot": 6,
+          "cpu_ms_frame": 2.4389747998359312,
+          "cpu_percent": 4.898468726604485,
+          "runqueue_ms_frame": 0.07011766201804757,
+          "start_state": "S",
+          "end_state": "S",
+          "start_wchan": "futex_wait_queue_me",
+          "end_wchan": "futex_wait_queue_me"
+        },
+        "26002": {
+          "role": "other",
+          "guest_fn": "0x163f490",
+          "slot": 7,
+          "cpu_ms_frame": 3.05104579245283,
+          "cpu_percent": 6.127760073115049,
+          "runqueue_ms_frame": 2.733448560295324,
+          "start_state": "S",
+          "end_state": "R",
+          "start_wchan": "hrtimer_nanosleep",
+          "end_wchan": "0"
+        },
+        "26006": {
+          "role": "other",
+          "guest_fn": "0x16446c0",
+          "slot": 8,
+          "cpu_ms_frame": 0.0,
+          "cpu_percent": 0.0,
+          "runqueue_ms_frame": 0.0,
+          "start_state": "S",
+          "end_state": "S",
+          "start_wchan": "futex_wait_queue_me",
+          "end_wchan": "futex_wait_queue_me"
+        },
+        "26008": {
+          "role": "other",
+          "guest_fn": "0x16446c0",
+          "slot": 9,
+          "cpu_ms_frame": 0.5872579105824446,
+          "cpu_percent": 1.179456429657539,
+          "runqueue_ms_frame": 0.003903611156685808,
+          "start_state": "S",
+          "end_state": "S",
+          "start_wchan": "futex_wait_queue_me",
+          "end_wchan": "futex_wait_queue_me"
+        },
+        "26009": {
+          "role": "other",
+          "guest_fn": "0x11c960",
+          "slot": 10,
+          "cpu_ms_frame": 2.4687896062346186,
+          "cpu_percent": 4.958349171758556,
+          "runqueue_ms_frame": 0.7614044692370796,
+          "start_state": "S",
+          "end_state": "S",
+          "start_wchan": "futex_wait_queue_me",
+          "end_wchan": "futex_wait_queue_me"
+        },
+        "26010": {
+          "role": "other",
+          "guest_fn": "0x60b6d0",
+          "slot": 11,
+          "cpu_ms_frame": 0.0,
+          "cpu_percent": 0.0,
+          "runqueue_ms_frame": 0.0,
+          "start_state": "S",
+          "end_state": "S",
+          "start_wchan": "futex_wait_queue_me",
+          "end_wchan": "futex_wait_queue_me"
+        },
+        "26011": {
+          "role": "other",
+          "guest_fn": "0x60b6d0",
+          "slot": 12,
+          "cpu_ms_frame": 0.0,
+          "cpu_percent": 0.0,
+          "runqueue_ms_frame": 0.0,
+          "start_state": "S",
+          "end_state": "S",
+          "start_wchan": "futex_wait_queue_me",
+          "end_wchan": "futex_wait_queue_me"
+        },
+        "26012": {
+          "role": "other",
+          "guest_fn": "0x60b6d0",
+          "slot": 13,
+          "cpu_ms_frame": 0.0,
+          "cpu_percent": 0.0,
+          "runqueue_ms_frame": 0.0,
+          "start_state": "S",
+          "end_state": "S",
+          "start_wchan": "futex_wait_queue_me",
+          "end_wchan": "futex_wait_queue_me"
+        },
+        "26013": {
+          "role": "other",
+          "guest_fn": "0x60b6d0",
+          "slot": 14,
+          "cpu_ms_frame": 0.0,
+          "cpu_percent": 0.0,
+          "runqueue_ms_frame": 0.0,
+          "start_state": "S",
+          "end_state": "S",
+          "start_wchan": "futex_wait_queue_me",
+          "end_wchan": "futex_wait_queue_me"
+        },
+        "26050": {
+          "role": "other",
+          "guest_fn": "0x64d2a0",
+          "slot": 18,
+          "cpu_ms_frame": 5.1400956661197705,
+          "cpu_percent": 10.323435024394962,
+          "runqueue_ms_frame": 6.09528346923708,
+          "start_state": "R",
+          "end_state": "R",
+          "start_wchan": "hrtimer_nanosleep",
+          "end_wchan": "0"
+        },
+        "26051": {
+          "role": "other",
+          "guest_fn": "0x669e20",
+          "slot": 19,
+          "cpu_ms_frame": 3.094593852337982,
+          "cpu_percent": 6.215222563283486,
+          "runqueue_ms_frame": 2.786317786710418,
+          "start_state": "S",
+          "end_state": "S",
+          "start_wchan": "hrtimer_nanosleep",
+          "end_wchan": "hrtimer_nanosleep"
+        },
+        "26052": {
+          "role": "draw-submit",
+          "guest_fn": "0x16446c0",
+          "slot": 15,
+          "cpu_ms_frame": 37.87234216652994,
+          "cpu_percent": 76.06330484369535,
+          "runqueue_ms_frame": 1.003742200164069,
+          "start_state": "R",
+          "end_state": "R",
+          "start_wchan": "0",
+          "end_wchan": "hrtimer_nanosleep"
+        },
+        "26060": {
+          "role": "other",
+          "guest_fn": "0x163f490",
+          "slot": 20,
+          "cpu_ms_frame": 0.0390258826907301,
+          "cpu_percent": 0.07838009064363291,
+          "runqueue_ms_frame": 0.0004184200164068909,
+          "start_state": "S",
+          "end_state": "S",
+          "start_wchan": "futex_wait_queue_me",
+          "end_wchan": "futex_wait_queue_me"
+        },
+        "26061": {
+          "role": "other",
+          "guest_fn": "0x163f490",
+          "slot": 21,
+          "cpu_ms_frame": 0.0293323560295324,
+          "cpu_percent": 0.058911485554487296,
+          "runqueue_ms_frame": 2.6063166529942577e-05,
+          "start_state": "S",
+          "end_state": "S",
+          "start_wchan": "futex_wait_queue_me",
+          "end_wchan": "futex_wait_queue_me"
+        },
+        "26062": {
+          "role": "other",
+          "guest_fn": "0x163f490",
+          "slot": 22,
+          "cpu_ms_frame": 0.03410779409351928,
+          "cpu_percent": 0.06850253750543404,
+          "runqueue_ms_frame": 0.00027477194421657097,
+          "start_state": "S",
+          "end_state": "S",
+          "start_wchan": "futex_wait_queue_me",
+          "end_wchan": "futex_wait_queue_me"
+        },
+        "26063": {
+          "role": "other",
+          "guest_fn": "0x163f490",
+          "slot": 23,
+          "cpu_ms_frame": 0.005739803937653815,
+          "cpu_percent": 0.011527896921005441,
+          "runqueue_ms_frame": 3.760459392945037e-06,
+          "start_state": "S",
+          "end_state": "S",
+          "start_wchan": "futex_wait_queue_me",
+          "end_wchan": "futex_wait_queue_me"
+        },
+        "26101": {
+          "role": "other",
+          "guest_fn": "0x205010",
+          "slot": 24,
+          "cpu_ms_frame": 3.272318590648072,
+          "cpu_percent": 6.57216724045461,
+          "runqueue_ms_frame": 0.17657328876127973,
+          "start_state": "S",
+          "end_state": "S",
+          "start_wchan": "futex_wait_queue_me",
+          "end_wchan": "futex_wait_queue_me"
+        },
+        "26102": {
+          "role": "other",
+          "guest_fn": "0x205010",
+          "slot": 25,
+          "cpu_ms_frame": 0.9739586644790812,
+          "cpu_percent": 1.956111255957703,
+          "runqueue_ms_frame": 0.4323087415914685,
+          "start_state": "S",
+          "end_state": "S",
+          "start_wchan": "futex_wait_queue_me",
+          "end_wchan": "futex_wait_queue_me"
+        },
+        "26103": {
+          "role": "other",
+          "guest_fn": "0x205010",
+          "slot": 26,
+          "cpu_ms_frame": 0.3121674405250205,
+          "cpu_percent": 0.6269611498154238,
+          "runqueue_ms_frame": 0.4338446595570139,
+          "start_state": "S",
+          "end_state": "S",
+          "start_wchan": "futex_wait_queue_me",
+          "end_wchan": "futex_wait_queue_me"
+        },
+        "26108": {
+          "role": "other",
+          "guest_fn": "0x11c970",
+          "slot": 27,
+          "cpu_ms_frame": 5.171863193601313,
+          "cpu_percent": 10.387237339982788,
+          "runqueue_ms_frame": 4.197667544708778,
+          "start_state": "S",
+          "end_state": "S",
+          "start_wchan": "futex_wait_queue_me",
+          "end_wchan": "futex_wait_queue_me"
+        }
+      },
+      "boundary_observer_seconds": [
+        0.6926316998433322,
+        0.6073893997818232
+      ]
+    }
+  ],
+  "summary": {
+    "submitflip_s": {
+      "n": 3,
+      "mean": 20.036078853716575,
+      "sd": 0.06626479076212657,
+      "min": 19.960484536993338,
+      "max": 20.08413013096324,
+      "cv_percent": 0.3307273406434755
+    },
+    "cpu_ms_frame": {
+      "main": {
+        "n": 3,
+        "mean": 34.1129594952133,
+        "sd": 0.16021011151717288,
+        "min": 33.95820033223954,
+        "max": 34.27811424938068,
+        "cv_percent": 0.4696458879202592
+      },
+      "draw-submit": {
+        "n": 3,
+        "mean": 37.97079626535606,
+        "sd": 0.11772055411147532,
+        "min": 37.87234216652994,
+        "max": 38.1011911758877,
+        "cv_percent": 0.3100291953026059
+      },
+      "other": {
+        "n": 3,
+        "mean": 59.41161001360738,
+        "sd": 0.30358242569968635,
+        "min": 59.08059402132896,
+        "max": 59.6770359702725,
+        "cv_percent": 0.51098165094357
+      }
+    },
+    "calls_frame": {
+      "lift_hle_calls": {
+        "n": 3,
+        "mean": null,
+        "sd": null,
+        "min": null,
+        "max": null,
+        "cv_percent": null
+      },
+      "lift_fast_hle_calls": {
+        "n": 3,
+        "mean": null,
+        "sd": null,
+        "min": null,
+        "max": null,
+        "cv_percent": null
+      },
+      "recomp_lookup_calls": {
+        "n": 3,
+        "mean": null,
+        "sd": null,
+        "min": null,
+        "max": null,
+        "cv_percent": null
+      }
+    }
+  },
+  "identity": {
+    "25990": {
+      "role": "main",
+      "guest_fn": "0x80",
+      "slot": -1
+    },
+    "25995": {
+      "role": "other",
+      "guest_fn": "0x2d4b0",
+      "slot": 0
+    },
+    "25996": {
+      "role": "other",
+      "guest_fn": "0x2d4b0",
+      "slot": 1
+    },
+    "25997": {
+      "role": "other",
+      "guest_fn": "0x2d4b0",
+      "slot": 2
+    },
+    "25998": {
+      "role": "other",
+      "guest_fn": "0x2d4b0",
+      "slot": 3
+    },
+    "25999": {
+      "role": "other",
+      "guest_fn": "0x163f490",
+      "slot": 4
+    },
+    "26000": {
+      "role": "other",
+      "guest_fn": "0x163f490",
+      "slot": 5
+    },
+    "26001": {
+      "role": "other",
+      "guest_fn": "0x163f490",
+      "slot": 6
+    },
+    "26002": {
+      "role": "other",
+      "guest_fn": "0x163f490",
+      "slot": 7
+    },
+    "26006": {
+      "role": "other",
+      "guest_fn": "0x16446c0",
+      "slot": 8
+    },
+    "26008": {
+      "role": "other",
+      "guest_fn": "0x16446c0",
+      "slot": 9
+    },
+    "26009": {
+      "role": "other",
+      "guest_fn": "0x11c960",
+      "slot": 10
+    },
+    "26010": {
+      "role": "other",
+      "guest_fn": "0x60b6d0",
+      "slot": 11
+    },
+    "26011": {
+      "role": "other",
+      "guest_fn": "0x60b6d0",
+      "slot": 12
+    },
+    "26012": {
+      "role": "other",
+      "guest_fn": "0x60b6d0",
+      "slot": 13
+    },
+    "26013": {
+      "role": "other",
+      "guest_fn": "0x60b6d0",
+      "slot": 14
+    },
+    "26052": {
+      "role": "draw-submit",
+      "guest_fn": "0x16446c0",
+      "slot": 15
+    },
+    "26098": {
+      "role": "other",
+      "guest_fn": "0x5eba90",
+      "slot": 16
+    },
+    "26099": {
+      "role": "other",
+      "guest_fn": "0x60b6d0",
+      "slot": 17
+    },
+    "26050": {
+      "role": "other",
+      "guest_fn": "0x64d2a0",
+      "slot": 18
+    },
+    "26051": {
+      "role": "other",
+      "guest_fn": "0x669e20",
+      "slot": 19
+    },
+    "26060": {
+      "role": "other",
+      "guest_fn": "0x163f490",
+      "slot": 20
+    },
+    "26061": {
+      "role": "other",
+      "guest_fn": "0x163f490",
+      "slot": 21
+    },
+    "26062": {
+      "role": "other",
+      "guest_fn": "0x163f490",
+      "slot": 22
+    },
+    "26063": {
+      "role": "other",
+      "guest_fn": "0x163f490",
+      "slot": 23
+    },
+    "26101": {
+      "role": "other",
+      "guest_fn": "0x205010",
+      "slot": 24
+    },
+    "26102": {
+      "role": "other",
+      "guest_fn": "0x205010",
+      "slot": 25
+    },
+    "26103": {
+      "role": "other",
+      "guest_fn": "0x205010",
+      "slot": 26
+    },
+    "26108": {
+      "role": "other",
+      "guest_fn": "0x11c970",
+      "slot": 27
+    }
+  },
+  "limits": [
+    "Retired1.4 counters are TLS/unavailable to this external reader; null is not zero calls.",
+    "SubmitFlip requests are not rendered FPS.",
+    "Boundary reads are sequential, not an atomic process snapshot.",
+    "pthread+208 verified against live TIDs; mapping must be revalidated for a new libc.",
+    "Drawing identity is slot15, dynamically corroborated by me1_gnm_dispatch samples; not inferred from guest entry alone."
+  ]
+}

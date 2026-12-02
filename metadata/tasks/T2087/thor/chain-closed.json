@@ -1,0 +1,63 @@
+{
+  "inputs": [
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2087-light-bridge/thor/lift_threads.o",
+      "sha256": "34ad26f3d908f8a923074a10b2ef02f256a3839c5bd092cf3a32ac3dc18b1645"
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2087-light-bridge/thor/sw_gnm_driver.o",
+      "sha256": "d147f198b0a25471c2569559755a329e0bc76c3339cf763ead4d0e7e7938aa0e"
+    },
+    {
+      "path": "/tmp/me1-build/t2087/cas_4_1.o",
+      "sha256": "e58062a79dff6f2fe2ea20c59541027800ddfa23ec0d431e4c15f85f2afbbddb"
+    },
+    {
+      "path": "/tmp/me1-build/t2087/ldadd_4_1.o",
+      "sha256": "efea51e0bb4f9fac135bb992b2761c7b7afcbfe92e04f10d2d5ee41f30f8b9cc"
+    }
+  ],
+  "roots": [
+    {
+      "root": "lift_hle_try_enter_scalar",
+      "status": "PASS_SCALAR_CLOSED_CHAIN",
+      "reachable": [
+        "__aarch64_ldadd4_relax",
+        "lift_hle_try_enter_scalar"
+      ],
+      "unresolved": [],
+      "fp_simd": [],
+      "indirect": [],
+      "unknown": []
+    },
+    {
+      "root": "lift_hle_leave_scalar",
+      "status": "PASS_SCALAR_CLOSED_CHAIN",
+      "reachable": [
+        "__aarch64_cas4_relax",
+        "lift_hle_leave_scalar"
+      ],
+      "unresolved": [],
+      "fp_simd": [],
+      "indirect": [],
+      "unknown": []
+    },
+    {
+      "root": "me1_gnm_packet_dispatch",
+      "status": "PASS_SCALAR_CLOSED_CHAIN",
+      "reachable": [
+        "marker",
+        "me1_gnm_packet_dispatch",
+        "me1_gnm_packet_dispatch.part.0"
+      ],
+      "unresolved": [],
+      "fp_simd": [],
+      "indirect": [],
+      "unknown": []
+    }
+  ],
+  "limitations": [
+    "Object closure only; no subpath or exception-handler certification.",
+    "Link selection, reentry and guest-state equivalence require independent gates."
+  ]
+}

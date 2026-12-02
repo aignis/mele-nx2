@@ -1,58 +1,300 @@
 {
   "task": "T2087",
-  "status": "PARTIAL_WRITER_ISOLATION_QEMU_PASS_BRIDGE_PENDING",
-  "utc": "2026-12-02T15:47:28.420396+00:00",
-  "branch": "e1/t2056-light-bridge",
-  "production_commit": "4436b9292395e2b192d723c38c28ca16e4dcad6f",
-  "fixture_commit": "b9bca6ac61eb7868c07224a8aba4593d5605006c",
-  "writers": 21,
-  "eligible_for_further_bridge_work": 20,
-  "activated_light_names": 0,
-  "tests": {
-    "gate_unit_tests": 5,
-    "QEMU": {
-      "status": "PASS",
-      "returncode": 0,
-      "command": [
-        "aarch64-linux-gnu-gcc",
-        "-O2",
-        "-fno-pie",
-        "-no-pie",
-        "-ffunction-sections",
-        "-fdata-sections",
-        "/mnt/v/masseffect/wt-e1-plan-runtime/scripts/t2087/equivalence.c",
-        "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/sw_gnm_driver.o",
-        "/mnt/v/masseffect/me1-sw2/out/t2087-light-bridge/4436b929/candidate-test.o",
-        "-Wl,--gc-sections,-Map,/mnt/v/masseffect/me1-sw2/out/t2087-light-bridge/4436b929/equivalence.map",
-        "-o",
-        "/mnt/v/masseffect/me1-sw2/out/t2087-light-bridge/4436b929/equivalence"
-      ],
-      "inputs": {
-        "/mnt/v/masseffect/wt-e1-plan-runtime/scripts/t2087/equivalence.c": "09bb1665f4e0d06d3ef180b03686254c1a7577ffab7710ae77b689f80311fbcf",
-        "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/sw_gnm_driver.o": "7b412db2eb3c084ef22ea40b7ad59404413ccbae1c37ddbc488b253330d8a5c0",
-        "/mnt/v/masseffect/me1-sw2/out/t2087-light-bridge/4436b929/sw_gnm_driver.o": "2b24354a1f247fab78f50c433e7c9474ef95827db20bebd63863990b87ccb40f",
-        "/mnt/v/masseffect/me1-sw2/out/t2087-light-bridge/4436b929/candidate-test.o": "e808c24c9d89bb97b002dfea05cd5223dd0226a5c4bcf8e2d57646c1857f9148",
-        "/mnt/v/masseffect/me1-sw2/out/t2087-light-bridge/4436b929/equivalence": "037df4c223c2e19193fc4fc8d3f921a4477880e1c3deb304eb9a76aa6b2343eb"
+  "status": "PASS_ISOLATED_EQUIVALENCE_AND_THOR2_CPU_ONLY",
+  "utc": "2026-12-02T16:25:22.923861+00:00",
+  "source_head": "6a3fb5b7b24b2ce4b44d5b6e1975a79a4a597510",
+  "branches": [
+    "e1/t2056-light-bridge",
+    "entrega/2087-light-bridge"
+  ],
+  "archive": {
+    "path": "V:\\masseffect\\me1-sw2\\out\\t2087-light-bridge\\scalar-runtime.a",
+    "sha256": "83c13d24686b7f38983bfa311847dc9780810281a5d7f610284b81c87249636e",
+    "objects": [
+      {
+        "name": "lift_dispatch.o",
+        "path": "V:\\masseffect\\me1-sw2\\out\\t2087-light-bridge\\905bb165\\lift_dispatch.o",
+        "sha256": "c18361d26b76e22b1369d5f30ac22c4deadc3a35dd6de01fd6bd582e3d469771",
+        "compile_receipt": "V:\\masseffect\\me1-sw2\\out\\t2087-light-bridge\\905bb165\\lift_dispatch.o.receipt.json",
+        "compile_receipt_sha256": "2368c6f2718d3f959f1484c4a74f823464fc71a145eac048be5545b32a07a087"
       },
-      "scope": "Direct writer return, args and whole 128KiB arena equivalence; not bridge ABI or Horizon execution."
+      {
+        "name": "lift_threads.o",
+        "path": "V:\\masseffect\\me1-sw2\\out\\t2087-light-bridge\\905bb165\\lift_threads.o",
+        "sha256": "afc90535d19c7650593a96d4f55168a15d0d2b15a068343cf8931855388d0122",
+        "compile_receipt": "V:\\masseffect\\me1-sw2\\out\\t2087-light-bridge\\905bb165\\lift_threads.o.receipt.json",
+        "compile_receipt_sha256": "baf7effe2f5e1453bf8f3dc11e34d3472e881755697812adabf64ad63cef72a7"
+      },
+      {
+        "name": "sw_trampoline.o",
+        "path": "V:\\masseffect\\me1-sw2\\out\\t2087-light-bridge\\905bb165\\sw_trampoline.o",
+        "sha256": "6e32c34a3ace79ea83baf80373a53f26bbd8716f9e3ded0c17172a8cd86cabf5",
+        "compile_receipt": "V:\\masseffect\\me1-sw2\\out\\t2087-light-bridge\\905bb165\\sw_trampoline.o.receipt.json",
+        "compile_receipt_sha256": "99067a227ace7c9b2f4607945d7765713b67ed95695e96ada884676bf6f9ca90"
+      },
+      {
+        "name": "sw_gnm_driver.o",
+        "path": "V:\\masseffect\\me1-sw2\\out\\t2087-light-bridge\\4436b929\\sw_gnm_driver.o",
+        "sha256": "2b24354a1f247fab78f50c433e7c9474ef95827db20bebd63863990b87ccb40f",
+        "compile_receipt": "V:\\masseffect\\me1-sw2\\out\\t2087-light-bridge\\4436b929\\compile.json",
+        "compile_receipt_sha256": "fcb275cd2484ba248f8adcd97d2637849a9caacd6f973b95d4fcbd13eeb13215"
+      }
+    ]
+  },
+  "Thor": {
+    "binary": "V:\\masseffect\\me1-sw2\\out\\t2087-light-bridge\\thor\\lift-host-thor-light-gnm",
+    "sha256": "a61e3b33f8c244f75267633c23e03994b563c295db5d100b2ad7d32fb160074a",
+    "compile_commit": "55875cff618998d8593962226596c484b3ccb514",
+    "summary": {
+      "status": "PASS_THOR2_PAIRED_CPU_ONLY",
+      "rows": [
+        {
+          "phase": "F0",
+          "mean_submitflip_s": 16.174254959099734,
+          "sd": 0.14153669595091709,
+          "cv_percent": 0.875073975950204,
+          "delta_F0_percent": 0.0,
+          "delta_previous_percent": null,
+          "main_cpu_ms_flip": 50.11438182866084,
+          "draw_cpu_ms_flip": 50.625888808346794
+        },
+        {
+          "phase": "F1a",
+          "mean_submitflip_s": 17.665945578406188,
+          "sd": 0.03284295920342537,
+          "cv_percent": 0.18591113086848104,
+          "delta_F0_percent": 9.222623379429407,
+          "delta_previous_percent": 9.222623379429407,
+          "main_cpu_ms_flip": 45.83558945464873,
+          "draw_cpu_ms_flip": 46.88827449691141
+        },
+        {
+          "phase": "F1",
+          "mean_submitflip_s": 19.995158949447717,
+          "sd": 0.15612288675312627,
+          "cv_percent": 0.7808034292092413,
+          "delta_F0_percent": 23.623369360814483,
+          "delta_previous_percent": 13.184764782071001,
+          "main_cpu_ms_flip": 34.12773564098033,
+          "draw_cpu_ms_flip": 38.313653146443656
+        },
+        {
+          "phase": "1.6 OFF",
+          "mean_submitflip_s": 19.983831714607057,
+          "sd": 0.03562581280844546,
+          "cv_percent": 0.17827318262695838,
+          "delta_F0_percent": 23.553336862444052,
+          "delta_previous_percent": -0.0566498864515097,
+          "main_cpu_ms_flip": 34.053170264783944,
+          "draw_cpu_ms_flip": 38.21666541745176
+        },
+        {
+          "phase": "1.6 ON",
+          "mean_submitflip_s": 20.036078853716575,
+          "sd": 0.06626479076212657,
+          "cv_percent": 0.3307273406434755,
+          "delta_F0_percent": 23.87636342064805,
+          "delta_previous_percent": 0.2614470530760471,
+          "main_cpu_ms_flip": 34.1129594952133,
+          "draw_cpu_ms_flip": 37.97079626535606
+        }
+      ],
+      "profiles": {
+        "off": {
+          "sampled_seconds": 185.017,
+          "lost": 0,
+          "roles": {
+            "main": {
+              "tid": 25429,
+              "total_samples": 10074,
+              "groups": {
+                "full_bridge": {
+                  "samples": 407,
+                  "cpu_percent_thread": 4.0401032360532065,
+                  "sampled_cpu_ms_flip": 1.111907889484805
+                },
+                "scalar_bridge": {
+                  "samples": 27,
+                  "cpu_percent_thread": 0.26801667659321027,
+                  "sampled_cpu_ms_flip": 0.07376293124346371
+                },
+                "scalar_hooks": {
+                  "samples": 0,
+                  "cpu_percent_thread": 0.0,
+                  "sampled_cpu_ms_flip": 0.0
+                }
+              }
+            },
+            "draw-submit": {
+              "tid": 25490,
+              "total_samples": 12616,
+              "groups": {
+                "full_bridge": {
+                  "samples": 589,
+                  "cpu_percent_thread": 4.668674698795181,
+                  "sampled_cpu_ms_flip": 1.6091246852740788
+                },
+                "scalar_bridge": {
+                  "samples": 39,
+                  "cpu_percent_thread": 0.30913126188966394,
+                  "sampled_cpu_ms_flip": 0.10654645624055871
+                },
+                "scalar_hooks": {
+                  "samples": 0,
+                  "cpu_percent_thread": 0.0,
+                  "sampled_cpu_ms_flip": 0.0
+                }
+              }
+            }
+          },
+          "process_rss_MiB": {
+            "min": 2624.17578125,
+            "max": 2803.45703125,
+            "mean": 2781.046875
+          }
+        },
+        "on": {
+          "sampled_seconds": 185.012,
+          "lost": 0,
+          "roles": {
+            "main": {
+              "tid": 25990,
+              "total_samples": 10153,
+              "groups": {
+                "full_bridge": {
+                  "samples": 318,
+                  "cpu_percent_thread": 3.1320791884172166,
+                  "sampled_cpu_ms_flip": 0.8665213963373131
+                },
+                "scalar_bridge": {
+                  "samples": 99,
+                  "cpu_percent_thread": 0.9750812567713976,
+                  "sampled_cpu_ms_flip": 0.26976609508614463
+                },
+                "scalar_hooks": {
+                  "samples": 0,
+                  "cpu_percent_thread": 0.0,
+                  "sampled_cpu_ms_flip": 0.0
+                }
+              }
+            },
+            "draw-submit": {
+              "tid": 26052,
+              "total_samples": 12469,
+              "groups": {
+                "full_bridge": {
+                  "samples": 502,
+                  "cpu_percent_thread": 4.025984441414709,
+                  "sampled_cpu_ms_flip": 1.3679048457903495
+                },
+                "scalar_bridge": {
+                  "samples": 156,
+                  "cpu_percent_thread": 1.25110273478226,
+                  "sampled_cpu_ms_flip": 0.4250859680145309
+                },
+                "scalar_hooks": {
+                  "samples": 17,
+                  "cpu_percent_thread": 0.13633811853396424,
+                  "sampled_cpu_ms_flip": 0.046323470873378375
+                }
+              }
+            }
+          },
+          "process_rss_MiB": {
+            "min": 2630.95703125,
+            "max": 2929.73828125,
+            "mean": 2892.390625
+          }
+        }
+      },
+      "ranges": {
+        "full_bridge": [
+          4416744,
+          4417820
+        ],
+        "scalar_bridge": [
+          4419028,
+          4419808
+        ]
+      },
+      "identical_transform_hex": "0058a2c56b002746d8ed0cc7000000000040000000000000",
+      "result": "Small descriptive gain with overlapping window dispersion; retain opt-in, no demonstrated material throughput improvement.",
+      "limits": [
+        "Sequential OFF then ON, 3x60s each after 30s stabilization; not an interleaved or randomized trial.",
+        "Scalar bridge region includes its selector, which also runs with the option OFF. Hook PCs prove ON admission.",
+        "Bridge self regions exclude callees; shared context accessor cost cannot all be charged to GNM.",
+        "OFF/ON changes dispatcher admission and bookkeeping as well as vector spills; do not attribute total delta or prior 5.19% to SIMD saving.",
+        "RSS snapshots include restoration/stabilization and differ between arms; this is not a controlled memory-cost or leak attribution.",
+        "Retired TLS call counters remain unavailable/null; no zero-call claim. Thor is CPU evidence, not Switch performance."
+      ]
     }
   },
-  "pending": [
-    "Receive existing Investigator 1.6 findings before constructing new bridge",
-    "Reduced bridge preserving guest state, full fallback and reentry",
-    "All-vector and FP sentinel equivalence and exceptional routes",
-    "THOR-2 identical before/after 3x60s and independent gates; no NRO or FTP authorized yet"
-  ],
-  "files": {
-    "out/t2087-light-bridge/handoff.json": "c8fb93d55f8fb447f8dd1352e221905703ca5379f3c15bca8d58795380d338b3",
-    "out/t2087-light-bridge/inventory.json": "5795ceb9fd8e65a9b9ef5ef7ac826e2724299fe4388363813b0d1a57087aed67",
-    "out/t2087-light-bridge/baseline-chain.json": "f261c0da320de0cba841b587a025bf79951abe3d44188e517550abd458165176",
-    "out/t2087-light-bridge/4436b929/compile.json": "fcb275cd2484ba248f8adcd97d2637849a9caacd6f973b95d4fcbd13eeb13215",
-    "out/t2087-light-bridge/4436b929/compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "out/t2087-light-bridge/4436b929/packet-chain.json": "44d18d9d9948534a4fd07ae2c48621a67a28073caff238196cbd828d6c6aafdd",
-    "out/t2087-light-bridge/4436b929/equivalence.json": "2ab196ea5dadbf10d58cdfbb7f2b829b739960d34d148ccdd4f9f045faec289d",
-    "out/t2087-light-bridge/4436b929/equivalence.log": "0cee8ccbd4918f40124cbc12f085a8d7983ec5049ce176b0a307713bfb9be07f",
-    "out/t2087-light-bridge/4436b929/equivalence-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  "gates": {
+    "scalar_chain": "PASS_OBJECT_AND_LINKED_THOR_ELF",
+    "direct_equivalence": "5376 cases, 21 routes PASS",
+    "protected_edges": "9 PASS",
+    "bridge_ABI": "12 scenarios, distinct 128-bit v0-v31, guest GPRs/NZCV/FPCR/FPSR/SP/canary/return/PM4; nested callback and actual ctx_switch full fallback PASS",
+    "Thor": "Same binary/save/camera; OFF and ON each 30s + 3x60s, sampled 185s, zero losses, stopped verified",
+    "Switch_final_link": "NOT_RUN",
+    "check_nro": "NOT_RUN_NO_NRO_CREATED",
+    "Switch_final_ISA": "PENDING_LINKED_CANDIDATE"
   },
-  "fixture_source_blobs_match": true
+  "enable_contract": {
+    "compile": "-DLIFT_LIGHT_GNM=1 for all four replacement units",
+    "runtime": "ME1_FAST_HLE=1 and ME1_LIGHT_GNM=1; default light OFF",
+    "selected": "20 packet writer names; InsertWaitFlipDone remains VideoOut/full",
+    "hooks": "Shared depth operations; scalar enter preserves progress effects and rejects nesting, unknown/enabled profiler, log milestones and diagnostic configurations before clobber",
+    "Thor_exception": "LIFT_HLE_PROFILER_OFF=1 only for T2039 retained profiler-free adapter; no profiler calls in generated block"
+  },
+  "disposition": "Ready for E2 review/integration as opt-in candidate; no material throughput improvement demonstrated; F1 intact; no NRO or FTP.",
+  "provenance": "Per-object source/blob receipts for four new Switch and four Thor objects; inherited corpus/runtime retained by hash. No global provenance PASS.",
+  "evidence": {
+    "out/t2087-light-bridge/handoff.json": "c8fb93d55f8fb447f8dd1352e221905703ca5379f3c15bca8d58795380d338b3",
+    "out/t2087-light-bridge/inventory.json": "004415ef703f90f3a50b60964ae9e4f59e723017c92228b51ef525399d12df34",
+    "out/t2087-light-bridge/fixture-source.json": "3aab02d17d25f2a16fcf54a23dbc472c9e3462e72216354bfef6139a3f54ae62",
+    "out/t2087-light-bridge/thor-table.csv": "757dd00e1960bbfa9f15d4defc4770391dce6058d6f59725ad4c9b620f21f3b1",
+    "out/t2087-light-bridge/thor-summary.json": "a0a8c5a2ae7b14d6e1ab5eac7eb3cc7c46941058e234a2d695a88e5ef31a5d9c",
+    "out/t2087-light-bridge/905bb165/hooks-chain-closed.json": "31a3ceaf0ee5cc6e35f48bd73d34a45bf0b9f32c09b5f3b387f068dac317f233",
+    "out/t2087-light-bridge/4436b929/compile.json": "fcb275cd2484ba248f8adcd97d2637849a9caacd6f973b95d4fcbd13eeb13215",
+    "out/t2087-light-bridge/4436b929/packet-chain.json": "44d18d9d9948534a4fd07ae2c48621a67a28073caff238196cbd828d6c6aafdd",
+    "out/t2087-light-bridge/4436b929/equivalence.json": "c718bf4408d2d76fbc36a53447048c55e6f41c544274bad6b119c430854369bd",
+    "out/t2087-light-bridge/4436b929/equivalence.log": "0cee8ccbd4918f40124cbc12f085a8d7983ec5049ce176b0a307713bfb9be07f",
+    "out/t2087-light-bridge/4436b929/edge-equivalence.json": "a00e55ebfbf301412af10b4ce3293cafb96de51bb055c9d031f96ad0fa2f9f9f",
+    "out/t2087-light-bridge/4436b929/edge-equivalence.log": "12e48f97ba48a426481828b4b9b4a3be4501e4d2ea70cabce14413311817540d",
+    "out/t2087-light-bridge/sentinels-scalar/receipt.json": "8b220cfc8fa4e34d71518301321ed6e4d78e843a76de640bc83c45ac3674ef2b",
+    "out/t2087-light-bridge/sentinels-scalar/qemu.log": "f9cd8899649c8c5a30339501fd662bf66bf8f73f9ebd4c0986e8e2182fac4ea7",
+    "out/t2087-light-bridge/thor/linked-chain.json": "8d6cd0897248375562676b9c2b06a4c2abd9c84f1e78c716322dc852fcd901dc",
+    "out/t2087-light-bridge/thor/chain-closed.json": "737d847264949a52f4a8de95a826336b5c017530be916dfa8d371afc2d9efcc7",
+    "out/t2087-light-bridge/905bb165/lift_dispatch.o.receipt.json": "2368c6f2718d3f959f1484c4a74f823464fc71a145eac048be5545b32a07a087",
+    "out/t2087-light-bridge/905bb165/lift_threads.o.receipt.json": "baf7effe2f5e1453bf8f3dc11e34d3472e881755697812adabf64ad63cef72a7",
+    "out/t2087-light-bridge/905bb165/sw_trampoline.o.receipt.json": "99067a227ace7c9b2f4607945d7765713b67ed95695e96ada884676bf6f9ca90",
+    "out/t2087-light-bridge/thor/lift_dispatch.receipt.json": "10cca4362c6932e27b543e5afacfba05cb0e85c72c451fbce991debf85473c3d",
+    "out/t2087-light-bridge/thor/lift_threads.receipt.json": "defe1a62c5134264f4f918d04e823d0c50ba772199cd59ac1638dd351f07fb44",
+    "out/t2087-light-bridge/thor/sw_gnm_driver.receipt.json": "0e3fcfcd600973fc5abcbcdcec482776658df94289c5804fc052ad562174725e",
+    "out/t2087-light-bridge/thor/sw_trampoline.receipt.json": "27d55a053c6136af45f21659d11ea4fea4c7a5d92caf6198940c0abf80857ab7",
+    "out/t2087-thor-off/manifest.json": "c6cde3dc42b801665c34971aa279c45b959f94cced5d11e38e8c467266572fa1",
+    "out/t2087-thor-off/seed-proof.json": "d4ad31afde1a5ddd78c4d816f4ca6a1e79410cb7b29893119e92c5747f5904ff",
+    "out/t2087-thor-off/run.sh": "2155ce54c0da455393ebca97e3070bd3845ab8ab00a501e5e49bf2f735c55c3e",
+    "out/t2087-thor-off/snapshots.jsonl": "ff0c3d7fd4660432195a356a13c8428fa4d39ee16bb73cca5219280001d318e6",
+    "out/t2087-thor-off/results.json": "08d20fd8e0908ce93114f52d486bbaf11d23a2538b0817a924ed66825f422f42",
+    "out/t2087-thor-off/perf-raw.txt": "5ff53366f0f4ea1f315102c45e39c7ce54b5721eaa1535c0180ff59095f4530e",
+    "out/t2087-thor-off/perf-addresses.txt": "837fec27c1e2a84d6a0b499ec9d897fff22623ab4f9ef0aaeee08260651b6630",
+    "out/t2087-thor-off/perf.stderr": "8536b5b91796b80bb4f9426fccdac8642fc56935ce62328d04de8c300253c2e0",
+    "out/t2087-thor-off/measurement-complete.json": "c99fa33943e6a9a725d7f1b47c168d9777846ca14e75d519cb020dc9e3979cd7",
+    "out/t2087-thor-off/stop.json": "556a20f23fef650784c4902285449ba707d541786fe186ef20a409c2749d9557",
+    "out/t2087-thor-off/startup.log.gz": "b7bee9b9e9691425acd42be2f8eddeba34516908e5f6ea7fc0eeeaf614de6452",
+    "out/t2087-thor-off/cpu.perf": "558586e31c57d342eb94adb347e083f5dd8d4c18f303b46872f77e515dbf4432",
+    "out/t2087-thor-on/manifest.json": "c6cde3dc42b801665c34971aa279c45b959f94cced5d11e38e8c467266572fa1",
+    "out/t2087-thor-on/seed-proof.json": "e27dbabc2711cb507417fd9a08401f8aeec7b61bc6d5f67762003bfd063718fe",
+    "out/t2087-thor-on/run.sh": "4a20e579eb6278aac177ffbe6d200d898c1c13f13809fb429f817660a4847205",
+    "out/t2087-thor-on/snapshots.jsonl": "a7aa63d55790b8b65d87e717bd557773977c3bf6c9043e7d4429a13433093eac",
+    "out/t2087-thor-on/results.json": "d054543a99208094ba5f35b8aaffc1932aee09c16c4a1dccb098d67060b9746f",
+    "out/t2087-thor-on/perf-raw.txt": "9d0491addfee0578b75c8022d91504285fbac3315d5a89e6314b10b4be54e797",
+    "out/t2087-thor-on/perf-addresses.txt": "eddf2080f7841554ac1ec74db37568933f94eb6a0a4049f130afde940942702f",
+    "out/t2087-thor-on/perf.stderr": "44c1b7c00f914c726306e6a293cb216a42d10a7c4e0127f7ed1402058d71b94c",
+    "out/t2087-thor-on/measurement-complete.json": "3d6aa10b97ae2f72a94a838a82c41872a525fe899ad2c8c3bfedab873fdd0a44",
+    "out/t2087-thor-on/stop.json": "749cf03b0c97cd7bccf59a1b1f0b90447e043fd6b83e784a1a3100a2ec792e3a",
+    "out/t2087-thor-on/startup.log.gz": "9ffe2f40934c1010ba8b210c3e0475ee61237eebceb04d0a311ae43e226802ec",
+    "out/t2087-thor-on/cpu.perf": "00b5db1a8b735b849aa1501b0102212f5404cccd171c92d066019fcc16f5edf9"
+  }
 }

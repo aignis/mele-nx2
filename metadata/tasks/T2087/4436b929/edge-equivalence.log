@@ -1,0 +1,9 @@
+PASS edge=0 sceGnmDrawIndexAuto protected-next-page return-and-PM4
+PASS edge=1 sceGnmDrawIndexAuto protected-next-page return-and-PM4
+PASS edge=2 sceGnmDrawIndexAuto protected-next-page return-and-PM4
+PASS edge=3 sceGnmSetVsShader protected-next-page return-and-PM4
+PASS edge=4 sceGnmSetPsShader350 protected-next-page return-and-PM4
+PASS edge=5 sceGnmDrawIndirect protected-next-page return-and-PM4
+PASS edge=6 sceGnmInsertPushMarker protected-next-page return-and-PM4
+PASS edge=7 sceGnmInsertSetMarker protected-next-page return-and-PM4
+PASS edge=8 sceGnmDrawInitToDefaultContextState400 protected-next-page return-and-PM4

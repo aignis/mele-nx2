@@ -1,0 +1,42 @@
+{
+  "inputs": [
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2087-light-bridge/905bb165/lift_threads.o",
+      "sha256": "afc90535d19c7650593a96d4f55168a15d0d2b15a068343cf8931855388d0122"
+    },
+    {
+      "path": "/tmp/me1-build/t2087/readtp.o",
+      "sha256": "dba20e143b50f9d4f1e46e038e2fcab81f2e82ecb7d2bef98d6a410e36e91cda"
+    }
+  ],
+  "roots": [
+    {
+      "root": "lift_hle_try_enter_scalar",
+      "status": "PASS_SCALAR_CLOSED_CHAIN",
+      "reachable": [
+        "__aarch64_read_tp",
+        "lift_hle_try_enter_scalar"
+      ],
+      "unresolved": [],
+      "fp_simd": [],
+      "indirect": [],
+      "unknown": []
+    },
+    {
+      "root": "lift_hle_leave_scalar",
+      "status": "PASS_SCALAR_CLOSED_CHAIN",
+      "reachable": [
+        "__aarch64_read_tp",
+        "lift_hle_leave_scalar"
+      ],
+      "unresolved": [],
+      "fp_simd": [],
+      "indirect": [],
+      "unknown": []
+    }
+  ],
+  "limitations": [
+    "Object closure only; no subpath or exception-handler certification.",
+    "Link selection, reentry and guest-state equivalence require independent gates."
+  ]
+}

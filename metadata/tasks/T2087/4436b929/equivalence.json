@@ -8,7 +8,7 @@
     "-no-pie",
     "-ffunction-sections",
     "-fdata-sections",
-    "/mnt/v/masseffect/wt-e1-plan-runtime/scripts/t2087/equivalence.c",
+    "/mnt/v/masseffect/me1-sw2/out/t2087-light-bridge/fixture-source/scripts/t2087/equivalence.c",
     "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/sw_gnm_driver.o",
     "/mnt/v/masseffect/me1-sw2/out/t2087-light-bridge/4436b929/candidate-test.o",
     "-Wl,--gc-sections,-Map,/mnt/v/masseffect/me1-sw2/out/t2087-light-bridge/4436b929/equivalence.map",
@@ -16,7 +16,7 @@
     "/mnt/v/masseffect/me1-sw2/out/t2087-light-bridge/4436b929/equivalence"
   ],
   "inputs": {
-    "/mnt/v/masseffect/wt-e1-plan-runtime/scripts/t2087/equivalence.c": "09bb1665f4e0d06d3ef180b03686254c1a7577ffab7710ae77b689f80311fbcf",
+    "/mnt/v/masseffect/me1-sw2/out/t2087-light-bridge/fixture-source/scripts/t2087/equivalence.c": "4fdb41188a3e728772f916a01e3d4acdcbb647a61a407045b9e02ff890d94ac2",
     "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/sw_gnm_driver.o": "7b412db2eb3c084ef22ea40b7ad59404413ccbae1c37ddbc488b253330d8a5c0",
     "/mnt/v/masseffect/me1-sw2/out/t2087-light-bridge/4436b929/sw_gnm_driver.o": "2b24354a1f247fab78f50c433e7c9474ef95827db20bebd63863990b87ccb40f",
     "/mnt/v/masseffect/me1-sw2/out/t2087-light-bridge/4436b929/candidate-test.o": "e808c24c9d89bb97b002dfea05cd5223dd0226a5c4bcf8e2d57646c1857f9148",

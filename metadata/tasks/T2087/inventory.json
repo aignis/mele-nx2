@@ -75,5 +75,29 @@
       "Link selection, reentry and guest-state equivalence require independent gates."
     ]
   },
-  "activated_light_names": []
+  "compiled_allowlist_names": [
+    "sceGnmDrawIndexAuto",
+    "sceGnmDrawIndex",
+    "sceGnmDrawIndexOffset",
+    "sceGnmDrawIndirect",
+    "sceGnmDrawIndexIndirect",
+    "sceGnmSetVsShader",
+    "sceGnmUpdateVsShader",
+    "sceGnmSetPsShader350",
+    "sceGnmUpdatePsShader350",
+    "sceGnmSetCsShaderWithModifier",
+    "sceGnmDispatchDirect",
+    "sceGnmDispatchIndirect",
+    "sceGnmDrawInitDefaultHardwareState350",
+    "sceGnmDrawInitToDefaultContextState400",
+    "sceGnmDispatchInitDefaultHardwareState",
+    "sceGnmSetVgtControl",
+    "sceGnmResetVgtControl",
+    "sceGnmInsertPushMarker",
+    "sceGnmInsertSetMarker",
+    "sceGnmInsertPopMarker"
+  ],
+  "default": "OFF",
+  "Thor_ON_admission": "Confirmed by sampled scalar hook PCs; runtime table contents not sampled",
+  "runtime_mapped_entry_count": null
 }

@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "returncode": 0,
+  "command": [
+    "aarch64-linux-gnu-gcc",
+    "-O2",
+    "-fno-pie",
+    "-no-pie",
+    "/mnt/v/masseffect/me1-sw2/out/t2087-light-bridge/sentinels-scalar/probe.c",
+    "/mnt/v/masseffect/me1-sw2/out/t2087-light-bridge/sentinels-scalar/probe.S",
+    "/mnt/v/masseffect/me1-sw2/out/t2087-light-bridge/905bb165/sw_trampoline.o",
+    "/mnt/v/masseffect/me1-sw2/out/t2087-light-bridge/sentinels-scalar/hooks-test.o",
+    "/mnt/v/masseffect/me1-sw2/out/t2087-light-bridge/4436b929/sw_gnm_driver.o",
+    "/mnt/v/masseffect/me1-sw2/out/t2087-light-bridge/sentinels-scalar/baseline-test.o",
+    "/mnt/v/masseffect/me1-sw2/out/t1931-thor133/objects/sw_threads_asm.o",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-Wl,--gc-sections",
+    "-o",
+    "/mnt/v/masseffect/me1-sw2/out/t2087-light-bridge/sentinels-scalar/probe"
+  ],
+  "inputs": {
+    "/mnt/v/masseffect/me1-sw2/out/t2087-light-bridge/905bb165/sw_trampoline.o": "6e32c34a3ace79ea83baf80373a53f26bbd8716f9e3ded0c17172a8cd86cabf5",
+    "/mnt/v/masseffect/me1-sw2/out/t2087-light-bridge/fixture-source/scripts/t2087/sentinel_fixture.py": "6d8fc0f7e2a242f7e123cbcf23a0bec95fb97e530f8d0998e095f87b32f7874f",
+    "/mnt/v/masseffect/me1-sw2/out/t2087-light-bridge/sentinels-scalar/probe.c": "1ed4a64e11bed197cac765dea6f4bcb672392eb0885ef0a20ef309e6c4456b3d",
+    "/mnt/v/masseffect/me1-sw2/out/t2087-light-bridge/sentinels-scalar/probe.S": "b5ff2b9a8e633bfbe1deb606fc3ee74902fda5f07773856fdd944dc174cbc753",
+    "/mnt/v/masseffect/me1-sw2/out/t2087-light-bridge/sentinels-scalar/probe": "c9ca85059f5fc7731bd43397e1b6a4eae215b347cf92784bfd559138bf174928",
+    "/mnt/v/masseffect/me1-sw2/out/t2087-light-bridge/sentinels-scalar/hooks-test.o": "cc5efa37bd1e1d56027b705b97379c51080df0c30ed9a1d52e50ed049fb35485",
+    "/mnt/v/masseffect/me1-sw2/out/t2087-light-bridge/4436b929/sw_gnm_driver.o": "2b24354a1f247fab78f50c433e7c9474ef95827db20bebd63863990b87ccb40f",
+    "/mnt/v/masseffect/me1-sw2/out/t2087-light-bridge/sentinels-scalar/baseline-test.o": "edba1db419155ba49888c2c3ba9bb7b74c936399f8a3d8fa9a6279f98141cf0c",
+    "/mnt/v/masseffect/me1-sw2/out/t1931-thor133/objects/sw_threads_asm.o": "095e80610d28978f004cfe6352e94a0eb33bb0db3be7983b1b8b60d1e7f8c2d0"
+  },
+  "scope": "Actual Switch bridge/hooks/writers and retained ctx_switch assembly; synthetic callback/context scaffolding, not full scheduler or Horizon execution.",
+  "original_objects": {
+    "/mnt/v/masseffect/me1-sw2/out/t2087-light-bridge/905bb165/lift_threads.o": "afc90535d19c7650593a96d4f55168a15d0d2b15a068343cf8931855388d0122",
+    "/mnt/v/masseffect/me1-sw2/out/t2087-light-bridge/4436b929/sw_gnm_driver.o": "2b24354a1f247fab78f50c433e7c9474ef95827db20bebd63863990b87ccb40f",
+    "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/sw_gnm_driver.o": "7b412db2eb3c084ef22ea40b7ad59404413ccbae1c37ddbc488b253330d8a5c0",
+    "/mnt/v/masseffect/me1-sw2/out/t1931-thor133/objects/sw_threads_asm.o": "095e80610d28978f004cfe6352e94a0eb33bb0db3be7983b1b8b60d1e7f8c2d0"
+  }
+}

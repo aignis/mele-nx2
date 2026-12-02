@@ -22,7 +22,7 @@ for setting in ['off','on']:
  stop=json.loads((R/('out/t2087-thor-'+setting)/'stop.json').read_text());assert stop['verified']
 assert json.loads((O/'sentinels-scalar/receipt.json').read_text())['status']=='PASS'
 if not (M/'partial-receipt.json').exists():shutil.copyfile(M/'receipt.json',M/'partial-receipt.json')
-selected=['handoff.json','inventory.json','thor-table.csv','thor-summary.json','905bb165/hooks-chain-closed.json',
+selected=['handoff.json','inventory.json','fixture-source.json','thor-table.csv','thor-summary.json','905bb165/hooks-chain-closed.json',
           '4436b929/compile.json','4436b929/packet-chain.json','4436b929/equivalence.json','4436b929/equivalence.log',
           '4436b929/edge-equivalence.json','4436b929/edge-equivalence.log',
           'sentinels-scalar/receipt.json','sentinels-scalar/qemu.log','thor/linked-chain.json','thor/chain-closed.json']

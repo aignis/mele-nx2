@@ -1,0 +1,99 @@
+{
+  "schema_version": "2.0",
+  "producer_kind": "compile_wrapper",
+  "producer_tool": "compile_with_receipt.py",
+  "started_utc": "2026-12-02T16:04:49.812959Z",
+  "finished_utc": "2026-12-02T16:04:49.851862Z",
+  "duration_s": 0.038946,
+  "cwd": "/tmp/me1-build/t2087/thor-55875cff",
+  "toolchain": {
+    "compiler_path": "aarch64-linux-gnu-gcc",
+    "compiler_realpath": "/usr/bin/aarch64-linux-gnu-gcc-13",
+    "compiler_sha256": "cd90adc7801f4595267f61a5d25bd3a0c6beb2f9f1f107ab919a97a12972dc9a",
+    "compiler_version": "aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+  },
+  "command": [
+    "aarch64-linux-gnu-gcc",
+    "-g",
+    "-O2",
+    "-falign-functions=16",
+    "-pthread",
+    "-fshort-wchar",
+    "-DME1_HOST_BENCH",
+    "-DME1_SERVICE_TEST",
+    "-DLIFT_LIGHT_GNM=1",
+    "-DLIFT_HLE_PROFILER_OFF=1",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-I/tmp/me1-build/t2087/thor-55875cff/source/runtime/switch/source",
+    "-I/tmp/me1-build/t2087/thor-55875cff/source/runtime/switch/savedata",
+    "-I/tmp/me1-build/t2087/thor-55875cff/source/runtime/bare",
+    "-I/tmp/me1-build/t2087/thor-55875cff/source/runtime/bare/gnm",
+    "-I/tmp/me1-build/t2087/thor-55875cff/source/scripts/t2039",
+    "-I/home/icasula/e2-t1178-hle-thor/runtime/switch/source",
+    "-I/mnt/v/masseffect/me1-sw2/out/codex-imports/final",
+    "-I/mnt/v/masseffect/me1-sw2/out/pd3-gen",
+    "-I/mnt/v/masseffect/me1-sw2/out/lift-gen",
+    "-c",
+    "/tmp/me1-build/t2087/thor-55875cff/source/runtime/switch/source/sw_trampoline.S",
+    "-o",
+    "/mnt/v/masseffect/me1-sw2/out/t2087-light-bridge/thor/sw_trampoline.o",
+    "-MMD",
+    "-MF",
+    "/tmp/me1-build/t2087/thor-55875cff/sw_trampoline.d"
+  ],
+  "compile_returncode": 0,
+  "sources": [
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "55875cff618998d8593962226596c484b3ccb514",
+      "git_path": "runtime/switch/source/sw_trampoline.S",
+      "git_blob_oid": "76ce43a9d4974731eeddd8406a6d6a3a3588932b",
+      "git_blob_sha256": "5b7195c63b2286d53160c780c53a30e9f69263f31c1e930a161aa2554b31471c",
+      "local_path": "/tmp/me1-build/t2087/thor-55875cff/source/runtime/switch/source/sw_trampoline.S",
+      "sha256_before": "5b7195c63b2286d53160c780c53a30e9f69263f31c1e930a161aa2554b31471c",
+      "sha256_after": "5b7195c63b2286d53160c780c53a30e9f69263f31c1e930a161aa2554b31471c"
+    }
+  ],
+  "headers": [
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "55875cff618998d8593962226596c484b3ccb514",
+      "git_path": "runtime/bare/guest_context_asm.h",
+      "git_blob_oid": "e469c5ccca07bdfb360504d1d7e5c2e821ea1d5e",
+      "git_blob_sha256": "ac0861b220f1fcf1d4c60c723ed8ce542c6c8ce582270d97baaab073c3d103b4",
+      "local_path": "/tmp/me1-build/t2087/thor-55875cff/source/runtime/bare/guest_context_asm.h",
+      "sha256_before": "ac0861b220f1fcf1d4c60c723ed8ce542c6c8ce582270d97baaab073c3d103b4",
+      "sha256_after": "ac0861b220f1fcf1d4c60c723ed8ce542c6c8ce582270d97baaab073c3d103b4"
+    },
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "55875cff618998d8593962226596c484b3ccb514",
+      "git_path": "runtime/bare/hle_call.h",
+      "git_blob_oid": "cb6cc9e789e9adf84878abb668289f0c8173b08a",
+      "git_blob_sha256": "7dd123f9e75f2830a53a43ec0cd1415922b46399e2624ca54718eaa06e173a6d",
+      "local_path": "/tmp/me1-build/t2087/thor-55875cff/source/runtime/bare/hle_call.h",
+      "sha256_before": "7dd123f9e75f2830a53a43ec0cd1415922b46399e2624ca54718eaa06e173a6d",
+      "sha256_after": "7dd123f9e75f2830a53a43ec0cd1415922b46399e2624ca54718eaa06e173a6d"
+    }
+  ],
+  "depfile": {
+    "path": "/tmp/me1-build/t2087/thor-55875cff/sw_trampoline.d",
+    "sha256": "aa731af466c4129eb7e086b23ee393ad67dbee138729b3236f4c5f37d4f2ff57",
+    "headers_discovered": [
+      "/tmp/me1-build/t2087/thor-55875cff/source/runtime/bare/guest_context_asm.h",
+      "/tmp/me1-build/t2087/thor-55875cff/source/runtime/bare/hle_call.h"
+    ]
+  },
+  "transformations": [],
+  "object": {
+    "name": "sw_trampoline.o",
+    "path": "/mnt/v/masseffect/me1-sw2/out/t2087-light-bridge/thor/sw_trampoline.o",
+    "sha256": "dd904198c4e1b99f7a77b5e72890333890bef3d23a6650de02e4d19b57ccd479",
+    "size_bytes": 9552
+  },
+  "receipt_digest_sha256": "7dd0ec529d538f3b7d3adc7bc9f0bc382c978e066c6712d5deca59f0a826b7f0"
+}

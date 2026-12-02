@@ -1,0 +1,12 @@
+PASS mode=0 v0-v31=128bits GPR NZCV FPCR FPSR SP canary return negative-control
+PASS mode=1 v0-v31=128bits GPR NZCV FPCR FPSR SP canary return negative-control
+PASS mode=2 v0-v31=128bits GPR NZCV FPCR FPSR SP canary return negative-control
+PASS mode=3 v0-v31=128bits GPR NZCV FPCR FPSR SP canary return negative-control
+PASS mode=4 v0-v31=128bits GPR NZCV FPCR FPSR SP canary return negative-control
+PASS mode=5 v0-v31=128bits GPR NZCV FPCR FPSR SP canary return negative-control
+PASS mode=6 v0-v31=128bits GPR NZCV FPCR FPSR SP canary return negative-control
+PASS mode=7 v0-v31=128bits GPR NZCV FPCR FPSR SP canary return negative-control
+PASS mode=8 v0-v31=128bits GPR NZCV FPCR FPSR SP canary return negative-control
+PASS mode=9 v0-v31=128bits GPR NZCV FPCR FPSR SP canary return negative-control
+PASS mode=10 v0-v31=128bits GPR NZCV FPCR FPSR SP canary return negative-control
+PASS mode=11 v0-v31=128bits GPR NZCV FPCR FPSR SP canary return negative-control

@@ -1,0 +1,183 @@
+{
+  "status": "PASS_THOR2_PAIRED_CPU_ONLY",
+  "rows": [
+    {
+      "phase": "F0",
+      "mean_submitflip_s": 16.174254959099734,
+      "sd": 0.14153669595091709,
+      "cv_percent": 0.875073975950204,
+      "delta_F0_percent": 0.0,
+      "delta_previous_percent": null,
+      "main_cpu_ms_flip": 50.11438182866084,
+      "draw_cpu_ms_flip": 50.625888808346794
+    },
+    {
+      "phase": "F1a",
+      "mean_submitflip_s": 17.665945578406188,
+      "sd": 0.03284295920342537,
+      "cv_percent": 0.18591113086848104,
+      "delta_F0_percent": 9.222623379429407,
+      "delta_previous_percent": 9.222623379429407,
+      "main_cpu_ms_flip": 45.83558945464873,
+      "draw_cpu_ms_flip": 46.88827449691141
+    },
+    {
+      "phase": "F1",
+      "mean_submitflip_s": 19.995158949447717,
+      "sd": 0.15612288675312627,
+      "cv_percent": 0.7808034292092413,
+      "delta_F0_percent": 23.623369360814483,
+      "delta_previous_percent": 13.184764782071001,
+      "main_cpu_ms_flip": 34.12773564098033,
+      "draw_cpu_ms_flip": 38.313653146443656
+    },
+    {
+      "phase": "1.6 OFF",
+      "mean_submitflip_s": 19.983831714607057,
+      "sd": 0.03562581280844546,
+      "cv_percent": 0.17827318262695838,
+      "delta_F0_percent": 23.553336862444052,
+      "delta_previous_percent": -0.0566498864515097,
+      "main_cpu_ms_flip": 34.053170264783944,
+      "draw_cpu_ms_flip": 38.21666541745176
+    },
+    {
+      "phase": "1.6 ON",
+      "mean_submitflip_s": 20.036078853716575,
+      "sd": 0.06626479076212657,
+      "cv_percent": 0.3307273406434755,
+      "delta_F0_percent": 23.87636342064805,
+      "delta_previous_percent": 0.2614470530760471,
+      "main_cpu_ms_flip": 34.1129594952133,
+      "draw_cpu_ms_flip": 37.97079626535606
+    }
+  ],
+  "profiles": {
+    "off": {
+      "sampled_seconds": 185.017,
+      "lost": 0,
+      "roles": {
+        "main": {
+          "tid": 25429,
+          "total_samples": 10074,
+          "groups": {
+            "full_bridge": {
+              "samples": 407,
+              "cpu_percent_thread": 4.0401032360532065,
+              "sampled_cpu_ms_flip": 1.111907889484805
+            },
+            "scalar_bridge": {
+              "samples": 27,
+              "cpu_percent_thread": 0.26801667659321027,
+              "sampled_cpu_ms_flip": 0.07376293124346371
+            },
+            "scalar_hooks": {
+              "samples": 0,
+              "cpu_percent_thread": 0.0,
+              "sampled_cpu_ms_flip": 0.0
+            }
+          }
+        },
+        "draw-submit": {
+          "tid": 25490,
+          "total_samples": 12616,
+          "groups": {
+            "full_bridge": {
+              "samples": 589,
+              "cpu_percent_thread": 4.668674698795181,
+              "sampled_cpu_ms_flip": 1.6091246852740788
+            },
+            "scalar_bridge": {
+              "samples": 39,
+              "cpu_percent_thread": 0.30913126188966394,
+              "sampled_cpu_ms_flip": 0.10654645624055871
+            },
+            "scalar_hooks": {
+              "samples": 0,
+              "cpu_percent_thread": 0.0,
+              "sampled_cpu_ms_flip": 0.0
+            }
+          }
+        }
+      },
+      "process_rss_MiB": {
+        "min": 2624.17578125,
+        "max": 2803.45703125,
+        "mean": 2781.046875
+      }
+    },
+    "on": {
+      "sampled_seconds": 185.012,
+      "lost": 0,
+      "roles": {
+        "main": {
+          "tid": 25990,
+          "total_samples": 10153,
+          "groups": {
+            "full_bridge": {
+              "samples": 318,
+              "cpu_percent_thread": 3.1320791884172166,
+              "sampled_cpu_ms_flip": 0.8665213963373131
+            },
+            "scalar_bridge": {
+              "samples": 99,
+              "cpu_percent_thread": 0.9750812567713976,
+              "sampled_cpu_ms_flip": 0.26976609508614463
+            },
+            "scalar_hooks": {
+              "samples": 0,
+              "cpu_percent_thread": 0.0,
+              "sampled_cpu_ms_flip": 0.0
+            }
+          }
+        },
+        "draw-submit": {
+          "tid": 26052,
+          "total_samples": 12469,
+          "groups": {
+            "full_bridge": {
+              "samples": 502,
+              "cpu_percent_thread": 4.025984441414709,
+              "sampled_cpu_ms_flip": 1.3679048457903495
+            },
+            "scalar_bridge": {
+              "samples": 156,
+              "cpu_percent_thread": 1.25110273478226,
+              "sampled_cpu_ms_flip": 0.4250859680145309
+            },
+            "scalar_hooks": {
+              "samples": 17,
+              "cpu_percent_thread": 0.13633811853396424,
+              "sampled_cpu_ms_flip": 0.046323470873378375
+            }
+          }
+        }
+      },
+      "process_rss_MiB": {
+        "min": 2630.95703125,
+        "max": 2929.73828125,
+        "mean": 2892.390625
+      }
+    }
+  },
+  "ranges": {
+    "full_bridge": [
+      4416744,
+      4417820
+    ],
+    "scalar_bridge": [
+      4419028,
+      4419808
+    ]
+  },
+  "identical_transform_hex": "0058a2c56b002746d8ed0cc7000000000040000000000000",
+  "result": "Small descriptive gain with overlapping window dispersion; retain opt-in, no demonstrated material throughput improvement.",
+  "limits": [
+    "Sequential OFF then ON, 3x60s each after 30s stabilization; not an interleaved or randomized trial.",
+    "Scalar bridge region includes its selector, which also runs with the option OFF. Hook PCs prove ON admission.",
+    "Bridge self regions exclude callees; shared context accessor cost cannot all be charged to GNM.",
+    "OFF/ON changes dispatcher admission and bookkeeping as well as vector spills; do not attribute total delta or prior 5.19% to SIMD saving.",
+    "RSS snapshots include restoration/stabilization and differ between arms; this is not a controlled memory-cost or leak attribution.",
+    "Retired TLS call counters remain unavailable/null; no zero-call claim. Thor is CPU evidence, not Switch performance."
+  ]
+}

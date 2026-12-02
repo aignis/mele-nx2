@@ -85,6 +85,7 @@ report=dict(status='PASS_THOR2_PAIRED_CPU_ONLY',rows=rows,profiles=profiles,rang
                     'Scalar bridge region includes its selector, which also runs with the option OFF. Hook PCs prove ON admission.',
                     'Bridge self regions exclude callees; shared context accessor cost cannot all be charged to GNM.',
                     'OFF/ON changes dispatcher admission and bookkeeping as well as vector spills; do not attribute total delta or prior 5.19% to SIMD saving.',
+                    'RSS snapshots include restoration/stabilization and differ between arms; this is not a controlled memory-cost or leak attribution.',
                     'Retired TLS call counters remain unavailable/null; no zero-call claim. Thor is CPU evidence, not Switch performance.'])
 (O/'thor-summary.json').write_text(json.dumps(report,indent=2)+'\n')
 print(json.dumps(report,indent=2))

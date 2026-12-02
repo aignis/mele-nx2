@@ -1,0 +1,55 @@
+{
+  "binary": "/mnt/v/masseffect/me1-sw2/out/t2087-light-bridge/thor/lift-host-thor-light-gnm",
+  "sha256": "a61e3b33f8c244f75267633c23e03994b563c295db5d100b2ad7d32fb160074a",
+  "roots": [
+    {
+      "root": "me1_gnm_packet_dispatch",
+      "status": "PASS_SCALAR_CLOSED_CHAIN",
+      "reachable": [
+        "marker",
+        "me1_gnm_packet_dispatch",
+        "me1_gnm_packet_dispatch.part.0"
+      ],
+      "unresolved": [],
+      "fp_simd": [],
+      "indirect": [],
+      "unknown": []
+    },
+    {
+      "root": "lift_hle_try_enter_scalar",
+      "status": "PASS_SCALAR_CLOSED_CHAIN",
+      "reachable": [
+        "__aarch64_ldadd4_relax",
+        "lift_hle_try_enter_scalar"
+      ],
+      "unresolved": [],
+      "fp_simd": [],
+      "indirect": [],
+      "unknown": []
+    },
+    {
+      "root": "lift_hle_leave_scalar",
+      "status": "PASS_SCALAR_CLOSED_CHAIN",
+      "reachable": [
+        "__aarch64_cas4_relax",
+        "lift_hle_leave_scalar"
+      ],
+      "unresolved": [],
+      "fp_simd": [],
+      "indirect": [],
+      "unknown": []
+    },
+    {
+      "root": "_recomp_guest_context_v2",
+      "status": "PASS_SCALAR_CLOSED_CHAIN",
+      "reachable": [
+        "_recomp_guest_context_v2"
+      ],
+      "unresolved": [],
+      "fp_simd": [],
+      "indirect": [],
+      "unknown": []
+    }
+  ],
+  "scope": "Resolved linked scalar leaves and context accessor; unknown edges including veneers fail closed. FPCR/FPSR save/restore in the bridge is assessed by the ABI gate, not this scalar leaf gate."
+}
