@@ -1,0 +1,29 @@
+{
+  "status": "PASS_STATIC_HEAP_LOAD_SYMBOL_GATE",
+  "loads": 554,
+  "explicit_deltas": {},
+  "symbols": {
+    "lift_heap_dispatch": [
+      "000000000a4dbe00",
+      "T",
+      "lift_heap_dispatch"
+    ],
+    "__wrap_nvIoctl": [
+      "000000000a4db480",
+      "T",
+      "__wrap_nvIoctl"
+    ],
+    "__wrap_nvIoctl2": [
+      "000000000a4db540",
+      "T",
+      "__wrap_nvIoctl2"
+    ],
+    "__wrap_pthread_create": [
+      "000000000a4e74e0",
+      "T",
+      "__wrap_pthread_create"
+    ]
+  },
+  "functional_capture": "NOT_ESTABLISHED",
+  "review_ISA": "PENDING"
+}
