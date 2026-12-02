@@ -66,7 +66,7 @@ VALIDACIÓN POR EL AUDITOR
 
 ## Estado
 
-Estado vigente T2092: F1 subido, prueba fisica pendiente; evidencia FTP/SIZE e inventario SD en metadata/tasks/T2086/. #5112 bloqueado por prerrequisitos, ready=false en metadata/t2082/verification.json; solo diagnostico, sin produccion ni objetos nuevos. No completa2.3.
+Estado vigente T2150: F1 subido, prueba fisica pendiente; evidencia FTP/SIZE e inventario SD en metadata/tasks/T2086/. F2 conserva la biblioteca candidata76ecf39c:187 miembros,46 huecos de dependencias cerrados, sin PASS funcional conjunto. #5112 aparcado tras la correccion aislada T2095/T2138; #5219 en curso. El alcance completo de2.3 y la excepcion801 siguen vigentes; evidencias y limites abajo.
 
 Estado vigente T2085: F1 cumple1.1-1.5, QEMU/check_nro, ISA, THOR-2 y banco exacto. Investigador T2080 cierra T2037; el dictamen definitivo del Auditor autoriza FTP; la retencion T2079 queda retirada. Evidencia final T2078/0d346434 integrada sin repetir pruebas. ISA PASS es solo ISA, no PASS global de procedencia; corpus heredado conserva sus huecos. Thor mide CPU, no rendimiento fisico Switch; strlen exige NUL accesible; direccion causal de espera UNKNOWN. Las retenciones en adendas anteriores son historicas.
 
@@ -81,9 +81,9 @@ F0 y F1a tienen las puertas tecnicas indicadas; preparacion posterior no autoriz
 | 1.4 - Terminal y contadores | Cumplida F1; QEMU/check_nro, ISA, THOR-2 y banco exacto | c7546183;844e2d30;T2080 | out/t2033-f1/;metadata/t2041/;metadata/tasks/T2049/;metadata/tasks/T2078/. |
 | 1.5 - Fast path/libc | Cumplida F1; banco exacto cerrado; FTP autorizado | fea1d058;0d346434;T2080 | metadata/tasks/T2078/receipt.json: PASS_DIRECTED_CONTRACTS_ADAPTED_PLATFORM; cadenas NUL validas. |
 | 1.6 - Puente HLE ligero | Autorizada; candidata independiente, excluida del NRO F1; implementacion y validacion pendientes | T2055; decision799 | Empezar por escritores GNM; shims -mgeneral-regs-only, puente sin guardar v0-v31. Antes de habilitar: callees transitivos y ABI acreditados. Hecho: equivalencia PASS y fila propia THOR-2 antes/despues con peso del puente,3x60s, dispersion y deltas; no bloquea F1. |
-| 2.1 - Diagnostico por objeto | Integrada; validacion conjunta pendiente | T2068 | Biblioteca acumulada F2; banco Linux T2115 parcial. |
+| 2.1 - Diagnostico por objeto | Integrada; validacion conjunta pendiente | T2068;76ecf39c | Biblioteca F2 de187 miembros; [recibo T2147](../metadata/tasks/T2147/receipt.json):46 huecos cerrados, sin PASS funcional conjunto. |
 | 2.2 - Envios y copias | Integrada; contratos T2004 PASS; validacion conjunta pendiente | T2068;T2102 | Queue/tickets CP conservados; no repetir contratos ya PASS. |
-| 2.3 - Seis cambios shadPS4 | Incompleta | T2068;T2092 | #5240 parcial; #5112 bloqueado por prerrequisitos; restantes pendientes. |
+| 2.3 - Seis cambios shadPS4 | Incompleta | T2068;T2138;76ecf39c | #5240 parcial; #5112 aparcado tras correccion aislada, sin cierre completo; #5219 en curso; #5277/#5796/#5572 pendientes. [Recibo T2138](../metadata/tasks/T2138/receipt.json). |
 | 2.4 - Detector de cambios | Integrada; regresiones dirigidas PASS; validacion conjunta pendiente | T2093;76d7206e;32c8648e | Seis consumidores Switch compilados; no equivale a validacion grafica Linux conjunta. |
 | 3.1 — Actualizar generador | Pendiente | — | Pendiente. |
 | 3.2 — Paridad sin llamada | Pendiente | — | Pendiente. |
@@ -345,8 +345,8 @@ F1 THOR-2:19.995 +/-0.156 SubmitFlip/s; CV0.781%; delta F0 +23.623%, F1a +13.185
 | Alcance | Estado | Evidencia |
 |---|---|---|
 | F1 | subido, prueba fisica pendiente | metadata/tasks/T2086/t2086-upload.json; SIZE remoto182743096; SHA256 f1bd614c |
-| F2:2.1/2.2/#5240 | Parcial, biblioteca acumulada preparada; sin NRO | metadata/t2068/package.json |
-| F2:2.3 conjunto | Pendiente; #5240 no completa los seis cambios | Restan #5112/#5219/#5277/#5796/#5572 |
+| F2:2.1/2.2/#5240 | Parcial, biblioteca76ecf39c preparada; sin PASS funcional conjunto ni NRO | [Recibo T2147](../metadata/tasks/T2147/receipt.json) |
+| F2:2.3 conjunto | Pendiente; se mantiene el alcance de los seis cambios | #5112 aparcado tras correccion aislada; #5219 en curso; #5277/#5796/#5572 pendientes |
 
 T2021/19af371d completado con sus nueve scripts. T2049/5ede81e7 integrado integramente por evidencia/scripts y delta documental; sin runtime ni banco E1. T2055 ya integrado. NRO/paquete F1 y biblioteca F2 conservados; sin enlaces ni bancos repetidos.
 
@@ -367,3 +367,7 @@ Recibo final T2078 y tres scripts reproducibles incorporados desde0d346434. Se r
 Incorporados metadata/tasks/T2086/t2086-upload.json y t2086-sd-inventory.json desde92b6307d; scripts/t2082/assess.py y metadata/t2082/verification.json desdea355e97c. Transferencia F1 verificada por SIZE182743096, SHA256 local f1bd614cd22b1f17075a2597d787d57e10f24311e09ed67b5f638eeba02aa264; prueba fisica pendiente. #5112 no directamente aplicable: faltan SharpFetch/ConstructSharpFetch, Runtime/BarrierTracker y backing pages AddressSpace; ready=false. Sin produccion, compilacion, enlace ni banco repetido.
 
 T2115 / decision801: para F2, THOR-2 no aplica al renderer. Validacion autorizada: banco Linux Xvfb/X11 con readback, puertas QEMU/check_nro/ISA/auditoria y comparacion fisica Switch2 frente a F1. Sin port Android ni recorte de F2. Mappings reales PASS con Xvfb; sesiones y profiler OFF T2106 reutilizados. La composicion PC actual sustituye backend/Liverpool: cobertura parcial, sin PASS conjunto de seis consumidores.
+
+Estado F2 acreditado T2147/76ecf39c (actualizacion documental T2150): [recibo acumulado](../metadata/tasks/T2147/receipt.json), [correccion de siete miembros T2142](../metadata/tasks/T2142/receipt.json) y [auditoria inicial T2141](../metadata/tasks/T2141/receipt.json). Biblioteca out/t2147-f2/libvideocore-f2.a, SHA256 be0015b73be185fb6f01efe88c7c970583be3e1ca7804e31cec742caf49297e6. De los46 huecos,41 glslang quedan vinculados a T1975 y tres miembros a entradas efectivas T1958 sin cambios; fault_manager y tile_manager recompilados con vk_scheduler.h efectivo. Se conservan185 miembros por hash. Los134 heredados de T2141 conservan su limite de igualdad de dependencias Git registradas: este cierre no acredita PASS funcional conjunto, equivalencia ABI global ni rendimiento fisico.
+
+#5112 queda aparcado tras el parser parcial T2095 integrado por T2138: [verificacion aislada](../metadata/t2095/verification.json) y [recibo de integracion](../metadata/tasks/T2138/receipt.json). Las192 pruebas y13 consumidores reutilizados no acreditan #5112 completo ni F2 conjunto; siguen pendientes sus prerrequisitos de port conjunto. #5219 esta en curso como siguiente bloque separable de2.3, sin declararlo completado. Se conserva el alcance completo autorizado de F2, incluidos los seis cambios de2.3, cada uno con su prueba. La decision801 mantiene THOR-2 como ?no aplica al renderer? y exige banco Linux Xvfb/X11 con readback, QEMU/check_nro/ISA/auditoria y comparacion fisica Switch2 frente a F1; no autoriza port Android ni recorte de F2.
