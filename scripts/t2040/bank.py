@@ -23,7 +23,7 @@ common=r'''
 using u64=uint64_t;using VAddr=u64;using PAddr=u64;using s32=int;using ImageId=int;
 using ImageIds=std::vector<ImageId>;
 namespace ImageFlagBits {constexpr unsigned Picked=128;}
-enum {T8_DIAG_COMPUTE,T8_COMPUTE_BASE_ADDR,T8_COMPUTE_RANGE_OVERLAP};
+constexpr int T8_DIAG_COMPUTE=0,T8_COMPUTE_BASE_ADDR=1,T8_COMPUTE_RANGE_OVERLAP=2;
 namespace T8::Diag {int mode;int Get(int){return mode;}}
 struct Image {struct Info {u64 guest_address,guest_size;}info;unsigned flags=0;bool safe=true;bool Overlaps(u64 a,size_t n){return a<info.guest_address+info.guest_size && info.guest_address<a+n;}bool SafeToDownload(){return safe;}};
 struct Table {std::map<u64,ImageIds> pages;int queries=0;ImageIds* find(u64 p){++queries;auto i=pages.find(p);return i==pages.end()?nullptr:&i->second;}};
@@ -56,6 +56,14 @@ for(int trial=0;trial<800;++trial){Reference r;Candidate c;
 Reference r;Candidate c;
 for(Image im:std::vector<Image>{{{(1<<20)-1,3<<20},0,true},{{(1<<20)-1,1},0,false},{{2<<20,2<<20},0,true},{{(1<<20)-1,2<<20},0,true}}){int id=r.slot_images.size();r.slot_images.push_back(im);c.slot_images.push_back(im);reg(r,id);reg(c,id);}
 for(u64 a:{u64(0),u64((1<<20)-1),u64(1<<20),u64(2<<20),u64(8<<20)})for(size_t n:{size_t(1),size_t(2<<20),size_t(4<<20)})for(bool v:{false,true})for(int m:{T8_COMPUTE_BASE_ADDR,T8_COMPUTE_RANGE_OVERLAP}){T8::Diag::mode=m;c.page_table.queries=0;assert(r.FindImageFromRange(a,n,v)==c.FindImageFromRange(a,n,v));if(m==T8_COMPUTE_BASE_ADDR)assert(c.page_table.queries==1);for(auto& im:c.slot_images)assert(!(im.flags&128));++cases;}
+// A pre-existing Picked mark must suppress the image and remain set.
+Candidate marked;marked.slot_images.push_back({{123,10},128,true});reg(marked,0);int visited=0;
+marked.ForEachImageInRegion<true>(123,10,[&](int,Image&){++visited;});assert(visited==0&&marked.slot_images[0].flags==128);
+// Exact-address callback order must match the filtered full-page order.
+for(auto& im:c.slot_images)im.flags=0;
+std::vector<int> rx,cx;auto addr=u64((1<<20)-1);
+r.ForEachImageInRegion(addr,4<<20,[&](int id,Image& im){if(im.info.guest_address==addr)rx.push_back(id);});
+c.ForEachImageInRegion<true>(addr,4<<20,[&](int id,Image&){cx.push_back(id);});assert(rx==cx);
 std::cout<<cases<<" differential queries PASS\n";
 }
 '''
