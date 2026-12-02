@@ -1,4 +1,4 @@
-"""Package compile-accredited inputs for E2; failed semantics never becomes a PASS."""
+"""Package accredited inputs and directed equivalence; whole-game acceptance remains separate."""
 from pathlib import Path
 import hashlib,json,subprocess,sys,os
 W=Path(__file__).resolve().parents[2];R=Path('/mnt/v/masseffect/me1-sw2');O=R/'out/t2273-jump-metadata';P=O
@@ -9,6 +9,7 @@ sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def read(p):return json.loads(Path(p).read_text())
 def save(p,x):p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(x,indent=2)+'\n')
 sw=read(O/'corpus-receipt.json');th=read(O/'thor-corpus-receipt.json');g=read(P/'generation.json');t=read(P/'transforms.json');d=read(O/'dispatch-generation.json');syn=read(R/'out/t2256-f3-complete/guest_modules_synth.compile.json')
+linked=read(O/'thor-manifest.json');assert sha(linked['binary']['path'])==linked['binary']['sha256']
 assert sw['object_count']==th['object_count']==466 and sw['preserved_objects']==196
 assert g['generator_commit']=='42b08eee31bc14a1cd2df8155d0d7e81ca4c4423' and g['returncode']==0 and g['profiler'] is False
 transforms=[]
@@ -34,5 +35,8 @@ for a,b in zip(sorted(sw['rows'],key=lambda x:x['name']),sorted(th['rows'],key=l
 manifest=dict(schema=1,task='T2273',status='COMPILE_INPUTS_COMPLETE_DIRECTED_QEMU64_PASS_NORMANDY_PENDING',generation_id=sha(P/'generation.json'),profiler=False,parity=True,generator=dict(commit=g['generator_commit'],remote_commit=g['generator_commit'],configuration=dict(PF_liveness=True,CF_OF_AF_conservative=True,saved_CFG_boundaries=True,context_helper='_recomp_guest_context_v2',profiler=False),command=g['command'],toolchain=dict(version='go1.27.4',target='windows/amd64',binary_sha256=g['generator_executable_sha256'],vcs_modified=True,source_manifest_sha256=sha(P/'generator-sources.json'),source_manifest_scope='Tracked Go sources and module files matched committed blobs at generation; see manifest; vcs.modified metadata remains explicit.')),transformations=transforms,targets=targets,gates=dict(source_inventory='PASS466',unique_ABI2='PASS466_each_target',fresh_Thor_link='PASS_466_plus_dispatch',probe_rebase='PASS_exact_guest_source_and_ELF_words',fresh_QEMU64='PASS64_NATIVE_EQUIVALENCE',whole_harness_QEMU='NOT_RUN',Thor_Normandy='NOT_RUN_GATE_OPEN',Switch_composition='E2_PENDING',console='NOT_READY'),limits=['Directed64-case QEMU equivalence only; not whole-corpus, ISA, performance, or console acceptance.','270 Switch objects recompiled;196 preserved only after exact new-source and object hash equivalence.','Original T2256 failing corpus and receipts retained unchanged.'])
 assert read(O/'qemu64.json')['status']=='PASS_FRESH_QEMU64'
 assert read(O/'inventory.json')['sites']==8300
+manifest['saved_dispatch_metadata']=dict(path=str(O/'inventory.json'),sha256=sha(O/'inventory.json'),sites=8300,fixture_blocks=817)
+manifest['prior_failure_preserved']=dict(path=str(R/'out/t2256-f3-complete/qemu-failure.json'),sha256=sha(R/'out/t2256-f3-complete/qemu-failure.json'))
+manifest['fresh_Thor_ELF']=linked['binary']
 save(O/'delivery-manifest.json',manifest)
 print('INPUTS COMPLETE:466 each target;8300 sites equal;directed QEMU64 PASS;Normandy pending')
