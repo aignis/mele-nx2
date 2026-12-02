@@ -1,0 +1,116 @@
+
+         0 | class VideoCore::TextureCache
+         0 |   const Vulkan::Instance & instance
+         8 |   Vulkan::Scheduler & scheduler
+        16 |   AmdGpu::Liverpool * liverpool
+        24 |   BufferCache & buffer_cache
+        32 |   PageManager & tracker
+        40 |   class VideoCore::BlitHelper blit_helper
+       200 |   class VideoCore::TileManager tile_manager
+     10528 |   class Common::SlotVector<struct VideoCore::Image> slot_images
+     10592 |   class Common::SlotVector<struct VideoCore::ImageView> slot_image_views
+     10656 |   class tsl::robin_map<unsigned long, class VideoCore::Sampler> samplers
+     10736 |   class std::unordered_set<struct Common::SlotId> download_images
+     10776 |   u64 total_used_memory
+     10784 |   u64 trigger_gc_memory
+     10792 |   u64 pressure_gc_memory
+     10800 |   u64 critical_gc_memory
+     10808 |   u64 total_used_samplers
+     10816 |   u64 trigger_gc_samplers
+     10824 |   u64 pressure_gc_samplers
+     10832 |   u64 critical_gc_samplers
+     10840 |   u64 gc_tick
+     10848 |   class Common::LeastRecentlyUsedCache<struct Common::SlotId, unsigned long> lru_cache
+     10960 |   class Common::LeastRecentlyUsedCache<unsigned long, unsigned long> sampler_lru_cache
+     11072 |   _Bool readback_linear_images
+     11080 |   class VideoCore::MultiLevelPageTable<struct VideoCore::TextureCache::Traits> page_table
+     11144 |   class std::mutex mutex
+     11184 |   class std::mutex samplers_mutex
+     11224 |   class std::mutex download_images_mutex
+     11264 |   class tsl::robin_map<unsigned long, struct VideoCore::TextureCache::MetaDataInfo> surface_metas
+           | [sizeof=11344, dsize=11344, align=8,
+           |  nvsize=11344, nvalign=8]
+
+
+
+         0 | class VideoCore::BufferCache
+         0 |   const Vulkan::Instance & instance
+         8 |   Vulkan::Scheduler & scheduler
+        16 |   AmdGpu::Liverpool * liverpool
+        24 |   Core::MemoryManager * memory
+        32 |   TextureCache & texture_cache
+        40 |   class VideoCore::FaultManager fault_manager
+       528 |   class std::unique_ptr<class VideoCore::MemoryTracker> memory_tracker
+       536 |   class VideoCore::StreamBuffer staging_buffer
+       768 |   class VideoCore::StreamBuffer stream_buffer
+      1000 |   class VideoCore::StreamBuffer download_buffer
+      1232 |   class VideoCore::StreamBuffer device_buffer
+      1464 |   class VideoCore::Buffer gds_buffer
+      1592 |   class VideoCore::Buffer bda_pagetable_buffer
+      1720 |   class Common::SlotVector<class VideoCore::Buffer> slot_buffers
+      1784 |   u64 total_used_memory
+      1792 |   u64 trigger_gc_memory
+      1800 |   u64 critical_gc_memory
+      1808 |   u64 gc_tick
+      1816 |   class Common::LeastRecentlyUsedCache<struct Common::SlotId, unsigned long> lru_cache
+      1928 |   struct VideoCore::RangeSet gpu_modified_ranges
+      1952 |   class VideoCore::SplitRangeMap<struct Common::SlotId> buffer_ranges
+      1976 |   class VideoCore::MultiLevelPageTable<struct VideoCore::BufferCache::Traits> page_table
+           | [sizeof=2040, dsize=2040, align=8,
+           |  nvsize=2040, nvalign=8]
+
+
+
+         0 | class Vulkan::Rasterizer
+         0 |   const Instance & instance
+         8 |   Scheduler & scheduler
+        16 |   class VideoCore::PageManager page_manager
+        24 |   class VideoCore::BufferCache buffer_cache
+      2064 |   class VideoCore::TextureCache texture_cache
+     13408 |   AmdGpu::Liverpool * liverpool
+     13416 |   Core::MemoryManager * memory
+     13424 |   class boost::icl::interval_set<unsigned long> mapped_ranges
+     13448 |   class Common::SharedFirstMutex mapped_ranges_mutex
+     13544 |   class Vulkan::PipelineCache pipeline_cache
+     16264 |   struct std::array<struct std::pair<struct Common::SlotId, struct VideoCore::TextureCache::ImageDesc>, 8> cb_descs
+     19848 |   struct std::pair<struct Common::SlotId, struct VideoCore::TextureCache::ImageDesc> db_desc
+     20296 |   class boost::container::static_vector<struct vk::DescriptorImageInfo, 64> image_infos
+     21840 |   class boost::container::static_vector<struct vk::DescriptorBufferInfo, 40> buffer_infos
+     22808 |   class boost::container::static_vector<struct Common::SlotId, 64> bound_images
+     23072 |   u32 set_write_index
+     23080 |   class std::vector<struct vk::WriteDescriptorSet> set_writes
+     23104 |   class boost::container::small_vector<struct vk::BufferMemoryBarrier2, 16> buffer_barriers
+     24408 |   struct Shader::PushData push_data
+     24528 |   class boost::container::static_vector<class std::tuple<struct Common::SlotId, struct AmdGpu::Buffer, unsigned long>, 40> buffer_bindings
+     25816 |   class boost::container::static_vector<struct std::pair<struct Common::SlotId, struct VideoCore::TextureCache::ImageDesc>, 64> image_bindings
+     54496 |   _Bool fault_process_pending
+     54497 |   _Bool attachment_feedback_loop
+           | [sizeof=54504, dsize=54498, align=8,
+           |  nvsize=54498, nvalign=8]
+
+
+
+         0 | struct AmdGpu::Liverpool
+         0 |   union AmdGpu::Regs regs
+    212992 |   struct std::array<union AmdGpu::CbDbExtent, 8> last_cb_extent
+    213024 |   union AmdGpu::CbDbExtent last_db_extent
+    213032 |   class Common::SlotVector<struct AmdGpu::Liverpool::AscQueueInfo> asc_queues
+    213096 |   struct std::array<struct AmdGpu::Liverpool::GpuQueue, 57> mapped_queues
+    239544 |   u32 num_mapped_queues
+    239552 |   VAddr indirect_args_addr
+    239560 |   u32 num_counter_pairs
+    239568 |   u64 pixel_counter
+    239576 |   struct AmdGpu::Liverpool::ConstantEngine cblock
+    239592 |   Vulkan::Rasterizer * rasterizer
+    239600 |   Libraries::VideoOut::VideoOutPort * vo_port
+    239608 |   class std::jthread process_thread
+    239624 |   struct std::atomic<unsigned int> num_submits
+    239628 |   struct std::atomic<unsigned int> num_commands
+    239632 |   struct std::atomic<_Bool> submit_done
+    239640 |   class std::mutex submit_mutex
+    239680 |   class std::condition_variable_any submit_cv
+    239744 |   class std::queue<class Common::UniqueFunction<void> > command_queue
+    239792 |   class std::__thread_id gpu_id
+    239800 |   s32 curr_qid
+           | [sizeof=239808, dsize=239804, align=8,
+           |  nvsize=239804, nvalign=8]

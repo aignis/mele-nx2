@@ -1,0 +1,1830 @@
+{
+  "task": "T2127",
+  "status": "BANK_ABI_MISMATCH_REBUILD_REQUIRED",
+  "production_fault_established": false,
+  "pc_relative": "0x3245410",
+  "symbol": "VideoCore::TextureCache::FindImage(VideoCore::TextureCache::ImageDesc&, bool)\ntexture_cache.cpp:0:0",
+  "instruction": "mov (%rax,%rcx,8),%rax",
+  "null_object": "TextureCache::page_table root pointer",
+  "accessed_address": "0x8",
+  "texture_cache_this": "0x55f24390d218",
+  "cause": "New backend inlines Rasterizer::GetTextureCache at +121368; inherited Rasterizer constructor puts TextureCache at +2064. FindImage reads its root at +11080 from a pointer displaced +119304. Recompile coherent consumers before production attribution.",
+  "offsets": {
+    "inherited_texture_cache": 2064,
+    "replacement_texture_cache": 121368,
+    "inherited_root": 11080,
+    "replacement_root": 11104
+  },
+  "changed_headers": [
+    {
+      "header": "sdl_window.h",
+      "inherited_sha256": "b66bee810fb6a97948d758d686e13c8ef1f1d958b9514fbe11fcab7c06e1cacf",
+      "replacement_sha256": "1e0709a8aa2d1e2b64cd8054b2bc60e6f7bc15c26d355fe4fadc4ca23cd61b01"
+    },
+    {
+      "header": "common/rdtsc.h",
+      "inherited_sha256": "688515f14f9f226c6cd12b9fa47220c27d3e5e25a3ff3cdc4c79dee43ad053fa",
+      "replacement_sha256": "3ea033fa74cbcb7e77a778dd1df7e786482a78c5f73dc9f74ac68f84ee9f7cda"
+    },
+    {
+      "header": "common/serdes.h",
+      "inherited_sha256": "ad2d278535117d7734d563b26a6693259637abf2890b43182501f2abddaa8011",
+      "replacement_sha256": "d1287c5339a0f0afd0ee51be4d63ddd690eb529ef31939bbc723c2ba64dfd0c9"
+    },
+    {
+      "header": "shader_recompiler/runtime_info.h",
+      "inherited_sha256": "88407344cdd208c61c65c2d850459360ce5d603ec787c8831b5a30309add893d",
+      "replacement_sha256": "7bd26b9aa2a156ddad428887b6695d5867dd95202477047758b1d7139bd62078"
+    },
+    {
+      "header": "shader_recompiler/params.h",
+      "inherited_sha256": "5b321a4f720d3ccf2668c2acefccd7073c0d1499b2dca7db64e1849e4c03ba7e",
+      "replacement_sha256": "982872912f6539af751946cb239639702bf0628433fabf1c46e531f64ca12147"
+    },
+    {
+      "header": "shader_recompiler/info.h",
+      "inherited_sha256": "b8dbf1d822e0852ef61da9cb3b41e28bbaa25e8667a4e220995d24ad39420825",
+      "replacement_sha256": "bf626f5a4f8412ffc9d1c574ab1fb159a1e2d9aacddc7e693cd60b22495fe71e"
+    },
+    {
+      "header": "video_core/cache_storage.h",
+      "inherited_sha256": "38b82777d6d707a8d87bb514720248033554c7fbb07c95a008577c440623e6e0",
+      "replacement_sha256": "ccd2852331cee087c392a9c9dc469fdac9d249ab3562682beef4dcb2489a238a"
+    },
+    {
+      "header": "core/memory.h",
+      "inherited_sha256": "6fb01c2c1c19c99df35ba2ca657b26de869228aa2e9544f11cb1b07bc7f46169",
+      "replacement_sha256": "fca5e8fb24cfc5c4523c98cb65a59bf34e84d887085334f4b2ee0ce6a117aee0"
+    },
+    {
+      "header": "core/debug_state.h",
+      "inherited_sha256": "7b67a7cf4d7995bef836e31a2c7ebbfff962723412f2fbf25a8b629c4d47a905",
+      "replacement_sha256": "74fa2711d06db3eb60ba90a9ae9fa5d6595d512a0a1110ae3d5fa5f31a70887b"
+    },
+    {
+      "header": "core/emulator_settings.h",
+      "inherited_sha256": "80523c963416aa834ab32102b10304cd4afe82b51e4210a3ce2e6de19a490395",
+      "replacement_sha256": "bf10f9f688541227be4bf71662136159dddfee91e0cec18fc2bc26091e8c628f"
+    },
+    {
+      "header": "shader_recompiler/ir/passes/srt.h",
+      "inherited_sha256": "7ac288f20b311dcb63659d66e55a810bf9aef0f56931013cf918264ad37b8aa8",
+      "replacement_sha256": "9b48b3f3ebeb4f09e79e1e49f87209d07ea392fe91b744d985f340e46e002650"
+    },
+    {
+      "header": "video_core/texture_cache/image.h",
+      "inherited_sha256": "0a255e88ebf8a233629555a4b1c08eec1830e129d51bb8e764f876f065510615",
+      "replacement_sha256": "13cb484e7dd6e1c6e9c3ba2a0cc4370ae2f1e3d55607841441b1f6bb44c219b5"
+    },
+    {
+      "header": "video_core/texture_cache/texture_cache.h",
+      "inherited_sha256": "936ecd6c19381c9c70e5464e64bcc51da56fe7f3bdc4b246118c0f20ebb747c7",
+      "replacement_sha256": "e14b457d63936e0d12c85e3b15cda907742ccd388feee2052729dd840814c406"
+    },
+    {
+      "header": "video_core/renderer_vulkan/vk_master_semaphore.h",
+      "inherited_sha256": "542ec8faf2bcf01634647d2183c661d63c2d8ad9ddb6c1dbc0f9e08f20b43978",
+      "replacement_sha256": "fd6bc9445b938050205768f27830a1903dc89fc78e31aa5cb6cfddd02464ae1d"
+    },
+    {
+      "header": "video_core/renderer_vulkan/vk_scheduler.h",
+      "inherited_sha256": "8b61abb6647d8b4378799a57a0294e8c9d0b89c72ebac76ba75a6e0c2e43079c",
+      "replacement_sha256": "a90723b0dcc1866452adc4e0851b151f4c80810e9591b305ea34b4d39fb5de9b"
+    },
+    {
+      "header": "video_core/renderer_vulkan/vk_platform.h",
+      "inherited_sha256": "cf89c18348ad88a5ad038e022af75ad0e05ec5ee05c0aef5c8fbbcfbd1d361d4",
+      "replacement_sha256": "806c0c6fe051560b2fae77de7a8f75f3dc81caf878c416856f09ed09ce325fd5"
+    },
+    {
+      "header": "video_core/renderer_vulkan/vk_rasterizer.h",
+      "inherited_sha256": "01f74de97a5330fe1b24df9a1bfb035d9ade8744316e6f4e7d45fcdc21951170",
+      "replacement_sha256": "f141baab91bdf773eab1a8b9c6e0be6f99cd183071abdc01c07fdebb6849fe08"
+    },
+    {
+      "header": "video_core/renderer_vulkan/vk_pipeline_cache.h",
+      "inherited_sha256": "245146077a84515dc5d6964a0ed60c6f408b3a1252d0b7309324501707a86fd4",
+      "replacement_sha256": "3a880451417f1b18ef6f006e0e41c62cd16972d493458d4e47fe63ae5f74e8cc"
+    },
+    {
+      "header": "video_core/amdgpu/liverpool.h",
+      "inherited_sha256": "c05586c0e62327bafb7d8d8b580020e735dd832be9a18fb95ec4d83398e96f47",
+      "replacement_sha256": "d579167291559e29fbd6aba39eeac487387e997f9928a5a323b3772aae61ec12"
+    },
+    {
+      "header": "video_core/amdgpu/regs_shader.h",
+      "inherited_sha256": "773c99cc9eb1db48ca971e409e18688acbd6af5ea9ac9f3b3db726cbdb107bf6",
+      "replacement_sha256": "cb32f40e438895b7887d425f7623494e4159236dd463d6f32fe9242817127195"
+    },
+    {
+      "header": "video_core/buffer_cache/buffer_cache.h",
+      "inherited_sha256": "4764e4d945e7871b89e2d99e6d77d59b9fd204c5b0ffd8d344e83a41c359e446",
+      "replacement_sha256": "a7cb690f945dbc4dbcdb135314abab64cea5b6d4b4aa4f39baff6143929e753d"
+    },
+    {
+      "header": "video_core/buffer_cache/buffer.h",
+      "inherited_sha256": "056a9848da7b6837eea1612958a0c95b4d89937e6b9ebdff41adfffae07d003b",
+      "replacement_sha256": "54673f55ac642cf63d910e54b437571f10c571cd683964f6a9a5fc6347ae2c7b"
+    },
+    {
+      "header": "core/libraries/kernel/equeue.h",
+      "inherited_sha256": "c007be9198aa70e7fb9435f9ec8cb60af0017ae4eba0741524b2975ff5ab4253",
+      "replacement_sha256": "52daf84771f521878dd67a6587c46de6585562fd083355ac37eb005daa3b8523"
+    }
+  ],
+  "rebuild_inherited_selected": [
+    {
+      "object": "CMakeFiles/shadps4.dir/src/imgui/invitation_prompt_layer.cpp.o",
+      "changed_headers": [
+        "video_core/renderer_vulkan/vk_platform.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/imgui/imgui_translations.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/imgui/renderer/imgui_impl_sdl3.cpp.o",
+      "changed_headers": [
+        "core/debug_state.h",
+        "core/emulator_settings.h",
+        "core/memory.h",
+        "sdl_window.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/regs_shader.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/imgui/big_picture/big_picture.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h",
+        "sdl_window.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/imgui/big_picture/settings_dialog_imgui.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/imgui/renderer/texture_manager.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/imgui/renderer/imgui_core.cpp.o",
+      "changed_headers": [
+        "core/debug_state.h",
+        "core/emulator_settings.h",
+        "core/memory.h",
+        "sdl_window.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/regs_shader.h",
+        "video_core/buffer_cache/buffer.h",
+        "video_core/renderer_vulkan/vk_master_semaphore.h",
+        "video_core/renderer_vulkan/vk_platform.h",
+        "video_core/renderer_vulkan/vk_scheduler.h",
+        "video_core/texture_cache/image.h",
+        "video_core/texture_cache/texture_cache.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/imgui/big_picture/settings_dialog_layer.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/input/controller.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/input/input_mouse.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h",
+        "sdl_window.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/common/native_clock.cpp.o",
+      "changed_headers": [
+        "common/rdtsc.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/input/input_handler.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/common/rdtsc.cpp.o",
+      "changed_headers": [
+        "common/rdtsc.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/common/logging/log.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/address_space.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h",
+        "core/memory.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/libs.cpp.o",
+      "changed_headers": [
+        "common/rdtsc.h",
+        "core/emulator_settings.h",
+        "core/libraries/kernel/equeue.h",
+        "sdl_window.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/ipc/ipc.cpp.o",
+      "changed_headers": [
+        "core/debug_state.h",
+        "core/emulator_settings.h",
+        "core/memory.h",
+        "sdl_window.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/regs_shader.h",
+        "video_core/buffer_cache/buffer.h",
+        "video_core/renderer_vulkan/vk_master_semaphore.h",
+        "video_core/renderer_vulkan/vk_platform.h",
+        "video_core/renderer_vulkan/vk_scheduler.h",
+        "video_core/texture_cache/image.h",
+        "video_core/texture_cache/texture_cache.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/avplayer/avplayer_source.cpp.o",
+      "changed_headers": [
+        "core/memory.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/audio/sdl_audio_in.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/audio/sdl_audio_out.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/audio/audioout.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/audio/openal_audio_out.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/audio3d/audio3d_openal.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/kernel/threads/condvar.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/kernel/threads/exception.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/kernel/threads/mutex.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/kernel/threads/pthread_attr.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/gnmdriver/gnmdriver.cpp.o",
+      "changed_headers": [
+        "common/rdtsc.h",
+        "core/debug_state.h",
+        "core/emulator_settings.h",
+        "core/libraries/kernel/equeue.h",
+        "core/memory.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/liverpool.h",
+        "video_core/amdgpu/regs_shader.h",
+        "video_core/buffer_cache/buffer.h",
+        "video_core/renderer_vulkan/vk_master_semaphore.h",
+        "video_core/renderer_vulkan/vk_platform.h",
+        "video_core/renderer_vulkan/vk_scheduler.h",
+        "video_core/texture_cache/image.h",
+        "video_core/texture_cache/texture_cache.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/kernel/threads/stack.cpp.o",
+      "changed_headers": [
+        "core/memory.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/kernel/threads/pthread_spec.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/kernel/threads/rwlock.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/kernel/threads/semaphore.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/kernel/threads/thread_state.cpp.o",
+      "changed_headers": [
+        "core/memory.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/kernel/threads/pthread.cpp.o",
+      "changed_headers": [
+        "core/debug_state.h",
+        "core/emulator_settings.h",
+        "core/memory.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/regs_shader.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/kernel/threads/tcb.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/kernel/process.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/kernel/equeue.cpp.o",
+      "changed_headers": [
+        "common/rdtsc.h",
+        "core/emulator_settings.h",
+        "core/libraries/kernel/equeue.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/kernel/threads.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/kernel/kernel.cpp.o",
+      "changed_headers": [
+        "common/rdtsc.h",
+        "core/emulator_settings.h",
+        "core/libraries/kernel/equeue.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/kernel/memory.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h",
+        "core/memory.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/kernel/file_system.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h",
+        "core/memory.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/kernel/aio.cpp.o",
+      "changed_headers": [
+        "common/rdtsc.h",
+        "core/libraries/kernel/equeue.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/kernel/time.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/network/net_ctl_obj.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/network/netctl.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/network/net_resolver.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/network/net.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/network/sys_net.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/network/posix_sockets.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/network/p2p_sockets.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/network/unix_sockets.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/save_data/save_instance.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/sysmodule/sysmodule.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/network/http.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/save_data/savedata.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/sysmodule/sysmodule_internal.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h",
+        "sdl_window.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/app_content/app_content.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/rtc/rtc.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/ngs2/ngs2_impl.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/system/userservice.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/system/systemservice.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h",
+        "sdl_window.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/mouse/sdl_mouse.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/mouse/mouse.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h",
+        "sdl_window.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/font/font_internal.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/font/fontft_internal.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/font/font.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h",
+        "core/memory.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/libc_internal/libc_internal_io.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/np/np_common.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/pad/pad.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h",
+        "video_core/renderer_vulkan/vk_platform.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/np/np_manager.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/np/np_matching2/np_matching2.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/videoout/driver.cpp.o",
+      "changed_headers": [
+        "common/rdtsc.h",
+        "core/debug_state.h",
+        "core/emulator_settings.h",
+        "core/libraries/kernel/equeue.h",
+        "core/memory.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/liverpool.h",
+        "video_core/amdgpu/regs_shader.h",
+        "video_core/buffer_cache/buffer.h",
+        "video_core/renderer_vulkan/vk_master_semaphore.h",
+        "video_core/renderer_vulkan/vk_platform.h",
+        "video_core/renderer_vulkan/vk_scheduler.h",
+        "video_core/texture_cache/image.h",
+        "video_core/texture_cache/texture_cache.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/videoout/video_out.cpp.o",
+      "changed_headers": [
+        "common/rdtsc.h",
+        "core/emulator_settings.h",
+        "core/libraries/kernel/equeue.h",
+        "core/memory.h",
+        "video_core/buffer_cache/buffer.h",
+        "video_core/renderer_vulkan/vk_master_semaphore.h",
+        "video_core/renderer_vulkan/vk_platform.h",
+        "video_core/renderer_vulkan/vk_scheduler.h",
+        "video_core/texture_cache/image.h",
+        "video_core/texture_cache/texture_cache.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/np/trophy_ui.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/np/np_auth.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/np/np_trophy.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h",
+        "core/memory.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/np/np_signaling/np_signaling_helpers.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/np/np_signaling/np_signaling_state.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/np/np_web_api/np_web_api_internal.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/np/np_web_api2/np_web_api2.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/np/np_web_api2/np_web_api2_internal.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/usbd/usbd.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/np/np_handler.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/ime/ime_kb_layout.cpp.o",
+      "changed_headers": [
+        "core/debug_state.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/regs_shader.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/ime/ime_dialog_ui.cpp.o",
+      "changed_headers": [
+        "core/debug_state.h",
+        "core/memory.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/regs_shader.h",
+        "video_core/renderer_vulkan/vk_platform.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/ime/ime_ui.cpp.o",
+      "changed_headers": [
+        "video_core/renderer_vulkan/vk_platform.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/ime/ime_dialog.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/vr_tracker/vr_tracker.cpp.o",
+      "changed_headers": [
+        "core/memory.h",
+        "shader_recompiler/params.h",
+        "video_core/amdgpu/liverpool.h",
+        "video_core/amdgpu/regs_shader.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/libraries/camera/camera.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/devtools/options.cpp.o",
+      "changed_headers": [
+        "core/memory.h",
+        "video_core/buffer_cache/buffer.h",
+        "video_core/renderer_vulkan/vk_master_semaphore.h",
+        "video_core/renderer_vulkan/vk_platform.h",
+        "video_core/renderer_vulkan/vk_scheduler.h",
+        "video_core/texture_cache/image.h",
+        "video_core/texture_cache/texture_cache.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/devtools/widget/frame_dump.cpp.o",
+      "changed_headers": [
+        "core/debug_state.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/regs_shader.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/devtools/widget/cmd_list.cpp.o",
+      "changed_headers": [
+        "common/rdtsc.h",
+        "core/debug_state.h",
+        "core/libraries/kernel/equeue.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/liverpool.h",
+        "video_core/amdgpu/regs_shader.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/devtools/widget/frame_graph.cpp.o",
+      "changed_headers": [
+        "core/debug_state.h",
+        "core/emulator_settings.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/regs_shader.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/devtools/widget/memory_map.cpp.o",
+      "changed_headers": [
+        "core/debug_state.h",
+        "core/memory.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/regs_shader.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/devtools/layer.cpp.o",
+      "changed_headers": [
+        "core/debug_state.h",
+        "core/emulator_settings.h",
+        "core/memory.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/regs_shader.h",
+        "video_core/buffer_cache/buffer.h",
+        "video_core/renderer_vulkan/vk_master_semaphore.h",
+        "video_core/renderer_vulkan/vk_platform.h",
+        "video_core/renderer_vulkan/vk_scheduler.h",
+        "video_core/texture_cache/image.h",
+        "video_core/texture_cache/texture_cache.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/devtools/widget/reg_popup.cpp.o",
+      "changed_headers": [
+        "core/debug_state.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/regs_shader.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/devtools/widget/module_list.cpp.o",
+      "changed_headers": [
+        "core/debug_state.h",
+        "core/emulator_settings.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/regs_shader.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/devtools/widget/reg_view.cpp.o",
+      "changed_headers": [
+        "core/debug_state.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/regs_shader.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/debug_state.cpp.o",
+      "changed_headers": [
+        "common/rdtsc.h",
+        "core/debug_state.h",
+        "core/libraries/kernel/equeue.h",
+        "shader_recompiler/info.h",
+        "shader_recompiler/ir/passes/srt.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/regs_shader.h",
+        "video_core/renderer_vulkan/vk_pipeline_cache.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/devtools/widget/shader_list.cpp.o",
+      "changed_headers": [
+        "core/debug_state.h",
+        "core/emulator_settings.h",
+        "core/memory.h",
+        "sdl_window.h",
+        "shader_recompiler/info.h",
+        "shader_recompiler/ir/passes/srt.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/regs_shader.h",
+        "video_core/buffer_cache/buffer.h",
+        "video_core/buffer_cache/buffer_cache.h",
+        "video_core/renderer_vulkan/vk_master_semaphore.h",
+        "video_core/renderer_vulkan/vk_pipeline_cache.h",
+        "video_core/renderer_vulkan/vk_platform.h",
+        "video_core/renderer_vulkan/vk_rasterizer.h",
+        "video_core/renderer_vulkan/vk_scheduler.h",
+        "video_core/texture_cache/image.h",
+        "video_core/texture_cache/texture_cache.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/signals.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h",
+        "sdl_window.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/linker.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h",
+        "core/memory.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/module.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h",
+        "core/memory.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/memory.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h",
+        "core/memory.h",
+        "shader_recompiler/info.h",
+        "shader_recompiler/ir/passes/srt.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/regs_shader.h",
+        "video_core/buffer_cache/buffer.h",
+        "video_core/buffer_cache/buffer_cache.h",
+        "video_core/renderer_vulkan/vk_pipeline_cache.h",
+        "video_core/renderer_vulkan/vk_rasterizer.h",
+        "video_core/texture_cache/image.h",
+        "video_core/texture_cache/texture_cache.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/user_manager.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/recompiler.cpp.o",
+      "changed_headers": [
+        "shader_recompiler/info.h",
+        "shader_recompiler/ir/passes/srt.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/regs_shader.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/backend/spirv/emit_spirv_barriers.cpp.o",
+      "changed_headers": [
+        "shader_recompiler/info.h",
+        "shader_recompiler/ir/passes/srt.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/regs_shader.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/backend/spirv/emit_spirv_atomic.cpp.o",
+      "changed_headers": [
+        "shader_recompiler/info.h",
+        "shader_recompiler/ir/passes/srt.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/regs_shader.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/backend/spirv/emit_spirv_bitwise_conversion.cpp.o",
+      "changed_headers": [
+        "shader_recompiler/info.h",
+        "shader_recompiler/ir/passes/srt.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/regs_shader.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/backend/spirv/emit_spirv_composite.cpp.o",
+      "changed_headers": [
+        "shader_recompiler/info.h",
+        "shader_recompiler/ir/passes/srt.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/regs_shader.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/backend/spirv/emit_spirv.cpp.o",
+      "changed_headers": [
+        "shader_recompiler/info.h",
+        "shader_recompiler/ir/passes/srt.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/regs_shader.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/backend/spirv/emit_spirv_convert.cpp.o",
+      "changed_headers": [
+        "shader_recompiler/info.h",
+        "shader_recompiler/ir/passes/srt.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/regs_shader.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/backend/spirv/emit_spirv_discard_frag.cpp.o",
+      "changed_headers": [
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/regs_shader.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/backend/spirv/emit_spirv_floating_point.cpp.o",
+      "changed_headers": [
+        "shader_recompiler/info.h",
+        "shader_recompiler/ir/passes/srt.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/regs_shader.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/backend/spirv/emit_spirv_image.cpp.o",
+      "changed_headers": [
+        "shader_recompiler/info.h",
+        "shader_recompiler/ir/passes/srt.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/regs_shader.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/backend/spirv/emit_spirv_integer.cpp.o",
+      "changed_headers": [
+        "shader_recompiler/info.h",
+        "shader_recompiler/ir/passes/srt.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/regs_shader.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/backend/spirv/emit_spirv_logical.cpp.o",
+      "changed_headers": [
+        "shader_recompiler/info.h",
+        "shader_recompiler/ir/passes/srt.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/regs_shader.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/backend/spirv/emit_spirv_context_get_set.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h",
+        "shader_recompiler/info.h",
+        "shader_recompiler/ir/passes/srt.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/regs_shader.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/backend/spirv/emit_spirv_quad_rect.cpp.o",
+      "changed_headers": [
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/regs_shader.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/backend/spirv/emit_spirv_select.cpp.o",
+      "changed_headers": [
+        "shader_recompiler/info.h",
+        "shader_recompiler/ir/passes/srt.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/regs_shader.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/backend/spirv/emit_spirv_shared_memory.cpp.o",
+      "changed_headers": [
+        "shader_recompiler/info.h",
+        "shader_recompiler/ir/passes/srt.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/regs_shader.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/backend/spirv/emit_spirv_special.cpp.o",
+      "changed_headers": [
+        "shader_recompiler/info.h",
+        "shader_recompiler/ir/passes/srt.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/regs_shader.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/backend/spirv/emit_spirv_undefined.cpp.o",
+      "changed_headers": [
+        "shader_recompiler/info.h",
+        "shader_recompiler/ir/passes/srt.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/regs_shader.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/backend/spirv/emit_spirv_warp.cpp.o",
+      "changed_headers": [
+        "shader_recompiler/info.h",
+        "shader_recompiler/ir/passes/srt.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/regs_shader.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/core/emulator_settings.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/frontend/translate/data_share.cpp.o",
+      "changed_headers": [
+        "shader_recompiler/info.h",
+        "shader_recompiler/ir/passes/srt.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/regs_shader.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/frontend/translate/scalar_flow.cpp.o",
+      "changed_headers": [
+        "shader_recompiler/info.h",
+        "shader_recompiler/ir/passes/srt.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/regs_shader.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/frontend/translate/scalar_alu.cpp.o",
+      "changed_headers": [
+        "shader_recompiler/info.h",
+        "shader_recompiler/ir/passes/srt.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/regs_shader.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/frontend/translate/export.cpp.o",
+      "changed_headers": [
+        "shader_recompiler/info.h",
+        "shader_recompiler/ir/passes/srt.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/regs_shader.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/frontend/translate/scalar_memory.cpp.o",
+      "changed_headers": [
+        "shader_recompiler/info.h",
+        "shader_recompiler/ir/passes/srt.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/regs_shader.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/backend/spirv/spirv_emit_context.cpp.o",
+      "changed_headers": [
+        "core/memory.h",
+        "shader_recompiler/info.h",
+        "shader_recompiler/ir/passes/srt.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/regs_shader.h",
+        "video_core/buffer_cache/buffer.h",
+        "video_core/buffer_cache/buffer_cache.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/frontend/translate/vector_interpolation.cpp.o",
+      "changed_headers": [
+        "shader_recompiler/info.h",
+        "shader_recompiler/ir/passes/srt.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/regs_shader.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/frontend/translate/vector_alu.cpp.o",
+      "changed_headers": [
+        "shader_recompiler/info.h",
+        "shader_recompiler/ir/passes/srt.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/regs_shader.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/frontend/translate/vector_memory.cpp.o",
+      "changed_headers": [
+        "shader_recompiler/info.h",
+        "shader_recompiler/ir/passes/srt.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/regs_shader.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/frontend/fetch_shader.cpp.o",
+      "changed_headers": [
+        "shader_recompiler/info.h",
+        "shader_recompiler/ir/passes/srt.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/regs_shader.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/frontend/structured_control_flow.cpp.o",
+      "changed_headers": [
+        "shader_recompiler/info.h",
+        "shader_recompiler/ir/passes/srt.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/regs_shader.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/frontend/translate/translate.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h",
+        "shader_recompiler/info.h",
+        "shader_recompiler/ir/passes/srt.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/regs_shader.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/ir/passes/dead_code_elimination_pass.cpp.o",
+      "changed_headers": [
+        "shader_recompiler/info.h",
+        "shader_recompiler/ir/passes/srt.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/regs_shader.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/ir/passes/identity_removal_pass.cpp.o",
+      "changed_headers": [
+        "shader_recompiler/info.h",
+        "shader_recompiler/ir/passes/srt.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/regs_shader.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/ir/passes/inject_clip_distance_attributes.cpp.o",
+      "changed_headers": [
+        "shader_recompiler/info.h",
+        "shader_recompiler/ir/passes/srt.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/regs_shader.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/ir/passes/hull_shader_transform.cpp.o",
+      "changed_headers": [
+        "shader_recompiler/info.h",
+        "shader_recompiler/ir/passes/srt.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/regs_shader.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/ir/passes/lower_fp64_to_fp32.cpp.o",
+      "changed_headers": [
+        "shader_recompiler/info.h",
+        "shader_recompiler/ir/passes/srt.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/regs_shader.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/ir/passes/lower_buffer_format_to_raw.cpp.o",
+      "changed_headers": [
+        "shader_recompiler/info.h",
+        "shader_recompiler/ir/passes/srt.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/regs_shader.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/ir/passes/lower_user_clip_planes.cpp.o",
+      "changed_headers": [
+        "shader_recompiler/info.h",
+        "shader_recompiler/ir/passes/srt.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/regs_shader.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/ir/passes/readlane_elimination_pass.cpp.o",
+      "changed_headers": [
+        "shader_recompiler/info.h",
+        "shader_recompiler/ir/passes/srt.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/regs_shader.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/ir/passes/ring_access_elimination.cpp.o",
+      "changed_headers": [
+        "shader_recompiler/info.h",
+        "shader_recompiler/ir/passes/srt.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/regs_shader.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/ir/passes/flatten_extended_userdata_pass.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h",
+        "shader_recompiler/info.h",
+        "shader_recompiler/ir/passes/srt.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/regs_shader.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/ir/passes/resource_tracking_pass.cpp.o",
+      "changed_headers": [
+        "shader_recompiler/info.h",
+        "shader_recompiler/ir/passes/srt.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/regs_shader.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/ir/passes/shared_memory_barrier_pass.cpp.o",
+      "changed_headers": [
+        "shader_recompiler/info.h",
+        "shader_recompiler/ir/passes/srt.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/regs_shader.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/ir/passes/shared_memory_simplify_pass.cpp.o",
+      "changed_headers": [
+        "shader_recompiler/info.h",
+        "shader_recompiler/ir/passes/srt.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/regs_shader.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/ir/passes/shared_memory_to_storage_pass.cpp.o",
+      "changed_headers": [
+        "shader_recompiler/info.h",
+        "shader_recompiler/ir/passes/srt.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/regs_shader.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/ir/passes/ssa_rewrite_pass.cpp.o",
+      "changed_headers": [
+        "shader_recompiler/info.h",
+        "shader_recompiler/ir/passes/srt.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/regs_shader.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/ir/passes/shader_info_collection_pass.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h",
+        "core/memory.h",
+        "shader_recompiler/info.h",
+        "shader_recompiler/ir/passes/srt.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/regs_shader.h",
+        "video_core/buffer_cache/buffer.h",
+        "video_core/buffer_cache/buffer_cache.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/video_core/amdgpu/regs.cpp.o",
+      "changed_headers": [
+        "shader_recompiler/params.h",
+        "video_core/amdgpu/regs_shader.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/shader_recompiler/ir/program.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h",
+        "shader_recompiler/info.h",
+        "shader_recompiler/ir/passes/srt.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/regs_shader.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/video_core/buffer_cache/buffer.cpp.o",
+      "changed_headers": [
+        "core/memory.h",
+        "video_core/buffer_cache/buffer.h",
+        "video_core/renderer_vulkan/vk_master_semaphore.h",
+        "video_core/renderer_vulkan/vk_platform.h",
+        "video_core/renderer_vulkan/vk_scheduler.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/video_core/buffer_cache/fault_manager.cpp.o",
+      "changed_headers": [
+        "core/memory.h",
+        "video_core/buffer_cache/buffer.h",
+        "video_core/buffer_cache/buffer_cache.h",
+        "video_core/renderer_vulkan/vk_master_semaphore.h",
+        "video_core/renderer_vulkan/vk_platform.h",
+        "video_core/renderer_vulkan/vk_scheduler.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/video_core/renderer_vulkan/vk_compute_pipeline.cpp.o",
+      "changed_headers": [
+        "shader_recompiler/info.h",
+        "shader_recompiler/ir/passes/srt.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/regs_shader.h",
+        "video_core/renderer_vulkan/vk_master_semaphore.h",
+        "video_core/renderer_vulkan/vk_platform.h",
+        "video_core/renderer_vulkan/vk_scheduler.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/video_core/renderer_vulkan/vk_graphics_pipeline.cpp.o",
+      "changed_headers": [
+        "shader_recompiler/info.h",
+        "shader_recompiler/ir/passes/srt.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/regs_shader.h",
+        "video_core/renderer_vulkan/vk_master_semaphore.h",
+        "video_core/renderer_vulkan/vk_platform.h",
+        "video_core/renderer_vulkan/vk_scheduler.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/video_core/buffer_cache/buffer_cache.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h",
+        "core/memory.h",
+        "shader_recompiler/info.h",
+        "shader_recompiler/ir/passes/srt.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/liverpool.h",
+        "video_core/amdgpu/regs_shader.h",
+        "video_core/buffer_cache/buffer.h",
+        "video_core/buffer_cache/buffer_cache.h",
+        "video_core/renderer_vulkan/vk_master_semaphore.h",
+        "video_core/renderer_vulkan/vk_platform.h",
+        "video_core/renderer_vulkan/vk_scheduler.h",
+        "video_core/texture_cache/image.h",
+        "video_core/texture_cache/texture_cache.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/video_core/renderer_vulkan/vk_master_semaphore.cpp.o",
+      "changed_headers": [
+        "video_core/renderer_vulkan/vk_master_semaphore.h",
+        "video_core/renderer_vulkan/vk_platform.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/video_core/renderer_vulkan/vk_instance.cpp.o",
+      "changed_headers": [
+        "sdl_window.h",
+        "video_core/renderer_vulkan/vk_platform.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/video_core/renderer_vulkan/vk_pipeline_common.cpp.o",
+      "changed_headers": [
+        "shader_recompiler/info.h",
+        "shader_recompiler/ir/passes/srt.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/regs_shader.h",
+        "video_core/renderer_vulkan/vk_master_semaphore.h",
+        "video_core/renderer_vulkan/vk_pipeline_cache.h",
+        "video_core/renderer_vulkan/vk_platform.h",
+        "video_core/renderer_vulkan/vk_scheduler.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/video_core/renderer_vulkan/vk_pipeline_cache.cpp.o",
+      "changed_headers": [
+        "core/debug_state.h",
+        "core/emulator_settings.h",
+        "shader_recompiler/info.h",
+        "shader_recompiler/ir/passes/srt.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/liverpool.h",
+        "video_core/amdgpu/regs_shader.h",
+        "video_core/cache_storage.h",
+        "video_core/renderer_vulkan/vk_master_semaphore.h",
+        "video_core/renderer_vulkan/vk_pipeline_cache.h",
+        "video_core/renderer_vulkan/vk_platform.h",
+        "video_core/renderer_vulkan/vk_scheduler.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/video_core/renderer_vulkan/vk_pipeline_serialization.cpp.o",
+      "changed_headers": [
+        "common/serdes.h",
+        "core/emulator_settings.h",
+        "shader_recompiler/info.h",
+        "shader_recompiler/ir/passes/srt.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/regs_shader.h",
+        "video_core/cache_storage.h",
+        "video_core/renderer_vulkan/vk_pipeline_cache.h",
+        "video_core/renderer_vulkan/vk_platform.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/video_core/renderer_vulkan/vk_platform.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h",
+        "sdl_window.h",
+        "video_core/renderer_vulkan/vk_platform.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/video_core/renderer_vulkan/vk_resource_pool.cpp.o",
+      "changed_headers": [
+        "video_core/renderer_vulkan/vk_master_semaphore.h",
+        "video_core/renderer_vulkan/vk_platform.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/video_core/renderer_vulkan/vk_presenter.cpp.o",
+      "changed_headers": [
+        "core/debug_state.h",
+        "core/emulator_settings.h",
+        "core/memory.h",
+        "sdl_window.h",
+        "shader_recompiler/info.h",
+        "shader_recompiler/ir/passes/srt.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/regs_shader.h",
+        "video_core/buffer_cache/buffer.h",
+        "video_core/buffer_cache/buffer_cache.h",
+        "video_core/renderer_vulkan/vk_master_semaphore.h",
+        "video_core/renderer_vulkan/vk_pipeline_cache.h",
+        "video_core/renderer_vulkan/vk_platform.h",
+        "video_core/renderer_vulkan/vk_rasterizer.h",
+        "video_core/renderer_vulkan/vk_scheduler.h",
+        "video_core/texture_cache/image.h",
+        "video_core/texture_cache/texture_cache.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/video_core/renderer_vulkan/vk_rasterizer.cpp.o",
+      "changed_headers": [
+        "core/debug_state.h",
+        "core/emulator_settings.h",
+        "core/memory.h",
+        "shader_recompiler/info.h",
+        "shader_recompiler/ir/passes/srt.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/liverpool.h",
+        "video_core/amdgpu/regs_shader.h",
+        "video_core/buffer_cache/buffer.h",
+        "video_core/buffer_cache/buffer_cache.h",
+        "video_core/renderer_vulkan/vk_master_semaphore.h",
+        "video_core/renderer_vulkan/vk_pipeline_cache.h",
+        "video_core/renderer_vulkan/vk_platform.h",
+        "video_core/renderer_vulkan/vk_rasterizer.h",
+        "video_core/renderer_vulkan/vk_scheduler.h",
+        "video_core/texture_cache/image.h",
+        "video_core/texture_cache/texture_cache.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/video_core/renderer_vulkan/vk_scheduler.cpp.o",
+      "changed_headers": [
+        "video_core/renderer_vulkan/vk_master_semaphore.h",
+        "video_core/renderer_vulkan/vk_platform.h",
+        "video_core/renderer_vulkan/vk_scheduler.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/video_core/renderer_vulkan/vk_shader_hle.cpp.o",
+      "changed_headers": [
+        "core/memory.h",
+        "shader_recompiler/info.h",
+        "shader_recompiler/ir/passes/srt.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/regs_shader.h",
+        "video_core/buffer_cache/buffer.h",
+        "video_core/buffer_cache/buffer_cache.h",
+        "video_core/renderer_vulkan/vk_master_semaphore.h",
+        "video_core/renderer_vulkan/vk_pipeline_cache.h",
+        "video_core/renderer_vulkan/vk_rasterizer.h",
+        "video_core/renderer_vulkan/vk_scheduler.h",
+        "video_core/texture_cache/image.h",
+        "video_core/texture_cache/texture_cache.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/video_core/renderer_vulkan/vk_swapchain.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h",
+        "sdl_window.h",
+        "video_core/renderer_vulkan/vk_platform.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/video_core/texture_cache/blit_helper.cpp.o",
+      "changed_headers": [
+        "video_core/renderer_vulkan/vk_master_semaphore.h",
+        "video_core/renderer_vulkan/vk_platform.h",
+        "video_core/renderer_vulkan/vk_scheduler.h",
+        "video_core/texture_cache/image.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/video_core/renderer_vulkan/host_passes/fsr_pass.cpp.o",
+      "changed_headers": [
+        "core/debug_state.h",
+        "core/emulator_settings.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/regs_shader.h",
+        "video_core/renderer_vulkan/vk_platform.h",
+        "video_core/texture_cache/image.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/video_core/texture_cache/image.cpp.o",
+      "changed_headers": [
+        "video_core/renderer_vulkan/vk_master_semaphore.h",
+        "video_core/renderer_vulkan/vk_platform.h",
+        "video_core/renderer_vulkan/vk_scheduler.h",
+        "video_core/texture_cache/image.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/video_core/renderer_vulkan/host_passes/pp_pass.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h",
+        "core/memory.h",
+        "video_core/buffer_cache/buffer.h",
+        "video_core/renderer_vulkan/vk_master_semaphore.h",
+        "video_core/renderer_vulkan/vk_platform.h",
+        "video_core/renderer_vulkan/vk_scheduler.h",
+        "video_core/texture_cache/image.h",
+        "video_core/texture_cache/texture_cache.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/video_core/texture_cache/image_view.cpp.o",
+      "changed_headers": [
+        "video_core/renderer_vulkan/vk_platform.h",
+        "video_core/texture_cache/image.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/video_core/texture_cache/sampler.cpp.o",
+      "changed_headers": [
+        "video_core/renderer_vulkan/vk_platform.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/video_core/texture_cache/tile_manager.cpp.o",
+      "changed_headers": [
+        "core/memory.h",
+        "video_core/buffer_cache/buffer.h",
+        "video_core/renderer_vulkan/vk_master_semaphore.h",
+        "video_core/renderer_vulkan/vk_platform.h",
+        "video_core/renderer_vulkan/vk_scheduler.h",
+        "video_core/texture_cache/image.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/video_core/renderdoc.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/video_core/page_manager.cpp.o",
+      "changed_headers": [
+        "core/memory.h",
+        "shader_recompiler/info.h",
+        "shader_recompiler/ir/passes/srt.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/regs_shader.h",
+        "video_core/buffer_cache/buffer.h",
+        "video_core/buffer_cache/buffer_cache.h",
+        "video_core/renderer_vulkan/vk_pipeline_cache.h",
+        "video_core/renderer_vulkan/vk_rasterizer.h",
+        "video_core/texture_cache/image.h",
+        "video_core/texture_cache/texture_cache.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/video_core/cache_storage.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h",
+        "shader_recompiler/info.h",
+        "shader_recompiler/ir/passes/srt.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/regs_shader.h",
+        "video_core/cache_storage.h",
+        "video_core/renderer_vulkan/vk_pipeline_cache.h",
+        "video_core/renderer_vulkan/vk_platform.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/emulator.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h",
+        "core/memory.h",
+        "sdl_window.h",
+        "video_core/cache_storage.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/video_core/texture_cache/texture_cache.cpp.o",
+      "changed_headers": [
+        "core/emulator_settings.h",
+        "core/memory.h",
+        "video_core/buffer_cache/buffer.h",
+        "video_core/buffer_cache/buffer_cache.h",
+        "video_core/renderer_vulkan/vk_master_semaphore.h",
+        "video_core/renderer_vulkan/vk_platform.h",
+        "video_core/renderer_vulkan/vk_scheduler.h",
+        "video_core/texture_cache/image.h",
+        "video_core/texture_cache/texture_cache.h"
+      ]
+    },
+    {
+      "object": "CMakeFiles/shadps4.dir/src/sdl_window.cpp.o",
+      "changed_headers": [
+        "core/debug_state.h",
+        "core/emulator_settings.h",
+        "sdl_window.h",
+        "shader_recompiler/params.h",
+        "shader_recompiler/runtime_info.h",
+        "video_core/amdgpu/regs_shader.h",
+        "video_core/renderer_vulkan/vk_platform.h"
+      ]
+    }
+  ],
+  "rebuilt_already": [
+    "/tmp/me1-build/t2106/backend.o",
+    "/tmp/me1-build/t2106/liverpool.o"
+  ],
+  "action": "Recompile listed inherited objects with one consistent base133 overlay/header/macro contract; relink backend/Liverpool against it. Include DirtyScanner and overlay support objects. No mappings rerun or production edits in T2127.",
+  "artifacts": {
+    "out/t2115-linux/replay.log": "4f07def09e5a906ada43c6e20091ef3ca6454c5f914023204d9652b53b709248",
+    "out/t2115-linux/replay.map": "37fdf10460052058a95790cbd5d976b907342709324c6e456b821446360641ae",
+    "out/t2127-replay-abi/fault.json": "490332387896c2206ed9d4bb0c125690d67e0894c89d52c30a997322113b2d53",
+    "out/t2127-replay-abi/maps.txt": "b1cbf9b56d429ece8588686b623c81c9074ea32d88a652f87d51596273954365"
+  },
+  "replay_binary_sha256": "098c1fe58c0f0ee69cc563996b6428f22afadb6b051c39b47f2c31aff0267c22",
+  "source_base": "e9c63cc7a27ac119c0219556a7d701200072c8a7",
+  "closure_definition": "All selected inherited link inputs whose recorded Ninja dependencies contain one of the 23 differing overlay headers; conservative transitive header closure, not a proof of minimum semantic rebuild set."
+}
