@@ -1,6 +1,6 @@
 from pathlib import Path
 import json,subprocess,hashlib,shlex,os,shutil
-R=Path('/mnt/v/masseffect/me1-sw2');W=R/'out/wt-e2-fixed';O=R/'out/t1992-f1a';B=Path('/tmp/me1-build/t1992');F=R.parent/'build/t1992';T='F1a-quota-no-profiler-ME1'
+R=Path('/mnt/v/masseffect/me1-sw2');W=R/'out/wt-e2-fixed';tag=os.environ.get('T1992_RUN','t1992-f1a');assert tag.replace('-','').isalnum();O=R/'out'/tag;B=Path('/tmp/me1-build')/tag;F=R.parent/'build'/tag;T='F1a-quota-no-profiler-ME1'
 for p in [O,B,F]:p.mkdir(parents=True,exist_ok=True)
 assert shutil.disk_usage('/mnt/c').free>40e9 and shutil.disk_usage('/mnt/v').free>40e9
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
