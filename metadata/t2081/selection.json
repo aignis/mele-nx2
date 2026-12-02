@@ -1,0 +1,80 @@
+{
+  "task": "T2081",
+  "status": "ZERO_APPROVED_NO_CANDIDATE",
+  "ready": false,
+  "candidate_created": false,
+  "base_elf_sha256": "1e1423ff8439778ffc352dfd0a40b4fc495974fdfdf2281ceb07837b992e5981",
+  "latest_inventory_sha256": "0eccac7d8ada4fe7aa47348221d417e17e65ace3b12f57464ed6be0bb89f9b5c",
+  "validation_sha256": "996b6e969e8c2c1e8bfbfe351f8f9351ca6c1b818b6129407cd0b28bd09db6a2",
+  "approved_site_count": 0,
+  "excluded_functions": 75320,
+  "candidate_1520_excluded": true,
+  "remaining_witness": {
+    "function": "_fn_0x2a590",
+    "pc": 1656768,
+    "classification": "INDETERMINATE",
+    "reason": "X0_NOT_CONSTANT_IN_RECOGNIZED_SUFFIX",
+    "policy": "unbounded guest target conservatively includes all exported guest functions"
+  },
+  "witness_classes": {
+    "INDETERMINATE": 134757,
+    "CONSTANT_PROVED": 14875,
+    "TABLE_PROVED": 0
+  },
+  "evidence_hashes": {
+    "readers.json": "0eccac7d8ada4fe7aa47348221d417e17e65ace3b12f57464ed6be0bb89f9b5c",
+    "summary.json": "ec6d6b3f9798654b9812fbdc8c9d60647adfe97ec14825f23b74f69398382ad5",
+    "indeterminate.json": "c18989ec8596e84bc788cb1a60bd354c3a23a145a85db803fb2aade4927365e2",
+    "bulk.py": "835f98a5785b0bd86e3252249dadfc465998a29c8f1ae7dfa33f6bf041f5e0ed"
+  },
+  "previous_selector_result": {
+    "task": "T2073",
+    "status": "ZERO_APPROVED_NO_CANDIDATE",
+    "ready": false,
+    "candidate_created": false,
+    "base_elf_sha256": "1e1423ff8439778ffc352dfd0a40b4fc495974fdfdf2281ceb07837b992e5981",
+    "baseline_inventory_sha256": "5ee09c613d4542c3cdb2ec1d7424762ee9c6edec5cc0613ac9758d8f8acd3d9f",
+    "latest_inventory_sha256": "e33c764a07fd499938d742af4b4cf93720bca1685b0746ea9df6d920c90aefe8",
+    "validation_sha256": "ac6b296f6be46bf3070340acfdb99d3690cac7ac3a6d17532bab729fa05f138d",
+    "equivalence_sha256": "23c9ef0ede1115667c2a896e4605ce60f77fe5e81f3522777372d896d9dd19e3",
+    "approved_site_count": 0,
+    "approved_sites": [],
+    "excluded_functions": 75320,
+    "remaining_witness": {
+      "source_function": "_fn_0x29bf0",
+      "call": {
+        "pc": 1645580,
+        "target": 165714304,
+        "names": [
+          "_recomp_indirect_jump"
+        ]
+      },
+      "reverse_path_to_excluded_reader": [
+        "_fn_0x29bf0"
+      ],
+      "policy": "Unknown guest target conservatively includes every exported guest function"
+    },
+    "isolated_equivalence_not_authorization": true,
+    "required_gates": [
+      "pf_flow",
+      "exclusions",
+      "entries",
+      "liveness_and_effects"
+    ],
+    "reproduction": [
+      "python scripts/t2073/selector.py --base <F1a-ELF> --baseline <t2069/readers.json> --latest <t2071/readers.json> --validation <t2071/validation.json> --equivalence <t2070/verification.json> --out <result.json>"
+    ],
+    "next_steps": [
+      "Require per-site certificates and same-range equivalence before patching.",
+      "Only then use transport.patch with reviewed certificates, preserve manifest and originals; reverse via reverse.py.",
+      "E2 composition, check_nro/ISA and THOR-2 remain separate gates."
+    ]
+  },
+  "equivalence_reexecuted": false,
+  "analysis_extended": false,
+  "Thor": false,
+  "FTP": false,
+  "tools_commit": "bc0f72a4daed27207e6d63fc945fe6329a7a3f4a",
+  "reproduction": "python scripts/t2081/consume.py",
+  "next_step": "Only resume selection with explicit site approvals and all four existing gates; no exclusions relaxed."
+}
