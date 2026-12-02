@@ -1,0 +1,738 @@
+{
+  "immutable_binding": {
+    "status": "PASS_STATIC_IMMUTABLE_BINDING",
+    "elf_sha256": "f3bc7859db554e800add69cb16d884cc827f335ba25261f38628fbc522be5347",
+    "index_sha256": "52cc7702bd0d60a2dc3b0216541067b6db7f4cb3f0b39370ce6aaa2d8e31c5b5",
+    "index_equal_I02": true,
+    "index_mapping_rows": 75320,
+    "object_index_global_hidden": true,
+    "rows_keys_equal_I02": true,
+    "row_fn_RELR_executable_count": 75320,
+    "linked_probe_references": {
+      "_recomp_indirect_call": [
+        "0xb7231e4",
+        "0xb7597d0",
+        "0xb7397d0",
+        "0xae04380",
+        "0xb3c8390"
+      ],
+      "_recomp_indirect_jump": [
+        "0xb7231e4",
+        "0xb7597d0",
+        "0xb7397d0",
+        "0xae04380",
+        "0xb3c8390"
+      ]
+    },
+    "limits": [
+      "Static relocated addends; not observed runtime pointers",
+      "Final independent review/ISA and physical behavior pending"
+    ]
+  },
+  "inheritance": {
+    "status": "PASS",
+    "parent_isa_sha256": "f9d8db0aadb39eb1e211f292d26066d8564694617e63d86d5b5263e17d93e7dc",
+    "recipe_sha256": "111efb08c90a3348838f19f0668514efbc0e56ae6df843f8fba4867f6717c293",
+    "unchanged": 544,
+    "changed": [
+      "bare_dispatch_guest.o",
+      "dispatch_gen.o"
+    ],
+    "parent_evidence_rehashed": true,
+    "object_receipts_and_ISA_reused": true
+  },
+  "task": "T1815",
+  "status": "PASS_ISA_ONLY",
+  "verdict": "PASS",
+  "global_pass": false,
+  "utc": "2026-12-02T02:06:31.488690+00:00",
+  "hashes": {
+    "artifacts": {
+      "nro": "6fdb49be81e6633e30c6267c72dc48e7dd6ad622766830b72b44695b84bcca7f",
+      "elf_raw": "0d40e5af1db9a8b5a2c08544764d6b456604ced196c2b253fa992c872f14e583",
+      "elf_final": "f3bc7859db554e800add69cb16d884cc827f335ba25261f38628fbc522be5347",
+      "map": "d5a0a84f957e0bcba6829bbabede434d39f81fa035c62931f981bdc40dee6736",
+      "nacp": "4d6c52fac33aa0e2ba81b6d82cd1614d5c4f939ffd276a07a88e0ffa009f19a4"
+    },
+    "verification": "f3827ff648d754b4f8731b726c826c5b3029056f1cedcdc99a1eee6a28f737fc",
+    "parent_isa": "f9d8db0aadb39eb1e211f292d26066d8564694617e63d86d5b5263e17d93e7dc",
+    "preflight": "df50c66eeb54f515a220df8ea9ebfbbbb9cec34e6a95d5f4af876fdaed74ebdb"
+  },
+  "scope": "FULL_FINAL_ELF_DECODER_AND_RAW_COVERAGE_PLUS_INCREMENTAL_RELOCATION_BINDING",
+  "full_elf_audit": {
+    "decoded_words": 44266896,
+    "executable_sections": [
+      "Disassembly of section .fini:",
+      "Disassembly of section .init:",
+      "Disassembly of section .text:"
+    ],
+    "mode": "full llvm-objdump -d; no symbol/address filter",
+    "elf": "/mnt/v/masseffect/me1-sw2/out/night-20261201/I03-immutable-fastpath/I03-immutable-fastpath-ME1-nx2.elf",
+    "prohibited": [],
+    "observed_sme_sve": [
+      [
+        "__libgcc_arm_za_disable",
+        "a4f6ad4: d503447f     \tsmstop\tza"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6b14: e1206200     \tstr\tza[w15, 0], [x16]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6b18: e1206201     \tstr\tza[w15, 1], [x16, #0x1, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6b1c: e1206202     \tstr\tza[w15, 2], [x16, #0x2, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6b20: e1206203     \tstr\tza[w15, 3], [x16, #0x3, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6b24: e1206204     \tstr\tza[w15, 4], [x16, #0x4, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6b28: e1206205     \tstr\tza[w15, 5], [x16, #0x5, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6b2c: e1206206     \tstr\tza[w15, 6], [x16, #0x6, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6b30: e1206207     \tstr\tza[w15, 7], [x16, #0x7, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6b34: e1206208     \tstr\tza[w15, 8], [x16, #0x8, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6b38: e1206209     \tstr\tza[w15, 9], [x16, #0x9, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6b3c: e120620a     \tstr\tza[w15, 10], [x16, #0xa, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6b40: e120620b     \tstr\tza[w15, 11], [x16, #0xb, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6b44: e120620c     \tstr\tza[w15, 12], [x16, #0xc, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6b48: e120620d     \tstr\tza[w15, 13], [x16, #0xd, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6b4c: e120620e     \tstr\tza[w15, 14], [x16, #0xe, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6b50: e120620f     \tstr\tza[w15, 15], [x16, #0xf, mul vl]"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6b58: 04305a10     \taddsvl\tx16, x16, #0x10"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6b70: 04e0e3f0     \tcntd\tx16"
+      ],
+      [
+        "__libgcc_arm_tpidr2_save",
+        "a4f6b78: d503467f     \tsmstop"
+      ]
+    ],
+    "note": "Compare guarded libgcc and unwinder cntd instructions against accepted 08; five unwinder cntd have no proven guard."
+  },
+  "executable_coverage": {
+    "sections": [
+      {
+        "name": ".text",
+        "bytes": 181284344,
+        "words": 45321086,
+        "aligned": true
+      },
+      {
+        "name": ".init",
+        "bytes": 56,
+        "words": 14,
+        "aligned": true
+      },
+      {
+        "name": ".plt",
+        "bytes": 0,
+        "words": 0,
+        "aligned": true
+      },
+      {
+        "name": ".fini",
+        "bytes": 56,
+        "words": 14,
+        "aligned": true
+      }
+    ],
+    "expected_words": 45321114,
+    "decoded_instruction_words": 44266896,
+    "raw_all_executable_words": 45321114,
+    "full_disassembly_no_filters": true,
+    "note": "Raw sweep includes embedded data; disassembly follows ELF mapping symbols."
+  },
+  "guards": {
+    "readonly_zero": true,
+    "address": "0xaf203e8",
+    "proofs": [
+      {
+        "symbol": "__arm_za_disable",
+        "entry": "0xa4f6ab0",
+        "guard_address": "0xaf203e8",
+        "branch_to_ret": "0xa4f6adc"
+      },
+      {
+        "symbol": "__arm_tpidr2_save",
+        "entry": "0xa4f6ae0",
+        "guard_address": "0xaf203e8",
+        "branch_to_ret": "0xa4f6b64"
+      }
+    ]
+  },
+  "raw_word_scan": {
+    "words": 45321114,
+    "pattern_counts": {
+      "0xd500401f": 541558,
+      "0xd503447f": 1,
+      "0xe1206200": 1,
+      "0xe1206201": 1,
+      "0xe1206202": 1,
+      "0xe1206203": 1,
+      "0xe1206204": 1,
+      "0xe1206205": 1,
+      "0xe1206206": 1,
+      "0xe1206207": 1,
+      "0xe1206208": 1,
+      "0xe1206209": 1,
+      "0xe120620a": 1,
+      "0xe120620b": 1,
+      "0xe120620c": 1,
+      "0xe120620d": 1,
+      "0xe120620e": 1,
+      "0xe120620f": 1,
+      "0x4305a10": 1,
+      "0x4e0e3f0": 1,
+      "0xd503467f": 1
+    },
+    "hits": [
+      {
+        "address": "0xa4f6ad4",
+        "word": "0xd503447f"
+      },
+      {
+        "address": "0xa4f6b14",
+        "word": "0xe1206200"
+      },
+      {
+        "address": "0xa4f6b18",
+        "word": "0xe1206201"
+      },
+      {
+        "address": "0xa4f6b1c",
+        "word": "0xe1206202"
+      },
+      {
+        "address": "0xa4f6b20",
+        "word": "0xe1206203"
+      },
+      {
+        "address": "0xa4f6b24",
+        "word": "0xe1206204"
+      },
+      {
+        "address": "0xa4f6b28",
+        "word": "0xe1206205"
+      },
+      {
+        "address": "0xa4f6b2c",
+        "word": "0xe1206206"
+      },
+      {
+        "address": "0xa4f6b30",
+        "word": "0xe1206207"
+      },
+      {
+        "address": "0xa4f6b34",
+        "word": "0xe1206208"
+      },
+      {
+        "address": "0xa4f6b38",
+        "word": "0xe1206209"
+      },
+      {
+        "address": "0xa4f6b3c",
+        "word": "0xe120620a"
+      },
+      {
+        "address": "0xa4f6b40",
+        "word": "0xe120620b"
+      },
+      {
+        "address": "0xa4f6b44",
+        "word": "0xe120620c"
+      },
+      {
+        "address": "0xa4f6b48",
+        "word": "0xe120620d"
+      },
+      {
+        "address": "0xa4f6b4c",
+        "word": "0xe120620e"
+      },
+      {
+        "address": "0xa4f6b50",
+        "word": "0xe120620f"
+      },
+      {
+        "address": "0xa4f6b58",
+        "word": "0x4305a10"
+      },
+      {
+        "address": "0xa4f6b70",
+        "word": "0x4e0e3f0"
+      },
+      {
+        "address": "0xa4f6b78",
+        "word": "0xd503467f"
+      }
+    ]
+  },
+  "executable_segment_coverage": {
+    "status": "PASS",
+    "executable_segments": [
+      {
+        "address": "0x0",
+        "bytes": 181284456,
+        "section_bytes": 181284456,
+        "padding_bytes": 0,
+        "sections": [
+          ".text",
+          ".init",
+          ".fini"
+        ]
+      }
+    ],
+    "all_executable_segments_covered": true
+  },
+  "binding": {
+    "status": "PASS",
+    "segments": [
+      {
+        "offset": 0,
+        "bytes": 181284864,
+        "elf_bytes": 181284456,
+        "header_skip": 128,
+        "padding_zero": true
+      },
+      {
+        "offset": 181284864,
+        "bytes": 6676480,
+        "elf_bytes": 6672984,
+        "header_skip": 0,
+        "padding_zero": true
+      },
+      {
+        "offset": 187961344,
+        "bytes": 2686976,
+        "elf_bytes": 2683480,
+        "header_skip": 0,
+        "padding_zero": true
+      }
+    ],
+    "excluded": "First 128 bytes are generated NRO header; all remaining mapped bytes verified"
+  },
+  "preservation": {
+    "total_inputs": 546,
+    "unchanged_inputs": 544,
+    "changed": [
+      "bare_dispatch_guest.o",
+      "dispatch_gen.o"
+    ],
+    "LOAD_count": 554,
+    "text_delta_bytes": 216,
+    "all_DMB_preserved": true,
+    "staged_runtime_hashes_checked": 66
+  },
+  "linked_quota_dispatch": {
+    "status": "PASS",
+    "entry": "0xa4965bc",
+    "bytes": 1424,
+    "all_relocated_bytes_equal": true,
+    "relocations": [
+      {
+        "offset": "0x8",
+        "type": 275,
+        "symbol": "lift_fast_diag_block",
+        "target": "0xb7231e4"
+      },
+      {
+        "offset": "0xc",
+        "type": 277,
+        "symbol": "lift_fast_diag_block",
+        "target": "0xb7231e4"
+      },
+      {
+        "offset": "0x18",
+        "type": 275,
+        "symbol": "recomp_sample_enabled",
+        "target": "0xb7597d0"
+      },
+      {
+        "offset": "0x1c",
+        "type": 277,
+        "symbol": "recomp_sample_enabled",
+        "target": "0xb7597d0"
+      },
+      {
+        "offset": "0x30",
+        "type": 275,
+        "symbol": "recomp_indirect_cache",
+        "target": "0xb7397d0"
+      },
+      {
+        "offset": "0x34",
+        "type": 277,
+        "symbol": "recomp_indirect_cache",
+        "target": "0xb7397d0"
+      },
+      {
+        "offset": "0x78",
+        "type": 549,
+        "symbol": "lift_preemptive_mode",
+        "target": "0x26e70"
+      },
+      {
+        "offset": "0x7c",
+        "type": 551,
+        "symbol": "lift_preemptive_mode",
+        "target": "0x26e70"
+      },
+      {
+        "offset": "0x88",
+        "type": 549,
+        "symbol": "lift_quota_left",
+        "target": "0x358"
+      },
+      {
+        "offset": "0x8c",
+        "type": 551,
+        "symbol": "lift_quota_left",
+        "target": "0x358"
+      },
+      {
+        "offset": "0xd0",
+        "type": 275,
+        "symbol": "recomp_dispatch_index",
+        "target": "0xae04380"
+      },
+      {
+        "offset": "0xd4",
+        "type": 277,
+        "symbol": "recomp_dispatch_index",
+        "target": "0xae04380"
+      },
+      {
+        "offset": "0xe4",
+        "type": 275,
+        "symbol": "recomp_dispatch_rows",
+        "target": "0xb3c8390"
+      },
+      {
+        "offset": "0xe8",
+        "type": 277,
+        "symbol": "recomp_dispatch_rows",
+        "target": "0xb3c8390"
+      },
+      {
+        "offset": "0x188",
+        "type": 283,
+        "symbol": "_recomp_guest_context_v2",
+        "target": "0xa4900c8"
+      },
+      {
+        "offset": "0x1c0",
+        "type": 283,
+        "symbol": "lift_diag_block",
+        "target": "0xa4cf160"
+      },
+      {
+        "offset": "0x1c8",
+        "type": 283,
+        "symbol": "recomp_lookup_guest",
+        "target": "0xa496b60"
+      },
+      {
+        "offset": "0x1e0",
+        "type": 275,
+        "symbol": "recomp_indirect_cache",
+        "target": "0xb7397d0"
+      },
+      {
+        "offset": "0x1e4",
+        "type": 277,
+        "symbol": "recomp_indirect_cache",
+        "target": "0xb7397d0"
+      },
+      {
+        "offset": "0x2a4",
+        "type": 282,
+        "symbol": "_recomp_dispatch_external",
+        "target": "0xa496104"
+      },
+      {
+        "offset": "0x2d8",
+        "type": 275,
+        "symbol": "lift_fast_diag_block",
+        "target": "0xb7231e4"
+      },
+      {
+        "offset": "0x2dc",
+        "type": 277,
+        "symbol": "lift_fast_diag_block",
+        "target": "0xb7231e4"
+      },
+      {
+        "offset": "0x2e8",
+        "type": 275,
+        "symbol": "recomp_sample_enabled",
+        "target": "0xb7597d0"
+      },
+      {
+        "offset": "0x2ec",
+        "type": 277,
+        "symbol": "recomp_sample_enabled",
+        "target": "0xb7597d0"
+      },
+      {
+        "offset": "0x300",
+        "type": 275,
+        "symbol": "recomp_indirect_cache",
+        "target": "0xb7397d0"
+      },
+      {
+        "offset": "0x304",
+        "type": 277,
+        "symbol": "recomp_indirect_cache",
+        "target": "0xb7397d0"
+      },
+      {
+        "offset": "0x348",
+        "type": 549,
+        "symbol": "lift_preemptive_mode",
+        "target": "0x26e70"
+      },
+      {
+        "offset": "0x34c",
+        "type": 551,
+        "symbol": "lift_preemptive_mode",
+        "target": "0x26e70"
+      },
+      {
+        "offset": "0x358",
+        "type": 549,
+        "symbol": "lift_quota_left",
+        "target": "0x358"
+      },
+      {
+        "offset": "0x35c",
+        "type": 551,
+        "symbol": "lift_quota_left",
+        "target": "0x358"
+      },
+      {
+        "offset": "0x3a0",
+        "type": 275,
+        "symbol": "recomp_dispatch_index",
+        "target": "0xae04380"
+      },
+      {
+        "offset": "0x3a4",
+        "type": 277,
+        "symbol": "recomp_dispatch_index",
+        "target": "0xae04380"
+      },
+      {
+        "offset": "0x3b4",
+        "type": 275,
+        "symbol": "recomp_dispatch_rows",
+        "target": "0xb3c8390"
+      },
+      {
+        "offset": "0x3b8",
+        "type": 277,
+        "symbol": "recomp_dispatch_rows",
+        "target": "0xb3c8390"
+      },
+      {
+        "offset": "0x458",
+        "type": 283,
+        "symbol": "_recomp_guest_context_v2",
+        "target": "0xa4900c8"
+      },
+      {
+        "offset": "0x490",
+        "type": 283,
+        "symbol": "lift_diag_block",
+        "target": "0xa4cf160"
+      },
+      {
+        "offset": "0x498",
+        "type": 283,
+        "symbol": "recomp_lookup_guest",
+        "target": "0xa496b60"
+      },
+      {
+        "offset": "0x4b0",
+        "type": 275,
+        "symbol": "recomp_indirect_cache",
+        "target": "0xb7397d0"
+      },
+      {
+        "offset": "0x4b4",
+        "type": 277,
+        "symbol": "recomp_indirect_cache",
+        "target": "0xb7397d0"
+      },
+      {
+        "offset": "0x574",
+        "type": 282,
+        "symbol": "_recomp_dispatch_external",
+        "target": "0xa496104"
+      }
+    ],
+    "TLS_abi_TCB_bytes": 16,
+    "object_sha256": "e02adab6889a562d8cd0d47ef1c9e39c2294086579f85f01b5d6810f2bbf7b66"
+  },
+  "linked_lookup": {
+    "status": "PASS",
+    "object_sha256": "e5521d72d9d4bccf5ab1349f868c92196968912907fbd16c2569fc52b77bc002",
+    "entry": "0xa496b60",
+    "bytes": 308,
+    "relocations": [
+      {
+        "offset": 0,
+        "type": 275,
+        "symbol": ".bss",
+        "target": "0xb7597d0"
+      },
+      {
+        "offset": 16,
+        "type": 277,
+        "symbol": ".bss",
+        "target": "0xb7597d0"
+      },
+      {
+        "offset": 36,
+        "type": 275,
+        "symbol": "recomp_dispatch_index",
+        "target": "0xae04380"
+      },
+      {
+        "offset": 44,
+        "type": 275,
+        "symbol": "recomp_dispatch_rows",
+        "target": "0xb3c8390"
+      },
+      {
+        "offset": 60,
+        "type": 277,
+        "symbol": "recomp_dispatch_index",
+        "target": "0xae04380"
+      },
+      {
+        "offset": 64,
+        "type": 277,
+        "symbol": "recomp_dispatch_rows",
+        "target": "0xb3c8390"
+      },
+      {
+        "offset": 136,
+        "type": 277,
+        "symbol": "recomp_dispatch_rows",
+        "target": "0xb3c8390"
+      },
+      {
+        "offset": 200,
+        "type": 277,
+        "symbol": "recomp_dispatch_rows",
+        "target": "0xb3c8390"
+      },
+      {
+        "offset": 272,
+        "type": 283,
+        "symbol": "recomp_note_target",
+        "target": "0xa4902c0"
+      }
+    ]
+  },
+  "linked_rows_index": {
+    "status": "PASS",
+    "row_relocations": 75320,
+    "index_bytes": 1048576,
+    "index_sha256": "52cc7702bd0d60a2dc3b0216541067b6db7f4cb3f0b39370ce6aaa2d8e31c5b5"
+  },
+  "integration_reference": {
+    "repository": "/home/icasula/e1-spin-fastpath/src",
+    "local_commit": "dcbcc1bc2db2b521dc1c2a4ceeef293b4e28e707",
+    "remote": "31710e967d5bd15e9bf03e89605c57af3f8ee952\trefs/heads/integration/me1",
+    "tree_status": "",
+    "remote_url": "https://github.com/aignis/mele-nx2.git",
+    "no_synchronization": true,
+    "utc": "2026-12-02T01:55:18.392685+00:00",
+    "ancestry_counts_local_remote": "226\t3",
+    "explanation": "Link frozen exact I02 with immutable probe and index export in two objects; no checkout rebuild or ref synchronization",
+    "disk_free": {
+      "/mnt/c": 286617677824,
+      "/mnt/v": 337060036608,
+      "/": 805270257664
+    }
+  },
+  "evidence": {
+    "out/night-20261201/I03-immutable-fastpath/isa-evidence-t1815/scan.py": "eefd9f0059703b31d342ff2f973576bac754c69d5dbce01654f999af8a635b1a",
+    "out/night-20261201/I03-immutable-fastpath/isa-evidence-t1815/full-elf.log": "61901e344ac365f42c832645f639397d04928137b47028c4251d63d101ccf429",
+    "out/night-20261201/I03-immutable-fastpath/isa-evidence-t1815/binding.py": "8bec44b05286a29c97f9bda13a245e2f42d0320eb938dbc97f7b224a244eed75",
+    "out/night-20261201/I03-immutable-fastpath/isa-evidence-t1815/final.py": "aedbef5aa78bc6f756099c2650582194e1dd5bc5e5bd56afc76df75c80858f99",
+    "out/night-20261201/I03-immutable-fastpath/isa-evidence-t1815/input-preservation.json": "fd1d2ae6ff2902d42a2e2b281e0c7f4ae14dfaa4618ccdb334542e61a6b374d4",
+    "out/night-20261201/I03-immutable-fastpath/isa-evidence-t1815/nro-elf-binding.json": "445b004da6b284e689a0c653c9c4166863074f08d4931b442afd554a57fdf572",
+    "out/night-20261201/I03-immutable-fastpath/isa-evidence-t1815/segment-coverage.json": "707884ba96104169d682be31db87baa6dbb36a71d98ae7bf79f780ea88475dc8",
+    "out/night-20261201/I03-immutable-fastpath/isa-evidence-t1815/linked-dispatcher.json": "744e5fa7dfc6a486e3d202d4cdad59dc3f7fc7f373810fcdfcb9f7a4a00eca44",
+    "out/night-20261201/I03-immutable-fastpath/isa-evidence-t1815/linked-table-index.json": "f66484e0ac2492f0d10435a12d863f2cf90199a2ca0b5b8e7558032eb5cf50b9",
+    "out/night-20261201/I03-immutable-fastpath/isa-evidence-t1815/libgcc-final.json": "19328e1f6e5c84a1885759ff33357b6d1c118acd4e79e4f1aff7da02792e0ad2",
+    "out/night-20261201/I03-immutable-fastpath/isa-evidence-t1815/immutable.py": "d968f9bd31e717f20c124cd41b4fa0c700c7477080d30d5df9c1cf92923be562",
+    "out/night-20261201/I03-immutable-fastpath/isa-evidence-t1815/immutable-binding.json": "3ac7d1c98ce8f0a2c546e294e0a215ef6bbc5af376754da4063e183e9ef29b89",
+    "out/night-20261201/I03-immutable-fastpath/isa-evidence-t1815/inheritance.py": "f26886079fc2d134beb644426cdcde5c2b02df3c291b1a50a9c7d78f3db9ccff",
+    "out/night-20261201/I03-immutable-fastpath/isa-evidence-t1815/inheritance.json": "9ad6448b0b38e8125144206639df2d0dd4c468239343b87fcb623e080f114ed1",
+    "out/night-20261201/I03-immutable-fastpath/isa-evidence-t1815/linked-quota-dispatch.json": "9d0fee809b0ec90bf2bf65b390460c2cffc6ac950e151a3b51b40613cab5419f",
+    "out/night-20261201/I03-immutable-fastpath/isa-evidence-t1815/publish.py": "4339f392635adbe8bdd9814f0a5e4f9e7838ed9d1462e67e5251ef0cd555ca2a",
+    "out/night-20261201/I03-immutable-fastpath/isa-evidence-t1815/isa.json": "59b0c293f36ca10778b94aea3b0e3bfeeb17c2546ddd4f69a904c5370a366ec2",
+    "out/night-20261201/I03-immutable-fastpath/isa-evidence-t1815/coverage.json": "35e80b1bbc0e21d6b05a633aa85b962d11ade30335eefbd0f4e71d7afa062709",
+    "out/night-20261201/I03-immutable-fastpath/isa-evidence-t1815/raw-word-scan.json": "6a2f4b0f64e5eb3e28ab04a4d323162e6424d9736e6da82537bc3a0a5b061f66",
+    "out/night-20261201/I03-immutable-fastpath/isa-evidence-t1815/__arm_za_disable.dis": "8e07e0984511a4b4288902872943c39f963b2534352bff244b881614ba69d539",
+    "out/night-20261201/I03-immutable-fastpath/isa-evidence-t1815/__arm_tpidr2_save.dis": "3816251dac32d7c62d5bbeb6ed39adeff250e9cd77127c897abea0aa47bc21d0",
+    "out/night-20261201/I03-immutable-fastpath/isa-evidence-t1815/guards.json": "96a62b805a778711b2737622c15ddf9706b8f3d6475abab340b2e0ad9e549dd6"
+  },
+  "candidate_modified": false,
+  "physical_validation": false,
+  "limits": [
+    "ISA compatibility only; no physical startup/performance, functional or weak-order proof",
+    "PARTIAL_DIAGNOSTIC inherited source-object provenance; no global PASS",
+    "20 SME/SVE observations exclusively in readonly-zero guarded libgcc helpers; no unwinder cntd exception",
+    "First 128 NRO bytes are generated header; remaining mapped bytes and zero alignment padding match ELF",
+    "Independent semantic/startup review separate; no compilation, link, repeated functional banks or FTP"
+  ]
+}

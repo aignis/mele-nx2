@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "base": "I02",
+  "unchanged_inputs": 544,
+  "LOAD_count": 554,
+  "dispatcher_sha256": "e5521d72d9d4bccf5ab1349f868c92196968912907fbd16c2569fc52b77bc002",
+  "all_DMB_preserved_by_exact_corpus_hash": true
+}
