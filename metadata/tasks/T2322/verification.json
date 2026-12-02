@@ -1,0 +1,125 @@
+{
+  "task": "T2322",
+  "sha256": "cec8b768e253bff5da1c700c7c459846407f3fab3e630f5ad12def0022234296",
+  "ISA_result_sha256_verified": "5615f861829c2034e4f4802877c0cf5de497f5abde910f93237b9205b243382f",
+  "receipts": {
+    "ISA": {
+      "task": "T2317",
+      "supersedes_wait": "T2311",
+      "status": "PASS_ISA_ONLY_INCREMENTAL",
+      "candidate": "out/t2309-f3/F3-paridad-ME1.nro",
+      "sha256": "cec8b768e253bff5da1c700c7c459846407f3fab3e630f5ad12def0022234296",
+      "size": 171446328,
+      "result": "out/t2309-f3/isa-t2317.json",
+      "result_sha256": "5615f861829c2034e4f4802877c0cf5de497f5abde910f93237b9205b243382f",
+      "recipe": "wsl -d Ubuntu -- python3 <Linux checkout path>/scripts/t2317/run.py",
+      "dependencies": "Existing scripts/t2041 ELF/archive/binding helpers, existing ISA auditor hash0c40c3f946e7d863f2bb951fa408d0171466e9a19cee81f743f4b6405913984c; materialize using scripts/t2176/materialize_auditor.py if missing. Retain F2 T2181 artifacts/ISA T2176 and all selected input paths.",
+      "baseline": "F2 T2181; accredited ISA T2176",
+      "baseline_ISA_sha256": "ccb764cb8240218f750560ae4c4bdbf2c581d6fc7ed1f54cb384f42f22113bd2",
+      "ordered_LOAD_count": 556,
+      "unique_inputs": 553,
+      "changed_objects": 515,
+      "unchanged_direct_inputs": 38,
+      "corpus_objects": 466,
+      "corpus_changed": 465,
+      "corpus_identical": "guest_modules_synth.o",
+      "runtime_support_changed": 49,
+      "dispatch_changed": 1,
+      "dispatch_mtp_soft": true,
+      "decoded_words": 38468826,
+      "guards": {
+        "readonly_zero": true,
+        "address": "0x9cc9bc8",
+        "proofs": [
+          {
+            "symbol": "__arm_za_disable",
+            "entry": "0x939cd50",
+            "guard_address": "0x9cc9bc8",
+            "branch_to_ret": "0x939cd7c"
+          },
+          {
+            "symbol": "__arm_tpidr2_save",
+            "entry": "0x939cd80",
+            "guard_address": "0x9cc9bc8",
+            "branch_to_ret": "0x939ce04"
+          }
+        ]
+      },
+      "scope": "All515 changed objects audited, including465 generated code objects, dispatch and49 runtime/support.38 identical direct inputs inherited by hash; renderer archive unchanged. Two new OFF capture objects accounted. Every changed executable input section mapped to target executable LOAD ranges or accounted discarded.",
+      "limits": [
+        "Every changed object disassembled; unchanged inputs inherited by hash from F2 baseline; no repeated full ELF disassembly",
+        "No global source-to-object provenance or semantic equivalence claim",
+        "Map sections and final executable LOAD ranges bind changed objects/relocations; not complete control-flow proof",
+        "ISA only; no functional review, CPU/memory or physical gain claim; no compiler invoked"
+      ],
+      "validation": "Five scripts syntax and git diff --check PASS; no compile or functional review performed"
+    },
+    "review": {
+      "task": "T2320",
+      "review_task": "T2318",
+      "review_repeated": false,
+      "candidate_commit": "cf3bddd097a41e6b62824f06518a0c8e1d553d33",
+      "source_commit": "db8e7046bf8e7958acd2f90ae532f7238aaae64f",
+      "artifact": "out/t2309-f3/F3-paridad-ME1.nro",
+      "sha256": "cec8b768e253bff5da1c700c7c459846407f3fab3e630f5ad12def0022234296",
+      "bytes": 171446328,
+      "verdict": "PASS_CANDIDATE_CONDITIONAL_ON_PARALLEL_ISA_AND_CFG0",
+      "scope": "Single review T2318: regenerated corpus, recovered JumpTables, selected runtime OFF, ABI/overlay/TLS and preserved Normandy/THOR-2 evidence. No repeated ISA.",
+      "evidence": [
+        "metadata/tasks/T2309/verification.json",
+        "metadata/tasks/T2309/recipe.json",
+        "out/t2273-jump-metadata/delivery-manifest.json",
+        "out/t2273-jump-metadata/inventory.json",
+        "out/t2305-f3-semantic/result.json",
+        "out/t2310-f3-thor2/result.json",
+        "out/t2310-f3-thor2/comparison.json"
+      ],
+      "review_observations": {
+        "selected_corpus": 466,
+        "dispatch": 1,
+        "recompiled_corpus_objects": 270,
+        "preserved_after_source_object_equivalence": 196,
+        "recovered_sites": 8300,
+        "runtime_OFF_objects": 55,
+        "link_inputs_hashed": 537,
+        "response_files_hashed": 1,
+        "runtime_soft_tls_flag": 49,
+        "runtime_without_TLS": 5,
+        "runtime_explicit_Switch_TLS_assembly": 1,
+        "dispatch_soft_tls": true,
+        "Normandy_typed_stable_seconds": 64,
+        "Thor_same_ELF_stable_seconds": 215,
+        "Thor_ELF_sha256": "7d26caaae3b0a36f91a644b5f702deae7396467ca70a1c5e69a31c1a9079743c",
+        "Thor_windows": "30s stabilization and3x60s",
+        "SubmitFlip_requests_per_s_mean": 21.94784100597811,
+        "SubmitFlip_requests_per_s_sd": 0.09639320815092327,
+        "cpu_main_ms_per_frame_mean": 29.021304761144428,
+        "cpu_draw_ms_per_frame_mean": 34.3279280960622
+      },
+      "limits": [
+        "QEMU64 is a directed native-versus-fresh-corpus table-dispatch excerpt bank, not whole-harness or whole-corpus equivalence. Exhaustive PF/AF equivalence is not accredited.",
+        "465 numbered chunks plus synthetic guest_modules_synth complete466; synthetic historical body is preserved, not rediscovered from an x86 stream.",
+        "Generator reports vcs.modified=true; tracked source/module blob checks have explicitly bounded scope and do not establish an unqualified clean-binary provenance claim.",
+        "196 objects were retained after exact regenerated-source/object comparison, not recompiled in this task.",
+        "Generated imports/platform support and F2 renderer are inherited and conserved by hash, not globally renewed source-to-object provenance.",
+        "Thor uses preserved Linux CPU-bank ELF, not the Switch NRO/platform runtime. Typed Normandy restoration and CPU measurements do not validate Switch graphics, physical correctness or physical performance.",
+        "SubmitFlip requests are not rendered FPS. Differences versus historical phases include intervening changes; no isolated parity gain or causal attribution.",
+        "Retired HLE/fast-HLE/lookup per-frame counters are unavailable (null), not zero.",
+        "Physical Switch validation remains pending; no optimization acceptance is declared."
+      ],
+      "handoff": {
+        "recipient": "E2",
+        "operation": "Integrate metadata/tasks/T2320/review.json selectively",
+        "FTP": "Receipt integration is not FTP-blocking once parallel ISA and existing mandatory gates pass."
+      },
+      "repository": "V:\\masseffect\\me1-sw2",
+      "delivery_branch": "entrega/2320-f3-review",
+      "disk_free_bytes_at_publication": {
+        "C:/": 246465454080,
+        "V:/": 244078870528
+      }
+    }
+  },
+  "compiled": false,
+  "NRO_changed": false
+}

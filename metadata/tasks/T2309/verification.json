@@ -1,6 +1,6 @@
 {
   "task": "T2309",
-  "status": "CANDIDATE_PENDING_REVIEW_ISA",
+  "status": "CANDIDATE_REVIEW_ISA_PASS_PHYSICAL_PENDING",
   "source_commit": "db8e7046bf8e7958acd2f90ae532f7238aaae64f",
   "link": "PASS",
   "check_nro": "PASS_STRUCTURAL",
@@ -49,8 +49,16 @@
     "console_state": "NOT_INSPECTED_NO_FTP",
     "evidence": "metadata/t2169/verification.json; metadata/tasks/T2175/receipt.json"
   },
-  "ISA": "PENDING",
-  "review": "PENDING",
+  "ISA": {
+    "status": "PASS_ISA_ONLY_INCREMENTAL",
+    "receipt": "metadata/t2317/verification.json",
+    "commit": "7101d3f1f58cc26321ce5c22b9cf41e3cbaada29"
+  },
+  "review": {
+    "status": "PASS_CANDIDATE_CONDITIONAL_ON_PARALLEL_ISA_AND_CFG0",
+    "receipt": "metadata/tasks/T2320/review.json",
+    "commit": "1bdcc33a1f3814903868eefd47f32f49969a045e"
+  },
   "runtime_OFF": true,
   "diagnostic_symbols": false,
   "corpus_objects": 466,
@@ -136,5 +144,7 @@
   },
   "optimization_accepted": false,
   "provenance_limit": "Fresh runtime and corpus receipts. Inherited generated imports/platform support and renderer frozen by hash; no complete provenance PASS claimed.",
-  "whole_harness_QEMU": "NOT_RUN; directed64 only"
+  "whole_harness_QEMU": "NOT_RUN; directed64 only",
+  "physical_validation": "PENDING",
+  "FTP": "AUTHORIZED; receipt integration does not block"
 }
