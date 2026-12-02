@@ -1,0 +1,200 @@
+{
+  "task": "T2228",
+  "audited_commit": "a6d26d854233fb85495d9f2f00f38d5c115bff9e",
+  "capacity": 16384,
+  "event_bytes": 64,
+  "storage_bytes": 1179648,
+  "budget_events_s_for_60s": 273.06666666666666,
+  "budget_events_s_for_180s": 91.02222222222223,
+  "windows": [
+    {
+      "seq": [
+        3,
+        10
+      ],
+      "measured_seconds": 36.473,
+      "measured_frames_s": 28.130397828530693,
+      "measured_gpu_submits": 7252,
+      "measured_gpu_submits_s": 198.83201272173937,
+      "submit_pair_events_s": 397.66402544347875,
+      "structural_submit_pair_plus_frame_idle_pairs_s": 510.1856167576015,
+      "conditional_events_for_60s_at_same_rates": 30611.13700545609,
+      "conditional_events_for_180s_at_same_rates": 91833.41101636828,
+      "conditional_capacity_seconds_submit_pairs_only": 41.20060893546608,
+      "conditional_capacity_seconds_structural_subset": 32.113802235597596,
+      "total_trace_rate": null,
+      "guaranteed_lossless_wall_seconds": null
+    },
+    {
+      "seq": [
+        21,
+        29
+      ],
+      "measured_seconds": 41.92300000000001,
+      "measured_frames_s": 26.834911623691045,
+      "measured_gpu_submits": 8007,
+      "measured_gpu_submits_s": 190.99301099635042,
+      "submit_pair_events_s": 381.98602199270084,
+      "structural_submit_pair_plus_frame_idle_pairs_s": 489.325668487465,
+      "conditional_events_for_60s_at_same_rates": 29359.5401092479,
+      "conditional_events_for_180s_at_same_rates": 88078.6203277437,
+      "conditional_capacity_seconds_submit_pairs_only": 42.89162183089797,
+      "conditional_capacity_seconds_structural_subset": 33.48281329823536,
+      "total_trace_rate": null,
+      "guaranteed_lossless_wall_seconds": null
+    },
+    {
+      "seq": [
+        35,
+        42
+      ],
+      "measured_seconds": 36.66,
+      "measured_frames_s": 4.964539007092199,
+      "measured_gpu_submits": 1456,
+      "measured_gpu_submits_s": 39.71631205673759,
+      "submit_pair_events_s": 79.43262411347519,
+      "structural_submit_pair_plus_frame_idle_pairs_s": 99.29078014184398,
+      "conditional_events_for_60s_at_same_rates": 5957.446808510639,
+      "conditional_events_for_180s_at_same_rates": 17872.34042553192,
+      "conditional_capacity_seconds_submit_pairs_only": 206.26285714285711,
+      "conditional_capacity_seconds_structural_subset": 165.0102857142857,
+      "total_trace_rate": null,
+      "guaranteed_lossless_wall_seconds": null
+    },
+    {
+      "seq": [
+        55,
+        60
+      ],
+      "measured_seconds": 26.213,
+      "measured_frames_s": 5.455308434746118,
+      "measured_gpu_submits": 1145,
+      "measured_gpu_submits_s": 43.68061648800214,
+      "submit_pair_events_s": 87.36123297600427,
+      "structural_submit_pair_plus_frame_idle_pairs_s": 109.18246671498875,
+      "conditional_events_for_60s_at_same_rates": 6550.948002899325,
+      "conditional_events_for_180s_at_same_rates": 19652.844008697975,
+      "conditional_capacity_seconds_submit_pairs_only": 187.54314061135372,
+      "conditional_capacity_seconds_structural_subset": 150.06072396925228,
+      "total_trace_rate": null,
+      "guaranteed_lossless_wall_seconds": null
+    }
+  ],
+  "all_event_classes": [
+    [
+      "BridgeEnter/Exit",
+      "2 per video_core submit ingress"
+    ],
+    [
+      "Enqueue",
+      "1 per successful GFX/ASC publication"
+    ],
+    [
+      "Notify",
+      "every instrumented CV notify_all / sync-command semaphore release, including worker exit and partial publication"
+    ],
+    [
+      "QueueWaitBegin/End",
+      "2 per CP outer predicate-wait wrapper, even when predicate already true"
+    ],
+    [
+      "CpEnter/Exit",
+      "2 per coroutine resume, including repeated PM4 polling/yields; no measured rate or finite per-frame bound"
+    ],
+    [
+      "CpComplete",
+      "1 per completed FIFO marker"
+    ],
+    [
+      "TicketWaitBegin/End",
+      "2 per retained-owner admission/drain wait"
+    ],
+    [
+      "IdleWaitBegin/End",
+      "2 per WaitGpuIdle, includes present and other drains"
+    ],
+    [
+      "SubmitEnter/Exit",
+      "2 per instrumented Scheduler::SubmitExecution"
+    ],
+    [
+      "FenceWaitBegin/End",
+      "2 per wrapper, global gate wait or pending-op timeout attempt"
+    ],
+    [
+      "FrameEnter/Exit",
+      "2 per present invocation"
+    ],
+    [
+      "CommandEnter/Exit",
+      "2 per queued callback execution"
+    ],
+    [
+      "PublishFailed",
+      "1 per partial owned publication failure"
+    ],
+    [
+      "CommandWaitBegin/End",
+      "2 per synchronous SendCommand semaphore wait"
+    ]
+  ],
+  "drain": {
+    "read_exists": true,
+    "reclaims": false,
+    "file_IO": false,
+    "cost_log": "out/t2228-capacity/read-capacity.log",
+    "host_only": true,
+    "limits": "Microbenchmark copies committed immutable records to another memory buffer; no Switch, contention or SD IO cost accredited."
+  },
+  "duration": {
+    "guaranteed_wall_seconds": null,
+    "reason": "No physical counts for CP resumes/queue wakes/callbacks/fence retry loops; no runtime disarm; no admission bound per second.",
+    "safe_record_budget": 16384,
+    "off_windows": "Compile-time OFF emits zero records; current compiled-ON disarmed phase emits none until arm but cannot disarm afterward."
+  },
+  "recipe_E1_E2": [
+    "Do not certify current T2217 for same-process OFF60/ON60/OFF60: it has no stop API.",
+    "Keep F2 control/F3/F2a untouched; current diagnostic remains a separate candidate.",
+    "Apply no code from this task: review proposed-delta.json first.",
+    "Once stop/seal is authorized and implemented: steady scene -> OFF60 -> Arm -> ON60 -> Stop -> wait sealed -> OFF60; keep monotonic boundaries, all-thread CPU inventory, attempts/lost/holes and observer counters for each phase.",
+    "Reject ON window with lost>0, missing rows, unmatched boundary coverage or observer inconsistency. Do not compute a lossless trace or comparable speedup from its prefix.",
+    "If 3 ON windows of60s are intended, current single buffer must not be reused across them; separate fresh launches or an authorized safe reset/reusable drain are needed."
+  ],
+  "cautions": [
+    "Structural counts are a subset/scenario using observed rates, not measured total trace emission or a guarantee of future cadence.",
+    "Sample boundary skew can add/remove a few paired events.",
+    "CP coroutine PM4 yields may generate far more events at unchanged FPS; no total-rate estimate has been invented."
+  ],
+  "delta": {
+    "status": "PROPOSED_ONLY_NOT_IMPLEMENTED",
+    "reason": "Current trace cannot return capture OFF or seal capture; Read never reclaims capacity.",
+    "minimal_control_change": [
+      "Replace the trace-only armed flag with a closed-bit/inflight gate and a once-started flag; preserve compile-time OFF.",
+      "Producer: check closed; fetch_add inflight; recheck closed; if closed rollback without writing. Otherwise publish existing event and decrement inflight on every exit. No spinning, allocation, game lock or change to synchronization predicates.",
+      "Export stop: set closed bit; export status inflight/sealed. Runtime polls outside renderer locks until inflight=0 before treating next as final. Never reset/reuse slots while any producer is live.",
+      "Keep one ON interval per process and no rearm/reset. OFF->ON->OFF controls capture only; compiled-ON OFF baseline still includes ID/context bookkeeping.",
+      "Rebenchmark added trace-gate atomics and reader/IO observer separately before measurement. This control delta alone does not guarantee 60s fits."
+    ],
+    "capacity_decision": "To guarantee lossless 60s under unbounded CP resume event rate, neither a guessed capacity nor periodic Read is sufficient. A bounded reusable drain protocol or an explicit defensible event-rate bound is additionally required; that is a separate proposed change, not implemented here.",
+    "smallest_no_production_change_recipe": "Use independent launches to restore OFF. Current full 60s ON may be accepted only post hoc if lost=0, all reserved rows committed and boundary coverage accredited; do not promise it beforehand. A short pilot is exploratory, not a certified safe duration."
+  },
+  "base_commit": "83b78f217f0637281f43d2f78bc9f13a157df43d",
+  "artifacts": {
+    "read-capacity.log": {
+      "path": "out/t2228-capacity/read-capacity.log",
+      "sha256": "7edb8b6d37cdb0f761693209d82546673a7f409777f3fed133452c9c1e2854c7"
+    },
+    "command.json": {
+      "path": "out/t2228-capacity/command.json",
+      "sha256": "b9e8c3b9f131f6da30aef35f6198a239628dc62c4be303051061fdf74131e627"
+    },
+    "analysis.json": {
+      "path": "out/t2228-capacity/analysis.json",
+      "sha256": "4642f6f2fdbf1e817350658d9c2bbd8d3a148bd5d73bdc1bbea295c803e12773"
+    },
+    "proposed-delta.json": {
+      "path": "out/t2228-capacity/proposed-delta.json",
+      "sha256": "04c35deb89a9f4802ac919e1b77e94329b4b88929b67d4527e1171230f2339e3"
+    }
+  }
+}
