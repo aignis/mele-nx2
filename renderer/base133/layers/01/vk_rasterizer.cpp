@@ -1,4 +1,6 @@
 #include "video_core/renderer_vulkan/renderer_object_diagnostics.h"
+#include "common/elf_info.h"
+#include "video_core/renderer_vulkan/submit_draw_config.h"
 #include "candidate115.h"
 #include "t1285_snapshot.h"
 #include "t633_resolution_measure.h"
@@ -55,7 +57,8 @@ Rasterizer::Rasterizer(const Instance& instance_, Scheduler& scheduler_,
       buffer_cache{instance, scheduler, liverpool_, texture_cache, page_manager},
       texture_cache{instance, scheduler, liverpool_, buffer_cache, page_manager},
       liverpool{liverpool_}, memory{Core::Memory::Instance()},
-      pipeline_cache{instance, scheduler, liverpool} {
+      pipeline_cache{instance, scheduler, liverpool},
+      submit_draw_interval{SubmitDrawConfig::Load(Common::ElfInfo::Instance().GameSerial())} {
     dirty_scanner.Bind(
         this,
         [](Rasterizer* r, VAddr a, u64 n) { return r->InvalidateMemory(a, n); },
@@ -221,6 +224,7 @@ void Rasterizer::EliminateFastClear() {
 }
 
 void Rasterizer::Draw(bool is_indexed, u32 index_offset) {
+    FlushPeriodically();
     Candidate115::Preparation preparation115{scheduler};
     T1285::Preparation snapshot_preparation;
     T8::Profile::CpScope pm4_timer{T8::Profile::cp_pm4_ns};
@@ -284,6 +288,7 @@ void Rasterizer::Draw(bool is_indexed, u32 index_offset) {
 
 void Rasterizer::DrawIndirect(bool is_indexed, VAddr arg_address, u32 offset, u32 stride,
                               u32 max_count, VAddr count_address) {
+    FlushPeriodically();
     Candidate115::Preparation preparation115{scheduler};
     T1285::Preparation snapshot_preparation;
     T8::Profile::CpScope pm4_timer{T8::Profile::cp_pm4_ns};
@@ -383,6 +388,7 @@ void Rasterizer::DrawIndirect(bool is_indexed, VAddr arg_address, u32 offset, u3
 }
 
 void Rasterizer::DispatchDirect() {
+    FlushPeriodically();
     Candidate115::Preparation preparation115{scheduler};
     T1285::Preparation snapshot_preparation;
     T8::Profile::CpScope pm4_timer{T8::Profile::cp_pm4_ns};
@@ -425,6 +431,7 @@ void Rasterizer::DispatchDirect() {
 }
 
 void Rasterizer::DispatchIndirect(VAddr address, u32 offset, u32 size) {
+    FlushPeriodically();
     Candidate115::Preparation preparation115{scheduler};
     T1285::Preparation snapshot_preparation;
     T8::Profile::CpScope pm4_timer{T8::Profile::cp_pm4_ns};
@@ -466,6 +473,19 @@ void Rasterizer::DispatchIndirect(VAddr address, u32 offset, u32 size) {
     DebugState.IncDispatch();
 
     ResetBindings();
+}
+
+void Rasterizer::FlushPeriodically() {
+    if (submit_draw_interval == 0) {
+        return;
+    }
+    if (const u64 tick = scheduler.CurrentTick(); tick != last_submit_tick) {
+        last_submit_tick = tick;
+        draws_since_submit = 0;
+    }
+    if (++draws_since_submit >= submit_draw_interval) {
+        Flush();
+    }
 }
 
 u64 Rasterizer::Flush() {
@@ -1719,7 +1739,8 @@ Rasterizer::Rasterizer(const Instance& instance_, Scheduler& scheduler_,
       buffer_cache{instance, scheduler, liverpool_, texture_cache, page_manager},
       texture_cache{instance, scheduler, liverpool_, buffer_cache, page_manager},
       liverpool{liverpool_}, memory{Core::Memory::Instance()},
-      pipeline_cache{instance, scheduler, liverpool} {
+      pipeline_cache{instance, scheduler, liverpool},
+      submit_draw_interval{SubmitDrawConfig::Load(Common::ElfInfo::Instance().GameSerial())} {
     dirty_scanner.Bind(
         this,
         [](Rasterizer* r, VAddr a, u64 n) { return r->InvalidateMemory(a, n); },
@@ -1885,6 +1906,7 @@ void Rasterizer::EliminateFastClear() {
 }
 
 void Rasterizer::Draw(bool is_indexed, u32 index_offset) {
+    FlushPeriodically();
     Candidate115::Preparation preparation115{scheduler};
     T1285::Preparation snapshot_preparation;
     RENDERER_TRACE;
@@ -1942,6 +1964,7 @@ void Rasterizer::Draw(bool is_indexed, u32 index_offset) {
 
 void Rasterizer::DrawIndirect(bool is_indexed, VAddr arg_address, u32 offset, u32 stride,
                               u32 max_count, VAddr count_address) {
+    FlushPeriodically();
     Candidate115::Preparation preparation115{scheduler};
     T1285::Preparation snapshot_preparation;
     RENDERER_TRACE;
@@ -2034,6 +2057,7 @@ void Rasterizer::DrawIndirect(bool is_indexed, VAddr arg_address, u32 offset, u3
 }
 
 void Rasterizer::DispatchDirect() {
+    FlushPeriodically();
     Candidate115::Preparation preparation115{scheduler};
     T1285::Preparation snapshot_preparation;
     RENDERER_TRACE;
@@ -2072,6 +2096,7 @@ void Rasterizer::DispatchDirect() {
 }
 
 void Rasterizer::DispatchIndirect(VAddr address, u32 offset, u32 size) {
+    FlushPeriodically();
     Candidate115::Preparation preparation115{scheduler};
     T1285::Preparation snapshot_preparation;
     RENDERER_TRACE;
@@ -2109,6 +2134,19 @@ void Rasterizer::DispatchIndirect(VAddr address, u32 offset, u32 size) {
     DebugState.IncDispatch();
 
     ResetBindings();
+}
+
+void Rasterizer::FlushPeriodically() {
+    if (submit_draw_interval == 0) {
+        return;
+    }
+    if (const u64 tick = scheduler.CurrentTick(); tick != last_submit_tick) {
+        last_submit_tick = tick;
+        draws_since_submit = 0;
+    }
+    if (++draws_since_submit >= submit_draw_interval) {
+        Flush();
+    }
 }
 
 u64 Rasterizer::Flush() {
