@@ -3,7 +3,7 @@ import io, json, pathlib, subprocess, tarfile, hashlib
 R=pathlib.Path.cwd(); O=pathlib.Path('V:/masseffect/me1-sw2/out/t2003-f2-diagnostics')
 O.mkdir(parents=True,exist_ok=True)
 commit=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
-data=subprocess.check_output(['git','archive',commit,'renderer/base133','scripts/t2003','scripts/t1987/compile_with_receipt.py'])
+data=subprocess.check_output(['git','-c','core.autocrlf=false','archive',commit,'renderer/base133','scripts/t2003','scripts/t1987/compile_with_receipt.py'])
 with tarfile.open(fileobj=io.BytesIO(data)) as t:t.extractall(O/'source',filter='data')
 plan=json.loads(pathlib.Path('V:/masseffect/me1-sw2/out/t1958-rebuild/replay-plan.json').read_text())
 units=[u for u in plan['units'] if any(n in u['unit'] for n in ['vk_rasterizer.cpp','vk_pipeline_cache.cpp','vk_scheduler.cpp'])]
