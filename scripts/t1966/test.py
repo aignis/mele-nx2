@@ -1,6 +1,6 @@
 from pathlib import Path
 import subprocess,json,hashlib,sys
-W=Path('/mnt/v/masseffect/wt-e1-native-compose');R=Path('/mnt/v/masseffect/me1-sw2');O=R/'out/t1966-thor-1g';T=Path('/tmp/me1-build/t1966');D=W/'scripts/t1966';C=sys.argv[1];m=json.loads((O/'manifest.json').read_text());binary_sha=m['binary']['sha256'];O.mkdir(exist_ok=True);T.mkdir(parents=True,exist_ok=True)
+W=Path('/mnt/v/masseffect/wt-e1-native-compose');R=Path('/mnt/v/masseffect/me1-sw2');O=R/'out/t1966-thor-1g-continuation';T=Path('/tmp/me1-build/t1966');D=W/'scripts/t1966';C=sys.argv[1];m=json.loads((O/'manifest.json').read_text());binary_sha=m['binary']['sha256'];O.mkdir(exist_ok=True);T.mkdir(parents=True,exist_ok=True)
 for p in D.iterdir():
  if p.suffix in [".c",".h"]:assert p.read_bytes()==subprocess.check_output(['git','-C',str(R),'show',C+':scripts/t1966/'+p.name]),p
 cmd=['aarch64-linux-gnu-gcc','-static','-O1','-g',str(D/'test.c'),'-o',str(T/'test')];subprocess.run(cmd,check=True)

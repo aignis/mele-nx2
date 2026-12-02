@@ -11,7 +11,7 @@ void t1964_cut(const char *p){(void)p;}
 #include <unistd.h>
 #include <assert.h>
 #include <sys/wait.h>
-#include "../../runtime/switch/source/lift_guest_arena.h"
+#include "lift_guest_arena.h"
 #include "witness.h"
 uint8_t *guest;
 int me1_current_slot(void){return -1;}

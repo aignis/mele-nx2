@@ -1,6 +1,6 @@
 from pathlib import Path
 import subprocess,json,sys
-W=Path('/mnt/v/masseffect/wt-e1-native-compose');R=Path('/mnt/v/masseffect/me1-sw2');O=R/'out/t1966-thor-1g';T=Path('/tmp/me1-build/t1966');D=W/'scripts/t1966';C=sys.argv[1]
+W=Path('/mnt/v/masseffect/wt-e1-native-compose');R=Path('/mnt/v/masseffect/me1-sw2');O=R/'out/t1966-thor-1g-continuation';T=Path('/tmp/me1-build/t1966');D=W/'scripts/t1966';C=sys.argv[1]
 assert (D/'task_test.c').read_bytes()==subprocess.check_output(['git','-C',str(R),'show',C+':scripts/t1966/task_test.c'])
 wraps=['lift_heap_free','lift_heap_malloc','lift_heap_calloc','lift_heap_memalign','lift_heap_realloc','lift_heap_dispatch','lift_fast_heap_malloc','lift_fast_heap_calloc','lift_fast_heap_realloc']
 cmd=['aarch64-linux-gnu-gcc','-static','-pthread','-O1','-g','-ffixed-x26','-ffixed-x28',str(D/'task_test.c'),str(O/'heap_probe.o'),str(O/'lift_heap.o'),str(O/'task_probe.o'),str(R/'out/t1931-thor133/objects/lift_heap_core.o'),'-o',str(T/'task_test')]+['-Wl,--wrap='+x for x in wraps];subprocess.run(cmd,check=True)

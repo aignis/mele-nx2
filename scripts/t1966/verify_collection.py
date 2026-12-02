@@ -1,6 +1,6 @@
 from pathlib import Path
 import json,subprocess,hashlib,shlex,datetime
-O=Path('V:/masseffect/me1-sw2/out/t1966-thor-1g');remote=(O/'game-attempt.launched').read_text().strip();adb='C:/Users/halco/AppData/Local/Android/Sdk/platform-tools/adb.exe'
+O=Path('V:/masseffect/me1-sw2/out/t1966-thor-1g-continuation');remote=(O/'game-attempt.launched').read_text().strip();adb='C:/Users/halco/AppData/Local/Android/Sdk/platform-tools/adb.exe'
 files=[(p,remote+'/savedata/'+p.relative_to(O/'device/savedata-after').as_posix()) for p in (O/'device/savedata-after').rglob('*') if p.is_file()]
 files += [(O/'device/startup.log.gz',remote+'/startup.log.gz'),(O/'device/trap-guard.jsonl',remote+'/trap-guard.jsonl'),(O/'device/application-witness.jsonl',remote+'/application-witness.jsonl'),(O/'device/world-witness.jsonl',remote+'/world-witness.jsonl')]
 files=[(local,r) for local,r in files if local.stat().st_size or local.name=='trap-guard.jsonl']

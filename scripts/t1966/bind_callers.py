@@ -1,6 +1,6 @@
 from pathlib import Path
 import hashlib,json,struct
-R=Path('V:/masseffect/me1-sw2');O=R/'out/t1966-thor-1g';g=R/'out/lift/guest_image.bin';b=g.read_bytes();assert hashlib.sha256(b).hexdigest()==json.loads((R/'out/t1931-thor133/startup-proof.json').read_text())['guest_image']['sha256']
+R=Path('V:/masseffect/me1-sw2');O=R/'out/t1966-thor-1g-continuation';g=R/'out/lift/guest_image.bin';b=g.read_bytes();assert hashlib.sha256(b).hexdigest()==json.loads((R/'out/t1931-thor133/startup-proof.json').read_text())['guest_image']['sha256']
 assert b[0x164a280:0x164a28b]==bytes.fromhex('554889e589f7e8f5ab6a00')
 a=json.loads((O/'live-owners.json').read_text());rows=[]
 for x in a['by_caller'][:12]:

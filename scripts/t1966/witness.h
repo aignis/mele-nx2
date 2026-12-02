@@ -6,6 +6,7 @@ extern void t1964_cut(const char *);
 #include <fcntl.h>
 #include <errno.h>
 #include "decode.h"
+#include <time.h>
 extern int me1_current_slot(void);
 static volatile sig_atomic_t t1948_done;
 static unsigned t1957_order, t1957_neutral;
@@ -48,6 +49,21 @@ static void t1957_snapshot(unsigned pc,ucontext_t *u) {
  if(rbp) {t1957_dump(f,"frame",rbp-0x170,0x170);uint64_t arg=t1957_q(rbp-0x108);t1957_dump(f,"url_argument",arg,256);t1957_dump(f,"url_argument_text",t1957_q(arg),256);uint64_t original=t1957_q(rbp-0x100);t1957_dump(f,"original_url",original+0x880,0xc0);uint64_t options=t1957_q(original+0x918);t1957_dump(f,"url_options",options,256);for(int i=0;i<8;i++){char label[32];snprintf(label,sizeof label,"url_option_%d",i);t1957_dump(f,label,t1957_q(options+16*i),128);}}
  if(u){t1957_dump(f,"r15_source",u->uc_mcontext.regs[15],0x500);t1957_dump(f,"rbx_destination",u->uc_mcontext.regs[20],0xc0);}
  fprintf(f,"}\n");fclose(f);dprintf(1,"T1957_EVENT order=%u slot=%d guest_pc=0x%x W=0x%llx source=0x%llx neutral=%u\n",t1957_order,me1_current_slot(),pc,(unsigned long long)world,(unsigned long long)source,t1957_neutral);
+}
+/* Observation-only extension: BIOA neutral reads cannot end a restoration test.
+ * Require the same decoded Normandy world and neutral pad over 30 wall seconds. */
+static void t1966_check_stability(void) {
+ static uint64_t same_world;static time_t since;struct timespec now;
+ uint64_t world=t1957_q(0x275a880);struct world_result r=wdecode(t1948_read,LIFT_GUEST_SIZE,world);
+ const char *root=r.valid?r.nodes[r.count-1].name:"";
+ if(clock_gettime(CLOCK_MONOTONIC,&now))return;
+ if(!r.valid || strcmp(root,"MapNOR01")){same_world=0;since=0;return;}
+ if(same_world!=world){same_world=world;since=now.tv_sec;dprintf(1,"T1966_NORMANDY_CANDIDATE W=0x%llx neutral=%u\n",(unsigned long long)world,t1957_neutral);return;}
+ if(now.tv_sec-since<30)return;
+ t1957_snapshot(0,0);
+ FILE *f=fopen("normandy-stability.json","w");if(!f)_exit(156);
+ fprintf(f,"{\"world\":\"0x%llx\",\"root\":\"MapNOR01\",\"elapsed_seconds\":%lld,\"neutral_count\":%u,\"script_disabled\":true}\n",(unsigned long long)world,(long long)(now.tv_sec-since),t1957_neutral);fclose(f);
+ dprintf(1,"T1966_STABLE W=0x%llx elapsed=%lld neutral=%u\n",(unsigned long long)world,(long long)(now.tv_sec-since),t1957_neutral);_exit(0);
 }
 /* Supported displacement is only MOVZ (32/64) or ORR Xd,XZR,Xm (MOV).
  * Neither writes NZCV or memory; all other instructions fail closed. */

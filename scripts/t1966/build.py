@@ -1,7 +1,7 @@
 """Expanded Thor-only layout over T1964; corpus, savedata and guards retained."""
 from pathlib import Path
 import sys,json,hashlib,subprocess,shutil,importlib.util,collections
-R=Path('/mnt/v/masseffect/me1-sw2');W=Path('/mnt/v/masseffect/wt-e1-native-compose');O=R/'out/t1966-thor-1g';T=Path('/tmp/me1-build/t1966');C=sys.argv[1]
+R=Path('/mnt/v/masseffect/me1-sw2');W=Path('/mnt/v/masseffect/wt-e1-native-compose');O=R/'out/t1966-thor-1g-continuation';T=Path('/tmp/me1-build/t1966');C=subprocess.check_output(['git','-C',str(R),'rev-parse',sys.argv[1]],text=True).strip()
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 assert shutil.disk_usage('/mnt/c').free>40e9 and shutil.disk_usage('/mnt/v').free>40e9
 T.mkdir(parents=True,exist_ok=True);O.mkdir(exist_ok=True)

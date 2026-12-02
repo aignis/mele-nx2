@@ -6,6 +6,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <sys/time.h>
+#include <time.h>
 #include <unistd.h>
 #include "lift_guest_arena.h"
 
@@ -32,7 +33,7 @@ __attribute__((weak)) void lift_trace_hle(const char *name, uint64_t site, const
         uint64_t dst=a[4]; uint32_t buttons=0;
         if (dst && dst<=LIFT_GUEST_SIZE-sizeof buttons) {
             memcpy(&buttons,guest+dst,sizeof buttons);
-            if(t1948_done && buttons==0) { ++t1957_neutral; if(t1957_neutral==1 || t1957_neutral==100){t1957_snapshot(0,0);dprintf(1,"T1948_RELEASE observed=0 script=disabled neutral_count=%u\n",t1957_neutral);} if(t1957_neutral==100)_exit(0); }
+            if(t1948_done && buttons==0) { ++t1957_neutral; if(t1957_neutral==1 || t1957_neutral==100){t1957_snapshot(0,0);dprintf(1,"T1948_RELEASE observed=0 script=disabled neutral_count=%u\n",t1957_neutral);} if(t1957_neutral>=100 && t1957_neutral%100==0)t1966_check_stability(); }
             dprintf(1,"T1943_PAD_BUFFER api=%s dst=0x%llx buttons=0x%x ret=0x%llx\n",name,
                     (unsigned long long)dst,buttons,(unsigned long long)ret);
         }
