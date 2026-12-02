@@ -1,0 +1,74 @@
+{
+  "integrated_recipe_commit": "717e8a46dbee6679d517d6a106a40ee284135a21",
+  "compiled_renderer_unchanged": true,
+  "task": "T2098",
+  "status": "PASS_SIX_ACCUMULATED_CONSUMERS_AND_187_MEMBERS",
+  "source_commit": "1fe3f4819a644e9b6396bd57983baaf384e2e429",
+  "dependencies": [
+    {
+      "unit": "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+      "depfile": "/tmp/me1-build/t2098/objects/src__video_core__renderer_vulkan__vk_rasterizer.cpp.o.d",
+      "depfile_sha256": "61075012f2bd78c3c1f5e5ee8a5e30cac8ac705887d13805552c3bed191298c9",
+      "selected_header": "/mnt/v/masseffect/me1-sw2/out/t2098-f2/source/renderer/base133/layers/01/t8_dirty_scanner.h",
+      "header_sha256": "419089a39b55ec13b213c9bfa9d14efe3685dcadaccccdc1090231cd7ccb652a",
+      "object_sha256": "454557eb70ce544de00a489b4285b8739ff4f631c6215e203987612d1ed42a9e"
+    },
+    {
+      "unit": "backend.cpp.o",
+      "depfile": "/tmp/me1-build/t2098/objects/backend.cpp.o.d",
+      "depfile_sha256": "c31c15646d531c82cc6244a70dbf4cfd5b1b33008f08e55651ab865c1e5cd49c",
+      "selected_header": "/mnt/v/masseffect/me1-sw2/out/t2098-f2/source/renderer/base133/layers/01/t8_dirty_scanner.h",
+      "header_sha256": "419089a39b55ec13b213c9bfa9d14efe3685dcadaccccdc1090231cd7ccb652a",
+      "object_sha256": "de6a1d5422afbade34d04efdbf2ec150f7cbfca51433d1671ca8b685fc2fb2ca"
+    },
+    {
+      "unit": "src__video_core__amdgpu__liverpool.cpp.o",
+      "depfile": "/tmp/me1-build/t2098/objects/src__video_core__amdgpu__liverpool.cpp.o.d",
+      "depfile_sha256": "95768dc02a542fe3391fc3417b22792a7daf05b4f89109af9389c44146c3343c",
+      "selected_header": "/mnt/v/masseffect/me1-sw2/out/t2098-f2/source/renderer/base133/layers/01/t8_dirty_scanner.h",
+      "header_sha256": "419089a39b55ec13b213c9bfa9d14efe3685dcadaccccdc1090231cd7ccb652a",
+      "object_sha256": "09c7393852ff2c0ea550b1c406bc38ddcf5a79c3e131aa78a97b277ba6b9f878"
+    },
+    {
+      "unit": "src__video_core__buffer_cache__buffer_cache.cpp.o",
+      "depfile": "/tmp/me1-build/t2098/objects/src__video_core__buffer_cache__buffer_cache.cpp.o.d",
+      "depfile_sha256": "e970ee5ad84ab05f9eecfd3497300dc54acbf4344d2b9f7faddd333e8707b015",
+      "selected_header": "/mnt/v/masseffect/me1-sw2/out/t2098-f2/source/renderer/base133/layers/01/t8_dirty_scanner.h",
+      "header_sha256": "419089a39b55ec13b213c9bfa9d14efe3685dcadaccccdc1090231cd7ccb652a",
+      "object_sha256": "330bea0cb38c97bf72e7acaa17678e56e256a311d8166011c3311089c841857b"
+    },
+    {
+      "unit": "src__video_core__renderer_vulkan__vk_shader_hle.cpp.o",
+      "depfile": "/tmp/me1-build/t2098/objects/src__video_core__renderer_vulkan__vk_shader_hle.cpp.o.d",
+      "depfile_sha256": "6cc9ba82a512ca4e576c87fbe53c97335b0b3537552f5d774d9a4e94a5f437dc",
+      "selected_header": "/mnt/v/masseffect/me1-sw2/out/t2098-f2/source/renderer/base133/layers/01/t8_dirty_scanner.h",
+      "header_sha256": "419089a39b55ec13b213c9bfa9d14efe3685dcadaccccdc1090231cd7ccb652a",
+      "object_sha256": "3da328a08a9780ff3be5de6a487d17b60026a256839db1084158c2d0bdc57c2f"
+    },
+    {
+      "unit": "src__video_core__texture_cache__texture_cache.cpp.o",
+      "depfile": "/tmp/me1-build/t2098/objects/src__video_core__texture_cache__texture_cache.cpp.o.d",
+      "depfile_sha256": "a5eaa765848229070de34ba6f61f45df4de96206d368c6a774c40c889a658534",
+      "selected_header": "/mnt/v/masseffect/me1-sw2/out/t2098-f2/source/renderer/base133/layers/01/t8_dirty_scanner.h",
+      "header_sha256": "419089a39b55ec13b213c9bfa9d14efe3685dcadaccccdc1090231cd7ccb652a",
+      "object_sha256": "03bf62773691e5b5182d723168896117c466531ce1edc9b0b1b6cb6d9756554b"
+    }
+  ],
+  "bank": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t2093-f2-dirty-ranges/bank-final/bank.json",
+    "sha256": "e03162c182248cad4c6c53eb388181e41920d55be2b77668807492c3d007d792",
+    "source_commit": "4f28b98abf5c5fe2a713360f1c4e1e2f5e94d105",
+    "reexecuted": false,
+    "header_matches": true
+  },
+  "nro": false,
+  "ftp": false,
+  "thor": false,
+  "issue_5112_ready": false,
+  "phase_2_3": "INCOMPLETE",
+  "thor_pending": "T2097",
+  "limits": [
+    "No global provenance PASS; inherited source-to-object gaps remain.",
+    "No physical or GPU performance/equivalence claim."
+  ]
+}
