@@ -1,0 +1,223 @@
+{
+  "task": "T1944",
+  "manifest_sha256": "bee874b9c703560acba88b9969260da08f09d5b2f83bc490fbf9f92855cd0573",
+  "files": [
+    {
+      "path": "268435457/M1.GamerProfile/sce_sys/param.sfo",
+      "bytes": 1596,
+      "sha256": "63e72734a9abeb614eedb2f56d1b079cd57785f89f113f3440c483896c6e8162"
+    },
+    {
+      "path": "268435457/M1.GamerProfile/sce_sys/icon0.png",
+      "bytes": 52866,
+      "sha256": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa"
+    },
+    {
+      "path": "268435457/M1.GamerProfile/GamerProfile.ps4sav",
+      "bytes": 2629,
+      "sha256": "a41d0a512fcd33b9f5a80a3b7bdce3a203566047f61852ae3c9cf3df0f9d3a5e"
+    },
+    {
+      "path": "268435457/METR.TrilogyGamerProfile/sce_sys/param.sfo",
+      "bytes": 1596,
+      "sha256": "d220f5d3e51d840dc21e725a92493ae1cc640779cdeea464c36b8fc12afd91f6"
+    },
+    {
+      "path": "268435457/METR.TrilogyGamerProfile/sce_sys/icon0.png",
+      "bytes": 52866,
+      "sha256": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa"
+    },
+    {
+      "path": "268435457/METR.TrilogyGamerProfile/TrilogyGamerProfile",
+      "bytes": 129,
+      "sha256": "c4616b4b1c811cea473e68fb9dd29b4bdb020cf2f813df29aa509780538e1af6"
+    },
+    {
+      "path": "268435457/M1.John00@AutoSave/sce_sys/param.sfo",
+      "bytes": 1596,
+      "sha256": "1f5181e66d64e396b9dea32ecc7bb5f764e530d412ea5ed08fa869c4d5dbdff6"
+    },
+    {
+      "path": "268435457/M1.John00@AutoSave/sce_sys/icon0.png",
+      "bytes": 52866,
+      "sha256": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa"
+    },
+    {
+      "path": "268435457/M1.John00@AutoSave/John00_AutoSave.ps4sav",
+      "bytes": 1051,
+      "sha256": "c99c2468c62a076152210fc7b5fbb77a34dbb32333c66e67438ad15a16f6cb81"
+    },
+    {
+      "path": "268435457/M1.Launcher@Profile/sce_sys/param.sfo",
+      "bytes": 1596,
+      "sha256": "3d6c372b68ca86c99c157410d33d13b76fa209a440847a1bac05e38889df8f7d"
+    },
+    {
+      "path": "268435457/M1.Launcher@Profile/sce_sys/icon0.png",
+      "bytes": 52866,
+      "sha256": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa"
+    },
+    {
+      "path": "268435457/M1.Launcher@Profile/Launcher_Profile",
+      "bytes": 122,
+      "sha256": "102f24ff08ebf0eb3c00d567a12bbfd12fcc3b262b1f32a2b71fdee6a696226b"
+    },
+    {
+      "path": "268435457/M1.John00@01/sce_sys/param.sfo",
+      "bytes": 1596,
+      "sha256": "83463e7aed39152b9fa67b34196897d7f3599c408346125281b2d09e06eba2fd"
+    },
+    {
+      "path": "268435457/M1.John00@01/sce_sys/icon0.png",
+      "bytes": 52866,
+      "sha256": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa"
+    },
+    {
+      "path": "268435457/M1.John00@01/John00_01.ps4sav",
+      "bytes": 1054,
+      "sha256": "76b321fd6b0f62715378041982ad5d2541505733a1721e94fb6faedc8d295e99"
+    }
+  ],
+  "slots": [
+    {
+      "name": "M1.GamerProfile",
+      "classification": "profile",
+      "metadata": {
+        "ACCOUNT_ID": {
+          "bytes": 8,
+          "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+        },
+        "MAINTITLE": "MASS EFFECT",
+        "SUBTITLE": " Gamer Profile",
+        "DETAIL": "GamerProfile",
+        "SAVEDATA_DIRECTORY": "M1.GamerProfile",
+        "SAVEDATA_LIST_PARAM": 0,
+        "TITLE_ID": "CUSA19500",
+        "SAVEDATA_BLOCKS": {
+          "bytes": 8,
+          "sha256": "85aba9d6e509266189b6edee822542bb289f92b60850e378abf288cf6fae64e6"
+        }
+      }
+    },
+    {
+      "name": "M1.John00@01",
+      "classification": "manual",
+      "metadata": {
+        "ACCOUNT_ID": {
+          "bytes": 8,
+          "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+        },
+        "MAINTITLE": "MASS EFFECT",
+        "SUBTITLE": "Save-0001",
+        "DETAIL": "John00_01",
+        "SAVEDATA_DIRECTORY": "M1.John00@01",
+        "SAVEDATA_LIST_PARAM": 0,
+        "TITLE_ID": "CUSA19500",
+        "SAVEDATA_BLOCKS": {
+          "bytes": 8,
+          "sha256": "85aba9d6e509266189b6edee822542bb289f92b60850e378abf288cf6fae64e6"
+        }
+      }
+    },
+    {
+      "name": "M1.John00@AutoSave",
+      "classification": "autosave",
+      "metadata": {
+        "ACCOUNT_ID": {
+          "bytes": 8,
+          "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+        },
+        "MAINTITLE": "MASS EFFECT",
+        "SUBTITLE": " Auto Save",
+        "DETAIL": "John00_AutoSave",
+        "SAVEDATA_DIRECTORY": "M1.John00@AutoSave",
+        "SAVEDATA_LIST_PARAM": 0,
+        "TITLE_ID": "CUSA19500",
+        "SAVEDATA_BLOCKS": {
+          "bytes": 8,
+          "sha256": "85aba9d6e509266189b6edee822542bb289f92b60850e378abf288cf6fae64e6"
+        }
+      }
+    },
+    {
+      "name": "M1.Launcher@Profile",
+      "classification": "profile",
+      "metadata": {
+        "ACCOUNT_ID": {
+          "bytes": 8,
+          "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+        },
+        "MAINTITLE": "MASS EFFECT",
+        "SUBTITLE": "Launcher Profile",
+        "DETAIL": "Launcher_Profile",
+        "SAVEDATA_DIRECTORY": "M1.Launcher@Profile",
+        "SAVEDATA_LIST_PARAM": 0,
+        "TITLE_ID": "CUSA19500",
+        "SAVEDATA_BLOCKS": {
+          "bytes": 8,
+          "sha256": "85aba9d6e509266189b6edee822542bb289f92b60850e378abf288cf6fae64e6"
+        }
+      }
+    },
+    {
+      "name": "METR.TrilogyGamerProfile",
+      "classification": "profile",
+      "metadata": {
+        "ACCOUNT_ID": {
+          "bytes": 8,
+          "sha256": "af5570f5a1810b7af78caf4bc70a660f0df51e42baf91d4de5b2328de0e83dfc"
+        },
+        "MAINTITLE": "MASS EFFECT",
+        "SUBTITLE": " Trilogy Gamer Profile",
+        "DETAIL": "TrilogyGamerProfile",
+        "SAVEDATA_DIRECTORY": "METR.TrilogyGamerProfile",
+        "SAVEDATA_LIST_PARAM": 0,
+        "TITLE_ID": "CUSA19500",
+        "SAVEDATA_BLOCKS": {
+          "bytes": 8,
+          "sha256": "85aba9d6e509266189b6edee822542bb289f92b60850e378abf288cf6fae64e6"
+        }
+      }
+    }
+  ],
+  "library_sha256": "dfa13bb8496973d9d02b639fc83c63a2138f3f9c9ef0f2186dc2fa46e195fe5b",
+  "commands": [
+    {
+      "command": [
+        "gcc",
+        "-O2",
+        "-I/mnt/v/masseffect/me1-sw2/scripts/t1936/source",
+        "-c",
+        "/mnt/v/masseffect/me1-sw2/scripts/t1944/enumerate.c",
+        "-o",
+        "/tmp/me1-build/t1944/enumerate.o"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "g++",
+        "-pthread",
+        "/tmp/me1-build/t1944/enumerate.o",
+        "/mnt/v/masseffect/me1-sw2/out/t1936-thor-savedata/host/libthor_savedata.a",
+        "-o",
+        "/tmp/me1-build/t1944/enumerate"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "/tmp/me1-build/t1944/enumerate",
+        "/mnt/v/masseffect/me1-sw2/out/t1944-console-inventory/savedata",
+        "/mnt/v/masseffect/me1-sw2/out/t1944-console-inventory/app0"
+      ],
+      "returncode": 0
+    }
+  ],
+  "enumeration": "roots 0 0\ninitialize 0\nsearch key=0 order=0 rc=0x00000000 hits=5 returned=5\nslot 0 M1.GamerProfile\nslot 1 M1.John00@01\nslot 2 M1.John00@AutoSave\nslot 3 M1.Launcher@Profile\nslot 4 METR.TrilogyGamerProfile\nsearch key=0 order=1 rc=0x00000000 hits=5 returned=5\nslot 0 METR.TrilogyGamerProfile\nslot 1 M1.Launcher@Profile\nslot 2 M1.John00@AutoSave\nslot 3 M1.John00@01\nslot 4 M1.GamerProfile\nsearch key=1 order=0 rc=0x00000000 hits=5 returned=5\nslot 0 M1.GamerProfile\nslot 1 M1.John00@01\nslot 2 M1.John00@AutoSave\nslot 3 M1.Launcher@Profile\nslot 4 METR.TrilogyGamerProfile\nsearch key=1 order=1 rc=0x00000000 hits=5 returned=5\nslot 0 METR.TrilogyGamerProfile\nslot 1 M1.Launcher@Profile\nslot 2 M1.John00@AutoSave\nslot 3 M1.John00@01\nslot 4 M1.GamerProfile\nsearch key=2 order=0 rc=0x00000000 hits=5 returned=5\nslot 0 M1.GamerProfile\nslot 1 M1.John00@01\nslot 2 M1.John00@AutoSave\nslot 3 M1.Launcher@Profile\nslot 4 METR.TrilogyGamerProfile\nsearch key=2 order=1 rc=0x00000000 hits=5 returned=5\nslot 0 METR.TrilogyGamerProfile\nslot 1 M1.Launcher@Profile\nslot 2 M1.John00@AutoSave\nslot 3 M1.John00@01\nslot 4 M1.GamerProfile\nsearch key=3 order=0 rc=0x00000000 hits=5 returned=5\nslot 0 M1.GamerProfile\nslot 1 METR.TrilogyGamerProfile\nslot 2 M1.John00@AutoSave\nslot 3 M1.Launcher@Profile\nslot 4 M1.John00@01\nsearch key=3 order=1 rc=0x00000000 hits=5 returned=5\nslot 0 M1.John00@01\nslot 1 M1.Launcher@Profile\nslot 2 M1.John00@AutoSave\nslot 3 METR.TrilogyGamerProfile\nslot 4 M1.GamerProfile\nsearch key=5 order=0 rc=0x00000000 hits=5 returned=5\nslot 0 M1.GamerProfile\nslot 1 M1.John00@01\nslot 2 M1.John00@AutoSave\nslot 3 M1.Launcher@Profile\nslot 4 METR.TrilogyGamerProfile\nsearch key=5 order=1 rc=0x00000000 hits=5 returned=5\nslot 0 METR.TrilogyGamerProfile\nslot 1 M1.Launcher@Profile\nslot 2 M1.John00@AutoSave\nslot 3 M1.John00@01\nslot 4 M1.GamerProfile\n",
+  "limits": [
+    "Local host consumer of unchanged T1936 provider; no Thor launch or physical load certified",
+    "mtime preserved from downloaded originals; remote original mtime not certified",
+    "Remote verification was SIZE; SHA256 compares local download against E4 manifest"
+  ]
+}
