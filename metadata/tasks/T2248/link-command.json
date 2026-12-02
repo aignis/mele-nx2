@@ -1,0 +1,210 @@
+{
+  "command": [
+    "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-g++",
+    "-Wl,--wrap=threadCreate",
+    "-Wl,--wrap=threadClose",
+    "-specs=/opt/devkitpro/libnx/switch.specs",
+    "-Wl,--gc-sections",
+    "-g",
+    "-mcpu=cortex-a78c+crypto",
+    "-mtp=soft",
+    "-fPIE",
+    "-Wl,-Map,/mnt/v/masseffect/build/t2248-diagnostic/F2-hilos-ABI2-ME1.map",
+    "-Wl,--wrap=pthread_create",
+    "@/mnt/v/masseffect/me1-sw2/out/t1992-f1a/corpus.rsp",
+    "-Wl,--whole-archive",
+    "/home/icasula/e2-t1214-profiler/out/t1214/off/libguest_profiler_switch.a",
+    "-Wl,--no-whole-archive",
+    "-Wl,--wrap=nvIoctl,--wrap=nvIoctl2",
+    "-Wl,--wrap=open,--wrap=fopen,--wrap=freopen,--wrap=_open_r,--wrap=abort",
+    "-Wl,--wrap=abort,--wrap=_Z16assert_fail_implv,--wrap=_Z16unreachable_implv,--wrap=__assert_func",
+    "-Wl,--wrap=exit,--wrap=_exit,--wrap=svcBreak",
+    "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/runtime_lift.o",
+    "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_rumble.o",
+    "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_rumble_hid.o",
+    "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/lift_sync.o",
+    "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/guest_context.o",
+    "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/guest_context_asm.o",
+    "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_cpu_fault.o",
+    "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_dispatch_support.o",
+    "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/lift_dispatch.o",
+    "/mnt/v/masseffect/me1-sw2/out/t2033-f1/objects/fea1d058/lift_fast_libc.o",
+    "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/lift_videoout.o",
+    "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/lift_equeue.o",
+    "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/lift_pm4_queue.o",
+    "/mnt/v/masseffect/me1-sw2/out/t1999-terminal-counters/objects/20810436/sw_trampoline.o",
+    "/mnt/v/masseffect/me1-sw2/out/night-20261201/quota-native/t1977-bare_dispatch_guest.o",
+    "/mnt/v/masseffect/me1-sw2/out/t1999-terminal-counters/objects/20810436/dispatch_gen.o",
+    "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/imports_gen.o",
+    "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/import_names.o",
+    "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/import_ids.o",
+    "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/objects_gen.o",
+    "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/import_map.o",
+    "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/shims_gen.o",
+    "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_placeholders.o",
+    "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_hle_oodle.o",
+    "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_hle_platform.o",
+    "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_perf.o",
+    "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/lift_overlay.o",
+    "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/lift_hle_io.o",
+    "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/sw_libc_shims.o",
+    "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/sw_libm_shims.o",
+    "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/sw_heapwatch.o",
+    "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/ooz_glue.o",
+    "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/bare_bink_yield.o",
+    "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/bare_oodle_hle.o",
+    "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_guest_arena.o",
+    "/mnt/v/masseffect/me1-sw2/out/t1967/runtime-hook/bare_guest_call.o",
+    "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/lift_threads.o",
+    "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/lift_2c0.o",
+    "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_spin_yield.o",
+    "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/lift_nro_io.o",
+    "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_session.o",
+    "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_fixed720_probe.o",
+    "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_log_paths.o",
+    "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/crash_report.o",
+    "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_fs_guard.o",
+    "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/sw_threads_asm.o",
+    "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/sw_gnm_driver.o",
+    "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/nro_filelist.o",
+    "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/lift_render_job.o",
+    "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/lift_videocore_bridge.o",
+    "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_videocore_stubs.o",
+    "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_profile_integration.o",
+    "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/ouncevk_channel_tap.o",
+    "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/lift_heap.o",
+    "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_heap_core.o",
+    "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_audio3d.o",
+    "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_audio_sw2.o",
+    "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_audio_core.o",
+    "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_audio_diag.o",
+    "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_audio_session.o",
+    "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_vc_pthread_stack.o",
+    "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_terminal_record.o",
+    "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_terminal_exit.o",
+    "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_savedata.o",
+    "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_savedata_psf.o",
+    "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/psf.o",
+    "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/lift_runtime_trace_sink.o",
+    "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/lift_runtime_trace_thread_wrap.o",
+    "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/lift_trace_capture.o",
+    "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/lift_trace_capture_switch.o",
+    "-L/mnt/v/masseffect/me1-sw2/out/121-memory-recovery-prepared/driver/lib",
+    "-L/opt/devkitpro/portlibs/switch2/lib",
+    "-L/mnt/v/masseffect/me1-sw2/out/121-memory-recovery-prepared/driver/lib",
+    "-L/opt/devkitpro/libounce/lib",
+    "-L/opt/devkitpro/libnx/lib",
+    "-L/opt/devkitpro/portlibs/switch/lib",
+    "-L/home/icasula/e2-t1582-compose133/runtime/switch/build-gcnlib",
+    "-Wl,--undefined=_Unwind_RaiseException",
+    "/mnt/v/masseffect/me1-sw2/out/t1417-unwinder-nosve/libgcc.a",
+    "-Wl,--whole-archive",
+    "/mnt/v/masseffect/me1-sw2/out/t2234-trace-switch/libvideocore-thread-trace.a",
+    "-Wl,--no-whole-archive",
+    "-lkaihen",
+    "-lvulkan",
+    "-lnx",
+    "-o",
+    "/mnt/v/masseffect/build/t2248-diagnostic/F2-hilos-ABI2-ME1.elf"
+  ],
+  "cwd": "/tmp/me1-build/t2248-link",
+  "env": {
+    "DEVKITPRO": "/opt/devkitpro",
+    "DEVKITA64": "/opt/devkitpro/devkitA64",
+    "PATH": "/opt/devkitpro/tools/bin:/opt/devkitpro/devkitA64/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/usr/lib/wsl/lib:/mnt/c/Users/halco/miniconda3:/mnt/c/Users/halco/miniconda3/Library/mingw-w64/bin:/mnt/c/Users/halco/miniconda3/Library/usr/bin:/mnt/c/Users/halco/miniconda3/Library/bin:/mnt/c/Users/halco/miniconda3/Scripts:/mnt/c/Users/halco/miniconda3/bin:/mnt/c/Users/halco/miniconda3/condabin:/mnt/c/Users/halco/AppData/Local/RelevoHost/data/codex-home/tmp/arg0-windows/codex-arg0lfoqoR:/mnt/c/Users/halco/.codex/packages/standalone/releases/0.169.0-x86_64-pc-windows-msvc/codex-path:/mnt/c/VulkanSDK/1.4.363.0/Bin:/mnt/c/Program Files (x86)/Common Files/Oracle/Java/javapath:/mnt/c/WINDOWS/system32:/mnt/c/WINDOWS:/mnt/c/WINDOWS/System32/Wbem:/mnt/c/WINDOWS/System32/WindowsPowerShell/v1.0:/mnt/c/WINDOWS/System32/OpenSSH:/mnt/c/Program Files/dotnet:/mnt/c/Program Files/NVIDIA Corporation/Nsight Compute 2023.3.1:/mnt/c/Program Files/Calibre2:/mnt/c/Program Files/Mullvad VPN/resources:/mnt/c/Program Files/AutoFirma/AutoFirma:/mnt/c/Program Files/Git/cmd:/mnt/c/Program Files/nodejs:/mnt/c/Program Files/NVIDIA Corporation/NVIDIA App/NvDLISR:/mnt/c/Program Files (x86)/NVIDIA Corporation/PhysX/Common:/mnt/c/Program Files/Yubico/YubiKey Manager CLI:/mnt/c/Program Files/Go/bin:/mnt/c/Program Files/CMake/bin:/mnt/c/Users/halco/AppData/Local/agy/bin:/mnt/c/Users/halco/AppData/Local/Programs/OpenAI/Codex/bin:/mnt/c/Users/halco/develop/flutter/bin:/mnt/c/Users/halco/AppData/Local/Programs/Python/Python311/Scripts:/mnt/c/Users/halco/AppData/Local/Programs/Python/Python311:/mnt/c/Users/halco/.cargo/bin:/mnt/c/Users/halco/miniconda3:/mnt/c/Users/halco/miniconda3/Library/mingw-w64/bin:/mnt/c/Users/halco/miniconda3/Library/usr/bin:/mnt/c/Users/halco/miniconda3/Library/bin:/mnt/c/Users/halco/miniconda3/Scripts:/mnt/c/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit:/mnt/c/Program Files/NVIDIA Corporation/NVIDIA NvDLISR:/mnt/c/:/mnt/c/Users/halco/AppData/Local/Microsoft/WindowsApps:/mnt/c/Users/halco/AppData/Local/Microsoft/WinGet/Packages/Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe/ffmpeg-7.0.2-full_build/bin:/mnt/c/Users/halco/AppData/Roaming/npm:/mnt/c/Users/halco/.dotnet/tools:/mnt/c/Users/halco/AppData/Local/Programs/Ollama:/mnt/c/Users/halco/go/bin:/mnt/c/Users/halco/AppData/Local/RelevoHost",
+    "MALLOC_ARENA_MAX": "2",
+    "T701_CORPUS_RECEIPT": "/home/icasula/e2-t72-all-in-one/out/t72/corpus-overlay.json",
+    "T1214_CORPUS_MANIFEST": "/mnt/v/masseffect/me1-sw2/out/t1205/utility/corrected-manifest.json",
+    "T1503_CORPUS_RECEIPT": "/mnt/v/masseffect/me1-sw2/out/126-cpu-jumptable/receipt.json",
+    "T1516_CORPUS_RECEIPT": "/mnt/v/masseffect/me1-sw2/out/127-cpu-jumptables/receipt.json"
+  },
+  "source_commit": "da17bcf4f9be8ad2ef36dbda14cedc2ce12925dc",
+  "replacements": [
+    {
+      "previous": "/mnt/v/masseffect/me1-sw2/out/t1999-terminal-counters/objects/20810436/runtime_lift.o",
+      "selected": "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/runtime_lift.o",
+      "sha256": "0404eb364c57775502857bd8ff86b5496545b1e527a00b6e0b744182de6faff6"
+    },
+    {
+      "previous": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_sync.o",
+      "selected": "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/lift_sync.o",
+      "sha256": "44b6d5aee3a240f4e455539d7875be44d55e88d9c771e1cfd28711d93b72d3b7"
+    },
+    {
+      "previous": "/mnt/v/masseffect/me1-sw2/out/t2033-f1/objects/fea1d058/lift_dispatch.o",
+      "selected": "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/lift_dispatch.o",
+      "sha256": "b29175187c337bd180cc8596e1c5701bc19ee03493e882be068ac1bcdf52e60f"
+    },
+    {
+      "previous": "/mnt/v/masseffect/me1-sw2/out/t1987-hle-routing/objects/a54fdeec/lift_videoout.o",
+      "selected": "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/lift_videoout.o",
+      "sha256": "48bc5157be646a5ac28bf8eba69166d4bae5dbbc2fe696868fa69da22e0c9f35"
+    },
+    {
+      "previous": "/mnt/v/masseffect/me1-sw2/out/t1987-hle-routing/objects/a54fdeec/lift_equeue.o",
+      "selected": "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/lift_equeue.o",
+      "sha256": "fcf0f91f6567caf77217802cfdc6fc4648fc337165b986fb69629f2ded294fdf"
+    },
+    {
+      "previous": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_pm4_queue.o",
+      "selected": "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/lift_pm4_queue.o",
+      "sha256": "d8521900072dffaebb58e8ee023c30c8b6143bba0f9df1c99c6d619889e4ce55"
+    },
+    {
+      "previous": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_overlay.o",
+      "selected": "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/lift_overlay.o",
+      "sha256": "894ffc66ae17fbe8766aff492aaed105e1852740f5407cdcf9ce247a8096beb6"
+    },
+    {
+      "previous": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_hle_io.o",
+      "selected": "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/lift_hle_io.o",
+      "sha256": "4d7bc035cbfc80266fac6ddad236c815631c6bc8ff8c143d676b11340e60adb1"
+    },
+    {
+      "previous": "/mnt/v/masseffect/me1-sw2/out/t1987-hle-routing/objects/a54fdeec/sw_libc_shims.o",
+      "selected": "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/sw_libc_shims.o",
+      "sha256": "4fb616da118362f739f3d4646ff72dc5b6827bab3128b10785602a2b7f924f9a"
+    },
+    {
+      "previous": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_threads.o",
+      "selected": "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/lift_threads.o",
+      "sha256": "a083ae1ab0091d0ff1b2946509854f719fe677f924be4b6997f11b0aa1986568"
+    },
+    {
+      "previous": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_2c0.o",
+      "selected": "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/lift_2c0.o",
+      "sha256": "7b8d2d8b68460d8fcc4f86edd2e6eabca4f8a3f3dc5b83dfd5016ae4cb374309"
+    },
+    {
+      "previous": "/mnt/v/masseffect/me1-sw2/out/t1999-terminal-counters/objects/20810436/lift_nro_io.o",
+      "selected": "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/lift_nro_io.o",
+      "sha256": "2cef667084b2e5f263e3ce9ceaf138f10b1afc505fdbd66f3766dc56b8385be2"
+    },
+    {
+      "previous": "/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/objects/runtime/lift_render_job.o",
+      "selected": "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/lift_render_job.o",
+      "sha256": "b46896fda9df76866c452d177926834a826bf96b1cf1e0030e9f913122bd199f"
+    },
+    {
+      "previous": "/mnt/v/masseffect/me1-sw2/out/t2068-f2/lift_videocore_bridge.o",
+      "selected": "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/lift_videocore_bridge.o",
+      "sha256": "97a0a95d51137d06333c176fd6885ad5c9d9547dc87dd754cd21e2d87be60405"
+    },
+    {
+      "previous": "/mnt/v/masseffect/me1-sw2/out/t1987-hle-routing/objects/a54fdeec/lift_heap.o",
+      "selected": "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/lift_heap.o",
+      "sha256": "8a7fb206f31d165bda972753ccc759610e111bd315fe1e627d4d0ac3023db229"
+    },
+    {
+      "previous": "/mnt/v/masseffect/me1-sw2/out/t2181-f2/libvideocore-f2.a",
+      "selected": "/mnt/v/masseffect/me1-sw2/out/t2234-trace-switch/libvideocore-thread-trace.a",
+      "sha256": "7b1f2207481ab24e235835be6609b8590e422c962b72a95d292e78a90b600f76"
+    }
+  ],
+  "added": [
+    "lift_runtime_trace_sink.o",
+    "lift_runtime_trace_thread_wrap.o",
+    "lift_trace_capture.o",
+    "lift_trace_capture_switch.o"
+  ]
+}

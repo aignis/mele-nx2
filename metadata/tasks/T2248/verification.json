@@ -1,0 +1,88 @@
+{
+  "task": "T2248",
+  "status": "CANDIDATE_PARTIAL_DIAGNOSTIC_PENDING_REVIEW_ISA",
+  "source_commit": "da17bcf4f9be8ad2ef36dbda14cedc2ce12925dc",
+  "link": "PASS",
+  "check_nro": "PASS_STRUCTURAL",
+  "qemu": "PASS64",
+  "runtime_rebuilt": 19,
+  "renderer": {
+    "path": "out/t2234-trace-switch/libvideocore-thread-trace.a",
+    "sha256": "7b1f2207481ab24e235835be6609b8590e422c962b72a95d292e78a90b600f76",
+    "members": 187
+  },
+  "artifacts": {
+    "F2-hilos-ABI2-ME1.elf": {
+      "bytes": 408146048,
+      "sha256": "d10cf72a37ccaa4b31f9bb00a1704db6d57792f9d52edd71c426ef005c7d0702"
+    },
+    "F2-hilos-ABI2-ME1-nx2.elf": {
+      "bytes": 408146048,
+      "sha256": "4d7bbd3801b03cc757af44d04cbbff2903ab806571d38f9efc3e9a2595212d3c"
+    },
+    "F2-hilos-ABI2-ME1.nro": {
+      "bytes": 182775864,
+      "sha256": "95e1763093c174dc67b7f1719813e5c2b6aa013fdabc486cbaa754a837c415b0"
+    },
+    "F2-hilos-ABI2-ME1.map": {
+      "bytes": 28986850,
+      "sha256": "0a1c5bf248491f693b126f8b73bbc152df7afb86f78978c679da8579dc182c85"
+    }
+  },
+  "configuration": {
+    "feature": 5572,
+    "game": "CUSA19500",
+    "interval": 0,
+    "frozen_at_construction": true,
+    "asset": "/mnt/v/masseffect/me1-sw2/out/t2181-f2/CUSA19500-submit-draw-interval.cfg",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "destination": "/switch/CUSA19500-submit-draw-interval.cfg",
+    "installation_required": true,
+    "console_state": "NOT_INSPECTED_NO_FTP",
+    "evidence": "metadata/t2169/verification.json; metadata/tasks/T2175/receipt.json"
+  },
+  "readiness": {
+    "status": "PASS_SOURCE_CALL_CHAIN",
+    "source_commit": "da17bcf4f9be8ad2ef36dbda14cedc2ce12925dc",
+    "checks": {
+      "runtime_lift.c": [
+        "lift_overlay_runtime_init();",
+        "lift_trace_capture_init();",
+        "lift_trace_capture_shutdown();"
+      ],
+      "lift_overlay.c": [
+        "s->selected==11)lift_trace_capture_action();",
+        "lift_trace_capture_line(rows[11],128)"
+      ],
+      "lift_trace_capture_switch.c": [
+        "threadCreate(&consumer,consume",
+        "lift_trace_capture_step(",
+        "lift_trace_capture_request_stop();"
+      ],
+      "lift_trace_capture.c": [
+        "t2217_trace_arm()",
+        "t2217_trace_read(cursor,",
+        "t2217_trace_stop();",
+        "lift_threads_trace_snapshot_final();",
+        "fsync(",
+        "rename(partialpath,jsonpath)",
+        "trace-abi2.bin",
+        "trace-abi2.json"
+      ]
+    },
+    "scope": "Real compiled source route; physical activation and SD semantics remain unvalidated."
+  },
+  "symbol_gate": "PASS",
+  "ISA": "PENDING_E1",
+  "review": "PENDING_T2229",
+  "capture_accepted": false,
+  "optimization_accepted": false,
+  "known_provenance_gap": "New runtime sources/headers/object compile receipts and reused renderer receipts accredited. Inherited corpus/support conserved by hash. Repository check_nro supports structural checks only; explicit provenance inventory separate.",
+  "physical_instructions": [
+    "Install distinct F2-hilos-ABI2-ME1.nro and cfg0 alongside restorable exact F2. Default capture OFF.",
+    "Restore same Normandy/save/camera; stabilize then OFF60s. Hold ZL+ZR+Minus; Avanzado -> Captura runtime OFF [A] iniciar60s.",
+    "Wait automatic Stop/seal/drain and OFF guardado or visible error; measure OFF60s after closure. Repeat3 comparable runs; one capture per process.",
+    "Output reserved sdmc:/me1/runs/<build>/<run>/trace-abi2.bin and trace-abi2.json or .partial on error. Collect/archive completed runs only with tools/sw2_ftp.",
+    "Offline scripts/t2235/analyze.py trace-abi2.json --records-bin trace-abi2.bin --out analysis.json. Preserve losses, errors and unknown TIDs; transport COMPLETE is not complete CPU coverage."
+  ]
+}

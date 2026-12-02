@@ -1,0 +1,31 @@
+{
+  "status": "PASS_SOURCE_CALL_CHAIN",
+  "source_commit": "da17bcf4f9be8ad2ef36dbda14cedc2ce12925dc",
+  "checks": {
+    "runtime_lift.c": [
+      "lift_overlay_runtime_init();",
+      "lift_trace_capture_init();",
+      "lift_trace_capture_shutdown();"
+    ],
+    "lift_overlay.c": [
+      "s->selected==11)lift_trace_capture_action();",
+      "lift_trace_capture_line(rows[11],128)"
+    ],
+    "lift_trace_capture_switch.c": [
+      "threadCreate(&consumer,consume",
+      "lift_trace_capture_step(",
+      "lift_trace_capture_request_stop();"
+    ],
+    "lift_trace_capture.c": [
+      "t2217_trace_arm()",
+      "t2217_trace_read(cursor,",
+      "t2217_trace_stop();",
+      "lift_threads_trace_snapshot_final();",
+      "fsync(",
+      "rename(partialpath,jsonpath)",
+      "trace-abi2.bin",
+      "trace-abi2.json"
+    ]
+  },
+  "scope": "Real compiled source route; physical activation and SD semantics remain unvalidated."
+}
