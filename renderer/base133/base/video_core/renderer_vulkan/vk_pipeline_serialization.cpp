@@ -454,18 +454,13 @@ void Gcn::FetchShaderData::Serialize(Serialization::Archive& ar) const {
 }
 
 bool Gcn::FetchShaderData::Deserialize(Serialization::Archive& ar) {
-    // Deserialize transactionally: a failed/reused cache entry must not append attributes.
-    FetchShaderData data{};
-    try {
-        Serialization::Reader fetch{ar};
-        fetch.Read(data.size);
-        fetch.Read(data.vertex_offset_sgpr);
-        fetch.Read(data.instance_offset_sgpr);
-        fetch.Read(data.attributes);
-    } catch (const std::runtime_error&) {
-        return false;
-    }
-    *this = std::move(data);
+    Serialization::Reader fetch{ar};
+
+    fetch.Read(size);
+    fetch.Read(vertex_offset_sgpr);
+    fetch.Read(instance_offset_sgpr);
+    fetch.Read(attributes);
+
     return true;
 }
 
@@ -950,18 +945,13 @@ void Gcn::FetchShaderData::Serialize(Serialization::Archive& ar) const {
 }
 
 bool Gcn::FetchShaderData::Deserialize(Serialization::Archive& ar) {
-    // Deserialize transactionally: a failed/reused cache entry must not append attributes.
-    FetchShaderData data{};
-    try {
-        Serialization::Reader fetch{ar};
-        fetch.Read(data.size);
-        fetch.Read(data.vertex_offset_sgpr);
-        fetch.Read(data.instance_offset_sgpr);
-        fetch.Read(data.attributes);
-    } catch (const std::runtime_error&) {
-        return false;
-    }
-    *this = std::move(data);
+    Serialization::Reader fetch{ar};
+
+    fetch.Read(size);
+    fetch.Read(vertex_offset_sgpr);
+    fetch.Read(instance_offset_sgpr);
+    fetch.Read(attributes);
+
     return true;
 }
 

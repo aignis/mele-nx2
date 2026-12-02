@@ -89,15 +89,10 @@ public:
 
     template <typename Func>
     void ForEachMappedRangeInRange(VAddr addr, u64 size, Func&& func) {
-        // Preserve empty-query behavior: Boost ICL equal_range requires a nonempty interval.
-        if (size == 0) {
-            return;
-        }
         const auto range = decltype(mapped_ranges)::interval_type::right_open(addr, addr + size);
         Common::RecursiveSharedLock lock{mapped_ranges_mutex};
-        const auto [begin, end] = mapped_ranges.equal_range(range);
-        for (auto it = begin; it != end; ++it) {
-            func(*it & range);
+        for (const auto& mapped_range : (mapped_ranges & range)) {
+            func(mapped_range);
         }
     }
 
@@ -116,7 +111,6 @@ private:
     void UpdateColorBlendingState(const GraphicsPipeline* pipeline) const;
 
     bool FilterDraw();
-    void FlushPeriodically();
 
     void BindBuffers(const Shader::Info& stage, Shader::Backend::Bindings& binding,
                      Shader::PushData& push_data);
@@ -150,9 +144,6 @@ private:
     boost::icl::interval_set<VAddr> mapped_ranges;
     Common::SharedFirstMutex mapped_ranges_mutex;
     PipelineCache pipeline_cache;
-    const u32 submit_draw_interval;
-    u64 last_submit_tick{};
-    u32 draws_since_submit{};
 
     using RenderTargetInfo = std::pair<VideoCore::ImageId, VideoCore::TextureCache::ImageDesc>;
     std::array<RenderTargetInfo, AmdGpu::NUM_COLOR_BUFFERS> cb_descs;

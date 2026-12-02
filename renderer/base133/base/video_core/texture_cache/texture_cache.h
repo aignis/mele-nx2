@@ -3,7 +3,6 @@
 
 #pragma once
 
-#include <algorithm>
 #include <condition_variable>
 #include <mutex>
 #include <thread>
@@ -231,16 +230,12 @@ public:
     /// Runs the garbage collector.
     void RunGarbageCollector();
 
-    // MatchAddress implements shadPS4 #5240 for our page-indexed ID vectors.
-    // Equal base addresses must occur in the first page; other queries need every page.
-    template <bool MatchAddress = false, typename Func>
+    template <typename Func>
     void ForEachImageInRegion(VAddr cpu_addr, size_t size, Func&& func) {
         using FuncReturn = typename std::invoke_result<Func, ImageId, Image&>::type;
         static constexpr bool BOOL_BREAK = std::is_same_v<FuncReturn, bool>;
-        // #5219: each registered image occurs once per covered page. Visit it only
-        // in its first queried bucket, without shared per-image traversal state.
-        const u64 first_page = cpu_addr >> Traits::PageBits;
-        ForEachPage(cpu_addr, MatchAddress ? 1 : size, [this, first_page, cpu_addr, size, func](u64 page) {
+        ImageIds images;
+        ForEachPage(cpu_addr, size, [this, &images, cpu_addr, size, func](u64 page) {
             const auto it = page_table.find(page);
             if (it == nullptr) {
                 if constexpr (BOOL_BREAK) {
@@ -251,18 +246,14 @@ public:
             }
             for (const ImageId image_id : *it) {
                 Image& image = slot_images[image_id];
-                const u64 base_page = image.info.guest_address >> Traits::PageBits;
-                if (page != std::max(first_page, base_page)) {
+                if (image.flags & ImageFlagBits::Picked) {
                     continue;
-                }
-                if constexpr (MatchAddress) {
-                    if (image.info.guest_address != cpu_addr) {
-                        continue;
-                    }
                 }
                 if (!image.Overlaps(cpu_addr, size)) {
                     continue;
                 }
+                image.flags |= ImageFlagBits::Picked;
+                images.push_back(image_id);
                 if constexpr (BOOL_BREAK) {
                     if (func(image_id, image)) {
                         return true;
@@ -275,13 +266,16 @@ public:
                 return false;
             }
         });
+        for (const ImageId image_id : images) {
+            slot_images[image_id].flags &= ~ImageFlagBits::Picked;
+        }
     }
 
 private:
     /// Iterate over all page indices in a range
     template <typename Func>
     static void ForEachPage(PAddr addr, size_t size, Func&& func) {
-        static constexpr bool RETURNS_BOOL = std::is_same_v<std::invoke_result_t<Func, u64>, bool>;
+        static constexpr bool RETURNS_BOOL = std::is_same_v<std::invoke_result<Func, u64>, bool>;
         const u64 page_end = (addr + size - 1) >> Traits::PageBits;
         for (u64 page = addr >> Traits::PageBits; page <= page_end; ++page) {
             if constexpr (RETURNS_BOOL) {

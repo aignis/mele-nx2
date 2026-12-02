@@ -1,6 +1,3 @@
-#ifdef T2093_SCANNER_ONLY
-#include "dirty_scanner_ranges.inc"
-#else
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Real-overlay regressions for DirtyScanner (B1, B2, R1, R2, R3a, R3b, R4,
 // IsMapped=false, same-gen, unmap/remap, same-4KiB-page clobber parity).
@@ -819,5 +816,3 @@ int main() {
         ::_exit(1);
     }
 }
-
-#endif // T2093_SCANNER_ONLY
