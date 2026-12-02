@@ -1,0 +1,26 @@
+{
+  "complete": true,
+  "host": "192.168.1.36",
+  "port": 5000,
+  "attempts": 1,
+  "files": [
+    {
+      "input": {
+        "local": "N02-indirect-counter/N02-indirect-counter-ME1.nro",
+        "remote": "/switch/N02-indirect-counter-ME1.nro",
+        "sha256": "4f5968318f4136cdf66e4b311e8979491d3bfd9092b6c85589a995f0f839a77f",
+        "bytes": 189616184
+      },
+      "status": "published",
+      "published": true,
+      "local": "/mnt/v/masseffect/me1-sw2/out/night-20261201/N02-indirect-counter/N02-indirect-counter-ME1.nro",
+      "remote": "/switch/N02-indirect-counter-ME1.nro",
+      "bytes": 189616184,
+      "sha256": "4f5968318f4136cdf66e4b311e8979491d3bfd9092b6c85589a995f0f839a77f",
+      "temporary": "/switch/N02-indirect-counter-ME1.nro.partial-91327abd60b0402483cf3726dcda5eb2-0",
+      "remote_size": 189616184
+    }
+  ],
+  "t_start": "2026-12-02T00:07:22.294170+00:00",
+  "t_end": "2026-12-02T00:08:12.302136+00:00"
+}

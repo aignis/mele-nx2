@@ -1,0 +1,14 @@
+{
+  "task": "T1769",
+  "nro_sha256": "4f5968318f4136cdf66e4b311e8979491d3bfd9092b6c85589a995f0f839a77f",
+  "bytes": 189616184,
+  "gates": {
+    "verification.json": "fa10d5d8e6735c566a19e51e662dae4f64c9f6582d801b8a12de4f33002296bd",
+    "review-final.txt": "3b3fcf056546b85b356239dc51ce2644905501b3e846f8d4df3a7a60e9e6447e",
+    "startup-review.txt": "e46b276ebbdde002f3c7e2b3c4418ac1cf2b4edd5400351381e91d1b3a432672",
+    "isa.json": "8c3b4c4c239070e85abaf46dbd3f77da130d9842f76dff51f22531d8726377d3",
+    "bank-identity.json": "f898fabf4ca19a564d8b23d186f62d7e010eea01817739e347d76f83b10cb41e"
+  },
+  "quota_before": 2,
+  "quota_after_success": 3
+}
