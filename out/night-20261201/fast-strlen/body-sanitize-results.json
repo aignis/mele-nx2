@@ -1,0 +1,19 @@
+{
+  "command": [
+    "gcc",
+    "-O1",
+    "-g",
+    "-fsanitize=address,undefined",
+    "-fno-omit-frame-pointer",
+    "/mnt/v/masseffect/me1-sw2/scripts/t1833/body-sanitize.c",
+    "-o",
+    "/tmp/me1-build/t1833/body-sanitize"
+  ],
+  "stdout": "STRLEN_ASAN_UBSAN_PASS paired_results_guard_memory_boundaries_cap_sentinel\n",
+  "returncode": 0,
+  "sources": {
+    "/home/icasula/e2-t1476-compose125/runtime/switch/source/sw_libc_shims125.c": "ea1336064d3c4599c9d439f1a2c5ec137f0e7e2c5842a328f65c403c4b21e58f",
+    "/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_fast_libc.c": "3ed2f842a5fface03d774660652a2e074ed3193886488a7e9295552466d55367"
+  },
+  "generated_sha256": "119e64901302b5ad988aed43507d92d03a68bc28a4063517d68d5010fc18f8d4"
+}

@@ -1,0 +1,39 @@
+[
+  {
+    "name": "savedata-qemu",
+    "returncode": 0,
+    "command": [
+      "aarch64-linux-gnu-gcc",
+      "-O1",
+      "-g",
+      "-static",
+      "/mnt/v/masseffect/me1-sw2/scripts/t1833/savedata_test.c",
+      "/mnt/v/masseffect/me1-sw2/scripts/t1833/savedata-decline.c",
+      "-Wl,--wrap=pthread_mutex_lock",
+      "-Wl,--wrap=pthread_mutex_unlock",
+      "-pthread",
+      "-o",
+      "/tmp/me1-build/t1833/savedata-qemu"
+    ],
+    "stdout": "SAVEDATA_DOMAIN_PASS canary/nulls/size0/real_mutex_contention/recognized9trap\n"
+  },
+  {
+    "name": "savedata-asan-ubsan",
+    "returncode": 0,
+    "command": [
+      "gcc",
+      "-O1",
+      "-g",
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer",
+      "/mnt/v/masseffect/me1-sw2/scripts/t1833/savedata_test.c",
+      "/mnt/v/masseffect/me1-sw2/scripts/t1833/savedata-decline.c",
+      "-Wl,--wrap=pthread_mutex_lock",
+      "-Wl,--wrap=pthread_mutex_unlock",
+      "-pthread",
+      "-o",
+      "/tmp/me1-build/t1833/savedata-asan-ubsan"
+    ],
+    "stdout": "SAVEDATA_DOMAIN_PASS canary/nulls/size0/real_mutex_contention/recognized9trap\n"
+  }
+]

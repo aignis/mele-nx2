@@ -1,0 +1,10 @@
+SAVEDATA_DOMAIN_PASS canary/nulls/size0/real_mutex_contention/recognized9trap
+qemu: uncaught target signal 6 (Aborted) - core dumped
+qemu: uncaught target signal 6 (Aborted) - core dumped
+qemu: uncaught target signal 6 (Aborted) - core dumped
+qemu: uncaught target signal 6 (Aborted) - core dumped
+qemu: uncaught target signal 6 (Aborted) - core dumped
+qemu: uncaught target signal 6 (Aborted) - core dumped
+qemu: uncaught target signal 6 (Aborted) - core dumped
+qemu: uncaught target signal 6 (Aborted) - core dumped
+qemu: uncaught target signal 6 (Aborted) - core dumped

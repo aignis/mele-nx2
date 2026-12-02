@@ -1,0 +1,2 @@
+HOST_HLE_CALL strlen nid=x site=0x1000 rdi=0x40 rsi=0x1234 rdx=0xffffffffffffffff -> 0x1
+STRLEN_BRIDGE_PASS cases=437 fast=73 slow=369 guards=22 callbacks=2 nested=1 TLS=2 ABI_SIMD_NZCV_PFAF_GSP gates5 fallback_padded

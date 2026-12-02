@@ -1,0 +1,27 @@
+{
+  "objects": [
+    {
+      "mode": "ON",
+      "object_sha256": "2259502dbb8d0973d34c891431c515ad458e1afcf9d897b11b2907db653e9755",
+      "receipt_sha256": "3f0e9b1d834e2192dc6f33bef034ccc543e1b0ac8be7139ef58b07bd5fb6fde0",
+      "source_commit": "ddc6940efbe9e5a01dd22f3f3385ce740b06ef5d"
+    },
+    {
+      "mode": "OFF",
+      "object_sha256": "1a568ce0157c215cb8daa41b337a20059ac24ff3ac94d695330b6f4e4f427192",
+      "receipt_sha256": "c95c6c8b7dfb241497beeeb92359eb912a948d05e83beeb437d7be69b2827c04",
+      "source_commit": "ddc6940efbe9e5a01dd22f3f3385ce740b06ef5d"
+    }
+  ],
+  "baseline_changed_sections": [
+    ".bss",
+    ".rodata.str1.8",
+    ".text.lift_patch_imports",
+    ".rela.text.lift_patch_imports",
+    ".tbss",
+    ".eh_frame",
+    ".rela.eh_frame"
+  ],
+  "source_default_OFF_route_equivalence": true,
+  "baseline_byte_equivalence": false
+}

@@ -1,0 +1,15 @@
+{
+  "source_path": "/mnt/v/masseffect/me1-sw2/out/133-savedata-names-prepared/source/lift_savedata.c",
+  "source_sha256": "5d3a7d64c669aaa6d024a1ff2ee5bf577abc6fa683e1dd58c70fa68f9e014aa5",
+  "prefix_sha256": "ef267299b18e15005a3a82a4e7fd3afbc32c0e1472fa47506bf22192466d62d3",
+  "wrapper_sha256": "dd599745347f7220a5203bdb3e5f9f114587c042a2e957356c23d0f74b50a429",
+  "extraction_sha256": "52a8c51bb4f906aafaefcbd50e391becf11ca2673fdc1ea08d8f3de2a3a373d0",
+  "recipe_sha256": "2421a1cabcbd4b02f8aa8d383a6a69dc2b9e239a73ff8b9f599f3ed37e3348cb",
+  "domain": "strlen only: real filter declines; real pthread mutex and exact wrapper; recognized9 trap",
+  "task": "T1833",
+  "tests": {
+    "path": "out/night-20261201/fast-strlen/savedata-results.json",
+    "sha256": "fa5bc80fa9f90c523246e0b4edfd5795a9b009ce69305dbe14110dbb2ab8adb6",
+    "bytes": 1127
+  }
+}

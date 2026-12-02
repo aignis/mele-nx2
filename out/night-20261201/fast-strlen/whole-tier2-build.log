@@ -1,0 +1,8 @@
+/mnt/v/masseffect/me1-sw2/scripts/t1833/selector.c: In function ‘main’:
+/mnt/v/masseffect/me1-sw2/scripts/t1833/selector.c:36:101: warning: implicit declaration of function ‘strcmp’ [-Wimplicit-function-declaration]
+   36 | for(unsigned k=0;k<sizeof(values)/sizeof(*values);k++){const char*v=values[k];unsigned selected=v?(!strcmp(v,"1")):
+      |                                                                                                     ^~~~~~
+/mnt/v/masseffect/me1-sw2/scripts/t1833/selector.c:10:1: note: include ‘<string.h>’ or provide a declaration of ‘strcmp’
+    9 | #include "import_map.h"
+  +++ |+#include <string.h>
+   10 | uint8_t arena[64],*guest=arena;

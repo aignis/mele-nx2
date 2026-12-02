@@ -61,7 +61,7 @@ static void init(const char*v){if(v)setenv("ME1_FAST_STRLEN",v,1);else unsetenv(
 static uint64_t check(unsigned active,uint64_t a,uint64_t expected,unsigned invalid,unsigned fallback){
  unsigned f=lift_fast_hle_calls,sl=lift_hle_calls,l=locks,u=unlocks,h=hle_guard_hits;unsigned long long tc=lift_tier2_counts[5];unsigned char*ctx=(unsigned char*)lift_guest_context_current();ctx[0x9c]=ctx[0x9d]=ctx[0x9e]=1;
  uint8_t before[4096];memcpy(before,guest,4096);errno=77;uint64_t r=test_enter_trampoline(guest,0x1000,a,0x1234,UINT64_MAX);assert(r==expected && errno==77 && !hle_depth && !memcmp(before,guest,4096));
- assert(lift_fast_hle_calls==f+active && lift_hle_calls==sl+(!active));assert(locks==l+!active && unlocks==u+!active);assert(hle_guard_hits==h+invalid && lift_tier2_counts[5]==tc+active);for(unsigned i=0;i<7;i++)if(i!=5)assert(!lift_tier2_counts[i]);assert(ctx[0x9c]==1 && ctx[0x9d]==1 && ctx[0x9e]==1);count++;return r;
+ assert(lift_fast_hle_calls==f+active && lift_hle_calls==sl+(!active));assert(locks==l+!active && unlocks==u+!active);assert(hle_guard_hits==h+invalid && lift_tier2_counts[5]==tc+active);for(unsigned i=0;i<7;i++)if(i!=5)assert(!lift_tier2_counts[i]);assert(ctx[0x9c]==1 && ctx[0x9d]==1 && ctx[0x9e]==1);lift_terminal_record(fallback?"observed_fallback":"observed_call",0,0);count++;return r;
 }
 static void*owner(void*p){for(unsigned i=0;i<8;i++)check(1,64,1,0,0);return 0;}
 int main(int argc,char**argv){assert(argc==2 && lift_terminal_init(argv[1],"T1833","strlen"));
@@ -81,7 +81,7 @@ int main(int argc,char**argv){assert(argc==2 && lift_terminal_init(argv[1],"T183
  unsigned enabled=1;
 #endif
  for(unsigned a=1;a<16;a++){guest[64+a]=0;check(enabled,64+a,0,0,0);}
- memset(guest+4096,0x80,0x100000);guest[4096+0xfffff]=0;check(enabled,4096,0xfffff,0,0);guest[4096+0xfffff]=0xff;guest[4096+0x100000]=0;check(enabled,4096,0x100000,0,0);
+ memset(guest+4096,0x80,0x100000);guest[4096+0xfffff]=0;check(enabled,4096,0xfffff,0,0);guest[4096+0xfffff]=0xff;guest[4096+0x100000]=1;guest[4096+0x100001]=0;check(enabled,4096,0x100000,0,0);
  // No NUL in exact final cap: capped length; protected following page.
  memset(guest+0xdff00000,0xff,0x100000);check(enabled,0xdff00000,0x100000,0,0);
  // Body sentinel never reads past arena: protected page immediately after arena.
@@ -89,6 +89,7 @@ int main(int argc,char**argv){assert(argc==2 && lift_terminal_init(argv[1],"T183
  // Padded nonproduction slow-domain fixture: preserve historical fallback once.
  assert(!mprotect(guest+0xe0000000,4096,PROT_READ|PROT_WRITE));guest[0xe0000000]=0;check(0,0xdfffffff,1,0,1);
  guest[64]=0x80;guest[65]=0;
+ setenv("ME1_FAST_HLE","0",1);init("1");assert(!lift_fast_hle_enabled);check(0,64,1,0,0);setenv("ME1_FAST_HLE","1",1);
  int stats=0;for(unsigned gate=0;gate<5;gate++){init("1");lift_fast_heap_stats_ptr=&stats;lift_hle_limit=lift_fast_diag_block=stats=0;if(gate==0)lift_fast_hle_enabled=0;if(gate==1)lift_fast_trace_left=1;if(gate==2)lift_hle_limit=UINT32_MAX;if(gate==3)lift_fast_diag_block=1;if(gate==4)stats=1;check(0,64,1,0,0);}
  stats=lift_hle_limit=lift_fast_diag_block=0;init("1");
  for(unsigned mode=0;mode<2;mode++){lift_fast_hle_enabled=mode;assert(call_guest_cb(callback_strlen,(uintptr_t)guest,0x777,0x800,64,0,0)==1);}
