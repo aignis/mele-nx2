@@ -3212,7 +3212,7 @@ s4r14_old_host:
  add x7,x28,x16
 .global s4r14_old_ordered
 s4r14_old_ordered:
- ldapr x14, [x7]
+ ldapr w14, [x7]
 .global s4r14_old_sign
 s4r14_old_sign:
  sxtw x14, w14
@@ -3237,7 +3237,7 @@ s4r14_new_host:
  add x7,x28,x16
 .global s4r14_new_ordered
 s4r14_new_ordered:
- ldapr x14, [x7]
+ ldapr w14, [x7]
 .global s4r14_new_sign
 s4r14_new_sign:
  sxtw x14, w14
@@ -3262,7 +3262,7 @@ s4r14_island_host:
  add x7,x28,x16
 .global s4r14_island_ordered
 s4r14_island_ordered:
- ldapr x14, [x7]
+ ldapr w14, [x7]
 .global s4r14_island_sign
 s4r14_island_sign:
  sxtw x14, w14
@@ -3287,7 +3287,7 @@ s4r14_lost_fence_host:
  add x7,x28,x16
 .global s4r14_lost_fence_ordered
 s4r14_lost_fence_ordered:
- ldapr x14, [x7]
+ ldapr w14, [x7]
 .global s4r14_lost_fence_sign
 s4r14_lost_fence_sign:
  sxtw x14, w14
@@ -3312,7 +3312,7 @@ s4r14_wrong_cond_host:
  add x7,x28,x16
 .global s4r14_wrong_cond_ordered
 s4r14_wrong_cond_ordered:
- ldapr x14, [x7]
+ ldapr w14, [x7]
 .global s4r14_wrong_cond_sign
 s4r14_wrong_cond_sign:
  sxtw x14, w14
@@ -3337,7 +3337,7 @@ s4r14_lost_sign_host:
  add x7,x28,x16
 .global s4r14_lost_sign_ordered
 s4r14_lost_sign_ordered:
- ldapr x14, [x7]
+ ldapr w14, [x7]
 .global s4r14_lost_sign_sign
 s4r14_lost_sign_sign:
  nop
@@ -3362,7 +3362,7 @@ s4r14_lost_route_host:
  add x7,x28,x16
 .global s4r14_lost_route_ordered
 s4r14_lost_route_ordered:
- ldapr x14, [x7]
+ ldapr w14, [x7]
 .global s4r14_lost_route_sign
 s4r14_lost_route_sign:
  sxtw x14, w14
@@ -3387,7 +3387,7 @@ s4r14_wrong_island_host:
  add x7,x28,x16
 .global s4r14_wrong_island_ordered
 s4r14_wrong_island_ordered:
- ldapr x14, [x7]
+ ldapr w14, [x7]
 .global s4r14_wrong_island_sign
 s4r14_wrong_island_sign:
  sxtw x14, w14
@@ -3423,7 +3423,7 @@ s4r16_old_host:
  add x7,x28,x16
 .global s4r16_old_ordered
 s4r16_old_ordered:
- ldapr x16, [x7]
+ ldapr w16, [x7]
 .global s4r16_old_sign
 s4r16_old_sign:
  sxtw x16, w16
@@ -3448,7 +3448,7 @@ s4r16_new_host:
  add x7,x28,x16
 .global s4r16_new_ordered
 s4r16_new_ordered:
- ldapr x16, [x7]
+ ldapr w16, [x7]
 .global s4r16_new_sign
 s4r16_new_sign:
  sxtw x16, w16
@@ -3473,7 +3473,7 @@ s4r16_island_host:
  add x7,x28,x16
 .global s4r16_island_ordered
 s4r16_island_ordered:
- ldapr x16, [x7]
+ ldapr w16, [x7]
 .global s4r16_island_sign
 s4r16_island_sign:
  sxtw x16, w16
@@ -3498,7 +3498,7 @@ s4r16_lost_fence_host:
  add x7,x28,x16
 .global s4r16_lost_fence_ordered
 s4r16_lost_fence_ordered:
- ldapr x16, [x7]
+ ldapr w16, [x7]
 .global s4r16_lost_fence_sign
 s4r16_lost_fence_sign:
  sxtw x16, w16
@@ -3523,7 +3523,7 @@ s4r16_wrong_cond_host:
  add x7,x28,x16
 .global s4r16_wrong_cond_ordered
 s4r16_wrong_cond_ordered:
- ldapr x16, [x7]
+ ldapr w16, [x7]
 .global s4r16_wrong_cond_sign
 s4r16_wrong_cond_sign:
  sxtw x16, w16
@@ -3548,7 +3548,7 @@ s4r16_lost_sign_host:
  add x7,x28,x16
 .global s4r16_lost_sign_ordered
 s4r16_lost_sign_ordered:
- ldapr x16, [x7]
+ ldapr w16, [x7]
 .global s4r16_lost_sign_sign
 s4r16_lost_sign_sign:
  nop
@@ -3573,7 +3573,7 @@ s4r16_lost_route_host:
  add x7,x28,x16
 .global s4r16_lost_route_ordered
 s4r16_lost_route_ordered:
- ldapr x16, [x7]
+ ldapr w16, [x7]
 .global s4r16_lost_route_sign
 s4r16_lost_route_sign:
  sxtw x16, w16
@@ -3598,7 +3598,7 @@ s4r16_wrong_island_host:
  add x7,x28,x16
 .global s4r16_wrong_island_ordered
 s4r16_wrong_island_ordered:
- ldapr x16, [x7]
+ ldapr w16, [x7]
 .global s4r16_wrong_island_sign
 s4r16_wrong_island_sign:
  sxtw x16, w16
@@ -3634,7 +3634,7 @@ s4r17_old_host:
  add x7,x28,x16
 .global s4r17_old_ordered
 s4r17_old_ordered:
- ldapr x17, [x7]
+ ldapr w17, [x7]
 .global s4r17_old_sign
 s4r17_old_sign:
  sxtw x17, w17
@@ -3659,7 +3659,7 @@ s4r17_new_host:
  add x7,x28,x16
 .global s4r17_new_ordered
 s4r17_new_ordered:
- ldapr x17, [x7]
+ ldapr w17, [x7]
 .global s4r17_new_sign
 s4r17_new_sign:
  sxtw x17, w17
@@ -3684,7 +3684,7 @@ s4r17_island_host:
  add x7,x28,x16
 .global s4r17_island_ordered
 s4r17_island_ordered:
- ldapr x17, [x7]
+ ldapr w17, [x7]
 .global s4r17_island_sign
 s4r17_island_sign:
  sxtw x17, w17
@@ -3709,7 +3709,7 @@ s4r17_lost_fence_host:
  add x7,x28,x16
 .global s4r17_lost_fence_ordered
 s4r17_lost_fence_ordered:
- ldapr x17, [x7]
+ ldapr w17, [x7]
 .global s4r17_lost_fence_sign
 s4r17_lost_fence_sign:
  sxtw x17, w17
@@ -3734,7 +3734,7 @@ s4r17_wrong_cond_host:
  add x7,x28,x16
 .global s4r17_wrong_cond_ordered
 s4r17_wrong_cond_ordered:
- ldapr x17, [x7]
+ ldapr w17, [x7]
 .global s4r17_wrong_cond_sign
 s4r17_wrong_cond_sign:
  sxtw x17, w17
@@ -3759,7 +3759,7 @@ s4r17_lost_sign_host:
  add x7,x28,x16
 .global s4r17_lost_sign_ordered
 s4r17_lost_sign_ordered:
- ldapr x17, [x7]
+ ldapr w17, [x7]
 .global s4r17_lost_sign_sign
 s4r17_lost_sign_sign:
  nop
@@ -3784,7 +3784,7 @@ s4r17_lost_route_host:
  add x7,x28,x16
 .global s4r17_lost_route_ordered
 s4r17_lost_route_ordered:
- ldapr x17, [x7]
+ ldapr w17, [x7]
 .global s4r17_lost_route_sign
 s4r17_lost_route_sign:
  sxtw x17, w17
@@ -3809,7 +3809,7 @@ s4r17_wrong_island_host:
  add x7,x28,x16
 .global s4r17_wrong_island_ordered
 s4r17_wrong_island_ordered:
- ldapr x17, [x7]
+ ldapr w17, [x7]
 .global s4r17_wrong_island_sign
 s4r17_wrong_island_sign:
  sxtw x17, w17
@@ -3845,7 +3845,7 @@ s4r20_old_host:
  add x7,x28,x16
 .global s4r20_old_ordered
 s4r20_old_ordered:
- ldapr x20, [x7]
+ ldapr w20, [x7]
 .global s4r20_old_sign
 s4r20_old_sign:
  sxtw x20, w20
@@ -3870,7 +3870,7 @@ s4r20_new_host:
  add x7,x28,x16
 .global s4r20_new_ordered
 s4r20_new_ordered:
- ldapr x20, [x7]
+ ldapr w20, [x7]
 .global s4r20_new_sign
 s4r20_new_sign:
  sxtw x20, w20
@@ -3895,7 +3895,7 @@ s4r20_island_host:
  add x7,x28,x16
 .global s4r20_island_ordered
 s4r20_island_ordered:
- ldapr x20, [x7]
+ ldapr w20, [x7]
 .global s4r20_island_sign
 s4r20_island_sign:
  sxtw x20, w20
@@ -3920,7 +3920,7 @@ s4r20_lost_fence_host:
  add x7,x28,x16
 .global s4r20_lost_fence_ordered
 s4r20_lost_fence_ordered:
- ldapr x20, [x7]
+ ldapr w20, [x7]
 .global s4r20_lost_fence_sign
 s4r20_lost_fence_sign:
  sxtw x20, w20
@@ -3945,7 +3945,7 @@ s4r20_wrong_cond_host:
  add x7,x28,x16
 .global s4r20_wrong_cond_ordered
 s4r20_wrong_cond_ordered:
- ldapr x20, [x7]
+ ldapr w20, [x7]
 .global s4r20_wrong_cond_sign
 s4r20_wrong_cond_sign:
  sxtw x20, w20
@@ -3970,7 +3970,7 @@ s4r20_lost_sign_host:
  add x7,x28,x16
 .global s4r20_lost_sign_ordered
 s4r20_lost_sign_ordered:
- ldapr x20, [x7]
+ ldapr w20, [x7]
 .global s4r20_lost_sign_sign
 s4r20_lost_sign_sign:
  nop
@@ -3995,7 +3995,7 @@ s4r20_lost_route_host:
  add x7,x28,x16
 .global s4r20_lost_route_ordered
 s4r20_lost_route_ordered:
- ldapr x20, [x7]
+ ldapr w20, [x7]
 .global s4r20_lost_route_sign
 s4r20_lost_route_sign:
  sxtw x20, w20
@@ -4020,7 +4020,7 @@ s4r20_wrong_island_host:
  add x7,x28,x16
 .global s4r20_wrong_island_ordered
 s4r20_wrong_island_ordered:
- ldapr x20, [x7]
+ ldapr w20, [x7]
 .global s4r20_wrong_island_sign
 s4r20_wrong_island_sign:
  sxtw x20, w20

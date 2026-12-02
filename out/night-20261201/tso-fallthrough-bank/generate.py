@@ -9,7 +9,7 @@ for si,shape in enumerate(shapes):
   stem=f's{si}r{rd}';entry={}
   w=f'w{rd}';x=f'x{rd}';dst=x if bits==64 else w
   plain=(('ldrsh' if n==2 else 'ldrsw')+' '+dst if s else ('ldrh '+w if n==2 else 'ldr '+dst)) if d=='load' else ('strh '+w if n==2 else 'str '+dst)
-  ordered=(('ldaprh '+w if n==2 else 'ldapr '+dst) if d=='load' else ('stlrh '+w if n==2 else 'stlr '+dst))
+  ordered=(('ldaprh '+w if n==2 else 'ldapr '+(w if s else dst)) if d=='load' else ('stlrh '+w if n==2 else 'stlr '+dst))
   ext=('sxth '+dst+', '+w) if n==2 else ('sxtw '+x+', '+w)
   for mode in ['old','new','island','lost_fence','wrong_cond','lost_sign','lost_route','wrong_island']:
    name=stem+'_'+mode;ops={};records=[]

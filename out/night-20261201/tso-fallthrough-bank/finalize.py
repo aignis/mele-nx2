@@ -4,7 +4,7 @@ O=Path(__file__).resolve().parent;R=O.parents[2]
 def read(n):return json.loads((O/n).read_text())
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 f=read('functional.json');a=read('instruction-audit.json');r=read('range-tests.json');c=read('compilation.json')
-assert f['paired_cases']==184896 and f['interior_cases']==5376 and f['guard_cases']==3456
+assert f['paired_cases']==184896 and f['interior_cases']==5376 and f['guard_cases']==4032
 assert f['fault_invocations']==105728 and f['oracle_checks']==469488 and f['predicate_wrap_cases']==8640
 assert a['trace_cases']==4608 and len(a['trace_mutants'])==5 and len(a['fault_PC_witnesses'])==9
 assert len(r['results'])==5 and [x['delta'] for x in r['results'] if x['accepted']]==[-32768,32764]
@@ -28,7 +28,7 @@ j={'task':'T1881','utc':datetime.datetime.now(datetime.timezone.utc).isoformat()
  'addresses':'All low5 residues0..31; arena alignment residues0..15, guest low addresses and near2^64 addresses with wrapping predicate ADD; host addition adjusted modulo2^64 to mapped arena. No wrapped pointer dereferenced outside mapping without guard.',
  'values':'zero, all ones, repeated sign bits, signbit-1 patterns, mixed data; store x16 uses guest address value; load x16 alias checked',
  'NZCV':'All16 values explicitly for every row and every remapped instruction entry; covering patterns throughout residues/guards',
- 'functional_paired_cases':f['paired_cases'],'functional_invocations_per_pair':3,'interior_mapped_cases':f['interior_cases'],'guard_cases':f['guard_cases'],'total_real_fault_invocations_including_mutants':f['fault_invocations'],'independent_oracle_checks':f['oracle_checks'],'predicate_wrap_cases':f['predicate_wrap_cases'],'actual_instruction_trace_cases':a['trace_cases']},
+ 'functional_paired_cases':f['paired_cases'],'functional_invocations_per_pair':3,'interior_mapped_cases':f['interior_cases'],'guard_cases':f['guard_cases'],'last_valid_access_before_guard_checked':True,'independent_all_form_memory_width_decode':a['independent_all_form_memory_width_decode'],'total_real_fault_invocations_including_mutants':f['fault_invocations'],'independent_oracle_checks':f['oracle_checks'],'predicate_wrap_cases':f['predicate_wrap_cases'],'actual_instruction_trace_cases':a['trace_cases']},
  'functional_gate':{'status':'PASS_QEMU_FUNCTIONAL_ONLY','result':'functional.json','captures':'x14,x16,x17,x20,x7,arena, full NZCV, SP before/after, x4/x5/x15 canaries;192 memory bytes include data and both accessible guard edges. Compared original/new/island; successful normal-entry calls also checked by independent C data/memory/scratch oracle.',
  'ABI_limit':'Adapter follows prior banks save/restore scheme for AAPCS callee-saved GPRs. No full vector-register/scheduler/guest-context restoration claim; access snippets do not touch SIMD.',
  'faults':'Real Linux SIGSEGV and SIGBUS caught with SA_SIGINFO/ucontext, PC must be a registered actual memory instruction; compare register/NZCV/SP state, signal, fault address, operation ID and memory after partial stores. Nine representative PC witnesses across all3 layouts, all fault invocations validated; guard bank covers all36 rows.'},

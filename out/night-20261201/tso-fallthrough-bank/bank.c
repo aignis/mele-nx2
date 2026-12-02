@@ -84,12 +84,12 @@ int main(void){
   /* Wrong remap: old host entry must not target candidate slow memory entry. */
   struct Result e=execute(r->interior[0][3],r,(uintptr_t)work,0,vals[2],15,0x1234,0);
   struct Result bad=execute(r->interior[1][6],r,(uintptr_t)work,0,vals[2],15,0x1234,0);if(memcmp(&e,&bad,sizeof(e)))mutants[0]++;
-  uintptr_t targets[]={(uintptr_t)middle-16,(uintptr_t)middle+pagesize,(uintptr_t)middle+pagesize-r->n+1,(uintptr_t)middle+pagesize-1,(uintptr_t)middle+pagesize-16,(uintptr_t)middle};
-  for(unsigned ti=0;ti<6;ti++)for(unsigned flag=0;flag<16;flag++){
+  uintptr_t targets[]={(uintptr_t)middle-16,(uintptr_t)middle+pagesize,(uintptr_t)middle+pagesize-r->n+1,(uintptr_t)middle+pagesize-1,(uintptr_t)middle+pagesize-16,(uintptr_t)middle,(uintptr_t)middle+pagesize-r->n};
+  for(unsigned ti=0;ti<7;ti++)for(unsigned flag=0;flag<16;flag++){
    uint64_t arena=(uintptr_t)middle,guest=targets[ti]-arena;
    struct Result a=execute(r->fn[0],r,arena,guest,vals[2],flag,0x1234,0);
    for(int mode=1;mode<3;mode++)compare(a,execute(r->fn[mode],r,arena,guest,vals[2],flag,0x1234,0),row,mode,guest);
-   if(ti<4&&!a.c.sig){fail("guard did not fault",row,0,guest);}guards++;
+   if(ti<4&&!a.c.sig){fail("guard did not fault",row,0,guest);}if(ti>=4&&a.c.sig){fail("last valid access unexpectedly faulted",row,0,guest);}guards++;
   }
  }
  if(!faults||!wrap_cases||!mutants[0]||!mutants[4]||!mutants[5]||!mutants[6]||!mutants[7])return 8;

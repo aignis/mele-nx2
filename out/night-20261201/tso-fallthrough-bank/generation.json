@@ -7978,7 +7978,7 @@
         {
           "key": "ordered",
           "label": "s4r14_old_ordered",
-          "instruction": "ldapr x14, [x7]"
+          "instruction": "ldapr w14, [x7]"
         },
         {
           "key": "sign",
@@ -8027,7 +8027,7 @@
         {
           "key": "ordered",
           "label": "s4r14_new_ordered",
-          "instruction": "ldapr x14, [x7]"
+          "instruction": "ldapr w14, [x7]"
         },
         {
           "key": "sign",
@@ -8091,7 +8091,7 @@
         {
           "key": "ordered",
           "label": "s4r14_island_ordered",
-          "instruction": "ldapr x14, [x7]"
+          "instruction": "ldapr w14, [x7]"
         },
         {
           "key": "sign",
@@ -8155,7 +8155,7 @@
         {
           "key": "ordered",
           "label": "s4r14_lost_fence_ordered",
-          "instruction": "ldapr x14, [x7]"
+          "instruction": "ldapr w14, [x7]"
         },
         {
           "key": "sign",
@@ -8219,7 +8219,7 @@
         {
           "key": "ordered",
           "label": "s4r14_wrong_cond_ordered",
-          "instruction": "ldapr x14, [x7]"
+          "instruction": "ldapr w14, [x7]"
         },
         {
           "key": "sign",
@@ -8283,7 +8283,7 @@
         {
           "key": "ordered",
           "label": "s4r14_lost_sign_ordered",
-          "instruction": "ldapr x14, [x7]"
+          "instruction": "ldapr w14, [x7]"
         },
         {
           "key": "sign",
@@ -8347,7 +8347,7 @@
         {
           "key": "ordered",
           "label": "s4r14_lost_route_ordered",
-          "instruction": "ldapr x14, [x7]"
+          "instruction": "ldapr w14, [x7]"
         },
         {
           "key": "sign",
@@ -8411,7 +8411,7 @@
         {
           "key": "ordered",
           "label": "s4r14_wrong_island_ordered",
-          "instruction": "ldapr x14, [x7]"
+          "instruction": "ldapr w14, [x7]"
         },
         {
           "key": "sign",
@@ -8490,7 +8490,7 @@
         {
           "key": "ordered",
           "label": "s4r16_old_ordered",
-          "instruction": "ldapr x16, [x7]"
+          "instruction": "ldapr w16, [x7]"
         },
         {
           "key": "sign",
@@ -8539,7 +8539,7 @@
         {
           "key": "ordered",
           "label": "s4r16_new_ordered",
-          "instruction": "ldapr x16, [x7]"
+          "instruction": "ldapr w16, [x7]"
         },
         {
           "key": "sign",
@@ -8603,7 +8603,7 @@
         {
           "key": "ordered",
           "label": "s4r16_island_ordered",
-          "instruction": "ldapr x16, [x7]"
+          "instruction": "ldapr w16, [x7]"
         },
         {
           "key": "sign",
@@ -8667,7 +8667,7 @@
         {
           "key": "ordered",
           "label": "s4r16_lost_fence_ordered",
-          "instruction": "ldapr x16, [x7]"
+          "instruction": "ldapr w16, [x7]"
         },
         {
           "key": "sign",
@@ -8731,7 +8731,7 @@
         {
           "key": "ordered",
           "label": "s4r16_wrong_cond_ordered",
-          "instruction": "ldapr x16, [x7]"
+          "instruction": "ldapr w16, [x7]"
         },
         {
           "key": "sign",
@@ -8795,7 +8795,7 @@
         {
           "key": "ordered",
           "label": "s4r16_lost_sign_ordered",
-          "instruction": "ldapr x16, [x7]"
+          "instruction": "ldapr w16, [x7]"
         },
         {
           "key": "sign",
@@ -8859,7 +8859,7 @@
         {
           "key": "ordered",
           "label": "s4r16_lost_route_ordered",
-          "instruction": "ldapr x16, [x7]"
+          "instruction": "ldapr w16, [x7]"
         },
         {
           "key": "sign",
@@ -8923,7 +8923,7 @@
         {
           "key": "ordered",
           "label": "s4r16_wrong_island_ordered",
-          "instruction": "ldapr x16, [x7]"
+          "instruction": "ldapr w16, [x7]"
         },
         {
           "key": "sign",
@@ -9002,7 +9002,7 @@
         {
           "key": "ordered",
           "label": "s4r17_old_ordered",
-          "instruction": "ldapr x17, [x7]"
+          "instruction": "ldapr w17, [x7]"
         },
         {
           "key": "sign",
@@ -9051,7 +9051,7 @@
         {
           "key": "ordered",
           "label": "s4r17_new_ordered",
-          "instruction": "ldapr x17, [x7]"
+          "instruction": "ldapr w17, [x7]"
         },
         {
           "key": "sign",
@@ -9115,7 +9115,7 @@
         {
           "key": "ordered",
           "label": "s4r17_island_ordered",
-          "instruction": "ldapr x17, [x7]"
+          "instruction": "ldapr w17, [x7]"
         },
         {
           "key": "sign",
@@ -9179,7 +9179,7 @@
         {
           "key": "ordered",
           "label": "s4r17_lost_fence_ordered",
-          "instruction": "ldapr x17, [x7]"
+          "instruction": "ldapr w17, [x7]"
         },
         {
           "key": "sign",
@@ -9243,7 +9243,7 @@
         {
           "key": "ordered",
           "label": "s4r17_wrong_cond_ordered",
-          "instruction": "ldapr x17, [x7]"
+          "instruction": "ldapr w17, [x7]"
         },
         {
           "key": "sign",
@@ -9307,7 +9307,7 @@
         {
           "key": "ordered",
           "label": "s4r17_lost_sign_ordered",
-          "instruction": "ldapr x17, [x7]"
+          "instruction": "ldapr w17, [x7]"
         },
         {
           "key": "sign",
@@ -9371,7 +9371,7 @@
         {
           "key": "ordered",
           "label": "s4r17_lost_route_ordered",
-          "instruction": "ldapr x17, [x7]"
+          "instruction": "ldapr w17, [x7]"
         },
         {
           "key": "sign",
@@ -9435,7 +9435,7 @@
         {
           "key": "ordered",
           "label": "s4r17_wrong_island_ordered",
-          "instruction": "ldapr x17, [x7]"
+          "instruction": "ldapr w17, [x7]"
         },
         {
           "key": "sign",
@@ -9514,7 +9514,7 @@
         {
           "key": "ordered",
           "label": "s4r20_old_ordered",
-          "instruction": "ldapr x20, [x7]"
+          "instruction": "ldapr w20, [x7]"
         },
         {
           "key": "sign",
@@ -9563,7 +9563,7 @@
         {
           "key": "ordered",
           "label": "s4r20_new_ordered",
-          "instruction": "ldapr x20, [x7]"
+          "instruction": "ldapr w20, [x7]"
         },
         {
           "key": "sign",
@@ -9627,7 +9627,7 @@
         {
           "key": "ordered",
           "label": "s4r20_island_ordered",
-          "instruction": "ldapr x20, [x7]"
+          "instruction": "ldapr w20, [x7]"
         },
         {
           "key": "sign",
@@ -9691,7 +9691,7 @@
         {
           "key": "ordered",
           "label": "s4r20_lost_fence_ordered",
-          "instruction": "ldapr x20, [x7]"
+          "instruction": "ldapr w20, [x7]"
         },
         {
           "key": "sign",
@@ -9755,7 +9755,7 @@
         {
           "key": "ordered",
           "label": "s4r20_wrong_cond_ordered",
-          "instruction": "ldapr x20, [x7]"
+          "instruction": "ldapr w20, [x7]"
         },
         {
           "key": "sign",
@@ -9819,7 +9819,7 @@
         {
           "key": "ordered",
           "label": "s4r20_lost_sign_ordered",
-          "instruction": "ldapr x20, [x7]"
+          "instruction": "ldapr w20, [x7]"
         },
         {
           "key": "sign",
@@ -9883,7 +9883,7 @@
         {
           "key": "ordered",
           "label": "s4r20_lost_route_ordered",
-          "instruction": "ldapr x20, [x7]"
+          "instruction": "ldapr w20, [x7]"
         },
         {
           "key": "sign",
@@ -9947,7 +9947,7 @@
         {
           "key": "ordered",
           "label": "s4r20_wrong_island_ordered",
-          "instruction": "ldapr x20, [x7]"
+          "instruction": "ldapr w20, [x7]"
         },
         {
           "key": "sign",

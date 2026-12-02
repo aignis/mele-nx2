@@ -48,6 +48,13 @@ def trace(v,addr,stop=None):
 trace_cases=0;mutants={};static_edges=[]
 for (_,rd),modes in pairs.items():
  old=modes['old']
+ # Independent width check: both actual memory instructions must access exactly N bytes.
+ for mode in ['old','new','island']:
+  v=modes[mode]
+  for op in v['ops']:
+   if op['key'] in ['plain','ordered']:
+    word=ins[symbols[op['label']]][0]
+    assert 1<<((word>>30)&3)==v['shape'][1],(v['name'],op['key'],'memory width mismatch',hex(word))
  # Exact same instruction words for each primitive/extension and arithmetic in all approved layouts.
  for mode in ['new','island']:
   v=modes[mode]
@@ -114,6 +121,6 @@ for delta in [-32772,-32768,32764,32768,2]:
  else:assert 'relocation' in p.stderr.lower()
  ranges.append(row)
 assert all(sha(O/n)==h for n,h in sources.items())
-put('instruction-audit.json',{'status':'PASS_BOUNDED_ACTUAL_INSTRUCTION_TRACE','trace_cases':trace_cases,'preserved_primitive_words':True,'fast_extra_B':0,'frozen_samples':frozen,'edges':static_edges,'trace_mutants':mutants,'fault_PC_witnesses':witnesses,'TSTBR14_relocations':r1.count('R_AARCH64_TSTBR14'),'JUMP26_relocations':r2.count('R_AARCH64_JUMP26'),'limits':'Static walks of the actual linked instruction CFG, with predicate inputs; not a dynamic memory event logger or proof of ARM weak ordering.'})
+put('instruction-audit.json',{'status':'PASS_BOUNDED_ACTUAL_INSTRUCTION_TRACE','trace_cases':trace_cases,'preserved_primitive_words':True,'independent_all_form_memory_width_decode':True,'fast_extra_B':0,'frozen_samples':frozen,'edges':static_edges,'trace_mutants':mutants,'fault_PC_witnesses':witnesses,'TSTBR14_relocations':r1.count('R_AARCH64_TSTBR14'),'JUMP26_relocations':r2.count('R_AARCH64_JUMP26'),'limits':'Static walks of the actual linked instruction CFG, with predicate inputs; not a dynamic memory event logger or proof of ARM weak ordering.'})
 put('range-tests.json',{'status':'PASS_REAL_LINK_RELOCATIONS','sources':sources,'source_commit':commit,'compile_commands':[['aarch64-linux-gnu-gcc','-c',str(O/f'range-{n}.S'),'-o',str(T/f'range-{n}.o')] for n in ['a','b']],'objects':{n:sha(T/f'range-{n}.o') for n in ['a','b']},'results':ranges,'island_capacity':'Concrete bank has72 certified test/return edges and36 island hops; no proof of available island gaps in real corpus.'})
 print(json.dumps({'trace_cases':trace_cases,'trace_mutants':list(mutants),'fault_witnesses':len(witnesses),'range_controls':len(ranges)}))

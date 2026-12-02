@@ -3,7 +3,7 @@ import subprocess,os,json,datetime,hashlib,shutil,sys
 O=Path(__file__).resolve().parent;R=O.parents[2];repo='/home/icasula/e1-spin-fastpath/src';phase=sys.argv[1]
 env=os.environ.copy();env['GIT_INDEX_FILE']='/tmp/me1-build/t1881-publication-index'
 def git(*args,data=None):return subprocess.check_output(['git','-C',repo,*args],input=data,env=env).decode().strip()
-branches=['e2/t1881-tso-fallthrough-bank','entrega/1881-tso-fallthrough-bank'];parent='1e8feef530b67d46f4cd34a6245ca478d29fba2e' if phase=='pre' else json.loads((O/'prepublication.json').read_text())['commit']
+branches=['e2/t1881-tso-fallthrough-bank','entrega/1881-tso-fallthrough-bank'];parent='1e8feef530b67d46f4cd34a6245ca478d29fba2e' if phase=='pre' else git('rev-parse','refs/heads/'+branches[0])
 identity={'phase':phase,'utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'parent':parent,'head':git('rev-parse','HEAD'),'integration':git('rev-parse','integration/me1'),'free_bytes':{p:shutil.disk_usage(p).free for p in ['/mnt/c','/mnt/v','/']},'df_root':subprocess.check_output(['df','-h','/']).decode(),'scope':'Linux/AArch64 isolated bank only, no corpus/runtime changes'}
 assert min(identity['free_bytes'].values())>40*1024**3
 (O/(phase+'-identity.json')).write_text(json.dumps(identity,indent=2)+'\n')
