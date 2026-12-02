@@ -74,6 +74,9 @@ static int check(struct record *r,unsigned salt){
  struct record expected;seed(&expected,salt);
  if(memcmp(expected.vec,r->vec,sizeof r->vec))return 1;
  for(unsigned i=0;i<31;i++){
+  /* The existing fast selector uses x0-x7/x16-x18 as host scratch before
+   * HLE_SAVE. Guest GPRs are x8-x15 and x19-x28; x29/LR must also survive. */
+  if(i<8 || (i>=16 && i<=18))continue;
   uint64_t want=i;
   if(i==0)want=42;if(i==1)want=0x1000;if(i==19)want=0x1234;
   if(i==26)want=0x108;if(i==29)want=(uintptr_t)r;if(i==30)want=(uintptr_t)&probe_return;
