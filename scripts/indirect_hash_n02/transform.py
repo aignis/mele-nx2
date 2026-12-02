@@ -1,4 +1,4 @@
-﻿"""Deterministic sealed N02 -> immutable full-width hash accelerator."""
+"""Deterministic sealed N02 -> immutable full-width hash accelerator."""
 import hashlib,json,re,struct,sys
 from pathlib import Path
 INPUT='05d43782ea4f68e432c517ac3d46060bbd0a4452fcb75313428fb813869aead6'

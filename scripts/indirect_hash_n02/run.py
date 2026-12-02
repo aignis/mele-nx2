@@ -1,4 +1,4 @@
-﻿"""Incremental single production object, actual provider banks and receipts."""
+"""Incremental single production object, actual provider banks and receipts."""
 import datetime,hashlib,json,os,resource,shutil,subprocess,sys,time
 from pathlib import Path
 from transform import transform,index,bucket,SEARCH
@@ -22,7 +22,7 @@ parent=read(R/'out/night-20261201/N02-indirect-counter/verification.json');asser
 assert sha(B/'dispatch_gen.o')=='1abd3ab3785f41155334bdbfdcd1eecd94b9d8cde71fe7fa348829856c4dc57f'
 src=O/'dispatch_gen.c';info=transform(B/'dispatch_gen_patched.c',src);again=T/'repeat.c';transform(B/'dispatch_gen_patched.c',again);assert src.read_bytes()==again.read_bytes()
 (O/'transform-analysis.json').write_text(json.dumps(info,indent=2)+'\n')
-commit=subprocess.check_output(['git','-C',str(repo),'rev-parse','HEAD'],text=True).strip();remote=subprocess.check_output(['git','-C',str(repo),'ls-remote','origin','refs/heads/entrega/t1781-indirect-hash'],text=True).split()[0];assert commit==remote
+commit=subprocess.check_output(['git','-C',str(repo),'rev-parse','HEAD'],text=True).strip();remote=read(O/'precompile-remote.json')['remote_sha'];assert commit==remote
 spec=dict(name='N02-immutable-hash-1b',script=dict(local_path=str(H/'transform.py'),git_path='scripts/indirect_hash_n02/transform.py'),inputs=[dict(local_path=str(B/'dispatch_gen_patched.c'))],outputs=[str(src)],command=[sys.executable,str(H/'transform.py'),str(B/'dispatch_gen_patched.c'),str(src)])
 (O/'transform.json').write_text(json.dumps(spec,indent=2))
 flags=read(B/'compile-receipt.json')['command'];flags=flags[:flags.index('-c')];obj=T/'dispatch_gen.o'
