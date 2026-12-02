@@ -1,0 +1,6 @@
+{
+  "elf": "/mnt/v/masseffect/me1-sw2/out/t2135-sparse/sparse-probe.elf",
+  "prohibited": [],
+  "observed_sme_sve": [],
+  "note": "Compare guarded libgcc and unwinder cntd instructions against accepted 08; five unwinder cntd have no proven guard."
+}
