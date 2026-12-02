@@ -1,0 +1,12 @@
+{
+  "utc": "2026-12-02T07:21:52.606810+00:00",
+  "free_bytes": {
+    "C:/": 262001274880,
+    "V:/": 321997504512
+  },
+  "vhdx": "C:\\Users\\halco\\AppData\\Local\\Packages\\CanonicalGroupLimited.Ubuntu_79rhkp1fndgsc\\LocalState\\ext4.vhdx",
+  "vhdx_bytes": 228580130816,
+  "wsl_df_root": "1007G size,207G used,750G available,22% used (read this turn)",
+  "correlation_sha256": "43345a0ac064bff822351301afc8ce68cda753499e2a9fce4dbd4d539c482b9a",
+  "validation": "32 run hashes and5 frozen renderer-source hashes match; deterministic regeneration; independent main CPU sums verified; ordinal and cumulative monotonicity checks passed."
+}
