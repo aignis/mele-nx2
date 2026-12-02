@@ -1,0 +1,512 @@
+{
+  "task": "T2211",
+  "status": "CRITICAL_PATH_NOT_ACCREDITED",
+  "main_wrapper_waits": [
+    {
+      "build": "F1",
+      "seq": [
+        3,
+        10
+      ],
+      "tid": "2867",
+      "scope": "main-only outer wrapper scopes; nested waits collapsed; gpu_wait includes vblank/submitflip/equeueflip/finish aggregate, not fence-only",
+      "duration_ms": {
+        "gpu_wait_ms": 0,
+        "spin_wait_ms": 62,
+        "sleep_wait_ms": 10003
+      },
+      "duration_ms_per_frame": {
+        "gpu_wait_ms": 0.0,
+        "spin_wait_ms": 0.06037000973709834,
+        "sleep_wait_ms": 9.74001947419669
+      },
+      "wait_calls": null,
+      "futex_wait_ms": null,
+      "queue_wait_ms": null,
+      "fence_wait_ms": null,
+      "warning": "Measured wrapper durations may include runnable CPU/spinning; not time proved blocked in kernel; never subtract CPU from elapsed to infer waits."
+    },
+    {
+      "build": "F1",
+      "seq": [
+        18,
+        29
+      ],
+      "tid": "2867",
+      "scope": "main-only outer wrapper scopes; nested waits collapsed; gpu_wait includes vblank/submitflip/equeueflip/finish aggregate, not fence-only",
+      "duration_ms": {
+        "gpu_wait_ms": 0,
+        "spin_wait_ms": 0,
+        "sleep_wait_ms": 0
+      },
+      "duration_ms_per_frame": {
+        "gpu_wait_ms": 0.0,
+        "spin_wait_ms": 0.0,
+        "sleep_wait_ms": 0.0
+      },
+      "wait_calls": null,
+      "futex_wait_ms": null,
+      "queue_wait_ms": null,
+      "fence_wait_ms": null,
+      "warning": "Measured wrapper durations may include runnable CPU/spinning; not time proved blocked in kernel; never subtract CPU from elapsed to infer waits."
+    },
+    {
+      "build": "F1",
+      "seq": [
+        34,
+        36
+      ],
+      "tid": "2867",
+      "scope": "main-only outer wrapper scopes; nested waits collapsed; gpu_wait includes vblank/submitflip/equeueflip/finish aggregate, not fence-only",
+      "duration_ms": {
+        "gpu_wait_ms": 0,
+        "spin_wait_ms": 62,
+        "sleep_wait_ms": 118
+      },
+      "duration_ms_per_frame": {
+        "gpu_wait_ms": 0.0,
+        "spin_wait_ms": 1.55,
+        "sleep_wait_ms": 2.95
+      },
+      "wait_calls": null,
+      "futex_wait_ms": null,
+      "queue_wait_ms": null,
+      "fence_wait_ms": null,
+      "warning": "Measured wrapper durations may include runnable CPU/spinning; not time proved blocked in kernel; never subtract CPU from elapsed to infer waits."
+    },
+    {
+      "build": "F1",
+      "seq": [
+        43,
+        46
+      ],
+      "tid": "2867",
+      "scope": "main-only outer wrapper scopes; nested waits collapsed; gpu_wait includes vblank/submitflip/equeueflip/finish aggregate, not fence-only",
+      "duration_ms": {
+        "gpu_wait_ms": 0,
+        "spin_wait_ms": 99,
+        "sleep_wait_ms": 417
+      },
+      "duration_ms_per_frame": {
+        "gpu_wait_ms": 0.0,
+        "spin_wait_ms": 1.5714285714285714,
+        "sleep_wait_ms": 6.619047619047619
+      },
+      "wait_calls": null,
+      "futex_wait_ms": null,
+      "queue_wait_ms": null,
+      "fence_wait_ms": null,
+      "warning": "Measured wrapper durations may include runnable CPU/spinning; not time proved blocked in kernel; never subtract CPU from elapsed to infer waits."
+    },
+    {
+      "build": "F2",
+      "seq": [
+        3,
+        10
+      ],
+      "tid": "2980",
+      "scope": "main-only outer wrapper scopes; nested waits collapsed; gpu_wait includes vblank/submitflip/equeueflip/finish aggregate, not fence-only",
+      "duration_ms": {
+        "gpu_wait_ms": 0,
+        "spin_wait_ms": 61,
+        "sleep_wait_ms": 10212
+      },
+      "duration_ms_per_frame": {
+        "gpu_wait_ms": 0.0,
+        "spin_wait_ms": 0.0594541910331384,
+        "sleep_wait_ms": 9.953216374269006
+      },
+      "wait_calls": null,
+      "futex_wait_ms": null,
+      "queue_wait_ms": null,
+      "fence_wait_ms": null,
+      "warning": "Measured wrapper durations may include runnable CPU/spinning; not time proved blocked in kernel; never subtract CPU from elapsed to infer waits."
+    },
+    {
+      "build": "F2",
+      "seq": [
+        21,
+        29
+      ],
+      "tid": "2980",
+      "scope": "main-only outer wrapper scopes; nested waits collapsed; gpu_wait includes vblank/submitflip/equeueflip/finish aggregate, not fence-only",
+      "duration_ms": {
+        "gpu_wait_ms": 0,
+        "spin_wait_ms": 0,
+        "sleep_wait_ms": 0
+      },
+      "duration_ms_per_frame": {
+        "gpu_wait_ms": 0.0,
+        "spin_wait_ms": 0.0,
+        "sleep_wait_ms": 0.0
+      },
+      "wait_calls": null,
+      "futex_wait_ms": null,
+      "queue_wait_ms": null,
+      "fence_wait_ms": null,
+      "warning": "Measured wrapper durations may include runnable CPU/spinning; not time proved blocked in kernel; never subtract CPU from elapsed to infer waits."
+    },
+    {
+      "build": "F2",
+      "seq": [
+        35,
+        42
+      ],
+      "tid": "2980",
+      "scope": "main-only outer wrapper scopes; nested waits collapsed; gpu_wait includes vblank/submitflip/equeueflip/finish aggregate, not fence-only",
+      "duration_ms": {
+        "gpu_wait_ms": 0,
+        "spin_wait_ms": 219,
+        "sleep_wait_ms": 518
+      },
+      "duration_ms_per_frame": {
+        "gpu_wait_ms": 0.0,
+        "spin_wait_ms": 1.2032967032967032,
+        "sleep_wait_ms": 2.8461538461538463
+      },
+      "wait_calls": null,
+      "futex_wait_ms": null,
+      "queue_wait_ms": null,
+      "fence_wait_ms": null,
+      "warning": "Measured wrapper durations may include runnable CPU/spinning; not time proved blocked in kernel; never subtract CPU from elapsed to infer waits."
+    },
+    {
+      "build": "F2",
+      "seq": [
+        55,
+        60
+      ],
+      "tid": "2980",
+      "scope": "main-only outer wrapper scopes; nested waits collapsed; gpu_wait includes vblank/submitflip/equeueflip/finish aggregate, not fence-only",
+      "duration_ms": {
+        "gpu_wait_ms": 0,
+        "spin_wait_ms": 90,
+        "sleep_wait_ms": 530
+      },
+      "duration_ms_per_frame": {
+        "gpu_wait_ms": 0.0,
+        "spin_wait_ms": 0.6293706293706294,
+        "sleep_wait_ms": 3.7062937062937062
+      },
+      "wait_calls": null,
+      "futex_wait_ms": null,
+      "queue_wait_ms": null,
+      "fence_wait_ms": null,
+      "warning": "Measured wrapper durations may include runnable CPU/spinning; not time proved blocked in kernel; never subtract CPU from elapsed to infer waits."
+    }
+  ],
+  "identity_evidence": {
+    "F1": {
+      "terminal_history": [
+        {
+          "tid": "2867",
+          "slot": "-1",
+          "generation": "0",
+          "event": "guest_main_enter",
+          "ns": "100685904021472",
+          "guest_entry": null,
+          "line": 8
+        },
+        {
+          "tid": "2869",
+          "slot": "1",
+          "generation": "2",
+          "event": "worker_return",
+          "ns": "100685979318368",
+          "guest_entry": "0x000000000002d3e0",
+          "line": 9
+        },
+        {
+          "tid": "2868",
+          "slot": "0",
+          "generation": "1",
+          "event": "worker_return",
+          "ns": "100686028940288",
+          "guest_entry": "0x000000000002d3e0",
+          "line": 10
+        },
+        {
+          "tid": "2885",
+          "slot": "15",
+          "generation": "18",
+          "event": "worker_return",
+          "ns": "100718399506528",
+          "guest_entry": "0x00000000016446c0",
+          "line": 43
+        },
+        {
+          "tid": "2888",
+          "slot": "16",
+          "generation": "19",
+          "event": "worker_return",
+          "ns": "100735372825312",
+          "guest_entry": "0x00000000005eba90",
+          "line": 61
+        },
+        {
+          "tid": "2889",
+          "slot": "17",
+          "generation": "20",
+          "event": "worker_return",
+          "ns": "100735379844704",
+          "guest_entry": "0x000000000060b6d0",
+          "line": 62
+        },
+        {
+          "tid": "2898",
+          "slot": "25",
+          "generation": "29",
+          "event": "scePthreadExit",
+          "ns": "100754379377280",
+          "guest_entry": null,
+          "line": 82
+        },
+        {
+          "tid": "2899",
+          "slot": "26",
+          "generation": "30",
+          "event": "scePthreadExit",
+          "ns": "100754388621312",
+          "guest_entry": null,
+          "line": 83
+        },
+        {
+          "tid": "2900",
+          "slot": "27",
+          "generation": "31",
+          "event": "scePthreadExit",
+          "ns": "100754401694592",
+          "guest_entry": null,
+          "line": 84
+        },
+        {
+          "tid": "2901",
+          "slot": "28",
+          "generation": "32",
+          "event": "worker_return",
+          "ns": "100754455190944",
+          "guest_entry": "0x000000000011c970",
+          "line": 85
+        },
+        {
+          "tid": "2903",
+          "slot": "16",
+          "generation": "33",
+          "event": "worker_return",
+          "ns": "100834783065408",
+          "guest_entry": "0x00000000005eba90",
+          "line": 166
+        },
+        {
+          "tid": "2904",
+          "slot": "17",
+          "generation": "34",
+          "event": "worker_return",
+          "ns": "100834788024352",
+          "guest_entry": "0x000000000060b6d0",
+          "line": 167
+        }
+      ],
+      "principal_tid": "2867",
+      "gnm_guest": {
+        "status": "NO_MEDIDO_NOT_IDENTIFIED",
+        "tid": null,
+        "slot": null,
+        "reason": "No GNM caller event or PC sample. Thor slot15 is not transferred; terminal worker_return proves that historical generation returned before final windows."
+      },
+      "telemetry_scope": "top4 CPU slots only; role CPU has no TID/validity; terminal records lifecycle subset, not complete inventory"
+    },
+    "F2": {
+      "terminal_history": [
+        {
+          "tid": "2980",
+          "slot": "-1",
+          "generation": "0",
+          "event": "guest_main_enter",
+          "ns": "102566834903104",
+          "guest_entry": null,
+          "line": 8
+        },
+        {
+          "tid": "2982",
+          "slot": "1",
+          "generation": "2",
+          "event": "worker_return",
+          "ns": "102566912903648",
+          "guest_entry": "0x000000000002d3e0",
+          "line": 9
+        },
+        {
+          "tid": "2981",
+          "slot": "0",
+          "generation": "1",
+          "event": "worker_return",
+          "ns": "102566962609696",
+          "guest_entry": "0x000000000002d3e0",
+          "line": 10
+        },
+        {
+          "tid": "2998",
+          "slot": "15",
+          "generation": "18",
+          "event": "worker_return",
+          "ns": "102599124923968",
+          "guest_entry": "0x00000000016446c0",
+          "line": 43
+        },
+        {
+          "tid": "3001",
+          "slot": "16",
+          "generation": "19",
+          "event": "worker_return",
+          "ns": "102616152683488",
+          "guest_entry": "0x00000000005eba90",
+          "line": 61
+        },
+        {
+          "tid": "3002",
+          "slot": "17",
+          "generation": "20",
+          "event": "worker_return",
+          "ns": "102616156344640",
+          "guest_entry": "0x000000000060b6d0",
+          "line": 62
+        },
+        {
+          "tid": "3011",
+          "slot": "25",
+          "generation": "29",
+          "event": "scePthreadExit",
+          "ns": "102647978954016",
+          "guest_entry": null,
+          "line": 94
+        },
+        {
+          "tid": "3012",
+          "slot": "26",
+          "generation": "30",
+          "event": "scePthreadExit",
+          "ns": "102647984654816",
+          "guest_entry": null,
+          "line": 95
+        },
+        {
+          "tid": "3013",
+          "slot": "27",
+          "generation": "31",
+          "event": "scePthreadExit",
+          "ns": "102647990325152",
+          "guest_entry": null,
+          "line": 96
+        },
+        {
+          "tid": "3014",
+          "slot": "28",
+          "generation": "32",
+          "event": "worker_return",
+          "ns": "102648050509920",
+          "guest_entry": "0x000000000011c970",
+          "line": 97
+        },
+        {
+          "tid": "3018",
+          "slot": "16",
+          "generation": "33",
+          "event": "worker_return",
+          "ns": "102724913424512",
+          "guest_entry": "0x00000000005eba90",
+          "line": 174
+        },
+        {
+          "tid": "3019",
+          "slot": "17",
+          "generation": "34",
+          "event": "worker_return",
+          "ns": "102724921059744",
+          "guest_entry": "0x000000000060b6d0",
+          "line": 175
+        }
+      ],
+      "principal_tid": "2980",
+      "gnm_guest": {
+        "status": "NO_MEDIDO_NOT_IDENTIFIED",
+        "tid": null,
+        "slot": null,
+        "reason": "No GNM caller event or PC sample. Thor slot15 is not transferred; terminal worker_return proves that historical generation returned before final windows."
+      },
+      "telemetry_scope": "top4 CPU slots only; role CPU has no TID/validity; terminal records lifecycle subset, not complete inventory"
+    }
+  },
+  "critical_path": null,
+  "advance_F5_evidence": "Insufficient to attribute cadence to thread waits or drawing priority. No new physical trial requested.",
+  "minimum_missing_instrumentation": [
+    {
+      "item": "Identity inventory",
+      "where": "me1_native_main_start/native_entry_body plus CP/pending/aux thread creation",
+      "fields": "monotonic ns, TID, slot, generation, guest entry, native role; start/end/exit; never infer TID from slot"
+    },
+    {
+      "item": "Uncensored CPU",
+      "where": "lift_threads_sample_cpu/lift_thread_cpu_format",
+      "fields": "all 48 active slots plus native roles; cumulative kernel CPU ticks, read Result and handle generation at same window boundaries; top4 remains optional HUD only"
+    },
+    {
+      "item": "GNM caller witness",
+      "where": "runtime/bare/gnm/gnm_driver.c:me1_gnm_dispatch and SubmitFlip",
+      "fields": "bounded first/per-generation caller TID+slot+generation, command batch/flip ID; distinguish guest producer from native CP consumer"
+    },
+    {
+      "item": "Wait/dependency edges",
+      "where": "lift_mutex/cond/semaphore, guest sync queues, renderer fences",
+      "fields": "per-TID begin/end ns, wait kind, object/generation, result/timeout, signaler/owner TID where known, enqueue/dequeue/batch/flip ID; separate elapsed duration, CPU and call count; track dropped records"
+    },
+    {
+      "item": "Frame correlation",
+      "where": "guest GNM enqueue -> CP dequeue/submit -> GPU timestamp completion -> present",
+      "fields": "shared IDs and common monotonic clock, query availability and calibrated CPU/GPU relation; bounded trace that proves who waits on whom; no changes to priority/F5 before evidence"
+    }
+  ],
+  "limits": [
+    "48 slot rows are capacity inventory, not proof every slot is live. Unknown native inventory remains explicit.",
+    "Observed top4 slot CPU is a lower bound for slot activity, not exact per-TID CPU; absent slots are never zero.",
+    "Historical return entry identifies that returned invocation only, not current live function or GNM role.",
+    "No futex/queue/fence duration by all threads is present; main wrapper and slot18 audio subsets do not cover all waits.",
+    "Do not sum CPU of overlapping threads or nested audio/wait counters.",
+    "cpu_cp/pend can retain prior delta on failed read; per-sample validity is absent.",
+    "CPU integer-ms samples and telemetry boundary timestamps are sequential and truncated; busy percentage is a descriptive ratio, not synchronized scheduling occupancy.",
+    "Source hook locations describe current repository mechanisms; this audit does not newly certify source-to-object provenance of deployed binaries."
+  ],
+  "reuse": {
+    "T2205": "V:\\masseffect\\me1-sw2\\out\\t2205-physical\\analysis.json",
+    "sha256": "1cc4d3d76c8d1c2c9e2a3374687538bd84a4d08b453f732de7107283071e3995",
+    "payload_hash_verifications_repeated": false
+  },
+  "row_count": 456,
+  "audio_partial_subwindows": 24,
+  "validation": "456 rows PASS; normalization identities; unknown per-thread waits remain null; sealed T2205 hash matches its committed receipt; no payload hashes repeated.",
+  "base_commit": "923b3a582c79a08f39669b1210f42375da162c96",
+  "artifacts": {
+    "analysis.json": {
+      "path": "out/t2211-thread-windows/analysis.json",
+      "sha256": "57267a32a7b017fd8cfc4efa820aac97e55e49cfb899a5fc83e3dae00e137ab6",
+      "bytes": 337790
+    },
+    "threads.csv": {
+      "path": "out/t2211-thread-windows/threads.csv",
+      "sha256": "7c56fca48214586148c69069cc4d1b76c5a0105b625198c521c3c0d27c94bce9",
+      "bytes": 45064
+    },
+    "main-waits.csv": {
+      "path": "out/t2211-thread-windows/main-waits.csv",
+      "sha256": "653af4ba2f7b9c8444e1cc6de33b87940a6588e0456553b0c6348a246ea5e82b",
+      "bytes": 292
+    }
+  },
+  "source_audit": {
+    "runtime/switch/source/lift_threads.c": "b56d0616788bae395ebe7f7cb44186845a91e581d66832c9fa20b1d4c2ad29b4",
+    "runtime/switch/source/lift_thread_cpu_fmt.h": "860e92347928cddc256eccde84c5c9d6295a07b7d97241350e48b7b7590d361f",
+    "runtime/switch/source/lift_audio_timing.inc": "1f6ad3bb5dc5e06424dc218eb5413903d1bc44fb821b343af4e5c114d75e1788",
+    "runtime/switch/source/runtime_lift.c": "1daabef0a890d15b29714882988553f7536df327ca3388ffae9609070ba947de",
+    "runtime/bare/gnm/gnm_driver.c": "c931632100651659518ce61a87c00a10db06033d84111cb5ab9f817b3c1a8f2c"
+  }
+}
