@@ -1,0 +1,6 @@
+{
+  "status": "PASS",
+  "rejections": 15,
+  "reverse_roundtrip": true,
+  "real_zero_site_guard": true
+}

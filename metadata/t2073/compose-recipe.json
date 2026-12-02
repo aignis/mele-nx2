@@ -1,0 +1,73 @@
+{
+  "task": "T2073",
+  "status": "ZERO_APPROVED_NO_CANDIDATE",
+  "ready": false,
+  "candidate_created": false,
+  "selection_command": [
+    "python",
+    "scripts/t2073/selector.py",
+    "--base",
+    "V:/masseffect/me1-sw2/out/t1992-f1a/F1a-quota-no-profiler-ME1-nx2.elf",
+    "--baseline",
+    "V:/masseffect/me1-sw2/out/t2069/readers.json",
+    "--latest",
+    "V:/masseffect/me1-sw2/out/t2071/readers.json",
+    "--validation",
+    "V:/masseffect/me1-sw2/out/t2071/validation.json",
+    "--equivalence",
+    "V:/masseffect/me1-sw2/out/t2070-pf-range-equivalence/verification.json",
+    "--out",
+    "V:\\masseffect\\me1-sw2\\out\\t2073-pf-certificate-selector\\selection.json"
+  ],
+  "patch_command": [
+    "python",
+    "scripts/t2073/selector.py",
+    "--base",
+    "V:/masseffect/me1-sw2/out/t1992-f1a/F1a-quota-no-profiler-ME1-nx2.elf",
+    "--baseline",
+    "V:/masseffect/me1-sw2/out/t2069/readers.json",
+    "--latest",
+    "V:/masseffect/me1-sw2/out/t2071/readers.json",
+    "--validation",
+    "V:/masseffect/me1-sw2/out/t2071/validation.json",
+    "--equivalence",
+    "V:/masseffect/me1-sw2/out/t2070-pf-range-equivalence/verification.json",
+    "--out",
+    "V:\\masseffect\\me1-sw2\\out\\t2073-pf-certificate-selector\\selection.json",
+    "--patch-out",
+    "<isolated-patched.elf>"
+  ],
+  "reverse_command": [
+    "python",
+    "scripts/t2073/reverse.py",
+    "--patched",
+    "<isolated-patched.elf>",
+    "--manifest",
+    "<isolated-patched.patch.json>",
+    "--out",
+    "<restored.elf>"
+  ],
+  "equivalence_policy": "Require a hash-bound same-artifact same-function same-range bank for every approved site. T2070 only covers ae700..ae734; no extrapolation.",
+  "equivalence_command": [
+    "wsl",
+    "-d",
+    "Ubuntu",
+    "--",
+    "python3",
+    "/mnt/v/masseffect/me1-sw2/out/t2070-pf-range-equivalence/tools/run_bank.py"
+  ],
+  "test_status": "PASS_CERTIFICATE_AND_REVERSAL_TESTS",
+  "rejection_cases": 15,
+  "zero_patch_request_rejected": true,
+  "source_transport_commit": "cf055177d7a17a794b5e310c7275e8d065809bc5",
+  "limits": [
+    "Zero approved T2071 sites: no binary generated, no Thor or FTP.",
+    "Machine certificate checks do not replace independent semantic proof review.",
+    "NRO composition, check_nro, ISA and THOR-2 remain required after any future approval."
+  ],
+  "disk": {
+    "utc": "2026-12-02T15:22:23.090203+00:00",
+    "C_free": 248829693952,
+    "V_free": 291013656576
+  }
+}
