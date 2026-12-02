@@ -1,0 +1,1 @@
+{"elf": "/tmp/me1-build/t1967-runtime-hook/clean.o", "sha256": "fe1da0550254c7c317d883ed63594d071c18dfe4554aa0da356755192e028830", "mode": "ET_REL all symbol relocations (stricter than BL only)", "code_words_scanned": 0, "pf_bridge_calls": 0, "corpus_calls": 0, "pass_zero_calls": true}

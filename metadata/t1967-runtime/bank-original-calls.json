@@ -1,0 +1,17 @@
+{
+  "elf": "/mnt/v/masseffect/me1-sw2/out/t1967/runtime-hook/abi-original",
+  "sha256": "59baa00532f985ecb5544a790c541064dbed5b8f8a59cdb7d6f8ae17817c44fc",
+  "mode": "all SHF_EXECINSTR code ranges using ELF $x/$d mapping symbols",
+  "code_words_scanned": 270,
+  "pf_bridge_calls": 1,
+  "corpus_calls": 0,
+  "pass_zero_calls": false,
+  "hits": [
+    {
+      "pc": "0x400444",
+      "target": "0x400360",
+      "caller": "call_guest_cb",
+      "guest": false
+    }
+  ]
+}

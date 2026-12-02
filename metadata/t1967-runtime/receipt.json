@@ -1,0 +1,334 @@
+{
+  "task": "T1967",
+  "status": "RUNTIME_HOOK_REMOVED_FINAL_ELF_PENDING",
+  "global_pass": false,
+  "source_commit": "a75e754f182b8e5ed2cce7155c4652a0abf4613d",
+  "base_commit": "4626c2106b6a83c9a83fff48d82fbe3fdd224ed4",
+  "sources": [
+    {
+      "path": "runtime/bare/guest_call.S",
+      "commit": "a75e754f182b8e5ed2cce7155c4652a0abf4613d",
+      "source_sha256": "e86c02cb319e6324ff99b7564a8a742fa3e978fec53a301fffc6023b5522db32",
+      "blob_sha256": "e86c02cb319e6324ff99b7564a8a742fa3e978fec53a301fffc6023b5522db32",
+      "snapshot": "out/t1967/runtime-hook/guest_call.S"
+    },
+    {
+      "path": "scripts/t1967-runtime/abi-bank.S",
+      "commit": "a75e754f182b8e5ed2cce7155c4652a0abf4613d",
+      "source_sha256": "89b4af7ee20296071c7eebb8fcac6ad843323a3640b566874f9bae38540f0367",
+      "blob_sha256": "89b4af7ee20296071c7eebb8fcac6ad843323a3640b566874f9bae38540f0367",
+      "snapshot": "out/t1967/runtime-hook/abi-bank.S"
+    }
+  ],
+  "compiler": {
+    "path": "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+    "sha256": "9504c291350607593defc0bf3d042d5ed5eb61668d2ca0b22594f7174d952a4b",
+    "version": "aarch64-none-elf-gcc (devkitA64) 15.2.0"
+  },
+  "toolchain": {
+    "gcc": {
+      "path": "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+      "sha256": "9504c291350607593defc0bf3d042d5ed5eb61668d2ca0b22594f7174d952a4b",
+      "version": "aarch64-none-elf-gcc (devkitA64) 15.2.0"
+    },
+    "assembler": {
+      "path": "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/bin/as",
+      "sha256": "c5834c41a05d9d5e1b4dabc551bd99a6bda4bbe2ec0d90172d77aaa9594975b3",
+      "version": "GNU assembler (GNU Binutils) 2.45.1"
+    },
+    "bank-gcc": {
+      "path": "/usr/bin/aarch64-linux-gnu-gcc",
+      "sha256": "cd90adc7801f4595267f61a5d25bd3a0c6beb2f9f1f107ab919a97a12972dc9a",
+      "version": "aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+    },
+    "qemu": {
+      "path": "/usr/bin/qemu-aarch64-static",
+      "sha256": "e4f8d99e9ff69c3cefffab71cee358ce2af1ecba1282d04c3eeb44ef76f5a71e",
+      "version": "qemu-aarch64 version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.18)"
+    }
+  },
+  "commands": [
+    {
+      "command": [
+        "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+        "--version"
+      ],
+      "start": "2026-12-02T13:36:06.199507+00:00",
+      "end": "2026-12-02T13:36:06.204942+00:00",
+      "rc": 0,
+      "output": "aarch64-none-elf-gcc (devkitA64) 15.2.0\nCopyright (C) 2025 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "log": "compiler-version.log"
+    },
+    {
+      "command": [
+        "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+        "-c",
+        "-g",
+        "-fPIE",
+        "-mcpu=cortex-a78c+crypto",
+        "-mtp=soft",
+        "/mnt/v/masseffect/me1-sw2/out/t1967/runtime-hook/original.S",
+        "-o",
+        "/tmp/me1-build/t1967-runtime-hook/original.o"
+      ],
+      "start": "2026-12-02T13:36:06.205032+00:00",
+      "end": "2026-12-02T13:36:06.231995+00:00",
+      "rc": 0,
+      "output": "",
+      "log": "assemble-original.log"
+    },
+    {
+      "command": [
+        "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+        "-c",
+        "-g",
+        "-fPIE",
+        "-mcpu=cortex-a78c+crypto",
+        "-mtp=soft",
+        "/mnt/v/masseffect/me1-sw2/out/t1967/runtime-hook/guest_call.S",
+        "-o",
+        "/tmp/me1-build/t1967-runtime-hook/clean.o"
+      ],
+      "start": "2026-12-02T13:36:06.232052+00:00",
+      "end": "2026-12-02T13:36:06.259688+00:00",
+      "rc": 0,
+      "output": "",
+      "log": "assemble-clean.log"
+    },
+    {
+      "command": [
+        "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+        "-print-prog-name=as"
+      ],
+      "start": "2026-12-02T13:36:06.259715+00:00",
+      "end": "2026-12-02T13:36:06.264473+00:00",
+      "rc": 0,
+      "output": "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/bin/as\n",
+      "log": "assembler-path.log"
+    },
+    {
+      "command": [
+        "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+        "--version"
+      ],
+      "start": "2026-12-02T13:36:06.266583+00:00",
+      "end": "2026-12-02T13:36:06.271604+00:00",
+      "rc": 0,
+      "output": "aarch64-none-elf-gcc (devkitA64) 15.2.0\nCopyright (C) 2025 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "log": "version-gcc.log"
+    },
+    {
+      "command": [
+        "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/bin/as",
+        "--version"
+      ],
+      "start": "2026-12-02T13:36:06.276594+00:00",
+      "end": "2026-12-02T13:36:06.282210+00:00",
+      "rc": 0,
+      "output": "GNU assembler (GNU Binutils) 2.45.1\nCopyright (C) 2025 Free Software Foundation, Inc.\nThis program is free software; you may redistribute it under the terms of\nthe GNU General Public License version 3 or later.\nThis program has absolutely no warranty.\nThis assembler was configured for a target of `aarch64-none-elf'.\n",
+      "log": "version-assembler.log"
+    },
+    {
+      "command": [
+        "/usr/bin/aarch64-linux-gnu-gcc",
+        "--version"
+      ],
+      "start": "2026-12-02T13:36:06.283495+00:00",
+      "end": "2026-12-02T13:36:06.288382+00:00",
+      "rc": 0,
+      "output": "aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+      "log": "version-bank-gcc.log"
+    },
+    {
+      "command": [
+        "/usr/bin/qemu-aarch64-static",
+        "--version"
+      ],
+      "start": "2026-12-02T13:36:06.295169+00:00",
+      "end": "2026-12-02T13:36:06.300738+00:00",
+      "rc": 0,
+      "output": "qemu-aarch64 version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.18)\nCopyright (c) 2003-2023 Fabrice Bellard and the QEMU Project developers\n",
+      "log": "version-qemu.log"
+    },
+    {
+      "command": [
+        "/usr/bin/aarch64-linux-gnu-gcc",
+        "-nostdlib",
+        "-static",
+        "-Wl,--build-id=none",
+        "-DEXPECT_HOOK=1",
+        "/mnt/v/masseffect/me1-sw2/out/t1967/runtime-hook/abi-bank.S",
+        "/tmp/me1-build/t1967-runtime-hook/original.o",
+        "-o",
+        "/tmp/me1-build/t1967-runtime-hook/abi-original"
+      ],
+      "start": "2026-12-02T13:36:06.301104+00:00",
+      "end": "2026-12-02T13:36:06.485163+00:00",
+      "rc": 0,
+      "output": "",
+      "log": "link-bank-original.log"
+    },
+    {
+      "command": [
+        "/usr/bin/qemu-aarch64-static",
+        "/tmp/me1-build/t1967-runtime-hook/abi-original"
+      ],
+      "start": "2026-12-02T13:36:06.485193+00:00",
+      "end": "2026-12-02T13:36:06.494506+00:00",
+      "rc": 0,
+      "output": "ABI_GUEST_CALLBACK_PASS 128\n",
+      "log": "qemu-original.log"
+    },
+    {
+      "command": [
+        "/usr/bin/aarch64-linux-gnu-gcc",
+        "-nostdlib",
+        "-static",
+        "-Wl,--build-id=none",
+        "-DEXPECT_HOOK=0",
+        "/mnt/v/masseffect/me1-sw2/out/t1967/runtime-hook/abi-bank.S",
+        "/tmp/me1-build/t1967-runtime-hook/clean.o",
+        "-o",
+        "/tmp/me1-build/t1967-runtime-hook/abi-clean"
+      ],
+      "start": "2026-12-02T13:36:06.514255+00:00",
+      "end": "2026-12-02T13:36:06.696007+00:00",
+      "rc": 0,
+      "output": "",
+      "log": "link-bank-clean.log"
+    },
+    {
+      "command": [
+        "/usr/bin/qemu-aarch64-static",
+        "/tmp/me1-build/t1967-runtime-hook/abi-clean"
+      ],
+      "start": "2026-12-02T13:36:06.696026+00:00",
+      "end": "2026-12-02T13:36:06.703004+00:00",
+      "rc": 0,
+      "output": "ABI_GUEST_CALLBACK_PASS 128\n",
+      "log": "qemu-clean.log"
+    },
+    {
+      "command": [
+        "python3",
+        "/mnt/v/masseffect/me1-sw2/out/t1967/tools/verify_elf.py",
+        "/mnt/v/masseffect/me1-sw2/out/t1967/runtime-hook/abi-original",
+        "--json",
+        "/mnt/v/masseffect/me1-sw2/out/t1967/runtime-hook/bank-original-calls.json"
+      ],
+      "start": "2026-12-02T13:36:06.724009+00:00",
+      "end": "2026-12-02T13:36:06.901882+00:00",
+      "rc": 1,
+      "output": "{\"elf\": \"/mnt/v/masseffect/me1-sw2/out/t1967/runtime-hook/abi-original\", \"sha256\": \"59baa00532f985ecb5544a790c541064dbed5b8f8a59cdb7d6f8ae17817c44fc\", \"mode\": \"all SHF_EXECINSTR code ranges using ELF $x/$d mapping symbols\", \"code_words_scanned\": 270, \"pf_bridge_calls\": 1, \"corpus_calls\": 0, \"pass_zero_calls\": false}\n",
+      "log": "verify-bank-original.log"
+    },
+    {
+      "command": [
+        "python3",
+        "/mnt/v/masseffect/me1-sw2/out/t1967/tools/verify_elf.py",
+        "/mnt/v/masseffect/me1-sw2/out/t1967/runtime-hook/abi-clean",
+        "--json",
+        "/mnt/v/masseffect/me1-sw2/out/t1967/runtime-hook/bank-clean-calls.json"
+      ],
+      "start": "2026-12-02T13:36:06.905401+00:00",
+      "end": "2026-12-02T13:36:07.086911+00:00",
+      "rc": 0,
+      "output": "{\"elf\": \"/mnt/v/masseffect/me1-sw2/out/t1967/runtime-hook/abi-clean\", \"sha256\": \"45d6f5b3929511e07efa200f14970c918b40984d167ea46870f464ae0a06db85\", \"mode\": \"all SHF_EXECINSTR code ranges using ELF $x/$d mapping symbols\", \"code_words_scanned\": 267, \"pf_bridge_calls\": 0, \"corpus_calls\": 0, \"pass_zero_calls\": true}\n",
+      "log": "verify-bank-clean.log"
+    },
+    {
+      "command": [
+        "python3",
+        "/mnt/v/masseffect/me1-sw2/out/t1967/tools/verify_elf.py",
+        "/tmp/me1-build/t1967-runtime-hook/clean.o",
+        "--json",
+        "/mnt/v/masseffect/me1-sw2/out/t1967/runtime-hook/object-zero-calls.json"
+      ],
+      "start": "2026-12-02T13:36:07.090822+00:00",
+      "end": "2026-12-02T13:36:07.261458+00:00",
+      "rc": 0,
+      "output": "{\"elf\": \"/tmp/me1-build/t1967-runtime-hook/clean.o\", \"sha256\": \"fe1da0550254c7c317d883ed63594d071c18dfe4554aa0da356755192e028830\", \"mode\": \"ET_REL all symbol relocations (stricter than BL only)\", \"code_words_scanned\": 0, \"pf_bridge_calls\": 0, \"corpus_calls\": 0, \"pass_zero_calls\": true}\n",
+      "log": "verify-object.log"
+    }
+  ],
+  "source_hashes_before": {
+    "guest_call.S": "e86c02cb319e6324ff99b7564a8a742fa3e978fec53a301fffc6023b5522db32",
+    "original.S": "fd87ac2ba340f07aedf8913771b5873fd104c67c669554f8433a7ef2150ee445",
+    "abi-bank.S": "89b4af7ee20296071c7eebb8fcac6ad843323a3640b566874f9bae38540f0367"
+  },
+  "source_hashes_after": {
+    "guest_call.S": "e86c02cb319e6324ff99b7564a8a742fa3e978fec53a301fffc6023b5522db32",
+    "original.S": "fd87ac2ba340f07aedf8913771b5873fd104c67c669554f8433a7ef2150ee445",
+    "abi-bank.S": "89b4af7ee20296071c7eebb8fcac6ad843323a3640b566874f9bae38540f0367"
+  },
+  "object": {
+    "path": "out/t1967/runtime-hook/bare_guest_call.o",
+    "sha256": "fe1da0550254c7c317d883ed63594d071c18dfe4554aa0da356755192e028830",
+    "bytes": 2760
+  },
+  "proof": {
+    "removed_code_and_inline_bytes": 28,
+    "removed_inline_payload_bytes": 16,
+    "remaining_executable_body_byte_identical": true,
+    "remaining_text_relocations_equal_after_shift": true,
+    "pf_bridge_symbols": 0,
+    "pf_bridge_relocations": 0,
+    "no_remaining_inline_data_mapping": true,
+    "QEMU_cases_per_version": 128,
+    "versions": [
+      "original instrumented with modeled inline-skipping hook",
+      "clean production object"
+    ],
+    "ABI": [
+      "x19-x29",
+      "d8-d15 lower64",
+      "SP and host return",
+      "FPCR and FPSR",
+      "guest argument registers",
+      "guest CALL zero slot with adjacent canaries",
+      "guest NZCV input and context writeback",
+      "guest RAX result"
+    ]
+  },
+  "global_gate": {
+    "status": "PENDING_E2_F1_FINAL_ELF",
+    "command": "python3 /mnt/v/masseffect/me1-sw2/out/t1967/tools/verify_elf.py F1-final-nx2.elf --json F1-zero-calls.json",
+    "required": "pass_zero_calls=true and pf_bridge_calls=0 on the complete unstripped executable"
+  },
+  "limits": [
+    "Directed synthetic guest bank, not translated game or physical execution.",
+    "Original hook is modeled only for payload skip/return and call count, not full profiler semantics.",
+    "Object gate does not close1.2: final global ELF must combine this runtime object with the466-object corpus prepared earlier.",
+    "compile_with_receipt.py absent in this base; this recipe captures source/blob hashes, exact command/toolchain, object hash and before/after hashes at build time."
+  ],
+  "proof_sha256": {
+    "guest_call.S": "e86c02cb319e6324ff99b7564a8a742fa3e978fec53a301fffc6023b5522db32",
+    "abi-bank.S": "89b4af7ee20296071c7eebb8fcac6ad843323a3640b566874f9bae38540f0367",
+    "original.S": "fd87ac2ba340f07aedf8913771b5873fd104c67c669554f8433a7ef2150ee445",
+    "prepare.py": "8d6623566859f81eb5e819acf56cf104f800f7f5e474880558df7ff93f8bb5e1",
+    "run-bank.py": "5f455129e897525c714e2909bdfe804f69269b48fef9d559768d6d90269fd663",
+    "frozen.json": "73ec43397e60eb802b3041b9ba2bf311c3db1feeac9acfcd17eea6fe69c01bbc",
+    "compiler-version.log": "66e985f52a428afcc8801398030cb9db09bc322005a7b975f75dfcb382fc6f0c",
+    "assemble-original.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "assemble-clean.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "link-bank-original.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "qemu-original.log": "41fbafcd9768e7772edb36ac516b94a2bfb0df7d77226978d19d9aa3662d6f43",
+    "abi-original": "59baa00532f985ecb5544a790c541064dbed5b8f8a59cdb7d6f8ae17817c44fc",
+    "link-bank-clean.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "qemu-clean.log": "41fbafcd9768e7772edb36ac516b94a2bfb0df7d77226978d19d9aa3662d6f43",
+    "abi-clean": "45d6f5b3929511e07efa200f14970c918b40984d167ea46870f464ae0a06db85",
+    "object-zero-calls.json": "cdabab9feca41a4f5af45c400c535c26ed760ba3a4a7abcaad22192438010091",
+    "verify-object.log": "16cd7b8813bd9171d269d9616eef7ac53312995577924164572d1a7a9248ca84",
+    "bare_guest_call.o": "fe1da0550254c7c317d883ed63594d071c18dfe4554aa0da356755192e028830",
+    "assembler-path.log": "0014cd920bba088715c19d54ed45c61d4130c276b000aa6d056a4c903c9912a7",
+    "version-gcc.log": "66e985f52a428afcc8801398030cb9db09bc322005a7b975f75dfcb382fc6f0c",
+    "version-assembler.log": "9c469251470193ed897bf6e47906a6837ef6524397b4b1319e3260a7d7a26bfc",
+    "version-bank-gcc.log": "c6ebeda8885c56fe638c85a8b1a6858939f2656c2d938266d3ed27c54a8d8c9b",
+    "version-qemu.log": "d8c45e9837fc577bbb30a777e3ce1c50469e6393d495783210817d24d88a5eb6",
+    "bank-zero-calls.json": "74cd32758584d36144e962925f7e147ce07d9e6a666947135bc683cdd6c5d1db",
+    "bank-original-calls.json": "bc1a336428c2fe1bcbf23e9a9fa28328b827fcfe8ff762959c86e21810cd3601",
+    "verify-bank-original.log": "fdf694478b157748a4341880949a283f2dead0d12d13c5c8b66fd5e566274080",
+    "bank-clean-calls.json": "92571c225e06b1311b1e68213c9eb39b2c6ffc9497d8d09c88e6d589d26bb3a9",
+    "verify-bank-clean.log": "e9d906984c5324e5e6ddb670b232b6980be1551cde1f4d74adb12995cfad6d36"
+  }
+}

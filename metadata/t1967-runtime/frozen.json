@@ -1,0 +1,27 @@
+{
+  "task": "T1967",
+  "source_commit": "a75e754f182b8e5ed2cce7155c4652a0abf4613d",
+  "base_commit": "4626c2106b6a83c9a83fff48d82fbe3fdd224ed4",
+  "utc": "2026-12-02T13:36:05.832071+00:00",
+  "sources": [
+    {
+      "path": "runtime/bare/guest_call.S",
+      "commit": "a75e754f182b8e5ed2cce7155c4652a0abf4613d",
+      "source_sha256": "e86c02cb319e6324ff99b7564a8a742fa3e978fec53a301fffc6023b5522db32",
+      "blob_sha256": "e86c02cb319e6324ff99b7564a8a742fa3e978fec53a301fffc6023b5522db32",
+      "snapshot": "out/t1967/runtime-hook/guest_call.S"
+    },
+    {
+      "path": "scripts/t1967-runtime/abi-bank.S",
+      "commit": "a75e754f182b8e5ed2cce7155c4652a0abf4613d",
+      "source_sha256": "89b4af7ee20296071c7eebb8fcac6ad843323a3640b566874f9bae38540f0367",
+      "blob_sha256": "89b4af7ee20296071c7eebb8fcac6ad843323a3640b566874f9bae38540f0367",
+      "snapshot": "out/t1967/runtime-hook/abi-bank.S"
+    }
+  ],
+  "original_sha256": "fd87ac2ba340f07aedf8913771b5873fd104c67c669554f8433a7ef2150ee445",
+  "disk": {
+    "C": 250219003904,
+    "V": 300320292864
+  }
+}

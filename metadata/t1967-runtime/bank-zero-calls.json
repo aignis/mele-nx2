@@ -1,0 +1,10 @@
+{
+  "elf": "/mnt/v/masseffect/me1-sw2/out/t1967/runtime-hook/abi-clean",
+  "sha256": "5ee33d72dcca9b2d8f4556ab30ad365bf40c569985d568cab99723b31e0a599a",
+  "mode": "all SHF_EXECINSTR code ranges using ELF $x/$d mapping symbols",
+  "code_words_scanned": 267,
+  "pf_bridge_calls": 0,
+  "corpus_calls": 0,
+  "pass_zero_calls": true,
+  "hits": []
+}
