@@ -1,3 +1,4 @@
+#include "lift_hle_route.h"
 /* SPDX-License-Identifier: MIT
  *
  * Guest heap for the lifted corpus (NRO + host bench), outside runtime/bare.
@@ -348,7 +349,28 @@ uint64_t lift_fast_heap_free(uint8_t *base, uint64_t p, uint64_t unused1, uint64
  return result;
 }
 
-int lift_heap_dispatch(const char *name, const uint64_t *a, uint64_t *ret) {
+unsigned lift_heap_resolve(const char *name) {
+ if(!name)return 0;
+ if(!strcmp(name,"malloc"))return LIFT_OP_malloc;
+ if(!strcmp(name,"free"))return LIFT_OP_free;
+ if(!strcmp(name,"calloc"))return LIFT_OP_calloc;
+ if(!strcmp(name,"realloc"))return LIFT_OP_realloc;
+ if(!strcmp(name,"memalign"))return LIFT_OP_memalign;
+ if(!strcmp(name,"aligned_alloc"))return LIFT_OP_aligned_alloc;
+ if(!strcmp(name,"malloc_usable_size"))return LIFT_OP_malloc_usable_size;
+ if(!strcmp(name,"sceLibcMspaceMalloc"))return LIFT_OP_sceLibcMspaceMalloc;
+ if(!strcmp(name,"sceLibcMspaceFree"))return LIFT_OP_sceLibcMspaceFree;
+ if(!strcmp(name,"sceLibcMspaceCalloc"))return LIFT_OP_sceLibcMspaceCalloc;
+ if(!strcmp(name,"sceLibcMspaceRealloc"))return LIFT_OP_sceLibcMspaceRealloc;
+ if(!strcmp(name,"sceLibcMspaceMemalign"))return LIFT_OP_sceLibcMspaceMemalign;
+ if(!strcmp(name,"sceLibcMspaceReallocalign"))return LIFT_OP_sceLibcMspaceReallocalign;
+ if(!strcmp(name,"sceLibcMspacePosixMemalign"))return LIFT_OP_sceLibcMspacePosixMemalign;
+ if(!strcmp(name,"sceLibcMspaceMallocUsableSize"))return LIFT_OP_sceLibcMspaceMallocUsableSize;
+ return 0;
+}
+int lift_heap_dispatch(const char *name,const uint64_t *a,uint64_t *ret) {return lift_heap_dispatch_op(lift_heap_resolve(name),name,a,ret);}
+int lift_heap_dispatch_op(unsigned operation,const char *name, const uint64_t *a, uint64_t *ret) {
+ if(!operation)return 0;
  HeapNotifications notes={0};
  lift_mutex_lock(&g_heap_lock);
  int result=lift_heap_dispatch_locked(name,a,ret,&notes);

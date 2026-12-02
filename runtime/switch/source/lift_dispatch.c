@@ -1,3 +1,4 @@
+#include "lift_hle_route.h"
 #include "partial-mode.h"
 #include "lift_terminal_runtime.h"
 #include "lift_videocore_invalidate.h"
@@ -237,6 +238,7 @@ static void host_shim_hit_inner(const void *shim, uint64_t site, LiftHleCall *ca
     enum { F_STK = 1, F_PEXIT = 2, F_SEMADEL = 4, F_USLEEP = 8, F_WAIT = 16, F_SYNC = 32,
            F_MEMCPY = 64, F_MEMSET = 128, F_MEMMOVE = 256, F_PAD_READ = 512, F_IME = 1024, F_AUDIO_EVENT = 2048 };
     static _Thread_local unsigned short nc_flags[4096];
+    static _Thread_local LiftHleRoute nc_route[4096];
 #ifdef ME1_AUDIO
     static _Thread_local unsigned short nc_audio[4096];
     static _Thread_local unsigned char nc_audio_timing[4096];
@@ -244,7 +246,8 @@ static void host_shim_hit_inner(const void *shim, uint64_t site, LiftHleCall *ca
     unsigned h = (unsigned)((site >> 4) ^ (site >> 16)) & 4095u;
     const char *name;
     unsigned fl;
-    if (nc_site[h] == site && nc_shim[h] == shim) { name = nc_name[h]; nid = nc_nid[h]; fl = nc_flags[h]; }
+    LiftHleRoute route;
+    if (nc_site[h] == site && nc_shim[h] == shim) { name = nc_name[h]; nid = nc_nid[h]; fl = nc_flags[h]; route=nc_route[h]; }
     else {
         name = resolve_name(shim, site, &nid);
 #ifdef ME1_AUDIO
@@ -272,6 +275,15 @@ static void host_shim_hit_inner(const void *shim, uint64_t site, LiftHleCall *ca
             if (!strncmp(name, "sceIme", 6)) fl |= F_IME;
 #endif
         }
+        hle_resolve_route(name,&route);
+        extern unsigned lift_heap_resolve(const char *) __attribute__((weak));
+        extern int lift_heap_dispatch_op(unsigned,const char *,const uint64_t *,uint64_t *) __attribute__((weak));
+        unsigned operation;
+        if(lift_heap_resolve && lift_heap_dispatch_op && (operation=lift_heap_resolve(name))) route.provider=lift_heap_dispatch_op;
+        else if((operation=lift_videoout_resolve(name))) route.provider=lift_videoout_dispatch_op;
+        else if((operation=lift_equeue_resolve(name))) route.provider=lift_equeue_dispatch_op;
+        /* All resolvers share the immutable operation namespace. */
+        nc_route[h]=route;
         nc_site[h] = site; nc_shim[h] = shim; nc_name[h] = name; nc_nid[h] = nid; nc_flags[h] = (unsigned short)fl;
     }
 #ifdef ME1_AUDIO
@@ -359,9 +371,8 @@ static void host_shim_hit_inner(const void *shim, uint64_t site, LiftHleCall *ca
         /* malloc family: lift_heap.c (split/coalescing allocator) in front of bare's bump+first-fit heap */
         extern int me1_sema_delete(int);
         if (fl & F_SEMADEL) call->result.value = me1_sema_delete((int)A[5]) ? 0x80020003u : 0;
-        else if (lift_heap_dispatch && lift_heap_dispatch(name, A, &vo_ret)) call->result.value = vo_ret;
-        else if (lift_videoout_dispatch(name, A, &vo_ret) || lift_equeue_dispatch(name, A, &vo_ret)) call->result.value = vo_ret;
-        else call->result.value = hle_dispatch_frame(name, A, &call->result);
+        else if (route.provider && route.provider(route.operation,name,A,&vo_ret)) call->result.value=vo_ret;
+        else call->result.value = hle_dispatch_route(name,A,&call->result,&route);
     }
 #ifdef ME1_AUDIO
     if(audio_timing_op)lift_audio_timing_dispatch_end(&audio_timing);

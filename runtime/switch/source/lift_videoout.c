@@ -1,3 +1,4 @@
+#include "lift_hle_route.h"
 #include "lift_diag.h"
 #include "lift_sync.h"
 #include "lift_wait_profile.h"
@@ -414,56 +415,56 @@ static uint64_t gnm_submit_and_flip(const char *name, const uint64_t *a, int wor
 }
 
 /* Returns 1 if `name` was handled (*ret = RAX). a[] as in hle_dispatch. */
-static int videoout_dispatch_locked(const char *name, const uint64_t *a, uint64_t *ret) {
+static int videoout_dispatch_locked(const char *name, const uint64_t *a, uint64_t *ret,unsigned operation) {
     if (name[0] != 's' || name[1] != 'c' || name[2] != 'e') return 0;
-    if (!strcmp(name, "sceGnmInsertWaitFlipDone")) return gnm_wait_flip_done(a, ret);
-    if (!strcmp(name, "sceGnmSubmitAndFlipCommandBuffers")) { uint64_t wt=lift_wait_enter(LIFT_WAIT_SUBMIT_FLIP); *ret = gnm_submit_and_flip(name, a, 0); lift_wait_leave(LIFT_WAIT_SUBMIT_FLIP,wt); return 1; }
-    if (!strcmp(name, "sceGnmSubmitAndFlipCommandBuffersForWorkload")) { uint64_t wt=lift_wait_enter(LIFT_WAIT_SUBMIT_FLIP); *ret = gnm_submit_and_flip(name, a, 1); lift_wait_leave(LIFT_WAIT_SUBMIT_FLIP,wt); return 1; }
+    if ((operation==LIFT_OP_sceGnmInsertWaitFlipDone)) return gnm_wait_flip_done(a, ret);
+    if ((operation==LIFT_OP_sceGnmSubmitAndFlipCommandBuffers)) { uint64_t wt=lift_wait_enter(LIFT_WAIT_SUBMIT_FLIP); *ret = gnm_submit_and_flip(name, a, 0); lift_wait_leave(LIFT_WAIT_SUBMIT_FLIP,wt); return 1; }
+    if ((operation==LIFT_OP_sceGnmSubmitAndFlipCommandBuffersForWorkload)) { uint64_t wt=lift_wait_enter(LIFT_WAIT_SUBMIT_FLIP); *ret = gnm_submit_and_flip(name, a, 1); lift_wait_leave(LIFT_WAIT_SUBMIT_FLIP,wt); return 1; }
     if (strncmp(name, "sceVideoOut", 11) != 0) return 0;
     const char *n = name + 11;
     uint64_t r, ignored;
-    if (seq(n, "Open")) r = vo_open(a);
-    else if (seq(n, "Close")) { if (port_ok(RDI)) reset_port(); r = VO_OK; }
-    else if (seq(n, "RegisterBuffers")) {
+    if ((operation==LIFT_OP_sceVideoOutOpen)) r = vo_open(a);
+    else if ((operation==LIFT_OP_sceVideoOutClose)) { if (port_ok(RDI)) reset_port(); r = VO_OK; }
+    else if ((operation==LIFT_OP_sceVideoOutRegisterBuffers)) {
         r = vo_register(a);
         if (r < VO_GROUPS) (void)vo_gnm_unlocked(name, a, &ignored);   /* keep the observer */
     }
-    else if (seq(n, "UnregisterBuffers")) r = vo_unregister(a);
-    else if (seq(n, "SubmitChangeBufferAttribute")) r = vo_change_attr(a);
-    else if (seq(n, "GetBufferLabelAddress")) {
+    else if ((operation==LIFT_OP_sceVideoOutUnregisterBuffers)) r = vo_unregister(a);
+    else if ((operation==LIFT_OP_sceVideoOutSubmitChangeBufferAttribute)) r = vo_change_attr(a);
+    else if ((operation==LIFT_OP_sceVideoOutGetBufferLabelAddress)) {
         if (!RSI || !gok(RSI, 8)) r = VO_E_INVALID_ADDRESS;
         else if (!port_ok(RDI)) r = VO_E_INVALID_HANDLE;
         else { put64(RSI, vo.labels); r = 16; }
     }
-    else if (seq(n, "SubmitFlip")) {
+    else if ((operation==LIFT_OP_sceVideoOutSubmitFlip)) {
         /* (handle, bufferIndex, flipMode, flipArg) */
         uint64_t wt=lift_wait_enter(LIFT_WAIT_SUBMIT_FLIP);
         r = vo_flip((int32_t)RDI, (int32_t)RSI, (int64_t)RCX, 0);
         lift_wait_leave(LIFT_WAIT_SUBMIT_FLIP,wt);
         if (r == VO_OK) (void)vo_gnm_unlocked(name, a, &ignored);      /* hash, live feed, flip event */
     }
-    else if (seq(n, "SubmitEopFlip")) {
+    else if ((operation==LIFT_OP_sceVideoOutSubmitEopFlip)) {
         /* (handle, buf_id, mode, flip_arg, void **unk) */
         r = vo_flip((int32_t)RDI, (int32_t)RSI, (int64_t)RCX, 1);
     }
-    else if (seq(n, "GetFlipStatus")) r = vo_flip_status(a);
-    else if (seq(n, "IsFlipPending")) r = port_ok(RDI) ? (uint64_t)(uint32_t)vo.flip_pending_num : VO_E_INVALID_HANDLE;
-    else if (seq(n, "GetVblankStatus")) r = vo_vblank_status(a);
-    else if (seq(n, "WaitVblank")) r = vo_wait_vblank(a);
-    else if (seq(n, "GetResolutionStatus")) r = vo_resolution(a);
-    else if (seq(n, "ConfigureOutputMode_")) {
+    else if ((operation==LIFT_OP_sceVideoOutGetFlipStatus)) r = vo_flip_status(a);
+    else if ((operation==LIFT_OP_sceVideoOutIsFlipPending)) r = port_ok(RDI) ? (uint64_t)(uint32_t)vo.flip_pending_num : VO_E_INVALID_HANDLE;
+    else if ((operation==LIFT_OP_sceVideoOutGetVblankStatus)) r = vo_vblank_status(a);
+    else if ((operation==LIFT_OP_sceVideoOutWaitVblank)) r = vo_wait_vblank(a);
+    else if ((operation==LIFT_OP_sceVideoOutGetResolutionStatus)) r = vo_resolution(a);
+    else if ((operation==LIFT_OP_sceVideoOutConfigureOutputMode_)) {
         /* (handle, reserved, const Mode *, options, size_mode, size_options) */
         if (!port_ok(RDI)) r = VO_E_INVALID_HANDLE;
         else if ((uint32_t)RSI != 0) r = VO_E_INVALID_VALUE;
         else r = VO_OK;
     }
-    else if (seq(n, "ModeSetAny_")) {
+    else if ((operation==LIFT_OP_sceVideoOutModeSetAny_)) {
         /* (Mode *mode, u32 size): all fields "any" (0xff), then mode->size = size */
         uint32_t size = (uint32_t)RSI;
         if (gok(RDI, size) && size >= 4) { memset(guest + RDI, 0xff, size); put32(RDI, size); }
         r = VO_OK;
     }
-    else if (seq(n, "GetDeviceCapabilityInfo_")) {
+    else if ((operation==LIFT_OP_sceVideoOutGetDeviceCapabilityInfo_)) {
         if (gok(RSI, 8)) put64(RSI, 0);   /* no HDR */
         r = VO_OK;
     }
@@ -472,8 +473,33 @@ static int videoout_dispatch_locked(const char *name, const uint64_t *a, uint64_
     return 1;
 }
 
-int lift_videoout_dispatch(const char *name,const uint64_t *a,uint64_t *ret) {
+unsigned lift_videoout_resolve(const char *name) {
+ if(!name)return 0;
+ if(!strcmp(name,"sceGnmInsertWaitFlipDone"))return LIFT_OP_sceGnmInsertWaitFlipDone;
+ if(!strcmp(name,"sceGnmSubmitAndFlipCommandBuffers"))return LIFT_OP_sceGnmSubmitAndFlipCommandBuffers;
+ if(!strcmp(name,"sceGnmSubmitAndFlipCommandBuffersForWorkload"))return LIFT_OP_sceGnmSubmitAndFlipCommandBuffersForWorkload;
+ if(!strcmp(name,"sceVideoOutClose"))return LIFT_OP_sceVideoOutClose;
+ if(!strcmp(name,"sceVideoOutConfigureOutputMode_"))return LIFT_OP_sceVideoOutConfigureOutputMode_;
+ if(!strcmp(name,"sceVideoOutGetBufferLabelAddress"))return LIFT_OP_sceVideoOutGetBufferLabelAddress;
+ if(!strcmp(name,"sceVideoOutGetDeviceCapabilityInfo_"))return LIFT_OP_sceVideoOutGetDeviceCapabilityInfo_;
+ if(!strcmp(name,"sceVideoOutGetFlipStatus"))return LIFT_OP_sceVideoOutGetFlipStatus;
+ if(!strcmp(name,"sceVideoOutGetResolutionStatus"))return LIFT_OP_sceVideoOutGetResolutionStatus;
+ if(!strcmp(name,"sceVideoOutGetVblankStatus"))return LIFT_OP_sceVideoOutGetVblankStatus;
+ if(!strcmp(name,"sceVideoOutIsFlipPending"))return LIFT_OP_sceVideoOutIsFlipPending;
+ if(!strcmp(name,"sceVideoOutModeSetAny_"))return LIFT_OP_sceVideoOutModeSetAny_;
+ if(!strcmp(name,"sceVideoOutOpen"))return LIFT_OP_sceVideoOutOpen;
+ if(!strcmp(name,"sceVideoOutRegisterBuffers"))return LIFT_OP_sceVideoOutRegisterBuffers;
+ if(!strcmp(name,"sceVideoOutSubmitChangeBufferAttribute"))return LIFT_OP_sceVideoOutSubmitChangeBufferAttribute;
+ if(!strcmp(name,"sceVideoOutSubmitEopFlip"))return LIFT_OP_sceVideoOutSubmitEopFlip;
+ if(!strcmp(name,"sceVideoOutSubmitFlip"))return LIFT_OP_sceVideoOutSubmitFlip;
+ if(!strcmp(name,"sceVideoOutUnregisterBuffers"))return LIFT_OP_sceVideoOutUnregisterBuffers;
+ if(!strcmp(name,"sceVideoOutWaitVblank"))return LIFT_OP_sceVideoOutWaitVblank;
+ return 0;
+}
+int lift_videoout_dispatch(const char *name,const uint64_t *a,uint64_t *ret) {return lift_videoout_dispatch_op(lift_videoout_resolve(name),name,a,ret);}
+int lift_videoout_dispatch_op(unsigned operation,const char *name,const uint64_t *a,uint64_t *ret) {
+ if(!operation)return 0;
  lift_mutex_lock(&g_vo_lock);
- int handled=videoout_dispatch_locked(name,a,ret);
+ int handled=videoout_dispatch_locked(name,a,ret,operation);
  lift_mutex_unlock(&g_vo_lock); return handled;
 }
