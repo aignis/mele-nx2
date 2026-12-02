@@ -1,0 +1,14 @@
+{
+  "host": "192.168.1.36",
+  "port": 5000,
+  "source": "V:\\masseffect\\me1-sw2\\out\\night-20261201\\I05-strlen\\I05-strlen-ME1.nro",
+  "remote": "/switch/I05-strlen-ME1.nro",
+  "t_start": "2026-12-02T03:45:53.239734+00:00",
+  "t_end": "2026-12-02T03:46:37.902358+00:00",
+  "elapsed_s": 44.6620836998336,
+  "bytes": 190664760,
+  "remote_size": 190664760,
+  "mbps": 4.071285295997938,
+  "sha256": "da7d1dd77cfda94b1116d29d0821b23fb9a21aa67a533b7ee37e8bf09196aebc",
+  "verification": true
+}
