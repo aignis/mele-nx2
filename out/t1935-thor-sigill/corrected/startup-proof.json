@@ -1,0 +1,33 @@
+{
+  "task": "T1935",
+  "variant": "corrected",
+  "serial": "ff1a3e43",
+  "binary_sha256": "7c421c8e3458e5f077b3d743df4e832d38135867b102f5a2c3c444d1b969e4d8",
+  "launch_manifest_sha256": "2787ca5da072e3bc47274a692b0abbe47e3b26e19947edc249b4219f62c1ecc2",
+  "environment": {
+    "ME1_ENTRY": "0x80",
+    "ME1_GUEST_IMAGE": "/data/local/tmp/me1-bank/guest_image.bin",
+    "ME1_NATIVE_THREADS": "1",
+    "ME1_YIELD_QUOTA": "4096",
+    "ME1_HLE_LIMIT": "0",
+    "ME1_STOP_AT_PLACEHOLDER": "1",
+    "ME1_HEAP_ALLOC": "1",
+    "ME1_RENDER_STATS": "0",
+    "ME1_PAD_SCRIPT": "0.3-0.8:0x4010+1.2-1.7:0x2040"
+  },
+  "guest_image": {
+    "local": "V:\\masseffect\\me1-sw2\\out\\lift\\guest_image.bin",
+    "remote": "/data/local/tmp/me1-bank/guest_image.bin",
+    "sha256": "f0ebd7260812d4a0e9eab4b81b6c76ba2743bd320ee1803ff2f3b7f90aa6563a"
+  },
+  "remote": "/data/local/tmp/me1-t1935-corrected-1796200505",
+  "returncode": "139",
+  "stop_reason": "exited",
+  "startup_log_sha256": "32bb3460cf0fb93d2c2a460704b52591b63f7838c8488ef653867ab811406728",
+  "device_capabilities_sha256": "49e15a401d4b4b9b4e2a865a2dc74ec288db8c8dc2fbef62e7e9be8214f8a36a",
+  "fatal_lines": [],
+  "capability_lines": [
+    "T1935_CAPS AT_HWCAP=0x00000000ffbfffff AT_HWCAP2=0x0000000000026181"
+  ],
+  "scope": "bounded CPU/HLE startup only; no sampling, renderer or physical equivalence"
+}

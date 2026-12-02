@@ -1,0 +1,105 @@
+{
+  "task": "T1935",
+  "status": "CAUSE_FIXED_EXECUTION_PASSED_FAULT_PC",
+  "attribution": {
+    "baseline1931": [
+      "0x00000000004ad1c8                _fn_0x80"
+    ],
+    "diagnostic": [
+      "0x00000000004ae548                _fn_0x80"
+    ],
+    "object": {
+      "position": 0,
+      "name": "code_000.o",
+      "baseline133": {
+        "path": "/home/icasula/e2-t1214-profiler/out/t1214/corpus/code_000.o",
+        "sha256": "2ef6f58f99ef24044e5602256b2c36c0bb784e2d9bada340a03df5a5e92b5633",
+        "bytes": 827432
+      },
+      "classification": "CORPUS_REUSE_CANDIDATE_RELOCATION_ABI_AUDIT_PENDING",
+      "reuse_authorized": false
+    },
+    "diagnostic_pc": "0x4ae550",
+    "fault_instruction": "0x00000001",
+    "classification": "Corpus inline event metadata executed because native_off.o pf_bridge returned without LR+16",
+    "instruction_offset_from_symbol": 8,
+    "capability_relevance": "Undefined metadata word, not a missing optional CPU ISA feature",
+    "baseline1931_fault_pc_mapped_not_observed": "0x4ad1d0",
+    "object_text_offset": "0x314"
+  },
+  "actual_device": {
+    "model": "AYN Thor",
+    "soc_reported": "QCS8550",
+    "kernel_AT_HWCAP": "0xffbfffff",
+    "kernel_AT_HWCAP2": "0x26181",
+    "cpuinfo_flagm": true,
+    "cpuinfo_flagm2": true,
+    "source": "diagnostic/device-capabilities.txt",
+    "capability_failure": false,
+    "reason": "Executed UDF metadata due to provider return ABI violation, not unsupported optional ISA."
+  },
+  "referenceSwitch": {
+    "archive": "/home/icasula/e2-t1214-profiler/out/t1214/off/libguest_profiler_switch.a",
+    "sha256": "858187e103fa22767be0ed3735867f8a4d73fdc36663c4550e7473dd2ea315bf",
+    "source_repo": "/home/icasula/e2-t1214-profiler",
+    "source_commit": "9f3e300b5535c1493ac01b1fd783204652d9791f",
+    "remote_verified": true,
+    "source_path": "runtime/switch/profiler/bridge.S",
+    "source_sha256": "3ce0f69c8a83dce84840a704ea95b59bd0ab0f40dae36bbb8175089867268e0e",
+    "historical_source_object_receipt": "NOT_CLAIMED; archived OFF instructions and new snapshot fixture establish return contract"
+  },
+  "provider_substitutions": [
+    {
+      "old_path": "/mnt/v/masseffect/me1-sw2/out/t1931-thor133/objects/native_off.o",
+      "old_sha256": "0d8db573d85844c08c397449b0bb3795295e24ba21d13b50fc25505e10d2491e",
+      "new_path": "/mnt/v/masseffect/me1-sw2/out/t1935-thor-sigill/corrected/native_off_S.o",
+      "new_sha256": "b90bae5ab4714a18884d3cf96ade91d4e457355e0c6f838c6eba8c02a08e5808",
+      "reason": "pf_bridge must advance LR by16 across inline event metadata even when profiling is OFF; actual Switch bridge OFF disassembly and QEMU differential fixture establish contract."
+    }
+  ],
+  "unit_proof": {
+    "path": "corrected/unit-proof.json",
+    "sha256": "3a835852a154d82a7648a422dfc9f149ed13904db8617af71aca1170e6edeaef",
+    "negative_T1931": "SIGILL",
+    "referenceSwitch_OFF": "PASS",
+    "corrected_OFF": "PASS"
+  },
+  "variants": {
+    "diagnostic": {
+      "manifest_sha256": "e44a4410436c5069d9ee755539993b543d4a599b8166f6b53ba581b2a8865635",
+      "binary": {
+        "path": "/mnt/v/masseffect/me1-sw2/out/t1935-thor-sigill/diagnostic/lift-host-thor133-diagnostic",
+        "sha256": "3f8d7f1a8de134b220d8f834d67a086ad09f619a61f44fcb1cdf6b3bff357a82",
+        "bytes": 321078408
+      },
+      "startup_proof_sha256": "831b521c771f1f927b6ebe95d936eb2f905c9878d9f9c77052598ed3290f3ec4"
+    },
+    "corrected": {
+      "manifest_sha256": "2787ca5da072e3bc47274a692b0abbe47e3b26e19947edc249b4219f62c1ecc2",
+      "binary": {
+        "path": "/mnt/v/masseffect/me1-sw2/out/t1935-thor-sigill/corrected/lift-host-thor133-corrected",
+        "sha256": "7c421c8e3458e5f077b3d743df4e832d38135867b102f5a2c3c444d1b969e4d8",
+        "bytes": 321078416
+      },
+      "startup_proof_sha256": "c95cfd05fe91dacf00d70679a8dfc9cc6d32b2619cf4980dede1953342ced3fe"
+    }
+  },
+  "passed_PC_evidence": {
+    "guest_entry": true,
+    "first_HLE": "_init_env",
+    "later_FIOS": true,
+    "original_SIGILL_absent": true
+  },
+  "remaining": {
+    "fault": "SIGSEGV",
+    "host_pc": "0x2a5a91c",
+    "symbol": "L_tso_done_84 in code_137.o",
+    "preceding_log": "Coalesced_INT.bin host open misses; causality not established",
+    "menu": false,
+    "Normandy": false,
+    "PSF": "unchanged unavailable",
+    "historical_provenance": "PARTIAL_RETAINED_BY_HASH",
+    "scope": "No renderer, sampling, clocks, Switch modifications or physical equivalence"
+  },
+  "disk": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sdc       1007G  207G  750G  22% /\nC:\\             931G  687G  244G  74% /mnt/c\nV:\\             932G  636G  297G  69% /mnt/v\n"
+}

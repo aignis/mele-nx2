@@ -1,0 +1,15 @@
+
+/mnt/v/masseffect/me1-sw2/out/t1935-thor-sigill/diagnostic/lift-host-thor133-diagnostic:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+00000000004ae548 <_fn_0x80>:
+  4ae548:	a9bf7bfd 	stp	x29, x30, [sp, #-16]!
+  4ae54c:	97fe5eae 	bl	446004 <pf_bridge>
+  4ae550:	00000001 	udf	#1
+  4ae554:	00000000 	udf	#0
+  4ae558:	00000080 	udf	#128
+  4ae55c:	00000000 	udf	#0
+  4ae560:	a8c17bfd 	ldp	x29, x30, [sp], #16
+  4ae564:	f81f0ffe 	str	x30, [sp, #-16]!

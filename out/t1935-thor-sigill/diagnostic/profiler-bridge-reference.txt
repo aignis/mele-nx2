@@ -1,0 +1,124 @@
+In archive /home/icasula/e2-t1214-profiler/out/t1214/off/libguest_profiler_switch.a:
+
+profiler.c.o:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+bridge.S.o:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+0000000000000000 <pf_bridge>:
+   0:	a9bf47f0 	stp	x16, x17, [sp, #-16]!
+   4:	90000010 	adrp	x16, 0 <pf_enabled>
+			4: R_AARCH64_ADR_PREL_PG_HI21	pf_enabled
+   8:	b9400210 	ldr	w16, [x16]
+			8: R_AARCH64_LDST32_ABS_LO12_NC	pf_enabled
+   c:	35000090 	cbnz	w16, 1c <L_pf_on>
+  10:	a8c147f0 	ldp	x16, x17, [sp], #16
+  14:	910043de 	add	x30, x30, #0x10
+  18:	d65f03c0 	ret
+
+000000000000001c <L_pf_on>:
+  1c:	a8c147f0 	ldp	x16, x17, [sp], #16
+  20:	d10c83ff 	sub	sp, sp, #0x320
+  24:	a90007e0 	stp	x0, x1, [sp]
+  28:	a9010fe2 	stp	x2, x3, [sp, #16]
+  2c:	a90217e4 	stp	x4, x5, [sp, #32]
+  30:	a9031fe6 	stp	x6, x7, [sp, #48]
+  34:	a90427e8 	stp	x8, x9, [sp, #64]
+  38:	a9052fea 	stp	x10, x11, [sp, #80]
+  3c:	a90637ec 	stp	x12, x13, [sp, #96]
+  40:	a9073fee 	stp	x14, x15, [sp, #112]
+  44:	a90847f0 	stp	x16, x17, [sp, #128]
+  48:	a9094ff2 	stp	x18, x19, [sp, #144]
+  4c:	a90a57f4 	stp	x20, x21, [sp, #160]
+  50:	a90b5ff6 	stp	x22, x23, [sp, #176]
+  54:	a90c67f8 	stp	x24, x25, [sp, #192]
+  58:	a90d6ffa 	stp	x26, x27, [sp, #208]
+  5c:	a90e77fc 	stp	x28, x29, [sp, #224]
+  60:	f9007bfe 	str	x30, [sp, #240]
+  64:	d53b4209 	mrs	x9, nzcv
+  68:	d53b440a 	mrs	x10, fpcr
+  6c:	d53b442b 	mrs	x11, fpsr
+  70:	a90fabe9 	stp	x9, x10, [sp, #248]
+  74:	f90087eb 	str	x11, [sp, #264]
+  78:	ad0887e0 	stp	q0, q1, [sp, #272]
+  7c:	ad098fe2 	stp	q2, q3, [sp, #304]
+  80:	ad0a97e4 	stp	q4, q5, [sp, #336]
+  84:	ad0b9fe6 	stp	q6, q7, [sp, #368]
+  88:	ad0ca7e8 	stp	q8, q9, [sp, #400]
+  8c:	ad0dafea 	stp	q10, q11, [sp, #432]
+  90:	ad0eb7ec 	stp	q12, q13, [sp, #464]
+  94:	ad0fbfee 	stp	q14, q15, [sp, #496]
+  98:	ad10c7f0 	stp	q16, q17, [sp, #528]
+  9c:	ad11cff2 	stp	q18, q19, [sp, #560]
+  a0:	ad12d7f4 	stp	q20, q21, [sp, #592]
+  a4:	ad13dff6 	stp	q22, q23, [sp, #624]
+  a8:	ad14e7f8 	stp	q24, q25, [sp, #656]
+  ac:	ad15effa 	stp	q26, q27, [sp, #688]
+  b0:	ad16f7fc 	stp	q28, q29, [sp, #720]
+  b4:	ad17fffe 	stp	q30, q31, [sp, #752]
+  b8:	b94003c0 	ldr	w0, [x30]
+  bc:	f94007c1 	ldr	x1, [x30, #8]
+  c0:	910cc3e2 	add	x2, sp, #0x330
+  c4:	94000000 	bl	0 <pf_event>
+			c4: R_AARCH64_CALL26	pf_event
+  c8:	ad4887e0 	ldp	q0, q1, [sp, #272]
+  cc:	ad498fe2 	ldp	q2, q3, [sp, #304]
+  d0:	ad4a97e4 	ldp	q4, q5, [sp, #336]
+  d4:	ad4b9fe6 	ldp	q6, q7, [sp, #368]
+  d8:	ad4ca7e8 	ldp	q8, q9, [sp, #400]
+  dc:	ad4dafea 	ldp	q10, q11, [sp, #432]
+  e0:	ad4eb7ec 	ldp	q12, q13, [sp, #464]
+  e4:	ad4fbfee 	ldp	q14, q15, [sp, #496]
+  e8:	ad50c7f0 	ldp	q16, q17, [sp, #528]
+  ec:	ad51cff2 	ldp	q18, q19, [sp, #560]
+  f0:	ad52d7f4 	ldp	q20, q21, [sp, #592]
+  f4:	ad53dff6 	ldp	q22, q23, [sp, #624]
+  f8:	ad54e7f8 	ldp	q24, q25, [sp, #656]
+  fc:	ad55effa 	ldp	q26, q27, [sp, #688]
+ 100:	ad56f7fc 	ldp	q28, q29, [sp, #720]
+ 104:	ad57fffe 	ldp	q30, q31, [sp, #752]
+ 108:	a94fabe9 	ldp	x9, x10, [sp, #248]
+ 10c:	f94087eb 	ldr	x11, [sp, #264]
+ 110:	d51b4209 	msr	nzcv, x9
+ 114:	d51b440a 	msr	fpcr, x10
+ 118:	d51b442b 	msr	fpsr, x11
+ 11c:	a94007e0 	ldp	x0, x1, [sp]
+ 120:	a9410fe2 	ldp	x2, x3, [sp, #16]
+ 124:	a94217e4 	ldp	x4, x5, [sp, #32]
+ 128:	a9431fe6 	ldp	x6, x7, [sp, #48]
+ 12c:	a94427e8 	ldp	x8, x9, [sp, #64]
+ 130:	a9452fea 	ldp	x10, x11, [sp, #80]
+ 134:	a94637ec 	ldp	x12, x13, [sp, #96]
+ 138:	a9473fee 	ldp	x14, x15, [sp, #112]
+ 13c:	a94847f0 	ldp	x16, x17, [sp, #128]
+ 140:	a9494ff2 	ldp	x18, x19, [sp, #144]
+ 144:	a94a57f4 	ldp	x20, x21, [sp, #160]
+ 148:	a94b5ff6 	ldp	x22, x23, [sp, #176]
+ 14c:	a94c67f8 	ldp	x24, x25, [sp, #192]
+ 150:	a94d6ffa 	ldp	x26, x27, [sp, #208]
+ 154:	a94e77fc 	ldp	x28, x29, [sp, #224]
+ 158:	f9407bfe 	ldr	x30, [sp, #240]
+ 15c:	910043de 	add	x30, x30, #0x10
+ 160:	910c83ff 	add	sp, sp, #0x320
+ 164:	d65f03c0 	ret
+
+capture.c.o:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+switch_capture.c.o:     file format elf64-littleaarch64
+
+
+Disassembly of section .text.pf_switch_init:
+
+Disassembly of section .text.pf_switch_principal:
+
+Disassembly of section .text.pf_switch_failure:
+
+Disassembly of section .text.pf_switch_stop:

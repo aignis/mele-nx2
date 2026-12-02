@@ -1,0 +1,50 @@
+[
+  {
+    "case": "negative1931",
+    "command": [
+      "aarch64-linux-gnu-gcc",
+      "-static",
+      "-o",
+      "/mnt/v/masseffect/me1-sw2/out/t1935-thor-sigill/corrected/unit-negative1931",
+      "/mnt/v/masseffect/me1-sw2/out/t1935-thor-sigill/corrected/bridge_test_c.o",
+      "/mnt/v/masseffect/me1-sw2/out/t1935-thor-sigill/corrected/bridge_test_S.o",
+      "/mnt/v/masseffect/me1-sw2/out/t1931-thor133/objects/native_off.o"
+    ],
+    "binary_sha256": "4bedcc78536a297dde77097d88dff1facf63dbfdfa3964c2da0c251e47f0e336",
+    "returncode": -4,
+    "stdout": "",
+    "stderr": "qemu: uncaught target signal 4 (Illegal instruction) - core dumped\n"
+  },
+  {
+    "case": "referenceSwitchOFF",
+    "command": [
+      "aarch64-linux-gnu-gcc",
+      "-static",
+      "-o",
+      "/mnt/v/masseffect/me1-sw2/out/t1935-thor-sigill/corrected/unit-referenceSwitchOFF",
+      "/mnt/v/masseffect/me1-sw2/out/t1935-thor-sigill/corrected/bridge_test_c.o",
+      "/mnt/v/masseffect/me1-sw2/out/t1935-thor-sigill/corrected/bridge_test_S.o",
+      "/mnt/v/masseffect/me1-sw2/out/t1935-thor-sigill/corrected/reference_bridge_S.o"
+    ],
+    "binary_sha256": "de6a24ac4649f0183130c68bffbe5d9a46515c3183a677935fa61fdfff12bacc",
+    "returncode": 0,
+    "stdout": "PASS bridge OFF ABI: inline16 LR SP NZCV x16 x17 q0 q31\n",
+    "stderr": ""
+  },
+  {
+    "case": "corrected",
+    "command": [
+      "aarch64-linux-gnu-gcc",
+      "-static",
+      "-o",
+      "/mnt/v/masseffect/me1-sw2/out/t1935-thor-sigill/corrected/unit-corrected",
+      "/mnt/v/masseffect/me1-sw2/out/t1935-thor-sigill/corrected/bridge_test_c.o",
+      "/mnt/v/masseffect/me1-sw2/out/t1935-thor-sigill/corrected/bridge_test_S.o",
+      "/mnt/v/masseffect/me1-sw2/out/t1935-thor-sigill/corrected/native_off_S.o"
+    ],
+    "binary_sha256": "b3fa10c3c92a0a618472a6b8dd1d19d905ea1461dcfd13f265a3dd4823ff9178",
+    "returncode": 0,
+    "stdout": "PASS bridge OFF ABI: inline16 LR SP NZCV x16 x17 q0 q31\n",
+    "stderr": ""
+  }
+]

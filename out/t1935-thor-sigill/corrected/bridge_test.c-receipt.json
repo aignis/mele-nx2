@@ -1,0 +1,55 @@
+{
+  "schema_version": "2.0",
+  "producer_kind": "compile_wrapper",
+  "producer_tool": "compile_with_receipt.py",
+  "started_utc": "2026-12-02T08:34:18.560041Z",
+  "finished_utc": "2026-12-02T08:34:18.608284Z",
+  "duration_s": 0.048278,
+  "cwd": "/mnt/v/masseffect/wt-e1-native-compose",
+  "toolchain": {
+    "compiler_path": "aarch64-linux-gnu-gcc",
+    "compiler_realpath": "/usr/bin/aarch64-linux-gnu-gcc-13",
+    "compiler_sha256": "cd90adc7801f4595267f61a5d25bd3a0c6beb2f9f1f107ab919a97a12972dc9a",
+    "compiler_version": "aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+  },
+  "command": [
+    "aarch64-linux-gnu-gcc",
+    "-O2",
+    "-g",
+    "-MMD",
+    "-MF",
+    "/tmp/me1-build/t1935/bridge_test_c.d",
+    "-c",
+    "/mnt/v/masseffect/wt-e1-native-compose/scripts/t1935/bridge_test.c",
+    "-o",
+    "/tmp/me1-build/t1935/bridge_test_c.o"
+  ],
+  "compile_returncode": 0,
+  "sources": [
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "7ffee850ec48b6128ae06db8684f7965ddc86404",
+      "git_path": "scripts/t1935/bridge_test.c",
+      "git_blob_oid": "808bfc2443b2cbacdfb3eb85afb7b93e39685896",
+      "git_blob_sha256": "e7b81f07f0605601cf97ed17ec6a793ff11e9249c11786c896386ce3a9100b2c",
+      "local_path": "/mnt/v/masseffect/wt-e1-native-compose/scripts/t1935/bridge_test.c",
+      "sha256_before": "e7b81f07f0605601cf97ed17ec6a793ff11e9249c11786c896386ce3a9100b2c",
+      "sha256_after": "e7b81f07f0605601cf97ed17ec6a793ff11e9249c11786c896386ce3a9100b2c"
+    }
+  ],
+  "headers": [],
+  "depfile": {
+    "path": "/tmp/me1-build/t1935/bridge_test_c.d",
+    "sha256": "0b4d2dd35d48fef5835045790daa8f15aaf09f7f1a9cbd5b50cce549fc3035d4",
+    "headers_discovered": []
+  },
+  "transformations": [],
+  "object": {
+    "name": "bridge_test_c.o",
+    "path": "/tmp/me1-build/t1935/bridge_test_c.o",
+    "sha256": "17324dca739642a756780b784b15f3c54d6319e07b99ce3837090768c3969ed1",
+    "size_bytes": 6128
+  },
+  "receipt_digest_sha256": "4744845904a0d5db3d327903e6401d09ac078a767e92a40ee573e7e342c12b3a"
+}

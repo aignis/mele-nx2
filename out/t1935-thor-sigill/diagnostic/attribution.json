@@ -1,0 +1,24 @@
+{
+  "baseline1931": [
+    "0x00000000004ad1c8                _fn_0x80"
+  ],
+  "diagnostic": [
+    "0x00000000004ae548                _fn_0x80"
+  ],
+  "object": {
+    "position": 0,
+    "name": "code_000.o",
+    "baseline133": {
+      "path": "/home/icasula/e2-t1214-profiler/out/t1214/corpus/code_000.o",
+      "sha256": "2ef6f58f99ef24044e5602256b2c36c0bb784e2d9bada340a03df5a5e92b5633",
+      "bytes": 827432
+    },
+    "classification": "CORPUS_REUSE_CANDIDATE_RELOCATION_ABI_AUDIT_PENDING",
+    "reuse_authorized": false
+  },
+  "diagnostic_pc": "0x4ae550",
+  "fault_instruction": "0x00000001",
+  "classification": "Corpus inline event metadata executed because native_off.o pf_bridge returned without LR+16",
+  "instruction_offset_from_symbol": 8,
+  "capability_relevance": "Undefined metadata word, not a missing optional CPU ISA feature"
+}

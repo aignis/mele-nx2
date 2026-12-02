@@ -1,0 +1,16 @@
+
+/home/icasula/e2-t1214-profiler/out/t1214/corpus/code_000.o:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+000000000000030c <_fn_0x80>:
+     30c:	a9bf7bfd 	stp	x29, x30, [sp, #-16]!
+     310:	94000000 	bl	0 <pf_bridge>
+			310: R_AARCH64_CALL26	pf_bridge
+     314:	00000001 	.word	0x00000001
+     318:	00000000 	.word	0x00000000
+     31c:	00000080 	.word	0x00000080
+     320:	00000000 	.word	0x00000000
+     324:	a8c17bfd 	ldp	x29, x30, [sp], #16
+     328:	f81f0ffe 	str	x30, [sp, #-16]!

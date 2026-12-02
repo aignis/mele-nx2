@@ -1,0 +1,55 @@
+{
+  "schema_version": "2.0",
+  "producer_kind": "compile_wrapper",
+  "producer_tool": "compile_with_receipt.py",
+  "started_utc": "2026-12-02T08:34:19.166672Z",
+  "finished_utc": "2026-12-02T08:34:19.188537Z",
+  "duration_s": 0.021895,
+  "cwd": "/mnt/v/masseffect/wt-e1-native-compose",
+  "toolchain": {
+    "compiler_path": "aarch64-linux-gnu-gcc",
+    "compiler_realpath": "/usr/bin/aarch64-linux-gnu-gcc-13",
+    "compiler_sha256": "cd90adc7801f4595267f61a5d25bd3a0c6beb2f9f1f107ab919a97a12972dc9a",
+    "compiler_version": "aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+  },
+  "command": [
+    "aarch64-linux-gnu-gcc",
+    "-O2",
+    "-g",
+    "-MMD",
+    "-MF",
+    "/tmp/me1-build/t1935/reference_bridge_S.d",
+    "-c",
+    "/mnt/v/masseffect/wt-e1-native-compose/scripts/t1935/reference_bridge.S",
+    "-o",
+    "/tmp/me1-build/t1935/reference_bridge_S.o"
+  ],
+  "compile_returncode": 0,
+  "sources": [
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "7ffee850ec48b6128ae06db8684f7965ddc86404",
+      "git_path": "scripts/t1935/reference_bridge.S",
+      "git_blob_oid": "32b8644a1dcb4bfa3138f65b318a9bc7cb5714d2",
+      "git_blob_sha256": "3ce0f69c8a83dce84840a704ea95b59bd0ab0f40dae36bbb8175089867268e0e",
+      "local_path": "/mnt/v/masseffect/wt-e1-native-compose/scripts/t1935/reference_bridge.S",
+      "sha256_before": "3ce0f69c8a83dce84840a704ea95b59bd0ab0f40dae36bbb8175089867268e0e",
+      "sha256_after": "3ce0f69c8a83dce84840a704ea95b59bd0ab0f40dae36bbb8175089867268e0e"
+    }
+  ],
+  "headers": [],
+  "depfile": {
+    "path": "/tmp/me1-build/t1935/reference_bridge_S.d",
+    "sha256": "202e252722a76a7c9a1f9c7f682b893b9c2f324ea1226fa42a82ab110d2fec7c",
+    "headers_discovered": []
+  },
+  "transformations": [],
+  "object": {
+    "name": "reference_bridge_S.o",
+    "path": "/tmp/me1-build/t1935/reference_bridge_S.o",
+    "sha256": "5fb6a6127435fd1896bb47c9abfbf074eddd6f0184cb8f70e8465737323ccd96",
+    "size_bytes": 3072
+  },
+  "receipt_digest_sha256": "7701355695e4853f020528c42ae08cdedd98a437126a25bf001e2b406db790a6"
+}

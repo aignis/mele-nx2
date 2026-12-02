@@ -1,0 +1,62 @@
+_fn_0x80
+??:?
+
+
+/mnt/v/masseffect/me1-sw2/out/t1935-thor-sigill/diagnostic/lift-host-thor133-diagnostic:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+00000000004ae510 <L_fn_0x20_loc_0x76+0x30>:
+  4ae510:	00000000 	.word	0x00000000
+  4ae514:	00000020 	.word	0x00000020
+  4ae518:	00000000 	.word	0x00000000
+  4ae51c:	a8c17bfd 	ldp	x29, x30, [sp], #16
+  4ae520:	d65f03c0 	ret
+  4ae524:	f84107fe 	ldr	x30, [sp], #16
+  4ae528:	a9bf7bfd 	stp	x29, x30, [sp, #-16]!
+  4ae52c:	97fe5eb6 	bl	446004 <pf_bridge>
+  4ae530:	00000002 	.word	0x00000002
+  4ae534:	00000000 	.word	0x00000000
+  4ae538:	00000020 	.word	0x00000020
+  4ae53c:	00000000 	.word	0x00000000
+  4ae540:	a8c17bfd 	ldp	x29, x30, [sp], #16
+  4ae544:	d65f03c0 	ret
+
+00000000004ae548 <_fn_0x80>:
+  4ae548:	a9bf7bfd 	stp	x29, x30, [sp, #-16]!
+  4ae54c:	97fe5eae 	bl	446004 <pf_bridge>
+  4ae550:	00000001 	.word	0x00000001
+  4ae554:	00000000 	.word	0x00000000
+  4ae558:	00000080 	.word	0x00000080
+  4ae55c:	00000000 	.word	0x00000000
+  4ae560:	a8c17bfd 	ldp	x29, x30, [sp], #16
+  4ae564:	f81f0ffe 	str	x30, [sp, #-16]!
+
+00000000004ae568 <L_fn_0x80_loc_0x80>:
+  4ae568:	d100235a 	sub	x26, x26, #0x8
+  4ae56c:	f83a6b99 	str	x25, [x28, x26]
+  4ae570:	aa1a03f9 	mov	x25, x26
+  4ae574:	d100235a 	sub	x26, x26, #0x8
+  4ae578:	f83a6b8f 	str	x15, [x28, x26]
+  4ae57c:	d100235a 	sub	x26, x26, #0x8
+  4ae580:	f83a6b8e 	str	x14, [x28, x26]
+  4ae584:	d100235a 	sub	x26, x26, #0x8
+  4ae588:	f83a6b94 	str	x20, [x28, x26]
+  4ae58c:	d100235a 	sub	x26, x26, #0x8
+  4ae590:	f83a6b93 	str	x19, [x28, x26]
+  4ae594:	aa1803f0 	mov	x16, x24
+  4ae598:	91000e07 	add	x7, x16, #0x3
+  4ae59c:	ca1000e7 	eor	x7, x7, x16
+  4ae5a0:	36200087 	tbz	w7, #4, 4ae5b0 <L_tso_ok_4>
+  4ae5a4:	b8706b8e 	ldr	w14, [x28, x16]
+  4ae5a8:	d50339bf 	dmb	ishld
+  4ae5ac:	14000003 	b	4ae5b8 <L_tso_done_4>
+
+00000000004ae5b0 <L_tso_ok_4>:
+  4ae5b0:	8b100387 	add	x7, x28, x16
+  4ae5b4:	b8bfc0ee 	ldapr	w14, [x7]
+
+00000000004ae5b8 <L_tso_done_4>:
+  4ae5b8:	aa1703f4 	mov	x20, x23
+  4ae5bc:	aa1803f0 	mov	x16, x24

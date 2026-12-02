@@ -1,0 +1,56 @@
+{
+  "schema_version": "2.0",
+  "producer_kind": "compile_wrapper",
+  "producer_tool": "compile_with_receipt.py",
+  "started_utc": "2026-12-02T08:29:54.000110Z",
+  "finished_utc": "2026-12-02T08:29:54.086852Z",
+  "duration_s": 0.086779,
+  "cwd": "/mnt/v/masseffect/wt-e1-native-compose",
+  "toolchain": {
+    "compiler_path": "aarch64-linux-gnu-gcc",
+    "compiler_realpath": "/usr/bin/aarch64-linux-gnu-gcc-13",
+    "compiler_sha256": "cd90adc7801f4595267f61a5d25bd3a0c6beb2f9f1f107ab919a97a12972dc9a",
+    "compiler_version": "aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+  },
+  "command": [
+    "aarch64-linux-gnu-gcc",
+    "-O2",
+    "-g",
+    "-fno-omit-frame-pointer",
+    "-MMD",
+    "-MF",
+    "/tmp/me1-build/t1935/diagnostic.d",
+    "-c",
+    "/mnt/v/masseffect/wt-e1-native-compose/scripts/t1935/diagnostic.c",
+    "-o",
+    "/tmp/me1-build/t1935/diagnostic.o"
+  ],
+  "compile_returncode": 0,
+  "sources": [
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "a2f988acb83cda0dbeb4d6628f490b907cf6be5c",
+      "git_path": "scripts/t1935/diagnostic.c",
+      "git_blob_oid": "e1eeb4366d79bf734ddd9f69e17a388cbc2f4f6c",
+      "git_blob_sha256": "212ed15e41ef51f1346ffa3ddc97fb26f2030094788c5f16564b1f7673e30ba2",
+      "local_path": "/mnt/v/masseffect/wt-e1-native-compose/scripts/t1935/diagnostic.c",
+      "sha256_before": "212ed15e41ef51f1346ffa3ddc97fb26f2030094788c5f16564b1f7673e30ba2",
+      "sha256_after": "212ed15e41ef51f1346ffa3ddc97fb26f2030094788c5f16564b1f7673e30ba2"
+    }
+  ],
+  "headers": [],
+  "depfile": {
+    "path": "/tmp/me1-build/t1935/diagnostic.d",
+    "sha256": "9f7ec4499553af8875e8c4eefaa58290b7572aa2b7915d98f6f605c2aa1021b6",
+    "headers_discovered": []
+  },
+  "transformations": [],
+  "object": {
+    "name": "diagnostic.o",
+    "path": "/tmp/me1-build/t1935/diagnostic.o",
+    "sha256": "ab1d1ebca2b1310511376f7e6fa33470f36331101e6136722fc57d4293a48ea3",
+    "size_bytes": 21984
+  },
+  "receipt_digest_sha256": "3b866cc194839765e190c4796ae4c6ee4104df2708c47e5c0026bad8bacc798e"
+}

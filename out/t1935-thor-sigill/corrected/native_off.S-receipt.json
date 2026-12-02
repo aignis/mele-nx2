@@ -1,0 +1,55 @@
+{
+  "schema_version": "2.0",
+  "producer_kind": "compile_wrapper",
+  "producer_tool": "compile_with_receipt.py",
+  "started_utc": "2026-12-02T08:34:17.424389Z",
+  "finished_utc": "2026-12-02T08:34:17.444952Z",
+  "duration_s": 0.020604,
+  "cwd": "/mnt/v/masseffect/wt-e1-native-compose",
+  "toolchain": {
+    "compiler_path": "aarch64-linux-gnu-gcc",
+    "compiler_realpath": "/usr/bin/aarch64-linux-gnu-gcc-13",
+    "compiler_sha256": "cd90adc7801f4595267f61a5d25bd3a0c6beb2f9f1f107ab919a97a12972dc9a",
+    "compiler_version": "aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+  },
+  "command": [
+    "aarch64-linux-gnu-gcc",
+    "-O2",
+    "-g",
+    "-MMD",
+    "-MF",
+    "/tmp/me1-build/t1935/native_off_S.d",
+    "-c",
+    "/mnt/v/masseffect/wt-e1-native-compose/scripts/t1935/native_off.S",
+    "-o",
+    "/tmp/me1-build/t1935/native_off_S.o"
+  ],
+  "compile_returncode": 0,
+  "sources": [
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "7ffee850ec48b6128ae06db8684f7965ddc86404",
+      "git_path": "scripts/t1935/native_off.S",
+      "git_blob_oid": "2e3475931f3f5d522a30301b4842fed42cfbc185",
+      "git_blob_sha256": "e252505602a51e99c8e9a30e486565bdf21fe0629771882f639d8869a3934393",
+      "local_path": "/mnt/v/masseffect/wt-e1-native-compose/scripts/t1935/native_off.S",
+      "sha256_before": "e252505602a51e99c8e9a30e486565bdf21fe0629771882f639d8869a3934393",
+      "sha256_after": "e252505602a51e99c8e9a30e486565bdf21fe0629771882f639d8869a3934393"
+    }
+  ],
+  "headers": [],
+  "depfile": {
+    "path": "/tmp/me1-build/t1935/native_off_S.d",
+    "sha256": "1d961c4a573a66d5a1b98fed90405947b71549928f9730f2a2c6dbedbb11cb16",
+    "headers_discovered": []
+  },
+  "transformations": [],
+  "object": {
+    "name": "native_off_S.o",
+    "path": "/tmp/me1-build/t1935/native_off_S.o",
+    "sha256": "b90bae5ab4714a18884d3cf96ade91d4e457355e0c6f838c6eba8c02a08e5808",
+    "size_bytes": 2616
+  },
+  "receipt_digest_sha256": "1406b485549de100b0153a3f51df2bca4e4e147361fa3dc23f677b8d7e2351ce"
+}

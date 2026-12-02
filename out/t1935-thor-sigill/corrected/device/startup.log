@@ -1,0 +1,586 @@
+T1935_CAPS AT_HWCAP=0x00000000ffbfffff AT_HWCAP2=0x0000000000026181
+HOST_LINK_OK
+HOST_ARENA_MAP rc=0 base=0x7acb2f6000 size=0xe0000000
+HOST_IMAGE_LOAD bytes=41426944
+LIFT_NATIVE_POLICY enabled=1 stack=4194304 affinity=inherit
+LIFT_YIELD_QUOTA 4096
+HOST_PATCH_IMPORTS rc=0
+HOST_ENTRY _fn_0x80 stop_at_placeholder=1 hle_limit=0
+LIFT_NATIVE_PROGRESS slot=-1 generation=0 events=1 event=hle
+UNIMPL_IMPORT _init_env ret=0x0
+HOST_HLE_CALL _init_env nid=bzQExy189ZI site=0x1cf6380 rdi=0x2f00000 rsi=0x2f00040 rdx=0x0 -> 0x0
+HOST_HLE_CALL atexit nid=8G2LB+A3rzg site=0x1cf6390 rdi=0x2f00040 rsi=0x2f00040 rdx=0x0 -> 0x0
+HOST_HLE_CALL atexit nid=8G2LB+A3rzg site=0x1cf6390 rdi=0x1cf4860 rsi=0x2f00040 rdx=0x0 -> 0x0
+HOST_SYNC_HLE n=1 slot=-1 name=scePthreadMutexattrInit ret=0x0
+HOST_HLE_CALL scePthreadMutexattrInit nid=F8bUHwAG284 site=0x1cf49a0 rdi=0x2fafe80 rsi=0x2fafef0 rdx=0x1 -> 0x0
+HOST_SYNC_HLE n=2 slot=-1 name=scePthreadMutexattrSettype ret=0x0
+HOST_HLE_CALL scePthreadMutexattrSettype nid=iMp8QpE+XO4 site=0x1cf4a20 rdi=0x2fafe80 rsi=0x2 rdx=0x1 -> 0x0
+HOST_SYNC_HLE n=3 slot=-1 name=scePthreadMutexattrSettype ret=0x0
+HOST_HLE_CALL scePthreadMutexattrSettype nid=iMp8QpE+XO4 site=0x1cf4a20 rdi=0x2fafe80 rsi=0x0 rdx=0x1 -> 0x0
+HOST_HLE_CALL strncpy nid=6sJWiWSRuqk site=0x1cf4d80 rdi=0x2fafe88 rsi=0x2fafef1 rdx=0x1f -> 0x2fafe88
+HOST_SYNC_HLE n=4 slot=-1 name=scePthreadMutexInit ret=0x0
+HOST_HLE_CALL scePthreadMutexInit nid=cmo1RIYva9o site=0x1cf4a50 rdi=0x2645c80 rsi=0x2fafe80 rdx=0x0 -> 0x0
+HOST_SYNC_HLE n=5 slot=-1 name=scePthreadMutexattrDestroy ret=0x0
+HOST_HLE_CALL scePthreadMutexattrDestroy nid=smWEktiyyG0 site=0x1cf4a10 rdi=0x2fafe80 rsi=0x2fafe80 rdx=0x0 -> 0x0
+HOST_HLE_CALL __cxa_atexit nid=tsvEmnenz48 site=0x1cf4a40 rdi=0x248d0 rsi=0x2645c80 rdx=0x2600080 -> 0x0
+HOST_HLE_CALL sceKernelGetProcessTimeCounterFrequency nid=BNowx2l588E site=0x1cf6760 rdi=0x248d0 rsi=0x2645c80 rdx=0x2600080 -> 0x124f800
+HOST_HLE_CALL __cxa_atexit nid=tsvEmnenz48 site=0x1cf4a40 rdi=0x9b3180 rsi=0x0 rdx=0x2600080 -> 0x0
+HOST_HLE_CALL __cxa_atexit nid=tsvEmnenz48 site=0x1cf4a40 rdi=0x9b58f0 rsi=0x0 rdx=0x2600080 -> 0x0
+HOST_HLE_CALL __cxa_atexit nid=tsvEmnenz48 site=0x1cf4a40 rdi=0x9b8060 rsi=0x0 rdx=0x2600080 -> 0x0
+HOST_HLE_CALL __cxa_atexit nid=tsvEmnenz48 site=0x1cf4a40 rdi=0x9ba7d0 rsi=0x0 rdx=0x2600080 -> 0x0
+HOST_HLE_CALL __cxa_atexit nid=tsvEmnenz48 site=0x1cf4a40 rdi=0x9bcf40 rsi=0x0 rdx=0x2600080 -> 0x0
+HOST_HLE_CALL __cxa_atexit nid=tsvEmnenz48 site=0x1cf4a40 rdi=0x9bd1e0 rsi=0x0 rdx=0x2600080 -> 0x0
+HOST_HLE_CALL __cxa_atexit nid=tsvEmnenz48 site=0x1cf4a40 rdi=0x9bd480 rsi=0x0 rdx=0x2600080 -> 0x0
+HOST_HLE_CALL __cxa_atexit nid=tsvEmnenz48 site=0x1cf4a40 rdi=0x9bd720 rsi=0x0 rdx=0x2600080 -> 0x0
+HOST_HLE_CALL __cxa_atexit nid=tsvEmnenz48 site=0x1cf4a40 rdi=0x9bd9c0 rsi=0x0 rdx=0x2600080 -> 0x0
+HOST_HLE_CALL __cxa_atexit nid=tsvEmnenz48 site=0x1cf4a40 rdi=0x9bdc60 rsi=0x0 rdx=0x2600080 -> 0x0
+HOST_HLE_CALL __cxa_atexit nid=tsvEmnenz48 site=0x1cf4a40 rdi=0x9bdf00 rsi=0x0 rdx=0x2600080 -> 0x0
+HOST_HLE_CALL __cxa_atexit nid=tsvEmnenz48 site=0x1cf4a40 rdi=0x9be1a0 rsi=0x0 rdx=0x2600080 -> 0x0
+HOST_SYNC_HLE n=6 slot=-1 name=scePthreadMutexInit ret=0x0
+HOST_HLE_CALL scePthreadMutexInit nid=cmo1RIYva9o site=0x1cf4a50 rdi=0x27805c0 rsi=0x0 rdx=0x0 -> 0x0
+HOST_HLE_CALL __cxa_atexit nid=tsvEmnenz48 site=0x1cf4a40 rdi=0x1c90020 rsi=0x27805c0 rdx=0x2600080 -> 0x0
+HOST_HLE_CALL __cxa_atexit nid=tsvEmnenz48 site=0x1cf4a40 rdi=0x1c8a950 rsi=0x277f3f8 rdx=0x2600080 -> 0x0
+HOST_SYNC_HLE n=7 slot=-1 name=scePthreadMutexInit ret=0x0
+HOST_HLE_CALL scePthreadMutexInit nid=cmo1RIYva9o site=0x1cf4a50 rdi=0x277f158 rsi=0x0 rdx=0x0 -> 0x0
+HOST_HLE_CALL __cxa_atexit nid=tsvEmnenz48 site=0x1cf4a40 rdi=0x6a3dc0 rsi=0x277f150 rdx=0x2600080 -> 0x0
+HOST_HLE_CALL __cxa_atexit nid=tsvEmnenz48 site=0x1cf4a40 rdi=0x1c303b0 rsi=0x277ecd8 rdx=0x2600080 -> 0x0
+HOST_HLE_CALL wcslen nid=WkkeywLJcgU site=0x1cf4900 rdi=0x1e3276e rsi=0x1e3276e rdx=0x0 -> 0x9
+LIFT_HEAP_INIT base=0x10001000 end=0x40000000 size=805302272
+HOST_HLE_CALL malloc nid=gQX+4GDQjpM site=0x1cf4e80 rdi=0x8 rsi=0x1e3276e rdx=0x0 -> 0x10001010
+HOST_HLE_CALL malloc nid=gQX+4GDQjpM site=0x1cf4e80 rdi=0x20 rsi=0x20 rdx=0x8 -> 0x10001030
+HOST_SYNC_HLE n=8 slot=-1 name=scePthreadMutexInit ret=0x0
+HOST_HLE_CALL scePthreadMutexInit nid=cmo1RIYva9o site=0x1cf4a50 rdi=0x10001038 rsi=0x0 rdx=0x0 -> 0x0
+HOST_HLE_CALL wcslen nid=WkkeywLJcgU site=0x1cf4900 rdi=0x1e3276e rsi=0x0 rdx=0x0 -> 0x9
+HOST_HLE_CALL wcslen nid=WkkeywLJcgU site=0x1cf4900 rdi=0x1e3276e rsi=0x0 rdx=0x50 -> 0x9
+HOST_HLE_CALL strncpy nid=6sJWiWSRuqk site=0x1cf4d80 rdi=0x2faf958 rsi=0x2faf8cc rdx=0x200 -> 0x2faf958
+HOST_SYNC_HLE n=9 slot=-1 name=scePthreadGetthreadid ret=0xff
+HOST_HLE_CALL scePthreadGetthreadid nid=EI-5-jlq2dE site=0x1cf48f0 rdi=0x277ee00 rsi=0x1e3276e rdx=0x2faf958 -> 0xff
+HOST_SYNC_HLE n=10 slot=-1 name=scePthreadMutexLock ret=0x0
+HOST_HLE_CALL scePthreadMutexLock nid=9UK1vLZQft4 site=0x1cf4aa0 rdi=0x10001038 rsi=0x1e3276e rdx=0x2faf958 -> 0x0
+HOST_SYNC_HLE n=11 slot=-1 name=scePthreadMutexUnlock ret=0x0
+HOST_HLE_CALL scePthreadMutexUnlock nid=tn3VlD0hG60 site=0x1cf4990 rdi=0x10001038 rsi=0x1e3276e rdx=0x2faf958 -> 0x0
+HOST_SYNC_HLE n=12 slot=-1 name=scePthreadGetthreadid ret=0xff
+HOST_HLE_CALL scePthreadGetthreadid nid=EI-5-jlq2dE site=0x1cf48f0 rdi=0x277ee00 rsi=0x1e3276e rdx=0x2faf958 -> 0xff
+HOST_SYNC_HLE n=13 slot=-1 name=scePthreadMutexLock ret=0x0
+HOST_HLE_CALL scePthreadMutexLock nid=9UK1vLZQft4 site=0x1cf4aa0 rdi=0x10001038 rsi=0x1e3276e rdx=0x2faf958 -> 0x0
+HOST_HLE_CALL strlen nid=j4ViWNHEgww site=0x1cf4960 rdi=0x2faf958 rsi=0x1e3276e rdx=0x2faf958 -> 0x9
+HOST_HLE_CALL malloc nid=gQX+4GDQjpM site=0x1cf4e80 rdi=0x2000000 rsi=0x2000000 rdx=0x8 -> 0x10001060
+HOST_HLE_CALL strcpy nid=kiZSXIWd9vg site=0x1cf49b0 rdi=0x1000106c rsi=0x2faf958 rdx=0x263cee0 -> 0x1000106c
+HOST_SYNC_HLE n=14 slot=-1 name=scePthreadMutexUnlock ret=0x0
+HOST_HLE_CALL scePthreadMutexUnlock nid=tn3VlD0hG60 site=0x1cf4990 rdi=0x10001038 rsi=0x12001060 rdx=0x20000000 -> 0x0
+HOST_HLE_CALL wcslen nid=WkkeywLJcgU site=0x1cf4900 rdi=0x1e32782 rsi=0x1e32782 rdx=0x0 -> 0x9
+HOST_HLE_CALL wcslen nid=WkkeywLJcgU site=0x1cf4900 rdi=0x1e32782 rsi=0x1e32782 rdx=0x0 -> 0x9
+HOST_HLE_CALL wcslen nid=WkkeywLJcgU site=0x1cf4900 rdi=0x1e32782 rsi=0x1e32782 rdx=0x50 -> 0x9
+HOST_SYNC_HLE n=15 slot=-1 name=scePthreadGetthreadid ret=0xff
+HOST_SYNC_HLE n=16 slot=-1 name=scePthreadMutexLock ret=0x0
+HOST_SYNC_HLE n=17 slot=-1 name=scePthreadMutexUnlock ret=0x0
+HOST_SYNC_HLE n=18 slot=-1 name=scePthreadGetthreadid ret=0xff
+HOST_SYNC_HLE n=19 slot=-1 name=scePthreadMutexLock ret=0x0
+HOST_SYNC_HLE n=20 slot=-1 name=scePthreadMutexUnlock ret=0x0
+HOST_SYNC_HLE n=21 slot=-1 name=scePthreadGetthreadid ret=0xff
+HOST_SYNC_HLE n=22 slot=-1 name=scePthreadMutexLock ret=0x0
+HOST_SYNC_HLE n=23 slot=-1 name=scePthreadMutexUnlock ret=0x0
+HOST_SYNC_HLE n=24 slot=-1 name=scePthreadGetthreadid ret=0xff
+HOST_SYNC_HLE n=25 slot=-1 name=scePthreadMutexLock ret=0x0
+HOST_SYNC_HLE n=26 slot=-1 name=scePthreadMutexUnlock ret=0x0
+HOST_SYNC_HLE n=27 slot=-1 name=scePthreadGetthreadid ret=0xff
+HOST_SYNC_HLE n=28 slot=-1 name=scePthreadMutexLock ret=0x0
+HOST_SYNC_HLE n=29 slot=-1 name=scePthreadMutexUnlock ret=0x0
+HOST_SYNC_HLE n=30 slot=-1 name=scePthreadGetthreadid ret=0xff
+HOST_SYNC_HLE n=31 slot=-1 name=scePthreadMutexLock ret=0x0
+HOST_SYNC_HLE n=32 slot=-1 name=scePthreadMutexUnlock ret=0x0
+HOST_SYNC_HLE n=33 slot=-1 name=scePthreadGetthreadid ret=0xff
+HOST_SYNC_HLE n=34 slot=-1 name=scePthreadMutexLock ret=0x0
+HOST_SYNC_HLE n=35 slot=-1 name=scePthreadMutexUnlock ret=0x0
+HOST_SYNC_HLE n=36 slot=-1 name=scePthreadGetthreadid ret=0xff
+HOST_SYNC_HLE n=37 slot=-1 name=scePthreadMutexLock ret=0x0
+HOST_SYNC_HLE n=38 slot=-1 name=scePthreadMutexUnlock ret=0x0
+HOST_SYNC_HLE n=39 slot=-1 name=scePthreadGetthreadid ret=0xff
+HOST_SYNC_HLE n=40 slot=-1 name=scePthreadMutexLock ret=0x0
+HOST_SYNC_HLE n=41 slot=-1 name=scePthreadMutexUnlock ret=0x0
+HOST_SYNC_HLE n=42 slot=-1 name=scePthreadGetthreadid ret=0xff
+HOST_SYNC_HLE n=43 slot=-1 name=scePthreadMutexLock ret=0x0
+HOST_SYNC_HLE n=44 slot=-1 name=scePthreadMutexUnlock ret=0x0
+HOST_SYNC_HLE n=45 slot=-1 name=scePthreadGetthreadid ret=0xff
+HOST_SYNC_HLE n=46 slot=-1 name=scePthreadMutexLock ret=0x0
+HOST_SYNC_HLE n=47 slot=-1 name=scePthreadMutexUnlock ret=0x0
+HOST_SYNC_HLE n=48 slot=-1 name=scePthreadGetthreadid ret=0xff
+HOST_SYNC_HLE n=49 slot=-1 name=scePthreadMutexLock ret=0x0
+HOST_SYNC_HLE n=50 slot=-1 name=scePthreadMutexUnlock ret=0x0
+HOST_SYNC_HLE n=51 slot=-1 name=scePthreadGetthreadid ret=0xff
+HOST_SYNC_HLE n=52 slot=-1 name=scePthreadMutexLock ret=0x0
+HOST_SYNC_HLE n=53 slot=-1 name=scePthreadMutexUnlock ret=0x0
+HOST_SYNC_HLE n=54 slot=-1 name=scePthreadGetthreadid ret=0xff
+HOST_SYNC_HLE n=55 slot=-1 name=scePthreadMutexLock ret=0x0
+HOST_SYNC_HLE n=56 slot=-1 name=scePthreadMutexUnlock ret=0x0
+HOST_SYNC_HLE n=57 slot=-1 name=scePthreadGetthreadid ret=0xff
+HOST_SYNC_HLE n=58 slot=-1 name=scePthreadMutexLock ret=0x0
+HOST_SYNC_HLE n=59 slot=-1 name=scePthreadMutexUnlock ret=0x0
+HOST_SYNC_HLE n=60 slot=-1 name=scePthreadGetthreadid ret=0xff
+HOST_SYNC_HLE n=61 slot=-1 name=scePthreadMutexLock ret=0x0
+HOST_SYNC_HLE n=62 slot=-1 name=scePthreadMutexUnlock ret=0x0
+HOST_SYNC_HLE n=63 slot=-1 name=scePthreadGetthreadid ret=0xff
+HOST_SYNC_HLE n=64 slot=-1 name=scePthreadMutexLock ret=0x0
+LIFT_NATIVE_PROGRESS slot=-1 generation=0 events=1024 event=hle
+LIFT_NATIVE_PROGRESS slot=-1 generation=0 events=2048 event=hle
+LIFT_NATIVE_PROGRESS slot=-1 generation=0 events=4096 event=hle
+LIFT_NATIVE_PROGRESS slot=-1 generation=0 events=8192 event=hle
+LIFT_NATIVE_PROGRESS slot=-1 generation=0 events=16384 event=hle
+[eq2] create h=0xea00 name=EAThread Timer Queue
+HOST_THREAD_EVENT n=1 kind=sema_create slot=-1 aux=1
+[eq2] create h=0xea01 name=EAThread Timer Queue
+HOST_THREAD_EVENT n=2 kind=sema_create slot=-1 aux=2
+[eq2] create h=0xea02 name=EAThread Timer Queue
+[shim] create entry=0x2d3e0
+LIFT_THREAD created slot=0 fn=0x2d3e0
+HOST_THREAD_EVENT n=3 kind=created slot=0 aux=185312
+LIFT_NATIVE_START slot=0 fn=0x2d3e0 fs=0x2fef200
+LIFT_NATIVE_PROGRESS slot=0 generation=1 events=1 event=hle
+HOST_WAIT_TRACE n=1 name=sceKernelUsleep site=0x1cf4a00 slot=-1 guest_sp=0x2fafc58 guest_ret=0x255fa arg0=0x64 ret=0x0
+HOST_THREAD_EVENT n=4 kind=sema_signal slot=0 aux=2
+HOST_WAIT_TRACE n=2 name=sceKernelUsleep site=0x1cf4a00 slot=-1 guest_sp=0x2fafc58 guest_ret=0x255fa arg0=0x64 ret=0x0
+HOST_WAIT_TRACE n=3 name=sceKernelUsleep site=0x1cf4a00 slot=-1 guest_sp=0x2fafc58 guest_ret=0x255fa arg0=0x64 ret=0x0
+HOST_WAIT_TRACE n=4 name=sceKernelUsleep site=0x1cf4a00 slot=-1 guest_sp=0x2fafc58 guest_ret=0x255fa arg0=0x64 ret=0x0
+HOST_THREAD_EVENT n=5 kind=sema_create slot=-1 aux=3
+[eq2] create h=0xea03 name=EAThread Timer Queue
+[shim] create entry=0x2d3e0
+LIFT_THREAD created slot=1 fn=0x2d3e0
+HOST_THREAD_EVENT n=6 kind=created slot=1 aux=185312
+LIFT_NATIVE_START slot=1 fn=0x2d3e0 fs=0x2fef400
+LIFT_NATIVE_PROGRESS slot=1 generation=2 events=1 event=hle
+HOST_WAIT_TRACE n=5 name=sceKernelUsleep site=0x1cf4a00 slot=-1 guest_sp=0x2fafca8 guest_ret=0x4d93 arg0=0x64 ret=0x0
+HOST_THREAD_EVENT n=7 kind=sema_signal slot=1 aux=3
+HOST_WAIT_TRACE n=6 name=sceKernelUsleep site=0x1cf4a00 slot=-1 guest_sp=0x2fafca8 guest_ret=0x4d93 arg0=0x64 ret=0x0
+HOST_WAIT_TRACE n=7 name=sceKernelUsleep site=0x1cf4a00 slot=-1 guest_sp=0x2fafca8 guest_ret=0x4d93 arg0=0x64 ret=0x0
+HOST_WAIT_TRACE n=8 name=sceKernelUsleep site=0x1cf4a00 slot=-1 guest_sp=0x2fafca8 guest_ret=0x4d93 arg0=0x64 ret=0x0
+HOST_WAIT_TRACE n=9 name=sceKernelUsleep site=0x1cf4a00 slot=-1 guest_sp=0x2fafca8 guest_ret=0x4d93 arg0=0x64 ret=0x0
+HOST_WAIT_TRACE n=10 name=sceKernelUsleep site=0x1cf4a00 slot=-1 guest_sp=0x2fafcc8 guest_ret=0x4e8a arg0=0x3e8 ret=0x0
+HOST_WAIT_TRACE n=11 name=sceKernelUsleep site=0x1cf4a00 slot=-1 guest_sp=0x2fafcc8 guest_ret=0x4e8a arg0=0x3e8 ret=0x0
+HOST_WAIT_TRACE n=12 name=sceKernelUsleep site=0x1cf4a00 slot=-1 guest_sp=0x2fafcc8 guest_ret=0x4e8a arg0=0x3e8 ret=0x0
+HOST_WAIT_TRACE n=13 name=sceKernelUsleep site=0x1cf4a00 slot=-1 guest_sp=0x2fafcc8 guest_ret=0x4e8a arg0=0x3e8 ret=0x0
+HOST_WAIT_TRACE n=14 name=sceKernelUsleep site=0x1cf4a00 slot=-1 guest_sp=0x2fafcc8 guest_ret=0x4e8a arg0=0x3e8 ret=0x0
+HOST_WAIT_TRACE n=15 name=sceKernelUsleep site=0x1cf4a00 slot=-1 guest_sp=0x2fafcc8 guest_ret=0x4e8a arg0=0x3e8 ret=0x0
+HOST_WAIT_TRACE n=16 name=sceKernelUsleep site=0x1cf4a00 slot=-1 guest_sp=0x2fafcc8 guest_ret=0x4e8a arg0=0x3e8 ret=0x0
+HOST_WAIT_TRACE n=17 name=sceKernelUsleep site=0x1cf4a00 slot=-1 guest_sp=0x2fafcc8 guest_ret=0x4e8a arg0=0x3e8 ret=0x0
+HOST_WAIT_TRACE n=18 name=sceKernelUsleep site=0x1cf4a00 slot=-1 guest_sp=0x2fafcc8 guest_ret=0x4e8a arg0=0x3e8 ret=0x0
+HOST_WAIT_TRACE n=19 name=sceKernelUsleep site=0x1cf4a00 slot=-1 guest_sp=0x2fafcc8 guest_ret=0x4e8a arg0=0x3e8 ret=0x0
+HOST_WAIT_TRACE n=20 name=sceKernelUsleep site=0x1cf4a00 slot=-1 guest_sp=0x2fafcc8 guest_ret=0x4e8a arg0=0x3e8 ret=0x0
+HOST_WAIT_TRACE n=21 name=sceKernelUsleep site=0x1cf4a00 slot=-1 guest_sp=0x2fafcc8 guest_ret=0x4e8a arg0=0x3e8 ret=0x0
+HOST_WAIT_TRACE n=22 name=sceKernelUsleep site=0x1cf4a00 slot=-1 guest_sp=0x2fafcc8 guest_ret=0x4e8a arg0=0x3e8 ret=0x0
+HOST_WAIT_TRACE n=23 name=sceKernelUsleep site=0x1cf4a00 slot=-1 guest_sp=0x2fafcc8 guest_ret=0x4e8a arg0=0x3e8 ret=0x0
+HOST_WAIT_TRACE n=24 name=sceKernelUsleep site=0x1cf4a00 slot=-1 guest_sp=0x2fafcc8 guest_ret=0x4e8a arg0=0x3e8 ret=0x0
+HOST_WAIT_TRACE n=25 name=sceKernelUsleep site=0x1cf4a00 slot=-1 guest_sp=0x2fafcc8 guest_ret=0x4e8a arg0=0x3e8 ret=0x0
+HOST_WAIT_TRACE n=26 name=sceKernelUsleep site=0x1cf4a00 slot=-1 guest_sp=0x2fafcc8 guest_ret=0x4e8a arg0=0x3e8 ret=0x0
+HOST_WAIT_TRACE n=27 name=sceKernelUsleep site=0x1cf4a00 slot=-1 guest_sp=0x2fafcc8 guest_ret=0x4e8a arg0=0x3e8 ret=0x0
+HOST_WAIT_TRACE n=28 name=sceKernelUsleep site=0x1cf4a00 slot=-1 guest_sp=0x2fafcc8 guest_ret=0x4e8a arg0=0x3e8 ret=0x0
+HOST_WAIT_TRACE n=29 name=sceKernelUsleep site=0x1cf4a00 slot=-1 guest_sp=0x2fafcc8 guest_ret=0x4e8a arg0=0x3e8 ret=0x0
+HOST_WAIT_TRACE n=30 name=sceKernelUsleep site=0x1cf4a00 slot=-1 guest_sp=0x2fafcc8 guest_ret=0x4e8a arg0=0x3e8 ret=0x0
+HOST_WAIT_TRACE n=31 name=sceKernelUsleep site=0x1cf4a00 slot=-1 guest_sp=0x2fafcc8 guest_ret=0x4e8a arg0=0x3e8 ret=0x0
+HOST_WAIT_TRACE n=32 name=sceKernelUsleep site=0x1cf4a00 slot=-1 guest_sp=0x2fafcc8 guest_ret=0x4e8a arg0=0x3e8 ret=0x0
+HOST_WAIT_TRACE n=33 name=sceKernelUsleep site=0x1cf4a00 slot=-1 guest_sp=0x2fafcc8 guest_ret=0x4e8a arg0=0x3e8 ret=0x0
+HOST_WAIT_TRACE n=34 name=sceKernelUsleep site=0x1cf4a00 slot=-1 guest_sp=0x2fafcc8 guest_ret=0x4e8a arg0=0x3e8 ret=0x0
+HOST_WAIT_TRACE n=35 name=sceKernelUsleep site=0x1cf4a00 slot=-1 guest_sp=0x2fafcc8 guest_ret=0x4e8a arg0=0x3e8 ret=0x0
+HOST_SYNC_HLE n=4096 slot=-1 name=sceKernelUsleep ret=0x0
+HOST_WAIT_TRACE n=36 name=sceKernelUsleep site=0x1cf4a00 slot=-1 guest_sp=0x2fafcc8 guest_ret=0x4e8a arg0=0x3e8 ret=0x0
+HOST_WAIT_TRACE n=37 name=sceKernelUsleep site=0x1cf4a00 slot=-1 guest_sp=0x2fafcc8 guest_ret=0x4e8a arg0=0x3e8 ret=0x0
+HOST_WAIT_TRACE n=38 name=sceKernelUsleep site=0x1cf4a00 slot=0 guest_sp=0x60ffd70 guest_ret=0x2567f arg0=0xc350 ret=0x0
+HOST_WAIT_TRACE n=39 name=sceKernelUsleep site=0x1cf4a00 slot=-1 guest_sp=0x2fafcc8 guest_ret=0x4e8a arg0=0x3e8 ret=0x0
+HOST_WAIT_TRACE n=40 name=sceKernelUsleep site=0x1cf4a00 slot=1 guest_sp=0x61ffa10 guest_ret=0x5074 arg0=0xc350 ret=0x0
+LIFT_NATIVE_PROGRESS slot=1 generation=2 events=20 event=done
+HOST_WAIT_TRACE n=41 name=sceKernelUsleep site=0x1cf4a00 slot=-1 guest_sp=0x2fafcc8 guest_ret=0x4e8a arg0=0x3e8 ret=0x0
+HOST_WAIT_TRACE n=42 name=sceKernelUsleep site=0x1cf4a00 slot=-1 guest_sp=0x2fafcb8 guest_ret=0x256ea arg0=0x1 ret=0x0
+HOST_WAIT_TRACE n=43 name=sceKernelUsleep site=0x1cf4a00 slot=-1 guest_sp=0x2fafcb8 guest_ret=0x256ea arg0=0x1 ret=0x0
+HOST_WAIT_TRACE n=44 name=sceKernelUsleep site=0x1cf4a00 slot=-1 guest_sp=0x2fafcb8 guest_ret=0x256ea arg0=0x1 ret=0x0
+HOST_WAIT_TRACE n=45 name=sceKernelUsleep site=0x1cf4a00 slot=-1 guest_sp=0x2fafcb8 guest_ret=0x256ea arg0=0x1 ret=0x0
+HOST_WAIT_TRACE n=46 name=sceKernelUsleep site=0x1cf4a00 slot=-1 guest_sp=0x2fafcb8 guest_ret=0x256ea arg0=0x1 ret=0x0
+HOST_WAIT_TRACE n=47 name=sceKernelUsleep site=0x1cf4a00 slot=-1 guest_sp=0x2fafcb8 guest_ret=0x256ea arg0=0x1 ret=0x0
+HOST_WAIT_TRACE n=48 name=sceKernelUsleep site=0x1cf4a00 slot=-1 guest_sp=0x2fafcb8 guest_ret=0x256ea arg0=0x1 ret=0x0
+HOST_WAIT_TRACE n=49 name=sceKernelUsleep site=0x1cf4a00 slot=-1 guest_sp=0x2fafcb8 guest_ret=0x256ea arg0=0x1 ret=0x0
+HOST_WAIT_TRACE n=50 name=sceKernelUsleep site=0x1cf4a00 slot=-1 guest_sp=0x2fafcb8 guest_ret=0x256ea arg0=0x1 ret=0x0
+HOST_WAIT_TRACE n=51 name=sceKernelUsleep site=0x1cf4a00 slot=-1 guest_sp=0x2fafcb8 guest_ret=0x256ea arg0=0x1 ret=0x0
+HOST_WAIT_TRACE n=52 name=sceKernelUsleep site=0x1cf4a00 slot=-1 guest_sp=0x2fafcb8 guest_ret=0x256ea arg0=0x1 ret=0x0
+HOST_WAIT_TRACE n=53 name=sceKernelUsleep site=0x1cf4a00 slot=-1 guest_sp=0x2fafcb8 guest_ret=0x256ea arg0=0x1 ret=0x0
+HOST_WAIT_TRACE n=54 name=sceKernelUsleep site=0x1cf4a00 slot=-1 guest_sp=0x2fafcb8 guest_ret=0x256ea arg0=0x1 ret=0x0
+HOST_WAIT_TRACE n=55 name=sceKernelUsleep site=0x1cf4a00 slot=-1 guest_sp=0x2fafcb8 guest_ret=0x256ea arg0=0x1 ret=0x0
+HOST_WAIT_TRACE n=56 name=sceKernelUsleep site=0x1cf4a00 slot=-1 guest_sp=0x2fafcb8 guest_ret=0x256ea arg0=0x1 ret=0x0
+HOST_WAIT_TRACE n=57 name=sceKernelUsleep site=0x1cf4a00 slot=-1 guest_sp=0x2fafcb8 guest_ret=0x256ea arg0=0x1 ret=0x0
+HOST_WAIT_TRACE n=58 name=sceKernelUsleep site=0x1cf4a00 slot=-1 guest_sp=0x2fafcb8 guest_ret=0x256ea arg0=0x1 ret=0x0
+HOST_WAIT_TRACE n=59 name=sceKernelUsleep site=0x1cf4a00 slot=-1 guest_sp=0x2fafcb8 guest_ret=0x256ea arg0=0x1 ret=0x0
+HOST_WAIT_TRACE n=60 name=sceKernelUsleep site=0x1cf4a00 slot=-1 guest_sp=0x2fafcb8 guest_ret=0x256ea arg0=0x1 ret=0x0
+HOST_WAIT_TRACE n=61 name=sceKernelUsleep site=0x1cf4a00 slot=-1 guest_sp=0x2fafcb8 guest_ret=0x256ea arg0=0x1 ret=0x0
+HOST_WAIT_TRACE n=62 name=sceKernelUsleep site=0x1cf4a00 slot=-1 guest_sp=0x2fafcb8 guest_ret=0x256ea arg0=0x1 ret=0x0
+HOST_WAIT_TRACE n=63 name=sceKernelUsleep site=0x1cf4a00 slot=-1 guest_sp=0x2fafcb8 guest_ret=0x256ea arg0=0x1 ret=0x0
+HOST_WAIT_TRACE n=64 name=sceKernelUsleep site=0x1cf4a00 slot=-1 guest_sp=0x2fafcb8 guest_ret=0x256ea arg0=0x1 ret=0x0
+LIFT_NATIVE_PROGRESS slot=0 generation=1 events=21 event=done
+[wcs] 
+wcscpy
+ src="
+None
+" n=
+0x0
+UNIMPL_IMPORT sceGameLiveStreamingInitialize ret=0x8002004e
+UNIMPL_IMPORT sceSharePlayInitialize ret=0x8002004e
+[wcs] 
+wcscpy
+ src="
+BIO
+" n=
+0x0
+HOST_THREAD_EVENT n=8 kind=sema_create slot=-1 aux=2
+[eq2] create h=0xea02 name=EAThread Timer Queue
+[shim] create entry=0x2d4b0
+LIFT_THREAD created slot=0 fn=0x2d4b0
+HOST_THREAD_EVENT n=9 kind=created slot=0 aux=185520
+LIFT_NATIVE_START slot=0 fn=0x2d4b0 fs=0x2fef200
+LIFT_NATIVE_PROGRESS slot=0 generation=3 events=1 event=hle
+HOST_THREAD_EVENT n=10 kind=sema_create slot=-1 aux=3
+[eq2] create h=0xea03 name=EAThread Timer Queue
+HOST_THREAD_EVENT n=11 kind=sema_signal slot=0 aux=2
+[shim] create entry=0x2d4b0
+LIFT_THREAD created slot=1 fn=0x2d4b0
+HOST_THREAD_EVENT n=12 kind=created slot=1 aux=185520
+HOST_THREAD_EVENT n=13 kind=sema_create slot=0 aux=4
+LIFT_NATIVE_START slot=1 fn=0x2d4b0 fs=0x2fef400
+LIFT_NATIVE_PROGRESS slot=1 generation=4 events=1 event=hle
+HOST_THREAD_EVENT n=14 kind=sema_create slot=-1 aux=5
+[eq2] create h=0xea04 name=EAThread Timer Queue
+HOST_THREAD_EVENT n=15 kind=sema_signal slot=1 aux=3
+[shim] create entry=0x2d4b0
+LIFT_THREAD created slot=2 fn=0x2d4b0
+HOST_THREAD_EVENT n=16 kind=created slot=2 aux=185520
+HOST_THREAD_EVENT n=17 kind=sema_create slot=1 aux=6
+LIFT_NATIVE_START slot=2 fn=0x2d4b0 fs=0x2fef600
+LIFT_NATIVE_PROGRESS slot=2 generation=5 events=1 event=hle
+HOST_THREAD_EVENT n=18 kind=sema_create slot=-1 aux=7
+[eq2] create h=0xea05 name=EAThread Timer Queue
+HOST_THREAD_EVENT n=19 kind=sema_signal slot=2 aux=5
+[shim] create entry=0x2d4b0
+LIFT_THREAD created slot=3 fn=0x2d4b0
+HOST_THREAD_EVENT n=20 kind=created slot=3 aux=185520
+HOST_THREAD_EVENT n=21 kind=sema_create slot=2 aux=8
+LIFT_NATIVE_START slot=3 fn=0x2d4b0 fs=0x2fef800
+LIFT_NATIVE_PROGRESS slot=3 generation=6 events=1 event=hle
+HOST_THREAD_EVENT n=22 kind=sema_create slot=-1 aux=9
+[shim] create entry=0x163f490
+LIFT_THREAD created slot=4 fn=0x163f490
+HOST_THREAD_EVENT n=24 kind=created slot=4 aux=23327888
+HOST_THREAD_EVENT n=23 kind=sema_signal slot=3 aux=7
+HOST_THREAD_EVENT n=25 kind=sema_create slot=3 aux=10
+LIFT_NATIVE_START slot=4 fn=0x163f490 fs=0x2fefa00
+LIFT_NATIVE_PROGRESS slot=4 generation=7 events=1 event=hle
+HOST_THREAD_EVENT n=26 kind=sema_signal slot=4 aux=9
+HOST_THREAD_EVENT n=27 kind=sema_create slot=-1 aux=9
+[shim] create entry=0x163f490
+LIFT_THREAD created slot=5 fn=0x163f490
+HOST_THREAD_EVENT n=28 kind=created slot=5 aux=23327888
+LIFT_NATIVE_START slot=5 fn=0x163f490 fs=0x2fefc00
+LIFT_NATIVE_PROGRESS slot=5 generation=8 events=1 event=hle
+HOST_THREAD_EVENT n=29 kind=sema_signal slot=5 aux=9
+HOST_THREAD_EVENT n=30 kind=sema_create slot=-1 aux=9
+[shim] create entry=0x163f490
+LIFT_THREAD created slot=6 fn=0x163f490
+HOST_THREAD_EVENT n=31 kind=created slot=6 aux=23327888
+LIFT_NATIVE_START slot=6 fn=0x163f490 fs=0x2fefe00
+LIFT_NATIVE_PROGRESS slot=6 generation=9 events=1 event=hle
+HOST_THREAD_EVENT n=32 kind=sema_signal slot=6 aux=9
+HOST_THREAD_EVENT n=33 kind=sema_create slot=-1 aux=9
+[shim] create entry=0x163f490
+LIFT_THREAD created slot=7 fn=0x163f490
+HOST_THREAD_EVENT n=34 kind=created slot=7 aux=23327888
+LIFT_NATIVE_START slot=7 fn=0x163f490 fs=0x2ff0000
+LIFT_NATIVE_PROGRESS slot=7 generation=10 events=1 event=hle
+HOST_THREAD_EVENT n=35 kind=sema_signal slot=7 aux=9
+[wcs] 
+wcsncpy
+ src="
+
+" n=
+0x4000
+[wcs] 
+wcscpy
+ src="
+Fatal error!\u000d\u000a\u000d\u000a
+" n=
+0x4000
+[wpf] 
+vsnwprintf_s
+ fmt="
+..\..\%lsGame\
+" out="
+..\..\BIOGame\
+"
+
+[wpf] 
+vsnwprintf_s
+ fmt="
+%ls%ls%ls%ls
+" out="
+..\..\BIOGame\Config\
+"
+
+[wpf] 
+vsnwprintf_s
+ fmt="
+%ls%ls%lsEngine.ini
+" out="
+..\..\BIOGame\Config\Orbis-BIOEngine.ini
+"
+
+[wpf] 
+vsnwprintf_s
+ fmt="
+..\..\%lsGame\
+" out="
+..\..\BIOGame\
+"
+
+[wpf] 
+vsnwprintf_s
+ fmt="
+%ls%ls%ls%ls
+" out="
+..\..\BIOGame\Config\
+"
+
+[wpf] 
+vsnwprintf_s
+ fmt="
+%ls%ls%lsGame.ini
+" out="
+..\..\BIOGame\Config\Orbis-BIOGame.ini
+"
+
+[wpf] 
+vsnwprintf_s
+ fmt="
+..\..\%lsGame\
+" out="
+..\..\BIOGame\
+"
+
+[wpf] 
+vsnwprintf_s
+ fmt="
+%ls%ls%ls%ls
+" out="
+..\..\BIOGame\Config\
+"
+
+[wpf] 
+vsnwprintf_s
+ fmt="
+%ls%ls%lsInput.ini
+" out="
+..\..\BIOGame\Config\Orbis-BIOInput.ini
+"
+
+[wpf] 
+vsnwprintf_s
+ fmt="
+..\..\%lsGame\
+" out="
+..\..\BIOGame\
+"
+
+[wpf] 
+vsnwprintf_s
+ fmt="
+%ls%ls%ls%ls
+" out="
+..\..\BIOGame\Config\
+"
+
+[wpf] 
+vsnwprintf_s
+ fmt="
+%ls%ls%lsUI.ini
+" out="
+..\..\BIOGame\Config\Orbis-BIOUI.ini
+"
+
+[wpf] 
+vsnwprintf_s
+ fmt="
+..\..\%lsGame\
+" out="
+..\..\BIOGame\
+"
+
+[wpf] 
+vsnwprintf_s
+ fmt="
+%ls%ls%ls%ls
+" out="
+..\..\BIOGame\Config\
+"
+
+[wpf] 
+vsnwprintf_s
+ fmt="
+%ls%ls%lsTest.ini
+" out="
+..\..\BIOGame\Config\Orbis-BIOTest.ini
+"
+
+[wcs] 
+wcscpy
+ src="
+..\..\BIOGame\Config\Orbis-BIOEngine.ini
+" n=
+0x0
+[wcs] 
+wcscpy
+ src="
+..\..\BIOGame\Config\Orbis-BIOGame.ini
+" n=
+0x0
+[wcs] 
+wcscpy
+ src="
+..\..\BIOGame\Config\Orbis-BIOInput.ini
+" n=
+0x0
+[wcs] 
+wcscpy
+ src="
+..\..\BIOGame\Config\Orbis-BIOUI.ini
+" n=
+0x0
+[wcs] 
+wcscpy
+ src="
+..\..\BIOGame\Config\Orbis-BIOUI.ini
+" n=
+0x0
+T1931_SAVE_UNAVAILABLE root=/data/local/tmp/me1-t1931-savedata/ reason=Linux_PSF_provider_absent
+[dm] alloc len=0xb800000
+[dm] map phys=0x40000000
+[dm] map len=0xb800000
+[dm] map align=0x200000
+[fios] 
+DirectoryExistsSync
+ MISS 
+/app0/data/
+ gret=0x161b60d
+        ret?0x40000
+        ret?0x40000
+        ret?0x80000
+        ret?0x4000
+        ret?0x753d73
+        ret?0x753d73
+        ret?0x62e82b
+        ret?0x759153
+[wpf] 
+vsnwprintf_s
+ fmt="
+..\..\%lsGame\
+" out="
+..\..\BIOGame\
+"
+
+HOST_FIOS_OPEN_MISS /data/local/tmp/me1-bank/game/BIOGame/OrbisTOC.bin
+[fios] 
+FHOpenSync
+ MISS 
+/app0/BIOGame/OrbisTOC.bin
+ gret=0x161cb89
+        ret?0x62e82b
+        ret?0x62e82b
+        ret?0x16b3f7b
+        ret?0x16b3cbf
+        ret?0x761916
+        ret?0x307fb
+        ret?0x3109d
+        ret?0x100000
+HOST_FIOS_OPEN_MISS /data/local/tmp/me1-bank/game/Binaries/EpicInternal.txt
+[fios] 
+FileGetSizeSync
+ MISS 
+/app0/Binaries/EpicInternal.txt
+ gret=0x1621afa
+        ret?0x747874
+        ret?0x163f46c
+        ret?0x62e82b
+        ret?0x762388
+        ret?0x307fb
+        ret?0x3109d
+        ret?0x100000
+        ret?0x163f349
+[wpf] 
+vsnwprintf_s
+ fmt="
+..\..\%lsGame\
+" out="
+..\..\BIOGame\
+"
+
+[wpf] 
+vsnwprintf_s
+ fmt="
+%ls%ls%lsCoalesced_%ls.bin
+" out="
+..\..\BIOGame\CookedOrbis\Coalesced_INT.bin
+"
+
+HOST_FIOS_OPEN_MISS /data/local/tmp/me1-bank/game/BIOGame/CookedOrbis/Coalesced_INT.bin
+[fios] 
+FileGetSizeSync
+ MISS 
+/app0/BIOGame/CookedOrbis/Coalesced_INT.bin
+ gret=0x1621afa
+        ret?0x6b68ec
+        ret?0x78e9d1
+        ret?0x7624ce
+        ret?0x307fb
+        ret?0x3109d
+        ret?0x100000
+        ret?0x163f349
+        ret?0x1e82f0
+[wpf] 
+vsnwprintf_s
+ fmt="
+..\..\%lsGame\
+" out="
+..\..\BIOGame\
+"
+
+[wpf] 
+vsnwprintf_s
+ fmt="
+%ls%ls%lsCoalesced_%ls.bin
+" out="
+..\..\BIOGame\CookedOrbis\Coalesced_INT.bin
+"
+
+HOST_FIOS_OPEN_MISS /data/local/tmp/me1-bank/game/BIOGame/CookedOrbis/Coalesced_INT.bin
+[fios] 
+FileGetSizeSync
+ MISS 
+/app0/BIOGame/CookedOrbis/Coalesced_INT.bin
+ gret=0x1621afa
+        ret?0x6b6c71
+        ret?0x78e9d1
+        ret?0x7624ce
+        ret?0x307fb
+        ret?0x3109d
+        ret?0x100000
+        ret?0x163f349
+        ret?0x1e82f0
+HOST_FIOS_OPEN_MISS /data/local/tmp/me1-bank/game/BIOGame/CookedOrbis/Coalesced_INT.bin
+[fios] 
+FHOpenSync
+ MISS 
+/app0/BIOGame/CookedOrbis/Coalesced_INT.bin
+ gret=0x161cb89
+        ret?0x6b6fcd
+        ret?0x78e9d1
+        ret?0x7624ce
+        ret?0x307fb
+        ret?0x3109d
+        ret?0x100000
+        ret?0x163f349
+        ret?0x1e82f0
+HOST_BLOCK_FAULT signal=11 addr=0x6578e02d98cc8f host_pc=0x2a5a91c x28=0x7acb2f6000 x26=0x2faf520 guest_rel=0x65786562696c8f
+HOST_FAULT_REGS x0=0x445fa0 x16=0x6365786562696c8f x19=0x6365786562696c2f x20=0x0 x24=0x0 ret0=0x0 ret1=0x0
+HOST_FAULT_STACK [0]=0x0 [1]=0x0 [2]=0x12228180 [3]=0xc00000000 [4]=0x0 [5]=0x0 [6]=0x0 [7]=0x0 [8]=0x0 [9]=0x0 [10]=0x12228210 [11]=0x400000004 [12]=0x122282a0 [13]=0x2c0000002c [14]=0x0 [15]=0x0 [16]=0x0 [17]=0x0 [18]=0x0 [19]=0x0 [20]=0x0 [21]=0x0 [22]=0x0 [23]=0x0
+HOST_FAULT_CODEPTRS [31]=0x78e9d1 [45]=0x7624ce [47]=0x307fb [57]=0x3109d [60]=0x100000 [69]=0x163f349 [71]=0x1e82f0 [79]=0x163f89c [91]=0x164c23d [97]=0x1cf949e [107]=0x1cf949f [112]=0x1cfb631 [124]=0x62d860 [169]=0x2cae5 [177]=0x1351e [183]=0x1cf94a7 [191]=0x249c0 [195]=0x7472 [199]=0x2c874 [203]=0x2c447 [207]=0x2cae5 [221]=0x2c8a5 [223]=0x2c8a5 [227]=0x1cfb4c0 [229]=0x2c7f0 [235]=0x6126b4 [237]=0x2c874 [241]=0x24a2a [245]=0x1dc4b [259]=0x78fe9f [267]=0x162eecb [296]=0x62e82b [300]=0x2cae5 [314]=0x2d66b [315]=0x222750 [316]=0x220001 [317]=0x225600 [318]=0x2257d0 [319]=0x225870

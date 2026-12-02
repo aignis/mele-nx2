@@ -1,0 +1,15 @@
+
+/mnt/v/masseffect/me1-sw2/out/t1935-thor-sigill/corrected/lift-host-thor133-corrected:     file format elf64-littleaarch64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .text:
+
+0000000000446004 <pf_bridge>:
+  446004:	910043de 	add	x30, x30, #0x10
+  446008:	d65f03c0 	ret
+
+Disassembly of section .fini:
