@@ -1,9 +1,15 @@
+#include "partial-mode.h"
+#include "lift_terminal_runtime.h"
 #include "lift_videocore_invalidate.h"
 #ifdef LIFT_VIDEOCORE
 #include "lift_videocore_bridge.h"
 #endif
 #include "lift_diag.h"
 #include "hle_call.h"
+#ifdef ME1_AUDIO
+#include "lift_audio_diag.h"
+#include "lift_audio_timing.h"
+#endif
 #include "lift_wait_graph.h"
 #include "lift_hle_observer_impl.h"
 /* Dispatch layer for the lifted corpus, shared by the NRO and the host bench.
@@ -176,7 +182,7 @@ void lift_placeholder_hit(const char *what) {
     const char *last = last_shim_load();
     fprintf(stderr, "LIFT_PLACEHOLDER_HIT %s last_shim=%s\n", what, last ? last : "-");
     fflush(stdout);
-    if (lift_stop_on_placeholder) { printf("HOST_STOP_AT_PLACEHOLDER %s\n", what); fflush(stdout); _exit(40); }
+    if (lift_stop_on_placeholder) { lift_terminal_values("placeholder_exit_requested",40,0,0,0); printf("HOST_STOP_AT_PLACEHOLDER %s\n", what); fflush(stdout); _exit(40); }
 }
 
 static const char *resolve_name(const void *shim, uint64_t site, const char **nid) {
@@ -198,6 +204,9 @@ static void host_shim_hit_inner(const void *shim, uint64_t site, LiftHleCall *ca
 /* Called from trampoline.S (_recomp_call_shim): x0 = shim, x1 = guest site.  The depth counter tells the dispatch
  * quota (lift_threads.c) that this fiber is inside an HLE and must not be preempted by it. */
 void host_shim_hit(const void *shim, uint64_t site, LiftHleCall *call) {
+#if defined(LIFT_SAFE_PARTIAL_MODE) && LIFT_SAFE_PARTIAL_MODE
+    if(!lift_partial_enter())lift_partial_park();
+#endif
 #ifdef LIFT_WG_ENABLED
     LiftWgFrame wg_bridge;uint64_t wg_ret=0,sp=call->args[7];if(sp<LIFT_GUEST_SIZE-8)memcpy(&wg_ret,guest+sp,8);lift_wg_enter("bridge",call->args,wg_ret,&wg_bridge);
 #endif
@@ -208,6 +217,7 @@ void host_shim_hit(const void *shim, uint64_t site, LiftHleCall *call) {
     lift_hle_enter();
     host_shim_hit_inner(shim, site, call);
     lift_hle_leave();
+    lift_partial_leave();
 #ifdef LIFT_WG_ENABLED
     lift_wg_leave(&wg_bridge);
 #endif
@@ -225,15 +235,26 @@ static void host_shim_hit_inner(const void *shim, uint64_t site, LiftHleCall *ca
     /* perf1: everything that depends only on the name is decided once per call site (cache miss) instead of
      * strcmp/strstr chains on every HLE crossing. */
     enum { F_STK = 1, F_PEXIT = 2, F_SEMADEL = 4, F_USLEEP = 8, F_WAIT = 16, F_SYNC = 32,
-           F_MEMCPY = 64, F_MEMSET = 128, F_MEMMOVE = 256, F_PAD_READ = 512, F_IME = 1024 };
+           F_MEMCPY = 64, F_MEMSET = 128, F_MEMMOVE = 256, F_PAD_READ = 512, F_IME = 1024, F_AUDIO_EVENT = 2048 };
     static _Thread_local unsigned short nc_flags[4096];
+#ifdef ME1_AUDIO
+    static _Thread_local unsigned short nc_audio[4096];
+    static _Thread_local unsigned char nc_audio_timing[4096];
+#endif
     unsigned h = (unsigned)((site >> 4) ^ (site >> 16)) & 4095u;
     const char *name;
     unsigned fl;
     if (nc_site[h] == site && nc_shim[h] == shim) { name = nc_name[h]; nid = nc_nid[h]; fl = nc_flags[h]; }
     else {
         name = resolve_name(shim, site, &nid);
+#ifdef ME1_AUDIO
+        nc_audio[h] = (unsigned short)lift_audio_import_index(name);
+        nc_audio_timing[h] = (unsigned char)lift_audio_timing_op(name);
+#endif
         fl = 0;
+#ifdef ME1_AUDIO
+        if(name && (!strcmp(name,"sceAudio3dInitialize") || !strcmp(name,"sceAudioOutInit") || !strcmp(name,"sceAudioOutClose") || !strcmp(name,"sceAudioOutSetVolume"))) fl |= F_AUDIO_EVENT;
+#endif
         if (name) {
             if (!strcmp(name, "__stack_chk_fail")) fl |= F_STK;
             if (!strcmp(name, "scePthreadExit") || !strcmp(name, "pthread_exit")) fl |= F_PEXIT;
@@ -253,6 +274,10 @@ static void host_shim_hit_inner(const void *shim, uint64_t site, LiftHleCall *ca
         }
         nc_site[h] = site; nc_shim[h] = shim; nc_name[h] = name; nc_nid[h] = nid; nc_flags[h] = (unsigned short)fl;
     }
+#ifdef ME1_AUDIO
+    const unsigned audio_index = nc_audio[h];
+    const unsigned audio_timing_op = nc_audio_timing[h];
+#endif
 #ifdef LIFT_HLE_OBSERVER
     lift_hle_observer_resolve(me1_current_slot(), !name ? LIFT_HLE_UNRESOLVED :
         (fl & F_MEMCPY) ? LIFT_HLE_MEMCPY : (fl & F_MEMMOVE) ? LIFT_HLE_MEMMOVE :
@@ -262,6 +287,7 @@ static void host_shim_hit_inner(const void *shim, uint64_t site, LiftHleCall *ca
     lift_wg_name(name);
 #endif
     unsigned calls = __atomic_add_fetch(&lift_hle_calls, 1, __ATOMIC_RELAXED);
+    lift_terminal_hle_enter(name,site,A,guest,LIFT_GUEST_SIZE);
     __atomic_store_n(&lift_last_shim, name, __ATOMIC_RELAXED);
     __atomic_store_n(&lift_last_site,site,__ATOMIC_RELAXED);
     lift_trace("HLE", name ? name : "(unresolved)", site, A[5]);   /* before the call: last line = culprit */
@@ -297,6 +323,7 @@ static void host_shim_hit_inner(const void *shim, uint64_t site, LiftHleCall *ca
 #ifdef ME1_HLE_HISTORY
         lift_host_hle_history_dump();
 #endif
+        lift_terminal_values("hle_limit",calls,lift_hle_limit,site,0);
         printf("HOST_HLE_LIMIT calls=%u last_shim=%s\n", calls, name); fflush(stdout); _exit(41);
     }
     if (fl & F_PEXIT) {
@@ -306,6 +333,10 @@ static void host_shim_hit_inner(const void *shim, uint64_t site, LiftHleCall *ca
 #ifdef LIFT_VIDEOCORE
     int vc_capture = lift_vc_bridge_capture_submit(name, A, guest, LIFT_GUEST_SIZE);
     if (vc_capture < 0) { fprintf(stderr, "LIFT_VC_CAPTURE_FAILED %s\n", name); call->result.value = (uint64_t)-1; return; }
+#endif
+#ifdef ME1_AUDIO
+    LiftAudioTiming audio_timing;
+    if(audio_timing_op)lift_audio_timing_dispatch_begin(&audio_timing,(unsigned)A[5],audio_timing_op,site);
 #endif
     if (fl & (F_MEMCPY | F_MEMSET | F_MEMMOVE)) {
         /* same semantics as the bare shims (range check on both sides, then the native ARM64 routine) without
@@ -332,6 +363,11 @@ static void host_shim_hit_inner(const void *shim, uint64_t site, LiftHleCall *ca
         else if (lift_videoout_dispatch(name, A, &vo_ret) || lift_equeue_dispatch(name, A, &vo_ret)) call->result.value = vo_ret;
         else call->result.value = hle_dispatch_frame(name, A, &call->result);
     }
+#ifdef ME1_AUDIO
+    if(audio_timing_op)lift_audio_timing_dispatch_end(&audio_timing);
+    if (audio_index) lift_audio_import_record(audio_index,call->result.value);
+    if(fl & F_AUDIO_EVENT) lift_audio_diag_lifecycle(name,site,A,call->result.value);
+#endif
 #ifdef LIFT_VIDEOCORE
     if (vc_capture && call->result.value) lift_vc_bridge_submit_failed();
     if ((fl & (F_MEMCPY | F_MEMMOVE | F_MEMSET)) && call->result.value == A[5] &&
@@ -361,6 +397,7 @@ static void host_shim_hit_inner(const void *shim, uint64_t site, LiftHleCall *ca
             lift_usleep_pause();
         }
     }
+    lift_terminal_hle_leave(name,site,A,call->result.value,guest,LIFT_GUEST_SIZE);
     lift_trace_hle(name, site, A, call->result.value);
 #ifdef ME1_HLE_HISTORY
     host_hle_history_record(name, site, A, call->result.value);
@@ -401,13 +438,16 @@ void me1_dispatch_external_c(uint64_t rip, uint64_t gsp, LiftHleCall *call) {
 #ifdef ME1_HLE_HISTORY
     lift_host_hle_history_dump();
 #endif
-    uint64_t from = (gsp + 8 <= LIFT_GUEST_SIZE) ? *(uint64_t *)(void *)(guest + gsp) : 0;
+    unsigned origin_valid = gsp <= LIFT_GUEST_SIZE && LIFT_GUEST_SIZE - gsp >= 8;
+    uint64_t from = 0; if (origin_valid) memcpy(&from, guest + gsp, 8);
     const char *last = last_shim_load();
+    lift_terminal_indirect("indirect_unmapped",rip,from,gsp,origin_valid,!!lift_stop_on_placeholder,last);
     fprintf(stderr, "HOST_INDIRECT_UNMAPPED rip=0x%llx from=0x%llx last_shim=%s\n", (unsigned long long)rip,
            (unsigned long long)from, last ? last : "-");
     fflush(stdout);
     lift_placeholder_hit("INDIRECT_UNMAPPED");
     call->result.value = 0;
+    lift_terminal_indirect("indirect_return_zero",rip,from,gsp,origin_valid,0,last);
 }
 
 typedef uint64_t (*FastHleFn)(uint8_t *, uint64_t, uint64_t, uint64_t);
@@ -504,3 +544,5 @@ int lift_patch_imports(void) {
     }
     return rc;
 }
+
+const char *lift_terminal_resolve_fast(uint64_t site) {const char *name=me1_name_for(site);if(name)return name;const Me1Import *imp=me1_import_by_entry(site);return imp?imp->resolved_name:NULL;}

@@ -1,7 +1,12 @@
 /* SPDX-License-Identifier: MIT */
 #include "lift_session.h"
+#include "lift_wait_profile.h"
 #include "lift_2c0.h"
 #include "lift_vc_profile.h"
+#include "../../../renderer/switch_videocore/include/t8_diag_switches.h"
+extern int t8_diag_get_breakdown(T8DiagBreakdown*) __attribute__((weak));
+extern void t8_phase0_counters(uint64_t*, size_t) __attribute__((weak));
+extern void t497_cp_counters(uint64_t*, size_t) __attribute__((weak));
 #include <stdarg.h>
 #include <stdio.h>
 #include <string.h>
@@ -31,12 +36,30 @@ static int roles(char *out,size_t cap,size_t *used,const Lift2c0Snapshot *a) {
     }
     return 1;
 }
+extern void lift_vc_gpu_hash_metrics(uint64_t *values);
 static int snapshot(char *out,size_t cap,void *unused) {
     (void)unused; LiftVcProfile p={0}; LiftVcProfileError e={0}; LiftVcBridgeProfile b={0}; LiftVcShutdownStatus s={0}; Lift2c0Snapshot a={0};
     int pv=lift_vc_profile_snapshot(&p),ev=lift_vc_profile_error_snapshot(&e),sv=lift_vc_shutdown_snapshot(&s);
     lift_vc_bridge_profile_snapshot(&b); lift_2c0_snapshot(&a);
+    if(lift_wait_finish_sample) lift_wait_finish_sample(p.W_finish_ns);
     size_t n=0;
     if(!append(out,cap,&n,"PROFILE valid=%d frames=%llu F_ns=%llu R_ns=%llu scan_ns=%llu upload_ns=%llu drain_ns=%llu finish_ns=%llu api_fail=%llu api_wait_ns=%llu bytes_hashed=%llu invalidations=%llu gen_skips=%llu scan_unmapped=%llu never_gpu_modified=%llu upload_unscanned=%llu error_valid=%d error_count=%llu operation=%.48s message=%.192s bridge_try_fail=%llu bridge_wait_ns=%llu bridge_errors=%llu shutdown_valid=%d apply_attempted=%u apply_failed=%u drain_attempted=%u drain_completed=%u drain_failed=%u abandoned=%u apply_error=%.192s drain_error=%.192s",pv,(unsigned long long)p.frames,(unsigned long long)p.F_ns,(unsigned long long)p.R_cp_ns,(unsigned long long)p.S_scan_ns,(unsigned long long)p.S_upload_ns,(unsigned long long)p.W_drain_ns,(unsigned long long)p.W_finish_ns,(unsigned long long)p.api_fail,(unsigned long long)p.api_wait_ns,(unsigned long long)p.bytes_hashed,(unsigned long long)p.invalidations,(unsigned long long)p.gen_skips,(unsigned long long)p.scan_unmapped,(unsigned long long)p.never_gpu_modified,(unsigned long long)p.upload_unscanned,ev,(unsigned long long)e.count,e.operation,e.message,(unsigned long long)b.try_fail,(unsigned long long)b.wait_ns,(unsigned long long)b.errors,sv,s.apply_attempted,s.apply_failed,s.drain_attempted,s.drain_completed,s.drain_failed,s.resources_abandoned,s.apply_error,s.drain_error) || !roles(out,cap,&n,&a)) return (int)cap;
+    uint64_t metrics[5]={0}; lift_vc_gpu_hash_metrics(metrics);
+    if(!append(out,cap,&n," gpu_ns=%llu gpu_ts_submits=%llu unmap_bumps=%llu pages_never=%llu pages_known_rehash=%llu",(unsigned long long)metrics[0],(unsigned long long)metrics[1],(unsigned long long)metrics[2],(unsigned long long)metrics[3],(unsigned long long)metrics[4])) return (int)cap;
+    if(t8_phase0_counters) {
+      uint64_t counts[11]={0};t8_phase0_counters(counts,11);
+      const char* names[]={"submits","fin_eop","fin_relmem","fin_buf","fin_img","fin_present","fin_other","img_upload_bytes","rt_reuploads","t450_gpu_dirty_marks","stencil_refreshes"};
+      for(unsigned i=0;i<11;++i) if(!append(out,cap,&n," %s=%llu",names[i],(unsigned long long)counts[i])) return (int)cap;
+    }
+    if(t497_cp_counters) {
+      uint64_t counts[6]={0}; t497_cp_counters(counts,6);
+      const char* names[]={"cp_pm4_ns","cp_t351_flush_ns","cp_upload_ns","cp_detile_ns","cp_stencil_ns","cp_submit_ns"};
+      for(unsigned i=0;i<6;++i) if(!append(out,cap,&n," %s=%llu",names[i],(unsigned long long)counts[i])) return (int)cap;
+    }
+    if(t8_diag_get_breakdown) {
+      T8DiagBreakdown d={0};
+      if(!t8_diag_get_breakdown(&d) && !append(out,cap,&n," cp_ms=%.6f game_ms=%.6f gpu_ms=%.6f vma_mb=%.6f",d.cp_ms,d.game_ms,d.gpu_ms,d.vma_mb)) return (int)cap;
+    }
     return (int)n;
 }
 static void fatal_write(char *payload) {

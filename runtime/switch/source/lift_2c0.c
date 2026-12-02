@@ -27,6 +27,8 @@ static uint64_t t61_service_mask(uint64_t permitted) {
 }
 #endif
 static Lift2c0Snapshot records;
+static uint32_t role_handles[LIFT_2C0_ROLES];
+uint32_t lift_2c0_role_handle(Lift2c0Role role){return (unsigned)role<LIFT_2C0_ROLES?__atomic_load_n(&role_handles[role],__ATOMIC_ACQUIRE):0u;}
 static Lift2c0FatalSink fatal_sink;
 static void *fatal_context;
 void lift_2c0_set_fatal_sink(Lift2c0FatalSink sink,void *context){LOCK();fatal_sink=sink;fatal_context=context;UNLOCK();}
@@ -52,11 +54,15 @@ int lift_2c0_profile_available(void) {
 #endif
 void lift_2c0_bind_role(Lift2c0Role role){
  if((unsigned)role>=LIFT_2C0_ROLES)return;
+#ifdef __SWITCH__
+ { Thread *self=threadGetSelf(); if(self && self->handle) __atomic_store_n(&role_handles[role],(uint32_t)self->handle,__ATOMIC_RELEASE); }
+#endif
 #if defined(__SWITCH__) || defined(LIFT_2C0_TEST)
  Lift2c0Record r={0};r.ideal=-1;r.priority=-1;
  r.info_rc=svcGetInfo(&r.process,InfoType_CoreMask,CUR_PROCESS_HANDLE,0);
  r.before_rc=svcGetThreadCoreMask(&r.ideal,&r.before,CUR_THREAD_HANDLE);
- r.priority_rc=svcGetThreadPriority(&r.priority,CUR_THREAD_HANDLE);
+ if(role==LIFT_2C0_CP) r.priority_rc=svcSetThreadPriority(CUR_THREAD_HANDLE,0x2b);
+ if(!r.priority_rc) r.priority_rc=svcGetThreadPriority(&r.priority,CUR_THREAD_HANDLE);
  uint64_t g=r.process & (0-r.process),rest=r.process & ~g;
 #ifdef LIFT_T73_SIX_CORE
  (void)rest;

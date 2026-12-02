@@ -1,3 +1,8 @@
+#include "partial-mode.h"
+#include "lift_terminal_runtime.h"
+#include "lift_session.h"
+#include "capture.h"
+#include "lift_overlay.h"
 /* runtime-lift.nro entry: boots the lifted ME1 corpus (PIE/RELR, linked into this NRO) on the
  * real runtime/bare HLE, with the Switch-side platform layer in lift_*.c / lift_nro_io.c.
  *
@@ -25,6 +30,7 @@
 #include <unistd.h>
 #include "lift_guest_arena.h"
 #include "lift_hle_io.h"
+#include "lift_rumble.h"
 #include "lift_exit_chord.h"
 #include "lift_diag.h"
 #include "lift_session.h"
@@ -238,8 +244,17 @@ static void runtime_thread(void *arg) {
     { extern int me1_native_main_start(void);
       if(me1_native_main_start()){mark("LIFT_NATIVE_MAIN_FAILED");g_entry_done=1;return;} }
     mark("LIFT_CALL_PROLOGUE_BEGIN");
+    pf_switch_principal();
+    pf_event(PF_ROOT,0,0);
+    lift_terminal_record("guest_main_enter",NULL,0);
+#if defined(LIFT_SAFE_PARTIAL_MODE) && LIFT_SAFE_PARTIAL_MODE
+    if(!lift_partial_enter())lift_partial_park();
+#endif
     g_entry_rax = call_guest_prologue((void *)&_fn_0x80, (uint64_t)(uintptr_t)guest, LIFT_STACK_OFF, LIFT_TLS_OFF,
                                       LIFT_ARGS_OFF, LIFT_ARGS_OFF + 0x40);
+    lift_partial_leave();
+    pf_event(PF_END,0,0);
+    lift_terminal_values("guest_main_return",g_entry_rax,(uintptr_t)__builtin_return_address(0),0,0);
     g_entry_done = 1;
 #endif
 }
@@ -257,12 +272,20 @@ static void ceiling_noop_sink(const LiftRenderJob *job, void *user) {
 
 static int stop_here(int n) {
     if (LIFT_STOP != n) return 0;
+#if !defined(LIFT_SAFE_PARTIAL_MODE) || !LIFT_SAFE_PARTIAL_MODE
     markf("LIFT_STOP_%ld clean exit (build s%ld)", n, n);
+#endif
+#if defined(LIFT_SAFE_PARTIAL_MODE) && LIFT_SAFE_PARTIAL_MODE
+    (void)lift_partial_service();lift_partial_park();
+#endif
+    lift_rumble_shutdown();
     lift_sampler_stop();
 #ifdef LIFT_VIDEOCORE
     { extern void lift_vc_bridge_stop(void); lift_vc_bridge_stop(); }
 #endif
     { extern void lift_profile_final(void); lift_profile_final(); }
+    lift_terminal_record("main_return",NULL,0);
+    lift_terminal_stop_heartbeat();
     { extern void lift_session_end(void); lift_session_end(); }
     lift_trace_tail_flush();
     mark("LIFT_EXIT");
@@ -273,8 +296,12 @@ static int stop_here(int n) {
 
 int main(void) {
     lift_session_boot_trace("main.enter",0,0,NULL);
-    lift_log_open_sd("sdmc:/" LIFT_STR(LIFT_NAME) ".log"); /* reserve identity before any file mark */
+    lift_log_open_sd("sdmc:/" LIFT_STR(LIFT_NAME) ".log");
+    { char terminal_path[512];
+      if(lift_session_path(terminal_path,sizeof terminal_path,"terminal.log") && lift_terminal_init(terminal_path,lift_session_build(),lift_session_run())) (void)lift_terminal_start_heartbeat();
+      else (void)lift_session_failure("terminal","open_failed",-1,0,-1,0); } /* reserve identity before any file mark */
     lift_session_boot_trace("main.session.ready",1,0,lift_session_directory());
+    pf_switch_init();
     lift_early_mark("LIFT_MAIN");                         /* first line of main, straight to the SD */
     lift_log_early("LIFT_MAIN");
     lift_trace_open();
@@ -360,9 +387,13 @@ int main(void) {
     *(volatile int *)0 = 1;
     mark("LIFT_FAULT_TEST NOT REACHED");
 #endif
+    lift_overlay_runtime_init();
     { extern void lift_perf_boost_start(void); lift_perf_boost_start(); }
     /* ---- step 4: runtime thread (32 MiB host stack), and in the full build the jump to the guest */
     {
+#if defined(LIFT_SAFE_PARTIAL_MODE) && LIFT_SAFE_PARTIAL_MODE
+        if(!lift_partial_start_linked())lift_partial_park();
+#endif
         static Thread t;
         mark("LIFT_THREAD_CREATE_BEGIN");
         Result tr = threadCreate(&t, runtime_thread, NULL, NULL, RUNTIME_STACK, 0x2E, -2);
@@ -390,14 +421,28 @@ idle:
 #ifdef LIFT_GFX
     int diag_chord = 0;
 #endif
-    for (;;) {
+    while (appletMainLoop()) {
         padUpdate(&pad);
+        /* Select only an active source; never use PadState's aggregate style
+         * when initializing actuators for a particular controller. */
+        HidNpadIdType rumble_id = padIsHandheld(&pad) ? HidNpadIdType_Handheld : HidNpadIdType_No1;
+        bool rumble_connected = padIsConnected(&pad) && padIsNpadActive(&pad, rumble_id);
+        lift_rumble_tick(rumble_id, rumble_connected ? hidGetNpadStyleSet(rumble_id) : 0,
+                         rumble_connected);
         uint64_t hid = padGetButtons(&pad);
+        {
+            const uint64_t masks[] = {HidNpadButton_ZL,HidNpadButton_ZR,HidNpadButton_Minus,HidNpadButton_Up,HidNpadButton_Down,HidNpadButton_Left,HidNpadButton_Right,HidNpadButton_A,HidNpadButton_B};
+            uint32_t bits=0; for(unsigned i=0;i<9;i++) if(hid&masks[i]) bits|=1u<<i;
+            (void)lift_overlay_runtime_input(bits,armTicksToNs(armGetSystemTick()));
+            extern void lift_perf_overlay_tick(void); extern void lift_overlay_sample_system(void);
+            lift_perf_overlay_tick(); lift_overlay_sample_system();
+        }
         if (lift_exit_chord_update(hid, padGetButtonsDown(&pad),
                                    HidNpadButton_Plus, HidNpadButton_Minus,
                                    padIsConnected(&pad))) break;
         {
             HidAnalogStickState l = padGetStickPos(&pad, 0), r = padGetStickPos(&pad, 1);
+            lift_overlay_runtime_filter_pad(&hid,&l.x,&l.y,&r.x,&r.y);
             g_hid_lx = l.x; g_hid_ly = l.y; g_hid_rx = r.x; g_hid_ry = r.y;
 #ifdef LIFT_GFX
             const uint64_t diag_buttons = HidNpadButton_StickL | HidNpadButton_StickR;
@@ -435,8 +480,16 @@ idle:
             mark(m);
             mark("LIFT_ENTRY_DONE_MARK_END");
         }
+        (void)lift_partial_service();
+#if defined(LIFT_SAFE_PARTIAL_MODE) && LIFT_SAFE_PARTIAL_MODE
+        if(lift_partial_stopped()){for(;;){(void)lift_partial_service();svcSleepThread(8000000ll);}}
+#endif
         svcSleepThread(8000000ll);
     }
+#if defined(LIFT_SAFE_PARTIAL_MODE) && LIFT_SAFE_PARTIAL_MODE
+    (void)lift_partial_service();lift_partial_park();
+#endif
+    lift_rumble_shutdown();
 #ifdef LIFT_CEILING_SINK
     {
         char result[256]; size_t n=lift_ceiling_format(result,sizeof result);

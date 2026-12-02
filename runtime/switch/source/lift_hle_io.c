@@ -1,6 +1,9 @@
 /* SPDX-License-Identifier: GPL-2.0-or-later
  * See lift_hle_io.h for provenance (shadPS4 semantics) and the verification caveat. */
 #include "lift_hle_io.h"
+#include "lift_audio_timing.h"
+#include "lift_audio_cadence.h"
+#include "lift_rumble.h"
 #include "lift_sync.h"
 /* IO state can call the bridge (5); render releases its lock before IME notes. */
 static LiftMutex io_lock=LIFT_MUTEX_INITIALIZER(LIFT_LOCK_IO);
@@ -10,6 +13,7 @@ static LiftMutex io_lock=LIFT_MUTEX_INITIALIZER(LIFT_LOCK_IO);
 #include "lift_audio_sw2.h"
 #include "lift_audio_diag.h"
 #include "lift_audio_core.h"
+#include "lift_audio3d.h"
 #endif
 #if defined(LIFT_OWNER_PROBE) && !defined(__SWITCH__)
 extern uint64_t me1_owner_audio_begin(const char*,const uint64_t*);
@@ -135,6 +139,7 @@ void me1_io_set_pad_sampler(Me1PadSampler f) { lift_mutex_lock(&io_lock);g_sampl
 void me1_io_set_time_us(uint64_t (*f)(void)) { lift_mutex_lock(&io_lock);g_time_us = f;lift_mutex_unlock(&io_lock); }
 void me1_io_set_strict(int strict) { lift_mutex_lock(&io_lock);g_strict = strict;lift_mutex_unlock(&io_lock); }
 static void io_reset_locked(void) {
+    lift_rumble_stop(); /* atomic only; HID is consumed by the main thread */
     pad_inited = pad_opened = 0;
     if (ime.native) me1_swkbd_close();
     memset(&ime, 0, sizeof ime);
@@ -346,6 +351,19 @@ static uint64_t pad_call(const char *name, const uint64_t *a, uint8_t *guest, ui
         uint64_t err;
         if (!pad_handle_ok(rdi, &err)) return err;
         pad_opened = 0;
+        lift_rumble_stop();
+        return 0;
+    }
+    if (is(name, "scePadSetVibration")) {
+        uint64_t err;
+        if (!pad_handle_ok(rdi, &err)) return err;
+        if (!pad_opened) return ME1_PAD_ERROR_INVALID_HANDLE;
+        if (!guest || !gok(gsize, rsi, sizeof(LiftRumbleParams))) return ME1_PAD_ERROR_INVALID_ARG;
+        LiftRumbleParams params;
+        memcpy(&params, guest + rsi, sizeof params);
+        /* io_lock serializes validation/close. Publication is lock-free and
+         * makes no HID calls; the main pad thread consumes it after padUpdate. */
+        lift_rumble_set(params);
         return 0;
     }
     if (is(name, "scePadReadState") || is(name, "scePadRead")) {
@@ -627,6 +645,7 @@ static uint64_t audio_call_impl(const char *name, const uint64_t *a, uint8_t *gu
             audio_ports[i] = (AudioPort){.used=1,.type=type,.index=index,.len=len,.freq=freq,.param=param};
 #ifdef ME1_AUDIO
             for (unsigned ch=0;ch<8;ch++) audio_ports[i].volume[ch]=32768;
+            lift_audio_diag_volume((unsigned)i,audio_ports[i].volume);
             audio_act_push(acts,AUDIO_ACT_OPEN,0,&audio_ports[i],(unsigned)i);
 #endif
 #ifndef ME1_AUDIO
@@ -698,6 +717,7 @@ static uint64_t audio_call_impl(const char *name, const uint64_t *a, uint8_t *gu
         if (!gok(gsize,rdx,4)) return ME1_AUDIO_ERROR_INVALID_POINTER;
         int32_t vol; memcpy(&vol,guest+rdx,4); if(vol<0)vol=0;if(vol>32768)vol=32768;
         for(unsigned ch=0;ch<8;ch++) if(rsi & (1u<<ch)) p->volume[ch]=vol;
+        lift_audio_diag_volume((unsigned)slot,p->volume);
 #endif
         return 0;
     }
@@ -724,6 +744,9 @@ static uint64_t audio_call(const char *name,const uint64_t *a,uint8_t *guest,uin
 #ifdef ME1_AUDIO
  int p=audio_slot(a[5]);unsigned slot=p<0?AUDIO_DIAG_OTHER:(unsigned)p;
  if(is(name,"sceAudioOutOutputs"))slot=AUDIO_DIAG_OTHER;
+ if(is(name,"sceAudioOutInit"))lift_audio_diag_add(AUDIO_DIAG_OTHER,AD_INIT,1);
+ if(is(name,"sceAudioOutClose"))lift_audio_diag_add(slot,AD_CLOSE,1);
+ if(is(name,"sceAudioOutSetVolume"))lift_audio_diag_add(slot,AD_SETVOLUME,1);
  if(is(name,"sceAudioOutOutput"))lift_audio_diag_add(slot,AD_OUTPUT,1);
  if(is(name,"sceAudioOutOutputs"))lift_audio_diag_add(AUDIO_DIAG_OTHER,AD_OUTPUTS,1);
 #endif
@@ -840,9 +863,25 @@ int me1_io_hle(const char *name,const uint64_t *a,uint8_t *guest,uint64_t size,u
  }
 #endif
 #ifdef ME1_AUDIO
- if(starts_with(name,"sceAudio3d"))lift_audio_diag_3d(name);
+ if(starts_with(name,"sceAudio3d")){lift_audio_diag_3d(name);return me1_audio3d_hle(name,a,guest,size,ret);}
 #endif
  /* Unknown HLE names may already hold a service mutex; never take IO4 for them. */
  if(!is(name,"localeconv") && !starts_with(name,"scePad") && !starts_with(name,"sceUserService") && !starts_with(name,"sceAudioOut") && !starts_with(name,"sceIme"))return 0;
  lift_mutex_lock(&io_lock);int r=io_hle_locked(name,a,guest,size,ret);lift_mutex_unlock(&io_lock);return r;
 }
+
+#ifdef ME1_AUDIO
+int32_t me1_audio_native_output(int32_t handle,const void *samples) {
+ AudioPort copy;int slot=audio_slot((uint32_t)handle);
+ if(slot<0)return (int32_t)ME1_AUDIO_ERROR_INVALID_PORT;
+ uint64_t audio_io_begin=lift_audio_cadence_ns();
+ lift_mutex_lock(&io_lock);
+ lift_audio_timing_io_lock(audio_io_begin,lift_audio_cadence_ns());
+ copy=audio_ports[slot];lift_mutex_unlock(&io_lock);
+ if(!copy.used)return (int32_t)ME1_AUDIO_ERROR_NOT_OPENED;
+ if(!lift_audio_open())return (int32_t)ME1_AUDIO_ERROR_NOT_OPENED;
+ if(!samples){lift_audio_drain();return 0;}
+ unsigned accepted=lift_audio_submit_checked_port((unsigned)slot,samples,copy.len,copy.param&255u,copy.volume);
+ return accepted==copy.len?(int32_t)copy.len:(int32_t)ME1_AUDIO_ERROR_NOT_OPENED;
+}
+#endif

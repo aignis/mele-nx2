@@ -13,10 +13,12 @@ int lift_session_reserve(const char *root, const char *build_id, uint64_t a, uin
 const char *lift_session_directory(void);
 int lift_session_path(char *out, size_t capacity, const char *name);
 int lift_session_emergency_fd(void);
+void lift_session_log_line(const char *line);
 int lift_session_phase(const char *phase, const char *operation);
 int lift_session_mark(const char *tag);
 /* No allocation, stdio, diagnostic flag, ring/profile mutex or VMA query.
  * memory_type=-1 and type_bits=0 mean unavailable, never an inferred type. */
+/* At most 64 KiB; bounded write/fsync attempts, fallback to emergency fd. */
 int lift_session_fatal_write(const char *data, unsigned long size);
 int lift_session_failure(const char *phase, const char *operation, int64_t result,
                          uint64_t size, int32_t memory_type, uint32_t type_bits);
