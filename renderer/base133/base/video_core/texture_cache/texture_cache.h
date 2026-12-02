@@ -3,6 +3,7 @@
 
 #pragma once
 
+#include <algorithm>
 #include <condition_variable>
 #include <mutex>
 #include <thread>
@@ -236,8 +237,10 @@ public:
     void ForEachImageInRegion(VAddr cpu_addr, size_t size, Func&& func) {
         using FuncReturn = typename std::invoke_result<Func, ImageId, Image&>::type;
         static constexpr bool BOOL_BREAK = std::is_same_v<FuncReturn, bool>;
-        ImageIds images;
-        ForEachPage(cpu_addr, MatchAddress ? 1 : size, [this, &images, cpu_addr, size, func](u64 page) {
+        // #5219: each registered image occurs once per covered page. Visit it only
+        // in its first queried bucket, without shared per-image traversal state.
+        const u64 first_page = cpu_addr >> Traits::PageBits;
+        ForEachPage(cpu_addr, MatchAddress ? 1 : size, [this, first_page, cpu_addr, size, func](u64 page) {
             const auto it = page_table.find(page);
             if (it == nullptr) {
                 if constexpr (BOOL_BREAK) {
@@ -248,7 +251,8 @@ public:
             }
             for (const ImageId image_id : *it) {
                 Image& image = slot_images[image_id];
-                if (image.flags & ImageFlagBits::Picked) {
+                const u64 base_page = image.info.guest_address >> Traits::PageBits;
+                if (page != std::max(first_page, base_page)) {
                     continue;
                 }
                 if constexpr (MatchAddress) {
@@ -259,8 +263,6 @@ public:
                 if (!image.Overlaps(cpu_addr, size)) {
                     continue;
                 }
-                image.flags |= ImageFlagBits::Picked;
-                images.push_back(image_id);
                 if constexpr (BOOL_BREAK) {
                     if (func(image_id, image)) {
                         return true;
@@ -273,9 +275,6 @@ public:
                 return false;
             }
         });
-        for (const ImageId image_id : images) {
-            slot_images[image_id].flags &= ~ImageFlagBits::Picked;
-        }
     }
 
 private:
