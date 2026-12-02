@@ -112,6 +112,10 @@ Liverpool::~Liverpool() {
     process_thread.request_stop();
     submit_cv.notify_all();
     process_thread.join();
+    // Owners outlive Liverpool; destroy suspended graphics, CE and indirect tasks first.
+    for(auto& queue : mapped_queues) {
+        while(!queue.submits.empty()){queue.submits.front().destroy();queue.submits.pop();}
+    }
 }
 
 void Liverpool::ProcessCommands() {
@@ -132,6 +136,7 @@ void Liverpool::Process(std::stop_token stoken) {
     Common::SetCurrentThreadName("shadPS4:GpuCommandProcessor");
     gpu_id = std::this_thread::get_id();
 
+    bool capture_open = false;
     while (!stoken.stop_requested()) {
         {
             std::unique_lock lk{submit_mutex};
@@ -143,11 +148,11 @@ void Liverpool::Process(std::stop_token stoken) {
             break;
         }
 
-        VideoCore::StartCapture();
+
 
         curr_qid = -1;
 
-        while (num_submits || num_commands) {
+        while ((num_submits || num_commands) && !stoken.stop_requested()) {
             ProcessCommands();
 
             curr_qid = (curr_qid + 1) % num_mapped_queues.load(std::memory_order_acquire);
@@ -162,42 +167,31 @@ void Liverpool::Process(std::stop_token stoken) {
                 }
                 task = queue.submits.front();
             }
+            if (!capture_open) { VideoCore::StartCapture(); capture_open = true; }
             task.resume();
 
             if (task.done()) {
-                task.destroy();
+                const u64 completed_ticket = task.promise().completion_ticket;
+                task.destroy(); // Nested CE/indirect consumers precede their FIFO marker.
+                if (completed_ticket) {
+#ifdef T8_DRAIN_TEST
+                    if(const char* delay=std::getenv("T8_CP_TAIL_DELAY_MS")) {
+                        const auto ms=std::min<unsigned long>(std::strtoul(delay,nullptr,10),2000);
+                        std::fprintf(stderr,"T8_CP_TAIL_BEGIN delay_ms=%lu ticket=%llu\n",ms,(unsigned long long)completed_ticket);
+                        std::this_thread::sleep_for(std::chrono::milliseconds(ms));
+                    }
+#endif
+                    VideoCore::EndCapture(); capture_open = false;
+                    if (rasterizer) { rasterizer->OnSubmit(); rasterizer->Flush(); }
+                }
 
                 std::scoped_lock lock{queue.m_access};
                 queue.submits.pop();
 
                 std::scoped_lock lock2{submit_mutex};
+                if (completed_ticket) cp_submit_completed = completed_ticket;
                 --num_submits;
                 submit_cv.notify_all();
-            }
-        }
-
-        u64 requested{};
-        {
-            std::scoped_lock lk{submit_mutex};
-            if (submit_done) requested = cp_submit_requested;
-        }
-        if (requested) {
-#ifdef T8_DRAIN_TEST
-            if(const char* delay=std::getenv("T8_CP_TAIL_DELAY_MS")) {
-                const auto ms=std::min<unsigned long>(std::strtoul(delay,nullptr,10),2000);
-                std::fprintf(stderr,"T8_CP_TAIL_BEGIN delay_ms=%lu ticket=%llu\n",ms,(unsigned long long)requested);
-                std::this_thread::sleep_for(std::chrono::milliseconds(ms));
-            }
-#endif
-            VideoCore::EndCapture();
-            if (rasterizer) {
-                rasterizer->OnSubmit();
-                rasterizer->Flush();
-            }
-            {
-                std::scoped_lock lk{submit_mutex};
-                cp_submit_completed = requested;
-                submit_done = cp_submit_completed != cp_submit_requested;
             }
         }
 
@@ -996,7 +990,7 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
         while (!ce_task.handle.done()) {
             RESUME_GFX(ce_task);
         }
-        ce_task.handle.destroy();
+        ce_task.Reset();
     }
 
     FIBER_EXIT;
@@ -1372,6 +1366,40 @@ Liverpool::CmdBuffer Liverpool::CopyCmdBuffers(std::span<const u32> dcb, std::sp
     return std::make_pair(dcb, ccb);
 }
 
+Liverpool::Task Liverpool::ProcessSubmitDone() { co_return; }
+
+u64 Liverpool::SubmitDone() {
+    bool published = false;
+    return SubmitOwnedGfx({}, published);
+}
+
+u64 Liverpool::SubmitOwnedGfx(std::span<const CmdBuffer> buffers, bool& published) {
+    published = false;
+    std::vector<Task::Handle> prepared;
+    prepared.reserve(buffers.size()+1);
+    size_t transferred = 0;
+    try {
+        for (const auto& [dcb, ccb] : buffers) prepared.push_back(ProcessGraphics(dcb, ccb).Detach());
+        prepared.push_back(ProcessSubmitDone().Detach());
+        auto& queue = mapped_queues[GfxQueueId];
+        std::scoped_lock qlock{queue.m_access};
+        std::scoped_lock slock{submit_mutex};
+        try {
+            for (auto handle : prepared) {
+                queue.submits.emplace(handle); // Can fail after earlier handles were published.
+                ++transferred; ++num_submits; published = true;
+            }
+        } catch (...) { submit_cv.notify_all(); throw; }
+        const u64 ticket = ++cp_submit_requested;
+        prepared.back().promise().completion_ticket = ticket;
+        submit_cv.notify_all();
+        return ticket;
+    } catch (...) {
+        for (size_t i=transferred;i<prepared.size();++i) prepared[i].destroy();
+        throw;
+    }
+}
+
 void Liverpool::SubmitGfx(std::span<const u32> dcb, std::span<const u32> ccb) {
     auto& queue = mapped_queues[GfxQueueId];
 
@@ -1384,6 +1412,7 @@ void Liverpool::SubmitGfx(std::span<const u32> dcb, std::span<const u32> ccb) {
         std::scoped_lock lock{queue.m_access};
         std::scoped_lock lk{submit_mutex};
         queue.submits.emplace(task.handle);
+        (void)task.Detach();
         ++num_submits;
         submit_cv.notify_all();
     }
@@ -1394,11 +1423,12 @@ void Liverpool::SubmitAsc(u32 gnm_vqid, std::span<const u32> acb) {
     auto& queue = mapped_queues[gnm_vqid];
 
     const auto vqid = gnm_vqid - 1;
-    const auto& task = ProcessCompute(acb, vqid);
+    auto task = ProcessCompute(acb, vqid);
     {
         std::scoped_lock lock{queue.m_access};
         std::scoped_lock lk{submit_mutex};
         queue.submits.emplace(task.handle);
+        (void)task.Detach();
         num_mapped_queues.store(std::max(num_mapped_queues.load(), gnm_vqid + 1),std::memory_order_release);
         ++num_submits;
         submit_cv.notify_all();
@@ -1505,6 +1535,10 @@ Liverpool::~Liverpool() {
     process_thread.request_stop();
     submit_cv.notify_all();
     process_thread.join();
+    // Owners outlive Liverpool; destroy suspended graphics, CE and indirect tasks first.
+    for(auto& queue : mapped_queues) {
+        while(!queue.submits.empty()){queue.submits.front().destroy();queue.submits.pop();}
+    }
 }
 
 void Liverpool::ProcessCommands() {
@@ -1525,6 +1559,7 @@ void Liverpool::Process(std::stop_token stoken) {
     Common::SetCurrentThreadName("shadPS4:GpuCommandProcessor");
     gpu_id = std::this_thread::get_id();
 
+    bool capture_open = false;
     while (!stoken.stop_requested()) {
         {
             std::unique_lock lk{submit_mutex};
@@ -1536,11 +1571,11 @@ void Liverpool::Process(std::stop_token stoken) {
             break;
         }
 
-        VideoCore::StartCapture();
+
 
         curr_qid = -1;
 
-        while (num_submits || num_commands) {
+        while ((num_submits || num_commands) && !stoken.stop_requested()) {
             ProcessCommands();
 
             curr_qid = (curr_qid + 1) % num_mapped_queues.load(std::memory_order_acquire);
@@ -1555,42 +1590,31 @@ void Liverpool::Process(std::stop_token stoken) {
                 }
                 task = queue.submits.front();
             }
+            if (!capture_open) { VideoCore::StartCapture(); capture_open = true; }
             task.resume();
 
             if (task.done()) {
-                task.destroy();
+                const u64 completed_ticket = task.promise().completion_ticket;
+                task.destroy(); // Nested CE/indirect consumers precede their FIFO marker.
+                if (completed_ticket) {
+#ifdef T8_DRAIN_TEST
+                    if(const char* delay=std::getenv("T8_CP_TAIL_DELAY_MS")) {
+                        const auto ms=std::min<unsigned long>(std::strtoul(delay,nullptr,10),2000);
+                        std::fprintf(stderr,"T8_CP_TAIL_BEGIN delay_ms=%lu ticket=%llu\n",ms,(unsigned long long)completed_ticket);
+                        std::this_thread::sleep_for(std::chrono::milliseconds(ms));
+                    }
+#endif
+                    VideoCore::EndCapture(); capture_open = false;
+                    if (rasterizer) { rasterizer->OnSubmit(); rasterizer->Flush(); }
+                }
 
                 std::scoped_lock lock{queue.m_access};
                 queue.submits.pop();
 
                 std::scoped_lock lock2{submit_mutex};
+                if (completed_ticket) cp_submit_completed = completed_ticket;
                 --num_submits;
                 submit_cv.notify_all();
-            }
-        }
-
-        u64 requested{};
-        {
-            std::scoped_lock lk{submit_mutex};
-            if (submit_done) requested = cp_submit_requested;
-        }
-        if (requested) {
-#ifdef T8_DRAIN_TEST
-            if(const char* delay=std::getenv("T8_CP_TAIL_DELAY_MS")) {
-                const auto ms=std::min<unsigned long>(std::strtoul(delay,nullptr,10),2000);
-                std::fprintf(stderr,"T8_CP_TAIL_BEGIN delay_ms=%lu ticket=%llu\n",ms,(unsigned long long)requested);
-                std::this_thread::sleep_for(std::chrono::milliseconds(ms));
-            }
-#endif
-            VideoCore::EndCapture();
-            if (rasterizer) {
-                rasterizer->OnSubmit();
-                rasterizer->Flush();
-            }
-            {
-                std::scoped_lock lk{submit_mutex};
-                cp_submit_completed = requested;
-                submit_done = cp_submit_completed != cp_submit_requested;
             }
         }
 
@@ -2362,7 +2386,7 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
         while (!ce_task.handle.done()) {
             RESUME_GFX(ce_task);
         }
-        ce_task.handle.destroy();
+        ce_task.Reset();
     }
 
     FIBER_EXIT;
@@ -2681,6 +2705,40 @@ Liverpool::CmdBuffer Liverpool::CopyCmdBuffers(std::span<const u32> dcb, std::sp
     return std::make_pair(dcb, ccb);
 }
 
+Liverpool::Task Liverpool::ProcessSubmitDone() { co_return; }
+
+u64 Liverpool::SubmitDone() {
+    bool published = false;
+    return SubmitOwnedGfx({}, published);
+}
+
+u64 Liverpool::SubmitOwnedGfx(std::span<const CmdBuffer> buffers, bool& published) {
+    published = false;
+    std::vector<Task::Handle> prepared;
+    prepared.reserve(buffers.size()+1);
+    size_t transferred = 0;
+    try {
+        for (const auto& [dcb, ccb] : buffers) prepared.push_back(ProcessGraphics(dcb, ccb).Detach());
+        prepared.push_back(ProcessSubmitDone().Detach());
+        auto& queue = mapped_queues[GfxQueueId];
+        std::scoped_lock qlock{queue.m_access};
+        std::scoped_lock slock{submit_mutex};
+        try {
+            for (auto handle : prepared) {
+                queue.submits.emplace(handle); // Can fail after earlier handles were published.
+                ++transferred; ++num_submits; published = true;
+            }
+        } catch (...) { submit_cv.notify_all(); throw; }
+        const u64 ticket = ++cp_submit_requested;
+        prepared.back().promise().completion_ticket = ticket;
+        submit_cv.notify_all();
+        return ticket;
+    } catch (...) {
+        for (size_t i=transferred;i<prepared.size();++i) prepared[i].destroy();
+        throw;
+    }
+}
+
 void Liverpool::SubmitGfx(std::span<const u32> dcb, std::span<const u32> ccb) {
     auto& queue = mapped_queues[GfxQueueId];
 
@@ -2693,6 +2751,7 @@ void Liverpool::SubmitGfx(std::span<const u32> dcb, std::span<const u32> ccb) {
         std::scoped_lock lock{queue.m_access};
         std::scoped_lock lk{submit_mutex};
         queue.submits.emplace(task.handle);
+        (void)task.Detach();
         ++num_submits;
         submit_cv.notify_all();
     }
@@ -2703,11 +2762,12 @@ void Liverpool::SubmitAsc(u32 gnm_vqid, std::span<const u32> acb) {
     auto& queue = mapped_queues[gnm_vqid];
 
     const auto vqid = gnm_vqid - 1;
-    const auto& task = ProcessCompute(acb, vqid);
+    auto task = ProcessCompute(acb, vqid);
     {
         std::scoped_lock lock{queue.m_access};
         std::scoped_lock lk{submit_mutex};
         queue.submits.emplace(task.handle);
+        (void)task.Detach();
         num_mapped_queues.store(std::max(num_mapped_queues.load(), gnm_vqid + 1),std::memory_order_release);
         ++num_submits;
         submit_cv.notify_all();

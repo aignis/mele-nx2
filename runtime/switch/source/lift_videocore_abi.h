@@ -16,8 +16,16 @@ typedef struct { uint32_t pixel_format, tiling_mode, width, height, pitch; } Lif
  * command-processor thread submits and presents; implementations must synchronize. */
 int lift_vc_init(void *nwindow, uint32_t width, uint32_t height, void *guest_base, size_t guest_size);
 int lift_vc_register_buffers(uint32_t start_index, uint32_t count, const uint64_t *addrs, const LiftVcBufferAttr *attr);
-/* Synchronous: return only after command processing and all GPU resource accesses drain. */
+/* Capture once, then enqueue bounded asynchronous CP work. GPU resources retain timeline lifetime. */
 int lift_vc_submit_gfx(const LiftVcSpan *dcb_spans, uint32_t dcb_count, const LiftVcSpan *ccb_spans, uint32_t ccb_count);
+/* Called under backend admission lock, after aggregate budget reservation and before publication.
+ * Capture replaces span.words with its immutable allocation and returns its owner.
+ * On failure, capture releases its own partial allocations. Backend consumes a successful
+ * owner on every return path, including a retained fault after partial publication. */
+ typedef int (*LiftVcCapture)(void*, LiftVcSpan*, uint32_t, LiftVcSpan*, uint32_t, void**);
+ typedef void (*LiftVcRelease)(void*);
+ int lift_vc_submit_gfx_capture(const LiftVcSpan*, uint32_t, const LiftVcSpan*, uint32_t,
+                              LiftVcCapture, LiftVcRelease, void*);
 int lift_vc_present(uint32_t buffer_index, uint64_t flip_arg);
 void lift_vc_invalidate_memory(uint64_t guest_addr, size_t size);
 void lift_vc_shutdown(void);
