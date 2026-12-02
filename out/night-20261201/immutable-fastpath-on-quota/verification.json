@@ -1,0 +1,156 @@
+{
+  "task": "T1810",
+  "status": "COMBINED_BANKS_PASS",
+  "objects": [
+    {
+      "path": "out/night-20261201/immutable-fastpath-on-quota/bare_dispatch_guest.o",
+      "sha256": "e02adab6889a562d8cd0d47ef1c9e39c2294086579f85f01b5d6810f2bbf7b66",
+      "bytes": 5480,
+      "receipt": "out/night-20261201/immutable-fastpath-on-quota/bare_dispatch_guest.o.receipt.json",
+      "receipt_sha256": "6cc9e2fc12ddb29c6049e99c92c0db7d79b2316c2b7ccc7065e2713352e75b6a"
+    },
+    {
+      "path": "out/night-20261201/immutable-fastpath-on-quota/dispatch_gen.o",
+      "sha256": "e5521d72d9d4bccf5ab1349f868c92196968912907fbd16c2569fc52b77bc002",
+      "bytes": 10248664,
+      "receipt": "out/night-20261201/immutable-fastpath-on-quota/dispatch_gen.o.receipt.json",
+      "receipt_sha256": "79f781dd4da0cfd24ba6338f4678abcd1a7d12e097742d9e7a32e8ca0a3013e5"
+    }
+  ],
+  "reused_banks": [
+    {
+      "path": "out/night-20261201/immutable-fastpath/results-initial.json",
+      "sha256": "a4f640587a8ecc536c2ceb4d4c86972170c8b4dfa3caefd63a9210726c0545b3",
+      "scope": "C hash/index and sanitizers; shared unchanged probe collision/wrap/exhaustion; prior ASM quota banks superseded"
+    },
+    {
+      "path": "out/night-20261201/immutable-fastpath/results-extended.json",
+      "sha256": "dbba29cb8e77cff4c8811a263afc3ccb6d6c2bd382f8a1cbdc218b45c549352f",
+      "scope": "C hash/index and sanitizers; shared unchanged probe collision/wrap/exhaustion; prior ASM quota banks superseded"
+    },
+    {
+      "path": "out/night-20261201/quota-native/results-extended.json",
+      "sha256": "3f589e8a088a54ea6facd7cdda822a051fcc9cf2308454e9c02205222653973b",
+      "scope": "ASan/UBSan/TSan whole production C lifecycle unchanged; ASM banks superseded"
+    }
+  ],
+  "reused_files": {
+    "out/night-20261201/quota-native/production-provider.json": "a584e1b3983dea87bf04e14ede4c65d5310e0000c33982f8c6c4b1a75a2efc7b",
+    "out/night-20261201/quota-native/production-source/lift_threads.c": "76b4736e50aa9710a8c616b349476546edd6d951db2505d5cc973a87f6ea721e",
+    "out/night-20261201/quota-native/sanitizer.c": "6385f0c953a18cc0a5207714369ae0a96f69ef45a38b4ce324ec8770e5ab6fe1",
+    "out/night-20261201/quota-native/asan.log": "03adf5e6519cb2b18aba28daa52a08d5a1e1b05344dc0c81546a040b444ad912",
+    "out/night-20261201/quota-native/ubsan.log": "03adf5e6519cb2b18aba28daa52a08d5a1e1b05344dc0c81546a040b444ad912",
+    "out/night-20261201/quota-native/tsan.log": "03adf5e6519cb2b18aba28daa52a08d5a1e1b05344dc0c81546a040b444ad912",
+    "out/night-20261201/quota-native/extend.py": "65ec28dd4d782def98201e3877741a3e641ddfeabcdab9f2be52190b2a544bec",
+    "out/night-20261201/immutable-fastpath/dispatch_gen.c": "de3b6355e393d5aba23ecb9a2905f3a1c0187467abf3ced4cf3701a9c4d69af7",
+    "out/night-20261201/immutable-fastpath/dispatch_gen.o": "07f4668ccacd40bddc694d03cbd0ff245ca7ae5ffa1a6607a4349bd550a6b23d",
+    "out/night-20261201/immutable-fastpath/probe.inc": "f26159d97f3e46c9fc96d6516dae6d8ea7d3d81a7986c09e3c74b98fdc40d086",
+    "out/night-20261201/immutable-fastpath/synthetic.c": "b4f06cf4c6df98e98bbb902c4b6db53cfcbef96fcc72805f1a3eff84c3c0167c",
+    "out/night-20261201/immutable-fastpath/asm-synthetic.log": "01aec44c3885d4733313019144242f10fa241ffa05cffb4c8e6adcb5faff9f1a",
+    "out/night-20261201/immutable-fastpath/resolver.c": "c54123175344a0623408b9e4aee44ec65f7a23202b6f10fb9fbb88a1b65a88ff",
+    "out/night-20261201/immutable-fastpath/resolver.S": "7eee6fc551d527cf06f628f883361e75f5782c04e77f64c245298840c6b907f5",
+    "out/night-20261201/immutable-fastpath/results-initial.json": "a4f640587a8ecc536c2ceb4d4c86972170c8b4dfa3caefd63a9210726c0545b3",
+    "out/night-20261201/immutable-fastpath/results-extended.json": "dbba29cb8e77cff4c8811a263afc3ccb6d6c2bd382f8a1cbdc218b45c549352f",
+    "out/night-20261201/immutable-fastpath-ready/probe-edge.c": "8ed3d240cc7c12dd2d04edaa12fc9e1e0ed0bd9053feedad07d3a484b1cbbb07",
+    "out/night-20261201/immutable-fastpath-ready/probe-edge.S": "9ff0fb67caa1b23a32ea24ba3bc4bb7f8ab80aa3715dd955f735c11168c1286e",
+    "out/night-20261201/immutable-fastpath-ready/probe-edge-mutant.S": "6c2ebfe666032d4c671192739aa3d35bcd76267bf7b81a60ba938f1858d6ea4c"
+  },
+  "current_evidence": {
+    "compose-recipe.json": "111efb08c90a3348838f19f0668514efbc0e56ae6df843f8fba4867f6717c293",
+    "prepare.py": "98bc0032719e9acc91a9eb96d90c0f4a9f41181bd821bad87ffa1114fc7a87b2",
+    "bare_dispatch_guest.S": "c226db462e681147dc1e615b58872dd7e03a99296bd72be17e4d133e09f93457",
+    "dispatch_gen.c": "de3b6355e393d5aba23ecb9a2905f3a1c0187467abf3ced4cf3701a9c4d69af7",
+    "guest_context_asm.h": "ac0861b220f1fcf1d4c60c723ed8ce542c6c8ce582270d97baaab073c3d103b4",
+    "context.S": "fb07f08f7b93413371260257995fc72192e662d654a16020a420a58a0be52ae2",
+    "profiler.h": "680fbb319c5ddfb2bc68f4745e6e1a9f3e55436c35fc7b33cb4dd2f6ea8d4779",
+    "candidate.c": "77166aff87fc63f1fe9551619d119931f6b0c3c0b9d8ca77728016d40cb64570",
+    "lifecycle.c": "ad8e48ebc87b851570673f799e0d79b0f32f1b1557b74027e14bc50c910d28e7",
+    "extend.py": "cc5b03b0c40c080042d7080040067d3ba76d4c02d9024e4ef1792a833ac4d256",
+    "gates.py": "17d762e4bb29894527d43d3fd89570d2fdfe6befc75b52f0573fa7002356150a",
+    "transform-analysis.json": "58199e96b580c751ae51306801df9847152eef77cb2636d0e5ef7e8b2217fa78",
+    "publish.py": "a6e29caa2e942cdb36060a1064bc5366ffb8a160632e99b609736c54f8f8ed59",
+    "build-test.py": "a9e50007b37f13085753206277d62f24b705fb5dbdc3442070a049eccb1f2453",
+    "bare_dispatch_guest.o.receipt.json": "6cc9e2fc12ddb29c6049e99c92c0db7d79b2316c2b7ccc7065e2713352e75b6a",
+    "compile-bare_dispatch_guest.o.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bare_dispatch_guest.o.isa.json": "71ff1e72762beef6447f557dfef5b836ed1744b5044fb4ace1389a6fe0438427",
+    "isa-bare_dispatch_guest.o.log": "7ae8ce3e97d55eb021f5c7542411718d2f3b6d6981d1a5bc1d0756a19c43e643",
+    "dispatch_gen.o.receipt.json": "79f781dd4da0cfd24ba6338f4678abcd1a7d12e097742d9e7a32e8ca0a3013e5",
+    "compile-dispatch_gen.o.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dispatch_gen.o.isa.json": "addc9be21df59b7e40df847b178a761f25af52acdf10d7a349fb864b7f002e3a",
+    "isa-dispatch_gen.o.log": "7ae8ce3e97d55eb021f5c7542411718d2f3b6d6981d1a5bc1d0756a19c43e643",
+    "build-candidate.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "candidate.log": "027ab3c54d526044d6753d27f9cb66d8e93b217f42adbba1e818c58c03b26ea5",
+    "state.c": "7c9fd20c08d3025c0fa0354b7f1fbb6b4b9ccecd2244440a7cbedecf86249c8b",
+    "state.S": "a3deff2c259f9a6a4c9d8d97ad978de50398d7db6194ecac83d497cee73d4b5b",
+    "build-state-0x0000.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "state-0x0000.log": "ffe0cb18ffbe1c3553f2e3adf62ea544882cab61a259790ab5d7c8645063d6e5",
+    "build-state-0xf000.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "state-0xf000.log": "ffe0cb18ffbe1c3553f2e3adf62ea544882cab61a259790ab5d7c8645063d6e5",
+    "build-state-0x5000.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "state-0x5000.log": "ffe0cb18ffbe1c3553f2e3adf62ea544882cab61a259790ab5d7c8645063d6e5",
+    "routes.c": "02a33b684f02bfe8d98044e4dbf7e34f8e6a2c99c927d48181aa33e10bfaf173",
+    "build-routes.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "routes-OFF.log": "3e1be33329fee966124d5d2bc65ff734bdfb93b921758ec59aa8ce1cdb51688a",
+    "routes-ON.log": "181ad690bd7e925d54c152b7befdffa4dd3a98153a57ecfaca0b0244909a299d",
+    "results-extended.json": "fa4184aebcd891b65f63a0210204604760902c25c47379fd2b551309990655fc",
+    "extended.log": "ed6780509c3c5558f1fe84975da22d068871225933c793d85e7a40c542608306",
+    "gates.c": "b05d82bbca3775ab9111c2f3566edc98d46186bab4e36200b9adad1e1563340e",
+    "build-LIFT_SHEPARD_TRACE.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "LIFT_SHEPARD_TRACE.log": "5f8c9b2c1f76ac976841add933fa768c1fbba1674b2624cb15c3007b6e9c9ee9",
+    "build-LIFT_INDIRECT_DIAGNOSTIC.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "LIFT_INDIRECT_DIAGNOSTIC.log": "4d348d98cb29f2c457f1294382cb7ce5b63a0977d5ba1027700c9ca4493476e3",
+    "software-flags.c": "1d5210bdf35a6c2b4e5691d03f810b215b8a6b30c55f5b8044eb88aacc255042",
+    "build-software-flags.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "software-flags.log": "ffe0cb18ffbe1c3553f2e3adf62ea544882cab61a259790ab5d7c8645063d6e5",
+    "results-gates.json": "e2cc5b6597fb2dfbb8c375370d31e0ab5c56651c14a7b9ace1937688a4bca573",
+    "gates.log": "2b75421788883ac45c5491650915537fdb585c34b4291668e99134d16c85d270",
+    "null-fallback.c": "08831bf13b4cc653f2af4ae89d3ed2fe6a37b8879a113918135e53130c092bf7",
+    "build-null-fallback.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "resume-null.py": "525198c5148b26412d6f343ab9dadd4fcd63751fe58f0b8eb647829a9d9e5ccd",
+    "null-fallback.log": "e7d61a80f9f196a34526d5128ac3f065cedb135dcdd7cdd177ab64670102c525",
+    "build-resolver.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "resolver.log": "0b31f614790106fc84c87a719eddf98983b70a442b481564941afb8ac7f218b4",
+    "build-edge.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "edge.log": "a8aefbe7e734768dfe2d51fbf6995e83c4b2c6994b8a1be0171c0ccf27bebc1e",
+    "build-mutant.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "mutant.log": "9c0f3607267bcf78e049a8b9dbcfe1837efc4f74196e9270bf1f88e0b08bce38",
+    "results.json": "afa8e5345bfdb0b27f8e9c6ac60d4add531f90d2d48f2bd2e2e695551c50c21d",
+    "close.py": "44183f80f022e46e5782322f7867a6157939b0d8381a78ea137bcc0c2746fb01"
+  },
+  "checks": {
+    "reverse_exact_I02": true,
+    "helper_real_TLS": true,
+    "all_75320_destinations_absents_high_aliases": true,
+    "null_fallback_native_cooperative_48_cases": true,
+    "null_mutant_exit23": true,
+    "native_quotas": [
+      0,
+      1,
+      2,
+      4096,
+      4294967295
+    ],
+    "cooperative_real_yield": true,
+    "NZCV_patterns": [
+      "A",
+      "0",
+      "F",
+      "5"
+    ],
+    "diagnostic_sampling_compile_gates": true,
+    "reentry_65536": true,
+    "concurrent_routes_per_mode": 160000,
+    "C_allocated_sections_identical": true
+  },
+  "free_bytes": {
+    "/mnt/c": 286636122112,
+    "/mnt/v": 337069473792,
+    "/": 805270384640
+  },
+  "limits": [
+    "ASan/UBSan/TSan C lifecycle/hash banks reused by exact inputs and allocated C bytes; sanitizers do not cover ASM",
+    "Host helper observation callbacks are stubbed; actual scheduler context switch used in QEMU",
+    "No linked NRO, independent final review, physical weak-order or performance claim"
+  ],
+  "utc": "2026-12-02T01:52:30.979465+00:00"
+}

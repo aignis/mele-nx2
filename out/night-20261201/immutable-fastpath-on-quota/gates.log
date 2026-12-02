@@ -1,0 +1,21 @@
+build-LIFT_SHEPARD_TRACE 0 
+LIFT_SHEPARD_TRACE 0 T_NATIVE_PROGRESS slot=-1 generation=0 events=1 event=hle
+LIFT_NATIVE_PROGRESS slot=1 generation=0 events=1 event=hle
+LIFT_NATIVE_PROGRESS slot=0 generation=0 events=1 event=hle
+LIFT_NATIVE_PROGRESS slot=1 generation=0 events=5 event=done
+LIFT_NATIVE_PROGRESS slot=0 generation=0 events=5 event=done
+
+build-LIFT_INDIRECT_DIAGNOSTIC 0 
+LIFT_INDIRECT_DIAGNOSTIC 0 T_NATIVE_PROGRESS slot=-1 generation=0 events=1 event=hle
+LIFT_NATIVE_PROGRESS slot=0 generation=0 events=1 event=hle
+LIFT_NATIVE_PROGRESS slot=1 generation=0 events=1 event=hle
+LIFT_NATIVE_PROGRESS slot=0 generation=0 events=5 event=done
+LIFT_NATIVE_PROGRESS slot=1 generation=0 events=5 event=done
+
+build-software-flags 0 
+software-flags 0 NATIVE_PROGRESS slot=-1 generation=0 events=1 event=hle
+LIFT_NATIVE_PROGRESS slot=0 generation=0 events=1 event=hle
+LIFT_NATIVE_PROGRESS slot=1 generation=0 events=1 event=hle
+LIFT_NATIVE_PROGRESS slot=0 generation=0 events=10 event=done
+LIFT_NATIVE_PROGRESS slot=1 generation=0 events=10 event=done
+

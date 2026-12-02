@@ -23,7 +23,7 @@ run('extended',['python3',D/'extend.py']);run('gates',['python3',D/'gates.py'])
 c=(R/'out/night-20261201/immutable-fastpath-ready/null-fallback.c').read_text()
 c=c.replace('__thread unsigned lift_quota_left=100;','#include "lift_threads.c"\n')
 c=c.replace('if(lift_quota_left>1)--lift_quota_left;else lift_quota_left=100;', 'lift_quota_tick();')
-c=c.replace('int main(void){','void ctx_switch(ThreadCtx *a,ThreadCtx *b){abort();}\nuint64_t call_guest_thread(uint64_t a,uint64_t b,uint64_t c,uint64_t d,uint64_t e){abort();}\nint main(void){native_enabled=1;lift_yield_quota=4096;me1_threads_activate_main();\nfor(unsigned native=0;native<2;native++)for(unsigned qi=0;qi<4;qi++){lift_preemptive_mode=native;g_started=0;unsigned qs[]={0,1,2,UINT32_MAX};')
+c=c.replace('int main(void){','void lift_2c0_bind(const char *n,int g){(void)n;(void)g;}\nuint64_t call_guest_thread(uint64_t a,uint64_t b,uint64_t c,uint64_t d,uint64_t e){abort();}\nint main(void){native_enabled=1;lift_yield_quota=4096;me1_threads_activate_main();\nfor(unsigned native=0;native<2;native++)for(unsigned qi=0;qi<4;qi++){lift_preemptive_mode=native;g_started=0;unsigned qs[]={0,1,2,UINT32_MAX};')
 c=c.replace('lift_quota_left=100;', 'lift_quota_left=qs[qi];').replace('lift_quota_left==99', 'lift_quota_left==(native?qs[qi]:(qs[qi]>1?qs[qi]-1:4096))').replace(' puts("NULL_FN', ' }\n puts("NULL_FN')
 (D/'null-fallback.c').write_text(c);bank('null-fallback',D/'null-fallback.c',B/'cache-fixture.S',[])
 # Actual shared probe unchanged: rerun exhaustive pointer oracle against new producer object.

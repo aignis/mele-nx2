@@ -2,9 +2,9 @@
   "schema_version": "2.0",
   "producer_kind": "compile_wrapper",
   "producer_tool": "compile_with_receipt.py",
-  "started_utc": "2026-12-02T01:50:35.864833Z",
-  "finished_utc": "2026-12-02T01:50:35.888600Z",
-  "duration_s": 0.023806,
+  "started_utc": "2026-12-02T01:51:08.979328Z",
+  "finished_utc": "2026-12-02T01:51:09.004620Z",
+  "duration_s": 0.025329,
   "cwd": "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-f2c060",
   "toolchain": {
     "compiler_path": "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
@@ -30,25 +30,25 @@
     "-o",
     "/tmp/me1-build/t1810/bare_dispatch_guest.o"
   ],
-  "compile_returncode": 1,
+  "compile_returncode": 0,
   "sources": [
     {
       "origin": "git",
       "repo": "/home/icasula/e1-spin-fastpath/src",
-      "commit": "312733ce752862bec8d0cf4c971543e5e7a29e7e",
+      "commit": "c7847c13315b6940101ef66af8aed9ad2fdbc061",
       "git_path": "out/night-20261201/immutable-fastpath-on-quota/bare_dispatch_guest.S",
-      "git_blob_oid": "9ec65b035e82c8fd79eb425ea1e667d956cb5b70",
-      "git_blob_sha256": "e6943db7bc29da03c079d3341e1adbeb44d21560881187888b9066589bf6f3a1",
+      "git_blob_oid": "f574f559f484b915e0cd38896f95db356f382b84",
+      "git_blob_sha256": "c226db462e681147dc1e615b58872dd7e03a99296bd72be17e4d133e09f93457",
       "local_path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath-on-quota/bare_dispatch_guest.S",
-      "sha256_before": "e6943db7bc29da03c079d3341e1adbeb44d21560881187888b9066589bf6f3a1",
-      "sha256_after": "e6943db7bc29da03c079d3341e1adbeb44d21560881187888b9066589bf6f3a1"
+      "sha256_before": "c226db462e681147dc1e615b58872dd7e03a99296bd72be17e4d133e09f93457",
+      "sha256_after": "c226db462e681147dc1e615b58872dd7e03a99296bd72be17e4d133e09f93457"
     }
   ],
   "headers": [
     {
       "origin": "git",
       "repo": "/home/icasula/e1-spin-fastpath/src",
-      "commit": "312733ce752862bec8d0cf4c971543e5e7a29e7e",
+      "commit": "c7847c13315b6940101ef66af8aed9ad2fdbc061",
       "git_path": "out/night-20261201/immutable-fastpath-on-quota/guest_context_asm.h",
       "git_blob_oid": "e469c5ccca07bdfb360504d1d7e5c2e821ea1d5e",
       "git_blob_sha256": "ac0861b220f1fcf1d4c60c723ed8ce542c6c8ce582270d97baaab073c3d103b4",
@@ -62,8 +62,8 @@
   "object": {
     "name": "bare_dispatch_guest.o",
     "path": "/tmp/me1-build/t1810/bare_dispatch_guest.o",
-    "sha256": null,
-    "size_bytes": null
+    "sha256": "e02adab6889a562d8cd0d47ef1c9e39c2294086579f85f01b5d6810f2bbf7b66",
+    "size_bytes": 5480
   },
-  "receipt_digest_sha256": "512f236b39dd48159870cba200f3a66adbcc1c277dd60319398615c033038a4e"
+  "receipt_digest_sha256": "295b636a617933602c078b21df957ff3a348caf26d02d1692010721f636be2c6"
 }

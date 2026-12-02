@@ -1,0 +1,55 @@
+{
+  "schema_version": "2.0",
+  "producer_kind": "compile_wrapper",
+  "producer_tool": "compile_with_receipt.py",
+  "started_utc": "2026-12-02T01:51:09.560233Z",
+  "finished_utc": "2026-12-02T01:51:12.041996Z",
+  "duration_s": 2.481804,
+  "cwd": "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-f2c060",
+  "toolchain": {
+    "compiler_path": "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+    "compiler_realpath": "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+    "compiler_sha256": "9504c291350607593defc0bf3d042d5ed5eb61668d2ca0b22594f7174d952a4b",
+    "compiler_version": "aarch64-none-elf-gcc (devkitA64) 15.2.0"
+  },
+  "command": [
+    "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+    "-g",
+    "-Wall",
+    "-Wextra",
+    "-O2",
+    "-ffunction-sections",
+    "-mcpu=cortex-a78c+crypto",
+    "-mtp=soft",
+    "-fPIE",
+    "-D__SWITCH__",
+    "-c",
+    "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath-on-quota/dispatch_gen.c",
+    "-o",
+    "/tmp/me1-build/t1810/dispatch_gen.o"
+  ],
+  "compile_returncode": 0,
+  "sources": [
+    {
+      "origin": "git",
+      "repo": "/home/icasula/e1-spin-fastpath/src",
+      "commit": "c7847c13315b6940101ef66af8aed9ad2fdbc061",
+      "git_path": "out/night-20261201/immutable-fastpath-on-quota/dispatch_gen.c",
+      "git_blob_oid": "77697a61236a5b410de782e8e25c80707497a829",
+      "git_blob_sha256": "de3b6355e393d5aba23ecb9a2905f3a1c0187467abf3ced4cf3701a9c4d69af7",
+      "local_path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath-on-quota/dispatch_gen.c",
+      "sha256_before": "de3b6355e393d5aba23ecb9a2905f3a1c0187467abf3ced4cf3701a9c4d69af7",
+      "sha256_after": "de3b6355e393d5aba23ecb9a2905f3a1c0187467abf3ced4cf3701a9c4d69af7"
+    }
+  ],
+  "headers": [],
+  "depfile": null,
+  "transformations": [],
+  "object": {
+    "name": "dispatch_gen.o",
+    "path": "/tmp/me1-build/t1810/dispatch_gen.o",
+    "sha256": "e5521d72d9d4bccf5ab1349f868c92196968912907fbd16c2569fc52b77bc002",
+    "size_bytes": 10248664
+  },
+  "receipt_digest_sha256": "a257681d8e2fcebae965e91cd87b04b3b0dde9a799f4b8568a7f529a3584b79d"
+}

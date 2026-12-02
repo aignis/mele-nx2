@@ -1,0 +1,129 @@
+{
+  "task": "T1810",
+  "compile_source_commit": "c7847c13315b6940101ef66af8aed9ad2fdbc061",
+  "tests": [
+    {
+      "name": "build-null-fallback",
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-static",
+        "-no-pie",
+        "-O2",
+        "-pthread",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-DME1_HOST_BENCH",
+        "-DLIFT_INDIRECT_CACHE",
+        "-I/home/icasula/e1-t1446-terminal-runtime/runtime/switch/source",
+        "-I/home/icasula/e1-t1446-terminal-runtime/runtime/bare",
+        "-I/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath-on-quota",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath-on-quota/null-fallback.c",
+        "/home/icasula/e1-t1446-terminal-runtime/runtime/bare/guest_context.c",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath-on-quota/context.S",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/cache-fixture.S",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath-on-quota/bare_dispatch_guest.S",
+        "-Wl,--gc-sections",
+        "-o",
+        "/tmp/me1-build/t1810/null-fallback"
+      ],
+      "returncode": 0,
+      "expected": 0,
+      "seconds": 1.3317500459997973
+    },
+    {
+      "name": "null-fallback",
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/tmp/me1-build/t1810/null-fallback"
+      ],
+      "returncode": 0,
+      "expected": 0,
+      "seconds": 0.020057076999364654
+    },
+    {
+      "name": "build-resolver",
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-static",
+        "-O2",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath/resolver.c",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath/resolver.S",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath-on-quota/dispatch_gen.o",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/stubs.S",
+        "-o",
+        "/tmp/me1-build/t1810/resolver"
+      ],
+      "returncode": 0,
+      "expected": 0,
+      "seconds": 0.7356525319992215
+    },
+    {
+      "name": "resolver",
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/tmp/me1-build/t1810/resolver"
+      ],
+      "returncode": 0,
+      "expected": 0,
+      "seconds": 0.027758595999330282
+    },
+    {
+      "name": "build-edge",
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-static",
+        "-O2",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath-ready/probe-edge.c",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath-ready/probe-edge.S",
+        "-o",
+        "/tmp/me1-build/t1810/edge"
+      ],
+      "returncode": 0,
+      "expected": 0,
+      "seconds": 0.2486770460018306
+    },
+    {
+      "name": "edge",
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/tmp/me1-build/t1810/edge"
+      ],
+      "returncode": 0,
+      "expected": 0,
+      "seconds": 0.015231162000418408
+    },
+    {
+      "name": "build-mutant",
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-static",
+        "-O2",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath-ready/probe-edge.c",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath-ready/probe-edge-mutant.S",
+        "-o",
+        "/tmp/me1-build/t1810/mutant"
+      ],
+      "returncode": 0,
+      "expected": 0,
+      "seconds": 0.27614879699831363
+    },
+    {
+      "name": "mutant",
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/tmp/me1-build/t1810/mutant"
+      ],
+      "returncode": 23,
+      "expected": 23,
+      "seconds": 0.018556581999291666
+    }
+  ]
+}

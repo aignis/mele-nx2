@@ -1,0 +1,11 @@
+LIFT_QUOTA_YIELD n=1 slot=-1
+HOST_THREAD_EVENT n=1 kind=yield slot=-1 aux=0
+HOST_THREAD_EVENT n=2 kind=yield slot=0 aux=-1
+COOPERATIVE_REAL_HELPER_GUARDS_PASS no-start/HLE/no-runnable/disabled
+NATIVE_LIMITS_ABI_GATES_LIFECYCLE_PASS main Q4096/Q0 worker bind/complete nested callbacks two OS threads isolated TLS
+LIFT_NATIVE_PROGRESS slot=-1 generation=0 events=1 event=hle
+LIFT_NATIVE_PROGRESS slot=-1 generation=0 events=1 event=hle
+LIFT_NATIVE_PROGRESS slot=0 generation=0 events=1 event=hle
+LIFT_NATIVE_PROGRESS slot=1 generation=0 events=1 event=hle
+LIFT_NATIVE_PROGRESS slot=0 generation=0 events=5 event=done
+LIFT_NATIVE_PROGRESS slot=1 generation=0 events=5 event=done

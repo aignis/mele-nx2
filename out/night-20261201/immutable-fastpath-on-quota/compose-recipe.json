@@ -1,1 +1,69 @@
-﻿{"task":"T1810","interface":"immutable-fastpath-on-quota-compose-v1","objects_ready":false,"status":"PREPARING","parent":"out/night-20261201/I02-quota-native/verification.json","replace_only":["bare_dispatch_guest.o","dispatch_gen.o"],"link":false,"ftp":false}
+{
+  "task": "T1810",
+  "interface": "immutable-fastpath-on-quota-compose-v1",
+  "objects_ready": true,
+  "status": "OBJECTS_READY_COMBINED_BANKS_PASS",
+  "parent": "out/night-20261201/I02-quota-native/verification.json",
+  "replace_only": [
+    "bare_dispatch_guest.o",
+    "dispatch_gen.o"
+  ],
+  "link": false,
+  "ftp": false,
+  "objects": [
+    {
+      "path": "out/night-20261201/immutable-fastpath-on-quota/bare_dispatch_guest.o",
+      "sha256": "e02adab6889a562d8cd0d47ef1c9e39c2294086579f85f01b5d6810f2bbf7b66",
+      "bytes": 5480,
+      "receipt": "out/night-20261201/immutable-fastpath-on-quota/bare_dispatch_guest.o.receipt.json",
+      "receipt_sha256": "6cc9e2fc12ddb29c6049e99c92c0db7d79b2316c2b7ccc7065e2713352e75b6a"
+    },
+    {
+      "path": "out/night-20261201/immutable-fastpath-on-quota/dispatch_gen.o",
+      "sha256": "e5521d72d9d4bccf5ab1349f868c92196968912907fbd16c2569fc52b77bc002",
+      "bytes": 10248664,
+      "receipt": "out/night-20261201/immutable-fastpath-on-quota/dispatch_gen.o.receipt.json",
+      "receipt_sha256": "79f781dd4da0cfd24ba6338f4678abcd1a7d12e097742d9e7a32e8ca0a3013e5"
+    }
+  ],
+  "parent_sha256": "b26581bdedfe580767ae172b3ff39ade82913f2d5cccb72da8bc9212da63acd9",
+  "parent_nro": {
+    "path": "out/night-20261201/I02-quota-native/I02-quota-native-ME1.nro",
+    "sha256": "4bbbc087d915b8c7fe9faf4e210cd9fdc41dc897b0869e9719302c7c54470f6b",
+    "bytes": 190664760
+  },
+  "parent_elf_final": {
+    "path": "out/night-20261201/I02-quota-native/I02-quota-native-ME1-nx2.elf",
+    "sha256": "0fe38024c6aa53dfd748e8c96916294fcef4ac6a980e6ea9470ee726bd3c7e34",
+    "bytes": 387044416
+  },
+  "delivery_classification": "PARTIAL_DIAGNOSTIC",
+  "quota": "I02 native bypass and cooperative policy retained byte-for-byte by reverse transform",
+  "unchanged_inputs": 544,
+  "excluded": [
+    "packed-cache",
+    "global flags",
+    "HLE changes"
+  ],
+  "reused_banks": [
+    {
+      "path": "out/night-20261201/immutable-fastpath/results-initial.json",
+      "sha256": "a4f640587a8ecc536c2ceb4d4c86972170c8b4dfa3caefd63a9210726c0545b3",
+      "scope": "C hash/index and sanitizers; shared unchanged probe collision/wrap/exhaustion; prior ASM quota banks superseded"
+    },
+    {
+      "path": "out/night-20261201/immutable-fastpath/results-extended.json",
+      "sha256": "dbba29cb8e77cff4c8811a263afc3ccb6d6c2bd382f8a1cbdc218b45c549352f",
+      "scope": "C hash/index and sanitizers; shared unchanged probe collision/wrap/exhaustion; prior ASM quota banks superseded"
+    },
+    {
+      "path": "out/night-20261201/quota-native/results-extended.json",
+      "sha256": "3f589e8a088a54ea6facd7cdda822a051fcc9cf2308454e9c02205222653973b",
+      "scope": "ASan/UBSan/TSan whole production C lifecycle unchanged; ASM banks superseded"
+    }
+  ],
+  "scope": "Only immutable lookup on cache reader rejection plus const index visibility",
+  "pending": [
+    "Final link/check_nro; independent final relocation/startup/ISA/review; physical validation"
+  ]
+}

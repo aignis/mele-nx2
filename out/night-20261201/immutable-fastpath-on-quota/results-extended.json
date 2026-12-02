@@ -1,0 +1,168 @@
+{
+  "task": "T1810",
+  "tests": [
+    {
+      "name": "build-state-0x0000",
+      "returncode": 0,
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-static",
+        "-no-pie",
+        "-O2",
+        "-pthread",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-DME1_HOST_BENCH",
+        "-DLIFT_INDIRECT_CACHE",
+        "-I/home/icasula/e1-t1446-terminal-runtime/runtime/switch/source",
+        "-I/home/icasula/e1-t1446-terminal-runtime/runtime/bare",
+        "-I/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath-on-quota",
+        "-I/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath-on-quota/state.c",
+        "/home/icasula/e1-t1446-terminal-runtime/runtime/bare/guest_context.c",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath-on-quota/context.S",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath-on-quota/state.S",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath-on-quota/bare_dispatch_guest.S",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath-on-quota/dispatch_gen.o",
+        "-Wl,--gc-sections",
+        "-o",
+        "/tmp/me1-build/t1810/state-0x0000"
+      ]
+    },
+    {
+      "name": "state-0x0000",
+      "returncode": 0,
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/tmp/me1-build/t1810/state-0x0000"
+      ]
+    },
+    {
+      "name": "build-state-0xf000",
+      "returncode": 0,
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-static",
+        "-no-pie",
+        "-O2",
+        "-pthread",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-DME1_HOST_BENCH",
+        "-DLIFT_INDIRECT_CACHE",
+        "-I/home/icasula/e1-t1446-terminal-runtime/runtime/switch/source",
+        "-I/home/icasula/e1-t1446-terminal-runtime/runtime/bare",
+        "-I/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath-on-quota",
+        "-I/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath-on-quota/state.c",
+        "/home/icasula/e1-t1446-terminal-runtime/runtime/bare/guest_context.c",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath-on-quota/context.S",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath-on-quota/state.S",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath-on-quota/bare_dispatch_guest.S",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath-on-quota/dispatch_gen.o",
+        "-Wl,--gc-sections",
+        "-o",
+        "/tmp/me1-build/t1810/state-0xf000"
+      ]
+    },
+    {
+      "name": "state-0xf000",
+      "returncode": 0,
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/tmp/me1-build/t1810/state-0xf000"
+      ]
+    },
+    {
+      "name": "build-state-0x5000",
+      "returncode": 0,
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-static",
+        "-no-pie",
+        "-O2",
+        "-pthread",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-DME1_HOST_BENCH",
+        "-DLIFT_INDIRECT_CACHE",
+        "-I/home/icasula/e1-t1446-terminal-runtime/runtime/switch/source",
+        "-I/home/icasula/e1-t1446-terminal-runtime/runtime/bare",
+        "-I/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath-on-quota",
+        "-I/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath-on-quota/state.c",
+        "/home/icasula/e1-t1446-terminal-runtime/runtime/bare/guest_context.c",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath-on-quota/context.S",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath-on-quota/state.S",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath-on-quota/bare_dispatch_guest.S",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath-on-quota/dispatch_gen.o",
+        "-Wl,--gc-sections",
+        "-o",
+        "/tmp/me1-build/t1810/state-0x5000"
+      ]
+    },
+    {
+      "name": "state-0x5000",
+      "returncode": 0,
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/tmp/me1-build/t1810/state-0x5000"
+      ]
+    },
+    {
+      "name": "build-routes",
+      "returncode": 0,
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-static",
+        "-no-pie",
+        "-O2",
+        "-pthread",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-DME1_HOST_BENCH",
+        "-DLIFT_INDIRECT_CACHE",
+        "-I/home/icasula/e1-t1446-terminal-runtime/runtime/switch/source",
+        "-I/home/icasula/e1-t1446-terminal-runtime/runtime/bare",
+        "-I/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath-on-quota",
+        "-I/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath",
+        "-Wl,-Ttext-segment=0x50000000",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath-on-quota/routes.c",
+        "/home/icasula/e1-t1446-terminal-runtime/runtime/bare/guest_context.c",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/routes-fixture.S",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath-on-quota/bare_dispatch_guest.S",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath-on-quota/dispatch_gen.o",
+        "-Wl,--gc-sections",
+        "-o",
+        "/tmp/me1-build/t1810/routes"
+      ]
+    },
+    {
+      "name": "routes-OFF",
+      "returncode": 0,
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/tmp/me1-build/t1810/routes"
+      ]
+    },
+    {
+      "name": "routes-ON",
+      "returncode": 0,
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/tmp/me1-build/t1810/routes",
+        "on"
+      ]
+    }
+  ]
+}
