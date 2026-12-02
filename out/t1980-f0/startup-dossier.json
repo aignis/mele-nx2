@@ -1,0 +1,1608 @@
+{
+  "task": "T1980",
+  "status": "READY_FOR_REVIEW",
+  "LOAD_count": 554,
+  "ELF_LOAD_segments": 3,
+  "program_headers_equal133": true,
+  "allocated_sections": [
+    {
+      "section": ".text",
+      "equal": false,
+      "baseline_sha256": "06159237aed828ad1423a37d93da046b37a1552c0de84155e6420b39ac41539c",
+      "candidate_sha256": "aaae00bdde2a046f7c221d25413bb0304a6dce8d8b673090bfaf99532308b591"
+    },
+    {
+      "section": ".init",
+      "equal": true,
+      "baseline_sha256": "cc8e751c33d4fb9db25a21c37abb2b231f764c4b6c68d1bea8f8b284962c03ef",
+      "candidate_sha256": "cc8e751c33d4fb9db25a21c37abb2b231f764c4b6c68d1bea8f8b284962c03ef"
+    },
+    {
+      "section": ".plt",
+      "equal": true,
+      "baseline_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "candidate_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "section": ".fini",
+      "equal": true,
+      "baseline_sha256": "cc8e751c33d4fb9db25a21c37abb2b231f764c4b6c68d1bea8f8b284962c03ef",
+      "candidate_sha256": "cc8e751c33d4fb9db25a21c37abb2b231f764c4b6c68d1bea8f8b284962c03ef"
+    },
+    {
+      "section": ".nx-module-name",
+      "equal": false,
+      "baseline_sha256": "8172b30db72718e5e022d6c41e170a051c40865ccf03664e424dd0dac9b570d8",
+      "candidate_sha256": "0ee7ce2169a013a9b24a6a00b6ca6ef0cfd989678785324f96976886d41a55dd"
+    },
+    {
+      "section": ".relr.dyn",
+      "equal": false,
+      "baseline_sha256": "d14fce9f79c6fa8c32c62ee77c6aa5ab7e948e35f96a5ab3aaaadd0ac428cb50",
+      "candidate_sha256": "d14fce9f79c6fa8c32c62ee77c6aa5ab7e948e35f96a5ab3aaaadd0ac428cb50"
+    },
+    {
+      "section": ".hash",
+      "equal": false,
+      "baseline_sha256": "5d96257f8e0b68d86b0da0d3c89dc1305f253fc9666dd7aae8e9175e255ad28c",
+      "candidate_sha256": "5d96257f8e0b68d86b0da0d3c89dc1305f253fc9666dd7aae8e9175e255ad28c"
+    },
+    {
+      "section": ".dynsym",
+      "equal": false,
+      "baseline_sha256": "ff794b5acf5e97a35099ab0c6f3008c35456dd10777f4439c19ac80797f6ca05",
+      "candidate_sha256": "ff794b5acf5e97a35099ab0c6f3008c35456dd10777f4439c19ac80797f6ca05"
+    },
+    {
+      "section": ".dynstr",
+      "equal": false,
+      "baseline_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "candidate_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "section": ".rodata",
+      "equal": true,
+      "baseline_sha256": "97e02c860854c57ce8afebdb07419a4ffe9265960d7b20a51b363e31c1591a74",
+      "candidate_sha256": "97e02c860854c57ce8afebdb07419a4ffe9265960d7b20a51b363e31c1591a74"
+    },
+    {
+      "section": ".tls.align",
+      "equal": true,
+      "baseline_sha256": "5eb6da0e0e522104c6d50b0748e6893762f7f2c00a7163a46ccbb535bfd61a0d",
+      "candidate_sha256": "5eb6da0e0e522104c6d50b0748e6893762f7f2c00a7163a46ccbb535bfd61a0d"
+    },
+    {
+      "section": ".gcc_except_table",
+      "equal": true,
+      "baseline_sha256": "e9f5d7c0e4317fd93c82f5482334d6a3f1b2bc6bd524530b0ba3b1892a8f35f6",
+      "candidate_sha256": "e9f5d7c0e4317fd93c82f5482334d6a3f1b2bc6bd524530b0ba3b1892a8f35f6"
+    },
+    {
+      "section": ".eh_frame",
+      "equal": true,
+      "baseline_sha256": "2a053baeb07aae18f7ea2faaff05e4e59e5748dbb4fbe3ebcaabe762b01e3696",
+      "candidate_sha256": "2a053baeb07aae18f7ea2faaff05e4e59e5748dbb4fbe3ebcaabe762b01e3696"
+    },
+    {
+      "section": ".note.gnu.build-id",
+      "equal": false,
+      "baseline_sha256": "b531b9a267bd66079d3486659c85a072d50c9ffedf6b9caa60ffd023a8a498bf",
+      "candidate_sha256": "dcdf5d0bd34fa3314a3a8254520ecea5e2d06e9fee1c65260665bece2e10175d"
+    },
+    {
+      "section": ".init_array",
+      "equal": true,
+      "baseline_sha256": "8ad562e675a328ff6fa06f054be9eca2c322f179b546445bfcdf67047c1e088d",
+      "candidate_sha256": "8ad562e675a328ff6fa06f054be9eca2c322f179b546445bfcdf67047c1e088d"
+    },
+    {
+      "section": ".fini_array",
+      "equal": true,
+      "baseline_sha256": "05ab205a541c1c7a392bb592daf86ca43bdb6f42acdedab6aa883c600a4c5ea3",
+      "candidate_sha256": "05ab205a541c1c7a392bb592daf86ca43bdb6f42acdedab6aa883c600a4c5ea3"
+    },
+    {
+      "section": ".data.rel.ro",
+      "equal": true,
+      "baseline_sha256": "abf98617c9bb2f02c7de344e06a1f0309c80715bac054ecedfdaee957711dc29",
+      "candidate_sha256": "abf98617c9bb2f02c7de344e06a1f0309c80715bac054ecedfdaee957711dc29"
+    },
+    {
+      "section": ".dynamic",
+      "equal": false,
+      "baseline_sha256": "3ea3d16a0fa397dde2f159a278f519846f60adcfdb8bda8864ed1544656a5364",
+      "candidate_sha256": "8fc15eaef0a26e99d485d75aca2a75df5084970fd6e50751b33193d0f6943c11"
+    },
+    {
+      "section": ".got",
+      "equal": true,
+      "baseline_sha256": "73c074f5732e3e3a465a01817fa9a1d54be589e08bd28212fe1ff5e86018a6ed",
+      "candidate_sha256": "73c074f5732e3e3a465a01817fa9a1d54be589e08bd28212fe1ff5e86018a6ed"
+    },
+    {
+      "section": ".got.plt",
+      "equal": true,
+      "baseline_sha256": "9d908ecfb6b256def8b49a7c504e6c889c4b0e41fe6ce3e01863dd7b61a20aa0",
+      "candidate_sha256": "9d908ecfb6b256def8b49a7c504e6c889c4b0e41fe6ce3e01863dd7b61a20aa0"
+    },
+    {
+      "section": ".data",
+      "equal": true,
+      "baseline_sha256": "bdd895231819cddea76329d1424e6244ab75d3be655243639ea45615a26e5210",
+      "candidate_sha256": "bdd895231819cddea76329d1424e6244ab75d3be655243639ea45615a26e5210"
+    },
+    {
+      "section": ".tdata",
+      "equal": true,
+      "baseline_sha256": "7d8cc4324f69b0eb7aaf2596f9a0f730428738c21f267c9c56cc8b1529dfe468",
+      "candidate_sha256": "7d8cc4324f69b0eb7aaf2596f9a0f730428738c21f267c9c56cc8b1529dfe468"
+    },
+    {
+      "section": ".tbss",
+      "equal": true,
+      "baseline_sha256": null,
+      "candidate_sha256": null
+    },
+    {
+      "section": ".bss",
+      "equal": true,
+      "baseline_sha256": null,
+      "candidate_sha256": null
+    },
+    {
+      "section": ".main.tls",
+      "equal": true,
+      "baseline_sha256": null,
+      "candidate_sha256": null
+    }
+  ],
+  "constructors": {
+    "_GLOBAL__sub_I_t488_present_requires_finish": [
+      670304,
+      212,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I_ansicolor_sink.cpp": [
+      670592,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6spdlog14level_from_strERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE": [
+      670944,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6spdlog17pattern_formatterC2ENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS_17pattern_time_typeES6_St13unordered_mapIcSt10unique_ptrINS_21custom_flag_formatterESt14default_deleteISA_EESt4hashIcESt8equal_toIcESaISt4pairIKcSD_EEE": [
+      670976,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV11EmitContextC2ERKNS_7ProfileERKNS_11RuntimeInfoERNS_4InfoERNS0_8BindingsE": [
+      671712,
+      120,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV15EmitGetUserDataERNS1_11EmitContextENS_2IR9ScalarRegE": [
+      671936,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Shader12Optimization27FlattenExtendedUserdataPassERNS_2IR7ProgramE": [
+      672320,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Shader3Gcn8BuildASLERN6Common10ObjectPoolINS_2IR4InstEEERNS2_INS3_5BlockEEERNS0_3CFGERNS_4InfoERKNS_11RuntimeInfoERKNS_7ProfileE": [
+      673632,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN9VideoCore11BufferCacheC2ERKN6Vulkan8InstanceERNS1_9SchedulerEPN6AmdGpu9LiverpoolERNS_12TextureCacheERNS_11PageManagerE": [
+      673792,
+      440,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I_t419_eop_finishes": [
+      674560,
+      212,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN19VmaBufferImageUsage7UNKNOWNE": [
+      675264,
+      12,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I_nvkcl.cpp": [
+      677952,
+      36,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I_eh_alloc.cc": [
+      678016,
+      496,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I_wlocale_inst.cc": [
+      679264,
+      244,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN3PSF4OpenERKSt6vectorIhSaIhEE": [
+      666800,
+      4,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I_doc.cpp": [
+      666816,
+      436,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I_Scan.cpp": [
+      667296,
+      1616,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I_base_sink.cpp": [
+      670528,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I_rotating_file_sink.cpp": [
+      670560,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6spdlog5sinks10async_sinkC2ENS1_6configE": [
+      670624,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I_stdout_sinks.cpp": [
+      670656,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I_basic_file_sink.cpp": [
+      670688,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6spdlog7details2os6removeERKNSt10filesystem7__cxx114pathE": [
+      670720,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6spdlog7details7log_msgC2ENSt6chrono10time_pointINS2_3_V212system_clockENS2_8durationIlSt5ratioILl1ELl1000000000EEEEEERKNS_10source_locESt17basic_string_viewIcSt11char_traitsIcEENS_5levelESH_": [
+      670752,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6spdlog7details10err_helperC2ERKS1_": [
+      670784,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6spdlog7details2os3nowEv": [
+      670816,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6spdlog7details13async_log_msgC2ENS1_4typeE": [
+      670848,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6spdlog7details11file_helperC2ENS_19file_event_handlersE": [
+      670880,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6spdlog6loggerC2ERKS0_": [
+      670912,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6spdlog13global_loggerEv": [
+      671008,
+      412,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Common6Detail17g_recursive_locksE": [
+      671424,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Common2FS6IOFileC2Ev": [
+      671456,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I_XXH_versionNumber": [
+      671488,
+      60,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV10EmitIAdd32ERNS1_11EmitContextEPNS_2IR4InstEN5Sirit2IdES8_": [
+      671552,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV12EmitPrologueERNS1_11EmitContextE": [
+      671584,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV12EmitSelectU1ERNS1_11EmitContextEN5Sirit2IdES5_S5_": [
+      671616,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV17EmitBitCastU16F16ERNS1_11EmitContextEN5Sirit2IdE": [
+      671648,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV17EmitLoadSharedU16ERNS1_11EmitContextEN5Sirit2IdE": [
+      671680,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV11EmitBarrierERNS1_11EmitContextE": [
+      671840,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV8DecorateERNS1_11EmitContextEPNS_2IR4InstEN5Sirit2IdE": [
+      671872,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV22EmitAuxilaryTessShaderENS1_13AuxShaderTypeERKNS_19FragmentRuntimeInfoE": [
+      671904,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV13EmitLogicalOrERNS1_11EmitContextEN5Sirit2IdES5_": [
+      671968,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV9EmitSPIRVERKNS_7ProfileERKNS_11RuntimeInfoERKNS_2IR7ProgramERNS0_8BindingsE": [
+      672000,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV17EmitConvertS16F32ERNS1_11EmitContextEN5Sirit2IdE": [
+      672032,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV11EmitUndefU1ERNS1_11EmitContextE": [
+      672064,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV22EmitSharedAtomicIAdd32ERNS1_11EmitContextEN5Sirit2IdES5_": [
+      672096,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV18EmitImageSampleRawERNS1_11EmitContextEPNS_2IR4InstEjN5Sirit2IdES8_S8_S8_": [
+      672128,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV27EmitCompositeConstructU32x2ERNS1_11EmitContextEPNS_2IR4InstEN5Sirit2IdES8_": [
+      672160,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV13SubgroupScopeERNS1_11EmitContextE": [
+      672192,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV25EmitDiscardFragmentShaderESt5arrayIS2_INS_6OutputELm4EELm3EE": [
+      672224,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Shader12Optimization26CalculateSharedMemoryTypesERNS_2IR7ProgramE": [
+      672256,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Shader12Optimization19TryDisableAnisoLod0EPKNS_2IR4InstE": [
+      672288,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Shader28InjectClipDistanceAttributesERNS_2IR7ProgramERNS_11RuntimeInfoE": [
+      672352,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Shader12Optimization22LowerBufferFormatToRawERNS_2IR7ProgramE": [
+      672384,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Shader12Optimization23ReadLaneEliminationPassERNS_2IR7ProgramE": [
+      672416,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Shader12Optimization19IdentityRemovalPassERSt6vectorIPNS_2IR5BlockESaIS4_EE": [
+      672448,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Shader12Optimization14F32ToPackedF64ERNS_2IR9IREmitterERKNS1_5ValueE": [
+      672480,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Shader12Optimization19LowerUserClipPlanesERNS_2IR7ProgramERKNS_11RuntimeInfoE": [
+      672512,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Shader12Optimization21RingAccessEliminationERKNS_2IR7ProgramERKNS_11RuntimeInfoE": [
+      672544,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Shader12Optimization23SharedMemoryBarrierPassERNS_2IR7ProgramERKNS_11RuntimeInfoERKNS_7ProfileE": [
+      672576,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Shader12Optimization5VisitERNS_4InfoERKNS_2IR4InstE": [
+      672608,
+      120,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Shader12Optimization19HullShaderTransformERNS_2IR7ProgramERKNS_11RuntimeInfoE": [
+      672736,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Shader12Optimization24FoldCompositeExtractImplENS_2IR5ValueENS1_6OpcodeES3_j": [
+      672768,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Shader12Optimization33CalculateSpecialSharedAtomicTypesERNS_2IR7ProgramE": [
+      672800,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Shader12Optimization23DeadCodeEliminationPassERNS_2IR7ProgramE": [
+      672832,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Shader12Optimization14SsaRewritePassERNS_2IR7ProgramE": [
+      672864,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Shader3Gcn10Translator23EmitVectorInterpolationERKNS0_7GcnInstE": [
+      672896,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I_t462_abi_export": [
+      672928,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Shader3Gcn10Translator13EmitScalarAluERKNS0_7GcnInstE": [
+      672960,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Shader3Gcn10Translator15EmitFlowControlERKNS0_7GcnInstE": [
+      672992,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Shader3Gcn10TranslatorC2ERNS_4InfoERKNS_11RuntimeInfoERKNS_7ProfileE": [
+      673024,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Shader3Gcn10Translator16EmitVectorMemoryERKNS0_7GcnInstE": [
+      673056,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Shader3Gcn10Translator16EmitScalarMemoryERKNS0_7GcnInstE": [
+      673088,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Shader3Gcn10Translator13EmitVectorAluERKNS0_7GcnInstE": [
+      673120,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Shader3Gcn10Translator13EmitDataShareERKNS0_7GcnInstE": [
+      673152,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Shader2IR4InstC2ENS0_6OpcodeEj": [
+      673184,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Shader2IR9PostOrderERKNS0_18AbstractSyntaxNodeE": [
+      673216,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Shader2IR6NameOfB5cxx11ENS0_4TypeE": [
+      673248,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Shader2IR11DumpProgramERKNS0_7ProgramERKNS_4InfoERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE": [
+      673280,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZNK6Shader2IR9IREmitter4Imm1Eb": [
+      673312,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Shader2IR6NameOfB5cxx11ENS0_5PatchE": [
+      673344,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Shader2IR11DumpASLNodeB5cxx11ERKNS0_18AbstractSyntaxNodeERKSt3mapIPKNS0_5BlockEmSt4lessIS7_ESaISt4pairIKS7_mEEERKS4_IPKNS0_4InstEmS8_ISJ_ESaISA_IKSJ_mEEE": [
+      673376,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Shader2IR5BlockC2ERN6Common10ObjectPoolINS0_4InstEEE": [
+      673408,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Shader2IR5ValueC2EPNS0_4InstE": [
+      673440,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Shader2IR6NameOfENS0_6OpcodeE": [
+      673472,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Shader2IR6NameOfB5cxx11ENS0_9AttributeE": [
+      673504,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Shader3Gcn17InstructionFormatENS0_12InstEncodingEj": [
+      673536,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Shader15ParseCopyShaderESt4spanIKjLm18446744073709551615EE": [
+      673568,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZNK6Shader3Gcn7GcnInst12BranchTargetEj": [
+      673600,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Shader3Gcn18GetFetchShaderCodeERKNS_4InfoEj": [
+      673664,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Shader3Gcn3CFGC2ERN6Common10ObjectPoolINS0_5BlockEEESt4spanIKNS0_7GcnInstELm18446744073709551615EE": [
+      673696,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Shader3Gcn22GetInstructionEncodingEj": [
+      673728,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Shader14GenerateBlocksERKSt6vectorINS_2IR18AbstractSyntaxNodeESaIS2_EE": [
+      673760,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN9VideoCore12FaultManagerC2ERKN6Vulkan8InstanceERNS1_9SchedulerERNS_11BufferCacheEjm": [
+      674240,
+      152,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I_t196_init": [
+      674400,
+      112,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6AmdGpu4Regs11SetDefaultsEv": [
+      674528,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6AmdGpu6NameOfENS_8TileModeE": [
+      674784,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6AmdGpu6NameOfENS_10DataFormatE": [
+      674816,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Vulkan15ComputePipelineC2ERKNS_8InstanceERNS_9SchedulerERNS_14DescriptorHeapERKN6Shader7ProfileEN2vk13PipelineCacheENS_18ComputePipelineKeyERKNS8_4InfoENSC_12ShaderModuleERNS0_20SerializationSupportEb": [
+      674848,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Vulkan13CreateSurfaceEN2vk8InstanceERKN8Frontend9WindowSDLE": [
+      674880,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Vulkan9SwapchainC2ERKNS_8InstanceERKN8Frontend9WindowSDLE": [
+      674912,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Vulkan7CompileESt17basic_string_viewIcSt11char_traitsIcEEN2vk19ShaderStageFlagBitsENS4_6DeviceESt6vectorINSt7__cxx1112basic_stringIcS2_SaIcEEESaISB_EE": [
+      674944,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Vulkan15MasterSemaphoreC2ERKNS_8InstanceE": [
+      674976,
+      52,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN4T48711BeginRenderERN6Vulkan9SchedulerE": [
+      675040,
+      92,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Vulkan13LiverpoolToVK9StencilOpEN6AmdGpu11StencilFuncE": [
+      675136,
+      96,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Vulkan16GraphicsPipelineC2ERKNS_8InstanceERNS_9SchedulerERNS_14DescriptorHeapERKN6Shader7ProfileERKNS_19GraphicsPipelineKeyEN2vk13PipelineCacheESt4spanIPKNS8_4InfoELm6EESH_IKNS8_11RuntimeInfoELm6EESt8optionalIKNS8_3Gcn15FetchShaderDataEESH_IKNSF_12ShaderModuleELm18446744073709551615EERNS0_20SerializationSupportEb": [
+      675232,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Vulkan12ResourcePoolC2EPNS_15MasterSemaphoreEm": [
+      675296,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Vulkan10RasterizerC2ERKNS_8InstanceERNS_9SchedulerEPN6AmdGpu9LiverpoolE": [
+      675328,
+      212,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Vulkan8InstanceC2Ebb": [
+      675552,
+      112,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Vulkan20RegisterPipelineDataERKNS_18ComputePipelineKeyERNS_15ComputePipeline20SerializationSupportE": [
+      675680,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Vulkan16ExecuteShaderHLEERKN6Shader4InfoERKN6AmdGpu4RegsERKNS4_14ComputeProgramERNS_10RasterizerE": [
+      675712,
+      212,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Vulkan8PipelineC2ERKNS_8InstanceERNS_9SchedulerERNS_14DescriptorHeapERKN6Shader7ProfileEN2vk13PipelineCacheEb": [
+      675936,
+      52,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN6Vulkan13PipelineCache16BuildRuntimeInfoEN6Shader5StageENS1_12LogicalStageE": [
+      676000,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN9VideoCore11TileManagerC2ERKN6Vulkan8InstanceERNS1_9SchedulerERNS_12StreamBufferE": [
+      676032,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I_t450_gpu_dirty_marks": [
+      676064,
+      272,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN9VideoCore10BlitHelperC2ERKN6Vulkan8InstanceERNS1_9SchedulerE": [
+      676352,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN9VideoCore20ConvertImageViewTypeEN6AmdGpu9ImageTypeE": [
+      676384,
+      52,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN9VideoCore9ImageInfoC2ERKN9Libraries8VideoOut20BufferAttributeGroupEm": [
+      676448,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN9VideoCore24IsVulkanFormatCompatibleEN2vk6FormatES1_": [
+      676480,
+      868,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN9VideoCore7SamplerC2ERKN6Vulkan8InstanceERKN6AmdGpu7SamplerENS5_17BorderColorBufferE": [
+      677376,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN9VideoCore5Image16global_image_uidE": [
+      677408,
+      60,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I__ZN7Storage9ProcessIOERKSt10stop_token": [
+      677472,
+      388,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I_lift_abnormal_exit_capture": [
+      677888,
+      36,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I_eh_globals.cc": [
+      678528,
+      56,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I_mutex.cc": [
+      679232,
+      20,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I_GlslangToSpv.cpp": [
+      667264,
+      16,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I_Initialize.cpp": [
+      668928,
+      1352,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I_cxx11_locale_inst.cc": [
+      678592,
+      164,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I_cxx11_wlocale_inst.cc": [
+      678784,
+      164,
+      2,
+      1
+    ],
+    "_GLOBAL__sub_I_locale_inst.cc": [
+      678976,
+      244,
+      2,
+      1
+    ]
+  },
+  "wrappers": {
+    "__wrap___assert_func": [
+      176464064,
+      68,
+      18,
+      1
+    ],
+    "__wrap_svcBreak": [
+      172921312,
+      120,
+      18,
+      1
+    ],
+    "__wrap_nvIoctl": [
+      172864640,
+      172,
+      18,
+      1
+    ],
+    "__wrap_fopen": [
+      172833888,
+      156,
+      18,
+      1
+    ],
+    "__wrap__Z16unreachable_implv": [
+      176464160,
+      28,
+      18,
+      1
+    ],
+    "__wrap__Z16assert_fail_implv": [
+      176464192,
+      32,
+      18,
+      1
+    ],
+    "__wrap_nvIoctl2": [
+      172864832,
+      180,
+      18,
+      1
+    ],
+    "__wrap_exit": [
+      172921120,
+      84,
+      18,
+      1
+    ],
+    "__wrap_abort": [
+      172832976,
+      100,
+      18,
+      1
+    ],
+    "__wrap__exit": [
+      172921216,
+      84,
+      18,
+      1
+    ],
+    "__wrap_open": [
+      172833760,
+      120,
+      18,
+      1
+    ],
+    "__wrap__open_r": [
+      172834048,
+      96,
+      18,
+      1
+    ],
+    "__wrap_pthread_create": [
+      172913888,
+      312,
+      18,
+      1
+    ]
+  },
+  "TLS": [],
+  "TLS_equal133": true,
+  "initializers": {
+    ".init_array": {
+      "section": ".init_array",
+      "equal": true,
+      "baseline_sha256": "8ad562e675a328ff6fa06f054be9eca2c322f179b546445bfcdf67047c1e088d",
+      "candidate_sha256": "8ad562e675a328ff6fa06f054be9eca2c322f179b546445bfcdf67047c1e088d"
+    },
+    ".fini_array": {
+      "section": ".fini_array",
+      "equal": true,
+      "baseline_sha256": "05ab205a541c1c7a392bb592daf86ca43bdb6f42acdedab6aa883c600a4c5ea3",
+      "candidate_sha256": "05ab205a541c1c7a392bb592daf86ca43bdb6f42acdedab6aa883c600a4c5ea3"
+    }
+  },
+  "heap_strong": [
+    172867072,
+    1736,
+    18,
+    1
+  ],
+  "relocations": {},
+  "libgcc": {
+    "log": "libgcc: patched 5 guarded SME/GCS instructions\n",
+    "raw_sha256": "9eb4a13b3bca71d2f04ad371aa996730605291ea35899a164905f21113d534e3",
+    "final_sha256": "f4b90d1665ccfdd65566bc6fb00847c9494ef08531e3fe043a94ca3c8626df1c"
+  },
+  "NRO_differing_bytes": 375436,
+  "identical_nro133": false,
+  "review": "PENDING",
+  "ISA": "PENDING",
+  "Auditor": "PENDING valida la fase contra el plan",
+  "Thor": "PENDING Normandy",
+  "NRO_difference_range_count": 321821,
+  "NRO_difference_ranges_first64": [
+    [
+      64,
+      84
+    ],
+    [
+      140,
+      141
+    ],
+    [
+      168,
+      169
+    ],
+    [
+      192,
+      193
+    ],
+    [
+      400,
+      401
+    ],
+    [
+      448,
+      449
+    ],
+    [
+      524,
+      525
+    ],
+    [
+      620,
+      622
+    ],
+    [
+      676,
+      677
+    ],
+    [
+      736,
+      737
+    ],
+    [
+      768,
+      769
+    ],
+    [
+      780,
+      781
+    ],
+    [
+      816,
+      817
+    ],
+    [
+      828,
+      829
+    ],
+    [
+      836,
+      837
+    ],
+    [
+      876,
+      877
+    ],
+    [
+      948,
+      949
+    ],
+    [
+      1080,
+      1082
+    ],
+    [
+      1104,
+      1105
+    ],
+    [
+      1128,
+      1129
+    ],
+    [
+      1152,
+      1153
+    ],
+    [
+      1164,
+      1165
+    ],
+    [
+      1180,
+      1181
+    ],
+    [
+      1192,
+      1193
+    ],
+    [
+      1204,
+      1205
+    ],
+    [
+      1216,
+      1217
+    ],
+    [
+      1228,
+      1229
+    ],
+    [
+      1236,
+      1237
+    ],
+    [
+      1244,
+      1245
+    ],
+    [
+      1252,
+      1253
+    ],
+    [
+      1260,
+      1261
+    ],
+    [
+      1268,
+      1269
+    ],
+    [
+      1292,
+      1294
+    ],
+    [
+      1304,
+      1305
+    ],
+    [
+      1320,
+      1321
+    ],
+    [
+      1336,
+      1337
+    ],
+    [
+      1352,
+      1353
+    ],
+    [
+      1360,
+      1361
+    ],
+    [
+      1368,
+      1369
+    ],
+    [
+      1376,
+      1377
+    ],
+    [
+      1432,
+      1433
+    ],
+    [
+      1448,
+      1449
+    ],
+    [
+      1472,
+      1473
+    ],
+    [
+      1484,
+      1485
+    ],
+    [
+      1492,
+      1493
+    ],
+    [
+      1584,
+      1585
+    ],
+    [
+      1604,
+      1605
+    ],
+    [
+      1628,
+      1629
+    ],
+    [
+      1660,
+      1661
+    ],
+    [
+      1676,
+      1677
+    ],
+    [
+      1716,
+      1717
+    ],
+    [
+      1732,
+      1733
+    ],
+    [
+      1764,
+      1765
+    ],
+    [
+      1828,
+      1829
+    ],
+    [
+      1868,
+      1869
+    ],
+    [
+      1900,
+      1901
+    ],
+    [
+      1964,
+      1965
+    ],
+    [
+      1988,
+      1989
+    ],
+    [
+      2108,
+      2109
+    ],
+    [
+      2136,
+      2137
+    ],
+    [
+      2144,
+      2145
+    ],
+    [
+      2152,
+      2153
+    ],
+    [
+      2176,
+      2177
+    ],
+    [
+      2188,
+      2189
+    ]
+  ],
+  "NRO_difference_ranges_last64": [
+    [
+      181324649,
+      181324736
+    ],
+    [
+      181324737,
+      181324824
+    ],
+    [
+      181324825,
+      181324912
+    ],
+    [
+      181324913,
+      181325000
+    ],
+    [
+      181325001,
+      181325088
+    ],
+    [
+      181325089,
+      181325176
+    ],
+    [
+      181325177,
+      181325264
+    ],
+    [
+      181325265,
+      181325352
+    ],
+    [
+      181325353,
+      181325440
+    ],
+    [
+      181325441,
+      181325528
+    ],
+    [
+      181325529,
+      181325616
+    ],
+    [
+      181325617,
+      181325704
+    ],
+    [
+      181325705,
+      181325792
+    ],
+    [
+      181325793,
+      181325880
+    ],
+    [
+      181325881,
+      181325968
+    ],
+    [
+      181325969,
+      181326056
+    ],
+    [
+      181326057,
+      181326144
+    ],
+    [
+      181326145,
+      181326232
+    ],
+    [
+      181326233,
+      181326320
+    ],
+    [
+      181326321,
+      181326396
+    ],
+    [
+      181326411,
+      181326432
+    ],
+    [
+      181326433,
+      181326434
+    ],
+    [
+      181326445,
+      181326446
+    ],
+    [
+      181326447,
+      181326450
+    ],
+    [
+      181326453,
+      181326458
+    ],
+    [
+      181326462,
+      181326463
+    ],
+    [
+      181326465,
+      181326466
+    ],
+    [
+      181326473,
+      181326474
+    ],
+    [
+      181326483,
+      181326485
+    ],
+    [
+      181326487,
+      181326488
+    ],
+    [
+      181326490,
+      181326496
+    ],
+    [
+      181326498,
+      181326499
+    ],
+    [
+      181326501,
+      181326503
+    ],
+    [
+      181326505,
+      181326510
+    ],
+    [
+      181326512,
+      181326524
+    ],
+    [
+      181326528,
+      181326537
+    ],
+    [
+      181326540,
+      181326541
+    ],
+    [
+      181326545,
+      181326583
+    ],
+    [
+      181326586,
+      181326588
+    ],
+    [
+      181326595,
+      181326597
+    ],
+    [
+      181326599,
+      181326605
+    ],
+    [
+      181326607,
+      181326612
+    ],
+    [
+      181326616,
+      181326620
+    ],
+    [
+      181326624,
+      181326628
+    ],
+    [
+      181326632,
+      181326636
+    ],
+    [
+      181326640,
+      181326644
+    ],
+    [
+      181326648,
+      181326649
+    ],
+    [
+      181326652,
+      181326653
+    ],
+    [
+      181326656,
+      181326657
+    ],
+    [
+      181326660,
+      181326661
+    ],
+    [
+      181326700,
+      181326701
+    ],
+    [
+      181326702,
+      181326703
+    ],
+    [
+      181326708,
+      181326709
+    ],
+    [
+      181326710,
+      181326711
+    ],
+    [
+      181326724,
+      181326725
+    ],
+    [
+      181326726,
+      181326727
+    ],
+    [
+      181326729,
+      181326733
+    ],
+    [
+      181326734,
+      181326735
+    ],
+    [
+      181326737,
+      181326740
+    ],
+    [
+      186909236,
+      186909256
+    ],
+    [
+      188822736,
+      188822737
+    ],
+    [
+      188822752,
+      188822753
+    ],
+    [
+      188822768,
+      188822769
+    ],
+    [
+      188822912,
+      188822913
+    ]
+  ],
+  "historical_review_fields": {
+    "Auditor": "PENDING valida la fase contra el plan",
+    "ISA": "PENDING",
+    "review": "PENDING"
+  },
+  "documentation_correction_T1998": {
+    "effective_renderer": "/tmp/me1-build/t1980/libvideocore.a",
+    "historical_renderer": "out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a (input used to reconstruct archive, not effective link selection)",
+    "rasterizer_source_sha256": "8ab239535a6c67b942573ce64a0a09b282ab3cd3a1fac73cec4a20823fc04412",
+    "historical_erroneous_rasterizer_sha256": "9e78eabdf76dcf4186ee25d139bd4518faca750dcde745ac3a109dc7f57f32dc",
+    "T1985": "metadata/t1985/full-elf-isa.json and nro-elf-binding.json",
+    "T1993": {
+      "text_bytes_explained": 337168,
+      "redirected_B_BL_bytes": 331733,
+      "other_attributed_bytes": 5435,
+      "residue": 0,
+      "source": "Verified T1993 report in Relevo task board"
+    },
+    "Auditor": "Technical validation communicated by orchestrator in T1998; no physical validation attributed",
+    "physical_validation": false
+  },
+  "T1998": {
+    "effective_renderer": "/tmp/me1-build/t1980/libvideocore.a",
+    "rasterizer_effective_sha256": "8ab239535a6c67b942573ce64a0a09b282ab3cd3a1fac73cec4a20823fc04412",
+    "historical_erroneous_rasterizer_sha256": "9e78eabdf76dcf4186ee25d139bd4518faca750dcde745ac3a109dc7f57f32dc",
+    "historical_renderer": "out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a (archive reconstruction input)",
+    "ISA": "T1985 PASS; metadata/t1985/full-elf-isa.json",
+    "T1993": {
+      "text_bytes_explained": 337168,
+      "B_BL_bytes": 331733,
+      "other_bytes": 5435,
+      "residue": 0
+    },
+    "Auditor": "Technical validation communicated by orchestrator in T1998; no physical validation",
+    "physical_validation": false
+  }
+}

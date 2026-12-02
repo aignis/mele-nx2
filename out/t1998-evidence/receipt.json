@@ -1,0 +1,12 @@
+{
+  "task": "T1998",
+  "binary_hashes_unchanged": {
+    "t1980-f0/F0-base133-ME1.elf": "9eb4a13b3bca71d2f04ad371aa996730605291ea35899a164905f21113d534e3",
+    "t1980-f0/F0-base133-ME1-nx2.elf": "f4b90d1665ccfdd65566bc6fb00847c9494ef08531e3fe043a94ca3c8626df1c",
+    "t1980-f0/F0-base133-ME1.nro": "7e946fda187e485f1cecb88fb11d4ce2cba23835ab87be7dc07143c7ee375d14",
+    "t1992-f1a/F1a-quota-no-profiler-ME1.elf": "e24deffe0cf93733514427517645f8e20f5654eda59cf97f46a96ba2585523ff",
+    "t1992-f1a/F1a-quota-no-profiler-ME1-nx2.elf": "1e1423ff8439778ffc352dfd0a40b4fc495974fdfdf2281ceb07837b992e5981",
+    "t1992-f1a/F1a-quota-no-profiler-ME1.nro": "86534861b6b60512baed8b46c979a674bf1ad81557ec8ca823e3a33b5a4c7054"
+  },
+  "physical_validation": false
+}
