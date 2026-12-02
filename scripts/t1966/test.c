@@ -14,6 +14,8 @@ void t1964_cut(const char *p){(void)p;}
 #include "lift_guest_arena.h"
 #include "witness.h"
 uint8_t *guest;
+static time_t simulated_time=100;
+int clock_gettime(clockid_t clock,struct timespec *t){(void)clock;t->tv_sec=simulated_time;t->tv_nsec=0;return 0;}
 int me1_current_slot(void){return -1;}
 static void put(uint64_t a,const void *p,size_t n){memcpy(guest+a,p,n);}
 static void q(uint64_t a,uint64_t x){put(a,&x,8);}
@@ -49,6 +51,11 @@ int main(void){
  t1957_neutral=100;for(int k=0;k<200;k++)t1966_check_stability();
  memcpy(guest+0x1002c,"MapNOR01",9);for(int k=0;k<200;k++)t1966_check_stability();
  memcpy(guest+0x1002c,"BIOA_PRO00",11);t1966_check_stability();
+ pid_t stable_child=fork();assert(stable_child>=0);if(!stable_child){
+  memcpy(guest+0x1002c,"MapNOR01",9);t1966_check_stability();simulated_time+=29;t1966_check_stability();
+  simulated_time+=1;t1966_check_stability();_exit(98);
+ }
+ int stable_status;assert(waitpid(stable_child,&stable_status,0)==stable_child);assert(WIFEXITED(stable_status)&&WEXITSTATUS(stable_status)==0);
  /* Direct handler comparisons verify every integer register, SP and NZCV. */
  uint32_t ops[]={0xaa0f03f0,0xd28d3510,0x52800096};
  for(unsigned k=0;k<3;k++)for(unsigned flags=0;flags<16;flags++){
