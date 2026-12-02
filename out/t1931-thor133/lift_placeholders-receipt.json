@@ -1,0 +1,67 @@
+{
+  "schema_version": "2.0",
+  "producer_kind": "compile_wrapper",
+  "producer_tool": "compile_with_receipt.py",
+  "started_utc": "2026-12-02T08:13:50.878020Z",
+  "finished_utc": "2026-12-02T08:13:50.945600Z",
+  "duration_s": 0.067611,
+  "cwd": "/mnt/v/masseffect/wt-e1-native-compose",
+  "toolchain": {
+    "compiler_path": "aarch64-linux-gnu-gcc",
+    "compiler_realpath": "/usr/bin/aarch64-linux-gnu-gcc-13",
+    "compiler_sha256": "cd90adc7801f4595267f61a5d25bd3a0c6beb2f9f1f107ab919a97a12972dc9a",
+    "compiler_version": "aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+  },
+  "command": [
+    "aarch64-linux-gnu-gcc",
+    "-pthread",
+    "-O2",
+    "-g",
+    "-Wall",
+    "-Wextra",
+    "-Wno-unused-parameter",
+    "-fshort-wchar",
+    "-DME1_HOST_BENCH",
+    "-I/home/icasula/e2-t1178-hle-thor/runtime/bare",
+    "-Iinclude",
+    "-I/home/icasula/e2-t1178-hle-thor/runtime/switch/source",
+    "-I/mnt/v/masseffect/me1-sw2/out/codex-imports/final",
+    "-I/mnt/v/masseffect/me1-sw2/out/pd3-gen",
+    "-DME1_HOST_REAL_OODLE",
+    "-c",
+    "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_placeholders.c",
+    "-o",
+    "/tmp/me1-build/t1931/providers/lift_placeholders.o",
+    "-MMD",
+    "-MF",
+    "/tmp/me1-build/t1931/providers/lift_placeholders.d"
+  ],
+  "compile_returncode": 0,
+  "sources": [
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "a20c8f8524e1202002bc9760444017926b906eaf",
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_placeholders.c",
+      "git_blob_oid": "c269e06236ce3a63ed59f8ad63a9e0ec92fe43b6",
+      "git_blob_sha256": "1e0412c73158d569f1f75bd0eed0ef9fa871c94c6380550963664c05d768e28c",
+      "local_path": "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_placeholders.c",
+      "sha256_before": "1e0412c73158d569f1f75bd0eed0ef9fa871c94c6380550963664c05d768e28c",
+      "sha256_after": "1e0412c73158d569f1f75bd0eed0ef9fa871c94c6380550963664c05d768e28c"
+    }
+  ],
+  "headers": [],
+  "depfile": {
+    "path": "/tmp/me1-build/t1931/providers/lift_placeholders.d",
+    "sha256": "a9fb08dd8882b472caf8cd1dc1a55e555941faa594bd1fe830ab2cc1b9068734",
+    "headers_discovered": []
+  },
+  "transformations": [],
+  "object": {
+    "name": "lift_placeholders.o",
+    "path": "/tmp/me1-build/t1931/providers/lift_placeholders.o",
+    "sha256": "f3fa041d71197c9ce044634f2727f94aa397f116b12ac3d84fc78395b6babd3e",
+    "size_bytes": 2864
+  },
+  "receipt_digest_sha256": "eda97abeedfad8e1525dfc4042376b22a72419ad6a04121bd74ea2945de6f248"
+}

@@ -1,0 +1,87 @@
+{
+  "schema_version": "2.0",
+  "producer_kind": "compile_wrapper",
+  "producer_tool": "compile_with_receipt.py",
+  "started_utc": "2026-12-02T08:14:07.494776Z",
+  "finished_utc": "2026-12-02T08:14:09.205782Z",
+  "duration_s": 1.711038,
+  "cwd": "/mnt/v/masseffect/wt-e1-native-compose",
+  "toolchain": {
+    "compiler_path": "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-g++",
+    "compiler_realpath": "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-g++",
+    "compiler_sha256": "dfa6c965b63844addd83733c44100f677438c05fb286eb2c250535bcdec7402a",
+    "compiler_version": "aarch64-none-elf-g++ (devkitA64) 15.2.0"
+  },
+  "command": [
+    "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-g++",
+    "-O2",
+    "-std=gnu++14",
+    "-fno-exceptions",
+    "-fno-rtti",
+    "-fno-threadsafe-statics",
+    "-fno-strict-aliasing",
+    "-w",
+    "-DOOZ_HOST",
+    "-c",
+    "/home/icasula/e2-t1178-hle-thor/runtime/bare/ooz/ooz_glue.cpp",
+    "-o",
+    "/tmp/me1-build/t1931/providers/ooz_glue.o",
+    "-MMD",
+    "-MF",
+    "/tmp/me1-build/t1931/providers/ooz_glue.d"
+  ],
+  "compile_returncode": 0,
+  "sources": [
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "a20c8f8524e1202002bc9760444017926b906eaf",
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/bare/ooz/ooz_glue.cpp",
+      "git_blob_oid": "75582fbfaa6547437119a04a199354f33842c2f2",
+      "git_blob_sha256": "7dee9e8a10d9148c8618fe1adf3782aa41dbd926b66dc24c592a1c7969af4784",
+      "local_path": "/home/icasula/e2-t1178-hle-thor/runtime/bare/ooz/ooz_glue.cpp",
+      "sha256_before": "7dee9e8a10d9148c8618fe1adf3782aa41dbd926b66dc24c592a1c7969af4784",
+      "sha256_after": "7dee9e8a10d9148c8618fe1adf3782aa41dbd926b66dc24c592a1c7969af4784"
+    }
+  ],
+  "headers": [
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "a20c8f8524e1202002bc9760444017926b906eaf",
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/bare/ooz/kraken.cpp",
+      "git_blob_oid": "9fc412449ddfc99bd307ec33a63cfc5d4aef3669",
+      "git_blob_sha256": "e22bde428d517537a5c0cece1a13a8c02fab00ce4e1adff548bc131fc80c720c",
+      "local_path": "/home/icasula/e2-t1178-hle-thor/runtime/bare/ooz/kraken.cpp",
+      "sha256_before": "e22bde428d517537a5c0cece1a13a8c02fab00ce4e1adff548bc131fc80c720c",
+      "sha256_after": "e22bde428d517537a5c0cece1a13a8c02fab00ce4e1adff548bc131fc80c720c"
+    },
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "a20c8f8524e1202002bc9760444017926b906eaf",
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/bare/ooz/stdafx.h",
+      "git_blob_oid": "c6f1b315daf68e04a13bf1c34d1d73343fcb7530",
+      "git_blob_sha256": "93de1ef89d5e22c241a80ae5e988ac06e580b2c5667fd06aa95a4baef496338f",
+      "local_path": "/home/icasula/e2-t1178-hle-thor/runtime/bare/ooz/stdafx.h",
+      "sha256_before": "93de1ef89d5e22c241a80ae5e988ac06e580b2c5667fd06aa95a4baef496338f",
+      "sha256_after": "93de1ef89d5e22c241a80ae5e988ac06e580b2c5667fd06aa95a4baef496338f"
+    }
+  ],
+  "depfile": {
+    "path": "/tmp/me1-build/t1931/providers/ooz_glue.d",
+    "sha256": "a3549a77946da5794473233d03ade507d017545353254e7d2acc4af60362eda2",
+    "headers_discovered": [
+      "/home/icasula/e2-t1178-hle-thor/runtime/bare/ooz/kraken.cpp",
+      "/home/icasula/e2-t1178-hle-thor/runtime/bare/ooz/stdafx.h"
+    ]
+  },
+  "transformations": [],
+  "object": {
+    "name": "ooz_glue.o",
+    "path": "/tmp/me1-build/t1931/providers/ooz_glue.o",
+    "sha256": "574f239725c525144908e2d069935a82dfb54ca075aee8e1fffd2dc505f51ad1",
+    "size_bytes": 60000
+  },
+  "receipt_digest_sha256": "f89e5cccbd2e28ff870d1bf26669d5e27ff73cd39d2916b67caddfcff4b9c6d7"
+}

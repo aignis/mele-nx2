@@ -1,0 +1,36 @@
+{
+  "command": [
+    "aarch64-linux-gnu-gcc",
+    "-pthread",
+    "-O2",
+    "-g",
+    "-Wall",
+    "-Wextra",
+    "-Wno-unused-parameter",
+    "-fshort-wchar",
+    "-DME1_HOST_BENCH",
+    "-I/home/icasula/e2-t1178-hle-thor/runtime/bare",
+    "-Iinclude",
+    "-I/home/icasula/e2-t1178-hle-thor/runtime/switch/source",
+    "-I/mnt/v/masseffect/me1-sw2/out/codex-imports/final",
+    "-I/mnt/v/masseffect/me1-sw2/out/pd3-gen",
+    "-DME1_HOST_REAL_OODLE",
+    "-c",
+    "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_heap_core.c",
+    "-o",
+    "/tmp/me1-build/t1931/providers/lift_heap_core.o"
+  ],
+  "inputs": [
+    {
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_heap_core.c",
+      "local_path": "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_heap_core.c",
+      "sha256": "aae75017d716715d91bf63952c02ed8401b7d05a6190bd4197391f13691e00dd"
+    },
+    {
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_heap_core.h",
+      "local_path": "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_heap_core.h",
+      "sha256": "4cd8845632404fa7a7b6cc4a4c488b1a9c73bbdd58ec4e3da837af471fd2e02c"
+    }
+  ],
+  "source": "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_heap_core.c"
+}

@@ -1,0 +1,10 @@
+{"args": ["shell", "ps -A | grep -E \"lift-host|pad-input|pad-absent\" || true"], "rc": 0, "stdout": "", "stderr": ""}
+{"args": ["shell", "sha256sum /data/local/tmp/me1-bank/guest_image.bin"], "rc": 0, "stdout": "f0ebd7260812d4a0e9eab4b81b6c76ba2743bd320ee1803ff2f3b7f90aa6563a  /data/local/tmp/me1-bank/guest_image.bin\n", "stderr": ""}
+{"args": ["shell", "uname -a; getconf PAGESIZE; df -k /data/local/tmp"], "rc": 0, "stdout": "Linux localhost 5.15.123-android13-8-gafd857749d1f #1 SMP PREEMPT Thu Feb 5 07:59:03 UTC 2026 aarch64 Toybox\n4096\nFilesystem       1K-blocks      Used Available Use% Mounted on\n/dev/block/dm-14 987519344 116339612 871048660  12% /mnt/installer/0/emulated/0/Android/obb\n", "stderr": ""}
+{"args": ["shell", "mkdir /data/local/tmp/me1-t1931-1796199655"], "rc": 0, "stdout": "", "stderr": ""}
+{"args": ["push", "V:\\masseffect\\me1-sw2\\out\\t1931-thor133\\lift-host-thor133", "/data/local/tmp/me1-t1931-1796199655/lift-host-thor133"], "rc": 0, "stdout": "", "stderr": "V:\\masseffect\\me1-sw2\\out\\t1931-thor133\\lift-host-thor133: 1 file pushed, 0 skipped. 202.6 MB/s (321070184 bytes in 1.511s)\n"}
+{"args": ["shell", "chmod 755 /data/local/tmp/me1-t1931-1796199655/lift-host-thor133"], "rc": 0, "stdout": "", "stderr": ""}
+{"args": ["shell", "sha256sum /data/local/tmp/me1-t1931-1796199655/lift-host-thor133"], "rc": 0, "stdout": "eb2f4bb765b76f54b5c07e05eb24f092424a65e5facb616390e7f0c496585a0c  /data/local/tmp/me1-t1931-1796199655/lift-host-thor133\n", "stderr": ""}
+{"args": ["push", "V:\\masseffect\\me1-sw2\\out\\t1931-thor133\\run.sh", "/data/local/tmp/me1-t1931-1796199655/run.sh"], "rc": 0, "stdout": "", "stderr": "V:\\masseffect\\me1-sw2\\out\\t1931-thor133\\run.sh: 1 file pushed, 0 skipped. 0.1 MB/s (787 bytes in 0.006s)\n"}
+{"args": ["shell", "sh /data/local/tmp/me1-t1931-1796199655/run.sh"], "rc": 0, "stdout": "", "stderr": ""}
+{"args": ["pull", "/data/local/tmp/me1-t1931-1796199655", "V:\\masseffect\\me1-sw2\\out\\t1931-thor133\\device"], "rc": 0, "stdout": "", "stderr": "/data/local/tmp/me1-t1931-1796199655/: 9 files pulled, 0 skipped. 37.4 MB/s (321071271 bytes in 8.182s)\n"}

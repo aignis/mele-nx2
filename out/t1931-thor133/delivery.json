@@ -1,0 +1,108 @@
+{
+  "task": "T1931",
+  "manifest_sha256": "cfd87600efd7e80eccabefc6247c889c70dc32d840e29f7f6aca692591c365f9",
+  "binary": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t1931-thor133/lift-host-thor133",
+    "sha256": "eb2f4bb765b76f54b5c07e05eb24f092424a65e5facb616390e7f0c496585a0c",
+    "bytes": 321070184
+  },
+  "verification": {
+    "new_object_receipts": 35,
+    "exact_corpus": 466,
+    "runtime_dispositions": 66,
+    "archive_dispositions": 14,
+    "historical_provenance": "PARTIAL_RETAINED_BY_HASH",
+    "global133_PASS": false,
+    "startup_collected": true,
+    "cpu_abi": "PASS_466_corpus_plus_host_context",
+    "cpu_abi_log_sha256": "3f86b10e7ed21b20e8ae8ff43727f2ad75d417291ed8ead2f94d8187e5276718"
+  },
+  "startup": {
+    "task": "T1931",
+    "serial": "ff1a3e43",
+    "binary_sha256": "eb2f4bb765b76f54b5c07e05eb24f092424a65e5facb616390e7f0c496585a0c",
+    "manifest_sha256": "514dc1836f259f97f7db2b1cc924eb85277089ec14e581c6b487f58137d73be5",
+    "guest_image": {
+      "local": "V:\\masseffect\\me1-sw2\\out\\lift\\guest_image.bin",
+      "remote": "/data/local/tmp/me1-bank/guest_image.bin",
+      "sha256": "f0ebd7260812d4a0e9eab4b81b6c76ba2743bd320ee1803ff2f3b7f90aa6563a"
+    },
+    "device": "Linux localhost 5.15.123-android13-8-gafd857749d1f #1 SMP PREEMPT Thu Feb 5 07:59:03 UTC 2026 aarch64 Toybox\n4096\nFilesystem       1K-blocks      Used Available Use% Mounted on\n/dev/block/dm-14 987519344 116339612 871048660  12% /mnt/installer/0/emulated/0/Android/obb",
+    "scope": {
+      "boot_probe_only": true,
+      "sampling": false,
+      "comparisons": false,
+      "renderer": false,
+      "save_load": false
+    },
+    "remote": "/data/local/tmp/me1-t1931-1796199655",
+    "environment": {
+      "ME1_ENTRY": "0x80",
+      "ME1_GUEST_IMAGE": "/data/local/tmp/me1-bank/guest_image.bin",
+      "ME1_NATIVE_THREADS": "1",
+      "ME1_YIELD_QUOTA": "4096",
+      "ME1_HLE_LIMIT": "0",
+      "ME1_STOP_AT_PLACEHOLDER": "1",
+      "ME1_HEAP_ALLOC": "1",
+      "ME1_RENDER_STATS": "0",
+      "ME1_PAD_SCRIPT": "0.3-0.8:0x4010+1.2-1.7:0x2040"
+    },
+    "returncode": "132",
+    "stop_reason": "exited",
+    "startup_log_sha256": "2b512fcbe97f0d8e4dc0f529c0d65382a491593bd92d6d462257245db21c83c0",
+    "milestones": {
+      "HOST_LINK_OK": true,
+      "HOST_ARENA_MAP rc=0": true,
+      "HOST_IMAGE_LOAD": true,
+      "HOST_PATCH_IMPORTS rc=0": true,
+      "HOST_ENTRY _fn_0x80": true,
+      "PAD_SCRIPT first_read": false,
+      "HOST_ENTRY_DONE": false,
+      "HOST_BLOCK_FAULT": false,
+      "T1931_SAVE_UNAVAILABLE": false
+    },
+    "claims": {
+      "menu": false,
+      "load": false,
+      "Normandy": false,
+      "physical_equivalence": false
+    }
+  },
+  "receipt_sha256": {
+    "bink_yield-receipt.json": "6ee6daaf3a7e76ffd354176a9480f1f7d129a1f890d2a183d47634e27b277c6c",
+    "dispatch_guest-receipt.json": "a62ad6c4cb4d5e21069dfe33321efb2d19ff726fb7a2581b3ea699b7719f6b44",
+    "guest_call-receipt.json": "86d5d64acc40f234dce20282f953fde30072945e09e3014a3b36b4d863cf5027",
+    "guest_context-receipt.json": "ba44fcbe242cd75042523defde07610be0f909ee4e784dd76769fbf91b8569ce",
+    "guest_context_asm-receipt.json": "926f1146116d905ec4478c85aee474b58da109aa3d82d4174e1ebef785543680",
+    "lift_2c0-receipt.json": "e7ed717dc5b2b1619e2878b3bbf5fc808dc15b61c40db197a7a34a2b110c0c79",
+    "lift_cpu_fault-receipt.json": "f677e6eed649dd47d8038bfd41952ad9def58241b5c566723edb1a75eabf1c78",
+    "lift_dispatch-receipt.json": "1e6c6e2d49819cd87675134f24278de99ce7ddcc9b53a26e6da44bf3fe8ad2fa",
+    "lift_dispatch_support-receipt.json": "ee674418636bf1ede0a2cace92c9ecf4d87251ad16bc78882b1f1c5e3a0b32e5",
+    "lift_equeue-receipt.json": "c810103db1f8fb4e1435ab02d83b68518fb8e381fff130a2788962eaa72c4d36",
+    "lift_fast_libc-receipt.json": "9e0f6688fc89b5f07cd78386946985b1071eff7dd9748c8cdc737f1604d5f165",
+    "lift_guest_arena-receipt.json": "e2f82ef0e699b5c0aed3ad5e0aee64b957529fe2e48a2118ecd3dfe32cf64ade",
+    "lift_heap-receipt.json": "9c9a7f53ef4cc886074b7e0e4e74f8fa6f55bbab44a5fa40a955ccd15e8432fa",
+    "lift_heap_core-receipt.json": "8824303814b787a858d9ff6a4a78eda235b84bbdb1d7ebba1ae4cc5de7c0e23e",
+    "lift_hle_io-receipt.json": "634ccba54d23181f7d349c0c699e0cd442e1118f3a073221d1241ac5e56b60be",
+    "lift_hle_oodle-receipt.json": "2ece0eab81b5256b977fa454c7d4e4ef9faf0cc15d5ccd9fb4de33d3c852cfcd",
+    "lift_hle_platform-receipt.json": "83e19196de09d508f95e28893253f95aba13c48673f6388ed27bd96c81e9d292",
+    "lift_placeholders-receipt.json": "6269a0660fc35ea9dbd820a1e4a83cb918a7d096027275ae31911f8455f709c7",
+    "lift_pm4_queue-receipt.json": "b47c079bcb7a160ed6a4a76477d28a18efce20b5555e121d4f7c44ddf73bd523",
+    "lift_rumble-receipt.json": "89878dda673d2605f20ce436996a00aa1548dca9286d4dc0a78a384b5813c37b",
+    "lift_spin_yield-receipt.json": "5edc772f9d7bcaa07c704027d1361f4cb4d99024de676cd8354a1814a566e702",
+    "lift_sync-receipt.json": "7e84f00058bbec324e7a0b739bae45a418d718cc561abff7ea08e7478acb8d21",
+    "lift_threads-receipt.json": "a3289aa12b5005ef251ae5d1750ee1d21a143c81684c89c66f2624e438b7eaa0",
+    "lift_videoout-receipt.json": "a545210543b2a1281ea65b8abc549c435a10fdb79e9cc577f00455c25fecf396",
+    "main-receipt.json": "72679f8881fd3221619a6dd2b160e7f431dad55bbbecd79fe1b501f4ba702735",
+    "oodle_hle-receipt.json": "7a0ff7b6fdf119e93e89165b82e4ab193107f28e932a1d770fef0c9577c0bab8",
+    "ooz_glue-receipt.json": "55135744e8c2aa78c48ce22cc3421887b8d450ac837233ff60dc8ea7432b7853",
+    "sw_gnm_driver-receipt.json": "08b21d37d7b0cb9a911795f825bbd7bfd63566a434fe3c7891421b3d8d161753",
+    "sw_heapwatch-receipt.json": "8adeb6a58c513f6877a8d91fddffdb652c9b0e451b05c54fc4a0a29053374bd9",
+    "sw_libc_shims-receipt.json": "3ff067a5833654e21c0e79572d983c70dc5f4535f6703c5940a0d45970e1fcd4",
+    "sw_libm_shims-receipt.json": "a4a06cbbc66aa06df0223783f1e0412aaf21e3abea6900371e76b8246473cb8a",
+    "sw_threads_asm-receipt.json": "eec48e78338cbcc447823e232d2bb74b49c7d767842103805991b99cb85b65a5",
+    "sw_trampoline-receipt.json": "dd782c4ae5dc62697329165c53331b6496a86d409bcfefb7440f4862c4acc574",
+    "platform-receipt.json": "24d48dbf76c2fdaca2567f264e7e95c64305ad333731ed1b3d675ca7e2bae75c",
+    "native_off-receipt.json": "9607362ec7bd6b0b8b3165b422519ee83fa01d062a3424494a7b34c199b9791a"
+  }
+}

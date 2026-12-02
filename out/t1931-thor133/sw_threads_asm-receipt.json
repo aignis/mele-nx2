@@ -1,0 +1,67 @@
+{
+  "schema_version": "2.0",
+  "producer_kind": "compile_wrapper",
+  "producer_tool": "compile_with_receipt.py",
+  "started_utc": "2026-12-02T08:14:23.808929Z",
+  "finished_utc": "2026-12-02T08:14:23.827235Z",
+  "duration_s": 0.018334,
+  "cwd": "/mnt/v/masseffect/wt-e1-native-compose",
+  "toolchain": {
+    "compiler_path": "aarch64-linux-gnu-gcc",
+    "compiler_realpath": "/usr/bin/aarch64-linux-gnu-gcc-13",
+    "compiler_sha256": "cd90adc7801f4595267f61a5d25bd3a0c6beb2f9f1f107ab919a97a12972dc9a",
+    "compiler_version": "aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+  },
+  "command": [
+    "aarch64-linux-gnu-gcc",
+    "-pthread",
+    "-O2",
+    "-g",
+    "-Wall",
+    "-Wextra",
+    "-Wno-unused-parameter",
+    "-fshort-wchar",
+    "-DME1_HOST_BENCH",
+    "-I/home/icasula/e2-t1178-hle-thor/runtime/bare",
+    "-Iinclude",
+    "-I/home/icasula/e2-t1178-hle-thor/runtime/switch/source",
+    "-I/mnt/v/masseffect/me1-sw2/out/codex-imports/final",
+    "-I/mnt/v/masseffect/me1-sw2/out/pd3-gen",
+    "-DME1_HOST_REAL_OODLE",
+    "-c",
+    "/tmp/me1-build/t1931/providers/sw_threads_asm.S",
+    "-o",
+    "/tmp/me1-build/t1931/providers/sw_threads_asm.o",
+    "-MMD",
+    "-MF",
+    "/tmp/me1-build/t1931/providers/sw_threads_asm.d"
+  ],
+  "compile_returncode": 0,
+  "sources": [
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "a20c8f8524e1202002bc9760444017926b906eaf",
+      "git_path": "scripts/t1931/frozen/tmp/me1-build/t1931/providers/sw_threads_asm.S",
+      "git_blob_oid": "c0212d5b53448ac134e08904284f313de5f54494",
+      "git_blob_sha256": "e59115d451713dd50c67d8013820ec0b77b11b0e4c4a2b83f6700ac5dee7e8da",
+      "local_path": "/tmp/me1-build/t1931/providers/sw_threads_asm.S",
+      "sha256_before": "e59115d451713dd50c67d8013820ec0b77b11b0e4c4a2b83f6700ac5dee7e8da",
+      "sha256_after": "e59115d451713dd50c67d8013820ec0b77b11b0e4c4a2b83f6700ac5dee7e8da"
+    }
+  ],
+  "headers": [],
+  "depfile": {
+    "path": "/tmp/me1-build/t1931/providers/sw_threads_asm.d",
+    "sha256": "69ca4182dd0043f423690cfa2f1a1581d76114c8c608457b35a9f7647fff7cec",
+    "headers_discovered": []
+  },
+  "transformations": [],
+  "object": {
+    "name": "sw_threads_asm.o",
+    "path": "/tmp/me1-build/t1931/providers/sw_threads_asm.o",
+    "sha256": "095e80610d28978f004cfe6352e94a0eb33bb0db3be7983b1b8b60d1e7f8c2d0",
+    "size_bytes": 3024
+  },
+  "receipt_digest_sha256": "1539c80595b5ca3caf80ba0a1b1adf232f4947621fa8232fe17cd338fbb419c0"
+}

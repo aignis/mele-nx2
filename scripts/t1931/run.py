@@ -33,7 +33,9 @@ kill "$watchdog" 2>/dev/null
 test -f stop-reason || echo exited > stop-reason
 touch runner.complete
 '''.replace('DIR',remote).replace('ENV',' '.join(k+'='+shlex.quote(v) for k,v in env.items()))
-local=O/'run.sh';local.write_bytes(script.encode());call(['push',str(local),remote+'/run.sh']);shell('sh '+remote+'/run.sh');call(['pull',remote,str(O/'device')])
+local=O/'run.sh';local.write_bytes(script.encode());call(['push',str(local),remote+'/run.sh']);shell('sh '+remote+'/run.sh')
+d=O/'device';d.mkdir(exist_ok=True)
+for name in ['startup.log','runner.log','runner.pid','guest.pid','returncode','stop-reason','runner.complete','run.sh']:call(['pull',remote+'/'+name,str(d/name)])
 d=O/'device';log=(d/'startup.log').read_text(errors='replace');assert (d/'runner.complete').exists()
 report.update(remote=remote,environment=env,returncode=(d/'returncode').read_text().strip(),stop_reason=(d/'stop-reason').read_text().strip(),startup_log_sha256=sha(d/'startup.log'),milestones={s:s in log for s in ['HOST_LINK_OK','HOST_ARENA_MAP rc=0','HOST_IMAGE_LOAD','HOST_PATCH_IMPORTS rc=0','HOST_ENTRY _fn_0x80','PAD_SCRIPT first_read','HOST_ENTRY_DONE','HOST_BLOCK_FAULT','T1931_SAVE_UNAVAILABLE']},claims={'menu':False,'load':False,'Normandy':False,'physical_equivalence':False})
 (O/'startup-proof.json').write_text(json.dumps(report,indent=2)+'\n');print(json.dumps(report['milestones']),report['returncode'],report['stop_reason'])

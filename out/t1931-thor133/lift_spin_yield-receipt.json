@@ -1,0 +1,67 @@
+{
+  "schema_version": "2.0",
+  "producer_kind": "compile_wrapper",
+  "producer_tool": "compile_with_receipt.py",
+  "started_utc": "2026-12-02T08:13:54.981208Z",
+  "finished_utc": "2026-12-02T08:13:54.999538Z",
+  "duration_s": 0.018357,
+  "cwd": "/mnt/v/masseffect/wt-e1-native-compose",
+  "toolchain": {
+    "compiler_path": "aarch64-linux-gnu-gcc",
+    "compiler_realpath": "/usr/bin/aarch64-linux-gnu-gcc-13",
+    "compiler_sha256": "cd90adc7801f4595267f61a5d25bd3a0c6beb2f9f1f107ab919a97a12972dc9a",
+    "compiler_version": "aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+  },
+  "command": [
+    "aarch64-linux-gnu-gcc",
+    "-pthread",
+    "-O2",
+    "-g",
+    "-Wall",
+    "-Wextra",
+    "-Wno-unused-parameter",
+    "-fshort-wchar",
+    "-DME1_HOST_BENCH",
+    "-I/home/icasula/e2-t1178-hle-thor/runtime/bare",
+    "-Iinclude",
+    "-I/home/icasula/e2-t1178-hle-thor/runtime/switch/source",
+    "-I/mnt/v/masseffect/me1-sw2/out/codex-imports/final",
+    "-I/mnt/v/masseffect/me1-sw2/out/pd3-gen",
+    "-DME1_HOST_REAL_OODLE",
+    "-c",
+    "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_spin_yield.S",
+    "-o",
+    "/tmp/me1-build/t1931/providers/lift_spin_yield.o",
+    "-MMD",
+    "-MF",
+    "/tmp/me1-build/t1931/providers/lift_spin_yield.d"
+  ],
+  "compile_returncode": 0,
+  "sources": [
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "a20c8f8524e1202002bc9760444017926b906eaf",
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_spin_yield.S",
+      "git_blob_oid": "ccaf8f7f32fd94f42f218f49bae4d539266f7221",
+      "git_blob_sha256": "eb98bb271e8ca699dd9e28ca58aa661d68f0a14bae451d93728fb249aaa27fa4",
+      "local_path": "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_spin_yield.S",
+      "sha256_before": "eb98bb271e8ca699dd9e28ca58aa661d68f0a14bae451d93728fb249aaa27fa4",
+      "sha256_after": "eb98bb271e8ca699dd9e28ca58aa661d68f0a14bae451d93728fb249aaa27fa4"
+    }
+  ],
+  "headers": [],
+  "depfile": {
+    "path": "/tmp/me1-build/t1931/providers/lift_spin_yield.d",
+    "sha256": "1ff168a6e5d67129155d25c3727268edc65c04b06fec5a6a7f29bd1ec63ee833",
+    "headers_discovered": []
+  },
+  "transformations": [],
+  "object": {
+    "name": "lift_spin_yield.o",
+    "path": "/tmp/me1-build/t1931/providers/lift_spin_yield.o",
+    "sha256": "602d0eabea74b274dd927efda2cea71accf4851d8a62eb2e0e97d2873fc23572",
+    "size_bytes": 3128
+  },
+  "receipt_digest_sha256": "f49e05c2463241fb95b8abe755d5b252912f7fa85110fa54c1f0613dfa567697"
+}

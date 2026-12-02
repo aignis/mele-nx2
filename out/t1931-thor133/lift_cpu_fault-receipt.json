@@ -1,0 +1,81 @@
+{
+  "schema_version": "2.0",
+  "producer_kind": "compile_wrapper",
+  "producer_tool": "compile_with_receipt.py",
+  "started_utc": "2026-12-02T08:13:32.722191Z",
+  "finished_utc": "2026-12-02T08:13:32.895420Z",
+  "duration_s": 0.17326,
+  "cwd": "/mnt/v/masseffect/wt-e1-native-compose",
+  "toolchain": {
+    "compiler_path": "aarch64-linux-gnu-gcc",
+    "compiler_realpath": "/usr/bin/aarch64-linux-gnu-gcc-13",
+    "compiler_sha256": "cd90adc7801f4595267f61a5d25bd3a0c6beb2f9f1f107ab919a97a12972dc9a",
+    "compiler_version": "aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+  },
+  "command": [
+    "aarch64-linux-gnu-gcc",
+    "-pthread",
+    "-O2",
+    "-g",
+    "-Wall",
+    "-Wextra",
+    "-Wno-unused-parameter",
+    "-fshort-wchar",
+    "-DME1_HOST_BENCH",
+    "-I/home/icasula/e2-t1178-hle-thor/runtime/bare",
+    "-Iinclude",
+    "-I/home/icasula/e2-t1178-hle-thor/runtime/switch/source",
+    "-I/mnt/v/masseffect/me1-sw2/out/codex-imports/final",
+    "-I/mnt/v/masseffect/me1-sw2/out/pd3-gen",
+    "-DME1_HOST_REAL_OODLE",
+    "-c",
+    "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_cpu_fault.c",
+    "-o",
+    "/tmp/me1-build/t1931/providers/lift_cpu_fault.o",
+    "-MMD",
+    "-MF",
+    "/tmp/me1-build/t1931/providers/lift_cpu_fault.d"
+  ],
+  "compile_returncode": 0,
+  "sources": [
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "a20c8f8524e1202002bc9760444017926b906eaf",
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_cpu_fault.c",
+      "git_blob_oid": "d7ab36126b5872ff03cab896691f0013846be341",
+      "git_blob_sha256": "613e93bfe2d7adc44c82467e8f885437c352234221d0770d0f7b6116a42166d8",
+      "local_path": "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_cpu_fault.c",
+      "sha256_before": "613e93bfe2d7adc44c82467e8f885437c352234221d0770d0f7b6116a42166d8",
+      "sha256_after": "613e93bfe2d7adc44c82467e8f885437c352234221d0770d0f7b6116a42166d8"
+    }
+  ],
+  "headers": [
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "a20c8f8524e1202002bc9760444017926b906eaf",
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_cpu_fault.h",
+      "git_blob_oid": "133193666e1e27c046d4ba3f845c697b2f8532e6",
+      "git_blob_sha256": "9f04a97adae53a4ee350343a6486673147660e3aac84ad052a66156a4333a5be",
+      "local_path": "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_cpu_fault.h",
+      "sha256_before": "9f04a97adae53a4ee350343a6486673147660e3aac84ad052a66156a4333a5be",
+      "sha256_after": "9f04a97adae53a4ee350343a6486673147660e3aac84ad052a66156a4333a5be"
+    }
+  ],
+  "depfile": {
+    "path": "/tmp/me1-build/t1931/providers/lift_cpu_fault.d",
+    "sha256": "3974d19edbabf0c4838727c4cb7f1af2d7dfc20717252a5c716f196a1eca8323",
+    "headers_discovered": [
+      "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_cpu_fault.h"
+    ]
+  },
+  "transformations": [],
+  "object": {
+    "name": "lift_cpu_fault.o",
+    "path": "/tmp/me1-build/t1931/providers/lift_cpu_fault.o",
+    "sha256": "18f17a68bb00d2dd9814157dc4d43822baec4ec70912b66407b203044e211192",
+    "size_bytes": 11184
+  },
+  "receipt_digest_sha256": "5a2257028180bd7726bd809b99232cfca1bd0cb873388d686c93cc320f2a0a0d"
+}

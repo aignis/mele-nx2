@@ -1,0 +1,36 @@
+{
+  "command": [
+    "aarch64-linux-gnu-gcc",
+    "-pthread",
+    "-O2",
+    "-g",
+    "-Wall",
+    "-Wextra",
+    "-Wno-unused-parameter",
+    "-fshort-wchar",
+    "-DME1_HOST_BENCH",
+    "-I/home/icasula/e2-t1178-hle-thor/runtime/bare",
+    "-Iinclude",
+    "-I/home/icasula/e2-t1178-hle-thor/runtime/switch/source",
+    "-I/mnt/v/masseffect/me1-sw2/out/codex-imports/final",
+    "-I/mnt/v/masseffect/me1-sw2/out/pd3-gen",
+    "-DME1_HOST_REAL_OODLE",
+    "-c",
+    "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_cpu_fault.c",
+    "-o",
+    "/tmp/me1-build/t1931/providers/lift_cpu_fault.o"
+  ],
+  "inputs": [
+    {
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_cpu_fault.c",
+      "local_path": "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_cpu_fault.c",
+      "sha256": "613e93bfe2d7adc44c82467e8f885437c352234221d0770d0f7b6116a42166d8"
+    },
+    {
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_cpu_fault.h",
+      "local_path": "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_cpu_fault.h",
+      "sha256": "9f04a97adae53a4ee350343a6486673147660e3aac84ad052a66156a4333a5be"
+    }
+  ],
+  "source": "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_cpu_fault.c"
+}

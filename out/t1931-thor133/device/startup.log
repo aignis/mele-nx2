@@ -1,0 +1,7 @@
+HOST_LINK_OK
+HOST_ARENA_MAP rc=0 base=0x75b63c7000 size=0xe0000000
+HOST_IMAGE_LOAD bytes=41426944
+LIFT_NATIVE_POLICY enabled=1 stack=4194304 affinity=inherit
+LIFT_YIELD_QUOTA 4096
+HOST_PATCH_IMPORTS rc=0
+HOST_ENTRY _fn_0x80 stop_at_placeholder=1 hle_limit=0

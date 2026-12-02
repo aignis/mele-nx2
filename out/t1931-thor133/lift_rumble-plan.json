@@ -1,0 +1,36 @@
+{
+  "command": [
+    "aarch64-linux-gnu-gcc",
+    "-pthread",
+    "-O2",
+    "-g",
+    "-Wall",
+    "-Wextra",
+    "-Wno-unused-parameter",
+    "-fshort-wchar",
+    "-DME1_HOST_BENCH",
+    "-I/home/icasula/e2-t1178-hle-thor/runtime/bare",
+    "-Iinclude",
+    "-I/home/icasula/e2-t1178-hle-thor/runtime/switch/source",
+    "-I/mnt/v/masseffect/me1-sw2/out/codex-imports/final",
+    "-I/mnt/v/masseffect/me1-sw2/out/pd3-gen",
+    "-DME1_HOST_REAL_OODLE",
+    "-c",
+    "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_rumble.c",
+    "-o",
+    "/tmp/me1-build/t1931/providers/lift_rumble.o"
+  ],
+  "inputs": [
+    {
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_rumble.c",
+      "local_path": "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_rumble.c",
+      "sha256": "0210e026d22fc0e37af77999a4f284fd559cf297903fb0829a269aaf559265cf"
+    },
+    {
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_rumble.h",
+      "local_path": "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_rumble.h",
+      "sha256": "cd958e0967dee9daff5dad15fb9bc950b94824a47d941c98f40b76cbbdd26329"
+    }
+  ],
+  "source": "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_rumble.c"
+}

@@ -1,0 +1,51 @@
+{
+  "task": "T1931",
+  "serial": "ff1a3e43",
+  "binary_sha256": "eb2f4bb765b76f54b5c07e05eb24f092424a65e5facb616390e7f0c496585a0c",
+  "manifest_sha256": "514dc1836f259f97f7db2b1cc924eb85277089ec14e581c6b487f58137d73be5",
+  "guest_image": {
+    "local": "V:\\masseffect\\me1-sw2\\out\\lift\\guest_image.bin",
+    "remote": "/data/local/tmp/me1-bank/guest_image.bin",
+    "sha256": "f0ebd7260812d4a0e9eab4b81b6c76ba2743bd320ee1803ff2f3b7f90aa6563a"
+  },
+  "device": "Linux localhost 5.15.123-android13-8-gafd857749d1f #1 SMP PREEMPT Thu Feb 5 07:59:03 UTC 2026 aarch64 Toybox\n4096\nFilesystem       1K-blocks      Used Available Use% Mounted on\n/dev/block/dm-14 987519344 116339612 871048660  12% /mnt/installer/0/emulated/0/Android/obb",
+  "scope": {
+    "boot_probe_only": true,
+    "sampling": false,
+    "comparisons": false,
+    "renderer": false,
+    "save_load": false
+  },
+  "remote": "/data/local/tmp/me1-t1931-1796199655",
+  "environment": {
+    "ME1_ENTRY": "0x80",
+    "ME1_GUEST_IMAGE": "/data/local/tmp/me1-bank/guest_image.bin",
+    "ME1_NATIVE_THREADS": "1",
+    "ME1_YIELD_QUOTA": "4096",
+    "ME1_HLE_LIMIT": "0",
+    "ME1_STOP_AT_PLACEHOLDER": "1",
+    "ME1_HEAP_ALLOC": "1",
+    "ME1_RENDER_STATS": "0",
+    "ME1_PAD_SCRIPT": "0.3-0.8:0x4010+1.2-1.7:0x2040"
+  },
+  "returncode": "132",
+  "stop_reason": "exited",
+  "startup_log_sha256": "2b512fcbe97f0d8e4dc0f529c0d65382a491593bd92d6d462257245db21c83c0",
+  "milestones": {
+    "HOST_LINK_OK": true,
+    "HOST_ARENA_MAP rc=0": true,
+    "HOST_IMAGE_LOAD": true,
+    "HOST_PATCH_IMPORTS rc=0": true,
+    "HOST_ENTRY _fn_0x80": true,
+    "PAD_SCRIPT first_read": false,
+    "HOST_ENTRY_DONE": false,
+    "HOST_BLOCK_FAULT": false,
+    "T1931_SAVE_UNAVAILABLE": false
+  },
+  "claims": {
+    "menu": false,
+    "load": false,
+    "Normandy": false,
+    "physical_equivalence": false
+  }
+}

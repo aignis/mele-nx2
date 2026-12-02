@@ -1,0 +1,65 @@
+{
+  "schema_version": "2.0",
+  "producer_kind": "compile_wrapper",
+  "producer_tool": "compile_with_receipt.py",
+  "started_utc": "2026-12-02T08:14:13.157848Z",
+  "finished_utc": "2026-12-02T08:14:13.272670Z",
+  "duration_s": 0.11485,
+  "cwd": "/mnt/v/masseffect/wt-e1-native-compose",
+  "toolchain": {
+    "compiler_path": "aarch64-linux-gnu-gcc",
+    "compiler_realpath": "/usr/bin/aarch64-linux-gnu-gcc-13",
+    "compiler_sha256": "cd90adc7801f4595267f61a5d25bd3a0c6beb2f9f1f107ab919a97a12972dc9a",
+    "compiler_version": "aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+  },
+  "command": [
+    "aarch64-linux-gnu-gcc",
+    "-pthread",
+    "-I/home/icasula/e2-t1178-hle-thor/runtime/bare",
+    "-O2",
+    "-g",
+    "-w",
+    "-fshort-wchar",
+    "-DME1_HOST_BENCH",
+    "-DME1_HOST_ROOT=\"/data/local/tmp/me1-bank/game/\"",
+    "-I/home/icasula/e2-t1178-hle-thor/runtime/switch/source",
+    "-I/mnt/v/masseffect/me1-sw2/out/codex-imports/final",
+    "-I/mnt/v/masseffect/me1-sw2/out/pd3-gen",
+    "-I/mnt/v/masseffect/me1-sw2/out/lift-gen",
+    "-c",
+    "/tmp/me1-build/t1931/providers/sw_heapwatch.c",
+    "-o",
+    "/tmp/me1-build/t1931/providers/sw_heapwatch.o",
+    "-MMD",
+    "-MF",
+    "/tmp/me1-build/t1931/providers/sw_heapwatch.d"
+  ],
+  "compile_returncode": 0,
+  "sources": [
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "a20c8f8524e1202002bc9760444017926b906eaf",
+      "git_path": "scripts/t1931/frozen/tmp/me1-build/t1931/providers/sw_heapwatch.c",
+      "git_blob_oid": "d65557f68640ba6d38ce2272c1f215044e4e06ce",
+      "git_blob_sha256": "808e3adbac3755b8819c7bc583a4853e69d58493515bf63f4d9af323ce899e63",
+      "local_path": "/tmp/me1-build/t1931/providers/sw_heapwatch.c",
+      "sha256_before": "808e3adbac3755b8819c7bc583a4853e69d58493515bf63f4d9af323ce899e63",
+      "sha256_after": "808e3adbac3755b8819c7bc583a4853e69d58493515bf63f4d9af323ce899e63"
+    }
+  ],
+  "headers": [],
+  "depfile": {
+    "path": "/tmp/me1-build/t1931/providers/sw_heapwatch.d",
+    "sha256": "cc15a477351db1881745da60af5940c156c1e36468960d2e913e7fef80aed1ef",
+    "headers_discovered": []
+  },
+  "transformations": [],
+  "object": {
+    "name": "sw_heapwatch.o",
+    "path": "/tmp/me1-build/t1931/providers/sw_heapwatch.o",
+    "sha256": "0209f8fda86e6e48f27148882609060e726bd62973b8d82e753d00d36dd88b65",
+    "size_bytes": 11368
+  },
+  "receipt_digest_sha256": "3099d15b0fa7dfb570cf2e2c70beb29cefe1fd762bd743a40553875576ea0095"
+}

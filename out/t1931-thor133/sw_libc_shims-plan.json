@@ -1,0 +1,64 @@
+{
+  "command": [
+    "aarch64-linux-gnu-gcc",
+    "-pthread",
+    "-I/home/icasula/e2-t1178-hle-thor/runtime/bare",
+    "-O2",
+    "-g",
+    "-w",
+    "-fshort-wchar",
+    "-DME1_HOST_BENCH",
+    "-DME1_HOST_ROOT=\"/data/local/tmp/me1-bank/game/\"",
+    "-I/home/icasula/e2-t1178-hle-thor/runtime/switch/source",
+    "-I/mnt/v/masseffect/me1-sw2/out/codex-imports/final",
+    "-I/mnt/v/masseffect/me1-sw2/out/pd3-gen",
+    "-I/mnt/v/masseffect/me1-sw2/out/lift-gen",
+    "-c",
+    "/tmp/me1-build/t1931/providers/sw_libc_shims.c",
+    "-o",
+    "/tmp/me1-build/t1931/providers/sw_libc_shims.o"
+  ],
+  "inputs": [
+    {
+      "git_path": "scripts/t1931/frozen/tmp/me1-build/t1931/providers/sw_libc_shims.c",
+      "local_path": "/tmp/me1-build/t1931/providers/sw_libc_shims.c",
+      "sha256": "f102676bf87c1148be3fd86564b7eded6478e7f519e59eed4a430315cfdccb7d"
+    },
+    {
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/bare/hle_call.h",
+      "local_path": "/home/icasula/e2-t1178-hle-thor/runtime/bare/hle_call.h",
+      "sha256": "eacb9e2308101960bbda05c887d890814bb64b9065e863b7d7e8707e0e6edeee"
+    },
+    {
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/bare/hle_service_locks.h",
+      "local_path": "/home/icasula/e2-t1178-hle-thor/runtime/bare/hle_service_locks.h",
+      "sha256": "32d9eb16079a912e458f60ff8c12158279b33a4ab1b3d7e57d9556a2b21e42a6"
+    },
+    {
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_sync.h",
+      "local_path": "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_sync.h",
+      "sha256": "c5e2d23b543f8c186edd75a5435942336f47e604195fab8d6c857b95064de3ad"
+    },
+    {
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_service_owner.h",
+      "local_path": "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_service_owner.h",
+      "sha256": "39322d4d41c9f9a7c6bf97684e42ea1889f3301b42362720fc0069b421804f3d"
+    },
+    {
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_wait_graph.h",
+      "local_path": "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_wait_graph.h",
+      "sha256": "eb855127c9b1c66cdf77bacd3276e0c4f46c702ddbbe065b2889f5d122284804"
+    },
+    {
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/bare/lift_resolution_config.h",
+      "local_path": "/home/icasula/e2-t1178-hle-thor/runtime/bare/lift_resolution_config.h",
+      "sha256": "b8a3d5c81244e5fc01b3dd20e22083123b0c708ab066798f629e823bd5b30426"
+    },
+    {
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/bare/lift_resolution_log.h",
+      "local_path": "/home/icasula/e2-t1178-hle-thor/runtime/bare/lift_resolution_log.h",
+      "sha256": "4d412bc181f9d593addfda63587160240338e2efd84ad096dc35b8937746368c"
+    }
+  ],
+  "source": "/tmp/me1-build/t1931/providers/sw_libc_shims.c"
+}

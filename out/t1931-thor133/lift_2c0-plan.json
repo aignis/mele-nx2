@@ -1,0 +1,41 @@
+{
+  "command": [
+    "aarch64-linux-gnu-gcc",
+    "-pthread",
+    "-O2",
+    "-g",
+    "-Wall",
+    "-Wextra",
+    "-Wno-unused-parameter",
+    "-fshort-wchar",
+    "-DME1_HOST_BENCH",
+    "-I/home/icasula/e2-t1178-hle-thor/runtime/bare",
+    "-Iinclude",
+    "-I/home/icasula/e2-t1178-hle-thor/runtime/switch/source",
+    "-I/mnt/v/masseffect/me1-sw2/out/codex-imports/final",
+    "-I/mnt/v/masseffect/me1-sw2/out/pd3-gen",
+    "-DME1_HOST_REAL_OODLE",
+    "-c",
+    "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_2c0.c",
+    "-o",
+    "/tmp/me1-build/t1931/providers/lift_2c0.o"
+  ],
+  "inputs": [
+    {
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_2c0.c",
+      "local_path": "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_2c0.c",
+      "sha256": "0b062678fd6fc4bf9662230ec4925c46d523bbb2fe0b5d9d9875a485efacc694"
+    },
+    {
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_2c0.h",
+      "local_path": "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_2c0.h",
+      "sha256": "b6d49caa2779753b4ebd0786f3aef5bd4d185b2aa484008c32bad2ea4fb1b890"
+    },
+    {
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_affinity_policy.h",
+      "local_path": "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_affinity_policy.h",
+      "sha256": "b88c601f75cde0028847cab7694ae5ab8be4b3af55cc0d1974d2c74d8c3fbb97"
+    }
+  ],
+  "source": "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_2c0.c"
+}

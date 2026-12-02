@@ -1,0 +1,93 @@
+{
+  "schema_version": "2.0",
+  "producer_kind": "compile_wrapper",
+  "producer_tool": "compile_with_receipt.py",
+  "started_utc": "2026-12-02T08:13:31.718360Z",
+  "finished_utc": "2026-12-02T08:13:31.930352Z",
+  "duration_s": 0.212022,
+  "cwd": "/mnt/v/masseffect/wt-e1-native-compose",
+  "toolchain": {
+    "compiler_path": "aarch64-linux-gnu-gcc",
+    "compiler_realpath": "/usr/bin/aarch64-linux-gnu-gcc-13",
+    "compiler_sha256": "cd90adc7801f4595267f61a5d25bd3a0c6beb2f9f1f107ab919a97a12972dc9a",
+    "compiler_version": "aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+  },
+  "command": [
+    "aarch64-linux-gnu-gcc",
+    "-pthread",
+    "-O2",
+    "-g",
+    "-Wall",
+    "-Wextra",
+    "-Wno-unused-parameter",
+    "-fshort-wchar",
+    "-DME1_HOST_BENCH",
+    "-I/home/icasula/e2-t1178-hle-thor/runtime/bare",
+    "-Iinclude",
+    "-I/home/icasula/e2-t1178-hle-thor/runtime/switch/source",
+    "-I/mnt/v/masseffect/me1-sw2/out/codex-imports/final",
+    "-I/mnt/v/masseffect/me1-sw2/out/pd3-gen",
+    "-DME1_HOST_REAL_OODLE",
+    "-c",
+    "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_2c0.c",
+    "-o",
+    "/tmp/me1-build/t1931/providers/lift_2c0.o",
+    "-MMD",
+    "-MF",
+    "/tmp/me1-build/t1931/providers/lift_2c0.d"
+  ],
+  "compile_returncode": 0,
+  "sources": [
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "a20c8f8524e1202002bc9760444017926b906eaf",
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_2c0.c",
+      "git_blob_oid": "de0b132700fd5450cdc65eb340561992260294fe",
+      "git_blob_sha256": "0b062678fd6fc4bf9662230ec4925c46d523bbb2fe0b5d9d9875a485efacc694",
+      "local_path": "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_2c0.c",
+      "sha256_before": "0b062678fd6fc4bf9662230ec4925c46d523bbb2fe0b5d9d9875a485efacc694",
+      "sha256_after": "0b062678fd6fc4bf9662230ec4925c46d523bbb2fe0b5d9d9875a485efacc694"
+    }
+  ],
+  "headers": [
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "a20c8f8524e1202002bc9760444017926b906eaf",
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_2c0.h",
+      "git_blob_oid": "c84936e8e967713add1a0cd24464a599a731aec0",
+      "git_blob_sha256": "b6d49caa2779753b4ebd0786f3aef5bd4d185b2aa484008c32bad2ea4fb1b890",
+      "local_path": "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_2c0.h",
+      "sha256_before": "b6d49caa2779753b4ebd0786f3aef5bd4d185b2aa484008c32bad2ea4fb1b890",
+      "sha256_after": "b6d49caa2779753b4ebd0786f3aef5bd4d185b2aa484008c32bad2ea4fb1b890"
+    },
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "a20c8f8524e1202002bc9760444017926b906eaf",
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_affinity_policy.h",
+      "git_blob_oid": "b081ba3d324d5263bcb34da4d38cbe3de84591cc",
+      "git_blob_sha256": "b88c601f75cde0028847cab7694ae5ab8be4b3af55cc0d1974d2c74d8c3fbb97",
+      "local_path": "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_affinity_policy.h",
+      "sha256_before": "b88c601f75cde0028847cab7694ae5ab8be4b3af55cc0d1974d2c74d8c3fbb97",
+      "sha256_after": "b88c601f75cde0028847cab7694ae5ab8be4b3af55cc0d1974d2c74d8c3fbb97"
+    }
+  ],
+  "depfile": {
+    "path": "/tmp/me1-build/t1931/providers/lift_2c0.d",
+    "sha256": "2013b9ff34e6a842e8d87a816ea27862bbc83d6555e468b7eed3aa62662c759a",
+    "headers_discovered": [
+      "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_2c0.h",
+      "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_affinity_policy.h"
+    ]
+  },
+  "transformations": [],
+  "object": {
+    "name": "lift_2c0.o",
+    "path": "/tmp/me1-build/t1931/providers/lift_2c0.o",
+    "sha256": "e5728d74166bd1a5af40b7b202809b0a62b1993551ffb8a169524f84d71d496e",
+    "size_bytes": 11256
+  },
+  "receipt_digest_sha256": "27cb07fa8c8dd171e4c455fe9b3fb815c1fc1b5958d97b8eda9bcd374b71da32"
+}

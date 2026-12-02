@@ -1,0 +1,93 @@
+{
+  "schema_version": "2.0",
+  "producer_kind": "compile_wrapper",
+  "producer_tool": "compile_with_receipt.py",
+  "started_utc": "2026-12-02T08:14:24.999038Z",
+  "finished_utc": "2026-12-02T08:14:25.022678Z",
+  "duration_s": 0.023672,
+  "cwd": "/mnt/v/masseffect/wt-e1-native-compose",
+  "toolchain": {
+    "compiler_path": "aarch64-linux-gnu-gcc",
+    "compiler_realpath": "/usr/bin/aarch64-linux-gnu-gcc-13",
+    "compiler_sha256": "cd90adc7801f4595267f61a5d25bd3a0c6beb2f9f1f107ab919a97a12972dc9a",
+    "compiler_version": "aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+  },
+  "command": [
+    "aarch64-linux-gnu-gcc",
+    "-pthread",
+    "-O2",
+    "-g",
+    "-Wall",
+    "-Wextra",
+    "-Wno-unused-parameter",
+    "-fshort-wchar",
+    "-DME1_HOST_BENCH",
+    "-I/home/icasula/e2-t1178-hle-thor/runtime/bare",
+    "-Iinclude",
+    "-I/home/icasula/e2-t1178-hle-thor/runtime/switch/source",
+    "-I/mnt/v/masseffect/me1-sw2/out/codex-imports/final",
+    "-I/mnt/v/masseffect/me1-sw2/out/pd3-gen",
+    "-DME1_HOST_REAL_OODLE",
+    "-c",
+    "/tmp/me1-build/t1931/providers/sw_trampoline.S",
+    "-o",
+    "/tmp/me1-build/t1931/providers/sw_trampoline.o",
+    "-MMD",
+    "-MF",
+    "/tmp/me1-build/t1931/providers/sw_trampoline.d"
+  ],
+  "compile_returncode": 0,
+  "sources": [
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "a20c8f8524e1202002bc9760444017926b906eaf",
+      "git_path": "scripts/t1931/frozen/tmp/me1-build/t1931/providers/sw_trampoline.S",
+      "git_blob_oid": "d0307fcca29c299f0f0544e590c695b10b8f2ab6",
+      "git_blob_sha256": "56d1c24057bf7046e4945fdd01d61d99e8d797194d3f1fbdfeb3b15e0164a95e",
+      "local_path": "/tmp/me1-build/t1931/providers/sw_trampoline.S",
+      "sha256_before": "56d1c24057bf7046e4945fdd01d61d99e8d797194d3f1fbdfeb3b15e0164a95e",
+      "sha256_after": "56d1c24057bf7046e4945fdd01d61d99e8d797194d3f1fbdfeb3b15e0164a95e"
+    }
+  ],
+  "headers": [
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "a20c8f8524e1202002bc9760444017926b906eaf",
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/bare/guest_context_asm.h",
+      "git_blob_oid": "e469c5ccca07bdfb360504d1d7e5c2e821ea1d5e",
+      "git_blob_sha256": "ac0861b220f1fcf1d4c60c723ed8ce542c6c8ce582270d97baaab073c3d103b4",
+      "local_path": "/home/icasula/e2-t1178-hle-thor/runtime/bare/guest_context_asm.h",
+      "sha256_before": "ac0861b220f1fcf1d4c60c723ed8ce542c6c8ce582270d97baaab073c3d103b4",
+      "sha256_after": "ac0861b220f1fcf1d4c60c723ed8ce542c6c8ce582270d97baaab073c3d103b4"
+    },
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "a20c8f8524e1202002bc9760444017926b906eaf",
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/bare/hle_call.h",
+      "git_blob_oid": "872853b022f18a1a507d437e1e3de4ad975a4c77",
+      "git_blob_sha256": "eacb9e2308101960bbda05c887d890814bb64b9065e863b7d7e8707e0e6edeee",
+      "local_path": "/home/icasula/e2-t1178-hle-thor/runtime/bare/hle_call.h",
+      "sha256_before": "eacb9e2308101960bbda05c887d890814bb64b9065e863b7d7e8707e0e6edeee",
+      "sha256_after": "eacb9e2308101960bbda05c887d890814bb64b9065e863b7d7e8707e0e6edeee"
+    }
+  ],
+  "depfile": {
+    "path": "/tmp/me1-build/t1931/providers/sw_trampoline.d",
+    "sha256": "3cd09dab2c8500029b93d69398f9b4d2aa7700e41c43876527d55a21e15624ca",
+    "headers_discovered": [
+      "/home/icasula/e2-t1178-hle-thor/runtime/bare/guest_context_asm.h",
+      "/home/icasula/e2-t1178-hle-thor/runtime/bare/hle_call.h"
+    ]
+  },
+  "transformations": [],
+  "object": {
+    "name": "sw_trampoline.o",
+    "path": "/tmp/me1-build/t1931/providers/sw_trampoline.o",
+    "sha256": "eea7d56be79c9db9d86de6009fb0fe5971f10d0ea2066fd6701f31aa6cc3cd36",
+    "size_bytes": 7968
+  },
+  "receipt_digest_sha256": "50ebd0e886edd0a0d5e36d35fd1d52d89e1f6837332062a4b030eda2cb96142b"
+}

@@ -1,0 +1,41 @@
+{
+  "command": [
+    "aarch64-linux-gnu-gcc",
+    "-pthread",
+    "-O2",
+    "-g",
+    "-Wall",
+    "-Wextra",
+    "-Wno-unused-parameter",
+    "-fshort-wchar",
+    "-DME1_HOST_BENCH",
+    "-I/home/icasula/e2-t1178-hle-thor/runtime/bare",
+    "-Iinclude",
+    "-I/home/icasula/e2-t1178-hle-thor/runtime/switch/source",
+    "-I/mnt/v/masseffect/me1-sw2/out/codex-imports/final",
+    "-I/mnt/v/masseffect/me1-sw2/out/pd3-gen",
+    "-DME1_HOST_REAL_OODLE",
+    "-c",
+    "/tmp/me1-build/t1931/providers/sw_trampoline.S",
+    "-o",
+    "/tmp/me1-build/t1931/providers/sw_trampoline.o"
+  ],
+  "inputs": [
+    {
+      "git_path": "scripts/t1931/frozen/tmp/me1-build/t1931/providers/sw_trampoline.S",
+      "local_path": "/tmp/me1-build/t1931/providers/sw_trampoline.S",
+      "sha256": "56d1c24057bf7046e4945fdd01d61d99e8d797194d3f1fbdfeb3b15e0164a95e"
+    },
+    {
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/bare/guest_context_asm.h",
+      "local_path": "/home/icasula/e2-t1178-hle-thor/runtime/bare/guest_context_asm.h",
+      "sha256": "ac0861b220f1fcf1d4c60c723ed8ce542c6c8ce582270d97baaab073c3d103b4"
+    },
+    {
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/bare/hle_call.h",
+      "local_path": "/home/icasula/e2-t1178-hle-thor/runtime/bare/hle_call.h",
+      "sha256": "eacb9e2308101960bbda05c887d890814bb64b9065e863b7d7e8707e0e6edeee"
+    }
+  ],
+  "source": "/tmp/me1-build/t1931/providers/sw_trampoline.S"
+}

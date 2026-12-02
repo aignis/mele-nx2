@@ -1,0 +1,35 @@
+{
+  "command": [
+    "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-g++",
+    "-O2",
+    "-std=gnu++14",
+    "-fno-exceptions",
+    "-fno-rtti",
+    "-fno-threadsafe-statics",
+    "-fno-strict-aliasing",
+    "-w",
+    "-DOOZ_HOST",
+    "-c",
+    "/home/icasula/e2-t1178-hle-thor/runtime/bare/ooz/ooz_glue.cpp",
+    "-o",
+    "/tmp/me1-build/t1931/providers/ooz_glue.o"
+  ],
+  "inputs": [
+    {
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/bare/ooz/ooz_glue.cpp",
+      "local_path": "/home/icasula/e2-t1178-hle-thor/runtime/bare/ooz/ooz_glue.cpp",
+      "sha256": "7dee9e8a10d9148c8618fe1adf3782aa41dbd926b66dc24c592a1c7969af4784"
+    },
+    {
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/bare/ooz/kraken.cpp",
+      "local_path": "/home/icasula/e2-t1178-hle-thor/runtime/bare/ooz/kraken.cpp",
+      "sha256": "e22bde428d517537a5c0cece1a13a8c02fab00ce4e1adff548bc131fc80c720c"
+    },
+    {
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/bare/ooz/stdafx.h",
+      "local_path": "/home/icasula/e2-t1178-hle-thor/runtime/bare/ooz/stdafx.h",
+      "sha256": "93de1ef89d5e22c241a80ae5e988ac06e580b2c5667fd06aa95a4baef496338f"
+    }
+  ],
+  "source": "/home/icasula/e2-t1178-hle-thor/runtime/bare/ooz/ooz_glue.cpp"
+}

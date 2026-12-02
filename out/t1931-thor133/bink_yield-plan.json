@@ -1,0 +1,31 @@
+{
+  "command": [
+    "aarch64-linux-gnu-gcc",
+    "-pthread",
+    "-O2",
+    "-g",
+    "-Wall",
+    "-Wextra",
+    "-Wno-unused-parameter",
+    "-fshort-wchar",
+    "-DME1_HOST_BENCH",
+    "-I/home/icasula/e2-t1178-hle-thor/runtime/bare",
+    "-Iinclude",
+    "-I/home/icasula/e2-t1178-hle-thor/runtime/switch/source",
+    "-I/mnt/v/masseffect/me1-sw2/out/codex-imports/final",
+    "-I/mnt/v/masseffect/me1-sw2/out/pd3-gen",
+    "-DME1_HOST_REAL_OODLE",
+    "-c",
+    "/home/icasula/e2-t1178-hle-thor/runtime/bare/bink_yield.S",
+    "-o",
+    "/tmp/me1-build/t1931/providers/bink_yield.o"
+  ],
+  "inputs": [
+    {
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/bare/bink_yield.S",
+      "local_path": "/home/icasula/e2-t1178-hle-thor/runtime/bare/bink_yield.S",
+      "sha256": "ffa9a279427e67031b6fe357d30611cff00b11a88f65bc2aa66f725644f924ee"
+    }
+  ],
+  "source": "/home/icasula/e2-t1178-hle-thor/runtime/bare/bink_yield.S"
+}

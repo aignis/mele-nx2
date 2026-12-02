@@ -1,0 +1,177 @@
+{
+  "schema_version": "2.0",
+  "producer_kind": "compile_wrapper",
+  "producer_tool": "compile_with_receipt.py",
+  "started_utc": "2026-12-02T08:13:48.166403Z",
+  "finished_utc": "2026-12-02T08:13:48.789050Z",
+  "duration_s": 0.622676,
+  "cwd": "/mnt/v/masseffect/wt-e1-native-compose",
+  "toolchain": {
+    "compiler_path": "aarch64-linux-gnu-gcc",
+    "compiler_realpath": "/usr/bin/aarch64-linux-gnu-gcc-13",
+    "compiler_sha256": "cd90adc7801f4595267f61a5d25bd3a0c6beb2f9f1f107ab919a97a12972dc9a",
+    "compiler_version": "aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+  },
+  "command": [
+    "aarch64-linux-gnu-gcc",
+    "-pthread",
+    "-O2",
+    "-g",
+    "-Wall",
+    "-Wextra",
+    "-Wno-unused-parameter",
+    "-fshort-wchar",
+    "-DME1_HOST_BENCH",
+    "-I/home/icasula/e2-t1178-hle-thor/runtime/bare",
+    "-Iinclude",
+    "-I/home/icasula/e2-t1178-hle-thor/runtime/switch/source",
+    "-I/mnt/v/masseffect/me1-sw2/out/codex-imports/final",
+    "-I/mnt/v/masseffect/me1-sw2/out/pd3-gen",
+    "-DME1_HOST_REAL_OODLE",
+    "-c",
+    "/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_hle_io.c",
+    "-o",
+    "/tmp/me1-build/t1931/providers/lift_hle_io.o",
+    "-MMD",
+    "-MF",
+    "/tmp/me1-build/t1931/providers/lift_hle_io.d"
+  ],
+  "compile_returncode": 0,
+  "sources": [
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "a20c8f8524e1202002bc9760444017926b906eaf",
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_hle_io.c",
+      "git_blob_oid": "2fe97155376ff164aa43066af8f5adc5d49d153d",
+      "git_blob_sha256": "a7d2924c1694b1bab9329beb45b79ddf39f9befbeb0876cccc741a74c46fe2f2",
+      "local_path": "/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_hle_io.c",
+      "sha256_before": "a7d2924c1694b1bab9329beb45b79ddf39f9befbeb0876cccc741a74c46fe2f2",
+      "sha256_after": "a7d2924c1694b1bab9329beb45b79ddf39f9befbeb0876cccc741a74c46fe2f2"
+    }
+  ],
+  "headers": [
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "a20c8f8524e1202002bc9760444017926b906eaf",
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_hle_io.h",
+      "git_blob_oid": "247b9ade236e9b65cb75c0a7ea6dcaafa1cd6c16",
+      "git_blob_sha256": "eaa289c4abf7cd7dd5d5482fc58cd2c3107bcfb6c87b0b2050c09e806932ab0f",
+      "local_path": "/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_hle_io.h",
+      "sha256_before": "eaa289c4abf7cd7dd5d5482fc58cd2c3107bcfb6c87b0b2050c09e806932ab0f",
+      "sha256_after": "eaa289c4abf7cd7dd5d5482fc58cd2c3107bcfb6c87b0b2050c09e806932ab0f"
+    },
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "a20c8f8524e1202002bc9760444017926b906eaf",
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_audio_timing.h",
+      "git_blob_oid": "5772ce48956ca46fe7cc2667d4471487203a6d2f",
+      "git_blob_sha256": "acb211d63c0ba0b0d865521261e5c0fb1337c55401889df5ec2ab87d7945c987",
+      "local_path": "/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_audio_timing.h",
+      "sha256_before": "acb211d63c0ba0b0d865521261e5c0fb1337c55401889df5ec2ab87d7945c987",
+      "sha256_after": "acb211d63c0ba0b0d865521261e5c0fb1337c55401889df5ec2ab87d7945c987"
+    },
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "a20c8f8524e1202002bc9760444017926b906eaf",
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_audio_cadence.h",
+      "git_blob_oid": "0c8b0ee2019e6d134d4695c38e2376c6576675df",
+      "git_blob_sha256": "54dbc704bea901742a2fd8ace151f0445c7bd1ca9cacdc96561a6dd0132690d6",
+      "local_path": "/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_audio_cadence.h",
+      "sha256_before": "54dbc704bea901742a2fd8ace151f0445c7bd1ca9cacdc96561a6dd0132690d6",
+      "sha256_after": "54dbc704bea901742a2fd8ace151f0445c7bd1ca9cacdc96561a6dd0132690d6"
+    },
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "a20c8f8524e1202002bc9760444017926b906eaf",
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_rumble.h",
+      "git_blob_oid": "7b85d741e3cf0ea53c6c4cb3d52868a9cd4267c5",
+      "git_blob_sha256": "cd958e0967dee9daff5dad15fb9bc950b94824a47d941c98f40b76cbbdd26329",
+      "local_path": "/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_rumble.h",
+      "sha256_before": "cd958e0967dee9daff5dad15fb9bc950b94824a47d941c98f40b76cbbdd26329",
+      "sha256_after": "cd958e0967dee9daff5dad15fb9bc950b94824a47d941c98f40b76cbbdd26329"
+    },
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "a20c8f8524e1202002bc9760444017926b906eaf",
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_sync.h",
+      "git_blob_oid": "ea544843a0571c35fb0e8b5368e252e817af8b1f",
+      "git_blob_sha256": "c5e2d23b543f8c186edd75a5435942336f47e604195fab8d6c857b95064de3ad",
+      "local_path": "/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_sync.h",
+      "sha256_before": "c5e2d23b543f8c186edd75a5435942336f47e604195fab8d6c857b95064de3ad",
+      "sha256_after": "c5e2d23b543f8c186edd75a5435942336f47e604195fab8d6c857b95064de3ad"
+    },
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "a20c8f8524e1202002bc9760444017926b906eaf",
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_service_owner.h",
+      "git_blob_oid": "495dab61c9ae269071c22c2a31a77ffe2a28fc13",
+      "git_blob_sha256": "39322d4d41c9f9a7c6bf97684e42ea1889f3301b42362720fc0069b421804f3d",
+      "local_path": "/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_service_owner.h",
+      "sha256_before": "39322d4d41c9f9a7c6bf97684e42ea1889f3301b42362720fc0069b421804f3d",
+      "sha256_after": "39322d4d41c9f9a7c6bf97684e42ea1889f3301b42362720fc0069b421804f3d"
+    },
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "a20c8f8524e1202002bc9760444017926b906eaf",
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_wait_graph.h",
+      "git_blob_oid": "2e21447699e3bcc716ca63da46c02b8bbbd0801c",
+      "git_blob_sha256": "eb855127c9b1c66cdf77bacd3276e0c4f46c702ddbbe065b2889f5d122284804",
+      "local_path": "/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_wait_graph.h",
+      "sha256_before": "eb855127c9b1c66cdf77bacd3276e0c4f46c702ddbbe065b2889f5d122284804",
+      "sha256_after": "eb855127c9b1c66cdf77bacd3276e0c4f46c702ddbbe065b2889f5d122284804"
+    },
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "a20c8f8524e1202002bc9760444017926b906eaf",
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t72-all-in-one/runtime/switch/source/overlay.h",
+      "git_blob_oid": "2256eaa3fc666141f7f26e3bd01ced4d792140cf",
+      "git_blob_sha256": "1b516a80169d42a89f2fe4e6795703d22f3dc90650fd1ed4942987993ea46a19",
+      "local_path": "/home/icasula/e2-t72-all-in-one/runtime/switch/source/overlay.h",
+      "sha256_before": "1b516a80169d42a89f2fe4e6795703d22f3dc90650fd1ed4942987993ea46a19",
+      "sha256_after": "1b516a80169d42a89f2fe4e6795703d22f3dc90650fd1ed4942987993ea46a19"
+    },
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "a20c8f8524e1202002bc9760444017926b906eaf",
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_diag.h",
+      "git_blob_oid": "d3989b4ce0a8d8cb9408e39c334d0679710ab6e8",
+      "git_blob_sha256": "c706138a2dff48d5554f5f5f17c99222ebd212bb3aeb6792e4519da3e220aefc",
+      "local_path": "/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_diag.h",
+      "sha256_before": "c706138a2dff48d5554f5f5f17c99222ebd212bb3aeb6792e4519da3e220aefc",
+      "sha256_after": "c706138a2dff48d5554f5f5f17c99222ebd212bb3aeb6792e4519da3e220aefc"
+    }
+  ],
+  "depfile": {
+    "path": "/tmp/me1-build/t1931/providers/lift_hle_io.d",
+    "sha256": "2d39408301ca79f99898add05494c67a5c7bd71df6d6db1ab469a44d63a5f139",
+    "headers_discovered": [
+      "/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_hle_io.h",
+      "/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_audio_timing.h",
+      "/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_audio_cadence.h",
+      "/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_rumble.h",
+      "/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_sync.h",
+      "/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_service_owner.h",
+      "/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_wait_graph.h",
+      "/home/icasula/e2-t72-all-in-one/runtime/switch/source/overlay.h",
+      "/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_diag.h"
+    ]
+  },
+  "transformations": [],
+  "object": {
+    "name": "lift_hle_io.o",
+    "path": "/tmp/me1-build/t1931/providers/lift_hle_io.o",
+    "sha256": "777aa3a7a104500092d5dae113804740ed921178436728d1406a0b763405b1b9",
+    "size_bytes": 145728
+  },
+  "receipt_digest_sha256": "d267e3fe01b09c70aebf16fb52025bf45ec69437c09317959ff1c828da6fbb68"
+}

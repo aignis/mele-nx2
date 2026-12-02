@@ -1,0 +1,62 @@
+{
+  "command": [
+    "aarch64-linux-gnu-gcc",
+    "-pthread",
+    "-O2",
+    "-g",
+    "-Wall",
+    "-Wextra",
+    "-Wno-unused-parameter",
+    "-fshort-wchar",
+    "-DME1_HOST_BENCH",
+    "-I/home/icasula/e2-t1178-hle-thor/runtime/bare",
+    "-Iinclude",
+    "-I/home/icasula/e2-t1178-hle-thor/runtime/switch/source",
+    "-I/mnt/v/masseffect/me1-sw2/out/codex-imports/final",
+    "-I/mnt/v/masseffect/me1-sw2/out/pd3-gen",
+    "-DME1_HOST_REAL_OODLE",
+    "-fno-strict-aliasing",
+    "-c",
+    "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_pm4_queue.c",
+    "-o",
+    "/tmp/me1-build/t1931/providers/lift_pm4_queue.o"
+  ],
+  "inputs": [
+    {
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_pm4_queue.c",
+      "local_path": "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_pm4_queue.c",
+      "sha256": "624c6fa28f0d4686953d71afe54d54401a0f80dfaaa6eb1c7c5e217c83605084"
+    },
+    {
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_pm4_queue.h",
+      "local_path": "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_pm4_queue.h",
+      "sha256": "1aa68bc7e8c09612570cb48c22ee67a120369fe11f95b7338097186c4c160160"
+    },
+    {
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_sync.h",
+      "local_path": "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_sync.h",
+      "sha256": "c5e2d23b543f8c186edd75a5435942336f47e604195fab8d6c857b95064de3ad"
+    },
+    {
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_service_owner.h",
+      "local_path": "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_service_owner.h",
+      "sha256": "39322d4d41c9f9a7c6bf97684e42ea1889f3301b42362720fc0069b421804f3d"
+    },
+    {
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_wait_graph.h",
+      "local_path": "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_wait_graph.h",
+      "sha256": "eb855127c9b1c66cdf77bacd3276e0c4f46c702ddbbe065b2889f5d122284804"
+    },
+    {
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/bare/label_access.h",
+      "local_path": "/home/icasula/e2-t1178-hle-thor/runtime/bare/label_access.h",
+      "sha256": "0549d76c01afb711136d2150655438e47bed05863e18f7496e5c225146191f4b"
+    },
+    {
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_guest_arena.h",
+      "local_path": "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_guest_arena.h",
+      "sha256": "4578bbf0db7907a2262619fa2e4e84969634d596a6c2942edb8059744af60aac"
+    }
+  ],
+  "source": "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_pm4_queue.c"
+}

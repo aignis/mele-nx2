@@ -1,0 +1,93 @@
+{
+  "schema_version": "2.0",
+  "producer_kind": "compile_wrapper",
+  "producer_tool": "compile_with_receipt.py",
+  "started_utc": "2026-12-02T08:13:29.783864Z",
+  "finished_utc": "2026-12-02T08:13:29.856465Z",
+  "duration_s": 0.072629,
+  "cwd": "/mnt/v/masseffect/wt-e1-native-compose",
+  "toolchain": {
+    "compiler_path": "aarch64-linux-gnu-gcc",
+    "compiler_realpath": "/usr/bin/aarch64-linux-gnu-gcc-13",
+    "compiler_sha256": "cd90adc7801f4595267f61a5d25bd3a0c6beb2f9f1f107ab919a97a12972dc9a",
+    "compiler_version": "aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+  },
+  "command": [
+    "aarch64-linux-gnu-gcc",
+    "-pthread",
+    "-O2",
+    "-g",
+    "-Wall",
+    "-Wextra",
+    "-Wno-unused-parameter",
+    "-fshort-wchar",
+    "-DME1_HOST_BENCH",
+    "-I/home/icasula/e2-t1178-hle-thor/runtime/bare",
+    "-Iinclude",
+    "-I/home/icasula/e2-t1178-hle-thor/runtime/switch/source",
+    "-I/mnt/v/masseffect/me1-sw2/out/codex-imports/final",
+    "-I/mnt/v/masseffect/me1-sw2/out/pd3-gen",
+    "-DME1_HOST_REAL_OODLE",
+    "-c",
+    "/home/icasula/e2-t1178-hle-thor/runtime/bare/guest_context.c",
+    "-o",
+    "/tmp/me1-build/t1931/providers/guest_context.o",
+    "-MMD",
+    "-MF",
+    "/tmp/me1-build/t1931/providers/guest_context.d"
+  ],
+  "compile_returncode": 0,
+  "sources": [
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "a20c8f8524e1202002bc9760444017926b906eaf",
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/bare/guest_context.c",
+      "git_blob_oid": "c73eabb5f3582e240f177fe5fe6d9c232bd5a8d0",
+      "git_blob_sha256": "30f46fb21400660dd54f8a381abe975da86bebff7f34897e7c13fbb024f4871f",
+      "local_path": "/home/icasula/e2-t1178-hle-thor/runtime/bare/guest_context.c",
+      "sha256_before": "30f46fb21400660dd54f8a381abe975da86bebff7f34897e7c13fbb024f4871f",
+      "sha256_after": "30f46fb21400660dd54f8a381abe975da86bebff7f34897e7c13fbb024f4871f"
+    }
+  ],
+  "headers": [
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "a20c8f8524e1202002bc9760444017926b906eaf",
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/bare/guest_context.h",
+      "git_blob_oid": "c5591f62005bef073909eba05758eb87e3696ef7",
+      "git_blob_sha256": "e169e474f36e5912a0b8cc39d838542344ade2e80fb5e92374ee5a6443894270",
+      "local_path": "/home/icasula/e2-t1178-hle-thor/runtime/bare/guest_context.h",
+      "sha256_before": "e169e474f36e5912a0b8cc39d838542344ade2e80fb5e92374ee5a6443894270",
+      "sha256_after": "e169e474f36e5912a0b8cc39d838542344ade2e80fb5e92374ee5a6443894270"
+    },
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "a20c8f8524e1202002bc9760444017926b906eaf",
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/bare/guest_context_abi.h",
+      "git_blob_oid": "ad69c54e72c110cc4381122f0ee0e4b0bf75dc0b",
+      "git_blob_sha256": "0cf384106028e72b4c06b0b65e015082295f8e7492ec549593695c8243f89a7c",
+      "local_path": "/home/icasula/e2-t1178-hle-thor/runtime/bare/guest_context_abi.h",
+      "sha256_before": "0cf384106028e72b4c06b0b65e015082295f8e7492ec549593695c8243f89a7c",
+      "sha256_after": "0cf384106028e72b4c06b0b65e015082295f8e7492ec549593695c8243f89a7c"
+    }
+  ],
+  "depfile": {
+    "path": "/tmp/me1-build/t1931/providers/guest_context.d",
+    "sha256": "140bba72ce8567b9f6d2d72957b54867cc65adc06071d7a8d7a8222498218e5f",
+    "headers_discovered": [
+      "/home/icasula/e2-t1178-hle-thor/runtime/bare/guest_context.h",
+      "/home/icasula/e2-t1178-hle-thor/runtime/bare/guest_context_abi.h"
+    ]
+  },
+  "transformations": [],
+  "object": {
+    "name": "guest_context.o",
+    "path": "/tmp/me1-build/t1931/providers/guest_context.o",
+    "sha256": "ef8b241b55a19f6c013554f3c48ed5f6fbef75e83d4930449f125e5884fc901a",
+    "size_bytes": 9760
+  },
+  "receipt_digest_sha256": "d52a92e62b741792900868ebf3fee2ef7a03d6214be1dd303366ec773600b804"
+}

@@ -1,0 +1,66 @@
+{
+  "command": [
+    "aarch64-linux-gnu-gcc",
+    "-pthread",
+    "-I/home/icasula/e2-t1178-hle-thor/runtime/bare",
+    "-O2",
+    "-g",
+    "-w",
+    "-fshort-wchar",
+    "-DME1_HOST_BENCH",
+    "-DME1_HOST_ROOT=\"/data/local/tmp/me1-bank/game/\"",
+    "-I/home/icasula/e2-t1178-hle-thor/runtime/switch/source",
+    "-I/mnt/v/masseffect/me1-sw2/out/codex-imports/final",
+    "-I/mnt/v/masseffect/me1-sw2/out/pd3-gen",
+    "-I/mnt/v/masseffect/me1-sw2/out/lift-gen",
+    "-fno-strict-aliasing",
+    "-I/home/icasula/e2-t1178-hle-thor/runtime/bare/gnm",
+    "-c",
+    "/tmp/me1-build/t1931/providers/sw_gnm_driver.c",
+    "-o",
+    "/tmp/me1-build/t1931/providers/sw_gnm_driver.o"
+  ],
+  "inputs": [
+    {
+      "git_path": "scripts/t1931/frozen/tmp/me1-build/t1931/providers/sw_gnm_driver.c",
+      "local_path": "/tmp/me1-build/t1931/providers/sw_gnm_driver.c",
+      "sha256": "f7f87e7ec0ddf555c7f52e8f985c5bff42bf7d90786020bcfc38d318b17cfa08"
+    },
+    {
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_pm4_queue.h",
+      "local_path": "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_pm4_queue.h",
+      "sha256": "1aa68bc7e8c09612570cb48c22ee67a120369fe11f95b7338097186c4c160160"
+    },
+    {
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/bare/gnm/gnm_init_seq.h",
+      "local_path": "/home/icasula/e2-t1178-hle-thor/runtime/bare/gnm/gnm_init_seq.h",
+      "sha256": "f2716dd299884f2091fd5ecd7961e81d19a2340c7642516e16b516388ed5c221"
+    },
+    {
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/bare/label_access.h",
+      "local_path": "/home/icasula/e2-t1178-hle-thor/runtime/bare/label_access.h",
+      "sha256": "0549d76c01afb711136d2150655438e47bed05863e18f7496e5c225146191f4b"
+    },
+    {
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/bare/hle_service_locks.h",
+      "local_path": "/home/icasula/e2-t1178-hle-thor/runtime/bare/hle_service_locks.h",
+      "sha256": "32d9eb16079a912e458f60ff8c12158279b33a4ab1b3d7e57d9556a2b21e42a6"
+    },
+    {
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_sync.h",
+      "local_path": "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_sync.h",
+      "sha256": "c5e2d23b543f8c186edd75a5435942336f47e604195fab8d6c857b95064de3ad"
+    },
+    {
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_service_owner.h",
+      "local_path": "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_service_owner.h",
+      "sha256": "39322d4d41c9f9a7c6bf97684e42ea1889f3301b42362720fc0069b421804f3d"
+    },
+    {
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_wait_graph.h",
+      "local_path": "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_wait_graph.h",
+      "sha256": "eb855127c9b1c66cdf77bacd3276e0c4f46c702ddbbe065b2889f5d122284804"
+    }
+  ],
+  "source": "/tmp/me1-build/t1931/providers/sw_gnm_driver.c"
+}

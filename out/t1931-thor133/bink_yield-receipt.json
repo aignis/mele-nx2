@@ -1,0 +1,67 @@
+{
+  "schema_version": "2.0",
+  "producer_kind": "compile_wrapper",
+  "producer_tool": "compile_with_receipt.py",
+  "started_utc": "2026-12-02T08:13:27.472085Z",
+  "finished_utc": "2026-12-02T08:13:27.494398Z",
+  "duration_s": 0.022353,
+  "cwd": "/mnt/v/masseffect/wt-e1-native-compose",
+  "toolchain": {
+    "compiler_path": "aarch64-linux-gnu-gcc",
+    "compiler_realpath": "/usr/bin/aarch64-linux-gnu-gcc-13",
+    "compiler_sha256": "cd90adc7801f4595267f61a5d25bd3a0c6beb2f9f1f107ab919a97a12972dc9a",
+    "compiler_version": "aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+  },
+  "command": [
+    "aarch64-linux-gnu-gcc",
+    "-pthread",
+    "-O2",
+    "-g",
+    "-Wall",
+    "-Wextra",
+    "-Wno-unused-parameter",
+    "-fshort-wchar",
+    "-DME1_HOST_BENCH",
+    "-I/home/icasula/e2-t1178-hle-thor/runtime/bare",
+    "-Iinclude",
+    "-I/home/icasula/e2-t1178-hle-thor/runtime/switch/source",
+    "-I/mnt/v/masseffect/me1-sw2/out/codex-imports/final",
+    "-I/mnt/v/masseffect/me1-sw2/out/pd3-gen",
+    "-DME1_HOST_REAL_OODLE",
+    "-c",
+    "/home/icasula/e2-t1178-hle-thor/runtime/bare/bink_yield.S",
+    "-o",
+    "/tmp/me1-build/t1931/providers/bink_yield.o",
+    "-MMD",
+    "-MF",
+    "/tmp/me1-build/t1931/providers/bink_yield.d"
+  ],
+  "compile_returncode": 0,
+  "sources": [
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "a20c8f8524e1202002bc9760444017926b906eaf",
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/bare/bink_yield.S",
+      "git_blob_oid": "4c19d146ea32af00da898adcf40f8b3b0b46692b",
+      "git_blob_sha256": "ffa9a279427e67031b6fe357d30611cff00b11a88f65bc2aa66f725644f924ee",
+      "local_path": "/home/icasula/e2-t1178-hle-thor/runtime/bare/bink_yield.S",
+      "sha256_before": "ffa9a279427e67031b6fe357d30611cff00b11a88f65bc2aa66f725644f924ee",
+      "sha256_after": "ffa9a279427e67031b6fe357d30611cff00b11a88f65bc2aa66f725644f924ee"
+    }
+  ],
+  "headers": [],
+  "depfile": {
+    "path": "/tmp/me1-build/t1931/providers/bink_yield.d",
+    "sha256": "544c8f951d56c4d9e0cc80e533f367df279e9dc989d89b86cb55278cddc007f7",
+    "headers_discovered": []
+  },
+  "transformations": [],
+  "object": {
+    "name": "bink_yield.o",
+    "path": "/tmp/me1-build/t1931/providers/bink_yield.o",
+    "sha256": "8681de5bdaf0e1f62a245a41ed46d956d67f762fc7a0eaf47464adffc69aa68c",
+    "size_bytes": 2712
+  },
+  "receipt_digest_sha256": "2dd9f1cffa7418415da392ad826a2df450e3bb4d927a59aacd57c7fa6522fb8d"
+}

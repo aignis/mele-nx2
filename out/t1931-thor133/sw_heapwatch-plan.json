@@ -1,0 +1,29 @@
+{
+  "command": [
+    "aarch64-linux-gnu-gcc",
+    "-pthread",
+    "-I/home/icasula/e2-t1178-hle-thor/runtime/bare",
+    "-O2",
+    "-g",
+    "-w",
+    "-fshort-wchar",
+    "-DME1_HOST_BENCH",
+    "-DME1_HOST_ROOT=\"/data/local/tmp/me1-bank/game/\"",
+    "-I/home/icasula/e2-t1178-hle-thor/runtime/switch/source",
+    "-I/mnt/v/masseffect/me1-sw2/out/codex-imports/final",
+    "-I/mnt/v/masseffect/me1-sw2/out/pd3-gen",
+    "-I/mnt/v/masseffect/me1-sw2/out/lift-gen",
+    "-c",
+    "/tmp/me1-build/t1931/providers/sw_heapwatch.c",
+    "-o",
+    "/tmp/me1-build/t1931/providers/sw_heapwatch.o"
+  ],
+  "inputs": [
+    {
+      "git_path": "scripts/t1931/frozen/tmp/me1-build/t1931/providers/sw_heapwatch.c",
+      "local_path": "/tmp/me1-build/t1931/providers/sw_heapwatch.c",
+      "sha256": "808e3adbac3755b8819c7bc583a4853e69d58493515bf63f4d9af323ce899e63"
+    }
+  ],
+  "source": "/tmp/me1-build/t1931/providers/sw_heapwatch.c"
+}

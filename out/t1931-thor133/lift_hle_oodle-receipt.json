@@ -1,0 +1,67 @@
+{
+  "schema_version": "2.0",
+  "producer_kind": "compile_wrapper",
+  "producer_tool": "compile_with_receipt.py",
+  "started_utc": "2026-12-02T08:13:49.236547Z",
+  "finished_utc": "2026-12-02T08:13:49.430836Z",
+  "duration_s": 0.194334,
+  "cwd": "/mnt/v/masseffect/wt-e1-native-compose",
+  "toolchain": {
+    "compiler_path": "aarch64-linux-gnu-gcc",
+    "compiler_realpath": "/usr/bin/aarch64-linux-gnu-gcc-13",
+    "compiler_sha256": "cd90adc7801f4595267f61a5d25bd3a0c6beb2f9f1f107ab919a97a12972dc9a",
+    "compiler_version": "aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+  },
+  "command": [
+    "aarch64-linux-gnu-gcc",
+    "-pthread",
+    "-O2",
+    "-g",
+    "-Wall",
+    "-Wextra",
+    "-Wno-unused-parameter",
+    "-fshort-wchar",
+    "-DME1_HOST_BENCH",
+    "-I/home/icasula/e2-t1178-hle-thor/runtime/bare",
+    "-Iinclude",
+    "-I/home/icasula/e2-t1178-hle-thor/runtime/switch/source",
+    "-I/mnt/v/masseffect/me1-sw2/out/codex-imports/final",
+    "-I/mnt/v/masseffect/me1-sw2/out/pd3-gen",
+    "-DME1_HOST_REAL_OODLE",
+    "-c",
+    "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_hle_oodle.c",
+    "-o",
+    "/tmp/me1-build/t1931/providers/lift_hle_oodle.o",
+    "-MMD",
+    "-MF",
+    "/tmp/me1-build/t1931/providers/lift_hle_oodle.d"
+  ],
+  "compile_returncode": 0,
+  "sources": [
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "a20c8f8524e1202002bc9760444017926b906eaf",
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_hle_oodle.c",
+      "git_blob_oid": "7101964712e9291b0f11669f1ef43900804d5f0f",
+      "git_blob_sha256": "c84036c13b85ff35779d6fa981bf85b654d1fb2f8733d5dd3432aed021c986c3",
+      "local_path": "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_hle_oodle.c",
+      "sha256_before": "c84036c13b85ff35779d6fa981bf85b654d1fb2f8733d5dd3432aed021c986c3",
+      "sha256_after": "c84036c13b85ff35779d6fa981bf85b654d1fb2f8733d5dd3432aed021c986c3"
+    }
+  ],
+  "headers": [],
+  "depfile": {
+    "path": "/tmp/me1-build/t1931/providers/lift_hle_oodle.d",
+    "sha256": "d2350dee5391963448db09aa9d7a0be0b71c8898ff7a25bc4b91bffc6e9b7f66",
+    "headers_discovered": []
+  },
+  "transformations": [],
+  "object": {
+    "name": "lift_hle_oodle.o",
+    "path": "/tmp/me1-build/t1931/providers/lift_hle_oodle.o",
+    "sha256": "84e0b457a2d796b6e814afc495a1c967f7d4061cee29346b17117209e72c09e8",
+    "size_bytes": 13560
+  },
+  "receipt_digest_sha256": "5a226f16e96430e90e346617742a3a51f70680cda0268dcef00d2b598a211914"
+}

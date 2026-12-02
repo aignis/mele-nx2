@@ -1,0 +1,76 @@
+{
+  "command": [
+    "aarch64-linux-gnu-gcc",
+    "-pthread",
+    "-O2",
+    "-g",
+    "-Wall",
+    "-Wextra",
+    "-Wno-unused-parameter",
+    "-fshort-wchar",
+    "-DME1_HOST_BENCH",
+    "-I/home/icasula/e2-t1178-hle-thor/runtime/bare",
+    "-Iinclude",
+    "-I/home/icasula/e2-t1178-hle-thor/runtime/switch/source",
+    "-I/mnt/v/masseffect/me1-sw2/out/codex-imports/final",
+    "-I/mnt/v/masseffect/me1-sw2/out/pd3-gen",
+    "-DME1_HOST_REAL_OODLE",
+    "-c",
+    "/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_hle_io.c",
+    "-o",
+    "/tmp/me1-build/t1931/providers/lift_hle_io.o"
+  ],
+  "inputs": [
+    {
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_hle_io.c",
+      "local_path": "/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_hle_io.c",
+      "sha256": "a7d2924c1694b1bab9329beb45b79ddf39f9befbeb0876cccc741a74c46fe2f2"
+    },
+    {
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_hle_io.h",
+      "local_path": "/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_hle_io.h",
+      "sha256": "eaa289c4abf7cd7dd5d5482fc58cd2c3107bcfb6c87b0b2050c09e806932ab0f"
+    },
+    {
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_audio_timing.h",
+      "local_path": "/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_audio_timing.h",
+      "sha256": "acb211d63c0ba0b0d865521261e5c0fb1337c55401889df5ec2ab87d7945c987"
+    },
+    {
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_audio_cadence.h",
+      "local_path": "/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_audio_cadence.h",
+      "sha256": "54dbc704bea901742a2fd8ace151f0445c7bd1ca9cacdc96561a6dd0132690d6"
+    },
+    {
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_rumble.h",
+      "local_path": "/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_rumble.h",
+      "sha256": "cd958e0967dee9daff5dad15fb9bc950b94824a47d941c98f40b76cbbdd26329"
+    },
+    {
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_sync.h",
+      "local_path": "/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_sync.h",
+      "sha256": "c5e2d23b543f8c186edd75a5435942336f47e604195fab8d6c857b95064de3ad"
+    },
+    {
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_service_owner.h",
+      "local_path": "/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_service_owner.h",
+      "sha256": "39322d4d41c9f9a7c6bf97684e42ea1889f3301b42362720fc0069b421804f3d"
+    },
+    {
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_wait_graph.h",
+      "local_path": "/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_wait_graph.h",
+      "sha256": "eb855127c9b1c66cdf77bacd3276e0c4f46c702ddbbe065b2889f5d122284804"
+    },
+    {
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t72-all-in-one/runtime/switch/source/overlay.h",
+      "local_path": "/home/icasula/e2-t72-all-in-one/runtime/switch/source/overlay.h",
+      "sha256": "1b516a80169d42a89f2fe4e6795703d22f3dc90650fd1ed4942987993ea46a19"
+    },
+    {
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_diag.h",
+      "local_path": "/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_diag.h",
+      "sha256": "c706138a2dff48d5554f5f5f17c99222ebd212bb3aeb6792e4519da3e220aefc"
+    }
+  ],
+  "source": "/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_hle_io.c"
+}

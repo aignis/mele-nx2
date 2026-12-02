@@ -1,0 +1,67 @@
+{
+  "schema_version": "2.0",
+  "producer_kind": "compile_wrapper",
+  "producer_tool": "compile_with_receipt.py",
+  "started_utc": "2026-12-02T08:13:28.737420Z",
+  "finished_utc": "2026-12-02T08:13:28.756069Z",
+  "duration_s": 0.018678,
+  "cwd": "/mnt/v/masseffect/wt-e1-native-compose",
+  "toolchain": {
+    "compiler_path": "aarch64-linux-gnu-gcc",
+    "compiler_realpath": "/usr/bin/aarch64-linux-gnu-gcc-13",
+    "compiler_sha256": "cd90adc7801f4595267f61a5d25bd3a0c6beb2f9f1f107ab919a97a12972dc9a",
+    "compiler_version": "aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+  },
+  "command": [
+    "aarch64-linux-gnu-gcc",
+    "-pthread",
+    "-O2",
+    "-g",
+    "-Wall",
+    "-Wextra",
+    "-Wno-unused-parameter",
+    "-fshort-wchar",
+    "-DME1_HOST_BENCH",
+    "-I/home/icasula/e2-t1178-hle-thor/runtime/bare",
+    "-Iinclude",
+    "-I/home/icasula/e2-t1178-hle-thor/runtime/switch/source",
+    "-I/mnt/v/masseffect/me1-sw2/out/codex-imports/final",
+    "-I/mnt/v/masseffect/me1-sw2/out/pd3-gen",
+    "-DME1_HOST_REAL_OODLE",
+    "-c",
+    "/home/icasula/e2-t1178-hle-thor/runtime/bare/guest_call.S",
+    "-o",
+    "/tmp/me1-build/t1931/providers/guest_call.o",
+    "-MMD",
+    "-MF",
+    "/tmp/me1-build/t1931/providers/guest_call.d"
+  ],
+  "compile_returncode": 0,
+  "sources": [
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "a20c8f8524e1202002bc9760444017926b906eaf",
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/bare/guest_call.S",
+      "git_blob_oid": "71ecb501766e88636643a50e66c2bb532c636253",
+      "git_blob_sha256": "e86c02cb319e6324ff99b7564a8a742fa3e978fec53a301fffc6023b5522db32",
+      "local_path": "/home/icasula/e2-t1178-hle-thor/runtime/bare/guest_call.S",
+      "sha256_before": "e86c02cb319e6324ff99b7564a8a742fa3e978fec53a301fffc6023b5522db32",
+      "sha256_after": "e86c02cb319e6324ff99b7564a8a742fa3e978fec53a301fffc6023b5522db32"
+    }
+  ],
+  "headers": [],
+  "depfile": {
+    "path": "/tmp/me1-build/t1931/providers/guest_call.d",
+    "sha256": "b77a900c91ea04a2d288bd1db8196b1cb36ea98947ce07abe0ca8dc2a67d267a",
+    "headers_discovered": []
+  },
+  "transformations": [],
+  "object": {
+    "name": "guest_call.o",
+    "path": "/tmp/me1-build/t1931/providers/guest_call.o",
+    "sha256": "7150fba56ef8f8e84e94c30882aba58642abbe7b77f4572b4348e0371d5e798e",
+    "size_bytes": 2688
+  },
+  "receipt_digest_sha256": "c7c7a98a7be63c0dad947b900352fc9a21cf6889ceb196262d72a70a41d00244"
+}

@@ -1,0 +1,67 @@
+{
+  "schema_version": "2.0",
+  "producer_kind": "compile_wrapper",
+  "producer_tool": "compile_with_receipt.py",
+  "started_utc": "2026-12-02T08:13:36.705131Z",
+  "finished_utc": "2026-12-02T08:13:36.724202Z",
+  "duration_s": 0.019102,
+  "cwd": "/mnt/v/masseffect/wt-e1-native-compose",
+  "toolchain": {
+    "compiler_path": "aarch64-linux-gnu-gcc",
+    "compiler_realpath": "/usr/bin/aarch64-linux-gnu-gcc-13",
+    "compiler_sha256": "cd90adc7801f4595267f61a5d25bd3a0c6beb2f9f1f107ab919a97a12972dc9a",
+    "compiler_version": "aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+  },
+  "command": [
+    "aarch64-linux-gnu-gcc",
+    "-pthread",
+    "-O2",
+    "-g",
+    "-Wall",
+    "-Wextra",
+    "-Wno-unused-parameter",
+    "-fshort-wchar",
+    "-DME1_HOST_BENCH",
+    "-I/home/icasula/e2-t1178-hle-thor/runtime/bare",
+    "-Iinclude",
+    "-I/home/icasula/e2-t1178-hle-thor/runtime/switch/source",
+    "-I/mnt/v/masseffect/me1-sw2/out/codex-imports/final",
+    "-I/mnt/v/masseffect/me1-sw2/out/pd3-gen",
+    "-DME1_HOST_REAL_OODLE",
+    "-c",
+    "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_dispatch_support.S",
+    "-o",
+    "/tmp/me1-build/t1931/providers/lift_dispatch_support.o",
+    "-MMD",
+    "-MF",
+    "/tmp/me1-build/t1931/providers/lift_dispatch_support.d"
+  ],
+  "compile_returncode": 0,
+  "sources": [
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "a20c8f8524e1202002bc9760444017926b906eaf",
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_dispatch_support.S",
+      "git_blob_oid": "91a74df9d853d43c7ed03a0c032d3cf0c5d2af11",
+      "git_blob_sha256": "2f8600d66973a89cf9fc162728d33f327b879b3f762887a320f26eae3c0c1959",
+      "local_path": "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_dispatch_support.S",
+      "sha256_before": "2f8600d66973a89cf9fc162728d33f327b879b3f762887a320f26eae3c0c1959",
+      "sha256_after": "2f8600d66973a89cf9fc162728d33f327b879b3f762887a320f26eae3c0c1959"
+    }
+  ],
+  "headers": [],
+  "depfile": {
+    "path": "/tmp/me1-build/t1931/providers/lift_dispatch_support.d",
+    "sha256": "657360f0c94c04f8efc9e623c2631f54ded50da99524ecd4e003c69b3d1791b3",
+    "headers_discovered": []
+  },
+  "transformations": [],
+  "object": {
+    "name": "lift_dispatch_support.o",
+    "path": "/tmp/me1-build/t1931/providers/lift_dispatch_support.o",
+    "sha256": "b65bbc27d6c86e2a9e9314540d700de7bf900674f8d9dbf43c34f524757a26ee",
+    "size_bytes": 2720
+  },
+  "receipt_digest_sha256": "d5b5afe8254d1d1f4418f9caf43aa4662b257d0cae1599c8bcafa9c35d9955ec"
+}

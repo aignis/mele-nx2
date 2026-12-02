@@ -15,7 +15,7 @@ for x in corpus: assert sha(x['baseline133']['path'])==x['baseline133']['sha256'
 names='main lift_sync lift_dispatch lift_videoout lift_equeue lift_pm4_queue lift_dispatch_support lift_cpu_fault lift_placeholders lift_guest_arena lift_hle_platform guest_call guest_context guest_context_asm dispatch_guest sw_trampoline lift_fast_libc bink_yield oodle_hle sw_libc_shims sw_libm_shims sw_heapwatch lift_threads lift_2c0 lift_spin_yield sw_threads_asm sw_gnm_driver lift_hle_io lift_rumble lift_heap lift_heap_core lift_hle_oodle ooz_glue'.split()
 cap=T/'capture.py';cap.write_text('import sys,json\nfrom pathlib import Path\nwith Path("/tmp/me1-build/t1931/commands.jsonl").open("a") as f:f.write(json.dumps(sys.argv[1:])+"\\n")\n')
 (T/'commands.jsonl').write_text('')
-cmd=['make','-f','Makefile','ROOT='+str(S),'ARTIFACT_ROOT='+str(R),'BUILD='+str(T/'providers'),'IO_HLE=1','HEAP=1','OODLE=1','HOST_ROOT=/data/local/tmp/me1-bank/game','CC=python3 '+str(cap)+' aarch64-linux-gnu-gcc','DKA_CXX=python3 '+str(cap)+' /opt/devkitpro/devkitA64/bin/aarch64-none-elf-g++']+[str(T/'providers'/(n+'.o')) for n in names]
+cmd=['make','-B','-f','Makefile','ROOT='+str(S),'ARTIFACT_ROOT='+str(R),'BUILD='+str(T/'providers'),'IO_HLE=1','HEAP=1','OODLE=1','HOST_ROOT=/data/local/tmp/me1-bank/game','CC=python3 '+str(cap)+' aarch64-linux-gnu-gcc','DKA_CXX=python3 '+str(cap)+' /opt/devkitpro/devkitA64/bin/aarch64-none-elf-g++']+[str(T/'providers'/(n+'.o')) for n in names]
 p=subprocess.run(cmd,cwd=S/'runtime/host',capture_output=True,text=True);(O/'prepare.log').write_text(p.stdout+p.stderr); assert p.returncode==0,(p.stdout+p.stderr)[-2500:]
 commands=[json.loads(l) for l in (T/'commands.jsonl').read_text().splitlines()]
 assert len(commands)==len(names),(len(commands),len(names))

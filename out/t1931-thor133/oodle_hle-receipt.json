@@ -1,0 +1,67 @@
+{
+  "schema_version": "2.0",
+  "producer_kind": "compile_wrapper",
+  "producer_tool": "compile_with_receipt.py",
+  "started_utc": "2026-12-02T08:14:06.400855Z",
+  "finished_utc": "2026-12-02T08:14:06.419880Z",
+  "duration_s": 0.019055,
+  "cwd": "/mnt/v/masseffect/wt-e1-native-compose",
+  "toolchain": {
+    "compiler_path": "aarch64-linux-gnu-gcc",
+    "compiler_realpath": "/usr/bin/aarch64-linux-gnu-gcc-13",
+    "compiler_sha256": "cd90adc7801f4595267f61a5d25bd3a0c6beb2f9f1f107ab919a97a12972dc9a",
+    "compiler_version": "aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+  },
+  "command": [
+    "aarch64-linux-gnu-gcc",
+    "-pthread",
+    "-O2",
+    "-g",
+    "-Wall",
+    "-Wextra",
+    "-Wno-unused-parameter",
+    "-fshort-wchar",
+    "-DME1_HOST_BENCH",
+    "-I/home/icasula/e2-t1178-hle-thor/runtime/bare",
+    "-Iinclude",
+    "-I/home/icasula/e2-t1178-hle-thor/runtime/switch/source",
+    "-I/mnt/v/masseffect/me1-sw2/out/codex-imports/final",
+    "-I/mnt/v/masseffect/me1-sw2/out/pd3-gen",
+    "-DME1_HOST_REAL_OODLE",
+    "-c",
+    "/home/icasula/e2-t1178-hle-thor/runtime/bare/oodle_hle.S",
+    "-o",
+    "/tmp/me1-build/t1931/providers/oodle_hle.o",
+    "-MMD",
+    "-MF",
+    "/tmp/me1-build/t1931/providers/oodle_hle.d"
+  ],
+  "compile_returncode": 0,
+  "sources": [
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "a20c8f8524e1202002bc9760444017926b906eaf",
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/bare/oodle_hle.S",
+      "git_blob_oid": "b9f76e557b3abc401f90fcc2087a4af8de2ac36c",
+      "git_blob_sha256": "155acf36e0cf2227acbc56093f22224fa99fd0f89e65dc61c06e8bc19c51eb5e",
+      "local_path": "/home/icasula/e2-t1178-hle-thor/runtime/bare/oodle_hle.S",
+      "sha256_before": "155acf36e0cf2227acbc56093f22224fa99fd0f89e65dc61c06e8bc19c51eb5e",
+      "sha256_after": "155acf36e0cf2227acbc56093f22224fa99fd0f89e65dc61c06e8bc19c51eb5e"
+    }
+  ],
+  "headers": [],
+  "depfile": {
+    "path": "/tmp/me1-build/t1931/providers/oodle_hle.d",
+    "sha256": "dfe2698c60ea55e4db54ce6dc518e951624c30d100fd85553a92cd74ca4ebca9",
+    "headers_discovered": []
+  },
+  "transformations": [],
+  "object": {
+    "name": "oodle_hle.o",
+    "path": "/tmp/me1-build/t1931/providers/oodle_hle.o",
+    "sha256": "a8137f8412c4d9edffa0c257f45fc7753c1a00a0d3a2a272fb8b3f2269c4c053",
+    "size_bytes": 2504
+  },
+  "receipt_digest_sha256": "33f7ce76bd52b1a889fdbd61f132c07eddb9e904d902a53c3035702d8fcf8d57"
+}

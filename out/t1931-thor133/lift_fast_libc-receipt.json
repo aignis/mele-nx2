@@ -1,0 +1,81 @@
+{
+  "schema_version": "2.0",
+  "producer_kind": "compile_wrapper",
+  "producer_tool": "compile_with_receipt.py",
+  "started_utc": "2026-12-02T08:13:40.259827Z",
+  "finished_utc": "2026-12-02T08:13:40.399406Z",
+  "duration_s": 0.139609,
+  "cwd": "/mnt/v/masseffect/wt-e1-native-compose",
+  "toolchain": {
+    "compiler_path": "aarch64-linux-gnu-gcc",
+    "compiler_realpath": "/usr/bin/aarch64-linux-gnu-gcc-13",
+    "compiler_sha256": "cd90adc7801f4595267f61a5d25bd3a0c6beb2f9f1f107ab919a97a12972dc9a",
+    "compiler_version": "aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+  },
+  "command": [
+    "aarch64-linux-gnu-gcc",
+    "-pthread",
+    "-O2",
+    "-g",
+    "-Wall",
+    "-Wextra",
+    "-Wno-unused-parameter",
+    "-fshort-wchar",
+    "-DME1_HOST_BENCH",
+    "-I/home/icasula/e2-t1178-hle-thor/runtime/bare",
+    "-Iinclude",
+    "-I/home/icasula/e2-t1178-hle-thor/runtime/switch/source",
+    "-I/mnt/v/masseffect/me1-sw2/out/codex-imports/final",
+    "-I/mnt/v/masseffect/me1-sw2/out/pd3-gen",
+    "-DME1_HOST_REAL_OODLE",
+    "-c",
+    "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_fast_libc.c",
+    "-o",
+    "/tmp/me1-build/t1931/providers/lift_fast_libc.o",
+    "-MMD",
+    "-MF",
+    "/tmp/me1-build/t1931/providers/lift_fast_libc.d"
+  ],
+  "compile_returncode": 0,
+  "sources": [
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "a20c8f8524e1202002bc9760444017926b906eaf",
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_fast_libc.c",
+      "git_blob_oid": "efee7bb976d873705b982480a3a0133b31eec192",
+      "git_blob_sha256": "3ed2f842a5fface03d774660652a2e074ed3193886488a7e9295552466d55367",
+      "local_path": "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_fast_libc.c",
+      "sha256_before": "3ed2f842a5fface03d774660652a2e074ed3193886488a7e9295552466d55367",
+      "sha256_after": "3ed2f842a5fface03d774660652a2e074ed3193886488a7e9295552466d55367"
+    }
+  ],
+  "headers": [
+    {
+      "origin": "git",
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "a20c8f8524e1202002bc9760444017926b906eaf",
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_videocore_invalidate.h",
+      "git_blob_oid": "e74aa89508bb20fa39bf3ebc3d343199c4c92b15",
+      "git_blob_sha256": "ce6b5f946faed45573137bec35f2f7aa90d291155c2a59e6a5b1ab22ff92f13c",
+      "local_path": "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_videocore_invalidate.h",
+      "sha256_before": "ce6b5f946faed45573137bec35f2f7aa90d291155c2a59e6a5b1ab22ff92f13c",
+      "sha256_after": "ce6b5f946faed45573137bec35f2f7aa90d291155c2a59e6a5b1ab22ff92f13c"
+    }
+  ],
+  "depfile": {
+    "path": "/tmp/me1-build/t1931/providers/lift_fast_libc.d",
+    "sha256": "92bc2b86e841653b24038c59323701425ff0323721446053f5bb819dd6eb4db2",
+    "headers_discovered": [
+      "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_videocore_invalidate.h"
+    ]
+  },
+  "transformations": [],
+  "object": {
+    "name": "lift_fast_libc.o",
+    "path": "/tmp/me1-build/t1931/providers/lift_fast_libc.o",
+    "sha256": "19243279f3dba42f7218e12e852b9e760b40338339f1616ed0f3cb212248615f",
+    "size_bytes": 25776
+  },
+  "receipt_digest_sha256": "07033eed046e7cc45360991f18152a1634e53add22c79089370da7a192a1e417"
+}

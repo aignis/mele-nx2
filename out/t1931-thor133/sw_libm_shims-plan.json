@@ -1,0 +1,34 @@
+{
+  "command": [
+    "aarch64-linux-gnu-gcc",
+    "-pthread",
+    "-I/home/icasula/e2-t1178-hle-thor/runtime/bare",
+    "-O2",
+    "-g",
+    "-w",
+    "-fshort-wchar",
+    "-DME1_HOST_BENCH",
+    "-DME1_HOST_ROOT=\"/data/local/tmp/me1-bank/game/\"",
+    "-I/home/icasula/e2-t1178-hle-thor/runtime/switch/source",
+    "-I/mnt/v/masseffect/me1-sw2/out/codex-imports/final",
+    "-I/mnt/v/masseffect/me1-sw2/out/pd3-gen",
+    "-I/mnt/v/masseffect/me1-sw2/out/lift-gen",
+    "-c",
+    "/tmp/me1-build/t1931/providers/sw_libm_shims.c",
+    "-o",
+    "/tmp/me1-build/t1931/providers/sw_libm_shims.o"
+  ],
+  "inputs": [
+    {
+      "git_path": "scripts/t1931/frozen/tmp/me1-build/t1931/providers/sw_libm_shims.c",
+      "local_path": "/tmp/me1-build/t1931/providers/sw_libm_shims.c",
+      "sha256": "1d05f6e1a952de546e3f5086e68bf231b5a4125b682f59131e122b619eeca61d"
+    },
+    {
+      "git_path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/bare/hle_call.h",
+      "local_path": "/home/icasula/e2-t1178-hle-thor/runtime/bare/hle_call.h",
+      "sha256": "eacb9e2308101960bbda05c887d890814bb64b9065e863b7d7e8707e0e6edeee"
+    }
+  ],
+  "source": "/tmp/me1-build/t1931/providers/sw_libm_shims.c"
+}
