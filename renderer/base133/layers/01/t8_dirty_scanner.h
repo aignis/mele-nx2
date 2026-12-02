@@ -2,7 +2,8 @@
 #pragma once
 #include "t400_metrics.h"
 #include "t8_diag_switches.h"
-#include <unordered_set>
+#include <unordered_map>
+#include "video_core/buffer_cache/range_set.h"
 
 #include <atomic>
 #include <array>
@@ -36,8 +37,6 @@ inline u64 t8_test_fresh_image_addr = 0;
 inline unsigned t8_test_fresh_image_checks = 0;
 #endif
 
-inline thread_local std::unordered_set<u64> t400_scanned_images;
-
 class DirtyScanner {
 public:
     static constexpr u64 PageBits = 12;
@@ -70,6 +69,8 @@ public:
     };
 
     struct Counters {
+        u64 scan_calls{};
+        u64 pages_visited{};
         u64 bytes_hashed{};
         u64 invalidations{};
         u64 gen_skips{};
@@ -101,13 +102,12 @@ public:
     void NotifyWrite(VAddr addr, u64 size) noexcept {
         if (!size || (IsOnGpuThread() && invalidating_from_scan)) return;
         MarkDirty(addr, size);
-        if (T8::Diag::Get(T8_DIAG_HASH) == T8_HASH_TRACKED)
-            g_ext_epoch.fetch_add(1, std::memory_order_release);
+        PublishImageWrite(addr, size);
     }
 
     void NotifyExternalChange() noexcept {
         for (auto& word : dirty_pages) word.store(~u64{0}, std::memory_order_release);
-        g_ext_epoch.fetch_add(1, std::memory_order_release);
+        PublishImageWrite(0, 0); // unknown range: conservatively forget all reviews
     }
 
     void OnUnmap(VAddr addr, u64 size) {
@@ -153,21 +153,30 @@ public:
         ++g_gen;
         ++T8::Diag::frame;
         ++scan_frame;
-        t400_scanned_images.clear();
+        scanned_images.clear();
     }
 
     void ScanImage(u64 uid, VAddr addr, u64 size) {
         AssertGpuThread("ScanImage");
-        static thread_local uint64_t revision = ~uint64_t{0};
+        // Mode revision and memoization belong to this scanner, not the thread.
+
         auto next = T8::Diag::hash_revision.load(std::memory_order_acquire);
-        if (revision != next) { revision=next; ++g_gen; t400_scanned_images.clear(); }
+        if (hash_revision != next) { hash_revision=next; ++g_gen; scanned_images.clear(); }
         auto mode=T8::Diag::Get(T8_DIAG_HASH);
         if (mode==T8_HASH_OFF || (mode==T8_HASH_SAMPLED && (T8::Diag::frame.load()%4)!=0)) return;
-        if (mode==T8_HASH_FULL) { ++g_gen; t400_scanned_images.clear(); }
+        if (mode==T8_HASH_FULL) { ++g_gen; scanned_images.clear(); }
         DrainPendingUnmaps();
         const u64 ext = g_ext_epoch.load(std::memory_order_acquire);
-        if (ext != last_ext) { last_ext = ext; ++g_gen; t400_scanned_images.clear(); }
-        if (!t400_scanned_images.insert(uid).second) return;
+        if (ext != last_ext) { last_ext = ext; ++g_gen; }
+        // Independent of ConsumeDirty and last_ext (a buffer Scan may consume both).
+        DrainImageWrites();
+        if (!size) return;
+        const auto it = scanned_images.find(uid);
+        if (it != scanned_images.end() && it->second.addr == addr && it->second.size == size)
+            return;
+        // Install before scanning: writes published during hash remain queued and
+        // remove this review on the next call, including a same-frame rewrite.
+        scanned_images[uid] = {addr, size};
         Scan(addr, size);
     }
 
@@ -177,6 +186,8 @@ public:
         }
         T8::Profile::Scope timer{T8::Profile::scan};
         AssertGpuThread("Scan");
+        ++flip_counters.scan_calls;
+        ++total_counters.scan_calls;
 
         const u64 ext = g_ext_epoch.load(std::memory_order_acquire);
         if (ext != last_ext) {
@@ -196,6 +207,8 @@ public:
         const u64 last_page = (end_addr - 1) & ~PageMask;
 
         for (u64 p = start_page;; p += PageSize) {
+            ++flip_counters.pages_visited;
+            ++total_counters.pages_visited;
             if (!IsPageReadable(p)) {
                 ++flip_counters.t8_scan_unmapped;
                 ++total_counters.t8_scan_unmapped;
@@ -230,6 +243,9 @@ public:
             if (entry.state == PageState::NEVER) ++T8::Profile::pages_never;
             else ++T8::Profile::pages_known_rehash;
             const u64 h = XXH3_64bits(PageHostPtr(p), PageSize);
+#ifdef T8_DIRTY_SCANNER_TEST
+            if (after_hash_hook) after_hash_hook(p);
+#endif
             entry.verified_frame = scan_frame;
             flip_counters.bytes_hashed += PageSize;
             total_counters.bytes_hashed += PageSize;
@@ -322,9 +338,62 @@ public:
 
 #ifdef T8_DIRTY_SCANNER_TEST
     std::function<void(VAddr, u64)> after_copy_sparse_hook;
+    std::function<void(VAddr)> after_hash_hook;
 #endif
 
 private:
+    struct ImageRange { VAddr addr; u64 size; };
+    static constexpr size_t MaxPendingImageWrites = 256;
+
+    // Bounded producer channel: no allocation in noexcept NotifyWrite. Overflow
+    // and arithmetic overflow preserve the old global-reset behaviour.
+    void PublishImageWrite(VAddr addr, u64 size) noexcept {
+        std::scoped_lock lk{image_writes_mutex};
+        if (!size || size > std::numeric_limits<u64>::max() - addr ||
+            pending_image_write_count == MaxPendingImageWrites) {
+            reset_image_reviews = true;
+            pending_image_write_count = 0;
+        } else if (!reset_image_reviews) {
+            pending_image_writes[pending_image_write_count++] = {addr, size};
+        }
+        g_ext_epoch.fetch_add(1, std::memory_order_release);
+        has_image_writes.store(true, std::memory_order_release);
+    }
+
+    void DrainImageWrites() {
+        if (!has_image_writes.load(std::memory_order_acquire)) return;
+        std::array<ImageRange, MaxPendingImageWrites> writes;
+        size_t count;
+        bool reset;
+        {
+            std::scoped_lock lk{image_writes_mutex};
+            count = pending_image_write_count;
+            std::copy_n(pending_image_writes.begin(), count, writes.begin());
+            reset = reset_image_reviews;
+            pending_image_write_count = 0;
+            reset_image_reviews = false;
+            has_image_writes.store(false, std::memory_order_release);
+        }
+        if (reset) { scanned_images.clear(); return; }
+        RangeSet changed;
+        for (size_t i = 0; i < count; ++i) {
+            // Hashes and invalidations cover whole pages. Shared-page aliases
+            // must lose their review even for a byte write outside their bytes.
+            const auto start = writes[i].addr & ~PageMask;
+            const auto end = writes[i].addr + writes[i].size;
+            if (end > std::numeric_limits<u64>::max() - PageMask) {
+                scanned_images.clear(); return;
+            }
+            changed.Add(start, ((end + PageMask) & ~PageMask) - start);
+        }
+        for (auto it = scanned_images.begin(); it != scanned_images.end();) {
+            const auto& r = it->second;
+            if (r.size > std::numeric_limits<u64>::max() - r.addr ||
+                changed.Intersects(r.addr, r.size)) it = scanned_images.erase(it);
+            else ++it;
+        }
+    }
+
     bool InvalidateFromScan(VAddr p) {
         struct Guard { bool& flag; Guard(bool& f):flag(f){flag=true;} ~Guard(){flag=false;} } guard{invalidating_from_scan};
         return invalidate_fn(rasterizer, p, PageSize);
@@ -430,7 +499,7 @@ private:
         for (const auto& r : ranges) {
             if (!r.size) {
                 for (auto& table : l1) table.reset();
-                t400_scanned_images.clear();
+                scanned_images.clear();
             } else {
                 ApplyUnmapReset(r.addr, r.size);
             }
@@ -439,7 +508,7 @@ private:
 
     void ApplyUnmapReset(VAddr addr, u64 size) {
         AssertGpuThread("ApplyUnmapReset");
-        t400_scanned_images.clear();
+        scanned_images.clear();
         if (!size) {
             return;
         }
@@ -481,6 +550,8 @@ private:
     std::vector<std::unique_ptr<L2Table>> l1;
     std::array<std::atomic<u64>, BitmapWords> dirty_pages{};
     bool invalidating_from_scan{};
+    std::unordered_map<u64, ImageRange> scanned_images;
+    u64 hash_revision{~u64{0}};
     u64 scan_frame{};
     u64 g_gen{1};
     u64 last_ext{0};
@@ -489,6 +560,11 @@ private:
 
     // Cross-thread notification channel only.
     std::atomic<u64> g_ext_epoch{0};
+    std::mutex image_writes_mutex;
+    std::array<ImageRange, MaxPendingImageWrites> pending_image_writes{};
+    size_t pending_image_write_count{};
+    bool reset_image_reviews{};
+    std::atomic<bool> has_image_writes{false};
     std::atomic<bool> has_pending_unmaps{false};
     std::mutex pending_unmaps_mutex;
     std::vector<UnmapRange> pending_unmaps;
