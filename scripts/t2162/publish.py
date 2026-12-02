@@ -27,6 +27,8 @@ changed=subprocess.check_output(['git','diff','--name-only',recipe['base_commit'
 remote=subprocess.check_output(['git','ls-remote','origin','refs/heads/entrega/t2162-mapped-ranges'],text=True).split()[0]
 assert remote==subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
 v=dict(task='T2162',status='PASS_TARGETED_EQUIVALENCE_AND_SWITCH',ready=True,branch='entrega/t2162-mapped-ranges',base_commit=recipe['base_commit'],source_commit=recipe['source_commit'],remote=remote,upstream=upstream,adaptation='Authorized size==0 return without callbacks preserves previous contract; remainder of method identical to upstream.',delta=[gp],bank=bank,objects=objects['objects'],supersedes='metadata/t2162/partial.json',limits=['Targeted CPU equivalence and four Switch consumers only; no global F2 PASS.', 'No local callers found; no measured CPU or physical performance benefit.', 'No complete Linux renderer build, graphics readback, NRO or Switch2 comparison.', '#5219 remains partial and #5277 pending; neither changed or declared complete.'],disk=dict(utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),C_free=shutil.disk_usage('C:/').free,V_free=shutil.disk_usage('V:/').free,wsl_df=subprocess.check_output(['wsl','-d','Ubuntu','--','df','-h','/'],text=True)))
+v['recipe_adaptation']='Liverpool forced t8_guest_memory.h normalized to frozen layer02; external and frozen SHA256 identical a872a75b814d3313946e7f52de0e4c885a4375cf248635e3e9a5c319c879541b.'
+v['limits'].append('Rebuild overlapping consumers from integrated sources before linking.')
 (O/'verification.json').write_text(json.dumps(v,indent=2))
-for name in ['verification.json','recipe.json','objects.json','bank/bank.json']:shutil.copy2(O/name,M/pathlib.Path(name).name)
+for name in ['verification.json','recipe.json','resume-recipe.json','objects.json','bank/bank.json']:shutil.copy2(O/name,M/pathlib.Path(name).name)
 print(v['status'],len(objects['objects']),bank['queries'])
