@@ -5,7 +5,7 @@ W=Path(__file__).resolve().parents[2];R=Path('/mnt/v/masseffect/me1-sw2');O=R/'o
 os.environ.update(GIT_DIR='/mnt/v/masseffect/me1-sw2/.git/worktrees/wt-e1-plan-runtime',GIT_COMMON_DIR='/mnt/v/masseffect/me1-sw2/.git',GIT_WORK_TREE=str(W))
 sys.path.insert(0,str(W/'scripts/t1987'));from compile_with_receipt import compile_with_receipt
 sys.path.insert(0,str(W/'scripts'));from cpu_abi import require
-sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def save(p,x):p.write_text(json.dumps(x,indent=2)+'\n')
 def run(cmd,log):
  with log.open('w') as f:subprocess.run(cmd,stdout=f,stderr=subprocess.STDOUT,check=True)
