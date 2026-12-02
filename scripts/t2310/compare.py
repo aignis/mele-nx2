@@ -26,3 +26,11 @@ f3=results['F3']['summary']['submitflip_s']['mean'];f1=results['F1']['summary'][
 report=dict(task='T2310',status='PASS_F3_THOR2_CPU_BANK_ONLY',rows=rows,primary_reference='F1',F3_delta_F1_percent=100*(f3/f1-1),F3_delta_F0_descriptive_percent=100*(f3/f0-1),runtime_inputs_identical_to_F1=len(retained),environment_differences=difference,manual_save_sha256=manual(O),absent=['F2: renderer THOR-2 not applicable; no equivalent CPU reference supplied.','F3 HLE/fast-HLE/lookup calls per frame: retired TLS counters unavailable to external reader; null is not zero.'],limits=['SubmitFlip requests, not rendered FPS or Switch physical performance.','Three stationary sampled windows; sequential boundary reads, actual elapsed denominator.','Differences against historical F0/F1a include the intervening phase changes; no isolated PF attribution.','No corpus/runtime changes; same F3 ELF7d26caaa.'])
 (O/'comparison.json').write_text(json.dumps(report,indent=2)+'\n')
 print(json.dumps({k:report[k] for k in ['status','F3_delta_F1_percent','F3_delta_F0_descriptive_percent','runtime_inputs_identical_to_F1']}));print(json.dumps(results['F3']['summary'],indent=2))
+
+proof=json.loads((O/'startup-proof.json').read_text());assert proof['originals_unchanged'] and proof['local_working_seed_unchanged'] and not proof['fatal_lines']
+assert proof['stop_reason']=='semantic_stability_complete'
+result=json.loads((O/'result.json').read_text());assert result['status']=='PASS_F3_THOR2_MEASURED'
+result['stable_seconds']=raw[-1]['witness']['monotonic']-raw[0]['witness']['monotonic']
+result['measurement_summary']=results['F3']['summary'];result['scope']='THOR-2 CPU bank:30s stabilization and3x60s stationary windows with typed restoration at every boundary. No graphics, physical Switch or isolated PF gain claim.'
+result['evidence_sha256']={name:sha(O/name) for name in ['snapshots.jsonl','results.json','comparison.json','top20.json','startup-proof.json','device/startup.log.gz','perf-raw.txt','cpu.perf']}
+(O/'result.json').write_text(json.dumps(result,indent=2)+'\n')
