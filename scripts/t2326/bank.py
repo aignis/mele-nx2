@@ -7,7 +7,7 @@ assert all(shutil.disk_usage(p).free>40*1024**3 for p in ['/mnt/c','/mnt/v','/tm
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 commands=[]
 def run(cmd):
- inputs={str(Path(a)):sha(a) for a in cmd if isinstance(a,str) and Path(a).is_file()}
+ inputs={str(Path(a)):sha(a) for i,a in enumerate(cmd) if isinstance(a,str) and Path(a).is_file() and (i==0 or Path(a).suffix in ['.c','.S','.py'])}
  p=subprocess.run(cmd,capture_output=True,text=True,timeout=120)
  if p.returncode: print(p.stdout,p.stderr,flush=True)
  p.check_returncode()
