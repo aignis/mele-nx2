@@ -325,3 +325,8 @@ F1 permanece sin ejecutar hasta paquete valido E2: consumidores TLS/main y dispa
 ## T2067: estado vigente tras integrar evidencias F1
 
 Integrados solo scripts/evidencias T2041 (ISA ae148736), T2044 (interpretacion d13ef12e) y T2049 (perfiles2d66ca11), sin sus historiales ni fuentes runtime. Las menciones a paquetes F1 aun bloqueados en las adendas importadas describen su fecha historica: T2048 ya entrego a E1 el paquete CPU enlazado y auditado, out/t2048-thor-f1/handoff.json; no se ha ejecutado ni medido F1 en T2067. La tabla Estado es la referencia actual: ISA PASS, medicion THOR-2 y banco sobre objetos Switch pendientes, sin PASS global de procedencia. Los perfiles F0/F1a interpretan CPU activa muestreada, no duracion bloqueada ni rendimiento fisico Switch. Candidata F1f1bd614c conservada. 3.2a se prepara aparte sobre F1a, con las cuatro puertas propias; no retrasa F1.
+
+
+## T2075: control strlen al borde
+
+El SIGSEGV T2065 no demuestra fallo con cadenas validas: el fixture dejaba42 en0xdfffffff sin NUL accesible y protegia guest+0xe0000000, pero exigia strlen=1. T2029 ya rechazo esa expectativa y893c19e3/T2031 separo positivos con A,NUL y vacio final del negativo sin terminador. El banco exacto Switch T2075 confirma ambos positivos por fast/fallback y UINT64_MAX directo para el negativo; el fallo integrado y fallback forzado ocurre en la misma instruccion ldrb del proveedor lento al leer el primer byte protegido. Solo cambia el fixture; objetos Switch, candidato y medicion Thor de05426a intactos. Receta y evidencia: scripts/t2075/run_bank.py, out/t2075-edge-diagnosis/. No implica PASS global de procedencia ni prueba de cadenas invalidas soportadas.
