@@ -12,7 +12,7 @@ pad=[x for x in lines if x.startswith('T1938_PAD_BUFFER')];selected+=pad[:3]
 (O/'startup-excerpt.log').write_text('\n'.join(selected)+'\n')
 (O/'trace-index.json').write_text(json.dumps(dict(task='T1938',milestone=13,trace=dict(path='device/startup.log.gz',sha256=sha(z),bytes=z.stat().st_size),uncompressed_sha256=sha(log),pad_buffer_count=len(pad),button_values=sorted(set(x.split('buttons=')[1].split()[0] for x in pad))),indent=2)+'\n')
 # Preserve exact JSON/log bytes, with compiled binaries and full traces outside Git.
-(D/'.gitattributes').write_bytes(b'* -text\n')
+(D/'.gitattributes').write_bytes(b'* -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol\n')
 files=[p for p in O.iterdir() if p.suffix in ['.json','.jsonl']]
 files += [O/x for x in ['main-build.log','sw_libc_shims-build.log','platform-build.log','roots-test.log','startup-excerpt.log','device-capabilities.txt']]
 for p in files:shutil.copyfile(p,D/p.name);assert sha(p)==sha(D/p.name)
