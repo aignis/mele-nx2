@@ -1,0 +1,130 @@
+{
+  "task": "T2125",
+  "status": "PASS",
+  "cases": [
+    {
+      "mode": "startup",
+      "rc": 124,
+      "seconds": 0.10097048300667666,
+      "stderr": "WATCHDOG_EXIT\n"
+    },
+    {
+      "mode": "sd",
+      "rc": 124,
+      "seconds": 0.1011304610001389,
+      "stderr": "WATCHDOG_EXIT\n"
+    },
+    {
+      "mode": "mount",
+      "rc": 124,
+      "seconds": 0.10092911399260629,
+      "stderr": "WATCHDOG_EXIT\n"
+    },
+    {
+      "mode": "open",
+      "rc": 124,
+      "seconds": 0.10093141200195532,
+      "stderr": "WATCHDOG_EXIT\n"
+    },
+    {
+      "mode": "console",
+      "rc": 124,
+      "seconds": 0.10101206999388523,
+      "stderr": "WATCHDOG_EXIT\n"
+    },
+    {
+      "mode": "query",
+      "rc": 124,
+      "seconds": 0.1009678919945145,
+      "stderr": "WATCHDOG_EXIT\n"
+    },
+    {
+      "mode": "stdio_lock",
+      "rc": 124,
+      "seconds": 0.1010444900020957,
+      "stderr": "WATCHDOG_EXIT\n"
+    },
+    {
+      "mode": "flush",
+      "rc": 124,
+      "seconds": 0.10106620499573182,
+      "stderr": "WATCHDOG_EXIT\n"
+    },
+    {
+      "mode": "sync",
+      "rc": 124,
+      "seconds": 0.1010479319957085,
+      "stderr": "WATCHDOG_EXIT\n"
+    },
+    {
+      "mode": "cleanup",
+      "rc": 124,
+      "seconds": 0.10087951700552367,
+      "stderr": "WATCHDOG_EXIT\n"
+    },
+    {
+      "mode": "service_cleanup",
+      "rc": 124,
+      "seconds": 0.100841079998645,
+      "stderr": "WATCHDOG_EXIT\n"
+    },
+    {
+      "mode": "normal",
+      "rc": 0,
+      "seconds": 0.0019178500078851357,
+      "stderr": ""
+    },
+    {
+      "mode": "init_error",
+      "rc": 0,
+      "seconds": 0.0006579809996765107,
+      "stderr": "T2125 ERROR stage=smInitialize\n"
+    },
+    {
+      "mode": "bootstrap_error",
+      "rc": 0,
+      "seconds": 0.0005646460049320012,
+      "stderr": "T2125 ERROR stage=watchdog_bootstrap\n"
+    }
+  ],
+  "commands": [
+    {
+      "command": [
+        "gcc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-pthread",
+        "-I/mnt/v/masseffect/wt-e1-plan-runtime/scripts/t2125/stub",
+        "/mnt/v/masseffect/wt-e1-plan-runtime/scripts/t2125/test.c",
+        "-o",
+        "/tmp/me1-build/t2125/test"
+      ],
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+        "-std=gnu11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-D__SWITCH__",
+        "-I/opt/devkitpro/libounce/include",
+        "-I/opt/devkitpro/portlibs/switch2/include",
+        "-fsyntax-only",
+        "/mnt/v/masseffect/wt-e1-plan-runtime/probe/sparse/source/main.c"
+      ],
+      "rc": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "scale": "45s watchdog sleep mapped to100ms in syscall mock; wrapper control flow unchanged",
+  "limits": "Host simulated blocking, not physical hardware timing. No NRO/FTP. Watchdog never calls stdio and remains armed until svcExitProcess."
+}
