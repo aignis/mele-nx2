@@ -1,0 +1,63 @@
+{
+  "task": "T2033",
+  "utc": "2026-12-02T14:38:53.741218+00:00",
+  "status": "READY_SINGLE_REVIEW_AND_ISA",
+  "source_integration_commit": "fea1d05837fb69e1f1e253ba177c9105d9c35e0b",
+  "scope": "F1 full1.1-1.5",
+  "artifacts": {
+    "F1-runtime-ME1.elf": {
+      "bytes": 408057184,
+      "sha256": "03b4e6204f7c5c8c60108df53e674f75ce0a25ce0014328078c6d9936c06cb11"
+    },
+    "F1-runtime-ME1-nx2.elf": {
+      "bytes": 408057184,
+      "sha256": "76e6b4fecbf9dd6572fec4387730c30a8018bd819cfd8ae4bec9457eace43771"
+    },
+    "F1-runtime-ME1.nro": {
+      "bytes": 182743096,
+      "sha256": "f1bd614cd22b1f17075a2597d787d57e10f24311e09ed67b5f638eeba02aa264"
+    },
+    "F1-runtime-ME1.map": {
+      "bytes": 26881800,
+      "sha256": "dacb6effc0a8de277df01e04201248901b3bc034bc5b29b7e1d424c23b1196da"
+    }
+  },
+  "selected_runtime_objects": 10,
+  "receipts_new": [
+    "objects/fea1d058/lift_dispatch.o.receipt.json",
+    "objects/fea1d058/lift_fast_libc.o.receipt.json"
+  ],
+  "activation": {
+    "status": "PASS_SWITCH_EFFECTIVE_ACTIVATION",
+    "object_sha256": "736d8013e2de8579d12550383a8eb64f17484103a330dd9f98cbf27ac7132144",
+    "compile_receipt_sha256": "36563510cdc2438e94d98c05c0c79e0545872067a3d4d4056d5b74661a0fd804",
+    "preprocessed_sha256": "a3bd908ba08e2782a66f0a05611108e1c6da969a353fa46ce318b261a4c32438",
+    "fixture_sha256": "456da22839f0d085071790eeaf714eff1e86e55094e98fa341ac12e83d86977d",
+    "cases": {
+      "unset": 1,
+      "0": 0,
+      "1": 1,
+      "bad": 0
+    },
+    "scope": "Exact effective Switch-preprocessed activation block executed as native fixture, tied to actual Switch compile command/object; not a Horizon execution claim",
+    "trace_veto_absent": true
+  },
+  "directed_banks": "T2030: eight Linux objects same production sources, T2013 PASS; T2020 explicit activation and corrected T2031 edges PASS. Linux default78 is Switch guard difference, not Switch regression.",
+  "gates": {
+    "link": "PASS",
+    "check_nro": "PASS",
+    "QEMU64": "PASS",
+    "zero_pf_bridge": "PASS",
+    "structural_startup": "PASS",
+    "review": "PENDING",
+    "ISA": "PENDING",
+    "Thor2": "PENDING_BEFORE_FTP"
+  },
+  "F1a_preserved": true,
+  "FTP": false,
+  "global_provenance": "PARTIAL: inherited corpus generator version remains unaccredited",
+  "disk_free_bytes": {
+    "C": 249971810304,
+    "V": 292397252608
+  }
+}

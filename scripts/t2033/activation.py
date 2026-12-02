@@ -1,0 +1,10 @@
+﻿from pathlib import Path
+import json,subprocess,hashlib
+R=Path('/mnt/v/masseffect/me1-sw2');O=R/'out/t2033-f1';r=json.loads((O/'objects/fea1d058/lift_dispatch.o.receipt.json').read_text());cc=r['command'][:];target=O/'activation.i';cc[cc.index('-o')+1]=str(target);cc[cc.index('-c')]='-E';p=subprocess.run(cc,capture_output=True,text=True);assert p.returncode==0,p.stderr
+s=target.read_text();start=s.index('const char *enabled=getenv("ME1_FAST_HLE");');end=s.index('lift_fast_heap_stats_ptr =',start);body=s[start:end];assert 'if (!enabled) enabled="1";' in body;assert 'lift_fast_hle_enabled=0;' not in body
+import re
+body='\n'.join(l for l in body.splitlines() if not l.startswith('#'))
+fixture='#define _POSIX_C_SOURCE 200809L\n#include <stdlib.h>\n#include <assert.h>\nunsigned lift_fast_hle_enabled;\nvoid init(void){'+body+'}\nint main(void){unsetenv("ME1_FAST_HLE");init();assert(lift_fast_hle_enabled==1);setenv("ME1_FAST_HLE","0",1);init();assert(lift_fast_hle_enabled==0);setenv("ME1_FAST_HLE","1",1);init();assert(lift_fast_hle_enabled==1);setenv("ME1_FAST_HLE","bad",1);init();assert(lift_fast_hle_enabled==0);}\n'
+f=O/'activation.c';f.write_text(fixture);exe=O/'activation-test';subprocess.run(['gcc',str(f),'-o',str(exe)],check=True);subprocess.run([str(exe)],check=True)
+obj=O/'objects/fea1d058/lift_dispatch.o';p=subprocess.run(['/opt/devkitpro/devkitA64/bin/aarch64-none-elf-objdump','-dr','--disassemble=lift_patch_imports',str(obj)],capture_output=True,text=True,check=True);(O/'activation-object.dis').write_text(p.stdout)
+h=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();(O/'activation.json').write_text(json.dumps(dict(status='PASS_SWITCH_EFFECTIVE_ACTIVATION',object_sha256=h(obj),compile_receipt_sha256=h(O/'objects/fea1d058/lift_dispatch.o.receipt.json'),preprocessed_sha256=h(target),fixture_sha256=h(f),cases={'unset':1,'0':0,'1':1,'bad':0},scope='Exact effective Switch-preprocessed activation block executed as native fixture, tied to actual Switch compile command/object; not a Horizon execution claim',trace_veto_absent=True),indent=2)+'\n');print('PASS_EFFECTIVE_SWITCH_DEFAULT_AND_OPTOUT')

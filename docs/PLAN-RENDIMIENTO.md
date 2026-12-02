@@ -73,7 +73,7 @@ F0 y F1a tienen las puertas tecnicas indicadas; preparacion posterior no autoriz
 | 1.2 - Sin profiler | Cero llamadas en ELF Switch y Thor | 9c44c637;71145828 | out/t1992-f1a/global-call-gate.json:43603762 instrucciones; out/t2000-thor-f1a/global-call-gate.json:41498311; cero bl pf_bridge. |
 | 1.3 - HLE y locks | Integrada en0f17de30; excluida F1a; pendiente aprobacion conjunto F1 | 0f17de30 | out/t1987-hle-routing/receipt.json y compose-recipe.json; retenida en integration/me1 sin reset ni reversion. |
 | 1.4 - Terminal y contadores | Delta c7546183 integrado T2019; bancos dirigidos PASS; fase pendiente de enlace/arranque/Thor | c7546183 | out/t1999-terminal-counters/receipt.json y compose-recipe.json; seleccionar los cinco objetos como conjunto, lift_dispatch.o sustituye la version T1987. |
-| 1.5 — Fast path y libc | Pendiente | — | Pendiente. |
+| 1.5 - Fast path/libc | Integraday objetos Switch PASS T2033; fase preparada, revision/ISA/THOR-2 pendientes | fea1d058 | out/t2033-f1/: dos objetos nuevos, activacion Switch por defecto y opt-out comprobados; enlace/check_nro/QEMU64/arranque PASS; metadata/t2030/: bancos dirigidos. |
 | 2.1 — Diagnóstico por objeto | Después de 1.2, E3 | — | Pendiente. |
 | 2.2 — Envíos y copias | Pendiente | — | Pendiente. |
 | 2.3 — Seis cambios shadPS4 | Aplicabilidad investigada en T1968; implementación pendiente | — | Ninguno acreditado como ya aplicado completo. 5240 necesita adaptar buckets; 5277 requiere RegionManager ausente. Mantener el orden y las pruebas individuales del plan. |
@@ -127,3 +127,7 @@ Renderer efectivo /tmp/me1-build/t1980/libvideocore.a; rasterizer real 8ab239535
 F1a queda fijada en57a7502b mas inputs acreditados T1992/T2000, solo1.1+1.2. NRO86534861 intacto. 0f17de30 se conserva como ancestro;1.3 permanece para F1 completa. Integradas evidencias T1995,T1997 y Thor T2000; conservadas T1980,T1985,T1988,T1998. La tabla T1998 anterior es historica; esta tabla Estado incorpora ISA y Thor posteriores.
 
 Traspaso1.4/1.5: tomar fuentes/recetas de entrega/1999-terminal-counters (1.4) y la entrega de produccion1.5 de E4 cuando sea aceptada; banco separado de E1 no sustituye produccion. Comparar deltas desde integration/me1 vigente, preservar1.3, integrar solo tareas aceptadas y registrar objetos efectivos y recibos incrementales. No componer candidato ni reutilizar el corte F1a para F1 completa. Pendientes aprobacion del conjunto F1 y sus puertas.
+
+## T2033: candidato F1 completo
+
+F1-runtime-ME1.nro:182743096 bytes, SHA256 f1bd614cd22b1f17075a2597d787d57e10f24311e09ed67b5f638eeba02aa264. Receta e inputs:out/t2033-f1/. Solo desde integration/me1/fea1d058, conserva1.3 y1.4 y aplica delta limpio59e6f053. Candidato para revision unica e ISA paralelas; THOR-2 antes de FTP. F1a86534861 conservado. No PASS global de procedencia por hueco heredado del corpus.
