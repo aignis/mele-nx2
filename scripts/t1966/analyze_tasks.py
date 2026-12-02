@@ -1,6 +1,6 @@
 from pathlib import Path
 import json,gzip,subprocess,bisect,collections,hashlib
-R=Path('/mnt/v/masseffect/me1-sw2');O=R/'out/t1966-thor-console-load';m=json.loads((O/'manifest.json').read_text());binary=m['binary']['path']
+R=Path('/mnt/v/masseffect/me1-sw2');O=R/'out/t1966-thor-1g';m=json.loads((O/'manifest.json').read_text());binary=m['binary']['path']
 lines=[]
 with gzip.open(O/'device/startup.log.gz','rt',errors='replace') as f:
  for line in f:

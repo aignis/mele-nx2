@@ -1,7 +1,7 @@
 """Expanded Thor-only layout over T1964; corpus, savedata and guards retained."""
 from pathlib import Path
 import sys,json,hashlib,subprocess,shutil,importlib.util,collections
-R=Path('/mnt/v/masseffect/me1-sw2');W=Path('/mnt/v/masseffect/wt-e1-native-compose');O=R/'out/t1966-thor-console-load';T=Path('/tmp/me1-build/t1966');C=sys.argv[1]
+R=Path('/mnt/v/masseffect/me1-sw2');W=Path('/mnt/v/masseffect/wt-e1-native-compose');O=R/'out/t1966-thor-1g';T=Path('/tmp/me1-build/t1966');C=sys.argv[1]
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 assert shutil.disk_usage('/mnt/c').free>40e9 and shutil.disk_usage('/mnt/v').free>40e9
 T.mkdir(parents=True,exist_ok=True);O.mkdir(exist_ok=True)
@@ -28,6 +28,7 @@ for name in ['main','heap_probe','lift_heap','task_probe','sw_libc_shims','lift_
  if name=='heap_probe':headers.append(('scripts/t1966/owners.h',str(W/'scripts/t1966/owners.h')))
  cc+=['-ffixed-x26','-ffixed-x28'] if name in ['heap_probe','task_probe'] else []
  cc[1:1]=['-I'+str(W/'scripts/t1966'),'-DME1_HOST_BENCH']
+ if name=='main':headers += [('scripts/t1966/'+n,str(W/'scripts/t1966'/n)) for n in ['witness.h','decode.h']]
  cc+=['-MMD','-MF',str(dep)]
  rec,rc,out,err=rw.compile_with_receipt(object_path=str(obj),receipt_path=str(O/(name+'-receipt.json')),command=cc,source_repo=str(R),source_commit=C,sources=[('scripts/t1966/'+name+'.c',str(src))],headers=headers,depfile=str(dep),depfile_repo_root=str(R));(O/(name+'-build.log')).write_text(out+err);assert rc==0,err
  for x in rec['sources']+rec['headers']:assert x['git_blob_sha256']==x['sha256_before']==x['sha256_after'],x

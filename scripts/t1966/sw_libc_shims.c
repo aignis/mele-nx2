@@ -20,18 +20,18 @@ extern void me1_time_yield(uint64_t);
 #if defined(ME1_FIOS_TEST)
 #define GUEST_SIZE 4096u
 #else
-#define GUEST_SIZE (5ull * 1024ull * 1024ull * 1024ull) /* 3.5 GB window (r89: 2 GB in P-D36, 1 GB in P-D35) */
+#define GUEST_SIZE (4ull * 1024ull * 1024ull * 1024ull) /* 3.5 GB window (r89: 2 GB in P-D36, 1 GB in P-D35) */
 #endif
 /* Guest layout (P-D35): heap and direct memory must NOT overlap each other, the thread
  * stacks (0x06000000+) or the game's direct mapping. Before this the heap started at
  * 0x03800000 with no upper bound and grew through both. */
 #if defined(__aarch64__)
 #define HEAP_OFF   0x10000000u /* malloc heap: 0x10000000..0x40000000 (768 MB) */
-#define HEAP_END   0x90001000ull
-#define DIRECT_OFF 0x90200000ull /* direct memory arena: 0x40000000..0xE0000000 (2.5 GB). r89: ME1 asks for a
+#define HEAP_END   0x50001000ull
+#define DIRECT_OFF 0x50200000ull /* direct memory arena: 0x40000000..0xE0000000 (2.5 GB). r89: ME1 asks for a
                                * 2 GB GPU pool (guest 0x1630deb); on failure it keeps a phantom pool at base 0
                                * and its textures overwrite the malloc heap. shadPS4 exposes ~4.7 GB. */
-#define DIRECT_END 0x140000000ull
+#define DIRECT_END 0x100000000ull
 #else /* host build of tools/check_hle_libc.py: its guest buffer is 96 MiB */
 #define HEAP_OFF   0x03800000u
 #define HEAP_END   0x05000000u

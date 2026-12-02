@@ -15,10 +15,10 @@ extern void t1964_task_free(uint64_t);
 extern void t1964_task_dump(const char*,int);
 static unsigned long long seq;
 #include "owners.h"
-static uint64_t caller(uint64_t sp){uint64_t q=0;if(!guest||sp>0x140000000ull-8)return 0;struct iovec a={&q,8},b={guest+sp,8};ssize_t n=process_vm_readv(getpid(),&a,1,&b,1,0);if(n<0&&errno==ENOSYS){int fd=open("/proc/self/mem",O_RDONLY);if(fd>=0){n=pread(fd,&q,8,(off_t)(uintptr_t)(guest+sp));close(fd);}}return n==8?q:0;}
+static uint64_t caller(uint64_t sp){uint64_t q=0;if(!guest||sp>0x100000000ull-8)return 0;struct iovec a={&q,8},b={guest+sp,8};ssize_t n=process_vm_readv(getpid(),&a,1,&b,1,0);if(n<0&&errno==ENOSYS){int fd=open("/proc/self/mem",O_RDONLY);if(fd>=0){n=pread(fd,&q,8,(off_t)(uintptr_t)(guest+sp));close(fd);}}return n==8?q:0;}
 static struct context enter(const char *route,const char *op,uint64_t size,uint64_t align,uint64_t sp){int saved=errno;struct context old=ctx;ctx=(struct context){route,op,size,align,sp,caller(sp),0,0};ctx.owner_caller=ctx.caller==0x164a28b?caller(sp+16):ctx.caller;errno=saved;return old;}
 struct walk {uint64_t largest,free,live,blocks;int valid;};
-static struct walk walk(const LiftHeap *h){struct walk w={0,0,0,0,1};if(h->mem!=guest||h->base>h->top||h->top>h->end||h->end>0x140000000ull){w.valid=0;return w;}uint64_t p=h->base;
+static struct walk walk(const LiftHeap *h){struct walk w={0,0,0,0,1};if(h->mem!=guest||h->base>h->top||h->top>h->end||h->end>0x100000000ull){w.valid=0;return w;}uint64_t p=h->base;
  while(p<h->top){if(++w.blocks>4000000||h->top-p<16){w.valid=0;break;}uint64_t v;memcpy(&v,h->mem+p,8);uint64_t n=v&~15ull;if(n<32||n>h->top-p){w.valid=0;break;}if(v&1)w.live+=n-16;else{w.free+=n;if(n>w.largest)w.largest=n;}p+=n;}
  if(w.free!=h->free_bytes||w.live!=h->live_bytes)w.valid=0;return w;}
 static void record(const char *core,LiftHeap *h,uint64_t n,uint64_t align,uint64_t ret,uintptr_t host_caller){

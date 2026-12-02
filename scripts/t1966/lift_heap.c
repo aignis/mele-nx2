@@ -57,7 +57,7 @@ static void trace_bad_heap_call(const char *op, uint64_t p, uint64_t n, const Li
 #if !defined(ME1_HOST_BENCH) || defined(__SWITCH__)
 #error Thor bank only
 #endif
-#define HEAP_LIMIT 0x90001000ull     /* start of the direct-memory arena */
+#define HEAP_LIMIT 0x50001000ull     /* start of the direct-memory arena */
 
 
 

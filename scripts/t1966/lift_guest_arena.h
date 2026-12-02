@@ -5,7 +5,7 @@
 #include <stdint.h>
 #include <stddef.h>
 
-#define LIFT_GUEST_SIZE  (5ull * 1024ull * 1024ull * 1024ull) /* = GUEST_SIZE in libc_shims.c / pd3_entry.c */
+#define LIFT_GUEST_SIZE  (4ull * 1024ull * 1024ull * 1024ull) /* = GUEST_SIZE in libc_shims.c / pd3_entry.c */
 #define LIFT_ARGS_OFF    0x02F00000u
 #define LIFT_STACK_OFF   0x02FB0000u
 #define LIFT_TLS_OFF     0x02FEF000u
