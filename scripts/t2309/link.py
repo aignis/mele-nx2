@@ -23,6 +23,8 @@ for x in objs['objects']:
  if any(y['git_path'].endswith(('guest_context.h','guest_context_abi.h','hle_call.h')) for y in rec['headers']) or x['member'] in ['guest_context.o','guest_context_asm.o']:
   runtime_abi.update(require([x['path']]))
 dump('cpu-abi.json',dict(corpus_dispatch=len(abi_report),runtime=runtime_abi,source_commit=objs['source_commit']))
+frozen=read(W/'metadata/tasks/T2190/recipe.json')['inputs']['switch']
+for x in frozen:assert sha(x['path'])==x['sha256'],x['path']
 m=read(R/'out/t2181-f2/link-command.json');cmd=[];replaced=[];seen=set()
 for t in m['command']:
  n=Path(t).name
@@ -57,7 +59,7 @@ gate=read(O/'global-call-gate.json');assert gate['pass_zero_calls'] and gate['pf
 q=read(R/'out/t2305-f3-semantic/qemu64.json');results=[]
 for i,row in enumerate(q['results']):
  qc=row['command'][:];target=O/('qemu-'+str(i)+'.bin');qc[-1]=str(target);run(qc,'qemu-'+str(i)+'.log');h=sha(target);assert h==row['output_sha256'];results.append(dict(command=qc,sha256=h,rc=0))
-dump('qemu.json',dict(status='PASS',cases=64,results=results,scope='Directed table-dispatch bank, not Horizon capture; T2290 real60s same-path bank reused'))
+dump('qemu.json',dict(status='PASS',cases=64,results=results,scope='Fresh F3 directed table-dispatch excerpts, not whole-harness equivalence or graphics'))
 artifacts={}
 for p in [raw,elf,nro,F/(T+'.map')]:shutil.copy2(p,O/p.name);artifacts[p.name]=dict(bytes=p.stat().st_size,sha256=sha(p))
 config=read(R/'out/t2181-f2/configuration.json');assert Path(config['asset']).read_bytes()==b'0\n';shutil.copy2(config['asset'],O/Path(config['asset']).name)
