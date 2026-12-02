@@ -1,0 +1,829 @@
+{
+  "task": "T2107",
+  "status": "DELIVERED_MINIMUM_CUT_WITH_PROVEN_IMPEDIMENT",
+  "ready": false,
+  "production_modified": false,
+  "assessment": {
+    "task": "T2107",
+    "base_commit": "17feab403969d90aca6a0e206d6b1325fe2f4a70",
+    "upstream_commit": "1cf28cbc96c062a255e25f319026d1eb86721237",
+    "patch_sha256": "36badff5b9cfe8815ae4fc031fbdfb6dd27c3d0e52cd3a445e8771da03adc885",
+    "status": "MINIMUM_COHERENT_CUT_REQUIRES_PORTABLE_SRT_LOWERING",
+    "ready": false,
+    "production_modified": false,
+    "sections": [
+      {
+        "upstream": "src/common/bit_array.h",
+        "local": "renderer/base133/base/common/bit_array.h",
+        "local_present": true,
+        "upstream_blob": "e2d111a1fe35d7f0a496a79acead9fddbdc2c0b5",
+        "sha256": "570683efb4e4eb5509e75421f4a0bab9a22fef59bd580cc78a1fd8810e03e106",
+        "hunks": [
+          {
+            "header": "-207,6 +207,32 @@ public:",
+            "exact_preimage_count": 1
+          }
+        ]
+      },
+      {
+        "upstream": "src/core/libraries/kernel/threads/pthread.cpp",
+        "local": "renderer/base133/base/core/libraries/kernel/threads/pthread.cpp",
+        "local_present": false,
+        "upstream_blob": "713dd1fed02c5732c90d854920ebf2340ac9b778",
+        "sha256": "d9b496624040120957c39e6ab05edf6a132125db455ae69df722a424c7d230b7",
+        "hunks": [
+          {
+            "header": "-273,6 +273,7 @@ static void* RunThread(void* arg) {",
+            "exact_preimage_count": 0
+          }
+        ]
+      },
+      {
+        "upstream": "src/shader_recompiler/backend/spirv/emit_spirv_context_get_set.cpp",
+        "local": "renderer/base133/base/shader_recompiler/backend/spirv/emit_spirv_context_get_set.cpp",
+        "local_present": true,
+        "upstream_blob": "415a268700b922d88d936e94ec20797790dc1550",
+        "sha256": "4916df8176949e0125cff38a5fab38a8a95cf76f06bb0dd0cdc27ac0c5094183",
+        "hunks": [
+          {
+            "header": "-62,12 +62,10 @@ Id EmitReadConst(EmitContext& ctx, IR::Inst* inst, Id addr, Id offset) {",
+            "exact_preimage_count": 1
+          },
+          {
+            "header": "-568,4 +566,8 @@ void EmitGetMaskLaneVariable(EmitContext&) {",
+            "exact_preimage_count": 1
+          }
+        ]
+      },
+      {
+        "upstream": "src/shader_recompiler/backend/spirv/emit_spirv_image.cpp",
+        "local": "renderer/base133/base/shader_recompiler/backend/spirv/emit_spirv_image.cpp",
+        "local_present": true,
+        "upstream_blob": "fc4bf4b0303e066cfc02c2c383b1c107d6c9be32",
+        "sha256": "15ed58642fef55e53472ddaf66f7f4be7c97062963361ba2eb59a6fbfa3e6059",
+        "hunks": [
+          {
+            "header": "-71,6 +71,10 @@ struct ImageOperands {",
+            "exact_preimage_count": 1
+          }
+        ]
+      },
+      {
+        "upstream": "src/shader_recompiler/backend/spirv/emit_spirv_instructions.h",
+        "local": "renderer/base133/base/shader_recompiler/backend/spirv/emit_spirv_instructions.h",
+        "local_present": true,
+        "upstream_blob": "defeda4104e733f25becac8b2b3c484f0d7908e3",
+        "sha256": "0ccc8ed2d2e18e12342f0843fd0527228b4a71ad25f7723731675dc97f2d3098",
+        "hunks": [
+          {
+            "header": "-119,6 +119,7 @@ Id EmitGetTessGenericAttribute(EmitContext& ctx, Id vertex_index, Id attr_index,",
+            "exact_preimage_count": 1
+          },
+          {
+            "header": "-426,6 +427,7 @@ Id EmitConvertU32U8(EmitContext& ctx, Id value);",
+            "exact_preimage_count": 1
+          }
+        ]
+      },
+      {
+        "upstream": "src/shader_recompiler/backend/spirv/spirv_emit_context.cpp",
+        "local": "renderer/base133/base/shader_recompiler/backend/spirv/spirv_emit_context.cpp",
+        "local_present": true,
+        "upstream_blob": "510d9999a1c73895841fe80fef2c0644ae4e41f8",
+        "sha256": "b2975223a9440a7b63fb21b2f946835b4a17ea58e3f8a8b625672a8fdce7326b",
+        "hunks": [
+          {
+            "header": "-981,8 +981,7 @@ void EmitContext::DefineImagesAndSamplers() {",
+            "exact_preimage_count": 2
+          },
+          {
+            "header": "-995,7 +994,8 @@ void EmitContext::DefineImagesAndSamplers() {",
+            "exact_preimage_count": 2
+          },
+          {
+            "header": "-1008,12 +1008,7 @@ void EmitContext::DefineImagesAndSamplers() {",
+            "exact_preimage_count": 2
+          }
+        ]
+      },
+      {
+        "upstream": "src/shader_recompiler/frontend/control_flow_graph.cpp",
+        "local": "renderer/base133/base/shader_recompiler/frontend/control_flow_graph.cpp",
+        "local_present": true,
+        "upstream_blob": "85a1c4b5913a912e11a3c4b4bed895708d812b20",
+        "sha256": "e2b7357352e302efdd73fd524aedae023d83a5bc733a3be862c4fffd2898c778",
+        "hunks": [
+          {
+            "header": "-110,6 +110,7 @@ CFG::CFG(Common::ObjectPool<Block>& block_pool_, std::span<const GcnInst> inst_l",
+            "exact_preimage_count": 1
+          },
+          {
+            "header": "-216,6 +217,7 @@ void CFG::SplitDivergenceScopes() {",
+            "exact_preimage_count": 1
+          },
+          {
+            "header": "-230,6 +232,7 @@ void CFG::SplitDivergenceScopes() {",
+            "exact_preimage_count": 1
+          },
+          {
+            "header": "-252,6 +255,7 @@ void CFG::SplitDivergenceScopes() {",
+            "exact_preimage_count": 1
+          },
+          {
+            "header": "-320,6 +324,7 @@ void CFG::LinkBlocks() {",
+            "exact_preimage_count": 1
+          },
+          {
+            "header": "-342,12 +347,15 @@ void CFG::LinkBlocks() {",
+            "exact_preimage_count": 1
+          },
+          {
+            "header": "-356,6 +364,17 @@ void CFG::LinkBlocks() {",
+            "exact_preimage_count": 1
+          }
+        ]
+      },
+      {
+        "upstream": "src/shader_recompiler/frontend/control_flow_graph.h",
+        "local": "renderer/base133/base/shader_recompiler/frontend/control_flow_graph.h",
+        "local_present": true,
+        "upstream_blob": "f7b44ebf65d81daa4ae1724cd7a0d26dbf1ef706",
+        "sha256": "9fc5addd8503544f3743953550a7ec06a752b78d9018574fdcd6d8a685048a84",
+        "hunks": [
+          {
+            "header": "-41,6 +41,7 @@ struct Block : Hook {",
+            "exact_preimage_count": 1
+          },
+          {
+            "header": "-72,6 +73,7 @@ private:",
+            "exact_preimage_count": 1
+          }
+        ]
+      },
+      {
+        "upstream": "src/shader_recompiler/frontend/instruction.h",
+        "local": "renderer/base133/base/shader_recompiler/frontend/instruction.h",
+        "local_present": true,
+        "upstream_blob": "e3a65afb6af6ca9cdc416e0c5d33ca24bb0a391c",
+        "sha256": "1dadfedc7a9ae73ea926ee0b2e4c6c5c77993048891cee630596e1ac3efb25f4",
+        "hunks": [
+          {
+            "header": "-177,7 +177,7 @@ struct InstControlMUBUF {",
+            "exact_preimage_count": 1
+          },
+          {
+            "header": "-191,7 +191,8 @@ struct InstControlMTBUF {",
+            "exact_preimage_count": 1
+          }
+        ]
+      },
+      {
+        "upstream": "src/shader_recompiler/frontend/structured_control_flow.cpp",
+        "local": "renderer/base133/base/shader_recompiler/frontend/structured_control_flow.cpp",
+        "local_present": true,
+        "upstream_blob": "6a624c1e8cb1ba8480bc980397a0155ac9b7895f",
+        "sha256": "f2f05c1969293bce4dfe6082261fc011e3cec0c131b5b59c1a852f9df8d9915f",
+        "hunks": [
+          {
+            "header": "-799,7 +799,6 @@ IR::AbstractSyntaxList BuildASL(Pools& pools, CFG& cfg, Info& info) {",
+            "exact_preimage_count": 0
+          }
+        ]
+      },
+      {
+        "upstream": "src/shader_recompiler/frontend/translate/scalar_flow.cpp",
+        "local": "renderer/base133/base/shader_recompiler/frontend/translate/scalar_flow.cpp",
+        "local_present": true,
+        "upstream_blob": "8e0cbb89eebf7a33503a269132c46f01a3b25cd0",
+        "sha256": "1885d629c1d9bca5e51d30de7b3fe0e9dbaf6c3b0bc202ae33837a5dc72b1183",
+        "hunks": [
+          {
+            "header": "-47,7 +47,7 @@ void Translator::S_BARRIER() {",
+            "exact_preimage_count": 1
+          }
+        ]
+      },
+      {
+        "upstream": "src/shader_recompiler/frontend/translate/vector_memory.cpp",
+        "local": "renderer/base133/base/shader_recompiler/frontend/translate/vector_memory.cpp",
+        "local_present": true,
+        "upstream_blob": "ef1567263b9987d70ba6f122b281bb67898c0d5c",
+        "sha256": "79591dd05d5244713f745fe42dc81fc96cce9dc0682a537dbbe4cd51a0631195",
+        "hunks": [
+          {
+            "header": "-436,7 +436,15 @@ void Translator::IMAGE_LOAD(bool has_mip, const GcnInst& inst) {",
+            "exact_preimage_count": 1
+          },
+          {
+            "header": "-445,7 +453,8 @@ void Translator::IMAGE_LOAD(bool has_mip, const GcnInst& inst) {",
+            "exact_preimage_count": 1
+          },
+          {
+            "header": "-462,7 +471,15 @@ void Translator::IMAGE_STORE(bool has_mip, const GcnInst& inst) {",
+            "exact_preimage_count": 1
+          },
+          {
+            "header": "-481,7 +498,7 @@ void Translator::IMAGE_STORE(bool has_mip, const GcnInst& inst) {",
+            "exact_preimage_count": 1
+          },
+          {
+            "header": "-491,13 +508,22 @@ void Translator::IMAGE_GET_RESINFO(const GcnInst& inst) {",
+            "exact_preimage_count": 1
+          },
+          {
+            "header": "-524,7 +550,16 @@ void Translator::IMAGE_ATOMIC(AtomicOp op, const GcnInst& inst) {",
+            "exact_preimage_count": 1
+          },
+          {
+            "header": "-594,10 +629,19 @@ IR::Value EmitImageSample(IR::IREmitter& ir, const GcnInst& inst, const IR::Scal",
+            "exact_preimage_count": 1
+          },
+          {
+            "header": "-699,11 +743,19 @@ void Translator::IMAGE_GET_LOD(const GcnInst& inst) {",
+            "exact_preimage_count": 1
+          }
+        ]
+      },
+      {
+        "upstream": "src/shader_recompiler/info.h",
+        "local": "renderer/base133/base/shader_recompiler/info.h",
+        "local_present": true,
+        "upstream_blob": "d5894dd0c7eadfe0dc48d56b00df74172c654ed0",
+        "sha256": "98b733c9cf306611d62211b8a5a1101bc8a706b41479a4fcefb28df29284dcbc",
+        "hunks": [
+          {
+            "header": "-132,6 +132,7 @@ struct Info : InfoPersistent {",
+            "exact_preimage_count": 1
+          }
+        ]
+      },
+      {
+        "upstream": "src/shader_recompiler/ir/basic_block.cpp",
+        "local": "renderer/base133/base/shader_recompiler/ir/basic_block.cpp",
+        "local_present": true,
+        "upstream_blob": "fcdedd3c35e72d50ea0782f695323066f994825e",
+        "sha256": "a7eaf69e386a22ccbb28760d2e20243651a0593fb257a4b260c80a582c5f5e5a",
+        "hunks": [
+          {
+            "header": "-168,6 +168,10 @@ std::string DumpBlock(const Block& block, const std::map<const Block*, size_t>&",
+            "exact_preimage_count": 1
+          }
+        ]
+      },
+      {
+        "upstream": "src/shader_recompiler/ir/ir_emitter.cpp",
+        "local": "renderer/base133/base/shader_recompiler/ir/ir_emitter.cpp",
+        "local_present": true,
+        "upstream_blob": "86df5b2a6075ec79b02e5079b31953ffb93424e4",
+        "sha256": "4183de757ed19241a10f66f2f360ddde026e7cb7e3b9134da7e0ebff2535b707",
+        "hunks": [
+          {
+            "header": "-294,6 +294,10 @@ F32 IREmitter::ReadTcsGenericOuputAttribute(const U32& vertex_index, const U32&",
+            "exact_preimage_count": 1
+          },
+          {
+            "header": "-2077,6 +2081,10 @@ Value IREmitter::ImageAtomicCmpSwap(const Value& handle, const Value& coords, co",
+            "exact_preimage_count": 1
+          }
+        ]
+      },
+      {
+        "upstream": "src/shader_recompiler/ir/ir_emitter.h",
+        "local": "renderer/base133/base/shader_recompiler/ir/ir_emitter.h",
+        "local_present": true,
+        "upstream_blob": "5e4f0ae7c45122d0f2c618b6de0db051302da502",
+        "sha256": "061e951ddd910807f34fc4124bbfc7dc83be6a8b8515821c97e39ba52201b833",
+        "hunks": [
+          {
+            "header": "-95,6 +95,8 @@ public:",
+            "exact_preimage_count": 1
+          },
+          {
+            "header": "-370,7 +372,9 @@ public:",
+            "exact_preimage_count": 1
+          }
+        ]
+      },
+      {
+        "upstream": "src/shader_recompiler/ir/opcodes.h",
+        "local": "renderer/base133/base/shader_recompiler/ir/opcodes.h",
+        "local_present": true,
+        "upstream_blob": "a3c85f78b9c9021c1a2b4181d13f72979d693fb7",
+        "sha256": "2a6d331ea89590105f9eac269e5ae102efe25e9cafd09e58942a9b408a693252",
+        "hunks": [
+          {
+            "header": "-6,6 +6,7 @@",
+            "exact_preimage_count": 1
+          },
+          {
+            "header": "-107,3 +108,9 @@ struct fmt::formatter<Shader::IR::Opcode> {",
+            "exact_preimage_count": 1
+          }
+        ]
+      },
+      {
+        "upstream": "src/shader_recompiler/ir/opcodes.inc",
+        "local": "renderer/base133/base/shader_recompiler/ir/opcodes.inc",
+        "local_present": true,
+        "upstream_blob": "db5a2a8e56b2f1ba62572a516052b51911ea4ff0",
+        "sha256": "de476ebd889576bf3f32b71ad9965f42cb551ed18bb26e5e261c9b9eabc1fef8",
+        "hunks": [
+          {
+            "header": "-82,7 +82,7 @@ OPCODE(SetPatch,                                            Void,           Patc",
+            "exact_preimage_count": 1
+          },
+          {
+            "header": "-414,6 +414,7 @@ OPCODE(ConvertS32S8,                                        U32,            U8,",
+            "exact_preimage_count": 1
+          }
+        ]
+      },
+      {
+        "upstream": "src/shader_recompiler/ir/passes/constant_propagation_pass.cpp",
+        "local": "renderer/base133/base/shader_recompiler/ir/passes/constant_propagation_pass.cpp",
+        "local_present": true,
+        "upstream_blob": "069c91baea48d9a22b716c43f0a15100cc9af604",
+        "sha256": "32d3c7dc43378868696842630c00550e30bb82f502e41cdcd79b94ee4a63ff94",
+        "hunks": [
+          {
+            "header": "-435,6 +435,12 @@ void ConstantPropagation(IR::Block& block, IR::Inst& inst) {",
+            "exact_preimage_count": 1
+          }
+        ]
+      },
+      {
+        "upstream": "src/shader_recompiler/ir/passes/flatten_extended_userdata_pass.cpp",
+        "local": "renderer/base133/base/shader_recompiler/ir/passes/flatten_extended_userdata_pass.cpp",
+        "local_present": true,
+        "upstream_blob": "f899bc50ad31cc7131889deddf3974f73033b7eb",
+        "sha256": "c0fe631fb311d747aaf2884bc8968bc1f5bd012d77d769b328f93d47502b5c81",
+        "hunks": [
+          {
+            "header": "-3,6 +3,7 @@",
+            "exact_preimage_count": 0
+          },
+          {
+            "header": "-14,7 +15,7 @@",
+            "exact_preimage_count": 0
+          },
+          {
+            "header": "-122,11 +123,43 @@ static bool SrtWalkerSignalHandler(void* context, void* fault_address) {",
+            "exact_preimage_count": 1
+          },
+          {
+            "header": "-135,7 +168,7 @@ struct PassInfo {",
+            "exact_preimage_count": 1
+          },
+          {
+            "header": "-159,20 +192,411 @@ namespace Shader::Optimization {",
+            "exact_preimage_count": 0
+          },
+          {
+            "header": "-182,10 +606,20 @@ static void VisitPointer(u32 off_dw, IR::Inst* subtree, PassInfo& pass_info,",
+            "exact_preimage_count": 1
+          },
+          {
+            "header": "-220,7 +654,7 @@ static void GenerateSrtProgram(Info& info, PassInfo& pass_info) {",
+            "exact_preimage_count": 1
+          },
+          {
+            "header": "-237,72 +671,193 @@ static void GenerateSrtProgram(Info& info, PassInfo& pass_info) {",
+            "exact_preimage_count": 0
+          }
+        ]
+      },
+      {
+        "upstream": "src/shader_recompiler/ir/passes/ir_passes.h",
+        "local": "renderer/base133/base/shader_recompiler/ir/passes/ir_passes.h",
+        "local_present": true,
+        "upstream_blob": "5d30dca229774367d52afb95645fc8adbdd3ba6a",
+        "sha256": "47b0a2d046a8f047a13db43616ef4738122a8a17d4ec342372b27897c8be7818",
+        "hunks": [
+          {
+            "header": "-4,6 +4,7 @@",
+            "exact_preimage_count": 1
+          },
+          {
+            "header": "-20,7 +21,9 @@ void DeadCodeEliminationPass(IR::Program& program);",
+            "exact_preimage_count": 1
+          }
+        ]
+      },
+      {
+        "upstream": "src/shader_recompiler/ir/passes/lower_user_clip_planes.cpp",
+        "local": "renderer/base133/base/shader_recompiler/ir/passes/lower_user_clip_planes.cpp",
+        "local_present": true,
+        "upstream_blob": "3fdfb3d7330ec14d8c74009c0be645beb53a9d55",
+        "sha256": "1210926486036a158c1faea6bd6a2b48aa37e77682dd51e0a5c50d5799c0ac51",
+        "hunks": [
+          {
+            "header": "-17,27 +17,16 @@ static constexpr u32 NumUserClipPlanes = 6;",
+            "exact_preimage_count": 1
+          },
+          {
+            "header": "-54,7 +43,7 @@ void LowerUserClipPlanes(IR::Program& program, const RuntimeInfo& runtime_info)",
+            "exact_preimage_count": 1
+          }
+        ]
+      },
+      {
+        "upstream": "src/shader_recompiler/ir/passes/readlane_elimination_pass.cpp",
+        "local": "renderer/base133/base/shader_recompiler/ir/passes/readlane_elimination_pass.cpp",
+        "local_present": true,
+        "upstream_blob": "2a0ba4efda61ccf31f003cf389d428d8c2e897bf",
+        "sha256": "b5dc7d06918ca332e01f26e03c2ef6293c2bdf455bfa2b02ed872dd99f325690",
+        "hunks": [
+          {
+            "header": "-85,12 +85,6 @@ static IR::Value GetRealValue(PhiMap& phi_map, IR::Inst* inst, u32 lane) {",
+            "exact_preimage_count": 0
+          },
+          {
+            "header": "-104,6 +98,7 @@ static IR::Value GetRealValue(PhiMap& phi_map, IR::Inst* inst, u32 lane) {",
+            "exact_preimage_count": 1
+          },
+          {
+            "header": "-115,19 +110,70 @@ void ReadLaneEliminationPass(IR::Program& program) {",
+            "exact_preimage_count": 0
+          }
+        ]
+      },
+      {
+        "upstream": "src/shader_recompiler/ir/passes/resource_discover_pass.cpp",
+        "local": "renderer/base133/base/shader_recompiler/ir/passes/resource_discover_pass.cpp",
+        "local_present": false,
+        "upstream_blob": "b4fab83ac482f658821a9e46c3a87aef2c60991d",
+        "sha256": "8a5830551c64d2b56d9e77082b51db336e68d527313540f5a349282568432220",
+        "hunks": [
+          {
+            "header": "-0,0 +1,366 @@",
+            "exact_preimage_count": 0
+          }
+        ]
+      },
+      {
+        "upstream": "src/shader_recompiler/ir/passes/resource_pass.h",
+        "local": "renderer/base133/base/shader_recompiler/ir/passes/resource_pass.h",
+        "local_present": false,
+        "upstream_blob": "5e1aa00f6c3b7771683486c7b9aa1aa6dd562d2f",
+        "sha256": "b831f9c20422c96f81965a691f6be918dbd1d3a0ca54722286c84a1c128ab4a2",
+        "hunks": [
+          {
+            "header": "-0,0 +1,179 @@",
+            "exact_preimage_count": 0
+          }
+        ]
+      },
+      {
+        "upstream": "src/shader_recompiler/ir/passes/resource_patching_pass.cpp",
+        "local": "renderer/base133/base/shader_recompiler/ir/passes/resource_patching_pass.cpp",
+        "local_present": false,
+        "upstream_blob": "881b806a2fc7f17c8c64f612a50b282e41fac922",
+        "sha256": "1f7e6d821598ce296f00d43f5bd07ebb9b27b5d69aa68235ffc87345db4741fb",
+        "hunks": [
+          {
+            "header": "-1,13 +1,13 @@",
+            "exact_preimage_count": 0
+          },
+          {
+            "header": "-15,119 +15,7 @@",
+            "exact_preimage_count": 0
+          },
+          {
+            "header": "-202,41 +90,6 @@ u32 BufferAddressShift(const IR::Inst& inst, AmdGpu::DataFormat data_format) {",
+            "exact_preimage_count": 0
+          },
+          {
+            "header": "-245,8 +98,8 @@ public:",
+            "exact_preimage_count": 0
+          },
+          {
+            "header": "-258,9 +111,10 @@ public:",
+            "exact_preimage_count": 0
+          },
+          {
+            "header": "-270,9 +124,8 @@ public:",
+            "exact_preimage_count": 0
+          },
+          {
+            "header": "-304,258 +157,79 @@ private:",
+            "exact_preimage_count": 0
+          },
+          {
+            "header": "-597,7 +271,7 @@ void PatchImageSharp(IR::Block& block, IR::Inst& inst, Info& info, Descriptors&",
+            "exact_preimage_count": 0
+          },
+          {
+            "header": "-617,7 +291,7 @@ void PatchImageSharp(IR::Block& block, IR::Inst& inst, Info& info, Descriptors&",
+            "exact_preimage_count": 0
+          },
+          {
+            "header": "-628,51 +302,31 @@ void PatchImageSharp(IR::Block& block, IR::Inst& inst, Info& info, Descriptors&",
+            "exact_preimage_count": 0
+          },
+          {
+            "header": "-842,7 +496,7 @@ IR::U32 CalculateBufferAddress(IR::IREmitter& ir, const IR::Inst& inst, const In",
+            "exact_preimage_count": 0
+          },
+          {
+            "header": "-852,7 +506,7 @@ void PatchBufferArgs(IR::Block& block, IR::Inst& inst, Info& info) {",
+            "exact_preimage_count": 0
+          },
+          {
+            "header": "-871,13 +525,13 @@ IR::Value FixCubeCoords(IR::IREmitter& ir, const AmdGpu::Image& image, const IR:",
+            "exact_preimage_count": 0
+          },
+          {
+            "header": "-1064,7 +718,7 @@ void PatchImageSampleArgs(IR::Block& block, IR::Inst& inst, Info& info,",
+            "exact_preimage_count": 0
+          },
+          {
+            "header": "-1077,10 +731,10 @@ void PatchImageArgs(IR::Block& block, IR::Inst& inst, Info& info) {",
+            "exact_preimage_count": 0
+          },
+          {
+            "header": "-1160,32 +814,29 @@ void PatchImageArgs(IR::Block& block, IR::Inst& inst, Info& info) {",
+            "exact_preimage_count": 0
+          }
+        ]
+      },
+      {
+        "upstream": "src/shader_recompiler/ir/passes/shader_info_collection_pass.cpp",
+        "local": "renderer/base133/base/shader_recompiler/ir/passes/shader_info_collection_pass.cpp",
+        "local_present": true,
+        "upstream_blob": "4998eb8c3f4b3a2eb8429e6727aeef6602b4efb4",
+        "sha256": "3b2a35ab2468323de0f248fcf6ca5148423889defa052af27beea17f351f36d2",
+        "hunks": [
+          {
+            "header": "-127,21 +127,18 @@ void Visit(Info& info, const IR::Inst& inst) {",
+            "exact_preimage_count": 1
+          },
+          {
+            "header": "-155,7 +152,7 @@ void Visit(Info& info, const IR::Inst& inst) {",
+            "exact_preimage_count": 1
+          },
+          {
+            "header": "-170,16 +167,15 @@ void CollectShaderInfoPass(IR::Program& program, const Profile& profile) {",
+            "exact_preimage_count": 1
+          }
+        ]
+      },
+      {
+        "upstream": "src/shader_recompiler/ir/passes/shared_memory_to_storage_pass.cpp",
+        "local": "renderer/base133/base/shader_recompiler/ir/passes/shared_memory_to_storage_pass.cpp",
+        "local_present": true,
+        "upstream_blob": "cf7d30f0c1a04ffe48998f6edf8025a88ee68588",
+        "sha256": "e56be707a4de4b97c2b5b8f5d01b242cf8d747b3abbbb749f0455425dc0056ea",
+        "hunks": [
+          {
+            "header": "-115,9 +115,8 @@ void SharedMemoryToStoragePass(IR::Program& program, const RuntimeInfo& runtime_",
+            "exact_preimage_count": 1
+          }
+        ]
+      },
+      {
+        "upstream": "src/shader_recompiler/ir/passes/ssa_rewrite_pass.cpp",
+        "local": "renderer/base133/base/shader_recompiler/ir/passes/ssa_rewrite_pass.cpp",
+        "local_present": true,
+        "upstream_blob": "6c1cee705b8a4f45de8cd9e3707dc941af2d46b3",
+        "sha256": "ddd3461ad32ba7fb8ce4cff683305bb8dfd2bd39d5d594a442c3cbe21087aeb9",
+        "hunks": [
+          {
+            "header": "-222,6 +222,8 @@ public:",
+            "exact_preimage_count": 0
+          }
+        ]
+      },
+      {
+        "upstream": "src/shader_recompiler/ir/reg.h",
+        "local": "renderer/base133/base/shader_recompiler/ir/reg.h",
+        "local_present": true,
+        "upstream_blob": "51a47dc4db515e9d6b68a2e2eb44062b2835d993",
+        "sha256": "9c711aa8d9460adacb28fbf819a97e3ea3b59a30fc0a8409cd93855306fdf05c",
+        "hunks": [
+          {
+            "header": "-59,7 +59,9 @@ union BufferInstInfo {",
+            "exact_preimage_count": 1
+          }
+        ]
+      },
+      {
+        "upstream": "src/shader_recompiler/ir/srt_gvn_table.h",
+        "local": "renderer/base133/base/shader_recompiler/ir/srt_gvn_table.h",
+        "local_present": true,
+        "upstream_blob": "77b8da132e36016ad3a05cace650d80a46483f6d",
+        "sha256": "e57841fb1d0b5015380e6bd172fe05ac00dc552fd98e43e835cf789f38f2cfac",
+        "hunks": [
+          {
+            "header": "-2,12 +2,9 @@",
+            "exact_preimage_count": 1
+          },
+          {
+            "header": "-39,34 +36,36 @@ public:",
+            "exact_preimage_count": 1
+          },
+          {
+            "header": "-75,13 +74,9 @@ private:",
+            "exact_preimage_count": 1
+          }
+        ]
+      },
+      {
+        "upstream": "src/shader_recompiler/recompiler.cpp",
+        "local": "renderer/base133/base/shader_recompiler/recompiler.cpp",
+        "local_present": true,
+        "upstream_blob": "fe592b84bc37b8442778e5e35654184cd00279bb",
+        "sha256": "dbfca969f249660eebb2d9d788d6c6eaaae5d00ebc2157ec45881c142e3c5997",
+        "hunks": [
+          {
+            "header": "-47,6 +47,7 @@ void EmitControlFlowGraph(IR::Program& program, Pools& pools, Gcn::CFG& cfg,",
+            "exact_preimage_count": 0
+          },
+          {
+            "header": "-58,14 +59,6 @@ void EmitControlFlowGraph(IR::Program& program, Pools& pools, Gcn::CFG& cfg,",
+            "exact_preimage_count": 0
+          },
+          {
+            "header": "-114,8 +107,11 @@ IR::Program TranslateProgram(const std::span<const u32>& code, Pools& pools, Inf",
+            "exact_preimage_count": 0
+          },
+          {
+            "header": "-141,7 +137,7 @@ IR::Program TranslateProgram(const std::span<const u32>& code, Pools& pools, Inf",
+            "exact_preimage_count": 0
+          }
+        ]
+      },
+      {
+        "upstream": "src/shader_recompiler/resource.h",
+        "local": "renderer/base133/base/shader_recompiler/resource.h",
+        "local_present": true,
+        "upstream_blob": "d6e676a7493e524ece80bc638f054cba8780498c",
+        "sha256": "d3b7ebc22944c7499cbfa0a47977172ff30c26b6f3d824726407fd3b98913dba",
+        "hunks": [
+          {
+            "header": "-17,7 +17,55 @@ static constexpr u32 NUM_BUFFERS = 40;",
+            "exact_preimage_count": 1
+          },
+          {
+            "header": "-27,33 +75,30 @@ enum class BufferType : u32 {",
+            "exact_preimage_count": 1
+          },
+          {
+            "header": "-61,42 +106,57 @@ struct BufferResource {",
+            "exact_preimage_count": 1
+          },
+          {
+            "header": "-107,21 +167,37 @@ struct ImageResource {",
+            "exact_preimage_count": 1
+          }
+        ]
+      },
+      {
+        "upstream": "src/video_core/buffer_cache/memory_tracker.h",
+        "local": "renderer/base133/base/video_core/buffer_cache/memory_tracker.h",
+        "local_present": false,
+        "upstream_blob": "0f2a137a2001956d213d2c02c7aae4fb11bbc54b",
+        "sha256": "c52d4346bc06974ffb15ed4cade25bb300238e0fcb07d21a6bf0a455516dd416",
+        "hunks": [
+          {
+            "header": "-30,7 +30,6 @@ public:",
+            "exact_preimage_count": 0
+          },
+          {
+            "header": "-39,7 +38,6 @@ public:",
+            "exact_preimage_count": 0
+          }
+        ]
+      },
+      {
+        "upstream": "src/video_core/buffer_cache/region_manager.h",
+        "local": "renderer/base133/base/video_core/buffer_cache/region_manager.h",
+        "local_present": false,
+        "upstream_blob": "5e32a1d537175a9ad1634ad9f318cb47fde04336",
+        "sha256": "020c79dd1e1c1ef8f60ec80d79ceb84cca76a2ca457ba85ff2313913708bc912",
+        "hunks": [
+          {
+            "header": "-153,8 +153,7 @@ public:",
+            "exact_preimage_count": 0
+          }
+        ]
+      },
+      {
+        "upstream": "src/video_core/renderer_vulkan/vk_rasterizer.cpp",
+        "local": "renderer/base133/base/video_core/renderer_vulkan/vk_rasterizer.cpp",
+        "local_present": false,
+        "upstream_blob": "6d52fe5291b0bc8930789a65dbef831d4b8b5de7",
+        "sha256": "f28ff8da8bd3c0c7bdabef923cc92c4e7d7b312cecf6a1ecdd1832d654487a82",
+        "hunks": [
+          {
+            "header": "-609,6 +609,10 @@ void Rasterizer::BindBuffers(const Shader::Info& stage, Shader::Backend::Binding",
+            "exact_preimage_count": 0
+          },
+          {
+            "header": "-846,12 +850,6 @@ void Rasterizer::BindTextures(const Shader::Info& stage, Shader::Backend::Bindin",
+            "exact_preimage_count": 0
+          }
+        ]
+      }
+    ],
+    "chain": [
+      "src/shader_recompiler/ir/passes/resource_discover_pass.cpp",
+      "src/shader_recompiler/ir/passes/resource_pass.h",
+      "src/shader_recompiler/ir/passes/flatten_extended_userdata_pass.cpp",
+      "src/shader_recompiler/ir/passes/resource_patching_pass.cpp",
+      "src/shader_recompiler/resource.h",
+      "src/shader_recompiler/recompiler.cpp"
+    ],
+    "portable_ops": "enum class SrtOp : u32 { End, PushPtrUd, PushPtrImm, CopyImm, PopPtr };",
+    "upstream_offset_ir_operations": [
+      "BitFieldUExtract",
+      "BitwiseAnd32",
+      "BitwiseNot32",
+      "BitwiseOr32",
+      "BitwiseXor32",
+      "GetUserData",
+      "IAdd32",
+      "IMul32",
+      "ISub32",
+      "ReadConst",
+      "ReadConstBuffer",
+      "ShiftLeftLogical32",
+      "ShiftRightLogical32",
+      "UMax32",
+      "UMin32"
+    ],
+    "blockers": [
+      {
+        "code": "NO_PORTABLE_UPSTREAM_FLATTEN_LOWERING",
+        "detail": "Upstream GenerateSrtProgram only emits Xbyak code. Replacing the Switch pass removes VisitPortable and mapped SrtSafeRead; retaining it cannot consume the new dynamic-offset and ReadConstBuffer dependency graph."
+      },
+      {
+        "code": "RESOURCE_ABI_AND_SERIALIZATION_CHANGE",
+        "detail": "Buffer/image/sampler resources change from sharp_idx/inline descriptors to SharpFetch arrays and post-ops. ResourceTrackingPass, specialization, SPIR-V, Vulkan and raw serialized Info resource lists must migrate together with cache version invalidation."
+      },
+      {
+        "code": "CONSTRUCTOR_ONLY_REJECTED",
+        "detail": "SharpReference discovery and flatten source flags are inputs to ConstructSharpFetch. A constructor replacement cannot reconstruct scattered dwords or unknown markers."
+      }
+    ],
+    "minimum_cut": {
+      "representation": "SharpFetch and null/unknown semantics",
+      "producer": "ResourceDiscoverPass -> SSA/unstructured lowering -> FlattenExtendedUserdataPass with bounded portable generator",
+      "consumer": "ResourcePatchingPass + resource readers + SPIR-V/Vulkan + serialized cache version",
+      "decision_needed": "First adapt upstream Flatten to the existing bounded five-op SRT runtime for immediate offsets, preserving upstream UNKNOWN_LOCATION propagation for unsupported expressions; extending offset evaluation is a separate wider slice."
+    },
+    "parser_t2095": {
+      "commit": "f09f6a564fba901078b1af163bc1cdd8da52c808",
+      "field_layout_unchanged": true,
+      "history_inherited": false
+    },
+    "constraints": [
+      "No active source edits or constructor substitution.",
+      "No Runtime, BackingPages, #5219, NRO or FTP."
+    ],
+    "utc": "2026-12-02T16:31:37.988507+00:00"
+  },
+  "boundary": {
+    "task": "T2107",
+    "status": "PASS_BOUNDARY_AND_EXPECTED_REJECTION_ONLY",
+    "ready": false,
+    "production_modified": false,
+    "source_commit": "d39b9b3819783bb35086ba30a3fb8701df15ad47",
+    "base_commit": "17feab403969d90aca6a0e206d6b1325fe2f4a70",
+    "upstream_commit": "1cf28cbc96c062a255e25f319026d1eb86721237",
+    "source_sha256": "2bde277632fcecf187499244066688458dd676d1470641bcd6c38711bc24c5d4",
+    "source_blob_sha256": "2bde277632fcecf187499244066688458dd676d1470641bcd6c38711bc24c5d4",
+    "native_output": "PASS SharpFetch 4 dwords: contiguous/scattered, all 16 immediate/load masks, unknowns without partial writes\nPASS SharpFetch 8 dwords: contiguous/scattered, all 256 immediate/load masks, unknowns without partial writes\nPASS SharpFetch 4 dwords: contiguous/scattered, all 16 immediate/load masks, unknowns without partial writes\nPASS existing mapped SRT reads; this does not demonstrate discovery/flatten/patch integration\n",
+    "boundary_object_sha256": "84ddf0687b4974d17bf08c81310c70322c9f9d64a02bb7b9bcea054eda35b294",
+    "boundary_receipt_sha256": "922ee3ccd1f3e7633ed09e37bd2328a5a9471d765959b3dced51d8cc35ac8ead",
+    "positive_control": "existing resource_tracking_pass.cpp compiles without representation replacement",
+    "negative_controls": [
+      "old consumer rejected with upstream resource.h",
+      "unadapted upstream flatten rejected by Switch compiler"
+    ],
+    "not_accredited": [
+      "Discover -> Flatten -> Patching integration",
+      "Descriptor discovery and SSA provenance",
+      "Portable lowering of upstream offset-expression graph",
+      "All migrated consumers and cache compatibility"
+    ],
+    "notes": [
+      "The SharpFetch bank is a type-boundary test only, never evidence that constructor-only migration works.",
+      "No active renderer code was modified.",
+      "Boundary descriptor tests do not accredit caller flat-buffer bounds; preserve mapped SRT reads and add bounds to migrated readers."
+    ]
+  },
+  "parser_compatibility": {
+    "status": "PASS_COMPILE_COMPATIBILITY_ONLY",
+    "parser_commit": "f09f6a564fba901078b1af163bc1cdd8da52c808",
+    "history_inherited": false,
+    "resource_header_sha256": "d3b7ebc22944c7499cbfa0a47977172ff30c26b6f3d824726407fd3b98913dba",
+    "object_sha256": "914060998ecf0a57578f9f529617b804235422544c15e6a745713ece06ad209f",
+    "ready": false,
+    "limitation": "Does not activate or run Discover -> Flatten -> Patching."
+  },
+  "recipe_sha256": "e64adb0a55c9ed5320e5a916cc3e1b6b19509f819c12e3063e4c0d5756ba50a1",
+  "consumer_count": 60,
+  "upstream_files": 36,
+  "local_legacy_field_sites": 41,
+  "utc": "2026-12-02T16:33:03.182126+00:00"
+}

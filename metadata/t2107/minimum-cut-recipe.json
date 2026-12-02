@@ -1,0 +1,416 @@
+{
+  "task": "T2107",
+  "status": "MINIMUM_CUT_NOT_ACTIVATED",
+  "ready": false,
+  "base_commit": "17feab403969d90aca6a0e206d6b1325fe2f4a70",
+  "upstream_commit": "1cf28cbc96c062a255e25f319026d1eb86721237",
+  "upstream_patch": "out/t2107-sharp-fetch/upstream.patch",
+  "upstream_patch_sha256": "36badff5b9cfe8815ae4fc031fbdfb6dd27c3d0e52cd3a445e8771da03adc885",
+  "chain": [
+    "src/shader_recompiler/ir/passes/resource_discover_pass.cpp",
+    "src/shader_recompiler/ir/passes/resource_pass.h",
+    "src/shader_recompiler/ir/passes/flatten_extended_userdata_pass.cpp",
+    "src/shader_recompiler/ir/passes/resource_patching_pass.cpp",
+    "src/shader_recompiler/resource.h",
+    "src/shader_recompiler/recompiler.cpp"
+  ],
+  "additional_required_families": [
+    {
+      "role": "Emit full descriptor provenance",
+      "files": [
+        "src/shader_recompiler/frontend/translate/vector_memory.cpp",
+        "src/shader_recompiler/ir/ir_emitter.cpp",
+        "src/shader_recompiler/ir/ir_emitter.h",
+        "src/shader_recompiler/ir/opcodes.h",
+        "src/shader_recompiler/ir/opcodes.inc",
+        "src/shader_recompiler/ir/basic_block.cpp",
+        "src/shader_recompiler/ir/reg.h",
+        "src/shader_recompiler/ir/passes/ssa_rewrite_pass.cpp",
+        "src/shader_recompiler/ir/srt_gvn_table.h"
+      ]
+    },
+    {
+      "role": "Update all consumers and cache ABI as a group",
+      "files": [
+        "src/shader_recompiler/backend/spirv/emit_spirv_context_get_set.cpp",
+        "src/shader_recompiler/backend/spirv/emit_spirv_image.cpp",
+        "src/shader_recompiler/backend/spirv/emit_spirv_instructions.h",
+        "src/shader_recompiler/backend/spirv/spirv_emit_context.cpp",
+        "src/shader_recompiler/ir/passes/lower_user_clip_planes.cpp",
+        "src/shader_recompiler/ir/passes/shader_info_collection_pass.cpp",
+        "src/shader_recompiler/ir/passes/shared_memory_to_storage_pass.cpp",
+        "src/video_core/renderer_vulkan/vk_rasterizer.cpp",
+        "src/video_core/renderer_vulkan/vk_pipeline_serialization.cpp"
+      ]
+    }
+  ],
+  "blocking_local_adaptation": {
+    "files": [
+      "shader_recompiler/ir/passes/flatten_extended_userdata_pass.cpp",
+      "shader_recompiler/ir/passes/srt.h",
+      "shader_recompiler/ir/passes/srt_runtime.h"
+    ],
+    "offset_operations": [
+      "BitFieldUExtract",
+      "BitwiseAnd32",
+      "BitwiseNot32",
+      "BitwiseOr32",
+      "BitwiseXor32",
+      "GetUserData",
+      "IAdd32",
+      "IMul32",
+      "ISub32",
+      "ReadConst",
+      "ReadConstBuffer",
+      "ShiftLeftLogical32",
+      "ShiftRightLogical32",
+      "UMax32",
+      "UMin32"
+    ],
+    "requirements": [
+      "Keep guest mapping validation for each pointer/descriptor read, size bounds and overflow.",
+      "Minimum portable slice: reuse upstream provenance/dominance and lower immediate offsets to the existing five operations; propagate UNKNOWN_LOCATION for unsupported expressions. Do not silently replace this with an unchecked Xbyak walker.",
+      "Unknown or unflattenable dwords must propagate UNKNOWN_LOCATION and bind null safely.",
+      "Version the portable SRT program and serialized resource lists; reject incompatible cached metadata.",
+      "Preserve local buffer instance_attrib and mip fallback behavior when migrating resource types.",
+      "Run actual Discover -> Flatten -> Patching fixture tests before replacing old tracking member. This boundary delivery does not prove that migration impossible; it identifies the unimplemented adaptation and coherent next slice."
+    ]
+  },
+  "consumer_inventory": {
+    "renderer_depfiles": 187,
+    "missing": [],
+    "resource_header_consumers": [
+      "backend.cpp.o",
+      "src__shader_recompiler__backend__spirv__emit_spirv_integer.cpp.o",
+      "src__shader_recompiler__backend__spirv__emit_spirv_special.cpp.o",
+      "src__shader_recompiler__backend__spirv__emit_spirv_select.cpp.o",
+      "src__shader_recompiler__backend__spirv__emit_spirv_bitwise_conversion.cpp.o",
+      "src__shader_recompiler__backend__spirv__emit_spirv_shared_memory.cpp.o",
+      "src__shader_recompiler__backend__spirv__spirv_emit_context.cpp.o",
+      "src__shader_recompiler__backend__spirv__emit_spirv_barriers.cpp.o",
+      "src__shader_recompiler__backend__spirv__emit_spirv_floating_point.cpp.o",
+      "src__shader_recompiler__backend__spirv__emit_spirv_context_get_set.cpp.o",
+      "src__shader_recompiler__backend__spirv__emit_spirv_logical.cpp.o",
+      "src__shader_recompiler__backend__spirv__emit_spirv.cpp.o",
+      "src__shader_recompiler__backend__spirv__emit_spirv_convert.cpp.o",
+      "src__shader_recompiler__backend__spirv__emit_spirv_undefined.cpp.o",
+      "src__shader_recompiler__backend__spirv__emit_spirv_atomic.cpp.o",
+      "src__shader_recompiler__backend__spirv__emit_spirv_image.cpp.o",
+      "src__shader_recompiler__backend__spirv__emit_spirv_composite.cpp.o",
+      "src__shader_recompiler__backend__spirv__emit_spirv_warp.cpp.o",
+      "src__shader_recompiler__ir__passes__shared_memory_to_storage_pass.cpp.o",
+      "src__shader_recompiler__ir__passes__resource_tracking_pass.cpp.o",
+      "src__shader_recompiler__ir__passes__flatten_extended_userdata_pass.cpp.o",
+      "src__shader_recompiler__ir__passes__inject_clip_distance_attributes.cpp.o",
+      "src__shader_recompiler__ir__passes__lower_buffer_format_to_raw.cpp.o",
+      "src__shader_recompiler__ir__passes__readlane_elimination_pass.cpp.o",
+      "src__shader_recompiler__ir__passes__identity_removal_pass.cpp.o",
+      "src__shader_recompiler__ir__passes__lower_fp64_to_fp32.cpp.o",
+      "src__shader_recompiler__ir__passes__lower_user_clip_planes.cpp.o",
+      "src__shader_recompiler__ir__passes__ring_access_elimination.cpp.o",
+      "src__shader_recompiler__ir__passes__shared_memory_barrier_pass.cpp.o",
+      "src__shader_recompiler__ir__passes__shader_info_collection_pass.cpp.o",
+      "src__shader_recompiler__ir__passes__hull_shader_transform.cpp.o",
+      "src__shader_recompiler__ir__passes__shared_memory_simplify_pass.cpp.o",
+      "src__shader_recompiler__ir__passes__dead_code_elimination_pass.cpp.o",
+      "src__shader_recompiler__ir__passes__ssa_rewrite_pass.cpp.o",
+      "src__shader_recompiler__frontend__translate__vector_interpolation.cpp.o",
+      "src__shader_recompiler__frontend__translate__export.cpp.o",
+      "src__shader_recompiler__frontend__translate__scalar_alu.cpp.o",
+      "src__shader_recompiler__frontend__translate__scalar_flow.cpp.o",
+      "src__shader_recompiler__frontend__translate__translate.cpp.o",
+      "src__shader_recompiler__frontend__translate__vector_memory.cpp.o",
+      "src__shader_recompiler__frontend__translate__scalar_memory.cpp.o",
+      "src__shader_recompiler__frontend__translate__vector_alu.cpp.o",
+      "src__shader_recompiler__frontend__translate__data_share.cpp.o",
+      "src__shader_recompiler__ir__program.cpp.o",
+      "src__shader_recompiler__frontend__structured_control_flow.cpp.o",
+      "src__shader_recompiler__frontend__fetch_shader.cpp.o",
+      "src__shader_recompiler__recompiler.cpp.o",
+      "src__video_core__buffer_cache__buffer_cache.cpp.o",
+      "src__video_core__amdgpu__liverpool.cpp.o",
+      "src__video_core__renderer_vulkan__vk_compute_pipeline.cpp.o",
+      "src__video_core__renderer_vulkan__vk_graphics_pipeline.cpp.o",
+      "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+      "src__video_core__renderer_vulkan__vk_pipeline_serialization.cpp.o",
+      "src__video_core__renderer_vulkan__vk_shader_hle.cpp.o",
+      "src__video_core__renderer_vulkan__vk_pipeline_common.cpp.o",
+      "src__video_core__renderer_vulkan__vk_pipeline_cache.cpp.o",
+      "src__video_core__texture_cache__texture_cache.cpp.o",
+      "src__video_core__texture_cache__image_view.cpp.o",
+      "src__video_core__texture_cache__image_info.cpp.o",
+      "src__video_core__cache_storage.cpp.o"
+    ]
+  },
+  "legacy_field_sites": [
+    {
+      "path": "renderer/base133/base/shader_recompiler/backend/spirv/spirv_emit_context.cpp",
+      "line": 979,
+      "text": "Name(id, fmt::format(\"{}_{}{}\", stage, \"img\", image_desc.sharp_idx));"
+    },
+    {
+      "path": "renderer/base133/base/shader_recompiler/backend/spirv/spirv_emit_context.cpp",
+      "line": 1006,
+      "text": "samp_desc.is_inline_sampler"
+    },
+    {
+      "path": "renderer/base133/base/shader_recompiler/backend/spirv/spirv_emit_context.cpp",
+      "line": 1007,
+      "text": "? fmt::format(\"inline:{:#x}:{:#x}\", samp_desc.inline_sampler.raw0,"
+    },
+    {
+      "path": "renderer/base133/base/shader_recompiler/backend/spirv/spirv_emit_context.cpp",
+      "line": 1008,
+      "text": "samp_desc.inline_sampler.raw1)"
+    },
+    {
+      "path": "renderer/base133/base/shader_recompiler/backend/spirv/spirv_emit_context.cpp",
+      "line": 1009,
+      "text": ": fmt::format(\"sgpr:{}\", samp_desc.sharp_idx);"
+    },
+    {
+      "path": "renderer/base133/base/shader_recompiler/backend/spirv/spirv_emit_context.cpp",
+      "line": 2248,
+      "text": "Name(id, fmt::format(\"{}_{}{}\", stage, \"img\", image_desc.sharp_idx));"
+    },
+    {
+      "path": "renderer/base133/base/shader_recompiler/backend/spirv/spirv_emit_context.cpp",
+      "line": 2275,
+      "text": "samp_desc.is_inline_sampler"
+    },
+    {
+      "path": "renderer/base133/base/shader_recompiler/backend/spirv/spirv_emit_context.cpp",
+      "line": 2276,
+      "text": "? fmt::format(\"inline:{:#x}:{:#x}\", samp_desc.inline_sampler.raw0,"
+    },
+    {
+      "path": "renderer/base133/base/shader_recompiler/backend/spirv/spirv_emit_context.cpp",
+      "line": 2277,
+      "text": "samp_desc.inline_sampler.raw1)"
+    },
+    {
+      "path": "renderer/base133/base/shader_recompiler/backend/spirv/spirv_emit_context.cpp",
+      "line": 2278,
+      "text": ": fmt::format(\"sgpr:{}\", samp_desc.sharp_idx);"
+    },
+    {
+      "path": "renderer/base133/base/shader_recompiler/ir/passes/lower_user_clip_planes.cpp",
+      "line": 35,
+      "text": ".inline_cbuf = AmdGpu::Buffer::Placeholder("
+    },
+    {
+      "path": "renderer/base133/base/shader_recompiler/ir/passes/resource_tracking_pass.cpp",
+      "line": 248,
+      "text": "return desc.sharp_idx == existing.sharp_idx &&"
+    },
+    {
+      "path": "renderer/base133/base/shader_recompiler/ir/passes/resource_tracking_pass.cpp",
+      "line": 249,
+      "text": "desc.inline_cbuf == existing.inline_cbuf &&"
+    },
+    {
+      "path": "renderer/base133/base/shader_recompiler/ir/passes/resource_tracking_pass.cpp",
+      "line": 261,
+      "text": "return desc.sharp_idx == existing.sharp_idx && desc.is_array == existing.is_array &&"
+    },
+    {
+      "path": "renderer/base133/base/shader_recompiler/ir/passes/resource_tracking_pass.cpp",
+      "line": 273,
+      "text": "return desc.sharp_idx == existing.sharp_idx &&"
+    },
+    {
+      "path": "renderer/base133/base/shader_recompiler/ir/passes/resource_tracking_pass.cpp",
+      "line": 274,
+      "text": "desc.is_inline_sampler == existing.is_inline_sampler &&"
+    },
+    {
+      "path": "renderer/base133/base/shader_recompiler/ir/passes/resource_tracking_pass.cpp",
+      "line": 275,
+      "text": "desc.inline_sampler == existing.inline_sampler;"
+    },
+    {
+      "path": "renderer/base133/base/shader_recompiler/ir/passes/resource_tracking_pass.cpp",
+      "line": 282,
+      "text": "return desc.sharp_idx == existing.sharp_idx;"
+    },
+    {
+      "path": "renderer/base133/base/shader_recompiler/ir/passes/resource_tracking_pass.cpp",
+      "line": 513,
+      "text": ".sharp_idx = std::numeric_limits<u32>::max(),"
+    },
+    {
+      "path": "renderer/base133/base/shader_recompiler/ir/passes/resource_tracking_pass.cpp",
+      "line": 515,
+      "text": ".inline_cbuf = buffer,"
+    },
+    {
+      "path": "renderer/base133/base/shader_recompiler/ir/passes/resource_tracking_pass.cpp",
+      "line": 525,
+      "text": ".sharp_idx = sharp_idx,"
+    },
+    {
+      "path": "renderer/base133/base/shader_recompiler/ir/passes/resource_tracking_pass.cpp",
+      "line": 554,
+      "text": ".sharp_idx = tsharp,"
+    },
+    {
+      "path": "renderer/base133/base/shader_recompiler/ir/passes/resource_tracking_pass.cpp",
+      "line": 621,
+      "text": ".sharp_idx = tsharp,"
+    },
+    {
+      "path": "renderer/base133/base/shader_recompiler/ir/passes/resource_tracking_pass.cpp",
+      "line": 645,
+      "text": ".sharp_idx = std::numeric_limits<u32>::max(),"
+    },
+    {
+      "path": "renderer/base133/base/shader_recompiler/ir/passes/resource_tracking_pass.cpp",
+      "line": 646,
+      "text": ".inline_sampler = inline_sampler,"
+    },
+    {
+      "path": "renderer/base133/base/shader_recompiler/ir/passes/resource_tracking_pass.cpp",
+      "line": 647,
+      "text": ".is_inline_sampler = true,"
+    },
+    {
+      "path": "renderer/base133/base/shader_recompiler/ir/passes/resource_tracking_pass.cpp",
+      "line": 655,
+      "text": ".sharp_idx = ssharp,"
+    },
+    {
+      "path": "renderer/base133/base/shader_recompiler/ir/passes/resource_tracking_pass.cpp",
+      "line": 656,
+      "text": ".is_inline_sampler = false,"
+    },
+    {
+      "path": "renderer/base133/base/shader_recompiler/ir/passes/resource_tracking_pass.cpp",
+      "line": 657,
+      "text": ".associated_image = image_binding,"
+    },
+    {
+      "path": "renderer/base133/base/shader_recompiler/ir/passes/resource_tracking_pass.cpp",
+      "line": 658,
+      "text": ".disable_aniso = disable_aniso,"
+    },
+    {
+      "path": "renderer/base133/base/shader_recompiler/ir/passes/resource_tracking_pass.cpp",
+      "line": 671,
+      "text": ".inline_cbuf = AmdGpu::Buffer::Null(),"
+    },
+    {
+      "path": "renderer/base133/base/shader_recompiler/ir/passes/shader_info_collection_pass.cpp",
+      "line": 135,
+      "text": ".inline_cbuf = AmdGpu::Buffer::Placeholder(std::numeric_limits<u32>::max()),"
+    },
+    {
+      "path": "renderer/base133/base/shader_recompiler/ir/passes/shader_info_collection_pass.cpp",
+      "line": 173,
+      "text": ".inline_cbuf = AmdGpu::Buffer::Placeholder(VideoCore::BufferCache::BDA_PAGETABLE_SIZE),"
+    },
+    {
+      "path": "renderer/base133/base/shader_recompiler/ir/passes/shader_info_collection_pass.cpp",
+      "line": 179,
+      "text": ".inline_cbuf = AmdGpu::Buffer::Placeholder(std::numeric_limits<u32>::max()),"
+    },
+    {
+      "path": "renderer/base133/base/shader_recompiler/ir/passes/shared_memory_to_storage_pass.cpp",
+      "line": 120,
+      "text": ".inline_cbuf = AmdGpu::Buffer::Null(),"
+    },
+    {
+      "path": "renderer/base133/layers/01/vk_rasterizer.cpp",
+      "line": 983,
+      "text": "const auto sampled_image = stage.images[sampler.associated_image].GetSharp(stage);"
+    },
+    {
+      "path": "renderer/base133/layers/01/vk_rasterizer.cpp",
+      "line": 994,
+      "text": "if (sampler.disable_aniso) {"
+    },
+    {
+      "path": "renderer/base133/layers/01/vk_rasterizer.cpp",
+      "line": 995,
+      "text": "const auto& tsharp = stage.images[sampler.associated_image].GetSharp(stage);"
+    },
+    {
+      "path": "renderer/base133/layers/01/vk_rasterizer.cpp",
+      "line": 2626,
+      "text": "const auto sampled_image = stage.images[sampler.associated_image].GetSharp(stage);"
+    },
+    {
+      "path": "renderer/base133/layers/01/vk_rasterizer.cpp",
+      "line": 2637,
+      "text": "if (sampler.disable_aniso) {"
+    },
+    {
+      "path": "renderer/base133/layers/01/vk_rasterizer.cpp",
+      "line": 2638,
+      "text": "const auto& tsharp = stage.images[sampler.associated_image].GetSharp(stage);"
+    }
+  ],
+  "archive_plan": {
+    "retire_only_after_replacement_proven": [
+      "src__shader_recompiler__ir__passes__resource_tracking_pass.cpp.o"
+    ],
+    "add": [
+      "src__shader_recompiler__ir__passes__resource_discover_pass.cpp.o",
+      "src__shader_recompiler__ir__passes__resource_patching_pass.cpp.o"
+    ]
+  },
+  "parser_compatibility": {
+    "commit": "f09f6a564fba901078b1af163bc1cdd8da52c808",
+    "field_layout_unchanged": true,
+    "history_inherited": false
+  },
+  "existing_f2_recipe": "out/t2068-f2/recipe.json; refresh against integrated dependencies before compiling",
+  "compiled_artifacts_for_link": [],
+  "test_evidence": "out/t2107-sharp-fetch/boundary.json",
+  "not_covered": [
+    "Discover -> Flatten -> Patching integration",
+    "Descriptor discovery and SSA provenance",
+    "Portable lowering of upstream offset-expression graph",
+    "All migrated consumers and cache compatibility"
+  ],
+  "forbidden": [
+    "constructor-only activation",
+    "Runtime",
+    "BackingPages",
+    "#5219",
+    "NRO",
+    "FTP"
+  ],
+  "upstream_companion_delta_inventory": [
+    "src/common/bit_array.h",
+    "src/core/libraries/kernel/threads/pthread.cpp",
+    "src/shader_recompiler/backend/spirv/emit_spirv_context_get_set.cpp",
+    "src/shader_recompiler/backend/spirv/emit_spirv_image.cpp",
+    "src/shader_recompiler/backend/spirv/emit_spirv_instructions.h",
+    "src/shader_recompiler/backend/spirv/spirv_emit_context.cpp",
+    "src/shader_recompiler/frontend/control_flow_graph.cpp",
+    "src/shader_recompiler/frontend/control_flow_graph.h",
+    "src/shader_recompiler/frontend/instruction.h",
+    "src/shader_recompiler/frontend/structured_control_flow.cpp",
+    "src/shader_recompiler/frontend/translate/scalar_flow.cpp",
+    "src/shader_recompiler/frontend/translate/vector_memory.cpp",
+    "src/shader_recompiler/info.h",
+    "src/shader_recompiler/ir/basic_block.cpp",
+    "src/shader_recompiler/ir/ir_emitter.cpp",
+    "src/shader_recompiler/ir/ir_emitter.h",
+    "src/shader_recompiler/ir/opcodes.h",
+    "src/shader_recompiler/ir/opcodes.inc",
+    "src/shader_recompiler/ir/passes/constant_propagation_pass.cpp",
+    "src/shader_recompiler/ir/passes/ir_passes.h",
+    "src/shader_recompiler/ir/passes/lower_user_clip_planes.cpp",
+    "src/shader_recompiler/ir/passes/readlane_elimination_pass.cpp",
+    "src/shader_recompiler/ir/passes/shader_info_collection_pass.cpp",
+    "src/shader_recompiler/ir/passes/shared_memory_to_storage_pass.cpp",
+    "src/shader_recompiler/ir/passes/ssa_rewrite_pass.cpp",
+    "src/shader_recompiler/ir/reg.h",
+    "src/shader_recompiler/ir/srt_gvn_table.h",
+    "src/video_core/buffer_cache/memory_tracker.h",
+    "src/video_core/buffer_cache/region_manager.h",
+    "src/video_core/renderer_vulkan/vk_rasterizer.cpp"
+  ],
+  "unadapted_flatten_first_error": "xbyak.h:87: fatal error: sys/mman.h: No such file or directory; replacing the header would still emit x86 code and remove the portable mapped-read program."
+}
