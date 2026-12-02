@@ -26,7 +26,10 @@ typedef struct {
     VkPhysicalDeviceTimelineSemaphoreFeatures timeline;
     VkPhysicalDeviceDescriptorIndexingFeatures indexing;
     VkPhysicalDeviceSamplerYcbcrConversionFeatures ycbcr;
+    VkPhysicalDeviceRobustness2FeaturesEXT robustness2;
+    VkPhysicalDeviceVertexAttributeDivisorFeaturesEXT divisor;
     int query_timeline, query_indexing, query_ycbcr;
+    int query_robustness2, query_divisor;
     VkPhysicalDeviceMemoryProperties memory;
     uint32_t extension_count, queue_count;
     VkExtensionProperties *extensions;
@@ -128,14 +131,20 @@ static VkResult query_device(VkPhysicalDevice device, uint32_t instance_api, Dev
     r->query_timeline = api_at_least(api, 1, 2) || extension_present(r->extensions, r->extension_count, VK_KHR_TIMELINE_SEMAPHORE_EXTENSION_NAME);
     r->query_indexing = api_at_least(api, 1, 2) || extension_present(r->extensions, r->extension_count, VK_EXT_DESCRIPTOR_INDEXING_EXTENSION_NAME);
     r->query_ycbcr = api_at_least(api, 1, 1) || extension_present(r->extensions, r->extension_count, VK_KHR_SAMPLER_YCBCR_CONVERSION_EXTENSION_NAME);
+    r->query_robustness2 = extension_present(r->extensions, r->extension_count, VK_EXT_ROBUSTNESS_2_EXTENSION_NAME);
+    r->query_divisor = extension_present(r->extensions, r->extension_count, VK_EXT_VERTEX_ATTRIBUTE_DIVISOR_EXTENSION_NAME);
     r->features.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FEATURES_2;
     r->timeline.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_TIMELINE_SEMAPHORE_FEATURES;
     r->indexing.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_DESCRIPTOR_INDEXING_FEATURES;
     r->ycbcr.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SAMPLER_YCBCR_CONVERSION_FEATURES;
+    r->robustness2.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_ROBUSTNESS_2_FEATURES_EXT;
+    r->divisor.sType = VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_VERTEX_ATTRIBUTE_DIVISOR_FEATURES_EXT;
     next = &r->features.pNext;
     if (r->query_timeline) { *next = &r->timeline; next = &r->timeline.pNext; }
     if (r->query_indexing) { *next = &r->indexing; next = &r->indexing.pNext; }
-    if (r->query_ycbcr) { *next = &r->ycbcr; }
+    if (r->query_ycbcr) { *next = &r->ycbcr; next = &r->ycbcr.pNext; }
+    if (r->query_robustness2) { *next = &r->robustness2; next = &r->robustness2.pNext; }
+    if (r->query_divisor) { *next = &r->divisor; }
     vkGetPhysicalDeviceFeatures2(device, &r->features);
     vkGetPhysicalDeviceMemoryProperties(device, &r->memory);
     vkGetPhysicalDeviceQueueFamilyProperties(device, &r->queue_count, NULL);
@@ -161,6 +170,10 @@ static void print_device(const DeviceReport *r, uint32_t index) {
     FEATURE(pipelineStatisticsQuery); FEATURE(shaderInt64); FEATURE(independentBlend);
     FEATURE(multiDrawIndirect); FEATURE(drawIndirectFirstInstance);
 #undef FEATURE
+#define ROBUSTNESS2(name) printf("        \"" #name "\": %s,\n", r->query_robustness2 ? boolean(r->robustness2.name) : "null")
+    ROBUSTNESS2(robustBufferAccess2); ROBUSTNESS2(robustImageAccess2); ROBUSTNESS2(nullDescriptor);
+#undef ROBUSTNESS2
+    printf("        \"vertexAttributeInstanceRateDivisor\": %s,\n", r->query_divisor ? boolean(r->divisor.vertexAttributeInstanceRateDivisor) : "null");
     printf("        \"timelineSemaphore\": %s,\n", r->query_timeline ? boolean(r->timeline.timelineSemaphore) : "null");
     printf("        \"samplerYcbcrConversion\": %s,\n", r->query_ycbcr ? boolean(r->ycbcr.samplerYcbcrConversion) : "null");
 #define INDEXING(name) printf("        \"" #name "\": %s,\n", r->query_indexing ? boolean(r->indexing.name) : "null")
