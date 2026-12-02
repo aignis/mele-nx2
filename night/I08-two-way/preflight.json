@@ -1,0 +1,223 @@
+{
+  "task": "T1871",
+  "interface": "I08-two-way-preflight-v1",
+  "status": "INPUTS_FROZEN_READY_FOR_E2_LINK",
+  "objects_ready": true,
+  "parent": "I07-hit-prologue",
+  "parent_verification": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/I07-hit-prologue/verification.json",
+    "sha256": "25b63181d2b2e63592c21b947e8a91435ada934f909a54d3e587f66303bb158a",
+    "bytes": 9667
+  },
+  "parent_artifacts": {
+    "nro": {
+      "path": "out/night-20261201/I07-hit-prologue/I07-hit-prologue-ME1.nro",
+      "sha256": "e8fd78e3dc4cf00bb874da89d49f4d8250c26bd0d1f9af0296bed68d3779612e",
+      "bytes": 190664760
+    },
+    "elf_raw": {
+      "path": "out/night-20261201/I07-hit-prologue/I07-hit-prologue-ME1.elf",
+      "sha256": "84e477d229e2431140471d908464a166c7333b3d737824b2ce838e7dbd6dcd43",
+      "bytes": 387044424
+    },
+    "elf_final": {
+      "path": "out/night-20261201/I07-hit-prologue/I07-hit-prologue-ME1-nx2.elf",
+      "sha256": "731fe5ce2dd591ec9faf36dd6f1083ec0ccfaa51d4e4d70a95bdc79fb271458c",
+      "bytes": 387044424
+    },
+    "map": {
+      "path": "out/night-20261201/I07-hit-prologue/I07-hit-prologue-ME1.map",
+      "sha256": "9d80c3a2ff347241397da385bab45e2b8f54edbe22b9bb8b3a33783fc230e811",
+      "bytes": 29334153
+    },
+    "nacp": {
+      "path": "out/night-20261201/I07-hit-prologue/I07-hit-prologue-ME1.nacp",
+      "sha256": "4d6c52fac33aa0e2ba81b6d82cd1614d5c4f939ffd276a07a88e0ffa009f19a4",
+      "bytes": 16384
+    }
+  },
+  "recipe": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-cache-two-way/compose-recipe.json",
+    "sha256": "ac27f1f079933552e893b6ab2cbd6450eb776ecead3ab4a1bc2ca7fa6f97dd1d",
+    "bytes": 2946
+  },
+  "frozen_inputs": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/I08-two-way/frozen-inputs.json",
+    "sha256": "8e56b15e6835c1ad2bfd070db4dc5e06b8c252388cb620d889089626e2a9f53f",
+    "bytes": 103696
+  },
+  "parent_effective_inputs": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/I08-two-way/parent-effective-inputs.json",
+    "sha256": "6e5cd99869c8796a66bcdfc65ce48b9540d911800bf3f4753eb3d8206bb87d66",
+    "bytes": 103695
+  },
+  "counts": {
+    "corpus": 466,
+    "runtime": 66,
+    "archives": 14
+  },
+  "unchanged_inputs": 545,
+  "substitution": [
+    {
+      "name": "bare_dispatch_guest.o",
+      "before": {
+        "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hit-prologue/ON.o",
+        "sha256": "e4d336e7904bacd30ef1f50a2e23b0d4ba2ec5cebd33c63ec265373653f22d5b",
+        "bytes": 5040
+      },
+      "after": {
+        "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-cache-two-way/ON.o",
+        "sha256": "62aa04a3dd5f80d56e7f261a56f4d785440a3d1a3d7c1434b1d5796f0c1ee0e3",
+        "bytes": 5160
+      },
+      "receipt": {
+        "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-cache-two-way/ON.receipt.json",
+        "sha256": "e00c317bbeda7c8cad6309c0a3576f0d236d0a09a8066c8add2ee4fb4319e6cc",
+        "bytes": 2925
+      }
+    }
+  ],
+  "link_command": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/I08-two-way/link-command.json",
+    "sha256": "ec1064343e58c9631fc0458ff252ac9fd82d5c706d72c56d37e97ab7b8f2810c",
+    "bytes": 3301
+  },
+  "corpus_response": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/133-savedata-names-prepared/corpus.rsp",
+    "sha256": "b449fe5ce1b0ef9e7818150a4825a9892c61c419d0aa47231ae78212908f0af6",
+    "bytes": 27986
+  },
+  "expected_ordered_LOAD": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/I08-two-way/expected-loads.json",
+    "sha256": "dba3b567499a344f0177a148d0b900d5c7d68685f02158ed6b1a0a00e933963f",
+    "bytes": 36291
+  },
+  "LOAD_count": 554,
+  "crt_inputs": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/I08-two-way/crt-inputs.json",
+    "sha256": "65856e26185c124d6a44f950f1a1018a673cdfe4d0dc3817b36cb4c4bed77596",
+    "bytes": 948
+  },
+  "parent_nacp": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/I08-two-way/I08-two-way-ME1.nacp",
+    "sha256": "4d6c52fac33aa0e2ba81b6d82cd1614d5c4f939ffd276a07a88e0ffa009f19a4",
+    "bytes": 16384
+  },
+  "tool_identities": [
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/I01-dispatch-control/tools/patch_replay_libgcc.py",
+      "sha256": "73c69be39afbd14304f8a95e9ae5bb1e9bb4cbb15fb571339b70bf441b9ca8c8",
+      "bytes": 4588
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/I01-dispatch-control/tools/check_nro.py",
+      "sha256": "edd8f0b0fe8eba9f2f29a07c624596b59c21650825fbd849f5e7700373d0011f",
+      "bytes": 45573
+    },
+    {
+      "path": "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-g++",
+      "sha256": "dfa6c965b63844addd83733c44100f677438c05fb286eb2c250535bcdec7402a",
+      "bytes": 2009792
+    },
+    {
+      "path": "/opt/devkitpro/tools/bin/elf2nro",
+      "sha256": "12b7ccce83dd233987f141f2d7a6618422983fe04b896f539d0047300424e83d",
+      "bytes": 22816
+    },
+    {
+      "path": "/opt/devkitpro/libnx/switch.specs",
+      "sha256": "a6bb2d0c1eaaff3e6c568d372c562b48b079e94bafb431f8169e21d7d9ed8c02",
+      "bytes": 269
+    }
+  ],
+  "reusable_evidence": [
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-cache-two-way/compose-recipe.json",
+      "sha256": "ac27f1f079933552e893b6ab2cbd6450eb776ecead3ab4a1bc2ca7fa6f97dd1d",
+      "bytes": 2946
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-cache-two-way/bank-results.json",
+      "sha256": "abb8b34524f712f9e894ca1ba152bcdff94cedced959fff8263a25bced324442",
+      "bytes": 29458
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-cache-two-way/bank-results.json",
+      "sha256": "abb8b34524f712f9e894ca1ba152bcdff94cedced959fff8263a25bced324442",
+      "bytes": 29458
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-cache-two-way/boundary-results.json",
+      "sha256": "79cba7731b41666354e446d8712e2a2b6e284c9731e27c940bc08b4cfa9ba374",
+      "bytes": 8665
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-cache-two-way/resolver-results.json",
+      "sha256": "f38fcaca054f8948b19d92166c6205c1b9c21d26cfc55231d6ae9836e0fcfa81",
+      "bytes": 2696
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-cache-two-way/emitted-counts.json",
+      "sha256": "234aab7cdb98d5aa09783c35a224c699c38a5b111d5139548525dbc260e93dbd",
+      "bytes": 3277
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-cache-two-way/stack-cfg.json",
+      "sha256": "21fc08f2a6ea07a8473c5489ed3b5a996b7485dff76d725b5f4c8f153b41a5a9",
+      "bytes": 29292
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-cache-two-way/publication-model.json",
+      "sha256": "311b64c3acf95a3694b28e330c708b547ade22f6913bb2b791d11dd685858404",
+      "bytes": 3315
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-cache-two-way/object-equivalence.json",
+      "sha256": "81f2054c5f7f0fba070059cc9b7ccdfc6a09284f9fb542de48f9bc790bbb5dde",
+      "bytes": 251
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-cache-two-way/ON.isa.json",
+      "sha256": "fd22535c3411899c364e1aeb52eba2c63b4d979aad2a5e9f93deb95e950f218a",
+      "bytes": 415
+    }
+  ],
+  "incremental_expectations": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/I08-two-way/incremental-expectations.json",
+    "sha256": "2976e7c5a3aaae93861d3e86125cd3d26fb888d266c0593c04ae367365145802",
+    "bytes": 142
+  },
+  "integration_reference": {
+    "repository": "/home/icasula/e1-spin-fastpath/src",
+    "local_commit": "dcbcc1bc2db2b521dc1c2a4ceeef293b4e28e707",
+    "remote": "31710e967d5bd15e9bf03e89605c57af3f8ee952\trefs/heads/integration/me1",
+    "tree_status": "",
+    "remote_url": "https://github.com/aignis/mele-nx2.git",
+    "no_synchronization": true,
+    "utc": "2026-12-02T01:16:28.981110+00:00",
+    "ancestry_counts_local_remote": "226\t3",
+    "explanation": "Link frozen exact 133 inputs plus dispatch counter1a+hash1b; checkout is not rebuilt; local and remote refs unchanged.",
+    "disk_free": {
+      "/mnt/c": 286856962048,
+      "/mnt/v": 341165735936,
+      "/": 805483687936
+    }
+  },
+  "staging": {
+    "cwd": "/tmp/me1-build/t1871-I08",
+    "outputs": "/mnt/v/masseffect/build/t1871-I08"
+  },
+  "declared_delta": {
+    "packed_cache_build_default_ON": true,
+    "global_tier2": false,
+    "I02_quota_preserved": true,
+    "replace_only": "bare_dispatch_guest.o"
+  },
+  "delivery_classification": "PARTIAL_DIAGNOSTIC",
+  "limits": [
+    "Preflight only; no final ELF/NRO or final ISA/startup approval",
+    "Unit banks and object ISA reused by hash; no compilation, link, repeated banks or FTP",
+    "No physical benefit claimed; inherited source-object coverage incomplete"
+  ],
+  "utc": "2026-12-02T01:41:03.585654+00:00"
+}

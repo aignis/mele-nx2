@@ -1,0 +1,19 @@
+Test split_read64 Allowed
+States 9
+2:X2=0; 2:X4=0;
+2:X2=0; 2:X4=1;
+2:X2=0; 2:X4=2;
+2:X2=1; 2:X4=0;
+2:X2=1; 2:X4=1;
+2:X2=1; 2:X4=2;
+2:X2=2; 2:X4=0;
+2:X2=2; 2:X4=1;
+2:X2=2; 2:X4=2;
+Ok
+Witnesses
+Positive: 2 Negative: 16
+Condition exists (2:X2=1 /\ 2:X4=2)
+Observation split_read64 Sometimes 2 16
+Time split_read64 0.03
+Hash=d467bcb7c765fc20e520a8c13011f22d
+

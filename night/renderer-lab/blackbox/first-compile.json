@@ -1,0 +1,124 @@
+{
+  "commit": "ee3324163c5a99d150a17e7a1738ac1ccabd44a4",
+  "objects": [
+    {
+      "member": "backend.cpp.o",
+      "sha256": "2cf751881cd181aae33ca72d75e750ee1e0aaf0693bd9eb2a79718988850ecf7",
+      "base_sha256": "c02165bf47ebee8fe99ff3c467be0f8b9f9622745f7093a20cdf6d6302f74d5b",
+      "object": "out/night-20261201/renderer-lab/blackbox/backend.cpp.o",
+      "receipt": "out/night-20261201/renderer-lab/blackbox/backend.cpp.o.receipt.json",
+      "duration_s": 17.688163
+    },
+    {
+      "member": "src__video_core__buffer_cache__buffer_cache.cpp.o",
+      "sha256": "edebd734cd1de1aeb0cd39bb336b26deca9b80f7c97cdc61f74fa076416fd16f",
+      "base_sha256": "023f7082d7f4c591048a3197101664e0150df3796b32e71dbcfea48b42788cb1",
+      "object": "out/night-20261201/renderer-lab/blackbox/src__video_core__buffer_cache__buffer_cache.cpp.o",
+      "receipt": "out/night-20261201/renderer-lab/blackbox/src__video_core__buffer_cache__buffer_cache.cpp.o.receipt.json",
+      "duration_s": 20.35919
+    },
+    {
+      "member": "src__video_core__buffer_cache__buffer.cpp.o",
+      "sha256": "04a367734db4c287c8776e09cbdc7a49fcec7d39fe8252928ba289882bcf396b",
+      "base_sha256": "6e398f274542743a219a1bb7a1c6923c07a4ee47a71de9c8246656d990bdf371",
+      "object": "out/night-20261201/renderer-lab/blackbox/src__video_core__buffer_cache__buffer.cpp.o",
+      "receipt": "out/night-20261201/renderer-lab/blackbox/src__video_core__buffer_cache__buffer.cpp.o.receipt.json",
+      "duration_s": 15.08773
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_master_semaphore.cpp.o",
+      "sha256": "7b413ec173c8f0440400955a116bbc6441ffb585eb9fe9004500a927bef82a31",
+      "base_sha256": "0bddb752c78b4515d48d14fafd0e4f747ad3b66bb721e6ecc7f6512d07c3941a",
+      "object": "out/night-20261201/renderer-lab/blackbox/src__video_core__renderer_vulkan__vk_master_semaphore.cpp.o",
+      "receipt": "out/night-20261201/renderer-lab/blackbox/src__video_core__renderer_vulkan__vk_master_semaphore.cpp.o.receipt.json",
+      "duration_s": 12.539287
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_scheduler.cpp.o",
+      "sha256": "853e81d2c6658beb973d78a23590ef8c415a276b68750eac6a5deec2b22db652",
+      "base_sha256": "e85b7823dc55a4b088beb33d096f20a18fab10a5816e957ffc58739dddbe7b9a",
+      "object": "out/night-20261201/renderer-lab/blackbox/src__video_core__renderer_vulkan__vk_scheduler.cpp.o",
+      "receipt": "out/night-20261201/renderer-lab/blackbox/src__video_core__renderer_vulkan__vk_scheduler.cpp.o.receipt.json",
+      "duration_s": 13.75621
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+      "sha256": "aa11eaf1d475df96f862d6c7d2f51d35a45c3e01ed41891083588ea2ec415fb6",
+      "base_sha256": "6e464ddeeac34670be0ac88071bc34a3dccdcd67aca228c6c072ffef83b38e1b",
+      "object": "out/night-20261201/renderer-lab/blackbox/src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+      "receipt": "out/night-20261201/renderer-lab/blackbox/src__video_core__renderer_vulkan__vk_rasterizer.cpp.o.receipt.json",
+      "duration_s": 16.72138
+    },
+    {
+      "member": "src__video_core__texture_cache__texture_cache.cpp.o",
+      "sha256": "3b9bd8d191e751ebd00ee48a45922e617546d19817e4f309e1b16d01da594a71",
+      "base_sha256": "0541f11560131f62c0977cdb09c332280ddbf407ab29a3febbb7d8112f1b4bc2",
+      "object": "out/night-20261201/renderer-lab/blackbox/src__video_core__texture_cache__texture_cache.cpp.o",
+      "receipt": "out/night-20261201/renderer-lab/blackbox/src__video_core__texture_cache__texture_cache.cpp.o.receipt.json",
+      "duration_s": 17.668414
+    },
+    {
+      "member": "src__video_core__texture_cache__image_view.cpp.o",
+      "sha256": "7d575d3fe4ea46cf198e492286ff3af9018ae5179e0ea689e18c4e0a1fd1eaff",
+      "base_sha256": "9743b2185523467c38f3d3aae268241ca91c517087309e0e2690387c27cc2fa1",
+      "object": "out/night-20261201/renderer-lab/blackbox/src__video_core__texture_cache__image_view.cpp.o",
+      "receipt": "out/night-20261201/renderer-lab/blackbox/src__video_core__texture_cache__image_view.cpp.o.receipt.json",
+      "duration_s": 10.965064
+    },
+    {
+      "member": "src__video_core__texture_cache__image.cpp.o",
+      "sha256": "bf64af647f1bff0b331f145cd350b2c0a320eb7195e991ed8837be5f2521e64f",
+      "base_sha256": "4a202617866d332aac5fea157d912cee5dbf53dd69701b633c3d3bed59196426",
+      "object": "out/night-20261201/renderer-lab/blackbox/src__video_core__texture_cache__image.cpp.o",
+      "receipt": "out/night-20261201/renderer-lab/blackbox/src__video_core__texture_cache__image.cpp.o.receipt.json",
+      "duration_s": 14.567898
+    },
+    {
+      "member": "src__video_core__buffer_cache__fault_manager.cpp.o",
+      "sha256": "59211f73ca5921cdbbb9e60a0d2358a36cc9d1bb0ab184d7671c6560a47f0e06",
+      "base_sha256": "e76415b31967616548dbd13e9b618ed82d92f398944f3206a9a8d1223bd373a7",
+      "object": "out/night-20261201/renderer-lab/blackbox/src__video_core__buffer_cache__fault_manager.cpp.o",
+      "receipt": "out/night-20261201/renderer-lab/blackbox/src__video_core__buffer_cache__fault_manager.cpp.o.receipt.json",
+      "duration_s": 12.498071
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_shader_hle.cpp.o",
+      "sha256": "cef87b579bbd3047404002b880cbe0b1dcc3c6394608d2d167449ed04acc268c",
+      "base_sha256": "a4896820ad3e01a2e113b7c082d73f651cebe04da087b750495432398b22221c",
+      "object": "out/night-20261201/renderer-lab/blackbox/src__video_core__renderer_vulkan__vk_shader_hle.cpp.o",
+      "receipt": "out/night-20261201/renderer-lab/blackbox/src__video_core__renderer_vulkan__vk_shader_hle.cpp.o.receipt.json",
+      "duration_s": 11.078601
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_pipeline_common.cpp.o",
+      "sha256": "c7451d1b299ead49c63e322909cf7a8768eec2c53699fe5fba319ca9268ccc1c",
+      "base_sha256": "382e13b3a432d1373042dba7839763b916d85b5351f405a777a5b1a4ceb25a07",
+      "object": "out/night-20261201/renderer-lab/blackbox/src__video_core__renderer_vulkan__vk_pipeline_common.cpp.o",
+      "receipt": "out/night-20261201/renderer-lab/blackbox/src__video_core__renderer_vulkan__vk_pipeline_common.cpp.o.receipt.json",
+      "duration_s": 11.706303
+    },
+    {
+      "member": "exit_hooks.cpp.o",
+      "sha256": "24520af6c97ea0090835fe7ae38609f9ab219ce7038114d3bb4276125a9f090c",
+      "base_sha256": "24520af6c97ea0090835fe7ae38609f9ab219ce7038114d3bb4276125a9f090c",
+      "object": "out/night-20261201/renderer-lab/blackbox/exit_hooks.cpp.o",
+      "receipt": "out/night-20261201/renderer-lab/blackbox/exit_hooks.cpp.o.receipt.json",
+      "duration_s": 2.074747
+    }
+  ],
+  "previously_compiled_hashes": {
+    "backend.cpp.o": "2cf751881cd181aae33ca72d75e750ee1e0aaf0693bd9eb2a79718988850ecf7",
+    "src__video_core__buffer_cache__buffer_cache.cpp.o": "edebd734cd1de1aeb0cd39bb336b26deca9b80f7c97cdc61f74fa076416fd16f",
+    "src__video_core__buffer_cache__buffer.cpp.o": "04a367734db4c287c8776e09cbdc7a49fcec7d39fe8252928ba289882bcf396b",
+    "src__video_core__renderer_vulkan__vk_master_semaphore.cpp.o": "7b413ec173c8f0440400955a116bbc6441ffb585eb9fe9004500a927bef82a31",
+    "src__video_core__renderer_vulkan__vk_scheduler.cpp.o": "853e81d2c6658beb973d78a23590ef8c415a276b68750eac6a5deec2b22db652",
+    "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o": "aa11eaf1d475df96f862d6c7d2f51d35a45c3e01ed41891083588ea2ec415fb6",
+    "src__video_core__texture_cache__texture_cache.cpp.o": "3b9bd8d191e751ebd00ee48a45922e617546d19817e4f309e1b16d01da594a71",
+    "src__video_core__texture_cache__image_view.cpp.o": "7d575d3fe4ea46cf198e492286ff3af9018ae5179e0ea689e18c4e0a1fd1eaff",
+    "src__video_core__texture_cache__image.cpp.o": "bf64af647f1bff0b331f145cd350b2c0a320eb7195e991ed8837be5f2521e64f",
+    "src__video_core__buffer_cache__fault_manager.cpp.o": "59211f73ca5921cdbbb9e60a0d2358a36cc9d1bb0ab184d7671c6560a47f0e06",
+    "src__video_core__renderer_vulkan__vk_shader_hle.cpp.o": "cef87b579bbd3047404002b880cbe0b1dcc3c6394608d2d167449ed04acc268c",
+    "src__video_core__renderer_vulkan__vk_pipeline_common.cpp.o": "c7451d1b299ead49c63e322909cf7a8768eec2c53699fe5fba319ca9268ccc1c",
+    "exit_hooks.cpp.o": "24520af6c97ea0090835fe7ae38609f9ab219ce7038114d3bb4276125a9f090c"
+  }
+}

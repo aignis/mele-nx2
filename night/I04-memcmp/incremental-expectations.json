@@ -1,0 +1,6 @@
+{
+  "memcmp_build_default_ON": true,
+  "global_tier2": false,
+  "I02_quota_preserved": true,
+  "replace_only": "lift_dispatch.o"
+}

@@ -1,0 +1,1 @@
+PASS paired 27200 contracts; args/results/guest-effects/provider-boundary; 8 threads; qsort callback reentry

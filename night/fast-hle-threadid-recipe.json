@@ -1,0 +1,132 @@
+{
+  "antecedent": {
+    "registry": ".relevo/registro.md:1003",
+    "task": "T1228",
+    "commit": "9c6a5910adaf59d455ecd1d2800fe0c45c66bef2",
+    "correction": "This commit seals T1173 delivery; it does not introduce new tier2 bodies. Registry records prior memcmp/strlen/wcslen implementations; no reconstruction."
+  },
+  "providers": {
+    "I02_inputs": [
+      {
+        "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/lift_dispatch.o",
+        "sha256": "056fcc88283b6d9b885f15fcaa5aebbd53d0240f27442f84b952c2cf8eefa437",
+        "bytes": 77248
+      },
+      {
+        "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/lift_fast_libc.o",
+        "sha256": "cf9a1dfa1542e2eee0562aa6b4aca0210d9a86da3f77f31598f62a549022420e",
+        "bytes": 30632
+      },
+      {
+        "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/sw_trampoline.o",
+        "sha256": "4ab2a330e9483335bf111622712e1b72c7e1a699d7ab6802e054614ad520b9e2",
+        "bytes": 8216
+      },
+      {
+        "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/import_map.o",
+        "sha256": "d2fae8b1dcfd9d75b43ebf091ab68f007535abfa298b702f6f452a5ce7bef5c5",
+        "bytes": 255128
+      },
+      {
+        "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/sw_libc_shims.o",
+        "sha256": "62920b28d275d58d3aef323ceb23bf3c979ace8ad924c171355e7aabf4ce5570",
+        "bytes": 829792
+      }
+    ],
+    "verification": "T1822 recomputed five I02 frozen object hashes: equal133 recipe. Recomputed fast libc, shim, import map and dispatch source hashes; trampoline source identity inherited from T1821. New lift_threads.o hash matches133 receipt; DWARF identifies e1-t1446 source, actual disassembly confirms TLS helper. Inherited source/object provenance remains partial, no new reproducible build claim.",
+    "sources_sha256": {
+      "/home/icasula/e1-t1472-runtime-diagnostic/runtime/switch/source/lift_dispatch.c": "078534f35d4db92cc76f81410a07db446855383c63bb65b84edf6d0701d2fcff",
+      "/home/icasula/e1-t1446-terminal-runtime/runtime/switch/source/sw_trampoline.S": "ea20f18cefdbdd6a1980371d93b9f380bf7ef9cf85fa48f6f6e1756a7ab5f303",
+      "/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_fast_libc.c": "3ed2f842a5fface03d774660652a2e074ed3193886488a7e9295552466d55367",
+      "/home/icasula/e2-t72-all-in-one/out/codex-imports/final/import_map.c": "cc73ec6345a358d3653d8382df5287bbd01c0b90655b5847220387cca7986a99",
+      "/home/icasula/e2-t1476-compose125/runtime/switch/source/sw_libc_shims125.c": "ea1336064d3c4599c9d439f1a2c5ec137f0e7e2c5842a328f65c403c4b21e58f"
+    },
+    "source_object_limit": "Inherited provenance remains partial; source hashes and frozen object identities do not newly prove a reproducible build.",
+    "I02_nro_sha256": "4bbbc087d915b8c7fe9faf4e210cd9fdc41dc897b0869e9719302c7c54470f6b",
+    "thread_slot_object": {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/lift_threads.o",
+      "sha256": "fcf3a473ab9ac3cdd49c538fd4f1d2942e2da02ef36dc9e7c658909492dca2b2",
+      "matches_133_receipt": true,
+      "source": "/home/icasula/e1-t1446-terminal-runtime/runtime/switch/source/lift_threads.c",
+      "source_sha256": "76b4736e50aa9710a8c616b349476546edd6d951db2505d5cc973a87f6ea721e",
+      "evidence": "I02 map LOAD lift_threads.o; DWARF source and comp_dir; me1_current_slot +4 __aarch64_read_tp, +c/+10 TLSLE relocations, +14 LDR w0."
+    }
+  },
+  "license": {
+    "code": "Existing project body SPDX GPL-3.0-or-later, lift_fast_libc.c:1. No external code recommended.",
+    "maturity": "Existing linked dormant tier2 implementation; isolated 133/I02 activation unvalidated."
+  },
+  "delivery": "out/night-20261201/fast-hle-threadid-recipe.json",
+  "task": "T1822",
+  "for": "Orquestador",
+  "status": "RESEARCH_COMPLETE_RESERVE_ONLY",
+  "conclusion": "Reuse existing guest-slot threadid, never replace by host/native thread ID; isolated activation requires lifecycle/callback bank.",
+  "reused_recipe": {
+    "path": "out/night-20261201/fast-hle-tier2-recipe.json",
+    "sha256": "6955608b6a24b7ea0deba70c57edfb143a92a0c79462eefea125566f3310e074"
+  },
+  "imports": {
+    "source": "/home/icasula/e2-t72-all-in-one/out/codex-imports/final/import_map.c:8",
+    "present": [
+      {
+        "name": "scePthreadGetthreadid",
+        "guest_entry": "0x1cf48f0",
+        "slot": "0x259ab88",
+        "nid": "EI-5-jlq2dE",
+        "shim": "_shim_scePthreadGetthreadid",
+        "table_index": 4
+      }
+    ],
+    "absent_alias": "pthread_getthreadid_np is supported by both name branches but absent from effective import_map; no frequency/coverage claim for it.",
+    "identity": "PLT base0x1cf48b0; table indexed by guest identity, not pthread_t, OS handle or native thread pointer."
+  },
+  "selector_proposal": {
+    "name": "ME1_FAST_THREADID",
+    "default": "OFF; only exact string1 enables",
+    "implemented": false,
+    "rule": "Future threadid branch may use (tier2 OR isolated selector) for existing two name aliases only, retaining heap=1 sentinel tag. All other tier2 predicates unchanged. Test isolation with ME1_FAST_TIER2 absent/0.",
+    "gates": "Retain FAST_HLE master; HLE limit, fast trace, diag block and heap stats vetoes; compile history/log/ring vetoes. Effective dispatch:468-519; trampoline:124-164. OFF must preserve table/routes; do not modify memcmp."
+  },
+  "contract": {
+    "references": [
+      "/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_fast_libc.c:45-55",
+      "/home/icasula/e2-t1476-compose125/runtime/switch/source/sw_libc_shims125.c:2554-2567"
+    ],
+    "return": "Both compute (uint64_t)(0x100+me1_current_slot()), arithmetic in int before conversion. Valid slots -1..47 =>0xff for principal and0x100..0x12f for workers. Actual fast object ADD w0,#0x100 then SXTW x0. int API result returned in EAX, full production bridge result in x19/RAX; no guest pointer write. RDI/RSI/RDX and g ignored.",
+    "not_self": "scePthreadSelf has separate guest handle convention: principal0x100, workers slot+1. Do not equate that handle with getthreadid, guest FS/TCB address, pthread_self(), Linux TID, libnx handle, affinity/core or generation. Source comment promising nonzero cooperative IDs does not mean principal getthreadid=0x100.",
+    "effects": "No guest read/write, allocation, yield or callback in fast body; one relaxed tier2_counts[0] increment on served call. No guard increment. Reads current TLS slot anew every call; never cache ID across activation or fibers.",
+    "fallback": "me1_current_slot is weak in fast body: missing helper =>UINT64_MAX, no tier2 count; tagged pointer (heap=1) triggers full-width sentinel restore and one slow call with original args/site/SP. Actual133/I02 has strong helper. Slow directly needs helper, so absent-helper fixture is a trampoline-routing oracle, not proof production slow can link without it. Preserve tag."
+  },
+  "lifecycle": {
+    "source": "/home/icasula/e1-t1446-terminal-runtime/runtime/switch/source/lift_threads.c",
+    "references": "35,171,278-280,305-330,390-398,471-503,506-545,568,824-831",
+    "native": "g_current_idx is _Thread_local initialized -1. activate_main runs on actual guest OS owner, resets slot=-1 and installs main guest CPU; initialization on UI thread alone is insufficient. bind_current requires unbound owner, no HLE depth, valid runnable unbound slot under thread_lock; sets TLS idx/preemptive and activates guest CPU. complete_current retires slot and resets TLS=-1/contextNULL. Sequential rebind must read new slot, not old OS identity.",
+    "cooperative": "Fibers share one native TLS owner. me1_yield and me1_switch_to update TLS slot and activate destination guest context before ctx_switch. Same pthread can return different guest IDs; two owners have separate TLS. Slot reuse preserves numeric ID even when generation changes; uniqueness is not lifetime-global.",
+    "callbacks": "Fast body cannot invoke callback or yield. Nested HLE/guest callbacks must execute with the active guest slot preserved or explicitly activated by caller. Existing quota-native bank reports callback coverage but does not prove threadid contract. Callback entry/rebind source chain not fully traced here: mandatory dedicated production oracle; do not infer TLS slot correctness from host thread identity or guest context pointer alone.",
+    "unsupported": "Unbound foreign native thread also starts slot=-1; helper cannot distinguish it from valid principal and returns0xff. Do not authorize guest HLE on unactivated owners based on that value."
+  },
+  "ABI_callbacks": {
+    "references": [
+      "/home/icasula/e1-t1446-terminal-runtime/runtime/switch/source/sw_trampoline.S:124-288",
+      "/home/icasula/e1-t1472-runtime-diagnostic/runtime/switch/source/lift_dispatch.c:205-223,284-286,359,372,395",
+      "/home/icasula/e2-t1476-compose125/runtime/switch/source/sw_libc_shims125.c:3466-3507"
+    ],
+    "ABI": "g=x28,a=RDI/x24,b=RSI/x23,c=RDX/x22 into x0..x3; result x19, success consumes guest CALL return once via x26+=8. Preserve GPR/SIMD/NZCV/PF/AF/FPCR/FPSR and actual permanent fast terminal hooks. Tagged sentinel restores saved state and falls slow once. Production bank required.",
+    "locks": "Threadid is not on service_reentrant whitelist, but service_lock returnsNULL for scePthread/pthread_ prefixes before default mutex; service_can_block false (shims:3492-3507). Entire slow bridge may still take dispatcher locks including savedata rejection mutex; fast bypasses these and HLE depth/profiler/progress bookkeeping. Must enumerate differences, not replace providers with no-op.",
+    "hooks": "Keep effective permanent lift_terminal_fast_enter/leave hooks. Slow terminal enter/leave, lift_last_shim/site, trace/HLE counts and VC note are not automatically identical. Capture actual hook behavior in bank; quantify intentional differences, veto incompatible diagnostic/observer builds rather than claiming exact global equivalence."
+  },
+  "required_bank": [
+    "Paired effective slow/fast on real lifecycle helper: activated principal ->0xff, worker slots0/18/47 ->0x100/0x112/0x12f; args include invalid/arbitrary guest offsets and memory stays unchanged; full return and guard/counter deltas. Do not stub helper to constant0.",
+    "Real cooperative switching principal->A->B->principal on same OS owner, native principal plus two simultaneous worker owners with distinct TLS; completion and sequential rebind, slot reuse/new generation; failed/double bind leaves prior identity unchanged. Guest ID differs from host ID and guest pthread_self handle.",
+    "Nested HLE callbacks before/inside/after reentry with valid owner and production context activation; no ID leakage between owners/fibers, no callback/yield from fast body. Foreign unbound owner rejection belongs to caller contract. Record unresolved callback chain as blocker until oracle passes.",
+    "Actual133 production terminal trampoline: success and tagged missing-helper sentinel route slow once with original args/site, one SP pop; all GPR/SIMD/NZCV/PF/AF/FPCR/FPSR and terminal/context/errno/lock/profiler/progress effects compared and explicitly accepted.",
+    "Default/OFF/1/invalid spelling; master and each diagnostic veto; other tier2 entries unchanged, both aliases selector logic but only effective import claims. Mutants host ID, guest self handle, cached TLS ID across fibers, lost tag, missing flags/double pop and whole-tier2 activation must fail. Host sanitizer lifecycle and production AArch64 ABI bank; later check_nro and independent ISA."
+  ],
+  "blockers": [
+    "No exclusive selector or threadid-specific production bank exists in effective133/I02.",
+    "Callback entry/activation chain not fully traced: requires dedicated source binding and lifecycle oracle before approval.",
+    "Bridge observer/profiler/progress and dispatcher lock differences need supported-domain acceptance; callback-free body alone does not establish bridge equivalence.",
+    "No physical calls, configuration, activity or benefit established."
+  ],
+  "actions": "Header published first; research and requested JSON only. Eight shell commands including initial glob search failure. No implementation, compilation, tests, FTP or Git mutations."
+}

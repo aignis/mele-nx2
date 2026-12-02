@@ -1,0 +1,23 @@
+{
+  "status": "PASS_EXACT_14_LOWERINGS_ONLY",
+  "sites": [
+    "0x7ccdd",
+    "0x7d039",
+    "0x7d411",
+    "0x7d4c4",
+    "0x7d6e9",
+    "0x7d7a0",
+    "0x7dccc",
+    "0x7de74",
+    "0x7e1fe",
+    "0x7ea8f",
+    "0x7f1f3",
+    "0x7fc82",
+    "0x80b5b",
+    "0x812f2"
+  ],
+  "other_CFG_fields_unchanged": true,
+  "all_other_assembly_bytes_unchanged": true,
+  "PF_AF_barriers_unchanged": true,
+  "instructions_removed": 28
+}

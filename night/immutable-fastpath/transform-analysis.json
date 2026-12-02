@@ -1,0 +1,7 @@
+{
+  "only_reader_rejections": 4,
+  "quota_unchanged": true,
+  "mutable_sync_unchanged": true,
+  "index_visibility_only": true,
+  "shared_macro_sha256": "230fc3e04a517f794fc2baef1492892efa757a698ab71d2a53df3a2b0661ac7d"
+}

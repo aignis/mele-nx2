@@ -1,0 +1,29 @@
+{
+  "elf_sha256": "0fe38024c6aa53dfd748e8c96916294fcef4ac6a980e6ea9470ee726bd3c7e34",
+  "symbols": {
+    "__libnx_exception_handler": {
+      "address": "0xa4d40e0",
+      "bytes": 912
+    },
+    "ctx_switch": {
+      "address": "0xa4d5058",
+      "bytes": 256
+    },
+    "lift_quota_tick": {
+      "address": "0xa4c7ac0",
+      "bytes": 652
+    },
+    "pf_event": {
+      "address": "0xa48e2e0",
+      "bytes": 1060
+    },
+    "lift_crash_report_abort": {
+      "address": "0xa4d4480",
+      "bytes": 2676
+    },
+    "__libnx_exception_entry": {
+      "address": "0xac956e4",
+      "bytes": 256
+    }
+  }
+}

@@ -1,0 +1,4145 @@
+{
+  "task": "T1783",
+  "commit": "190f1347810272756a1396368c19429790da7fbe",
+  "repository": "https://github.com/aignis/PS4Recomp.git",
+  "remote_ref": "refs/heads/entrega/1783-dead-flags",
+  "snapshot_from_git_archive": true,
+  "compiled_sources_equal_commit_blobs": true,
+  "snapshot": "V:\\masseffect\\build\\t1783-committed-producer",
+  "files": [
+    {
+      "path": ".gitignore",
+      "sha256": "335d5d62a25f95ef7e022835a01745747fd98100350cb9b67699303faa528992"
+    },
+    {
+      "path": ".gitmodules",
+      "sha256": "a00fc9070d6ec6dbbfa8b43a9ff850b71fc93aba8782b9e98fe80aabc58ac81b"
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "b179e18a2d9a7213af5107b0f72fc449b15f2d9e16afb33608ce0171d1df91c6"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "189b1af95d661151e054cea10c91b3d754e4de4d3fecfb074c1fb29476f7167b"
+    },
+    {
+      "path": "README.md",
+      "sha256": "f593b81ddb440dbaefb9b89d706c0eecb6c608fc70eefa3c32fd85a7561c96b1"
+    },
+    {
+      "path": "go.mod",
+      "sha256": "e52772dd8d6d399cd18d7a88e699e9d4f2d2f9378e2dfb9bd75a009f1becd901"
+    },
+    {
+      "path": "go.sum",
+      "sha256": "496609f037177a5186b10e0a28918eeb8cbbbecf0a9035566e590408ac10d39f"
+    },
+    {
+      "path": "hello_world.elf",
+      "sha256": "cae29a0f39c14617fc1eade6bc86a2184b176e69992c18d3c162bfd5000157d4"
+    },
+    {
+      "path": "docs\\completion-fence-validation.md",
+      "sha256": "ef72ba6902871123b4e245d8319378dc090a77c65eb366d5a15d534aa7a2f098"
+    },
+    {
+      "path": "docs\\metal3-hazard-performance.md",
+      "sha256": "7e040e648379dbd3081e289d698cc4c95be1637c98ad2c70a2e24fa8ab721740"
+    },
+    {
+      "path": "docs\\neo-htile-depth-clears.md",
+      "sha256": "14bafde3d755710fa27e20ef17a9e501ea286628c7d9fd1e1eb26f3339ac0b86"
+    },
+    {
+      "path": "docs\\rdtsc-lowering.md",
+      "sha256": "d0b2984227f6dbc883464a8f75be889fdb859149e65256444b25d33ab37511ac"
+    },
+    {
+      "path": "docs\\render-performance.md",
+      "sha256": "49b998cb2ad3af896bf37648a3cb7e9099138c96d9049434af3dd76d9371168e"
+    },
+    {
+      "path": "docs\\spin-wait-throttle.md",
+      "sha256": "06ca164b82c0232531984fd20bc812c24f075fd7fcd788fb23fa2b927172aa0e"
+    },
+    {
+      "path": "images\\blood_test_01.jpg",
+      "sha256": "16b9585dede34fcd6de0bee692e54f7a520151a0eeb114fd8eb246d1970ce9a1"
+    },
+    {
+      "path": "images\\blood_test_02.jpg",
+      "sha256": "e9b8aaa23c18b436f4d1d3adaa9c12e02d680bca9fb4dd5746a95cacbf85da2a"
+    },
+    {
+      "path": "images\\graphics_test_01.png",
+      "sha256": "a45fc22d21056aebf71c25d8c9f3730d4964668759cf313641357aeb030cae85"
+    },
+    {
+      "path": "images\\graphics_test_02.png",
+      "sha256": "fd8fa18d67bc20ae3164c538dde846e941bfe9f2d776c44dd7013052df5acaba"
+    },
+    {
+      "path": "images\\last_test_01.jpg",
+      "sha256": "e0450c268cf4e5e6058c2075be77ee16c11a0b9fbbc67ecc5e80c5897a10e139"
+    },
+    {
+      "path": "images\\silk_test_01.png",
+      "sha256": "8fde4d0379ad122844c056b1a820fcdcbf57401bd753e6d847b3ec233cdfa80c"
+    },
+    {
+      "path": "images\\uncharted_test_01.jpg",
+      "sha256": "fce0830ef78ad9dcee01529ca1bbc11408e416f65b08d70a743a8a581a1773e2"
+    },
+    {
+      "path": "images\\uncharted_test_02.jpg",
+      "sha256": "6e8dd538a681784e5356526e537508e79f5b3c96d9cbb47b462ee3d1163814ee"
+    },
+    {
+      "path": "images\\yakuza_test_01.jpg",
+      "sha256": "697bb7fbf39a4a7eda738a3b022b8b6bb752ee0a9cf0fd49ba27cbd98e8764e6"
+    },
+    {
+      "path": "images\\yakuza_test_02.jpg",
+      "sha256": "6c697572c5cbaeae57d661af0175c59b2082c4307122767b2aa0cc190800a256"
+    },
+    {
+      "path": "scripts\\build.sh",
+      "sha256": "6e1d81fe78558637b11cce54a58ca3f78be0608c1333492cb2f74bcd6e0229da"
+    },
+    {
+      "path": "scripts\\test-gnm-fence-order.sh",
+      "sha256": "167637ac27cd1872777f913a8b47d5aa4ad7a47df4831a0fcb49f59a14b59487"
+    },
+    {
+      "path": "scripts\\test-gnm-htile-layout.sh",
+      "sha256": "f4edc35afefb8ef6fc9fd3347c6196c47fedbcc31a3a636bcf4d3f98847d1424"
+    },
+    {
+      "path": "vendor\\modules.txt",
+      "sha256": "0fe45479e92e40143b7d944019e9d3369c1443af460649f33ce36cab2fd83f38"
+    },
+    {
+      "path": "vendor\\golang.org\\x\\arch\\LICENSE",
+      "sha256": "fb919348483abc893c7e261e3e2ec1574bb10398eca41d3ee5a2d6a63f403e03"
+    },
+    {
+      "path": "vendor\\golang.org\\x\\arch\\PATENTS",
+      "sha256": "f4c57292147457cfc5ec744e759510e96032f8c81b7793c260dddc0e34dc73b8"
+    },
+    {
+      "path": "vendor\\golang.org\\x\\arch\\x86\\x86asm\\Makefile",
+      "sha256": "c59fcf72d4c2e63dde652e1619d341a460197fb287abe0c4ff5a1da4e74d01f7"
+    },
+    {
+      "path": "vendor\\golang.org\\x\\arch\\x86\\x86asm\\avx.go",
+      "sha256": "76413715c6315a177d36697503ee9b83995d147d60201ac64ca57302bf24e0c5"
+    },
+    {
+      "path": "vendor\\golang.org\\x\\arch\\x86\\x86asm\\avx_tables.go",
+      "sha256": "8ae23d5a5b8464c4d67317c1c52a811f017a155a4a9fed75ce5786373559b656"
+    },
+    {
+      "path": "vendor\\golang.org\\x\\arch\\x86\\x86asm\\bmi.go",
+      "sha256": "17423d453219d4ec46f3d4083dddfebf3aa0af6b45beead9ffb2eada7ecb3ca5"
+    },
+    {
+      "path": "vendor\\golang.org\\x\\arch\\x86\\x86asm\\decode.go",
+      "sha256": "7c6adc40fee9a9bce771edf9486ecc33c168e65c3fe5989df98f71933bfc1e1f"
+    },
+    {
+      "path": "vendor\\golang.org\\x\\arch\\x86\\x86asm\\gnu.go",
+      "sha256": "ac45a460a3c3dd46182f81e6970f1a2ba508ae1e8a268ad3a85dde0993aac1f0"
+    },
+    {
+      "path": "vendor\\golang.org\\x\\arch\\x86\\x86asm\\inst.go",
+      "sha256": "73ed4a88e1e55385b6dcdac079cddb01b29d467b71733dd7790a3ff7e1b046e1"
+    },
+    {
+      "path": "vendor\\golang.org\\x\\arch\\x86\\x86asm\\intel.go",
+      "sha256": "0cfb2723afa7362ead065049b1a378979b9e1d2d3e32ed4315da612a784712e0"
+    },
+    {
+      "path": "vendor\\golang.org\\x\\arch\\x86\\x86asm\\plan9x.go",
+      "sha256": "40d5e753a4e84295b6e4294b53db5ba4756a530f402a6a7b38d9d88536241f87"
+    },
+    {
+      "path": "vendor\\golang.org\\x\\arch\\x86\\x86asm\\tables.go",
+      "sha256": "a83d33384677cb5aea3b26ab7951ee1b63f6ee659f0754721ba21bca03ef4f64"
+    },
+    {
+      "path": "tests\\audio3d_flush_test\\main.c",
+      "sha256": "fd962d1766fe63bdb944f8f630c05f9ba18e6c7c01b2f31d5da2a98b5fc9a682"
+    },
+    {
+      "path": "tests\\audioout_test\\main.c",
+      "sha256": "4cdaf69320ea565ffe54cef5d8c9493f9bdbf99386bffb93d9a0bedc43ed68bb"
+    },
+    {
+      "path": "tests\\avplayer_audio_test\\main.cpp",
+      "sha256": "da3a3c7642d725496c56c01d1d07eba23bc2f67d8e54cbda9e3ab0b586527e45"
+    },
+    {
+      "path": "tests\\avplayer_test\\main.cpp",
+      "sha256": "78e71a968fc4980ab664a747ae3c62559172b6cde712245127de5dc8f595e2be"
+    },
+    {
+      "path": "tests\\dialogs_auth_test\\main.c",
+      "sha256": "44b07a1f86405f76c18c7d7bc55231ddbc9342f47e1b47f2b8743908e56cd313"
+    },
+    {
+      "path": "tests\\fiber_test\\main.c",
+      "sha256": "3eabf5fc21816c15f3028adcfffab2d5a8dbc302778ddf7b2de08a102b24a7e7"
+    },
+    {
+      "path": "tests\\font_test\\main.c",
+      "sha256": "69bc52cfabc0eda27354affe801163b0cd8cad3c0902acbfade78480d7cb590c"
+    },
+    {
+      "path": "tests\\game_custom_data_dialog_test\\main.c",
+      "sha256": "34b751450379cc9ecf9abb740ae91d774228e02f8de098b8750cd5a0c7509111"
+    },
+    {
+      "path": "tests\\gnm_metal_test\\color_alias.mm",
+      "sha256": "a37edb9dae44266377b67e3fefba6f4336925f196c387a284c71bbb8eaef6de0"
+    },
+    {
+      "path": "tests\\gnm_metal_test\\depth_companion.mm",
+      "sha256": "fd16cfe6a375ce371e599e5e145ea22aa632a6b2049cf397fb7d5634cb539e97"
+    },
+    {
+      "path": "tests\\gnm_metal_test\\fence_order.mm",
+      "sha256": "195215087709b0dc7be43d0ac6b9922a18f79d3a4536c62d73fe23c62f29fe9e"
+    },
+    {
+      "path": "tests\\gnm_metal_test\\htile_layout.mm",
+      "sha256": "0dcd5b91966f9f606401b0922b9aeec58ef6871afcf09a8766c6b8f511016794"
+    },
+    {
+      "path": "tests\\gnm_metal_test\\main.c",
+      "sha256": "679cf172af46b497192f91a8b71af0930a70614fdd12e68274eb5a326d968ad9"
+    },
+    {
+      "path": "tests\\gnm_metal_test\\sampled_upload.mm",
+      "sha256": "75379aaaa288867423c2d98369a353eb59c58fbfa05bbcd4be76626a2956bb71"
+    },
+    {
+      "path": "tests\\json_test\\main.c",
+      "sha256": "7b0a8e628b054af27723e7a4aef25795e7548d995909d60c5fc23bbaaf77c63b"
+    },
+    {
+      "path": "tests\\memory_stress_test\\main.cpp",
+      "sha256": "84c757218fbc7961ebc485b77edfe73ce1796422f61cf56297266b8d353f571d"
+    },
+    {
+      "path": "tests\\net_http_ssl_test\\main.c",
+      "sha256": "e380707cddf0c959ecef0b556cdf4e4712e0455f709ac726358a0d7f05e92845"
+    },
+    {
+      "path": "tests\\ngs2_test\\main.cpp",
+      "sha256": "bd835f164e386e2f89c0fefb0d1261a3bfa2471525669cf7a3d41cbb09ca63f5"
+    },
+    {
+      "path": "tests\\np_handles_test\\main.c",
+      "sha256": "89a3784a5f011bdefdf73d15bae1b0b7c274010bc2bb2e58ccc0495158016a2c"
+    },
+    {
+      "path": "tests\\np_utility_test\\main.c",
+      "sha256": "00baabf178ab16e6e4bec3accd9fe6c87521612f5880f4a21e9e1b5fbd64a29c"
+    },
+    {
+      "path": "tests\\posix_net_test\\main.c",
+      "sha256": "fe615bd38bedf16383f49091ad439287025cc4331d10e1aaf34c5e75ab2347b6"
+    },
+    {
+      "path": "tests\\savedata_test\\main.c",
+      "sha256": "29c886679eb16ef6e2e54aefde185bd087ba77883a204ca27598f8fed0fc5940"
+    },
+    {
+      "path": "tests\\sync_eventflag_test\\main.c",
+      "sha256": "8d3df37d30fe622c9d4588575c588a1097343a5d4f597dfda89b3239a8cb89e6"
+    },
+    {
+      "path": "tests\\sysctl_test\\main.c",
+      "sha256": "0cb3c72d80f262f468a1c622dc0494477320b15be18a7355a6b32caba2059a9b"
+    },
+    {
+      "path": "tests\\threading_test\\main.cpp",
+      "sha256": "6555c87d1a5bce98a7656e28a8f74ba580ca66c7934367cdaf11faa6c6487fc6"
+    },
+    {
+      "path": "tests\\timer_sys_test\\main.c",
+      "sha256": "1fc83f9a43d374ed1d16ab1c43a1848d5447d71e89c7b41b32baeebdf24e31e8"
+    },
+    {
+      "path": "tests\\trophy_icon_test\\main.c",
+      "sha256": "bf0bb16466573d50de21abd228ee3218faca773598e420d48dfdcec058210a28"
+    },
+    {
+      "path": "pkg\\analyzer\\analyzer.go",
+      "sha256": "feadae99cb735860cc1fa77047b21d24155e2b43576e85644ac5aba84ec4959e"
+    },
+    {
+      "path": "pkg\\analyzer\\analyzer_test.go",
+      "sha256": "c5f82dbb56b6280a675c3444d19fe4fde056bee20da36f9bb98e1b4ff9f4dd51"
+    },
+    {
+      "path": "pkg\\cli\\buildcancel.go",
+      "sha256": "a65222e80136ebd20076174fb5ee8277a85425f99e49bdb2631341f49d4baeb8"
+    },
+    {
+      "path": "pkg\\cli\\buildcancel_test.go",
+      "sha256": "eb8981e651568b5f4f3b050193f0af5e92e36d96348c6d5742e511ba9439c69b"
+    },
+    {
+      "path": "pkg\\cli\\bundle_test.go",
+      "sha256": "f6e71613983521258381546a95f2e3bf69a469d9351a7a38d9ab10f8b7d7c6e5"
+    },
+    {
+      "path": "pkg\\cli\\cli.go",
+      "sha256": "098f4afd0fecc7df08c903f39663d4966980e77c18e34ac0636dbd9ddce2af15"
+    },
+    {
+      "path": "pkg\\cli\\cli_test.go",
+      "sha256": "07e17f47c1a27fd94178530105c5f2821f9c399d83fef534edb6d4e12a672089"
+    },
+    {
+      "path": "pkg\\cli\\gcn_library.go",
+      "sha256": "59c6214ce83d0a8a728b5cdc6cab9492e598f48686c4779661f30c226c05c1a9"
+    },
+    {
+      "path": "pkg\\cli\\gcn_library_test.go",
+      "sha256": "662c29e7df6d5fae4133f8be4312932bb211df9c16679c37587c4861e7fa243d"
+    },
+    {
+      "path": "pkg\\cli\\gr_jumptables_test.go",
+      "sha256": "12c9cc4dbafc3697366eb5d90148335cedd7244cfd9e49180c9aeb8782bc588a"
+    },
+    {
+      "path": "pkg\\cli\\patches_test.go",
+      "sha256": "270d5414f16735b73d8d5c5accbf3c1d10d96112e0f05d0c158156b6af54b70a"
+    },
+    {
+      "path": "pkg\\cli\\toolpaths.go",
+      "sha256": "2f2321398fcb4d71e3eb446884a18a7fb122f405b2d0bd546c81b46dd8d3fc47"
+    },
+    {
+      "path": "pkg\\cli\\toolpaths_test.go",
+      "sha256": "b9b8c69d60c53464f8be549e6f57fecab21bdb92751ae8f233ccc590ee335162"
+    },
+    {
+      "path": "pkg\\disasm\\all_funcs_test.go",
+      "sha256": "75dd34d541b1e9b741e27d827a4974913fdf6f84ae4e13ebdd23755a75ff126f"
+    },
+    {
+      "path": "pkg\\disasm\\base_copy_test.go",
+      "sha256": "610530569fed8bf7d2851587afb0bbe9bb87aff535b57fe12aae7f562e9c4f60"
+    },
+    {
+      "path": "pkg\\disasm\\blockgraph.go",
+      "sha256": "f40bc6b09a42cce2822a3b68fc9eadfb4c44e759b4fe5829e611333a2721600c"
+    },
+    {
+      "path": "pkg\\disasm\\bounds_test.go",
+      "sha256": "f820e02b9069920ec50f4ed72641fb2cd1a778bc7a995c76fa894c75667bc164"
+    },
+    {
+      "path": "pkg\\disasm\\bytedispatch_test.go",
+      "sha256": "c9db8bc893f054783a0a4c6237f37daf9ada6546fc06df44ab6ce3bbc554fa8a"
+    },
+    {
+      "path": "pkg\\disasm\\carry_liveness.go",
+      "sha256": "77c321668a1cb7b479e075c0b2b973e001f2dfe3942d58c0aa0d5e8825dd0be9"
+    },
+    {
+      "path": "pkg\\disasm\\carry_liveness_test.go",
+      "sha256": "79a681d65776352cb0828c123445675c97490a1b284e6fae5205877bd94c6f8f"
+    },
+    {
+      "path": "pkg\\disasm\\cfg.go",
+      "sha256": "09cbaf5661fd078d4ddd39e6ade701b7b2554fdfcc14e17d32edac9beb1cdcd2"
+    },
+    {
+      "path": "pkg\\disasm\\cfg_test.go",
+      "sha256": "8438867438d15967dee58cb980668a75d034ec37b3ed9ba78b6d678c4fe58ab8"
+    },
+    {
+      "path": "pkg\\disasm\\dead_flags_pilot.go",
+      "sha256": "2175ef92055c55b9362c7af9827dc95b6377c62cbdc9c500d7d8e401fd2860b0"
+    },
+    {
+      "path": "pkg\\disasm\\dead_flags_pilot_test.go",
+      "sha256": "9275731037e1c5cdee5c94af25472b9a01fb5b8fff034534f01af3d746fb0da0"
+    },
+    {
+      "path": "pkg\\disasm\\disasm_bench_test.go",
+      "sha256": "ac14b56b3c9742682853fb1f1a2efc9ffc46f92c46457d66154ae2c744f84153"
+    },
+    {
+      "path": "pkg\\disasm\\inline_table_test.go",
+      "sha256": "8f4c3512613fea937923e9a56d5b0285580cef078fcb2a248379b25534e35ea8"
+    },
+    {
+      "path": "pkg\\disasm\\inst_stats_test.go",
+      "sha256": "575ad3cbacf6771e9fc83e169e6f02bdbc19c770d68add50eb430a4f9000f9f1"
+    },
+    {
+      "path": "pkg\\disasm\\isa_oracle_test.go",
+      "sha256": "8bcf8c6ef2ce0cc3b677609636a0aad0d623ca0bd7c82ad1661d0a409067b75f"
+    },
+    {
+      "path": "pkg\\disasm\\jumptable.go",
+      "sha256": "4a570a7a9e4fdf72731d77ab0c301aae331ef0da46c4e595f6e3102713a0e2b9"
+    },
+    {
+      "path": "pkg\\disasm\\jumptable_test.go",
+      "sha256": "97c04ee5301791ceeaf38ad13c59abf035abd057655ca5d78282c8c85aa9372c"
+    },
+    {
+      "path": "pkg\\disasm\\overlap_test.go",
+      "sha256": "0826ee8387e50629ec096a9fc1c7bb20bd1f6699a6515f595e6cab41f23205bb"
+    },
+    {
+      "path": "pkg\\disasm\\sample_test.go",
+      "sha256": "f793ebdce773a14aa52858e40667818bdba4168e9a4fb4375cc2698307caa109"
+    },
+    {
+      "path": "pkg\\disasm\\seed.go",
+      "sha256": "103e596f6e9f11bee3f8673b21b0408127423272a96de030f13c7d64d0891bb3"
+    },
+    {
+      "path": "pkg\\disasm\\seed_test.go",
+      "sha256": "734fa33af9e255d5f4b4a34c211084d3b02341a1cdc4b0c7b518bc97b53a120f"
+    },
+    {
+      "path": "pkg\\disasm\\sparse_mask_test.go",
+      "sha256": "27092d390cd17fa274829c24a7b5379c3892f7a91324dd96e750db46d2d794bd"
+    },
+    {
+      "path": "pkg\\disasm\\sse4a.go",
+      "sha256": "4e5b43e0d039fdab3bd6d568e742f6b91da00cbfa97b423f57741023146090c0"
+    },
+    {
+      "path": "pkg\\disasm\\sse4a_test.go",
+      "sha256": "3c2bc1e4ef3863e27e91c562e3ab07cbf81b6096b3672974bd5674faeb47a1a3"
+    },
+    {
+      "path": "pkg\\disasm\\symbols_test.go",
+      "sha256": "548096c4325c088548f3557b76b668a28c632e5c75f3a12a782ff4b82d26516b"
+    },
+    {
+      "path": "pkg\\disasm\\t1511_test.go",
+      "sha256": "85896796ae26185796c2e360c5366f416682dcddc8a3c92b89ed6a5fc0211c0c"
+    },
+    {
+      "path": "pkg\\disasm\\vzero_test.go",
+      "sha256": "f4be055b0c0789b1ba40c6a62922e95e6211c54d569b7e5077ec10e55dd541da"
+    },
+    {
+      "path": "pkg\\elfloader\\ehframe.go",
+      "sha256": "0b280e5543bef8cc87e5087722b780f3d75d88d9b16fd1da5e113d1fd65c12e5"
+    },
+    {
+      "path": "pkg\\elfloader\\ehframe_test.go",
+      "sha256": "de1eea5fded1e4231cfafb827adfc1af7a94ee26066d975b00dd178e8f9b568e"
+    },
+    {
+      "path": "pkg\\elfloader\\known_names.txt.gz",
+      "sha256": "eca7604c93aa067fe3029591f98eb2d78d1366d2c9756cbc648582a2b7ab67a1"
+    },
+    {
+      "path": "pkg\\elfloader\\loader.go",
+      "sha256": "d61642a06a46d4fbe7cad7b129e8bffad6284625347614e064bd17d87ef00a7d"
+    },
+    {
+      "path": "pkg\\elfloader\\loader_test.go",
+      "sha256": "359f56658cfbbb54b610139933da9221baa9a76294299e39f0583037bb3703f7"
+    },
+    {
+      "path": "pkg\\elfloader\\modules.go",
+      "sha256": "3b112a552b835eefb1347f34f3f2502751a0a35b0e67c30e9a63943b79e556b5"
+    },
+    {
+      "path": "pkg\\elfloader\\modules_test.go",
+      "sha256": "ee36f1de6e9435d47aee54797a41935397138c4d7e35e845939ab4cdce224a32"
+    },
+    {
+      "path": "pkg\\elfloader\\nid.go",
+      "sha256": "3f8ace2cd7abca33b92615dffd1108cd8a4edd588f00325bf3e6e5a7e7c76403"
+    },
+    {
+      "path": "pkg\\elfloader\\nid_test.go",
+      "sha256": "6bddd593a7bb81a0f26fb1013359cd06357b49bb358eff843745a8d134185b32"
+    },
+    {
+      "path": "pkg\\elfloader\\sce_reloc_test.go",
+      "sha256": "fadf908d58ba9f386ec7fcfb00e2ff575398266c64a0142d473a31c80946168d"
+    },
+    {
+      "path": "pkg\\elfloader\\self.go",
+      "sha256": "5ef43f00e4c3b3a6b431554a7301b0c06c073afc29ef024ece655adf8f909494"
+    },
+    {
+      "path": "pkg\\elfloader\\self_test.go",
+      "sha256": "fd59f098445133c90b4273324c9fa108f674c9490cf342bd30c0fcfe6c304048"
+    },
+    {
+      "path": "pkg\\elfloader\\tls.go",
+      "sha256": "b0ab7045d9d772d6aeaa9a70bf2619d0adcedf672fc329b5b391b1677b5984e5"
+    },
+    {
+      "path": "pkg\\elfloader\\tls_test.go",
+      "sha256": "2cf0c0538895d9dfae4e90777978285874b4886332d617548da7c15ee9defbac"
+    },
+    {
+      "path": "pkg\\elfpatch\\elfpatch.go",
+      "sha256": "f43af46456da0110ff684225d3caa2eeb4c3ee45abe1c9ab9e1d28a2627a0299"
+    },
+    {
+      "path": "pkg\\elfpatch\\elfpatch_test.go",
+      "sha256": "cc568e8b6f7b4e1ffdff31079da06acddbc23a313ebf3ede1c8e742ad7d984db"
+    },
+    {
+      "path": "pkg\\emitter\\asm_emitter.go",
+      "sha256": "0f896ab2e3af144a0edcdae8fc2349a902bcd3c02deda3a95d5585677fcaa330"
+    },
+    {
+      "path": "pkg\\emitter\\asm_trampoline.go",
+      "sha256": "e0374fcf38c327497f4ad50d00ced5bd200f43effe1e1d177ae571b7f9f862d6"
+    },
+    {
+      "path": "pkg\\emitter\\bloodborne_patch.go",
+      "sha256": "1080ea4bc2ee6030b0f0ff678d40014807ed4385d291321f588e8049932b8a8b"
+    },
+    {
+      "path": "pkg\\emitter\\bloodborne_patch_test.go",
+      "sha256": "3a56ea0cfb15a1860ba1de2444f3be894b63881d0cd27fb39221bf04ae52f6ad"
+    },
+    {
+      "path": "pkg\\emitter\\boundary_test.go",
+      "sha256": "40dbc104da0f860b445613883ac3f7cbcb3fcaad7141b3867401d50230fb6a2a"
+    },
+    {
+      "path": "pkg\\emitter\\context_offsets_test.go",
+      "sha256": "d2d6cad73c3d6db6290ce76f8d5a0ad1bb46b1af0df4181c55897997253838f6"
+    },
+    {
+      "path": "pkg\\emitter\\emit_bench_test.go",
+      "sha256": "a36ef2718598bd17ac22bc645dabf190c5fd0bc8cfde5d459c1fa609fbf017f4"
+    },
+    {
+      "path": "pkg\\emitter\\hle.go",
+      "sha256": "d7abc1813d3bc514661648f9fae94ec0657a73b3bf63674e08a4712a9b6e5ffc"
+    },
+    {
+      "path": "pkg\\emitter\\hle_test.go",
+      "sha256": "160fda993b59c8039508b315b574faac9f2331fc5b9614d0582ede5ddd3bc6b7"
+    },
+    {
+      "path": "pkg\\emitter\\overlap_test.go",
+      "sha256": "38e5076b2d42921d08c2bbfab9c0fa1129860fe1fccef57ef6d7a5971d55c20c"
+    },
+    {
+      "path": "pkg\\emitter\\segments_test.go",
+      "sha256": "30fa68ef2e7c0dd4445df16531773cc3127cc2bac3715ea36cc8bb3bfceb9c0d"
+    },
+    {
+      "path": "pkg\\emitter\\shim_test.go",
+      "sha256": "e3560b12a2a286b2a1d1f1e4df0eb98532249f1da10120d27301815996b18657"
+    },
+    {
+      "path": "pkg\\emitter\\shims.go",
+      "sha256": "255394262370a5039734f16e79b32fb4ddba0c294a86723d7448ff9160bf2a7c"
+    },
+    {
+      "path": "pkg\\emitter\\unresolved_test.go",
+      "sha256": "eedde0ee04dbbfe97a386d36d4c0f12844d65c25b478e860001a45e8d06a1ce0"
+    },
+    {
+      "path": "pkg\\events\\events.go",
+      "sha256": "d2a6ea4db095c90d981b8afdb0b1fe47b76b2f9db97ee56a815f9781aa837514"
+    },
+    {
+      "path": "pkg\\events\\events_test.go",
+      "sha256": "4c1d33900eccea50c4b46324d06ed192e7286b93fb43369a39051d858c8898bb"
+    },
+    {
+      "path": "pkg\\hosttest\\gnm_completion_fence_state_test.go",
+      "sha256": "23499b872fe0901ec87aa817143d122c1a360114808bf04de14fc92547ed9bb6"
+    },
+    {
+      "path": "pkg\\hosttest\\gnm_write_history_test.go",
+      "sha256": "72666981b69bc10b12b72dcdc88d63e8fcc55213f18bd200a88e55819aff815f"
+    },
+    {
+      "path": "pkg\\hosttest\\hostc_test.go",
+      "sha256": "ae446b45944f7439be3cb148e174ecf62df7edf22bf9adce55f0753d68fcd1bb"
+    },
+    {
+      "path": "pkg\\hosttest\\pad_motion_test.go",
+      "sha256": "ce4bcdfd7bc2a35f1a994b1e670f39c0b11bc00b871e17b1d210597e8e4b6d4c"
+    },
+    {
+      "path": "pkg\\hosttest\\pad_touch_test.go",
+      "sha256": "a6c092264b9594d6b703f700eab4fc03722dc27dc0feaf9123f6dabe200675eb"
+    },
+    {
+      "path": "pkg\\hosttest\\videoout_pacing_test.go",
+      "sha256": "db5af2edf586f3eddc7573123daa12ea6492c462a82e7a6c296de707ef1e2052"
+    },
+    {
+      "path": "pkg\\lifter\\arm64_bmi_exec_test.go",
+      "sha256": "0d9d19240708fc2aec5fe14d9136dc36e21dda8331378d894eabddc7a7276aa3"
+    },
+    {
+      "path": "pkg\\lifter\\arm64_exec_cases_test.go",
+      "sha256": "69b0867854e7cbc7a230461ef09e29993e79a4a20069501765443c48acbd34af"
+    },
+    {
+      "path": "pkg\\lifter\\arm64_exec_test.go",
+      "sha256": "537c512c434be89869486e13012ea1a2cbd806679aefec4e8192c887f2e8a5d3"
+    },
+    {
+      "path": "pkg\\lifter\\arm64_lifter.go",
+      "sha256": "b500981cde203e27d1349a3dd072c431df2d3237a540c13ce955df892fddde59"
+    },
+    {
+      "path": "pkg\\lifter\\arm64_lifter_alu.go",
+      "sha256": "af82f5b8f8a53c7c9063450cee7560d071dee28a2b281a5435b33743ce3638a9"
+    },
+    {
+      "path": "pkg\\lifter\\arm64_lifter_bmi.go",
+      "sha256": "fa8a1329c57f417802e1afc3e89cabb0ef27e4765a1ec931593a0899a6d68450"
+    },
+    {
+      "path": "pkg\\lifter\\arm64_lifter_control.go",
+      "sha256": "d70d00bbf113563b1f47a0b5d9feaac0709f8e2f8402cb4f03ba978475a909e7"
+    },
+    {
+      "path": "pkg\\lifter\\arm64_lifter_ext.go",
+      "sha256": "ab61b9f8ce2564576f8f9af3e378b445c7651dd11f170f3a8e6ff436582d278a"
+    },
+    {
+      "path": "pkg\\lifter\\arm64_lifter_fp.go",
+      "sha256": "29d01b3c57b7ea16d2463c513e506e01b02f1eb5d4e5588aba9526cb98a95326"
+    },
+    {
+      "path": "pkg\\lifter\\arm64_lifter_fpu.go",
+      "sha256": "535c200a6adbbb77dab0bc3ae7dfcf161662c46e8210e3eedaccf9740672178f"
+    },
+    {
+      "path": "pkg\\lifter\\arm64_lifter_locked.go",
+      "sha256": "e454edc1bdd747ac27e0fc4f6767abeaf0989b45246dcf5b476fd010ef3bd409"
+    },
+    {
+      "path": "pkg\\lifter\\arm64_lifter_mmx.go",
+      "sha256": "a462f6071d0a01d102bada889e97f2c8740d27886181f8649396933dd019cab2"
+    },
+    {
+      "path": "pkg\\lifter\\arm64_lifter_simd.go",
+      "sha256": "13aefd6fb5363238706cd4c595d86c3231a43184160ff42aaabc198fb69f3fa1"
+    },
+    {
+      "path": "pkg\\lifter\\arm64_lifter_string.go",
+      "sha256": "69f7ff29bbd7073c572b8a634af891296fdd18481e0c038eebd35c21a7668809"
+    },
+    {
+      "path": "pkg\\lifter\\arm64_lifter_test.go",
+      "sha256": "2ed1f5e882e9b37efe4f25828eabc8fbdee862ec15400688080778e52f8cb1f8"
+    },
+    {
+      "path": "pkg\\lifter\\arm64_lifter_tso.go",
+      "sha256": "1c55a1a824dd4d69c9a4a833c96e2dea330344d15fadf362b8768175d5b2c3ae"
+    },
+    {
+      "path": "pkg\\lifter\\arm64_rdtsc_test.go",
+      "sha256": "4151e3ce971a5eea15af72a483d9c07eca7bac3bcc66ff928e59670a3e9b51b1"
+    },
+    {
+      "path": "pkg\\lifter\\arm64_regress_test.go",
+      "sha256": "28116032ff1daacb2734ab1cafe2844daebfae472d46e0064edc5bac20eaccea"
+    },
+    {
+      "path": "pkg\\lifter\\arm64_scan_test.go",
+      "sha256": "fe3f6492efe3a3b03dde2a9ca1470b38bcea99586a523c398234d18e04fffc00"
+    },
+    {
+      "path": "pkg\\lifter\\arm64_sse4a_test.go",
+      "sha256": "892721f381f7b1e1c91d5585feedebcd5705185614dc1bf3e7d8a38a880d3925"
+    },
+    {
+      "path": "pkg\\lifter\\arm64_tso_test.go",
+      "sha256": "08235803fb2b52248f35fd206889fc6aac02ac31bdd61f6b1c5eeda7da70472b"
+    },
+    {
+      "path": "pkg\\lifter\\arm64_x87m80_test.go",
+      "sha256": "e990956cfe526efdfbf1c4f555fb0463ae82b77805a7d14a953edeb6c58ab7e6"
+    },
+    {
+      "path": "pkg\\lifter\\fallthrough_test.go",
+      "sha256": "78fbf8b5820b5551b92ab9d3070b8b836fa5ec8a9e788b8259bdf5ef33e68593"
+    },
+    {
+      "path": "pkg\\lifter\\lift_bench_test.go",
+      "sha256": "b77d7c84dc061086a756069c959fcf29d1cedaaa029201a2d60039325e89a785"
+    },
+    {
+      "path": "pkg\\lifter\\opcodes.go",
+      "sha256": "dbf08f4169162776b4b2a481b63a5a68595ca0d60676b99ed3884dbe223b8b6b"
+    },
+    {
+      "path": "pkg\\runtime\\color_alias_darwin_test.go",
+      "sha256": "e28005cc0d7ec2b8cfb6c8e5ea4907023162216f4f87ef9e3c41db34427709fa"
+    },
+    {
+      "path": "pkg\\runtime\\depth_companion_darwin_test.go",
+      "sha256": "bbf22398d7186f0c9a03c6b196d98a8573cdbfe0a7da5708da4a81114c01cbd5"
+    },
+    {
+      "path": "pkg\\runtime\\embed.go",
+      "sha256": "761273d9b6d124c841a05ebe023c47147d5f495d5b55cf0c1efc3a6b39b7397f"
+    },
+    {
+      "path": "pkg\\runtime\\embed_test.go",
+      "sha256": "4a363e662f6d9c826ca65d795bc016c0d719b134f3f0bedb53890c0cff7b786e"
+    },
+    {
+      "path": "pkg\\runtime\\metal_test_source_darwin_test.go",
+      "sha256": "5123070f31d86b7ca3e1ac6b8ff797fac7761b0a2ff57735dd631bb9155d908b"
+    },
+    {
+      "path": "pkg\\runtime\\sampled_upload_darwin_test.go",
+      "sha256": "9892bab63026a4031d22793b5e09195582b948bd7ebc11f369e29e20ba451085"
+    },
+    {
+      "path": "pkg\\runtime\\x87_test.go",
+      "sha256": "797cce1beddd137918eb37d9bc7b62ba19d396b7c00a6d2e6c0d1ce67d4fce8a"
+    },
+    {
+      "path": "pkg\\sfo\\sfo.go",
+      "sha256": "683554917d874a8eed51c1794b60bc18465ee70bea3f595b12c40461fec2aec0"
+    },
+    {
+      "path": "pkg\\sfo\\sfo_test.go",
+      "sha256": "eff80f3e85de5b9b171d0ccbd742805e0ff01e234cdddba32d693e933bde1fc4"
+    },
+    {
+      "path": "pkg\\thirdparty\\embed.go",
+      "sha256": "bc6e752a45d2dc6dfcdf0cfbc1aec78fac77951b24f86116b20ff181ed3428a5"
+    },
+    {
+      "path": "pkg\\thirdparty\\embed_test.go",
+      "sha256": "ed221c47ff92f4f7762ecd1a18bf23beaae491f6f6e79493ce812bd9c265eda2"
+    },
+    {
+      "path": "pkg\\thirdparty\\assets\\.gitkeep",
+      "sha256": "f42a2755cc3a54dad68949b6ddeec6662f85a96c06a75254ecbc7c9e2e587ba4"
+    },
+    {
+      "path": "pkg\\runtime\\core\\ps4_game_key.c",
+      "sha256": "f296d7ee57159731735c81219c3b4063d26cbe04583478a01cab9458459dda06"
+    },
+    {
+      "path": "pkg\\runtime\\core\\ps4_game_key.h",
+      "sha256": "d1b55949d4aeaa53ec567364e8a0c8837572f08e4f4b8295a3a1fe352a031016"
+    },
+    {
+      "path": "pkg\\runtime\\core\\ps4_game_key_current.c",
+      "sha256": "f0435bbc7b3ae87bfb39cf265caa6c4a85d22f0c99ec09f50b9a346fd2696d7c"
+    },
+    {
+      "path": "pkg\\runtime\\core\\ps4_hitch.h",
+      "sha256": "278aa8500a9feff646020bf6e4300d1b1d0d1c73307faf665cd4b188e1d8e162"
+    },
+    {
+      "path": "pkg\\runtime\\core\\ps4_log.c",
+      "sha256": "c638b2ea213bd94c05806e390ebdb64af271e5e3b7c3609c2db7a5e136c5d832"
+    },
+    {
+      "path": "pkg\\runtime\\core\\ps4_log.h",
+      "sha256": "91a7a303a755946f0a7f8d984907cb5c9a943392c6ae7df9969ed9acd6ba9296"
+    },
+    {
+      "path": "pkg\\runtime\\core\\ps4_settings_file.c",
+      "sha256": "7beacd95c958274935e4a09433750881f8ecf6b6631696aa67ed4cbddcdc0748"
+    },
+    {
+      "path": "pkg\\runtime\\core\\ps4_settings_file.h",
+      "sha256": "f4e538d974d75ffdc6ea29815376a1d34d45cf83c04c61ecb480e1310beae782"
+    },
+    {
+      "path": "pkg\\runtime\\core\\ps4_sfo.c",
+      "sha256": "26b046b9104acfe4a25a65e6874029283e9be6697aaa59fd0a3b95659bdc8563"
+    },
+    {
+      "path": "pkg\\runtime\\core\\ps4_sfo.h",
+      "sha256": "c29d0d27d573dfb65875d8ad843c2bd48b2089b08159f87edf37e126ae6699c5"
+    },
+    {
+      "path": "pkg\\runtime\\core\\recomp_context.h",
+      "sha256": "62f7c072b94857483b1ac539f555cd7a059076bf5bb0a8614714ef6b503a0845"
+    },
+    {
+      "path": "pkg\\runtime\\core\\recomp_runtime.c",
+      "sha256": "6938f4f7ccd0fd39e0106d67233a4627910dd1710ef6fc14126e4fac0b0ffd85"
+    },
+    {
+      "path": "pkg\\runtime\\core\\recomp_runtime.h",
+      "sha256": "135671c46569c904437cda495a1316440559f19e583f636cfc9fd206a0b66489"
+    },
+    {
+      "path": "pkg\\runtime\\core\\recomp_x87.c",
+      "sha256": "fa744b6e86e3f9e6afd8f9f2f45013366ae5c14b2bc67e07a4da9d21bdba75cd"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceAjm\\ps4_ajm.c",
+      "sha256": "53e9c310814788e061a02f8d8a4f7f62dbb5cd8bdae8df6d76ea8fefb1ed4d1c"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceAjm\\ps4_ajm.h",
+      "sha256": "df4cc2a010537ca62589d568a3948d056934cffca624475a53e91ae32e7e84fa"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceAppContent\\ps4_app_content.c",
+      "sha256": "a72451c6b0f55bbf7814b7f314524c9b2441815515181c3d5a465208cdced56d"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceAppContent\\ps4_app_content.h",
+      "sha256": "6d694dcd9b27dbb98ec7ca46f60608ae7a9d98d69102f927582a1680c496f482"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceAudio3d\\ps4_audio3d.c",
+      "sha256": "935bf14a17f7030581d05fd0c54cf8aa57e0c3a86a226d7d7e4ac5b9bdf57fac"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceAudio3d\\ps4_audio3d.h",
+      "sha256": "43fa673bba8141ab9afa812ae3ca07614d4d32172e5ff62d8bbd5afa3f925daf"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceAudio3d\\ps4_audio3d_mix.c",
+      "sha256": "b8d2d4bbb72e8a8bf23a0fa235d347cc68a3a2a1a63ca68b0058407838b4d079"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceAudio3d\\ps4_audio3d_mix.h",
+      "sha256": "fca336a1e922fa66d96de725223b2fc4db0802655a64004a394e166cdc84ca34"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceAudioIn\\ps4_audioin.c",
+      "sha256": "65c3283c32a068466dbfe86ddb132cd3070803da372f59788a576456a51e0d78"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceAudioIn\\ps4_audioin.h",
+      "sha256": "a211e772cfce708285785dbc251d1f24f752297bbf54ced723dd7e5f1cc156f7"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceAudioOut\\ps4_audioout.c",
+      "sha256": "52711fbb2d15b28c96e0e60a43efe3eefcbf243523dcd977549c097d623d2a61"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceAudioOut\\ps4_audioout.h",
+      "sha256": "6aea523d8a61d03adc45de5594ce7962265186dd7d1b855aee9874efc7a92818"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceAudioOut\\ps4_audioout_internal.h",
+      "sha256": "8fe9fb433b31f16155b556cfea9265be13b5021feda07e1a661e70b641db8e26"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceAudiodec\\ps4_audiodec.c",
+      "sha256": "645c6a41ee46e0a86bfbb0af53603edf89f0dc93bb948369b94d4d5a94de3eaf"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceAudiodec\\ps4_audiodec.h",
+      "sha256": "afae03f9d57c444953222196014afd467dca86a44a87d2074c381ce9bc35e19b"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceAvPlayer\\ps4_avplayer.cpp",
+      "sha256": "525aa36df6c0e2ec365e08237ecdf43771eb4f4b4f5d289a76d2f5b3d49b3779"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceAvPlayer\\ps4_avplayer.h",
+      "sha256": "8ab5a85c2406fa7133f3f9b9ccafac790b3def4fa0342297d42d8b0f25d90e52"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceAvPlayer\\ps4_avplayer_audio.cpp",
+      "sha256": "fea2526cd8602366ba09a2a539341196c8f87263b63d963af5a2344e62c20725"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceAvPlayer\\ps4_avplayer_audio.h",
+      "sha256": "c4f73202462839d1b9f86bf8579bd3c2622cd8784460f577651ec31b805aed1b"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceAvPlayer\\ps4_avplayer_file_streamer.cpp",
+      "sha256": "57a76b828dae32484a176b3f655a558ed6bfc0efee2f9a69d2433730420082c9"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceAvPlayer\\ps4_avplayer_file_streamer.h",
+      "sha256": "e11b117be82565eaf487ab1e1ad0326d9593e9d86bc5a50916012c7f72fdeabb"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceCamera\\ps4_camera.c",
+      "sha256": "9940c16c6b042efc54276230b1918a09c036df53325d136d4c758263c12ae536"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceCamera\\ps4_camera.h",
+      "sha256": "4f85a2d09c454666e53946514f2536218ba32359f96c4ed795c77d4d060ebdbd"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceContentExport\\ps4_content_export.c",
+      "sha256": "ff9ba8d8ecb61f175c8ad45ae5ea566eb4993a3e1abb3f09bc5f359c089083ef"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceContentExport\\ps4_content_export.h",
+      "sha256": "4b99cb36cbe238ba26b1734e8465fe7f7ef048995a52e6b1be27748f0618dc2e"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceErrorDialog\\ps4_error_dialog.h",
+      "sha256": "0f56976c2c64bfcdd94a86f3637eaeadcfe8d999534745dccc8bfa63ffd570be"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceErrorDialog\\ps4_error_dialog.m",
+      "sha256": "d9b63b60502bec8905ae7e03ef4b345b276ddd4c3fbba7db696b944d2f1e1bee"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceFiber\\ps4_fiber.c",
+      "sha256": "acf75b641a94772527648bb0c8f4494be36fe0f0083e9dba30f62761e1553de1"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceFiber\\ps4_fiber.h",
+      "sha256": "2b79be30814245c736da3e35b4b8fbba19dbce1b0c6b4a7fcaba3eeb7f94ecde"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceFont\\ps4_font.c",
+      "sha256": "f6fbdd2bc1d40c544c659c7b30d973498fe4ff153efd086ac25dd6cac5f3f572"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceFont\\ps4_font.h",
+      "sha256": "091cd6df6ce91f2fbcac0fdecd1b73a4c23b41d5ab42900bd365b47ae6897573"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceFontFt\\ps4_font_ft.c",
+      "sha256": "72a276b2ac50b9bb697b97a0007a7384a5d63d7daa9fc69d98c2312d682f3672"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceFontFt\\ps4_font_ft.h",
+      "sha256": "77ac0688fef78c3446ed43d24ae1f1fcabf16b2ba8199923b98e31a7dd6350eb"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceFreeType\\ps4_freetype.c",
+      "sha256": "66320409a3ccc3caebb66ee710bb394929e4985fddb68f52970a146878763078"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceFreeType\\ps4_freetype.h",
+      "sha256": "8483aba5fa2d11111b08157b0cbf6efe5c541339e2a5418a45b16a5532516437"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceGameCustomDataDialog\\ps4_game_custom_data_dialog.c",
+      "sha256": "fa765c33ca6e0e89fd4d70f33159512e04f6907137156deb4293680b1a96eb74"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceGameCustomDataDialog\\ps4_game_custom_data_dialog.h",
+      "sha256": "71d00eccaa6c34d2e8471c5f18da791d2f0ed8ade0cd7cd9caf4eb0a57db9f0b"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceGameLiveStreaming\\ps4_gamelivestreaming.c",
+      "sha256": "cdcb220f254e9fc8946bfe3b656f0cfa8ca1d19bb148fa770de2cd2cc25a95c6"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceGameLiveStreaming\\ps4_gamelivestreaming.h",
+      "sha256": "7259d4953ed512a4bbec5976b2042e0592a773ce662ba61d88c1532f897cad95"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceGnmDriver\\ps4_gnm_backend.h",
+      "sha256": "0aca1a6a876c85cc00a46dbba993ef992d7decb2af693bf0ed374e22599df5d3"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceGnmDriver\\ps4_gnm_backend.mm",
+      "sha256": "c7e36fbf6161faaf9349c4e0b747c049121daaca841da300d8b28759b702fc25"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceGnmDriver\\ps4_gnm_backend_metal3.h",
+      "sha256": "ed2ae3449d3c4c9d6a34743f3a2addd583f2d738f3485fd4233ca21f19d71932"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceGnmDriver\\ps4_gnm_backend_metal3.mm",
+      "sha256": "fbca968260e1df7d254ba8e7471a5302db1ce1c44f641f8dd8b4cbd75bd179b6"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceGnmDriver\\ps4_gnm_backend_metal4.h",
+      "sha256": "e51f1477758e78d876d3aff55aa432178662fe4b4a88261c24bcc5cf019928ce"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceGnmDriver\\ps4_gnm_backend_metal4.mm",
+      "sha256": "cd5a233bbbcacea685f6c0a9554cefb4302e172d5adbf1dfa7d80478dd85d82a"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceGnmDriver\\ps4_gnm_capture.cpp",
+      "sha256": "c859f60fcbb82446c426b2489a5acbc14be471cd15f13ddb379b559be8d4ea9c"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceGnmDriver\\ps4_gnm_capture.h",
+      "sha256": "e45563696653d5da222ebabb6ca8b904433c47c34325daecb4e5cadfb25bc9f5"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceGnmDriver\\ps4_gnm_clear_color.h",
+      "sha256": "16c5b0d4e3b05bbc68d42c368782c7969c8b10afbcc0da91efdb66744666af7f"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceGnmDriver\\ps4_gnm_completion_fence.h",
+      "sha256": "0a55a38843eb4f47c1784153c75ead6540f245d22e00adc07774d6e8e1633eb9"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceGnmDriver\\ps4_gnm_depth_companion.h",
+      "sha256": "c2b571415b043a5cdee9e8949f80c15e2b45ade5624d5034fd698216cde3cc9c"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceGnmDriver\\ps4_gnm_draw.h",
+      "sha256": "bfea6fa9f3d031fac1550846780458aac0bc958bbb96414e659a32d9134bd8db"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceGnmDriver\\ps4_gnm_draw.mm",
+      "sha256": "61f5bfbe5b821728b8bdf20879bbf4dee6a4b4b186da2fa41482e43cdf9ce43f"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceGnmDriver\\ps4_gnm_guest_window.h",
+      "sha256": "1fcfc823a5375fea976b5cbafafb73ce1b29c5dbd2a7cada0de4018f5a967a3f"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceGnmDriver\\ps4_gnm_ib.h",
+      "sha256": "5351703e4d3ea927c0c8a3330e3fd54e6ace49313fc2cd183decbd4924d2d121"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceGnmDriver\\ps4_gnm_kernel_compile.h",
+      "sha256": "e4fabc365b817c401e5ddb6d5867768934654cc1f957645fb1634ad9bd5f886c"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceGnmDriver\\ps4_gnm_kernel_compile.mm",
+      "sha256": "dc0a4febbc109b8683b4988dc5c78a879dcc3fcd6568348603ae790c34b91fce"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceGnmDriver\\ps4_gnm_library_store.h",
+      "sha256": "d485d0a857120d5e816b8c0774c28c0c07946b0b6ec3861cb516f3b259ea4486"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceGnmDriver\\ps4_gnm_library_store.mm",
+      "sha256": "9c2b36ba7ee78cd26265f8bb45de3fc679a5799e040db7e8cc2046bbbda687e1"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceGnmDriver\\ps4_gnm_membudget.c",
+      "sha256": "8d3b13396815d67a76376f251c50313c5fdd77e38e68759eb5b24f8282fb0b86"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceGnmDriver\\ps4_gnm_membudget.h",
+      "sha256": "1c5e3170f783eb04736bdc4cf7927ba4ab3e89624e0cd0071e2c79ad9e400dd3"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceGnmDriver\\ps4_gnm_metal.h",
+      "sha256": "eedfdfd167323df163bea13544adf7c27c3c691410571f5181821f4c4864ffa9"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceGnmDriver\\ps4_gnm_metal.mm",
+      "sha256": "b45029ea50a7da5537acd10d8a84ed15abd439101769f0ea47ba865c323d7bf1"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceGnmDriver\\ps4_gnm_pending_writes.h",
+      "sha256": "2e0ca43d08b2bbfce95a33581c82e7906b3b0cca7460d372c4ed40df28bfc713"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceGnmDriver\\ps4_gnm_pipeline_archive.h",
+      "sha256": "3ff2adcb41032335b9888c494a74c979f4ef067871a9b12470af80daef24a35e"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceGnmDriver\\ps4_gnm_pipeline_archive.mm",
+      "sha256": "3b285232f29ae866bc15f73f51600e5242f3de2268c4c896ed589d9f6f318007"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceGnmDriver\\ps4_gnm_push_data.h",
+      "sha256": "1f2d44e57b0045cd973aa93c2323ecba6a9b15c1dfa3f34caf10f288c172a861"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceGnmDriver\\ps4_gnm_rectlist.h",
+      "sha256": "49e9507f0fa5fe7ec87f6aed33f90f7817cb7b23621e9e36821d9c6548a44de2"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceGnmDriver\\ps4_gnm_residency.h",
+      "sha256": "8a034fdae4b591a29dc457d1b7d27288e02efc21d787c56bde8743e444ddbd65"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceGnmDriver\\ps4_gnm_residency.mm",
+      "sha256": "d42bf8dc11d664db305dd8e832cb6aa31dafbd59c42b4d724e32dcc8530ce276"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceGnmDriver\\ps4_gnm_resources.h",
+      "sha256": "0709734162fa0f5679f2f4e9a8db2b7ebdc8382b28008397e6ee1f0989acf561"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceGnmDriver\\ps4_gnm_resources.mm",
+      "sha256": "94382855f5db22ef57d224ead8b16b86f7eb0250b0df9fc1b16bbe7f25e61e14"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceGnmDriver\\ps4_gnm_shader_cache.h",
+      "sha256": "07a77a90b9dcbad2486422bab38b0bc07718482e7c851e8b9b4c2970b5126057"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceGnmDriver\\ps4_gnm_shader_cache.mm",
+      "sha256": "633bcfde55a80f1b6c81238377d6e5af3fe22133288a83b21dfcd9aa76910f8b"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceGnmDriver\\ps4_gnm_util_passes.h",
+      "sha256": "4f55fd39b432edcfaa4adfd7fa211748b91df9d9661cbc4cb1b159e9590117f3"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceGnmDriver\\ps4_gnm_util_passes.mm",
+      "sha256": "f2138e2a09fd8f07fd24bde495380ad165659b24173cdb3c072906f43a18f44f"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceGnmDriver\\ps4_gnm_vertex_layout.h",
+      "sha256": "719fee3bd57d64f6baf6a81ee8f6ae84176d73c6e9d6fcb70afc6bf6ebf38678"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceGnmDriver\\ps4_gnm_wait_queue.h",
+      "sha256": "6337301cc813938c94da9e91a3efa4e8f00e22f12affd4fb737b5f3a0085fd1f"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceGnmDriver\\ps4_gnmdriver.c",
+      "sha256": "69db34cc7d3443e5a59c3e7d83edf6013ef1373c49713cf653ae52a120717c84"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceGnmDriver\\ps4_gnmdriver.h",
+      "sha256": "a55d1af7cb1dd1761002c2ea9a93335e39afbbd38c43e8edf4cbbfa668581f57"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceHmd\\ps4_hmd.c",
+      "sha256": "06ca7aeac46a6817c8fe5dded159a644e56eaffd1d1f5c874ce70d366dc4f821"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceHmd\\ps4_hmd.h",
+      "sha256": "c72dcabfa3ad9f64e832adf1fa618bf6914b5ee92fda6cd70d08707467f16c9a"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceHttp\\ps4_http.c",
+      "sha256": "1230d6f19204c8ac38e2d2b2f5d6aa0d661c24f88f58d29c766a9f544bf31f32"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceHttp\\ps4_http.h",
+      "sha256": "5546e1a0c5e2786f86461ec6436214f54c014f2d2b75da3697e5d41c58f18b16"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceHttp\\ps4_http_extras.c",
+      "sha256": "7db86b34b789d3c385c68cbc08f72f5bcf16d88d3ad29dbbb029e67a05b68502"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceIme\\ps4_ime.c",
+      "sha256": "163397df8a88c6db670f0604b51834f400ceffe73709ad622e0e4725b72da8db"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceIme\\ps4_ime.h",
+      "sha256": "7577b4741af321e84179f7608d1cf057f5b7285e35ca81cb02af11880d30314e"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceImeDialog\\ps4_ime_dialog.h",
+      "sha256": "49cf6b9260eaafe08b8fbfebf009c686534b9241695af984d396a66af57d9fe9"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceImeDialog\\ps4_ime_dialog.m",
+      "sha256": "db1bc01acaac10157c5f3c08d3a72b9961d404fc0a59105f6820abcde9f287c0"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceInvitationDialog\\ps4_invitation_dialog.c",
+      "sha256": "3392b572db9149b89516895942829ac219614b06b9421d164077d53f7d3d0d1f"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceInvitationDialog\\ps4_invitation_dialog.h",
+      "sha256": "7dd0ebcbd4a5a40ef8126bfa83699d05cf468b5ac5c1598546c51d31bb831690"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceJpegDec\\ps4_jpegdec.c",
+      "sha256": "b168d0ccb953f6d2144418b13706f1e62a49321c25173b964e86e3c3b613e4a5"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceJpegEnc\\ps4_jpegenc.c",
+      "sha256": "26517680ce95a2fc01419295087bce7ee1a902dc89dc3091e95df3e45bc9491d"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceJson2\\ps4_json2.c",
+      "sha256": "0c5e0ae96d45557f1751206df447e16be3ee7f01ccd399a48dd33ccbaecb95c9"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceJson2\\ps4_json2.h",
+      "sha256": "4106efec3fb9f310bc514233e1eb1826fdc53bfe06e67bf1bfc0b569d421b236"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceMouse\\ps4_mouse.c",
+      "sha256": "2b7ecf5406425e52bc3cecb53fef0584140e5912e700097a04b78edc5cf44fae"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceMouse\\ps4_mouse.h",
+      "sha256": "104b3e1d35e36eac605d9f0f31f3152a7bab74c17cc3f4d67dc303b0e9729f06"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceMove\\ps4_move.c",
+      "sha256": "ca5a4a861947fed0d7d5fb2b30fe1ed30574a1c931f7d1f46801f7132322c88d"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceMove\\ps4_move.h",
+      "sha256": "edba648d8e2bbe10d3bab1aebe05d6f5f49ecbfa28db461db4857b050a1b5c86"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceMsgDialog\\ps4_dialog.h",
+      "sha256": "a786b510097d156de5de83f42eb7a27e364dfadd70e3c795cc29e8ed0bf3b0ec"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceMsgDialog\\ps4_dialog.m",
+      "sha256": "0c7470e2443c7351383ad23a32302bb0c6704afb7f3406dd1ae65447b3cc7d46"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceNet\\ps4_net.c",
+      "sha256": "05c81eaa7e8d93d4e33f7c8ba0e298b835c8f88366ecee8613493d115e2caabe"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceNet\\ps4_net.h",
+      "sha256": "0f4c0dcd0593ad29a108a33bb876e225f69c709557fa48cd67dcb9239c2b0061"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceNetCtl\\ps4_netctl.c",
+      "sha256": "8c42f0da06df05e24e4ff07970a5ca7eec9d68057e9887ed1349f1e179ff003d"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceNetCtl\\ps4_netctl.h",
+      "sha256": "c4e48761ea035b130756bf1328b1724df0b9302ed0b8837e9d0af6ddd0212a7a"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceNgs2\\ps4_ngs2.cpp",
+      "sha256": "c663131995c95eb7c7d9b8e9ad98d0dac908e9a3f7fad5cee3abe3d1a653826e"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceNgs2\\ps4_ngs2.h",
+      "sha256": "23901de17284317bbf2fbd8478f3b57e5749bf885b93a18e83224ec8d251f8dd"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceNoopStubs\\ps4_noop_stubs.c",
+      "sha256": "92b1cec2cb00308614e39ca632945e5f960d786c7a2009a673047be8b6b39120"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceNp\\ps4_np.c",
+      "sha256": "c97967834c34fa3bbfcd67bf11eb6ddde37374af1191336f5b427b0bf6d80dc8"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceNp\\ps4_np.h",
+      "sha256": "cd40db0dbf452829950c8b6a89ae988efc6b9bc8dc2eb1de4bec6f9b163c7245"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceNp\\ps4_np_extras.c",
+      "sha256": "cded96f3657716478953520e5bc0dca24a89d3365f77eecaaf454bae6f20c443"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceNp\\ps4_np_party.c",
+      "sha256": "80b9fed94e0ae41f8a6f9550d6a1476ee133bc801a3139468b9414dbe94e182e"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceNpFriendListDialog\\ps4_np_friend_list_dialog.c",
+      "sha256": "8f342721f573aaec63940cbdf24689fd8a102db8b4dafb78c8c1ed8a5833bd2f"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceNpFriendListDialog\\ps4_np_friend_list_dialog.h",
+      "sha256": "1281b485f9e52a0de1bc685c5211bd1ee79c6bd8e3e642b26926b0757d16dc9d"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceNpProfileDialog\\ps4_np_profile_dialog.c",
+      "sha256": "2d0c8b2422570ddcf9a832bdf26dfcf6a0cb29d1ddb277afa03a9d08b97900fb"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceNpProfileDialog\\ps4_np_profile_dialog.h",
+      "sha256": "f2f80f70aeebff4586f8d98b87d1868dc1d335122ff9f2180f727d9e152416ed"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceNpSns\\ps4_np_sns.c",
+      "sha256": "5d7d86cfb262e406ab5c92b5d9f4fe2cb97b54dc80e8cd5e6f554c73fcfa53ad"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceNpToolkit2\\ps4_nptoolkit2.c",
+      "sha256": "252181dd4040b629baee24ff25eb6ea37b5ffe0168a03eb690ed5a5474e61d74"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceNpToolkit2\\ps4_nptoolkit2.h",
+      "sha256": "6e8cc6d6ee86cdeefa80ed7c8f7eeb261572920b3c53a94a55d9a61d44f1fdcd"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceNpTrophy\\ps4_trophy.c",
+      "sha256": "797806953d5aab65d5575d7d19e73abc3314fcd45ae6f811d37a8de5114d080c"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceNpTrophy\\ps4_trophy.h",
+      "sha256": "8b77ba5254cbeb3a7487a7ff5197aa63890e040b16369ee77ddefa1e9da7723c"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceNpUtility\\ps4_np_utility.c",
+      "sha256": "d6feef51cf45463ec46ab4f3044d6d27fb6c0a6e70491e04f9ece92e93f06711"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceNpUtility\\ps4_np_utility.h",
+      "sha256": "20d927c829c79731e77007c08223ea37efe724bf69d6971d54e5ffab734538e1"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libScePad\\ps4_keyboard.h",
+      "sha256": "aad625077d1f6e39a402fd2f7f51e00ac8e64342850942855aed2a39f3aa2125"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libScePad\\ps4_keyboard.m",
+      "sha256": "7b7818ed4a35e5956835c94c7ac3052775c7084f4f5fe03708dce8fb753f5450"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libScePad\\ps4_pad.h",
+      "sha256": "23022d4de37b74ee8c2d88cc22cf78cc64d53f42eb4be9ac4c8fdc196ee6d929"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libScePad\\ps4_pad.m",
+      "sha256": "8cecd43d1047d3b14d18033d090c736456975ebffa33465d184eae0079499963"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libScePad\\ps4_pad_motion.c",
+      "sha256": "3b591195a9379a7ef79832e6de1e2d4bc77786eca1cccc6abc4f688260d9689d"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libScePad\\ps4_pad_motion.h",
+      "sha256": "51cb4360c447a5b5a625fc5f42aa67b15ceff68bfffde18796f6d8246445ecca"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libScePad\\ps4_pad_touch.c",
+      "sha256": "1dd51a455149efa746b1e0f203fd23acb8e5cb327a4728f812ca044b386e0774"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libScePad\\ps4_pad_touch.h",
+      "sha256": "f05f54521c7426ca28ecbe938413cfb182052633255e36e35d3841b1442c0680"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libScePlayGo\\ps4_playgo.c",
+      "sha256": "244794e736c6ebbadd3d022e46050bc479b4a185b4b2ae353bfe3101b671ff96"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libScePlayGo\\ps4_playgo.h",
+      "sha256": "39764478582a5544c56a64d85c2960729fc20d0db4657eb7b7fcb988edec5ded"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libScePngDec\\ps4_pngdec.c",
+      "sha256": "325ee595905509fcc4b3e93a09e55de7dfc4a098ba550b9d903faaff12e8ee15"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libScePosix\\ps4_posix.c",
+      "sha256": "13bc521fdd3a5ca22142c2ba85d61d8b7776f21ab384da8bbe23492a8bfa412d"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libScePosix\\ps4_posix.h",
+      "sha256": "3267d2a0bd3407264806b28f0f82bcba070493caa21a9d14e3f6dafc37359bf6"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceRandom\\ps4_random.c",
+      "sha256": "2276259ee63c74b4506c4eeb09d107c18ca392035c60a9b3187c9009f8e242a3"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceRandom\\ps4_random.h",
+      "sha256": "5d4f594829e720cb19ffdf9c51f3fb055bb54863c4260c337e38fe71305283cb"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceRazorCpu\\ps4_razor_cpu.c",
+      "sha256": "456a5dad6dbb1150c60fe5e01e719b21511cda636ae5151ebbcd81bdb7fe4741"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceRazorCpu\\ps4_razor_cpu.h",
+      "sha256": "a3e89b7f5a141b11b0f128486b0f9bf548b09be55f515744c6e6c5732171dc57"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceRemoteplay\\ps4_remoteplay.c",
+      "sha256": "0060f07f5383f72fa2622dc85eebf3ca5bcc3a937c376725631d13f2883c85cf"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceRemoteplay\\ps4_remoteplay.h",
+      "sha256": "b3dc7a29757a23178ba07c6736405ed15b689e21922eac44f70239aa21ccc73e"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceRtc\\ps4_rtc.c",
+      "sha256": "770965ce9f2b7a5c50a0337e465aee194aa05a8a614c5dd1355dee8765c70a5a"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceRtc\\ps4_rtc.h",
+      "sha256": "65e85ddb8b7cebc7ef9defee39404caf325ca15d53f538476cf2f015434f8070"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceRtc\\ps4_rtc_extras.c",
+      "sha256": "55a1e52c73a043b11a42044bb17266fa29c823fc91aca9010270f34adcb9d609"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceRudp\\ps4_rudp.c",
+      "sha256": "7eea8c40bd30579999a6fd67b058f1b8f2233157a66dd82629f7227b9965b3fe"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceRudp\\ps4_rudp.h",
+      "sha256": "77bfd634eb00f480beca5a46e50d95b30ed294c9c082f8cbc51cb65927a3f072"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceSaveData\\ps4_savedata.c",
+      "sha256": "a508a65f6131bd48c8cc1fd5678e4fb29744cda88f070eb8a603a9ddfeecc736"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceSaveData\\ps4_savedata.h",
+      "sha256": "922c971a3ffa21e2c5d4dd9f8ee64b4407331d4d8b369f5ba5d099efa4e7eb02"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceSaveDataDialog\\ps4_savedata_dialog.h",
+      "sha256": "7904230cea2ec5d6efd68ee1d9d7b2e1361d040653a9f9ba085c42cfa077f7c2"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceSaveDataDialog\\ps4_savedata_dialog.m",
+      "sha256": "a069402033102cf87e5d28fbe704779b811c5d5461762b0b0102c844cca06fc2"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceScreenShot\\ps4_screenshot.c",
+      "sha256": "f0ac79c6dfc87cf924cb30197b2fd82cad735338e7414d8df0ca10d71b31b4b3"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceScreenShot\\ps4_screenshot.h",
+      "sha256": "fce6c217987bd58fa741fd3eac8ce00a7ad00f227bd574df1109e9a1b3de1a1c"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceSharePlay\\ps4_shareplay.c",
+      "sha256": "d0a2a05838dca2ac04546609f595414a978f20a18d676b587b8dd8c36205df9b"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceSharePlay\\ps4_shareplay.h",
+      "sha256": "c63d215f7b44a4fc7196fa3d9a9d1602b2d7b1b1a00cea772e2ede5fccbfa803"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceSigninDialog\\ps4_signin_dialog.c",
+      "sha256": "50947f2ee9a93b10cdd08cd68a3d6a19f2b46f5d4f017284f50b8e46c4ed24e7"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceSigninDialog\\ps4_signin_dialog.h",
+      "sha256": "a7f2f3266376d569db93365b6c800f5ca4496a0335c96dbd5f23b7997fcc7e6e"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceSocialScreen\\ps4_social_screen.c",
+      "sha256": "0921e820b292f0e1cb084c715784b80b3a1abda4dc51383db8bac69cad1dca58"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceSocialScreen\\ps4_social_screen.h",
+      "sha256": "02020421c828d04da5513c09d97fa1ace5a3c7879325e30c594f7182a15d7580"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceSsl\\ps4_ssl.c",
+      "sha256": "819850feb03c6c3b539fb3f1d23d5fa68c22599376beb43f31b0a65d4d7c2df0"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceSsl\\ps4_ssl.h",
+      "sha256": "176edd2b8a36d647d0533a63ea0e55f8b8dc4684fe45a9ff590b6f9aa5a892bc"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceSystemGesture\\ps4_system_gesture.c",
+      "sha256": "1acea9ca1ae6011be973d9f7575b47bb27199f20ec8c23709577a4b28b50cd0b"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceSystemGesture\\ps4_system_gesture.h",
+      "sha256": "8cd9c05db1989b9a3967ce46c14850cf68f531a6d373b262a53ec68c4cac6c60"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceSystemService\\ps4_settings.m",
+      "sha256": "211d1ca6220284d1d726aaf22a9965236b4aa09b0e63a62f088033802d844e14"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceSystemService\\ps4_system_service.c",
+      "sha256": "6c890266dc715b50e60331a65df44b0288f435feb811e79421801716b07ce23d"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceSystemService\\ps4_system_service.h",
+      "sha256": "1f7b77731bc9cb97b9b53097e81df63f9e7b99b586aac1bb8827635158568284"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceUserService\\ps4_user_service.c",
+      "sha256": "c700310335535233bd28335b445c6d9ce3f50808e1f9a9bc700e2e5af612497e"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceUserService\\ps4_user_service.h",
+      "sha256": "89cec3434cc1eda47438f356ba95473aaccd7a2d3f82048ff4b239e4a2c7ac03"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceVdecsw\\ps4_vdecsw.c",
+      "sha256": "9aa8e31fa8f1f4ed2529f30dfa5a3c3ac8a4ac5f07155ff99c1fd69025f37e02"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceVideoOut\\ps4_metal_screen.h",
+      "sha256": "0b830e5a802b034ad3deb9fa5f00be54559b25365449fa0d2834762e14ddda8f"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceVideoOut\\ps4_metal_screen.m",
+      "sha256": "1b816b2ac8010e8f64d2e7cd9710354a626ea270b7f38f871d0d5894d72cedec"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceVideoOut\\ps4_output_gamma.h",
+      "sha256": "27df8ea456a851c1ef022a138940701535329010edcca16a669665663960bf52"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceVideoOut\\ps4_present_queue.c",
+      "sha256": "f40619c0058abafd0e54861837cc0cd73fd04487b402d0e9d73b90c6cd90060c"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceVideoOut\\ps4_present_queue.h",
+      "sha256": "58d3c6d1c3852634b55325fbe00c935b6a53dae908d8c7644640fab7da71cc63"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceVideoOut\\ps4_present_stats.c",
+      "sha256": "2d2e7bf4c03e14bf16e9bf4c63bd44cecf961688d1000471c1b7b128b91b5e4d"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceVideoOut\\ps4_present_stats.h",
+      "sha256": "962a9391bf7865a9a8ce16fd9a02c5f7612dd8e1cd8513180251a88ada92ab87"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceVideoOut\\ps4_screenshot_cadence.h",
+      "sha256": "b945954c4b22d8ab4e4555d847d070dc1008641dabada85817a4638c2e7f0700"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceVideoOut\\ps4_vblank_clock.c",
+      "sha256": "1e499067fd685428ccfdc5310f3177403025e89d0f4a2716c10629dadbded55c"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceVideoOut\\ps4_vblank_clock.h",
+      "sha256": "5dbb6d0f68cc8dc3044e89b0ad420aac93929b9d1dee3e3adbdfc11ab2757f05"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceVideoOut\\ps4_videoout.c",
+      "sha256": "1015c27008176894ac8b48095ee626b3f11487a1b418675565041d97e8ea9f18"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceVideoOut\\ps4_videoout.h",
+      "sha256": "f3b397a2219cb40365e302fbc193db4b72238bf49abf4aa3d091280badac1784"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceVideoRecording\\ps4_video_recording.c",
+      "sha256": "ea379e9c80cbc5b6112bf734b48cc0cf33d74777f8bcc1a6c6dacbfefca56ea9"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceVideoRecording\\ps4_video_recording.h",
+      "sha256": "0abe50b5770fc4ff174b0dd496c3126b46cddde81f0c7d458dc51ad12fd766e2"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceVideodec\\ps4_h264_vt.c",
+      "sha256": "1a0ff83e45cc58b74091c3ca67e33cd9f883dc2793084bf15ed432936e36db3b"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceVideodec\\ps4_h264_vt.h",
+      "sha256": "3d18fc70f3b4b798d9fb2a0b94a68901fe9b17b96a9ca2fef73138992baebcf7"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceVideodec\\ps4_videodec.c",
+      "sha256": "b8c009509f53fc481a53cab7c4961a3d43a1816baa22d3cb3df466fe63aa38a2"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceVideodec\\ps4_videodec.h",
+      "sha256": "56cf73379fe046116df30ca7c14148c9952ab4da42bc0f5d2f6cd2a8a7fae143"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceVideodec2\\ps4_videodec2.c",
+      "sha256": "6411ad759826807ee7e536789a0a0e0eadd954a3a4a415b668b0ecbc48fbb996"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceVideodec2\\ps4_videodec2.h",
+      "sha256": "de626f39d32f006e44eb501f28fd4f80ab10362dc6f8cc82af25a4744f24b416"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceVoice\\ps4_voice.c",
+      "sha256": "9e90588f37899df1558bf66e4b5e45f637a2aed9cbd0f549486ef450b4497880"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceVoiceQoS\\ps4_voice_qos.c",
+      "sha256": "4b3dde38a35d0bfa6a07d63337fd2abdf54246e9eb735bb1c1f67872ce5b26e4"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceVoiceQoS\\ps4_voice_qos.h",
+      "sha256": "bd988f7d588f95a7c59124456a819587adf431712827aae049cbdfc3a7de0838"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceVrTracker\\ps4_vr_tracker.c",
+      "sha256": "2ebfb8854a26d03cf1023e8113d90b3e8b64a62c279b0b0b47090a6890220628"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceVrTracker\\ps4_vr_tracker.h",
+      "sha256": "18a0122f4763b4271bad42a830c84fc5ff7c2ccc7f449038601901a083ad0173"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceWebBrowserDialog\\ps4_web_browser_dialog.c",
+      "sha256": "824c01a21015b47bf36a3cd5570445191b077d572c3c8665fe290922d117bca4"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceWebBrowserDialog\\ps4_web_browser_dialog.h",
+      "sha256": "7d903c0495c7d06b5267bb124831026b72ec2f133bf8b7f05c113078f630cee7"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceZlib\\ps4_zlib.cpp",
+      "sha256": "5ca991c133cfba3e091822f6f3af4401cab649c901d89b6d24433f0882bfae5c"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libSceZlib\\ps4_zlib.h",
+      "sha256": "67dd3447290bf03204425e2346b437680cd09ebf7439b26c3309fcbd4c1d1267"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libkernel\\ps4_kernel_modules.c",
+      "sha256": "28d8a1419d3df0da2d2457a6332371ff38b8b4f54b3c3cd7e36dba6b4c022266"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libkernel\\ps4_kernel_sys.c",
+      "sha256": "f29fa42cdddddfddca3ce254b80492fa84ea6d1ea16d230d9b5756cb925d9e18"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libkernel\\ps4_kernel_sys.h",
+      "sha256": "35520c98dfbdc236ac8c66e247a7ce16855027a52ec39242c896cd051150a0a7"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libkernel\\ps4_sysmodule.c",
+      "sha256": "51bb14dfa752299c2dbbf6c29dd511c9dc024608e1e0196c302509ae9e49322f"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libkernel\\ps4_sysmodule.h",
+      "sha256": "8321602e65c6510e9eafc3c84082f3cfd5489360217c1b6644aa215ba0c601a9"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libkernel\\ps4_ulobjmgr.c",
+      "sha256": "b8a62247f770f83e37d755c29fcbbdee8b628e89abe0e756327891661da1d09d"
+    },
+    {
+      "path": "pkg\\runtime\\modules\\libkernel\\ps4_ulobjmgr.h",
+      "sha256": "511cd20088a6303b60339a9afbbc1ab90989005cec671e598dc558f4a327ac97"
+    },
+    {
+      "path": "pkg\\runtime\\kernel\\aio\\ps4_aio.c",
+      "sha256": "15e888b381419ec186baafb752d07be8346d25365781f9b6e6e7f9a46ba5b8e1"
+    },
+    {
+      "path": "pkg\\runtime\\kernel\\aio\\ps4_aio.h",
+      "sha256": "bb2abfffbb041e5063abc91635f0c34e47220432ce44af6872f5634427f42844"
+    },
+    {
+      "path": "pkg\\runtime\\kernel\\equeue\\ps4_equeue.c",
+      "sha256": "9697d35d76339cf20df7894008dbbc732867deec8b23937ad5ec5ba2676585e7"
+    },
+    {
+      "path": "pkg\\runtime\\kernel\\equeue\\ps4_equeue.h",
+      "sha256": "175506e7fbcec1eaf7480ab79fee425f5ae9cec00b4af6d4a6a471e709a5fb95"
+    },
+    {
+      "path": "pkg\\runtime\\kernel\\memory\\ps4_direct_mem.c",
+      "sha256": "27aa39c1c0a8c2df2c7489bc7f46c940b0f3ce2c9700dd84c2aa70c1f32146f7"
+    },
+    {
+      "path": "pkg\\runtime\\kernel\\memory\\ps4_direct_mem.h",
+      "sha256": "915bfa962d320652ef0e33421d085e8c64c420579d26725574666d703a0cc4cc"
+    },
+    {
+      "path": "pkg\\runtime\\kernel\\sync\\ps4_event_flag.c",
+      "sha256": "1bcd931a363ebaccd4912dd4a00419d582bebb457294523e4cac60985cf0dc03"
+    },
+    {
+      "path": "pkg\\runtime\\kernel\\sync\\ps4_event_flag.h",
+      "sha256": "77cdcd02272d403e9212b4e76b70014aaf0d47d154588d6da2a1d297c003049d"
+    },
+    {
+      "path": "pkg\\runtime\\kernel\\sync\\ps4_semaphore.c",
+      "sha256": "70120157c677ff4dc9a5d99fad8374e2d78be61db217c60870fd5be839e08223"
+    },
+    {
+      "path": "pkg\\runtime\\kernel\\sync\\ps4_semaphore.h",
+      "sha256": "9c92fa314366f3566d97fcedda929d016062820c1e63282881319004ae01f9bf"
+    },
+    {
+      "path": "pkg\\runtime\\kernel\\sync\\ps4_sync.c",
+      "sha256": "20951f17f3acc278d80e3ed3d1ffe1ffb4080566db402ab17c397528234df595"
+    },
+    {
+      "path": "pkg\\runtime\\kernel\\sync\\ps4_sync.h",
+      "sha256": "a005e7de1f453e62490d0b4b011ab1e09bb02de5f60e3f9d98a4ef19b3b6af8d"
+    },
+    {
+      "path": "pkg\\runtime\\kernel\\sync\\ps4_sync_objects.c",
+      "sha256": "56d11865f6e9c175be825b5dd277b269f5248066ccecaafcb213d4cea670a8b1"
+    },
+    {
+      "path": "pkg\\runtime\\kernel\\sync\\ps4_sync_objects.h",
+      "sha256": "87f03de9b516cf5b77bd416826b8f59f196814e543260b5a62f956e43c120afb"
+    },
+    {
+      "path": "pkg\\runtime\\kernel\\syscalls\\ps4_sigset.c",
+      "sha256": "650f34994befc1788806524ef3f9e902e61c6c40f3d00f7c748e7554e4ea0b5b"
+    },
+    {
+      "path": "pkg\\runtime\\kernel\\syscalls\\ps4_sigset.h",
+      "sha256": "7426261119b5f96fb57d436d78c3452df9f4c9a98186dbe31f8e8e96ba25b223"
+    },
+    {
+      "path": "pkg\\runtime\\kernel\\syscalls\\ps4_syscalls.c",
+      "sha256": "aab39ebbc790123970c88dff4793f301b23eb262cd345dbaf4feb44692b059aa"
+    },
+    {
+      "path": "pkg\\runtime\\kernel\\syscalls\\ps4_syscalls.h",
+      "sha256": "549f25aa759fe60dcfb92d6aed38d6a40ccfd994d9eb7982af65b06734c9ad92"
+    },
+    {
+      "path": "pkg\\runtime\\kernel\\syscalls\\ps4_sysctl.c",
+      "sha256": "e2df896d6d2260cf29dad6110e3f8158accec3ce610c58074bfb187fe5df4634"
+    },
+    {
+      "path": "pkg\\runtime\\kernel\\syscalls\\ps4_sysctl.h",
+      "sha256": "4353bc9988f0fc234e32bba4f1a32c0c3e23e455c8c6e38b9541002412b7f464"
+    },
+    {
+      "path": "pkg\\runtime\\kernel\\threading\\ps4_stall_profile.c",
+      "sha256": "4667cba8b81bf5dd564b5dafd5361a8aa21f2b776847ab710e7c088f4211e351"
+    },
+    {
+      "path": "pkg\\runtime\\kernel\\threading\\ps4_stall_profile.h",
+      "sha256": "77fb3810eeb920aa8a0080b890f164e588cacf006cb685945387337b8f5b3133"
+    },
+    {
+      "path": "pkg\\runtime\\kernel\\threading\\ps4_threading.c",
+      "sha256": "daeb41e80c11b7f76eb1d9661445a54f719c6a57ea6efc82ace56fae1a27fd17"
+    },
+    {
+      "path": "pkg\\runtime\\kernel\\threading\\ps4_threading.h",
+      "sha256": "3d1f6cea90ac89fd028476b95bc0f8c6702ea50c0ed28baf7f15e185402a67ab"
+    },
+    {
+      "path": "pkg\\runtime\\kernel\\vfs\\ps4_pak.c",
+      "sha256": "9383a6e316bd369fd21192a0250af403635a9adad9b232f12f30b818288a1704"
+    },
+    {
+      "path": "pkg\\runtime\\kernel\\vfs\\ps4_pak.h",
+      "sha256": "17c6565d185f9e79f78bc55cc155545686d9bd44d4ae67650423259212db565b"
+    },
+    {
+      "path": "pkg\\runtime\\kernel\\vfs\\ps4_vfs.c",
+      "sha256": "db2ca3db23022167471546accdb4adeb7f1d0ac0aca80d555e47c66406417d3b"
+    },
+    {
+      "path": "pkg\\runtime\\kernel\\vfs\\ps4_vfs.h",
+      "sha256": "27d6150c9b1e9f1b59bd53605b81f2a5b37707320891cc49bc065e9fcf3aa598"
+    },
+    {
+      "path": "pkg\\hosttest\\testdata\\gnm_completion_fence_state\\main.cpp",
+      "sha256": "a3f0c2a071d54c1703d59c24554d0f369a9a945494348428012d334991e2ab13"
+    },
+    {
+      "path": "pkg\\hosttest\\testdata\\gnm_write_history\\main.cpp",
+      "sha256": "ab25fc50f6d8551f7098c02b5189001ca137d375440d68a8c72f718d28e352f4"
+    },
+    {
+      "path": "pkg\\hosttest\\testdata\\pad_motion\\main.c",
+      "sha256": "320f8a47dddb12eb30656e81d7df79d7e0e39246d7a8ff9b151de9d83bb3b53b"
+    },
+    {
+      "path": "pkg\\hosttest\\testdata\\pad_touch\\main.c",
+      "sha256": "2db7365fb0c7231a7d32e919580b8da49fca0aab782b365278e3193a797d06b9"
+    },
+    {
+      "path": "pkg\\hosttest\\testdata\\videoout_pacing\\main.c",
+      "sha256": "ab2462e89d3c9861ec8ab74aee30a8b6d54b164efb0eeb05b35db0dc6d27055d"
+    },
+    {
+      "path": "pkg\\emitter\\testdata\\boundary\\guest.s",
+      "sha256": "8947680973c58c7a399055ee5a21baa37b0c6abc5a9574deb6691e3a91804038"
+    },
+    {
+      "path": "pkg\\emitter\\testdata\\boundary\\harness.c",
+      "sha256": "e97c97f040813b3261ad43d79f1b5f6d2afef9c33af7a96558d40cfe04fcb563"
+    },
+    {
+      "path": "pkg\\emitter\\testdata\\boundary\\stubs.c",
+      "sha256": "0abf64451ee90dd044120d5e4fae39f4846c38d782323f214bb6cd993b5bde65"
+    },
+    {
+      "path": "pkg\\disasm\\testdata\\gr_isa_sites.txt",
+      "sha256": "5061874da3f58eec5360df1c1d597620e70e4a722d33b70239dce76af976e320"
+    },
+    {
+      "path": "cmd\\lifter-difftest-asm\\main.go",
+      "sha256": "d613e89c14a14c5dfa9bbae3bbea1cb53c644046edfe12f411412632cee03d42"
+    },
+    {
+      "path": "cmd\\lifter-difftest-asm\\run.sh",
+      "sha256": "f21e0380effd6e505bc87a192617897f531240e38689f60ac16e5d5ddbca36e5"
+    },
+    {
+      "path": "cmd\\ps4-recomp\\main.go",
+      "sha256": "25589e16bd5396e877036576d5c54bba8afcfae6af634ff47499b1885f57acdc"
+    },
+    {
+      "path": "cmd\\t1490\\main.go",
+      "sha256": "bc7c8ae69928b965edc9e410e9a1aa993fa39af35a0e34129d4d0e79f9d108fb"
+    },
+    {
+      "path": "cmd\\t1504\\main.go",
+      "sha256": "a440ef002bdc5dc6788769f18429b4e5fc6b418afd4c31bd58f74d9c37983c00"
+    },
+    {
+      "path": "cmd\\t1511\\main.go",
+      "sha256": "159f8582a42e52d8e4ad657230e2a7d2356ded0ecee86b5370872501535c7ef3"
+    },
+    {
+      "path": "cmd\\t1783bank\\main.go",
+      "sha256": "bc18aa2ff80e44de364e38cbd67c78a231aad537f11c29827c88d992bd8f5b86"
+    },
+    {
+      "path": "cmd\\lifter-difftest-asm\\harness\\asm_main.c",
+      "sha256": "774496e7d244fea6a551cf1e4686aca070738fd9061e5f063f43f25f31eea191"
+    },
+    {
+      "path": "cmd\\lifter-difftest-asm\\harness\\compare.py",
+      "sha256": "e2c44539380e5ab3f6b30646b6648560d9b917d217c2b6f795d7b25ecccb2e48"
+    },
+    {
+      "path": "cmd\\lifter-difftest-asm\\harness\\harness.h",
+      "sha256": "f59bdd36e9b101869317f43698e5b77d637a64dc33a11e9f8d08820dadee9c3f"
+    },
+    {
+      "path": "cmd\\lifter-difftest-asm\\harness\\native_main.c",
+      "sha256": "c051527765b1c145d34b00c74972f7d189762e055b82b4565e98053f8e585b2b"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\CMakeLists.txt",
+      "sha256": "e87ce901ecba3928883fde53be5df45bc2946cedb123aaf9360ae3af02f3b072"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\LICENSE",
+      "sha256": "189b1af95d661151e054cea10c91b3d754e4de4d3fecfb074c1fb29476f7167b"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\README.md",
+      "sha256": "ce1542b76f5daffe68ba22035222a5fdfee553d3350ca5102c8e454a385b558b"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\cmake\\gcn_build_id.cmake",
+      "sha256": "38bbf178c0d504b1c91de6752e0119f611767d35320e8ef090286aeda79be647"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\include\\gcn_recompiler.h",
+      "sha256": "b5bf3eaf618bedca49f656d3db20c2fb36ba3c6c4d115be1bdcf74093168c085"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\tests\\srt_reads.cpp",
+      "sha256": "cf86666df8f0424ea853f2f6768d59a20ea83a476a24d7a8f2a48620137291c4"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\tests\\tess_gs_smoke.mm",
+      "sha256": "936503434c7d8ff9a9ca0e655f91550c9b2a1514c80d53d328ac888d0619e7b6"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\tools\\c_smoke.c",
+      "sha256": "e5d9dc59e5adc56ac9d39c6a4dd302cb6ec648e13421b573213520edacc1a3b0"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\tools\\gcn_dis.cpp",
+      "sha256": "d9f023fdf243acae7cb3dcd05fb80f14f92b2e3d57ab99b47802b5625812735a"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\tools\\gcn_test.mm",
+      "sha256": "4752de1ad6de9845cb44cba6b6e59c0742dd672282c80ad7bc64a825cf75573e"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\api\\gcn_msl.cpp",
+      "sha256": "a2d271709143d7e4db84dc074a18d5b67ee5bcb8c2aec4547a27084611e194e7"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\api\\gcn_msl.h",
+      "sha256": "78d1eacc443b5e671d0e3a8a0e14ad0341021bb602bd6802b341137c6b4289ad"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\api\\gcn_recompiler.cpp",
+      "sha256": "94753f64fe1dbacff0228fba8206b856d51685765f7a8abc2ccec5fa547fe7b6"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\api\\gcn_rectlist.cpp",
+      "sha256": "e4f5173e6525243218cba6dca7f3fc65ce3c76a35d11291b7d5e48e3fd70eb9c"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\api\\gcn_shader_cache.cpp",
+      "sha256": "d23538caa3b39775b5a4b2a595d2114830187d5a7d52c8f05ac575769ccf13b3"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\api\\gcn_shader_internal.h",
+      "sha256": "d06797ad11447cd94a01e1975d955693ff74b442664b454ac4180fa5181de76f"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\api\\gcn_spirv_geometry.cpp",
+      "sha256": "a0238d49261a1d7372e6e0f6cbc1eaee4d80854df89b5648485defe21ab65a04"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\api\\gcn_spirv_geometry.h",
+      "sha256": "20370af8d8eec039d3075052d12153b86bb4f1f9030857e52b8709011d34d292"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\common\\alignment.h",
+      "sha256": "22db9eb1bd224f9e2d86e5622e7b24b5bbae3336824700898de0c86ba0d91b41"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\common\\arch.h",
+      "sha256": "65b26d9a277d0be4c8f49face5f345a53b69a264efdeeb67b790e2316736d89f"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\common\\assert.h",
+      "sha256": "666bf323bea2f70aac7f81dbb3fe92d55775df4b5f7b795fd73cc869aa506ce1"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\common\\bit_field.h",
+      "sha256": "133164b935fcbc0698b8607a0bc9e493cd46b0372c6ece630b2add450c62a503"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\common\\div_ceil.h",
+      "sha256": "0eca366a6137cb1192a37afee10c409ab3e75af103bb8c5c301482da21ee130b"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\common\\enum.h",
+      "sha256": "93098499f6e1b8bbcea89e2dc027ab11ef51c98e4b879c651d48b8d6a246327b"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\common\\func_traits.h",
+      "sha256": "b173cf9998f7bbf7c0283366cd0240b236d9f40626652e9292f6ef264042c96c"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\common\\hash.h",
+      "sha256": "2224707221bb00fc510c8a3559e6a3d3de0c6b4544a1699cda3f678039418f37"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\common\\io_file.h",
+      "sha256": "1c72533ffb2f7e937cb0d438d7ba011cd89eaf65779e2764ec19196d677f797a"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\common\\object_pool.h",
+      "sha256": "cba008836320d8738b9bdd79630efdaf54efab557c65d9a457440f677033d557"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\common\\path_util.h",
+      "sha256": "413882cd3539fdf66cf1834a7a65eaa4b8b76c9e77b052e23af3a2e7464a8439"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\common\\small_vector.h",
+      "sha256": "87220df47179f241ccd5859a551fa49146f261a26e6d1decec1dc59035422cd2"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\common\\types.h",
+      "sha256": "e22a770377555894e03a9cb59e7fd2d6fc50e1ca500c3d0de2ceba171b53703d"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\compat\\guest_memory.h",
+      "sha256": "8ef4ea9105fb55a3c048a36d527d8cf074cb7eaafb8d74c1a4397747615e003f"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\compat\\host_fp_env.h",
+      "sha256": "5b07e48b785d92a764c55bfa1c0b5da4d273bda0953c7e7ed6da8fbcf417f22c"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\compat\\shim.cpp",
+      "sha256": "d389f9ddce6060b7526836c070a96365c7a747930fef6ec8c64e0a570de67b98"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\compat\\shim.h",
+      "sha256": "32d5e55f38d120b895d2922e9b9c6fed755845098706c586beb5977a0bd149bf"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\core\\emulator_settings.h",
+      "sha256": "eceb0d8283462d5e3d13177540ef5ea34395922b188b32714ec5d59eab32f325"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\info.h",
+      "sha256": "6b369dcbd5049f3c5cb06a0e9618654684ae5e57d1b30a3ffc270d37f390b7fe"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\params.h",
+      "sha256": "8ec798e2c5b679b751ca40ecbf5d344a3b17ec8ee30128a79a7afe82e1fb1404"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\profile.h",
+      "sha256": "abf80174cb0014634aa8c390660d78459730b593bdb1d86eb89e0c75c3b21478"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\recompiler.cpp",
+      "sha256": "e0ce037a4a1eea606e54a7b5c91d2da29952e9165da4879abe902067c73fdea6"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\recompiler.h",
+      "sha256": "bcbdf19703f84949afc1862ab4f81f926ebdad9f547b6556ea485b80fdc1d197"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\resource.h",
+      "sha256": "3dff3a41b9ac516687e37725583c8a6c2703a19973fd0bb8ac2843df57d29299"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\runtime_info.h",
+      "sha256": "c9c48c463c565d022cd9485493ad6d5852ac8c720d822e13d91287df26442fa9"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\specialization.h",
+      "sha256": "0b6dedaab14d1ee07ace95773843f9304952e9a5c1a3b2fde222ef9e0bcb641f"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\video_core\\amdgpu\\pixel_format.cpp",
+      "sha256": "fee6f81a4d2004dac797f44f3d6f306566ade722db3893c4e205ad3e991d08df"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\video_core\\amdgpu\\pixel_format.h",
+      "sha256": "12993ba20150692070913540398f2c83a442260de6cb04ff617a1320e9401a16"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\video_core\\amdgpu\\regs.h",
+      "sha256": "7d3699b40980bfdb73c031bdc64653d39b99b35a6b5993635a910388083c43c6"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\video_core\\amdgpu\\regs_color.h",
+      "sha256": "ff09258524fded337e1e475de10ae378af4a2690de63aaa773678d75dc54191d"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\video_core\\amdgpu\\regs_depth.h",
+      "sha256": "957c79c816e5a2bd8267a3902190fcb6c3aa507fe3b7ab0b8139ac9f6bd8f62c"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\video_core\\amdgpu\\regs_primitive.h",
+      "sha256": "f47c952ac2e6b03456296c4e019c7c0279c14d326e52029de397a185391ccf96"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\video_core\\amdgpu\\regs_shader.h",
+      "sha256": "fee047f2539c660a26709edcec4a88d80675aa763c29a1edc1ef066d1e347cbc"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\video_core\\amdgpu\\regs_texture.h",
+      "sha256": "02ff8d29919b7f56195fe7ed1e8dc16faac8aead4dbf221d170f1bb0041fbbab"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\video_core\\amdgpu\\regs_vertex.h",
+      "sha256": "9066593988015eda60ff219247c0c9f00a77ddb8de524fea5f952ab0702d742e"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\video_core\\amdgpu\\resource.h",
+      "sha256": "951262124ed315ecff765a08451e0f174f7aed72930cc24cff8b67bfa8c9a500"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\video_core\\amdgpu\\tiling.h",
+      "sha256": "a7416321125b573c96204c55da25dec310294b29c264cc6103feb63a81ce1a4f"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\backend\\bindings.h",
+      "sha256": "14f805e1854ffbeeb0c1cbd5c87c81f257a9c1ba07d3388758597cc9bbaa3550"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\frontend\\control_flow_graph.cpp",
+      "sha256": "d136a14017a2684153d1b3d9da1b683509a85b2e1cede1ec54d422dc2a7d071e"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\frontend\\control_flow_graph.h",
+      "sha256": "3645d4d22e908d7c2c72cdf1462bb40dc00147aabd6fc1c0b67587a7dde57a4b"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\frontend\\copy_shader.cpp",
+      "sha256": "cf4a57c6bb9c71909fbf893ea34cca1fc103c2887173d90ec4a03a83ebea9ff7"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\frontend\\copy_shader.h",
+      "sha256": "41be93e08169cc14a6a32be57e27c4efef5cc6be0bcf4b7341f7374f9b9dbe3a"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\frontend\\decode.cpp",
+      "sha256": "ef9c7071bd57934ab384977f78cdd25aabaa57b2062bd0a840d0078713778a28"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\frontend\\decode.h",
+      "sha256": "7893815f1f1d525deb436ddde9b414944477a48a5dfa9a8bcb48660b0b99e137"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\frontend\\fetch_shader.cpp",
+      "sha256": "1ebda0901095993e123feac7cdd457a11f67ceaf27a3ecb77a4a66f401505c6d"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\frontend\\fetch_shader.h",
+      "sha256": "f803ee68a1ecdc03e67178cfea74dbbecd992463761bcff3a471df02f38458c9"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\frontend\\format.cpp",
+      "sha256": "4f98cc2ec5505006fb6cb97662b5d8edbeb1a237866df0590ed75935061e06d0"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\frontend\\instruction.cpp",
+      "sha256": "e06d4085b83d754ef4ed5be8ee13fdd0029fea814762c7132ba811edc4ed9ecd"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\frontend\\instruction.h",
+      "sha256": "8d53ca8fb2114affe29d30e12b86a1d9538ea7cca817ab2475e0c98948c1fd8a"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\frontend\\opcodes.h",
+      "sha256": "a3fc5fd776f9cbf241b916f09f0ff8498ea9c10db6d3b10e00dacaf20e086eaf"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\frontend\\structured_control_flow.cpp",
+      "sha256": "c1bb81db646e572b9d3621a488756200a808e6ab71d402a1ce32c10970ec08e3"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\frontend\\structured_control_flow.h",
+      "sha256": "477f38a9d30c1a5f2fdff77c62c32c79adade8bc2ff79f9a43883a0d439e3a93"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\frontend\\tessellation.h",
+      "sha256": "851e2081f90a2da6e635ded7b9c16c7a65696a4cd997486b63134ea11fa2495c"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\ir\\abstract_syntax_list.cpp",
+      "sha256": "b0a92b103aec4ac41af8eada3e8a6733db79d22b86e2958de94fe759060b7e6a"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\ir\\abstract_syntax_list.h",
+      "sha256": "3ed99adbf3a5fadfd88f6740886a3cf428944e5c70f4ca84554e3c73703e9e65"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\ir\\attribute.cpp",
+      "sha256": "8ea63d89af462243d6f36c86ead3d4c6150d7f3b804fbf5fbb062c4d35a39a1c"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\ir\\attribute.h",
+      "sha256": "dd92005050fee5d588612f8d4e0e5536baf2dadad9e6c13f22a6464a464174d1"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\ir\\basic_block.cpp",
+      "sha256": "994e817536585486112d06b81b742c76550d2d18be38dab49adf5fceb7751cca"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\ir\\basic_block.h",
+      "sha256": "aaebedfb1f7114f65c6f799340a2508fe103a901538a88e689d05daf44da2408"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\ir\\breadth_first_search.h",
+      "sha256": "60ce1f0e86d4fe2bfd45e838254ff1ba53f16b027f4dd95f6bf789001e8f0bd2"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\ir\\condition.h",
+      "sha256": "be1af3973bb1d216f4121a0b930edf4586aaf808dfe1f50192d3d203be7bca73"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\ir\\debug_print.h",
+      "sha256": "4dfd74581645e17606ded7c19134504c3bf285d1e7bb780366a44a3ea6bb2938"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\ir\\dominance.cpp",
+      "sha256": "7864d01533c75d65fadab3942a4ca19d2a2bbc4ee75dd286ed1266fb7f94f1bb"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\ir\\dominance.h",
+      "sha256": "307990c8f2e6277cca8c760c229be955045f799940973ec5b38ad88a0f3c5ff2"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\ir\\ir_emitter.cpp",
+      "sha256": "70cff70bcd5cd0c385e676aa8945faa9d836734bb6626d18b8cd897111fab819"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\ir\\ir_emitter.h",
+      "sha256": "e735401fb883d7895627f26a4564c50b3cf9f973413ee11902530615212de55c"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\ir\\microinstruction.cpp",
+      "sha256": "cc7c7caa4b2037d3e0165f3808e3ed29e94e88b944eec36fa74b49781c6fc923"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\ir\\microinstruction.h",
+      "sha256": "3420b0d32c26c139bc8e667889c184ce8a06800bd8f62cfbe7d7dad233d56276"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\ir\\opcodes.cpp",
+      "sha256": "877d0c13f4225730d4bd28ab1b7449c62fb8bbe11c67118ec13cc918a6ef4832"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\ir\\opcodes.h",
+      "sha256": "851730dacf0b4dc89781108e0650084600541575d6754dae304ca1c8fa0b7578"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\ir\\opcodes.inc",
+      "sha256": "5e94b1f780ed11435df4b52f0640845740af2319d3223f380060c2a52a044f8a"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\ir\\operand_helper.h",
+      "sha256": "5ea3413c5e20bee338b6cec4015cdc9fec647ce318ffab3bd0b056c1e64266ab"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\ir\\patch.cpp",
+      "sha256": "fdc23b0edb97f011a149674fc898deb99effe710ce512f9a6cc038412a94c359"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\ir\\patch.h",
+      "sha256": "f6c86e1320eb4a5d5f3e542871df0677671eeccd20a1736952807975821b3ee5"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\ir\\pattern_matching.h",
+      "sha256": "ac308e21dfad00e88b877bbcb54e65083c43e780dc383954fa7f663495fcdfb3"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\ir\\position.h",
+      "sha256": "9db99f3f172ca81f57c9adfb385b68c33a84ac4fe4bfb2f42f064f41d5666e7f"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\ir\\post_order.cpp",
+      "sha256": "d95c538eadf5f16965b3abbb9f33addc51b5b7c21563df595b77f80a63dcf70c"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\ir\\post_order.h",
+      "sha256": "ae654e2825029d3135e0869c051c3ee28f9bef692d8a4e808424836356f34b32"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\ir\\program.cpp",
+      "sha256": "4b69cc1e352a55bfa1954c35f62c36ec6a174481252663ac80478758a53716a2"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\ir\\program.h",
+      "sha256": "012f9d0e83d352c776a56096adc650a37c84136931cb8ffa5eff787d27e71e61"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\ir\\reg.h",
+      "sha256": "fe4fc5faec45325a5b9e03f0ae55f263a3a8b77978326f5af2486f7f080a6dd5"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\ir\\reinterpret.h",
+      "sha256": "2168fb191023e27a513939b87e737b86e7191d424a15577c62213d8e1a3ae003"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\ir\\srt_gvn_table.h",
+      "sha256": "0c92f65784fc3e922a81d20360a7bd0d4d568477f2b99d88f11ccb6417eee42d"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\ir\\ssa.h",
+      "sha256": "d0700eea4651f1db49c1448fefeb860371b301b31b746ac3a7b227760301e1ba"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\ir\\type.cpp",
+      "sha256": "b996840dca3efa498503a86ee8356c2cc1bf23a7508e0a95808b64963f884eee"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\ir\\type.h",
+      "sha256": "2ff4e754823d955a0e66042dd57875cbde61dd948b7d935f0c36c18edfd21b4c"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\ir\\value.cpp",
+      "sha256": "89fdc756d01f1e9ea18acc0d1146ef1a882f43b366d9364048fd15b52d7eb122"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\ir\\value.h",
+      "sha256": "a91af9a7a3773c598ed63c84de883c2b20f1a4b9f72ba01b523254130d7074c6"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\ir\\passes\\constant_propagation_pass.cpp",
+      "sha256": "b74b28c593764370a85008bd6ef1de665ab71bc588bfd92abad41bae7d912574"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\ir\\passes\\constant_propogation.h",
+      "sha256": "c80553d868f71698b4f78ed69f8c81587e1b1ff724dca04922de16397fbf3227"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\ir\\passes\\dead_code_elimination_pass.cpp",
+      "sha256": "be72e0eb0d2995310aed6c420370df0cc210eb386e29164812686a81d0bd725f"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\ir\\passes\\expression_elimination.h",
+      "sha256": "e267c7a3185af87d67ddd8320912478a934a869889b00f4864e894e0afb87db0"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\ir\\passes\\flatten_extended_userdata_pass.cpp",
+      "sha256": "03c7d0ddb45566c57cf8be2ce59850261fcdb7bd8d3de8c707740b23bfaed5c6"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\ir\\passes\\hull_shader_transform.cpp",
+      "sha256": "0b2660a61f39d436cc3b2231d39df4e68a5355da431fceaad4bfaf22f1e9d1f9"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\ir\\passes\\inject_clip_distance_attributes.cpp",
+      "sha256": "61859335d6b6d212810264ecb5370a1b262617a0ad474344b70378ee1da3cb14"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\ir\\passes\\inverse_ballot_elimination_pass.cpp",
+      "sha256": "ecff3206ef503574eb9fbc3c2aa2cbac5b36ed21c70333be7db4caff6fccf044"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\ir\\passes\\ir_passes.h",
+      "sha256": "2211eb6e41edf10a1b7576435dc5ae9dfd89f24f184f85cf964f46aa4f1461a8"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\ir\\passes\\lane_mask_bits.h",
+      "sha256": "20819030e52ad3660be95cbba7ee695411a89b3ec825462a94bc6d093c72e962"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\ir\\passes\\lower_buffer_format_to_raw.cpp",
+      "sha256": "f2b964a67054a74b871b5c1bb023d866d4773319ae96b2233ebe45b090d7a9a6"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\ir\\passes\\lower_fp64_to_fp32.cpp",
+      "sha256": "c229b9a98bd81bb74a15533989053d1ad01b8921f5b6a989116d0acd76894748"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\ir\\passes\\lower_hardware_intrinsics.cpp",
+      "sha256": "5848b122fc99bd8bfb60e3786f56152f09a25b56b6918eec9adeb6e66a083f30"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\ir\\passes\\lower_phis_to_regs_pass.cpp",
+      "sha256": "fb4e861349934bd3df1ed063accde4c0c730dbc7a233074424facd48e099fca3"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\ir\\passes\\lower_user_clip_planes.cpp",
+      "sha256": "fd65a7e297f338ca89332e5fba7f3d0c4dc167900a62f4f881d055e8ff1b5f86"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\ir\\passes\\lower_wave64_pass.cpp",
+      "sha256": "f4201ff27206593b0efa45df96051b48d66b39f2d6a981a5a98a8dd60419794e"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\ir\\passes\\phi_simplification_pass.cpp",
+      "sha256": "59512e5bc4e2e4e3a96c9c93f222191fe3a2ba8650fb916e8bb58d7aa63f9060"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\ir\\passes\\predicate_wave64_pass.cpp",
+      "sha256": "a5b93b8491fc3e7822745b3b17a21aecbca990cb611cee1acba81a845f39608b"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\ir\\passes\\readlane_elimination_pass.cpp",
+      "sha256": "19ae660d91bbc03953815cec1330ab65e72ca14a120735d499f331d68a0a904f"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\ir\\passes\\resource_discover_pass.cpp",
+      "sha256": "a17b1aa53b223bdfe025d1ac98df0b17879565dd820ee1a5e48b1fb27526ace1"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\ir\\passes\\resource_pass.h",
+      "sha256": "b6dd64471107f7dd7ffb2c337a2240d5d7c28abc52127c659e76f825784a6e16"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\ir\\passes\\resource_patching_pass.cpp",
+      "sha256": "e1c225ef0ec88b1113732268d5b52b5d07701085b7e57471d23bfc47fba335d4"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\ir\\passes\\ring_access_elimination.cpp",
+      "sha256": "e70ce07671afb3e0d1d632a13e4fddf34e780264ff4fec6633e8df0283586baa"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\ir\\passes\\shader_info_collection_pass.cpp",
+      "sha256": "e5f69b332aeb595be76c6123388d47fcb26ab3461c61135e64c13a7c76ef9808"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\ir\\passes\\shared_memory_barrier_pass.cpp",
+      "sha256": "728226cc01687a1e4d9d0dd3b2dd32f40c02d92b8042bb6e1201b07e5af0d0f2"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\ir\\passes\\shared_memory_simplify_pass.cpp",
+      "sha256": "d4c1d815af40632e38eb9f25dc3dd0fe4ff8a24993f8b6a8b99c2e100bad1239"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\ir\\passes\\shared_memory_to_storage_pass.cpp",
+      "sha256": "3ef366cc8bce5b78c238bf51781da005c198b72f69459e180c0d5d656cd0ff90"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\ir\\passes\\srt.h",
+      "sha256": "3103049e2b22da63cfe130171e46a969b43016056c712ce69279b715dfebf1e8"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\ir\\passes\\ssa_repair_pass.cpp",
+      "sha256": "00f3291b81a5e567138732ba31aac1302bafe587bea90def96faa02196790de3"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\ir\\passes\\ssa_rewrite_pass.cpp",
+      "sha256": "8f565247397eb85be835b22db2b459fb724d92c0b7f12e92f8b5009da8cfba2a"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\ir\\passes\\wave_uniformity.h",
+      "sha256": "3abf091af2e4bb33bfa63c917e60b188ac611c28df9139abf001b35087d59bee"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\frontend\\translate\\data_share.cpp",
+      "sha256": "41661d3c53dd12a1825de57e322791da96982decb579916f27f82cd0b8e9af6e"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\frontend\\translate\\export.cpp",
+      "sha256": "13d3e5ea5f470b7cc7a9e3f267e2f70a416745a469a77d814842c8c3c96564c1"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\frontend\\translate\\scalar_alu.cpp",
+      "sha256": "92c02ebebeebf8346b178ea1dca6fbd074014736a06b7180393f820bd99c094a"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\frontend\\translate\\scalar_flow.cpp",
+      "sha256": "d5d3e7f9a38b16748da62052b93fe9902ad8505d9604b07b5f87086b21e59fb0"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\frontend\\translate\\scalar_memory.cpp",
+      "sha256": "533f87e4b32f7fd9a2ff99402cd67c3a907ccdb3d2fc7284fed9b7b9d7c9fd42"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\frontend\\translate\\translate.cpp",
+      "sha256": "7e6009854597ccc5fa8416f3cd0618f457510685d20d6ae12ed7dda7d4ccdf54"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\frontend\\translate\\translate.h",
+      "sha256": "bcae9cdcb421b9bc7b2d921c7b0448dd541b253c68ff071174f62e3600478066"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\frontend\\translate\\vector_alu.cpp",
+      "sha256": "ffef4938b5c5f6778a74143700bb2709ea9fc35e9ea540c3bba9cb54a4179b1a"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\frontend\\translate\\vector_interpolation.cpp",
+      "sha256": "dfbaed14fffbe8cb2914679422e94d2b4b77721f6f8898e7177816aa4e75342f"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\frontend\\translate\\vector_memory.cpp",
+      "sha256": "bc637755508167408e607d591b684ce659c4fb0a389e27d19bfb37ec650b79ab"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\backend\\spirv\\emit_spirv.cpp",
+      "sha256": "086a2301949ed2b25598f682c4017e5b032711249bbd8848afbe6758cf7793f9"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\backend\\spirv\\emit_spirv.h",
+      "sha256": "8174754462b5b2791b070428b46d7e4292f17d3602cd90187bbd869a4f31c632"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\backend\\spirv\\emit_spirv_atomic.cpp",
+      "sha256": "eecaedf436f54726e6143ffc37439a7d177e581f83eb935d76dd87dfe12cb0e2"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\backend\\spirv\\emit_spirv_barriers.cpp",
+      "sha256": "836f6a852ccaf8a9a8a6c25377242d31e6db93bdf3b478e225c24593bba27d4d"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\backend\\spirv\\emit_spirv_bitwise_conversion.cpp",
+      "sha256": "4a5b0320ed5dd2313c587ef4c58b892dccf9b7e723f0b7c81ed15cca6802b5cc"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\backend\\spirv\\emit_spirv_composite.cpp",
+      "sha256": "1f677a72fdd4c8a60672e9e2d2d74f105254ee798df2c4c15d55907028371bd5"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\backend\\spirv\\emit_spirv_context_get_set.cpp",
+      "sha256": "f9cb004950eaac3f397a824b892f9370a537073e72c3661dfae9390919d2b233"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\backend\\spirv\\emit_spirv_convert.cpp",
+      "sha256": "74d8b3cf263a6e0d7c67077691ae5b412555bf31778835ce235aad45c74654bd"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\backend\\spirv\\emit_spirv_discard_frag.cpp",
+      "sha256": "339a40ab05be417c8cb342ba67242733dc1cb288a6357727905031e74d78a5d6"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\backend\\spirv\\emit_spirv_discard_frag.h",
+      "sha256": "996e42f267b4806872a316068aa2dedb0d96d16713e7544c3fc5cc22b63a3996"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\backend\\spirv\\emit_spirv_floating_point.cpp",
+      "sha256": "2d93e02f76d7446f59291fcab82b78a57637aeffab867c56aa39138386f3f699"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\backend\\spirv\\emit_spirv_image.cpp",
+      "sha256": "542c88d94cd76a1d02da52e2f2e415b3ed13cac51a5e16203a1f90b2ed54871d"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\backend\\spirv\\emit_spirv_instructions.h",
+      "sha256": "9334e1e460bb1ad7e526b93ea31fd5ff8b132068c1105d3f934cb39a9cfa0d7e"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\backend\\spirv\\emit_spirv_integer.cpp",
+      "sha256": "cb9a469300bd2c32315628086c018c35c7daf1ae6f0268bc484db02a9e486bd1"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\backend\\spirv\\emit_spirv_logical.cpp",
+      "sha256": "53039b38828dc2565169919ad4b25feac68bc6ee9783f9208a041b41461ccbc6"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\backend\\spirv\\emit_spirv_quad_rect.cpp",
+      "sha256": "e9c34864cb062e3074248e8c0e66aceb70f6e9f4a662b13eb78169db8bf9d8bd"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\backend\\spirv\\emit_spirv_quad_rect.h",
+      "sha256": "e20772c42a057d0608b523618851278fba925d9da192672bbbb685f793233c98"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\backend\\spirv\\emit_spirv_select.cpp",
+      "sha256": "73063c3be7115254851b12a4064d007f35d134669263b1f308bd5d75eb95a632"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\backend\\spirv\\emit_spirv_shared_memory.cpp",
+      "sha256": "bddb59f91c9b410012b32189ae14203261f37469369077b1267a993d0b1e21f6"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\backend\\spirv\\emit_spirv_special.cpp",
+      "sha256": "a5196ccd8b3dc5d72c0e4de73284547c55a4e07761da7ee68f8811deaa81fc51"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\backend\\spirv\\emit_spirv_undefined.cpp",
+      "sha256": "64b3121559c36c2df59e4a0879a7e9b03199aa0817ba36f89154761a9a437dd5"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\backend\\spirv\\emit_spirv_warp.cpp",
+      "sha256": "846375d33e86c2fbf8c8c883874a93cef448a2f3bb33bb47defb46a06fc044aa"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\backend\\spirv\\spirv_emit_context.cpp",
+      "sha256": "139b31aaa6404c0c3081a76ae81c92b45958e8157200393b52d49f3c40a77ab3"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\shader_recompiler\\backend\\spirv\\spirv_emit_context.h",
+      "sha256": "0548a414c2daada04068561ba44544a2295ae59ccbff3ba69f143fc93bf311b5"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\common\\logging\\classes.h",
+      "sha256": "954b0d3a4c4e3df64f6e8dd1a865b839326c2d37d8bd0b29262acaeb4ddf65a1"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\src\\common\\logging\\log.h",
+      "sha256": "7172537a3cde039cb326daf949ae6bd752a5d1be0af04ae8aa8a767af892cf5e"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\LICENSE_1_0.txt",
+      "sha256": "beb8e42e9d6b4284e03304d05a81a0755200a965fc8d0a5e0aea1e84cf805d6e"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\fmt\\LICENSE",
+      "sha256": "25b5db04aa6070c12ac518b91cbd0a59725c050ecb091456e6ebc3d3eeb369cf"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\magic_enum\\LICENSE",
+      "sha256": "807abee0c36b11f5d64c5c2652129b84b41cc9f8f9b8d324e0e53290b2542956"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\.clang-format",
+      "sha256": "26544483fc31111768c253317073ebc7c6024779ea70fc32c1d6f20b21fea08c"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\.gitignore",
+      "sha256": "194672ee154b235c67a60a32ee7d4cdeb8afd9255deb8d2543c1b4fa2559b23b"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\.gitmodules",
+      "sha256": "a1e5ca2c2b1fbd9025a3e614f8527f271f73e7392249064c3a939722edfb6de4"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\CMakeLists.txt",
+      "sha256": "7978ee5d70db62bbda131265e9482fd7ff524f846ef4553214e66fb0f8ce6c55"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\LICENSE.txt",
+      "sha256": "29a8f5acbf5feb3a18bf70d704e9609131d5f505ae5fc0ebed8157a20a12e7f3"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\README.md",
+      "sha256": "6b25f878ae2e073ef47abf612ce9b098d570cd0ca5a42c4eac3aab9727158dac"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\src\\.gitignore",
+      "sha256": "f36aa985b785910e4551f22b07c92cacbfba0ce28fdd6d959e2444e410da3b5a"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\src\\CMakeLists.txt",
+      "sha256": "f00576d1c23019a8f0870b70abb82942e0d76bf819d023da8275f01459926b65"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\src\\common_types.h",
+      "sha256": "9dafa0fed5af3685ca5e89a40e5e8bd5d68669553538bcdc43c6fab386112a66"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\src\\sirit.cpp",
+      "sha256": "158cf050cf1dfedbf9859cd9521d28f9c8c49a47823d4b616bbe2deb7031b146"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\src\\stream.cpp",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\src\\stream.h",
+      "sha256": "c4cb0ed00edcc9f660ff902255aa0bb9bde21002dfd8990b4208621af549cdd0"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\src\\instructions\\annotation.cpp",
+      "sha256": "c0255d7e6bbe15d650f6b4df42a5f9c95a8e04629cbec5cb17217c48de765182"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\src\\instructions\\arithmetic.cpp",
+      "sha256": "27532c98eacd2390418fc3d91e6ad8e68a4d8608975c53aa86bf7d224a9d03ca"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\src\\instructions\\atomic.cpp",
+      "sha256": "1ff4b1ee5de7149154991e0b44f8931e4d6e40311a613c3a752d406b4886c846"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\src\\instructions\\barrier.cpp",
+      "sha256": "94154b013fffcb5a5b54274f8f71f03717e3b01755008203da412eeebe9962ff"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\src\\instructions\\bit.cpp",
+      "sha256": "4eec9b4ff0d2dbe7bca80769103d24fcbf0259b973e52e0eed7453782fcf3082"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\src\\instructions\\constant.cpp",
+      "sha256": "340d23477c253374f32f64a20dd53c4953264cf2a91b370666822135e5d18669"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\src\\instructions\\conversion.cpp",
+      "sha256": "4ff4bbf26ad46e8f23f1fc9057a2e446c96014fd31afd3053ae4cca462f7284a"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\src\\instructions\\debug.cpp",
+      "sha256": "c93cc35411358af44a0d4f69d61f84d77d79c48e9a62013b8d69f235143872a4"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\src\\instructions\\derivatives.cpp",
+      "sha256": "f6c52ecebc2a44bfeb1e4698e16fa7dae7aa9b4e1ef000e8a99823cdacb0aa1f"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\src\\instructions\\extension.cpp",
+      "sha256": "314cfc72787626ee73449293b6836e4b935ccb16995f28d0236f8b60b389b4f7"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\src\\instructions\\flow.cpp",
+      "sha256": "68f91cdb5ecec429752685bb8c12ce1c5e7096e90e2ebe83e41198c964755b80"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\src\\instructions\\function.cpp",
+      "sha256": "98b527f0bd8fbc9006868a8550be83304429b36218eccbf18a61825c96f3b035"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\src\\instructions\\group.cpp",
+      "sha256": "f5c74f8435f5ca365aa52afcc5c82bc81c653744cb563e6e7e223d8cefc9525c"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\src\\instructions\\image.cpp",
+      "sha256": "7cc67b80cdb4fe86087cbf934e7184376728fb48ea0f375cd30f46bba4ba7365"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\src\\instructions\\logical.cpp",
+      "sha256": "f7863227851f8cc1c5009d3deabdf32936f07dd4b97a3fca41e4b819153e769e"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\src\\instructions\\memory.cpp",
+      "sha256": "9705992f35f42ad55a8628ea3dba284bc6060153617ad93235e7122f012d1c47"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\src\\instructions\\misc.cpp",
+      "sha256": "3089c001ac5344f58cd93460a1adac83842c26b0c233e21b134e65e16ff2995b"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\src\\instructions\\type.cpp",
+      "sha256": "26e1a582e30561e365d50c63e5cf91e13331913914264cb66d688d31f207ea36"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\include\\sirit\\sirit.h",
+      "sha256": "a6504ba63bb15bcd9358a6bde9674ad915a1f7e8a8b531f01837a928638f7f46"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\.gitattributes",
+      "sha256": "920c45a68fa3a2691a9dab30f7d195cd154b00a8ad31c676f61a284966fbdd32"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\.gitignore",
+      "sha256": "925931b047fe9c2fdfa46c1501fcc4d9388534dc1910d3a2b920924602f8c9cf"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\CMakeLists.txt",
+      "sha256": "7a7762eb7ae1a80638dad5bf0d550a58715bc7e129a43babba0b4bedf6bb3bbd"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\LICENSE",
+      "sha256": "016e30d9b990f6c8cbfc26366b9ac0e1c7c3ed39caeedf873d6f9b34004bcf7e"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\README.md",
+      "sha256": "5d391b58ee1a899d372258441eb082beca0d462974c70bb6b6f2be66476e2289"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\.github\\dependabot.yml",
+      "sha256": "5f3a39bd5e9330e46c1e1d67af9ca4daad46f02de8e13206c6cec20ff13a81e6"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\include\\spirv\\spir-v.xml",
+      "sha256": "0f5a0a1c0ded3915a724fab4201502ec258aed9a1eb1aeef63aa814c432b14aa"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\include\\spirv\\1.0\\GLSL.std.450.h",
+      "sha256": "5ad2a15c40c8edbd9749d56bffa532fe5c64d984b8b21d4b845715514c28db7f"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\include\\spirv\\1.0\\OpenCL.std.h",
+      "sha256": "f52a15f865b38499482cfa1264a4e90ac2801ea31f5ed2f2f87510c2ade9be85"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\include\\spirv\\1.0\\extinst.glsl.std.450.grammar.json",
+      "sha256": "d6c833162006cd988f65cdec236a83cfcdc14a099ffc281ff3ce6eefff825d32"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\include\\spirv\\1.0\\extinst.opencl.std.100.grammar.json",
+      "sha256": "f53e0446cd4f9519438db018601e01e820f370234232de96d0ea82f9ff4b390c"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\include\\spirv\\1.0\\spirv.core.grammar.json",
+      "sha256": "f3b8849a7fd435431a4d5a55be86b14846587bb4f15d1870330696b6c22772f2"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\include\\spirv\\1.0\\spirv.cs",
+      "sha256": "4e092f633ea26ce8d065987b17d20315a099d4d58ee9b94b0dbbc9fafcd529b9"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\include\\spirv\\1.0\\spirv.h",
+      "sha256": "27eff9ef6dd8b68fe73620aea321ae17ec54da746e3dfe71ddbd1620112a8a15"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\include\\spirv\\1.0\\spirv.hpp",
+      "sha256": "f0b3afe7d803a9a8a8597a605d18841a36adea54582ab65f742dd29491e7c0a9"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\include\\spirv\\1.0\\spirv.hpp11",
+      "sha256": "e6f71088d77471e306e8d17e61614dee0c30f37cf5d5f99f232b5793c7094da8"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\include\\spirv\\1.0\\spirv.json",
+      "sha256": "e591562e26fc930e7037c44d442312d80fbad8915809ca3d64b371606f8b6ca4"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\include\\spirv\\1.0\\spirv.lua",
+      "sha256": "5e1dd6bd59c9ded85eeee393eca6823a7cf6da058f6ab6190ac957d1e454ddc9"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\include\\spirv\\1.0\\spirv.py",
+      "sha256": "2548e0f0b05ba6fb86364941af3c67f8d408d14061deb5e664154800e173bd3c"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\include\\spirv\\1.1\\GLSL.std.450.h",
+      "sha256": "5ad2a15c40c8edbd9749d56bffa532fe5c64d984b8b21d4b845715514c28db7f"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\include\\spirv\\1.1\\OpenCL.std.h",
+      "sha256": "f52a15f865b38499482cfa1264a4e90ac2801ea31f5ed2f2f87510c2ade9be85"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\include\\spirv\\1.1\\extinst.glsl.std.450.grammar.json",
+      "sha256": "d6c833162006cd988f65cdec236a83cfcdc14a099ffc281ff3ce6eefff825d32"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\include\\spirv\\1.1\\extinst.opencl.std.100.grammar.json",
+      "sha256": "f53e0446cd4f9519438db018601e01e820f370234232de96d0ea82f9ff4b390c"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\include\\spirv\\1.1\\spirv.core.grammar.json",
+      "sha256": "38db3bd804a129c0e7948383f306bbeb71332ca613616d9e6037d6434c0d24ae"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\include\\spirv\\1.1\\spirv.cs",
+      "sha256": "a84c31ffed400899c6e6ec36a20fe7647be66e22e8f6eda136592b78552cbbec"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\include\\spirv\\1.1\\spirv.h",
+      "sha256": "fa4ca6b1300c2138855b8e1f4c35f12638825882c25ea8db0f1951bda334426f"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\include\\spirv\\1.1\\spirv.hpp",
+      "sha256": "6d1cb6c761e48f913be04c8036577ed54ba22adcd8b4e744c1de91158e44b4d1"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\include\\spirv\\1.1\\spirv.hpp11",
+      "sha256": "ec31f3f5643d3a1afaca95f1690c4c71a409614086df746bb2cec273bc3ff359"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\include\\spirv\\1.1\\spirv.json",
+      "sha256": "c21109158e7f770011cae6ca43e20c33fa98b0299146b2811f8a484b6a11d706"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\include\\spirv\\1.1\\spirv.lua",
+      "sha256": "b502a2edf470436ae07bf150b9ff0858656bdb768c3d74c638ec02e182b8f19f"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\include\\spirv\\1.1\\spirv.py",
+      "sha256": "f4e323f6e22d44657e70e3b7f2c03f87eb1717f12b7f64f87e7bd9b22fe76aaf"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\include\\spirv\\1.2\\GLSL.std.450.h",
+      "sha256": "5ad2a15c40c8edbd9749d56bffa532fe5c64d984b8b21d4b845715514c28db7f"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\include\\spirv\\1.2\\OpenCL.std.h",
+      "sha256": "f52a15f865b38499482cfa1264a4e90ac2801ea31f5ed2f2f87510c2ade9be85"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\include\\spirv\\1.2\\extinst.glsl.std.450.grammar.json",
+      "sha256": "d6c833162006cd988f65cdec236a83cfcdc14a099ffc281ff3ce6eefff825d32"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\include\\spirv\\1.2\\extinst.opencl.std.100.grammar.json",
+      "sha256": "f53e0446cd4f9519438db018601e01e820f370234232de96d0ea82f9ff4b390c"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\include\\spirv\\1.2\\spirv.core.grammar.json",
+      "sha256": "09f8c7e2160a395a20ddb676a82acf1d47e25a9ce504a5b485d70e6bc9110d19"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\include\\spirv\\1.2\\spirv.cs",
+      "sha256": "3babe983e2ae25c4d65593cdd6a5dab9153f158326af4d74d0414dbc1c9c05ae"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\include\\spirv\\1.2\\spirv.h",
+      "sha256": "a6172b183479f471953f577984600c93fa320536220328a031314109dd17a5bb"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\include\\spirv\\1.2\\spirv.hpp",
+      "sha256": "d409823759e55b878f15a7ab49ae41ed5cbe4305b81a5995cd41f3a490c5b9ac"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\include\\spirv\\1.2\\spirv.hpp11",
+      "sha256": "d701790433aeca54a952747830e84f98dc5f74d05c8194d7fe1169a165505e6a"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\include\\spirv\\1.2\\spirv.json",
+      "sha256": "d7cd9073e437a0a3217d97755e244bacc96a6cdab2c9fcaff291be0b2b166e8f"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\include\\spirv\\1.2\\spirv.lua",
+      "sha256": "4a9fe7af13483f481fa005109e6228a9dda21abdeffd2f84f1b2aa0edf1b01e8"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\include\\spirv\\1.2\\spirv.py",
+      "sha256": "c10a91abe8754f0c3b4e8b6e5a7099b08742c9a78edba041a34a3961ee83ca38"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\include\\spirv\\unified1\\AMD_gcn_shader.h",
+      "sha256": "6517d08478fa819a26139d80bae716126b9048af6a784f79cba56f07920a6e04"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\include\\spirv\\unified1\\AMD_shader_ballot.h",
+      "sha256": "4784def52d4b71f7fa8612daf6569f9015db8cbebf0c0d664e36194d0c75622b"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\include\\spirv\\unified1\\AMD_shader_explicit_vertex_parameter.h",
+      "sha256": "41bbac1b0b98f03fa98997451a79c49c1f9da23b863ce7be6d4e6928f49e4064"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\include\\spirv\\unified1\\AMD_shader_trinary_minmax.h",
+      "sha256": "6476852d9b87c1b1ac8fb7e2c869e30d88d697a6c32f44ac30bd22416fd00a5b"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\include\\spirv\\unified1\\DebugInfo.h",
+      "sha256": "48c447a2d7a3fd2b0de61348a23fac5902a3cb2b3b4e5c5487b400a51f5abbe2"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\include\\spirv\\unified1\\GLSL.std.450.h",
+      "sha256": "9d52d5f0f9374ef2970562bc216ca997a4343b1fbc74d2795a2328d19a38a04e"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\include\\spirv\\unified1\\NonSemanticClspvReflection.h",
+      "sha256": "093c7b1d482deaab7d8cb9f05bf5529df0dc7a8ebdd7c9eeb337337d159f84f1"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\include\\spirv\\unified1\\NonSemanticDebugBreak.h",
+      "sha256": "57a7c1c00d006d25926141b68d9005e858b91fa73bca750c749b05f6d23e21f2"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\include\\spirv\\unified1\\NonSemanticDebugPrintf.h",
+      "sha256": "9b5b67a46ee23868c21421287428387b4f8c945ab8d71a0e3259f9cc587d4387"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\include\\spirv\\unified1\\NonSemanticShaderDebugInfo100.h",
+      "sha256": "ee51576fb14a8b5771fe022498c51a5b22345a31480366d08db2a56ababae5a3"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\include\\spirv\\unified1\\NonSemanticVkspReflection.h",
+      "sha256": "2245e7e927097670c79d25ceb5e3cb889f95c025937de8bc5c87fec6d6a919d7"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\include\\spirv\\unified1\\OpenCL.std.h",
+      "sha256": "d79a4e1deb10f66ca6c51593e9acc04bf229e48841afc28ba11fa1aba206c5bf"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\include\\spirv\\unified1\\OpenCLDebugInfo100.h",
+      "sha256": "f072ce98270a66a9efe3713f4029d9c5a4d6268c207869d4eba14ff13ffc5534"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\include\\spirv\\unified1\\extinst.debuginfo.grammar.json",
+      "sha256": "03c3056f6a408b587f1c745b98333211fbadd1f09f3a516ef3f94811ebfbc6ac"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\include\\spirv\\unified1\\extinst.glsl.std.450.grammar.json",
+      "sha256": "e265b33fce525c4e96d50b23da4d0baeb0f6b09ff8a0096c804de87f5e9cae4c"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\include\\spirv\\unified1\\extinst.nonsemantic.clspvreflection.grammar.json",
+      "sha256": "817c150eaf222927770e6c3bcd51f4135268b5ac9c1e089f343f0acfdf4c000c"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\include\\spirv\\unified1\\extinst.nonsemantic.debugbreak.grammar.json",
+      "sha256": "486129d2a02666332009319ded75c557392e0cc068f29e7a8ab29c4196ecbad0"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\include\\spirv\\unified1\\extinst.nonsemantic.debugprintf.grammar.json",
+      "sha256": "7e989ad6ae73a2c0368d2fd7de0351dccfab7e17e9a38e6e80664da76b23c785"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\include\\spirv\\unified1\\extinst.nonsemantic.shader.debuginfo.100.grammar.json",
+      "sha256": "b8220e86968d6f69a9fcc7f154b9175a9b538fa4fecd7c79dfafec21230aa2bf"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\include\\spirv\\unified1\\extinst.nonsemantic.vkspreflection.grammar.json",
+      "sha256": "7a21a75504206a9d3bac95400c76e3568f02bd274c9299a583134a42183c4cd4"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\include\\spirv\\unified1\\extinst.opencl.debuginfo.100.grammar.json",
+      "sha256": "69ef377cca8b88cecf6fef9e4bec8867b04d8f50486abd6dc878567badc3f1bc"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\include\\spirv\\unified1\\extinst.opencl.std.100.grammar.json",
+      "sha256": "058dc235d0388d2b439a25358b375fc51d7eff635c32cd60b0fb97585994fe2c"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\include\\spirv\\unified1\\extinst.spv-amd-gcn-shader.grammar.json",
+      "sha256": "5860fa1a65c9188859550f75698dc5eb9b1354e543006ee908bf9e0800e212fd"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\include\\spirv\\unified1\\extinst.spv-amd-shader-ballot.grammar.json",
+      "sha256": "4c2aeac5674d20430b55175d78ea7ad50fe108920524daf583d66711e556be7d"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\include\\spirv\\unified1\\extinst.spv-amd-shader-explicit-vertex-parameter.grammar.json",
+      "sha256": "c67bbdcf69f087488f12abb16e6f2b49b6eb765ad6c97d65672c6249b7355e3c"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\include\\spirv\\unified1\\extinst.spv-amd-shader-trinary-minmax.grammar.json",
+      "sha256": "c2131074284e9abc565cb3653d797b0713d4f587dbf786c8f969b65e5e16b223"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\include\\spirv\\unified1\\spirv.bf",
+      "sha256": "f01f8f309ca2be1644b5346bb5eedef05710ef30e5c19250463ea584389a25bf"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\include\\spirv\\unified1\\spirv.core.grammar.json",
+      "sha256": "aff5bfa56cdf5d2a711e19e220c452e579b870602e0844adf5394633ea5f3151"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\include\\spirv\\unified1\\spirv.cs",
+      "sha256": "571a5a41eb5c4e17402a790d95ff11bffbcfdfcb88be32e3a360d86f6796a4b2"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\include\\spirv\\unified1\\spirv.h",
+      "sha256": "c4a3705da84986b45e19deadb2f6f04405642f7dc409a90cc325c767c827f8e3"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\include\\spirv\\unified1\\spirv.hpp",
+      "sha256": "643bb982b386e8a1ef3f5e857b0688c851cccc2aaf8e72508b7188c3a8d8048c"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\include\\spirv\\unified1\\spirv.hpp11",
+      "sha256": "8363476edfb2eee34d53602f24f19283107775d83b270586410e22b91d0e95fa"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\include\\spirv\\unified1\\spirv.json",
+      "sha256": "12ccd214682d6d185b04d1ef64407f364c77238475902644592ce1a2c5dfec89"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\include\\spirv\\unified1\\spirv.lua",
+      "sha256": "c43ce1a0ea636524ea118dd73823fe53a381b66ec7698dff078e93addf149b3e"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\include\\spirv\\unified1\\spirv.py",
+      "sha256": "db2899b2e4003a9be86b1fc0e1e3305a1f12d3d561d8b313fc2947ecc0b6183a"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\include\\spirv\\unified1\\spv.d",
+      "sha256": "5c2ad2b8e28d96dfd2db118a175a211c094f27eb51b8de7b590b5571aceda7d3"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\sirit\\externals\\SPIRV-Headers\\.github\\workflows\\presubmit.yml",
+      "sha256": "92a4a6bfacf99e9056070252f70f9b5c9fc45630854b2c123ef5736e12575fa0"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\magic_enum\\include\\magic_enum\\magic_enum.hpp",
+      "sha256": "b1acb2b480894ac2867e33e61c407c7a275f085f7765783842cf91cb9bbdfcdb"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\magic_enum\\include\\magic_enum\\magic_enum_all.hpp",
+      "sha256": "7a93cada7fd5cf500677bc9a04ddbf637f9dcfbe9a192362d871d90ff6ad3b19"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\magic_enum\\include\\magic_enum\\magic_enum_containers.hpp",
+      "sha256": "17f9b7541ede9b02ab421a72955ab79ef7185e6abc3da76967b9a83acc08a0ad"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\magic_enum\\include\\magic_enum\\magic_enum_flags.hpp",
+      "sha256": "537d4d4ee11ea4fb79ebe8af286a90508123cd61fe986441390700e84be1a77f"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\magic_enum\\include\\magic_enum\\magic_enum_format.hpp",
+      "sha256": "4978406ac7cc9e1138b1aa3679e915b587f72beeaf5b7170b6b499edf01a9413"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\magic_enum\\include\\magic_enum\\magic_enum_fuse.hpp",
+      "sha256": "482447fd665afcc9c2b2a1ea13172c266f688910d984818c1a087819fd0042e6"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\magic_enum\\include\\magic_enum\\magic_enum_iostream.hpp",
+      "sha256": "aa9ad1ab5c5a9304212ca91d60f8d8025e502a96720c48680878028e8fbcd8a7"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\magic_enum\\include\\magic_enum\\magic_enum_switch.hpp",
+      "sha256": "52cb20e1ac8f9da12b48f1e3fba2562beb85f70a0c1fe7d47d62c0a77096af03"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\magic_enum\\include\\magic_enum\\magic_enum_utility.hpp",
+      "sha256": "56f1c6422849ef07b8cdd4c4d9a205106239cb757fa3f26be1946bb99a2cf140"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\fmt\\src\\fmt.cc",
+      "sha256": "8b4492f607d3809d9a202e96a9b3b293146a77540c8df31afdef76a77c46f92e"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\fmt\\src\\format.cc",
+      "sha256": "934931a6b753c038daf5c0965da6b68cb027b6ced7862af4d3299979d380f616"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\fmt\\src\\os.cc",
+      "sha256": "575ace8b746cbaabec3a8b007cc961213feaff9851e47cb9f7c9a6efbbb92c8b"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\fmt\\include\\fmt\\args.h",
+      "sha256": "02f1406b0736b53154982f570ec2f95ac46b3d8283c2e869a2752ceb5eaf09be"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\fmt\\include\\fmt\\base.h",
+      "sha256": "e64f7d7d8d028b6e70c29f76538e3bd7470724eb3adc8025165fab3e344a6410"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\fmt\\include\\fmt\\chrono.h",
+      "sha256": "3cc67aafe858fbde0bbbaf84a11e306d7a50d97cee3dd1371e066b99bd33c4fc"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\fmt\\include\\fmt\\color.h",
+      "sha256": "3ce9530d9ffb7f8d11699e27dca0e05d2bf0642d7a3b2ab7ba70b3d691a5d5fa"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\fmt\\include\\fmt\\compile.h",
+      "sha256": "9b505ceb608a95465feac2b627f944ebefb52c8882ad65ed40289043095cdaf2"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\fmt\\include\\fmt\\core.h",
+      "sha256": "0b5bab04745964219a01a097c9c9975309b198c938abe57a4dd185c8cd24ea12"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\fmt\\include\\fmt\\format-inl.h",
+      "sha256": "162b4b706447bc175ecc2c07b6c00b05ddf85f2b4dc656ffc8f62a584b36c72e"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\fmt\\include\\fmt\\format.h",
+      "sha256": "1576474346597b7e45047239596f6a84da34bfe9b432d2b9e36add6297045013"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\fmt\\include\\fmt\\os.h",
+      "sha256": "aca8dc6bb435c42cb859fa7f71ca3f3545caa110213499d3d47891f52d9c336f"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\fmt\\include\\fmt\\ostream.h",
+      "sha256": "939f86995c1c27f3141926399dbfae3de173a559d492d2dd1a39bc160541d169"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\fmt\\include\\fmt\\printf.h",
+      "sha256": "49707b4332e6bb0946d23d46b2af37efb99c4aaf8444c02fd6eaa93554797408"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\fmt\\include\\fmt\\ranges.h",
+      "sha256": "d545f1789f99216bcc305aeba418aafd21f6b68ecf4a3f777a65dd703708b34f"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\fmt\\include\\fmt\\std.h",
+      "sha256": "448a55c63694d1788a9bdc8bee76a54c82bd5062b63a7df86fc432e11349f9c5"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\fmt\\include\\fmt\\xchar.h",
+      "sha256": "4e6733a236a26cb5bafcfe69adfbc487c1f1649b3c788aaedb04c2acfc2a9481"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\assert.hpp",
+      "sha256": "59b71939200beae7c03bacee5fea7bea30e745f1b71d4754ea8545a30d0bbc51"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config.hpp",
+      "sha256": "182bb19362cd8ddd70e2fbb0ff76214906f56b5a78b7fde3dd8155f09db50e46"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\cstdint.hpp",
+      "sha256": "6286f233b71a483074d457c29cc159a63544f6117caaf740632056cfe9389b44"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\static_assert.hpp",
+      "sha256": "aeefbd7a2201270f7bed61ad3a5d882e7b1f4053096485c2637efb3235dcdb02"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\abi_prefix.hpp",
+      "sha256": "45c354d1ee9ac7e915a10277e8706877169e7a3ab38f8c3bb5e04844c4a01d95"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\abi_suffix.hpp",
+      "sha256": "c97b9ca66aea7124a7733a8d85b4f8778f4cf6c2ee03bee5ce6165b5785b445c"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\assert_cxx03.hpp",
+      "sha256": "3bf9f268b91ab6c478c3075c8e142832f9d6f40b165e8acff785a09fd3d9d512"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\assert_cxx11.hpp",
+      "sha256": "b0619ea081b82b486188b4bdadb6c7cd6f7d76a80252247db3880445e26dd77f"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\assert_cxx14.hpp",
+      "sha256": "594289ce88292aba42d88a3e8855ded29d5184868da5f7a09fcd3f7d5f0a6c4f"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\assert_cxx17.hpp",
+      "sha256": "08a608cfada72f0d79d62c890b1275fc859528734f87885a928979caeda88602"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\assert_cxx20.hpp",
+      "sha256": "b444d688c4f410e3d7e683051f8a657cce8f720401269ce98d0ba830252df75c"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\assert_cxx23.hpp",
+      "sha256": "e94e65ca7e9f6c4ddd0532d3a036440d65bb902d23d30b0bf13dcd515579c572"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\assert_cxx98.hpp",
+      "sha256": "dbd0cc47e48fbcac429db3581a315e08be8a9f43386e17bc405ae66f846acedc"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\auto_link.hpp",
+      "sha256": "2ab9cafbdab8aa2e27c15052c1dd105130686c6920533a15531f376fad6091f9"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\header_deprecated.hpp",
+      "sha256": "9f41eeba40985a77d8aec42db34a0fc29f90df9a4da8e2ee9455358b5fd35541"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\helper_macros.hpp",
+      "sha256": "e2fe8c7aa0e4ad9570b348ad147ee6526cb66b2ef05f69d04157f5124a8677b6"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\pragma_message.hpp",
+      "sha256": "24d6a5ae4f89e39764e0fb4dd6c710c3e383226cfbde28409e41370a37dd2b09"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\requires_threads.hpp",
+      "sha256": "a64070e5b56566a84cf49ac23d959703acf8e7a84b56d939c0488e21a091595e"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\user.hpp",
+      "sha256": "c4ec72a9cc1534380b298e12649b233e69917cb392f87c5956746f2c825cc46c"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\warning_disable.hpp",
+      "sha256": "cd7b3668741bd4d072347c0dcaa8dcbc221b365802f11fc2a2dec3ab40a20936"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\workaround.hpp",
+      "sha256": "dd3e7f055ad9a3356f6f5a7b6ff07399a26967329355ddcd665cefc5ed83f454"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\container\\allocator_traits.hpp",
+      "sha256": "7b88166dbc07275769d9c41393fc9d36584f498759674851285b8265fc09af35"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\container\\container_fwd.hpp",
+      "sha256": "85b5c857cce56e5d46f69aa4a9187449d1e552fdcfb3e371bc8a6ffeb9db73d4"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\container\\flat_map.hpp",
+      "sha256": "487c8fc9fdfcaa4cf957bf268892af70a4455dd8178039d44fd06d89a05e4560"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\container\\flat_set.hpp",
+      "sha256": "ca73091f758ced4090984649e17761881afc9da0912864328350c5f99668b327"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\container\\list.hpp",
+      "sha256": "0ee5946482d752e0c6724d67d2d5f6fd8169aaaa37c01843fde1f493bf834ac2"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\container\\new_allocator.hpp",
+      "sha256": "06ad35f6d1ccc6db76fa76ba5b8039a0b3568d5e1da0079f1e5f0d0f8a6c69a1"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\container\\node_handle.hpp",
+      "sha256": "b3d938140509a6ac8bb137eb3294d76e9c8eb7430a00d42db7e4890d77632d12"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\container\\options.hpp",
+      "sha256": "4b7c453aa610dceb0423c95a6b8822ce3c6bbd720fa175d762e42177e90c60a3"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\container\\set.hpp",
+      "sha256": "2f24856ec751b379983801eaa8589df9adca6d4f235af2f4c3c765995a1d8ac1"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\container\\small_vector.hpp",
+      "sha256": "837fc861ef996b36fe5c6697faec52c551913fdb2d0dfa56f5a6ca6fe58e72b7"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\container\\static_vector.hpp",
+      "sha256": "281b558e40c68ab809b96eeeaa72b91576239f9cd8b0e6bf15c2b5e95c121f17"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\container\\throw_exception.hpp",
+      "sha256": "e27fc6c333e25547bac1da95abf62bec5cd7ac70677b80d8f1ba67a8bb5c995e"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\container\\vector.hpp",
+      "sha256": "b9752c7520d0278ff3e2a8e3e81cb5e340cf1a355436699ea18c97d48bf77bbb"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\detail\\workaround.hpp",
+      "sha256": "8f4b3125f79056c2aa6d999cd890f148dc09c83a33c604ffbfa459785456a9a4"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\intrusive\\avl_set_hook.hpp",
+      "sha256": "e85cabec4a582cad3c396880d495e62697df0a13614c8a427745ad81d61ac286"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\intrusive\\avltree.hpp",
+      "sha256": "419a92631011e28c0e65ef90c0a1ca2b3ab8c737f821815b7a5340f58892c5f0"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\intrusive\\avltree_algorithms.hpp",
+      "sha256": "4e477bf8519cbd6e1cf23a9c86867fd42c270728d915c6551e93fc1de113b793"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\intrusive\\bs_set_hook.hpp",
+      "sha256": "f0c988baec194b9af2d9231ccce162d27e9e73389b74a815ee80fed09300a648"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\intrusive\\bstree.hpp",
+      "sha256": "22d6de239bb897eb0d21519595c18950362a0e865645014479b022371eaada30"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\intrusive\\bstree_algorithms.hpp",
+      "sha256": "419d7b47354c89be05c1465fd3c7852350ae28e7759dbf7c25ff40ad75973472"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\intrusive\\circular_list_algorithms.hpp",
+      "sha256": "7484b48ecf37f4fe38e4b9592d4a4ef96a79a48eaf4098d07df1c8c3048d841d"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\intrusive\\circular_slist_algorithms.hpp",
+      "sha256": "e6589774b00dd0709b7906ae1bb4b5fa24b9d07d0c8c240f97bafe984d33e06c"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\intrusive\\intrusive_fwd.hpp",
+      "sha256": "ae6eb5e9d6e66f5db74cb1132f08857de91dec1cb7b31e96e1398ec8bd0c37e2"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\intrusive\\linear_slist_algorithms.hpp",
+      "sha256": "1c497055aaff1befd809fee7bdf6aa5ed8aa55d6d09d7fc76a3b3334b8015862"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\intrusive\\link_mode.hpp",
+      "sha256": "9ef3b44b45d724b8a6c24b6ec0f8c978ca9e2902376c7b3e1cd457d9a3567532"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\intrusive\\list.hpp",
+      "sha256": "a2721ec4c8ddfba641d4fc9fa6fb7f2dd669c595939e947d9e0ed05c2f3d68ff"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\intrusive\\list_hook.hpp",
+      "sha256": "30a3735f01061f974d03cf94c095f1f11fdc1ce978a506d0a1486a2a6552c423"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\intrusive\\options.hpp",
+      "sha256": "4c58dec14b291a6a79588dc74ea43c905e45e30d410d0ccd7386cfaf41ac5c3c"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\intrusive\\pack_options.hpp",
+      "sha256": "ac2392d7b9fd466cbe122dd31fc749b6a685513e1436de672b527e42d3dea3cb"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\intrusive\\parent_from_member.hpp",
+      "sha256": "2b0a4ad45563554c38bf46a5fc6d2a8a83bfebb1504ad4f73378089dfee85ffc"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\intrusive\\pointer_plus_bits.hpp",
+      "sha256": "e2bd7110d38d4f32a763873ee19e7e38238be94b9ba812b96276a6d36b8be705"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\intrusive\\pointer_rebind.hpp",
+      "sha256": "d26c4266017ff1ee1ffb267f7ee491c611e02030e9cd30203ac7ad1ed60ca6de"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\intrusive\\pointer_traits.hpp",
+      "sha256": "e420d8d4efaaf92f4dd7f5be9923f5f071564fc9fd1bb8e4bedd4496b2cd2908"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\intrusive\\rbtree.hpp",
+      "sha256": "4f6641253f1375df6ffddd22058654676c34c7d306c2b7db1796544ad57ae82a"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\intrusive\\rbtree_algorithms.hpp",
+      "sha256": "93a387e3191cced8e1120be0220abc5312dffc98a11220c870e5aaac2a418a6c"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\intrusive\\set.hpp",
+      "sha256": "9486676fa32c41e5011b3db7358ccc8449f644d6066e7d35ee232e1dddb32d5c"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\intrusive\\set_hook.hpp",
+      "sha256": "8808fdbadd7b4eee0267834101cdd44620f25ea25e3ca1b658471cc703e0a002"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\intrusive\\sgtree.hpp",
+      "sha256": "769ee0cb413c90922ea333a1c938b890166e3e7b7e7ee8d86425c2b749bb0811"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\intrusive\\sgtree_algorithms.hpp",
+      "sha256": "ff375ccab76d1665b58d005e2e91636d42776fbe55d1d2a9bbc6a0cc46d8dc3a"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\intrusive\\slist.hpp",
+      "sha256": "51b321f1c5fdab0ebaa5c088864014ee301f61ab8acc75163534ef2b3553e2b5"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\intrusive\\slist_hook.hpp",
+      "sha256": "a151435ef9876f35dff80f59e6103d08e21e860a49459cedace4c44a944fb21d"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\intrusive\\splaytree.hpp",
+      "sha256": "4040308774c1cd9055fb800233f608c290ac25ef7c9ab561724b9333747306ba"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\intrusive\\splaytree_algorithms.hpp",
+      "sha256": "5ec51c0161ab9fab643671b33237026cc1c329fa83c13bf9a6594b62ab53b38e"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\move\\adl_move_swap.hpp",
+      "sha256": "e6bab95d359bc5c2656cc154b7fffb2babeeff48b538ec2b01eb740b5c8febe0"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\move\\core.hpp",
+      "sha256": "c56cbf46abbb3189858ff8bac496db116758cbee43c7615993a3ed39ac781827"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\move\\default_delete.hpp",
+      "sha256": "73758f72edbc4a977ca59fcb8b5e034e34631c797abcdf8f6c4b11785150db32"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\move\\iterator.hpp",
+      "sha256": "a7f7d653e587fedae7b446bd6a2bfa2d2cf140a9f86a4e0ad3f71660e5571c38"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\move\\make_unique.hpp",
+      "sha256": "0040d8689f72f85767a6cd601b8e5fc6900f35a947bf4e22ac5be2127bde74ed"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\move\\traits.hpp",
+      "sha256": "ab47c0e8dc0662a8c32311aa3f3c7a5f7d8135efaa101d2fdb955187287ad592"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\move\\unique_ptr.hpp",
+      "sha256": "b40b2f7e6143807d3dc48227dba1e618f72265144d6fd5bd84b58dfd302cffe8"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\move\\utility_core.hpp",
+      "sha256": "c1a1d0ffdf3b04a131e1e1b902baaefc589e067c8609020c0a66837985d653d8"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\move\\algo\\adaptive_merge.hpp",
+      "sha256": "5bc6867cbea74cea1b5cce1988ad4a316ca893b9191210d59e3d822e30aebe0b"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\move\\algo\\adaptive_sort.hpp",
+      "sha256": "36435fb485ab2a0fb4b9a1a6ac75c035a607652d10847eb1a53f54a802ceeac2"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\move\\algo\\move.hpp",
+      "sha256": "52f1ea2597dc3ec87f296207856a932e8ef0a7df837c483efb2c84e92bfe3579"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\move\\algo\\predicate.hpp",
+      "sha256": "9afcd7c00754ee908c743c7f4389e017412143692e6610e0ea692482c7f7bd40"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\move\\algo\\unique.hpp",
+      "sha256": "fed161d1d3a3284fe0594380cef354a246236164aebb6a96f4275904466f6131"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\move\\detail\\addressof.hpp",
+      "sha256": "d78d7fdd412a3334e423e2a7f9fb517690948da01bab329e09b6c2673fe897ad"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\move\\detail\\config_begin.hpp",
+      "sha256": "b5190e36567a13dfd6687f02e5ee366d1648dc9ec9f95f521c8bee205837a04a"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\move\\detail\\config_end.hpp",
+      "sha256": "437cc3941b778427dc7afeaf4bd99838f5a24b92583910d2d6fcfa3950e73835"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\move\\detail\\destruct_n.hpp",
+      "sha256": "1eaf42737184c1bb98e37586d09bfc4aaf6478af2c52ca30856c323f7ce0ab4f"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\move\\detail\\force_ptr.hpp",
+      "sha256": "e85b2289e128e8ba43ba714af537248c9bde1ea121b632928a4861ef2bae10d0"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\move\\detail\\fwd_macros.hpp",
+      "sha256": "bdd3b628a7e7b87d510df22da9e65e584c63790dc0426c5e56b967ddf5a808f4"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\move\\detail\\iterator_to_raw_pointer.hpp",
+      "sha256": "4b7c67f94e24059d5e8e2f11334cf89ebf7c7bc0a6916c1fc793210ba837a274"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\move\\detail\\iterator_traits.hpp",
+      "sha256": "c4bfda9b807a69c06364a0d7ff22c478a4c10c6b440389ecef4209840212068b"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\move\\detail\\meta_utils.hpp",
+      "sha256": "63c5336a3d9f1251813640b93ba6abdc7449fcb0ea2176308ae47327aa1e6fe7"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\move\\detail\\meta_utils_core.hpp",
+      "sha256": "5af901358fe7f09a803d77728352941afa40904e903954a666e805ec5120fae5"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\move\\detail\\move_helpers.hpp",
+      "sha256": "978205f7e85bb39d76d710be192b8cd69b268d98753514cc7d08c4f149f2821f"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\move\\detail\\placement_new.hpp",
+      "sha256": "c25f2aff3f07aa90b197491eeda0fca848ee27cb98e5a9624d93f3f4b266c19e"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\move\\detail\\pointer_element.hpp",
+      "sha256": "1ede5478aef1facaf187112987ae0f4f0ac78a0a4ef36f04f2fb95d42eb0848e"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\move\\detail\\reverse_iterator.hpp",
+      "sha256": "9a24c317862da4c3a821e5b3b9dea623a8b8f5eadf53508fbf0fba5eabf38c5b"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\move\\detail\\std_ns_begin.hpp",
+      "sha256": "7513e5d79ba59a1af8496f824aa8281e2bad98a77832e6f8af2e9f75457d669f"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\move\\detail\\std_ns_end.hpp",
+      "sha256": "e9ee9c76c874a4afad728933ea41bf2b2dc153e6b2deebf7ac5b4c870fa5b042"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\move\\detail\\to_raw_pointer.hpp",
+      "sha256": "ea3ea9a7ba25c0c582fb6a09fe1f41a7520fce94e9a2fc5b81765d82a556238c"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\move\\detail\\type_traits.hpp",
+      "sha256": "ee70b471c26be2995c66198a93c015dfb34e59af001f995d6f74da0d49a6adc2"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\move\\detail\\unique_ptr_meta_utils.hpp",
+      "sha256": "962289d340e8b30ea43e7da31cc7749fde4ba366b2ea65921d66ffbabb183086"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\move\\detail\\workaround.hpp",
+      "sha256": "6cf58b3530fed5269288b4a7b537dd4e88e8b5b59df20e0ccdebe959e1f657c0"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\move\\algo\\detail\\adaptive_sort_merge.hpp",
+      "sha256": "84f29d7e1c3641e29c82ad1048a293bee52cbea5baee51572c3e0d0d71d6dba4"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\move\\algo\\detail\\basic_op.hpp",
+      "sha256": "e3bb1d9294e53a75034f6a0967bb5d2632e6a89090becc483e6def39d34765c2"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\move\\algo\\detail\\heap_sort.hpp",
+      "sha256": "c0cb27fd95b5962f84cc829986b624e7da529845a4fdcc5facd8c3140e490009"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\move\\algo\\detail\\insertion_sort.hpp",
+      "sha256": "f2a8f630f385c37f9371ac80e9dc564d116f5820305fec8e438a276d3888b835"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\move\\algo\\detail\\is_sorted.hpp",
+      "sha256": "7ce8f878f5abe25935bf68e7e2be3dcf3964ab974a8d8121b551161c2d8743d5"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\move\\algo\\detail\\merge.hpp",
+      "sha256": "92d4cfce4db492336828f7b64a2e87ee7c195c045b8072ebab7265decd7fc10a"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\move\\algo\\detail\\merge_sort.hpp",
+      "sha256": "65512c9c59ebf2843b4ff5a978398e96b36cccfe50b42f50429ac5686e84eaa0"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\move\\algo\\detail\\pdqsort.hpp",
+      "sha256": "ef246e48207e8c8106d3ded1ad4e1a797c3304a1f4b23e31f805a183cec3778e"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\move\\algo\\detail\\search.hpp",
+      "sha256": "8f02e5a74bca57400e44daa54f83cab486e5362a872cd5504a5494d7479d92a8"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\move\\algo\\detail\\set_difference.hpp",
+      "sha256": "e03a093aa49a0102b91d86d12b4c9d2cc3f9ae113cf6050cc3ab76f065d8d366"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\intrusive\\detail\\algo_type.hpp",
+      "sha256": "5a37de72f642f28247cc1478db070d2512cb6ebc1d5fdb7a6e0ccb48b74585ec"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\intrusive\\detail\\algorithm.hpp",
+      "sha256": "1111adba0c48112091cb9ba6749cbc6b8bc3e6ceec23dd31fc638eb8053767b8"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\intrusive\\detail\\array_initializer.hpp",
+      "sha256": "bff5586031175fd992bb25603cc24fb1ac5c0f516b9daddf4d49349e5ac2f0a3"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\intrusive\\detail\\assert.hpp",
+      "sha256": "90b636d6b22c9e541913d6600ebf49b0a06867298766f6c3cd4d6663ca0b317b"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\intrusive\\detail\\avltree_node.hpp",
+      "sha256": "c491951667d5ba2a8fb55895c9e225fb74f52680409a9d4fb13d1a74fb6e38ef"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\intrusive\\detail\\bstree_algorithms_base.hpp",
+      "sha256": "3241b491923b3bf933cb8e1ecdd575b48852c3314a20c669256a72d287ec8db8"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\intrusive\\detail\\common_slist_algorithms.hpp",
+      "sha256": "4f12e3276fc14930f4527158d6fa9999c96bbd6cfe524d0d14c56bf66632f2fa"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\intrusive\\detail\\config_begin.hpp",
+      "sha256": "62b7f8d4d4993c4b2e33472ad1b87df5446cf71747afba83dc2ddbdb5b84726b"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\intrusive\\detail\\config_end.hpp",
+      "sha256": "9198c65eebe1b8d18665d458edf044d736c9bd0fa867a546e3093fa1be017d9e"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\intrusive\\detail\\default_header_holder.hpp",
+      "sha256": "a0d7a84078abb776f70b21b7dd9b8027268d5d5c0616649c032762a971db41a6"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\intrusive\\detail\\ebo_functor_holder.hpp",
+      "sha256": "753d0000d9e1fabd0674b79a560335999c058c24423ad0d86ecd15aa1e29a84f"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\intrusive\\detail\\empty_node_checker.hpp",
+      "sha256": "4a43bf596754c60b8fcc58d0dd1d4df40eef62db367c6c9f18a132901d975b00"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\intrusive\\detail\\equal_to_value.hpp",
+      "sha256": "b1304cd99124cd66e556f703050da045ef413525216616b5985e5605838b802e"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\intrusive\\detail\\exception_disposer.hpp",
+      "sha256": "a43d084dfc03214695ba77300ee384d18a4c465ad25f7daff5f14aad8bfe0aab"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\intrusive\\detail\\function_detector.hpp",
+      "sha256": "9d957e795c9339c58c07e69918c20f140e6534d04ceb6bd2b25f33d0763325bf"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\intrusive\\detail\\generic_hook.hpp",
+      "sha256": "62796ff5d1d4384565770960cf40d0744afb2ffffcca15f58331677abd29d7d3"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\intrusive\\detail\\get_value_traits.hpp",
+      "sha256": "a5b4567385fc2b8679e50deb3e0a05f0fc76f6538c9fb63cf539ea73fea41c9f"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\intrusive\\detail\\has_member_function_callable_with.hpp",
+      "sha256": "c3ab9bf9e9409d862015cb119853ec7269f6a7645ed2f0d60b080b7d1e2fdb95"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\intrusive\\detail\\hook_traits.hpp",
+      "sha256": "7bfbdbcdf27fe3aad7ad9b7be763c9a6349cecf7716dedc768ad650bb539413e"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\intrusive\\detail\\iiterator.hpp",
+      "sha256": "ad022874a64454f41a1411bd69c7064250f29d8d9e31611a27dd2542e71e5ff4"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\intrusive\\detail\\is_stateful_value_traits.hpp",
+      "sha256": "071cd32732e679b2e7c9543620b50682c7f0cd200932703c5f1ed9c74e1004a8"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\intrusive\\detail\\iterator.hpp",
+      "sha256": "60a71243a233f406d2af0189e11e506778ee4c5bd3ffa57356d4470fa706d8ce"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\intrusive\\detail\\key_nodeptr_comp.hpp",
+      "sha256": "54a4eae3996cbd7a2fbea3c49d1e8225e7cffa9c55eb0f9b53d2737508ce4a15"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\intrusive\\detail\\list_iterator.hpp",
+      "sha256": "202c01d3f71b592f34289e000b6c3f88742b12af25d79f25e83c56c23744d056"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\intrusive\\detail\\list_node.hpp",
+      "sha256": "02c8e702bee883cdb3d7139b6c97551204faa77d0b69f8662ac72ef6fed67a04"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\intrusive\\detail\\math.hpp",
+      "sha256": "c06208821a83831ba3a40303e9d4813d9e820def3ea3d1a9640f48172c5ae4d2"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\intrusive\\detail\\minimal_less_equal_header.hpp",
+      "sha256": "fff051989abb65418a00b943bf265d4b946a71df00a23aa0286b1950d7045586"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\intrusive\\detail\\minimal_pair_header.hpp",
+      "sha256": "68a0cb27c642ce91846f22634dfca0ff297ebfe23fe98ad7f0423c3617dcf9da"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\intrusive\\detail\\mpl.hpp",
+      "sha256": "53d24b8ad9966289ec27cd06e1674208a2ce117a656180543feb40584077b902"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\intrusive\\detail\\node_cloner_disposer.hpp",
+      "sha256": "415a8fdc594443cb04abb2e356c2ce5b0f5102514be16ffe0751dc110aad2f64"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\intrusive\\detail\\node_holder.hpp",
+      "sha256": "5a9294f7e4bcf8c82accccfda100950e5b61435f0461ce06f0b2104a318b126e"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\intrusive\\detail\\parent_from_member.hpp",
+      "sha256": "36844c6ba1ed85d221ffa7191e221b876740a10a0bc22ae3c2600b3762228004"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\intrusive\\detail\\rbtree_node.hpp",
+      "sha256": "60a2b601356cf7be3a8c0c47d09a017284de5a688b1b27f4d815ee5211393226"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\intrusive\\detail\\reverse_iterator.hpp",
+      "sha256": "09d1ddbdc3cddd3553c622ef0b1d9f07ebcd16b775f956a77a1063825dcfaa6e"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\intrusive\\detail\\simple_disposers.hpp",
+      "sha256": "58851bb3fef60d95d15448c5c894be9e75bd2146318887c53dda579321b09faa"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\intrusive\\detail\\size_holder.hpp",
+      "sha256": "56ed25ec58a339552ff688fd2a9e0ff166c5ad9f880d8dea6cad35bb9402f438"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\intrusive\\detail\\slist_iterator.hpp",
+      "sha256": "6cfbf26b0bc956b328a5122b0cc64acf676508c508deb10ea54969d4942b9ec5"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\intrusive\\detail\\slist_node.hpp",
+      "sha256": "7b084b07cdf017071ad2409690302d8eb342c0105d04f287d914a708e06dc966"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\intrusive\\detail\\std_fwd.hpp",
+      "sha256": "276da108f50b9ae41dd256ce955c15fbc72c7095efbf3a5dc1e0b8f4c5a37b08"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\intrusive\\detail\\tree_iterator.hpp",
+      "sha256": "f4f746f5352bf78d6d594e5af7834b734afdfb6feaa0808865d891dd3cdff738"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\intrusive\\detail\\tree_node.hpp",
+      "sha256": "eca32fd47c522c80cd1b451114318c55171de0555cd43d4348472dfc1e51bd28"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\intrusive\\detail\\tree_value_compare.hpp",
+      "sha256": "9d8abc47eeb963bd36d8f0ae005e306d3c3cb38577de973a31f89b2caa44c185"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\intrusive\\detail\\twin.hpp",
+      "sha256": "5c1f74b547171abc6d616911fa9c026dd2d2f0eb10eea7c5114da4a201175a5d"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\intrusive\\detail\\uncast.hpp",
+      "sha256": "d50be24f2f36deb7f67c250a32602e9e28b235c1f44ef136f388d341e3c345c6"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\intrusive\\detail\\value_functors.hpp",
+      "sha256": "5baf26b8a4835d4762c6c0ead89a1ca42f8e45439a4df0baba71b599b7f08725"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\intrusive\\detail\\workaround.hpp",
+      "sha256": "e302ae55e88e45634e4637ae1b4b5a5d647902927fa7b7570bb94a25a325817c"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\container\\detail\\addressof.hpp",
+      "sha256": "7a6568ea1a0f1740aaeaebd9dd479ed5eba3612785e5b4654cd8919947138552"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\container\\detail\\advanced_insert_int.hpp",
+      "sha256": "2ecf2e573898ea52a2ace0a2becb4dc8d3b2c757a7f9168b8c4498d6523d90cc"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\container\\detail\\algorithm.hpp",
+      "sha256": "eceea31c225c87a8f35225f91fbbc058097b73dae20312adfbfef24e0135cf49"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\container\\detail\\alloc_helpers.hpp",
+      "sha256": "a505b9a79ea5fa2e96cfb58e2c24b52c7264a76641023187fa4f87b33821888a"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\container\\detail\\allocation_type.hpp",
+      "sha256": "01d124625898f0cf6baab2840d86e08360a1c4555b2ecfd97dade638d78a895a"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\container\\detail\\allocator_version_traits.hpp",
+      "sha256": "bd5307236d2e4c7b7720e145777e4ef401dceab30074b70c80700e6905af5776"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\container\\detail\\compare_functors.hpp",
+      "sha256": "7bf7eca08069f2eb9a6177c6e4e67333e10dd1bdead542adfd23d5dd3a73357c"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\container\\detail\\config_begin.hpp",
+      "sha256": "73276f792abd5d6158d73d94a8886dd6756ecc72971a45a4dd171712e1133b7e"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\container\\detail\\config_end.hpp",
+      "sha256": "5ae7740b793624d3af33e213897e0b73a27047fa0d0fb48b737290e0ca8ce196"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\container\\detail\\construct_in_place.hpp",
+      "sha256": "9666b1d03e69417c08d22e6073995149b119db9c0408eb7e8cd68eaa95e7e406"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\container\\detail\\container_or_allocator_rebind.hpp",
+      "sha256": "45699b8181aa1224ccf9d07d51901d924b244cf4b6fec3ddc1e6ccacbb0b05bb"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\container\\detail\\container_rebind.hpp",
+      "sha256": "8e9abd6ba416c20698e812ea4cf70c57638e6fb97455f6000e34c815b736f49e"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\container\\detail\\copy_move_algo.hpp",
+      "sha256": "c1bbe50595ef6e8bab4c3fe5b2859f4395b68159e313439996d7cc5608220b25"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\container\\detail\\destroyers.hpp",
+      "sha256": "fc9a9c329634549a65246a3110b462a8512235e7a28751dea77cb87b516bd176"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\container\\detail\\flat_tree.hpp",
+      "sha256": "fd98d94bceeea4596707964271da39bbcd6d82544242823a796f9a8dc7808395"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\container\\detail\\is_container.hpp",
+      "sha256": "6d1ba915eae5619caf8200b82c99013f6ba2b92767c369e94446a6bdb0d4c8d6"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\container\\detail\\is_contiguous_container.hpp",
+      "sha256": "24283b6be14b6d3752f5addce17f738cb69cd9e39f7f0efbe5f76b1bff179549"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\container\\detail\\is_pair.hpp",
+      "sha256": "cad35deb50625f5e115a3aaa0a8e7b42f068dfccf9fe4596a2c44968cb62f327"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\container\\detail\\is_sorted.hpp",
+      "sha256": "9b26d21d393a257f9c1f43e7b3635007c8ba0a9c70b744f432400660ea5322b5"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\container\\detail\\iterator.hpp",
+      "sha256": "c2db79eb0f96d7c42b8ae7b4e74eccb1eeb2e6a7d29f9c60c2d0a38c4ad5d7a4"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\container\\detail\\iterators.hpp",
+      "sha256": "12fbcbf017dbe61a9ea5a14ab8f0319f8f9a131e1f19fe9105ffb85e5f53757b"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\container\\detail\\min_max.hpp",
+      "sha256": "686727938e640d36a94e53d2b60b504ddf5e90c29e948dbcae87f557fa2d27bc"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\container\\detail\\mpl.hpp",
+      "sha256": "7f55c0bff1f246913e8168f6b802738537967527d46d5ff751aa1db9bd47147c"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\container\\detail\\multiallocation_chain.hpp",
+      "sha256": "4212e927ad0afb58c2b11203335f18a25c85863cf79c991b24e93ff174952c79"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\container\\detail\\next_capacity.hpp",
+      "sha256": "b1adffbfa94c5ae566a70a11683eb5330cd828912ebeac58e4478cef59f7dd05"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\container\\detail\\node_alloc_holder.hpp",
+      "sha256": "78622a8654962b247a1e0cd91cc32c179e9e075ef2117f2445a37150d7ceb939"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\container\\detail\\pair.hpp",
+      "sha256": "ce8f06fa493348f47becf9bd6ead44e8f2a866b28b2e751b9804cab130342c46"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\container\\detail\\placement_new.hpp",
+      "sha256": "7607eac57d98dcef24344e5d3ccd0e7dc69535bf976db5bc293b61b6fbd82df4"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\container\\detail\\std_fwd.hpp",
+      "sha256": "211a6bf8d93ffda30e59e5e4d154a8c828e9e2d59a4a10b8c56191f0577b3be5"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\container\\detail\\transform_iterator.hpp",
+      "sha256": "6926eaba775fe3058255ca802caac4ac36cf13687cf43cc6d2cf2507fb54ec86"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\container\\detail\\tree.hpp",
+      "sha256": "20eea038e0c38e144a51458986333e7cc67fb7de9c393a980e49102616aa84a8"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\container\\detail\\type_traits.hpp",
+      "sha256": "e2c96432523494fd6f12dec70b231a8e1cd7d1cdaf8e13c74670b3b62784cf45"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\container\\detail\\value_functors.hpp",
+      "sha256": "06010a1fcf122a72c55bde9fb1ed122cc0239f65dac7bd75de076ebb88db7adb"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\container\\detail\\value_init.hpp",
+      "sha256": "27401278100e4cb1d5e0cc7cfc897587ac63db87d7c638a4bd68736911d8bf5b"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\container\\detail\\variadic_templates_tools.hpp",
+      "sha256": "00499a544ae1222654525ba32884069dbfbed4f0433da5edb3ab4bf759575b37"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\container\\detail\\version_type.hpp",
+      "sha256": "4801fd761d7db287fa4c60ba3bfefbc31e5a92c8467b356a5e08ff96efadb7a4"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\container\\detail\\workaround.hpp",
+      "sha256": "1d1febc28a4a542b4e4a5c606469b47be29131491b00397dff572a74b94870f0"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\abi\\borland_prefix.hpp",
+      "sha256": "ca631700dab3e1d9cbc592d25eae617abf43cc2c2bafaa8904f2c47874318b2c"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\abi\\borland_suffix.hpp",
+      "sha256": "02d3537d9a1857856d6383369f895054665012c44821ab9ff876fe26086077c6"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\abi\\msvc_prefix.hpp",
+      "sha256": "0fabfc1f8af5a99c2c5078658b5f420738a5b000458f2c0e388fcd6ccb7a9d8a"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\abi\\msvc_suffix.hpp",
+      "sha256": "c502763c57ef6b987ec2ae3a8c03638056d418429e0b64ad0571b2e2065cd602"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\compiler\\borland.hpp",
+      "sha256": "d7f90da0701c210766cab90603d2c70b2fd4f390ffc116dc25aacef88eb4f9c8"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\compiler\\clang.hpp",
+      "sha256": "a6c4a2a011e9863481ce459db654a1a0dafaf25a1250bca6c493a8b4436314d8"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\compiler\\clang_version.hpp",
+      "sha256": "23d3c5e63df82b8b52550e51ea005c79fcf6c077ffbc6215424134c73a186eb5"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\compiler\\codegear.hpp",
+      "sha256": "11839cf5264a9bdb4888b5f40a477c04269038fa73a4ed047d9c5e80706d6aca"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\compiler\\comeau.hpp",
+      "sha256": "a0bac61b3155e90983fefc4f5c69b2ef7d6656702abfad3eb23be2efd385ebfb"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\compiler\\common_edg.hpp",
+      "sha256": "3f2813fccf66dafdf3a4d5bffca72b6db3f85994a1665660d5c6c3a3872bde46"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\compiler\\compaq_cxx.hpp",
+      "sha256": "54a7db09a1a922ad34b7b108334d5f7da5516565c50873daadbf7deea8b72930"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\compiler\\cray.hpp",
+      "sha256": "ead7e2f7a6ebd32311569b61160b15a3ba45b71969111a84597ef468f2cad8e2"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\compiler\\diab.hpp",
+      "sha256": "ccdb8d32a1fa7340d48f2c2aacdaf45c6609086c26e96e106578620250fb0553"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\compiler\\digitalmars.hpp",
+      "sha256": "d61d1d3a9a1f59e16aec1777b88af5de2d84472db758e1064b6f844aedd1a677"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\compiler\\gcc.hpp",
+      "sha256": "59f19a02e2e55bb44d97f8a9ee7c0986266c509a6228c35e25ba95cb1bacbae8"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\compiler\\gcc_xml.hpp",
+      "sha256": "be37415d8195299381d374d5bcbbfbf396d4e857de90333c0c2aa18616c33779"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\compiler\\greenhills.hpp",
+      "sha256": "7ad12be47be393796d9a70d08970badd55137a26596aa7557234e0bc56de7ee5"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\compiler\\hp_acc.hpp",
+      "sha256": "42b67a03776708731786a14cedd34aece825952470d6e8624afa1817b81b53c9"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\compiler\\intel.hpp",
+      "sha256": "89c2d5dbf96456b8a2abe156c04b52547866808d79e1eb06e18f7ed208e52506"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\compiler\\kai.hpp",
+      "sha256": "01ab9b06951f63971843e8d33e48fc5df71c42d522affe0705e139d7c5f543a1"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\compiler\\metrowerks.hpp",
+      "sha256": "045d03228e212a3756c8ffab198961579e099039c983949b538b725919456abf"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\compiler\\mpw.hpp",
+      "sha256": "1ff1e64ac6b7b87fba65460eb0fa629e4f778262c39caa5d9bb703a38a13601d"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\compiler\\nvcc.hpp",
+      "sha256": "c36088b95cb1362825d7b0627412c4b8166b6cb30cfbe83db8a1f04fb3bb06c9"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\compiler\\pathscale.hpp",
+      "sha256": "9a7b5e63efc1fabef0beacdb4ab5f316b7d95b26967f062820649e9093627a05"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\compiler\\pgi.hpp",
+      "sha256": "a29701f08b34a703c74e0dbb86558bb2abcb08339f44d89db53d8981e8320f82"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\compiler\\sgi_mipspro.hpp",
+      "sha256": "a5eb2408444aa9a394960e5c1e14e26e12b1f82a7a4af1a34cd17652565e65f6"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\compiler\\sunpro_cc.hpp",
+      "sha256": "68a9ded0187277b0f7ec3d9ae6bb0a84714f4a5e306e7fae7c078c8cdb9c83dd"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\compiler\\vacpp.hpp",
+      "sha256": "d3cf2084d1257fa5fca881c0fb7d734177c0582616870b1f02ea02c67c316de6"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\compiler\\visualc.hpp",
+      "sha256": "2a1f3695360d9723ce5b6fd82293408a06a95ce8648996097793277c7b9d97b6"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\compiler\\xlcpp.hpp",
+      "sha256": "e96970ecc76031489760c8f43cb3c2ad76c7ef75383c9edb8753002714e141a8"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\compiler\\xlcpp_zos.hpp",
+      "sha256": "1aa699c7c90136f1e9fed0f7531ebfc9143998f3543cc70f657800d47b0aff88"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\detail\\cxx_composite.hpp",
+      "sha256": "584a56e7769bc1d1bb6a613ad51fb33a151192b9884f02e5bc8434be7223bd80"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\detail\\posix_features.hpp",
+      "sha256": "ce4faf064ec68cf5faf39c1730eb164154c5d39500a9c6ce09fb08504704195e"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\detail\\select_compiler_config.hpp",
+      "sha256": "ad102ae0b936af90083793364d73d3aa0820b09ed0f96a903ff1eca49c4cec2b"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\detail\\select_platform_config.hpp",
+      "sha256": "4e0be9cf60991e1ead2674a7f469f0a305fa049adc5ba8b0bd658c5afc204342"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\detail\\select_stdlib_config.hpp",
+      "sha256": "c1d9b186b5275bed5fea403b3c41f38d18499bb97c3e76881bd161f084e812ed"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\detail\\suffix.hpp",
+      "sha256": "14c9d1ce4bd4e75adba7c8f2789f3b5f05954b35daea7e0671e4a46850f3ea8d"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\no_tr1\\cmath.hpp",
+      "sha256": "909fb3dc26af59016a636e982a9a8335eb9a6d55790db13aa407843545ae0fb6"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\no_tr1\\complex.hpp",
+      "sha256": "eb7e5bff768f47b4cecb798929e853d18e4c9c3719c2ebd48d0b30f4fa6645ea"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\no_tr1\\functional.hpp",
+      "sha256": "84367b3d4d23a8f1698b601ed7d05f4bfcdec0518bf081cbf97d2e4e8b477d5e"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\no_tr1\\memory.hpp",
+      "sha256": "9c5328fc76107c003d6347cdbbaf05eb8e08866e00628465db3cba7fcb862a5e"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\no_tr1\\utility.hpp",
+      "sha256": "905bab318cdeebd5d3fca521b4db18d87b5c4b13578f7711a46586ef82fb7847"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\platform\\aix.hpp",
+      "sha256": "9ac9937b80191c3cb327b79fa1aeb2d639d5706865073743b55327dd13a43edc"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\platform\\amigaos.hpp",
+      "sha256": "3be64da9da1c254ef3798abaa0e0a03f28e11ce2615fa58daef0233b687267b8"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\platform\\beos.hpp",
+      "sha256": "f09e9c055456cb224d19672451b715501a417eb9c99a72c43bc6210bceec4aa0"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\platform\\bsd.hpp",
+      "sha256": "285a444ce3520a98771ada0d3cb1d29ffc6dd4133a5197b1c6d29dbd9c3570f1"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\platform\\cloudabi.hpp",
+      "sha256": "559ca0a7e8fb6aa80f370350a075d93b3c3733d2a50cc95a1c7ddaaf3fafd63d"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\platform\\cray.hpp",
+      "sha256": "c4a3cdb035441921b2228b8274bcde5afd2f214739afe1a58c1445077ba393ba"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\platform\\cygwin.hpp",
+      "sha256": "7e601dd595e2d8317dee6d9317295ab5a50057fcd5504161657b0f135d6c81d9"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\platform\\haiku.hpp",
+      "sha256": "bec1c23c0e630663b7775e0907505b67008dd7f05b10deddd0efd3b694d07d6f"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\platform\\hpux.hpp",
+      "sha256": "d4acb40b0508e5e503e4c33d04828ab83bf9e4552ffb94f118fe9df741d1a9b7"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\platform\\irix.hpp",
+      "sha256": "3cf47e62d153d8979ff3b2475622dcbb82328622776659dd39fb2e2b6fac17f3"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\platform\\linux.hpp",
+      "sha256": "40d8d30b615e326dea1a22eb0300a3b79e5132df7ff5d8a9c3377291ec60c368"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\platform\\macos.hpp",
+      "sha256": "c239da0fe66a863ed03aad6cd455fc2a7b50d7b919c397f80996868273c068d4"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\platform\\qnxnto.hpp",
+      "sha256": "b2dd62d162eea6cee6fae7f792a9523f83f96bfdfbeab66ad4ea28ded09daef6"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\platform\\solaris.hpp",
+      "sha256": "444769201de373d8886dfccca6a4f6471ce0a81ce761e3562034e4ff8c21359f"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\platform\\symbian.hpp",
+      "sha256": "8bdedcfcfb197ca5a28cd08f1e3f270c4821a4a855c31e1e592b46745a0e9895"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\platform\\vms.hpp",
+      "sha256": "6cae8f175090bd94cd013124c8990017f1818f3d8b5bcf6acca7e20ffeb5e8af"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\platform\\vxworks.hpp",
+      "sha256": "0fd1098e57d7d65528cbd0c5fd22f47ef82fea56d16d2f07c8e3298636a9e938"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\platform\\wasm.hpp",
+      "sha256": "71bd6a4263a83cb710a516d20f465e4574c8a4cdfbecdacb513f564d99ea5dc6"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\platform\\win32.hpp",
+      "sha256": "c71dd07b38417b6e007864283a4f9a6a1659b0f009a0d8413d1827a90f0ac61c"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\platform\\zos.hpp",
+      "sha256": "d090e47715d0f179d637a6703cf69a828d34341939c044d431c67cd35111007f"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\stdlib\\dinkumware.hpp",
+      "sha256": "78ec1dec98c4b735a6a3fa6a34faaba63a9c046aeb500740500d353fec1ab094"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\stdlib\\libcomo.hpp",
+      "sha256": "d3ce1f5db99e1e50086ddb7a81c4a2d18494dc413ee1aa5601f993ce876e05b4"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\stdlib\\libcpp.hpp",
+      "sha256": "133a522c6d2304f1b644b5243d1f8419fecd3408f1da0ed81fa31fd89007c79d"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\stdlib\\libstdcpp3.hpp",
+      "sha256": "513504165e9d7b0c72322551d06cfa6475166726c25b457c3efa96e411606c60"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\stdlib\\modena.hpp",
+      "sha256": "fe2b294dccc8aef0fbdfa55e089ff1bc7d71f971209329b2807d1844116fb453"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\stdlib\\msl.hpp",
+      "sha256": "b9be715ec2b98f4655a3c767dc151c9ae8723dbb8ccfcf20764fa1be56f41ff7"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\stdlib\\roguewave.hpp",
+      "sha256": "8200bfb43909ab9fa80a03d32b207b7e9c77fcbf2df586886eaad4cc7dd6624f"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\stdlib\\sgi.hpp",
+      "sha256": "7063fe2c137bc3ac50983f014948bfa3f904b106a457aaccefbce2d15dd37cd2"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\stdlib\\stlport.hpp",
+      "sha256": "03aa613cbd46268c5485a8ed20f79490826a4618ed783ad7051db4e23e0af794"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\stdlib\\vacpp.hpp",
+      "sha256": "62ae75bcd9d92110253de576da1285e595580d4190f4793613a7f8768f07260e"
+    },
+    {
+      "path": "3rdparty\\gcn-recompiler\\externals\\boost\\boost\\config\\stdlib\\xlcpp_zos.hpp",
+      "sha256": "ebd18f8a40271fe20332d0fe7abe5353b5b33761043a5a3fddc7b7c424a796be"
+    },
+    {
+      "path": ".github\\workflows\\ci.yml",
+      "sha256": "8e03911cad3edd979ca23799c16947b28ab00df0516ef2cef69b73fb1b0b97ba"
+    },
+    {
+      "path": ".github\\workflows\\release.yml",
+      "sha256": "a714f3a7f664f659bb0a79f895b27971b04fbfddf71870c469a3d282fe08d030"
+    }
+  ],
+  "generations": [
+    {
+      "mode": "off",
+      "command": [
+        "go",
+        "run",
+        "./cmd/t1511",
+        "V:/masseffect/me1-sw2/out/126-cpu-jumptable/guest_image.bin",
+        "V:/masseffect/me1-sw2/out/126-cpu-jumptable/known.txt",
+        "V:\\masseffect\\me1-sw2\\out\\night-20261201\\dead-flags-pilot\\committed-off"
+      ],
+      "returncode": 0,
+      "assembly_sha256": "15833b230f6c76143bc23c5155d465933ea216a6dffca86c56d54f54cce6eb65"
+    },
+    {
+      "mode": "on",
+      "command": [
+        "go",
+        "run",
+        "./cmd/t1511",
+        "V:/masseffect/me1-sw2/out/126-cpu-jumptable/guest_image.bin",
+        "V:/masseffect/me1-sw2/out/126-cpu-jumptable/known.txt",
+        "V:\\masseffect\\me1-sw2\\out\\night-20261201\\dead-flags-pilot\\committed-on"
+      ],
+      "returncode": 0,
+      "assembly_sha256": "504b8635f08a6011a6e6c1fe5a2da891ded4393eddd6d72dcc0d326fb8b50ec6"
+    }
+  ],
+  "admission_tests": "ok  \tps4-recomp/pkg/disasm\t0.514s\n",
+  "utc": "2026-12-02T01:02:58.009587+00:00"
+}

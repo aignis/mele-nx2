@@ -1,0 +1,38 @@
+[
+  {
+    "name": "sw_libc_shims.o",
+    "before": {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/sw_libc_shims.o",
+      "sha256": "62920b28d275d58d3aef323ceb23bf3c979ace8ad924c171355e7aabf4ce5570",
+      "bytes": 829792
+    },
+    "after": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/hle-indexed-133/ON-sw_libc_shims.o",
+      "sha256": "f2041a62a4c5326f6430799243a68dced6d0a5a99a5625dee3aac96282ca3cc6",
+      "bytes": 830248
+    },
+    "receipt": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/hle-indexed-133/shim-compile-receipt.json",
+      "sha256": "117a1010cb9a79d00e1eb9130a3a393db6b50f7dad47bc591b429d6d625812e0",
+      "bytes": 6771
+    }
+  },
+  {
+    "name": "lift_dispatch.o",
+    "before": {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/lift_dispatch.o",
+      "sha256": "056fcc88283b6d9b885f15fcaa5aebbd53d0240f27442f84b952c2cf8eefa437",
+      "bytes": 77248
+    },
+    "after": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/hle-indexed-133/ON-lift_dispatch.o",
+      "sha256": "bd075d7fe6e430a4e71c9b7fa87ef8f411b7003fd20002f904620135631b912d",
+      "bytes": 77432
+    },
+    "receipt": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/hle-indexed-133/dispatch-compile-receipt.json",
+      "sha256": "7c6b65984f4cbe6fa00b8b8ab71ff37a3b22b8074956698fb095548f383fce33",
+      "bytes": 6691
+    }
+  }
+]

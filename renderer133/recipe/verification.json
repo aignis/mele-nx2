@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "changed_vs_blocked": [
+    "src__video_core__buffer_cache__buffer.cpp.o"
+  ],
+  "unchanged": 186,
+  "protected_sources": "byte-identical including t514_budget.h",
+  "tests": "ASan UBSan; same-thread lock, other-thread lock, 100000 concurrent attempts, diagnostic OFF"
+}

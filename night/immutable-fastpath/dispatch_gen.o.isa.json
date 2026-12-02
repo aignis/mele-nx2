@@ -1,0 +1,11 @@
+{
+  "decoded_words": 77,
+  "executable_sections": [
+    "Disassembly of section .text.recomp_lookup_guest:"
+  ],
+  "mode": "full llvm-objdump -d; no symbol/address filter",
+  "elf": "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath/dispatch_gen.o",
+  "prohibited": [],
+  "observed_sme_sve": [],
+  "note": "Compare guarded libgcc and unwinder cntd instructions against accepted 08; five unwinder cntd have no proven guard."
+}

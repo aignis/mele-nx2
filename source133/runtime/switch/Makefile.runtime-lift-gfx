@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: MIT
+# runtime-lift with the GFX render-job variant: every VideoOut flip of the lifted guest becomes a render job
+# (lift_render_job.o), replayed by the renderer/replay renderer (libgcn_recompiler, OunceVK) and shown with
+# switch_present_loop. Thin wrapper: all the logic is in Makefile.runtime-lift behind GFX=1, which is off by
+# default (a plain `make -f Makefile.runtime-lift` is unchanged).
+# Needs build-gcnlib/libgcn_recompiler.a (make -f Makefile.gcnlib -j8; or GCNLIB_DIR=<dir>).
+#   source /opt/devkitpro/devkita64.sh
+#   NORING=1 DEFINES=-DLIFT_NOLOG LIFT_OBJ_DIR=lift-elf-noflagm2 GFX_TARGET=runtime-lift-c42-toc-gfx \
+#       make -f Makefile.runtime-lift-gfx            -> dist/runtime-lift-c42-toc-gfx.nro
+GFX := 1
+export GFX
+include $(dir $(lastword $(MAKEFILE_LIST)))Makefile.runtime-lift

@@ -1,0 +1,15 @@
+{
+  "commit": "7c3b37d140811266a924b5d05f9dce9c94e55c42",
+  "parent": "cfb966e03a5087e848998651fd24b94600755dc1",
+  "files": [
+    "preflight.py",
+    "control-inputs133.json",
+    "abi-evidence.json",
+    "recipe-snapshot.json",
+    "preflight.json"
+  ],
+  "branches": [
+    "e2/t1895-hle-indexed133-preflight",
+    "entrega/1895-hle-indexed133-preflight"
+  ]
+}

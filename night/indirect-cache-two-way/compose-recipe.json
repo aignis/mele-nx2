@@ -1,0 +1,49 @@
+{
+  "task": "T1870",
+  "interface": "indirect-cache-two-way-compose-v1",
+  "status": "OBJECTS_READY_SOA_ISOLATED_BANKS_PASS",
+  "objects_ready": true,
+  "global_pass": false,
+  "parent": "out/night-20261201/I07-hit-prologue/verification.json",
+  "parent_source": "out/night-20261201/indirect-hit-prologue/candidate.S",
+  "parent_source_sha256": "de4740df1c5bf644831d4317d33fdf4c0977d18d5e555dd740cfa418c72b56f1",
+  "activation": "LIFT_INDIRECT_TWO_WAY default0, build-only; active only packed=1, HIT_PROLOGUE=1, STATS undefined; otherwise exact I07 path",
+  "layout": "SoA primary[2048] then secondary[2048], 32768 bytes, alignment64; primary same13 lookup instructions, mask2047 only; secondary out-of-line recomputes index",
+  "allowed_substitution": "bare_dispatch_guest.o only; NOT COMPOSED",
+  "scope": "Isolated objects/ABI banks only. No link, NRO, FTP or SD; preserve I06/I07 binaries",
+  "gain": "UNKNOWN; primary13 exact, secondary21 after key mismatch; no physical distribution/timing claim",
+  "utc": "2026-12-02T04:52:17.797155+00:00",
+  "delivery_classification": "PARTIAL_DIAGNOSTIC",
+  "source_commit": "0a2d90df2e1c14bb6c032e07c089b08b14d89fc7",
+  "substitution": [
+    {
+      "name": "bare_dispatch_guest.o",
+      "before": {
+        "path": "out/night-20261201/indirect-hit-prologue/ON.o",
+        "sha256": "e4d336e7904bacd30ef1f50a2e23b0d4ba2ec5cebd33c63ec265373653f22d5b"
+      },
+      "after": {
+        "path": "out/night-20261201/indirect-cache-two-way/ON.o",
+        "sha256": "62aa04a3dd5f80d56e7f261a56f4d785440a3d1a3d7c1434b1d5796f0c1ee0e3"
+      },
+      "receipt": "out/night-20261201/indirect-cache-two-way/ON.receipt.json"
+    }
+  ],
+  "evidence": {
+    "bank-results.json": "abb8b34524f712f9e894ca1ba152bcdff94cedced959fff8263a25bced324442",
+    "boundary-results.json": "79cba7731b41666354e446d8712e2a2b6e284c9731e27c940bc08b4cfa9ba374",
+    "resolver-results.json": "f38fcaca054f8948b19d92166c6205c1b9c21d26cfc55231d6ae9836e0fcfa81",
+    "emitted-counts.json": "234aab7cdb98d5aa09783c35a224c699c38a5b111d5139548525dbc260e93dbd",
+    "stack-cfg.json": "21fc08f2a6ea07a8473c5489ed3b5a996b7485dff76d725b5f4c8f153b41a5a9",
+    "publication-model.json": "311b64c3acf95a3694b28e330c708b547ade22f6913bb2b791d11dd685858404",
+    "object-equivalence.json": "81f2054c5f7f0fba070059cc9b7ccdfc6a09284f9fb542de48f9bc790bbb5dde",
+    "ON.isa.json": "fd22535c3411899c364e1aeb52eba2c63b4d979aad2a5e9f93deb95e950f218a"
+  },
+  "limits": [
+    "No link/NRO/FTP/SD; both I06/I07 retained",
+    "Real-provider banks Linux/QEMU and Linux TLS; Switch object instructions/ISA checked separately",
+    "Ranges bank uses inherited I02 rows as numeric vectors, not final I07 mapping proof",
+    "No physical async preemption/exception run; unchanged16-byte spill and full-context-resume contract inherited",
+    "Final full ELF ISA/startup/lifetime/row bounds/check_nro/independent review remain later gates; global_pass=false"
+  ]
+}

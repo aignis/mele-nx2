@@ -1,0 +1,843 @@
+[2026-12-01 16:52:06.528] [t8] [info ] [Render.Vulkan] <Info> (T8Main) vk_platform.cpp:194 CreateInstance: Creating vulkan instance
+[2026-12-01 16:52:06.531] [t8] [error] [Render.Vulkan] <Error> (T8Main) vk_platform.cpp:162 GetInstanceLayers: Failed to query layer properties: Success
+[2026-12-01 16:52:06.535] [t8] [info ] [Render.Vulkan] <Info> (T8Main) vk_platform.cpp:234 CreateInstance: Enabled instance extensions: VK_NN_vi_surface, VK_KHR_surface, VK_EXT_debug_utils
+[2026-12-01 16:52:06.538] [t8] [info ] [Render.Vulkan] <Info> (T8Main) vk_platform.cpp:235 CreateInstance: Enabled instance layers: 
+[2026-12-01 16:52:06.568] [t8] [info ] [Render.Vulkan] <Info> (T8Main) vk_instance.cpp:126 Instance: Found 1 physical devices
+[2026-12-01 16:52:06.572] [t8] [info ] [Render.Vulkan] <Info> (T8Main) vk_instance.cpp:748 CollectDeviceParameters: GPU_Vendor: NVK
+[2026-12-01 16:52:06.576] [t8] [info ] [Render.Vulkan] <Info> (T8Main) vk_instance.cpp:749 CollectDeviceParameters: GPU_Model: Switch 2 GPU (NVK model 0x808)
+[2026-12-01 16:52:06.580] [t8] [info ] [Render.Vulkan] <Info> (T8Main) vk_instance.cpp:750 CollectDeviceParameters: GPU_Integrated: Yes
+[2026-12-01 16:52:06.581] [t8] [info ] [Render.Vulkan] <Info> (T8Main) vk_instance.cpp:751 CollectDeviceParameters: GPU_Vulkan_Driver: NVK 26.2.2
+[2026-12-01 16:52:06.583] [t8] [info ] [Render.Vulkan] <Info> (T8Main) vk_instance.cpp:752 CollectDeviceParameters: GPU_Vulkan_Version: 1.4.0
+[2026-12-01 16:52:06.585] [t8] [info ] [Render.Vulkan] <Info> (T8Main) vk_instance.cpp:753 CollectDeviceParameters: GPU_Vulkan_Extensions: VK_KHR_8bit_storage, VK_KHR_16bit_storage, VK_KHR_bind_memory2, VK_KHR_buffer_device_address, VK_KHR_calibrated_timestamps, VK_KHR_copy_commands2, VK_KHR_create_renderpass2, VK_KHR_dedicated_allocation, VK_KHR_depth_stencil_resolve, VK_KHR_descriptor_update_template, VK_KHR_draw_indirect_count, VK_KHR_driver_properties, VK_KHR_dynamic_rendering, VK_KHR_dynamic_rendering_local_read, VK_KHR_format_feature_flags2, VK_KHR_get_memory_requirements2, VK_KHR_global_priority, VK_KHR_image_format_list, VK_KHR_imageless_framebuffer, VK_KHR_index_type_uint8, VK_KHR_line_rasterization, VK_KHR_load_store_op_none, VK_KHR_maintenance1, VK_KHR_maintenance2, VK_KHR_maintenance3, VK_KHR_maintenance4, VK_KHR_maintenance5, VK_KHR_maintenance6, VK_KHR_maintenance7, VK_KHR_map_memory2, VK_KHR_multiview, VK_KHR_pipeline_executable_properties, VK_KHR_pipeline_library, VK_KHR_push_descriptor, VK_KHR_sampler_mirror_clamp_to_edge, VK_KHR_sampler_ycbcr_conversion, VK_KHR_separate_depth_stencil_layouts, VK_KHR_shader_atomic_int64, VK_KHR_shader_draw_parameters, VK_KHR_shader_expect_assume, VK_KHR_shader_float16_int8, VK_KHR_shader_float_controls, VK_KHR_shader_float_controls2, VK_KHR_shader_integer_dot_product, VK_KHR_shader_non_semantic_info, VK_KHR_shader_subgroup_extended_types, VK_KHR_shader_subgroup_rotate, VK_KHR_shader_subgroup_uniform_control_flow, VK_KHR_shader_terminate_invocation, VK_KHR_spirv_1_4, VK_KHR_storage_buffer_storage_class, VK_KHR_swapchain, VK_KHR_synchronization2, VK_KHR_timeline_semaphore, VK_KHR_uniform_buffer_standard_layout, VK_KHR_variable_pointers, VK_KHR_vertex_attribute_divisor, VK_KHR_vulkan_memory_model, VK_KHR_zero_initialize_workgroup_memory, VK_EXT_attachment_feedback_loop_layout, VK_EXT_border_color_swizzle, VK_EXT_calibrated_timestamps, VK_EXT_color_write_enable, VK_EXT_conditional_rendering, VK_EXT_conservative_rasterization, VK_EXT_custom_border_color, VK_EXT_depth_bias_control, VK_EXT_depth_clip_enable, VK_EXT_descriptor_indexing, VK_EXT_dynamic_rendering_unused_attachments, VK_EXT_extended_dynamic_state, VK_EXT_extended_dynamic_state2, VK_EXT_extended_dynamic_state3, VK_EXT_external_memory_host, VK_EXT_global_priority, VK_EXT_global_priority_query, VK_EXT_graphics_pipeline_library, VK_EXT_host_image_copy, VK_EXT_host_query_reset, VK_EXT_image_robustness, VK_EXT_index_type_uint8, VK_EXT_inline_uniform_block, VK_EXT_line_rasterization, VK_EXT_multi_draw, VK_EXT_non_seamless_cube_map, VK_EXT_pipeline_creation_cache_control, VK_EXT_pipeline_robustness, VK_EXT_private_data, VK_EXT_provoking_vertex, VK_EXT_robustness2, VK_EXT_sample_locations, VK_EXT_sampler_filter_minmax, VK_EXT_scalar_block_layout, VK_EXT_separate_stencil_usage, VK_EXT_shader_atomic_float, VK_EXT_shader_demote_to_helper_invocation, VK_EXT_shader_image_atomic_int64, VK_EXT_shader_module_identifier, VK_EXT_shader_viewport_index_layer, VK_EXT_subgroup_size_control, VK_EXT_texel_buffer_alignment, VK_EXT_tooling_info, VK_EXT_transform_feedback, VK_EXT_vertex_attribute_divisor, VK_EXT_vertex_input_dynamic_state
+[2026-12-01 16:52:06.590] [t8] [info ] [Render.Vulkan] <Info> (T8Main) vk_instance.cpp:238 CreateDevice: Physical device subgroup size 32
+[2026-12-01 16:52:06.592] [t8] [info ] [Render.Vulkan] <Info> (T8Main) vk_instance.cpp:252 lambda: Enabling extension: VK_KHR_swapchain
+[2026-12-01 16:52:06.594] [t8] [info ] [Render.Vulkan] <Info> (T8Main) vk_instance.cpp:252 lambda: Enabling extension: VK_KHR_push_descriptor
+[2026-12-01 16:52:06.596] [t8] [info ] [Render.Vulkan] <Info> (T8Main) vk_instance.cpp:252 lambda: Enabling extension: VK_EXT_vertex_attribute_divisor
+[2026-12-01 16:52:06.599] [t8] [info ] [Render.Vulkan] <Info> (T8Main) vk_instance.cpp:252 lambda: Enabling extension: VK_EXT_robustness2
+[2026-12-01 16:52:06.603] [t8] [warn ] [Render.Vulkan] <Warning> (T8Main) vk_instance.cpp:257 lambda: Extension VK_EXT_device_fault unavailable.
+[2026-12-01 16:52:06.606] [t8] [warn ] [Render.Vulkan] <Warning> (T8Main) vk_instance.cpp:257 lambda: Extension VK_NV_device_diagnostic_checkpoints unavailable.
+[2026-12-01 16:52:06.609] [t8] [info ] [Render.Vulkan] <Info> (T8Main) vk_instance.cpp:252 lambda: Enabling extension: VK_EXT_external_memory_host
+[2026-12-01 16:52:06.612] [t8] [warn ] [Render.Vulkan] <Warning> (T8Main) vk_instance.cpp:257 lambda: Extension VK_KHR_maintenance8 unavailable.
+[2026-12-01 16:52:06.615] [t8] [info ] [Render.Vulkan] <Info> (T8Main) vk_instance.cpp:252 lambda: Enabling extension: VK_EXT_attachment_feedback_loop_layout
+[2026-12-01 16:52:06.618] [t8] [warn ] [Render.Vulkan] <Warning> (T8Main) vk_instance.cpp:257 lambda: Extension VK_EXT_attachment_feedback_loop_dynamic_state unavailable.
+[2026-12-01 16:52:06.622] [t8] [warn ] [Render.Vulkan] <Warning> (T8Main) vk_instance.cpp:257 lambda: Extension VK_EXT_depth_range_unrestricted unavailable.
+[2026-12-01 16:52:06.627] [t8] [info ] [Render.Vulkan] <Info> (T8Main) vk_instance.cpp:252 lambda: Enabling extension: VK_EXT_extended_dynamic_state3
+[2026-12-01 16:52:06.629] [t8] [info ] [Render.Vulkan] <Info> (T8Main) vk_instance.cpp:313 CreateDevice: - extendedDynamicState3ColorWriteMask: 1
+[2026-12-01 16:52:06.631] [t8] [info ] [Render.Vulkan] <Info> (T8Main) vk_instance.cpp:252 lambda: Enabling extension: VK_EXT_custom_border_color
+[2026-12-01 16:52:06.633] [t8] [warn ] [Render.Vulkan] <Warning> (T8Main) vk_instance.cpp:257 lambda: Extension VK_EXT_depth_clip_control unavailable.
+[2026-12-01 16:52:06.635] [t8] [info ] [Render.Vulkan] <Info> (T8Main) vk_instance.cpp:252 lambda: Enabling extension: VK_EXT_depth_clip_enable
+[2026-12-01 16:52:06.637] [t8] [info ] [Render.Vulkan] <Info> (T8Main) vk_instance.cpp:252 lambda: Enabling extension: VK_EXT_vertex_input_dynamic_state
+[2026-12-01 16:52:06.639] [t8] [warn ] [Render.Vulkan] <Warning> (T8Main) vk_instance.cpp:257 lambda: Extension VK_EXT_primitive_topology_list_restart unavailable.
+[2026-12-01 16:52:06.642] [t8] [warn ] [Render.Vulkan] <Warning> (T8Main) vk_instance.cpp:257 lambda: Extension VK_AMD_shader_explicit_vertex_parameter unavailable.
+[2026-12-01 16:52:06.644] [t8] [warn ] [Render.Vulkan] <Warning> (T8Main) vk_instance.cpp:257 lambda: Extension VK_KHR_fragment_shader_barycentric unavailable.
+[2026-12-01 16:52:06.647] [t8] [info ] [Render.Vulkan] <Info> (T8Main) vk_instance.cpp:252 lambda: Enabling extension: VK_EXT_provoking_vertex
+[2026-12-01 16:52:06.650] [t8] [warn ] [Render.Vulkan] <Warning> (T8Main) vk_instance.cpp:257 lambda: Extension VK_EXT_shader_stencil_export unavailable.
+[2026-12-01 16:52:06.652] [t8] [warn ] [Render.Vulkan] <Warning> (T8Main) vk_instance.cpp:257 lambda: Extension VK_AMD_shader_image_load_store_lod unavailable.
+[2026-12-01 16:52:06.655] [t8] [warn ] [Render.Vulkan] <Warning> (T8Main) vk_instance.cpp:257 lambda: Extension VK_AMD_gcn_shader unavailable.
+[2026-12-01 16:52:06.658] [t8] [warn ] [Render.Vulkan] <Warning> (T8Main) vk_instance.cpp:257 lambda: Extension VK_AMD_shader_trinary_minmax unavailable.
+[2026-12-01 16:52:06.661] [t8] [warn ] [Render.Vulkan] <Warning> (T8Main) vk_instance.cpp:257 lambda: Extension VK_NV_framebuffer_mixed_samples unavailable.
+[2026-12-01 16:52:06.666] [t8] [warn ] [Render.Vulkan] <Warning> (T8Main) vk_instance.cpp:257 lambda: Extension VK_AMD_mixed_attachment_samples unavailable.
+[2026-12-01 16:52:06.668] [t8] [info ] [Render.Vulkan] <Info> (T8Main) vk_instance.cpp:252 lambda: Enabling extension: VK_EXT_shader_atomic_float
+[2026-12-01 16:52:06.670] [t8] [warn ] [Render.Vulkan] <Warning> (T8Main) vk_instance.cpp:257 lambda: Extension VK_EXT_shader_atomic_float2 unavailable.
+[2026-12-01 16:52:06.673] [t8] [warn ] [Render.Vulkan] <Warning> (T8Main) vk_instance.cpp:257 lambda: Extension VK_KHR_workgroup_memory_explicit_layout unavailable.
+[2026-12-01 16:52:06.675] [t8] [warn ] [Render.Vulkan] <Warning> (T8Main) vk_instance.cpp:257 lambda: Extension VK_EXT_image_2d_view_of_3d unavailable.
+[2026-12-01 16:52:06.678] [t8] [warn ] [Render.Vulkan] <Warning> (T8Main) vk_instance.cpp:257 lambda: Extension VK_EXT_image_view_min_lod unavailable.
+[2026-12-01 16:52:06.680] [t8] [warn ] [Render.Vulkan] <Warning> (T8Main) vk_instance.cpp:257 lambda: Extension VK_EXT_memory_budget unavailable.
+[2026-12-01 16:52:06.723] [t8] [info ] [Render.Vulkan] <Info> (T8Main) vk_instance.cpp:811 CollectImageFormatInfo: Block Texel View support: Yes
+[2026-12-01 16:52:06.724] [t8] [warn ] [Render.Vulkan] <Warning> (T8Main) vk_instance.cpp:817 CollectImageFormatInfo: Surface format data_format=1, number_format=9 is not fully supported (vk_format=R8Srgb, missing features={ ColorAttachment })
+[2026-12-01 16:52:06.726] [t8] [warn ] [Render.Vulkan] <Warning> (T8Main) vk_instance.cpp:817 CollectImageFormatInfo: Surface format data_format=3, number_format=9 is not fully supported (vk_format=R8G8Srgb, missing features={ SampledImage | ColorAttachment | TransferSrc | TransferDst })
+[2026-12-01 16:52:06.728] [t8] [warn ] [Render.Vulkan] <Warning> (T8Main) vk_instance.cpp:817 CollectImageFormatInfo: Surface format data_format=9, number_format=1 is not fully supported (vk_format=A2B10G10R10SnormPack32, missing features={ SampledImage | StorageImage | ColorAttachment | TransferSrc | TransferDst | StorageReadWithoutFormat | StorageWriteWithoutFormat })
+[2026-12-01 16:52:06.730] [t8] [warn ] [Render.Vulkan] <Warning> (T8Main) vk_instance.cpp:817 CollectImageFormatInfo: Surface format data_format=9, number_format=5 is not fully supported (vk_format=A2B10G10R10SintPack32, missing features={ SampledImage | StorageImage | ColorAttachment | TransferSrc | TransferDst | StorageReadWithoutFormat | StorageWriteWithoutFormat })
+[2026-12-01 16:52:06.733] [t8] [warn ] [Render.Vulkan] <Warning> (T8Main) vk_instance.cpp:817 CollectImageFormatInfo: Surface format data_format=13, number_format=4 is not fully supported (vk_format=R32G32B32Uint, missing features={ SampledImage | TransferSrc | TransferDst })
+[2026-12-01 16:52:06.735] [t8] [warn ] [Render.Vulkan] <Warning> (T8Main) vk_instance.cpp:817 CollectImageFormatInfo: Surface format data_format=13, number_format=5 is not fully supported (vk_format=R32G32B32Sint, missing features={ SampledImage | TransferSrc | TransferDst })
+[2026-12-01 16:52:06.738] [t8] [warn ] [Render.Vulkan] <Warning> (T8Main) vk_instance.cpp:817 CollectImageFormatInfo: Surface format data_format=13, number_format=7 is not fully supported (vk_format=R32G32B32Sfloat, missing features={ SampledImage | TransferSrc | TransferDst })
+[2026-12-01 16:52:06.741] [t8] [warn ] [Render.Vulkan] <Warning> (T8Main) vk_instance.cpp:817 CollectImageFormatInfo: Surface format data_format=16, number_format=0 is not fully supported (vk_format=R5G6B5UnormPack16, missing features={ StorageImage | StorageReadWithoutFormat | StorageWriteWithoutFormat })
+[2026-12-01 16:52:06.744] [t8] [warn ] [Render.Vulkan] <Warning> (T8Main) vk_instance.cpp:817 CollectImageFormatInfo: Surface format data_format=17, number_format=0 is not fully supported (vk_format=A1R5G5B5UnormPack16, missing features={ StorageImage | StorageReadWithoutFormat | StorageWriteWithoutFormat })
+[2026-12-01 16:52:06.747] [t8] [warn ] [Render.Vulkan] <Warning> (T8Main) vk_instance.cpp:817 CollectImageFormatInfo: Surface format data_format=18, number_format=0 is not fully supported (vk_format=R5G5B5A1UnormPack16, missing features={ SampledImage | StorageImage | ColorAttachment | TransferSrc | TransferDst | StorageReadWithoutFormat | StorageWriteWithoutFormat })
+[2026-12-01 16:52:06.752] [t8] [warn ] [Render.Vulkan] <Warning> (T8Main) vk_instance.cpp:817 CollectImageFormatInfo: Surface format data_format=19, number_format=0 is not fully supported (vk_format=B4G4R4A4UnormPack16, missing features={ StorageImage | ColorAttachment | StorageReadWithoutFormat | StorageWriteWithoutFormat })
+[2026-12-01 16:52:06.754] [t8] [warn ] [Render.Vulkan] <Warning> (T8Main) vk_instance.cpp:827 CollectImageFormatInfo: Depth format z_format=1, stencil_format=1 is not fully supported (vk_format=D16UnormS8Uint, missing features={ DepthStencilAttachment })
+[2026-12-01 16:52:07.189] [t8] [info ] [Render.Vulkan] <Info> (T8Main) t351_host_import.h:31 lambda: T351_HOST_IMPORT success=1 step=complete VkResult=0 ptr=0x46bb800000 size=3758096384 host_alignment=4096 maxBufferSize=4294967296 maxMemoryAllocationSize=2147483648 req.size=3758096384 req.memoryTypeBits=0x7 hostPointerMemoryTypeBits=0x4 type_index=2
+
+[2026-12-01 16:52:07.335] [t8] [warn ] [Render.Vulkan] <Warning> (T8Main) vk_pipeline_cache.cpp:362 PipelineCache: Ignoring cache identity/size/read: vkpc.bin
+[2026-12-01 16:52:07.371] [t8] [info ] [Render] <Info> (T8Main) vk_pipeline_serialization.cpp:412 WarmUp: Preloaded 0 pipelines
+[2026-12-01 16:52:10.626] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling cs shader 0x53f1d333 
+[2026-12-01 16:52:10.646] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:439 GetComputePipeline: Compiling compute pipeline 0x53f935815df
+[2026-12-01 16:52:10.717] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:182 GetTilingPipeline: Compiling shader Thin1DThin_8 detiler
+[2026-12-01 16:52:10.763] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define BITS_PER_PIXEL=8
+[2026-12-01 16:52:10.769] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define NUM_SAMPLES=1
+[2026-12-01 16:52:10.791] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define ARRAY_MODE=2
+[2026-12-01 16:52:10.801] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define MICRO_TILE_MODE=1
+[2026-12-01 16:52:10.847] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define MICRO_TILE_THICKNESS=1
+[2026-12-01 16:52:10.898] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling cs shader 0x931fd64a 
+[2026-12-01 16:52:10.924] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:439 GetComputePipeline: Compiling compute pipeline 0x93237d1c157
+[2026-12-01 16:52:10.986] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:182 GetTilingPipeline: Compiling shader Thin1DThin_16 detiler
+[2026-12-01 16:52:11.019] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define BITS_PER_PIXEL=16
+[2026-12-01 16:52:11.034] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define NUM_SAMPLES=1
+[2026-12-01 16:52:11.044] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define ARRAY_MODE=2
+[2026-12-01 16:52:11.054] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define MICRO_TILE_MODE=1
+[2026-12-01 16:52:11.067] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define MICRO_TILE_THICKNESS=1
+[2026-12-01 16:52:11.106] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling cs shader 0x50707da1 
+[2026-12-01 16:52:11.124] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:439 GetComputePipeline: Compiling compute pipeline 0x507fb68ec32
+[2026-12-01 16:52:11.144] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling cs shader 0x6fda3731 
+[2026-12-01 16:52:11.166] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:439 GetComputePipeline: Compiling compute pipeline 0x6fe27721a1d
+[2026-12-01 16:52:11.205] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling cs shader 0x3216031a 
+[2026-12-01 16:52:11.220] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:439 GetComputePipeline: Compiling compute pipeline 0x322339c7af0
+[2026-12-01 16:52:11.244] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling cs shader 0x91e6c9d9 
+[2026-12-01 16:52:11.261] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:439 GetComputePipeline: Compiling compute pipeline 0x91f8215bf8f
+[2026-12-01 16:52:11.274] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling cs shader 0x93159b80 
+[2026-12-01 16:52:11.287] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:439 GetComputePipeline: Compiling compute pipeline 0x932923548f1
+[2026-12-01 16:52:11.309] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x47b697ae 
+[2026-12-01 16:52:11.315] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0x66955b0a 
+[2026-12-01 16:52:11.331] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x3d5d3ac577b6bb06
+[2026-12-01 16:52:11.384] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:182 GetTilingPipeline: Compiling shader Display2DThin_32 detiler
+[2026-12-01 16:52:11.388] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define BITS_PER_PIXEL=32
+[2026-12-01 16:52:11.397] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define NUM_SAMPLES=1
+[2026-12-01 16:52:11.408] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define ARRAY_MODE=4
+[2026-12-01 16:52:11.420] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define MICRO_TILE_MODE=0
+[2026-12-01 16:52:11.447] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define MICRO_TILE_THICKNESS=1
+[2026-12-01 16:52:11.461] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define PIPE_CONFIG=12
+[2026-12-01 16:52:11.467] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define BANK_WIDTH=1
+[2026-12-01 16:52:11.479] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define BANK_HEIGHT=1
+[2026-12-01 16:52:11.491] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define NUM_BANKS=16
+[2026-12-01 16:52:11.496] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define NUM_BANK_BITS=4
+[2026-12-01 16:52:11.501] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define TILE_SPLIT_BYTES=512
+[2026-12-01 16:52:11.513] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define MACRO_TILE_ASPECT=2
+[2026-12-01 16:54:20.566] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling cs shader 0xd0b46c74 
+[2026-12-01 16:54:20.576] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:439 GetComputePipeline: Compiling compute pipeline 0xd0b22be6cf4
+[2026-12-01 16:54:24.426] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling cs shader 0xb530d533 
+[2026-12-01 16:54:24.432] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:439 GetComputePipeline: Compiling compute pipeline 0xb5303ed623f
+[2026-12-01 16:54:24.454] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0x1b725f91 
+[2026-12-01 16:54:24.465] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xd820d2def1e72598
+[2026-12-01 16:54:24.517] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:182 GetTilingPipeline: Compiling shader Depth2DThin64_32 detiler
+[2026-12-01 16:54:24.523] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define BITS_PER_PIXEL=32
+[2026-12-01 16:54:24.528] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define NUM_SAMPLES=1
+[2026-12-01 16:54:24.535] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define ARRAY_MODE=4
+[2026-12-01 16:54:24.538] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define MICRO_TILE_MODE=2
+[2026-12-01 16:54:24.555] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define MICRO_TILE_THICKNESS=1
+[2026-12-01 16:54:24.563] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define PIPE_CONFIG=12
+[2026-12-01 16:54:24.567] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define BANK_WIDTH=1
+[2026-12-01 16:54:24.570] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define BANK_HEIGHT=4
+[2026-12-01 16:54:24.580] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define NUM_BANKS=16
+[2026-12-01 16:54:24.587] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define NUM_BANK_BITS=4
+[2026-12-01 16:54:24.594] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define TILE_SPLIT_BYTES=64
+[2026-12-01 16:54:24.598] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define MACRO_TILE_ASPECT=4
+[2026-12-01 16:54:24.621] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:182 GetTilingPipeline: Compiling shader Depth2DThin64_8 detiler
+[2026-12-01 16:54:24.623] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define BITS_PER_PIXEL=8
+[2026-12-01 16:54:24.626] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define NUM_SAMPLES=1
+[2026-12-01 16:54:24.630] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define ARRAY_MODE=4
+[2026-12-01 16:54:24.633] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define MICRO_TILE_MODE=2
+[2026-12-01 16:54:24.635] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define MICRO_TILE_THICKNESS=1
+[2026-12-01 16:54:24.638] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define PIPE_CONFIG=12
+[2026-12-01 16:54:24.642] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define BANK_WIDTH=1
+[2026-12-01 16:54:24.645] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define BANK_HEIGHT=4
+[2026-12-01 16:54:24.650] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define NUM_BANKS=16
+[2026-12-01 16:54:24.652] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define NUM_BANK_BITS=4
+[2026-12-01 16:54:24.655] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define TILE_SPLIT_BYTES=64
+[2026-12-01 16:54:24.657] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define MACRO_TILE_ASPECT=4
+[2026-12-01 16:54:24.661] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xdaf9dcb9 
+[2026-12-01 16:54:24.666] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0x8ee9762f 
+[2026-12-01 16:54:24.679] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x966fa44e98a47b49
+[2026-12-01 16:54:24.707] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:182 GetTilingPipeline: Compiling shader Thin1DThin_64 detiler
+[2026-12-01 16:54:24.710] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define BITS_PER_PIXEL=64
+[2026-12-01 16:54:24.714] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define NUM_SAMPLES=1
+[2026-12-01 16:54:24.718] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define ARRAY_MODE=2
+[2026-12-01 16:54:24.722] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define MICRO_TILE_MODE=1
+[2026-12-01 16:54:24.737] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define MICRO_TILE_THICKNESS=1
+[2026-12-01 16:54:24.751] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:182 GetTilingPipeline: Compiling shader Thin1DThin_128 detiler
+[2026-12-01 16:54:24.767] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define BITS_PER_PIXEL=128
+[2026-12-01 16:54:24.770] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define NUM_SAMPLES=1
+[2026-12-01 16:54:24.776] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define ARRAY_MODE=2
+[2026-12-01 16:54:24.781] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define MICRO_TILE_MODE=1
+[2026-12-01 16:54:24.790] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define MICRO_TILE_THICKNESS=1
+[2026-12-01 16:54:24.809] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:182 GetTilingPipeline: Compiling shader Thin2DThin_32 detiler
+[2026-12-01 16:54:24.813] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define BITS_PER_PIXEL=32
+[2026-12-01 16:54:24.818] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define NUM_SAMPLES=1
+[2026-12-01 16:54:24.821] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define ARRAY_MODE=4
+[2026-12-01 16:54:24.823] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define MICRO_TILE_MODE=1
+[2026-12-01 16:54:24.826] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define MICRO_TILE_THICKNESS=1
+[2026-12-01 16:54:24.829] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define PIPE_CONFIG=12
+[2026-12-01 16:54:24.834] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define BANK_WIDTH=1
+[2026-12-01 16:54:24.837] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define BANK_HEIGHT=1
+[2026-12-01 16:54:24.839] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define NUM_BANKS=16
+[2026-12-01 16:54:24.842] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define NUM_BANK_BITS=4
+[2026-12-01 16:54:24.845] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define TILE_SPLIT_BYTES=512
+[2026-12-01 16:54:24.849] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define MACRO_TILE_ASPECT=2
+[2026-12-01 16:54:24.866] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x6c7dff5a 
+[2026-12-01 16:54:24.873] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0x4793c34f 
+[2026-12-01 16:54:24.885] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xbff713a353402b98
+[2026-12-01 16:54:24.998] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:182 GetTilingPipeline: Compiling shader Thin1DThin_32 detiler
+[2026-12-01 16:54:25.013] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define BITS_PER_PIXEL=32
+[2026-12-01 16:54:25.023] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define NUM_SAMPLES=1
+[2026-12-01 16:54:25.032] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define ARRAY_MODE=2
+[2026-12-01 16:54:25.044] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define MICRO_TILE_MODE=1
+[2026-12-01 16:54:25.048] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define MICRO_TILE_THICKNESS=1
+[2026-12-01 16:54:25.059] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xb21f84dc 
+[2026-12-01 16:54:25.069] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0x4793c34f (permutation)
+[2026-12-01 16:54:25.087] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x17e75907e17887fb
+[2026-12-01 16:54:25.130] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xc8e490ab 
+[2026-12-01 16:54:25.151] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0x8ee9762f (permutation)
+[2026-12-01 16:54:25.159] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xd6ef8361372a1aeb
+[2026-12-01 16:54:25.217] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:182 GetTilingPipeline: Compiling shader Thin2DThin_32 tiler
+[2026-12-01 16:54:25.229] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define BITS_PER_PIXEL=32
+[2026-12-01 16:54:25.234] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define NUM_SAMPLES=1
+[2026-12-01 16:54:25.238] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define ARRAY_MODE=4
+[2026-12-01 16:54:25.242] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define MICRO_TILE_MODE=1
+[2026-12-01 16:54:25.252] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define MICRO_TILE_THICKNESS=1
+[2026-12-01 16:54:25.262] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define PIPE_CONFIG=12
+[2026-12-01 16:54:25.270] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define BANK_WIDTH=1
+[2026-12-01 16:54:25.274] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define BANK_HEIGHT=1
+[2026-12-01 16:54:25.277] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define NUM_BANKS=16
+[2026-12-01 16:54:25.293] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define NUM_BANK_BITS=4
+[2026-12-01 16:54:25.298] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define TILE_SPLIT_BYTES=512
+[2026-12-01 16:54:25.304] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define MACRO_TILE_ASPECT=2
+[2026-12-01 16:54:25.310] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define IS_TILER=1
+[2026-12-01 16:54:25.319] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0x6819693a 
+[2026-12-01 16:54:25.332] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xeea6853eb935087d
+[2026-12-01 16:54:25.370] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:182 GetTilingPipeline: Compiling shader Depth2DThin64_32 tiler
+[2026-12-01 16:54:25.380] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define BITS_PER_PIXEL=32
+[2026-12-01 16:54:25.387] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define NUM_SAMPLES=1
+[2026-12-01 16:54:25.391] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define ARRAY_MODE=4
+[2026-12-01 16:54:25.398] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define MICRO_TILE_MODE=2
+[2026-12-01 16:54:25.413] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define MICRO_TILE_THICKNESS=1
+[2026-12-01 16:54:25.416] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define PIPE_CONFIG=12
+[2026-12-01 16:54:25.420] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define BANK_WIDTH=1
+[2026-12-01 16:54:25.426] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define BANK_HEIGHT=4
+[2026-12-01 16:54:25.439] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define NUM_BANKS=16
+[2026-12-01 16:54:25.446] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define NUM_BANK_BITS=4
+[2026-12-01 16:54:25.454] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define TILE_SPLIT_BYTES=64
+[2026-12-01 16:54:25.456] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define MACRO_TILE_ASPECT=4
+[2026-12-01 16:54:25.458] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define IS_TILER=1
+[2026-12-01 16:54:25.466] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x192f1092 
+[2026-12-01 16:54:25.471] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0xbb1b33ec 
+[2026-12-01 16:54:25.482] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xf6c642948db032f1
+[2026-12-01 16:54:25.496] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0xd716c37 
+[2026-12-01 16:54:25.508] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xd5811116dba3643
+[2026-12-01 16:54:25.518] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xacf1fbf06fa26da5
+[2026-12-01 16:54:25.532] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xdb062a7c 
+[2026-12-01 16:54:25.540] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0xfe90e47d 
+[2026-12-01 16:54:25.552] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x88619cbfbc17b9a8
+[2026-12-01 16:54:25.567] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x93bf5665 
+[2026-12-01 16:54:25.587] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0xfe90e47d (permutation)
+[2026-12-01 16:54:25.595] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xb3288bd94e73d876
+[2026-12-01 16:54:25.625] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x103bc0aa 
+[2026-12-01 16:54:25.640] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0x78dd92db 
+[2026-12-01 16:54:25.650] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x318321574714ad40
+[2026-12-01 16:54:25.680] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x20d737ad 
+[2026-12-01 16:54:25.690] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0xcf8cb2ec 
+[2026-12-01 16:54:25.708] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x5d174f97d7b1ae02
+[2026-12-01 16:54:25.736] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xe41f0124 
+[2026-12-01 16:54:25.743] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0xa67b3327 
+[2026-12-01 16:54:25.751] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xcd18be600cd46c9
+[2026-12-01 16:54:25.775] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x146b86f0 
+[2026-12-01 16:54:25.796] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0x1a7701af 
+[2026-12-01 16:54:25.804] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xf4435d53f402ec0a
+[2026-12-01 16:54:25.838] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x5182ef5e 
+[2026-12-01 16:54:25.847] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0x6819693a (permutation)
+[2026-12-01 16:54:25.858] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xd62be0aea23ac855
+[2026-12-01 16:54:25.889] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:182 GetTilingPipeline: Compiling shader Thin2DThin_16 detiler
+[2026-12-01 16:54:25.900] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define BITS_PER_PIXEL=16
+[2026-12-01 16:54:25.906] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define NUM_SAMPLES=1
+[2026-12-01 16:54:25.911] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define ARRAY_MODE=4
+[2026-12-01 16:54:25.917] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define MICRO_TILE_MODE=1
+[2026-12-01 16:54:25.932] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define MICRO_TILE_THICKNESS=1
+[2026-12-01 16:54:25.939] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define PIPE_CONFIG=12
+[2026-12-01 16:54:25.944] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define BANK_WIDTH=1
+[2026-12-01 16:54:25.950] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define BANK_HEIGHT=2
+[2026-12-01 16:54:25.965] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define NUM_BANKS=16
+[2026-12-01 16:54:25.970] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define NUM_BANK_BITS=4
+[2026-12-01 16:54:25.984] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define TILE_SPLIT_BYTES=256
+[2026-12-01 16:54:25.989] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define MACRO_TILE_ASPECT=2
+[2026-12-01 16:54:25.999] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xc6174187 
+[2026-12-01 16:54:26.007] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0x6819693a (permutation)
+[2026-12-01 16:54:26.021] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x113103f90f30c171
+[2026-12-01 16:54:26.035] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0x89df4230 
+[2026-12-01 16:54:26.051] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x9b6b71eb71a7be47
+[2026-12-01 16:54:26.061] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling cs shader 0x9ff8f97b 
+[2026-12-01 16:54:26.081] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:439 GetComputePipeline: Compiling compute pipeline 0xa00a836402b
+[2026-12-01 16:54:26.091] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling cs shader 0xe90fe1fe 
+[2026-12-01 16:54:26.116] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:439 GetComputePipeline: Compiling compute pipeline 0xe9143e7b626
+[2026-12-01 16:54:26.157] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling cs shader 0xcddb95e0 
+[2026-12-01 16:54:26.168] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:439 GetComputePipeline: Compiling compute pipeline 0xcdea9a8a6f7
+[2026-12-01 16:54:26.203] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:182 GetTilingPipeline: Compiling shader Thin2DThin_8 detiler
+[2026-12-01 16:54:26.209] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define BITS_PER_PIXEL=8
+[2026-12-01 16:54:26.215] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define NUM_SAMPLES=1
+[2026-12-01 16:54:26.222] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define ARRAY_MODE=4
+[2026-12-01 16:54:26.236] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define MICRO_TILE_MODE=1
+[2026-12-01 16:54:26.246] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define MICRO_TILE_THICKNESS=1
+[2026-12-01 16:54:26.251] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define PIPE_CONFIG=12
+[2026-12-01 16:54:26.260] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define BANK_WIDTH=1
+[2026-12-01 16:54:26.265] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define BANK_HEIGHT=4
+[2026-12-01 16:54:26.280] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define NUM_BANKS=16
+[2026-12-01 16:54:26.287] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define NUM_BANK_BITS=4
+[2026-12-01 16:54:26.298] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define TILE_SPLIT_BYTES=256
+[2026-12-01 16:54:26.303] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define MACRO_TILE_ASPECT=4
+[2026-12-01 16:54:26.329] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x854dc22a 
+[2026-12-01 16:54:26.342] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0x66955b0a (permutation)
+[2026-12-01 16:54:26.350] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x845d10c50965a9ad
+[2026-12-01 16:54:26.370] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x7a135772 
+[2026-12-01 16:54:26.383] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0x52aa86ea 
+[2026-12-01 16:54:26.396] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x2a5561efdd698c05
+[2026-12-01 16:54:26.417] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x3841aebd 
+[2026-12-01 16:54:26.433] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0x52aa86ea (permutation)
+[2026-12-01 16:54:26.440] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x625163067405741f
+[2026-12-01 16:54:26.464] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xc6c8b1f2 
+[2026-12-01 16:54:26.482] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0x52aa86ea (permutation)
+[2026-12-01 16:54:26.491] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xeb4133cf62ac05e4
+[2026-12-01 16:54:26.513] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xe5ce543c 
+[2026-12-01 16:54:26.530] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x5c45721606c7e471
+[2026-12-01 16:54:26.549] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x46ce87d4 
+[2026-12-01 16:54:26.565] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x2b15f7771f219267
+[2026-12-01 16:54:26.601] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x332639ad 
+[2026-12-01 16:54:26.619] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0x53afe809 
+[2026-12-01 16:54:26.626] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xb2dfbcb2c617a2ae
+[2026-12-01 16:54:26.664] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:182 GetTilingPipeline: Compiling shader Thin2DThin_64 detiler
+[2026-12-01 16:54:26.674] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define BITS_PER_PIXEL=64
+[2026-12-01 16:54:26.680] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define NUM_SAMPLES=1
+[2026-12-01 16:54:26.685] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define ARRAY_MODE=4
+[2026-12-01 16:54:26.691] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define MICRO_TILE_MODE=1
+[2026-12-01 16:54:26.707] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define MICRO_TILE_THICKNESS=1
+[2026-12-01 16:54:26.710] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define PIPE_CONFIG=12
+[2026-12-01 16:54:26.715] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define BANK_WIDTH=1
+[2026-12-01 16:54:26.719] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define BANK_HEIGHT=1
+[2026-12-01 16:54:26.730] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define NUM_BANKS=16
+[2026-12-01 16:54:26.737] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define NUM_BANK_BITS=4
+[2026-12-01 16:54:26.742] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define TILE_SPLIT_BYTES=1024
+[2026-12-01 16:54:26.747] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define MACRO_TILE_ASPECT=2
+[2026-12-01 16:54:26.774] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:182 GetTilingPipeline: Compiling shader Thin2DThin_64 tiler
+[2026-12-01 16:54:26.780] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define BITS_PER_PIXEL=64
+[2026-12-01 16:54:26.785] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define NUM_SAMPLES=1
+[2026-12-01 16:54:26.800] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define ARRAY_MODE=4
+[2026-12-01 16:54:26.806] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define MICRO_TILE_MODE=1
+[2026-12-01 16:54:26.810] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define MICRO_TILE_THICKNESS=1
+[2026-12-01 16:54:26.815] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define PIPE_CONFIG=12
+[2026-12-01 16:54:26.822] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define BANK_WIDTH=1
+[2026-12-01 16:54:26.836] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define BANK_HEIGHT=1
+[2026-12-01 16:54:26.841] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define NUM_BANKS=16
+[2026-12-01 16:54:26.847] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define NUM_BANK_BITS=4
+[2026-12-01 16:54:26.853] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define TILE_SPLIT_BYTES=1024
+[2026-12-01 16:54:26.862] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define MACRO_TILE_ASPECT=2
+[2026-12-01 16:54:26.873] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) tile_manager.cpp:184 GetTilingPipeline: #define IS_TILER=1
+[2026-12-01 16:54:26.882] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x8732f023 
+[2026-12-01 16:54:26.888] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0x6819693a (permutation)
+[2026-12-01 16:54:26.908] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x2dfed716145e0f40
+[2026-12-01 16:54:26.925] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x838d6712 
+[2026-12-01 16:54:26.934] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0xdcbc5c98 
+[2026-12-01 16:54:26.942] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x3b95cd29b73261d9
+[2026-12-01 16:54:26.976] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xca7ba686 
+[2026-12-01 16:54:26.992] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0x1925a328 
+[2026-12-01 16:54:27.008] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xba3146faa09729ea
+[2026-12-01 16:54:27.036] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x9bd4410a 
+[2026-12-01 16:54:27.045] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0x716e683 
+[2026-12-01 16:54:27.053] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x9e7ff05b3c477e97
+[2026-12-01 16:54:27.097] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x8ee39732 
+[2026-12-01 16:54:27.109] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0x716e683 (permutation)
+[2026-12-01 16:54:27.121] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x60dce8a6a351c8c9
+[2026-12-01 16:54:27.138] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xf6ed4e18 
+[2026-12-01 16:54:27.159] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xbc20bfa1c12cea0c
+[2026-12-01 16:54:27.175] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xc8992885 
+[2026-12-01 16:54:27.189] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0x16f32803 
+[2026-12-01 16:54:27.195] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x52cf97e0cac95809
+[2026-12-01 16:54:27.222] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xcd340a06 
+[2026-12-01 16:54:27.247] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xc34a1014474e9db0
+[2026-12-01 16:54:27.269] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x3b22c06a 
+[2026-12-01 16:54:27.279] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0xffc6b339 
+[2026-12-01 16:54:27.293] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x5c3358798553b14c
+[2026-12-01 16:54:27.327] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling cs shader 0x9dd52a7e 
+[2026-12-01 16:54:27.333] [t8] [warn ] [Render.Vulkan] <Warning> (shadPS4:GpuCommandProcessor) emit_spirv.cpp:467 lambda: Float16 denorm flushing is not supported by the GPU
+[2026-12-01 16:54:27.342] [t8] [warn ] [Render.Vulkan] <Warning> (shadPS4:GpuCommandProcessor) emit_spirv.cpp:476 lambda: Float64 denorm flushing is not supported by the GPU
+[2026-12-01 16:54:27.352] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:439 GetComputePipeline: Compiling compute pipeline 0x9dd6769861e
+[2026-12-01 16:54:27.376] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling cs shader 0xdff1ab4 
+[2026-12-01 16:54:27.391] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:439 GetComputePipeline: Compiling compute pipeline 0xe09d3db1d0
+[2026-12-01 16:54:27.415] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling cs shader 0xaca48bc2 
+[2026-12-01 16:54:27.429] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:439 GetComputePipeline: Compiling compute pipeline 0xaca5d1969b7
+[2026-12-01 16:54:27.447] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling cs shader 0x55031cc 
+[2026-12-01 16:54:27.464] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:439 GetComputePipeline: Compiling compute pipeline 0x55a4f90d19
+[2026-12-01 16:54:27.474] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x9a54cad0 
+[2026-12-01 16:54:27.483] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0x91c5ab05 
+[2026-12-01 16:54:27.500] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x8ab4094c073978f0
+[2026-12-01 16:54:27.507] [t8] [warn ] [Render.Vulkan] <Warning> (shadPS4:GpuCommandProcessor) vk_graphics_pipeline.cpp:317 GraphicsPipeline: Unimplemented use of min/max blend op with blend factor not equal to one.
+[2026-12-01 16:54:27.529] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xd0371f45 
+[2026-12-01 16:54:27.537] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0xab8284c1 
+[2026-12-01 16:54:27.551] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x6f7fc9c69592384b
+[2026-12-01 16:54:27.565] [t8] [warn ] [Render.Vulkan] <Warning> (shadPS4:GpuCommandProcessor) vk_graphics_pipeline.cpp:317 GraphicsPipeline: Unimplemented use of min/max blend op with blend factor not equal to one.
+[2026-12-01 16:54:27.586] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x8311b8b1 
+[2026-12-01 16:54:27.604] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0x64f4087a 
+[2026-12-01 16:54:27.619] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xae492db0b075fe88
+[2026-12-01 16:54:27.629] [t8] [warn ] [Render.Vulkan] <Warning> (shadPS4:GpuCommandProcessor) vk_graphics_pipeline.cpp:317 GraphicsPipeline: Unimplemented use of min/max blend op with blend factor not equal to one.
+[2026-12-01 16:54:27.682] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling cs shader 0x6b5a680 
+[2026-12-01 16:54:27.688] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:439 GetComputePipeline: Compiling compute pipeline 0x6bffbf72a1
+[2026-12-01 16:54:27.723] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x192f1092 (permutation)
+[2026-12-01 16:54:27.741] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xbe17182f2ac8c11
+[2026-12-01 16:54:27.767] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x22585f3 
+[2026-12-01 16:54:27.776] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0xa43adbb2 
+[2026-12-01 16:54:27.795] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x4a0f882cfd19916f
+[2026-12-01 16:54:27.800] [t8] [warn ] [Render.Vulkan] <Warning> (shadPS4:GpuCommandProcessor) vk_graphics_pipeline.cpp:317 GraphicsPipeline: Unimplemented use of min/max blend op with blend factor not equal to one.
+[2026-12-01 16:54:30.098] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x3233e5ee 
+[2026-12-01 16:54:30.113] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x60fa9a02186407ad
+[2026-12-01 16:54:30.141] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x3d2f0d0e 
+[2026-12-01 16:54:30.155] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xd1da6b77e44f1395
+[2026-12-01 16:54:30.168] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x11e86f9c 
+[2026-12-01 16:54:30.200] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xdb0fdfe9df9a67c8
+[2026-12-01 16:54:30.211] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x8e8dbcd1 
+[2026-12-01 16:54:30.234] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xd4309a842784287c
+[2026-12-01 16:54:30.252] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xef688264 
+[2026-12-01 16:54:30.274] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0xffc6b339 (permutation)
+[2026-12-01 16:54:30.283] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xaf8a837aaef94435
+[2026-12-01 16:54:38.082] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x54d9501e 
+[2026-12-01 16:54:38.086] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0x5d11ef6b 
+[2026-12-01 16:54:38.105] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x8943a653e6185dbc
+[2026-12-01 16:54:38.128] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xd0a762e4 
+[2026-12-01 16:54:38.144] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0x4793c34f (permutation)
+[2026-12-01 16:54:38.159] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x5fcb191484bcb471
+[2026-12-01 16:54:38.189] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xdf2b1932 
+[2026-12-01 16:54:38.211] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x5b9737515549a70
+[2026-12-01 16:54:38.233] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xbad2d8b7 
+[2026-12-01 16:54:38.265] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x6e8c4f0023550df
+[2026-12-01 16:54:38.307] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x9aad2c70 
+[2026-12-01 16:54:38.339] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xc3ed110cdaf69dd5
+[2026-12-01 16:54:38.378] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xe4a6561c 
+[2026-12-01 16:54:38.407] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0xabef8327 
+[2026-12-01 16:54:38.437] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x664a6385eceedae1
+[2026-12-01 16:54:38.484] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xeb86e2b 
+[2026-12-01 16:54:38.517] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0xffc6b339 (permutation)
+[2026-12-01 16:54:38.538] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xe25d7109ebd9bf9a
+[2026-12-01 16:54:38.562] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0x79641244 
+[2026-12-01 16:54:38.581] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x216ccd1d67fa2d42
+[2026-12-01 16:54:40.366] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x187329e5 
+[2026-12-01 16:54:40.370] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0x33fc4b17 
+[2026-12-01 16:54:40.390] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x2e5477bb006a9792
+[2026-12-01 16:54:40.393] [t8] [warn ] [Render.Vulkan] <Warning> (shadPS4:GpuCommandProcessor) vk_graphics_pipeline.cpp:317 GraphicsPipeline: Unimplemented use of min/max blend op with blend factor not equal to one.
+[2026-12-01 16:54:42.751] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xa333802739a5cbad
+[2026-12-01 16:54:42.753] [t8] [warn ] [Render.Vulkan] <Warning> (shadPS4:GpuCommandProcessor) vk_graphics_pipeline.cpp:317 GraphicsPipeline: Unimplemented use of min/max blend op with blend factor not equal to one.
+[2026-12-01 16:54:50.208] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x295b789f8624e7e7
+[2026-12-01 16:54:50.211] [t8] [warn ] [Render.Vulkan] <Warning> (shadPS4:GpuCommandProcessor) vk_graphics_pipeline.cpp:317 GraphicsPipeline: Unimplemented use of min/max blend op with blend factor not equal to one.
+[2026-12-01 16:56:58.479] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0x35ea3c1a 
+[2026-12-01 16:56:58.486] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xc7d5f1260ac193af
+[2026-12-01 16:56:58.503] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x3daf34b3 
+[2026-12-01 16:56:58.510] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0x8d0d8df3 
+[2026-12-01 16:56:58.532] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x8382f492a379e6b7
+[2026-12-01 16:56:58.553] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xc8863695 
+[2026-12-01 16:56:58.561] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0x70945920 
+[2026-12-01 16:56:58.571] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xb08b2f7ad7f9fb36
+[2026-12-01 16:56:58.595] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x8f2e2c3a 
+[2026-12-01 16:56:58.618] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0xcc68cdd3 
+[2026-12-01 16:56:58.627] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xa0651e47b4b9f199
+[2026-12-01 16:56:58.655] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x5af92f75 
+[2026-12-01 16:56:58.670] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xd173119c8157f55c
+[2026-12-01 16:56:58.694] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xcdabe701 
+[2026-12-01 16:56:58.703] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0x4793c34f (permutation)
+[2026-12-01 16:56:58.710] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xf6bad6dc096038de
+[2026-12-01 16:56:58.739] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x97ddcaff 
+[2026-12-01 16:56:58.759] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0x4793c34f (permutation)
+[2026-12-01 16:56:58.768] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xa6ba6b4f87ea6bae
+[2026-12-01 16:56:58.806] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x2c82d19d 
+[2026-12-01 16:56:58.813] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0xfee97684 
+[2026-12-01 16:56:58.822] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xada7a69e8c1386de
+[2026-12-01 16:56:58.875] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xe28f0fc2 
+[2026-12-01 16:56:58.886] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0xfee97684 (permutation)
+[2026-12-01 16:56:58.901] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x89a8fcd2a84e2e2a
+[2026-12-01 16:56:59.025] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x6e4ac65e 
+[2026-12-01 16:56:59.032] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0xfee97684 (permutation)
+[2026-12-01 16:56:59.056] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xcd55436d2e567fc5
+[2026-12-01 16:56:59.174] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xf138dd37 
+[2026-12-01 16:56:59.187] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xde48db1eeded741e
+[2026-12-01 16:56:59.299] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x3ae97068 
+[2026-12-01 16:56:59.306] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0xfee97684 (permutation)
+[2026-12-01 16:56:59.315] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xe401dcf19d1faaba
+[2026-12-01 16:56:59.420] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xb374d786 
+[2026-12-01 16:56:59.440] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xe47da234e4b0203a
+[2026-12-01 16:56:59.625] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xfcf1961b 
+[2026-12-01 16:56:59.634] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xa85562cb7222501e
+[2026-12-01 16:56:59.689] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x22a77f81 
+[2026-12-01 16:56:59.703] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0xfee97684 (permutation)
+[2026-12-01 16:56:59.717] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xb3d247dc9e75b621
+[2026-12-01 16:56:59.755] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x628b9741 
+[2026-12-01 16:56:59.765] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x9771cc93a526dd58
+[2026-12-01 16:56:59.844] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x87b07425 
+[2026-12-01 16:56:59.853] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xc2a8bbdcdcba12fd
+[2026-12-01 16:56:59.964] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xbf9bfd9c 
+[2026-12-01 16:56:59.984] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x9b532ea5d8bf448e
+[2026-12-01 16:57:00.066] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x73f04b37 
+[2026-12-01 16:57:00.088] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xc41d640f36e14200
+[2026-12-01 16:57:00.191] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x70f3f0e 
+[2026-12-01 16:57:00.214] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x960d398f5927fed3
+[2026-12-01 16:57:00.263] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xc7c61328 
+[2026-12-01 16:57:00.274] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xa9ebc39c0ae62bdb
+[2026-12-01 16:57:00.374] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x5b969fa3 
+[2026-12-01 16:57:00.392] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xf09697786fa86ac3
+[2026-12-01 16:57:00.413] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xa510aea0 
+[2026-12-01 16:57:00.425] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x9358ab0479bdefb5
+[2026-12-01 16:57:00.479] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xa299244 
+[2026-12-01 16:57:00.488] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0xec608d11 
+[2026-12-01 16:57:00.508] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xe750bf82516551dd
+[2026-12-01 16:57:00.661] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xb780c4a6 
+[2026-12-01 16:57:00.675] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0xec608d11 (permutation)
+[2026-12-01 16:57:00.697] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x372725c8d1806e15
+[2026-12-01 16:57:00.762] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x22e76c6f 
+[2026-12-01 16:57:00.777] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0xec608d11 (permutation)
+[2026-12-01 16:57:00.793] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xc7740b9dc17045e
+[2026-12-01 16:57:00.867] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x1611ffbc 
+[2026-12-01 16:57:00.890] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x5186666256f61356
+[2026-12-01 16:57:00.902] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x9cfdca1d 
+[2026-12-01 16:57:00.924] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x3ef3f63ef6829e0c
+[2026-12-01 16:57:00.948] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xbb7fce9b 
+[2026-12-01 16:57:00.954] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0xec608d11 (permutation)
+[2026-12-01 16:57:00.961] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xabe72687d5bb8cab
+[2026-12-01 16:57:00.989] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xf88e52de 
+[2026-12-01 16:57:00.995] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x90792a50a95f5564
+[2026-12-01 16:57:01.020] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x6bc41a1d 
+[2026-12-01 16:57:01.026] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x2621785edd5df7cb
+[2026-12-01 16:57:01.118] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x12f94eb4 
+[2026-12-01 16:57:01.127] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0xec608d11 (permutation)
+[2026-12-01 16:57:01.147] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xfbb90eb5c2f80ada
+[2026-12-01 16:57:01.169] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x119cc135 
+[2026-12-01 16:57:01.179] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x52b05a08d61fc48a
+[2026-12-01 16:57:01.199] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x26f137af 
+[2026-12-01 16:57:01.209] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xb6e5961612d71a46
+[2026-12-01 16:57:01.244] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x1dfa2304 
+[2026-12-01 16:57:01.255] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xaf07bfbcae9d2bf3
+[2026-12-01 16:57:01.277] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xe05d4d7a 
+[2026-12-01 16:57:01.286] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x2bb8332c093ed53e
+[2026-12-01 16:57:01.349] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x7deec914 
+[2026-12-01 16:57:01.357] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xe26efa6b2745a5d7
+[2026-12-01 16:57:01.497] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x4718477f 
+[2026-12-01 16:57:01.523] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xb0248a8fdb98c73e
+[2026-12-01 16:57:01.545] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xaeba813e 
+[2026-12-01 16:57:01.565] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x93bbea3ae4e2a78a
+[2026-12-01 16:57:01.600] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xd0bf4c0 
+[2026-12-01 16:57:01.614] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xd1d0a42bad57005e
+[2026-12-01 16:57:01.637] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xebdfe73c 
+[2026-12-01 16:57:01.649] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xed65ff582a128360
+[2026-12-01 16:57:01.672] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x2ad61ad4 
+[2026-12-01 16:57:01.679] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x709f9b5c930e16e8
+[2026-12-01 16:57:01.738] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x8a3a87fb 
+[2026-12-01 16:57:01.750] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x1b019d58c513eb7b
+[2026-12-01 16:57:01.771] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xae1af249 
+[2026-12-01 16:57:01.793] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x57ea9a605d42cc19
+[2026-12-01 16:57:01.809] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xc81890aa 
+[2026-12-01 16:57:01.827] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0x1ae78f3 
+[2026-12-01 16:57:01.836] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xa0c61dda55e27d3
+[2026-12-01 16:57:01.876] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xfea41112 
+[2026-12-01 16:57:01.891] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x40980bfc59298d72
+[2026-12-01 16:57:01.930] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x2b98af81 
+[2026-12-01 16:57:01.950] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0x3bea0c1c 
+[2026-12-01 16:57:01.958] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xe4a93f8e0a00d998
+[2026-12-01 16:57:02.023] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x4af5145c 
+[2026-12-01 16:57:02.034] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0x3bea0c1c (permutation)
+[2026-12-01 16:57:02.059] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x89aa84d20a796e7
+[2026-12-01 16:57:02.129] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xfe948bf5 
+[2026-12-01 16:57:02.151] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0x4fdad109 
+[2026-12-01 16:57:02.160] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xf7caaaf27fe8de7f
+[2026-12-01 16:57:02.250] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x95fea641 
+[2026-12-01 16:57:02.263] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0x4fdad109 (permutation)
+[2026-12-01 16:57:02.276] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x26247ddad37a2e00
+[2026-12-01 16:57:02.357] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x695cd057 
+[2026-12-01 16:57:02.369] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0x4ed420c0 
+[2026-12-01 16:57:02.389] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x5f4cae1af7e0f472
+[2026-12-01 16:57:02.406] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xaf049016 
+[2026-12-01 16:57:02.424] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xfe81dbb58e5078e4
+[2026-12-01 16:57:02.469] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x9455ead3 
+[2026-12-01 16:57:02.491] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xc97f5ca4fe8091f1
+[2026-12-01 16:57:02.597] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x5b22ec6d 
+[2026-12-01 16:57:02.623] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x5bcdb4b55346f1db
+[2026-12-01 16:57:02.712] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x59c52f74 
+[2026-12-01 16:57:02.727] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0x3bea0c1c (permutation)
+[2026-12-01 16:57:02.746] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xb71d5a167a29db08
+[2026-12-01 16:57:02.780] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x9c895c3 
+[2026-12-01 16:57:02.790] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0x3bea0c1c (permutation)
+[2026-12-01 16:57:02.814] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x4111f80c6fa53dc6
+[2026-12-01 16:57:02.847] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xa4661ecb 
+[2026-12-01 16:57:02.855] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0x3bea0c1c (permutation)
+[2026-12-01 16:57:02.878] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xaa97206c418151ee
+[2026-12-01 16:57:03.130] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xc2627cfa 
+[2026-12-01 16:57:03.153] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x82da392cdc59e587
+[2026-12-01 16:57:03.214] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x25fab712 
+[2026-12-01 16:57:03.225] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x7d8cdc2b3086a4b
+[2026-12-01 16:57:03.340] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xca30f1e2 
+[2026-12-01 16:57:03.364] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x5fc7caa7f9da81b5
+[2026-12-01 16:57:03.742] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xf2f45d26 
+[2026-12-01 16:57:03.771] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xf0aa48a1702b9ce5
+[2026-12-01 16:57:03.800] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0x3bea0c1c (permutation)
+[2026-12-01 16:57:03.821] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x8077955dc81cc3a3
+[2026-12-01 16:57:03.845] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xf17991af 
+[2026-12-01 16:57:03.861] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x428d976594c89f1d
+[2026-12-01 16:57:04.256] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xcf7762e3 
+[2026-12-01 16:57:04.276] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x9eaca8ae4770e3f1
+[2026-12-01 16:57:04.300] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x703aa67e 
+[2026-12-01 16:57:04.324] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xb65d02f254f7a722
+[2026-12-01 16:57:04.346] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xef26d4e0 
+[2026-12-01 16:57:04.358] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x722ca222fb1f6f43
+[2026-12-01 16:57:04.378] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0x4793c34f (permutation)
+[2026-12-01 16:57:04.390] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x579d6d86e82aff09
+[2026-12-01 16:57:04.416] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x71a2a67f 
+[2026-12-01 16:57:04.424] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x3fd87eed9db8e64f
+[2026-12-01 16:57:04.453] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xf225d4e2 
+[2026-12-01 16:57:04.465] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x6c48c0ef0bef5d89
+[2026-12-01 16:57:04.497] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xf6935d28 
+[2026-12-01 16:57:04.503] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0x4793c34f (permutation)
+[2026-12-01 16:57:04.525] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xb11a363c1e5366e
+[2026-12-01 16:57:04.550] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xf957cf78 
+[2026-12-01 16:57:04.556] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x3c1e43b8b65906b5
+[2026-12-01 16:57:04.639] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xc465d6bc 
+[2026-12-01 16:57:04.656] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x1ee1bd8da5efb9fd
+[2026-12-01 16:57:04.737] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x591d339 
+[2026-12-01 16:57:04.749] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0x3bea0c1c (permutation)
+[2026-12-01 16:57:04.770] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x4ef03188e05387a9
+[2026-12-01 16:57:04.804] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x77345910 
+[2026-12-01 16:57:04.828] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xbf259f2772ad0040
+[2026-12-01 16:57:04.943] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x62166a33 
+[2026-12-01 16:57:04.958] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0x3ba48451 
+[2026-12-01 16:57:04.986] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x787600438f4ee27b
+[2026-12-01 16:57:05.031] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xf80132bb 
+[2026-12-01 16:57:05.040] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0x3ba48451 (permutation)
+[2026-12-01 16:57:05.060] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xc87dc7ececbf18c1
+[2026-12-01 16:57:05.084] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x45f93963 
+[2026-12-01 16:57:05.108] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0xef1ee8fc 
+[2026-12-01 16:57:05.119] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xf395e65f43052eea
+[2026-12-01 16:57:05.198] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x516fa8ea 
+[2026-12-01 16:57:05.208] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0xef1ee8fc (permutation)
+[2026-12-01 16:57:05.216] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xed1385e8f9f30e83
+[2026-12-01 16:57:05.293] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x4111fdb4 
+[2026-12-01 16:57:05.302] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0x3ba48451 (permutation)
+[2026-12-01 16:57:05.316] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xe9b067f7be262305
+[2026-12-01 16:57:05.344] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x6b58d8d8 
+[2026-12-01 16:57:05.366] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0x36aa2996 
+[2026-12-01 16:57:05.375] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x3c76cf44d42f9e32
+[2026-12-01 16:57:05.398] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xe83a2eec 
+[2026-12-01 16:57:05.405] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x8d994fb4fa628781
+[2026-12-01 16:57:05.425] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x34e9aa86 
+[2026-12-01 16:57:05.445] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xb834138b0130e0e6
+[2026-12-01 16:57:05.470] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xd40c5d38 
+[2026-12-01 16:57:05.476] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0xe2fac63d 
+[2026-12-01 16:57:05.486] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x70cc365cc99f0ca1
+[2026-12-01 16:57:05.512] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x47cf97ed 
+[2026-12-01 16:57:05.520] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x6b40461b3ba091aa
+[2026-12-01 16:57:05.543] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x56520053 
+[2026-12-01 16:57:05.553] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xf241c05a4fa8b53b
+[2026-12-01 16:57:05.577] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x40cfc45f 
+[2026-12-01 16:57:05.588] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x6a53572a51006e7a
+[2026-12-01 16:57:05.616] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x33c215b3 
+[2026-12-01 16:57:05.634] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x8c9c06b3fcb7c53
+[2026-12-01 16:57:05.657] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x72f21725 
+[2026-12-01 16:57:05.668] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x1a5e567321dbe38b
+[2026-12-01 16:57:05.685] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x9a3048ce 
+[2026-12-01 16:57:05.697] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0x36aa2996 (permutation)
+[2026-12-01 16:57:05.716] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xfe1f6031e5391b2c
+[2026-12-01 16:57:05.735] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x5918ed5c 
+[2026-12-01 16:57:05.750] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x9b6e2e642bf79406
+[2026-12-01 16:57:05.772] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x7d898c4c 
+[2026-12-01 16:57:05.786] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0x36aa2996 (permutation)
+[2026-12-01 16:57:05.803] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x3fb7957fd94ec3b9
+[2026-12-01 16:57:05.816] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x7be4172a 
+[2026-12-01 16:57:05.839] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0xa67b3327 (permutation)
+[2026-12-01 16:57:05.844] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x87d151616708d9c6
+[2026-12-01 16:57:05.866] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x1829621d 
+[2026-12-01 16:57:05.875] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0x1a7701af (permutation)
+[2026-12-01 16:57:05.898] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x79b57286000bf168
+[2026-12-01 16:57:05.921] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xb9607eb4 
+[2026-12-01 16:57:05.934] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0xa67b3327 (permutation)
+[2026-12-01 16:57:05.942] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xdc926258cdd0b826
+[2026-12-01 16:57:05.964] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xa30e48d3 
+[2026-12-01 16:57:05.970] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0xa67b3327 (permutation)
+[2026-12-01 16:57:05.992] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xde396834476c4ce8
+[2026-12-01 16:57:06.010] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x653eed61 
+[2026-12-01 16:57:06.030] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0x1a7701af (permutation)
+[2026-12-01 16:57:06.037] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x90130bd3902cc740
+[2026-12-01 16:57:06.069] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xebc49550 
+[2026-12-01 16:57:06.078] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x932a3d4fa5854e3b
+[2026-12-01 16:57:06.109] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x9cb2b8a5 
+[2026-12-01 16:57:06.120] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0x36aa2996 (permutation)
+[2026-12-01 16:57:06.134] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xa36ec7a6ff8b21d1
+[2026-12-01 16:57:06.199] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x5c1f9850 
+[2026-12-01 16:57:06.219] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0x3ba48451 (permutation)
+[2026-12-01 16:57:06.243] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xbcc264af942560a4
+[2026-12-01 16:57:06.288] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x9f5b34d1 
+[2026-12-01 16:57:06.297] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xcfd3189e99ea0ca4
+[2026-12-01 16:57:06.345] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xd616a0bc 
+[2026-12-01 16:57:06.352] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0xef1ee8fc (permutation)
+[2026-12-01 16:57:06.373] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x31c8fd4470d43e72
+[2026-12-01 16:57:06.411] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x11e6bab5 
+[2026-12-01 16:57:06.429] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0x4dbf7aea 
+[2026-12-01 16:57:06.439] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x64dfaa929a6c6868
+[2026-12-01 16:57:06.495] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xa1e8a380 
+[2026-12-01 16:57:06.503] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0xbd34f3f6 
+[2026-12-01 16:57:06.523] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xd3d6c379d3e3d95d
+[2026-12-01 16:57:06.593] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x32830788 
+[2026-12-01 16:57:06.602] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0x2b774ec6 
+[2026-12-01 16:57:06.618] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x669b79b194f32185
+[2026-12-01 16:57:06.637] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xdd34ff0 
+[2026-12-01 16:57:06.651] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0xcc68cdd3 (permutation)
+[2026-12-01 16:57:06.658] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x4c36f7a78728aad2
+[2026-12-01 16:57:06.697] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xca8caf41 
+[2026-12-01 16:57:06.703] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x253933343076bf92
+[2026-12-01 16:57:06.720] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x69fb9312 
+[2026-12-01 16:57:06.733] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0xe31b4f29 
+[2026-12-01 16:57:06.749] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xdd29d311b6f144ab
+[2026-12-01 16:57:06.772] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xd029269b 
+[2026-12-01 16:57:06.786] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x86e31befcd85c2db
+[2026-12-01 16:57:06.812] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x79570d6 
+[2026-12-01 16:57:06.820] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xafa1f204d4533718
+[2026-12-01 16:57:06.847] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x36621661 
+[2026-12-01 16:57:06.854] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x8f85433f583e71a
+[2026-12-01 16:57:06.882] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x38b10d22 
+[2026-12-01 16:57:06.888] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0x9f931589 
+[2026-12-01 16:57:06.908] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x91051dab7aa9c8eb
+[2026-12-01 16:57:06.934] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x960fe4ea 
+[2026-12-01 16:57:06.947] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xb99a77cbb5544eee
+[2026-12-01 16:57:06.974] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x53f6c3ab 
+[2026-12-01 16:57:06.981] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0x9f931589 (permutation)
+[2026-12-01 16:57:06.995] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xe9bffb7404f6a46a
+[2026-12-01 16:57:07.026] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x3a4a7f0f 
+[2026-12-01 16:57:07.040] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0x30a491e 
+[2026-12-01 16:57:07.053] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xc992e05ec8ceaeae
+[2026-12-01 16:57:07.078] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x72345b6 
+[2026-12-01 16:57:07.100] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0x52aa86ea (permutation)
+[2026-12-01 16:57:07.107] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xe4a2b7c468fbedfe
+[2026-12-01 16:57:07.137] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xfc2c7bd8 
+[2026-12-01 16:57:07.159] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0xe3bacf78 
+[2026-12-01 16:57:07.170] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xb10530936a45e967
+[2026-12-01 16:57:07.195] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x3cff80b3 
+[2026-12-01 16:57:07.207] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0xd2edbebf 
+[2026-12-01 16:57:07.225] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xd22c9f1c4febc1a
+[2026-12-01 16:57:07.249] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x7a76132f 
+[2026-12-01 16:57:07.263] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0x947a7047 
+[2026-12-01 16:57:07.300] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xc33b58e46403acda
+[2026-12-01 16:57:07.338] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x912e4133 
+[2026-12-01 16:57:07.353] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xecb22dda97139f74
+[2026-12-01 16:57:07.402] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x97ec1b17 
+[2026-12-01 16:57:07.423] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0x52aa86ea (permutation)
+[2026-12-01 16:57:07.433] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xc7b41fa753e6f9e0
+[2026-12-01 16:57:07.464] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x53fd2dc4 
+[2026-12-01 16:57:07.470] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0x30a491e (permutation)
+[2026-12-01 16:57:07.483] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x87f4d4480745e156
+[2026-12-01 16:57:07.506] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x5ac64102 
+[2026-12-01 16:57:07.514] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0x4297bb73 
+[2026-12-01 16:57:07.537] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xd059cf3b1e040b0f
+[2026-12-01 16:57:07.571] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x72a0b3f3 
+[2026-12-01 16:57:07.578] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0x51fadab6 
+[2026-12-01 16:57:07.606] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xc8a0c0f915c996b8
+[2026-12-01 16:57:07.646] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x1b4611b0 
+[2026-12-01 16:57:07.661] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x67d6e79657a6264c
+[2026-12-01 16:57:07.681] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x7a399518 
+[2026-12-01 16:57:07.695] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xcebdefb3aaed2160
+[2026-12-01 16:57:07.709] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xe216b46 
+[2026-12-01 16:57:07.723] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0x30a491e (permutation)
+[2026-12-01 16:57:07.730] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xe05fda5a4811537b
+[2026-12-01 16:57:07.754] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x5f6f8a38 
+[2026-12-01 16:57:07.776] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0x70945920 (permutation)
+[2026-12-01 16:57:07.781] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x9de4c5e3274480da
+[2026-12-01 16:57:07.806] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xb31d1241 
+[2026-12-01 16:57:07.812] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0xffc6b339 (permutation)
+[2026-12-01 16:57:07.837] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x8807578666a27ab5
+[2026-12-01 16:57:08.234] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xb7d206b5 
+[2026-12-01 16:57:08.257] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x816cbac374e4b9f5
+[2026-12-01 16:57:08.279] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x30b8ecfd 
+[2026-12-01 16:57:08.295] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x551e85a02ff32843
+[2026-12-01 16:57:08.331] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x45d7aaa0 
+[2026-12-01 16:57:08.364] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x7fb524da98f55492
+[2026-12-01 16:57:08.391] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xc944207b 
+[2026-12-01 16:57:08.413] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x1c1ccee96016b0db
+[2026-12-01 16:57:08.448] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x92be6adc 
+[2026-12-01 16:57:08.476] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x48c1f2027f4e7760
+[2026-12-01 16:57:08.519] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x4c1ee56 
+[2026-12-01 16:57:08.553] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x4fc1195d56b503d3
+[2026-12-01 16:57:08.608] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xa38abd00 
+[2026-12-01 16:57:08.650] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x60d8b9df786084b
+[2026-12-01 16:57:08.716] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x1b12cb0b 
+[2026-12-01 16:57:08.727] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x45751ca3dfd2dac5
+[2026-12-01 16:57:08.748] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x27505c12 
+[2026-12-01 16:57:08.760] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x5e6931424e686fc5
+[2026-12-01 16:57:08.782] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x7cef47e9 
+[2026-12-01 16:57:08.790] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xf7216270066bdea8
+[2026-12-01 16:57:08.814] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xa94fb472 
+[2026-12-01 16:57:08.825] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xac8459a0c3d2268f
+[2026-12-01 16:57:08.848] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x2145cb0e 
+[2026-12-01 16:57:08.861] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xd52f3365e3bb8f4d
+[2026-12-01 16:57:08.884] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x587d2221 
+[2026-12-01 16:57:08.892] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xb9435784e666a549
+[2026-12-01 16:57:08.911] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x7759fa8f 
+[2026-12-01 16:57:08.922] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x65de5f2fc974bf86
+[2026-12-01 16:57:08.943] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x2acf5c14 
+[2026-12-01 16:57:08.956] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x71c3355c3732df72
+[2026-12-01 16:57:08.975] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x83d647ec 
+[2026-12-01 16:57:08.990] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xde4e07d28d61d1b9
+[2026-12-01 16:57:09.009] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x8a72f1cf 
+[2026-12-01 16:57:09.016] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x6e8fce07e89da8f1
+[2026-12-01 16:57:09.036] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x79dc1af8 
+[2026-12-01 16:57:09.048] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x1ffb4842ba46a0bb
+[2026-12-01 16:57:09.076] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xae78f7c2 
+[2026-12-01 16:57:09.080] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x5eb8ac7c4b4428fa
+[2026-12-01 16:57:09.105] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x8efe3cec 
+[2026-12-01 16:57:09.123] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xbe94dc561769f324
+[2026-12-01 16:57:09.146] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x3ae17d2 
+[2026-12-01 16:57:09.157] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x9f45a5e3f91a0742
+[2026-12-01 16:57:09.174] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x52d3a3b7 
+[2026-12-01 16:57:09.193] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xbfc7446ae967e827
+[2026-12-01 16:57:09.209] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xb68ef7c7 
+[2026-12-01 16:57:09.226] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x3acd488215e8fb97
+[2026-12-01 16:57:09.237] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xb0c1dc47 
+[2026-12-01 16:57:09.262] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x2764c0ee9b0f1d87
+[2026-12-01 16:57:09.274] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x7058dd2f 
+[2026-12-01 16:57:09.297] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xd96cf3e966065b6a
+[2026-12-01 16:57:09.314] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x973c3cf1 
+[2026-12-01 16:57:09.327] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x8cdb662d4aa8098b
+[2026-12-01 16:57:09.350] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xf2017d7 
+[2026-12-01 16:57:09.367] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x4f92add2a5d7acea
+[2026-12-01 16:57:09.389] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x59934656 
+[2026-12-01 16:57:09.400] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x9b0e5ad57e29c4bb
+[2026-12-01 16:57:09.426] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xb972059c 
+[2026-12-01 16:57:09.435] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x3d5a5bdd4746ab61
+[2026-12-01 16:57:09.461] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xe6b79d3a 
+[2026-12-01 16:57:09.472] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0x36aa2996 (permutation)
+[2026-12-01 16:57:09.486] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xb547ea152366ae1d
+[2026-12-01 16:57:09.521] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xdba87264 
+[2026-12-01 16:57:09.530] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0x3ba48451 (permutation)
+[2026-12-01 16:57:09.540] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x1097909715a1814c
+[2026-12-01 16:57:09.583] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xf6a9c2c7 
+[2026-12-01 16:57:09.596] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0x7abab088 
+[2026-12-01 16:57:09.604] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x82eb431ee4732f18
+[2026-12-01 16:57:09.653] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x72f20f05 
+[2026-12-01 16:57:09.660] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0x54076e13 
+[2026-12-01 16:57:09.684] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xf03ab2774b7130b4
+[2026-12-01 16:57:10.161] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xc290e69e 
+[2026-12-01 16:57:10.171] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xdd70cefd0966e63b
+[2026-12-01 16:57:11.401] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x5a1f361 
+[2026-12-01 16:57:11.409] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x80769aea96584a88
+[2026-12-01 16:57:14.716] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x53184f4c 
+[2026-12-01 16:57:14.726] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x1f63b7524e431625
+[2026-12-01 16:57:14.735] [t8] [warn ] [Render.Vulkan] <Warning> (shadPS4:GpuCommandProcessor) vk_graphics_pipeline.cpp:317 GraphicsPipeline: Unimplemented use of min/max blend op with blend factor not equal to one.
+[2026-12-01 16:57:38.609] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x4c7ad2d7 
+[2026-12-01 16:57:38.615] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xc7b07bdd08a3bb80
+[2026-12-01 16:57:38.649] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xa8c15c8d 
+[2026-12-01 16:57:38.667] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x7edb8995d0c414d7
+[2026-12-01 16:57:38.696] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x2f66922 
+[2026-12-01 16:57:38.710] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0x36aa2996 (permutation)
+[2026-12-01 16:57:38.728] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x30cede77f390c867
+[2026-12-01 16:57:49.517] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x6310a40c 
+[2026-12-01 16:57:49.524] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x3d1077155162653e
+[2026-12-01 16:57:49.539] [t8] [warn ] [Render.Vulkan] <Warning> (shadPS4:GpuCommandProcessor) vk_graphics_pipeline.cpp:317 GraphicsPipeline: Unimplemented use of min/max blend op with blend factor not equal to one.
+[2026-12-01 16:57:49.555] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xd1528b1f27882172
+[2026-12-01 16:57:49.570] [t8] [warn ] [Render.Vulkan] <Warning> (shadPS4:GpuCommandProcessor) vk_graphics_pipeline.cpp:317 GraphicsPipeline: Unimplemented use of min/max blend op with blend factor not equal to one.
+[2026-12-01 16:57:50.525] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x573ef3a5 
+[2026-12-01 16:57:50.529] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xe9cada3b5a535038
+[2026-12-01 16:57:50.574] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x46db8e23 
+[2026-12-01 16:57:50.592] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0xb33e21d8 
+[2026-12-01 16:57:50.605] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x91ebc254d721bebb
+[2026-12-01 16:57:50.675] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xfb274ac2 
+[2026-12-01 16:57:50.682] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0x51fadab6 (permutation)
+[2026-12-01 16:57:50.707] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xdf19204045469b7a
+[2026-12-01 16:57:50.753] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x89b97e58 
+[2026-12-01 16:57:50.784] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0xdf754be1 
+[2026-12-01 16:57:50.795] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x1678225075b2ec9b
+[2026-12-01 16:57:50.904] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xdc80ec9d 
+[2026-12-01 16:57:50.920] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0xb4c3c77d 
+[2026-12-01 16:57:50.940] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x3de0d9088d107f4f
+[2026-12-01 16:57:51.015] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0xbdc3c306 
+[2026-12-01 16:57:51.026] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0x51fadab6 (permutation)
+[2026-12-01 16:57:51.051] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0x2587ad390e3956be
+[2026-12-01 16:57:51.076] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x86bc3264 
+[2026-12-01 16:57:51.084] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xb06d8182f1405652
+[2026-12-01 16:57:51.241] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling fs shader 0x79baa24e 
+[2026-12-01 16:57:51.262] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:689 CompileModule: Compiling vs shader 0xf8dc0ea2 
+[2026-12-01 16:57:51.277] [t8] [info ] [Render.Vulkan] <Info> (shadPS4:GpuCommandProcessor) vk_pipeline_cache.cpp:405 GetGraphicsPipeline: Compiling graphics pipeline 0xcd19944ee5ec40c8
+[2026-12-01 16:59:44.729] [t8] [info ] [Render] <Info> (T8Main) cache_storage.cpp:166 Close: Cache dumped

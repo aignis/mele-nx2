@@ -1,0 +1,30 @@
+{
+  "task": "T1865",
+  "status": "FUNCTIONAL_RESUME_AND_VALID_RAW_DIAGNOSTICS_UNDER_INHERITED_OS_CONTEXT_CONTRACT",
+  "contract": "User T1865 permits different transient scratch/SP snapshots between instructions; preserve functional resume and valid version-specific diagnostics, not byte-identical internal dumps. No runtime diagnostic changes.",
+  "evidence": {
+    "out/night-20261201/indirect-hit-prologue/async-I06.dis": "6912e915a08c3a2ec0e50b489de6cc680b5ae8f838c176c3a5b68bd60503d79e",
+    "out/night-20261201/indirect-hit-prologue/stack-cfg.json": "e53a408f1f60bc57a0e81bbd872eceb2c107c2f2aec472da00e19c9e9a907ba4",
+    "out/night-20261201/arm64-dead-nzcv-bank/async-evidence/crash_report.c": "d63ca3db79609843d2c6f0da0dbebaa6fb785fb8ee0b4a307a4c13b28cfb4b71",
+    "out/night-20261201/arm64-dead-nzcv-bank/async-evidence/arm-thread_context.h": "4b98da3e2cb2bb58dca1f63db551d264ee62c40ed03f9b01557373aab87f135b",
+    "out/night-20261201/arm64-dead-nzcv-bank/async-contract.json": "eeaafeb8f1a7b5b44cbeac9ec181b8a36d7ed885a10d4b28fa7982a1bd72838d"
+  },
+  "capture_resume": [
+    "At every emitted fast instruction boundary SP is S or S-16,16-aligned. Live entry x1/x2 reside at [S-16,S-8] while scratch x1/x2 are used; x3/x17 and LR remain live untouched. LDP restores x1/x2 with SP=S before either exit.",
+    "An ordinary preemption/capture that saves and restores complete host context including PC, SP, NZCV, GPR/SIMD and TLS resumes the interrupted version at its own PC with its own stack; no register is reconstructed using parent-frame offsets. This is inherited trusted OS behavior, not newly proved Horizon scheduler behavior.",
+    "No function/callback/scheduler call exists inside emitted fast window. Quota exhaustion restores frame then uses unchanged slow path where cooperative context switching/callbacks occur; real banks cover those boundaries.",
+    "NZCV/FPCR/FPSR/SIMD/PF/AF are never modified by optimized fast instructions; no transient flag divergence such as T1861 RMIF arises. Current macro state passes full boundary bank."
+  ],
+  "terminal_diagnostics": [
+    "Effective I06 libnx exception entry copies supplied registers, SP, PC, SIMD and PSTATE into ThreadExceptionDump and switches return to exception handler stack. Handler reports raw captured host state and exits; it does not resume normal guest via an unwinder.",
+    "Frozen crash_report.c explicitly reports raw sp/fp and all29 GPRs; stack_scan=skipped, no faulting-stack walk. Current I06 disassembly corroborates SP dump offset0x108, FP0xf8, PC0x110, PSTATE0x320 and GPR loop. Thus smaller spill area does not invalidate a fixed32-byte unwinding assumption in this handler.",
+    "Transient x16 now holds hash/index/full64 XOR before final target. x3/x17 remain entry values; x1/x2 remain scratch until restore. SP and stack-save bytes differ from parent; diagnostic record remains a valid host-context snapshot of this version. Never label scratch x16 as a resolved guest target based on register number alone.",
+    "Final PC/base and symbols must use eventual new ELF. Object-relative ranges/CFG are supplied now; parent absolute PCs must not be used to symbolize a future composition."
+  ],
+  "limits": [
+    "No physical asynchronous capture/resume or fault injection run; Linux/QEMU functional banks plus emitted CFG and inherited platform contract only.",
+    "No claim that externally modified context, arbitrary longjmp from debugger or manual resume from fatal exception handler is supported.",
+    "No generic CFI/unwind certification beyond unchanged actual terminal diagnostic path; final linked addresses/ISA/startup remain later composition gates.",
+    "T1861 old RMIF activation restriction is not changed by this task."
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "timestamp": "2026-12-01T16:20:36.816972+00:00",
+  "host": "192.168.1.36",
+  "remote_modified": false,
+  "trees": [
+    {
+      "remote": "/switch/cpu132",
+      "files": [],
+      "exists": false,
+      "error": "550 Directory unavailable"
+    }
+  ],
+  "files": [
+    {
+      "remote": "/switch/me1-cpu-memory-probe.cfg",
+      "local": "V:\\masseffect\\me1-sw2\\out\\physical-results-20261201\\t1655-ftp\\files\\0\\me1-cpu-memory-probe.cfg",
+      "complete": true,
+      "verified": false,
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "expected": {},
+      "verification": "transfer_only"
+    }
+  ],
+  "sizes": [
+    {
+      "remote": "/switch/132-cpu-memory-probe.nro",
+      "bytes": 9519160
+    }
+  ],
+  "port": 5000
+}

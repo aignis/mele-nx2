@@ -1,0 +1,73 @@
+# SPDX-License-Identifier: MIT
+# Based on ounce-devkit examples/vulkan-clear at 5e957599bd498643d82e5470aec80da67a12685d.
+.SUFFIXES:
+
+ifeq ($(strip $(DEVKITPRO)),)
+$(error "Please set DEVKITPRO in your environment")
+endif
+
+TOPDIR ?= $(CURDIR)
+TARGET := present
+BUILD := build-present
+SOURCES := source
+APP_TITLE := me1-sw2 Vulkan presentation
+APP_AUTHOR := me1-sw2
+APP_VERSION := 1.0
+
+include $(DEVKITPRO)/libounce/switch2_rules
+
+ARCH := $(SWITCH2_CPU) -mtp=soft -fPIE
+CFLAGS := -g -Wall -Wextra -O2 -ffunction-sections $(ARCH) $(DEFINES)
+CFLAGS += $(INCLUDE) -D__SWITCH__
+LDFLAGS = -specs=$(DEVKITPRO)/libnx/switch.specs -g $(ARCH) -Wl,-Map,$(TARGET).map
+LIBS := -lvulkan -lnx
+LIBDIRS := $(PORTLIBS) $(LIBNX)
+
+ifneq ($(BUILD),$(notdir $(CURDIR)))
+
+export OUTPUT := $(CURDIR)/$(TARGET)
+export TOPDIR := $(CURDIR)
+export VPATH := $(CURDIR)/$(SOURCES)
+export DEPSDIR := $(CURDIR)/$(BUILD)
+export OFILES_SRC := present.o
+export OFILES := $(OFILES_SRC)
+export CFLAGS := $(CFLAGS)
+export LDFLAGS := $(LDFLAGS)
+export LIBS := $(LIBS)
+export INCLUDE := $(foreach dir,$(LIBDIRS),-I$(dir)/include) -I$(CURDIR)/$(BUILD)
+export LIBPATHS := $(foreach dir,$(LIBDIRS),-L$(dir)/lib)
+export NROFLAGS += --nacp=$(CURDIR)/$(TARGET).nacp
+
+.PHONY: all $(BUILD) dist clean
+
+all: $(BUILD) dist
+
+$(BUILD):
+	@[ -d $@ ] || mkdir -p $@
+	@$(MAKE) --no-print-directory -C $@ -f $(CURDIR)/Makefile.present
+
+dist: $(BUILD)
+	@mkdir -p ../../dist
+	@cp $(TARGET).nro ../../dist/present.nro
+
+clean:
+	@rm -fr $(BUILD) $(TARGET).nro $(TARGET).nacp $(TARGET).elf $(TARGET).map ../../dist/present.nro
+
+else
+
+.PHONY: all
+DEPENDS := $(OFILES:.o=.d)
+
+all: $(OUTPUT).nro
+$(OUTPUT).nro: $(OUTPUT).elf $(OUTPUT).nacp
+$(OUTPUT).elf: $(OFILES)
+
+INCLUDE := $(foreach dir,$(LIBDIRS),-I$(dir)/include) -I$(TOPDIR)/$(BUILD)
+LIBPATHS := $(foreach dir,$(LIBDIRS),-L$(dir)/lib)
+LD := $(DEVKITPRO)/devkitA64/bin/aarch64-none-elf-gcc
+CC := $(LD)
+OFILES := present.o
+
+-include $(DEPENDS)
+
+endif

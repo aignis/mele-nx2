@@ -1,0 +1,16 @@
+{
+  "repository": "/home/icasula/e1-spin-fastpath/src",
+  "local_commit": "dcbcc1bc2db2b521dc1c2a4ceeef293b4e28e707",
+  "remote": "31710e967d5bd15e9bf03e89605c57af3f8ee952\trefs/heads/integration/me1",
+  "tree_status": "",
+  "remote_url": "https://github.com/aignis/mele-nx2.git",
+  "no_synchronization": true,
+  "utc": "2026-12-02T01:55:18.392685+00:00",
+  "ancestry_counts_local_remote": "226\t3",
+  "explanation": "Link frozen exact I02 with immutable probe and index export in two objects; no checkout rebuild or ref synchronization",
+  "disk_free": {
+    "/mnt/c": 286617677824,
+    "/mnt/v": 337060036608,
+    "/": 805270257664
+  }
+}

@@ -1,0 +1,2 @@
+HOST_HLE_CALL memcmp nid=x site=0x1000 rdi=0x40 rsi=0x50 rdx=0x1 -> 0xffffffffffffffff
+ACTIVE_BRIDGE_PASS cases=72 fast=0 slow=72 guards=22 explicit0_restores_OFF gates5 tier2_other6_zero history_checked

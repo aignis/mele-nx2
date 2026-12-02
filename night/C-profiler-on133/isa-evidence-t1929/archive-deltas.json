@@ -1,0 +1,23 @@
+[
+  {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t1923-profiler133/libguest_profiler_switch.a",
+    "before_members": 4,
+    "after_members": 4,
+    "changed_vs_exact133": [
+      "bridge.S.o",
+      "capture.c.o",
+      "profiler.c.o",
+      "switch_capture.c.o"
+    ],
+    "unchanged": 0
+  },
+  {
+    "path": "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a",
+    "before_members": 187,
+    "after_members": 187,
+    "changed_vs_exact133": [
+      "src__video_core__buffer_cache__buffer_cache.cpp.o"
+    ],
+    "unchanged": 186
+  }
+]

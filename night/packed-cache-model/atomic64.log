@@ -1,0 +1,13 @@
+Test atomic64 Allowed
+States 3
+2:X2=0;
+2:X2=1;
+2:X2=2;
+Ok
+Witnesses
+Positive: 4 Negative: 2
+Condition exists (2:X2=4294967298 \/ 2:X2=8589934593)
+Observation atomic64 Sometimes 4 2
+Time atomic64 0.01
+Hash=41073817096ca3cd433c479e262b14ac
+

@@ -1,0 +1,110 @@
+{
+  "command": [
+    "aarch64-linux-gnu-gcc",
+    "-static",
+    "-O2",
+    "-g",
+    "-pthread",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-fshort-wchar",
+    "-DME1_HOST_BENCH",
+    "-DLIFT_VIDEOCORE",
+    "-I/home/icasula/e2-t1173-hle-indexed/runtime/bare",
+    "-I/home/icasula/e2-t1173-hle-indexed/runtime/switch/source",
+    "-I/home/icasula/e2-t1173-hle-indexed/out/codex-imports/final",
+    "-I/home/icasula/e2-t1173-hle-indexed/out/pd3-gen",
+    "-I/home/icasula/e2-t1173-hle-indexed/out/lift-gen",
+    "/home/icasula/e2-t1173-hle-indexed/runtime/switch/source/lift_sync.c",
+    "/home/icasula/e2-t1173-hle-indexed/runtime/switch/source/lift_dispatch.c",
+    "/home/icasula/e2-t1173-hle-indexed/runtime/switch/source/lift_fast_libc.c",
+    "/home/icasula/e2-t1173-hle-indexed/runtime/bare/libm_shims.c",
+    "/home/icasula/e2-t1173-hle-indexed/runtime/bare/guest_context.c",
+    "/home/icasula/e2-t1173-hle-indexed/runtime/bare/guest_context.S",
+    "/tmp/me1-build/t1753/fixture.c",
+    "/tmp/me1-build/t1753/sw_libc_shims.c",
+    "-lm",
+    "-Wl,--gc-sections",
+    "-o",
+    "/tmp/me1-build/t1753/boundary"
+  ],
+  "source_commit": "9c6a5910adaf59d455ecd1d2800fe0c45c66bef2",
+  "identity": [
+    {
+      "path": "runtime/switch/source/lift_sync.c",
+      "sha256": "0dc69a1c57e52b0c40fa0c7adc0ee20da03fd06745307725f73fd3aeb53eabaa",
+      "blob_equal": true
+    },
+    {
+      "path": "runtime/switch/source/lift_dispatch.c",
+      "sha256": "32a94501ea7762e27a9709bfd081badd2b3eb3c74318597f8637419334ca58b1",
+      "blob_equal": true
+    },
+    {
+      "path": "runtime/switch/source/lift_fast_libc.c",
+      "sha256": "3ed2f842a5fface03d774660652a2e074ed3193886488a7e9295552466d55367",
+      "blob_equal": true
+    },
+    {
+      "path": "runtime/bare/libm_shims.c",
+      "sha256": "1c65b7b495c0f4fd5c5c649054cca2ede55f5f43030461f5e6ee72283cb9144a",
+      "blob_equal": true
+    },
+    {
+      "path": "runtime/bare/guest_context.c",
+      "sha256": "30f46fb21400660dd54f8a381abe975da86bebff7f34897e7c13fbb024f4871f",
+      "blob_equal": true
+    },
+    {
+      "path": "runtime/bare/guest_context.S",
+      "sha256": "2ebf68008d49ff67c4f748b61a13e370cee87cbdb73d81e3fd98b22c934a345c",
+      "blob_equal": true
+    },
+    {
+      "path": "runtime/bare/libc_shims.c",
+      "sha256": "071722cdc78eb9890e98cb24b7149403d8a946dd0d4174ed3115cbcb97dbd2d9",
+      "blob_equal": true
+    },
+    {
+      "path": "runtime/bare/hle_call.h",
+      "sha256": "eacb9e2308101960bbda05c887d890814bb64b9065e863b7d7e8707e0e6edeee",
+      "blob_equal": true
+    },
+    {
+      "path": "runtime/host/test_hle_indexed.c",
+      "sha256": "689f36418ea26f1f95aa26f0876d3e1b52b86f9b4b959a87f825b5810506a89b",
+      "blob_equal": true
+    },
+    {
+      "path": "runtime/host/host_libc_patch.sed",
+      "sha256": "da1332608b164c9a585bf855e6f03baa4245a27daa87a723611ed0911a1e7c4e",
+      "blob_equal": true
+    }
+  ],
+  "binary_sha256": "49636ec2789aa9b77fd372083d5b1c21fad88c3a1ee04a0806fd7ebda3b1e0a6",
+  "fixture_sha256": "476126385e9db5b7d84fdeb1e03839e391dec0575bab6670144608599e07319c",
+  "libc_sha256": "814437b4509fef45ef53232c9b8085ca71f25776ba691606887b7157530900ce",
+  "results": [
+    {
+      "input": "out/t1178-hle-thor-series04/aa01/device/snapshots/cap-000079.bin",
+      "output": "PASS boundary index=0 lock=NULL can_block=0 provider=recorder ret=0 bytes=4820 hash=f8db45c9f8c4752a negative=detected\n",
+      "rc": 0
+    },
+    {
+      "input": "out/t1178-hle-thor-series04/aa02/device/snapshots/cap-000079.bin",
+      "output": "PASS boundary index=0 lock=NULL can_block=0 provider=recorder ret=0 bytes=8092 hash=4f0813bdff42f4fa negative=detected\n",
+      "rc": 0
+    },
+    {
+      "input": "out/t1178-hle-thor-series04/pair01A/device/snapshots/cap-000077.bin",
+      "output": "PASS boundary index=0 lock=NULL can_block=0 provider=recorder ret=0 bytes=4820 hash=d983b051089f140b negative=detected\n",
+      "rc": 0
+    },
+    {
+      "input": "out/t1178-hle-thor-series04/pair01B/device/snapshots/cap-000077.bin",
+      "output": "PASS boundary index=0 lock=NULL can_block=0 provider=recorder ret=0 bytes=8092 hash=ee4141362fdb964c negative=detected\n",
+      "rc": 0
+    }
+  ],
+  "scope": "Real historical HLE chain/index dispatch, recorder provider; reconstructed canonical args from snapshots. No original args, GNM side effects, resource bytes or upstream causality reproduced."
+}

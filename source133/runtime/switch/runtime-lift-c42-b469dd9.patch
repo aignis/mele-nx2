@@ -1,0 +1,430 @@
+diff --git a/runtime/host/host_libc_patch.sed b/runtime/host/host_libc_patch.sed
+index ba94b0c..60c8e6a 100644
+--- a/runtime/host/host_libc_patch.sed
++++ b/runtime/host/host_libc_patch.sed
+@@ -1,4 +1,6 @@
+ # The host bench must not spend minutes scanning the whole 3.5 GiB guest arena if
++# Switch exposes the physical timer at EL0; use the same monotonic timer on AArch64 host.
++s/cntvct_el0/cntpct_el0/g
+ # a malformed wide format string is not NUL-terminated.  Real UE formats here are
+ # short; preserve the normal loop while bounding this diagnostic platform path.
+ s/for (uint64_t i = 0; gok(fmt + i \* (uint64_t)isz, (uint64_t)isz); i++) {/for (uint64_t i = 0; i < 0x10000u \&\& gok(fmt + i * (uint64_t)isz, (uint64_t)isz); i++) {/
+diff --git a/runtime/host/host_timer_patch.sed b/runtime/host/host_timer_patch.sed
+new file mode 100644
+index 0000000..4deb482
+--- /dev/null
++++ b/runtime/host/host_timer_patch.sed
+@@ -0,0 +1,2 @@
++# Shared AArch64 timer substitution for platform-generated HLE sources.
++s/cntvct_el0/cntpct_el0/g
+diff --git a/runtime/switch/Makefile.runtime-lift b/runtime/switch/Makefile.runtime-lift
+index 6ad35ea..e9b8beb 100644
+--- a/runtime/switch/Makefile.runtime-lift
++++ b/runtime/switch/Makefile.runtime-lift
+@@ -54,8 +54,8 @@ export OUTPUT := $(CURDIR)/$(TARGET)
+ export TOPDIR := $(CURDIR)
+ export VPATH := $(CURDIR)/source $(ROOT)/out/lift-gen $(ROOT)/runtime/bare $(ROOT)/out/pd3-gen $(ROOT)/out/codex-imports/final
+ export DEPSDIR := $(CURDIR)/$(BUILD)
+-export OFILES_SRC := $(MAIN_O) lift_dispatch_support.o lift_dispatch.o sw_trampoline.o bare_dispatch_guest.o dispatch_gen.o imports_gen.o import_names.o import_ids.o objects_gen.o import_map.o shims_gen.o lift_placeholders.o lift_hle_oodle.o lift_hle_platform.o sw_libc_shims.o sw_libm_shims.o sw_heapwatch.o ooz_glue.o bare_bink_yield.o bare_oodle_hle.o lift_guest_arena.o bare_guest_call.o lift_threads.o lift_nro_io.o crash_report.o lift_fs_guard.o sw_threads_asm.o sw_gnm_driver.o nro_filelist.o
+-export OFILES := $(MAIN_O) lift_dispatch_support.o lift_dispatch.o sw_trampoline.o bare_dispatch_guest.o dispatch_gen.o imports_gen.o import_names.o import_ids.o objects_gen.o import_map.o shims_gen.o lift_placeholders.o lift_hle_oodle.o lift_hle_platform.o sw_libc_shims.o sw_libm_shims.o sw_heapwatch.o ooz_glue.o bare_bink_yield.o bare_oodle_hle.o lift_guest_arena.o bare_guest_call.o lift_threads.o lift_nro_io.o crash_report.o lift_fs_guard.o sw_threads_asm.o sw_gnm_driver.o nro_filelist.o
++export OFILES_SRC := $(MAIN_O) lift_dispatch_support.o lift_dispatch.o sw_trampoline.o bare_dispatch_guest.o dispatch_gen.o imports_gen.o import_names.o import_ids.o objects_gen.o import_map.o shims_gen.o lift_placeholders.o lift_hle_oodle.o lift_hle_platform.o sw_libc_shims.o sw_libm_shims.o sw_heapwatch.o ooz_glue.o bare_bink_yield.o bare_oodle_hle.o lift_guest_arena.o bare_guest_call.o lift_threads.o lift_nro_io.o crash_report.o lift_crumb42.o lift_crumb42_asm.o lift_fs_guard.o sw_threads_asm.o sw_gnm_driver.o nro_filelist.o
++export OFILES := $(MAIN_O) lift_dispatch_support.o lift_dispatch.o sw_trampoline.o bare_dispatch_guest.o dispatch_gen.o imports_gen.o import_names.o import_ids.o objects_gen.o import_map.o shims_gen.o lift_placeholders.o lift_hle_oodle.o lift_hle_platform.o sw_libc_shims.o sw_libm_shims.o sw_heapwatch.o ooz_glue.o bare_bink_yield.o bare_oodle_hle.o lift_guest_arena.o bare_guest_call.o lift_threads.o lift_nro_io.o crash_report.o lift_crumb42.o lift_crumb42_asm.o lift_fs_guard.o sw_threads_asm.o sw_gnm_driver.o nro_filelist.o
+ export CFLAGS := $(CFLAGS) -I$(ROOT)/out/lift-gen -I$(ROOT)/runtime/bare -I$(ROOT)/out/codex-imports/final -I$(ROOT)/out/pd3-gen
+ export LDFLAGS := $(LDFLAGS)
+ export LIBS := $(LIBS)
+@@ -83,8 +83,8 @@ OUTPUT := $(TOPDIR)/$(TARGET)
+ ARCH := $(SWITCH2_CPU) -mtp=soft -fPIE
+ LDFLAGS := -specs=$(DEVKITPRO)/libnx/switch.specs -Wl,--no-gc-sections -g $(ARCH) -Wl,-Map,$(TARGET).map
+ VPATH := $(TOPDIR)/source $(ROOT)/out/lift-gen $(ROOT)/runtime/bare $(ROOT)/runtime/bare/ooz $(ROOT)/out/pd3-gen $(ROOT)/out/codex-imports/final $(ROOT)/out/pd3-gen $(ROOT)/out/codex-imports/final
+-OFILES_SRC := $(MAIN_O) lift_dispatch_support.o lift_dispatch.o sw_trampoline.o bare_dispatch_guest.o dispatch_gen.o imports_gen.o import_names.o import_ids.o objects_gen.o import_map.o shims_gen.o lift_placeholders.o lift_hle_oodle.o lift_hle_platform.o sw_libc_shims.o sw_libm_shims.o sw_heapwatch.o ooz_glue.o bare_bink_yield.o bare_oodle_hle.o lift_guest_arena.o bare_guest_call.o lift_threads.o lift_nro_io.o crash_report.o lift_fs_guard.o sw_threads_asm.o sw_gnm_driver.o nro_filelist.o
+-OFILES := $(MAIN_O) lift_dispatch_support.o lift_dispatch.o sw_trampoline.o bare_dispatch_guest.o dispatch_gen.o imports_gen.o import_names.o import_ids.o objects_gen.o import_map.o shims_gen.o lift_placeholders.o lift_hle_oodle.o lift_hle_platform.o sw_libc_shims.o sw_libm_shims.o sw_heapwatch.o ooz_glue.o bare_bink_yield.o bare_oodle_hle.o lift_guest_arena.o bare_guest_call.o lift_threads.o lift_nro_io.o crash_report.o lift_fs_guard.o sw_threads_asm.o sw_gnm_driver.o nro_filelist.o
++OFILES_SRC := $(MAIN_O) lift_dispatch_support.o lift_dispatch.o sw_trampoline.o bare_dispatch_guest.o dispatch_gen.o imports_gen.o import_names.o import_ids.o objects_gen.o import_map.o shims_gen.o lift_placeholders.o lift_hle_oodle.o lift_hle_platform.o sw_libc_shims.o sw_libm_shims.o sw_heapwatch.o ooz_glue.o bare_bink_yield.o bare_oodle_hle.o lift_guest_arena.o bare_guest_call.o lift_threads.o lift_nro_io.o crash_report.o lift_crumb42.o lift_crumb42_asm.o lift_fs_guard.o sw_threads_asm.o sw_gnm_driver.o nro_filelist.o
++OFILES := $(MAIN_O) lift_dispatch_support.o lift_dispatch.o sw_trampoline.o bare_dispatch_guest.o dispatch_gen.o imports_gen.o import_names.o import_ids.o objects_gen.o import_map.o shims_gen.o lift_placeholders.o lift_hle_oodle.o lift_hle_platform.o sw_libc_shims.o sw_libm_shims.o sw_heapwatch.o ooz_glue.o bare_bink_yield.o bare_oodle_hle.o lift_guest_arena.o bare_guest_call.o lift_threads.o lift_nro_io.o crash_report.o lift_crumb42.o lift_crumb42_asm.o lift_fs_guard.o sw_threads_asm.o sw_gnm_driver.o nro_filelist.o
+ OFILES := $(filter-out $(DROP_O),$(OFILES))
+ INCLUDE := -I$(DEVKITPRO)/libounce/include -I$(DEVKITPRO)/libnx/include -I$(PORTLIBS)/include -I$(BUILD) -I$(ROOT)/out/lift-gen -I$(ROOT)/runtime/bare -I$(ROOT)/out/codex-imports/final -I$(ROOT)/out/pd3-gen
+ LIBPATHS := -L$(DEVKITPRO)/libounce/lib -L$(DEVKITPRO)/libnx/lib -L$(PORTLIBS)/lib
+@@ -106,8 +106,8 @@ dispatch_gen.o: $(ROOT)/out/lift-gen/dispatch_gen.c
+ # (bounded wide-format scan, me1_switch_to after thread create) shared with runtime/host.
+ sw_libc_shims.c: $(ROOT)/runtime/bare/libc_shims.c $(ROOT)/runtime/host/host_libc_patch.sed $(TOPDIR)/Makefile.runtime-lift
+ 	@sed 's/^extern uint8_t guest\[\];/extern uint8_t *guest;/' $< | sed -e '1s/^\xEF\xBB\xBF//' -e '1i #include <stdint.h>' -e '1i #include <string.h>' | awk '		BEGIN { host = 0 } 		/^static int64_t sh_call\(uint64_t op, uint64_t \*block\)/ { 			print "extern int64_t nro_sh_call(uint64_t op, uint64_t *block);"; 			print "static int64_t sh_call(uint64_t op, uint64_t *block) { return nro_sh_call(op, block); }"; host = 1; next 		} 		host && /^}/ { host = 0; next } 		!host { print }' | sed -f $(ROOT)/runtime/host/host_libc_patch.sed | sed -e '1s/^\xEF\xBB\xBF//' -e '1i #define ME1_HOST_ROOT "sdmc:/me1/ME1/"' > $@
+-sw_gnm_driver.c: $(ROOT)/runtime/bare/gnm/gnm_driver.c $(TOPDIR)/Makefile.runtime-lift
+-	@sed -e 's/^extern uint8_t guest\[\];/extern uint8_t *guest;/' -e 's/^static int64_t sh(uint64_t op, void \*blk);/int64_t sh(uint64_t op, void *blk);/' -e 's/^static int64_t sh(uint64_t op, void \*blk) {/static int64_t sh_unused(uint64_t op, void *blk) {/' -e 's/^    st_submits++;/    st_submits++; lift_gnm_submit_hook(st_submits);/' -e '1i extern void lift_gnm_submit_hook(unsigned long long);' $< > $@
++sw_gnm_driver.c: $(ROOT)/runtime/bare/gnm/gnm_driver.c $(ROOT)/runtime/host/host_timer_patch.sed $(TOPDIR)/Makefile.runtime-lift
++	@sed -e 's/^extern uint8_t guest\[\];/extern uint8_t *guest;/' -e 's/^static int64_t sh(uint64_t op, void \*blk);/int64_t sh(uint64_t op, void *blk);/' -e 's/^static int64_t sh(uint64_t op, void \*blk) {/static int64_t sh_unused(uint64_t op, void *blk) {/' -e 's/^    st_submits++;/    st_submits++; lift_gnm_submit_hook(st_submits);/' -e '1i extern void lift_gnm_submit_hook(unsigned long long);' $< | sed -f $(ROOT)/runtime/host/host_timer_patch.sed > $@
+ sw_gnm_driver.o: sw_gnm_driver.c
+ 	@$(CC) $(CFLAGS) -w -I$(ROOT)/runtime/bare/gnm -c $< -o $@
+ sw_threads_asm.S: $(ROOT)/runtime/bare/threads.S
+diff --git a/runtime/switch/source/crash_report.c b/runtime/switch/source/crash_report.c
+index 649eab0..6f4f830 100644
+--- a/runtime/switch/source/crash_report.c
++++ b/runtime/switch/source/crash_report.c
+@@ -30,7 +30,6 @@ static int g_fd = -1;
+ 
+ static void out_raw(const char *s, size_t n) {
+     if (g_fd >= 0) { ssize_t w = write(g_fd, s, n); (void)w; }
+-    svcOutputDebugString(s, n);
+     if (g_fd >= 0) fsync(g_fd);
+ }
+ 
+@@ -96,9 +95,18 @@ __attribute__((used,noinline)) void __libnx_exception_handler(ThreadExceptionDum
+         flush_line();
+     }
+ 
+-    /* Do not walk an arbitrary faulting stack here: on Switch 2 that can re-fault the handler
+-     * before the report is closed.  The register dump above is sufficient to identify the PC. */
+-    put_s("LIFT_CRASH stack_scan=skipped"); flush_line();
++    /* Melee patch 4603-4640: check permissions and mapping before each frame access. */
++    u64 frame = g_dump.fp.x;
++    for (unsigned depth = 0; depth < 32; depth++) {
++        if ((frame & 15) || frame < g_dump.sp.x || frame - g_dump.sp.x > 0x200000ull ||
++            R_FAILED(svcQueryMemory(&mi, &pi, frame)) || !(mi.perm & Perm_R) ||
++            frame < mi.addr || frame - mi.addr > mi.size || mi.size - (frame - mi.addr) < 16) break;
++        const u64 *words = (const u64 *)(uintptr_t)frame;
++        u64 next = words[0], lr = words[1];
++        put_s("LIFT_CRASH frame="); put_hex(depth); put_s(" fp="); put_hex(frame); put_s(" lr="); put_elf(lr); flush_line();
++        if (next <= frame) break;
++        frame = next;
++    }
+     if (g_fd >= 0) fsync(g_fd);
+     svcExitProcess();
+     for (;;) {}
+diff --git a/runtime/switch/source/lift_crumb42.c b/runtime/switch/source/lift_crumb42.c
+new file mode 100644
+index 0000000..9f4f1e1
+--- /dev/null
++++ b/runtime/switch/source/lift_crumb42.c
+@@ -0,0 +1,62 @@
++/* Diagnostic-only crumbs for the 0x42310 crash (not part of the standard runtime-lift).
++ * lift_crumb_c is called from tools/instrument_crumbs.py sequences via lift_crumb_asm.
++ * Disarmed until the strstr(rsi=0x1cf74cb) return that precedes the crash in run12, so the
++ * thousands of earlier passes through the instrumented functions cost no SD writes.
++ * Each crumb is a fixed 96-byte text line written at offset (seq % SLOTS) * 96 with fsync,
++ * in sdmc:/<LIFT_NAME>.c42.txt.  The line with the highest seq is the last one that ran. */
++#include <switch.h>
++#include <fcntl.h>
++#include <stdio.h>
++#include <string.h>
++#include <unistd.h>
++
++#define LIFT_STR2(x) #x
++#define LIFT_STR(x) LIFT_STR2(x)
++#define SLOTS 8192u
++
++u32 __nx_exception_ignoredebug = 1;
++
++extern int me1_current_slot(void);
++static volatile int g_armed;
++static int g_fd = -1;
++static unsigned long long g_seq;
++static Mutex g_lock;
++
++static void put(unsigned id, unsigned long long sp, unsigned long long a, unsigned long long b) {
++    char line[128];
++    mutexLock(&g_lock);
++    unsigned long long seq = ++g_seq;
++    int n = snprintf(line, sizeof line, "%09llu id=%05u t=%02d sp=%010llx x16=%010llx x26=%010llx",
++                     seq, id, me1_current_slot() + 1, sp, a, b);
++    if (n < 0) n = 0;
++    if (n > 95) n = 95;
++    memset(line + n, ' ', 95 - (unsigned)n);
++    line[95] = '\n';
++    if (lseek(g_fd, (off_t)((seq % SLOTS) * 96u), SEEK_SET) >= 0) {
++        (void)write(g_fd, line, 96);
++        fsync(g_fd);
++    }
++    mutexUnlock(&g_lock);
++}
++
++static void arm(unsigned id, unsigned long long a) {
++    if (g_armed) return;
++    mutexInit(&g_lock);
++    g_fd = open("sdmc:/" LIFT_STR(LIFT_NAME) ".c42.txt", O_RDWR | O_CREAT | O_TRUNC, 0666);
++    if (g_fd < 0) return;
++    g_armed = 1;
++    put(id, 0, a, 0);
++}
++
++/* id 65535 = armed (x16 field = site), id 0 = indirect dispatch (x16 field = guest block). */
++void lift_crumb_c(unsigned id, unsigned long long sp, unsigned long long x16, unsigned long long x26) {
++    if (g_armed) put(id, sp, x16, x26);
++}
++
++void lift_crumb_hle(uint64_t site, const uint64_t *a) {
++    if (!g_armed && site == 0x1cf4b70u && a[4] == 0x1cf74cbu) arm(65535u, site);
++}
++
++void lift_crumb_block(uint64_t block) {
++    if (g_armed) put(0, (unsigned long long)(uintptr_t)__builtin_frame_address(0), block, 0);
++}
+diff --git a/runtime/switch/source/lift_crumb42_asm.S b/runtime/switch/source/lift_crumb42_asm.S
+new file mode 100644
+index 0000000..e902927
+--- /dev/null
++++ b/runtime/switch/source/lift_crumb42_asm.S
+@@ -0,0 +1,75 @@
++// Crumb helper called from code instrumented by tools/instrument_crumbs.py.
++// Entry: w0 = crumb id; the call site already saved x0/x30 at [sp] (16 bytes).
++// Preserves x1-x18, x29, v0-v31, NZCV and FPSR; passes (id, caller sp, x16, x26) to C.
++// Frame (688 B): x1..x18 @0..143, x29/x30 @144, nzcv/fpsr @160, q0..q31 @176..687.
++    .text
++    .globl lift_crumb_asm
++    .type  lift_crumb_asm, %function
++    .p2align 2
++lift_crumb_asm:
++    sub  sp, sp, #688
++    stp  x1,  x2,  [sp, #0]
++    stp  x3,  x4,  [sp, #16]
++    stp  x5,  x6,  [sp, #32]
++    stp  x7,  x8,  [sp, #48]
++    stp  x9,  x10, [sp, #64]
++    stp  x11, x12, [sp, #80]
++    stp  x13, x14, [sp, #96]
++    stp  x15, x16, [sp, #112]
++    stp  x17, x18, [sp, #128]
++    mrs  x9,  nzcv
++    mrs  x10, fpsr
++    stp  x9,  x10, [sp, #160]
++    stp  q0,  q1,  [sp, #176]
++    stp  q2,  q3,  [sp, #208]
++    stp  q4,  q5,  [sp, #240]
++    stp  q6,  q7,  [sp, #272]
++    stp  q8,  q9,  [sp, #304]
++    stp  q10, q11, [sp, #336]
++    stp  q12, q13, [sp, #368]
++    stp  q14, q15, [sp, #400]
++    stp  q16, q17, [sp, #432]
++    stp  q18, q19, [sp, #464]
++    stp  q20, q21, [sp, #496]
++    stp  q22, q23, [sp, #528]
++    stp  q24, q25, [sp, #560]
++    stp  q26, q27, [sp, #592]
++    stp  q28, q29, [sp, #624]
++    stp  q30, q31, [sp, #656]
++    stp  x29, x30, [sp, #144]
++    add  x1, sp, #704          // sp of the instrumented code (688 + saved x0/x30)
++    mov  x2, x16
++    mov  x3, x26
++    bl   lift_crumb_c
++    ldp  q0,  q1,  [sp, #176]
++    ldp  q2,  q3,  [sp, #208]
++    ldp  q4,  q5,  [sp, #240]
++    ldp  q6,  q7,  [sp, #272]
++    ldp  q8,  q9,  [sp, #304]
++    ldp  q10, q11, [sp, #336]
++    ldp  q12, q13, [sp, #368]
++    ldp  q14, q15, [sp, #400]
++    ldp  q16, q17, [sp, #432]
++    ldp  q18, q19, [sp, #464]
++    ldp  q20, q21, [sp, #496]
++    ldp  q22, q23, [sp, #528]
++    ldp  q24, q25, [sp, #560]
++    ldp  q26, q27, [sp, #592]
++    ldp  q28, q29, [sp, #624]
++    ldp  q30, q31, [sp, #656]
++    ldp  x9,  x10, [sp, #160]
++    msr  nzcv, x9
++    msr  fpsr, x10
++    ldp  x1,  x2,  [sp, #0]
++    ldp  x3,  x4,  [sp, #16]
++    ldp  x5,  x6,  [sp, #32]
++    ldp  x7,  x8,  [sp, #48]
++    ldp  x9,  x10, [sp, #64]
++    ldp  x11, x12, [sp, #80]
++    ldp  x13, x14, [sp, #96]
++    ldp  x15, x16, [sp, #112]
++    ldp  x17, x18, [sp, #128]
++    ldp  x29, x30, [sp, #144]
++    add  sp, sp, #688
++    ret
++    .size lift_crumb_asm, . - lift_crumb_asm
+diff --git a/runtime/switch/source/lift_nro_io.c b/runtime/switch/source/lift_nro_io.c
+index fd95b3c..e52945d 100644
+--- a/runtime/switch/source/lift_nro_io.c
++++ b/runtime/switch/source/lift_nro_io.c
+@@ -43,6 +43,52 @@ static const devoptab_t *g_orig_out, *g_orig_err;
+ static devoptab_t g_tee_out, g_tee_err;
+ static int g_nxlink_ok;
+ 
++/* Fixed-size persistent breadcrumbs; each record is seq + eight printable tag bytes.
++ * Pattern: melee patch 3358-3395, 4516-4530 (persistent previous-run breadcrumbs). */
++typedef struct { uint64_t seq; char tag[8]; } Crumb;
++static int g_crumb_fd = -1;
++static uint64_t g_crumb_seq;
++static Mutex g_crumb_lock;
++
++void crumbs_report_previous(void) {
++    const char *path = "sdmc:/runtime-lift.crumbs.bin";
++    Crumb previous[64];
++    int old = open(path, O_RDONLY);
++    if (old >= 0) {
++        ssize_t got = read(old, previous, sizeof previous);
++        close(old);
++        if (got > 0) {
++            int report = open("sdmc:/runtime-lift.previous.crumbs.txt", O_WRONLY|O_CREAT|O_TRUNC, 0666);
++            if (report < 0) return; /* do not discard an unreported previous run */
++            if (report >= 0) {
++                unsigned count = (unsigned)got / sizeof(Crumb);
++                for (unsigned i = 0; i < count; i++) if (previous[i].seq) {
++                    char line[80];
++                    int n = snprintf(line, sizeof line, "seq=%llu tag=%.8s\n", (unsigned long long)previous[i].seq, previous[i].tag);
++                    if (n > 0 && n < (int)sizeof line) (void)write(report, line, (size_t)n);
++                }
++                fsync(report); close(report);
++            }
++        }
++    }
++    mutexInit(&g_crumb_lock);
++    g_crumb_fd = open(path, O_RDWR|O_CREAT|O_TRUNC, 0666);
++}
++
++static void crumb_mark(const char *tag) {
++    if (g_crumb_fd < 0) return;
++    Crumb c = {0};
++    if (!strncmp(tag, "LIFT_", 5)) tag += 5;
++    for (unsigned i = 0; i < sizeof c.tag && tag[i]; i++) c.tag[i] = tag[i];
++    mutexLock(&g_crumb_lock);
++    c.seq = ++g_crumb_seq;
++    if (lseek(g_crumb_fd, (off_t)(((c.seq - 1) % 64) * sizeof c), SEEK_SET) >= 0) {
++        (void)write(g_crumb_fd, &c, sizeof c);
++        fsync(g_crumb_fd);
++    }
++    mutexUnlock(&g_crumb_lock);
++}
++
+ static void ring_lock(void) { while (__atomic_test_and_set(&g_ring_lock, __ATOMIC_ACQUIRE)) svcSleepThread(1000); }
+ static void ring_unlock(void) { __atomic_clear(&g_ring_lock, __ATOMIC_RELEASE); }
+ 
+@@ -79,6 +125,7 @@ static ssize_t tee_write(struct _reent *r, void *fd, const char *p, size_t n) {
+  * probe_mark, which works in userAppInit: libounce already has sdmc: mounted before main), and
+  * mirror it to svcOutputDebugString.  Returns 1 if the SD write worked. */
+ int lift_early_mark(const char *tag) {
++    crumb_mark(tag);
+     svcOutputDebugString(tag, strlen(tag));
+     FILE *f = fopen("sdmc:/" LIFT_STR(LIFT_NAME) ".partial", "a");
+     if (!f) return 0;
+@@ -225,13 +272,16 @@ void lift_trace(const char *kind, const char *name, uint64_t a, uint64_t b) {
+     if (l > 0) {
+         if (g_trace_lock_ready) mutexLock(&g_trace_lock);
+         ssize_t w = write(g_trace_fd, buf, (size_t)l); (void)w;
+-        if ((n & 3u) == 3u) fsync(g_trace_fd);
++        if ((n & 63u) == 63u) fsync(g_trace_fd);
+         if (g_trace_lock_ready) mutexUnlock(&g_trace_lock);
+         svcOutputDebugString(buf, (size_t)l);
+     }
+ }
+ 
++extern void lift_crumb_hle(uint64_t site, const uint64_t *a);
++extern void lift_crumb_block(uint64_t block);
+ void lift_trace_hle(const char *name, uint64_t site, const uint64_t *a, uint64_t ret) {
++    lift_crumb_hle(site, a);
+     if (g_trace_fd < 0) return;
+     unsigned n = __atomic_fetch_add(&g_trace_n, 1, __ATOMIC_RELAXED);
+     uint64_t tick = armGetSystemTick();
+@@ -244,7 +294,7 @@ void lift_trace_hle(const char *name, uint64_t site, const uint64_t *a, uint64_t
+     if (l > 0) {
+         if (g_trace_lock_ready) mutexLock(&g_trace_lock);
+         ssize_t w = write(g_trace_fd, buf, (size_t)l); (void)w;
+-        if ((n & 3u) == 3u) fsync(g_trace_fd);
++        if ((n & 63u) == 63u) fsync(g_trace_fd);
+         if (g_trace_lock_ready) mutexUnlock(&g_trace_lock);
+         svcOutputDebugString(buf, (size_t)l);
+     }
+@@ -255,6 +305,7 @@ void lift_trace_hle(const char *name, uint64_t site, const uint64_t *a, uint64_t
+ static uint64_t g_blocks[DIAG_SLOTS], g_last_block[DIAG_SLOTS];
+ static unsigned g_trace_hle_seen;
+ void lift_diag_block(uint64_t block) {
++    lift_crumb_block(block);
+     int s = me1_current_slot() + 1;
+     if (s < 0 || s >= DIAG_SLOTS) s = DIAG_SLOTS - 1;
+     g_blocks[s]++;
+@@ -275,14 +326,18 @@ static uint64_t g_prev[DIAG_SLOTS];
+ static void sampler_main(void *arg) {
+     (void)arg;
+     unsigned sec = 0, same = 0;
++    unsigned last_hle = 0;
+     while (g_sampler_run) {
+         svcSleepThread(1000000000ll);
+         sec++;
+         uint64_t total = 0;
+         for (int i = 0; i < DIAG_SLOTS; i++) total += g_blocks[i];
+         static uint64_t last_total;
+-        same = (total == last_total) ? same + 1 : 0;
++        unsigned hle_now = __atomic_load_n(&lift_hle_calls, __ATOMIC_RELAXED);
++        same = (g_trace_n && total == last_total && hle_now == last_hle) ? same + 1 : 0;
+         last_total = total;
++        last_hle = hle_now;
++        if (same == 3) { crumb_mark("WATCHDOG"); lift_early_mark("LIFT_WATCHDOG_FROZEN"); }
+         printf("LIFT_SAMPLE sec=%u blocks=%llu hle=%u switches=%u last_shim=%s slot=%d%s\n", sec,
+                (unsigned long long)total, lift_hle_calls, lift_thread_switches,
+                lift_last_shim ? lift_last_shim : "-", me1_current_slot(),
+@@ -309,7 +364,7 @@ void lift_sampler_stop(void) {
+ 
+ int lift_sampler_start(void) {
+     g_sampler_run = 1;
+-    if (R_FAILED(threadCreate(&g_sampler, sampler_main, NULL, NULL, 0x10000, 0x2C, -2))) return -1;
++    if (R_FAILED(threadCreate(&g_sampler, sampler_main, NULL, NULL, 0x200000, 0x2C, -2))) return -1;
+     return R_SUCCEEDED(threadStart(&g_sampler)) ? 0 : -2;
+ }
+ 
+diff --git a/runtime/switch/source/lift_threads.c b/runtime/switch/source/lift_threads.c
+index 4d28300..acac453 100644
+--- a/runtime/switch/source/lift_threads.c
++++ b/runtime/switch/source/lift_threads.c
+@@ -47,6 +47,13 @@ static void thread_event(const char *kind, int slot, int aux) {
+         printf("HOST_THREAD_EVENT n=%u kind=%s slot=%d aux=%d\n", ++g_thread_events, kind, slot, aux);
+ }
+ 
++static int has_runnable_other(int cur) {
++    if (cur != -1 && g_main_state == TH_RUNNABLE) return 1;
++    for (int i = 0; i < THREAD_MAX; i++)
++        if (i != cur && g_threads[i].state == TH_RUNNABLE) return 1;
++    return 0;
++}
++
+ void me1_threads_init(uint64_t tls_base) {
+     g_tls_base = tls_base; g_started = 1; g_current_idx = -1; g_main_state = TH_RUNNING; g_thread_events = 0;
+     for (int i = 0; i < THREAD_MAX; i++) g_threads[i].state = TH_FREE;
+@@ -70,6 +77,10 @@ static void thread_start(void) {
+ void me1_yield(void) {
+     if (!g_started) return;
+     int cur = g_current_idx, next = -2;
++    if (!has_runnable_other(cur)) {
++        thread_event("yield_no_runnable", cur, -1);
++        return;
++    }
+     for (int k = 1; k <= THREAD_MAX + 1; k++) {
+         int c = ((cur + 1 + k) % (THREAD_MAX + 1)) - 1;
+         if (c == cur) continue;
+@@ -150,6 +161,7 @@ int me1_thread_count(void) { int n = 0; for (int i = 0; i < THREAD_MAX; i++) n +
+  * tight time-poll loops.  Yield periodically even when CNTVCT advances, and
+  * immediately after a few unchanged reads. */
+ void me1_time_yield(uint64_t value) {
++    if (!has_runnable_other(g_current_idx)) return;
+     if (value == g_last_time_value) g_time_same++; else g_time_same = 0;
+     g_last_time_value = value;
+     g_time_calls++;
+diff --git a/runtime/switch/source/runtime_lift.c b/runtime/switch/source/runtime_lift.c
+index 17df4b3..6334ded 100644
+--- a/runtime/switch/source/runtime_lift.c
++++ b/runtime/switch/source/runtime_lift.c
+@@ -45,6 +45,7 @@ extern int lift_sampler_start(void);
+ extern void lift_fios_selfcheck(void);
+ extern void lift_sampler_stop(void);
+ extern void lift_trace_open(void);
++extern void crumbs_report_previous(void);
+ extern void lift_trace(const char *kind, const char *name, uint64_t a, uint64_t b);
+ #ifndef LIFT_FAULT
+ #define LIFT_FAULT 0
+@@ -114,10 +115,12 @@ static int stop_here(int n) {
+ }
+ 
+ int main(void) {
++    crumbs_report_previous();
+     lift_early_mark("LIFT_MAIN");                         /* first line of main, straight to the SD */
+     lift_log_early("LIFT_MAIN");
+     lift_trace_open();
+     lift_log_open_sd("sdmc:/" LIFT_STR(LIFT_NAME) ".log"); /* libounce already mounts sdmc:; mount only on failure */
++    mark("LIFT_BUILD crash_lite_b469dd9_a10901b_8594597");
+     int nx = lift_log_attach_nxlink();
+     mark(nx ? "LIFT_NXLINK_OK (stdio -> PC, TCP 28771)" : "LIFT_NXLINK_FAIL (SD log only)");
+     mark("LIFT_NO_CONSOLEINIT");

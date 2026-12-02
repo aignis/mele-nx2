@@ -1,0 +1,18 @@
+{
+  "decoded_words": 593,
+  "executable_sections": [
+    "Disassembly of section .text.lift_overlay_clk_gpu_mhz:",
+    "Disassembly of section .text.lift_perf_boost_start:",
+    "Disassembly of section .text.lift_perf_clock_format:",
+    "Disassembly of section .text.lift_perf_note_open:",
+    "Disassembly of section .text.lift_perf_overlay_tick:",
+    "Disassembly of section .text.lift_perf_status_format:",
+    "Disassembly of section .text.sample_clocks:",
+    "Disassembly of section .text.transition:"
+  ],
+  "mode": "full llvm-objdump -d; no symbol/address filter",
+  "elf": "/mnt/v/masseffect/me1-sw2/out/128-normandy-profile-runtime/objects/lift_perf.o",
+  "prohibited": [],
+  "observed_sme_sve": [],
+  "note": "Compare guarded libgcc and unwinder cntd instructions against accepted 08; five unwinder cntd have no proven guard."
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "path": "runtime/switch/source/runtime_lift.c",
+    "commit": "dcbcc1bc2db2b521dc1c2a4ceeef293b4e28e707",
+    "sha256": "39045c2c22d464f76fab67f892ed76e34727e0d3a8fad3ffeb78b74178ec4ea6",
+    "snapshot": "/mnt/v/masseffect/me1-sw2/out/night-20261201/arm64-dead-nzcv-bank/async-evidence/runtime_lift.c"
+  },
+  {
+    "path": "runtime/switch/source/lift_cpu_fault.c",
+    "commit": "dcbcc1bc2db2b521dc1c2a4ceeef293b4e28e707",
+    "sha256": "613e93bfe2d7adc44c82467e8f885437c352234221d0770d0f7b6116a42166d8",
+    "snapshot": "/mnt/v/masseffect/me1-sw2/out/night-20261201/arm64-dead-nzcv-bank/async-evidence/lift_cpu_fault.c"
+  },
+  {
+    "path": "runtime/switch/source/crash_report.c",
+    "commit": "dcbcc1bc2db2b521dc1c2a4ceeef293b4e28e707",
+    "sha256": "d63ca3db79609843d2c6f0da0dbebaa6fb785fb8ee0b4a307a4c13b28cfb4b71",
+    "snapshot": "/mnt/v/masseffect/me1-sw2/out/night-20261201/arm64-dead-nzcv-bank/async-evidence/crash_report.c"
+  },
+  {
+    "path": "runtime/switch/source/lift_threads.c",
+    "commit": "dcbcc1bc2db2b521dc1c2a4ceeef293b4e28e707",
+    "sha256": "a1563c394545a3e59ca41f9f6797c4bf2993b7e290d30a9c6092085419e4e340",
+    "snapshot": "/mnt/v/masseffect/me1-sw2/out/night-20261201/arm64-dead-nzcv-bank/async-evidence/lift_threads.c"
+  },
+  {
+    "path": "runtime/switch/source/lift_profile_integration.c",
+    "commit": "dcbcc1bc2db2b521dc1c2a4ceeef293b4e28e707",
+    "sha256": "6e4e9f3514e32a13883d91dddd7b654fb95de245ea13d8dfee7d1da330a1f469",
+    "snapshot": "/mnt/v/masseffect/me1-sw2/out/night-20261201/arm64-dead-nzcv-bank/async-evidence/lift_profile_integration.c"
+  },
+  {
+    "path": "runtime/switch/source/lift_terminal_record.c",
+    "commit": "dcbcc1bc2db2b521dc1c2a4ceeef293b4e28e707",
+    "sha256": "2f8aaac946a115e8ade83fce63568fe00c7aa12da4e365117734349e8de89190",
+    "snapshot": "/mnt/v/masseffect/me1-sw2/out/night-20261201/arm64-dead-nzcv-bank/async-evidence/lift_terminal_record.c"
+  },
+  {
+    "path": "runtime/bare/threads.S",
+    "commit": "dcbcc1bc2db2b521dc1c2a4ceeef293b4e28e707",
+    "sha256": "e59115d451713dd50c67d8013820ec0b77b11b0e4c4a2b83f6700ac5dee7e8da",
+    "snapshot": "/mnt/v/masseffect/me1-sw2/out/night-20261201/arm64-dead-nzcv-bank/async-evidence/threads.S"
+  },
+  {
+    "path": "runtime/bare/guest_context.S",
+    "commit": "dcbcc1bc2db2b521dc1c2a4ceeef293b4e28e707",
+    "sha256": "2ebf68008d49ff67c4f748b61a13e370cee87cbdb73d81e3fd98b22c934a345c",
+    "snapshot": "/mnt/v/masseffect/me1-sw2/out/night-20261201/arm64-dead-nzcv-bank/async-evidence/guest_context.S"
+  },
+  {
+    "path": "runtime/bare/guest_context.c",
+    "commit": "dcbcc1bc2db2b521dc1c2a4ceeef293b4e28e707",
+    "sha256": "30f46fb21400660dd54f8a381abe975da86bebff7f34897e7c13fbb024f4871f",
+    "snapshot": "/mnt/v/masseffect/me1-sw2/out/night-20261201/arm64-dead-nzcv-bank/async-evidence/guest_context.c"
+  },
+  {
+    "path": "runtime/bare/guest_context.h",
+    "commit": "dcbcc1bc2db2b521dc1c2a4ceeef293b4e28e707",
+    "sha256": "e169e474f36e5912a0b8cc39d838542344ade2e80fb5e92374ee5a6443894270",
+    "snapshot": "/mnt/v/masseffect/me1-sw2/out/night-20261201/arm64-dead-nzcv-bank/async-evidence/guest_context.h"
+  }
+]

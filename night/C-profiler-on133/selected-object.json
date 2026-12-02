@@ -1,0 +1,114 @@
+[
+  {
+    "name": "runtime_lift.o",
+    "before": {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/runtime_lift.o",
+      "sha256": "f15d6e2b8848f243aa255b0c0a376be146fde00d46536fed2e6d6b141ef206fc",
+      "bytes": 88720
+    },
+    "after": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/profile-owner-fix/runtime_lift.o",
+      "sha256": "bc0816982f0d5f380d112a012ae8171cd4f7765ec9792e169112ed7027a4b9bb",
+      "bytes": 90976
+    },
+    "reason": "T1923 explicit runtime/archive replacement"
+  },
+  {
+    "name": "lift_session.o",
+    "before": {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/lift_session.o",
+      "sha256": "13c0664ecd48b1286894a2891a0d19f8b3595759dcaef0b6c2629f290ba0c770",
+      "bytes": 227160
+    },
+    "after": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/lift_session.o",
+      "sha256": "20c43b80ee1e18e36c28dee0f586621bd08e9532c9bdb5a7b3b90f0db5425c12",
+      "bytes": 230936
+    },
+    "reason": "T1923 explicit runtime/archive replacement"
+  },
+  {
+    "name": "lift_dispatch.o",
+    "before": {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/lift_dispatch.o",
+      "sha256": "056fcc88283b6d9b885f15fcaa5aebbd53d0240f27442f84b952c2cf8eefa437",
+      "bytes": 77248
+    },
+    "after": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/128-normandy-profile-runtime/objects/lift_dispatch.o",
+      "sha256": "fe48ccc49986608fff138633b6c6c6b916fc4cf8c55606f913e1b04a5c1385c1",
+      "bytes": 94512
+    },
+    "reason": "T1923 explicit runtime/archive replacement"
+  },
+  {
+    "name": "lift_overlay.o",
+    "before": {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/lift_overlay.o",
+      "sha256": "b52aaf376d5ede2988d759848dbab7b1b8edc89bd867c2cc5894b403730b7111",
+      "bytes": 139960
+    },
+    "after": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/128-normandy-profile-runtime/objects/lift_overlay.o",
+      "sha256": "6540ec66b830d4203e61a32521d96187053071448b08bf86cf0460c8b24d813e",
+      "bytes": 162480
+    },
+    "reason": "T1923 explicit runtime/archive replacement"
+  },
+  {
+    "name": "lift_perf.o",
+    "before": {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/lift_perf.o",
+      "sha256": "0110bf4d251db36c633c4d33aef75019f2b717226a4e9117e27db2ad2b7deff2",
+      "bytes": 29944
+    },
+    "after": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/128-normandy-profile-runtime/objects/lift_perf.o",
+      "sha256": "eedf74cdb15e99990d03b07abbe2655686ba5ef76addee81e6a90ecc47dc6c02",
+      "bytes": 45088
+    },
+    "reason": "T1923 explicit runtime/archive replacement"
+  },
+  {
+    "name": "lift_threads.o",
+    "before": {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/lift_threads.o",
+      "sha256": "fcf3a473ab9ac3cdd49c538fd4f1d2942e2da02ef36dc9e7c658909492dca2b2",
+      "bytes": 376424
+    },
+    "after": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/128-normandy-profile-runtime/objects/lift_threads.o",
+      "sha256": "973913f7e2d65d6a138213599df57eaad568412afa17acc378eeacc40c7c80b4",
+      "bytes": 377200
+    },
+    "reason": "T1923 explicit runtime/archive replacement"
+  },
+  {
+    "name": "libguest_profiler_switch.a",
+    "before": {
+      "path": "/home/icasula/e2-t1214-profiler/out/t1214/off/libguest_profiler_switch.a",
+      "sha256": "858187e103fa22767be0ed3735867f8a4d73fdc36663c4550e7473dd2ea315bf",
+      "bytes": 56858
+    },
+    "after": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t1923-profiler133/libguest_profiler_switch.a",
+      "sha256": "8469dab95579f1cacaf14d11e7786867125ab43506d851b13cb845b1eec7513b",
+      "bytes": 120576
+    },
+    "reason": "T1923 explicit runtime/archive replacement"
+  },
+  {
+    "name": "libshadps4_videocore_sw2.a",
+    "before": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a",
+      "sha256": "1bd38d9098b9bd60d4c29809362b3e9509833eef2ef61ae57510741241a5f671",
+      "bytes": 163655910
+    },
+    "after": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/128c-crash-ab/A/libshadps4_videocore_sw2.a",
+      "sha256": "12021b01f47a3ef8c00672839664397a5d01441015674b5b9d68c5bd964359ba",
+      "bytes": 163656350
+    },
+    "reason": "T1923 explicit runtime/archive replacement"
+  }
+]

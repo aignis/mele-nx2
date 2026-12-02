@@ -1,0 +1,25 @@
+{
+  "returncode": 0,
+  "stdout": "SELECTOR_MATRIX_PASS default/off/exact1/invalid/global-veto/tier2-compatibility other11unchanged untagged\n",
+  "command": [
+    "aarch64-linux-gnu-gcc",
+    "-static",
+    "-no-pie",
+    "-O2",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-DME1_HOST_BENCH",
+    "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/t1816/include",
+    "-I/home/icasula/e2-t1173-hle-indexed/runtime/bare",
+    "-I/home/icasula/e2-t1173-hle-indexed/runtime/switch/source",
+    "-I/home/icasula/e2-t72-all-in-one/out/codex-imports/final",
+    "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/t1816/selector.c",
+    "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/t1816/candidate-lift_dispatch.c",
+    "/home/icasula/e2-t1173-hle-indexed/runtime/switch/source/lift_fast_libc.c",
+    "-Wl,--gc-sections",
+    "-o",
+    "/tmp/me1-build/t1816/selector"
+  ],
+  "executable_sha256": "a4310ecb75ce5c10f966f4158e40bb1b07cbbabb51e355a12d4dd0ef22383ee1",
+  "scope": "INITIALIZER_ONLY_NOT_PAIRED_BRIDGE"
+}

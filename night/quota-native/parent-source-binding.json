@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "baseline_object_sha256": "d0db8daf78896c1bf47905df01729c34ddcc065eb564e8bf4154666dc7caac0f",
+  "baseline_recompiled_allocated_sections_equal": true,
+  "checked": [
+    ".text",
+    ".data",
+    ".bss"
+  ],
+  "text_delta_bytes": 40,
+  "command": [
+    "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+    "-g",
+    "-Wall",
+    "-Wextra",
+    "-O2",
+    "-ffunction-sections",
+    "-mcpu=cortex-a78c+crypto",
+    "-mtp=soft",
+    "-fPIE",
+    "-D__SWITCH__",
+    "-DLIFT_INDIRECT_CACHE",
+    "-I/mnt/v/masseffect/me1-sw2/out/night-20261201/quota-native",
+    "-c",
+    "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/bare_dispatch_guest.S",
+    "-o",
+    "/tmp/me1-build/t1800/baseline-switch.o"
+  ]
+}

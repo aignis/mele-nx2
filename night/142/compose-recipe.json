@@ -1,0 +1,223 @@
+{
+  "task": "T1747",
+  "candidate": 142,
+  "ready": false,
+  "objects_ready": false,
+  "nro_ready": false,
+  "utc": "2026-12-01T23:18:59.653264+00:00",
+  "base": 133,
+  "reference_recipe": "out/barriers133/inputs142-t1732.json",
+  "compiler_base_commit": "ff6cb04e9a7d8c4dd2913bbac408cee7166d922d",
+  "compiler_sources": "C:/src/PS4Recomp-e1-native-compose",
+  "compiler_branch": "e1/t1747-lifter142",
+  "scope": "Source lifter changes and regenerated subset; no binary patches from 139/140",
+  "flag_barriers": "KEEP_ALL: out/barriers133/context-exclusivity.json ready_for_141=false",
+  "gates": {
+    "qemu_113": "PASS",
+    "litmus_22": "PASS",
+    "incremental_isa": "PENDING external reviewer; function object not linked",
+    "review": "PENDING external adversarial review",
+    "clean_link": "NOT_REQUESTED",
+    "stress": "PASS 2 threads x 2048 iterations x 113 cases",
+    "ubsan": "PASS harness only",
+    "asan": "UNAVAILABLE: QEMU target SIGSEGV before result; no ASan PASS claimed",
+    "go_race": "UNAVAILABLE Windows Go requires CGO; no race-detector PASS claimed"
+  },
+  "boot_risk": "Not accredited on Horizon. Subset regeneration and stricter stack ordering need functional/ISA/review gates; runtime/driver unchanged.",
+  "limits": [
+    "No full-corpus build/link/FTP performed",
+    "No source-derived privacy proof found; no barriers removed on privacy grounds",
+    "Natural-alignment guard and explicit RSP/RBP ordering increase static DMB sites in scoped function by 1284; physical performance unmeasured",
+    "Existing implicit x26 stack-access exclusion and vector/x87/string lowering unchanged; no claim to close pre-existing whole-emulator memory-order debt",
+    "ASan unavailable (QEMU target SIGSEGV); UBSan covers harness C, generated ASM is not sanitizer-instrumented",
+    "The 22 finite litmus witnesses constrain aligned fast paths only; no exhaustive TSO proof or weak-order claim from QEMU",
+    "Generated source/object receipt binds assembler to standalone object; full upstream Go generator/tool dependency provenance and parent composition remain partial"
+  ],
+  "status": "BOUNDED_SUBSET_PASS_COMPOSITION_PENDING",
+  "compiler_checkpoint_commit": "75807b293c823f16fb0a861cda66e37941bfc67c",
+  "compiler_push": "verified https://github.com/aignis/PS4Recomp.git d8b4a59c8e74ce6ce23efacba61e4992ee424157",
+  "functional_gate": "113 QEMU + 22 finite Arm model witnesses PASS; additional 64 original-x86 dispatch-prefix comparisons PASS",
+  "generated_subset": "out/night-20261201/142/t1747/subset.json",
+  "compiler_commit": "d8b4a59c8e74ce6ce23efacba61e4992ee424157",
+  "subset_object_ready": true,
+  "subset_drop_in": false,
+  "structural_expectations": {
+    "TestTsoOrdering": "RSP/RBP are explicit scalar operands with possible escapes; expect acquire/release and conservative fallback. No new privacy exemption.",
+    "TestTsoSplitAccess": "Natural alignment guard replaces 16-byte-only crossing guard. All non-natural offsets use existing fenced plain access; AND/CBZ preserve NZCV."
+  },
+  "delta_from_133": {
+    "function": "0x7b330 inherited unchanged from 127 in effective 133",
+    "cfg_identical": true,
+    "blocks": 817,
+    "counts_before": {
+      "dmb ish": 316,
+      "stlr": 316,
+      "dmb ishld": 463,
+      "ldapr": 463,
+      "ldaprb": 96
+    },
+    "counts_after": {
+      "dmb ishld": 1348,
+      "ldapr": 1348,
+      "dmb ish": 715,
+      "stlr": 715,
+      "ldaprb": 98
+    },
+    "dmb_static_delta": 1284,
+    "privacy_barriers_removed": 0,
+    "all_64910_flag_barriers": "Retained policy; no corpus replacement performed. Scoped function has zero PF/AF context sequences in both old and new; other objects remain inherited.",
+    "runtime_driver_dispatch_unchanged": true
+  },
+  "first_rung_compatibility": {
+    "parent": "139/N01 on 133",
+    "drop_in_compatible": false,
+    "reason": "Standalone function.o is not code_008.o. Replacing a full 133 object on 139 would restore its other DMB-to-NOP sites; do not compose blindly.",
+    "required": "Splice this function into the effective parent source with profiler/jumptable preservation, reclassify transformed positions, generate compile receipt, then independent review/ISA and link gates. No claimed generator equivalence for all 466 objects."
+  },
+  "artifacts": {
+    "out/night-20261201/142/t1747/compiler-source-identity.json": {
+      "bytes": 113989,
+      "sha256": "d6e9fed8c711f31d0a244b8653b5159a46a2397cd8cdaec4431e978e38e13cd8"
+    },
+    "out/night-20261201/142/t1747/qemu-results.json": {
+      "bytes": 935,
+      "sha256": "725bfa4580fe1927cc2be6f1b54161d7701c974f529e45ee4f1193a0790a1754"
+    },
+    "out/night-20261201/142/t1747/litmus-results.json": {
+      "bytes": 3887,
+      "sha256": "b8d247382d467323e3d9328e699e9aad8201820141bfce8e922f87179541f8c2"
+    },
+    "out/night-20261201/142/t1747/subset.json": {
+      "bytes": 1576,
+      "sha256": "1e646a11db9558b0cb5a2d7c07748808f5d77b08ac60267316cb0757a9565641"
+    },
+    "out/night-20261201/142/t1747/function-compile-receipt.json": {
+      "bytes": 1634,
+      "sha256": "9f22f84e1027555ad0b6228f3bcb3373e71816eb82e454dc815b80c547da16b8"
+    },
+    "out/night-20261201/142/t1747/function.elf.s": {
+      "bytes": 900803,
+      "sha256": "ba5e0c206a57cbfa6eba57685039b0c371a998478880bf2810f3d9f223f1ca89"
+    },
+    "out/night-20261201/142/t1747/function.o": {
+      "bytes": 341232,
+      "sha256": "d1f05dae32bfccbcfac57b97255426c2b4ba14ca05055b7c4a0571a6b40bb8ea"
+    },
+    "out/night-20261201/142/t1747/qemu/comparison.json": {
+      "bytes": 540,
+      "sha256": "75bc765a15974a9a6ee200f144b9f4903b28f20f1e759937f0cb791720f07f59"
+    }
+  },
+  "tooling": {
+    "herd_sha256": "0314dd7ca837b4250f665703ec8e0c6210118d62d706f70c87b8ea5afa6173aa",
+    "model_dependencies": {
+      "LL.cat": "fedac83f889cea439aece5f4d401d79e5c667f02ec47dcc2b6616062f28525bc",
+      "aarch32.cat": "2be044e6f3a757ad2ed4c9b33d0f0998f0c8402d56633a9c1f35555471f1c6af",
+      "aarch64-obsolete.cat": "9205ad1b0eef2b71bee5998c211a551f3a6f550c2d827a3152bbbffd429ced6a",
+      "aarch64.cat": "645c6a73876d2a6aa5076bd61aca35c254a51b16d411205958834353fbae2738",
+      "aarch64bbm.cat": "43efce85329fa00101fd1f093d1db6e3115ea3023f118c0c66dad58f830b1f04",
+      "aarch64deps.cat": "5b29029b7021c8597801836b2625795981a8840a358d7f7f339e39e218cfc691",
+      "aarch64fences.cat": "c9296dea55d4ca23b9f29ab0b703118962ff95e367c71a28cceed62fba552a9e",
+      "aarch64hwreqs.cat": "a2ffa7dd98a80f5896dd743c725836b87c06893bf74ff23b1699d2df261b4f06",
+      "aarch64loc.cat": "331347da35afdeb9e62dbcb5b1993bf7fd75684bef187ee6a8c7a483e83b85c9",
+      "aarch64memattrs.cat": "71a5a4cf3aad2db9ec28b97bdb03ceb414d316d6e8e72890fba55636b31ddb52",
+      "aarch64show.cat": "2d2e08a27b81f7aa9df143b6ac5737816c485de7ce35e09a0be16da4f86cc857",
+      "aarch64util.cat": "f684070b727899e8461593c73a98f3191f8cb5af8e32489be8b9f4f64b05fa67",
+      "arm-alt.cat": "1a2d80f6a745b614684cc6bb36d82e78a169353dac778315647d6a464ba63320",
+      "arm.cat": "c9fc9ef84eb0197d238892f694637e8b98d3602aef9194b4d5e702a380314684",
+      "armfences.cat": "8a1f32e451d94655b8aaa445571d8a76c336d009f3d32acc0152183830310caa",
+      "armllh.cat": "324df320cf35d0a6ce3f005c30cc0620c32f4f520c256759d72c3aa37e6c119a",
+      "asl-pseudo-arch.cat": "d376f86c6169a9bf39610095dc0969e38e6195c5c267a93a6f200cea44df21fc",
+      "asl.cat": "e46150c442859b54dc21e81d4ee933b7e70595de91f93b0a742e0874a2e1b77a",
+      "atom-arm.cat": "629a2de825494ca5db5510ff3f5328a63dc7116aaf413c9523f82541305e9fb7",
+      "atom.cat": "b07a3ae25a21091063bfa6b82d67421d0a4fd7cf1963afb66402c0c7faa8f6fd",
+      "bpf.cat": "faf8db84f53db72e381015bd12e5e9f33704a296b46085f239e3ba44835dce64",
+      "c11_base.cat": "8bd22c3ff83c72bf17a36436a58091b2f3ff0bb4a1a06a35623f714d77703b98",
+      "c11_cos.cat": "355df1156b42020238684e77bc9aa62cd1ccdabbae25caab1bfd802db5a4139f",
+      "c11_los.cat": "0307f09d2aa6f35981d86ea269ed67d59b61e70f6e2ba05252e7782a8474eb4e",
+      "c11_orig.cat": "be797f791381f63fe3451f0e29018636a970b05fb2e638ca1db250e087abb19c",
+      "c11_partialSC.cat": "ffc2ad5713e07ba95f83a612921dc6d71cecd33f0d8bf9aa5e2fee1b70a191ac",
+      "c11_simp.cat": "d0c17d74e089b5910489df953f2222f332487b7702af6aa01cd844256ab3c2d4",
+      "choices.cat": "9fdae14a2fe32319c2ade8a2d9b55b1c4152ddedbcc30ae09a9b90a117bbe6e9",
+      "compat.cat": "12def9034b90a42ef2c4736e56fa5c4f44037cbfa7438decbe0df072c5b2765b",
+      "cos-no-opt.cat": "2c3d73a446502c08788e7fecd8ccfce3af7482da0da1b542b3a4890a160840df",
+      "cos-ok-opt.cat": "5d63ea4237c7a905cc60e739f5011dc4c7bb2e35c5f6072393d11a25a4967982",
+      "cos-opt.cat": "587b1a119119e8f6d4aec2fddf3df34245f09eb1cbcc374671f6951b1e604779",
+      "cos.cat": "d5c9581821cca37855f5099439f2e176fd6f3ddc3baa09e0153fa4a4d905459f",
+      "coscat.cat": "2b52dc82bf2c10bdcc1af223578405dab88fad96cf06e0d65659553cad979d73",
+      "cosllh.cat": "aed311dd6a4f568cc9350c5a557610e90a345c5c6a3b67e7688b36271f9421f4",
+      "cross.cat": "8b2dbe9cc3175d5bd8067ab80b4c6024949c743d16e47b13f8230c52ca06bbde",
+      "ctrl-bis.cat": "c83a54334f173b46d1218e606fe9c1b81738c17ebabf6422a1ac700236214ef0",
+      "ctrl.cat": "ce6d333bab82e77fe3520f0a141461d1afbc0eae2b382fbbd90bbe11cfca8c3d",
+      "deps-instances.cat": "884403a2120702731d3c2a430878a430d151d194477fe99b0754d72199c59393",
+      "deps-new.cat": "38ce88901f0c06cb1a3136a607fbe37ee85621422be586a5051c52cd5b4ee234",
+      "deps.cat": "d55921b83f4dd52c09366c9523982132529d520c10468bc3be46a55fca96e8a1",
+      "doc64.cat": "d5c2c212884dd0cc0335471ef0bbb8a546493a68c6dcc7523b48450b782abf5c",
+      "enumerations.cat": "1bd204d83ce0cd1a7be1af56c0ee8eb870821455f76ef1518303033179f74af1",
+      "fences.cat": "6180b54935d6dace5a16f82690e86144ba19a6e8c5b6e7becf6ce5fe1a56ca79",
+      "filters.cat": "2e5a4f796531161364b1ed940ee90081e98f03d6bec1e2bfd4f7d1831ad15ad2",
+      "fulleieio.cat": "6768cab3a6b506af63243873cbe766e8dbf7c9c42fefde25825099db2923fa95",
+      "herd.cat": "8ed7f73c077b8d3bb46c45fb7fb347ac782d524cf05944bc3c955bccb1618190",
+      "herdcat.cat": "877bb1873be800c851431d544e3e1cdf53b0785e8b244a91eb9e3cc622211747",
+      "ifetch-cos.cat": "72e7b49065225c078afdc94098bcc43868a45b4f245d3651ae66a30482e9f680",
+      "lessrelaxed.cat": "e69515d5cb656fa04ec48e893e63b00508b4759c85a3b478b21407dc10f27f9b",
+      "mini.cat": "957709b216ec016b65a7299f64d035023a6cf43a9b6874dd23240c912f1d59bd",
+      "minimal.cat": "a00b38dd2ce43f4510b1ecc9cefff1e11aad89f08ae841a138710c779c868eff",
+      "minimalcat.cat": "41e3a463ce07bb09f1aee84ddb70b1f4a3a1501b13d5902fba7fd60de2c82dfe",
+      "mips-tso.cat": "9304c8fd0e26590546ac563b262a2d97fd9625fb9981a2ae7f429d0f72f31dc0",
+      "mips.cat": "a36bdc599bae0160c9010e517b3b9cbaabe0c5e6ee753f31b8410dc0a048e1ff",
+      "mipsfences.cat": "00d02ac1e962fc283b4af11c2cb13441440429fd26bab367dd8bb7f3b045f743",
+      "naked.cat": "f5f522deef1f40cfe282068c94ded8d080363602bc81875817b386fbc26caff6",
+      "ncos.cat": "67119ba3ae9a82620bdf5153a460e53a39b285a130d891e3f2d2b32349b83fe4",
+      "ncross.cat": "e802ed2c6cb607c10d737f3b56e9b04b5d59f4eb6aecdd57e93baa40e8e6dad7",
+      "ppc-checks.cat": "55d0e68fa8b1cb504053205697c0927489202d142faf06241e6dcf16ac74e501",
+      "ppc.cat": "a8f92ab643fbcbdf87bfc558d2600f58100c6738430d3b7ccfb269f65c9106d4",
+      "ppcfences.cat": "8ee640343446a67429a5fc6aebf58b604ba78bfd26a06896d372418e919435c4",
+      "ppo.cat": "9cbfd0772b798a78065d5f781d7c76249e7bb9c858038fc1604c73625a94d616",
+      "pretty.cat": "f52ca8b0c87797380d6da13695029c759370673641333a5f35ffbb8dba216190",
+      "prettycat.cat": "ec0c58c4aa276807e2dc1b7ef7bf038f937e98a8331869f298a302ec808641ad",
+      "qualcomm.cat": "88dbe1dfcc0335629f525856e59ec50b55174d85a28c79aeea8a6fffe993279b",
+      "rc11.cat": "62a095a30700722d4cf08a5ca4ee5bf6e76466a4c056bea1047c4ea8cd4d6128",
+      "riscv-defs.cat": "2cb79db7bcbd7b8ae817378d89da76a5b11434657626e79bb23fb8fd540da890",
+      "riscv-total.cat": "4705a23f5b8fc63dad8c6c075d62a8c76264fbf506c74fd6ad1a55626fa39c1b",
+      "riscv-tso-defs.cat": "3d9a09c3394b879edc23b1907b7f0ea197c7d3232243c5c628aa7cb80b6a2093",
+      "riscv-tso.cat": "5e240749336406f9abcfa95416a3391ba00199b7e000ff9bd4a44e9b5031b2e2",
+      "riscv.cat": "7a579ee7cf4c33d3ab80ddf517e6f0b71fb427b624c92287e4e7284d962d2260",
+      "sc.cat": "fdca7a72f4c015a9763b339ddfda789a44c2f569cb64cb84e44143406eab3dd1",
+      "sccat.cat": "a8933aecb9a966d7e9f62a8ed59f2a3cf3f3bb9c17007216be722405d2a61436",
+      "show-deps.cat": "e6d7501bc134816aa0fd3ce2c0a5751dc3e70bd7bb3a0e00cd97f69ae4359da3",
+      "simple-arm.cat": "a8f973f062200edf5a4fe862f89223d34f788f9332dc8965ff49d01c4d5863ed",
+      "simple-c11.cat": "478db1ada04d215c59112c403b274bcbee5c417a27deaca2278b6bceec2bfbaa",
+      "stdlib.cat": "46c6eb7b5eb8820760d20b557280e9399ba247e30343ab8ad7e8cb72eee93624",
+      "tso.cat": "93b580d02684dc118d44561ae3b9809a7dd47d016bbc19298cb5c536fc33c4e6",
+      "uni.cat": "5ce82ffaeda766e5cf36d7f9cb122278fca2b18e74001430dd190e9a993b3ed9",
+      "uniproc+sca.cat": "f6f2a47ece1af5f2294c0ead90260105cf2629704f7ecac572e6ba6a01787cf3",
+      "uniproc-normw-cat.cat": "92ed5fd763f93f2e84d973d80f5a98817f11d8959e2bf7a5ae91fa02597ae874",
+      "uniproc.cat": "791c9a1f4dffb36a1d63bfcf77369e08873fdb650f677e3519b5adfe869ffacb",
+      "uniproccat.cat": "777ea7f5106a17e621a8fad6a959a2a3f5d6fdc4c063104d931ed2ac2a3ffcf6",
+      "x86fences.cat": "70e2261d2d614c56f56b43a7fb58d8e8fcd6622d03ea1255f86495bbd0fc59b8",
+      "x86tso-mixed.cat": "fa2ba715fc65afb83ac3911d9cd4c2b9be141408fa72cba39f9152c5ca3ff8e7",
+      "x86tso.cat": "c3858187ba502010e8dfe50e262daf828ac49b150be38032f719e0baf644a3a3"
+    }
+  },
+  "delivery_repositories": [
+    {
+      "repository": "project",
+      "commit": "6c8e6bc1e1ad1026966610ce8575883b78e25ac8",
+      "remote": "origin",
+      "verified_refs": [
+        "6c8e6bc1e1ad1026966610ce8575883b78e25ac8\trefs/heads/e1/t1747-lifter142",
+        "6c8e6bc1e1ad1026966610ce8575883b78e25ac8\trefs/heads/entrega/1747-lifter142"
+      ]
+    },
+    {
+      "repository": "compiler",
+      "commit": "d8b4a59c8e74ce6ce23efacba61e4992ee424157",
+      "remote": "https://github.com/aignis/PS4Recomp.git",
+      "verified_refs": [
+        "d8b4a59c8e74ce6ce23efacba61e4992ee424157\trefs/heads/e1/t1747-lifter142",
+        "d8b4a59c8e74ce6ce23efacba61e4992ee424157\trefs/heads/entrega/1747-lifter142"
+      ]
+    }
+  ]
+}

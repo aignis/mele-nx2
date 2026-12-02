@@ -1,0 +1,78 @@
+{
+  "status": "INHERITED_SINGLE_SLOT_LITMUS_AND_T1869_TWO_SLOT_MODEL",
+  "inherited_litmus": [
+    {
+      "path": "out/night-20261201/packed-cache-model/fixed64/atomic64.log",
+      "sha256": "185dc01a415972bf4c23110c93340c498069057c01467af47190d40399bfac38",
+      "observations": [
+        "Observation atomic64 Never 0 6"
+      ]
+    },
+    {
+      "path": "out/night-20261201/packed-cache-model/fixed64/split_store.log",
+      "sha256": "80bc383e5c9ee07f414840f0809ba19a7ada91c6e12e21e0a362ecafa8bc5349",
+      "observations": [
+        "Observation split_store Sometimes 4 32"
+      ]
+    },
+    {
+      "path": "out/night-20261201/packed-cache-model/fixed64/split_read.log",
+      "sha256": "24f0006171c77b11de4457c97c223da47c6f17629abf86dbf54e45801e949857",
+      "observations": [
+        "Observation split_read Sometimes 1 3"
+      ]
+    },
+    {
+      "path": "out/night-20261201/packed-cache-model/fixed64/aba_reentry.log",
+      "sha256": "b95865cfdac89fe28d7cafc905c80185cb16b7265fb4a014cef19e5d7244ad17",
+      "observations": [
+        "Observation aba_reentry Never 0 20"
+      ]
+    },
+    {
+      "path": "out/night-20261201/packed-cache-model/fixed64/prepublication.log",
+      "sha256": "bcc6164cc97ceb0f85cb87875120cfbfe7317c8a59dad660fb42526171362173",
+      "observations": [
+        "Observation prepublication Never 0 3"
+      ]
+    },
+    {
+      "path": "out/night-20261201/packed-cache-model/fixed64/herd64-research/split_store64-auto.log",
+      "sha256": "0d5135adfd7e7c1f2332216ebb350ce004ea270b5e035c0b936ebe090705de31",
+      "observations": [
+        "Observation split_store64 Sometimes 8 28"
+      ]
+    },
+    {
+      "path": "out/night-20261201/packed-cache-model/fixed64/herd64-research/split_read64-auto.log",
+      "sha256": "eb5060edfef9078f5d5d8b779fd3126853a28a831190b46fd467868c52289436",
+      "observations": [
+        "Observation split_read64 Sometimes 2 16"
+      ]
+    },
+    {
+      "path": "out/night-20261201/packed-cache-model/fixed64/herd64-research/split_store64-byte.log",
+      "sha256": "f15316f6a61412ffb32bf0a43d724e84793a64bb16f9c7b96f91826a298a5ddb",
+      "observations": [
+        "Observation split_store64 Sometimes 8 28"
+      ]
+    },
+    {
+      "path": "out/night-20261201/packed-cache-model/fixed64/herd64-research/split_read64-byte.log",
+      "sha256": "a2b7fdc9380473241f038a64c4207aa462c94841972427e270a2ca2f974c723c",
+      "observations": [
+        "Observation split_read64 Sometimes 2 16"
+      ]
+    }
+  ],
+  "two_slot_model": {
+    "path": "out/night-20261201/indirect-cache-two-way-recipe.json",
+    "sha256": "741af118012bbcc3f6391d1b915156987ed73ceac7e1c2114d61796e6eec25c0",
+    "checks": 14480
+  },
+  "proof": "Per-slot invariant complete P(k,M(k)); copying old primary preserves invariant. Equal-primary skip only avoids redundant eviction. Independent slot stores and stale observations can lose/cache duplicates but cannot authorize wrong mapping. No set linearization/LRU guarantee. ASLR base and code immutable throughout guest lifetime; no live reset or C payload access.",
+  "limits": [
+    "QEMU functional stress cannot prove weak ordering/physical mapping",
+    "Single-word atomicity and trusted loader publication inherited; final effective ELF layout/lifetime must be recertified on any later composition"
+  ]
+}

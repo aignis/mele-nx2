@@ -1,0 +1,1 @@
+PASS caller-held lock, other-thread lock, diag OFF, 100000 coherent attempts (65778 valid, 34222 unavailable), truncation

@@ -1,0 +1,25 @@
+{
+  "artifact_hashes_recomputed": 10,
+  "bad": [],
+  "input_count": 546,
+  "crt_count": 5,
+  "changed": [
+    {
+      "index": 474,
+      "before": {
+        "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/lift_dispatch.o",
+        "sha256": "056fcc88283b6d9b885f15fcaa5aebbd53d0240f27442f84b952c2cf8eefa437",
+        "bytes": 77248
+      },
+      "after": {
+        "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/fast-strlen/ON/lift_dispatch.o",
+        "sha256": "2259502dbb8d0973d34c891431c515ad458e1afcf9d897b11b2907db653e9755",
+        "bytes": 77912
+      }
+    }
+  ],
+  "ordered_loads": {
+    "count": 554,
+    "exact": true
+  }
+}

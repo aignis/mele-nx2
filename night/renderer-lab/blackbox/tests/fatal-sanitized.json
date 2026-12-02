@@ -1,0 +1,315 @@
+{
+  "status": "PASS",
+  "cases": [
+    {
+      "arch": "asan-ubsan-capture-disabled-0",
+      "mode": "normal",
+      "rc": 0,
+      "complete": true,
+      "records": 128
+    },
+    {
+      "arch": "asan-ubsan-capture-disabled-0",
+      "mode": "partial",
+      "rc": 0,
+      "complete": true,
+      "records": 128
+    },
+    {
+      "arch": "asan-ubsan-capture-disabled-0",
+      "mode": "eintr",
+      "rc": 0,
+      "complete": true,
+      "records": 128
+    },
+    {
+      "arch": "asan-ubsan-capture-disabled-0",
+      "mode": "error",
+      "rc": 0,
+      "complete": false,
+      "records": 1
+    },
+    {
+      "arch": "asan-ubsan-capture-disabled-0",
+      "mode": "zero",
+      "rc": 0,
+      "complete": false,
+      "records": 1
+    },
+    {
+      "arch": "asan-ubsan-capture-disabled-0",
+      "mode": "fsync",
+      "rc": 0,
+      "complete": true,
+      "records": 128
+    },
+    {
+      "arch": "asan-ubsan-capture-disabled-0",
+      "mode": "statusfail",
+      "rc": 0,
+      "complete": false,
+      "records": 0
+    },
+    {
+      "arch": "asan-ubsan-capture-disabled-0",
+      "mode": "concurrent",
+      "rc": 0,
+      "complete": true,
+      "records": 128
+    },
+    {
+      "arch": "asan-ubsan-capture-disabled-0",
+      "mode": "concurrent_abort",
+      "rc": -6,
+      "complete": true,
+      "records": 128
+    },
+    {
+      "arch": "asan-ubsan-capture-disabled-0",
+      "mode": "concurrent_oom",
+      "rc": 0,
+      "complete": true,
+      "records": 128
+    },
+    {
+      "arch": "asan-ubsan-capture-disabled-0",
+      "mode": "timeout",
+      "rc": 0,
+      "complete": true,
+      "records": 128
+    },
+    {
+      "arch": "asan-ubsan-capture-disabled-0",
+      "mode": "reentrant",
+      "rc": 0,
+      "complete": true,
+      "records": 128
+    },
+    {
+      "arch": "asan-ubsan-capture-disabled-0",
+      "mode": "abort",
+      "rc": -6,
+      "complete": true,
+      "records": 128
+    },
+    {
+      "arch": "asan-ubsan-capture-disabled-0",
+      "mode": "assert",
+      "rc": -6,
+      "complete": true,
+      "records": 128
+    },
+    {
+      "arch": "asan-ubsan-capture-disabled-0",
+      "mode": "assert_libc",
+      "rc": -6,
+      "complete": true,
+      "records": 128
+    },
+    {
+      "arch": "asan-ubsan-capture-disabled-0",
+      "mode": "oom",
+      "rc": 0,
+      "complete": true,
+      "records": 128
+    },
+    {
+      "arch": "asan-ubsan-capture-disabled-0",
+      "mode": "oom_fatal",
+      "rc": 0,
+      "complete": true,
+      "records": 128
+    },
+    {
+      "arch": "asan-ubsan-capture-disabled-0",
+      "mode": "oom_error",
+      "rc": 0,
+      "complete": false,
+      "records": 0
+    },
+    {
+      "arch": "asan-ubsan-capture-disabled-0",
+      "mode": "busy",
+      "rc": 0,
+      "complete": false,
+      "records": 95
+    },
+    {
+      "arch": "asan-ubsan-capture-disabled-0",
+      "mode": "binaryfail",
+      "rc": 0,
+      "complete": false,
+      "records": 0
+    },
+    {
+      "arch": "asan-ubsan-capture-disabled-0",
+      "mode": "interrupted",
+      "rc": 77,
+      "complete": false,
+      "records": 0
+    },
+    {
+      "arch": "asan-ubsan-capture-disabled-0",
+      "mode": "oom_denied",
+      "rc": 0,
+      "complete": true,
+      "records": 128
+    },
+    {
+      "arch": "asan-ubsan-capture-disabled-1",
+      "mode": "normal",
+      "rc": 0,
+      "complete": true,
+      "records": 0
+    },
+    {
+      "arch": "asan-ubsan-capture-disabled-1",
+      "mode": "partial",
+      "rc": 0,
+      "complete": true,
+      "records": 0
+    },
+    {
+      "arch": "asan-ubsan-capture-disabled-1",
+      "mode": "eintr",
+      "rc": 0,
+      "complete": true,
+      "records": 0
+    },
+    {
+      "arch": "asan-ubsan-capture-disabled-1",
+      "mode": "error",
+      "rc": 0,
+      "complete": false,
+      "records": 0
+    },
+    {
+      "arch": "asan-ubsan-capture-disabled-1",
+      "mode": "zero",
+      "rc": 0,
+      "complete": false,
+      "records": 0
+    },
+    {
+      "arch": "asan-ubsan-capture-disabled-1",
+      "mode": "fsync",
+      "rc": 0,
+      "complete": true,
+      "records": 0
+    },
+    {
+      "arch": "asan-ubsan-capture-disabled-1",
+      "mode": "statusfail",
+      "rc": 0,
+      "complete": false,
+      "records": 0
+    },
+    {
+      "arch": "asan-ubsan-capture-disabled-1",
+      "mode": "concurrent",
+      "rc": 0,
+      "complete": true,
+      "records": 0
+    },
+    {
+      "arch": "asan-ubsan-capture-disabled-1",
+      "mode": "concurrent_abort",
+      "rc": -6,
+      "complete": true,
+      "records": 0
+    },
+    {
+      "arch": "asan-ubsan-capture-disabled-1",
+      "mode": "concurrent_oom",
+      "rc": 0,
+      "complete": true,
+      "records": 0
+    },
+    {
+      "arch": "asan-ubsan-capture-disabled-1",
+      "mode": "timeout",
+      "rc": 0,
+      "complete": true,
+      "records": 0
+    },
+    {
+      "arch": "asan-ubsan-capture-disabled-1",
+      "mode": "reentrant",
+      "rc": 0,
+      "complete": true,
+      "records": 0
+    },
+    {
+      "arch": "asan-ubsan-capture-disabled-1",
+      "mode": "abort",
+      "rc": -6,
+      "complete": true,
+      "records": 0
+    },
+    {
+      "arch": "asan-ubsan-capture-disabled-1",
+      "mode": "assert",
+      "rc": -6,
+      "complete": true,
+      "records": 0
+    },
+    {
+      "arch": "asan-ubsan-capture-disabled-1",
+      "mode": "assert_libc",
+      "rc": -6,
+      "complete": true,
+      "records": 0
+    },
+    {
+      "arch": "asan-ubsan-capture-disabled-1",
+      "mode": "oom",
+      "rc": 0,
+      "complete": true,
+      "records": 0
+    },
+    {
+      "arch": "asan-ubsan-capture-disabled-1",
+      "mode": "oom_fatal",
+      "rc": 0,
+      "complete": true,
+      "records": 0
+    },
+    {
+      "arch": "asan-ubsan-capture-disabled-1",
+      "mode": "oom_error",
+      "rc": 0,
+      "complete": false,
+      "records": 0
+    },
+    {
+      "arch": "asan-ubsan-capture-disabled-1",
+      "mode": "busy",
+      "rc": 0,
+      "complete": false,
+      "records": 0
+    },
+    {
+      "arch": "asan-ubsan-capture-disabled-1",
+      "mode": "binaryfail",
+      "rc": 0,
+      "complete": false,
+      "records": 0
+    },
+    {
+      "arch": "asan-ubsan-capture-disabled-1",
+      "mode": "interrupted",
+      "rc": 77,
+      "complete": false,
+      "records": 0
+    },
+    {
+      "arch": "asan-ubsan-capture-disabled-1",
+      "mode": "oom_denied",
+      "rc": 0,
+      "complete": true,
+      "records": 0
+    }
+  ],
+  "evidence": "fatal-sanitized-evidence.tar.gz",
+  "evidence_sha256": "7bd540a2a455f0516b53c1977b6b1dffee623b765df84a3afdb867ca248fa472"
+}

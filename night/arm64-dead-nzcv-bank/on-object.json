@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "command": [
+    "/usr/bin/clang-19",
+    "--target=aarch64-none-elf",
+    "-march=armv8.5-a+rcpc",
+    "-c",
+    "/mnt/v/masseffect/me1-sw2/out/night-20261201/arm64-dead-nzcv-bank/code_125-on.s",
+    "-o",
+    "/tmp/me1-build/t1860/code_125-on.o"
+  ],
+  "off_sha256": "23c3e095125f50c7a95b43736bd5263292c8c8b3f5428e821bf78be246d1afd7",
+  "on_sha256": "418696eee0b984bb175e1d89f16dd9c7ac3f2b8a7f288282b44db254d43fcfa7",
+  "only_delta": ".text+0x6ca4 RMIF -> NOP",
+  "symbols_sections_relocations_identical": true
+}

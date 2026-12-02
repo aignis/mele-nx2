@@ -1,0 +1,27 @@
+{
+  "nro": {
+    "path": "out/night-20261201/I08-two-way/I08-two-way-ME1.nro",
+    "sha256": "a42e99e4c35927872b945594bc6059c8b6ea5064e44c35130df2050a7d98cb73",
+    "bytes": 190664760
+  },
+  "elf_raw": {
+    "path": "out/night-20261201/I08-two-way/I08-two-way-ME1.elf",
+    "sha256": "67f37069e74509b5fcf3b26fcb3bdbf4e8a93561be7fc8ac655b3a675beff13b",
+    "bytes": 387044432
+  },
+  "elf_final": {
+    "path": "out/night-20261201/I08-two-way/I08-two-way-ME1-nx2.elf",
+    "sha256": "816bd7b9445eed94e91a356451888dccd95097a79eb4818c29f514aabbb043f8",
+    "bytes": 387044432
+  },
+  "map": {
+    "path": "out/night-20261201/I08-two-way/I08-two-way-ME1.map",
+    "sha256": "ae4a390d9b9cdc76826c26ce896b38217afcc5852c0af408fa97948187b20bf4",
+    "bytes": 29334148
+  },
+  "nacp": {
+    "path": "out/night-20261201/I08-two-way/I08-two-way-ME1.nacp",
+    "sha256": "4d6c52fac33aa0e2ba81b6d82cd1614d5c4f939ffd276a07a88e0ffa009f19a4",
+    "bytes": 16384
+  }
+}

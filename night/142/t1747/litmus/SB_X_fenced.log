@@ -1,0 +1,15 @@
+Test SB_X_fenced Allowed
+States 4
+0:X4=0; 1:X4=0;
+0:X4=0; 1:X4=1;
+0:X4=1; 1:X4=0;
+0:X4=1; 1:X4=1;
+Ok
+Witnesses
+Positive: 1 Negative: 3
+Flag Assuming-common-inner-shareable-domain
+Condition exists (0:X4=0 /\ 1:X4=0)
+Observation SB_X_fenced Sometimes 1 3
+Time SB_X_fenced 0.01
+Hash=98b36d87b10f8843eafafcd04fdae217
+

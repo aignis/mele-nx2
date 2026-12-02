@@ -1,0 +1,116 @@
+{
+  "task": "T1919",
+  "status": "PREPARATION_READY_WAITING_E1",
+  "link_authorized_now": false,
+  "control": {
+    "NRO": {
+      "path": "out/133-savedata-names-prepared/133-savedata-names-ME1.nro",
+      "sha256": "bdb64be6207ab7fb2566762072c8681e94cf1369e59353343dfcb673aa6d5bbe",
+      "bytes": 189616184,
+      "expected": "bdb64be6207ab7fb2566762072c8681e94cf1369e59353343dfcb673aa6d5bbe",
+      "matches": true
+    },
+    "ELF": {
+      "path": "out/133-savedata-names-prepared/133-savedata-names-ME1-nx2.elf",
+      "sha256": "3105188b5f63864de1a4ab35ffe84c190edc41bee8173031e21a6492e17404a6",
+      "bytes": 385995072,
+      "expected": "3105188b5f63864de1a4ab35ffe84c190edc41bee8173031e21a6492e17404a6",
+      "matches": true
+    }
+  },
+  "reuse": "T1895 hashes and banks accepted; no hashes or banks repeated",
+  "selected_references": [
+    {
+      "target": "lift_dispatch.o",
+      "path": "out/128-normandy-profile-runtime/objects/lift_dispatch.o",
+      "sha256_inherited": "fe48ccc49986608fff138633b6c6c6b916fc4cf8c55606f913e1b04a5c1385c1",
+      "status": "REFERENCE_ON_PENDING_E1_EFFECTIVE_DELTA"
+    },
+    {
+      "target": "lift_overlay.o",
+      "path": "out/128-normandy-profile-runtime/objects/lift_overlay.o",
+      "sha256_inherited": "6540ec66b830d4203e61a32521d96187053071448b08bf86cf0460c8b24d813e",
+      "status": "REFERENCE_ON_PENDING_E1_EFFECTIVE_DELTA"
+    },
+    {
+      "target": "lift_perf.o",
+      "path": "out/128-normandy-profile-runtime/objects/lift_perf.o",
+      "sha256_inherited": "eedf74cdb15e99990d03b07abbe2655686ba5ef76addee81e6a90ecc47dc6c02",
+      "status": "REFERENCE_ON_PENDING_E1_EFFECTIVE_DELTA"
+    },
+    {
+      "target": "lift_threads.o",
+      "path": "out/128-normandy-profile-runtime/objects/lift_threads.o",
+      "sha256_inherited": "973913f7e2d65d6a138213599df57eaad568412afa17acc378eeacc40c7c80b4",
+      "status": "REFERENCE_ON_PENDING_E1_EFFECTIVE_DELTA"
+    },
+    {
+      "target": "libguest_profiler_switch.a",
+      "base": {
+        "path": "out/128b-driver-profile/libguest_profiler_switch.a",
+        "sha256": "da21a34c1e90de9ffa212ea931a70bfdf0f74c0dabe1439ca9446fd87933c28a",
+        "bytes": 111384
+      },
+      "path": "out/variant-C-profiler-only/libguest_profiler_switch.a",
+      "sha256": "4f0f143bad02c70c00fbb789e7232d68e73077ad21aefbef88431ae83fa2c750",
+      "changed_members": [
+        "profiler.c.o",
+        "switch_capture.c.o"
+      ],
+      "member_hashes": {
+        "profiler.c.o": "ea46e637301dc391b22ec393f64275edd5b90d3a869aa72ab5c13932625648ed",
+        "capture.c.o": "3aa2d44df1874bc8d52e7ea355ddbfcdd1f818d49a52c8b72f3c3e82608f9275",
+        "switch_capture.c.o": "c196f3a313d9e0e533e9ab46904eac849b469c588c105199dd33c04fc6d940d7",
+        "bridge.S.o": "6d8aaa19dae87a86646c0bf5fee5d2d0201757b1aff73124f9f3d4b730e66739"
+      },
+      "preserved_members": "capture.c.o and bridge.S.o conservados por hash, sin acreditar fuente-objeto",
+      "status": "REFERENCE_C_ONLY_NOT_AUTHORIZED_FOR_OLD_LINK"
+    }
+  ],
+  "baseline_entries": 546,
+  "entries_file": "entries.json",
+  "symbol_inventory": "symbols.json",
+  "baseline_wrapper_names": [
+    "__wrap_nvIoctl",
+    "__wrap_nvIoctl2",
+    "__wrap_pthread_create",
+    "threadCreate",
+    "threadStart"
+  ],
+  "wrapper_consumer_evidence": "out/night-20261201/H01-hle-indexed/wrapper-consumers.json:parent",
+  "dictionary_reference": {
+    "path": "out/128b-on133-driver-profile-prepared/dictionary128b-on133.json",
+    "name": "dictionary128b-on133.json",
+    "bytes": 8038046,
+    "sha256": "426729a4fd8194324210640cf98fe83896cff42efda6c3a55bc3ad70b344915c",
+    "final_dictionary": "Regenerate from corrected final ELF; do not reuse old address map"
+  },
+  "preserve": [
+    "133 exact control ELF/NRO",
+    "466 corpus objects and barriers",
+    "baseline ordered LOAD positions except approved replacements",
+    "startup UI renderer driver configs",
+    "baseline wrappers and libraries except approved profiler archive"
+  ],
+  "pending": [
+    "E1 corrected owner/A objects and effective recipe/compile receipts",
+    "reconcile corrected replacements against the four ON references",
+    "confirm final archive selected once; no standalone copies of its members",
+    "clean link; compare ordered baseline LOADs",
+    "check_nro and partial diagnostic provenance",
+    "startup dossier TLS constructors wrappers provider map and libgcc offsets",
+    "single review and parallel ISA after link/check_nro",
+    "physical capture not established"
+  ],
+  "deduplication": "Replace archive at existing profiler slot, never append; retain four unique members once. Replace runtime by existing basename position, never append. Check actual selected archive members after link.",
+  "operations": {
+    "link": false,
+    "compile": false,
+    "ftp": false
+  },
+  "baseline_loads": {
+    "count": 554,
+    "path": "baseline-loads.json",
+    "source": "out/133-savedata-names-prepared/133-savedata-names-ME1.map"
+  }
+}

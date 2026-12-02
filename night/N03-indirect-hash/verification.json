@@ -1,0 +1,153 @@
+{
+  "task": "T1790",
+  "variant_id": "N03-indirect-hash",
+  "status": "READY_FOR_PARALLEL_REVIEW_AND_ISA",
+  "artifacts": {
+    "nro": {
+      "path": "out/night-20261201/N03-indirect-hash/N03-indirect-hash-ME1.nro",
+      "sha256": "e32f3d66b43baeafb52cabcd18ebab0a143e864eac275c91d8ff732c659a02a9",
+      "bytes": 190664760
+    },
+    "elf_raw": {
+      "path": "out/night-20261201/N03-indirect-hash/N03-indirect-hash-ME1.elf",
+      "sha256": "a5b2320a5e38ff9e1245c99e0de7ffcb1b4eff6974446bc0f37230bf9ab61dc7",
+      "bytes": 387044216
+    },
+    "elf_final": {
+      "path": "out/night-20261201/N03-indirect-hash/N03-indirect-hash-ME1-nx2.elf",
+      "sha256": "e47f5f3e3020916876133526395939f2b8cd96687e57a7b676bfd4519c711455",
+      "bytes": 387044216
+    },
+    "map": {
+      "path": "out/night-20261201/N03-indirect-hash/N03-indirect-hash-ME1.map",
+      "sha256": "437ea74c61059555d203b28b474fae81759cc8c18cff4fc6fef8a7f5b4620195",
+      "bytes": 29343732
+    },
+    "nacp": {
+      "path": "out/night-20261201/N03-indirect-hash/N03-indirect-hash-ME1.nacp",
+      "sha256": "4d6c52fac33aa0e2ba81b6d82cd1614d5c4f939ffd276a07a88e0ffa009f19a4",
+      "bytes": 16384
+    }
+  },
+  "parent": {
+    "nro": {
+      "path": "out/night-20261201/N02-indirect-counter/N02-indirect-counter-ME1.nro",
+      "sha256": "4f5968318f4136cdf66e4b311e8979491d3bfd9092b6c85589a995f0f839a77f",
+      "bytes": 189616184
+    },
+    "elf_raw": {
+      "path": "out/night-20261201/N02-indirect-counter/N02-indirect-counter-ME1.elf",
+      "sha256": "782ddc7744971d8cf75bcff0f7e7c539ece596e15c6e4ab790d5d69c3a103a54",
+      "bytes": 385995152
+    },
+    "elf_final": {
+      "path": "out/night-20261201/N02-indirect-counter/N02-indirect-counter-ME1-nx2.elf",
+      "sha256": "2ec3e202960895089e95e9429294c54afa7ccda3b556cf243bfebe1551030479",
+      "bytes": 385995152
+    },
+    "map": {
+      "path": "out/night-20261201/N02-indirect-counter/N02-indirect-counter-ME1.map",
+      "sha256": "03fb6871fba6d1e14b71c10455378c709af3a4f9f110a1e1c3cf90b7d8e55d82",
+      "bytes": 29343569
+    },
+    "nacp": {
+      "path": "out/night-20261201/N02-indirect-counter/N02-indirect-counter-ME1.nacp",
+      "sha256": "4d6c52fac33aa0e2ba81b6d82cd1614d5c4f939ffd276a07a88e0ffa009f19a4",
+      "bytes": 16384
+    }
+  },
+  "integration_reference": {
+    "repository": "/home/icasula/e1-spin-fastpath/src",
+    "local_commit": "dcbcc1bc2db2b521dc1c2a4ceeef293b4e28e707",
+    "remote": "31710e967d5bd15e9bf03e89605c57af3f8ee952\trefs/heads/integration/me1",
+    "tree_status": "",
+    "remote_url": "https://github.com/aignis/mele-nx2.git",
+    "no_synchronization": true,
+    "utc": "2026-12-02T01:10:14.687487+00:00",
+    "ancestry_counts_local_remote": "226\t3",
+    "explanation": "Link frozen parent N02 inputs, not checkout rebuild; local integration stays at preflight commit; remote differs and neither is moved.",
+    "disk_free": {
+      "/mnt/c": 287174008832,
+      "/mnt/v": 343211769856,
+      "/": 805599170560
+    }
+  },
+  "input_recipe": {
+    "task": "T1781",
+    "interface": "indirect-hash-compose-v1",
+    "parent": "N02-indirect-counter",
+    "objects_ready": true,
+    "status": "BANKS_PASS",
+    "replace_only": "dispatch_gen.o",
+    "object": "out/night-20261201/indirect-hash/dispatch_gen.o",
+    "object_sha256": "1f38f809955b6c6db3c5ad9ef02d4266328644df66f42c95a3c132bb8baae038",
+    "before_sha256": "1abd3ab3785f41155334bdbfdcd1eecd94b9d8cde71fe7fa348829856c4dc57f",
+    "receipt": "out/night-20261201/indirect-hash/compile-receipt.json",
+    "receipt_sha256": "fbdff8fdf26e5afdb64248ba2aa77d6ea5fb9271a0e9272d6a7af8d994c72e92",
+    "results_sha256": "c657172144634201910d49722e64e0861c1f498a2d4d814ad3329f222b6b20a0",
+    "source_commit": "9942c037f6c16eba5c5cd9610beddc4cb6deb4a8",
+    "source_sha256": "83cf695390d6c8baa5fd7c885eccb674e41ba84ba5c1c573c488708635aed28a",
+    "limits": [
+      "Local lookup timings only; no Switch FPS extrapolation",
+      "All absent inputs covered structurally; finite cases tested, not all 2^64",
+      "Historical generator provenance incomplete; sealed N02 C input retained",
+      "Host/QEMU fixture targets, no real game or physical weak-order proof",
+      "No link, NRO or FTP"
+    ],
+    "tsan": "PASS",
+    "object_delta": {
+      "source_reversible_exact": true,
+      "row_relocations_preserved": 75320,
+      "compiled_index_payload_exact": true,
+      "no_new_initializers_or_TLS": true,
+      "sections_before": {
+        ".text": 0,
+        ".data": 0,
+        ".bss": 16,
+        ".text.recomp_lookup_guest": 320,
+        ".rodata": 8,
+        ".data.rel.ro": 1205120,
+        ".eh_frame": 56
+      },
+      "sections_after": {
+        ".text": 0,
+        ".data": 0,
+        ".bss": 16,
+        ".text.recomp_lookup_guest": 308,
+        ".rodata": 1048584,
+        ".data.rel.ro": 1205120,
+        ".eh_frame": 72
+      },
+      "before_bytes": 9199192,
+      "after_bytes": 10248656
+    },
+    "parent_verification": "out/night-20261201/N02-indirect-counter/verification.json",
+    "parent_verification_sha256": "fa10d5d8e6735c566a19e51e662dae4f64c9f6582d801b8a12de4f33002296bd",
+    "pending_delivery_gates": [
+      "Clean link and check_nro on composed candidate",
+      "Independent final ISA/startup/wrapper/provenance review",
+      "Physical N02 versus 1b paired measurement"
+    ]
+  },
+  "checks": {
+    "clean_link": "PASS",
+    "check_nro": "PASS",
+    "ordered_LOAD_554": "PASS",
+    "unchanged_inputs_545": "PASS",
+    "row_relocations_75320": "PASS",
+    "libgcc_final_offsets": "PASS",
+    "wrappers_consumers": "PASS_STATIC",
+    "banks": "Producer banks reused by frozen hash, not repeated",
+    "frozen_and_staged_postlink_recheck": "PASS",
+    "selected_receipt_sha256": "1f38f809955b6c6db3c5ad9ef02d4266328644df66f42c95a3c132bb8baae038"
+  },
+  "startup_dossier": "out/night-20261201/N03-indirect-hash/startup-dossier.json",
+  "delivery_classification": "PARTIAL_DIAGNOSTIC",
+  "provenance": "New dispatch compile receipt; inherited inputs hash preserved without complete source-object provenance",
+  "gates": {
+    "review": "PENDING",
+    "isa": "PENDING",
+    "ftp": false
+  },
+  "ftp": false
+}

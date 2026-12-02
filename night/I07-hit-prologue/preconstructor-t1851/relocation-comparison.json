@@ -1,0 +1,102 @@
+{
+  "ELF_sha256": "731fe5ce2dd591ec9faf36dd6f1083ec0ccfaa51d4e4d70a95bdc79fb271458c",
+  "I02_ELF_sha256": "0fe38024c6aa53dfd748e8c96916294fcef4ac6a980e6ea9470ee726bd3c7e34",
+  "RELR_slots": 116326,
+  "rows": 75320,
+  "all_row_pointer_slots_RELR": true,
+  "all_row_pointer_values_match_certified_destinations": true,
+  "dynamic_tags": {
+    "0xc": "0xace2cf8",
+    "0xd": "0xace2d30",
+    "0x19": "0xb341000",
+    "0x1b": "0x420",
+    "0x1a": "0xb341420",
+    "0x1c": "0x4b8",
+    "0x4": "0xaced340",
+    "0x5": "0xaced3a0",
+    "0x6": "0xaced358",
+    "0xa": "0x1",
+    "0xb": "0x18",
+    "0x15": "0x0",
+    "0x7": "0x0",
+    "0x8": "0x0",
+    "0x9": "0x18",
+    "0x18": "0x0",
+    "0x6ffffffb": "0x8000001",
+    "0x24": "0xace3020",
+    "0x23": "0xa320",
+    "0x25": "0x8",
+    "0x0": "0x0"
+  },
+  "comparisons": {
+    "recomp_lookup_guest": {
+      "I06_address": "0xa496a40",
+      "I02_address": "0xa496a80",
+      "I06_size": 308,
+      "I02_size": 308,
+      "bytes_equal": false,
+      "I06_sha256": "07633cb75669be542e85185b36091bdb0450ce95688f8695b42ddf68acdda834",
+      "I02_sha256": "030d51d5bc132d7c94a6a5c75cce5e53746ce7c76f7aeba9e69c12c085f78059"
+    },
+    "_recomp_guest_context_v2": {
+      "I06_address": "0xa4900c8",
+      "I02_address": "0xa4900c8",
+      "I06_size": 0,
+      "I02_size": 0,
+      "bytes_equal": null,
+      "I06_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "I02_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "limitation": "Zero-size symbol; empty byte comparison is not code equivalence evidence; bounded disassembly provided."
+    },
+    "__nx_dynamic": {
+      "I06_address": "0xac9d8c0",
+      "I02_address": "0xac9d900",
+      "I06_size": 512,
+      "I02_size": 512,
+      "bytes_equal": true,
+      "I06_sha256": "ce328f6bed4101b6cbf2ef3fc30cc9ffc8982d592d7ee3ec6f4b6493f41d4db9",
+      "I02_sha256": "ce328f6bed4101b6cbf2ef3fc30cc9ffc8982d592d7ee3ec6f4b6493f41d4db9"
+    },
+    "memset": {
+      "I06_address": "0xacbbec0",
+      "I02_address": "0xacbbf00",
+      "I06_size": 260,
+      "I02_size": 260,
+      "bytes_equal": true,
+      "I06_sha256": "080dcfe45a8618155a6eff0896b16e5988e87a7cdf4899d0199bf2476efe12cf",
+      "I02_sha256": "080dcfe45a8618155a6eff0896b16e5988e87a7cdf4899d0199bf2476efe12cf"
+    },
+    "__libnx_init": {
+      "I06_address": "0xacadb60",
+      "I02_address": "0xacadba0",
+      "I06_size": 48,
+      "I02_size": 48,
+      "bytes_equal": true,
+      "I06_sha256": "f850cdcedfedda9ea9bd3e8bf442bdf6bd1c1ecd452cc5042df1584aca4aa340",
+      "I02_sha256": "f850cdcedfedda9ea9bd3e8bf442bdf6bd1c1ecd452cc5042df1584aca4aa340"
+    }
+  },
+  "symbols": {
+    "recomp_dispatch_rows": [
+      17,
+      0,
+      17,
+      188515216,
+      1205120
+    ],
+    "recomp_indirect_packed_cache": [
+      17,
+      2,
+      24,
+      192256000,
+      32768
+    ],
+    "_start": [
+      16,
+      2,
+      1,
+      0,
+      0
+    ]
+  }
+}

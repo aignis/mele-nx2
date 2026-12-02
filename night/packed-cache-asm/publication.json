@@ -1,0 +1,12 @@
+{
+  "task": "T1841",
+  "repository": "https://github.com/aignis/mele-nx2.git",
+  "branch": "entrega/t1841-packed-asm",
+  "commit": "7c4aa5dc792941b6f472dfbb3e61d9296c2514c6",
+  "remote_sha": "7c4aa5dc792941b6f472dfbb3e61d9296c2514c6",
+  "push_verified": true,
+  "utc": "2026-12-02 06:32:02.744304+00:00",
+  "compose_sha256": "d05d2c6aa0afb12515c5d2a5206d979479ee345bbdb5cd3436bcc6d74a4f5500",
+  "object_sha256": "0133e8219a8a5275a1a1bb96786b67212dc037d2c8c03b476561fc53a6518df3",
+  "compile_source_commit": "8b037f00bb0d46a1db3b119f24b0446159a79055"
+}

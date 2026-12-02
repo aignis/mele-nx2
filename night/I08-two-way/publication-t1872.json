@@ -1,0 +1,9 @@
+{
+  "task": "T1872",
+  "repository": "/home/icasula/e1-spin-fastpath/src",
+  "commit": "ea7eedd7d602be1aba9af3b8bd8736f4782c160a",
+  "branches": {
+    "e2/t1872-I08-cut": "ea7eedd7d602be1aba9af3b8bd8736f4782c160a\trefs/heads/e2/t1872-I08-cut",
+    "entrega/1872-I08-cut": "ea7eedd7d602be1aba9af3b8bd8736f4782c160a\trefs/heads/entrega/1872-I08-cut"
+  }
+}

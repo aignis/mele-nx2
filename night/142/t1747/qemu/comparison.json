@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "cases": 64,
+  "tables": 2,
+  "table_targets": 12,
+  "default_paths": 2,
+  "registers": 16,
+  "vectors": 32,
+  "flags": "CF ZF SF OF",
+  "compare_stop_pc": true,
+  "failures": [],
+  "native_sha256": "bdb71a9fcbaefc7f8b6deda69a86d869bc62ae1ac34ce478ac22798c01b3f740",
+  "arm_sha256": "bdb71a9fcbaefc7f8b6deda69a86d869bc62ae1ac34ce478ac22798c01b3f740",
+  "scope": "Actual original guarded table-dispatch bytes versus regenerated ARM, stop before target body; indices 0..6 and UINT64_MAX; no full-function/game claim"
+}

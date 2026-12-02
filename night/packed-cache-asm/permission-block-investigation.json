@@ -1,0 +1,60 @@
+{
+  "task": "T1844",
+  "conclusion": "Invocacion localizada: el guard la etiqueta git push --force, pero el comando mostrado contiene git push origin entrega/t1841-packed-asm sin force. Permiso pendiente reservado al usuario.",
+  "status": "INVOCATION_IDENTIFIED_GUARD_LABEL_MISMATCH",
+  "evidence": {
+    "path": "C:\\Users\\halco\\AppData\\Local\\RelevoHost\\data\\threads\\62BD61EB-EC6E-4C3E-BF08-2C366E2E7470.json",
+    "locator": "JSON items[].id; archivo de una linea",
+    "approval_id": "C6A18FC9-C471-47A5-ACF1-AA6DE34BA6A4",
+    "tool_id": "0EB5BC1A-EDA4-4CFD-83AE-0E077A5492FD",
+    "date_utc": "2026-12-02T03:19:10.990000+00:00",
+    "guard": "git push --force",
+    "title": "Relevo lo ha detenido: git push --force",
+    "cwd": "C:/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869",
+    "exact_tool_command": "\"C:\\\\WINDOWS\\\\System32\\\\WindowsPowerShell\\\\v1.0\\\\powershell.exe\" -Command \"@'\nfrom pathlib import Path\np=Path('scripts/t1841/close.py');s=p.read_text();s=s.replace(\\\"'OFF.receipt.json']\\\",\\\"'OFF.receipt.json','split-witness.json']\\\")\ns=s.replace(\\\"quota='I02 native bypass\\\", \\\"research_recipe=rec(R/'out/night-20261201/indirect-packed-cache-recipe.json'),access_inventory=rec(M/'access-inventory.json'),hardware_scope=rec(M/'fixed64/hardware-scope.json'),quota='I02 native bypass\\\")\np.write_bytes(s.encode())\n'@ | python -\nwsl -d Ubuntu -- python3 /mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/t1841/close.py\ngit add scripts/t1841/close.py; git commit -m \\\"T1841 bind exact split witnesses and ASM hardware scope into composition recipe\\\"; git push origin entrega/t1841-packed-asm; git ls-remote origin refs/heads/entrega/t1841-packed-asm; git status --short; Get-PSDrive C,V | ForEach-Object { '{0} free_bytes={1}' -f \"'$_.Name,$_.Free }'",
+    "command_sha256": "4503f152912499cb3cecadafaee6896d3a98f914dc2fda1e4c239d20e2ed45dd",
+    "tool_state": "running"
+  },
+  "classification": {
+    "actual_push_segment": "git push origin entrega/t1841-packed-asm",
+    "force_option_in_command": false,
+    "force_with_lease_in_command": false,
+    "forced_refspec_present": false,
+    "force_text_location": "approval.title y approval.guard, no en la invocacion tool.text",
+    "guard_cause": "Desconocida; no se ha inspeccionado la implementacion del guard. Etiqueta no acredita un push forzado.",
+    "execution": "No hay salida de ejecucion del bloque pendiente; no afirmar que commit/push del bloque hayan ocurrido."
+  },
+  "previous_normal_pushes": [
+    {
+      "item_id": "5CE6A622-DF80-4811-B65C-EE3034458536",
+      "date_utc": "2026-12-02T03:14:47.214000+00:00",
+      "state": "done",
+      "output": "warning: safe.directory ''*'' not absolute\nwarning: safe.directory ''*'' not absolute\nwarning: in the working copy of 'scripts/t1841/.gitattributes', CRLF will be replaced by LF the next time Git touches it\nwarning: in the working copy of 'scripts/t1841/build_bank.py', CRLF will be replaced by LF the next time Git touches it\nwarning: in the working copy of 'scripts/t1841/candidate.S', CRLF will be replaced by LF the next time Git touches it\nwarning: in the working copy of 'scripts/t1841/produce.py', CRLF will be replaced by LF the next time Git touches it\nwarning: safe.directory ''*'' not absolute\n[entrega/t1841-packed-asm 8b037f00] T1841 isolate ASM packed32+32 on exact I02 and preserve OFF quota and barriers\n 5 files changed, 454 insertions(+)\n create mode 100644 scripts/t1841/.gitattributes\n create mode 100644 scripts/t1841/build_bank.py\n create mode 100644 scripts/t1841/candidate.S\n create mode 100644 scripts/t1841/guest_context_asm.h\n create mode 100644 scripts/t1841/produce.py\nwarning: safe.directory ''*'' not absolute\nremote: \nremote: Create a pull request for 'entrega/t1841-packed-asm' on GitHub by visiting:        \nremote:      https://github.com/aignis/mele-nx2/pull/new/entrega/t1841-packed-asm        \nremote: \nbranch 'entrega/t1841-packed-asm' set up to track 'origin/entrega/t1841-packed-asm'.\nTo https://github.com/aignis/mele-nx2.git\n * [new branch]        entrega/t1841-packed-asm -> entrega/t1841-packed-asm\nwarning: safe.directory ''*'' not absolute\n8b037f00bb0d46a1db3b119f24b0446159a79055\trefs/heads/entrega/t1841-packed-asm\n"
+    },
+    {
+      "item_id": "CBDC6946-8515-4E98-A500-9B4BE9A45913",
+      "date_utc": "2026-12-02T03:18:39.958000+00:00",
+      "state": "done",
+      "output": "EXACT_SPLIT_MUTANTS_REJECTED store=RA_KB read=RB_KA; deterministic instruction schedules, not physical stress\n\nwarning: safe.directory ''*'' not absolute\nwarning: safe.directory ''*'' not absolute\nwarning: in the working copy of 'scripts/t1841/close.py', CRLF will be replaced by LF the next time Git touches it\nwarning: in the working copy of 'scripts/t1841/resolver_bank.py', CRLF will be replaced by LF the next time Git touches it\nwarning: in the working copy of 'scripts/t1841/split_bank.py', CRLF will be replaced by LF the next time Git touches it\nwarning: safe.directory ''*'' not absolute\n[entrega/t1841-packed-asm 2f5a9004] T1841 certify bounded QEMU resolver ABI and exact split-width negative witnesses\n 3 files changed, 149 insertions(+)\n create mode 100644 scripts/t1841/close.py\n create mode 100644 scripts/t1841/resolver_bank.py\n create mode 100644 scripts/t1841/split_bank.py\nwarning: safe.directory ''*'' not absolute\nTo https://github.com/aignis/mele-nx2.git\n   8b037f00..2f5a9004  entrega/t1841-packed-asm -> entrega/t1841-packed-asm\nwarning: safe.directory ''*'' not absolute\n2f5a9004a37d462f10f390239e02051d8add4efb\trefs/heads/entrega/t1841-packed-asm\n"
+    }
+  ],
+  "package": {
+    "path": "out/night-20261201/packed-cache-asm/compose-recipe.json",
+    "objects_ready": true,
+    "source_commit": "8b037f00bb0d46a1db3b119f24b0446159a79055",
+    "note": "El registro previo acredita publicacion posterior 2f5a9004; source_commit identifica fuentes del objeto, no necesariamente tip de entrega."
+  },
+  "alternative": {
+    "executed": false,
+    "requires": "Gestionar primero el permiso pendiente por el usuario; esta propuesta no autoriza ni sustituye el bloque detenido.",
+    "steps": [
+      "Tras resolver el permiso y comprobar HEAD local y contenido, elegir una rama nueva unica entrega/t1841-packed-asm-publicacion-<sufijo>.",
+      "Consultar existencia de esa referencia; si existe, elegir otro nombre. No actualizar la rama anterior.",
+      "Publicar el SHA local verificado con push normal y comprobar ls-remote igual al SHA."
+    ],
+    "push_template": "git push origin <SHA_LOCAL_VERIFICADO>:refs/heads/entrega/t1841-packed-asm-publicacion-<sufijo>",
+    "verify_template": "git ls-remote origin refs/heads/entrega/t1841-packed-asm-publicacion-<sufijo>",
+    "limits": "Sin --force, --force-with-lease ni +refspec; sin reintentar el bloque reservado al usuario. Ningun comando remoto ejecutado por esta investigacion."
+  },
+  "scope": "Solo lectura de trazas y compose-recipe; unica escritura este informe. Sin revisar candidato, implementar, tocar E3, Git remoto ni permisos."
+}

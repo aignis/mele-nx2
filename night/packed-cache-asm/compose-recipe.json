@@ -1,0 +1,100 @@
+{
+  "task": "T1841",
+  "interface": "packed-cache-asm-compose-v1",
+  "objects_ready": true,
+  "status": "OBJECTS_READY_QEMU_BOUNDED_FINAL_GATES_OPEN",
+  "parent": {
+    "path": "out/night-20261201/I02-quota-native/verification.json",
+    "sha256": "b26581bdedfe580767ae172b3ff39ade82913f2d5cccb72da8bc9212da63acd9"
+  },
+  "changed_objects": [
+    "bare_dispatch_guest.o"
+  ],
+  "default": "LIFT_INDIRECT_PACKED_CACHE=0",
+  "scope": "ASM only; separate hidden aligned64 BSS32768; I02 native quota retained; original barriers retained; no link/FTP",
+  "final_elf_gates": [
+    "_start GLOBAL HIDDEN value0",
+    "75320 row keys/RVAs checked64 before truncation, executable destinations and relocations",
+    "new payload same coherent Normal RW PT_LOAD as old cache; no Device/DMA aliases",
+    "all130 constructors and loader before threadStart have no consumers; immutable rows/base/code lifetime; no live reset",
+    "independent ISA/startup review/check_nro"
+  ],
+  "limits": [
+    "QEMU cannot certify physical memory attributes or weak ordering; no C11 claim; final ELF gates pending",
+    "No final ELF/NRO linked or uploaded; no physical performance claim",
+    "Inherited545 inputs only conserved by hash, no complete source-object provenance",
+    "No C11/sanitizer64 claim because payload is ASM-only",
+    "Final constructor/lifetime/Normal coherent mapping certification required before delivery; parent static inventory is partial",
+    "No final ELF/NRO linked or uploaded; no physical performance claim",
+    "Inherited545 inputs only conserved by hash, no complete source-object provenance",
+    "No C11/sanitizer64 claim because payload is ASM-only",
+    "Final constructor/lifetime/Normal coherent mapping certification required before delivery; parent static inventory is partial"
+  ],
+  "delivery_classification": "PARTIAL_DIAGNOSTIC",
+  "global_pass": false,
+  "substitution": [
+    {
+      "name": "bare_dispatch_guest.o",
+      "before": {
+        "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/quota-native/bare_dispatch_guest.o",
+        "sha256": "d998b9a530500cf08f6f321d504ac58941bd8dab9c4aab1f3b4ebf0bd35e384e",
+        "bytes": 4944
+      },
+      "after": {
+        "path": "out/night-20261201/packed-cache-asm/ON.o",
+        "sha256": "0133e8219a8a5275a1a1bb96786b67212dc037d2c8c03b476561fc53a6518df3",
+        "bytes": 5224
+      },
+      "receipt": {
+        "path": "out/night-20261201/packed-cache-asm/ON.receipt.json",
+        "sha256": "597826af04c6b3011dbce631dcee2ad88d082d127256d26276220d9ff1cb15ff",
+        "bytes": 3009
+      }
+    }
+  ],
+  "unchanged_inputs": 545,
+  "quota": "I02 native bypass and cooperative decrement preserved inside changed object",
+  "source_commit": "8b037f00bb0d46a1db3b119f24b0446159a79055",
+  "frozen_inputs": {
+    "path": "out/night-20261201/packed-cache-asm/frozen-inputs.json",
+    "sha256": "572c48e4ba3dfb770215627f3657b1011aea06fe4f63e10303b8f1b9212e91df",
+    "bytes": 103665
+  },
+  "activation": "compile with LIFT_INDIRECT_PACKED_CACHE=1; source default0; no runtime toggle or reset",
+  "evidence": {
+    "bank-results.json": "d6b887397c0f0ce99920680408fbd2fe5687b77a08330243438ad714a2d2ff8d",
+    "resolver-results.json": "89e55a30c125fbfde734909c4208cb03a32331b4497d5e842260d0e2c8f89697",
+    "static-object.json": "c72ed803002db416a8f32565b6d8fbca2a21640c97a4f51f2bc122814a58e018",
+    "ON.isa.json": "c63029c2576d13e9b1dfe79b76bbd3ecc967cc96b258a9c15fd2d9a6b17e4895",
+    "OFF.isa.json": "c26faadc8b86080eb1780246c9b7f782f9c2b6085d1433e986eabe673511e599",
+    "OFF.receipt.json": "fbc62a41a6aaab6ee84126d68ff76188447c02ca9cae827b5be31e79e4d185f5",
+    "split-witness.json": "539b252d369d76f4ff92eec20d0cabb5f0d28d20da04cd76c8dee82722257cb5"
+  },
+  "remaining_gates": [
+    "_start GLOBAL HIDDEN value0",
+    "75320 row keys/RVAs checked64 before truncation, executable destinations and relocations",
+    "new payload same coherent Normal RW PT_LOAD as old cache; no Device/DMA aliases",
+    "all130 constructors and loader before threadStart have no consumers; immutable rows/base/code lifetime; no live reset",
+    "independent ISA/startup review/check_nro"
+  ],
+  "disk": {
+    "utc": "2026-12-02 06:31:33.286440+00:00",
+    "C_free": 286368219136,
+    "V_free": 323343876096
+  },
+  "research_recipe": {
+    "path": "out/night-20261201/indirect-packed-cache-recipe.json",
+    "sha256": "da856ad055aebaca3bcb335d7ec015a72d473a38e59db63aa272ebafba1df98e",
+    "bytes": 16068
+  },
+  "access_inventory": {
+    "path": "out/night-20261201/packed-cache-model/access-inventory.json",
+    "sha256": "064c8aa0690337e04a673557fbc03cbff9a6a90c66c4c5f72e2880c549946d18",
+    "bytes": 9966
+  },
+  "hardware_scope": {
+    "path": "out/night-20261201/packed-cache-model/fixed64/hardware-scope.json",
+    "sha256": "ada99ce01c91c1befe377e6c8c73d178b13a36ce39a7ee6503cea080a10e3857",
+    "bytes": 48806
+  }
+}

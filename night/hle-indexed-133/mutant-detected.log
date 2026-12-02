@@ -1,0 +1,9 @@
+mutant: /tmp/me1-build/t1768/fixture.c:112: pair: Assertion `u==v&&!memcmp(&x,&y,sizeof x)&&!memcmp(after,guest+d,256)&&!memcmp(saved,a,sizeof a)' failed.
+mutant: /tmp/me1-build/t1768/fixture.c:112: pair: Assertion `u==v&&!memcmp(&x,&y,sizeof x)&&!memcmp(after,guest+d,256)&&!memcmp(saved,a,sizeof a)' failed.
+mutant: /tmp/me1-build/t1768/fixture.c:112: pair: Assertion `u==v&&!memcmp(&x,&y,sizeof x)&&!memcmp(after,guest+d,256)&&!memcmp(saved,a,sizeof a)' failed.
+mutant: /tmp/me1-build/t1768/fixture.c:112: pair: Assertion `u==v&&!memcmp(&x,&y,sizeof x)&&!memcmp(after,guest+d,256)&&!memcmp(saved,a,sizeof a)' failed.
+mutant: /tmp/me1-build/t1768/fixture.c:112: pair: Assertion `u==v&&!memcmp(&x,&y,sizeof x)&&!memcmp(after,guest+d,256)&&!memcmp(saved,a,sizeof a)' failed.
+mutant: /tmp/me1-build/t1768/fixture.c:112: pair: Assertion `u==v&&!memcmp(&x,&y,sizeof x)&&!memcmp(after,guest+d,256)&&!memcmp(saved,a,sizeof a)' failed.
+mutant: /tmp/me1-build/t1768/fixture.c:112: pair: Assertion `u==v&&!memcmp(&x,&y,sizeof x)&&!memcmp(after,guest+d,256)&&!memcmp(saved,a,sizeof a)' failed.
+mutant: /tmp/me1-build/t1768/fixture.c:112: pair: Assertion `u==v&&!memcmp(&x,&y,sizeof x)&&!memcmp(after,guest+d,256)&&!memcmp(saved,a,sizeof a)' failed.
+qemu: uncaught target signal 6 (Aborted) - core dumped

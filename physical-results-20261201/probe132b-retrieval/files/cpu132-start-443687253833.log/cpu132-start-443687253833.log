@@ -1,0 +1,35 @@
+START
+BEFORE stage=marker code=0 raw=0 errno=0 reason=read opt-in
+AFTER stage=marker code=0 raw=2 errno=0 reason=ON exact 31 0a
+BEFORE stage=create_instance code=0 raw=0 errno=0 reason=enter stage
+AFTER stage=create_instance code=0 raw=0 errno=0 reason=vkCreateInstance
+BEFORE stage=count_devices code=0 raw=0 errno=0 reason=enter stage
+AFTER stage=count_devices code=0 raw=0 errno=17 reason=device_count
+BEFORE stage=enumerate_devices code=0 raw=0 errno=0 reason=enter stage
+AFTER stage=enumerate_devices code=0 raw=0 errno=0 reason=enumerate_devices
+BEFORE stage=count_queues code=0 raw=0 errno=0 reason=enter stage
+AFTER stage=count_queues code=0 raw=2 errno=0 reason=queue_count
+BEFORE stage=select_queue code=0 raw=0 errno=0 reason=enter stage
+AFTER stage=select_queue code=0 raw=0 errno=0 reason=queue_family
+BEFORE stage=count_extensions code=0 raw=0 errno=0 reason=enter stage
+AFTER stage=count_extensions code=0 raw=0 errno=0 reason=extension_count
+BEFORE stage=enumerate_extensions code=0 raw=0 errno=0 reason=enter stage
+AFTER stage=enumerate_extensions code=0 raw=0 errno=0 reason=enumerate_extensions
+BEFORE stage=create_device code=0 raw=0 errno=0 reason=enter stage
+AFTER stage=create_device code=0 raw=0 errno=2 reason=vkCreateDevice
+BEFORE stage=mkdir_results code=0 raw=0 errno=0 reason=enter stage
+AFTER stage=mkdir_results code=0 raw=0 errno=0 reason=results directory ready
+BEFORE stage=measure code=0 raw=0 errno=0 reason=enter stage
+AFTER stage=measure code=0 raw=0 errno=0 reason=measurement return
+BEFORE stage=destroy_device code=0 raw=NA:0 errno=0 reason=destroy device
+AFTER stage=destroy_device code=0 raw=NA:0 errno=0 reason=vkDestroyDevice returned (void)
+BEFORE stage=destroy_instance code=0 raw=NA:0 errno=0 reason=destroy instance
+AFTER stage=destroy_instance code=0 raw=NA:0 errno=0 reason=vkDestroyInstance returned (void)
+FINAL stage=measure code=0 raw=0 errno=0 reason=measurement return
+BEFORE stage=console_init code=0 raw=NA:0 errno=0 reason=recover console
+AFTER stage=console_init code=0 raw=1 errno=0 reason=consoleInitialised true
+BEFORE stage=console_update code=0 raw=NA:0 errno=0 reason=present result before accepting input
+AFTER stage=console_update code=0 raw=NA:0 errno=0 reason=consoleUpdate returned (void)
+DISPLAY_EXIT stage=button_plus code=0 raw=1 errno=0 reason=new plus after neutral input
+BEFORE stage=console_exit code=0 raw=NA:0 errno=0 reason=release console
+AFTER stage=console_exit code=0 raw=NA:0 errno=0 reason=consoleExit returned (void; release not independently verified)

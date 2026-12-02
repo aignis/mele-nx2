@@ -1,0 +1,244 @@
+{
+  "status": "STATIC_SYMBOLS_PRESENT",
+  "symbols": {
+    "_ZZZN12_GLOBAL__N_1L18start_cache_writerERNS_7ContextEENKUlSt10stop_tokenE_clES2_ENUlPvE_4_FUNES4_": [
+      2,
+      0,
+      1,
+      174469792,
+      32
+    ],
+    "_ZNSt6thread11_State_implINS_8_InvokerISt5tupleIJZN12_GLOBAL__N_1L18start_cache_writerERNS3_7ContextEEUlSt10stop_tokenE_S6_EEEEED2Ev": [
+      2,
+      0,
+      1,
+      174470048,
+      84
+    ],
+    "_ZTVNSt6thread11_State_implINS_8_InvokerISt5tupleIJZN12_GLOBAL__N_1L18start_cache_writerERNS3_7ContextEEUlSt10stop_tokenE_S6_EEEEEE": [
+      1,
+      0,
+      17,
+      187140064,
+      40
+    ],
+    "_ZNSt6thread11_State_implINS_8_InvokerISt5tupleIJZN12_GLOBAL__N_1L18start_cache_writerERNS3_7ContextEEUlSt10stop_tokenE_S6_EEEEED1Ev": [
+      2,
+      0,
+      1,
+      174470048,
+      84
+    ],
+    "_ZNSt6thread11_State_implINS_8_InvokerISt5tupleIJZN12_GLOBAL__N_1L18start_cache_writerERNS3_7ContextEEUlSt10stop_tokenE_S6_EEEEED0Ev": [
+      2,
+      0,
+      1,
+      174470240,
+      116
+    ],
+    "_ZNSt6thread11_State_implINS_8_InvokerISt5tupleIJZN12_GLOBAL__N_1L18start_cache_writerERNS3_7ContextEEUlSt10stop_tokenE_S6_EEEEE6_M_runEv": [
+      2,
+      0,
+      1,
+      174525280,
+      2324
+    ],
+    "_ZTINSt6thread11_State_implINS_8_InvokerISt5tupleIJZN12_GLOBAL__N_1L18start_cache_writerERNS3_7ContextEEUlSt10stop_tokenE_S6_EEEEEE": [
+      1,
+      0,
+      17,
+      188695048,
+      24
+    ],
+    "_ZTSNSt6thread11_State_implINS_8_InvokerISt5tupleIJZN12_GLOBAL__N_1L18start_cache_writerERNS3_7ContextEEUlSt10stop_tokenE_S6_EEEEEE": [
+      1,
+      0,
+      10,
+      182682688,
+      129
+    ],
+    "vk_tramp_WriteResourceDescriptorsEXT": [
+      2,
+      0,
+      1,
+      176539520,
+      12
+    ],
+    "nvk_descriptor_writer_finish": [
+      2,
+      0,
+      1,
+      177085472,
+      96
+    ],
+    "_ZL6numberR6WriterPKcm": [
+      2,
+      0,
+      1,
+      175573632,
+      232
+    ],
+    "writer": [
+      2,
+      0,
+      1,
+      172551872,
+      960
+    ],
+    "sampler_main": [
+      2,
+      0,
+      1,
+      172814016,
+      1396
+    ],
+    "writer_busy": [
+      1,
+      0,
+      24,
+      208039636,
+      4
+    ],
+    "memwriter": [
+      2,
+      0,
+      1,
+      181156480,
+      328
+    ],
+    "__lift_session_end_veneer": [
+      2,
+      0,
+      1,
+      133094392,
+      12
+    ],
+    "_ZN13VmaJsonWriter11WriteNumberEm": [
+      18,
+      0,
+      1,
+      175899200,
+      192
+    ],
+    "_ZN13VmaJsonWriter10BeginArrayEb": [
+      18,
+      0,
+      1,
+      175903616,
+      124
+    ],
+    "_ZN13VmaJsonWriter11BeginStringEPKc": [
+      18,
+      0,
+      1,
+      175899072,
+      124
+    ],
+    "_ZN13VmaJsonWriter14ContinueStringEPKc": [
+      18,
+      0,
+      1,
+      175898400,
+      444
+    ],
+    "_ZN13VmaJsonWriter10BeginValueEb": [
+      18,
+      0,
+      1,
+      175898848,
+      224
+    ],
+    "pf_switch_mark": [
+      18,
+      0,
+      1,
+      172553472,
+      92
+    ],
+    "lift_heap_dispatch": [
+      18,
+      0,
+      1,
+      172875808,
+      1736
+    ],
+    "_ZN16VmaBlockMetadata28PrintDetailedMap_UnusedRangeER13VmaJsonWritermm": [
+      18,
+      0,
+      1,
+      175904736,
+      576
+    ],
+    "_ZN13Serialization6Writer5WriteImEEvPKT_m": [
+      34,
+      0,
+      1,
+      176113312,
+      232
+    ],
+    "_ZN9VmaVectorIN13VmaJsonWriter9StackItemE15VmaStlAllocatorIS1_EE6resizeEm": [
+      34,
+      0,
+      1,
+      175903360,
+      244
+    ],
+    "_ZNK16VmaBlockMetadata27PrintDetailedMap_AllocationER13VmaJsonWritermmPv": [
+      18,
+      0,
+      1,
+      175905312,
+      616
+    ],
+    "lift_session_end": [
+      18,
+      0,
+      1,
+      172829568,
+      428
+    ],
+    "_ZNK15VmaAllocation_T15PrintParametersER13VmaJsonWriter": [
+      18,
+      0,
+      1,
+      175899392,
+      860
+    ],
+    "_ZNK16VmaBlockMetadata22PrintDetailedMap_BeginER13VmaJsonWritermmm": [
+      18,
+      0,
+      1,
+      175903744,
+      856
+    ],
+    "_ZNK23VmaBlockMetadata_Linear16PrintDetailedMapER13VmaJsonWriter": [
+      18,
+      0,
+      1,
+      175905952,
+      1340
+    ],
+    "_ZNK21VmaBlockMetadata_TLSF16PrintDetailedMapER13VmaJsonWriter": [
+      18,
+      0,
+      1,
+      175907296,
+      500
+    ],
+    "_ZN13VmaJsonWriter11WriteIndentEb": [
+      18,
+      0,
+      1,
+      175898208,
+      188
+    ],
+    "_ZN13VmaJsonWriter11BeginObjectEb": [
+      18,
+      0,
+      1,
+      175904608,
+      120
+    ]
+  },
+  "functional_capture": "PENDING_PHYSICAL"
+}

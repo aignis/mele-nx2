@@ -1,0 +1,316 @@
+{
+  "task": "T1749",
+  "status": "PASS_IDENTICAL",
+  "source_repo": "/mnt/v/masseffect/me1-sw2",
+  "reference_archive": "out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a",
+  "reference_archive_sha256": "1bd38d9098b9bd60d4c29809362b3e9509833eef2ef61ae57510741241a5f671",
+  "results": [
+    {
+      "member": "backend.cpp.o",
+      "sha256": "c02165bf47ebee8fe99ff3c467be0f8b9f9622745f7093a20cdf6d6302f74d5b",
+      "expected_sha256": "c02165bf47ebee8fe99ff3c467be0f8b9f9622745f7093a20cdf6d6302f74d5b",
+      "byte_identical": true,
+      "receipt": "out/night-20261201/renderer-lab/baseline/compile-receipts/backend.cpp.o.json",
+      "dependency_count": 1405,
+      "command_changes_only": [
+        "-o",
+        "-MF"
+      ],
+      "object": "out/night-20261201/renderer-lab/baseline/objects/backend.cpp.o",
+      "depfile": "out/night-20261201/renderer-lab/baseline/objects/backend.cpp.o.d",
+      "receipt_sha256": "72e8ac1dc48399393147e807bda267a7254e1b86fcc35ae8b13549b4f33907d0",
+      "compiled_source_commits": [
+        "07f4127b76ecb24501cd6645f235a8a0e925c355"
+      ]
+    },
+    {
+      "member": "src__video_core__buffer_cache__buffer_cache.cpp.o",
+      "sha256": "023f7082d7f4c591048a3197101664e0150df3796b32e71dbcfea48b42788cb1",
+      "expected_sha256": "023f7082d7f4c591048a3197101664e0150df3796b32e71dbcfea48b42788cb1",
+      "byte_identical": true,
+      "receipt": "out/night-20261201/renderer-lab/baseline/compile-receipts/src__video_core__buffer_cache__buffer_cache.cpp.o.json",
+      "dependency_count": 1368,
+      "command_changes_only": [
+        "-o",
+        "-MF"
+      ],
+      "object": "out/night-20261201/renderer-lab/baseline/objects/src__video_core__buffer_cache__buffer_cache.cpp.o",
+      "depfile": "out/night-20261201/renderer-lab/baseline/objects/src__video_core__buffer_cache__buffer_cache.cpp.o.d",
+      "receipt_sha256": "7ed90b96362731887fc931b24224f3180dec7dd09f814c90ae8fc0e8e3312dbe",
+      "compiled_source_commits": [
+        "07f4127b76ecb24501cd6645f235a8a0e925c355"
+      ]
+    },
+    {
+      "member": "src__video_core__buffer_cache__buffer.cpp.o",
+      "sha256": "6e398f274542743a219a1bb7a1c6923c07a4ee47a71de9c8246656d990bdf371",
+      "expected_sha256": "6e398f274542743a219a1bb7a1c6923c07a4ee47a71de9c8246656d990bdf371",
+      "byte_identical": true,
+      "receipt": "out/night-20261201/renderer-lab/baseline/compile-receipts/src__video_core__buffer_cache__buffer.cpp.o.json",
+      "dependency_count": 701,
+      "command_changes_only": [
+        "-o",
+        "-MF"
+      ],
+      "object": "out/night-20261201/renderer-lab/baseline/objects/src__video_core__buffer_cache__buffer.cpp.o",
+      "depfile": "out/night-20261201/renderer-lab/baseline/objects/src__video_core__buffer_cache__buffer.cpp.o.d",
+      "receipt_sha256": "acdc8b8e270571b69f925b9986cad522ebb57cacfecb5d0ac3789ca0ac5295fa",
+      "compiled_source_commits": [
+        "07f4127b76ecb24501cd6645f235a8a0e925c355"
+      ]
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_master_semaphore.cpp.o",
+      "sha256": "0bddb752c78b4515d48d14fafd0e4f747ad3b66bb721e6ecc7f6512d07c3941a",
+      "expected_sha256": "0bddb752c78b4515d48d14fafd0e4f747ad3b66bb721e6ecc7f6512d07c3941a",
+      "byte_identical": true,
+      "receipt": "out/night-20261201/renderer-lab/baseline/compile-receipts/src__video_core__renderer_vulkan__vk_master_semaphore.cpp.o.json",
+      "dependency_count": 374,
+      "command_changes_only": [
+        "-o",
+        "-MF"
+      ],
+      "object": "out/night-20261201/renderer-lab/baseline/objects/src__video_core__renderer_vulkan__vk_master_semaphore.cpp.o",
+      "depfile": "out/night-20261201/renderer-lab/baseline/objects/src__video_core__renderer_vulkan__vk_master_semaphore.cpp.o.d",
+      "receipt_sha256": "003bb06e3617e0a9781b145da30a32f40e67d40f2f329b77176fd08ddb183128",
+      "compiled_source_commits": [
+        "07f4127b76ecb24501cd6645f235a8a0e925c355"
+      ]
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_scheduler.cpp.o",
+      "sha256": "e85b7823dc55a4b088beb33d096f20a18fab10a5816e957ffc58739dddbe7b9a",
+      "expected_sha256": "e85b7823dc55a4b088beb33d096f20a18fab10a5816e957ffc58739dddbe7b9a",
+      "byte_identical": true,
+      "receipt": "out/night-20261201/renderer-lab/baseline/compile-receipts/src__video_core__renderer_vulkan__vk_scheduler.cpp.o.json",
+      "dependency_count": 686,
+      "command_changes_only": [
+        "-o",
+        "-MF"
+      ],
+      "object": "out/night-20261201/renderer-lab/baseline/objects/src__video_core__renderer_vulkan__vk_scheduler.cpp.o",
+      "depfile": "out/night-20261201/renderer-lab/baseline/objects/src__video_core__renderer_vulkan__vk_scheduler.cpp.o.d",
+      "receipt_sha256": "59f1484676739a26ff6dc93a139549fed829f46329dd3f59aaf2316f054b7180",
+      "compiled_source_commits": [
+        "07f4127b76ecb24501cd6645f235a8a0e925c355"
+      ]
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+      "sha256": "6e464ddeeac34670be0ac88071bc34a3dccdcd67aca228c6c072ffef83b38e1b",
+      "expected_sha256": "6e464ddeeac34670be0ac88071bc34a3dccdcd67aca228c6c072ffef83b38e1b",
+      "byte_identical": true,
+      "receipt": "out/night-20261201/renderer-lab/baseline/compile-receipts/src__video_core__renderer_vulkan__vk_rasterizer.cpp.o.json",
+      "dependency_count": 1379,
+      "command_changes_only": [
+        "-o",
+        "-MF"
+      ],
+      "object": "out/night-20261201/renderer-lab/baseline/objects/src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+      "depfile": "out/night-20261201/renderer-lab/baseline/objects/src__video_core__renderer_vulkan__vk_rasterizer.cpp.o.d",
+      "receipt_sha256": "05a2b14e89493a1f53ec5c3d2d377155be5dbbd24619c84d2245d69e0612261f",
+      "compiled_source_commits": [
+        "07f4127b76ecb24501cd6645f235a8a0e925c355"
+      ]
+    },
+    {
+      "member": "src__video_core__texture_cache__texture_cache.cpp.o",
+      "sha256": "0541f11560131f62c0977cdb09c332280ddbf407ab29a3febbb7d8112f1b4bc2",
+      "expected_sha256": "0541f11560131f62c0977cdb09c332280ddbf407ab29a3febbb7d8112f1b4bc2",
+      "byte_identical": true,
+      "receipt": "out/night-20261201/renderer-lab/baseline/compile-receipts/src__video_core__texture_cache__texture_cache.cpp.o.json",
+      "dependency_count": 1278,
+      "command_changes_only": [
+        "-o",
+        "-MF"
+      ],
+      "object": "out/night-20261201/renderer-lab/baseline/objects/src__video_core__texture_cache__texture_cache.cpp.o",
+      "depfile": "out/night-20261201/renderer-lab/baseline/objects/src__video_core__texture_cache__texture_cache.cpp.o.d",
+      "receipt_sha256": "4656cfe4200ff283b3c83e04d737456fd7e1325889ade8e9002d076559bf9c59",
+      "compiled_source_commits": [
+        "07f4127b76ecb24501cd6645f235a8a0e925c355"
+      ]
+    },
+    {
+      "member": "src__video_core__texture_cache__image_view.cpp.o",
+      "sha256": "9743b2185523467c38f3d3aae268241ca91c517087309e0e2690387c27cc2fa1",
+      "expected_sha256": "9743b2185523467c38f3d3aae268241ca91c517087309e0e2690387c27cc2fa1",
+      "byte_identical": true,
+      "receipt": "out/night-20261201/renderer-lab/baseline/compile-receipts/src__video_core__texture_cache__image_view.cpp.o.json",
+      "dependency_count": 476,
+      "command_changes_only": [
+        "-o",
+        "-MF"
+      ],
+      "object": "out/night-20261201/renderer-lab/baseline/objects/src__video_core__texture_cache__image_view.cpp.o",
+      "depfile": "out/night-20261201/renderer-lab/baseline/objects/src__video_core__texture_cache__image_view.cpp.o.d",
+      "receipt_sha256": "568b1e1f9cf5ca91a244e9e5e1e242dcf2a064070cc70d4e14a82aaa4f86538c",
+      "compiled_source_commits": [
+        "07f4127b76ecb24501cd6645f235a8a0e925c355"
+      ]
+    },
+    {
+      "member": "src__video_core__texture_cache__image.cpp.o",
+      "sha256": "4a202617866d332aac5fea157d912cee5dbf53dd69701b633c3d3bed59196426",
+      "expected_sha256": "4a202617866d332aac5fea157d912cee5dbf53dd69701b633c3d3bed59196426",
+      "byte_identical": true,
+      "receipt": "out/night-20261201/renderer-lab/baseline/compile-receipts/src__video_core__texture_cache__image.cpp.o.json",
+      "dependency_count": 499,
+      "command_changes_only": [
+        "-o",
+        "-MF"
+      ],
+      "object": "out/night-20261201/renderer-lab/baseline/objects/src__video_core__texture_cache__image.cpp.o",
+      "depfile": "out/night-20261201/renderer-lab/baseline/objects/src__video_core__texture_cache__image.cpp.o.d",
+      "receipt_sha256": "b893c3de4f07a158e74a8d483438e409082fc9fd1834479d8929fb65bfe08c82",
+      "compiled_source_commits": [
+        "07f4127b76ecb24501cd6645f235a8a0e925c355"
+      ]
+    },
+    {
+      "member": "src__video_core__buffer_cache__fault_manager.cpp.o",
+      "sha256": "e76415b31967616548dbd13e9b618ed82d92f398944f3206a9a8d1223bd373a7",
+      "expected_sha256": "e76415b31967616548dbd13e9b618ed82d92f398944f3206a9a8d1223bd373a7",
+      "byte_identical": true,
+      "receipt": "out/night-20261201/renderer-lab/baseline/compile-receipts/src__video_core__buffer_cache__fault_manager.cpp.o.json",
+      "dependency_count": 1038,
+      "command_changes_only": [
+        "-o",
+        "-MF"
+      ],
+      "object": "out/night-20261201/renderer-lab/baseline/objects/src__video_core__buffer_cache__fault_manager.cpp.o",
+      "depfile": "out/night-20261201/renderer-lab/baseline/objects/src__video_core__buffer_cache__fault_manager.cpp.o.d",
+      "receipt_sha256": "4c75b970e38cc41eb2e1e1cc49c0c0ece4d6ddae8a11c03eadcfaa5c61519c84",
+      "compiled_source_commits": [
+        "07f4127b76ecb24501cd6645f235a8a0e925c355"
+      ]
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_shader_hle.cpp.o",
+      "sha256": "a4896820ad3e01a2e113b7c082d73f651cebe04da087b750495432398b22221c",
+      "expected_sha256": "a4896820ad3e01a2e113b7c082d73f651cebe04da087b750495432398b22221c",
+      "byte_identical": true,
+      "receipt": "out/night-20261201/renderer-lab/baseline/compile-receipts/src__video_core__renderer_vulkan__vk_shader_hle.cpp.o.json",
+      "dependency_count": 1355,
+      "command_changes_only": [
+        "-o",
+        "-MF"
+      ],
+      "object": "out/night-20261201/renderer-lab/baseline/objects/src__video_core__renderer_vulkan__vk_shader_hle.cpp.o",
+      "depfile": "out/night-20261201/renderer-lab/baseline/objects/src__video_core__renderer_vulkan__vk_shader_hle.cpp.o.d",
+      "receipt_sha256": "47b203bc7cba12970d7aa31d8886de6d21319b72a48f250dc6393a9c28e15504",
+      "compiled_source_commits": [
+        "07f4127b76ecb24501cd6645f235a8a0e925c355"
+      ]
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_pipeline_common.cpp.o",
+      "sha256": "382e13b3a432d1373042dba7839763b916d85b5351f405a777a5b1a4ceb25a07",
+      "expected_sha256": "382e13b3a432d1373042dba7839763b916d85b5351f405a777a5b1a4ceb25a07",
+      "byte_identical": true,
+      "receipt": "out/night-20261201/renderer-lab/baseline/compile-receipts/src__video_core__renderer_vulkan__vk_pipeline_common.cpp.o.json",
+      "dependency_count": 586,
+      "command_changes_only": [
+        "-o",
+        "-MF"
+      ],
+      "object": "out/night-20261201/renderer-lab/baseline/objects/src__video_core__renderer_vulkan__vk_pipeline_common.cpp.o",
+      "depfile": "out/night-20261201/renderer-lab/baseline/objects/src__video_core__renderer_vulkan__vk_pipeline_common.cpp.o.d",
+      "receipt_sha256": "4c25a095848ae59ea6696b984cd09e3148ff728c15d89a4a09b6527198823592",
+      "compiled_source_commits": [
+        "07f4127b76ecb24501cd6645f235a8a0e925c355"
+      ]
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_instance.cpp.o",
+      "sha256": "096ff2ed3c746898b38d4c3d56881f398fb845cd2e28bd2ee71e06e76df6bd8e",
+      "expected_sha256": "096ff2ed3c746898b38d4c3d56881f398fb845cd2e28bd2ee71e06e76df6bd8e",
+      "byte_identical": true,
+      "receipt": "out/night-20261201/renderer-lab/baseline/compile-receipts/src__video_core__renderer_vulkan__vk_instance.cpp.o.json",
+      "dependency_count": 673,
+      "command_changes_only": [
+        "-o",
+        "-MF"
+      ],
+      "object": "out/night-20261201/renderer-lab/baseline/objects/src__video_core__renderer_vulkan__vk_instance.cpp.o",
+      "depfile": "out/night-20261201/renderer-lab/baseline/objects/src__video_core__renderer_vulkan__vk_instance.cpp.o.d",
+      "receipt_sha256": "ca6df766f1ef816b2cbee628febeb5b3f5291ec4f5d61d340dcc02d3c146ac08",
+      "compiled_source_commits": [
+        "07f4127b76ecb24501cd6645f235a8a0e925c355"
+      ]
+    },
+    {
+      "member": "src__video_core__texture_cache__tile_manager.cpp.o",
+      "sha256": "b5dc499c7646e615e2faa525369538db673619dba6e2393bc5aaf16f38b16c44",
+      "expected_sha256": "b5dc499c7646e615e2faa525369538db673619dba6e2393bc5aaf16f38b16c44",
+      "byte_identical": true,
+      "receipt": "out/night-20261201/renderer-lab/baseline/compile-receipts/src__video_core__texture_cache__tile_manager.cpp.o.json",
+      "dependency_count": 489,
+      "command_changes_only": [
+        "-o",
+        "-MF"
+      ],
+      "object": "out/night-20261201/renderer-lab/baseline/objects/src__video_core__texture_cache__tile_manager.cpp.o",
+      "depfile": "out/night-20261201/renderer-lab/baseline/objects/src__video_core__texture_cache__tile_manager.cpp.o.d",
+      "receipt_sha256": "8d3a5cc2f423099f87f2d7b202d0f9e5e473eba02c0215a3efc23efc340bf405",
+      "compiled_source_commits": [
+        "07f4127b76ecb24501cd6645f235a8a0e925c355"
+      ]
+    },
+    {
+      "member": "exit_hooks.cpp.o",
+      "sha256": "24520af6c97ea0090835fe7ae38609f9ab219ce7038114d3bb4276125a9f090c",
+      "expected_sha256": "24520af6c97ea0090835fe7ae38609f9ab219ce7038114d3bb4276125a9f090c",
+      "byte_identical": true,
+      "receipt": "out/night-20261201/renderer-lab/baseline/compile-receipts/exit_hooks.cpp.o.json",
+      "dependency_count": 239,
+      "command_changes_only": [
+        "-o",
+        "-MF"
+      ],
+      "object": "out/night-20261201/renderer-lab/baseline/objects/exit_hooks.cpp.o",
+      "depfile": "out/night-20261201/renderer-lab/baseline/objects/exit_hooks.cpp.o.d",
+      "receipt_sha256": "46025a4f286e1913c50b61c0c81d4376800274e3938a35d6e5cc47382dd4dec3",
+      "compiled_source_commits": [
+        "e2e1f4b5166cd234ea250cdd0ef975243bc98ce1"
+      ]
+    }
+  ],
+  "ready": true,
+  "seconds": 17.11428189277649,
+  "compile_duration_total_s": 217.81705300000002,
+  "recipe_corrections": [
+    {
+      "member": "exit_hooks.cpp.o",
+      "historical_sha256": "5d7ba6ee88d8cf9ce2e3838d1e99542b156f5ef2926577a72ccacdab422e7360",
+      "effective_sha256": "24520af6c97ea0090835fe7ae38609f9ab219ce7038114d3bb4276125a9f090c",
+      "recipe": "out/t1404-abort-chain/native/1-command.json",
+      "source_sha256": "5939e33a9349d44b9ea725d4c88d430d2262a724bc402744ee2bd750376e3dc4",
+      "reason": "T1408 corrected abort chain supersedes merged historical member"
+    }
+  ],
+  "target_count": 15,
+  "full_library_rebuild": false,
+  "toggles": "postponed",
+  "savings": {
+    "diagnostic_ms": null,
+    "speedup_percent": null,
+    "gate_5pct_accredited": false
+  },
+  "limits": [
+    "Reproducibility only; no physical game stability or savings proof",
+    "No toggle approved; VA guard OFF/ON/OFF live resources still required",
+    "No integration link, NRO, ISA or startup-dossier claimed"
+  ],
+  "baseline_snapshot_commit": "e2e1f4b5166cd234ea250cdd0ef975243bc98ce1",
+  "artifact": "out/night-20261201/renderer-lab/source-baseline.json",
+  "baseline_accredited": true,
+  "toggles_authorized": false,
+  "full_archive_reconstructed": false,
+  "dependency_comparison": "resolved absolute paths; raw .d retained",
+  "distinct_dependencies": 1666,
+  "git_frozen_project_files": 1160,
+  "reference_recipe_sha256": "674b3fb60236c36ccb2d2d302d7cef504c1a87fc990ecdff42d17c262ae467dc",
+  "next_step": "T351 changed ranges; diagnostics postponed pending live-resource guard differential",
+  "utc": "2026-12-01T23:24:28.366877+00:00"
+}

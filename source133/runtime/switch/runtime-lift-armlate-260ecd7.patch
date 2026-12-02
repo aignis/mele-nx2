@@ -1,0 +1,157 @@
+diff --git a/runtime/switch/source/lift_nro_io.c b/runtime/switch/source/lift_nro_io.c
+index c3a3f42..76b8ac5 100644
+--- a/runtime/switch/source/lift_nro_io.c
++++ b/runtime/switch/source/lift_nro_io.c
+@@ -42,6 +42,27 @@ static unsigned long long g_dropped;
+ static const devoptab_t *g_orig_out, *g_orig_err;
+ static devoptab_t g_tee_out, g_tee_err;
+ static int g_nxlink_ok;
++#ifdef LIFT_ARMLATE
++static int g_armed_fd = -1;
++static Mutex g_armed_lock;
++extern uint64_t shim_args[38];
++static void armed_write(const char *p, size_t n) {
++    if (g_armed_fd < 0 || !p || !n) return;
++    mutexLock(&g_armed_lock);
++    while (n) { ssize_t w = write(g_armed_fd, p, n); if (w <= 0) break; p += w; n -= (size_t)w; }
++    fsync(g_armed_fd);
++    mutexUnlock(&g_armed_lock);
++}
++static void armed_start(uint64_t blocks) {
++    if (g_armed_fd >= 0) return;
++    mutexInit(&g_armed_lock);
++    g_armed_fd = open("sdmc:/" LIFT_STR(LIFT_NAME) ".armed.txt", O_WRONLY | O_CREAT | O_TRUNC, 0666);
++    if (g_armed_fd < 0) { printf("LIFT_ARMLATE_OPEN_FAIL errno=%d\n", errno); return; }
++    char b[120];
++    int n = snprintf(b, sizeof b, "ARMED main_blocks=%llu tick=%llu\n", (unsigned long long)blocks, (unsigned long long)armGetSystemTick());
++    if (n > 0) armed_write(b, (size_t)n);
++}
++#endif
+ 
+ static void ring_lock(void) { while (__atomic_test_and_set(&g_ring_lock, __ATOMIC_ACQUIRE)) svcSleepThread(1000); }
+ static void ring_unlock(void) { __atomic_clear(&g_ring_lock, __ATOMIC_RELEASE); }
+@@ -73,6 +94,9 @@ static void ring_append(const char *p, size_t n) {
+ 
+ static ssize_t tee_write(struct _reent *r, void *fd, const char *p, size_t n) {
+     ring_append(p, n);
++#ifdef LIFT_ARMLATE
++    armed_write(p, n);
++#endif
+     const devoptab_t *o = g_orig_out;
+     return (o && o->write_r) ? o->write_r(r, fd, p, n) : (ssize_t)n;
+ }
+@@ -253,6 +277,9 @@ void lift_trace_open(void) {
+ #endif
+ }
+ static void trace_record(const char *line, size_t len) {
++#ifdef LIFT_ARMLATE
++    armed_write(line, len);
++#endif
+ #if !LIFT_TRACE_RING
+     (void)line; (void)len;
+     return;
+@@ -270,16 +297,43 @@ static void trace_record(const char *line, size_t len) {
+     if (g_trace_lock_ready) mutexUnlock(&g_trace_lock);
+ #endif
+ }
++#ifdef LIFT_NOLOG
++static void nolog_hle_check(void);
++#endif
+ void lift_trace(const char *kind, const char *name, uint64_t a, uint64_t b) {
++#ifdef LIFT_NOLOG
++    nolog_hle_check();
++    /* Guest termination imports have no HLE of their own: record them at once. */
++    if (kind && name && strcmp(kind, "HLE") == 0 &&
++        (!strcmp(name, "abort") || !strcmp(name, "exit") || !strcmp(name, "__stack_chk_fail"))) {
++        printf("LIFT_GUEST_TERMINATE %s site=0x%llx arg0=0x%llx\n", name, (unsigned long long)a,
++               (unsigned long long)b);
++        lift_log_flush();
++    }
++#endif
+     if (kind && strcmp(kind, "HLE") == 0) trace_count_name(name);
++#ifdef LIFT_ARMLATE
++    if (g_armed_fd >= 0 && kind && !strcmp(kind, "HLE")) {
++        char entry[TRACE_RECORD_SIZE];
++        int n = snprintf(entry, sizeof entry, "tick=%llu HLE %s site=0x%llx rdi=0x%llx rsi=0x%llx rdx=0x%llx\n", (unsigned long long)armGetSystemTick(), name ? name : "-", (unsigned long long)a, (unsigned long long)shim_args[5], (unsigned long long)shim_args[4], (unsigned long long)shim_args[3]);
++        if (n > 0) trace_record(entry, (size_t)(n < (int)sizeof entry ? n : (int)sizeof entry - 1));
++        return;
++    }
++    if (g_armed_fd < 0 && trace_is_noisy(name)) return;
++#else
+     if (trace_is_noisy(name)) return;
++#endif
+     char buf[TRACE_RECORD_SIZE];
+     int l = snprintf(buf, sizeof buf, "tick=%llu %s %s 0x%llx 0x%llx\n", (unsigned long long)armGetSystemTick(),
+                      kind, name ? name : "-", (unsigned long long)a, (unsigned long long)b);
+     if (l > 0) trace_record(buf, (size_t)l);
+ }
+ void lift_trace_hle(const char *name, uint64_t site, const uint64_t *a, uint64_t ret) {
++#ifdef LIFT_ARMLATE
++    if (g_armed_fd < 0 && trace_is_noisy(name)) return;
++#else
+     if (trace_is_noisy(name)) return;
++#endif
+     char buf[TRACE_RECORD_SIZE];
+     int l = snprintf(buf, sizeof buf, "tick=%llu HLE_RET %s site=0x%llx rdi=0x%llx rsi=0x%llx rdx=0x%llx ret=0x%llx\n",
+                      (unsigned long long)armGetSystemTick(), name ? name : "-", (unsigned long long)site,
+@@ -307,11 +361,47 @@ void lift_trace_tail_flush(void) {
+ #define DIAG_SLOTS 64              /* index = me1_current_slot() + 1 (0 = main fiber) */
+ static uint64_t g_blocks[DIAG_SLOTS], g_last_block[DIAG_SLOTS];
+ static unsigned g_trace_hle_seen;
++#ifdef LIFT_NOLOG
++/* runtime-lift-c42-nolog: no sampler thread and no trace ring.  The guest thread itself writes a
++ * short crumb (and flushes the RAM log to sdmc:/<name>.log with fsync) every LIFT_NOLOG_BLOCKS
++ * indirect dispatches or LIFT_NOLOG_HLE HLE calls, so the run keeps nearly full speed and the
++ * last crumb on the SD bounds the death point. */
++#ifndef LIFT_NOLOG_BLOCKS
++#define LIFT_NOLOG_BLOCKS 10000u
++#endif
++#ifndef LIFT_NOLOG_HLE
++#define LIFT_NOLOG_HLE 50000u
++#endif
++static uint64_t g_nolog_blocks;
++static unsigned g_nolog_hle, g_nolog_n;
++static void nolog_crumb(const char *why, uint64_t block) {
++    g_nolog_hle = lift_hle_calls;
++    printf("LIFT_CRUMB n=%u why=%s blocks=%llu hle=%u last=0x%llx shim=%s slot=%d sp=0x%llx tick=%llu\n",
++           ++g_nolog_n, why, (unsigned long long)g_nolog_blocks, lift_hle_calls, (unsigned long long)block,
++           lift_last_shim ? lift_last_shim : "-", me1_current_slot(),
++           (unsigned long long)(uintptr_t)__builtin_frame_address(0), (unsigned long long)armGetSystemTick());
++    lift_log_flush();
++}
++static void nolog_hle_check(void) {
++#ifndef LIFT_ARMLATE
++    if (lift_hle_calls - g_nolog_hle >= LIFT_NOLOG_HLE) nolog_crumb("hle", 0);
++#endif
++}
++#endif
+ void lift_diag_block(uint64_t block) {
+     int s = me1_current_slot() + 1;
+     if (s < 0 || s >= DIAG_SLOTS) s = DIAG_SLOTS - 1;
+     g_blocks[s]++;
+     g_last_block[s] = block;
++#ifdef LIFT_ARMLATE
++    if (s == 0 && g_blocks[0] == 225000) armed_start(g_blocks[0]);
++#endif
++#ifdef LIFT_NOLOG
++    if (++g_nolog_blocks % LIFT_NOLOG_BLOCKS == 0) nolog_crumb("blk", block);
++#ifndef LIFT_ARMLATE
++    else if (lift_hle_calls - g_nolog_hle >= LIFT_NOLOG_HLE) nolog_crumb("hle", block);
++#endif
++#endif
+     if (g_trace_hle_seen != lift_hle_calls) {
+         g_trace_hle_seen = lift_hle_calls;
+         lift_trace("BLK_AFTER_HLE", "guest", block, (uint64_t)s);
+@@ -380,6 +470,12 @@ void lift_sampler_stop(void) {
+ }
+ 
+ int lift_sampler_start(void) {
++#ifdef LIFT_NOLOG
++    printf("LIFT_NOLOG no sampler, no trace ring; crumbs every %u dispatches / %u HLE\n",
++           LIFT_NOLOG_BLOCKS, LIFT_NOLOG_HLE);
++    lift_log_flush();
++    return 0;
++#endif
+     g_sampler_run = 1;
+     if (R_FAILED(threadCreate(&g_sampler, sampler_main, NULL, NULL, 0x200000, 0x2C, -2))) return -1;
+     return R_SUCCEEDED(threadStart(&g_sampler)) ? 0 : -2;

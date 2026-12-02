@@ -1,0 +1,8 @@
+{
+  "commit": "ddc6940efbe9e5a01dd22f3f3385ce740b06ef5d",
+  "remote_sha": "ddc6940efbe9e5a01dd22f3f3385ce740b06ef5d",
+  "branch": "e2/t1833-strlen",
+  "base": "dcbcc1bc2db2b521dc1c2a4ceeef293b4e28e707",
+  "repo": "/home/icasula/e1-spin-fastpath/src",
+  "source_sha256": "467e285748528b95481e1017991c08c261d531045f710260883608b92213bcec"
+}

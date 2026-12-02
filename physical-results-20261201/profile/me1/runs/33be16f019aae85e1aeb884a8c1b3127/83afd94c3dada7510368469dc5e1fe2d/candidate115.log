@@ -1,0 +1,12 @@
+115 frozen A=0 B=0 robustness2=exact104 evidence=1
+115 copy frozen enabled=0 default=OFF robustness2=exact104
+115 robustness2 support buffer=1 image=1 null=1 requested buffer=1 image=1 null=1 baseline=104
+115 robustness2 device_result=0 effective_buffer=1 effective_image=1
+115 coverage submits=1024 A=0 B=0 preparations=0 kept_retirements=0 arena_rotations=0 barriers=0 invalid_destinations=0
+115 coverage submits=2048 A=0 B=0 preparations=0 kept_retirements=0 arena_rotations=0 barriers=0 invalid_destinations=0
+115 coverage submits=3072 A=0 B=0 preparations=0 kept_retirements=0 arena_rotations=0 barriers=0 invalid_destinations=0
+115 coverage submits=4096 A=0 B=0 preparations=0 kept_retirements=0 arena_rotations=0 barriers=0 invalid_destinations=0
+115 coverage submits=5120 A=0 B=0 preparations=0 kept_retirements=0 arena_rotations=0 barriers=0 invalid_destinations=0
+115 coverage submits=6144 A=0 B=0 preparations=0 kept_retirements=0 arena_rotations=0 barriers=0 invalid_destinations=0
+115 coverage submits=7168 A=0 B=0 preparations=0 kept_retirements=0 arena_rotations=0 barriers=0 invalid_destinations=0
+115 coverage submits=8192 A=0 B=0 preparations=0 kept_retirements=0 arena_rotations=0 barriers=0 invalid_destinations=0

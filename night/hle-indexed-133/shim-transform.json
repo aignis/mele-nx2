@@ -1,0 +1,22 @@
+{
+  "name": "sealed133-hle-index-shim",
+  "script": {
+    "local_path": "/mnt/v/masseffect/wt-e1-native-compose/scripts/t1768/patch.py",
+    "git_path": "scripts/t1768/patch.py"
+  },
+  "inputs": [
+    {
+      "local_path": "/home/icasula/e2-t1476-compose125/runtime/switch/source/sw_libc_shims125.c"
+    }
+  ],
+  "outputs": [
+    "/mnt/v/masseffect/me1-sw2/out/night-20261201/hle-indexed-133/shim.c"
+  ],
+  "command": [
+    "/usr/bin/python3",
+    "/mnt/v/masseffect/wt-e1-native-compose/scripts/t1768/patch.py",
+    "shim",
+    "/home/icasula/e2-t1476-compose125/runtime/switch/source/sw_libc_shims125.c",
+    "/mnt/v/masseffect/me1-sw2/out/night-20261201/hle-indexed-133/shim.c"
+  ]
+}

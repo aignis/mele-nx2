@@ -1,0 +1,11 @@
+{
+  "relr_locations": 116326,
+  "function_pointer_locations": [
+    {
+      "location": "0xb32af28",
+      "target": "0x21fceb4",
+      "relr_relocated": true
+    }
+  ],
+  "contract": "Cold-start loader applies image base to table host pointer via RELR; static entry address is linked-image-relative. No migration of old cached PCs."
+}

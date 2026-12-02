@@ -1,0 +1,359 @@
+{
+  "task": "T1744",
+  "variant_id": "barriers133-stack-dmb",
+  "status": "READY_FOR_PARALLEL_REVIEW_AND_ISA",
+  "utc": "2026-12-01T23:10:59.246861+00:00",
+  "artifacts": {
+    "nro": {
+      "path": "out/139-no-stack-dmb/139-no-stack-dmb-on133-ME1.nro",
+      "sha256": "ccc04f16c15d9a2c51abe3d078c6d60ee007ca3b33d3da069b92c0f2beb82636",
+      "bytes": 189616184
+    },
+    "elf_raw": {
+      "path": "out/139-no-stack-dmb/139-no-stack-dmb-on133-ME1.elf",
+      "sha256": "3348a8c66702ba0ccaa3d8188e78b1acef132688dd8b848218cc75de7fdd9ab3",
+      "bytes": 385995072
+    },
+    "elf_final": {
+      "path": "out/139-no-stack-dmb/139-no-stack-dmb-on133-ME1-nx2.elf",
+      "sha256": "188a4c250c957afba0d243807c080e3617a183051d6eb840b58229c182a9ce23",
+      "bytes": 385995072
+    },
+    "map": {
+      "path": "out/139-no-stack-dmb/139-no-stack-dmb-on133-ME1.map",
+      "sha256": "aff8378f9e4963804f722b50b751dbdb4487a696ca2a3e7f2883fcc07f423c0c",
+      "bytes": 29343641
+    },
+    "nacp": {
+      "path": "out/139-no-stack-dmb/139-no-stack-dmb-on133-ME1.nacp",
+      "sha256": "4d6c52fac33aa0e2ba81b6d82cd1614d5c4f939ffd276a07a88e0ffa009f19a4",
+      "bytes": 16384
+    }
+  },
+  "transformed_corpus_objects": 458,
+  "total_dmb_to_nop": 374824,
+  "checks": {
+    "transformation_receipts": "PASS",
+    "exact_133_load_order_554": "PASS",
+    "clean_link": "PASS",
+    "check_nro": "PASS",
+    "e1_validation_incorporated": {
+      "qemu": {
+        "task": "T1730 (Pruebas funcionales QEMU por variante)",
+        "variant_id": "barriers133-stack-dmb",
+        "executed_utc": "2026-12-01T22:39:06Z",
+        "inherited_from_t837": false,
+        "tool": "/usr/bin/qemu-aarch64-static",
+        "compiler": "/usr/bin/aarch64-linux-gnu-gcc",
+        "status": "PASS_FUNCTIONAL_QEMU_SINGLE_AND_MT_SMOKE",
+        "stats": {
+          "functional_cases_passed": 24,
+          "functional_cases_failed": 0,
+          "mutant_detected": 1,
+          "priv_stack_anomalies": 0,
+          "lse_counter": 8192,
+          "lse_expected": 8192,
+          "acqrel_mp_anomalies": 0
+        },
+        "real_fragments_tested": [
+          {
+            "object": "code_000.o",
+            "sec_offset": "0x5c2c",
+            "category": "uncond_stack_rbp_proven_sub",
+            "kind": "load_dmb_ishld",
+            "orig_words": [
+              "0xf8706b98",
+              "0xd50339bf"
+            ],
+            "trans_words": [
+              "0xf8706b98",
+              "0xd503201f"
+            ]
+          },
+          {
+            "object": "code_001.o",
+            "sec_offset": "0x10f10",
+            "category": "uncond_stack_rbp_proven_sub",
+            "kind": "dmb_ish_store",
+            "orig_words": [
+              "0xd5033bbf",
+              "0xf8306b95"
+            ],
+            "trans_words": [
+              "0xd503201f",
+              "0xf8306b95"
+            ]
+          },
+          {
+            "object": "code_002.o",
+            "sec_offset": "0x3f4",
+            "category": "uncond_stack_rbp_proven_sub",
+            "kind": "load_dmb_ishld",
+            "orig_words": [
+              "0x38706b90",
+              "0xd50339bf"
+            ],
+            "trans_words": [
+              "0x38706b90",
+              "0xd503201f"
+            ]
+          },
+          {
+            "object": "code_003.o",
+            "sec_offset": "0x654",
+            "category": "uncond_stack_rbp_proven_sub",
+            "kind": "dmb_ish_store",
+            "orig_words": [
+              "0xd5033bbf",
+              "0x78306b91"
+            ],
+            "trans_words": [
+              "0xd503201f",
+              "0x78306b91"
+            ]
+          },
+          {
+            "object": "code_004.o",
+            "sec_offset": "0x1fc",
+            "category": "uncond_stack_rbp_proven_sub",
+            "kind": "load_dmb_ishld",
+            "orig_words": [
+              "0xf8706b90",
+              "0xd50339bf"
+            ],
+            "trans_words": [
+              "0xf8706b90",
+              "0xd503201f"
+            ]
+          },
+          {
+            "object": "code_005.o",
+            "sec_offset": "0x2874",
+            "category": "uncond_stack_rbp_proven_sub",
+            "kind": "dmb_ish_store",
+            "orig_words": [
+              "0xd5033bbf",
+              "0xf8306b96"
+            ],
+            "trans_words": [
+              "0xd503201f",
+              "0xf8306b96"
+            ]
+          },
+          {
+            "object": "code_006.o",
+            "sec_offset": "0x18c",
+            "category": "uncond_stack_rbp_proven_sub",
+            "kind": "load_dmb_ishld",
+            "orig_words": [
+              "0xf8706b95",
+              "0xd50339bf"
+            ],
+            "trans_words": [
+              "0xf8706b95",
+              "0xd503201f"
+            ]
+          },
+          {
+            "object": "code_007.o",
+            "sec_offset": "0x3d0",
+            "category": "uncond_stack_rbp_proven_sub",
+            "kind": "dmb_ish_store",
+            "orig_words": [
+              "0xd5033bbf",
+              "0xb8306b98"
+            ],
+            "trans_words": [
+              "0xd503201f",
+              "0xb8306b98"
+            ]
+          },
+          {
+            "object": "code_008.o",
+            "sec_offset": "0xec",
+            "category": "uncond_stack_rbp_proven_sub",
+            "kind": "load_dmb_ishld",
+            "orig_words": [
+              "0xf8706b8e",
+              "0xd50339bf"
+            ],
+            "trans_words": [
+              "0xf8706b8e",
+              "0xd503201f"
+            ]
+          },
+          {
+            "object": "code_009.o",
+            "sec_offset": "0x550",
+            "category": "uncond_stack_rbp_proven_sub",
+            "kind": "load_dmb_ishld",
+            "orig_words": [
+              "0xf8706b96",
+              "0xd50339bf"
+            ],
+            "trans_words": [
+              "0xf8706b96",
+              "0xd503201f"
+            ]
+          },
+          {
+            "object": "code_010.o",
+            "sec_offset": "0x190",
+            "category": "uncond_stack_rbp_proven_sub",
+            "kind": "dmb_ish_store",
+            "orig_words": [
+              "0xd5033bbf",
+              "0xf8306b93"
+            ],
+            "trans_words": [
+              "0xd503201f",
+              "0xf8306b93"
+            ]
+          },
+          {
+            "object": "code_011.o",
+            "sec_offset": "0x158",
+            "category": "uncond_stack_rbp_proven_sub",
+            "kind": "dmb_ish_store",
+            "orig_words": [
+              "0xd5033bbf",
+              "0xf8306b89"
+            ],
+            "trans_words": [
+              "0xd503201f",
+              "0xf8306b89"
+            ]
+          }
+        ],
+        "offsets_tested_per_fragment": [
+          "0x40 (aligned)",
+          "0x3d (16B-crossing unaligned)"
+        ],
+        "limits": [
+          "qemu-aarch64-static on x86-64 host executes under host TSO and does NOT expose ARMv8 weak-memory reorderings; functional equivalence PASS does not certify physical ARMv8 weak-ordering safety."
+        ]
+      },
+      "ordering": {
+        "task": "T1730 (Banco de concurrencia, orden y escape de pila - stack)",
+        "variant_id": "barriers133-stack-dmb",
+        "executed_utc": "2026-12-01T22:39:06Z",
+        "inherited_from_t837": false,
+        "qemu_mt_checks": {
+          "private_stack_2threads_x_4096": {
+            "anomalies": 0,
+            "status": "PASS"
+          },
+          "lse_ldaddal_2threads_x_4096": {
+            "observed": 8192,
+            "expected": 8192,
+            "status": "PASS"
+          },
+          "acqrel_ldapr_stlr_mp_4096": {
+            "anomalies": 0,
+            "status": "PASS"
+          }
+        },
+        "architectural_arm64_memory_order_assessment": {
+          "private_non_escaping_stack_frames": "SAFE_ARCHITECTURALLY (single-thread program order preserved by ARMv8; no cross-thread observer)",
+          "escaping_stack_slot_pointers_lea_shared_across_threads": "WEAKENED_RISK_EXPLICIT (removing DMB on [rbp-disp] weakens ordering if a guest function takes &local via LEA and shares that stack address with another thread without an intervening release/LSE/HLE barrier; static RBP-invariance proves stack-frame addressing, NOT absence of escape)",
+          "unproven_or_clobbered_rbp_accesses_25735": "CONSERVED_UNMODIFIED (excluded from stack variant)",
+          "indexed_stack_base_accesses_2525": "CONSERVED_UNMODIFIED (excluded from stack variant)",
+          "tso_diamond_aligned_and_unaligned_1474760": "CONSERVED_UNMODIFIED",
+          "standalone_x86_fences_and_other_106119": "CONSERVED_UNMODIFIED",
+          "runtime_indirect_dispatch_4_dmb": "CONSERVED_UNMODIFIED",
+          "lse_atomics_and_acqrel_ldst": "CONSERVED_UNMODIFIED"
+        },
+        "gate_verdict": "PASS_OBJECT_PACKAGE_WITH_DOCUMENTED_STACK_ESCAPE_LIMIT",
+        "limits": [
+          "Static RBP-invariance does not prove zero stack-slot escape (lea) across threads.",
+          "QEMU user-mode on x86-64 cannot manifest ARMv8 weak reorderings; physical Switch 2 validation is required before promoting any NRO."
+        ]
+      },
+      "independent_verify": {
+        "task": "T1730 (Verificador independiente binario DMB->NOP)",
+        "variant_id": "barriers133-stack-dmb",
+        "verified_utc": "2026-12-01T22:38:17Z",
+        "status": "PASS",
+        "verified_transformed_objects": 458,
+        "verified_unchanged_objects": 8,
+        "total_corpus_objects_accounted": 466,
+        "total_patches_verified": 374824,
+        "total_transformed_bytes_checked": 393784208,
+        "unauthorized_byte_diffs": 0,
+        "relocation_collisions": 0,
+        "non_dmb_words_modified": 0,
+        "headers_symbols_relocs_preserved_exact": true,
+        "transform_receipts_sha256": "8c5a4e42e33ed3989fd88947881a9b08eb59e15826f671a9b6437758151b7c49",
+        "offsets_manifest_sha256": "ea5d0dd9ab2cdb79797287d2563abbbb16bc5ca0195144e28adb52371302bb2a"
+      },
+      "frozen_package": {
+        "transform_receipts": {
+          "path": "/mnt/v/masseffect/me1-sw2/out/barriers133/stack/transform-receipts.json",
+          "sha256": "8c5a4e42e33ed3989fd88947881a9b08eb59e15826f671a9b6437758151b7c49"
+        },
+        "offsets_manifest": {
+          "path": "/mnt/v/masseffect/me1-sw2/out/barriers133/stack/offsets.tsv.gz",
+          "sha256": "ea5d0dd9ab2cdb79797287d2563abbbb16bc5ca0195144e28adb52371302bb2a"
+        },
+        "independent_verify": {
+          "path": "/mnt/v/masseffect/me1-sw2/out/barriers133/stack/verify-result.json",
+          "sha256": "aaf29598dbd33f9b72dcc3fc3058fd28d5d0b0f90fa70d93d40a55c6c7118d2d"
+        },
+        "qemu_tests": {
+          "path": "/mnt/v/masseffect/me1-sw2/out/barriers133/stack/qemu-tests.json",
+          "sha256": "5727123630303d7fc603aebe2e2caa95a27800c8d142f171c7a4ce36a59ccf00"
+        },
+        "concurrency_litmus": {
+          "path": "/mnt/v/masseffect/me1-sw2/out/barriers133/stack/concurrency-litmus.json",
+          "sha256": "671faf1312148ae134f4ff7adcb123620b755e2d925333510523537c4aaaad03"
+        }
+      }
+    },
+    "provenance": "PARTIAL_TRANSFORMATION_RECEIPT_PLUS_INHERITED_HASH",
+    "effective_wrapper_consumers": "PASS",
+    "executable_delta_only_declared_DMB_to_NOP": "PASS"
+  },
+  "delivery_classification": "PARTIAL_DIAGNOSTIC",
+  "startup_risk": "Unmeasured on Horizon; stack escape ordering risk",
+  "gates": {
+    "review": "PENDING",
+    "isa": "PASS_DERIVED_EXECUTABLE_COMPARISON",
+    "ftp": false,
+    "startup": "BLOCKED_PENDING_REVIEW"
+  },
+  "wrapper_proof": "out/139-no-stack-dmb/wrapper-consumers.json",
+  "integration_reference": {
+    "repository": "/home/icasula/e1-spin-fastpath/src",
+    "ref": "integration/me1",
+    "commit": "dcbcc1bc2db2b521dc1c2a4ceeef293b4e28e707",
+    "method": "exact frozen 133 effective link template and inputs; no source compilation"
+  },
+  "thor_protocol": {
+    "text": "out/t976/PROTOCOL.txt",
+    "normative": "out/t976/protocol.json",
+    "latest_AA_policy": "out/thor-frame-aa-20261129/preregistration.json",
+    "requirements": [
+      "Existing authorized ADB and deployed guest/resources; no installation performed",
+      "New complete AA calibration, frozen identity/policy/hash and thermal state",
+      "Exact principal thread lifetime CPU boundaries 30->150; sealed capture, no guest fault",
+      "8 candidate pairs AB/BA repeated four times; isolated run, no concurrent benchmark/profiler/debugger",
+      "CPU ratio and paired CI must satisfy frozen G=max(0.15,3*N); bank result is not Switch FPS",
+      "No game/menu controller injection accreditation provided by this offline protocol"
+    ]
+  },
+  "upload_blockers": [
+    "startup non-code delta review pending",
+    "independent review pending",
+    "quota selection pending"
+  ],
+  "decision_767": "Measurement candidate: defensible >=5% estimate is not an upload gate for 139/140/141",
+  "input_recipe": {
+    "path": "out/barriers133/compose-stack.json",
+    "sha256": "2eed425cab0b601a31abac3735e25d591e2d87f25e09e83ac4ad4513222349de"
+  },
+  "preserved_archives_manifest": "out/139-no-stack-dmb/link-inputs/preserved-archives.json",
+  "rejected_attempt": "out/139-no-stack-dmb/rejected-t1733",
+  "link_options_comparison": "out/139-no-stack-dmb/link-options-comparison.json",
+  "startup_dossier": "out/139-no-stack-dmb/startup-dossier.json",
+  "isa_receipt": "out/139-no-stack-dmb/isa.json"
+}

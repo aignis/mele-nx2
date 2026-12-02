@@ -1,0 +1,92 @@
+{
+  "task": "T1786",
+  "status": "RESEARCH_COMPLETE_NO_CANDIDATE_WITHOUT_MAIN_THREAD_EVIDENCE",
+  "delivery": "out\\night-20261201\\audio-lock-recipe.json",
+  "conclusion": "No se acredita sacar decodificacion de un lock como mejora del principal. PCM AudioOut ya se convierte fuera del lock; Audio3d conserva serializacion real durante mezcla y envio, pero falta demostrar espera del principal.",
+  "identity": {
+    "reference": "out/night-20261201/N02-indirect-counter/verification.json",
+    "inheritance": "N02 <- 139 <- 133; base-133-manifest.json y receipt 133; solo dispatch y corpus de barreras cambian",
+    "object_directory": "/tmp/me1-build/t1763-N02",
+    "object_sha256": {
+      "lift_audio3d.o": "169df5b13fa4c31ced32828666f07a603fab28833a66cb8931fd531aa2906a5d",
+      "lift_audio_sw2.o": "e60860619286eb98cf5cfc974e23c6a6b35f536dcf3d59e44f39f9a9256cbbf3",
+      "lift_hle_io.o": "5166ede20545f595779da266b9f4549833c141b2e39ffd2475e5b187e19b5c2f",
+      "sw_libc_shims.o": "62920b28d275d58d3aef323ceb23bf3c979ace8ad924c171355e7aabf4ce5570"
+    },
+    "method": "Hashes de objetos conservados contrastados con receipt 133; DWARF identifica proveedores; relocaciones CALL26 verifican llamadas y mutex. Las fuentes historicas actuales no sustituyen un recibo de compilacion completo."
+  },
+  "providers": [
+    {
+      "source": "/home/icasula/e1-t948-audio3d-abi/runtime/switch/source/lift_audio3d.cpp",
+      "sha256": "d80960c8c5126b5e22b7d8aac1a5d577cff9c759bfdd3d5c09636c273994c042",
+      "git_equivalent": "dcbcc1bc:runtime/switch/source/lift_audio3d.cpp",
+      "evidence": "30-34 mutex global; 63 Close; 71 Advance; 73-75 Push; 89-92 BedWrite; 18 native output"
+    },
+    {
+      "source": "/home/icasula/e1-t948-audio3d-abi/runtime/switch/source/lift_audio3d_upstream.inc",
+      "sha256": "a64c07c825ceca4c62d018f5badf95fe938d2db2ae1fe0dd142539d407d02a75",
+      "git_equivalent": "dcbcc1bc:runtime/switch/source/lift_audio3d_upstream.inc",
+      "evidence": "196-230 copia PCM propia; 569-722 mezcla consume y libera PCM; 725-746 Advance invoca mezcla; 748+ Close libera colas; 1146-1160 Push extrae frame bajo port.mutex y envia fuera de ese mutex interno, pero dentro del global"
+    },
+    {
+      "source": "/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_hle_io.c",
+      "sha256": "a7d2924c1694b1bab9329beb45b79ddf39f9befbeb0876cccc741a74c46fe2f2",
+      "git_equivalent": "dcbcc1bc:runtime/switch/source/lift_hle_io.c",
+      "evidence": "108-129 AudioActions copia metadatos/volumen, conserva puntero PCM; 842-849 desbloquea IO antes de ejecutar; 865-866 enruta Audio3d; 874-884 copia puerto y libera IO antes de submit"
+    },
+    {
+      "source": "/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_audio_sw2.c",
+      "sha256": "0206fae2fad11c060cdd244162fa8056448ded3457da23f24fdee76daa3b3551",
+      "evidence": "178 convierte PCM antes de mutexTryLock 183 y ring_push 184; worker consume anillos y mezcla PCM para audout",
+      "warning": "No es identico a dcbcc1bc: no usar lineas del HEAD como fuente efectiva."
+    }
+  ],
+  "old_fix": {
+    "composition": "b68c1e180e15ae4879526ad1be4fdac1b6777695",
+    "implementation_commits": [
+      "401f869f7",
+      "f028f7184"
+    ],
+    "meaning": "Audio3d sale de misc_service_lock, evita inversion misc->IO4. No elimina audio3d_mutex. No reabrir ni presentar como mejora nueva."
+  },
+  "execution": {
+    "AudioOut_conversion": "Sincrona en hilo llamador HLE; worker nativo consume PCM, no acredita decodificador comprimido.",
+    "Audio3d_mix": "Sincrona en llamador de PortAdvance o caminos Flush; no se deriva automaticamente que sea principal.",
+    "shared_locks": "io_lock compartido con Pad/IME se libera antes del sink. audio3d_mutex comparte todas llamadas Audio3d y puede retenerse durante backpressure. producer_mutex cubre push al anillo, no conversion.",
+    "observed": "No se ha acreditado en un run 133 que el principal llame Audio3d o espere audio3d_mutex; imports, mapa y CALL26 solo prueban enlace/rutas estaticas.",
+    "Bink": "No se ha trazado aqui el decodificador guest comprimido ni sus mutex guest; no se atribuye al worker audout ni se afirma ausencia de contencion."
+  },
+  "reuse": {
+    "implementation": "AudioActions existente y extraccion de frame propia en PortPush son patrones locales reutilizables; no copiar un decoder externo.",
+    "license": "Audio3d y lift_audio_core declaran GPL-2.0-or-later; proveedor integrado con bancos locales, sin recomendacion de codigo externo.",
+    "existing_banks": [
+      "tests/e2_audio/test_hle.c",
+      "tests/e2_audio/test_worker.c",
+      "tests/e2_session/io_audio_driver.c"
+    ],
+    "external_gain_used": false
+  },
+  "bounded_change": {
+    "decision": "NO_IMPLEMENT_NOW",
+    "prerequisite": "Correlacionar timing HLE existente con slot/TID principal, propietario y tiempo de espera del mutex; separar CPU de conversion/mezcla y espera de playback.",
+    "if_confirmed": "Piloto solo envio Audio3d fuera del mutex global mediante accion con propiedad exclusiva del frame y referencia estable al puerto/generacion. No mover mezcla y envio a la vez.",
+    "lifetime_requirements": [
+      "No conservar referencias a state->ports tras unlock sin pin/refcount y generacion.",
+      "Close/Terminate espera acciones en vuelo o cancela sin cerrar/reutilizar handle antes de completar.",
+      "Frame y buffer mantienen propiedad unica hasta terminar submit; flush/close no liberan dos veces.",
+      "Conservar orden, queue_depth, modo blocking/async, errores y backpressure; manejar fallo de apertura/cierre."
+    ],
+    "work_reduction": "Unlock solo puede reducir espera concurrente; no elimina CPU de mezcla ni decodificacion."
+  },
+  "required_bank": [
+    "Baseline OFF identico; PCM S16/float multicanal y volumen byte a byte; orden de frames y errores.",
+    "Sink detenido con barrera controlada: hilo A Push bloqueado; hilo B QueueLevel/BedWrite/Close/Terminate; demostrar progreso permitido y lifetime seguro.",
+    "Close/reopen mismo ID durante envio; fallo device open/output; queue full; flush; reset; sanitizers y ausencia de doble free/UAF/deadlock.",
+    "Dos puertos y varios productores; medir wait/hold por slot y comparar principal en escenario real antes de candidata de rendimiento."
+  ],
+  "limits": [
+    "No implementacion, compilacion, ejecucion de bancos ni consola.",
+    "Ninguna ganancia fisica acreditada.",
+    "Investigacion de audio independiente de hash/flags; no se completa ABI FIOS del objetivo previo."
+  ]
+}

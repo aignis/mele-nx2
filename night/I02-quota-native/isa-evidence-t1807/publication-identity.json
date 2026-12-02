@@ -1,0 +1,12 @@
+{
+  "task": "T1807",
+  "branch": "entrega/t1807-i02-isa",
+  "commit": "0d3a26d931d17cdbb900ba7c953dedcc38877859",
+  "remote_sha": "0d3a26d931d17cdbb900ba7c953dedcc38877859",
+  "isa_sha256": "f9d8db0aadb39eb1e211f292d26066d8564694617e63d86d5b5263e17d93e7dc",
+  "utc": "2026-12-02T01:57:43.602061+00:00",
+  "disk_free": {
+    "C": 286616195072,
+    "V": 335066955776
+  }
+}

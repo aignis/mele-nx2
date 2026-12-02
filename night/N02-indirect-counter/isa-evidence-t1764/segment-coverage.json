@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "executable_segments": [
+    {
+      "address": "0x0",
+      "bytes": 181284200,
+      "words": 45321050,
+      "sections": [
+        ".text",
+        ".init",
+        ".plt",
+        ".fini"
+      ],
+      "section_words": 45321050,
+      "padding_words": 0,
+      "padding_only_zero_or_A64_NOP": true
+    }
+  ],
+  "all_executable_segments_covered_by_audited_sections_and_padding": true,
+  "metadata130_absent": true,
+  "candidate_modified": false,
+  "physical_validation": false
+}

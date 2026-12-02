@@ -1,0 +1,17 @@
+{
+  "decoded_words": 1287,
+  "executable_sections": [
+    "Disassembly of section .text.host_shim_hit:",
+    "Disassembly of section .text.lift_patch_imports:",
+    "Disassembly of section .text.lift_placeholder_hit:",
+    "Disassembly of section .text.lift_terminal_resolve_fast:",
+    "Disassembly of section .text.me1_diag_block:",
+    "Disassembly of section .text.me1_dispatch_external_c:",
+    "Disassembly of section .text.recomp_note_target:"
+  ],
+  "mode": "full llvm-objdump -d; no symbol/address filter",
+  "elf": "/mnt/v/masseffect/me1-sw2/out/night-20261201/fast-strlen/ON/lift_dispatch.o",
+  "prohibited": [],
+  "observed_sme_sve": [],
+  "note": "Compare guarded libgcc and unwinder cntd instructions against accepted 08; five unwinder cntd have no proven guard."
+}

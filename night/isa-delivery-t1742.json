@@ -1,0 +1,40 @@
+{
+  "task": "T1742 (ISA de barreras enlazadas)",
+  "utc": "2026-12-01T23:06:06.517313+00:00",
+  "repository": "me1-sw2",
+  "commit": "5900a2e4fa94400b5c5a7fa18d3109bc7b8e7977",
+  "branches": [
+    "e1/t1742-isa139140",
+    "entrega/1742-isa139140"
+  ],
+  "push_verified": true,
+  "packages": [
+    {
+      "path": "out/139-no-stack-dmb/isa-final.json",
+      "sha256": "e0cf785b1291425bfa6b26e39331c06b60d27fdb4f1d533a49b505653d56c182",
+      "status": "PASS_ISA_ONLY",
+      "delivery_ready": false
+    },
+    {
+      "path": "out/140-no-corpus-dmb/isa-final.json",
+      "sha256": "3a2dfd1eb7fa1f6e78e5016045229f76c6c986c9936cd973089129a08c9794aa",
+      "status": "PASS_ISA_ONLY",
+      "delivery_ready": false
+    }
+  ],
+  "blocking_action": "E2: relink restoring --wrap=pthread_create,--wrap=nvIoctl,--wrap=nvIoctl2 before FTP; current ISA PASS is tied to current hashes only. Preserve candidates/evidence.",
+  "checkpoint142": {
+    "commit": "75807b293c823f16fb0a861cda66e37941bfc67c",
+    "branch": "e1/t1736-lifter142",
+    "remote": "https://github.com/aignis/PS4Recomp.git",
+    "push_verified": true,
+    "recipe": "out/night-20261201/142/compose-recipe.json",
+    "ready": false
+  },
+  "no_cleanup": true,
+  "no_compile_link_or_ftp_in_1742": true,
+  "disk_free_bytes": {
+    "C": 288953487360,
+    "V": 357623660544
+  }
+}

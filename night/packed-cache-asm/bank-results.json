@@ -1,0 +1,458 @@
+{
+  "task": "T1841",
+  "status": "PASS_QEMU_BOUNDED",
+  "tests": [
+    {
+      "name": "compile-OFF",
+      "command": [
+        "python3",
+        "/mnt/v/masseffect/wt-e1-native-compose/scripts/compile_with_receipt.py",
+        "--object",
+        "/tmp/me1-build/t1841/OFF.o",
+        "--output-receipt",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-asm/OFF.receipt.json",
+        "--source-repo",
+        "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869",
+        "--source-commit",
+        "8b037f00bb0d46a1db3b119f24b0446159a79055",
+        "--source",
+        "scripts/t1841/candidate.S=/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/t1841/candidate.S",
+        "--header",
+        "scripts/t1841/guest_context_asm.h=/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/t1841/guest_context_asm.h",
+        "--",
+        "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-O2",
+        "-ffunction-sections",
+        "-mcpu=cortex-a78c+crypto",
+        "-mtp=soft",
+        "-fPIE",
+        "-D__SWITCH__",
+        "-DLIFT_INDIRECT_CACHE",
+        "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/t1841",
+        "-DLIFT_INDIRECT_PACKED_CACHE=0",
+        "-c",
+        "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/t1841/candidate.S",
+        "-o",
+        "/tmp/me1-build/t1841/OFF.o"
+      ],
+      "rc": 0
+    },
+    {
+      "name": "isa-OFF",
+      "command": [
+        "python3",
+        "/mnt/v/masseffect/me1-sw2/out/isa-candidate-runner/templates/audit.py",
+        "/tmp/me1-build/t1841/OFF.o",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-asm/OFF.isa.json"
+      ],
+      "rc": 0
+    },
+    {
+      "name": "dump-parent.text",
+      "command": [
+        "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-objcopy",
+        "--dump-section",
+        ".text=/tmp/me1-build/t1841/parent.text",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/quota-native/bare_dispatch_guest.o",
+        "/tmp/me1-build/t1841/parent-copy.o"
+      ],
+      "rc": 0
+    },
+    {
+      "name": "dump-off.text",
+      "command": [
+        "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-objcopy",
+        "--dump-section",
+        ".text=/tmp/me1-build/t1841/off.text",
+        "/tmp/me1-build/t1841/OFF.o",
+        "/tmp/me1-build/t1841/off-copy.o"
+      ],
+      "rc": 0
+    },
+    {
+      "name": "dump-parent.bss",
+      "command": [
+        "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-objcopy",
+        "--dump-section",
+        ".bss=/tmp/me1-build/t1841/parent.bss",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/quota-native/bare_dispatch_guest.o",
+        "/tmp/me1-build/t1841/parent-copy.o"
+      ],
+      "rc": 0
+    },
+    {
+      "name": "dump-off.bss",
+      "command": [
+        "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-objcopy",
+        "--dump-section",
+        ".bss=/tmp/me1-build/t1841/off.bss",
+        "/tmp/me1-build/t1841/OFF.o",
+        "/tmp/me1-build/t1841/off-copy.o"
+      ],
+      "rc": 0
+    },
+    {
+      "name": "compile-ON",
+      "command": [
+        "python3",
+        "/mnt/v/masseffect/wt-e1-native-compose/scripts/compile_with_receipt.py",
+        "--object",
+        "/tmp/me1-build/t1841/ON.o",
+        "--output-receipt",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-asm/ON.receipt.json",
+        "--source-repo",
+        "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869",
+        "--source-commit",
+        "8b037f00bb0d46a1db3b119f24b0446159a79055",
+        "--source",
+        "scripts/t1841/candidate.S=/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/t1841/candidate.S",
+        "--header",
+        "scripts/t1841/guest_context_asm.h=/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/t1841/guest_context_asm.h",
+        "--",
+        "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-O2",
+        "-ffunction-sections",
+        "-mcpu=cortex-a78c+crypto",
+        "-mtp=soft",
+        "-fPIE",
+        "-D__SWITCH__",
+        "-DLIFT_INDIRECT_CACHE",
+        "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/t1841",
+        "-DLIFT_INDIRECT_PACKED_CACHE=1",
+        "-c",
+        "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/t1841/candidate.S",
+        "-o",
+        "/tmp/me1-build/t1841/ON.o"
+      ],
+      "rc": 0
+    },
+    {
+      "name": "isa-ON",
+      "command": [
+        "python3",
+        "/mnt/v/masseffect/me1-sw2/out/isa-candidate-runner/templates/audit.py",
+        "/tmp/me1-build/t1841/ON.o",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-asm/ON.isa.json"
+      ],
+      "rc": 0
+    },
+    {
+      "name": "dump-parent.text",
+      "command": [
+        "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-objcopy",
+        "--dump-section",
+        ".text=/tmp/me1-build/t1841/parent.text",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/quota-native/bare_dispatch_guest.o",
+        "/tmp/me1-build/t1841/parent-copy.o"
+      ],
+      "rc": 0
+    },
+    {
+      "name": "dump-off.text",
+      "command": [
+        "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-objcopy",
+        "--dump-section",
+        ".text=/tmp/me1-build/t1841/off.text",
+        "/tmp/me1-build/t1841/OFF.o",
+        "/tmp/me1-build/t1841/off-copy.o"
+      ],
+      "rc": 0
+    },
+    {
+      "name": "dump-parent.bss",
+      "command": [
+        "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-objcopy",
+        "--dump-section",
+        ".bss=/tmp/me1-build/t1841/parent.bss",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/quota-native/bare_dispatch_guest.o",
+        "/tmp/me1-build/t1841/parent-copy.o"
+      ],
+      "rc": 0
+    },
+    {
+      "name": "dump-off.bss",
+      "command": [
+        "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-objcopy",
+        "--dump-section",
+        ".bss=/tmp/me1-build/t1841/off.bss",
+        "/tmp/me1-build/t1841/OFF.o",
+        "/tmp/me1-build/t1841/off-copy.o"
+      ],
+      "rc": 0
+    },
+    {
+      "name": "build-state-a",
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-static",
+        "-no-pie",
+        "-O2",
+        "-pthread",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-DME1_HOST_BENCH",
+        "-DLIFT_INDIRECT_CACHE",
+        "-DLIFT_INDIRECT_PACKED_CACHE=1",
+        "-I/home/icasula/e1-t1446-terminal-runtime/runtime/switch/source",
+        "-I/home/icasula/e1-t1446-terminal-runtime/runtime/bare",
+        "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/t1841",
+        "-I/mnt/v/masseffect/me1-sw2/out/night-20261201/quota-native",
+        "-I/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-asm/state.c",
+        "/home/icasula/e1-t1446-terminal-runtime/runtime/bare/guest_context.c",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/quota-native/context.S",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-asm/state.S",
+        "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/t1841/candidate.S",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hash/dispatch_gen.o",
+        "-Wl,--gc-sections",
+        "-o",
+        "/tmp/me1-build/t1841/state-a"
+      ],
+      "rc": 0
+    },
+    {
+      "name": "state-a",
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/tmp/me1-build/t1841/state-a"
+      ],
+      "rc": 0
+    },
+    {
+      "name": "build-state-0",
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-static",
+        "-no-pie",
+        "-O2",
+        "-pthread",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-DME1_HOST_BENCH",
+        "-DLIFT_INDIRECT_CACHE",
+        "-DLIFT_INDIRECT_PACKED_CACHE=1",
+        "-I/home/icasula/e1-t1446-terminal-runtime/runtime/switch/source",
+        "-I/home/icasula/e1-t1446-terminal-runtime/runtime/bare",
+        "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/t1841",
+        "-I/mnt/v/masseffect/me1-sw2/out/night-20261201/quota-native",
+        "-I/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-asm/state.c",
+        "/home/icasula/e1-t1446-terminal-runtime/runtime/bare/guest_context.c",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/quota-native/context.S",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-asm/state.S",
+        "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/t1841/candidate.S",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hash/dispatch_gen.o",
+        "-Wl,--gc-sections",
+        "-o",
+        "/tmp/me1-build/t1841/state-0"
+      ],
+      "rc": 0
+    },
+    {
+      "name": "state-0",
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/tmp/me1-build/t1841/state-0"
+      ],
+      "rc": 0
+    },
+    {
+      "name": "build-state-f",
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-static",
+        "-no-pie",
+        "-O2",
+        "-pthread",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-DME1_HOST_BENCH",
+        "-DLIFT_INDIRECT_CACHE",
+        "-DLIFT_INDIRECT_PACKED_CACHE=1",
+        "-I/home/icasula/e1-t1446-terminal-runtime/runtime/switch/source",
+        "-I/home/icasula/e1-t1446-terminal-runtime/runtime/bare",
+        "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/t1841",
+        "-I/mnt/v/masseffect/me1-sw2/out/night-20261201/quota-native",
+        "-I/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-asm/state.c",
+        "/home/icasula/e1-t1446-terminal-runtime/runtime/bare/guest_context.c",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/quota-native/context.S",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-asm/state.S",
+        "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/t1841/candidate.S",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hash/dispatch_gen.o",
+        "-Wl,--gc-sections",
+        "-o",
+        "/tmp/me1-build/t1841/state-f"
+      ],
+      "rc": 0
+    },
+    {
+      "name": "state-f",
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/tmp/me1-build/t1841/state-f"
+      ],
+      "rc": 0
+    },
+    {
+      "name": "build-state-5",
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-static",
+        "-no-pie",
+        "-O2",
+        "-pthread",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-DME1_HOST_BENCH",
+        "-DLIFT_INDIRECT_CACHE",
+        "-DLIFT_INDIRECT_PACKED_CACHE=1",
+        "-I/home/icasula/e1-t1446-terminal-runtime/runtime/switch/source",
+        "-I/home/icasula/e1-t1446-terminal-runtime/runtime/bare",
+        "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/t1841",
+        "-I/mnt/v/masseffect/me1-sw2/out/night-20261201/quota-native",
+        "-I/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-asm/state.c",
+        "/home/icasula/e1-t1446-terminal-runtime/runtime/bare/guest_context.c",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/quota-native/context.S",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-asm/state.S",
+        "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/t1841/candidate.S",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hash/dispatch_gen.o",
+        "-Wl,--gc-sections",
+        "-o",
+        "/tmp/me1-build/t1841/state-5"
+      ],
+      "rc": 0
+    },
+    {
+      "name": "state-5",
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/tmp/me1-build/t1841/state-5"
+      ],
+      "rc": 0
+    },
+    {
+      "name": "build-routes",
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-static",
+        "-no-pie",
+        "-O2",
+        "-pthread",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-DME1_HOST_BENCH",
+        "-DLIFT_INDIRECT_CACHE",
+        "-DLIFT_INDIRECT_PACKED_CACHE=1",
+        "-I/home/icasula/e1-t1446-terminal-runtime/runtime/switch/source",
+        "-I/home/icasula/e1-t1446-terminal-runtime/runtime/bare",
+        "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/t1841",
+        "-I/mnt/v/masseffect/me1-sw2/out/night-20261201/quota-native",
+        "-I/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath",
+        "-Wl,-Ttext-segment=0x50000000",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/quota-native/routes.c",
+        "/home/icasula/e1-t1446-terminal-runtime/runtime/bare/guest_context.c",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/routes-fixture.S",
+        "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/t1841/candidate.S",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hash/dispatch_gen.o",
+        "-Wl,--gc-sections",
+        "-o",
+        "/tmp/me1-build/t1841/routes"
+      ],
+      "rc": 0
+    },
+    {
+      "name": "routes-OFF",
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/tmp/me1-build/t1841/routes"
+      ],
+      "rc": 0
+    },
+    {
+      "name": "routes-ON",
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/tmp/me1-build/t1841/routes",
+        "on"
+      ],
+      "rc": 0
+    },
+    {
+      "name": "build-software-flags",
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-static",
+        "-no-pie",
+        "-O2",
+        "-pthread",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-DME1_HOST_BENCH",
+        "-DLIFT_INDIRECT_CACHE",
+        "-DLIFT_INDIRECT_PACKED_CACHE=1",
+        "-I/home/icasula/e1-t1446-terminal-runtime/runtime/switch/source",
+        "-I/home/icasula/e1-t1446-terminal-runtime/runtime/bare",
+        "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/t1841",
+        "-I/mnt/v/masseffect/me1-sw2/out/night-20261201/quota-native",
+        "-I/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath",
+        "-Wl,-Ttext-segment=0x50000000",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/quota-native/software-flags.c",
+        "/home/icasula/e1-t1446-terminal-runtime/runtime/bare/guest_context.c",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/quota-native/context.S",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/cache-fixture.S",
+        "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/t1841/candidate.S",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hash/dispatch_gen.o",
+        "-Wl,--gc-sections",
+        "-o",
+        "/tmp/me1-build/t1841/software-flags"
+      ],
+      "rc": 0
+    },
+    {
+      "name": "software-flags-OFF",
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/tmp/me1-build/t1841/software-flags"
+      ],
+      "rc": 0
+    }
+  ],
+  "inputs": {
+    "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/t1841/candidate.S": "cfba158581bb1a78f4205c601c34eab827eddbf043167a10df64336b927644ac",
+    "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/t1841/guest_context_asm.h": "ac0861b220f1fcf1d4c60c723ed8ce542c6c8ce582270d97baaab073c3d103b4",
+    "/mnt/v/masseffect/me1-sw2/out/night-20261201/quota-native/candidate.c": "4c3bca42bbce7281dbe065668124910cf06afccd490d1122a540029cf7997b43",
+    "/mnt/v/masseffect/me1-sw2/out/night-20261201/quota-native/routes.c": "02a33b684f02bfe8d98044e4dbf7e34f8e6a2c99c927d48181aa33e10bfaf173",
+    "/mnt/v/masseffect/me1-sw2/out/night-20261201/quota-native/software-flags.c": "f28cdc69f91acfe7a0dcc1c34d311f2158ff41a0b6075d43ad0a666c9b6e30bc",
+    "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/cache-fixture.S": "9f9e32b92ba4860d99d37a361085d5d26620f3b93469712a6bbe6465b89e54cc",
+    "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/routes-fixture.S": "dc2c680cb2161a1bf0f4d4e65301928b47a19ab20e6be253ab72b90a80a20c44",
+    "/home/icasula/e1-t1446-terminal-runtime/runtime/switch/source/lift_threads.c": "76b4736e50aa9710a8c616b349476546edd6d951db2505d5cc973a87f6ea721e",
+    "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hash/dispatch_gen.o": "1f38f809955b6c6db3c5ad9ef02d4266328644df66f42c95a3c132bb8baae038"
+  },
+  "limits": [
+    "Linux TLS fixture; Switch instructions audited separately",
+    "QEMU not physical weak-order stress",
+    "full final ELF layout/lifetime/startup gates pending"
+  ]
+}

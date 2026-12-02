@@ -1,0 +1,14 @@
+Test LB_w_fenced Allowed
+States 3
+0:X0=0; 1:X0=0;
+0:X0=0; 1:X0=1;
+0:X0=1; 1:X0=0;
+No
+Witnesses
+Positive: 0 Negative: 3
+Flag Assuming-common-inner-shareable-domain
+Condition exists (0:X0=1 /\ 1:X0=1)
+Observation LB_w_fenced Never 0 3
+Time LB_w_fenced 0.01
+Hash=b6ae8a81b18281510a727b0413ca3a91
+

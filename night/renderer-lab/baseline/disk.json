@@ -1,0 +1,10 @@
+{
+  "utc": "2026-12-01T23:16:07.366036+00:00",
+  "C_free_bytes": 288429895680,
+  "V_free_bytes": 352274612224,
+  "WSL_free_last": "752G",
+  "minimum_free_bytes": 40000000000,
+  "no_deletions": true,
+  "closing_utc": "2026-12-01T23:24:28.481497+00:00",
+  "WSL_free_bytes": 806387220480
+}

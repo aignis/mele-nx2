@@ -1,0 +1,217 @@
+{
+  "host": "192.168.1.36",
+  "port": 5000,
+  "remote": "/me1/runs/28c663b8e987e94bb2d5ecd1e2bcbee6",
+  "local_dir": "V:\\masseffect\\me1-sw2\\out\\night-20261201\\physical-today\\M01",
+  "files": [
+    {
+      "remote": "/me1/runs/28c663b8e987e94bb2d5ecd1e2bcbee6/174b760f94fb31261b83325a0555682c/emergency.log",
+      "local": "out\\night-20261201\\physical-today\\M01\\28c663b8e987e94bb2d5ecd1e2bcbee6\\174b760f94fb31261b83325a0555682c\\emergency.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 14360,
+      "sha256": "ec4b52677e82eaabbaf4d7377553573f7fa264ecdaf507bfeadc43249affff08",
+      "expected": {
+        "bytes": 14360
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/28c663b8e987e94bb2d5ecd1e2bcbee6/174b760f94fb31261b83325a0555682c/t8-fatal.log",
+      "local": "out\\night-20261201\\physical-today\\M01\\28c663b8e987e94bb2d5ecd1e2bcbee6\\174b760f94fb31261b83325a0555682c\\t8-fatal.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 337,
+      "sha256": "07361a209355c4ab89bbcb4f18bf58fa47810b4c5d72b0b0d42523c7412e73ed",
+      "expected": {
+        "bytes": 337
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/28c663b8e987e94bb2d5ecd1e2bcbee6/174b760f94fb31261b83325a0555682c/session.partial",
+      "local": "out\\night-20261201\\physical-today\\M01\\28c663b8e987e94bb2d5ecd1e2bcbee6\\174b760f94fb31261b83325a0555682c\\session.partial",
+      "complete": true,
+      "verified": true,
+      "bytes": 744,
+      "sha256": "0d9859273e83af0b91adeb2a2e2c2afb0d6f4496bda4a030aef6082c36561c79",
+      "expected": {
+        "bytes": 744
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/28c663b8e987e94bb2d5ecd1e2bcbee6/174b760f94fb31261b83325a0555682c/t8-telemetry.log",
+      "local": "out\\night-20261201\\physical-today\\M01\\28c663b8e987e94bb2d5ecd1e2bcbee6\\174b760f94fb31261b83325a0555682c\\t8-telemetry.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 735779,
+      "sha256": "71b231fbec6aa91d830e023cfcc0d89d2ab81946965c4b0f14f934f62a3e469e",
+      "expected": {
+        "bytes": 735779
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/28c663b8e987e94bb2d5ecd1e2bcbee6/174b760f94fb31261b83325a0555682c/terminal.log",
+      "local": "out\\night-20261201\\physical-today\\M01\\28c663b8e987e94bb2d5ecd1e2bcbee6\\174b760f94fb31261b83325a0555682c\\terminal.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 349424,
+      "sha256": "afc8e06d64badb0558365e494669bb1638311266dae38f1e69fb8c3b986a6391",
+      "expected": {
+        "bytes": 349424
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/28c663b8e987e94bb2d5ecd1e2bcbee6/174b760f94fb31261b83325a0555682c/t272-stages.log",
+      "local": "out\\night-20261201\\physical-today\\M01\\28c663b8e987e94bb2d5ecd1e2bcbee6\\174b760f94fb31261b83325a0555682c\\t272-stages.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 187,
+      "sha256": "4408fa65b6fd3d7c95dbcaf8a35e7ecde5479dc2a7cbb6181541b28d29400dba",
+      "expected": {
+        "bytes": 187
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/28c663b8e987e94bb2d5ecd1e2bcbee6/174b760f94fb31261b83325a0555682c/t8-buffer.log",
+      "local": "out\\night-20261201\\physical-today\\M01\\28c663b8e987e94bb2d5ecd1e2bcbee6\\174b760f94fb31261b83325a0555682c\\t8-buffer.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 869525,
+      "sha256": "35ad9ae8a6e26079e31b65022801da601d7e31d09b86c83f53ae89029e2253c4",
+      "expected": {
+        "bytes": 869525
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/28c663b8e987e94bb2d5ecd1e2bcbee6/174b760f94fb31261b83325a0555682c/t8-upstream.log",
+      "local": "out\\night-20261201\\physical-today\\M01\\28c663b8e987e94bb2d5ecd1e2bcbee6\\174b760f94fb31261b83325a0555682c\\t8-upstream.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 142716,
+      "sha256": "2f26cadd3a447fcfdbac89a0822a4a72449a8a0bc9bceac7790fcade4789ca22",
+      "expected": {
+        "bytes": 142716
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/28c663b8e987e94bb2d5ecd1e2bcbee6/174b760f94fb31261b83325a0555682c/candidate116-blackbox.bin",
+      "local": "out\\night-20261201\\physical-today\\M01\\28c663b8e987e94bb2d5ecd1e2bcbee6\\174b760f94fb31261b83325a0555682c\\candidate116-blackbox.bin",
+      "complete": true,
+      "verified": true,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "expected": {
+        "bytes": 0
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/28c663b8e987e94bb2d5ecd1e2bcbee6/174b760f94fb31261b83325a0555682c/candidate116-blackbox.bin.status",
+      "local": "out\\night-20261201\\physical-today\\M01\\28c663b8e987e94bb2d5ecd1e2bcbee6\\174b760f94fb31261b83325a0555682c\\candidate116-blackbox.bin.status",
+      "complete": true,
+      "verified": true,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "expected": {
+        "bytes": 0
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/28c663b8e987e94bb2d5ecd1e2bcbee6/174b760f94fb31261b83325a0555682c/candidate1354-va.log",
+      "local": "out\\night-20261201\\physical-today\\M01\\28c663b8e987e94bb2d5ecd1e2bcbee6\\174b760f94fb31261b83325a0555682c\\candidate1354-va.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 124467,
+      "sha256": "ccc1510dab1485a72dc524487c966a8e4434ffdb970652cf909dc6c2ecf36c35",
+      "expected": {
+        "bytes": 124467
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/28c663b8e987e94bb2d5ecd1e2bcbee6/174b760f94fb31261b83325a0555682c/candidate115.log",
+      "local": "out\\night-20261201\\physical-today\\M01\\28c663b8e987e94bb2d5ecd1e2bcbee6\\174b760f94fb31261b83325a0555682c\\candidate115.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 754,
+      "sha256": "75a7776db86673f35c15ebaee29338827e2b33528a820af200e4ce6f0d233523",
+      "expected": {
+        "bytes": 754
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/28c663b8e987e94bb2d5ecd1e2bcbee6/174b760f94fb31261b83325a0555682c/candidate115-journal.log",
+      "local": "out\\night-20261201\\physical-today\\M01\\28c663b8e987e94bb2d5ecd1e2bcbee6\\174b760f94fb31261b83325a0555682c\\candidate115-journal.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 38550,
+      "sha256": "3aa0a6f7e5d6a5f39bef767769356f702e9e99e269965d0eeac22a7c36596505",
+      "expected": {
+        "bytes": 38550
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/28c663b8e987e94bb2d5ecd1e2bcbee6/174b760f94fb31261b83325a0555682c/candidate115-final.log",
+      "local": "out\\night-20261201\\physical-today\\M01\\28c663b8e987e94bb2d5ecd1e2bcbee6\\174b760f94fb31261b83325a0555682c\\candidate115-final.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "expected": {
+        "bytes": 0
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/28c663b8e987e94bb2d5ecd1e2bcbee6/174b760f94fb31261b83325a0555682c/t8-oom.log",
+      "local": "out\\night-20261201\\physical-today\\M01\\28c663b8e987e94bb2d5ecd1e2bcbee6\\174b760f94fb31261b83325a0555682c\\t8-oom.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "expected": {
+        "bytes": 0
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/28c663b8e987e94bb2d5ecd1e2bcbee6/174b760f94fb31261b83325a0555682c/overlay.log",
+      "local": "out\\night-20261201\\physical-today\\M01\\28c663b8e987e94bb2d5ecd1e2bcbee6\\174b760f94fb31261b83325a0555682c\\overlay.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 9864,
+      "sha256": "a32b8189c34f442ac558058cbafdcd008d93ec234c02e8fe511d78695e9a88c0",
+      "expected": {
+        "bytes": 9864
+      },
+      "verification": "bytes"
+    }
+  ],
+  "file_count": 16,
+  "total_bytes": 2286707,
+  "elapsed_s": 106.22426930000074,
+  "selections": [
+    {
+      "remote": "/me1/runs/28c663b8e987e94bb2d5ecd1e2bcbee6/174b760f94fb31261b83325a0555682c",
+      "selected": true
+    }
+  ],
+  "archives": [
+    {
+      "source": "/me1/runs/28c663b8e987e94bb2d5ecd1e2bcbee6/174b760f94fb31261b83325a0555682c",
+      "destination": "/me1/runs-old/28c663b8e987e94bb2d5ecd1e2bcbee6/174b760f94fb31261b83325a0555682c",
+      "complete": true
+    }
+  ],
+  "complete": true
+}

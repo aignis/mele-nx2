@@ -1,0 +1,29 @@
+{
+  "task": "T1747",
+  "utc": "2026-12-01T23:19:54.399050+00:00",
+  "repositories": [
+    {
+      "repository": "project",
+      "commit": "6c8e6bc1e1ad1026966610ce8575883b78e25ac8",
+      "remote": "origin",
+      "verified_refs": [
+        "6c8e6bc1e1ad1026966610ce8575883b78e25ac8\trefs/heads/e1/t1747-lifter142",
+        "6c8e6bc1e1ad1026966610ce8575883b78e25ac8\trefs/heads/entrega/1747-lifter142"
+      ]
+    },
+    {
+      "repository": "compiler",
+      "commit": "d8b4a59c8e74ce6ce23efacba61e4992ee424157",
+      "remote": "https://github.com/aignis/PS4Recomp.git",
+      "verified_refs": [
+        "d8b4a59c8e74ce6ce23efacba61e4992ee424157\trefs/heads/e1/t1747-lifter142",
+        "d8b4a59c8e74ce6ce23efacba61e4992ee424157\trefs/heads/entrega/1747-lifter142"
+      ]
+    }
+  ],
+  "recipe": "out/night-20261201/142/compose-recipe.json",
+  "recipe_sha256": "9400dd4638a40953f3204b80199396058818a7e04a393dc3787683fcf764c9d7",
+  "ready": false,
+  "subset_gates_pass": true,
+  "composition_ready": false
+}

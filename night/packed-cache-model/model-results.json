@@ -1,0 +1,134 @@
+{
+  "tool_version": "7.58, Rev: exported\n",
+  "results": [
+    {
+      "name": "atomic64",
+      "command": [
+        "/home/icasula/tools/herd79/libc/usr/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/home/icasula/tools/herd79/libc/usr/lib/x86_64-linux-gnu",
+        "/home/icasula/tools/herd79/usr/bin/herd7",
+        "-I",
+        "/home/icasula/tools/herd79/usr/share/herdtools7/herd",
+        "-machsize",
+        "quad",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/atomic64.litmus"
+      ],
+      "expected": "Never",
+      "returncode": 0,
+      "pass_or_mutant_rejected": false,
+      "fixture_sha256": "20d8d2bbb80cbc6f909485360b8540df2f8bcf1597d7c12ff076456ab57d0b56"
+    },
+    {
+      "name": "split_store",
+      "command": [
+        "/home/icasula/tools/herd79/libc/usr/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/home/icasula/tools/herd79/libc/usr/lib/x86_64-linux-gnu",
+        "/home/icasula/tools/herd79/usr/bin/herd7",
+        "-I",
+        "/home/icasula/tools/herd79/usr/share/herdtools7/herd",
+        "-machsize",
+        "quad",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/split_store.litmus"
+      ],
+      "expected": "Sometimes",
+      "returncode": 0,
+      "pass_or_mutant_rejected": true,
+      "fixture_sha256": "e207dbae7df5c4f09c1fb8ec1e0713a16e27666f7f5658a813254b15bae216ec"
+    },
+    {
+      "name": "split_read",
+      "command": [
+        "/home/icasula/tools/herd79/libc/usr/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/home/icasula/tools/herd79/libc/usr/lib/x86_64-linux-gnu",
+        "/home/icasula/tools/herd79/usr/bin/herd7",
+        "-I",
+        "/home/icasula/tools/herd79/usr/share/herdtools7/herd",
+        "-machsize",
+        "quad",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/split_read.litmus"
+      ],
+      "expected": "Sometimes",
+      "returncode": 0,
+      "pass_or_mutant_rejected": true,
+      "fixture_sha256": "5bb41eae43782dcba077866cfd8829a89397f8877298cc9e1261f20fc89bac7e"
+    },
+    {
+      "name": "aba_reentry",
+      "command": [
+        "/home/icasula/tools/herd79/libc/usr/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/home/icasula/tools/herd79/libc/usr/lib/x86_64-linux-gnu",
+        "/home/icasula/tools/herd79/usr/bin/herd7",
+        "-I",
+        "/home/icasula/tools/herd79/usr/share/herdtools7/herd",
+        "-machsize",
+        "quad",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/aba_reentry.litmus"
+      ],
+      "expected": "Never",
+      "returncode": 0,
+      "pass_or_mutant_rejected": false,
+      "fixture_sha256": "82f186071961f7743030980d6e453df6ecdc6efddd4e464bad0fcf2e3f920fe8"
+    },
+    {
+      "name": "prepublication",
+      "command": [
+        "/home/icasula/tools/herd79/libc/usr/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/home/icasula/tools/herd79/libc/usr/lib/x86_64-linux-gnu",
+        "/home/icasula/tools/herd79/usr/bin/herd7",
+        "-I",
+        "/home/icasula/tools/herd79/usr/share/herdtools7/herd",
+        "-machsize",
+        "quad",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/prepublication.litmus"
+      ],
+      "expected": "Never",
+      "returncode": 0,
+      "pass_or_mutant_rejected": true,
+      "fixture_sha256": "2417662c508240f8bdd5d78fd14178614c8f73627fd309e6523de76b162df7c4"
+    },
+    {
+      "name": "late_init_relaxed",
+      "command": [
+        "/home/icasula/tools/herd79/libc/usr/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/home/icasula/tools/herd79/libc/usr/lib/x86_64-linux-gnu",
+        "/home/icasula/tools/herd79/usr/bin/herd7",
+        "-I",
+        "/home/icasula/tools/herd79/usr/share/herdtools7/herd",
+        "-machsize",
+        "quad",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/late_init_relaxed.litmus"
+      ],
+      "expected": "Sometimes",
+      "returncode": 0,
+      "pass_or_mutant_rejected": true,
+      "fixture_sha256": "f2e405c47ea00b4cea60f3a91c9f9cd39583e281e68812eca768a0a9f9deffe9"
+    },
+    {
+      "name": "c11_atomic64",
+      "command": [
+        "/home/icasula/tools/herd79/libc/usr/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/home/icasula/tools/herd79/libc/usr/lib/x86_64-linux-gnu",
+        "/home/icasula/tools/herd79/usr/bin/herd7",
+        "-I",
+        "/home/icasula/tools/herd79/usr/share/herdtools7/herd",
+        "-machsize",
+        "quad",
+        "-model",
+        "/home/icasula/tools/herd79/usr/share/herdtools7/herd/c11_orig.cat",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/c11_atomic64.litmus"
+      ],
+      "expected": "Never",
+      "returncode": 0,
+      "pass_or_mutant_rejected": true,
+      "fixture_sha256": "474a9089c33c1e3873aa740ad4abc0651456810d15b163a11bf4fc079b499aa8"
+    }
+  ],
+  "all_pass": false
+}

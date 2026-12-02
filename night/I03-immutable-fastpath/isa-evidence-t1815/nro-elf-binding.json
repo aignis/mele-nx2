@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "segments": [
+    {
+      "offset": 0,
+      "bytes": 181284864,
+      "elf_bytes": 181284456,
+      "header_skip": 128,
+      "padding_zero": true
+    },
+    {
+      "offset": 181284864,
+      "bytes": 6676480,
+      "elf_bytes": 6672984,
+      "header_skip": 0,
+      "padding_zero": true
+    },
+    {
+      "offset": 187961344,
+      "bytes": 2686976,
+      "elf_bytes": 2683480,
+      "header_skip": 0,
+      "padding_zero": true
+    }
+  ],
+  "excluded": "First 128 bytes are generated NRO header; all remaining mapped bytes verified"
+}

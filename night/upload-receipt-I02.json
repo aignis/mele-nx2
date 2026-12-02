@@ -1,0 +1,37 @@
+{
+  "host": "192.168.1.36",
+  "port": 5000,
+  "source": "V:\\masseffect\\me1-sw2\\out\\night-20261201\\I02-quota-native\\I02-quota-native-ME1.nro",
+  "remote": "/switch/I02-quota-native-ME1.nro",
+  "t_start": "2026-12-02T02:00:11.428525+00:00",
+  "t_end": "2026-12-02T02:01:00.204876+00:00",
+  "elapsed_s": 48.77594289998524,
+  "bytes": 190664760,
+  "remote_size": 190664760,
+  "mbps": 3.7279050664096283,
+  "sha256": "4bbbc087d915b8c7fe9faf4e210cd9fdc41dc897b0869e9719302c7c54470f6b",
+  "verification": true,
+  "task": "T1813",
+  "gate_sha256": {
+    "verification.json": "b26581bdedfe580767ae172b3ff39ade82913f2d5cccb72da8bc9212da63acd9",
+    "isa.json": "f9d8db0aadb39eb1e211f292d26066d8564694617e63d86d5b5263e17d93e7dc",
+    "review-final.txt": "4342d2fa5f596ddea8830f266e690fe28bc1a24b47545b58a14765b4ad9bcedc",
+    "startup-review.txt": "9646d2e1546bb79d1442b38a880d0017d5ee04030c280120a91d56169d2daf78"
+  },
+  "sd_new_candidates": [
+    "I01-dispatch-control-ME1.nro",
+    "I02-quota-native-ME1.nro",
+    "M01-140-no-corpus-dmb-ME1.nro",
+    "N01-139-no-stack-dmb-ME1.nro",
+    "N02-indirect-counter-ME1.nro",
+    "N03-indirect-hash-ME1.nro"
+  ],
+  "sd_new_count": 6,
+  "limit": 10,
+  "classification": "PARTIAL_DIAGNOSTIC",
+  "physical_validation": false,
+  "repositories": {
+    "project_source_and_isa": "0d3a26d931d17cdbb900ba7c953dedcc38877859",
+    "delivery_branch": "entrega/t1813-upload-i02"
+  }
+}

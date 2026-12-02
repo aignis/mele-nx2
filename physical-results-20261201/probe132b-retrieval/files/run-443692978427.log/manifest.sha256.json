@@ -1,0 +1,24 @@
+{
+  "host": "192.168.1.36",
+  "port": 5000,
+  "remote": "/switch/cpu132/run-443692978427.log",
+  "local_dir": "V:\\masseffect\\me1-sw2\\out\\physical-results-20261201\\probe132b-retrieval\\files\\run-443692978427.log",
+  "files": [
+    {
+      "remote": "/switch/cpu132/run-443692978427.log",
+      "local": "V:\\masseffect\\me1-sw2\\out\\physical-results-20261201\\probe132b-retrieval\\files\\run-443692978427.log\\run-443692978427.log",
+      "complete": true,
+      "verified": false,
+      "bytes": 1557,
+      "sha256": "f892597bed138a7fccdf042896e7192a484a5dbca1c6fe1138cfaf6f18f452c2",
+      "expected": {},
+      "verification": "transfer_only"
+    }
+  ],
+  "file_count": 1,
+  "total_bytes": 1557,
+  "elapsed_s": 11.089276799932122,
+  "selections": [],
+  "archives": [],
+  "complete": true
+}

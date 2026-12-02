@@ -1,0 +1,6 @@
+{
+  "source": "/home/icasula/e1-t1446-terminal-runtime/runtime/switch/source/lift_threads.c",
+  "sha256": "76b4736e50aa9710a8c616b349476546edd6d951db2505d5cc973a87f6ea721e",
+  "snapshot": "production-source/lift_threads.c",
+  "testing": "whole C source and real TLS; Linux host backend. profiler/affinity observation callbacks are no-op, guest-launch trap; real scheduler and extracted production ctx_switch in QEMU cooperative yield bank"
+}

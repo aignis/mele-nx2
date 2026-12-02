@@ -1,0 +1,32 @@
+{
+  "name": "probe",
+  "remote": "/switch/cpu132",
+  "build": null,
+  "hito": 13,
+  "status": "PARTIAL",
+  "files": [
+    {
+      "remote": "/switch/cpu132",
+      "local": "V:\\masseffect\\me1-sw2\\out\\physical-results-20261201\\probe\\switch\\cpu132\\cpu132",
+      "complete": false,
+      "verified": false,
+      "error": "error_perm: 550 File unavailable",
+      "partial": "V:\\masseffect\\me1-sw2\\out\\physical-results-20261201\\probe\\switch\\cpu132\\cpu132.partial-download",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "runs": [
+    {
+      "run": "cpu132",
+      "remote": "/switch/cpu132",
+      "files": 0,
+      "stable": false,
+      "stability_error": "550 Directory unavailable",
+      "complete": false
+    }
+  ],
+  "started": "2026-12-01T17:06:32.780910",
+  "port": 5000,
+  "stable": false
+}

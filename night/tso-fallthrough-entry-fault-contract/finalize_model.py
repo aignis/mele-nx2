@@ -1,0 +1,23 @@
+from pathlib import Path
+import json,hashlib,struct,datetime
+N=Path(__file__).resolve().parent.parent;D=N/'tso-fallthrough-entry-fault-contract';ROOT=N.parents[1];q=N/'tso-fallthrough-entry-fault-contract.json';d=json.loads(q.read_text())
+exec((N/'tso-fallthrough-real-site/analyze.py').read_text().split('src=Path(')[0]);e=ELF(ROOT/'out/133-savedata-names-prepared/133-savedata-names-ME1-nx2.elf')
+# RELR records name relocation LOCATIONS; do not treat them as target addresses.
+i=e.names.index('.relr.dyn');relocs=[];cursor=0
+for (v,) in struct.iter_unpack('<Q',e.data(i)):
+ if not v&1:relocs.append(v);cursor=v+8
+ else:
+  relocs.extend(cursor+8*j for j in range(63) if v&(1<<(j+1)));cursor+=63*8
+ptrs=json.loads((D/'elf-entry-scan.json').read_text())['nonexec_aligned_pointers'];facts=[dict(location=p['va'],target=p['target'],relr_relocated=int(p['va'],16) in relocs) for p in ptrs];assert all(x['relr_relocated'] for x in facts)
+(D/'loader-relocation-contract.json').write_text(json.dumps(dict(relr_locations=len(relocs),function_pointer_locations=facts,contract='Cold-start loader applies image base to table host pointer via RELR; static entry address is linked-image-relative. No migration of old cached PCs.'),indent=2)+'\n')
+d['fault']['libnx_redirection']='svcReturnFromException at0xac9587c exists in libnx entry: before it,0xac957f0..0xac95800 replace accepted exception-context PC with0xac95884 (__libnx_exception_returnentry), while copying original fault PC into dump. This returns into terminal handler on its exception stack, not to faulting LDR/LDAPR. Debug/rejected-entry path has separate error status and is not certified as guest fault recovery.'
+d['native_resume']['context_detail']='ctx_switch effective save x29/x30 at0xa4d504c (+80), restore0xa4d5114 (+80), restore SP/NZCV then RET. thread-context-producers.txt corroborates zero initialization and gpr[11]=thread_start (x30), before same-image activation. Not a persistent cross-image context reader.'
+d['native_resume']['dispatcher_call']='Effective _recomp_indirect_call BLR x16 at0xa4967e4 creates continuation0xa4967e8, then reloads caller x29/x30 and RET; indirect jump uses BR after restoring caller LR.'
+d['obligations'][2]['map']='119 CALL26 return producers (120 total relocations including one JUMP26); four profiler records+continuations stay with BL; saved same-image LR values originate from candidate sites'
+d['blocker_resolution']=[dict(original='Fault/exception PC consumers unclassified',result='CLASSIFIED_TERMINAL_FOR_EFFECTIVE_HANDLER',remaining='Candidate diagnostic PC attribution must use remap; no raw-PC equality or corpus-wide exception claim'),dict(original='Indirect/resume entries unenumerated',result='SUPPORTED_PATHS_MAPPED_FOR_COLD_START',remaining='No historical source/object receipt or exhaustive library computed-pointer graph; emitted candidate still unverified')]
+A=N/'arm64-dead-nzcv-bank/async-evidence';d['corroborating_source_bindings']={str((A/n).relative_to(ROOT)):sha(A/n) for n in ['threads.S','lift_threads.c','guest_context.S','guest_context.h','crash_report.c','lift_terminal_record.c']}
+refs=json.loads((D/'corpus-relocation-scan.json').read_text())['references'];br=json.loads((D/'elf-entry-scan.json').read_text())['external_direct_branches'];bases={int(b['pc'],16)-r['offset'] for b,r in zip(br,refs)};assert len(bases)==1 and len(br)==len(refs)==4 and all(r['addend']==0 and r['type']==283 for r in refs);d['static_binding']=dict(code_124_text_base=hex(bases.pop()),four_relocations_to_four_effective_calls=True)
+m=json.loads((D/'remap-obligations.json').read_text());assert len(m['labels'])==184 and len(m['native_return_producers'])==119;assert sum(x['callee']=='pf_bridge' for x in m['native_return_producers'])==4;assert all(x['candidate_resume_pc'] for x in m['native_return_producers']);assert len({x['candidate_pc'] for x in m['operation_map']})==len(m['operation_map'])
+d['validation']=dict(remap_injective=True,all_119_return_continuations_mapped=True,four_profiler_descriptors_mapped=True,scope='Model checks only; no bank, assembly, linking or runtime execution')
+d['final_cut_utc']=datetime.datetime.now(datetime.timezone.utc).isoformat();d['command_budget']='Fewer than20 shell batches; read-only binary/source analysis plus model/report publication. Polls do not launch analysis commands.'
+d['evidence']={str(p.relative_to(ROOT)):sha(p) for p in D.iterdir() if p.is_file() and p.name!='publication.json'};q.write_text(json.dumps(d,indent=2)+'\n');print(json.dumps(dict(status=d['status'],relr_pointer=facts,validation=d['validation'])))

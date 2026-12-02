@@ -1,0 +1,76 @@
+{
+  "status": "PASS",
+  "object_sha256": "1abd3ab3785f41155334bdbfdcd1eecd94b9d8cde71fe7fa348829856c4dc57f",
+  "entry": "0xa496a60",
+  "bytes": 320,
+  "words": 80,
+  "relocations": [
+    {
+      "offset": 0,
+      "type": 275,
+      "symbol": ".bss",
+      "target": "0xb6597d0"
+    },
+    {
+      "offset": 8,
+      "type": 277,
+      "symbol": ".bss",
+      "target": "0xb6597d0"
+    },
+    {
+      "offset": 24,
+      "type": 275,
+      "symbol": "recomp_dispatch_rows",
+      "target": "0xb2c8390"
+    },
+    {
+      "offset": 36,
+      "type": 277,
+      "symbol": "recomp_dispatch_rows",
+      "target": "0xb2c8390"
+    },
+    {
+      "offset": 100,
+      "type": 275,
+      "symbol": "recomp_dispatch_rows",
+      "target": "0xb2c8390"
+    },
+    {
+      "offset": 108,
+      "type": 277,
+      "symbol": "recomp_dispatch_rows",
+      "target": "0xb2c8390"
+    },
+    {
+      "offset": 176,
+      "type": 283,
+      "symbol": "recomp_note_target",
+      "target": "0xa4902c0"
+    },
+    {
+      "offset": 184,
+      "type": 275,
+      "symbol": "recomp_dispatch_rows",
+      "target": "0xb2c8390"
+    },
+    {
+      "offset": 200,
+      "type": 277,
+      "symbol": "recomp_dispatch_rows",
+      "target": "0xb2c8390"
+    },
+    {
+      "offset": 264,
+      "type": 275,
+      "symbol": "recomp_dispatch_rows",
+      "target": "0xb2c8390"
+    },
+    {
+      "offset": 272,
+      "type": 277,
+      "symbol": "recomp_dispatch_rows",
+      "target": "0xb2c8390"
+    }
+  ],
+  "exact_relocated_bytes": true
+}

@@ -1,0 +1,287 @@
+{
+  "status": "PASS",
+  "iterations_per_sample": 10000,
+  "rows": [
+    {
+      "mode": "baseline",
+      "trial": 0,
+      "options": 0,
+      "ns": 43915308,
+      "dispatches": 10000,
+      "command_records": 10000,
+      "vulkan_forwards": 10000
+    },
+    {
+      "mode": "baseline",
+      "trial": 0,
+      "options": 2,
+      "ns": 42596424,
+      "dispatches": 10000,
+      "command_records": 10000,
+      "vulkan_forwards": 10000
+    },
+    {
+      "mode": "baseline",
+      "trial": 0,
+      "options": 0,
+      "ns": 42779692,
+      "dispatches": 10000,
+      "command_records": 10000,
+      "vulkan_forwards": 10000
+    },
+    {
+      "mode": "baseline",
+      "trial": 1,
+      "options": 0,
+      "ns": 39570005,
+      "dispatches": 10000,
+      "command_records": 10000,
+      "vulkan_forwards": 10000
+    },
+    {
+      "mode": "baseline",
+      "trial": 1,
+      "options": 2,
+      "ns": 41825979,
+      "dispatches": 10000,
+      "command_records": 10000,
+      "vulkan_forwards": 10000
+    },
+    {
+      "mode": "baseline",
+      "trial": 1,
+      "options": 0,
+      "ns": 46344720,
+      "dispatches": 10000,
+      "command_records": 10000,
+      "vulkan_forwards": 10000
+    },
+    {
+      "mode": "baseline",
+      "trial": 2,
+      "options": 0,
+      "ns": 39311273,
+      "dispatches": 10000,
+      "command_records": 10000,
+      "vulkan_forwards": 10000
+    },
+    {
+      "mode": "baseline",
+      "trial": 2,
+      "options": 2,
+      "ns": 43724880,
+      "dispatches": 10000,
+      "command_records": 10000,
+      "vulkan_forwards": 10000
+    },
+    {
+      "mode": "baseline",
+      "trial": 2,
+      "options": 0,
+      "ns": 39585843,
+      "dispatches": 10000,
+      "command_records": 10000,
+      "vulkan_forwards": 10000
+    },
+    {
+      "mode": "baseline",
+      "trial": 3,
+      "options": 0,
+      "ns": 39705738,
+      "dispatches": 10000,
+      "command_records": 10000,
+      "vulkan_forwards": 10000
+    },
+    {
+      "mode": "baseline",
+      "trial": 3,
+      "options": 2,
+      "ns": 39974941,
+      "dispatches": 10000,
+      "command_records": 10000,
+      "vulkan_forwards": 10000
+    },
+    {
+      "mode": "baseline",
+      "trial": 3,
+      "options": 0,
+      "ns": 43591327,
+      "dispatches": 10000,
+      "command_records": 10000,
+      "vulkan_forwards": 10000
+    },
+    {
+      "mode": "baseline",
+      "trial": 4,
+      "options": 0,
+      "ns": 43812691,
+      "dispatches": 10000,
+      "command_records": 10000,
+      "vulkan_forwards": 10000
+    },
+    {
+      "mode": "baseline",
+      "trial": 4,
+      "options": 2,
+      "ns": 44451388,
+      "dispatches": 10000,
+      "command_records": 10000,
+      "vulkan_forwards": 10000
+    },
+    {
+      "mode": "baseline",
+      "trial": 4,
+      "options": 0,
+      "ns": 43983768,
+      "dispatches": 10000,
+      "command_records": 10000,
+      "vulkan_forwards": 10000
+    },
+    {
+      "mode": "candidate",
+      "trial": 0,
+      "options": 0,
+      "ns": 45982425,
+      "dispatches": 10000,
+      "command_records": 10000,
+      "vulkan_forwards": 10000
+    },
+    {
+      "mode": "candidate",
+      "trial": 0,
+      "options": 2,
+      "ns": 17115,
+      "dispatches": 0,
+      "command_records": 0,
+      "vulkan_forwards": 10000
+    },
+    {
+      "mode": "candidate",
+      "trial": 0,
+      "options": 0,
+      "ns": 42251802,
+      "dispatches": 10000,
+      "command_records": 10000,
+      "vulkan_forwards": 10000
+    },
+    {
+      "mode": "candidate",
+      "trial": 1,
+      "options": 0,
+      "ns": 42336082,
+      "dispatches": 10000,
+      "command_records": 10000,
+      "vulkan_forwards": 10000
+    },
+    {
+      "mode": "candidate",
+      "trial": 1,
+      "options": 2,
+      "ns": 17205,
+      "dispatches": 0,
+      "command_records": 0,
+      "vulkan_forwards": 10000
+    },
+    {
+      "mode": "candidate",
+      "trial": 1,
+      "options": 0,
+      "ns": 42329130,
+      "dispatches": 10000,
+      "command_records": 10000,
+      "vulkan_forwards": 10000
+    },
+    {
+      "mode": "candidate",
+      "trial": 2,
+      "options": 0,
+      "ns": 43596693,
+      "dispatches": 10000,
+      "command_records": 10000,
+      "vulkan_forwards": 10000
+    },
+    {
+      "mode": "candidate",
+      "trial": 2,
+      "options": 2,
+      "ns": 17868,
+      "dispatches": 0,
+      "command_records": 0,
+      "vulkan_forwards": 10000
+    },
+    {
+      "mode": "candidate",
+      "trial": 2,
+      "options": 0,
+      "ns": 41393538,
+      "dispatches": 10000,
+      "command_records": 10000,
+      "vulkan_forwards": 10000
+    },
+    {
+      "mode": "candidate",
+      "trial": 3,
+      "options": 0,
+      "ns": 42380998,
+      "dispatches": 10000,
+      "command_records": 10000,
+      "vulkan_forwards": 10000
+    },
+    {
+      "mode": "candidate",
+      "trial": 3,
+      "options": 2,
+      "ns": 17316,
+      "dispatches": 0,
+      "command_records": 0,
+      "vulkan_forwards": 10000
+    },
+    {
+      "mode": "candidate",
+      "trial": 3,
+      "options": 0,
+      "ns": 40560050,
+      "dispatches": 10000,
+      "command_records": 10000,
+      "vulkan_forwards": 10000
+    },
+    {
+      "mode": "candidate",
+      "trial": 4,
+      "options": 0,
+      "ns": 40592732,
+      "dispatches": 10000,
+      "command_records": 10000,
+      "vulkan_forwards": 10000
+    },
+    {
+      "mode": "candidate",
+      "trial": 4,
+      "options": 2,
+      "ns": 17105,
+      "dispatches": 0,
+      "command_records": 0,
+      "vulkan_forwards": 10000
+    },
+    {
+      "mode": "candidate",
+      "trial": 4,
+      "options": 0,
+      "ns": 41267459,
+      "dispatches": 10000,
+      "command_records": 10000,
+      "vulkan_forwards": 10000
+    }
+  ],
+  "median_ns": {
+    "baseline-0": 43185509.5,
+    "baseline-2": 42596424,
+    "candidate-0": 42290466.0,
+    "candidate-2": 17205
+  },
+  "limits": [
+    "Host microbenchmark: one compute capture with eight bindings + copyBuffer + event + observation per iteration",
+    "Includes new mode checks and retained registry behavior; Vulkan service double only",
+    "No flush/GPU/game work and no global FPS/speedup estimate; timings depend on CPU contention"
+  ]
+}

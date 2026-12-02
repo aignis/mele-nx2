@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "preflight_sha256": "26374d1725a5e1ad242dfaf197c92e406855d610b81716295dd00fad3e3ffa35",
+  "elf_sha256": "e47f5f3e3020916876133526395939f2b8cd96687e57a7b676bfd4519c711455",
+  "row_fn_slots_in_RELR": 75320,
+  "translated_target_symbols_in_executable_segments": true,
+  "limits": [
+    "Static relocation publication; no physical execution or arbitrary-alias writer proof"
+  ]
+}

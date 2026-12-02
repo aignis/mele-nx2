@@ -1,0 +1,10 @@
+{
+  "rows": 75320,
+  "index_sha256": "52cc7702bd0d60a2dc3b0216541067b6db7f4cb3f0b39370ce6aaa2d8e31c5b5",
+  "max_hit_probes": 12,
+  "longest_cluster": 15,
+  "mapping_sha256": "c3122cf80ddc15fadf0b7b6e851afbd249e25c79e2f0c101e94394810c7cefec",
+  "input_sha256": "05d43782ea4f68e432c517ac3d46060bbd0a4452fcb75313428fb813869aead6",
+  "output_sha256": "83cf695390d6c8baa5fd7c885eccb674e41ba84ba5c1c573c488708635aed28a",
+  "structural_absent_proof": "Only actual row full uint64 equality returns a pointer. No deletions, same insertion/probing order; empty means absent; bounded exhaustion executes original binary search. Applies to every uint64 input; finite tests do not enumerate all 2^64."
+}

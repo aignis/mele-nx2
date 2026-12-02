@@ -1,0 +1,139 @@
+{
+  "status": "PARTIAL_STATIC_INVENTORY",
+  "selected_source": "out/night-20261201/quota-native/bare_dispatch_guest.S",
+  "sha256": "3d9f73e4d6d2ca0084198bf2f4fa36209811a22b1cda2fa83b940ce826bfa114",
+  "references": [
+    {
+      "line": 26,
+      "text": "    .global recomp_indirect_cache"
+    },
+    {
+      "line": 27,
+      "text": "    .hidden recomp_indirect_cache"
+    },
+    {
+      "line": 28,
+      "text": "    .type recomp_indirect_cache, %object"
+    },
+    {
+      "line": 29,
+      "text": "recomp_indirect_cache:"
+    },
+    {
+      "line": 33,
+      "text": "    .size recomp_indirect_cache, .-recomp_indirect_cache"
+    },
+    {
+      "line": 46,
+      "text": "    .macro CACHE_FAST slow"
+    },
+    {
+      "line": 60,
+      "text": "    adrp x1,recomp_indirect_cache"
+    },
+    {
+      "line": 61,
+      "text": "    add x1,x1,:lo12:recomp_indirect_cache"
+    },
+    {
+      "line": 70,
+      "text": "    dmb ishld"
+    },
+    {
+      "line": 101,
+      "text": "    stxr w3,x2,[x1]"
+    },
+    {
+      "line": 112,
+      "text": "    .macro CACHE_STORE"
+    },
+    {
+      "line": 117,
+      "text": "    adrp x4,recomp_indirect_cache"
+    },
+    {
+      "line": 118,
+      "text": "    add x4,x4,:lo12:recomp_indirect_cache"
+    },
+    {
+      "line": 122,
+      "text": "    ldaxr x6,[x5]"
+    },
+    {
+      "line": 128,
+      "text": "    stxr w1,x7,[x5]"
+    },
+    {
+      "line": 131,
+      "text": "    dmb ish"
+    },
+    {
+      "line": 132,
+      "text": "    str x3,[x4]"
+    },
+    {
+      "line": 133,
+      "text": "    str x16,[x4,#8]"
+    },
+    {
+      "line": 135,
+      "text": "    stlr x6,[x5]"
+    },
+    {
+      "line": 143,
+      "text": "    .macro CACHE_FAST slow"
+    },
+    {
+      "line": 145,
+      "text": "    .macro CACHE_STORE"
+    },
+    {
+      "line": 215,
+      "text": "    CACHE_FAST 0"
+    },
+    {
+      "line": 222,
+      "text": "    CACHE_STORE"
+    },
+    {
+      "line": 246,
+      "text": "    CACHE_FAST 0"
+    },
+    {
+      "line": 253,
+      "text": "    CACHE_STORE"
+    }
+  ],
+  "readers": [
+    "CACHE_FAST expanded at indirect CALL and JMP"
+  ],
+  "writers": [
+    "CACHE_STORE expanded at slow CALL and JMP after nonnull lookup; bounded seqlock ownership"
+  ],
+  "initialization": "BSS zero before guest startup",
+  "concurrent_reset": "No explicit reset by symbol in inspected runtime/loader/scripts tracked source; anonymous writes/aliases and untracked code not excluded",
+  "reentry": "Nested callback may fill same bucket while outer lookup suspended; packed design has no lock/temp but actual new macro not implemented",
+  "ABA": "Immutable deterministic map/lifetime required; no dynamic rebinding/unload proof from symbol search",
+  "packed_cache": "Not implemented, no actual readers/writers/storage",
+  "search": {
+    "command": [
+      "git",
+      "-C",
+      "/home/icasula/e2-t72-all-in-one",
+      "grep",
+      "-n",
+      "recomp_indirect_cache",
+      "--",
+      "runtime",
+      "loader",
+      "scripts"
+    ],
+    "repository_commit": "885e92889c517e24e5069126df3cbdaa8ea9ae30",
+    "returncode": 0
+  },
+  "remaining": [
+    "Final selected-provider references and alias/memset/reset audit",
+    "Enforce no concurrent reset, mixed-size writes or mapping lifetime change",
+    "Actual emitted macro ABI/gates/quota and Normal coherent aligned64 mapping"
+  ]
+}

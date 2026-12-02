@@ -1,0 +1,101 @@
+{
+  "schema_version": "2.0",
+  "producer_kind": "compile_wrapper",
+  "producer_tool": "compile_with_receipt.py",
+  "started_utc": "2026-12-02T01:37:27.495037Z",
+  "finished_utc": "2026-12-02T01:37:27.519967Z",
+  "duration_s": 0.02496,
+  "cwd": "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869",
+  "toolchain": {
+    "compiler_path": "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+    "compiler_realpath": "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+    "compiler_sha256": "9504c291350607593defc0bf3d042d5ed5eb61668d2ca0b22594f7174d952a4b",
+    "compiler_version": "aarch64-none-elf-gcc (devkitA64) 15.2.0"
+  },
+  "command": [
+    "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+    "-g",
+    "-Wall",
+    "-Wextra",
+    "-O2",
+    "-ffunction-sections",
+    "-mcpu=cortex-a78c+crypto",
+    "-mtp=soft",
+    "-fPIE",
+    "-D__SWITCH__",
+    "-DLIFT_INDIRECT_CACHE",
+    "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/quota_native",
+    "-c",
+    "/mnt/v/masseffect/me1-sw2/out/night-20261201/quota-native/bare_dispatch_guest.S",
+    "-o",
+    "/tmp/me1-build/t1800/bare_dispatch_guest.o"
+  ],
+  "compile_returncode": 0,
+  "sources": [
+    {
+      "origin": "generated",
+      "local_path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/quota-native/bare_dispatch_guest.S",
+      "sha256_before": "3d9f73e4d6d2ca0084198bf2f4fa36209811a22b1cda2fa83b940ce826bfa114",
+      "sha256_after": "3d9f73e4d6d2ca0084198bf2f4fa36209811a22b1cda2fa83b940ce826bfa114"
+    }
+  ],
+  "headers": [
+    {
+      "origin": "git",
+      "repo": "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869",
+      "commit": "d7d8a0022c69d6af6fa5f870aece67818fa925f2",
+      "git_path": "scripts/quota_native/guest_context_asm.h",
+      "git_blob_oid": "e469c5ccca07bdfb360504d1d7e5c2e821ea1d5e",
+      "git_blob_sha256": "ac0861b220f1fcf1d4c60c723ed8ce542c6c8ce582270d97baaab073c3d103b4",
+      "local_path": "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/quota_native/guest_context_asm.h",
+      "sha256_before": "ac0861b220f1fcf1d4c60c723ed8ce542c6c8ce582270d97baaab073c3d103b4",
+      "sha256_after": "ac0861b220f1fcf1d4c60c723ed8ce542c6c8ce582270d97baaab073c3d103b4"
+    }
+  ],
+  "depfile": null,
+  "transformations": [
+    {
+      "name": "isolated-native-quota-bypass",
+      "command": [
+        "python3",
+        "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/quota_native/produce.py"
+      ],
+      "started_utc": "2026-12-02T01:37:27.052375Z",
+      "finished_utc": "2026-12-02T01:37:27.121800Z",
+      "returncode": 0,
+      "script": {
+        "origin": "git",
+        "repo": "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869",
+        "commit": "d7d8a0022c69d6af6fa5f870aece67818fa925f2",
+        "git_path": "scripts/quota_native/produce.py",
+        "git_blob_oid": "cdb88ffb096f8be5f853e454a7c177d2ab3fe506",
+        "git_blob_sha256": "60e050a0c972b53193e096fc02f41d6790e962d5169eaf657f71a504c5a1a1bc",
+        "local_path": "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/quota_native/produce.py",
+        "sha256_before": "60e050a0c972b53193e096fc02f41d6790e962d5169eaf657f71a504c5a1a1bc",
+        "sha256_after": "60e050a0c972b53193e096fc02f41d6790e962d5169eaf657f71a504c5a1a1bc"
+      },
+      "inputs": [
+        {
+          "origin": "local",
+          "local_path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/bare_dispatch_guest.S",
+          "sha256_before": "e9d11ce2e4e5afea0ff4834f959768d849be1acc4ffcf75fac51c82d4555ad99",
+          "sha256_after": "e9d11ce2e4e5afea0ff4834f959768d849be1acc4ffcf75fac51c82d4555ad99"
+        }
+      ],
+      "outputs": [
+        {
+          "local_path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/quota-native/bare_dispatch_guest.S",
+          "sha256_after": "3d9f73e4d6d2ca0084198bf2f4fa36209811a22b1cda2fa83b940ce826bfa114",
+          "size_bytes": 7565
+        }
+      ]
+    }
+  ],
+  "object": {
+    "name": "bare_dispatch_guest.o",
+    "path": "/tmp/me1-build/t1800/bare_dispatch_guest.o",
+    "sha256": "d998b9a530500cf08f6f321d504ac58941bd8dab9c4aab1f3b4ebf0bd35e384e",
+    "size_bytes": 4944
+  },
+  "receipt_digest_sha256": "e7da45561233d4c3ffd7e1f58125aa0a2517d1cd571d2fd8c052aae80b7592e9"
+}

@@ -1,0 +1,14 @@
+{
+  "task": "T1879",
+  "commit": "87c1114a4325012939e897c734f4a4b4b5b88981",
+  "branches": [
+    "e2/t1879-tso-diamond-contract",
+    "entrega/1879-tso-diamond-contract"
+  ],
+  "remote": {
+    "e2/t1879-tso-diamond-contract": "87c1114a4325012939e897c734f4a4b4b5b88981\trefs/heads/e2/t1879-tso-diamond-contract",
+    "entrega/1879-tso-diamond-contract": "87c1114a4325012939e897c734f4a4b4b5b88981\trefs/heads/entrega/1879-tso-diamond-contract"
+  },
+  "push_verified": true,
+  "report_sha256": "5365c13cec3f572633cab249c2ef428de6b38b3a62af1fc38883faba1d3dfa3d"
+}

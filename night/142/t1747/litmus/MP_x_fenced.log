@@ -1,0 +1,14 @@
+Test MP_x_fenced Allowed
+States 3
+1:X0=0; 1:X4=0;
+1:X0=0; 1:X4=1;
+1:X0=1; 1:X4=1;
+No
+Witnesses
+Positive: 0 Negative: 3
+Flag Assuming-common-inner-shareable-domain
+Condition exists (1:X0=1 /\ 1:X4=0)
+Observation MP_x_fenced Never 0 3
+Time MP_x_fenced 0.01
+Hash=06a6d7382fb0e9805e4a1daad230f77f
+

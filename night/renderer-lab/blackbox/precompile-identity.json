@@ -1,0 +1,13 @@
+{
+  "utc": "2026-12-02T00:05:38.252079+00:00",
+  "source_commit": "ee3324163c5a99d150a17e7a1738ac1ccabd44a4",
+  "source_repo": "/mnt/v/masseffect/me1-sw2",
+  "source_snapshot": "/tmp/me1-build/t1743-blackbox-committed",
+  "remote_ref": "refs/heads/entrega/t1743-blackbox-lab",
+  "remote_hash": "15dc152da9062ac4a09d48d349a9562aaa4ae313",
+  "source_commit_is_ancestor_of_verified_remote": true,
+  "tree_status": " M scripts/t1743_blackbox/finalize.py\n?? .git-t1001-clone.sh\n?? .git-t1001-scan.sh\n?? .git-t1001-tp.sh\n?? .git-t996-probe.sh\n",
+  "C_free_bytes": 287321587712,
+  "V_free_bytes": 350031183872,
+  "reason": "Repeat only the thirteen changed objects with remote identity verified before compilation; first compile source identity was local and publication occurred later"
+}

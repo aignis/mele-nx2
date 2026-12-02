@@ -1,0 +1,39 @@
+{
+  "status": "PASS_IDENTIFIED_STARTUP_RESET_AND_RELRO_INTERVAL_ONLY",
+  "MOD0": "0xf0",
+  "BSS_zero_interval": [
+    "0xb5d0280",
+    "0xe8f4e60"
+  ],
+  "payload_interval": [
+    "0xb759800",
+    "0xb761800"
+  ],
+  "payload_covered_by_startup_memset": true,
+  "reset_site": "__nx_dynamic+0x44 at0xac9d924: memset(BSS_start,0,BSS_end-BSS_start), before init/main",
+  "RELRO": {
+    "interval": [
+      "0xb341000",
+      "0xb516000"
+    ],
+    "disjoint_payload": true,
+    "permission": 1,
+    "attribute_mask": 16,
+    "attribute_value": 16
+  },
+  "RELR_slots": 116326,
+  "RELR_payload_writes": 0,
+  "ordering": [
+    "_start+0xa8 __nx_dynamic: BSS memset and relocation then RELRO permission/attribute",
+    "_start+0xc0 __libnx_init",
+    "__libnx_init tail __libc_init_array",
+    "_start+0xdc main",
+    "main+0x648 first threadStart at0xa27c8"
+  ],
+  "unresolved_mapping_intervals": [
+    "threadCreate svcMapMemory/UnmapMemory stack addresses depend on runtime allocations",
+    "nvkmd_nvgpu_native_backing_restore_abandoned and backing_release call svcSetMemoryAttribute on backing allocations; pointer-range disjointness with payload not yet traced",
+    "shmemMap svcMapSharedMemory dynamic chosen virtual address; not a named reference to payload"
+  ],
+  "platform_assumption": "hbloader/Horizon map ordinary NRO BSS as CPU Normal coherent memory; absent exact installed loader identity/runtime mapping readback, not physical certification"
+}

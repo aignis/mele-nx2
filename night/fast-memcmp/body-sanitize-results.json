@@ -1,0 +1,26 @@
+{
+  "returncode": 0,
+  "stdout": "BODY_ASAN_UBSAN_PASS pairs=71979 exact_results_guards_memory_bounds\n",
+  "command": [
+    "gcc",
+    "-O1",
+    "-g",
+    "-fsanitize=address,undefined",
+    "-fno-omit-frame-pointer",
+    "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/t1816/body-sanitize.c",
+    "-o",
+    "/tmp/me1-build/t1816/body-asan-ubsan"
+  ],
+  "scope": "extracted exact comparison and range-check bodies; not assembly or full bridge",
+  "sources": {
+    "/home/icasula/e2-t1476-compose125/runtime/switch/source/sw_libc_shims125.c": "ea1336064d3c4599c9d439f1a2c5ec137f0e7e2c5842a328f65c403c4b21e58f",
+    "/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_fast_libc.c": "3ed2f842a5fface03d774660652a2e074ed3193886488a7e9295552466d55367"
+  },
+  "spans_sha256": {
+    "slow_guard": "2ec211606293993a9e01e301985f037eed44c3d1728b695a21fbb08ffe1bb713",
+    "slow_memcmp": "a0e20b6ab12202e893d4d5ed434c99e6f4462325b6b3d07c1a5e71e3e7f223c8",
+    "fast_guard": "1a2e56bfd29e88ee6e344b1a6d63e2d5b00703ad78c10de428d33628557d9f4b",
+    "fast_memcmp": "1d4162e9b8330ca5929839b2794a4bd9db24e987904e5c198dfc4014c915e9e9"
+  },
+  "generated_sha256": "56d8a02c3da81e3d7fb3078d4d2880ef069ff7c6312f76ce2342d7466843ba06"
+}

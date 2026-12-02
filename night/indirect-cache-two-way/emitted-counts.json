@@ -1,0 +1,172 @@
+{
+  "units": "Dynamic emitted AArch64 instructions, hash EOR through decoded target ADD, excluding identical gates/spill/quota/exit. Reject counts end before shared restore.",
+  "I07_primary_hit": 13,
+  "SoA_primary_hit": 13,
+  "SoA_secondary_hit_primary_key_mismatch": 21,
+  "SoA_secondary_hit_primary_invalid_RVA": 23,
+  "I07_key_mismatch": 8,
+  "SoA_both_key_mismatch": 15,
+  "SoA_primary_invalid_RVA_secondary_key_mismatch": 17,
+  "SoA_primary_key_mismatch_secondary_invalid_RVA": 17,
+  "SoA_both_invalid_RVA": 19,
+  "fill_representable_different_primary": 23,
+  "fill_identical_primary_skip": 21,
+  "fill_I07_representable": 19,
+  "full_fast_macro_all_emitted_path_counts": [
+    {
+      "symbol": "_recomp_indirect_call",
+      "counts": [
+        [
+          "hit",
+          31
+        ],
+        [
+          "hit",
+          38
+        ],
+        [
+          "hit",
+          39
+        ],
+        [
+          "hit",
+          41
+        ],
+        [
+          "hit",
+          46
+        ],
+        [
+          "hit",
+          48
+        ],
+        [
+          "reject_to_SAVE",
+          6
+        ],
+        [
+          "reject_to_SAVE",
+          10
+        ],
+        [
+          "reject_to_SAVE",
+          25
+        ],
+        [
+          "reject_to_SAVE",
+          27
+        ],
+        [
+          "reject_to_SAVE",
+          29
+        ],
+        [
+          "reject_to_SAVE",
+          34
+        ],
+        [
+          "reject_to_SAVE",
+          36
+        ],
+        [
+          "reject_to_SAVE",
+          42
+        ],
+        [
+          "reject_to_SAVE",
+          44
+        ],
+        [
+          "reject_to_SAVE",
+          46
+        ]
+      ]
+    },
+    {
+      "symbol": "_recomp_indirect_jump",
+      "counts": [
+        [
+          "hit",
+          31
+        ],
+        [
+          "hit",
+          38
+        ],
+        [
+          "hit",
+          39
+        ],
+        [
+          "hit",
+          41
+        ],
+        [
+          "hit",
+          46
+        ],
+        [
+          "hit",
+          48
+        ],
+        [
+          "reject_to_SAVE",
+          6
+        ],
+        [
+          "reject_to_SAVE",
+          10
+        ],
+        [
+          "reject_to_SAVE",
+          25
+        ],
+        [
+          "reject_to_SAVE",
+          27
+        ],
+        [
+          "reject_to_SAVE",
+          29
+        ],
+        [
+          "reject_to_SAVE",
+          34
+        ],
+        [
+          "reject_to_SAVE",
+          36
+        ],
+        [
+          "reject_to_SAVE",
+          42
+        ],
+        [
+          "reject_to_SAVE",
+          44
+        ],
+        [
+          "reject_to_SAVE",
+          46
+        ]
+      ]
+    }
+  ],
+  "primary_sequence_normalized": [
+    "eor x16, x0, x0, lsr #12",
+    "and x16, x16, #MASK",
+    "adrp x1, 20000 <recomp_indirect_packed_cache>",
+    "add x1, x1, #0x0",
+    "ldr x2, [x1, x16, lsl #3]",
+    "mov w16, w2",
+    "eor x16, x16, x0",
+    "cbnz x16, TARGET",
+    "lsr x16, x2, #32",
+    "cbz x16, TARGET",
+    "adrp x1, 0 <_start>",
+    "add x1, x1, #0x0",
+    "add x16, x1, x16"
+  ],
+  "cycle_or_gain_claim": false,
+  "SoA_tradeoff": "Secondary is 16KiB away and may incur extra cacheline/TLB residency costs; primary load unchanged. No AoS same-cacheline assumption."
+}

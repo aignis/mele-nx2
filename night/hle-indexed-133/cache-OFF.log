@@ -1,0 +1,6 @@
+HOST_HLE_CALL strlen nid=? site=0x11010 rdi=0x2100 rsi=0x0 rdx=0x0 -> 0x5
+HOST_HLE_CALL wcslen nid=? site=0x1000 rdi=0x1100 rsi=0x0 rdx=0x0 -> 0x2
+HOST_HLE_CALL strlen nid=? site=0x11010 rdi=0x1000 rsi=0x0 rdx=0x0 -> 0x5
+HOST_HLE_CALL wcslen nid=? site=0x1000 rdi=0x1100 rsi=0x0 rdx=0x0 -> 0x2
+PASS cache collision and callback reentry
+PASS paired 27200 contracts; args/results/guest-effects/provider-boundary; 8 threads; qsort callback reentry

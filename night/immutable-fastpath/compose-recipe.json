@@ -1,0 +1,43 @@
+{
+  "task": "T1792",
+  "interface": "immutable-fastpath-compose-v1",
+  "status": "PAUSED_FOR_N03_ISA",
+  "objects_ready": false,
+  "replace_only": [
+    "bare_dispatch_guest.o",
+    "dispatch_gen.o"
+  ],
+  "parent_recipe": "out/night-20261201/indirect-hash/compose-recipe.json",
+  "recipe": "out/night-20261201/indirect-immutable-fastpath-recipe.json",
+  "quota_changed": false,
+  "compile": true,
+  "link": false,
+  "ftp": false,
+  "pending": [
+    "finish independent object relocation/source-binding review and null-function synthetic edge",
+    "finalize delivery recipe only after N03 priority"
+  ],
+  "completed": [
+    "two incremental production objects with schema2 receipts",
+    "actual ASM all 75320 targets/absents/high-bit aliases",
+    "CALL/JMP ABI GPR LR NZCV FPCR FPSR all SIMD; four NZCV patterns",
+    "odd/saturated/mismatch/null cache states; quotas 0/1/2/UINT_MAX",
+    "stable ON/OFF sampling and callback reentry; 160000 concurrent routes",
+    "QEMU C counter bank and host ASan UBSan TSan",
+    "ASM 20-slot collision/wrap; >16 returns original fallback",
+    "C allocated sections identical; original 1MiB index hash preserved",
+    "both object ISA scans"
+  ],
+  "objects": [
+    {
+      "path": "out/night-20261201/immutable-fastpath/bare_dispatch_guest.o",
+      "sha256": "11bfc42c4fc7335219cb34a3572782ddc3c3b12b9eaa1f30a448d030cbe40611",
+      "receipt": "out/night-20261201/immutable-fastpath/bare_dispatch_guest.o.receipt.json"
+    },
+    {
+      "path": "out/night-20261201/immutable-fastpath/dispatch_gen.o",
+      "sha256": "07f4668ccacd40bddc694d03cbd0ff245ca7ae5ffa1a6607a4349bd550a6b23d",
+      "receipt": "out/night-20261201/immutable-fastpath/dispatch_gen.o.receipt.json"
+    }
+  ]
+}

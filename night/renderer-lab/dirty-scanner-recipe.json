@@ -1,0 +1,184 @@
+{
+  "artifact": "out/night-20261201/renderer-lab/dirty-scanner-recipe.json",
+  "task": "T1762",
+  "for": "Ejecutor 3",
+  "status": "research_complete_candidate_design_only",
+  "utc": "2026-12-01T23:41:44.493476+00:00",
+  "baseline": "out/night-20261201/renderer-lab/source-baseline.json",
+  "sources": [
+    {
+      "local_path": "/home/icasula/e2-t1404-merged/source/texture_cache.cpp",
+      "commit": "07f4127b76ecb24501cd6645f235a8a0e925c355",
+      "git_path": "scripts/t1749/frozen/d4d3ca2c06db583f/texture_cache.cpp",
+      "sha256_after": "b9f7ac333f997730c0707a0ac7e59791a69a22e6f96db2ea639b14430c6aabdc",
+      "receipt": "out/night-20261201/renderer-lab/baseline/compile-receipts/src__video_core__texture_cache__texture_cache.cpp.o.json",
+      "frozen_blob_hash_matches": true
+    },
+    {
+      "local_path": "/home/icasula/e2-t1404-merged/source/t8_diag_switches.h",
+      "commit": "07f4127b76ecb24501cd6645f235a8a0e925c355",
+      "git_path": "scripts/t1749/frozen/1dd416dc68270e65/t8_diag_switches.h",
+      "sha256_after": "65b390eaf0c10193cd1d0fc3c52ab30355aa0d96edbd5c0e00b00ad0a0968914",
+      "receipt": "out/night-20261201/renderer-lab/baseline/compile-receipts/src__video_core__texture_cache__texture_cache.cpp.o.json",
+      "frozen_blob_hash_matches": true
+    },
+    {
+      "local_path": "/home/icasula/e2-t1404-merged/source/t8_dirty_scanner.h",
+      "commit": "07f4127b76ecb24501cd6645f235a8a0e925c355",
+      "git_path": "scripts/t1749/frozen/856b558d77ea6feb/t8_dirty_scanner.h",
+      "sha256_after": "366026fba75f05928fe0c0cc51d2d8579ce27cc076e240468c1c9f269be1affa",
+      "receipt": "out/night-20261201/renderer-lab/baseline/compile-receipts/src__video_core__texture_cache__texture_cache.cpp.o.json",
+      "frozen_blob_hash_matches": true
+    },
+    {
+      "local_path": "/home/icasula/e3-t881-graphics72/out/t881/tree/video_core/texture_cache/image.h",
+      "commit": "07f4127b76ecb24501cd6645f235a8a0e925c355",
+      "git_path": "scripts/t1749/frozen/d720719e1133a600/image.h",
+      "sha256_after": "13cb484e7dd6e1c6e9c3ba2a0cc4370ae2f1e3d55607841441b1f6bb44c219b5",
+      "receipt": "out/night-20261201/renderer-lab/baseline/compile-receipts/src__video_core__texture_cache__texture_cache.cpp.o.json",
+      "frozen_blob_hash_matches": true
+    },
+    {
+      "local_path": "/home/icasula/e2-t1404-merged/source/backend.cpp",
+      "commit": "07f4127b76ecb24501cd6645f235a8a0e925c355",
+      "git_path": "scripts/t1749/frozen/6acbc50433e3e91a/backend.cpp",
+      "sha256_after": "c18cc7e66037142dec655368bca2bf91d8d0ac56a3d910a31b008c4ce89510b7",
+      "receipt": "out/night-20261201/renderer-lab/baseline/compile-receipts/backend.cpp.o.json",
+      "frozen_blob_hash_matches": true
+    },
+    {
+      "local_path": "/home/icasula/e3-t964-graphics72-import/out/t964/tree/video_core/texture_cache/image.h",
+      "commit": "07f4127b76ecb24501cd6645f235a8a0e925c355",
+      "git_path": "scripts/t1749/frozen/75dc32be135af5be/image.h",
+      "sha256_after": "13cb484e7dd6e1c6e9c3ba2a0cc4370ae2f1e3d55607841441b1f6bb44c219b5",
+      "receipt": "out/night-20261201/renderer-lab/baseline/compile-receipts/backend.cpp.o.json",
+      "frozen_blob_hash_matches": true
+    },
+    {
+      "local_path": "/home/icasula/e2-t1404-merged/source/vk_rasterizer.cpp",
+      "commit": "07f4127b76ecb24501cd6645f235a8a0e925c355",
+      "git_path": "scripts/t1749/frozen/1b83dd07496f8033/vk_rasterizer.cpp",
+      "sha256_after": "8ab239535a6c67b942573ce64a0a09b282ab3cd3a1fac73cec4a20823fc04412",
+      "receipt": "out/night-20261201/renderer-lab/baseline/compile-receipts/src__video_core__renderer_vulkan__vk_rasterizer.cpp.o.json",
+      "frozen_blob_hash_matches": true
+    },
+    {
+      "local_path": "/home/icasula/e2-t72-all-in-one/out/t72/library/tree/video_core/texture_cache/image.h",
+      "commit": "07f4127b76ecb24501cd6645f235a8a0e925c355",
+      "git_path": "scripts/t1749/frozen/25b0e75ca0dbc644/image.h",
+      "sha256_after": "13cb484e7dd6e1c6e9c3ba2a0cc4370ae2f1e3d55607841441b1f6bb44c219b5",
+      "receipt": "out/night-20261201/renderer-lab/baseline/compile-receipts/src__video_core__renderer_vulkan__vk_rasterizer.cpp.o.json",
+      "frozen_blob_hash_matches": true
+    },
+    {
+      "local_path": "/home/icasula/e3-t1445-terminal-v2/source/image.cpp",
+      "commit": "07f4127b76ecb24501cd6645f235a8a0e925c355",
+      "git_path": "scripts/t1749/frozen/836827a377a47168/image.cpp",
+      "sha256_after": "7c28d865d70673fa889a378a0b6c82fb383b857d4d9f8e38e5fbeeaad46c7ff5",
+      "receipt": "out/night-20261201/renderer-lab/baseline/compile-receipts/src__video_core__texture_cache__image.cpp.o.json",
+      "frozen_blob_hash_matches": true
+    }
+  ],
+  "antecedents": [
+    ".relevo/registro.md:350 (39b per-frame scan; no 64-frame backoff)",
+    ".relevo/registro.md:370 (GPU-thread assertion)",
+    ".relevo/registro.md:435 (unmap generations)",
+    "docs/reviews/20261201-hipotesis-memoria-rendimiento-133.md:27-30,84-85"
+  ],
+  "finding": "Deleting the epoch-triggered clear alone is UNSAFE. A dirty page bitmap cannot help when the UID early return prevents Scan from consuming it. Existing test_write_bitmap already asserts same-UID notification must rescan.",
+  "lifecycle": [
+    "t8_dirty_scanner.h:39 thread_local unordered_set<u64>, GPU/CP thread lifetime; key is image_uid, not recycled ImageId or address. Only insert is ScanImage:170, before Scan, even if Scan does no useful work. No per-image erase at FreeImage/DeleteImage; dead UIDs remain until a clear.",
+    "Clear sites: AdvanceFrame:150-156; hash_revision change:161-163; FULL:166; external write epoch:168-169; pending full unmap:430-433; ApplyUnmapReset:440-442. Frame round ends at backend.cpp:585-595 after WaitGpuIdle and output_buffer; AdvanceGen:140 only increments g_gen, does NOT clear set.",
+    "g_gen controls page shadow reuse; scan_frame and verified_frame independently implement 32-frame safety. NotifyWrite:101-105 marks bits then release-publishes epoch in TRACKED only. ScanImage acquire-loads it; Scan:181 also consumes epoch and increments generation, without clearing UID cache there.",
+    "MarkDirty clips [0,3584MiB), 4KiB pages; ConsumeDirty:346-351 is destructive and shared among aliases. It is not a per-image version. Preserve consume-before-hash and mark-again-on-failed-invalidation:267.",
+    "Rasterizer::InvalidateMemory:1287-1296 calls NotifyWrite before buffer/image invalidation; scanner reentry is suppressed by invalidating_from_scan:328-330. Invalidation marks every overlapping image CpuDirty (texture_cache.cpp:139-167). Unmap queues CPU-side resets then drains on CP:113-137,420-470, including identical-byte remaps.",
+    "GPU buffer writes set overlapping images GpuDirty: texture_cache.cpp:170-185, Rasterizer::BindBuffers:823-825. Actual image GPU ownership requires BOTH GpuModified and GpuContentWritten: texture_cache.cpp:738-745,826-838; pages owned by GPU are skipped without touching shadows:scanner:208-214. Do not equate GpuModified at binding with actual content.",
+    "image.cpp:183 allocates global incrementing image_uid; texture_cache.cpp:1246-1289 defers physical destruction. Aliases share guest pages but keep distinct UIDs. Keep ownership, barriers, imported flushes, uploads and deferred retirement unchanged."
+  ],
+  "one_candidate": {
+    "name": "range-versioned same-frame scanned-image cache",
+    "default": "OFF; reference path remains verbatim; applies only HASH_TRACKED",
+    "change": "Replace global write-induced eviction of all scanned UIDs with per-entry validation against non-destructive write versions of covered 16MiB blocks. This is one cache-invalidation change, not a change to Scan or page hashing.",
+    "producer": "224 atomic uint64 block versions for 3584MiB arena (1792 bytes). After guest write and MarkDirty, increment every intersecting block version with release before publishing existing g_ext_epoch. Version maintenance must run even while option OFF so OFF/ON transitions cannot lose writes. Saturating/invalid size or out-of-arena range triggers a separate global fallback revision; NotifyExternalChange also triggers that fallback. No wrapping version may be reused: force reset before wrap.",
+    "consumer": "After acquire-loading external epoch, preserve last_ext and ++g_gen. ON/TRACKED only: do not globally clear for ordinary in-arena writes; each UID entry includes original addr,size and a snapshot of all covered block versions captured BEFORE Scan. Match addr,size, frame/reset revision and every acquire-loaded version before a hit. Never use destructive dirty bits as proof. Any mismatch erases entry and runs unchanged Scan. Store pre-scan versions, never post-scan versions, so a concurrent write is retried next access. Keep conservative global clears for unknown changes and all original unmap/frame/hash-mode reset sites.",
+    "gpu_gate": "A version cache must also invalidate on GPU alias writes/ownership changes. Before approval, enumerate effective image/buffer GPU write and ownership-release sites and bump intersecting versions there, or conservatively clear the cache for those events. Do not cache ranges while HasGpuModifiedImageInRegion is true. Existing GPU paths have no demonstrated exhaustive notification contract for the new cache: THIS IS AN OPEN VALIDATION GATE, not a claim implementation is safe today.",
+    "transition": "Latch requested ON/OFF only in existing CP AdvanceFrame after reference present idle point; clear both cache representations; increment cache reset revision. Keep dirty bits, page shadows and existing generations intact; no reset to clean. OFF->ON->OFF with live resources must match OFF reference. Do not add a GPU wait or alter present/UI/runtime.",
+    "delivery_independent": "Recipe can be handed off now without waiting for T351. Implementation/rebase and differential bank are subsequent work; do not touch current E3 T351 implementation or block its delivery."
+  },
+  "bank": {
+    "existing": "/home/icasula/e3-t498-write-tracking/renderer/switch_videocore/tests/dirty_scanner_regressions.cpp",
+    "sha256": "98be4e5ab9cbfa5084d8b01deee58798b67484cbe1495b41ce4f14d22b4b8bc0",
+    "reuse": [
+      "test_write_bitmap:802-831 (same-UID check 819-820, cross-thread, cross-page, safety, broad invalidation)",
+      "test_unmap_scope:682-703; test_unmap_remap:656-680 (identical bytes)",
+      "test_same_4k_page_clobber_parity:705-727",
+      "test_gpu_image_provenance:586; test_gpu_image_no_cpu_reupload:763; staged TOCTOU:500"
+    ],
+    "build_reference": "/home/icasula/e3-t498-write-tracking/scripts/t8b_build_dirty_scanner.py:98-170 uses real overlay, no-op PC PageManager and T8_DIRTY_SCANNER_TEST. Adapt isolated bank to exact T1749 source set; historical source alone is not current equivalence. Do not execute historical full build script blindly.",
+    "differential": "Compare reference OFF, candidate ON and OFF restored with same writes and completed GPU readback bytes/image hashes plus ownership flags and invalidation results. Counters may differ only for eliminated clean walks. Add unrelated block write -> same UID clean hit; overlapping write -> same UID changed content; two UID aliases where B consumes dirty bit before A; writes across 16MiB and 4KiB boundaries; producer paused between version bumps and epoch; GPU ownership transfer and remap; fallback/overflow; 32-frame safety. Current bank exists; added cases and rebase are NOT executed here.",
+    "mutant": "Delete ScanImage epoch clear without replacement; existing test_write_bitmap:819-820 must fail same-image dirty notification deduplicated away. Strong content mutant: suppress one relevant block-version increment only, ScanImage(A), change one texel+NotifyWrite(A), rescan same UID and readback; reference invalidates and yields new texel, mutant must retain old texel or mismatch hash. Test must fail on missing actual invalidation, not only count avoided scans.",
+    "reject": "Any content/ownership mismatch, surviving mutant, same-frame write missed, dirty bit lost, identical remap not reinitialized or OFF restoration mismatch rejects candidate. PC replay cannot establish Switch cache coherence or physical FPS."
+  },
+  "measurements": {
+    "1e8ea1ab6617399f7f00cd12876aad80": {
+      "F_ms_per_frame": 193.86,
+      "R_ms_per_frame": 65.96,
+      "scan_ms_per_frame": 17.46,
+      "gpu_ms_per_frame": 35.14,
+      "cp_t351_flush_ms_per_frame": 4.79,
+      "cp_upload_ms_per_frame": 0.121,
+      "upload_ns_S_upload_ns": 0,
+      "staging_hit": 0,
+      "imported_hit": 1263420,
+      "t351_flushes": 871,
+      "t351_flush_bytes": 21987866688,
+      "t351_flush_MiB_per_frame": 96.633,
+      "t351_flush_MB_per_frame": 101.327,
+      "tex_evicted": 131,
+      "scan_bytes_hashed": 4417421312,
+      "scan_MiB_per_frame": 19.414,
+      "scan_MB_per_frame": 20.357,
+      "img_upload_bytes": 9085507584,
+      "img_upload_MiB_per_frame": 39.929,
+      "img_upload_MB_per_frame": 41.869
+    },
+    "7a7e4fd66d944184f3c04e9f22eb0518": {
+      "F_ms_per_frame": 202.53,
+      "R_ms_per_frame": 31.56,
+      "scan_ms_per_frame": 7.28,
+      "gpu_ms_per_frame": 20.83,
+      "cp_t351_flush_ms_per_frame": 3.57,
+      "cp_upload_ms_per_frame": 0.08,
+      "upload_ns_S_upload_ns": 0,
+      "staging_hit": 0,
+      "imported_hit": 535284,
+      "t351_flushes": 828,
+      "t351_flush_bytes": 17870995200,
+      "t351_flush_MiB_per_frame": 82.334,
+      "t351_flush_MB_per_frame": 86.333,
+      "tex_evicted": 113,
+      "scan_bytes_hashed": 2037903360,
+      "scan_MiB_per_frame": 9.389,
+      "scan_MB_per_frame": 9.845,
+      "img_upload_bytes": 3843352576,
+      "img_upload_MiB_per_frame": 17.707,
+      "img_upload_MB_per_frame": 18.567
+    }
+  },
+  "savings": {
+    "estimate_ms": null,
+    "physical_5pct_accredited": false,
+    "limit": "Only scan timer envelope is known: 17.46 ms/f at 193.86 ms/f in run1, 7.28 at 202.53 in run2. Complete serial elimination would imply +9.90% / +3.73% FPS; impossible target for this cache alone, not a measured upper bound for wall time. Timers overlap; scan timer excludes UID/set manipulation before Scan. Unknown fraction of redundant page walks and added producer atomic/snapshot cost; gain can be zero or negative. Do not add T351 saving to overlapping timers. Require measured >=5% renderer gate on comparable controlled physical A/B after T351 baseline."
+  },
+  "license": {
+    "scanner": "SPDX GPL-3.0-or-later at effective scanner:1",
+    "upstream_branch": "texture_cache.cpp:1295-1296 carries GPL-2.0-or-later for non-Switch upstream branch; preserve notices and repository obligations",
+    "external_code_recommended": false,
+    "maturity": "Existing coherence bank; new range-version design unimplemented and unvalidated."
+  },
+  "limits": [
+    "No implementation edits, compilation, tests or FTP performed. Only authorized recipe file written.",
+    "Exact frozen blobs resolved by git show at receipt commits; current primary scanner hash also matches receipt. Some frozen paths are not checked out on master; use commit:path.",
+    "GPU notification completeness remains open; no production safety approval or NRO readiness claimed."
+  ]
+}

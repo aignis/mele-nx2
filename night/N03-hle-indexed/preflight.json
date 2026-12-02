@@ -1,0 +1,156 @@
+{
+  "task": "T1771",
+  "utc": "2026-12-02T00:13:12.941320+00:00",
+  "status": "PARENT_AND_INPUTS_FROZEN_WAITING_E1_PACKAGE",
+  "composition_ready": false,
+  "parent": {
+    "nro": {
+      "path": "out/night-20261201/N02-indirect-counter/N02-indirect-counter-ME1.nro",
+      "sha256": "4f5968318f4136cdf66e4b311e8979491d3bfd9092b6c85589a995f0f839a77f",
+      "bytes": 189616184
+    },
+    "elf_raw": {
+      "path": "out/night-20261201/N02-indirect-counter/N02-indirect-counter-ME1.elf",
+      "sha256": "782ddc7744971d8cf75bcff0f7e7c539ece596e15c6e4ab790d5d69c3a103a54",
+      "bytes": 385995152
+    },
+    "elf_final": {
+      "path": "out/night-20261201/N02-indirect-counter/N02-indirect-counter-ME1-nx2.elf",
+      "sha256": "2ec3e202960895089e95e9429294c54afa7ccda3b556cf243bfebe1551030479",
+      "bytes": 385995152
+    },
+    "map": {
+      "path": "out/night-20261201/N02-indirect-counter/N02-indirect-counter-ME1.map",
+      "sha256": "03fb6871fba6d1e14b71c10455378c709af3a4f9f110a1e1c3cf90b7d8e55d82",
+      "bytes": 29343569
+    },
+    "nacp": {
+      "path": "out/night-20261201/N02-indirect-counter/N02-indirect-counter-ME1.nacp",
+      "sha256": "4d6c52fac33aa0e2ba81b6d82cd1614d5c4f939ffd276a07a88e0ffa009f19a4",
+      "bytes": 16384
+    }
+  },
+  "parent_evidence": [
+    {
+      "path": "out/night-20261201/N03-hle-indexed/parent/verification.json",
+      "sha256": "fa10d5d8e6735c566a19e51e662dae4f64c9f6582d801b8a12de4f33002296bd",
+      "bytes": 4263
+    },
+    {
+      "path": "out/night-20261201/N03-hle-indexed/parent/review-final.txt",
+      "sha256": "3b3fcf056546b85b356239dc51ce2644905501b3e846f8d4df3a7a60e9e6447e",
+      "bytes": 2780
+    },
+    {
+      "path": "out/night-20261201/N03-hle-indexed/parent/startup-review.txt",
+      "sha256": "e46b276ebbdde002f3c7e2b3c4418ac1cf2b4edd5400351381e91d1b3a432672",
+      "bytes": 2078
+    },
+    {
+      "path": "out/night-20261201/N03-hle-indexed/parent/isa.json",
+      "sha256": "8c3b4c4c239070e85abaf46dbd3f77da130d9842f76dff51f22531d8726377d3",
+      "bytes": 8654
+    },
+    {
+      "path": "out/night-20261201/N03-hle-indexed/parent/bank-identity.json",
+      "sha256": "f898fabf4ca19a564d8b23d186f62d7e010eea01817739e347d76f83b10cb41e",
+      "bytes": 16105
+    },
+    {
+      "path": "out/night-20261201/N03-hle-indexed/parent/startup-dossier.json",
+      "sha256": "e8773b5db2e4c4fbfe02eba74309c26affe74df3f91dbf92b72b666baff754fd",
+      "bytes": 22019
+    },
+    {
+      "path": "out/night-20261201/N03-hle-indexed/parent/load-order-comparison.json",
+      "sha256": "13da41dcbe619cec60e9dc4f4f7cb61fb1d67b44143b91bae17c002bc70ba3fb",
+      "bytes": 375
+    },
+    {
+      "path": "out/night-20261201/N03-hle-indexed/parent/selected-object.json",
+      "sha256": "74ea4b5a5d285ae448dd98460792af3cb6470c04dfcb7ff17e4ec06bdc2079c4",
+      "bytes": 473
+    },
+    {
+      "path": "out/night-20261201/N03-hle-indexed/parent/link-command.json",
+      "sha256": "f2b1eebb431de102fbc12c045fa6e240fce2fe0485b30724e7eb62fbce7b78e7",
+      "bytes": 3029
+    }
+  ],
+  "input_recipe": {
+    "path": "out/night-20261201/hle-indexed-133/compose-recipe.json",
+    "sha256": "76533ae886cdb6470681d6b0f4624d3690b96691c994de5a905f39d8c2bc72b1",
+    "bytes": 688
+  },
+  "recipe_snapshot": {
+    "path": "out/night-20261201/N03-hle-indexed/recipe-at-preflight.json",
+    "sha256": "76533ae886cdb6470681d6b0f4624d3690b96691c994de5a905f39d8c2bc72b1",
+    "bytes": 688
+  },
+  "objects_ready": false,
+  "tests_pending": [
+    "effective object reproduction",
+    "paired same-prestate contracts",
+    "QEMU",
+    "sanitizers",
+    "mutant"
+  ],
+  "interface": "hle-indexed-133/compose-recipe.json; final delta schema pending E1",
+  "delta": "Only E1 final explicitly declared delta; not inferred from intermediate files",
+  "frozen_inputs": {
+    "path": "out/night-20261201/N03-hle-indexed/frozen-inputs.json",
+    "sha256": "d87db2802cb5d9a5a1a9f9a709da83d64881530dc9a1e5180234ca00980cfea1",
+    "bytes": 91782
+  },
+  "input_count": 546,
+  "runtime_count": 66,
+  "corpus_count": 466,
+  "archive_count": 14,
+  "preserve": [
+    "N02 conditional counter dispatch_gen.o hash 1abd3ab3785f41155334bdbfdcd1eecd94b9d8cde71fe7fa348829856c4dc57f",
+    "N01 corpus unchanged",
+    "wrappers",
+    "renderer",
+    "driver",
+    "profiler",
+    "startup/UI"
+  ],
+  "integration_reference": {
+    "repository": "/home/icasula/e1-spin-fastpath/src",
+    "ref": "integration/me1",
+    "commit": "dcbcc1bc2db2b521dc1c2a4ceeef293b4e28e707",
+    "remote": "31710e967d5bd15e9bf03e89605c57af3f8ee952\trefs/heads/integration/me1",
+    "tree_status": ""
+  },
+  "commands": {
+    "link": {
+      "path": "out/night-20261201/N03-hle-indexed/link-command.json",
+      "sha256": "844a869b63f25b5077b9fb2978870fecfd314ff98d41d3dd1482b6447a337ff3",
+      "bytes": 3240
+    },
+    "post_link": [
+      "patch_replay_libgcc.py RAW FINAL",
+      "copy exact parent NACP",
+      "elf2nro FINAL NRO --nacp=NACP",
+      "scripts/check_nro.py NRO FINAL"
+    ],
+    "publication": "verification.json and startup-dossier.json for parallel review/ISA"
+  },
+  "gates_before_link": [
+    "Final recipe objects_ready=true and explicit delta/object hashes",
+    "E1 approved banks bound to exact published executables and provider; do not repeat banks",
+    "Changed-object compile-wrapper receipt/source provenance and selected object hashes",
+    "Recheck all frozen unchanged inputs",
+    "Clean link with 554 ordered LOAD equal parent/133 after declared path normalization",
+    "check_nro and startup dossier versus parent/133; declare all differences"
+  ],
+  "provenance": "PARTIAL_DIAGNOSTIC; inherited objects preserved by hash, not globally source-object accredited",
+  "gain": "Unknown; no physical gain measured",
+  "ftp": false,
+  "full_compilation": false,
+  "free_bytes": {
+    "/mnt/c": 287298486272,
+    "/mnt/v": 349996056576,
+    "/": 805873225728
+  }
+}

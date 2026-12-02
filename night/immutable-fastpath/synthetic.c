@@ -1,0 +1,8 @@
+#include <stdint.h>
+#include <assert.h>
+#include <stdio.h>
+typedef struct{uint64_t key;void(*fn)(void);}Row;
+const Row recomp_dispatch_rows[]={{UINT64_C(2536356924206821170),(void(*)(void))4096},{UINT64_C(1517171018030768355),(void(*)(void))4112},{UINT64_C(499241061298002231),(void(*)(void))4128},{UINT64_C(17925390400502987616),(void(*)(void))4144},{UINT64_C(16907750777317900560),(void(*)(void))4160},{UINT64_C(15889996008431652649),(void(*)(void))4176},{UINT64_C(14874037146429439277),(void(*)(void))4192},{UINT64_C(13855992270411046945),(void(*)(void))4208},{UINT64_C(12839760283153658183),(void(*)(void))4224},{UINT64_C(11820016614143123024),(void(*)(void))4240},{UINT64_C(10802086310465832626),(void(*)(void))4256},{UINT64_C(9784094590011086198),(void(*)(void))4272},{UINT64_C(8762165410681096980),(void(*)(void))4288},{UINT64_C(7745001449584160655),(void(*)(void))4304},{UINT64_C(6727854150854240648),(void(*)(void))4320},{UINT64_C(5710152970164354056),(void(*)(void))4336},{UINT64_C(4691888620355834829),(void(*)(void))4352},{UINT64_C(3671751674796629024),(void(*)(void))4368},{UINT64_C(2653825899381840999),(void(*)(void))4384},{UINT64_C(1636463493217164334),(void(*)(void))4400}};
+const uint32_t recomp_dispatch_index[262144]={[262143]=1,[0]=2,[1]=3,[2]=4,[3]=5,[4]=6,[5]=7,[6]=8,[7]=9,[8]=10,[9]=11,[10]=12,[11]=13,[12]=14,[13]=15,[14]=16,[15]=17,[16]=18,[17]=19,[18]=20};
+extern void *asm_resolve(uint64_t);
+int main(void){for(unsigned i=0;i<20;i++)assert(asm_resolve(recomp_dispatch_rows[i].key)==(i<16?(void*)(uintptr_t)(4096+i*16):0));assert(!asm_resolve(UINT64_C(617983429663662630)));puts("ASM_WRAP_COLLISION_BOUND_FALLBACK_PASS");}

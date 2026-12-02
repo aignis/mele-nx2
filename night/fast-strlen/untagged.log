@@ -1,0 +1,2 @@
+mutant-untagged: /mnt/v/masseffect/me1-sw2/scripts/t1833/bridge.c:67: main: Assertion `argc==2 && lift_terminal_init(argv[1],"T1833","strlen")' failed.
+qemu: uncaught target signal 6 (Aborted) - core dumped

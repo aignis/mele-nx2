@@ -1,0 +1,43 @@
+{
+  "task": "T1880",
+  "commit": "1e8feef530b67d46f4cd34a6245ca478d29fba2e",
+  "branches": [
+    "e2/t1880-tso-fallthrough-model",
+    "entrega/1880-tso-fallthrough-model"
+  ],
+  "remote": {
+    "e2/t1880-tso-fallthrough-model": "1e8feef530b67d46f4cd34a6245ca478d29fba2e\trefs/heads/e2/t1880-tso-fallthrough-model",
+    "entrega/1880-tso-fallthrough-model": "1e8feef530b67d46f4cd34a6245ca478d29fba2e\trefs/heads/entrega/1880-tso-fallthrough-model"
+  },
+  "push_verified": true,
+  "report_sha256": "8e64e6a5b6167ab6d8b2abee6eab7c3f1022f1951f0827651f98326bba1cbe94",
+  "files": [
+    "out/night-20261201/tso-fallthrough-model-examples-t1880.json",
+    "out/night-20261201/tso-fallthrough-model-identity-t1880.json",
+    "out/night-20261201/tso-fallthrough-model-publish-t1880.py",
+    "out/night-20261201/tso-fallthrough-model-t1880.py",
+    "out/night-20261201/tso-fallthrough-model-windows-disk-t1880.json",
+    "out/night-20261201/tso-fallthrough-model.json"
+  ],
+  "model": {
+    "equivalence_cases": 276480,
+    "nzcv_extra_cases": 4608,
+    "island_equivalence_cases": 276480,
+    "mapped_instruction_interior_cases": 1008,
+    "by_shape": {
+      "('load', 2, False, 32)": 30720,
+      "('load', 2, True, 32)": 30720,
+      "('load', 2, True, 64)": 30720,
+      "('load', 4, False, 32)": 30720,
+      "('load', 4, True, 64)": 30720,
+      "('load', 8, False, 64)": 30720,
+      "('store', 2, False, 32)": 30720,
+      "('store', 4, False, 32)": 30720,
+      "('store', 8, False, 64)": 30720
+    },
+    "trace_result_sha256": "31869350536abf8dd22efe1fadeec9c44d49fba3d52d2fc3549d99165a39ec0c",
+    "residues": "all0..31 (both bit4 phases), hence all mod16; high0,0x123456780000,2^64-32 including ADD wrap; arena residues0..15",
+    "values": "zero, all ones, sign bit, signbit-1, mixed bits; rd14 and rd16; success and fault",
+    "trace_comparison": "Exact primitive identity,width,address,data register,fence order; result registers including x7/x16/x28, NZCV, written bytes and fault prefix. Memory reads are supplied observations, not concurrent-memory simulation."
+  }
+}

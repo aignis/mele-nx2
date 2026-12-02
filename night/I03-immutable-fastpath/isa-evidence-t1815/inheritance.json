@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "parent_isa_sha256": "f9d8db0aadb39eb1e211f292d26066d8564694617e63d86d5b5263e17d93e7dc",
+  "recipe_sha256": "111efb08c90a3348838f19f0668514efbc0e56ae6df843f8fba4867f6717c293",
+  "unchanged": 544,
+  "changed": [
+    "bare_dispatch_guest.o",
+    "dispatch_gen.o"
+  ],
+  "parent_evidence_rehashed": true,
+  "object_receipts_and_ISA_reused": true
+}

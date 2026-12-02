@@ -1,0 +1,33 @@
+{
+  "task": "T1678",
+  "milestone": "#13",
+  "timestamp_utc": "2026-12-01T19:36:46Z",
+  "candidate": "132b-cpu-memory-selfcheck.nro",
+  "completeness": "COMPLETE",
+  "ambiguity": false,
+  "zip_path": "out/physical-results-20261201/probe132b-retrieval/probe132b-logs.zip",
+  "zip_bytes": 3516,
+  "zip_sha256": "54fd582a1159218582a2652f8a393533dba1eb588fdc521c37edd61ab21ed8e4",
+  "artifacts": [
+    {
+      "role": "initial_and_stage_journal",
+      "remote_path": "/switch/cpu132-start-443687253833.log",
+      "local_path": "out/physical-results-20261201/probe132b-retrieval/cpu132-start-443687253833.log",
+      "bytes": 2542,
+      "sha256": "b17ee8c2f8219e2e6e9adbb7238ca3bb470414a06c392773bc4732e1a340ca5c",
+      "lines": 35,
+      "complete": true,
+      "summary": "START -> marker ON (31 0a) -> all stages code=0 -> FINAL code=0 -> consoleInitialised true -> DISPLAY_EXIT button_plus -> console_exit"
+    },
+    {
+      "role": "cpu_memory_measurement",
+      "remote_path": "/switch/cpu132/run-443692978427.log",
+      "local_path": "out/physical-results-20261201/probe132b-retrieval/run-443692978427.log",
+      "bytes": 1557,
+      "sha256": "f892597bed138a7fccdf042896e7192a484a5dbca1c6fe1138cfaf6f18f452c2",
+      "lines": 15,
+      "complete": true,
+      "summary": "CPU132 begin 64 MiB -> coherent/host_cached_noncoherent/imported all write_check=1 read_check=1 -> CPU132 end ok=1 elapsed_ns=1878828352"
+    }
+  ]
+}

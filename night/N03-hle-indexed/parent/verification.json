@@ -1,0 +1,110 @@
+{
+  "task": "T1763",
+  "variant_id": "N02-indirect-counter",
+  "status": "READY_FOR_PARALLEL_REVIEW_AND_ISA",
+  "artifacts": {
+    "nro": {
+      "path": "out/night-20261201/N02-indirect-counter/N02-indirect-counter-ME1.nro",
+      "sha256": "4f5968318f4136cdf66e4b311e8979491d3bfd9092b6c85589a995f0f839a77f",
+      "bytes": 189616184
+    },
+    "elf_raw": {
+      "path": "out/night-20261201/N02-indirect-counter/N02-indirect-counter-ME1.elf",
+      "sha256": "782ddc7744971d8cf75bcff0f7e7c539ece596e15c6e4ab790d5d69c3a103a54",
+      "bytes": 385995152
+    },
+    "elf_final": {
+      "path": "out/night-20261201/N02-indirect-counter/N02-indirect-counter-ME1-nx2.elf",
+      "sha256": "2ec3e202960895089e95e9429294c54afa7ccda3b556cf243bfebe1551030479",
+      "bytes": 385995152
+    },
+    "map": {
+      "path": "out/night-20261201/N02-indirect-counter/N02-indirect-counter-ME1.map",
+      "sha256": "03fb6871fba6d1e14b71c10455378c709af3a4f9f110a1e1c3cf90b7d8e55d82",
+      "bytes": 29343569
+    },
+    "nacp": {
+      "path": "out/night-20261201/N02-indirect-counter/N02-indirect-counter-ME1.nacp",
+      "sha256": "4d6c52fac33aa0e2ba81b6d82cd1614d5c4f939ffd276a07a88e0ffa009f19a4",
+      "bytes": 16384
+    }
+  },
+  "parent": {
+    "nro": {
+      "path": "out/139-no-stack-dmb/139-no-stack-dmb-on133-ME1.nro",
+      "sha256": "ccc04f16c15d9a2c51abe3d078c6d60ee007ca3b33d3da069b92c0f2beb82636",
+      "bytes": 189616184
+    },
+    "elf_raw": {
+      "path": "out/139-no-stack-dmb/139-no-stack-dmb-on133-ME1.elf",
+      "sha256": "3348a8c66702ba0ccaa3d8188e78b1acef132688dd8b848218cc75de7fdd9ab3",
+      "bytes": 385995072
+    },
+    "elf_final": {
+      "path": "out/139-no-stack-dmb/139-no-stack-dmb-on133-ME1-nx2.elf",
+      "sha256": "188a4c250c957afba0d243807c080e3617a183051d6eb840b58229c182a9ce23",
+      "bytes": 385995072
+    },
+    "map": {
+      "path": "out/139-no-stack-dmb/139-no-stack-dmb-on133-ME1.map",
+      "sha256": "aff8378f9e4963804f722b50b751dbdb4487a696ca2a3e7f2883fcc07f423c0c",
+      "bytes": 29343641
+    },
+    "nacp": {
+      "path": "out/139-no-stack-dmb/139-no-stack-dmb-on133-ME1.nacp",
+      "sha256": "4d6c52fac33aa0e2ba81b6d82cd1614d5c4f939ffd276a07a88e0ffa009f19a4",
+      "bytes": 16384
+    }
+  },
+  "integration_reference": {
+    "repository": "/home/icasula/e1-spin-fastpath/src",
+    "ref": "integration/me1",
+    "commit": "dcbcc1bc2db2b521dc1c2a4ceeef293b4e28e707",
+    "remote_at_delivery": "31710e967d5bd15e9bf03e89605c57af3f8ee952\trefs/heads/integration/me1"
+  },
+  "input_recipe": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/N02-indirect-counter/recipe-at-link.json",
+    "sha256": "68f66412829437b2fafdb39cc4fb92c55083cf2d425eccbe02b269afb983bb8a",
+    "bytes": 8020
+  },
+  "selected_object": [
+    {
+      "name": "dispatch_gen.o",
+      "before": {
+        "path": "/tmp/me1-build/139-no-stack-dmb-on133-ME1-t1744/dispatch_gen.o",
+        "sha256": "c5a5820fd488a85d2e0aaa5819c6c3d60953efc0a4de3bdd0eec2f5d0d079f91",
+        "bytes": 9199232
+      },
+      "after": {
+        "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/dispatch_gen.o",
+        "sha256": "1abd3ab3785f41155334bdbfdcd1eecd94b9d8cde71fe7fa348829856c4dc57f",
+        "bytes": 9199192
+      }
+    }
+  ],
+  "checks": {
+    "clean_link": "PASS",
+    "check_nro": "PASS",
+    "exact_parent_load_order_554": "PASS",
+    "unchanged_inputs_545": "PASS",
+    "E1_banks": "BANKS_PASS; reused without repetition",
+    "selected_object_matches_compile_receipt": "PASS",
+    "linked_runtime_66_preserved_in_tmp": "/tmp/me1-build/t1763-N02"
+  },
+  "compile_receipt": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/N02-indirect-counter/compile-receipt.json",
+    "sha256": "d1ca1f930a9f88173d6cad8f385091c2dc935edbe73fae26402f8fc281be1e95",
+    "bytes": 3607
+  },
+  "startup_dossier": "out/night-20261201/N02-indirect-counter/startup-dossier.json",
+  "duration_seconds": 129.733395,
+  "delivery_classification": "PARTIAL_DIAGNOSTIC",
+  "provenance": "Changed object compile-wrapper receipt; inherited objects preserved by hash without full source-object proof",
+  "gates": {
+    "review": "PENDING",
+    "isa": "PENDING",
+    "ftp": false
+  },
+  "gain": "Unknown; no physical measurement",
+  "ftp": false
+}

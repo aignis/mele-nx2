@@ -1,0 +1,38 @@
+{
+  "task": "T1836",
+  "stop_task": "T1839",
+  "status": "STOPPED_PARTIAL_NO_PASS",
+  "utc": "2026-12-02T03:11:09.228902+00:00",
+  "candidate_ready": false,
+  "production_modified": false,
+  "selector_modified": false,
+  "build": "AArch64 Linux fixture compiled; no NRO",
+  "run": "Exit -6 at incorrect fixture assertion after worker0 completion",
+  "observed": "slow/fast principal and worker0 passed prior assertions; completion reached; not a completed lifecycle/ABI bank",
+  "failure": "tests.c asserts !lift_guest_context_current(); production accessor returns TLS main fallback when active pointer is NULL. Assertion requires correction before any rerun.",
+  "pending": [
+    "Correct assertion using active TLS pointer; not applied due stop",
+    "Workers18/47, rebind, simultaneous owners, callbacks and gates not reached",
+    "Cooperative scheduler, callback ownership chain, sentinel fallback and sanitizer not certified"
+  ],
+  "sources": {
+    "shim-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "terminal.log": "dab09ce9ad6abbf6bceb9c2f663b595065338692e657cde571de5b3b0f072e1d",
+    "run.log": "e3d54d9566c5437977a360d9021479d856add6da42419c7c8f5ea2ad60b0597b",
+    "build.py": "b7af6b4f616b7a0fdb0fd27a9c2853a259e151f5fd1511f5aaaddee148ab9a2d",
+    "callback.S": "3c5284d0f01fb42b695881cda7756e50191d2e481809dcef602a14e183b94c1e",
+    "dispatcher.c": "078534f35d4db92cc76f81410a07db446855383c63bb65b84edf6d0701d2fcff",
+    "fixture.c": "25615fe5ae8fab2be0e626a979fa17da04059a26c947d2eb3d065ccc18816c62",
+    "lifecycle.c": "fc00540ad9940b7bc93214ea840b3bd952e521c69573b0532b078a9848a43006",
+    "paired-dependencies.S": "23b28f47b81b559cbc04d3d1c123368695e39b582633b3456fdb82e126004528",
+    "probe.S": "a780bc540f9f42888badcf38f76252038389311ef984ac01a5dc9a4ec90ab051",
+    "savedata-decline.c": "52a8c51bb4f906aafaefcbd50e391becf11ca2673fdc1ea08d8f3de2a3a373d0",
+    "tests.c": "782859ed30240090de2f2cfc1c5bec1ce9589bc3715f93bb56e315d51bab51e8"
+  },
+  "limits": [
+    "Bounded lifecycle extraction with platform mutex adapters and fixture HLE-depth; not complete runtime",
+    "No PASS, selector, candidate, NRO, link or FTP; no physical claim",
+    "Stopped by orchestrator priority packed32+32; no further bank work"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "effective_inputs": 546,
+  "unchanged": 544,
+  "changed": 2,
+  "corpus_unchanged": 466,
+  "barriers_preserved": true
+}

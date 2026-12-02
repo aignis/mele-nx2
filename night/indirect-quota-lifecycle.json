@@ -1,0 +1,274 @@
+{
+  "task": "T1791",
+  "interface": "indirect-quota-lifecycle-v1",
+  "delivery": "out/night-20261201/indirect-quota-lifecycle.json",
+  "status": "RESEARCH_COMPLETE_NATIVE_SLOW_LATCH_CONFIRMED_STATIC",
+  "conclusion": "Native main loads configured quota (ELF default 4096), native workers bind UINT_MAX; accepted indirect cache hits alone decrement in preemptive mode. At 1, every subsequent indirect goes slow and production quota_tick leaves 1 unchanged until explicit activation/bind/complete. No automatic 4096 reload in native mode.",
+  "inputs": [
+    "out/night-20261201/indirect-dispatch-recipe.json",
+    "out/night-20261201/indirect-immutable-fastpath-recipe.json"
+  ],
+  "effective_base": {
+    "elf": "out/133-savedata-names-prepared/133-savedata-names-ME1-nx2.elf",
+    "sha256": "3105188b5f63864de1a4ab35ffe84c190edc41bee8173031e21a6492e17404a6",
+    "map": "out/133-savedata-names-prepared/133-savedata-names-ME1.map",
+    "receipt": "out/133-savedata-names-prepared/receipt.json",
+    "object_root": "/tmp/me1-build/t1763-N02",
+    "binding": "Seven preserved object hashes independently recomputed and equal runtime entries in 133 receipt. Source path from DWARF/addr2line; runtime entry calls and TLS stores independently contrasted in final ELF, not inferred from source default."
+  },
+  "tls_layout": {
+    "thread_pointer": "ELF __aarch64_read_tp 0xac956b8: MRS TPIDRRO_EL0; LDR [x0,#504]; RET. Assembly uses same Switch ABI, never host TPIDR_EL0.",
+    "quota": {
+      "symbol": "lift_quota_left",
+      "elf_tls_st_value": "0x348",
+      "actual_TP_offset": "0x358",
+      "template_word": "0xffffffff",
+      "template_section": ".tdata",
+      "template_lma": "0xb4ce4d0",
+      "source": "/home/icasula/e1-t1446-terminal-runtime/runtime/switch/source/lift_threads.c:269-271"
+    },
+    "mode": {
+      "symbol": "lift_preemptive_mode",
+      "elf_tls_st_value": "0x26e60",
+      "actual_TP_offset": "0x26e70",
+      "initial_word": 0,
+      "template_section": ".tbss",
+      "source": "/home/icasula/e1-t1446-terminal-runtime/runtime/switch/source/lift_threads.c:172"
+    },
+    "configuration": {
+      "symbol": "lift_yield_quota",
+      "address": "0xb416214",
+      "ELF_data_word": 4096,
+      "source": "/home/icasula/e1-t1446-terminal-runtime/runtime/switch/source/lift_threads.c:246-249,438-442",
+      "override": "ME1_YIELD_QUOTA getenv/strtoul branch exists in effective ELF. ELF default does not establish launch environment. Native main final quota is Q or UINT_MAX when Q=0."
+    },
+    "native_enabled": {
+      "address": "0xb8ab160",
+      "evidence": "me1_threads_init effective 0xa4c72cc MOV w1,1; 0xa4c72dc STR to native_enabled. Native compile mode forced on in this ELF, independently of getenv return."
+    },
+    "template_publication": "Effective threadCreate copies initialized TLS via memcpy 0xacacacc and clears other TLS via memset 0xacacaa0. Guest owners then overwrite quota explicitly before guest entry; conclusions about actual guest start do not depend solely on template copying."
+  },
+  "writers": [
+    {
+      "symbol": "TLS initialization",
+      "writes": "quota=UINT_MAX, mode=0 for fresh OS TLS",
+      "source": "/home/icasula/e1-t1446-terminal-runtime/runtime/switch/source/lift_threads.c:172,271",
+      "evidence": "ELF symbol/section/template parse and threadCreate initialization; no guest code claimed to execute at this raw stage."
+    },
+    {
+      "symbol": "me1_threads_activate_main",
+      "writes": "mode=native_enabled; quota=Q ? Q : UINT_MAX",
+      "source": "/home/icasula/e1-t1446-terminal-runtime/runtime/switch/source/lift_threads.c:392-399",
+      "elf": "0xa4c7140; mode STP at 0xa4c7188; Q load 0xa4c71bc; CSEL 0xa4c71c4; quota STR 0xa4c71c8"
+    },
+    {
+      "symbol": "me1_threads_init",
+      "writes": "Q optional getenv/strtoul override; quota=Q ? Q : UINT_MAX after activate_main",
+      "source": "/home/icasula/e1-t1446-terminal-runtime/runtime/switch/source/lift_threads.c:401-446",
+      "elf": "0xa4c7220; activate call 0xa4c7358; quota STR 0xa4c73cc and env branch 0xa4c754c; Q store 0xa4c7534"
+    },
+    {
+      "symbol": "me1_threads_bind_current",
+      "writes": "successful native bind: mode=1; quota=UINT_MAX",
+      "source": "/home/icasula/e1-t1446-terminal-runtime/runtime/switch/source/lift_threads.c:305-315",
+      "elf": "0xa4c6760; MOV -1 0xa4c68e0; quota STR 0xa4c68f8; mode STP 0xa4c6914; failed bind does not establish this state"
+    },
+    {
+      "symbol": "me1_threads_complete_current",
+      "writes": "mode=0; quota=UINT_MAX after successful native completion",
+      "source": "/home/icasula/e1-t1446-terminal-runtime/runtime/switch/source/lift_threads.c:318-330",
+      "elf": "0xa4c6a00; MOV -1 0xa4c6b90; quota STR 0xa4c6ba8; mode clear 0xa4c6bb0"
+    },
+    {
+      "symbol": "lift_quota_tick",
+      "writes": "only mode=0: quota>1 decrements once; quota<=1 reloads Q or UINT_MAX BEFORE scheduler/HLE/runnable guards",
+      "source": "/home/icasula/e1-t1446-terminal-runtime/runtime/switch/source/lift_threads.c:287-302",
+      "elf": "0xa4c7aa0; mode LDR/CBNZ 0xa4c7ab4/0xa4c7ab8 returns 0xa4c7ad8; nonnative decrement STR 0xa4c7ad4; Q reload STR 0xa4c7af4; Q=0 fallback at 0xa4c7cd4"
+    },
+    {
+      "symbol": "_recomp_indirect_call / _recomp_indirect_jump CACHE_FAST",
+      "writes": "no preemptive check: validated hit with quota>1 stores quota-1; 0 or 1 goes slow without store",
+      "source": "out/night-20261201/indirect-counter/bare_dispatch_guest.S:72-86",
+      "elf": "CALL 0xa4965bc..0xa49680c; JMP 0xa49680c..0xa496a4c; effective object d0db8daf matches 133 receipt"
+    },
+    {
+      "symbol": "lift_spin_yield.S PROBE macro",
+      "writes": "mode=0 quota>1 decrements; <=1 slow; mode!=0 branches to separate native spin budget instead of touching dispatch quota",
+      "source": "/home/icasula/e1-t1446-terminal-runtime/runtime/switch/source/lift_spin_yield.S:14-35,47-55",
+      "evidence": "effective lift_spin_yield.o hash equals 133 receipt; symbols/relocations refer to both TLS variables; C partner lift_spin_yield_c early native_backoff at lift_threads.c:775-783"
+    }
+  ],
+  "consumers": {
+    "direct_quota_objects": [
+      "lift_threads.o (C TLS references may use .LANCHOR0/.LANCHOR1, not quota-named relocations)",
+      "bare_dispatch_guest.o",
+      "lift_spin_yield.o"
+    ],
+    "tick_callers": [
+      "lift_nro_io.o: lift_diag_block at 0xa4cf060; all traced exits tail-call tick at 0xa4cf150/0xa4cf160/0xa4cf17c",
+      "lift_dispatch.o: lift_diag_block/me1_diag_block source lift_dispatch.c:165-173; source definitions do not prove both duplicate symbols selected; final effective lift_diag_block is lift_nro_io provider",
+      "lift_threads.o: lift_spin_yield_c, cooperative branch"
+    ],
+    "start_callers": [
+      "lift_guest_arena.o references me1_threads_init",
+      "runtime_lift.o references activate_main and native_main_start",
+      "lift_threads.o: native_entry_body references successful bind, complete; init and native_main_start reference activate_main"
+    ],
+    "mode_readers_in_lift_threads_c": [
+      {
+        "function": "lift_audio_thread_sample",
+        "lines": "179"
+      },
+      {
+        "function": "native_progress",
+        "lines": "200"
+      },
+      {
+        "function": "me1_wait_concurrent",
+        "lines": "206"
+      },
+      {
+        "function": "lift_hle_enter",
+        "lines": "279"
+      },
+      {
+        "function": "lift_quota_tick",
+        "lines": "288"
+      },
+      {
+        "function": "me1_threads_bind_current",
+        "lines": "307"
+      },
+      {
+        "function": "me1_threads_complete_current",
+        "lines": "319"
+      },
+      {
+        "function": "me1_yield",
+        "lines": "475"
+      },
+      {
+        "function": "me1_switch_to",
+        "lines": "496"
+      },
+      {
+        "function": "me1_thread_join",
+        "lines": "553"
+      },
+      {
+        "function": "me1_time_yield",
+        "lines": "576"
+      },
+      {
+        "function": "sema_wait_core",
+        "lines": "726,732"
+      },
+      {
+        "function": "me1_sema_wait_full",
+        "lines": "753"
+      },
+      {
+        "function": "me1_sema_wait",
+        "lines": "767"
+      },
+      {
+        "function": "lift_spin_yield_c",
+        "lines": "777"
+      },
+      {
+        "function": "me1_thread_exit",
+        "lines": "792"
+      }
+    ],
+    "coverage": "Explicit symbol references scanned in preserved effective runtime .o files; source search across runtime of both provider trees found no additional quota writer. Object hash, DWARF and final instruction evidence cover listed production routes. Not a proof against arbitrary corrupted pointers or undisclosed post-link memory patching; no such path evidenced."
+  },
+  "owner_states": [
+    {
+      "kind": "UI / initializing OS owner",
+      "initial": "raw TLS UINT_MAX/mode0; me1_threads_init activates main CPU on this owner, forces mode1, writes Q/default4096 (twice around optional env override)",
+      "guest_entry": "UI initialization is not the final runtime OS-thread TLS; do not transfer its counter implicitly."
+    },
+    {
+      "kind": "principal runtime OS thread",
+      "initial": "runtime_thread -> activate_main -> Q/default4096, mode1; native_main_start -> activate_main again -> Q/default4096, mode1, before actual guest root",
+      "evidence": "runtime_thread ELF 0xa48f0a0; calls at 0xa48f0c8 and 0xa48f188. native_main_start 0xa4cb7c0 calls activate_main 0xa4cb7d0. source runtime_lift.c:212-213,243-249; lift_threads.c:969-971"
+    },
+    {
+      "kind": "native worker",
+      "initial": "fresh TLS UINT_MAX/mode0; native_entry_body waits for publication, verifies affinity, successful bind sets UINT_MAX/mode1 before guest entry",
+      "evidence": "native_entry_body 0xa4c6c60; bind call 0xa4c6e24; completion tail 0xa4c6ef0. source lift_threads.c:813-831. bind is not periodic callback entry."
+    },
+    {
+      "kind": "HLE guest callback / nested indirect / resumed native owner",
+      "initial": "inherits SAME OS-thread TLS quota/mode; no automatic reload on HLE enter/leave, guest-context activation, callback return, OS descheduling, native wait/backoff or me1_yield",
+      "evidence": "lift_hle_enter/leave lift_threads.c:279-285 reset native spin backoff only. me1_yield:471-490 native branch uses owner yield; quota TLS not part of guest context/ctx_switch. Explicit quota refs limited to enumerated providers."
+    },
+    {
+      "kind": "cooperative owner (alternative mode, not selected native 133 after init)",
+      "initial": "activation Q/default4096 or UINT_MAX when disabled; all fibers share owner TLS",
+      "reload": "<=1 tick reloads even if not started, HLE active or no other runnable fiber; those guards control yield AFTER reload. Q=0 reloads UINT_MAX. Accepted fast indirect/spin paths and direct tick can all consume same budget."
+    },
+    {
+      "kind": "native worker completion/rebind",
+      "initial": "complete_current sets mode0/quotaUINT_MAX and deactivates guest context; subsequent successful bind resets mode1/quotaUINT_MAX. Principal activation explicitly resets Q; neither happens automatically on normal indirect dispatch."
+    }
+  ],
+  "transition_contract": {
+    "native_tick": "mode1: q->q for EVERY uint32 value, including 0,1,4096,UINT_MAX.",
+    "native_indirect_valid_hit": "q>1 -> q-1 and tail guest; q<=1 -> original SAVE/diag/lookup, tick returns with q unchanged; cache fills do not reload quota.",
+    "native_miss_or_sample_or_diagnostic": "go slow, q unchanged by tick. Therefore indirect count != quota consumption count.",
+    "native_latch": "At q=1 all later indirect fast attempts fail at quota until explicit writer changes TLS. Slow path still dispatches correct target, so this is a performance latch, not demonstrated deadlock. Same at q=0 if externally introduced.",
+    "principal_threshold": "From Q=4096, exactly 4095 accepted quota-consuming fast hits reach1, absent resets; NEXT attempted indirect is forced slow. This counts successful cache fast hits, not frames/calls/yields; stable sample/diagnostic ON may prevent any such countdown.",
+    "worker_threshold": "From UINT_MAX, UINT_MAX-1 accepted fast hits reach1, absent resets; no measured time-to-threshold. First cold miss does not decrement in native mode.",
+    "cooperative": "q>1 consumes once via fast path or C tick; q<=1 slow tick reloads and may yield if guards allow. No unconditional periodic OS yield established."
+  },
+  "justified_correction": {
+    "status": "PROPOSED_ISOLATED_CORRECTION_NOT_IMPLEMENTED_OR_BENCHMARKED",
+    "single_delta": "After resolving a valid indirect target and passing existing sample/diagnostic gates, check TLS lift_preemptive_mode. When nonzero, bypass the dispatch quota check/decrement and use existing fast tail. When zero, execute original quota block unchanged.",
+    "justification": "Production tick already deliberately disables cooperative quota on native owners; spin probe already distinguishes native mode. Preventing the indirect-only decrement removes mismatch causing the permanent slow latch. No change to native spin budget/backoff, mutable cache synchronization, host/absent decisions, diagnostics, mode writers or cooperative fairness.",
+    "intentional_state_delta": "Native internal q no longer counts successful indirect fast hits and q=0/1 no longer forces a scheduling no-op. This is a declared correction, not bit-identical quota telemetry. Reject if a live consumer of native q is found beyond this inventory.",
+    "why_not_reload4096": "Adding reload to preemptive quota_tick or resetting workers to4096 invents new native policy and creates unproven periodicity. Re-activation at every HLE callback would destroy the cooperative/shared-owner contract.",
+    "scope": "Separate candidate on exact sealed dispatch assembly, not an edit to N03 or immutable-fastpath recipe. One dispatch assembly object change; no C/TLS layout or quota-value change. No numerical performance claim."
+  },
+  "required_oracles": [
+    "Use actual production lift_quota_tick/TLS and exact dispatch assembly. For mode1 q=0/1/2/4096/UINT_MAX baseline tick preserves q; demonstrate baseline slow latch and candidate successful native target dispatch without changing q. No fake helper that reloads100.",
+    "Exercise actual activate_main and successful worker bind/complete with proper thread state: principal Q or UINT_MAX if0; worker UINT_MAX; complete mode0/UINT_MAX. Verify per-owner TLS with two OS threads and nested callbacks; no guessed ABI.",
+    "For mode0 compare exact pre/post q, g_started, HLE-depth and runnable guards with production helper. q=0/1 reload; q=2 decrements1; Q=0 reloadUINT_MAX; blocked HLE/no-runnable still reload but no yield.",
+    "CALL/JMP: GPR except designated scratch, NZCV/software guest flags, SP/LR, q0-q31, FPCR/FPSR; host/absent unchanged. Existing sample/diagnostic ON still enters original slow helper with exact counters/cadence/reentry.",
+    "Existing tests/arm64/indirect/cache_contract.c and out/night-20261201/indirect-counter/cache-adapted.c substitute helper which decrements/reloads100 regardless mode; their historical PASS CANNOT certify native lifecycle. Existing tests/spin_yield/run_contract.py and tests/hle_reentry/contract.c provide guard/ABI cases but must bind real production providers and correct TLS before acceptance.",
+    "Independent ISA/startup/wrapper and changed-object provenance gates before separate candidate delivery; physical frequency and benefit require observed thread/mode/quota evidence, not static threshold arithmetic."
+  ],
+  "limits": [
+    "No gameplay run, native quota trace, hit frequency, duration at1, cycles or FPS measured. Conditional reachability is accredited; occurrence during a physical run is not.",
+    "Source paths/hashes plus object receipt/DWARF are retained; complete historical compile receipt for each provider was not recreated. Decisive mode guard and initializer/writer conclusions independently checked in linked 133 ELF.",
+    "Do not interpret 4096 configuration as a timer or native reload cadence. No modifications to prior recipes."
+  ],
+  "license": {
+    "external_code_recommended": false,
+    "local_reuse": "LICENSE GNU GPL v3; existing lift_spin_yield.S declares MIT; no external dependency/code import recommended",
+    "maturity": "Existing production paths + static ELF evidence; correction and new lifecycle bank not implemented"
+  },
+  "activity": {
+    "implementation_modified": false,
+    "compiled": false,
+    "tests_executed": false,
+    "quota_changed": false,
+    "console_or_ftp": false,
+    "previous_recipes_modified": false,
+    "N03_dependency": false,
+    "background_processes_pending": false
+  },
+  "effective_object_hashes": {
+    "lift_threads.o": "fcf3a473ab9ac3cdd49c538fd4f1d2942e2da02ef36dc9e7c658909492dca2b2",
+    "lift_spin_yield.o": "5dc299619d2494881ed90b708dab3cb96d124fb406e327b917616a9801880bcd",
+    "lift_nro_io.o": "5919a9f5ed2e962250ec79bfc132437068e3e52c9ba5846dc4c5972dda020e92",
+    "lift_dispatch.o": "056fcc88283b6d9b885f15fcaa5aebbd53d0240f27442f84b952c2cf8eefa437",
+    "runtime_lift.o": "f15d6e2b8848f243aa255b0c0a376be146fde00d46536fed2e6d6b141ef206fc",
+    "lift_guest_arena.o": "f5882607c239bdfda72cf9fb5a50a4ee406330beec8d1a81a156b43d3959b1b9",
+    "bare_dispatch_guest.o": "d0db8daf78896c1bf47905df01729c34ddcc065eb564e8bf4154666dc7caac0f"
+  },
+  "input_hashes": {
+    "out/night-20261201/indirect-dispatch-recipe.json": "fde93828ccf14c37a16b710803a2ed3dd4eda6ac3715993aca7bb52c61f731ba",
+    "out/night-20261201/indirect-immutable-fastpath-recipe.json": "d3859cb3d85463ba475aca42bbbafedce6c3e6801f6e4b66f01ee5b8224adcc6"
+  }
+}

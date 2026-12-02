@@ -1,0 +1,15 @@
+{
+  "env_strings": {
+    "0xaceef70": "ME1_FAST_TIER2",
+    "0xaceef80": "ME1_FAST_STRLEN"
+  },
+  "helpers": {
+    "lift_fast_strlen": {
+      "old_address": "0xa491ac0",
+      "new_address": "0xa491b20",
+      "size": 164,
+      "bytes_equal": true,
+      "sha256": "5a5d9dbd1143f554cbdf3ae7c96eaa6c0799549c55c4b25087b93347c536dcb8"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "status": "FINAL_NOT_EXECUTED",
+  "checks_required": [
+    "Final verification clean_link/check_nro PASS and definitive artifact hashes before/after",
+    "Map 554 LOAD and 546 effective selected inputs incl staged object hashes; wrappers/providers unchanged",
+    "Apply every .rela.text relocation including eight TLSLE entries to selected object and compare every linked instruction; TLS value includes ABI TP offset16",
+    "Verify effective providers and unchanged dispatch index/table/75320 destinations",
+    "Final ELF executable-section and segment coverage; full decoder/raw scan or proven relocation-aware inheritance; no address-only inheritance",
+    "Revalidate libgcc readonly-zero guards and patched unwind cntd absence",
+    "Match NRO segments to final ELF and zero padding, RELR and wrappers",
+    "Preserve PARTIAL_DIAGNOSTIC; ISA-only PASS, independent startup/functional review required"
+  ]
+}

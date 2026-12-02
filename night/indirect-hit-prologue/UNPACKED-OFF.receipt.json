@@ -1,0 +1,72 @@
+{
+  "schema_version": "2.0",
+  "producer_kind": "compile_wrapper",
+  "producer_tool": "compile_with_receipt.py",
+  "started_utc": "2026-12-02T04:15:19.854108Z",
+  "finished_utc": "2026-12-02T04:15:19.876958Z",
+  "duration_s": 0.022886,
+  "cwd": "/tmp/me1-build/t1865",
+  "toolchain": {
+    "compiler_path": "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+    "compiler_realpath": "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+    "compiler_sha256": "9504c291350607593defc0bf3d042d5ed5eb61668d2ca0b22594f7174d952a4b",
+    "compiler_version": "aarch64-none-elf-gcc (devkitA64) 15.2.0"
+  },
+  "command": [
+    "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+    "-g",
+    "-Wall",
+    "-Wextra",
+    "-O2",
+    "-ffunction-sections",
+    "-mcpu=cortex-a78c+crypto",
+    "-mtp=soft",
+    "-fPIE",
+    "-D__SWITCH__",
+    "-DLIFT_INDIRECT_CACHE",
+    "-DLIFT_INDIRECT_PACKED_CACHE=1",
+    "-I/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hit-prologue",
+    "-ULIFT_INDIRECT_PACKED_CACHE",
+    "-DLIFT_INDIRECT_PACKED_CACHE=0",
+    "-c",
+    "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hit-prologue/candidate.S",
+    "-o",
+    "/tmp/me1-build/t1865/UNPACKED-OFF.o"
+  ],
+  "compile_returncode": 0,
+  "sources": [
+    {
+      "origin": "git",
+      "repo": "/home/icasula/e1-spin-fastpath/src",
+      "commit": "0c67dacf83744a4d56ccba82d82c88c0a7b6a4ae",
+      "git_path": "out/night-20261201/indirect-hit-prologue/candidate.S",
+      "git_blob_oid": "82685f74d7be215fee890393e201e5f6d822f240",
+      "git_blob_sha256": "de4740df1c5bf644831d4317d33fdf4c0977d18d5e555dd740cfa418c72b56f1",
+      "local_path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hit-prologue/candidate.S",
+      "sha256_before": "de4740df1c5bf644831d4317d33fdf4c0977d18d5e555dd740cfa418c72b56f1",
+      "sha256_after": "de4740df1c5bf644831d4317d33fdf4c0977d18d5e555dd740cfa418c72b56f1"
+    }
+  ],
+  "headers": [
+    {
+      "origin": "git",
+      "repo": "/home/icasula/e1-spin-fastpath/src",
+      "commit": "0c67dacf83744a4d56ccba82d82c88c0a7b6a4ae",
+      "git_path": "out/night-20261201/indirect-hit-prologue/guest_context_asm.h",
+      "git_blob_oid": "e469c5ccca07bdfb360504d1d7e5c2e821ea1d5e",
+      "git_blob_sha256": "ac0861b220f1fcf1d4c60c723ed8ce542c6c8ce582270d97baaab073c3d103b4",
+      "local_path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hit-prologue/guest_context_asm.h",
+      "sha256_before": "ac0861b220f1fcf1d4c60c723ed8ce542c6c8ce582270d97baaab073c3d103b4",
+      "sha256_after": "ac0861b220f1fcf1d4c60c723ed8ce542c6c8ce582270d97baaab073c3d103b4"
+    }
+  ],
+  "depfile": null,
+  "transformations": [],
+  "object": {
+    "name": "UNPACKED-OFF.o",
+    "path": "/tmp/me1-build/t1865/UNPACKED-OFF.o",
+    "sha256": "0e3c787d57717df3054472438be5275f1852ad4e87ab265b6be630bb5e363c33",
+    "size_bytes": 4840
+  },
+  "receipt_digest_sha256": "e1c26aee962600e0f58d13ee3d2792dd400be3d29e60448d0f6d41d2067da488"
+}

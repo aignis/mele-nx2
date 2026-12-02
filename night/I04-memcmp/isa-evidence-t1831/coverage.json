@@ -1,0 +1,33 @@
+{
+  "sections": [
+    {
+      "name": ".text",
+      "bytes": 181284216,
+      "words": 45321054,
+      "aligned": true
+    },
+    {
+      "name": ".init",
+      "bytes": 56,
+      "words": 14,
+      "aligned": true
+    },
+    {
+      "name": ".plt",
+      "bytes": 0,
+      "words": 0,
+      "aligned": true
+    },
+    {
+      "name": ".fini",
+      "bytes": 56,
+      "words": 14,
+      "aligned": true
+    }
+  ],
+  "expected_words": 45321082,
+  "decoded_instruction_words": 44266866,
+  "raw_all_executable_words": 45321082,
+  "full_disassembly_no_filters": true,
+  "note": "Raw sweep includes embedded data; disassembly follows ELF mapping symbols."
+}

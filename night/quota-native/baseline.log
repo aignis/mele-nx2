@@ -1,0 +1,7 @@
+PRODUCTION_LIFECYCLE_BASELINE_LATCH_PASS main Q4096/Q0 worker bind/complete nested callbacks two OS threads isolated TLS
+LIFT_NATIVE_PROGRESS slot=-1 generation=0 events=1 event=hle
+LIFT_NATIVE_PROGRESS slot=-1 generation=0 events=1 event=hle
+LIFT_NATIVE_PROGRESS slot=0 generation=0 events=1 event=hle
+LIFT_NATIVE_PROGRESS slot=1 generation=0 events=1 event=hle
+LIFT_NATIVE_PROGRESS slot=0 generation=0 events=2 event=done
+LIFT_NATIVE_PROGRESS slot=1 generation=0 events=2 event=done

@@ -1,0 +1,109 @@
+{
+  "task": "T1775",
+  "delivery": "out\\night-20261201\\indirect-hash-recipe.json",
+  "interface": "indirect-hash-recipe-v1",
+  "status": "RESEARCH_COMPLETE_NOT_IMPLEMENTED",
+  "recommendation": "1b: retain all sorted rows and add a generated static const uint32_t row-index hash, 262144 slots, linear probing, full uint64_t key comparison; bounded 16 probes then existing binary-search body as defensive fallback, without repeating diagnostics.",
+  "base": {
+    "composition_parent": "N02-indirect-counter; cumulative CPU staircase; do not silently substitute exact 133 or N01",
+    "verification": "out/night-20261201/N02-indirect-counter/verification.json",
+    "input": "out/night-20261201/indirect-counter/dispatch_gen_patched.c",
+    "input_sha256": "05d43782ea4f68e432c517ac3d46060bbd0a4452fcb75313428fb813869aead6",
+    "object_before_sha256": "1abd3ab3785f41155334bdbfdcd1eecd94b9d8cde71fe7fa348829856c4dc57f",
+    "rows": 75320,
+    "unique_keys": 75320,
+    "min_key": "0x20",
+    "max_key": "0x2789c70",
+    "mapping_sha256": "c3122cf80ddc15fadf0b7b6e851afbd249e25c79e2f0c101e94394810c7cefec",
+    "mapping_encoding": "ASCII each sorted row: 16 lowercase hex key, space, original target symbol, LF"
+  },
+  "effective_generator": {
+    "historical": "tools/gen_dispatch_table.py banner; original historical generator inputs/commit remain incomplete. Current checkout generator is NOT equivalent: non-atomic counter, different provenance. Do not recollect corpus from current .s files.",
+    "sealed_transform": "/mnt/v/masseffect/wt-e1-native-compose/scripts/t1761/patch.py:4-15",
+    "commit": "6db7abcc020a63e342675f6eda08e9a02ede1855",
+    "script_sha256": "4540c4e1e242e81cccfdb4a52831999ea8493f440cb93200f879bdffcee145ef",
+    "receipt": "out/night-20261201/indirect-counter/compile-receipt.json",
+    "required_new_producer": "Implement later a committed deterministic transform taking the sealed N02 C input. Assert input SHA, exact row count/uniqueness/strict order, preserve every row key and target symbol verbatim, insert const index and change only lookup search body after diagnostic prefix. Record script commit/blob/hash, command and source/object receipt. No new generator implemented in T1775."
+  },
+  "hash_contract": {
+    "formula": "h = ((uint64_t)((rip ^ (rip >> 12)) * UINT64_C(0x9e3779b97f4a7c15))) >> 46; unsigned wrap modulo 2^64 in producer and C; never truncate RIP to 32 bits.",
+    "generation": "Insert sorted row indices in original order. slots[h]=row_index+1; 0 means empty. Collision advances (h+1)&262143. Reject duplicates, table full, out-of-range slot, missing row, or any mismatch reconstructing mapping.",
+    "lookup": "Run unchanged N02 diagnostic prefix exactly once BEFORE search (callback can reenter). For up to 16 inspected slots: zero returns NULL; nonzero i checks rows[i-1].guest_addr == full rip before returning exact original fn; otherwise advance. After bound execute original binary-search body without calling public lookup again.",
+    "fallback": "NULL remains missing-target result. No new host-address/HLE routing. Assembly retains external and host >=0x40000000 behavior. Defensive binary fallback preserves all uint64 inputs even if later valid corpus has longer clusters, but generator must recompute bounds; no silent stale artifacts.",
+    "immutability": "static const uint32_t index; no runtime construction, allocation, locks, atomics, mutable once-state or thread-local state. Existing row array/symbol/count remain exact; index is private.",
+    "proof_all_absent": "Any hash hit requires equality with an actual original full-width key, so an absent uint64 cannot become a false positive. Empty and bound/fallback preserve NULL. Linear probing never stops before an inserted key because generation and lookup use identical hash/probe order and no deletion. This structural argument covers all 2^64 absent candidates; finite fuzz alone cannot do so."
+  },
+  "collision_analysis_executed": {
+    "kind": "Read-only Python model of index construction from sealed actual rows; no C generator, compile or runtime bank executed",
+    "selected": {
+      "slots": 262144,
+      "bytes_added": 1048576,
+      "load_factor": 0.287322998046875,
+      "colliding_insertions": 9607,
+      "extra_insert_probes": 13225,
+      "mean_successful_probes_uniform_rows": 1.175584174190122,
+      "max_successful_probes": 12,
+      "longest_occupied_run": 15,
+      "max_absent_probes_including_empty": 16,
+      "index_le_u32_sha256": "52cc7702bd0d60a2dc3b0216541067b6db7f4cb3f0b39370ce6aaa2d8e31c5b5"
+    },
+    "smaller_alternative": {
+      "slots": 131072,
+      "bytes": 524288,
+      "colliding_insertions": 20661,
+      "mean_hit_probes": 1.6356877323420074,
+      "max_hit_probes": 47,
+      "max_absent_probes": 55
+    },
+    "limit": "Uniform per-row means are not workload-weighted timings. Additional row dereference and 1 MiB index may hurt cache locality; no FPS gain or 5 percent claim."
+  },
+  "affected_objects": {
+    "replace_only": "dispatch_gen.o",
+    "preserve": "All N02 other inputs, especially bare_dispatch_guest.o, guest context bridges, quota/TLS, cache sequence publication and barriers, wrappers/startup, corpus, renderer and driver. No ABI change.",
+    "data": "Keep recomp_dispatch_rows/count and target relocations. Index adds 1 MiB read-only data, no target relocations; symbol addresses/layout may move after relink. Require startup and relocation checks; do not require whole linked ELF addresses identical.",
+    "compiler": "Reuse exact N02 receipt devkitA64 GCC 15.2.0 flags and compile wrapper. This investigation performs no compile."
+  },
+  "existing_banks": [
+    {
+      "path": "/mnt/v/masseffect/wt-e1-native-compose/scripts/t1761/counter.c:27-45",
+      "driver": "/mnt/v/masseffect/wt-e1-native-compose/scripts/t1761/run.py",
+      "evidence": "out/night-20261201/indirect-counter/results.json",
+      "coverage": "Actual full generated table, one absent address per gap, UINT64_MAX; OFF freezes, ON cross65536 and callback reentry, 8 threads / 800000 calls; ASan/UBSan and negative original counter provider. Rebind to 1b; historic PASS is not candidate PASS."
+    },
+    {
+      "path": "out/night-20261201/indirect-counter/cache-adapted.c",
+      "assembly": "out/night-20261201/indirect-counter/bare_dispatch_guest.S",
+      "coverage": "Reuse exact register/NZCV/full SIMD/FP/LR/SP and quota oracle plus nested CALL/JMP reentry."
+    },
+    {
+      "path": "out/night-20261201/indirect-counter/routes-adapted.c",
+      "coverage": "Reuse concurrent routes OFF/ON, collision, invalid and host routes. Read immutable hash simultaneously from all workers."
+    },
+    {
+      "path": "scripts/test_gen_lift_table.py:23-102",
+      "coverage": "Existing sorted/unique/determinism patterns, but different lift-offset table; not a hash-provider equivalence bank."
+    }
+  ],
+  "required_differential_tests": [
+    "Bind oracle to sealed N02 binary-search rows and candidate to SAME target definitions; compare actual function-pointer identity for ALL 75320 entries, not only guest keys or checksum. Reject even one discrepancy.",
+    "Validate slot bounds, unique complete row coverage, deterministic byte output, full equality and producer/runtime hash agreement including wraparound. Include nonaligned RIP, 0, UINT64_MAX, first/last +/-1, gap endpoints, high-bit aliases of valid RIPs, seeded random uint64 misses and collision chains/wraparound.",
+    "Enumerate occupancy from every one of 262144 initial buckets and prove longest run <=15; all stored rows reachable <=12. Test synthetic corpora with key zero, duplicate rejection, same-bucket chains and wrapped clusters; force >16 chain to exercise fallback and compare it to binary oracle.",
+    "For absent coverage either exhaustively compare every non-row address in [0,max_key+1] in host bank plus boundary/high-bit cases, or retain full structural proof and explicitly label finite coverage. Never claim tested all 2^64 values.",
+    "Reuse counter/reentry/8-thread ASan+UBSan banks with exact unchanged N02 OFF/ON/callback cadence assertions; do not count twice on fallback. Reentry requires no shared temporary hash state.",
+    "Rerun actual provider ABI/cache/quota/route banks, not only stub lookup. Preserve invalid/host behavior and destination NULL routes; check changed object ISA independently.",
+    "Before any NRO delivery: receipts and unchanged-input hash audit, clean link, check_nro, startup/wrappers and independent review/ISA per current gates. Physical paired N02 vs 1b for benefit; lookup-only host model gives no Switch FPS prediction."
+  ],
+  "external_research": {
+    "url": "https://github.com/Bugel/fnvOunce",
+    "commit": "3427922f725dc17172bcb3590907939d9efe2aa8",
+    "license_url": "https://github.com/Bugel/fnvOunce/blob/3427922f725dc17172bcb3590907939d9efe2aa8/LICENSE",
+    "license": "GPL-3.0 verified from LICENSE version 3",
+    "finding": "Historical docs/reviews/20261129-fnvounce-mejoras-cpu.md:20 mentions hash dispatcher. Current recursive tree and tools/recomp.py inspection did not locate a reusable dispatcher hash implementation. Do not claim upstream implementation audited or its reported gain transferable.",
+    "maturity": "Upstream describes playable work in progress; not adopted as dependency. No external code imported or recommended; propose basic deterministic local index."
+  },
+  "limits": [
+    "Recipe ready without HLE/L01; no dependency on either agent.",
+    "Read-only investigation except this explicitly requested recipe; no candidate/source modifications, compile, FTP, link or runtime tests.",
+    "Full original generator provenance still incomplete; sealed-source equivalence is narrower than complete regeneration proof."
+  ]
+}

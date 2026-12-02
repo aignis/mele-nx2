@@ -1,0 +1,4 @@
+﻿from pathlib import Path
+D=Path('/mnt/v/masseffect/me1-sw2/out/night-20261201/tso-fallthrough-real-object');p=D/'generate.py';s=p.read_text();s=s.replace("decoded_dest=int(oper.split(',')[-1].strip().split()[0],16)","decoded_dest=int(oper.split('//')[0].split(',')[-1].strip().split()[0],16)");s=s.replace("on_source=TMP/'code_125-on.s';assert not on_source.exists(),'Do not overwrite a previous prototype';on_source.write_text(''.join(new))", "on_source=TMP/'code_125-on.s'\n if on_source.exists():assert on_source.read_text()==''.join(new),'Existing source must match exactly'\n else:on_source.write_text(''.join(new))")
+s=s.replace("output=cmd(command);(D/'on-build.log').write_bytes(output)","output=cmd(command) if not (TMP/'code_125-on.o').exists() else b'REUSED existing object; validation-only retry\\n';(D/'on-build.log').write_bytes(output)")
+p.write_text(s)

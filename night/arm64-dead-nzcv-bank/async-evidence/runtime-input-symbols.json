@@ -1,0 +1,768 @@
+[
+  {
+    "input": {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/runtime_lift.o",
+      "sha256": "f15d6e2b8848f243aa255b0c0a376be146fde00d46536fed2e6d6b141ef206fc",
+      "bytes": 88720
+    },
+    "symbol_hits": [
+      "                 U lift_profile_final",
+      "                 U lift_profile_integration_register"
+    ]
+  },
+  {
+    "input": {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/lift_rumble.o",
+      "sha256": "06427c0befd8403578b08d4c9e4a771deecfdd330c61da506e52c63f7c7eade4",
+      "bytes": 8880
+    },
+    "symbol_hits": []
+  },
+  {
+    "input": {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/lift_rumble_hid.o",
+      "sha256": "e7f8870b889508aae3111847e5fae34f77da66df7b456265c83677860e8240d3",
+      "bytes": 25224
+    },
+    "symbol_hits": []
+  },
+  {
+    "input": {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/lift_sync.o",
+      "sha256": "b77e8de841d8afc964149f9d1be11a996432bd46b02e3f7f2914664d1c786fea",
+      "bytes": 25504
+    },
+    "symbol_hits": [
+      "                 U abort"
+    ]
+  },
+  {
+    "input": {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/guest_context.o",
+      "sha256": "bfdd59d76a2028f22366e99b052808ad56b936b96d40628b10c5c685452480f1",
+      "bytes": 11872
+    },
+    "symbol_hits": []
+  },
+  {
+    "input": {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/guest_context_asm.o",
+      "sha256": "2b2f86d583c68a7aa06f31fbd87fa0222b384e5de29c44b89543869fa33b505f",
+      "bytes": 2832
+    },
+    "symbol_hits": []
+  },
+  {
+    "input": {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/lift_cpu_fault.o",
+      "sha256": "f8c40373b75bf39ffb1be6d4865071e3f36324ff7512341005cca2eff36a0c33",
+      "bytes": 14336
+    },
+    "symbol_hits": []
+  },
+  {
+    "input": {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/lift_dispatch_support.o",
+      "sha256": "62dbc7d96d8914d644517f5496fd884933e0c8e10d72585cbb4d33547f1386fa",
+      "bytes": 1152
+    },
+    "symbol_hits": []
+  },
+  {
+    "input": {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/lift_dispatch.o",
+      "sha256": "056fcc88283b6d9b885f15fcaa5aebbd53d0240f27442f84b952c2cf8eefa437",
+      "bytes": 77248
+    },
+    "symbol_hits": []
+  },
+  {
+    "input": {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/lift_fast_libc.o",
+      "sha256": "cf9a1dfa1542e2eee0562aa6b4aca0210d9a86da3f77f31598f62a549022420e",
+      "bytes": 30632
+    },
+    "symbol_hits": []
+  },
+  {
+    "input": {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/lift_videoout.o",
+      "sha256": "89503ea44512b62c1dfc91de68f58f440d6891264613d66408f778cf984f6dd0",
+      "bytes": 127488
+    },
+    "symbol_hits": [
+      "                 U abort"
+    ]
+  },
+  {
+    "input": {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/lift_equeue.o",
+      "sha256": "ec5dec364af6b268df563bdccc04b4e4afc8c589372a366420f5ad92cdf32cf7",
+      "bytes": 99848
+    },
+    "symbol_hits": [
+      "                 U abort",
+      "                 U svcSignalProcessWideKey"
+    ]
+  },
+  {
+    "input": {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/lift_pm4_queue.o",
+      "sha256": "be19771396602deccc4a706444a48abc243c5cbfc59dcbd8a4da2ed110311ede",
+      "bytes": 52232
+    },
+    "symbol_hits": [
+      "                 U abort"
+    ]
+  },
+  {
+    "input": {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/sw_trampoline.o",
+      "sha256": "4ab2a330e9483335bf111622712e1b72c7e1a699d7ab6802e054614ad520b9e2",
+      "bytes": 8216
+    },
+    "symbol_hits": [
+      "0000000000000798 T _recomp_guest_do_longjmp",
+      "0000000000000778 T _recomp_guest_setjmp"
+    ]
+  },
+  {
+    "input": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/quota-native/bare_dispatch_guest.o",
+      "sha256": "d998b9a530500cf08f6f321d504ac58941bd8dab9c4aab1f3b4ebf0bd35e384e",
+      "bytes": 4944
+    },
+    "symbol_hits": []
+  },
+  {
+    "input": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hash/dispatch_gen.o",
+      "sha256": "1f38f809955b6c6db3c5ad9ef02d4266328644df66f42c95a3c132bb8baae038",
+      "bytes": 10248656
+    },
+    "symbol_hits": []
+  },
+  {
+    "input": {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/imports_gen.o",
+      "sha256": "525eaeaaf229b09f45577914c12770947c6dabe8eee1b032a1c6182de436d2d7",
+      "bytes": 603896
+    },
+    "symbol_hits": []
+  },
+  {
+    "input": {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/import_names.o",
+      "sha256": "cdf85719ef642a888c5c2542c0ad88bb297a6b642cad3fa1428fd6f93ab1f626",
+      "bytes": 50904
+    },
+    "symbol_hits": []
+  },
+  {
+    "input": {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/import_ids.o",
+      "sha256": "c96dc3a01b8db773126b813a9962b75aa5cd38e443b6b5bfe809f33f910cb40e",
+      "bytes": 17208
+    },
+    "symbol_hits": []
+  },
+  {
+    "input": {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/objects_gen.o",
+      "sha256": "93f5ba23aa9a9d57b99fc92fc105d3411463fa609261cc3d0c5d5a5957bad59a",
+      "bytes": 4408
+    },
+    "symbol_hits": []
+  },
+  {
+    "input": {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/import_map.o",
+      "sha256": "d2fae8b1dcfd9d75b43ebf091ab68f007535abfa298b702f6f452a5ce7bef5c5",
+      "bytes": 255128
+    },
+    "symbol_hits": []
+  },
+  {
+    "input": {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/shims_gen.o",
+      "sha256": "039375c199c5a58308dee54385f86547967c93f382506e2e4a0ef009fb29e0f6",
+      "bytes": 827456
+    },
+    "symbol_hits": [
+      "0000000000000000 t .text._shim__is_signal_return",
+      "0000000000000000 t .text._shim_cxa_guard_abort",
+      "0000000000000000 t .text._shim_sceHttpAbortWaitRequest",
+      "0000000000000000 t .text._shim_sceImeDialogAbort",
+      "0000000000000000 t .text._shim_sceKernelDebugRaiseException",
+      "0000000000000000 t .text._shim_sceKernelDebugRaiseExceptionOnReleaseMode",
+      "0000000000000000 t .text._shim_sceKernelInstallExceptionHandler",
+      "0000000000000000 t .text._shim_sceKernelRaiseException",
+      "0000000000000000 t .text._shim_sceKernelRemoveExceptionHandler",
+      "0000000000000000 t .text._shim_sceKernelSignalSema",
+      "0000000000000000 t .text._shim_sceNetEpollAbort",
+      "0000000000000000 t .text._shim_sceNetSocketAbort",
+      "0000000000000000 t .text._shim_sceNpAbortRequest",
+      "0000000000000000 t .text._shim_sceNpAuthAbortRequest",
+      "0000000000000000 t .text._shim_sceNpInGameMessageAbortHandle",
+      "0000000000000000 t .text._shim_sceNpLookupAbortRequest",
+      "0000000000000000 t .text._shim_sceNpMatching2AbortContextStart",
+      "0000000000000000 t .text._shim_sceNpMatching2RegisterSignalingCallback",
+      "0000000000000000 t .text._shim_sceNpMatching2SignalingGetConnectionInfo",
+      "0000000000000000 t .text._shim_sceNpMatching2SignalingGetConnectionInfoA",
+      "0000000000000000 t .text._shim_sceNpMatching2SignalingGetConnectionStatus",
+      "0000000000000000 t .text._shim_sceNpMatching2SignalingGetPingInfo",
+      "0000000000000000 t .text._shim_sceNpProfileDialogClose",
+      "0000000000000000 t .text._shim_sceNpProfileDialogGetResult",
+      "0000000000000000 t .text._shim_sceNpProfileDialogGetStatus",
+      "0000000000000000 t .text._shim_sceNpProfileDialogInitialize",
+      "0000000000000000 t .text._shim_sceNpProfileDialogOpen",
+      "0000000000000000 t .text._shim_sceNpProfileDialogOpenA",
+      "0000000000000000 t .text._shim_sceNpProfileDialogTerminate",
+      "0000000000000000 t .text._shim_sceNpProfileDialogUpdateStatus",
+      "0000000000000000 t .text._shim_sceNpScoreAbortRequest",
+      "0000000000000000 t .text._shim_sceNpSessionSignalingActivateSession",
+      "0000000000000000 t .text._shim_sceNpSessionSignalingActivateUser",
+      "0000000000000000 t .text._shim_sceNpSessionSignalingCreateContext2",
+      "0000000000000000 t .text._shim_sceNpSessionSignalingDeactivate",
+      "0000000000000000 t .text._shim_sceNpSessionSignalingDestroyContext",
+      "0000000000000000 t .text._shim_sceNpSessionSignalingGetConnectionInfo",
+      "0000000000000000 t .text._shim_sceNpSessionSignalingGetConnectionStatus",
+      "0000000000000000 t .text._shim_sceNpSessionSignalingGetLocalNetInfo",
+      "0000000000000000 t .text._shim_sceNpSessionSignalingInitialize",
+      "0000000000000000 t .text._shim_sceNpSessionSignalingRequestPrepare",
+      "0000000000000000 t .text._shim_sceNpSessionSignalingTerminate",
+      "0000000000000000 t .text._shim_sceNpSignalingActivateConnection",
+      "0000000000000000 t .text._shim_sceNpSignalingCreateContext",
+      "0000000000000000 t .text._shim_sceNpSignalingCreateContextA",
+      "0000000000000000 t .text._shim_sceNpSignalingDeactivateConnection",
+      "0000000000000000 t .text._shim_sceNpSignalingDeleteContext",
+      "0000000000000000 t .text._shim_sceNpSignalingGetConnectionFromNpId",
+      "0000000000000000 t .text._shim_sceNpSignalingGetConnectionInfo",
+      "0000000000000000 t .text._shim_sceNpSignalingGetConnectionStatus",
+      "0000000000000000 t .text._shim_sceNpSignalingGetPeerNetInfoResult",
+      "0000000000000000 t .text._shim_sceNpSignalingInitialize",
+      "0000000000000000 t .text._shim_sceNpSignalingSetContextOption",
+      "0000000000000000 t .text._shim_sceNpSignalingTerminate",
+      "0000000000000000 t .text._shim_sceNpSignalingTerminateConnection",
+      "0000000000000000 t .text._shim_sceNpSnsFacebookAbortRequest",
+      "0000000000000000 t .text._shim_sceNpTrophyAbortHandle",
+      "0000000000000000 t .text._shim_sceNpWebApiAbortRequest",
+      "0000000000000000 t .text._shim_sceNpWordFilterAbortRequest",
+      "0000000000000000 t .text._shim_scePthreadCondSignal",
+      "0000000000000000 t .text._shim_sceSystemServiceLaunchTournamentsTeamProfile",
+      "0000000000000000 t .text._shim_sigaction",
+      "0000000000000000 t .text._shim_signal",
+      "0000000000000000 T _shim__is_signal_return",
+      "0000000000000000 T _shim_cxa_guard_abort",
+      "0000000000000000 T _shim_sceHttpAbortWaitRequest",
+      "0000000000000000 T _shim_sceImeDialogAbort",
+      "0000000000000000 T _shim_sceKernelDebugRaiseException",
+      "0000000000000000 T _shim_sceKernelDebugRaiseExceptionOnReleaseMode",
+      "0000000000000000 T _shim_sceKernelInstallExceptionHandler",
+      "0000000000000000 T _shim_sceKernelRaiseException",
+      "0000000000000000 T _shim_sceKernelRemoveExceptionHandler",
+      "0000000000000000 T _shim_sceKernelSignalSema",
+      "0000000000000000 T _shim_sceNetEpollAbort",
+      "0000000000000000 T _shim_sceNetSocketAbort",
+      "0000000000000000 T _shim_sceNpAbortRequest",
+      "0000000000000000 T _shim_sceNpAuthAbortRequest",
+      "0000000000000000 T _shim_sceNpInGameMessageAbortHandle",
+      "0000000000000000 T _shim_sceNpLookupAbortRequest",
+      "0000000000000000 T _shim_sceNpMatching2AbortContextStart",
+      "0000000000000000 T _shim_sceNpMatching2RegisterSignalingCallback",
+      "0000000000000000 T _shim_sceNpMatching2SignalingGetConnectionInfo",
+      "0000000000000000 T _shim_sceNpMatching2SignalingGetConnectionInfoA",
+      "0000000000000000 T _shim_sceNpMatching2SignalingGetConnectionStatus",
+      "0000000000000000 T _shim_sceNpMatching2SignalingGetPingInfo",
+      "0000000000000000 T _shim_sceNpProfileDialogClose",
+      "0000000000000000 T _shim_sceNpProfileDialogGetResult",
+      "0000000000000000 T _shim_sceNpProfileDialogGetStatus",
+      "0000000000000000 T _shim_sceNpProfileDialogInitialize",
+      "0000000000000000 T _shim_sceNpProfileDialogOpen",
+      "0000000000000000 T _shim_sceNpProfileDialogOpenA",
+      "0000000000000000 T _shim_sceNpProfileDialogTerminate",
+      "0000000000000000 T _shim_sceNpProfileDialogUpdateStatus",
+      "0000000000000000 T _shim_sceNpScoreAbortRequest",
+      "0000000000000000 T _shim_sceNpSessionSignalingActivateSession",
+      "0000000000000000 T _shim_sceNpSessionSignalingActivateUser",
+      "0000000000000000 T _shim_sceNpSessionSignalingCreateContext2",
+      "0000000000000000 T _shim_sceNpSessionSignalingDeactivate",
+      "0000000000000000 T _shim_sceNpSessionSignalingDestroyContext",
+      "0000000000000000 T _shim_sceNpSessionSignalingGetConnectionInfo",
+      "0000000000000000 T _shim_sceNpSessionSignalingGetConnectionStatus",
+      "0000000000000000 T _shim_sceNpSessionSignalingGetLocalNetInfo",
+      "0000000000000000 T _shim_sceNpSessionSignalingInitialize",
+      "0000000000000000 T _shim_sceNpSessionSignalingRequestPrepare",
+      "0000000000000000 T _shim_sceNpSessionSignalingTerminate",
+      "0000000000000000 T _shim_sceNpSignalingActivateConnection",
+      "0000000000000000 T _shim_sceNpSignalingCreateContext",
+      "0000000000000000 T _shim_sceNpSignalingCreateContextA",
+      "0000000000000000 T _shim_sceNpSignalingDeactivateConnection",
+      "0000000000000000 T _shim_sceNpSignalingDeleteContext",
+      "0000000000000000 T _shim_sceNpSignalingGetConnectionFromNpId",
+      "0000000000000000 T _shim_sceNpSignalingGetConnectionInfo",
+      "0000000000000000 T _shim_sceNpSignalingGetConnectionStatus",
+      "0000000000000000 T _shim_sceNpSignalingGetPeerNetInfoResult",
+      "0000000000000000 T _shim_sceNpSignalingInitialize",
+      "0000000000000000 T _shim_sceNpSignalingSetContextOption",
+      "0000000000000000 T _shim_sceNpSignalingTerminate",
+      "0000000000000000 T _shim_sceNpSignalingTerminateConnection",
+      "0000000000000000 T _shim_sceNpSnsFacebookAbortRequest",
+      "0000000000000000 T _shim_sceNpTrophyAbortHandle",
+      "0000000000000000 T _shim_sceNpWebApiAbortRequest",
+      "0000000000000000 T _shim_sceNpWordFilterAbortRequest",
+      "0000000000000000 T _shim_scePthreadCondSignal",
+      "0000000000000000 T _shim_sceSystemServiceLaunchTournamentsTeamProfile",
+      "0000000000000000 T _shim_sigaction",
+      "0000000000000000 T _shim_signal"
+    ]
+  },
+  {
+    "input": {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/lift_placeholders.o",
+      "sha256": "c1a5dceb7b2d54ff8ef78d7af30039f261a1c8e26968cb6b0af82519dce4e595",
+      "bytes": 2800
+    },
+    "symbol_hits": []
+  },
+  {
+    "input": {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/lift_hle_oodle.o",
+      "sha256": "0dcf4e614e2bb01a80e9bef017bab65fbaf5e7c1619d9424f2b46b56d512e5cd",
+      "bytes": 13792
+    },
+    "symbol_hits": []
+  },
+  {
+    "input": {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/lift_hle_platform.o",
+      "sha256": "d03df46aa0dda01a8384c8b9495d72a569f44af5609f05ccb908f73ae6548edf",
+      "bytes": 16304
+    },
+    "symbol_hits": []
+  },
+  {
+    "input": {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/lift_perf.o",
+      "sha256": "0110bf4d251db36c633c4d33aef75019f2b717226a4e9117e27db2ad2b7deff2",
+      "bytes": 29944
+    },
+    "symbol_hits": []
+  },
+  {
+    "input": {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/lift_overlay.o",
+      "sha256": "b52aaf376d5ede2988d759848dbab7b1b8edc89bd867c2cc5894b403730b7111",
+      "bytes": 139960
+    },
+    "symbol_hits": []
+  },
+  {
+    "input": {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/lift_hle_io.o",
+      "sha256": "5166ede20545f595779da266b9f4549833c141b2e39ffd2475e5b187e19b5c2f",
+      "bytes": 188536
+    },
+    "symbol_hits": [
+      "                 U abort"
+    ]
+  },
+  {
+    "input": {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/sw_libc_shims.o",
+      "sha256": "62920b28d275d58d3aef323ceb23bf3c979ace8ad924c171355e7aabf4ce5570",
+      "bytes": 829792
+    },
+    "symbol_hits": [
+      "0000000000000000 t .text.me1_equeue_signal",
+      "0000000000000000 t .text.me1_equeue_signal_flip",
+      "                 U abort",
+      "0000000000000148 b cond_signals",
+      "0000000000000000 T me1_equeue_signal",
+      "0000000000000000 T me1_equeue_signal_flip",
+      "                 U me1_sema_signal",
+      "                 w me1_sema_signal_n",
+      "                 U svcSignalProcessWideKey"
+    ]
+  },
+  {
+    "input": {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/sw_libm_shims.o",
+      "sha256": "59cfdd272b2bb4c6540b6ed878efcfda9044de022617487c781e5347d4306506",
+      "bytes": 147464
+    },
+    "symbol_hits": []
+  },
+  {
+    "input": {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/sw_heapwatch.o",
+      "sha256": "96d46eb38abd95c3b6758d415a062595d7d2a150cf251a63118d51683b734150",
+      "bytes": 11768
+    },
+    "symbol_hits": []
+  },
+  {
+    "input": {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/ooz_glue.o",
+      "sha256": "c1041c9a49bdd2209bff74b29362d2995a90f94ece1e3cfaf47b58ff95b49b8b",
+      "bytes": 453048
+    },
+    "symbol_hits": []
+  },
+  {
+    "input": {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/bare_bink_yield.o",
+      "sha256": "4af448d585f4976e8fc64ca6e18276471fcadcf33657c2d34f88239e7d110c41",
+      "bytes": 2768
+    },
+    "symbol_hits": []
+  },
+  {
+    "input": {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/bare_oodle_hle.o",
+      "sha256": "09bdd2dfe064a2fb1ecb76603a89b46a5c7b775617eaa1f2b78b7095e166654d",
+      "bytes": 2568
+    },
+    "symbol_hits": []
+  },
+  {
+    "input": {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/lift_guest_arena.o",
+      "sha256": "f5882607c239bdfda72cf9fb5a50a4ee406330beec8d1a81a156b43d3959b1b9",
+      "bytes": 29520
+    },
+    "symbol_hits": []
+  },
+  {
+    "input": {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/bare_guest_call.o",
+      "sha256": "c2c84cf6a199c1c74fd5668bf8cae70e55c0dfb9bb9571a7d83e0122e6f2cc10",
+      "bytes": 2808
+    },
+    "symbol_hits": []
+  },
+  {
+    "input": {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/lift_threads.o",
+      "sha256": "fcf3a473ab9ac3cdd49c538fd4f1d2942e2da02ef36dc9e7c658909492dca2b2",
+      "bytes": 376424
+    },
+    "symbol_hits": [
+      "0000000000000000 t .text.me1_sema_signal",
+      "0000000000000000 t .text.me1_sema_signal_n",
+      "                 U abort",
+      "                 U ctx_switch",
+      "0000000000000000 T me1_sema_signal",
+      "0000000000000000 T me1_sema_signal_n",
+      "                 U svcSignalProcessWideKey"
+    ]
+  },
+  {
+    "input": {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/lift_2c0.o",
+      "sha256": "4e22804da2ceeb2f8879794d06f5fc9c3a91e1ead4503c7e9b39266bac14a3dd",
+      "bytes": 38296
+    },
+    "symbol_hits": [
+      "0000000000000000 t .text.lift_2c0_profile_available",
+      "                 U abort",
+      "0000000000000000 T lift_2c0_profile_available"
+    ]
+  },
+  {
+    "input": {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/lift_spin_yield.o",
+      "sha256": "5dc299619d2494881ed90b708dab3cb96d124fb406e327b917616a9801880bcd",
+      "bytes": 1592
+    },
+    "symbol_hits": []
+  },
+  {
+    "input": {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/lift_nro_io.o",
+      "sha256": "5919a9f5ed2e962250ec79bfc132437068e3e52c9ba5846dc4c5972dda020e92",
+      "bytes": 187376
+    },
+    "symbol_hits": [
+      "0000000000000000 t .text.lift_profile_final",
+      "                 U abort",
+      "0000000000000000 T lift_profile_final",
+      "                 U lift_profile_sample"
+    ]
+  },
+  {
+    "input": {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/lift_session.o",
+      "sha256": "13c0664ecd48b1286894a2891a0d19f8b3595759dcaef0b6c2629f290ba0c770",
+      "bytes": 227160
+    },
+    "symbol_hits": [
+      "0000000000000000 t .text.lift_profile_register",
+      "0000000000000000 t .text.lift_profile_sample",
+      "0000000000000000 t .text.lift_profile_write_failed",
+      "0000000000000000 t .text.lift_session_append_profile",
+      "                 w lift_profile_final",
+      "0000000000000000 T lift_profile_register",
+      "0000000000000000 T lift_profile_sample",
+      "0000000000000000 T lift_profile_write_failed",
+      "0000000000000000 T lift_session_append_profile",
+      "00000000000013c0 b profile_bytes",
+      "00000000000013d8 b profile_context",
+      "00000000000013cc b profile_final",
+      "0000000000000004 b profile_io_error",
+      "0000000000000208 b profile_lock",
+      "00000000000013d0 b profile_source",
+      "00000000000013c8 b profile_truncated"
+    ]
+  },
+  {
+    "input": {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/lift_fixed720_probe.o",
+      "sha256": "ce2e8385d010b6cec890cbf0591e5c449a30ec083cf9f2389638c061d9972744",
+      "bytes": 1192
+    },
+    "symbol_hits": []
+  },
+  {
+    "input": {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/lift_log_paths.o",
+      "sha256": "25627e55c78b47e934a50ecac5532399576e82f21c9f83dc2a84f5877e6fe23b",
+      "bytes": 32808
+    },
+    "symbol_hits": [
+      "0000000000000000 r .rodata.lift_abort_finish.str1.8",
+      "0000000000000000 t .text.__wrap_abort",
+      "0000000000000000 t .text.lift_abort_finish",
+      "                 U __real_abort",
+      "0000000000000000 T __wrap_abort",
+      "0000000000000000 T lift_abort_finish",
+      "                 U lift_crash_report_abort"
+    ]
+  },
+  {
+    "input": {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/crash_report.o",
+      "sha256": "330d9c341d9f384b264f372a73578849e7e130661dcf2b11ef9308633fd74f7c",
+      "bytes": 55904
+    },
+    "symbol_hits": [
+      "0000000000000000 t .text.__libnx_exception_handler",
+      "0000000000000000 t .text.lift_crash_report_abort",
+      "0000000000000000 T __libnx_exception_handler",
+      "0000000000000570 B __nx_exception_stack",
+      "0000000000000008 D __nx_exception_stack_size",
+      "0000000000000000 T lift_crash_report_abort"
+    ]
+  },
+  {
+    "input": {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/lift_fs_guard.o",
+      "sha256": "faf4128a282234bb060180f3690e8ba846d180e2f0048da89e29fea96ab0d772",
+      "bytes": 15568
+    },
+    "symbol_hits": []
+  },
+  {
+    "input": {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/sw_threads_asm.o",
+      "sha256": "d8f959f54b7ebb21ea3acd9fc6d37d2f2092b229351dfd5f3d415ba02cac8fab",
+      "bytes": 2992
+    },
+    "symbol_hits": [
+      "0000000000000000 T ctx_switch"
+    ]
+  },
+  {
+    "input": {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/sw_gnm_driver.o",
+      "sha256": "a95d5fa7a352879281e2fddfccc66164826aa939e0e6c411c4d45c279cc86b76",
+      "bytes": 174024
+    },
+    "symbol_hits": [
+      "                 U abort",
+      "                 U me1_equeue_signal_flip"
+    ]
+  },
+  {
+    "input": {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/nro_filelist.o",
+      "sha256": "3ed4f1f7dfbfb75da1b5869c12a8b2fa99ec316546e4438a366865c5d54b5344",
+      "bytes": 864
+    },
+    "symbol_hits": []
+  },
+  {
+    "input": {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/lift_render_job.o",
+      "sha256": "c2efdc9573a73d28d5325dd22a14fbc2c3f353fb612641c88b9a8d79c2f334b3",
+      "bytes": 46080
+    },
+    "symbol_hits": [
+      "                 U abort"
+    ]
+  },
+  {
+    "input": {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/lift_videocore_bridge.o",
+      "sha256": "445761e3f4e6fd27880d0d506c0a537e72a48ecf905c1a618fcbbcec63bbcfc8",
+      "bytes": 67648
+    },
+    "symbol_hits": [
+      "0000000000000000 t .text.lift_vc_bridge_profile_snapshot",
+      "                 U abort",
+      "0000000000000000 T lift_vc_bridge_profile_snapshot"
+    ]
+  },
+  {
+    "input": {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/lift_videocore_stubs.o",
+      "sha256": "90827ec4704e24dd3a2b2cc0e29b2a1ee3bc160988b97f54ea06393b263d879b",
+      "bytes": 21208
+    },
+    "symbol_hits": []
+  },
+  {
+    "input": {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/lift_profile_integration.o",
+      "sha256": "90d9de32f66dd97d1928be9d3fded12340472db37b5e7ae6cbe435d1b6cb6064",
+      "bytes": 32072
+    },
+    "symbol_hits": [
+      "0000000000000000 t .text.lift_profile_integration_register",
+      "0000000000000000 a lift_profile_integration.c",
+      "0000000000000000 T lift_profile_integration_register",
+      "                 U lift_profile_register",
+      "                 U lift_session_append_profile",
+      "                 U lift_vc_bridge_profile_snapshot",
+      "                 U lift_vc_profile_error_snapshot",
+      "                 U lift_vc_profile_snapshot"
+    ]
+  },
+  {
+    "input": {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/ouncevk_channel_tap.o",
+      "sha256": "5a8e97171075e740217d8c240c4092ac6465aeda05f52531b976c2f12bd0483b",
+      "bytes": 53800
+    },
+    "symbol_hits": []
+  },
+  {
+    "input": {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/lift_heap.o",
+      "sha256": "a09222b3b912c2925be053d3e11d059e335413bb2433c999308aa1f971eb3c4b",
+      "bytes": 93856
+    },
+    "symbol_hits": [
+      "                 U abort"
+    ]
+  },
+  {
+    "input": {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/lift_heap_core.o",
+      "sha256": "f39cacd5de5a4a108d23a3612e54f34bf82fa174ca6c9429b954eadbf1cbae28",
+      "bytes": 59560
+    },
+    "symbol_hits": []
+  },
+  {
+    "input": {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/lift_audio3d.o",
+      "sha256": "169df5b13fa4c31ced32828666f07a603fab28833a66cb8931fd531aa2906a5d",
+      "bytes": 1864440
+    },
+    "symbol_hits": []
+  },
+  {
+    "input": {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/lift_audio_sw2.o",
+      "sha256": "e60860619286eb98cf5cfc974e23c6a6b35f536dcf3d59e44f39f9a9256cbbf3",
+      "bytes": 63080
+    },
+    "symbol_hits": []
+  },
+  {
+    "input": {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/lift_audio_core.o",
+      "sha256": "b1398f9e69850125736becf33982757adb9bff236c61d5a6fdf78c15b413d1da",
+      "bytes": 19520
+    },
+    "symbol_hits": []
+  },
+  {
+    "input": {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/lift_audio_diag.o",
+      "sha256": "de77de21fbda0e9db1983839c9b7dbda0bcea2b558c4ee48d69942127f9a0006",
+      "bytes": 162336
+    },
+    "symbol_hits": []
+  },
+  {
+    "input": {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/lift_audio_session.o",
+      "sha256": "b652739b38348d763ba07692b6dfe71b1eab98e62c460755ac5e47d953b79c92",
+      "bytes": 12688
+    },
+    "symbol_hits": []
+  },
+  {
+    "input": {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/lift_vc_pthread_stack.o",
+      "sha256": "7dc72febcf69e8bd4c678a37645454e04e16cc6c75dbd8f0eed1409dc53f4c7c",
+      "bytes": 8864
+    },
+    "symbol_hits": []
+  },
+  {
+    "input": {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/lift_terminal_record.o",
+      "sha256": "27af285c9fe0b2f69789eff2d58c374f6e1d1eaaeab0b1e39b530264cc6858f1",
+      "bytes": 115248
+    },
+    "symbol_hits": []
+  },
+  {
+    "input": {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/lift_terminal_exit.o",
+      "sha256": "2544bf42a8565e684dcf16131c2fef69c678a68b7011bcebba17413e95e86bc1",
+      "bytes": 10216
+    },
+    "symbol_hits": []
+  },
+  {
+    "input": {
+      "path": "/mnt/v/masseffect/build/t128b-on133/build-128b-driver-profile-on133-ME1/lift_savedata.o",
+      "sha256": "c71cfb5af275e206d2a47842c34e2128494a799c1def480e0d113fade5204372",
+      "bytes": 33272
+    },
+    "symbol_hits": []
+  },
+  {
+    "input": {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/lift_savedata_psf.o",
+      "sha256": "e548ffd560ee24b56046733e04b615ff94f3bb0ffcf47c2a2656673a15ccd75f",
+      "bytes": 24144
+    },
+    "symbol_hits": []
+  },
+  {
+    "input": {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/psf.o",
+      "sha256": "ed37eec0797a4b72dbf56473a8b7c682290819a79597e65ee81676fa3a16ce7a",
+      "bytes": 37560
+    },
+    "symbol_hits": [
+      "                 U abort"
+    ]
+  },
+  {
+    "input": {
+      "path": "/home/icasula/e2-t1214-profiler/out/t1214/off/libguest_profiler_switch.a",
+      "sha256": "858187e103fa22767be0ed3735867f8a4d73fdc36663c4550e7473dd2ea315bf",
+      "bytes": 56858
+    },
+    "symbol_hits": [
+      "profiler.c.o:",
+      "0000000000000000 a profiler.c"
+    ]
+  }
+]

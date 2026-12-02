@@ -1,0 +1,20 @@
+{
+  "task": "T1830",
+  "utc": "2026-12-02T02:43:47.648442+00:00",
+  "verification_sha256": "3826efb686ce54cd355557cb2f21731768ba72e3c695774781e8a731c5ae2367",
+  "free_bytes": {
+    "/mnt/c": 287129309184,
+    "/mnt/v": 332960104448,
+    "/": 805209325568
+  },
+  "commands": [
+    "python3 compose-t1830.py",
+    "python3 finalize-t1830.py",
+    "python3 providers-t1830.py",
+    "python3 close-t1830.py",
+    "python3 publish-t1830.py"
+  ],
+  "pending": [
+    "Independent final review and ISA; no FTP"
+  ]
+}

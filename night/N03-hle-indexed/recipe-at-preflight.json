@@ -1,0 +1,21 @@
+{
+  "task": "T1768",
+  "status": "FIRST_VERIFIABLE_RESULT",
+  "base": "133",
+  "future_composition": "N02",
+  "scope": "resolution only; immutable table; default OFF; bodies/providers/locks/activation/returns/fallback133 retained",
+  "tests_pending": [
+    "effective object reproduction",
+    "paired same-prestate contracts",
+    "QEMU",
+    "sanitizers",
+    "mutant"
+  ],
+  "limits": [
+    "not old indexed candidate validation",
+    "no NRO or FTP",
+    "no global equivalence or gain claimed"
+  ],
+  "first_result": "effective sw_libc_shims.o reproduced byte identical, including DWARF",
+  "reproduction": "out/night-20261201/hle-indexed-133/reproduction.json"
+}

@@ -1,0 +1,41 @@
+{
+  "rows_total": 75320,
+  "dispatch_rows": [
+    {
+      "index": 25273,
+      "row_va": "0xb32af20",
+      "guest_pc": "0x5fc5d0",
+      "host_pc": "0x21fceb4"
+    }
+  ],
+  "nonexec_aligned_pointers": [
+    {
+      "section": ".data.rel.ro",
+      "va": "0xb32af28",
+      "target": "0x21fceb4"
+    }
+  ],
+  "external_direct_branches": [
+    {
+      "pc": "0x21dec40",
+      "target": "0x21fceb4",
+      "kind": "BL"
+    },
+    {
+      "pc": "0x21e0a38",
+      "target": "0x21fceb4",
+      "kind": "BL"
+    },
+    {
+      "pc": "0x21eb0a0",
+      "target": "0x21fceb4",
+      "kind": "BL"
+    },
+    {
+      "pc": "0x21eb314",
+      "target": "0x21fceb4",
+      "kind": "BL"
+    }
+  ],
+  "limits": "Allocated non-exec PROGBITS aligned 64-bit absolute pointer scan; executable B/BL only, not encoded/computed arbitrary pointers."
+}

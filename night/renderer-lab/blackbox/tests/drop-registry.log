@@ -1,0 +1,1 @@
+drop-registry: /tmp/me1-build/t1743-blackbox-tests/source/stress.cpp:15: int main(): Assertion `r.generation&&r.size==512&&r.address==0x60000000' failed.

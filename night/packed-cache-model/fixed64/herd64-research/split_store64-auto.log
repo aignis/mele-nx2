@@ -1,0 +1,19 @@
+Test split_store64 Allowed
+States 9
+2:X2=0;
+2:X2=1;
+2:X2=2;
+2:X2=4294967296;
+2:X2=4294967297;
+2:X2=4294967298;
+2:X2=8589934592;
+2:X2=8589934593;
+2:X2=8589934594;
+Ok
+Witnesses
+Positive: 8 Negative: 28
+Condition exists (2:X2=4294967298 \/ 2:X2=8589934593)
+Observation split_store64 Sometimes 8 28
+Time split_store64 0.05
+Hash=7d6e749cef0853e35936065fd84dbe06
+

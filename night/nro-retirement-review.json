@@ -1,0 +1,664 @@
+{
+  "schema": 1,
+  "task": "T1888",
+  "utc": "2026-12-02T06:46:30.077127+00:00",
+  "scope": "Clasificaci?n local documental, sin FTP ni cambios de c?digo",
+  "capacity": 15,
+  "capacity_source": "decisi?n777",
+  "inventory": {
+    "path": "out/night-20261201/nro-inventory-15.json",
+    "exists": false
+  },
+  "inventory_reconciled": false,
+  "historical_inputs": [
+    {
+      "path": "out/night-20261201/ftp-preflight-I06.json",
+      "exists": true,
+      "sha256": "a99df98fa0d59195c4605840552b73022c697c63d8ef99057c81007498f0392f"
+    },
+    {
+      "path": "out/night-20261201/MANANA.md",
+      "exists": true,
+      "sha256": "ff4d606ad2c4f994d487b28fb99a1b8eb7617962b1f5296401ee720c43b3dfdc"
+    }
+  ],
+  "staleness": [
+    "ftp-preflight-I06 precede I05 y no es inventario actual",
+    "MANANA/STATUS conservan9/10, superado por cupo15",
+    "verification con PENDING es hist?rico de composici?n: no revoca dictamen posterior ni autoriza entrega"
+  ],
+  "candidates": [
+    {
+      "file": "133-savedata-names-ME1.nro",
+      "remote": "/switch/133-savedata-names-ME1.nro",
+      "parent": "131-work-ME1.nro",
+      "change": "Solo lift_savedata.o: contrato de nombres, admite @",
+      "expected_benefit": "Compatibilidad de nombres de guardado",
+      "physical_evidence": "Referencia f?sica seg?n STATUS; cierre completo de partida manual no acreditado por an?lisis de131",
+      "recommendation": "KEEP_REFERENCE",
+      "reason": "Referencia prescrita para las comparaciones",
+      "evidence": [
+        {
+          "path": "out/133-savedata-names-prepared/receipt.json",
+          "exists": true,
+          "sha256": "1814b745b93607a1fba5491181af12cf8e46402c298e9f288fdf6e69652c3c90"
+        },
+        {
+          "path": "out/133-savedata-names-prepared/RECIPE.txt",
+          "exists": true,
+          "sha256": "7f5fac779b755c3c9dd90e9390cd05fe0c460302035e95a2a33f957fab0e100b"
+        },
+        {
+          "path": "out/night-20261201/STATUS.md",
+          "exists": true,
+          "sha256": "0b882e8361406a6ac02ada93b077774ce1a1e9f5fe3feed2bc914d6708c9a3a8"
+        }
+      ],
+      "limits": "Sin mejora de FPS acreditada; conservar binarios y evidencias locales.",
+      "ftp_authorized_by_this_review": false
+    },
+    {
+      "file": "131-work-ME1.nro",
+      "remote": "/switch/131-work-ME1.nro",
+      "parent": "127 + stat efectivo de129",
+      "change": "Stat de guardado sin hooks130",
+      "expected_benefit": "Stat correcto",
+      "physical_evidence": "Perfiles persistidos y reabiertos; sin payload de partida acreditado",
+      "recommendation": "HOLD_CONDITIONAL_RETIREMENT",
+      "reason": "133 sustituye su composici?n con delta de nombres; falta evidencia f?sica de reemplazo completo del guardado. No archivar autom?ticamente.",
+      "evidence": [
+        {
+          "path": "out/131-manual-save-retrieval/analysis.txt",
+          "exists": true,
+          "sha256": "ea986654a441aa72fa8444b05234371e22ea1853411e5edee842cac9155588b9"
+        },
+        {
+          "path": "out/133-savedata-names-prepared/RECIPE.txt",
+          "exists": true,
+          "sha256": "7f5fac779b755c3c9dd90e9390cd05fe0c460302035e95a2a33f957fab0e100b"
+        }
+      ],
+      "limits": "Sin mejora de FPS acreditada; conservar binarios y evidencias locales.",
+      "ftp_authorized_by_this_review": false
+    },
+    {
+      "file": "128c-profile-visible-on133-ME1.nro",
+      "remote": "/switch/128c-profile-visible-on133-ME1.nro",
+      "parent": "128b sobre133",
+      "change": "Perfil visible",
+      "expected_benefit": "Diagn?stico o aislamiento; beneficio f?sico desconocido",
+      "physical_evidence": "Dos runs rechazan propietario antes de capturar",
+      "recommendation": "HOLD_PENDING_WITHDRAWAL",
+      "reason": "136 corrige propietario pero termina sin cierre; falta sustituto f?sico acreditado",
+      "evidence": [
+        {
+          "path": "out/128c-loader1-crash/profile-owner-analysis.txt",
+          "exists": true,
+          "sha256": "457c41a3b1b26d2a45546ee8b87bd00b96bcbff3757970ff4bec3de17d2def40"
+        },
+        {
+          "path": "out/136-profile-owner-prepared/verification.json",
+          "exists": true,
+          "sha256": "f8235fbb244ecffe66876ec55a97605321cd4575d658d59da51240996a935f68"
+        }
+      ],
+      "limits": "Sin mejora de FPS acreditada; conservar binarios y evidencias locales.",
+      "ftp_authorized_by_this_review": false
+    },
+    {
+      "file": "135-cached-upload-on133-ME1.nro",
+      "remote": "/switch/135-cached-upload-on133-ME1.nro",
+      "parent": "133",
+      "change": "Selector cached upload + ring lazy16MiB",
+      "expected_benefit": "Diagn?stico o aislamiento; beneficio f?sico desconocido",
+      "physical_evidence": "OFF y ON terminan antes de entrada guest acreditada",
+      "recommendation": "HOLD_PENDING_WITHDRAWAL",
+      "reason": "Fallo no demuestra causa cached ni sustituci?n; proponer retirada expl?cita como experimento fallido",
+      "evidence": [
+        {
+          "path": "out/135-136-crash-retrieval/analysis.txt",
+          "exists": true,
+          "sha256": "216a4f0d90919cc3e23fdd75737f77e4b3fe40157fb53529ae41fdfb00af9cd5"
+        },
+        {
+          "path": "out/135-cached-upload-prepared/verification.json",
+          "exists": true,
+          "sha256": "af61840883f0064eff4da00be30334affc2f3fff43ef8ea76e259113f1f17928"
+        }
+      ],
+      "limits": "Sin mejora de FPS acreditada; conservar binarios y evidencias locales.",
+      "ftp_authorized_by_this_review": false
+    },
+    {
+      "file": "136-profile-owner-fixed-on133-ME1.nro",
+      "remote": "/switch/136-profile-owner-fixed-on133-ME1.nro",
+      "parent": "128c",
+      "change": "Liberar propietario en inicializador antes de threadCreate",
+      "expected_benefit": "Diagn?stico o aislamiento; beneficio f?sico desconocido",
+      "physical_evidence": "Entrada guest y1420frames; terminaci?n sin cierre",
+      "recommendation": "HOLD_PENDING_WITHDRAWAL",
+      "reason": "No acredita captura completa ni arreglo del crash; proponer retirada expl?cita del experimento fallido",
+      "evidence": [
+        {
+          "path": "out/135-136-crash-retrieval/analysis.txt",
+          "exists": true,
+          "sha256": "216a4f0d90919cc3e23fdd75737f77e4b3fe40157fb53529ae41fdfb00af9cd5"
+        },
+        {
+          "path": "out/136-profile-owner-prepared/verification.json",
+          "exists": true,
+          "sha256": "f8235fbb244ecffe66876ec55a97605321cd4575d658d59da51240996a935f68"
+        }
+      ],
+      "limits": "Sin mejora de FPS acreditada; conservar binarios y evidencias locales.",
+      "ftp_authorized_by_this_review": false
+    },
+    {
+      "file": "128d-A-t351-only-ME1.nro",
+      "remote": "/switch/128d-A-t351-only-ME1.nro",
+      "parent": "128b-driver-profile-on133 (control efectivo); variante aislada A/B",
+      "change": "T351 solamente",
+      "expected_benefit": "Diagn?stico o aislamiento; beneficio f?sico desconocido",
+      "physical_evidence": "Carga partida seg?n STATUS; sin FPS comparables",
+      "recommendation": "KEEP_COMPARATOR",
+      "reason": "Comparador de aislamiento ?til, no sustituido por135/136",
+      "evidence": [
+        {
+          "path": "out/night-20261201/STATUS.md",
+          "exists": true,
+          "sha256": "0b882e8361406a6ac02ada93b077774ce1a1e9f5fe3feed2bc914d6708c9a3a8"
+        },
+        {
+          "path": "out/128d-crash-ab-prepared/A/verification.json",
+          "exists": true,
+          "sha256": "42acb2fe9968287ab3a07d3db97f35eac0c04a6acbe956561b3e79ce61c59d8f"
+        }
+      ],
+      "limits": "Sin mejora de FPS acreditada; conservar binarios y evidencias locales.",
+      "ftp_authorized_by_this_review": false
+    },
+    {
+      "file": "128d-B-hud-only-ME1.nro",
+      "remote": "/switch/128d-B-hud-only-ME1.nro",
+      "parent": "128b-driver-profile-on133 (control efectivo); variante aislada A/B",
+      "change": "HUD solamente",
+      "expected_benefit": "Diagn?stico o aislamiento; beneficio f?sico desconocido",
+      "physical_evidence": "Carga partida seg?n STATUS; sin FPS comparables",
+      "recommendation": "KEEP_COMPARATOR",
+      "reason": "Comparador de aislamiento ?til, no sustituido por135/136",
+      "evidence": [
+        {
+          "path": "out/night-20261201/STATUS.md",
+          "exists": true,
+          "sha256": "0b882e8361406a6ac02ada93b077774ce1a1e9f5fe3feed2bc914d6708c9a3a8"
+        },
+        {
+          "path": "out/128d-crash-ab-prepared/B/verification.json",
+          "exists": true,
+          "sha256": "cebdd8b54bd62d3ac094d05b6b81c485c0ad4614ea851e59ec094632362b7fa5"
+        }
+      ],
+      "limits": "Sin mejora de FPS acreditada; conservar binarios y evidencias locales.",
+      "ftp_authorized_by_this_review": false
+    },
+    {
+      "file": "N01-139-no-stack-dmb-ME1.nro",
+      "remote": "/switch/N01-139-no-stack-dmb-ME1.nro",
+      "parent": "133",
+      "change": "Retira374824 DMB seleccionadas de pila",
+      "expected_benefit": "Reducir barreras de pila",
+      "physical_evidence": "No prueba f?sica acreditada en los metadatos revisados; subida/SIZE no acredita ejecuci?n",
+      "recommendation": "KEEP_COMPARATOR",
+      "reason": "Variante independiente o padre necesario; n?mero posterior no demuestra sustituci?n",
+      "evidence": [
+        {
+          "path": "out/139-no-stack-dmb/verification.json",
+          "exists": true,
+          "sha256": "d5ee97a5901f4b0df63f578d101357e3382acce4753ed52958ce18b3e005279f"
+        },
+        {
+          "path": "out/night-20261201/MANANA.md",
+          "exists": true,
+          "sha256": "ff4d606ad2c4f994d487b28fb99a1b8eb7617962b1f5296401ee720c43b3dfdc"
+        }
+      ],
+      "limits": "Sin promesa de FPS ni PASS global; gates finales de I06/I07 se heredan, no se reauditan aqu?.",
+      "ftp_authorized_by_this_review": false
+    },
+    {
+      "file": "M01-140-no-corpus-dmb-ME1.nro",
+      "remote": "/switch/M01-140-no-corpus-dmb-ME1.nro",
+      "parent": "133",
+      "change": "Retira2069073 DMB seleccionadas del corpus",
+      "expected_benefit": "Medir coste de barreras del corpus",
+      "physical_evidence": "No prueba f?sica acreditada en los metadatos revisados; subida/SIZE no acredita ejecuci?n",
+      "recommendation": "KEEP_COMPARATOR",
+      "reason": "Variante independiente o padre necesario; n?mero posterior no demuestra sustituci?n",
+      "evidence": [
+        {
+          "path": "out/140-no-corpus-dmb/verification.json",
+          "exists": true,
+          "sha256": "dd03a0c8b276d26810458f6183fc28aa00baef554effe60edd37d2dc04ad827b"
+        },
+        {
+          "path": "out/night-20261201/MANANA.md",
+          "exists": true,
+          "sha256": "ff4d606ad2c4f994d487b28fb99a1b8eb7617962b1f5296401ee720c43b3dfdc"
+        }
+      ],
+      "limits": "Sin promesa de FPS ni PASS global; gates finales de I06/I07 se heredan, no se reauditan aqu?.",
+      "ftp_authorized_by_this_review": false
+    },
+    {
+      "file": "N02-indirect-counter-ME1.nro",
+      "remote": "/switch/N02-indirect-counter-ME1.nro",
+      "parent": "N01-139-no-stack-dmb",
+      "change": "Contadores del despacho indirecto",
+      "expected_benefit": "Medir frecuencia; instrumentaci?n tiene coste",
+      "physical_evidence": "No prueba f?sica acreditada en los metadatos revisados; subida/SIZE no acredita ejecuci?n",
+      "recommendation": "KEEP_COMPARATOR",
+      "reason": "Variante independiente o padre necesario; n?mero posterior no demuestra sustituci?n",
+      "evidence": [
+        {
+          "path": "out/night-20261201/N02-indirect-counter/verification.json",
+          "exists": true,
+          "sha256": "fa10d5d8e6735c566a19e51e662dae4f64c9f6582d801b8a12de4f33002296bd"
+        },
+        {
+          "path": "out/night-20261201/MANANA.md",
+          "exists": true,
+          "sha256": "ff4d606ad2c4f994d487b28fb99a1b8eb7617962b1f5296401ee720c43b3dfdc"
+        }
+      ],
+      "limits": "Sin promesa de FPS ni PASS global; gates finales de I06/I07 se heredan, no se reauditan aqu?.",
+      "ftp_authorized_by_this_review": false
+    },
+    {
+      "file": "N03-indirect-hash-ME1.nro",
+      "remote": "/switch/N03-indirect-hash-ME1.nro",
+      "parent": "N02-indirect-counter",
+      "change": "Hash de b?squeda indirecta",
+      "expected_benefit": "Reducir b?squeda; comparar conN02",
+      "physical_evidence": "No prueba f?sica acreditada en los metadatos revisados; subida/SIZE no acredita ejecuci?n",
+      "recommendation": "KEEP_COMPARATOR",
+      "reason": "Variante independiente o padre necesario; n?mero posterior no demuestra sustituci?n",
+      "evidence": [
+        {
+          "path": "out/night-20261201/N03-indirect-hash/verification.json",
+          "exists": true,
+          "sha256": "c001f520a83232ca6300360015948219a21e5a81769528c8d2e1e2a2f7c4485e"
+        },
+        {
+          "path": "out/night-20261201/MANANA.md",
+          "exists": true,
+          "sha256": "ff4d606ad2c4f994d487b28fb99a1b8eb7617962b1f5296401ee720c43b3dfdc"
+        }
+      ],
+      "limits": "Sin promesa de FPS ni PASS global; gates finales de I06/I07 se heredan, no se reauditan aqu?.",
+      "ftp_authorized_by_this_review": false
+    },
+    {
+      "file": "I01-dispatch-control-ME1.nro",
+      "remote": "/switch/I01-dispatch-control-ME1.nro",
+      "parent": "133",
+      "change": "Control de cach? indirecta aislado",
+      "expected_benefit": "Control anterior a cuota nativa",
+      "physical_evidence": "No prueba f?sica acreditada en los metadatos revisados; subida/SIZE no acredita ejecuci?n",
+      "recommendation": "ARCHIVE_ASSIGNED_E4",
+      "reason": "I01: archivado ya encargado aE4; no duplicar",
+      "evidence": [
+        {
+          "path": "out/night-20261201/I01-dispatch-control/verification.json",
+          "exists": true,
+          "sha256": "42208545815f7fdeb56a5a0558c5c270cffc242645dfc30b013b74773bd2be4d"
+        },
+        {
+          "path": "out/night-20261201/MANANA.md",
+          "exists": true,
+          "sha256": "ff4d606ad2c4f994d487b28fb99a1b8eb7617962b1f5296401ee720c43b3dfdc"
+        }
+      ],
+      "limits": "Sin promesa de FPS ni PASS global; gates finales de I06/I07 se heredan, no se reauditan aqu?.",
+      "ftp_authorized_by_this_review": false
+    },
+    {
+      "file": "I02-quota-native-ME1.nro",
+      "remote": "/switch/I02-quota-native-ME1.nro",
+      "parent": "I01-dispatch-control",
+      "change": "Bypass cuota nativa tras gates/cache hit; cooperativa conservada",
+      "expected_benefit": "Reducir coste en hits nativos",
+      "physical_evidence": "No prueba f?sica acreditada en los metadatos revisados; subida/SIZE no acredita ejecuci?n",
+      "recommendation": "KEEP_COMPARATOR",
+      "reason": "Variante independiente o padre necesario; n?mero posterior no demuestra sustituci?n",
+      "evidence": [
+        {
+          "path": "out/night-20261201/I02-quota-native/verification.json",
+          "exists": true,
+          "sha256": "b26581bdedfe580767ae172b3ff39ade82913f2d5cccb72da8bc9212da63acd9"
+        },
+        {
+          "path": "out/night-20261201/MANANA.md",
+          "exists": true,
+          "sha256": "ff4d606ad2c4f994d487b28fb99a1b8eb7617962b1f5296401ee720c43b3dfdc"
+        }
+      ],
+      "limits": "Sin promesa de FPS ni PASS global; gates finales de I06/I07 se heredan, no se reauditan aqu?.",
+      "ftp_authorized_by_this_review": false
+    },
+    {
+      "file": "I03-immutable-fastpath-ME1.nro",
+      "remote": "/switch/I03-immutable-fastpath-ME1.nro",
+      "parent": "I02-quota-native",
+      "change": "Consulta inmutable al rechazo lector de cach?",
+      "expected_benefit": "Reducir ruta lenta",
+      "physical_evidence": "No prueba f?sica acreditada en los metadatos revisados; subida/SIZE no acredita ejecuci?n",
+      "recommendation": "KEEP_COMPARATOR",
+      "reason": "Variante independiente o padre necesario; n?mero posterior no demuestra sustituci?n",
+      "evidence": [
+        {
+          "path": "out/night-20261201/I03-immutable-fastpath/verification.json",
+          "exists": true,
+          "sha256": "f3827ff648d754b4f8731b726c826c5b3029056f1cedcdc99a1eee6a28f737fc"
+        },
+        {
+          "path": "out/night-20261201/MANANA.md",
+          "exists": true,
+          "sha256": "ff4d606ad2c4f994d487b28fb99a1b8eb7617962b1f5296401ee720c43b3dfdc"
+        }
+      ],
+      "limits": "Sin promesa de FPS ni PASS global; gates finales de I06/I07 se heredan, no se reauditan aqu?.",
+      "ftp_authorized_by_this_review": false
+    },
+    {
+      "file": "I04-memcmp-ME1.nro",
+      "remote": "/switch/I04-memcmp-ME1.nro",
+      "parent": "I02-quota-native",
+      "change": "memcmp exclusivo ON",
+      "expected_benefit": "Reducir coste memcmp",
+      "physical_evidence": "No prueba f?sica acreditada en los metadatos revisados; subida/SIZE no acredita ejecuci?n",
+      "recommendation": "KEEP_COMPARATOR",
+      "reason": "Variante independiente o padre necesario; n?mero posterior no demuestra sustituci?n",
+      "evidence": [
+        {
+          "path": "out/night-20261201/I04-memcmp/verification.json",
+          "exists": true,
+          "sha256": "3826efb686ce54cd355557cb2f21731768ba72e3c695774781e8a731c5ae2367"
+        },
+        {
+          "path": "out/night-20261201/MANANA.md",
+          "exists": true,
+          "sha256": "ff4d606ad2c4f994d487b28fb99a1b8eb7617962b1f5296401ee720c43b3dfdc"
+        }
+      ],
+      "limits": "Sin promesa de FPS ni PASS global; gates finales de I06/I07 se heredan, no se reauditan aqu?.",
+      "ftp_authorized_by_this_review": false
+    },
+    {
+      "file": "I05-strlen-ME1.nro",
+      "remote": "/switch/I05-strlen-ME1.nro",
+      "parent": "I02-quota-native",
+      "change": "strlen exclusivo ON; no acumula I03/I04",
+      "expected_benefit": "Reducir coste strlen",
+      "physical_evidence": "No prueba f?sica acreditada en los metadatos revisados; subida/SIZE no acredita ejecuci?n",
+      "recommendation": "KEEP_COMPARATOR",
+      "reason": "Variante independiente o padre necesario; n?mero posterior no demuestra sustituci?n",
+      "evidence": [
+        {
+          "path": "out/night-20261201/I05-strlen/verification.json",
+          "exists": true,
+          "sha256": "c7b8044aa84e3b7d17a8ed0cf6f6cab9a4157959afa0c1c3e4a5f3b6a50c2ff0"
+        },
+        {
+          "path": "out/night-20261201/MANANA.md",
+          "exists": true,
+          "sha256": "ff4d606ad2c4f994d487b28fb99a1b8eb7617962b1f5296401ee720c43b3dfdc"
+        }
+      ],
+      "limits": "Sin promesa de FPS ni PASS global; gates finales de I06/I07 se heredan, no se reauditan aqu?.",
+      "ftp_authorized_by_this_review": false
+    },
+    {
+      "file": "I06-packed-cache-ME1.nro",
+      "remote": "/switch/I06-packed-cache-ME1.nro",
+      "parent": "I02-quota-native",
+      "change": "Payload packed32+32 exclusivamente ASM",
+      "expected_benefit": "Reducir accesos de cach?",
+      "physical_evidence": "No prueba f?sica acreditada en los metadatos revisados; subida/SIZE no acredita ejecuci?n",
+      "recommendation": "KEEP_OFFLINE_GATED",
+      "reason": "Variante independiente o padre necesario; n?mero posterior no demuestra sustituci?n",
+      "evidence": [
+        {
+          "path": "out/night-20261201/I06-packed-cache/verification.json",
+          "exists": true,
+          "sha256": "906abcf59804580eee2ffc0d6def5505e92fc7d7a3f4185dbaa18347ba1eb445"
+        },
+        {
+          "path": "out/night-20261201/MANANA.md",
+          "exists": true,
+          "sha256": "ff4d606ad2c4f994d487b28fb99a1b8eb7617962b1f5296401ee720c43b3dfdc"
+        }
+      ],
+      "limits": "Sin promesa de FPS ni PASS global; gates finales de I06/I07 se heredan, no se reauditan aqu?.",
+      "ftp_authorized_by_this_review": false
+    },
+    {
+      "file": "I07-hit-prologue-ME1.nro",
+      "remote": "/switch/I07-hit-prologue-ME1.nro",
+      "parent": "I06-packed-cache",
+      "change": "Pr?logo hit abreviado opt-in",
+      "expected_benefit": "Reducir trabajo del hit",
+      "physical_evidence": "No prueba f?sica acreditada en los metadatos revisados; subida/SIZE no acredita ejecuci?n",
+      "recommendation": "KEEP_OFFLINE_GATED",
+      "reason": "Variante independiente o padre necesario; n?mero posterior no demuestra sustituci?n",
+      "evidence": [
+        {
+          "path": "out/night-20261201/I07-hit-prologue/verification.json",
+          "exists": true,
+          "sha256": "25b63181d2b2e63592c21b947e8a91435ada934f909a54d3e587f66303bb158a"
+        },
+        {
+          "path": "out/night-20261201/MANANA.md",
+          "exists": true,
+          "sha256": "ff4d606ad2c4f994d487b28fb99a1b8eb7617962b1f5296401ee720c43b3dfdc"
+        }
+      ],
+      "limits": "Sin promesa de FPS ni PASS global; gates finales de I06/I07 se heredan, no se reauditan aqu?.",
+      "ftp_authorized_by_this_review": false
+    },
+    {
+      "file": "128b-driver-profile-on133-ME1.nro",
+      "remote": "/switch/128b-driver-profile-on133-ME1.nro",
+      "parent": "No determinado en este alcance",
+      "change": "No revisado funcionalmente",
+      "expected_benefit": "Desconocida",
+      "physical_evidence": "No evaluada",
+      "recommendation": "KEEP_OUT_OF_SCOPE",
+      "reason": "Ausencia de prueba de obsolescencia; no archivar",
+      "evidence": [
+        {
+          "path": "out/night-20261201/ftp-preflight-I06.json",
+          "exists": true,
+          "sha256": "a99df98fa0d59195c4605840552b73022c697c63d8ef99057c81007498f0392f"
+        }
+      ],
+      "limits": "Sin mejora de FPS acreditada; conservar binarios y evidencias locales.",
+      "ftp_authorized_by_this_review": false
+    },
+    {
+      "file": "130-bounded-dispatch-ME1.nro",
+      "remote": "/switch/130-bounded-dispatch-ME1.nro",
+      "parent": "No determinado en este alcance",
+      "change": "No revisado funcionalmente",
+      "expected_benefit": "Desconocida",
+      "physical_evidence": "No evaluada",
+      "recommendation": "KEEP_OUT_OF_SCOPE",
+      "reason": "Ausencia de prueba de obsolescencia; no archivar",
+      "evidence": [
+        {
+          "path": "out/night-20261201/ftp-preflight-I06.json",
+          "exists": true,
+          "sha256": "a99df98fa0d59195c4605840552b73022c697c63d8ef99057c81007498f0392f"
+        }
+      ],
+      "limits": "Sin mejora de FPS acreditada; conservar binarios y evidencias locales.",
+      "ftp_authorized_by_this_review": false
+    },
+    {
+      "file": "132-cpu-memory-probe.nro",
+      "remote": "/switch/132-cpu-memory-probe.nro",
+      "parent": "No determinado en este alcance",
+      "change": "No revisado funcionalmente",
+      "expected_benefit": "Desconocida",
+      "physical_evidence": "No evaluada",
+      "recommendation": "KEEP_OUT_OF_SCOPE",
+      "reason": "Ausencia de prueba de obsolescencia; no archivar",
+      "evidence": [
+        {
+          "path": "out/night-20261201/ftp-preflight-I06.json",
+          "exists": true,
+          "sha256": "a99df98fa0d59195c4605840552b73022c697c63d8ef99057c81007498f0392f"
+        }
+      ],
+      "limits": "Sin mejora de FPS acreditada; conservar binarios y evidencias locales.",
+      "ftp_authorized_by_this_review": false
+    },
+    {
+      "file": "132b-cpu-memory-selfcheck.nro",
+      "remote": "/switch/132b-cpu-memory-selfcheck.nro",
+      "parent": "No determinado en este alcance",
+      "change": "No revisado funcionalmente",
+      "expected_benefit": "Desconocida",
+      "physical_evidence": "No evaluada",
+      "recommendation": "KEEP_OUT_OF_SCOPE",
+      "reason": "Ausencia de prueba de obsolescencia; no archivar",
+      "evidence": [
+        {
+          "path": "out/night-20261201/ftp-preflight-I06.json",
+          "exists": true,
+          "sha256": "a99df98fa0d59195c4605840552b73022c697c63d8ef99057c81007498f0392f"
+        }
+      ],
+      "limits": "Sin mejora de FPS acreditada; conservar binarios y evidencias locales.",
+      "ftp_authorized_by_this_review": false
+    },
+    {
+      "file": "KaiDump.nro",
+      "remote": "/switch/KaiDump.nro",
+      "parent": "No determinado en este alcance",
+      "change": "No revisado funcionalmente",
+      "expected_benefit": "Desconocida",
+      "physical_evidence": "No evaluada",
+      "recommendation": "KEEP_OUT_OF_SCOPE",
+      "reason": "Ausencia de prueba de obsolescencia; no archivar",
+      "evidence": [
+        {
+          "path": "out/night-20261201/ftp-preflight-I06.json",
+          "exists": true,
+          "sha256": "a99df98fa0d59195c4605840552b73022c697c63d8ef99057c81007498f0392f"
+        }
+      ],
+      "limits": "Sin mejora de FPS acreditada; conservar binarios y evidencias locales.",
+      "ftp_authorized_by_this_review": false
+    },
+    {
+      "file": "brewstore.nro",
+      "remote": "/switch/brewstore.nro",
+      "parent": "No determinado en este alcance",
+      "change": "No revisado funcionalmente",
+      "expected_benefit": "Desconocida",
+      "physical_evidence": "No evaluada",
+      "recommendation": "KEEP_OUT_OF_SCOPE",
+      "reason": "Ausencia de prueba de obsolescencia; no archivar",
+      "evidence": [
+        {
+          "path": "out/night-20261201/ftp-preflight-I06.json",
+          "exists": true,
+          "sha256": "a99df98fa0d59195c4605840552b73022c697c63d8ef99057c81007498f0392f"
+        }
+      ],
+      "limits": "Sin mejora de FPS acreditada; conservar binarios y evidencias locales.",
+      "ftp_authorized_by_this_review": false
+    },
+    {
+      "file": "probe-cpp-core.nro",
+      "remote": "/switch/probe-cpp-core.nro",
+      "parent": "No determinado en este alcance",
+      "change": "No revisado funcionalmente",
+      "expected_benefit": "Desconocida",
+      "physical_evidence": "No evaluada",
+      "recommendation": "KEEP_OUT_OF_SCOPE",
+      "reason": "Ausencia de prueba de obsolescencia; no archivar",
+      "evidence": [
+        {
+          "path": "out/night-20261201/ftp-preflight-I06.json",
+          "exists": true,
+          "sha256": "a99df98fa0d59195c4605840552b73022c697c63d8ef99057c81007498f0392f"
+        }
+      ],
+      "limits": "Sin mejora de FPS acreditada; conservar binarios y evidencias locales.",
+      "ftp_authorized_by_this_review": false
+    },
+    {
+      "file": "probe-fexcore-mov-r15.nro",
+      "remote": "/switch/probe-fexcore-mov-r15.nro",
+      "parent": "No determinado en este alcance",
+      "change": "No revisado funcionalmente",
+      "expected_benefit": "Desconocida",
+      "physical_evidence": "No evaluada",
+      "recommendation": "KEEP_OUT_OF_SCOPE",
+      "reason": "Ausencia de prueba de obsolescencia; no archivar",
+      "evidence": [
+        {
+          "path": "out/night-20261201/ftp-preflight-I06.json",
+          "exists": true,
+          "sha256": "a99df98fa0d59195c4605840552b73022c697c63d8ef99057c81007498f0392f"
+        }
+      ],
+      "limits": "Sin mejora de FPS acreditada; conservar binarios y evidencias locales.",
+      "ftp_authorized_by_this_review": false
+    },
+    {
+      "file": "probe-fexcore-mov-segments.nro",
+      "remote": "/switch/probe-fexcore-mov-segments.nro",
+      "parent": "No determinado en este alcance",
+      "change": "No revisado funcionalmente",
+      "expected_benefit": "Desconocida",
+      "physical_evidence": "No evaluada",
+      "recommendation": "KEEP_OUT_OF_SCOPE",
+      "reason": "Ausencia de prueba de obsolescencia; no archivar",
+      "evidence": [
+        {
+          "path": "out/night-20261201/ftp-preflight-I06.json",
+          "exists": true,
+          "sha256": "a99df98fa0d59195c4605840552b73022c697c63d8ef99057c81007498f0392f"
+        }
+      ],
+      "limits": "Sin mejora de FPS acreditada; conservar binarios y evidencias locales.",
+      "ftp_authorized_by_this_review": false
+    },
+    {
+      "file": "probe-jit-horizon-v2.nro",
+      "remote": "/switch/probe-jit-horizon-v2.nro",
+      "parent": "No determinado en este alcance",
+      "change": "No revisado funcionalmente",
+      "expected_benefit": "Desconocida",
+      "physical_evidence": "No evaluada",
+      "recommendation": "KEEP_OUT_OF_SCOPE",
+      "reason": "Ausencia de prueba de obsolescencia; no archivar",
+      "evidence": [
+        {
+          "path": "out/night-20261201/ftp-preflight-I06.json",
+          "exists": true,
+          "sha256": "a99df98fa0d59195c4605840552b73022c697c63d8ef99057c81007498f0392f"
+        }
+      ],
+      "limits": "Sin mejora de FPS acreditada; conservar binarios y evidencias locales.",
+      "ftp_authorized_by_this_review": false
+    }
+  ],
+  "actions_executed": [],
+  "automatic_archive_eligible": [
+    "I01-dispatch-control-ME1.nro (encargo previo a E4; no ejecutado aqu?)"
+  ],
+  "reconciliation_pending": "Contrastar LIST/SIZE y archivado I01 con inventario publicado por E4; esta clasificaci?n no espera ese trabajo."
+}

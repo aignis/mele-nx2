@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "sha256": "80ea095adc73a4f2142a1f1d567802aecfd99be49c54aad1901fca7415cfa512",
+  "build_id": "28f02265ff2fee8d1bbe9eb87d665e2b6de8a795",
+  "guest_functions": 75320,
+  "exact_final_ELF_symbols": true,
+  "native_addresses_inherited": false,
+  "native_symbol_index_sha256": "362ab9d85290f19a0a9e52f6e76b6ac886f488c6dca9d779ef80aa9bc285863a",
+  "native_symbol_index_entries": 1344027,
+  "native_symbol_index_complete": true,
+  "limits": "697 guest import metadata entries inherited; not a native symbol dictionary; no runtime relocation/physical capture validated"
+}

@@ -1,0 +1,164 @@
+{
+  "task": "T1883",
+  "utc": "2026-12-02T06:18:16.670013+00:00",
+  "status": "BLOCKED_REAL_SITE_LAYOUT_IDENTIFIED",
+  "global_pass": false,
+  "scope": "One first load4B diamond only in _fn_0x5fc5d0/code_125.o; no source/corpus edits, compilation, link, NRO or FTP.",
+  "inputs": {
+    "out/133-savedata-names-prepared/133-savedata-names-ME1-nx2.elf": "3105188b5f63864de1a4ab35ffe84c190edc41bee8173031e21a6492e17404a6",
+    "out/133-savedata-names-prepared/133-savedata-names-ME1.map": "251f6052a6c3f3c8fa06a80de5840e9fc206b0e2ddc2be06ee0f6f57c5c8640b",
+    "out/night-20261201/tso-diamond-contract.json": "5365c13cec3f572633cab249c2ef428de6b38b3a62af1fc38883faba1d3dfa3d",
+    "out/night-20261201/tso-fallthrough-model.json": "8e64e6a5b6167ab6d8b2abee6eab7c3f1022f1951f0827651f98326bba1cbe94",
+    "out/night-20261201/tso-fallthrough-bank/verification.json": "977dbfa6e4cfc1f62f038622043f63628acdab9329156781053dad04013df647"
+  },
+  "identity": {
+    "source": "/home/icasula/e2-t1214-profiler/out/t1214/corpus/code_125.s",
+    "source_sha256": "360cc6550eeda511f6a970db7490dee37459c231f8c483d232a7b46000d412b3",
+    "object": "/home/icasula/e2-t1214-profiler/out/t1214/corpus/code_125.o",
+    "object_sha256": "23c3e095125f50c7a95b43736bd5263292c8c8b3f5428e821bf78be246d1afd7",
+    "object_text_base": "0x21f6f8c",
+    "function_start": "0x21fceb4",
+    "function_end": "0x21ffcf4",
+    "function_bytes": 11840,
+    "nonrelocated_bytes_match": true,
+    "source_labels_and_layout_match_object": true,
+    "historical_source_to_object_receipt": false,
+    "limit": "Frozen source structure/labels/operation words at selected site match object; no claim that current source generated inherited object.",
+    "relocation_records_inventoried": 120,
+    "direct_relocation_targets_resolved": 0,
+    "intermediate_targets_unresolved": 0,
+    "veneer_targets_resolved": 3
+  },
+  "inventory": {
+    "labels": 184,
+    "operations": 2944,
+    "relocations": 120,
+    "literal_directives": [
+      {
+        "line": 7666,
+        "offset": 24368,
+        "text": ".word 1, 0"
+      },
+      {
+        "line": 7667,
+        "offset": 24376,
+        "text": ".quad 6276560"
+      },
+      {
+        "line": 8221,
+        "offset": 26124,
+        "text": ".word 9, 0"
+      },
+      {
+        "line": 8222,
+        "offset": 26132,
+        "text": ".quad 6276560"
+      },
+      {
+        "line": 11340,
+        "offset": 36140,
+        "text": ".word 2, 0"
+      },
+      {
+        "line": 11341,
+        "offset": 36148,
+        "text": ".quad 6276560"
+      },
+      {
+        "line": 11349,
+        "offset": 36176,
+        "text": ".word 2, 0"
+      },
+      {
+        "line": 11350,
+        "offset": 36184,
+        "text": ".quad 6276560"
+      }
+    ],
+    "cfi_directives": [],
+    "object_unwind_sections": [],
+    "cpuabi": "ME1CPU2:NZCV_OF:PF_AF_DF_HOST:X87_F64:MMX_SEPARATE:MXCSR_RC_FTZ:CTX832\u0000",
+    "indirect_transfers": [
+      {
+        "offset": 36160,
+        "text": "ret"
+      },
+      {
+        "offset": 36196,
+        "text": "ret"
+      }
+    ],
+    "external_object_relocations": [],
+    "evidence": "out/night-20261201/tso-fallthrough-real-site/inventory.json"
+  },
+  "plan": {
+    "site_guest_pc": "0x5fc5da",
+    "width_bytes": 4,
+    "destination": "w25",
+    "address": "x28+x16; x16=x24+16",
+    "old_test_va": "0x21fcf14",
+    "old_test_word": "0x36200087",
+    "proposed_test_word": "0x37216ea7",
+    "fast": [
+      "ADD x7,x28,x16",
+      "LDAPR w25,[x7]"
+    ],
+    "slow": [
+      "LDR w25,[x28,x16]",
+      "DMB ISHLD",
+      "B L_tso_done_157"
+    ],
+    "placement": "Append slow block immediately after the final existing RET, before .globl _fn_0x5fcc70; remove old slow triple and invert TBZ to TBNZ. No extra B on fast route.",
+    "slow_candidate_offset": "0x8d5c",
+    "slow_candidate_va": "0x21ffce8",
+    "fast_continuation_offset": "0x5f94",
+    "fast_continuation_label": "L_tso_done_157",
+    "old_ok_to_new_fast": "0x5f8c",
+    "terminator_original_offset": "0x8d64",
+    "terminator_candidate_offset": "0x8d58",
+    "total_size_delta": 0,
+    "tbnz_delta": 11732,
+    "tbnz_range_ok": true,
+    "return_b_delta": -11728,
+    "return_b_word": "0x17fff48c",
+    "alignment_ok": true,
+    "decoded_targets_match": true,
+    "unchanged_primitives": true,
+    "register_and_NZCV": "ADD/EOR non-S; same w25 load width, x7 fast host address and slow predicate scratch; no calls/yields inside site. x7 must remain identical on each original path.",
+    "label_rule": "Every label follows its original operation using inventory mapping, including ok/done and every later guest-entry label. All PC-relative edges/relocations must be recomputed in future authorized assembler/link and independently decoded."
+  },
+  "fault_metadata": {
+    "embedded_profiler_records": "Four .word/.quad descriptors after pf_bridge BL; move with their original BL/continuation, not executed as ordinary instructions.",
+    "CFI": "No CFI directives in function or .eh_frame/.debug_frame in inherited object.",
+    "faulting_pc_map": "Original slow LDR moves to appended block; original fast LDAPR moves -12. Candidate to original operation map present in inventory. No runtime fault recovery table or saved host-PC consumer has been certified for this site.",
+    "known_entry_contract": "Global function entry plus local guest/control labels and all static branches inventoried. RET/BR dynamic targets and runtime saved-host-PC/exception consumers require producer/consumer validation; arbitrary corruption is outside scope."
+  },
+  "blockers": [
+    "No certified effective fault/exception PC consumer contract for moved slow LDR/fast LDAPR and moved interior host PCs; need establish diagnostic-only vs recovery/dispatch use and remap those supported entries.",
+    "No complete effective external indirect/resume-entry enumeration; code_125 local labels/relocations alone do not certify runtime dispatch tables or saved host-PC return sites. Audit actual producers/consumers for this function, not arbitrary corrupted pointers."
+  ],
+  "decision": "Concrete in-range layout exists; BLOCKED for production rewrite until enumerated entry/fault contracts are closed. Does not generalize to other diamonds.",
+  "bank_reuse": "T1880 model and corrected T1881 bank provide isolated layout/width/primitive controls only; no test rerun and no physical weak-order/performance claim.",
+  "free_bytes": {
+    "/mnt/c": 286647058432,
+    "/mnt/v": 323353575424,
+    "/": 804735238144
+  },
+  "evidence": {
+    "out/night-20261201/tso-fallthrough-real-site/analyze.py": "6ddcd8a746b55221eab12790cddaf36a8458cc4b30b2026a0d2e29d7a8210f10",
+    "out/night-20261201/tso-fallthrough-real-site/inventory.json": "dcdb85fd3280743cd3866829373dc0110183cfa2f9fa164141570a92af7e92eb",
+    "out/night-20261201/tso-fallthrough-real-site/function-original.txt": "97af86284998a13d5125999349a9a7b17b323fa0aadc10f92c7a35a6aab2a4e1",
+    "out/night-20261201/tso-fallthrough-real-site/finalize.py": "901b3cb31d387806f4a3282928460dfeeb980099424cbb70ead42720d8e5b4df",
+    "out/night-20261201/tso-fallthrough-real-site/linked-intermediate-targets.json": "f0a6a9be0a3b7d919731780fb39fcadce1469a0f0567147cd4ce2bbe46edb975",
+    "out/night-20261201/tso-fallthrough-real-site/selected-site-words.json": "c46fc79396b4932dc57b55bbe40e121e3a128683be6e23c5c42f1dab42fc2f83"
+  },
+  "limits": [
+    "Source-to-object historical compile receipt absent; structural label/size agreement plus exact selected-site words and nonrelocated function-byte equality provide bounded binding only.",
+    "No corpus-wide external address-taken or indirect-entry scan performed within first-cut budget. All labels, source control transfers and object relocations for this function are in inventory; no claim of exhaustive runtime entry proof.",
+    "CFI absence applies to frozen source function and inherited object, not complete final executable unwind/fault metadata.",
+    "Original object CALL edges in inventory retain relocation placeholders; use relocation records and decoded final destinations for effective calls.",
+    "Candidate instruction map is a proposal, not effective emitted metadata. Deleted original slow-return B maps to candidate return B; no arbitrary-PC corruption assumption required."
+  ],
+  "first_cut_utc": "2026-12-02T06:19:48.564032+00:00",
+  "command_budget": "Under20 tool/shell batches; first cut, no compile/link/test execution."
+}

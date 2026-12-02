@@ -1,0 +1,178 @@
+[
+  {
+    "name": "split_store64",
+    "command": [
+      "/home/icasula/tools/herd79/libc/usr/lib64/ld-linux-x86-64.so.2",
+      "--library-path",
+      "/home/icasula/tools/herd79/libc/usr/lib/x86_64-linux-gnu",
+      "/home/icasula/tools/herd79/usr/bin/herd7",
+      "-I",
+      "/home/icasula/tools/herd79/usr/share/herdtools7/herd",
+      "-machsize",
+      "quad",
+      "-variant",
+      "mixed",
+      "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/fixed64/herd64-research/split_store64.litmus"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "split_read64",
+    "command": [
+      "/home/icasula/tools/herd79/libc/usr/lib64/ld-linux-x86-64.so.2",
+      "--library-path",
+      "/home/icasula/tools/herd79/libc/usr/lib/x86_64-linux-gnu",
+      "/home/icasula/tools/herd79/usr/bin/herd7",
+      "-I",
+      "/home/icasula/tools/herd79/usr/share/herdtools7/herd",
+      "-machsize",
+      "quad",
+      "-variant",
+      "mixed",
+      "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/fixed64/herd64-research/split_read64.litmus"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "c11-S128-quad",
+    "command": [
+      "/home/icasula/tools/herd79/libc/usr/lib64/ld-linux-x86-64.so.2",
+      "--library-path",
+      "/home/icasula/tools/herd79/libc/usr/lib/x86_64-linux-gnu",
+      "/home/icasula/tools/herd79/usr/bin/herd7",
+      "-I",
+      "/home/icasula/tools/herd79/usr/share/herdtools7/herd",
+      "-machsize",
+      "quad",
+      "-variant",
+      "S128",
+      "-model",
+      "c11_orig.cat",
+      "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/fixed64/c11_atomic64.litmus"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "c11-S128-s128",
+    "command": [
+      "/home/icasula/tools/herd79/libc/usr/lib64/ld-linux-x86-64.so.2",
+      "--library-path",
+      "/home/icasula/tools/herd79/libc/usr/lib/x86_64-linux-gnu",
+      "/home/icasula/tools/herd79/usr/bin/herd7",
+      "-I",
+      "/home/icasula/tools/herd79/usr/share/herdtools7/herd",
+      "-machsize",
+      "s128",
+      "-variant",
+      "S128",
+      "-model",
+      "c11_orig.cat",
+      "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/fixed64/c11_atomic64.litmus"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "split_store64-auto",
+    "command": [
+      "/home/icasula/tools/herd79/libc/usr/lib64/ld-linux-x86-64.so.2",
+      "--library-path",
+      "/home/icasula/tools/herd79/libc/usr/lib/x86_64-linux-gnu",
+      "/home/icasula/tools/herd79/usr/bin/herd7",
+      "-I",
+      "/home/icasula/tools/herd79/usr/share/herdtools7/herd",
+      "-machsize",
+      "auto",
+      "-variant",
+      "mixed",
+      "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/fixed64/herd64-research/split_store64.litmus"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "split_read64-auto",
+    "command": [
+      "/home/icasula/tools/herd79/libc/usr/lib64/ld-linux-x86-64.so.2",
+      "--library-path",
+      "/home/icasula/tools/herd79/libc/usr/lib/x86_64-linux-gnu",
+      "/home/icasula/tools/herd79/usr/bin/herd7",
+      "-I",
+      "/home/icasula/tools/herd79/usr/share/herdtools7/herd",
+      "-machsize",
+      "auto",
+      "-variant",
+      "mixed",
+      "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/fixed64/herd64-research/split_read64.litmus"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "split_store64-byte",
+    "command": [
+      "/home/icasula/tools/herd79/libc/usr/lib64/ld-linux-x86-64.so.2",
+      "--library-path",
+      "/home/icasula/tools/herd79/libc/usr/lib/x86_64-linux-gnu",
+      "/home/icasula/tools/herd79/usr/bin/herd7",
+      "-I",
+      "/home/icasula/tools/herd79/usr/share/herdtools7/herd",
+      "-machsize",
+      "byte",
+      "-variant",
+      "mixed",
+      "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/fixed64/herd64-research/split_store64.litmus"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "split_read64-byte",
+    "command": [
+      "/home/icasula/tools/herd79/libc/usr/lib64/ld-linux-x86-64.so.2",
+      "--library-path",
+      "/home/icasula/tools/herd79/libc/usr/lib/x86_64-linux-gnu",
+      "/home/icasula/tools/herd79/usr/bin/herd7",
+      "-I",
+      "/home/icasula/tools/herd79/usr/share/herdtools7/herd",
+      "-machsize",
+      "byte",
+      "-variant",
+      "mixed",
+      "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/fixed64/herd64-research/split_read64.litmus"
+    ],
+    "rc": 0
+  },
+  {
+    "name": "c11-width-default",
+    "command": [
+      "/home/icasula/tools/herd79/libc/usr/lib64/ld-linux-x86-64.so.2",
+      "--library-path",
+      "/home/icasula/tools/herd79/libc/usr/lib/x86_64-linux-gnu",
+      "/home/icasula/tools/herd79/usr/bin/herd7",
+      "-I",
+      "/home/icasula/tools/herd79/usr/share/herdtools7/herd",
+      "-machsize",
+      "quad",
+      "-model",
+      "c11_orig.cat",
+      "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/fixed64/herd64-research/c11-width-control.litmus"
+    ],
+    "rc": 2
+  },
+  {
+    "name": "c11-width-S128",
+    "command": [
+      "/home/icasula/tools/herd79/libc/usr/lib64/ld-linux-x86-64.so.2",
+      "--library-path",
+      "/home/icasula/tools/herd79/libc/usr/lib/x86_64-linux-gnu",
+      "/home/icasula/tools/herd79/usr/bin/herd7",
+      "-I",
+      "/home/icasula/tools/herd79/usr/share/herdtools7/herd",
+      "-machsize",
+      "quad",
+      "-model",
+      "c11_orig.cat",
+      "-variant",
+      "S128",
+      "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/fixed64/herd64-research/c11-width-control.litmus"
+    ],
+    "rc": 0
+  }
+]

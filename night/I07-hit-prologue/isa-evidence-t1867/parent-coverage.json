@@ -1,0 +1,22 @@
+{
+  "parent_isa": "7fbff26d1554081a2bf8bd194f1132f5377620a9e60fdba1210821901b3a6de1",
+  "parent_verification": "906abcf59804580eee2ffc0d6def5505e92fc7d7a3f4185dbaa18347ba1eb445",
+  "parent_evidence_revalidated": 24,
+  "unchanged_inputs": 545,
+  "changed": [
+    [
+      {
+        "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-asm/ON.o",
+        "sha256": "0133e8219a8a5275a1a1bb96786b67212dc037d2c8c03b476561fc53a6518df3",
+        "bytes": 5224
+      },
+      {
+        "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hit-prologue/ON.o",
+        "sha256": "e4d336e7904bacd30ef1f50a2e23b0d4ba2ec5cebd33c63ec265373653f22d5b",
+        "bytes": 5040
+      }
+    ]
+  ],
+  "total_inputs": 546,
+  "banks_repeated": false
+}

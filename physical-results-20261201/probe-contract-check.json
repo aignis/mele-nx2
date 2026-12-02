@@ -1,0 +1,95 @@
+{
+  "task": "T1648 (comprobaci?n de sonda)",
+  "timestamp": "2026-12-01T17:12:27.100709",
+  "status": "STATIC_CONTRACT_VERIFIED_EXECUTION_UNKNOWN",
+  "source_manifest": [
+    {
+      "path": "source/main132.cpp",
+      "sha256": "cbfb31548c6b0471550480eb6a64e9c59d365724948c18810edd6adc4f3fb2af"
+    },
+    {
+      "path": "source/probe132.cpp",
+      "sha256": "adac9c8a7fe8963936bc9b60609d874f4fbcbabdecea8a7584770a7426fe7712"
+    }
+  ],
+  "objects": {
+    "probe132.o": "dc88d8ab989eb0f8b4bf79686ba41e46269370768ce96b767abba616dd8b0b67",
+    "main132.o": "ddc231d3ea2d49a40b30247f03a0f78cffef00f6a9b44822db70280cce2fa424"
+  },
+  "output": "sdmc:/switch/cpu132/run-<armGetSystemTick>.log",
+  "ftp_output": "/switch/cpu132",
+  "alternate_output_routes": [],
+  "marker": {
+    "path": "sdmc:/switch/me1-cpu-memory-probe.cfg",
+    "required_hex": "310a",
+    "exact_bytes": 2,
+    "invalid_exits_silently_with_code": 0,
+    "previous_readback": {
+      "task": "T1619 (verificaciÃ³n de marcador 132)",
+      "status": "PASS",
+      "remote": "/switch/me1-cpu-memory-probe.cfg",
+      "host": "192.168.1.36",
+      "port": 5000,
+      "tool": "tools/sw2_ftp",
+      "action": "read_only_verified",
+      "remote_modified": false,
+      "expected": {
+        "bytes": 2,
+        "hex": "310a",
+        "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+      },
+      "observed": {
+        "bytes": 2,
+        "hex": "310a",
+        "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+        "exact_match": true
+      },
+      "local_readback": "out/132-marker-verification/initial-read/me1-cpu-memory-probe.cfg",
+      "transfer_manifest": "out/132-marker-verification/initial-read/manifest.sha256.json",
+      "reference_marker": "out/132-cpu-memory-probe/configs/on/me1-cpu-memory-probe.cfg",
+      "checked_local_time": "2026-12-01 12:41:40 +01:00"
+    },
+    "current_not_rechecked": true
+  },
+  "early_initialization_failures": {
+    "exit_codes": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "output_directory_created": false,
+    "message": "No diagnostic printed by main on these paths"
+  },
+  "final": {
+    "screen_message": null,
+    "sd_log": "CPU132 end ok=%u elapsed_ns=%llu no_guest=1",
+    "stderr_open_failure": "CPU132 open errno=%d",
+    "return_codes": {
+      "0": "checks and durable log success OR marker disabled",
+      "1": "probe checks failed",
+      "2": "log open/write/close failure",
+      "124": "55-second watchdog"
+    },
+    "fsync_each_log_record": true
+  },
+  "identity": {
+    "local_nro": "V:\\masseffect\\me1-sw2\\out\\132-cpu-memory-probe-prepared\\132-cpu-memory-probe.nro",
+    "bytes": 9519160,
+    "sha256": "f673d5a7651924103bf8ae2a0b22d87ace72f229b21359799c743b2dbe5167bc",
+    "upload_receipt": "V:\\masseffect\\me1-sw2\\out\\132-cpu-memory-probe-upload\\receipt.json",
+    "remote": "/switch/132-cpu-memory-probe.nro",
+    "remote_size_at_upload": 9519160,
+    "upload_time": "2026-12-01T07:45:00.870292+00:00",
+    "local_hash_reverified": true,
+    "remote_hash_rechecked": false,
+    "executed_nro_identity_unknown": true
+  },
+  "observed_ftp_error": "550 File unavailable: /switch/cpu132",
+  "additional_ftp_operations": 0,
+  "conclusion": "No alternative output route is accredited. Missing directory can reflect disabled marker, Vulkan initialization failure, wrong executable or other failure before mkdir; cause not determined. Request exact executed NRO and final visible message if clarification needed."
+}

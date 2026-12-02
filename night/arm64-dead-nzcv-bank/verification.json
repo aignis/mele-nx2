@@ -1,0 +1,149 @@
+{
+  "task": "T1860",
+  "interface": "arm64-dead-nzcv-bank-v1",
+  "status": "PASS_ISOLATED_BANK_ONLY",
+  "global_pass": false,
+  "utc": "2026-12-02T03:58:04.291323+00:00",
+  "recipe_sha256": "03044f90784d7db005d560c92228489ab2e6c195d64e681526aa31b1b8817c1c",
+  "inventory_sha256": "ad9a874f7fbdca6fa82337b3c71953e81048a0df741763cf2772d6ff23441c18",
+  "off": {
+    "status": "PASS",
+    "start": "2026-12-02T03:56:20.171526+00:00",
+    "end": "2026-12-02T03:56:21.158447+00:00",
+    "command": [
+      "/usr/bin/clang-19",
+      "--target=aarch64-none-elf",
+      "-march=armv8.5-a+rcpc",
+      "-c",
+      "/home/icasula/e2-t1214-profiler/out/t1214/corpus/code_125.s",
+      "-o",
+      "/tmp/me1-build/t1860/code_125-off.o"
+    ],
+    "source_sha256": "360cc6550eeda511f6a970db7490dee37459c231f8c483d232a7b46000d412b3",
+    "toolchain_sha256": "f6d5286a52de10b1e3e8841457c9903a1ea28f222ac0f58cd616697d0dcd9db3",
+    "original_sha256": "23c3e095125f50c7a95b43736bd5263292c8c8b3f5428e821bf78be246d1afd7",
+    "off_sha256": "23c3e095125f50c7a95b43736bd5263292c8c8b3f5428e821bf78be246d1afd7",
+    "whole_file_equal": true,
+    "allocated_sections": [
+      ".text"
+    ],
+    "symbols_equal": true,
+    "relocations_equal": [
+      ".rela.text"
+    ],
+    "nonallocated_differences": [],
+    "free_bytes": {
+      "/mnt/c": 285953581056,
+      "/mnt/v": 328029700096,
+      "/tmp": 805083897856
+    }
+  },
+  "on": {
+    "status": "PASS",
+    "command": [
+      "/usr/bin/clang-19",
+      "--target=aarch64-none-elf",
+      "-march=armv8.5-a+rcpc",
+      "-c",
+      "/mnt/v/masseffect/me1-sw2/out/night-20261201/arm64-dead-nzcv-bank/code_125-on.s",
+      "-o",
+      "/tmp/me1-build/t1860/code_125-on.o"
+    ],
+    "off_sha256": "23c3e095125f50c7a95b43736bd5263292c8c8b3f5428e821bf78be246d1afd7",
+    "on_sha256": "418696eee0b984bb175e1d89f16dd9c7ac3f2b8a7f288282b44db254d43fcfa7",
+    "only_delta": ".text+0x6ca4 RMIF -> NOP",
+    "symbols_sections_relocations_identical": true
+  },
+  "differential": {
+    "status": "PASS_QEMU_BOUNDED",
+    "command": [
+      "qemu-aarch64-static",
+      "-cpu",
+      "max",
+      "/tmp/me1-build/t1860/bank"
+    ],
+    "build_command": [
+      "aarch64-linux-gnu-gcc",
+      "-static",
+      "-O2",
+      "-march=armv8.5-a",
+      "-Wall",
+      "-Wextra",
+      "/mnt/v/masseffect/me1-sw2/out/night-20261201/arm64-dead-nzcv-bank/state.c",
+      "/mnt/v/masseffect/me1-sw2/out/night-20261201/arm64-dead-nzcv-bank/state.S",
+      "-o",
+      "/tmp/me1-build/t1860/bank"
+    ],
+    "output": "PASS cases_per_mode=65664 core=0 full=0 consumer_negative=32878 partial_negative=32734 all31GPR_SP_NZCV_PFAF_canaries\n",
+    "seeds": 16,
+    "cases_per_mode": 65664,
+    "modes": [
+      "arbitrary entry RMIF to ANDS",
+      "full BLSI to ANDS",
+      "negative CSET consumer",
+      "negative partial RMIF killer"
+    ],
+    "registers": "all x0..x30 plus SP and NZCV; PF/AF x4/x5 and context-memory canaries",
+    "rng": "xorshift64 seed0x1860deadc0defeed",
+    "bank_sha256": "71a875d818c1ba9446931bb8300c21b28f3f3c7380015d5f5bb520c1808efd3b"
+  },
+  "negative_controls": {
+    "status": "PASS",
+    "rejected": [
+      "cset w8, cs",
+      "mrs x8, nzcv",
+      "adc x8, x8, x9",
+      "sbc x8, x8, x9",
+      "cfinv",
+      "ccmp x8, x9, #0, eq",
+      "ldr x8, [x9]",
+      "str x8, [x9]",
+      "inside:",
+      "bl helper",
+      "b outside",
+      "cbz x8, outside",
+      "mov w4, w1",
+      "mov w5, w1",
+      "strb w4, [x6, #0x9c]",
+      ".word 0",
+      "unknown x0",
+      "killer=setf8 w3",
+      "killer=setf16 w3",
+      "killer=rmif x3, #0, #8",
+      "killer=nop"
+    ],
+    "accepted_sites": 1,
+    "other_inventory_sites_enabled": 0,
+    "policy": "Exact eight-instruction whitelist; no generalized liveness"
+  },
+  "effective_sites": 1,
+  "other_sites_enabled": 0,
+  "existing_bank_patterns": "Reused static AArch64 GCC/QEMU max and state-fixture convention from packed-cache-asm/build_bank.py and quota-native; no existing production lifecycle bank repeated. New local full-state wrapper exercises the frozen straight-line window.",
+  "I06_modified": false,
+  "evidence": {
+    "out/night-20261201/arm64-dead-nzcv-bank/off.py": "01f4a59725e4b3e529d1a1ca885af873409842e6f24b792527c74d98b886cbe5",
+    "out/night-20261201/arm64-dead-nzcv-bank/code_125-frozen.s": "360cc6550eeda511f6a970db7490dee37459c231f8c483d232a7b46000d412b3",
+    "out/night-20261201/arm64-dead-nzcv-bank/off-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "out/night-20261201/arm64-dead-nzcv-bank/off-reproduction.json": "056968ed1bd05a638e1c8187dd254d3b122b6b178f317f4919285dbb2d032b32",
+    "out/night-20261201/arm64-dead-nzcv-bank/bank.py": "45982af6102148606c0fe496ee4c3c46cd5fb3e902ad4ee83215e50c1c736a5f",
+    "out/night-20261201/arm64-dead-nzcv-bank/negative-matcher.json": "b709da5ef5a4b1728cfeadce8b0beef6a1434bdc3e58f105688d0ba9f0602f30",
+    "out/night-20261201/arm64-dead-nzcv-bank/code_125-on.s": "e95a20b3b3266957905cc9c0f00f24c939785101ee152c81587dbc63b66f2108",
+    "out/night-20261201/arm64-dead-nzcv-bank/on-object.json": "5910bb4058f90a73cc8d2ed885dc72e70f71bcb5b0e841dc78860921be906948",
+    "out/night-20261201/arm64-dead-nzcv-bank/state.S": "6cd377344c0a239ba6a025408f001cb7c7236713750ea0954c1900f11df3f5f2",
+    "out/night-20261201/arm64-dead-nzcv-bank/state.c": "8724093723ba876248719208878773ab7cbe18b51ea7c07b23c69a13039868a9",
+    "out/night-20261201/arm64-dead-nzcv-bank/build-bank.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "out/night-20261201/arm64-dead-nzcv-bank/bank.log": "a5210001f04bb075851840699998492f28bddf08591bc99b9f83c3acddac9920",
+    "out/night-20261201/arm64-dead-nzcv-bank/differential.json": "4ec910790ed842054430f5eb696c27286eea335ad4f9d887cb11e96172bb677b",
+    "out/night-20261201/arm64-dead-nzcv-bank/finalize.py": "748eb307fd4ac3d7c0e411339ea0726f885683cb96a2e9f8b34d77c0812f6bf1",
+    "out/night-20261201/arm64-dead-nzcv-bank/bank-identity.json": "a8d6ab7f53a5fdc42cd3f7f8df711eeac4912353ef211533bf27f2ca14d19440"
+  },
+  "limits": [
+    "Isolated correctness at the instruction immediately after ANDS, not activation or final linked candidate approval",
+    "Transient C before ANDS may differ; asynchronous observer/debug/profiler contract remains required before activation",
+    "Memory canaries model arbitrary unchanged backing storage; no actual guest-context helper runs in this register-only window",
+    "x4/x5 PF/AF scratch compared as part of all31GPR; SP is the same aligned harness stack, not arbitrary unsafe addresses",
+    "Negative matcher is intentionally exact-window whitelist; no global or generalized NZCV liveness",
+    "QEMU correctness coverage, no physical Switch ordering, timing, frequency or FPS claim",
+    "No NRO, link, FTP or changes to I06; other369 sites excluded"
+  ]
+}

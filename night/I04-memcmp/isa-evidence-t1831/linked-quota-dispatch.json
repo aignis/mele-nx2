@@ -1,0 +1,202 @@
+{
+  "status": "PASS",
+  "entry": "0xa49661c",
+  "bytes": 1208,
+  "all_relocated_bytes_equal": true,
+  "relocations": [
+    {
+      "offset": "0x8",
+      "type": 275,
+      "symbol": "lift_fast_diag_block",
+      "target": "0xb7231e4"
+    },
+    {
+      "offset": "0xc",
+      "type": 277,
+      "symbol": "lift_fast_diag_block",
+      "target": "0xb7231e4"
+    },
+    {
+      "offset": "0x18",
+      "type": 275,
+      "symbol": "recomp_sample_enabled",
+      "target": "0xb7597d0"
+    },
+    {
+      "offset": "0x1c",
+      "type": 277,
+      "symbol": "recomp_sample_enabled",
+      "target": "0xb7597d0"
+    },
+    {
+      "offset": "0x30",
+      "type": 275,
+      "symbol": "recomp_indirect_cache",
+      "target": "0xb7397d0"
+    },
+    {
+      "offset": "0x34",
+      "type": 277,
+      "symbol": "recomp_indirect_cache",
+      "target": "0xb7397d0"
+    },
+    {
+      "offset": "0x78",
+      "type": 549,
+      "symbol": "lift_preemptive_mode",
+      "target": "0x26e70"
+    },
+    {
+      "offset": "0x7c",
+      "type": 551,
+      "symbol": "lift_preemptive_mode",
+      "target": "0x26e70"
+    },
+    {
+      "offset": "0x88",
+      "type": 549,
+      "symbol": "lift_quota_left",
+      "target": "0x358"
+    },
+    {
+      "offset": "0x8c",
+      "type": 551,
+      "symbol": "lift_quota_left",
+      "target": "0x358"
+    },
+    {
+      "offset": "0x11c",
+      "type": 283,
+      "symbol": "_recomp_guest_context_v2",
+      "target": "0xa4900c8"
+    },
+    {
+      "offset": "0x154",
+      "type": 283,
+      "symbol": "lift_diag_block",
+      "target": "0xa4cf0e0"
+    },
+    {
+      "offset": "0x15c",
+      "type": 283,
+      "symbol": "recomp_lookup_guest",
+      "target": "0xa496ae0"
+    },
+    {
+      "offset": "0x174",
+      "type": 275,
+      "symbol": "recomp_indirect_cache",
+      "target": "0xb7397d0"
+    },
+    {
+      "offset": "0x178",
+      "type": 277,
+      "symbol": "recomp_indirect_cache",
+      "target": "0xb7397d0"
+    },
+    {
+      "offset": "0x238",
+      "type": 282,
+      "symbol": "_recomp_dispatch_external",
+      "target": "0xa496164"
+    },
+    {
+      "offset": "0x26c",
+      "type": 275,
+      "symbol": "lift_fast_diag_block",
+      "target": "0xb7231e4"
+    },
+    {
+      "offset": "0x270",
+      "type": 277,
+      "symbol": "lift_fast_diag_block",
+      "target": "0xb7231e4"
+    },
+    {
+      "offset": "0x27c",
+      "type": 275,
+      "symbol": "recomp_sample_enabled",
+      "target": "0xb7597d0"
+    },
+    {
+      "offset": "0x280",
+      "type": 277,
+      "symbol": "recomp_sample_enabled",
+      "target": "0xb7597d0"
+    },
+    {
+      "offset": "0x294",
+      "type": 275,
+      "symbol": "recomp_indirect_cache",
+      "target": "0xb7397d0"
+    },
+    {
+      "offset": "0x298",
+      "type": 277,
+      "symbol": "recomp_indirect_cache",
+      "target": "0xb7397d0"
+    },
+    {
+      "offset": "0x2dc",
+      "type": 549,
+      "symbol": "lift_preemptive_mode",
+      "target": "0x26e70"
+    },
+    {
+      "offset": "0x2e0",
+      "type": 551,
+      "symbol": "lift_preemptive_mode",
+      "target": "0x26e70"
+    },
+    {
+      "offset": "0x2ec",
+      "type": 549,
+      "symbol": "lift_quota_left",
+      "target": "0x358"
+    },
+    {
+      "offset": "0x2f0",
+      "type": 551,
+      "symbol": "lift_quota_left",
+      "target": "0x358"
+    },
+    {
+      "offset": "0x380",
+      "type": 283,
+      "symbol": "_recomp_guest_context_v2",
+      "target": "0xa4900c8"
+    },
+    {
+      "offset": "0x3b8",
+      "type": 283,
+      "symbol": "lift_diag_block",
+      "target": "0xa4cf0e0"
+    },
+    {
+      "offset": "0x3c0",
+      "type": 283,
+      "symbol": "recomp_lookup_guest",
+      "target": "0xa496ae0"
+    },
+    {
+      "offset": "0x3d8",
+      "type": 275,
+      "symbol": "recomp_indirect_cache",
+      "target": "0xb7397d0"
+    },
+    {
+      "offset": "0x3dc",
+      "type": 277,
+      "symbol": "recomp_indirect_cache",
+      "target": "0xb7397d0"
+    },
+    {
+      "offset": "0x49c",
+      "type": 282,
+      "symbol": "_recomp_dispatch_external",
+      "target": "0xa496164"
+    }
+  ],
+  "TLS_abi_TCB_bytes": 16,
+  "object_sha256": "d998b9a530500cf08f6f321d504ac58941bd8dab9c4aab1f3b4ebf0bd35e384e"
+}

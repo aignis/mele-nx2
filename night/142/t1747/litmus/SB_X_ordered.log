@@ -1,0 +1,14 @@
+Test SB_X_ordered Allowed
+States 4
+0:X4=0; 1:X4=0;
+0:X4=0; 1:X4=1;
+0:X4=1; 1:X4=0;
+0:X4=1; 1:X4=1;
+Ok
+Witnesses
+Positive: 1 Negative: 3
+Condition exists (0:X4=0 /\ 1:X4=0)
+Observation SB_X_ordered Sometimes 1 3
+Time SB_X_ordered 0.01
+Hash=5172fc8bd430f7e5fee37cb532158834
+

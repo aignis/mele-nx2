@@ -1,0 +1,2 @@
+mutant-memcmp-tag: /tmp/me1-build/t1816/memcmp-tag.c:58: checked: Assertion `lift_fast_hle_calls==f+mode && lift_hle_calls==sl+!mode' failed.
+qemu: uncaught target signal 6 (Aborted) - core dumped

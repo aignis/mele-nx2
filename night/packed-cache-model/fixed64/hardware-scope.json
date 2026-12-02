@@ -1,0 +1,893 @@
+{
+  "delivery": "out\\night-20261201\\packed-cache-model\\fixed64\\hardware-scope.json",
+  "task": "T1829",
+  "status": "FORMAL_SCOPE_DEFINED_NOT_CODE_OR_CANDIDATE_APPROVAL",
+  "candidate_ready": false,
+  "global_pass": false,
+  "C11_PASS": false,
+  "inputs": {
+    "out\\night-20261201\\indirect-packed-cache-recipe.json": "87032d5c7c8b43bd2d13f9a22d5b0f2f20f88e0e1f708fdefeb83c6d044b4992",
+    "out\\night-20261201\\packed-cache-model\\fixed64\\herd64-recipe.json": "3bff1093b787765484f4c697d12196e41bbd186fb35cada3b1613f28db6dcd3c",
+    "out\\night-20261201\\packed-cache-model\\fixed64\\verification.json": "0a9befa736123695b0d4866d6c07ed08be3f16405daab7fdd880347b57e929f7",
+    "out\\night-20261201\\packed-cache-model\\bounds-I02.json": "d7398eb636025c3f6f5285f661623d69a4fc044b715b51dfd10509de0576f8e2",
+    "out\\night-20261201\\packed-cache-model\\access-inventory.json": "064c8aa0690337e04a673557fbc03cbff9a6a90c66c4c5f72e2880c549946d18",
+    "out\\night-20261201\\packed-cache-model\\fixed64\\hardware-model-fingerprints.json": "c63f5888dc83acaf760523f5f0dfed681b54dc1a081e73971ca6302c8919f1d2"
+  },
+  "evidence": [
+    {
+      "id": "control64",
+      "classification": "AARCH64_VALID",
+      "command_argv": [
+        "/home/icasula/tools/herd79/libc/usr/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/home/icasula/tools/herd79/libc/usr/lib/x86_64-linux-gnu",
+        "/home/icasula/tools/herd79/usr/bin/herd7",
+        "-I",
+        "/home/icasula/tools/herd79/usr/share/herdtools7/herd",
+        "-machsize",
+        "quad",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/fixed64/control64.litmus"
+      ],
+      "command_shell": "wsl -d Ubuntu -- /home/icasula/tools/herd79/libc/usr/lib64/ld-linux-x86-64.so.2 --library-path /home/icasula/tools/herd79/libc/usr/lib/x86_64-linux-gnu /home/icasula/tools/herd79/usr/bin/herd7 -I /home/icasula/tools/herd79/usr/share/herdtools7/herd -machsize quad /mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/fixed64/control64.litmus",
+      "returncode_recorded": 0,
+      "fixture": {
+        "path": "out\\night-20261201\\packed-cache-model\\fixed64\\control64.litmus",
+        "sha256": "6a0be7c322fb2a4f898d5755848c7689d7c537be8515c28504a1441624695c83"
+      },
+      "log": {
+        "path": "out\\night-20261201\\packed-cache-model\\fixed64\\control64.log",
+        "sha256": "c2854e600ca2b674ddc650ed7a906ead3e023f9b3032ed78e7befc98d04208c4"
+      },
+      "Observation": [
+        "Observation control64 Always 1 0"
+      ],
+      "states": [
+        "0:X2=4294967297;"
+      ],
+      "condition": [
+        "Condition exists (0:X2=4294967297)"
+      ],
+      "herd_hash_not_artifact_sha256": [
+        "907ed023ce85129e2b9062fc56923574"
+      ],
+      "valid_model_observation": true,
+      "warning_or_fatal": [],
+      "fixture_matches_verification": true
+    },
+    {
+      "id": "atomic64",
+      "classification": "AARCH64_VALID",
+      "command_argv": [
+        "/home/icasula/tools/herd79/libc/usr/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/home/icasula/tools/herd79/libc/usr/lib/x86_64-linux-gnu",
+        "/home/icasula/tools/herd79/usr/bin/herd7",
+        "-I",
+        "/home/icasula/tools/herd79/usr/share/herdtools7/herd",
+        "-machsize",
+        "quad",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/fixed64/atomic64.litmus"
+      ],
+      "command_shell": "wsl -d Ubuntu -- /home/icasula/tools/herd79/libc/usr/lib64/ld-linux-x86-64.so.2 --library-path /home/icasula/tools/herd79/libc/usr/lib/x86_64-linux-gnu /home/icasula/tools/herd79/usr/bin/herd7 -I /home/icasula/tools/herd79/usr/share/herdtools7/herd -machsize quad /mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/fixed64/atomic64.litmus",
+      "returncode_recorded": 0,
+      "fixture": {
+        "path": "out\\night-20261201\\packed-cache-model\\fixed64\\atomic64.litmus",
+        "sha256": "fbe1230eeaefd80b334999f236b57d2b5ad31db42a094b05148a0126a21ff2e0"
+      },
+      "log": {
+        "path": "out\\night-20261201\\packed-cache-model\\fixed64\\atomic64.log",
+        "sha256": "185dc01a415972bf4c23110c93340c498069057c01467af47190d40399bfac38"
+      },
+      "Observation": [
+        "Observation atomic64 Never 0 6"
+      ],
+      "states": [
+        "2:X2=0;",
+        "2:X2=4294967297;",
+        "2:X2=8589934594;"
+      ],
+      "condition": [
+        "Condition exists (2:X2=4294967298 \\/ 2:X2=8589934593)"
+      ],
+      "herd_hash_not_artifact_sha256": [
+        "9b66d017e37213c07f8daf6ac19c6e70"
+      ],
+      "valid_model_observation": true,
+      "warning_or_fatal": [],
+      "fixture_matches_verification": true
+    },
+    {
+      "id": "aba_reentry",
+      "classification": "AARCH64_VALID",
+      "command_argv": [
+        "/home/icasula/tools/herd79/libc/usr/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/home/icasula/tools/herd79/libc/usr/lib/x86_64-linux-gnu",
+        "/home/icasula/tools/herd79/usr/bin/herd7",
+        "-I",
+        "/home/icasula/tools/herd79/usr/share/herdtools7/herd",
+        "-machsize",
+        "quad",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/fixed64/aba_reentry.litmus"
+      ],
+      "command_shell": "wsl -d Ubuntu -- /home/icasula/tools/herd79/libc/usr/lib64/ld-linux-x86-64.so.2 --library-path /home/icasula/tools/herd79/libc/usr/lib/x86_64-linux-gnu /home/icasula/tools/herd79/usr/bin/herd7 -I /home/icasula/tools/herd79/usr/share/herdtools7/herd -machsize quad /mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/fixed64/aba_reentry.litmus",
+      "returncode_recorded": 0,
+      "fixture": {
+        "path": "out\\night-20261201\\packed-cache-model\\fixed64\\aba_reentry.litmus",
+        "sha256": "dd33be7073902fcf42115d19b01ef07caa76446abbabdd3ba5ef1620f713546f"
+      },
+      "log": {
+        "path": "out\\night-20261201\\packed-cache-model\\fixed64\\aba_reentry.log",
+        "sha256": "b95865cfdac89fe28d7cafc905c80185cb16b7265fb4a014cef19e5d7244ad17"
+      },
+      "Observation": [
+        "Observation aba_reentry Never 0 20"
+      ],
+      "states": [
+        "1:X2=0; 1:X4=0; 1:X5=0;",
+        "1:X2=0; 1:X4=0; 1:X5=4294967297;",
+        "1:X2=0; 1:X4=0; 1:X5=8589934594;",
+        "1:X2=0; 1:X4=4294967297; 1:X5=4294967297;",
+        "1:X2=0; 1:X4=4294967297; 1:X5=8589934594;",
+        "1:X2=0; 1:X4=8589934594; 1:X5=4294967297;",
+        "1:X2=0; 1:X4=8589934594; 1:X5=8589934594;",
+        "1:X2=4294967297; 1:X4=4294967297; 1:X5=4294967297;",
+        "1:X2=4294967297; 1:X4=4294967297; 1:X5=8589934594;",
+        "1:X2=4294967297; 1:X4=8589934594; 1:X5=4294967297;",
+        "1:X2=4294967297; 1:X4=8589934594; 1:X5=8589934594;",
+        "1:X2=8589934594; 1:X4=4294967297; 1:X5=4294967297;",
+        "1:X2=8589934594; 1:X4=8589934594; 1:X5=4294967297;",
+        "1:X2=8589934594; 1:X4=8589934594; 1:X5=8589934594;"
+      ],
+      "condition": [
+        "Condition exists (1:X2=4294967298 \\/ 1:X4=8589934593 \\/ 1:X5=4294967298)"
+      ],
+      "herd_hash_not_artifact_sha256": [
+        "5ccbed03eebbfb7e50d49f2a99bf40fb"
+      ],
+      "valid_model_observation": true,
+      "warning_or_fatal": [],
+      "fixture_matches_verification": true
+    },
+    {
+      "id": "prepublication",
+      "classification": "AARCH64_VALID",
+      "command_argv": [
+        "/home/icasula/tools/herd79/libc/usr/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/home/icasula/tools/herd79/libc/usr/lib/x86_64-linux-gnu",
+        "/home/icasula/tools/herd79/usr/bin/herd7",
+        "-I",
+        "/home/icasula/tools/herd79/usr/share/herdtools7/herd",
+        "-machsize",
+        "quad",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/fixed64/prepublication.litmus"
+      ],
+      "command_shell": "wsl -d Ubuntu -- /home/icasula/tools/herd79/libc/usr/lib64/ld-linux-x86-64.so.2 --library-path /home/icasula/tools/herd79/libc/usr/lib/x86_64-linux-gnu /home/icasula/tools/herd79/usr/bin/herd7 -I /home/icasula/tools/herd79/usr/share/herdtools7/herd -machsize quad /mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/fixed64/prepublication.litmus",
+      "returncode_recorded": 0,
+      "fixture": {
+        "path": "out\\night-20261201\\packed-cache-model\\fixed64\\prepublication.litmus",
+        "sha256": "139baa1d9cba0de3f92a70f3a3be2f1aba81f4b56beb7e36e586998f3d1e4440"
+      },
+      "log": {
+        "path": "out\\night-20261201\\packed-cache-model\\fixed64\\prepublication.log",
+        "sha256": "bcc6164cc97ceb0f85cb87875120cfbfe7317c8a59dad660fb42526171362173"
+      },
+      "Observation": [
+        "Observation prepublication Never 0 3"
+      ],
+      "states": [
+        "1:X0=0; 1:X4=0;",
+        "1:X0=0; 1:X4=1;",
+        "1:X0=1; 1:X4=1;"
+      ],
+      "condition": [
+        "Condition exists (1:X0=1 /\\ 1:X4=0)"
+      ],
+      "herd_hash_not_artifact_sha256": [
+        "11b975a43e22f861b7e61b8e51f2ecb2"
+      ],
+      "valid_model_observation": true,
+      "warning_or_fatal": [],
+      "fixture_matches_verification": true
+    },
+    {
+      "id": "late_init_relaxed",
+      "classification": "AARCH64_VALID",
+      "command_argv": [
+        "/home/icasula/tools/herd79/libc/usr/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/home/icasula/tools/herd79/libc/usr/lib/x86_64-linux-gnu",
+        "/home/icasula/tools/herd79/usr/bin/herd7",
+        "-I",
+        "/home/icasula/tools/herd79/usr/share/herdtools7/herd",
+        "-machsize",
+        "quad",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/fixed64/late_init_relaxed.litmus"
+      ],
+      "command_shell": "wsl -d Ubuntu -- /home/icasula/tools/herd79/libc/usr/lib64/ld-linux-x86-64.so.2 --library-path /home/icasula/tools/herd79/libc/usr/lib/x86_64-linux-gnu /home/icasula/tools/herd79/usr/bin/herd7 -I /home/icasula/tools/herd79/usr/share/herdtools7/herd -machsize quad /mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/fixed64/late_init_relaxed.litmus",
+      "returncode_recorded": 0,
+      "fixture": {
+        "path": "out\\night-20261201\\packed-cache-model\\fixed64\\late_init_relaxed.litmus",
+        "sha256": "84b42fd9ad034272adb405020bbfe623c946947bfea4c5b408fdd8c6cfc8ffe7"
+      },
+      "log": {
+        "path": "out\\night-20261201\\packed-cache-model\\fixed64\\late_init_relaxed.log",
+        "sha256": "cba6156930c4563c5a9217b45917d8bfa05c34cd62acdbd5997e4b5b4ab2530c"
+      },
+      "Observation": [
+        "Observation late_init_relaxed Sometimes 1 3"
+      ],
+      "states": [
+        "1:X0=0; 1:X4=0;",
+        "1:X0=0; 1:X4=1;",
+        "1:X0=1; 1:X4=0;",
+        "1:X0=1; 1:X4=1;"
+      ],
+      "condition": [
+        "Condition exists (1:X0=1 /\\ 1:X4=0)"
+      ],
+      "herd_hash_not_artifact_sha256": [
+        "3fab9c3972918d63ee3ca053bdb4cb3b"
+      ],
+      "valid_model_observation": true,
+      "warning_or_fatal": [],
+      "fixture_matches_verification": true
+    },
+    {
+      "id": "c11_atomic64",
+      "classification": "INVALID_C11_WIDTH",
+      "command_argv": [
+        "/home/icasula/tools/herd79/libc/usr/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/home/icasula/tools/herd79/libc/usr/lib/x86_64-linux-gnu",
+        "/home/icasula/tools/herd79/usr/bin/herd7",
+        "-I",
+        "/home/icasula/tools/herd79/usr/share/herdtools7/herd",
+        "-machsize",
+        "quad",
+        "-model",
+        "/home/icasula/tools/herd79/usr/share/herdtools7/herd/c11_orig.cat",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/fixed64/c11_atomic64.litmus"
+      ],
+      "command_shell": "wsl -d Ubuntu -- /home/icasula/tools/herd79/libc/usr/lib64/ld-linux-x86-64.so.2 --library-path /home/icasula/tools/herd79/libc/usr/lib/x86_64-linux-gnu /home/icasula/tools/herd79/usr/bin/herd7 -I /home/icasula/tools/herd79/usr/share/herdtools7/herd -machsize quad -model /home/icasula/tools/herd79/usr/share/herdtools7/herd/c11_orig.cat /mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/fixed64/c11_atomic64.litmus",
+      "returncode_recorded": 2,
+      "fixture": {
+        "path": "out\\night-20261201\\packed-cache-model\\fixed64\\c11_atomic64.litmus",
+        "sha256": "57677453691856db67da4f0c293c27924d66d420934a49304c7bdd46207fa7bb"
+      },
+      "log": {
+        "path": "out\\night-20261201\\packed-cache-model\\fixed64\\c11_atomic64.log",
+        "sha256": "e5eaaf3d9fa3e71cb3ad19939f21fce594eee29c4b08db2720459d5de116a750"
+      },
+      "Observation": null,
+      "states": [],
+      "condition": [],
+      "herd_hash_not_artifact_sha256": [],
+      "valid_model_observation": false,
+      "warning_or_fatal": [
+        "Fatal: File \"/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/fixed64/c11_atomic64.litmus\" Adios",
+        "Fatal error: exception Failure(\"Int32.of_string\")"
+      ],
+      "fixture_matches_verification": true
+    },
+    {
+      "id": "split_store64",
+      "classification": "INVALID_OFFSET_INIT_SYNTAX",
+      "command_argv": [
+        "/home/icasula/tools/herd79/libc/usr/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/home/icasula/tools/herd79/libc/usr/lib/x86_64-linux-gnu",
+        "/home/icasula/tools/herd79/usr/bin/herd7",
+        "-I",
+        "/home/icasula/tools/herd79/usr/share/herdtools7/herd",
+        "-machsize",
+        "quad",
+        "-variant",
+        "mixed",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/fixed64/split_store64.litmus"
+      ],
+      "command_shell": "wsl -d Ubuntu -- /home/icasula/tools/herd79/libc/usr/lib64/ld-linux-x86-64.so.2 --library-path /home/icasula/tools/herd79/libc/usr/lib/x86_64-linux-gnu /home/icasula/tools/herd79/usr/bin/herd7 -I /home/icasula/tools/herd79/usr/share/herdtools7/herd -machsize quad -variant mixed /mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/fixed64/split_store64.litmus",
+      "returncode_recorded": 0,
+      "fixture": {
+        "path": "out\\night-20261201\\packed-cache-model\\fixed64\\split_store64.litmus",
+        "sha256": "21ee7730da7badd8e592a0e3248e88e3c633b71f3f9cadc57cebe6e144013ce6"
+      },
+      "log": {
+        "path": "out\\night-20261201\\packed-cache-model\\fixed64\\split_store64.log",
+        "sha256": "44d2fdca058b11fff7f930facfb3444f37f991949af5ee6c47a30afbbaab7d71"
+      },
+      "Observation": null,
+      "states": [],
+      "condition": [],
+      "herd_hash_not_artifact_sha256": [],
+      "valid_model_observation": false,
+      "warning_or_fatal": [
+        "Warning: File \"/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/fixed64/split_store64.litmus\", line 2, characters 91-92: unexpected '+' (in init) (User error)"
+      ],
+      "fixture_matches_verification": true
+    },
+    {
+      "id": "split_read64",
+      "classification": "INVALID_OFFSET_INIT_SYNTAX",
+      "command_argv": [
+        "/home/icasula/tools/herd79/libc/usr/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/home/icasula/tools/herd79/libc/usr/lib/x86_64-linux-gnu",
+        "/home/icasula/tools/herd79/usr/bin/herd7",
+        "-I",
+        "/home/icasula/tools/herd79/usr/share/herdtools7/herd",
+        "-machsize",
+        "quad",
+        "-variant",
+        "mixed",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/fixed64/split_read64.litmus"
+      ],
+      "command_shell": "wsl -d Ubuntu -- /home/icasula/tools/herd79/libc/usr/lib64/ld-linux-x86-64.so.2 --library-path /home/icasula/tools/herd79/libc/usr/lib/x86_64-linux-gnu /home/icasula/tools/herd79/usr/bin/herd7 -I /home/icasula/tools/herd79/usr/share/herdtools7/herd -machsize quad -variant mixed /mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/fixed64/split_read64.litmus",
+      "returncode_recorded": 0,
+      "fixture": {
+        "path": "out\\night-20261201\\packed-cache-model\\fixed64\\split_read64.litmus",
+        "sha256": "67b55985801b53d82ac42e8d2b78f9e6108f4d87d6c5e69df406a847c9e64f82"
+      },
+      "log": {
+        "path": "out\\night-20261201\\packed-cache-model\\fixed64\\split_read64.log",
+        "sha256": "710bca7a12a1c7db5ccc3580ce983a6d296ebb61b7895b7d9a1fc0bb022d2990"
+      },
+      "Observation": null,
+      "states": [],
+      "condition": [],
+      "herd_hash_not_artifact_sha256": [],
+      "valid_model_observation": false,
+      "warning_or_fatal": [
+        "Warning: File \"/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/fixed64/split_read64.litmus\", line 2, characters 173-174: unexpected '+' (in init) (User error)"
+      ],
+      "fixture_matches_verification": true
+    },
+    {
+      "id": "research/split_store64",
+      "classification": "INVALID_QUAD_MIXED_ACCESS_SIZE",
+      "command_argv": [
+        "/home/icasula/tools/herd79/libc/usr/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/home/icasula/tools/herd79/libc/usr/lib/x86_64-linux-gnu",
+        "/home/icasula/tools/herd79/usr/bin/herd7",
+        "-I",
+        "/home/icasula/tools/herd79/usr/share/herdtools7/herd",
+        "-machsize",
+        "quad",
+        "-variant",
+        "mixed",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/fixed64/herd64-research/split_store64.litmus"
+      ],
+      "command_shell": "wsl -d Ubuntu -- /home/icasula/tools/herd79/libc/usr/lib64/ld-linux-x86-64.so.2 --library-path /home/icasula/tools/herd79/libc/usr/lib/x86_64-linux-gnu /home/icasula/tools/herd79/usr/bin/herd7 -I /home/icasula/tools/herd79/usr/share/herdtools7/herd -machsize quad -variant mixed /mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/fixed64/herd64-research/split_store64.litmus",
+      "returncode_recorded": 0,
+      "fixture": {
+        "path": "out\\night-20261201\\packed-cache-model\\fixed64\\herd64-research\\split_store64.litmus",
+        "sha256": "98e2601f50985937c2beba61638dd032af96917ba85f040b843d746eecad509a"
+      },
+      "log": {
+        "path": "out\\night-20261201\\packed-cache-model\\fixed64\\herd64-research\\split_store64.log",
+        "sha256": "20347f34056e54252d56d4d2d0457d1aa6190c075094ab4761359a9d59316433"
+      },
+      "Observation": null,
+      "states": [],
+      "condition": [],
+      "herd_hash_not_artifact_sha256": [],
+      "valid_model_observation": false,
+      "warning_or_fatal": [
+        "Warning: File \"/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/fixed64/herd64-research/split_store64.litmus\": Size mismatch Word smaller than Quad"
+      ],
+      "log_matches_T1825": true
+    },
+    {
+      "id": "research/split_read64",
+      "classification": "INVALID_QUAD_MIXED_ACCESS_SIZE",
+      "command_argv": [
+        "/home/icasula/tools/herd79/libc/usr/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/home/icasula/tools/herd79/libc/usr/lib/x86_64-linux-gnu",
+        "/home/icasula/tools/herd79/usr/bin/herd7",
+        "-I",
+        "/home/icasula/tools/herd79/usr/share/herdtools7/herd",
+        "-machsize",
+        "quad",
+        "-variant",
+        "mixed",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/fixed64/herd64-research/split_read64.litmus"
+      ],
+      "command_shell": "wsl -d Ubuntu -- /home/icasula/tools/herd79/libc/usr/lib64/ld-linux-x86-64.so.2 --library-path /home/icasula/tools/herd79/libc/usr/lib/x86_64-linux-gnu /home/icasula/tools/herd79/usr/bin/herd7 -I /home/icasula/tools/herd79/usr/share/herdtools7/herd -machsize quad -variant mixed /mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/fixed64/herd64-research/split_read64.litmus",
+      "returncode_recorded": 0,
+      "fixture": {
+        "path": "out\\night-20261201\\packed-cache-model\\fixed64\\herd64-research\\split_read64.litmus",
+        "sha256": "589f7e04bd34815cb00ef9dbd1a249aa390fd78011d5ff2bbf0948f538dbd67c"
+      },
+      "log": {
+        "path": "out\\night-20261201\\packed-cache-model\\fixed64\\herd64-research\\split_read64.log",
+        "sha256": "216b15cdae1ddde2bae1ff7fb0b3107d77271f4fdde050741c8703c6cd499cd2"
+      },
+      "Observation": null,
+      "states": [],
+      "condition": [],
+      "herd_hash_not_artifact_sha256": [],
+      "valid_model_observation": false,
+      "warning_or_fatal": [
+        "Warning: File \"/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/fixed64/herd64-research/split_read64.litmus\": Size mismatch Word smaller than Quad"
+      ],
+      "log_matches_T1825": true
+    },
+    {
+      "id": "research/c11-S128-quad",
+      "classification": "INVALID_C11_WIDTH",
+      "command_argv": [
+        "/home/icasula/tools/herd79/libc/usr/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/home/icasula/tools/herd79/libc/usr/lib/x86_64-linux-gnu",
+        "/home/icasula/tools/herd79/usr/bin/herd7",
+        "-I",
+        "/home/icasula/tools/herd79/usr/share/herdtools7/herd",
+        "-machsize",
+        "quad",
+        "-variant",
+        "S128",
+        "-model",
+        "c11_orig.cat",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/fixed64/c11_atomic64.litmus"
+      ],
+      "command_shell": "wsl -d Ubuntu -- /home/icasula/tools/herd79/libc/usr/lib64/ld-linux-x86-64.so.2 --library-path /home/icasula/tools/herd79/libc/usr/lib/x86_64-linux-gnu /home/icasula/tools/herd79/usr/bin/herd7 -I /home/icasula/tools/herd79/usr/share/herdtools7/herd -machsize quad -variant S128 -model c11_orig.cat /mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/fixed64/c11_atomic64.litmus",
+      "returncode_recorded": 0,
+      "fixture": {
+        "path": "out\\night-20261201\\packed-cache-model\\fixed64\\c11_atomic64.litmus",
+        "sha256": "57677453691856db67da4f0c293c27924d66d420934a49304c7bdd46207fa7bb"
+      },
+      "log": {
+        "path": "out\\night-20261201\\packed-cache-model\\fixed64\\herd64-research\\c11-S128-quad.log",
+        "sha256": "7688518fa49320600c622c34e6c7b5fe6bfd758526123310e2290cb84546c68f"
+      },
+      "Observation": [
+        "Observation c11_atomic64 Sometimes 4 2"
+      ],
+      "states": [
+        "2:r0=0;",
+        "2:r0=1;",
+        "2:r0=2;"
+      ],
+      "condition": [
+        "Condition exists (2:r0=4294967298 \\/ 2:r0=8589934593)"
+      ],
+      "herd_hash_not_artifact_sha256": [
+        "ddb3ec2b8794e01ac22c3dd102b78eea"
+      ],
+      "valid_model_observation": false,
+      "warning_or_fatal": [],
+      "log_matches_T1825": true
+    },
+    {
+      "id": "research/c11-S128-s128",
+      "classification": "INVALID_C11_WIDTH",
+      "command_argv": [
+        "/home/icasula/tools/herd79/libc/usr/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/home/icasula/tools/herd79/libc/usr/lib/x86_64-linux-gnu",
+        "/home/icasula/tools/herd79/usr/bin/herd7",
+        "-I",
+        "/home/icasula/tools/herd79/usr/share/herdtools7/herd",
+        "-machsize",
+        "s128",
+        "-variant",
+        "S128",
+        "-model",
+        "c11_orig.cat",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/fixed64/c11_atomic64.litmus"
+      ],
+      "command_shell": "wsl -d Ubuntu -- /home/icasula/tools/herd79/libc/usr/lib64/ld-linux-x86-64.so.2 --library-path /home/icasula/tools/herd79/libc/usr/lib/x86_64-linux-gnu /home/icasula/tools/herd79/usr/bin/herd7 -I /home/icasula/tools/herd79/usr/share/herdtools7/herd -machsize s128 -variant S128 -model c11_orig.cat /mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/fixed64/c11_atomic64.litmus",
+      "returncode_recorded": 0,
+      "fixture": {
+        "path": "out\\night-20261201\\packed-cache-model\\fixed64\\c11_atomic64.litmus",
+        "sha256": "57677453691856db67da4f0c293c27924d66d420934a49304c7bdd46207fa7bb"
+      },
+      "log": {
+        "path": "out\\night-20261201\\packed-cache-model\\fixed64\\herd64-research\\c11-S128-s128.log",
+        "sha256": "7688518fa49320600c622c34e6c7b5fe6bfd758526123310e2290cb84546c68f"
+      },
+      "Observation": [
+        "Observation c11_atomic64 Sometimes 4 2"
+      ],
+      "states": [
+        "2:r0=0;",
+        "2:r0=1;",
+        "2:r0=2;"
+      ],
+      "condition": [
+        "Condition exists (2:r0=4294967298 \\/ 2:r0=8589934593)"
+      ],
+      "herd_hash_not_artifact_sha256": [
+        "ddb3ec2b8794e01ac22c3dd102b78eea"
+      ],
+      "valid_model_observation": false,
+      "warning_or_fatal": [],
+      "log_matches_T1825": true
+    },
+    {
+      "id": "research/split_store64-auto",
+      "classification": "AARCH64_VALID_MIXED_SIZE",
+      "command_argv": [
+        "/home/icasula/tools/herd79/libc/usr/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/home/icasula/tools/herd79/libc/usr/lib/x86_64-linux-gnu",
+        "/home/icasula/tools/herd79/usr/bin/herd7",
+        "-I",
+        "/home/icasula/tools/herd79/usr/share/herdtools7/herd",
+        "-machsize",
+        "auto",
+        "-variant",
+        "mixed",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/fixed64/herd64-research/split_store64.litmus"
+      ],
+      "command_shell": "wsl -d Ubuntu -- /home/icasula/tools/herd79/libc/usr/lib64/ld-linux-x86-64.so.2 --library-path /home/icasula/tools/herd79/libc/usr/lib/x86_64-linux-gnu /home/icasula/tools/herd79/usr/bin/herd7 -I /home/icasula/tools/herd79/usr/share/herdtools7/herd -machsize auto -variant mixed /mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/fixed64/herd64-research/split_store64.litmus",
+      "returncode_recorded": 0,
+      "fixture": {
+        "path": "out\\night-20261201\\packed-cache-model\\fixed64\\herd64-research\\split_store64.litmus",
+        "sha256": "98e2601f50985937c2beba61638dd032af96917ba85f040b843d746eecad509a"
+      },
+      "log": {
+        "path": "out\\night-20261201\\packed-cache-model\\fixed64\\herd64-research\\split_store64-auto.log",
+        "sha256": "0d5135adfd7e7c1f2332216ebb350ce004ea270b5e035c0b936ebe090705de31"
+      },
+      "Observation": [
+        "Observation split_store64 Sometimes 8 28"
+      ],
+      "states": [
+        "2:X2=0;",
+        "2:X2=1;",
+        "2:X2=2;",
+        "2:X2=4294967296;",
+        "2:X2=4294967297;",
+        "2:X2=4294967298;",
+        "2:X2=8589934592;",
+        "2:X2=8589934593;",
+        "2:X2=8589934594;"
+      ],
+      "condition": [
+        "Condition exists (2:X2=4294967298 \\/ 2:X2=8589934593)"
+      ],
+      "herd_hash_not_artifact_sha256": [
+        "7d6e749cef0853e35936065fd84dbe06"
+      ],
+      "valid_model_observation": true,
+      "warning_or_fatal": [],
+      "log_matches_T1825": true
+    },
+    {
+      "id": "research/split_read64-auto",
+      "classification": "AARCH64_VALID_MIXED_SIZE",
+      "command_argv": [
+        "/home/icasula/tools/herd79/libc/usr/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/home/icasula/tools/herd79/libc/usr/lib/x86_64-linux-gnu",
+        "/home/icasula/tools/herd79/usr/bin/herd7",
+        "-I",
+        "/home/icasula/tools/herd79/usr/share/herdtools7/herd",
+        "-machsize",
+        "auto",
+        "-variant",
+        "mixed",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/fixed64/herd64-research/split_read64.litmus"
+      ],
+      "command_shell": "wsl -d Ubuntu -- /home/icasula/tools/herd79/libc/usr/lib64/ld-linux-x86-64.so.2 --library-path /home/icasula/tools/herd79/libc/usr/lib/x86_64-linux-gnu /home/icasula/tools/herd79/usr/bin/herd7 -I /home/icasula/tools/herd79/usr/share/herdtools7/herd -machsize auto -variant mixed /mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/fixed64/herd64-research/split_read64.litmus",
+      "returncode_recorded": 0,
+      "fixture": {
+        "path": "out\\night-20261201\\packed-cache-model\\fixed64\\herd64-research\\split_read64.litmus",
+        "sha256": "589f7e04bd34815cb00ef9dbd1a249aa390fd78011d5ff2bbf0948f538dbd67c"
+      },
+      "log": {
+        "path": "out\\night-20261201\\packed-cache-model\\fixed64\\herd64-research\\split_read64-auto.log",
+        "sha256": "eb5060edfef9078f5d5d8b779fd3126853a28a831190b46fd467868c52289436"
+      },
+      "Observation": [
+        "Observation split_read64 Sometimes 2 16"
+      ],
+      "states": [
+        "2:X2=0; 2:X4=0;",
+        "2:X2=0; 2:X4=1;",
+        "2:X2=0; 2:X4=2;",
+        "2:X2=1; 2:X4=0;",
+        "2:X2=1; 2:X4=1;",
+        "2:X2=1; 2:X4=2;",
+        "2:X2=2; 2:X4=0;",
+        "2:X2=2; 2:X4=1;",
+        "2:X2=2; 2:X4=2;"
+      ],
+      "condition": [
+        "Condition exists (2:X2=1 /\\ 2:X4=2)"
+      ],
+      "herd_hash_not_artifact_sha256": [
+        "d467bcb7c765fc20e520a8c13011f22d"
+      ],
+      "valid_model_observation": true,
+      "warning_or_fatal": [],
+      "log_matches_T1825": true
+    },
+    {
+      "id": "research/split_store64-byte",
+      "classification": "AARCH64_VALID_MIXED_SIZE",
+      "command_argv": [
+        "/home/icasula/tools/herd79/libc/usr/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/home/icasula/tools/herd79/libc/usr/lib/x86_64-linux-gnu",
+        "/home/icasula/tools/herd79/usr/bin/herd7",
+        "-I",
+        "/home/icasula/tools/herd79/usr/share/herdtools7/herd",
+        "-machsize",
+        "byte",
+        "-variant",
+        "mixed",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/fixed64/herd64-research/split_store64.litmus"
+      ],
+      "command_shell": "wsl -d Ubuntu -- /home/icasula/tools/herd79/libc/usr/lib64/ld-linux-x86-64.so.2 --library-path /home/icasula/tools/herd79/libc/usr/lib/x86_64-linux-gnu /home/icasula/tools/herd79/usr/bin/herd7 -I /home/icasula/tools/herd79/usr/share/herdtools7/herd -machsize byte -variant mixed /mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/fixed64/herd64-research/split_store64.litmus",
+      "returncode_recorded": 0,
+      "fixture": {
+        "path": "out\\night-20261201\\packed-cache-model\\fixed64\\herd64-research\\split_store64.litmus",
+        "sha256": "98e2601f50985937c2beba61638dd032af96917ba85f040b843d746eecad509a"
+      },
+      "log": {
+        "path": "out\\night-20261201\\packed-cache-model\\fixed64\\herd64-research\\split_store64-byte.log",
+        "sha256": "f15316f6a61412ffb32bf0a43d724e84793a64bb16f9c7b96f91826a298a5ddb"
+      },
+      "Observation": [
+        "Observation split_store64 Sometimes 8 28"
+      ],
+      "states": [
+        "2:X2=0;",
+        "2:X2=1;",
+        "2:X2=2;",
+        "2:X2=4294967296;",
+        "2:X2=4294967297;",
+        "2:X2=4294967298;",
+        "2:X2=8589934592;",
+        "2:X2=8589934593;",
+        "2:X2=8589934594;"
+      ],
+      "condition": [
+        "Condition exists (2:X2=4294967298 \\/ 2:X2=8589934593)"
+      ],
+      "herd_hash_not_artifact_sha256": [
+        "7d6e749cef0853e35936065fd84dbe06"
+      ],
+      "valid_model_observation": true,
+      "warning_or_fatal": [],
+      "log_matches_T1825": true
+    },
+    {
+      "id": "research/split_read64-byte",
+      "classification": "AARCH64_VALID_MIXED_SIZE",
+      "command_argv": [
+        "/home/icasula/tools/herd79/libc/usr/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/home/icasula/tools/herd79/libc/usr/lib/x86_64-linux-gnu",
+        "/home/icasula/tools/herd79/usr/bin/herd7",
+        "-I",
+        "/home/icasula/tools/herd79/usr/share/herdtools7/herd",
+        "-machsize",
+        "byte",
+        "-variant",
+        "mixed",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/fixed64/herd64-research/split_read64.litmus"
+      ],
+      "command_shell": "wsl -d Ubuntu -- /home/icasula/tools/herd79/libc/usr/lib64/ld-linux-x86-64.so.2 --library-path /home/icasula/tools/herd79/libc/usr/lib/x86_64-linux-gnu /home/icasula/tools/herd79/usr/bin/herd7 -I /home/icasula/tools/herd79/usr/share/herdtools7/herd -machsize byte -variant mixed /mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/fixed64/herd64-research/split_read64.litmus",
+      "returncode_recorded": 0,
+      "fixture": {
+        "path": "out\\night-20261201\\packed-cache-model\\fixed64\\herd64-research\\split_read64.litmus",
+        "sha256": "589f7e04bd34815cb00ef9dbd1a249aa390fd78011d5ff2bbf0948f538dbd67c"
+      },
+      "log": {
+        "path": "out\\night-20261201\\packed-cache-model\\fixed64\\herd64-research\\split_read64-byte.log",
+        "sha256": "a2b7fdc9380473241f038a64c4207aa462c94841972427e270a2ca2f974c723c"
+      },
+      "Observation": [
+        "Observation split_read64 Sometimes 2 16"
+      ],
+      "states": [
+        "2:X2=0; 2:X4=0;",
+        "2:X2=0; 2:X4=1;",
+        "2:X2=0; 2:X4=2;",
+        "2:X2=1; 2:X4=0;",
+        "2:X2=1; 2:X4=1;",
+        "2:X2=1; 2:X4=2;",
+        "2:X2=2; 2:X4=0;",
+        "2:X2=2; 2:X4=1;",
+        "2:X2=2; 2:X4=2;"
+      ],
+      "condition": [
+        "Condition exists (2:X2=1 /\\ 2:X4=2)"
+      ],
+      "herd_hash_not_artifact_sha256": [
+        "d467bcb7c765fc20e520a8c13011f22d"
+      ],
+      "valid_model_observation": true,
+      "warning_or_fatal": [],
+      "log_matches_T1825": true
+    },
+    {
+      "id": "research/c11-width-default",
+      "classification": "INVALID_C11_WIDTH",
+      "command_argv": [
+        "/home/icasula/tools/herd79/libc/usr/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/home/icasula/tools/herd79/libc/usr/lib/x86_64-linux-gnu",
+        "/home/icasula/tools/herd79/usr/bin/herd7",
+        "-I",
+        "/home/icasula/tools/herd79/usr/share/herdtools7/herd",
+        "-machsize",
+        "quad",
+        "-model",
+        "c11_orig.cat",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/fixed64/herd64-research/c11-width-control.litmus"
+      ],
+      "command_shell": "wsl -d Ubuntu -- /home/icasula/tools/herd79/libc/usr/lib64/ld-linux-x86-64.so.2 --library-path /home/icasula/tools/herd79/libc/usr/lib/x86_64-linux-gnu /home/icasula/tools/herd79/usr/bin/herd7 -I /home/icasula/tools/herd79/usr/share/herdtools7/herd -machsize quad -model c11_orig.cat /mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/fixed64/herd64-research/c11-width-control.litmus",
+      "returncode_recorded": 2,
+      "fixture": {
+        "path": "out\\night-20261201\\packed-cache-model\\fixed64\\herd64-research\\c11-width-control.litmus",
+        "sha256": "39f746a67442f65d323d821902ae49c0d6968a717b4bc21a0211519db465510d"
+      },
+      "log": {
+        "path": "out\\night-20261201\\packed-cache-model\\fixed64\\herd64-research\\c11-width-default.log",
+        "sha256": "e36c417e70d3345bd2ffc61ce64bf7afede0adda9a014cbc1a2e54999597afa7"
+      },
+      "Observation": null,
+      "states": [],
+      "condition": [],
+      "herd_hash_not_artifact_sha256": [],
+      "valid_model_observation": false,
+      "warning_or_fatal": [
+        "Fatal: File \"/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/fixed64/herd64-research/c11-width-control.litmus\" Adios",
+        "Fatal error: exception Failure(\"Int32.of_string\")"
+      ],
+      "log_matches_T1825": true
+    },
+    {
+      "id": "research/c11-width-S128",
+      "classification": "INVALID_C11_WIDTH",
+      "command_argv": [
+        "/home/icasula/tools/herd79/libc/usr/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/home/icasula/tools/herd79/libc/usr/lib/x86_64-linux-gnu",
+        "/home/icasula/tools/herd79/usr/bin/herd7",
+        "-I",
+        "/home/icasula/tools/herd79/usr/share/herdtools7/herd",
+        "-machsize",
+        "quad",
+        "-model",
+        "c11_orig.cat",
+        "-variant",
+        "S128",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/fixed64/herd64-research/c11-width-control.litmus"
+      ],
+      "command_shell": "wsl -d Ubuntu -- /home/icasula/tools/herd79/libc/usr/lib64/ld-linux-x86-64.so.2 --library-path /home/icasula/tools/herd79/libc/usr/lib/x86_64-linux-gnu /home/icasula/tools/herd79/usr/bin/herd7 -I /home/icasula/tools/herd79/usr/share/herdtools7/herd -machsize quad -model c11_orig.cat -variant S128 /mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/fixed64/herd64-research/c11-width-control.litmus",
+      "returncode_recorded": 0,
+      "fixture": {
+        "path": "out\\night-20261201\\packed-cache-model\\fixed64\\herd64-research\\c11-width-control.litmus",
+        "sha256": "39f746a67442f65d323d821902ae49c0d6968a717b4bc21a0211519db465510d"
+      },
+      "log": {
+        "path": "out\\night-20261201\\packed-cache-model\\fixed64\\herd64-research\\c11-width-S128.log",
+        "sha256": "b374b3b15eed678aabde9f8ee14c2c4c9ad1e1d2dd53c637d45538f91a594f94"
+      },
+      "Observation": [
+        "Observation width64_control Always 1 0"
+      ],
+      "states": [
+        "0:r0=1;"
+      ],
+      "condition": [
+        "Condition forall (0:r0=4294967297)"
+      ],
+      "herd_hash_not_artifact_sha256": [
+        "5f416a53b3edd1a7a08adf69514280ad"
+      ],
+      "valid_model_observation": false,
+      "warning_or_fatal": [],
+      "log_matches_T1825": true
+    }
+  ],
+  "scope": {
+    "object": "One separate4096x8-byte32768-byte packed cache, key32+RVA32, aligned64 base and8-byte stride; ASM-only payload access while active. Existing old cache unchanged.",
+    "logical_claim": "If every observed nonzero word is a whole published pair (K,R), each pair comes from immutable M(K), requested64 key equals zero-extended K, and R is valid nonzero image RVA, then accepted pointer B+R equals M(request). Collision replacement changes hit rate only. No fairness, newest-value or progress guarantee.",
+    "domain_change": "Original recipe requests C11 and hardware models. An exclusively ASM implementation can delimit its machine-level proof separately; this document does not convert the still-blocked C11 requirement into PASS or approve a scope waiver/code/candidate. Any later C payload access reopens the C11 gate.",
+    "existing_evidence_limit": "Fixtures model abstract word access/order, not actual assembled macro, target decoding, ABI, quotas, live gates, memory attributes or loader. Parent133/I02 are bounds/provenance references only; future exact base and final layout require new binding."
+  },
+  "model_meaning": {
+    "control64": "One-owner store/load retains4294967297 in States: width/oracle sanity only. Valid quad result.",
+    "atomic64": "Two complete STR X writers and one LDR X reader: States only0,4294967297,8589934594; mixed4294967298/8589934593 Never0/6. Valid quad result. Applies only to modeled accesses and permitted complete words.",
+    "split_store64-auto": "Sometimes8/28, both mixed values appear. Same address x with W stores offsets0/4 versus full X read; shows two stores cannot substitute atomic publication. Byte reproduces; no oracle lowered.",
+    "split_read64-auto": "Sometimes2/16 for low1/high2 from separate W reads versus full X writers; shows two reads cannot reconstruct a coherent snapshot. Byte reproduces.",
+    "quad_mixed": "Research quad runs exit0 with Size mismatch Word smaller than Quad and no Observation. Original x+4 init fixtures fail syntax and no valid observation. Neither is Sometimes/Never or evidence of correctness.",
+    "aba_reentry": "Never0/20 for its specified mixed-value disjunction, and recorded States contain only whole0/A/B. Abstract ordered A/B/A writer, not a real interrupt/nested callback or lifetime/reclamation proof; do not broaden asymmetric condition silently.",
+    "prepublication": "Never0/3 for start=1 and stale data after STLR/LDAR. Only generic release/acquire message-passing; no payload/code/start-thread implementation is modeled.",
+    "late_init_relaxed": "Sometimes1/3 stale data after ordinary stores/loads; rejects publication by relaxed cache alone. Instruction-cache maintenance not modeled.",
+    "C11": "Default Int32 failure and S128 truncation invalidate exact64 claim; width control state1 despite Always vs4294967297 is rejection evidence. Model cat selection/machsize does not repair the value/condition domain."
+  },
+  "requirements": [
+    {
+      "id": "ASM_ACCESS_CLOSURE",
+      "status": "OPEN_FUTURE_IMPLEMENTATION",
+      "accept": "Final object/ELF and all selected providers prove every concurrent access to new storage is single aligned LDR X/STR X of same8-byte location. Enumerate pointer-derived aliases, CALL/JMP fills, debugger/stats/diagnostics and generic memory routines, not just symbol-name references. No C dereference/memcpy/memset or DMA writer while active; no mixed W accesses, packed fields or alias with old cache. Initial startup BSS zero is allowed before publication.",
+      "evidence_needed": "Source-to-object receipts, final relocation/disassembly/access inventory with hash and address ranges. Existing named-reference inventory explicitly partial."
+    },
+    {
+      "id": "NORMAL_COHERENT_MAPPING",
+      "status": "OPEN",
+      "accept": "Prove actual allocated new BSS extent is naturally aligned8 throughout and mapped as Normal cacheable coherent/shareable as required across participating owners/cores, with consistent alias attributes; no Device mapping or DMA observer. ELF BSS and .balign alone do not prove page attributes or physical coherency.",
+      "evidence_needed": "Exact loader/OS memory allocation contract plus actual mapping/range provenance on target; physical ARM stress complements but cannot establish absence of tearing universally."
+    },
+    {
+      "id": "INITIAL_PUBLICATION",
+      "status": "OPEN_STATIC_ORDER_ONLY",
+      "accept": "All rows, relocated pointers, immutable base, payload zero and executable code ready/visible before every consumer starts, including constructors/early threads. Bind thread-start visibility guarantee to effective OS/loader, or actual explicit synchronizing publication observed by every consumer. Retain gate LDARs and thread-start barriers.",
+      "evidence_needed": "access-inventory initial_publication establishes order only; svcStartThread visibility and early constructors remain unknown. Code-modifying loader would additionally need architectural I-cache publication contract, not this data litmus."
+    },
+    {
+      "id": "IMMUTABLE_LIFETIME",
+      "status": "OPEN_PARTIAL_INVENTORY",
+      "accept": "Map M and image base B deterministic and fixed until all readers/writers finish; every fill derives original saved key and lookup row target. Exclude row/index/code mutation, pointer rebinding, module unload/reload, remapping and base changes; const declarations and writable .data.rel.ro do not prove absence of alias writes.",
+      "evidence_needed": "Effective provider ownership/lifetime contract and bounded alias audit; if unprovable, block. Release/acquire alone does not solve reclamation."
+    },
+    {
+      "id": "RESETS",
+      "status": "OPEN_NO_LIVE_RESET_ALLOWED",
+      "accept": "No live clear/reset/toggle or cache persistence across image lifetime. Startup whole-BSS clear occurs before consumers. Any later reset requires demonstrated quiescence of all readers AND writers incl paused callbacks, no delayed store from old generation, and synchronized re-publication; freeze/base-changing shutdown cannot assume quiescence.",
+      "evidence_needed": "All reset/clear/teardown paths and aliases mapped; named reference absence alone insufficient. No future atomic-clear optimization authorized by this scope."
+    },
+    {
+      "id": "ENCODING_FINAL_LAYOUT",
+      "status": "OPEN_PARENT_BOUNDS_ONLY",
+      "accept": "On exact final ELF, all eligible keys/RVAs fit unsigned32 after64-bit checks; RVA0 empty; full64 request comparison rejects high-bit aliases; x16-RuntimeStart computed before narrowing; decode uses unchanged64 base, no overflow and aligned executable target. Recheck rows/RELR/executable segments; synthetic ASLR biases include above4GiB and negative.",
+      "evidence_needed": "Parent bounds has75320 rows and cache absent; future layout not certified. Differential all-row/gap/high-bit/boundary oracle must use real assembled macro."
+    },
+    {
+      "id": "ACTUAL_MACRO_ABI_REENTRY",
+      "status": "OPEN",
+      "accept": "Production macro bank proves one access, no shared temp/lock, correct original saved key after nested same/different-bucket callback, all GPR/LR/SP/SIMD/NZCV/PF/AF/FPCR/FPSR, original CALL/JMP fallbacks/gates and quota semantics; mutants caught.",
+      "evidence_needed": "Existing abstract ABA does not execute callback ABI. Bind actual generated object and final ELF/NRO hashes; defaultOFF equivalent original path, independent ISA/check_nro/review and later physical stress."
+    }
+  ],
+  "conditional_C11": {
+    "if_no_C_access": "Concurrent ASM payload semantics belong to machine/ABI contract; C initializer/metadata require their own defined prepublication behavior. An ASM symbol declaration alone is not concurrent C payload access. Toolchain/LTO must not invent C aliases; external calls/inline asm interfaces must accurately declare memory effects if introduced. No standard-C portability claim.",
+    "if_any_C_access": "Define one properly aligned _Atomic(uint64_t) object, lifetime and matching atomic pointer APIs. Check sizeof/alignment and lock-free lowering to compatible X accesses in exact toolchain; use explicit relaxed only for already-published immutable M/B. No plain/volatile C access, racing struct halves or mixed atomic/non-atomic aliases. Establish C11 happens-before for initialization and lifetime, then compiler-to-ASM/ABI mapping and width-preserving C model. Two atomic32 objects change object model and cannot replace exact64 oracle.",
+    "current_backend": "Not certified64; keep blocked. A correct C type declaration does not fix recorded Int32/S128 results."
+  },
+  "proof_limits": [
+    "Finite litmus witnesses constrain these programs under selected model; do not prove all keys, arbitrary event histories, target mapping or real OS implementation. Whole-word architecture property and invariants carry general argument.",
+    "No removal of original two-word cache barriers authorized; packed storage must be distinct and its discipline proved.",
+    "No runtime, candidate, performance or physical configuration approval; no C11 PASS, reduced constants or substituted low-width oracle.",
+    "Historical commands have no explicit -model for AArch64: rely on recorded default resolution and current library fingerprints, not retroactively verified execution trace. No model rerun in T1829."
+  ],
+  "primary_references": [
+    {
+      "url": "https://github.com/ARM-software/abi-aa/blob/main/atomicsabi64/atomicsabi64.rst",
+      "use": "Atomic types alignment and relaxed AArch64 mappings,64-bit X counterparts; ABI is not physical allocation proof.",
+      "license": "CC-BY-SA-4.0 AND Apache-Patent-License; documentation only"
+    },
+    {
+      "url": "https://developer.arm.com/documentation/ddi0487/",
+      "use": "Arm ARM memory model B2, Normal-memory/atomicity requirements; official reference linked by installed Arm model; platform instantiation remains open."
+    },
+    {
+      "url": "https://github.com/herd/herdtools7/blob/7.58/herd/CParseTest.ml",
+      "use": "C default Int32 vs S128 backend; no certified C64 configuration here."
+    },
+    {
+      "url": "https://github.com/herd/herdtools7/blob/7.58/herd/CSem.ml#L43",
+      "use": "C mixed-size limitation."
+    },
+    {
+      "url": "https://diy.inria.fr/doc/herd.html",
+      "use": "Command/model/Observation interpretation and mixed variant."
+    },
+    {
+      "url": "https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf",
+      "use": "5.1.2.4p25 data races;6.5p7 types;6.7.2.4 and7.17 atomics."
+    }
+  ],
+  "licenses": "No external runtime code recommended. Existing herd tool/examples CeCILL-B; inspected installed Arm aarch64.cat/aarch64hwreqs.cat carry BSD3-style Arm redistribution terms, which override blanket tool license for those files. Established official model, not candidate certification.",
+  "activity": "Header first; research documents and current model fingerprints only. No model executions, runtime edits, installations, compilation, FTP or code/candidate approval."
+}

@@ -1,0 +1,92 @@
+{
+  "status": "PROVISIONAL_DOWNLOAD_IN_PROGRESS",
+  "timestamp": "2026-12-01T17:05:46.048009",
+  "sealed_capture": false,
+  "files": [
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\physical-results-20261201\\profile\\me1\\runs\\33be16f019aae85e1aeb884a8c1b3127\\83afd94c3dada7510368469dc5e1fe2d\\emergency.log",
+      "bytes": 6406,
+      "transfer_complete": true
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\physical-results-20261201\\profile\\me1\\runs\\33be16f019aae85e1aeb884a8c1b3127\\83afd94c3dada7510368469dc5e1fe2d\\t8-fatal.log",
+      "bytes": 337,
+      "transfer_complete": true
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\physical-results-20261201\\profile\\me1\\runs\\33be16f019aae85e1aeb884a8c1b3127\\83afd94c3dada7510368469dc5e1fe2d\\session.partial",
+      "bytes": 744,
+      "transfer_complete": true
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\physical-results-20261201\\profile\\me1\\runs\\33be16f019aae85e1aeb884a8c1b3127\\83afd94c3dada7510368469dc5e1fe2d\\t8-telemetry.log",
+      "bytes": 1390863,
+      "transfer_complete": true
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\physical-results-20261201\\profile\\me1\\runs\\33be16f019aae85e1aeb884a8c1b3127\\83afd94c3dada7510368469dc5e1fe2d\\terminal.log",
+      "bytes": 602605,
+      "transfer_complete": true
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\physical-results-20261201\\profile\\me1\\runs\\33be16f019aae85e1aeb884a8c1b3127\\83afd94c3dada7510368469dc5e1fe2d\\guest-functions.partial",
+      "bytes": 320,
+      "transfer_complete": true
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\physical-results-20261201\\profile\\me1\\runs\\33be16f019aae85e1aeb884a8c1b3127\\83afd94c3dada7510368469dc5e1fe2d\\t272-stages.log",
+      "bytes": 187,
+      "transfer_complete": true
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\physical-results-20261201\\profile\\me1\\runs\\33be16f019aae85e1aeb884a8c1b3127\\83afd94c3dada7510368469dc5e1fe2d\\t8-buffer.log",
+      "bytes": 1620409,
+      "transfer_complete": true
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\physical-results-20261201\\profile\\me1\\runs\\33be16f019aae85e1aeb884a8c1b3127\\83afd94c3dada7510368469dc5e1fe2d\\t8-upstream.log",
+      "bytes": 148262,
+      "transfer_complete": true
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\physical-results-20261201\\profile\\me1\\runs\\33be16f019aae85e1aeb884a8c1b3127\\83afd94c3dada7510368469dc5e1fe2d\\candidate116-blackbox.bin",
+      "bytes": 0,
+      "transfer_complete": true
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\physical-results-20261201\\profile\\me1\\runs\\33be16f019aae85e1aeb884a8c1b3127\\83afd94c3dada7510368469dc5e1fe2d\\candidate116-blackbox.bin.status",
+      "bytes": 0,
+      "transfer_complete": true
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\physical-results-20261201\\profile\\me1\\runs\\33be16f019aae85e1aeb884a8c1b3127\\83afd94c3dada7510368469dc5e1fe2d\\candidate1354-va.log",
+      "bytes": 124824,
+      "transfer_complete": true
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\physical-results-20261201\\profile\\me1\\runs\\33be16f019aae85e1aeb884a8c1b3127\\83afd94c3dada7510368469dc5e1fe2d\\candidate115.log",
+      "bytes": 1234,
+      "transfer_complete": true
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\physical-results-20261201\\profile\\me1\\runs\\33be16f019aae85e1aeb884a8c1b3127\\83afd94c3dada7510368469dc5e1fe2d\\candidate115-journal.log",
+      "bytes": 69868,
+      "transfer_complete": true
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\physical-results-20261201\\profile\\me1\\runs\\33be16f019aae85e1aeb884a8c1b3127\\83afd94c3dada7510368469dc5e1fe2d\\candidate115-final.log",
+      "bytes": 0,
+      "transfer_complete": true
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\physical-results-20261201\\profile\\me1\\runs\\33be16f019aae85e1aeb884a8c1b3127\\83afd94c3dada7510368469dc5e1fe2d\\t8-oom.log",
+      "bytes": 0,
+      "transfer_complete": true
+    },
+    {
+      "path": "V:\\masseffect\\me1-sw2\\out\\physical-results-20261201\\profile\\me1\\runs\\33be16f019aae85e1aeb884a8c1b3127\\83afd94c3dada7510368469dc5e1fe2d\\overlay.log",
+      "bytes": 1195,
+      "transfer_complete": true
+    }
+  ]
+}

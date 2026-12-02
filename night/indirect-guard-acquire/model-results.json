@@ -1,0 +1,19 @@
+{
+  "status": "PASS_BOUNDED_ABSTRACT_CONTRACT_MODEL",
+  "checks": {
+    "release0_acquire0_reads_new_no_stale": true,
+    "mutant_relaxed_guard_stale_allowed": true,
+    "mutant_relaxed_writer_stale_allowed": true,
+    "mutant_old_zero_not_synchronized": true,
+    "mutant_payload_after_release_not_published": true,
+    "mutant_slow_relaxed_payload_not_published": true,
+    "immutable_zero_no_payload_equivalence": true,
+    "acquire_does_not_force_read_new": true
+  },
+  "limits": [
+    "No AArch64 axiomatic or hardware execution",
+    "No liveness/fairness bound",
+    "Reads-from choice explicit; equal numeric zero does not identify publication epoch",
+    "Immutable-zero case concerns only absent payload publication, not alias absence or downstream program equivalence"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "complete": true,
+  "host": "192.168.1.36",
+  "port": 5000,
+  "attempts": 1,
+  "files": [
+    {
+      "input": {
+        "local": "../139-no-stack-dmb/139-no-stack-dmb-on133-ME1.nro",
+        "remote": "/switch/N01-139-no-stack-dmb-ME1.nro",
+        "sha256": "ccc04f16c15d9a2c51abe3d078c6d60ee007ca3b33d3da069b92c0f2beb82636",
+        "bytes": 189616184
+      },
+      "status": "published",
+      "published": true,
+      "local": "/mnt/v/masseffect/me1-sw2/out/139-no-stack-dmb/139-no-stack-dmb-on133-ME1.nro",
+      "remote": "/switch/N01-139-no-stack-dmb-ME1.nro",
+      "bytes": 189616184,
+      "sha256": "ccc04f16c15d9a2c51abe3d078c6d60ee007ca3b33d3da069b92c0f2beb82636",
+      "temporary": "/switch/N01-139-no-stack-dmb-ME1.nro.partial-ab458edd89074239856d60664ec61ffc-0",
+      "remote_size": 189616184
+    },
+    {
+      "input": {
+        "local": "../140-no-corpus-dmb/140-no-corpus-dmb-on133-ME1.nro",
+        "remote": "/switch/M01-140-no-corpus-dmb-ME1.nro",
+        "sha256": "688ddaefa48bd7bd46159d2715d70fdca11398ceaddd328c7a180ee5e0d21ce6",
+        "bytes": 189616184
+      },
+      "status": "published",
+      "published": true,
+      "local": "/mnt/v/masseffect/me1-sw2/out/140-no-corpus-dmb/140-no-corpus-dmb-on133-ME1.nro",
+      "remote": "/switch/M01-140-no-corpus-dmb-ME1.nro",
+      "bytes": 189616184,
+      "sha256": "688ddaefa48bd7bd46159d2715d70fdca11398ceaddd328c7a180ee5e0d21ce6",
+      "temporary": "/switch/M01-140-no-corpus-dmb-ME1.nro.partial-ab458edd89074239856d60664ec61ffc-1",
+      "remote_size": 189616184
+    }
+  ],
+  "t_start": "2026-12-01T23:25:22.267819+00:00",
+  "t_end": "2026-12-01T23:27:11.838986+00:00"
+}

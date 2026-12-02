@@ -1,0 +1,817 @@
+{
+  "complete": true,
+  "recovered_records": 128,
+  "rings": [
+    {
+      "ring": 1,
+      "offset": 159,
+      "next": 32,
+      "dropped": 0,
+      "records": 32,
+      "complete": true,
+      "busy": 0,
+      "dropped_final": 0
+    },
+    {
+      "ring": 2,
+      "offset": 1129439,
+      "next": 32,
+      "dropped": 0,
+      "records": 32,
+      "complete": true,
+      "busy": 0,
+      "dropped_final": 0
+    },
+    {
+      "ring": 3,
+      "offset": 1134111,
+      "next": 32,
+      "dropped": 0,
+      "records": 32,
+      "complete": true,
+      "busy": 0,
+      "dropped_final": 0
+    },
+    {
+      "ring": 4,
+      "offset": 1146719,
+      "next": 32,
+      "dropped": 0,
+      "records": 32,
+      "complete": true,
+      "busy": 0,
+      "dropped_final": 0
+    }
+  ],
+  "records": [
+    {
+      "ring": 1,
+      "offset": 191,
+      "serial": 1,
+      "size": 35272
+    },
+    {
+      "ring": 1,
+      "offset": 35479,
+      "serial": 2,
+      "size": 35272
+    },
+    {
+      "ring": 1,
+      "offset": 70767,
+      "serial": 3,
+      "size": 35272
+    },
+    {
+      "ring": 1,
+      "offset": 106055,
+      "serial": 4,
+      "size": 35272
+    },
+    {
+      "ring": 1,
+      "offset": 141343,
+      "serial": 5,
+      "size": 35272
+    },
+    {
+      "ring": 1,
+      "offset": 176631,
+      "serial": 6,
+      "size": 35272
+    },
+    {
+      "ring": 1,
+      "offset": 211919,
+      "serial": 7,
+      "size": 35272
+    },
+    {
+      "ring": 1,
+      "offset": 247207,
+      "serial": 8,
+      "size": 35272
+    },
+    {
+      "ring": 1,
+      "offset": 282495,
+      "serial": 9,
+      "size": 35272
+    },
+    {
+      "ring": 1,
+      "offset": 317783,
+      "serial": 10,
+      "size": 35272
+    },
+    {
+      "ring": 1,
+      "offset": 353071,
+      "serial": 11,
+      "size": 35272
+    },
+    {
+      "ring": 1,
+      "offset": 388359,
+      "serial": 12,
+      "size": 35272
+    },
+    {
+      "ring": 1,
+      "offset": 423647,
+      "serial": 13,
+      "size": 35272
+    },
+    {
+      "ring": 1,
+      "offset": 458935,
+      "serial": 14,
+      "size": 35272
+    },
+    {
+      "ring": 1,
+      "offset": 494223,
+      "serial": 15,
+      "size": 35272
+    },
+    {
+      "ring": 1,
+      "offset": 529511,
+      "serial": 16,
+      "size": 35272
+    },
+    {
+      "ring": 1,
+      "offset": 564799,
+      "serial": 17,
+      "size": 35272
+    },
+    {
+      "ring": 1,
+      "offset": 600087,
+      "serial": 18,
+      "size": 35272
+    },
+    {
+      "ring": 1,
+      "offset": 635375,
+      "serial": 19,
+      "size": 35272
+    },
+    {
+      "ring": 1,
+      "offset": 670663,
+      "serial": 20,
+      "size": 35272
+    },
+    {
+      "ring": 1,
+      "offset": 705951,
+      "serial": 21,
+      "size": 35272
+    },
+    {
+      "ring": 1,
+      "offset": 741239,
+      "serial": 22,
+      "size": 35272
+    },
+    {
+      "ring": 1,
+      "offset": 776527,
+      "serial": 23,
+      "size": 35272
+    },
+    {
+      "ring": 1,
+      "offset": 811815,
+      "serial": 24,
+      "size": 35272
+    },
+    {
+      "ring": 1,
+      "offset": 847103,
+      "serial": 25,
+      "size": 35272
+    },
+    {
+      "ring": 1,
+      "offset": 882391,
+      "serial": 26,
+      "size": 35272
+    },
+    {
+      "ring": 1,
+      "offset": 917679,
+      "serial": 27,
+      "size": 35272
+    },
+    {
+      "ring": 1,
+      "offset": 952967,
+      "serial": 28,
+      "size": 35272
+    },
+    {
+      "ring": 1,
+      "offset": 988255,
+      "serial": 29,
+      "size": 35272
+    },
+    {
+      "ring": 1,
+      "offset": 1023543,
+      "serial": 30,
+      "size": 35272
+    },
+    {
+      "ring": 1,
+      "offset": 1058831,
+      "serial": 31,
+      "size": 35272
+    },
+    {
+      "ring": 1,
+      "offset": 1094119,
+      "serial": 32,
+      "size": 35272
+    },
+    {
+      "ring": 2,
+      "offset": 1129471,
+      "serial": 1,
+      "size": 128
+    },
+    {
+      "ring": 2,
+      "offset": 1129615,
+      "serial": 2,
+      "size": 128
+    },
+    {
+      "ring": 2,
+      "offset": 1129759,
+      "serial": 3,
+      "size": 128
+    },
+    {
+      "ring": 2,
+      "offset": 1129903,
+      "serial": 4,
+      "size": 128
+    },
+    {
+      "ring": 2,
+      "offset": 1130047,
+      "serial": 5,
+      "size": 128
+    },
+    {
+      "ring": 2,
+      "offset": 1130191,
+      "serial": 6,
+      "size": 128
+    },
+    {
+      "ring": 2,
+      "offset": 1130335,
+      "serial": 7,
+      "size": 128
+    },
+    {
+      "ring": 2,
+      "offset": 1130479,
+      "serial": 8,
+      "size": 128
+    },
+    {
+      "ring": 2,
+      "offset": 1130623,
+      "serial": 9,
+      "size": 128
+    },
+    {
+      "ring": 2,
+      "offset": 1130767,
+      "serial": 10,
+      "size": 128
+    },
+    {
+      "ring": 2,
+      "offset": 1130911,
+      "serial": 11,
+      "size": 128
+    },
+    {
+      "ring": 2,
+      "offset": 1131055,
+      "serial": 12,
+      "size": 128
+    },
+    {
+      "ring": 2,
+      "offset": 1131199,
+      "serial": 13,
+      "size": 128
+    },
+    {
+      "ring": 2,
+      "offset": 1131343,
+      "serial": 14,
+      "size": 128
+    },
+    {
+      "ring": 2,
+      "offset": 1131487,
+      "serial": 15,
+      "size": 128
+    },
+    {
+      "ring": 2,
+      "offset": 1131631,
+      "serial": 16,
+      "size": 128
+    },
+    {
+      "ring": 2,
+      "offset": 1131775,
+      "serial": 17,
+      "size": 128
+    },
+    {
+      "ring": 2,
+      "offset": 1131919,
+      "serial": 18,
+      "size": 128
+    },
+    {
+      "ring": 2,
+      "offset": 1132063,
+      "serial": 19,
+      "size": 128
+    },
+    {
+      "ring": 2,
+      "offset": 1132207,
+      "serial": 20,
+      "size": 128
+    },
+    {
+      "ring": 2,
+      "offset": 1132351,
+      "serial": 21,
+      "size": 128
+    },
+    {
+      "ring": 2,
+      "offset": 1132495,
+      "serial": 22,
+      "size": 128
+    },
+    {
+      "ring": 2,
+      "offset": 1132639,
+      "serial": 23,
+      "size": 128
+    },
+    {
+      "ring": 2,
+      "offset": 1132783,
+      "serial": 24,
+      "size": 128
+    },
+    {
+      "ring": 2,
+      "offset": 1132927,
+      "serial": 25,
+      "size": 128
+    },
+    {
+      "ring": 2,
+      "offset": 1133071,
+      "serial": 26,
+      "size": 128
+    },
+    {
+      "ring": 2,
+      "offset": 1133215,
+      "serial": 27,
+      "size": 128
+    },
+    {
+      "ring": 2,
+      "offset": 1133359,
+      "serial": 28,
+      "size": 128
+    },
+    {
+      "ring": 2,
+      "offset": 1133503,
+      "serial": 29,
+      "size": 128
+    },
+    {
+      "ring": 2,
+      "offset": 1133647,
+      "serial": 30,
+      "size": 128
+    },
+    {
+      "ring": 2,
+      "offset": 1133791,
+      "serial": 31,
+      "size": 128
+    },
+    {
+      "ring": 2,
+      "offset": 1133935,
+      "serial": 32,
+      "size": 128
+    },
+    {
+      "ring": 3,
+      "offset": 1134143,
+      "serial": 1,
+      "size": 376
+    },
+    {
+      "ring": 3,
+      "offset": 1134535,
+      "serial": 2,
+      "size": 376
+    },
+    {
+      "ring": 3,
+      "offset": 1134927,
+      "serial": 3,
+      "size": 376
+    },
+    {
+      "ring": 3,
+      "offset": 1135319,
+      "serial": 4,
+      "size": 376
+    },
+    {
+      "ring": 3,
+      "offset": 1135711,
+      "serial": 5,
+      "size": 376
+    },
+    {
+      "ring": 3,
+      "offset": 1136103,
+      "serial": 6,
+      "size": 376
+    },
+    {
+      "ring": 3,
+      "offset": 1136495,
+      "serial": 7,
+      "size": 376
+    },
+    {
+      "ring": 3,
+      "offset": 1136887,
+      "serial": 8,
+      "size": 376
+    },
+    {
+      "ring": 3,
+      "offset": 1137279,
+      "serial": 9,
+      "size": 376
+    },
+    {
+      "ring": 3,
+      "offset": 1137671,
+      "serial": 10,
+      "size": 376
+    },
+    {
+      "ring": 3,
+      "offset": 1138063,
+      "serial": 11,
+      "size": 376
+    },
+    {
+      "ring": 3,
+      "offset": 1138455,
+      "serial": 12,
+      "size": 376
+    },
+    {
+      "ring": 3,
+      "offset": 1138847,
+      "serial": 13,
+      "size": 376
+    },
+    {
+      "ring": 3,
+      "offset": 1139239,
+      "serial": 14,
+      "size": 376
+    },
+    {
+      "ring": 3,
+      "offset": 1139631,
+      "serial": 15,
+      "size": 376
+    },
+    {
+      "ring": 3,
+      "offset": 1140023,
+      "serial": 16,
+      "size": 376
+    },
+    {
+      "ring": 3,
+      "offset": 1140415,
+      "serial": 17,
+      "size": 376
+    },
+    {
+      "ring": 3,
+      "offset": 1140807,
+      "serial": 18,
+      "size": 376
+    },
+    {
+      "ring": 3,
+      "offset": 1141199,
+      "serial": 19,
+      "size": 376
+    },
+    {
+      "ring": 3,
+      "offset": 1141591,
+      "serial": 20,
+      "size": 376
+    },
+    {
+      "ring": 3,
+      "offset": 1141983,
+      "serial": 21,
+      "size": 376
+    },
+    {
+      "ring": 3,
+      "offset": 1142375,
+      "serial": 22,
+      "size": 376
+    },
+    {
+      "ring": 3,
+      "offset": 1142767,
+      "serial": 23,
+      "size": 376
+    },
+    {
+      "ring": 3,
+      "offset": 1143159,
+      "serial": 24,
+      "size": 376
+    },
+    {
+      "ring": 3,
+      "offset": 1143551,
+      "serial": 25,
+      "size": 376
+    },
+    {
+      "ring": 3,
+      "offset": 1143943,
+      "serial": 26,
+      "size": 376
+    },
+    {
+      "ring": 3,
+      "offset": 1144335,
+      "serial": 27,
+      "size": 376
+    },
+    {
+      "ring": 3,
+      "offset": 1144727,
+      "serial": 28,
+      "size": 376
+    },
+    {
+      "ring": 3,
+      "offset": 1145119,
+      "serial": 29,
+      "size": 376
+    },
+    {
+      "ring": 3,
+      "offset": 1145511,
+      "serial": 30,
+      "size": 376
+    },
+    {
+      "ring": 3,
+      "offset": 1145903,
+      "serial": 31,
+      "size": 376
+    },
+    {
+      "ring": 3,
+      "offset": 1146295,
+      "serial": 32,
+      "size": 376
+    },
+    {
+      "ring": 4,
+      "offset": 1146751,
+      "serial": 1,
+      "size": 32
+    },
+    {
+      "ring": 4,
+      "offset": 1146799,
+      "serial": 2,
+      "size": 32
+    },
+    {
+      "ring": 4,
+      "offset": 1146847,
+      "serial": 3,
+      "size": 32
+    },
+    {
+      "ring": 4,
+      "offset": 1146895,
+      "serial": 4,
+      "size": 32
+    },
+    {
+      "ring": 4,
+      "offset": 1146943,
+      "serial": 5,
+      "size": 32
+    },
+    {
+      "ring": 4,
+      "offset": 1146991,
+      "serial": 6,
+      "size": 32
+    },
+    {
+      "ring": 4,
+      "offset": 1147039,
+      "serial": 7,
+      "size": 32
+    },
+    {
+      "ring": 4,
+      "offset": 1147087,
+      "serial": 8,
+      "size": 32
+    },
+    {
+      "ring": 4,
+      "offset": 1147135,
+      "serial": 9,
+      "size": 32
+    },
+    {
+      "ring": 4,
+      "offset": 1147183,
+      "serial": 10,
+      "size": 32
+    },
+    {
+      "ring": 4,
+      "offset": 1147231,
+      "serial": 11,
+      "size": 32
+    },
+    {
+      "ring": 4,
+      "offset": 1147279,
+      "serial": 12,
+      "size": 32
+    },
+    {
+      "ring": 4,
+      "offset": 1147327,
+      "serial": 13,
+      "size": 32
+    },
+    {
+      "ring": 4,
+      "offset": 1147375,
+      "serial": 14,
+      "size": 32
+    },
+    {
+      "ring": 4,
+      "offset": 1147423,
+      "serial": 15,
+      "size": 32
+    },
+    {
+      "ring": 4,
+      "offset": 1147471,
+      "serial": 16,
+      "size": 32
+    },
+    {
+      "ring": 4,
+      "offset": 1147519,
+      "serial": 17,
+      "size": 32
+    },
+    {
+      "ring": 4,
+      "offset": 1147567,
+      "serial": 18,
+      "size": 32
+    },
+    {
+      "ring": 4,
+      "offset": 1147615,
+      "serial": 19,
+      "size": 32
+    },
+    {
+      "ring": 4,
+      "offset": 1147663,
+      "serial": 20,
+      "size": 32
+    },
+    {
+      "ring": 4,
+      "offset": 1147711,
+      "serial": 21,
+      "size": 32
+    },
+    {
+      "ring": 4,
+      "offset": 1147759,
+      "serial": 22,
+      "size": 32
+    },
+    {
+      "ring": 4,
+      "offset": 1147807,
+      "serial": 23,
+      "size": 32
+    },
+    {
+      "ring": 4,
+      "offset": 1147855,
+      "serial": 24,
+      "size": 32
+    },
+    {
+      "ring": 4,
+      "offset": 1147903,
+      "serial": 25,
+      "size": 32
+    },
+    {
+      "ring": 4,
+      "offset": 1147951,
+      "serial": 26,
+      "size": 32
+    },
+    {
+      "ring": 4,
+      "offset": 1147999,
+      "serial": 27,
+      "size": 32
+    },
+    {
+      "ring": 4,
+      "offset": 1148047,
+      "serial": 28,
+      "size": 32
+    },
+    {
+      "ring": 4,
+      "offset": 1148095,
+      "serial": 29,
+      "size": 32
+    },
+    {
+      "ring": 4,
+      "offset": 1148143,
+      "serial": 30,
+      "size": 32
+    },
+    {
+      "ring": 4,
+      "offset": 1148191,
+      "serial": 31,
+      "size": 32
+    },
+    {
+      "ring": 4,
+      "offset": 1148239,
+      "serial": 32,
+      "size": 32
+    }
+  ],
+  "offset": 1148319
+}

@@ -1,0 +1,13 @@
+memset 0xacbbec0 260 parent False
+__nx_dynamic 0xac9d8c0 512 parent False
+____nx_dynamic_veneer 0x7ef0658 12 parent False
+diagAbortWithResult 0xac9dac0 28 parent False
+svcSetMemoryPermission 0xac95890 8 parent False
+svcSetMemoryAttribute 0xac95898 8 parent False
+recomp_lookup_guest 0xa496a40 308 parent False
+_recomp_guest_context_v2 0xa4900c8 56 parent False
+__libnx_init_thread 0xacac660 176 parent False
+__libc_init_array 0xacc9240 164 parent False
+_recomp_indirect_call 0xa4965bc 612 parent True
+_recomp_indirect_jump 0xa496820 608 parent True
+ELF SHA 731fe5ce2dd591ec9faf36dd6f1083ec0ccfaa51d4e4d70a95bdc79fb271458c

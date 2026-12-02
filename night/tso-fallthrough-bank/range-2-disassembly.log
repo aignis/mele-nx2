@@ -1,0 +1,14 @@
+
+/tmp/me1-build/t1881/range-2.elf:     file format elf64-littleaarch64
+
+
+Disassembly of section .text.a:
+
+0000000000020000 <_start>:
+   20000:	d2800207 	mov	x7, #0x10                  	// #16
+
+0000000000020004 <branch_site>:
+   20004:	37200007 	tbnz	w7, #4, 20004 <branch_site>
+   20008:	d28009a0 	mov	x0, #0x4d                  	// #77
+   2000c:	d2800ba8 	mov	x8, #0x5d                  	// #93
+   20010:	d4000001 	svc	#0x0

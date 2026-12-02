@@ -1,0 +1,9 @@
+{
+  "references": [
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-asm/ON.o",
+      "sha256": "0133e8219a8a5275a1a1bb96786b67212dc037d2c8c03b476561fc53a6518df3"
+    }
+  ],
+  "scope": "Symbol-name inventory all546 selected inputs, including archives. Alias/interval mapping calls examined separately; absence of name is not absence of pointer aliases."
+}

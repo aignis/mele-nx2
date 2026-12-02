@@ -1,0 +1,311 @@
+
+/mnt/v/masseffect/me1-sw2/out/night-20261201/quota-native/bare_dispatch_guest.o:     file format elf64-littleaarch64
+
+
+Disassembly of section .text:
+
+0000000000000000 <_recomp_indirect_call>:
+   0:	a9be0be1 	stp	x1, x2, [sp, #-32]!
+   4:	a90147e3 	stp	x3, x17, [sp, #16]
+   8:	90000001 	adrp	x1, 0 <lift_fast_diag_block>
+   c:	91000021 	add	x1, x1, #0x0
+  10:	88dffc22 	ldar	w2, [x1]
+  14:	350004e2 	cbnz	w2, b0 <_recomp_indirect_call+0xb0>
+  18:	90000001 	adrp	x1, 0 <recomp_sample_enabled>
+  1c:	91000021 	add	x1, x1, #0x0
+  20:	88dffc22 	ldar	w2, [x1]
+  24:	35000462 	cbnz	w2, b0 <_recomp_indirect_call+0xb0>
+  28:	ca403011 	eor	x17, x0, x0, lsr #12
+  2c:	92402e31 	and	x17, x17, #0xfff
+  30:	90000001 	adrp	x1, 0 <_recomp_indirect_call>
+  34:	91000021 	add	x1, x1, #0x0
+  38:	8b111431 	add	x17, x1, x17, lsl #5
+  3c:	91004221 	add	x1, x17, #0x10
+  40:	c8dffc22 	ldar	x2, [x1]
+  44:	37000362 	tbnz	w2, #0, b0 <_recomp_indirect_call+0xb0>
+  48:	f9400223 	ldr	x3, [x17]
+  4c:	ca000063 	eor	x3, x3, x0
+  50:	b5000303 	cbnz	x3, b0 <_recomp_indirect_call+0xb0>
+  54:	f9400630 	ldr	x16, [x17, #8]
+  58:	d50339bf 	dmb	ishld
+  5c:	f9400023 	ldr	x3, [x1]
+  60:	ca020063 	eor	x3, x3, x2
+  64:	b5000263 	cbnz	x3, b0 <_recomp_indirect_call+0xb0>
+  68:	b4000250 	cbz	x16, b0 <_recomp_indirect_call+0xb0>
+  6c:	d53bd061 	mrs	x1, tpidrro_el0
+  70:	f940fc21 	ldr	x1, [x1, #504]
+  74:	aa0103e2 	mov	x2, x1
+  78:	91400042 	add	x2, x2, #0x0, lsl #12
+  7c:	91000042 	add	x2, x2, #0x0
+  80:	b9400042 	ldr	w2, [x2]
+  84:	35000102 	cbnz	w2, a4 <_recomp_indirect_call+0xa4>
+  88:	91400021 	add	x1, x1, #0x0, lsl #12
+  8c:	91000021 	add	x1, x1, #0x0
+  90:	b9400022 	ldr	w2, [x1]
+  94:	340000e2 	cbz	w2, b0 <_recomp_indirect_call+0xb0>
+  98:	51000442 	sub	w2, w2, #0x1
+  9c:	340000a2 	cbz	w2, b0 <_recomp_indirect_call+0xb0>
+  a0:	b9000022 	str	w2, [x1]
+  a4:	a94147e3 	ldp	x3, x17, [sp, #16]
+  a8:	a8c20be1 	ldp	x1, x2, [sp], #32
+  ac:	d61f0200 	br	x16
+  b0:	a94147e3 	ldp	x3, x17, [sp, #16]
+  b4:	a8c20be1 	ldp	x1, x2, [sp], #32
+  b8:	d10983ff 	sub	sp, sp, #0x260
+  bc:	a9007bfd 	stp	x29, x30, [sp]
+  c0:	f9000be0 	str	x0, [sp, #16]
+  c4:	d53b4202 	mrs	x2, nzcv
+  c8:	f9000fe2 	str	x2, [sp, #24]
+  cc:	a90227e8 	stp	x8, x9, [sp, #32]
+  d0:	a9032fea 	stp	x10, x11, [sp, #48]
+  d4:	a90437ec 	stp	x12, x13, [sp, #64]
+  d8:	a9053fee 	stp	x14, x15, [sp, #80]
+  dc:	ad0307e0 	stp	q0, q1, [sp, #96]
+  e0:	ad040fe2 	stp	q2, q3, [sp, #128]
+  e4:	ad0517e4 	stp	q4, q5, [sp, #160]
+  e8:	ad061fe6 	stp	q6, q7, [sp, #192]
+  ec:	ad0727e8 	stp	q8, q9, [sp, #224]
+  f0:	ad082fea 	stp	q10, q11, [sp, #256]
+  f4:	ad0937ec 	stp	q12, q13, [sp, #288]
+  f8:	ad0a3fee 	stp	q14, q15, [sp, #320]
+  fc:	ad0b47f0 	stp	q16, q17, [sp, #352]
+ 100:	ad0c4ff2 	stp	q18, q19, [sp, #384]
+ 104:	ad0d57f4 	stp	q20, q21, [sp, #416]
+ 108:	ad0e5ff6 	stp	q22, q23, [sp, #448]
+ 10c:	ad0f67f8 	stp	q24, q25, [sp, #480]
+ 110:	ad106ffa 	stp	q26, q27, [sp, #512]
+ 114:	ad1177fc 	stp	q28, q29, [sp, #544]
+ 118:	ad127ffe 	stp	q30, q31, [sp, #576]
+ 11c:	94000000 	bl	0 <_recomp_guest_context_v2>
+ 120:	aa1003e4 	mov	x4, x16
+ 124:	f9400fe3 	ldr	x3, [sp, #24]
+ 128:	f9019883 	str	x3, [x4, #816]
+ 12c:	d35d7465 	ubfx	x5, x3, #29, #1
+ 130:	d24000a5 	eor	x5, x5, #0x1
+ 134:	39026085 	strb	w5, [x4, #152]
+ 138:	d35e7865 	ubfx	x5, x3, #30, #1
+ 13c:	39026485 	strb	w5, [x4, #153]
+ 140:	d35f7c65 	ubfx	x5, x3, #31, #1
+ 144:	39026885 	strb	w5, [x4, #154]
+ 148:	d35c7065 	ubfx	x5, x3, #28, #1
+ 14c:	39026c85 	strb	w5, [x4, #155]
+ 150:	f9400be0 	ldr	x0, [sp, #16]
+ 154:	94000000 	bl	0 <lift_diag_block>
+ 158:	f9400be0 	ldr	x0, [sp, #16]
+ 15c:	94000000 	bl	0 <recomp_lookup_guest>
+ 160:	aa0003f0 	mov	x16, x0
+ 164:	b40002d0 	cbz	x16, 1bc <_recomp_indirect_call+0x1bc>
+ 168:	f9400be3 	ldr	x3, [sp, #16]
+ 16c:	ca433065 	eor	x5, x3, x3, lsr #12
+ 170:	92402ca5 	and	x5, x5, #0xfff
+ 174:	90000004 	adrp	x4, 0 <_recomp_indirect_call>
+ 178:	91000084 	add	x4, x4, #0x0
+ 17c:	8b051484 	add	x4, x4, x5, lsl #5
+ 180:	91004085 	add	x5, x4, #0x10
+ 184:	c85ffca6 	ldaxr	x6, [x5]
+ 188:	37000186 	tbnz	w6, #0, 1b8 <_recomp_indirect_call+0x1b8>
+ 18c:	b10008df 	cmn	x6, #0x2
+ 190:	54000140 	b.eq	1b8 <_recomp_indirect_call+0x1b8>  // b.none
+ 194:	910004c7 	add	x7, x6, #0x1
+ 198:	c8017ca7 	stxr	w1, x7, [x5]
+ 19c:	35000101 	cbnz	w1, 1bc <_recomp_indirect_call+0x1bc>
+ 1a0:	d5033bbf 	dmb	ish
+ 1a4:	f9000083 	str	x3, [x4]
+ 1a8:	f9000490 	str	x16, [x4, #8]
+ 1ac:	910008c6 	add	x6, x6, #0x2
+ 1b0:	c89ffca6 	stlr	x6, [x5]
+ 1b4:	14000002 	b	1bc <_recomp_indirect_call+0x1bc>
+ 1b8:	d5033f5f 	clrex
+ 1bc:	f9400be3 	ldr	x3, [sp, #16]
+ 1c0:	d2a80011 	mov	x17, #0x40000000            	// #1073741824
+ 1c4:	eb11007f 	cmp	x3, x17
+ 1c8:	9a9f37e1 	cset	x1, cs	// cs = hs, nlast
+ 1cc:	ad4307e0 	ldp	q0, q1, [sp, #96]
+ 1d0:	ad440fe2 	ldp	q2, q3, [sp, #128]
+ 1d4:	ad4517e4 	ldp	q4, q5, [sp, #160]
+ 1d8:	ad461fe6 	ldp	q6, q7, [sp, #192]
+ 1dc:	ad4727e8 	ldp	q8, q9, [sp, #224]
+ 1e0:	ad482fea 	ldp	q10, q11, [sp, #256]
+ 1e4:	ad4937ec 	ldp	q12, q13, [sp, #288]
+ 1e8:	ad4a3fee 	ldp	q14, q15, [sp, #320]
+ 1ec:	ad4b47f0 	ldp	q16, q17, [sp, #352]
+ 1f0:	ad4c4ff2 	ldp	q18, q19, [sp, #384]
+ 1f4:	ad4d57f4 	ldp	q20, q21, [sp, #416]
+ 1f8:	ad4e5ff6 	ldp	q22, q23, [sp, #448]
+ 1fc:	ad4f67f8 	ldp	q24, q25, [sp, #480]
+ 200:	ad506ffa 	ldp	q26, q27, [sp, #512]
+ 204:	ad5177fc 	ldp	q28, q29, [sp, #544]
+ 208:	ad527ffe 	ldp	q30, q31, [sp, #576]
+ 20c:	a94227e8 	ldp	x8, x9, [sp, #32]
+ 210:	a9432fea 	ldp	x10, x11, [sp, #48]
+ 214:	a94437ec 	ldp	x12, x13, [sp, #64]
+ 218:	a9453fee 	ldp	x14, x15, [sp, #80]
+ 21c:	f9400be0 	ldr	x0, [sp, #16]
+ 220:	f9400fe2 	ldr	x2, [sp, #24]
+ 224:	d51b4202 	msr	nzcv, x2
+ 228:	b50000b0 	cbnz	x16, 23c <_recomp_indirect_call+0x23c>
+ 22c:	b5000101 	cbnz	x1, 24c <_recomp_indirect_call+0x24c>
+ 230:	a9407bfd 	ldp	x29, x30, [sp]
+ 234:	910983ff 	add	sp, sp, #0x260
+ 238:	14000000 	b	0 <_recomp_dispatch_external>
+ 23c:	d63f0200 	blr	x16
+ 240:	a9407bfd 	ldp	x29, x30, [sp]
+ 244:	910983ff 	add	sp, sp, #0x260
+ 248:	d65f03c0 	ret
+ 24c:	a9407bfd 	ldp	x29, x30, [sp]
+ 250:	910983ff 	add	sp, sp, #0x260
+ 254:	f81f0ffe 	str	x30, [sp, #-16]!
+ 258:	d63f0000 	blr	x0
+ 25c:	f84107fe 	ldr	x30, [sp], #16
+ 260:	d65f03c0 	ret
+
+0000000000000264 <_recomp_indirect_jump>:
+ 264:	a9be0be1 	stp	x1, x2, [sp, #-32]!
+ 268:	a90147e3 	stp	x3, x17, [sp, #16]
+ 26c:	90000001 	adrp	x1, 0 <lift_fast_diag_block>
+ 270:	91000021 	add	x1, x1, #0x0
+ 274:	88dffc22 	ldar	w2, [x1]
+ 278:	350004e2 	cbnz	w2, 314 <_recomp_indirect_jump+0xb0>
+ 27c:	90000001 	adrp	x1, 0 <recomp_sample_enabled>
+ 280:	91000021 	add	x1, x1, #0x0
+ 284:	88dffc22 	ldar	w2, [x1]
+ 288:	35000462 	cbnz	w2, 314 <_recomp_indirect_jump+0xb0>
+ 28c:	ca403011 	eor	x17, x0, x0, lsr #12
+ 290:	92402e31 	and	x17, x17, #0xfff
+ 294:	90000001 	adrp	x1, 0 <_recomp_indirect_call>
+ 298:	91000021 	add	x1, x1, #0x0
+ 29c:	8b111431 	add	x17, x1, x17, lsl #5
+ 2a0:	91004221 	add	x1, x17, #0x10
+ 2a4:	c8dffc22 	ldar	x2, [x1]
+ 2a8:	37000362 	tbnz	w2, #0, 314 <_recomp_indirect_jump+0xb0>
+ 2ac:	f9400223 	ldr	x3, [x17]
+ 2b0:	ca000063 	eor	x3, x3, x0
+ 2b4:	b5000303 	cbnz	x3, 314 <_recomp_indirect_jump+0xb0>
+ 2b8:	f9400630 	ldr	x16, [x17, #8]
+ 2bc:	d50339bf 	dmb	ishld
+ 2c0:	f9400023 	ldr	x3, [x1]
+ 2c4:	ca020063 	eor	x3, x3, x2
+ 2c8:	b5000263 	cbnz	x3, 314 <_recomp_indirect_jump+0xb0>
+ 2cc:	b4000250 	cbz	x16, 314 <_recomp_indirect_jump+0xb0>
+ 2d0:	d53bd061 	mrs	x1, tpidrro_el0
+ 2d4:	f940fc21 	ldr	x1, [x1, #504]
+ 2d8:	aa0103e2 	mov	x2, x1
+ 2dc:	91400042 	add	x2, x2, #0x0, lsl #12
+ 2e0:	91000042 	add	x2, x2, #0x0
+ 2e4:	b9400042 	ldr	w2, [x2]
+ 2e8:	35000102 	cbnz	w2, 308 <_recomp_indirect_jump+0xa4>
+ 2ec:	91400021 	add	x1, x1, #0x0, lsl #12
+ 2f0:	91000021 	add	x1, x1, #0x0
+ 2f4:	b9400022 	ldr	w2, [x1]
+ 2f8:	340000e2 	cbz	w2, 314 <_recomp_indirect_jump+0xb0>
+ 2fc:	51000442 	sub	w2, w2, #0x1
+ 300:	340000a2 	cbz	w2, 314 <_recomp_indirect_jump+0xb0>
+ 304:	b9000022 	str	w2, [x1]
+ 308:	a94147e3 	ldp	x3, x17, [sp, #16]
+ 30c:	a8c20be1 	ldp	x1, x2, [sp], #32
+ 310:	d61f0200 	br	x16
+ 314:	a94147e3 	ldp	x3, x17, [sp, #16]
+ 318:	a8c20be1 	ldp	x1, x2, [sp], #32
+ 31c:	d10983ff 	sub	sp, sp, #0x260
+ 320:	a9007bfd 	stp	x29, x30, [sp]
+ 324:	f9000be0 	str	x0, [sp, #16]
+ 328:	d53b4202 	mrs	x2, nzcv
+ 32c:	f9000fe2 	str	x2, [sp, #24]
+ 330:	a90227e8 	stp	x8, x9, [sp, #32]
+ 334:	a9032fea 	stp	x10, x11, [sp, #48]
+ 338:	a90437ec 	stp	x12, x13, [sp, #64]
+ 33c:	a9053fee 	stp	x14, x15, [sp, #80]
+ 340:	ad0307e0 	stp	q0, q1, [sp, #96]
+ 344:	ad040fe2 	stp	q2, q3, [sp, #128]
+ 348:	ad0517e4 	stp	q4, q5, [sp, #160]
+ 34c:	ad061fe6 	stp	q6, q7, [sp, #192]
+ 350:	ad0727e8 	stp	q8, q9, [sp, #224]
+ 354:	ad082fea 	stp	q10, q11, [sp, #256]
+ 358:	ad0937ec 	stp	q12, q13, [sp, #288]
+ 35c:	ad0a3fee 	stp	q14, q15, [sp, #320]
+ 360:	ad0b47f0 	stp	q16, q17, [sp, #352]
+ 364:	ad0c4ff2 	stp	q18, q19, [sp, #384]
+ 368:	ad0d57f4 	stp	q20, q21, [sp, #416]
+ 36c:	ad0e5ff6 	stp	q22, q23, [sp, #448]
+ 370:	ad0f67f8 	stp	q24, q25, [sp, #480]
+ 374:	ad106ffa 	stp	q26, q27, [sp, #512]
+ 378:	ad1177fc 	stp	q28, q29, [sp, #544]
+ 37c:	ad127ffe 	stp	q30, q31, [sp, #576]
+ 380:	94000000 	bl	0 <_recomp_guest_context_v2>
+ 384:	aa1003e4 	mov	x4, x16
+ 388:	f9400fe3 	ldr	x3, [sp, #24]
+ 38c:	f9019883 	str	x3, [x4, #816]
+ 390:	d35d7465 	ubfx	x5, x3, #29, #1
+ 394:	d24000a5 	eor	x5, x5, #0x1
+ 398:	39026085 	strb	w5, [x4, #152]
+ 39c:	d35e7865 	ubfx	x5, x3, #30, #1
+ 3a0:	39026485 	strb	w5, [x4, #153]
+ 3a4:	d35f7c65 	ubfx	x5, x3, #31, #1
+ 3a8:	39026885 	strb	w5, [x4, #154]
+ 3ac:	d35c7065 	ubfx	x5, x3, #28, #1
+ 3b0:	39026c85 	strb	w5, [x4, #155]
+ 3b4:	f9400be0 	ldr	x0, [sp, #16]
+ 3b8:	94000000 	bl	0 <lift_diag_block>
+ 3bc:	f9400be0 	ldr	x0, [sp, #16]
+ 3c0:	94000000 	bl	0 <recomp_lookup_guest>
+ 3c4:	aa0003f0 	mov	x16, x0
+ 3c8:	b40002d0 	cbz	x16, 420 <_recomp_indirect_jump+0x1bc>
+ 3cc:	f9400be3 	ldr	x3, [sp, #16]
+ 3d0:	ca433065 	eor	x5, x3, x3, lsr #12
+ 3d4:	92402ca5 	and	x5, x5, #0xfff
+ 3d8:	90000004 	adrp	x4, 0 <_recomp_indirect_call>
+ 3dc:	91000084 	add	x4, x4, #0x0
+ 3e0:	8b051484 	add	x4, x4, x5, lsl #5
+ 3e4:	91004085 	add	x5, x4, #0x10
+ 3e8:	c85ffca6 	ldaxr	x6, [x5]
+ 3ec:	37000186 	tbnz	w6, #0, 41c <_recomp_indirect_jump+0x1b8>
+ 3f0:	b10008df 	cmn	x6, #0x2
+ 3f4:	54000140 	b.eq	41c <_recomp_indirect_jump+0x1b8>  // b.none
+ 3f8:	910004c7 	add	x7, x6, #0x1
+ 3fc:	c8017ca7 	stxr	w1, x7, [x5]
+ 400:	35000101 	cbnz	w1, 420 <_recomp_indirect_jump+0x1bc>
+ 404:	d5033bbf 	dmb	ish
+ 408:	f9000083 	str	x3, [x4]
+ 40c:	f9000490 	str	x16, [x4, #8]
+ 410:	910008c6 	add	x6, x6, #0x2
+ 414:	c89ffca6 	stlr	x6, [x5]
+ 418:	14000002 	b	420 <_recomp_indirect_jump+0x1bc>
+ 41c:	d5033f5f 	clrex
+ 420:	f9400be3 	ldr	x3, [sp, #16]
+ 424:	d2a80011 	mov	x17, #0x40000000            	// #1073741824
+ 428:	eb11007f 	cmp	x3, x17
+ 42c:	9a9f37e1 	cset	x1, cs	// cs = hs, nlast
+ 430:	ad4307e0 	ldp	q0, q1, [sp, #96]
+ 434:	ad440fe2 	ldp	q2, q3, [sp, #128]
+ 438:	ad4517e4 	ldp	q4, q5, [sp, #160]
+ 43c:	ad461fe6 	ldp	q6, q7, [sp, #192]
+ 440:	ad4727e8 	ldp	q8, q9, [sp, #224]
+ 444:	ad482fea 	ldp	q10, q11, [sp, #256]
+ 448:	ad4937ec 	ldp	q12, q13, [sp, #288]
+ 44c:	ad4a3fee 	ldp	q14, q15, [sp, #320]
+ 450:	ad4b47f0 	ldp	q16, q17, [sp, #352]
+ 454:	ad4c4ff2 	ldp	q18, q19, [sp, #384]
+ 458:	ad4d57f4 	ldp	q20, q21, [sp, #416]
+ 45c:	ad4e5ff6 	ldp	q22, q23, [sp, #448]
+ 460:	ad4f67f8 	ldp	q24, q25, [sp, #480]
+ 464:	ad506ffa 	ldp	q26, q27, [sp, #512]
+ 468:	ad5177fc 	ldp	q28, q29, [sp, #544]
+ 46c:	ad527ffe 	ldp	q30, q31, [sp, #576]
+ 470:	a94227e8 	ldp	x8, x9, [sp, #32]
+ 474:	a9432fea 	ldp	x10, x11, [sp, #48]
+ 478:	a94437ec 	ldp	x12, x13, [sp, #64]
+ 47c:	a9453fee 	ldp	x14, x15, [sp, #80]
+ 480:	f9400be0 	ldr	x0, [sp, #16]
+ 484:	f9400fe2 	ldr	x2, [sp, #24]
+ 488:	d51b4202 	msr	nzcv, x2
+ 48c:	b50000b0 	cbnz	x16, 4a0 <_recomp_indirect_jump+0x23c>
+ 490:	b50000e1 	cbnz	x1, 4ac <_recomp_indirect_jump+0x248>
+ 494:	a9407bfd 	ldp	x29, x30, [sp]
+ 498:	910983ff 	add	sp, sp, #0x260
+ 49c:	14000000 	b	0 <_recomp_dispatch_external>
+ 4a0:	a9407bfd 	ldp	x29, x30, [sp]
+ 4a4:	910983ff 	add	sp, sp, #0x260
+ 4a8:	d61f0200 	br	x16
+ 4ac:	a9407bfd 	ldp	x29, x30, [sp]
+ 4b0:	910983ff 	add	sp, sp, #0x260
+ 4b4:	d61f0000 	br	x0

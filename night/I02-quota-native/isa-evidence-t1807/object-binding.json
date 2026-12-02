@@ -1,0 +1,67 @@
+{
+  "status": "PASS_OBJECT_ONLY",
+  "object_sha256": "d998b9a530500cf08f6f321d504ac58941bd8dab9c4aab1f3b4ebf0bd35e384e",
+  "receipt_sha256": "596594acbb0f3323af031dbeed33290814124cba4530af329332a3186ec46545",
+  "reused_ISA_sha256": "f938a4cebfdd960773cc38bd7ab1ce4dc41f35c1638c34545120730109dcddda",
+  "object_decoded_words": 302,
+  "text_bytes": 1208,
+  "parent_text_bytes": 1168,
+  "text_delta": 40,
+  "TLS_relocations": [
+    {
+      "offset": "0x78",
+      "type": 549,
+      "symbol": "lift_preemptive_mode",
+      "addend": 0
+    },
+    {
+      "offset": "0x7c",
+      "type": 551,
+      "symbol": "lift_preemptive_mode",
+      "addend": 0
+    },
+    {
+      "offset": "0x88",
+      "type": 549,
+      "symbol": "lift_quota_left",
+      "addend": 0
+    },
+    {
+      "offset": "0x8c",
+      "type": 551,
+      "symbol": "lift_quota_left",
+      "addend": 0
+    },
+    {
+      "offset": "0x2dc",
+      "type": 549,
+      "symbol": "lift_preemptive_mode",
+      "addend": 0
+    },
+    {
+      "offset": "0x2e0",
+      "type": 551,
+      "symbol": "lift_preemptive_mode",
+      "addend": 0
+    },
+    {
+      "offset": "0x2ec",
+      "type": 549,
+      "symbol": "lift_quota_left",
+      "addend": 0
+    },
+    {
+      "offset": "0x2f0",
+      "type": 551,
+      "symbol": "lift_quota_left",
+      "addend": 0
+    }
+  ],
+  "barrier_words": [
+    "0xd50339bf",
+    "0xd5033bbf",
+    "0xd50339bf",
+    "0xd5033bbf"
+  ],
+  "barriers_identical": true
+}

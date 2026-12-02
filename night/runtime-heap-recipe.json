@@ -1,0 +1,21 @@
+{
+  "task": "T1746 corregida por T1748",
+  "para": "Ejecutor 1",
+  "status": "DESCARTADA HIPOTESIS SPIN HEAP",
+  "delivery": "out/night-20261201/runtime-heap-recipe.json",
+  "conclusion": "El heap efectivo usa mutexLock de libnx con svcArbitrateLock; no proponer candidata heap por espera activa. CPU activa tiene prioridad #771.",
+  "evidence": [
+    "/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_sync.h:112",
+    "out\\physical-results-20261201\\game133\\me1\\runs\\0a0188029f3b5ef2f4e10a360d589b1f\\7a7e4fd66d944184f3c04e9f22eb0518\\t8-telemetry.log:5473",
+    "133 ELF mutexLock 0xacad500; svcArbitrateLock en 0xacad54c",
+    "133 ELF lift_heap_dispatch 0xa4dbe00 adquiere mutex en 0xa4dbe8c y lo libera en 0xa4dc0c8 antes de heap_notify_flush"
+  ],
+  "effective_heap_source": "/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_heap.c",
+  "source_sha256": "037168a9749e6e7d9811538332d44bd44020fcfb5e2c8f15010f3a34bf9b6de0",
+  "effective_object_sha256": "a09222b3b912c2925be053d3e11d059e335413bb2433c999308aa1f971eb3c4b",
+  "reentry": "lift_heap_top usa snapshot acquire; no tomar lock all?; notificaciones tras unlock.",
+  "lifetime": "Heap y mutex est?ticos; no acreditar quiescencia ni cierre completo.",
+  "historical_bank": "git 5f72c605e7c3971ad61b361ab24166351396688b:tests/lift_sync/run.py y subsystems.c (3 threads x 300; mutante retained-heap-top)",
+  "tests_executed": false,
+  "candidate": null
+}

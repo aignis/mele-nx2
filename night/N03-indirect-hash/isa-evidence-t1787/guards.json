@@ -1,0 +1,18 @@
+{
+  "address": "0xaf203e8",
+  "readonly_zero": true,
+  "proofs": [
+    {
+      "symbol": "__arm_za_disable",
+      "entry": "0xa4f69b0",
+      "guard_address": "0xaf203e8",
+      "branch_to_ret": "0xa4f69dc"
+    },
+    {
+      "symbol": "__arm_tpidr2_save",
+      "entry": "0xa4f69e0",
+      "guard_address": "0xaf203e8",
+      "branch_to_ret": "0xa4f6a64"
+    }
+  ]
+}

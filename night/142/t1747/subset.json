@@ -1,0 +1,38 @@
+{
+  "status": "SUBSET_GENERATED_NOT_DROP_IN",
+  "function": "0x7b330",
+  "blocks": 817,
+  "reference_function_sha256": "d71d8372fd78fe0333478f10dacc946a4ada1c0e5fab80bc1042235364ee89f2",
+  "generated_function_sha256": "ba5e0c206a57cbfa6eba57685039b0c371a998478880bf2810f3d9f223f1ca89",
+  "object_sha256": "d1f05dae32bfccbcfac57b97255426c2b4ba14ca05055b7c4a0571a6b40bb8ea",
+  "generator_input_sha256": "f0ebd7260812d4a0e9eab4b81b6c76ba2743bd320ee1803ff2f3b7f90aa6563a",
+  "known_sha256": "08be42a8b393cbbb9ae7e9b237ed9be4cf74a9b1ea794e64fbcc70ad13e271cc",
+  "counts_before": {
+    "dmb ish": 316,
+    "stlr": 316,
+    "dmb ishld": 463,
+    "ldapr": 463,
+    "ldaprb": 96
+  },
+  "counts_after": {
+    "dmb ishld": 1348,
+    "ldapr": 1348,
+    "dmb ish": 715,
+    "stlr": 715,
+    "ldaprb": 98
+  },
+  "pfaf_sequences_equal": true,
+  "pfaf_sequences": 0,
+  "pfaf_scope": "No PF/AF context sequence exists in this previously regenerated function; all other 133 objects unchanged, all 64910 global barriers retained as policy. No whole-corpus emission claim.",
+  "runtime_changed": false,
+  "corpus_objects_replaced": 0,
+  "compile_command": [
+    "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+    "-c",
+    "-mcpu=cortex-a78c+crypto",
+    "/mnt/v/masseffect/me1-sw2/out/night-20261201/142/t1747/function.elf.s",
+    "-o",
+    "/mnt/v/masseffect/me1-sw2/out/night-20261201/142/t1747/function.o"
+  ],
+  "scope": "one effective 133 function inherited from 127; no full corpus or profiler/source-object provenance claim; standalone function.o not a replacement for code_008.o"
+}

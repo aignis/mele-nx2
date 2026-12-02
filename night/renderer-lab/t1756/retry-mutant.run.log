@@ -1,0 +1,1 @@
+test: /tmp/me1-build/t1756-tests/retry-mutant/differential.cpp:21: void expect(unsigned int, unsigned int): Assertion `std::memcmp(cpu.data()+a,device.data()+a,n)==0' failed.

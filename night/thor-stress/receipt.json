@@ -1,0 +1,37 @@
+{
+  "task": "T1757",
+  "status": "UNAVAILABLE_NO_ADB_DEVICE",
+  "utc": "2026-12-01T23:30:53.402652+00:00",
+  "device": {
+    "historical_serial": "ff1a3e43",
+    "observed_devices": []
+  },
+  "commands": [
+    {
+      "command": [
+        "C:\\Users\\halco\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+        "devices",
+        "-l"
+      ],
+      "rc": 0,
+      "stdout": "List of devices attached\n\n",
+      "stderr": ""
+    }
+  ],
+  "hashes": {
+    "out\\t976\\PROTOCOL.txt": "7aa87672e4b9f030250e269b1b8f37c27153c5149dd9ad602bcb0f7b0506e1c6",
+    "out\\t976\\protocol.json": "3886caa97b5ec4b6722e997e16a9baef41e7a594d906b65577e282679cae9d5f",
+    "adb.exe": "56656270da132f44e9cb4fb86a12ba965635c80423d43dcdd944d9fec4ab4622"
+  },
+  "results": [
+    {
+      "physical_stress": "NOT_RUN",
+      "reason": "Existing adb devices -l returned rc=0 and empty device list; historical Thor ff1a3e43 not connected."
+    }
+  ],
+  "limits": [
+    "No CPU gain calibration; no FPS inference; no game execution, installation, root or clock changes.",
+    "Control/variants not executed; concurrency, exclusivity, thermal state and ARM ordering not measured."
+  ],
+  "utc_end": "2026-12-01T23:31:13.430100+00:00"
+}

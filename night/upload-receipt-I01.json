@@ -1,0 +1,14 @@
+{
+  "host": "192.168.1.36",
+  "port": 5000,
+  "source": "/mnt/v/masseffect/me1-sw2/out/night-20261201/I01-dispatch-control/I01-dispatch-control-ME1.nro",
+  "remote": "/switch/I01-dispatch-control-ME1.nro",
+  "t_start": "2026-12-02T01:33:48.024237+00:00",
+  "t_end": "2026-12-02T01:34:31.469308+00:00",
+  "elapsed_s": 43.43813094299912,
+  "bytes": 190664760,
+  "remote_size": 190664760,
+  "mbps": 4.186001577608565,
+  "sha256": "07be2272ea3355f0d38bccc363c0af52dfd1c3d84a0559617fda49ca3fbc9e54",
+  "verification": true
+}

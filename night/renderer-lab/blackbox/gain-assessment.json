@@ -1,0 +1,116 @@
+{
+  "delivery": "out/night-20261201/renderer-lab/blackbox/gain-assessment.json",
+  "task": "T1773",
+  "verdict": "UNKNOWN",
+  "gate_5pct_accredited": false,
+  "expected_Switch_FPS_gain_percent": null,
+  "range": {
+    "lower": null,
+    "upper": null,
+    "unit": "percent FPS",
+    "reason": "No defensible numerical interval; no measured Switch marginal diagnostic cost, operation mix, or critical-path sensitivity. Even nonnegative net frame savings is not proved."
+  },
+  "inputs": {
+    "out\\night-20261201\\renderer-lab\\blackbox\\compose-recipe.json": "d082c34805e0b823ef13a0c25967c17f075eee409062ff5cb67fdfff20ad0222",
+    "out\\night-20261201\\renderer-lab\\blackbox\\tests\\costs.json": "7edb44fe7a00f10c6bd78ec36dde14fb1bf21db045489c40dfd0dddf573ccb1e"
+  },
+  "physical_evidence": [
+    {
+      "run": "7a7e4fd66d944184f3c04e9f22eb0518",
+      "telemetry": "out\\physical-results-20261201\\game133\\me1\\runs\\0a0188029f3b5ef2f4e10a360d589b1f\\7a7e4fd66d944184f3c04e9f22eb0518\\t8-telemetry.log",
+      "telemetry_sha256": "dcfd29039e6dc3a3edeb054dbd684ba34c70b4ba9f790fca923249acb7b1f1f9",
+      "T633_samples": 213,
+      "T633_first": {
+        "line": 34,
+        "draw": 1,
+        "timestamp_ns": 108462647904
+      },
+      "T633_last": {
+        "line": 6480,
+        "draw": 889344,
+        "timestamp_ns": 643738540864
+      },
+      "binary": "out\\physical-results-20261201\\game133\\me1\\runs\\0a0188029f3b5ef2f4e10a360d589b1f\\7a7e4fd66d944184f3c04e9f22eb0518\\candidate116-blackbox.bin",
+      "binary_bytes": 0,
+      "status_bytes": 0,
+      "compatible_removed_operation_counts": null,
+      "reason": "T633 graphics resolution samples do not count compute Capture, per-region commands, lifetime events, observations or rendering attachment records. Audio records/dispatch_ns are unrelated. Empty dump is not zero operations."
+    },
+    {
+      "run": "1e8ea1ab6617399f7f00cd12876aad80",
+      "telemetry": "out\\physical-results-20261201\\game133\\me1\\runs\\0a0188029f3b5ef2f4e10a360d589b1f\\1e8ea1ab6617399f7f00cd12876aad80\\t8-telemetry.log",
+      "telemetry_sha256": "dc5703e50f70d31c1b3d657e3f5b53e0ef241c840ac2577a6efa4551439db4e7",
+      "T633_samples": 80,
+      "T633_first": {
+        "line": 121,
+        "draw": 1,
+        "timestamp_ns": 727726750112
+      },
+      "T633_last": {
+        "line": 3227,
+        "draw": 352768,
+        "timestamp_ns": 990597760864
+      },
+      "binary": "out\\physical-results-20261201\\game133\\me1\\runs\\0a0188029f3b5ef2f4e10a360d589b1f\\1e8ea1ab6617399f7f00cd12876aad80\\candidate116-blackbox.bin",
+      "binary_bytes": 0,
+      "status_bytes": 0,
+      "compatible_removed_operation_counts": null,
+      "reason": "T633 graphics resolution samples do not count compute Capture, per-region commands, lifetime events, observations or rendering attachment records. Audio records/dispatch_ns are unrelated. Empty dump is not zero operations."
+    }
+  ],
+  "host_bank": {
+    "iterations": 10000,
+    "workload": "One compute Capture with eight descriptor bindings plus copyBuffer, Life and Observed per iteration; Vulkan argument double.",
+    "candidate_OFF_median_ns_per_bundle": 4229.0466,
+    "candidate_ON_median_ns_per_bundle": 1.7205,
+    "OFF_observed_ns_per_bundle_range": [
+      4056.005,
+      4598.2425
+    ],
+    "ON_observed_ns_per_bundle_range": [
+      1.7105,
+      1.7868
+    ],
+    "conversion_to_Switch": null,
+    "interpretation": "Functional/local host reduction only. Not a calibrated per-draw cost; retained registry creates/locking and GPU/flush not represented by real workload. No host or QEMU time becomes Switch FPS."
+  },
+  "formula": {
+    "local_work": "S_cpu(W) = sum_k N_k(W) * (c_OFF_k_Switch - c_ON_k_Switch), with disjoint categories or inclusive bundles to avoid double counting.",
+    "categories": [
+      "compute capture by binding/push/registry mix",
+      "command diagnostic packing by operation and region count",
+      "rendering attachment recording",
+      "life event recording",
+      "observations",
+      "retained checks and registry effects included in net delta"
+    ],
+    "frame_gain": "For matched W with equal completed frames: delta_t_frame = (wall_OFF - wall_ON)/frames; gain_percent = 100*(mean_frame_OFF/mean_frame_ON - 1).",
+    "conditional_model": "If s is a measured fraction of baseline critical frame time actually removed, gain=100*s/(1-s). CPU work saved is not s unless critical-path projection is established.",
+    "five_percent": "5 percent FPS gain would require s >= 1 - 1/1.05 = 0.047619 under that model; this is algebra, not evidence that Blackbox reaches it."
+  },
+  "assumptions": [
+    "Same scene/workload, frame count, physical clocks (CPU 998 MHz), build lineage and only Blackbox option changed.",
+    "No resource/recovery/rendering regressions and equivalent workload on OFF/ON transitions.",
+    "Do not sum overlapping per-command and ring costs, or treat sum CPU time across threads as frame wall time."
+  ],
+  "excluded_proxies": [
+    "bytes_hashed and buffer/upload sizes",
+    "whole R_ns renderer time or R_ns minus scan_ns",
+    "T633 draw counter as synthetic bundle count",
+    "LIFT_AUDIO_TIMING dispatch_ns",
+    "host benchmark percentages or compilation durations"
+  ],
+  "minimum_measurement": {
+    "to_decide_gain": "Use existing laboratory option in matched same-scene physical OFF/ON/OFF windows (60 s steady state each), with completed frames and elapsed wall time, constant clocks and repeat enough to report dispersion; exclude idle-boundary transition cost from steady state and report separately. No new instrumentation required if existing logs provide these endpoints.",
+    "to_attribute": "For an operation-based prediction additionally need physical deltas N_k by disjoint operation/mix and Switch marginal costs for matching categories. Nonempty ring headers alone give lifetime attempted totals, not same-window mix, and capacity/drops must be respected.",
+    "fallback": "If existing telemetry cannot isolate comparable windows or option epochs, keep UNKNOWN; measuring renderer totals alone cannot fix attribution."
+  },
+  "source_references": [
+    "scripts/t1743_blackbox/bench.cpp:17-21",
+    "scripts/t1743_blackbox/generated/b3813826f23b3877/capture116.h:7-33",
+    "scripts/t1743_blackbox/generated/4918a85cdc460601/commands116.h:13-57",
+    "scripts/t1743_blackbox/generated/cd949cbc23fcff4e/blackbox116.h:27-33,54-55,91-93,135",
+    "scripts/t1743_blackbox/generated/1b83dd07496f8033/vk_rasterizer.cpp:413,457,1015"
+  ],
+  "work_performed": "Read existing artifacts and physical logs; wrote only requested assessment. No implementation, compilation, new instrumentation, tests or FTP. No external code recommendation."
+}

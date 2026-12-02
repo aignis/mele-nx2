@@ -1,0 +1,694 @@
+{
+  "task": "T1880",
+  "utc": "2026-12-02T05:53:50.252635+00:00",
+  "status": "PASS_ISOLATED_TRACE_MODEL_ONLY",
+  "global_pass": false,
+  "input": {
+    "path": "out/night-20261201/tso-diamond-contract.json",
+    "sha256": "5365c13cec3f572633cab249c2ef428de6b38b3a62af1fc38883faba1d3dfa3d",
+    "effective_ELF133_sha256": "3105188b5f63864de1a4ab35ffe84c190edc41bee8173031e21a6492e17404a6"
+  },
+  "scope": "No corpus/runtime edits, compilation, link, NRO, FTP or physical performance inference. 64910 PF/AF barriers and all unrelated primitives unchanged by scope.",
+  "cfg": {
+    "reused": "T1879 control_work_options[0] and emitter-reference orderedAccess lines364-372",
+    "original": [
+      "P: ADD x7,x16,#N-1; EOR x7,x7,x16; TBZ w7,#4,F",
+      "S: original fenced access; B J",
+      "F: ADD x7,x28,x16; original ordered access; optional sign extension",
+      "J: original continuation"
+    ],
+    "candidate": [
+      "P: same ADD/EOR; TBNZ w7,#4,S",
+      "F: same host ADD and ordered access/extension",
+      "J: original continuation, immediately after F",
+      "S: out of line, same fenced access; B J"
+    ],
+    "placement": "S is after an existing non-fallthrough terminator, or in a dedicated cold section. Never append S directly at J or insert it into an otherwise live fallthrough. Keep J adjacent to F. B J is on slow path only; no new unconditional branch on fast path.",
+    "instruction_effect": "Fast: TBZ taken becomes TBNZ not taken, remaining instructions same. Slow: TBZ not taken + B J becomes TBNZ taken + B J. Island adds only slow B hops. Static layout and cache effects unknown.",
+    "fast_branch_histogram": {
+      "[('tbnz', False)]": 112320
+    },
+    "slow_branch_histogram": {
+      "[('tbnz', True), ('b', True)]": 25920
+    }
+  },
+  "semantics": {
+    "shapes": [
+      [
+        "load",
+        2,
+        false,
+        32
+      ],
+      [
+        "load",
+        2,
+        true,
+        32
+      ],
+      [
+        "load",
+        2,
+        true,
+        64
+      ],
+      [
+        "load",
+        4,
+        false,
+        32
+      ],
+      [
+        "load",
+        4,
+        true,
+        64
+      ],
+      [
+        "load",
+        8,
+        false,
+        64
+      ],
+      [
+        "store",
+        2,
+        false,
+        32
+      ],
+      [
+        "store",
+        4,
+        false,
+        32
+      ],
+      [
+        "store",
+        8,
+        false,
+        64
+      ]
+    ],
+    "slow_load": "Exact original signed/unsigned LDR of N bytes, DMB ISHLD afterwards",
+    "slow_store": "DMB ISH before exact STR of N bytes",
+    "fast": "ADD host; exact LDAPR/H or STLR/H with original data register and width, original SXTH W/X or SXTW X as required",
+    "nzcv": "ADD and EOR non-S, TBZ/TBNZ and B preserve NZCV. All 16 NZCV combinations explicitly swept.",
+    "scratch": "x7 remains host pointer on fast path, ADD/EOR result on slow path, including memory-fault prefix. Do not normalize scratch at join; loads overwriting x16 tested. No scratch veneers/calls permitted.",
+    "condition": "Same guest VA bit4 test recomputed every access. No cached guard, no specialization, no privacy claim.",
+    "alignment": "All 16 arena base residues covered: aligned0 and misaligned1..15. Equality holds even where inherited predicate is unsafe for host crossing. Model equivalence does not repair/prove inherited alignment contract.",
+    "faults": "Abstract injected memory fault compares prior trace and registers; future bank must preserve exact host-PC mapping and exception/resume metadata. Symbolic fault is not an ARM fault proof."
+  },
+  "model": {
+    "equivalence_cases": 276480,
+    "nzcv_extra_cases": 4608,
+    "island_equivalence_cases": 276480,
+    "mapped_instruction_interior_cases": 1008,
+    "by_shape": {
+      "('load', 2, False, 32)": 30720,
+      "('load', 2, True, 32)": 30720,
+      "('load', 2, True, 64)": 30720,
+      "('load', 4, False, 32)": 30720,
+      "('load', 4, True, 64)": 30720,
+      "('load', 8, False, 64)": 30720,
+      "('store', 2, False, 32)": 30720,
+      "('store', 4, False, 32)": 30720,
+      "('store', 8, False, 64)": 30720
+    },
+    "trace_result_sha256": "31869350536abf8dd22efe1fadeec9c44d49fba3d52d2fc3549d99165a39ec0c",
+    "residues": "all0..31 (both bit4 phases), hence all mod16; high0,0x123456780000,2^64-32 including ADD wrap; arena residues0..15",
+    "values": "zero, all ones, sign bit, signbit-1, mixed bits; rd14 and rd16; success and fault",
+    "trace_comparison": "Exact primitive identity,width,address,data register,fence order; result registers including x7/x16/x28, NZCV, written bytes and fault prefix. Memory reads are supplied observations, not concurrent-memory simulation."
+  },
+  "layout_contract": {
+    "TSTBR14": "byte delta target-PC must be divisible by4 and in [-32768,32764]. Decode final instruction and compare intended label after all relaxation/alignment. Never truncate.",
+    "JUMP26": "B byte delta in [-134217728,134217724], divisible by4. No BL, x16/x17 veneers, ADRP or literal loads replacing it without separate proof.",
+    "island_rule": [
+      "First try direct S within TSTBR14 range at an unreachable-by-fallthrough gap.",
+      "Otherwise place unique per-site I: B S in such a gap within range of P; S keeps exact primitives and B J.",
+      "Every hop and return must satisfy JUMP26. If no single-hop B works, only preallocated no-fallthrough B-chain nodes with each hop verified; otherwise leave original diamond unchanged.",
+      "Reserve gaps before emission; recompute final addresses to fixed point including all pool/alignment growth; revalidate every edge, no islands on any fast fallthrough. Do not assume one island per32KiB is sufficient: verify each actual site.",
+      "If capacity, entry mapping, fault/unwind ranges or range proof fails, retain original site. No forced inline skip branch."
+    ],
+    "example": {
+      "P": 65536,
+      "F": 65540,
+      "J": 65552,
+      "I": 94208,
+      "S": 2162688
+    },
+    "boundary_tests": [
+      {
+        "delta": -32772,
+        "accepted": false
+      },
+      {
+        "delta": -32768,
+        "accepted": true
+      },
+      {
+        "delta": -4,
+        "accepted": true
+      },
+      {
+        "delta": 0,
+        "accepted": true
+      },
+      {
+        "delta": 4,
+        "accepted": true
+      },
+      {
+        "delta": 32764,
+        "accepted": true
+      },
+      {
+        "delta": 32768,
+        "accepted": false
+      },
+      {
+        "delta": 2,
+        "accepted": false
+      }
+    ],
+    "relocations": "Move at generator/CFG level with unique labels per site. Rebind local labels and R_AARCH64_TSTBR14/JUMP26 if emitted; assembler-resolved edges also decoded. Recalculate all moved PC-relative ADR/ADRP/LD literal/branch references and incoming references, symbol sizes and unwind/exception/fault/debug ranges. Raw TBZ bit24 xor alone leaves the wrong target; not a binary patch recipe."
+  },
+  "entries": {
+    "rule": "Default eligibility requires no unknown incoming edge to moved interiors. Enumerate direct relocations, function/address-taken targets, indirect dispatch tables, exception and scheduler resume PCs. Unknown indirect/resume entry => retain original. For approved interior entries map every original instruction boundary to the identical operation with its incoming register state, including slow B join and sign-extension entry, without rerunning the predicate or an earlier access.",
+    "counterexample": {
+      "old_F_entry": {
+        "regs": {
+          "7": 1048576,
+          "16": 0,
+          "28": 1048576,
+          "14": 48879
+        },
+        "nzcv": 0,
+        "trace": [
+          [
+            "LDAPR",
+            2,
+            1048576,
+            14
+          ]
+        ],
+        "writes": [],
+        "fault": false
+      },
+      "wrong_old_offset_entry": {
+        "regs": {
+          "7": 4660,
+          "16": 0,
+          "28": 1048576,
+          "14": 48879
+        },
+        "nzcv": 0,
+        "trace": [
+          [
+            "LDR",
+            2,
+            1048576,
+            14
+          ],
+          [
+            "DMB",
+            "ishld"
+          ]
+        ],
+        "writes": [],
+        "fault": false
+      }
+    },
+    "proof_status": "Abstract per-operation entry map checked for every instruction slot with arbitrary scratch0/16/0xdead, rd14/16 and faults; this assumes retargeting. No real-site entry certificate; none of1474760 sites approved for rewriting."
+  },
+  "mutants": {
+    "nzcv": {
+      "shape": [
+        "load",
+        2,
+        false,
+        32
+      ],
+      "address": "0x0",
+      "arena": "0x100000",
+      "value": "0x0",
+      "nzcv": 0,
+      "rd": 14,
+      "fault_injected": false,
+      "reference": {
+        "regs": {
+          "7": 1048576,
+          "16": 0,
+          "28": 1048576,
+          "14": 0
+        },
+        "nzcv": 0,
+        "trace": [
+          [
+            "LDAPR",
+            2,
+            1048576,
+            14
+          ]
+        ],
+        "writes": [],
+        "fault": false
+      },
+      "mutant": {
+        "regs": {
+          "7": 1048576,
+          "16": 0,
+          "28": 1048576,
+          "14": 0
+        },
+        "nzcv": 4,
+        "trace": [
+          [
+            "LDAPR",
+            2,
+            1048576,
+            14
+          ]
+        ],
+        "writes": [],
+        "fault": false
+      }
+    },
+    "wrong_polarity": {
+      "shape": [
+        "load",
+        2,
+        false,
+        32
+      ],
+      "address": "0x0",
+      "arena": "0x100000",
+      "value": "0x0",
+      "nzcv": 0,
+      "rd": 14,
+      "fault_injected": false,
+      "reference": {
+        "regs": {
+          "7": 1048576,
+          "16": 0,
+          "28": 1048576,
+          "14": 0
+        },
+        "nzcv": 0,
+        "trace": [
+          [
+            "LDAPR",
+            2,
+            1048576,
+            14
+          ]
+        ],
+        "writes": [],
+        "fault": false
+      },
+      "mutant": {
+        "regs": {
+          "7": 1,
+          "16": 0,
+          "28": 1048576,
+          "14": 0
+        },
+        "nzcv": 0,
+        "trace": [
+          [
+            "LDR",
+            2,
+            1048576,
+            14
+          ],
+          [
+            "DMB",
+            "ishld"
+          ]
+        ],
+        "writes": [],
+        "fault": false
+      }
+    },
+    "inline_swap": {
+      "shape": [
+        "load",
+        2,
+        false,
+        32
+      ],
+      "address": "0x0",
+      "arena": "0x100000",
+      "value": "0x0",
+      "nzcv": 0,
+      "rd": 14,
+      "fault_injected": false,
+      "reference": {
+        "regs": {
+          "7": 1048576,
+          "16": 0,
+          "28": 1048576,
+          "14": 0
+        },
+        "nzcv": 0,
+        "trace": [
+          [
+            "LDAPR",
+            2,
+            1048576,
+            14
+          ]
+        ],
+        "writes": [],
+        "fault": false
+      },
+      "mutant": {
+        "regs": {
+          "7": 1048576,
+          "16": 0,
+          "28": 1048576,
+          "14": 0
+        },
+        "nzcv": 0,
+        "trace": [
+          [
+            "LDAPR",
+            2,
+            1048576,
+            14
+          ],
+          [
+            "LDR",
+            2,
+            1048576,
+            14
+          ],
+          [
+            "DMB",
+            "ishld"
+          ]
+        ],
+        "writes": [],
+        "fault": false
+      }
+    },
+    "host_guard": {
+      "shape": [
+        "load",
+        2,
+        false,
+        32
+      ],
+      "address": "0x0",
+      "arena": "0x10000f",
+      "value": "0x0",
+      "nzcv": 0,
+      "rd": 14,
+      "fault_injected": false,
+      "reference": {
+        "regs": {
+          "7": 1048591,
+          "16": 0,
+          "28": 1048591,
+          "14": 0
+        },
+        "nzcv": 0,
+        "trace": [
+          [
+            "LDAPR",
+            2,
+            1048591,
+            14
+          ]
+        ],
+        "writes": [],
+        "fault": false
+      },
+      "mutant": {
+        "regs": {
+          "7": 31,
+          "16": 0,
+          "28": 1048591,
+          "14": 0
+        },
+        "nzcv": 0,
+        "trace": [
+          [
+            "LDR",
+            2,
+            1048591,
+            14
+          ],
+          [
+            "DMB",
+            "ishld"
+          ]
+        ],
+        "writes": [],
+        "fault": false
+      }
+    },
+    "lost_fence": {
+      "shape": [
+        "load",
+        2,
+        false,
+        32
+      ],
+      "address": "0xf",
+      "arena": "0x100000",
+      "value": "0x0",
+      "nzcv": 15,
+      "rd": 14,
+      "fault_injected": false,
+      "reference": {
+        "regs": {
+          "7": 31,
+          "16": 15,
+          "28": 1048576,
+          "14": 0
+        },
+        "nzcv": 15,
+        "trace": [
+          [
+            "LDR",
+            2,
+            1048591,
+            14
+          ],
+          [
+            "DMB",
+            "ishld"
+          ]
+        ],
+        "writes": [],
+        "fault": false
+      },
+      "mutant": {
+        "regs": {
+          "7": 31,
+          "16": 15,
+          "28": 1048576,
+          "14": 0
+        },
+        "nzcv": 15,
+        "trace": [
+          [
+            "LDR",
+            2,
+            1048591,
+            14
+          ]
+        ],
+        "writes": [],
+        "fault": false
+      }
+    },
+    "scratch": {
+      "shape": [
+        "load",
+        2,
+        false,
+        32
+      ],
+      "address": "0xf",
+      "arena": "0x100000",
+      "value": "0x0",
+      "nzcv": 15,
+      "rd": 14,
+      "fault_injected": false,
+      "reference": {
+        "regs": {
+          "7": 31,
+          "16": 15,
+          "28": 1048576,
+          "14": 0
+        },
+        "nzcv": 15,
+        "trace": [
+          [
+            "LDR",
+            2,
+            1048591,
+            14
+          ],
+          [
+            "DMB",
+            "ishld"
+          ]
+        ],
+        "writes": [],
+        "fault": false
+      },
+      "mutant": {
+        "regs": {
+          "7": 1048591,
+          "16": 15,
+          "28": 1048576,
+          "14": 0
+        },
+        "nzcv": 15,
+        "trace": [
+          [
+            "LDR",
+            2,
+            1048591,
+            14
+          ],
+          [
+            "DMB",
+            "ishld"
+          ]
+        ],
+        "writes": [],
+        "fault": false
+      }
+    },
+    "wrong_join": {
+      "shape": [
+        "load",
+        2,
+        false,
+        32
+      ],
+      "address": "0xf",
+      "arena": "0x100000",
+      "value": "0x0",
+      "nzcv": 15,
+      "rd": 14,
+      "fault_injected": false,
+      "reference": {
+        "regs": {
+          "7": 31,
+          "16": 15,
+          "28": 1048576,
+          "14": 0
+        },
+        "nzcv": 15,
+        "trace": [
+          [
+            "LDR",
+            2,
+            1048591,
+            14
+          ],
+          [
+            "DMB",
+            "ishld"
+          ]
+        ],
+        "writes": [],
+        "fault": false
+      },
+      "mutant": {
+        "regs": {
+          "7": 1048591,
+          "16": 15,
+          "28": 1048576,
+          "14": 0
+        },
+        "nzcv": 15,
+        "trace": [
+          [
+            "LDR",
+            2,
+            1048591,
+            14
+          ],
+          [
+            "DMB",
+            "ishld"
+          ],
+          [
+            "LDAPR",
+            2,
+            1048591,
+            14
+          ]
+        ],
+        "writes": [],
+        "fault": false
+      }
+    },
+    "lost_sign": {
+      "shape": [
+        "load",
+        2,
+        true,
+        32
+      ],
+      "address": "0x0",
+      "arena": "0x100000",
+      "value": "0xffff",
+      "nzcv": 1,
+      "rd": 14,
+      "fault_injected": false,
+      "reference": {
+        "regs": {
+          "7": 1048576,
+          "16": 0,
+          "28": 1048576,
+          "14": 4294967295
+        },
+        "nzcv": 1,
+        "trace": [
+          [
+            "LDAPR",
+            2,
+            1048576,
+            14
+          ]
+        ],
+        "writes": [],
+        "fault": false
+      },
+      "mutant": {
+        "regs": {
+          "7": 1048576,
+          "16": 0,
+          "28": 1048576,
+          "14": 65535
+        },
+        "nzcv": 1,
+        "trace": [
+          [
+            "LDAPR",
+            2,
+            1048576,
+            14
+          ]
+        ],
+        "writes": [],
+        "fault": false
+      }
+    }
+  },
+  "future_bank_gate": [
+    "Independent ISA decode for all six widths/directions plus signed half W/X and signed word X; exact input/output liveness and every entry mapped or rejected.",
+    "Generate and independently validate final full CFG/relocations, direct and indirect/resume entries, ranges, island fallthrough exclusion, fault-PC mapping, unwind ranges and unchanged unrelated barriers.",
+    "Run paired emitted-code bank with actual bytes and scratch/NZCV captures: exhaustive residues, both arena alignment classes, wrap traps, data-register aliases, random values, injected faults, callbacks/reentry/resume states. No guest-wrap host dereference without a safe arena/trap harness.",
+    "Reject mutants here plus missing return, wrong TSTBR14 displacement, accidental fallthrough into an island and incomplete interior entry maps.",
+    "Shared-memory ordering/atomicity/fault litmus on target ISA and supported features; symbolic identical traces do not constitute an ARM memory proof.",
+    "Only then consider isolated implementation; physical branch frequency and measurements required for any speed claim."
+  ],
+  "decision": "Retain design for a future isolated emitted-code bank; production transformation blocked by actual-site CFG/entry/relocation/fault mapping evidence. No global PASS or claimed gain."
+}

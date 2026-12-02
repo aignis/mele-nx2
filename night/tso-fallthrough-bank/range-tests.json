@@ -1,0 +1,125 @@
+{
+  "status": "PASS_REAL_LINK_RELOCATIONS",
+  "sources": {
+    "range-a.S": "078048f74b560ba456d24dead32572bbfdb350926965e95bd7fbf2ff642c0bf6",
+    "range-b.S": "0feee626f8372ffa5383a3a4a369aaf59a1ca7119374eaea011caf65f53d9ff1",
+    "range--32772.ld": "dcb6808d1011188ad72e72b39aa9c796430b6c5f9eb5871f2f5fa2686fa9d457",
+    "range--32768.ld": "49e6f1487e3cbe1d8c03931a97c9628d8c1b59c0e80864ef580885ead7557a9c",
+    "range-32764.ld": "05040e092cc0fe16701da8ebb5ca4cdbd7d51642497abd12b6935606cbb994af",
+    "range-32768.ld": "19f41e431cf2cba7a466c7637e4cbf5cd584335317b4ddffe57b0356ecce3b10",
+    "range-2.ld": "4a6aae339a59c721d4da263be9e74558db6d1d4954ae9a7cad4b0d642969910b"
+  },
+  "source_commit": "5a86831225cc101d9de18bcd2e21d86b4ea11a2c",
+  "compile_commands": [
+    [
+      "aarch64-linux-gnu-gcc",
+      "-c",
+      "/mnt/v/masseffect/me1-sw2/out/night-20261201/tso-fallthrough-bank/range-a.S",
+      "-o",
+      "/tmp/me1-build/t1881/range-a.o"
+    ],
+    [
+      "aarch64-linux-gnu-gcc",
+      "-c",
+      "/mnt/v/masseffect/me1-sw2/out/night-20261201/tso-fallthrough-bank/range-b.S",
+      "-o",
+      "/tmp/me1-build/t1881/range-b.o"
+    ]
+  ],
+  "objects": {
+    "a": "e3d21fbe01fe227e831727185e928bddba4743642fd2db0ddaaa9e11f55c28cf",
+    "b": "84a87e3f495361114066b85bb982fcbefd4897c07e9924453a030a0d683cafe9"
+  },
+  "results": [
+    {
+      "delta": -32772,
+      "accepted": false,
+      "command": [
+        "aarch64-linux-gnu-ld",
+        "-T",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/tso-fallthrough-bank/range--32772.ld",
+        "/tmp/me1-build/t1881/range-a.o",
+        "/tmp/me1-build/t1881/range-b.o",
+        "-o",
+        "/tmp/me1-build/t1881/range--32772.elf"
+      ],
+      "rc": 1,
+      "diagnostic": "/tmp/me1-build/t1881/range-a.o: in function `branch_site':\n(.text.a+0x4): relocation truncated to fit: R_AARCH64_TSTBR14 against symbol `target' defined in .text.b section in /tmp/me1-build/t1881/range-b.o\n",
+      "source_commit": "5a86831225cc101d9de18bcd2e21d86b4ea11a2c"
+    },
+    {
+      "delta": -32768,
+      "accepted": true,
+      "command": [
+        "aarch64-linux-gnu-ld",
+        "-T",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/tso-fallthrough-bank/range--32768.ld",
+        "/tmp/me1-build/t1881/range-a.o",
+        "/tmp/me1-build/t1881/range-b.o",
+        "-o",
+        "/tmp/me1-build/t1881/range--32768.elf"
+      ],
+      "rc": 0,
+      "diagnostic": "",
+      "source_commit": "5a86831225cc101d9de18bcd2e21d86b4ea11a2c",
+      "taken_execution_exit": 0,
+      "elf_sha256": "199653465aac53cd131dfc3f07f552c147dceab78664706b0888c88e71a5861d"
+    },
+    {
+      "delta": 32764,
+      "accepted": true,
+      "command": [
+        "aarch64-linux-gnu-ld",
+        "-T",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/tso-fallthrough-bank/range-32764.ld",
+        "/tmp/me1-build/t1881/range-a.o",
+        "/tmp/me1-build/t1881/range-b.o",
+        "-o",
+        "/tmp/me1-build/t1881/range-32764.elf"
+      ],
+      "rc": 0,
+      "diagnostic": "",
+      "source_commit": "5a86831225cc101d9de18bcd2e21d86b4ea11a2c",
+      "taken_execution_exit": 0,
+      "elf_sha256": "d0de48cfd568eed00e832a0969897f9f2fd01be81c7a0a5360b356fc5f5eb45d"
+    },
+    {
+      "delta": 32768,
+      "accepted": false,
+      "command": [
+        "aarch64-linux-gnu-ld",
+        "-T",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/tso-fallthrough-bank/range-32768.ld",
+        "/tmp/me1-build/t1881/range-a.o",
+        "/tmp/me1-build/t1881/range-b.o",
+        "-o",
+        "/tmp/me1-build/t1881/range-32768.elf"
+      ],
+      "rc": 1,
+      "diagnostic": "/tmp/me1-build/t1881/range-a.o: in function `branch_site':\n(.text.a+0x4): relocation truncated to fit: R_AARCH64_TSTBR14 against symbol `target' defined in .text.b section in /tmp/me1-build/t1881/range-b.o\n",
+      "source_commit": "5a86831225cc101d9de18bcd2e21d86b4ea11a2c"
+    },
+    {
+      "delta": 2,
+      "accepted": false,
+      "command": [
+        "aarch64-linux-gnu-ld",
+        "-T",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/tso-fallthrough-bank/range-2.ld",
+        "/tmp/me1-build/t1881/range-a.o",
+        "-o",
+        "/tmp/me1-build/t1881/range-2.elf"
+      ],
+      "rc": 0,
+      "diagnostic": "",
+      "source_commit": "5a86831225cc101d9de18bcd2e21d86b4ea11a2c",
+      "linker_accepted": true,
+      "independent_checker_accepted": false,
+      "intended_target": 131078,
+      "decoded_target": 131076,
+      "executed": false,
+      "reason": "Unaligned absolute target silently truncated to self-loop; final target equality/alignment gate rejects"
+    }
+  ],
+  "island_capacity": "Concrete bank has72 certified test/return edges and36 island hops; no proof of available island gaps in real corpus."
+}

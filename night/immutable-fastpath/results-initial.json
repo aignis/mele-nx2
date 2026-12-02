@@ -1,0 +1,307 @@
+{
+  "task": "T1792",
+  "commit": "74d0f4a263d0b2b12fa555a62423cac0048775b6",
+  "tests": [
+    {
+      "name": "compile-dispatch_gen.o",
+      "command": [
+        "/usr/bin/python3",
+        "/mnt/v/masseffect/wt-e1-native-compose/scripts/compile_with_receipt.py",
+        "--object",
+        "/tmp/me1-build/t1792/dispatch_gen.o",
+        "--output-receipt",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath/dispatch_gen.o.receipt.json",
+        "--source-repo",
+        "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869",
+        "--source-commit",
+        "74d0f4a263d0b2b12fa555a62423cac0048775b6",
+        "--generated-source",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath/dispatch_gen.c",
+        "--transform-spec",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath/transform.json",
+        "--",
+        "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-O2",
+        "-ffunction-sections",
+        "-mcpu=cortex-a78c+crypto",
+        "-mtp=soft",
+        "-fPIE",
+        "-D__SWITCH__",
+        "-c",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath/dispatch_gen.c",
+        "-o",
+        "/tmp/me1-build/t1792/dispatch_gen.o"
+      ],
+      "returncode": 0,
+      "duration_s": 4.152925485999731
+    },
+    {
+      "name": "compile-bare_dispatch_guest.o",
+      "command": [
+        "/usr/bin/python3",
+        "/mnt/v/masseffect/wt-e1-native-compose/scripts/compile_with_receipt.py",
+        "--object",
+        "/tmp/me1-build/t1792/bare_dispatch_guest.o",
+        "--output-receipt",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath/bare_dispatch_guest.o.receipt.json",
+        "--source-repo",
+        "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869",
+        "--source-commit",
+        "74d0f4a263d0b2b12fa555a62423cac0048775b6",
+        "--generated-source",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath/bare_dispatch_guest.S",
+        "--transform-spec",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath/transform.json",
+        "--header",
+        "scripts/immutable_fastpath/guest_context_asm.h=/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/immutable_fastpath/guest_context_asm.h",
+        "--",
+        "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-O2",
+        "-ffunction-sections",
+        "-mcpu=cortex-a78c+crypto",
+        "-mtp=soft",
+        "-fPIE",
+        "-D__SWITCH__",
+        "-DLIFT_INDIRECT_CACHE",
+        "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/immutable_fastpath",
+        "-c",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath/bare_dispatch_guest.S",
+        "-o",
+        "/tmp/me1-build/t1792/bare_dispatch_guest.o"
+      ],
+      "returncode": 0,
+      "duration_s": 1.3867785639995418
+    },
+    {
+      "name": "build-resolver",
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-static",
+        "-O2",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath/resolver.c",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath/resolver.S",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath/dispatch_gen.o",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/stubs.S",
+        "-o",
+        "/tmp/me1-build/t1792/resolver"
+      ],
+      "returncode": 0,
+      "duration_s": 0.7662345309981902
+    },
+    {
+      "name": "resolver",
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/tmp/me1-build/t1792/resolver"
+      ],
+      "returncode": 0,
+      "duration_s": 0.03161987500061514
+    },
+    {
+      "name": "build-cache",
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-static",
+        "-no-pie",
+        "-O2",
+        "-DLIFT_INDIRECT_CACHE",
+        "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/immutable_fastpath",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath/cache-adapted.c",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/cache-fixture.S",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath/bare_dispatch_guest.S",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath/dispatch_gen.o",
+        "-o",
+        "/tmp/me1-build/t1792/cache"
+      ],
+      "returncode": 0,
+      "duration_s": 0.74685096200119
+    },
+    {
+      "name": "cache-ABI",
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/tmp/me1-build/t1792/cache"
+      ],
+      "returncode": 0,
+      "duration_s": 0.018073675000778167
+    },
+    {
+      "name": "build-routes",
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-static",
+        "-no-pie",
+        "-O2",
+        "-pthread",
+        "-Wl,-Ttext-segment=0x50000000",
+        "-DLIFT_INDIRECT_CACHE",
+        "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/immutable_fastpath",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath/routes-adapted.c",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/routes-fixture.S",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath/bare_dispatch_guest.S",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath/dispatch_gen.o",
+        "-o",
+        "/tmp/me1-build/t1792/routes"
+      ],
+      "returncode": 0,
+      "duration_s": 0.7737814070023887
+    },
+    {
+      "name": "routes-OFF",
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/tmp/me1-build/t1792/routes"
+      ],
+      "returncode": 0,
+      "duration_s": 0.03567370800010394
+    },
+    {
+      "name": "routes-ON",
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/tmp/me1-build/t1792/routes",
+        "on"
+      ],
+      "returncode": 0,
+      "duration_s": 0.0526565500003926
+    },
+    {
+      "name": "build-qemu",
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-O2",
+        "-pthread",
+        "-static",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath/dispatch_gen.o",
+        "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/indirect_hash_n02/counter.c",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/stubs.S",
+        "-o",
+        "/tmp/me1-build/t1792/counter-qemu"
+      ],
+      "returncode": 0,
+      "duration_s": 0.7154359150008531
+    },
+    {
+      "name": "counter-qemu",
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/tmp/me1-build/t1792/counter-qemu"
+      ],
+      "returncode": 0,
+      "duration_s": 0.28109334599867
+    },
+    {
+      "name": "build-ubsan",
+      "command": [
+        "gcc",
+        "-O2",
+        "-pthread",
+        "-fsanitize=undefined",
+        "-fno-sanitize-recover=all",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath/dispatch_gen.c",
+        "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/indirect_hash_n02/counter.c",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/stubs.S",
+        "-o",
+        "/tmp/me1-build/t1792/counter-ubsan"
+      ],
+      "returncode": 0,
+      "duration_s": 2.3960931629990228
+    },
+    {
+      "name": "counter-ubsan",
+      "command": [
+        "/tmp/me1-build/t1792/counter-ubsan"
+      ],
+      "returncode": 0,
+      "duration_s": 0.09598079700299422
+    },
+    {
+      "name": "build-asan",
+      "command": [
+        "gcc",
+        "-O2",
+        "-pthread",
+        "-fsanitize=address",
+        "-fno-omit-frame-pointer",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath/dispatch_gen.c",
+        "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/indirect_hash_n02/counter.c",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/stubs.S",
+        "-o",
+        "/tmp/me1-build/t1792/counter-asan"
+      ],
+      "returncode": 0,
+      "duration_s": 2.128511447001074
+    },
+    {
+      "name": "counter-asan",
+      "command": [
+        "/tmp/me1-build/t1792/counter-asan"
+      ],
+      "returncode": 0,
+      "duration_s": 0.10704072599764913
+    },
+    {
+      "name": "build-tsan",
+      "command": [
+        "gcc",
+        "-O2",
+        "-pthread",
+        "-fsanitize=thread",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath/dispatch_gen.c",
+        "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/indirect_hash_n02/counter.c",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/stubs.S",
+        "-o",
+        "/tmp/me1-build/t1792/counter-tsan"
+      ],
+      "returncode": 0,
+      "duration_s": 2.34231998299947
+    },
+    {
+      "name": "counter-tsan",
+      "command": [
+        "/tmp/me1-build/t1792/counter-tsan"
+      ],
+      "returncode": 0,
+      "duration_s": 0.17266786099935416
+    },
+    {
+      "name": "isa-dispatch_gen.o",
+      "command": [
+        "/usr/bin/python3",
+        "/mnt/v/masseffect/me1-sw2/out/isa-candidate-runner/templates/audit.py",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath/dispatch_gen.o",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath/dispatch_gen.o.isa.json"
+      ],
+      "returncode": 0,
+      "duration_s": 0.2893162919972383
+    },
+    {
+      "name": "isa-bare_dispatch_guest.o",
+      "command": [
+        "/usr/bin/python3",
+        "/mnt/v/masseffect/me1-sw2/out/isa-candidate-runner/templates/audit.py",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath/bare_dispatch_guest.o",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath/bare_dispatch_guest.o.isa.json"
+      ],
+      "returncode": 0,
+      "duration_s": 0.12268108199714334
+    }
+  ],
+  "status": "INITIAL_BANKS_PASS_NOT_READY"
+}

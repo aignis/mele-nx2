@@ -1,0 +1,19 @@
+{
+  "name": "isolated-native-quota-bypass",
+  "script": {
+    "local_path": "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/quota_native/produce.py",
+    "git_path": "scripts/quota_native/produce.py"
+  },
+  "inputs": [
+    {
+      "local_path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/bare_dispatch_guest.S"
+    }
+  ],
+  "outputs": [
+    "/mnt/v/masseffect/me1-sw2/out/night-20261201/quota-native/bare_dispatch_guest.S"
+  ],
+  "command": [
+    "python3",
+    "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/quota_native/produce.py"
+  ]
+}

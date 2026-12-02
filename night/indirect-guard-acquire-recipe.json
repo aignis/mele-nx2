@@ -1,0 +1,169 @@
+{
+  "task": "T1874",
+  "utc": "2026-12-02T05:12:38.203378+00:00",
+  "status": "BLOCKED_RELAXATION_NOT_CERTIFIED_FIRST_CUT",
+  "global_pass": false,
+  "implementation_allowed": false,
+  "parent_verification": {
+    "path": "out/night-20261201/I06-packed-cache/verification.json",
+    "sha256": "906abcf59804580eee2ffc0d6def5505e92fc7d7a3f4185dbaa18347ba1eb445"
+  },
+  "ELF": {
+    "path": "out/night-20261201/I06-packed-cache/I06-packed-cache-ME1-nx2.elf",
+    "sha256": "d738caca77c58bc799c0e45b60b26cf5edaae789afe226f6d84cae1a7faa5ae9",
+    "bytes": 387044504
+  },
+  "objects": [
+    {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/lift_dispatch.o",
+      "sha256": "056fcc88283b6d9b885f15fcaa5aebbd53d0240f27442f84b952c2cf8eefa437",
+      "bytes": 77248
+    },
+    {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/sw_trampoline.o",
+      "sha256": "4ab2a330e9483335bf111622712e1b72c7e1a699d7ab6802e054614ad520b9e2",
+      "bytes": 8216
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-asm/ON.o",
+      "sha256": "0133e8219a8a5275a1a1bb96786b67212dc037d2c8c03b476561fc53a6518df3",
+      "bytes": 5224
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hash/dispatch_gen.o",
+      "sha256": "1f38f809955b6c6db3c5ad9ef02d4266328644df66f42c95a3c132bb8baae038",
+      "bytes": 10248656
+    },
+    {
+      "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/lift_nro_io.o",
+      "sha256": "5919a9f5ed2e962250ec79bfc132437068e3e52c9ba5846dc4c5972dda020e92",
+      "bytes": 187376
+    }
+  ],
+  "scope": "Research/model only; no runtime edit, compilation, link, NRO or FTP",
+  "inventory": [
+    {
+      "control": "lift_fast_diag_block",
+      "address": "0xb7231e4",
+      "width": 32,
+      "initial": "BSS zero",
+      "writers": [
+        "lift_patch_imports+0x38 and +0x3b0: STR W of relaxed lift_diag_enabled(), values0/1; initialization writes have no release",
+        "lift_diag_toggle+0x30: STLR W1=1; final0xa4ce6b0",
+        "lift_diag_toggle+0xbc: STLR WZR=0; final0xa4ce73c"
+      ],
+      "readers": [
+        "CACHE_FAST CALL +0x10 and JMP +0x10: LDAR W2, reject nonzero",
+        "_recomp_call_shim+0x34: LDR W2, reject nonzero"
+      ],
+      "transitions": {
+        "to1": "Release control precedes g_diag_on=1 and log setup/dumps: cannot publish those future writes. It publishes only preceding writer effects; it requests bypass, without reader acknowledgement.",
+        "to0": "After log flush/flush_lock and relaxed g_diag_on=0, release0 publishes preceding effects if that exact write is acquired. ring_len=0 and unlocks follow, so0 is not a completed teardown certificate.",
+        "initialization": "Plain STR snapshots diagnostic state during fast table initialization; startup-only assumption not proven by this cut."
+      }
+    },
+    {
+      "control": "recomp_sample_enabled",
+      "address": "0xb761800",
+      "width": 32,
+      "initial": "BSS zero",
+      "writers": [
+        "No dynamic named writer found in frozen object symbol inventory or searched source; alias/wide writes not exhaustively ruled out"
+      ],
+      "readers": [
+        "CACHE_FAST CALL +0x20 and JMP +0x20: LDAR W2, reject nonzero",
+        "recomp_lookup_guest+0x14: LDR W2 relaxed; nonzero enables relaxed LDADD lookup counter and occasional recomp_note_target"
+      ],
+      "transitions": {
+        "to1": "No effective writer located. Hypothetical dynamic enable needs its publication contract before relaxation.",
+        "to0": "No effective writer located. If later used as release publication, zero path also needs acquire or an equivalent independent guarantee."
+      }
+    }
+  ],
+  "fast_path": {
+    "consumes": [
+      "packed immutable code-target cache and image base under inherited separate lifetime/publication contract",
+      "TLS preemptive_mode; if cooperative TLS quota_left, decrement only for successful non-exhausting hit",
+      "arbitrary guest destination after BR: downstream reads cannot be excluded from acquire ordering analysis"
+    ],
+    "effects": [
+      "No lookup counter/sample/diag call on hit",
+      "Cooperative quota0/1 goes slow without fast decrement; quota>1 decrements; native/preemptive bypass retained",
+      "No assertion that TLS/quota are published by these guards"
+    ]
+  },
+  "slow_path": {
+    "current": "SAVE then me1_diag_block/lift_diag_block and lookup; effective lift_diag_block reads g_diag_on with LDR and calls quota_tick even when disabled; lookup sample read LDR. No explicit replacement guard acquire established.",
+    "requirement": "If a transition publishes data used slow, re-read acquire the publishing control/epoch before first consumption and validate the value/epoch; relaxed initial test or numeric equality alone is insufficient. Slow-only acquisition does not replace ordering lost on the fast zero branch."
+  },
+  "conclusion": {
+    "diagnostic": "Do not replace LDAR with LDR: release0 publication exists and downstream nonconsumption/equivalent ordering not established. This is a proof blocker, not a demonstrated runtime crash.",
+    "sample": "Potential control-only LDR candidate only after exhaustive no-writer/no-publication/alias/lifetime proof or an explicit dynamic protocol. Not approved on current evidence.",
+    "visibility": "Acquire does not require the newest control value; stale0 may bypass during activation even today. Logging coverage requires explicit acknowledgement/quiescence if strict.",
+    "publication": "Acquire reading a particular release orders preceding writer data; release before setup cannot publish future data. Separate cache publication is not justified by these unrelated guard acquires.",
+    "progress": "Neither LDAR nor LDR alone supplies bounded observation/fairness. Cooperative quota is independent and must remain exact; preemptive mode relies on its scheduler contract."
+  },
+  "model": {
+    "status": "PASS_BOUNDED_ABSTRACT_CONTRACT_MODEL",
+    "checks": {
+      "release0_acquire0_reads_new_no_stale": true,
+      "mutant_relaxed_guard_stale_allowed": true,
+      "mutant_relaxed_writer_stale_allowed": true,
+      "mutant_old_zero_not_synchronized": true,
+      "mutant_payload_after_release_not_published": true,
+      "mutant_slow_relaxed_payload_not_published": true,
+      "immutable_zero_no_payload_equivalence": true,
+      "acquire_does_not_force_read_new": true
+    },
+    "limits": [
+      "No AArch64 axiomatic or hardware execution",
+      "No liveness/fairness bound",
+      "Reads-from choice explicit; equal numeric zero does not identify publication epoch",
+      "Immutable-zero case concerns only absent payload publication, not alias absence or downstream program equivalence"
+    ]
+  },
+  "required_mutants": [
+    "Drop acquire after a release0 and consume prepublished payload",
+    "Use relaxed slow recheck before payload",
+    "Release1 before payload setup",
+    "Read old0 instead of release0 in a0->1->0 epoch",
+    "Delete/duplicate quota decrement, consume quota1 on fast path, or break native bypass",
+    "Drop sample counter/note side effects for nonzero guard",
+    "Alias writer or wide reset missed by symbol-name inventory"
+  ],
+  "blockers": [
+    "No exhaustive effective alias/wide-write/address-escape audit across all providers; llvm-nm batch returned1, its absence results are not universal",
+    "Inherited lift_dispatch/lift_nro_io/sw_trampoline source-object provenance incomplete; dcbcc1bc source corroborates observed instructions but is not a compile receipt",
+    "Scoped generic object-final audit failed twice at zero-size symbol handling and was stopped; no binding.json/sources.json produced. Saved final/object disassembly is evidence, not completed generic relocation proof",
+    "No proof that all downstream guest reads after zero guard avoid release0-published data; slow path has no demonstrated substitute acquire",
+    "Bounded abstract model only; not herd/AArch64 axiomatic or physical validation"
+  ],
+  "existing_ASM_binding": {
+    "path": "out/night-20261201/I06-packed-cache/linked-quota-dispatch.json",
+    "sha256": "f685aeb6edba5046068b1aae9a0605837ba3c950dddf335987a1148934324dce"
+  },
+  "new_binaries": false,
+  "evidence": {
+    "out/night-20261201/indirect-guard-acquire/object-symbol-users.txt": "e59a8c1210ef15dca1b266bbd3a451cf78f0f568a0030e5645807e0ad7fb24fc",
+    "out/night-20261201/indirect-guard-acquire/lift_dispatch.o.dis": "13458b8de1c706b123a93678b95d3be70ee0d1ce1857c80b5c585d1e294eabb4",
+    "out/night-20261201/indirect-guard-acquire/sw_trampoline.o.dis": "ae79811e1c3c55001ff35cea11d1bb726f4d93a5d18c445aefc4c6b025d4c10e",
+    "out/night-20261201/indirect-guard-acquire/ON.o.dis": "876be9d998789e16ebebc2ce66f8ae0c1d071d28bc352ef30d0640130d0f94c8",
+    "out/night-20261201/indirect-guard-acquire/dispatch_gen.o.dis": "bee5df948890ae81d0d1b591c8834fa82351bf724da471c8af2918b58d4def98",
+    "out/night-20261201/indirect-guard-acquire/lift_nro_io.o.dis": "af89406d84311e839ec605244bfd3c3bbaaea08a8a1b6cfea0eff457ad776fcf",
+    "out/night-20261201/indirect-guard-acquire/lift_patch_imports-object.dis": "f563128cbc7efeb5de30839e5374877783955843c1ce127cac3cfd25317984a3",
+    "out/night-20261201/indirect-guard-acquire/recomp_lookup_guest-object.dis": "cd54a859c2da20bf92d033b890b44203c58ef4d1011abdd91c2ed40c4c355521",
+    "out/night-20261201/indirect-guard-acquire/lift_diag_block-object.dis": "b3518f60914683c6833935870018e4f30426d39e55210f39aa649e9c8d2747e8",
+    "out/night-20261201/indirect-guard-acquire/lift_patch_imports-final.dis": "ecf62ddbbfc85b989f5d7230604db6ab12e1aa1a0e9a680c85f9d80b37f8633a",
+    "out/night-20261201/indirect-guard-acquire/recomp_lookup_guest-final.dis": "669ffc5b45fb7faae9ce7f24a8411eda768ac354a18baa3dd45544a0b6a113e1",
+    "out/night-20261201/indirect-guard-acquire/lift_diag_toggle-final.dis": "7b11fe8a9b8961af57c7b3a9ea035ca2112d0cffc21fe9ac689c2153b1d4b0f4",
+    "out/night-20261201/indirect-guard-acquire/lift_diag_block-final.dis": "3f1c925452509da11bf9bb922803f7b5908bc3c5a583f1877a5fab85f42d7a47",
+    "out/night-20261201/indirect-guard-acquire/model.py": "73a74ea1a56415bd549bde2c72b7e3b93bc6b685a873e948366cce026489153a",
+    "out/night-20261201/indirect-guard-acquire/model-results.json": "39fc97aaa73b3dd1610096f18d281ed356c879d12fe9cbb797dfecb07a7e40b2",
+    "out/night-20261201/indirect-guard-acquire/audit.py": "1101a2ead652ef80cd8566243fb968840fec05a7e203838b2ab7c1d5db58798b"
+  },
+  "disk_free": {
+    "/mnt/c": 285288128512,
+    "/mnt/v": 323910631424,
+    "/": 804725731328
+  }
+}

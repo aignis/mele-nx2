@@ -1,0 +1,157 @@
+{
+  "task": "T1869",
+  "delivery": "out/night-20261201/indirect-cache-two-way-recipe.json",
+  "status": "BOUNDED_MODEL_COMPLETE_NOT_IMPLEMENTED",
+  "global_pass": false,
+  "recommendation": "Viable correctness contract for a future isolated ASM pilot; do not replace I07 or claim performance benefit. Gain UNKNOWN without accredited ordered physical dispatch stream. Prefer measurement before implementation; no NRO requested.",
+  "scope": "Research/model only. No runtime/corpus edits, compile, link, FTP or SD allocation. I06/I07 unchanged.",
+  "inputs_sha256": {
+    "out/night-20261201/packed-cache-asm/compose-recipe.json": "d8b7ee912cd0bb42d80a78764dbc978bd68eafae04c1b59bf8b3a296673ad346",
+    "out/night-20261201/indirect-hit-prologue/compose-recipe.json": "2ab6947a56de27f41d774243ddc0b87818d3745c157b4e7e7680f921019a9782",
+    "out/night-20261201/indirect-hit-prologue/candidate.S": "de4740df1c5bf644831d4317d33fdf4c0977d18d5e555dd740cfa418c72b56f1",
+    "out/night-20261201/I07-hit-prologue/verification.json": "25b63181d2b2e63592c21b947e8a91435ada934f909a54d3e587f66303bb158a",
+    "out/night-20261201/I07-hit-prologue/packed-final-gates.json": "5283a6a14bad2d3db10258f00191d413491a3b8f644b225afc542ce9bb460632",
+    "out/night-20261201/indirect-packed-cache-recipe.json": "da856ad055aebaca3bcb335d7ec015a72d473a38e59db63aa272ebafba1df98e",
+    "out/night-20261201/physical-dispatch-config.json": "eb13567876ebcc1e77368ed6d29dc70948dad269208f65ccc210f3e3d1790f91"
+  },
+  "parent_identity": {
+    "elf_sha256": "731fe5ce2dd591ec9faf36dd6f1083ec0ccfaa51d4e4d70a95bdc79fb271458c",
+    "object_sha256": "e4d336e7904bacd30ef1f50a2e23b0d4ba2ec5cebd33c63ec265373653f22d5b",
+    "identity_scope": "Producer frozen hashes; no expensive ELF rehash needed for this non-binary model"
+  },
+  "precedents": [
+    {
+      "source": "https://chromium.googlesource.com/v8/v8/+/e6b3002a613da0aa63d039e9629a3688825d22d3/src/ic/stub-cache.h",
+      "finding": "Lines118-123 describe demoting displaced primary to secondary. Mature megamorphic handler cache; different hashes, sizes and GC lifetime. Policy precedent only, NOT concurrent packed64 proof. No source copied; V8 BSD license."
+    },
+    {
+      "source": "https://www.qemu.org/docs/master/devel/tcg.html",
+      "finding": "lookup_and_goto_ptr returns matching translated block or fallback. General dispatch/fallback precedent, not a two-way shared packed proof."
+    },
+    {
+      "source": "out/night-20261201/indirect-packed-cache-recipe.json",
+      "finding": "Existing local T1804 atomic64 immutable mapping contract, FEX/QEMU comparisons and ARM ABI reference inherited; this model adds no lifetime state."
+    }
+  ],
+  "local_precedent_search": {
+    "repository": "/home/icasula/e1-spin-fastpath/src",
+    "commit": "cc08692b94775af3365ab0701a71d59cc6c43072",
+    "scope": [
+      "runtime",
+      "tests",
+      "tools",
+      "third_party"
+    ],
+    "terms": [
+      "two-way",
+      "set-associative",
+      "victim cache"
+    ],
+    "hits": [],
+    "total_matching_lines": 0,
+    "limit": "Tracked HEAD only; no absence claim beyond these terms/paths"
+  },
+  "layout": {
+    "bytes": 32768,
+    "sets": 2048,
+    "ways": 2,
+    "entry_bytes": 8,
+    "set_stride": 16,
+    "alignment": 64,
+    "index": "(full64_rip XOR (full64_rip >> 12)) & 2047",
+    "entry": "low32 exact guest key; high32 unsigned byte RVA from immutable runtime &_start; RVA0 invalid; key0 allowed",
+    "memory": "Aligned64 LDR/STR only in Normal coherent cacheable RW memory. Separate 64-bit slots, NOT atomic128 or LDP pair snapshot. Same BSS symbol/size; retain old unused legacy BSS as I07. No additional policy bits/TLS/epoch."
+  },
+  "reader": {
+    "algorithm": "Keep x1 as set address: EOR x16,x0,x0 LSR12; AND2047; ADRP+ADD base; ADD x1,x1,x16 LSL4. LDR X2 slot0; MOV W16,W2; EOR X16,X16,X0; CBNZ secondary; LSR X16,X2,32; CBZ secondary. Existing ADRP+ADD base and ADD target then exact I07 quota/hit exit. Secondary is out of line after hit BR: LDR X2,[X1,8], same full64 comparison and nonzero RVA; failure existing miss; success B shared target decode. No hit promotion or stores.",
+    "preserved": "I07 x1/x2 16-byte spill only; x3/x17 untouched; x0 full64 unchanged; no NZCV-setting operations; x16 only result/scratch; quotas/gates/diagnostic sampling/CALL/JMP and fallback unchanged. Empty primary key0 must still probe secondary, not terminate early."
+  },
+  "replacement": {
+    "policy": "On representable slow lookup result form new immutable packed64 as I07. Set address uses mask2047/stride16. LDR X7 primary once; EOR temp,X7,new and CBZ skip if identical; STR X7 to secondary; STR new to primary. No retry/lock/CAS. Duplicate-suppression avoids evicting useful secondary on quota/gate-induced slow lookup of existing primary. No swap/promotion on hit.",
+    "linearization": "Each slot publication has its own atomic store; there is deliberately NO set-level linearization, FIFO/LRU or capacity guarantee under concurrency. Sequential miss fills keep the last two different inserted keys, not two most recently used keys.",
+    "race": "Writers may read stale primary, overwrite each other, duplicate entries or lose a newly cached key. Stores may be observed in either order. Readers may combine observations from different times. Every accepted single word still belongs to immutable mapping M; cache loss only invokes original resolver. Secondary observed before primary does not require DMB/LDAR/STLR for correctness.",
+    "lifetime": "All rows/base/code already published by original loader/thread-start protocol and immutable for entire guest execution. Payload only selects existing code, publishes no new code/data. Reject any runtime rebinding/unload/reset or mixed-size/debug/C access. Atomic64 alone does not solve reclamation; no new lifetime protocol authorized."
+  },
+  "proof": {
+    "invariant": "Every nonzero slot is zero-initialized invalid or a complete P(k,M(k)) previously produced by certified resolver; copied primary preserves invariant. Reader accepts only full64 key equality and nonzero RVA from SAME loaded word; then target=base+M(k). Induction independent of slot ordering, duplicate entries and ABA. Progress of guest does not require successful insertion or waiting.",
+    "assumptions": "Inherited I07 mapping/initial publication and unchanged resolver contracts; atomicity of naturally aligned64 LDR/STR on effective Normal coherent mapping; deterministic map for key. No C11 atomics claim for ASM payload. Existing final gates inherited as contracts, not newly physically demonstrated."
+  },
+  "cost_model": {
+    "units": "Dynamic AArch64 instruction counts from first hash EOR through target ADD, excluding identical gates/spill/quota/exit; proposed sequence, not compiled or cycle measured.",
+    "direct_primary_hit": 13,
+    "two_way_primary_hit": 14,
+    "two_way_secondary_hit_after_primary_key_mismatch": 19,
+    "direct_key_mismatch_to_miss": 8,
+    "two_way_both_key_mismatch_to_miss": 13,
+    "two_way_primary_invalid_RVA_then_secondary_hit": 21,
+    "two_way_both_equal_key_but_invalid_RVA_to_miss": 17,
+    "fill_direct_representable": 19,
+    "fill_two_way_different_primary": 23,
+    "fill_scope": "From initial CBZ target through final STR; unchanged representability validation, plus LDR/EOR/CBZ/STR demotion; identical-primary path skips both stores.",
+    "memory": "Primary hit: one atomic64 load as I07; secondary hit/miss: second atomic64 load dependent on first comparison. AoS set16 fits within64-byte line when base64 aligned; does not prove resident cacheline or load latency. Different fill: two stores versus one, plus primary load.",
+    "alternatives": "SoA [2048 primary][2048 secondary] permits original indexed LDR on primary (no extra ADD) but secondary needs index recomputation after X16 clobber and separate base offset; no implementation selected. Deterministic key-selected way merely partitions back into direct mapping; no genuine collision adaptability. LRU/round-robin bits add state; multiword swaps/locks rejected.",
+    "threshold": "No static aggregate speedup. Let pD,pP,pS and mD,m2 be measured distributions, and H_D,H_P,H_S,C_D,C_2 measured complete hit/miss costs (including fills): require pD*H_D+mD*C_D > pP*H_P+pS*H_S+m2*C_2. Miss cost and distributions unavailable. High-bit hash folding can merge two old buckets and regress even at equal bytes."
+  },
+  "trace_evidence": {
+    "physical_stream_used": false,
+    "reason": "No provenance-accredited ordered dispatch access stream established in inspected inputs. T1812 physical-dispatch-config records no direct hit/miss counts. Existing QEMU ABI/stress cases are synthetic; profiler samples, histograms and static rows cannot be replayed as chronological target stream. No new corpus or broad scan performed.",
+    "required": "Exact build/source hashes, complete ordered target events with gaps/loss and thread identity, gate/quota states; multithread chronology must either preserve interleaving or bound alternatives."
+  },
+  "bounded_model": {
+    "kind": "Pure Python abstract events, not runtime or ARM execution",
+    "checks": 14480,
+    "result": "PASS_UNDER_STATED_ATOMIC_WORD_ASSUMPTIONS",
+    "writers": "Two concurrent writers, three initial states, all read-before-own-stores interleavings including independently reordered slot-store visibility; each event checked. Independent arbitrary stale slot samples also checked. No weak-memory/ISA proof or physical performance inference.",
+    "synthetic_replays": {
+      "same_direct_pair": {
+        "synthetic": true,
+        "events": 32,
+        "direct": {
+          "primary_hits": 0,
+          "secondary_hits": 0,
+          "misses": 32
+        },
+        "two_way": {
+          "primary_hits": 15,
+          "secondary_hits": 15,
+          "misses": 2
+        }
+      },
+      "merged_three_keys": {
+        "synthetic": true,
+        "events": 48,
+        "direct": {
+          "primary_hits": 15,
+          "secondary_hits": 0,
+          "misses": 33
+        },
+        "two_way": {
+          "primary_hits": 0,
+          "secondary_hits": 0,
+          "misses": 48
+        }
+      }
+    },
+    "mutants_detected": [
+      "mixed32 key/RVA publication produces accepted wrong target",
+      "truncated64 key comparison falsely hits key+2^32"
+    ]
+  },
+  "future_tests_required": [
+    "OFF reproduces exact I07 allocated sections/symbols/relocations; STATS/nonpacked preserved; ON only bare_dispatch_guest.o, no TLS/state growth.",
+    "Real CALL/JMP ABI/SP/LR/NZCV/GPR/SIMD banks for primary/secondary/miss, native/cooperative quota0/1/2, stable sampling/diag gates, callback reentry and high64 aliases.",
+    "Resolver boundary cases key0, high-bit RIP, null target, RVA0/2^32/negative, unaligned/nonexecutable and host/external fallback; no speculative acceptance/truncation.",
+    "Atomic64 litmus and concurrent writer/read stress with distinct halves, duplicate fills, delayed/reentrant writers, ABA and stale demotion. No assertion requiring two unique keys or simultaneous set snapshot.",
+    "Mutants: split STR W payload; accept low32 only; use primary key with secondary RVA; skip second on empty primary key0; mismatched hash/stride; use CMP in fast path; hit promotion with separate half stores; relax initial loader publication; dynamic code rebind. Oracle must reject unsafe behavior/contracts.",
+    "Final map/Normal coherent RW/alignment, row64 bounds/executable/RVA uniqueness, constructor/live-reset audit, complete ASM consumers, check_nro/ISA/startup and independent review before any later delivery."
+  ],
+  "utc": "2026-12-02T04:49:20.235374+00:00",
+  "disk": {
+    "free_bytes": {
+      "/mnt/c": 285689733120,
+      "/mnt/v": 325938577408,
+      "/": 804913430528
+    },
+    "vhdx_bytes": 228278140928
+  }
+}

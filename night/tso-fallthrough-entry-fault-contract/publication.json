@@ -1,0 +1,47 @@
+{
+  "task": "T1884",
+  "utc": "2026-12-02T06:30:01.167431+00:00",
+  "commit": "da6dc4bc9f892a027f47ff5857095592df63259a",
+  "parent": "5dd938b0942f119fae6f28673719a2d7cc9e42ad",
+  "push_verified": true,
+  "remote": {
+    "e2/t1884-tso-entry-fault": "da6dc4bc9f892a027f47ff5857095592df63259a\trefs/heads/e2/t1884-tso-entry-fault",
+    "entrega/1884-tso-entry-fault": "da6dc4bc9f892a027f47ff5857095592df63259a\trefs/heads/entrega/1884-tso-entry-fault"
+  },
+  "files": {
+    "out/night-20261201/tso-fallthrough-entry-fault-contract.json": "3c0b45c74bfa3a9eb2ea02c918c99574f170985d6a509f1a821f5eeeeb0e2111",
+    "out/night-20261201/tso-fallthrough-entry-fault-contract/lift_dispatch.c": "60a65e590e8a5d734c4e5d5a14be49e66a12f4129b835d761ddd8275a61b0d8f",
+    "out/night-20261201/tso-fallthrough-entry-fault-contract/dispatch_guest.S": "e5ac2c914e1cc691306e1a8a1e657432ea51c0d05a0888ad884ae6fe936b0e07",
+    "out/night-20261201/tso-fallthrough-entry-fault-contract/lift_dispatch_support.S": "2f8600d66973a89cf9fc162728d33f327b879b3f762887a320f26eae3c0c1959",
+    "out/night-20261201/tso-fallthrough-entry-fault-contract/gen_dispatch_table.py": "f0a539154452b118ac67132ede659daa0bed399d112dfeb638f55280b28bcc9b",
+    "out/night-20261201/tso-fallthrough-entry-fault-contract/__libnx_exception_handler.dis": "df635fc247d4df95551ccbf720fc41dfb5ae37366c83c35c249099cd5ee8ad75",
+    "out/night-20261201/tso-fallthrough-entry-fault-contract/__libnx_exception_entry.dis": "195d5deb4e74034fda1cebe0122e2d3c0a57225ea48b9cc1a823607314cf5c7d",
+    "out/night-20261201/tso-fallthrough-entry-fault-contract/__libnx_exception_returnentry.dis": "e1902a654f4b9223231aef56a42465dbe98768cbcab5433d5474756407eddddc",
+    "out/night-20261201/tso-fallthrough-entry-fault-contract/recomp_lookup_guest.dis": "c04b19ad129cc8e7afb099c5d93afd609d2639b16cec7b08f4ba17f8a43737e4",
+    "out/night-20261201/tso-fallthrough-entry-fault-contract/ctx_switch.dis": "02fc79be51699d302c530d0b5628d8f26f0e910212ab18f14b6b6300bf189068",
+    "out/night-20261201/tso-fallthrough-entry-fault-contract/_recomp_indirect_call.dis": "501464723ab262523f5c661c19720215706aa643eee5ad992e4e3076f2aa4b00",
+    "out/night-20261201/tso-fallthrough-entry-fault-contract/_recomp_indirect_jump.dis": "addaa192090d8bce933a54b12a72193a1c698cec1e086746f174026448821977",
+    "out/night-20261201/tso-fallthrough-entry-fault-contract/lift_terminal_fault.dis": "4a33523316419fb621dca83e0645ba1a1b5efd136cbf78a6fd8f0982d7573ccc",
+    "out/night-20261201/tso-fallthrough-entry-fault-contract/analyze.py": "72e8d302c79d4c477e1cbb496bc2c8990ab702e2b8dbd73637b072d64f438492",
+    "out/night-20261201/tso-fallthrough-entry-fault-contract/elf-entry-scan.json": "1575c62678a480d5d6110bf74ac7959fdd923b319ac591f8f15ca63c867ab92a",
+    "out/night-20261201/tso-fallthrough-entry-fault-contract/corpus-relocation-scan.json": "c01b9036a152db87dadcf5ff6c90488cb16687f2805681ec13d0bd9dbf942759",
+    "out/night-20261201/tso-fallthrough-entry-fault-contract/remap-obligations.json": "738c1f842f892fd3e681cf7cbb32a4b6fcbc1827ca981309c45b208b5778555a",
+    "out/night-20261201/tso-fallthrough-entry-fault-contract/pf_bridge.dis": "e2525c69cce26b7eb93c978f08b1aa465459d2364b05bba5d50e84ac77ba28a8",
+    "out/night-20261201/tso-fallthrough-entry-fault-contract/_recomp_guest_context_v2.dis": "3ebdc89b29d88387dd77ccef0973792285950f5264cc44de31cd90cf050f0a69",
+    "out/night-20261201/tso-fallthrough-entry-fault-contract/call_guest_thread.dis": "a233a7a43d25c3cbd596d47b7f51ca5fac0d6fcb082db1f0d891400decd5d4b6",
+    "out/night-20261201/tso-fallthrough-entry-fault-contract/thread-context-producers.txt": "f9a818dd1f2ca9d0371afd1efb8c7d71c8e692da1cdcfa5dc79bf52438e91a80",
+    "out/night-20261201/tso-fallthrough-entry-fault-contract/finalize_model.py": "6efba53ff7c31c4676046eca8b2d1f168e6f2df8dc906480f108946a9bf7e41f",
+    "out/night-20261201/tso-fallthrough-entry-fault-contract/loader-relocation-contract.json": "c4a7c88f040b3aecfa61cef234701e0cc4c8afa750bb3975041caf62f623361f",
+    "out/night-20261201/tso-fallthrough-entry-fault-contract/publish.py": "3d12aaeba92dc72ea68d1baf540ba9e71f461636ef25ea7b2e2298631870ffef"
+  },
+  "blob_verification": "All published file bytes match commit",
+  "publication_postcheck": "Original publish.py compared status with a deliberately changed isolated Git index; that status comparison failed after successful pushes. Independent real-index/remote/blob verification completed; no checkout or integration ref mutation is performed by publication script.",
+  "real_checkout_status": "",
+  "head": "cc08692b94775af3365ab0701a71d59cc6c43072",
+  "integration": "dcbcc1bc2db2b521dc1c2a4ceeef293b4e28e707",
+  "free_bytes": {
+    "/mnt/c": 286369230848,
+    "/mnt/v": 323345448960,
+    "/": 804733984768
+  }
+}

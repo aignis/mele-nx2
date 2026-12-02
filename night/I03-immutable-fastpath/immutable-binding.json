@@ -1,0 +1,30 @@
+{
+  "status": "PASS_STATIC_IMMUTABLE_BINDING",
+  "elf_sha256": "f3bc7859db554e800add69cb16d884cc827f335ba25261f38628fbc522be5347",
+  "index_sha256": "52cc7702bd0d60a2dc3b0216541067b6db7f4cb3f0b39370ce6aaa2d8e31c5b5",
+  "index_equal_I02": true,
+  "index_mapping_rows": 75320,
+  "object_index_global_hidden": true,
+  "rows_keys_equal_I02": true,
+  "row_fn_RELR_executable_count": 75320,
+  "linked_probe_references": {
+    "_recomp_indirect_call": [
+      "0xb7231e4",
+      "0xb7597d0",
+      "0xb7397d0",
+      "0xae04380",
+      "0xb3c8390"
+    ],
+    "_recomp_indirect_jump": [
+      "0xb7231e4",
+      "0xb7597d0",
+      "0xb7397d0",
+      "0xae04380",
+      "0xb3c8390"
+    ]
+  },
+  "limits": [
+    "Static relocated addends; not observed runtime pointers",
+    "Final independent review/ISA and physical behavior pending"
+  ]
+}

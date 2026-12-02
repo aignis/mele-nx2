@@ -1,0 +1,45 @@
+{
+  "task": "T1800",
+  "tests": [
+    {
+      "name": "candidate-build",
+      "returncode": 0,
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-static",
+        "-no-pie",
+        "-O2",
+        "-pthread",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-DME1_HOST_BENCH",
+        "-DLIFT_INDIRECT_CACHE",
+        "-I/home/icasula/e1-t1446-terminal-runtime/runtime/switch/source",
+        "-I/home/icasula/e1-t1446-terminal-runtime/runtime/bare",
+        "-I/mnt/v/masseffect/me1-sw2/out/night-20261201/quota-native",
+        "-I/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/quota-native/candidate.c",
+        "/home/icasula/e1-t1446-terminal-runtime/runtime/bare/guest_context.c",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/quota-native/context.S",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/cache-fixture.S",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/quota-native/bare_dispatch_guest.S",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hash/dispatch_gen.o",
+        "-Wl,--gc-sections",
+        "-o",
+        "/tmp/me1-build/t1800/candidate"
+      ],
+      "seconds": 1.5371165100004873
+    },
+    {
+      "name": "candidate",
+      "returncode": 0,
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/tmp/me1-build/t1800/candidate"
+      ],
+      "seconds": 0.04071489999842015
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "utc": "2026-12-02T05:54:23.099044+00:00",
+  "free_bytes": {
+    "C:/": 286628749312,
+    "V:/": 323410460672
+  },
+  "vhdx_registry_candidates": [
+    {
+      "registry_base": "C:\\Users\\halco\\AppData\\Local\\Packages\\CanonicalGroupLimited.UbuntuonWindows_79rhkp1fndgsc\\LocalState",
+      "exists": false,
+      "vhdx": []
+    },
+    {
+      "registry_base": "C:\\Users\\halco\\AppData\\Local\\Packages\\CanonicalGroupLimited.Ubuntu_79rhkp1fndgsc\\LocalState",
+      "exists": true,
+      "vhdx": [
+        {
+          "path": "C:\\Users\\halco\\AppData\\Local\\Packages\\CanonicalGroupLimited.Ubuntu_79rhkp1fndgsc\\LocalState\\ext4.vhdx",
+          "bytes": 228546576384
+        }
+      ]
+    }
+  ]
+}

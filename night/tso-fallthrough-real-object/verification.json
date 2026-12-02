@@ -1,0 +1,180 @@
+{
+  "task": "T1885",
+  "utc": "2026-12-02T06:51:49.914454+00:00",
+  "status": "PASS_ISOLATED_REAL_OBJECT_BOUNDED",
+  "global_pass": false,
+  "activation_allowed": false,
+  "off_exact": true,
+  "off_reuse": {
+    "receipt": "out/night-20261201/arm64-dead-nzcv-bank/verification.json",
+    "receipt_sha256": "80dc04029a00d49af910e912543f45b9caafed68acea7ea730597895ffc21c21",
+    "proof": {
+      "status": "PASS",
+      "start": "2026-12-02T03:56:20.171526+00:00",
+      "end": "2026-12-02T03:56:21.158447+00:00",
+      "command": [
+        "/usr/bin/clang-19",
+        "--target=aarch64-none-elf",
+        "-march=armv8.5-a+rcpc",
+        "-c",
+        "/home/icasula/e2-t1214-profiler/out/t1214/corpus/code_125.s",
+        "-o",
+        "/tmp/me1-build/t1860/code_125-off.o"
+      ],
+      "source_sha256": "360cc6550eeda511f6a970db7490dee37459c231f8c483d232a7b46000d412b3",
+      "toolchain_sha256": "f6d5286a52de10b1e3e8841457c9903a1ea28f222ac0f58cd616697d0dcd9db3",
+      "original_sha256": "23c3e095125f50c7a95b43736bd5263292c8c8b3f5428e821bf78be246d1afd7",
+      "off_sha256": "23c3e095125f50c7a95b43736bd5263292c8c8b3f5428e821bf78be246d1afd7",
+      "whole_file_equal": true,
+      "allocated_sections": [
+        ".text"
+      ],
+      "symbols_equal": true,
+      "relocations_equal": [
+        ".rela.text"
+      ],
+      "nonallocated_differences": [],
+      "free_bytes": {
+        "/mnt/c": 285953581056,
+        "/mnt/v": 328029700096,
+        "/tmp": 805083897856
+      }
+    },
+    "current_source_sha256": "360cc6550eeda511f6a970db7490dee37459c231f8c483d232a7b46000d412b3",
+    "current_tool_sha256": "f6d5286a52de10b1e3e8841457c9903a1ea28f222ac0f58cd616697d0dcd9db3",
+    "current_original_sha256": "23c3e095125f50c7a95b43736bd5263292c8c8b3f5428e821bf78be246d1afd7",
+    "current_off_sha256": "23c3e095125f50c7a95b43736bd5263292c8c8b3f5428e821bf78be246d1afd7"
+  },
+  "on_emitted": true,
+  "command": [
+    "/usr/bin/clang-19",
+    "--target=aarch64-none-elf",
+    "-march=armv8.5-a+rcpc",
+    "-c",
+    "/tmp/me1-build/t1885/code_125-on.s",
+    "-o",
+    "/tmp/me1-build/t1885/code_125-on-98112dfe1664.o"
+  ],
+  "start": "2026-12-02T06:51:46.293150+00:00",
+  "end": "2026-12-02T06:51:49.921959+00:00",
+  "source_identity": {
+    "generator_commit": "98112dfe1664971a259c66de2e7ac026b4d111d9",
+    "generator_blob_equal": true,
+    "hashes_before": {
+      "source": "360cc6550eeda511f6a970db7490dee37459c231f8c483d232a7b46000d412b3",
+      "object": "23c3e095125f50c7a95b43736bd5263292c8c8b3f5428e821bf78be246d1afd7",
+      "tool": "f6d5286a52de10b1e3e8841457c9903a1ea28f222ac0f58cd616697d0dcd9db3",
+      "generated": "fb6448deb895f6fb33b24165b48c03e00897aa75d37906071e2a410da82e3950",
+      "generator": "6f6e7fef3845e47c2a9462bb0ea1ff56001ab2f232e5a632f4b4460e4da2b82a"
+    },
+    "hashes_after": {
+      "source": "360cc6550eeda511f6a970db7490dee37459c231f8c483d232a7b46000d412b3",
+      "object": "23c3e095125f50c7a95b43736bd5263292c8c8b3f5428e821bf78be246d1afd7",
+      "tool": "f6d5286a52de10b1e3e8841457c9903a1ea28f222ac0f58cd616697d0dcd9db3",
+      "generated": "fb6448deb895f6fb33b24165b48c03e00897aa75d37906071e2a410da82e3950",
+      "generator": "6f6e7fef3845e47c2a9462bb0ea1ff56001ab2f232e5a632f4b4460e4da2b82a"
+    }
+  },
+  "on": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/tso-fallthrough-real-object/code_125-prototype.o",
+    "sha256": "297c849f66111b111288c40f327b72f7c21178873e92822dd300b75009771637",
+    "source_path": "/tmp/me1-build/t1885/code_125-on.s",
+    "source_sha256": "fb6448deb895f6fb33b24165b48c03e00897aa75d37906071e2a410da82e3950",
+    "text_bytes": 301536,
+    "size_delta": 0,
+    "site": "guest0x5fc5da",
+    "build_object_path": "/tmp/me1-build/t1885/code_125-on-98112dfe1664.o",
+    "tracked_in_git": false
+  },
+  "validation": {
+    "all_named_symbols": 5308,
+    "labels": 184,
+    "operations": 2944,
+    "object_relocations": 2331,
+    "function_relocations": 120,
+    "native_continuations": 119,
+    "literal_directives": 8,
+    "CFI_absent": true,
+    "branch_edges": 169,
+    "reencoded_edges": 2,
+    "PC_plus_2_rejections": 2960,
+    "outside_function_text_identical": true,
+    "all_instruction_words_or_reencoded_branches_verified": true,
+    "width_and_primitive_decoder_checks": true,
+    "independent_decoder": {
+      "path": "/usr/bin/aarch64-linux-gnu-objdump",
+      "sha256": "affc7111aec992b745b3dba4655cbaf5574079b6262dc24d6bb3267af3b7136c",
+      "version": "GNU objdump (GNU Binutils for Ubuntu) 2.42"
+    }
+  },
+  "bank_reuse": {
+    "out/night-20261201/tso-fallthrough-model.json": "8e64e6a5b6167ab6d8b2abee6eab7c3f1022f1951f0827651f98326bba1cbe94",
+    "out/night-20261201/tso-fallthrough-bank/verification.json": "977dbfa6e4cfc1f62f038622043f63628acdab9329156781053dad04013df647"
+  },
+  "checkout_before": {
+    "HEAD": "cfb966e03a5087e848998651fd24b94600755dc1",
+    "index_sha256": "cfc7a5f1438de82490215c771a30a74214486305cca2f196e6f1a7b8317be4fd",
+    "staged": ""
+  },
+  "checkout_after": {
+    "HEAD": "cfb966e03a5087e848998651fd24b94600755dc1",
+    "index_sha256": "cfc7a5f1438de82490215c771a30a74214486305cca2f196e6f1a7b8317be4fd",
+    "staged": ""
+  },
+  "free_bytes": {
+    "/mnt/c": 265878634496,
+    "/mnt/v": 323278602240,
+    "/": 804693471232
+  },
+  "limits": [
+    "Isolated one-site assembly and static decode; no game function executed with invented guest state.",
+    "No physical ordering/performance evidence; bank hashes reused without rerun.",
+    "No game archive, game link, NRO, FTP or activation.",
+    "Cold-start bounded R1-R5 contract only; no hot patch or exhaustive arbitrary computed-pointer proof.",
+    "CFI absent, profiler descriptors remain inline data, raw diagnostic host PCs change.",
+    "Historical source-to-object receipt remains absent; OFF reproduction now reuses exact T1860 evidence."
+  ],
+  "independent_audit": {
+    "status": "PASS_INDEPENDENT_RELOCATIONS_AND_BANK_HASH",
+    "object_sha256": "297c849f66111b111288c40f327b72f7c21178873e92822dd300b75009771637",
+    "GNU_decoder_sha256": "affc7111aec992b745b3dba4655cbaf5574079b6262dc24d6bb3267af3b7136c",
+    "relocations": 2331,
+    "relocation_types": {
+      "R_AARCH64_CALL26": 2324,
+      "R_AARCH64_JUMP26": 7
+    },
+    "bank": {
+      "path": "out/night-20261201/tso-fallthrough-bank/bank-aarch64-linux.elf",
+      "sha256": "595168ce79e2152a47c5430ac583df00612a23e72658bf4e17cc081d41165355",
+      "receipt_sha256": "977dbfa6e4cfc1f62f038622043f63628acdab9329156781053dad04013df647",
+      "rerun": false
+    },
+    "scope": "GNU objdump -r checked every emitted object relocation against independent ELF parser. No linking, execution or game-state synthesis."
+  },
+  "prototype_attempts": {
+    "first_assembly": "Produced by generator47d3065358e8; validation parser rejected GNU commentary; no emitted-code change",
+    "accepted_assembly_generator": "98112dfe1664971a259c66de2e7ac026b4d111d9",
+    "retry_changes": "Decoder strips // comments; unique output object per generator commit; existing objects preserved"
+  },
+  "evidence": {
+    "out/night-20261201/tso-fallthrough-real-object/generate.py": "6f6e7fef3845e47c2a9462bb0ea1ff56001ab2f232e5a632f4b4460e4da2b82a",
+    "out/night-20261201/tso-fallthrough-real-object/single-site.patch": "c9f7582c06b87a216f7423e985ade7288531d44b4c4f501dc319f0651dde4a62",
+    "out/night-20261201/tso-fallthrough-real-object/emitted-remap.json": "09eaf345134163766f92e6004170113bb7d6bf38c64b0ec0d8909bb546866f93",
+    "out/night-20261201/tso-fallthrough-real-object/decoded-edges.json": "20b6ceeee0769958a18d2dd69c38d54e162a4e7a7d4144c935f3528a67c93631",
+    "out/night-20261201/tso-fallthrough-real-object/independent_audit.py": "cb1672fe1716a07976d14a13a3b89bbc3ac4d4dc24dfe790f49dbd577643d6cf",
+    "out/night-20261201/tso-fallthrough-real-object/independent-audit.json": "72e8943a615a01ffc67720df27c7c30dd987e66cee941ce820b25fdb035f450b"
+  },
+  "free_bytes_at_finalize": {
+    "/mnt/c": 262290644992,
+    "/mnt/v": 323266543616,
+    "/": 804693409792
+  },
+  "final_cut_utc": "2026-12-02T06:53:15.975870+00:00",
+  "scope": "Single-site code_125.o prototype only. R1 labels/edges/relocations emitted; R2 unchanged global entry; R3 same-image continuations and descriptors mapped; R4 build-specific diagnostic map; R5 unchanged platform cold-start contract, not kernel audit.",
+  "read_only_linux_checkout": {
+    "repository": "/home/icasula/e1-spin-fastpath/src",
+    "HEAD": "cc08692b94775af3365ab0701a71d59cc6c43072",
+    "status": "",
+    "index_sha256": "e40b676397c081ad30773e0fc50d2aaac69cd8e076b8f798147316398e6245d5"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "count": 554,
+  "normalization": {
+    "/tmp/me1-build/t1772-link/libshadps4_videocore_sw2.a": "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a"
+  },
+  "base_133_manifest": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/139-no-stack-dmb/base-133-manifest.json",
+    "sha256": "f3f9ab5e9dc5235dfdb422bf0323a4048990cb647a6bd083ef783691fd6792cb",
+    "bytes": 150859
+  }
+}

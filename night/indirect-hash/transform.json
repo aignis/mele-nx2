@@ -1,0 +1,21 @@
+{
+  "name": "N02-immutable-hash-1b",
+  "script": {
+    "local_path": "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/indirect_hash_n02/transform.py",
+    "git_path": "scripts/indirect_hash_n02/transform.py"
+  },
+  "inputs": [
+    {
+      "local_path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/dispatch_gen_patched.c"
+    }
+  ],
+  "outputs": [
+    "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hash/dispatch_gen.c"
+  ],
+  "command": [
+    "/usr/bin/python3",
+    "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/indirect_hash_n02/transform.py",
+    "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/dispatch_gen_patched.c",
+    "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hash/dispatch_gen.c"
+  ]
+}

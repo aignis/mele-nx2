@@ -1,0 +1,18 @@
+{
+  "status": "PASS_EXACT_SPLIT_MUTANTS_REJECTED",
+  "command": [
+    "aarch64-linux-gnu-gcc",
+    "-static",
+    "-O2",
+    "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-asm/split-witness.c",
+    "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-asm/split-witness.S",
+    "-o",
+    "/tmp/me1-build/t1841/split-witness"
+  ],
+  "rc": 0,
+  "sources": {
+    "split-witness.c": "e7de1102a6ee6592bfd9f2d31bd2b8af9cfd1a04382a25e26a99fd0222336c58",
+    "split-witness.S": "ca350d06a4a680c24205ef9ac3bb7069d615a6e188bf930a49f6818e9036a9f6"
+  },
+  "limit": "Deterministic legal instruction schedules; complementary to reused mixed-width herd witnesses, no physical weak-order claim"
+}

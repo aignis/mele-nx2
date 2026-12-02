@@ -1,0 +1,94 @@
+{
+  "decoded_words": 44266835,
+  "executable_sections": [
+    "Disassembly of section .fini:",
+    "Disassembly of section .init:",
+    "Disassembly of section .text:"
+  ],
+  "mode": "full llvm-objdump -d; no symbol/address filter",
+  "elf": "/mnt/v/masseffect/me1-sw2/out/night-20261201/N02-indirect-counter/N02-indirect-counter-ME1-nx2.elf",
+  "prohibited": [],
+  "observed_sme_sve": [
+    [
+      "__libgcc_arm_za_disable",
+      "a4f69d4: d503447f     \tsmstop\tza"
+    ],
+    [
+      "__libgcc_arm_tpidr2_save",
+      "a4f6a14: e1206200     \tstr\tza[w15, 0], [x16]"
+    ],
+    [
+      "__libgcc_arm_tpidr2_save",
+      "a4f6a18: e1206201     \tstr\tza[w15, 1], [x16, #0x1, mul vl]"
+    ],
+    [
+      "__libgcc_arm_tpidr2_save",
+      "a4f6a1c: e1206202     \tstr\tza[w15, 2], [x16, #0x2, mul vl]"
+    ],
+    [
+      "__libgcc_arm_tpidr2_save",
+      "a4f6a20: e1206203     \tstr\tza[w15, 3], [x16, #0x3, mul vl]"
+    ],
+    [
+      "__libgcc_arm_tpidr2_save",
+      "a4f6a24: e1206204     \tstr\tza[w15, 4], [x16, #0x4, mul vl]"
+    ],
+    [
+      "__libgcc_arm_tpidr2_save",
+      "a4f6a28: e1206205     \tstr\tza[w15, 5], [x16, #0x5, mul vl]"
+    ],
+    [
+      "__libgcc_arm_tpidr2_save",
+      "a4f6a2c: e1206206     \tstr\tza[w15, 6], [x16, #0x6, mul vl]"
+    ],
+    [
+      "__libgcc_arm_tpidr2_save",
+      "a4f6a30: e1206207     \tstr\tza[w15, 7], [x16, #0x7, mul vl]"
+    ],
+    [
+      "__libgcc_arm_tpidr2_save",
+      "a4f6a34: e1206208     \tstr\tza[w15, 8], [x16, #0x8, mul vl]"
+    ],
+    [
+      "__libgcc_arm_tpidr2_save",
+      "a4f6a38: e1206209     \tstr\tza[w15, 9], [x16, #0x9, mul vl]"
+    ],
+    [
+      "__libgcc_arm_tpidr2_save",
+      "a4f6a3c: e120620a     \tstr\tza[w15, 10], [x16, #0xa, mul vl]"
+    ],
+    [
+      "__libgcc_arm_tpidr2_save",
+      "a4f6a40: e120620b     \tstr\tza[w15, 11], [x16, #0xb, mul vl]"
+    ],
+    [
+      "__libgcc_arm_tpidr2_save",
+      "a4f6a44: e120620c     \tstr\tza[w15, 12], [x16, #0xc, mul vl]"
+    ],
+    [
+      "__libgcc_arm_tpidr2_save",
+      "a4f6a48: e120620d     \tstr\tza[w15, 13], [x16, #0xd, mul vl]"
+    ],
+    [
+      "__libgcc_arm_tpidr2_save",
+      "a4f6a4c: e120620e     \tstr\tza[w15, 14], [x16, #0xe, mul vl]"
+    ],
+    [
+      "__libgcc_arm_tpidr2_save",
+      "a4f6a50: e120620f     \tstr\tza[w15, 15], [x16, #0xf, mul vl]"
+    ],
+    [
+      "__libgcc_arm_tpidr2_save",
+      "a4f6a58: 04305a10     \taddsvl\tx16, x16, #0x10"
+    ],
+    [
+      "__libgcc_arm_tpidr2_save",
+      "a4f6a70: 04e0e3f0     \tcntd\tx16"
+    ],
+    [
+      "__libgcc_arm_tpidr2_save",
+      "a4f6a78: d503467f     \tsmstop"
+    ]
+  ],
+  "note": "Compare guarded libgcc and unwinder cntd instructions against accepted 08; five unwinder cntd have no proven guard."
+}

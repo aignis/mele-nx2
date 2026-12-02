@@ -1,0 +1,105 @@
+warning: safe.directory ''*'' not absolute
+diff --git a/runtime/host/host_libc_patch.sed b/runtime/host/host_libc_patch.sed
+index ba94b0c..60c8e6a 100644
+--- a/runtime/host/host_libc_patch.sed
++++ b/runtime/host/host_libc_patch.sed
+@@ -1,4 +1,6 @@
+ # The host bench must not spend minutes scanning the whole 3.5 GiB guest arena if
++# Switch exposes the physical timer at EL0; use the same monotonic timer on AArch64 host.
++s/cntvct_el0/cntpct_el0/g
+ # a malformed wide format string is not NUL-terminated.  Real UE formats here are
+ # short; preserve the normal loop while bounding this diagnostic platform path.
+ s/for (uint64_t i = 0; gok(fmt + i \* (uint64_t)isz, (uint64_t)isz); i++) {/for (uint64_t i = 0; i < 0x10000u \&\& gok(fmt + i * (uint64_t)isz, (uint64_t)isz); i++) {/
+diff --git a/runtime/switch/Makefile.runtime-lift b/runtime/switch/Makefile.runtime-lift
+index 6ad35ea..7f3900b 100644
+--- a/runtime/switch/Makefile.runtime-lift
++++ b/runtime/switch/Makefile.runtime-lift
+@@ -106,8 +106,8 @@ dispatch_gen.o: $(ROOT)/out/lift-gen/dispatch_gen.c
+ # (bounded wide-format scan, me1_switch_to after thread create) shared with runtime/host.
+ sw_libc_shims.c: $(ROOT)/runtime/bare/libc_shims.c $(ROOT)/runtime/host/host_libc_patch.sed $(TOPDIR)/Makefile.runtime-lift
+ 	@sed 's/^extern uint8_t guest\[\];/extern uint8_t *guest;/' $< | sed -e '1s/^\xEF\xBB\xBF//' -e '1i #include <stdint.h>' -e '1i #include <string.h>' | awk '		BEGIN { host = 0 } 		/^static int64_t sh_call\(uint64_t op, uint64_t \*block\)/ { 			print "extern int64_t nro_sh_call(uint64_t op, uint64_t *block);"; 			print "static int64_t sh_call(uint64_t op, uint64_t *block) { return nro_sh_call(op, block); }"; host = 1; next 		} 		host && /^}/ { host = 0; next } 		!host { print }' | sed -f $(ROOT)/runtime/host/host_libc_patch.sed | sed -e '1s/^\xEF\xBB\xBF//' -e '1i #define ME1_HOST_ROOT "sdmc:/me1/ME1/"' > $@
+-sw_gnm_driver.c: $(ROOT)/runtime/bare/gnm/gnm_driver.c $(TOPDIR)/Makefile.runtime-lift
+-	@sed -e 's/^extern uint8_t guest\[\];/extern uint8_t *guest;/' -e 's/^static int64_t sh(uint64_t op, void \*blk);/int64_t sh(uint64_t op, void *blk);/' -e 's/^static int64_t sh(uint64_t op, void \*blk) {/static int64_t sh_unused(uint64_t op, void *blk) {/' -e 's/^    st_submits++;/    st_submits++; lift_gnm_submit_hook(st_submits);/' -e '1i extern void lift_gnm_submit_hook(unsigned long long);' $< > $@
++sw_gnm_driver.c: $(ROOT)/runtime/bare/gnm/gnm_driver.c $(ROOT)/runtime/host/host_timer_patch.sed $(TOPDIR)/Makefile.runtime-lift
++	@sed -e 's/^extern uint8_t guest\[\];/extern uint8_t *guest;/' -e 's/^static int64_t sh(uint64_t op, void \*blk);/int64_t sh(uint64_t op, void *blk);/' -e 's/^static int64_t sh(uint64_t op, void \*blk) {/static int64_t sh_unused(uint64_t op, void *blk) {/' -e 's/^    st_submits++;/    st_submits++; lift_gnm_submit_hook(st_submits);/' -e '1i extern void lift_gnm_submit_hook(unsigned long long);' $< | sed -f $(ROOT)/runtime/host/host_timer_patch.sed > $@
+ sw_gnm_driver.o: sw_gnm_driver.c
+ 	@$(CC) $(CFLAGS) -w -I$(ROOT)/runtime/bare/gnm -c $< -o $@
+ sw_threads_asm.S: $(ROOT)/runtime/bare/threads.S
+diff --git a/runtime/switch/source/lift_nro_io.c b/runtime/switch/source/lift_nro_io.c
+index fd95b3c..e49dfdf 100644
+--- a/runtime/switch/source/lift_nro_io.c
++++ b/runtime/switch/source/lift_nro_io.c
+@@ -225,7 +225,7 @@ void lift_trace(const char *kind, const char *name, uint64_t a, uint64_t b) {
+     if (l > 0) {
+         if (g_trace_lock_ready) mutexLock(&g_trace_lock);
+         ssize_t w = write(g_trace_fd, buf, (size_t)l); (void)w;
+-        if ((n & 3u) == 3u) fsync(g_trace_fd);
++        if ((n & 63u) == 63u) fsync(g_trace_fd);
+         if (g_trace_lock_ready) mutexUnlock(&g_trace_lock);
+         svcOutputDebugString(buf, (size_t)l);
+     }
+@@ -244,7 +244,7 @@ void lift_trace_hle(const char *name, uint64_t site, const uint64_t *a, uint64_t
+     if (l > 0) {
+         if (g_trace_lock_ready) mutexLock(&g_trace_lock);
+         ssize_t w = write(g_trace_fd, buf, (size_t)l); (void)w;
+-        if ((n & 3u) == 3u) fsync(g_trace_fd);
++        if ((n & 63u) == 63u) fsync(g_trace_fd);
+         if (g_trace_lock_ready) mutexUnlock(&g_trace_lock);
+         svcOutputDebugString(buf, (size_t)l);
+     }
+diff --git a/runtime/switch/source/lift_threads.c b/runtime/switch/source/lift_threads.c
+index 4d28300..acac453 100644
+--- a/runtime/switch/source/lift_threads.c
++++ b/runtime/switch/source/lift_threads.c
+@@ -47,6 +47,13 @@ static void thread_event(const char *kind, int slot, int aux) {
+         printf("HOST_THREAD_EVENT n=%u kind=%s slot=%d aux=%d\n", ++g_thread_events, kind, slot, aux);
+ }
+ 
++static int has_runnable_other(int cur) {
++    if (cur != -1 && g_main_state == TH_RUNNABLE) return 1;
++    for (int i = 0; i < THREAD_MAX; i++)
++        if (i != cur && g_threads[i].state == TH_RUNNABLE) return 1;
++    return 0;
++}
++
+ void me1_threads_init(uint64_t tls_base) {
+     g_tls_base = tls_base; g_started = 1; g_current_idx = -1; g_main_state = TH_RUNNING; g_thread_events = 0;
+     for (int i = 0; i < THREAD_MAX; i++) g_threads[i].state = TH_FREE;
+@@ -70,6 +77,10 @@ static void thread_start(void) {
+ void me1_yield(void) {
+     if (!g_started) return;
+     int cur = g_current_idx, next = -2;
++    if (!has_runnable_other(cur)) {
++        thread_event("yield_no_runnable", cur, -1);
++        return;
++    }
+     for (int k = 1; k <= THREAD_MAX + 1; k++) {
+         int c = ((cur + 1 + k) % (THREAD_MAX + 1)) - 1;
+         if (c == cur) continue;
+@@ -150,6 +161,7 @@ int me1_thread_count(void) { int n = 0; for (int i = 0; i < THREAD_MAX; i++) n +
+  * tight time-poll loops.  Yield periodically even when CNTVCT advances, and
+  * immediately after a few unchanged reads. */
+ void me1_time_yield(uint64_t value) {
++    if (!has_runnable_other(g_current_idx)) return;
+     if (value == g_last_time_value) g_time_same++; else g_time_same = 0;
+     g_last_time_value = value;
+     g_time_calls++;
+diff --git a/runtime/switch/source/runtime_lift.c b/runtime/switch/source/runtime_lift.c
+index 17df4b3..2d1ccf6 100644
+--- a/runtime/switch/source/runtime_lift.c
++++ b/runtime/switch/source/runtime_lift.c
+@@ -118,6 +118,7 @@ int main(void) {
+     lift_log_early("LIFT_MAIN");
+     lift_trace_open();
+     lift_log_open_sd("sdmc:/" LIFT_STR(LIFT_NAME) ".log"); /* libounce already mounts sdmc:; mount only on failure */
++    mark("LIFT_BUILD lite_b469dd9_a10901b_8594597");
+     int nx = lift_log_attach_nxlink();
+     mark(nx ? "LIFT_NXLINK_OK (stdio -> PC, TCP 28771)" : "LIFT_NXLINK_FAIL (SD log only)");
+     mark("LIFT_NO_CONSOLEINIT");
+diff --git a/runtime/host/host_timer_patch.sed b/runtime/host/host_timer_patch.sed
+new file mode 100644
+--- /dev/null
++++ b/runtime/host/host_timer_patch.sed
+@@ -0,0 +1,2 @@
++# Shared AArch64 timer substitution for platform-generated HLE sources.
++s/cntvct_el0/cntpct_el0/g

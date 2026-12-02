@@ -1,0 +1,22 @@
+{
+  "commit": "5dd938b0942f119fae6f28673719a2d7cc9e42ad",
+  "push_verified": true,
+  "remote": {
+    "e2/t1883-tso-real-site": "5dd938b0942f119fae6f28673719a2d7cc9e42ad\trefs/heads/e2/t1883-tso-real-site",
+    "entrega/1883-tso-real-site": "5dd938b0942f119fae6f28673719a2d7cc9e42ad\trefs/heads/entrega/1883-tso-real-site"
+  },
+  "free_bytes": {
+    "/mnt/c": 286408048640,
+    "/mnt/v": 323352264704,
+    "/": 804734607360
+  },
+  "files": {
+    "out/night-20261201/tso-fallthrough-real-site.json": "29008d732d8ab0948c2ccc344e033dbe0a6ad638e28ee4a78a0e7b8801fd1670",
+    "out/night-20261201/tso-fallthrough-real-site/analyze.py": "6ddcd8a746b55221eab12790cddaf36a8458cc4b30b2026a0d2e29d7a8210f10",
+    "out/night-20261201/tso-fallthrough-real-site/inventory.json": "dcdb85fd3280743cd3866829373dc0110183cfa2f9fa164141570a92af7e92eb",
+    "out/night-20261201/tso-fallthrough-real-site/function-original.txt": "97af86284998a13d5125999349a9a7b17b323fa0aadc10f92c7a35a6aab2a4e1",
+    "out/night-20261201/tso-fallthrough-real-site/finalize.py": "901b3cb31d387806f4a3282928460dfeeb980099424cbb70ead42720d8e5b4df",
+    "out/night-20261201/tso-fallthrough-real-site/linked-intermediate-targets.json": "f0a6a9be0a3b7d919731780fb39fcadce1469a0f0567147cd4ce2bbe46edb975",
+    "out/night-20261201/tso-fallthrough-real-site/selected-site-words.json": "c46fc79396b4932dc57b55bbe40e121e3a128683be6e23c5c42f1dab42fc2f83"
+  }
+}

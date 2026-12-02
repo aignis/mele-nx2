@@ -1,0 +1,39 @@
+T1655 (salida temprana de sonda). Entrega: out/physical-results-20261201/probe-early-exit-analysis.txt
+Observaciones del lote de lectura iniciado 2026-12-01T16:20:36.816972+00:00:
+Una conexion a 192.168.1.36:5000 mediante tools/sw2_ftp read-batch. Ninguna escritura, renombrado, archivado ni borrado remoto.
+/switch/cpu132: CWD devuelve exactamente 550 Directory unavailable. No se pudieron recoger resultados; esto prueba inaccesibilidad por FTP, no por si solo inexistencia fisica ni ausencia de ejecucion.
+/switch/me1-cpu-memory-probe.cfg: RETR completo, 2 bytes, hex 31 0a; SHA256 4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865. Comparacion binaria local PASS con b"1\n".
+/switch/132-cpu-memory-probe.nro: SIZE 9519160, coincide con out/132-cpu-memory-probe-upload/receipt.json y NRO local. Sin redescarga del NRO.
+NRO local revalidado: f673d5a7651924103bf8ae2a0b22d87ace72f229b21359799c743b2dbe5167bc. SIZE no acredita igualdad de bytes remotos ni que el usuario lanzara esa ruta.
+Evidencia FTP: out/physical-results-20261201/t1655-ftp/receipt.json y files/0/me1-cpu-memory-probe.cfg.
+
+Salidas efectivas anteriores a mkdir, en out/132-cpu-memory-probe/source/main132.cpp:
+lineas 15-16: fopen/fread/ferror del marcador; ausente, ilegible o contenido diferente de exactamente 31 0a devuelve 0 en silencio.
+linea 17: creacion de hilo watchdog; fallo/abort de runtime es posible sin log. Watchdog explicito sale con 124 tras 55 segundos, incompatible con menos de un segundo si el tiempo comunicado es exacto y es esta ejecucion.
+lineas 18-21: inicializacion dispatcher y vkCreateInstance; error VkResult devuelve 10, silencioso.
+linea 22: primera enumeracion de dispositivos falla, cero dispositivos o mas de 16: 11.
+linea 23: segunda enumeracion falla: 12.
+linea 24: cero familias de colas o mas de 64: 13.
+linea 25: ninguna familia con queueCount distinto de cero: 14.
+linea 26: primera enumeracion de extensiones falla o mas de 1024: 15.
+linea 27: segunda enumeracion de extensiones falla: 16.
+lineas 28-31: habilita external_memory_host solo si anunciado; vkCreateDevice falla: 17; inicializa dispatcher del dispositivo.
+linea 32: mkdir no comprueba resultado; luego construye ruta run-<armGetSystemTick>.log. Fallo de mkdir permite seguir hasta open, por lo que carpeta inaccesible no demuestra retorno anterior a Vulkan.
+Ademas: loader/libnx/montaje sdmc, inicializadores, resolucion de funciones, llamadas Vulkan y excepcion/abort pueden terminar antes de mkdir sin diagnostico persistido de este main. No hay evidencia positiva de ninguno de estos fallos.
+
+Despues de mkdir: probe132.cpp:30-32 crea otro watchdog y abre O_EXCL; fallo de open imprime CPU132 open errno en stderr y devuelve 2. stderr no esta acreditado como visible/persistido. Las consultas de memoria/dispositivo preceden a la primera escritura CPU132 begin (lineas 34-36), por lo que un fallo ahi tampoco dejaria ese registro. No hay pantalla de resultado ni otra ruta de logs acreditada.
+Retornos de la sonda: 0 exito, 1 comprobaciones fallidas, 2 fallo de persistencia, 124 watchdog. Un retorno rapido tampoco acredita exito.
+
+Identidad estatica: se han recalculado SHA256 de main132.cpp y probe132.cpp y coinciden con probe-contract-check.json (cbfb31548c6b0471550480eb6a64e9c59d365724948c18810edd6adc4f3fb2af y adac9c8a7fe8963936bc9b60609d874f4fbcbabdecea8a7584770a7426fe7712). No se recompilo ni modifico candidato.
+
+Dictamen y evidencia discriminante:
+Marcador: los bytes actuales son correctos; no sostienen la hipotesis de contenido OFF actual. No acreditan fopen/fread/montaje dentro del proceso ni bytes en el instante del lanzamiento.
+Vulkan: no hay VkResult, codigo de salida ni hito CPU persistido antes de mkdir; no permite distinguir los ocho retornos, un abort o un problema previo del loader. Un codigo de retorno 10-17 y el resultado de la llamada concreta discriminarian estas rutas; no estan disponibles en lo recogido.
+Persistencia: un errno de mkdir/open o un log CPU132 begin distinguiria acceso SD y progreso; no se han observado. La ausencia de carpeta tambien admite mkdir fallido o ruta inaccesible por FTP.
+Identidad: recibo de subida y SIZE son consistentes; falta confirmacion de ruta efectivamente ejecutada y hash remoto. No se declara identidad remota verificada criptograficamente.
+La vuelta al menu en menos de un segundo es observacion del usuario, no una causa. Causa indeterminada con esta evidencia. No se pide ni realiza otra prueba fisica ni nueva sonda.
+
+Herramienta: ampliado tools/sw2_ftp con read-batch sobre la version canonica vigente (el worktree tenia una version antigua); conserva pacing >=1 s, reintentos y fallback existentes. self-test existente PASS y scripts/t1655/test_read_batch.py PASS (carpeta presente/ausente, una conexion, continuacion de lecturas, sin mutaciones).
+Espacio al cierre: C: 296178733056 bytes; V: 381554786304 bytes.
+
+Rama entrega/t1655-probe-early-exit; commit e5e3440123b35be95ca3a1c3ef3b3d1f8c7c2a2a; push verificado por git ls-remote con ese mismo hash.

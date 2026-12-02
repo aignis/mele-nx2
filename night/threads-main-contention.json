@@ -1,0 +1,277 @@
+{
+  "task": "T1758",
+  "status": "complete_with_attribution_limits",
+  "scope": "read-only analysis; no implementation",
+  "sources": [
+    "out/physical-results-20261201/game133/",
+    "out/133-performance-verification/metrics.json",
+    "out/133-savedata-names-prepared/receipt.json"
+  ],
+  "conclusion": "CPU principal casi saturada; otros guest consumen CPU pero no hay prueba de desalojo del principal ni identidad completa para t19-t21.",
+  "effective_sources": {
+    "DWARF": "133-savedata-names-ME1-nx2.elf: lift_threads.c y runtime_lift.c /home/icasula/e1-t1446-terminal-runtime/runtime/switch/source/; lift_perf.c /home/icasula/e2-t72-all-in-one/runtime/switch/source/",
+    "sampling": "lift_threads.c:1008-1057; lift_thread_cpu_fmt.h:19-43,51-86",
+    "creation": "lift_threads.c:813-829,839-857,975-986",
+    "affinity": "lift_affinity_policy.h:19-36,40-59"
+  },
+  "windows": [
+    {
+      "run": "7a7e4fd66d944184f3c04e9f22eb0518",
+      "source": "out\\physical-results-20261201\\game133\\me1\\runs\\0a0188029f3b5ef2f4e10a360d589b1f\\7a7e4fd66d944184f3c04e9f22eb0518\\t8-telemetry.log",
+      "sha256": "dcfd29039e6dc3a3edeb054dbd684ba34c70b4ba9f790fca923249acb7b1f1f9",
+      "selection": "Normandy windows inherited from metrics.json; similar scene class, not identical workload or controlled A/B",
+      "seq": [
+        77,
+        84
+      ],
+      "baseline_line": 4851,
+      "duration_ms": 41901,
+      "frames": 207,
+      "main_cpu_ms": 39980,
+      "main_core_equivalent": 0.9541538388105296,
+      "cp_cpu_ms": 6529,
+      "pending_cpu_ms": 627,
+      "guest_top_observed_lower_bound_ms": {
+        "21": 16798,
+        "18": 7508,
+        "19": 4871,
+        "4": 496,
+        "5": 592,
+        "6": 302
+      },
+      "guest_top_appearances": {
+        "21": 8,
+        "18": 8,
+        "19": 8,
+        "4": 3,
+        "5": 3,
+        "6": 2
+      },
+      "samples": [
+        {
+          "seq": "77",
+          "sampler_tick_ms": 505462,
+          "line": 4924,
+          "frames": "5674",
+          "cpu_main_ms": "5006",
+          "cpu_cp_ms": "931",
+          "cpu_pend_ms": "77",
+          "game_cpu_ms": "5003",
+          "cpu_top": "t21:2232ms,t18:942ms,t19:663ms,t4:167ms"
+        },
+        {
+          "seq": "78",
+          "sampler_tick_ms": 510695,
+          "line": 5001,
+          "frames": "5700",
+          "cpu_main_ms": "4997",
+          "cpu_cp_ms": "742",
+          "cpu_pend_ms": "79",
+          "game_cpu_ms": "4994",
+          "cpu_top": "t21:1952ms,t18:928ms,t19:576ms,t5:189ms"
+        },
+        {
+          "seq": "79",
+          "sampler_tick_ms": 515939,
+          "line": 5078,
+          "frames": "5725",
+          "cpu_main_ms": "5006",
+          "cpu_cp_ms": "781",
+          "cpu_pend_ms": "75",
+          "game_cpu_ms": "5003",
+          "cpu_top": "t21:2103ms,t18:943ms,t19:426ms,t6:161ms"
+        },
+        {
+          "seq": "80",
+          "sampler_tick_ms": 521182,
+          "line": 5152,
+          "frames": "5752",
+          "cpu_main_ms": "5019",
+          "cpu_cp_ms": "677",
+          "cpu_pend_ms": "78",
+          "game_cpu_ms": "5016",
+          "cpu_top": "t21:1942ms,t18:925ms,t19:521ms,t4:143ms"
+        },
+        {
+          "seq": "81",
+          "sampler_tick_ms": 526418,
+          "line": 5232,
+          "frames": "5777",
+          "cpu_main_ms": "4959",
+          "cpu_cp_ms": "1107",
+          "cpu_pend_ms": "86",
+          "game_cpu_ms": "4956",
+          "cpu_top": "t21:2347ms,t18:962ms,t19:652ms,t4:186ms"
+        },
+        {
+          "seq": "82",
+          "sampler_tick_ms": 531646,
+          "line": 5313,
+          "frames": "5803",
+          "cpu_main_ms": "4972",
+          "cpu_cp_ms": "766",
+          "cpu_pend_ms": "75",
+          "game_cpu_ms": "4969",
+          "cpu_top": "t21:2018ms,t18:943ms,t19:629ms,t5:256ms"
+        },
+        {
+          "seq": "83",
+          "sampler_tick_ms": 536880,
+          "line": 5394,
+          "frames": "5830",
+          "cpu_main_ms": "5014",
+          "cpu_cp_ms": "766",
+          "cpu_pend_ms": "80",
+          "game_cpu_ms": "5011",
+          "cpu_top": "t21:2088ms,t18:928ms,t19:685ms,t5:147ms"
+        },
+        {
+          "seq": "84",
+          "sampler_tick_ms": 542134,
+          "line": 5473,
+          "frames": "5856",
+          "cpu_main_ms": "5007",
+          "cpu_cp_ms": "759",
+          "cpu_pend_ms": "77",
+          "game_cpu_ms": "5004",
+          "cpu_top": "t21:2116ms,t18:937ms,t19:719ms,t6:141ms"
+        }
+      ]
+    },
+    {
+      "run": "1e8ea1ab6617399f7f00cd12876aad80",
+      "source": "out\\physical-results-20261201\\game133\\me1\\runs\\0a0188029f3b5ef2f4e10a360d589b1f\\1e8ea1ab6617399f7f00cd12876aad80\\t8-telemetry.log",
+      "sha256": "dc5703e50f70d31c1b3d657e3f5b53e0ef241c840ac2577a6efa4551439db4e7",
+      "selection": "Normandy windows inherited from metrics.json; similar scene class, not identical workload or controlled A/B",
+      "seq": [
+        49,
+        56
+      ],
+      "baseline_line": 2561,
+      "duration_ms": 42118,
+      "frames": 217,
+      "main_cpu_ms": 39191,
+      "main_core_equivalent": 0.9305047723063773,
+      "cp_cpu_ms": 14311,
+      "pending_cpu_ms": 768,
+      "guest_top_observed_lower_bound_ms": {
+        "20": 9755,
+        "21": 25020,
+        "18": 7936,
+        "5": 349,
+        "19": 1571,
+        "0": 1351
+      },
+      "guest_top_appearances": {
+        "20": 2,
+        "21": 8,
+        "18": 8,
+        "5": 1,
+        "19": 7,
+        "0": 6
+      },
+      "samples": [
+        {
+          "seq": "49",
+          "sampler_tick_ms": 958037,
+          "line": 2646,
+          "frames": "5726",
+          "cpu_main_ms": "4649",
+          "cpu_cp_ms": "1667",
+          "cpu_pend_ms": "89",
+          "game_cpu_ms": "4646",
+          "cpu_top": "t20:5095ms,t21:3025ms,t18:1033ms,t5:349ms"
+        },
+        {
+          "seq": "50",
+          "sampler_tick_ms": 963323,
+          "line": 2729,
+          "frames": "5751",
+          "cpu_main_ms": "4892",
+          "cpu_cp_ms": "1672",
+          "cpu_pend_ms": "91",
+          "game_cpu_ms": "4889",
+          "cpu_top": "t20:4660ms,t21:3150ms,t18:1050ms,t19:233ms"
+        },
+        {
+          "seq": "51",
+          "sampler_tick_ms": 968715,
+          "line": 2805,
+          "frames": "5778",
+          "cpu_main_ms": "4785",
+          "cpu_cp_ms": "1831",
+          "cpu_pend_ms": "94",
+          "game_cpu_ms": "4782",
+          "cpu_top": "t21:2624ms,t18:987ms,t19:228ms,t0:200ms"
+        },
+        {
+          "seq": "52",
+          "sampler_tick_ms": 973947,
+          "line": 2895,
+          "frames": "5805",
+          "cpu_main_ms": "4963",
+          "cpu_cp_ms": "1802",
+          "cpu_pend_ms": "98",
+          "game_cpu_ms": "4960",
+          "cpu_top": "t21:3233ms,t18:981ms,t0:229ms,t19:221ms"
+        },
+        {
+          "seq": "53",
+          "sampler_tick_ms": 979190,
+          "line": 2979,
+          "frames": "5834",
+          "cpu_main_ms": "4966",
+          "cpu_cp_ms": "1917",
+          "cpu_pend_ms": "101",
+          "game_cpu_ms": "4963",
+          "cpu_top": "t21:3225ms,t18:972ms,t0:228ms,t19:222ms"
+        },
+        {
+          "seq": "54",
+          "sampler_tick_ms": 984441,
+          "line": 3063,
+          "frames": "5861",
+          "cpu_main_ms": "4988",
+          "cpu_cp_ms": "1712",
+          "cpu_pend_ms": "97",
+          "game_cpu_ms": "4985",
+          "cpu_top": "t21:3240ms,t18:988ms,t0:231ms,t19:223ms"
+        },
+        {
+          "seq": "55",
+          "sampler_tick_ms": 989680,
+          "line": 3145,
+          "frames": "5890",
+          "cpu_main_ms": "4983",
+          "cpu_cp_ms": "1864",
+          "cpu_pend_ms": "100",
+          "game_cpu_ms": "4980",
+          "cpu_top": "t21:3295ms,t18:963ms,t0:236ms,t19:222ms"
+        },
+        {
+          "seq": "56",
+          "sampler_tick_ms": 994912,
+          "line": 3231,
+          "frames": "5918",
+          "cpu_main_ms": "4965",
+          "cpu_cp_ms": "1846",
+          "cpu_pend_ms": "98",
+          "game_cpu_ms": "4962",
+          "cpu_top": "t21:3228ms,t18:962ms,t0:227ms,t19:222ms"
+        }
+      ]
+    }
+  ],
+  "identity": {
+    "main": "guest_main_enter terminal.log:7 run 7a7e4fd6; slot -1, tid1360; separate g_main_os_handle; game_cpu_ms subset of cpu_main_ms, never sum them",
+    "t18": "guest slot18, not OS TID18. Audio events guest=18 generation21 execute audio operations; does not establish all CPU belongs to audio or its entry function",
+    "t19_t20_t21": "guest slots only; no launch/start/individual affinity records found in supplied text logs; no defensible function or stable cross-run generation binding",
+    "cp_pending": "native role handles, separate from guest slots; retained last CPU delta on failed query, so not unconditionally fresh"
+  },
+  "contention": {
+    "demonstrated": "Other guest slots execute in same sampling intervals; main consumes approximately one core. Launch policy shares guest mask and sets ideal core, not exclusive ownership. Snapshot service roles after=3f allows overlap.",
+    "unknown": "Per-slot actual core residency, runnable/preemption duration, scheduler contention, lock ownership, exact t19-t21 guest entry/name and per-run generation. Static policy/source does not establish actual individual affinity during chosen intervals. No causal FPS loss established.",
+    "double_counting": "top4 is truncated lower bound; absent slot not zero. Sum deltas once, not differences of deltas; do not add game_cpu_ms to main, nor main/core/process aggregates to guest totals. CP/Pending retained-read caveat applies."
+  },
+  "recommendation": "Priorizar reducci?n de trabajo CPU activo del principal; t21 es el mayor consumidor guest persistente observado y el primer objetivo de atribuci?n con evidencias ya disponibles, sin cambiar afinidad. No recomendar fijar/mover hilos ni cuantificar ganancia de contenci?n con estos logs."
+}

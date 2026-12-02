@@ -1,0 +1,18 @@
+[
+  {
+    "suite": "slow-none",
+    "rc": 0
+  },
+  {
+    "suite": "slow-legacy",
+    "rc": 0
+  },
+  {
+    "suite": "slow-row",
+    "rc": 0
+  },
+  {
+    "suite": "hle-reentry",
+    "rc": 0
+  }
+]

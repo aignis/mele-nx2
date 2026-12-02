@@ -1,0 +1,156 @@
+{
+  "status": "PASS_INCREMENTAL_STATIC",
+  "object_sha256": "88bc278c5bd2058e40353c600de1fc6479ee38c71e6683ddbed6bf5d0e84dd12",
+  "parent_sha256": "9999c11895d4db2243777841bf700fac3dc5d7a837deb3d5d7f55425403657ea",
+  "text_delta_bytes": -112,
+  "functions": [
+    {
+      "function": "_fn_0x76920",
+      "unchanged": true,
+      "old_offset": 0,
+      "new_offset": 0,
+      "old_bytes": 16936,
+      "new_bytes": 16936
+    },
+    {
+      "function": "_fn_0x776c0",
+      "unchanged": true,
+      "old_offset": 16936,
+      "new_offset": 16936,
+      "old_bytes": 2468,
+      "new_bytes": 2468
+    },
+    {
+      "function": "_fn_0x77870",
+      "unchanged": true,
+      "old_offset": 19404,
+      "new_offset": 19404,
+      "old_bytes": 2636,
+      "new_bytes": 2636
+    },
+    {
+      "function": "_fn_0x77a60",
+      "unchanged": true,
+      "old_offset": 22040,
+      "new_offset": 22040,
+      "old_bytes": 2744,
+      "new_bytes": 2744
+    },
+    {
+      "function": "_fn_0x77c40",
+      "unchanged": true,
+      "old_offset": 24784,
+      "new_offset": 24784,
+      "old_bytes": 28060,
+      "new_bytes": 28060
+    },
+    {
+      "function": "_fn_0x78e90",
+      "unchanged": true,
+      "old_offset": 52844,
+      "new_offset": 52844,
+      "old_bytes": 29508,
+      "new_bytes": 29508
+    },
+    {
+      "function": "_fn_0x7a1e0",
+      "unchanged": true,
+      "old_offset": 82352,
+      "new_offset": 82352,
+      "old_bytes": 25964,
+      "new_bytes": 25964
+    },
+    {
+      "function": "_fn_0x7b330",
+      "unchanged": false,
+      "old_offset": 108316,
+      "new_offset": 108316,
+      "old_bytes": 84780,
+      "new_bytes": 84668
+    },
+    {
+      "function": "_fn_0x81330",
+      "unchanged": true,
+      "old_offset": 193096,
+      "new_offset": 192984,
+      "old_bytes": 27732,
+      "new_bytes": 27732
+    },
+    {
+      "function": "_fn_0x82650",
+      "unchanged": true,
+      "old_offset": 220828,
+      "new_offset": 220716,
+      "old_bytes": 1376,
+      "new_bytes": 1376
+    },
+    {
+      "function": "_fn_0x82780",
+      "unchanged": true,
+      "old_offset": 222204,
+      "new_offset": 222092,
+      "old_bytes": 10268,
+      "new_bytes": 10268
+    },
+    {
+      "function": "_fn_0x82ee0",
+      "unchanged": true,
+      "old_offset": 232472,
+      "new_offset": 232360,
+      "old_bytes": 9768,
+      "new_bytes": 9768
+    },
+    {
+      "function": "_fn_0x83670",
+      "unchanged": true,
+      "old_offset": 242240,
+      "new_offset": 242128,
+      "old_bytes": 11292,
+      "new_bytes": 11292
+    },
+    {
+      "function": "_fn_0x83f20",
+      "unchanged": true,
+      "old_offset": 253532,
+      "new_offset": 253420,
+      "old_bytes": 13772,
+      "new_bytes": 13772
+    },
+    {
+      "function": "_fn_0x84af0",
+      "unchanged": true,
+      "old_offset": 267304,
+      "new_offset": 267192,
+      "old_bytes": 15012,
+      "new_bytes": 15012
+    },
+    {
+      "function": "_fn_0x85590",
+      "unchanged": true,
+      "old_offset": 282316,
+      "new_offset": 282204,
+      "old_bytes": 13000,
+      "new_bytes": 13000
+    },
+    {
+      "function": "_fn_0x85f20",
+      "unchanged": true,
+      "old_offset": 295316,
+      "new_offset": 295204,
+      "old_bytes": 10892,
+      "new_bytes": 10892
+    }
+  ],
+  "other_16_functions_byte_exact": true,
+  "relocations_other_functions_exact": true,
+  "relocation_targets_types_addends_changed_function_preserved": true,
+  "instruction_delta": {
+    "add": 14,
+    "cset": -14,
+    "adds": -14,
+    "rmif": -14
+  },
+  "DMB_NOP_counts_preserved": true,
+  "CFI_sections": {},
+  "ISA_scope": "All decoded words of changed object; exact mnemonic multiset delta only ADD for CSET/ADDS/RMIF; no new ISA family; inherited corpus not reaudited"
+}

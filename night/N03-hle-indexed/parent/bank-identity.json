@@ -1,0 +1,306 @@
+{
+  "task": "T1766",
+  "status": "PASS_PUBLISHED_PAYLOAD_REEXECUTED",
+  "utc": "2026-12-02T00:00:29.631841+00:00",
+  "nro": {
+    "path": "out/night-20261201/N02-indirect-counter/N02-indirect-counter-ME1.nro",
+    "sha256": "4f5968318f4136cdf66e4b311e8979491d3bfd9092b6c85589a995f0f839a77f",
+    "bytes": 189616184
+  },
+  "comparisons": [
+    {
+      "name": "counter-qemu",
+      "historical_sha256": "8a2e6a139c6c327bca03d15cc7c87d1900f16387bd5c1d51322b22f6611202ef",
+      "published_sha256": "5f5cc67f4aca4b25026cccabe01e5f154ddfdfffc20700192dae19425f662913",
+      "historical_identity_equal": false,
+      "historical_binary_available": false,
+      "explanation": "Historical hash unavailable in retained executable; metadata-only equivalence cannot be certified. Re-execute published payload."
+    },
+    {
+      "name": "cache",
+      "historical_sha256": "e8b1d6ba77010f2394973648af39988dccacefc8c5f8e35eddcc95ad4b1426b8",
+      "published_sha256": "a9e5aaf8305e028e1ce8e124af8d2b7b99218b286f35d5da77f130c6834f6245",
+      "historical_identity_equal": false,
+      "historical_binary_available": false,
+      "explanation": "Historical hash unavailable in retained executable; metadata-only equivalence cannot be certified. Re-execute published payload."
+    },
+    {
+      "name": "routes",
+      "historical_sha256": "736345127f9a901c7dfb6ac30465132a5de733f6ea04cff394989278eec70fc2",
+      "published_sha256": "51dd6ee0eb5113032a8ff76918bb45e5fb0af6b4e935f480546be2f6ee7ae446",
+      "historical_identity_equal": false,
+      "historical_binary_available": false,
+      "explanation": "Historical hash unavailable in retained executable; metadata-only equivalence cannot be certified. Re-execute published payload."
+    }
+  ],
+  "provider_checks": [
+    {
+      "binary": "counter-qemu",
+      "symbol": "recomp_lookup_guest",
+      "bytes": 320,
+      "resolved_relocations": 11,
+      "linked_sha256": "ce0d5ee438cf6d7a91dac5b52a2a01b7f5ee5d5d50c06f433522937966bec100",
+      "status": "EXACT_AFTER_RELOCATION"
+    },
+    {
+      "binary": "counter-qemu",
+      "symbol": "recomp_dispatch_rows",
+      "bytes": 1205120,
+      "resolved_relocations": 75320,
+      "linked_sha256": "1ab703f9e3ed0943e1419a5e332a22edcc9529a821d6cd0a77ef2183c5733d3d",
+      "status": "EXACT_AFTER_RELOCATION"
+    },
+    {
+      "binary": "cache",
+      "symbol": "recomp_lookup_guest",
+      "bytes": 320,
+      "resolved_relocations": 11,
+      "linked_sha256": "b85d59eada32e94c2ed87ba99e280d6886100eb6aea0849d59afd43d70c1c7fa",
+      "status": "EXACT_AFTER_RELOCATION"
+    },
+    {
+      "binary": "cache",
+      "symbol": "recomp_dispatch_rows",
+      "bytes": 1205120,
+      "resolved_relocations": 75320,
+      "linked_sha256": "d7e07e6cfded740bdb73e87eb113c9d89f52ab9d10f4dd1b578aa81cb8b4e2bb",
+      "status": "EXACT_AFTER_RELOCATION"
+    },
+    {
+      "binary": "routes",
+      "symbol": "recomp_lookup_guest",
+      "bytes": 320,
+      "resolved_relocations": 11,
+      "linked_sha256": "c1b995a83d5fda733972f482d1772ed5258bae726a47c006d8be60af9df2c88f",
+      "status": "EXACT_AFTER_RELOCATION"
+    },
+    {
+      "binary": "routes",
+      "symbol": "recomp_dispatch_rows",
+      "bytes": 1205120,
+      "resolved_relocations": 75320,
+      "linked_sha256": "4a7a43ba3acb36134ef674d52845b18467e87740f38248d9e5d6aeba6e43f1ce",
+      "status": "EXACT_AFTER_RELOCATION"
+    }
+  ],
+  "input_hashes_before": {
+    "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/counter-qemu": "5f5cc67f4aca4b25026cccabe01e5f154ddfdfffc20700192dae19425f662913",
+    "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/cache": "a9e5aaf8305e028e1ce8e124af8d2b7b99218b286f35d5da77f130c6834f6245",
+    "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/routes": "51dd6ee0eb5113032a8ff76918bb45e5fb0af6b4e935f480546be2f6ee7ae446",
+    "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/dispatch_gen.o": "1abd3ab3785f41155334bdbfdcd1eecd94b9d8cde71fe7fa348829856c4dc57f",
+    "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/compose-recipe.json": "68f66412829437b2fafdb39cc4fb92c55083cf2d425eccbe02b269afb983bb8a",
+    "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/results.json": "cbc3e5ae534fe98fe5dabf958f410eb2e65f7f49fbaeef996d14b04f2c137302",
+    "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/compile-receipt.json": "d1ca1f930a9f88173d6cad8f385091c2dc935edbe73fae26402f8fc281be1e95",
+    "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/dispatch_gen_patched.c": "05d43782ea4f68e432c517ac3d46060bbd0a4452fcb75313428fb813869aead6",
+    "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/routes-adapted.c": "6a7f041279df3ffadd0da731f977b9ef4d20fcb33ac98851b6090701b18923ae",
+    "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/cache-adapted.c": "437cfb3bb330a0c91580d21d3fae50a7a540ccec2c3f35152c492eb6f5293567",
+    "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/bare_dispatch_guest.S": "e9d11ce2e4e5afea0ff4834f959768d849be1acc4ffcf75fac51c82d4555ad99",
+    "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/stubs.S": "c51f95031daff6166eac870b9dacaff44b29e839f42bd2825971a9b6647e6fc5",
+    "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/cache-fixture.S": "9f9e32b92ba4860d99d37a361085d5d26620f3b93469712a6bbe6465b89e54cc",
+    "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/routes-fixture.S": "dc2c680cb2161a1bf0f4d4e65301928b47a19ab20e6be253ab72b90a80a20c44",
+    "/mnt/v/masseffect/me1-sw2/out/night-20261201/N02-indirect-counter/verification.json": "fa10d5d8e6735c566a19e51e662dae4f64c9f6582d801b8a12de4f33002296bd",
+    "/mnt/v/masseffect/me1-sw2/out/night-20261201/N02-indirect-counter/N02-indirect-counter-ME1.nro": "4f5968318f4136cdf66e4b311e8979491d3bfd9092b6c85589a995f0f839a77f"
+  },
+  "input_hashes_after": {
+    "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/counter-qemu": "5f5cc67f4aca4b25026cccabe01e5f154ddfdfffc20700192dae19425f662913",
+    "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/cache": "a9e5aaf8305e028e1ce8e124af8d2b7b99218b286f35d5da77f130c6834f6245",
+    "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/routes": "51dd6ee0eb5113032a8ff76918bb45e5fb0af6b4e935f480546be2f6ee7ae446",
+    "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/dispatch_gen.o": "1abd3ab3785f41155334bdbfdcd1eecd94b9d8cde71fe7fa348829856c4dc57f",
+    "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/compose-recipe.json": "68f66412829437b2fafdb39cc4fb92c55083cf2d425eccbe02b269afb983bb8a",
+    "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/results.json": "cbc3e5ae534fe98fe5dabf958f410eb2e65f7f49fbaeef996d14b04f2c137302",
+    "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/compile-receipt.json": "d1ca1f930a9f88173d6cad8f385091c2dc935edbe73fae26402f8fc281be1e95",
+    "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/dispatch_gen_patched.c": "05d43782ea4f68e432c517ac3d46060bbd0a4452fcb75313428fb813869aead6",
+    "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/routes-adapted.c": "6a7f041279df3ffadd0da731f977b9ef4d20fcb33ac98851b6090701b18923ae",
+    "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/cache-adapted.c": "437cfb3bb330a0c91580d21d3fae50a7a540ccec2c3f35152c492eb6f5293567",
+    "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/bare_dispatch_guest.S": "e9d11ce2e4e5afea0ff4834f959768d849be1acc4ffcf75fac51c82d4555ad99",
+    "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/stubs.S": "c51f95031daff6166eac870b9dacaff44b29e839f42bd2825971a9b6647e6fc5",
+    "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/cache-fixture.S": "9f9e32b92ba4860d99d37a361085d5d26620f3b93469712a6bbe6465b89e54cc",
+    "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/routes-fixture.S": "dc2c680cb2161a1bf0f4d4e65301928b47a19ab20e6be253ab72b90a80a20c44",
+    "/mnt/v/masseffect/me1-sw2/out/night-20261201/N02-indirect-counter/verification.json": "fa10d5d8e6735c566a19e51e662dae4f64c9f6582d801b8a12de4f33002296bd",
+    "/mnt/v/masseffect/me1-sw2/out/night-20261201/N02-indirect-counter/N02-indirect-counter-ME1.nro": "4f5968318f4136cdf66e4b311e8979491d3bfd9092b6c85589a995f0f839a77f"
+  },
+  "all_inputs_unchanged": true,
+  "runs": [
+    {
+      "name": "counter-qemu",
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/counter-qemu"
+      ],
+      "binary_sha256": "5f5cc67f4aca4b25026cccabe01e5f154ddfdfffc20700192dae19425f662913",
+      "returncode": 0,
+      "seconds": 0.23175310699843976,
+      "log": "/mnt/v/masseffect/me1-sw2/out/night-20261201/N02-indirect-counter/bank-identity-t1766/counter-qemu.log",
+      "log_sha256": "5ebea924c808c3c94ffca7f43b812be82b440ee471ca8f1795fa54c2f0879c1a"
+    },
+    {
+      "name": "cache",
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/cache"
+      ],
+      "binary_sha256": "a9e5aaf8305e028e1ce8e124af8d2b7b99218b286f35d5da77f130c6834f6245",
+      "returncode": 0,
+      "seconds": 0.10938251900006435,
+      "log": "/mnt/v/masseffect/me1-sw2/out/night-20261201/N02-indirect-counter/bank-identity-t1766/cache.log",
+      "log_sha256": "6538d7e716b70fc3bcb5486448bc00e438cb926c07de5959a69e53d79d160fda"
+    },
+    {
+      "name": "routes-OFF-0",
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/routes"
+      ],
+      "binary_sha256": "51dd6ee0eb5113032a8ff76918bb45e5fb0af6b4e935f480546be2f6ee7ae446",
+      "returncode": 0,
+      "seconds": 0.1503776570007176,
+      "log": "/mnt/v/masseffect/me1-sw2/out/night-20261201/N02-indirect-counter/bank-identity-t1766/routes-OFF-0.log",
+      "log_sha256": "3e1be33329fee966124d5d2bc65ff734bdfb93b921758ec59aa8ce1cdb51688a"
+    },
+    {
+      "name": "routes-ON-0",
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/routes",
+        "on"
+      ],
+      "binary_sha256": "51dd6ee0eb5113032a8ff76918bb45e5fb0af6b4e935f480546be2f6ee7ae446",
+      "returncode": 0,
+      "seconds": 0.15602107499944395,
+      "log": "/mnt/v/masseffect/me1-sw2/out/night-20261201/N02-indirect-counter/bank-identity-t1766/routes-ON-0.log",
+      "log_sha256": "181ad690bd7e925d54c152b7befdffa4dd3a98153a57ecfaca0b0244909a299d"
+    },
+    {
+      "name": "routes-OFF-1",
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/routes"
+      ],
+      "binary_sha256": "51dd6ee0eb5113032a8ff76918bb45e5fb0af6b4e935f480546be2f6ee7ae446",
+      "returncode": 0,
+      "seconds": 0.1466965559993696,
+      "log": "/mnt/v/masseffect/me1-sw2/out/night-20261201/N02-indirect-counter/bank-identity-t1766/routes-OFF-1.log",
+      "log_sha256": "3e1be33329fee966124d5d2bc65ff734bdfb93b921758ec59aa8ce1cdb51688a"
+    },
+    {
+      "name": "routes-ON-1",
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/routes",
+        "on"
+      ],
+      "binary_sha256": "51dd6ee0eb5113032a8ff76918bb45e5fb0af6b4e935f480546be2f6ee7ae446",
+      "returncode": 0,
+      "seconds": 0.16035180399921956,
+      "log": "/mnt/v/masseffect/me1-sw2/out/night-20261201/N02-indirect-counter/bank-identity-t1766/routes-ON-1.log",
+      "log_sha256": "181ad690bd7e925d54c152b7befdffa4dd3a98153a57ecfaca0b0244909a299d"
+    },
+    {
+      "name": "routes-OFF-2",
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/routes"
+      ],
+      "binary_sha256": "51dd6ee0eb5113032a8ff76918bb45e5fb0af6b4e935f480546be2f6ee7ae446",
+      "returncode": 0,
+      "seconds": 0.14810515499993926,
+      "log": "/mnt/v/masseffect/me1-sw2/out/night-20261201/N02-indirect-counter/bank-identity-t1766/routes-OFF-2.log",
+      "log_sha256": "3e1be33329fee966124d5d2bc65ff734bdfb93b921758ec59aa8ce1cdb51688a"
+    },
+    {
+      "name": "routes-ON-2",
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/routes",
+        "on"
+      ],
+      "binary_sha256": "51dd6ee0eb5113032a8ff76918bb45e5fb0af6b4e935f480546be2f6ee7ae446",
+      "returncode": 0,
+      "seconds": 0.15695340399906854,
+      "log": "/mnt/v/masseffect/me1-sw2/out/night-20261201/N02-indirect-counter/bank-identity-t1766/routes-ON-2.log",
+      "log_sha256": "181ad690bd7e925d54c152b7befdffa4dd3a98153a57ecfaca0b0244909a299d"
+    },
+    {
+      "name": "routes-OFF-3",
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/routes"
+      ],
+      "binary_sha256": "51dd6ee0eb5113032a8ff76918bb45e5fb0af6b4e935f480546be2f6ee7ae446",
+      "returncode": 0,
+      "seconds": 0.1469687070002692,
+      "log": "/mnt/v/masseffect/me1-sw2/out/night-20261201/N02-indirect-counter/bank-identity-t1766/routes-OFF-3.log",
+      "log_sha256": "3e1be33329fee966124d5d2bc65ff734bdfb93b921758ec59aa8ce1cdb51688a"
+    },
+    {
+      "name": "routes-ON-3",
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/routes",
+        "on"
+      ],
+      "binary_sha256": "51dd6ee0eb5113032a8ff76918bb45e5fb0af6b4e935f480546be2f6ee7ae446",
+      "returncode": 0,
+      "seconds": 0.16239763999874413,
+      "log": "/mnt/v/masseffect/me1-sw2/out/night-20261201/N02-indirect-counter/bank-identity-t1766/routes-ON-3.log",
+      "log_sha256": "181ad690bd7e925d54c152b7befdffa4dd3a98153a57ecfaca0b0244909a299d"
+    },
+    {
+      "name": "routes-OFF-4",
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/routes"
+      ],
+      "binary_sha256": "51dd6ee0eb5113032a8ff76918bb45e5fb0af6b4e935f480546be2f6ee7ae446",
+      "returncode": 0,
+      "seconds": 0.15578725100021984,
+      "log": "/mnt/v/masseffect/me1-sw2/out/night-20261201/N02-indirect-counter/bank-identity-t1766/routes-OFF-4.log",
+      "log_sha256": "3e1be33329fee966124d5d2bc65ff734bdfb93b921758ec59aa8ce1cdb51688a"
+    },
+    {
+      "name": "routes-ON-4",
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/routes",
+        "on"
+      ],
+      "binary_sha256": "51dd6ee0eb5113032a8ff76918bb45e5fb0af6b4e935f480546be2f6ee7ae446",
+      "returncode": 0,
+      "seconds": 0.16339948499989987,
+      "log": "/mnt/v/masseffect/me1-sw2/out/night-20261201/N02-indirect-counter/bank-identity-t1766/routes-ON-4.log",
+      "log_sha256": "181ad690bd7e925d54c152b7befdffa4dd3a98153a57ecfaca0b0244909a299d"
+    }
+  ],
+  "lock": "/home/icasula/qemu-bank.lock LOCK_EX|LOCK_NB; no concurrent QEMU at entry",
+  "scope": "Only three republished AArch64 banks affected by historical hash mismatch; lookup and complete dispatch row provider match selected N02 object after resolving every relocation. Published binaries executed directly. Original outputs/results preserved.",
+  "limits": [
+    "Historical executable identity cannot be reconstructed; no claim that differences were metadata only",
+    "ASan/UBSan and historical negative unchanged and not repeated",
+    "QEMU functional checks do not certify physical ARM weak ordering, HLE service effects, startup/stability or performance",
+    "NRO not executed by these host banks; its selected provider is hash-bound through verification.json and compile receipt"
+  ]
+}

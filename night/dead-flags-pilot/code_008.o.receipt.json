@@ -1,0 +1,47 @@
+{
+  "schema_version": "2.0",
+  "producer_kind": "compile_wrapper",
+  "producer_tool": "compile_with_receipt.py",
+  "started_utc": "2026-12-02T01:02:59.796367Z",
+  "finished_utc": "2026-12-02T01:02:59.967581Z",
+  "duration_s": 0.171276,
+  "cwd": "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-f2c060",
+  "toolchain": {
+    "compiler_path": "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+    "compiler_realpath": "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+    "compiler_sha256": "9504c291350607593defc0bf3d042d5ed5eb61668d2ca0b22594f7174d952a4b",
+    "compiler_version": "aarch64-none-elf-gcc (devkitA64) 15.2.0"
+  },
+  "command": [
+    "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+    "-c",
+    "-mcpu=cortex-a78c+crypto",
+    "/mnt/v/masseffect/me1-sw2/out/night-20261201/dead-flags-pilot/code_008.s",
+    "-o",
+    "/tmp/me1-build/t1783/code_008.o"
+  ],
+  "compile_returncode": 0,
+  "sources": [
+    {
+      "origin": "git",
+      "repo": "/home/icasula/e1-spin-fastpath/src",
+      "commit": "111951331530541ae6eadadc9531fb0942d6b982",
+      "git_path": "out/night-20261201/dead-flags-pilot/code_008.s",
+      "git_blob_oid": "2cd095cb80bcc2a4fe3129a07e6f0ebdf5371772",
+      "git_blob_sha256": "4af108f2c9cc910fc1ef713c5248efd7b444bf28ecede8c7847895cae22e4095",
+      "local_path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/dead-flags-pilot/code_008.s",
+      "sha256_before": "4af108f2c9cc910fc1ef713c5248efd7b444bf28ecede8c7847895cae22e4095",
+      "sha256_after": "4af108f2c9cc910fc1ef713c5248efd7b444bf28ecede8c7847895cae22e4095"
+    }
+  ],
+  "headers": [],
+  "depfile": null,
+  "transformations": [],
+  "object": {
+    "name": "code_008.o",
+    "path": "/tmp/me1-build/t1783/code_008.o",
+    "sha256": "88bc278c5bd2058e40353c600de1fc6479ee38c71e6683ddbed6bf5d0e84dd12",
+    "size_bytes": 634712
+  },
+  "receipt_digest_sha256": "bf3764b33f891865ffd8d160acce4062a3169f59f120fbe803c6daea8be2eeb8"
+}

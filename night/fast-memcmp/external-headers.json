@@ -1,0 +1,165 @@
+{
+  "toolchain_headers": [
+    {
+      "original_path": "/home/icasula/e2-t1214-profiler/out/t1214/effective84/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/include/stddef.h",
+      "sha256": "472a84e536689fc48e861b2415b229742e133d09bbf1c8fd8e0fe89ab5712f04"
+    },
+    {
+      "original_path": "/home/icasula/e2-t1214-profiler/out/t1214/effective84/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/include/stdint.h",
+      "sha256": "64ab730bb09eba38f01a62174fb8371ef281778ac33f141a6fa4217a9b39466a"
+    },
+    {
+      "original_path": "/home/icasula/e2-t1214-profiler/out/t1214/effective84/opt/devkitpro/devkitA64/aarch64-none-elf/include/stdint.h",
+      "sha256": "99fe201684856075ccd92704f63b702f6fa882b9dab61bd7a9bcce2588275861"
+    },
+    {
+      "original_path": "/home/icasula/e2-t1214-profiler/out/t1214/effective84/opt/devkitpro/devkitA64/aarch64-none-elf/include/machine/_default_types.h",
+      "sha256": "5d8f9f7ead7927e4b8b7ed00172e84f2ae82ea7f5f6ba3240ff813a9236771b3"
+    },
+    {
+      "original_path": "/home/icasula/e2-t1214-profiler/out/t1214/effective84/opt/devkitpro/devkitA64/aarch64-none-elf/include/sys/features.h",
+      "sha256": "f00b79e96792ae1e3ca53742dc04e348f38891ba61b9f0867ba0ed8ef962a167"
+    },
+    {
+      "original_path": "/home/icasula/e2-t1214-profiler/out/t1214/effective84/opt/devkitpro/devkitA64/aarch64-none-elf/include/_newlib_version.h",
+      "sha256": "be2a4d2763fd9f409369fc62a741dff6722b71ca56050b7c6469581c81fd2420"
+    },
+    {
+      "original_path": "/home/icasula/e2-t1214-profiler/out/t1214/effective84/opt/devkitpro/devkitA64/aarch64-none-elf/include/sys/_intsup.h",
+      "sha256": "1af8abe244b43a3a5b5a85f6c834aa206930b6938e8109fbec430bc140b68df5"
+    },
+    {
+      "original_path": "/home/icasula/e2-t1214-profiler/out/t1214/effective84/opt/devkitpro/devkitA64/aarch64-none-elf/include/sys/_stdint.h",
+      "sha256": "49f8328943afa2a83ed4a35fcb808ed08b8c9fcb55373c786fb1b1d3a21952d7"
+    },
+    {
+      "original_path": "/home/icasula/e2-t1214-profiler/out/t1214/effective84/opt/devkitpro/devkitA64/aarch64-none-elf/include/string.h",
+      "sha256": "1295b0de202192a52e600dcc4ff1d490054bc4d2820a7b6a21450f46fd324456"
+    },
+    {
+      "original_path": "/home/icasula/e2-t1214-profiler/out/t1214/effective84/opt/devkitpro/devkitA64/aarch64-none-elf/include/_ansi.h",
+      "sha256": "5c6403b471ee897c9a6c12e00a58617247804eb3ee72d7baeb7c08616090dd1d"
+    },
+    {
+      "original_path": "/home/icasula/e2-t1214-profiler/out/t1214/effective84/opt/devkitpro/devkitA64/aarch64-none-elf/include/newlib.h",
+      "sha256": "8adfd749a1c8f7f6d47403a454dd2f48b78dff79288d8a64d858aac83f90c5a8"
+    },
+    {
+      "original_path": "/home/icasula/e2-t1214-profiler/out/t1214/effective84/opt/devkitpro/devkitA64/aarch64-none-elf/include/sys/config.h",
+      "sha256": "0680181ad81fdd75ebff12c7eddd1ba2b42163d58cccb0971d8f2d7f4730ec03"
+    },
+    {
+      "original_path": "/home/icasula/e2-t1214-profiler/out/t1214/effective84/opt/devkitpro/devkitA64/aarch64-none-elf/include/machine/ieeefp.h",
+      "sha256": "26c64fcff653e1461d227e6ab5c61e30203d057bfd04956aacea2fb2a7fdcac4"
+    },
+    {
+      "original_path": "/home/icasula/e2-t1214-profiler/out/t1214/effective84/opt/devkitpro/devkitA64/aarch64-none-elf/include/sys/reent.h",
+      "sha256": "87b60dfd952c8557ce4b2c681f3ee1125d34e7a824d7b8ac55ab2cc3b53308f6"
+    },
+    {
+      "original_path": "/home/icasula/e2-t1214-profiler/out/t1214/effective84/opt/devkitpro/devkitA64/aarch64-none-elf/include/sys/cdefs.h",
+      "sha256": "6934407e76242c86361247a6fcadf1f885985bd7cdd3652afc26d8056073f32e"
+    },
+    {
+      "original_path": "/home/icasula/e2-t1214-profiler/out/t1214/effective84/opt/devkitpro/devkitA64/aarch64-none-elf/include/sys/_types.h",
+      "sha256": "1abe39aca5104bafbde2e0219e7cdc3e96129b22ce1ef5cd58b66d8d147d3fb7"
+    },
+    {
+      "original_path": "/home/icasula/e2-t1214-profiler/out/t1214/effective84/opt/devkitpro/devkitA64/aarch64-none-elf/include/machine/_types.h",
+      "sha256": "4822075d703db75ca395c43ebf952ed807f1aeaea066456a053d8e7872bca474"
+    },
+    {
+      "original_path": "/home/icasula/e2-t1214-profiler/out/t1214/effective84/opt/devkitpro/devkitA64/aarch64-none-elf/include/sys/lock.h",
+      "sha256": "9bf7cbc917120898bf1d499c7cc535a7270b0280bf67166ffa980efb0225d00c"
+    },
+    {
+      "original_path": "/home/icasula/e2-t1214-profiler/out/t1214/effective84/opt/devkitpro/devkitA64/aarch64-none-elf/include/sys/_locale.h",
+      "sha256": "adc8e11513e5f83a0c73ac641c256815b0aa6cc8a09a43d2c97b1ee79db9f154"
+    },
+    {
+      "original_path": "/home/icasula/e2-t1214-profiler/out/t1214/effective84/opt/devkitpro/devkitA64/aarch64-none-elf/include/strings.h",
+      "sha256": "743121afb2f530045eb63bcfa3fdbc4ecf555131bd1cf7ce36a268f758bb4be5"
+    },
+    {
+      "original_path": "/home/icasula/e2-t1214-profiler/out/t1214/effective84/opt/devkitpro/devkitA64/aarch64-none-elf/include/sys/string.h",
+      "sha256": "b7164ee36ccb0a08bc27c7e381ea417c97d8c3fd3157de62b75d2a6bf7a0a589"
+    },
+    {
+      "original_path": "/home/icasula/e2-t1214-profiler/out/t1214/effective84/opt/devkitpro/devkitA64/aarch64-none-elf/include/stdio.h",
+      "sha256": "c900e320b44518e1a214792b8caf7cffa683fda7bae2cb70714bdcd8087fe2f8"
+    },
+    {
+      "original_path": "/home/icasula/e2-t1214-profiler/out/t1214/effective84/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/include/stdarg.h",
+      "sha256": "3014f1490722369be2ab7e10a3bd88a53435083fea5fc30fb8b6f87520684bb7"
+    },
+    {
+      "original_path": "/home/icasula/e2-t1214-profiler/out/t1214/effective84/opt/devkitpro/devkitA64/aarch64-none-elf/include/sys/stdio.h",
+      "sha256": "20966158cb98588b059e7f940ea6c582a46f41b3e52cea63a1e609e998cb9790"
+    },
+    {
+      "original_path": "/home/icasula/e2-t1214-profiler/out/t1214/effective84/opt/devkitpro/devkitA64/aarch64-none-elf/include/unistd.h",
+      "sha256": "19f31553182c4d649dd0d6301ffdbb5b4d7903b28373dd070a553798b41f524f"
+    },
+    {
+      "original_path": "/home/icasula/e2-t1214-profiler/out/t1214/effective84/opt/devkitpro/devkitA64/aarch64-none-elf/include/sys/unistd.h",
+      "sha256": "03d0d4d822bde32e703fe2b4e73d2d9f11bda097816582d96785426e94cc7e52"
+    },
+    {
+      "original_path": "/home/icasula/e2-t1214-profiler/out/t1214/effective84/opt/devkitpro/devkitA64/aarch64-none-elf/include/sys/types.h",
+      "sha256": "659abc34a2db9f62109d06135699e72a8759cce553626aac5340bfd84988d8a7"
+    },
+    {
+      "original_path": "/home/icasula/e2-t1214-profiler/out/t1214/effective84/opt/devkitpro/devkitA64/aarch64-none-elf/include/machine/endian.h",
+      "sha256": "c9cb16333e537785dde867ed059915ef2d09661dbab7cc8b4519b646735eace4"
+    },
+    {
+      "original_path": "/home/icasula/e2-t1214-profiler/out/t1214/effective84/opt/devkitpro/devkitA64/aarch64-none-elf/include/machine/_endian.h",
+      "sha256": "6a2878de2ce76eed443de3891e5dd49c67e3f41eea7054b47f9bd7ec27a144d0"
+    },
+    {
+      "original_path": "/home/icasula/e2-t1214-profiler/out/t1214/effective84/opt/devkitpro/devkitA64/aarch64-none-elf/include/sys/select.h",
+      "sha256": "95b29d3fbd8a106e718038a2fabf6ad64fb9ce1b4a549334d5ee1ca274def4a7"
+    },
+    {
+      "original_path": "/home/icasula/e2-t1214-profiler/out/t1214/effective84/opt/devkitpro/devkitA64/aarch64-none-elf/include/sys/_sigset.h",
+      "sha256": "16e78626ff97ef85ec70ba9898082fccf70b741b0c6586c57e4421fc60b9a07d"
+    },
+    {
+      "original_path": "/home/icasula/e2-t1214-profiler/out/t1214/effective84/opt/devkitpro/devkitA64/aarch64-none-elf/include/sys/_timeval.h",
+      "sha256": "976b01c11c44422953444b3f612ca6a7d41d70569e25a4c0674e9f8899101b22"
+    },
+    {
+      "original_path": "/home/icasula/e2-t1214-profiler/out/t1214/effective84/opt/devkitpro/devkitA64/aarch64-none-elf/include/sys/timespec.h",
+      "sha256": "c2c2dfdcf9deacccb8919ff633f212afa455e4779a2d12c47b9afa0eff7d73c1"
+    },
+    {
+      "original_path": "/home/icasula/e2-t1214-profiler/out/t1214/effective84/opt/devkitpro/devkitA64/aarch64-none-elf/include/sys/_timespec.h",
+      "sha256": "22602ef9eb9a6e04d25b256d0f1c2beccc460cb2a16ab1f8f87947e50bc923c0"
+    },
+    {
+      "original_path": "/home/icasula/e2-t1214-profiler/out/t1214/effective84/opt/devkitpro/devkitA64/aarch64-none-elf/include/sys/_pthreadtypes.h",
+      "sha256": "8ed61291b754c23ab9594e95ca75c8f4f7385a44e7542521cde140a7873296a6"
+    },
+    {
+      "original_path": "/home/icasula/e2-t1214-profiler/out/t1214/effective84/opt/devkitpro/devkitA64/aarch64-none-elf/include/sys/sched.h",
+      "sha256": "37eb9944e6a7f70e51a9a0600ff4d5ac6d85307c92ea1c50af8061078fc7b632"
+    },
+    {
+      "original_path": "/home/icasula/e2-t1214-profiler/out/t1214/effective84/opt/devkitpro/devkitA64/aarch64-none-elf/include/machine/types.h",
+      "sha256": "3be8e785d201f2972db6a96ae1adb4263227623c7e298aded1a662cb8da93ea3"
+    },
+    {
+      "original_path": "/home/icasula/e2-t1214-profiler/out/t1214/effective84/opt/devkitpro/devkitA64/aarch64-none-elf/include/stdlib.h",
+      "sha256": "6818259ef7240e2dd9b3fc789ac35e8d51651bc0c46f671948b491639e19913b"
+    },
+    {
+      "original_path": "/home/icasula/e2-t1214-profiler/out/t1214/effective84/opt/devkitpro/devkitA64/aarch64-none-elf/include/machine/stdlib.h",
+      "sha256": "43552e520d412993325ba62cb496839cd03fd46b0df67149a5ccbe1b95c45fdd"
+    },
+    {
+      "original_path": "/home/icasula/e2-t1214-profiler/out/t1214/effective84/opt/devkitpro/devkitA64/aarch64-none-elf/include/alloca.h",
+      "sha256": "fdebd60de65105d933b55dcde1650f6c9b3cf6142c225397c5f956638208d4de"
+    }
+  ],
+  "before_after_identical": true
+}

@@ -1,0 +1,75 @@
+{
+  "status": "PASS_EXTRACTED_ASM_ASLR_RANGES_REPLACEMENT_MUTANTS",
+  "rows": 75320,
+  "bases": 4,
+  "tests": [
+    {
+      "mode": "actual",
+      "rc": 0,
+      "compile_command": [
+        "aarch64-linux-gnu-gcc",
+        "-static",
+        "-O2",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-cache-two-way/resolver.c",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-cache-two-way/resolver-actual.S",
+        "-o",
+        "/tmp/me1-build/t1870/resolver-actual"
+      ]
+    },
+    {
+      "mode": "low32",
+      "rc": -6,
+      "compile_command": [
+        "aarch64-linux-gnu-gcc",
+        "-static",
+        "-O2",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-cache-two-way/resolver.c",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-cache-two-way/resolver-low32.S",
+        "-o",
+        "/tmp/me1-build/t1870/resolver-low32"
+      ]
+    },
+    {
+      "mode": "split-width",
+      "rc": -6,
+      "compile_command": [
+        "aarch64-linux-gnu-gcc",
+        "-static",
+        "-O2",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-cache-two-way/resolver.c",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-cache-two-way/resolver-split-width.S",
+        "-o",
+        "/tmp/me1-build/t1870/resolver-split-width"
+      ]
+    },
+    {
+      "mode": "reader-writer-mismatch",
+      "rc": -6,
+      "compile_command": [
+        "aarch64-linux-gnu-gcc",
+        "-static",
+        "-O2",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-cache-two-way/resolver.c",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-cache-two-way/resolver-reader-writer-mismatch.S",
+        "-o",
+        "/tmp/me1-build/t1870/resolver-reader-writer-mismatch"
+      ]
+    }
+  ],
+  "source_sha256": "bb906b3dfbcfbee50565b8c7a10c5e1c0d9eb38fb9f37c19a949465d1642a1b1",
+  "row_fixture": {
+    "path": "out/night-20261201/packed-cache-asm/rows.bin",
+    "sha256": "e9be4cac421e534e8891cc23d2c2b7cef1f687e5ddb03b7bcb0b94987c3f1f1a",
+    "scope": "Inherited I02 frozen numerical test vectors, not I07 ELF destination certification"
+  },
+  "adaptations": [
+    "CPP selects exact ON instruction sequences",
+    "Inject base argument in place of ADRP+ADD _start only",
+    "Return decoded pointer rather than branch; no gates/quota in this extraction, covered in real-provider banks",
+    "Test-only ASM peek for duplicate-no-demotion; no C payload accessor in production"
+  ],
+  "limits": [
+    "Synthetic base biases, no actual loader ASLR execution",
+    "Width mutant corrupts payload; two-store mixed-visibility witness inherited from existing herd litmus, no hardware atomicity claim"
+  ]
+}

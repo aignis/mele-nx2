@@ -1,0 +1,50 @@
+{
+  "status": "PASS_QEMU_ASM_RESOLVER_BOUNDED",
+  "rows": 75320,
+  "tests": [
+    {
+      "mode": "actual",
+      "rc": 0,
+      "mutant_rejected": false,
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-static",
+        "-O2",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-asm/resolver.c",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-asm/resolver-actual.S",
+        "-o",
+        "/tmp/me1-build/t1841/resolver-actual"
+      ]
+    },
+    {
+      "mode": "low32",
+      "rc": -6,
+      "mutant_rejected": true,
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-static",
+        "-O2",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-asm/resolver.c",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-asm/resolver-low32.S",
+        "-o",
+        "/tmp/me1-build/t1841/resolver-low32"
+      ]
+    },
+    {
+      "mode": "split-width-missing-upper-store",
+      "rc": -6,
+      "mutant_rejected": true,
+      "limit": "width corruption; actual two-STR-W mixed-interleaving witness inherited from herd split litmus"
+    }
+  ],
+  "source_sha256": "cfba158581bb1a78f4205c601c34eab827eddbf043167a10df64336b927644ac",
+  "adaptations": [
+    "Inject immutable base argument instead of ADRP+ADD _start",
+    "return pointer rather than branch; no quota/gates here; tested separately",
+    "C never accesses payload; ASM BSS only, no reset"
+  ],
+  "limits": [
+    "synthetic biases; no actual loader ASLR execution",
+    "two-store split interleaving modeled separately; QEMU does not establish atomicity"
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "delivery": "out/night-20261201/dead-flags-pilot/compose-recipe.json",
+  "task": "T1783",
+  "interface": "dead-flags-pilot-v1",
+  "objects_ready": true,
+  "status": "READY_INCREMENTAL_PILOT_FOR_REVIEW_NOT_LINKED",
+  "utc": "2026-12-02T01:07:44.223592+00:00",
+  "parent": {
+    "path": "out/night-20261201/N02-indirect-counter/verification.json",
+    "sha256": "fa10d5d8e6735c566a19e51e662dae4f64c9f6582d801b8a12de4f33002296bd",
+    "bytes": 4263
+  },
+  "research_recipe": {
+    "path": "out/night-20261201/dead-flags-recipe.json",
+    "sha256": "aac07af8f18896e318da42c5a0742ccf2c4f088e6fa4bc30a30fe8430b01371b",
+    "bytes": 14667
+  },
+  "scope": "Exactly 14 INC/full-overwrite pairs in _fn_0x7b330; no global liveness; no HLE mixing",
+  "sites": [
+    "0x7ccdd",
+    "0x7d039",
+    "0x7d411",
+    "0x7d4c4",
+    "0x7d6e9",
+    "0x7d7a0",
+    "0x7dccc",
+    "0x7de74",
+    "0x7e1fe",
+    "0x7ea8f",
+    "0x7f1f3",
+    "0x7fc82",
+    "0x80b5b",
+    "0x812f2"
+  ],
+  "producer": {
+    "repository": "https://github.com/aignis/PS4Recomp.git",
+    "production_commit": "190f1347810272756a1396368c19429790da7fbe",
+    "test_extension_commit": "d1821bde3019f8d40ba2ac9315d518ff52771827",
+    "remote_ref": "refs/heads/entrega/1783-dead-flags",
+    "default": "OFF; only ME1_DEAD_FLAGS_PILOT=1 explicitly calls the local pass",
+    "global_liveness_enabled": false
+  },
+  "replacements": [
+    {
+      "member": "code_008.o",
+      "before": {
+        "path": "/mnt/v/masseffect/me1-sw2/out/barriers133/stack/objects/code_008.o",
+        "sha256": "9999c11895d4db2243777841bf700fac3dc5d7a837deb3d5d7f55425403657ea",
+        "bytes": 634824
+      },
+      "after": {
+        "path": "out/night-20261201/dead-flags-pilot/code_008.o",
+        "sha256": "88bc278c5bd2058e40353c600de1fc6479ee38c71e6683ddbed6bf5d0e84dd12",
+        "bytes": 634712
+      },
+      "action": "Replace exactly one effective N02 code_008.o response entry/member; never link both"
+    }
+  ],
+  "composition_constraints": {
+    "N02_dispatch_gen_o": "retain exact parent; do not replace",
+    "N01_DMB_patches_preserved": 1193,
+    "profile_hooks": "1 entry,2 returns,8 tails; byte-identical outside 14 lowerings",
+    "other_functions_in_member": 16,
+    "other_corpus_members": "all inherited; not regenerated or recompiled",
+    "runtime_renderer_driver_UI_clocks": "inherit unchanged",
+    "PF_AF_and_64910_barriers": "unchanged; no global flag model",
+    "new_alignment_or_142_changes": false
+  },
+  "evidence": [
+    {
+      "path": "out/night-20261201/dead-flags-pilot/generator-inputs.json",
+      "sha256": "4858458d19d2ca7acb60b244b21a0f38dbb67bfc91d2ee1cac0eb2413ad6a773",
+      "bytes": 1389
+    },
+    {
+      "path": "out/night-20261201/dead-flags-pilot/off-gate.json",
+      "sha256": "0cc3553a461fecfec210d2ba60d037b779c4baa2889bc6b4ad86a4c01dcff4b4",
+      "bytes": 1064
+    },
+    {
+      "path": "out/night-20261201/dead-flags-pilot/static-delta.json",
+      "sha256": "c1361a2b1166b5e446b475516c6a9d30beba9a0954e210262f8bcd46e00a8f89",
+      "bytes": 447
+    },
+    {
+      "path": "out/night-20261201/dead-flags-pilot/generator-receipt.json",
+      "sha256": "5cb51b6bacc501ae8a40cd6f6f43093d0d9eff444d8f1e46f8f278f32a94f438",
+      "bytes": 188358
+    },
+    {
+      "path": "out/night-20261201/dead-flags-pilot/synthetic-generator-receipt.json",
+      "sha256": "978d2eeb4c004e6945ac00cc30a4725a54e7029dca6dc2de0b04a2765b3acad4",
+      "bytes": 644
+    },
+    {
+      "path": "out/night-20261201/dead-flags-pilot/code_008.o.receipt.json",
+      "sha256": "35fb3ec51ea9087b86b4edcfb9343b0049a4242e1d739abbec72a1a66e4d0da0",
+      "bytes": 1953
+    },
+    {
+      "path": "out/night-20261201/dead-flags-pilot/N01-preserved-patches.json",
+      "sha256": "ff3ed900ec570456d88f7778943b2414dd10dbd21be85f86aa389d5c0f643953",
+      "bytes": 169900
+    },
+    {
+      "path": "out/night-20261201/dead-flags-pilot/object-audit.json",
+      "sha256": "306adb10573a656a45c18d6aef47e063594c8bb1a9eba89ed31fbd152736a199",
+      "bytes": 3734
+    },
+    {
+      "path": "out/night-20261201/dead-flags-pilot/differential/results.json",
+      "sha256": "a36f8ba372819f71eafcab26749cc057cbf57909116b8e1403a794ec9a3fe7dd",
+      "bytes": 317
+    },
+    {
+      "path": "out/night-20261201/dead-flags-pilot/synthetic/results.json",
+      "sha256": "f67968715aae04f6b072a202e60d47c2cf0e7894378cbdb5a1a267fead53dfcb",
+      "bytes": 319
+    },
+    {
+      "path": "out/night-20261201/dead-flags-pilot/synthetic-successor/results.json",
+      "sha256": "663a601ceaaa0f65623f39d75d265687bcdc3c30b05ae0627123fcf82d2838de",
+      "bytes": 319
+    },
+    {
+      "path": "out/night-20261201/dead-flags-pilot/mutants-sanitizers.json",
+      "sha256": "5b5a3e79dec171f683918289bd57fb1dbbfcac7e5b9c6e88b19048eaf98ce9f2",
+      "bytes": 665
+    },
+    {
+      "path": "out/night-20261201/dead-flags-pilot/callback-mutant.json",
+      "sha256": "6ca40d570e77c241226d8e6257ca307edf406c7233367691908b913847ee208c",
+      "bytes": 291
+    },
+    {
+      "path": "out/night-20261201/dead-flags-pilot/code_008.s",
+      "sha256": "4af108f2c9cc910fc1ef713c5248efd7b444bf28ecede8c7847895cae22e4095",
+      "bytes": 2373784
+    }
+  ],
+  "checks": {
+    "OFF_reproduction": "PASS raw,converted,profiled,object and exact N02 DMB replay",
+    "real_x86_QEMU": "9856 cases per OFF/ON at pair completion",
+    "synthetic_x86_QEMU": "39424 cases per OFF/ON;56 fixtures at pair completion",
+    "successor_x86_QEMU": "59136 cases per OFF/ON;84 fixtures including immediate killers,aliases and flag-neutral first successor",
+    "admission": "PASS positives and observation/memory/exception/boundary negatives; atomic inventory failure",
+    "mutants": "overflow observer and actual BL/RET callback observer detected",
+    "sanitizers": "native reference harness ASan+UBSan PASS; assembly covered by state differential, not C sanitizers",
+    "incremental_ISA_relocation_CFI": "PASS_STATIC; exact mnemonic delta,16 functions exact; no frame sections"
+  },
+  "provenance": "Incremental compile-wrapper source/blob/object receipt plus committed generator reproduction; inherited N02 objects conserved only by reference, no global provenance PASS",
+  "limits": [
+    "No NRO link, FTP or physical test; no performance claim",
+    "No precise asynchronous guest flag observation/reconstruction at an intermediate PC; pair contract excludes intermediate observers",
+    "Physical candidate acceptance and independent review remain external"
+  ],
+  "disk": {
+    "free_bytes": {
+      "/mnt/c": 287186051072,
+      "/mnt/v": 343226712064,
+      "/": 805599334400
+    },
+    "minimum_before_compilation_bytes": 40000000000,
+    "vhdx_bytes_observed": 227607052288
+  },
+  "no_link": true,
+  "no_ftp": true,
+  "L01": "Existing traspaso retained; no modification or relink"
+}

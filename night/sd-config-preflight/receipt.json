@@ -1,0 +1,110 @@
+{
+  "timestamp": "2026-12-02T03:40:53.733847+00:00",
+  "host": "192.168.1.36",
+  "remote_modified": false,
+  "trees": [],
+  "files": [
+    {
+      "remote": "/switch/me1-115-a.cfg",
+      "local": "V:\\masseffect\\me1-sw2\\out\\night-20261201\\sd-config-preflight\\files\\0\\me1-115-a.cfg",
+      "complete": true,
+      "verified": false,
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "expected": {},
+      "verification": "transfer_only"
+    },
+    {
+      "remote": "/switch/me1-115-b.cfg",
+      "local": "V:\\masseffect\\me1-sw2\\out\\night-20261201\\sd-config-preflight\\files\\1\\me1-115-b.cfg",
+      "complete": true,
+      "verified": false,
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "expected": {},
+      "verification": "transfer_only"
+    },
+    {
+      "remote": "/switch/me1-backing-probe.cfg",
+      "local": "V:\\masseffect\\me1-sw2\\out\\night-20261201\\sd-config-preflight\\files\\2\\me1-backing-probe.cfg",
+      "complete": true,
+      "verified": false,
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "expected": {},
+      "verification": "transfer_only"
+    },
+    {
+      "remote": "/switch/me1-breadcrumbs.enable",
+      "local": "V:\\masseffect\\me1-sw2\\out\\night-20261201\\sd-config-preflight\\files\\3\\me1-breadcrumbs.enable",
+      "complete": true,
+      "verified": false,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "expected": {},
+      "verification": "transfer_only"
+    },
+    {
+      "remote": "/switch/me1-cpu-memory-probe.cfg",
+      "local": "V:\\masseffect\\me1-sw2\\out\\night-20261201\\sd-config-preflight\\files\\4\\me1-cpu-memory-probe.cfg",
+      "complete": true,
+      "verified": false,
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "expected": {},
+      "verification": "transfer_only"
+    },
+    {
+      "remote": "/switch/me1-dispatch-capture.cfg",
+      "local": "V:\\masseffect\\me1-sw2\\out\\night-20261201\\sd-config-preflight\\files\\5\\me1-dispatch-capture.cfg",
+      "complete": true,
+      "verified": false,
+      "bytes": 14,
+      "sha256": "c518500f5948ef4d196813567b58f13d2c0b10522b1e5a85ae67544985f369dd",
+      "expected": {},
+      "verification": "transfer_only"
+    },
+    {
+      "remote": "/switch/me1-dispatch-isolate.enable",
+      "local": "V:\\masseffect\\me1-sw2\\out\\night-20261201\\sd-config-preflight\\files\\6\\me1-dispatch-isolate.enable",
+      "complete": true,
+      "verified": false,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "expected": {},
+      "verification": "transfer_only"
+    },
+    {
+      "remote": "/switch/me1-imported-snapshot.cfg",
+      "local": "V:\\masseffect\\me1-sw2\\out\\night-20261201\\sd-config-preflight\\files\\7\\me1-imported-snapshot.cfg",
+      "complete": true,
+      "verified": false,
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "expected": {},
+      "verification": "transfer_only"
+    },
+    {
+      "remote": "/switch/me1-publication-return.cfg",
+      "local": "V:\\masseffect\\me1-sw2\\out\\night-20261201\\sd-config-preflight\\files\\8\\me1-publication-return.cfg",
+      "complete": true,
+      "verified": false,
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "expected": {},
+      "verification": "transfer_only"
+    },
+    {
+      "remote": "/switch/me1-sparse-guard.cfg",
+      "local": "V:\\masseffect\\me1-sw2\\out\\night-20261201\\sd-config-preflight\\files\\9\\me1-sparse-guard.cfg",
+      "complete": true,
+      "verified": false,
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "expected": {},
+      "verification": "transfer_only"
+    }
+  ],
+  "sizes": [],
+  "port": 5000
+}

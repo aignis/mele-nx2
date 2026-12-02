@@ -1,0 +1,72 @@
+{
+  "stop_pending": [
+    1,
+    0,
+    24,
+    192032768,
+    2
+  ],
+  "_start": [
+    16,
+    2,
+    1,
+    0,
+    0
+  ],
+  "lift_quota_left": [
+    22,
+    2,
+    22,
+    840,
+    4
+  ],
+  "recomp_indirect_packed_cache": [
+    17,
+    2,
+    24,
+    192256000,
+    32768
+  ],
+  "recomp_dispatch_count": [
+    17,
+    0,
+    10,
+    183518080,
+    8
+  ],
+  "lift_yield_quota": [
+    17,
+    0,
+    21,
+    189882900,
+    4
+  ],
+  "lift_quota_yields": [
+    17,
+    0,
+    24,
+    194721664,
+    8
+  ],
+  "recomp_indirect_cache": [
+    17,
+    2,
+    24,
+    192124928,
+    131072
+  ],
+  "lift_quota_skipped_hle": [
+    17,
+    0,
+    24,
+    194721656,
+    8
+  ],
+  "recomp_dispatch_rows": [
+    17,
+    0,
+    17,
+    188515216,
+    1205120
+  ]
+}

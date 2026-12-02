@@ -1,0 +1,47 @@
+{
+  "task": "T1920",
+  "status": "PREPARATION_READY_WAIT_E1",
+  "parent_preflight": "out/night-20261201/T1919-C-preparation/preflight.json",
+  "baseline": "133 exact; T1895 hashes/banks reused",
+  "forbidden_templates": [
+    "128c",
+    "136"
+  ],
+  "heap_policy": "lift_heap.o and lift_heap_core.o preserved at original LOAD positions and inherited hashes; lift_heap_dispatch unique global strong T nonzero in final ELF",
+  "wrappers": [
+    "__wrap_nvIoctl",
+    "__wrap_nvIoctl2",
+    "__wrap_pthread_create"
+  ],
+  "inventory": "T1919 entries.json (546) plus baseline-loads.json (554 including CRT); no omitted entries allowed",
+  "delta_policy": "Explicit full LOAD-line mapping for each approved substitution from corrected E1 recipe; no appended duplicate objects/archive members; reject all unexplained changes",
+  "dictionary": {
+    "reference": "out/128b-on133-driver-profile-prepared/dictionary128b-on133.json",
+    "status": "PENDING_CORRECTED_FINAL_ELF",
+    "requirements": [
+      "Generate dictionary from corrected final nx2 ELF, never copy old addresses",
+      "Bind ELF SHA256, NRO SHA256, dictionary SHA256 in artifacts/verification",
+      "Audit dictionary schema/generator and symbol intervals before finalization",
+      "Preserve control dictionary as reference only"
+    ]
+  },
+  "dossier": {
+    "status": "PREPARED_CHECKLIST_NOT_FINAL_PASS",
+    "required": [
+      "Effective E1 recipe, owner/A compile receipts and archive member list",
+      "546-entry full selected inventory; every delta explained against133",
+      "554 ordered LOAD and heap gate using check_final.py",
+      "TLS and program headers; ordered constructors; provider map",
+      "Three wrapper consumers preserved, threadCreate/threadStart providers explained",
+      "libgcc patch/final offsets; check_nro; partial diagnostic provenance",
+      "Final dictionary bound to final ELF",
+      "Immediate notice after link/check_nro for one review and parallel ISA"
+    ]
+  },
+  "operations": {
+    "link": false,
+    "compile": false,
+    "ftp": false
+  },
+  "physical_capture": "NOT_ESTABLISHED"
+}

@@ -1,0 +1,27 @@
+{
+  "nro": {
+    "path": "out/night-20261201/I06-packed-cache/I06-packed-cache-ME1.nro",
+    "sha256": "036d90b1398ff3e9246cd9e079c51796e6aef969d7eb86bdc33766b338883b0a",
+    "bytes": 190664760
+  },
+  "elf_raw": {
+    "path": "out/night-20261201/I06-packed-cache/I06-packed-cache-ME1.elf",
+    "sha256": "93b8ee999736ef7f30ddd04f9bc5c596d5f39b7a388e10e1572f4ac1fd4c3baa",
+    "bytes": 387044504
+  },
+  "elf_final": {
+    "path": "out/night-20261201/I06-packed-cache/I06-packed-cache-ME1-nx2.elf",
+    "sha256": "d738caca77c58bc799c0e45b60b26cf5edaae789afe226f6d84cae1a7faa5ae9",
+    "bytes": 387044504
+  },
+  "map": {
+    "path": "out/night-20261201/I06-packed-cache/I06-packed-cache-ME1.map",
+    "sha256": "81bd948cbacf38a121c88ed7c5e1b9cf327b33de9029f42195ca78d38a65c1ab",
+    "bytes": 29334153
+  },
+  "nacp": {
+    "path": "out/night-20261201/I06-packed-cache/I06-packed-cache-ME1.nacp",
+    "sha256": "4d6c52fac33aa0e2ba81b6d82cd1614d5c4f939ffd276a07a88e0ffa009f19a4",
+    "bytes": 16384
+  }
+}

@@ -1,0 +1,1122 @@
+{
+  "runtime/switch/source/runtime_lift.c": {
+    "repository": "/home/icasula/e1-spin-fastpath/src",
+    "commit": "cc08692b94775af3365ab0701a71d59cc6c43072",
+    "blob_sha256": "a0c10a11fe12bc8d83c70f7aaef5e791977c2ddaa82dfa643b8307ad6e652b9a",
+    "source_object_binding": "NOT_CERTIFIED_INHERITED",
+    "excerpts": [
+      {
+        "line": 149,
+        "text": "#endif"
+      },
+      {
+        "line": 150,
+        "text": ""
+      },
+      {
+        "line": 151,
+        "text": "extern void _fn_0x80(void);"
+      },
+      {
+        "line": 152,
+        "text": "extern int lift_patch_imports(void);"
+      },
+      {
+        "line": 153,
+        "text": "extern uint64_t call_guest_prologue(void *fn, uint64_t base, uint64_t sp, uint64_t fs, uint64_t rdi, uint64_t rsi);"
+      },
+      {
+        "line": 154,
+        "text": "extern unsigned lift_hle_calls, lift_thread_switches;"
+      },
+      {
+        "line": 155,
+        "text": "extern const char *lift_last_shim;"
+      },
+      {
+        "line": 156,
+        "text": "extern void lift_log_early(const char *s);"
+      },
+      {
+        "line": 201,
+        "text": ""
+      },
+      {
+        "line": 202,
+        "text": "/* The lifted code recurses on the host stack: run it on its own big thread (the cooperative"
+      },
+      {
+        "line": 203,
+        "text": " * guest threads are fibers on this OS thread, switched by lift_threads.c). */"
+      },
+      {
+        "line": 204,
+        "text": "static void runtime_thread(void *arg) {"
+      },
+      {
+        "line": 205,
+        "text": "    (void)arg;"
+      },
+      {
+        "line": 206,
+        "text": "    g_thread_ran = 1;"
+      },
+      {
+        "line": 207,
+        "text": "    mark(\"LIFT_RUNTIME_THREAD_RUNNING\");"
+      },
+      {
+        "line": 208,
+        "text": "#if LIFT_STOP == 4"
+      },
+      {
+        "line": 260,
+        "text": "    return 1;"
+      },
+      {
+        "line": 261,
+        "text": "}"
+      },
+      {
+        "line": 262,
+        "text": ""
+      },
+      {
+        "line": 263,
+        "text": "int main(void) {"
+      },
+      {
+        "line": 264,
+        "text": "    lift_early_mark(\"LIFT_MAIN\");                         /* first line of main, straight to the SD */"
+      },
+      {
+        "line": 265,
+        "text": "    lift_log_early(\"LIFT_MAIN\");"
+      },
+      {
+        "line": 266,
+        "text": "    lift_trace_open();"
+      },
+      {
+        "line": 267,
+        "text": "    lift_log_open_sd(\"sdmc:/\" LIFT_STR(LIFT_NAME) \".log\"); /* libounce already mounts sdmc:; mount only on failure */"
+      },
+      {
+        "line": 299,
+        "text": "        const uint64_t t0 = armGetSystemTick();"
+      },
+      {
+        "line": 300,
+        "text": "        for (uint64_t off = 0; off < LIFT_GUEST_SIZE; off += 0x10000000ull) {"
+      },
+      {
+        "line": 301,
+        "text": "            uint64_t len = LIFT_GUEST_SIZE - off < 0x10000000ull ? LIFT_GUEST_SIZE - off : 0x10000000ull;"
+      },
+      {
+        "line": 302,
+        "text": "            memset(guest + off, 0, len);"
+      },
+      {
+        "line": 303,
+        "text": "            char m[120];"
+      },
+      {
+        "line": 304,
+        "text": "            snprintf(m, sizeof m, \"LIFT_ARENA_ZERO off=0x%llx len=0x%llx t=%llu ms\", (unsigned long long)off,"
+      },
+      {
+        "line": 305,
+        "text": "                     (unsigned long long)len, (unsigned long long)armTicksToNs(armGetSystemTick() - t0) / 1000000ull);"
+      },
+      {
+        "line": 306,
+        "text": "            mark(m);"
+      },
+      {
+        "line": 321,
+        "text": "    lift_arena_init_state();"
+      },
+      {
+        "line": 322,
+        "text": "    mark(\"LIFT_INIT_STATE_END\");"
+      },
+      {
+        "line": 323,
+        "text": "    mark(\"LIFT_PATCH_IMPORTS_BEGIN\");"
+      },
+      {
+        "line": 324,
+        "text": "    markf(\"LIFT_PATCH_IMPORTS rc=%ld\", lift_patch_imports(), 0);"
+      },
+      {
+        "line": 325,
+        "text": "    if (stop_here(3)) return 0;"
+      },
+      {
+        "line": 326,
+        "text": "#ifdef LIFT_GFX"
+      },
+      {
+        "line": 327,
+        "text": "    /* GFX variant: every VideoOut flip becomes a render job replayed and shown by renderer/replay (opt-in, GFX=1) */"
+      },
+      {
+        "line": 328,
+        "text": "#ifdef LIFT_CEILING_SINK"
+      },
+      {
+        "line": 345,
+        "text": "    {"
+      },
+      {
+        "line": 346,
+        "text": "        static Thread t;"
+      },
+      {
+        "line": 347,
+        "text": "        mark(\"LIFT_THREAD_CREATE_BEGIN\");"
+      },
+      {
+        "line": 348,
+        "text": "        Result tr = threadCreate(&t, runtime_thread, NULL, NULL, RUNTIME_STACK, 0x2E, -2);"
+      },
+      {
+        "line": 349,
+        "text": "        markf(\"LIFT_THREAD_CREATE rc=0x%lx\", (long)tr, 0);"
+      },
+      {
+        "line": 350,
+        "text": "        if (R_SUCCEEDED(tr)) {"
+      },
+      {
+        "line": 351,
+        "text": "            tr = threadStart(&t);"
+      },
+      {
+        "line": 352,
+        "text": "            markf(\"LIFT_THREAD_START rc=0x%lx\", (long)tr, 0);"
+      },
+      {
+        "line": 353,
+        "text": "        }"
+      },
+      {
+        "line": 354,
+        "text": "        if (LIFT_STOP == 4) {"
+      },
+      {
+        "line": 355,
+        "text": "            for (int i = 0; i < 100 && !g_entry_done; i++) svcSleepThread(50000000ll);"
+      }
+    ]
+  },
+  "runtime/switch/source/lift_threads.c": {
+    "repository": "/home/icasula/e1-spin-fastpath/src",
+    "commit": "cc08692b94775af3365ab0701a71d59cc6c43072",
+    "blob_sha256": "03a37a215af935febed652fd9bf90bb6802c788c9294e335ca75ad3c944d7406",
+    "source_object_binding": "NOT_CERTIFIED_INHERITED",
+    "excerpts": [
+      {
+        "line": 5,
+        "text": " * Replaces runtime/bare/threads.c (not edited). Same model: every guest thread owns a host"
+      },
+      {
+        "line": 6,
+        "text": " * stack and a guest stack, and blocking HLE calls hand the CPU to the next runnable one."
+      },
+      {
+        "line": 7,
+        "text": " * Differences from bare: (1) no timer-IRQ preemption, (2) me1_thread_create publishes a"
+      },
+      {
+        "line": 8,
+        "text": " * complete context and the host shim calls me1_switch_to only after pthread_create returns,"
+      },
+      {
+        "line": 9,
+        "text": " * (3) deterministic"
+      },
+      {
+        "line": 10,
+        "text": " * round-robin, so host logs are reproducible, (4) every first start / finish is logged"
+      },
+      {
+        "line": 11,
+        "text": " * (LIFT_THREAD ...). ctx_switch / call_guest_thread come from bare/threads.S (assembled"
+      },
+      {
+        "line": 12,
+        "text": " * from a sed copy). Guest memory is `guest` (arena pointer). */"
+      },
+      {
+        "line": 49,
+        "text": "static int has_runnable_other(int cur);"
+      },
+      {
+        "line": 50,
+        "text": "extern void ctx_switch(ThreadCtx *from, ThreadCtx *to);"
+      },
+      {
+        "line": 51,
+        "text": "extern uint64_t call_guest_thread(uint64_t fn, uint64_t base, uint64_t sp, uint64_t fs, uint64_t arg);"
+      },
+      {
+        "line": 52,
+        "text": "extern void *recomp_lookup_guest(uint64_t rip);"
+      },
+      {
+        "line": 53,
+        "text": ""
+      },
+      {
+        "line": 54,
+        "text": "static Thread g_threads[THREAD_MAX];"
+      },
+      {
+        "line": 55,
+        "text": "static ThreadCtx g_main_ctx;"
+      },
+      {
+        "line": 56,
+        "text": "static LiftGuestContext g_main_cpu;"
+      },
+      {
+        "line": 138,
+        "text": ""
+      },
+      {
+        "line": 139,
+        "text": "/* Bind the scheduler main CPU on the OS thread which actually runs guest code."
+      },
+      {
+        "line": 140,
+        "text": " * Initialization may happen on the UI thread; TLS activation does not migrate. */"
+      },
+      {
+        "line": 141,
+        "text": "void me1_threads_activate_main(void) {"
+      },
+      {
+        "line": 142,
+        "text": "    lift_guest_context_activate(&g_main_cpu);"
+      },
+      {
+        "line": 143,
+        "text": "}"
+      },
+      {
+        "line": 144,
+        "text": ""
+      },
+      {
+        "line": 145,
+        "text": "void me1_threads_init(uint64_t tls_base) {"
+      },
+      {
+        "line": 146,
+        "text": "    lift_guest_context_reset(&g_main_cpu);"
+      },
+      {
+        "line": 147,
+        "text": "    me1_threads_activate_main();"
+      },
+      {
+        "line": 148,
+        "text": "#ifdef LIFT_HLE_OBSERVER"
+      },
+      {
+        "line": 149,
+        "text": "    for (int slot = -1; slot < THREAD_MAX; ++slot) lift_hle_observer_reset(slot);"
+      },
+      {
+        "line": 150,
+        "text": "#endif"
+      },
+      {
+        "line": 151,
+        "text": "    g_tls_base = tls_base; g_started = 1; g_current_idx = -1; g_main_state = TH_RUNNING; g_thread_events = 0;"
+      },
+      {
+        "line": 165,
+        "text": "    LIFT_DIAG_PRINTF(\"LIFT_THREAD start slot=%d run=%u fn=0x%llx arg=0x%llx\\n\", g_current_idx, t->run_count,"
+      },
+      {
+        "line": 166,
+        "text": "           (unsigned long long)t->guest_fn, (unsigned long long)t->guest_arg);"
+      },
+      {
+        "line": 167,
+        "text": "    t->state = TH_RUNNING;"
+      },
+      {
+        "line": 168,
+        "text": "    uint64_t host_fn = (uint64_t)(uintptr_t)recomp_lookup_guest(t->guest_fn);"
+      },
+      {
+        "line": 169,
+        "text": "    if (host_fn) t->result = call_guest_thread(host_fn, (uint64_t)(uintptr_t)guest, t->guest_sp, t->tls_off, t->guest_arg);"
+      },
+      {
+        "line": 170,
+        "text": "    else fprintf(stderr, \"LIFT_THREAD no_lifted_code fn=0x%llx\\n\", (unsigned long long)t->guest_fn);"
+      },
+      {
+        "line": 171,
+        "text": "#ifdef LIFT_HLE_OBSERVER"
+      },
+      {
+        "line": 172,
+        "text": "    lift_hle_observer_retire(g_current_idx);"
+      },
+      {
+        "line": 203,
+        "text": ""
+      },
+      {
+        "line": 204,
+        "text": "/* The worker is fully published by me1_thread_create before this call.  Switch now, as bare"
+      },
+      {
+        "line": 205,
+        "text": " * does, but never expose a partially initialized context to the worker. */"
+      },
+      {
+        "line": 206,
+        "text": "void me1_switch_to(int idx) {"
+      },
+      {
+        "line": 207,
+        "text": "    int cur = g_current_idx;"
+      },
+      {
+        "line": 208,
+        "text": "    if (!g_started || idx < 0 || idx >= THREAD_MAX) return;"
+      },
+      {
+        "line": 209,
+        "text": "    if (g_threads[idx].state != TH_RUNNABLE) return;"
+      },
+      {
+        "line": 210,
+        "text": "    if (cur == -1) g_main_state = TH_RUNNABLE;"
+      },
+      {
+        "line": 225,
+        "text": "        uint64_t gsp = GUEST_STACK_BASE + (uint64_t)i * GUEST_STACK_SIZE + GUEST_STACK_SIZE - 0x200;"
+      },
+      {
+        "line": 226,
+        "text": "        uint64_t tls = g_tls_base + (uint64_t)(i + 1) * TLS_BLOCK;"
+      },
+      {
+        "line": 227,
+        "text": "        if (gsp + 0x1000 > LIFT_GUEST_SIZE || tls + 0x400 > LIFT_GUEST_SIZE) return -1;"
+      },
+      {
+        "line": 228,
+        "text": "        memset(guest + tls, 0, TLS_BLOCK);"
+      },
+      {
+        "line": 229,
+        "text": "        *(uint64_t *)(void *)(guest + tls) = tls;             /* FS:[0] TCB self pointer */"
+      },
+      {
+        "line": 230,
+        "text": "        *(uint64_t *)(void *)(guest + tls + 0x70) = tls;"
+      },
+      {
+        "line": 231,
+        "text": "        memset(&t->ctx, 0, sizeof t->ctx);"
+      },
+      {
+        "line": 232,
+        "text": "        lift_guest_context_reset(&t->cpu);"
+      },
+      {
+        "line": 233,
+        "text": "#ifdef LIFT_STACK_PROBE"
+      },
+      {
+        "line": 234,
+        "text": "        memset(t->host_stack, 0xA5, sizeof t->host_stack);"
+      },
+      {
+        "line": 235,
+        "text": "#endif"
+      },
+      {
+        "line": 236,
+        "text": "        t->guest_fn = fn; t->guest_arg = arg; t->guest_sp = gsp; t->tls_off = tls; t->result = 0; t->detached = 0;"
+      },
+      {
+        "line": 237,
+        "text": "        t->run_count = 0;"
+      },
+      {
+        "line": 238,
+        "text": "        t->ctx.gpr[11] = (uint64_t)(uintptr_t)thread_start;"
+      }
+    ]
+  },
+  "runtime/switch/source/lift_dispatch.c": {
+    "repository": "/home/icasula/e1-spin-fastpath/src",
+    "commit": "cc08692b94775af3365ab0701a71d59cc6c43072",
+    "blob_sha256": "7331185fbf676f230b645ca1059583c71604b6fb99494bae5dd44a5a77c72291",
+    "source_object_binding": "NOT_CERTIFIED_INHERITED",
+    "excerpts": [
+      {
+        "line": 4,
+        "text": " * Replaces what runtime/bare/pd3_entry.c does around trampoline.S (not edited):"
+      },
+      {
+        "line": 5,
+        "text": " *   host_shim_hit  : name resolution + hle_dispatch + visible HOST_HLE_CALL trace"
+      },
+      {
+        "line": 6,
+        "text": " *   me1_dispatch_external_c : indirect call to an address with no lifted code (visible)"
+      },
+      {
+        "line": 7,
+        "text": " *   lift_patch_imports      : GOT slots -> PLT identity / shim, object cells, stack guard"
+      },
+      {
+        "line": 8,
+        "text": " *   Incomplete CPU helpers terminate through lift_cpu_fault.c (independent of DIAG)."
+      },
+      {
+        "line": 9,
+        "text": " * recomp_lookup_guest (binary search over the sorted corpus table) comes from the"
+      },
+      {
+        "line": 10,
+        "text": " * generated dispatch_gen.c. */"
+      },
+      {
+        "line": 11,
+        "text": "#include <stdint.h>"
+      },
+      {
+        "line": 12,
+        "text": "#include <stdio.h>"
+      },
+      {
+        "line": 13,
+        "text": "#include <string.h>"
+      },
+      {
+        "line": 152,
+        "text": "    shepard_buttons = buttons;"
+      },
+      {
+        "line": 153,
+        "text": "}"
+      },
+      {
+        "line": 154,
+        "text": "#endif"
+      },
+      {
+        "line": 155,
+        "text": "/* Returns its argument: the host bench's unpatched dispatch_guest.S feeds x0 straight to recomp_lookup_guest after this call"
+      },
+      {
+        "line": 156,
+        "text": " * (the NRO copy reloads x0 itself), and lift_quota_tick may yield and clobber it. */"
+      },
+      {
+        "line": 157,
+        "text": "#ifdef LIFT_SHEPARD_TRACE"
+      },
+      {
+        "line": 158,
+        "text": "uint64_t me1_diag_block(uint64_t block) {"
+      },
+      {
+        "line": 159,
+        "text": "    if (shepard_left && me1_current_slot() == shepard_slot) shepard_path_note(block);"
+      },
+      {
+        "line": 235,
+        "text": "                strstr(name, \"futex\") || strstr(name, \"Cond\") || strstr(name, \"cond\") || strstr(name, \"Usleep\") ||"
+      },
+      {
+        "line": 236,
+        "text": "                strstr(name, \"Sleep\")) fl |= F_SYNC;"
+      },
+      {
+        "line": 237,
+        "text": "            if (!strcmp(name, \"memcpy\")) fl |= F_MEMCPY;"
+      },
+      {
+        "line": 238,
+        "text": "            if (!strcmp(name, \"memset\")) fl |= F_MEMSET;"
+      },
+      {
+        "line": 239,
+        "text": "            if (!strcmp(name, \"memmove\")) fl |= F_MEMMOVE;"
+      },
+      {
+        "line": 240,
+        "text": "#ifdef LIFT_SHEPARD_TRACE"
+      },
+      {
+        "line": 241,
+        "text": "            if (!strcmp(name, \"scePadReadState\") || !strcmp(name, \"scePadRead\")) fl |= F_PAD_READ;"
+      },
+      {
+        "line": 242,
+        "text": "            if (!strncmp(name, \"sceIme\", 6)) fl |= F_IME;"
+      },
+      {
+        "line": 296,
+        "text": "         * walking the name chains of heap/videoout/equeue/libm/libc first */"
+      },
+      {
+        "line": 297,
+        "text": "        uint64_t d = A[5], n = A[3];"
+      },
+      {
+        "line": 298,
+        "text": "        if (d >= LIFT_GUEST_SIZE || n > LIFT_GUEST_SIZE - d) shim_ret = 0;"
+      },
+      {
+        "line": 299,
+        "text": "        else if (fl & F_MEMSET) { memset(guest + d, (int)(uint8_t)A[4], (size_t)n); shim_ret = d; }"
+      },
+      {
+        "line": 300,
+        "text": "        else {"
+      },
+      {
+        "line": 301,
+        "text": "            uint64_t sr = A[4];"
+      },
+      {
+        "line": 302,
+        "text": "            if (sr >= LIFT_GUEST_SIZE || n > LIFT_GUEST_SIZE - sr) shim_ret = 0;"
+      },
+      {
+        "line": 303,
+        "text": "            else { memmove(guest + d, guest + sr, (size_t)n); shim_ret = d; }"
+      },
+      {
+        "line": 390,
+        "text": "typedef uint64_t (*FastHleFn)(uint8_t *, uint64_t, uint64_t, uint64_t);"
+      },
+      {
+        "line": 391,
+        "text": "extern uint64_t lift_fast_memcpy(uint8_t *,uint64_t,uint64_t,uint64_t);"
+      },
+      {
+        "line": 392,
+        "text": "extern uint64_t lift_fast_memmove(uint8_t *,uint64_t,uint64_t,uint64_t);"
+      },
+      {
+        "line": 393,
+        "text": "extern uint64_t lift_fast_memset(uint8_t *,uint64_t,uint64_t,uint64_t);"
+      },
+      {
+        "line": 394,
+        "text": "extern uint64_t lift_fast_wcscmp(uint8_t *,uint64_t,uint64_t,uint64_t);"
+      },
+      {
+        "line": 395,
+        "text": "extern uint64_t lift_fast_heap_malloc(uint8_t *,uint64_t,uint64_t,uint64_t) __attribute__((weak));"
+      },
+      {
+        "line": 396,
+        "text": "extern uint64_t lift_fast_heap_free(uint8_t *,uint64_t,uint64_t,uint64_t) __attribute__((weak));"
+      },
+      {
+        "line": 397,
+        "text": "extern int lift_heap_stats_on __attribute__((weak));"
+      },
+      {
+        "line": 401,
+        "text": "unsigned lift_fast_hle_enabled, lift_fast_hle_calls, lift_fast_diag_block;"
+      },
+      {
+        "line": 402,
+        "text": "int *lift_fast_heap_stats_ptr;"
+      },
+      {
+        "line": 403,
+        "text": "static void lift_fast_init(void) {"
+      },
+      {
+        "line": 404,
+        "text": "    memset(lift_fast_tbl,0,sizeof lift_fast_tbl);"
+      },
+      {
+        "line": 405,
+        "text": "    lift_fast_tbl_count=0; lift_fast_plt_base=UINT64_MAX;"
+      },
+      {
+        "line": 406,
+        "text": "    for (size_t i=0;i<me1_import_map_count;i++)"
+      },
+      {
+        "line": 407,
+        "text": "        if (me1_import_map[i].guest_entry < lift_fast_plt_base)"
+      },
+      {
+        "line": 408,
+        "text": "            lift_fast_plt_base=me1_import_map[i].guest_entry;"
+      },
+      {
+        "line": 415,
+        "text": "        FastHleFn f=0; uintptr_t heap=0;"
+      },
+      {
+        "line": 416,
+        "text": "        if (!strcmp(m->resolved_name,\"memcpy\")) f=lift_fast_memcpy;"
+      },
+      {
+        "line": 417,
+        "text": "        else if (!strcmp(m->resolved_name,\"memmove\")) f=lift_fast_memmove;"
+      },
+      {
+        "line": 418,
+        "text": "        else if (!strcmp(m->resolved_name,\"memset\")) f=lift_fast_memset;"
+      },
+      {
+        "line": 419,
+        "text": "        else if (!strcmp(m->resolved_name,\"wcscmp\")) f=lift_fast_wcscmp;"
+      },
+      {
+        "line": 420,
+        "text": "        else if (!strcmp(m->resolved_name,\"malloc\")) {f=lift_fast_heap_malloc; heap=1;}"
+      },
+      {
+        "line": 421,
+        "text": "        else if (!strcmp(m->resolved_name,\"free\")) {f=lift_fast_heap_free; heap=1;}"
+      },
+      {
+        "line": 422,
+        "text": "        if (f && !((uintptr_t)f & 3)) lift_fast_tbl[index]=(uintptr_t)f|heap;"
+      },
+      {
+        "line": 441,
+        "text": "}"
+      },
+      {
+        "line": 442,
+        "text": ""
+      },
+      {
+        "line": 443,
+        "text": "/* GOT/slot patching, same policy as pd3_entry.c patch_imports(). */"
+      },
+      {
+        "line": 444,
+        "text": "int lift_patch_imports(void) {"
+      },
+      {
+        "line": 445,
+        "text": "    lift_fast_init();"
+      },
+      {
+        "line": 446,
+        "text": "    for (unsigned i = 0; i < import_slots_len; i++) {"
+      },
+      {
+        "line": 447,
+        "text": "        if (import_slots[i].type != 7) continue;"
+      },
+      {
+        "line": 448,
+        "text": "        uint64_t v = import_slots[i].vaddr;"
+      },
+      {
+        "line": 453,
+        "text": "    int rc = me1_apply_function_imports(guest, LIFT_GUEST_SIZE);"
+      },
+      {
+        "line": 454,
+        "text": "    for (unsigned i = 0; i < me1_object_slot_count; i++) {"
+      },
+      {
+        "line": 455,
+        "text": "        uint64_t cell = LIFT_DATA_CELLS_OFF + (uint64_t)i * 64u;"
+      },
+      {
+        "line": 456,
+        "text": "        memset(guest + cell, 0, 64);"
+      },
+      {
+        "line": 457,
+        "text": "        *(uint64_t *)(void *)(guest + me1_object_slots[i].vaddr) = cell;"
+      },
+      {
+        "line": 458,
+        "text": "        if (strcmp(me1_object_slots[i].name, \"__stack_chk_guard\") == 0)"
+      },
+      {
+        "line": 459,
+        "text": "            *(uint64_t *)(void *)(guest + cell) = 0x5A5A5A5Aull;"
+      },
+      {
+        "line": 460,
+        "text": "    }"
+      }
+    ]
+  },
+  "runtime/bare/pd3_entry.c": {
+    "repository": "/home/icasula/e1-spin-fastpath/src",
+    "commit": "cc08692b94775af3365ab0701a71d59cc6c43072",
+    "blob_sha256": "3a80cc38bb99ee243d4ebf57f1bff5266992b92ac0e2bbe4e506b6da973ab109",
+    "source_object_binding": "NOT_CERTIFIED_INHERITED",
+    "excerpts": [
+      {
+        "line": 38,
+        "text": ""
+      },
+      {
+        "line": 39,
+        "text": "extern uint64_t shim_ret;"
+      },
+      {
+        "line": 40,
+        "text": "extern const char *me1_name_for(uint64_t site);"
+      },
+      {
+        "line": 41,
+        "text": "void me1_threads_init(uint8_t *guest, uint64_t tls_base);"
+      },
+      {
+        "line": 42,
+        "text": "void me1_yield(void);"
+      },
+      {
+        "line": 43,
+        "text": "int me1_thread_create(uint64_t fn, uint64_t arg);"
+      },
+      {
+        "line": 44,
+        "text": "int me1_thread_join(int idx);"
+      },
+      {
+        "line": 45,
+        "text": "int me1_thread_detach(int idx);"
+      },
+      {
+        "line": 427,
+        "text": "                pc[bi] = 0;   /* reset: each report covers the last window */"
+      },
+      {
+        "line": 428,
+        "text": "            }"
+      },
+      {
+        "line": 429,
+        "text": "            for (unsigned k = 0; k < 512; k++) pc[k] = 0;"
+      },
+      {
+        "line": 430,
+        "text": "            { extern unsigned long recomp_lookup_calls;"
+      },
+      {
+        "line": 431,
+        "text": "              puts_uart(\" [diagstats] memcpy=\"); putdec(diag_memcpy_total);"
+      },
+      {
+        "line": 432,
+        "text": "              puts_uart(\" bins=\"); putdec(diag_memcpy_bins[0]); puts_uart(\",\");"
+      },
+      {
+        "line": 433,
+        "text": "              putdec(diag_memcpy_bins[1]); puts_uart(\",\"); putdec(diag_memcpy_bins[2]); puts_uart(\",\");"
+      },
+      {
+        "line": 434,
+        "text": "              putdec(diag_memcpy_bins[3]); puts_uart(\",\"); putdec(diag_memcpy_bins[4]);"
+      },
+      {
+        "line": 435,
+        "text": "              puts_uart(\" recomp=\"); putdec((uint64_t)recomp_lookup_calls); }"
+      },
+      {
+        "line": 436,
+        "text": "            puts_uart(\"\\n\");"
+      },
+      {
+        "line": 437,
+        "text": "            hs_report();"
+      },
+      {
+        "line": 438,
+        "text": "        }"
+      },
+      {
+        "line": 439,
+        "text": "    }"
+      },
+      {
+        "line": 648,
+        "text": "    }"
+      },
+      {
+        "line": 649,
+        "text": "}"
+      },
+      {
+        "line": 650,
+        "text": ""
+      },
+      {
+        "line": 651,
+        "text": "void main(void) {"
+      },
+      {
+        "line": 652,
+        "text": "    uint64_t copy = (uint64_t)(me1_image_end - me1_image_start);"
+      },
+      {
+        "line": 653,
+        "text": "    puts_uart(\"me1-sw2 P-D3: guest image \");"
+      },
+      {
+        "line": 654,
+        "text": "    putdec(copy);"
+      },
+      {
+        "line": 655,
+        "text": "    puts_uart(\" bytes, slots type7=\");"
+      },
+      {
+        "line": 689,
+        "text": "     * and takes a deliberate poison path when it is zero. Force it to confirm the hypothesis. */"
+      },
+      {
+        "line": 690,
+        "text": "    if (0x2646960u < GUEST_SIZE) *(uint64_t *)(void *)(guest + 0x2646958u) = 1;"
+      },
+      {
+        "line": 691,
+        "text": "    { extern void me1_oodle_selftest(void); me1_oodle_selftest(); }   /* P-D37 */"
+      },
+      {
+        "line": 692,
+        "text": "    me1_threads_init(guest, TLS_OFF);"
+      },
+      {
+        "line": 693,
+        "text": "    { extern void timer_start(void); timer_start(); }   /* P-D36: preemption */"
+      },
+      {
+        "line": 694,
+        "text": "    puts_uart(\"entering _fn_0x80 (rdi=args, rsi=argv)\\n\");"
+      },
+      {
+        "line": 695,
+        "text": "    uint64_t rax = call_guest_prologue((void *)_fn_0x80, (uint64_t)guest, STACK_OFF, TLS_OFF,"
+      },
+      {
+        "line": 696,
+        "text": "                                       ARGS_OFF, ARGS_OFF + 0x40);"
+      },
+      {
+        "line": 750,
+        "text": ""
+      },
+      {
+        "line": 751,
+        "text": "/* ---- guest symbolization (uses the dispatch table as a function boundary index) ---- */"
+      },
+      {
+        "line": 752,
+        "text": "typedef struct { uint64_t guest_addr; void (*fn)(void); } dispatch_row;"
+      },
+      {
+        "line": 753,
+        "text": "extern const dispatch_row recomp_dispatch_rows[];"
+      },
+      {
+        "line": 754,
+        "text": "extern const size_t recomp_dispatch_count;"
+      },
+      {
+        "line": 755,
+        "text": ""
+      },
+      {
+        "line": 756,
+        "text": "/* Symbolize a HOST address (a faulting ELR): the dispatch table maps guest -> host, so the"
+      },
+      {
+        "line": 757,
+        "text": " * nearest entry below the PC identifies the recompiled function. */"
+      },
+      {
+        "line": 758,
+        "text": "static void sym_host(uint64_t pc) {"
+      },
+      {
+        "line": 759,
+        "text": "    size_t lo = 0, hi = recomp_dispatch_count;"
+      },
+      {
+        "line": 760,
+        "text": "    while (lo < hi) {"
+      },
+      {
+        "line": 761,
+        "text": "        size_t mid = (lo + hi) / 2;"
+      },
+      {
+        "line": 762,
+        "text": "        if ((uint64_t)(uintptr_t)recomp_dispatch_rows[mid].fn <= pc)"
+      },
+      {
+        "line": 763,
+        "text": "            lo = mid + 1;"
+      },
+      {
+        "line": 764,
+        "text": "        else"
+      },
+      {
+        "line": 765,
+        "text": "            hi = mid;"
+      },
+      {
+        "line": 766,
+        "text": "    }"
+      },
+      {
+        "line": 767,
+        "text": "    if (lo == 0) { puthex(pc); return; }"
+      },
+      {
+        "line": 768,
+        "text": "    const dispatch_row *row = &recomp_dispatch_rows[lo - 1];"
+      },
+      {
+        "line": 769,
+        "text": "    uint64_t base = (uint64_t)(uintptr_t)row->fn;"
+      },
+      {
+        "line": 770,
+        "text": "    puts_uart(\"_fn_0x\");"
+      },
+      {
+        "line": 771,
+        "text": "    puthex(row->guest_addr);"
+      },
+      {
+        "line": 772,
+        "text": "    puts_uart(\"+0x\");"
+      },
+      {
+        "line": 774,
+        "text": "}"
+      },
+      {
+        "line": 775,
+        "text": ""
+      },
+      {
+        "line": 776,
+        "text": "static void sym_guest(uint64_t addr) {"
+      },
+      {
+        "line": 777,
+        "text": "    size_t lo = 0, hi = recomp_dispatch_count;"
+      },
+      {
+        "line": 778,
+        "text": "    while (lo < hi) {"
+      },
+      {
+        "line": 779,
+        "text": "        size_t mid = (lo + hi) / 2;"
+      },
+      {
+        "line": 780,
+        "text": "        if (recomp_dispatch_rows[mid].guest_addr <= addr)"
+      },
+      {
+        "line": 781,
+        "text": "            lo = mid + 1;"
+      },
+      {
+        "line": 782,
+        "text": "        else"
+      },
+      {
+        "line": 783,
+        "text": "            hi = mid;"
+      },
+      {
+        "line": 784,
+        "text": "    }"
+      },
+      {
+        "line": 786,
+        "text": "        puthex(addr);"
+      },
+      {
+        "line": 787,
+        "text": "        return;"
+      },
+      {
+        "line": 788,
+        "text": "    }"
+      },
+      {
+        "line": 789,
+        "text": "    uint64_t start = recomp_dispatch_rows[lo - 1].guest_addr;"
+      },
+      {
+        "line": 790,
+        "text": "    puts_uart(\"_fn_0x\");"
+      },
+      {
+        "line": 791,
+        "text": "    puthex(start);"
+      },
+      {
+        "line": 792,
+        "text": "    puts_uart(\"+0x\");"
+      },
+      {
+        "line": 793,
+        "text": "    puthex(addr - start);"
+      },
+      {
+        "line": 968,
+        "text": "        \"mov  sp, x0\\n\""
+      },
+      {
+        "line": 969,
+        "text": "        \"b    main\\n\");"
+      },
+      {
+        "line": 970,
+        "text": "}"
+      },
+      {
+        "line": 971,
+        "text": "/* _recomp_dispatch_external: the emitter's slow path for indirect calls. x0 = guest RIP. */"
+      },
+      {
+        "line": 972,
+        "text": "extern const dispatch_entry me1_function_dispatch[];"
+      },
+      {
+        "line": 973,
+        "text": "extern const size_t me1_function_dispatch_count;"
+      },
+      {
+        "line": 974,
+        "text": ""
+      },
+      {
+        "line": 975,
+        "text": "void recomp_note_target(uint64_t rip, unsigned long calls) {"
+      }
+    ]
+  }
+}

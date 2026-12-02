@@ -1,0 +1,9 @@
+{
+  "branches": [
+    "e2/t1875-semaphore-contract",
+    "entrega/1875-semaphore-contract"
+  ],
+  "commit": "bdb2c3a34f0816fde40175f104df8deb830197f8",
+  "remote": "bdb2c3a34f0816fde40175f104df8deb830197f8\trefs/heads/e2/t1875-semaphore-contract\nbdb2c3a34f0816fde40175f104df8deb830197f8\trefs/heads/entrega/1875-semaphore-contract",
+  "push_verified": true
+}

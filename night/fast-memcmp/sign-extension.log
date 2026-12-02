@@ -1,0 +1,2 @@
+mutant-sign-extension: /mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/t1816/paired-fixture.c:57: checked: Assertion `result==expected' failed.
+qemu: uncaught target signal 6 (Aborted) - core dumped

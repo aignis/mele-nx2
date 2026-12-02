@@ -1,0 +1,170 @@
+{
+  "task": "T1811",
+  "variant_id": "I03-immutable-fastpath",
+  "status": "READY_FOR_PARALLEL_REVIEW_AND_ISA",
+  "artifacts": {
+    "nro": {
+      "path": "out/night-20261201/I03-immutable-fastpath/I03-immutable-fastpath-ME1.nro",
+      "sha256": "6fdb49be81e6633e30c6267c72dc48e7dd6ad622766830b72b44695b84bcca7f",
+      "bytes": 190664760
+    },
+    "elf_raw": {
+      "path": "out/night-20261201/I03-immutable-fastpath/I03-immutable-fastpath-ME1.elf",
+      "sha256": "0d40e5af1db9a8b5a2c08544764d6b456604ced196c2b253fa992c872f14e583",
+      "bytes": 387044304
+    },
+    "elf_final": {
+      "path": "out/night-20261201/I03-immutable-fastpath/I03-immutable-fastpath-ME1-nx2.elf",
+      "sha256": "f3bc7859db554e800add69cb16d884cc827f335ba25261f38628fbc522be5347",
+      "bytes": 387044304
+    },
+    "map": {
+      "path": "out/night-20261201/I03-immutable-fastpath/I03-immutable-fastpath-ME1.map",
+      "sha256": "d5a0a84f957e0bcba6829bbabede434d39f81fa035c62931f981bdc40dee6736",
+      "bytes": 29334238
+    },
+    "nacp": {
+      "path": "out/night-20261201/I03-immutable-fastpath/I03-immutable-fastpath-ME1.nacp",
+      "sha256": "4d6c52fac33aa0e2ba81b6d82cd1614d5c4f939ffd276a07a88e0ffa009f19a4",
+      "bytes": 16384
+    }
+  },
+  "parent": {
+    "nro": {
+      "path": "out/night-20261201/I02-quota-native/I02-quota-native-ME1.nro",
+      "sha256": "4bbbc087d915b8c7fe9faf4e210cd9fdc41dc897b0869e9719302c7c54470f6b",
+      "bytes": 190664760
+    },
+    "elf_raw": {
+      "path": "out/night-20261201/I02-quota-native/I02-quota-native-ME1.elf",
+      "sha256": "574e3b6f402417838a18b7c15c2426160d494fb5aea53c647442588646865b67",
+      "bytes": 387044416
+    },
+    "elf_final": {
+      "path": "out/night-20261201/I02-quota-native/I02-quota-native-ME1-nx2.elf",
+      "sha256": "0fe38024c6aa53dfd748e8c96916294fcef4ac6a980e6ea9470ee726bd3c7e34",
+      "bytes": 387044416
+    },
+    "map": {
+      "path": "out/night-20261201/I02-quota-native/I02-quota-native-ME1.map",
+      "sha256": "24cbd2f69de32cc769af05f2a130551aeacc02af34baabbacd59827fc8d27c71",
+      "bytes": 29334160
+    },
+    "nacp": {
+      "path": "out/night-20261201/I02-quota-native/I02-quota-native-ME1.nacp",
+      "sha256": "4d6c52fac33aa0e2ba81b6d82cd1614d5c4f939ffd276a07a88e0ffa009f19a4",
+      "bytes": 16384
+    }
+  },
+  "integration_reference": {
+    "repository": "/home/icasula/e1-spin-fastpath/src",
+    "local_commit": "dcbcc1bc2db2b521dc1c2a4ceeef293b4e28e707",
+    "remote": "31710e967d5bd15e9bf03e89605c57af3f8ee952\trefs/heads/integration/me1",
+    "tree_status": "",
+    "remote_url": "https://github.com/aignis/mele-nx2.git",
+    "no_synchronization": true,
+    "utc": "2026-12-02T01:55:18.392685+00:00",
+    "ancestry_counts_local_remote": "226\t3",
+    "explanation": "Link frozen exact I02 with immutable probe and index export in two objects; no checkout rebuild or ref synchronization",
+    "disk_free": {
+      "/mnt/c": 286617677824,
+      "/mnt/v": 337060036608,
+      "/": 805270257664
+    }
+  },
+  "input_recipe": {
+    "task": "T1810",
+    "interface": "immutable-fastpath-on-quota-compose-v1",
+    "objects_ready": true,
+    "status": "OBJECTS_READY_COMBINED_BANKS_PASS",
+    "parent": "out/night-20261201/I02-quota-native/verification.json",
+    "replace_only": [
+      "bare_dispatch_guest.o",
+      "dispatch_gen.o"
+    ],
+    "link": false,
+    "ftp": false,
+    "objects": [
+      {
+        "path": "out/night-20261201/immutable-fastpath-on-quota/bare_dispatch_guest.o",
+        "sha256": "e02adab6889a562d8cd0d47ef1c9e39c2294086579f85f01b5d6810f2bbf7b66",
+        "bytes": 5480,
+        "receipt": "out/night-20261201/immutable-fastpath-on-quota/bare_dispatch_guest.o.receipt.json",
+        "receipt_sha256": "6cc9e2fc12ddb29c6049e99c92c0db7d79b2316c2b7ccc7065e2713352e75b6a"
+      },
+      {
+        "path": "out/night-20261201/immutable-fastpath-on-quota/dispatch_gen.o",
+        "sha256": "e5521d72d9d4bccf5ab1349f868c92196968912907fbd16c2569fc52b77bc002",
+        "bytes": 10248664,
+        "receipt": "out/night-20261201/immutable-fastpath-on-quota/dispatch_gen.o.receipt.json",
+        "receipt_sha256": "79f781dd4da0cfd24ba6338f4678abcd1a7d12e097742d9e7a32e8ca0a3013e5"
+      }
+    ],
+    "parent_sha256": "b26581bdedfe580767ae172b3ff39ade82913f2d5cccb72da8bc9212da63acd9",
+    "parent_nro": {
+      "path": "out/night-20261201/I02-quota-native/I02-quota-native-ME1.nro",
+      "sha256": "4bbbc087d915b8c7fe9faf4e210cd9fdc41dc897b0869e9719302c7c54470f6b",
+      "bytes": 190664760
+    },
+    "parent_elf_final": {
+      "path": "out/night-20261201/I02-quota-native/I02-quota-native-ME1-nx2.elf",
+      "sha256": "0fe38024c6aa53dfd748e8c96916294fcef4ac6a980e6ea9470ee726bd3c7e34",
+      "bytes": 387044416
+    },
+    "delivery_classification": "PARTIAL_DIAGNOSTIC",
+    "quota": "I02 native bypass and cooperative policy retained byte-for-byte by reverse transform",
+    "unchanged_inputs": 544,
+    "excluded": [
+      "packed-cache",
+      "global flags",
+      "HLE changes"
+    ],
+    "reused_banks": [
+      {
+        "path": "out/night-20261201/immutable-fastpath/results-initial.json",
+        "sha256": "a4f640587a8ecc536c2ceb4d4c86972170c8b4dfa3caefd63a9210726c0545b3",
+        "scope": "C hash/index and sanitizers; shared unchanged probe collision/wrap/exhaustion; prior ASM quota banks superseded"
+      },
+      {
+        "path": "out/night-20261201/immutable-fastpath/results-extended.json",
+        "sha256": "dbba29cb8e77cff4c8811a263afc3ccb6d6c2bd382f8a1cbdc218b45c549352f",
+        "scope": "C hash/index and sanitizers; shared unchanged probe collision/wrap/exhaustion; prior ASM quota banks superseded"
+      },
+      {
+        "path": "out/night-20261201/quota-native/results-extended.json",
+        "sha256": "3f589e8a088a54ea6facd7cdda822a051fcc9cf2308454e9c02205222653973b",
+        "scope": "ASan/UBSan/TSan whole production C lifecycle unchanged; ASM banks superseded"
+      }
+    ],
+    "scope": "Only immutable lookup on cache reader rejection plus const index visibility",
+    "pending": [
+      "Final link/check_nro; independent final relocation/startup/ISA/review; physical validation"
+    ]
+  },
+  "checks": {
+    "clean_link": "PASS",
+    "check_nro": "PASS",
+    "ordered_LOAD_554": "PASS",
+    "unchanged_inputs_544": "PASS",
+    "row_relocations_75320": "PASS",
+    "libgcc_final_offsets": "PASS",
+    "wrappers_consumers": "PASS_STATIC",
+    "banks": "Producer banks reused by frozen hash, not repeated",
+    "frozen_and_staged_postlink_recheck": "PASS",
+    "selected_receipt_sha256": "e02adab6889a562d8cd0d47ef1c9e39c2294086579f85f01b5d6810f2bbf7b66",
+    "immutable_binding": "PASS_STATIC",
+    "TLS_payload_sizes_flags_alignment": "PASS_EXACT_I02",
+    "DMB_diagnostic_sampling_preserved": "Frozen two-object logical delta; see preflight incremental-expectations.json and hash-bound producer banks"
+  },
+  "startup_dossier": "out/night-20261201/I03-immutable-fastpath/startup-dossier.json",
+  "delivery_classification": "PARTIAL_DIAGNOSTIC",
+  "provenance": "New bare_dispatch_guest and dispatch_gen compile receipts; inherited inputs hash preserved without complete source-object provenance",
+  "gates": {
+    "review": "PENDING",
+    "isa": "PENDING",
+    "ftp": false
+  },
+  "ftp": false,
+  "immutable_binding": "immutable-binding.json",
+  "startup_dossier_sha256": "ba8c7aeca41020c73c494de282dc12e4504620512011cd7c9443de3d3b23ac09"
+}

@@ -1,0 +1,16 @@
+{
+  "archive": "/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a",
+  "member": "src__video_core__renderer_vulkan__vk_master_semaphore.cpp.o",
+  "member_sha256": "0bddb752c78b4515d48d14fafd0e4f747ad3b66bb721e6ecc7f6512d07c3941a",
+  "relocations": [
+    {
+      "section": ".rela.tdata._ZN4T27214caller_contextE",
+      "offset": 0,
+      "type": 257,
+      "symbol_section": ".rodata.str1.8",
+      "symbol_value": 0,
+      "addend": 0,
+      "string": "unscoped"
+    }
+  ]
+}

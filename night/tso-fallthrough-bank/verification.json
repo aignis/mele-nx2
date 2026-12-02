@@ -1,0 +1,965 @@
+{
+  "task": "T1881",
+  "utc": "2026-12-02T06:11:31.767615+00:00",
+  "status": "PASS_ISOLATED_AARCH64_BANK_BOUNDED",
+  "global_pass": false,
+  "scope": "Linux/AArch64 synthetic bank only; no corpus/runtime/driver/clock changes, Switch objects, NRO, FTP or FPS claims. 64910 PF/AF barriers untouched because no corpus edited; x4/x5 ABI canaries separately checked.",
+  "references": {
+    "out/night-20261201/tso-fallthrough-model.json": "8e64e6a5b6167ab6d8b2abee6eab7c3f1022f1951f0827651f98326bba1cbe94",
+    "out/night-20261201/tso-diamond-contract.json": "5365c13cec3f572633cab249c2ef428de6b38b3a62af1fc38883faba1d3dfa3d",
+    "out/night-20261201/tso-diamond-contract/emitter-reference.txt": "c49c68857c3e2d95e9d042a24b0f0921cbab779523cd304bbe14b2c430f43a3e",
+    "out/night-20261201/arm64-dead-nzcv-bank/bank.py": "45982af6102148606c0fe496ee4c3c46cd5fb3e902ad4ee83215e50c1c736a5f",
+    "out/night-20261201/packed-cache-asm/state.S": "a3deff2c259f9a6a4c9d8d97ad978de50398d7db6194ecac83d497cee73d4b5b"
+  },
+  "source_identity": {
+    "compiled_source_commit": "5a86831225cc101d9de18bcd2e21d86b4ea11a2c",
+    "source_blob_matches": true,
+    "compiled_sources_unchanged_after": true,
+    "compilation_receipt": "compilation.json",
+    "precompile_push_receipt": "prepublication.json",
+    "generated_instruction_manifest": "generation.json"
+  },
+  "coverage": {
+    "shapes": [
+      [
+        "load",
+        2,
+        false,
+        32
+      ],
+      [
+        "load",
+        2,
+        true,
+        32
+      ],
+      [
+        "load",
+        2,
+        true,
+        64
+      ],
+      [
+        "load",
+        4,
+        false,
+        32
+      ],
+      [
+        "load",
+        4,
+        true,
+        64
+      ],
+      [
+        "load",
+        8,
+        false,
+        64
+      ],
+      [
+        "store",
+        2,
+        false,
+        32
+      ],
+      [
+        "store",
+        4,
+        false,
+        32
+      ],
+      [
+        "store",
+        8,
+        false,
+        64
+      ]
+    ],
+    "data_registers": [
+      14,
+      16,
+      17,
+      20
+    ],
+    "rows": 36,
+    "functions": 288,
+    "original_effective_sample_groups_bitwise_verified": [
+      {
+        "sample": "load_8B",
+        "function": "s5r16_old",
+        "keys_checked": [
+          "add",
+          "eor",
+          "test",
+          "plain",
+          "host",
+          "ordered",
+          "fence"
+        ]
+      },
+      {
+        "sample": "load_4B",
+        "function": "s3r14_old",
+        "keys_checked": [
+          "add",
+          "eor",
+          "test",
+          "plain",
+          "host",
+          "ordered",
+          "fence"
+        ]
+      },
+      {
+        "sample": "store_4B",
+        "function": "s7r17_old",
+        "keys_checked": [
+          "add",
+          "eor",
+          "test",
+          "plain",
+          "host",
+          "ordered",
+          "fence"
+        ]
+      },
+      {
+        "sample": "store_8B",
+        "function": "s8r17_old",
+        "keys_checked": [
+          "add",
+          "eor",
+          "test",
+          "plain",
+          "host",
+          "ordered",
+          "fence"
+        ]
+      },
+      {
+        "sample": "load_2B",
+        "function": "s1r20_old",
+        "keys_checked": [
+          "add",
+          "eor",
+          "test",
+          "plain",
+          "host",
+          "ordered",
+          "fence",
+          "sign"
+        ]
+      },
+      {
+        "sample": "store_2B",
+        "function": "s6r17_old",
+        "keys_checked": [
+          "add",
+          "eor",
+          "test",
+          "plain",
+          "host",
+          "ordered",
+          "fence"
+        ]
+      }
+    ],
+    "addresses": "All low5 residues0..31; arena alignment residues0..15, guest low addresses and near2^64 addresses with wrapping predicate ADD; host addition adjusted modulo2^64 to mapped arena. No wrapped pointer dereferenced outside mapping without guard.",
+    "values": "zero, all ones, repeated sign bits, signbit-1 patterns, mixed data; store x16 uses guest address value; load x16 alias checked",
+    "NZCV": "All16 values explicitly for every row and every remapped instruction entry; covering patterns throughout residues/guards",
+    "functional_paired_cases": 184896,
+    "functional_invocations_per_pair": 3,
+    "interior_mapped_cases": 5376,
+    "guard_cases": 4032,
+    "last_valid_access_before_guard_checked": true,
+    "independent_all_form_memory_width_decode": true,
+    "total_real_fault_invocations_including_mutants": 91392,
+    "independent_oracle_checks": 481968,
+    "predicate_wrap_cases": 8640,
+    "actual_instruction_trace_cases": 4608
+  },
+  "functional_gate": {
+    "status": "PASS_QEMU_FUNCTIONAL_ONLY",
+    "result": "functional.json",
+    "captures": "x14,x16,x17,x20,x7,arena, full NZCV, SP before/after, x4/x5/x15 canaries;192 memory bytes include data and both accessible guard edges. Compared original/new/island; successful normal-entry calls also checked by independent C data/memory/scratch oracle.",
+    "ABI_limit": "Adapter follows prior banks save/restore scheme for AAPCS callee-saved GPRs. No full vector-register/scheduler/guest-context restoration claim; access snippets do not touch SIMD.",
+    "faults": "Real Linux SIGSEGV and SIGBUS caught with SA_SIGINFO/ucontext, PC must be a registered actual memory instruction; compare register/NZCV/SP state, signal, fault address, operation ID and memory after partial stores. Nine representative PC witnesses across all3 layouts, all fault invocations validated; guard bank covers all36 rows."
+  },
+  "primitive_trace_gate": {
+    "status": "PASS_BOUNDED_LINKED_CFG_TRACE",
+    "evidence": "instruction-audit.json",
+    "method": "Independent raw-opcode CFG walks over linked ELF with per-residue predicate, memory/fence/sign-extension word traces; exact original/new/island trace comparison and primitive-word preservation. Not dynamic instruction event logging.",
+    "fences": "All original DMB ISHLD after plain load and DMB ISH before plain store retained on slow paths. Fast LDAPR/H and STLR/H with exact widths/data fields retained; original sign extension preserved.",
+    "fast_layout": "No B on successful fast CFG path; join directly follows last fast instruction; slow code/islands are after existing RET terminators in this isolated layout."
+  },
+  "relocation_gate": {
+    "status": "PASS_BOUNDED_FINAL_TARGET_CHECK",
+    "evidence": "range-tests.json",
+    "candidate_edges": [
+      {
+        "function": "s0r14_new",
+        "test_pc": 4198788,
+        "target": 4206472,
+        "delta": 7684,
+        "slow_return_pc": 4206480,
+        "join": 4198800,
+        "island": null
+      },
+      {
+        "function": "s0r14_island",
+        "test_pc": 4198812,
+        "target": 4206496,
+        "delta": 7684,
+        "slow_return_pc": 4206492,
+        "join": 4198824,
+        "island": "s0r14_island_I"
+      },
+      {
+        "function": "s0r16_new",
+        "test_pc": 4198992,
+        "target": 4206564,
+        "delta": 7572,
+        "slow_return_pc": 4206572,
+        "join": 4199004,
+        "island": null
+      },
+      {
+        "function": "s0r16_island",
+        "test_pc": 4199016,
+        "target": 4206588,
+        "delta": 7572,
+        "slow_return_pc": 4206584,
+        "join": 4199028,
+        "island": "s0r16_island_I"
+      },
+      {
+        "function": "s0r17_new",
+        "test_pc": 4199196,
+        "target": 4206656,
+        "delta": 7460,
+        "slow_return_pc": 4206664,
+        "join": 4199208,
+        "island": null
+      },
+      {
+        "function": "s0r17_island",
+        "test_pc": 4199220,
+        "target": 4206680,
+        "delta": 7460,
+        "slow_return_pc": 4206676,
+        "join": 4199232,
+        "island": "s0r17_island_I"
+      },
+      {
+        "function": "s0r20_new",
+        "test_pc": 4199400,
+        "target": 4206748,
+        "delta": 7348,
+        "slow_return_pc": 4206756,
+        "join": 4199412,
+        "island": null
+      },
+      {
+        "function": "s0r20_island",
+        "test_pc": 4199424,
+        "target": 4206772,
+        "delta": 7348,
+        "slow_return_pc": 4206768,
+        "join": 4199436,
+        "island": "s0r20_island_I"
+      },
+      {
+        "function": "s1r14_new",
+        "test_pc": 4199608,
+        "target": 4206840,
+        "delta": 7232,
+        "slow_return_pc": 4206848,
+        "join": 4199624,
+        "island": null
+      },
+      {
+        "function": "s1r14_island",
+        "test_pc": 4199636,
+        "target": 4206864,
+        "delta": 7228,
+        "slow_return_pc": 4206860,
+        "join": 4199652,
+        "island": "s1r14_island_I"
+      },
+      {
+        "function": "s1r16_new",
+        "test_pc": 4199844,
+        "target": 4206932,
+        "delta": 7088,
+        "slow_return_pc": 4206940,
+        "join": 4199860,
+        "island": null
+      },
+      {
+        "function": "s1r16_island",
+        "test_pc": 4199872,
+        "target": 4206956,
+        "delta": 7084,
+        "slow_return_pc": 4206952,
+        "join": 4199888,
+        "island": "s1r16_island_I"
+      },
+      {
+        "function": "s1r17_new",
+        "test_pc": 4200080,
+        "target": 4207024,
+        "delta": 6944,
+        "slow_return_pc": 4207032,
+        "join": 4200096,
+        "island": null
+      },
+      {
+        "function": "s1r17_island",
+        "test_pc": 4200108,
+        "target": 4207048,
+        "delta": 6940,
+        "slow_return_pc": 4207044,
+        "join": 4200124,
+        "island": "s1r17_island_I"
+      },
+      {
+        "function": "s1r20_new",
+        "test_pc": 4200316,
+        "target": 4207116,
+        "delta": 6800,
+        "slow_return_pc": 4207124,
+        "join": 4200332,
+        "island": null
+      },
+      {
+        "function": "s1r20_island",
+        "test_pc": 4200344,
+        "target": 4207140,
+        "delta": 6796,
+        "slow_return_pc": 4207136,
+        "join": 4200360,
+        "island": "s1r20_island_I"
+      },
+      {
+        "function": "s2r14_new",
+        "test_pc": 4200552,
+        "target": 4207208,
+        "delta": 6656,
+        "slow_return_pc": 4207216,
+        "join": 4200568,
+        "island": null
+      },
+      {
+        "function": "s2r14_island",
+        "test_pc": 4200580,
+        "target": 4207232,
+        "delta": 6652,
+        "slow_return_pc": 4207228,
+        "join": 4200596,
+        "island": "s2r14_island_I"
+      },
+      {
+        "function": "s2r16_new",
+        "test_pc": 4200788,
+        "target": 4207300,
+        "delta": 6512,
+        "slow_return_pc": 4207308,
+        "join": 4200804,
+        "island": null
+      },
+      {
+        "function": "s2r16_island",
+        "test_pc": 4200816,
+        "target": 4207324,
+        "delta": 6508,
+        "slow_return_pc": 4207320,
+        "join": 4200832,
+        "island": "s2r16_island_I"
+      },
+      {
+        "function": "s2r17_new",
+        "test_pc": 4201024,
+        "target": 4207392,
+        "delta": 6368,
+        "slow_return_pc": 4207400,
+        "join": 4201040,
+        "island": null
+      },
+      {
+        "function": "s2r17_island",
+        "test_pc": 4201052,
+        "target": 4207416,
+        "delta": 6364,
+        "slow_return_pc": 4207412,
+        "join": 4201068,
+        "island": "s2r17_island_I"
+      },
+      {
+        "function": "s2r20_new",
+        "test_pc": 4201260,
+        "target": 4207484,
+        "delta": 6224,
+        "slow_return_pc": 4207492,
+        "join": 4201276,
+        "island": null
+      },
+      {
+        "function": "s2r20_island",
+        "test_pc": 4201288,
+        "target": 4207508,
+        "delta": 6220,
+        "slow_return_pc": 4207504,
+        "join": 4201304,
+        "island": "s2r20_island_I"
+      },
+      {
+        "function": "s3r14_new",
+        "test_pc": 4201492,
+        "target": 4207576,
+        "delta": 6084,
+        "slow_return_pc": 4207584,
+        "join": 4201504,
+        "island": null
+      },
+      {
+        "function": "s3r14_island",
+        "test_pc": 4201516,
+        "target": 4207600,
+        "delta": 6084,
+        "slow_return_pc": 4207596,
+        "join": 4201528,
+        "island": "s3r14_island_I"
+      },
+      {
+        "function": "s3r16_new",
+        "test_pc": 4201696,
+        "target": 4207668,
+        "delta": 5972,
+        "slow_return_pc": 4207676,
+        "join": 4201708,
+        "island": null
+      },
+      {
+        "function": "s3r16_island",
+        "test_pc": 4201720,
+        "target": 4207692,
+        "delta": 5972,
+        "slow_return_pc": 4207688,
+        "join": 4201732,
+        "island": "s3r16_island_I"
+      },
+      {
+        "function": "s3r17_new",
+        "test_pc": 4201900,
+        "target": 4207760,
+        "delta": 5860,
+        "slow_return_pc": 4207768,
+        "join": 4201912,
+        "island": null
+      },
+      {
+        "function": "s3r17_island",
+        "test_pc": 4201924,
+        "target": 4207784,
+        "delta": 5860,
+        "slow_return_pc": 4207780,
+        "join": 4201936,
+        "island": "s3r17_island_I"
+      },
+      {
+        "function": "s3r20_new",
+        "test_pc": 4202104,
+        "target": 4207852,
+        "delta": 5748,
+        "slow_return_pc": 4207860,
+        "join": 4202116,
+        "island": null
+      },
+      {
+        "function": "s3r20_island",
+        "test_pc": 4202128,
+        "target": 4207876,
+        "delta": 5748,
+        "slow_return_pc": 4207872,
+        "join": 4202140,
+        "island": "s3r20_island_I"
+      },
+      {
+        "function": "s4r14_new",
+        "test_pc": 4202312,
+        "target": 4207944,
+        "delta": 5632,
+        "slow_return_pc": 4207952,
+        "join": 4202328,
+        "island": null
+      },
+      {
+        "function": "s4r14_island",
+        "test_pc": 4202340,
+        "target": 4207968,
+        "delta": 5628,
+        "slow_return_pc": 4207964,
+        "join": 4202356,
+        "island": "s4r14_island_I"
+      },
+      {
+        "function": "s4r16_new",
+        "test_pc": 4202548,
+        "target": 4208036,
+        "delta": 5488,
+        "slow_return_pc": 4208044,
+        "join": 4202564,
+        "island": null
+      },
+      {
+        "function": "s4r16_island",
+        "test_pc": 4202576,
+        "target": 4208060,
+        "delta": 5484,
+        "slow_return_pc": 4208056,
+        "join": 4202592,
+        "island": "s4r16_island_I"
+      },
+      {
+        "function": "s4r17_new",
+        "test_pc": 4202784,
+        "target": 4208128,
+        "delta": 5344,
+        "slow_return_pc": 4208136,
+        "join": 4202800,
+        "island": null
+      },
+      {
+        "function": "s4r17_island",
+        "test_pc": 4202812,
+        "target": 4208152,
+        "delta": 5340,
+        "slow_return_pc": 4208148,
+        "join": 4202828,
+        "island": "s4r17_island_I"
+      },
+      {
+        "function": "s4r20_new",
+        "test_pc": 4203020,
+        "target": 4208220,
+        "delta": 5200,
+        "slow_return_pc": 4208228,
+        "join": 4203036,
+        "island": null
+      },
+      {
+        "function": "s4r20_island",
+        "test_pc": 4203048,
+        "target": 4208244,
+        "delta": 5196,
+        "slow_return_pc": 4208240,
+        "join": 4203064,
+        "island": "s4r20_island_I"
+      },
+      {
+        "function": "s5r14_new",
+        "test_pc": 4203252,
+        "target": 4208312,
+        "delta": 5060,
+        "slow_return_pc": 4208320,
+        "join": 4203264,
+        "island": null
+      },
+      {
+        "function": "s5r14_island",
+        "test_pc": 4203276,
+        "target": 4208336,
+        "delta": 5060,
+        "slow_return_pc": 4208332,
+        "join": 4203288,
+        "island": "s5r14_island_I"
+      },
+      {
+        "function": "s5r16_new",
+        "test_pc": 4203456,
+        "target": 4208404,
+        "delta": 4948,
+        "slow_return_pc": 4208412,
+        "join": 4203468,
+        "island": null
+      },
+      {
+        "function": "s5r16_island",
+        "test_pc": 4203480,
+        "target": 4208428,
+        "delta": 4948,
+        "slow_return_pc": 4208424,
+        "join": 4203492,
+        "island": "s5r16_island_I"
+      },
+      {
+        "function": "s5r17_new",
+        "test_pc": 4203660,
+        "target": 4208496,
+        "delta": 4836,
+        "slow_return_pc": 4208504,
+        "join": 4203672,
+        "island": null
+      },
+      {
+        "function": "s5r17_island",
+        "test_pc": 4203684,
+        "target": 4208520,
+        "delta": 4836,
+        "slow_return_pc": 4208516,
+        "join": 4203696,
+        "island": "s5r17_island_I"
+      },
+      {
+        "function": "s5r20_new",
+        "test_pc": 4203864,
+        "target": 4208588,
+        "delta": 4724,
+        "slow_return_pc": 4208596,
+        "join": 4203876,
+        "island": null
+      },
+      {
+        "function": "s5r20_island",
+        "test_pc": 4203888,
+        "target": 4208612,
+        "delta": 4724,
+        "slow_return_pc": 4208608,
+        "join": 4203900,
+        "island": "s5r20_island_I"
+      },
+      {
+        "function": "s6r14_new",
+        "test_pc": 4204068,
+        "target": 4208680,
+        "delta": 4612,
+        "slow_return_pc": 4208688,
+        "join": 4204080,
+        "island": null
+      },
+      {
+        "function": "s6r14_island",
+        "test_pc": 4204092,
+        "target": 4208704,
+        "delta": 4612,
+        "slow_return_pc": 4208700,
+        "join": 4204104,
+        "island": "s6r14_island_I"
+      },
+      {
+        "function": "s6r16_new",
+        "test_pc": 4204272,
+        "target": 4208772,
+        "delta": 4500,
+        "slow_return_pc": 4208780,
+        "join": 4204284,
+        "island": null
+      },
+      {
+        "function": "s6r16_island",
+        "test_pc": 4204296,
+        "target": 4208796,
+        "delta": 4500,
+        "slow_return_pc": 4208792,
+        "join": 4204308,
+        "island": "s6r16_island_I"
+      },
+      {
+        "function": "s6r17_new",
+        "test_pc": 4204476,
+        "target": 4208864,
+        "delta": 4388,
+        "slow_return_pc": 4208872,
+        "join": 4204488,
+        "island": null
+      },
+      {
+        "function": "s6r17_island",
+        "test_pc": 4204500,
+        "target": 4208888,
+        "delta": 4388,
+        "slow_return_pc": 4208884,
+        "join": 4204512,
+        "island": "s6r17_island_I"
+      },
+      {
+        "function": "s6r20_new",
+        "test_pc": 4204680,
+        "target": 4208956,
+        "delta": 4276,
+        "slow_return_pc": 4208964,
+        "join": 4204692,
+        "island": null
+      },
+      {
+        "function": "s6r20_island",
+        "test_pc": 4204704,
+        "target": 4208980,
+        "delta": 4276,
+        "slow_return_pc": 4208976,
+        "join": 4204716,
+        "island": "s6r20_island_I"
+      },
+      {
+        "function": "s7r14_new",
+        "test_pc": 4204884,
+        "target": 4209048,
+        "delta": 4164,
+        "slow_return_pc": 4209056,
+        "join": 4204896,
+        "island": null
+      },
+      {
+        "function": "s7r14_island",
+        "test_pc": 4204908,
+        "target": 4209072,
+        "delta": 4164,
+        "slow_return_pc": 4209068,
+        "join": 4204920,
+        "island": "s7r14_island_I"
+      },
+      {
+        "function": "s7r16_new",
+        "test_pc": 4205088,
+        "target": 4209140,
+        "delta": 4052,
+        "slow_return_pc": 4209148,
+        "join": 4205100,
+        "island": null
+      },
+      {
+        "function": "s7r16_island",
+        "test_pc": 4205112,
+        "target": 4209164,
+        "delta": 4052,
+        "slow_return_pc": 4209160,
+        "join": 4205124,
+        "island": "s7r16_island_I"
+      },
+      {
+        "function": "s7r17_new",
+        "test_pc": 4205292,
+        "target": 4209232,
+        "delta": 3940,
+        "slow_return_pc": 4209240,
+        "join": 4205304,
+        "island": null
+      },
+      {
+        "function": "s7r17_island",
+        "test_pc": 4205316,
+        "target": 4209256,
+        "delta": 3940,
+        "slow_return_pc": 4209252,
+        "join": 4205328,
+        "island": "s7r17_island_I"
+      },
+      {
+        "function": "s7r20_new",
+        "test_pc": 4205496,
+        "target": 4209324,
+        "delta": 3828,
+        "slow_return_pc": 4209332,
+        "join": 4205508,
+        "island": null
+      },
+      {
+        "function": "s7r20_island",
+        "test_pc": 4205520,
+        "target": 4209348,
+        "delta": 3828,
+        "slow_return_pc": 4209344,
+        "join": 4205532,
+        "island": "s7r20_island_I"
+      },
+      {
+        "function": "s8r14_new",
+        "test_pc": 4205700,
+        "target": 4209416,
+        "delta": 3716,
+        "slow_return_pc": 4209424,
+        "join": 4205712,
+        "island": null
+      },
+      {
+        "function": "s8r14_island",
+        "test_pc": 4205724,
+        "target": 4209440,
+        "delta": 3716,
+        "slow_return_pc": 4209436,
+        "join": 4205736,
+        "island": "s8r14_island_I"
+      },
+      {
+        "function": "s8r16_new",
+        "test_pc": 4205904,
+        "target": 4209508,
+        "delta": 3604,
+        "slow_return_pc": 4209516,
+        "join": 4205916,
+        "island": null
+      },
+      {
+        "function": "s8r16_island",
+        "test_pc": 4205928,
+        "target": 4209532,
+        "delta": 3604,
+        "slow_return_pc": 4209528,
+        "join": 4205940,
+        "island": "s8r16_island_I"
+      },
+      {
+        "function": "s8r17_new",
+        "test_pc": 4206108,
+        "target": 4209600,
+        "delta": 3492,
+        "slow_return_pc": 4209608,
+        "join": 4206120,
+        "island": null
+      },
+      {
+        "function": "s8r17_island",
+        "test_pc": 4206132,
+        "target": 4209624,
+        "delta": 3492,
+        "slow_return_pc": 4209620,
+        "join": 4206144,
+        "island": "s8r17_island_I"
+      },
+      {
+        "function": "s8r20_new",
+        "test_pc": 4206312,
+        "target": 4209692,
+        "delta": 3380,
+        "slow_return_pc": 4209700,
+        "join": 4206324,
+        "island": null
+      },
+      {
+        "function": "s8r20_island",
+        "test_pc": 4206336,
+        "target": 4209716,
+        "delta": 3380,
+        "slow_return_pc": 4209712,
+        "join": 4206348,
+        "island": "s8r20_island_I"
+      }
+    ],
+    "actual_TSTBR14_relocations": 288,
+    "actual_JUMP26_relocations": 324,
+    "range_endpoints": "Real cross-object TSTBR14 links and taken execution at -32768 and32764 bytes. Linker rejects -32772 and32768; independent checker rejects unaligned +2, which linker silently truncates.",
+    "island_limit": "Isolated layout has room for36 islands with real relocations and verified target/return displacement; no claim that real corpus gaps/capacity or all entries are certified."
+  },
+  "memory_order_gate": {
+    "status": "NOT_PROVEN_PHYSICAL_WEAK_ORDER",
+    "reason": "QEMU functional execution, actual fences and static primitive traces do not prove physical ARM weak ordering, atomicity/tearing or whole-game behavior. No physical target litmus performed."
+  },
+  "mutants": [
+    {
+      "mutation": "fence replaced by NOP",
+      "functional_mismatches": 0,
+      "detected_by": "actual linked instruction primitive trace",
+      "witness": {
+        "old": "s0r14_old",
+        "mutant": "s0r14_lost_fence",
+        "guest": 15,
+        "reference": [
+          [
+            "plain",
+            2020633486
+          ],
+          [
+            "fence",
+            3573758399
+          ]
+        ],
+        "altered": [
+          [
+            "plain",
+            2020633486
+          ]
+        ]
+      }
+    },
+    {
+      "mutation": "wrong condition polarity",
+      "functional_mismatches": 18432,
+      "detected_by": "functional and linked primitive trace"
+    },
+    {
+      "mutation": "missing signed extension",
+      "functional_mismatches": 2648,
+      "detected_by": "functional signed values and linked operation trace"
+    },
+    {
+      "mutation": "missing slow route",
+      "functional_mismatches": 3456,
+      "detected_by": "register/fault and linked primitive trace"
+    },
+    {
+      "mutation": "island jumps directly to join",
+      "functional_mismatches": 2592,
+      "detected_by": "functional and linked primitive trace"
+    },
+    {
+      "mutation": "interior host entry remapped to slow memory instruction",
+      "functional_mismatches": 36,
+      "detected_by": "functional/scratch/fault"
+    },
+    {
+      "mutation": "TSTBR14 outside signed range",
+      "detected_by": "real linker rejects -32772 and32768",
+      "evidence": "range-tests.json"
+    },
+    {
+      "mutation": "TSTBR14 absolute unaligned destination",
+      "detected_by": "final instruction decode rejects target mismatch, despite linker exit0",
+      "witness": {
+        "delta": 2,
+        "accepted": false,
+        "command": [
+          "aarch64-linux-gnu-ld",
+          "-T",
+          "/mnt/v/masseffect/me1-sw2/out/night-20261201/tso-fallthrough-bank/range-2.ld",
+          "/tmp/me1-build/t1881/range-a.o",
+          "-o",
+          "/tmp/me1-build/t1881/range-2.elf"
+        ],
+        "rc": 0,
+        "diagnostic": "",
+        "source_commit": "5a86831225cc101d9de18bcd2e21d86b4ea11a2c",
+        "linker_accepted": true,
+        "independent_checker_accepted": false,
+        "intended_target": 131078,
+        "decoded_target": 131076,
+        "executed": false,
+        "reason": "Unaligned absolute target silently truncated to self-loop; final target equality/alignment gate rejects"
+      }
+    }
+  ],
+  "artifact": {
+    "path": "out/night-20261201/tso-fallthrough-bank/bank-aarch64-linux.elf",
+    "sha256": "595168ce79e2152a47c5430ac583df00612a23e72658bf4e17cc081d41165355",
+    "tracked_in_git": false
+  },
+  "reproduce": [
+    "Use source tree from compiled_source_commit; generate.py is deterministic and inputs must match compile receipts.",
+    "python3 out/night-20261201/tso-fallthrough-bank/run.py",
+    "python3 out/night-20261201/tso-fallthrough-bank/audit.py",
+    "python3 out/night-20261201/tso-fallthrough-bank/finalize.py"
+  ],
+  "future_gate": [
+    "Before any corpus rewrite, certify all real incoming direct/indirect/resume/exception entries and original-PC remapping. Unknown entry => leave original diamond.",
+    "Validate every final branch displacement and decoded target identity after all linker layout changes; do not rely on linker exit0 or assume alignment.",
+    "Reserve unreachable-by-fallthrough island capacity, preserve metadata/unwind/fault maps, instruction semantics and x7 state. No scratch-clobbering veneer.",
+    "Hardware-supported ordering/atomicity/fault litmus plus physical profiling required for target correctness/performance claims."
+  ],
+  "free_bytes_at_finalize": {
+    "/mnt/c": 286643965952,
+    "/mnt/v": 323355148288,
+    "/": 804735377408
+  },
+  "fixture_correction": "Earlier source commit2c29903ceee691ece2fb6d7ed4f031d9d7ef5303 used LDAPR X for signed4B load; superseded. Current compiled source uses LDAPR W + SXTW and independently decodes every memory width; last-valid guard accesses must succeed. Earlier counts/ELF receipts are not the current result.",
+  "decision": "Isolated bank passes its bounded functional/trace/layout gates. Production eligibility and physical weak ordering remain unproved; no corpus patch authorized by this result."
+}

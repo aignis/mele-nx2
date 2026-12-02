@@ -1,0 +1,242 @@
+warning: safe.directory ''*'' not absolute
+diff --git a/runtime/host/host_libc_patch.sed b/runtime/host/host_libc_patch.sed
+index ba94b0c..60c8e6a 100644
+--- a/runtime/host/host_libc_patch.sed
++++ b/runtime/host/host_libc_patch.sed
+@@ -1,4 +1,6 @@
+ # The host bench must not spend minutes scanning the whole 3.5 GiB guest arena if
++# Switch exposes the physical timer at EL0; use the same monotonic timer on AArch64 host.
++s/cntvct_el0/cntpct_el0/g
+ # a malformed wide format string is not NUL-terminated.  Real UE formats here are
+ # short; preserve the normal loop while bounding this diagnostic platform path.
+ s/for (uint64_t i = 0; gok(fmt + i \* (uint64_t)isz, (uint64_t)isz); i++) {/for (uint64_t i = 0; i < 0x10000u \&\& gok(fmt + i * (uint64_t)isz, (uint64_t)isz); i++) {/
+diff --git a/runtime/switch/Makefile.runtime-lift b/runtime/switch/Makefile.runtime-lift
+index 6ad35ea..7f3900b 100644
+--- a/runtime/switch/Makefile.runtime-lift
++++ b/runtime/switch/Makefile.runtime-lift
+@@ -106,8 +106,8 @@ dispatch_gen.o: $(ROOT)/out/lift-gen/dispatch_gen.c
+ # (bounded wide-format scan, me1_switch_to after thread create) shared with runtime/host.
+ sw_libc_shims.c: $(ROOT)/runtime/bare/libc_shims.c $(ROOT)/runtime/host/host_libc_patch.sed $(TOPDIR)/Makefile.runtime-lift
+ 	@sed 's/^extern uint8_t guest\[\];/extern uint8_t *guest;/' $< | sed -e '1s/^\xEF\xBB\xBF//' -e '1i #include <stdint.h>' -e '1i #include <string.h>' | awk '		BEGIN { host = 0 } 		/^static int64_t sh_call\(uint64_t op, uint64_t \*block\)/ { 			print "extern int64_t nro_sh_call(uint64_t op, uint64_t *block);"; 			print "static int64_t sh_call(uint64_t op, uint64_t *block) { return nro_sh_call(op, block); }"; host = 1; next 		} 		host && /^}/ { host = 0; next } 		!host { print }' | sed -f $(ROOT)/runtime/host/host_libc_patch.sed | sed -e '1s/^\xEF\xBB\xBF//' -e '1i #define ME1_HOST_ROOT "sdmc:/me1/ME1/"' > $@
+-sw_gnm_driver.c: $(ROOT)/runtime/bare/gnm/gnm_driver.c $(TOPDIR)/Makefile.runtime-lift
+-	@sed -e 's/^extern uint8_t guest\[\];/extern uint8_t *guest;/' -e 's/^static int64_t sh(uint64_t op, void \*blk);/int64_t sh(uint64_t op, void *blk);/' -e 's/^static int64_t sh(uint64_t op, void \*blk) {/static int64_t sh_unused(uint64_t op, void *blk) {/' -e 's/^    st_submits++;/    st_submits++; lift_gnm_submit_hook(st_submits);/' -e '1i extern void lift_gnm_submit_hook(unsigned long long);' $< > $@
++sw_gnm_driver.c: $(ROOT)/runtime/bare/gnm/gnm_driver.c $(ROOT)/runtime/host/host_timer_patch.sed $(TOPDIR)/Makefile.runtime-lift
++	@sed -e 's/^extern uint8_t guest\[\];/extern uint8_t *guest;/' -e 's/^static int64_t sh(uint64_t op, void \*blk);/int64_t sh(uint64_t op, void *blk);/' -e 's/^static int64_t sh(uint64_t op, void \*blk) {/static int64_t sh_unused(uint64_t op, void *blk) {/' -e 's/^    st_submits++;/    st_submits++; lift_gnm_submit_hook(st_submits);/' -e '1i extern void lift_gnm_submit_hook(unsigned long long);' $< | sed -f $(ROOT)/runtime/host/host_timer_patch.sed > $@
+ sw_gnm_driver.o: sw_gnm_driver.c
+ 	@$(CC) $(CFLAGS) -w -I$(ROOT)/runtime/bare/gnm -c $< -o $@
+ sw_threads_asm.S: $(ROOT)/runtime/bare/threads.S
+diff --git a/runtime/switch/source/crash_report.c b/runtime/switch/source/crash_report.c
+index 649eab0..6f4f830 100644
+--- a/runtime/switch/source/crash_report.c
++++ b/runtime/switch/source/crash_report.c
+@@ -30,7 +30,6 @@ static int g_fd = -1;
+ 
+ static void out_raw(const char *s, size_t n) {
+     if (g_fd >= 0) { ssize_t w = write(g_fd, s, n); (void)w; }
+-    svcOutputDebugString(s, n);
+     if (g_fd >= 0) fsync(g_fd);
+ }
+ 
+@@ -96,9 +95,18 @@ __attribute__((used,noinline)) void __libnx_exception_handler(ThreadExceptionDum
+         flush_line();
+     }
+ 
+-    /* Do not walk an arbitrary faulting stack here: on Switch 2 that can re-fault the handler
+-     * before the report is closed.  The register dump above is sufficient to identify the PC. */
+-    put_s("LIFT_CRASH stack_scan=skipped"); flush_line();
++    /* Melee patch 4603-4640: check permissions and mapping before each frame access. */
++    u64 frame = g_dump.fp.x;
++    for (unsigned depth = 0; depth < 32; depth++) {
++        if ((frame & 15) || frame < g_dump.sp.x || frame - g_dump.sp.x > 0x200000ull ||
++            R_FAILED(svcQueryMemory(&mi, &pi, frame)) || !(mi.perm & Perm_R) ||
++            frame < mi.addr || frame - mi.addr > mi.size || mi.size - (frame - mi.addr) < 16) break;
++        const u64 *words = (const u64 *)(uintptr_t)frame;
++        u64 next = words[0], lr = words[1];
++        put_s("LIFT_CRASH frame="); put_hex(depth); put_s(" fp="); put_hex(frame); put_s(" lr="); put_elf(lr); flush_line();
++        if (next <= frame) break;
++        frame = next;
++    }
+     if (g_fd >= 0) fsync(g_fd);
+     svcExitProcess();
+     for (;;) {}
+diff --git a/runtime/switch/source/lift_nro_io.c b/runtime/switch/source/lift_nro_io.c
+index fd95b3c..4b9ebc6 100644
+--- a/runtime/switch/source/lift_nro_io.c
++++ b/runtime/switch/source/lift_nro_io.c
+@@ -43,6 +43,52 @@ static const devoptab_t *g_orig_out, *g_orig_err;
+ static devoptab_t g_tee_out, g_tee_err;
+ static int g_nxlink_ok;
+ 
++/* Fixed-size persistent breadcrumbs; each record is seq + eight printable tag bytes.
++ * Pattern: melee patch 3358-3395, 4516-4530 (persistent previous-run breadcrumbs). */
++typedef struct { uint64_t seq; char tag[8]; } Crumb;
++static int g_crumb_fd = -1;
++static uint64_t g_crumb_seq;
++static Mutex g_crumb_lock;
++
++void crumbs_report_previous(void) {
++    const char *path = "sdmc:/runtime-lift.crumbs.bin";
++    Crumb previous[64];
++    int old = open(path, O_RDONLY);
++    if (old >= 0) {
++        ssize_t got = read(old, previous, sizeof previous);
++        close(old);
++        if (got > 0) {
++            int report = open("sdmc:/runtime-lift.previous.crumbs.txt", O_WRONLY|O_CREAT|O_TRUNC, 0666);
++            if (report < 0) return; /* do not discard an unreported previous run */
++            if (report >= 0) {
++                unsigned count = (unsigned)got / sizeof(Crumb);
++                for (unsigned i = 0; i < count; i++) if (previous[i].seq) {
++                    char line[80];
++                    int n = snprintf(line, sizeof line, "seq=%llu tag=%.8s\n", (unsigned long long)previous[i].seq, previous[i].tag);
++                    if (n > 0 && n < (int)sizeof line) (void)write(report, line, (size_t)n);
++                }
++                fsync(report); close(report);
++            }
++        }
++    }
++    mutexInit(&g_crumb_lock);
++    g_crumb_fd = open(path, O_RDWR|O_CREAT|O_TRUNC, 0666);
++}
++
++static void crumb_mark(const char *tag) {
++    if (g_crumb_fd < 0) return;
++    Crumb c = {0};
++    if (!strncmp(tag, "LIFT_", 5)) tag += 5;
++    for (unsigned i = 0; i < sizeof c.tag && tag[i]; i++) c.tag[i] = tag[i];
++    mutexLock(&g_crumb_lock);
++    c.seq = ++g_crumb_seq;
++    if (lseek(g_crumb_fd, (off_t)(((c.seq - 1) % 64) * sizeof c), SEEK_SET) >= 0) {
++        (void)write(g_crumb_fd, &c, sizeof c);
++        fsync(g_crumb_fd);
++    }
++    mutexUnlock(&g_crumb_lock);
++}
++
+ static void ring_lock(void) { while (__atomic_test_and_set(&g_ring_lock, __ATOMIC_ACQUIRE)) svcSleepThread(1000); }
+ static void ring_unlock(void) { __atomic_clear(&g_ring_lock, __ATOMIC_RELEASE); }
+ 
+@@ -79,6 +125,7 @@ static ssize_t tee_write(struct _reent *r, void *fd, const char *p, size_t n) {
+  * probe_mark, which works in userAppInit: libounce already has sdmc: mounted before main), and
+  * mirror it to svcOutputDebugString.  Returns 1 if the SD write worked. */
+ int lift_early_mark(const char *tag) {
++    crumb_mark(tag);
+     svcOutputDebugString(tag, strlen(tag));
+     FILE *f = fopen("sdmc:/" LIFT_STR(LIFT_NAME) ".partial", "a");
+     if (!f) return 0;
+@@ -225,7 +272,7 @@ void lift_trace(const char *kind, const char *name, uint64_t a, uint64_t b) {
+     if (l > 0) {
+         if (g_trace_lock_ready) mutexLock(&g_trace_lock);
+         ssize_t w = write(g_trace_fd, buf, (size_t)l); (void)w;
+-        if ((n & 3u) == 3u) fsync(g_trace_fd);
++        if ((n & 63u) == 63u) fsync(g_trace_fd);
+         if (g_trace_lock_ready) mutexUnlock(&g_trace_lock);
+         svcOutputDebugString(buf, (size_t)l);
+     }
+@@ -244,7 +291,7 @@ void lift_trace_hle(const char *name, uint64_t site, const uint64_t *a, uint64_t
+     if (l > 0) {
+         if (g_trace_lock_ready) mutexLock(&g_trace_lock);
+         ssize_t w = write(g_trace_fd, buf, (size_t)l); (void)w;
+-        if ((n & 3u) == 3u) fsync(g_trace_fd);
++        if ((n & 63u) == 63u) fsync(g_trace_fd);
+         if (g_trace_lock_ready) mutexUnlock(&g_trace_lock);
+         svcOutputDebugString(buf, (size_t)l);
+     }
+@@ -275,14 +322,18 @@ static uint64_t g_prev[DIAG_SLOTS];
+ static void sampler_main(void *arg) {
+     (void)arg;
+     unsigned sec = 0, same = 0;
++    unsigned last_hle = 0;
+     while (g_sampler_run) {
+         svcSleepThread(1000000000ll);
+         sec++;
+         uint64_t total = 0;
+         for (int i = 0; i < DIAG_SLOTS; i++) total += g_blocks[i];
+         static uint64_t last_total;
+-        same = (total == last_total) ? same + 1 : 0;
++        unsigned hle_now = __atomic_load_n(&lift_hle_calls, __ATOMIC_RELAXED);
++        same = (g_trace_n && total == last_total && hle_now == last_hle) ? same + 1 : 0;
+         last_total = total;
++        last_hle = hle_now;
++        if (same == 3) { crumb_mark("WATCHDOG"); lift_early_mark("LIFT_WATCHDOG_FROZEN"); }
+         printf("LIFT_SAMPLE sec=%u blocks=%llu hle=%u switches=%u last_shim=%s slot=%d%s\n", sec,
+                (unsigned long long)total, lift_hle_calls, lift_thread_switches,
+                lift_last_shim ? lift_last_shim : "-", me1_current_slot(),
+@@ -309,7 +360,7 @@ void lift_sampler_stop(void) {
+ 
+ int lift_sampler_start(void) {
+     g_sampler_run = 1;
+-    if (R_FAILED(threadCreate(&g_sampler, sampler_main, NULL, NULL, 0x10000, 0x2C, -2))) return -1;
++    if (R_FAILED(threadCreate(&g_sampler, sampler_main, NULL, NULL, 0x200000, 0x2C, -2))) return -1;
+     return R_SUCCEEDED(threadStart(&g_sampler)) ? 0 : -2;
+ }
+ 
+diff --git a/runtime/switch/source/lift_threads.c b/runtime/switch/source/lift_threads.c
+index 4d28300..acac453 100644
+--- a/runtime/switch/source/lift_threads.c
++++ b/runtime/switch/source/lift_threads.c
+@@ -47,6 +47,13 @@ static void thread_event(const char *kind, int slot, int aux) {
+         printf("HOST_THREAD_EVENT n=%u kind=%s slot=%d aux=%d\n", ++g_thread_events, kind, slot, aux);
+ }
+ 
++static int has_runnable_other(int cur) {
++    if (cur != -1 && g_main_state == TH_RUNNABLE) return 1;
++    for (int i = 0; i < THREAD_MAX; i++)
++        if (i != cur && g_threads[i].state == TH_RUNNABLE) return 1;
++    return 0;
++}
++
+ void me1_threads_init(uint64_t tls_base) {
+     g_tls_base = tls_base; g_started = 1; g_current_idx = -1; g_main_state = TH_RUNNING; g_thread_events = 0;
+     for (int i = 0; i < THREAD_MAX; i++) g_threads[i].state = TH_FREE;
+@@ -70,6 +77,10 @@ static void thread_start(void) {
+ void me1_yield(void) {
+     if (!g_started) return;
+     int cur = g_current_idx, next = -2;
++    if (!has_runnable_other(cur)) {
++        thread_event("yield_no_runnable", cur, -1);
++        return;
++    }
+     for (int k = 1; k <= THREAD_MAX + 1; k++) {
+         int c = ((cur + 1 + k) % (THREAD_MAX + 1)) - 1;
+         if (c == cur) continue;
+@@ -150,6 +161,7 @@ int me1_thread_count(void) { int n = 0; for (int i = 0; i < THREAD_MAX; i++) n +
+  * tight time-poll loops.  Yield periodically even when CNTVCT advances, and
+  * immediately after a few unchanged reads. */
+ void me1_time_yield(uint64_t value) {
++    if (!has_runnable_other(g_current_idx)) return;
+     if (value == g_last_time_value) g_time_same++; else g_time_same = 0;
+     g_last_time_value = value;
+     g_time_calls++;
+diff --git a/runtime/switch/source/runtime_lift.c b/runtime/switch/source/runtime_lift.c
+index 17df4b3..6334ded 100644
+--- a/runtime/switch/source/runtime_lift.c
++++ b/runtime/switch/source/runtime_lift.c
+@@ -45,6 +45,7 @@ extern int lift_sampler_start(void);
+ extern void lift_fios_selfcheck(void);
+ extern void lift_sampler_stop(void);
+ extern void lift_trace_open(void);
++extern void crumbs_report_previous(void);
+ extern void lift_trace(const char *kind, const char *name, uint64_t a, uint64_t b);
+ #ifndef LIFT_FAULT
+ #define LIFT_FAULT 0
+@@ -114,10 +115,12 @@ static int stop_here(int n) {
+ }
+ 
+ int main(void) {
++    crumbs_report_previous();
+     lift_early_mark("LIFT_MAIN");                         /* first line of main, straight to the SD */
+     lift_log_early("LIFT_MAIN");
+     lift_trace_open();
+     lift_log_open_sd("sdmc:/" LIFT_STR(LIFT_NAME) ".log"); /* libounce already mounts sdmc:; mount only on failure */
++    mark("LIFT_BUILD crash_lite_b469dd9_a10901b_8594597");
+     int nx = lift_log_attach_nxlink();
+     mark(nx ? "LIFT_NXLINK_OK (stdio -> PC, TCP 28771)" : "LIFT_NXLINK_FAIL (SD log only)");
+     mark("LIFT_NO_CONSOLEINIT");
+diff --git a/runtime/host/host_timer_patch.sed b/runtime/host/host_timer_patch.sed
+new file mode 100644
+--- /dev/null
++++ b/runtime/host/host_timer_patch.sed
+@@ -0,0 +1,2 @@
++# Shared AArch64 timer substitution for platform-generated HLE sources.
++s/cntvct_el0/cntpct_el0/g

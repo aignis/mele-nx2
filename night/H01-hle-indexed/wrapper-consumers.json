@@ -1,0 +1,419 @@
+{
+  "status": "PASS_STATIC",
+  "parent": {
+    "__wrap_nvIoctl": [
+      {
+        "site": "0xa900310",
+        "owner": "nvkmd_nvgpu_native_runtime_open",
+        "offset": 944
+      },
+      {
+        "site": "0xa900350",
+        "owner": "nvkmd_nvgpu_native_runtime_open",
+        "offset": 1008
+      },
+      {
+        "site": "0xa900398",
+        "owner": "nvkmd_nvgpu_native_runtime_open",
+        "offset": 1080
+      },
+      {
+        "site": "0xa900810",
+        "owner": "nvkmd_nvgpu_native_runtime_read_gpu_time",
+        "offset": 112
+      },
+      {
+        "site": "0xa90de0c",
+        "owner": "nvkmd_nvgpu_native_channel_open_on",
+        "offset": 140
+      },
+      {
+        "site": "0xa90de44",
+        "owner": "nvkmd_nvgpu_native_channel_open_on",
+        "offset": 196
+      },
+      {
+        "site": "0xa90de7c",
+        "owner": "nvkmd_nvgpu_native_channel_open_on",
+        "offset": 252
+      },
+      {
+        "site": "0xa90e044",
+        "owner": "nvkmd_nvgpu_native_channel_configure_class.part.0",
+        "offset": 132
+      },
+      {
+        "site": "0xa90e0b8",
+        "owner": "nvkmd_nvgpu_native_channel_configure_class.part.0",
+        "offset": 248
+      },
+      {
+        "site": "0xa90e10c",
+        "owner": "nvkmd_nvgpu_native_channel_configure_class.part.0",
+        "offset": 332
+      },
+      {
+        "site": "0xa90e17c",
+        "owner": "nvkmd_nvgpu_native_channel_configure_class.part.0",
+        "offset": 444
+      },
+      {
+        "site": "0xa90e1d4",
+        "owner": "nvkmd_nvgpu_native_channel_configure_class.part.0",
+        "offset": 532
+      },
+      {
+        "site": "0xa90e208",
+        "owner": "nvkmd_nvgpu_native_channel_configure_class.part.0",
+        "offset": 584
+      },
+      {
+        "site": "0xa90e2d4",
+        "owner": "nvkmd_nvgpu_native_channel_configure_class.part.0",
+        "offset": 788
+      },
+      {
+        "site": "0xa90e2fc",
+        "owner": "nvkmd_nvgpu_native_channel_configure_class.part.0",
+        "offset": 828
+      },
+      {
+        "site": "0xa90e3d0",
+        "owner": "nvkmd_nvgpu_native_channel_close",
+        "offset": 80
+      },
+      {
+        "site": "0xa90eb94",
+        "owner": "completion_join",
+        "offset": 436
+      },
+      {
+        "site": "0xa90ec00",
+        "owner": "nvkmd_nvgpu_native_channel_health",
+        "offset": 32
+      }
+    ],
+    "__wrap_nvIoctl2": [
+      {
+        "site": "0xa90e914",
+        "owner": "nvkmd_nvgpu_native_submit_once_endpoint",
+        "offset": 372
+      }
+    ],
+    "__wrap_pthread_create": [
+      {
+        "site": "0xac1d7a4",
+        "owner": "mesa_c11_thrd_create",
+        "offset": 68
+      },
+      {
+        "site": "0xac55960",
+        "owner": "_ZNSt6thread15_M_start_threadESt10unique_ptrINS_6_StateESt14default_deleteIS1_EEPFvvE",
+        "offset": 32
+      }
+    ],
+    "threadCreate": [
+      {
+        "site": "0xa4ca814",
+        "owner": "me1_thread_launch",
+        "offset": 532
+      },
+      {
+        "site": "0xa4cf2c8",
+        "owner": "lift_sampler_start",
+        "offset": 72
+      },
+      {
+        "site": "0xa4e3304",
+        "owner": "lift_audio_open",
+        "offset": 356
+      },
+      {
+        "site": "0xa4e905c",
+        "owner": "lift_terminal_start_heartbeat",
+        "offset": 92
+      },
+      {
+        "site": "0xac9ce74",
+        "owner": "__syscall_thread_create",
+        "offset": 180
+      }
+    ],
+    "threadStart": [
+      {
+        "site": "0xa4caa84",
+        "owner": "me1_thread_launch",
+        "offset": 1156
+      },
+      {
+        "site": "0xa4cf2d4",
+        "owner": "lift_sampler_start",
+        "offset": 84
+      },
+      {
+        "site": "0xa4e3390",
+        "owner": "lift_audio_open",
+        "offset": 496
+      },
+      {
+        "site": "0xa4e9088",
+        "owner": "lift_terminal_start_heartbeat",
+        "offset": 136
+      },
+      {
+        "site": "0xac9ce94",
+        "owner": "__syscall_thread_create",
+        "offset": 212
+      }
+    ]
+  },
+  "candidate": {
+    "__wrap_nvIoctl": [
+      {
+        "site": "0xa8ffad0",
+        "owner": "nvkmd_nvgpu_native_runtime_open",
+        "offset": 944
+      },
+      {
+        "site": "0xa8ffb10",
+        "owner": "nvkmd_nvgpu_native_runtime_open",
+        "offset": 1008
+      },
+      {
+        "site": "0xa8ffb58",
+        "owner": "nvkmd_nvgpu_native_runtime_open",
+        "offset": 1080
+      },
+      {
+        "site": "0xa8fffd0",
+        "owner": "nvkmd_nvgpu_native_runtime_read_gpu_time",
+        "offset": 112
+      },
+      {
+        "site": "0xa90d5cc",
+        "owner": "nvkmd_nvgpu_native_channel_open_on",
+        "offset": 140
+      },
+      {
+        "site": "0xa90d604",
+        "owner": "nvkmd_nvgpu_native_channel_open_on",
+        "offset": 196
+      },
+      {
+        "site": "0xa90d63c",
+        "owner": "nvkmd_nvgpu_native_channel_open_on",
+        "offset": 252
+      },
+      {
+        "site": "0xa90d804",
+        "owner": "nvkmd_nvgpu_native_channel_configure_class.part.0",
+        "offset": 132
+      },
+      {
+        "site": "0xa90d878",
+        "owner": "nvkmd_nvgpu_native_channel_configure_class.part.0",
+        "offset": 248
+      },
+      {
+        "site": "0xa90d8cc",
+        "owner": "nvkmd_nvgpu_native_channel_configure_class.part.0",
+        "offset": 332
+      },
+      {
+        "site": "0xa90d93c",
+        "owner": "nvkmd_nvgpu_native_channel_configure_class.part.0",
+        "offset": 444
+      },
+      {
+        "site": "0xa90d994",
+        "owner": "nvkmd_nvgpu_native_channel_configure_class.part.0",
+        "offset": 532
+      },
+      {
+        "site": "0xa90d9c8",
+        "owner": "nvkmd_nvgpu_native_channel_configure_class.part.0",
+        "offset": 584
+      },
+      {
+        "site": "0xa90da94",
+        "owner": "nvkmd_nvgpu_native_channel_configure_class.part.0",
+        "offset": 788
+      },
+      {
+        "site": "0xa90dabc",
+        "owner": "nvkmd_nvgpu_native_channel_configure_class.part.0",
+        "offset": 828
+      },
+      {
+        "site": "0xa90db90",
+        "owner": "nvkmd_nvgpu_native_channel_close",
+        "offset": 80
+      },
+      {
+        "site": "0xa90e354",
+        "owner": "completion_join",
+        "offset": 436
+      },
+      {
+        "site": "0xa90e3c0",
+        "owner": "nvkmd_nvgpu_native_channel_health",
+        "offset": 32
+      }
+    ],
+    "__wrap_nvIoctl2": [
+      {
+        "site": "0xa90e0d4",
+        "owner": "nvkmd_nvgpu_native_submit_once_endpoint",
+        "offset": 372
+      }
+    ],
+    "__wrap_pthread_create": [
+      {
+        "site": "0xac1cf64",
+        "owner": "mesa_c11_thrd_create",
+        "offset": 68
+      },
+      {
+        "site": "0xac55120",
+        "owner": "_ZNSt6thread15_M_start_threadESt10unique_ptrINS_6_StateESt14default_deleteIS1_EEPFvvE",
+        "offset": 32
+      }
+    ],
+    "threadCreate": [
+      {
+        "site": "0xa4c9fd4",
+        "owner": "me1_thread_launch",
+        "offset": 532
+      },
+      {
+        "site": "0xa4cea88",
+        "owner": "lift_sampler_start",
+        "offset": 72
+      },
+      {
+        "site": "0xa4e2ac4",
+        "owner": "lift_audio_open",
+        "offset": 356
+      },
+      {
+        "site": "0xa4e881c",
+        "owner": "lift_terminal_start_heartbeat",
+        "offset": 92
+      },
+      {
+        "site": "0xac9c634",
+        "owner": "__syscall_thread_create",
+        "offset": 180
+      }
+    ],
+    "threadStart": [
+      {
+        "site": "0xa4ca244",
+        "owner": "me1_thread_launch",
+        "offset": 1156
+      },
+      {
+        "site": "0xa4cea94",
+        "owner": "lift_sampler_start",
+        "offset": 84
+      },
+      {
+        "site": "0xa4e2b50",
+        "owner": "lift_audio_open",
+        "offset": 496
+      },
+      {
+        "site": "0xa4e8848",
+        "owner": "lift_terminal_start_heartbeat",
+        "offset": 136
+      },
+      {
+        "site": "0xac9c654",
+        "owner": "__syscall_thread_create",
+        "offset": 212
+      }
+    ]
+  },
+  "symbols": {
+    "__wrap_nvIoctl": {
+      "parent": [
+        18,
+        0,
+        1,
+        172864640,
+        172
+      ],
+      "candidate": [
+        18,
+        0,
+        1,
+        172862528,
+        172
+      ]
+    },
+    "__wrap_nvIoctl2": {
+      "parent": [
+        18,
+        0,
+        1,
+        172864832,
+        180
+      ],
+      "candidate": [
+        18,
+        0,
+        1,
+        172862720,
+        180
+      ]
+    },
+    "__wrap_pthread_create": {
+      "parent": [
+        18,
+        0,
+        1,
+        172913888,
+        312
+      ],
+      "candidate": [
+        18,
+        0,
+        1,
+        172911776,
+        312
+      ]
+    },
+    "threadCreate": {
+      "parent": [
+        18,
+        0,
+        1,
+        181061440,
+        924
+      ],
+      "candidate": [
+        18,
+        0,
+        1,
+        181059328,
+        924
+      ]
+    },
+    "threadStart": {
+      "parent": [
+        18,
+        0,
+        1,
+        181062752,
+        8
+      ],
+      "candidate": [
+        18,
+        0,
+        1,
+        181060640,
+        8
+      ]
+    }
+  }
+}

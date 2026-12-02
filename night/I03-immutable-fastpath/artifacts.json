@@ -1,0 +1,27 @@
+{
+  "nro": {
+    "path": "out/night-20261201/I03-immutable-fastpath/I03-immutable-fastpath-ME1.nro",
+    "sha256": "6fdb49be81e6633e30c6267c72dc48e7dd6ad622766830b72b44695b84bcca7f",
+    "bytes": 190664760
+  },
+  "elf_raw": {
+    "path": "out/night-20261201/I03-immutable-fastpath/I03-immutable-fastpath-ME1.elf",
+    "sha256": "0d40e5af1db9a8b5a2c08544764d6b456604ced196c2b253fa992c872f14e583",
+    "bytes": 387044304
+  },
+  "elf_final": {
+    "path": "out/night-20261201/I03-immutable-fastpath/I03-immutable-fastpath-ME1-nx2.elf",
+    "sha256": "f3bc7859db554e800add69cb16d884cc827f335ba25261f38628fbc522be5347",
+    "bytes": 387044304
+  },
+  "map": {
+    "path": "out/night-20261201/I03-immutable-fastpath/I03-immutable-fastpath-ME1.map",
+    "sha256": "d5a0a84f957e0bcba6829bbabede434d39f81fa035c62931f981bdc40dee6736",
+    "bytes": 29334238
+  },
+  "nacp": {
+    "path": "out/night-20261201/I03-immutable-fastpath/I03-immutable-fastpath-ME1.nacp",
+    "sha256": "4d6c52fac33aa0e2ba81b6d82cd1614d5c4f939ffd276a07a88e0ffa009f19a4",
+    "bytes": 16384
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "task": "T1877",
+  "commit": "7108fa990d9d4b7b3d23db3d78e593e6589c8e24",
+  "branches": [
+    "e2/t1877-dmb-other-classification",
+    "entrega/1877-dmb-other-classification"
+  ],
+  "remote": {
+    "e2/t1877-dmb-other-classification": "7108fa990d9d4b7b3d23db3d78e593e6589c8e24\trefs/heads/e2/t1877-dmb-other-classification",
+    "entrega/1877-dmb-other-classification": "7108fa990d9d4b7b3d23db3d78e593e6589c8e24\trefs/heads/entrega/1877-dmb-other-classification"
+  },
+  "push_verified": true,
+  "report_sha256": "79dc8b3b49b8fdf8074e7585d8d92b5cc38f67f443eeb5ec37c4788ff664bf66"
+}

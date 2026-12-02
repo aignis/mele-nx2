@@ -1,0 +1,157 @@
+{
+  "task": "T1866",
+  "status": "REVALIDATED_UNDER_INHERITED_NORMAL_LOADER_CONTRACT",
+  "elf_sha256": "731fe5ce2dd591ec9faf36dd6f1083ec0ccfaa51d4e4d70a95bdc79fb271458c",
+  "parent_proof": {
+    "path": "out/night-20261201/I06-packed-cache/preconstructor-publication.json",
+    "sha256": "40eea8db3965523fe7767804c912a7c172de787937802494fe87590980255d4e"
+  },
+  "loader_comparison": {
+    "__nx_dynamic": {
+      "parent_address": 181000416,
+      "address": 181000384,
+      "size": 512,
+      "only_rebound_calls": [
+        {
+          "offset": 68,
+          "old_target": 181124800,
+          "new_target": 181124800,
+          "symbols": [
+            "memset"
+          ]
+        }
+      ]
+    },
+    "memset": {
+      "parent_address": 181124800,
+      "address": 181124800,
+      "size": 260,
+      "only_rebound_calls": []
+    },
+    "svcSetMemoryPermission": {
+      "parent_address": 180967600,
+      "address": 180967568,
+      "size": 8,
+      "only_rebound_calls": []
+    },
+    "svcSetMemoryAttribute": {
+      "parent_address": 180967608,
+      "address": 180967576,
+      "size": 8,
+      "only_rebound_calls": []
+    }
+  },
+  "MOD0_address": 240,
+  "initial_BSS": [
+    190644864,
+    244272736
+  ],
+  "payload": [
+    17,
+    2,
+    24,
+    192256000,
+    32768
+  ],
+  "no_RELR_payload_overlap": true,
+  "rows_RELR": 75320,
+  "publication": "Successful normal entry: BSS cleared and all row pointers relocated before __nx_dynamic returns to entry; unchanged loader instruction semantics, CALL destinations rebound and verified. Inherited Normal coherent mapping/thread/OS context contract remains physically unverified.",
+  "final_positions": {
+    "stop_pending": [
+      1,
+      0,
+      24,
+      192032768,
+      2
+    ],
+    "recomp_sample_enabled": [
+      17,
+      0,
+      24,
+      192288768,
+      4
+    ],
+    "recomp_indirect_packed_cache": [
+      17,
+      2,
+      24,
+      192256000,
+      32768
+    ],
+    "recomp_indirect_cache": [
+      17,
+      2,
+      24,
+      192124928,
+      131072
+    ],
+    "_start": [
+      16,
+      2,
+      1,
+      0,
+      0
+    ],
+    "__nx_dynamic": [
+      18,
+      0,
+      1,
+      181000384,
+      512
+    ],
+    "__libnx_init": [
+      34,
+      0,
+      1,
+      181066592,
+      48
+    ],
+    "threadStart": [
+      18,
+      0,
+      1,
+      181062720,
+      8
+    ],
+    "lift_quota_left": [
+      22,
+      2,
+      22,
+      840,
+      4
+    ],
+    "lift_yield_quota": [
+      17,
+      0,
+      21,
+      189882900,
+      4
+    ],
+    "lift_quota_yields": [
+      17,
+      0,
+      24,
+      194721664,
+      8
+    ],
+    "lift_quota_skipped_hle": [
+      17,
+      0,
+      24,
+      194721656,
+      8
+    ],
+    "lift_quota_tick": [
+      18,
+      0,
+      1,
+      172784256,
+      652
+    ]
+  },
+  "limits": [
+    "No physical startup or asynchronous test",
+    "No arbitrary early caller ABI/TLS safety claim",
+    "Independent review and ISA pending"
+  ]
+}

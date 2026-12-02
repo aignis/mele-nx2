@@ -1,0 +1,70 @@
+{
+  "schema_version": "2.0",
+  "producer_kind": "compile_wrapper",
+  "producer_tool": "compile_with_receipt.py",
+  "started_utc": "2026-12-02T03:15:15.521096Z",
+  "finished_utc": "2026-12-02T03:15:15.546476Z",
+  "duration_s": 0.025428,
+  "cwd": "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869",
+  "toolchain": {
+    "compiler_path": "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+    "compiler_realpath": "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+    "compiler_sha256": "9504c291350607593defc0bf3d042d5ed5eb61668d2ca0b22594f7174d952a4b",
+    "compiler_version": "aarch64-none-elf-gcc (devkitA64) 15.2.0"
+  },
+  "command": [
+    "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+    "-g",
+    "-Wall",
+    "-Wextra",
+    "-O2",
+    "-ffunction-sections",
+    "-mcpu=cortex-a78c+crypto",
+    "-mtp=soft",
+    "-fPIE",
+    "-D__SWITCH__",
+    "-DLIFT_INDIRECT_CACHE",
+    "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/t1841",
+    "-DLIFT_INDIRECT_PACKED_CACHE=0",
+    "-c",
+    "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/t1841/candidate.S",
+    "-o",
+    "/tmp/me1-build/t1841/OFF.o"
+  ],
+  "compile_returncode": 0,
+  "sources": [
+    {
+      "origin": "git",
+      "repo": "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869",
+      "commit": "8b037f00bb0d46a1db3b119f24b0446159a79055",
+      "git_path": "scripts/t1841/candidate.S",
+      "git_blob_oid": "d66ea7def8531379b940839dd60bcf93271cc43b",
+      "git_blob_sha256": "cfba158581bb1a78f4205c601c34eab827eddbf043167a10df64336b927644ac",
+      "local_path": "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/t1841/candidate.S",
+      "sha256_before": "cfba158581bb1a78f4205c601c34eab827eddbf043167a10df64336b927644ac",
+      "sha256_after": "cfba158581bb1a78f4205c601c34eab827eddbf043167a10df64336b927644ac"
+    }
+  ],
+  "headers": [
+    {
+      "origin": "git",
+      "repo": "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869",
+      "commit": "8b037f00bb0d46a1db3b119f24b0446159a79055",
+      "git_path": "scripts/t1841/guest_context_asm.h",
+      "git_blob_oid": "e469c5ccca07bdfb360504d1d7e5c2e821ea1d5e",
+      "git_blob_sha256": "ac0861b220f1fcf1d4c60c723ed8ce542c6c8ce582270d97baaab073c3d103b4",
+      "local_path": "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/t1841/guest_context_asm.h",
+      "sha256_before": "ac0861b220f1fcf1d4c60c723ed8ce542c6c8ce582270d97baaab073c3d103b4",
+      "sha256_after": "ac0861b220f1fcf1d4c60c723ed8ce542c6c8ce582270d97baaab073c3d103b4"
+    }
+  ],
+  "depfile": null,
+  "transformations": [],
+  "object": {
+    "name": "OFF.o",
+    "path": "/tmp/me1-build/t1841/OFF.o",
+    "sha256": "8156abd59eada10789a04e2ce527e3013cc223d7e183e2e56be6e8cc54e228e5",
+    "size_bytes": 4992
+  },
+  "receipt_digest_sha256": "7dd6842709f7bd8ca02135e1122804704bdbfc336ee35e020f605d411b459030"
+}

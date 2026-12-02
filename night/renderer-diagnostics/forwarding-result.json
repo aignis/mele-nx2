@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "results": [
+    {
+      "off": 0,
+      "output": "abcdefghij\n"
+    },
+    {
+      "off": 1,
+      "output": "abcdefghij\n"
+    }
+  ]
+}

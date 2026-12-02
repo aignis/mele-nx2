@@ -1,0 +1,93 @@
+{
+  "delivery": "out\\night-20261201\\dead-flags-baseline-recipe.json",
+  "task": "T1777",
+  "status": "BLOCKER_ACCREDITED_NO_ADDITIONAL_FUNCTION_ADMITTED",
+  "functions_checked": [
+    "_fn_0x604f60",
+    "_fn_0x5fc5d0",
+    "_fn_0x604600"
+  ],
+  "inputs_sha256": {
+    "out/night-20261201/dead-flags-coverage.json": "4ae96684b6b28a802bec1a8a5ed0e51c605ae49f5e280c29d1a0d6225bcf85e4",
+    "out/night-20261201/dead-flags-recipe.json": "aac07af8f18896e318da42c5a0742ccf2c4f088e6fa4bc30a30fe8430b01371b",
+    "out/barriers133/inputs142-t1732.json": "fa3e92f8415165cba001cc3785334020255b4238c6ec17cec53e5d1a07c00d47",
+    "out/profiler84-inputs/compilation-manifest.json": "3e11599787a6adee453f169d298f0ee43e8955daecfea7fd8c8bb3232ab575bf",
+    "out/profiler84-inputs/sources/code_125.s": "9771714752c8ae08bd0d3139a0751bc29d2b7f2c652c175b8b93eee67c5f11e4",
+    "C:/src/PS4Recomp-t1511/cmd/t1511/main.go": "8fb5b822c87d114bc12e7e5d48509ba4c826a15cfe3023ee6cf64a953e018ad9",
+    "out/t1189/guest-5fc5d0.s": "2070101410ca1473e59defb22ec39abc36dc574c0e6b7825409111762a856b61"
+  },
+  "effective_identity": {
+    "source": "/home/icasula/e2-t1214-profiler/out/t1214/corpus/code_125.s",
+    "source_sha256": "360cc6550eeda511f6a970db7490dee37459c231f8c483d232a7b46000d412b3",
+    "object": "/home/icasula/e2-t1214-profiler/out/t1214/corpus/code_125.o",
+    "object_sha256": "23c3e095125f50c7a95b43736bd5263292c8c8b3f5428e821bf78be246d1afd7",
+    "hashes_recomputed_this_task": true,
+    "identity_limit": "Matches effective-object inventory; no assembly/disassembly equivalence or new object compilation performed."
+  },
+  "function_slices": [
+    {
+      "function": "_fn_0x604f60",
+      "effective_slice_sha256": "3414be53820667046914fda9a5f0df19badf89ffa61e7c74ef979cfaa7543acb",
+      "original_slice_sha256": "84f913563a0c1a7ec416fc07cbb94358157f4c9179f9a93bb85a30402af4de8f",
+      "observation": "source:62638 INC RSI; helper call:62651 before CMP at 62656; PF/AF stores:62654-62655."
+    },
+    {
+      "function": "_fn_0x5fc5d0",
+      "effective_slice_sha256": "dc97c1b26ad0db87828497648acad0ec760ed59c5a7b78f5e05e399a53e817d6",
+      "original_slice_sha256": "9479cc912bc82c80162648c36cc513db329760dff7f1e10c7658955284e34805",
+      "observation": "INC sites source:8055,9278,9550 each call context helper before CMP (8068,9291,9563). Archived out/t1189/guest-5fc5d0.s is guest disassembly, not generated ARM64/CFG or a lifter reproduction recipe."
+    },
+    {
+      "function": "_fn_0x604600",
+      "effective_slice_sha256": "442c5c65216da1008778666f73aa52c9876bb61e30f25d01070c9d2be968b237",
+      "original_slice_sha256": "c2f8af9de462b88d584a0c2576046865229d85aaf85a099a1eb50b25d6074db0",
+      "observation": "source:58403 DEC EAX, helper:58416 and PF/AF stores:58419-58420; AND ECX at 58421 lowers to non-S AND w21,w21,w16 at 58423, with no emitted flag overwrite before MOV/NEG. Guest mnemonic adjacency is insufficient."
+    }
+  ],
+  "slice_hash_definition": "UTF-8 text normalized by Python read_text, from ^_fn_0xADDR: inclusive to next ^_fn_0x...: exclusive; includes intervening directives. Whole-file hashes use raw bytes. Slices differ because original and effective transforms differ; not proof of semantic discrepancy.",
+  "search_scope": {
+    "windows": "Parsed all 16 *cfg*.json archived under out. _fn_0x604f60 FOUND in T1087/T1174 variants; no CFG entry for 0x5fc5d0 or 0x604600. Other entries are 0x604110,0x6da3a0,0x7b330,0x57f210.",
+    "linux": "No *cfg*.json under /home/icasula/e2-t1214-profiler/out/t1214 or /home/icasula/me1-permanent; B1 root has only objects and sources."
+  },
+  "blockers": [
+    "B1 manifest objects[125].recipe=b1 and recipes.b1.compile_argv=null; original invocation explicitly unestablished. Source/object association cannot identify original lifter revision/options.",
+    "T1087 recovers CFG for 0x604f60, but explicitly has no emitter. No pinned emitter/config command found to reproduce its B1 ARM64 or effective T1214 slice. A CFG-only decoder revision is insufficient.",
+    "Pinned ff6cb04e producer cmd/t1511/main.go:32 hardcodes 0x7b330..0x8132a, and lines 38-42 clear flag analysis. Existing pilot command is not parameterized for these three functions.",
+    "All inspected additional sites include context-helper/PF/AF observation boundaries absent from the simple pilot lowering. No ON site admitted under current conservative contract."
+  ],
+  "off_reproduction": {
+    "additional_function_command": null,
+    "reason": "No verified command identified yet for full original lifter-to-effective-source chain; do not guess a whole-corpus producer.",
+    "existing_pilot_only": "go run ./cmd/t1511 <guest_image.bin> <known.txt> <new-output-directory> (cwd C:/src/PS4Recomp-t1511; fixed 0x7b330 only)",
+    "assembler_chain_only": "out/t1205/utility/source/corpus.py -> corrected archive -> /home/icasula/e2-t1214-profiler/scripts/t1214_prepare.py extraction -> t1214_corpus.py hook checks. Scripts are real but involve fixed output paths and broader writes; do not run as isolated OFF generation.",
+    "t1214_prepare_sha256": "75bc90bfad8d6963da6eeaf5ac103c81483b43f2c0fe8ffe997ee82d0d024680",
+    "t1214_corpus_sha256": "ffdaf891c4de04d3c6936e071032b6eb04e651a32d5f22ec21c6facf7970a159",
+    "corpus_py_sha256": "5f036b90afacedb232153f562779c5f1f6767afa11bd6fcf97a0dc208da2ae31"
+  },
+  "next_required": [
+    "Reuse found T1087 CFG for 0x604f60 rather than rebuilding its inventory. Recover original emitter revision/options and per-instruction flag-policy inputs, then isolate OFF generation; do not confuse CFG decoder_revision with effective lifter provenance.",
+    "Require pinned lifter+config+guest bounds+known target inputs and deterministic isolated command; OFF equals archived generated ASM then exact effective slice after identical conversions/profiler transforms.",
+    "No removal across helper/callback or PF/AF state writes without separate observation/reconstruction proof. Retain all PF/AF barriers and original pilot restrictions."
+  ],
+  "license": "No external code imported/recommended. Existing pinned producer GPL version 2 per prior verified LICENSE.",
+  "activity": "No implementation, compilation, regeneration, runtime tests, FTP or Git mutations; only requested JSON written. No Thor activity inference.",
+  "archived_cfg": {
+    "function": "_fn_0x604f60",
+    "path": "out/t1087/cfg.json",
+    "sha256": "c7396356d25a91def06ada340fe48b251b2b4916bc0b8434c1e182cc1d06e4dd",
+    "packaged": "out/t1087/48a27eb8/cfg.json",
+    "packaged_sha256": "c7396356d25a91def06ada340fe48b251b2b4916bc0b8434c1e182cc1d06e4dd",
+    "receipt": "out/t1087/48a27eb8/receipt.json",
+    "package_commit": "48a27eb87294d32e772d280233d22de2d010e634",
+    "decoder_revision": "4516e7a6b476ab149c8143f47bee4289a14f9aed",
+    "guest_code_sha256": "2ca86d78101d557825bd7436256eedb4bebdf61a611776884cf9553a45e9624f",
+    "range": [
+      "0x604f60",
+      "0x6053ea"
+    ],
+    "policy": "CFG inventory; Pure is conservative T1082 register-only filter, not memory isolation verdict; no emitter",
+    "new_use": "Confirms 0x605077 INC RSI and 0x60507a CMP R9,RSI are in the same decoded block (0x605060..0x60507f). INC SkipFlags=false; CMP SkipFlags=false. Does not prove original generated ARM64 emitter revision/options or reproduce effective object. Other instructions have existing SkipFlags=true, so clearing all flags as T1511 does cannot be assumed byte-equivalent.",
+    "source_binding": "out/t1087/build.json source_sha256 = 9771714752c8ae08bd0d3139a0751bc29d2b7f2c652c175b8b93eee67c5f11e4, matching original B1 code_125.s; historical source association only. T1087 candidate code_125.s/o are C++ experiment replacements, not current 133 baseline."
+  },
+  "conclusion": "Concrete provenance blocker accredited for all three: effective ASM/object identity available and 0x604f60 CFG recovered, but no verified OFF lifter reproduction command. Additional observation blocker: helpers/PF-AF writes intervene at all five sites; 0x604600 killer AND does not emit flags."
+}

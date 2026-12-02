@@ -1,0 +1,453 @@
+{
+  "task": "T1784",
+  "status": "RESEARCH_COMPLETE_BLOCKED_FOR_SCAN_OMISSION",
+  "interface": "gpu-invalidation-recipe-v1",
+  "scope": "Ampliacion del gpu_gate de dirty-scanner-recipe.json; no sustituye inventario CPU/reset ni cambia clear global. Fuentes Switch efectivas del recibo T1749, equivalentes a 133; se excluye rama #else duplicada.",
+  "source_recipe": "out\\night-20261201\\renderer-lab\\dirty-scanner-recipe.json",
+  "coverage": [
+    {
+      "id": "draw_dispatch_images",
+      "sites": [
+        "vk_rasterizer.h:120-126",
+        "vk_rasterizer.cpp:281,381,423,467",
+        "texture_cache.cpp:657-699"
+      ],
+      "existing_coverage": "Storage/color/depth binding sets GpuModified; ResetBindings marks GpuContentWritten after draw/dispatch. HasGpuModifiedImageInRegion tests both flags, not binding alone.",
+      "version_cache_gap": "No scanner notification; same image may be written repeatedly while flags already set. Binding alone is not proof of content.",
+      "required_event": "At ResetBindings, conservatively invalidate full ranges of each bound GpuModified image on EVERY call, including associated stencil range. Do not alter ownership flags or initial upload."
+    },
+    {
+      "id": "buffer_shader_writes",
+      "sites": [
+        "vk_rasterizer.cpp:807-825",
+        "buffer_cache.cpp:465-518,831-850",
+        "memory_tracker.h:92-112"
+      ],
+      "existing_coverage": "Writable ObtainBuffer tracks gpu_modified_ranges and tracker GPU state; BindBuffers marks all overlapping images GpuDirty via InvalidateMemoryFromGPU.",
+      "version_cache_gap": "GpuDirty is not a scanner range version; T1285::Written is optional history, not scanner publication.",
+      "required_event": "At writable ObtainBuffer/BindBuffers publish range event even when already GPU modified; preserve alias invalidation."
+    },
+    {
+      "id": "fill_copy_gpu",
+      "sites": [
+        "buffer_cache.cpp:344-371,374-437"
+      ],
+      "existing_coverage": "GPU CopyBuffer calls InvalidateMemoryFromGPU and SynchronizeBuffer(is_written=true); GPU FillBuffer uses writable ObtainBuffer. GDS has no guest address.",
+      "version_cache_gap": "Fill path does not call InvalidateMemoryFromGPU here; no common scanner notification. GDS offset must never be treated as guest range.",
+      "required_event": "Guest destination GPU write event on fill/copy; aliases retain original invalidation rules. Pure GDS only excluded; GDS-to-guest copy covered by guest destination."
+    },
+    {
+      "id": "cp_host_fastpaths",
+      "sites": [
+        "buffer_cache.cpp:347-351,375-380"
+      ],
+      "existing_coverage": "CP FillBuffer std::fill and CopyBuffer memcpy update RAM directly and return. ClearMeta handles metadata state, not scanner.",
+      "version_cache_gap": "No NotifyWrite on these branches: versions maintained only in Rasterizer::InvalidateMemory miss these producers, even though commands originate on GPU/CP.",
+      "required_event": "After RAM write call CPU-visible-write event (dirty bitmap + release version/epoch), covering full destination. This is a prerequisite, not a proposal to change current CPU invalidation semantics."
+    },
+    {
+      "id": "image_copy_clear_resolve",
+      "sites": [
+        "image.cpp:546-548,649-651,731-733,791-833,836-849",
+        "vk_rasterizer.cpp:218,666-674,732-735,1172,1231-1235"
+      ],
+      "existing_coverage": "CopyImage/WithBuffer/Mip set content flag and inherit source GpuModified; Resolve sets both; Clear sets content flag. Callers establish modified flag where required.",
+      "version_cache_gap": "No exhaustive range notification; these paths can bypass ResetBindings. A flag transition hook misses a second write.",
+      "required_event": "At each destination operation publish full guest range event, conservatively including all mip/layer bytes, without deriving CPU truth from GPU bytes."
+    },
+    {
+      "id": "overlap_recreate_expand",
+      "sites": [
+        "texture_cache.cpp:244-278,480-495,504-523"
+      ],
+      "existing_coverage": "ResolveDepthOverlap copies/reinterprets; merge copies mip; ExpandImage allocates, RefreshImage then copies; old image freed. New Image uid is unique.",
+      "version_cache_gap": "New UID protects its own entry only, not surviving alias entries. Reinterpret helper directly writes destination outside Image::Copy*.",
+      "required_event": "Publish destination content and old/new range topology events around register/unregister; cover ReinterpretColorAsMsDepth explicitly."
+    },
+    {
+      "id": "stencil_proxy",
+      "sites": [
+        "texture_cache.cpp:711-732,752-814",
+        "texture_cache.h:165-179",
+        "vk_rasterizer.cpp:891-897"
+      ],
+      "existing_coverage": "Proxy uses depth_id + depth_uid and transfers stencil bytes from buffer to depth aspect; mismatched UID refuses use.",
+      "version_cache_gap": "Proxy guest range differs from depth.info.guest_address; notifying only depth loses stencil alias coverage.",
+      "required_event": "Notify proxy range AND associated depth/stencil guest ranges on write/association/disassociation; unknown extent => fallback revision. Never infer stencil address from depth range."
+    },
+    {
+      "id": "image_upload_backing",
+      "sites": [
+        "texture_cache.cpp:826-945",
+        "image.cpp:410-453,852-927"
+      ],
+      "existing_coverage": "RefreshImage honors GPU ownership/GpuDirty and CPU dirtiness, Upload clears Dirty; SetBackingSamples copies/reselects backing without replacing uid.",
+      "version_cache_gap": "UID stays stable across backing changes and uploaded contents; scanner shadow may also change via OnUploadStaged:280-298.",
+      "required_event": "Conservative range invalidation for upload/backing switch; no version hit may stand in for upstream upload/barriers or OnUploadStaged. Staging copies alone are not new guest writes."
+    },
+    {
+      "id": "image_to_buffer_meta",
+      "sites": [
+        "buffer_cache.cpp:953-1003",
+        "tile_manager.cpp:288-295",
+        "texture_cache.h:197-223"
+      ],
+      "existing_coverage": "HTile expansion Fill and TileImage mark gpu_modified_ranges; tiled/linear output writes destination buffer. ClearMeta/TouchMeta change metadata clear masks.",
+      "version_cache_gap": "Optional T1285 history is not scanner coherence; metadata-only changes may later produce clear/expanded contents.",
+      "required_event": "Destination GPU event at SynchronizeBufferFromImage; conservative topology revision on ClearMeta/TouchMeta/register/delete metadata unless dependent payload ranges can be proved."
+    },
+    {
+      "id": "readback_release",
+      "sites": [
+        "buffer_cache.cpp:106-120,143-204,536-547",
+        "texture_cache.cpp:84-125"
+      ],
+      "existing_coverage": "Buffer imported path Finish+Sync then subtracts ranges/unmarks tracker. Staged download TryWriteBacking then unmarks tracker; image download writes guest backing synchronously or deferred.",
+      "version_cache_gap": "No direct scanner publication shown at these sites; effective implementation/side effects of TryWriteBacking are not established by this renderer recipe. Deferred operation can complete after cache entries are inserted.",
+      "required_event": "Invalidate before releasing ownership and AFTER successful CPU visibility/writeback; mark pages for rehash only when host bytes authoritative. Failure => no clean certificate; deferred completion event mandatory."
+    },
+    {
+      "id": "lifecycle_reuse",
+      "sites": [
+        "texture_cache.cpp:188-195,964-992,1150-1166,1246-1289",
+        "texture_cache.h:324-327",
+        "buffer_cache.cpp:692-744,770-778,1121-1140",
+        "image.cpp:183",
+        "vk_rasterizer.cpp:1329-1345"
+      ],
+      "existing_coverage": "Register/unregister uses overlap page table; FreeImage unregisters immediately before deferred physical destruction; new image has fresh UID. OnUnmap already queues scanner resets. Buffer JoinOverlap copies contents before retirement.",
+      "version_cache_gap": "Ownership query stops seeing image at unregister, earlier than physical destruction; surviving aliases can keep scanner certificates. Same address reuse is not new content proof.",
+      "required_event": "Invalidate old range before unregister/owner removal, new range on register, backing reuse, and deferred writeback completion; preserve existing unmap/reset and retirement. Do not wait for destructor to invalidate."
+    },
+    {
+      "id": "bda_unknown_destinations",
+      "sites": [
+        "vk_rasterizer.cpp:789-794",
+        "buffer_cache.cpp:782-826",
+        "fault_manager.cpp:158-170"
+      ],
+      "existing_coverage": "BDA special descriptor binds whole page table, bypassing ordinary desc.is_written range path. Fault manager collects accesses and FindBuffer, not an exhaustive store notification log.",
+      "version_cache_gap": "No proven complete destination set for BDA writes; absence of a fault is not absence of a store to already mapped pages.",
+      "required_event": "If reachable store destination cannot be statically bounded, disable version hits for the affected arena from issue until completed/visibility established; fallback revision at both boundaries. Reject narrowing based only on fault list."
+    },
+    {
+      "id": "internal_only_writes",
+      "sites": [
+        "buffer_cache.cpp:819,1019-1074",
+        "fault_manager.cpp:87-150"
+      ],
+      "existing_coverage": "WriteDataBuffer production caller in frozen set updates BDA page table; fault/stream/utility buffers are internal resources.",
+      "version_cache_gap": "Do not bump guest range using internal buffer offsets; new callers need classification.",
+      "required_event": "No guest event if demonstrably internal only; classify transitive helpers by caller destination, not Vulkan command name."
+    }
+  ],
+  "gaps": [
+    {
+      "id": "G1",
+      "blocker": "GPU event coverage missing at listed producers; optional T1285 snapshot history cannot supply versions (t1285_snapshot.h:49-60 returns if disabled and can become uncertain)."
+    },
+    {
+      "id": "G2",
+      "blocker": "A pre-scan version snapshot alone is insufficient: ScanImage inserts UID before Scan; Scan skips GPU-owned pages at 208-214. An entry spanning an owner in another UID can certify unexamined pages. Reject cache lookup AND insertion while any intersecting PAGE is image-GPU-owned; byte-only intersection is insufficient because Scan tests full 4KiB pages."
+    },
+    {
+      "id": "G3",
+      "blocker": "On release, bumping version alone does not force TRACKED shadow rehash: scanner:217-227 skips KNOWN unmarked pages until safety deadline. CPU-visible completion must mark dirty/revalidation and advance appropriate epoch, without marking GPU-only image bytes CpuDirty."
+    },
+    {
+      "id": "G4",
+      "blocker": "TryWriteBacking effective implementation and downstream notification not established; cannot assume it calls Rasterizer::InvalidateMemory. Add local completion event or prove effective callback identity and ordering before relying on it."
+    },
+    {
+      "id": "G5",
+      "blocker": "Unknown BDA stores and async ownership release require busy lifetime or full bypass; a single pre-submit clear permits entries to be inserted while writes remain pending."
+    }
+  ],
+  "required_mutants": [
+    {
+      "id": "M1",
+      "test": "Scan A, shader buffer writes overlapping B/A, read both aliases twice in same frame; repeat with imported/nonimported paths.",
+      "mutation": "Suppress writable buffer event / InvalidateMemoryFromGPU hook one at a time."
+    },
+    {
+      "id": "M2",
+      "test": "Draw and compute storage write same image twice, including indirect forms; use A alias before and after each write. Initial binding without actual write remains valid.",
+      "mutation": "Drop ResetBindings event or notify only when GpuContentWritten changes from zero."
+    },
+    {
+      "id": "M3",
+      "test": "Copy/Clear/Resolve/Mip/WithBuffer/depth override/reinterpret each modifies destination; surviving alias observes latest completed bytes.",
+      "mutation": "Drop each family event individually; dropping a shared hook must be killed by each family test."
+    },
+    {
+      "id": "M4",
+      "test": "Populate A certificate, run CP host FillBuffer/CopyBuffer fast branch to one texel, revisit same UID within frame.",
+      "mutation": "Suppress CPU-visible write publication; must detect stale bytes, not just scan count."
+    },
+    {
+      "id": "M5",
+      "test": "A scan spans page occupied by owner B; B retired without CPU external write, same A reused. Repeat nonoverlapping byte intervals sharing page.",
+      "mutation": "Allow insertion/hit when GPU-owned page is skipped, or drop unregister/release revision."
+    },
+    {
+      "id": "M6",
+      "test": "Image readback deferred after A scan, buffer imported Sync release and staged download; revisit A before and after completion. Include paused completion and writeback failure.",
+      "mutation": "Publish only at issue; suppress completion event or shadow dirty marking; TRACKED must not hide bytes behind KNOWN skip."
+    },
+    {
+      "id": "M7",
+      "test": "Stencil and depth have separate addresses; buffer write refreshes stencil aspect; copy/depth reuse preserves both allocations and UID validation.",
+      "mutation": "Notify depth range only, omit proxy/association event."
+    },
+    {
+      "id": "M8",
+      "test": "Expand/reinterpret/merge/GC/unmap-identical-remap with surviving alias and slot/address reuse, including deferred retirement and backing sample switches.",
+      "mutation": "Key by slot/address, drop old-range release, or drop backing/topology revision."
+    },
+    {
+      "id": "M9",
+      "test": "BDA shader writes already mapped destination with no new fault; unrelated UID scanned during pending execution and after visibility.",
+      "mutation": "Use fault list as complete store set or clear only once at issue without busy bypass/completion."
+    },
+    {
+      "id": "M10",
+      "test": "HTile/meta clear -> materialized buffer/image; CPU upload and stencil upload followed by another alias scan; compare all contents.",
+      "mutation": "Drop meta dependency fallback or destination materialization event."
+    },
+    {
+      "id": "M11",
+      "test": "ON/OFF/ON around pending writers; two aliases consume destructive dirty bits in opposite order; boundary cross at 4KiB and 16MiB; unrelated block write permits hit only when clean certificate valid.",
+      "mutation": "Maintain versions only ON, sample after Scan, drop one block increment or use ConsumeDirty as certificate."
+    }
+  ],
+  "artifact": "out/night-20261201/renderer-lab/gpu-invalidation-recipe.json",
+  "for": "Ejecutor 3",
+  "utc": "2026-12-02T00:56:32.209361+00:00",
+  "conclusion": "No vale omitir scans con las notificaciones existentes: faltan eventos no destructivos de contenido y retirada de propiedad, y la validacion de la entrada no puede certificar paginas que Scan omitio por propiedad GPU. Contrato conservador propuesto; no implementado ni aprobado para produccion.",
+  "baseline": "out/night-20261201/renderer-lab/source-baseline.json",
+  "sources": [
+    {
+      "file": "backend.cpp",
+      "commit": "07f4127b76ecb24501cd6645f235a8a0e925c355",
+      "git_path": "scripts/t1749/frozen/6acbc50433e3e91a/backend.cpp",
+      "sha256": "c18cc7e66037142dec655368bca2bf91d8d0ac56a3d910a31b008c4ce89510b7",
+      "receipt": "out/night-20261201/renderer-lab/baseline/compile-receipts/backend.cpp.o.json",
+      "verified": true
+    },
+    {
+      "file": "t1285_snapshot.h",
+      "commit": "07f4127b76ecb24501cd6645f235a8a0e925c355",
+      "git_path": "scripts/t1749/frozen/a36cdaa1d6684366/t1285_snapshot.h",
+      "sha256": "0240ff5c82b6fee584f5091a548b4711bacba1978fe059f0cbb218a2aa891b52",
+      "receipt": "out/night-20261201/renderer-lab/baseline/compile-receipts/backend.cpp.o.json",
+      "verified": true
+    },
+    {
+      "file": "vk_rasterizer.h",
+      "commit": "07f4127b76ecb24501cd6645f235a8a0e925c355",
+      "git_path": "scripts/t1749/frozen/ace18eda38e600a3/vk_rasterizer.h",
+      "sha256": "f141baab91bdf773eab1a8b9c6e0be6f99cd183071abdc01c07fdebb6849fe08",
+      "receipt": "out/night-20261201/renderer-lab/baseline/compile-receipts/backend.cpp.o.json",
+      "verified": true
+    },
+    {
+      "file": "t8_dirty_scanner.h",
+      "commit": "07f4127b76ecb24501cd6645f235a8a0e925c355",
+      "git_path": "scripts/t1749/frozen/856b558d77ea6feb/t8_dirty_scanner.h",
+      "sha256": "366026fba75f05928fe0c0cc51d2d8579ce27cc076e240468c1c9f269be1affa",
+      "receipt": "out/night-20261201/renderer-lab/baseline/compile-receipts/backend.cpp.o.json",
+      "verified": true
+    },
+    {
+      "file": "buffer_cache.h",
+      "commit": "07f4127b76ecb24501cd6645f235a8a0e925c355",
+      "git_path": "scripts/t1749/frozen/f6c53e9e05893375/buffer_cache.h",
+      "sha256": "a7cb690f945dbc4dbcdb135314abab64cea5b6d4b4aa4f39baff6143929e753d",
+      "receipt": "out/night-20261201/renderer-lab/baseline/compile-receipts/backend.cpp.o.json",
+      "verified": true
+    },
+    {
+      "file": "texture_cache.h",
+      "commit": "07f4127b76ecb24501cd6645f235a8a0e925c355",
+      "git_path": "scripts/t1749/frozen/f73f56616cbfa6ed/texture_cache.h",
+      "sha256": "cd1d4b0b3d479484b0b4fb1951976f1b6011fb75b672cfa0986409655c1702af",
+      "receipt": "out/night-20261201/renderer-lab/baseline/compile-receipts/backend.cpp.o.json",
+      "verified": true
+    },
+    {
+      "file": "image.h",
+      "commit": "07f4127b76ecb24501cd6645f235a8a0e925c355",
+      "git_path": "scripts/t1749/frozen/75dc32be135af5be/image.h",
+      "sha256": "13cb484e7dd6e1c6e9c3ba2a0cc4370ae2f1e3d55607841441b1f6bb44c219b5",
+      "receipt": "out/night-20261201/renderer-lab/baseline/compile-receipts/backend.cpp.o.json",
+      "verified": true
+    },
+    {
+      "file": "buffer_cache.cpp",
+      "commit": "07f4127b76ecb24501cd6645f235a8a0e925c355",
+      "git_path": "scripts/t1749/frozen/a08a944a4a2e7eae/buffer_cache.cpp",
+      "sha256": "7d7ca6160055c84826c711ab6993e149cb7acf8cf153169c04ef957bcbbfdda7",
+      "receipt": "out/night-20261201/renderer-lab/baseline/compile-receipts/src__video_core__buffer_cache__buffer_cache.cpp.o.json",
+      "verified": true
+    },
+    {
+      "file": "memory_tracker.h",
+      "commit": "07f4127b76ecb24501cd6645f235a8a0e925c355",
+      "git_path": "scripts/t1749/frozen/fa42ee6d4220e4bc/memory_tracker.h",
+      "sha256": "dc9b27baee79fc3544f71684c118989d5df4899d8c78741cfa649a5638abdecc",
+      "receipt": "out/night-20261201/renderer-lab/baseline/compile-receipts/src__video_core__buffer_cache__buffer_cache.cpp.o.json",
+      "verified": true
+    },
+    {
+      "file": "vk_rasterizer.cpp",
+      "commit": "07f4127b76ecb24501cd6645f235a8a0e925c355",
+      "git_path": "scripts/t1749/frozen/1b83dd07496f8033/vk_rasterizer.cpp",
+      "sha256": "8ab239535a6c67b942573ce64a0a09b282ab3cd3a1fac73cec4a20823fc04412",
+      "receipt": "out/night-20261201/renderer-lab/baseline/compile-receipts/src__video_core__renderer_vulkan__vk_rasterizer.cpp.o.json",
+      "verified": true
+    },
+    {
+      "file": "texture_cache.cpp",
+      "commit": "07f4127b76ecb24501cd6645f235a8a0e925c355",
+      "git_path": "scripts/t1749/frozen/d4d3ca2c06db583f/texture_cache.cpp",
+      "sha256": "b9f7ac333f997730c0707a0ac7e59791a69a22e6f96db2ea639b14430c6aabdc",
+      "receipt": "out/night-20261201/renderer-lab/baseline/compile-receipts/src__video_core__texture_cache__texture_cache.cpp.o.json",
+      "verified": true
+    },
+    {
+      "file": "image.cpp",
+      "commit": "07f4127b76ecb24501cd6645f235a8a0e925c355",
+      "git_path": "scripts/t1749/frozen/836827a377a47168/image.cpp",
+      "sha256": "7c28d865d70673fa889a378a0b6c82fb383b857d4d9f8e38e5fbeeaad46c7ff5",
+      "receipt": "out/night-20261201/renderer-lab/baseline/compile-receipts/src__video_core__texture_cache__image.cpp.o.json",
+      "verified": true
+    },
+    {
+      "file": "fault_manager.cpp",
+      "commit": "07f4127b76ecb24501cd6645f235a8a0e925c355",
+      "git_path": "scripts/t1749/frozen/c3f13f8423e75efc/fault_manager.cpp",
+      "sha256": "2942a4a6d167872b48ab131df8b724f2908a4ac28e269761cb02faf26b8db71d",
+      "receipt": "out/night-20261201/renderer-lab/baseline/compile-receipts/src__video_core__buffer_cache__fault_manager.cpp.o.json",
+      "verified": true
+    },
+    {
+      "file": "tile_manager.cpp",
+      "commit": "07f4127b76ecb24501cd6645f235a8a0e925c355",
+      "git_path": "scripts/t1749/frozen/be60bab1cb090833/tile_manager.cpp",
+      "sha256": "c856ddaf017420a91933885d0ff3b69f1d2e913f66c65be9e92734f8dbbd9b62",
+      "receipt": "out/night-20261201/renderer-lab/baseline/compile-receipts/src__video_core__texture_cache__tile_manager.cpp.o.json",
+      "verified": true
+    }
+  ],
+  "alias_contract": {
+    "proven_static": "ForEachImageInRegion texture_cache.h:233-271 enumerates registered overlapping images and deduplicates Picked; CPU invalidation marks overlapping images and GPU invalidation marks GpuDirty. T8_DIAG_COMPUTE BASE_ADDR filter at texture_cache.cpp:180 intentionally narrows GPU marks; it is not universal alias proof.",
+    "required": "Use guest byte interval versions, shared by every overlapping UID; never destructive dirty bits or ImageId alone. Range endpoint overflow/unknown range/diagnostic exclusion => conservative fallback, no clean certificate. Separate stencil allocation is a second interval. Keep existing diagnostic behavior unchanged; unsupported modes bypass new cache."
+  },
+  "implementable_contract": {
+    "status": "DESIGN_ONLY; current omission gate CLOSED",
+    "interface": "Future NotifyGpuRangeEvent(addr,size,kind) + unknown-write begin/end token; version maintenance active with option OFF; exact API names provisional, not exported symbols.",
+    "kinds": [
+      "GPU_ISSUE_OR_CONTENT: bump range version; block clean certificates for image-owned pages; preserve upstream flags/alias rules.",
+      "CPU_VISIBLE_COMPLETION: after existing synchronization succeeds, mark dirty/revalidation + publish range version/epoch; never fabricate visibility.",
+      "TOPOLOGY_OR_OWNER_RELEASE: invalidate at logical removal and completion; conservatively reset if destination/dependency unknown."
+    ],
+    "ordering": "Known GPU image contents remain protected by ownership queries. Unknown/pending writes forbid cache hits and insertion until existing completion/visibility path releases busy token and publishes final invalidation. Do not introduce waits or alter barriers. CP events serialized; off-thread completions publish atomically/queue onto CP without lock inversion. CPU epoch publication from previous recipe remains intact.",
+    "consumer": "Retain previous pre-Scan snapshots and reset rules. Before lookup and insertion, reject all page-expanded ranges containing GPU-owned images, any busy token or uncertain producer; never add a hit entry for skipped pages. On upload/shadow mutations conservatively invalidate versions. Keep frame/hash/unmap/unknown global clears and 32-frame safety.",
+    "smallest_safe_fallback": "Until G1-G5 close, keep original ScanImage unchanged. A fallback that bypasses the proposed cache is allowed; do not claim a version-only path is safe or remove global clear."
+  },
+  "bank": {
+    "existing": "/home/icasula/e3-t498-write-tracking/renderer/switch_videocore/tests/dirty_scanner_regressions.cpp",
+    "sha256": "98be4e5ab9cbfa5084d8b01deee58798b67484cbe1495b41ce4f14d22b4b8bc0",
+    "hash_rechecked": true,
+    "reuse": [
+      "test_write_bitmap:802-831 (same-UID check 819-820, cross-thread, cross-page, safety, broad invalidation)",
+      "test_unmap_scope:682-703; test_unmap_remap:656-680 (identical bytes)",
+      "test_same_4k_page_clobber_parity:705-727",
+      "test_gpu_image_provenance:586; test_gpu_image_no_cpu_reupload:763; staged TOCTOU:500"
+    ],
+    "build_reference": "/home/icasula/e3-t498-write-tracking/scripts/t8b_build_dirty_scanner.py:98-170 uses real overlay, no-op PC PageManager and T8_DIRTY_SCANNER_TEST. Adapt isolated bank to exact T1749 source set; historical source alone is not current equivalence. Do not execute historical full build script blindly.",
+    "execution": "No bank, build, compilation or physical test executed. Historical bank must be rebased to exact frozen source identities above."
+  },
+  "acceptance": "Every mutant must produce a content/ownership differential failure against untouched OFF after existing GPU completion/readback; counters alone insufficient. GPU-owned images must not be reuploaded from stale RAM. Compare reference OFF, candidate ON and restored OFF bytes, flags, alias visibility and lifetime outcomes; any surviving mutant keeps omission gate CLOSED. CPU historical bank proves neither producer exhaustiveness nor physical GPU coherence.",
+  "license": {
+    "external_code_recommended": false,
+    "scanner": "GPL-3.0-or-later per prior effective source audit",
+    "upstream_branch": "Keep existing GPL notices; no imported code or new dependency recommended.",
+    "maturity": "Existing coherence paths and historical regression bank; new version-event contract unimplemented, unexecuted."
+  },
+  "limits": [
+    "Only requested recipe written; no implementation, build, test, FTP or FPS inference.",
+    "Static producer-family coverage established in effective renderer set; PM4/core memory notification exhaustiveness and BDA store destinations are NOT certified. Concrete blockers suffice to reject scan omission.",
+    "No changes or deletion of global clear recommended without the previous recipe replacement and this GPU contract validation."
+  ],
+  "bda_t1902_stopped_cut": {
+    "task": "T1902 stopped by T1909",
+    "utc": "2026-12-02T07:08:47.879135+00:00",
+    "status": "STOPPED_PARTIAL_NO_SCAN_OMISSION_APPROVAL",
+    "scope": "Static analysis only; no renderer change, compilation, NRO, FTP or scanner execution. Existing recipe gates remain closed.",
+    "effective_evidence_rechecked": [
+      {
+        "file": "vk_rasterizer.cpp",
+        "sha256": "8ab239535a6c67b942573ce64a0a09b282ab3cd3a1fac73cec4a20823fc04412",
+        "matches_existing_evidence": true
+      },
+      {
+        "file": "buffer_cache.cpp",
+        "sha256": "7d7ca6160055c84826c711ab6993e149cb7acf8cf153169c04ef957bcbbfdda7",
+        "matches_existing_evidence": true
+      },
+      {
+        "file": "buffer_cache.h",
+        "sha256": "a7cb690f945dbc4dbcdb135314abab64cea5b6d4b4aa4f39baff6143929e753d",
+        "matches_existing_evidence": true
+      },
+      {
+        "file": "fault_manager.cpp",
+        "sha256": "2942a4a6d167872b48ab131df8b724f2908a4ac28e269761cb02faf26b8db71d",
+        "matches_existing_evidence": true
+      },
+      {
+        "file": "t8_dirty_scanner.h",
+        "sha256": "366026fba75f05928fe0c0cc51d2d8579ce27cc076e240468c1c9f269be1affa",
+        "matches_existing_evidence": true
+      }
+    ],
+    "findings": [
+      {
+        "evidence": "vk_rasterizer.cpp:789-794 versus 807-825",
+        "finding": "BdaPagetable/FaultBuffer binding bypasses ordinary writable ObtainBuffer and InvalidateMemoryFromGPU range path; descriptor writable flag alone does not establish a guest payload writer."
+      },
+      {
+        "evidence": "buffer_cache.h:38-46; buffer_cache.cpp:794-827",
+        "finding": "Switch table indexes 16KiB guest caching pages, with 2^22 entries (36-bit arena). Register publishes device addresses; unregister clears entries. This is potential addressability, not the set of actual writes. Scanner pages are 4KiB; a caching page covers four scanner pages."
+      },
+      {
+        "evidence": "fault_manager.cpp:158-170",
+        "finding": "Faults feed FindBuffer asynchronously; not an exhaustive store log and not a visibility-completion event for guest payload. Already mapped destinations cannot be excluded from a future writer set using absence of faults."
+      },
+      {
+        "evidence": "buffer_cache.cpp:106-120,465-518; t8_dirty_scanner.h:208-232",
+        "finding": "Existing imported completion is conditional on gpu_modified_ranges. Unknown BDA writes cannot assume ordinary buffer ownership tracking. Full scanner invocation itself retains GPU-ownership and tracked/safety skips; it is not proof of GPU completion or a promise to hash every page."
+      }
+    ],
+    "supplementary_source_observation": {
+      "source": "/home/icasula/e3-t5-f952-20261123/upstream/src/shader_recompiler",
+      "locations": [
+        "backend/spirv/spirv_emit_context.h:147-172",
+        "backend/spirv/spirv_emit_context.cpp:1155-1241",
+        "ir/passes/shader_info_collection_pass.cpp:170-182"
+      ],
+      "observation": "Observed BDA pointer consumer EmitDwordMemoryRead performs OpLoad. DefineReadConst calls it; fault branch writes internal bitmap. is_written=true on BdaPagetable does not prove a guest payload store.",
+      "limitation": "Supplementary source only; correspondence to all inherited linked shader objects was NOT established. No claim that guest BDA stores exist, and no certified absence of them. The repository third_party shader has a different guest-store path and was not treated as effective."
+    },
+    "bounded_range_contract_design_only": {
+      "precondition": "First certify effective shader store/atomic consumers, address derivation and access widths; otherwise destination UNKNOWN.",
+      "range": "Given certified guest store interval [a,a+n) without overflow, invalidate every 4KiB page intersecting it. Without a narrower certified interval, use every reachable nonzero 16KiB table mapping, expanded to four scanner pages, including aliases.",
+      "topology": "A table snapshot is insufficient if register/unregister/reuse or queued table updates can change reachability before execution; retain union across command lifetime or reject narrowing. Cross-page physical access must have proven allocation bounds/translation, not an assumed second table lookup.",
+      "lifetime": "Before issue reject both cache hits and insertion for affected pages; retain busy state through ordered GPU completion AND successful existing CPU visibility/writeback where required. Publish revalidation after visibility. A pre-submit revision alone is insufficient.",
+      "unknown": "Unknown/out-of-table address, uncertain physical extent, unproved writer absence, incomplete lifetime/visibility or topology coverage => bypass entire proposed version cache, retaining existing ScanImage and all current global resets. No new waits, barriers or forced GPU-owned RAM hashes."
+    },
+    "conservative_action_now": "Leave original scanner unchanged and proposed omission cache disabled. Do not narrow using only fault ranges or BdaPagetable.is_written. No implementation authorized by this cut.",
+    "remaining_blocker": "Effective inherited shader writer/atomic consumer set and its completion/visibility coverage remain uncertified; T1909 stops further research. No physical or differential acceptance result."
+  }
+}

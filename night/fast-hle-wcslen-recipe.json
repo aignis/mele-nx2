@@ -1,0 +1,122 @@
+{
+  "delivery": "out/night-20261201/fast-hle-wcslen-recipe.json",
+  "task": "T1821",
+  "for": "Orquestador",
+  "status": "RESEARCH_COMPLETE_RESERVE_ONLY",
+  "conclusion": "Reuse existing uint16-unit wcslen, untagged and bounded; isolated selector and production bridge bank required. No physical activity or FPS claim.",
+  "antecedent": {
+    "registry": ".relevo/registro.md:1003",
+    "task": "T1228",
+    "commit": "9c6a5910adaf59d455ecd1d2800fe0c45c66bef2",
+    "correction": "This commit seals T1173 delivery; it does not introduce new tier2 bodies. Registry records prior memcmp/strlen/wcslen implementations; no reconstruction."
+  },
+  "reused_recipe": {
+    "path": "out/night-20261201/fast-hle-tier2-recipe.json",
+    "sha256": "6955608b6a24b7ea0deba70c57edfb143a92a0c79462eefea125566f3310e074"
+  },
+  "providers": {
+    "I02_inputs": [
+      {
+        "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/lift_dispatch.o",
+        "sha256": "056fcc88283b6d9b885f15fcaa5aebbd53d0240f27442f84b952c2cf8eefa437",
+        "bytes": 77248
+      },
+      {
+        "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/lift_fast_libc.o",
+        "sha256": "cf9a1dfa1542e2eee0562aa6b4aca0210d9a86da3f77f31598f62a549022420e",
+        "bytes": 30632
+      },
+      {
+        "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/sw_trampoline.o",
+        "sha256": "4ab2a330e9483335bf111622712e1b72c7e1a699d7ab6802e054614ad520b9e2",
+        "bytes": 8216
+      },
+      {
+        "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/import_map.o",
+        "sha256": "d2fae8b1dcfd9d75b43ebf091ab68f007535abfa298b702f6f452a5ce7bef5c5",
+        "bytes": 255128
+      },
+      {
+        "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/sw_libc_shims.o",
+        "sha256": "62920b28d275d58d3aef323ceb23bf3c979ace8ad924c171355e7aabf4ce5570",
+        "bytes": 829792
+      }
+    ],
+    "verification": "Recomputed all five I02 frozen object hashes and five effective source hashes in T1821: match inherited133 identities. Disassembled actual I02 lift_fast_wcslen: elf64-littleaarch64, LDRH at +0x2c, index scaled by2; uint64 result in x0. No new whole-ELF reproducibility claim.",
+    "sources_sha256": {
+      "/home/icasula/e1-t1472-runtime-diagnostic/runtime/switch/source/lift_dispatch.c": "078534f35d4db92cc76f81410a07db446855383c63bb65b84edf6d0701d2fcff",
+      "/home/icasula/e1-t1446-terminal-runtime/runtime/switch/source/sw_trampoline.S": "ea20f18cefdbdd6a1980371d93b9f380bf7ef9cf85fa48f6f6e1756a7ab5f303",
+      "/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_fast_libc.c": "3ed2f842a5fface03d774660652a2e074ed3193886488a7e9295552466d55367",
+      "/home/icasula/e2-t72-all-in-one/out/codex-imports/final/import_map.c": "cc73ec6345a358d3653d8382df5287bbd01c0b90655b5847220387cca7986a99",
+      "/home/icasula/e2-t1476-compose125/runtime/switch/source/sw_libc_shims125.c": "ea1336064d3c4599c9d439f1a2c5ec137f0e7e2c5842a328f65c403c4b21e58f"
+    },
+    "source_object_limit": "Inherited provenance remains partial; source hashes and frozen object identities do not newly prove a reproducible build.",
+    "I02_nro_sha256": "4bbbc087d915b8c7fe9faf4e210cd9fdc41dc897b0869e9719302c7c54470f6b"
+  },
+  "imports": {
+    "reference": "/home/icasula/e2-t72-all-in-one/out/codex-imports/final/import_map.c:9",
+    "guest_entry": "0x1cf4900",
+    "slot": "0x259ab90",
+    "nid": "WkkeywLJcgU",
+    "shim": "_shim_unresolved_stub",
+    "table_index": 5,
+    "plt_base": "0x1cf48b0",
+    "selection": "Resolved name and guest entry identity, not common unresolved stub pointer; lift_patch_imports retains identity. No claim for direct/internal translated calls."
+  },
+  "selector_proposal": {
+    "name": "ME1_FAST_WCSLEN",
+    "default": "OFF; only exact string 1 enables",
+    "implemented": false,
+    "rule": "Future wcslen-only predicate (tier2 OR isolated selector); leave all other predicates unchanged. Isolated bank requires ME1_FAST_TIER2 absent or0. Preserve untagged pointer (heap=0); do not change body or unrelated pilots.",
+    "gates": "Preserve FAST_HLE master; HLE limit, trace, diag block and heap stats runtime vetoes; history/log/ring compile vetoes. References dispatch:468-519; trampoline:124-164. OFF must preserve table/routes."
+  },
+  "semantics": {
+    "references": [
+      "/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_fast_libc.c:7-15,45-47,82-87",
+      "/home/icasula/e2-t1476-compose125/runtime/switch/source/sw_libc_shims125.c:192-198,245-248,1526-1532"
+    ],
+    "element": "Exactly 2 bytes/uint16_t. Contract implemented by both providers, not sizeof(host wchar_t). UTF-16 zero code unit termination; count code units, not bytes, Unicode scalars or graphemes. Surrogate pair counts2; lone surrogate counts1. Zero detection endian-independent; effective AArch64 object little endian. Do not call host wcslen or cast fixture to wchar_t*.",
+    "pointer": "g arena base; a unsigned64 guest offset, including valid0; b/c ignored. S=0xe0000000. a>=S or S-a<2: guard++ once, return0; never form pointer before validation. Last-byte offset S-1 rejects.",
+    "scan": "L=min(floor((S-a)/2),0x100000) code units (up to2MiB). First zero index returns; otherwise L returns, including unterminated arena-end strings. Odd remaining byte ignored. Whole arena need not be scanned; never deliberately read incomplete element or beyond L. Slow wmax and cap match fast.",
+    "return": "uint64_t full x0 to guest RAX/x19; range0..0x100000. No UINT64_MAX sentinel. tier2_counts[6] relaxed increments once on every served path; guard only invalid initial2-byte range.",
+    "alignment": "Fast uses memcpy into uint16_t (alignment safe at C level); actual object LDRH. Slow casts to uint16_t* and dereferences: odd input has C alignment UB, despite ordinary AArch64 loads often tolerating it. Odd offsets need production-object evidence; host UBSan finding is not solved by assuming wchar_t width. No shim fix in reserve.",
+    "memory": "Read-only, no guest invalidation/allocation/yield/callback in body. Logical range does not prove mapped/readable pages or stable lifetime. Protected holes/concurrent mutation/unmap excluded until explicit domain evidence."
+  },
+  "fallback": {
+    "reference": "dispatch:500-501; sw_trampoline.S:163-164,191,206-237",
+    "contract": "wcslen table entry is untagged; every body return succeeds. No data-dependent fallback at arena boundary; cap is valid length. Master/diagnostic/identity/table misses route slow before body. Keep slow once with original args/site/SP when vetoed; do not introduce strlen sentinel/tag semantics."
+  },
+  "ABI_callbacks": {
+    "references": [
+      "/home/icasula/e1-t1446-terminal-runtime/runtime/switch/source/sw_trampoline.S:124-288",
+      "/home/icasula/e1-t1472-runtime-diagnostic/runtime/switch/source/lift_dispatch.c:205-223,284-286,359,372,395",
+      "/home/icasula/e2-t1476-compose125/runtime/switch/source/sw_libc_shims125.c:3466-3507"
+    ],
+    "ABI": "Trampoline: g=x28,a=RDI/x24,b=RSI/x23,c=RDX/x22 -> x0..x3; result x19. Success advances guest SP/x26 by8 once. q0..q31, NZCV, FPCR/FPSR restored; production bank must verify PF/AF and nonreturn GPRs including hooks. Keep permanent fast_enter/leave; do not replace production trampoline with generator.",
+    "locks": "wcslen service_reentrant=true => service_lock=null; service_can_block=false (shims:3466-3507). Body has no allocation/yield/callback. This is not a claim that the entire slow bridge is lock-free: shared dispatchers precede the body; savedata-contract-recipe.json documents real savedata mutex on rejection, which fast bypasses. Preserve/accept those observable differences explicitly.",
+    "hooks": "Keep effective permanent lift_terminal_fast_enter/leave hooks. Slow terminal enter/leave, lift_last_shim/site, trace/HLE counts and VC note are not automatically identical. Capture actual hook behavior in bank; quantify intentional differences, veto incompatible diagnostic/observer builds rather than claiming exact global equivalence."
+  },
+  "existing_oracle": {
+    "path": "/home/icasula/e2-t1173-hle-indexed/tests/e2_t7d/contract.c:66",
+    "sha256": "11f6767f8046342ccd2416be5832bc91e81b17d72f63636662db3529518986fe",
+    "coverage": "[65,0x8000,0] ->2; final complete nonzero unit ->1. Historical synthetic only; not run now."
+  },
+  "required_bank": [
+    "Paired effective slow133/fast body: zero at0/1/cap-1, nonzero 0x0100/0x8000/0xffff, surrogate pairs/lone surrogates, offset0, aligned and odd offsets; assert code-unit count, uint64 return, guard and unchanged memory. Use byte-defined fixtures independent of host wchar_t.",
+    "Boundary S-2 NUL/nonzero, S-3 nonzero then trailing partial byte, S-1/S/UINT64_MAX rejection; cap-1/cap/cap+1 termination and no NUL with remaining below/equal/above2MiB. Guard pages around last complete unit; no incomplete read. Odd slow C UB must be recorded separately and production object tested if supported.",
+    "Actual133 terminal trampoline and valid TLS principal/worker: GPR/SIMD/NZCV/PF/AF/FPCR/FPSR, one SP pop, terminal metadata, errno/context, counters and callback/lock trace; enumerate accepted slow-bridge differences including savedata mutex rather than replace provider by no-op.",
+    "Default/OFF/1/invalid values; master and each diagnostic veto; table identity5 and shared stub; other tier2 entries unchanged, selectors independent. Veto must call slow once; body result never causes fallback.",
+    "Mutants: 32-bit wchar_t load, byte count instead of units, surrogate collapsing, odd trailing-byte read, missing cap/guard, lost flags/double pop, global tier2 activation. Host ASan/UBSan and production AArch64 ABI bank; later composition check_nro and independent ISA. No build/tests in research."
+  ],
+  "blockers": [
+    "Exclusive selector absent; no isolated activation or production equivalence bank yet.",
+    "Slow uint16_t* odd alignment needs supported-domain decision/effective-object bank, not host wchar_t assumption.",
+    "Mapped readable lifetime and intentional bridge observer/lock differences require explicit acceptance.",
+    "No physical frequency, gain or FPS evidence."
+  ],
+  "license": {
+    "code": "Existing project body SPDX GPL-3.0-or-later, lift_fast_libc.c:1. No external code recommended.",
+    "maturity": "Existing linked dormant tier2 implementation; isolated 133/I02 activation unvalidated."
+  },
+  "actions": "Header published first, research and requested JSON only; 5 shell commands including publication. No source changes, compilation, tests, FTP or Git mutations."
+}

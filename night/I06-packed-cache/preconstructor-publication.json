@@ -1,0 +1,179 @@
+{
+  "task": "T1851",
+  "utc": "2026-12-02T03:44:52.055167+00:00",
+  "status": "PROVED_NEW_PACKED_DEPENDENCIES_PUBLISHED_BEFORE_CONSTRUCTORS_UNDER_INHERITED_LOADER_CONTRACT",
+  "classification": "PARTIAL_DIAGNOSTIC",
+  "candidate_modified": false,
+  "delivery_allowed": false,
+  "review": "PENDING",
+  "ISA": "PENDING",
+  "artifact_hashes": {
+    "nro": {
+      "path": "out/night-20261201/I06-packed-cache/I06-packed-cache-ME1.nro",
+      "sha256": "036d90b1398ff3e9246cd9e079c51796e6aef969d7eb86bdc33766b338883b0a",
+      "bytes": 190664760
+    },
+    "elf_raw": {
+      "path": "out/night-20261201/I06-packed-cache/I06-packed-cache-ME1.elf",
+      "sha256": "93b8ee999736ef7f30ddd04f9bc5c596d5f39b7a388e10e1572f4ac1fd4c3baa",
+      "bytes": 387044504
+    },
+    "elf_final": {
+      "path": "out/night-20261201/I06-packed-cache/I06-packed-cache-ME1-nx2.elf",
+      "sha256": "d738caca77c58bc799c0e45b60b26cf5edaae789afe226f6d84cae1a7faa5ae9",
+      "bytes": 387044504
+    },
+    "map": {
+      "path": "out/night-20261201/I06-packed-cache/I06-packed-cache-ME1.map",
+      "sha256": "81bd948cbacf38a121c88ed7c5e1b9cf327b33de9029f42195ca78d38a65c1ab",
+      "bytes": 29334153
+    },
+    "nacp": {
+      "path": "out/night-20261201/I06-packed-cache/I06-packed-cache-ME1.nacp",
+      "sha256": "4d6c52fac33aa0e2ba81b6d82cd1614d5c4f939ffd276a07a88e0ffa009f19a4",
+      "bytes": 16384
+    }
+  },
+  "input_evidence": {
+    "path": "out/night-20261201/I06-packed-cache/final-gate-evidence.json",
+    "sha256": "77c61d3fe5df80d44febecf8acf22d29a30fda190227daefe6d1c2f9fa63b8f3"
+  },
+  "claim": "On successful normal NRO entry, new packed dependencies are available at runtime PC base+0xac, before __libnx_init, app callbacks, constructors and application threads. A constructor satisfying the existing I02 dispatcher ABI/context requirements may use packed without a lazy publication step. This is not a claim that arbitrary early calls satisfy I02 requirements.",
+  "publication_point": {
+    "PC": "ASLR_base+0xac",
+    "base": "_start ADR x0 at0xa0 passes actual base to __nx_dynamic; packed independently reconstructs same hidden _start via ADRP+ADD at0xa496610/14 and0xa49672c/30",
+    "normal_entry": "_start0x80..0xa8; exception branch0x8c excluded from normal program initialization",
+    "ordering": [
+      "0xa8 through ____nx_dynamic_veneer0x7ef0658 -> __nx_dynamic0xac9d8e0",
+      "BSS memset call0xac9d924 returns0xac9d928, includes [0xb759800,0xb761800)",
+      "RELA loop0xac9da3c..0xac9da6c; actual DT_RELA=0 and DT_RELASZ=0",
+      "RELR loop0xac9da70..0xac9dad8,116326 pointer slots, all75320 row pointers included",
+      "LNY1 RELRO [0xb341000,0xb516000) after relocations, includes rows and excludes payload",
+      "return to0xac, then call __libnx_init0xc0; __libnx_init calls __appInit then tails to __libc_init_array; main0xdc follows"
+    ]
+  },
+  "prepublication_closure": {
+    "success": [
+      "entry and direct veneer (ADRP/ADD/BR fixed target)",
+      "__nx_dynamic: MOD0 and .dynamic reads, stack/register arithmetic, inline relocation loops",
+      "memset0xacbbec0..0xacbbfc4: leaf, no BL/BLR; vector stores, optional DC ZVA according to DCZID_EL0",
+      "svcSetMemoryPermission0xac958b0 and svcSetMemoryAttribute0xac958b8: SVC plus RET only"
+    ],
+    "possible_consumers": "None in normal successful closure: no constructor, callback, cache reader/writer, indirect unknown function or thread-start call. Veneer BR has a fixed resolved target; RET returns to known caller.",
+    "failure_paths": "Bad MOD0 returns early but actual intact MOD0 is verified valid. Unsupported RELA or permission failure calls diagAbortWithResult -> __wrap_svcBreak; this abort path is outside the successful-publication claim, not certified as a safe consumer. No unknown startup callback set was marked safe."
+  },
+  "new_dependencies": [
+    {
+      "name": "zero packed slots",
+      "proof": "BSS memset covers full32768 bytes,64-byte aligned; RELR writes no payload. Cold0 gives high32=0 and always misses, including key0. No explicit ready flag required."
+    },
+    {
+      "name": "final row destinations",
+      "proof": "All75320 pointer slots belong to decoded RELR, pre-relocation addends equal certified executable destinations; relocation adds ASLR base before return. Keys and static lookup index are image data, not constructor products."
+    },
+    {
+      "name": "ASLR base and encoding",
+      "proof": "Hidden _start=0, PC-relative address valid from entry. Miss writer subtracts same base and checks nonzero32-bit aligned RVA and32-bit key before one64-bit STR. Hit uses one64-bit LDR and adds base; no heap, TLS pointer, callback or constructor initializes these new operands."
+    }
+  ],
+  "I02_comparison": {
+    "inherited_requirements": [
+      "Valid dispatcher ABI, stack and guest target",
+      "stop_pending and recomp_sample_enabled guards",
+      "TLS base TPIDRRO_EL0+0x1f8, quota/native marker and slow-path guest context",
+      "lift_diag_block, recomp_lookup_guest and downstream dispatch semantics",
+      "Normal coherent CPU mapping and valid immutable program image"
+    ],
+    "new_requirements": [
+      "Separate zeroed packed BSS",
+      "Valid hidden _start address for RVA encoding/decoding"
+    ],
+    "all_new_requirements_published_at_point": true,
+    "not_implied": "Payload zero, rows and ASLR base alone do NOT prove full dispatcher callable at0xac: TLS is initialized later by libnx/newlib. This inherited dependency also exists in I02; constructors follow normal libnx setup. No extra TLS or lifecycle requirement introduced by packed.",
+    "byte_comparison": {
+      "recomp_lookup_guest": {
+        "I06_address": "0xa496a60",
+        "I02_address": "0xa496a80",
+        "I06_size": 308,
+        "I02_size": 308,
+        "bytes_equal": false,
+        "I06_sha256": "d240062fc61923e961fabdd7f585037c8bca422449d915ea413ecb1e1ee5aa19",
+        "I02_sha256": "030d51d5bc132d7c94a6a5c75cce5e53746ce7c76f7aeba9e69c12c085f78059"
+      },
+      "_recomp_guest_context_v2": {
+        "I06_address": "0xa4900c8",
+        "I02_address": "0xa4900c8",
+        "I06_size": 0,
+        "I02_size": 0,
+        "bytes_equal": null,
+        "I06_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "I02_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "limitation": "Zero-sized symbol; empty byte hashes do not accredit equivalence. Effective I06 bounded disassembly and inherited input identity are the evidence."
+      },
+      "__nx_dynamic": {
+        "I06_address": "0xac9d8e0",
+        "I02_address": "0xac9d900",
+        "I06_size": 512,
+        "I02_size": 512,
+        "bytes_equal": false,
+        "I06_sha256": "92ec9a02896d8d319b4e5d0614f66ca6c8d4fdced26fe1eb361e6d9f453ce406",
+        "I02_sha256": "ce328f6bed4101b6cbf2ef3fc30cc9ffc8982d592d7ee3ec6f4b6493f41d4db9"
+      },
+      "memset": {
+        "I06_address": "0xacbbec0",
+        "I02_address": "0xacbbf00",
+        "I06_size": 260,
+        "I02_size": 260,
+        "bytes_equal": true,
+        "I06_sha256": "080dcfe45a8618155a6eff0896b16e5988e87a7cdf4899d0199bf2476efe12cf",
+        "I02_sha256": "080dcfe45a8618155a6eff0896b16e5988e87a7cdf4899d0199bf2476efe12cf"
+      },
+      "__libnx_init": {
+        "I06_address": "0xacadb80",
+        "I02_address": "0xacadba0",
+        "I06_size": 48,
+        "I02_size": 48,
+        "bytes_equal": false,
+        "I06_sha256": "02dac054cdbf1957ad019b645ac64173c6a1495476da7e5276645642b34beb9d",
+        "I02_sha256": "f850cdcedfedda9ea9bd3e8bf442bdf6bd1c1ecd452cc5042df1584aca4aa340"
+      }
+    },
+    "evidence_note": "Linked addresses and PC-relative encodings move. Unequal raw lookup/loader bytes do not imply source changes;545 inputs retained by hash in T1847. Empty zero-size comparisons expressly excluded."
+  },
+  "lifetime": {
+    "no_deferred_packed_init": true,
+    "no_post_publication_reset_identified": true,
+    "scope": "T1847 bounded isolation retained: only selected ASM names/references payload, no symbol overlap, four real payload address constructions are reader/writer expansions. Initial BSS clear is the only identified bulk reset. No named/direct later reset or new allocator/owner added. Runtime arbitrary corruption is outside scope. Rows RELRO and base/code inherited lifetime.",
+    "concurrency": "Same-thread normal entry establishes zero/relocations before consumers; later thread publication and aligned single-copy64-bit ASM operations rely on inherited loader/thread and Normal coherent contracts. No C11 or physical weak-order certification claimed."
+  },
+  "gate_substitution_proposal": "Replace requirement to exclude every constructor consumer with publication of all new packed dependencies before any normal constructor/callback. Does not close independent ISA/review or other functional requirements.",
+  "limits": [
+    "4230 unresolved startup indirect sites remain unresolved; graph neither expanded nor certified",
+    "Successful normal NRO startup only; error/exception path not an independent arbitrary-consumer safety claim",
+    "Inherited hbloader/Horizon Normal cacheable coherent mapping contract explicit and physically unverified",
+    "No NRO/ELF modification, compilation, bank rerun or FTP",
+    "No global source-object provenance PASS; inherited objects retained by hash",
+    "Existing verification/startup/packed gates left intact; independent review must accept or reject proposed substitution"
+  ],
+  "evidence": {
+    "out/night-20261201/I06-packed-cache/preconstructor-t1851/memset.dis": "10bb337a5aea99a91a7f7c2878a3c078c66fb411d3f13323eb2b1538ba508f77",
+    "out/night-20261201/I06-packed-cache/preconstructor-t1851/__nx_dynamic.dis": "c2cf554ea819e5a6f71e9766f099349082c92b92e7e2805a1ac452636d5c71c2",
+    "out/night-20261201/I06-packed-cache/preconstructor-t1851/____nx_dynamic_veneer.dis": "6ee8f772f36ae0556bc7deff39b5e6ae4bbcfd57ae5516ff57756906e30aa8a1",
+    "out/night-20261201/I06-packed-cache/preconstructor-t1851/diagAbortWithResult.dis": "cec7f3015d5bdb59864c89cf95faa4d0b64a60f5d944e0ec89a5606487a37b29",
+    "out/night-20261201/I06-packed-cache/preconstructor-t1851/svcSetMemoryPermission.dis": "0fe9e093d6bc8046f72d8759275175c5a9c393cc3658d06711d60ea0de8c8197",
+    "out/night-20261201/I06-packed-cache/preconstructor-t1851/svcSetMemoryAttribute.dis": "8a21ac750bb595c804d4dca03f50ce2b434199d04860a04d5404ccdd57835d5a",
+    "out/night-20261201/I06-packed-cache/preconstructor-t1851/recomp_lookup_guest.dis": "669ffc5b45fb7faae9ce7f24a8411eda768ac354a18baa3dd45544a0b6a113e1",
+    "out/night-20261201/I06-packed-cache/preconstructor-t1851/_recomp_guest_context_v2.dis": "2e4ce55c2b2f141bf7b523d26a32c24f0fc69060cb7f333b11cf031ebf3f7fb2",
+    "out/night-20261201/I06-packed-cache/preconstructor-t1851/__libnx_init_thread.dis": "2c9709b3381302088deef3e35f99085db6ba5d78a2cb90a231420e168b0cdee0",
+    "out/night-20261201/I06-packed-cache/preconstructor-t1851/__libc_init_array.dis": "1ef1835ab2f6d1f5aaf8807da18d3bf7c3256e046a419eb30c92c096bb3a8b1a",
+    "out/night-20261201/I06-packed-cache/preconstructor-t1851/relocation-comparison.json": "475cb1d8a4cb9d4b3ba3760995458b547f2743eb083ee711b9b995234d80c5dd",
+    "out/night-20261201/I06-packed-cache/preconstructor-t1851/I02-_recomp_indirect_call.dis": "bdfff73e82702baa4a956e116c71c95cae6e21f4ab054d4ba42984712fd679f8",
+    "out/night-20261201/I06-packed-cache/preconstructor-t1851/I02-_recomp_indirect_jump.dis": "0d2bcdf069493124f22fb48a25470792020fb0452905934c0d0413897b049f8e",
+    "out/night-20261201/I06-packed-cache/preconstructor-t1851/symbols.json": "9c3156bbfe0780ba6a12658a16d36ed8b596d916aee111f894144233823e864d"
+  },
+  "disk_free_bytes": {
+    "/mnt/c": 285931044864,
+    "/mnt/v": 328599076864,
+    "/": 805084950528
+  }
+}

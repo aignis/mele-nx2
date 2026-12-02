@@ -1,0 +1,11 @@
+HOST_SYNC_HLE n=1 slot=-1 name=scePthreadGetthreadid ret=0xff
+HOST_SYNC_HLE n=2 slot=-1 name=scePthreadGetthreadid ret=0xff
+HOST_SYNC_HLE n=3 slot=-1 name=scePthreadGetthreadid ret=0xff
+HOST_SYNC_HLE n=4 slot=-1 name=scePthreadGetthreadid ret=0xff
+HOST_SYNC_HLE n=5 slot=0 name=scePthreadGetthreadid ret=0x100
+HOST_SYNC_HLE n=6 slot=0 name=scePthreadGetthreadid ret=0x100
+HOST_SYNC_HLE n=7 slot=0 name=scePthreadGetthreadid ret=0x100
+HOST_SYNC_HLE n=8 slot=0 name=scePthreadGetthreadid ret=0x100
+LIFT_NATIVE_PROGRESS slot=0 generation=1 events=0 event=done
+bank: /mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/t1836/fixture.c:76: main: Assertion `me1_current_slot()==-1 && !lift_guest_context_current()' failed.
+qemu: uncaught target signal 6 (Aborted) - core dumped

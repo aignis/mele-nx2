@@ -1,0 +1,4 @@
+/tmp/me1-build/t1743-blackbox-tests/source/exit_fixture.cpp: In function ‘void lift_crash_report_abort(const LiftAbortContext*)’:
+/tmp/me1-build/t1743-blackbox-tests/source/exit_fixture.cpp:14:56: warning: ignoring return value of ‘ssize_t write(int, const void*, size_t)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   14 |  int fd=open(path,O_WRONLY|O_CREAT|O_APPEND,0600);write(fd,c,sizeof(*c));fsync(fd);close(fd);
+      |                                                   ~~~~~^~~~~~~~~~~~~~~~~

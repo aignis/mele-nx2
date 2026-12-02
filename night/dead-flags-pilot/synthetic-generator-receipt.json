@@ -1,0 +1,16 @@
+{
+  "commit": "d1821bde3019f8d40ba2ac9315d518ff52771827",
+  "source": "cmd/t1783bank/main.go",
+  "source_blob_sha256": "047322865f06923874964558df104a6c8a32a754f08cd71aa60d1db6ecad056c",
+  "snapshot": "V:\\masseffect\\build\\t1783-committed-producer",
+  "command": [
+    "go",
+    "run",
+    "./cmd/t1783bank",
+    "V:/masseffect/me1-sw2/out/126-cpu-jumptable/guest_image.bin",
+    "V:\\masseffect\\me1-sw2\\out\\night-20261201\\dead-flags-pilot\\synthetic-successor-cases.json"
+  ],
+  "exit": 0,
+  "all_other_sources_equal_190f134": true,
+  "output_sha256": "ddd28fb558dfd7e662650abcd90f0aec839a5b6545be399db71180f541bddc29"
+}

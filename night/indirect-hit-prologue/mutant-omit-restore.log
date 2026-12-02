@@ -1,0 +1,2 @@
+mutant-omit-restore: /mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hit-prologue/boundary.c:36: main: Assertion `captured.x[i]==seed_regs[i]' failed.
+qemu: uncaught target signal 6 (Aborted) - core dumped

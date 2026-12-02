@@ -1,0 +1,2 @@
+HOST_HLE_CALL memcmp nid=x site=0x1000 rdi=0x40 rsi=0x50 rdx=0x1 -> 0xffffffffffffffff
+PAIRED_PASS tests=144174 fast=72121 slow=72062 locks=72062 unlocks=72062 guards=140 callbacks=2 nested_reentry=1 native_TLS_owners=2 ABI_SIMD_NZCV_PFAF_GSP gates=5

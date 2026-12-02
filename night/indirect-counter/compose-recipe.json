@@ -1,0 +1,200 @@
+{
+  "task": "T1761",
+  "interface": "indirect-counter-v1",
+  "status": "OBJECT_AND_BANKS_READY_REVIEW_PENDING",
+  "objects_ready": true,
+  "repository_commit": "6db7abcc020a63e342675f6eda08e9a02ede1855",
+  "diagnostic_contract": "OFF freezes counter. Stable ON uses relaxed atomic increment and callback at multiples of 65536. Enable loaded once; in-flight transition may finish one sampled lookup. No reset. Cadence after OFF differs intentionally from baseline.",
+  "composition": {
+    "parent": "N01 = 139",
+    "parent_recipe": "out/barriers133/stack/handoff-t1732.json",
+    "reference": "out/133-savedata-names-prepared/receipt.json",
+    "replace_only": "dispatch_gen.o",
+    "expected_old_sha256": "c5a5820fd488a85d2e0aaa5819c6c3d60953efc0a4de3bdd0eec2f5d0d079f91",
+    "preserve": "All N01 objects, barriers, startup/wrappers, corpus, renderer, driver, quota, cache publication, ABI unchanged. No link performed; final composition and ISA/review gates remain with integrator."
+  },
+  "identity_checks": {
+    ".rodata": true,
+    ".data.rel.ro": true,
+    ".rela.data.rel.ro": true,
+    "bare_dispatch_guest.S": true
+  },
+  "proof": "Baseline reproduced byte-identically including DWARF; candidate compilation recorded by compile_with_receipt.py with committed sealed patch and hash-bound historical input.",
+  "tests": "results.json; actual full generated table, OFF/all rows+gaps+miss, ON/reentry/cross65536, 8 threads 800000 lookup calls; ASan and UBSan native; original-provider negative; original cache GPR/SIMD/NZCV/FP/LR/quota oracles plus nested CALL/JMP reentry; 5 OFF and 5 ON route stress runs, 160000 concurrent calls each plus invalid=8 and host=2.",
+  "limits": [
+    "No physical benefit measured",
+    "QEMU does not certify weak hardware ordering",
+    "Historical generated baseline preserved by hash; original generator input Git provenance incomplete",
+    "Reentry tested in actual lookup callback; complete HLE bridge reentry pending",
+    "No linked N01 composition, NRO, FTP or physical test",
+    "No new HLE implementation; full HLE service effects are outside this lookup-only bank",
+    "Original generated input is hash-preserved, not fully tied to its historical generator Git blob; no global provenance PASS claimed"
+  ],
+  "gain": "Unknown; QEMU timings are not physical gain. Removes shared RMW only for OFF lookup entries; fast hits unaffected.",
+  "artifacts": {
+    "reproduce.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "baseline.c": {
+      "sha256": "5bc51de691368406243d3541627469e19cd7a5e1473c3826ddf9dbbec669ea59",
+      "bytes": 5813135
+    },
+    "dispatch_gen_patched.c": {
+      "sha256": "05d43782ea4f68e432c517ac3d46060bbd0a4452fcb75313428fb813869aead6",
+      "bytes": 5813161
+    },
+    "patch.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "transform.json": {
+      "sha256": "00a8719f264ec76cdf46d482c76734a3a80f32e1e842a006c6478cd33fbef7b7",
+      "bytes": 700
+    },
+    "compile-receipt.json": {
+      "sha256": "d1ca1f930a9f88173d6cad8f385091c2dc935edbe73fae26402f8fc281be1e95",
+      "bytes": 3607
+    },
+    "compile.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "build-qemu.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "counter-qemu.log": {
+      "sha256": "5ebea924c808c3c94ffca7f43b812be82b440ee471ca8f1795fa54c2f0879c1a",
+      "bytes": 89
+    },
+    "build-ubsan.log": {
+      "sha256": "6d10dbc3cc9d61c69a958ce5aed46fcf85135fb8e23799ec7199a425dfdeed8e",
+      "bytes": 198
+    },
+    "counter-ubsan.log": {
+      "sha256": "5ebea924c808c3c94ffca7f43b812be82b440ee471ca8f1795fa54c2f0879c1a",
+      "bytes": 89
+    },
+    "build-asan.log": {
+      "sha256": "b89a613f431f6362a7bd96ce9504f96d3421510d59a7e2fc7223fd2bba760687",
+      "bytes": 198
+    },
+    "counter-asan.log": {
+      "sha256": "5ebea924c808c3c94ffca7f43b812be82b440ee471ca8f1795fa54c2f0879c1a",
+      "bytes": 89
+    },
+    "build-negative.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "negative.log": {
+      "sha256": "ee40c94f741a474904d3f20da0a4e92075762da6d3e39e8aad8361b3a4eea349",
+      "bytes": 199
+    },
+    "cache-adapted.c": {
+      "sha256": "437cfb3bb330a0c91580d21d3fae50a7a540ccec2c3f35152c492eb6f5293567",
+      "bytes": 2506
+    },
+    "bare_dispatch_guest.S": {
+      "sha256": "e9d11ce2e4e5afea0ff4834f959768d849be1acc4ffcf75fac51c82d4555ad99",
+      "bytes": 7259
+    },
+    "guest_context_asm.h": {
+      "sha256": "ac0861b220f1fcf1d4c60c723ed8ce542c6c8ce582270d97baaab073c3d103b4",
+      "bytes": 523
+    },
+    "build-cache.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "cache-register-quota.log": {
+      "sha256": "6538d7e716b70fc3bcb5486448bc00e438cb926c07de5959a69e53d79d160fda",
+      "bytes": 29
+    },
+    "results.json": {
+      "sha256": "cbc3e5ae534fe98fe5dabf958f410eb2e65f7f49fbaeef996d14b04f2c137302",
+      "bytes": 12525
+    },
+    "routes-adapted.c": {
+      "sha256": "6a7f041279df3ffadd0da731f977b9ef4d20fcb33ac98851b6090701b18923ae",
+      "bytes": 1688
+    },
+    "build-routes.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "routes-stress-OFF-0.log": {
+      "sha256": "3e1be33329fee966124d5d2bc65ff734bdfb93b921758ec59aa8ce1cdb51688a",
+      "bytes": 57
+    },
+    "routes-stress-ON-0.log": {
+      "sha256": "181ad690bd7e925d54c152b7befdffa4dd3a98153a57ecfaca0b0244909a299d",
+      "bytes": 62
+    },
+    "routes-stress-OFF-1.log": {
+      "sha256": "3e1be33329fee966124d5d2bc65ff734bdfb93b921758ec59aa8ce1cdb51688a",
+      "bytes": 57
+    },
+    "routes-stress-ON-1.log": {
+      "sha256": "181ad690bd7e925d54c152b7befdffa4dd3a98153a57ecfaca0b0244909a299d",
+      "bytes": 62
+    },
+    "routes-stress-OFF-2.log": {
+      "sha256": "3e1be33329fee966124d5d2bc65ff734bdfb93b921758ec59aa8ce1cdb51688a",
+      "bytes": 57
+    },
+    "routes-stress-ON-2.log": {
+      "sha256": "181ad690bd7e925d54c152b7befdffa4dd3a98153a57ecfaca0b0244909a299d",
+      "bytes": 62
+    },
+    "routes-stress-OFF-3.log": {
+      "sha256": "3e1be33329fee966124d5d2bc65ff734bdfb93b921758ec59aa8ce1cdb51688a",
+      "bytes": 57
+    },
+    "routes-stress-ON-3.log": {
+      "sha256": "181ad690bd7e925d54c152b7befdffa4dd3a98153a57ecfaca0b0244909a299d",
+      "bytes": 62
+    },
+    "routes-stress-OFF-4.log": {
+      "sha256": "3e1be33329fee966124d5d2bc65ff734bdfb93b921758ec59aa8ce1cdb51688a",
+      "bytes": 57
+    },
+    "routes-stress-ON-4.log": {
+      "sha256": "181ad690bd7e925d54c152b7befdffa4dd3a98153a57ecfaca0b0244909a299d",
+      "bytes": 62
+    },
+    "baseline.o": {
+      "sha256": "c5a5820fd488a85d2e0aaa5819c6c3d60953efc0a4de3bdd0eec2f5d0d079f91",
+      "bytes": 9199232
+    },
+    "stubs.S": {
+      "sha256": "c51f95031daff6166eac870b9dacaff44b29e839f42bd2825971a9b6647e6fc5",
+      "bytes": 2995737
+    },
+    "cache-fixture.S": {
+      "sha256": "9f9e32b92ba4860d99d37a361085d5d26620f3b93469712a6bbe6465b89e54cc",
+      "bytes": 3000667
+    },
+    "routes-fixture.S": {
+      "sha256": "dc2c680cb2161a1bf0f4d4e65301928b47a19ab20e6be253ab72b90a80a20c44",
+      "bytes": 2996447
+    },
+    "counter-qemu": {
+      "sha256": "5f5cc67f4aca4b25026cccabe01e5f154ddfdfffc20700192dae19425f662913",
+      "bytes": 6667968
+    },
+    "cache": {
+      "sha256": "a9e5aaf8305e028e1ce8e124af8d2b7b99218b286f35d5da77f130c6834f6245",
+      "bytes": 6585656
+    },
+    "routes": {
+      "sha256": "51dd6ee0eb5113032a8ff76918bb45e5fb0af6b4e935f480546be2f6ee7ae446",
+      "bytes": 6668624
+    },
+    "dispatch_gen.o": {
+      "sha256": "1abd3ab3785f41155334bdbfdcd1eecd94b9d8cde71fe7fa348829856c4dc57f",
+      "bytes": 9199192
+    }
+  }
+}

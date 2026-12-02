@@ -1,0 +1,17 @@
+{
+  "status": "PASS_INDEPENDENT_RELOCATIONS_AND_BANK_HASH",
+  "object_sha256": "297c849f66111b111288c40f327b72f7c21178873e92822dd300b75009771637",
+  "GNU_decoder_sha256": "affc7111aec992b745b3dba4655cbaf5574079b6262dc24d6bb3267af3b7136c",
+  "relocations": 2331,
+  "relocation_types": {
+    "R_AARCH64_CALL26": 2324,
+    "R_AARCH64_JUMP26": 7
+  },
+  "bank": {
+    "path": "out/night-20261201/tso-fallthrough-bank/bank-aarch64-linux.elf",
+    "sha256": "595168ce79e2152a47c5430ac583df00612a23e72658bf4e17cc081d41165355",
+    "receipt_sha256": "977dbfa6e4cfc1f62f038622043f63628acdab9329156781053dad04013df647",
+    "rerun": false
+  },
+  "scope": "GNU objdump -r checked every emitted object relocation against independent ELF parser. No linking, execution or game-state synthesis."
+}

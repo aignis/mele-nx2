@@ -1,0 +1,14 @@
+{
+  "phase": "source",
+  "utc": "2026-12-02T06:10:36.932890+00:00",
+  "parent": "2c29903ceee691ece2fb6d7ed4f031d9d7ef5303",
+  "head": "cc08692b94775af3365ab0701a71d59cc6c43072",
+  "integration": "dcbcc1bc2db2b521dc1c2a4ceeef293b4e28e707",
+  "free_bytes": {
+    "/mnt/c": 286644543488,
+    "/mnt/v": 323355148288,
+    "/": 804735483904
+  },
+  "df_root": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/sdc       1007G  207G  750G  22% /\n",
+  "scope": "Linux/AArch64 isolated bank only, no corpus/runtime changes"
+}

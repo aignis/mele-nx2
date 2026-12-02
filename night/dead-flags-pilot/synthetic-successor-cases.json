@@ -1,0 +1,674 @@
+[
+  {
+    "hex": "ffc101ca",
+    "name": "w32-decfalse-op1-form0",
+    "off": "    // 0x7ccdd: INC ECX\n    cset w2, cs\n    adds w21, w21, #1\n    rmif x2, #63, #2\n    // 0x7ccdf: ADD EDX, ECX\n    adds w22, w22, w21\n    cfinv\n",
+    "on": "    // 0x7ccdd: INC ECX\n    add w21, w21, #1\n    // 0x7ccdf: ADD EDX, ECX\n    adds w22, w22, w21\n    cfinv\n",
+    "pc": 511197,
+    "stop": 511201
+  },
+  {
+    "hex": "ffc101c9",
+    "name": "w32-decfalse-op1-form1",
+    "off": "    // 0x7ccdd: INC ECX\n    cset w2, cs\n    adds w21, w21, #1\n    rmif x2, #63, #2\n    // 0x7ccdf: ADD ECX, ECX\n    adds w21, w21, w21\n    cfinv\n",
+    "on": "    // 0x7ccdd: INC ECX\n    add w21, w21, #1\n    // 0x7ccdf: ADD ECX, ECX\n    adds w21, w21, w21\n    cfinv\n",
+    "pc": 511197,
+    "stop": 511201
+  },
+  {
+    "hex": "ffc183c27f",
+    "name": "w32-decfalse-op1-form2",
+    "off": "    // 0x7ccdd: INC ECX\n    cset w2, cs\n    adds w21, w21, #1\n    rmif x2, #63, #2\n    // 0x7ccdf: ADD EDX, 0x7f\n    adds w22, w22, #127\n    cfinv\n",
+    "on": "    // 0x7ccdd: INC ECX\n    add w21, w21, #1\n    // 0x7ccdf: ADD EDX, 0x7f\n    adds w22, w22, #127\n    cfinv\n",
+    "pc": 511197,
+    "stop": 511202
+  },
+  {
+    "hex": "ffc129ca",
+    "name": "w32-decfalse-op29-form0",
+    "off": "    // 0x7ccdd: INC ECX\n    cset w2, cs\n    adds w21, w21, #1\n    rmif x2, #63, #2\n    // 0x7ccdf: SUB EDX, ECX\n    subs w22, w22, w21\n",
+    "on": "    // 0x7ccdd: INC ECX\n    add w21, w21, #1\n    // 0x7ccdf: SUB EDX, ECX\n    subs w22, w22, w21\n",
+    "pc": 511197,
+    "stop": 511201
+  },
+  {
+    "hex": "ffc129c9",
+    "name": "w32-decfalse-op29-form1",
+    "off": "    // 0x7ccdd: INC ECX\n    cset w2, cs\n    adds w21, w21, #1\n    rmif x2, #63, #2\n    // 0x7ccdf: SUB ECX, ECX\n    subs w21, w21, w21\n",
+    "on": "    // 0x7ccdd: INC ECX\n    add w21, w21, #1\n    // 0x7ccdf: SUB ECX, ECX\n    subs w21, w21, w21\n",
+    "pc": 511197,
+    "stop": 511201
+  },
+  {
+    "hex": "ffc183ea7f",
+    "name": "w32-decfalse-op29-form2",
+    "off": "    // 0x7ccdd: INC ECX\n    cset w2, cs\n    adds w21, w21, #1\n    rmif x2, #63, #2\n    // 0x7ccdf: SUB EDX, 0x7f\n    subs w22, w22, #127\n",
+    "on": "    // 0x7ccdd: INC ECX\n    add w21, w21, #1\n    // 0x7ccdf: SUB EDX, 0x7f\n    subs w22, w22, #127\n",
+    "pc": 511197,
+    "stop": 511202
+  },
+  {
+    "hex": "ffc139ca",
+    "name": "w32-decfalse-op39-form0",
+    "off": "    // 0x7ccdd: INC ECX\n    cset w2, cs\n    adds w21, w21, #1\n    rmif x2, #63, #2\n    // 0x7ccdf: CMP EDX, ECX\n    cmp w22, w21\n",
+    "on": "    // 0x7ccdd: INC ECX\n    add w21, w21, #1\n    // 0x7ccdf: CMP EDX, ECX\n    cmp w22, w21\n",
+    "pc": 511197,
+    "stop": 511201
+  },
+  {
+    "hex": "ffc139c9",
+    "name": "w32-decfalse-op39-form1",
+    "off": "    // 0x7ccdd: INC ECX\n    cset w2, cs\n    adds w21, w21, #1\n    rmif x2, #63, #2\n    // 0x7ccdf: CMP ECX, ECX\n    cmp w21, w21\n",
+    "on": "    // 0x7ccdd: INC ECX\n    add w21, w21, #1\n    // 0x7ccdf: CMP ECX, ECX\n    cmp w21, w21\n",
+    "pc": 511197,
+    "stop": 511201
+  },
+  {
+    "hex": "ffc183fa7f",
+    "name": "w32-decfalse-op39-form2",
+    "off": "    // 0x7ccdd: INC ECX\n    cset w2, cs\n    adds w21, w21, #1\n    rmif x2, #63, #2\n    // 0x7ccdf: CMP EDX, 0x7f\n    cmp w22, #127\n",
+    "on": "    // 0x7ccdd: INC ECX\n    add w21, w21, #1\n    // 0x7ccdf: CMP EDX, 0x7f\n    cmp w22, #127\n",
+    "pc": 511197,
+    "stop": 511202
+  },
+  {
+    "hex": "ffc185ca",
+    "name": "w32-decfalse-op85-form0",
+    "off": "    // 0x7ccdd: INC ECX\n    cset w2, cs\n    adds w21, w21, #1\n    rmif x2, #63, #2\n    // 0x7ccdf: TEST EDX, ECX\n    tst w22, w21\n    cfinv\n",
+    "on": "    // 0x7ccdd: INC ECX\n    add w21, w21, #1\n    // 0x7ccdf: TEST EDX, ECX\n    tst w22, w21\n    cfinv\n",
+    "pc": 511197,
+    "stop": 511201
+  },
+  {
+    "hex": "ffc185c9",
+    "name": "w32-decfalse-op85-form1",
+    "off": "    // 0x7ccdd: INC ECX\n    cset w2, cs\n    adds w21, w21, #1\n    rmif x2, #63, #2\n    // 0x7ccdf: TEST ECX, ECX\n    tst w21, w21\n    cfinv\n",
+    "on": "    // 0x7ccdd: INC ECX\n    add w21, w21, #1\n    // 0x7ccdf: TEST ECX, ECX\n    tst w21, w21\n    cfinv\n",
+    "pc": 511197,
+    "stop": 511201
+  },
+  {
+    "hex": "ffc1f7c2ffffff7f",
+    "name": "w32-decfalse-op85-form2",
+    "off": "    // 0x7ccdd: INC ECX\n    cset w2, cs\n    adds w21, w21, #1\n    rmif x2, #63, #2\n    // 0x7ccdf: TEST EDX, 0x7fffffff\n    movz w16, #0xffff\n    movk w16, #0x7fff, lsl #16\n    tst w22, w16\n    cfinv\n",
+    "on": "    // 0x7ccdd: INC ECX\n    add w21, w21, #1\n    // 0x7ccdf: TEST EDX, 0x7fffffff\n    movz w16, #0xffff\n    movk w16, #0x7fff, lsl #16\n    tst w22, w16\n    cfinv\n",
+    "pc": 511197,
+    "stop": 511205
+  },
+  {
+    "hex": "ffc121ca",
+    "name": "w32-decfalse-op21-form0",
+    "off": "    // 0x7ccdd: INC ECX\n    cset w2, cs\n    adds w21, w21, #1\n    rmif x2, #63, #2\n    // 0x7ccdf: AND EDX, ECX\n    ands w22, w22, w21\n    cfinv\n",
+    "on": "    // 0x7ccdd: INC ECX\n    add w21, w21, #1\n    // 0x7ccdf: AND EDX, ECX\n    ands w22, w22, w21\n    cfinv\n",
+    "pc": 511197,
+    "stop": 511201
+  },
+  {
+    "hex": "ffc121c9",
+    "name": "w32-decfalse-op21-form1",
+    "off": "    // 0x7ccdd: INC ECX\n    cset w2, cs\n    adds w21, w21, #1\n    rmif x2, #63, #2\n    // 0x7ccdf: AND ECX, ECX\n    ands w21, w21, w21\n    cfinv\n",
+    "on": "    // 0x7ccdd: INC ECX\n    add w21, w21, #1\n    // 0x7ccdf: AND ECX, ECX\n    ands w21, w21, w21\n    cfinv\n",
+    "pc": 511197,
+    "stop": 511201
+  },
+  {
+    "hex": "ffc183e27f",
+    "name": "w32-decfalse-op21-form2",
+    "off": "    // 0x7ccdd: INC ECX\n    cset w2, cs\n    adds w21, w21, #1\n    rmif x2, #63, #2\n    // 0x7ccdf: AND EDX, 0x7f\n    mov w16, #0x7f\n    ands w22, w22, w16\n    cfinv\n",
+    "on": "    // 0x7ccdd: INC ECX\n    add w21, w21, #1\n    // 0x7ccdf: AND EDX, 0x7f\n    mov w16, #0x7f\n    ands w22, w22, w16\n    cfinv\n",
+    "pc": 511197,
+    "stop": 511202
+  },
+  {
+    "hex": "ffc109ca",
+    "name": "w32-decfalse-op9-form0",
+    "off": "    // 0x7ccdd: INC ECX\n    cset w2, cs\n    adds w21, w21, #1\n    rmif x2, #63, #2\n    // 0x7ccdf: OR EDX, ECX\n    orr w22, w22, w21\n    tst w22, w22\n    cfinv\n",
+    "on": "    // 0x7ccdd: INC ECX\n    add w21, w21, #1\n    // 0x7ccdf: OR EDX, ECX\n    orr w22, w22, w21\n    tst w22, w22\n    cfinv\n",
+    "pc": 511197,
+    "stop": 511201
+  },
+  {
+    "hex": "ffc109c9",
+    "name": "w32-decfalse-op9-form1",
+    "off": "    // 0x7ccdd: INC ECX\n    cset w2, cs\n    adds w21, w21, #1\n    rmif x2, #63, #2\n    // 0x7ccdf: OR ECX, ECX\n    orr w21, w21, w21\n    tst w21, w21\n    cfinv\n",
+    "on": "    // 0x7ccdd: INC ECX\n    add w21, w21, #1\n    // 0x7ccdf: OR ECX, ECX\n    orr w21, w21, w21\n    tst w21, w21\n    cfinv\n",
+    "pc": 511197,
+    "stop": 511201
+  },
+  {
+    "hex": "ffc183ca7f",
+    "name": "w32-decfalse-op9-form2",
+    "off": "    // 0x7ccdd: INC ECX\n    cset w2, cs\n    adds w21, w21, #1\n    rmif x2, #63, #2\n    // 0x7ccdf: OR EDX, 0x7f\n    mov w16, #0x7f\n    orr w22, w22, w16\n    tst w22, w22\n    cfinv\n",
+    "on": "    // 0x7ccdd: INC ECX\n    add w21, w21, #1\n    // 0x7ccdf: OR EDX, 0x7f\n    mov w16, #0x7f\n    orr w22, w22, w16\n    tst w22, w22\n    cfinv\n",
+    "pc": 511197,
+    "stop": 511202
+  },
+  {
+    "hex": "ffc131ca",
+    "name": "w32-decfalse-op31-form0",
+    "off": "    // 0x7ccdd: INC ECX\n    cset w2, cs\n    adds w21, w21, #1\n    rmif x2, #63, #2\n    // 0x7ccdf: XOR EDX, ECX\n    eor w22, w22, w21\n    tst w22, w22\n    cfinv\n",
+    "on": "    // 0x7ccdd: INC ECX\n    add w21, w21, #1\n    // 0x7ccdf: XOR EDX, ECX\n    eor w22, w22, w21\n    tst w22, w22\n    cfinv\n",
+    "pc": 511197,
+    "stop": 511201
+  },
+  {
+    "hex": "ffc131c9",
+    "name": "w32-decfalse-op31-form1",
+    "off": "    // 0x7ccdd: INC ECX\n    cset w2, cs\n    adds w21, w21, #1\n    rmif x2, #63, #2\n    // 0x7ccdf: XOR ECX, ECX\n    eor w21, w21, w21\n    tst w21, w21\n    cfinv\n",
+    "on": "    // 0x7ccdd: INC ECX\n    add w21, w21, #1\n    // 0x7ccdf: XOR ECX, ECX\n    eor w21, w21, w21\n    tst w21, w21\n    cfinv\n",
+    "pc": 511197,
+    "stop": 511201
+  },
+  {
+    "hex": "ffc183f27f",
+    "name": "w32-decfalse-op31-form2",
+    "off": "    // 0x7ccdd: INC ECX\n    cset w2, cs\n    adds w21, w21, #1\n    rmif x2, #63, #2\n    // 0x7ccdf: XOR EDX, 0x7f\n    mov w16, #0x7f\n    eor w22, w22, w16\n    tst w22, w22\n    cfinv\n",
+    "on": "    // 0x7ccdd: INC ECX\n    add w21, w21, #1\n    // 0x7ccdf: XOR EDX, 0x7f\n    mov w16, #0x7f\n    eor w22, w22, w16\n    tst w22, w22\n    cfinv\n",
+    "pc": 511197,
+    "stop": 511202
+  },
+  {
+    "hex": "ffc901ca",
+    "name": "w32-dectrue-op1-form0",
+    "off": "    // 0x7ccdd: DEC ECX\n    cset w2, cs\n    subs w21, w21, #1\n    rmif x2, #63, #2\n    // 0x7ccdf: ADD EDX, ECX\n    adds w22, w22, w21\n    cfinv\n",
+    "on": "    // 0x7ccdd: DEC ECX\n    sub w21, w21, #1\n    // 0x7ccdf: ADD EDX, ECX\n    adds w22, w22, w21\n    cfinv\n",
+    "pc": 511197,
+    "stop": 511201
+  },
+  {
+    "hex": "ffc901c9",
+    "name": "w32-dectrue-op1-form1",
+    "off": "    // 0x7ccdd: DEC ECX\n    cset w2, cs\n    subs w21, w21, #1\n    rmif x2, #63, #2\n    // 0x7ccdf: ADD ECX, ECX\n    adds w21, w21, w21\n    cfinv\n",
+    "on": "    // 0x7ccdd: DEC ECX\n    sub w21, w21, #1\n    // 0x7ccdf: ADD ECX, ECX\n    adds w21, w21, w21\n    cfinv\n",
+    "pc": 511197,
+    "stop": 511201
+  },
+  {
+    "hex": "ffc983c27f",
+    "name": "w32-dectrue-op1-form2",
+    "off": "    // 0x7ccdd: DEC ECX\n    cset w2, cs\n    subs w21, w21, #1\n    rmif x2, #63, #2\n    // 0x7ccdf: ADD EDX, 0x7f\n    adds w22, w22, #127\n    cfinv\n",
+    "on": "    // 0x7ccdd: DEC ECX\n    sub w21, w21, #1\n    // 0x7ccdf: ADD EDX, 0x7f\n    adds w22, w22, #127\n    cfinv\n",
+    "pc": 511197,
+    "stop": 511202
+  },
+  {
+    "hex": "ffc929ca",
+    "name": "w32-dectrue-op29-form0",
+    "off": "    // 0x7ccdd: DEC ECX\n    cset w2, cs\n    subs w21, w21, #1\n    rmif x2, #63, #2\n    // 0x7ccdf: SUB EDX, ECX\n    subs w22, w22, w21\n",
+    "on": "    // 0x7ccdd: DEC ECX\n    sub w21, w21, #1\n    // 0x7ccdf: SUB EDX, ECX\n    subs w22, w22, w21\n",
+    "pc": 511197,
+    "stop": 511201
+  },
+  {
+    "hex": "ffc929c9",
+    "name": "w32-dectrue-op29-form1",
+    "off": "    // 0x7ccdd: DEC ECX\n    cset w2, cs\n    subs w21, w21, #1\n    rmif x2, #63, #2\n    // 0x7ccdf: SUB ECX, ECX\n    subs w21, w21, w21\n",
+    "on": "    // 0x7ccdd: DEC ECX\n    sub w21, w21, #1\n    // 0x7ccdf: SUB ECX, ECX\n    subs w21, w21, w21\n",
+    "pc": 511197,
+    "stop": 511201
+  },
+  {
+    "hex": "ffc983ea7f",
+    "name": "w32-dectrue-op29-form2",
+    "off": "    // 0x7ccdd: DEC ECX\n    cset w2, cs\n    subs w21, w21, #1\n    rmif x2, #63, #2\n    // 0x7ccdf: SUB EDX, 0x7f\n    subs w22, w22, #127\n",
+    "on": "    // 0x7ccdd: DEC ECX\n    sub w21, w21, #1\n    // 0x7ccdf: SUB EDX, 0x7f\n    subs w22, w22, #127\n",
+    "pc": 511197,
+    "stop": 511202
+  },
+  {
+    "hex": "ffc939ca",
+    "name": "w32-dectrue-op39-form0",
+    "off": "    // 0x7ccdd: DEC ECX\n    cset w2, cs\n    subs w21, w21, #1\n    rmif x2, #63, #2\n    // 0x7ccdf: CMP EDX, ECX\n    cmp w22, w21\n",
+    "on": "    // 0x7ccdd: DEC ECX\n    sub w21, w21, #1\n    // 0x7ccdf: CMP EDX, ECX\n    cmp w22, w21\n",
+    "pc": 511197,
+    "stop": 511201
+  },
+  {
+    "hex": "ffc939c9",
+    "name": "w32-dectrue-op39-form1",
+    "off": "    // 0x7ccdd: DEC ECX\n    cset w2, cs\n    subs w21, w21, #1\n    rmif x2, #63, #2\n    // 0x7ccdf: CMP ECX, ECX\n    cmp w21, w21\n",
+    "on": "    // 0x7ccdd: DEC ECX\n    sub w21, w21, #1\n    // 0x7ccdf: CMP ECX, ECX\n    cmp w21, w21\n",
+    "pc": 511197,
+    "stop": 511201
+  },
+  {
+    "hex": "ffc983fa7f",
+    "name": "w32-dectrue-op39-form2",
+    "off": "    // 0x7ccdd: DEC ECX\n    cset w2, cs\n    subs w21, w21, #1\n    rmif x2, #63, #2\n    // 0x7ccdf: CMP EDX, 0x7f\n    cmp w22, #127\n",
+    "on": "    // 0x7ccdd: DEC ECX\n    sub w21, w21, #1\n    // 0x7ccdf: CMP EDX, 0x7f\n    cmp w22, #127\n",
+    "pc": 511197,
+    "stop": 511202
+  },
+  {
+    "hex": "ffc985ca",
+    "name": "w32-dectrue-op85-form0",
+    "off": "    // 0x7ccdd: DEC ECX\n    cset w2, cs\n    subs w21, w21, #1\n    rmif x2, #63, #2\n    // 0x7ccdf: TEST EDX, ECX\n    tst w22, w21\n    cfinv\n",
+    "on": "    // 0x7ccdd: DEC ECX\n    sub w21, w21, #1\n    // 0x7ccdf: TEST EDX, ECX\n    tst w22, w21\n    cfinv\n",
+    "pc": 511197,
+    "stop": 511201
+  },
+  {
+    "hex": "ffc985c9",
+    "name": "w32-dectrue-op85-form1",
+    "off": "    // 0x7ccdd: DEC ECX\n    cset w2, cs\n    subs w21, w21, #1\n    rmif x2, #63, #2\n    // 0x7ccdf: TEST ECX, ECX\n    tst w21, w21\n    cfinv\n",
+    "on": "    // 0x7ccdd: DEC ECX\n    sub w21, w21, #1\n    // 0x7ccdf: TEST ECX, ECX\n    tst w21, w21\n    cfinv\n",
+    "pc": 511197,
+    "stop": 511201
+  },
+  {
+    "hex": "ffc9f7c2ffffff7f",
+    "name": "w32-dectrue-op85-form2",
+    "off": "    // 0x7ccdd: DEC ECX\n    cset w2, cs\n    subs w21, w21, #1\n    rmif x2, #63, #2\n    // 0x7ccdf: TEST EDX, 0x7fffffff\n    movz w16, #0xffff\n    movk w16, #0x7fff, lsl #16\n    tst w22, w16\n    cfinv\n",
+    "on": "    // 0x7ccdd: DEC ECX\n    sub w21, w21, #1\n    // 0x7ccdf: TEST EDX, 0x7fffffff\n    movz w16, #0xffff\n    movk w16, #0x7fff, lsl #16\n    tst w22, w16\n    cfinv\n",
+    "pc": 511197,
+    "stop": 511205
+  },
+  {
+    "hex": "ffc921ca",
+    "name": "w32-dectrue-op21-form0",
+    "off": "    // 0x7ccdd: DEC ECX\n    cset w2, cs\n    subs w21, w21, #1\n    rmif x2, #63, #2\n    // 0x7ccdf: AND EDX, ECX\n    ands w22, w22, w21\n    cfinv\n",
+    "on": "    // 0x7ccdd: DEC ECX\n    sub w21, w21, #1\n    // 0x7ccdf: AND EDX, ECX\n    ands w22, w22, w21\n    cfinv\n",
+    "pc": 511197,
+    "stop": 511201
+  },
+  {
+    "hex": "ffc921c9",
+    "name": "w32-dectrue-op21-form1",
+    "off": "    // 0x7ccdd: DEC ECX\n    cset w2, cs\n    subs w21, w21, #1\n    rmif x2, #63, #2\n    // 0x7ccdf: AND ECX, ECX\n    ands w21, w21, w21\n    cfinv\n",
+    "on": "    // 0x7ccdd: DEC ECX\n    sub w21, w21, #1\n    // 0x7ccdf: AND ECX, ECX\n    ands w21, w21, w21\n    cfinv\n",
+    "pc": 511197,
+    "stop": 511201
+  },
+  {
+    "hex": "ffc983e27f",
+    "name": "w32-dectrue-op21-form2",
+    "off": "    // 0x7ccdd: DEC ECX\n    cset w2, cs\n    subs w21, w21, #1\n    rmif x2, #63, #2\n    // 0x7ccdf: AND EDX, 0x7f\n    mov w16, #0x7f\n    ands w22, w22, w16\n    cfinv\n",
+    "on": "    // 0x7ccdd: DEC ECX\n    sub w21, w21, #1\n    // 0x7ccdf: AND EDX, 0x7f\n    mov w16, #0x7f\n    ands w22, w22, w16\n    cfinv\n",
+    "pc": 511197,
+    "stop": 511202
+  },
+  {
+    "hex": "ffc909ca",
+    "name": "w32-dectrue-op9-form0",
+    "off": "    // 0x7ccdd: DEC ECX\n    cset w2, cs\n    subs w21, w21, #1\n    rmif x2, #63, #2\n    // 0x7ccdf: OR EDX, ECX\n    orr w22, w22, w21\n    tst w22, w22\n    cfinv\n",
+    "on": "    // 0x7ccdd: DEC ECX\n    sub w21, w21, #1\n    // 0x7ccdf: OR EDX, ECX\n    orr w22, w22, w21\n    tst w22, w22\n    cfinv\n",
+    "pc": 511197,
+    "stop": 511201
+  },
+  {
+    "hex": "ffc909c9",
+    "name": "w32-dectrue-op9-form1",
+    "off": "    // 0x7ccdd: DEC ECX\n    cset w2, cs\n    subs w21, w21, #1\n    rmif x2, #63, #2\n    // 0x7ccdf: OR ECX, ECX\n    orr w21, w21, w21\n    tst w21, w21\n    cfinv\n",
+    "on": "    // 0x7ccdd: DEC ECX\n    sub w21, w21, #1\n    // 0x7ccdf: OR ECX, ECX\n    orr w21, w21, w21\n    tst w21, w21\n    cfinv\n",
+    "pc": 511197,
+    "stop": 511201
+  },
+  {
+    "hex": "ffc983ca7f",
+    "name": "w32-dectrue-op9-form2",
+    "off": "    // 0x7ccdd: DEC ECX\n    cset w2, cs\n    subs w21, w21, #1\n    rmif x2, #63, #2\n    // 0x7ccdf: OR EDX, 0x7f\n    mov w16, #0x7f\n    orr w22, w22, w16\n    tst w22, w22\n    cfinv\n",
+    "on": "    // 0x7ccdd: DEC ECX\n    sub w21, w21, #1\n    // 0x7ccdf: OR EDX, 0x7f\n    mov w16, #0x7f\n    orr w22, w22, w16\n    tst w22, w22\n    cfinv\n",
+    "pc": 511197,
+    "stop": 511202
+  },
+  {
+    "hex": "ffc931ca",
+    "name": "w32-dectrue-op31-form0",
+    "off": "    // 0x7ccdd: DEC ECX\n    cset w2, cs\n    subs w21, w21, #1\n    rmif x2, #63, #2\n    // 0x7ccdf: XOR EDX, ECX\n    eor w22, w22, w21\n    tst w22, w22\n    cfinv\n",
+    "on": "    // 0x7ccdd: DEC ECX\n    sub w21, w21, #1\n    // 0x7ccdf: XOR EDX, ECX\n    eor w22, w22, w21\n    tst w22, w22\n    cfinv\n",
+    "pc": 511197,
+    "stop": 511201
+  },
+  {
+    "hex": "ffc931c9",
+    "name": "w32-dectrue-op31-form1",
+    "off": "    // 0x7ccdd: DEC ECX\n    cset w2, cs\n    subs w21, w21, #1\n    rmif x2, #63, #2\n    // 0x7ccdf: XOR ECX, ECX\n    eor w21, w21, w21\n    tst w21, w21\n    cfinv\n",
+    "on": "    // 0x7ccdd: DEC ECX\n    sub w21, w21, #1\n    // 0x7ccdf: XOR ECX, ECX\n    eor w21, w21, w21\n    tst w21, w21\n    cfinv\n",
+    "pc": 511197,
+    "stop": 511201
+  },
+  {
+    "hex": "ffc983f27f",
+    "name": "w32-dectrue-op31-form2",
+    "off": "    // 0x7ccdd: DEC ECX\n    cset w2, cs\n    subs w21, w21, #1\n    rmif x2, #63, #2\n    // 0x7ccdf: XOR EDX, 0x7f\n    mov w16, #0x7f\n    eor w22, w22, w16\n    tst w22, w22\n    cfinv\n",
+    "on": "    // 0x7ccdd: DEC ECX\n    sub w21, w21, #1\n    // 0x7ccdf: XOR EDX, 0x7f\n    mov w16, #0x7f\n    eor w22, w22, w16\n    tst w22, w22\n    cfinv\n",
+    "pc": 511197,
+    "stop": 511202
+  },
+  {
+    "hex": "48ffc14801ca",
+    "name": "w64-decfalse-op1-form0",
+    "off": "    // 0x7d039: INC RCX\n    cset w2, cs\n    adds x21, x21, #1\n    rmif x2, #63, #2\n    // 0x7d03c: ADD RDX, RCX\n    adds x22, x22, x21\n    cfinv\n",
+    "on": "    // 0x7d039: INC RCX\n    add x21, x21, #1\n    // 0x7d03c: ADD RDX, RCX\n    adds x22, x22, x21\n    cfinv\n",
+    "pc": 512057,
+    "stop": 512063
+  },
+  {
+    "hex": "48ffc14801c9",
+    "name": "w64-decfalse-op1-form1",
+    "off": "    // 0x7d039: INC RCX\n    cset w2, cs\n    adds x21, x21, #1\n    rmif x2, #63, #2\n    // 0x7d03c: ADD RCX, RCX\n    adds x21, x21, x21\n    cfinv\n",
+    "on": "    // 0x7d039: INC RCX\n    add x21, x21, #1\n    // 0x7d03c: ADD RCX, RCX\n    adds x21, x21, x21\n    cfinv\n",
+    "pc": 512057,
+    "stop": 512063
+  },
+  {
+    "hex": "48ffc14883c27f",
+    "name": "w64-decfalse-op1-form2",
+    "off": "    // 0x7d039: INC RCX\n    cset w2, cs\n    adds x21, x21, #1\n    rmif x2, #63, #2\n    // 0x7d03c: ADD RDX, 0x7f\n    adds x22, x22, #127\n    cfinv\n",
+    "on": "    // 0x7d039: INC RCX\n    add x21, x21, #1\n    // 0x7d03c: ADD RDX, 0x7f\n    adds x22, x22, #127\n    cfinv\n",
+    "pc": 512057,
+    "stop": 512064
+  },
+  {
+    "hex": "48ffc14829ca",
+    "name": "w64-decfalse-op29-form0",
+    "off": "    // 0x7d039: INC RCX\n    cset w2, cs\n    adds x21, x21, #1\n    rmif x2, #63, #2\n    // 0x7d03c: SUB RDX, RCX\n    subs x22, x22, x21\n",
+    "on": "    // 0x7d039: INC RCX\n    add x21, x21, #1\n    // 0x7d03c: SUB RDX, RCX\n    subs x22, x22, x21\n",
+    "pc": 512057,
+    "stop": 512063
+  },
+  {
+    "hex": "48ffc14829c9",
+    "name": "w64-decfalse-op29-form1",
+    "off": "    // 0x7d039: INC RCX\n    cset w2, cs\n    adds x21, x21, #1\n    rmif x2, #63, #2\n    // 0x7d03c: SUB RCX, RCX\n    subs x21, x21, x21\n",
+    "on": "    // 0x7d039: INC RCX\n    add x21, x21, #1\n    // 0x7d03c: SUB RCX, RCX\n    subs x21, x21, x21\n",
+    "pc": 512057,
+    "stop": 512063
+  },
+  {
+    "hex": "48ffc14883ea7f",
+    "name": "w64-decfalse-op29-form2",
+    "off": "    // 0x7d039: INC RCX\n    cset w2, cs\n    adds x21, x21, #1\n    rmif x2, #63, #2\n    // 0x7d03c: SUB RDX, 0x7f\n    subs x22, x22, #127\n",
+    "on": "    // 0x7d039: INC RCX\n    add x21, x21, #1\n    // 0x7d03c: SUB RDX, 0x7f\n    subs x22, x22, #127\n",
+    "pc": 512057,
+    "stop": 512064
+  },
+  {
+    "hex": "48ffc14839ca",
+    "name": "w64-decfalse-op39-form0",
+    "off": "    // 0x7d039: INC RCX\n    cset w2, cs\n    adds x21, x21, #1\n    rmif x2, #63, #2\n    // 0x7d03c: CMP RDX, RCX\n    cmp x22, x21\n",
+    "on": "    // 0x7d039: INC RCX\n    add x21, x21, #1\n    // 0x7d03c: CMP RDX, RCX\n    cmp x22, x21\n",
+    "pc": 512057,
+    "stop": 512063
+  },
+  {
+    "hex": "48ffc14839c9",
+    "name": "w64-decfalse-op39-form1",
+    "off": "    // 0x7d039: INC RCX\n    cset w2, cs\n    adds x21, x21, #1\n    rmif x2, #63, #2\n    // 0x7d03c: CMP RCX, RCX\n    cmp x21, x21\n",
+    "on": "    // 0x7d039: INC RCX\n    add x21, x21, #1\n    // 0x7d03c: CMP RCX, RCX\n    cmp x21, x21\n",
+    "pc": 512057,
+    "stop": 512063
+  },
+  {
+    "hex": "48ffc14883fa7f",
+    "name": "w64-decfalse-op39-form2",
+    "off": "    // 0x7d039: INC RCX\n    cset w2, cs\n    adds x21, x21, #1\n    rmif x2, #63, #2\n    // 0x7d03c: CMP RDX, 0x7f\n    cmp x22, #127\n",
+    "on": "    // 0x7d039: INC RCX\n    add x21, x21, #1\n    // 0x7d03c: CMP RDX, 0x7f\n    cmp x22, #127\n",
+    "pc": 512057,
+    "stop": 512064
+  },
+  {
+    "hex": "48ffc14885ca",
+    "name": "w64-decfalse-op85-form0",
+    "off": "    // 0x7d039: INC RCX\n    cset w2, cs\n    adds x21, x21, #1\n    rmif x2, #63, #2\n    // 0x7d03c: TEST RDX, RCX\n    tst x22, x21\n    cfinv\n",
+    "on": "    // 0x7d039: INC RCX\n    add x21, x21, #1\n    // 0x7d03c: TEST RDX, RCX\n    tst x22, x21\n    cfinv\n",
+    "pc": 512057,
+    "stop": 512063
+  },
+  {
+    "hex": "48ffc14885c9",
+    "name": "w64-decfalse-op85-form1",
+    "off": "    // 0x7d039: INC RCX\n    cset w2, cs\n    adds x21, x21, #1\n    rmif x2, #63, #2\n    // 0x7d03c: TEST RCX, RCX\n    tst x21, x21\n    cfinv\n",
+    "on": "    // 0x7d039: INC RCX\n    add x21, x21, #1\n    // 0x7d03c: TEST RCX, RCX\n    tst x21, x21\n    cfinv\n",
+    "pc": 512057,
+    "stop": 512063
+  },
+  {
+    "hex": "48ffc148f7c2ffffff7f",
+    "name": "w64-decfalse-op85-form2",
+    "off": "    // 0x7d039: INC RCX\n    cset w2, cs\n    adds x21, x21, #1\n    rmif x2, #63, #2\n    // 0x7d03c: TEST RDX, 0x7fffffff\n    movz x16, #0xffff, lsl #0\n    movk x16, #0x7fff, lsl #16\n    tst x22, x16\n    cfinv\n",
+    "on": "    // 0x7d039: INC RCX\n    add x21, x21, #1\n    // 0x7d03c: TEST RDX, 0x7fffffff\n    movz x16, #0xffff, lsl #0\n    movk x16, #0x7fff, lsl #16\n    tst x22, x16\n    cfinv\n",
+    "pc": 512057,
+    "stop": 512067
+  },
+  {
+    "hex": "48ffc14821ca",
+    "name": "w64-decfalse-op21-form0",
+    "off": "    // 0x7d039: INC RCX\n    cset w2, cs\n    adds x21, x21, #1\n    rmif x2, #63, #2\n    // 0x7d03c: AND RDX, RCX\n    ands x22, x22, x21\n    cfinv\n",
+    "on": "    // 0x7d039: INC RCX\n    add x21, x21, #1\n    // 0x7d03c: AND RDX, RCX\n    ands x22, x22, x21\n    cfinv\n",
+    "pc": 512057,
+    "stop": 512063
+  },
+  {
+    "hex": "48ffc14821c9",
+    "name": "w64-decfalse-op21-form1",
+    "off": "    // 0x7d039: INC RCX\n    cset w2, cs\n    adds x21, x21, #1\n    rmif x2, #63, #2\n    // 0x7d03c: AND RCX, RCX\n    ands x21, x21, x21\n    cfinv\n",
+    "on": "    // 0x7d039: INC RCX\n    add x21, x21, #1\n    // 0x7d03c: AND RCX, RCX\n    ands x21, x21, x21\n    cfinv\n",
+    "pc": 512057,
+    "stop": 512063
+  },
+  {
+    "hex": "48ffc14883e27f",
+    "name": "w64-decfalse-op21-form2",
+    "off": "    // 0x7d039: INC RCX\n    cset w2, cs\n    adds x21, x21, #1\n    rmif x2, #63, #2\n    // 0x7d03c: AND RDX, 0x7f\n    movz x16, #0x7f\n    ands x22, x22, x16\n    cfinv\n",
+    "on": "    // 0x7d039: INC RCX\n    add x21, x21, #1\n    // 0x7d03c: AND RDX, 0x7f\n    movz x16, #0x7f\n    ands x22, x22, x16\n    cfinv\n",
+    "pc": 512057,
+    "stop": 512064
+  },
+  {
+    "hex": "48ffc14809ca",
+    "name": "w64-decfalse-op9-form0",
+    "off": "    // 0x7d039: INC RCX\n    cset w2, cs\n    adds x21, x21, #1\n    rmif x2, #63, #2\n    // 0x7d03c: OR RDX, RCX\n    orr x22, x22, x21\n    tst x22, x22\n    cfinv\n",
+    "on": "    // 0x7d039: INC RCX\n    add x21, x21, #1\n    // 0x7d03c: OR RDX, RCX\n    orr x22, x22, x21\n    tst x22, x22\n    cfinv\n",
+    "pc": 512057,
+    "stop": 512063
+  },
+  {
+    "hex": "48ffc14809c9",
+    "name": "w64-decfalse-op9-form1",
+    "off": "    // 0x7d039: INC RCX\n    cset w2, cs\n    adds x21, x21, #1\n    rmif x2, #63, #2\n    // 0x7d03c: OR RCX, RCX\n    orr x21, x21, x21\n    tst x21, x21\n    cfinv\n",
+    "on": "    // 0x7d039: INC RCX\n    add x21, x21, #1\n    // 0x7d03c: OR RCX, RCX\n    orr x21, x21, x21\n    tst x21, x21\n    cfinv\n",
+    "pc": 512057,
+    "stop": 512063
+  },
+  {
+    "hex": "48ffc14883ca7f",
+    "name": "w64-decfalse-op9-form2",
+    "off": "    // 0x7d039: INC RCX\n    cset w2, cs\n    adds x21, x21, #1\n    rmif x2, #63, #2\n    // 0x7d03c: OR RDX, 0x7f\n    movz x16, #0x7f\n    orr x22, x22, x16\n    tst x22, x22\n    cfinv\n",
+    "on": "    // 0x7d039: INC RCX\n    add x21, x21, #1\n    // 0x7d03c: OR RDX, 0x7f\n    movz x16, #0x7f\n    orr x22, x22, x16\n    tst x22, x22\n    cfinv\n",
+    "pc": 512057,
+    "stop": 512064
+  },
+  {
+    "hex": "48ffc14831ca",
+    "name": "w64-decfalse-op31-form0",
+    "off": "    // 0x7d039: INC RCX\n    cset w2, cs\n    adds x21, x21, #1\n    rmif x2, #63, #2\n    // 0x7d03c: XOR RDX, RCX\n    eor x22, x22, x21\n    tst x22, x22\n    cfinv\n",
+    "on": "    // 0x7d039: INC RCX\n    add x21, x21, #1\n    // 0x7d03c: XOR RDX, RCX\n    eor x22, x22, x21\n    tst x22, x22\n    cfinv\n",
+    "pc": 512057,
+    "stop": 512063
+  },
+  {
+    "hex": "48ffc14831c9",
+    "name": "w64-decfalse-op31-form1",
+    "off": "    // 0x7d039: INC RCX\n    cset w2, cs\n    adds x21, x21, #1\n    rmif x2, #63, #2\n    // 0x7d03c: XOR RCX, RCX\n    eor x21, x21, x21\n    tst x21, x21\n    cfinv\n",
+    "on": "    // 0x7d039: INC RCX\n    add x21, x21, #1\n    // 0x7d03c: XOR RCX, RCX\n    eor x21, x21, x21\n    tst x21, x21\n    cfinv\n",
+    "pc": 512057,
+    "stop": 512063
+  },
+  {
+    "hex": "48ffc14883f27f",
+    "name": "w64-decfalse-op31-form2",
+    "off": "    // 0x7d039: INC RCX\n    cset w2, cs\n    adds x21, x21, #1\n    rmif x2, #63, #2\n    // 0x7d03c: XOR RDX, 0x7f\n    movz x16, #0x7f\n    eor x22, x22, x16\n    tst x22, x22\n    cfinv\n",
+    "on": "    // 0x7d039: INC RCX\n    add x21, x21, #1\n    // 0x7d03c: XOR RDX, 0x7f\n    movz x16, #0x7f\n    eor x22, x22, x16\n    tst x22, x22\n    cfinv\n",
+    "pc": 512057,
+    "stop": 512064
+  },
+  {
+    "hex": "48ffc94801ca",
+    "name": "w64-dectrue-op1-form0",
+    "off": "    // 0x7d039: DEC RCX\n    cset w2, cs\n    subs x21, x21, #1\n    rmif x2, #63, #2\n    // 0x7d03c: ADD RDX, RCX\n    adds x22, x22, x21\n    cfinv\n",
+    "on": "    // 0x7d039: DEC RCX\n    sub x21, x21, #1\n    // 0x7d03c: ADD RDX, RCX\n    adds x22, x22, x21\n    cfinv\n",
+    "pc": 512057,
+    "stop": 512063
+  },
+  {
+    "hex": "48ffc94801c9",
+    "name": "w64-dectrue-op1-form1",
+    "off": "    // 0x7d039: DEC RCX\n    cset w2, cs\n    subs x21, x21, #1\n    rmif x2, #63, #2\n    // 0x7d03c: ADD RCX, RCX\n    adds x21, x21, x21\n    cfinv\n",
+    "on": "    // 0x7d039: DEC RCX\n    sub x21, x21, #1\n    // 0x7d03c: ADD RCX, RCX\n    adds x21, x21, x21\n    cfinv\n",
+    "pc": 512057,
+    "stop": 512063
+  },
+  {
+    "hex": "48ffc94883c27f",
+    "name": "w64-dectrue-op1-form2",
+    "off": "    // 0x7d039: DEC RCX\n    cset w2, cs\n    subs x21, x21, #1\n    rmif x2, #63, #2\n    // 0x7d03c: ADD RDX, 0x7f\n    adds x22, x22, #127\n    cfinv\n",
+    "on": "    // 0x7d039: DEC RCX\n    sub x21, x21, #1\n    // 0x7d03c: ADD RDX, 0x7f\n    adds x22, x22, #127\n    cfinv\n",
+    "pc": 512057,
+    "stop": 512064
+  },
+  {
+    "hex": "48ffc94829ca",
+    "name": "w64-dectrue-op29-form0",
+    "off": "    // 0x7d039: DEC RCX\n    cset w2, cs\n    subs x21, x21, #1\n    rmif x2, #63, #2\n    // 0x7d03c: SUB RDX, RCX\n    subs x22, x22, x21\n",
+    "on": "    // 0x7d039: DEC RCX\n    sub x21, x21, #1\n    // 0x7d03c: SUB RDX, RCX\n    subs x22, x22, x21\n",
+    "pc": 512057,
+    "stop": 512063
+  },
+  {
+    "hex": "48ffc94829c9",
+    "name": "w64-dectrue-op29-form1",
+    "off": "    // 0x7d039: DEC RCX\n    cset w2, cs\n    subs x21, x21, #1\n    rmif x2, #63, #2\n    // 0x7d03c: SUB RCX, RCX\n    subs x21, x21, x21\n",
+    "on": "    // 0x7d039: DEC RCX\n    sub x21, x21, #1\n    // 0x7d03c: SUB RCX, RCX\n    subs x21, x21, x21\n",
+    "pc": 512057,
+    "stop": 512063
+  },
+  {
+    "hex": "48ffc94883ea7f",
+    "name": "w64-dectrue-op29-form2",
+    "off": "    // 0x7d039: DEC RCX\n    cset w2, cs\n    subs x21, x21, #1\n    rmif x2, #63, #2\n    // 0x7d03c: SUB RDX, 0x7f\n    subs x22, x22, #127\n",
+    "on": "    // 0x7d039: DEC RCX\n    sub x21, x21, #1\n    // 0x7d03c: SUB RDX, 0x7f\n    subs x22, x22, #127\n",
+    "pc": 512057,
+    "stop": 512064
+  },
+  {
+    "hex": "48ffc94839ca",
+    "name": "w64-dectrue-op39-form0",
+    "off": "    // 0x7d039: DEC RCX\n    cset w2, cs\n    subs x21, x21, #1\n    rmif x2, #63, #2\n    // 0x7d03c: CMP RDX, RCX\n    cmp x22, x21\n",
+    "on": "    // 0x7d039: DEC RCX\n    sub x21, x21, #1\n    // 0x7d03c: CMP RDX, RCX\n    cmp x22, x21\n",
+    "pc": 512057,
+    "stop": 512063
+  },
+  {
+    "hex": "48ffc94839c9",
+    "name": "w64-dectrue-op39-form1",
+    "off": "    // 0x7d039: DEC RCX\n    cset w2, cs\n    subs x21, x21, #1\n    rmif x2, #63, #2\n    // 0x7d03c: CMP RCX, RCX\n    cmp x21, x21\n",
+    "on": "    // 0x7d039: DEC RCX\n    sub x21, x21, #1\n    // 0x7d03c: CMP RCX, RCX\n    cmp x21, x21\n",
+    "pc": 512057,
+    "stop": 512063
+  },
+  {
+    "hex": "48ffc94883fa7f",
+    "name": "w64-dectrue-op39-form2",
+    "off": "    // 0x7d039: DEC RCX\n    cset w2, cs\n    subs x21, x21, #1\n    rmif x2, #63, #2\n    // 0x7d03c: CMP RDX, 0x7f\n    cmp x22, #127\n",
+    "on": "    // 0x7d039: DEC RCX\n    sub x21, x21, #1\n    // 0x7d03c: CMP RDX, 0x7f\n    cmp x22, #127\n",
+    "pc": 512057,
+    "stop": 512064
+  },
+  {
+    "hex": "48ffc94885ca",
+    "name": "w64-dectrue-op85-form0",
+    "off": "    // 0x7d039: DEC RCX\n    cset w2, cs\n    subs x21, x21, #1\n    rmif x2, #63, #2\n    // 0x7d03c: TEST RDX, RCX\n    tst x22, x21\n    cfinv\n",
+    "on": "    // 0x7d039: DEC RCX\n    sub x21, x21, #1\n    // 0x7d03c: TEST RDX, RCX\n    tst x22, x21\n    cfinv\n",
+    "pc": 512057,
+    "stop": 512063
+  },
+  {
+    "hex": "48ffc94885c9",
+    "name": "w64-dectrue-op85-form1",
+    "off": "    // 0x7d039: DEC RCX\n    cset w2, cs\n    subs x21, x21, #1\n    rmif x2, #63, #2\n    // 0x7d03c: TEST RCX, RCX\n    tst x21, x21\n    cfinv\n",
+    "on": "    // 0x7d039: DEC RCX\n    sub x21, x21, #1\n    // 0x7d03c: TEST RCX, RCX\n    tst x21, x21\n    cfinv\n",
+    "pc": 512057,
+    "stop": 512063
+  },
+  {
+    "hex": "48ffc948f7c2ffffff7f",
+    "name": "w64-dectrue-op85-form2",
+    "off": "    // 0x7d039: DEC RCX\n    cset w2, cs\n    subs x21, x21, #1\n    rmif x2, #63, #2\n    // 0x7d03c: TEST RDX, 0x7fffffff\n    movz x16, #0xffff, lsl #0\n    movk x16, #0x7fff, lsl #16\n    tst x22, x16\n    cfinv\n",
+    "on": "    // 0x7d039: DEC RCX\n    sub x21, x21, #1\n    // 0x7d03c: TEST RDX, 0x7fffffff\n    movz x16, #0xffff, lsl #0\n    movk x16, #0x7fff, lsl #16\n    tst x22, x16\n    cfinv\n",
+    "pc": 512057,
+    "stop": 512067
+  },
+  {
+    "hex": "48ffc94821ca",
+    "name": "w64-dectrue-op21-form0",
+    "off": "    // 0x7d039: DEC RCX\n    cset w2, cs\n    subs x21, x21, #1\n    rmif x2, #63, #2\n    // 0x7d03c: AND RDX, RCX\n    ands x22, x22, x21\n    cfinv\n",
+    "on": "    // 0x7d039: DEC RCX\n    sub x21, x21, #1\n    // 0x7d03c: AND RDX, RCX\n    ands x22, x22, x21\n    cfinv\n",
+    "pc": 512057,
+    "stop": 512063
+  },
+  {
+    "hex": "48ffc94821c9",
+    "name": "w64-dectrue-op21-form1",
+    "off": "    // 0x7d039: DEC RCX\n    cset w2, cs\n    subs x21, x21, #1\n    rmif x2, #63, #2\n    // 0x7d03c: AND RCX, RCX\n    ands x21, x21, x21\n    cfinv\n",
+    "on": "    // 0x7d039: DEC RCX\n    sub x21, x21, #1\n    // 0x7d03c: AND RCX, RCX\n    ands x21, x21, x21\n    cfinv\n",
+    "pc": 512057,
+    "stop": 512063
+  },
+  {
+    "hex": "48ffc94883e27f",
+    "name": "w64-dectrue-op21-form2",
+    "off": "    // 0x7d039: DEC RCX\n    cset w2, cs\n    subs x21, x21, #1\n    rmif x2, #63, #2\n    // 0x7d03c: AND RDX, 0x7f\n    movz x16, #0x7f\n    ands x22, x22, x16\n    cfinv\n",
+    "on": "    // 0x7d039: DEC RCX\n    sub x21, x21, #1\n    // 0x7d03c: AND RDX, 0x7f\n    movz x16, #0x7f\n    ands x22, x22, x16\n    cfinv\n",
+    "pc": 512057,
+    "stop": 512064
+  },
+  {
+    "hex": "48ffc94809ca",
+    "name": "w64-dectrue-op9-form0",
+    "off": "    // 0x7d039: DEC RCX\n    cset w2, cs\n    subs x21, x21, #1\n    rmif x2, #63, #2\n    // 0x7d03c: OR RDX, RCX\n    orr x22, x22, x21\n    tst x22, x22\n    cfinv\n",
+    "on": "    // 0x7d039: DEC RCX\n    sub x21, x21, #1\n    // 0x7d03c: OR RDX, RCX\n    orr x22, x22, x21\n    tst x22, x22\n    cfinv\n",
+    "pc": 512057,
+    "stop": 512063
+  },
+  {
+    "hex": "48ffc94809c9",
+    "name": "w64-dectrue-op9-form1",
+    "off": "    // 0x7d039: DEC RCX\n    cset w2, cs\n    subs x21, x21, #1\n    rmif x2, #63, #2\n    // 0x7d03c: OR RCX, RCX\n    orr x21, x21, x21\n    tst x21, x21\n    cfinv\n",
+    "on": "    // 0x7d039: DEC RCX\n    sub x21, x21, #1\n    // 0x7d03c: OR RCX, RCX\n    orr x21, x21, x21\n    tst x21, x21\n    cfinv\n",
+    "pc": 512057,
+    "stop": 512063
+  },
+  {
+    "hex": "48ffc94883ca7f",
+    "name": "w64-dectrue-op9-form2",
+    "off": "    // 0x7d039: DEC RCX\n    cset w2, cs\n    subs x21, x21, #1\n    rmif x2, #63, #2\n    // 0x7d03c: OR RDX, 0x7f\n    movz x16, #0x7f\n    orr x22, x22, x16\n    tst x22, x22\n    cfinv\n",
+    "on": "    // 0x7d039: DEC RCX\n    sub x21, x21, #1\n    // 0x7d03c: OR RDX, 0x7f\n    movz x16, #0x7f\n    orr x22, x22, x16\n    tst x22, x22\n    cfinv\n",
+    "pc": 512057,
+    "stop": 512064
+  },
+  {
+    "hex": "48ffc94831ca",
+    "name": "w64-dectrue-op31-form0",
+    "off": "    // 0x7d039: DEC RCX\n    cset w2, cs\n    subs x21, x21, #1\n    rmif x2, #63, #2\n    // 0x7d03c: XOR RDX, RCX\n    eor x22, x22, x21\n    tst x22, x22\n    cfinv\n",
+    "on": "    // 0x7d039: DEC RCX\n    sub x21, x21, #1\n    // 0x7d03c: XOR RDX, RCX\n    eor x22, x22, x21\n    tst x22, x22\n    cfinv\n",
+    "pc": 512057,
+    "stop": 512063
+  },
+  {
+    "hex": "48ffc94831c9",
+    "name": "w64-dectrue-op31-form1",
+    "off": "    // 0x7d039: DEC RCX\n    cset w2, cs\n    subs x21, x21, #1\n    rmif x2, #63, #2\n    // 0x7d03c: XOR RCX, RCX\n    eor x21, x21, x21\n    tst x21, x21\n    cfinv\n",
+    "on": "    // 0x7d039: DEC RCX\n    sub x21, x21, #1\n    // 0x7d03c: XOR RCX, RCX\n    eor x21, x21, x21\n    tst x21, x21\n    cfinv\n",
+    "pc": 512057,
+    "stop": 512063
+  },
+  {
+    "hex": "48ffc94883f27f",
+    "name": "w64-dectrue-op31-form2",
+    "off": "    // 0x7d039: DEC RCX\n    cset w2, cs\n    subs x21, x21, #1\n    rmif x2, #63, #2\n    // 0x7d03c: XOR RDX, 0x7f\n    movz x16, #0x7f\n    eor x22, x22, x16\n    tst x22, x22\n    cfinv\n",
+    "on": "    // 0x7d039: DEC RCX\n    sub x21, x21, #1\n    // 0x7d03c: XOR RDX, 0x7f\n    movz x16, #0x7f\n    eor x22, x22, x16\n    tst x22, x22\n    cfinv\n",
+    "pc": 512057,
+    "stop": 512064
+  }
+]

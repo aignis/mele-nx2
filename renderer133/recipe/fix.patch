@@ -1,0 +1,32 @@
+--- a/t196_buffer_diag.cpp
++++ b/t196_buffer_diag.cpp
+@@ -237,7 +237,11 @@
+ }
+ 
+ extern "C" size_t lift_terminal_gpu_snapshot(char* output,size_t capacity){
+- const auto b=T514::Capture();const auto m=T198::Capture();
++ if(T514::budget_lock.test_and_set(std::memory_order_acquire))
++  return TerminalGPU::Unavailable(output,capacity);
++ const auto b=T514::budget;
++ T514::budget_lock.clear(std::memory_order_release);
++ const auto m=T198::Capture();
+  TerminalGPU::Values v{b.total_limit,b.host_visible_limit,b.total_committed,b.host_visible_committed,b.rejected,b.accounting_errors,m.live,m.peak,m.returned,m.errors,b.initialized,T8::Diag::Get(T8_DIAG_GC)};
+  return TerminalGPU::Format(output,capacity,v);
+ }
+--- a/terminal_gpu.h
++++ b/terminal_gpu.h
+@@ -36,6 +36,14 @@
+ }
+ 
+ namespace TerminalGPU {
++// Contention is not an empty budget: omit all numerical samples.
++inline size_t Unavailable(char* out,size_t capacity){
++ if(!out || !capacity)return 0;
++ int n=snprintf(out,capacity,"gpu_valid=0 gpu_state=unavailable reason=budget_contended truncated=0");
++ if(n<0){out[0]=0;return 0;}
++ if(size_t(n)>=capacity){constexpr char suffix[]=" truncated=1";if(capacity>sizeof suffix)std::memcpy(out+capacity-sizeof suffix,suffix,sizeof suffix);return capacity-1;}
++ return size_t(n);
++}
+ struct Values {uint64_t total_limit{},host_limit{},total{},host{},rejected{},accounting_errors{},live{},peak{},returned{},tracking_errors{};unsigned valid{},mode{};};
+ inline size_t Format(char* out,size_t capacity,const Values& v){
+  if(!capacity || !out)return 0;

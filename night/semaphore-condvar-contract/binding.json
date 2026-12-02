@@ -1,0 +1,19 @@
+{
+  "object": {
+    "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/lift_threads.o",
+    "sha256": "fcf3a473ab9ac3cdd49c538fd4f1d2942e2da02ef36dc9e7c658909492dca2b2",
+    "bytes": 376424
+  },
+  "object_hash_match": true,
+  "elf": "/mnt/v/masseffect/me1-sw2/out/night-20261201/I06-packed-cache/I06-packed-cache-ME1-nx2.elf",
+  "elf_sha256": "d738caca77c58bc799c0e45b60b26cf5edaae789afe226f6d84cae1a7faa5ae9",
+  "verification_sha256": "906abcf59804580eee2ffc0d6def5505e92fc7d7a3f4185dbaa18347ba1eb445",
+  "reference_commit": "dcbcc1bc2db2b521dc1c2a4ceeef293b4e28e707",
+  "source_hashes": {
+    "lift_threads.c": "a1563c394545a3e59ca41f9f6797c4bf2993b7e290d30a9c6092085419e4e340",
+    "lift_sync.c": "09add0e17213d9d026268da6033af56550ce618ec162399445a5ee4fe93dfcd1",
+    "lift_sync.h": "c5e2d23b543f8c186edd75a5435942336f47e604195fab8d6c857b95064de3ad"
+  },
+  "provenance": "Inherited object verified by hash; source reference corroborates semantics, no compile receipt establishing source->object",
+  "map_hits": 5
+}

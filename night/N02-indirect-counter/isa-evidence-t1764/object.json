@@ -1,0 +1,11 @@
+{
+  "decoded_words": 80,
+  "executable_sections": [
+    "Disassembly of section .text.recomp_lookup_guest:"
+  ],
+  "mode": "full llvm-objdump -d; no symbol/address filter",
+  "elf": "/tmp/me1-build/t1763-N02/dispatch_gen.o",
+  "prohibited": [],
+  "observed_sme_sve": [],
+  "note": "Compare guarded libgcc and unwinder cntd instructions against accepted 08; five unwinder cntd have no proven guard."
+}

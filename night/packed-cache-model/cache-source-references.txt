@@ -1,0 +1,9 @@
+runtime/bare/dispatch_guest.S:26:    .global recomp_indirect_cache
+runtime/bare/dispatch_guest.S:27:    .hidden recomp_indirect_cache
+runtime/bare/dispatch_guest.S:28:    .type recomp_indirect_cache, %object
+runtime/bare/dispatch_guest.S:29:recomp_indirect_cache:
+runtime/bare/dispatch_guest.S:33:    .size recomp_indirect_cache, .-recomp_indirect_cache
+runtime/bare/dispatch_guest.S:57:    adrp x1,recomp_indirect_cache
+runtime/bare/dispatch_guest.S:58:    add x1,x1,:lo12:recomp_indirect_cache
+runtime/bare/dispatch_guest.S:108:    adrp x4,recomp_indirect_cache
+runtime/bare/dispatch_guest.S:109:    add x4,x4,:lo12:recomp_indirect_cache

@@ -1,0 +1,21 @@
+{
+  "name": "sealed133-counter-1a",
+  "script": {
+    "local_path": "/mnt/v/masseffect/wt-e1-native-compose/scripts/t1761/patch.py",
+    "git_path": "scripts/t1761/patch.py"
+  },
+  "inputs": [
+    {
+      "local_path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/baseline.c"
+    }
+  ],
+  "outputs": [
+    "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/dispatch_gen_patched.c"
+  ],
+  "command": [
+    "/usr/bin/python3",
+    "/mnt/v/masseffect/wt-e1-native-compose/scripts/t1761/patch.py",
+    "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/baseline.c",
+    "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/dispatch_gen_patched.c"
+  ]
+}

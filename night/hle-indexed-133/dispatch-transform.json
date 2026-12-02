@@ -1,0 +1,22 @@
+{
+  "name": "sealed133-hle-index-dispatch",
+  "script": {
+    "local_path": "/mnt/v/masseffect/wt-e1-native-compose/scripts/t1768/patch.py",
+    "git_path": "scripts/t1768/patch.py"
+  },
+  "inputs": [
+    {
+      "local_path": "/home/icasula/e1-t1472-runtime-diagnostic/runtime/switch/source/lift_dispatch.c"
+    }
+  ],
+  "outputs": [
+    "/mnt/v/masseffect/me1-sw2/out/night-20261201/hle-indexed-133/dispatch.c"
+  ],
+  "command": [
+    "/usr/bin/python3",
+    "/mnt/v/masseffect/wt-e1-native-compose/scripts/t1768/patch.py",
+    "dispatch",
+    "/home/icasula/e1-t1472-runtime-diagnostic/runtime/switch/source/lift_dispatch.c",
+    "/mnt/v/masseffect/me1-sw2/out/night-20261201/hle-indexed-133/dispatch.c"
+  ]
+}

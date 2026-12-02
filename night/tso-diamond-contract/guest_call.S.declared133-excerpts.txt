@@ -1,0 +1,18 @@
+6: //   base guest base (x28), fs = guest FS (x27), gsp = guest RSP to run on
+7: // The lifted code owns x19-x28 and v0-v31, so everything AAPCS64 says the caller may keep
+17:     stp  x25, x26, [sp, #48]
+18:     stp  x27, x28, [sp, #64]
+29:     mov  x16, x0
+30:     mov  x28, x1
+37:     str  xzr, [x28, x26]
+38:     stp x16, x30, [sp, #-16]!
+40:     mov x4, x16
+41:     ldp x16, x30, [sp], #16
+43:     msr nzcv, x17
+44:     blr  x16
+45:     mrs x17, nzcv
+46:     stp x16, x30, [sp, #-16]!
+48:     mov x4, x16
+49:     ldp x16, x30, [sp], #16
+61:     ldp  x27, x28, [sp, #64]
+62:     ldp  x25, x26, [sp, #48]

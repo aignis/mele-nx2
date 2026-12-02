@@ -1,0 +1,1 @@
+drop-vulkan: /tmp/me1-build/t1743-blackbox-tests/source/forwarding.cpp:41: void check_frame(bool): Assertion `calls=="abcdefghij"' failed.

@@ -1,0 +1,25 @@
+dcbcc1bc2db2b521dc1c2a4ceeef293b4e28e707:tests/t106_bink_trace/results/spirv-validation.json:81:    "shader": "0x00000000d0b46c74_0.spv",
+dcbcc1bc2db2b521dc1c2a4ceeef293b4e28e707:tests/t445_light_origin/bindings.log:5:T445_CS hash=d0b46c74 special=0 write=0 addr=50c5a700 size=1152
+dcbcc1bc2db2b521dc1c2a4ceeef293b4e28e707:tests/t445_light_origin/bindings.log:6:T445_CS hash=d0b46c74 special=0 write=0 addr=7cb68000 size=8355840
+dcbcc1bc2db2b521dc1c2a4ceeef293b4e28e707:tests/t445_light_origin/bindings.log:7:T445_CS hash=d0b46c74 special=0 write=1 addr=7c370000 size=8355840
+dcbcc1bc2db2b521dc1c2a4ceeef293b4e28e707:tests/t445_light_origin/bindings.log:8:T445_CS hash=d0b46c74 special=0 write=0 addr=50c5ab80 size=1152
+dcbcc1bc2db2b521dc1c2a4ceeef293b4e28e707:tests/t445_light_origin/bindings.log:9:T445_CS hash=d0b46c74 special=0 write=0 addr=7acd0000 size=9437184
+dcbcc1bc2db2b521dc1c2a4ceeef293b4e28e707:tests/t445_light_origin/bindings.log:10:T445_CS hash=d0b46c74 special=0 write=1 addr=7a3d0000 size=9437184
+dcbcc1bc2db2b521dc1c2a4ceeef293b4e28e707:tests/t445_light_origin/bindings.log:35:T445_CS hash=d0b46c74 special=0 write=0 addr=50c89700 size=1152
+dcbcc1bc2db2b521dc1c2a4ceeef293b4e28e707:tests/t445_light_origin/bindings.log:36:T445_CS hash=d0b46c74 special=0 write=0 addr=7acd0000 size=9437184
+dcbcc1bc2db2b521dc1c2a4ceeef293b4e28e707:tests/t445_light_origin/bindings.log:37:T445_CS hash=d0b46c74 special=0 write=1 addr=7a3d0000 size=9437184
+dcbcc1bc2db2b521dc1c2a4ceeef293b4e28e707:tests/t445_light_origin/bindings.log:38:T445_CS hash=d0b46c74 special=0 write=0 addr=50c8ab00 size=1152
+dcbcc1bc2db2b521dc1c2a4ceeef293b4e28e707:tests/t445_light_origin/bindings.log:39:T445_CS hash=d0b46c74 special=0 write=0 addr=7acd0000 size=9437184
+dcbcc1bc2db2b521dc1c2a4ceeef293b4e28e707:tests/t445_light_origin/bindings.log:40:T445_CS hash=d0b46c74 special=0 write=1 addr=7a3d0000 size=9437184
+dcbcc1bc2db2b521dc1c2a4ceeef293b4e28e707:tests/t445_light_origin/bindings.log:45:T445_CS hash=d0b46c74 special=0 write=0 addr=50c8b880 size=1152
+dcbcc1bc2db2b521dc1c2a4ceeef293b4e28e707:tests/t445_light_origin/bindings.log:46:T445_CS hash=d0b46c74 special=0 write=0 addr=7cb68000 size=8355840
+dcbcc1bc2db2b521dc1c2a4ceeef293b4e28e707:tests/t445_light_origin/bindings.log:47:T445_CS hash=d0b46c74 special=0 write=1 addr=7c370000 size=8355840
+dcbcc1bc2db2b521dc1c2a4ceeef293b4e28e707:tests/t445_light_origin/bindings.log:48:T445_CS hash=d0b46c74 special=0 write=0 addr=50c8c840 size=1152
+dcbcc1bc2db2b521dc1c2a4ceeef293b4e28e707:tests/t445_light_origin/bindings.log:49:T445_CS hash=d0b46c74 special=0 write=0 addr=7e580000 size=1310720
+dcbcc1bc2db2b521dc1c2a4ceeef293b4e28e707:tests/t445_light_origin/bindings.log:50:T445_CS hash=d0b46c74 special=0 write=1 addr=7e440000 size=1310720
+dcbcc1bc2db2b521dc1c2a4ceeef293b4e28e707:tests/t445_light_origin/bindings.log:51:T445_CS hash=d0b46c74 special=0 write=0 addr=50c8cf80 size=1152
+dcbcc1bc2db2b521dc1c2a4ceeef293b4e28e707:tests/t445_light_origin/bindings.log:52:T445_CS hash=d0b46c74 special=0 write=0 addr=7e580000 size=1310720
+dcbcc1bc2db2b521dc1c2a4ceeef293b4e28e707:tests/t445_light_origin/bindings.log:53:T445_CS hash=d0b46c74 special=0 write=1 addr=7e440000 size=1310720
+dcbcc1bc2db2b521dc1c2a4ceeef293b4e28e707:tests/t445_light_origin/bindings.log:54:T445_CS hash=d0b46c74 special=0 write=0 addr=50c8d6c0 size=1152
+dcbcc1bc2db2b521dc1c2a4ceeef293b4e28e707:tests/t445_light_origin/bindings.log:55:T445_CS hash=d0b46c74 special=0 write=0 addr=7e580000 size=1310720
+dcbcc1bc2db2b521dc1c2a4ceeef293b4e28e707:tests/t445_light_origin/bindings.log:56:T445_CS hash=d0b46c74 special=0 write=1 addr=7e440000 size=1310720

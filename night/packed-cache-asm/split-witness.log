@@ -1,0 +1,1 @@
+EXACT_SPLIT_MUTANTS_REJECTED store=RA_KB read=RB_KA; deterministic instruction schedules, not physical stress

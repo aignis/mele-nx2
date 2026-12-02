@@ -1,0 +1,15 @@
+CPU132 begin bytes=67108864 iterations=1 cpu_only=1 vendor=4318 device=0 driver_version=109060098 device_name=Switch 2 GPU (NVK model 0x808) atom=64 deadline_s=45 hard_process_exit_s=55 hard_exit_code=124 incomplete_log_is_failure=1
+CPU132 type=0 flags=0x1 heap=0 heap_size=9496166400 heap_flags=0x1
+CPU132 type=1 flags=0x7 heap=0 heap_size=9496166400 heap_flags=0x1
+CPU132 type=2 flags=0xb heap=0 heap_size=9496166400 heap_flags=0x1
+CPU132 category=coherent type=1 flags=0x7 allocate_rc=0 bytes=67108864
+CPU132 category=coherent map_rc=0
+CPU132 category=coherent write_ns=8869696 read_ns=61497760 flush_ns=0 invalidate_ns=0 flush_rc=0 invalidate_rc=0 sync_called=0 write_check=1 read_check=1 validation_outside_timing=1 no_gpu_visibility_claim=1
+CPU132 category=host_cached_noncoherent type=2 flags=0xb allocate_rc=0 bytes=67108864
+CPU132 category=host_cached_noncoherent map_rc=0
+CPU132 category=host_cached_noncoherent write_ns=7213568 read_ns=7287648 flush_ns=2207168 invalidate_ns=2186656 flush_rc=0 invalidate_rc=0 sync_called=1 write_check=1 read_check=1 validation_outside_timing=1 no_gpu_visibility_claim=1
+CPU132 category=imported query_rc=0 pointer_bits=0x4 alignment=4096
+CPU132 category=imported type=2 flags=0xb allocate_rc=0 bytes=67108864
+CPU132 category=imported map_rc=0
+CPU132 category=imported write_ns=7350080 read_ns=7326016 flush_ns=2178496 invalidate_ns=2233536 flush_rc=0 invalidate_rc=0 sync_called=1 write_check=1 read_check=1 validation_outside_timing=1 no_gpu_visibility_claim=1
+CPU132 end ok=1 elapsed_ns=1878828352 no_guest=1

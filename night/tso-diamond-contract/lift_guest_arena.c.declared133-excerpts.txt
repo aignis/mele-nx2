@@ -1,0 +1,10 @@
+11:  * The arena is one block from that heap.  aligned_alloc(2 MiB, 3.5 GiB) returned ENOMEM on the console, so:
+12:  * malloc(size + 2 MiB) aligned by hand, then aligned_alloc with smaller alignments; if all fail, the sizes
+42:     const size_t want = (size_t)LIFT_GUEST_SIZE, align = 0x200000u;
+46:     g_arena_raw = malloc(want + align);
+49:     if (g_arena_raw) p = (void *)(((uintptr_t)g_arena_raw + align - 1) & ~(uintptr_t)(align - 1));
+51:         errno = 0; p = aligned_alloc(0x10000u, want);
+52:         printf("LIFT_ARENA_TRY aligned_alloc(64KiB, 0x%llx) -> %p errno=%d", (unsigned long long)want, p, errno);
+57:         errno = 0; p = aligned_alloc(align, want);
+58:         printf("LIFT_ARENA_TRY aligned_alloc(2MiB, 0x%llx) -> %p errno=%d", (unsigned long long)want, p, errno);
+84:     void *p = mmap(NULL, LIFT_GUEST_SIZE, PROT_READ | PROT_WRITE,

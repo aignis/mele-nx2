@@ -1,0 +1,132 @@
+{
+  "delivery": "out/night-20261201/fast-hle-tier2-recipe.json",
+  "task": "T1802",
+  "for": "Orquestador",
+  "status": "RESEARCH_COMPLETE_SINGLE_CONTRACT_PILOT_ONLY",
+  "conclusion": "Reuse existing lift_fast_memcmp only; source-level body equivalence established, production bridge/bank still required; do not enable all tier2.",
+  "antecedent": {
+    "registry": ".relevo/registro.md:1003",
+    "task": "T1228",
+    "commit": "9c6a5910adaf59d455ecd1d2800fe0c45c66bef2",
+    "correction": "This commit seals T1173 delivery; it does not introduce new tier2 bodies. Registry records prior memcmp/strlen/wcslen implementations; no reconstruction."
+  },
+  "base": {
+    "receipt": "out/133-savedata-names-prepared/receipt.json",
+    "map": "out/133-savedata-names-prepared/133-savedata-names-ME1.map",
+    "nro_sha256": "bdb64be6207ab7fb2566762072c8681e94cf1369e59353343dfcb673aa6d5bbe",
+    "objects": {
+      "lift_dispatch.o": {
+        "path": "/home/icasula/e2-t1582-compose133/runtime/switch/build-133-savedata-names-ME1/lift_dispatch.o",
+        "sha256": "056fcc88283b6d9b885f15fcaa5aebbd53d0240f27442f84b952c2cf8eefa437",
+        "matches_133_receipt": true
+      },
+      "lift_fast_libc.o": {
+        "path": "/home/icasula/e2-t1582-compose133/runtime/switch/build-133-savedata-names-ME1/lift_fast_libc.o",
+        "sha256": "cf9a1dfa1542e2eee0562aa6b4aca0210d9a86da3f77f31598f62a549022420e",
+        "matches_133_receipt": true
+      },
+      "sw_trampoline.o": {
+        "path": "/home/icasula/e2-t1582-compose133/runtime/switch/build-133-savedata-names-ME1/sw_trampoline.o",
+        "sha256": "4ab2a330e9483335bf111622712e1b72c7e1a699d7ab6802e054614ad520b9e2",
+        "matches_133_receipt": true
+      },
+      "import_map.o": {
+        "path": "/home/icasula/e2-t1582-compose133/runtime/switch/build-133-savedata-names-ME1/import_map.o",
+        "sha256": "d2fae8b1dcfd9d75b43ebf091ab68f007535abfa298b702f6f452a5ce7bef5c5",
+        "matches_133_receipt": true
+      },
+      "sw_libc_shims.o": {
+        "path": "/home/icasula/e2-t1582-compose133/runtime/switch/build-133-savedata-names-ME1/sw_libc_shims.o",
+        "sha256": "62920b28d275d58d3aef323ceb23bf3c979ace8ad924c171355e7aabf4ce5570",
+        "matches_133_receipt": true
+      }
+    },
+    "sources_sha256": {
+      "/home/icasula/e1-t1472-runtime-diagnostic/runtime/switch/source/lift_dispatch.c": "078534f35d4db92cc76f81410a07db446855383c63bb65b84edf6d0701d2fcff",
+      "/home/icasula/e1-t1446-terminal-runtime/runtime/switch/source/sw_trampoline.S": "ea20f18cefdbdd6a1980371d93b9f380bf7ef9cf85fa48f6f6e1756a7ab5f303",
+      "/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_fast_libc.c": "3ed2f842a5fface03d774660652a2e074ed3193886488a7e9295552466d55367",
+      "/home/icasula/e2-t72-all-in-one/out/codex-imports/final/import_map.c": "cc73ec6345a358d3653d8382df5287bbd01c0b90655b5847220387cca7986a99",
+      "/home/icasula/e2-t1476-compose125/runtime/switch/source/sw_libc_shims125.c": "ea1336064d3c4599c9d439f1a2c5ec137f0e7e2c5842a328f65c403c4b21e58f"
+    },
+    "proof": "Object hashes independently recomputed against 133 receipt. DWARF confirms dispatch from e1-t1472, fast libc/import map from e2-t72, trampoline from e1-t1446. sw_libc source reproduced exactly in out/night-20261201/hle-indexed-133/reproduction.json; not repeated here."
+  },
+  "configuration": {
+    "fast": "ME1_FAST_HLE=1 in 133 link-command.json; LIFT_NOLOG and NORING=1. Effective initializer defaults fast ON under Switch macro; getenv can override. Runtime diagnostics/history/trace/heap stats/HLE limit retain vetoes.",
+    "tier2": "Effective lift_dispatch.c:480-481 requires getenv ME1_FAST_TIER2 exactly 1; defaults OFF. No live environment capture: physical state not claimed.",
+    "historical84": "Registry :946 and :1003 record FAST_HLE=1 tier2=0. Original e2-t72 lift_fast_libc.o and import_map.o hashes equal 133 providers; original directory alone is not a sealed 84 receipt.",
+    "isolation": "Do NOT set ME1_FAST_TIER2=1 as isolated memcmp experiment: it also selects threadid/timecounter/realloc/calloc/strlen/wcslen. Future producer must add an OFF-by-default memcmp-only selection leaving existing bodies and tier2 setting intact. No implementation in this task."
+  },
+  "coverage": {
+    "kind": "static import reachability, not dynamic frequency",
+    "same_provider_import_map": "d2fae8b1dcfd9d75b43ebf091ab68f007535abfa298b702f6f452a5ce7bef5c5",
+    "entries": [
+      {
+        "name": "memcmp",
+        "guest_entry": "0x1cf4d20",
+        "slot": "0x259ada0",
+        "nid": "DfivPArhucg",
+        "shim": "_shim_unresolved_stub",
+        "source_line": 75
+      },
+      {
+        "name": "strlen",
+        "guest_entry": "0x1cf4960",
+        "slot": "0x259abc0",
+        "shim": "_shim_strlen",
+        "source_line": 15
+      },
+      {
+        "name": "wcslen",
+        "guest_entry": "0x1cf4900",
+        "slot": "0x259ab90",
+        "shim": "_shim_unresolved_stub",
+        "source_line": 9
+      }
+    ],
+    "dispatch": "Resolved name selects wrapper despite shared unresolved stub. Table checks aligned entry, index<8192 and aligned nonnull function. PLT-only coverage; direct translated/internal libc calls excluded.",
+    "limitations": "No count of translated call sites or physical served calls established. 84 to133 corpus changed; equal import map does not establish equal call frequency. Need memcmp-only completed count and fallback counts per resolved entry; no FPS estimate.",
+    "plt_base": "0x1cf48b0",
+    "memcmp_index": 71
+  },
+  "contract": {
+    "selected": "memcmp",
+    "fast": "/home/icasula/e2-t72-all-in-one/runtime/switch/source/lift_fast_libc.c:69-74",
+    "slow": "/home/icasula/e2-t1476-compose125/runtime/switch/source/sw_libc_shims125.c:1450-1455",
+    "limits": "Both reject off>=0xe0000000 or len>size-off, short circuit first invalid range, increment hle_guard_hits once, return 0. Even n=0 still validates offsets. Both compare unsigned bytes and return exact signed first difference sign-extended to uint64, not merely its sign.",
+    "memory": "Read-only, no destination invalidation; overlapping/equal ranges valid. Whole arena mapped/readable and stable for call is inherited assumption; logical range check does not validate mapped subpages. Concurrent mutation/unmap is outside equivalence.",
+    "abi": "Wrapper g,a,b,n in x0..x3; trampoline guest x28/RDI x24/RSI x23/RDX x22; result x19. memcmp table pointer is untagged: UINT64_MAX is valid -1 result, NOT fallback sentinel. Preserve guest SP advance 8, GPRs, q0..q31, NZCV, FPCR/FPSR and software PF/AF; verify full production trampoline with terminal hooks, not only generator.",
+    "locks_callbacks": "service_reentrant includes memcmp, service_lock returns null and service_can_block false. Body has no allocation, callbacks or yield. Fast diagnostic terminal enter/leave are retained; slow bridge has other observable counters/context, requiring explicit bank acceptance.",
+    "diagnostic": "Keep lift_hle_limit, lift_fast_trace_left, lift_fast_diag_block, heap-stats, history vetoes; fast_calls and tier2_counts[4] intentional relaxed instrumentation difference. Terminal fast_enter/leave already effective in 133 sw_trampoline.S:198,240; do not replace with older generated trampoline."
+  },
+  "existing_controls": {
+    "root": "/home/icasula/e2-t1173-hle-indexed",
+    "paths": [
+      "tests/e2_t7d/contract.c:61-66",
+      "tests/e2_t7d/trampoline_test.c:28-32",
+      "tests/e2_t7d/map.c",
+      "tests/e2_t7d/run.sh",
+      "tests/e2_t7d/trampoline_test.S",
+      "tests/hle/run_contracts.py",
+      "runtime/host/run_hle_indexed.py"
+    ],
+    "scope": "Existing synthetic memcmp +/-254, zero length, invalid offset, trampoline +254 and veto examples. Historical controls are recipes, not proof for current 133 terminal bridge. No tests run."
+  },
+  "bank_required": [
+    "Paired identical prestate slow133 versus existing fast_memcmp, exact uint64 return/memory/guard deltas; values 0..255, all first mismatch positions, equal/overlap/unaligned, n=0, size-1/size/UINT64_MAX and overflow lengths; protected mappings catch overreads.",
+    "Actual 133 production trampoline and terminal hooks: positive and negative differences including -1 untagged; GPR/SIMD/NZCV/PF/AF/FPCR/FPSR and SP, errno/context/callback/terminal side effects, repeated native owners with valid TLS.",
+    "Initialization matrix OFF/default/isolated ON, exact environment spelling, diagnostics/trace/history/HLE limit/stats veto, shared unresolved stub identities, direct PLT and patched slots. All other tier2 entries must stay unchanged/off.",
+    "Mutants: incorrect sign extension, missing bounds, tagging memcmp for fallback, missing NZCV restore and enabling all tier2 must fail. ASan/UBSan for host adaptation; ARM64 QEMU for ABI; later check_nro and independent incremental ISA after actual composition.",
+    "Only then physical ON/OFF from exact same base, count served memcmp and fallback calls and separate measured CPU time; no requirement or forecast of FPS."
+  ],
+  "blockers": [
+    "No existing selective per-function tier2 control; blanket environment activation exceeds scope.",
+    "No paired 133 production bridge equivalence bank; old e2_t7d coverage is insufficient.",
+    "No physical invocation frequency or gain evidence; callback-free body does not imply zero bridge observability.",
+    "Do not touch blocked E1 indexed HLE tree or wait for quota correction. If initializer is concurrently owned, hand off this recipe and defer independent composition rather than editing it."
+  ],
+  "license": {
+    "code": "Existing project code, lift_fast_libc.c SPDX GPL-3.0-or-later; no external code recommended. Preserve obligations when distributing.",
+    "maturity": "Existing linked implementation and historical synthetic controls; isolated activation on133 is unvalidated."
+  },
+  "actions_performed": "Research only; header and this recipe written. No source modifications, build, bank, FTP, ISA or indexed-HLE changes."
+}

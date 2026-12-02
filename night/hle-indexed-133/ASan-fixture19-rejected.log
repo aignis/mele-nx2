@@ -1,0 +1,66 @@
+=================================================================
+==112021==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x7f1388000150 at pc 0x557fffd1a67b bp 0x7f13895fcb10 sp 0x7f13895fcb00
+READ of size 8 at 0x7f1388000150 thread T2
+    #0 0x557fffd1a67a in me1_math_dispatch_frame /home/icasula/e2-t1173-hle-indexed/runtime/bare/libm_shims.c:249
+    #1 0x557fffd2a9c7 in hle_dispatch_body /tmp/me1-build/t1768/native-shim.c:4966
+    #2 0x557fffd4c898 in hle_dispatch_index133 /tmp/me1-build/t1768/native-shim.c:7069
+    #3 0x557fffd4d18e in invoke /tmp/me1-build/t1768/fixture.c:91
+    #4 0x557fffd4d18e in pair /tmp/me1-build/t1768/fixture.c:107
+    #5 0x557fffd4d920 in worker /tmp/me1-build/t1768/fixture.c:115
+    #6 0x7f146d02da41 in asan_thread_start ../../../../src/libsanitizer/asan/asan_interceptors.cpp:234
+    #7 0x7f146cd6fb63  (/lib/x86_64-linux-gnu/libc.so.6+0x9cb63) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #8 0x7f146cdfce8b  (/lib/x86_64-linux-gnu/libc.so.6+0x129e8b) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+
+Address 0x7f1388000150 is located in stack of thread T2 at offset 336 in frame
+    #0 0x557fffd4cb1f in pair /tmp/me1-build/t1768/fixture.c:102
+
+  This frame has 7 object(s):
+    [32, 56) 'x' (line 106)
+    [96, 120) 'y' (line 106)
+    [160, 312) 'a' (line 104) <== Memory access at offset 336 overflows this variable
+    [384, 536) 'saved' (line 106)
+    [608, 760) 'pa' (line 107)
+    [832, 1088) 'before' (line 103)
+    [1152, 1408) 'after' (line 103)
+HINT: this may be a false positive if your program uses some custom stack unwind mechanism, swapcontext or vfork
+      (longjmp and C++ exceptions *are* supported)
+Thread T2 created by T0 here:
+    #0 0x7f146d0c41f9 in pthread_create ../../../../src/libsanitizer/asan/asan_interceptors.cpp:245
+    #1 0x557fffd14ae7 in main /tmp/me1-build/t1768/fixture.c:129
+    #2 0x7f146ccfd1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #3 0x7f146ccfd28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #4 0x557fffd14ce4 in _start (/tmp/me1-build/t1768/ASan+0x14ce4) (BuildId: 0af72acf1ee92cd9eaec2cdafd67104f312c7153)
+
+SUMMARY: AddressSanitizer: stack-buffer-overflow /home/icasula/e2-t1173-hle-indexed/runtime/bare/libm_shims.c:249 in me1_math_dispatch_frame
+Shadow bytes around the buggy address:
+  0x7f1387fffe80: f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5
+  0x7f1387ffff00: f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5
+  0x7f1387ffff80: f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5
+  0x7f1388000000: f1 f1 f1 f1 00 00 00 f2 f2 f2 f2 f2 00 00 00 f2
+  0x7f1388000080: f2 f2 f2 f2 00 00 00 00 00 00 00 00 00 00 00 00
+=>0x7f1388000100: 00 00 00 00 00 00 00 f2 f2 f2[f2]f2 f2 f2 f2 f2
+  0x7f1388000180: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+  0x7f1388000200: 00 00 00 f2 f2 f2 f2 f2 f2 f2 f2 f2 00 00 00 00
+  0x7f1388000280: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 f2
+  0x7f1388000300: f2 f2 f2 f2 f2 f2 f2 f2 00 00 00 00 00 00 00 00
+  0x7f1388000380: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+Shadow byte legend (one shadow byte represents 8 application bytes):
+  Addressable:           00
+  Partially addressable: 01 02 03 04 05 06 07 
+  Heap left redzone:       fa
+  Freed heap region:       fd
+  Stack left redzone:      f1
+  Stack mid redzone:       f2
+  Stack right redzone:     f3
+  Stack after return:      f5
+  Stack use after scope:   f8
+  Global redzone:          f9
+  Global init order:       f6
+  Poisoned by user:        f7
+  Container overflow:      fc
+  Array cookie:            ac
+  Intra object redzone:    bb
+  ASan internal:           fe
+  Left alloca redzone:     ca
+  Right alloca redzone:    cb
+==112021==ABORTING

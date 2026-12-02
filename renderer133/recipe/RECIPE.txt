@@ -1,0 +1,7 @@
+T1451 (captura sin espera). Sustituye el paquete bloqueado 124-terminal-gpu; conserva base 122 y todos los hooks permanentes T1445.
+Biblioteca: libshadps4_videocore_sw2.a. Solo buffer.cpp.o cambia respecto al paquete bloqueado; sustituir esta biblioteca en la composicion 124. No cambios de cuotas, GC, asignacion ni driver.
+El proveedor realiza un unico atomic_flag.test_and_set acquire. Si falla, retorna gpu_valid=0 gpu_state=unavailable reason=budget_contended, sin muestras numericas. Si tiene exito, copia el presupuesto completo y libera con release antes de leer otros dominios. Capture, BudgetLock y admision existentes permanecen intactos. Driver y errores siguen siendo muestras atomicas independientes.
+No se llama Capture desde el proveedor. Sin bucle de reintento ni espera por propietario. El mismo llamante puede retener el lock sin bloquearse. Un buffer demasiado pequeno puede truncar el estado; debe respetarse truncated=1.
+fix.patch: delta respecto al paquete bloqueado; delta.patch y source/: delta completo y cabeceras sobre 122.
+Reproducir: python3 recipe/build.py; python3 recipe/check.py. Rutas efectivas constan en receipt.json. La prueba compila el cuerpo literal del proveedor con presupuesto y formateador reales, driver y diagnostico OFF simulados; ASan/UBSan, timeout 20 s, 100000 intentos concurrentes. Los otros cuatro objetos se conservan exactos de T1445.
+provider-disassembly.txt permite auditar el objeto Switch; revision ISA y enlace final corresponden al productor. Sin NRO ni FTP en esta tarea.

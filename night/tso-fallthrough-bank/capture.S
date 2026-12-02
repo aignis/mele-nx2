@@ -1,0 +1,49 @@
+.arch armv8.5-a+rcpc
+.text
+.global bank_call
+.type bank_call,%function
+bank_call:
+ sub sp,sp,#128
+ stp x19,x20,[sp,#0]
+ stp x21,x22,[sp,#16]
+ stp x23,x24,[sp,#32]
+ stp x25,x26,[sp,#48]
+ stp x27,x28,[sp,#64]
+ stp x29,x30,[sp,#80]
+ mov x19,x6
+ mov x14,x3
+ mov x17,x3
+ mov x20,x3
+ mov x16,x2
+ mov x28,x1
+ mov x7,x5
+ msr nzcv,x4
+ mov x4,#0x4444
+ mov x5,#0x5555
+ mov x15,#0x1515
+ mov x8,sp
+ str x8,[x19,#56]
+ blr x0
+ str x14,[x19,#0]
+ str x16,[x19,#8]
+ str x17,[x19,#16]
+ str x20,[x19,#24]
+ str x7,[x19,#32]
+ mrs x8,nzcv
+ str x8,[x19,#40]
+ str x28,[x19,#48]
+ mov x8,sp
+ str x8,[x19,#64]
+ str x4,[x19,#72]
+ str x5,[x19,#80]
+ str x15,[x19,#88]
+ ldp x19,x20,[sp,#0]
+ ldp x21,x22,[sp,#16]
+ ldp x23,x24,[sp,#32]
+ ldp x25,x26,[sp,#48]
+ ldp x27,x28,[sp,#64]
+ ldp x29,x30,[sp,#80]
+ add sp,sp,#128
+ ret
+.size bank_call,.-bank_call
+.section .note.GNU-stack,"",%progbits

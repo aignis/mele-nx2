@@ -1,0 +1,11 @@
+--- a/lift_savedata.c
++++ b/lift_savedata.c
+@@ -49,7 +49,7 @@
+ static int text(uint8_t*g,uint64_t s,uint64_t p,char*out,size_t cap){
+  if(!valid(s,p,1))return 0;size_t i;for(i=0;i<cap && i<s-p;i++){out[i]=g[p+i];if(!out[i])return 1;}return 0;
+ }
+-static int component(const char*p){size_t z=strlen(p);if(!z || z>31 || !strcmp(p,".") || !strcmp(p,".."))return 0;for(;*p;p++)if(!((*p>='a'&&*p<='z')||(*p>='A'&&*p<='Z')||(*p>='0'&&*p<='9')||*p=='_'||*p=='-'||*p=='.'))return 0;return 1;}
++static int component(const char*p){size_t z=strlen(p);if(!z || z>31 || !strcmp(p,".") || !strcmp(p,".."))return 0;for(;*p;p++)if(!((*p>='a'&&*p<='z')||(*p>='A'&&*p<='Z')||(*p>='0'&&*p<='9')||*p=='@'||*p=='_'||*p=='-'||*p=='.'))return 0;return 1;}
+ static uint32_t sd_error(void){return errno==ENOENT?SD(8):errno==EEXIST?SD(7):errno==ENOSPC?SD(10):SD(11);}
+ static uint64_t kernel_error(void){switch(errno){case ELOOP:case ENOTDIR:case EISDIR:return 0x8002000d;case EFAULT:return 0x8002000e;case EINVAL:return 0x80020016;case ENOENT:return 0x80020002;case EACCES:return 0x8002000d;case EBADF:return 0x80020009;case ENOSPC:return 0x8002001c;case EEXIST:return 0x80020011;default:return 0x80020005;}}
+ /* The SD backend exposes no symbolic links. PC rejects links at every component. */

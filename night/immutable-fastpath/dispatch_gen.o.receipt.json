@@ -1,0 +1,104 @@
+{
+  "schema_version": "2.0",
+  "producer_kind": "compile_wrapper",
+  "producer_tool": "compile_with_receipt.py",
+  "started_utc": "2026-12-02T01:12:51.208062Z",
+  "finished_utc": "2026-12-02T01:12:54.080859Z",
+  "duration_s": 2.872829,
+  "cwd": "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869",
+  "toolchain": {
+    "compiler_path": "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+    "compiler_realpath": "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+    "compiler_sha256": "9504c291350607593defc0bf3d042d5ed5eb61668d2ca0b22594f7174d952a4b",
+    "compiler_version": "aarch64-none-elf-gcc (devkitA64) 15.2.0"
+  },
+  "command": [
+    "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+    "-g",
+    "-Wall",
+    "-Wextra",
+    "-O2",
+    "-ffunction-sections",
+    "-mcpu=cortex-a78c+crypto",
+    "-mtp=soft",
+    "-fPIE",
+    "-D__SWITCH__",
+    "-c",
+    "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath/dispatch_gen.c",
+    "-o",
+    "/tmp/me1-build/t1792/dispatch_gen.o"
+  ],
+  "compile_returncode": 0,
+  "sources": [
+    {
+      "origin": "generated",
+      "local_path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath/dispatch_gen.c",
+      "sha256_before": "de3b6355e393d5aba23ecb9a2905f3a1c0187467abf3ced4cf3701a9c4d69af7",
+      "sha256_after": "de3b6355e393d5aba23ecb9a2905f3a1c0187467abf3ced4cf3701a9c4d69af7"
+    }
+  ],
+  "headers": [],
+  "depfile": null,
+  "transformations": [
+    {
+      "name": "immutable-fastpath",
+      "command": [
+        "/usr/bin/python3",
+        "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/immutable_fastpath/produce.py"
+      ],
+      "started_utc": "2026-12-02T01:12:50.797239Z",
+      "finished_utc": "2026-12-02T01:12:51.068848Z",
+      "returncode": 0,
+      "script": {
+        "origin": "git",
+        "repo": "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869",
+        "commit": "74d0f4a263d0b2b12fa555a62423cac0048775b6",
+        "git_path": "scripts/immutable_fastpath/produce.py",
+        "git_blob_oid": "45f5b0e6644a933f55688095adceb5d878734c04",
+        "git_blob_sha256": "9db0d7bb378c874e04f7ca1bb914ed809fd73d6eab131f78b8ea19ecb20866cc",
+        "local_path": "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/immutable_fastpath/produce.py",
+        "sha256_before": "e71a5bf22898835c149748d911a2c66e3806f6aa396746977b102f8519623a78",
+        "sha256_after": "e71a5bf22898835c149748d911a2c66e3806f6aa396746977b102f8519623a78"
+      },
+      "inputs": [
+        {
+          "origin": "local",
+          "local_path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hash/dispatch_gen.c",
+          "sha256_before": "83cf695390d6c8baa5fd7c885eccb674e41ba84ba5c1c573c488708635aed28a",
+          "sha256_after": "83cf695390d6c8baa5fd7c885eccb674e41ba84ba5c1c573c488708635aed28a"
+        },
+        {
+          "origin": "local",
+          "local_path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/bare_dispatch_guest.S",
+          "sha256_before": "e9d11ce2e4e5afea0ff4834f959768d849be1acc4ffcf75fac51c82d4555ad99",
+          "sha256_after": "e9d11ce2e4e5afea0ff4834f959768d849be1acc4ffcf75fac51c82d4555ad99"
+        },
+        {
+          "origin": "local",
+          "local_path": "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/immutable_fastpath/probe.inc",
+          "sha256_before": "f26159d97f3e46c9fc96d6516dae6d8ea7d3d81a7986c09e3c74b98fdc40d086",
+          "sha256_after": "f26159d97f3e46c9fc96d6516dae6d8ea7d3d81a7986c09e3c74b98fdc40d086"
+        }
+      ],
+      "outputs": [
+        {
+          "local_path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath/dispatch_gen.c",
+          "sha256_after": "de3b6355e393d5aba23ecb9a2905f3a1c0187467abf3ced4cf3701a9c4d69af7",
+          "size_bytes": 6710023
+        },
+        {
+          "local_path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath/bare_dispatch_guest.S",
+          "sha256_after": "c5b95583b1ae7ca4e8cbeaabfbdde07aea620a7dee01f06b64fc2d51780a083c",
+          "size_bytes": 8275
+        }
+      ]
+    }
+  ],
+  "object": {
+    "name": "dispatch_gen.o",
+    "path": "/tmp/me1-build/t1792/dispatch_gen.o",
+    "sha256": "07f4668ccacd40bddc694d03cbd0ff245ca7ae5ffa1a6607a4349bd550a6b23d",
+    "size_bytes": 10248648
+  },
+  "receipt_digest_sha256": "4d3a469d32ddd93f5f78e5882bb5c5556bcea6c24bd7f975baab708e66ed7d4f"
+}

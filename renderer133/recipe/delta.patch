@@ -1,0 +1,145 @@
+--- a/t196_buffer_diag.cpp
++++ b/t196_buffer_diag.cpp
+@@ -1,3 +1,5 @@
++#include "terminal_gpu.h"
++#include "t8_diag_switches.h"
+ #include "t376_metrics.h"
+ #include "t400_metrics.h"
+ // SPDX-License-Identifier: GPL-2.0-or-later
+@@ -58,6 +60,7 @@
+  VkResult result=admitted ? allocate_real(device,info,callbacks,memory)
+                           : VK_ERROR_OUT_OF_DEVICE_MEMORY;
+  if(admitted && result!=VK_SUCCESS) T514::Release(info->allocationSize,info->memoryTypeIndex);
++ TerminalGPU::Reservation(admitted,int(result),info->allocationSize,info->memoryTypeIndex);
+  if(result==VK_ERROR_OUT_OF_DEVICE_MEMORY) Blackbox116::Dump("reserve_minus2",[]{},true);
+  const auto admission=T514::Capture();
+  T881::Observe(info->allocationSize, info->memoryTypeIndex, int(result), admitted, admission.total_committed);
+@@ -118,6 +121,7 @@
+ }
+ extern "C" void t196_vma_begin(uint64_t size) { request_size=size; driver_calls=0; }
+ extern "C" void t196_vma_end(int32_t result) {
++ TerminalGPU::Vma(result,request_size);
+  if(result==VK_SUCCESS)return;
+  uint64_t total=0,used=0; uint32_t total_rc=~0u,used_rc=~0u;
+ #ifdef __SWITCH__
+@@ -231,3 +235,19 @@
+  if(version!=1 || size!=sizeof(T514BudgetSnapshot) || !output) return -1;
+  *output=T514::Capture(); return 0;
+ }
++
++extern "C" size_t lift_terminal_gpu_snapshot(char* output,size_t capacity){
++ if(T514::budget_lock.test_and_set(std::memory_order_acquire))
++  return TerminalGPU::Unavailable(output,capacity);
++ const auto b=T514::budget;
++ T514::budget_lock.clear(std::memory_order_release);
++ const auto m=T198::Capture();
++ TerminalGPU::Values v{b.total_limit,b.host_visible_limit,b.total_committed,b.host_visible_committed,b.rejected,b.accounting_errors,m.live,m.peak,m.returned,m.errors,b.initialized,T8::Diag::Get(T8_DIAG_GC)};
++ return TerminalGPU::Format(output,capacity,v);
++}
++extern "C" void lift_terminal_gpu_initialized(){
++ char line[2048];int prefix=snprintf(line,sizeof line,"ns=%llu ",(unsigned long long)lift_terminal_clock_ns());
++ if(prefix<0 || size_t(prefix)>=sizeof line)return;
++ auto n=lift_terminal_gpu_snapshot(line+prefix,sizeof line-size_t(prefix));
++ lift_terminal_record("gpu.initialized",line,size_t(prefix)+n);
++}
+--- a/image.cpp
++++ b/image.cpp
+@@ -1,3 +1,4 @@
++#include "terminal_gpu.h"
+ #include "blackbox116.h"
+ // SPDX-FileCopyrightText: Copyright 2024 shadPS4 Emulator Project
+ // SPDX-License-Identifier: GPL-2.0-or-later
+@@ -137,6 +138,8 @@
+     const auto attempt = [&] {
+         auto result = vmaCreateImage(allocator, &image_ci_unsafe, &alloc_info,
+                                     &unsafe_image, &allocation, nullptr);
++        TerminalGPU::Vma(int(result),0);
++        TerminalGPU::Image(int(result),0);
+         // Query only after the first OOM; this image has no bound allocation.
+         if (result == VK_ERROR_OUT_OF_DEVICE_MEMORY && !oom) {
+             oom = true;
+--- a/vk_instance.cpp
++++ b/vk_instance.cpp
+@@ -1,3 +1,4 @@
++#include "terminal_gpu.h"
+ #include "va1354.h"
+ #include "candidate115.h"
+ #include "t8_diag_switches.h"
+@@ -600,6 +601,7 @@
+     auto [device_result, dev] = physical_device.createDeviceUnique(device_chain.get());
+     Candidate115::Evidence("115 robustness2 device_result=%d effective_buffer=%u effective_image=%u\n",int(device_result),
+         unsigned(device_result==vk::Result::eSuccess),unsigned(device_result==vk::Result::eSuccess));
++    TerminalGPU::Error("gpu.create_device",int(device_result));
+     if (device_result != vk::Result::eSuccess) {
+         Guard1357::rc=int(device_result);VA1354::GuardLog("createDevice_failed_UNACCREDITED");
+         LOG_CRITICAL(Render_Vulkan, "Failed to create device: {}", vk::to_string(device_result));
+@@ -674,6 +676,7 @@
+     const bool admission_configured=T514::Configure(memory_properties.memoryTypeCount, admission_flags);
+     ASSERT_MSG(admission_configured,
+                "Admission memory properties must be initialized once before VMA");
++    lift_terminal_gpu_initialized();
+     const VmaVulkanFunctions functions = {
+         .vkGetInstanceProcAddr = VULKAN_HPP_DEFAULT_DISPATCHER.vkGetInstanceProcAddr,
+         .vkGetDeviceProcAddr = VULKAN_HPP_DEFAULT_DISPATCHER.vkGetDeviceProcAddr,
+@@ -700,6 +703,7 @@
+     (void)lift_session_phase("vk_instance","vmaCreateAllocator");
+     #endif
+     const VkResult result = vmaCreateAllocator(&allocator_info, &allocator);
++    TerminalGPU::Error("gpu.vma.allocator",int(result));
+     VA1354::allocator_bda = result==VK_SUCCESS && bool(allocator_info.flags & VMA_ALLOCATOR_CREATE_BUFFER_DEVICE_ADDRESS_BIT);
+     #ifdef __SWITCH__
+     if (result != VK_SUCCESS) (void)lift_session_failure("vk_instance","vmaCreateAllocator",static_cast<int32_t>(result),0,-1,0);
+--- a/vk_master_semaphore.cpp
++++ b/vk_master_semaphore.cpp
+@@ -1,3 +1,4 @@
++#include "terminal_gpu.h"
+ #include "blackbox116.h"
+ #include "journal115.h"
+ #include "t272_stage_diag.h"
+@@ -30,6 +31,7 @@
+     };
+     auto [semaphore_result, sem] =
+         instance.GetDevice().createSemaphoreUnique(semaphore_chain.get());
++    TerminalGPU::Error("gpu.create_semaphore",int(semaphore_result));
+     ASSERT_MSG(semaphore_result == vk::Result::eSuccess, "Failed to create master semaphore: {}",
+                vk::to_string(semaphore_result));
+     semaphore = std::move(sem);
+@@ -43,6 +45,7 @@
+     do {
+         this_tick = gpu_tick.load(std::memory_order_acquire);
+         auto [counter_result, cntr] = instance.GetDevice().getSemaphoreCounterValue(*semaphore);
++        TerminalGPU::Error("gpu.counter",int(counter_result));
+         if(counter_result==vk::Result::eErrorDeviceLost) {Blackbox116::Dump("DeviceLost/counter", [&] { Journal115::Fatal(); T514::DeviceLost(instance.GetDevice(),instance.GetGraphicsQueue(),"counter"); });}
+ #ifdef __SWITCH__
+         if(counter_result==vk::Result::eErrorDeviceLost) t33_fatal("vkGetSemaphoreCounterValue",static_cast<int32_t>(counter_result));
+@@ -71,6 +74,7 @@
+     const vk::SemaphoreWaitInfo wait_info{
+         .semaphoreCount=1,.pSemaphores=&semaphore.get(),.pValues=&tick};
+     const auto result=instance.GetDevice().waitSemaphores(&wait_info,timeout_ns);
++    TerminalGPU::Error("gpu.wait",int(result));
+     if(result==vk::Result::eSuccess) Blackbox116::Observed(tick,2);
+     T63::Result(static_cast<int32_t>(result));
+     if(result==vk::Result::eErrorDeviceLost) {Blackbox116::Dump("DeviceLost/wait", [&] { Journal115::Fatal(); T514::DeviceLost(instance.GetDevice(),instance.GetGraphicsQueue(),"wait"); });}
+--- a/vk_scheduler.cpp
++++ b/vk_scheduler.cpp
+@@ -1,3 +1,4 @@
++#include "terminal_gpu.h"
+ #include "blackbox116.h"
+ #include "journal115.h"
+ #include "t8_diag_switches.h"
+@@ -159,6 +160,7 @@
+         // No WAIT or PARTIAL: unavailable queries retain their slot until a later poll.
+         auto result = VULKAN_HPP_DEFAULT_DISPATCHER.vkGetQueryPoolResults(ring.device, ring.pool, i * 2, 2,
+             sizeof(values), values, sizeof(uint64_t), VK_QUERY_RESULT_64_BIT);
++        TerminalGPU::Error("gpu.timestamp_query",int(result));
+         if (result != VK_SUCCESS) continue;
+         const uint64_t mask = ring.bits >= 64 ? ~uint64_t{0} : (uint64_t{1} << ring.bits) - 1;
+         T8::Profile::gpu_ns.fetch_add(static_cast<uint64_t>(((values[1] - values[0]) & mask) * ring.period), std::memory_order_relaxed);
+@@ -443,6 +445,7 @@
+     vk::Result submit_result;
+     { T8::Profile::CpScope timer{T8::Profile::cp_submit_ns}; submit_result = instance.GetGraphicsQueue().submit(submit_info, info.fence); }
+ #if ME1_HOST_IMPORT_BUFFERS
++    TerminalGPU::Error("gpu.submit",int(submit_result));
+     if (submit_result == vk::Result::eSuccess) T351::Submitted();
+     else T351::SubmitFailed(flushed_ranges);
+ #endif

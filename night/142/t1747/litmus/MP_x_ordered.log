@@ -1,0 +1,13 @@
+Test MP_x_ordered Allowed
+States 3
+1:X0=0; 1:X4=0;
+1:X0=0; 1:X4=1;
+1:X0=1; 1:X4=1;
+No
+Witnesses
+Positive: 0 Negative: 3
+Condition exists (1:X0=1 /\ 1:X4=0)
+Observation MP_x_ordered Never 0 3
+Time MP_x_ordered 0.01
+Hash=0632e610f511dac54bc3b50684bd078d
+

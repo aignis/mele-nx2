@@ -1,0 +1,154 @@
+{
+  "artifact": "out/night-20261201/renderer-diagnostics-recipe.json",
+  "task": "T1738",
+  "for": "Ejecutor 3",
+  "status": "research_complete_recipe_only",
+  "apply_after": "141; renderer gate 5% remains uncredited; do not delay 139/140/141",
+  "base_elf": "out/133-savedata-names-prepared/133-savedata-names-ME1-nx2.elf",
+  "effective_archive": "out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a",
+  "archive_expected_sha256": "1bd38d9098b9bd60d4c29809362b3e9509833eef2ef61ae57510741241a5f671",
+  "objects_and_source_recipes": [
+    {
+      "member": "backend.cpp.o",
+      "source": "/home/icasula/e2-t1404-merged/source/backend.cpp",
+      "historical_object_sha256": "c02165bf47ebee8fe99ff3c467be0f8b9f9622745f7093a20cdf6d6302f74d5b",
+      "source_sha256_now": "c18cc7e66037142dec655368bca2bf91d8d0ac56a3d910a31b008c4ce89510b7"
+    },
+    {
+      "member": "src__video_core__buffer_cache__buffer_cache.cpp.o",
+      "source": "/home/icasula/e2-t1404-merged/source/buffer_cache.cpp",
+      "historical_object_sha256": "023f7082d7f4c591048a3197101664e0150df3796b32e71dbcfea48b42788cb1",
+      "source_sha256_now": "7d7ca6160055c84826c711ab6993e149cb7acf8cf153169c04ef957bcbbfdda7"
+    },
+    {
+      "member": "src__video_core__buffer_cache__buffer.cpp.o",
+      "source": "/home/icasula/e2-t1404-merged/source/buffer.cpp",
+      "historical_object_sha256": "b1675229de9d56ce0c8f3829d1932340fac1eeb2c1f362666bbfb53766dd751a",
+      "source_sha256_now": "0d2e81aac5d8812f420db12b7ce67a2add60981cbb3a04fdcc2df1a7b327696e"
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_master_semaphore.cpp.o",
+      "source": "/home/icasula/e2-t1404-merged/source/vk_master_semaphore.cpp",
+      "historical_object_sha256": "a54d18a99bc571cf396d7f7ef6946fb0775193aaf78987d6dca3d0f1c6cb029b",
+      "source_sha256_now": "d99adb7c259863fa3838002423d33dc4498069e1950753f7c7b88ddaa1e0de0d"
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_scheduler.cpp.o",
+      "source": "/home/icasula/e2-t1404-merged/source/vk_scheduler.cpp",
+      "historical_object_sha256": "abd616180241976809e17b27738386abd3174690741cbec7e2ae1fb85a041c97",
+      "source_sha256_now": "b93afac7b06566cf9c60aedd59e0b87e887759fff958b078a1da5bd860cd71db"
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+      "source": "/home/icasula/e2-t1404-merged/source/vk_rasterizer.cpp",
+      "historical_object_sha256": "6e464ddeeac34670be0ac88071bc34a3dccdcd67aca228c6c072ffef83b38e1b",
+      "source_sha256_now": "8ab239535a6c67b942573ce64a0a09b282ab3cd3a1fac73cec4a20823fc04412"
+    },
+    {
+      "member": "src__video_core__texture_cache__texture_cache.cpp.o",
+      "source": "/home/icasula/e2-t1404-merged/source/texture_cache.cpp",
+      "historical_object_sha256": "0541f11560131f62c0977cdb09c332280ddbf407ab29a3febbb7d8112f1b4bc2",
+      "source_sha256_now": "b9f7ac333f997730c0707a0ac7e59791a69a22e6f96db2ea639b14430c6aabdc"
+    },
+    {
+      "member": "src__video_core__texture_cache__image_view.cpp.o",
+      "source": "/home/icasula/e2-t1404-merged/source/image_view.cpp",
+      "historical_object_sha256": "9743b2185523467c38f3d3aae268241ca91c517087309e0e2690387c27cc2fa1",
+      "source_sha256_now": "001169ac8a0b414ad5d1f0fd2ed5e41991317f2d91529a5c2f2b401412a6ab67"
+    },
+    {
+      "member": "src__video_core__texture_cache__image.cpp.o",
+      "source": "/home/icasula/e2-t1404-merged/source/image.cpp",
+      "historical_object_sha256": "4df0a966abe3ff170a99c49f55191cf47851b352795c4ff24ce6289da09f73cb",
+      "source_sha256_now": "c54c668e6f148f259b44fa2e1901ef83f53f38b3ec97ab647ffc14c98f64a9c8"
+    },
+    {
+      "member": "src__video_core__buffer_cache__fault_manager.cpp.o",
+      "source": "/home/icasula/e2-t1404-merged/source/fault_manager.cpp",
+      "historical_object_sha256": "e76415b31967616548dbd13e9b618ed82d92f398944f3206a9a8d1223bd373a7",
+      "source_sha256_now": "2942a4a6d167872b48ab131df8b724f2908a4ac28e269761cb02faf26b8db71d"
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_shader_hle.cpp.o",
+      "source": "/home/icasula/e2-t1404-merged/source/vk_shader_hle.cpp",
+      "historical_object_sha256": "a4896820ad3e01a2e113b7c082d73f651cebe04da087b750495432398b22221c",
+      "source_sha256_now": "d219eaafded9fb6ae4195494d98c7729da905e340a11406d0b5d5541a1e66719"
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_pipeline_common.cpp.o",
+      "source": "/home/icasula/e2-t1404-merged/source/vk_pipeline_common.cpp",
+      "historical_object_sha256": "382e13b3a432d1373042dba7839763b916d85b5351f405a777a5b1a4ceb25a07",
+      "source_sha256_now": "453ccc3c5bf2bb77a30814da2f9bd3b2dd8812537a5ad7114068120b98f69135"
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_instance.cpp.o",
+      "source": "/home/icasula/e2-t1404-merged/source/vk_instance.cpp",
+      "historical_object_sha256": "db9d4a793581c6c246d50c4c38a6671cb2af8c9f9afec18a8d47023cf9555be0",
+      "source_sha256_now": "9bb8b171bbeed00cc8a8d73dca7758a17f76e7a54f6fbe5560e4b32935d2f1a3"
+    },
+    {
+      "member": "src__video_core__texture_cache__tile_manager.cpp.o",
+      "source": "/home/icasula/e2-t1404-merged/source/tile_manager.cpp",
+      "historical_object_sha256": "b5dc499c7646e615e2faa525369538db673619dba6e2393bc5aaf16f38b16c44",
+      "source_sha256_now": "c856ddaf017420a91933885d0ff3b69f1d2e913f66c65be9e92734f8dbbd9b62"
+    },
+    {
+      "member": "exit_hooks.cpp.o",
+      "source": "/home/icasula/e2-t1404-merged/source/exit_hooks.cpp",
+      "historical_object_sha256": "5d7ba6ee88d8cf9ce2e3838d1e99542b156f5ef2926577a72ccacdab422e7360",
+      "source_sha256_now": "e992729619ae3ebd320dbda6cc0b84318e86152967dfdd3ca4544066861b0fff"
+    }
+  ],
+  "source_provenance_note": "merged-receipt compile commands reusable except buffer.cpp: 133 effective member is later 124-terminal-gpu-fixed/source/buffer.cpp (6e398f274542743a219a1bb7a1c6923c07a4ee47a71de9c8246656d990bdf371), not merged receipt b167...; preserve reserve fix. Other inherited diagnostic header paths may differ: use each effective object .d and receipt, not a bulk rebuild of historical tree. List is affected translation units, not a claim all need replacing in minimal variant.",
+  "recipe": [
+    "Use isolated compile-time performance option, default reference restorable; no runtime/UI/clock/driver edits. Guard hot calls at call sites to avoid evaluation of Capture arguments (KnownGpuTick, any_of).",
+    "Disable Blackbox116 Capture, Rendering, Create, Address, Life, Observed and ring/registry recording in performance mode. commands116.h: keep every cb.* invocation exactly once with identical arguments, skip Lookup/Bounds/RecordCommand and parameter packing. Do not remove wrapped Vulkan statements or pipelineBarrier2.",
+    "Keep Blackbox116 Dump state machine and callbacks, Journal115 Fatal/Record, T514 DeviceLost, t33_fatal/assert/abort chain and reserve_minus2 recovery. Empty rings are acceptable; keep status/error semantics. Removing Start alone saves no recording cost. Keep fatal file/status initialization, or explicitly preserve equivalent terminal evidence; no blind noop Dump.",
+    "VA1354: bypass Emit/Write/Dump output and row bookkeeping only after decoupling Guard1357::Import from Guest table lookup. Preserve FreezeGuard/call_once, Guard1357 decisions, enabled/allocator_bda/lost and Eligible and all functional BDA addresses. Do not noop Guest until T351 import guard updates have a direct equivalent. Minimal safer variant retains Add/Guest/Retire and removes emission only.",
+    "Preserve VMA buffer creation/destruction, vmaGetAllocationInfo where functionally required, T351 pending ranges/mutex/flush, scheduler submission, semaphore Refresh/Wait/CAS and resource retirement ticks. VA mutex and blackbox locks protect diagnostic tables, not GPU completion; never remove synchronization by textual blanket replacement.",
+    "Reuse fatal host/ARM64 suite and extend assertions for performance mode: recovery callback executed, recoverable OOM not poisoning lost, fatal/abort evidence, concurrency/reentrancy and write failures. Reuse hook-check for forwarding; compare Vulkan call count/order/arguments with recording ON/OFF. Existing suites need adapted diagnostic-content expectations; they do not prove new OFF mode unchanged.",
+    "Incremental compile changed objects only, retain exact archive members and non-target hashes, clean integration link/check_nro, incremental ISA + review gates. No full compile authorized. Physical identical scene 60s comparison required before claiming speedup."
+  ],
+  "evidence": {
+    "blackbox": "/home/icasula/e2-t1404-merged/source/blackbox116.h:30-35,52-84,169-209",
+    "forwarding": "/home/icasula/e2-t1404-merged/source/commands116.h:19-43",
+    "capture": "/home/icasula/e2-t1404-merged/source/capture116.h:7-32",
+    "va": "/home/icasula/e2-t1404-merged/source/va1354.h:35-47",
+    "completion": "/home/icasula/e2-t1404-merged/source/vk_master_semaphore.cpp:40-82",
+    "startup": "/home/icasula/e2-t1404-merged/source/backend.cpp:481-483",
+    "effective_member_checks": "out/coherent-frame-inventory/inventory.json"
+  },
+  "existing_banks": [
+    "out/t1404-abort-chain/tests/suite/run.py",
+    "out/t1404-abort-chain/tests/suite/fatal_test.cpp",
+    "out/t1404-abort-chain/evidence/result.json",
+    "/home/icasula/e3-116/t1334-final-v2/hook-check.cpp"
+  ],
+  "savings": {
+    "diagnostic_estimate_ms": null,
+    "diagnostic_estimate_percent": null,
+    "gate_5pct_accredited": false,
+    "calculations": [
+      {
+        "run": "1e8ea1ab6617399f7f00cd12876aad80",
+        "frame_ms": 193.86,
+        "renderer_ms": 65.96,
+        "whole_renderer_envelope_percent": 34.02455380171257,
+        "whole_renderer_zero_time_speedup_percent": 51.57154026583266,
+        "required_diagnostic_ms_for_5pct_speedup": 9.231428571428582
+      },
+      {
+        "run": "7a7e4fd66d944184f3c04e9f22eb0518",
+        "frame_ms": 202.53,
+        "renderer_ms": 31.56,
+        "whole_renderer_envelope_percent": 15.582876610872463,
+        "whole_renderer_zero_time_speedup_percent": 18.459378838392702,
+        "required_diagnostic_ms_for_5pct_speedup": 9.644285714285726
+      }
+    ],
+    "interpretation": "Entire R envelope is a deliberately loose serial-elimination scenario, NOT diagnostic savings nor a measured upper bound for all diagnostic work (some lies outside R and threads overlap). No diagnostic timing or ON/OFF physical comparison in metrics. scan_ms and cp_t351_flush_ms are functional work, not removable diagnostic time. Do not add overlapping timers. 5% FPS gain requires 4.7619048% frame-time reduction."
+  },
+  "license": "No external code recommendation or new dependency. Reuse project-local diagnostic code and test harness under existing project terms; no license change proposed.",
+  "command_budget": 10,
+  "changes": "Only this requested research artifact written; no code/build/FTP/Git mutation."
+}

@@ -1,0 +1,22 @@
+{
+  "status": "PASS_NO_DUPLICATE_MEMBERS",
+  "archives": [
+    {
+      "path": "out/t1923-profiler133/libguest_profiler_switch.a",
+      "member_count": 4,
+      "duplicate_members": [],
+      "changed_members": [
+        "profiler.c.o",
+        "switch_capture.c.o"
+      ]
+    },
+    {
+      "path": "out/128c-crash-ab/A/libshadps4_videocore_sw2.a",
+      "member_count": 187,
+      "duplicate_members": [],
+      "changed_members": [
+        "src__video_core__buffer_cache__buffer_cache.cpp.o"
+      ]
+    }
+  ]
+}

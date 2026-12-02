@@ -1,0 +1,1005 @@
+{
+  "task": "T1753",
+  "status": "CONCRETE_ATTRIBUTION_DISCARD_NOT_CANDIDATE_APPROVAL",
+  "recipe": "out/night-20261201/cpu-active-recipe.json",
+  "pairs": [
+    {
+      "phase": "AA",
+      "pair": 1,
+      "left": "aa01",
+      "right": "aa02",
+      "checks": {
+        "ordered_events": false,
+        "per_submit": false,
+        "principal_checkpoints": false
+      },
+      "first_event_index": 78,
+      "classification": "different submitted PM4 inputs and principal checkpoints; HLE semantic attribution unproven",
+      "event_shape_equal": true,
+      "first_submit": [
+        40,
+        40
+      ],
+      "name": "sceGnmSubmitCommandBuffers",
+      "returns": [
+        0,
+        0
+      ],
+      "buffers": [
+        {
+          "lane": "DCB",
+          "sizes": [
+            4820,
+            8092
+          ],
+          "paths": [
+            "out/t1178-hle-thor-series04/aa01/device/snapshots/cap-000079.bin",
+            "out/t1178-hle-thor-series04/aa02/device/snapshots/cap-000079.bin"
+          ],
+          "sha256": [
+            "b5df0b460724431efb7ac05368a7c8bc171a645359f75509d6ea033f7b15e495",
+            "e7b5dc9ad0a7fc4950bab35b528addf753470e648fc068a7dce90f3e46acfe23"
+          ],
+          "first_packet": 205,
+          "packets": [
+            {
+              "offset": 4036,
+              "type": 3,
+              "opcode": 16,
+              "name": "NOP",
+              "dwords": 4,
+              "header": 3221360640,
+              "payload": [
+                1752510464,
+                0,
+                0
+              ]
+            },
+            {
+              "offset": 4036,
+              "type": 3,
+              "opcode": 88,
+              "name": "ACQUIRE_MEM",
+              "dwords": 7,
+              "header": 3221575680,
+              "payload": [
+                2294546432,
+                1,
+                0,
+                0,
+                0,
+                10
+              ]
+            }
+          ],
+          "work_equal": false
+        }
+      ],
+      "capture_hle_arguments": false,
+      "capture_provider_prestate": false,
+      "binary_sha256": [
+        "35262cc24ac6d87fe4972916b41828b26f89ed3a4a46c6411482938bf91e1337",
+        "35262cc24ac6d87fe4972916b41828b26f89ed3a4a46c6411482938bf91e1337"
+      ]
+    },
+    {
+      "phase": "AA",
+      "pair": 2,
+      "left": "aa04",
+      "right": "aa03",
+      "checks": {
+        "ordered_events": false,
+        "per_submit": false,
+        "principal_checkpoints": false
+      },
+      "first_event_index": 62,
+      "classification": "different submitted PM4 inputs and principal checkpoints; HLE semantic attribution unproven",
+      "event_shape_equal": true,
+      "first_submit": [
+        32,
+        32
+      ],
+      "name": "sceGnmSubmitCommandBuffers",
+      "returns": [
+        0,
+        0
+      ],
+      "buffers": [
+        {
+          "lane": "DCB",
+          "sizes": [
+            8092,
+            4820
+          ],
+          "paths": [
+            "out/t1178-hle-thor-series04/aa04/device/snapshots/cap-000063.bin",
+            "out/t1178-hle-thor-series04/aa03/device/snapshots/cap-000063.bin"
+          ],
+          "sha256": [
+            "bfc497b1c1eff56002df62ff915b9b986774740a5753b61d5d4df593e040b2ce",
+            "e927f6af0c5e4450b4f1fb89dbc63eb347d6869ca5615698a9cb10944b71a2d7"
+          ],
+          "first_packet": 205,
+          "packets": [
+            {
+              "offset": 4036,
+              "type": 3,
+              "opcode": 88,
+              "name": "ACQUIRE_MEM",
+              "dwords": 7,
+              "header": 3221575680,
+              "payload": [
+                2294546432,
+                1,
+                0,
+                0,
+                0,
+                10
+              ]
+            },
+            {
+              "offset": 4036,
+              "type": 3,
+              "opcode": 16,
+              "name": "NOP",
+              "dwords": 4,
+              "header": 3221360640,
+              "payload": [
+                1752510464,
+                0,
+                0
+              ]
+            }
+          ],
+          "work_equal": false
+        }
+      ],
+      "capture_hle_arguments": false,
+      "capture_provider_prestate": false,
+      "binary_sha256": [
+        "35262cc24ac6d87fe4972916b41828b26f89ed3a4a46c6411482938bf91e1337",
+        "35262cc24ac6d87fe4972916b41828b26f89ed3a4a46c6411482938bf91e1337"
+      ]
+    },
+    {
+      "phase": "AA",
+      "pair": 3,
+      "left": "aa05",
+      "right": "aa06",
+      "checks": {
+        "ordered_events": false,
+        "per_submit": false,
+        "principal_checkpoints": false
+      },
+      "first_event_index": 42,
+      "classification": "different submitted PM4 inputs and principal checkpoints; HLE semantic attribution unproven",
+      "event_shape_equal": true,
+      "first_submit": [
+        22,
+        22
+      ],
+      "name": "sceGnmSubmitCommandBuffers",
+      "returns": [
+        0,
+        0
+      ],
+      "buffers": [
+        {
+          "lane": "DCB",
+          "sizes": [
+            4820,
+            8092
+          ],
+          "paths": [
+            "out/t1178-hle-thor-series04/aa05/device/snapshots/cap-000043.bin",
+            "out/t1178-hle-thor-series04/aa06/device/snapshots/cap-000043.bin"
+          ],
+          "sha256": [
+            "d9831f38ab515f8c2465e8c0f2bb817512fed2dafc68cea7ab5e7b2a866d2bb6",
+            "313075fa1bb58c6ca5c8c22a2d450af1c99230d5a841259bd17c8515a944c07d"
+          ],
+          "first_packet": 205,
+          "packets": [
+            {
+              "offset": 4036,
+              "type": 3,
+              "opcode": 16,
+              "name": "NOP",
+              "dwords": 4,
+              "header": 3221360640,
+              "payload": [
+                1752510464,
+                0,
+                0
+              ]
+            },
+            {
+              "offset": 4036,
+              "type": 3,
+              "opcode": 88,
+              "name": "ACQUIRE_MEM",
+              "dwords": 7,
+              "header": 3221575680,
+              "payload": [
+                2294546432,
+                1,
+                0,
+                0,
+                0,
+                10
+              ]
+            }
+          ],
+          "work_equal": false
+        }
+      ],
+      "capture_hle_arguments": false,
+      "capture_provider_prestate": false,
+      "binary_sha256": [
+        "35262cc24ac6d87fe4972916b41828b26f89ed3a4a46c6411482938bf91e1337",
+        "35262cc24ac6d87fe4972916b41828b26f89ed3a4a46c6411482938bf91e1337"
+      ]
+    },
+    {
+      "phase": "AA",
+      "pair": 4,
+      "left": "aa08",
+      "right": "aa07",
+      "checks": {
+        "ordered_events": false,
+        "per_submit": false,
+        "principal_checkpoints": false
+      },
+      "first_event_index": 62,
+      "classification": "different submitted PM4 inputs and principal checkpoints; HLE semantic attribution unproven",
+      "event_shape_equal": true,
+      "first_submit": [
+        32,
+        32
+      ],
+      "name": "sceGnmSubmitCommandBuffers",
+      "returns": [
+        0,
+        0
+      ],
+      "buffers": [
+        {
+          "lane": "DCB",
+          "sizes": [
+            8092,
+            4820
+          ],
+          "paths": [
+            "out/t1178-hle-thor-series04/aa08/device/snapshots/cap-000063.bin",
+            "out/t1178-hle-thor-series04/aa07/device/snapshots/cap-000063.bin"
+          ],
+          "sha256": [
+            "bfc497b1c1eff56002df62ff915b9b986774740a5753b61d5d4df593e040b2ce",
+            "e927f6af0c5e4450b4f1fb89dbc63eb347d6869ca5615698a9cb10944b71a2d7"
+          ],
+          "first_packet": 205,
+          "packets": [
+            {
+              "offset": 4036,
+              "type": 3,
+              "opcode": 88,
+              "name": "ACQUIRE_MEM",
+              "dwords": 7,
+              "header": 3221575680,
+              "payload": [
+                2294546432,
+                1,
+                0,
+                0,
+                0,
+                10
+              ]
+            },
+            {
+              "offset": 4036,
+              "type": 3,
+              "opcode": 16,
+              "name": "NOP",
+              "dwords": 4,
+              "header": 3221360640,
+              "payload": [
+                1752510464,
+                0,
+                0
+              ]
+            }
+          ],
+          "work_equal": false
+        }
+      ],
+      "capture_hle_arguments": false,
+      "capture_provider_prestate": false,
+      "binary_sha256": [
+        "35262cc24ac6d87fe4972916b41828b26f89ed3a4a46c6411482938bf91e1337",
+        "35262cc24ac6d87fe4972916b41828b26f89ed3a4a46c6411482938bf91e1337"
+      ]
+    },
+    {
+      "phase": "AB",
+      "pair": 1,
+      "left": "pair01A",
+      "right": "pair01B",
+      "checks": {
+        "ordered_events": false,
+        "per_submit": false,
+        "principal_checkpoints": false
+      },
+      "first_event_index": 76,
+      "classification": "different submitted PM4 inputs and principal checkpoints; HLE semantic attribution unproven",
+      "event_shape_equal": true,
+      "first_submit": [
+        39,
+        39
+      ],
+      "name": "sceGnmSubmitCommandBuffers",
+      "returns": [
+        0,
+        0
+      ],
+      "buffers": [
+        {
+          "lane": "DCB",
+          "sizes": [
+            4820,
+            8092
+          ],
+          "paths": [
+            "out/t1178-hle-thor-series04/pair01A/device/snapshots/cap-000077.bin",
+            "out/t1178-hle-thor-series04/pair01B/device/snapshots/cap-000077.bin"
+          ],
+          "sha256": [
+            "5defe9f1b2e0e6734260f47eb72a6c52815938828f871814eb1f666d276bb7d2",
+            "0b6c7d598ac7ed47cc09a06200010c061bef0575076388967fa6a11787106011"
+          ],
+          "first_packet": 205,
+          "packets": [
+            {
+              "offset": 4036,
+              "type": 3,
+              "opcode": 16,
+              "name": "NOP",
+              "dwords": 4,
+              "header": 3221360640,
+              "payload": [
+                1752510464,
+                3221229568,
+                0
+              ]
+            },
+            {
+              "offset": 4036,
+              "type": 3,
+              "opcode": 88,
+              "name": "ACQUIRE_MEM",
+              "dwords": 7,
+              "header": 3221575680,
+              "payload": [
+                2294546432,
+                1,
+                0,
+                0,
+                0,
+                10
+              ]
+            }
+          ],
+          "work_equal": false
+        }
+      ],
+      "capture_hle_arguments": false,
+      "capture_provider_prestate": false,
+      "binary_sha256": [
+        "35262cc24ac6d87fe4972916b41828b26f89ed3a4a46c6411482938bf91e1337",
+        "b096b46a7f3585e8d1addc9cee0cc58710eccb9396c2d5ff68f0818cbd648f48"
+      ]
+    },
+    {
+      "phase": "AB",
+      "pair": 2,
+      "left": "pair02A",
+      "right": "pair02B",
+      "checks": {
+        "ordered_events": false,
+        "per_submit": false,
+        "principal_checkpoints": false
+      },
+      "first_event_index": 40,
+      "classification": "different submitted PM4 inputs and principal checkpoints; HLE semantic attribution unproven",
+      "event_shape_equal": true,
+      "first_submit": [
+        21,
+        21
+      ],
+      "name": "sceGnmSubmitCommandBuffers",
+      "returns": [
+        0,
+        0
+      ],
+      "buffers": [
+        {
+          "lane": "DCB",
+          "sizes": [
+            8092,
+            4820
+          ],
+          "paths": [
+            "out/t1178-hle-thor-series04/pair02A/device/snapshots/cap-000041.bin",
+            "out/t1178-hle-thor-series04/pair02B/device/snapshots/cap-000041.bin"
+          ],
+          "sha256": [
+            "3be83516b17fd62f581984ce7b9d5608cc54321b6ec13647e8f4910209f956a2",
+            "0c2e607caebf5cbdf525bbe30088960ae80489c179698307d511b71a8f11af21"
+          ],
+          "first_packet": 205,
+          "packets": [
+            {
+              "offset": 4036,
+              "type": 3,
+              "opcode": 88,
+              "name": "ACQUIRE_MEM",
+              "dwords": 7,
+              "header": 3221575680,
+              "payload": [
+                2294546432,
+                1,
+                0,
+                0,
+                0,
+                10
+              ]
+            },
+            {
+              "offset": 4036,
+              "type": 3,
+              "opcode": 16,
+              "name": "NOP",
+              "dwords": 4,
+              "header": 3221360640,
+              "payload": [
+                1752510464,
+                3221229568,
+                0
+              ]
+            }
+          ],
+          "work_equal": false
+        }
+      ],
+      "capture_hle_arguments": false,
+      "capture_provider_prestate": false,
+      "binary_sha256": [
+        "35262cc24ac6d87fe4972916b41828b26f89ed3a4a46c6411482938bf91e1337",
+        "b096b46a7f3585e8d1addc9cee0cc58710eccb9396c2d5ff68f0818cbd648f48"
+      ]
+    },
+    {
+      "phase": "AB",
+      "pair": 3,
+      "left": "pair03A",
+      "right": "pair03B",
+      "checks": {
+        "ordered_events": false,
+        "per_submit": false,
+        "principal_checkpoints": false
+      },
+      "first_event_index": 66,
+      "classification": "different submitted PM4 inputs and principal checkpoints; HLE semantic attribution unproven",
+      "event_shape_equal": true,
+      "first_submit": [
+        34,
+        34
+      ],
+      "name": "sceGnmSubmitCommandBuffers",
+      "returns": [
+        0,
+        0
+      ],
+      "buffers": [
+        {
+          "lane": "DCB",
+          "sizes": [
+            4820,
+            8092
+          ],
+          "paths": [
+            "out/t1178-hle-thor-series04/pair03A/device/snapshots/cap-000067.bin",
+            "out/t1178-hle-thor-series04/pair03B/device/snapshots/cap-000067.bin"
+          ],
+          "sha256": [
+            "c1348358bef63599cc44152e5ca3da23cded324a86c970fc191213c16ae8fd0c",
+            "0447b564fb90b86fe0e156fd2618bb331c18773ea8aa1eb1eee07015c4c7070c"
+          ],
+          "first_packet": 205,
+          "packets": [
+            {
+              "offset": 4036,
+              "type": 3,
+              "opcode": 16,
+              "name": "NOP",
+              "dwords": 4,
+              "header": 3221360640,
+              "payload": [
+                1752510464,
+                0,
+                0
+              ]
+            },
+            {
+              "offset": 4036,
+              "type": 3,
+              "opcode": 88,
+              "name": "ACQUIRE_MEM",
+              "dwords": 7,
+              "header": 3221575680,
+              "payload": [
+                2294546432,
+                1,
+                0,
+                0,
+                0,
+                10
+              ]
+            }
+          ],
+          "work_equal": false
+        }
+      ],
+      "capture_hle_arguments": false,
+      "capture_provider_prestate": false,
+      "binary_sha256": [
+        "35262cc24ac6d87fe4972916b41828b26f89ed3a4a46c6411482938bf91e1337",
+        "b096b46a7f3585e8d1addc9cee0cc58710eccb9396c2d5ff68f0818cbd648f48"
+      ]
+    },
+    {
+      "phase": "AB",
+      "pair": 4,
+      "left": "pair04A",
+      "right": "pair04B",
+      "checks": {
+        "ordered_events": false,
+        "per_submit": false,
+        "principal_checkpoints": false
+      },
+      "first_event_index": 96,
+      "classification": "different submitted PM4 inputs and principal checkpoints; HLE semantic attribution unproven",
+      "event_shape_equal": true,
+      "first_submit": [
+        49,
+        49
+      ],
+      "name": "sceGnmSubmitCommandBuffers",
+      "returns": [
+        0,
+        0
+      ],
+      "buffers": [
+        {
+          "lane": "DCB",
+          "sizes": [
+            4820,
+            8092
+          ],
+          "paths": [
+            "out/t1178-hle-thor-series04/pair04A/device/snapshots/cap-000097.bin",
+            "out/t1178-hle-thor-series04/pair04B/device/snapshots/cap-000097.bin"
+          ],
+          "sha256": [
+            "a524674a6e5f21928f4fc429b91f0d9a395fcfa831d672bd2c29f31bf09cc725",
+            "90f9c88638c02cf25a244e38a96278ca358f5f2626942fce2a94ef51404d6b3d"
+          ],
+          "first_packet": 205,
+          "packets": [
+            {
+              "offset": 4036,
+              "type": 3,
+              "opcode": 16,
+              "name": "NOP",
+              "dwords": 4,
+              "header": 3221360640,
+              "payload": [
+                1752510464,
+                3221229568,
+                0
+              ]
+            },
+            {
+              "offset": 4036,
+              "type": 3,
+              "opcode": 88,
+              "name": "ACQUIRE_MEM",
+              "dwords": 7,
+              "header": 3221575680,
+              "payload": [
+                2294546432,
+                1,
+                0,
+                0,
+                0,
+                10
+              ]
+            }
+          ],
+          "work_equal": false
+        }
+      ],
+      "capture_hle_arguments": false,
+      "capture_provider_prestate": false,
+      "binary_sha256": [
+        "35262cc24ac6d87fe4972916b41828b26f89ed3a4a46c6411482938bf91e1337",
+        "b096b46a7f3585e8d1addc9cee0cc58710eccb9396c2d5ff68f0818cbd648f48"
+      ]
+    },
+    {
+      "phase": "AB",
+      "pair": 5,
+      "left": "pair05A",
+      "right": "pair05B",
+      "checks": {
+        "ordered_events": false,
+        "per_submit": false,
+        "principal_checkpoints": false
+      },
+      "first_event_index": 52,
+      "classification": "different submitted PM4 inputs and principal checkpoints; HLE semantic attribution unproven",
+      "event_shape_equal": true,
+      "first_submit": [
+        27,
+        27
+      ],
+      "name": "sceGnmSubmitCommandBuffers",
+      "returns": [
+        0,
+        0
+      ],
+      "buffers": [
+        {
+          "lane": "DCB",
+          "sizes": [
+            4820,
+            8092
+          ],
+          "paths": [
+            "out/t1178-hle-thor-series04/pair05A/device/snapshots/cap-000053.bin",
+            "out/t1178-hle-thor-series04/pair05B/device/snapshots/cap-000053.bin"
+          ],
+          "sha256": [
+            "07dd99e157a5dd6af20212e34f2d64ff8096ce54938c940299c98fed19e6697d",
+            "f66825a3fa54fe9715ba03d414b40b76d6ebd5a68d3ef95488744218cf6ea559"
+          ],
+          "first_packet": 205,
+          "packets": [
+            {
+              "offset": 4036,
+              "type": 3,
+              "opcode": 16,
+              "name": "NOP",
+              "dwords": 4,
+              "header": 3221360640,
+              "payload": [
+                1752510464,
+                3221229568,
+                0
+              ]
+            },
+            {
+              "offset": 4036,
+              "type": 3,
+              "opcode": 88,
+              "name": "ACQUIRE_MEM",
+              "dwords": 7,
+              "header": 3221575680,
+              "payload": [
+                2294546432,
+                1,
+                0,
+                0,
+                0,
+                10
+              ]
+            }
+          ],
+          "work_equal": false
+        }
+      ],
+      "capture_hle_arguments": false,
+      "capture_provider_prestate": false,
+      "binary_sha256": [
+        "35262cc24ac6d87fe4972916b41828b26f89ed3a4a46c6411482938bf91e1337",
+        "b096b46a7f3585e8d1addc9cee0cc58710eccb9396c2d5ff68f0818cbd648f48"
+      ]
+    },
+    {
+      "phase": "AB",
+      "pair": 6,
+      "left": "pair06A",
+      "right": "pair06B",
+      "checks": {
+        "ordered_events": false,
+        "per_submit": false,
+        "principal_checkpoints": false
+      },
+      "first_event_index": 60,
+      "classification": "different submitted PM4 inputs and principal checkpoints; HLE semantic attribution unproven",
+      "event_shape_equal": true,
+      "first_submit": [
+        31,
+        31
+      ],
+      "name": "sceGnmSubmitCommandBuffers",
+      "returns": [
+        0,
+        0
+      ],
+      "buffers": [
+        {
+          "lane": "DCB",
+          "sizes": [
+            8092,
+            4820
+          ],
+          "paths": [
+            "out/t1178-hle-thor-series04/pair06A/device/snapshots/cap-000061.bin",
+            "out/t1178-hle-thor-series04/pair06B/device/snapshots/cap-000061.bin"
+          ],
+          "sha256": [
+            "abcf45517bcb9721287adee3bf051be9727a2bd7f269388ab4b1a176dabe4d25",
+            "81c0b4c2045a196899a8126ac56edd1a951bc392f633b06ea27a1958d07ab739"
+          ],
+          "first_packet": 205,
+          "packets": [
+            {
+              "offset": 4036,
+              "type": 3,
+              "opcode": 88,
+              "name": "ACQUIRE_MEM",
+              "dwords": 7,
+              "header": 3221575680,
+              "payload": [
+                2294546432,
+                1,
+                0,
+                0,
+                0,
+                10
+              ]
+            },
+            {
+              "offset": 4036,
+              "type": 3,
+              "opcode": 16,
+              "name": "NOP",
+              "dwords": 4,
+              "header": 3221360640,
+              "payload": [
+                1752510464,
+                3221229568,
+                0
+              ]
+            }
+          ],
+          "work_equal": false
+        }
+      ],
+      "capture_hle_arguments": false,
+      "capture_provider_prestate": false,
+      "binary_sha256": [
+        "35262cc24ac6d87fe4972916b41828b26f89ed3a4a46c6411482938bf91e1337",
+        "b096b46a7f3585e8d1addc9cee0cc58710eccb9396c2d5ff68f0818cbd648f48"
+      ]
+    },
+    {
+      "phase": "AB",
+      "pair": 7,
+      "left": "pair07A",
+      "right": "pair07B",
+      "checks": {
+        "ordered_events": false,
+        "per_submit": false,
+        "principal_checkpoints": false
+      },
+      "first_event_index": 58,
+      "classification": "different submitted PM4 inputs and principal checkpoints; HLE semantic attribution unproven",
+      "event_shape_equal": true,
+      "first_submit": [
+        30,
+        30
+      ],
+      "name": "sceGnmSubmitCommandBuffers",
+      "returns": [
+        0,
+        0
+      ],
+      "buffers": [
+        {
+          "lane": "DCB",
+          "sizes": [
+            8092,
+            4820
+          ],
+          "paths": [
+            "out/t1178-hle-thor-series04/pair07A/device/snapshots/cap-000059.bin",
+            "out/t1178-hle-thor-series04/pair07B/device/snapshots/cap-000059.bin"
+          ],
+          "sha256": [
+            "6e965d55605cee0b85dc1d4f4d10b7e355001f1489e4195e06129652a4427f36",
+            "423125b8928083d9e74c8fe515e43df1a2cf65029f3082c2ab18e74c00564715"
+          ],
+          "first_packet": 205,
+          "packets": [
+            {
+              "offset": 4036,
+              "type": 3,
+              "opcode": 88,
+              "name": "ACQUIRE_MEM",
+              "dwords": 7,
+              "header": 3221575680,
+              "payload": [
+                2294546432,
+                1,
+                0,
+                0,
+                0,
+                10
+              ]
+            },
+            {
+              "offset": 4036,
+              "type": 3,
+              "opcode": 16,
+              "name": "NOP",
+              "dwords": 4,
+              "header": 3221360640,
+              "payload": [
+                1752510464,
+                0,
+                0
+              ]
+            }
+          ],
+          "work_equal": false
+        }
+      ],
+      "capture_hle_arguments": false,
+      "capture_provider_prestate": false,
+      "binary_sha256": [
+        "35262cc24ac6d87fe4972916b41828b26f89ed3a4a46c6411482938bf91e1337",
+        "b096b46a7f3585e8d1addc9cee0cc58710eccb9396c2d5ff68f0818cbd648f48"
+      ]
+    },
+    {
+      "phase": "AB",
+      "pair": 8,
+      "left": "pair08A",
+      "right": "pair08B",
+      "checks": {
+        "ordered_events": false,
+        "per_submit": false,
+        "principal_checkpoints": false
+      },
+      "first_event_index": 58,
+      "classification": "different submitted PM4 inputs and principal checkpoints; HLE semantic attribution unproven",
+      "event_shape_equal": true,
+      "first_submit": [
+        30,
+        30
+      ],
+      "name": "sceGnmSubmitCommandBuffers",
+      "returns": [
+        0,
+        0
+      ],
+      "buffers": [
+        {
+          "lane": "DCB",
+          "sizes": [
+            8092,
+            4820
+          ],
+          "paths": [
+            "out/t1178-hle-thor-series04/pair08A/device/snapshots/cap-000059.bin",
+            "out/t1178-hle-thor-series04/pair08B/device/snapshots/cap-000059.bin"
+          ],
+          "sha256": [
+            "6e965d55605cee0b85dc1d4f4d10b7e355001f1489e4195e06129652a4427f36",
+            "423125b8928083d9e74c8fe515e43df1a2cf65029f3082c2ab18e74c00564715"
+          ],
+          "first_packet": 205,
+          "packets": [
+            {
+              "offset": 4036,
+              "type": 3,
+              "opcode": 88,
+              "name": "ACQUIRE_MEM",
+              "dwords": 7,
+              "header": 3221575680,
+              "payload": [
+                2294546432,
+                1,
+                0,
+                0,
+                0,
+                10
+              ]
+            },
+            {
+              "offset": 4036,
+              "type": 3,
+              "opcode": 16,
+              "name": "NOP",
+              "dwords": 4,
+              "header": 3221360640,
+              "payload": [
+                1752510464,
+                0,
+                0
+              ]
+            }
+          ],
+          "work_equal": false
+        }
+      ],
+      "capture_hle_arguments": false,
+      "capture_provider_prestate": false,
+      "binary_sha256": [
+        "35262cc24ac6d87fe4972916b41828b26f89ed3a4a46c6411482938bf91e1337",
+        "b096b46a7f3585e8d1addc9cee0cc58710eccb9396c2d5ff68f0818cbd648f48"
+      ]
+    }
+  ],
+  "cause": "Strict gate compares already different PM4 command inputs and principal boundary PCs; all four same-binary AA controls also differ. This establishes traversal/input differences, not their upstream cause.",
+  "falsifier": "Identical complete HLE arguments and provider prestate producing different handler/lock/can_block/return/effects would refute a routing-only explanation. Those inputs were not captured in T1178.",
+  "proposed_delta_133": "No runtime/index port authorized by this evidence. First add a bounded paired contract or capture before provider entry with all arguments, pointed inputs, provider state and effects; preserve 133 locks and activation ABI.",
+  "semantic_mismatch": "UNRESOLVED_UPSTREAM; no assertion of noise, equivalence, or gain",
+  "nro": false,
+  "shared_provider_link_inputs": [
+    [
+      "/home/icasula/e2-t897-equivalence/out/t899/integration-03/build/build/sw_gnm_driver.o"
+    ],
+    [
+      "/home/icasula/e2-t897-equivalence/out/t899/integration-03/build/build/sw_gnm_driver.o"
+    ]
+  ],
+  "input_receipts": {
+    "out/t1178-hle-thor-series04/receipt.json": "3226ef6dd14eafe607adbe979fea980e825da1c7f6235fb4f7930bc41aae50c9",
+    "out/t1178-hle-thor-series04/audit.json": "d7df39067648e2a56e7d55c6b07205284895c2f7910e3e8b2f042728f0f629f6",
+    "out/t1178-hle-thor-series04/build.json": "54168bbe6e03dda7c39cc4706a23616681f02a07531f76f74751801a334bd39c",
+    "out/t1178-hle-thor-series04/preregistration.json": "c50c1a73132437c86cf162da0f27badf6c03aa844c6f36451e4d8b1b494e55ec"
+  },
+  "boundary_test": "PASS: 4 captured buffers, chain/index identical canonical args and provider recorder; negative mutation detected",
+  "boundary_receipt": "out/night-20261201/hle-indexed/boundary-results.json",
+  "dispatch_tuple": {
+    "name": "sceGnmSubmitCommandBuffers",
+    "index": 0,
+    "service_lock": null,
+    "can_block": 0,
+    "route": "hle_dispatch_indexed -> hle_dispatch_frame -> me1_gnm_dispatch (recorder at boundary only)"
+  },
+  "delivery": {
+    "repository": "https://github.com/aignis/mele-nx2.git",
+    "commit": "305984c46e75c498aee308920b51e6c5b35af37e",
+    "branches": [
+      "e1/t1753-hle-diagnosis",
+      "entrega/1753-hle-diagnosis"
+    ],
+    "remote_verified": [
+      "305984c46e75c498aee308920b51e6c5b35af37e\trefs/heads/e1/t1753-hle-diagnosis",
+      "305984c46e75c498aee308920b51e6c5b35af37e\trefs/heads/entrega/1753-hle-diagnosis"
+    ],
+    "finished_utc": "2026-12-01T23:32:57.728093+00:00",
+    "reproduce_classify": "python scripts/t1753/diagnose.py --root V:/masseffect/me1-sw2",
+    "reproduce_bank": "wsl -d Ubuntu -- python3 /mnt/v/masseffect/wt-e1-native-compose/scripts/t1753/diagnose.py --root /mnt/v/masseffect/me1-sw2 --bank-only"
+  },
+  "artifacts_sha256": {
+    "build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "boundary": "49636ec2789aa9b77fd372083d5b1c21fad88c3a1ee04a0806fd7ebda3b1e0a6",
+    "fixture.c": "476126385e9db5b7d84fdeb1e03839e391dec0575bab6670144608599e07319c",
+    "sw_libc_shims.c": "814437b4509fef45ef53232c9b8085ca71f25776ba691606887b7157530900ce",
+    "boundary-results.json": "b0ea28c70fc74649f91ffe49cc80936714dd4f5fe3c170c324ba49cf89755ccb"
+  }
+}

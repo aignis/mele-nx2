@@ -1,0 +1,42 @@
+{
+  "schema_version": "2.0",
+  "producer_kind": "compile_wrapper",
+  "producer_tool": "compile_with_receipt.py",
+  "started_utc": "2026-12-01T23:18:13.233763Z",
+  "finished_utc": "2026-12-01T23:18:13.357277Z",
+  "duration_s": 0.123552,
+  "cwd": "/mnt/v/masseffect/me1-sw2",
+  "toolchain": {
+    "compiler_path": "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+    "compiler_realpath": "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+    "compiler_sha256": "9504c291350607593defc0bf3d042d5ed5eb61668d2ca0b22594f7174d952a4b",
+    "compiler_version": "aarch64-none-elf-gcc (devkitA64) 15.2.0"
+  },
+  "command": [
+    "/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc",
+    "-c",
+    "-mcpu=cortex-a78c+crypto",
+    "/mnt/v/masseffect/me1-sw2/out/night-20261201/142/t1747/function.elf.s",
+    "-o",
+    "/mnt/v/masseffect/me1-sw2/out/night-20261201/142/t1747/function.o"
+  ],
+  "compile_returncode": 0,
+  "sources": [
+    {
+      "origin": "generated",
+      "local_path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/142/t1747/function.elf.s",
+      "sha256_before": "ba5e0c206a57cbfa6eba57685039b0c371a998478880bf2810f3d9f223f1ca89",
+      "sha256_after": "ba5e0c206a57cbfa6eba57685039b0c371a998478880bf2810f3d9f223f1ca89"
+    }
+  ],
+  "headers": [],
+  "depfile": null,
+  "transformations": [],
+  "object": {
+    "name": "function.o",
+    "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/142/t1747/function.o",
+    "sha256": "d1f05dae32bfccbcfac57b97255426c2b4ba14ca05055b7c4a0571a6b40bb8ea",
+    "size_bytes": 341232
+  },
+  "receipt_digest_sha256": "b76b759299a9d1eedb6e9bcee9feb1dd5348d010911115d708bcddd0aa6c56f1"
+}

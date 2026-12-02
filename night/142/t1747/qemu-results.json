@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "cases": 113,
+  "threads": 2,
+  "iterations_per_case_per_thread": 2048,
+  "executions": 925696,
+  "negative_state_mutation_detected": true,
+  "compare": "all guest GPRs (excluding reserved guest-memory base), full NZCV, 256 bytes memory",
+  "scope": "source-generated MOV fixtures; functional equivalence against TSO OFF, not weak-order or full game proof",
+  "sanitizers": {
+    "ubsan": "PASS harness only; hand-written/generated ASM is not sanitizer-instrumented",
+    "asan": "UNAVAILABLE: QEMU target SIGSEGV before result; no ASan PASS claimed"
+  },
+  "hashes": {
+    "cases.json": "f47605219ed776b3c27f4a992bf3bf8b708e84045f7e04366017668bf229ae4f",
+    "cases.S": "e518cd18fb1341f389cf52726953a4e114192cf0fbb6ce8329f543f62d1f2813",
+    "host.c": "c6066bcf3566f378d10a2a027f6c84557231aa826d3d3a2b5b77506e9d8590ed",
+    "functional": "cef8cfa8c7cc8e1037524ec33d38f881b8b5710eb4cb2afe524c17c2360634c6"
+  }
+}

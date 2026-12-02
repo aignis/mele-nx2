@@ -1,0 +1,157 @@
+{
+  "delivery": "out\\night-20261201\\indirect-packed-cache-recipe.json",
+  "task": "T1804",
+  "for": "Orquestador",
+  "status": "RESEARCH_COMPLETE_IMPLEMENTABLE_CONTRACT_NOT_VALIDATED",
+  "conclusion": "One isolated 32+32 payload is representable for all 75320 current rows. Implement only a future experimental assembly variant on exact I02 with native quota correction; current cache untouched. No permission to delete barriers from its two-word payload.",
+  "inputs_sha256": {
+    "out/night-20261201/indirect-dispatch-recipe.json": "fde93828ccf14c37a16b710803a2ed3dd4eda6ac3715993aca7bb52c61f731ba",
+    "out/night-20261201/indirect-hash/compose-recipe.json": "e39ffc10c0a5b06cdb7a6432b6a6ddc49b2a6cc2605795ebdceb2ad9ccc4d977",
+    "out/night-20261201/indirect-counter/bare_dispatch_guest.S": "e9d11ce2e4e5afea0ff4834f959768d849be1acc4ffcf75fac51c82d4555ad99",
+    "out/133-savedata-names-prepared/receipt.json": "1814b745b93607a1fba5491181af12cf8e46402c298e9f288fdf6e69652c3c90"
+  },
+  "precedents": [
+    {
+      "url": "https://github.com/FEX-Emu/FEX/blob/main/FEXCore/Source/Interface/Core/LookupCache.h#L150-L167",
+      "license_url": "https://github.com/FEX-Emu/FEX/blob/main/LICENSE",
+      "license": "MIT",
+      "maturity": "Established emulator implementation; inspected current upstream source, no benchmark or compatibility certification",
+      "finding": "Two full-width guest/host fields; exact guest comparison. Invalidation comments at 280-287 acknowledge a soft concurrent guarantee without atomics. Not a precedent proving a shared packed payload."
+    },
+    {
+      "url": "https://github.com/qemu/qemu/blob/master/accel/tcg/tb-jmp-cache.h#L15-L27",
+      "consumer_url": "https://github.com/qemu/qemu/blob/master/accel/tcg/cpu-exec.c#L214-L246",
+      "license": "Header GPL-2.0-or-later; cpu-exec.c LGPL-2.1-or-later per file headers",
+      "maturity": "Established TCG per-CPU jump cache",
+      "finding": "Atomic tb pointer with separate pc relies on single-CPU valid-entry ownership; concurrent invalidation allowed. This ownership contract does not authorize shared pair loads here."
+    }
+  ],
+  "precedent_limit": "No exact shared 32+32 implementation established in searched emulators. Proposed payload is a new local contract, not copied upstream code.",
+  "atomic_reference": {
+    "url": "https://github.com/ARM-software/abi-aa/blob/main/atomicsabi64/atomicsabi64.rst",
+    "sections": "Atomic types; 32-bit mappings; 64-bit types map analogously using X registers",
+    "license": "CC-BY-SA-4.0 AND Apache-Patent-License, documentation reference only",
+    "claim": "Naturally aligned atomic payload; relaxed load/store use ordinary AArch64 LDR/STR. Atomicity is distinct from release/acquire publication of other memory."
+  },
+  "base_evidence": {
+    "elf": "out/133-savedata-names-prepared/133-savedata-names-ME1-nx2.elf",
+    "elf_sha256_recomputed": "3105188b5f63864de1a4ab35ffe84c190edc41bee8173031e21a6492e17404a6",
+    "method": "Independent ELF64 section/symbol/PT_LOAD/RELR parser using Python struct+mmap; no program execution",
+    "rows": 75320,
+    "keys_min": "0x20",
+    "keys_max": "0x2789c70",
+    "target_relative_min": "0xa5f04",
+    "target_relative_max": "0xa48dd08",
+    "keys_or_targets_outside_uint32": 0,
+    "unaligned_targets": 0,
+    "null_targets": 0,
+    "targets_outside_executable_PT_LOAD": 0,
+    "row_pointer_slots_in_RELR": 75320,
+    "image_base_symbol": {
+      "name": "_start",
+      "value": 0,
+      "binding": "GLOBAL HIDDEN, section1"
+    },
+    "note": "Targets are pre-ASLR ELF addends, not observed physical addresses; all bounds must be recertified on candidate final ELF. Row equality with 1b has prior evidence but no 1b object is imported into this isolated design."
+  },
+  "one_design": {
+    "name": "PC32_RVA32_ATOMIC64",
+    "future_switch": "LIFT_INDIRECT_PACKED_CACHE=0 by default; exact I02, only bare_dispatch_guest.o changes, retain545 inputs including quota correction and existing lookup counter; no HLE changes.",
+    "storage": "Separate hidden symbol recomp_indirect_packed_cache, .bss, .balign64, 4096 uint64 words =32768 bytes. Original cache symbols/layout retained for default original path; packed variant must neither read nor write old cache. Never alias payload with original key/target/sequence. No TLS or constructor.",
+    "hash": "Same bucket=(rip^(rip>>12))&4095, stride8 for new storage only.",
+    "payload": "bits31:0 = exact uint32 guest key; bits63:32 = unsigned byte RVA of function relative to runtime &_start. RVA0 reserved empty; word0 empty. No shifts exploiting target alignment; no signed32 restriction. key0 is representable when RVA!=0, though absent in current rows.",
+    "reader": "Keep original frame/gates. One aligned LDR X loads complete payload once. Extract low32 via W write (zero extend), EOR X with original full64 x0 and CBNZ => slow; this rejects every high-bit alias without truncating x0. Extract high32, CBZ => slow. ADRP+ADD hidden _start yields runtime base64; ADD zero-extended RVA gives x16. Join original quota block, not a new return path. Use non-S arithmetic; no helper call.",
+    "writer": "Only after existing recomp_lookup_guest returns nonnull x16 for original saved rip, as current CACHE_STORE sites 213/244. Reject rip>>32 nonzero. Compute delta64=x16-runtime(&_start), reject delta0 or delta>>32 nonzero or x16&3 nonzero; do not truncate first. Final candidate certificate establishes all nonnull lookup outputs are rows in executable image. Encode in registers and one aligned STR X. No halfword/word stores, lock, CAS, exclusive monitor or busy loop. Failed representability skips fill; normal slow execution unchanged.",
+    "aslr": "RVA derived from relocated pointer minus hidden _start runtime address; use ADRP+ADD local binding, never hardcode process load address or truncate pointer. Consumer adds same immutable64 base. Reject any image-load overflow, preemption of _start or multiple code images. Positive/negative load bias above4GiB must roundtrip. Candidate final layout recertifies offsets; no persisted cache across reload."
+  },
+  "publication_and_lifetime": {
+    "invariant": "Every nonzero payload atomically observed is a complete pair produced by the deterministic immutable function M(key) from this process image, never a cross-product of two stores.",
+    "ordering": "One relaxed atomic word per bucket. No new data/code is initialized or published by cache insertion: linked code, rows and RELR relocation complete before guest threads start, using existing loader/thread-start synchronization. Thus no release/acquire pair is required for payload-associated data. Retain all original diagnostic/sample gate acquire loads and thread-start barriers.",
+    "concurrent_writers": "Writers may overwrite each other; any observed whole value is empty or some eligible writer pair. Displaced entries cause misses only. Same-key writers yield identical target; different-key writers are checked against full64 requested key. Last-writer retention/fairness is not a semantic guarantee. Relaxed cache reuse never supplies synchronization for guest memory.",
+    "reentry": "No shared temporary, writer ownership, sequence counter or held lock. Nested same/different-key lookup may overwrite bucket before outer store; outer completes with its original saved key/returned deterministic target. Both legal; no mixed pair. Keep frame/live guest state and callback reentry behavior.",
+    "aba": "A->B->A is harmless because A has identical immutable mapping and lifetime; no version wrapping or reclaimed address. This ceases to hold with rebinding/unload.",
+    "atomic_access_discipline": "Aligned64 LDR/STR on Normal cacheable coherent memory only; no Device mapping, packed struct, mixed-size accesses, memcpy/memset or debug non-atomic writes during concurrent use. C fixture uses alignas(8) atomic_uint64_t and explicit relaxed operations; volatile is insufficient. Verify size/alignment/lock-free property and emitted instructions.",
+    "forbidden_changes": "No dynamic translation, code replacement/unload, target rebinding, row mutation, new code initialization published only by insertion, or changed load base while any guest active. If any is introduced, block candidate; release/acquire alone does not solve reclamation. .data.rel.ro being writable does not prove a row writer; absence of writers is an explicit final-provider contract."
+  },
+  "preserved_behavior": {
+    "gates": "Unchanged LDAR checks lift_fast_diag_block and recomp_sample_enabled. Trace/diagnostic preprocessor bypass unchanged. Nonzero gate skips new cache; no immutable fastpath probe added.",
+    "quota": "Exact I02 native bypass and cooperative quota block unchanged; no skip/double decrement on accepted hit; rejected payload follows existing slow path.",
+    "abi": "Same32-byte fast frame saves x1/x2/x3/x17; only x16 designated scratch/result. x0 original rip unchanged. Use EOR/AND/LSR/ADD/SUB/CBZ/CBNZ and no flag-setting comparisons in fast path. Restore SP/LR/GPR; no SIMD/FPCR/FPSR/PF/AF writes. Slow writer can use original caller scratch inside existing SAVE/RESTORE NZCV protection. CALL and JMP tail conventions unchanged.",
+    "diagnostic": "Keep I02 C lookup/callback/counter. Stable samplingON bypasses both caches and preserves exact count/cadence. OFF hit/miss distribution and thus slow lookup count may differ with new collision publication; report it as cache behavior, not a counter removal. Concurrent toggle keeps baseline in-flight observation window; no stronger guarantee. Exclude optional LIFT_INDIRECT_STATS build initially.",
+    "fallback64": "On high-bit key, mismatch, empty, unrepresentable result, or disabled gate: original SAVE, diag/quota, full64 recomp_lookup_guest, null/external/host>=0x40000000 routing and original ABI. Never branch directly to decoded input and never insert null lookup output."
+  },
+  "litmus_required": [
+    {
+      "case": "Single bucket, two writers",
+      "setup": "word initially0; W0 stores PA=(RA<<32)|KA and W1 stores PB=(RB<<32)|KB with all halves distinct; reader atomic relaxed load once",
+      "allowed": "0, PA, PB; arbitrary stale complete value acceptable",
+      "forbidden": "(RA,KB), (RB,KA), any other mixed/partial pair; accepting PA for requestedKB. Model both C11 atomics and AArch64 LDR/STR with herd7; no test run here."
+    },
+    {
+      "case": "Reentry and ABA",
+      "setup": "outer lookup A interrupted before store; nested B publishes; outer A publishes; reader samples every boundary",
+      "oracle": "all accepted pairs agree with immutable M, no lock wait/deadlock, A/B/A allowed; no progress/fairness claim"
+    },
+    {
+      "case": "Immutable prepublication",
+      "setup": "code/table/base initialized before thread start; relaxed cache values select only this immutable state",
+      "oracle": "accepted target data initialized. Negative mutant initializes mutable target data then stores payload relaxed without prior thread-start publication: ordering proof must reject even if stress passes."
+    }
+  ],
+  "mutants_required": [
+    "Split payload into two STR W writes or two LDR W reads: mixed-pair litmus must admit forbidden result and bank must reject mutant.",
+    "Compare only low32 requested rip: key+2^32 collision must falsely hit and be caught.",
+    "Truncate pointer/delta before bounds check; signed32 instead of unsigned; wrong ASLR base; omit base add: bounds/ASLR oracle rejects.",
+    "Treat empty word as key0 hit; cache null; omit full-key equality under collisions: catch with target-return fixture.",
+    "Flag-setting CMP/TST on fast path, skip/double quota decrement or missing restore: full ABI oracle rejects.",
+    "Rebind M(A) or unload old code with a stale payload: lifetime contract checker must block; do not accept as valid stress configuration."
+  ],
+  "banks_required": [
+    {
+      "reuse": "out/night-20261201/indirect-counter/cache-adapted.c and cache-fixture.S",
+      "required": "Retarget to separate payload. Compare actual assembled macro to exact133 route/ABI oracle; empty/warm/conflict, CALL/JMP,0/1/2/UINT_MAX quota, gates, all GPR/LR/SP/NZCV patterns, PF/AF, FPCR/FPSR and q0..q31; nested callback/HLE cases. Existing PASS not transferred."
+    },
+    {
+      "reuse": "out/night-20261201/indirect-counter/routes-adapted.c and routes-fixture.S",
+      "required": "Same/different-key colliding concurrent writers, nested reentry same bucket, repeated slots incl first/last; accepted pair must match immutable map. Repeat physical ARM64 normal-memory stress after model checks; QEMU does not model all weak ordering."
+    },
+    {
+      "reuse": "out/night-20261201/indirect-hash/producer/counter.c binary oracle and /home/icasula/e2-t72-all-in-one/tests/arm64/indirect/run_cache.sh",
+      "required": "Nonexecuting resolver fixture using actual shared assembly macro for all75320 rows plus gaps/random/high-bit aliases/0/UINT64_MAX; return pointer without calling arbitrary host addresses. Differential64 slow oracle; full packing roundtrip with random64 ASLR biases including >4GiB. Synthetic unsigned32 key/RVA boundaries, target alignment, offset0 and out-of-range fills."
+    },
+    {
+      "reuse": "tests/arm64/indirect/run.py, run_shim.py, run_memory.py",
+      "required": "Bind candidate actual production providers. Stable samplingON exact count/callback cadence incl recursive65536 crossing; defaultOFF byte-equivalence for old cache path. No new index/hash/HLE/quota object changes."
+    },
+    {
+      "required": "Separate C atomics TSAN and ASan/UBSan fixtures; disassembly gate proves single64 payload accesses and retained gates/quota; herd7 litmus and negative mutants required. Sanitizers/models/stress are complementary, not substitutes for lifetime proof."
+    }
+  ],
+  "delivery_gates": [
+    "Before composition: sealed producer patch/command and one changed object; do not modify current cache or E1 indexed HLE tree. Default original build unchanged; experimental variant isolated.",
+    "On exact final nx2 ELF/NRO: all row keys/RVAs fit, correct75320 relocations/executable destinations, _start hidden0, cache alignment/storage Normal coherent, startup relocations before threads, no row/code/base rebinding, unchanged TLS/constructors/wrappers and check_nro.",
+    "Independent ISA and static/startup review, new litmus/mutant/ABI banks bound to hashes. No old seqlock barrier removal accepted unless accesses are demonstrably to new single-word payload.",
+    "Performance unmeasured. Only future paired same-base physical measurement can establish cost or benefit; no FPS inference and no dependency on quota/fastpath/HLE work."
+  ],
+  "blockers": [
+    "Implementation not started; required litmus, mutants and candidate banks not run.",
+    "Parent bounds/startup evidence does not certify future layout or alias writers. Final immutable-provider/lifetime audit mandatory; block if target rebinding/unload cannot be excluded.",
+    "No exact external packed implementation validated: use original local code under repository GPL obligations, no external code transplant proposed."
+  ],
+  "activity": {
+    "implementation_modified": false,
+    "compiled": false,
+    "banks_run": false,
+    "ftp": false,
+    "current_cache_modified": false,
+    "only_written_artifact": "out\\night-20261201\\indirect-packed-cache-recipe.json",
+    "git": "Read-only ls-remote observed master763265c62eb1ef34965a83a25642790f1c7af822; no code commit/push for generated out research artifact"
+  },
+  "pilot_base_correction": {
+    "task": "T1841",
+    "parent": "out/night-20261201/I02-quota-native/verification.json",
+    "previous": "exact133",
+    "reason": "User #772; retain I02 native quota correction; no new HLE/hash/counter delta",
+    "historical_evidence": "133 evidence remains historical; use bounds-I02 and final candidate recertification"
+  }
+}

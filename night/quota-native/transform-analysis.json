@@ -1,0 +1,11 @@
+{
+  "parent_source_sha256": "e9d11ce2e4e5afea0ff4834f959768d849be1acc4ffcf75fac51c82d4555ad99",
+  "new_source_sha256": "3d9f73e4d6d2ca0084198bf2f4fa36209811a22b1cda2fa83b940ce826bfa114",
+  "inverse_exact": true,
+  "all_barriers_preserved": true,
+  "gates_preserved": true,
+  "cooperative_block_unchanged": true,
+  "changed_objects": [
+    "bare_dispatch_guest.o"
+  ]
+}

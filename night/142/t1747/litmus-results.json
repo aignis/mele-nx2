@@ -1,0 +1,118 @@
+{
+  "status": "PASS",
+  "runs": 22,
+  "results": [
+    {
+      "name": "MP_b_fenced",
+      "observation": "Never",
+      "fixture_sha256": "4289a93fdbe7c78e683212deea5c5e5706b7f7e889a6cebd12b6a298f2edce93"
+    },
+    {
+      "name": "MP_b_ordered",
+      "observation": "Never",
+      "fixture_sha256": "9a33e4289eda3212a7a8a0a7a9971b4ef626a96ed205668ce0b12fa13dcb1fda"
+    },
+    {
+      "name": "LB_b_fenced",
+      "observation": "Never",
+      "fixture_sha256": "4aa58138c9663ec3f7635534e09e6a1fa45cdba7ce86553913adbd0723674d99"
+    },
+    {
+      "name": "LB_b_ordered",
+      "observation": "Never",
+      "fixture_sha256": "5d3d1caf6cc5ae2ca884336fa285c32584e95a12b8089f935f527e35eb780e88"
+    },
+    {
+      "name": "MP_h_fenced",
+      "observation": "Never",
+      "fixture_sha256": "99c83da4131f4c56c3109b891ea6b97857237e946986e5079d5bbcc385e47223"
+    },
+    {
+      "name": "MP_h_ordered",
+      "observation": "Never",
+      "fixture_sha256": "a67a813022c35deebcdc3d11c5e07af5f676898cbbcb3e8f1193d0eac43bc248"
+    },
+    {
+      "name": "LB_h_fenced",
+      "observation": "Never",
+      "fixture_sha256": "af4f9bdc2d1f10bd2bc7a38e35ee691c3685d29c4be401d37391cf2fa3bf07b9"
+    },
+    {
+      "name": "LB_h_ordered",
+      "observation": "Never",
+      "fixture_sha256": "f81b09cfcd32ea9fd57a73ebfa959ccef192fe7eaa3b741829255043769c32e4"
+    },
+    {
+      "name": "MP_w_fenced",
+      "observation": "Never",
+      "fixture_sha256": "24672509443886c179d98167a46e161ea70e9b28c4ce62761d1ca03956b06c51"
+    },
+    {
+      "name": "MP_w_ordered",
+      "observation": "Never",
+      "fixture_sha256": "7d3fe1fd9a2cfa791e381f13bd456e851e90737f2045cda572479100c72bb9d1"
+    },
+    {
+      "name": "LB_w_fenced",
+      "observation": "Never",
+      "fixture_sha256": "c591ac3c8af818aa34174bf2b0eb98e2d402f631ac9cd5fc66e502b5662362f4"
+    },
+    {
+      "name": "LB_w_ordered",
+      "observation": "Never",
+      "fixture_sha256": "a3b68894106d46995e56e24e9d197e5f3375988a8bc075bb0df3dc91ea63d847"
+    },
+    {
+      "name": "MP_x_fenced",
+      "observation": "Never",
+      "fixture_sha256": "f15bcd2fe51f044c6cab6be3b876361376d2bcac93bad94f23ca871e7df73267"
+    },
+    {
+      "name": "MP_x_ordered",
+      "observation": "Never",
+      "fixture_sha256": "20f7d6fbafab79ccf45afd77fab7d6bc54a696596f5c10c71c2d1d3650c615f0"
+    },
+    {
+      "name": "LB_x_fenced",
+      "observation": "Never",
+      "fixture_sha256": "289ab9ab128c58104d035b838602dc62c6bd3b1cf428dfb7bd00d18084fcd82f"
+    },
+    {
+      "name": "LB_x_ordered",
+      "observation": "Never",
+      "fixture_sha256": "d639291ab4394e92fbc97739aefdb63b7c1553860a7403febe3f231200ff79f2"
+    },
+    {
+      "name": "SB_W_fenced",
+      "observation": "Sometimes",
+      "fixture_sha256": "4bb06981649973202193a55cc1bac7dd09ef9b385ac1f5894143e7264768814c"
+    },
+    {
+      "name": "SB_W_ordered",
+      "observation": "Sometimes",
+      "fixture_sha256": "ece781cd54f463fd291dc44db9e3e3785955c95fe3733405874e56c4181cc3dc"
+    },
+    {
+      "name": "SB_X_fenced",
+      "observation": "Sometimes",
+      "fixture_sha256": "eb005f69826a57da2fadf6e17b979f05aa2bac5b2e0a8128a8e7504f36d2c2ac"
+    },
+    {
+      "name": "SB_X_ordered",
+      "observation": "Sometimes",
+      "fixture_sha256": "2e6900171f7c145d145b1b9834105c4f4bff561cdef607afa9015adbfbc2e141"
+    },
+    {
+      "name": "MFENCE_SB_fenced",
+      "observation": "Never",
+      "fixture_sha256": "7e3bb58d8adafa448a65e2e136abf7d347a496ec4e7fc47bf504a01d35a14916"
+    },
+    {
+      "name": "MFENCE_SB_ordered",
+      "observation": "Never",
+      "fixture_sha256": "0158829d7ac4a34f507b12374540f6f09ca902bae8df80fd9e9388849aa7391b"
+    }
+  ],
+  "model_sha256": "645c6a73876d2a6aa5076bd61aca35c254a51b16d411205958834353fbae2738",
+  "scope": "finite witnesses of aligned scalar ordering, normal shared memory/common ISH domain; not whole-program proof"
+}

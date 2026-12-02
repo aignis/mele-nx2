@@ -1,0 +1,13 @@
+Test LB_x_ordered Allowed
+States 3
+0:X0=0; 1:X0=0;
+0:X0=0; 1:X0=1;
+0:X0=1; 1:X0=0;
+No
+Witnesses
+Positive: 0 Negative: 3
+Condition exists (0:X0=1 /\ 1:X0=1)
+Observation LB_x_ordered Never 0 3
+Time LB_x_ordered 0.01
+Hash=274ca89abe82a9342f50c07bfea089c9
+

@@ -1,0 +1,52 @@
+16:     str x7,[sp,#792]
+17:     str x16,[sp,#800]
+21:     mrs x16,nzcv
+22:     str x16,[sp,#832]
+23:     mrs x16,fpcr
+25:     str x16,[sp,#720]
+30:     stp x25,x26,[sp,#48]
+37:     stp x27,x28,[sp,#144]
+59:     LIFT_MATERIALIZE_GUEST_FLAGS x16,x3
+60:     ldr x3,[x16,#0x98]
+68:     str x3,[x16,#0x98]
+70:     LIFT_MATERIALIZE_GUEST_FLAGS x16,x3
+87:     ldr x16,[sp,#720]
+89:     msr fpcr,x16
+99:     ldp x25,x26,[sp,#48]
+105:     ldp x27,x28,[sp,#144]
+113:     ldr x7,[sp,#792]
+116:     ldr x16,[sp,#832]
+117:     msr nzcv,x16
+118:     ldr x16,[sp,#800]
+128:     mrs x16, nzcv
+129:     str x16, [sp]
+161:     ldr x16, [x2, x3, lsl #3]
+162:     cbz x16, .Lfast_slow
+163:     and x17, x16, #1
+164:     bic x16, x16, #3
+194:     str x16,[sp]
+195:     and x0,x29,#0x7fffffffffffffff
+196:     ldr x1,[x28,x26]
+199:     ldr x16,[sp]
+201:     mov x0, x28
+205:     blr x16
+209:     and x1, x29, #0x7fffffffffffffff
+275:     ldr x16, [sp]
+276:     msr nzcv, x16
+280:     ldr x16, [sp]
+281:     msr nzcv, x16
+307:     stp  x25, x26, [sp, #48]
+308:     stp  x27, x28, [sp, #64]
+319:     mov  x28, x1
+329:     mov  x25, xzr
+330:     stp x16, x30, [sp, #-16]!
+332:     mov x4, x16
+333:     ldp x16, x30, [sp], #16
+335:     msr nzcv, x17
+337:     mrs x17, nzcv
+338:     stp x16, x30, [sp, #-16]!
+340:     mov x4, x16
+341:     ldp x16, x30, [sp], #16
+353:     ldp  x27, x28, [sp, #64]
+354:     ldp  x25, x26, [sp, #48]
+366:     adr x16, 9f

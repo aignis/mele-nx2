@@ -1,0 +1,16 @@
+{
+  "task": "T1870",
+  "commit": "fea7b7fb7a1def2cddc21c6035dec38e9d599649",
+  "source_commit": "0a2d90df2e1c14bb6c032e07c089b08b14d89fc7",
+  "remotes": {
+    "e2/t1870-indirect-two-way": "fea7b7fb7a1def2cddc21c6035dec38e9d599649\trefs/heads/e2/t1870-indirect-two-way",
+    "entrega/1870-indirect-two-way": "fea7b7fb7a1def2cddc21c6035dec38e9d599649\trefs/heads/entrega/1870-indirect-two-way"
+  },
+  "push_verified": true,
+  "utc": "2026-12-02T04:58:13.051267+00:00",
+  "free_bytes": {
+    "/mnt/c": 285573017600,
+    "/mnt/v": 325914460160,
+    "/": 804784074752
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "decoded_words": 719,
+  "executable_sections": [
+    "Disassembly of section .text.now:",
+    "Disassembly of section .text.pf_switch_failure:",
+    "Disassembly of section .text.pf_switch_init:",
+    "Disassembly of section .text.pf_switch_mark:",
+    "Disassembly of section .text.pf_switch_principal:",
+    "Disassembly of section .text.pf_switch_status:",
+    "Disassembly of section .text.pf_switch_stop:",
+    "Disassembly of section .text.sample:",
+    "Disassembly of section .text.writer:"
+  ],
+  "mode": "full llvm-objdump -d; no symbol/address filter",
+  "elf": "/mnt/v/masseffect/me1-sw2/out/night-20261201/C-profiler-on133/isa-evidence-t1929/libguest_profiler_switch--switch_capture.c.o",
+  "prohibited": [],
+  "observed_sme_sve": [],
+  "note": "Compare guarded libgcc and unwinder cntd instructions against accepted 08; five unwinder cntd have no proven guard."
+}

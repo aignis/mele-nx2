@@ -1,0 +1,8 @@
+{
+  "branch": "entrega/1862-indirect-hit-prologue",
+  "work_branch": "e2/t1862-indirect-hit-prologue",
+  "commit": "7d3524fe1d5ef9dfeefea781e0bec0451cde322c",
+  "remote": "7d3524fe1d5ef9dfeefea781e0bec0451cde322c\trefs/heads/entrega/1862-indirect-hit-prologue",
+  "push_verified": true,
+  "recipe_sha256": "b8d8a91dcf9c03c6e9fb5a0eedde0b7dcb6e9b279a180c4cdb6373714ca2363b"
+}

@@ -1,0 +1,203 @@
+{
+  "task": "T1845",
+  "variant_id": "I06-packed-cache",
+  "status": "BLOCKED_FINAL_PACKED_GATES",
+  "artifacts": {
+    "nro": {
+      "path": "out/night-20261201/I06-packed-cache/I06-packed-cache-ME1.nro",
+      "sha256": "036d90b1398ff3e9246cd9e079c51796e6aef969d7eb86bdc33766b338883b0a",
+      "bytes": 190664760
+    },
+    "elf_raw": {
+      "path": "out/night-20261201/I06-packed-cache/I06-packed-cache-ME1.elf",
+      "sha256": "93b8ee999736ef7f30ddd04f9bc5c596d5f39b7a388e10e1572f4ac1fd4c3baa",
+      "bytes": 387044504
+    },
+    "elf_final": {
+      "path": "out/night-20261201/I06-packed-cache/I06-packed-cache-ME1-nx2.elf",
+      "sha256": "d738caca77c58bc799c0e45b60b26cf5edaae789afe226f6d84cae1a7faa5ae9",
+      "bytes": 387044504
+    },
+    "map": {
+      "path": "out/night-20261201/I06-packed-cache/I06-packed-cache-ME1.map",
+      "sha256": "81bd948cbacf38a121c88ed7c5e1b9cf327b33de9029f42195ca78d38a65c1ab",
+      "bytes": 29334153
+    },
+    "nacp": {
+      "path": "out/night-20261201/I06-packed-cache/I06-packed-cache-ME1.nacp",
+      "sha256": "4d6c52fac33aa0e2ba81b6d82cd1614d5c4f939ffd276a07a88e0ffa009f19a4",
+      "bytes": 16384
+    }
+  },
+  "parent": {
+    "nro": {
+      "path": "out/night-20261201/I02-quota-native/I02-quota-native-ME1.nro",
+      "sha256": "4bbbc087d915b8c7fe9faf4e210cd9fdc41dc897b0869e9719302c7c54470f6b",
+      "bytes": 190664760
+    },
+    "elf_raw": {
+      "path": "out/night-20261201/I02-quota-native/I02-quota-native-ME1.elf",
+      "sha256": "574e3b6f402417838a18b7c15c2426160d494fb5aea53c647442588646865b67",
+      "bytes": 387044416
+    },
+    "elf_final": {
+      "path": "out/night-20261201/I02-quota-native/I02-quota-native-ME1-nx2.elf",
+      "sha256": "0fe38024c6aa53dfd748e8c96916294fcef4ac6a980e6ea9470ee726bd3c7e34",
+      "bytes": 387044416
+    },
+    "map": {
+      "path": "out/night-20261201/I02-quota-native/I02-quota-native-ME1.map",
+      "sha256": "24cbd2f69de32cc769af05f2a130551aeacc02af34baabbacd59827fc8d27c71",
+      "bytes": 29334160
+    },
+    "nacp": {
+      "path": "out/night-20261201/I02-quota-native/I02-quota-native-ME1.nacp",
+      "sha256": "4d6c52fac33aa0e2ba81b6d82cd1614d5c4f939ffd276a07a88e0ffa009f19a4",
+      "bytes": 16384
+    }
+  },
+  "integration_reference": {
+    "repository": "/home/icasula/e1-spin-fastpath/src",
+    "local_commit": "dcbcc1bc2db2b521dc1c2a4ceeef293b4e28e707",
+    "remote": "31710e967d5bd15e9bf03e89605c57af3f8ee952\trefs/heads/integration/me1",
+    "tree_status": "",
+    "remote_url": "https://github.com/aignis/mele-nx2.git",
+    "no_synchronization": true,
+    "utc": "2026-12-02T03:24:51.971403+00:00",
+    "ancestry_counts_local_remote": "226\t3",
+    "explanation": "Link frozen exact I02 inputs plus compiled packed-cache activation in bare_dispatch_guest.o only; checkout is not rebuilt; local and remote refs unchanged.",
+    "disk_free": {
+      "/mnt/c": 286214963200,
+      "/mnt/v": 330855088128,
+      "/": 805120962560
+    }
+  },
+  "input_recipe": {
+    "task": "T1841",
+    "interface": "packed-cache-asm-compose-v1",
+    "objects_ready": true,
+    "status": "OBJECTS_READY_QEMU_BOUNDED_FINAL_GATES_OPEN",
+    "parent": {
+      "path": "out/night-20261201/I02-quota-native/verification.json",
+      "sha256": "b26581bdedfe580767ae172b3ff39ade82913f2d5cccb72da8bc9212da63acd9"
+    },
+    "changed_objects": [
+      "bare_dispatch_guest.o"
+    ],
+    "default": "LIFT_INDIRECT_PACKED_CACHE=0",
+    "scope": "ASM only; separate hidden aligned64 BSS32768; I02 native quota retained; original barriers retained; no link/FTP",
+    "final_elf_gates": [
+      "_start GLOBAL HIDDEN value0",
+      "75320 row keys/RVAs checked64 before truncation, executable destinations and relocations",
+      "new payload same coherent Normal RW PT_LOAD as old cache; no Device/DMA aliases",
+      "all130 constructors and loader before threadStart have no consumers; immutable rows/base/code lifetime; no live reset",
+      "independent ISA/startup review/check_nro"
+    ],
+    "limits": [
+      "QEMU cannot certify physical memory attributes or weak ordering; no C11 claim; final ELF gates pending",
+      "No final ELF/NRO linked or uploaded; no physical performance claim",
+      "Inherited545 inputs only conserved by hash, no complete source-object provenance",
+      "No C11/sanitizer64 claim because payload is ASM-only",
+      "Final constructor/lifetime/Normal coherent mapping certification required before delivery; parent static inventory is partial"
+    ],
+    "delivery_classification": "PARTIAL_DIAGNOSTIC",
+    "global_pass": false,
+    "substitution": [
+      {
+        "name": "bare_dispatch_guest.o",
+        "before": {
+          "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/quota-native/bare_dispatch_guest.o",
+          "sha256": "d998b9a530500cf08f6f321d504ac58941bd8dab9c4aab1f3b4ebf0bd35e384e",
+          "bytes": 4944
+        },
+        "after": {
+          "path": "out/night-20261201/packed-cache-asm/ON.o",
+          "sha256": "0133e8219a8a5275a1a1bb96786b67212dc037d2c8c03b476561fc53a6518df3",
+          "bytes": 5224
+        },
+        "receipt": {
+          "path": "out/night-20261201/packed-cache-asm/ON.receipt.json",
+          "sha256": "597826af04c6b3011dbce631dcee2ad88d082d127256d26276220d9ff1cb15ff",
+          "bytes": 3009
+        }
+      }
+    ],
+    "unchanged_inputs": 545,
+    "quota": "I02 native bypass and cooperative decrement preserved inside changed object",
+    "source_commit": "8b037f00bb0d46a1db3b119f24b0446159a79055",
+    "frozen_inputs": {
+      "path": "out/night-20261201/packed-cache-asm/frozen-inputs.json",
+      "sha256": "572c48e4ba3dfb770215627f3657b1011aea06fe4f63e10303b8f1b9212e91df",
+      "bytes": 103665
+    },
+    "activation": "compile with LIFT_INDIRECT_PACKED_CACHE=1; source default0; no runtime toggle or reset",
+    "evidence": {
+      "bank-results.json": "d6b887397c0f0ce99920680408fbd2fe5687b77a08330243438ad714a2d2ff8d",
+      "resolver-results.json": "89e55a30c125fbfde734909c4208cb03a32331b4497d5e842260d0e2c8f89697",
+      "static-object.json": "c72ed803002db416a8f32565b6d8fbca2a21640c97a4f51f2bc122814a58e018",
+      "ON.isa.json": "c63029c2576d13e9b1dfe79b76bbd3ecc967cc96b258a9c15fd2d9a6b17e4895",
+      "OFF.isa.json": "c26faadc8b86080eb1780246c9b7f782f9c2b6085d1433e986eabe673511e599",
+      "OFF.receipt.json": "fbc62a41a6aaab6ee84126d68ff76188447c02ca9cae827b5be31e79e4d185f5"
+    },
+    "remaining_gates": [
+      "_start GLOBAL HIDDEN value0",
+      "75320 row keys/RVAs checked64 before truncation, executable destinations and relocations",
+      "new payload same coherent Normal RW PT_LOAD as old cache; no Device/DMA aliases",
+      "all130 constructors and loader before threadStart have no consumers; immutable rows/base/code lifetime; no live reset",
+      "independent ISA/startup review/check_nro"
+    ],
+    "disk": {
+      "utc": "2026-12-02 03:18:12.408794+00:00",
+      "C_free": 286181429248,
+      "V_free": 330867933184
+    }
+  },
+  "checks": {
+    "clean_link": "PASS",
+    "check_nro": "PASS",
+    "ordered_LOAD_554": "PASS",
+    "unchanged_inputs_545": "PASS",
+    "row_relocations_75320": "PASS",
+    "libgcc_final_offsets": "PASS",
+    "wrappers_consumers": "PASS_STATIC",
+    "banks": "Producer banks reused by frozen hash, not repeated",
+    "frozen_and_staged_postlink_recheck": "PASS",
+    "selected_receipt_sha256": "0133e8219a8a5275a1a1bb96786b67212dc037d2c8c03b476561fc53a6518df3",
+    "TLS_layout_sizes_flags_alignment": "PASS_EXACT_I02",
+    "TLS_payload": "PENDING_INDEPENDENT_REVIEW",
+    "barriers": "Old path retained in source/OFF object; ON uses packed path per recipe; independent ISA pending",
+    "packed_final_gates": "BLOCKED_FINAL_LIFETIME_AND_MEMORY_ATTRIBUTE_GATES"
+  },
+  "startup_dossier": "out/night-20261201/I06-packed-cache/startup-dossier.json",
+  "delivery_classification": "PARTIAL_DIAGNOSTIC",
+  "provenance": "New ON bare_dispatch_guest compile receipt; inherited inputs hash preserved without complete source-object provenance",
+  "gates": {
+    "review": "PENDING",
+    "isa": "PENDING",
+    "ftp": false
+  },
+  "ftp": false,
+  "activation": "compile with LIFT_INDIRECT_PACKED_CACHE=1; source default0; no runtime toggle or reset",
+  "limitations": [
+    "No physical memory/weak-order certification",
+    "No global PASS; PARTIAL_DIAGNOSTIC",
+    "No banks repeated, compiler, FTP, or new source changes",
+    "ISA and functional independent reviews pending"
+  ],
+  "startup_dossier_sha256": "e39b85c8930307e29f984813b6f93ed5a272089878ff328c6941af9af7e706a1",
+  "delivery_allowed": false,
+  "blocked": [
+    {
+      "gate": "All130 constructors and loader before threadStart have no consumers; immutable rows/base/code lifetime; no live reset",
+      "reason": "Complete transitive direct/indirect call and alias audit absent. Final init-array inventory and early-loader disassemblies do not establish non-consumption or absence of wide/aliased resets across all inherited providers."
+    },
+    {
+      "gate": "Normal coherent memory, no Device/DMA aliases",
+      "reason": "ELF proves shared RW PT_LOAD/BSS only. Runtime mapping attributes/alias lifetime are not encoded by PT_LOAD flags; no trace or complete loader/mapping proof supplied."
+    }
+  ],
+  "packed_final_gates": {
+    "path": "out/night-20261201/I06-packed-cache/packed-final-gates.json",
+    "sha256": "746c20601f1b6bb35f2ef7ce73e612b18510c7959bab35bc54cc1745ed41b9a4"
+  }
+}

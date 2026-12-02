@@ -1,0 +1,62 @@
+{
+  "status": "PASS",
+  "object_sha256": "1f38f809955b6c6db3c5ad9ef02d4266328644df66f42c95a3c132bb8baae038",
+  "entry": "0xa496a60",
+  "bytes": 308,
+  "relocations": [
+    {
+      "offset": 0,
+      "type": 275,
+      "symbol": ".bss",
+      "target": "0xb7597d0"
+    },
+    {
+      "offset": 16,
+      "type": 277,
+      "symbol": ".bss",
+      "target": "0xb7597d0"
+    },
+    {
+      "offset": 36,
+      "type": 275,
+      "symbol": ".rodata",
+      "target": "0xae04380"
+    },
+    {
+      "offset": 44,
+      "type": 275,
+      "symbol": "recomp_dispatch_rows",
+      "target": "0xb3c8390"
+    },
+    {
+      "offset": 60,
+      "type": 277,
+      "symbol": ".rodata",
+      "target": "0xae04380"
+    },
+    {
+      "offset": 64,
+      "type": 277,
+      "symbol": "recomp_dispatch_rows",
+      "target": "0xb3c8390"
+    },
+    {
+      "offset": 136,
+      "type": 277,
+      "symbol": "recomp_dispatch_rows",
+      "target": "0xb3c8390"
+    },
+    {
+      "offset": 200,
+      "type": 277,
+      "symbol": "recomp_dispatch_rows",
+      "target": "0xb3c8390"
+    },
+    {
+      "offset": 272,
+      "type": 283,
+      "symbol": "recomp_note_target",
+      "target": "0xa4902c0"
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "task": "T1800",
+  "tests": [
+    {
+      "name": "build-LIFT_SHEPARD_TRACE",
+      "returncode": 0,
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-static",
+        "-no-pie",
+        "-O2",
+        "-pthread",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-DME1_HOST_BENCH",
+        "-DLIFT_INDIRECT_CACHE",
+        "-I/home/icasula/e1-t1446-terminal-runtime/runtime/switch/source",
+        "-I/home/icasula/e1-t1446-terminal-runtime/runtime/bare",
+        "-I/mnt/v/masseffect/me1-sw2/out/night-20261201/quota-native",
+        "-I/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath",
+        "-DLIFT_SHEPARD_TRACE",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/quota-native/gates.c",
+        "/home/icasula/e1-t1446-terminal-runtime/runtime/bare/guest_context.c",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/quota-native/context.S",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/cache-fixture.S",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/quota-native/bare_dispatch_guest.S",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hash/dispatch_gen.o",
+        "-Wl,--gc-sections",
+        "-o",
+        "/tmp/me1-build/t1800/LIFT_SHEPARD_TRACE"
+      ]
+    },
+    {
+      "name": "LIFT_SHEPARD_TRACE",
+      "returncode": 0,
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/tmp/me1-build/t1800/LIFT_SHEPARD_TRACE"
+      ]
+    },
+    {
+      "name": "build-LIFT_INDIRECT_DIAGNOSTIC",
+      "returncode": 0,
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-static",
+        "-no-pie",
+        "-O2",
+        "-pthread",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-DME1_HOST_BENCH",
+        "-DLIFT_INDIRECT_CACHE",
+        "-I/home/icasula/e1-t1446-terminal-runtime/runtime/switch/source",
+        "-I/home/icasula/e1-t1446-terminal-runtime/runtime/bare",
+        "-I/mnt/v/masseffect/me1-sw2/out/night-20261201/quota-native",
+        "-I/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath",
+        "-DLIFT_INDIRECT_DIAGNOSTIC",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/quota-native/gates.c",
+        "/home/icasula/e1-t1446-terminal-runtime/runtime/bare/guest_context.c",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/quota-native/context.S",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/cache-fixture.S",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/quota-native/bare_dispatch_guest.S",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hash/dispatch_gen.o",
+        "-Wl,--gc-sections",
+        "-o",
+        "/tmp/me1-build/t1800/LIFT_INDIRECT_DIAGNOSTIC"
+      ]
+    },
+    {
+      "name": "LIFT_INDIRECT_DIAGNOSTIC",
+      "returncode": 0,
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/tmp/me1-build/t1800/LIFT_INDIRECT_DIAGNOSTIC"
+      ]
+    },
+    {
+      "name": "build-software-flags",
+      "returncode": 0,
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-static",
+        "-no-pie",
+        "-O2",
+        "-pthread",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-DME1_HOST_BENCH",
+        "-DLIFT_INDIRECT_CACHE",
+        "-I/home/icasula/e1-t1446-terminal-runtime/runtime/switch/source",
+        "-I/home/icasula/e1-t1446-terminal-runtime/runtime/bare",
+        "-I/mnt/v/masseffect/me1-sw2/out/night-20261201/quota-native",
+        "-I/mnt/v/masseffect/me1-sw2/out/night-20261201/immutable-fastpath",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/quota-native/software-flags.c",
+        "/home/icasula/e1-t1446-terminal-runtime/runtime/bare/guest_context.c",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/quota-native/context.S",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-counter/cache-fixture.S",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/quota-native/bare_dispatch_guest.S",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hash/dispatch_gen.o",
+        "-Wl,--gc-sections",
+        "-o",
+        "/tmp/me1-build/t1800/flags"
+      ]
+    },
+    {
+      "name": "software-flags",
+      "returncode": 0,
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/tmp/me1-build/t1800/flags"
+      ]
+    }
+  ]
+}

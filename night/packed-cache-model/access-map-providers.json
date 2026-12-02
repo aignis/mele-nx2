@@ -1,0 +1,28 @@
+{
+  "recomp_indirect_cache": [
+    " .bss           0x000000000b7397b0       0x18 lift_pm4_queue.o\n *fill*         0x000000000b7397c8        0x8 \n .bss           0x000000000b7397d0    0x20000 bare_dispatch_guest.o\n                0x000000000b7397d0                recomp_indirect_cache"
+  ],
+  "recomp_indirect_packed_cache": [],
+  "recomp_dispatch_rows": [
+    " *(.data.rel.ro .data.rel.ro.* .gnu.linkonce.d.rel.ro.*)\n .data.rel.ro   0x000000000b3c8390        0x0 /opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/pic/crti.o\n .data.rel.ro   0x000000000b3c8390   0x126380 dispatch_gen.o\n                0x000000000b3c8390                recomp_dispatch_rows"
+  ],
+  "recomp_dispatch_index": [],
+  "recomp_lookup_guest": [
+    " *fill*         0x000000000a496a74        0xc \n .text.recomp_lookup_guest\n                0x000000000a496a80      0x134 dispatch_gen.o\n                0x000000000a496a80                recomp_lookup_guest"
+  ],
+  "_start": [
+    ".text           0x0000000000000000  0xace2d38\n *(.crt0)\n .crt0          0x0000000000000000      0x13c /opt/devkitpro/libounce/lib/libounce.a(switch_crt0.o)\n                0x0000000000000000                _start"
+  ],
+  "__nx_dynamic": [
+    " *fill*         0x000000000ac9d8f0       0x10 \n .text.__nx_dynamic\n                0x000000000ac9d900      0x200 /opt/devkitpro/libounce/lib/libounce.a(dynamic.o)\n                0x000000000ac9d900                __nx_dynamic"
+  ],
+  "__libnx_init": [
+    " *fill*         0x000000000acadb88       0x18 \n .text.__libnx_init\n                0x000000000acadba0       0x30 /opt/devkitpro/libounce/lib/libounce.a(init_malloc.o)\n                0x000000000acadba0                __libnx_init"
+  ],
+  "threadStart": [
+    " *fill*         0x000000000acacc6c       0x14 \n .text.threadStart\n                0x000000000acacc80        0x8 /opt/devkitpro/libounce/lib/libounce.a(thread.o)\n                0x000000000acacc80                threadStart"
+  ],
+  "me1_thread_create": [
+    " *fill*         0x000000000a4c8818        0x8 \n .text.me1_thread_create\n                0x000000000a4c8820      0x5dc lift_threads.o\n                0x000000000a4c8820                me1_thread_create"
+  ]
+}

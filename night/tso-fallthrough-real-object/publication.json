@@ -1,0 +1,46 @@
+{
+  "task": "T1885",
+  "utc": "2026-12-02T06:54:29.904055+00:00",
+  "commit": "90b4d0653324d27da2044c12697b5c9b438eeb2d",
+  "parent": "da6dc4bc9f892a027f47ff5857095592df63259a",
+  "push_verified": true,
+  "remote": {
+    "e2/t1885-tso-real-object": "90b4d0653324d27da2044c12697b5c9b438eeb2d",
+    "entrega/1885-tso-real-object": "90b4d0653324d27da2044c12697b5c9b438eeb2d"
+  },
+  "remote_verification": "Separate Windows git pushes; ls-remote returned this hash for both branches",
+  "files_byte_equal_to_commit": true,
+  "files": {
+    "out/night-20261201/tso-fallthrough-real-object/compare_off.py": "0bda2d6651d3e4cdc20099a84a3be654c7f3c6944c4dae173e1bd920c78f61ea",
+    "out/night-20261201/tso-fallthrough-real-object/decoded-edges.json": "20b6ceeee0769958a18d2dd69c38d54e162a4e7a7d4144c935f3528a67c93631",
+    "out/night-20261201/tso-fallthrough-real-object/diagnose_off.py": "d28685819226ea48bcf84035abd95925bbf56208cab9317e1a994bf97ad77a7a",
+    "out/night-20261201/tso-fallthrough-real-object/emitted-remap.json": "09eaf345134163766f92e6004170113bb7d6bf38c64b0ec0d8909bb546866f93",
+    "out/night-20261201/tso-fallthrough-real-object/finalize_cut.py": "18e6b7b7a742ec61e9c1c2b601604fc852ee6f28ec30ac97ea5f22fd6ead97a5",
+    "out/night-20261201/tso-fallthrough-real-object/find_recipe.py": "f717617cf6f7721c63c748a1e516f8b547a99bdab0771c5e3135fecd07881b9d",
+    "out/night-20261201/tso-fallthrough-real-object/generate.py": "6f6e7fef3845e47c2a9462bb0ea1ff56001ab2f232e5a632f4b4460e4da2b82a",
+    "out/night-20261201/tso-fallthrough-real-object/independent-audit.json": "72e8943a615a01ffc67720df27c7c30dd987e66cee941ce820b25fdb035f450b",
+    "out/night-20261201/tso-fallthrough-real-object/independent_audit.py": "cb1672fe1716a07976d14a13a3b89bbc3ac4d4dc24dfe790f49dbd577643d6cf",
+    "out/night-20261201/tso-fallthrough-real-object/inspect_off.py": "b2229c30b20414f390556f959e0050a28909c5da0a80745a5562db9f184e8562",
+    "out/night-20261201/tso-fallthrough-real-object/off-first-cut.json": "189a17d1924407d1604de441edf10ad8eab6c474dc81cf345a78347f76052dd7",
+    "out/night-20261201/tso-fallthrough-real-object/off-second-cut.json": "91714cc455f22f6b1aba8f5fb455511fc0499219a1c443d2c31a0bca46440c33",
+    "out/night-20261201/tso-fallthrough-real-object/publish.py": "efd6b31bdeecff742dc10e55307cd702a5ebe89974a53bc18b7df21ea1864dba",
+    "out/night-20261201/tso-fallthrough-real-object/single-site.patch": "c9f7582c06b87a216f7423e985ade7288531d44b4c4f501dc319f0651dde4a62",
+    "out/night-20261201/tso-fallthrough-real-object/verification-first-cut.json": "f82b5e21549d09827c7c410acea00d75f8bacc383149fcd13b2ea276bced49e6",
+    "out/night-20261201/tso-fallthrough-real-object/verification.json": "239cae12aeaeed5af693c5237d41970646394c9db943a53543ee0d542e651304"
+  },
+  "binaries_in_commit": false,
+  "corpus_generated_in_commit": false,
+  "checkout_HEAD_unchanged": true,
+  "real_index_semantically_unchanged": true,
+  "index_before": "cfc7a5f1438de82490215c771a30a74214486305cca2f196e6f1a7b8317be4fd",
+  "index_after": "cfc7a5f1438de82490215c771a30a74214486305cca2f196e6f1a7b8317be4fd",
+  "real_index_bytes_unchanged": true,
+  "status_unchanged": "Same four preexisting unstaged paths by Windows git status",
+  "free_bytes": {
+    "/mnt/c": 262305009664,
+    "/mnt/v": 323256320000,
+    "/": 804693409792
+  },
+  "originals_preserved": true,
+  "activation_allowed": false
+}

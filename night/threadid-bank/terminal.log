@@ -1,0 +1,1 @@
+TERMINAL schema=1 build=T1836 run=threadid anchor=0x00000000004040f0 seq=1 ns=26265375073110 tid=20520960 slot=-1 generation=0 event=sink_open io_errors=0 reentries=0 short_writes=0 hle_valid=1 hle=none site=0x0000000000000000 caller=0x0000000000000000 arg0=0x0000000000000000 result=0x0000000000000000 returned=0 payload_length=0 truncated=0 payload=

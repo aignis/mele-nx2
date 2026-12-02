@@ -1,0 +1,9 @@
+{
+  "status": "GENERATED_FROM_FINAL_ELF",
+  "elf_sha256": "3c563805cef5dd3486b744373f67b28e771751f6b252abb0578728b8cc8e2ca0",
+  "dictionary_sha256": "80ea095adc73a4f2142a1f1d567802aecfd99be49c54aad1901fca7415cfa512",
+  "guest_functions": 75320,
+  "native_addresses_inherited": false,
+  "guest_import_metadata": "Guest-site import metadata reused from exact133 corpus; no native addresses inherited",
+  "build_id": "28f02265ff2fee8d1bbe9eb87d665e2b6de8a795"
+}

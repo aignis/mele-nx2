@@ -1,0 +1,125 @@
+{
+  "task": "T1833",
+  "interface": "strlen-only-I02-compose-v1",
+  "status": "READY_FOR_DIAGNOSTIC_COMPOSITION",
+  "objects_ready": true,
+  "classification": "PARTIAL_DIAGNOSTIC",
+  "global_pass": false,
+  "parent": {
+    "path": "out/night-20261201/I02-quota-native/verification.json",
+    "sha256": "b26581bdedfe580767ae172b3ff39ade82913f2d5cccb72da8bc9212da63acd9",
+    "bytes": 7606
+  },
+  "parent_nro_sha256": "4bbbc087d915b8c7fe9faf4e210cd9fdc41dc897b0869e9719302c7c54470f6b",
+  "research_recipe": {
+    "path": "out/night-20261201/fast-hle-strlen-recipe.json",
+    "sha256": "f8b0a491b81f3086b09d7d110d7b314f317a0c5814a44f07d7f5b6fc4b431908",
+    "bytes": 11011
+  },
+  "substitution": [
+    {
+      "before": {
+        "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/lift_dispatch.o",
+        "sha256": "056fcc88283b6d9b885f15fcaa5aebbd53d0240f27442f84b952c2cf8eefa437",
+        "bytes": 77248
+      },
+      "after": {
+        "path": "out/night-20261201/fast-strlen/ON/lift_dispatch.o",
+        "sha256": "2259502dbb8d0973d34c891431c515ad458e1afcf9d897b11b2907db653e9755",
+        "bytes": 77912
+      },
+      "receipt": {
+        "path": "out/night-20261201/fast-strlen/ON/lift_dispatch.o.receipt.json",
+        "sha256": "3f0e9b1d834e2192dc6f33bef034ccc543e1b0ac8be7139ef58b07bd5fb6fde0",
+        "bytes": 21236
+      }
+    }
+  ],
+  "objects": [
+    {
+      "path": "out/night-20261201/fast-strlen/ON/lift_dispatch.o",
+      "sha256": "2259502dbb8d0973d34c891431c515ad458e1afcf9d897b11b2907db653e9755",
+      "bytes": 77912
+    }
+  ],
+  "excluded_control": {
+    "path": "out/night-20261201/fast-strlen/OFF/lift_dispatch.o",
+    "sha256": "1a568ce0157c215cb8daa41b337a20059ac24ff3ac94d695330b6f4e4f427192",
+    "bytes": 77896
+  },
+  "all_other545_inputs_conserved_by_recipe": true,
+  "selected_inputs": {
+    "path": "out/night-20261201/fast-strlen/selected-inputs.json",
+    "sha256": "411df9ede23c89c947361bd84fdee0c79e82dfa777b75ae511f22be387f0ac43",
+    "bytes": 103666
+  },
+  "source_commit": "ddc6940efbe9e5a01dd22f3f3385ce740b06ef5d",
+  "source_inverse_exact": true,
+  "checks": {
+    "source_inverse_exact": true,
+    "selector_four_build_modes": true,
+    "other11entries_unchanged": true,
+    "source_default_OFF": true,
+    "explicit0_OFF": true,
+    "exact1_ON": true,
+    "fullwidth_sentinel": true,
+    "tagged_fallback_once_padded": true,
+    "cap_and_termination": true,
+    "guard_pages": true,
+    "ABI_GPR_SIMD_NZCV_PFAF_FPCR_FPSR_GSP": true,
+    "callbacks": true,
+    "nested_HLE": true,
+    "principal_and_two_native_TLS_owners": true,
+    "master_OFF_and_runtime_gates5": true,
+    "history_veto": true,
+    "Switch_log_ring_veto_source_unchanged": true,
+    "body_ASan_UBSan": true,
+    "savedata_ASan_UBSan_and_mutex": true,
+    "mutants8_rejected": true,
+    "incremental_ISA": true
+  },
+  "evidence": {
+    "activation.json": "0b02a8d54a066c444c0d4dea4e9aea6c085fdd3d82982a98347e6119bf2e6655",
+    "bank-results.json": "26244978f076c356b81eabbe219ae9890d7b0f5047360cae68059b61d52967cc",
+    "body-sanitize-results.json": "7a98169fa12e8ba5f8273db33707ffe0a09380dd78fd7213408187a87c650ab8",
+    "savedata-results.json": "fa5bc80fa9f90c523246e0b4edfd5795a9b009ce69305dbe14110dbb2ab8adb6",
+    "precompile-remote.json": "528291af4c5451c24397e406b25dccc4ea8b8f8746c3fdefd39ff6abe5631143",
+    "object-binding.json": "885dfc31448dacdeacc012d91470f356d831b94a61aa8678d37963ee3b12cdda",
+    "mutant-results.json": "9f8b0becf3cdbd891c3d43d26e6bb15261874a8b25c3b7ff57aab06489f10bf3",
+    "savedata-extraction.json": "7c5e6fda12076405c1bd5b9fbaed1afed795159c951992a4bff0bba1fe0ec0e6",
+    "terminal-results.json": "3eb29c575ebee6fd4ef714f3c66bd871c660831255d9d03694723368484b5d68",
+    "selected-inputs.json": "411df9ede23c89c947361bd84fdee0c79e82dfa777b75ae511f22be387f0ac43",
+    "ON/lift_dispatch.o.receipt.json": "3f0e9b1d834e2192dc6f33bef034ccc543e1b0ac8be7139ef58b07bd5fb6fde0",
+    "ON/isa.json": "894f64dc662fcec91af2744afcb9b3a9c79ad4235abfb4f362644a9e31e879fb",
+    "OFF/lift_dispatch.o.receipt.json": "c95c6c8b7dfb241497beeeb92359eb912a948d05e83beeb437d7be69b2827c04",
+    "OFF/isa.json": "3e4b193bf15f6d1cfee2a8965dccc4182b393ffcba11706c9146d9c18cc64908",
+    "execution-source-binding.json": "02628fc3a5f6560a3af3bcd523dea9b58e5dad9a2b151b6596c80a723cb62461"
+  },
+  "activation": {
+    "path": "out/night-20261201/fast-strlen/activation.json",
+    "sha256": "0b02a8d54a066c444c0d4dea4e9aea6c085fdd3d82982a98347e6119bf2e6655",
+    "bytes": 3939
+  },
+  "instructions": [
+    "Compose from exact I02; only ON/lift_dispatch.o replaces I02 provider.",
+    "Do not add memcmp, global tier2, I03, packed-cache, UI/startup changes or SD settings.",
+    "Keep corrected quota and other545 entries; OFF object excluded.",
+    "Independent review, startup and final-linked ISA/check_nro remain before delivery."
+  ],
+  "limitations": [
+    "PARTIAL_DIAGNOSTIC: inherited source-to-object provenance incomplete; no global PASS.",
+    "No link, final-linked ISA/review, NRO, FTP or physical benefit/stability claim.",
+    "Stable mapped guest bytes required. Fast strlen has no allocation/yield/callback; concurrent mutation/unmap is outside supported domain.",
+    "Unterminated near-end fast sentinel enters historical slow shim; unsafe slow arena read remains unchanged. Fallback bank uses explicitly nonproduction padded arena.",
+    "Native Linux/QEMU real bridge/terminal/context with fixture import identity0x1000 and slot/depth adapters; no production scheduler or actual savedata/filesystem operation claim.",
+    "History bridge temporarily forces fast state only for isolated callback/full64 controls after init-veto tests; these are ABI controls, not production-enabled history behavior.",
+    "Switch log/ring compile veto preserved byte-for-byte in source; executed compile-veto matrix here covers history only.",
+    "Sanitizers cover exact extracted C bodies and savedata fixture, not ARM64 assembly. Baseline inputs reused by recorded identity, not rebuilt."
+  ],
+  "disk_close": {
+    "/mnt/c": 286288441344,
+    "/mnt/v": 332906102784,
+    "/": 805193838592
+  },
+  "utc": "2026-12-02T02:58:11.920597+00:00"
+}

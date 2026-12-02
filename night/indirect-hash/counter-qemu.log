@@ -1,0 +1,2 @@
+LOCAL hash_seconds=0.026580 binary_seconds=0.109468 sink=0
+COUNTER_PASS OFF/all-rows/misses ON/cross65536/reentry threads=8 calls=800000 cadence=13

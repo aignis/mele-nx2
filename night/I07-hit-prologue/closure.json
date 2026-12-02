@@ -1,0 +1,11 @@
+{
+  "task": "T1866",
+  "parent_intact": true,
+  "frozen_inputs_postlink": true,
+  "free_bytes": {
+    "/mnt/c": 285780221952,
+    "/mnt/v": 325950111744,
+    "/": 804916133888
+  },
+  "verification_sha256": "25b63181d2b2e63592c21b947e8a91435ada934f909a54d3e587f66303bb158a"
+}

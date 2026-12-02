@@ -1,0 +1,33 @@
+{
+  "command": [
+    "make",
+    "MAKE=make -o bare_bink_yield.o -o bare_dispatch_guest.o -o bare_guest_call.o -o bare_oodle_hle.o -o crash_report.o -o dispatch_gen.o -o guest_context.o -o guest_context_asm.o -o import_ids.o -o import_map.o -o import_names.o -o imports_gen.o -o lift_2c0.o -o lift_audio3d.o -o lift_audio_core.o -o lift_audio_diag.o -o lift_audio_session.o -o lift_audio_sw2.o -o lift_cpu_fault.o -o lift_dispatch.o -o lift_dispatch_support.o -o lift_equeue.o -o lift_fast_libc.o -o lift_fixed720_probe.o -o lift_fs_guard.o -o lift_guest_arena.o -o lift_heap.o -o lift_heap_core.o -o lift_hle_io.o -o lift_hle_oodle.o -o lift_hle_platform.o -o lift_log_paths.o -o lift_nro_io.o -o lift_overlay.o -o lift_perf.o -o lift_placeholders.o -o lift_pm4_queue.o -o lift_profile_integration.o -o lift_render_job.o -o lift_rumble.o -o lift_rumble_hid.o -o lift_savedata.o -o lift_savedata_psf.o -o lift_session.o -o lift_spin_yield.o -o lift_sync.o -o lift_terminal_exit.o -o lift_terminal_record.o -o lift_threads.o -o lift_vc_pthread_stack.o -o lift_videocore_bridge.o -o lift_videocore_stubs.o -o lift_videoout.o -o nro_filelist.o -o objects_gen.o -o ooz_glue.o -o ouncevk_channel_tap.o -o psf.o -o runtime_lift.o -o shims_gen.o -o sw_gnm_driver.o -o sw_heapwatch.o -o sw_libc_shims.o -o sw_libm_shims.o -o sw_threads_asm.o -o sw_trampoline.o",
+    "-f",
+    "Makefile.runtime-lift",
+    "-j2",
+    "GFX=1",
+    "GFX_BACKEND=videocore",
+    "GFX_TARGET=133-savedata-names-ME1",
+    "ME1_AUDIO=1",
+    "HEAP=1",
+    "NORING=1",
+    "ME1_NATIVE_2CORE=1",
+    "T73_SIX_CORE=1",
+    "DEFINES=-MD -DLIFT_NOLOG -DME1_FAST_HLE=1",
+    "VIDEOCORE_LIB=/mnt/v/masseffect/me1-sw2/out/124-terminal-fixed/candidate-inputs/gpu/libshadps4_videocore_sw2.a",
+    "SWITCH_CORPUS_RSP=/mnt/v/masseffect/me1-sw2/out/133-savedata-names-prepared/corpus.rsp",
+    "build-133-savedata-names-ME1",
+    "T1214_PROFILER_LIB=/home/icasula/e2-t1214-profiler/out/t1214/off/libguest_profiler_switch.a"
+  ],
+  "env": {
+    "DEVKITPRO": "/opt/devkitpro",
+    "DEVKITA64": "/opt/devkitpro/devkitA64",
+    "PATH": "/opt/devkitpro/tools/bin:/opt/devkitpro/devkitA64/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/usr/lib/wsl/lib:/mnt/c/Users/halco/miniconda3:/mnt/c/Users/halco/miniconda3/Library/mingw-w64/bin:/mnt/c/Users/halco/miniconda3/Library/usr/bin:/mnt/c/Users/halco/miniconda3/Library/bin:/mnt/c/Users/halco/miniconda3/Scripts:/mnt/c/Users/halco/miniconda3/bin:/mnt/c/Users/halco/miniconda3/condabin:/mnt/c/Users/halco/AppData/Local/RelevoHost/data/codex-home/tmp/arg0-windows/codex-arg0lfoqoR:/mnt/c/Users/halco/.codex/packages/standalone/releases/0.169.0-x86_64-pc-windows-msvc/codex-path:/mnt/c/VulkanSDK/1.4.363.0/Bin:/mnt/c/Program Files (x86)/Common Files/Oracle/Java/javapath:/mnt/c/WINDOWS/system32:/mnt/c/WINDOWS:/mnt/c/WINDOWS/System32/Wbem:/mnt/c/WINDOWS/System32/WindowsPowerShell/v1.0:/mnt/c/WINDOWS/System32/OpenSSH:/mnt/c/Program Files/dotnet:/mnt/c/Program Files/NVIDIA Corporation/Nsight Compute 2023.3.1:/mnt/c/Program Files/Calibre2:/mnt/c/Program Files/Mullvad VPN/resources:/mnt/c/Program Files/AutoFirma/AutoFirma:/mnt/c/Program Files/Git/cmd:/mnt/c/Program Files/nodejs:/mnt/c/Program Files/NVIDIA Corporation/NVIDIA App/NvDLISR:/mnt/c/Program Files (x86)/NVIDIA Corporation/PhysX/Common:/mnt/c/Program Files/Yubico/YubiKey Manager CLI:/mnt/c/Program Files/Go/bin:/mnt/c/Program Files/CMake/bin:/mnt/c/Users/halco/AppData/Local/agy/bin:/mnt/c/Users/halco/AppData/Local/Programs/OpenAI/Codex/bin:/mnt/c/Users/halco/develop/flutter/bin:/mnt/c/Users/halco/AppData/Local/Programs/Python/Python311/Scripts:/mnt/c/Users/halco/AppData/Local/Programs/Python/Python311:/mnt/c/Users/halco/.cargo/bin:/mnt/c/Users/halco/miniconda3:/mnt/c/Users/halco/miniconda3/Library/mingw-w64/bin:/mnt/c/Users/halco/miniconda3/Library/usr/bin:/mnt/c/Users/halco/miniconda3/Library/bin:/mnt/c/Users/halco/miniconda3/Scripts:/mnt/c/Program Files (x86)/Windows Kits/10/Windows Performance Toolkit:/mnt/c/Program Files/NVIDIA Corporation/NVIDIA NvDLISR:/mnt/c/:/mnt/c/Users/halco/AppData/Local/Microsoft/WindowsApps:/mnt/c/Users/halco/AppData/Local/Microsoft/WinGet/Packages/Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe/ffmpeg-7.0.2-full_build/bin:/mnt/c/Users/halco/AppData/Roaming/npm:/mnt/c/Users/halco/.dotnet/tools:/mnt/c/Users/halco/AppData/Local/Programs/Ollama:/mnt/c/Users/halco/go/bin:/mnt/c/Users/halco/AppData/Local/RelevoHost",
+    "MALLOC_ARENA_MAX": "2",
+    "T701_CORPUS_RECEIPT": "/home/icasula/e2-t72-all-in-one/out/t72/corpus-overlay.json",
+    "T1214_CORPUS_MANIFEST": "/mnt/v/masseffect/me1-sw2/out/t1205/utility/corrected-manifest.json",
+    "T1503_CORPUS_RECEIPT": "/mnt/v/masseffect/me1-sw2/out/126-cpu-jumptable/receipt.json",
+    "T1516_CORPUS_RECEIPT": "/mnt/v/masseffect/me1-sw2/out/127-cpu-jumptables/receipt.json"
+  },
+  "cwd": "/home/icasula/e2-t1582-compose133/runtime/switch"
+}

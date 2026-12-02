@@ -1,0 +1,273 @@
+{
+  "delivery": "out\\night-20261201\\packed-cache-model\\fixed64\\herd64-recipe.json",
+  "task": "T1825",
+  "for": "Ejecutor 2",
+  "status": "HARDWARE_SPLIT_SYNTAX_RESOLVED_C11_64_STILL_BLOCKED",
+  "global_pass": false,
+  "candidate_ready": false,
+  "header_first": true,
+  "references": [
+    {
+      "url": "https://github.com/herd/herdtools7/blob/7.58/herd/CParseTest.ml",
+      "evidence": "run selects Int32Value by default, Int128Value with Variant.S128; no Int64 branch."
+    },
+    {
+      "url": "https://github.com/herd/herdtools7/blob/7.58/herd/CSem.ml#L43",
+      "evidence": "No real mixed size for C; access size nat_sz from scalar, not C object type."
+    },
+    {
+      "url": "https://github.com/herd/herdtools7/blob/7.58/catalogue/aarch64-mixed/tests/2%2B2W%2Bposw0w0%2Bposw4w4.litmus",
+      "evidence": "Official STR W0,[X1,#4], STR W0,[X1], uint64_t x and observed X registers."
+    },
+    {
+      "url": "https://github.com/herd/herdtools7/blob/7.58/catalogue/aarch64-mixed/tests/MP%2Bdmb.syw0w4%2Bdataw4w4-rfiw4q0.litmus",
+      "evidence": "Official LDR W0,[X1,#4] and LDR X5,[X4]."
+    },
+    {
+      "url": "https://diy.inria.fr/doc/herd.html",
+      "evidence": "mixed variant enables mixed-size mode; model selection differs from value backend."
+    },
+    {
+      "url": "https://www.open-std.org/jtc1/sc22/wg14/www/docs/n1570.pdf",
+      "evidence": "5.1.2.4p25 data race UB;6.5p7 effective type;7.17 atomic operations;6.7.2.4 atomic types."
+    },
+    {
+      "url": "https://github.com/herd/herdtools7/blob/7.58/LICENSE.txt",
+      "evidence": "CeCILL-B for tool and catalogue examples used; ASL exceptions irrelevant here."
+    }
+  ],
+  "input": {
+    "path": "out\\night-20261201\\packed-cache-model\\fixed64\\verification.json",
+    "sha256": "0a9befa736123695b0d4866d6c07ed08be3f16405daab7fdd880347b57e929f7"
+  },
+  "tool": "Existing herd7 reports7.58 Rev exported; path herd79 is not version evidence. No install or build. Upstream7.58 source inspected; binary source identity not independently reproduced.",
+  "C11_backend": {
+    "default": "CParseTest uses Int32Value even with -machsize quad; selecting c11_orig.cat changes memory model, not scalar backend. Original test and new width control fail Int32.of_string.",
+    "S128": "Available via -variant S128, NOT a C11-64 backend. Both quad and s128 machine sizes on original fixture return states0/1/2 and Sometimes4/2. Single-owner store/load4294967297 gives state r0=1 yet reports Always against4294967297: oracle itself normalized/truncated. Reject this as64 proof regardless exit0 or Always.",
+    "supported_C11_64_configuration": "NONE demonstrated on existing binary; do not certify type declarations or wider scalar switch as64 semantics. No C11 exact64 PASS.",
+    "type_limit": "Original fixture passes uint64_t* to atomic APIs, not explicit _Atomic(uint64_t)*. Herd subset acceptance is not ISO C type validation. Future C proof must use actual atomic object and matching atomic pointer types, avoid racing non-atomic views."
+  },
+  "hardware_recipe": {
+    "files": [
+      "out\\night-20261201\\packed-cache-model\\fixed64\\herd64-research\\split_store64.litmus",
+      "out\\night-20261201\\packed-cache-model\\fixed64\\herd64-research\\split_read64.litmus"
+    ],
+    "syntax": "Remove init X3=x+4; use STR W0,[X1,#4] and LDR W4,[X1,#4]. Both aliases are byte offsets within SAME uint64_t x; offset0 uses [X1]. Preserve uint64_t initial values and declarations for observed X registers.",
+    "options": "-variant mixed -machsize auto. Byte also reproduced same states but slower. Quad fails Size mismatch Word smaller than Quad and exits0 without Observation; not a model result.",
+    "results": {
+      "split_store64": "Sometimes8/28; mixed4294967298 and8589934593 present; one LDR X versus split W stores.",
+      "split_read64": "Sometimes2/16 for X2=1 AND X4=2; full STR X writers versus split W loads. W writes zero upper32 of register; observed X2/X4 explicitly uint64_t."
+    },
+    "endianness": "Model uses low word offset0/high word offset4; no endian extrapolation to a different target."
+  },
+  "commands": [
+    {
+      "name": "split_store64",
+      "command": [
+        "/home/icasula/tools/herd79/libc/usr/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/home/icasula/tools/herd79/libc/usr/lib/x86_64-linux-gnu",
+        "/home/icasula/tools/herd79/usr/bin/herd7",
+        "-I",
+        "/home/icasula/tools/herd79/usr/share/herdtools7/herd",
+        "-machsize",
+        "quad",
+        "-variant",
+        "mixed",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/fixed64/herd64-research/split_store64.litmus"
+      ],
+      "rc": 0
+    },
+    {
+      "name": "split_read64",
+      "command": [
+        "/home/icasula/tools/herd79/libc/usr/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/home/icasula/tools/herd79/libc/usr/lib/x86_64-linux-gnu",
+        "/home/icasula/tools/herd79/usr/bin/herd7",
+        "-I",
+        "/home/icasula/tools/herd79/usr/share/herdtools7/herd",
+        "-machsize",
+        "quad",
+        "-variant",
+        "mixed",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/fixed64/herd64-research/split_read64.litmus"
+      ],
+      "rc": 0
+    },
+    {
+      "name": "c11-S128-quad",
+      "command": [
+        "/home/icasula/tools/herd79/libc/usr/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/home/icasula/tools/herd79/libc/usr/lib/x86_64-linux-gnu",
+        "/home/icasula/tools/herd79/usr/bin/herd7",
+        "-I",
+        "/home/icasula/tools/herd79/usr/share/herdtools7/herd",
+        "-machsize",
+        "quad",
+        "-variant",
+        "S128",
+        "-model",
+        "c11_orig.cat",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/fixed64/c11_atomic64.litmus"
+      ],
+      "rc": 0
+    },
+    {
+      "name": "c11-S128-s128",
+      "command": [
+        "/home/icasula/tools/herd79/libc/usr/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/home/icasula/tools/herd79/libc/usr/lib/x86_64-linux-gnu",
+        "/home/icasula/tools/herd79/usr/bin/herd7",
+        "-I",
+        "/home/icasula/tools/herd79/usr/share/herdtools7/herd",
+        "-machsize",
+        "s128",
+        "-variant",
+        "S128",
+        "-model",
+        "c11_orig.cat",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/fixed64/c11_atomic64.litmus"
+      ],
+      "rc": 0
+    },
+    {
+      "name": "split_store64-auto",
+      "command": [
+        "/home/icasula/tools/herd79/libc/usr/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/home/icasula/tools/herd79/libc/usr/lib/x86_64-linux-gnu",
+        "/home/icasula/tools/herd79/usr/bin/herd7",
+        "-I",
+        "/home/icasula/tools/herd79/usr/share/herdtools7/herd",
+        "-machsize",
+        "auto",
+        "-variant",
+        "mixed",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/fixed64/herd64-research/split_store64.litmus"
+      ],
+      "rc": 0
+    },
+    {
+      "name": "split_read64-auto",
+      "command": [
+        "/home/icasula/tools/herd79/libc/usr/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/home/icasula/tools/herd79/libc/usr/lib/x86_64-linux-gnu",
+        "/home/icasula/tools/herd79/usr/bin/herd7",
+        "-I",
+        "/home/icasula/tools/herd79/usr/share/herdtools7/herd",
+        "-machsize",
+        "auto",
+        "-variant",
+        "mixed",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/fixed64/herd64-research/split_read64.litmus"
+      ],
+      "rc": 0
+    },
+    {
+      "name": "split_store64-byte",
+      "command": [
+        "/home/icasula/tools/herd79/libc/usr/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/home/icasula/tools/herd79/libc/usr/lib/x86_64-linux-gnu",
+        "/home/icasula/tools/herd79/usr/bin/herd7",
+        "-I",
+        "/home/icasula/tools/herd79/usr/share/herdtools7/herd",
+        "-machsize",
+        "byte",
+        "-variant",
+        "mixed",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/fixed64/herd64-research/split_store64.litmus"
+      ],
+      "rc": 0
+    },
+    {
+      "name": "split_read64-byte",
+      "command": [
+        "/home/icasula/tools/herd79/libc/usr/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/home/icasula/tools/herd79/libc/usr/lib/x86_64-linux-gnu",
+        "/home/icasula/tools/herd79/usr/bin/herd7",
+        "-I",
+        "/home/icasula/tools/herd79/usr/share/herdtools7/herd",
+        "-machsize",
+        "byte",
+        "-variant",
+        "mixed",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/fixed64/herd64-research/split_read64.litmus"
+      ],
+      "rc": 0
+    },
+    {
+      "name": "c11-width-default",
+      "command": [
+        "/home/icasula/tools/herd79/libc/usr/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/home/icasula/tools/herd79/libc/usr/lib/x86_64-linux-gnu",
+        "/home/icasula/tools/herd79/usr/bin/herd7",
+        "-I",
+        "/home/icasula/tools/herd79/usr/share/herdtools7/herd",
+        "-machsize",
+        "quad",
+        "-model",
+        "c11_orig.cat",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/fixed64/herd64-research/c11-width-control.litmus"
+      ],
+      "rc": 2
+    },
+    {
+      "name": "c11-width-S128",
+      "command": [
+        "/home/icasula/tools/herd79/libc/usr/lib64/ld-linux-x86-64.so.2",
+        "--library-path",
+        "/home/icasula/tools/herd79/libc/usr/lib/x86_64-linux-gnu",
+        "/home/icasula/tools/herd79/usr/bin/herd7",
+        "-I",
+        "/home/icasula/tools/herd79/usr/share/herdtools7/herd",
+        "-machsize",
+        "quad",
+        "-model",
+        "c11_orig.cat",
+        "-variant",
+        "S128",
+        "/mnt/v/masseffect/me1-sw2/out/night-20261201/packed-cache-model/fixed64/herd64-research/c11-width-control.litmus"
+      ],
+      "rc": 0
+    }
+  ],
+  "acceptance_controls": [
+    "Require Observation line with intended test name, no warning/fatal and explicit full-width States values; exit0 alone insufficient.",
+    "Retain original control64 Always with observed4294967297 and atomic64 Never for4294967298 OR8589934593. New split-store must include both mixed values. Split-read must include ordered pair1,2.",
+    "C width oracle must show actual4294967297 state after same-owner store/load; reject state1 even if Always. Include distinct high halves and guards against high-bit loss and oracle truncation.",
+    "Preserve originals and original global gate; these research logs do not modify verification.json or mark all_pass."
+  ],
+  "C11_vs_hardware": "Hardware fixtures deliberately express overlapping W/X accesses. They are hardware negative controls, not defined C11 programs obtained by casting halves of _Atomic uint64_t. Conflicting unsynchronized non-atomic accesses are data races; incompatible lvalue views add effective-type issues. Two separate _Atomic uint32_t objects can be a valid C11 nontransactional-pair mutant, but change object model and cannot replace same-location64 oracle.",
+  "alternative": {
+    "immediate": "Keep exact64 AArch64 control/publication/mutants as hardware evidence; keep C11 exact64 blocked. Separately justify whole-object atomicity and release/acquire publication from ISO C11 with real _Atomic uint64_t storage and matching APIs. Abstract indivisible-value C11 model may cover ordering only, explicitly excludes64 width/casts/codegen and does not close exact64 gate.",
+    "future": "If executable C11 exact64 remains mandatory, use separately authorized tool/backend with demonstrable64 value and condition domains; demand same-owner full-width control and mutants first. No installation, tool substitution or production change in this task."
+  },
+  "license": {
+    "tool_examples": "CeCILL-B, verified upstream7.58 LICENSE.txt and source headers; no runtime code recommended.",
+    "maturity": "Established herd7 official7.58 catalogue syntax, locally executed; C subset lacks certified64 backend here."
+  },
+  "evidence_sha256": {
+    "out\\night-20261201\\packed-cache-model\\fixed64\\herd64-research\\split_store64.litmus": "98e2601f50985937c2beba61638dd032af96917ba85f040b843d746eecad509a",
+    "out\\night-20261201\\packed-cache-model\\fixed64\\herd64-research\\split_read64.litmus": "589f7e04bd34815cb00ef9dbd1a249aa390fd78011d5ff2bbf0948f538dbd67c",
+    "out\\night-20261201\\packed-cache-model\\fixed64\\herd64-research\\split_store64.log": "20347f34056e54252d56d4d2d0457d1aa6190c075094ab4761359a9d59316433",
+    "out\\night-20261201\\packed-cache-model\\fixed64\\herd64-research\\split_read64.log": "216b15cdae1ddde2bae1ff7fb0b3107d77271f4fdde050741c8703c6cd499cd2",
+    "out\\night-20261201\\packed-cache-model\\fixed64\\herd64-research\\c11-S128-quad.log": "7688518fa49320600c622c34e6c7b5fe6bfd758526123310e2290cb84546c68f",
+    "out\\night-20261201\\packed-cache-model\\fixed64\\herd64-research\\c11-S128-s128.log": "7688518fa49320600c622c34e6c7b5fe6bfd758526123310e2290cb84546c68f",
+    "out\\night-20261201\\packed-cache-model\\fixed64\\herd64-research\\commands.json": "e49cd6d414e10f999b481d6132595621fb979e06f17465df9b41ff5f59a48c52",
+    "out\\night-20261201\\packed-cache-model\\fixed64\\herd64-research\\split_store64-auto.log": "0d5135adfd7e7c1f2332216ebb350ce004ea270b5e035c0b936ebe090705de31",
+    "out\\night-20261201\\packed-cache-model\\fixed64\\herd64-research\\split_read64-auto.log": "eb5060edfef9078f5d5d8b779fd3126853a28a831190b46fd467868c52289436",
+    "out\\night-20261201\\packed-cache-model\\fixed64\\herd64-research\\split_store64-byte.log": "f15316f6a61412ffb32bf0a43d724e84793a64bb16f9c7b96f91826a298a5ddb",
+    "out\\night-20261201\\packed-cache-model\\fixed64\\herd64-research\\split_read64-byte.log": "a2b7fdc9380473241f038a64c4207aa462c94841972427e270a2ca2f974c723c",
+    "out\\night-20261201\\packed-cache-model\\fixed64\\herd64-research\\c11-width-control.litmus": "39f746a67442f65d323d821902ae49c0d6968a717b4bc21a0211519db465510d",
+    "out\\night-20261201\\packed-cache-model\\fixed64\\herd64-research\\c11-width-default.log": "e36c417e70d3345bd2ffc61ce64bf7afede0adda9a014cbc1a2e54999597afa7",
+    "out\\night-20261201\\packed-cache-model\\fixed64\\herd64-research\\c11-width-S128.log": "b374b3b15eed678aabde9f8ee14c2c4c9ad1e1d2dd53c637d45538f91a594f94"
+  },
+  "actions": "Only header/recipe and isolated research fixtures/logs written; originals preserved. No installation, runtime changes, production build or FTP. Bounded under20 shell commands."
+}

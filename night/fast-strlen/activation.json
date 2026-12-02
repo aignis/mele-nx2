@@ -1,0 +1,74 @@
+{
+  "task": "T1833",
+  "status": "PASS_ACTIVATION_AND_SUPPORTED_DOMAIN_ONLY",
+  "build_define": "-DME1_FAST_STRLEN_DEFAULT=1",
+  "source_default": "OFF without define; build0 OFF",
+  "environment_precedence": "absent uses build default; exact1 ON; explicit0/empty/invalid OFF",
+  "source_commit": "ddc6940efbe9e5a01dd22f3f3385ce740b06ef5d",
+  "source": {
+    "path": "scripts/t1833/candidate-lift_dispatch.c",
+    "sha256": "467e285748528b95481e1017991c08c261d531045f710260883608b92213bcec",
+    "bytes": 28599
+  },
+  "active_object": {
+    "path": "out/night-20261201/fast-strlen/ON/lift_dispatch.o",
+    "sha256": "2259502dbb8d0973d34c891431c515ad458e1afcf9d897b11b2907db653e9755",
+    "bytes": 77912
+  },
+  "off_control": {
+    "path": "out/night-20261201/fast-strlen/OFF/lift_dispatch.o",
+    "sha256": "1a568ce0157c215cb8daa41b337a20059ac24ff3ac94d695330b6f4e4f427192",
+    "bytes": 77896
+  },
+  "checks": {
+    "source_inverse_exact": true,
+    "selector_four_build_modes": true,
+    "other11entries_unchanged": true,
+    "source_default_OFF": true,
+    "explicit0_OFF": true,
+    "exact1_ON": true,
+    "fullwidth_sentinel": true,
+    "tagged_fallback_once_padded": true,
+    "cap_and_termination": true,
+    "guard_pages": true,
+    "ABI_GPR_SIMD_NZCV_PFAF_FPCR_FPSR_GSP": true,
+    "callbacks": true,
+    "nested_HLE": true,
+    "principal_and_two_native_TLS_owners": true,
+    "master_OFF_and_runtime_gates5": true,
+    "history_veto": true,
+    "Switch_log_ring_veto_source_unchanged": true,
+    "body_ASan_UBSan": true,
+    "savedata_ASan_UBSan_and_mutex": true,
+    "mutants8_rejected": true,
+    "incremental_ISA": true
+  },
+  "counter_results": [
+    {
+      "label": "source-default",
+      "stdout": "HOST_HLE_CALL strlen nid=x site=0x1000 rdi=0x40 rsi=0x1234 rdx=0xffffffffffffffff -> 0x1\nSTRLEN_BRIDGE_PASS cases=437 fast=73 slow=369 guards=22 callbacks=2 nested=1 TLS=2 ABI_SIMD_NZCV_PFAF_GSP gates5 fallback_padded\n"
+    },
+    {
+      "label": "OFF",
+      "stdout": "HOST_HLE_CALL strlen nid=x site=0x1000 rdi=0x40 rsi=0x1234 rdx=0xffffffffffffffff -> 0x1\nSTRLEN_BRIDGE_PASS cases=437 fast=73 slow=369 guards=22 callbacks=2 nested=1 TLS=2 ABI_SIMD_NZCV_PFAF_GSP gates5 fallback_padded\n"
+    },
+    {
+      "label": "ON",
+      "stdout": "HOST_HLE_CALL strlen nid=x site=0x1000 rdi=0x40 rsi=0x1234 rdx=0xffffffffffffffff -> 0x1\nSTRLEN_BRIDGE_PASS cases=437 fast=145 slow=297 guards=22 callbacks=2 nested=1 TLS=2 ABI_SIMD_NZCV_PFAF_GSP gates5 fallback_padded\n"
+    },
+    {
+      "label": "history",
+      "stdout": "HOST_HLE_CALL strlen nid=x site=0x1000 rdi=0x40 rsi=0x1234 rdx=0xffffffffffffffff -> 0x1\nSTRLEN_BRIDGE_PASS cases=421 fast=3 slow=423 guards=22 callbacks=2 nested=1 TLS=2 ABI_SIMD_NZCV_PFAF_GSP gates5 fallback_padded\n"
+    }
+  ],
+  "limitations": [
+    "PARTIAL_DIAGNOSTIC: inherited source-to-object provenance incomplete; no global PASS.",
+    "No link, final-linked ISA/review, NRO, FTP or physical benefit/stability claim.",
+    "Stable mapped guest bytes required. Fast strlen has no allocation/yield/callback; concurrent mutation/unmap is outside supported domain.",
+    "Unterminated near-end fast sentinel enters historical slow shim; unsafe slow arena read remains unchanged. Fallback bank uses explicitly nonproduction padded arena.",
+    "Native Linux/QEMU real bridge/terminal/context with fixture import identity0x1000 and slot/depth adapters; no production scheduler or actual savedata/filesystem operation claim.",
+    "History bridge temporarily forces fast state only for isolated callback/full64 controls after init-veto tests; these are ABI controls, not production-enabled history behavior.",
+    "Switch log/ring compile veto preserved byte-for-byte in source; executed compile-veto matrix here covers history only.",
+    "Sanitizers cover exact extracted C bodies and savedata fixture, not ARM64 assembly. Baseline inputs reused by recorded identity, not rebuilt."
+  ]
+}

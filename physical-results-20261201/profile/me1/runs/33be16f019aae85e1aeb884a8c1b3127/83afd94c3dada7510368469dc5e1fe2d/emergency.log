@@ -1,0 +1,38 @@
+BOOT schema=1 operation=reserve.emergency result=3 errno=0 build= run= path=sdmc:/me1/runs/33be16f019aae85e1aeb884a8c1b3127/83afd94c3dada7510368469dc5e1fe2d/emergency.log
+BOOT schema=1 operation=reserve.fatal.enter result=0 errno=0 build= run= path=sdmc:/me1/runs/33be16f019aae85e1aeb884a8c1b3127/83afd94c3dada7510368469dc5e1fe2d/t8-fatal.log
+BOOT schema=1 operation=reserve.fatal result=4 errno=0 build= run= path=sdmc:/me1/runs/33be16f019aae85e1aeb884a8c1b3127/83afd94c3dada7510368469dc5e1fe2d/t8-fatal.log
+BOOT schema=1 operation=reserve.partial.enter result=0 errno=0 build= run= path=sdmc:/me1/runs/33be16f019aae85e1aeb884a8c1b3127/83afd94c3dada7510368469dc5e1fe2d/session.partial
+BOOT schema=1 operation=reserve.partial result=5 errno=0 build= run= path=sdmc:/me1/runs/33be16f019aae85e1aeb884a8c1b3127/83afd94c3dada7510368469dc5e1fe2d/session.partial
+BOOT schema=1 operation=reserve.start.enter result=0 errno=0 build= run= path=sdmc:/me1/runs/33be16f019aae85e1aeb884a8c1b3127/83afd94c3dada7510368469dc5e1fe2d/session.partial
+BOOT schema=1 operation=start.enter result=0 errno=0 build= run= path=sdmc:/me1/runs/33be16f019aae85e1aeb884a8c1b3127/83afd94c3dada7510368469dc5e1fe2d/session.partial
+BOOT schema=1 operation=start.run.format result=32 errno=0 build=33be16f019aae85e1aeb884a8c1b3127 run=83afd94c3dada7510368469dc5e1fe2d path=sdmc:/me1/runs/33be16f019aae85e1aeb884a8c1b3127/83afd94c3dada7510368469dc5e1fe2d/session.partial
+BOOT schema=1 operation=start.identity result=1 errno=0 build=33be16f019aae85e1aeb884a8c1b3127 run=83afd94c3dada7510368469dc5e1fe2d path=sdmc:/me1/runs/33be16f019aae85e1aeb884a8c1b3127/83afd94c3dada7510368469dc5e1fe2d/session.partial
+BOOT schema=1 operation=start.atexit.enter result=0 errno=0 build=33be16f019aae85e1aeb884a8c1b3127 run=83afd94c3dada7510368469dc5e1fe2d path=sdmc:/me1/runs/33be16f019aae85e1aeb884a8c1b3127/83afd94c3dada7510368469dc5e1fe2d/session.partial
+BOOT schema=1 operation=start.atexit result=0 errno=0 build=33be16f019aae85e1aeb884a8c1b3127 run=83afd94c3dada7510368469dc5e1fe2d path=sdmc:/me1/runs/33be16f019aae85e1aeb884a8c1b3127/83afd94c3dada7510368469dc5e1fe2d/session.partial
+BOOT schema=1 operation=begin.reuse result=5 errno=0 build=33be16f019aae85e1aeb884a8c1b3127 run=83afd94c3dada7510368469dc5e1fe2d path=sdmc:/me1/runs/33be16f019aae85e1aeb884a8c1b3127/83afd94c3dada7510368469dc5e1fe2d/session.partial
+BOOT schema=1 operation=begin.format result=86 errno=0 build=33be16f019aae85e1aeb884a8c1b3127 run=83afd94c3dada7510368469dc5e1fe2d path=unknown
+BOOT schema=1 operation=begin.write result=86 errno=0 build=33be16f019aae85e1aeb884a8c1b3127 run=83afd94c3dada7510368469dc5e1fe2d path=unknown
+BOOT schema=1 operation=begin.fsync result=0 errno=0 build=33be16f019aae85e1aeb884a8c1b3127 run=83afd94c3dada7510368469dc5e1fe2d path=sdmc:/me1/runs/33be16f019aae85e1aeb884a8c1b3127/83afd94c3dada7510368469dc5e1fe2d/session.partial
+BOOT schema=1 operation=start.RUN_BEGIN result=1 errno=0 build=33be16f019aae85e1aeb884a8c1b3127 run=83afd94c3dada7510368469dc5e1fe2d path=sdmc:/me1/runs/33be16f019aae85e1aeb884a8c1b3127/83afd94c3dada7510368469dc5e1fe2d/session.partial
+RUN_BEGIN build=33be16f019aae85e1aeb884a8c1b3127 run=83afd94c3dada7510368469dc5e1fe2d
+BOOT schema=1 operation=dir.fsync result=-1 errno=2 build=33be16f019aae85e1aeb884a8c1b3127 run=83afd94c3dada7510368469dc5e1fe2d path=sdmc:/me1/runs/33be16f019aae85e1aeb884a8c1b3127/83afd94c3dada7510368469dc5e1fe2d
+BOOT schema=1 operation=reserve.complete result=1 errno=0 build=33be16f019aae85e1aeb884a8c1b3127 run=83afd94c3dada7510368469dc5e1fe2d path=sdmc:/me1/runs/33be16f019aae85e1aeb884a8c1b3127/83afd94c3dada7510368469dc5e1fe2d/session.partial
+BOOT schema=1 operation=dir.fsync result=-1 errno=2 build=33be16f019aae85e1aeb884a8c1b3127 run=83afd94c3dada7510368469dc5e1fe2d path=sdmc:/me1/runs/33be16f019aae85e1aeb884a8c1b3127/83afd94c3dada7510368469dc5e1fe2d
+BOOT schema=1 operation=main.session.ready result=1 errno=0 build=33be16f019aae85e1aeb884a8c1b3127 run=83afd94c3dada7510368469dc5e1fe2d path=sdmc:/me1/runs/33be16f019aae85e1aeb884a8c1b3127/83afd94c3dada7510368469dc5e1fe2d
+BOOT schema=1 operation=dir.fsync result=-1 errno=5 build=33be16f019aae85e1aeb884a8c1b3127 run=83afd94c3dada7510368469dc5e1fe2d path=sdmc:/me1/runs/33be16f019aae85e1aeb884a8c1b3127/83afd94c3dada7510368469dc5e1fe2d/guest-functions.partial
+PHASE build=33be16f019aae85e1aeb884a8c1b3127 run=83afd94c3dada7510368469dc5e1fe2d phase=vk_instance operation=createDeviceUnique
+PHASE build=33be16f019aae85e1aeb884a8c1b3127 run=83afd94c3dada7510368469dc5e1fe2d phase=vk_instance operation=vmaCreateAllocator
+BOOT schema=1 operation=profiler.partial result=-1 errno=0 build=33be16f019aae85e1aeb884a8c1b3127 run=83afd94c3dada7510368469dc5e1fe2d path=sdmc:/me1/runs/33be16f019aae85e1aeb884a8c1b3127/83afd94c3dada7510368469dc5e1fe2d/guest-functions.partial
+PHASE build=33be16f019aae85e1aeb884a8c1b3127 run=83afd94c3dada7510368469dc5e1fe2d phase=vk_pipeline_cache operation=createPipelineCacheUnique
+OVERLAY CONFIG_LOAD path=sdmc:/me1/overlay.cfg ok=1 errno=0 resolution=0
+RESOLUTION BOOT profile=Original targets_unverified=1
+LIFT_PERF appletInitialize rc=0x0
+LIFT_PERF CLOCK stage=before ts=1013020624352 clkrst_init_rc=0x0 pcv_init_rc=0x0 clkrst_cpu_rc=0x0 clkrst_gpu_rc=0x0 clkrst_emc_rc=0x0 cpu_rc=0x0 gpu_rc=0x0 emc_rc=0x0 cpu_mhz=998 gpu_mhz=1007 emc_mhz=3200
+OVERLAY APM ts=1013033006880 request_ns=1013019916096 selection=0 requested=0 applied=0 rc=0x0 attempt=1 operation_mode=1
+LIFT_PERF CLOCK stage=after ts=1013047879104 clkrst_init_rc=0x0 pcv_init_rc=0x0 clkrst_cpu_rc=0x0 clkrst_gpu_rc=0x0 clkrst_emc_rc=0x0 cpu_rc=0x0 gpu_rc=0x0 emc_rc=0x0 cpu_mhz=998 gpu_mhz=1007 emc_mhz=3200
+BOOT schema=1 operation=profiler.bind.conflict result=-2 errno=0 build=33be16f019aae85e1aeb884a8c1b3127 run=83afd94c3dada7510368469dc5e1fe2d path=key=13931ad0 requested_owner=3834b7de38 existing_owner=1683af68 capacity=0 conflict=3
+LIFT_PERF CLOCK stage=settled ts=1014036282144 clkrst_init_rc=0x0 pcv_init_rc=0x0 clkrst_cpu_rc=0x0 clkrst_gpu_rc=0x0 clkrst_emc_rc=0x0 cpu_rc=0x0 gpu_rc=0x0 emc_rc=0x0 cpu_mhz=998 gpu_mhz=1007 emc_mhz=3200
+PF_CONFIG scene=Normandy default_sampling=OFF explicit_mark=1 ts=1358595158816 hz=100 duration_s=45 energy=0
+OVERLAY MARK tramo=1 ts=1358595158816
+PF_CONFIG scene=Normandy default_sampling=OFF explicit_mark=2 ts=1363483805152 hz=100 duration_s=45 energy=0
+OVERLAY MARK tramo=2 ts=1363483805152

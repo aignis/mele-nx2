@@ -1,0 +1,33 @@
+{
+  "snapshots": [
+    {
+      "label": "source-default",
+      "snapshots": 439,
+      "padded_fallback_result1_returned1": true,
+      "full64_probe": true,
+      "sha256": "a9c3f5f7bb331c14884dd0eb44c068161563c3ef730397cd0a80234dfc2ff625"
+    },
+    {
+      "label": "OFF",
+      "snapshots": 439,
+      "padded_fallback_result1_returned1": true,
+      "full64_probe": true,
+      "sha256": "a50639f55e1d05624791955208340917d6c38e312529c5c562ec951099454d4f"
+    },
+    {
+      "label": "ON",
+      "snapshots": 439,
+      "padded_fallback_result1_returned1": true,
+      "full64_probe": true,
+      "sha256": "78d47510084a6bade8da7394e2f77f6b04536d0e5b4ad9c66c3b87d183f705a4"
+    },
+    {
+      "label": "history",
+      "snapshots": 423,
+      "padded_fallback_result1_returned1": true,
+      "full64_probe": true,
+      "sha256": "bc00115cab71ba88e5c54067fe11c8d4812cfb286625dfab029c08b721c641c7"
+    }
+  ],
+  "scope": "Real terminal recorder and fast/slow hooks; each checked call snapshot plus completion. Fast bypasses slow observers; equivalence is return/ABI/domain only."
+}

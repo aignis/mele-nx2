@@ -1,0 +1,91 @@
+{
+  "task": "T1800",
+  "interface": "quota-native-compose-v1",
+  "status": "OBJECTS_READY_UNIT_ORACLES_PASS",
+  "objects_ready": true,
+  "parent": "out/night-20261201/I01-dispatch-control/verification.json",
+  "parent_sha256": "42208545815f7fdeb56a5a0558c5c270cffc242645dfc30b013b74773bd2be4d",
+  "changed_objects": [
+    "bare_dispatch_guest.o"
+  ],
+  "excluded": [
+    "T1792 immutable fastpath"
+  ],
+  "scope": "native mode bypass quota after existing gates and valid cache hit; cooperative and synchronization unchanged",
+  "first_gate": {
+    "baseline": "baseline.log",
+    "helper": "whole production lift_threads.c included; real TLS; profiler/affinity observation stubs; guest entry/context switch traps",
+    "principal": true,
+    "worker_bind_complete": true,
+    "nested_hle": true,
+    "two_OS_threads": true,
+    "fixture_capture_serialized": true
+  },
+  "delivery_classification": "PARTIAL_DIAGNOSTIC",
+  "parent_nro_sha256": "07be2272ea3355f0d38bccc363c0af52dfd1c3d84a0559617fda49ca3fbc9e54",
+  "substitution": [
+    {
+      "name": "bare_dispatch_guest.o",
+      "before": {
+        "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/bare_dispatch_guest.o",
+        "sha256": "d0db8daf78896c1bf47905df01729c34ddcc065eb564e8bf4154666dc7caac0f",
+        "bytes": 4624
+      },
+      "after": {
+        "path": "out/night-20261201/quota-native/bare_dispatch_guest.o",
+        "sha256": "d998b9a530500cf08f6f321d504ac58941bd8dab9c4aab1f3b4ebf0bd35e384e",
+        "bytes": 4944
+      },
+      "receipt": "out/night-20261201/quota-native/bare_dispatch_guest.o.receipt.json"
+    }
+  ],
+  "unchanged_I01_inputs": 545,
+  "checks": {
+    "production_native_latch": true,
+    "threshold4095": true,
+    "native_quotas": [
+      0,
+      1,
+      2,
+      4096,
+      4294967295
+    ],
+    "principal_worker_callbacks_two_threads": true,
+    "cooperative_real_yield": true,
+    "cooperative_guard_matrix": true,
+    "CALL_JMP_ABI": true,
+    "NZCV_patterns": [
+      "A",
+      "0",
+      "F",
+      "5"
+    ],
+    "software_flags_fast_unchanged": true,
+    "diagnostic_sampling_gates": true,
+    "compile_gates_trace_diagnostic": true,
+    "reentry_cadence65536": true,
+    "concurrent_dispatches_per_mode": 160000,
+    "host_absent": true,
+    "ASan": true,
+    "UBSan": true,
+    "TSan": true,
+    "incremental_ISA": true,
+    "baseline_allocated_sections_equal": true,
+    "text_delta_bytes": 40
+  },
+  "limits": [
+    "No link, NRO, startup approval, final-linked ISA or FTP in T1800; these remain delivery gates.",
+    "No physical frequency, benefit or performance claim.",
+    "Sanitizers cover production C lifecycle, not AArch64 assembly; QEMU covers assembly and actual cooperative context switch.",
+    "ABI snapshot fixture serialized; separate route fixture executes shared cache concurrently.",
+    "Inherited I01 objects preserved by hash, source-to-object provenance incomplete; no PASS global."
+  ],
+  "compile_source_commit": "d7d8a0022c69d6af6fa5f870aece67818fa925f2",
+  "created_utc": "2026-12-02T01:37:29.614770+00:00",
+  "parent_source_binding": "out/night-20261201/quota-native/parent-source-binding.json",
+  "disk_close": {
+    "utc": "2026-12-02T01:38:19.477151+00:00",
+    "C_free": 286859698176,
+    "V_free": 339119439872
+  }
+}

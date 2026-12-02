@@ -1,0 +1,167 @@
+{
+  "sources": {
+    "dispatch.c": {
+      "source": {
+        "path": "out/night-20261201/hle-indexed-133/dispatch.c",
+        "sha256": "3ab32c9ab204ce776e2dc5c9bc91c0fb4d27ae0f40236ce0b50d472833bc0549",
+        "bytes": 56961
+      },
+      "evidence": [
+        {
+          "line": 235,
+          "text": "    static _Thread_local unsigned short nc_flags[4096];"
+        },
+        {
+          "line": 243,
+          "text": "    if (nc_site[h] == site && nc_shim[h] == shim) { name = nc_name[h]; nid = nc_nid[h]; fl = nc_flags[h]; }"
+        },
+        {
+          "line": 271,
+          "text": "        nc_site[h] = site; nc_shim[h] = shim; nc_name[h] = name; nc_nid[h] = nid; nc_flags[h] = (unsigned short)fl;"
+        },
+        {
+          "line": 771,
+          "text": "extern unsigned hle_resolve133(const char *);"
+        },
+        {
+          "line": 772,
+          "text": "extern uint64_t hle_dispatch_index133(const char *,const uint64_t *,LiftHleResult *,unsigned);"
+        },
+        {
+          "line": 783,
+          "text": "    static _Thread_local unsigned short nc_flags[4096];"
+        },
+        {
+          "line": 791,
+          "text": "    if (nc_site[h] == site && nc_shim[h] == shim) { name = nc_name[h]; nid = nc_nid[h]; fl = nc_flags[h]; }"
+        },
+        {
+          "line": 819,
+          "text": "        nc_site[h] = site; nc_shim[h] = shim; nc_name[h] = name; nc_nid[h] = nid; nc_flags[h] = (unsigned short)(fl |= hle_resolve133(name)<<12);"
+        },
+        {
+          "line": 908,
+          "text": "        else call->result.value = hle_dispatch_index133(name, A, &call->result,fl>>12);"
+        }
+      ]
+    },
+    "shim.c": {
+      "source": {
+        "path": "out/night-20261201/hle-indexed-133/shim.c",
+        "sha256": "b919c1a3bb3a20da8ea4c4ef23c5ea93fc7596216af8e08505e664eb1d47cf51",
+        "bytes": 369280
+      },
+      "evidence": [
+        {
+          "line": 3500,
+          "text": "uint64_t hle_dispatch_frame(const char *name,const uint64_t *args,LiftHleResult *result) {"
+        },
+        {
+          "line": 7061,
+          "text": "uint64_t hle_dispatch_index133(const char *name,const uint64_t *args,LiftHleResult *result,unsigned index) {"
+        },
+        {
+          "line": 7076,
+          "text": "unsigned hle_resolve133(const char *name) {"
+        },
+        {
+          "line": 7095,
+          "text": "uint64_t hle_dispatch_frame(const char *name,const uint64_t *args,LiftHleResult *result) {return hle_dispatch_index133(name,args,result,hle_resolve133(name));}"
+        },
+        {
+          "line": 7100,
+          "text": "  uint64_t value=hle_dispatch_body(name,args,&result,activation,0);"
+        }
+      ]
+    }
+  },
+  "entries": [
+    {
+      "line": 7078,
+      "name": "wcslen",
+      "id": 1
+    },
+    {
+      "line": 7079,
+      "name": "strcasecmp",
+      "id": 2
+    },
+    {
+      "line": 7080,
+      "name": "strncpy",
+      "id": 3
+    },
+    {
+      "line": 7081,
+      "name": "wcsncpy",
+      "id": 4
+    },
+    {
+      "line": 7082,
+      "name": "wcscpy",
+      "id": 5
+    },
+    {
+      "line": 7083,
+      "name": "scePthreadMutexLock",
+      "id": 6
+    },
+    {
+      "line": 7084,
+      "name": "pthread_mutex_lock",
+      "id": 7
+    },
+    {
+      "line": 7085,
+      "name": "scePthreadMutexUnlock",
+      "id": 8
+    },
+    {
+      "line": 7086,
+      "name": "pthread_mutex_unlock",
+      "id": 9
+    },
+    {
+      "line": 7087,
+      "name": "scePthreadGetthreadid",
+      "id": 10
+    },
+    {
+      "line": 7088,
+      "name": "pthread_getthreadid_np",
+      "id": 10
+    },
+    {
+      "line": 7089,
+      "name": "strlen",
+      "id": 11
+    },
+    {
+      "line": 7090,
+      "name": "strcpy",
+      "id": 12
+    }
+  ],
+  "abi": {
+    "new_symbols": [
+      "unsigned hle_resolve133(const char *)",
+      "uint64_t hle_dispatch_index133(const char *,const uint64_t *,LiftHleResult *,unsigned)"
+    ],
+    "paired_objects_required": true,
+    "public_existing_entries_preserved": [
+      "hle_dispatch",
+      "hle_dispatch_frame"
+    ],
+    "unchanged_contracts": [
+      "LiftHleCall",
+      "LiftHleResult",
+      "HleServiceActivation",
+      "guest context ABI",
+      "provider order and savedata",
+      "service_lock and service_can_block"
+    ],
+    "cache": "Existing per-thread nc_flags unsigned short bits12..15; low12 flags preserved; IDs0..12, zero fallback; key remains site+shim; no TLS allocation increase reported",
+    "mutex_ids": "6..9 retain name-based bodies; not direct mutex body optimization",
+    "no_historical_descriptor_abi": "Does not adopt historical HleImportDescriptor/hle_dispatch_indexed ABI from T1173"
+  }
+}

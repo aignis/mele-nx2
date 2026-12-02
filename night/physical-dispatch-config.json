@@ -1,0 +1,556 @@
+{
+  "task": "T1812",
+  "artifact": "out/night-20261201/physical-dispatch-config.json",
+  "status": "COMPLETE_EXISTING_EVIDENCE_ONLY",
+  "conclusion": "No recorded physical values or transitions for dispatch quota/preemptive/gates in the two cited runs; ELF defaults and static activation contracts must not be reported as observations. No direct hit/miss or quota=1 evidence.",
+  "inputs": [
+    {
+      "path": "out/133-performance-verification/metrics.json",
+      "sha256": "4a27d14d71916a6fd1abbcfbef7ff8f3d5b22c67ce6389ef01b9558bfd3b4b04"
+    },
+    {
+      "path": "out/night-20261201/renderer-lab/dirty-scanner-recipe.json",
+      "sha256": "0874169ccf2e756cee76b14eb727b7147cc210005f02d5f750675fb1ed163eb7"
+    },
+    {
+      "path": "out/night-20261201/indirect-quota-lifecycle.json",
+      "sha256": "198f5fd164bbaa81ec5d8ffc9203aba0569a177b64290bd8489e976f5a0db4a8"
+    }
+  ],
+  "runs": [
+    {
+      "run_id": "1e8ea1ab6617399f7f00cd12876aad80",
+      "identity_evidence": {
+        "path": "out/physical-results-20261201/game133/me1/runs/0a0188029f3b5ef2f4e10a360d589b1f/1e8ea1ab6617399f7f00cd12876aad80/session.partial",
+        "line": 1
+      },
+      "temporal_coverage": {
+        "terminal": {
+          "path": "out/physical-results-20261201/game133/me1/runs/0a0188029f3b5ef2f4e10a360d589b1f/1e8ea1ab6617399f7f00cd12876aad80/terminal.log",
+          "lines": [
+            1,
+            348
+          ],
+          "start_ns": 706379922016,
+          "end_ns": 996614614624
+        },
+        "sampler_clock_ms": [
+          706434,
+          994912
+        ],
+        "sampler_reference": {
+          "path": "out/physical-results-20261201/game133/me1/runs/0a0188029f3b5ef2f4e10a360d589b1f/1e8ea1ab6617399f7f00cd12876aad80/t8-telemetry.log",
+          "lines": [
+            2,
+            3231
+          ]
+        },
+        "limit": "First-to-last existing records, not continuous state sampling; no extrapolation beyond last record. terminal heartbeat belongs to its OS thread, not proof of guest principal TLS."
+      },
+      "recorded_at_start": {
+        "principal_quota": null,
+        "preemptive_mode": null,
+        "lift_fast_diag_block": null,
+        "recomp_sample_enabled": null,
+        "reason": "No matching values in searched record ranges; no associated stdout/stderr file outside runs in this collection."
+      },
+      "during_run": {
+        "recorded_transitions": [],
+        "actual_transitions": "UNKNOWN",
+        "quota_equal_1": "NOT_OBSERVED",
+        "indirect_cache_hits": "UNAVAILABLE",
+        "indirect_cache_misses": "UNAVAILABLE",
+        "scope": "Absence of records is not zero events; renderer imported_hit/staging_hit and pipeline CACHE_PREP are different caches."
+      },
+      "matching_lines": [],
+      "file_coverage": [
+        {
+          "path": "out/physical-results-20261201/game133/me1/runs/0a0188029f3b5ef2f4e10a360d589b1f/1e8ea1ab6617399f7f00cd12876aad80/emergency.log",
+          "sha256": "4c751bfae855aa97556c0ba8ade8d309b81a4d08b9dcff81be265014a706dc12",
+          "bytes": 15062,
+          "searched_lines": [
+            1,
+            89
+          ],
+          "first_ns": null,
+          "last_ns": null
+        },
+        {
+          "path": "out/physical-results-20261201/game133/me1/runs/0a0188029f3b5ef2f4e10a360d589b1f/1e8ea1ab6617399f7f00cd12876aad80/t8-fatal.log",
+          "sha256": "581dc40050972d46e8293ff1e74a4d047477d9f9975f2769c115ab691de7662f",
+          "bytes": 337,
+          "searched_lines": [
+            1,
+            2
+          ],
+          "first_ns": null,
+          "last_ns": null
+        },
+        {
+          "path": "out/physical-results-20261201/game133/me1/runs/0a0188029f3b5ef2f4e10a360d589b1f/1e8ea1ab6617399f7f00cd12876aad80/session.partial",
+          "sha256": "240d9e4e7b80b348e29cc60309ea8d4575742231d873c223c8ff560aeb7b3050",
+          "bytes": 58097,
+          "searched_lines": [
+            1,
+            308
+          ],
+          "first_ns": null,
+          "last_ns": null
+        },
+        {
+          "path": "out/physical-results-20261201/game133/me1/runs/0a0188029f3b5ef2f4e10a360d589b1f/1e8ea1ab6617399f7f00cd12876aad80/t8-telemetry.log",
+          "sha256": "dc5703e50f70d31c1b3d657e3f5b53e0ef241c840ac2577a6efa4551439db4e7",
+          "bytes": 883313,
+          "searched_lines": [
+            1,
+            3293
+          ],
+          "first_ns": null,
+          "last_ns": null
+        },
+        {
+          "path": "out/physical-results-20261201/game133/me1/runs/0a0188029f3b5ef2f4e10a360d589b1f/1e8ea1ab6617399f7f00cd12876aad80/terminal.log",
+          "sha256": "f88942fd09671de9b432f95895b70c1c9e0db7288c126e8cae366a2760a7cdef",
+          "bytes": 391409,
+          "searched_lines": [
+            1,
+            348
+          ],
+          "first_ns": [
+            1,
+            706379922016
+          ],
+          "last_ns": [
+            348,
+            996614614624
+          ]
+        },
+        {
+          "path": "out/physical-results-20261201/game133/me1/runs/0a0188029f3b5ef2f4e10a360d589b1f/1e8ea1ab6617399f7f00cd12876aad80/t272-stages.log",
+          "sha256": "c96c12211e3336989be9ae989cddb05df5a85db92799433a3d42f0459e7606c2",
+          "bytes": 187,
+          "searched_lines": [
+            1,
+            1
+          ],
+          "first_ns": null,
+          "last_ns": null
+        },
+        {
+          "path": "out/physical-results-20261201/game133/me1/runs/0a0188029f3b5ef2f4e10a360d589b1f/1e8ea1ab6617399f7f00cd12876aad80/t8-buffer.log",
+          "sha256": "6af1bd51c1f3786bc2139f09cf54e7819af62b1a0121535b7645ce9a0e7adcba",
+          "bytes": 987699,
+          "searched_lines": [
+            1,
+            3487
+          ],
+          "first_ns": null,
+          "last_ns": null
+        },
+        {
+          "path": "out/physical-results-20261201/game133/me1/runs/0a0188029f3b5ef2f4e10a360d589b1f/1e8ea1ab6617399f7f00cd12876aad80/t8-upstream.log",
+          "sha256": "477d800d99cc5590d369c87073b3d82949d3932cc3d7d4ba05f7854d7aa4fd67",
+          "bytes": 49114,
+          "searched_lines": [
+            1,
+            276
+          ],
+          "first_ns": null,
+          "last_ns": null
+        },
+        {
+          "path": "out/physical-results-20261201/game133/me1/runs/0a0188029f3b5ef2f4e10a360d589b1f/1e8ea1ab6617399f7f00cd12876aad80/candidate116-blackbox.bin",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "searched_lines": [],
+          "first_ns": null,
+          "last_ns": null
+        },
+        {
+          "path": "out/physical-results-20261201/game133/me1/runs/0a0188029f3b5ef2f4e10a360d589b1f/1e8ea1ab6617399f7f00cd12876aad80/candidate116-blackbox.bin.status",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "searched_lines": [],
+          "first_ns": null,
+          "last_ns": null
+        },
+        {
+          "path": "out/physical-results-20261201/game133/me1/runs/0a0188029f3b5ef2f4e10a360d589b1f/1e8ea1ab6617399f7f00cd12876aad80/candidate1354-va.log",
+          "sha256": "14887f1f0eac3fa8baacacb1eaa2d2eeb2e2a1390dc457e09d998dad07250f6d",
+          "bytes": 133952,
+          "searched_lines": [
+            1,
+            399
+          ],
+          "first_ns": null,
+          "last_ns": null
+        },
+        {
+          "path": "out/physical-results-20261201/game133/me1/runs/0a0188029f3b5ef2f4e10a360d589b1f/1e8ea1ab6617399f7f00cd12876aad80/candidate115.log",
+          "sha256": "bec76e6444ec4a471b751e603e6572b50a63517803add1bd4c6e355acfae8e77",
+          "bytes": 874,
+          "searched_lines": [
+            1,
+            9
+          ],
+          "first_ns": null,
+          "last_ns": null
+        },
+        {
+          "path": "out/physical-results-20261201/game133/me1/runs/0a0188029f3b5ef2f4e10a360d589b1f/1e8ea1ab6617399f7f00cd12876aad80/candidate115-journal.log",
+          "sha256": "7eb48d24611a6d2973b840d518fde3fc547017130590b36310c02b9f31e186b7",
+          "bytes": 43888,
+          "searched_lines": [
+            1,
+            289
+          ],
+          "first_ns": null,
+          "last_ns": null
+        },
+        {
+          "path": "out/physical-results-20261201/game133/me1/runs/0a0188029f3b5ef2f4e10a360d589b1f/1e8ea1ab6617399f7f00cd12876aad80/candidate115-final.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "searched_lines": [],
+          "first_ns": null,
+          "last_ns": null
+        },
+        {
+          "path": "out/physical-results-20261201/game133/me1/runs/0a0188029f3b5ef2f4e10a360d589b1f/1e8ea1ab6617399f7f00cd12876aad80/t8-oom.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "searched_lines": [],
+          "first_ns": null,
+          "last_ns": null
+        },
+        {
+          "path": "out/physical-results-20261201/game133/me1/runs/0a0188029f3b5ef2f4e10a360d589b1f/1e8ea1ab6617399f7f00cd12876aad80/overlay.log",
+          "sha256": "88a9ce5daab62188df8fdee40d8dcbce13487a7cd50bc33bcf4da1b8f1eed9ef",
+          "bytes": 10566,
+          "searched_lines": [
+            1,
+            65
+          ],
+          "first_ns": null,
+          "last_ns": null
+        }
+      ]
+    },
+    {
+      "run_id": "7a7e4fd66d944184f3c04e9f22eb0518",
+      "identity_evidence": {
+        "path": "out/physical-results-20261201/game133/me1/runs/0a0188029f3b5ef2f4e10a360d589b1f/7a7e4fd66d944184f3c04e9f22eb0518/session.partial",
+        "line": 1
+      },
+      "temporal_coverage": {
+        "terminal": {
+          "path": "out/physical-results-20261201/game133/me1/runs/0a0188029f3b5ef2f4e10a360d589b1f/7a7e4fd66d944184f3c04e9f22eb0518/terminal.log",
+          "lines": [
+            1,
+            732
+          ],
+          "start_ns": 103694530016,
+          "end_ns": 643544230368
+        },
+        "sampler_clock_ms": [
+          103754,
+          542134
+        ],
+        "sampler_reference": {
+          "path": "out/physical-results-20261201/game133/me1/runs/0a0188029f3b5ef2f4e10a360d589b1f/7a7e4fd66d944184f3c04e9f22eb0518/t8-telemetry.log",
+          "lines": [
+            2,
+            5473
+          ]
+        },
+        "limit": "First-to-last existing records, not continuous state sampling; no extrapolation beyond last record. terminal heartbeat belongs to its OS thread, not proof of guest principal TLS."
+      },
+      "recorded_at_start": {
+        "principal_quota": null,
+        "preemptive_mode": null,
+        "lift_fast_diag_block": null,
+        "recomp_sample_enabled": null,
+        "reason": "No matching values in searched record ranges; no associated stdout/stderr file outside runs in this collection."
+      },
+      "during_run": {
+        "recorded_transitions": [],
+        "actual_transitions": "UNKNOWN",
+        "quota_equal_1": "NOT_OBSERVED",
+        "indirect_cache_hits": "UNAVAILABLE",
+        "indirect_cache_misses": "UNAVAILABLE",
+        "scope": "Absence of records is not zero events; renderer imported_hit/staging_hit and pipeline CACHE_PREP are different caches."
+      },
+      "matching_lines": [],
+      "file_coverage": [
+        {
+          "path": "out/physical-results-20261201/game133/me1/runs/0a0188029f3b5ef2f4e10a360d589b1f/7a7e4fd66d944184f3c04e9f22eb0518/emergency.log",
+          "sha256": "89acdb9cb2ce4dff0aef8af9cc95a59c039f46db51169d6ca13f3c8543a90a12",
+          "bytes": 24390,
+          "searched_lines": [
+            1,
+            142
+          ],
+          "first_ns": null,
+          "last_ns": null
+        },
+        {
+          "path": "out/physical-results-20261201/game133/me1/runs/0a0188029f3b5ef2f4e10a360d589b1f/7a7e4fd66d944184f3c04e9f22eb0518/t8-fatal.log",
+          "sha256": "68c788e4cabbaece551fec4199bfcaa84e15e6bb6ce1d54fbad0cd5623975b72",
+          "bytes": 337,
+          "searched_lines": [
+            1,
+            2
+          ],
+          "first_ns": null,
+          "last_ns": null
+        },
+        {
+          "path": "out/physical-results-20261201/game133/me1/runs/0a0188029f3b5ef2f4e10a360d589b1f/7a7e4fd66d944184f3c04e9f22eb0518/session.partial",
+          "sha256": "32373727bc558b96f1dbf1658c4c53664f3f86d5a5bcd2d2e063a51a65a8f717",
+          "bytes": 744,
+          "searched_lines": [
+            1,
+            5
+          ],
+          "first_ns": null,
+          "last_ns": null
+        },
+        {
+          "path": "out/physical-results-20261201/game133/me1/runs/0a0188029f3b5ef2f4e10a360d589b1f/7a7e4fd66d944184f3c04e9f22eb0518/t8-telemetry.log",
+          "sha256": "dcfd29039e6dc3a3edeb054dbd684ba34c70b4ba9f790fca923249acb7b1f1f9",
+          "bytes": 1617500,
+          "searched_lines": [
+            1,
+            6482
+          ],
+          "first_ns": null,
+          "last_ns": null
+        },
+        {
+          "path": "out/physical-results-20261201/game133/me1/runs/0a0188029f3b5ef2f4e10a360d589b1f/7a7e4fd66d944184f3c04e9f22eb0518/terminal.log",
+          "sha256": "4c0ea71945c86b5cd45287056bd46e6215a5e6dec6ae558d3b84f4e1e72eeee8",
+          "bytes": 766848,
+          "searched_lines": [
+            1,
+            732
+          ],
+          "first_ns": [
+            1,
+            103694530016
+          ],
+          "last_ns": [
+            732,
+            643544230368
+          ]
+        },
+        {
+          "path": "out/physical-results-20261201/game133/me1/runs/0a0188029f3b5ef2f4e10a360d589b1f/7a7e4fd66d944184f3c04e9f22eb0518/t272-stages.log",
+          "sha256": "1d07a3963748d78206f72024f98e737e47fe4357704a92b9c1fd5ad4ca886e2a",
+          "bytes": 187,
+          "searched_lines": [
+            1,
+            1
+          ],
+          "first_ns": null,
+          "last_ns": null
+        },
+        {
+          "path": "out/physical-results-20261201/game133/me1/runs/0a0188029f3b5ef2f4e10a360d589b1f/7a7e4fd66d944184f3c04e9f22eb0518/t8-buffer.log",
+          "sha256": "ac200fae8b4484614a6060137388b05b03b0215168e622af8c963ae6b53465b9",
+          "bytes": 1946895,
+          "searched_lines": [
+            1,
+            6966
+          ],
+          "first_ns": null,
+          "last_ns": null
+        },
+        {
+          "path": "out/physical-results-20261201/game133/me1/runs/0a0188029f3b5ef2f4e10a360d589b1f/7a7e4fd66d944184f3c04e9f22eb0518/t8-upstream.log",
+          "sha256": "5faa9065291bde51fe0263ce5e8178692e768fb844ce0650afc72a149e2b8b59",
+          "bytes": 169797,
+          "searched_lines": [
+            1,
+            965
+          ],
+          "first_ns": null,
+          "last_ns": null
+        },
+        {
+          "path": "out/physical-results-20261201/game133/me1/runs/0a0188029f3b5ef2f4e10a360d589b1f/7a7e4fd66d944184f3c04e9f22eb0518/candidate116-blackbox.bin",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "searched_lines": [],
+          "first_ns": null,
+          "last_ns": null
+        },
+        {
+          "path": "out/physical-results-20261201/game133/me1/runs/0a0188029f3b5ef2f4e10a360d589b1f/7a7e4fd66d944184f3c04e9f22eb0518/candidate116-blackbox.bin.status",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "searched_lines": [],
+          "first_ns": null,
+          "last_ns": null
+        },
+        {
+          "path": "out/physical-results-20261201/game133/me1/runs/0a0188029f3b5ef2f4e10a360d589b1f/7a7e4fd66d944184f3c04e9f22eb0518/candidate1354-va.log",
+          "sha256": "d3667a02e33939e97387ad325b9541dae2a6bd1155068c9557b55b2b730994bf",
+          "bytes": 84206,
+          "searched_lines": [
+            1,
+            252
+          ],
+          "first_ns": null,
+          "last_ns": null
+        },
+        {
+          "path": "out/physical-results-20261201/game133/me1/runs/0a0188029f3b5ef2f4e10a360d589b1f/7a7e4fd66d944184f3c04e9f22eb0518/candidate115.log",
+          "sha256": "95cfe9f165ca61127479e14a06ca48ea2702f8556276a63cd1fa00bf7452d0d1",
+          "bytes": 994,
+          "searched_lines": [
+            1,
+            10
+          ],
+          "first_ns": null,
+          "last_ns": null
+        },
+        {
+          "path": "out/physical-results-20261201/game133/me1/runs/0a0188029f3b5ef2f4e10a360d589b1f/7a7e4fd66d944184f3c04e9f22eb0518/candidate115-journal.log",
+          "sha256": "fba536a95b510bca5037344ee1dc1aefedc9e241e4cc209fdded20cb311252e3",
+          "bytes": 82241,
+          "searched_lines": [
+            1,
+            537
+          ],
+          "first_ns": null,
+          "last_ns": null
+        },
+        {
+          "path": "out/physical-results-20261201/game133/me1/runs/0a0188029f3b5ef2f4e10a360d589b1f/7a7e4fd66d944184f3c04e9f22eb0518/candidate115-final.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "searched_lines": [],
+          "first_ns": null,
+          "last_ns": null
+        },
+        {
+          "path": "out/physical-results-20261201/game133/me1/runs/0a0188029f3b5ef2f4e10a360d589b1f/7a7e4fd66d944184f3c04e9f22eb0518/t8-oom.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "bytes": 0,
+          "searched_lines": [],
+          "first_ns": null,
+          "last_ns": null
+        },
+        {
+          "path": "out/physical-results-20261201/game133/me1/runs/0a0188029f3b5ef2f4e10a360d589b1f/7a7e4fd66d944184f3c04e9f22eb0518/overlay.log",
+          "sha256": "d0334e0e05d1010e39c015df80700ebc2b03f3ad1dbc3f54e124c742582b6609",
+          "bytes": 19894,
+          "searched_lines": [
+            1,
+            118
+          ],
+          "first_ns": null,
+          "last_ns": null
+        }
+      ]
+    }
+  ],
+  "elf_defaults": {
+    "path": "out/133-savedata-names-prepared/133-savedata-names-ME1-nx2.elf",
+    "sha256": "3105188b5f63864de1a4ab35ffe84c190edc41bee8173031e21a6492e17404a6",
+    "verification": "SHA256 and ELF symbols/templates independently parsed in T1812; values before any initialization or writes, not physical observations. TLS ELF symbol values are module-relative offsets.",
+    "values": [
+      {
+        "symbol": "lift_yield_quota",
+        "value": 4096,
+        "section": ".data",
+        "symbol_value": 188834324,
+        "size": 4
+      },
+      {
+        "symbol": "lift_quota_left",
+        "value": 4294967295,
+        "section": ".tdata",
+        "symbol_value": 840,
+        "size": 4
+      },
+      {
+        "symbol": "lift_preemptive_mode",
+        "value": 0,
+        "section": ".tbss",
+        "symbol_value": 159328,
+        "size": 4
+      },
+      {
+        "symbol": "lift_fast_diag_block",
+        "value": 0,
+        "section": ".bss",
+        "symbol_value": 190984676,
+        "size": 4
+      },
+      {
+        "symbol": "recomp_sample_enabled",
+        "value": 0,
+        "section": ".bss",
+        "symbol_value": 191207384,
+        "size": 4
+      },
+      {
+        "symbol": "recomp_lookup_calls",
+        "value": 0,
+        "section": ".bss",
+        "symbol_value": 191207376,
+        "size": 8
+      },
+      {
+        "symbol": "native_enabled",
+        "value": 0,
+        "section": ".bss",
+        "symbol_value": 193638752,
+        "size": 4
+      }
+    ],
+    "recomp_indirect_hits_symbol": "ABSENT; no direct hit counter symbol in this ELF",
+    "recomp_lookup_calls_limit": "Initialized zero is not a sampled run value; lookup calls are not a physical miss count here."
+  },
+  "static_activation_contracts": [
+    {
+      "source": "/home/icasula/e1-t1446-terminal-runtime/runtime/switch/source/lift_threads.c",
+      "lines": [
+        392,
+        399
+      ],
+      "statement": "activate_main assigns mode=native_enabled, principal quota=Q if Q!=0 else UINT_MAX. Q initial ELF value4096; actual run Q and mode are not logged in inspected collection."
+    },
+    {
+      "source": "/home/icasula/e1-t1446-terminal-runtime/runtime/switch/source/lift_threads.c",
+      "lines": [
+        305,
+        330
+      ],
+      "statement": "Successful worker bind sets mode1/quotaUINT_MAX; completion mode0/quotaUINT_MAX; not evidence each event occurred in these runs."
+    },
+    {
+      "source": "/home/icasula/e1-t1446-terminal-runtime/runtime/switch/source/lift_threads.c",
+      "lines": [
+        287,
+        302
+      ],
+      "statement": "Native helper returns without quota reload. Static threshold does not establish physical arrival at quota1 or event frequency."
+    },
+    {
+      "source": "/home/icasula/e1-t1446-terminal-runtime/runtime/switch/source/lift_nro_io.c",
+      "lines": [
+        533,
+        546
+      ],
+      "statement": "Diagnostic code can release-store gate0 or1; initial ELF zero does not establish full-run gate value."
+    }
+  ],
+  "limits": [
+    "No new collection, instrumentation, compilation, tests or FTP.",
+    "No FPS/frequency inference; no threshold-to-runtime extrapolation.",
+    "No existing log line records the requested four values; negative claims reference complete searched file ranges and hashes.",
+    "ELF association follows metrics.json effective_133_elf and existing run IDs, not a fresh remote binary identity verification."
+  ]
+}

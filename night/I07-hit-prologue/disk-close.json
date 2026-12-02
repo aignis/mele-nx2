@@ -1,0 +1,13 @@
+{
+  "utc": "2026-12-02T04:27:24.951238+00:00",
+  "free_bytes": {
+    "C:/": 285748068352,
+    "V:/": 325957713920
+  },
+  "vhdx": [
+    {
+      "path": "C:\\Users\\halco\\AppData\\Local\\Packages\\CanonicalGroupLimited.Ubuntu_79rhkp1fndgsc\\LocalState\\ext4.vhdx",
+      "bytes": 228244586496
+    }
+  ]
+}

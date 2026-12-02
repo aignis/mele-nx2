@@ -1,0 +1,207 @@
+{
+  "task": "T1866",
+  "variant_id": "I07-hit-prologue",
+  "status": "READY_FOR_REVIEW_AND_ISA",
+  "artifacts": {
+    "nro": {
+      "path": "out/night-20261201/I07-hit-prologue/I07-hit-prologue-ME1.nro",
+      "sha256": "e8fd78e3dc4cf00bb874da89d49f4d8250c26bd0d1f9af0296bed68d3779612e",
+      "bytes": 190664760
+    },
+    "elf_raw": {
+      "path": "out/night-20261201/I07-hit-prologue/I07-hit-prologue-ME1.elf",
+      "sha256": "84e477d229e2431140471d908464a166c7333b3d737824b2ce838e7dbd6dcd43",
+      "bytes": 387044424
+    },
+    "elf_final": {
+      "path": "out/night-20261201/I07-hit-prologue/I07-hit-prologue-ME1-nx2.elf",
+      "sha256": "731fe5ce2dd591ec9faf36dd6f1083ec0ccfaa51d4e4d70a95bdc79fb271458c",
+      "bytes": 387044424
+    },
+    "map": {
+      "path": "out/night-20261201/I07-hit-prologue/I07-hit-prologue-ME1.map",
+      "sha256": "9d80c3a2ff347241397da385bab45e2b8f54edbe22b9bb8b3a33783fc230e811",
+      "bytes": 29334153
+    },
+    "nacp": {
+      "path": "out/night-20261201/I07-hit-prologue/I07-hit-prologue-ME1.nacp",
+      "sha256": "4d6c52fac33aa0e2ba81b6d82cd1614d5c4f939ffd276a07a88e0ffa009f19a4",
+      "bytes": 16384
+    }
+  },
+  "parent": {
+    "nro": {
+      "path": "out/night-20261201/I06-packed-cache/I06-packed-cache-ME1.nro",
+      "sha256": "036d90b1398ff3e9246cd9e079c51796e6aef969d7eb86bdc33766b338883b0a",
+      "bytes": 190664760
+    },
+    "elf_raw": {
+      "path": "out/night-20261201/I06-packed-cache/I06-packed-cache-ME1.elf",
+      "sha256": "93b8ee999736ef7f30ddd04f9bc5c596d5f39b7a388e10e1572f4ac1fd4c3baa",
+      "bytes": 387044504
+    },
+    "elf_final": {
+      "path": "out/night-20261201/I06-packed-cache/I06-packed-cache-ME1-nx2.elf",
+      "sha256": "d738caca77c58bc799c0e45b60b26cf5edaae789afe226f6d84cae1a7faa5ae9",
+      "bytes": 387044504
+    },
+    "map": {
+      "path": "out/night-20261201/I06-packed-cache/I06-packed-cache-ME1.map",
+      "sha256": "81bd948cbacf38a121c88ed7c5e1b9cf327b33de9029f42195ca78d38a65c1ab",
+      "bytes": 29334153
+    },
+    "nacp": {
+      "path": "out/night-20261201/I06-packed-cache/I06-packed-cache-ME1.nacp",
+      "sha256": "4d6c52fac33aa0e2ba81b6d82cd1614d5c4f939ffd276a07a88e0ffa009f19a4",
+      "bytes": 16384
+    }
+  },
+  "integration_reference": {
+    "repository": "/home/icasula/e1-spin-fastpath/src",
+    "local_commit": "dcbcc1bc2db2b521dc1c2a4ceeef293b4e28e707",
+    "remote": "31710e967d5bd15e9bf03e89605c57af3f8ee952\trefs/heads/integration/me1",
+    "tree_status": "",
+    "remote_url": "https://github.com/aignis/mele-nx2.git",
+    "no_synchronization": true,
+    "utc": "2026-12-02T04:23:44.540834+00:00",
+    "ancestry_counts_local_remote": "226\t3",
+    "explanation": "Link frozen exact I02 inputs plus compiled packed-cache activation in bare_dispatch_guest.o only; checkout is not rebuilt; local and remote refs unchanged.",
+    "disk_free": {
+      "/mnt/c": 285750669312,
+      "/mnt/v": 327957348352,
+      "/": 804936392704
+    }
+  },
+  "input_recipe": {
+    "task": "T1865",
+    "interface": "indirect-hit-prologue-compose-v1",
+    "status": "OBJECTS_READY_ISOLATED_BANKS_PASS",
+    "objects_ready": true,
+    "global_pass": false,
+    "parent": "out/night-20261201/I06-packed-cache/verification.json",
+    "parent_source": "out/night-20261201/packed-cache-asm/candidate.S",
+    "parent_source_sha256": "cfba158581bb1a78f4205c601c34eab827eddbf043167a10df64336b927644ac",
+    "activation": "LIFT_INDIRECT_HIT_PROLOGUE default0; active only packed=1 and STATS undefined; otherwise exact parent path",
+    "allowed_substitution": "bare_dispatch_guest.o only, NOT COMPOSED",
+    "scope": "isolated objects and real ABI banks; no link/NRO/FTP/I06 edits",
+    "utc": "2026-12-02T04:13:37.619338+00:00",
+    "delivery_classification": "PARTIAL_DIAGNOSTIC",
+    "source_commit": "0c67dacf83744a4d56ccba82d82c88c0a7b6a4ae",
+    "substitution": [
+      {
+        "name": "bare_dispatch_guest.o",
+        "before": {
+          "path": "out/night-20261201/packed-cache-asm/ON.o",
+          "sha256": "0133e8219a8a5275a1a1bb96786b67212dc037d2c8c03b476561fc53a6518df3"
+        },
+        "after": {
+          "path": "out/night-20261201/indirect-hit-prologue/ON.o",
+          "sha256": "e4d336e7904bacd30ef1f50a2e23b0d4ba2ec5cebd33c63ec265373653f22d5b"
+        },
+        "receipt": "out/night-20261201/indirect-hit-prologue/ON.receipt.json"
+      }
+    ],
+    "evidence": {
+      "bank-results.json": "73cc2d9c75630c051e93f52d7815c7582d15051a94fcd1957bd7bcb252a679ab",
+      "boundary-results.json": "f8aea453e1224fefc61a120aca2deeb9fa90ad29a6842e2a64a11f78784a47b0",
+      "object-equivalence.json": "89cc63e45677de698bcb6fd762a6d46c8ce1408b8627fe038ca318d4f42cf34a",
+      "stack-cfg.json": "e53a408f1f60bc57a0e81bbd872eceb2c107c2f2aec472da00e19c9e9a907ba4",
+      "async-contract.json": "508c097560ce22817e4953c5155f8b7253e3a478e0159fe1d47913bf91666952",
+      "ON.isa.json": "4c09be1387ef926aaee23dd3de59fb50e293d93aaab6a3bafecbf8850aa3ba37"
+    },
+    "I06_unchanged": true,
+    "OFF_identity": "Allocated sections, symbols and executable relocations identical; debug information differs due isolated source lines/path.",
+    "static_only_savings": "3 instructions per packed hit (2 spill/load plus1 address ADD); no cycles/FPS claim",
+    "remaining_gates": [
+      "No composition authorized or performed; eventual link/check_nro/ISA/final layout/startup inherited gates",
+      "Inherited I06 objects not all source-to-object accredited; global_pass remains false"
+    ],
+    "limits": [
+      "No physical asynchronous capture/resume or fault injection run; Linux/QEMU functional banks plus emitted CFG and inherited platform contract only.",
+      "No claim that externally modified context, arbitrary longjmp from debugger or manual resume from fatal exception handler is supported.",
+      "No generic CFI/unwind certification beyond unchanged actual terminal diagnostic path; final linked addresses/ISA/startup remain later composition gates.",
+      "T1861 old RMIF activation restriction is not changed by this task."
+    ],
+    "object_receipts_verified": true
+  },
+  "checks": {
+    "clean_link": "PASS",
+    "check_nro": "PASS",
+    "ordered_LOAD_554": "PASS",
+    "unchanged_inputs_545": "PASS",
+    "row_relocations_75320": "PASS",
+    "libgcc_final_offsets": "PASS",
+    "wrappers_consumers": "PASS_STATIC",
+    "banks": "Producer banks reused by frozen hash, not repeated",
+    "packed_final_gates": "STATIC_LAYOUT_REVALIDATED_RUNTIME_CONTRACT_INHERITED",
+    "TLS_layout_sizes_flags_alignment": "PASS_EXACT_I02",
+    "TLS_payload": "PASS_EXACT_I02",
+    "barriers": "Old path retained in source/OFF object; ON uses packed path per recipe; independent ISA pending",
+    "publication": "REVALIDATED_UNDER_INHERITED_NORMAL_LOADER_CONTRACT"
+  },
+  "startup_dossier": "out/night-20261201/I07-hit-prologue/startup-dossier.json",
+  "delivery_classification": "PARTIAL_DIAGNOSTIC",
+  "provenance": "New ON bare_dispatch_guest compile receipt; inherited inputs hash preserved without complete source-object provenance",
+  "gates": {
+    "review": "PENDING",
+    "isa": "PENDING",
+    "ftp": false
+  },
+  "ftp": false,
+  "delivery_allowed": false,
+  "blocked": [],
+  "packed_final_gates": {
+    "path": "out/night-20261201/I07-hit-prologue/packed-final-gates.json",
+    "sha256": "5283a6a14bad2d3db10258f00191d413491a3b8f644b225afc542ce9bb460632"
+  },
+  "limitations": [
+    "PARTIAL_DIAGNOSTIC: inherited objects conserved by hash without full source-object accreditation",
+    "Independent final ISA and review pending",
+    "No physical startup, asynchronous capture/resume or FPS claim; no FTP/SD allocation"
+  ],
+  "startup_dossier_sha256": "d63a47c7b17c066ae01da17ef70d7e885bf2970d4fcb6282fccca348d3292fa6",
+  "activation": "LIFT_INDIRECT_PACKED_CACHE=1 LIFT_INDIRECT_HIT_PROLOGUE=1; STATS undefined; source option default0",
+  "global_pass": false,
+  "banks_reused": [
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hit-prologue/compose-recipe.json",
+      "sha256": "2ab6947a56de27f41d774243ddc0b87818d3745c157b4e7e7680f921019a9782",
+      "bytes": 3014
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hit-prologue/bank-results.json",
+      "sha256": "73cc2d9c75630c051e93f52d7815c7582d15051a94fcd1957bd7bcb252a679ab",
+      "bytes": 34996
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hit-prologue/bank-results.json",
+      "sha256": "73cc2d9c75630c051e93f52d7815c7582d15051a94fcd1957bd7bcb252a679ab",
+      "bytes": 34996
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hit-prologue/boundary-results.json",
+      "sha256": "f8aea453e1224fefc61a120aca2deeb9fa90ad29a6842e2a64a11f78784a47b0",
+      "bytes": 9310
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hit-prologue/object-equivalence.json",
+      "sha256": "89cc63e45677de698bcb6fd762a6d46c8ce1408b8627fe038ca318d4f42cf34a",
+      "bytes": 251
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hit-prologue/stack-cfg.json",
+      "sha256": "e53a408f1f60bc57a0e81bbd872eceb2c107c2f2aec472da00e19c9e9a907ba4",
+      "bytes": 11698
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hit-prologue/async-contract.json",
+      "sha256": "508c097560ce22817e4953c5155f8b7253e3a478e0159fe1d47913bf91666952",
+      "bytes": 3744
+    },
+    {
+      "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/indirect-hit-prologue/ON.isa.json",
+      "sha256": "4c09be1387ef926aaee23dd3de59fb50e293d93aaab6a3bafecbf8850aa3ba37",
+      "bytes": 414
+    }
+  ]
+}

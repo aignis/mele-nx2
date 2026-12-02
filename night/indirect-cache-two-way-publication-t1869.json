@@ -1,0 +1,10 @@
+{
+  "task": "T1869",
+  "commit": "733ec493f0b3ce664cd3fbba680d444a7d9b8888",
+  "remotes": {
+    "e2/t1869-indirect-two-way": "733ec493f0b3ce664cd3fbba680d444a7d9b8888\trefs/heads/e2/t1869-indirect-two-way",
+    "entrega/1869-indirect-two-way": "733ec493f0b3ce664cd3fbba680d444a7d9b8888\trefs/heads/entrega/1869-indirect-two-way"
+  },
+  "push_verified": true,
+  "recipe_sha256": "741af118012bbcc3f6391d1b915156987ed73ceac7e1c2114d61796e6eec25c0"
+}

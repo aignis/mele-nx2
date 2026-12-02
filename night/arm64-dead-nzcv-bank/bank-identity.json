@@ -1,0 +1,24 @@
+{
+  "toolchains": {
+    "/usr/bin/clang-19": {
+      "sha256": "f6d5286a52de10b1e3e8841457c9903a1ea28f222ac0f58cd616697d0dcd9db3",
+      "version": "Ubuntu clang version 19.1.1 (1ubuntu1~24.04.2)"
+    },
+    "/usr/bin/aarch64-linux-gnu-gcc": {
+      "sha256": "cd90adc7801f4595267f61a5d25bd3a0c6beb2f9f1f107ab919a97a12972dc9a",
+      "version": "aarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+    },
+    "/usr/bin/qemu-aarch64-static": {
+      "sha256": "e4f8d99e9ff69c3cefffab71cee358ce2af1ecba1282d04c3eeb44ef76f5a71e",
+      "version": "qemu-aarch64 version 8.2.2 (Debian 1:8.2.2+ds-0ubuntu1.18)"
+    }
+  },
+  "exact_frozen_window_occurrences": 2,
+  "exact_ON_window_occurrences": 2,
+  "binary_sha256": "71a875d818c1ba9446931bb8300c21b28f3f3c7380015d5f5bb520c1808efd3b",
+  "free_bytes": {
+    "/mnt/c": 285952647168,
+    "/mnt/v": 328022622208,
+    "/tmp": 805082079232
+  }
+}

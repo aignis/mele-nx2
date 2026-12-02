@@ -1,0 +1,47 @@
+{
+  ".data": {
+    "changed_words": 9395,
+    "non_RELR_offsets": [],
+    "deltas": {
+      "16": 8734,
+      "96": 659,
+      "64": 2
+    }
+  },
+  ".data.rel.ro": {
+    "changed_words": 23767,
+    "non_RELR_offsets": [],
+    "deltas": {
+      "96": 9430,
+      "16": 14321,
+      "8": 11,
+      "72": 4,
+      "64": 1
+    }
+  },
+  ".got": {
+    "changed_words": 510,
+    "non_RELR_offsets": [],
+    "deltas": {
+      "96": 487,
+      "64": 21,
+      "16": 2
+    }
+  },
+  ".tdata": {
+    "changed_words": 1,
+    "non_RELR_offsets": [],
+    "deltas": {
+      "16": 1
+    }
+  },
+  "tls_pointer": {
+    "offset": 7520,
+    "old": "0xad6a538",
+    "new": "0xad6a548",
+    "content": "unscoped NUL",
+    "provider": "runtime_lift.o merged .rodata.str1.8",
+    "same64bytes": true,
+    "note": "mapping symbol $d alone was insufficient; map input range plus actual bytes resolve string identity."
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "task": "T1900",
+  "source_commit": "fe2380da24723fed1161115067c1d254338abe88",
+  "accepted_by": "Orchestrator T1900; 66 hashes and remote checked, corrected banks38 args and real savedata",
+  "banks_repeated": false,
+  "files": [
+    {
+      "path": "out/night-20261201/H01-hle-indexed/producer/compose-recipe.json",
+      "sha256": "f44128692530d74eb7af4ab8ba62e9ce92126ae40097a62d37b090797c2348d0"
+    },
+    {
+      "path": "out/night-20261201/H01-hle-indexed/producer/test-identity.json",
+      "sha256": "b80b7104e0fb9ee232b50fbeeeb5e1cc0d80151962ff59be18a61b1b430e867c"
+    },
+    {
+      "path": "out/night-20261201/H01-hle-indexed/producer/shim-compile-receipt.json",
+      "sha256": "117a1010cb9a79d00e1eb9130a3a393db6b50f7dad47bc591b429d6d625812e0"
+    },
+    {
+      "path": "out/night-20261201/H01-hle-indexed/producer/dispatch-compile-receipt.json",
+      "sha256": "7c6b65984f4cbe6fa00b8b8ab71ff37a3b22b8074956698fb095548f383fce33"
+    },
+    {
+      "path": "out/night-20261201/H01-hle-indexed/producer/shim-transform.json",
+      "sha256": "01fb76c8be30138d7983d85961cfa17c40321c940cecc7f27f2fffc0df10abbe"
+    },
+    {
+      "path": "out/night-20261201/H01-hle-indexed/producer/dispatch-transform.json",
+      "sha256": "363e128ed8f677da20c6d29615a8ace1283ef45185ccbbd1174bda5b5279b5f9"
+    },
+    {
+      "path": "out/night-20261201/H01-hle-indexed/producer/savedata-results.json",
+      "sha256": "65de1cb1903b0229055e2fbb7658598d808228f13327e11596fb0e0a65fee2c7"
+    }
+  ],
+  "provenance": "PARTIAL_DIAGNOSTIC; inherited objects preserved by hash; no full source-object global PASS"
+}

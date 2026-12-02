@@ -1,0 +1,122 @@
+{
+  "task": "T1868",
+  "utc": "2026-12-02T04:43:58.766431+00:00",
+  "status": "BOUNDED_UNKNOWN",
+  "scope": "Configuration consumer investigation only; no candidate review",
+  "receipt_sha256": "1d4e2e5661da7d70762294adf53fddb4861d80cf81e7749de15d990cd911bc0b",
+  "files": [
+    {
+      "remote": "/switch/me1-dispatch-capture.cfg",
+      "local": "out/night-20261201/sd-config-preflight/files/5/me1-dispatch-capture.cfg",
+      "sha256": "c518500f5948ef4d196813567b58f13d2c0b10522b1e5a85ae67544985f369dd",
+      "bytes": 14,
+      "content_ascii": "d0b46c74 8000\n",
+      "collection_verification": "transfer_only",
+      "remote_verified": false,
+      "local_hash_matches_receipt": true
+    },
+    {
+      "remote": "/switch/me1-dispatch-isolate.enable",
+      "local": "out/night-20261201/sd-config-preflight/files/6/me1-dispatch-isolate.enable",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "content_ascii": "",
+      "collection_verification": "transfer_only",
+      "remote_verified": false,
+      "local_hash_matches_receipt": true
+    }
+  ],
+  "variants": {
+    "I02-quota-native": {
+      "verification_sha256": "b26581bdedfe580767ae172b3ff39ade82913f2d5cccb72da8bc9212da63acd9",
+      "frozen_manifest_sha256": "081000982da2b8c1c646d6656e5412f8cc6bb0adffe0d2c01f424984155c1b2c",
+      "crt_manifest_sha256": "65856e26185c124d6a44f950f1a1018a673cdfe4d0dc3817b36cb4c4bed77596",
+      "artifacts": {
+        "nro": {
+          "path": "out/night-20261201/I02-quota-native/I02-quota-native-ME1.nro",
+          "sha256": "4bbbc087d915b8c7fe9faf4e210cd9fdc41dc897b0869e9719302c7c54470f6b",
+          "bytes": 190664760
+        },
+        "elf_final": {
+          "path": "out/night-20261201/I02-quota-native/I02-quota-native-ME1-nx2.elf",
+          "sha256": "0fe38024c6aa53dfd748e8c96916294fcef4ac6a980e6ea9470ee726bd3c7e34",
+          "bytes": 387044416
+        }
+      },
+      "inputs_checked": 546,
+      "crt_checked": 5,
+      "all_inputs_hash_verified": true,
+      "filename_and_fragment_encoding_hits": []
+    },
+    "I06-packed-cache": {
+      "verification_sha256": "906abcf59804580eee2ffc0d6def5505e92fc7d7a3f4185dbaa18347ba1eb445",
+      "frozen_manifest_sha256": "24883985ac2d6f88d5b5adca9773ae19e717bc39dbf6b200c9348a37c1bafd12",
+      "crt_manifest_sha256": "65856e26185c124d6a44f950f1a1018a673cdfe4d0dc3817b36cb4c4bed77596",
+      "artifacts": {
+        "nro": {
+          "path": "out/night-20261201/I06-packed-cache/I06-packed-cache-ME1.nro",
+          "sha256": "036d90b1398ff3e9246cd9e079c51796e6aef969d7eb86bdc33766b338883b0a",
+          "bytes": 190664760
+        },
+        "elf_final": {
+          "path": "out/night-20261201/I06-packed-cache/I06-packed-cache-ME1-nx2.elf",
+          "sha256": "d738caca77c58bc799c0e45b60b26cf5edaae789afe226f6d84cae1a7faa5ae9",
+          "bytes": 387044504
+        }
+      },
+      "inputs_checked": 546,
+      "crt_checked": 5,
+      "all_inputs_hash_verified": true,
+      "filename_and_fragment_encoding_hits": []
+    }
+  },
+  "linked_consumer": {
+    "status": "NOT_LOCATED",
+    "evidence": "No full filename or dispatch-capture/dispatch-isolate fragment in either full final ELF or any of the 546 frozen inputs; extended input check includes 5 CRT and ASCII/UTF16 encodings. Related symbol inventory and dispatch object relocations retained separately.",
+    "conditions": null,
+    "not_a_proof_of_absence": true
+  },
+  "value_interpretation": {
+    "raw": "d0b46c74 8000\n",
+    "first_token": {
+      "hex_value": "0xd0b46c74",
+      "historical_meaning": "Compute shader hash, documented in committed T445_CS bindings and T106 shader filename",
+      "effective_parser_semantics": "UNKNOWN: historical shader identity does not establish a live file consumer"
+    },
+    "second_token": {
+      "text": "8000",
+      "radix": null,
+      "unit": null,
+      "condition": null,
+      "meaning": "UNKNOWN without linked parser; no assumption of decimal count, hex mask, byte size or delay"
+    }
+  },
+  "comparison_effect": {
+    "status": "UNKNOWN",
+    "no_effect_certified": false,
+    "same_files_do_not_prove_same_effect": true,
+    "concrete_limit": "No literal-based consumer identified in the effective native artifacts. Runtime-built/encoded path, generic directory enumeration, content-based or guest-driven lookup not exhaustively ruled out. Therefore cannot certify no effect, activation, isolation semantics, performance or comparability from these files."
+  },
+  "additional_evidence": {
+    "dispatch_objects": "lift_dispatch.o and lift_dispatch_support.o are identical frozen providers in both candidates; their relocation dumps show no direct standard file-open/parser call, which does not rule out downstream helpers.",
+    "historical_sources": "Only contextual interpretation, not used as effective consumption proof"
+  },
+  "next_evidence_needed": [
+    "Identify actual file-open argument/path construction from linked code or an existing runtime trace naming these paths",
+    "Link parser and parsed fields to effect and active conditions before asserting comparison neutrality"
+  ],
+  "limits": [
+    "Receipt reports transfer_only and remote verified=false; only local bytes/hash revalidated, no remote claim",
+    "No main-tree filename absence used as proof",
+    "No compilation, banks, FTP, SD modification or candidate modification",
+    "No new independent candidate review"
+  ],
+  "evidence": {
+    "out/night-20261201/sd-config-preflight/receipt.json": "1d4e2e5661da7d70762294adf53fddb4861d80cf81e7749de15d990cd911bc0b",
+    "out/night-20261201/sd-config-preflight/consumer-locations.json": "7a8cf9a3a0cdd47e94a1aed7cd1b2368bcf0cb6db68a0ed98039f5fb2166e6ec",
+    "out/night-20261201/sd-config-preflight/consumer-symbols.json": "5587d7d5a78251be823fda00e28e63e6e3940ed6683ccb67fa5ea54d219b3fa4",
+    "out/night-20261201/sd-config-preflight/lift_dispatch_support.dis": "15c1c8cc575e9b1151ea5f879b646dd6a6ff150529a1e38689eab7616905a4e1",
+    "out/night-20261201/sd-config-preflight/lift_dispatch.dis": "13458b8de1c706b123a93678b95d3be70ee0d1ce1857c80b5c585d1e294eabb4",
+    "out/night-20261201/sd-config-preflight/historical-shader-identity.txt": "572515d8ed2e04b903e4d8756a2f5d62cd89ea605ad6fe62a7e6353744c36385"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "task": "T1806",
+  "utc": "2026-12-02T01:46:11.586907+00:00",
+  "verification_sha256": "b26581bdedfe580767ae172b3ff39ade82913f2d5cccb72da8bc9212da63acd9",
+  "free_bytes": {
+    "/mnt/c": 286691766272,
+    "/mnt/v": 337106436096,
+    "/": 805361086464
+  },
+  "commands": [
+    "python3 compose-t1806.py",
+    "python3 finalize-t1806.py",
+    "python3 providers-t1806.py",
+    "python3 close-t1806.py",
+    "python3 publish-t1806.py"
+  ],
+  "pending": [
+    "Independent final review and ISA; no FTP"
+  ]
+}

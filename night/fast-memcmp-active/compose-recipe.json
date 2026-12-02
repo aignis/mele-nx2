@@ -1,0 +1,133 @@
+{
+  "task": "T1828",
+  "variant_id": "I04-memcmp",
+  "status": "READY_FOR_DIAGNOSTIC_COMPOSITION",
+  "objects_ready": true,
+  "classification": "PARTIAL_DIAGNOSTIC",
+  "global_pass": false,
+  "parent": {
+    "path": "out/night-20261201/I02-quota-native/verification.json",
+    "sha256": "b26581bdedfe580767ae172b3ff39ade82913f2d5cccb72da8bc9212da63acd9",
+    "bytes": 7606
+  },
+  "parent_nro_sha256": "4bbbc087d915b8c7fe9faf4e210cd9fdc41dc897b0869e9719302c7c54470f6b",
+  "sealed_recipe": {
+    "path": "out/night-20261201/fast-memcmp/compose-recipe.json",
+    "sha256": "2f2597a226019be2bc55dd3ce0fa2dd8272a951e511cb0b17bd7b77b7ffee272",
+    "bytes": 7048
+  },
+  "reused_evidence": {
+    "base_path": "out/night-20261201/fast-memcmp",
+    "sha256": {
+      "off-reproduction.json": "fa4f6da7f3d35cf26686892378be2e3482d45d7f62fc5b89027cf602334e3bc6",
+      "lift_dispatch.o.receipt.json": "ed091af70d37d6913a9d4d126a95d84bc5a7482173105e5963df0e01fced54c9",
+      "lift_dispatch.o.isa.json": "151968786af639494704562f9d9d63277e6e611b4393e5692bc5472d82f4a08a",
+      "selector-results.json": "aa6f791bafae8b68851bd0e1f91e69216b3d573004f8553ffe8316743d13405c",
+      "history-results.json": "134b4281b2514ccdc01272f3da526672ca3bd3ea21f64086ac60e52bd1b711fd",
+      "paired-results.json": "deaadf7d491033d1d4fd60e7e11e0221cf541955413b572d2fa3318fc392005d",
+      "savedata-contract-recipe.json": "2421a1cabcbd4b02f8aa8d383a6a69dc2b9e239a73ff8b9f599f3ed37e3348cb",
+      "savedata-extraction.json": "996d41275f87d1650b0e2d0bbf8b3fbdbc80f9a5782bd4142739183ae9b31479",
+      "savedata-results.json": "d887a28ea977b86c3c08f3e1826f58f097b94a83d43c77df2770870a1bf58da6",
+      "body-sanitize-results.json": "fbd93c28088a547a3ad78ae5676fd7bdb15ed1d85ecc0adee179ff72c42e9051",
+      "mutant-results.json": "cccc1b984af5a2773ba180db2158236cb81fd3a4289249086f751fc8717e58e9",
+      "paired-terminal.log": "beabb884c7f6b0697e23af964911fea8f0fa2fd0c33da24cd4bd17c45e90b072",
+      "header-normalization.json": "2c9016c2faa1c74e394e1f6d58cdf68cb8b0ac2588de46466d4c5757c2075138",
+      "bank-binding.json": "a4005e9504719f833bec782827ba01f7143d609f48084e96e4e9ecdcdbbde223"
+    },
+    "rerun": false
+  },
+  "substitution": [
+    {
+      "before": {
+        "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/lift_dispatch.o",
+        "sha256": "056fcc88283b6d9b885f15fcaa5aebbd53d0240f27442f84b952c2cf8eefa437",
+        "bytes": 77248
+      },
+      "after": {
+        "path": "out/night-20261201/fast-memcmp-active/ON/lift_dispatch.o",
+        "sha256": "c032e68048e2b1418805f1743dbdcde935ee448ab27a5380a8793e66c0d23a22",
+        "bytes": 78160
+      },
+      "receipt": {
+        "path": "out/night-20261201/fast-memcmp-active/ON/lift_dispatch.o.receipt.json",
+        "sha256": "b4cf441bf677c4a967e6b267ce64353d70370fa3b2b90e3e4ac57157e4ba7ec5",
+        "bytes": 22703
+      }
+    }
+  ],
+  "objects": [
+    {
+      "path": "out/night-20261201/fast-memcmp-active/ON/lift_dispatch.o",
+      "sha256": "c032e68048e2b1418805f1743dbdcde935ee448ab27a5380a8793e66c0d23a22",
+      "bytes": 78160
+    }
+  ],
+  "excluded_control": {
+    "path": "out/night-20261201/fast-memcmp-active/OFF/lift_dispatch.o",
+    "sha256": "30f65e67b0f4bdec530a3a594009c49f4d42fda77c6d13770bf87edba0daa85b",
+    "bytes": 78104
+  },
+  "all_other_545_entries_identical": true,
+  "quota_preserved": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/quota-native/bare_dispatch_guest.o",
+    "sha256": "d998b9a530500cf08f6f321d504ac58941bd8dab9c4aab1f3b4ebf0bd35e384e",
+    "bytes": 4944
+  },
+  "activation": {
+    "path": "out/night-20261201/fast-memcmp-active/activation.json",
+    "sha256": "15fea9cae3789e9ddf91db277d7f03d72168f60a8e885fcd2bacb3ea9e0e26dd",
+    "bytes": 3234
+  },
+  "evidence": {
+    "activation.json": "15fea9cae3789e9ddf91db277d7f03d72168f60a8e885fcd2bacb3ea9e0e26dd",
+    "bank-results.json": "cbd38f450f87a9f9d13e2092faa510a6f471a595add4ca3ce807efaef02eb296",
+    "object-binding.json": "279f4182c3651737b25f6e26e5dc33d1517417162128791fefeedd31e210ad8a",
+    "precompile-remote.json": "9943c97b28d9f9c758a860204d0218fb90e3b924d66f9191af3f41909ecc1094",
+    "ON/lift_dispatch.o.receipt.json": "b4cf441bf677c4a967e6b267ce64353d70370fa3b2b90e3e4ac57157e4ba7ec5",
+    "OFF/lift_dispatch.o.receipt.json": "f26be9d25fedb30c27d3ecbdc25d1bb42e4f2330f12ef512e0ef07f4455e8f7d",
+    "ON/lift_dispatch.o.isa.json": "a7e94d432d292b6a34f0a53e9c8175753c250e3c2a83fd02effc9ea4b6b7ee2e",
+    "selected-inputs.json": "1c42e977eefc24d876e1463e46826d5ae8cede1593d66c0272055beb1a72ba51"
+  },
+  "source_commit": "6fc065c80dd468b4407a5c7c090f24572122ab4c",
+  "source_inverse_exact": true,
+  "default_off_allocated_and_relocations_identical": true,
+  "new_activation_checks": {
+    "build_modes": [
+      "source default absent",
+      "explicit build0",
+      "explicit build1",
+      "history with build1"
+    ],
+    "selector_cases": 11,
+    "bridge_cases_per_build": 72,
+    "total_bridge_cases": 288,
+    "other_11_entries_unchanged": true,
+    "other_6_tier2_counters_zero": true,
+    "explicit0_returns_control_OFF": true
+  },
+  "isa": {
+    "decoded_words": 1290,
+    "changed_sections": [
+      ".text.lift_patch_imports",
+      ".rela.text.lift_patch_imports",
+      ".eh_frame"
+    ]
+  },
+  "instructions_for_E2": [
+    "Use ON/lift_dispatch.o as sole replacement of I02 lift_dispatch.o; the flag is already compiled into this object",
+    "Do not add global tier2, UI, startup code or SD environment configuration",
+    "Keep OFF/lift_dispatch.o as excluded control evidence; do not include both providers",
+    "Keep all other545 I02 inputs including quota unchanged; source default remains OFF for builds without this define",
+    "Name candidate I04-memcmp; perform link/check_nro, final independent review/startup/ISA before any delivery"
+  ],
+  "limitations": [
+    "No NRO link or FTP; no physical validation, frequency, FPS or stability claim",
+    "Linux/QEMU adaptation uses real production dispatcher, libc bodies, trampoline, terminal recorder and callback assembly; fixture depth/slot and unrelated video/equeue/math/GNM adapters do not validate production scheduler behavior",
+    "Savedata bounded extraction preserves real filter and pthread mutex only for unhandled names; recognized services fail closed; no FS or savedata operations tested",
+    "Fast path omits the slow savedata mutex; domain requires stable mapped guest memory; concurrent mutation/unmap excluded",
+    "C body and savedata ASan/UBSan do not sanitize ARM64 assembly; inherited source-object provenance remains partial",
+    "I04 is ON by compiled default when getenv ME1_FAST_MEMCMP is absent; an explicit environment0 or existing diagnostic gate can suppress it",
+    "New activation tested through Linux/QEMU production bridge and terminal; no Switch execution, physical benefit or stability claim"
+  ],
+  "utc": "2026-12-02T02:34:12.329838+00:00"
+}

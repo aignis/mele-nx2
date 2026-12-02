@@ -1,0 +1,21 @@
+
+/mnt/v/masseffect/me1-sw2/out/night-20261201/L01-renderer-lab/overlay/lift_overlay.o:     file format elf64-littleaarch64
+
+Sections:
+Idx Name          Size      VMA               LMA               File off  Algn
+  0 .text         00003504  0000000000000000  0000000000000000  00000040  2**5
+                  CONTENTS, ALLOC, LOAD, RELOC, READONLY, CODE
+  1 .data         00000040  0000000000000000  0000000000000000  00003548  2**3
+                  CONTENTS, ALLOC, LOAD, DATA
+  2 .bss          0000091c  0000000000000000  0000000000000000  00003588  2**4
+                  ALLOC
+  3 .rodata.str1.8 00000b87  0000000000000000  0000000000000000  00003588  2**3
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  4 .rodata.cst16 00000010  0000000000000000  0000000000000000  00004110  2**4
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  5 .rodata       000000b0  0000000000000000  0000000000000000  00004120  2**3
+                  CONTENTS, ALLOC, LOAD, READONLY, DATA
+  6 .comment      00000019  0000000000000000  0000000000000000  000041d0  2**0
+                  CONTENTS, READONLY
+  7 .eh_frame     000006d8  0000000000000000  0000000000000000  000041f0  2**3
+                  CONTENTS, ALLOC, LOAD, RELOC, READONLY, DATA

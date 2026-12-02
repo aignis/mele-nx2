@@ -1,0 +1,27 @@
+{
+  "nro": {
+    "path": "out/night-20261201/C-profiler-on133/C-profiler-on133-ME1.nro",
+    "sha256": "e0526d1fb541a3c3d8ba5a3e274096586ac8e5f9b351b5f55937eef8bf69796e",
+    "bytes": 189628472
+  },
+  "elf_raw": {
+    "path": "out/night-20261201/C-profiler-on133/C-profiler-on133-ME1.elf",
+    "sha256": "4b0934ef0250399f27ef631a3be317e241bc5ec4142ca316f188be44bf875d4f",
+    "bytes": 386053360
+  },
+  "elf_final": {
+    "path": "out/night-20261201/C-profiler-on133/C-profiler-on133-ME1-nx2.elf",
+    "sha256": "3c563805cef5dd3486b744373f67b28e771751f6b252abb0578728b8cc8e2ca0",
+    "bytes": 386053360
+  },
+  "map": {
+    "path": "out/night-20261201/C-profiler-on133/C-profiler-on133-ME1.map",
+    "sha256": "696e6e2e8d709bfa200c431e51edebb260668b7b40c0465cd9c0fb84e3bc1b22",
+    "bytes": 28106930
+  },
+  "nacp": {
+    "path": "out/night-20261201/C-profiler-on133/C-profiler-on133-ME1.nacp",
+    "sha256": "4d6c52fac33aa0e2ba81b6d82cd1614d5c4f939ffd276a07a88e0ffa009f19a4",
+    "bytes": 16384
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "actual_BL_RET_callback": true,
+  "mutants": [
+    {
+      "mutant": "callback-observer",
+      "detected": true,
+      "mismatching_cases": 627,
+      "scope": "Test-only deliberate observation between INC and killer; rejected by actual admission tests"
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+BOOT schema=1 operation=reserve.emergency result=3 errno=0 build= run= path=sdmc:/me1/runs/0a0188029f3b5ef2f4e10a360d589b1f/1e8ea1ab6617399f7f00cd12876aad80/emergency.log
+BOOT schema=1 operation=reserve.fatal.enter result=0 errno=0 build= run= path=sdmc:/me1/runs/0a0188029f3b5ef2f4e10a360d589b1f/1e8ea1ab6617399f7f00cd12876aad80/t8-fatal.log
+BOOT schema=1 operation=reserve.fatal result=4 errno=0 build= run= path=sdmc:/me1/runs/0a0188029f3b5ef2f4e10a360d589b1f/1e8ea1ab6617399f7f00cd12876aad80/t8-fatal.log
+BOOT schema=1 operation=reserve.partial.enter result=0 errno=0 build= run= path=sdmc:/me1/runs/0a0188029f3b5ef2f4e10a360d589b1f/1e8ea1ab6617399f7f00cd12876aad80/session.partial
+BOOT schema=1 operation=reserve.partial result=5 errno=0 build= run= path=sdmc:/me1/runs/0a0188029f3b5ef2f4e10a360d589b1f/1e8ea1ab6617399f7f00cd12876aad80/session.partial
+BOOT schema=1 operation=reserve.start.enter result=0 errno=0 build= run= path=sdmc:/me1/runs/0a0188029f3b5ef2f4e10a360d589b1f/1e8ea1ab6617399f7f00cd12876aad80/session.partial
+BOOT schema=1 operation=start.enter result=0 errno=0 build= run= path=sdmc:/me1/runs/0a0188029f3b5ef2f4e10a360d589b1f/1e8ea1ab6617399f7f00cd12876aad80/session.partial
+BOOT schema=1 operation=start.run.format result=32 errno=0 build=0a0188029f3b5ef2f4e10a360d589b1f run=1e8ea1ab6617399f7f00cd12876aad80 path=sdmc:/me1/runs/0a0188029f3b5ef2f4e10a360d589b1f/1e8ea1ab6617399f7f00cd12876aad80/session.partial
+BOOT schema=1 operation=start.identity result=1 errno=0 build=0a0188029f3b5ef2f4e10a360d589b1f run=1e8ea1ab6617399f7f00cd12876aad80 path=sdmc:/me1/runs/0a0188029f3b5ef2f4e10a360d589b1f/1e8ea1ab6617399f7f00cd12876aad80/session.partial
+BOOT schema=1 operation=start.atexit.enter result=0 errno=0 build=0a0188029f3b5ef2f4e10a360d589b1f run=1e8ea1ab6617399f7f00cd12876aad80 path=sdmc:/me1/runs/0a0188029f3b5ef2f4e10a360d589b1f/1e8ea1ab6617399f7f00cd12876aad80/session.partial
+BOOT schema=1 operation=start.atexit result=0 errno=0 build=0a0188029f3b5ef2f4e10a360d589b1f run=1e8ea1ab6617399f7f00cd12876aad80 path=sdmc:/me1/runs/0a0188029f3b5ef2f4e10a360d589b1f/1e8ea1ab6617399f7f00cd12876aad80/session.partial
+BOOT schema=1 operation=begin.reuse result=5 errno=0 build=0a0188029f3b5ef2f4e10a360d589b1f run=1e8ea1ab6617399f7f00cd12876aad80 path=sdmc:/me1/runs/0a0188029f3b5ef2f4e10a360d589b1f/1e8ea1ab6617399f7f00cd12876aad80/session.partial
+BOOT schema=1 operation=begin.format result=86 errno=0 build=0a0188029f3b5ef2f4e10a360d589b1f run=1e8ea1ab6617399f7f00cd12876aad80 path=unknown
+BOOT schema=1 operation=begin.write result=86 errno=0 build=0a0188029f3b5ef2f4e10a360d589b1f run=1e8ea1ab6617399f7f00cd12876aad80 path=unknown
+BOOT schema=1 operation=begin.fsync result=0 errno=0 build=0a0188029f3b5ef2f4e10a360d589b1f run=1e8ea1ab6617399f7f00cd12876aad80 path=sdmc:/me1/runs/0a0188029f3b5ef2f4e10a360d589b1f/1e8ea1ab6617399f7f00cd12876aad80/session.partial
+BOOT schema=1 operation=start.RUN_BEGIN result=1 errno=0 build=0a0188029f3b5ef2f4e10a360d589b1f run=1e8ea1ab6617399f7f00cd12876aad80 path=sdmc:/me1/runs/0a0188029f3b5ef2f4e10a360d589b1f/1e8ea1ab6617399f7f00cd12876aad80/session.partial
+RUN_BEGIN build=0a0188029f3b5ef2f4e10a360d589b1f run=1e8ea1ab6617399f7f00cd12876aad80
+BOOT schema=1 operation=dir.fsync result=-1 errno=2 build=0a0188029f3b5ef2f4e10a360d589b1f run=1e8ea1ab6617399f7f00cd12876aad80 path=sdmc:/me1/runs/0a0188029f3b5ef2f4e10a360d589b1f/1e8ea1ab6617399f7f00cd12876aad80
+BOOT schema=1 operation=reserve.complete result=1 errno=0 build=0a0188029f3b5ef2f4e10a360d589b1f run=1e8ea1ab6617399f7f00cd12876aad80 path=sdmc:/me1/runs/0a0188029f3b5ef2f4e10a360d589b1f/1e8ea1ab6617399f7f00cd12876aad80/session.partial
+BOOT schema=1 operation=dir.fsync result=-1 errno=2 build=0a0188029f3b5ef2f4e10a360d589b1f run=1e8ea1ab6617399f7f00cd12876aad80 path=sdmc:/me1/runs/0a0188029f3b5ef2f4e10a360d589b1f/1e8ea1ab6617399f7f00cd12876aad80
+BOOT schema=1 operation=main.session.ready result=1 errno=0 build=0a0188029f3b5ef2f4e10a360d589b1f run=1e8ea1ab6617399f7f00cd12876aad80 path=sdmc:/me1/runs/0a0188029f3b5ef2f4e10a360d589b1f/1e8ea1ab6617399f7f00cd12876aad80
+PHASE build=0a0188029f3b5ef2f4e10a360d589b1f run=1e8ea1ab6617399f7f00cd12876aad80 phase=vk_instance operation=createDeviceUnique
+PHASE build=0a0188029f3b5ef2f4e10a360d589b1f run=1e8ea1ab6617399f7f00cd12876aad80 phase=vk_instance operation=vmaCreateAllocator
+PHASE build=0a0188029f3b5ef2f4e10a360d589b1f run=1e8ea1ab6617399f7f00cd12876aad80 phase=vk_pipeline_cache operation=createPipelineCacheUnique
+OVERLAY CONFIG_IO stage=load_primary errno=22 rc=0x00000000
+OVERLAY CONFIG_IO stage=load_backup errno=22 rc=0x00000000
+OVERLAY CONFIG_LOAD path=sdmc:/me1/overlay.cfg ok=0 errno=22 resolution=0
+RESOLUTION BOOT profile=Original targets_unverified=1
+LIFT_PERF appletInitialize rc=0x0
+LIFT_PERF start Normal rc=0x0
+LIFT_PERF CLOCK clkrst_init_rc=0x0 pcv_init_rc=0x0 clkrst_cpu_rc=0x0 clkrst_gpu_rc=0x0 clkrst_emc_rc=0x0 cpu_rc=0x0 gpu_rc=0x0 emc_rc=0x0 cpu_mhz=998 gpu_mhz=1007 emc_mhz=3200
+LIFT_PERF CLOCK clkrst_init_rc=0x0 pcv_init_rc=0x0 clkrst_cpu_rc=0x0 clkrst_gpu_rc=0x0 clkrst_emc_rc=0x0 cpu_rc=0x0 gpu_rc=0x0 emc_rc=0x0 cpu_mhz=998 gpu_mhz=1007 emc_mhz=3200
+LIFT_PERF CLOCK clkrst_init_rc=0x0 pcv_init_rc=0x0 clkrst_cpu_rc=0x0 clkrst_gpu_rc=0x0 clkrst_emc_rc=0x0 cpu_rc=0x0 gpu_rc=0x0 emc_rc=0x0 cpu_mhz=998 gpu_mhz=1007 emc_mhz=3200
+OVERLAY APM ts=724915671008 requested=0 rc=0x0
+LIFT_PERF CLOCK clkrst_init_rc=0x0 pcv_init_rc=0x0 clkrst_cpu_rc=0x0 clkrst_gpu_rc=0x0 clkrst_emc_rc=0x0 cpu_rc=0x0 gpu_rc=0x0 emc_rc=0x0 cpu_mhz=998 gpu_mhz=1007 emc_mhz=3200
+LIFT_PERF CLOCK clkrst_init_rc=0x0 pcv_init_rc=0x0 clkrst_cpu_rc=0x0 clkrst_gpu_rc=0x0 clkrst_emc_rc=0x0 cpu_rc=0x0 gpu_rc=0x0 emc_rc=0x0 cpu_mhz=998 gpu_mhz=1007 emc_mhz=3200
+LIFT_PERF CLOCK clkrst_init_rc=0x0 pcv_init_rc=0x0 clkrst_cpu_rc=0x0 clkrst_gpu_rc=0x0 clkrst_emc_rc=0x0 cpu_rc=0x0 gpu_rc=0x0 emc_rc=0x0 cpu_mhz=998 gpu_mhz=1007 emc_mhz=3200
+LIFT_PERF CLOCK clkrst_init_rc=0x0 pcv_init_rc=0x0 clkrst_cpu_rc=0x0 clkrst_gpu_rc=0x0 clkrst_emc_rc=0x0 cpu_rc=0x0 gpu_rc=0x0 emc_rc=0x0 cpu_mhz=998 gpu_mhz=1007 emc_mhz=3200
+LIFT_PERF CLOCK clkrst_init_rc=0x0 pcv_init_rc=0x0 clkrst_cpu_rc=0x0 clkrst_gpu_rc=0x0 clkrst_emc_rc=0x0 cpu_rc=0x0 gpu_rc=0x0 emc_rc=0x0 cpu_mhz=998 gpu_mhz=1007 emc_mhz=3200
+LIFT_PERF CLOCK clkrst_init_rc=0x0 pcv_init_rc=0x0 clkrst_cpu_rc=0x0 clkrst_gpu_rc=0x0 clkrst_emc_rc=0x0 cpu_rc=0x0 gpu_rc=0x0 emc_rc=0x0 cpu_mhz=998 gpu_mhz=1007 emc_mhz=3200
+LIFT_PERF CLOCK clkrst_init_rc=0x0 pcv_init_rc=0x0 clkrst_cpu_rc=0x0 clkrst_gpu_rc=0x0 clkrst_emc_rc=0x0 cpu_rc=0x0 gpu_rc=0x0 emc_rc=0x0 cpu_mhz=998 gpu_mhz=1007 emc_mhz=3200
+LIFT_PERF CLOCK clkrst_init_rc=0x0 pcv_init_rc=0x0 clkrst_cpu_rc=0x0 clkrst_gpu_rc=0x0 clkrst_emc_rc=0x0 cpu_rc=0x0 gpu_rc=0x0 emc_rc=0x0 cpu_mhz=998 gpu_mhz=1007 emc_mhz=3200
+LIFT_PERF CLOCK clkrst_init_rc=0x0 pcv_init_rc=0x0 clkrst_cpu_rc=0x0 clkrst_gpu_rc=0x0 clkrst_emc_rc=0x0 cpu_rc=0x0 gpu_rc=0x0 emc_rc=0x0 cpu_mhz=998 gpu_mhz=1007 emc_mhz=3200
+LIFT_PERF CLOCK clkrst_init_rc=0x0 pcv_init_rc=0x0 clkrst_cpu_rc=0x0 clkrst_gpu_rc=0x0 clkrst_emc_rc=0x0 cpu_rc=0x0 gpu_rc=0x0 emc_rc=0x0 cpu_mhz=998 gpu_mhz=1007 emc_mhz=3200
+LIFT_PERF CLOCK clkrst_init_rc=0x0 pcv_init_rc=0x0 clkrst_cpu_rc=0x0 clkrst_gpu_rc=0x0 clkrst_emc_rc=0x0 cpu_rc=0x0 gpu_rc=0x0 emc_rc=0x0 cpu_mhz=998 gpu_mhz=1007 emc_mhz=3200
+LIFT_PERF CLOCK clkrst_init_rc=0x0 pcv_init_rc=0x0 clkrst_cpu_rc=0x0 clkrst_gpu_rc=0x0 clkrst_emc_rc=0x0 cpu_rc=0x0 gpu_rc=0x0 emc_rc=0x0 cpu_mhz=998 gpu_mhz=1007 emc_mhz=3200
+LIFT_PERF CLOCK clkrst_init_rc=0x0 pcv_init_rc=0x0 clkrst_cpu_rc=0x0 clkrst_gpu_rc=0x0 clkrst_emc_rc=0x0 cpu_rc=0x0 gpu_rc=0x0 emc_rc=0x0 cpu_mhz=998 gpu_mhz=1007 emc_mhz=3200
+LIFT_PERF CLOCK clkrst_init_rc=0x0 pcv_init_rc=0x0 clkrst_cpu_rc=0x0 clkrst_gpu_rc=0x0 clkrst_emc_rc=0x0 cpu_rc=0x0 gpu_rc=0x0 emc_rc=0x0 cpu_mhz=998 gpu_mhz=1007 emc_mhz=3200
+LIFT_PERF CLOCK clkrst_init_rc=0x0 pcv_init_rc=0x0 clkrst_cpu_rc=0x0 clkrst_gpu_rc=0x0 clkrst_emc_rc=0x0 cpu_rc=0x0 gpu_rc=0x0 emc_rc=0x0 cpu_mhz=998 gpu_mhz=1007 emc_mhz=3200
+LIFT_PERF CLOCK clkrst_init_rc=0x0 pcv_init_rc=0x0 clkrst_cpu_rc=0x0 clkrst_gpu_rc=0x0 clkrst_emc_rc=0x0 cpu_rc=0x0 gpu_rc=0x0 emc_rc=0x0 cpu_mhz=998 gpu_mhz=1007 emc_mhz=3200
+LIFT_PERF CLOCK clkrst_init_rc=0x0 pcv_init_rc=0x0 clkrst_cpu_rc=0x0 clkrst_gpu_rc=0x0 clkrst_emc_rc=0x0 cpu_rc=0x0 gpu_rc=0x0 emc_rc=0x0 cpu_mhz=998 gpu_mhz=1007 emc_mhz=3200
+LIFT_PERF CLOCK clkrst_init_rc=0x0 pcv_init_rc=0x0 clkrst_cpu_rc=0x0 clkrst_gpu_rc=0x0 clkrst_emc_rc=0x0 cpu_rc=0x0 gpu_rc=0x0 emc_rc=0x0 cpu_mhz=998 gpu_mhz=1007 emc_mhz=3200
+LIFT_PERF CLOCK clkrst_init_rc=0x0 pcv_init_rc=0x0 clkrst_cpu_rc=0x0 clkrst_gpu_rc=0x0 clkrst_emc_rc=0x0 cpu_rc=0x0 gpu_rc=0x0 emc_rc=0x0 cpu_mhz=998 gpu_mhz=1007 emc_mhz=3200
+LIFT_PERF CLOCK clkrst_init_rc=0x0 pcv_init_rc=0x0 clkrst_cpu_rc=0x0 clkrst_gpu_rc=0x0 clkrst_emc_rc=0x0 cpu_rc=0x0 gpu_rc=0x0 emc_rc=0x0 cpu_mhz=998 gpu_mhz=1007 emc_mhz=3200
+LIFT_PERF CLOCK clkrst_init_rc=0x0 pcv_init_rc=0x0 clkrst_cpu_rc=0x0 clkrst_gpu_rc=0x0 clkrst_emc_rc=0x0 cpu_rc=0x0 gpu_rc=0x0 emc_rc=0x0 cpu_mhz=998 gpu_mhz=1007 emc_mhz=3200
+LIFT_PERF CLOCK clkrst_init_rc=0x0 pcv_init_rc=0x0 clkrst_cpu_rc=0x0 clkrst_gpu_rc=0x0 clkrst_emc_rc=0x0 cpu_rc=0x0 gpu_rc=0x0 emc_rc=0x0 cpu_mhz=998 gpu_mhz=1007 emc_mhz=3200
+LIFT_PERF CLOCK clkrst_init_rc=0x0 pcv_init_rc=0x0 clkrst_cpu_rc=0x0 clkrst_gpu_rc=0x0 clkrst_emc_rc=0x0 cpu_rc=0x0 gpu_rc=0x0 emc_rc=0x0 cpu_mhz=998 gpu_mhz=1007 emc_mhz=3200
+LIFT_PERF CLOCK clkrst_init_rc=0x0 pcv_init_rc=0x0 clkrst_cpu_rc=0x0 clkrst_gpu_rc=0x0 clkrst_emc_rc=0x0 cpu_rc=0x0 gpu_rc=0x0 emc_rc=0x0 cpu_mhz=998 gpu_mhz=1007 emc_mhz=3200
+LIFT_PERF CLOCK clkrst_init_rc=0x0 pcv_init_rc=0x0 clkrst_cpu_rc=0x0 clkrst_gpu_rc=0x0 clkrst_emc_rc=0x0 cpu_rc=0x0 gpu_rc=0x0 emc_rc=0x0 cpu_mhz=998 gpu_mhz=1007 emc_mhz=3200
+LIFT_PERF CLOCK clkrst_init_rc=0x0 pcv_init_rc=0x0 clkrst_cpu_rc=0x0 clkrst_gpu_rc=0x0 clkrst_emc_rc=0x0 cpu_rc=0x0 gpu_rc=0x0 emc_rc=0x0 cpu_mhz=998 gpu_mhz=1007 emc_mhz=3200
+LIFT_PERF CLOCK clkrst_init_rc=0x0 pcv_init_rc=0x0 clkrst_cpu_rc=0x0 clkrst_gpu_rc=0x0 clkrst_emc_rc=0x0 cpu_rc=0x0 gpu_rc=0x0 emc_rc=0x0 cpu_mhz=998 gpu_mhz=1007 emc_mhz=3200
+LIFT_PERF CLOCK clkrst_init_rc=0x0 pcv_init_rc=0x0 clkrst_cpu_rc=0x0 clkrst_gpu_rc=0x0 clkrst_emc_rc=0x0 cpu_rc=0x0 gpu_rc=0x0 emc_rc=0x0 cpu_mhz=998 gpu_mhz=1007 emc_mhz=3200
+LIFT_PERF CLOCK clkrst_init_rc=0x0 pcv_init_rc=0x0 clkrst_cpu_rc=0x0 clkrst_gpu_rc=0x0 clkrst_emc_rc=0x0 cpu_rc=0x0 gpu_rc=0x0 emc_rc=0x0 cpu_mhz=998 gpu_mhz=1007 emc_mhz=3200
+LIFT_PERF CLOCK clkrst_init_rc=0x0 pcv_init_rc=0x0 clkrst_cpu_rc=0x0 clkrst_gpu_rc=0x0 clkrst_emc_rc=0x0 cpu_rc=0x0 gpu_rc=0x0 emc_rc=0x0 cpu_mhz=998 gpu_mhz=1007 emc_mhz=3200
+LIFT_PERF CLOCK clkrst_init_rc=0x0 pcv_init_rc=0x0 clkrst_cpu_rc=0x0 clkrst_gpu_rc=0x0 clkrst_emc_rc=0x0 cpu_rc=0x0 gpu_rc=0x0 emc_rc=0x0 cpu_mhz=998 gpu_mhz=1007 emc_mhz=3200
+LIFT_PERF CLOCK clkrst_init_rc=0x0 pcv_init_rc=0x0 clkrst_cpu_rc=0x0 clkrst_gpu_rc=0x0 clkrst_emc_rc=0x0 cpu_rc=0x0 gpu_rc=0x0 emc_rc=0x0 cpu_mhz=998 gpu_mhz=1007 emc_mhz=3200
+LIFT_PERF CLOCK clkrst_init_rc=0x0 pcv_init_rc=0x0 clkrst_cpu_rc=0x0 clkrst_gpu_rc=0x0 clkrst_emc_rc=0x0 cpu_rc=0x0 gpu_rc=0x0 emc_rc=0x0 cpu_mhz=998 gpu_mhz=1007 emc_mhz=3200
+LIFT_PERF CLOCK clkrst_init_rc=0x0 pcv_init_rc=0x0 clkrst_cpu_rc=0x0 clkrst_gpu_rc=0x0 clkrst_emc_rc=0x0 cpu_rc=0x0 gpu_rc=0x0 emc_rc=0x0 cpu_mhz=998 gpu_mhz=1007 emc_mhz=3200
+LIFT_PERF CLOCK clkrst_init_rc=0x0 pcv_init_rc=0x0 clkrst_cpu_rc=0x0 clkrst_gpu_rc=0x0 clkrst_emc_rc=0x0 cpu_rc=0x0 gpu_rc=0x0 emc_rc=0x0 cpu_mhz=998 gpu_mhz=1007 emc_mhz=3200
+LIFT_PERF CLOCK clkrst_init_rc=0x0 pcv_init_rc=0x0 clkrst_cpu_rc=0x0 clkrst_gpu_rc=0x0 clkrst_emc_rc=0x0 cpu_rc=0x0 gpu_rc=0x0 emc_rc=0x0 cpu_mhz=998 gpu_mhz=1007 emc_mhz=3200
+LIFT_PERF CLOCK clkrst_init_rc=0x0 pcv_init_rc=0x0 clkrst_cpu_rc=0x0 clkrst_gpu_rc=0x0 clkrst_emc_rc=0x0 cpu_rc=0x0 gpu_rc=0x0 emc_rc=0x0 cpu_mhz=998 gpu_mhz=1007 emc_mhz=3200
+LIFT_PERF CLOCK clkrst_init_rc=0x0 pcv_init_rc=0x0 clkrst_cpu_rc=0x0 clkrst_gpu_rc=0x0 clkrst_emc_rc=0x0 cpu_rc=0x0 gpu_rc=0x0 emc_rc=0x0 cpu_mhz=998 gpu_mhz=1007 emc_mhz=3200
+LIFT_PERF CLOCK clkrst_init_rc=0x0 pcv_init_rc=0x0 clkrst_cpu_rc=0x0 clkrst_gpu_rc=0x0 clkrst_emc_rc=0x0 cpu_rc=0x0 gpu_rc=0x0 emc_rc=0x0 cpu_mhz=998 gpu_mhz=1007 emc_mhz=3200
+LIFT_PERF CLOCK clkrst_init_rc=0x0 pcv_init_rc=0x0 clkrst_cpu_rc=0x0 clkrst_gpu_rc=0x0 clkrst_emc_rc=0x0 cpu_rc=0x0 gpu_rc=0x0 emc_rc=0x0 cpu_mhz=998 gpu_mhz=1007 emc_mhz=3200
+LIFT_PERF CLOCK clkrst_init_rc=0x0 pcv_init_rc=0x0 clkrst_cpu_rc=0x0 clkrst_gpu_rc=0x0 clkrst_emc_rc=0x0 cpu_rc=0x0 gpu_rc=0x0 emc_rc=0x0 cpu_mhz=998 gpu_mhz=1007 emc_mhz=3200
+LIFT_PERF CLOCK clkrst_init_rc=0x0 pcv_init_rc=0x0 clkrst_cpu_rc=0x0 clkrst_gpu_rc=0x0 clkrst_emc_rc=0x0 cpu_rc=0x0 gpu_rc=0x0 emc_rc=0x0 cpu_mhz=998 gpu_mhz=1007 emc_mhz=3200
+LIFT_PERF CLOCK clkrst_init_rc=0x0 pcv_init_rc=0x0 clkrst_cpu_rc=0x0 clkrst_gpu_rc=0x0 clkrst_emc_rc=0x0 cpu_rc=0x0 gpu_rc=0x0 emc_rc=0x0 cpu_mhz=998 gpu_mhz=1007 emc_mhz=3200
+LIFT_PERF CLOCK clkrst_init_rc=0x0 pcv_init_rc=0x0 clkrst_cpu_rc=0x0 clkrst_gpu_rc=0x0 clkrst_emc_rc=0x0 cpu_rc=0x0 gpu_rc=0x0 emc_rc=0x0 cpu_mhz=998 gpu_mhz=1007 emc_mhz=3200
+LIFT_PERF CLOCK clkrst_init_rc=0x0 pcv_init_rc=0x0 clkrst_cpu_rc=0x0 clkrst_gpu_rc=0x0 clkrst_emc_rc=0x0 cpu_rc=0x0 gpu_rc=0x0 emc_rc=0x0 cpu_mhz=998 gpu_mhz=1007 emc_mhz=3200
+LIFT_PERF CLOCK clkrst_init_rc=0x0 pcv_init_rc=0x0 clkrst_cpu_rc=0x0 clkrst_gpu_rc=0x0 clkrst_emc_rc=0x0 cpu_rc=0x0 gpu_rc=0x0 emc_rc=0x0 cpu_mhz=998 gpu_mhz=1007 emc_mhz=3200
+LIFT_PERF CLOCK clkrst_init_rc=0x0 pcv_init_rc=0x0 clkrst_cpu_rc=0x0 clkrst_gpu_rc=0x0 clkrst_emc_rc=0x0 cpu_rc=0x0 gpu_rc=0x0 emc_rc=0x0 cpu_mhz=998 gpu_mhz=1007 emc_mhz=3200
+LIFT_PERF CLOCK clkrst_init_rc=0x0 pcv_init_rc=0x0 clkrst_cpu_rc=0x0 clkrst_gpu_rc=0x0 clkrst_emc_rc=0x0 cpu_rc=0x0 gpu_rc=0x0 emc_rc=0x0 cpu_mhz=998 gpu_mhz=1007 emc_mhz=3200
+LIFT_PERF CLOCK clkrst_init_rc=0x0 pcv_init_rc=0x0 clkrst_cpu_rc=0x0 clkrst_gpu_rc=0x0 clkrst_emc_rc=0x0 cpu_rc=0x0 gpu_rc=0x0 emc_rc=0x0 cpu_mhz=998 gpu_mhz=1007 emc_mhz=3200
+LIFT_PERF CLOCK clkrst_init_rc=0x0 pcv_init_rc=0x0 clkrst_cpu_rc=0x0 clkrst_gpu_rc=0x0 clkrst_emc_rc=0x0 cpu_rc=0x0 gpu_rc=0x0 emc_rc=0x0 cpu_mhz=998 gpu_mhz=1007 emc_mhz=3200
+LIFT_PERF CLOCK clkrst_init_rc=0x0 pcv_init_rc=0x0 clkrst_cpu_rc=0x0 clkrst_gpu_rc=0x0 clkrst_emc_rc=0x0 cpu_rc=0x0 gpu_rc=0x0 emc_rc=0x0 cpu_mhz=998 gpu_mhz=1007 emc_mhz=3200
+LIFT_PERF CLOCK clkrst_init_rc=0x0 pcv_init_rc=0x0 clkrst_cpu_rc=0x0 clkrst_gpu_rc=0x0 clkrst_emc_rc=0x0 cpu_rc=0x0 gpu_rc=0x0 emc_rc=0x0 cpu_mhz=998 gpu_mhz=1007 emc_mhz=3200
+LIFT_PERF CLOCK clkrst_init_rc=0x0 pcv_init_rc=0x0 clkrst_cpu_rc=0x0 clkrst_gpu_rc=0x0 clkrst_emc_rc=0x0 cpu_rc=0x0 gpu_rc=0x0 emc_rc=0x0 cpu_mhz=998 gpu_mhz=1007 emc_mhz=3200
+LIFT_PERF CLOCK clkrst_init_rc=0x0 pcv_init_rc=0x0 clkrst_cpu_rc=0x0 clkrst_gpu_rc=0x0 clkrst_emc_rc=0x0 cpu_rc=0x0 gpu_rc=0x0 emc_rc=0x0 cpu_mhz=998 gpu_mhz=1007 emc_mhz=3200
+LIFT_PERF CLOCK clkrst_init_rc=0x0 pcv_init_rc=0x0 clkrst_cpu_rc=0x0 clkrst_gpu_rc=0x0 clkrst_emc_rc=0x0 cpu_rc=0x0 gpu_rc=0x0 emc_rc=0x0 cpu_mhz=998 gpu_mhz=1007 emc_mhz=3200

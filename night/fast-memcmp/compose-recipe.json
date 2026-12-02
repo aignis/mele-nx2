@@ -1,0 +1,122 @@
+{
+  "task": "T1816",
+  "objects_ready": true,
+  "status": "READY_FOR_DIAGNOSTIC_COMPOSITION",
+  "parent": "out/night-20261201/I02-quota-native/verification.json",
+  "parent_nro_sha256": "4bbbc087d915b8c7fe9faf4e210cd9fdc41dc897b0869e9719302c7c54470f6b",
+  "scope": "memcmp only; isolated OFF by default; no global tier2, UI, startup, indexed HLE, link or FTP",
+  "planned_objects": [
+    "lift_dispatch.o"
+  ],
+  "selector": "ME1_FAST_MEMCMP exactly 1; default OFF",
+  "off_reproduction_required": true,
+  "objects": [
+    {
+      "path": "out/night-20261201/fast-memcmp/lift_dispatch.o",
+      "sha256": "bc785352bce4a3b2e9a05f7f2d8db3698593da8092634521d9cc1cd3a411357e",
+      "bytes": 78104
+    }
+  ],
+  "off_reproduction": "off-reproduction.json",
+  "off_reproduction_exact": true,
+  "off_provider_sha256": "056fcc88283b6d9b885f15fcaa5aebbd53d0240f27442f84b952c2cf8eefa437",
+  "candidate_selector_implemented": true,
+  "candidate_validated": true,
+  "utc": "2026-12-02T02:25:26.678938+00:00",
+  "sources": {
+    "bridge.c": "5331a4de847df10048168d6875a28fd105d9a31dc08ea0585a6fafcf560abdc5",
+    "bridge_build.py": "d119f20c7155a611ab309b71bbeaea229554497564d4584e24f432f45c0e52a7",
+    "candidate-lift_dispatch.c": "b325ba5071000a9d1e7c2f89c947eb726293860e3aee9e5266823c8535eca860",
+    "dependencies.S": "84920ffc95bab1e1deac8baa62b26cd9cce501e28ef7bcdd5796fc11dbe12480",
+    "explore_bank.py": "c25e0498dbf0fc719a2bd10fb0624161fe2fe4d364b0e282fdc55c69713e3584",
+    "prepare.py": "6b6fb7d847a6ba5767f385c2734efd6d3fd4d9f118e43ebd68706d7608ebff3e",
+    "probe.S": "414a76116f9b80c4a87553c1cf4608f3fe25da715bdffc7dc1da0d3afabaa5a6",
+    "provider-lift_dispatch.c": "078534f35d4db92cc76f81410a07db446855383c63bb65b84edf6d0701d2fcff",
+    "reproduce.py": "d5df77aee49dbe4fc9e56bcb745e939f72f5ed9f5ebcc980cb1036d38c27f3d9"
+  },
+  "substitution": [
+    {
+      "before": {
+        "path": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/lift_dispatch.o",
+        "sha256": "056fcc88283b6d9b885f15fcaa5aebbd53d0240f27442f84b952c2cf8eefa437",
+        "bytes": 77248
+      },
+      "after": {
+        "path": "out/night-20261201/fast-memcmp/lift_dispatch.o",
+        "sha256": "bc785352bce4a3b2e9a05f7f2d8db3698593da8092634521d9cc1cd3a411357e",
+        "bytes": 78104
+      },
+      "receipt": {
+        "path": "out/night-20261201/fast-memcmp/lift_dispatch.o.receipt.json",
+        "sha256": "ed091af70d37d6913a9d4d126a95d84bc5a7482173105e5963df0e01fced54c9"
+      }
+    }
+  ],
+  "production_source_commit": "0a3a27d44af403c2033dbfdce4888fcc7e96d7a4",
+  "isa": {
+    "path": "out/night-20261201/fast-memcmp/lift_dispatch.o.isa.json",
+    "sha256": "151968786af639494704562f9d9d63277e6e611b4393e5692bc5472d82f4a08a"
+  },
+  "all_other_545_entries_identical": true,
+  "quota_preserved": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/night-20261201/quota-native/bare_dispatch_guest.o",
+    "sha256": "d998b9a530500cf08f6f321d504ac58941bd8dab9c4aab1f3b4ebf0bd35e384e",
+    "bytes": 4944
+  },
+  "parent_frozen_inputs_sha256": "081000982da2b8c1c646d6656e5412f8cc6bb0adffe0d2c01f424984155c1b2c",
+  "selected_inputs_sha256": "352dc45bbb5da095d95bd04c96018f33e379c824fb5dce677fa6d74f4a5b48e5",
+  "selector_bank": {
+    "status": "PASS_INITIALIZER_ONLY",
+    "path": "selector-results.json"
+  },
+  "changed_executable_sections": [
+    ".text.lift_patch_imports"
+  ],
+  "source_inverse_exact": true,
+  "classification": "PARTIAL_DIAGNOSTIC",
+  "global_pass": false,
+  "parent_verification_sha256": "b26581bdedfe580767ae172b3ff39ade82913f2d5cccb72da8bc9212da63acd9",
+  "evidence": {
+    "off-reproduction.json": "fa4f6da7f3d35cf26686892378be2e3482d45d7f62fc5b89027cf602334e3bc6",
+    "lift_dispatch.o.receipt.json": "ed091af70d37d6913a9d4d126a95d84bc5a7482173105e5963df0e01fced54c9",
+    "lift_dispatch.o.isa.json": "151968786af639494704562f9d9d63277e6e611b4393e5692bc5472d82f4a08a",
+    "selector-results.json": "aa6f791bafae8b68851bd0e1f91e69216b3d573004f8553ffe8316743d13405c",
+    "history-results.json": "134b4281b2514ccdc01272f3da526672ca3bd3ea21f64086ac60e52bd1b711fd",
+    "paired-results.json": "deaadf7d491033d1d4fd60e7e11e0221cf541955413b572d2fa3318fc392005d",
+    "savedata-contract-recipe.json": "2421a1cabcbd4b02f8aa8d383a6a69dc2b9e239a73ff8b9f599f3ed37e3348cb",
+    "savedata-extraction.json": "996d41275f87d1650b0e2d0bbf8b3fbdbc80f9a5782bd4142739183ae9b31479",
+    "savedata-results.json": "d887a28ea977b86c3c08f3e1826f58f097b94a83d43c77df2770870a1bf58da6",
+    "body-sanitize-results.json": "fbd93c28088a547a3ad78ae5676fd7bdb15ed1d85ecc0adee179ff72c42e9051",
+    "mutant-results.json": "cccc1b984af5a2773ba180db2158236cb81fd3a4289249086f751fc8717e58e9",
+    "paired-terminal.log": "beabb884c7f6b0697e23af964911fea8f0fa2fd0c33da24cd4bd17c45e90b072",
+    "header-normalization.json": "2c9016c2faa1c74e394e1f6d58cdf68cb8b0ac2588de46466d4c5757c2075138",
+    "bank-binding.json": "a4005e9504719f833bec782827ba01f7143d609f48084e96e4e9ecdcdbbde223"
+  },
+  "bank_summary": {
+    "paired_checks": 144174,
+    "callbacks": 2,
+    "nested_reentry": 1,
+    "sequential_native_TLS_owners": 2,
+    "guards": 140,
+    "gates": 5,
+    "mutants_rejected": 5,
+    "asan_ubsan_body_pairs": 71979,
+    "savedata_contention": true,
+    "history_veto": true,
+    "actual_terminal_metadata": true
+  },
+  "activation": "ME1_FAST_MEMCMP exactly 1 before existing lift_patch_imports; absent/other values OFF; no UI/startup changes; ME1_FAST_TIER2 remains independent",
+  "limitations": [
+    "No NRO link or FTP; no physical validation, frequency, FPS or stability claim",
+    "Linux/QEMU adaptation uses real production dispatcher, libc bodies, trampoline, terminal recorder and callback assembly; fixture depth/slot and unrelated video/equeue/math/GNM adapters do not validate production scheduler behavior",
+    "Savedata bounded extraction preserves real filter and pthread mutex only for unhandled names; recognized services fail closed; no FS or savedata operations tested",
+    "Fast path omits the slow savedata mutex; domain requires stable mapped guest memory; concurrent mutation/unmap excluded",
+    "C body and savedata ASan/UBSan do not sanitize ARM64 assembly; inherited source-object provenance remains partial"
+  ],
+  "composition_instructions": "Use only the declared lift_dispatch.o substitution on I02 frozen-inputs.json; keep remaining545, quota object, CRT, renderer, driver, corpus and existing startup unchanged. New link/check_nro, independent final review/startup/ISA are required before any delivery. This package is not an NRO.",
+  "intended_observability_deltas": [
+    "Fast mode increments lift_fast_hle_calls and lift_tier2_counts[4] rather than slow bridge counters/depth/last-site tracing",
+    "Fast memcmp bypasses common slow dispatch and its savedata mutex; terminal fast_enter/leave still execute and resolve memcmp in terminal record"
+  ],
+  "physical_frequency_and_gain": "UNKNOWN"
+}

@@ -1,0 +1,57 @@
+{
+  "task": "T1781",
+  "interface": "indirect-hash-compose-v1",
+  "parent": "N02-indirect-counter",
+  "objects_ready": true,
+  "status": "BANKS_PASS",
+  "replace_only": "dispatch_gen.o",
+  "object": "out/night-20261201/indirect-hash/dispatch_gen.o",
+  "object_sha256": "1f38f809955b6c6db3c5ad9ef02d4266328644df66f42c95a3c132bb8baae038",
+  "before_sha256": "1abd3ab3785f41155334bdbfdcd1eecd94b9d8cde71fe7fa348829856c4dc57f",
+  "receipt": "out/night-20261201/indirect-hash/compile-receipt.json",
+  "receipt_sha256": "fbdff8fdf26e5afdb64248ba2aa77d6ea5fb9271a0e9272d6a7af8d994c72e92",
+  "results_sha256": "c657172144634201910d49722e64e0861c1f498a2d4d814ad3329f222b6b20a0",
+  "source_commit": "9942c037f6c16eba5c5cd9610beddc4cb6deb4a8",
+  "source_sha256": "83cf695390d6c8baa5fd7c885eccb674e41ba84ba5c1c573c488708635aed28a",
+  "limits": [
+    "Local lookup timings only; no Switch FPS extrapolation",
+    "All absent inputs covered structurally; finite cases tested, not all 2^64",
+    "Historical generator provenance incomplete; sealed N02 C input retained",
+    "Host/QEMU fixture targets, no real game or physical weak-order proof",
+    "No link, NRO or FTP"
+  ],
+  "tsan": "PASS",
+  "object_delta": {
+    "source_reversible_exact": true,
+    "row_relocations_preserved": 75320,
+    "compiled_index_payload_exact": true,
+    "no_new_initializers_or_TLS": true,
+    "sections_before": {
+      ".text": 0,
+      ".data": 0,
+      ".bss": 16,
+      ".text.recomp_lookup_guest": 320,
+      ".rodata": 8,
+      ".data.rel.ro": 1205120,
+      ".eh_frame": 56
+    },
+    "sections_after": {
+      ".text": 0,
+      ".data": 0,
+      ".bss": 16,
+      ".text.recomp_lookup_guest": 308,
+      ".rodata": 1048584,
+      ".data.rel.ro": 1205120,
+      ".eh_frame": 72
+    },
+    "before_bytes": 9199192,
+    "after_bytes": 10248656
+  },
+  "parent_verification": "out/night-20261201/N02-indirect-counter/verification.json",
+  "parent_verification_sha256": "fa10d5d8e6735c566a19e51e662dae4f64c9f6582d801b8a12de4f33002296bd",
+  "pending_delivery_gates": [
+    "Clean link and check_nro on composed candidate",
+    "Independent final ISA/startup/wrapper/provenance review",
+    "Physical N02 versus 1b paired measurement"
+  ]
+}

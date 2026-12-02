@@ -1,0 +1,36 @@
+{
+  "host": "192.168.1.36",
+  "port": 5000,
+  "source": "V:\\masseffect\\me1-sw2\\out\\night-20261201\\I04-memcmp\\I04-memcmp-ME1.nro",
+  "remote": "/switch/I04-memcmp-ME1.nro",
+  "t_start": "2026-12-02T02:54:02.493349+00:00",
+  "t_end": "2026-12-02T02:54:50.237312+00:00",
+  "elapsed_s": 47.74336650012992,
+  "bytes": 190664760,
+  "remote_size": 190664760,
+  "mbps": 3.8085308595753697,
+  "sha256": "c301f95e4ae1f05ee98481007dd80aa5fe7aa5bfc923c28cda25782ccee7e1e5",
+  "verification": true,
+  "task": "T1834",
+  "gate_sha256": {
+    "verification.json": "3826efb686ce54cd355557cb2f21731768ba72e3c695774781e8a731c5ae2367",
+    "isa.json": "45c68fdd06630fe398cbacc8eb2936c346935aaea6a04c190845bd9c72cce8d0",
+    "review-final.txt": "a2d7d8e48057cee09829ebed77872f1264368485dd16c97b3830899dd5fcf3aa",
+    "startup-review.txt": "eadccad8c9531281d28b72e3b3ffa04ca40e92a8bdfa1dca292c8171166d56e2"
+  },
+  "sd_new_candidates": [
+    "I01-dispatch-control-ME1.nro",
+    "I02-quota-native-ME1.nro",
+    "I03-immutable-fastpath-ME1.nro",
+    "I04-memcmp-ME1.nro",
+    "M01-140-no-corpus-dmb-ME1.nro",
+    "N01-139-no-stack-dmb-ME1.nro",
+    "N02-indirect-counter-ME1.nro",
+    "N03-indirect-hash-ME1.nro"
+  ],
+  "sd_new_count": 8,
+  "limit": 10,
+  "classification": "PARTIAL_DIAGNOSTIC",
+  "physical_validation": false,
+  "repository_commit": "9a2db99cef419691c9cef618f25b98f408370484"
+}

@@ -1,0 +1,2492 @@
+[
+  {
+    "Name": "MOVZX EAX, [RDI]",
+    "Code": "0fb64700",
+    "Control": [
+      "    // 0x1000: MOVZX EAX, [RDI]",
+      "    mov x16, x24",
+      "    ldrb w19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOVZX EAX, [RDI]",
+      "    mov x16, x24",
+      "    add x7, x28, x16",
+      "    ldaprb w19, [x7]"
+    ]
+  },
+  {
+    "Name": "MOVZX EAX, [RDI+0x1]",
+    "Code": "0fb64701",
+    "Control": [
+      "    // 0x1000: MOVZX EAX, [RDI+0x1]",
+      "    mov x16, x24",
+      "    add x16, x16, #1",
+      "    ldrb w19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOVZX EAX, [RDI+0x1]",
+      "    mov x16, x24",
+      "    add x16, x16, #1",
+      "    add x7, x28, x16",
+      "    ldaprb w19, [x7]"
+    ]
+  },
+  {
+    "Name": "MOVZX EAX, [RDI+0x2]",
+    "Code": "0fb64702",
+    "Control": [
+      "    // 0x1000: MOVZX EAX, [RDI+0x2]",
+      "    mov x16, x24",
+      "    add x16, x16, #2",
+      "    ldrb w19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOVZX EAX, [RDI+0x2]",
+      "    mov x16, x24",
+      "    add x16, x16, #2",
+      "    add x7, x28, x16",
+      "    ldaprb w19, [x7]"
+    ]
+  },
+  {
+    "Name": "MOVZX EAX, [RDI+0x3]",
+    "Code": "0fb64703",
+    "Control": [
+      "    // 0x1000: MOVZX EAX, [RDI+0x3]",
+      "    mov x16, x24",
+      "    add x16, x16, #3",
+      "    ldrb w19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOVZX EAX, [RDI+0x3]",
+      "    mov x16, x24",
+      "    add x16, x16, #3",
+      "    add x7, x28, x16",
+      "    ldaprb w19, [x7]"
+    ]
+  },
+  {
+    "Name": "MOVZX EAX, [RDI+0x4]",
+    "Code": "0fb64704",
+    "Control": [
+      "    // 0x1000: MOVZX EAX, [RDI+0x4]",
+      "    mov x16, x24",
+      "    add x16, x16, #4",
+      "    ldrb w19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOVZX EAX, [RDI+0x4]",
+      "    mov x16, x24",
+      "    add x16, x16, #4",
+      "    add x7, x28, x16",
+      "    ldaprb w19, [x7]"
+    ]
+  },
+  {
+    "Name": "MOVZX EAX, [RDI+0x5]",
+    "Code": "0fb64705",
+    "Control": [
+      "    // 0x1000: MOVZX EAX, [RDI+0x5]",
+      "    mov x16, x24",
+      "    add x16, x16, #5",
+      "    ldrb w19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOVZX EAX, [RDI+0x5]",
+      "    mov x16, x24",
+      "    add x16, x16, #5",
+      "    add x7, x28, x16",
+      "    ldaprb w19, [x7]"
+    ]
+  },
+  {
+    "Name": "MOVZX EAX, [RDI+0x6]",
+    "Code": "0fb64706",
+    "Control": [
+      "    // 0x1000: MOVZX EAX, [RDI+0x6]",
+      "    mov x16, x24",
+      "    add x16, x16, #6",
+      "    ldrb w19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOVZX EAX, [RDI+0x6]",
+      "    mov x16, x24",
+      "    add x16, x16, #6",
+      "    add x7, x28, x16",
+      "    ldaprb w19, [x7]"
+    ]
+  },
+  {
+    "Name": "MOVZX EAX, [RDI+0x7]",
+    "Code": "0fb64707",
+    "Control": [
+      "    // 0x1000: MOVZX EAX, [RDI+0x7]",
+      "    mov x16, x24",
+      "    add x16, x16, #7",
+      "    ldrb w19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOVZX EAX, [RDI+0x7]",
+      "    mov x16, x24",
+      "    add x16, x16, #7",
+      "    add x7, x28, x16",
+      "    ldaprb w19, [x7]"
+    ]
+  },
+  {
+    "Name": "MOVZX EAX, [RDI+0x8]",
+    "Code": "0fb64708",
+    "Control": [
+      "    // 0x1000: MOVZX EAX, [RDI+0x8]",
+      "    mov x16, x24",
+      "    add x16, x16, #8",
+      "    ldrb w19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOVZX EAX, [RDI+0x8]",
+      "    mov x16, x24",
+      "    add x16, x16, #8",
+      "    add x7, x28, x16",
+      "    ldaprb w19, [x7]"
+    ]
+  },
+  {
+    "Name": "MOVZX EAX, [RDI+0x9]",
+    "Code": "0fb64709",
+    "Control": [
+      "    // 0x1000: MOVZX EAX, [RDI+0x9]",
+      "    mov x16, x24",
+      "    add x16, x16, #9",
+      "    ldrb w19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOVZX EAX, [RDI+0x9]",
+      "    mov x16, x24",
+      "    add x16, x16, #9",
+      "    add x7, x28, x16",
+      "    ldaprb w19, [x7]"
+    ]
+  },
+  {
+    "Name": "MOVZX EAX, [RDI+0xa]",
+    "Code": "0fb6470a",
+    "Control": [
+      "    // 0x1000: MOVZX EAX, [RDI+0xa]",
+      "    mov x16, x24",
+      "    add x16, x16, #10",
+      "    ldrb w19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOVZX EAX, [RDI+0xa]",
+      "    mov x16, x24",
+      "    add x16, x16, #10",
+      "    add x7, x28, x16",
+      "    ldaprb w19, [x7]"
+    ]
+  },
+  {
+    "Name": "MOVZX EAX, [RDI+0xb]",
+    "Code": "0fb6470b",
+    "Control": [
+      "    // 0x1000: MOVZX EAX, [RDI+0xb]",
+      "    mov x16, x24",
+      "    add x16, x16, #11",
+      "    ldrb w19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOVZX EAX, [RDI+0xb]",
+      "    mov x16, x24",
+      "    add x16, x16, #11",
+      "    add x7, x28, x16",
+      "    ldaprb w19, [x7]"
+    ]
+  },
+  {
+    "Name": "MOVZX EAX, [RDI+0xc]",
+    "Code": "0fb6470c",
+    "Control": [
+      "    // 0x1000: MOVZX EAX, [RDI+0xc]",
+      "    mov x16, x24",
+      "    add x16, x16, #12",
+      "    ldrb w19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOVZX EAX, [RDI+0xc]",
+      "    mov x16, x24",
+      "    add x16, x16, #12",
+      "    add x7, x28, x16",
+      "    ldaprb w19, [x7]"
+    ]
+  },
+  {
+    "Name": "MOVZX EAX, [RDI+0xd]",
+    "Code": "0fb6470d",
+    "Control": [
+      "    // 0x1000: MOVZX EAX, [RDI+0xd]",
+      "    mov x16, x24",
+      "    add x16, x16, #13",
+      "    ldrb w19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOVZX EAX, [RDI+0xd]",
+      "    mov x16, x24",
+      "    add x16, x16, #13",
+      "    add x7, x28, x16",
+      "    ldaprb w19, [x7]"
+    ]
+  },
+  {
+    "Name": "MOVZX EAX, [RDI+0xe]",
+    "Code": "0fb6470e",
+    "Control": [
+      "    // 0x1000: MOVZX EAX, [RDI+0xe]",
+      "    mov x16, x24",
+      "    add x16, x16, #14",
+      "    ldrb w19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOVZX EAX, [RDI+0xe]",
+      "    mov x16, x24",
+      "    add x16, x16, #14",
+      "    add x7, x28, x16",
+      "    ldaprb w19, [x7]"
+    ]
+  },
+  {
+    "Name": "MOVZX EAX, [RDI+0xf]",
+    "Code": "0fb6470f",
+    "Control": [
+      "    // 0x1000: MOVZX EAX, [RDI+0xf]",
+      "    mov x16, x24",
+      "    add x16, x16, #15",
+      "    ldrb w19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOVZX EAX, [RDI+0xf]",
+      "    mov x16, x24",
+      "    add x16, x16, #15",
+      "    add x7, x28, x16",
+      "    ldaprb w19, [x7]"
+    ]
+  },
+  {
+    "Name": "MOVZX EAX, [RDI]",
+    "Code": "0fb74700",
+    "Control": [
+      "    // 0x1000: MOVZX EAX, [RDI]",
+      "    mov x16, x24",
+      "    ldrh w19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOVZX EAX, [RDI]",
+      "    mov x16, x24",
+      "    and x7, x16, #1",
+      "    cbz x7, L_tso_ok_1",
+      "    ldrh w19, [x28, x16]",
+      "    dmb ishld",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    ldaprh w19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOVZX EAX, [RDI+0x1]",
+    "Code": "0fb74701",
+    "Control": [
+      "    // 0x1000: MOVZX EAX, [RDI+0x1]",
+      "    mov x16, x24",
+      "    add x16, x16, #1",
+      "    ldrh w19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOVZX EAX, [RDI+0x1]",
+      "    mov x16, x24",
+      "    add x16, x16, #1",
+      "    and x7, x16, #1",
+      "    cbz x7, L_tso_ok_1",
+      "    ldrh w19, [x28, x16]",
+      "    dmb ishld",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    ldaprh w19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOVZX EAX, [RDI+0x2]",
+    "Code": "0fb74702",
+    "Control": [
+      "    // 0x1000: MOVZX EAX, [RDI+0x2]",
+      "    mov x16, x24",
+      "    add x16, x16, #2",
+      "    ldrh w19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOVZX EAX, [RDI+0x2]",
+      "    mov x16, x24",
+      "    add x16, x16, #2",
+      "    and x7, x16, #1",
+      "    cbz x7, L_tso_ok_1",
+      "    ldrh w19, [x28, x16]",
+      "    dmb ishld",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    ldaprh w19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOVZX EAX, [RDI+0x3]",
+    "Code": "0fb74703",
+    "Control": [
+      "    // 0x1000: MOVZX EAX, [RDI+0x3]",
+      "    mov x16, x24",
+      "    add x16, x16, #3",
+      "    ldrh w19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOVZX EAX, [RDI+0x3]",
+      "    mov x16, x24",
+      "    add x16, x16, #3",
+      "    and x7, x16, #1",
+      "    cbz x7, L_tso_ok_1",
+      "    ldrh w19, [x28, x16]",
+      "    dmb ishld",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    ldaprh w19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOVZX EAX, [RDI+0x4]",
+    "Code": "0fb74704",
+    "Control": [
+      "    // 0x1000: MOVZX EAX, [RDI+0x4]",
+      "    mov x16, x24",
+      "    add x16, x16, #4",
+      "    ldrh w19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOVZX EAX, [RDI+0x4]",
+      "    mov x16, x24",
+      "    add x16, x16, #4",
+      "    and x7, x16, #1",
+      "    cbz x7, L_tso_ok_1",
+      "    ldrh w19, [x28, x16]",
+      "    dmb ishld",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    ldaprh w19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOVZX EAX, [RDI+0x5]",
+    "Code": "0fb74705",
+    "Control": [
+      "    // 0x1000: MOVZX EAX, [RDI+0x5]",
+      "    mov x16, x24",
+      "    add x16, x16, #5",
+      "    ldrh w19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOVZX EAX, [RDI+0x5]",
+      "    mov x16, x24",
+      "    add x16, x16, #5",
+      "    and x7, x16, #1",
+      "    cbz x7, L_tso_ok_1",
+      "    ldrh w19, [x28, x16]",
+      "    dmb ishld",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    ldaprh w19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOVZX EAX, [RDI+0x6]",
+    "Code": "0fb74706",
+    "Control": [
+      "    // 0x1000: MOVZX EAX, [RDI+0x6]",
+      "    mov x16, x24",
+      "    add x16, x16, #6",
+      "    ldrh w19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOVZX EAX, [RDI+0x6]",
+      "    mov x16, x24",
+      "    add x16, x16, #6",
+      "    and x7, x16, #1",
+      "    cbz x7, L_tso_ok_1",
+      "    ldrh w19, [x28, x16]",
+      "    dmb ishld",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    ldaprh w19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOVZX EAX, [RDI+0x7]",
+    "Code": "0fb74707",
+    "Control": [
+      "    // 0x1000: MOVZX EAX, [RDI+0x7]",
+      "    mov x16, x24",
+      "    add x16, x16, #7",
+      "    ldrh w19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOVZX EAX, [RDI+0x7]",
+      "    mov x16, x24",
+      "    add x16, x16, #7",
+      "    and x7, x16, #1",
+      "    cbz x7, L_tso_ok_1",
+      "    ldrh w19, [x28, x16]",
+      "    dmb ishld",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    ldaprh w19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOVZX EAX, [RDI+0x8]",
+    "Code": "0fb74708",
+    "Control": [
+      "    // 0x1000: MOVZX EAX, [RDI+0x8]",
+      "    mov x16, x24",
+      "    add x16, x16, #8",
+      "    ldrh w19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOVZX EAX, [RDI+0x8]",
+      "    mov x16, x24",
+      "    add x16, x16, #8",
+      "    and x7, x16, #1",
+      "    cbz x7, L_tso_ok_1",
+      "    ldrh w19, [x28, x16]",
+      "    dmb ishld",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    ldaprh w19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOVZX EAX, [RDI+0x9]",
+    "Code": "0fb74709",
+    "Control": [
+      "    // 0x1000: MOVZX EAX, [RDI+0x9]",
+      "    mov x16, x24",
+      "    add x16, x16, #9",
+      "    ldrh w19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOVZX EAX, [RDI+0x9]",
+      "    mov x16, x24",
+      "    add x16, x16, #9",
+      "    and x7, x16, #1",
+      "    cbz x7, L_tso_ok_1",
+      "    ldrh w19, [x28, x16]",
+      "    dmb ishld",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    ldaprh w19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOVZX EAX, [RDI+0xa]",
+    "Code": "0fb7470a",
+    "Control": [
+      "    // 0x1000: MOVZX EAX, [RDI+0xa]",
+      "    mov x16, x24",
+      "    add x16, x16, #10",
+      "    ldrh w19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOVZX EAX, [RDI+0xa]",
+      "    mov x16, x24",
+      "    add x16, x16, #10",
+      "    and x7, x16, #1",
+      "    cbz x7, L_tso_ok_1",
+      "    ldrh w19, [x28, x16]",
+      "    dmb ishld",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    ldaprh w19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOVZX EAX, [RDI+0xb]",
+    "Code": "0fb7470b",
+    "Control": [
+      "    // 0x1000: MOVZX EAX, [RDI+0xb]",
+      "    mov x16, x24",
+      "    add x16, x16, #11",
+      "    ldrh w19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOVZX EAX, [RDI+0xb]",
+      "    mov x16, x24",
+      "    add x16, x16, #11",
+      "    and x7, x16, #1",
+      "    cbz x7, L_tso_ok_1",
+      "    ldrh w19, [x28, x16]",
+      "    dmb ishld",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    ldaprh w19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOVZX EAX, [RDI+0xc]",
+    "Code": "0fb7470c",
+    "Control": [
+      "    // 0x1000: MOVZX EAX, [RDI+0xc]",
+      "    mov x16, x24",
+      "    add x16, x16, #12",
+      "    ldrh w19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOVZX EAX, [RDI+0xc]",
+      "    mov x16, x24",
+      "    add x16, x16, #12",
+      "    and x7, x16, #1",
+      "    cbz x7, L_tso_ok_1",
+      "    ldrh w19, [x28, x16]",
+      "    dmb ishld",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    ldaprh w19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOVZX EAX, [RDI+0xd]",
+    "Code": "0fb7470d",
+    "Control": [
+      "    // 0x1000: MOVZX EAX, [RDI+0xd]",
+      "    mov x16, x24",
+      "    add x16, x16, #13",
+      "    ldrh w19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOVZX EAX, [RDI+0xd]",
+      "    mov x16, x24",
+      "    add x16, x16, #13",
+      "    and x7, x16, #1",
+      "    cbz x7, L_tso_ok_1",
+      "    ldrh w19, [x28, x16]",
+      "    dmb ishld",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    ldaprh w19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOVZX EAX, [RDI+0xe]",
+    "Code": "0fb7470e",
+    "Control": [
+      "    // 0x1000: MOVZX EAX, [RDI+0xe]",
+      "    mov x16, x24",
+      "    add x16, x16, #14",
+      "    ldrh w19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOVZX EAX, [RDI+0xe]",
+      "    mov x16, x24",
+      "    add x16, x16, #14",
+      "    and x7, x16, #1",
+      "    cbz x7, L_tso_ok_1",
+      "    ldrh w19, [x28, x16]",
+      "    dmb ishld",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    ldaprh w19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOVZX EAX, [RDI+0xf]",
+    "Code": "0fb7470f",
+    "Control": [
+      "    // 0x1000: MOVZX EAX, [RDI+0xf]",
+      "    mov x16, x24",
+      "    add x16, x16, #15",
+      "    ldrh w19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOVZX EAX, [RDI+0xf]",
+      "    mov x16, x24",
+      "    add x16, x16, #15",
+      "    and x7, x16, #1",
+      "    cbz x7, L_tso_ok_1",
+      "    ldrh w19, [x28, x16]",
+      "    dmb ishld",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    ldaprh w19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOV EAX, [RDI]",
+    "Code": "8b4700",
+    "Control": [
+      "    // 0x1000: MOV EAX, [RDI]",
+      "    mov x16, x24",
+      "    ldr w19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOV EAX, [RDI]",
+      "    mov x16, x24",
+      "    and x7, x16, #3",
+      "    cbz x7, L_tso_ok_1",
+      "    ldr w19, [x28, x16]",
+      "    dmb ishld",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    ldapr w19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOV EAX, [RDI+0x1]",
+    "Code": "8b4701",
+    "Control": [
+      "    // 0x1000: MOV EAX, [RDI+0x1]",
+      "    mov x16, x24",
+      "    add x16, x16, #1",
+      "    ldr w19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOV EAX, [RDI+0x1]",
+      "    mov x16, x24",
+      "    add x16, x16, #1",
+      "    and x7, x16, #3",
+      "    cbz x7, L_tso_ok_1",
+      "    ldr w19, [x28, x16]",
+      "    dmb ishld",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    ldapr w19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOV EAX, [RDI+0x2]",
+    "Code": "8b4702",
+    "Control": [
+      "    // 0x1000: MOV EAX, [RDI+0x2]",
+      "    mov x16, x24",
+      "    add x16, x16, #2",
+      "    ldr w19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOV EAX, [RDI+0x2]",
+      "    mov x16, x24",
+      "    add x16, x16, #2",
+      "    and x7, x16, #3",
+      "    cbz x7, L_tso_ok_1",
+      "    ldr w19, [x28, x16]",
+      "    dmb ishld",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    ldapr w19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOV EAX, [RDI+0x3]",
+    "Code": "8b4703",
+    "Control": [
+      "    // 0x1000: MOV EAX, [RDI+0x3]",
+      "    mov x16, x24",
+      "    add x16, x16, #3",
+      "    ldr w19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOV EAX, [RDI+0x3]",
+      "    mov x16, x24",
+      "    add x16, x16, #3",
+      "    and x7, x16, #3",
+      "    cbz x7, L_tso_ok_1",
+      "    ldr w19, [x28, x16]",
+      "    dmb ishld",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    ldapr w19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOV EAX, [RDI+0x4]",
+    "Code": "8b4704",
+    "Control": [
+      "    // 0x1000: MOV EAX, [RDI+0x4]",
+      "    mov x16, x24",
+      "    add x16, x16, #4",
+      "    ldr w19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOV EAX, [RDI+0x4]",
+      "    mov x16, x24",
+      "    add x16, x16, #4",
+      "    and x7, x16, #3",
+      "    cbz x7, L_tso_ok_1",
+      "    ldr w19, [x28, x16]",
+      "    dmb ishld",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    ldapr w19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOV EAX, [RDI+0x5]",
+    "Code": "8b4705",
+    "Control": [
+      "    // 0x1000: MOV EAX, [RDI+0x5]",
+      "    mov x16, x24",
+      "    add x16, x16, #5",
+      "    ldr w19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOV EAX, [RDI+0x5]",
+      "    mov x16, x24",
+      "    add x16, x16, #5",
+      "    and x7, x16, #3",
+      "    cbz x7, L_tso_ok_1",
+      "    ldr w19, [x28, x16]",
+      "    dmb ishld",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    ldapr w19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOV EAX, [RDI+0x6]",
+    "Code": "8b4706",
+    "Control": [
+      "    // 0x1000: MOV EAX, [RDI+0x6]",
+      "    mov x16, x24",
+      "    add x16, x16, #6",
+      "    ldr w19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOV EAX, [RDI+0x6]",
+      "    mov x16, x24",
+      "    add x16, x16, #6",
+      "    and x7, x16, #3",
+      "    cbz x7, L_tso_ok_1",
+      "    ldr w19, [x28, x16]",
+      "    dmb ishld",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    ldapr w19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOV EAX, [RDI+0x7]",
+    "Code": "8b4707",
+    "Control": [
+      "    // 0x1000: MOV EAX, [RDI+0x7]",
+      "    mov x16, x24",
+      "    add x16, x16, #7",
+      "    ldr w19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOV EAX, [RDI+0x7]",
+      "    mov x16, x24",
+      "    add x16, x16, #7",
+      "    and x7, x16, #3",
+      "    cbz x7, L_tso_ok_1",
+      "    ldr w19, [x28, x16]",
+      "    dmb ishld",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    ldapr w19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOV EAX, [RDI+0x8]",
+    "Code": "8b4708",
+    "Control": [
+      "    // 0x1000: MOV EAX, [RDI+0x8]",
+      "    mov x16, x24",
+      "    add x16, x16, #8",
+      "    ldr w19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOV EAX, [RDI+0x8]",
+      "    mov x16, x24",
+      "    add x16, x16, #8",
+      "    and x7, x16, #3",
+      "    cbz x7, L_tso_ok_1",
+      "    ldr w19, [x28, x16]",
+      "    dmb ishld",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    ldapr w19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOV EAX, [RDI+0x9]",
+    "Code": "8b4709",
+    "Control": [
+      "    // 0x1000: MOV EAX, [RDI+0x9]",
+      "    mov x16, x24",
+      "    add x16, x16, #9",
+      "    ldr w19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOV EAX, [RDI+0x9]",
+      "    mov x16, x24",
+      "    add x16, x16, #9",
+      "    and x7, x16, #3",
+      "    cbz x7, L_tso_ok_1",
+      "    ldr w19, [x28, x16]",
+      "    dmb ishld",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    ldapr w19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOV EAX, [RDI+0xa]",
+    "Code": "8b470a",
+    "Control": [
+      "    // 0x1000: MOV EAX, [RDI+0xa]",
+      "    mov x16, x24",
+      "    add x16, x16, #10",
+      "    ldr w19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOV EAX, [RDI+0xa]",
+      "    mov x16, x24",
+      "    add x16, x16, #10",
+      "    and x7, x16, #3",
+      "    cbz x7, L_tso_ok_1",
+      "    ldr w19, [x28, x16]",
+      "    dmb ishld",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    ldapr w19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOV EAX, [RDI+0xb]",
+    "Code": "8b470b",
+    "Control": [
+      "    // 0x1000: MOV EAX, [RDI+0xb]",
+      "    mov x16, x24",
+      "    add x16, x16, #11",
+      "    ldr w19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOV EAX, [RDI+0xb]",
+      "    mov x16, x24",
+      "    add x16, x16, #11",
+      "    and x7, x16, #3",
+      "    cbz x7, L_tso_ok_1",
+      "    ldr w19, [x28, x16]",
+      "    dmb ishld",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    ldapr w19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOV EAX, [RDI+0xc]",
+    "Code": "8b470c",
+    "Control": [
+      "    // 0x1000: MOV EAX, [RDI+0xc]",
+      "    mov x16, x24",
+      "    add x16, x16, #12",
+      "    ldr w19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOV EAX, [RDI+0xc]",
+      "    mov x16, x24",
+      "    add x16, x16, #12",
+      "    and x7, x16, #3",
+      "    cbz x7, L_tso_ok_1",
+      "    ldr w19, [x28, x16]",
+      "    dmb ishld",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    ldapr w19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOV EAX, [RDI+0xd]",
+    "Code": "8b470d",
+    "Control": [
+      "    // 0x1000: MOV EAX, [RDI+0xd]",
+      "    mov x16, x24",
+      "    add x16, x16, #13",
+      "    ldr w19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOV EAX, [RDI+0xd]",
+      "    mov x16, x24",
+      "    add x16, x16, #13",
+      "    and x7, x16, #3",
+      "    cbz x7, L_tso_ok_1",
+      "    ldr w19, [x28, x16]",
+      "    dmb ishld",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    ldapr w19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOV EAX, [RDI+0xe]",
+    "Code": "8b470e",
+    "Control": [
+      "    // 0x1000: MOV EAX, [RDI+0xe]",
+      "    mov x16, x24",
+      "    add x16, x16, #14",
+      "    ldr w19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOV EAX, [RDI+0xe]",
+      "    mov x16, x24",
+      "    add x16, x16, #14",
+      "    and x7, x16, #3",
+      "    cbz x7, L_tso_ok_1",
+      "    ldr w19, [x28, x16]",
+      "    dmb ishld",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    ldapr w19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOV EAX, [RDI+0xf]",
+    "Code": "8b470f",
+    "Control": [
+      "    // 0x1000: MOV EAX, [RDI+0xf]",
+      "    mov x16, x24",
+      "    add x16, x16, #15",
+      "    ldr w19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOV EAX, [RDI+0xf]",
+      "    mov x16, x24",
+      "    add x16, x16, #15",
+      "    and x7, x16, #3",
+      "    cbz x7, L_tso_ok_1",
+      "    ldr w19, [x28, x16]",
+      "    dmb ishld",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    ldapr w19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOV RAX, [RDI]",
+    "Code": "488b4700",
+    "Control": [
+      "    // 0x1000: MOV RAX, [RDI]",
+      "    mov x16, x24",
+      "    ldr x19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOV RAX, [RDI]",
+      "    mov x16, x24",
+      "    and x7, x16, #7",
+      "    cbz x7, L_tso_ok_1",
+      "    ldr x19, [x28, x16]",
+      "    dmb ishld",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    ldapr x19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOV RAX, [RDI+0x1]",
+    "Code": "488b4701",
+    "Control": [
+      "    // 0x1000: MOV RAX, [RDI+0x1]",
+      "    mov x16, x24",
+      "    add x16, x16, #1",
+      "    ldr x19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOV RAX, [RDI+0x1]",
+      "    mov x16, x24",
+      "    add x16, x16, #1",
+      "    and x7, x16, #7",
+      "    cbz x7, L_tso_ok_1",
+      "    ldr x19, [x28, x16]",
+      "    dmb ishld",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    ldapr x19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOV RAX, [RDI+0x2]",
+    "Code": "488b4702",
+    "Control": [
+      "    // 0x1000: MOV RAX, [RDI+0x2]",
+      "    mov x16, x24",
+      "    add x16, x16, #2",
+      "    ldr x19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOV RAX, [RDI+0x2]",
+      "    mov x16, x24",
+      "    add x16, x16, #2",
+      "    and x7, x16, #7",
+      "    cbz x7, L_tso_ok_1",
+      "    ldr x19, [x28, x16]",
+      "    dmb ishld",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    ldapr x19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOV RAX, [RDI+0x3]",
+    "Code": "488b4703",
+    "Control": [
+      "    // 0x1000: MOV RAX, [RDI+0x3]",
+      "    mov x16, x24",
+      "    add x16, x16, #3",
+      "    ldr x19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOV RAX, [RDI+0x3]",
+      "    mov x16, x24",
+      "    add x16, x16, #3",
+      "    and x7, x16, #7",
+      "    cbz x7, L_tso_ok_1",
+      "    ldr x19, [x28, x16]",
+      "    dmb ishld",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    ldapr x19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOV RAX, [RDI+0x4]",
+    "Code": "488b4704",
+    "Control": [
+      "    // 0x1000: MOV RAX, [RDI+0x4]",
+      "    mov x16, x24",
+      "    add x16, x16, #4",
+      "    ldr x19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOV RAX, [RDI+0x4]",
+      "    mov x16, x24",
+      "    add x16, x16, #4",
+      "    and x7, x16, #7",
+      "    cbz x7, L_tso_ok_1",
+      "    ldr x19, [x28, x16]",
+      "    dmb ishld",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    ldapr x19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOV RAX, [RDI+0x5]",
+    "Code": "488b4705",
+    "Control": [
+      "    // 0x1000: MOV RAX, [RDI+0x5]",
+      "    mov x16, x24",
+      "    add x16, x16, #5",
+      "    ldr x19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOV RAX, [RDI+0x5]",
+      "    mov x16, x24",
+      "    add x16, x16, #5",
+      "    and x7, x16, #7",
+      "    cbz x7, L_tso_ok_1",
+      "    ldr x19, [x28, x16]",
+      "    dmb ishld",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    ldapr x19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOV RAX, [RDI+0x6]",
+    "Code": "488b4706",
+    "Control": [
+      "    // 0x1000: MOV RAX, [RDI+0x6]",
+      "    mov x16, x24",
+      "    add x16, x16, #6",
+      "    ldr x19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOV RAX, [RDI+0x6]",
+      "    mov x16, x24",
+      "    add x16, x16, #6",
+      "    and x7, x16, #7",
+      "    cbz x7, L_tso_ok_1",
+      "    ldr x19, [x28, x16]",
+      "    dmb ishld",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    ldapr x19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOV RAX, [RDI+0x7]",
+    "Code": "488b4707",
+    "Control": [
+      "    // 0x1000: MOV RAX, [RDI+0x7]",
+      "    mov x16, x24",
+      "    add x16, x16, #7",
+      "    ldr x19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOV RAX, [RDI+0x7]",
+      "    mov x16, x24",
+      "    add x16, x16, #7",
+      "    and x7, x16, #7",
+      "    cbz x7, L_tso_ok_1",
+      "    ldr x19, [x28, x16]",
+      "    dmb ishld",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    ldapr x19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOV RAX, [RDI+0x8]",
+    "Code": "488b4708",
+    "Control": [
+      "    // 0x1000: MOV RAX, [RDI+0x8]",
+      "    mov x16, x24",
+      "    add x16, x16, #8",
+      "    ldr x19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOV RAX, [RDI+0x8]",
+      "    mov x16, x24",
+      "    add x16, x16, #8",
+      "    and x7, x16, #7",
+      "    cbz x7, L_tso_ok_1",
+      "    ldr x19, [x28, x16]",
+      "    dmb ishld",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    ldapr x19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOV RAX, [RDI+0x9]",
+    "Code": "488b4709",
+    "Control": [
+      "    // 0x1000: MOV RAX, [RDI+0x9]",
+      "    mov x16, x24",
+      "    add x16, x16, #9",
+      "    ldr x19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOV RAX, [RDI+0x9]",
+      "    mov x16, x24",
+      "    add x16, x16, #9",
+      "    and x7, x16, #7",
+      "    cbz x7, L_tso_ok_1",
+      "    ldr x19, [x28, x16]",
+      "    dmb ishld",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    ldapr x19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOV RAX, [RDI+0xa]",
+    "Code": "488b470a",
+    "Control": [
+      "    // 0x1000: MOV RAX, [RDI+0xa]",
+      "    mov x16, x24",
+      "    add x16, x16, #10",
+      "    ldr x19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOV RAX, [RDI+0xa]",
+      "    mov x16, x24",
+      "    add x16, x16, #10",
+      "    and x7, x16, #7",
+      "    cbz x7, L_tso_ok_1",
+      "    ldr x19, [x28, x16]",
+      "    dmb ishld",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    ldapr x19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOV RAX, [RDI+0xb]",
+    "Code": "488b470b",
+    "Control": [
+      "    // 0x1000: MOV RAX, [RDI+0xb]",
+      "    mov x16, x24",
+      "    add x16, x16, #11",
+      "    ldr x19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOV RAX, [RDI+0xb]",
+      "    mov x16, x24",
+      "    add x16, x16, #11",
+      "    and x7, x16, #7",
+      "    cbz x7, L_tso_ok_1",
+      "    ldr x19, [x28, x16]",
+      "    dmb ishld",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    ldapr x19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOV RAX, [RDI+0xc]",
+    "Code": "488b470c",
+    "Control": [
+      "    // 0x1000: MOV RAX, [RDI+0xc]",
+      "    mov x16, x24",
+      "    add x16, x16, #12",
+      "    ldr x19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOV RAX, [RDI+0xc]",
+      "    mov x16, x24",
+      "    add x16, x16, #12",
+      "    and x7, x16, #7",
+      "    cbz x7, L_tso_ok_1",
+      "    ldr x19, [x28, x16]",
+      "    dmb ishld",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    ldapr x19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOV RAX, [RDI+0xd]",
+    "Code": "488b470d",
+    "Control": [
+      "    // 0x1000: MOV RAX, [RDI+0xd]",
+      "    mov x16, x24",
+      "    add x16, x16, #13",
+      "    ldr x19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOV RAX, [RDI+0xd]",
+      "    mov x16, x24",
+      "    add x16, x16, #13",
+      "    and x7, x16, #7",
+      "    cbz x7, L_tso_ok_1",
+      "    ldr x19, [x28, x16]",
+      "    dmb ishld",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    ldapr x19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOV RAX, [RDI+0xe]",
+    "Code": "488b470e",
+    "Control": [
+      "    // 0x1000: MOV RAX, [RDI+0xe]",
+      "    mov x16, x24",
+      "    add x16, x16, #14",
+      "    ldr x19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOV RAX, [RDI+0xe]",
+      "    mov x16, x24",
+      "    add x16, x16, #14",
+      "    and x7, x16, #7",
+      "    cbz x7, L_tso_ok_1",
+      "    ldr x19, [x28, x16]",
+      "    dmb ishld",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    ldapr x19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOV RAX, [RDI+0xf]",
+    "Code": "488b470f",
+    "Control": [
+      "    // 0x1000: MOV RAX, [RDI+0xf]",
+      "    mov x16, x24",
+      "    add x16, x16, #15",
+      "    ldr x19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOV RAX, [RDI+0xf]",
+      "    mov x16, x24",
+      "    add x16, x16, #15",
+      "    and x7, x16, #7",
+      "    cbz x7, L_tso_ok_1",
+      "    ldr x19, [x28, x16]",
+      "    dmb ishld",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    ldapr x19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOVSX RAX, [RDI]",
+    "Code": "480fbe4700",
+    "Control": [
+      "    // 0x1000: MOVSX RAX, [RDI]",
+      "    mov x16, x24",
+      "    ldrsb x19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOVSX RAX, [RDI]",
+      "    mov x16, x24",
+      "    add x7, x28, x16",
+      "    ldaprb w19, [x7]",
+      "    sxtb x19, w19"
+    ]
+  },
+  {
+    "Name": "MOVSX RAX, [RDI+0x1]",
+    "Code": "480fbe4701",
+    "Control": [
+      "    // 0x1000: MOVSX RAX, [RDI+0x1]",
+      "    mov x16, x24",
+      "    add x16, x16, #1",
+      "    ldrsb x19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOVSX RAX, [RDI+0x1]",
+      "    mov x16, x24",
+      "    add x16, x16, #1",
+      "    add x7, x28, x16",
+      "    ldaprb w19, [x7]",
+      "    sxtb x19, w19"
+    ]
+  },
+  {
+    "Name": "MOVSX RAX, [RDI+0x2]",
+    "Code": "480fbe4702",
+    "Control": [
+      "    // 0x1000: MOVSX RAX, [RDI+0x2]",
+      "    mov x16, x24",
+      "    add x16, x16, #2",
+      "    ldrsb x19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOVSX RAX, [RDI+0x2]",
+      "    mov x16, x24",
+      "    add x16, x16, #2",
+      "    add x7, x28, x16",
+      "    ldaprb w19, [x7]",
+      "    sxtb x19, w19"
+    ]
+  },
+  {
+    "Name": "MOVSX RAX, [RDI+0x3]",
+    "Code": "480fbe4703",
+    "Control": [
+      "    // 0x1000: MOVSX RAX, [RDI+0x3]",
+      "    mov x16, x24",
+      "    add x16, x16, #3",
+      "    ldrsb x19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOVSX RAX, [RDI+0x3]",
+      "    mov x16, x24",
+      "    add x16, x16, #3",
+      "    add x7, x28, x16",
+      "    ldaprb w19, [x7]",
+      "    sxtb x19, w19"
+    ]
+  },
+  {
+    "Name": "MOVSX RAX, [RDI+0x4]",
+    "Code": "480fbe4704",
+    "Control": [
+      "    // 0x1000: MOVSX RAX, [RDI+0x4]",
+      "    mov x16, x24",
+      "    add x16, x16, #4",
+      "    ldrsb x19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOVSX RAX, [RDI+0x4]",
+      "    mov x16, x24",
+      "    add x16, x16, #4",
+      "    add x7, x28, x16",
+      "    ldaprb w19, [x7]",
+      "    sxtb x19, w19"
+    ]
+  },
+  {
+    "Name": "MOVSX RAX, [RDI+0x5]",
+    "Code": "480fbe4705",
+    "Control": [
+      "    // 0x1000: MOVSX RAX, [RDI+0x5]",
+      "    mov x16, x24",
+      "    add x16, x16, #5",
+      "    ldrsb x19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOVSX RAX, [RDI+0x5]",
+      "    mov x16, x24",
+      "    add x16, x16, #5",
+      "    add x7, x28, x16",
+      "    ldaprb w19, [x7]",
+      "    sxtb x19, w19"
+    ]
+  },
+  {
+    "Name": "MOVSX RAX, [RDI+0x6]",
+    "Code": "480fbe4706",
+    "Control": [
+      "    // 0x1000: MOVSX RAX, [RDI+0x6]",
+      "    mov x16, x24",
+      "    add x16, x16, #6",
+      "    ldrsb x19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOVSX RAX, [RDI+0x6]",
+      "    mov x16, x24",
+      "    add x16, x16, #6",
+      "    add x7, x28, x16",
+      "    ldaprb w19, [x7]",
+      "    sxtb x19, w19"
+    ]
+  },
+  {
+    "Name": "MOVSX RAX, [RDI+0x7]",
+    "Code": "480fbe4707",
+    "Control": [
+      "    // 0x1000: MOVSX RAX, [RDI+0x7]",
+      "    mov x16, x24",
+      "    add x16, x16, #7",
+      "    ldrsb x19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOVSX RAX, [RDI+0x7]",
+      "    mov x16, x24",
+      "    add x16, x16, #7",
+      "    add x7, x28, x16",
+      "    ldaprb w19, [x7]",
+      "    sxtb x19, w19"
+    ]
+  },
+  {
+    "Name": "MOVSX RAX, [RDI+0x8]",
+    "Code": "480fbe4708",
+    "Control": [
+      "    // 0x1000: MOVSX RAX, [RDI+0x8]",
+      "    mov x16, x24",
+      "    add x16, x16, #8",
+      "    ldrsb x19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOVSX RAX, [RDI+0x8]",
+      "    mov x16, x24",
+      "    add x16, x16, #8",
+      "    add x7, x28, x16",
+      "    ldaprb w19, [x7]",
+      "    sxtb x19, w19"
+    ]
+  },
+  {
+    "Name": "MOVSX RAX, [RDI+0x9]",
+    "Code": "480fbe4709",
+    "Control": [
+      "    // 0x1000: MOVSX RAX, [RDI+0x9]",
+      "    mov x16, x24",
+      "    add x16, x16, #9",
+      "    ldrsb x19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOVSX RAX, [RDI+0x9]",
+      "    mov x16, x24",
+      "    add x16, x16, #9",
+      "    add x7, x28, x16",
+      "    ldaprb w19, [x7]",
+      "    sxtb x19, w19"
+    ]
+  },
+  {
+    "Name": "MOVSX RAX, [RDI+0xa]",
+    "Code": "480fbe470a",
+    "Control": [
+      "    // 0x1000: MOVSX RAX, [RDI+0xa]",
+      "    mov x16, x24",
+      "    add x16, x16, #10",
+      "    ldrsb x19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOVSX RAX, [RDI+0xa]",
+      "    mov x16, x24",
+      "    add x16, x16, #10",
+      "    add x7, x28, x16",
+      "    ldaprb w19, [x7]",
+      "    sxtb x19, w19"
+    ]
+  },
+  {
+    "Name": "MOVSX RAX, [RDI+0xb]",
+    "Code": "480fbe470b",
+    "Control": [
+      "    // 0x1000: MOVSX RAX, [RDI+0xb]",
+      "    mov x16, x24",
+      "    add x16, x16, #11",
+      "    ldrsb x19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOVSX RAX, [RDI+0xb]",
+      "    mov x16, x24",
+      "    add x16, x16, #11",
+      "    add x7, x28, x16",
+      "    ldaprb w19, [x7]",
+      "    sxtb x19, w19"
+    ]
+  },
+  {
+    "Name": "MOVSX RAX, [RDI+0xc]",
+    "Code": "480fbe470c",
+    "Control": [
+      "    // 0x1000: MOVSX RAX, [RDI+0xc]",
+      "    mov x16, x24",
+      "    add x16, x16, #12",
+      "    ldrsb x19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOVSX RAX, [RDI+0xc]",
+      "    mov x16, x24",
+      "    add x16, x16, #12",
+      "    add x7, x28, x16",
+      "    ldaprb w19, [x7]",
+      "    sxtb x19, w19"
+    ]
+  },
+  {
+    "Name": "MOVSX RAX, [RDI+0xd]",
+    "Code": "480fbe470d",
+    "Control": [
+      "    // 0x1000: MOVSX RAX, [RDI+0xd]",
+      "    mov x16, x24",
+      "    add x16, x16, #13",
+      "    ldrsb x19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOVSX RAX, [RDI+0xd]",
+      "    mov x16, x24",
+      "    add x16, x16, #13",
+      "    add x7, x28, x16",
+      "    ldaprb w19, [x7]",
+      "    sxtb x19, w19"
+    ]
+  },
+  {
+    "Name": "MOVSX RAX, [RDI+0xe]",
+    "Code": "480fbe470e",
+    "Control": [
+      "    // 0x1000: MOVSX RAX, [RDI+0xe]",
+      "    mov x16, x24",
+      "    add x16, x16, #14",
+      "    ldrsb x19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOVSX RAX, [RDI+0xe]",
+      "    mov x16, x24",
+      "    add x16, x16, #14",
+      "    add x7, x28, x16",
+      "    ldaprb w19, [x7]",
+      "    sxtb x19, w19"
+    ]
+  },
+  {
+    "Name": "MOVSX RAX, [RDI+0xf]",
+    "Code": "480fbe470f",
+    "Control": [
+      "    // 0x1000: MOVSX RAX, [RDI+0xf]",
+      "    mov x16, x24",
+      "    add x16, x16, #15",
+      "    ldrsb x19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOVSX RAX, [RDI+0xf]",
+      "    mov x16, x24",
+      "    add x16, x16, #15",
+      "    add x7, x28, x16",
+      "    ldaprb w19, [x7]",
+      "    sxtb x19, w19"
+    ]
+  },
+  {
+    "Name": "MOV [RDI], EAX",
+    "Code": "894700",
+    "Control": [
+      "    // 0x1000: MOV [RDI], EAX",
+      "    mov x16, x24",
+      "    str w19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOV [RDI], EAX",
+      "    mov x16, x24",
+      "    and x7, x16, #3",
+      "    cbz x7, L_tso_ok_1",
+      "    dmb ish",
+      "    str w19, [x28, x16]",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    stlr w19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOV [RDI+0x1], EAX",
+    "Code": "894701",
+    "Control": [
+      "    // 0x1000: MOV [RDI+0x1], EAX",
+      "    mov x16, x24",
+      "    add x16, x16, #1",
+      "    str w19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOV [RDI+0x1], EAX",
+      "    mov x16, x24",
+      "    add x16, x16, #1",
+      "    and x7, x16, #3",
+      "    cbz x7, L_tso_ok_1",
+      "    dmb ish",
+      "    str w19, [x28, x16]",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    stlr w19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOV [RDI+0x2], EAX",
+    "Code": "894702",
+    "Control": [
+      "    // 0x1000: MOV [RDI+0x2], EAX",
+      "    mov x16, x24",
+      "    add x16, x16, #2",
+      "    str w19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOV [RDI+0x2], EAX",
+      "    mov x16, x24",
+      "    add x16, x16, #2",
+      "    and x7, x16, #3",
+      "    cbz x7, L_tso_ok_1",
+      "    dmb ish",
+      "    str w19, [x28, x16]",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    stlr w19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOV [RDI+0x3], EAX",
+    "Code": "894703",
+    "Control": [
+      "    // 0x1000: MOV [RDI+0x3], EAX",
+      "    mov x16, x24",
+      "    add x16, x16, #3",
+      "    str w19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOV [RDI+0x3], EAX",
+      "    mov x16, x24",
+      "    add x16, x16, #3",
+      "    and x7, x16, #3",
+      "    cbz x7, L_tso_ok_1",
+      "    dmb ish",
+      "    str w19, [x28, x16]",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    stlr w19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOV [RDI+0x4], EAX",
+    "Code": "894704",
+    "Control": [
+      "    // 0x1000: MOV [RDI+0x4], EAX",
+      "    mov x16, x24",
+      "    add x16, x16, #4",
+      "    str w19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOV [RDI+0x4], EAX",
+      "    mov x16, x24",
+      "    add x16, x16, #4",
+      "    and x7, x16, #3",
+      "    cbz x7, L_tso_ok_1",
+      "    dmb ish",
+      "    str w19, [x28, x16]",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    stlr w19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOV [RDI+0x5], EAX",
+    "Code": "894705",
+    "Control": [
+      "    // 0x1000: MOV [RDI+0x5], EAX",
+      "    mov x16, x24",
+      "    add x16, x16, #5",
+      "    str w19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOV [RDI+0x5], EAX",
+      "    mov x16, x24",
+      "    add x16, x16, #5",
+      "    and x7, x16, #3",
+      "    cbz x7, L_tso_ok_1",
+      "    dmb ish",
+      "    str w19, [x28, x16]",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    stlr w19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOV [RDI+0x6], EAX",
+    "Code": "894706",
+    "Control": [
+      "    // 0x1000: MOV [RDI+0x6], EAX",
+      "    mov x16, x24",
+      "    add x16, x16, #6",
+      "    str w19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOV [RDI+0x6], EAX",
+      "    mov x16, x24",
+      "    add x16, x16, #6",
+      "    and x7, x16, #3",
+      "    cbz x7, L_tso_ok_1",
+      "    dmb ish",
+      "    str w19, [x28, x16]",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    stlr w19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOV [RDI+0x7], EAX",
+    "Code": "894707",
+    "Control": [
+      "    // 0x1000: MOV [RDI+0x7], EAX",
+      "    mov x16, x24",
+      "    add x16, x16, #7",
+      "    str w19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOV [RDI+0x7], EAX",
+      "    mov x16, x24",
+      "    add x16, x16, #7",
+      "    and x7, x16, #3",
+      "    cbz x7, L_tso_ok_1",
+      "    dmb ish",
+      "    str w19, [x28, x16]",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    stlr w19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOV [RDI+0x8], EAX",
+    "Code": "894708",
+    "Control": [
+      "    // 0x1000: MOV [RDI+0x8], EAX",
+      "    mov x16, x24",
+      "    add x16, x16, #8",
+      "    str w19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOV [RDI+0x8], EAX",
+      "    mov x16, x24",
+      "    add x16, x16, #8",
+      "    and x7, x16, #3",
+      "    cbz x7, L_tso_ok_1",
+      "    dmb ish",
+      "    str w19, [x28, x16]",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    stlr w19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOV [RDI+0x9], EAX",
+    "Code": "894709",
+    "Control": [
+      "    // 0x1000: MOV [RDI+0x9], EAX",
+      "    mov x16, x24",
+      "    add x16, x16, #9",
+      "    str w19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOV [RDI+0x9], EAX",
+      "    mov x16, x24",
+      "    add x16, x16, #9",
+      "    and x7, x16, #3",
+      "    cbz x7, L_tso_ok_1",
+      "    dmb ish",
+      "    str w19, [x28, x16]",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    stlr w19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOV [RDI+0xa], EAX",
+    "Code": "89470a",
+    "Control": [
+      "    // 0x1000: MOV [RDI+0xa], EAX",
+      "    mov x16, x24",
+      "    add x16, x16, #10",
+      "    str w19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOV [RDI+0xa], EAX",
+      "    mov x16, x24",
+      "    add x16, x16, #10",
+      "    and x7, x16, #3",
+      "    cbz x7, L_tso_ok_1",
+      "    dmb ish",
+      "    str w19, [x28, x16]",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    stlr w19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOV [RDI+0xb], EAX",
+    "Code": "89470b",
+    "Control": [
+      "    // 0x1000: MOV [RDI+0xb], EAX",
+      "    mov x16, x24",
+      "    add x16, x16, #11",
+      "    str w19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOV [RDI+0xb], EAX",
+      "    mov x16, x24",
+      "    add x16, x16, #11",
+      "    and x7, x16, #3",
+      "    cbz x7, L_tso_ok_1",
+      "    dmb ish",
+      "    str w19, [x28, x16]",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    stlr w19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOV [RDI+0xc], EAX",
+    "Code": "89470c",
+    "Control": [
+      "    // 0x1000: MOV [RDI+0xc], EAX",
+      "    mov x16, x24",
+      "    add x16, x16, #12",
+      "    str w19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOV [RDI+0xc], EAX",
+      "    mov x16, x24",
+      "    add x16, x16, #12",
+      "    and x7, x16, #3",
+      "    cbz x7, L_tso_ok_1",
+      "    dmb ish",
+      "    str w19, [x28, x16]",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    stlr w19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOV [RDI+0xd], EAX",
+    "Code": "89470d",
+    "Control": [
+      "    // 0x1000: MOV [RDI+0xd], EAX",
+      "    mov x16, x24",
+      "    add x16, x16, #13",
+      "    str w19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOV [RDI+0xd], EAX",
+      "    mov x16, x24",
+      "    add x16, x16, #13",
+      "    and x7, x16, #3",
+      "    cbz x7, L_tso_ok_1",
+      "    dmb ish",
+      "    str w19, [x28, x16]",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    stlr w19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOV [RDI+0xe], EAX",
+    "Code": "89470e",
+    "Control": [
+      "    // 0x1000: MOV [RDI+0xe], EAX",
+      "    mov x16, x24",
+      "    add x16, x16, #14",
+      "    str w19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOV [RDI+0xe], EAX",
+      "    mov x16, x24",
+      "    add x16, x16, #14",
+      "    and x7, x16, #3",
+      "    cbz x7, L_tso_ok_1",
+      "    dmb ish",
+      "    str w19, [x28, x16]",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    stlr w19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOV [RDI+0xf], EAX",
+    "Code": "89470f",
+    "Control": [
+      "    // 0x1000: MOV [RDI+0xf], EAX",
+      "    mov x16, x24",
+      "    add x16, x16, #15",
+      "    str w19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOV [RDI+0xf], EAX",
+      "    mov x16, x24",
+      "    add x16, x16, #15",
+      "    and x7, x16, #3",
+      "    cbz x7, L_tso_ok_1",
+      "    dmb ish",
+      "    str w19, [x28, x16]",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    stlr w19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOV [RDI], RAX",
+    "Code": "48894700",
+    "Control": [
+      "    // 0x1000: MOV [RDI], RAX",
+      "    mov x16, x24",
+      "    str x19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOV [RDI], RAX",
+      "    mov x16, x24",
+      "    and x7, x16, #7",
+      "    cbz x7, L_tso_ok_1",
+      "    dmb ish",
+      "    str x19, [x28, x16]",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    stlr x19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOV [RDI+0x1], RAX",
+    "Code": "48894701",
+    "Control": [
+      "    // 0x1000: MOV [RDI+0x1], RAX",
+      "    mov x16, x24",
+      "    add x16, x16, #1",
+      "    str x19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOV [RDI+0x1], RAX",
+      "    mov x16, x24",
+      "    add x16, x16, #1",
+      "    and x7, x16, #7",
+      "    cbz x7, L_tso_ok_1",
+      "    dmb ish",
+      "    str x19, [x28, x16]",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    stlr x19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOV [RDI+0x2], RAX",
+    "Code": "48894702",
+    "Control": [
+      "    // 0x1000: MOV [RDI+0x2], RAX",
+      "    mov x16, x24",
+      "    add x16, x16, #2",
+      "    str x19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOV [RDI+0x2], RAX",
+      "    mov x16, x24",
+      "    add x16, x16, #2",
+      "    and x7, x16, #7",
+      "    cbz x7, L_tso_ok_1",
+      "    dmb ish",
+      "    str x19, [x28, x16]",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    stlr x19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOV [RDI+0x3], RAX",
+    "Code": "48894703",
+    "Control": [
+      "    // 0x1000: MOV [RDI+0x3], RAX",
+      "    mov x16, x24",
+      "    add x16, x16, #3",
+      "    str x19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOV [RDI+0x3], RAX",
+      "    mov x16, x24",
+      "    add x16, x16, #3",
+      "    and x7, x16, #7",
+      "    cbz x7, L_tso_ok_1",
+      "    dmb ish",
+      "    str x19, [x28, x16]",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    stlr x19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOV [RDI+0x4], RAX",
+    "Code": "48894704",
+    "Control": [
+      "    // 0x1000: MOV [RDI+0x4], RAX",
+      "    mov x16, x24",
+      "    add x16, x16, #4",
+      "    str x19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOV [RDI+0x4], RAX",
+      "    mov x16, x24",
+      "    add x16, x16, #4",
+      "    and x7, x16, #7",
+      "    cbz x7, L_tso_ok_1",
+      "    dmb ish",
+      "    str x19, [x28, x16]",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    stlr x19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOV [RDI+0x5], RAX",
+    "Code": "48894705",
+    "Control": [
+      "    // 0x1000: MOV [RDI+0x5], RAX",
+      "    mov x16, x24",
+      "    add x16, x16, #5",
+      "    str x19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOV [RDI+0x5], RAX",
+      "    mov x16, x24",
+      "    add x16, x16, #5",
+      "    and x7, x16, #7",
+      "    cbz x7, L_tso_ok_1",
+      "    dmb ish",
+      "    str x19, [x28, x16]",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    stlr x19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOV [RDI+0x6], RAX",
+    "Code": "48894706",
+    "Control": [
+      "    // 0x1000: MOV [RDI+0x6], RAX",
+      "    mov x16, x24",
+      "    add x16, x16, #6",
+      "    str x19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOV [RDI+0x6], RAX",
+      "    mov x16, x24",
+      "    add x16, x16, #6",
+      "    and x7, x16, #7",
+      "    cbz x7, L_tso_ok_1",
+      "    dmb ish",
+      "    str x19, [x28, x16]",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    stlr x19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOV [RDI+0x7], RAX",
+    "Code": "48894707",
+    "Control": [
+      "    // 0x1000: MOV [RDI+0x7], RAX",
+      "    mov x16, x24",
+      "    add x16, x16, #7",
+      "    str x19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOV [RDI+0x7], RAX",
+      "    mov x16, x24",
+      "    add x16, x16, #7",
+      "    and x7, x16, #7",
+      "    cbz x7, L_tso_ok_1",
+      "    dmb ish",
+      "    str x19, [x28, x16]",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    stlr x19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOV [RDI+0x8], RAX",
+    "Code": "48894708",
+    "Control": [
+      "    // 0x1000: MOV [RDI+0x8], RAX",
+      "    mov x16, x24",
+      "    add x16, x16, #8",
+      "    str x19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOV [RDI+0x8], RAX",
+      "    mov x16, x24",
+      "    add x16, x16, #8",
+      "    and x7, x16, #7",
+      "    cbz x7, L_tso_ok_1",
+      "    dmb ish",
+      "    str x19, [x28, x16]",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    stlr x19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOV [RDI+0x9], RAX",
+    "Code": "48894709",
+    "Control": [
+      "    // 0x1000: MOV [RDI+0x9], RAX",
+      "    mov x16, x24",
+      "    add x16, x16, #9",
+      "    str x19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOV [RDI+0x9], RAX",
+      "    mov x16, x24",
+      "    add x16, x16, #9",
+      "    and x7, x16, #7",
+      "    cbz x7, L_tso_ok_1",
+      "    dmb ish",
+      "    str x19, [x28, x16]",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    stlr x19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOV [RDI+0xa], RAX",
+    "Code": "4889470a",
+    "Control": [
+      "    // 0x1000: MOV [RDI+0xa], RAX",
+      "    mov x16, x24",
+      "    add x16, x16, #10",
+      "    str x19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOV [RDI+0xa], RAX",
+      "    mov x16, x24",
+      "    add x16, x16, #10",
+      "    and x7, x16, #7",
+      "    cbz x7, L_tso_ok_1",
+      "    dmb ish",
+      "    str x19, [x28, x16]",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    stlr x19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOV [RDI+0xb], RAX",
+    "Code": "4889470b",
+    "Control": [
+      "    // 0x1000: MOV [RDI+0xb], RAX",
+      "    mov x16, x24",
+      "    add x16, x16, #11",
+      "    str x19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOV [RDI+0xb], RAX",
+      "    mov x16, x24",
+      "    add x16, x16, #11",
+      "    and x7, x16, #7",
+      "    cbz x7, L_tso_ok_1",
+      "    dmb ish",
+      "    str x19, [x28, x16]",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    stlr x19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOV [RDI+0xc], RAX",
+    "Code": "4889470c",
+    "Control": [
+      "    // 0x1000: MOV [RDI+0xc], RAX",
+      "    mov x16, x24",
+      "    add x16, x16, #12",
+      "    str x19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOV [RDI+0xc], RAX",
+      "    mov x16, x24",
+      "    add x16, x16, #12",
+      "    and x7, x16, #7",
+      "    cbz x7, L_tso_ok_1",
+      "    dmb ish",
+      "    str x19, [x28, x16]",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    stlr x19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOV [RDI+0xd], RAX",
+    "Code": "4889470d",
+    "Control": [
+      "    // 0x1000: MOV [RDI+0xd], RAX",
+      "    mov x16, x24",
+      "    add x16, x16, #13",
+      "    str x19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOV [RDI+0xd], RAX",
+      "    mov x16, x24",
+      "    add x16, x16, #13",
+      "    and x7, x16, #7",
+      "    cbz x7, L_tso_ok_1",
+      "    dmb ish",
+      "    str x19, [x28, x16]",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    stlr x19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOV [RDI+0xe], RAX",
+    "Code": "4889470e",
+    "Control": [
+      "    // 0x1000: MOV [RDI+0xe], RAX",
+      "    mov x16, x24",
+      "    add x16, x16, #14",
+      "    str x19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOV [RDI+0xe], RAX",
+      "    mov x16, x24",
+      "    add x16, x16, #14",
+      "    and x7, x16, #7",
+      "    cbz x7, L_tso_ok_1",
+      "    dmb ish",
+      "    str x19, [x28, x16]",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    stlr x19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOV [RDI+0xf], RAX",
+    "Code": "4889470f",
+    "Control": [
+      "    // 0x1000: MOV [RDI+0xf], RAX",
+      "    mov x16, x24",
+      "    add x16, x16, #15",
+      "    str x19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOV [RDI+0xf], RAX",
+      "    mov x16, x24",
+      "    add x16, x16, #15",
+      "    and x7, x16, #7",
+      "    cbz x7, L_tso_ok_1",
+      "    dmb ish",
+      "    str x19, [x28, x16]",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    stlr x19, [x7]",
+      "L_tso_done_1:"
+    ]
+  },
+  {
+    "Name": "MOV EAX, [RSP+Reg(0)+0x8]",
+    "Code": "8b442408",
+    "Control": [
+      "    // 0x1000: MOV EAX, [RSP+Reg(0)+0x8]",
+      "    mov x16, x26",
+      "    add x16, x16, #8",
+      "    ldr w19, [x28, x16]"
+    ],
+    "Candidate": [
+      "    // 0x1000: MOV EAX, [RSP+Reg(0)+0x8]",
+      "    mov x16, x26",
+      "    add x16, x16, #8",
+      "    and x7, x16, #3",
+      "    cbz x7, L_tso_ok_1",
+      "    ldr w19, [x28, x16]",
+      "    dmb ishld",
+      "    b L_tso_done_1",
+      "L_tso_ok_1:",
+      "    add x7, x28, x16",
+      "    ldapr w19, [x7]",
+      "L_tso_done_1:"
+    ]
+  }
+]

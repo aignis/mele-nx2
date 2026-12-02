@@ -1,0 +1,30 @@
+{
+  "task": "T1759",
+  "status": "PASS_ADAPTER_ONLY_DEPENDENCIES_PENDING",
+  "source_commit": "4804f4c444f6a3617d32c4c8ec0d5920c2d4a90e",
+  "objects": [
+    {
+      "member": "renderer_overlay.o",
+      "sha256": "2105aed1588e261b8819e05c4b5e08b3fd5529cb2f9960d0484d0ba621e48f6f",
+      "bytes": 4792
+    },
+    {
+      "member": "lift_overlay.o",
+      "sha256": "83b4c3cfad435947febf639ac02a3d1589be209287e51d672d2646347a87ec51",
+      "bytes": 42232
+    }
+  ],
+  "constructors_tls_sections_absent": true,
+  "physical_validation": false,
+  "renderer_library_dependency": "E3 ABI1 pending; mock provider tests only",
+  "test_command": "gcc test_overlay.c renderer_overlay.c lift_overlay.c; test; ASan/UBSan separately",
+  "limits": "Inherited 133 objects conserved by hash only; no global provenance PASS, no NRO or FTP",
+  "tests": "PASS_HOST_ASAN_UBSAN",
+  "base_receipt": "out/133-savedata-names-prepared/receipt.json",
+  "delivery_path": "out/night-20261201/renderer-lab/overlay/",
+  "disk": {
+    "utc": "2026-12-01T23:39:07.580662+00:00",
+    "C_free": 288926048256,
+    "V_free": 352175521792
+  }
+}

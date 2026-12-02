@@ -1,0 +1,73 @@
+{
+  "task": "T1735 (estimaci?n inicial)",
+  "status": "NO_DEFENSIBLE_SWITCH_SPEEDUP_YET",
+  "source": "out/night-20261201/profile-crosscheck.json",
+  "formula": {
+    "time_reduction": "r = affected_main_thread_time_fraction * removable_fraction_of_that_time",
+    "speedup": "S = 1 / (1 - r)",
+    "five_percent_speedup_requires_time_reduction": 0.04761904761904767,
+    "warning": "Function-presence fractions and static instruction fractions are not affected removable time."
+  },
+  "historical_selected_region_only": {
+    "all_process_time_reduction_ceiling": [
+      0.024679750852039016,
+      0.025738798856053385
+    ],
+    "hypothetical_speedup_ceiling": [
+      1.025304253524521,
+      1.0264187866927592
+    ],
+    "applicability": "Only eliminating selected region self CPU cost in historical Thor workload; not a bound for all barriers, main thread, wall time or FPS."
+  },
+  "candidates": {
+    "139_stack": {
+      "expected_time_reduction": null,
+      "expected_speedup": null,
+      "range": null,
+      "meets_5_percent_gate": false,
+      "reason": "Insufficient dynamic frequency, per-class cost and Switch main-thread workload attribution."
+    },
+    "140_all_corpus": {
+      "expected_time_reduction": null,
+      "expected_speedup": null,
+      "range": null,
+      "meets_5_percent_gate": false,
+      "reason": "Insufficient dynamic frequency, per-class cost and Switch main-thread workload attribution."
+    },
+    "141_private_context": {
+      "expected_time_reduction": null,
+      "expected_speedup": null,
+      "range": null,
+      "meets_5_percent_gate": false,
+      "reason": "Insufficient dynamic frequency, per-class cost and Switch main-thread workload attribution."
+    },
+    "142_lifter": {
+      "expected_time_reduction": null,
+      "expected_speedup": null,
+      "range": null,
+      "meets_5_percent_gate": false,
+      "reason": "Insufficient dynamic frequency, per-class cost and Switch main-thread workload attribution."
+    }
+  },
+  "pending": [
+    "QEMU executed instruction/barrier counts by class and workload, never QEMU timing",
+    "Thor target and per-class cost calibration with exact binary/CPU/configuration",
+    "Validated Switch Normandy main-thread time attribution and representative interval",
+    "Private-context exclusivity result for 141",
+    "Exact changed-site and conservative-path coverage for 142"
+  ],
+  "assumptions": [
+    "No extrapolation from reference84 mock-renderer Thor process occupancy to Switch133 game FPS.",
+    "No invented percentage or point estimate to clear the 5% gate."
+  ],
+  "limits": [
+    "The 2.5738798856% evidence is native Thor/Android reference84 with mock video_core and silent audio, not physical Switch 2 Normandy or ELF133.",
+    "Function-name correlation across builds is semantic-address correlation, not binary equivalence or a measured 133 workload.",
+    "Class membership samples overlap; a sampled function may contain many classes and may never execute a given DMB site. Unconditional describes emitted access sequence, not every function path.",
+    "PC samples at historical DMB instructions are sampling residency, not barrier execution counts or removable time. No precise-event guarantee and no stall attribution.",
+    "The CSV dictionary maps historical host PCs to guest function/block and effective object. No historical host PC is applied to ELF133.",
+    "All-process denominator includes observer, kernel and waits; principal-thread game time and FPS cannot be inferred.",
+    "Static density cannot be used as dynamic frequency or cycle cost. QEMU counts and target Thor calibration remain pending."
+  ],
+  "source_sha256": "a4b777242388b144028292f32676377e305da75cfa57358458be9ae9373c559a"
+}

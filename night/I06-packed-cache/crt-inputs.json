@@ -1,0 +1,27 @@
+[
+  {
+    "path": "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/pic/crti.o",
+    "sha256": "e9d32b155bcf5eaec12ffbe438f473652dc735b59b74253b9b0507f8707d4403",
+    "bytes": 1000
+  },
+  {
+    "path": "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/pic/crtbegin.o",
+    "sha256": "33a17aed6673d6ee83ff7a89632a60984eb43bad065b114ebcf911b6376870c4",
+    "bytes": 3360
+  },
+  {
+    "path": "/opt/devkitpro/portlibs/switch2/lib/kaihen-jit.o",
+    "sha256": "b54b73a12186af9e3d845f9ec5089e59e5af6a13204fb226aff7aace70bb2062",
+    "bytes": 7192
+  },
+  {
+    "path": "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/pic/crtend.o",
+    "sha256": "42ed838c1903a6fc72e7b5adc9c4dc6234bdc327364f51369dd1774f3cc16314",
+    "bytes": 984
+  },
+  {
+    "path": "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/pic/crtn.o",
+    "sha256": "7a5bf17e62e16e86b67b465b906ed3ae4b8ef9bcaa89c3d9e53cdc26d32fad07",
+    "bytes": 952
+  }
+]

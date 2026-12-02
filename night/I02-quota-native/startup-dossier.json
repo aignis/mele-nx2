@@ -1,0 +1,5077 @@
+{
+  "task": "T1806",
+  "status": "READY_FOR_INDEPENDENT_REVIEW",
+  "artifacts": {
+    "nro": {
+      "path": "out/night-20261201/I02-quota-native/I02-quota-native-ME1.nro",
+      "sha256": "4bbbc087d915b8c7fe9faf4e210cd9fdc41dc897b0869e9719302c7c54470f6b",
+      "bytes": 190664760
+    },
+    "elf_raw": {
+      "path": "out/night-20261201/I02-quota-native/I02-quota-native-ME1.elf",
+      "sha256": "574e3b6f402417838a18b7c15c2426160d494fb5aea53c647442588646865b67",
+      "bytes": 387044416
+    },
+    "elf_final": {
+      "path": "out/night-20261201/I02-quota-native/I02-quota-native-ME1-nx2.elf",
+      "sha256": "0fe38024c6aa53dfd748e8c96916294fcef4ac6a980e6ea9470ee726bd3c7e34",
+      "bytes": 387044416
+    },
+    "map": {
+      "path": "out/night-20261201/I02-quota-native/I02-quota-native-ME1.map",
+      "sha256": "24cbd2f69de32cc769af05f2a130551aeacc02af34baabbacd59827fc8d27c71",
+      "bytes": 29334160
+    },
+    "nacp": {
+      "path": "out/night-20261201/I02-quota-native/I02-quota-native-ME1.nacp",
+      "sha256": "4d6c52fac33aa0e2ba81b6d82cd1614d5c4f939ffd276a07a88e0ffa009f19a4",
+      "bytes": 16384
+    }
+  },
+  "parent": {
+    "nro": {
+      "path": "out/night-20261201/I01-dispatch-control/I01-dispatch-control-ME1.nro",
+      "sha256": "07be2272ea3355f0d38bccc363c0af52dfd1c3d84a0559617fda49ca3fbc9e54",
+      "bytes": 190664760
+    },
+    "elf_raw": {
+      "path": "out/night-20261201/I01-dispatch-control/I01-dispatch-control-ME1.elf",
+      "sha256": "dab3d8c2d99777c00a7945d44482ba8d1c78ba3f59195afb866d31d7ae397481",
+      "bytes": 387044216
+    },
+    "elf_final": {
+      "path": "out/night-20261201/I01-dispatch-control/I01-dispatch-control-ME1-nx2.elf",
+      "sha256": "17d6475678cab645bee68694745c6e2f7bfb84039c182b75f8d5a0bb1f9827bd",
+      "bytes": 387044216
+    },
+    "map": {
+      "path": "out/night-20261201/I01-dispatch-control/I01-dispatch-control-ME1.map",
+      "sha256": "84f9e0efa67de5f75f29c3bad4598cd42637151a0bb636ed3457f6c396e52dc3",
+      "bytes": 29334164
+    },
+    "nacp": {
+      "path": "out/night-20261201/I01-dispatch-control/I01-dispatch-control-ME1.nacp",
+      "sha256": "4d6c52fac33aa0e2ba81b6d82cd1614d5c4f939ffd276a07a88e0ffa009f19a4",
+      "bytes": 16384
+    }
+  },
+  "parent_program_headers": [
+    [
+      1,
+      5,
+      65536,
+      0,
+      0,
+      181284200,
+      181284200,
+      65536
+    ],
+    [
+      1,
+      4,
+      181350400,
+      181284864,
+      181284864,
+      6672984,
+      6672984,
+      65536
+    ],
+    [
+      1,
+      6,
+      188026880,
+      187961344,
+      187961344,
+      2683480,
+      56278624,
+      65536
+    ],
+    [
+      2,
+      6,
+      189936744,
+      189871208,
+      189871208,
+      336,
+      336,
+      8
+    ]
+  ],
+  "candidate_program_headers": [
+    [
+      1,
+      5,
+      65536,
+      0,
+      0,
+      181284264,
+      181284264,
+      65536
+    ],
+    [
+      1,
+      4,
+      181350400,
+      181284864,
+      181284864,
+      6672984,
+      6672984,
+      65536
+    ],
+    [
+      1,
+      6,
+      188026880,
+      187961344,
+      187961344,
+      2683480,
+      56278624,
+      65536
+    ],
+    [
+      2,
+      6,
+      189936744,
+      189871208,
+      189871208,
+      336,
+      336,
+      8
+    ]
+  ],
+  "allocated_sections": [
+    {
+      "section": ".bss",
+      "parent_header": [
+        238,
+        8,
+        3,
+        190644864,
+        190710360,
+        53355952,
+        0,
+        0,
+        128,
+        0
+      ],
+      "candidate_header": [
+        238,
+        8,
+        3,
+        190644864,
+        190710360,
+        53355952,
+        0,
+        0,
+        128,
+        0
+      ],
+      "content_equal": true,
+      "parent_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "candidate_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "section": ".data",
+      "parent_header": [
+        219,
+        1,
+        3,
+        189882368,
+        189947904,
+        754896,
+        0,
+        0,
+        64,
+        0
+      ],
+      "candidate_header": [
+        219,
+        1,
+        3,
+        189882368,
+        189947904,
+        754896,
+        0,
+        0,
+        64,
+        0
+      ],
+      "content_equal": false,
+      "parent_sha256": "d0911e6229835424e8805e1e558c6523c73b16f5065df8586ad6d8ceddc0f1c5",
+      "candidate_sha256": "7679c4c3852cd26a193e6f5e222c49649411938120ca1c7b2a51a082e5ef0705"
+    },
+    {
+      "section": ".data.rel.ro",
+      "parent_header": [
+        183,
+        1,
+        3,
+        187963648,
+        188029184,
+        1907560,
+        0,
+        0,
+        64,
+        0
+      ],
+      "candidate_header": [
+        183,
+        1,
+        3,
+        187963648,
+        188029184,
+        1907560,
+        0,
+        0,
+        64,
+        0
+      ],
+      "content_equal": false,
+      "parent_sha256": "87911866f40ff92307fed7b425b48679df7b489c80878281de24b27d32df75d0",
+      "candidate_sha256": "64529e894ca17277f97000ae0ec4f25ef3971449de501108cd066fb45fd03956"
+    },
+    {
+      "section": ".dynamic",
+      "parent_header": [
+        196,
+        6,
+        3,
+        189871208,
+        189936744,
+        336,
+        9,
+        0,
+        8,
+        16
+      ],
+      "candidate_header": [
+        196,
+        6,
+        3,
+        189871208,
+        189936744,
+        336,
+        9,
+        0,
+        8,
+        16
+      ],
+      "content_equal": false,
+      "parent_sha256": "7f43161d9f98194ea75e59c35d1e7d8fbda6b0f61ab689b0793bf58fd6c6246a",
+      "candidate_sha256": "7a10fe36333c46daf92a65c6754a8cdcc6f0edeea5ce98c4a8356483a5a4060f"
+    },
+    {
+      "section": ".dynstr",
+      "parent_header": [
+        85,
+        3,
+        2,
+        181326760,
+        181392296,
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      "candidate_header": [
+        85,
+        3,
+        2,
+        181326752,
+        181392288,
+        1,
+        0,
+        0,
+        1,
+        0
+      ],
+      "content_equal": true,
+      "parent_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "candidate_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+    },
+    {
+      "section": ".dynsym",
+      "parent_header": [
+        77,
+        11,
+        2,
+        181326688,
+        181392224,
+        72,
+        9,
+        3,
+        8,
+        24
+      ],
+      "candidate_header": [
+        77,
+        11,
+        2,
+        181326680,
+        181392216,
+        72,
+        9,
+        3,
+        8,
+        24
+      ],
+      "content_equal": true,
+      "parent_sha256": "deeb746086c0269e3fd326f92521bd31674fe241c479c941df1e27bc07af6cee",
+      "candidate_sha256": "deeb746086c0269e3fd326f92521bd31674fe241c479c941df1e27bc07af6cee"
+    },
+    {
+      "section": ".eh_frame",
+      "parent_header": [
+        130,
+        1,
+        2,
+        187194736,
+        187260272,
+        763076,
+        0,
+        0,
+        8,
+        0
+      ],
+      "candidate_header": [
+        130,
+        1,
+        2,
+        187194736,
+        187260272,
+        763076,
+        0,
+        0,
+        8,
+        0
+      ],
+      "content_equal": false,
+      "parent_sha256": "5e92e51decb7fe1c3c561f7b2982d3d0fbc10c03f5f1d7121f7d84d7d8662f42",
+      "candidate_sha256": "c749fd6019d7b090179f4d002435d5cbe9e89105d1451288228bdcf62893ade3"
+    },
+    {
+      "section": ".fini",
+      "parent_header": [
+        39,
+        1,
+        6,
+        181284144,
+        181349680,
+        56,
+        0,
+        0,
+        4,
+        0
+      ],
+      "candidate_header": [
+        39,
+        1,
+        6,
+        181284208,
+        181349744,
+        56,
+        0,
+        0,
+        4,
+        0
+      ],
+      "content_equal": true,
+      "parent_sha256": "cc8e751c33d4fb9db25a21c37abb2b231f764c4b6c68d1bea8f8b284962c03ef",
+      "candidate_sha256": "cc8e751c33d4fb9db25a21c37abb2b231f764c4b6c68d1bea8f8b284962c03ef"
+    },
+    {
+      "section": ".fini_array",
+      "parent_header": [
+        171,
+        15,
+        3,
+        187962400,
+        188027936,
+        1208,
+        0,
+        0,
+        8,
+        8
+      ],
+      "candidate_header": [
+        171,
+        15,
+        3,
+        187962400,
+        188027936,
+        1208,
+        0,
+        0,
+        8,
+        8
+      ],
+      "content_equal": true,
+      "parent_sha256": "05ab205a541c1c7a392bb592daf86ca43bdb6f42acdedab6aa883c600a4c5ea3",
+      "candidate_sha256": "05ab205a541c1c7a392bb592daf86ca43bdb6f42acdedab6aa883c600a4c5ea3"
+    },
+    {
+      "section": ".gcc_except_table",
+      "parent_header": [
+        112,
+        1,
+        2,
+        187129656,
+        187195192,
+        65077,
+        0,
+        0,
+        4,
+        0
+      ],
+      "candidate_header": [
+        112,
+        1,
+        2,
+        187129656,
+        187195192,
+        65077,
+        0,
+        0,
+        4,
+        0
+      ],
+      "content_equal": true,
+      "parent_sha256": "e9f5d7c0e4317fd93c82f5482334d6a3f1b2bc6bd524530b0ba3b1892a8f35f6",
+      "candidate_sha256": "e9f5d7c0e4317fd93c82f5482334d6a3f1b2bc6bd524530b0ba3b1892a8f35f6"
+    },
+    {
+      "section": ".got",
+      "parent_header": [
+        205,
+        1,
+        3,
+        189871544,
+        189937080,
+        9400,
+        0,
+        0,
+        8,
+        8
+      ],
+      "candidate_header": [
+        205,
+        1,
+        3,
+        189871544,
+        189937080,
+        9400,
+        0,
+        0,
+        8,
+        8
+      ],
+      "content_equal": false,
+      "parent_sha256": "72c50b793f14e8807dd9a3e3bebeeee57fcd1034574695aede9022633a113fc2",
+      "candidate_sha256": "89f986678f7455751bfababf8617fe280a54602058fcd7fa86748b06fe98f30c"
+    },
+    {
+      "section": ".got.plt",
+      "parent_header": [
+        210,
+        1,
+        3,
+        189880944,
+        189946480,
+        24,
+        0,
+        0,
+        8,
+        8
+      ],
+      "candidate_header": [
+        210,
+        1,
+        3,
+        189880944,
+        189946480,
+        24,
+        0,
+        0,
+        8,
+        8
+      ],
+      "content_equal": true,
+      "parent_sha256": "9d908ecfb6b256def8b49a7c504e6c889c4b0e41fe6ce3e01863dd7b61a20aa0",
+      "candidate_sha256": "9d908ecfb6b256def8b49a7c504e6c889c4b0e41fe6ce3e01863dd7b61a20aa0"
+    },
+    {
+      "section": ".hash",
+      "parent_header": [
+        71,
+        5,
+        2,
+        181326664,
+        181392200,
+        24,
+        8,
+        0,
+        8,
+        4
+      ],
+      "candidate_header": [
+        71,
+        5,
+        2,
+        181326656,
+        181392192,
+        24,
+        8,
+        0,
+        8,
+        4
+      ],
+      "content_equal": true,
+      "parent_sha256": "5d96257f8e0b68d86b0da0d3c89dc1305f253fc9666dd7aae8e9175e255ad28c",
+      "candidate_sha256": "5d96257f8e0b68d86b0da0d3c89dc1305f253fc9666dd7aae8e9175e255ad28c"
+    },
+    {
+      "section": ".init",
+      "parent_header": [
+        33,
+        1,
+        6,
+        181284088,
+        181349624,
+        56,
+        0,
+        0,
+        4,
+        0
+      ],
+      "candidate_header": [
+        33,
+        1,
+        6,
+        181284152,
+        181349688,
+        56,
+        0,
+        0,
+        4,
+        0
+      ],
+      "content_equal": true,
+      "parent_sha256": "cc8e751c33d4fb9db25a21c37abb2b231f764c4b6c68d1bea8f8b284962c03ef",
+      "candidate_sha256": "cc8e751c33d4fb9db25a21c37abb2b231f764c4b6c68d1bea8f8b284962c03ef"
+    },
+    {
+      "section": ".init_array",
+      "parent_header": [
+        159,
+        14,
+        3,
+        187961344,
+        188026880,
+        1056,
+        0,
+        0,
+        8,
+        8
+      ],
+      "candidate_header": [
+        159,
+        14,
+        3,
+        187961344,
+        188026880,
+        1056,
+        0,
+        0,
+        8,
+        8
+      ],
+      "content_equal": true,
+      "parent_sha256": "8ad562e675a328ff6fa06f054be9eca2c322f179b546445bfcdf67047c1e088d",
+      "candidate_sha256": "8ad562e675a328ff6fa06f054be9eca2c322f179b546445bfcdf67047c1e088d"
+    },
+    {
+      "section": ".main.tls",
+      "parent_header": [
+        243,
+        8,
+        3,
+        244000816,
+        190710360,
+        239152,
+        0,
+        0,
+        1,
+        0
+      ],
+      "candidate_header": [
+        243,
+        8,
+        3,
+        244000816,
+        190710360,
+        239152,
+        0,
+        0,
+        1,
+        0
+      ],
+      "content_equal": true,
+      "parent_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "candidate_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "section": ".note.gnu.build-id",
+      "parent_header": [
+        140,
+        7,
+        2,
+        187957812,
+        188023348,
+        36,
+        0,
+        0,
+        4,
+        0
+      ],
+      "candidate_header": [
+        140,
+        7,
+        2,
+        187957812,
+        188023348,
+        36,
+        0,
+        0,
+        4,
+        0
+      ],
+      "content_equal": false,
+      "parent_sha256": "250a31ecf3ea0b88ad3836db4735b865eb3600a602dc1babc0c415dafe68cb5c",
+      "candidate_sha256": "0d1b50f43aff5a51667eb93cca4cfe0310eecbb0180c2b7566753d4dfe54ccb3"
+    },
+    {
+      "section": ".nx-module-name",
+      "parent_header": [
+        45,
+        1,
+        2,
+        181284864,
+        181350400,
+        33,
+        0,
+        0,
+        16,
+        0
+      ],
+      "candidate_header": [
+        45,
+        1,
+        2,
+        181284864,
+        181350400,
+        29,
+        0,
+        0,
+        16,
+        0
+      ],
+      "content_equal": false,
+      "parent_sha256": "fc31eb79412fd255fda5e22842e84949cbca23c61849b0d530f69b50933709eb",
+      "candidate_sha256": "ae849463bf304b40cb366b2acad59c807b045d722333deea1592f0932ca05888"
+    },
+    {
+      "section": ".plt",
+      "parent_header": [
+        214,
+        1,
+        6,
+        181284144,
+        181349680,
+        0,
+        0,
+        0,
+        4,
+        0
+      ],
+      "candidate_header": [
+        214,
+        1,
+        6,
+        181284208,
+        181349744,
+        0,
+        0,
+        0,
+        4,
+        0
+      ],
+      "content_equal": true,
+      "parent_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "candidate_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "section": ".relr.dyn",
+      "parent_header": [
+        61,
+        19,
+        2,
+        181284904,
+        181350440,
+        41760,
+        0,
+        0,
+        8,
+        8
+      ],
+      "candidate_header": [
+        61,
+        19,
+        2,
+        181284896,
+        181350432,
+        41760,
+        0,
+        0,
+        8,
+        8
+      ],
+      "content_equal": true,
+      "parent_sha256": "132119bf6f6fe7a0b1a0c5ab62b3e5e7dcef515f6e237aeba68ef03eaaac5b7c",
+      "candidate_sha256": "132119bf6f6fe7a0b1a0c5ab62b3e5e7dcef515f6e237aeba68ef03eaaac5b7c"
+    },
+    {
+      "section": ".rodata",
+      "parent_header": [
+        93,
+        1,
+        2,
+        181326784,
+        181392320,
+        5802864,
+        0,
+        0,
+        64,
+        0
+      ],
+      "candidate_header": [
+        93,
+        1,
+        2,
+        181326784,
+        181392320,
+        5802864,
+        0,
+        0,
+        64,
+        0
+      ],
+      "content_equal": true,
+      "parent_sha256": "e6442ae546867a487d4ec691403f46ae96306e898223aef67a75681883c82922",
+      "candidate_sha256": "e6442ae546867a487d4ec691403f46ae96306e898223aef67a75681883c82922"
+    },
+    {
+      "section": ".tbss",
+      "parent_header": [
+        232,
+        8,
+        1027,
+        190644832,
+        190710368,
+        231584,
+        0,
+        0,
+        16,
+        0
+      ],
+      "candidate_header": [
+        232,
+        8,
+        1027,
+        190644832,
+        190710368,
+        231584,
+        0,
+        0,
+        16,
+        0
+      ],
+      "content_equal": true,
+      "parent_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "candidate_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "section": ".tdata",
+      "parent_header": [
+        225,
+        1,
+        1027,
+        190637264,
+        190702800,
+        7560,
+        0,
+        0,
+        16,
+        0
+      ],
+      "candidate_header": [
+        225,
+        1,
+        1027,
+        190637264,
+        190702800,
+        7560,
+        0,
+        0,
+        16,
+        0
+      ],
+      "content_equal": true,
+      "parent_sha256": "136ba277470c6ecbc4d5d17f6d29e8527126e9cde35a5c760ad88e3a3ad1d1b7",
+      "candidate_sha256": "136ba277470c6ecbc4d5d17f6d29e8527126e9cde35a5c760ad88e3a3ad1d1b7"
+    },
+    {
+      "section": ".text",
+      "parent_header": [
+        27,
+        1,
+        6,
+        0,
+        65536,
+        181284088,
+        0,
+        0,
+        64,
+        0
+      ],
+      "candidate_header": [
+        27,
+        1,
+        6,
+        0,
+        65536,
+        181284152,
+        0,
+        0,
+        64,
+        0
+      ],
+      "content_equal": false,
+      "parent_sha256": "be36c097266a23ea9ce46ed7578c632d9b4a9f04917bb9fdccf27747b7c60ceb",
+      "candidate_sha256": "40f10e75230b0660f13ed35ebc06b8e097e9a9d84f5018dfb67f2daf6e0f94af"
+    },
+    {
+      "section": ".tls.align",
+      "parent_header": [
+        101,
+        1,
+        2,
+        187129648,
+        187195184,
+        8,
+        0,
+        0,
+        1,
+        0
+      ],
+      "candidate_header": [
+        101,
+        1,
+        2,
+        187129648,
+        187195184,
+        8,
+        0,
+        0,
+        1,
+        0
+      ],
+      "content_equal": true,
+      "parent_sha256": "5eb6da0e0e522104c6d50b0748e6893762f7f2c00a7163a46ccbb535bfd61a0d",
+      "candidate_sha256": "5eb6da0e0e522104c6d50b0748e6893762f7f2c00a7163a46ccbb535bfd61a0d"
+    }
+  ],
+  "initializers": {
+    "parent": {
+      ".init_array": [
+        {
+          "address": "0xa5e60",
+          "symbol": "mi_process_attach"
+        },
+        {
+          "address": "0xa5ee0",
+          "symbol": "frame_dummy"
+        },
+        {
+          "address": "0xa2cb0",
+          "symbol": "_GLOBAL__sub_I__ZN3PSF4OpenERKSt6vectorIhSaIhEE"
+        },
+        {
+          "address": "0xa2cc0",
+          "symbol": "_GLOBAL__sub_I_doc.cpp"
+        },
+        {
+          "address": "0xa2e80",
+          "symbol": "_GLOBAL__sub_I_GlslangToSpv.cpp"
+        },
+        {
+          "address": "0xa2ea0",
+          "symbol": "_GLOBAL__sub_I_Scan.cpp"
+        },
+        {
+          "address": "0xa3500",
+          "symbol": "_GLOBAL__sub_I_Initialize.cpp"
+        },
+        {
+          "address": "0xa3a60",
+          "symbol": "_GLOBAL__sub_I_t488_present_requires_finish"
+        },
+        {
+          "address": "0xa3b40",
+          "symbol": "_GLOBAL__sub_I_base_sink.cpp"
+        },
+        {
+          "address": "0xa3b60",
+          "symbol": "_GLOBAL__sub_I_rotating_file_sink.cpp"
+        },
+        {
+          "address": "0xa3b80",
+          "symbol": "_GLOBAL__sub_I_ansicolor_sink.cpp"
+        },
+        {
+          "address": "0xa3ba0",
+          "symbol": "_GLOBAL__sub_I__ZN6spdlog5sinks10async_sinkC2ENS1_6configE"
+        },
+        {
+          "address": "0xa3bc0",
+          "symbol": "_GLOBAL__sub_I_stdout_sinks.cpp"
+        },
+        {
+          "address": "0xa3be0",
+          "symbol": "_GLOBAL__sub_I_basic_file_sink.cpp"
+        },
+        {
+          "address": "0xa3c00",
+          "symbol": "_GLOBAL__sub_I__ZN6spdlog7details2os6removeERKNSt10filesystem7__cxx114pathE"
+        },
+        {
+          "address": "0xa3c20",
+          "symbol": "_GLOBAL__sub_I__ZN6spdlog7details7log_msgC2ENSt6chrono10time_pointINS2_3_V212system_clockENS2_8durationIlSt5ratioILl1ELl1000000000EEEEEERKNS_10source_locESt17basic_string_viewIcSt11char_traitsIcEENS_5levelESH_"
+        },
+        {
+          "address": "0xa3c40",
+          "symbol": "_GLOBAL__sub_I__ZN6spdlog7details10err_helperC2ERKS1_"
+        },
+        {
+          "address": "0xa3c60",
+          "symbol": "_GLOBAL__sub_I__ZN6spdlog7details2os3nowEv"
+        },
+        {
+          "address": "0xa3c80",
+          "symbol": "_GLOBAL__sub_I__ZN6spdlog7details13async_log_msgC2ENS1_4typeE"
+        },
+        {
+          "address": "0xa3ca0",
+          "symbol": "_GLOBAL__sub_I__ZN6spdlog7details11file_helperC2ENS_19file_event_handlersE"
+        },
+        {
+          "address": "0xa3cc0",
+          "symbol": "_GLOBAL__sub_I__ZN6spdlog6loggerC2ERKS0_"
+        },
+        {
+          "address": "0xa3ce0",
+          "symbol": "_GLOBAL__sub_I__ZN6spdlog14level_from_strERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE"
+        },
+        {
+          "address": "0xa3d00",
+          "symbol": "_GLOBAL__sub_I__ZN6spdlog17pattern_formatterC2ENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS_17pattern_time_typeES6_St13unordered_mapIcSt10unique_ptrINS_21custom_flag_formatterESt14default_deleteISA_EESt4hashIcESt8equal_toIcESaISt4pairIKcSD_EEE"
+        },
+        {
+          "address": "0xa3d20",
+          "symbol": "_GLOBAL__sub_I__ZN6spdlog13global_loggerEv"
+        },
+        {
+          "address": "0xa3ec0",
+          "symbol": "_GLOBAL__sub_I__ZN6Common6Detail17g_recursive_locksE"
+        },
+        {
+          "address": "0xa3ee0",
+          "symbol": "_GLOBAL__sub_I__ZN6Common2FS6IOFileC2Ev"
+        },
+        {
+          "address": "0xa3f00",
+          "symbol": "_GLOBAL__sub_I_XXH_versionNumber"
+        },
+        {
+          "address": "0xa3f40",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV10EmitIAdd32ERNS1_11EmitContextEPNS_2IR4InstEN5Sirit2IdES8_"
+        },
+        {
+          "address": "0xa3f60",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV12EmitPrologueERNS1_11EmitContextE"
+        },
+        {
+          "address": "0xa3f80",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV12EmitSelectU1ERNS1_11EmitContextEN5Sirit2IdES5_S5_"
+        },
+        {
+          "address": "0xa3fa0",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV17EmitBitCastU16F16ERNS1_11EmitContextEN5Sirit2IdE"
+        },
+        {
+          "address": "0xa3fc0",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV17EmitLoadSharedU16ERNS1_11EmitContextEN5Sirit2IdE"
+        },
+        {
+          "address": "0xa3fe0",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV11EmitContextC2ERKNS_7ProfileERKNS_11RuntimeInfoERNS_4InfoERNS0_8BindingsE"
+        },
+        {
+          "address": "0xa4060",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV11EmitBarrierERNS1_11EmitContextE"
+        },
+        {
+          "address": "0xa4080",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV8DecorateERNS1_11EmitContextEPNS_2IR4InstEN5Sirit2IdE"
+        },
+        {
+          "address": "0xa40a0",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV22EmitAuxilaryTessShaderENS1_13AuxShaderTypeERKNS_19FragmentRuntimeInfoE"
+        },
+        {
+          "address": "0xa40c0",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV15EmitGetUserDataERNS1_11EmitContextENS_2IR9ScalarRegE"
+        },
+        {
+          "address": "0xa40e0",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV13EmitLogicalOrERNS1_11EmitContextEN5Sirit2IdES5_"
+        },
+        {
+          "address": "0xa4100",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV9EmitSPIRVERKNS_7ProfileERKNS_11RuntimeInfoERKNS_2IR7ProgramERNS0_8BindingsE"
+        },
+        {
+          "address": "0xa4120",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV17EmitConvertS16F32ERNS1_11EmitContextEN5Sirit2IdE"
+        },
+        {
+          "address": "0xa4140",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV11EmitUndefU1ERNS1_11EmitContextE"
+        },
+        {
+          "address": "0xa4160",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV22EmitSharedAtomicIAdd32ERNS1_11EmitContextEN5Sirit2IdES5_"
+        },
+        {
+          "address": "0xa4180",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV18EmitImageSampleRawERNS1_11EmitContextEPNS_2IR4InstEjN5Sirit2IdES8_S8_S8_"
+        },
+        {
+          "address": "0xa41a0",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV27EmitCompositeConstructU32x2ERNS1_11EmitContextEPNS_2IR4InstEN5Sirit2IdES8_"
+        },
+        {
+          "address": "0xa41c0",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV13SubgroupScopeERNS1_11EmitContextE"
+        },
+        {
+          "address": "0xa41e0",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV25EmitDiscardFragmentShaderESt5arrayIS2_INS_6OutputELm4EELm3EE"
+        },
+        {
+          "address": "0xa4200",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader12Optimization26CalculateSharedMemoryTypesERNS_2IR7ProgramE"
+        },
+        {
+          "address": "0xa4220",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader12Optimization19TryDisableAnisoLod0EPKNS_2IR4InstE"
+        },
+        {
+          "address": "0xa4240",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader12Optimization27FlattenExtendedUserdataPassERNS_2IR7ProgramE"
+        },
+        {
+          "address": "0xa4260",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader28InjectClipDistanceAttributesERNS_2IR7ProgramERNS_11RuntimeInfoE"
+        },
+        {
+          "address": "0xa4280",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader12Optimization22LowerBufferFormatToRawERNS_2IR7ProgramE"
+        },
+        {
+          "address": "0xa42a0",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader12Optimization23ReadLaneEliminationPassERNS_2IR7ProgramE"
+        },
+        {
+          "address": "0xa42c0",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader12Optimization19IdentityRemovalPassERSt6vectorIPNS_2IR5BlockESaIS4_EE"
+        },
+        {
+          "address": "0xa42e0",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader12Optimization14F32ToPackedF64ERNS_2IR9IREmitterERKNS1_5ValueE"
+        },
+        {
+          "address": "0xa4300",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader12Optimization19LowerUserClipPlanesERNS_2IR7ProgramERKNS_11RuntimeInfoE"
+        },
+        {
+          "address": "0xa4320",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader12Optimization21RingAccessEliminationERKNS_2IR7ProgramERKNS_11RuntimeInfoE"
+        },
+        {
+          "address": "0xa4340",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader12Optimization23SharedMemoryBarrierPassERNS_2IR7ProgramERKNS_11RuntimeInfoERKNS_7ProfileE"
+        },
+        {
+          "address": "0xa4360",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader12Optimization5VisitERNS_4InfoERKNS_2IR4InstE"
+        },
+        {
+          "address": "0xa43e0",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader12Optimization19HullShaderTransformERNS_2IR7ProgramERKNS_11RuntimeInfoE"
+        },
+        {
+          "address": "0xa4400",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader12Optimization24FoldCompositeExtractImplENS_2IR5ValueENS1_6OpcodeES3_j"
+        },
+        {
+          "address": "0xa4420",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader12Optimization33CalculateSpecialSharedAtomicTypesERNS_2IR7ProgramE"
+        },
+        {
+          "address": "0xa4440",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader12Optimization23DeadCodeEliminationPassERNS_2IR7ProgramE"
+        },
+        {
+          "address": "0xa4460",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader12Optimization14SsaRewritePassERNS_2IR7ProgramE"
+        },
+        {
+          "address": "0xa4480",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader3Gcn10Translator23EmitVectorInterpolationERKNS0_7GcnInstE"
+        },
+        {
+          "address": "0xa44a0",
+          "symbol": "_GLOBAL__sub_I_t462_abi_export"
+        },
+        {
+          "address": "0xa44c0",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader3Gcn10Translator13EmitScalarAluERKNS0_7GcnInstE"
+        },
+        {
+          "address": "0xa44e0",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader3Gcn10Translator15EmitFlowControlERKNS0_7GcnInstE"
+        },
+        {
+          "address": "0xa4500",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader3Gcn10TranslatorC2ERNS_4InfoERKNS_11RuntimeInfoERKNS_7ProfileE"
+        },
+        {
+          "address": "0xa4520",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader3Gcn10Translator16EmitVectorMemoryERKNS0_7GcnInstE"
+        },
+        {
+          "address": "0xa4540",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader3Gcn10Translator16EmitScalarMemoryERKNS0_7GcnInstE"
+        },
+        {
+          "address": "0xa4560",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader3Gcn10Translator13EmitVectorAluERKNS0_7GcnInstE"
+        },
+        {
+          "address": "0xa4580",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader3Gcn10Translator13EmitDataShareERKNS0_7GcnInstE"
+        },
+        {
+          "address": "0xa45a0",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader2IR4InstC2ENS0_6OpcodeEj"
+        },
+        {
+          "address": "0xa45c0",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader2IR9PostOrderERKNS0_18AbstractSyntaxNodeE"
+        },
+        {
+          "address": "0xa45e0",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader2IR6NameOfB5cxx11ENS0_4TypeE"
+        },
+        {
+          "address": "0xa4600",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader2IR11DumpProgramERKNS0_7ProgramERKNS_4InfoERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE"
+        },
+        {
+          "address": "0xa4620",
+          "symbol": "_GLOBAL__sub_I__ZNK6Shader2IR9IREmitter4Imm1Eb"
+        },
+        {
+          "address": "0xa4640",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader2IR6NameOfB5cxx11ENS0_5PatchE"
+        },
+        {
+          "address": "0xa4660",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader2IR11DumpASLNodeB5cxx11ERKNS0_18AbstractSyntaxNodeERKSt3mapIPKNS0_5BlockEmSt4lessIS7_ESaISt4pairIKS7_mEEERKS4_IPKNS0_4InstEmS8_ISJ_ESaISA_IKSJ_mEEE"
+        },
+        {
+          "address": "0xa4680",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader2IR5BlockC2ERN6Common10ObjectPoolINS0_4InstEEE"
+        },
+        {
+          "address": "0xa46a0",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader2IR5ValueC2EPNS0_4InstE"
+        },
+        {
+          "address": "0xa46c0",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader2IR6NameOfENS0_6OpcodeE"
+        },
+        {
+          "address": "0xa46e0",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader2IR6NameOfB5cxx11ENS0_9AttributeE"
+        },
+        {
+          "address": "0xa4700",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader3Gcn17InstructionFormatENS0_12InstEncodingEj"
+        },
+        {
+          "address": "0xa4720",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader15ParseCopyShaderESt4spanIKjLm18446744073709551615EE"
+        },
+        {
+          "address": "0xa4740",
+          "symbol": "_GLOBAL__sub_I__ZNK6Shader3Gcn7GcnInst12BranchTargetEj"
+        },
+        {
+          "address": "0xa4760",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader3Gcn8BuildASLERN6Common10ObjectPoolINS_2IR4InstEEERNS2_INS3_5BlockEEERNS0_3CFGERNS_4InfoERKNS_11RuntimeInfoERKNS_7ProfileE"
+        },
+        {
+          "address": "0xa4780",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader3Gcn18GetFetchShaderCodeERKNS_4InfoEj"
+        },
+        {
+          "address": "0xa47a0",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader3Gcn3CFGC2ERN6Common10ObjectPoolINS0_5BlockEEESt4spanIKNS0_7GcnInstELm18446744073709551615EE"
+        },
+        {
+          "address": "0xa47c0",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader3Gcn22GetInstructionEncodingEj"
+        },
+        {
+          "address": "0xa47e0",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader14GenerateBlocksERKSt6vectorINS_2IR18AbstractSyntaxNodeESaIS2_EE"
+        },
+        {
+          "address": "0xa4800",
+          "symbol": "_GLOBAL__sub_I__ZN9VideoCore11BufferCacheC2ERKN6Vulkan8InstanceERNS1_9SchedulerEPN6AmdGpu9LiverpoolERNS_12TextureCacheERNS_11PageManagerE"
+        },
+        {
+          "address": "0xa49c0",
+          "symbol": "_GLOBAL__sub_I__ZN9VideoCore12FaultManagerC2ERKN6Vulkan8InstanceERNS1_9SchedulerERNS_11BufferCacheEjm"
+        },
+        {
+          "address": "0xa4a60",
+          "symbol": "_GLOBAL__sub_I_t196_init"
+        },
+        {
+          "address": "0xa4ae0",
+          "symbol": "_GLOBAL__sub_I__ZN6AmdGpu4Regs11SetDefaultsEv"
+        },
+        {
+          "address": "0xa4b00",
+          "symbol": "_GLOBAL__sub_I_t419_eop_finishes"
+        },
+        {
+          "address": "0xa4be0",
+          "symbol": "_GLOBAL__sub_I__ZN6AmdGpu6NameOfENS_8TileModeE"
+        },
+        {
+          "address": "0xa4c00",
+          "symbol": "_GLOBAL__sub_I__ZN6AmdGpu6NameOfENS_10DataFormatE"
+        },
+        {
+          "address": "0xa4c20",
+          "symbol": "_GLOBAL__sub_I__ZN6Vulkan15ComputePipelineC2ERKNS_8InstanceERNS_9SchedulerERNS_14DescriptorHeapERKN6Shader7ProfileEN2vk13PipelineCacheENS_18ComputePipelineKeyERKNS8_4InfoENSC_12ShaderModuleERNS0_20SerializationSupportEb"
+        },
+        {
+          "address": "0xa4c40",
+          "symbol": "_GLOBAL__sub_I__ZN6Vulkan13CreateSurfaceEN2vk8InstanceERKN8Frontend9WindowSDLE"
+        },
+        {
+          "address": "0xa4c60",
+          "symbol": "_GLOBAL__sub_I__ZN6Vulkan9SwapchainC2ERKNS_8InstanceERKN8Frontend9WindowSDLE"
+        },
+        {
+          "address": "0xa4c80",
+          "symbol": "_GLOBAL__sub_I__ZN6Vulkan7CompileESt17basic_string_viewIcSt11char_traitsIcEEN2vk19ShaderStageFlagBitsENS4_6DeviceESt6vectorINSt7__cxx1112basic_stringIcS2_SaIcEEESaISB_EE"
+        },
+        {
+          "address": "0xa4ca0",
+          "symbol": "_GLOBAL__sub_I__ZN6Vulkan15MasterSemaphoreC2ERKNS_8InstanceE"
+        },
+        {
+          "address": "0xa4ce0",
+          "symbol": "_GLOBAL__sub_I__ZN4T48711BeginRenderERN6Vulkan9SchedulerE"
+        },
+        {
+          "address": "0xa4d40",
+          "symbol": "_GLOBAL__sub_I__ZN6Vulkan13LiverpoolToVK9StencilOpEN6AmdGpu11StencilFuncE"
+        },
+        {
+          "address": "0xa4da0",
+          "symbol": "_GLOBAL__sub_I__ZN6Vulkan16GraphicsPipelineC2ERKNS_8InstanceERNS_9SchedulerERNS_14DescriptorHeapERKN6Shader7ProfileERKNS_19GraphicsPipelineKeyEN2vk13PipelineCacheESt4spanIPKNS8_4InfoELm6EESH_IKNS8_11RuntimeInfoELm6EESt8optionalIKNS8_3Gcn15FetchShaderDataEESH_IKNSF_12ShaderModuleELm18446744073709551615EERNS0_20SerializationSupportEb"
+        },
+        {
+          "address": "0xa4dc0",
+          "symbol": "_GLOBAL__sub_I__ZN19VmaBufferImageUsage7UNKNOWNE"
+        },
+        {
+          "address": "0xa4de0",
+          "symbol": "_GLOBAL__sub_I__ZN6Vulkan12ResourcePoolC2EPNS_15MasterSemaphoreEm"
+        },
+        {
+          "address": "0xa4e00",
+          "symbol": "_GLOBAL__sub_I__ZN6Vulkan10RasterizerC2ERKNS_8InstanceERNS_9SchedulerEPN6AmdGpu9LiverpoolE"
+        },
+        {
+          "address": "0xa4ee0",
+          "symbol": "_GLOBAL__sub_I__ZN6Vulkan8InstanceC2Ebb"
+        },
+        {
+          "address": "0xa4f60",
+          "symbol": "_GLOBAL__sub_I__ZN6Vulkan20RegisterPipelineDataERKNS_18ComputePipelineKeyERNS_15ComputePipeline20SerializationSupportE"
+        },
+        {
+          "address": "0xa4f80",
+          "symbol": "_GLOBAL__sub_I__ZN6Vulkan16ExecuteShaderHLEERKN6Shader4InfoERKN6AmdGpu4RegsERKNS4_14ComputeProgramERNS_10RasterizerE"
+        },
+        {
+          "address": "0xa5060",
+          "symbol": "_GLOBAL__sub_I__ZN6Vulkan8PipelineC2ERKNS_8InstanceERNS_9SchedulerERNS_14DescriptorHeapERKN6Shader7ProfileEN2vk13PipelineCacheEb"
+        },
+        {
+          "address": "0xa50a0",
+          "symbol": "_GLOBAL__sub_I__ZN6Vulkan13PipelineCache16BuildRuntimeInfoEN6Shader5StageENS1_12LogicalStageE"
+        },
+        {
+          "address": "0xa50c0",
+          "symbol": "_GLOBAL__sub_I__ZN9VideoCore11TileManagerC2ERKN6Vulkan8InstanceERNS1_9SchedulerERNS_12StreamBufferE"
+        },
+        {
+          "address": "0xa50e0",
+          "symbol": "_GLOBAL__sub_I_t450_gpu_dirty_marks"
+        },
+        {
+          "address": "0xa5200",
+          "symbol": "_GLOBAL__sub_I__ZN9VideoCore10BlitHelperC2ERKN6Vulkan8InstanceERNS1_9SchedulerE"
+        },
+        {
+          "address": "0xa5220",
+          "symbol": "_GLOBAL__sub_I__ZN9VideoCore20ConvertImageViewTypeEN6AmdGpu9ImageTypeE"
+        },
+        {
+          "address": "0xa5260",
+          "symbol": "_GLOBAL__sub_I__ZN9VideoCore9ImageInfoC2ERKN9Libraries8VideoOut20BufferAttributeGroupEm"
+        },
+        {
+          "address": "0xa5280",
+          "symbol": "_GLOBAL__sub_I__ZN9VideoCore24IsVulkanFormatCompatibleEN2vk6FormatES1_"
+        },
+        {
+          "address": "0xa5600",
+          "symbol": "_GLOBAL__sub_I__ZN9VideoCore7SamplerC2ERKN6Vulkan8InstanceERKN6AmdGpu7SamplerENS5_17BorderColorBufferE"
+        },
+        {
+          "address": "0xa5620",
+          "symbol": "_GLOBAL__sub_I__ZN9VideoCore5Image16global_image_uidE"
+        },
+        {
+          "address": "0xa5660",
+          "symbol": "_GLOBAL__sub_I__ZN7Storage9ProcessIOERKSt10stop_token"
+        },
+        {
+          "address": "0xa5800",
+          "symbol": "_GLOBAL__sub_I_lift_abnormal_exit_capture"
+        },
+        {
+          "address": "0xa5840",
+          "symbol": "_GLOBAL__sub_I_nvkcl.cpp"
+        },
+        {
+          "address": "0xa5880",
+          "symbol": "_GLOBAL__sub_I_eh_alloc.cc"
+        },
+        {
+          "address": "0xa5a80",
+          "symbol": "_GLOBAL__sub_I_eh_globals.cc"
+        },
+        {
+          "address": "0xa5ac0",
+          "symbol": "_GLOBAL__sub_I_cxx11_locale_inst.cc"
+        },
+        {
+          "address": "0xa5b80",
+          "symbol": "_GLOBAL__sub_I_cxx11_wlocale_inst.cc"
+        },
+        {
+          "address": "0xa5c40",
+          "symbol": "_GLOBAL__sub_I_locale_inst.cc"
+        },
+        {
+          "address": "0xa5d40",
+          "symbol": "_GLOBAL__sub_I_mutex.cc"
+        },
+        {
+          "address": "0xa5d60",
+          "symbol": "_GLOBAL__sub_I_wlocale_inst.cc"
+        }
+      ],
+      ".fini_array": [
+        {
+          "address": "0xa2120",
+          "symbol": "mi_process_detach"
+        },
+        {
+          "address": "0xa5e80",
+          "symbol": "__do_global_dtors_aux"
+        },
+        {
+          "address": "0x9c500",
+          "symbol": "_GLOBAL__sub_D__ZN9Libraries7Audio3d23sceAudio3dAudioOutCloseEi"
+        },
+        {
+          "address": "0x9c540",
+          "symbol": "_GLOBAL__sub_D__ZN3PSF4OpenERKSt6vectorIhSaIhEE"
+        },
+        {
+          "address": "0x9c560",
+          "symbol": "_GLOBAL__sub_D_doc.cpp"
+        },
+        {
+          "address": "0x9c6a0",
+          "symbol": "_GLOBAL__sub_D_Scan.cpp"
+        },
+        {
+          "address": "0x9c760",
+          "symbol": "_GLOBAL__sub_D_t488_present_requires_finish"
+        },
+        {
+          "address": "0x9cb00",
+          "symbol": "_GLOBAL__sub_D_base_sink.cpp"
+        },
+        {
+          "address": "0x9cb80",
+          "symbol": "_GLOBAL__sub_D_rotating_file_sink.cpp"
+        },
+        {
+          "address": "0x9cc00",
+          "symbol": "_GLOBAL__sub_D_ansicolor_sink.cpp"
+        },
+        {
+          "address": "0x9cc80",
+          "symbol": "_GLOBAL__sub_D__ZN6spdlog5sinks10async_sinkC2ENS1_6configE"
+        },
+        {
+          "address": "0x9cd00",
+          "symbol": "_GLOBAL__sub_D_stdout_sinks.cpp"
+        },
+        {
+          "address": "0x9cd80",
+          "symbol": "_GLOBAL__sub_D_basic_file_sink.cpp"
+        },
+        {
+          "address": "0x9ce00",
+          "symbol": "_GLOBAL__sub_D__ZN6spdlog7details2os6removeERKNSt10filesystem7__cxx114pathE"
+        },
+        {
+          "address": "0x9ce80",
+          "symbol": "_GLOBAL__sub_D__ZN6spdlog7details7log_msgC2ENSt6chrono10time_pointINS2_3_V212system_clockENS2_8durationIlSt5ratioILl1ELl1000000000EEEEEERKNS_10source_locESt17basic_string_viewIcSt11char_traitsIcEENS_5levelESH_"
+        },
+        {
+          "address": "0x9cf00",
+          "symbol": "_GLOBAL__sub_D__ZN6spdlog7details10err_helperC2ERKS1_"
+        },
+        {
+          "address": "0x9cf80",
+          "symbol": "_GLOBAL__sub_D__ZN6spdlog7details2os3nowEv"
+        },
+        {
+          "address": "0x9d000",
+          "symbol": "_GLOBAL__sub_D__ZN6spdlog7details13async_log_msgC2ENS1_4typeE"
+        },
+        {
+          "address": "0x9d080",
+          "symbol": "_GLOBAL__sub_D__ZN6spdlog7details11file_helperC2ENS_19file_event_handlersE"
+        },
+        {
+          "address": "0x9d100",
+          "symbol": "_GLOBAL__sub_D__ZN6spdlog6loggerC2ERKS0_"
+        },
+        {
+          "address": "0x9d180",
+          "symbol": "_GLOBAL__sub_D__ZN6spdlog14level_from_strERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE"
+        },
+        {
+          "address": "0x9d200",
+          "symbol": "_GLOBAL__sub_D__ZN6spdlog17pattern_formatterC2ENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS_17pattern_time_typeES6_St13unordered_mapIcSt10unique_ptrINS_21custom_flag_formatterESt14default_deleteISA_EESt4hashIcESt8equal_toIcESaISt4pairIKcSD_EEE"
+        },
+        {
+          "address": "0x9d280",
+          "symbol": "_GLOBAL__sub_D__ZN6spdlog13global_loggerEv"
+        },
+        {
+          "address": "0x9d300",
+          "symbol": "_GLOBAL__sub_D__ZN6Common8SpinLock4lockEv"
+        },
+        {
+          "address": "0x9d380",
+          "symbol": "_GLOBAL__sub_D__ZN11NumberUtils9Uf11ToF32Et"
+        },
+        {
+          "address": "0x9d400",
+          "symbol": "_GLOBAL__sub_D__ZN6Common6Detail17g_recursive_locksE"
+        },
+        {
+          "address": "0x9d480",
+          "symbol": "_GLOBAL__sub_D__ZN6Common2FS6IOFileC2Ev"
+        },
+        {
+          "address": "0x9d500",
+          "symbol": "_GLOBAL__sub_D_XXH_versionNumber"
+        },
+        {
+          "address": "0x9d640",
+          "symbol": "_GLOBAL__sub_D__ZN5Sirit6Module16OpControlBarrierENS_2IdES1_S1_"
+        },
+        {
+          "address": "0x9d6c0",
+          "symbol": "_GLOBAL__sub_D__ZN5Sirit6Module5OpPhiENS_2IdESt4spanIKS1_Lm18446744073709551615EE"
+        },
+        {
+          "address": "0x9d740",
+          "symbol": "_GLOBAL__sub_D__ZN5Sirit6Module8TypeVoidEv"
+        },
+        {
+          "address": "0x9d7c0",
+          "symbol": "_GLOBAL__sub_D__ZN5Sirit6Module7OpUndefENS_2IdE"
+        },
+        {
+          "address": "0x9d840",
+          "symbol": "_GLOBAL__sub_D__ZN5Sirit6Module19OpSubgroupBallotKHRENS_2IdES1_"
+        },
+        {
+          "address": "0x9d8c0",
+          "symbol": "_GLOBAL__sub_D__ZN5Sirit6Module10OpFunctionENS_2IdEN3spv19FunctionControlMaskES1_"
+        },
+        {
+          "address": "0x9d940",
+          "symbol": "_GLOBAL__sub_D__ZN5Sirit6Module8DecorateENS_2IdEN3spv10DecorationESt4spanIKSt7variantIJjmilfdEELm18446744073709551615EE"
+        },
+        {
+          "address": "0x9d9c0",
+          "symbol": "_GLOBAL__sub_D__ZN5Sirit6Module19OpImageTexelPointerENS_2IdES1_S1_S1_"
+        },
+        {
+          "address": "0x9da40",
+          "symbol": "_GLOBAL__sub_D__ZN5Sirit6Module12ConstantTrueENS_2IdE"
+        },
+        {
+          "address": "0x9dac0",
+          "symbol": "_GLOBAL__sub_D__ZN5Sirit6Module12OpAtomicLoadENS_2IdES1_S1_S1_"
+        },
+        {
+          "address": "0x9db40",
+          "symbol": "_GLOBAL__sub_D__ZN5Sirit6Module6OpDPdxENS_2IdES1_"
+        },
+        {
+          "address": "0x9dbc0",
+          "symbol": "_GLOBAL__sub_D__ZN5Sirit6Module19OpShiftRightLogicalENS_2IdES1_S1_"
+        },
+        {
+          "address": "0x9dc40",
+          "symbol": "_GLOBAL__sub_D__ZN5Sirit6Module4NameENS_2IdESt17basic_string_viewIcSt11char_traitsIcEE"
+        },
+        {
+          "address": "0x9dcc0",
+          "symbol": "_GLOBAL__sub_D__ZN5Sirit6Module9OpExtInstENS_2IdES1_jSt4spanIKS1_Lm18446744073709551615EE"
+        },
+        {
+          "address": "0x9dd40",
+          "symbol": "_GLOBAL__sub_D__ZN5Sirit6Module5OpAnyENS_2IdES1_"
+        },
+        {
+          "address": "0x9ddc0",
+          "symbol": "_GLOBAL__sub_D__ZN5Sirit6Module9OpSNegateENS_2IdES1_"
+        },
+        {
+          "address": "0x9de40",
+          "symbol": "_GLOBAL__sub_D__ZN5Sirit6Module13OpConvertFToUENS_2IdES1_"
+        },
+        {
+          "address": "0x9dec0",
+          "symbol": "_GLOBAL__sub_D__ZN5Sirit6Module24OpImageSampleImplicitLodENS_2IdES1_S1_St8optionalIN3spv17ImageOperandsMaskEESt4spanIKS1_Lm18446744073709551615EE"
+        },
+        {
+          "address": "0x9df40",
+          "symbol": "_GLOBAL__sub_D_stream.cpp"
+        },
+        {
+          "address": "0x9dfc0",
+          "symbol": "_GLOBAL__sub_D__ZN5Sirit6ModuleC2Ej"
+        },
+        {
+          "address": "0x9e040",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader7Backend5SPIRV10EmitIAdd32ERNS1_11EmitContextEPNS_2IR4InstEN5Sirit2IdES8_"
+        },
+        {
+          "address": "0x9e0c0",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader7Backend5SPIRV12EmitPrologueERNS1_11EmitContextE"
+        },
+        {
+          "address": "0x9e140",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader7Backend5SPIRV12EmitSelectU1ERNS1_11EmitContextEN5Sirit2IdES5_S5_"
+        },
+        {
+          "address": "0x9e1c0",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader7Backend5SPIRV17EmitBitCastU16F16ERNS1_11EmitContextEN5Sirit2IdE"
+        },
+        {
+          "address": "0x9e240",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader7Backend5SPIRV17EmitLoadSharedU16ERNS1_11EmitContextEN5Sirit2IdE"
+        },
+        {
+          "address": "0x9e2c0",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader7Backend5SPIRV11EmitContextC2ERKNS_7ProfileERKNS_11RuntimeInfoERNS_4InfoERNS0_8BindingsE"
+        },
+        {
+          "address": "0x9e360",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader7Backend5SPIRV11EmitBarrierERNS1_11EmitContextE"
+        },
+        {
+          "address": "0x9e3e0",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader7Backend5SPIRV8DecorateERNS1_11EmitContextEPNS_2IR4InstEN5Sirit2IdE"
+        },
+        {
+          "address": "0x9e460",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader7Backend5SPIRV22EmitAuxilaryTessShaderENS1_13AuxShaderTypeERKNS_19FragmentRuntimeInfoE"
+        },
+        {
+          "address": "0x9e4e0",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader7Backend5SPIRV15EmitGetUserDataERNS1_11EmitContextENS_2IR9ScalarRegE"
+        },
+        {
+          "address": "0x9e560",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader7Backend5SPIRV13EmitLogicalOrERNS1_11EmitContextEN5Sirit2IdES5_"
+        },
+        {
+          "address": "0x9e5e0",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader7Backend5SPIRV9EmitSPIRVERKNS_7ProfileERKNS_11RuntimeInfoERKNS_2IR7ProgramERNS0_8BindingsE"
+        },
+        {
+          "address": "0x9e660",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader7Backend5SPIRV17EmitConvertS16F32ERNS1_11EmitContextEN5Sirit2IdE"
+        },
+        {
+          "address": "0x9e6e0",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader7Backend5SPIRV11EmitUndefU1ERNS1_11EmitContextE"
+        },
+        {
+          "address": "0x9e760",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader7Backend5SPIRV22EmitSharedAtomicIAdd32ERNS1_11EmitContextEN5Sirit2IdES5_"
+        },
+        {
+          "address": "0x9e7e0",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader7Backend5SPIRV18EmitImageSampleRawERNS1_11EmitContextEPNS_2IR4InstEjN5Sirit2IdES8_S8_S8_"
+        },
+        {
+          "address": "0x9e860",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader7Backend5SPIRV27EmitCompositeConstructU32x2ERNS1_11EmitContextEPNS_2IR4InstEN5Sirit2IdES8_"
+        },
+        {
+          "address": "0x9e8e0",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader7Backend5SPIRV13SubgroupScopeERNS1_11EmitContextE"
+        },
+        {
+          "address": "0x9e960",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader7Backend5SPIRV25EmitDiscardFragmentShaderESt5arrayIS2_INS_6OutputELm4EELm3EE"
+        },
+        {
+          "address": "0x9e9e0",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader12Optimization26CalculateSharedMemoryTypesERNS_2IR7ProgramE"
+        },
+        {
+          "address": "0x9ea60",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader12Optimization19TryDisableAnisoLod0EPKNS_2IR4InstE"
+        },
+        {
+          "address": "0x9eae0",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader12Optimization27FlattenExtendedUserdataPassERNS_2IR7ProgramE"
+        },
+        {
+          "address": "0x9eb60",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader28InjectClipDistanceAttributesERNS_2IR7ProgramERNS_11RuntimeInfoE"
+        },
+        {
+          "address": "0x9ebe0",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader12Optimization22LowerBufferFormatToRawERNS_2IR7ProgramE"
+        },
+        {
+          "address": "0x9ec60",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader12Optimization23ReadLaneEliminationPassERNS_2IR7ProgramE"
+        },
+        {
+          "address": "0x9ece0",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader12Optimization19IdentityRemovalPassERSt6vectorIPNS_2IR5BlockESaIS4_EE"
+        },
+        {
+          "address": "0x9ed60",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader12Optimization14F32ToPackedF64ERNS_2IR9IREmitterERKNS1_5ValueE"
+        },
+        {
+          "address": "0x9ede0",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader12Optimization19LowerUserClipPlanesERNS_2IR7ProgramERKNS_11RuntimeInfoE"
+        },
+        {
+          "address": "0x9ee60",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader12Optimization21RingAccessEliminationERKNS_2IR7ProgramERKNS_11RuntimeInfoE"
+        },
+        {
+          "address": "0x9eee0",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader12Optimization23SharedMemoryBarrierPassERNS_2IR7ProgramERKNS_11RuntimeInfoERKNS_7ProfileE"
+        },
+        {
+          "address": "0x9ef60",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader12Optimization5VisitERNS_4InfoERKNS_2IR4InstE"
+        },
+        {
+          "address": "0x9f000",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader12Optimization19HullShaderTransformERNS_2IR7ProgramERKNS_11RuntimeInfoE"
+        },
+        {
+          "address": "0x9f080",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader12Optimization24FoldCompositeExtractImplENS_2IR5ValueENS1_6OpcodeES3_j"
+        },
+        {
+          "address": "0x9f100",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader12Optimization33CalculateSpecialSharedAtomicTypesERNS_2IR7ProgramE"
+        },
+        {
+          "address": "0x9f180",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader12Optimization23DeadCodeEliminationPassERNS_2IR7ProgramE"
+        },
+        {
+          "address": "0x9f200",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader12Optimization14SsaRewritePassERNS_2IR7ProgramE"
+        },
+        {
+          "address": "0x9f280",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader3Gcn10Translator23EmitVectorInterpolationERKNS0_7GcnInstE"
+        },
+        {
+          "address": "0x9f300",
+          "symbol": "_GLOBAL__sub_D_t462_abi_export"
+        },
+        {
+          "address": "0x9f380",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader3Gcn10Translator13EmitScalarAluERKNS0_7GcnInstE"
+        },
+        {
+          "address": "0x9f400",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader3Gcn10Translator15EmitFlowControlERKNS0_7GcnInstE"
+        },
+        {
+          "address": "0x9f480",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader3Gcn10TranslatorC2ERNS_4InfoERKNS_11RuntimeInfoERKNS_7ProfileE"
+        },
+        {
+          "address": "0x9f500",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader3Gcn10Translator16EmitVectorMemoryERKNS0_7GcnInstE"
+        },
+        {
+          "address": "0x9f580",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader3Gcn10Translator16EmitScalarMemoryERKNS0_7GcnInstE"
+        },
+        {
+          "address": "0x9f600",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader3Gcn10Translator13EmitVectorAluERKNS0_7GcnInstE"
+        },
+        {
+          "address": "0x9f680",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader3Gcn10Translator13EmitDataShareERKNS0_7GcnInstE"
+        },
+        {
+          "address": "0x9f700",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader2IR4InstC2ENS0_6OpcodeEj"
+        },
+        {
+          "address": "0x9f780",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader2IR9PostOrderERKNS0_18AbstractSyntaxNodeE"
+        },
+        {
+          "address": "0x9f800",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader2IR6NameOfB5cxx11ENS0_4TypeE"
+        },
+        {
+          "address": "0x9f880",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader2IR11DumpProgramERKNS0_7ProgramERKNS_4InfoERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE"
+        },
+        {
+          "address": "0x9f900",
+          "symbol": "_GLOBAL__sub_D__ZNK6Shader2IR9IREmitter4Imm1Eb"
+        },
+        {
+          "address": "0x9f980",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader2IR6NameOfB5cxx11ENS0_5PatchE"
+        },
+        {
+          "address": "0x9fa00",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader2IR11DumpASLNodeB5cxx11ERKNS0_18AbstractSyntaxNodeERKSt3mapIPKNS0_5BlockEmSt4lessIS7_ESaISt4pairIKS7_mEEERKS4_IPKNS0_4InstEmS8_ISJ_ESaISA_IKSJ_mEEE"
+        },
+        {
+          "address": "0x9fa80",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader2IR5BlockC2ERN6Common10ObjectPoolINS0_4InstEEE"
+        },
+        {
+          "address": "0x9fb00",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader2IR5ValueC2EPNS0_4InstE"
+        },
+        {
+          "address": "0x9fb80",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader2IR6NameOfENS0_6OpcodeE"
+        },
+        {
+          "address": "0x9fc00",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader2IR6NameOfB5cxx11ENS0_9AttributeE"
+        },
+        {
+          "address": "0x9fc80",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader3Gcn17InstructionFormatENS0_12InstEncodingEj"
+        },
+        {
+          "address": "0x9fd00",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader15ParseCopyShaderESt4spanIKjLm18446744073709551615EE"
+        },
+        {
+          "address": "0x9fd80",
+          "symbol": "_GLOBAL__sub_D__ZNK6Shader3Gcn7GcnInst12BranchTargetEj"
+        },
+        {
+          "address": "0x9fe00",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader3Gcn8BuildASLERN6Common10ObjectPoolINS_2IR4InstEEERNS2_INS3_5BlockEEERNS0_3CFGERNS_4InfoERKNS_11RuntimeInfoERKNS_7ProfileE"
+        },
+        {
+          "address": "0x9fe80",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader3Gcn18GetFetchShaderCodeERKNS_4InfoEj"
+        },
+        {
+          "address": "0x9ff00",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader3Gcn3CFGC2ERN6Common10ObjectPoolINS0_5BlockEEESt4spanIKNS0_7GcnInstELm18446744073709551615EE"
+        },
+        {
+          "address": "0x9ff80",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader3Gcn22GetInstructionEncodingEj"
+        },
+        {
+          "address": "0xa0000",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader14GenerateBlocksERKSt6vectorINS_2IR18AbstractSyntaxNodeESaIS2_EE"
+        },
+        {
+          "address": "0xa0080",
+          "symbol": "_GLOBAL__sub_D__ZN9VideoCore11BufferCacheC2ERKN6Vulkan8InstanceERNS1_9SchedulerEPN6AmdGpu9LiverpoolERNS_12TextureCacheERNS_11PageManagerE"
+        },
+        {
+          "address": "0xa0340",
+          "symbol": "_GLOBAL__sub_D__ZN9VideoCore12FaultManagerC2ERKN6Vulkan8InstanceERNS1_9SchedulerERNS_11BufferCacheEjm"
+        },
+        {
+          "address": "0xa03e0",
+          "symbol": "_GLOBAL__sub_D_t196_init"
+        },
+        {
+          "address": "0xa0540",
+          "symbol": "_GLOBAL__sub_D__ZN6AmdGpu4Regs11SetDefaultsEv"
+        },
+        {
+          "address": "0xa05c0",
+          "symbol": "_GLOBAL__sub_D_t419_eop_finishes"
+        },
+        {
+          "address": "0xa0740",
+          "symbol": "_GLOBAL__sub_D__ZN6AmdGpu6NameOfENS_8TileModeE"
+        },
+        {
+          "address": "0xa07c0",
+          "symbol": "_GLOBAL__sub_D__ZN6AmdGpu6NameOfENS_10DataFormatE"
+        },
+        {
+          "address": "0xa0840",
+          "symbol": "_GLOBAL__sub_D__ZN6Vulkan15ComputePipelineC2ERKNS_8InstanceERNS_9SchedulerERNS_14DescriptorHeapERKN6Shader7ProfileEN2vk13PipelineCacheENS_18ComputePipelineKeyERKNS8_4InfoENSC_12ShaderModuleERNS0_20SerializationSupportEb"
+        },
+        {
+          "address": "0xa08c0",
+          "symbol": "_GLOBAL__sub_D__ZN6Vulkan13CreateSurfaceEN2vk8InstanceERKN8Frontend9WindowSDLE"
+        },
+        {
+          "address": "0xa0940",
+          "symbol": "_GLOBAL__sub_D__ZN6Vulkan9SwapchainC2ERKNS_8InstanceERKN8Frontend9WindowSDLE"
+        },
+        {
+          "address": "0xa09c0",
+          "symbol": "_GLOBAL__sub_D__ZN6Vulkan7CompileESt17basic_string_viewIcSt11char_traitsIcEEN2vk19ShaderStageFlagBitsENS4_6DeviceESt6vectorINSt7__cxx1112basic_stringIcS2_SaIcEEESaISB_EE"
+        },
+        {
+          "address": "0xa0a40",
+          "symbol": "_GLOBAL__sub_D__ZN6Vulkan15MasterSemaphoreC2ERKNS_8InstanceE"
+        },
+        {
+          "address": "0xa0ac0",
+          "symbol": "_GLOBAL__sub_D__ZN4T48711BeginRenderERN6Vulkan9SchedulerE"
+        },
+        {
+          "address": "0xa0c00",
+          "symbol": "_GLOBAL__sub_D__ZN6Vulkan13LiverpoolToVK9StencilOpEN6AmdGpu11StencilFuncE"
+        },
+        {
+          "address": "0xa0c80",
+          "symbol": "_GLOBAL__sub_D__ZN6Vulkan16GraphicsPipelineC2ERKNS_8InstanceERNS_9SchedulerERNS_14DescriptorHeapERKN6Shader7ProfileERKNS_19GraphicsPipelineKeyEN2vk13PipelineCacheESt4spanIPKNS8_4InfoELm6EESH_IKNS8_11RuntimeInfoELm6EESt8optionalIKNS8_3Gcn15FetchShaderDataEESH_IKNSF_12ShaderModuleELm18446744073709551615EERNS0_20SerializationSupportEb"
+        },
+        {
+          "address": "0xa0d00",
+          "symbol": "_GLOBAL__sub_D__ZN19VmaBufferImageUsage7UNKNOWNE"
+        },
+        {
+          "address": "0xa0d80",
+          "symbol": "_GLOBAL__sub_D__ZN6Vulkan12ResourcePoolC2EPNS_15MasterSemaphoreEm"
+        },
+        {
+          "address": "0xa0e00",
+          "symbol": "_GLOBAL__sub_D__ZN6Vulkan10RasterizerC2ERKNS_8InstanceERNS_9SchedulerEPN6AmdGpu9LiverpoolE"
+        },
+        {
+          "address": "0xa0f60",
+          "symbol": "_GLOBAL__sub_D__ZN6Vulkan8InstanceC2Ebb"
+        },
+        {
+          "address": "0xa1080",
+          "symbol": "_GLOBAL__sub_D__ZN6Vulkan20RegisterPipelineDataERKNS_18ComputePipelineKeyERNS_15ComputePipeline20SerializationSupportE"
+        },
+        {
+          "address": "0xa11c0",
+          "symbol": "_GLOBAL__sub_D__ZN6Vulkan16ExecuteShaderHLEERKN6Shader4InfoERKN6AmdGpu4RegsERKNS4_14ComputeProgramERNS_10RasterizerE"
+        },
+        {
+          "address": "0xa12e0",
+          "symbol": "_GLOBAL__sub_D__ZN6Vulkan8PipelineC2ERKNS_8InstanceERNS_9SchedulerERNS_14DescriptorHeapERKN6Shader7ProfileEN2vk13PipelineCacheEb"
+        },
+        {
+          "address": "0xa1360",
+          "symbol": "_GLOBAL__sub_D__ZN6Vulkan13PipelineCache16BuildRuntimeInfoEN6Shader5StageENS1_12LogicalStageE"
+        },
+        {
+          "address": "0xa14a0",
+          "symbol": "_GLOBAL__sub_D__ZN9VideoCore11TileManagerC2ERKN6Vulkan8InstanceERNS1_9SchedulerERNS_12StreamBufferE"
+        },
+        {
+          "address": "0xa1520",
+          "symbol": "_GLOBAL__sub_D_t450_gpu_dirty_marks"
+        },
+        {
+          "address": "0xa1700",
+          "symbol": "_GLOBAL__sub_D__ZN9VideoCore10BlitHelperC2ERKN6Vulkan8InstanceERNS1_9SchedulerE"
+        },
+        {
+          "address": "0xa1780",
+          "symbol": "_GLOBAL__sub_D__ZN9VideoCore20ConvertImageViewTypeEN6AmdGpu9ImageTypeE"
+        },
+        {
+          "address": "0xa1800",
+          "symbol": "_GLOBAL__sub_D__ZN9VideoCore9ImageInfoC2ERKN9Libraries8VideoOut20BufferAttributeGroupEm"
+        },
+        {
+          "address": "0xa1880",
+          "symbol": "_GLOBAL__sub_D__ZN9VideoCore24IsVulkanFormatCompatibleEN2vk6FormatES1_"
+        },
+        {
+          "address": "0xa1900",
+          "symbol": "_GLOBAL__sub_D__ZN9VideoCore7SamplerC2ERKN6Vulkan8InstanceERKN6AmdGpu7SamplerENS5_17BorderColorBufferE"
+        },
+        {
+          "address": "0xa1980",
+          "symbol": "_GLOBAL__sub_D__ZN9VideoCore5Image16global_image_uidE"
+        },
+        {
+          "address": "0xa1a00",
+          "symbol": "_GLOBAL__sub_D__ZN9VideoCore11PageManagerC2EPN6Vulkan10RasterizerE"
+        },
+        {
+          "address": "0xa1a80",
+          "symbol": "_GLOBAL__sub_D__ZN7Storage9ProcessIOERKSt10stop_token"
+        },
+        {
+          "address": "0xa1f80",
+          "symbol": "_GLOBAL__sub_D_t8_diag_reset"
+        },
+        {
+          "address": "0xa2000",
+          "symbol": "_GLOBAL__sub_D_lift_abnormal_exit_capture"
+        },
+        {
+          "address": "0xa2080",
+          "symbol": "_GLOBAL__sub_D_nvkcl.cpp"
+        },
+        {
+          "address": "0xa20a0",
+          "symbol": "_GLOBAL__sub_D_eh_alloc.cc"
+        },
+        {
+          "address": "0xa20c0",
+          "symbol": "_GLOBAL__sub_D_eh_globals.cc"
+        },
+        {
+          "address": "0xa2100",
+          "symbol": "_GLOBAL__sub_D_mutex.cc"
+        }
+      ]
+    },
+    "candidate": {
+      ".init_array": [
+        {
+          "address": "0xa5e60",
+          "symbol": "mi_process_attach"
+        },
+        {
+          "address": "0xa5ee0",
+          "symbol": "frame_dummy"
+        },
+        {
+          "address": "0xa2cb0",
+          "symbol": "_GLOBAL__sub_I__ZN3PSF4OpenERKSt6vectorIhSaIhEE"
+        },
+        {
+          "address": "0xa2cc0",
+          "symbol": "_GLOBAL__sub_I_doc.cpp"
+        },
+        {
+          "address": "0xa2e80",
+          "symbol": "_GLOBAL__sub_I_GlslangToSpv.cpp"
+        },
+        {
+          "address": "0xa2ea0",
+          "symbol": "_GLOBAL__sub_I_Scan.cpp"
+        },
+        {
+          "address": "0xa3500",
+          "symbol": "_GLOBAL__sub_I_Initialize.cpp"
+        },
+        {
+          "address": "0xa3a60",
+          "symbol": "_GLOBAL__sub_I_t488_present_requires_finish"
+        },
+        {
+          "address": "0xa3b40",
+          "symbol": "_GLOBAL__sub_I_base_sink.cpp"
+        },
+        {
+          "address": "0xa3b60",
+          "symbol": "_GLOBAL__sub_I_rotating_file_sink.cpp"
+        },
+        {
+          "address": "0xa3b80",
+          "symbol": "_GLOBAL__sub_I_ansicolor_sink.cpp"
+        },
+        {
+          "address": "0xa3ba0",
+          "symbol": "_GLOBAL__sub_I__ZN6spdlog5sinks10async_sinkC2ENS1_6configE"
+        },
+        {
+          "address": "0xa3bc0",
+          "symbol": "_GLOBAL__sub_I_stdout_sinks.cpp"
+        },
+        {
+          "address": "0xa3be0",
+          "symbol": "_GLOBAL__sub_I_basic_file_sink.cpp"
+        },
+        {
+          "address": "0xa3c00",
+          "symbol": "_GLOBAL__sub_I__ZN6spdlog7details2os6removeERKNSt10filesystem7__cxx114pathE"
+        },
+        {
+          "address": "0xa3c20",
+          "symbol": "_GLOBAL__sub_I__ZN6spdlog7details7log_msgC2ENSt6chrono10time_pointINS2_3_V212system_clockENS2_8durationIlSt5ratioILl1ELl1000000000EEEEEERKNS_10source_locESt17basic_string_viewIcSt11char_traitsIcEENS_5levelESH_"
+        },
+        {
+          "address": "0xa3c40",
+          "symbol": "_GLOBAL__sub_I__ZN6spdlog7details10err_helperC2ERKS1_"
+        },
+        {
+          "address": "0xa3c60",
+          "symbol": "_GLOBAL__sub_I__ZN6spdlog7details2os3nowEv"
+        },
+        {
+          "address": "0xa3c80",
+          "symbol": "_GLOBAL__sub_I__ZN6spdlog7details13async_log_msgC2ENS1_4typeE"
+        },
+        {
+          "address": "0xa3ca0",
+          "symbol": "_GLOBAL__sub_I__ZN6spdlog7details11file_helperC2ENS_19file_event_handlersE"
+        },
+        {
+          "address": "0xa3cc0",
+          "symbol": "_GLOBAL__sub_I__ZN6spdlog6loggerC2ERKS0_"
+        },
+        {
+          "address": "0xa3ce0",
+          "symbol": "_GLOBAL__sub_I__ZN6spdlog14level_from_strERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE"
+        },
+        {
+          "address": "0xa3d00",
+          "symbol": "_GLOBAL__sub_I__ZN6spdlog17pattern_formatterC2ENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS_17pattern_time_typeES6_St13unordered_mapIcSt10unique_ptrINS_21custom_flag_formatterESt14default_deleteISA_EESt4hashIcESt8equal_toIcESaISt4pairIKcSD_EEE"
+        },
+        {
+          "address": "0xa3d20",
+          "symbol": "_GLOBAL__sub_I__ZN6spdlog13global_loggerEv"
+        },
+        {
+          "address": "0xa3ec0",
+          "symbol": "_GLOBAL__sub_I__ZN6Common6Detail17g_recursive_locksE"
+        },
+        {
+          "address": "0xa3ee0",
+          "symbol": "_GLOBAL__sub_I__ZN6Common2FS6IOFileC2Ev"
+        },
+        {
+          "address": "0xa3f00",
+          "symbol": "_GLOBAL__sub_I_XXH_versionNumber"
+        },
+        {
+          "address": "0xa3f40",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV10EmitIAdd32ERNS1_11EmitContextEPNS_2IR4InstEN5Sirit2IdES8_"
+        },
+        {
+          "address": "0xa3f60",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV12EmitPrologueERNS1_11EmitContextE"
+        },
+        {
+          "address": "0xa3f80",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV12EmitSelectU1ERNS1_11EmitContextEN5Sirit2IdES5_S5_"
+        },
+        {
+          "address": "0xa3fa0",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV17EmitBitCastU16F16ERNS1_11EmitContextEN5Sirit2IdE"
+        },
+        {
+          "address": "0xa3fc0",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV17EmitLoadSharedU16ERNS1_11EmitContextEN5Sirit2IdE"
+        },
+        {
+          "address": "0xa3fe0",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV11EmitContextC2ERKNS_7ProfileERKNS_11RuntimeInfoERNS_4InfoERNS0_8BindingsE"
+        },
+        {
+          "address": "0xa4060",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV11EmitBarrierERNS1_11EmitContextE"
+        },
+        {
+          "address": "0xa4080",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV8DecorateERNS1_11EmitContextEPNS_2IR4InstEN5Sirit2IdE"
+        },
+        {
+          "address": "0xa40a0",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV22EmitAuxilaryTessShaderENS1_13AuxShaderTypeERKNS_19FragmentRuntimeInfoE"
+        },
+        {
+          "address": "0xa40c0",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV15EmitGetUserDataERNS1_11EmitContextENS_2IR9ScalarRegE"
+        },
+        {
+          "address": "0xa40e0",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV13EmitLogicalOrERNS1_11EmitContextEN5Sirit2IdES5_"
+        },
+        {
+          "address": "0xa4100",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV9EmitSPIRVERKNS_7ProfileERKNS_11RuntimeInfoERKNS_2IR7ProgramERNS0_8BindingsE"
+        },
+        {
+          "address": "0xa4120",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV17EmitConvertS16F32ERNS1_11EmitContextEN5Sirit2IdE"
+        },
+        {
+          "address": "0xa4140",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV11EmitUndefU1ERNS1_11EmitContextE"
+        },
+        {
+          "address": "0xa4160",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV22EmitSharedAtomicIAdd32ERNS1_11EmitContextEN5Sirit2IdES5_"
+        },
+        {
+          "address": "0xa4180",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV18EmitImageSampleRawERNS1_11EmitContextEPNS_2IR4InstEjN5Sirit2IdES8_S8_S8_"
+        },
+        {
+          "address": "0xa41a0",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV27EmitCompositeConstructU32x2ERNS1_11EmitContextEPNS_2IR4InstEN5Sirit2IdES8_"
+        },
+        {
+          "address": "0xa41c0",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV13SubgroupScopeERNS1_11EmitContextE"
+        },
+        {
+          "address": "0xa41e0",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV25EmitDiscardFragmentShaderESt5arrayIS2_INS_6OutputELm4EELm3EE"
+        },
+        {
+          "address": "0xa4200",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader12Optimization26CalculateSharedMemoryTypesERNS_2IR7ProgramE"
+        },
+        {
+          "address": "0xa4220",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader12Optimization19TryDisableAnisoLod0EPKNS_2IR4InstE"
+        },
+        {
+          "address": "0xa4240",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader12Optimization27FlattenExtendedUserdataPassERNS_2IR7ProgramE"
+        },
+        {
+          "address": "0xa4260",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader28InjectClipDistanceAttributesERNS_2IR7ProgramERNS_11RuntimeInfoE"
+        },
+        {
+          "address": "0xa4280",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader12Optimization22LowerBufferFormatToRawERNS_2IR7ProgramE"
+        },
+        {
+          "address": "0xa42a0",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader12Optimization23ReadLaneEliminationPassERNS_2IR7ProgramE"
+        },
+        {
+          "address": "0xa42c0",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader12Optimization19IdentityRemovalPassERSt6vectorIPNS_2IR5BlockESaIS4_EE"
+        },
+        {
+          "address": "0xa42e0",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader12Optimization14F32ToPackedF64ERNS_2IR9IREmitterERKNS1_5ValueE"
+        },
+        {
+          "address": "0xa4300",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader12Optimization19LowerUserClipPlanesERNS_2IR7ProgramERKNS_11RuntimeInfoE"
+        },
+        {
+          "address": "0xa4320",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader12Optimization21RingAccessEliminationERKNS_2IR7ProgramERKNS_11RuntimeInfoE"
+        },
+        {
+          "address": "0xa4340",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader12Optimization23SharedMemoryBarrierPassERNS_2IR7ProgramERKNS_11RuntimeInfoERKNS_7ProfileE"
+        },
+        {
+          "address": "0xa4360",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader12Optimization5VisitERNS_4InfoERKNS_2IR4InstE"
+        },
+        {
+          "address": "0xa43e0",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader12Optimization19HullShaderTransformERNS_2IR7ProgramERKNS_11RuntimeInfoE"
+        },
+        {
+          "address": "0xa4400",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader12Optimization24FoldCompositeExtractImplENS_2IR5ValueENS1_6OpcodeES3_j"
+        },
+        {
+          "address": "0xa4420",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader12Optimization33CalculateSpecialSharedAtomicTypesERNS_2IR7ProgramE"
+        },
+        {
+          "address": "0xa4440",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader12Optimization23DeadCodeEliminationPassERNS_2IR7ProgramE"
+        },
+        {
+          "address": "0xa4460",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader12Optimization14SsaRewritePassERNS_2IR7ProgramE"
+        },
+        {
+          "address": "0xa4480",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader3Gcn10Translator23EmitVectorInterpolationERKNS0_7GcnInstE"
+        },
+        {
+          "address": "0xa44a0",
+          "symbol": "_GLOBAL__sub_I_t462_abi_export"
+        },
+        {
+          "address": "0xa44c0",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader3Gcn10Translator13EmitScalarAluERKNS0_7GcnInstE"
+        },
+        {
+          "address": "0xa44e0",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader3Gcn10Translator15EmitFlowControlERKNS0_7GcnInstE"
+        },
+        {
+          "address": "0xa4500",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader3Gcn10TranslatorC2ERNS_4InfoERKNS_11RuntimeInfoERKNS_7ProfileE"
+        },
+        {
+          "address": "0xa4520",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader3Gcn10Translator16EmitVectorMemoryERKNS0_7GcnInstE"
+        },
+        {
+          "address": "0xa4540",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader3Gcn10Translator16EmitScalarMemoryERKNS0_7GcnInstE"
+        },
+        {
+          "address": "0xa4560",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader3Gcn10Translator13EmitVectorAluERKNS0_7GcnInstE"
+        },
+        {
+          "address": "0xa4580",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader3Gcn10Translator13EmitDataShareERKNS0_7GcnInstE"
+        },
+        {
+          "address": "0xa45a0",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader2IR4InstC2ENS0_6OpcodeEj"
+        },
+        {
+          "address": "0xa45c0",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader2IR9PostOrderERKNS0_18AbstractSyntaxNodeE"
+        },
+        {
+          "address": "0xa45e0",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader2IR6NameOfB5cxx11ENS0_4TypeE"
+        },
+        {
+          "address": "0xa4600",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader2IR11DumpProgramERKNS0_7ProgramERKNS_4InfoERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE"
+        },
+        {
+          "address": "0xa4620",
+          "symbol": "_GLOBAL__sub_I__ZNK6Shader2IR9IREmitter4Imm1Eb"
+        },
+        {
+          "address": "0xa4640",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader2IR6NameOfB5cxx11ENS0_5PatchE"
+        },
+        {
+          "address": "0xa4660",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader2IR11DumpASLNodeB5cxx11ERKNS0_18AbstractSyntaxNodeERKSt3mapIPKNS0_5BlockEmSt4lessIS7_ESaISt4pairIKS7_mEEERKS4_IPKNS0_4InstEmS8_ISJ_ESaISA_IKSJ_mEEE"
+        },
+        {
+          "address": "0xa4680",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader2IR5BlockC2ERN6Common10ObjectPoolINS0_4InstEEE"
+        },
+        {
+          "address": "0xa46a0",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader2IR5ValueC2EPNS0_4InstE"
+        },
+        {
+          "address": "0xa46c0",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader2IR6NameOfENS0_6OpcodeE"
+        },
+        {
+          "address": "0xa46e0",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader2IR6NameOfB5cxx11ENS0_9AttributeE"
+        },
+        {
+          "address": "0xa4700",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader3Gcn17InstructionFormatENS0_12InstEncodingEj"
+        },
+        {
+          "address": "0xa4720",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader15ParseCopyShaderESt4spanIKjLm18446744073709551615EE"
+        },
+        {
+          "address": "0xa4740",
+          "symbol": "_GLOBAL__sub_I__ZNK6Shader3Gcn7GcnInst12BranchTargetEj"
+        },
+        {
+          "address": "0xa4760",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader3Gcn8BuildASLERN6Common10ObjectPoolINS_2IR4InstEEERNS2_INS3_5BlockEEERNS0_3CFGERNS_4InfoERKNS_11RuntimeInfoERKNS_7ProfileE"
+        },
+        {
+          "address": "0xa4780",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader3Gcn18GetFetchShaderCodeERKNS_4InfoEj"
+        },
+        {
+          "address": "0xa47a0",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader3Gcn3CFGC2ERN6Common10ObjectPoolINS0_5BlockEEESt4spanIKNS0_7GcnInstELm18446744073709551615EE"
+        },
+        {
+          "address": "0xa47c0",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader3Gcn22GetInstructionEncodingEj"
+        },
+        {
+          "address": "0xa47e0",
+          "symbol": "_GLOBAL__sub_I__ZN6Shader14GenerateBlocksERKSt6vectorINS_2IR18AbstractSyntaxNodeESaIS2_EE"
+        },
+        {
+          "address": "0xa4800",
+          "symbol": "_GLOBAL__sub_I__ZN9VideoCore11BufferCacheC2ERKN6Vulkan8InstanceERNS1_9SchedulerEPN6AmdGpu9LiverpoolERNS_12TextureCacheERNS_11PageManagerE"
+        },
+        {
+          "address": "0xa49c0",
+          "symbol": "_GLOBAL__sub_I__ZN9VideoCore12FaultManagerC2ERKN6Vulkan8InstanceERNS1_9SchedulerERNS_11BufferCacheEjm"
+        },
+        {
+          "address": "0xa4a60",
+          "symbol": "_GLOBAL__sub_I_t196_init"
+        },
+        {
+          "address": "0xa4ae0",
+          "symbol": "_GLOBAL__sub_I__ZN6AmdGpu4Regs11SetDefaultsEv"
+        },
+        {
+          "address": "0xa4b00",
+          "symbol": "_GLOBAL__sub_I_t419_eop_finishes"
+        },
+        {
+          "address": "0xa4be0",
+          "symbol": "_GLOBAL__sub_I__ZN6AmdGpu6NameOfENS_8TileModeE"
+        },
+        {
+          "address": "0xa4c00",
+          "symbol": "_GLOBAL__sub_I__ZN6AmdGpu6NameOfENS_10DataFormatE"
+        },
+        {
+          "address": "0xa4c20",
+          "symbol": "_GLOBAL__sub_I__ZN6Vulkan15ComputePipelineC2ERKNS_8InstanceERNS_9SchedulerERNS_14DescriptorHeapERKN6Shader7ProfileEN2vk13PipelineCacheENS_18ComputePipelineKeyERKNS8_4InfoENSC_12ShaderModuleERNS0_20SerializationSupportEb"
+        },
+        {
+          "address": "0xa4c40",
+          "symbol": "_GLOBAL__sub_I__ZN6Vulkan13CreateSurfaceEN2vk8InstanceERKN8Frontend9WindowSDLE"
+        },
+        {
+          "address": "0xa4c60",
+          "symbol": "_GLOBAL__sub_I__ZN6Vulkan9SwapchainC2ERKNS_8InstanceERKN8Frontend9WindowSDLE"
+        },
+        {
+          "address": "0xa4c80",
+          "symbol": "_GLOBAL__sub_I__ZN6Vulkan7CompileESt17basic_string_viewIcSt11char_traitsIcEEN2vk19ShaderStageFlagBitsENS4_6DeviceESt6vectorINSt7__cxx1112basic_stringIcS2_SaIcEEESaISB_EE"
+        },
+        {
+          "address": "0xa4ca0",
+          "symbol": "_GLOBAL__sub_I__ZN6Vulkan15MasterSemaphoreC2ERKNS_8InstanceE"
+        },
+        {
+          "address": "0xa4ce0",
+          "symbol": "_GLOBAL__sub_I__ZN4T48711BeginRenderERN6Vulkan9SchedulerE"
+        },
+        {
+          "address": "0xa4d40",
+          "symbol": "_GLOBAL__sub_I__ZN6Vulkan13LiverpoolToVK9StencilOpEN6AmdGpu11StencilFuncE"
+        },
+        {
+          "address": "0xa4da0",
+          "symbol": "_GLOBAL__sub_I__ZN6Vulkan16GraphicsPipelineC2ERKNS_8InstanceERNS_9SchedulerERNS_14DescriptorHeapERKN6Shader7ProfileERKNS_19GraphicsPipelineKeyEN2vk13PipelineCacheESt4spanIPKNS8_4InfoELm6EESH_IKNS8_11RuntimeInfoELm6EESt8optionalIKNS8_3Gcn15FetchShaderDataEESH_IKNSF_12ShaderModuleELm18446744073709551615EERNS0_20SerializationSupportEb"
+        },
+        {
+          "address": "0xa4dc0",
+          "symbol": "_GLOBAL__sub_I__ZN19VmaBufferImageUsage7UNKNOWNE"
+        },
+        {
+          "address": "0xa4de0",
+          "symbol": "_GLOBAL__sub_I__ZN6Vulkan12ResourcePoolC2EPNS_15MasterSemaphoreEm"
+        },
+        {
+          "address": "0xa4e00",
+          "symbol": "_GLOBAL__sub_I__ZN6Vulkan10RasterizerC2ERKNS_8InstanceERNS_9SchedulerEPN6AmdGpu9LiverpoolE"
+        },
+        {
+          "address": "0xa4ee0",
+          "symbol": "_GLOBAL__sub_I__ZN6Vulkan8InstanceC2Ebb"
+        },
+        {
+          "address": "0xa4f60",
+          "symbol": "_GLOBAL__sub_I__ZN6Vulkan20RegisterPipelineDataERKNS_18ComputePipelineKeyERNS_15ComputePipeline20SerializationSupportE"
+        },
+        {
+          "address": "0xa4f80",
+          "symbol": "_GLOBAL__sub_I__ZN6Vulkan16ExecuteShaderHLEERKN6Shader4InfoERKN6AmdGpu4RegsERKNS4_14ComputeProgramERNS_10RasterizerE"
+        },
+        {
+          "address": "0xa5060",
+          "symbol": "_GLOBAL__sub_I__ZN6Vulkan8PipelineC2ERKNS_8InstanceERNS_9SchedulerERNS_14DescriptorHeapERKN6Shader7ProfileEN2vk13PipelineCacheEb"
+        },
+        {
+          "address": "0xa50a0",
+          "symbol": "_GLOBAL__sub_I__ZN6Vulkan13PipelineCache16BuildRuntimeInfoEN6Shader5StageENS1_12LogicalStageE"
+        },
+        {
+          "address": "0xa50c0",
+          "symbol": "_GLOBAL__sub_I__ZN9VideoCore11TileManagerC2ERKN6Vulkan8InstanceERNS1_9SchedulerERNS_12StreamBufferE"
+        },
+        {
+          "address": "0xa50e0",
+          "symbol": "_GLOBAL__sub_I_t450_gpu_dirty_marks"
+        },
+        {
+          "address": "0xa5200",
+          "symbol": "_GLOBAL__sub_I__ZN9VideoCore10BlitHelperC2ERKN6Vulkan8InstanceERNS1_9SchedulerE"
+        },
+        {
+          "address": "0xa5220",
+          "symbol": "_GLOBAL__sub_I__ZN9VideoCore20ConvertImageViewTypeEN6AmdGpu9ImageTypeE"
+        },
+        {
+          "address": "0xa5260",
+          "symbol": "_GLOBAL__sub_I__ZN9VideoCore9ImageInfoC2ERKN9Libraries8VideoOut20BufferAttributeGroupEm"
+        },
+        {
+          "address": "0xa5280",
+          "symbol": "_GLOBAL__sub_I__ZN9VideoCore24IsVulkanFormatCompatibleEN2vk6FormatES1_"
+        },
+        {
+          "address": "0xa5600",
+          "symbol": "_GLOBAL__sub_I__ZN9VideoCore7SamplerC2ERKN6Vulkan8InstanceERKN6AmdGpu7SamplerENS5_17BorderColorBufferE"
+        },
+        {
+          "address": "0xa5620",
+          "symbol": "_GLOBAL__sub_I__ZN9VideoCore5Image16global_image_uidE"
+        },
+        {
+          "address": "0xa5660",
+          "symbol": "_GLOBAL__sub_I__ZN7Storage9ProcessIOERKSt10stop_token"
+        },
+        {
+          "address": "0xa5800",
+          "symbol": "_GLOBAL__sub_I_lift_abnormal_exit_capture"
+        },
+        {
+          "address": "0xa5840",
+          "symbol": "_GLOBAL__sub_I_nvkcl.cpp"
+        },
+        {
+          "address": "0xa5880",
+          "symbol": "_GLOBAL__sub_I_eh_alloc.cc"
+        },
+        {
+          "address": "0xa5a80",
+          "symbol": "_GLOBAL__sub_I_eh_globals.cc"
+        },
+        {
+          "address": "0xa5ac0",
+          "symbol": "_GLOBAL__sub_I_cxx11_locale_inst.cc"
+        },
+        {
+          "address": "0xa5b80",
+          "symbol": "_GLOBAL__sub_I_cxx11_wlocale_inst.cc"
+        },
+        {
+          "address": "0xa5c40",
+          "symbol": "_GLOBAL__sub_I_locale_inst.cc"
+        },
+        {
+          "address": "0xa5d40",
+          "symbol": "_GLOBAL__sub_I_mutex.cc"
+        },
+        {
+          "address": "0xa5d60",
+          "symbol": "_GLOBAL__sub_I_wlocale_inst.cc"
+        }
+      ],
+      ".fini_array": [
+        {
+          "address": "0xa2120",
+          "symbol": "mi_process_detach"
+        },
+        {
+          "address": "0xa5e80",
+          "symbol": "__do_global_dtors_aux"
+        },
+        {
+          "address": "0x9c500",
+          "symbol": "_GLOBAL__sub_D__ZN9Libraries7Audio3d23sceAudio3dAudioOutCloseEi"
+        },
+        {
+          "address": "0x9c540",
+          "symbol": "_GLOBAL__sub_D__ZN3PSF4OpenERKSt6vectorIhSaIhEE"
+        },
+        {
+          "address": "0x9c560",
+          "symbol": "_GLOBAL__sub_D_doc.cpp"
+        },
+        {
+          "address": "0x9c6a0",
+          "symbol": "_GLOBAL__sub_D_Scan.cpp"
+        },
+        {
+          "address": "0x9c760",
+          "symbol": "_GLOBAL__sub_D_t488_present_requires_finish"
+        },
+        {
+          "address": "0x9cb00",
+          "symbol": "_GLOBAL__sub_D_base_sink.cpp"
+        },
+        {
+          "address": "0x9cb80",
+          "symbol": "_GLOBAL__sub_D_rotating_file_sink.cpp"
+        },
+        {
+          "address": "0x9cc00",
+          "symbol": "_GLOBAL__sub_D_ansicolor_sink.cpp"
+        },
+        {
+          "address": "0x9cc80",
+          "symbol": "_GLOBAL__sub_D__ZN6spdlog5sinks10async_sinkC2ENS1_6configE"
+        },
+        {
+          "address": "0x9cd00",
+          "symbol": "_GLOBAL__sub_D_stdout_sinks.cpp"
+        },
+        {
+          "address": "0x9cd80",
+          "symbol": "_GLOBAL__sub_D_basic_file_sink.cpp"
+        },
+        {
+          "address": "0x9ce00",
+          "symbol": "_GLOBAL__sub_D__ZN6spdlog7details2os6removeERKNSt10filesystem7__cxx114pathE"
+        },
+        {
+          "address": "0x9ce80",
+          "symbol": "_GLOBAL__sub_D__ZN6spdlog7details7log_msgC2ENSt6chrono10time_pointINS2_3_V212system_clockENS2_8durationIlSt5ratioILl1ELl1000000000EEEEEERKNS_10source_locESt17basic_string_viewIcSt11char_traitsIcEENS_5levelESH_"
+        },
+        {
+          "address": "0x9cf00",
+          "symbol": "_GLOBAL__sub_D__ZN6spdlog7details10err_helperC2ERKS1_"
+        },
+        {
+          "address": "0x9cf80",
+          "symbol": "_GLOBAL__sub_D__ZN6spdlog7details2os3nowEv"
+        },
+        {
+          "address": "0x9d000",
+          "symbol": "_GLOBAL__sub_D__ZN6spdlog7details13async_log_msgC2ENS1_4typeE"
+        },
+        {
+          "address": "0x9d080",
+          "symbol": "_GLOBAL__sub_D__ZN6spdlog7details11file_helperC2ENS_19file_event_handlersE"
+        },
+        {
+          "address": "0x9d100",
+          "symbol": "_GLOBAL__sub_D__ZN6spdlog6loggerC2ERKS0_"
+        },
+        {
+          "address": "0x9d180",
+          "symbol": "_GLOBAL__sub_D__ZN6spdlog14level_from_strERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE"
+        },
+        {
+          "address": "0x9d200",
+          "symbol": "_GLOBAL__sub_D__ZN6spdlog17pattern_formatterC2ENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS_17pattern_time_typeES6_St13unordered_mapIcSt10unique_ptrINS_21custom_flag_formatterESt14default_deleteISA_EESt4hashIcESt8equal_toIcESaISt4pairIKcSD_EEE"
+        },
+        {
+          "address": "0x9d280",
+          "symbol": "_GLOBAL__sub_D__ZN6spdlog13global_loggerEv"
+        },
+        {
+          "address": "0x9d300",
+          "symbol": "_GLOBAL__sub_D__ZN6Common8SpinLock4lockEv"
+        },
+        {
+          "address": "0x9d380",
+          "symbol": "_GLOBAL__sub_D__ZN11NumberUtils9Uf11ToF32Et"
+        },
+        {
+          "address": "0x9d400",
+          "symbol": "_GLOBAL__sub_D__ZN6Common6Detail17g_recursive_locksE"
+        },
+        {
+          "address": "0x9d480",
+          "symbol": "_GLOBAL__sub_D__ZN6Common2FS6IOFileC2Ev"
+        },
+        {
+          "address": "0x9d500",
+          "symbol": "_GLOBAL__sub_D_XXH_versionNumber"
+        },
+        {
+          "address": "0x9d640",
+          "symbol": "_GLOBAL__sub_D__ZN5Sirit6Module16OpControlBarrierENS_2IdES1_S1_"
+        },
+        {
+          "address": "0x9d6c0",
+          "symbol": "_GLOBAL__sub_D__ZN5Sirit6Module5OpPhiENS_2IdESt4spanIKS1_Lm18446744073709551615EE"
+        },
+        {
+          "address": "0x9d740",
+          "symbol": "_GLOBAL__sub_D__ZN5Sirit6Module8TypeVoidEv"
+        },
+        {
+          "address": "0x9d7c0",
+          "symbol": "_GLOBAL__sub_D__ZN5Sirit6Module7OpUndefENS_2IdE"
+        },
+        {
+          "address": "0x9d840",
+          "symbol": "_GLOBAL__sub_D__ZN5Sirit6Module19OpSubgroupBallotKHRENS_2IdES1_"
+        },
+        {
+          "address": "0x9d8c0",
+          "symbol": "_GLOBAL__sub_D__ZN5Sirit6Module10OpFunctionENS_2IdEN3spv19FunctionControlMaskES1_"
+        },
+        {
+          "address": "0x9d940",
+          "symbol": "_GLOBAL__sub_D__ZN5Sirit6Module8DecorateENS_2IdEN3spv10DecorationESt4spanIKSt7variantIJjmilfdEELm18446744073709551615EE"
+        },
+        {
+          "address": "0x9d9c0",
+          "symbol": "_GLOBAL__sub_D__ZN5Sirit6Module19OpImageTexelPointerENS_2IdES1_S1_S1_"
+        },
+        {
+          "address": "0x9da40",
+          "symbol": "_GLOBAL__sub_D__ZN5Sirit6Module12ConstantTrueENS_2IdE"
+        },
+        {
+          "address": "0x9dac0",
+          "symbol": "_GLOBAL__sub_D__ZN5Sirit6Module12OpAtomicLoadENS_2IdES1_S1_S1_"
+        },
+        {
+          "address": "0x9db40",
+          "symbol": "_GLOBAL__sub_D__ZN5Sirit6Module6OpDPdxENS_2IdES1_"
+        },
+        {
+          "address": "0x9dbc0",
+          "symbol": "_GLOBAL__sub_D__ZN5Sirit6Module19OpShiftRightLogicalENS_2IdES1_S1_"
+        },
+        {
+          "address": "0x9dc40",
+          "symbol": "_GLOBAL__sub_D__ZN5Sirit6Module4NameENS_2IdESt17basic_string_viewIcSt11char_traitsIcEE"
+        },
+        {
+          "address": "0x9dcc0",
+          "symbol": "_GLOBAL__sub_D__ZN5Sirit6Module9OpExtInstENS_2IdES1_jSt4spanIKS1_Lm18446744073709551615EE"
+        },
+        {
+          "address": "0x9dd40",
+          "symbol": "_GLOBAL__sub_D__ZN5Sirit6Module5OpAnyENS_2IdES1_"
+        },
+        {
+          "address": "0x9ddc0",
+          "symbol": "_GLOBAL__sub_D__ZN5Sirit6Module9OpSNegateENS_2IdES1_"
+        },
+        {
+          "address": "0x9de40",
+          "symbol": "_GLOBAL__sub_D__ZN5Sirit6Module13OpConvertFToUENS_2IdES1_"
+        },
+        {
+          "address": "0x9dec0",
+          "symbol": "_GLOBAL__sub_D__ZN5Sirit6Module24OpImageSampleImplicitLodENS_2IdES1_S1_St8optionalIN3spv17ImageOperandsMaskEESt4spanIKS1_Lm18446744073709551615EE"
+        },
+        {
+          "address": "0x9df40",
+          "symbol": "_GLOBAL__sub_D_stream.cpp"
+        },
+        {
+          "address": "0x9dfc0",
+          "symbol": "_GLOBAL__sub_D__ZN5Sirit6ModuleC2Ej"
+        },
+        {
+          "address": "0x9e040",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader7Backend5SPIRV10EmitIAdd32ERNS1_11EmitContextEPNS_2IR4InstEN5Sirit2IdES8_"
+        },
+        {
+          "address": "0x9e0c0",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader7Backend5SPIRV12EmitPrologueERNS1_11EmitContextE"
+        },
+        {
+          "address": "0x9e140",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader7Backend5SPIRV12EmitSelectU1ERNS1_11EmitContextEN5Sirit2IdES5_S5_"
+        },
+        {
+          "address": "0x9e1c0",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader7Backend5SPIRV17EmitBitCastU16F16ERNS1_11EmitContextEN5Sirit2IdE"
+        },
+        {
+          "address": "0x9e240",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader7Backend5SPIRV17EmitLoadSharedU16ERNS1_11EmitContextEN5Sirit2IdE"
+        },
+        {
+          "address": "0x9e2c0",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader7Backend5SPIRV11EmitContextC2ERKNS_7ProfileERKNS_11RuntimeInfoERNS_4InfoERNS0_8BindingsE"
+        },
+        {
+          "address": "0x9e360",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader7Backend5SPIRV11EmitBarrierERNS1_11EmitContextE"
+        },
+        {
+          "address": "0x9e3e0",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader7Backend5SPIRV8DecorateERNS1_11EmitContextEPNS_2IR4InstEN5Sirit2IdE"
+        },
+        {
+          "address": "0x9e460",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader7Backend5SPIRV22EmitAuxilaryTessShaderENS1_13AuxShaderTypeERKNS_19FragmentRuntimeInfoE"
+        },
+        {
+          "address": "0x9e4e0",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader7Backend5SPIRV15EmitGetUserDataERNS1_11EmitContextENS_2IR9ScalarRegE"
+        },
+        {
+          "address": "0x9e560",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader7Backend5SPIRV13EmitLogicalOrERNS1_11EmitContextEN5Sirit2IdES5_"
+        },
+        {
+          "address": "0x9e5e0",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader7Backend5SPIRV9EmitSPIRVERKNS_7ProfileERKNS_11RuntimeInfoERKNS_2IR7ProgramERNS0_8BindingsE"
+        },
+        {
+          "address": "0x9e660",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader7Backend5SPIRV17EmitConvertS16F32ERNS1_11EmitContextEN5Sirit2IdE"
+        },
+        {
+          "address": "0x9e6e0",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader7Backend5SPIRV11EmitUndefU1ERNS1_11EmitContextE"
+        },
+        {
+          "address": "0x9e760",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader7Backend5SPIRV22EmitSharedAtomicIAdd32ERNS1_11EmitContextEN5Sirit2IdES5_"
+        },
+        {
+          "address": "0x9e7e0",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader7Backend5SPIRV18EmitImageSampleRawERNS1_11EmitContextEPNS_2IR4InstEjN5Sirit2IdES8_S8_S8_"
+        },
+        {
+          "address": "0x9e860",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader7Backend5SPIRV27EmitCompositeConstructU32x2ERNS1_11EmitContextEPNS_2IR4InstEN5Sirit2IdES8_"
+        },
+        {
+          "address": "0x9e8e0",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader7Backend5SPIRV13SubgroupScopeERNS1_11EmitContextE"
+        },
+        {
+          "address": "0x9e960",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader7Backend5SPIRV25EmitDiscardFragmentShaderESt5arrayIS2_INS_6OutputELm4EELm3EE"
+        },
+        {
+          "address": "0x9e9e0",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader12Optimization26CalculateSharedMemoryTypesERNS_2IR7ProgramE"
+        },
+        {
+          "address": "0x9ea60",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader12Optimization19TryDisableAnisoLod0EPKNS_2IR4InstE"
+        },
+        {
+          "address": "0x9eae0",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader12Optimization27FlattenExtendedUserdataPassERNS_2IR7ProgramE"
+        },
+        {
+          "address": "0x9eb60",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader28InjectClipDistanceAttributesERNS_2IR7ProgramERNS_11RuntimeInfoE"
+        },
+        {
+          "address": "0x9ebe0",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader12Optimization22LowerBufferFormatToRawERNS_2IR7ProgramE"
+        },
+        {
+          "address": "0x9ec60",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader12Optimization23ReadLaneEliminationPassERNS_2IR7ProgramE"
+        },
+        {
+          "address": "0x9ece0",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader12Optimization19IdentityRemovalPassERSt6vectorIPNS_2IR5BlockESaIS4_EE"
+        },
+        {
+          "address": "0x9ed60",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader12Optimization14F32ToPackedF64ERNS_2IR9IREmitterERKNS1_5ValueE"
+        },
+        {
+          "address": "0x9ede0",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader12Optimization19LowerUserClipPlanesERNS_2IR7ProgramERKNS_11RuntimeInfoE"
+        },
+        {
+          "address": "0x9ee60",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader12Optimization21RingAccessEliminationERKNS_2IR7ProgramERKNS_11RuntimeInfoE"
+        },
+        {
+          "address": "0x9eee0",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader12Optimization23SharedMemoryBarrierPassERNS_2IR7ProgramERKNS_11RuntimeInfoERKNS_7ProfileE"
+        },
+        {
+          "address": "0x9ef60",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader12Optimization5VisitERNS_4InfoERKNS_2IR4InstE"
+        },
+        {
+          "address": "0x9f000",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader12Optimization19HullShaderTransformERNS_2IR7ProgramERKNS_11RuntimeInfoE"
+        },
+        {
+          "address": "0x9f080",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader12Optimization24FoldCompositeExtractImplENS_2IR5ValueENS1_6OpcodeES3_j"
+        },
+        {
+          "address": "0x9f100",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader12Optimization33CalculateSpecialSharedAtomicTypesERNS_2IR7ProgramE"
+        },
+        {
+          "address": "0x9f180",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader12Optimization23DeadCodeEliminationPassERNS_2IR7ProgramE"
+        },
+        {
+          "address": "0x9f200",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader12Optimization14SsaRewritePassERNS_2IR7ProgramE"
+        },
+        {
+          "address": "0x9f280",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader3Gcn10Translator23EmitVectorInterpolationERKNS0_7GcnInstE"
+        },
+        {
+          "address": "0x9f300",
+          "symbol": "_GLOBAL__sub_D_t462_abi_export"
+        },
+        {
+          "address": "0x9f380",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader3Gcn10Translator13EmitScalarAluERKNS0_7GcnInstE"
+        },
+        {
+          "address": "0x9f400",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader3Gcn10Translator15EmitFlowControlERKNS0_7GcnInstE"
+        },
+        {
+          "address": "0x9f480",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader3Gcn10TranslatorC2ERNS_4InfoERKNS_11RuntimeInfoERKNS_7ProfileE"
+        },
+        {
+          "address": "0x9f500",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader3Gcn10Translator16EmitVectorMemoryERKNS0_7GcnInstE"
+        },
+        {
+          "address": "0x9f580",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader3Gcn10Translator16EmitScalarMemoryERKNS0_7GcnInstE"
+        },
+        {
+          "address": "0x9f600",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader3Gcn10Translator13EmitVectorAluERKNS0_7GcnInstE"
+        },
+        {
+          "address": "0x9f680",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader3Gcn10Translator13EmitDataShareERKNS0_7GcnInstE"
+        },
+        {
+          "address": "0x9f700",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader2IR4InstC2ENS0_6OpcodeEj"
+        },
+        {
+          "address": "0x9f780",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader2IR9PostOrderERKNS0_18AbstractSyntaxNodeE"
+        },
+        {
+          "address": "0x9f800",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader2IR6NameOfB5cxx11ENS0_4TypeE"
+        },
+        {
+          "address": "0x9f880",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader2IR11DumpProgramERKNS0_7ProgramERKNS_4InfoERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE"
+        },
+        {
+          "address": "0x9f900",
+          "symbol": "_GLOBAL__sub_D__ZNK6Shader2IR9IREmitter4Imm1Eb"
+        },
+        {
+          "address": "0x9f980",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader2IR6NameOfB5cxx11ENS0_5PatchE"
+        },
+        {
+          "address": "0x9fa00",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader2IR11DumpASLNodeB5cxx11ERKNS0_18AbstractSyntaxNodeERKSt3mapIPKNS0_5BlockEmSt4lessIS7_ESaISt4pairIKS7_mEEERKS4_IPKNS0_4InstEmS8_ISJ_ESaISA_IKSJ_mEEE"
+        },
+        {
+          "address": "0x9fa80",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader2IR5BlockC2ERN6Common10ObjectPoolINS0_4InstEEE"
+        },
+        {
+          "address": "0x9fb00",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader2IR5ValueC2EPNS0_4InstE"
+        },
+        {
+          "address": "0x9fb80",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader2IR6NameOfENS0_6OpcodeE"
+        },
+        {
+          "address": "0x9fc00",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader2IR6NameOfB5cxx11ENS0_9AttributeE"
+        },
+        {
+          "address": "0x9fc80",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader3Gcn17InstructionFormatENS0_12InstEncodingEj"
+        },
+        {
+          "address": "0x9fd00",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader15ParseCopyShaderESt4spanIKjLm18446744073709551615EE"
+        },
+        {
+          "address": "0x9fd80",
+          "symbol": "_GLOBAL__sub_D__ZNK6Shader3Gcn7GcnInst12BranchTargetEj"
+        },
+        {
+          "address": "0x9fe00",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader3Gcn8BuildASLERN6Common10ObjectPoolINS_2IR4InstEEERNS2_INS3_5BlockEEERNS0_3CFGERNS_4InfoERKNS_11RuntimeInfoERKNS_7ProfileE"
+        },
+        {
+          "address": "0x9fe80",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader3Gcn18GetFetchShaderCodeERKNS_4InfoEj"
+        },
+        {
+          "address": "0x9ff00",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader3Gcn3CFGC2ERN6Common10ObjectPoolINS0_5BlockEEESt4spanIKNS0_7GcnInstELm18446744073709551615EE"
+        },
+        {
+          "address": "0x9ff80",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader3Gcn22GetInstructionEncodingEj"
+        },
+        {
+          "address": "0xa0000",
+          "symbol": "_GLOBAL__sub_D__ZN6Shader14GenerateBlocksERKSt6vectorINS_2IR18AbstractSyntaxNodeESaIS2_EE"
+        },
+        {
+          "address": "0xa0080",
+          "symbol": "_GLOBAL__sub_D__ZN9VideoCore11BufferCacheC2ERKN6Vulkan8InstanceERNS1_9SchedulerEPN6AmdGpu9LiverpoolERNS_12TextureCacheERNS_11PageManagerE"
+        },
+        {
+          "address": "0xa0340",
+          "symbol": "_GLOBAL__sub_D__ZN9VideoCore12FaultManagerC2ERKN6Vulkan8InstanceERNS1_9SchedulerERNS_11BufferCacheEjm"
+        },
+        {
+          "address": "0xa03e0",
+          "symbol": "_GLOBAL__sub_D_t196_init"
+        },
+        {
+          "address": "0xa0540",
+          "symbol": "_GLOBAL__sub_D__ZN6AmdGpu4Regs11SetDefaultsEv"
+        },
+        {
+          "address": "0xa05c0",
+          "symbol": "_GLOBAL__sub_D_t419_eop_finishes"
+        },
+        {
+          "address": "0xa0740",
+          "symbol": "_GLOBAL__sub_D__ZN6AmdGpu6NameOfENS_8TileModeE"
+        },
+        {
+          "address": "0xa07c0",
+          "symbol": "_GLOBAL__sub_D__ZN6AmdGpu6NameOfENS_10DataFormatE"
+        },
+        {
+          "address": "0xa0840",
+          "symbol": "_GLOBAL__sub_D__ZN6Vulkan15ComputePipelineC2ERKNS_8InstanceERNS_9SchedulerERNS_14DescriptorHeapERKN6Shader7ProfileEN2vk13PipelineCacheENS_18ComputePipelineKeyERKNS8_4InfoENSC_12ShaderModuleERNS0_20SerializationSupportEb"
+        },
+        {
+          "address": "0xa08c0",
+          "symbol": "_GLOBAL__sub_D__ZN6Vulkan13CreateSurfaceEN2vk8InstanceERKN8Frontend9WindowSDLE"
+        },
+        {
+          "address": "0xa0940",
+          "symbol": "_GLOBAL__sub_D__ZN6Vulkan9SwapchainC2ERKNS_8InstanceERKN8Frontend9WindowSDLE"
+        },
+        {
+          "address": "0xa09c0",
+          "symbol": "_GLOBAL__sub_D__ZN6Vulkan7CompileESt17basic_string_viewIcSt11char_traitsIcEEN2vk19ShaderStageFlagBitsENS4_6DeviceESt6vectorINSt7__cxx1112basic_stringIcS2_SaIcEEESaISB_EE"
+        },
+        {
+          "address": "0xa0a40",
+          "symbol": "_GLOBAL__sub_D__ZN6Vulkan15MasterSemaphoreC2ERKNS_8InstanceE"
+        },
+        {
+          "address": "0xa0ac0",
+          "symbol": "_GLOBAL__sub_D__ZN4T48711BeginRenderERN6Vulkan9SchedulerE"
+        },
+        {
+          "address": "0xa0c00",
+          "symbol": "_GLOBAL__sub_D__ZN6Vulkan13LiverpoolToVK9StencilOpEN6AmdGpu11StencilFuncE"
+        },
+        {
+          "address": "0xa0c80",
+          "symbol": "_GLOBAL__sub_D__ZN6Vulkan16GraphicsPipelineC2ERKNS_8InstanceERNS_9SchedulerERNS_14DescriptorHeapERKN6Shader7ProfileERKNS_19GraphicsPipelineKeyEN2vk13PipelineCacheESt4spanIPKNS8_4InfoELm6EESH_IKNS8_11RuntimeInfoELm6EESt8optionalIKNS8_3Gcn15FetchShaderDataEESH_IKNSF_12ShaderModuleELm18446744073709551615EERNS0_20SerializationSupportEb"
+        },
+        {
+          "address": "0xa0d00",
+          "symbol": "_GLOBAL__sub_D__ZN19VmaBufferImageUsage7UNKNOWNE"
+        },
+        {
+          "address": "0xa0d80",
+          "symbol": "_GLOBAL__sub_D__ZN6Vulkan12ResourcePoolC2EPNS_15MasterSemaphoreEm"
+        },
+        {
+          "address": "0xa0e00",
+          "symbol": "_GLOBAL__sub_D__ZN6Vulkan10RasterizerC2ERKNS_8InstanceERNS_9SchedulerEPN6AmdGpu9LiverpoolE"
+        },
+        {
+          "address": "0xa0f60",
+          "symbol": "_GLOBAL__sub_D__ZN6Vulkan8InstanceC2Ebb"
+        },
+        {
+          "address": "0xa1080",
+          "symbol": "_GLOBAL__sub_D__ZN6Vulkan20RegisterPipelineDataERKNS_18ComputePipelineKeyERNS_15ComputePipeline20SerializationSupportE"
+        },
+        {
+          "address": "0xa11c0",
+          "symbol": "_GLOBAL__sub_D__ZN6Vulkan16ExecuteShaderHLEERKN6Shader4InfoERKN6AmdGpu4RegsERKNS4_14ComputeProgramERNS_10RasterizerE"
+        },
+        {
+          "address": "0xa12e0",
+          "symbol": "_GLOBAL__sub_D__ZN6Vulkan8PipelineC2ERKNS_8InstanceERNS_9SchedulerERNS_14DescriptorHeapERKN6Shader7ProfileEN2vk13PipelineCacheEb"
+        },
+        {
+          "address": "0xa1360",
+          "symbol": "_GLOBAL__sub_D__ZN6Vulkan13PipelineCache16BuildRuntimeInfoEN6Shader5StageENS1_12LogicalStageE"
+        },
+        {
+          "address": "0xa14a0",
+          "symbol": "_GLOBAL__sub_D__ZN9VideoCore11TileManagerC2ERKN6Vulkan8InstanceERNS1_9SchedulerERNS_12StreamBufferE"
+        },
+        {
+          "address": "0xa1520",
+          "symbol": "_GLOBAL__sub_D_t450_gpu_dirty_marks"
+        },
+        {
+          "address": "0xa1700",
+          "symbol": "_GLOBAL__sub_D__ZN9VideoCore10BlitHelperC2ERKN6Vulkan8InstanceERNS1_9SchedulerE"
+        },
+        {
+          "address": "0xa1780",
+          "symbol": "_GLOBAL__sub_D__ZN9VideoCore20ConvertImageViewTypeEN6AmdGpu9ImageTypeE"
+        },
+        {
+          "address": "0xa1800",
+          "symbol": "_GLOBAL__sub_D__ZN9VideoCore9ImageInfoC2ERKN9Libraries8VideoOut20BufferAttributeGroupEm"
+        },
+        {
+          "address": "0xa1880",
+          "symbol": "_GLOBAL__sub_D__ZN9VideoCore24IsVulkanFormatCompatibleEN2vk6FormatES1_"
+        },
+        {
+          "address": "0xa1900",
+          "symbol": "_GLOBAL__sub_D__ZN9VideoCore7SamplerC2ERKN6Vulkan8InstanceERKN6AmdGpu7SamplerENS5_17BorderColorBufferE"
+        },
+        {
+          "address": "0xa1980",
+          "symbol": "_GLOBAL__sub_D__ZN9VideoCore5Image16global_image_uidE"
+        },
+        {
+          "address": "0xa1a00",
+          "symbol": "_GLOBAL__sub_D__ZN9VideoCore11PageManagerC2EPN6Vulkan10RasterizerE"
+        },
+        {
+          "address": "0xa1a80",
+          "symbol": "_GLOBAL__sub_D__ZN7Storage9ProcessIOERKSt10stop_token"
+        },
+        {
+          "address": "0xa1f80",
+          "symbol": "_GLOBAL__sub_D_t8_diag_reset"
+        },
+        {
+          "address": "0xa2000",
+          "symbol": "_GLOBAL__sub_D_lift_abnormal_exit_capture"
+        },
+        {
+          "address": "0xa2080",
+          "symbol": "_GLOBAL__sub_D_nvkcl.cpp"
+        },
+        {
+          "address": "0xa20a0",
+          "symbol": "_GLOBAL__sub_D_eh_alloc.cc"
+        },
+        {
+          "address": "0xa20c0",
+          "symbol": "_GLOBAL__sub_D_eh_globals.cc"
+        },
+        {
+          "address": "0xa2100",
+          "symbol": "_GLOBAL__sub_D_mutex.cc"
+        }
+      ]
+    }
+  },
+  "constructors": {
+    "parent": {
+      "_GLOBAL__sub_I_t488_present_requires_finish": [
+        2,
+        0,
+        1,
+        670304,
+        212
+      ],
+      "_GLOBAL__sub_I_ansicolor_sink.cpp": [
+        2,
+        0,
+        1,
+        670592,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6spdlog14level_from_strERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE": [
+        2,
+        0,
+        1,
+        670944,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6spdlog17pattern_formatterC2ENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS_17pattern_time_typeES6_St13unordered_mapIcSt10unique_ptrINS_21custom_flag_formatterESt14default_deleteISA_EESt4hashIcESt8equal_toIcESaISt4pairIKcSD_EEE": [
+        2,
+        0,
+        1,
+        670976,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV11EmitContextC2ERKNS_7ProfileERKNS_11RuntimeInfoERNS_4InfoERNS0_8BindingsE": [
+        2,
+        0,
+        1,
+        671712,
+        120
+      ],
+      "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV15EmitGetUserDataERNS1_11EmitContextENS_2IR9ScalarRegE": [
+        2,
+        0,
+        1,
+        671936,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader12Optimization27FlattenExtendedUserdataPassERNS_2IR7ProgramE": [
+        2,
+        0,
+        1,
+        672320,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader3Gcn8BuildASLERN6Common10ObjectPoolINS_2IR4InstEEERNS2_INS3_5BlockEEERNS0_3CFGERNS_4InfoERKNS_11RuntimeInfoERKNS_7ProfileE": [
+        2,
+        0,
+        1,
+        673632,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN9VideoCore11BufferCacheC2ERKN6Vulkan8InstanceERNS1_9SchedulerEPN6AmdGpu9LiverpoolERNS_12TextureCacheERNS_11PageManagerE": [
+        2,
+        0,
+        1,
+        673792,
+        440
+      ],
+      "_GLOBAL__sub_I_t419_eop_finishes": [
+        2,
+        0,
+        1,
+        674560,
+        212
+      ],
+      "_GLOBAL__sub_I__ZN19VmaBufferImageUsage7UNKNOWNE": [
+        2,
+        0,
+        1,
+        675264,
+        12
+      ],
+      "_GLOBAL__sub_I_nvkcl.cpp": [
+        2,
+        0,
+        1,
+        677952,
+        36
+      ],
+      "_GLOBAL__sub_I_eh_alloc.cc": [
+        2,
+        0,
+        1,
+        678016,
+        496
+      ],
+      "_GLOBAL__sub_I_wlocale_inst.cc": [
+        2,
+        0,
+        1,
+        679264,
+        244
+      ],
+      "_GLOBAL__sub_I__ZN3PSF4OpenERKSt6vectorIhSaIhEE": [
+        2,
+        0,
+        1,
+        666800,
+        4
+      ],
+      "_GLOBAL__sub_I_doc.cpp": [
+        2,
+        0,
+        1,
+        666816,
+        436
+      ],
+      "_GLOBAL__sub_I_Scan.cpp": [
+        2,
+        0,
+        1,
+        667296,
+        1616
+      ],
+      "_GLOBAL__sub_I_base_sink.cpp": [
+        2,
+        0,
+        1,
+        670528,
+        20
+      ],
+      "_GLOBAL__sub_I_rotating_file_sink.cpp": [
+        2,
+        0,
+        1,
+        670560,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6spdlog5sinks10async_sinkC2ENS1_6configE": [
+        2,
+        0,
+        1,
+        670624,
+        20
+      ],
+      "_GLOBAL__sub_I_stdout_sinks.cpp": [
+        2,
+        0,
+        1,
+        670656,
+        20
+      ],
+      "_GLOBAL__sub_I_basic_file_sink.cpp": [
+        2,
+        0,
+        1,
+        670688,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6spdlog7details2os6removeERKNSt10filesystem7__cxx114pathE": [
+        2,
+        0,
+        1,
+        670720,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6spdlog7details7log_msgC2ENSt6chrono10time_pointINS2_3_V212system_clockENS2_8durationIlSt5ratioILl1ELl1000000000EEEEEERKNS_10source_locESt17basic_string_viewIcSt11char_traitsIcEENS_5levelESH_": [
+        2,
+        0,
+        1,
+        670752,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6spdlog7details10err_helperC2ERKS1_": [
+        2,
+        0,
+        1,
+        670784,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6spdlog7details2os3nowEv": [
+        2,
+        0,
+        1,
+        670816,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6spdlog7details13async_log_msgC2ENS1_4typeE": [
+        2,
+        0,
+        1,
+        670848,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6spdlog7details11file_helperC2ENS_19file_event_handlersE": [
+        2,
+        0,
+        1,
+        670880,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6spdlog6loggerC2ERKS0_": [
+        2,
+        0,
+        1,
+        670912,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6spdlog13global_loggerEv": [
+        2,
+        0,
+        1,
+        671008,
+        412
+      ],
+      "_GLOBAL__sub_I__ZN6Common6Detail17g_recursive_locksE": [
+        2,
+        0,
+        1,
+        671424,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Common2FS6IOFileC2Ev": [
+        2,
+        0,
+        1,
+        671456,
+        20
+      ],
+      "_GLOBAL__sub_I_XXH_versionNumber": [
+        2,
+        0,
+        1,
+        671488,
+        60
+      ],
+      "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV10EmitIAdd32ERNS1_11EmitContextEPNS_2IR4InstEN5Sirit2IdES8_": [
+        2,
+        0,
+        1,
+        671552,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV12EmitPrologueERNS1_11EmitContextE": [
+        2,
+        0,
+        1,
+        671584,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV12EmitSelectU1ERNS1_11EmitContextEN5Sirit2IdES5_S5_": [
+        2,
+        0,
+        1,
+        671616,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV17EmitBitCastU16F16ERNS1_11EmitContextEN5Sirit2IdE": [
+        2,
+        0,
+        1,
+        671648,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV17EmitLoadSharedU16ERNS1_11EmitContextEN5Sirit2IdE": [
+        2,
+        0,
+        1,
+        671680,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV11EmitBarrierERNS1_11EmitContextE": [
+        2,
+        0,
+        1,
+        671840,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV8DecorateERNS1_11EmitContextEPNS_2IR4InstEN5Sirit2IdE": [
+        2,
+        0,
+        1,
+        671872,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV22EmitAuxilaryTessShaderENS1_13AuxShaderTypeERKNS_19FragmentRuntimeInfoE": [
+        2,
+        0,
+        1,
+        671904,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV13EmitLogicalOrERNS1_11EmitContextEN5Sirit2IdES5_": [
+        2,
+        0,
+        1,
+        671968,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV9EmitSPIRVERKNS_7ProfileERKNS_11RuntimeInfoERKNS_2IR7ProgramERNS0_8BindingsE": [
+        2,
+        0,
+        1,
+        672000,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV17EmitConvertS16F32ERNS1_11EmitContextEN5Sirit2IdE": [
+        2,
+        0,
+        1,
+        672032,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV11EmitUndefU1ERNS1_11EmitContextE": [
+        2,
+        0,
+        1,
+        672064,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV22EmitSharedAtomicIAdd32ERNS1_11EmitContextEN5Sirit2IdES5_": [
+        2,
+        0,
+        1,
+        672096,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV18EmitImageSampleRawERNS1_11EmitContextEPNS_2IR4InstEjN5Sirit2IdES8_S8_S8_": [
+        2,
+        0,
+        1,
+        672128,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV27EmitCompositeConstructU32x2ERNS1_11EmitContextEPNS_2IR4InstEN5Sirit2IdES8_": [
+        2,
+        0,
+        1,
+        672160,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV13SubgroupScopeERNS1_11EmitContextE": [
+        2,
+        0,
+        1,
+        672192,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV25EmitDiscardFragmentShaderESt5arrayIS2_INS_6OutputELm4EELm3EE": [
+        2,
+        0,
+        1,
+        672224,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader12Optimization26CalculateSharedMemoryTypesERNS_2IR7ProgramE": [
+        2,
+        0,
+        1,
+        672256,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader12Optimization19TryDisableAnisoLod0EPKNS_2IR4InstE": [
+        2,
+        0,
+        1,
+        672288,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader28InjectClipDistanceAttributesERNS_2IR7ProgramERNS_11RuntimeInfoE": [
+        2,
+        0,
+        1,
+        672352,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader12Optimization22LowerBufferFormatToRawERNS_2IR7ProgramE": [
+        2,
+        0,
+        1,
+        672384,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader12Optimization23ReadLaneEliminationPassERNS_2IR7ProgramE": [
+        2,
+        0,
+        1,
+        672416,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader12Optimization19IdentityRemovalPassERSt6vectorIPNS_2IR5BlockESaIS4_EE": [
+        2,
+        0,
+        1,
+        672448,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader12Optimization14F32ToPackedF64ERNS_2IR9IREmitterERKNS1_5ValueE": [
+        2,
+        0,
+        1,
+        672480,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader12Optimization19LowerUserClipPlanesERNS_2IR7ProgramERKNS_11RuntimeInfoE": [
+        2,
+        0,
+        1,
+        672512,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader12Optimization21RingAccessEliminationERKNS_2IR7ProgramERKNS_11RuntimeInfoE": [
+        2,
+        0,
+        1,
+        672544,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader12Optimization23SharedMemoryBarrierPassERNS_2IR7ProgramERKNS_11RuntimeInfoERKNS_7ProfileE": [
+        2,
+        0,
+        1,
+        672576,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader12Optimization5VisitERNS_4InfoERKNS_2IR4InstE": [
+        2,
+        0,
+        1,
+        672608,
+        120
+      ],
+      "_GLOBAL__sub_I__ZN6Shader12Optimization19HullShaderTransformERNS_2IR7ProgramERKNS_11RuntimeInfoE": [
+        2,
+        0,
+        1,
+        672736,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader12Optimization24FoldCompositeExtractImplENS_2IR5ValueENS1_6OpcodeES3_j": [
+        2,
+        0,
+        1,
+        672768,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader12Optimization33CalculateSpecialSharedAtomicTypesERNS_2IR7ProgramE": [
+        2,
+        0,
+        1,
+        672800,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader12Optimization23DeadCodeEliminationPassERNS_2IR7ProgramE": [
+        2,
+        0,
+        1,
+        672832,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader12Optimization14SsaRewritePassERNS_2IR7ProgramE": [
+        2,
+        0,
+        1,
+        672864,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader3Gcn10Translator23EmitVectorInterpolationERKNS0_7GcnInstE": [
+        2,
+        0,
+        1,
+        672896,
+        20
+      ],
+      "_GLOBAL__sub_I_t462_abi_export": [
+        2,
+        0,
+        1,
+        672928,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader3Gcn10Translator13EmitScalarAluERKNS0_7GcnInstE": [
+        2,
+        0,
+        1,
+        672960,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader3Gcn10Translator15EmitFlowControlERKNS0_7GcnInstE": [
+        2,
+        0,
+        1,
+        672992,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader3Gcn10TranslatorC2ERNS_4InfoERKNS_11RuntimeInfoERKNS_7ProfileE": [
+        2,
+        0,
+        1,
+        673024,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader3Gcn10Translator16EmitVectorMemoryERKNS0_7GcnInstE": [
+        2,
+        0,
+        1,
+        673056,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader3Gcn10Translator16EmitScalarMemoryERKNS0_7GcnInstE": [
+        2,
+        0,
+        1,
+        673088,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader3Gcn10Translator13EmitVectorAluERKNS0_7GcnInstE": [
+        2,
+        0,
+        1,
+        673120,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader3Gcn10Translator13EmitDataShareERKNS0_7GcnInstE": [
+        2,
+        0,
+        1,
+        673152,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader2IR4InstC2ENS0_6OpcodeEj": [
+        2,
+        0,
+        1,
+        673184,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader2IR9PostOrderERKNS0_18AbstractSyntaxNodeE": [
+        2,
+        0,
+        1,
+        673216,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader2IR6NameOfB5cxx11ENS0_4TypeE": [
+        2,
+        0,
+        1,
+        673248,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader2IR11DumpProgramERKNS0_7ProgramERKNS_4InfoERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE": [
+        2,
+        0,
+        1,
+        673280,
+        20
+      ],
+      "_GLOBAL__sub_I__ZNK6Shader2IR9IREmitter4Imm1Eb": [
+        2,
+        0,
+        1,
+        673312,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader2IR6NameOfB5cxx11ENS0_5PatchE": [
+        2,
+        0,
+        1,
+        673344,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader2IR11DumpASLNodeB5cxx11ERKNS0_18AbstractSyntaxNodeERKSt3mapIPKNS0_5BlockEmSt4lessIS7_ESaISt4pairIKS7_mEEERKS4_IPKNS0_4InstEmS8_ISJ_ESaISA_IKSJ_mEEE": [
+        2,
+        0,
+        1,
+        673376,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader2IR5BlockC2ERN6Common10ObjectPoolINS0_4InstEEE": [
+        2,
+        0,
+        1,
+        673408,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader2IR5ValueC2EPNS0_4InstE": [
+        2,
+        0,
+        1,
+        673440,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader2IR6NameOfENS0_6OpcodeE": [
+        2,
+        0,
+        1,
+        673472,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader2IR6NameOfB5cxx11ENS0_9AttributeE": [
+        2,
+        0,
+        1,
+        673504,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader3Gcn17InstructionFormatENS0_12InstEncodingEj": [
+        2,
+        0,
+        1,
+        673536,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader15ParseCopyShaderESt4spanIKjLm18446744073709551615EE": [
+        2,
+        0,
+        1,
+        673568,
+        20
+      ],
+      "_GLOBAL__sub_I__ZNK6Shader3Gcn7GcnInst12BranchTargetEj": [
+        2,
+        0,
+        1,
+        673600,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader3Gcn18GetFetchShaderCodeERKNS_4InfoEj": [
+        2,
+        0,
+        1,
+        673664,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader3Gcn3CFGC2ERN6Common10ObjectPoolINS0_5BlockEEESt4spanIKNS0_7GcnInstELm18446744073709551615EE": [
+        2,
+        0,
+        1,
+        673696,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader3Gcn22GetInstructionEncodingEj": [
+        2,
+        0,
+        1,
+        673728,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader14GenerateBlocksERKSt6vectorINS_2IR18AbstractSyntaxNodeESaIS2_EE": [
+        2,
+        0,
+        1,
+        673760,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN9VideoCore12FaultManagerC2ERKN6Vulkan8InstanceERNS1_9SchedulerERNS_11BufferCacheEjm": [
+        2,
+        0,
+        1,
+        674240,
+        152
+      ],
+      "_GLOBAL__sub_I_t196_init": [
+        2,
+        0,
+        1,
+        674400,
+        112
+      ],
+      "_GLOBAL__sub_I__ZN6AmdGpu4Regs11SetDefaultsEv": [
+        2,
+        0,
+        1,
+        674528,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6AmdGpu6NameOfENS_8TileModeE": [
+        2,
+        0,
+        1,
+        674784,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6AmdGpu6NameOfENS_10DataFormatE": [
+        2,
+        0,
+        1,
+        674816,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Vulkan15ComputePipelineC2ERKNS_8InstanceERNS_9SchedulerERNS_14DescriptorHeapERKN6Shader7ProfileEN2vk13PipelineCacheENS_18ComputePipelineKeyERKNS8_4InfoENSC_12ShaderModuleERNS0_20SerializationSupportEb": [
+        2,
+        0,
+        1,
+        674848,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Vulkan13CreateSurfaceEN2vk8InstanceERKN8Frontend9WindowSDLE": [
+        2,
+        0,
+        1,
+        674880,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Vulkan9SwapchainC2ERKNS_8InstanceERKN8Frontend9WindowSDLE": [
+        2,
+        0,
+        1,
+        674912,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Vulkan7CompileESt17basic_string_viewIcSt11char_traitsIcEEN2vk19ShaderStageFlagBitsENS4_6DeviceESt6vectorINSt7__cxx1112basic_stringIcS2_SaIcEEESaISB_EE": [
+        2,
+        0,
+        1,
+        674944,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Vulkan15MasterSemaphoreC2ERKNS_8InstanceE": [
+        2,
+        0,
+        1,
+        674976,
+        52
+      ],
+      "_GLOBAL__sub_I__ZN4T48711BeginRenderERN6Vulkan9SchedulerE": [
+        2,
+        0,
+        1,
+        675040,
+        92
+      ],
+      "_GLOBAL__sub_I__ZN6Vulkan13LiverpoolToVK9StencilOpEN6AmdGpu11StencilFuncE": [
+        2,
+        0,
+        1,
+        675136,
+        96
+      ],
+      "_GLOBAL__sub_I__ZN6Vulkan16GraphicsPipelineC2ERKNS_8InstanceERNS_9SchedulerERNS_14DescriptorHeapERKN6Shader7ProfileERKNS_19GraphicsPipelineKeyEN2vk13PipelineCacheESt4spanIPKNS8_4InfoELm6EESH_IKNS8_11RuntimeInfoELm6EESt8optionalIKNS8_3Gcn15FetchShaderDataEESH_IKNSF_12ShaderModuleELm18446744073709551615EERNS0_20SerializationSupportEb": [
+        2,
+        0,
+        1,
+        675232,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Vulkan12ResourcePoolC2EPNS_15MasterSemaphoreEm": [
+        2,
+        0,
+        1,
+        675296,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Vulkan10RasterizerC2ERKNS_8InstanceERNS_9SchedulerEPN6AmdGpu9LiverpoolE": [
+        2,
+        0,
+        1,
+        675328,
+        212
+      ],
+      "_GLOBAL__sub_I__ZN6Vulkan8InstanceC2Ebb": [
+        2,
+        0,
+        1,
+        675552,
+        112
+      ],
+      "_GLOBAL__sub_I__ZN6Vulkan20RegisterPipelineDataERKNS_18ComputePipelineKeyERNS_15ComputePipeline20SerializationSupportE": [
+        2,
+        0,
+        1,
+        675680,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Vulkan16ExecuteShaderHLEERKN6Shader4InfoERKN6AmdGpu4RegsERKNS4_14ComputeProgramERNS_10RasterizerE": [
+        2,
+        0,
+        1,
+        675712,
+        212
+      ],
+      "_GLOBAL__sub_I__ZN6Vulkan8PipelineC2ERKNS_8InstanceERNS_9SchedulerERNS_14DescriptorHeapERKN6Shader7ProfileEN2vk13PipelineCacheEb": [
+        2,
+        0,
+        1,
+        675936,
+        52
+      ],
+      "_GLOBAL__sub_I__ZN6Vulkan13PipelineCache16BuildRuntimeInfoEN6Shader5StageENS1_12LogicalStageE": [
+        2,
+        0,
+        1,
+        676000,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN9VideoCore11TileManagerC2ERKN6Vulkan8InstanceERNS1_9SchedulerERNS_12StreamBufferE": [
+        2,
+        0,
+        1,
+        676032,
+        20
+      ],
+      "_GLOBAL__sub_I_t450_gpu_dirty_marks": [
+        2,
+        0,
+        1,
+        676064,
+        272
+      ],
+      "_GLOBAL__sub_I__ZN9VideoCore10BlitHelperC2ERKN6Vulkan8InstanceERNS1_9SchedulerE": [
+        2,
+        0,
+        1,
+        676352,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN9VideoCore20ConvertImageViewTypeEN6AmdGpu9ImageTypeE": [
+        2,
+        0,
+        1,
+        676384,
+        52
+      ],
+      "_GLOBAL__sub_I__ZN9VideoCore9ImageInfoC2ERKN9Libraries8VideoOut20BufferAttributeGroupEm": [
+        2,
+        0,
+        1,
+        676448,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN9VideoCore24IsVulkanFormatCompatibleEN2vk6FormatES1_": [
+        2,
+        0,
+        1,
+        676480,
+        868
+      ],
+      "_GLOBAL__sub_I__ZN9VideoCore7SamplerC2ERKN6Vulkan8InstanceERKN6AmdGpu7SamplerENS5_17BorderColorBufferE": [
+        2,
+        0,
+        1,
+        677376,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN9VideoCore5Image16global_image_uidE": [
+        2,
+        0,
+        1,
+        677408,
+        60
+      ],
+      "_GLOBAL__sub_I__ZN7Storage9ProcessIOERKSt10stop_token": [
+        2,
+        0,
+        1,
+        677472,
+        388
+      ],
+      "_GLOBAL__sub_I_lift_abnormal_exit_capture": [
+        2,
+        0,
+        1,
+        677888,
+        36
+      ],
+      "_GLOBAL__sub_I_eh_globals.cc": [
+        2,
+        0,
+        1,
+        678528,
+        56
+      ],
+      "_GLOBAL__sub_I_mutex.cc": [
+        2,
+        0,
+        1,
+        679232,
+        20
+      ],
+      "_GLOBAL__sub_I_GlslangToSpv.cpp": [
+        2,
+        0,
+        1,
+        667264,
+        16
+      ],
+      "_GLOBAL__sub_I_Initialize.cpp": [
+        2,
+        0,
+        1,
+        668928,
+        1352
+      ],
+      "_GLOBAL__sub_I_cxx11_locale_inst.cc": [
+        2,
+        0,
+        1,
+        678592,
+        164
+      ],
+      "_GLOBAL__sub_I_cxx11_wlocale_inst.cc": [
+        2,
+        0,
+        1,
+        678784,
+        164
+      ],
+      "_GLOBAL__sub_I_locale_inst.cc": [
+        2,
+        0,
+        1,
+        678976,
+        244
+      ]
+    },
+    "candidate": {
+      "_GLOBAL__sub_I_t488_present_requires_finish": [
+        2,
+        0,
+        1,
+        670304,
+        212
+      ],
+      "_GLOBAL__sub_I_ansicolor_sink.cpp": [
+        2,
+        0,
+        1,
+        670592,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6spdlog14level_from_strERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE": [
+        2,
+        0,
+        1,
+        670944,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6spdlog17pattern_formatterC2ENSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEENS_17pattern_time_typeES6_St13unordered_mapIcSt10unique_ptrINS_21custom_flag_formatterESt14default_deleteISA_EESt4hashIcESt8equal_toIcESaISt4pairIKcSD_EEE": [
+        2,
+        0,
+        1,
+        670976,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV11EmitContextC2ERKNS_7ProfileERKNS_11RuntimeInfoERNS_4InfoERNS0_8BindingsE": [
+        2,
+        0,
+        1,
+        671712,
+        120
+      ],
+      "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV15EmitGetUserDataERNS1_11EmitContextENS_2IR9ScalarRegE": [
+        2,
+        0,
+        1,
+        671936,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader12Optimization27FlattenExtendedUserdataPassERNS_2IR7ProgramE": [
+        2,
+        0,
+        1,
+        672320,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader3Gcn8BuildASLERN6Common10ObjectPoolINS_2IR4InstEEERNS2_INS3_5BlockEEERNS0_3CFGERNS_4InfoERKNS_11RuntimeInfoERKNS_7ProfileE": [
+        2,
+        0,
+        1,
+        673632,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN9VideoCore11BufferCacheC2ERKN6Vulkan8InstanceERNS1_9SchedulerEPN6AmdGpu9LiverpoolERNS_12TextureCacheERNS_11PageManagerE": [
+        2,
+        0,
+        1,
+        673792,
+        440
+      ],
+      "_GLOBAL__sub_I_t419_eop_finishes": [
+        2,
+        0,
+        1,
+        674560,
+        212
+      ],
+      "_GLOBAL__sub_I__ZN19VmaBufferImageUsage7UNKNOWNE": [
+        2,
+        0,
+        1,
+        675264,
+        12
+      ],
+      "_GLOBAL__sub_I_nvkcl.cpp": [
+        2,
+        0,
+        1,
+        677952,
+        36
+      ],
+      "_GLOBAL__sub_I_eh_alloc.cc": [
+        2,
+        0,
+        1,
+        678016,
+        496
+      ],
+      "_GLOBAL__sub_I_wlocale_inst.cc": [
+        2,
+        0,
+        1,
+        679264,
+        244
+      ],
+      "_GLOBAL__sub_I__ZN3PSF4OpenERKSt6vectorIhSaIhEE": [
+        2,
+        0,
+        1,
+        666800,
+        4
+      ],
+      "_GLOBAL__sub_I_doc.cpp": [
+        2,
+        0,
+        1,
+        666816,
+        436
+      ],
+      "_GLOBAL__sub_I_Scan.cpp": [
+        2,
+        0,
+        1,
+        667296,
+        1616
+      ],
+      "_GLOBAL__sub_I_base_sink.cpp": [
+        2,
+        0,
+        1,
+        670528,
+        20
+      ],
+      "_GLOBAL__sub_I_rotating_file_sink.cpp": [
+        2,
+        0,
+        1,
+        670560,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6spdlog5sinks10async_sinkC2ENS1_6configE": [
+        2,
+        0,
+        1,
+        670624,
+        20
+      ],
+      "_GLOBAL__sub_I_stdout_sinks.cpp": [
+        2,
+        0,
+        1,
+        670656,
+        20
+      ],
+      "_GLOBAL__sub_I_basic_file_sink.cpp": [
+        2,
+        0,
+        1,
+        670688,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6spdlog7details2os6removeERKNSt10filesystem7__cxx114pathE": [
+        2,
+        0,
+        1,
+        670720,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6spdlog7details7log_msgC2ENSt6chrono10time_pointINS2_3_V212system_clockENS2_8durationIlSt5ratioILl1ELl1000000000EEEEEERKNS_10source_locESt17basic_string_viewIcSt11char_traitsIcEENS_5levelESH_": [
+        2,
+        0,
+        1,
+        670752,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6spdlog7details10err_helperC2ERKS1_": [
+        2,
+        0,
+        1,
+        670784,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6spdlog7details2os3nowEv": [
+        2,
+        0,
+        1,
+        670816,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6spdlog7details13async_log_msgC2ENS1_4typeE": [
+        2,
+        0,
+        1,
+        670848,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6spdlog7details11file_helperC2ENS_19file_event_handlersE": [
+        2,
+        0,
+        1,
+        670880,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6spdlog6loggerC2ERKS0_": [
+        2,
+        0,
+        1,
+        670912,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6spdlog13global_loggerEv": [
+        2,
+        0,
+        1,
+        671008,
+        412
+      ],
+      "_GLOBAL__sub_I__ZN6Common6Detail17g_recursive_locksE": [
+        2,
+        0,
+        1,
+        671424,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Common2FS6IOFileC2Ev": [
+        2,
+        0,
+        1,
+        671456,
+        20
+      ],
+      "_GLOBAL__sub_I_XXH_versionNumber": [
+        2,
+        0,
+        1,
+        671488,
+        60
+      ],
+      "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV10EmitIAdd32ERNS1_11EmitContextEPNS_2IR4InstEN5Sirit2IdES8_": [
+        2,
+        0,
+        1,
+        671552,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV12EmitPrologueERNS1_11EmitContextE": [
+        2,
+        0,
+        1,
+        671584,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV12EmitSelectU1ERNS1_11EmitContextEN5Sirit2IdES5_S5_": [
+        2,
+        0,
+        1,
+        671616,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV17EmitBitCastU16F16ERNS1_11EmitContextEN5Sirit2IdE": [
+        2,
+        0,
+        1,
+        671648,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV17EmitLoadSharedU16ERNS1_11EmitContextEN5Sirit2IdE": [
+        2,
+        0,
+        1,
+        671680,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV11EmitBarrierERNS1_11EmitContextE": [
+        2,
+        0,
+        1,
+        671840,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV8DecorateERNS1_11EmitContextEPNS_2IR4InstEN5Sirit2IdE": [
+        2,
+        0,
+        1,
+        671872,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV22EmitAuxilaryTessShaderENS1_13AuxShaderTypeERKNS_19FragmentRuntimeInfoE": [
+        2,
+        0,
+        1,
+        671904,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV13EmitLogicalOrERNS1_11EmitContextEN5Sirit2IdES5_": [
+        2,
+        0,
+        1,
+        671968,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV9EmitSPIRVERKNS_7ProfileERKNS_11RuntimeInfoERKNS_2IR7ProgramERNS0_8BindingsE": [
+        2,
+        0,
+        1,
+        672000,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV17EmitConvertS16F32ERNS1_11EmitContextEN5Sirit2IdE": [
+        2,
+        0,
+        1,
+        672032,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV11EmitUndefU1ERNS1_11EmitContextE": [
+        2,
+        0,
+        1,
+        672064,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV22EmitSharedAtomicIAdd32ERNS1_11EmitContextEN5Sirit2IdES5_": [
+        2,
+        0,
+        1,
+        672096,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV18EmitImageSampleRawERNS1_11EmitContextEPNS_2IR4InstEjN5Sirit2IdES8_S8_S8_": [
+        2,
+        0,
+        1,
+        672128,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV27EmitCompositeConstructU32x2ERNS1_11EmitContextEPNS_2IR4InstEN5Sirit2IdES8_": [
+        2,
+        0,
+        1,
+        672160,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV13SubgroupScopeERNS1_11EmitContextE": [
+        2,
+        0,
+        1,
+        672192,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader7Backend5SPIRV25EmitDiscardFragmentShaderESt5arrayIS2_INS_6OutputELm4EELm3EE": [
+        2,
+        0,
+        1,
+        672224,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader12Optimization26CalculateSharedMemoryTypesERNS_2IR7ProgramE": [
+        2,
+        0,
+        1,
+        672256,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader12Optimization19TryDisableAnisoLod0EPKNS_2IR4InstE": [
+        2,
+        0,
+        1,
+        672288,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader28InjectClipDistanceAttributesERNS_2IR7ProgramERNS_11RuntimeInfoE": [
+        2,
+        0,
+        1,
+        672352,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader12Optimization22LowerBufferFormatToRawERNS_2IR7ProgramE": [
+        2,
+        0,
+        1,
+        672384,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader12Optimization23ReadLaneEliminationPassERNS_2IR7ProgramE": [
+        2,
+        0,
+        1,
+        672416,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader12Optimization19IdentityRemovalPassERSt6vectorIPNS_2IR5BlockESaIS4_EE": [
+        2,
+        0,
+        1,
+        672448,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader12Optimization14F32ToPackedF64ERNS_2IR9IREmitterERKNS1_5ValueE": [
+        2,
+        0,
+        1,
+        672480,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader12Optimization19LowerUserClipPlanesERNS_2IR7ProgramERKNS_11RuntimeInfoE": [
+        2,
+        0,
+        1,
+        672512,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader12Optimization21RingAccessEliminationERKNS_2IR7ProgramERKNS_11RuntimeInfoE": [
+        2,
+        0,
+        1,
+        672544,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader12Optimization23SharedMemoryBarrierPassERNS_2IR7ProgramERKNS_11RuntimeInfoERKNS_7ProfileE": [
+        2,
+        0,
+        1,
+        672576,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader12Optimization5VisitERNS_4InfoERKNS_2IR4InstE": [
+        2,
+        0,
+        1,
+        672608,
+        120
+      ],
+      "_GLOBAL__sub_I__ZN6Shader12Optimization19HullShaderTransformERNS_2IR7ProgramERKNS_11RuntimeInfoE": [
+        2,
+        0,
+        1,
+        672736,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader12Optimization24FoldCompositeExtractImplENS_2IR5ValueENS1_6OpcodeES3_j": [
+        2,
+        0,
+        1,
+        672768,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader12Optimization33CalculateSpecialSharedAtomicTypesERNS_2IR7ProgramE": [
+        2,
+        0,
+        1,
+        672800,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader12Optimization23DeadCodeEliminationPassERNS_2IR7ProgramE": [
+        2,
+        0,
+        1,
+        672832,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader12Optimization14SsaRewritePassERNS_2IR7ProgramE": [
+        2,
+        0,
+        1,
+        672864,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader3Gcn10Translator23EmitVectorInterpolationERKNS0_7GcnInstE": [
+        2,
+        0,
+        1,
+        672896,
+        20
+      ],
+      "_GLOBAL__sub_I_t462_abi_export": [
+        2,
+        0,
+        1,
+        672928,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader3Gcn10Translator13EmitScalarAluERKNS0_7GcnInstE": [
+        2,
+        0,
+        1,
+        672960,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader3Gcn10Translator15EmitFlowControlERKNS0_7GcnInstE": [
+        2,
+        0,
+        1,
+        672992,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader3Gcn10TranslatorC2ERNS_4InfoERKNS_11RuntimeInfoERKNS_7ProfileE": [
+        2,
+        0,
+        1,
+        673024,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader3Gcn10Translator16EmitVectorMemoryERKNS0_7GcnInstE": [
+        2,
+        0,
+        1,
+        673056,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader3Gcn10Translator16EmitScalarMemoryERKNS0_7GcnInstE": [
+        2,
+        0,
+        1,
+        673088,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader3Gcn10Translator13EmitVectorAluERKNS0_7GcnInstE": [
+        2,
+        0,
+        1,
+        673120,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader3Gcn10Translator13EmitDataShareERKNS0_7GcnInstE": [
+        2,
+        0,
+        1,
+        673152,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader2IR4InstC2ENS0_6OpcodeEj": [
+        2,
+        0,
+        1,
+        673184,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader2IR9PostOrderERKNS0_18AbstractSyntaxNodeE": [
+        2,
+        0,
+        1,
+        673216,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader2IR6NameOfB5cxx11ENS0_4TypeE": [
+        2,
+        0,
+        1,
+        673248,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader2IR11DumpProgramERKNS0_7ProgramERKNS_4InfoERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE": [
+        2,
+        0,
+        1,
+        673280,
+        20
+      ],
+      "_GLOBAL__sub_I__ZNK6Shader2IR9IREmitter4Imm1Eb": [
+        2,
+        0,
+        1,
+        673312,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader2IR6NameOfB5cxx11ENS0_5PatchE": [
+        2,
+        0,
+        1,
+        673344,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader2IR11DumpASLNodeB5cxx11ERKNS0_18AbstractSyntaxNodeERKSt3mapIPKNS0_5BlockEmSt4lessIS7_ESaISt4pairIKS7_mEEERKS4_IPKNS0_4InstEmS8_ISJ_ESaISA_IKSJ_mEEE": [
+        2,
+        0,
+        1,
+        673376,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader2IR5BlockC2ERN6Common10ObjectPoolINS0_4InstEEE": [
+        2,
+        0,
+        1,
+        673408,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader2IR5ValueC2EPNS0_4InstE": [
+        2,
+        0,
+        1,
+        673440,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader2IR6NameOfENS0_6OpcodeE": [
+        2,
+        0,
+        1,
+        673472,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader2IR6NameOfB5cxx11ENS0_9AttributeE": [
+        2,
+        0,
+        1,
+        673504,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader3Gcn17InstructionFormatENS0_12InstEncodingEj": [
+        2,
+        0,
+        1,
+        673536,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader15ParseCopyShaderESt4spanIKjLm18446744073709551615EE": [
+        2,
+        0,
+        1,
+        673568,
+        20
+      ],
+      "_GLOBAL__sub_I__ZNK6Shader3Gcn7GcnInst12BranchTargetEj": [
+        2,
+        0,
+        1,
+        673600,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader3Gcn18GetFetchShaderCodeERKNS_4InfoEj": [
+        2,
+        0,
+        1,
+        673664,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader3Gcn3CFGC2ERN6Common10ObjectPoolINS0_5BlockEEESt4spanIKNS0_7GcnInstELm18446744073709551615EE": [
+        2,
+        0,
+        1,
+        673696,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader3Gcn22GetInstructionEncodingEj": [
+        2,
+        0,
+        1,
+        673728,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Shader14GenerateBlocksERKSt6vectorINS_2IR18AbstractSyntaxNodeESaIS2_EE": [
+        2,
+        0,
+        1,
+        673760,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN9VideoCore12FaultManagerC2ERKN6Vulkan8InstanceERNS1_9SchedulerERNS_11BufferCacheEjm": [
+        2,
+        0,
+        1,
+        674240,
+        152
+      ],
+      "_GLOBAL__sub_I_t196_init": [
+        2,
+        0,
+        1,
+        674400,
+        112
+      ],
+      "_GLOBAL__sub_I__ZN6AmdGpu4Regs11SetDefaultsEv": [
+        2,
+        0,
+        1,
+        674528,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6AmdGpu6NameOfENS_8TileModeE": [
+        2,
+        0,
+        1,
+        674784,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6AmdGpu6NameOfENS_10DataFormatE": [
+        2,
+        0,
+        1,
+        674816,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Vulkan15ComputePipelineC2ERKNS_8InstanceERNS_9SchedulerERNS_14DescriptorHeapERKN6Shader7ProfileEN2vk13PipelineCacheENS_18ComputePipelineKeyERKNS8_4InfoENSC_12ShaderModuleERNS0_20SerializationSupportEb": [
+        2,
+        0,
+        1,
+        674848,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Vulkan13CreateSurfaceEN2vk8InstanceERKN8Frontend9WindowSDLE": [
+        2,
+        0,
+        1,
+        674880,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Vulkan9SwapchainC2ERKNS_8InstanceERKN8Frontend9WindowSDLE": [
+        2,
+        0,
+        1,
+        674912,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Vulkan7CompileESt17basic_string_viewIcSt11char_traitsIcEEN2vk19ShaderStageFlagBitsENS4_6DeviceESt6vectorINSt7__cxx1112basic_stringIcS2_SaIcEEESaISB_EE": [
+        2,
+        0,
+        1,
+        674944,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Vulkan15MasterSemaphoreC2ERKNS_8InstanceE": [
+        2,
+        0,
+        1,
+        674976,
+        52
+      ],
+      "_GLOBAL__sub_I__ZN4T48711BeginRenderERN6Vulkan9SchedulerE": [
+        2,
+        0,
+        1,
+        675040,
+        92
+      ],
+      "_GLOBAL__sub_I__ZN6Vulkan13LiverpoolToVK9StencilOpEN6AmdGpu11StencilFuncE": [
+        2,
+        0,
+        1,
+        675136,
+        96
+      ],
+      "_GLOBAL__sub_I__ZN6Vulkan16GraphicsPipelineC2ERKNS_8InstanceERNS_9SchedulerERNS_14DescriptorHeapERKN6Shader7ProfileERKNS_19GraphicsPipelineKeyEN2vk13PipelineCacheESt4spanIPKNS8_4InfoELm6EESH_IKNS8_11RuntimeInfoELm6EESt8optionalIKNS8_3Gcn15FetchShaderDataEESH_IKNSF_12ShaderModuleELm18446744073709551615EERNS0_20SerializationSupportEb": [
+        2,
+        0,
+        1,
+        675232,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Vulkan12ResourcePoolC2EPNS_15MasterSemaphoreEm": [
+        2,
+        0,
+        1,
+        675296,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Vulkan10RasterizerC2ERKNS_8InstanceERNS_9SchedulerEPN6AmdGpu9LiverpoolE": [
+        2,
+        0,
+        1,
+        675328,
+        212
+      ],
+      "_GLOBAL__sub_I__ZN6Vulkan8InstanceC2Ebb": [
+        2,
+        0,
+        1,
+        675552,
+        112
+      ],
+      "_GLOBAL__sub_I__ZN6Vulkan20RegisterPipelineDataERKNS_18ComputePipelineKeyERNS_15ComputePipeline20SerializationSupportE": [
+        2,
+        0,
+        1,
+        675680,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN6Vulkan16ExecuteShaderHLEERKN6Shader4InfoERKN6AmdGpu4RegsERKNS4_14ComputeProgramERNS_10RasterizerE": [
+        2,
+        0,
+        1,
+        675712,
+        212
+      ],
+      "_GLOBAL__sub_I__ZN6Vulkan8PipelineC2ERKNS_8InstanceERNS_9SchedulerERNS_14DescriptorHeapERKN6Shader7ProfileEN2vk13PipelineCacheEb": [
+        2,
+        0,
+        1,
+        675936,
+        52
+      ],
+      "_GLOBAL__sub_I__ZN6Vulkan13PipelineCache16BuildRuntimeInfoEN6Shader5StageENS1_12LogicalStageE": [
+        2,
+        0,
+        1,
+        676000,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN9VideoCore11TileManagerC2ERKN6Vulkan8InstanceERNS1_9SchedulerERNS_12StreamBufferE": [
+        2,
+        0,
+        1,
+        676032,
+        20
+      ],
+      "_GLOBAL__sub_I_t450_gpu_dirty_marks": [
+        2,
+        0,
+        1,
+        676064,
+        272
+      ],
+      "_GLOBAL__sub_I__ZN9VideoCore10BlitHelperC2ERKN6Vulkan8InstanceERNS1_9SchedulerE": [
+        2,
+        0,
+        1,
+        676352,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN9VideoCore20ConvertImageViewTypeEN6AmdGpu9ImageTypeE": [
+        2,
+        0,
+        1,
+        676384,
+        52
+      ],
+      "_GLOBAL__sub_I__ZN9VideoCore9ImageInfoC2ERKN9Libraries8VideoOut20BufferAttributeGroupEm": [
+        2,
+        0,
+        1,
+        676448,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN9VideoCore24IsVulkanFormatCompatibleEN2vk6FormatES1_": [
+        2,
+        0,
+        1,
+        676480,
+        868
+      ],
+      "_GLOBAL__sub_I__ZN9VideoCore7SamplerC2ERKN6Vulkan8InstanceERKN6AmdGpu7SamplerENS5_17BorderColorBufferE": [
+        2,
+        0,
+        1,
+        677376,
+        20
+      ],
+      "_GLOBAL__sub_I__ZN9VideoCore5Image16global_image_uidE": [
+        2,
+        0,
+        1,
+        677408,
+        60
+      ],
+      "_GLOBAL__sub_I__ZN7Storage9ProcessIOERKSt10stop_token": [
+        2,
+        0,
+        1,
+        677472,
+        388
+      ],
+      "_GLOBAL__sub_I_lift_abnormal_exit_capture": [
+        2,
+        0,
+        1,
+        677888,
+        36
+      ],
+      "_GLOBAL__sub_I_eh_globals.cc": [
+        2,
+        0,
+        1,
+        678528,
+        56
+      ],
+      "_GLOBAL__sub_I_mutex.cc": [
+        2,
+        0,
+        1,
+        679232,
+        20
+      ],
+      "_GLOBAL__sub_I_GlslangToSpv.cpp": [
+        2,
+        0,
+        1,
+        667264,
+        16
+      ],
+      "_GLOBAL__sub_I_Initialize.cpp": [
+        2,
+        0,
+        1,
+        668928,
+        1352
+      ],
+      "_GLOBAL__sub_I_cxx11_locale_inst.cc": [
+        2,
+        0,
+        1,
+        678592,
+        164
+      ],
+      "_GLOBAL__sub_I_cxx11_wlocale_inst.cc": [
+        2,
+        0,
+        1,
+        678784,
+        164
+      ],
+      "_GLOBAL__sub_I_locale_inst.cc": [
+        2,
+        0,
+        1,
+        678976,
+        244
+      ]
+    }
+  },
+  "tls": [
+    {
+      "section": ".tbss",
+      "parent_header": [
+        232,
+        8,
+        1027,
+        190644832,
+        190710368,
+        231584,
+        0,
+        0,
+        16,
+        0
+      ],
+      "candidate_header": [
+        232,
+        8,
+        1027,
+        190644832,
+        190710368,
+        231584,
+        0,
+        0,
+        16,
+        0
+      ],
+      "content_equal": true,
+      "parent_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "candidate_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "section": ".tdata",
+      "parent_header": [
+        225,
+        1,
+        1027,
+        190637264,
+        190702800,
+        7560,
+        0,
+        0,
+        16,
+        0
+      ],
+      "candidate_header": [
+        225,
+        1,
+        1027,
+        190637264,
+        190702800,
+        7560,
+        0,
+        0,
+        16,
+        0
+      ],
+      "content_equal": true,
+      "parent_sha256": "136ba277470c6ecbc4d5d17f6d29e8527126e9cde35a5c760ad88e3a3ad1d1b7",
+      "candidate_sha256": "136ba277470c6ecbc4d5d17f6d29e8527126e9cde35a5c760ad88e3a3ad1d1b7"
+    }
+  ],
+  "wrapper_consumers": "wrapper-consumers.json",
+  "providers": "554 ordered LOAD exact; 545 unchanged inputs; only bare_dispatch_guest.o replaced",
+  "declared_changes": [
+    "I01 exact corpus/dispatcher including all DMB; bare_dispatch_guest quota native bypass only, text +40 bytes",
+    "No new TLS/constructor/object; relink moves addresses, pointers, unwind, build identity and padding",
+    "75320 final row pointers individually checked against symbol+addend"
+  ],
+  "row_relocations": "row-relocations.json",
+  "libgcc": "libgcc-final-offsets.json",
+  "pending": [
+    "Independent TLS pointer semantic and provider review",
+    "Final ISA",
+    "Physical startup",
+    "Inherited full source-object provenance"
+  ],
+  "provider_evidence": "provider-map.json",
+  "TLS_check": "PASS: exact initialized bytes, NOBITS sizes, flags and alignment match I01; no TLS allocation change"
+}

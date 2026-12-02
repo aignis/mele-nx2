@@ -1,0 +1,128 @@
+{
+  "task": "T1788",
+  "interface": "indirect-immutable-fastpath-v1",
+  "delivery": "out/night-20261201/indirect-immutable-fastpath-recipe.json",
+  "status": "RESEARCH_COMPLETE_CONDITIONAL_PILOT_NOT_IMPLEMENTED",
+  "scope": "One immutable-index assembly fastpath; no mutable per-site cache weakening; N03 unchanged",
+  "inputs": [
+    "out/night-20261201/indirect-hash/compose-recipe.json",
+    "out/night-20261201/indirect-dispatch-recipe.json"
+  ],
+  "for": "Ejecutor 3 / Orquestador",
+  "one_delta": {
+    "name": "immutable 1b lookup on existing mutable-cache read rejection, before SAVE",
+    "parent": "Exact sealed 1b source/object specified by compose-recipe.json; prospective separate candidate, NOT N03 modification",
+    "change": "Add bounded inline immutable probe for CALL and JMP only after original cache reader rejects odd/changed/mismatching/null payload. Leave the existing successful cache hit unchanged. Export the existing index as hidden global const solely to make the same payload addressable from assembly.",
+    "objects_changed": [
+      "bare_dispatch_guest.o",
+      "dispatch_gen.o"
+    ],
+    "why_two_objects": "One logical fastpath delta requires an assembly consumer and visibility-only change of the index producer; current index is LOCAL (nm lowercase r), so an assembly-only replacement cannot reference it. No C helper call and no mutable per-site cache.",
+    "producer_input": "out/night-20261201/indirect-hash/dispatch_gen.c",
+    "producer_edit": "At line 150660 replace static const declaration with external-linkage const, hidden visibility. Same symbol name recomp_dispatch_index, 262144 uint32 entries, identical bytes. Keep entire C lookup, sampling, rows, relocations and fallback unchanged.",
+    "assembly_input": "out/night-20261201/indirect-counter/bare_dispatch_guest.S",
+    "assembly_edit_points": "CACHE_FAST: redirect ONLY reader rejections at lines 62,65,70,71 to an immutable-probe label. Gates 50/54 and quota failures 83/85 still branch directly to original slow restoration. Immutable success joins original quota block at line 72; failure joins original slow restoration at line 98. Original reader/writer ordering instructions and CACHE_STORE remain intact.",
+    "excluded": "No runtime switch, clocks, new TLS, mutable cache ownership change, quotas, generator corpus changes, sampling changes, N03 input/output edits or dependency on N03 completion."
+  },
+  "algorithm_contract": {
+    "hash": "uint64 wraparound ((rip ^ (rip >> 12)) * 0x9e3779b97f4a7c15) >> 46; index range 0..262143",
+    "probe": "At most 16 slots, linear wrap with &262143. Slot zero, exhausted budget, null fn, or any unavailable precondition => restore fast frame and original SAVE/diag/lookup. Nonzero slot maps row=(slot-1)*16. Only exact full-64-bit row.key == original x0 returns row.fn. Do not fast-return null or route host/external inside probe.",
+    "row_bounds": "Certification requires every nonzero slot <=75320, one occurrence per row; reject corrupt payload before delivery. No speculative invocation without full-key comparison.",
+    "evidence": "producer/transform.py:6-14,16-43; dispatch_gen.c:167046-167070; results.json analysis max_hit_probes=12, longest_cluster=15. Bound exhaustion must still fall back even though current real rows fit.",
+    "scratch_allocation": "Keep existing 32-byte frame (x1,x2,x3,x17). x17=hash; x3=remaining probes (16); x1=recomputed index/rows base; x2=slot then loaded row key; x16=hash multiplier then row address/result. Recompute bases inside loop instead of clobbering another live GPR. EOR+CBNZ full-key test, SUB+CBZ budget, no flag-setting arithmetic.",
+    "tail": "Resolved nonnull x16 joins original TLS quota check/decrement then original register restoration and br x16. Both CALL and JMP retain incoming LR exactly as existing fast path. Do not introduce BL/BLR or a second call-return wrapper."
+  },
+  "lifetime_and_publication": {
+    "index": "Static-initialized const 1MiB .rodata; no constructor, deletion, insertion or runtime allocation. Same values from sealed producer, not a mutable cache. Index payload SHA256 52cc7702bd0d60a2dc3b0216541067b6db7f4cb3f0b39370ce6aaa2d8e31c5b5.",
+    "rows": "const dispatch_row[75320], 16 bytes/row (uint64 key + relocated function pointer); .data.rel.ro size 1205120. Nominal section name is NOT a guarantee of hardware read-only mapping: N02 flags are writable. Static source semantics and no writer/lifetime changes are required; do not infer immutability just from name.",
+    "loader_evidence": "out/night-20261201/N02-indirect-counter/N02-indirect-counter-ME1-nx2.elf: _start 0xa8 calls __nx_dynamic via veneer, 0xc0 calls __libnx_init, 0xdc branches main. __nx_dynamic 0xac9d8e0 parses RELA/RELR; writes base-adjusted pointers at 0xac9da48 / 0xac9da90 / 0xac9dacc before return. MAP:719,770,98494 binds crt0/dynamic to /opt/devkitpro/libounce/lib/libounce.a, not an assumed stock libnx loader.",
+    "happens_before": "Relocation completes on startup thread before runtime init/constructors/main; threads created thereafter see already-initialized process image via thread-start publication. No index release/acquire protocol needed because data are not republished. Keep existing thread-start synchronization. This is not permission to remove any mutable-cache barrier.",
+    "lifetime": "Rows, index and translated code share linked NRO lifetime; no freed heap pointer retained, no dynamic rehash or per-callsite storage. Candidate must reject introduction of unload, guest target rebinding, code replacement or post-start row patching; such changes invalidate this recipe.",
+    "source_search_scope": "runtime/tools/tests symbol search found producer and const consumer runtime/bare/pd3_entry.c:753-768; not an exhaustive proof against arbitrary alias writes. Final candidate must bind same static providers and relocation footprint.",
+    "delivery_gates": "On prospective final nx2 ELF/NRO independently verify all 75320 fn words are correctly relocated executable addresses, index hash/mapping preserved, unchanged crt order, no new init/fini/TLS or unknown row writers. Do not claim final candidate publication already audited.",
+    "parent_independent_check": {
+      "elf": "out/night-20261201/N02-indirect-counter/N02-indirect-counter-ME1-nx2.elf",
+      "method": "ELF64 section/symbol/RELR/PT_LOAD parse, standard Python struct+mmap",
+      "rows_address": "0xb2c8390",
+      "row_count": 75320,
+      "relr_pointer_slots": 75320,
+      "all_fn_addends_in_executable_load": true,
+      "section_flags": 3,
+      "limit": "Parent N02 only; final prospective candidate still requires own relocation/startup checks. RELR addresses are pre-base addends, not observed runtime pointers."
+    }
+  },
+  "abi_and_observability": {
+    "gpr": "No x0 mutation. Only x16 designated scratch/result; restore x1,x2,x3,x17 on every edge; x4-x15,x18-x30 untouched by added probe. SP always aligned, same 32-byte fast frame, no leaks before tail or slow path.",
+    "nzcv_simd": "Added instructions must use non-S ADD/SUB/MUL/EOR/AND/LSR, CBZ/CBNZ and plain loads. No CMP/TST/SUBS/ADDS, no SIMD, FPCR/FPSR or software-flag context writes. Original writer flags remain inside saved slow path.",
+    "host_absent": "Zero/unknown keys and all 64-bit aliases still go original slow lookup and original host >=0x40000000 or external decision. Do not treat high bits as a guest-key truncation or branch directly to arbitrary input.",
+    "quota": "Run exactly original quota block after immutable hit; 0/1 routes slow without writing zero, >1 decrements once. Preserve Switch TPIDRRO+504/local-exec TLS addressing, native/preemptive behavior and UINT_MAX initialization. Never decrement on failed probe before slow quota processing.",
+    "sampling": "Existing acquire loads of lift_fast_diag_block and recomp_sample_enabled are retained; nonzero skips ALL fast probes. Stable ON exact global increment/cadence/reentry unchanged because C lookup unchanged. Concurrent flag transition has existing one-entry observation window; no stronger synchronous toggle guarantee asserted.",
+    "counter_semantics": "OFF lookup count stays frozen as 1a. Fewer slow lift_diag_block/context saves on cache read misses is intentional only when gates OFF and quota allows existing fast semantics. Diagnostic observation when gates ON must remain identical. Optional LIFT_INDIRECT_STATS build must be excluded from this first pilot unless explicitly given new hit semantics and substituted assertions.",
+    "reentry": "No global/TLS scratch, held lock or partially published immutable state. Sampling callback and HLE reentry must preserve caller frame, LR, all flags and SIMD with nested same-key and different-key calls. Mutable CACHE_STORE still uses original bounded ownership/publication."
+  },
+  "banks_and_oracles": [
+    {
+      "path": "out/night-20261201/indirect-counter/cache-adapted.c",
+      "related": [
+        "out/night-20261201/indirect-counter/cache-fixture.S",
+        "out/night-20261201/indirect-counter/guest_context_asm.h"
+      ],
+      "oracle": "Reuse inspect(): x0, GPR except x16, x16 target, LR, NZCV, FPCR/FPSR, all bytes q0-q31. Change only documented OFF slow-entry expectations: cold immutable-hit no longer invokes diag_calls. Quota decrements/results unchanged. Set cache cold/odd/saturated/changed-key/null and check immutable success and each slow failure. Add multiple NZCV patterns and nested targets. Old diag_calls==1/9 expectations are not candidate oracles."
+    },
+    {
+      "path": "out/night-20261201/indirect-counter/routes-adapted.c",
+      "related": "out/night-20261201/indirect-counter/routes-fixture.S",
+      "oracle": "Reuse invalid=8, host=2, concurrent=160000 routes OFF/ON and totals ON=160000 OFF=0. Extend cold/collision/odd writer overlap to force NEW assembly path, and quota=0/1/2/UINT_MAX with per-thread independence. Never execute random invalid host pointers."
+    },
+    {
+      "path": "out/night-20261201/indirect-hash/producer/counter.c",
+      "oracle": "Reuse independent binary oracle over all rows, gaps, boundaries, high-bit aliases/random keys, OFF freeze, stable ON=865537/callbacks=13 and recursive crossing 65536. This tests C only; add nonexecuting assembly-resolver fixture that returns resolved pointer for ALL keys using exactly shared probe macro. Fixture must not be a separately rewritten C hash."
+    },
+    {
+      "path": "out/night-20261201/indirect-hash/synthetic.c",
+      "related": "out/night-20261201/indirect-hash/forced-fallback.c",
+      "oracle": "Reuse synthetic collision/wrap and >16 probe exhaustion inputs; adapt actual assembly shared macro to synthetic certified tables, prove fallback reached rather than only testing C lookup. Candidate real table all hit keys within <=12 probes; all absent inputs still full-key guarded."
+    },
+    {
+      "path": "/home/icasula/e1-t793-indirect-fastpath/tests/arm64/indirect/acceptance/routes.c",
+      "related": [
+        "/home/icasula/e1-t793-indirect-fastpath/tests/arm64/indirect/acceptance/routes.S",
+        "tests/arm64/indirect/run.py",
+        "tests/arm64/indirect/run_shim.py",
+        "tests/arm64/indirect/run_memory.py"
+      ],
+      "oracle": "Reuse bridge/reference and HLE reentry cases with candidate providers bound by hash. Historical PASS is not acceptance of new assembly. QEMU concurrency/TSAN of C do not prove physical weak-order behavior."
+    }
+  ],
+  "reject_if": [
+    "Any wrong pointer/key/host/external result; unresolved static symbol; index/table mismatch, missing relocation or fn outside executable image.",
+    "Any register/flags/SIMD/LR/SP/context/reentry discrepancy beyond designated x16 scratch, or a flag-setting probe instruction.",
+    "Any skipped/multiple quota decrement, zero/one policy change, altered diagnostic gate, ON counts/cadence/reentry mismatch.",
+    "Any weakened/deleted LDAR/DMB/LDAXR/STXR/STLR in mutable reader/writer, dynamic index construction, cache publishing change or changed mutable lifetime.",
+    "Any bank only exercises old mutable hits or stub C resolver; no direct candidate probe oracle; do not accept merely because 1b historical banks pass.",
+    "Any changes outside the two declared objects/expected layout relocations; missing final independent startup/ISA/wrapper checks.",
+    "No physical benefit measured: report unproven performance, do not extrapolate lookup timing into FPS or block N03."
+  ],
+  "license": {
+    "external_code_recommended": false,
+    "local": "LICENSE:1-3 GNU GPL v3; reuse local assembly/index/banks only",
+    "maturity": "1b C banks recorded PASS; proposed assembly integration is unimplemented, not validated"
+  },
+  "activity": {
+    "implementation_modified": false,
+    "compiled": false,
+    "banks_run": false,
+    "console_or_ftp": false,
+    "N03_modified_or_blocked": false,
+    "only_written_artifact": "out/night-20261201/indirect-immutable-fastpath-recipe.json",
+    "background_processes_pending": false,
+    "read_only_query_note": "Stopped an inefficient symbol-name scan and repeated with bounded name comparison; no compile or bank."
+  },
+  "input_hashes": {
+    "out/night-20261201/indirect-hash/compose-recipe.json": "e39ffc10c0a5b06cdb7a6432b6a6ddc49b2a6cc2605795ebdceb2ad9ccc4d977",
+    "out/night-20261201/indirect-dispatch-recipe.json": "fde93828ccf14c37a16b710803a2ed3dd4eda6ac3715993aca7bb52c61f731ba",
+    "out/night-20261201/indirect-hash/dispatch_gen.c": "83cf695390d6c8baa5fd7c885eccb674e41ba84ba5c1c573c488708635aed28a",
+    "out/night-20261201/indirect-hash/dispatch_gen.o": "1f38f809955b6c6db3c5ad9ef02d4266328644df66f42c95a3c132bb8baae038",
+    "out/night-20261201/indirect-counter/bare_dispatch_guest.S": "e9d11ce2e4e5afea0ff4834f959768d849be1acc4ffcf75fac51c82d4555ad99"
+  }
+}
