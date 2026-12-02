@@ -1,0 +1,36 @@
+{
+  "task": "T2213",
+  "status": "PARTIAL_GENERATOR_PASS_CORPUS_BLOCKED",
+  "generator_commit": "afbd41fa19971d789393c799736a4733194dc989",
+  "game_pipeline_commit": "0a9427b0",
+  "tests": [
+    "disasm",
+    "lifter",
+    "emitter",
+    "vet",
+    "6 PF dead emission cases preserving AF"
+  ],
+  "blocker": {
+    "guest": "0x1cf48b0",
+    "chunk": "code_462",
+    "reason": "Instructionless shim recognizer expects add x0,x0,_shim prefix; ELF source uses :lo12:_shim_unresolved_stub",
+    "attempts": 2
+  },
+  "historical_objects_used": 0,
+  "assembled_objects": 0,
+  "emulator": "NOT_RUN",
+  "thor": "NOT_RUN",
+  "console": "NOT_READY",
+  "artifacts": {
+    "out\\t2213-f3-corpus\\input-manifest.json": "c9ca103bef9002b4327563b33bb446d23460c2ca39a60e5221f8f40254b62b4e",
+    "out\\t2213-f3-corpus\\generator-sources.json": "879186381592bca09a59cec6d00efdd59319fc66ea8ee1abd4818a547250199c",
+    "out\\t2213-f3-corpus\\generation.json": "4823032c360a0bddc96e983ce308a51e8d7a4ad234f5034d735594fe0e87b5e1",
+    "out\\t2213-f3-corpus\\generator-test-v2.log": "d3f9f6965f110342fda3945867c9e76abd0847c1a507ac2b5552e687d387ddca",
+    "out\\t2213-f3-corpus\\vet-v2.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "out\\t2213-f3-corpus\\relift-v2.log": "234cf3f5c08326c33ebb73dcfc98937d6382526833a6ac7c243839accdb5fcec"
+  },
+  "limits": [
+    "Partial generation preserved; no complete 466-member corpus or correctness verdict.",
+    "F2/F2a untouched."
+  ]
+}
