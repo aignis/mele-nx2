@@ -1,0 +1,33 @@
+{
+  "task": "T1936",
+  "library": "out/t1936-thor-savedata/aarch64-linux/libthor_savedata.a",
+  "sha256": "68ace85efdad2774210614b9ba6a3bbff4e79196cba47b97278e173a4ca5d338",
+  "target": "AArch64 GNU/Linux; same GNU libc target as T1931; not Bionic shared ABI",
+  "build": "wsl -d Ubuntu -- python3 /mnt/v/masseffect/me1-sw2/scripts/t1936/build.py",
+  "verify": "wsl -d Ubuntu -- python3 /mnt/v/masseffect/me1-sw2/scripts/t1936/verify.py",
+  "integration": [
+    "Remove no-op/strong definitions of lift_savedata_hle, lift_savedata_set_root, lift_savedata_set_app_root and lift_savedata_dialog_respond from standalone platform provider before linking; duplicate strong symbols must fail",
+    "Link this archive after HLE consumers, using AArch64 GNU/Linux C++ driver or -lstdc++ -pthread; preserve exceptions support; static final link as T1931",
+    "Before guest initialization, call lift_savedata_set_root with a dedicated absolute POSIX save directory and lift_savedata_set_app_root with absolute asset root; require both returns zero",
+    "No default Linux root or environment override; root changes after Initialize are rejected; guest namespace remains /savedata0",
+    "Keep effective shim dispatch before legacy HLE; handled=0 preserves result and still acquires/releases real mutex for valid arguments",
+    "No automatic dialog acceptance; external UI response through lift_savedata_dialog_respond remains required"
+  ],
+  "origins": {
+    "savedata": "133 prepared source exact SHA256; effective object c71cfb5a recorded in receipt133/T1819 contract",
+    "psf": "122 source memory codec unchanged; only effective126/133 sd_psf_search extension retained",
+    "contracts": "T1768 contract retained through T1819 savedata-contract-recipe.json; full-provider mutex/canary/null/size0 tested here"
+  },
+  "evidence": {
+    "receipt133": "out/133-savedata-names-prepared/receipt.json",
+    "contract": "out/night-20261201/fast-memcmp/savedata-contract-recipe.json",
+    "tests": "out/t1936-thor-savedata/receipt.json",
+    "mutex_tests": "out/t1936-thor-savedata/contract-receipt.json"
+  },
+  "limits": [
+    "No runner modifications or game startup",
+    "No real saves accessed",
+    "No Switch equivalence rebuild or physical execution; no SIGILL diagnosis",
+    "No FPS or performance claim"
+  ]
+}

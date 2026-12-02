@@ -1,0 +1,74 @@
+[
+  {
+    "command": [
+      "gcc",
+      "-O2",
+      "-pthread",
+      "-c",
+      "/mnt/v/masseffect/me1-sw2/scripts/t1936/contract.c",
+      "-o",
+      "/tmp/me1-build/t1936/host-contract.o"
+    ],
+    "returncode": 0,
+    "stdout": ""
+  },
+  {
+    "command": [
+      "g++",
+      "-pthread",
+      "/tmp/me1-build/t1936/host-contract.o",
+      "/mnt/v/masseffect/me1-sw2/out/t1936-thor-savedata/host/libthor_savedata.a",
+      "-Wl,--wrap=pthread_mutex_lock,--wrap=pthread_mutex_unlock",
+      "-o",
+      "/tmp/me1-build/t1936/host-contract"
+    ],
+    "returncode": 0,
+    "stdout": ""
+  },
+  {
+    "command": [
+      "/tmp/me1-build/t1936/host-contract"
+    ],
+    "returncode": 0,
+    "stdout": "PASS real full-provider decline/null/size0/mutex contention\n"
+  },
+  {
+    "command": [
+      "aarch64-linux-gnu-gcc",
+      "-O2",
+      "-pthread",
+      "-c",
+      "/mnt/v/masseffect/me1-sw2/scripts/t1936/contract.c",
+      "-o",
+      "/tmp/me1-build/t1936/aarch64-linux-contract.o"
+    ],
+    "returncode": 0,
+    "stdout": ""
+  },
+  {
+    "command": [
+      "/home/icasula/e2-t238-toolchain/usr/bin/aarch64-linux-gnu-g++-13",
+      "-B/usr/lib/gcc-cross/aarch64-linux-gnu/13/",
+      "-B/usr/aarch64-linux-gnu/lib/",
+      "-B/usr/aarch64-linux-gnu/bin/",
+      "-L/home/icasula/e2-t238-toolchain/usr/lib/gcc-cross/aarch64-linux-gnu/13",
+      "-static",
+      "-pthread",
+      "/tmp/me1-build/t1936/aarch64-linux-contract.o",
+      "/mnt/v/masseffect/me1-sw2/out/t1936-thor-savedata/aarch64-linux/libthor_savedata.a",
+      "-Wl,--wrap=pthread_mutex_lock,--wrap=pthread_mutex_unlock",
+      "-o",
+      "/tmp/me1-build/t1936/aarch64-linux-contract"
+    ],
+    "returncode": 0,
+    "stdout": ""
+  },
+  {
+    "command": [
+      "qemu-aarch64-static",
+      "/tmp/me1-build/t1936/aarch64-linux-contract"
+    ],
+    "returncode": 0,
+    "stdout": "PASS real full-provider decline/null/size0/mutex contention\n"
+  }
+]

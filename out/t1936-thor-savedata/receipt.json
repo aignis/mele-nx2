@@ -1,0 +1,313 @@
+{
+  "task": "T1936",
+  "status": "PASS_ISOLATED_LINUX_PROVIDER",
+  "inputs": {
+    "source/lift_savedata.c": "5d3a7d64c669aaa6d024a1ff2ee5bf577abc6fa683e1dd58c70fa68f9e014aa5",
+    "source/lift_savedata.h": "c585cfe6a357ff218cab19c4654014f4132904ec4c6b60179971a1ed9f205e3b",
+    "source/lift_savedata_psf.h": "3a232a7568c6dd3b408ad7d1cf59e30563f45c44a96b98193357f87b20969934",
+    "source/lift_savedata_psf.cpp": "058c9b03f79f1e10569420b935c98c4fc391f5a6742e5317255dd5910cc1e138",
+    "source/check.c": "2f51b79dae9916b06d38ff01f85f06851cd6f1cccc6c5d17b93b0505384fb2f1",
+    "source/psf_upstream/port_assert.h": "fc5ec068eeba8d44dc9602426d0ff22fda76dce2fe6469d97a432331288b0a27",
+    "source/psf_upstream/psf.cpp": "37a7151762794c3a3ce74ade6b54be4dfbdf9acd8e95f017e9d65e10fad96f66",
+    "source/psf_upstream/psf.h": "1fc55df92dd7f1d2bad068b0b65eb335008238aebebc48cf03554ab27ee2f754",
+    "source/psf_upstream/common/endian.h": "a793cfb31a2039498c2f95c59c4188566ed77a57fce3b359a3f6cdbd0c842275",
+    "source/psf_upstream/common/types.h": "d3f683316c81841456578d5faa3796ffda157c693dba7b558e18220a3b12a4bc"
+  },
+  "commands": [
+    {
+      "name": "host-lift_savedata",
+      "command": [
+        "gcc",
+        "-std=gnu11",
+        "-O2",
+        "-g",
+        "-pthread",
+        "-I/mnt/v/masseffect/me1-sw2/scripts/t1936/source",
+        "-I/mnt/v/masseffect/me1-sw2/scripts/t1936/source/psf_upstream",
+        "-c",
+        "/mnt/v/masseffect/me1-sw2/scripts/t1936/source/lift_savedata.c",
+        "-o",
+        "/mnt/v/masseffect/me1-sw2/out/t1936-thor-savedata/host/lift_savedata.o"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "host-lift_savedata_psf",
+      "command": [
+        "g++",
+        "-std=c++23",
+        "-O2",
+        "-g",
+        "-pthread",
+        "-I/mnt/v/masseffect/me1-sw2/scripts/t1936/source",
+        "-I/mnt/v/masseffect/me1-sw2/scripts/t1936/source/psf_upstream",
+        "-c",
+        "/mnt/v/masseffect/me1-sw2/scripts/t1936/source/lift_savedata_psf.cpp",
+        "-o",
+        "/mnt/v/masseffect/me1-sw2/out/t1936-thor-savedata/host/lift_savedata_psf.o"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "host-psf",
+      "command": [
+        "g++",
+        "-std=c++23",
+        "-O2",
+        "-g",
+        "-pthread",
+        "-I/mnt/v/masseffect/me1-sw2/scripts/t1936/source",
+        "-I/mnt/v/masseffect/me1-sw2/scripts/t1936/source/psf_upstream",
+        "-c",
+        "/mnt/v/masseffect/me1-sw2/scripts/t1936/source/psf_upstream/psf.cpp",
+        "-o",
+        "/mnt/v/masseffect/me1-sw2/out/t1936-thor-savedata/host/psf.o"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "host-archive",
+      "command": [
+        "ar",
+        "rcs",
+        "/mnt/v/masseffect/me1-sw2/out/t1936-thor-savedata/host/libthor_savedata.a",
+        "/mnt/v/masseffect/me1-sw2/out/t1936-thor-savedata/host/lift_savedata.o",
+        "/mnt/v/masseffect/me1-sw2/out/t1936-thor-savedata/host/lift_savedata_psf.o",
+        "/mnt/v/masseffect/me1-sw2/out/t1936-thor-savedata/host/psf.o"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "host-check-compile",
+      "command": [
+        "gcc",
+        "-O1",
+        "-g",
+        "-pthread",
+        "-I/mnt/v/masseffect/me1-sw2/scripts/t1936/source",
+        "-c",
+        "/mnt/v/masseffect/me1-sw2/scripts/t1936/source/check.c",
+        "-o",
+        "/tmp/me1-build/t1936/host-check.o"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "host-test-link",
+      "command": [
+        "g++",
+        "-pthread",
+        "/tmp/me1-build/t1936/host-check.o",
+        "/mnt/v/masseffect/me1-sw2/out/t1936-thor-savedata/host/libthor_savedata.a",
+        "-Wl,--wrap=write,--wrap=fsync",
+        "-o",
+        "/tmp/me1-build/t1936/host-check"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "host-write",
+      "command": [
+        "/tmp/me1-build/t1936/host-check",
+        "write",
+        "/tmp/me1-build/t1936/t1936-host-w5uz55os"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "host-read",
+      "command": [
+        "/tmp/me1-build/t1936/host-check",
+        "read",
+        "/tmp/me1-build/t1936/t1936-host-w5uz55os"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "host-fixture",
+      "command": [
+        "/tmp/me1-build/t1936/host-check",
+        "fixture",
+        "/tmp/me1-build/t1936/t1936-host-cpoleb5w"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "host-errors",
+      "command": [
+        "/tmp/me1-build/t1936/host-check",
+        "errors",
+        "/tmp/me1-build/t1936/t1936-host-7fsl3nld"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "aarch64-linux-lift_savedata",
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-std=gnu11",
+        "-B/usr/aarch64-linux-gnu/bin/",
+        "-isystem",
+        "/usr/lib/gcc-cross/aarch64-linux-gnu/13/include",
+        "-isystem",
+        "/usr/aarch64-linux-gnu/include",
+        "-O2",
+        "-g",
+        "-pthread",
+        "-I/mnt/v/masseffect/me1-sw2/scripts/t1936/source",
+        "-I/mnt/v/masseffect/me1-sw2/scripts/t1936/source/psf_upstream",
+        "-c",
+        "/mnt/v/masseffect/me1-sw2/scripts/t1936/source/lift_savedata.c",
+        "-o",
+        "/mnt/v/masseffect/me1-sw2/out/t1936-thor-savedata/aarch64-linux/lift_savedata.o"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "aarch64-linux-lift_savedata_psf",
+      "command": [
+        "/home/icasula/e2-t238-toolchain/usr/bin/aarch64-linux-gnu-g++-13",
+        "-std=c++23",
+        "-B/usr/aarch64-linux-gnu/bin/",
+        "-isystem",
+        "/usr/lib/gcc-cross/aarch64-linux-gnu/13/include",
+        "-isystem",
+        "/usr/aarch64-linux-gnu/include",
+        "-O2",
+        "-g",
+        "-pthread",
+        "-I/mnt/v/masseffect/me1-sw2/scripts/t1936/source",
+        "-I/mnt/v/masseffect/me1-sw2/scripts/t1936/source/psf_upstream",
+        "-c",
+        "/mnt/v/masseffect/me1-sw2/scripts/t1936/source/lift_savedata_psf.cpp",
+        "-o",
+        "/mnt/v/masseffect/me1-sw2/out/t1936-thor-savedata/aarch64-linux/lift_savedata_psf.o"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "aarch64-linux-psf",
+      "command": [
+        "/home/icasula/e2-t238-toolchain/usr/bin/aarch64-linux-gnu-g++-13",
+        "-std=c++23",
+        "-B/usr/aarch64-linux-gnu/bin/",
+        "-isystem",
+        "/usr/lib/gcc-cross/aarch64-linux-gnu/13/include",
+        "-isystem",
+        "/usr/aarch64-linux-gnu/include",
+        "-O2",
+        "-g",
+        "-pthread",
+        "-I/mnt/v/masseffect/me1-sw2/scripts/t1936/source",
+        "-I/mnt/v/masseffect/me1-sw2/scripts/t1936/source/psf_upstream",
+        "-c",
+        "/mnt/v/masseffect/me1-sw2/scripts/t1936/source/psf_upstream/psf.cpp",
+        "-o",
+        "/mnt/v/masseffect/me1-sw2/out/t1936-thor-savedata/aarch64-linux/psf.o"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "aarch64-linux-archive",
+      "command": [
+        "aarch64-linux-gnu-ar",
+        "rcs",
+        "/mnt/v/masseffect/me1-sw2/out/t1936-thor-savedata/aarch64-linux/libthor_savedata.a",
+        "/mnt/v/masseffect/me1-sw2/out/t1936-thor-savedata/aarch64-linux/lift_savedata.o",
+        "/mnt/v/masseffect/me1-sw2/out/t1936-thor-savedata/aarch64-linux/lift_savedata_psf.o",
+        "/mnt/v/masseffect/me1-sw2/out/t1936-thor-savedata/aarch64-linux/psf.o"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "aarch64-linux-check-compile",
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-O1",
+        "-g",
+        "-pthread",
+        "-I/mnt/v/masseffect/me1-sw2/scripts/t1936/source",
+        "-c",
+        "/mnt/v/masseffect/me1-sw2/scripts/t1936/source/check.c",
+        "-o",
+        "/tmp/me1-build/t1936/aarch64-linux-check.o"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "aarch64-linux-test-link",
+      "command": [
+        "/home/icasula/e2-t238-toolchain/usr/bin/aarch64-linux-gnu-g++-13",
+        "-B/usr/lib/gcc-cross/aarch64-linux-gnu/13/",
+        "-B/usr/aarch64-linux-gnu/lib/",
+        "-B/usr/aarch64-linux-gnu/bin/",
+        "-L/home/icasula/e2-t238-toolchain/usr/lib/gcc-cross/aarch64-linux-gnu/13",
+        "-pthread",
+        "-static",
+        "/tmp/me1-build/t1936/aarch64-linux-check.o",
+        "/mnt/v/masseffect/me1-sw2/out/t1936-thor-savedata/aarch64-linux/libthor_savedata.a",
+        "-Wl,--wrap=write,--wrap=fsync",
+        "-o",
+        "/tmp/me1-build/t1936/aarch64-linux-check"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "aarch64-linux-write",
+      "command": [
+        "qemu-aarch64-static",
+        "/tmp/me1-build/t1936/aarch64-linux-check",
+        "write",
+        "/tmp/me1-build/t1936/t1936-aarch64-linux-57imw34g"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "aarch64-linux-read",
+      "command": [
+        "qemu-aarch64-static",
+        "/tmp/me1-build/t1936/aarch64-linux-check",
+        "read",
+        "/tmp/me1-build/t1936/t1936-aarch64-linux-57imw34g"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "aarch64-linux-fixture",
+      "command": [
+        "qemu-aarch64-static",
+        "/tmp/me1-build/t1936/aarch64-linux-check",
+        "fixture",
+        "/tmp/me1-build/t1936/t1936-aarch64-linux-g6jgo8f0"
+      ],
+      "returncode": 0
+    },
+    {
+      "name": "aarch64-linux-errors",
+      "command": [
+        "qemu-aarch64-static",
+        "/tmp/me1-build/t1936/aarch64-linux-check",
+        "errors",
+        "/tmp/me1-build/t1936/t1936-aarch64-linux-u5iem3be"
+      ],
+      "returncode": 0
+    }
+  ],
+  "artifacts": {
+    "host/libthor_savedata.a": "dfa13bb8496973d9d02b639fc83c63a2138f3f9c9ef0f2186dc2fa46e195fe5b",
+    "host/lift_savedata.o": "96d78b4c35257663e96ce27679612e85faae0863e4b40a361759398999cceeb6",
+    "host/lift_savedata_psf.o": "335cf8ed6e48125840ea7b1265adb6eb3c2e0ebfb0bd3fd116af12ccbc4e6024",
+    "host/psf.o": "dcae282bd9c9fa110729b45ab4f20d9ea18ac1e2ba03cd967977879c8cd3f882",
+    "aarch64-linux/libthor_savedata.a": "68ace85efdad2774210614b9ba6a3bbff4e79196cba47b97278e173a4ca5d338",
+    "aarch64-linux/lift_savedata.o": "cba2ee23b4b7b16570abd33cef0ef5ea22b034e9afc044242b8ad61264abaf6b",
+    "aarch64-linux/lift_savedata_psf.o": "869d92f60c5c043ab376232855bb71c0179d73e7997bece96bf1aa636ba18e35",
+    "aarch64-linux/psf.o": "ba5249e0afc6909740c8f9ee6396191a1f9e32b6d78f0d341d4545fa56109adc"
+  },
+  "platform_delta": "none: existing non-__SWITCH__ POSIX branch, real pthread mutex and PSF retained",
+  "limits": [
+    "No Thor device execution or game startup",
+    "No Bionic ABI certification: target is static AArch64 GNU/Linux as T1931",
+    "Inherited Switch object to source provenance not rebuilt",
+    "No real saves accessed"
+  ]
+}

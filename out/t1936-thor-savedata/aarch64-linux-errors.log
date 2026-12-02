@@ -1,0 +1,1 @@
+PASS COPY_ICON failure/absence, ENOSPC, fsync failure, cached metadata unchanged, broken PSF
