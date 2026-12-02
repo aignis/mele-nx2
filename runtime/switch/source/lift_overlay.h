@@ -5,7 +5,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-typedef struct { unsigned hud, apm, fps, refresh_ms, resolution, instrumentation; } LiftOverlayConfig;
+typedef struct { unsigned hud, apm, fps, refresh_ms, resolution; } LiftOverlayConfig;
 typedef struct { uint64_t chord_start, previous, next_frame, io_last; unsigned capture_until_release, chord_armed, open, submenu, selected, marker, count, cursor; uint64_t interval_ns, interval_frames; uint64_t frame_ns[120]; LiftOverlayConfig config; unsigned resolution_applied; } LiftOverlay;
 enum { OVERLAY_ZL=1u<<0, OVERLAY_ZR=1u<<1, OVERLAY_MINUS=1u<<2, OVERLAY_UP=1u<<3, OVERLAY_DOWN=1u<<4, OVERLAY_LEFT=1u<<5, OVERLAY_RIGHT=1u<<6, OVERLAY_A=1u<<7, OVERLAY_B=1u<<8 };
 void lift_overlay_init(LiftOverlay *s);
@@ -43,8 +43,6 @@ void lift_overlay_get_hud_lines(char *dst, size_t size);
 unsigned lift_overlay_hud_mode(void);
 unsigned lift_overlay_revision(void);
 unsigned lift_overlay_selected_row(void);
-unsigned lift_overlay_menu_count(unsigned submenu);
-unsigned lift_overlay_menu_row(unsigned submenu,unsigned position,unsigned *id,unsigned *navigable);
 unsigned lift_overlay_is_open(void);
 uint64_t lift_overlay_clk_gpu_mhz(void);
 unsigned lift_overlay_apm_mode(void);
