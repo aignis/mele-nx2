@@ -1,0 +1,44 @@
+{
+  "task": "T2283",
+  "status": "PREPARED_MENU_COMPILED_WAIT_E1_SVC_FIX",
+  "base_commit": "1f653dabe56586065005bc3a778d85a79a83cdb6",
+  "reference_NRO": {
+    "path": "out/t2248-diagnostic/F2-hilos-ABI2-ME1.nro",
+    "bytes": 182775864,
+    "sha256": "95e1763093c174dc67b7f1719813e5c2b6aa013fdabc486cbaa754a837c415b0"
+  },
+  "base_link": "metadata/tasks/T2248/link-command.json",
+  "base_inputs": "metadata/tasks/T2248/link-index.json",
+  "base_inputs_blob_sha256": "d879ea77b44e264eef373ac5522d3f038c7f0222977169fff895924ce7247d86",
+  "source_commit": "06ddc9301fe642d99884b243a1e11d02e5bc7ca4",
+  "menu_delivery": "9be953eaac21c5353352266368835fc94d84ff04",
+  "closure": [
+    "lift_overlay.o"
+  ],
+  "configuration": {
+    "LIFT_RUNTIME_TRACE": 1,
+    "T2217_TRACE": 1,
+    "profiler": "Original old-profiler OFF archive",
+    "interval": 0
+  },
+  "menu_object": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t2283-diag-menu/lift_overlay.o",
+    "sha256": "53189b6d2cc938be67faa972ee21915b7fb7bba6b058548fa3d592af4de3e317",
+    "receipt": "/mnt/v/masseffect/me1-sw2/out/t2283-diag-menu/lift_overlay.o.receipt.json",
+    "receipt_sha256": "63f2e8d2489320838f4809df674aa489d3b2f86d99e8a40db328e95fcb0f1059",
+    "replaces": "/mnt/v/masseffect/me1-sw2/out/t2248-diagnostic/lift_overlay.o",
+    "previous_sha256": "894ffc66ae17fbe8766aff492aaed105e1852740f5407cdcf9ce247a8096beb6"
+  },
+  "SVC_reservation": "Only final E1/T2280 SVC/runtime semantic fix and its proven consumer closure; no guessed object names or alternative SVC implementation. E1 may require rebuilding already selected menu if shared ABI headers change.",
+  "composition": [
+    "Clone exact diagnostic T2248 link command and all input hashes; replace menu and only final accredited E1 fix closure.",
+    "Retain diagnostic runtime trace wrappers, ABI2 renderer and corpus. Do not select bindings T2271 archive or F3/T2262 OFF objects.",
+    "Fresh clean diagnostic link under new filename after E1 final receipt; never overwrite approved bindings or prior diagnostic.",
+    "Revalidate ABI and native thread/SVC argument contracts, map providers, all retained hashes, QEMU/check_nro/global_gate; one review and ISA parallel before FTP. Auditor parallel/post-upload under811.",
+    "Capture remains explicit bounded60s OFF/ON/OFF and cfg0; visibility improvement is not a fix or explanation for the SVC crash."
+  ],
+  "pending": [
+    "Final E1/T2280 fix/source/object receipts",
+    "Fresh link and all candidate gates; no candidate ready yet"
+  ]
+}
