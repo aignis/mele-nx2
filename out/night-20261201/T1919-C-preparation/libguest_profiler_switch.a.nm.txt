@@ -1,0 +1,69 @@
+
+profiler.c.o:
+                 U __aarch64_read_tp
+                 U memcpy
+0000000000000000 T pf_activate
+0000000000000000 T pf_bind_trace
+0000000000000000 T pf_configure
+0000000000000024 B pf_enabled
+0000000000000000 T pf_event
+0000000000000000 T pf_failures
+0000000000000000 T pf_hle_publish
+0000000000000000 T pf_lost
+0000000000000000 T pf_records
+0000000000000000 T pf_rejections
+0000000000000000 T pf_reset
+0000000000000000 T pf_sample
+0000000000000000 T pf_sample_thread
+0000000000000000 T pf_wait_publish
+
+capture.c.o:
+00000000000000e0 T pc_bind
+0000000000000000 T pc_configure
+0000000000000360 T pc_drain
+00000000000001a0 T pc_finish
+0000000000000140 T pc_mark
+000000000000046c T pc_seal
+0000000000000248 T pc_tick
+                 U pf_configure
+                 U pf_lost
+                 U pf_records
+                 U pf_sample_thread
+
+switch_capture.c.o:
+                 U __aarch64_read_tp
+                 U lift_guest_context_current
+                 U lift_host_active_context_v2
+                 U lift_overlay_log
+                 U lift_pf_close
+                 U lift_pf_open
+                 U lift_pf_write
+                 U lift_session_boot_trace
+                 U ouncevk_profile_read
+                 U pc_bind
+                 U pc_configure
+                 U pc_drain
+                 U pc_finish
+                 U pc_mark
+                 U pc_seal
+                 U pc_tick
+                 U pf_activate
+                 U pf_bind_trace
+                 U pf_rejections
+0000000000000000 T pf_switch_failure
+0000000000000000 T pf_switch_init
+0000000000000000 T pf_switch_mark
+0000000000000000 T pf_switch_principal
+0000000000000000 T pf_switch_status
+0000000000000000 T pf_switch_stop
+                 U snprintf
+                 U svcSleepThread
+                 U threadClose
+                 U threadCreate
+                 U threadStart
+                 U threadWaitForExit
+
+bridge.S.o:
+0000000000000000 T pf_bridge
+                 U pf_enabled
+                 U pf_event
