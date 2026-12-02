@@ -3,6 +3,7 @@ from pathlib import Path
 import hashlib,json,shutil
 W=Path(__file__).resolve().parents[2];O=Path('/mnt/v/masseffect/me1-sw2/out/t2256-f3-complete');P=Path('/tmp/me1-build/t2256-qemu64-v2')
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+receiver=json.loads((O/'received/validated-inputs.json').read_text());assert receiver['status']=='INPUTS_VALIDATED_NOT_LINKED' and receiver['manifest_sha256']==sha(O/'delivery-manifest.json')
 manifest=json.loads((O/'delivery-manifest.json').read_text());assert manifest['gates']['fresh_QEMU64']=='FAIL_SIGTRAP_first_case'
 D=O/'qemu64-failure';D.mkdir(exist_ok=True)
 for n in ['arm','native','arm.S']:
