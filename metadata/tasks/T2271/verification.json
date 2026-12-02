@@ -1,0 +1,68 @@
+{
+  "task": "T2271",
+  "status": "CANDIDATE_BINDINGS_ONLY_PENDING_REVIEW_ISA",
+  "source_commit": "3f8434418b7b8642c287c2decc923378e8f63ad7",
+  "integration_commit": "3992e4fa9c1d7cbba474981697f85a54b7c14cef",
+  "link": "PASS",
+  "check_nro": "PASS_STRUCTURAL",
+  "qemu": "PASS64",
+  "global_gate": {
+    "elf": "/mnt/v/masseffect/build/t2271-bindings/F2-bindings5219-ME1-nx2.elf",
+    "sha256": "8b724da973558f4c692d1487b374e1cf1916b53a93b1ad23f6a61cc0b87227a0",
+    "mode": "all SHF_EXECINSTR code ranges using ELF $x/$d mapping symbols",
+    "code_words_scanned": 43601794,
+    "pf_bridge_calls": 0,
+    "corpus_calls": 0,
+    "pass_zero_calls": true,
+    "hits": []
+  },
+  "renderer": {
+    "path": "out/t2271-bindings/libvideocore-f2-bindings.a",
+    "sha256": "b82685cd51d874ab9156b611a7df233cc6bc5fb8a457ccf0a88161396a5658c1",
+    "members": 187
+  },
+  "archive_receipt": "archive-receipt.json",
+  "artifacts": {
+    "F2-bindings5219-ME1.elf": {
+      "bytes": 408074896,
+      "sha256": "341b2a78ce20947c07c13c96950f65857338636f48d0c9107503e34761f851ce"
+    },
+    "F2-bindings5219-ME1-nx2.elf": {
+      "bytes": 408074896,
+      "sha256": "8b724da973558f4c692d1487b374e1cf1916b53a93b1ad23f6a61cc0b87227a0"
+    },
+    "F2-bindings5219-ME1.nro": {
+      "bytes": 182755384,
+      "sha256": "b32aaa39612f6e1286f363a0d05f18dd31e71a91c81075ef496e88c60b0e100b"
+    },
+    "F2-bindings5219-ME1.map": {
+      "bytes": 28709967,
+      "sha256": "1aeb275630149122609f0edf4c7e7c831aae3f467d03fc5a0d93c3a58805cf5d"
+    }
+  },
+  "configuration": {
+    "feature": 5572,
+    "game": "CUSA19500",
+    "interval": 0,
+    "frozen_at_construction": true,
+    "asset": "/mnt/v/masseffect/me1-sw2/out/t2181-f2/CUSA19500-submit-draw-interval.cfg",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "destination": "/switch/CUSA19500-submit-draw-interval.cfg",
+    "installation_required": true,
+    "console_state": "NOT_INSPECTED_NO_FTP",
+    "evidence": "metadata/t2169/verification.json; metadata/tasks/T2175/receipt.json"
+  },
+  "symbol_gate": "No diagnostic trace/wrapper symbols; strong resolved lift_heap_dispatch",
+  "ISA": "PENDING",
+  "review": "PENDING_SINGLE_REVIEW",
+  "optimization_accepted": false,
+  "upstream5219_complete": false,
+  "scope": "Only bindings delta over F2; runtime/corpus unchanged by hash;183 renderer members preserved",
+  "provenance": "New4 compile receipts; inherited corpus/support conserved by hash, not globally accredited.",
+  "physical_instructions": [
+    "Preserve F2-sinBucket-ME1.nro SHA893c8909 as restorable baseline; install distinct F2-bindings5219-ME1.nro and cfg0. No runtime capture action.",
+    "Same console/save/Normandy camera, clocks/resolution/settings: F2 baseline then bindings candidate; stabilize30s and record3x60s stationary windows each, with dispersion and CPU/memory per frame.",
+    "Check image correctness, storage-to-null transitions and stability; record failures and unknown measurements. Publications/s is not displayed FPS; no physical gain assumed.",
+    "Decision811: Auditor parallel/post-upload, not FTP-blocking; single review, ISA,QEMU/check_nro required."
+  ]
+}
