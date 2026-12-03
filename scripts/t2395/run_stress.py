@@ -1,7 +1,7 @@
 """Run the identical directed protocol on ARM hardware or QEMU; keep raw traces."""
 import argparse,hashlib,json,subprocess,time
 from pathlib import Path
-SCENARIOS=['sequential','pair_empty','pair_wrap','pair_pressure','reenter','callback_pressure']
+SCENARIOS=['sequential','pair_empty','pair_wrap','pair_pressure','reenter','callback_room','callback_pressure']
 def run(package,out,qemu=False,rounds=1000,repeats=3):
  out.mkdir(parents=True,exist_ok=True);rows=[]
  for mode in ['F3_AF','relaxed','T2390']:
@@ -17,7 +17,7 @@ def run(package,out,qemu=False,rounds=1000,repeats=3):
     except subprocess.TimeoutExpired:rc='HOST_TIMEOUT'
     text=trace.read_text();expected=124 if scenario=='callback_pressure' else 0
     assert rc==expected,(mode,scenario,rc,str(trace))
-    marker='WATCHDOG callback_waits_for_own_consumer' if scenario=='callback_pressure' else ('RESULT sequential_pass=1' if scenario=='sequential' else 'RESULT ownership_collision=1')
+    marker='WATCHDOG callback_waits_for_own_consumer' if scenario=='callback_pressure' else ('RESULT callback_with_room_pass=1' if scenario=='callback_room' else 'RESULT sequential_pass=1' if scenario=='sequential' else 'RESULT ownership_collision=1')
     assert marker in text,(mode,scenario,text[-1000:])
     rows.append(dict(mode=mode,scenario=scenario,repeat=repeat,returncode=rc,elapsed_s=time.monotonic()-start,trace=str(trace),sha256=hashlib.sha256(trace.read_bytes()).hexdigest(),result=[l for l in text.splitlines() if l.startswith(('RESULT','WATCHDOG'))]))
  # Directed scheduling yields identical witnesses, including failures, for all modes.

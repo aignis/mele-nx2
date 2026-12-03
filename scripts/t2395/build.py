@@ -1,5 +1,5 @@
 """Reuse T2380 exact ADD+TLS bank; substitute sealed F3 fragments for control."""
-import hashlib,json,shutil,subprocess,sys,datetime
+import hashlib,json,shutil,subprocess,sys,datetime,re
 from pathlib import Path
 W=Path(__file__).resolve().parents[2];O=Path('/mnt/v/masseffect/me1-sw2/out/t2395-ring-stress');B=Path('/tmp/me1-build/t2395')
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
@@ -26,7 +26,7 @@ def main():
   dis=subprocess.check_output(['aarch64-linux-gnu-objdump','-d',str(binary)],text=True)
   selected=[]
   for fn in ['give_back','observe']:
-   at=dis.index('<'+fn+'>:');selected.append(dis[at:dis.index('\n\n',at)])
+   at=dis.index('<'+fn+'>:');tail=dis[at:];end=re.search(r'\n[0-9a-f]+ <(?!L_)[^>]+>:',tail);selected.append(tail[:end.start()] if end else tail)
   text='\n'.join(selected);(O/(mode+'.dis')).write_text(text)
   assert text.count('dmb\tish')==dict(relaxed=0,T2390=2,F3_AF=3)[mode]
   if mode=='F3_AF':assert 'ldapr' in text and 'stlr' in text

@@ -54,6 +54,13 @@ static int reenter(void){
  int collision=outer&&nested&&a<d&&c<b;
  printf("RESULT ownership_collision=%d callback=1\n",collision);return collision?0:6;
 }
+static int callback_room(void){
+ init(3,0);uint64_t a,b;logevent(0,"consumer_callback_enter_before_return_R",0,3);
+ if(!reserve(1,2,&a,&b)||a!=3||b!=5)return 13;
+ W=b;logevent(1,"callback_publish_W",W,0);give_back(arena,3);
+ if(observe(arena)!=3||W!=5)return 14;
+ puts("RESULT callback_with_room_pass=1 pending_interval=3,5");return 0;
+}
 static int pressure(void){
  init(7,0);logevent(0,"consumer_callback_enter_before_return_R",0,7);
  uint64_t a,b;int ok=reserve(1,3,&a,&b);if(ok)return 7;
@@ -83,6 +90,7 @@ int main(int argc,char **argv){
  arena=calloc(1,0x2748000);if(!arena||argc<2)return 2;
  if(!strncmp(argv[1],"pair_",5))return pair(argv[1]);
  if(!strcmp(argv[1],"reenter"))return reenter();
+ if(!strcmp(argv[1],"callback_room"))return callback_room();
  if(!strcmp(argv[1],"callback_pressure"))return pressure();
  if(!strcmp(argv[1],"sequential"))return sequential(argc>2?atoi(argv[2]):1000);
  return 12;
