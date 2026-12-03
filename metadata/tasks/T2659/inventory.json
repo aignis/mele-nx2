@@ -1,0 +1,1392 @@
+{
+  "task": "T2659",
+  "status": "WAITING_FOR_VERIFIED_T2592_COLLECTION",
+  "utc": "2026-12-03T18:07:05.342803+00:00",
+  "candidate": {
+    "label": "f4-v1-t2592",
+    "nro": "V:\\masseffect\\me1-sw2\\out\\t2643\\F4-V1-T2592-ME1.nro",
+    "sha256": "ff2f8ba03a4479ff0c3225459e44b4db407a33d4c30f4468d56332b111ee1632",
+    "bytes": 122683448,
+    "build": "6d00ead4a844989a73ea90b9cd00a6d9"
+  },
+  "candidate_collection": "V:\\masseffect\\me1-sw2\\out\\t2657\\collection\\f4-v1-t2592",
+  "candidate_files": [],
+  "control_sessions": [
+    {
+      "build": "ad8f917d5999bc43bfd22eb2858227cc",
+      "run": "24c7c81a51c656bc6263fb2571d5c976",
+      "telemetry": "V:\\masseffect\\me1-sw2\\out\\t2634\\collection\\v1\\ad8f917d5999bc43bfd22eb2858227cc\\24c7c81a51c656bc6263fb2571d5c976\\t8-telemetry.log",
+      "telemetry_sha256": "e7fb67ca1d5a2d35c85f1f171e08ee9323171a0a5ec1679016a297fa21b54482",
+      "settings": [
+        "RESOLUTION BOOT profile=Original targets_unverified=1",
+        "RESOLUTION BOOT profile=Original targets_unverified=1",
+        "RESOLUTION BOOT profile=Original targets_unverified=1"
+      ],
+      "windows": [
+        {
+          "start_seq": 5,
+          "end_seq": 6,
+          "start_tick": 177131633,
+          "end_tick": 177136857,
+          "seconds": 5.224,
+          "frames": 146,
+          "mean_frame_ms": 35.79651024657534,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_stable": true,
+          "comparison_exclusion": null,
+          "wall_fps": 27.947932618683,
+          "main_cpu_ms_frame": 24.931506849315067,
+          "cp_cpu_ms_frame": 1.4246575342465753,
+          "cpu_semantics": "end SAMPLER per-thread interval delta / PROFILE frame delta; integer ms; sampler read boundaries approximate",
+          "main_cpu_ms_sample": 3640,
+          "view_accredited": false
+        },
+        {
+          "start_seq": 6,
+          "end_seq": 7,
+          "start_tick": 177136857,
+          "end_tick": 177142058,
+          "seconds": 5.201,
+          "frames": 152,
+          "mean_frame_ms": 34.1043987368421,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_stable": true,
+          "comparison_exclusion": null,
+          "wall_fps": 29.225149009805808,
+          "main_cpu_ms_frame": 27.11842105263158,
+          "cp_cpu_ms_frame": 1.3486842105263157,
+          "cpu_semantics": "end SAMPLER per-thread interval delta / PROFILE frame delta; integer ms; sampler read boundaries approximate",
+          "main_cpu_ms_sample": 4122,
+          "view_accredited": false
+        },
+        {
+          "start_seq": 7,
+          "end_seq": 8,
+          "start_tick": 177142058,
+          "end_tick": 177147270,
+          "seconds": 5.212,
+          "frames": 143,
+          "mean_frame_ms": 36.611369622377616,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_stable": true,
+          "comparison_exclusion": null,
+          "wall_fps": 27.436684574059864,
+          "main_cpu_ms_frame": 34.3986013986014,
+          "cp_cpu_ms_frame": 1.4195804195804196,
+          "cpu_semantics": "end SAMPLER per-thread interval delta / PROFILE frame delta; integer ms; sampler read boundaries approximate",
+          "main_cpu_ms_sample": 4919,
+          "view_accredited": false
+        },
+        {
+          "start_seq": 8,
+          "end_seq": 9,
+          "start_tick": 177147270,
+          "end_tick": 177152537,
+          "seconds": 5.267,
+          "frames": 144,
+          "mean_frame_ms": 33.89241555555555,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_stable": true,
+          "comparison_exclusion": null,
+          "wall_fps": 27.340041769508257,
+          "main_cpu_ms_frame": 19.770833333333332,
+          "cp_cpu_ms_frame": 1.6736111111111112,
+          "cpu_semantics": "end SAMPLER per-thread interval delta / PROFILE frame delta; integer ms; sampler read boundaries approximate",
+          "main_cpu_ms_sample": 2847,
+          "view_accredited": false
+        },
+        {
+          "start_seq": 9,
+          "end_seq": 10,
+          "start_tick": 177152537,
+          "end_tick": 177157822,
+          "seconds": 5.285,
+          "frames": 113,
+          "mean_frame_ms": 50.204357946902654,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_stable": true,
+          "comparison_exclusion": null,
+          "wall_fps": 21.381267738883633,
+          "main_cpu_ms_frame": 11.300884955752212,
+          "cp_cpu_ms_frame": 10.123893805309734,
+          "cpu_semantics": "end SAMPLER per-thread interval delta / PROFILE frame delta; integer ms; sampler read boundaries approximate",
+          "main_cpu_ms_sample": 1277,
+          "view_accredited": false
+        },
+        {
+          "start_seq": 10,
+          "end_seq": 11,
+          "start_tick": 177157822,
+          "end_tick": 177163075,
+          "seconds": 5.253,
+          "frames": 137,
+          "mean_frame_ms": 38.26541454014598,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_stable": true,
+          "comparison_exclusion": null,
+          "wall_fps": 26.080335046640016,
+          "main_cpu_ms_frame": 11.138686131386862,
+          "cp_cpu_ms_frame": 7.693430656934306,
+          "cpu_semantics": "end SAMPLER per-thread interval delta / PROFILE frame delta; integer ms; sampler read boundaries approximate",
+          "main_cpu_ms_sample": 1526,
+          "view_accredited": false
+        },
+        {
+          "start_seq": 11,
+          "end_seq": 12,
+          "start_tick": 177163075,
+          "end_tick": 177168364,
+          "seconds": 5.289,
+          "frames": 181,
+          "mean_frame_ms": 29.23612853038674,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_stable": true,
+          "comparison_exclusion": null,
+          "wall_fps": 34.221970126678016,
+          "main_cpu_ms_frame": 14.07182320441989,
+          "cp_cpu_ms_frame": 6.359116022099448,
+          "cpu_semantics": "end SAMPLER per-thread interval delta / PROFILE frame delta; integer ms; sampler read boundaries approximate",
+          "main_cpu_ms_sample": 2547,
+          "view_accredited": false
+        },
+        {
+          "start_seq": 12,
+          "end_seq": 13,
+          "start_tick": 177168364,
+          "end_tick": 177173628,
+          "seconds": 5.264,
+          "frames": 147,
+          "mean_frame_ms": 35.7423438367347,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_stable": true,
+          "comparison_exclusion": null,
+          "wall_fps": 27.925531914893615,
+          "main_cpu_ms_frame": 29.73469387755102,
+          "cp_cpu_ms_frame": 1.748299319727891,
+          "cpu_semantics": "end SAMPLER per-thread interval delta / PROFILE frame delta; integer ms; sampler read boundaries approximate",
+          "main_cpu_ms_sample": 4371,
+          "view_accredited": false
+        },
+        {
+          "start_seq": 13,
+          "end_seq": 14,
+          "start_tick": 177173628,
+          "end_tick": 177178887,
+          "seconds": 5.259,
+          "frames": 148,
+          "mean_frame_ms": 35.5998947027027,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_stable": true,
+          "comparison_exclusion": null,
+          "wall_fps": 28.142232363567217,
+          "main_cpu_ms_frame": 14.087837837837839,
+          "cp_cpu_ms_frame": 1.8581081081081081,
+          "cpu_semantics": "end SAMPLER per-thread interval delta / PROFILE frame delta; integer ms; sampler read boundaries approximate",
+          "main_cpu_ms_sample": 2085,
+          "view_accredited": false
+        },
+        {
+          "start_seq": 14,
+          "end_seq": 15,
+          "start_tick": 177178887,
+          "end_tick": 177184208,
+          "seconds": 5.321,
+          "frames": 155,
+          "mean_frame_ms": 34.09109553548387,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_stable": true,
+          "comparison_exclusion": null,
+          "wall_fps": 29.129862807742906,
+          "main_cpu_ms_frame": 1.0903225806451613,
+          "cp_cpu_ms_frame": 1.8451612903225807,
+          "cpu_semantics": "end SAMPLER per-thread interval delta / PROFILE frame delta; integer ms; sampler read boundaries approximate",
+          "main_cpu_ms_sample": 169,
+          "view_accredited": false
+        },
+        {
+          "start_seq": 15,
+          "end_seq": 16,
+          "start_tick": 177184208,
+          "end_tick": 177189494,
+          "seconds": 5.286,
+          "frames": 30,
+          "mean_frame_ms": 170.5067424,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_stable": true,
+          "comparison_exclusion": null,
+          "wall_fps": 5.675368898978434,
+          "main_cpu_ms_frame": 60.7,
+          "cp_cpu_ms_frame": 49.666666666666664,
+          "cpu_semantics": "end SAMPLER per-thread interval delta / PROFILE frame delta; integer ms; sampler read boundaries approximate",
+          "main_cpu_ms_sample": 1821,
+          "view_accredited": false
+        },
+        {
+          "start_seq": 16,
+          "end_seq": 17,
+          "start_tick": 177189494,
+          "end_tick": 177194744,
+          "seconds": 5.25,
+          "frames": 31,
+          "mean_frame_ms": 172.10471019354839,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_stable": true,
+          "comparison_exclusion": null,
+          "wall_fps": 5.904761904761905,
+          "main_cpu_ms_frame": 75.0,
+          "cp_cpu_ms_frame": 76.12903225806451,
+          "cpu_semantics": "end SAMPLER per-thread interval delta / PROFILE frame delta; integer ms; sampler read boundaries approximate",
+          "main_cpu_ms_sample": 2325,
+          "view_accredited": false
+        },
+        {
+          "start_seq": 17,
+          "end_seq": 18,
+          "start_tick": 177194744,
+          "end_tick": 177199978,
+          "seconds": 5.234,
+          "frames": 31,
+          "mean_frame_ms": 168.95563767741936,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_stable": true,
+          "comparison_exclusion": null,
+          "wall_fps": 5.92281238058846,
+          "main_cpu_ms_frame": 75.25806451612904,
+          "cp_cpu_ms_frame": 76.38709677419355,
+          "cpu_semantics": "end SAMPLER per-thread interval delta / PROFILE frame delta; integer ms; sampler read boundaries approximate",
+          "main_cpu_ms_sample": 2333,
+          "view_accredited": false
+        },
+        {
+          "start_seq": 18,
+          "end_seq": 19,
+          "start_tick": 177199978,
+          "end_tick": 177205211,
+          "seconds": 5.233,
+          "frames": 64,
+          "mean_frame_ms": 83.398988,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_stable": true,
+          "comparison_exclusion": null,
+          "wall_fps": 12.230078348939424,
+          "main_cpu_ms_frame": 54.09375,
+          "cp_cpu_ms_frame": 36.28125,
+          "cpu_semantics": "end SAMPLER per-thread interval delta / PROFILE frame delta; integer ms; sampler read boundaries approximate",
+          "main_cpu_ms_sample": 3462,
+          "view_accredited": false
+        },
+        {
+          "start_seq": 19,
+          "end_seq": 20,
+          "start_tick": 177205211,
+          "end_tick": 177210460,
+          "seconds": 5.249,
+          "frames": 135,
+          "mean_frame_ms": 39.02624711111111,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_stable": true,
+          "comparison_exclusion": null,
+          "wall_fps": 25.719184606591732,
+          "main_cpu_ms_frame": 35.45925925925926,
+          "cp_cpu_ms_frame": 14.548148148148147,
+          "cpu_semantics": "end SAMPLER per-thread interval delta / PROFILE frame delta; integer ms; sampler read boundaries approximate",
+          "main_cpu_ms_sample": 4787,
+          "view_accredited": false
+        },
+        {
+          "start_seq": 20,
+          "end_seq": 21,
+          "start_tick": 177210460,
+          "end_tick": 177215703,
+          "seconds": 5.243,
+          "frames": 156,
+          "mean_frame_ms": 33.46460020512821,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_stable": true,
+          "comparison_exclusion": null,
+          "wall_fps": 29.753957657829485,
+          "main_cpu_ms_frame": 30.006410256410255,
+          "cp_cpu_ms_frame": 14.48076923076923,
+          "cpu_semantics": "end SAMPLER per-thread interval delta / PROFILE frame delta; integer ms; sampler read boundaries approximate",
+          "main_cpu_ms_sample": 4681,
+          "view_accredited": false
+        },
+        {
+          "start_seq": 21,
+          "end_seq": 22,
+          "start_tick": 177215703,
+          "end_tick": 177220968,
+          "seconds": 5.265,
+          "frames": 158,
+          "mean_frame_ms": 33.35183837974684,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_stable": true,
+          "comparison_exclusion": null,
+          "wall_fps": 30.009496676163344,
+          "main_cpu_ms_frame": 29.727848101265824,
+          "cp_cpu_ms_frame": 14.455696202531646,
+          "cpu_semantics": "end SAMPLER per-thread interval delta / PROFILE frame delta; integer ms; sampler read boundaries approximate",
+          "main_cpu_ms_sample": 4697,
+          "view_accredited": false
+        },
+        {
+          "start_seq": 22,
+          "end_seq": 23,
+          "start_tick": 177220968,
+          "end_tick": 177226209,
+          "seconds": 5.241,
+          "frames": 159,
+          "mean_frame_ms": 33.09398440251572,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_stable": true,
+          "comparison_exclusion": null,
+          "wall_fps": 30.337721808815115,
+          "main_cpu_ms_frame": 29.39622641509434,
+          "cp_cpu_ms_frame": 14.433962264150944,
+          "cpu_semantics": "end SAMPLER per-thread interval delta / PROFILE frame delta; integer ms; sampler read boundaries approximate",
+          "main_cpu_ms_sample": 4674,
+          "view_accredited": false
+        },
+        {
+          "start_seq": 23,
+          "end_seq": 24,
+          "start_tick": 177226209,
+          "end_tick": 177231452,
+          "seconds": 5.243,
+          "frames": 159,
+          "mean_frame_ms": 32.89465036477988,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_stable": true,
+          "comparison_exclusion": null,
+          "wall_fps": 30.326149151249282,
+          "main_cpu_ms_frame": 29.465408805031448,
+          "cp_cpu_ms_frame": 14.433962264150944,
+          "cpu_semantics": "end SAMPLER per-thread interval delta / PROFILE frame delta; integer ms; sampler read boundaries approximate",
+          "main_cpu_ms_sample": 4685,
+          "view_accredited": false
+        }
+      ],
+      "aggregate_descriptive_only": {
+        "windows": 19,
+        "frames": 2389,
+        "seconds": 99.819,
+        "wall_fps": 23.933319307947386,
+        "main_cpu_ms_frame": 25.5203013813311
+      },
+      "equivalent_candidate_windows": []
+    },
+    {
+      "build": "ad8f917d5999bc43bfd22eb2858227cc",
+      "run": "709285ed5ce74cf05ad1cd799d2fdc11",
+      "telemetry": "V:\\masseffect\\me1-sw2\\out\\t2634\\collection\\v1\\ad8f917d5999bc43bfd22eb2858227cc\\709285ed5ce74cf05ad1cd799d2fdc11\\t8-telemetry.log",
+      "telemetry_sha256": "3ac245e5adaf30e11feaf1366ff867f54dbee67fad40ed9d662ccdfd4abbda1b",
+      "settings": [
+        "RESOLUTION BOOT profile=Original targets_unverified=1",
+        "RESOLUTION BOOT profile=Original targets_unverified=1",
+        "RESOLUTION BOOT profile=Original targets_unverified=1"
+      ],
+      "windows": [
+        {
+          "start_seq": 5,
+          "end_seq": 6,
+          "start_tick": 177869507,
+          "end_tick": 177874751,
+          "seconds": 5.244,
+          "frames": 148,
+          "mean_frame_ms": 35.4084547027027,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_stable": true,
+          "comparison_exclusion": null,
+          "wall_fps": 28.222730739893212,
+          "main_cpu_ms_frame": 24.33783783783784,
+          "cp_cpu_ms_frame": 1.385135135135135,
+          "cpu_semantics": "end SAMPLER per-thread interval delta / PROFILE frame delta; integer ms; sampler read boundaries approximate",
+          "main_cpu_ms_sample": 3602,
+          "view_accredited": false
+        },
+        {
+          "start_seq": 6,
+          "end_seq": 7,
+          "start_tick": 177874751,
+          "end_tick": 177879948,
+          "seconds": 5.197,
+          "frames": 154,
+          "mean_frame_ms": 33.80876862337662,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_stable": true,
+          "comparison_exclusion": null,
+          "wall_fps": 29.632480277082934,
+          "main_cpu_ms_frame": 27.266233766233768,
+          "cp_cpu_ms_frame": 1.3116883116883118,
+          "cpu_semantics": "end SAMPLER per-thread interval delta / PROFILE frame delta; integer ms; sampler read boundaries approximate",
+          "main_cpu_ms_sample": 4199,
+          "view_accredited": false
+        },
+        {
+          "start_seq": 7,
+          "end_seq": 8,
+          "start_tick": 177879948,
+          "end_tick": 177885160,
+          "seconds": 5.212,
+          "frames": 143,
+          "mean_frame_ms": 36.373043916083915,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_stable": true,
+          "comparison_exclusion": null,
+          "wall_fps": 27.436684574059864,
+          "main_cpu_ms_frame": 33.81818181818182,
+          "cp_cpu_ms_frame": 1.3986013986013985,
+          "cpu_semantics": "end SAMPLER per-thread interval delta / PROFILE frame delta; integer ms; sampler read boundaries approximate",
+          "main_cpu_ms_sample": 4836,
+          "view_accredited": false
+        },
+        {
+          "start_seq": 8,
+          "end_seq": 9,
+          "start_tick": 177885160,
+          "end_tick": 177890379,
+          "seconds": 5.219,
+          "frames": 148,
+          "mean_frame_ms": 33.58286075675676,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_stable": true,
+          "comparison_exclusion": null,
+          "wall_fps": 28.35792297374976,
+          "main_cpu_ms_frame": 19.68918918918919,
+          "cp_cpu_ms_frame": 1.5337837837837838,
+          "cpu_semantics": "end SAMPLER per-thread interval delta / PROFILE frame delta; integer ms; sampler read boundaries approximate",
+          "main_cpu_ms_sample": 2914,
+          "view_accredited": false
+        },
+        {
+          "start_seq": 9,
+          "end_seq": 10,
+          "start_tick": 177890379,
+          "end_tick": 177895657,
+          "seconds": 5.278,
+          "frames": 111,
+          "mean_frame_ms": 49.81427027027027,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_stable": true,
+          "comparison_exclusion": null,
+          "wall_fps": 21.03069344448655,
+          "main_cpu_ms_frame": 11.45045045045045,
+          "cp_cpu_ms_frame": 10.297297297297296,
+          "cpu_semantics": "end SAMPLER per-thread interval delta / PROFILE frame delta; integer ms; sampler read boundaries approximate",
+          "main_cpu_ms_sample": 1271,
+          "view_accredited": false
+        },
+        {
+          "start_seq": 10,
+          "end_seq": 11,
+          "start_tick": 177895657,
+          "end_tick": 177900916,
+          "seconds": 5.259,
+          "frames": 137,
+          "mean_frame_ms": 38.33612613138686,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_stable": true,
+          "comparison_exclusion": null,
+          "wall_fps": 26.05057995816695,
+          "main_cpu_ms_frame": 10.97080291970803,
+          "cp_cpu_ms_frame": 7.737226277372263,
+          "cpu_semantics": "end SAMPLER per-thread interval delta / PROFILE frame delta; integer ms; sampler read boundaries approximate",
+          "main_cpu_ms_sample": 1503,
+          "view_accredited": false
+        },
+        {
+          "start_seq": 11,
+          "end_seq": 12,
+          "start_tick": 177900916,
+          "end_tick": 177906204,
+          "seconds": 5.288,
+          "frames": 151,
+          "mean_frame_ms": 35.02140249006622,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_stable": true,
+          "comparison_exclusion": null,
+          "wall_fps": 28.55521936459909,
+          "main_cpu_ms_frame": 23.072847682119207,
+          "cp_cpu_ms_frame": 4.324503311258278,
+          "cpu_semantics": "end SAMPLER per-thread interval delta / PROFILE frame delta; integer ms; sampler read boundaries approximate",
+          "main_cpu_ms_sample": 3484,
+          "view_accredited": false
+        },
+        {
+          "start_seq": 12,
+          "end_seq": 13,
+          "start_tick": 177906204,
+          "end_tick": 177911479,
+          "seconds": 5.275,
+          "frames": 158,
+          "mean_frame_ms": 33.47404820253165,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_stable": true,
+          "comparison_exclusion": null,
+          "wall_fps": 29.95260663507109,
+          "main_cpu_ms_frame": 26.68354430379747,
+          "cp_cpu_ms_frame": 1.6582278481012658,
+          "cpu_semantics": "end SAMPLER per-thread interval delta / PROFILE frame delta; integer ms; sampler read boundaries approximate",
+          "main_cpu_ms_sample": 4216,
+          "view_accredited": false
+        },
+        {
+          "start_seq": 13,
+          "end_seq": 14,
+          "start_tick": 177911479,
+          "end_tick": 177916730,
+          "seconds": 5.251,
+          "frames": 148,
+          "mean_frame_ms": 35.52388605405405,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_stable": true,
+          "comparison_exclusion": null,
+          "wall_fps": 28.185107598552655,
+          "main_cpu_ms_frame": 3.7162162162162162,
+          "cp_cpu_ms_frame": 1.9797297297297298,
+          "cpu_semantics": "end SAMPLER per-thread interval delta / PROFILE frame delta; integer ms; sampler read boundaries approximate",
+          "main_cpu_ms_sample": 550,
+          "view_accredited": false
+        },
+        {
+          "start_seq": 14,
+          "end_seq": 15,
+          "start_tick": 177916730,
+          "end_tick": 177922070,
+          "seconds": 5.34,
+          "frames": 117,
+          "mean_frame_ms": 33.25460266666667,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_stable": true,
+          "comparison_exclusion": null,
+          "wall_fps": 21.910112359550563,
+          "main_cpu_ms_frame": 2.051282051282051,
+          "cp_cpu_ms_frame": 5.170940170940171,
+          "cpu_semantics": "end SAMPLER per-thread interval delta / PROFILE frame delta; integer ms; sampler read boundaries approximate",
+          "main_cpu_ms_sample": 240,
+          "view_accredited": false
+        },
+        {
+          "start_seq": 15,
+          "end_seq": 16,
+          "start_tick": 177922070,
+          "end_tick": 177927330,
+          "seconds": 5.26,
+          "frames": 24,
+          "mean_frame_ms": 276.5029133333333,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_stable": true,
+          "comparison_exclusion": null,
+          "wall_fps": 4.562737642585551,
+          "main_cpu_ms_frame": 106.83333333333333,
+          "cp_cpu_ms_frame": 79.5,
+          "cpu_semantics": "end SAMPLER per-thread interval delta / PROFILE frame delta; integer ms; sampler read boundaries approximate",
+          "main_cpu_ms_sample": 2564,
+          "view_accredited": false
+        },
+        {
+          "start_seq": 16,
+          "end_seq": 17,
+          "start_tick": 177927330,
+          "end_tick": 177932576,
+          "seconds": 5.246,
+          "frames": 31,
+          "mean_frame_ms": 169.33003251612905,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_stable": true,
+          "comparison_exclusion": null,
+          "wall_fps": 5.909264201296225,
+          "main_cpu_ms_frame": 75.45161290322581,
+          "cp_cpu_ms_frame": 75.93548387096774,
+          "cpu_semantics": "end SAMPLER per-thread interval delta / PROFILE frame delta; integer ms; sampler read boundaries approximate",
+          "main_cpu_ms_sample": 2339,
+          "view_accredited": false
+        },
+        {
+          "start_seq": 17,
+          "end_seq": 18,
+          "start_tick": 177932576,
+          "end_tick": 177937817,
+          "seconds": 5.241,
+          "frames": 31,
+          "mean_frame_ms": 166.56248877419355,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_stable": true,
+          "comparison_exclusion": null,
+          "wall_fps": 5.914901736309865,
+          "main_cpu_ms_frame": 74.3225806451613,
+          "cp_cpu_ms_frame": 76.70967741935483,
+          "cpu_semantics": "end SAMPLER per-thread interval delta / PROFILE frame delta; integer ms; sampler read boundaries approximate",
+          "main_cpu_ms_sample": 2304,
+          "view_accredited": false
+        },
+        {
+          "start_seq": 18,
+          "end_seq": 19,
+          "start_tick": 177937817,
+          "end_tick": 177943080,
+          "seconds": 5.263,
+          "frames": 32,
+          "mean_frame_ms": 165.284772,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_stable": true,
+          "comparison_exclusion": null,
+          "wall_fps": 6.080182405472164,
+          "main_cpu_ms_frame": 73.71875,
+          "cp_cpu_ms_frame": 75.8125,
+          "cpu_semantics": "end SAMPLER per-thread interval delta / PROFILE frame delta; integer ms; sampler read boundaries approximate",
+          "main_cpu_ms_sample": 2359,
+          "view_accredited": false
+        },
+        {
+          "start_seq": 19,
+          "end_seq": 20,
+          "start_tick": 177943080,
+          "end_tick": 177948340,
+          "seconds": 5.26,
+          "frames": 35,
+          "mean_frame_ms": 153.0724470857143,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_stable": true,
+          "comparison_exclusion": null,
+          "wall_fps": 6.653992395437263,
+          "main_cpu_ms_frame": 70.05714285714286,
+          "cp_cpu_ms_frame": 69.91428571428571,
+          "cpu_semantics": "end SAMPLER per-thread interval delta / PROFILE frame delta; integer ms; sampler read boundaries approximate",
+          "main_cpu_ms_sample": 2452,
+          "view_accredited": false
+        },
+        {
+          "start_seq": 20,
+          "end_seq": 21,
+          "start_tick": 177948340,
+          "end_tick": 177953578,
+          "seconds": 5.238,
+          "frames": 59,
+          "mean_frame_ms": 88.5771286779661,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_stable": true,
+          "comparison_exclusion": null,
+          "wall_fps": 11.263841160748376,
+          "main_cpu_ms_frame": 59.88135593220339,
+          "cp_cpu_ms_frame": 39.728813559322035,
+          "cpu_semantics": "end SAMPLER per-thread interval delta / PROFILE frame delta; integer ms; sampler read boundaries approximate",
+          "main_cpu_ms_sample": 3533,
+          "view_accredited": false
+        },
+        {
+          "start_seq": 21,
+          "end_seq": 22,
+          "start_tick": 177953578,
+          "end_tick": 177958949,
+          "seconds": 5.371,
+          "frames": 60,
+          "mean_frame_ms": 87.90817546666666,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_stable": true,
+          "comparison_exclusion": null,
+          "wall_fps": 11.171104077452988,
+          "main_cpu_ms_frame": 61.333333333333336,
+          "cp_cpu_ms_frame": 33.766666666666666,
+          "cpu_semantics": "end SAMPLER per-thread interval delta / PROFILE frame delta; integer ms; sampler read boundaries approximate",
+          "main_cpu_ms_sample": 3680,
+          "view_accredited": false
+        },
+        {
+          "start_seq": 22,
+          "end_seq": 23,
+          "start_tick": 177958949,
+          "end_tick": 177964186,
+          "seconds": 5.237,
+          "frames": 128,
+          "mean_frame_ms": 41.967941,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_stable": true,
+          "comparison_exclusion": null,
+          "wall_fps": 24.44147412640825,
+          "main_cpu_ms_frame": 35.453125,
+          "cp_cpu_ms_frame": 8.015625,
+          "cpu_semantics": "end SAMPLER per-thread interval delta / PROFILE frame delta; integer ms; sampler read boundaries approximate",
+          "main_cpu_ms_sample": 4538,
+          "view_accredited": false
+        }
+      ],
+      "aggregate_descriptive_only": {
+        "windows": 18,
+        "frames": 1815,
+        "seconds": 94.679,
+        "wall_fps": 19.170037706355156,
+        "main_cpu_ms_frame": 27.869972451790634
+      },
+      "equivalent_candidate_windows": []
+    }
+  ],
+  "source_analysis": {
+    "path": "V:\\masseffect\\me1-sw2\\out\\t2634\\v1-analysis.json",
+    "sha256": "6b3752af4a180b00f3fdc6079c084213d632218e9bc69005f59b7533ec9088a2"
+  },
+  "thor": {
+    "commit": "c94f8734",
+    "candidate_commit": "f68da6bcc1583052846486a51474c2425d3670df",
+    "protocol": "Eight alternating OFF/ON pairs; typed Normandy same transform, 30s stabilization +60s measured; simpleperf 99Hz both modes",
+    "summary": {
+      "off": {
+        "submitflip_s": {
+          "n": 8,
+          "mean": 26.222960145798435,
+          "sd": 0.528919512793052,
+          "min": 25.54732510288066,
+          "max": 26.95360094839938,
+          "cv_percent": 2.017009177653035,
+          "median": 26.04915951575259,
+          "mad": 0.37497995571671083
+        },
+        "main_cpu_ms_frame": {
+          "n": 8,
+          "mean": 25.42008486675195,
+          "sd": 0.3197443971802652,
+          "min": 24.867893110568115,
+          "max": 25.871053093427836,
+          "cv_percent": 1.2578415802162526,
+          "median": 25.397085878778213,
+          "mad": 0.22071543641643565
+        }
+      },
+      "on": {
+        "submitflip_s": {
+          "n": 8,
+          "mean": 28.81247183439592,
+          "sd": 0.8169297743053792,
+          "min": 28.00520567352458,
+          "max": 29.850254517897962,
+          "cv_percent": 2.8353338755550297,
+          "median": 28.471929781823555,
+          "mad": 0.44655435785188047
+        },
+        "main_cpu_ms_frame": {
+          "n": 8,
+          "mean": 22.557181050421327,
+          "sd": 0.41339107250948504,
+          "min": 21.93046943598234,
+          "max": 23.116543897647055,
+          "cv_percent": 1.832636230499926,
+          "median": 22.509786622563738,
+          "mad": 0.36826523071267303
+        }
+      },
+      "paired_flip_delta_percent": [
+        8.463019866266253,
+        11.829874601391888,
+        10.33020370772375,
+        7.651656112755156,
+        9.976305486394278,
+        10.019144862795159,
+        11.151381540294715,
+        9.485313298476573
+      ],
+      "delta_submitflip_percent": 9.874978546281277
+    },
+    "paired": {
+      "submitflip_s": {
+        "values": [
+          8.463019866266253,
+          11.829874601391888,
+          10.33020370772375,
+          7.651656112755156,
+          9.976305486394278,
+          10.019144862795159,
+          11.151381540294715,
+          9.485313298476573
+        ],
+        "mean": 9.863362434512222,
+        "median": 9.997725174594718,
+        "sd": 1.3510130433466583,
+        "mad": 0.8330341209090708,
+        "min": 7.651656112755156,
+        "max": 11.829874601391888
+      },
+      "main_cpu_ms_frame": {
+        "values": [
+          -9.949956326039644,
+          -13.157815590354083,
+          -11.336536016617737,
+          -8.356180419687076,
+          -10.738992766726707,
+          -11.970275616076586,
+          -11.864236862857158,
+          -12.685398830390781
+        ],
+        "mean": -11.257424053593722,
+        "median": -11.600386439737449,
+        "sd": 1.5551157639754591,
+        "mad": 0.9732030318320373,
+        "min": -13.157815590354083,
+        "max": -8.356180419687076
+      }
+    },
+    "coverage": {
+      "operations": {
+        "463": "sin",
+        "464": "sinf",
+        "465": "cos",
+        "466": "cosf",
+        "467": "tan",
+        "468": "tanf",
+        "469": "asin",
+        "470": "asinf",
+        "471": "acos",
+        "472": "acosf",
+        "473": "atan",
+        "474": "atanf",
+        "475": "exp",
+        "476": "expf",
+        "477": "log",
+        "478": "logf",
+        "479": "log10",
+        "480": "log10f",
+        "481": "sqrt",
+        "482": "sqrtf",
+        "483": "floor",
+        "484": "floorf",
+        "485": "round",
+        "486": "roundf",
+        "487": "trunc",
+        "488": "truncf",
+        "489": "atan2",
+        "490": "atan2f",
+        "491": "pow",
+        "492": "powf",
+        "493": "fmod",
+        "494": "fmodf",
+        "495": "exp2f",
+        "496": "exp2",
+        "497": "ceil",
+        "498": "ceilf",
+        "499": "fabs",
+        "500": "fabsf",
+        "501": "ldexp",
+        "502": "ldexpf",
+        "503": "frexp",
+        "504": "frexpf",
+        "505": "modf",
+        "506": "modff",
+        "507": "sincos",
+        "508": "sincosf",
+        "509": "__isnanf",
+        "510": "__isfinitef",
+        "511": "__isnan",
+        "512": "__isfinite",
+        "513": "atof",
+        "514": "strtod",
+        "515": "wcstod",
+        "516": "strtof",
+        "517": "abs",
+        "518": "labs",
+        "519": "llabs"
+      },
+      "per_id_counts": null,
+      "executed_aggregate": "me1_math_dispatch_op sampled",
+      "unexecuted_ids": null,
+      "limitation": "No per-ID counters in immutable candidate; sampled common dispatcher cannot identify its operation argument. Absence of samples is not zero execution; 57/57 coverage not established."
+    },
+    "limits": [
+      "DVFS; policy clocks are observations, not executing-core residency or fixed clocks",
+      "SubmitFlip requests/s in CPU bank, not rendered FPS/Switch improvement",
+      "CPU reduction below plan threshold30%; no optimization acceptance",
+      "Samples collected equally in OFF and ON; sampling overhead present",
+      "No NRO or FTP"
+    ]
+  },
+  "comparison": {
+    "physical_cpu_frame_delta": null,
+    "physical_fps_delta": null,
+    "reason": "No T2592 collection present; existing V1 views unaccredited. Thor is CPU bank SubmitFlip/s, not rendered FPS; different platform/base."
+  },
+  "limits": [
+    "V1 controls are Original with targets_unverified=1; matching clock endpoints do not establish camera/workload identity",
+    "V1 CPU counters are interval deltas, not cumulative; ms quantization and sampling boundaries limit per-frame estimates",
+    "Thor eight DVFS pairs: performance result preserved; old30% acceptance wording superseded by decision831, physical comparison still required",
+    "No physical gain, runtime modifications, or new physical test"
+  ]
+}
