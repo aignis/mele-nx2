@@ -32,6 +32,9 @@ for row in bindings:
   symtab=ss[rel[6]];strings=ss[symtab[6]];strings=raw[strings[4]:strings[4]+strings[5]]
   for off in range(rel[4],rel[4]+rel[5],rel[9]):
    offset,info,addend=struct.unpack_from('<QQq',raw,off);typ=info&0xffffffff;sn=info>>32
+   if typ in (549,551):
+    proof=json.loads((E/'dispatch-tls.json').read_text());assert proof['elf_sha256']==__import__('hashlib').sha256(b).hexdigest() and proof['dispatch_sha256']==row['sha256']
+    assert bases[tn]+offset==int(proof['lookup'],16)+(0x1c if typ==549 else 0x20);counts[typ]+=1;continue
    no,st,oth,idx,value,size=struct.unpack_from('<IBBHQQ',raw,symtab[4]+sn*symtab[9]);nm=strings[no:strings.index(0,no)].decode() if no else ''
    if idx!=0 and idx<len(ss) and name(ss[idx]) in bases:S=bases[name(ss[idx])]+value
    elif nm in final:S=final[nm][3]

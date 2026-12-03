@@ -6,13 +6,12 @@ W=Path(__file__).resolve().parents[2];sys.path.insert(0,str(W/'scripts/t2041'));
 c=configuration();R=Path(c['root']);O=Path(c['elf']).parent;E=Path(c['output']);E.mkdir(exist_ok=True)
 def put(n,x):(E/n).write_text(json.dumps(x,indent=2)+'\n')
 certs,proofs=certificates(R)
-# No final approval while dispatch TLS coverage is unresolved.
-dispatch_gate(c,certs)
 paths={k:Path(c[k]) for k in ['elf','raw_elf','nro','map','verification','check_nro_log','link_index']}
 before={k:sha(p) for k,p in paths.items()}
 v=load(paths['verification']);assert v['check_nro']=='PASS_STRUCTURAL' and 'RESULT: PASS' in paths['check_nro_log'].read_text()
 known={Path(x.get('path',n)).name:x['sha256'] for n,x in v['artifacts'].items()}
 for k in ['elf','raw_elf','nro','map']:assert before[k]==known[paths[k].name]
+tls=dispatch_gate(c,certs)
 base=R/'out/t2330-af';parent=load(base/'isa-t2334.json');ip=base/'isa-evidence-t2334/input-delta.json'
 assert sha(ip)==parent['proof_sha256']['input-delta.json'];baseline={x['sha256'] for x in load(ip)['inputs']}
 m=load(Path(c['prepared_inventory']));expected=dict(m['inputs'])
@@ -20,7 +19,7 @@ for recipe in c['replacements']:
  for row in load(recipe)['rows']:
   old=row['replaces'];assert expected.pop(old['object'])==old['object_sha256'];expected[row['object']]=row['object_sha256']
 lines=paths['map'].read_text().splitlines();loads=[x[5:].strip() for x in lines if x.startswith('LOAD ') and x[5:].strip()!='linker stubs'];unique=list(dict.fromkeys(loads));assert set(expected)<=set(unique)
-index=load(paths['link_index'])['switch']['inputs'];assert set(index)<=set(unique)
+indexdoc=load(paths['link_index']);index=indexdoc['switch']['inputs'] if 'switch' in indexdoc else indexdoc['inputs'];assert set(index)<=set(unique)
 rows=[];changes=[]
 for p in unique:
  h=sha(p)
@@ -54,4 +53,4 @@ for name in ['guards.py','relocations.py']:subprocess.run([sys.executable,str(Pa
 assert before=={k:sha(p) for k,p in paths.items()}
 for row in rows:assert sha(row['path'])==row['sha256']
 assert proofs=={p:sha(p) for p in proofs}
-put('receipt.json',dict(task='T2437',status='PASS_FINAL_ISA_BINDING',artifacts=before,object_receipts=proofs,inputs=len(rows),changed_inputs=len(changes),evidence={n:sha(E/n) for n in ['input-delta.json','changed-input-binding.json','resolved-relocations.json','guards.json','nro-elf-binding.json','segment-coverage.json','libgcc-final.json']},utc=datetime.datetime.now(datetime.timezone.utc).isoformat()))
+put('receipt.json',dict(task='T2440',status='PASS_FINAL_ISA_BINDING',NRO_sha256=before['nro'],dispatch_tls=tls,artifacts=before,object_receipts=proofs,inputs=len(rows),changed_inputs=len(changes),evidence={n:sha(E/n) for n in ['dispatch-tls.json','input-delta.json','changed-input-binding.json','resolved-relocations.json','guards.json','nro-elf-binding.json','segment-coverage.json','libgcc-final.json']},utc=datetime.datetime.now(datetime.timezone.utc).isoformat()))

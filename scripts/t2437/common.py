@@ -21,6 +21,16 @@ def classify(path,digest,baseline,certs):
  assert digest in certs,'Uncertified changed input: '+path
  return 'CERTIFIED_OBJECT'
 def dispatch_gate(c,certs):
- # Deliberately fail closed: T2431 must be reviewed and wired in, not inferred from a filename.
- holes=[dict(path=x['path'],sha256=x['sha256'],types=x['unclassified_relocation_types']) for x in certs.values() if x.get('unclassified_relocation_types')]
- assert not holes,'PENDING_T2431_DISPATCH_549_551: '+json.dumps(holes)
+ import subprocess,sys
+ r=Path(c['root']);proof=load(r/'out/t2431-dispatch/recipe.json')
+ assert sha(r/'out/t2431-dispatch/recipe.json')=='b97e1fe33c35884331b721da83a0af52595a7c6b5e42e333f2393b93c896dbcc'
+ assert proof['classification']=={'549':'R_AARCH64_TLSLE_ADD_TPREL_HI12','551':'R_AARCH64_TLSLE_ADD_TPREL_LO12_NC'}
+ holes=[x for x in certs.values() if x.get('unclassified_relocation_types')]
+ assert len(holes)==1 and holes[0]['sha256']==proof['dispatch_sha256'] and holes[0]['unclassified_relocation_types']==[549,551]
+ check=load(r/'out/t2431-dispatch/check.json');assert check['status']=='PASS_ISOLATED_LINKER_COMPATIBILITY' and check['elf_sha256']==sha(r/'out/t2431-dispatch/harness.elf')
+ assert check['resolved_tprel']==check['expected_tprel']
+ output=Path(c['output'])/'dispatch-tls.json'
+ subprocess.run([sys.executable,str(Path(__file__).resolve().parents[1]/'t2440/tls.py'),'--elf',c['elf'],'--map',c['map'],'--output',str(output)],check=True)
+ d=load(output);assert d['status']=='PASS_DISPATCH_TLS_FINAL_RESOLUTION_ONLY'
+ assert d['dispatch_sha256']==proof['dispatch_sha256'] and d['elf_sha256']==sha(c['elf']) and d['map_sha256']==sha(c['map'])
+ return d
