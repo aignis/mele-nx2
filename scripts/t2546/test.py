@@ -8,6 +8,13 @@ def run(name,args,code,needle):
  output=p.stdout+p.stderr;(O/(name+'.log')).write_text(output)
  assert p.returncode==code and needle in output,(name,p.returncode,output[-1500:])
  rows.append(dict(name=name,args=list(map(str,args)),returncode=p.returncode,needle=needle));print(name+': PASS',flush=True);return output
+# Independently exercise publication failure/cancellation with the C writer.
+cmd=['cc','-std=c11','-O1','-Iruntime/switch/source','scripts/t2546/writer_bank.c','-o',str(B/'writer')]
+subprocess.run(cmd,cwd=R,check=True)
+p=subprocess.run([str(B/'writer'),str(B)],capture_output=True,text=True)
+assert p.returncode==0,p.stdout+p.stderr
+(O/'writer-run.log').write_text(p.stdout+p.stderr)
+rows.append(dict(name='writer-close-publication-errors',compile_command=cmd,command=[str(B/'writer'),str(B)],returncode=p.returncode))
 path=B/'bridge.me1cap'
 p=subprocess.run([str(B.parent/'bridge'),str(path)],capture_output=True,text=True);assert p.returncode==0,p.stdout+p.stderr
 (O/'bridge-run.log').write_text(p.stdout+p.stderr)
