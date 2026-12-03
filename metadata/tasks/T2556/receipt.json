@@ -1,0 +1,69 @@
+{
+  "task": "T2556",
+  "status": "BLOCKED_EXISTING_LINUX_TARGET_HAS_NO_REAL_BACKEND",
+  "binary": "/mnt/v/masseffect/me1-sw2/out/t2546/me1_replay-linux",
+  "binary_sha256": "ad586be586b8f504a8f9dc8252580f617f24fb3e5444d179f9837578f0f6dcb1",
+  "command": [
+    "nm",
+    "-C",
+    "/mnt/v/masseffect/me1-sw2/out/t2546/me1_replay-linux"
+  ],
+  "symbol_counts": {
+    "AmdGpu::Liverpool": 0,
+    "ProcessCeUpdate": 0,
+    "lift_vc_init": 0,
+    "lift_vc_submit_gfx": 0,
+    "Vulkan::Rasterizer": 0
+  },
+  "full_link": [
+    "clang++-19",
+    "/tmp/me1-build/t2546/full/0.o",
+    "/tmp/me1-build/t2546/full/1.o",
+    "/tmp/me1-build/t2546/full/2.o",
+    "/tmp/me1-build/t2546/full/3.o",
+    "/tmp/me1-build/t2546/full/4.o",
+    "/tmp/me1-build/t2546/full/5.o",
+    "/tmp/me1-build/t2546/full/6.o",
+    "/tmp/me1-build/t2546/full/gcn/libgcn_recompiler.a",
+    "-lvulkan",
+    "-pthread",
+    "-o",
+    "/mnt/v/masseffect/me1-sw2/out/t2546/me1_replay-linux"
+  ],
+  "compiled_replay_units": [
+    "/mnt/v/masseffect/me1-sw2/.relevo/worktrees/t2521-capture/renderer/replay/shadps4_formats.cpp",
+    "/mnt/v/masseffect/me1-sw2/.relevo/worktrees/t2521-capture/renderer/replay/shadps4/video_core/renderer_vulkan/liverpool_to_vk.cpp",
+    "/mnt/v/masseffect/me1-sw2/.relevo/worktrees/t2521-capture/renderer/replay/shadps4/common/number_utils.cpp",
+    "/mnt/v/masseffect/me1-sw2/.relevo/worktrees/t2521-capture/renderer/replay/shadps4_tiling.cpp",
+    "/mnt/v/masseffect/me1-sw2/.relevo/worktrees/t2521-capture/renderer/replay/shadps4_rt.cpp",
+    "/mnt/v/masseffect/me1-sw2/.relevo/worktrees/t2521-capture/renderer/replay/shadps4/video_core/amdgpu/tiling.cpp",
+    "/mnt/v/masseffect/me1-sw2/.relevo/worktrees/t2521-capture/renderer/replay/me1_replay.cpp"
+  ],
+  "first_blocker": "Existing complete replay target does not link backend/Liverpool/CE/rasterizer. Wiring v2 to its process_dcb or JobRenderer would not execute the required real path.",
+  "required_existing_backend_entry": {
+    "site": "renderer/base133/layers/01/backend.cpp:538",
+    "symbol": "lift_vc_submit_gfx_capture",
+    "initialization": "Non-Switch lift_vc_init requires real Frontend::WindowSDL and identity-mapped MemoryManager; guest_base must be null"
+  },
+  "legacy_loop": {
+    "site": "renderer/replay/me1_replay.cpp:4954",
+    "ccb_consumed": false
+  },
+  "historical_build_script": {
+    "path": "scripts/t8b_build_library.py",
+    "target": "Switch archive; references retired /home/icasula/e3-t8-videocore-20261123",
+    "root_present": false
+  },
+  "upstream_snapshot": {
+    "path": "/home/icasula/e3-t5-f952-20261123/upstream",
+    "exists": true,
+    "qualified_as_coherent_f4_host_target": false
+  },
+  "next_requirement": "A coherent F4 native host target linking real backend/CE/Liverpool/Vulkan plus SDL/identity memory initialization and readback. Reuse an existing target if supplied; backend/CP integration belongs to E1.",
+  "limits": [
+    "No new renderer or backend edits",
+    "No real CE/Liverpool/Vulkan A/B result",
+    "T2546 format/direct walker PASS and T2554 sink PASS remain limited evidence",
+    "No full rebuild, NRO, FTP or physical capture"
+  ]
+}
