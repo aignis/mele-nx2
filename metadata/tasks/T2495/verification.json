@@ -1,6 +1,6 @@
 {
   "task": "T2495",
-  "status": "LINK_CHECK_NRO_PASS_QEMU_FAILED_OBSERVER",
+  "status": "LINK_CHECK_NRO_AND_DIRECTED_QEMU_PASS_REVIEW_ISA_PENDING",
   "artifacts": {
     "switch": {
       "switch.map": "326808e5df602529a17f60e07aefd808b814704f4e0f6b8164ce151731dae48f",
@@ -25,17 +25,17 @@
   "integrated_E1": "72cc0eeacc18f29dcd34b5dcc4256c5cb86137aa",
   "source_production": "1c0a009c",
   "qemu": {
-    "status": "FAIL",
-    "command_script": "scripts/t2495/qemu.py",
-    "error": "Assertion nt>=3 && batches>0 && T2217::Lost()==0 && probes==0",
-    "attempts": 2,
-    "second_attempt_trace_define": true,
-    "logs": {
-      "qemu-0.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-      "qemu-1.log": "bba96970f178890269c36f381b78a170cd61c557f40f96580df0b9924b392c01"
+    "status": "PASS_ARM_QEMU_FUNCTIONAL_WITH_LOSSLESS_FIXTURE_OBSERVER",
+    "receipt": "metadata/tasks/T2495/qemu-gate.json",
+    "counts": {
+      "nt": 8,
+      "batches": 66,
+      "Lost": 0,
+      "probes": 0,
+      "Attempts": 156,
+      "Reserved": 156
     },
-    "request": "Investigator diagnose observer failure before next attempt",
-    "retry_after_diagnosis_only": true
+    "candidate_unchanged": true
   },
   "contract_T2492": {
     "unchanged": [
@@ -93,5 +93,18 @@
       "No production delta from 1c0a009c; previous Switch object remains byte-identical input; no rebuild",
       "No THOR-2 or console measurement; no optimization acceptance claim"
     ]
+  },
+  "qemu_previous_failure": {
+    "status": "FAIL",
+    "command_script": "scripts/t2495/qemu.py",
+    "error": "Assertion nt>=3 && batches>0 && T2217::Lost()==0 && probes==0",
+    "attempts": 2,
+    "second_attempt_trace_define": true,
+    "logs": {
+      "qemu-0.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "qemu-1.log": "bba96970f178890269c36f381b78a170cd61c557f40f96580df0b9924b392c01"
+    },
+    "request": "Investigator diagnose observer failure before next attempt",
+    "retry_after_diagnosis_only": true
   }
 }

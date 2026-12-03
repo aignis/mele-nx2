@@ -1,0 +1,92 @@
+{
+  "task": "T2495",
+  "status": "PASS_ARM_QEMU_FUNCTIONAL_WITH_LOSSLESS_FIXTURE_OBSERVER",
+  "cause": "Nonblocking T2217 trace lost a reservation to writer CAS contention. Reproduced Lost=1, Attempts=156, Reserved=155 << capacity 16384; nt/batches/probes pass. This is observer loss, not an observed FIFO/lifetime assertion failure.",
+  "raw_failure": {
+    "attempt": 3,
+    "rc": -6,
+    "stderr": "OBS nt=8 batches=66 Lost=1 probes=0 Attempts=156 Reserved=155\ncandidate: /tmp/me1-build/t2495/qemu-diagnose/observed-bank.cpp:542: int main(): Assertion `T2217::Lost()==0' failed.\nqemu: uncaught target signal 6 (Aborted) - core dumped\n"
+  },
+  "corrected_counts": {
+    "nt": 8,
+    "batches": 66,
+    "Lost": 0,
+    "probes": 0,
+    "Attempts": 156,
+    "Reserved": 156
+  },
+  "correction": "Only the test copy of trace Ring::Push acquires a mutex to serialize writer observations. All original order/lifetime assertions remain, the four terminal predicates are separated and Lost==0 is retained. Additional Attempts=Reserved+Lost, Consumed=Reserved and Sealed assertions pass.",
+  "bank": {
+    "task": "T2495",
+    "status": "PASS_ARM_QEMU_DIRECTED_CANDIDATE",
+    "mode": "lossless",
+    "original_source_sha256": "a7288174e393ba6808ea5928a510ffb59658943d9dc9d5b65620c45a10c4fc61",
+    "original_trace_header_sha256": "eb0ddd3b5a0333d068efa6764f7b11de2a384cc98b2286839529f6a71c0ca6b5",
+    "observed_trace_header_sha256": "886bc01d53dbb4c3ebd7cc0dbd0833da40eb0c1e7ba60e0d4c2de720150a74ad",
+    "observation_patch": "Only terminal counters/four assertions; lossless mode additionally serializes trace writers in fixture header. No candidate binary or production source changed.",
+    "commands": [
+      {
+        "command": [
+          "clang++-19",
+          "--target=aarch64-linux-gnu",
+          "--gcc-toolchain=/usr",
+          "-isystem",
+          "/tmp/me1-build/t2495/toolchain/extracted/usr/aarch64-linux-gnu/include/c++/13",
+          "-isystem",
+          "/tmp/me1-build/t2495/toolchain/extracted/usr/aarch64-linux-gnu/include/c++/13/aarch64-linux-gnu",
+          "-L/tmp/me1-build/t2495/toolchain/extracted/usr/lib/gcc-cross/aarch64-linux-gnu/13",
+          "-DT2217_TRACE=1",
+          "-std=c++23",
+          "-O1",
+          "-g",
+          "-pthread",
+          "-static",
+          "-I/tmp/me1-build/t2495/qemu-lossless/renderer/base133/layers/01",
+          "/tmp/me1-build/t2495/qemu-lossless/observed-bank.cpp",
+          "-o",
+          "/tmp/me1-build/t2495/qemu-lossless/candidate"
+        ],
+        "returncode": 0
+      },
+      {
+        "command": [
+          "qemu-aarch64-static",
+          "-cpu",
+          "max",
+          "/tmp/me1-build/t2495/qemu-lossless/candidate"
+        ],
+        "returncode": 0
+      }
+    ],
+    "source_sha256": "8ff5115893704030146577707ad7bd3bce2650b5f89cb44cebe0a3e6ee1baf43",
+    "binary_sha256": "70ca846a43bea5558518ba34e695a71d343a706aeb05e12372d58a86d76ca872",
+    "toolchain_package_sha256": "6682425bf6b14a00036684fb338a59a9c5ff89187d0feca5898cc8b0eaa1abfd",
+    "limits": [
+      "Real FIFO/capture/publication/worker and present prefix, controlled PM4; no Vulkan output or full-game QEMU claim",
+      "E1 host sanitizer banks not rerun; this is fresh ARM execution",
+      "No timing/performance inference, no GPU resource/indirect full-parser coverage",
+      "Lossless fixture trace serializes writers: does not certify production MPSC sensor losslessness or weak-memory timing"
+    ]
+  },
+  "logs": {
+    "out\\t2495-qemu-diagnose\\qemu-0.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "out\\t2495-qemu-diagnose\\qemu-1.log": "48b5be149d50c6e4da53e816ca3c83fd25e9e2eea25dd207ffa8c1bb2920175b",
+    "out\\t2495-qemu-diagnose\\qemu.json": "51177e3940c43675cc708cf5da27501a53e3f9c6194e07403ef522f5c75e096c",
+    "out\\t2495-qemu-diagnose\\reproduce.py": "f2ed0576f5104dfa4faa8d81dd3fba6b36b294c82d65c957a4f50a92dfa30e5f",
+    "out\\t2495-qemu-diagnose\\repeat-00.log": "abad512ca5dc1f0b40ee239c48e45c75d9fb147947f2a367cbfde618ae014397",
+    "out\\t2495-qemu-diagnose\\repeat-01.log": "4ab9640cecc18802d700e89ec346537ea216a7968e892d901f060ed8dc3c86bc",
+    "out\\t2495-qemu-diagnose\\repeat-02.log": "0684d15eda4a72308e94f7f6402c599565ba22614cff44e8bfce48329cadc1a4",
+    "out\\t2495-qemu-diagnose\\repeat-03.log": "8d4c04858f00d7d6c5e0b6af12a5eb44e4c054a6ebad4f63b21fafcc3d8d60f2",
+    "out\\t2495-qemu-diagnose\\reproduction.json": "bffa15f21e5aacf554587d0810a46c58e2cc0b0377cf787c74e42cff6522bd15",
+    "out\\t2495-qemu-lossless\\qemu-0.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "out\\t2495-qemu-lossless\\qemu-1.log": "a194d7b28248d1a5b2078c6b9979b2298afa6e25e9021dbd4879ac318595213c",
+    "out\\t2495-qemu-lossless\\qemu.json": "c8230f2a6305209282f83d3e0e015bd2c8156ccafdb4c16a6a88e800aa0e30ee"
+  },
+  "candidate_unchanged": true,
+  "limits": [
+    "Production trace MPSC sensor remains lossy; this gate does not certify it lossless",
+    "Fixture observer serialization may affect scheduling; no timing/performance or physical weak-memory proof",
+    "Controlled PM4 and Vulkan output excluded; candidate indirect/frontier host evidence remains separately bound by b845b79d",
+    "No FTP; static review and ISA receipts still to be bound"
+  ]
+}
