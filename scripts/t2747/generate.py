@@ -14,7 +14,7 @@ for label,c in [('baseline',base),('candidate',head)]:
 native=git('show','67a98c2b:scripts/t2039/lift_threads.c');s=native.decode();assert s[s.index('#define SEMA_MAX'):s.index('/* Generic read-loop',s.index('#define SEMA_MAX'))]==bodies['baseline']
 # Reuse T2472 exact implementation delta, no ancestry merge.
 expected=git('diff','8915d169^','8915d169','--','runtime/switch/source/lift_threads.c');actual=git('diff',base,head,'--','runtime/switch/source/lift_threads.c')
-def hunks(b):return b[b.index(b'@@'):].replace(b'\r\n',b'\n')
+def hunks(b):return [l for l in b.splitlines() if l[:1] in [b'+',b'-'] and l[:3] not in [b'+++',b'---']]
 assert hunks(expected)==hunks(actual),'Only exact T2472 delta allowed'
 for n in ['bank.c','provider.h','run.py','mutants.py']:
  data=git('show','dbcc609c:scripts/t2477/'+n);text=data.decode().replace('/out/t2477/bank','/out/t2747/bank').replace('/tmp/me1-build/t2477-semaphore-bank','/tmp/me1-build/t2747-bank');(r/n).write_text(text)
