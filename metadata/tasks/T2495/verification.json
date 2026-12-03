@@ -1,0 +1,75 @@
+{
+  "task": "T2495",
+  "status": "LINK_CHECK_NRO_PASS_QEMU_FAILED_OBSERVER",
+  "artifacts": {
+    "switch": {
+      "switch.map": "326808e5df602529a17f60e07aefd808b814704f4e0f6b8164ce151731dae48f",
+      "switch.elf": "b1adf20212087bc6ba968ebc7554d2cfd7aa92346550ad282ad8c6f0e2f88dda",
+      "switch-nx2.elf": "36ba9be10d4babed792bb0fc67ddbea952b98fe30c6ed7aef07e6ca85fba7875",
+      "F4-22-ME1.nro": "7a1529cbb48c30c2fea246261535bc8381ebc709623e4dd157b4ee966d41ddc8"
+    },
+    "thor": {
+      "thor.map": "4076355a45c67ae250f417d19272a855b71dc300d81ee9b37bf07b2b74c54c3e",
+      "thor.elf": "260954b74f439c667b74bc3c4f3096e529dc84b757eb9f88bd569985c57a0cf2"
+    }
+  },
+  "archive_sha256": "ba166b2eb24af9f99fa3cd3d2b2d94508dd7a2ed806e30b1974ba881b972033f",
+  "E1_object_sha256": "887137f04b2cb2ac6d76ce17dc843cbb1c70af781e98dcec209dc7675e23cdf0",
+  "production_delta_vs_F4": [
+    "libvideocore-f2.a:backend.cpp.o only"
+  ],
+  "delta51": false,
+  "thor_limit": "Unchanged CPU control; no renderer linked; cannot witness 2.2 or predict physical gain",
+  "tests_E1_repeated": false,
+  "device_executed": false,
+  "integrated_E1": "72cc0eeacc18f29dcd34b5dcc4256c5cb86137aa",
+  "source_production": "1c0a009c",
+  "qemu": {
+    "status": "FAIL",
+    "command_script": "scripts/t2495/qemu.py",
+    "error": "Assertion nt>=3 && batches>0 && T2217::Lost()==0 && probes==0",
+    "attempts": 2,
+    "second_attempt_trace_define": true,
+    "logs": {
+      "qemu-0.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "qemu-1.log": "bba96970f178890269c36f381b78a170cd61c557f40f96580df0b9924b392c01"
+    },
+    "request": "Investigator diagnose observer failure before next attempt"
+  },
+  "contract_T2492": {
+    "unchanged": [
+      "Recursive indirect guest read bodies, FIFO CP tickets, completion after nested coroutine destruction",
+      "Priority ProcessCommands channel remains independent"
+    ],
+    "changed": "Submit/present serialized on owned API FIFO. Present pending/CP waits execute in API worker, not caller; admission retains top-level captures. No claim that indirect guest memory becomes owned.",
+    "coverage_limit": "E1 candidate bank uses controlled PM4; T2492 recursive cases tested separately before this production delta. Joint candidate+indirect dynamic validation still pending.",
+    "observation_limit": "Host E1 bank carried TID/batch/frame; received production Switch object uses default trace-off. Final physical TID/ticket trace not accredited."
+  },
+  "comparison": {
+    "resolution": "Original1920x1080",
+    "overlay": "load primary/backup ok=0 errno22",
+    "clocks_mhz": [
+      998,
+      1007,
+      3200
+    ],
+    "fixed720_comparable": false,
+    "F4_samples_not_wait_profile": true
+  },
+  "thor2": {
+    "output": "out/t2495-thor2",
+    "renderer_applies": false,
+    "reason": "Thor clean ELF identical to F4 SHA260954...a0cf2; no video_core/backend input",
+    "execution": false
+  },
+  "limits": [
+    "No review/ISA PASS yet",
+    "No FTP",
+    "No performance acceptance",
+    "Inherited provenance limits retained"
+  ],
+  "disk_free_bytes": {
+    "C": 278385029120,
+    "V": 204491194368
+  }
+}
