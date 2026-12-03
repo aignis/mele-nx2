@@ -1,0 +1,562 @@
+{
+  "task": "T2390",
+  "status": "PASS_LOCAL_CANDIDATE",
+  "rows": [
+    {
+      "name": "code_154.o",
+      "instruction_count_delta": {
+        "dmb": 4
+      },
+      "object_sha256": "52baf32548fe040d12f201c0a4e4a7279872197d296ae2f7d649430483bcf22e"
+    },
+    {
+      "name": "code_160.o",
+      "instruction_count_delta": {
+        "dmb": 8
+      },
+      "object_sha256": "075fd214214036095b72d407bcd3298ed79bc6ff4949ae0d631b456fb7b7cc2a"
+    },
+    {
+      "name": "code_161.o",
+      "instruction_count_delta": {
+        "dmb": 8
+      },
+      "object_sha256": "69d9b0c51330c36805a3146075d6eee911ef010f2f2a3c35af881d460a881104"
+    },
+    {
+      "name": "code_164.o",
+      "instruction_count_delta": {
+        "dmb": 4
+      },
+      "object_sha256": "291d49ecb510b73c28d62f4fd20539659e864952931e3863d399c6547347ce7f"
+    },
+    {
+      "name": "code_166.o",
+      "instruction_count_delta": {
+        "dmb": 64
+      },
+      "object_sha256": "df70bb3aec7ee80b3c3a47e4cfbceac486321540e0cbfad376b8802c1160f176"
+    },
+    {
+      "name": "code_170.o",
+      "instruction_count_delta": {
+        "dmb": 4
+      },
+      "object_sha256": "daf39f7c58e6e3fb8215f442aec51d32b629a17f539a71fa06baa07a169c1ea9"
+    },
+    {
+      "name": "code_173.o",
+      "instruction_count_delta": {
+        "dmb": 4
+      },
+      "object_sha256": "c6ad2227904504611ebfdbb0c507ee4d8afeb4df03c4e1a9154b135770323dd3"
+    },
+    {
+      "name": "code_174.o",
+      "instruction_count_delta": {
+        "dmb": 25
+      },
+      "object_sha256": "6dcd9b99c075a931f04a78bcf72d9f4a83a7085fe60d409ed23c55b4eed0c56f"
+    },
+    {
+      "name": "code_175.o",
+      "instruction_count_delta": {
+        "dmb": 24
+      },
+      "object_sha256": "a82807471a6f92e95eb8b9e1284502bef57b6a52b0a10090dec89d1edf3551df"
+    },
+    {
+      "name": "code_176.o",
+      "instruction_count_delta": {
+        "dmb": 12
+      },
+      "object_sha256": "e29d61d79ecf2496c8666d1795a5cd3ccc0fa850a4cb03f3c7b558c0fe97a874"
+    },
+    {
+      "name": "code_177.o",
+      "instruction_count_delta": {
+        "dmb": 24
+      },
+      "object_sha256": "a134dff11cb8d051cdc5f0040967a4c78503bbc1ae90bf3fbf4355d0b9af9ae1"
+    },
+    {
+      "name": "code_194.o",
+      "instruction_count_delta": {
+        "dmb": 16
+      },
+      "object_sha256": "d6071a2ac559c32df4337b0160579d36696610128e3ba8a8304cdfda1b66c0d5"
+    },
+    {
+      "name": "code_195.o",
+      "instruction_count_delta": {
+        "dmb": 8
+      },
+      "object_sha256": "1daaa3a7a4de6ec35a1b678dbbe3aa1f2c1965b046bbf6663f0aeb9d20bad1e6"
+    },
+    {
+      "name": "code_197.o",
+      "instruction_count_delta": {
+        "dmb": 20
+      },
+      "object_sha256": "f5e30386fa57919543b059d7294a6975ae9d7ec7472142942d63983068a354fd"
+    },
+    {
+      "name": "code_203.o",
+      "instruction_count_delta": {
+        "dmb": 4
+      },
+      "object_sha256": "30bd9b5af220f063d294369b3bd08bfba677381931e6aa27fa5b354e7377eeab"
+    },
+    {
+      "name": "code_210.o",
+      "instruction_count_delta": {
+        "dmb": 4
+      },
+      "object_sha256": "05173406805d1c95223be32c1f2cddd81429a712200c40ef11f7b1fc0124ecde"
+    },
+    {
+      "name": "code_214.o",
+      "instruction_count_delta": {
+        "dmb": 12
+      },
+      "object_sha256": "b93102eeb8df6a7909e537ca7fee001fe3283aa4bfa13039a17f5e7aee357363"
+    },
+    {
+      "name": "code_215.o",
+      "instruction_count_delta": {
+        "dmb": 4
+      },
+      "object_sha256": "04fca96f92ceccf91e8f2339cf9b422548bde089fbf8c11b563ee1bf6dd360e1"
+    },
+    {
+      "name": "code_224.o",
+      "instruction_count_delta": {
+        "dmb": 4
+      },
+      "object_sha256": "fce07f32d8caafd3d9a6bfb8e7ce976a65d6713a30f91e24ccbbe95c1bc76416"
+    },
+    {
+      "name": "code_226.o",
+      "instruction_count_delta": {
+        "dmb": 4
+      },
+      "object_sha256": "a0c83d9998cca8a64fb930bc377d39cabaaafbe9a3709edfe58595ee09e78f89"
+    },
+    {
+      "name": "code_231.o",
+      "instruction_count_delta": {
+        "dmb": 12
+      },
+      "object_sha256": "43b93ed97177d3f3270183683a86fde18fce5e4f81b2a10a1db9b31f2bf79483"
+    },
+    {
+      "name": "code_236.o",
+      "instruction_count_delta": {
+        "dmb": 8
+      },
+      "object_sha256": "953a9e8dfcde1916954e42bcc34ab656e7e0cc2f5949a71b9b73f45ccf38176d"
+    },
+    {
+      "name": "code_240.o",
+      "instruction_count_delta": {
+        "dmb": 20
+      },
+      "object_sha256": "22d7945dac2186c1ee1ea84e31856a6bfe29e9068f6259d790e0e1638141168c"
+    },
+    {
+      "name": "code_241.o",
+      "instruction_count_delta": {
+        "dmb": 4
+      },
+      "object_sha256": "100328b8e6e5f1eaab094cf996f64642066b64c6df75199e51c2c9ac8f8f78fb"
+    },
+    {
+      "name": "code_243.o",
+      "instruction_count_delta": {
+        "dmb": 8
+      },
+      "object_sha256": "c993d88ec9f25f6be2792d3ff18627303065b9f9bc69947bbfbdf3a1b7c1f16a"
+    },
+    {
+      "name": "code_244.o",
+      "instruction_count_delta": {
+        "dmb": 4
+      },
+      "object_sha256": "7ccf52a5e5715bae5b7e71f1562549854183df95b6f4d25d8b7cc4611b3ac7f4"
+    },
+    {
+      "name": "code_257.o",
+      "instruction_count_delta": {
+        "dmb": 12
+      },
+      "object_sha256": "905c49bd70abbe01adc1141f755c9264deb05a7a5bdc1cc8bdbf5f21839111f3"
+    },
+    {
+      "name": "code_258.o",
+      "instruction_count_delta": {
+        "dmb": 24
+      },
+      "object_sha256": "d3562b620a50f49f1e8ef6cb56315a76dffc0bf3fdf8885e065e9a659c1008c0"
+    },
+    {
+      "name": "code_260.o",
+      "instruction_count_delta": {
+        "dmb": 28
+      },
+      "object_sha256": "ad6c2f94d1cc27beb3ac1b3c5af0d627e6536df85b80e82b90f3218c4f50d320"
+    },
+    {
+      "name": "code_261.o",
+      "instruction_count_delta": {
+        "dmb": 4
+      },
+      "object_sha256": "5ea40a0e081e68cb46c3d3e5d34bffb4e17bf3a63bf61ce102ef6d32f538397f"
+    },
+    {
+      "name": "code_262.o",
+      "instruction_count_delta": {
+        "dmb": 4
+      },
+      "object_sha256": "c482f296f7922594c96b3fc9b7594b82e8645840471c55438ad8275d1d3c0770"
+    },
+    {
+      "name": "code_265.o",
+      "instruction_count_delta": {
+        "dmb": 4
+      },
+      "object_sha256": "a46058322988287ecb5cc00d667d9835d4e892958831dd93b7871089a5d7754f"
+    },
+    {
+      "name": "code_267.o",
+      "instruction_count_delta": {
+        "dmb": 4
+      },
+      "object_sha256": "71a59de9a062642b5422a536e5bf93a4d8c6ff2cfedc3368226abf34cc5163b1"
+    },
+    {
+      "name": "code_268.o",
+      "instruction_count_delta": {
+        "dmb": 4
+      },
+      "object_sha256": "e7c1176b7170c9aef7e1ccbe25ac79a9519148709394c6705a1c95a381e1df93"
+    },
+    {
+      "name": "code_277.o",
+      "instruction_count_delta": {
+        "dmb": 8
+      },
+      "object_sha256": "9f1f7daae332abdf2417dd01f6598aa69d38b627c1cb30b6550b4df90ae8dc76"
+    },
+    {
+      "name": "code_278.o",
+      "instruction_count_delta": {
+        "dmb": 16
+      },
+      "object_sha256": "ca53e3ac56e46ab36faf08c7b3b99fa5ab97d6abd4865c68b1b70585e07e91d0"
+    },
+    {
+      "name": "code_294.o",
+      "instruction_count_delta": {
+        "dmb": 4
+      },
+      "object_sha256": "e7b6fb9f1a6e66786b72982a0de505772b49e5beae3e0ad20db90501affaf212"
+    },
+    {
+      "name": "code_296.o",
+      "instruction_count_delta": {
+        "dmb": 88
+      },
+      "object_sha256": "ca8e4c9ba0296ccc0735f6a26b217b75d982c6363e22be7b1348c013af89dcc3"
+    },
+    {
+      "name": "code_299.o",
+      "instruction_count_delta": {
+        "dmb": 4
+      },
+      "object_sha256": "85ca7fdb3cc36f81a58c48ee23306602787d3004fe21f1ee8fcbbdc0048ba7a3"
+    },
+    {
+      "name": "code_305.o",
+      "instruction_count_delta": {
+        "dmb": 8
+      },
+      "object_sha256": "68af682f84352e9e6ed01c3306690b6c5b7f055005835231a34f752ceb618c8a"
+    },
+    {
+      "name": "code_322.o",
+      "instruction_count_delta": {
+        "dmb": 20
+      },
+      "object_sha256": "70afc60c113355ed8d79bc2982dad887fb0b21f4192b82777b15f6fffa522565"
+    },
+    {
+      "name": "code_324.o",
+      "instruction_count_delta": {
+        "dmb": 36
+      },
+      "object_sha256": "dee2bf56e32e6df4042fdb689037dd07369283dd2d2a0d894886ec4e8555f28a"
+    },
+    {
+      "name": "code_325.o",
+      "instruction_count_delta": {
+        "dmb": 16
+      },
+      "object_sha256": "4f1fe9b2cbc3adc0d009084a475fe8c0878b4665f16f873a04b43f983ac03faa"
+    },
+    {
+      "name": "code_326.o",
+      "instruction_count_delta": {
+        "dmb": 24
+      },
+      "object_sha256": "26a37fa34ab770ff3a278e51b1204047681a55cb904727ad61d53c21bfd9e4ea"
+    },
+    {
+      "name": "code_327.o",
+      "instruction_count_delta": {
+        "dmb": 4
+      },
+      "object_sha256": "7ce2332fd2b8ca6cf206c97c81c83b518fc8ca537782288600bcdb0d49e3639c"
+    },
+    {
+      "name": "code_329.o",
+      "instruction_count_delta": {
+        "dmb": 48
+      },
+      "object_sha256": "9ff033f10c18d1a4277a239f5bf605ea4a509f8777332dd5796804fa934e8cab"
+    },
+    {
+      "name": "code_330.o",
+      "instruction_count_delta": {
+        "dmb": 28
+      },
+      "object_sha256": "257f424752afba878d75efbd7e5569a414e3f9d67c81a7748d937999ffcc3c8c"
+    },
+    {
+      "name": "code_337.o",
+      "instruction_count_delta": {
+        "dmb": 16
+      },
+      "object_sha256": "ca1fc6f783d735fe080aebab767c31a35131a71c42a273f06065100f84a3100a"
+    },
+    {
+      "name": "code_340.o",
+      "instruction_count_delta": {
+        "dmb": 4
+      },
+      "object_sha256": "e5829fdabc4593bf70373f5d52b703b91f7225c78a1247f2b66134622634d46b"
+    },
+    {
+      "name": "code_341.o",
+      "instruction_count_delta": {
+        "dmb": 12
+      },
+      "object_sha256": "4ace76886a92d727847d84a8418070564730a7bbab74252246df3fe2bb8944f5"
+    },
+    {
+      "name": "code_356.o",
+      "instruction_count_delta": {
+        "dmb": 16
+      },
+      "object_sha256": "b3476c4d7fd3344cc01b5321a66444839f4d2768410c251e5b3dbbdce84461bf"
+    },
+    {
+      "name": "code_357.o",
+      "instruction_count_delta": {
+        "dmb": 108
+      },
+      "object_sha256": "1f3bc5e42f93089c8e34a9d9af635679664888aec097ff34fcd46bc410c1620d"
+    },
+    {
+      "name": "code_358.o",
+      "instruction_count_delta": {
+        "dmb": 8
+      },
+      "object_sha256": "0cd316882f10e9a299623df61abc101a16e5639283094e40774134c87d8320e4"
+    },
+    {
+      "name": "code_368.o",
+      "instruction_count_delta": {
+        "dmb": 8
+      },
+      "object_sha256": "365fc7b538f667d25d9ece693511ddebd7c2231844950a73abb8de02a88e3d1a"
+    },
+    {
+      "name": "code_372.o",
+      "instruction_count_delta": {
+        "dmb": 4
+      },
+      "object_sha256": "030e556b4f879ebd8e6d105ed090e1d2d1ec84573bfecf0ca27851067d7ea626"
+    },
+    {
+      "name": "code_417.o",
+      "instruction_count_delta": {
+        "dmb": 8
+      },
+      "object_sha256": "e43ecef9b56a4ab7235f2e1350ec4dc2973f1721149b5d1cbde3ad1cd8df22ac"
+    },
+    {
+      "name": "code_446.o",
+      "instruction_count_delta": {
+        "dmb": 12
+      },
+      "object_sha256": "370564c4ef9d45fbdca8b0d7a4f18bae22b42dacad7ddf7094e9df7389ba169a"
+    },
+    {
+      "name": "code_451.o",
+      "instruction_count_delta": {
+        "dmb": 8
+      },
+      "object_sha256": "eed1f9f8884bfc2552038b28bc4d96d06c91fc831e6e60fac3792f5513f6508f"
+    },
+    {
+      "name": "code_453.o",
+      "instruction_count_delta": {
+        "dmb": 4
+      },
+      "object_sha256": "996aebdc27df6c5b6d55e5352b64afedf8e411765f05fb015123bd55d803f4b0"
+    },
+    {
+      "name": "code_454.o",
+      "instruction_count_delta": {
+        "dmb": 4
+      },
+      "object_sha256": "4a6b47a87f38b643e24556d56f839ce386c5804bd42239ff72478ebf6f972f13"
+    }
+  ],
+  "objects": 60,
+  "observe": 912,
+  "publish": 1,
+  "wraps_unchanged": 4,
+  "other_source_delta": null,
+  "atomic_and_fence_instructions": "All existing source bytes preserved; object mnemonic counts differ only by 913 DMB",
+  "QEMU": {
+    "status": "PASS_DIRECTED_LOCAL_ORDER",
+    "mutated_ADD_rejections": 3,
+    "orders": [
+      {
+        "mode": "relaxed",
+        "orders": 120,
+        "hazards": 75,
+        "witness": [
+          "Cread",
+          "Rstore",
+          "Rload",
+          "Pread",
+          "Cdone",
+          "Pstore"
+        ]
+      },
+      {
+        "mode": "return_only",
+        "orders": 12,
+        "hazards": 3,
+        "witness": [
+          "Cread",
+          "Pread",
+          "Cdone",
+          "Rstore",
+          "Rload",
+          "Pstore"
+        ]
+      },
+      {
+        "mode": "protected",
+        "orders": 4,
+        "hazards": 0,
+        "witness": null
+      }
+    ],
+    "admissions": 13752,
+    "wrap": 696,
+    "padding": 6120,
+    "multiproducer_counterexample": {
+      "two_producers_read_W": 0,
+      "both_admit_start": 0,
+      "both_admit_end": 1,
+      "barriers_do_not_exclude": true
+    },
+    "limits": "Small event-order witness model with explicit edge assumptions, not herd7 or a full ARM axiomatic proof. QEMU functional activation does not expose hardware weak ordering.",
+    "tested_commit": "7a498530741f0e4083790c4beee0f83d6f5a655c",
+    "git_sources": {
+      "runtime/bare/guest_context.S": {
+        "blob_sha256": "2ebf68008d49ff67c4f748b61a13e370cee87cbdb73d81e3fd98b22c934a345c",
+        "working_sha256": "5f918b82b88366322130495be0a0101a3d766eeceea4eafe5651b41206baa3b2"
+      },
+      "runtime/bare/guest_context_abi.h": {
+        "blob_sha256": "0cf384106028e72b4c06b0b65e015082295f8e7492ec549593695c8243f89a7c",
+        "working_sha256": "0cf384106028e72b4c06b0b65e015082295f8e7492ec549593695c8243f89a7c"
+      },
+      "scripts/t2380/test.py": {
+        "blob_sha256": "97bfba2158e325553df0a7c60dbdd57724183882cbac8b856d8fa14b114df33f",
+        "working_sha256": "97bfba2158e325553df0a7c60dbdd57724183882cbac8b856d8fa14b114df33f"
+      },
+      "scripts/t2380/compose.py": {
+        "blob_sha256": "5b8761d99fe11ec8e9f7c019c8b73cc44036851d5a02f72ce3081318e9d407a8",
+        "working_sha256": "5b8761d99fe11ec8e9f7c019c8b73cc44036851d5a02f72ce3081318e9d407a8"
+      },
+      "scripts/t2380/prepare.py": {
+        "blob_sha256": "924c694e0a0a0a1b064395523a1d610eab18f7226a942e1559a60f30571df342",
+        "working_sha256": "924c694e0a0a0a1b064395523a1d610eab18f7226a942e1559a60f30571df342"
+      },
+      "scripts/t2357/barriers.py": {
+        "blob_sha256": "231d40ea7721843b3554dcf8480d8ef62442b9c728b452d8d79bdc2f52b33ddd",
+        "working_sha256": "231d40ea7721843b3554dcf8480d8ef62442b9c728b452d8d79bdc2f52b33ddd"
+      },
+      "scripts/t2357/test.py": {
+        "blob_sha256": "1a7087851ebd35883ba00a3b7c50163442424f0dcb9afad30a738778f8029318",
+        "working_sha256": "1a7087851ebd35883ba00a3b7c50163442424f0dcb9afad30a738778f8029318"
+      }
+    },
+    "QEMU": [
+      {
+        "mode": "relaxed",
+        "command": [
+          "aarch64-linux-gnu-gcc",
+          "-static",
+          "-O2",
+          "-pthread",
+          "/tmp/me1-build/t2380/bank.c",
+          "/tmp/me1-build/t2380/relaxed.S",
+          "/tmp/me1-build/t2380/guest_context.S",
+          "-o",
+          "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/qemu/relaxed"
+        ],
+        "sources_before_after": {
+          "/tmp/me1-build/t2380/bank.c": "5b9ec5044c074035074876e88299357b266c9d712a212d66d192c1cb202d8012",
+          "/tmp/me1-build/t2380/relaxed.S": "d89eb4bd1ffbf9a59f46b6f1b34fda28b6e64b15379d981c744294cf264961ec",
+          "/tmp/me1-build/t2380/guest_context.S": "2ebf68008d49ff67c4f748b61a13e370cee87cbdb73d81e3fd98b22c934a345c",
+          "/tmp/me1-build/t2380/guest_context_abi.h": "0cf384106028e72b4c06b0b65e015082295f8e7492ec549593695c8243f89a7c"
+        },
+        "binary_sha256": "8bbe0a71986d1373faf340c6bc4678fefd99395943528590963088caa73b30c1",
+        "stdout": "PASS 2 independent lanes x 50000 completion/R/reuse; 4 threads; exact ADD+TLS helper\n"
+      },
+      {
+        "mode": "protected",
+        "command": [
+          "aarch64-linux-gnu-gcc",
+          "-static",
+          "-O2",
+          "-pthread",
+          "/tmp/me1-build/t2380/bank.c",
+          "/tmp/me1-build/t2380/protected.S",
+          "/tmp/me1-build/t2380/guest_context.S",
+          "-o",
+          "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/qemu/protected"
+        ],
+        "sources_before_after": {
+          "/tmp/me1-build/t2380/bank.c": "5b9ec5044c074035074876e88299357b266c9d712a212d66d192c1cb202d8012",
+          "/tmp/me1-build/t2380/protected.S": "c940ec40fc60f27b4d171467599c56933702ce0bc87441d3ecb3a8eef2ba3206",
+          "/tmp/me1-build/t2380/guest_context.S": "2ebf68008d49ff67c4f748b61a13e370cee87cbdb73d81e3fd98b22c934a345c",
+          "/tmp/me1-build/t2380/guest_context_abi.h": "0cf384106028e72b4c06b0b65e015082295f8e7492ec549593695c8243f89a7c"
+        },
+        "binary_sha256": "249f926fd1d0adf54c4fe6d03dada85be0235c83cadcfdd890cfaf0e0cad2d7e",
+        "stdout": "PASS 2 independent lanes x 50000 completion/R/reuse; 4 threads; exact ADD+TLS helper\n"
+      }
+    ]
+  },
+  "limits": [
+    "producer exclusion unresolved",
+    "QEMU functional only, not hardware weak-memory acceptance",
+    "No Thor or SD"
+  ]
+}
