@@ -1,0 +1,8 @@
+{
+  "task": "T2814",
+  "status": "PREPARED_WAIT_T2806",
+  "base": "bff3e492309a0ea692b849f87e7b29d32e7246a6",
+  "control": "T2592 original bridge; math name-to-operation bank correction only",
+  "scope": "No load before T2806 close; no optimization or NRO; correct bank then self-PC reference profile",
+  "utc": "2026-12-03T23:50:08.274233+00:00"
+}
