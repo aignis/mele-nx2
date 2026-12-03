@@ -1,0 +1,17 @@
+{
+  "task": "T2708",
+  "status": "RECOVERING_EXISTING_CLOSURE",
+  "historical_receipt": "out/t2569/receipt.json",
+  "source_commit": "5082522023725c724f4d724afa27830c0558408b",
+  "missing_objects": 194,
+  "historical_build_seconds": 1548.788535753,
+  "process_session": 90332,
+  "recipe": "scripts/t2708/recover.py -> exact scripts/t2561/build.py at34177d6a, persistent objects per compiled unit",
+  "native_provider": "scripts/t2708/native_diagnostics.c: monotonic ns, bounded borrowed-payload copying, errno preservation, direct stderr writes, diagnostic-stage errors returned; no GPU/guest access or empty success stub",
+  "symbol_smoke": "cc -std=c11 -Wall -Wextra -Werror compilation and nm: all three required providers defined",
+  "remaining": [
+    "Finish recovery and link with scripts/t2708/link.py",
+    "Execute real captured workload; accredit actual F4 and F4-22 variant paths before claiming comparison or abort reproduction"
+  ],
+  "no_nro_no_ftp": true
+}
