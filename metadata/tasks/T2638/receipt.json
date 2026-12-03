@@ -1,0 +1,135 @@
+{
+  "task": "T2638",
+  "status": "PASS_BYTE_IDENTICAL_F4_LIVERPOOL",
+  "original": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t2636/originals/src__video_core__amdgpu__liverpool.cpp.o",
+    "sha256": "86b0089f961bfcf0b5977a9dd4991895093b906a5be2d7b3eed88e6fc6a9649c"
+  },
+  "corrected": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t2638/src__video_core__amdgpu__liverpool.cpp.o",
+    "sha256": "86b0089f961bfcf0b5977a9dd4991895093b906a5be2d7b3eed88e6fc6a9649c"
+  },
+  "changed_sections": [],
+  "code_identical": true,
+  "symbolic_relocations_identical": true,
+  "symbols_identical": true,
+  "TLS_identical": true,
+  "nm_witness": {
+    "original": [
+      "0000000000000000 W _ZGVN9VideoCore19t400_scanned_imagesE",
+      "0000000000000000 W _ZN9VideoCore19t400_scanned_imagesE",
+      "0000000000000000 W _ZTHN9VideoCore19t400_scanned_imagesE"
+    ],
+    "corrected": [
+      "0000000000000000 W _ZGVN9VideoCore19t400_scanned_imagesE",
+      "0000000000000000 W _ZN9VideoCore19t400_scanned_imagesE",
+      "0000000000000000 W _ZTHN9VideoCore19t400_scanned_imagesE"
+    ]
+  },
+  "patches": [
+    {
+      "original": "/mnt/v/masseffect/me1-sw2/out/t2611/recipe.json",
+      "original_sha256": "11276fd404b808dfb493d139befdc3d77db4aada7085e0d7e63f2c753b5ca586",
+      "patched": "/mnt/v/masseffect/me1-sw2/out/t2638/t2611-corrected-recipe.json",
+      "patched_sha256": "0b945c5cf61a1ee18f58e46155d26be4353f2431e8b1246e4c9874f081efb1ac",
+      "units": 11,
+      "only_Liverpool_changed": true
+    },
+    {
+      "original": "/mnt/v/masseffect/me1-sw2/out/t2632/recipe.json",
+      "original_sha256": "364e89e8ee100ea94b3d67d31c4a7ce4cb54c0ca1ce5f68b9e8f01e24f3b3aa4",
+      "patched": "/mnt/v/masseffect/me1-sw2/out/t2638/t2632-corrected-recipe.json",
+      "patched_sha256": "281eb9a06838595d8c40513fe4a1154103db737cb52536b1381601745105b991",
+      "units": 11,
+      "only_Liverpool_changed": true
+    }
+  ],
+  "scanner_identity": {
+    "repo": "/mnt/v/masseffect/me1-sw2",
+    "commit": "e982ad08ff6185dc1551d3a43fc120c9b04a1b0d",
+    "git_path": "renderer/base133/layers/01/t8_dirty_scanner.h",
+    "path": "/mnt/v/masseffect/me1-sw2/out/t2638/f4-include/t8_dirty_scanner.h",
+    "git_blob_sha256": "366026fba75f05928fe0c0cc51d2d8579ce27cc076e240468c1c9f269be1affa",
+    "sha256_before": "366026fba75f05928fe0c0cc51d2d8579ce27cc076e240468c1c9f269be1affa",
+    "historical_F4_dependency_sha256": "366026fba75f05928fe0c0cc51d2d8579ce27cc076e240468c1c9f269be1affa",
+    "sha256_after": "366026fba75f05928fe0c0cc51d2d8579ce27cc076e240468c1c9f269be1affa"
+  },
+  "compiler_receipt": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t2638/src__video_core__amdgpu__liverpool.cpp.o.receipt.json",
+    "sha256": "b5dc063aa4e4f13304c4641631e50410f8c793df128cb20ad708a748a2c94ae7"
+  },
+  "conclusion": "Only historical scanner include selection is needed to restore ProcessGraphics/TLS; __FILE__ maps also restore diagnostic spellings and complete byte equality. Five other T2636 objects differ only in diagnostics/relocations as documented there. Candidate NROs were not rebuilt or validated.",
+  "remaining_diagnostic_differences": [
+    {
+      "member": "src__video_core__buffer_cache__buffer_cache.cpp.o",
+      "code_identical": true,
+      "changed_alloc_sections": [
+        ".rodata._ZN6Vulkan13SetObjectNameIN2vk6BufferEEEvNS1_6DeviceERKT_St17basic_string_viewIcSt11char_traitsIcEE.isra.0.str1.8"
+      ],
+      "strings_diff": {
+        "path": "/mnt/v/masseffect/me1-sw2/out/t2636/comparison/src__video_core__buffer_cache__buffer_cache.cpp.o.strings.diff",
+        "sha256": "dfd0ae1790056811664d5ea4027cbb0f799618ea3c53b146c2a568a072999dbd"
+      },
+      "detail": ".rodata._ZN6Vulkan13SetObjectNameIN2vk6BufferEEEvNS1_6DeviceERKT_St17basic_string_viewIcSt11char_traitsIcEE.isra.0.str1.8\n--- \n\n+++ \n\n@@ -228,4 +228,3 @@\n\n \n-/home/icasula/e2-t72-all-in-one/out/t72/library/tree/video_core/renderer_vulkan/vk_platform.h\n-\n+/home/icasula/e3-t964-graphics72-import/out/t964/tree/video_core/renderer_vulkan/vk_platform.h\n \n"
+    },
+    {
+      "member": "src__video_core__texture_cache__blit_helper.cpp.o",
+      "code_identical": true,
+      "changed_alloc_sections": [
+        ".rodata._ZN6Vulkan13SetObjectNameIN2vk8PipelineEJjEEEvNS1_6DeviceERKT_PKcDpRKT0_.isra.0.str1.8",
+        ".rodata._ZN9VideoCoreL13ToSampleCountEj.str1.8"
+      ],
+      "strings_diff": {
+        "path": "/mnt/v/masseffect/me1-sw2/out/t2636/comparison/src__video_core__texture_cache__blit_helper.cpp.o.strings.diff",
+        "sha256": "f806dc070eed39ae8e858ee239f0b5e65b9d44526f88a813052e7994c5cebc4b"
+      },
+      "detail": ".rodata._ZN6Vulkan13SetObjectNameIN2vk8PipelineEJjEEEvNS1_6DeviceERKT_PKcDpRKT0_.isra.0.str1.8\n--- \n\n+++ \n\n@@ -235,3 +235,3 @@\n\n \n-/home/icasula/e2-t72-all-in-one/out/t72/library/tree/video_core/renderer_vulkan/vk_platform.h\n-\n+/home/icasula/e3-t964-graphics72-import/out/t964/tree/video_core/renderer_vulkan/vk_platform.h\n+\n.rodata._ZN9VideoCoreL13ToSampleCountEj.str1.8\n--- \n\n+++ \n\n@@ -8,4 +8,3 @@\n\n \n-/home/icasula/e2-t72-all-in-one/out/t72/library/tree/video_core/texture_cache/blit_helper.cpp\n-\n+/home/icasula/e3-t964-graphics72-import/out/t964/tree/video_core/texture_cache/blit_helper.cpp\n \n"
+    },
+    {
+      "member": "src__video_core__texture_cache__image.cpp.o",
+      "code_identical": true,
+      "changed_alloc_sections": [
+        ".rodata._ZN6Vulkan13SetObjectNameIN2vk5ImageEJjjjSt17basic_string_viewIcSt11char_traitsIcEENSt7__cxx1112basic_stringIcS5_SaIcEEEmjjjjEEEvNS1_6DeviceERKT_PKcDpRKT0_.isra.0.str1.8"
+      ],
+      "strings_diff": {
+        "path": "/mnt/v/masseffect/me1-sw2/out/t2636/comparison/src__video_core__texture_cache__image.cpp.o.strings.diff",
+        "sha256": "68d0030074979d5e2be46713202855aea5e390023b64949a514305d4de092a88"
+      },
+      "detail": ".rodata._ZN6Vulkan13SetObjectNameIN2vk5ImageEJjjjSt17basic_string_viewIcSt11char_traitsIcEENSt7__cxx1112basic_stringIcS5_SaIcEEEmjjjjEEEvNS1_6DeviceERKT_PKcDpRKT0_.isra.0.str1.8\n--- \n\n+++ \n\n@@ -228,3 +228,4 @@\n\n \n-/home/icasula/e3-t881-graphics72/out/t881/tree/video_core/renderer_vulkan/vk_platform.h\n+/home/icasula/e3-t964-graphics72-import/out/t964/tree/video_core/renderer_vulkan/vk_platform.h\n+\n SetObjectName\n"
+    },
+    {
+      "member": "src__video_core__texture_cache__image_view.cpp.o",
+      "code_identical": true,
+      "changed_alloc_sections": [
+        ".rodata._ZN6Vulkan13LiverpoolToVKL20PromoteFormatToDepthEN2vk6FormatE.str1.8",
+        ".rodata._ZN9VideoCore9ImageViewC2ERKN6Vulkan8InstanceERKNS_13ImageViewInfoERKNS_5ImageE.str1.8"
+      ],
+      "strings_diff": {
+        "path": "/mnt/v/masseffect/me1-sw2/out/t2636/comparison/src__video_core__texture_cache__image_view.cpp.o.strings.diff",
+        "sha256": "453348f5bd797507d59b8fb30583da66de6591fa8f88c02f244f047e5beb56ff"
+      },
+      "detail": ".rodata._ZN6Vulkan13LiverpoolToVKL20PromoteFormatToDepthEN2vk6FormatE.str1.8\n--- \n\n+++ \n\n@@ -1235,4 +1235,3 @@\n\n G14X2B14X2R14X22Plane422Unorm3Pack16ARM\n-/home/icasula/e2-t72-all-in-one/out/t72/library/tree/video_core/renderer_vulkan/liverpool_to_vk.h\n-\n+/home/icasula/e3-t964-graphics72-import/out/t964/tree/video_core/renderer_vulkan/liverpool_to_vk.h\n \n.rodata._ZN9VideoCore9ImageViewC2ERKN6Vulkan8InstanceERKNS_13ImageViewInfoERKNS_5ImageE.str1.8\n--- \n\n+++ \n\n@@ -251,4 +251,3 @@\n\n ImageView {}x{}x{} {:#x}:{:#x} {}:{} {}:{} ({})\n-/home/icasula/e2-t72-all-in-one/out/t72/library/tree/video_core/renderer_vulkan/vk_platform.h\n-\n+/home/icasula/e3-t964-graphics72-import/out/t964/tree/video_core/renderer_vulkan/vk_platform.h\n \n"
+    },
+    {
+      "member": "src__video_core__texture_cache__sampler.cpp.o",
+      "code_identical": true,
+      "changed_alloc_sections": [
+        ".rodata._ZN9VideoCore7SamplerC2ERKN6Vulkan8InstanceERKN6AmdGpu7SamplerENS5_17BorderColorBufferE.str1.8",
+        ".rodata._ZNK6AmdGpu7Sampler8MaxAnisoEv.str1.8"
+      ],
+      "strings_diff": {
+        "path": "/mnt/v/masseffect/me1-sw2/out/t2636/comparison/src__video_core__texture_cache__sampler.cpp.o.strings.diff",
+        "sha256": "8c4cd92870f157cade940a5699ae81a075200c06fe93c82a06ee123b5b2cab02"
+      },
+      "detail": ".rodata._ZN9VideoCore7SamplerC2ERKN6Vulkan8InstanceERKN6AmdGpu7SamplerENS5_17BorderColorBufferE.str1.8\n--- \n\n+++ \n\n@@ -4,4 +4,3 @@\n\n Warning\n-/home/icasula/e2-t72-all-in-one/out/t72/library/tree/video_core/texture_cache/sampler.cpp\n-\n+/home/icasula/e3-t964-graphics72-import/out/t964/tree/video_core/texture_cache/sampler.cpp\n \n.rodata._ZNK6AmdGpu7Sampler8MaxAnisoEv.str1.8\n--- \n\n+++ \n\n@@ -11,4 +11,3 @@\n\n \n-/home/icasula/e2-t72-all-in-one/out/t72/library/tree/video_core/amdgpu/resource.h\n-\n+/home/icasula/e3-t964-graphics72-import/out/t964/tree/video_core/amdgpu/resource.h\n \n"
+    }
+  ],
+  "E2_instructions": [
+    "Use t2611-corrected-recipe.json for R1 or t2632-corrected-recipe.json for R3; compile only its Liverpool entry into its redirected new output.",
+    "Never insert this F4 control object into R1/R3: candidate layouts must be compiled from their own frozen sources.",
+    "Keep candidate header-overlay and other include paths: prepend only out/t2638/f4-include containing the single hash-verified scanner, not the whole historical fallback tree.",
+    "For compiler provenance, track the isolated scanner as generated_sources plus scanner-identity.json: it comes from e982ad08, while the other frozen headers retain the candidate commit. Verify scanner before/after hashes.",
+    "Preserve all original candidate objects and recipes. Relink, ISA, review, check_nro and physical validation remain outside this task."
+  ],
+  "decision_809_limit": "The newer detector source is preserved. Original F4 Liverpool used the historical scanner; this correction restores that actual selection for this consumer only and makes no claim about detector coverage elsewhere."
+}
