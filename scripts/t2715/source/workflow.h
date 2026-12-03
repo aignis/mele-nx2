@@ -51,7 +51,7 @@ struct Display {
  virtual unsigned Buttons()=0; // bit 0 = +; other bits prevent neutral state.
  virtual void Close()=0;
 };
-inline Outcome Present(Outcome r,Journal& j,Backend& b,Display& d,const char* path){
+inline Outcome Present(Outcome r,Journal& j,Backend& b,Display& d,const char* path,bool interactive=true){
  Record(j,b,"BEFORE",{0,"recover console","console_init"},false);
  errno=0;bool ready=d.Init();int error=errno;
  Record(j,b,"AFTER",{ready?0:4,ready?"consoleInitialised true":"consoleInitialised false or null","console_init",ready?1:0,error});
@@ -61,6 +61,12 @@ inline Outcome Present(Outcome r,Journal& j,Backend& b,Display& d,const char* pa
  Record(j,b,"BEFORE",{0,"present result before accepting input","console_update"},false);
  errno=0;d.Frame();error=errno;
  Record(j,b,"AFTER",{0,"consoleUpdate returned (void)","console_update",0,error},false);
+ if(!interactive){
+  Record(j,b,"DISPLAY_EXIT",{0,"automatic mode; result persisted; no button required","automatic_exit"});
+  errno=0;d.Close();Record(j,b,"AFTER",{0,"consoleExit returned (void)","console_exit",0,errno},false);
+  if(!j.good)return {2,"journal failure on automatic exit","automatic_exit",-1,j.error};
+  return r;
+ }
  bool released=false;
  for(;;){
   if(!d.Active()){Record(j,b,"DISPLAY_EXIT",{0,"system requested exit","applet_main_loop",0,0});break;}

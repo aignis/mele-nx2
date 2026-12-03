@@ -1,0 +1,87 @@
+{
+  "checked_utc": "2026-12-03T20:47:19.166253+00:00",
+  "queries": {
+    "setup": {
+      "url": "https://raw.githubusercontent.com/HDErick/aw-nx2/switch2/switch/setup.sh",
+      "status": 200,
+      "bytes": 11576,
+      "sha256": "55ae89abb095ba320403824568e5050c0a56796fd364c87de881e29d9c8c25d4",
+      "local": "official-setup.txt"
+    },
+    "mesa-build": {
+      "url": "https://raw.githubusercontent.com/HDErick/aw-nx2/switch2/switch/build_mesa.sh",
+      "status": 200,
+      "bytes": 5129,
+      "sha256": "6027a52236acd9d1c4e16cd8015ec02b6a425b71a091012178e37524a40351d1",
+      "local": "official-mesa-build.txt"
+    },
+    "readme": {
+      "url": "https://raw.githubusercontent.com/HDErick/aw-nx2/switch2/README-switch2.md",
+      "status": 200,
+      "bytes": 13349,
+      "sha256": "a4aac85caaae479f86d470c2bcd86a9f73db54c4a5d2d9722f4ebdee12c32e73",
+      "local": "official-readme.txt"
+    },
+    "switch2-doc": {
+      "url": "https://raw.githubusercontent.com/HDErick/aw-nx2/switch2/docs/switch2.md",
+      "status": 200,
+      "bytes": 7671,
+      "sha256": "291254944468be846d19534fab7684da646b56f4bf55cb7fbfd7edf161aeacc2",
+      "local": "official-switch2-doc.txt"
+    },
+    "releases": {
+      "url": "https://api.github.com/repos/HDErick/aw-nx2/releases?per_page=100",
+      "status": 200,
+      "bytes": 3290,
+      "sha256": "5a2f82c013c36ae8e3981c625e78bf551084b5565715682ea9b1f55d2bd057b4",
+      "local": "official-releases.json"
+    },
+    "tree": {
+      "url": "https://api.github.com/repos/HDErick/aw-nx2/git/trees/switch2?recursive=1",
+      "status": 200,
+      "bytes": 302990,
+      "sha256": "13aea72d1fdb10aa6f56e206d5068f5e375e0dce6acd6bc0610eb6ad123c8d30",
+      "local": "official-tree.json"
+    },
+    "artifacts": {
+      "url": "https://api.github.com/repos/HDErick/aw-nx2/actions/artifacts?per_page=100",
+      "status": 200,
+      "bytes": 32,
+      "sha256": "244563f989470892c537c9a4622920af0d228ee4528f7d00c64a06d6cd95856c",
+      "local": "official-artifacts.json"
+    },
+    "license": {
+      "url": "https://raw.githubusercontent.com/HDErick/aw-nx2/switch2/LICENSE",
+      "status": 200,
+      "bytes": 35612,
+      "sha256": "1740beb300d05f8b1e9579e8f7cf30d5982bcb062edd909ff5ee8eb02762ce60",
+      "local": "official-license.txt"
+    },
+    "third-party": {
+      "url": "https://raw.githubusercontent.com/HDErick/aw-nx2/switch2/THIRD_PARTY.md",
+      "status": 200,
+      "bytes": 11212,
+      "sha256": "8040e9567ee640307373708c93ec9e88a389b6e10dfb0b9044a0cb00208748e8",
+      "local": "official-third-party.txt"
+    }
+  },
+  "release_assets": [
+    {
+      "name": "aw-nx2.nro",
+      "url": "https://github.com/HDErick/aw-nx2/releases/download/v0.3.0/aw-nx2.nro"
+    }
+  ],
+  "public_artifacts": [],
+  "repository_candidate_paths": [
+    "switch/build_mesa.sh",
+    "switch/patches/mesa-mw2nx.patch"
+  ],
+  "sdk": "mesa-26.2.7-switch2-horizon-sdk.zip",
+  "sdk_downloaded": false,
+  "decision": "V1 control independent. No SDK found in returned official release/tree/artifact metadata; no candidate compatibility or hash asserted.",
+  "other_sdk_reference": {
+    "url": "https://github.com/yassinsolim/aw-nx/releases/download/nvk-sdk-1a8c1a66d6f/aw-nx-nvk-sdk-1a8c1a66d6f.tar.xz",
+    "scope": "Switch1, NOT requested Switch2 Mesa26.2.7: official switch/build_mesa.sh selects portlibs/switch/lib/pkgconfig; README explicitly separates Switch2 SDK",
+    "action": "not downloaded or installed; not substituted for missing Switch2 archive"
+  }
+}

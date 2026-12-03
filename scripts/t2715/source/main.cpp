@@ -55,16 +55,19 @@ struct SwitchBackend final:Backend {
   if(instance){Record(j,*this,"BEFORE",{0,"destroy instance","destroy_instance"},false);errno=0;d.vkDestroyInstance(instance,nullptr);int error=errno;instance={};Record(j,*this,"AFTER",{0,"vkDestroyInstance returned (void)","destroy_instance",0,error},false);}
  }
  struct Console final:Display {
-  PadState pad{};const char* results;
-  explicit Console(const char* p):results(p){}
+  PadState pad{};const char* results;bool interactive;
+  Console(const char* p,bool i):results(p),interactive(i){}
   bool Init() override {PrintConsole* c=consoleInit(nullptr);if(!c||!c->consoleInitialised)return false;padConfigureInput(1,HidNpadStyleSet_NpadStandard);padInitializeDefault(&pad);return true;}
-  void Text(Outcome r,const char* journal) override {printf("DRV0 selfcheck\ncode=%d stage=%s raw=%ld errno=%d\n%s\njournal: %s\nresults: %s\nRelease buttons, then press + to exit.\n",r.code,r.stage,r.raw,r.error,r.reason,journal,results);}
+  void Text(Outcome r,const char* journal) override {printf("DRV0 selfcheck\ncode=%d stage=%s raw=%ld errno=%d\n%s\njournal: %s\nresults: %s\n%s\n",r.code,r.stage,r.raw,r.error,r.reason,journal,results,interactive?"Release buttons, then press + to exit.":"Automatic mode: saved result, exiting.");}
   void Frame() override {consoleUpdate(nullptr);svcSleepThread(1000000000ll/60);}
   bool Active() override {return appletMainLoop();}
   unsigned Buttons() override {padUpdate(&pad);auto buttons=padGetButtons(&pad);return (buttons&HidNpadButton_Plus?1u:0u)|(buttons&~HidNpadButton_Plus?2u:0u);}
   void Close() override {consoleExit(nullptr);}
  };
- Outcome Show(Outcome r,Journal& j,const char* journal) override {measured.store(true);Console screen(path);return Present(r,j,*this,screen,journal);}
+ Outcome Show(Outcome r,Journal& j,const char* journal) override {bool interactive=ReadMarker("sdmc:/switch/me1-drv0-interactive.cfg").code==0;
+  Record(j,*this,"MODE",{0,interactive?"interactive opt-in":"automatic default","output_mode"});
+  if(interactive)measured.store(true);
+  Console screen(path,interactive);return Present(r,j,*this,screen,journal,interactive);}
 
 };
 int main(){

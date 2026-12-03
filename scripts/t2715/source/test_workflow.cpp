@@ -37,12 +37,12 @@ int main(int argc,char** argv){assert(argc==2);std::string dir=argv[1];unsigned 
  {Fake b;b.file=dir+"/no-parent/log";Journal j(b.file.c_str());assert(Execute(j,b,b.file.c_str()).code==2&&b.steps==0&&b.shown);++cases;}
  {Fake b;b.file=dir+"/sync-failure";Journal j(b.file.c_str(),FailSync);assert(Execute(j,b,b.file.c_str()).code==2&&b.steps==0&&b.shown);++cases;}
  {Fake b;b.file=dir+"/dev-full-unused";Journal j(b.file.c_str());close(j.fd);j.fd=open("/dev/full",O_WRONLY);assert(Execute(j,b,b.file.c_str()).code==2&&b.steps==0&&b.shown);++cases;}
- for(int mode=0;mode<3;++mode){
+ for(int mode=0;mode<4;++mode){
   Fake b;b.file=dir+"/screen-"+std::to_string(cases++);Journal j(b.file.c_str());MockDisplay d;d.ready=mode!=1;d.system_exit=mode==2;
   Outcome original{17,"vkCreateDevice failed","create_device",-3,EIO};
-  auto r=Present(original,j,b,d,b.file.c_str());
+  auto r=Present(original,j,b,d,b.file.c_str(),mode!=3);
   if(mode==1){assert(r.code==4&&std::string(r.stage)=="console_init");assert(!d.closed&&!d.text&&d.frames==0);assert(!b.debug.empty());assert(b.Read().find("FINAL_DISPLAY stage=console_init")!=std::string::npos);}
-  else {assert(r.code==17&&r.raw==-3&&d.closed&&d.text);assert(d.index==(mode==2?0u:4u));assert(b.Read().find("AFTER stage=console_exit")!=std::string::npos);}
+  else {assert(r.code==17&&r.raw==-3&&d.closed&&d.text);assert(d.index==(mode==2||mode==3?0u:4u));if(mode==3)assert(b.Read().find("automatic_exit")!=std::string::npos);else assert(b.Read().find("AFTER stage=console_exit")!=std::string::npos);}
  }
  printf("PASS %u functional cases: START ordering, exact marker, all early stages, probe failure, journal open/write/fsync failure, mandatory display callback, presentation before new plus, screen init failure/debug, system exit\n",cases);
 }
