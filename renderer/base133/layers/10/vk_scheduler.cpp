@@ -516,7 +516,7 @@ void Scheduler::DeferEopTimestamp(u64 destination, Common::UniqueFunction<void, 
         VULKAN_HPP_DEFAULT_DISPATCHER.vkCmdWriteTimestamp(cmd,VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT,ring.eop_pool,slot_index);
     }
     auto value=std::make_shared<u64>(0);
-    PendingOp op{[value, publish=std::move(publish)]() mutable { publish(*value); }, ticket,
+    PendingOp op{[value, publish=std::move(publish)]() mutable { publish(u64(*value)); }, ticket,
         [this,slot_index,generation,epoch,value]() {
             std::lock_guard lock(timestamp_mutex);
             auto& ring=timestamp_rings.at(this);
