@@ -1,0 +1,88 @@
+{
+  "task": "T2747",
+  "status": "LOCAL_CORRECTNESS_PASS_THOR_QUEUED",
+  "utc": "2026-12-03T21:42:47.173622+00:00",
+  "base_commit": "3b45eac5f4ad5e00436fb2296fb6a3b77791cdc2",
+  "implementation": "Only exact T2472 stable per-ID LiftCond broadcast delta; unchanged global sema_lock, timeout, token and priority algorithm; never destroy/reinitialize condition during ID reuse",
+  "correction": {
+    "native_sanitizers": [
+      "plain",
+      "ASan+UBSan",
+      "TSan"
+    ],
+    "oracle_cases": 4320,
+    "semantic_digest": "f281c2f11ded8e9a",
+    "mutants_killed": 6,
+    "qemu_modes": 2,
+    "scope": "Directed T2477 production-body bank, pthread provider; WG disabled; no full game equivalence"
+  },
+  "composition": {
+    "total_inputs": 513,
+    "unchanged_inputs": 512,
+    "changed": [
+      "lift_threads.o"
+    ],
+    "parity": false,
+    "emitter_C": false,
+    "baseline_disassembly": "Exact instructions and relocations match retained accepted native object",
+    "historical_limits": [
+      "Retained historical native object has incomplete historical header provenance; fresh OFF and ON freeze exact same 67a/85863 source headers",
+      "Only native object replacement; no whole-runtime rebuild"
+    ]
+  },
+  "artifacts": {
+    "bank/generation.json": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2747\\bank\\generation.json",
+      "sha256": "73b8ff6498da565f3e9fad68066c250a76384daef687eb2347a5ba72de8da47f"
+    },
+    "bank/runs.json": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2747\\bank\\runs.json",
+      "sha256": "59f8ee35a3194ac7bcb9d46f06fb30a45084b842ad9aac365ec68ed454d7e756"
+    },
+    "bank/qemu.json": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2747\\bank\\qemu.json",
+      "sha256": "aa3d4c07bc0b88fc77e73423de737100d4aa314e8aa60546fe73c4d601dc8be8"
+    },
+    "bank/mutants.json": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2747\\bank\\mutants.json",
+      "sha256": "edb78f20dc0b721d715cb5ea6b8d7334880b9b5936c4928c386b61f1f303f61c"
+    },
+    "native-objects.json": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2747\\native-objects.json",
+      "sha256": "8d852d3563dfe42ac978394b7c021b79d6454ac870aeb85061429c39c9e61776"
+    },
+    "baseline.native.receipt.json": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2747\\baseline.native.receipt.json",
+      "sha256": "5c82cac45f7713954084b719b0ede61e075a101dbdc2799e5c2ddc7594148163"
+    },
+    "candidate.native.receipt.json": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2747\\candidate.native.receipt.json",
+      "sha256": "4b5ec022461bc35c62698803ae46e8a79fc1dc0c9868918546a626496ab3bfc1"
+    },
+    "baseline-equivalence.json": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2747\\baseline-equivalence.json",
+      "sha256": "e41aadfe95e9f6cd5a364c6d3ee8eaf55d649770d27d7f40b69332fc83931270"
+    },
+    "off/receipt.json": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2747\\off\\receipt.json",
+      "sha256": "b9c1b3e26fcb79a71136eca337949ef68759da9ac3f157c51721408e85a3bd41"
+    },
+    "on/receipt.json": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2747\\on\\receipt.json",
+      "sha256": "1bb3198d0a7c31e8ab2184ab3376449d6611a1d17857e7d4510b19932139acc5"
+    },
+    "off/probe-proof.json": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2747\\off\\probe-proof.json",
+      "sha256": "4b9d35c95e198bd9f4f5ddb16bda4f2d8d4dae5ade94b0d9035b3f570d3f6228"
+    },
+    "on/probe-proof.json": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2747\\on\\probe-proof.json",
+      "sha256": "e59074e2919a62f48e0d06f942beb7bfcdfa0891373a32a6b102129eeb5bd2a2"
+    },
+    "switch/switch-objects.json": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2747\\switch\\switch-objects.json",
+      "sha256": "62432c9496ddba9546ad5bef88b0e71555506e2b0a8850ed49b8817d7f182f5b"
+    }
+  },
+  "optimization_accepted": false
+}
