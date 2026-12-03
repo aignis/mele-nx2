@@ -4,29 +4,29 @@ import sys
 s=sys.stdin.read()
 needle='_recomp_call_shim:\n'
 assert s.count(needle)==1
-body='''    sub sp, sp, #16
-    mrs x16, nzcv
-    str x16, [sp]
+body='''    mrs x16, nzcv
     adrp x2, lift_fast_hle_enabled
     ldr w2, [x2, :lo12:lift_fast_hle_enabled]
-    cbz w2, .Lfast_slow
+    cbz w2, .Lslow_unmodified
     adrp x2, lift_hle_limit
     ldr w2, [x2, :lo12:lift_hle_limit]
-    cbnz w2, .Lfast_slow
+    cbnz w2, .Lslow_unmodified
     adrp x2, lift_fast_trace_left
     ldr w2, [x2, :lo12:lift_fast_trace_left]
-    cbnz w2, .Lfast_slow
+    cbnz w2, .Lslow_unmodified
     adrp x2, lift_fast_diag_block
     ldr w2, [x2, :lo12:lift_fast_diag_block]
-    cbnz w2, .Lfast_slow
+    cbnz w2, .Lslow_unmodified
     adrp x2, lift_fast_heap_stats_ptr
     ldr x2, [x2, :lo12:lift_fast_heap_stats_ptr]
     cbz x2, .Lfast_stats_ok
     ldr w2, [x2]
-    cbnz w2, .Lfast_slow
+    cbnz w2, .Lslow_unmodified
 .Lfast_stats_ok:
     adrp x2, lift_fast_plt_base
     ldr x2, [x2, :lo12:lift_fast_plt_base]
+    sub sp, sp, #16
+    str x16, [sp]
     subs x3, x1, x2
     b.lo .Lfast_slow
     tst x3, #15
@@ -150,5 +150,6 @@ body='''    sub sp, sp, #16
     ldr x16, [sp]
     msr nzcv, x16
     add sp, sp, #16
+.Lslow_unmodified:
 '''
 sys.stdout.write(s.replace(needle,needle+body))

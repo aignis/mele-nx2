@@ -1,0 +1,29 @@
+{
+  "task": "T2806",
+  "status": "PASS",
+  "approval": {
+    "task": "T2806",
+    "review": "T2805",
+    "recommendation": "FAVORABLE",
+    "authorized_proposal": "6814622c",
+    "received_utc": "2026-12-03T23:19:49.170299+00:00",
+    "instruction": "Move only sub/str before first subs; early guards before HLE_SAVE; preserve late fallback and external dispatch; update generator"
+  },
+  "runtime_delta": "Only deferred sub/str and five early branch targets; external dispatch and macro bodies exactly unchanged",
+  "scope": {
+    "base_existing": "normal/diag 640 guard/bounds/fallback plus nested and threads retained",
+    "base_new": "normal/diag 64 external +96 fast NULL/zero stats cases",
+    "candidate": "Full bank normal/diag and generator-produced full bank"
+  },
+  "source_sha256": "aa9c50803be4c2e08d257b5d2e0969985f183145f881db16730a099f0abee7b3",
+  "logs": {
+    "baseline-qemu.log": "97f3714617fdff63aa27058de3f307a5a6e092baa82aee00fe793ab964731a21",
+    "baseline-diag-qemu.log": "97f3714617fdff63aa27058de3f307a5a6e092baa82aee00fe793ab964731a21",
+    "baseline-extra-qemu.log": "5e7bb35d8a92876c5842bde20c001d37a10e198731464e19b5e1154522ca8abe",
+    "baseline-diag-extra-qemu.log": "5e7bb35d8a92876c5842bde20c001d37a10e198731464e19b5e1154522ca8abe",
+    "candidate-qemu.log": "5e7bb35d8a92876c5842bde20c001d37a10e198731464e19b5e1154522ca8abe",
+    "candidate-diag-qemu.log": "5e7bb35d8a92876c5842bde20c001d37a10e198731464e19b5e1154522ca8abe",
+    "candidate-generated-qemu.log": "5e7bb35d8a92876c5842bde20c001d37a10e198731464e19b5e1154522ca8abe"
+  },
+  "utc": "2026-12-03T23:21:43.773617+00:00"
+}

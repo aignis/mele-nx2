@@ -34,6 +34,7 @@ for n in range(8,16):s+=f' mov x{n},#{n}\n'
 for n in range(32):s+=f' movi v{n}.16b,#{n+1}\n'
 s+=''' mov x0,#42
  msr nzcv,x5
+ mov x16,x5
  bl _recomp_call_shim
  str x19,[sp,#240]
  mrs x16,nzcv
@@ -75,4 +76,4 @@ s+=''' b .Lgood
  ret
 .section .note.GNU-stack,"",%progbits
 '''
-checks=s.count('b.ne .Lbad');parts=s.split('b.ne .Lbad');s=parts[0]+''.join('b.ne .Lbad'+str(i)+parts[i] for i in range(1,len(parts)));s+='\n.text\n'+''.join('.Lbad'+str(i)+': mov x0,#'+str(i)+'\n bl bank_fail\n' for i in range(1,checks+1));(D/'registers.S').write_text(s)
+checks=s.count('b.ne .Lbad');parts=s.split('b.ne .Lbad');s=parts[0]+''.join('b.ne .Lbad'+str(i)+parts[i] for i in range(1,len(parts)));s+='\n.text\n'+''.join('.Lbad'+str(i)+': mov x0,#'+str(i)+'\n bl bank_fail\n' for i in range(1,checks+1));s+=s.replace('test_enter_trampoline','test_enter_external').replace('bl _recomp_call_shim','bl _recomp_dispatch_external').replace('.L','.LE');(D/'registers.S').write_text(s)
