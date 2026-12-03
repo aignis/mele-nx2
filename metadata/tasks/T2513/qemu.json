@@ -1,0 +1,45 @@
+{
+  "task": "T2513",
+  "status": "PASS_ARM_FUNCTIONAL",
+  "source_sha256": "91882cdbee6612a6ae2f5edcbf898544304071b8ebab1b96f2deb994ffc388de",
+  "source_commit": "95431899835598c59971965508e6de8ea5ff1223",
+  "headers_commit": "506238816c9fae32768354fa0b1a5591f562cff0",
+  "fixture_modified": false,
+  "commands": [
+    {
+      "command": [
+        "clang++-19",
+        "--target=aarch64-linux-gnu",
+        "--gcc-toolchain=/usr",
+        "-isystem",
+        "/tmp/me1-build/t2495/toolchain/extracted/usr/aarch64-linux-gnu/include/c++/13",
+        "-isystem",
+        "/tmp/me1-build/t2495/toolchain/extracted/usr/aarch64-linux-gnu/include/c++/13/aarch64-linux-gnu",
+        "-L/tmp/me1-build/t2495/toolchain/extracted/usr/lib/gcc-cross/aarch64-linux-gnu/13",
+        "-std=c++23",
+        "-O1",
+        "-g",
+        "-pthread",
+        "-static",
+        "-I/tmp/me1-build/t2513/qemu/renderer/base133/layers/01",
+        "/mnt/v/masseffect/me1-sw2/out/t2512/bank/candidate-bank.cpp",
+        "-o",
+        "/tmp/me1-build/t2513/qemu/candidate"
+      ],
+      "returncode": 0
+    },
+    {
+      "command": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/tmp/me1-build/t2513/qemu/candidate"
+      ],
+      "returncode": 0
+    }
+  ],
+  "binary_sha256": "32407feff214eda08847daee7fde9d78338bfccde2a803a01d28185d0086ef32",
+  "limits": [
+    "Controlled PM4/Vulkan tail; no physical renderer or performance claim"
+  ]
+}

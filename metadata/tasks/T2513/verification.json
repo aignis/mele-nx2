@@ -1,0 +1,38 @@
+{
+  "task": "T2513",
+  "status": "LINK_QEMU_CHECK_NRO_PASS_REVIEW_ISA_PENDING",
+  "artifacts": {
+    "switch": {
+      "switch.map": "bb3642680a7de0469add77dd83c3417e3cd1427c02290658df9fd47526b57f19",
+      "switch.elf": "107a618a884f18f8fcf31e1ee1d47f6fc30e6ee7dbc3c8c5900d45f66cefd925",
+      "switch-nx2.elf": "392b4ca722d70880e340b1973fece44bd58bd2ff55083a8373ea103eb4f79ca4",
+      "F4-22-coherent-ME1.nro": "8fd6be388ab42a81783dd69473a04c711b88e38c9a0d6dce030f0ec6becad100"
+    }
+  },
+  "archive_sha256": "f4b1d3d395ba7a5fb842a110470e3062276e771a5cbef1104637528b3b3b0a5e",
+  "E1_object_sha256": "adcf326c8d81979d633c65899bae358a877d7e5f682521f94295cebe1efa584e",
+  "production_delta_vs_F4": [
+    "libvideocore-f2.a:backend.cpp.o only"
+  ],
+  "delta51": false,
+  "tests_E1_repeated": false,
+  "device_executed": false,
+  "source_port_commit": "95431899835598c59971965508e6de8ea5ff1223",
+  "source_delivery_commit": "6410f4daf9cfc3743f11567be9df98be431606c0",
+  "diagnostic_slot": 1,
+  "diagnostic_limit": 2,
+  "forced_wait": false,
+  "overlay_changed": false,
+  "production_trace": false,
+  "nro_bytes": 122691640,
+  "qemu_receipt": "metadata/tasks/T2513/qemu.json",
+  "preflight_receipt": "metadata/tasks/T2513/preflight.json",
+  "archive_receipt": "metadata/tasks/T2513/archive-proof.json",
+  "ftp": false,
+  "thor_executed": false,
+  "limits": [
+    "Single delta review and incremental ISA pending before upload",
+    "Inherited F4 objects preserved by hash; no full provenance upgrade",
+    "No physical renderer/performance acceptance"
+  ]
+}
