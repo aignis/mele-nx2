@@ -15,11 +15,23 @@ for u in recipe['units']:
  assert Path(cmd[cmd.index('-c')+1]).is_relative_to(R)
  units.append(dict(unit=u['unit'],command=cmd))
 (O/'recipe.json').write_text(json.dumps(dict(commit=commit,units=units),indent=2))
-sys.path.insert(0,str(R/'scripts/t1987'));from compile_with_receipt import compile_with_receipt
+sys.path.insert(0,str(R/'scripts/t1987'))
+import compile_with_receipt as wrapper
+from functools import lru_cache
+# Cache immutable Git blob identity across units; disk/source before-after hashing stays live.
+wrapper._git_blob_info=lru_cache(maxsize=None)(wrapper._git_blob_info)
+compile_with_receipt=wrapper.compile_with_receipt
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 results=[];start=time.monotonic()
 for u in units:
- cmd=u['command'];name=u['unit'];src=Path(cmd[cmd.index('-c')+1]);obj=Path(cmd[cmd.index('-o')+1]);dep=Path(cmd[cmd.index('-MF')+1])
+ cmd=u['command'];name=u['unit']
+ existing=O/(name+'.receipt.json')
+ if existing.exists() and (O/name).exists():
+  previous=json.loads(existing.read_text())
+  if previous['compile_returncode']==0 and previous['sources'][0]['commit']==commit and previous['command']==cmd and sha(O/name)==previous['object']['sha256']:
+   assert all(x['git_blob_sha256']==x['sha256_before']==x['sha256_after'] for x in previous['sources']+previous['headers'] if x['origin']=='git')
+   results.append(dict(unit=name,sha256=sha(O/name)));print('verified reuse',name,flush=True);continue
+ src=Path(cmd[cmd.index('-c')+1]);obj=Path(cmd[cmd.index('-o')+1]);dep=Path(cmd[cmd.index('-MF')+1])
  probe=cmd.copy();probe[probe.index('-c')]='-M';probe[probe.index('-o')+1]=str(obj)+'.deps'
  q=subprocess.run(probe,capture_output=True,text=True);assert q.returncode==0,q.stderr
  paths=dep.read_text().replace('\\\n',' ').split(':',1)[1].split();headers=[]
