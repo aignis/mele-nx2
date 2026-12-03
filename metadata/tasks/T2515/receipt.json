@@ -1,0 +1,21 @@
+{
+  "task": "T2515",
+  "status": "PASS_INCREMENTAL_ISA_ONLY",
+  "recipe": "scripts/t2515/audit.py",
+  "recipe_commit": "df282ad355bcfcd7634dd7aa494eb2f5a61c50ee",
+  "receipt_path": "out/t2515-coherent22-isa/receipt.json",
+  "receipt_sha256": "fc9ec1ed6f86cb4b1d8900c113ee78676952f1521068d902628bacf7519f246e",
+  "candidate": {
+    "switch.map": "bb3642680a7de0469add77dd83c3417e3cd1427c02290658df9fd47526b57f19",
+    "switch.elf": "107a618a884f18f8fcf31e1ee1d47f6fc30e6ee7dbc3c8c5900d45f66cefd925",
+    "switch-nx2.elf": "392b4ca722d70880e340b1973fece44bd58bd2ff55083a8373ea103eb4f79ca4",
+    "F4-22-coherent-ME1.nro": "8fd6be388ab42a81783dd69473a04c711b88e38c9a0d6dce030f0ec6becad100"
+  },
+  "object_sha256": "adcf326c8d81979d633c65899bae358a877d7e5f682521f94295cebe1efa584e",
+  "limits": [
+    "ISA only; no repeated correctness review",
+    "No QEMU/Thor/physical/performance acceptance",
+    "Inherited instructions reuse exact F4 input hashes; known F4 guarded libgcc exclusions preserved",
+    "Final backend instruction scan covers linker relaxation; not relocation target semantic review"
+  ]
+}
