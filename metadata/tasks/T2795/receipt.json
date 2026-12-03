@@ -1,0 +1,97 @@
+{
+  "task": "T2795",
+  "status": "PASS_RESIDUAL_SELF_CPU",
+  "utc": "2026-12-03T23:05:40.466877+00:00",
+  "preparation_commit": "5a2588e3b56dc99438ae089850c7708e7d6aa519",
+  "capture_root": "V:\\masseffect\\me1-sw2\\out\\t2772",
+  "identity": {
+    "task": "T2772",
+    "base": "F4-V1+T2592",
+    "candidate_parity": false,
+    "candidate_semaphore": false,
+    "binary": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2737/off/thor.elf",
+      "sha256": "93612fdbcd48ee86b62c82464d87c84f8daa37ae6033d4a65ed0229440854921",
+      "bytes": 168353624
+    },
+    "map_sha256": "629ca5e27812db317f52fda1f132839d9b7136a606b76567bceeb5e1e7644497",
+    "native_symbols_sha256": "ec2de854a2dba368021c35a84ffd6fb4f532ed97931617140ed7697e45277c69",
+    "scope": "Main PID/TID self instruction PC, cpu-clock:u 99Hz 185s; renderer not linked; diagnostics OFF; typed Normandy stationary"
+  },
+  "samples": 9213,
+  "lost": 0,
+  "unresolved": 0,
+  "symbolized_percent": 100,
+  "resolved_active_functions": 989,
+  "folded_local_label_rows": 2063,
+  "categories": {
+    "translated_guest": {
+      "samples": 5095,
+      "percent_all": 55.30229024204928
+    },
+    "bridge": {
+      "samples": 1313,
+      "percent_all": 14.25160099858895
+    },
+    "lookup": {
+      "samples": 69,
+      "percent_all": 0.7489417127971345
+    },
+    "HLE": {
+      "samples": 1004,
+      "percent_all": 10.897644632584392
+    },
+    "other_native": {
+      "samples": 1732,
+      "percent_all": 18.799522413980245
+    },
+    "unknown": {
+      "samples": 0,
+      "percent_all": 0.0
+    }
+  },
+  "next_lever": {
+    "scope": "Bridge entry/context work, measured self CPU only",
+    "percent": 14.25160099858895,
+    "symbols": [
+      "_recomp_call_shim",
+      "_recomp_indirect_call",
+      "_recomp_guest_context_v2"
+    ],
+    "rationale": "Largest individually resolved native costs; lookup only 0.749%; no speedup claimed or optimization implemented"
+  },
+  "classification_sources": {
+    "_recomp_call_shim": "runtime/switch/source/sw_trampoline.S:126",
+    "_recomp_indirect_call": "runtime/bare/dispatch_guest.S:214",
+    "_recomp_guest_context_v2": "runtime/bare/guest_context.S:16",
+    "host_shim_hit": "runtime/switch/source/lift_dispatch.c:210"
+  },
+  "evidence": {
+    "residual.json": "42a135bee9954a934c1ea16f091f7d44dd61f768ce34cb782f056d1d9819b641",
+    "selfcpu.perf": "8ce1382afe45e813883b8382784fcb8fd9ce075ff2fad0617d3794d45e4124b5",
+    "self-report.csv": "6c0aaa9d000037257a4eb32013973b38677d4c91b0ee29fbfaf93f3157ddfb43",
+    "capture.json": "b15dc41789e9667eb3a527faed5133c059ae25a4e6ea288d5e82c9a7c670bc98",
+    "result.json": "d8fdadaee76050d7f8c117e745e1f686c95cd0712fcab2ff735284fad2158c43",
+    "identity.json": "e85db1e0d37f13eac6a074cfaee3e3a977b29eff3b11067821c6ab59ff0b5d89",
+    "snapshots.jsonl": "5329ac5fab817ba5cfe8984b2518087d28b084244228c664623a583161cb5f47",
+    "perf.stderr": "7853dced00c31a7880470dd4e4ec605c1aa6e89582604b8d87a3a46f4712487a",
+    "native-symbols.txt": "ec2de854a2dba368021c35a84ffd6fb4f532ed97931617140ed7697e45277c69"
+  },
+  "guest_absence": "",
+  "limits": [
+    "Self instruction PC samples only; no callchain inclusive attribution",
+    "Native L_fn local labels folded into verified _fn native ELF entry; no guest address conversion",
+    "Native addresses use exact native F4 ELF; guest labels never used as native address ranges",
+    "Percentages over all recorded samples of this one thread, including waits/unknown; not wall time or Switch CPU",
+    "Known wait wrapper symbols excluded from ranking; spinning samples inside generic code cannot be identified as blocked time",
+    "Scope Linux CPU bank, not renderer or physical FPS",
+    "Categories are explicit symbol-name attribution only; other_native retained; no inferred inline subroute cost",
+    "No optimization implemented or accepted"
+  ],
+  "disk": {
+    "C_free": 255692271616,
+    "V_free": 168869232640,
+    "VHDX_bytes": 233356394496,
+    "WSL_available": "752G"
+  }
+}

@@ -14,8 +14,8 @@ for line in (O/'self-report.csv').read_text().splitlines():
  if '[unknown]' in s or s.startswith('0x') or not s:group='unknown';reason='unresolved'
  elif 'lookup' in s or 'dispatch_gen' in s:group='lookup';reason='lookup/dispatch symbol'
  elif s.startswith(('_fn_','L_fn_')):group='translated_guest';reason='translated native guest function/local label'
- elif s.startswith(('call_guest','guest_call','sw_trampoline','lift_dispatch','me1_dispatch','lift_guest_context')) or 'bridge' in s:group='bridge';reason='native entry/return/context/bridge symbol'
- elif s.startswith(('me1_','shim_','sw_lib','lift_fast_','sce','_sce','hle_','lift_hle_')):group='HLE';reason='native HLE/service symbol'
+ elif s.startswith(('_recomp_call_shim','_recomp_indirect_call','_recomp_indirect_jump','_recomp_guest_context_v2','call_guest','guest_call','sw_trampoline','lift_dispatch','me1_dispatch','lift_guest_context')) or 'bridge' in s:group='bridge';reason='native entry/return/context/bridge symbol'
+ elif s.startswith(('host_shim_hit','me1_','shim_','sw_lib','lift_fast_','sce','_sce','hle_','lift_hle_')):group='HLE';reason='native HLE/service symbol'
  rows.append(dict(symbol=s,dso=c[3].strip(),samples=n,percent_all_thread_samples=100*n/x['total_thread_samples'],category=group,classification_reason=reason))
 assert sum(r['samples'] for r in rows)==x['total_thread_samples']
 totals={k:sum(r['samples'] for r in rows if r['category']==k) for k in ['translated_guest','bridge','lookup','HLE','other_native','unknown']}
