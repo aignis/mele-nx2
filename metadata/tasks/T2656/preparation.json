@@ -1,0 +1,57 @@
+{
+  "task": "T2656",
+  "status": "PREPARING_CHANGED_OBJECTS",
+  "base": "1fb432c756e432b4e9793eef3c970dae8cc1c2aa",
+  "source_commit": "a250464a6f748113f31505bf0f235fe370e2c641",
+  "configuration": {
+    "compile_flags": [
+      "-DLIFT_FLIP_DIAGNOSTIC=1",
+      "-DLIFT_RUNTIME_TRACE=0"
+    ],
+    "T2217_TRACE": "defined1 locally ONLY in t2624_trace.cpp; never global",
+    "include": "candidate runtime/switch/source FIRST for backend/liverpool too",
+    "changed_or_new_translation_units": [
+      "renderer/base133/layers/01/backend.cpp",
+      "renderer/base133/layers/09/liverpool.cpp",
+      "runtime/switch/source/lift_equeue.c",
+      "runtime/switch/source/lift_overlay.c",
+      "runtime/switch/source/lift_render_job.c",
+      "runtime/switch/source/lift_threads.c",
+      "runtime/switch/source/lift_trace_capture.c",
+      "runtime/switch/source/lift_trace_capture_switch.c",
+      "runtime/switch/source/lift_videocore_bridge.c",
+      "runtime/switch/source/lift_videoout.c",
+      "runtime/switch/source/t2624_trace.cpp"
+    ],
+    "optional_Thor_only": [
+      "scripts/t2039/lift_threads.c"
+    ],
+    "replace_control_objects": [
+      "lift_trace_capture.o",
+      "lift_trace_capture_switch.o",
+      "lift_overlay.o"
+    ],
+    "keep_existing_trace_objects": "Do not replace lift_runtime_trace_sink/thread_wrap or enable censuses",
+    "activation": "Original, loaded fixed view/clocks; Advanced row11, A; capture OFF until action; HUD state remains visible; one capture per process",
+    "shutdown": "Verify selected runtime_lift.o resolves existing lift_trace_capture_init/shutdown call sites. Overlay also explicitly initializes consumer idempotently.",
+    "capture": "flip-trace-120.bin + flip-trace-120.json in current lift_session run directory",
+    "ticket_reads": "Producer/CP existing submit_mutex only. Pending LastTicket/Size read only on vc-api; size is retained owners, NOT unfinished count.",
+    "gates": [
+      "compose coherently on1fb432c7; assert one t2624 recorder and consumer via map/nm",
+      "full backend/liverpool objects and runtime thread source require existing coherent base recipes",
+      "single review and ISA/QEMU/check_nro before any upload"
+    ]
+  },
+  "limits": [
+    "ON capture/activation/dedicated consumer/seal/readback verified natively and in ARM QEMU; Vulkan presentation output controlled in capture producer bank.",
+    "ON actual CP worker/publication/coroutine/ticket methods tested with controlled generic PM4 body. Acquire/Present probes are not a physical Vulkan execution proof.",
+    "Outer wait CPU ticks only retain existing main spin query; other wait intervals are wrapper elapsed, not proven blocked CPU.",
+    "Pending size is lazy retained storage. Requested/completed snapshots and existing pending-wait return distinguish actual completion without adding new locks.",
+    "Unmapped/unstable counters, frame0, loss and partial boundary spans must remain explicit in analysis. No overlap claim based only on counters.",
+    "Capture code tested at4b918fae; later source differences only add descriptor/pending/execution probes and guard inherited UI callback index. Latest producer C ON/OFF syntax/regression and final Switch overlay smoke verified.",
+    "No NRO, FTP, physical capture or performance claim."
+  ],
+  "extractor": "6fbed9a6:scripts/t2654/extract.py",
+  "output": "out/t2656",
+  "ftp": false
+}
