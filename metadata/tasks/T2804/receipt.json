@@ -1505,7 +1505,7 @@
       "sha256": "453468e6139de16258b566c21b33ba1145e0185078ec9d50cefaf7337b946512"
     }
   ],
-  "recipe_sha256": "5fd6327bbcd8c22d44a151c29a0eb0c3a2cc764906428c153502d45098eca9a4",
+  "recipe_sha256": "1a4796bc5fbea30886d8107b42294687c7cd712f01d669ce1c3e67dfcd6aaab6",
   "objects_sha256": "cce57003c5092e54149ad73c29d04873200765de6b3cdc0a2de5d87bd750d974",
   "project_inputs": {
     "renderer/base133/layers/10/vk_scheduler.cpp": "a655ff2d7df736bddd06f5f8ed6c6356de833c7fdef5d6d1efbb1ff886914071",
@@ -3086,10 +3086,9 @@
     "Pure ring tests and compilation do not validate actual GPU timestamps.",
     "ALL_COMMANDS intervals can include previous outstanding GPU work; not additive or exclusive GPU costs.",
     "Measures concrete buffer copies in buffer_cache, explicit texture_cache transfer calls, DetileImage dispatch. Does not cover Image::Upload internals, all Image::CopyImage paths, inverse TileImage, renderer draws or total GPU.",
-    "Existing shutdown join covers pending operation tickets; no new steady-state CPU waits, submits or query WAIT flag.",
-    "T2796 artifact/path unavailable during task; reused existing scheduler collection semantics, recommendation-specific review pending."
+    "Existing shutdown join covers pending operation tickets; no new steady-state CPU waits, submits or query WAIT flag."
   ],
-  "T2796": "Existing timestamps collected after completed ticket; no new steady-state waits. Intervals need not be exclusive or additive.",
+  "T2796": "Recommendation explicitly relayed by Orquestador in T2810; static correspondence and qualifications recorded in T2796_traceability. Not final review or physical validation.",
   "instructions": "After separate review/authorization: copy accepted archive to task output, replace exactly four named members, preserve remaining members and all other 537 link inputs including V1 driver. No link authorized now.",
   "link_executed": false,
   "renderer_integrated": false,
@@ -3183,5 +3182,191 @@
     "/tmp/me1-build/t2798/source/renderer/base133/layers/01/t487_gpu_passes.h",
     "/tmp/me1-build/t2798/source/renderer/base133/layers/01/t718_image_recovery.h",
     "/tmp/me1-build/t2798/source/renderer/base133/layers/01/tile_manager.cpp"
-  ]
+  ],
+  "T2796_traceability": {
+    "task": "T2810",
+    "utc": "2026-12-03T23:31:14.003515+00:00",
+    "recommendation_source": {
+      "channel": "Relevo",
+      "relay_task": "T2810",
+      "author": "Orquestador",
+      "report": "T2796",
+      "content": "timestamps existentes del scheduler,delimitar copias/detile y recoger tras ticket,sin esperas nuevas;importacion host y VA intactas.",
+      "provenance": "Recommendation relayed explicitly in T2810 assignment; no claim to have opened the complete original Relevo report or attachments.",
+      "sha256_utf8": "efc686320d6a4774f86a215f39260d09f6468ec2d77ed6cbe7a2c115a5e03b38"
+    },
+    "checks": [
+      {
+        "recommendation": "Reuse scheduler timestamps",
+        "result": "MATCH_WITH_EXTENSION",
+        "evidence": {
+          "commit": "39084382ebf87db55d941b2d379ae55a6aa4e1c3",
+          "path": "renderer/base133/layers/10/vk_scheduler.cpp",
+          "sha256": "a655ff2d7df736bddd06f5f8ed6c6356de833c7fdef5d6d1efbb1ff886914071",
+          "anchors": [
+            {
+              "text": "struct TimestampRing",
+              "line": 121
+            },
+            {
+              "text": "ci.queryCount = TimestampRing::Slots * 2 +",
+              "line": 162
+            },
+            {
+              "text": "void CollectTimestamps",
+              "line": 166
+            },
+            {
+              "text": "TimestampRing::Slots+unsigned((token&255)-1)",
+              "line": 265
+            }
+          ]
+        },
+        "detail": "Reuses pool and collector; adds 64 operation pairs after the legacy submit queries. New slots do not overwrite existing timestamp indices."
+      },
+      {
+        "recommendation": "Delimit copies/detile",
+        "result": "MATCH_PARTIAL_COVERAGE",
+        "evidence": {
+          "commit": "39084382ebf87db55d941b2d379ae55a6aa4e1c3",
+          "path": "renderer/base133/layers/01/buffer_cache.cpp",
+          "sha256": "6acff5581f8360ceaed78a94441ec89ded4cc586d1f758a0cef39622266ae24c",
+          "anchors": [
+            {
+              "text": "T2798::Scope gpu_op",
+              "line": 192
+            }
+          ]
+        },
+        "detail": "Only the explicitly bracketed command sites; scope exclusions preserved in limits."
+      },
+      {
+        "recommendation": "Delimit copies/detile",
+        "result": "MATCH_PARTIAL_COVERAGE",
+        "evidence": {
+          "commit": "39084382ebf87db55d941b2d379ae55a6aa4e1c3",
+          "path": "renderer/base133/layers/01/texture_cache.cpp",
+          "sha256": "358e25b99875b19ddab23538f1c80dcd1349b07c876b0ac1897ab65ea8f5f4ce",
+          "anchors": [
+            {
+              "text": "T2798::Scope gpu_op",
+              "line": 114
+            }
+          ]
+        },
+        "detail": "Only the explicitly bracketed command sites; scope exclusions preserved in limits."
+      },
+      {
+        "recommendation": "Delimit copies/detile",
+        "result": "MATCH_PARTIAL_COVERAGE",
+        "evidence": {
+          "commit": "39084382ebf87db55d941b2d379ae55a6aa4e1c3",
+          "path": "renderer/base133/layers/01/tile_manager.cpp",
+          "sha256": "cdae64d4d174205f1c4284ad095cd2cc38eca074abbf46721be06c353ad0e120",
+          "anchors": [
+            {
+              "text": "T2798::Scope gpu_op",
+              "line": 284
+            }
+          ]
+        },
+        "detail": "Only the explicitly bracketed command sites; scope exclusions preserved in limits."
+      },
+      {
+        "recommendation": "Collect after ticket completion",
+        "result": "MATCH_STATIC",
+        "evidence": {
+          "commit": "39084382ebf87db55d941b2d379ae55a6aa4e1c3",
+          "path": "renderer/base133/layers/10/vk_scheduler.cpp",
+          "sha256": "a655ff2d7df736bddd06f5f8ed6c6356de833c7fdef5d6d1efbb1ff886914071",
+          "anchors": [
+            {
+              "text": "!scheduler->GetMasterSemaphore()->IsFree(slot.ticket)",
+              "line": 172
+            },
+            {
+              "text": "if(rc!=VK_SUCCESS) continue;",
+              "line": 176
+            },
+            {
+              "text": "ring.operations.Submit(tick);",
+              "line": 219
+            },
+            {
+              "text": "ring.operations.Recycle(i,slot.generation,true,true);",
+              "line": 182
+            }
+          ]
+        },
+        "state_machine": {
+          "commit": "39084382ebf87db55d941b2d379ae55a6aa4e1c3",
+          "path": "renderer/base133/layers/01/t2798_gpu_ops.h",
+          "sha256": "9d64f702a19a3ad4a8e3d6232fdff3959cc81c5e4b93c75dc1e50572d54fbbc8",
+          "anchors": [
+            {
+              "text": "s.ticket=ticket;s.state=3",
+              "line": 25
+            },
+            {
+              "text": "s.generation!=generation||!completed||!available",
+              "line": 28
+            }
+          ]
+        },
+        "detail": "Closed slots receive actual submission signal tick; queries read only after IsFree and recycle only on VK_SUCCESS. No physical timing claim."
+      },
+      {
+        "recommendation": "No new waits",
+        "result": "MATCH_STEADY_STATE_TEARDOWN_QUALIFICATION",
+        "evidence": {
+          "commit": "39084382ebf87db55d941b2d379ae55a6aa4e1c3",
+          "path": "renderer/base133/layers/10/vk_scheduler.cpp",
+          "sha256": "a655ff2d7df736bddd06f5f8ed6c6356de833c7fdef5d6d1efbb1ff886914071",
+          "anchors": [
+            {
+              "text": "operations.LastTicket()",
+              "line": 248
+            },
+            {
+              "text": "if (last) scheduler->GetMasterSemaphore()->Wait(last);",
+              "line": 250
+            },
+            {
+              "text": "VK_QUERY_RESULT_64_BIT);",
+              "line": 83
+            }
+          ]
+        },
+        "wait_call_count_baseline": 2,
+        "wait_call_count_candidate": 2,
+        "detail": "No extra wait call or query WAIT flag. Existing destructor wait target includes operation tickets; shutdown wait duration may therefore extend. This is not a claim of unchanged teardown latency."
+      },
+      {
+        "recommendation": "Host import and VA unchanged",
+        "result": "MATCH_BLOB_DIFF",
+        "command": "git diff --name-only 1322890a6d28708e1c55879b2825b3227c39711c 39084382ebf87db55d941b2d379ae55a6aa4e1c3 -- renderer",
+        "changed_renderer_paths": [
+          "renderer/base133/layers/01/buffer_cache.cpp",
+          "renderer/base133/layers/01/t2798_gpu_ops.h",
+          "renderer/base133/layers/01/texture_cache.cpp",
+          "renderer/base133/layers/01/tile_manager.cpp",
+          "renderer/base133/layers/10/vk_scheduler.cpp"
+        ],
+        "detail": "Only timestamp scope sites, scheduler bookkeeping and new helper header differ; no import/VA implementation or public layout headers changed. Existing host-import/VA statements in touched units remain unchanged by the instrumentation diff."
+      }
+    ],
+    "status": "STATIC_CORRESPONDENCE_RECORDED_NOT_FINAL_REVIEW",
+    "physical_validation": false,
+    "driver_timestamp_support": "UNACCREDITED",
+    "renderer_changed": false,
+    "compiled": false,
+    "linked": false,
+    "open_limits": [
+      "Final independent review still required.",
+      "Full original report/attachments not inspected; comparison scope is the recommendation explicitly relayed by Orquestador in T2810.",
+      "Physical driver support and useful GPU timestamps remain for the existing morning probe."
+    ],
+    "previous_receipt_sha256": "fea2164fc3336ba58c98048d5ce46989ca7ea80b87b965d543335f2e00e7e95e",
+    "recipe_sha256_at_T2804_creation": "5fd6327bbcd8c22d44a151c29a0eb0c3a2cc764906428c153502d45098eca9a4"
+  }
 }
