@@ -29,6 +29,7 @@ int main(){
  for(uint64_t epoch=1;epoch<=20;++epoch){Harness h;auto s=h.record(100+epoch,epoch,4);h.done=4;h.poll();assert(h.out.empty()&&h.ring.slots[s].used); // NOT_READY retains slot
   // Cancellation: destroy without publication; no slot recycled before GPU completion.
  }
+ for(uint64_t epoch=1;epoch<=20;++epoch){Harness h;h.record(100+epoch,epoch,1);h.record(120+epoch,epoch,2);h.done=2;h.fifo[0].available=h.fifo[1].available=true;h.poll();assert((h.out==std::vector<uint64_t>{0,40}));}
  T2720::Clock c;assert(c.Convert(1000,64,1)==0);assert(c.Convert(2000,64,1)==800);
  puts("PASS FIFO start/load/end/label; alternating availability; delayed callbacks; slot generations; exhaustion; cancellation; 20 epochs; 8-bit wrap; 800MHz");
 }
