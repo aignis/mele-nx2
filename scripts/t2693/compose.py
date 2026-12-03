@@ -13,9 +13,7 @@ def run(cmd):
 # The production C object is reused byte-for-byte from the 2368-case bank.
 shutil.copyfile(p/'production.o',O/'production.o')
 run(['aarch64-linux-gnu-ld','-r',R/'out/t2548-c-emitter/pilot-07/production.o',R/'out/t2686/production.o','-o',O/'production.o'])
-adapter=(R/'out/t2548-c-emitter/pilot-07/adapter.S').read_text()+(R/'out/t2686/adapter.S').read_text().split('.text',2)[0] if False else (R/'out/t2548-c-emitter/pilot-07/adapter.S').read_text()+(R/'out/t2686/adapter.S').read_text().split('.text',2)[0]
 # T2686 contains extra standalone-test adapters: retain only the main entry.
-adapter=(R/'out/t2548-c-emitter/pilot-07/adapter.S').read_text()+(R/'out/t2686/adapter.S').read_text().split('.text',2)[1].join(['.text','']) if False else (R/'out/t2548-c-emitter/pilot-07/adapter.S').read_text()+(R/'out/t2686/adapter.S').read_text().split('.text',2)[0]
 # First .text is at position zero; cut at the second section.
 v=(R/'out/t2686/adapter.S').read_text();v=v[:v.index('.text',5)]
 adapter=(R/'out/t2548-c-emitter/pilot-07/adapter.S').read_text()+v
