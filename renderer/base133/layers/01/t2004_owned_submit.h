@@ -26,6 +26,8 @@ template<class Gpu> class Queue {
     std::deque<Batch> batches;
     size_t bytes{};
 public:
+    uint64_t FirstTicket() const { return batches.empty()?0:batches.front().ticket; }
+    uint64_t LastTicket() const { return batches.empty()?0:batches.back().ticket; }
     bool empty() const { return batches.empty(); }
     size_t Size() const { return batches.size(); }
     size_t Bytes() const { return bytes; }

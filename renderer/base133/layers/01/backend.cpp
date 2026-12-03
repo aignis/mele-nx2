@@ -52,6 +52,7 @@ extern "C" int t8_hud_measurements_snapshot(T8HudMeasurements* out) {
 #include <bit>
 #include <thread>
 #include <chrono>
+#include <atomic>
 #include "t521_vkpc_save.h"
 #include <cerrno>
 #include <cstdlib>
@@ -203,6 +204,11 @@ static vk::Format videoout_format(Libraries::VideoOut::PixelFormat f){
  }
 }
 std::atomic<uint64_t> wait_gpu_idle_ns{}, finish_ns{}, wait_idle_ns{};
+std::atomic<bool> bridge_telemetry{std::getenv("T2405_BRIDGE_TRACE")!=nullptr};
+static void bridge_trace(const char* event,uint64_t begin,uint64_t end,uint64_t first=0,uint64_t last=0,size_t count=0,size_t bytes=0){
+ if(!bridge_telemetry.load(std::memory_order_relaxed))return;
+ std::fprintf(stderr,"T2405 %s tid=%zu begin=%llu end=%llu first=%llu last=%llu count=%zu bytes=%zu\n",event,std::hash<std::thread::id>{}(std::this_thread::get_id()),(unsigned long long)begin,(unsigned long long)end,(unsigned long long)first,(unsigned long long)last,count,bytes);
+}
 struct Context {
 #ifdef __SWITCH__
  Frontend::WindowSDL window;
@@ -228,7 +234,7 @@ struct Context {
  bool cache_boundary=false;
  std::jthread cache_writer;
  T2004::Queue<AmdGpu::Liverpool> pending;
- void wait_pending(){pending.Wait(*gpu);}
+ void wait_pending(){const auto t=T8::Profile::Now();const auto first=pending.FirstTicket(),last=pending.LastTicket();pending.Wait(*gpu);bridge_trace("wait_pending",t,T8::Profile::Now(),first,last,pending.Size(),pending.Bytes());}
  void drain(){
   wait_pending();
   if(gpu){gpu->SubmitDone();
@@ -236,7 +242,7 @@ struct Context {
    std::optional<std::jthread> concurrent_done;
    if(std::getenv("T8_CONCURRENT_SUBMIT_DONE")) concurrent_done.emplace([p=gpu.get()]{std::this_thread::sleep_for(std::chrono::milliseconds(5));p->SubmitDone();});
 #endif
-   {T8::Profile::Scope timer{wait_gpu_idle_ns}; gpu->WaitGpuIdle();}
+   {T8::Profile::Scope timer{wait_gpu_idle_ns}; const auto t=T8::Profile::Now();gpu->WaitGpuIdle();bridge_trace("WaitGpuIdle",t,T8::Profile::Now());}
 #ifdef T8_DRAIN_TEST
    if(concurrent_done) concurrent_done->join();
    if(gpu->DrainEarlyForTest()){std::fprintf(stderr,"T8_DRAIN_EARLY_RETURN\n");throw std::runtime_error("CP tail still active after WaitGpuIdle");}
@@ -289,9 +295,10 @@ uint64_t last_flip_ns=0;
 struct ApiLock {
  std::unique_lock<std::mutex> lock;
  explicit ApiLock(std::mutex& mutex):lock(mutex,std::defer_lock){
-  if(lock.try_lock())return;
+  const auto begin=T8::Profile::Now();
+  if(lock.try_lock()){bridge_trace("api_mutex",begin,T8::Profile::Now());return;}
   const auto t=T8::Profile::Now();api_fail.fetch_add(1,std::memory_order_relaxed);
-  lock.lock();api_wait.fetch_add(T8::Profile::Now()-t,std::memory_order_relaxed);
+  lock.lock();const auto end=T8::Profile::Now();api_wait.fetch_add(end-t,std::memory_order_relaxed);bridge_trace("api_mutex",begin,end);
  }
 };
 std::mutex api_mutex;
@@ -406,6 +413,7 @@ static void apply_invalidations(Context& c,bool close=false){
  }); } catch(...) { c.faulted=true; throw; }
 }
 static void output_buffer(Context& c,u32 index,const char* diagnostic,bool display){
+ const auto trace_begin=T8::Profile::Now();
  require(index<c.buffers.size() && c.buffers[index].has_value(),"unregistered present index");
  const auto& r=*c.buffers[index];
  const size_t slot=c.presents.Slot();
@@ -445,6 +453,7 @@ static void output_buffer(Context& c,u32 index,const char* diagnostic,bool displ
  {std::scoped_lock lock{Vulkan::Scheduler::submit_mutex};require(swapchain.Present(),"swapchain presentation failed");}
  c.presents.Presented();
  c.startup_hud.reset(); // last startup image remains displayed until this first guest frame
+ bridge_trace("output_buffer",trace_begin,T8::Profile::Now(),c.pending.FirstTicket(),c.pending.LastTicket(),c.pending.Size(),c.pending.Bytes());
 }
 } // namespace
 extern "C" int lift_vc_init(void* native_window,uint32_t width,uint32_t height,void* guest_base,size_t guest_size){
@@ -547,6 +556,7 @@ extern "C" int lift_vc_submit_gfx_capture(const LiftVcSpan* dcbs,uint32_t nd,con
 #endif
   c.cache_boundary=false;
   c.pending.Enqueue(*c.gpu,c.faulted,dcbs,nd,ccbs,nc,capture,release,opaque,range);
+  bridge_trace("submit_gfx",T8::Profile::Now(),T8::Profile::Now(),c.pending.FirstTicket(),c.pending.LastTicket(),c.pending.Size(),c.pending.Bytes());
 #ifdef T413_REPLAY_TEST
   if(std::getenv("T413_REPLAY_DRAIN")){c.wait_pending();c.rasterizer->Finish();}
 #endif
