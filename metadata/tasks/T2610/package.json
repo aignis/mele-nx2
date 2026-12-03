@@ -1,0 +1,24 @@
+{
+  "task": "T2610",
+  "status": "QEMU_CHECK_NRO_ISA_PASS_REVIEW_PENDING",
+  "candidate": {
+    "sha256": "ca6a338dd6681788d6b585af0e4794e531880e8b60aefb8f187dd87a296f6094",
+    "bytes": 122679352
+  },
+  "local": "out/t2610-v1/F4-V1-ME1.nro",
+  "elf_sha256": "b963f138415f083a9eff4699a4893b982293ad592d1f981a7f59551252513f86",
+  "isolation": "F4 exact T2438 artifacts; only driver T2602, same runtime/renderer/corpus; libvulkan INPUT script expanded to explicit library plus stdc++/m",
+  "receipts": {
+    "out\\t2610-v1\\identity.json": "c50fb93acfb8a78fc97bdc91dd9f261cdcbcb9b84e88065c3d57f869f01fad79",
+    "out\\t2610-v1\\verification.json": "6c39d340f0b143877cb627910611cb18036f09a8769eb22257b4256a05815dac",
+    "out\\t2610-v1\\isa\\receipt.json": "045cc9b5df0384b5f33e4609bd94e8509ed3f9b51589e194084c4b1eb17fc99e",
+    "out\\t2610-v1\\isa\\binding.json": "30ce931ebdbc7d200c39b9fee365e4d31e64d70099bbb6849f9824b549bddaef",
+    "out\\t2610-v1\\isa\\loads.json": "de31cf4fd6c4914e84973b4b8cfa3ddb7e01a1f3466e37f8ea57b16c01a23b02",
+    "out\\t2610-v1\\qemu\\verification.json": "a4ee211837d5a79abc6d20e6f01aee387238e2f16428635d467cf0a71c3c3c4f"
+  },
+  "limits": [
+    "QEMU directed audio/F4 bank, not GPU renderer execution",
+    "Physical validation and performance not measured",
+    "Single review pending; no FTP for V1 yet"
+  ]
+}

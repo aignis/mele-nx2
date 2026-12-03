@@ -146,27 +146,3 @@ void lift_wg_start(void){
  wg_start_ns=lift_wait_clock_ns(0);dprintf(1,"WG_START mono_ns=%llu budget_s=%u stall_s=%u\n",(unsigned long long)wg_start_ns,wg_budget(),wg_stall());pthread_t t;if(pthread_create(&t,NULL,wg_monitor,NULL))abort();pthread_detach(t);
 }
 #endif
-
-#if LIFT_RUNTIME_TRACE
-static uint64_t rt_wait_ids,rt_object_ids;
-uint64_t lift_rt_object_id(void){return __atomic_add_fetch(&rt_object_ids,1,__ATOMIC_RELAXED);}
-static _Thread_local uint64_t rt_wait_stack[16];
-static _Thread_local unsigned rt_wait_depth;
-uint64_t lift_rt_wait_begin(const void *object,uint64_t generation,uint64_t timeout) {
- uint64_t id=__atomic_add_fetch(&rt_wait_ids,1,__ATOMIC_RELAXED);
- uint64_t parent=rt_wait_depth && rt_wait_depth<=16?rt_wait_stack[rt_wait_depth-1]:0;
- lift_rt_emit(LIFT_RT_WAIT_BEGIN,id,generation,(uintptr_t)object,parent);
- lift_rt_emit(LIFT_RT_TIMEOUT,id,generation,(uintptr_t)object,timeout);
- if(rt_wait_depth<16)rt_wait_stack[rt_wait_depth]=id;
- else lift_rt_emit(LIFT_RT_PARENT,id,generation,(uintptr_t)object,UINT64_MAX);
- ++rt_wait_depth;return id;
-}
-void lift_rt_wait_end(uint64_t id,const void *object,uint64_t generation,int result) {
- lift_rt_emit(LIFT_RT_WAIT_END,id,generation,(uintptr_t)object,(uint64_t)(int64_t)result);
- if(rt_wait_depth)--rt_wait_depth;
-}
-#endif
-
-#if LIFT_RUNTIME_TRACE
-#include "lift_native_registry.inc"
-#endif

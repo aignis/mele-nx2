@@ -1,6 +1,5 @@
 /* SPDX-License-Identifier: MIT */
 #include "lift_2c0.h"
-#include "lift_runtime_trace.h"
 #include "lift_affinity_policy.h"
 #include <stdlib.h>
 #include <string.h>
@@ -54,7 +53,6 @@ int lift_2c0_profile_available(void) {
 }
 #endif
 void lift_2c0_bind_role(Lift2c0Role role){
- lift_rt_native_register(role);
  if((unsigned)role>=LIFT_2C0_ROLES)return;
 #ifdef __SWITCH__
  { Thread *self=threadGetSelf(); if(self && self->handle) __atomic_store_n(&role_handles[role],(uint32_t)self->handle,__ATOMIC_RELEASE); }
@@ -105,7 +103,6 @@ void lift_2c0_bind_role(Lift2c0Role role){
 #endif
 }
 void lift_2c0_bind(const char *name,int guest){
- lift_rt_native_register(guest?LIFT_2C0_GUEST:UINT64_MAX);
  if(guest){lift_2c0_bind_role(LIFT_2C0_GUEST);return;}
  if(!name)return;
  if(!strcmp(name,"shadPS4:GpuCommandProcessor"))lift_2c0_bind_role(LIFT_2C0_CP);

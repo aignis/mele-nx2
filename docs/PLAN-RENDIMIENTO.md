@@ -1,3 +1,17 @@
+> Enmienda vigente T2668 / decisiones830-832 (3-dic-2026). Prevalece sobre las referencias y estados historicos siguientes.
+
+## Referencia vigente F4-V1
+
+La base aceptada es F4-V1, NRO `ca6a338dd6681788d6b585af0e4794e531880e8b60aefb8f187dd87a296f6094` (122679352 bytes), compuesto por T2610 y entregado por T2615. Conserva runtime, renderer y corpus F4 `506238816c9fae32768354fa0b1a5591f562cff0`; el unico delta de enlace es libouncevk T2602 `64c0ef323fe74891ebea55cf615b26b470466bf5e2bde23a1b0bb99abbb95568`, driver `68c926c2a31b6cf05e7c10df814d878ef84247cf`. La mejora fisica aceptada es +18% en el mismo punto y relojes (decision830). [Receta vigente](../metadata/tasks/T2668/recipe.json). Se retiran del arbol activo los cambios posteriores de runtime/renderer de candidatas 2.2; sus recibos historicos permanecen como evidencia, no como receta vigente.
+
+El diagnostico flip permanece separado: T2663 `f1cd2520781583ea2b47a206e2bf83c69dbf9062`, entrega/2663-flip-trace; T2665 `f6744be26b392f87752a413831cdc17fa599c6f1`, entrega/2665-trace-upload. NRO `fab53a0b27cd66377e5b4bf77c31e2bc074d96fdcc6d63aa5fb297e6d5b11100`, recibo persistente `out/t2665/ftp.json`. No se incorpora a F4-V1. La prioridad es recoger y analizar esa traza; no ampliar variantes R1 sin causa acreditada. R3 se descarta si los datos actuales no acreditan reduccion de CP. Crash desde pausa fuera del alcance actual (decision832).
+
+D admite mejoras individuales superiores al ruido con correccion preservada; 30% sigue siendo la meta del hito (831). CPU se acepta por ventanas comparables de principal/CP aunque FPS no cambie (832); no atribuir ganancia a ventanas inestables. T2592 requiere su comparacion sobre F4-V1 antes de incorporarse. G sigue aplazado, con fixed720 completo y dimensiones pendientes; GPU/driver son lineas activas (826-827). Estos estados sustituyen las prioridades historicas inferiores sin declarar cerrados los hitos pendientes.
+
+Reconciliacion documental y de fuentes: sin compilacion, enlace, Thor, repeticion de puertas ni subida NRO. QEMU/check_nro/ISA y revision unica T2614 se conservan mediante T2610/T2615; la procedencia heredada sigue parcial, sin PASS global fuente-objeto.
+
+---
+
 > Enmienda vigente T2532 / decisión821 (3-dic-2026): el orden de trabajo es G1 → R0–R3 → D1–D3, sobre F4. El apartado siguiente prevalece sobre el reparto inicial, «DESPUÉS, NO ANTES» y los estados históricos posteriores. F5 queda aparcado; F2–F4 conservan sus pendientes. Ninguna candidata se declara optimización aceptada por esta actualización.
 
 ## Enmienda821: G, R y D (T2532)

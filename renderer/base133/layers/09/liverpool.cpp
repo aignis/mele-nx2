@@ -1,4 +1,3 @@
-#include "t2538_indirect_owner.h"
 #include "candidate115.h"
 #ifdef T8_DRAIN_TEST
 #include <chrono>
@@ -257,8 +256,7 @@ Liverpool::Task Liverpool::ProcessCeUpdate(std::span<const u32> ccb) {
         case PM4ItOpcode::IndirectBufferConst: {
             const auto* indirect_buffer = reinterpret_cast<const PM4CmdIndirectBuffer*>(header);
             auto task =
-                ProcessCeUpdate(T2538::Resolve(reinterpret_cast<const u32*>(header),
-                     {indirect_buffer->Address<const u32>(), indirect_buffer->ib_size}));
+                ProcessCeUpdate({indirect_buffer->Address<const u32>(), indirect_buffer->ib_size});
             RESUME_CE(task);
 
             while (!task.handle.done()) {
@@ -927,8 +925,7 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
             case PM4ItOpcode::IndirectBuffer: {
                 const auto* indirect_buffer = reinterpret_cast<const PM4CmdIndirectBuffer*>(header);
                 auto task = ProcessGraphics(
-                    T2538::Resolve(reinterpret_cast<const u32*>(header),
-                     {indirect_buffer->Address<const u32>(), indirect_buffer->ib_size}), {});
+                    {indirect_buffer->Address<const u32>(), indirect_buffer->ib_size}, {});
                 RESUME_GFX(task);
 
                 while (!task.handle.done()) {
@@ -1404,7 +1401,6 @@ u64 Liverpool::SubmitOwnedGfx(std::span<const CmdBuffer> buffers, bool& publishe
 }
 
 void Liverpool::SubmitGfx(std::span<const u32> dcb, std::span<const u32> ccb) {
-    T2538::ObserveExternal(dcb,ccb);
     auto& queue = mapped_queues[GfxQueueId];
 
     if (EmulatorSettings.IsCopyGpuBuffers()) {
@@ -1423,7 +1419,6 @@ void Liverpool::SubmitGfx(std::span<const u32> dcb, std::span<const u32> ccb) {
 }
 
 void Liverpool::SubmitAsc(u32 gnm_vqid, std::span<const u32> acb) {
-    T2538::producer_seen.store(true,std::memory_order_release);
     ASSERT_MSG(gnm_vqid > 0 && gnm_vqid < NumTotalQueues, "Invalid virtual ASC queue index");
     auto& queue = mapped_queues[gnm_vqid];
 

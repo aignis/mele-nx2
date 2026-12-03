@@ -84,8 +84,8 @@ extern void *recomp_lookup_guest(uint64_t rip);
 static LiftMutex thread_lock=LIFT_MUTEX_INITIALIZER(LIFT_LOCK_THREAD);
 static LiftMutex sema_lock=LIFT_MUTEX_INITIALIZER(LIFT_LOCK_SERVICE);
 static uint64_t thread_epoch;
-static LiftCond thread_changed;
-static int thread_cond_ready;
+static LiftCond thread_changed,sema_changed;
+static int thread_cond_ready,sema_cond_ready;
 static uint64_t wait_now_ns(void) { struct timespec ts;clock_gettime(CLOCK_MONOTONIC,&ts);return (uint64_t)ts.tv_sec*1000000000ull+ts.tv_nsec; }
 static uint64_t wait_deadline(uint64_t ns) { uint64_t now=wait_now_ns();return ns>UINT64_MAX-now ? UINT64_MAX : now+ns; }
 static uint64_t wait_left(uint64_t until) { uint64_t now=wait_now_ns();return until==UINT64_MAX ? UINT64_MAX : now<until?until-now:0; }
@@ -323,7 +323,6 @@ void me1_threads_complete_current(uint64_t result) {
 #endif
  fprintf(stderr,"LIFT_NATIVE_PROGRESS slot=%d generation=%llu events=%llu event=done\n",g_current_idx,(unsigned long long)g_threads[g_current_idx].generation,(unsigned long long)native_progress_count);
  lift_mutex_lock(&thread_lock);LiftGuestThread *t=&g_threads[g_current_idx];
- lift_rt_emit(LIFT_RT_RETIRE,g_current_idx+1,t->generation,0,result);
  t->result=result;t->native_bound=0;
  __atomic_store_n(&t->state,t->detached && !t->native_created?TH_FREE:TH_DONE,__ATOMIC_RELEASE);
  if(thread_cond_ready)lift_cond_broadcast(&thread_changed);
@@ -554,7 +553,6 @@ int me1_thread_create(uint64_t fn, uint64_t arg)
 #endif
         __atomic_store_n(&g_hle_depth[i+1],0,__ATOMIC_RELAXED);
         state_set(t,TH_RUNNABLE);
-        lift_rt_emit(LIFT_RT_ENTRY,i+1,t->generation,0,fn);
         LIFT_DIAG_PRINTF("LIFT_THREAD created slot=%d fn=0x%llx\n", i, (unsigned long long)fn);
         thread_event("created", i, (int)(fn & 0x7fffffff));
         lift_mutex_unlock(&thread_lock);
@@ -650,10 +648,6 @@ uint64_t me1_key_get(int key) {
  * at most `tries` yields and then time out, ignore the timeout value and never
  * write back the remaining time; handles stay small slot integers. */
 #define SEMA_MAX 512
-/* Stable for process lifetime, guarded by sema_lock. Reusing an ID must not
- * reset its condition: an old terminal waiter may still be reacquiring. */
-static LiftCond sema_changed[SEMA_MAX];
-static int sema_cond_ready[SEMA_MAX];
 #define SEMA_PENDING 1
 #define SCE_SEMA_OK 0
 #define SCE_SEMA_ESRCH ((int)0x80020003)
@@ -671,7 +665,7 @@ static struct { int count, used, max, init, fifo; uint64_t generation; SemaWaite
 static uint64_t sema_epoch;
 static int main_ps4_priority = 700;
 static int sema_valid(int id) { return id>0 && id<SEMA_MAX && g_semas[id].used; }
-static void sema_wake_all(int id) { if(sema_cond_ready[id])lift_cond_broadcast(&sema_changed[id]); }
+static void sema_wake_all(void) { if(sema_cond_ready)lift_cond_broadcast(&sema_changed); }
 /* Snapshot at entry, before sema_lock: setters own thread_lock. Never nest
  * the thread/service locks or re-sort an already queued waiter on Setprio. */
 static int sema_snapshot_priority(void) {
@@ -694,7 +688,7 @@ static void sema_remove_waiter(int id,SemaWaiter *w) {
 /* Resolve every waiter of a slot with `result` (Cancel/Delete). Returns how many there were. */
 static int sema_release_all(int id,int result) {
  int n=0;for(SemaWaiter *w=g_semas[id].waiters,*next;w;w=next){next=w->next;w->next=NULL;w->result=result;n++;}
- g_semas[id].waiters=NULL;if(n)sema_wake_all(id);return n;
+ g_semas[id].waiters=NULL;if(n)sema_wake_all();return n;
 }
 int me1_sema_create_ex(int initial,int max,int fifo) {
  lift_mutex_lock(&sema_lock);for(int i=1;i<SEMA_MAX;i++)if(!g_semas[i].used) {
@@ -714,7 +708,7 @@ int me1_sema_signal_n(int id,int n) {
   SemaWaiter *w=*p;if(w->need>g_semas[id].count){p=&w->next;continue;}
   *p=w->next;w->next=NULL;g_semas[id].count-=w->need;w->result=SCE_SEMA_OK;granted++;
  }
- if(granted)sema_wake_all(id);
+ if(granted)sema_wake_all();
  thread_event("sema_signal",me1_current_slot(),id);lift_mutex_unlock(&sema_lock);return SCE_SEMA_OK;
 }
 int me1_sema_signal(int id) { return me1_sema_signal_n(id,1)==SCE_SEMA_OK?0:-1; }
@@ -730,7 +724,7 @@ int me1_sema_cancel(int id,int set_count,int *num_waiters) {
 int me1_sema_delete(int id) {
  lift_mutex_lock(&sema_lock);if(!sema_valid(id)){lift_mutex_unlock(&sema_lock);return -1;}
  sema_release_all(id,SCE_SEMA_EACCES);g_semas[id].used=0;g_semas[id].count=0;g_semas[id].generation=++sema_epoch;
- sema_wake_all(id);lift_mutex_unlock(&sema_lock);return 0;
+ sema_wake_all();lift_mutex_unlock(&sema_lock);return 0;
 }
 /* Core wait. ns: native relative timeout (UINT64_MAX infinite, 0 immediate). coop_tries: cooperative yield
  * bound. *elapsed_ns (optional) receives the native wait time for the timeout write-back. */
@@ -744,16 +738,13 @@ static int sema_wait_core(int id,int need,int can_block,uint64_t ns,int coop_tri
  if(g_semas[id].count>=need){g_semas[id].count-=need;thread_event("sema_wait_ok",me1_current_slot(),id);lift_mutex_unlock(&sema_lock);return SCE_SEMA_OK;}
  if(!can_block){lift_mutex_unlock(&sema_lock);return SCE_SEMA_EBUSY;}
  if(lift_preemptive_mode && ns==0){lift_mutex_unlock(&sema_lock);return SCE_SEMA_ETIMEDOUT;}
- uint64_t trace_generation=g_semas[id].generation;
- uint64_t trace_wait=lift_rt_wait_begin(&g_semas[id],trace_generation,ns);
- lift_rt_emit(LIFT_RT_PREDICATE,trace_wait,trace_generation,(uintptr_t)&g_semas[id],(uint64_t)(g_semas[id].count>=need));
  SemaWaiter w={NULL,need,g_semas[id].fifo?0:priority,SEMA_PENDING};
 #ifdef LIFT_WG_ENABLED
  w.diag_slot=me1_current_slot();w.diag_deadline=until;
 #endif
  sema_add_waiter(id,&w);
  if(lift_preemptive_mode) {
-  LiftCond *cond=lift_cond_ensure(&sema_changed[id],&sema_cond_ready[id]);
+  LiftCond *cond=lift_cond_ensure(&sema_changed,&sema_cond_ready);
   while(w.result==SEMA_PENDING) {
    uint64_t left=wait_left(until);if(!left)break;
    uint64_t audio_wait_start=g_current_idx==18?wait_now_ns():0;
@@ -769,8 +760,6 @@ static int sema_wait_core(int id,int need,int can_block,uint64_t ns,int coop_tri
  /* Still pending means still linked in this slot's list: Cancel/Delete would have resolved it. */
  if(w.result==SEMA_PENDING){sema_remove_waiter(id,&w);w.result=SCE_SEMA_ETIMEDOUT;thread_event("sema_wait_timeout",me1_current_slot(),id);}
  if(elapsed_ns)*elapsed_ns=wait_now_ns()-start;
- lift_rt_emit(LIFT_RT_PREDICATE,trace_wait,trace_generation,(uintptr_t)&g_semas[id],(uint64_t)(w.result!=SEMA_PENDING));
- lift_rt_wait_end(trace_wait,&g_semas[id],trace_generation,w.result);
  lift_mutex_unlock(&sema_lock);return w.result;
 }
 /* sceKernelWaitSema: timeout_us NULL = infinite; remaining time written back like OrbisSem::WaitingThread::Wait. */
@@ -846,7 +835,6 @@ static void native_entry_body(void *opaque) {
 #ifdef __SWITCH__
  if(native_verify_affinity(slot,t->native_core,t->generation))abort();
 #endif
- lift_rt_native_register(UINT64_C(0x100)+slot);
  if(me1_threads_bind_current(slot))abort();
  uint64_t fn=t->guest_fn,arg=t->guest_arg,gsp=t->guest_sp,fs=t->tls_off;
  fprintf(stderr,"LIFT_NATIVE_START slot=%d fn=0x%llx fs=0x%llx\n",slot,(unsigned long long)fn,(unsigned long long)fs);
@@ -1051,7 +1039,6 @@ void me1_wg_dump_threads(void){
 /* T466 step (c): per-thread CPU tick delta sampler (called only from SAMPLER thread,
  * zero locks on guest/GPU hot paths). */
 int lift_threads_sample_cpu(char *buf, size_t cap, int final) {
- lift_threads_trace_snapshot();
 #ifdef __SWITCH__
  static LiftThreadTickPrev prev_main, prev_cp, prev_pend, prev_guest[THREAD_MAX];
  static uint64_t last_cp, last_pend;
@@ -1107,30 +1094,3 @@ int lift_threads_sample_cpu(char *buf, size_t cap, int final) {
  return 0;
 #endif
 }
-
-#if LIFT_RUNTIME_TRACE
-static void threads_trace_snapshot(int force){
- static uint64_t previous;
- if(!lift_rt_active())return;
- lift_rt_native_register(UINT64_MAX);
- uint64_t now=wait_now_ns(),old=__atomic_load_n(&previous,__ATOMIC_RELAXED);
- if(!force && old && now-old<1000000000ull)return;
- if(force)__atomic_store_n(&previous,now,__ATOMIC_RELAXED);
- else if(!__atomic_compare_exchange_n(&previous,&old,now,0,__ATOMIC_RELAXED,__ATOMIC_RELAXED))return;
- lift_mutex_lock(&thread_lock);
- for(unsigned i=0;i<THREAD_MAX;i++){
-  LiftGuestThread *t=&g_threads[i];uint64_t h=0,tid=0;
-#ifdef __SWITCH__
-  h=__atomic_load_n(&g_thread_os_handles[i],__ATOMIC_ACQUIRE);
-  if(h)svcGetThreadId(&tid,(Handle)h);
-#endif
-  lift_rt_emit(LIFT_RT_SLOT,i+1,t->generation,h,tid);
-  lift_rt_emit(LIFT_RT_ENTRY,i+1,t->generation,0,t->guest_fn);
-  lift_rt_emit(LIFT_RT_SLOT_STATE,i+1,t->generation,h,t->state);
- }
- lift_mutex_unlock(&thread_lock);
- lift_rt_native_snapshot();
-}
-void lift_threads_trace_snapshot(void){threads_trace_snapshot(0);}
-void lift_threads_trace_snapshot_final(void){threads_trace_snapshot(1);}
-#endif
