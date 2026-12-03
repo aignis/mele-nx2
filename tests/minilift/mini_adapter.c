@@ -4,6 +4,12 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#ifdef MINI_NATIVE
+#include <unistd.h>
+#include <sys/syscall.h>
+extern void me1_threads_init(uint64_t);
+extern int me1_native_threads_enabled(void);
+#endif
 #include "lift_guest_arena.h"
 #ifdef __SWITCH__
 #include <switch.h>
@@ -57,6 +63,9 @@ void host_shim_hit(const void *shim, uint64_t site, LiftHleCall *call) {
     if (id != 1 || call->args[5] >= LIFT_GUEST_SIZE) {
         fprintf(stderr, "MINI_BAD_IMPORT id=%llu\n", (unsigned long long)id); exit(91);
     }
+#ifdef MINI_NATIVE
+    fprintf(stderr, "MINI_NATIVE_MARK tid=%ld offset=%llx\n", syscall(SYS_gettid), (unsigned long long)call->args[5]);
+#endif
     uint64_t off = call->args[5], max = LIFT_GUEST_SIZE - off;
     size_t n = 0;
     while (n < max && n < 1024 && guest[off + n]) n++;
@@ -85,6 +94,11 @@ int main(int argc, char **argv) {
     if (lift_arena_map()) return 3;
     if (lift_arena_load_image(image) < 0) return 4;
     lift_arena_init_state();
+#ifdef MINI_NATIVE
+    me1_threads_init(LIFT_TLS_OFF);
+    fprintf(stderr,"MINI_NATIVE_MAIN tid=%ld enabled=%d\n",syscall(SYS_gettid),me1_native_threads_enabled());
+    if (!me1_native_threads_enabled()) return 96;
+#endif
     (void)call_guest_prologue((void *)&MINI_ENTRY, (uint64_t)(uintptr_t)guest,
                               LIFT_STACK_OFF, LIFT_TLS_OFF, LIFT_ARGS_OFF, LIFT_ARGS_OFF + 0x40);
     fprintf(stderr, "MINI_UNEXPECTED_RETURN\n");
