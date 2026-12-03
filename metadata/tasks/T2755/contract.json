@@ -1,0 +1,49 @@
+{
+  "task": "T2755",
+  "base_commit": "1322890a6d28708e1c55879b2825b3227c39711c",
+  "reader": {
+    "commit": "ed998905c36d247f1493672285308a901796c195",
+    "path": "scripts/t2736/read.py",
+    "sha256": "ecc7c76870c4fa29d28a08b54fc96c33315af98a476576817ecc5b64afad9325"
+  },
+  "prior_contracts": {
+    "T2732": {
+      "commit": "3ec9897fe8b81668cde3f3a1305e6958cb2b1b63",
+      "path": "metadata/tasks/T2732/coverage.json",
+      "entry": "scripts/t2732/run.py"
+    },
+    "T2733": "Read-only recommendation in team record; preserved in ed998905:metadata/tasks/T2736/contract.json. No standalone versioned machine contract was found."
+  },
+  "interface": "scripts/t2755/consume.py:consume(capture_path,sink,repo); sink.event(metadata,payload_bytes)",
+  "native_bank_boundary": "Prepared independent callback boundary and diagnostic journal. Existing T2732 native executable and entry are not modified or invoked. There is no native temporal-memory API connected by this task.",
+  "semantics": [
+    "Validate closed V3 capture and all semantic references before first callback. Parse immutable captured file bytes with the pinned existing reader.",
+    "Callbacks preserve file event order, epoch, source/task, queue/ticket, send/owned/stream/consumption versions, path and producer effective packet identity.",
+    "SEND bytes remain their own observation, never installed as descendant memory. STREAM/EDGE carry identities only. PACKET supplies only the bytes observed at its consumption version.",
+    "CPU_WRITE contains observed post-write bytes; GPU_RECORD contains effective API scalar arguments only. Neither implies GPU visibility/completion. CP_DONE is CP completion only.",
+    "External roots retain null ticket and guest VA when absent; never derive invented values from opaque host addresses.",
+    "Partial/truncated/corrupt/missing send/own/binding/edge/packet/producer bytes fail before any callback. No fill, zero ranges, snapshots or flattening."
+  ],
+  "strict_subset": "Single epoch, closed tasks and contiguous complete packet observations per consumed stream required; diagnostic-only V3 captures outside this subset are rejected. No claim of accepting every V3 trace.",
+  "limits": [
+    "Global recorded order is observation order, not a complete cross-queue GPU happens-before model.",
+    "No sink failure rollback; future native integration must manage its own transaction/failed-run state.",
+    "A producer wholly omitted and re-signed by an adversary cannot be inferred. Closure/hashes detect accidental loss, not completeness of instrumentation.",
+    "Concurrent guest writes can race V3 observational bytes. This adapter does not prove equivalence of subsequent real decoder loads.",
+    "Controlled fixtures are not Owners and do not reproduce its frame3 abort."
+  ],
+  "vulkan_remaining": [
+    "Connect explicit version-aware native decoder callbacks; old flat snapshot bank cannot be used unchanged.",
+    "Capture and restore initial checkpoint, registers and CE RAM, shaders, descriptors, resource/backing/alias versions, buffers and images.",
+    "Implement actual producer execution and resource visibility/invalidation/synchronization plus GPU completion; recorded GPU API args alone are insufficient.",
+    "Acquire a complete real Owners capture and verify source/layout equivalence to the target renderer; then reproduce failure/correctness before attributing timing."
+  ],
+  "not_executed": [
+    "Thor",
+    "FTP",
+    "NRO composition",
+    "native bank",
+    "Vulkan backend"
+  ],
+  "reproduce": "python scripts/t2755/test.py --fixtures V:/masseffect/me1-sw2/out/t2736 --output V:/masseffect/me1-sw2/out/t2755"
+}
