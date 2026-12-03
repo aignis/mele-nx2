@@ -1,0 +1,137 @@
+{
+  "task": "T2559",
+  "status": "PASS_HOOKS_WRITER_READER_CONTROLLED_DECODER_GPU",
+  "source_commit": "bc1ab11c1b94b0f026f34d3a9c42e7f7efca44bc",
+  "contract_commit": "44fc8b0373c03bb1a894ef00464cedb0b682c899",
+  "contract_path": "renderer/base133/layers/01/t2552_consume_hooks.h",
+  "shared_declaration": "Published exact callback ABI with C-compatible guards; C++ T2552 helpers retained",
+  "sources_sha256": {
+    "runtime/switch/source/lift_r0_adapter.h": "fa5a7307a509ccf706e1c95834a6c0d512480fbd5d12d50a33cd7ab34c84f95e",
+    "runtime/switch/source/lift_videocore_bridge.c": "0f01eea65dbcdd51ef7f64e64053241f83c394d749f0818861b9b0193986e321",
+    "renderer/base133/layers/01/t2552_consume_hooks.h": "3aa1acbd3f9afbe91bef59156dc3cfea6f1505987d61f58f63d4552a18f5f336",
+    "scripts/t2559/bank.c": "2381cfcde40429c0446b45e51b36232c2ae35f168ca49a1ca773166ebccb5f3b",
+    "scripts/t2559/test.py": "8938dc2c9e84bdc1678e8486052ddf7758965eb5ad76be0db0b45824e32aa0ac"
+  },
+  "tests": {
+    "status": "PASS_HOOKS_WRITER_READER_CONTROLLED_DECODER_GPU",
+    "tests": [
+      {
+        "name": "build",
+        "command": [
+          "cc",
+          "-D_GNU_SOURCE",
+          "-std=c11",
+          "-O1",
+          "-g",
+          "-pthread",
+          "-Irenderer/base133/layers/01",
+          "-Iruntime/switch/source",
+          "scripts/t2559/bank.c",
+          "runtime/switch/source/lift_videocore_bridge.c",
+          "-Wl,--wrap=malloc,--wrap=free",
+          "-o",
+          "/tmp/me1-build/t2559-9z1q5acr/bank"
+        ],
+        "returncode": 0
+      },
+      {
+        "name": "hooks-writer",
+        "command": [
+          "/tmp/me1-build/t2559-9z1q5acr/bank",
+          "/tmp/me1-build/t2559-9z1q5acr/frame"
+        ],
+        "returncode": 0
+      },
+      {
+        "name": "reader-build",
+        "command": [
+          "c++",
+          "-std=c++20",
+          "-O1",
+          "-I.",
+          "scripts/t2546/reader_bank.cpp",
+          "-o",
+          "/tmp/me1-build/t2559-9z1q5acr/reader"
+        ],
+        "returncode": 0
+      },
+      {
+        "name": "real-v2-reader",
+        "command": [
+          "/tmp/me1-build/t2559-9z1q5acr/reader",
+          "/tmp/me1-build/t2559-9z1q5acr/frame.partial"
+        ],
+        "returncode": 0
+      }
+    ],
+    "reads": [
+      [
+        1,
+        1,
+        1,
+        0,
+        1280,
+        "001000c0aaaa0000"
+      ],
+      [
+        1,
+        1,
+        2,
+        0,
+        1536,
+        "001000c011110000"
+      ],
+      [
+        2,
+        1,
+        1,
+        0,
+        1280,
+        "001000c0bbbb0000"
+      ],
+      [
+        2,
+        1,
+        2,
+        0,
+        1536,
+        "001000c022220000"
+      ]
+    ],
+    "done": [
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        2,
+        1,
+        2
+      ]
+    ],
+    "limits": [
+      "E1 callback ABI driven by controlled backend/decoder/GPU",
+      "Unresolved IB/resource reads fail coverage",
+      "No real reproduction or complete publication"
+    ]
+  },
+  "artifacts": {
+    "build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "hooks-writer.log": "219b874d12c8057da5ec341c72eda4e038a96e8c9f3441175636e794a73854b3",
+    "reader-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "real-v2-reader.log": "79e8e89dc8fa121b08a0832c43dd5ee574bc22dda953f2bc0fb30867261d9aaf",
+    "frame.partial": "7e6f20e0721593e4e7e374f722d3459a819c947b81f977dc17db2bf5538c2f86",
+    "tests.json": "59b54562813ab354436d02d93652aedd2667dfcf6e77930ea3e10d6f6008ef26"
+  },
+  "mapping": "Bridge sequence -> expected root VA/route/size/hash -> ADMIT owned host range -> source/task/ticket BIND -> TLS ENTER -> checked root range READ_VERSION -> source-local CP_DONE. Queue ids distinguish sources. Raw host addresses never serialized as guest VA.",
+  "locks": "Adapter89 -> sink90. No bridge lock acquisition or backend calls from callbacks. OFF enabled is atomic load only.",
+  "limits": [
+    "Synthetic backend drives E1 callback order; decoder and GPU controlled",
+    "IB and resource mappings unresolved: out-of-root reads sticky-fail; no coverage claim",
+    "Install/remove requires API+CP quiescence per E1 contract; E1 callbacks contain no epoch token",
+    "Bounded2048 roots/tasks,128 sources and1024 sink submissions; exhaustion sticky",
+    "Only partial files, never complete publication; R0 real target remains pending",
+    "Backend/CP untouched; no NRO/FTP"
+  ]
+}
