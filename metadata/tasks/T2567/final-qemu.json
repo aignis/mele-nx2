@@ -1,0 +1,8 @@
+{
+  "status": "PASS_QEMU_ARM64_CONTROLLED_CP",
+  "binary_sha256": "ea95e2b412b001cfeea42a586b36854d566401b0e45b83bfebb77910c5233b15",
+  "reference": "metadata/tasks/T2567/qemu.json",
+  "reference_sha256": "6535d838f8561c6c88cfa879bb0762cb7e23c064c89c934e6991229b3e00305a",
+  "log_sha256": "8d4a30a7c32b230ce84dab1a16df44e0768d9ea7e8fe1779e8c4732b2dc38d91",
+  "limits": "Controlled PM4 CP bank; no physical renderer execution"
+}
