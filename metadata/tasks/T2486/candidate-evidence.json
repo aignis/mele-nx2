@@ -1,0 +1,72 @@
+{
+  "stage": "CANDIDATE_PREPARED_NOT_PHYSICALLY_ACCEPTED",
+  "base": "caccffbe68a4249a0aebb2086961e86dd377da50",
+  "code": "1c0a009c",
+  "canonical": "out/t2486",
+  "files": {
+    "candidate-bank.cpp": {
+      "bytes": 26290,
+      "sha256": "a7288174e393ba6808ea5928a510ffb59658943d9dc9d5b65620c45a10c4fc61"
+    },
+    "candidate-bank.json": {
+      "bytes": 2303,
+      "sha256": "f2650e28cdebf730a88658b9afa6e998430440b3747b44808246b2519d1c1a89"
+    },
+    "switch-object.json": {
+      "bytes": 10126,
+      "sha256": "b79e0d90bc33314ee266e5dfcd1f258867ae261108013ea0fc9b6bc2b733c628"
+    },
+    "backend.cpp.o": {
+      "bytes": 1517608,
+      "sha256": "887137f04b2cb2ac6d76ce17dc843cbb1c70af781e98dcec209dc7675e23cdf0"
+    },
+    "backend.cpp.o.receipt.json": {
+      "bytes": 232734,
+      "sha256": "cedac4b58290cb32d699cb5737c9d1c5649764df638cc216275ebe036a00ab29"
+    },
+    "switch-compile.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "candidate-plain-compile.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "candidate-plain-run.log": {
+      "bytes": 2129,
+      "sha256": "2b374aab9a998a1e8855bb5566be088e0909cfe2de19610de98303030b2831ae"
+    },
+    "candidate-asan-ubsan-compile.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "candidate-asan-ubsan-run.log": {
+      "bytes": 2129,
+      "sha256": "3d8cca4c2d405d01049828054de45c110d145eea62eaef164f5068cce4b5877d"
+    },
+    "candidate-tsan-compile.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "candidate-tsan-run.log": {
+      "bytes": 2129,
+      "sha256": "97fb4049532ceb34bae43d510548bcdb8bb341047de9f3ea350493756e9645da"
+    }
+  },
+  "coordination": [
+    "Caller serializes API admission only",
+    "Owned PM4 capture on caller; descriptors and scalar present arguments transferred by value",
+    "Single bounded worker FIFO serializes submit/present/synchronous API operations",
+    "Worker retains execution_mutex but never api_mutex while waiting CP",
+    "Cache writer requires execution_mutex and API lock; close joins writer then drains/joins FIFO before old CP teardown",
+    "Partial CP publication retained by pending queue; subsequent calls observe sticky failure; snapshots receive asynchronous error"
+  ],
+  "trace": "Existing T2217 context transported through FIFO, native TID/batch/frame recorded in each sanitizer run; no lost events",
+  "memory_bound": "Additional FIFO: 4 executing/queued tasks, <=64MiB captured PM4; pending CP Queue still <=4 batches/64MiB; caller capture can transiently add <=16MiB before FIFO admission. No memory improvement claim.",
+  "limits": [
+    "Directed host test uses real FIFO/capture/submit and present wait prefix; controlled PM4, Vulkan output/telemetry tail excluded",
+    "Borrowed indirect/resource guest memory and guest fence/label protocol remain unchanged; E2 extended ProcessCommands/indirect contract validation still separate",
+    "No THOR-2, physical CPU/memory gain, Switch link, NRO or console validation",
+    "Legacy T2004 backend fake Context predates FIFO and must use candidate_bank.py for this new ABI path; its worker/Queue bank remains reusable"
+  ]
+}
