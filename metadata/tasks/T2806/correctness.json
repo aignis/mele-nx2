@@ -23,7 +23,9 @@
     "baseline-diag-extra-qemu.log": "5e7bb35d8a92876c5842bde20c001d37a10e198731464e19b5e1154522ca8abe",
     "candidate-qemu.log": "5e7bb35d8a92876c5842bde20c001d37a10e198731464e19b5e1154522ca8abe",
     "candidate-diag-qemu.log": "5e7bb35d8a92876c5842bde20c001d37a10e198731464e19b5e1154522ca8abe",
-    "candidate-generated-qemu.log": "5e7bb35d8a92876c5842bde20c001d37a10e198731464e19b5e1154522ca8abe"
+    "candidate-generated-qemu.log": "5e7bb35d8a92876c5842bde20c001d37a10e198731464e19b5e1154522ca8abe",
+    "candidate-object-qemu.log": "5e7bb35d8a92876c5842bde20c001d37a10e198731464e19b5e1154522ca8abe",
+    "candidate-switch-object-qemu.log": "5e7bb35d8a92876c5842bde20c001d37a10e198731464e19b5e1154522ca8abe"
   },
-  "utc": "2026-12-03T23:21:43.773617+00:00"
+  "utc": "2026-12-03T23:23:08.230367+00:00"
 }
