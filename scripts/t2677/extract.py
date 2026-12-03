@@ -39,9 +39,13 @@ def analyze(spec):
    if not ok:reasons.append(f'window{w+1}: invalid interval ending seq{b["seq"]}');continue
    intervals.append(dict(seq=int(b['seq']),frames=frames,seconds=dt,main_ms=int(b['cpu_main_ms']),cp_ms=int(b['cpu_cp_ms'])))
   frames=sum(i['frames'] for i in intervals);seconds=sum(i['seconds'] for i in intervals)
+  touching=[(a,b) for a,b in zip(rows,rows[1:]) if a['sample_tick']<hi and b['sample_tick']>lo]
+  if not touching or touching[0][0]['sample_tick']>lo or touching[-1][1]['sample_tick']<hi:
+   reasons.append(f'window{w+1}: telemetry does not bracket both boundaries')
+  if gaps:reasons.append(f'window{w+1}: sequence gap or cadence>7s including boundaries')
   cadence=[i['frames']/i['seconds'] for i in intervals]
   cv=statistics.stdev(cadence)/statistics.mean(cadence) if len(cadence)>1 else float('inf')
-  if seconds<13:reasons.append(f'window{w+1}: complete-interval coverage {seconds:.3f}s <13s; boundary discards={len(boundary)}, sequence/time gaps={len(gaps)}')
+  if seconds<6:reasons.append(f'window{w+1}: complete-interval coverage {seconds:.3f}s <6s; boundary discards={len(boundary)}, sequence/time gaps={len(gaps)}')
   if cv>0.10:reasons.append(f'window{w+1}: cadence CV>10%')
   windows.append(dict(boundary_discarded=boundary,sequence_or_time_gaps=gaps,coverage_definition="Sum of valid full SAMPLER interval durations inside fixed window; boundary overlap is excluded, not missing telemetry",index=w+1,start_tick=lo,end_tick=hi,intervals=intervals,frames=frames,seconds=seconds,cadence_cv=cv if cv!=float('inf') else None,main_ms_frame=sum(i['main_ms'] for i in intervals)/frames if frames else None,cp_ms_frame=sum(i['cp_ms'] for i in intervals)/frames if frames else None))
  metrics={}

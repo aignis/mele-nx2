@@ -1,6 +1,6 @@
 {
-  "task": "T2678",
-  "decision": 833,
+  "task": "T2683",
+  "decision": 834,
   "status": "ACTIVE_NEXT_SESSION_PROTOCOL",
   "order": [
     "F4-V1-ME1.nro",
@@ -51,9 +51,10 @@
       ]
     ],
     "selection": "Un unico OVERLAY MARK por run; deduplicar copias identicas entre overlay.log, t8-telemetry.log y emergency.log. Convertir ts ns a tick ms mediante division entera por1000000. Margen5s+espera30s; ventanas fijas. Si falta o hay varios eventos distintos, no decidir.",
-    "stability": "Cada ventana: >=13s cubiertos (muestreo ~5s y descarte de bordes), secuencias consecutivas, intervalo<=7s, frames positivos, relojes exactos en ambos extremos, errno/snapshot_busy/snapshot_error/final cero, CV de frames/s<=10%. Si falla, no mover ventana: comparacion no elegible.",
+    "stability": "Cada ventana: >=6s de intervalos completos validos; continuidad SAMPLER incluyendo intervalos que cruzan ambos bordes, sin saltos de secuencia y duracion<=7s. Debe haber muestras que encierren ambos limites. Resto intacto: frames positivos, relojes998/1007/3200, errno/snapshot_busy/snapshot_error/final cero, CV frames/s<=10%. Sin interpolar ni desplazar ventanas.",
     "load_exclusion": "La carga termina por observacion visual antes de abrir overlay. Todo hasta marca+35s excluido; no inferir fin de carga desde costes. Entrada, menu o nueva carga durante medicion invalidan run segun declaracion del operador.",
-    "closing_margin_seconds": 5
+    "closing_margin_seconds": 5,
+    "coverage_rationale": "Garantia geometrica: ventana20s menos hasta7s descartados por cada borde deja>=6s interiores. Es cobertura de intervalos completos, no disponibilidad; continuidad y cadencia se verifican tambien en los bordes."
   },
   "calculation": {
     "weighting": "Principal=sum(cpu_main_ms de extremos finales)/sum(delta frames); CP=sum(cpu_cp_ms)/sum(delta frames). Son CPU de intervalo: nunca restar cpu_*_ms ni promediar cocientes sin ponderar. Principal es hilo main medido; no suma de todos los hilos guest.",
