@@ -1,0 +1,47 @@
+{
+  "elf": "/mnt/v/masseffect/me1-sw2/out/t2643/switch.elf",
+  "sha256": "a7560d92cb6b665c592f2e8fb32ad5c32f91a46b4c6bff2f3d6ed299dd8ddd89",
+  "symbols": [
+    {
+      "address": "000000000679da80",
+      "nm_symbol": "_ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool15ProcessGraphicsESt4spanIKjLm18446744073709551615EES7_EUlvE0_ED1Ev",
+      "resolved": "Common::UniqueFunction<void>::Callable<AmdGpu::Liverpool::ProcessGraphics(std::span<unsigned int const, 18446744073709551615ul>, std::span<unsigned int const, 18446744073709551615ul>)::'lambda0'()>::~Callable()\nliverpool.cpp:0:0"
+    },
+    {
+      "address": "000000000679da80",
+      "nm_symbol": "_ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool15ProcessGraphicsESt4spanIKjLm18446744073709551615EES7_EUlvE0_ED2Ev",
+      "resolved": "Common::UniqueFunction<void>::Callable<AmdGpu::Liverpool::ProcessGraphics(std::span<unsigned int const, 18446744073709551615ul>, std::span<unsigned int const, 18446744073709551615ul>)::'lambda0'()>::~Callable()\nliverpool.cpp:0:0"
+    },
+    {
+      "address": "000000000679daa0",
+      "nm_symbol": "_ZN6Common14UniqueFunctionIvJEE8CallableIZZZN6AmdGpu9Liverpool15ProcessGraphicsESt4spanIKjLm18446744073709551615EES7_ENKUlvE0_clEvENKUlPvmjE_clES9_mjEUlvE_ED1Ev",
+      "resolved": "Common::UniqueFunction<void>::Callable<AmdGpu::Liverpool::ProcessGraphics(std::span<unsigned int const, 18446744073709551615ul>, std::span<unsigned int const, 18446744073709551615ul>)::'lambda0'()::operator()() const::'lambda'(void*, unsigned long, unsigned int)::operator()(void*, unsigned long, unsigned int) const::'lambda'()>::~Callable()\nliverpool.cpp:0:0"
+    },
+    {
+      "address": "000000000679daa0",
+      "nm_symbol": "_ZN6Common14UniqueFunctionIvJEE8CallableIZZZN6AmdGpu9Liverpool15ProcessGraphicsESt4spanIKjLm18446744073709551615EES7_ENKUlvE0_clEvENKUlPvmjE_clES9_mjEUlvE_ED2Ev",
+      "resolved": "Common::UniqueFunction<void>::Callable<AmdGpu::Liverpool::ProcessGraphics(std::span<unsigned int const, 18446744073709551615ul>, std::span<unsigned int const, 18446744073709551615ul>)::'lambda0'()::operator()() const::'lambda'(void*, unsigned long, unsigned int)::operator()(void*, unsigned long, unsigned int) const::'lambda'()>::~Callable()\nliverpool.cpp:0:0"
+    },
+    {
+      "address": "000000000679db20",
+      "nm_symbol": "_ZN6Common14UniqueFunctionIvJEE8CallableIZZZN6AmdGpu9Liverpool15ProcessGraphicsESt4spanIKjLm18446744073709551615EES7_ENKUlvE0_clEvENKUlPvmjE_clES9_mjEUlvE_ED0Ev",
+      "resolved": "Common::UniqueFunction<void>::Callable<AmdGpu::Liverpool::ProcessGraphics(std::span<unsigned int const, 18446744073709551615ul>, std::span<unsigned int const, 18446744073709551615ul>)::'lambda0'()::operator()() const::'lambda'(void*, unsigned long, unsigned int)::operator()(void*, unsigned long, unsigned int) const::'lambda'()>::~Callable()\nliverpool.cpp:0:0"
+    },
+    {
+      "address": "000000000679db40",
+      "nm_symbol": "_ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool15ProcessGraphicsESt4spanIKjLm18446744073709551615EES7_EUlvE0_ED0Ev",
+      "resolved": "Common::UniqueFunction<void>::Callable<AmdGpu::Liverpool::ProcessGraphics(std::span<unsigned int const, 18446744073709551615ul>, std::span<unsigned int const, 18446744073709551615ul>)::'lambda0'()>::~Callable()\nliverpool.cpp:0:0"
+    },
+    {
+      "address": "000000000679dc80",
+      "nm_symbol": "_ZN6Common14UniqueFunctionIvJEE8CallableIZZZN6AmdGpu9Liverpool15ProcessGraphicsESt4spanIKjLm18446744073709551615EES7_ENKUlvE0_clEvENKUlPvmjE_clES9_mjEUlvE_EclEv",
+      "resolved": "Common::UniqueFunction<void>::Callable<AmdGpu::Liverpool::ProcessGraphics(std::span<unsigned int const, 18446744073709551615ul>, std::span<unsigned int const, 18446744073709551615ul>)::'lambda0'()::operator()() const::'lambda'(void*, unsigned long, unsigned int)::operator()(void*, unsigned long, unsigned int) const::'lambda'()>::operator()()\nliverpool.cpp:0:0"
+    },
+    {
+      "address": "000000000679e000",
+      "nm_symbol": "_ZN6Common14UniqueFunctionIvJEE8CallableIZN6AmdGpu9Liverpool15ProcessGraphicsESt4spanIKjLm18446744073709551615EES7_EUlvE_EclEv",
+      "resolved": "Common::UniqueFunction<void>::Callable<AmdGpu::Liverpool::ProcessGraphics(std::span<unsigned int const, 18446744073709551615ul>, std::span<unsigned int const, 18446744073709551615ul>)::'lambda'()>::operator()()\nliverpool.cpp:0:0"
+    }
+  ],
+  "scope": "Symbol table and ELF-relative addresses only; not sampled PCs, no runtime relocation claim"
+}

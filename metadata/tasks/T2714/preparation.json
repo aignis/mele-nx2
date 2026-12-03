@@ -1,0 +1,42 @@
+{
+  "task": "T2714",
+  "status": "PREPARED_NOT_CAPTURED",
+  "validation": "symbol-validation.json: eight native CP symbols resolved on available T2643 ELF; this is not T2708 runtime identity",
+  "reuse": {
+    "profiler41": "runtime/switch/profiler/profiler.h: guest translated function hooks; does not cover native CP; not injected",
+    "native_sampler": "scripts/t2544/capture.py and reduce.py: cpu-clock:u native TID sampling, all-sample denominator, explicit unresolved coverage",
+    "t2692": "out/t2692/analysis.json: object/bind/wall counters overlap, cumulative snapshots lack window anchor; never sum as disjoint function costs"
+  },
+  "inputs": {
+    "t2708_progress_sha256": "102d8236b6317fc2c9662ff3d102d02baa5546d5e39bff63eef6a8220473cacd",
+    "required_from_t2708": [
+      "persistent final Linux R0 ELF and SHA256/build identity",
+      "real PM4/resources receipt with workload SHA256 and exact replay invocation",
+      "CP PID/TID/comm registration, replay interval and completed-work counter",
+      "same-input F4 and F4-22 replay outcomes before fix acceptance"
+    ],
+    "link": "No T2708 files or link modified"
+  },
+  "commands": {
+    "validate": "python3 scripts/t2714/profile.py validate --elf <exact-R0.elf> --out <out/t2714/validation>",
+    "capture": "python3 scripts/t2714/profile.py capture --elf <running-exact-R0.elf> --pid <pid> --tid <registered-CP-tid> --comm <CP-comm> --workload-sha256 <real-capture-sha256> --seconds 60 --out <out/t2714/run01>",
+    "overhead": "python3 scripts/t2714/profile.py overhead --pairs <pairs.json> --out <out/t2714/overhead>"
+  },
+  "overhead_schema": "List >=3 pairs: {off:{workload_sha256,work_units,wall_ns,cp_cpu_ns},on:{same keys}}. Equal work units and input; alternate OFF/ON ordering, fixed settings/clocks; CP CPU from thread clock or task ticks, not inclusive sample sum.",
+  "missing": [
+    "perf executable absent from PATH and /usr/lib/linux-tools* in WSL; no installation attempted",
+    "T2708 final ELF/replay and registered CP identity",
+    "real ranking, stack/loss/unknown coverage and observed capture interval",
+    "paired profiling overhead measurements"
+  ],
+  "limits": [
+    "Capture and overhead paths prepared but not executed; no R0 ranking or performance claim",
+    "ELF-relative symbol validation only; runtime perf uses recorded mappings and exact executable; do not symbolize relocated PCs directly as ELF offsets",
+    "Wait functions sampled on CPU remain CPU samples; blocked wait time unavailable without scheduler trace or existing R0 wait counters",
+    "No diagnostic enabled in production NRO; no Switch physical ms extrapolation"
+  ],
+  "disk": {
+    "C_free": 271273013248,
+    "V_free": 178157780992
+  }
+}
