@@ -1,0 +1,44 @@
+[
+  {
+    "mutant": "wake-one",
+    "compile_exit": 0,
+    "exit": -6,
+    "killed_by_assertion": true,
+    "timeout": false
+  },
+  {
+    "mutant": "priority-reversed",
+    "compile_exit": 0,
+    "exit": -6,
+    "killed_by_assertion": true,
+    "timeout": false
+  },
+  {
+    "mutant": "stop-at-large-head",
+    "compile_exit": 0,
+    "exit": -6,
+    "killed_by_assertion": true,
+    "timeout": false
+  },
+  {
+    "mutant": "reinitialize-on-reuse",
+    "compile_exit": 0,
+    "exit": -6,
+    "killed_by_assertion": true,
+    "timeout": false
+  },
+  {
+    "mutant": "missing-predicate-loop",
+    "compile_exit": 0,
+    "exit": -6,
+    "killed_by_assertion": true,
+    "timeout": false
+  },
+  {
+    "mutant": "timeout-writeback-wrong",
+    "compile_exit": 0,
+    "exit": -6,
+    "killed_by_assertion": true,
+    "timeout": false
+  }
+]

@@ -6,7 +6,9 @@ O=Path('/mnt/v/masseffect/me1-sw2/out/t2472/bank');O.mkdir(parents=True,exist_ok
 def sha(b):return hashlib.sha256(b).hexdigest()
 G=['git','--git-dir=/mnt/v/masseffect/me1-sw2/.git']
 base=subprocess.check_output([*G,'show','756caf45:runtime/switch/source/lift_threads.c'])
-current=(W/'runtime/switch/source/lift_threads.c').read_bytes()
+head=subprocess.check_output([*G,'rev-parse','e1/t2472-semaphore-condvars'],text=True).strip()
+current=subprocess.check_output([*G,'show',head+':runtime/switch/source/lift_threads.c'])
+assert (W/'runtime/switch/source/lift_threads.c').read_bytes().replace(b'\r\n',b'\n')==current
 records={}
 for name,data in [('baseline',base),('candidate',current)]:
  s=data.decode();a=s.index('#define SEMA_MAX');b=s.index('/* Generic read-loop',a);body=s[a:b]

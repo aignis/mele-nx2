@@ -1,0 +1,146 @@
+{
+  "rows": [
+    {
+      "mode": "baseline",
+      "iteration": 0,
+      "grants": 4000,
+      "cpu_ns": 1599811000,
+      "wall_ns": 1030911376,
+      "wait_returns": 27607,
+      "eligible_sleepers": 31946
+    },
+    {
+      "mode": "candidate",
+      "iteration": 0,
+      "grants": 4000,
+      "cpu_ns": 231713200,
+      "wall_ns": 259867082,
+      "wait_returns": 4000,
+      "eligible_sleepers": 4000
+    },
+    {
+      "mode": "candidate",
+      "iteration": 1,
+      "grants": 4000,
+      "cpu_ns": 240493800,
+      "wall_ns": 272872968,
+      "wait_returns": 4000,
+      "eligible_sleepers": 4000
+    },
+    {
+      "mode": "baseline",
+      "iteration": 1,
+      "grants": 4000,
+      "cpu_ns": 1666048500,
+      "wall_ns": 1064748247,
+      "wait_returns": 27381,
+      "eligible_sleepers": 31941
+    },
+    {
+      "mode": "baseline",
+      "iteration": 2,
+      "grants": 4000,
+      "cpu_ns": 1597925800,
+      "wall_ns": 1035290560,
+      "wait_returns": 27427,
+      "eligible_sleepers": 31941
+    },
+    {
+      "mode": "candidate",
+      "iteration": 2,
+      "grants": 4000,
+      "cpu_ns": 208006700,
+      "wall_ns": 235742773,
+      "wait_returns": 4000,
+      "eligible_sleepers": 4000
+    },
+    {
+      "mode": "candidate",
+      "iteration": 3,
+      "grants": 4000,
+      "cpu_ns": 220621800,
+      "wall_ns": 249435406,
+      "wait_returns": 4000,
+      "eligible_sleepers": 4000
+    },
+    {
+      "mode": "baseline",
+      "iteration": 3,
+      "grants": 4000,
+      "cpu_ns": 1501274400,
+      "wall_ns": 960189052,
+      "wait_returns": 27595,
+      "eligible_sleepers": 31948
+    },
+    {
+      "mode": "baseline",
+      "iteration": 4,
+      "grants": 4000,
+      "cpu_ns": 1502258200,
+      "wall_ns": 964522252,
+      "wait_returns": 27781,
+      "eligible_sleepers": 31927
+    },
+    {
+      "mode": "candidate",
+      "iteration": 4,
+      "grants": 4000,
+      "cpu_ns": 219110800,
+      "wall_ns": 240892853,
+      "wait_returns": 4000,
+      "eligible_sleepers": 4000
+    },
+    {
+      "mode": "candidate",
+      "iteration": 5,
+      "grants": 4000,
+      "cpu_ns": 219383400,
+      "wall_ns": 242987227,
+      "wait_returns": 4000,
+      "eligible_sleepers": 4000
+    },
+    {
+      "mode": "baseline",
+      "iteration": 5,
+      "grants": 4000,
+      "cpu_ns": 1481284300,
+      "wall_ns": 944347746,
+      "wait_returns": 27460,
+      "eligible_sleepers": 31931
+    },
+    {
+      "mode": "baseline",
+      "iteration": 6,
+      "grants": 4000,
+      "cpu_ns": 1524183500,
+      "wall_ns": 969352019,
+      "wait_returns": 27629,
+      "eligible_sleepers": 31955
+    },
+    {
+      "mode": "candidate",
+      "iteration": 6,
+      "grants": 4000,
+      "cpu_ns": 221550000,
+      "wall_ns": 245862650,
+      "wait_returns": 4000,
+      "eligible_sleepers": 4000
+    }
+  ],
+  "median": {
+    "baseline": {
+      "cpu_ns": 1524183500,
+      "wall_ns": 969352019,
+      "wait_returns": 27595,
+      "eligible_sleepers": 31941
+    },
+    "candidate": {
+      "cpu_ns": 220621800,
+      "wall_ns": 245862650,
+      "wait_returns": 4000,
+      "eligible_sleepers": 4000
+    }
+  },
+  "cpu_delta_percent": -85.52524679607147,
+  "scope": "Host pthread provider, 8 independent IDs, 4000 round-robin grants; 7 alternating pairs. Process CPU includes workers and main. No console or libnx speedup claim."
+}
