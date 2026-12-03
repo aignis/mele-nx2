@@ -24,7 +24,7 @@ ret=dict(guest_pc=m['ret_probe']['guest_ret'],original=m['ret_probe']['original'
 proof=resolve([Path(p) for p in sources.values()],s,word,m['application_probes']+m['task_probes']+[ret])
 m['ret_probe']['host_pc']=ret['host_pc'];m['ret_probe']['success_host_pc']=hex(s[m['ret_probe']['success_symbol']])
 assert '_recomp_guest_context_v2' in s and '_recomp_guest_context_v1' not in s
-m.update(task='T2414',status='LINKED_PROBES_CERTIFIED_NOT_RUN',binary=dict(path=str(exe),sha256=sha(exe),bytes=exe.stat().st_size),link_command=identity['commands']['thor'],retained_inputs=[dict(path=p,sha256=h,corpus=p in {x['path'] for x in read(ROOT/'out/t2354-f41/delivery-manifest.json')['targets']['thor']['objects']+read(ROOT/'out/t2354-f41/delivery-manifest.json')['targets']['thor']['support']}) for p,h in identity['selected']['thor'].items()])
+m.update(task='T2414',status='LINKED_PROBES_CERTIFIED_NOT_RUN',binary=dict(path=str(exe),sha256=sha(exe),bytes=exe.stat().st_size),link_command=identity['commands']['thor'],retained_inputs=[dict(path=p,sha256=h,corpus=(Path(p).name.startswith('code_') or Path(p).name in ['guest_modules_synth.o','dispatch_gen.o','thor-dispatch_gen.o'])) for p,h in identity['selected']['thor'].items()])
 for name,data in [('thor-manifest.json',m),('probe-proof.json',proof),('symbols.json',{k:s[k] for k in ['g_threads','vo_flips']})]:
     (out/name).write_text(json.dumps(data,indent=2)+'\n')
 print('THOR_LINK_PROBES_CERTIFIED_NOT_RUN; E4 controls device scheduling and save gates')
