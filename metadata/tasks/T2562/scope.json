@@ -1,0 +1,25 @@
+{
+  "task": "T2562",
+  "status": "BUCKET_CANDIDATE_LRU_DEFERRED",
+  "base": "506238816c9fae32768354fa0b1a5591f562cff0",
+  "bindings": "40f1c79a2aed4723d036f0b424be45424b7d49bd",
+  "upstream": "8e23388af83fe31ec6372a29e3940e2b459dfc6d",
+  "bucket_port": "7b41b14e0767d0cb3dc7c9b8eab44c41642ceab2",
+  "source_commit": "234a8351677df88aeef9c938586d877d82b821ec",
+  "delta": [
+    "BucketEntry caches full VAddr/u64 size/ImageId before image lookup; retains F4 page geometry and existing small_vector, no lossy key compression.",
+    "Register and unregister update every covered bucket, unregister projects by ID; merge/re-register and recycled IDs use existing lifecycle.",
+    "F4 LRU, locks, deferred deletion and views unchanged; no backend/CP/bridge/replay source changes."
+  ],
+  "lru_blocker": {
+    "evidence": "renderer/base133/base/common/slot_vector.h:230-255 moves all live objects on Reserve; intrusive prev/next become stale at growth.",
+    "upstream_dependency": "8e23388 common/slot_vector.h uses reserved stable address space plus ReserveMemoryPages/CommitMemoryPages/ReleaseMemoryPages.",
+    "failed_prototype": "3b468cf2f2da073e6c8d8b409a79ace92e654c45; excluded from final tree by 234a8351",
+    "decision_required": "Authorize separate prerequisite port of upstream stable SlotVector and Switch memory-page functions, or defer LRU."
+  },
+  "limits": [
+    "Partial 2.3 candidate, no measured CPU/memory gain or optimization acceptance.",
+    "No renderer/Vulkan readback, final NRO/check_nro/ISA or physical validation.",
+    "Banks use literal production bodies with image/page-table/LRU doubles; no whole-renderer lifecycle proof."
+  ]
+}
