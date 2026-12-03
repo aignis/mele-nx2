@@ -1,6 +1,6 @@
 """Frozen-source exact math, real dispatcher/cache and ARM bridge contracts."""
 from pathlib import Path
-import argparse, fcntl, hashlib, json, re, subprocess, shutil
+import argparse, fcntl, hashlib, json, re, subprocess, shutil, tarfile, io
 
 W=Path(__file__).resolve().parents[2]
 G=Path('/mnt/v/masseffect/me1-sw2/.git')
@@ -13,14 +13,17 @@ def blob(commit,path):
 def main():
     p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);p.add_argument('--commit',required=True);a=p.parse_args()
     O=a.out;O.mkdir(parents=True,exist_ok=False)
-    B=Path('/tmp/me1-build/t2592')/O.name;B.mkdir(parents=True,exist_ok=False)
+    B=O/'prepared';B.mkdir()
     S=B/'source';S.mkdir()
-    tracked=subprocess.check_output(['git','--git-dir='+str(G),'ls-tree','-r','--name-only',a.commit,'runtime','scripts/t2039','scripts/t2592','scripts/t1987/cache-fixture.c','tests/hle','tests/hle_reentry','tests/spin_yield'],text=True).splitlines()
+    paths=['runtime','scripts/t2039','scripts/t2592','scripts/t1987/cache-fixture.c','tests/hle','tests/hle_reentry','tests/spin_yield']
+    archive=subprocess.check_output(['git','--git-dir='+str(G),'archive',a.commit,*paths])
     identity=[]
-    for path in tracked:
-        data=blob(a.commit,path);q=S/path;q.parent.mkdir(parents=True,exist_ok=True);q.write_bytes(data)
-        assert q.read_bytes()==blob(a.commit,path),path
-        identity.append(dict(path=path,sha256=sha(q)))
+    with tarfile.open(fileobj=io.BytesIO(archive)) as tar:
+        for member in tar.getmembers():
+            if not member.isfile():continue
+            data=tar.extractfile(member).read();q=S/member.name;q.parent.mkdir(parents=True,exist_ok=True);q.write_bytes(data)
+            identity.append(dict(path=member.name,sha256=hashlib.sha256(data).hexdigest()))
+    (O/'source-identity.json').write_text(json.dumps(dict(commit=a.commit,archive_sha256=hashlib.sha256(archive).hexdigest(),sources=identity),indent=2))
     names=json.loads((S/'scripts/t2592/operations.json').read_text())
     (B/'math-operations.inc').write_text(''.join('{"'+n+'",LIFT_OP_'+n+'},\n' for n in names.values()))
     original=blob(BASE,'runtime/bare/libm_shims.c').decode()
