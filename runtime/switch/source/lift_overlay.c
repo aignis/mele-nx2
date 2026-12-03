@@ -1,3 +1,4 @@
+#include <stdint.h>
 extern void lift_calibration_marker(unsigned,uint64_t);
 // SPDX-License-Identifier: MIT
 #include "lift_overlay.h"
