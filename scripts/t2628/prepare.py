@@ -33,21 +33,28 @@ recipe=dict(task='T2628',source_repo=sys.argv[1].removesuffix('/.git'),source_co
 (o/'recipe.json').write_text(json.dumps(recipe,indent=2)+'\n')
 # Verify every frozen source and internal header against the declared Git blob.
 identity=[]
-for p in (r/'renderer/base133').rglob('*'):
- if not p.is_file():continue
- gp=p.relative_to(r).as_posix();actual=hashlib.sha256(p.read_bytes()).hexdigest();blob=hashlib.sha256(subprocess.check_output(G+['show',commit+':'+gp])).hexdigest();assert actual==blob,gp
+paths=sorted(p for p in (r/'renderer/base133').rglob('*') if p.is_file())
+names=[p.relative_to(r).as_posix() for p in paths]
+raw=subprocess.check_output(G+['cat-file','--batch'],input=('\n'.join(commit+':'+n for n in names)+'\n').encode())
+pos=0
+for p,gp in zip(paths,names):
+ end=raw.index(b'\n',pos);header=raw[pos:end].split();assert header[1]==b'blob'
+ size=int(header[2]);pos=end+1;blob=hashlib.sha256(raw[pos:pos+size]).hexdigest();pos+=size+1
+ actual=hashlib.sha256(p.read_bytes()).hexdigest();assert actual==blob,gp
  identity.append(dict(path=gp,sha256=actual,blob_sha256=blob))
 (o/'source-identity.json').write_text(json.dumps(dict(commit=commit,files=identity),indent=2))
 print('Prepared',len(units),'consumers; frozen Git identity PASS',flush=True)
 if '--syntax' in sys.argv:
- results=[]
- for u in units:
+ from concurrent.futures import ThreadPoolExecutor
+ def syntax(u):
   cmd=u['command'].copy()
   for flag in ['-o','-MF']:
    i=cmd.index(flag);del cmd[i:i+2]
   if '-MD' in cmd:cmd.remove('-MD')
   cmd[cmd.index('-c')]='-fsyntax-only'
   start=time.time();p=subprocess.run(cmd,capture_output=True,text=True);(o/(u['unit']+'.syntax.log')).write_text(p.stdout+p.stderr)
-  results.append(dict(unit=u['unit'],command=cmd,returncode=p.returncode,seconds=time.time()-start));(o/'syntax.json').write_text(json.dumps(dict(source_commit=commit,results=results),indent=2))
   print('PASS' if p.returncode==0 else 'FAIL',u['unit'],flush=True)
-  assert p.returncode==0,p.stderr[-3000:]
+  return dict(unit=u['unit'],command=cmd,returncode=p.returncode,seconds=time.time()-start)
+ with ThreadPoolExecutor(max_workers=3) as pool:results=list(pool.map(syntax,units))
+ (o/'syntax.json').write_text(json.dumps(dict(source_commit=commit,results=results),indent=2))
+ assert all(x['returncode']==0 for x in results),'See per-unit syntax logs'

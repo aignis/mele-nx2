@@ -1,1 +1,36 @@
-{"task":"T2628","design":"4e99f46063918810321816cbcacd43a6132e853e","baseline":"506238816c9fae32768354fa0b1a5591f562cff0","scope":"F4 plus pipeline-owned immutable stage plan; excludes R1 V1 flip; no resolved-resource cache","tests":"scripts/t2628/test.py; exact preparation loops differential with callback spies, 50000 cases ASan/UBSan; not Vulkan functional acceptance","recipe":"scripts/t2628/prepare.py; outputs out/t2628/recipe.json for E2","performance":"NOT_MEASURED_NO_GAIN_CLAIM","remaining":"coherent object build/link and final NRO gates by E2; persistent visible instrumentation status before physical measurement; Switch correctness/comparison"}
+{
+  "task": "T2628",
+  "design": "4e99f46063918810321816cbcacd43a6132e853e",
+  "baseline": "506238816c9fae32768354fa0b1a5591f562cff0",
+  "scope": "F4 plus pipeline-owned immutable stage plan; excludes R1 V1 flip; no resolved-resource cache",
+  "tests": "V:/masseffect/me1-sw2/out/t2628/final/tests/tests.json",
+  "recipe": "V:/masseffect/me1-sw2/out/t2628/final/recipe.json",
+  "performance": "NOT_MEASURED_NO_GAIN_CLAIM",
+  "remaining": "coherent object build/link and final NRO gates by E2; persistent visible instrumentation status before physical measurement; Switch correctness/comparison",
+  "source_commit": "18da6d5cd79e4dd5ebf512a577081ffbf0dfbcfd",
+  "output": "V:/masseffect/me1-sw2/out/t2628/final",
+  "source_identity": "V:/masseffect/me1-sw2/out/t2628/final/source-identity.json",
+  "syntax": "V:/masseffect/me1-sw2/out/t2628/final/syntax.json",
+  "test_script_sha256": "c314ba3aa998804255cefd8eb40876bce59703a96a87b09a6a092d7ccfb83f64",
+  "timer_disabled": "PASS: timing-off executable validates no clock calls or counter updates",
+  "limits": [
+    "Callback-spy differential is not PM4/Vulkan graphics acceptance",
+    "Indirect draw microseconds per invocation; GPU subdraw cardinality unavailable",
+    "CP active CPU/frame uses F4 kernel thread tick interval, includes residual work, no ticket attribution",
+    "Object/bind wall timers include waits; no sum with CP CPU",
+    "Counters stderr only; E2 must integrate persistent visible instrumentation status before physical measurement",
+    "Live plan bytes excludes std::optional engagement/padding in Pipeline; target sizeof required at composition"
+  ],
+  "disk": {
+    "utc": "2026-12-03T16:49:16.989501+00:00",
+    "C_free_bytes": 272877395968,
+    "V_free_bytes": 189909958656,
+    "Ubuntu_vhdx_bytes": 233356394496,
+    "wsl_root_available": "752GiB",
+    "out_size": "not re-enumerated; daily control belongs to orchestration"
+  },
+  "syntax_status": "PASS 11/11 coherent Switch consumers (-fsyntax-only); no object compilation or NRO in this delivery",
+  "tests_status": "PASS 50000 ASan/UBSan loop comparisons; unchanged resolution/HLE/reset bodies; timer scopes and R3_TIMING=0; metrics parser arithmetic",
+  "recipe_sha256": "61c4716f7c18a50614dc506b52753f6836c1038f501056252ad1fd513d509ead",
+  "source_identity_sha256": "90c47b070270cd47f1101262fa8b11ee376db9d9aab2cb2925639e0cd5b9d73f"
+}
