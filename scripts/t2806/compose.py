@@ -1,4 +1,4 @@
-"""Compose independent semaphore-only Thor candidate; parity objects excluded."""
+"""Compose bridge-only Thor candidate; parity and semaphore objects excluded."""
 from pathlib import Path
 import subprocess,json,hashlib,shutil
 R=Path('/mnt/v/masseffect/me1-sw2');O=R/'out/t2806';base=R/'out/t2737/off';sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()

@@ -5,7 +5,7 @@ W=Path(__file__).resolve().parents[2];O=Path('V:/masseffect/me1-sw2/out/t2806')
 stamp=lambda:datetime.datetime.now(datetime.timezone.utc).isoformat()
 def save(n,x):(O/n).write_text(json.dumps(x,indent=2)+'\n')
 def run():
- assert (O/'approval.json').exists(),'Investigator recommendation required'
+ assert json.loads((O/'approval.json').read_text())['recommendation']=='FAVORABLE','Investigator recommendation required'
  assert json.loads((O/'correctness.json').read_text())['status']=='PASS'
  adb='C:/Users/halco/AppData/Local/Android/Sdk/platform-tools/adb.exe'
  guest=subprocess.check_output([adb,'-s','ff1a3e43','shell','ps','-A'],text=True);save('process-preflight.json',dict(utc=stamp(),guest=guest))
