@@ -28,12 +28,11 @@
   "pending": [
     "4.2 runtime incorporation",
     "Joint4.3 stress then THOR-2 vs F3-AF before SD",
-    "ISA/check_nro/review of final linked candidate",
-    "Publication pending; no authentication retry"
+    "ISA/check_nro/review of final linked candidate"
   ],
   "no_device": true,
   "no_FTP": true,
-  "publication": "Not attempted per instruction; T2346 preserved",
+  "publication": "T2369: normal push and ls-remote verified; see metadata/tasks/T2369/publication.json",
   "regeneration_owner": "E2 only",
   "generation": {
     "task": "T2354",
@@ -103,7 +102,6 @@
     "Atomics crossing16-byte boundaries not accredited",
     "Directed QEMU is not whole-game or concurrency equivalence",
     "No relaxed Thor before4.2; no SD",
-    "Publication pending; no authentication retry",
     "No optimization accepted before stress and THOR-2 vs F3-AF"
   ],
   "closing_free_bytes": {
