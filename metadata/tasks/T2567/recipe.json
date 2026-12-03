@@ -1,6 +1,6 @@
 {
-  "candidate": "out/t2567/libvideocore-t2567.a",
-  "candidate_sha256": "7b280a4bcbe225bbde68768228536efe8d5fbac08d58eb531a968ba0cd555466",
+  "candidate": "out/t2567-final/libvideocore-t2567.a",
+  "candidate_sha256": "73d9bc1a1a184c3d915bb0b60e3c2ffc36482e0666dca3b847e8e114bde7ffc2",
   "reference": "out/t2181-f2/libvideocore-f2.a",
   "reference_sha256": "c39c5846ddac01e902a4a15c75c0e75d1e44a327c702003aa2bdfd1dbb838579",
   "f4": "506238816c9fae32768354fa0b1a5591f562cff0",
@@ -14,9 +14,9 @@
       {
         "member": "backend.cpp.o",
         "path": "/mnt/v/masseffect/me1-sw2/out/t2567/backend.cpp.o",
-        "sha256": "295d61fb0e593aa2f9853a21ff531e9b953e524b7e55a39f421032534ac722fc",
+        "sha256": "c756a8a51465b1be1cb183c8447c649820887d5cefa88df413908cdc930a5497",
         "receipt": "/mnt/v/masseffect/me1-sw2/out/t2567/backend.cpp.o.receipt.json",
-        "receipt_sha256": "2c6d1eb617bde3ac17f49729fb84510119583c1dbc358144a3b9b8439fef877b",
+        "receipt_sha256": "411047826118bb5d7030f3a5dcdadd0551692bf9b7463499c19de5322540a254",
         "source": "/tmp/me1-build/t2567/source/renderer/base133/layers/01/backend.cpp",
         "source_sha256": "7aa2b3899dc6e38e638c0eceb7d4ed3ab9ed80c44faa0847a08f306a3c080f84"
       },
@@ -322,14 +322,14 @@
   ],
   "compiled_backend": {
     "task": "T2567",
-    "source_commit": "56894c2f6fe679c858fd80d8dc93f0cea4101791",
+    "source_commit": "6dbfc1180db8d214047aab269682a240d5986089",
     "objects": [
       {
         "member": "backend.cpp.o",
         "path": "/mnt/v/masseffect/me1-sw2/out/t2567/backend.cpp.o",
-        "sha256": "295d61fb0e593aa2f9853a21ff531e9b953e524b7e55a39f421032534ac722fc",
+        "sha256": "c756a8a51465b1be1cb183c8447c649820887d5cefa88df413908cdc930a5497",
         "receipt": "/mnt/v/masseffect/me1-sw2/out/t2567/backend.cpp.o.receipt.json",
-        "receipt_sha256": "2c6d1eb617bde3ac17f49729fb84510119583c1dbc358144a3b9b8439fef877b",
+        "receipt_sha256": "411047826118bb5d7030f3a5dcdadd0551692bf9b7463499c19de5322540a254",
         "source": "/tmp/me1-build/t2567/source/renderer/base133/layers/01/backend.cpp",
         "source_sha256": "7aa2b3899dc6e38e638c0eceb7d4ed3ab9ed80c44faa0847a08f306a3c080f84"
       }
