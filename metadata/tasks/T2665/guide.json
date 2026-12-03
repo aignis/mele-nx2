@@ -1,0 +1,50 @@
+{
+  "task": "T2665",
+  "status": "UPLOADED_SIZE_PASS",
+  "review": "T2664 PASS; ISA f1cd2520",
+  "remote": "/switch/F4-22-flip-trace-ME1.nro",
+  "sha256": "fab53a0b27cd66377e5b4bf77c31e2bc074d96fdcc6d63aa5fb297e6d5b11100",
+  "bytes": 122720312,
+  "active_guide": [
+    "F4-V1-ME1.nro",
+    "133-savedata-names-ME1.nro",
+    "F4-22-flip-trace-ME1.nro"
+  ],
+  "steps": [
+    "Launch F4-22-flip-trace-ME1.nro; Original; fixed loaded view/clocks",
+    "Hold ZL+ZR+Minus for1s; Avanzado; select Captura flip (index11, last row); press A once",
+    "Keep same view until Captura flip OFF guardado; reiniciar (120/120 120+envio posterior)",
+    "OFF sellando is still sealing; OFF ERROR/parcial is incomplete/error; do not rearm same process",
+    "After sealed capture, close game and collect current run flip-trace-120.bin and flip-trace-120.json using sw2_ftp"
+  ],
+  "limits": [
+    "120 terminal present jobs plus next submit, not guest frame starts",
+    "60s timeout can produce partial/error; retain it explicitly"
+  ],
+  "archives": [
+    {
+      "source": "/switch/F4-22-flip-ME1.nro",
+      "destination": "/switch/old/F4-22-flip-ME1.nro",
+      "archived": true
+    },
+    {
+      "source": "/switch/F4-R1-corrected-ME1.nro",
+      "destination": "/switch/old/F4-R1-corrected-ME1.nro",
+      "archived": true
+    },
+    {
+      "source": "/switch/F4-R3-ME1.nro",
+      "destination": "/switch/old/F4-R3-ME1.nro",
+      "archived": true
+    },
+    {
+      "source": "/switch/F4-V1-T2592-ME1.nro",
+      "destination": "/switch/old/F4-V1-T2592-ME1.nro",
+      "archived": true
+    }
+  ],
+  "space_free": {
+    "C": 272052457472,
+    "V": 181064171520
+  }
+}
