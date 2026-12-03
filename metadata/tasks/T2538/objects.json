@@ -1,0 +1,27 @@
+{
+  "task": "T2538",
+  "source_commit": "065e446bc5892a5e3f67570deb2943b7cbbd4549",
+  "objects": [
+    {
+      "member": "backend.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2538/backend.cpp.o",
+      "sha256": "dc157f7b03d4607313e935f34d81b555776cac22c34717e41acf4586880ecd61",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2538/backend.cpp.o.receipt.json",
+      "receipt_sha256": "f5eeaf41c478d94473ff130b6a0a6af4f0c3a8acb235a3c5cb3e9f71d9b08b8c",
+      "source": "/tmp/me1-build/t2538/source/renderer/base133/layers/01/backend.cpp",
+      "source_sha256": "ce8d7946e1b29fc8a42bda25579c94607fd2d976953d3abbc50940bc5705c76e"
+    },
+    {
+      "member": "src__video_core__amdgpu__liverpool.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2538/src__video_core__amdgpu__liverpool.cpp.o",
+      "sha256": "562dde89ca03bde481b2bd6d4cd0d435f654f34773a0f49e5d3ae55dd72c1b0b",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2538/src__video_core__amdgpu__liverpool.cpp.o.receipt.json",
+      "receipt_sha256": "79cbfc0aeaa74b1846eed95eb52265b9f44a080ff22988831229d3cf9591b668",
+      "source": "/tmp/me1-build/t2538/source/renderer/base133/layers/09/liverpool.cpp",
+      "source_sha256": "a622fb26e407dc6ad2a56722e4a8baf4053eb31c3c9732fd95d5026844fe94a5"
+    }
+  ],
+  "status": "PASS_TARGETED_OBJECTS",
+  "nro": false,
+  "physical": false
+}

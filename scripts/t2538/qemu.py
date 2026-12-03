@@ -11,7 +11,7 @@ if not H.exists():
  subprocess.run(['dpkg-deb','-x',str(packages[0]),str(cross/'extracted')],check=True)
 W.mkdir(parents=True,exist_ok=True);(W/'bank.cpp').write_bytes((O/'bank.cpp').read_bytes())
 include=R/'renderer/base133/layers/01';include.mkdir(parents=True,exist_ok=True)
-commit=json.loads((O.parent/'objects.json').read_text())['source_commit']
+commit=json.loads((O.parent/'recipe.json').read_text())['source_commit']
 for name in ['t2538_indirect_owner.h','t2004_owned_submit.h','lift_videocore_abi.h','t8_invalidation_queue.h']:
  (include/name).write_bytes(subprocess.check_output(['git','--git-dir=/mnt/v/masseffect/me1-sw2/.git','show',commit+':renderer/base133/layers/01/'+name]))
 
@@ -20,4 +20,5 @@ commands=[cmd,['aarch64-linux-gnu-gcc','-pthread',str(W/'bank-arm64.o'),'/usr/aa
 rows=[]
 for i,c in enumerate(commands):
  p=subprocess.run(c,capture_output=True,text=True,timeout=120);(O/f'arm64-{i}.log').write_text(p.stdout+p.stderr);print(i,p.returncode,p.stdout,p.stderr[-2000:] if p.returncode else '',flush=True);rows.append(dict(command=c,returncode=p.returncode));assert p.returncode==0
-(O/'qemu.json').write_text(json.dumps(dict(status='PASS_QEMU_ARM64_CONTROLLED_CP',commands=rows,bank_sha256=hashlib.sha256((W/'bank.cpp').read_bytes()).hexdigest(),elf_sha256=hashlib.sha256((W/'bank-arm64').read_bytes()).hexdigest(),headers_package=[dict(name=p.name,sha256=hashlib.sha256(p.read_bytes()).hexdigest()) for p in Path('/tmp/me1-build/t2538-cross').glob('*.deb')],limits=['Same complete controlled PM4 bank as host; no Vulkan/console equivalence claim']),indent=2))
+(O/'bank-arm64').write_bytes((W/'bank-arm64').read_bytes())
+(O/'qemu.json').write_text(json.dumps(dict(status='PASS_QEMU_ARM64_CONTROLLED_CP',source_commit=commit,commands=rows,bank_sha256=hashlib.sha256((W/'bank.cpp').read_bytes()).hexdigest(),elf_sha256=hashlib.sha256((W/'bank-arm64').read_bytes()).hexdigest(),headers_package=[dict(name=p.name,sha256=hashlib.sha256(p.read_bytes()).hexdigest()) for p in Path('/tmp/me1-build/t2538-cross').glob('*.deb')],limits=['Same complete controlled PM4 bank as host; no Vulkan/console equivalence claim']),indent=2))
