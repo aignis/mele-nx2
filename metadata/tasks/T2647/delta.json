@@ -1,0 +1,66 @@
+{
+  "task": "T2647",
+  "scope": "Failed R1 with only corrected Liverpool. Original driver; no V1/R3/T2592.",
+  "reference_sha256": "2c450e4e66fbb70e74878c3a1f0c313a7cdc5e2fc74f1f5323f944556789f769",
+  "t2641_receipt": {
+    "task": "T2641",
+    "status": "PASS_ONE_MEMBER_R1_DELTA_NO_LINK",
+    "source_commit": "32bd8a0950238d146bf344ad5e1a2373ddb5c302",
+    "compile_recipe": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2641/recipe.json",
+      "sha256": "3e7ea765a34879b84ddbbc9c0e24efa320858dcf40e53f81b1a34689cc0dd32c"
+    },
+    "scanner_identity": {
+      "repo": "/mnt/v/masseffect/me1-sw2",
+      "commit": "e982ad08ff6185dc1551d3a43fc120c9b04a1b0d",
+      "git_path": "renderer/base133/layers/01/t8_dirty_scanner.h",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2638/f4-include/t8_dirty_scanner.h",
+      "git_blob_sha256": "366026fba75f05928fe0c0cc51d2d8579ce27cc076e240468c1c9f269be1affa",
+      "sha256_before": "366026fba75f05928fe0c0cc51d2d8579ce27cc076e240468c1c9f269be1affa",
+      "historical_F4_dependency_sha256": "366026fba75f05928fe0c0cc51d2d8579ce27cc076e240468c1c9f269be1affa",
+      "sha256_after": "366026fba75f05928fe0c0cc51d2d8579ce27cc076e240468c1c9f269be1affa"
+    },
+    "failed_R1": {
+      "nro": "/mnt/v/masseffect/me1-sw2/out/t2611/F4-R1-ME1.nro",
+      "sha256": "2c450e4e66fbb70e74878c3a1f0c313a7cdc5e2fc74f1f5323f944556789f769",
+      "upload_receipt": "/mnt/v/masseffect/me1-sw2/out/t2630/ftp.json"
+    },
+    "object": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2641/src__video_core__amdgpu__liverpool.cpp.o",
+      "sha256": "86b0089f961bfcf0b5977a9dd4991895093b906a5be2d7b3eed88e6fc6a9649c",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2641/src__video_core__amdgpu__liverpool.cpp.o.receipt.json",
+      "receipt_sha256": "affc0df16c9d9369aef1b004b7dba7c3d12c518aebc06dc385eaa198fcaf7659"
+    },
+    "archive": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2641/libvideocore-t2641.a",
+      "sha256": "654eb801c565f1a9ab59130a998dcad84c7acf6198137cb9b192e2c6123a04f2",
+      "members": 187,
+      "unchanged_members": 186
+    },
+    "link_recipe": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2641/link-recipe.json",
+      "sha256": "5873acc9ea010222e7df26fefa1cd177e0ac374e254ae67df183d85f3478edad"
+    },
+    "tls_witness": [
+      "0000000000000000 W _ZGVN9VideoCore19t400_scanned_imagesE",
+      "0000000000000000 W _ZN9VideoCore19t400_scanned_imagesE",
+      "0000000000000000 W _ZTHN9VideoCore19t400_scanned_imagesE"
+    ],
+    "R1_layout_headers_different_from_F4": [
+      "renderer/base133/base/video_core/renderer_vulkan/vk_rasterizer.h",
+      "renderer/base133/base/video_core/texture_cache/texture_cache.h",
+      "renderer/base133/base/video_core/texture_cache/image.h",
+      "renderer/base133/base/video_core/texture_cache/sampler.h"
+    ],
+    "unchanged_link_inputs": 537,
+    "scope": "Only Liverpool rebuilt from original R1 frozen sources using T2638 corrected recipe; original driver and every other selected input retained. No R3, no link, NRO or FTP.",
+    "utc": "2026-12-03T17:30:15.684152+00:00"
+  },
+  "receipt_sha256": "1ba4d0427d55b23a56226519557803db52f87d3d42277c400209b7499866aad9",
+  "archive_delta": [
+    "src__video_core__amdgpu__liverpool.cpp.o"
+  ],
+  "archive_evidence_sha256": "61d3ded0938aadd4ed8f5191d9ce788d241856af0f19e455edc2900720bbe664",
+  "driver_sha256": "0860cb732797d06236708c195934a1a0a601d0e3468bffd5e245eb79727cfa1f",
+  "status": "LINK_IN_PROGRESS_NO_FTP"
+}
