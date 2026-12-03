@@ -1,0 +1,19 @@
+{
+  "task": "T2642",
+  "status": "PASS_INCREMENTAL_RENDERER_ISA",
+  "library_sha256": "986c180f62a1eb037b950392a3afb78030c9f948d3af6a460db74c5c09304003",
+  "input_words": 37993,
+  "linked_words": 37993,
+  "members": 1,
+  "linked_spans": 68,
+  "new_veneers": [],
+  "forbidden": 0,
+  "observed_sme_sve": 0,
+  "artifacts": {
+    "switch.elf": "0287c8246b058c6dd6fc3e010f7b66ef75637e8db623d4c7fbcf4847867d74e0",
+    "switch-nx2.elf": "f4c99ab0794b9e54fa9a0ac02dd7bc8f79ffe0cbd6115e4f7d9b9ca2119f8725",
+    "switch.map": "3e5d44b36dcd1446ee5c263eff5cb60df0c0e54756d6753a264ca63d7bd90e5d",
+    "F4-R3-ME1.nro": "92a1387d92157d3f3232552e4048fd885b02852237f235249dc6ab1468c14598"
+  },
+  "inherited": "T2632 unchanged renderer members by exact hash; only Liverpool recompiled; T2440 F4 exact LOAD inputs except R3 renderer and accepted V1 driver; no physical validation"
+}

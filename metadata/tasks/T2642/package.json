@@ -1,6 +1,6 @@
 {
   "task": "T2642",
-  "status": "LINK_QEMU_CHECK_NRO_PASS_ISA_REVIEW_PENDING",
+  "status": "LINK_QEMU_CHECK_NRO_ISA_PASS_REVIEW_PENDING_HOLD",
   "candidate": {
     "sha256": "92a1387d92157d3f3232552e4048fd885b02852237f235249dc6ab1468c14598",
     "bytes": 122683448
@@ -36,5 +36,19 @@
     "source_sha256": "4b6cfe5a0d519778b0e3a8c0ae405ccb48f169478b3ca0e932f117997539c29c",
     "limits": "Exact prep loops/callback spies and counters; not Vulkan/PM4 graphics acceptance"
   },
-  "hold": "No FTP; R1 cause and persistent visible instrumentation pending"
+  "hold": "No FTP; R1 cause and persistent visible instrumentation pending",
+  "isa": {
+    "isa": {
+      "receipt": "out\\t2642\\isa\\receipt.json",
+      "sha256": "6af1ce7a83db64dc247740441d4e5904cdc372388b87935ad8ff5df6990c52d7",
+      "words": 37993,
+      "spans": 68
+    },
+    "isa-driver": {
+      "receipt": "out\\t2642\\isa-driver\\receipt.json",
+      "sha256": "0e7885b0f930f4538d5e8d678b5522e59c25ce65a46cf34e6bd81288fb0be8bc",
+      "words": 1442702,
+      "spans": 7428
+    }
+  }
 }
