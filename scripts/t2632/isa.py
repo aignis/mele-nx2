@@ -48,11 +48,13 @@ base=json.loads((R/'out/t2440-f4-final-isa/input-delta.json').read_text());old={
 for p in list(expected):
  if Path(p).name in ['libvideocore-f2.a','libvulkan.a']:del expected[p]
 expected[str(lib)]=sha(lib)
+driver_old=str(R/'out/121-memory-recovery-prepared/driver/lib/libouncevk.a');driver_new=str(R/'out/t2602/driver/lib/libouncevk.a')
+del expected[driver_old];expected[driver_new]=sha(driver_new)
 identity=json.loads((S/'identity.json').read_text())
 for p,new in identity['relocated'].items():expected[new]=expected.pop(p)
 loads={l[5:].strip()for l in lines if l.startswith('LOAD ')and l[5:].strip()!='linker stubs'}
 assert loads==set(expected),(loads-set(expected),set(expected)-loads)
 for p,h in expected.items():assert sha(p)==h,p
 save('loads.json',expected)
-save('receipt.json',dict(task='T2632',status='PASS_INCREMENTAL_RENDERER_ISA',library_sha256=sha(lib),input_words=a['decoded_words'],linked_words=la['decoded_words'],members=len(rows),linked_spans=sum(len(x['spans'])for x in rows),new_veneers=stubs,forbidden=0,observed_sme_sve=0,artifacts={n:sha(S/n)for n in ['switch.elf','switch-nx2.elf','switch.map','F4-R3-ME1.nro']},inherited='T2440 F4 exact LOAD inputs except the R1 renderer archive; no physical validation'))
+save('receipt.json',dict(task='T2632',status='PASS_INCREMENTAL_RENDERER_ISA',library_sha256=sha(lib),input_words=a['decoded_words'],linked_words=la['decoded_words'],members=len(rows),linked_spans=sum(len(x['spans'])for x in rows),new_veneers=stubs,forbidden=0,observed_sme_sve=0,artifacts={n:sha(S/n)for n in ['switch.elf','switch-nx2.elf','switch.map','F4-R3-ME1.nro']},inherited='T2440 F4 exact LOAD inputs except R3 renderer and accepted V1 driver; no physical validation'))
 print('PASS_INCREMENTAL_RENDERER_ISA',flush=True)
