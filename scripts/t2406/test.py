@@ -46,7 +46,7 @@ int main(int argc,char **argv){
  puts("BANK_PASS full_tail_padding_wrap_reuse=1");return 0;
 }
 '''
- (B/'bank.c').write_text(c);exe=O/'witness-bank';cmd=['aarch64-linux-gnu-gcc','-static','-O2','-pthread','-march=armv8.4-a','-fno-outline-atomics',str(B/'bank.c'),str(B/'bank.S'),str(W/'scripts/t2406/witness.c'),'-o',str(exe)]
+ (B/'bank.c').write_text(c);exe=O/'witness-bank';cmd=['aarch64-linux-gnu-gcc','-static','-O2','-pthread','-march=armv8.4-a','-mno-outline-atomics',str(B/'bank.c'),str(B/'bank.S'),str(W/'scripts/t2406/witness.c'),'-o',str(exe)]
  subprocess.run(cmd,check=True,capture_output=True);rows=[]
  causes={'range':'cursor_range','reentry':'producer_reentry','overlap':'producer_overlap','W':'W_sequence_or_live_overlap','R':'R_sequence','reset':'R_reset'}
  for active in (False,True):

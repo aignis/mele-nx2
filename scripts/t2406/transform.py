@@ -44,3 +44,8 @@ def transform(text):
    sites.append(dict(pc=hex(pc),event=event,value_register=reg))
   out.append(block)
  return ''.join(out),sites
+
+if __name__=="__main__":
+ import sys
+ from pathlib import Path
+ source=Path(sys.argv[1]);out=Path(sys.argv[2]);out.write_text(transform(source.read_text())[0])

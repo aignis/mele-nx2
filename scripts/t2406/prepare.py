@@ -1,12 +1,16 @@
 """Prepare stress corpus by instrumenting the exact T2398 selected source inventory."""
 from pathlib import Path
-import collections,hashlib,json,re,subprocess,shutil,concurrent.futures,os
+import collections,hashlib,json,re,subprocess,shutil,concurrent.futures,os,sys
 from transform import transform
 W=Path(__file__).resolve().parents[2];R=Path('/mnt/v/masseffect/me1-sw2');O=R/'out/t2406';B=Path('/tmp/me1-build/t2406')
+os.environ.update(GIT_DIR='/mnt/v/masseffect/me1-sw2/.git/worktrees/wt-e1-plan-runtime',GIT_COMMON_DIR='/mnt/v/masseffect/me1-sw2/.git',GIT_WORK_TREE=str(W))
+sys.path.insert(0,str(W/'scripts/t1987'))
+from compile_with_receipt import compile_with_receipt
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def main():
  assert min(shutil.disk_usage(p).free for p in ['/mnt/c','/mnt/v','/tmp'])>40*1024**3
  O.mkdir(exist_ok=True);B.mkdir(parents=True,exist_ok=True);(O/'sources').mkdir(exist_ok=True);(O/'objects').mkdir(exist_ok=True)
+ commit=subprocess.check_output(['git','-C',str(W),'rev-parse','HEAD'],text=True).strip()
  m=json.loads((R/'out/t2398/candidate/thor-manifest.json').read_text());before=sha(m['binary']['path']);assert before==m['binary']['sha256']
  source={x['name']:x for x in json.loads((R/'out/t2390-ring-objects/candidate-corpus.json').read_text())['rows']}
  selected={Path(x['path']).name:x for x in m['retained_inputs'] if Path(x['path']).name in source}
@@ -18,7 +22,7 @@ def main():
   if not found:continue
   # Removing only inserted observer blocks must yield exactly original assembly.
   assert re.sub(r'    // T2406 observer begin\n.*?    // T2406 observer end\n','',new,flags=re.S)==raw
-  dest=O/'sources'/p.name;dest.write_text(new)
+  dest=O/'sources'/name.replace('.o','.s');dest.write_text(new)
   rows.append(dict(name=name,original_source=str(p),original_sha256=sha(p),source=str(dest),source_sha256=sha(dest),replaced_object=item,sites=found))
   sites.extend(dict(chunk=name,**x) for x in found)
  counts=collections.Counter(x['event'] for x in sites);print('HOOKS',dict(counts),len(rows),'chunks',flush=True)
@@ -28,11 +32,14 @@ def main():
  compiler='aarch64-linux-gnu-gcc'
  def compile(row):
   dest=O/'objects'/row['name'];cmd=[compiler,'-c','-march=armv8.4-a',row['source'],'-o',str(dest)]
-  p=subprocess.run(cmd,capture_output=True,text=True);assert p.returncode==0,p.stderr[-2000:]
+  receipt=O/'receipts'/(row['name']+'.json')
+  spec=dict(name='T2406-observer',script=dict(local_path=str(W/'scripts/t2406/transform.py'),repo=str(W),commit=commit,git_path='scripts/t2406/transform.py'),inputs=[dict(local_path=row['original_source'])],outputs=[row['source']],command=['python3',str(W/'scripts/t2406/transform.py'),row['original_source'],row['source']])
+  rec,rc,out,err=compile_with_receipt(object_path=str(dest),receipt_path=str(receipt),command=cmd,source_repo=str(W),source_commit=commit,generated_sources=[row['source']],transform_specs=[spec]);assert rc==0,err[-2000:]
+  row.update(compile_receipt=str(receipt),compile_receipt_sha256=sha(receipt))
   row.update(object=str(dest),object_sha256=sha(dest),command=cmd);return row
  with concurrent.futures.ThreadPoolExecutor(4) as pool:rows=list(pool.map(compile,rows))
- c=W/'scripts/t2406/witness.c';obj=O/'objects/witness.o';cmd=[compiler,'-O2','-fno-outline-atomics','-march=armv8.4-a','-c',str(c),'-o',str(obj)]
- subprocess.run(cmd,check=True,capture_output=True)
+ c=W/'scripts/t2406/witness.c';obj=O/'objects/witness.o';cmd=[compiler,'-O2','-mno-outline-atomics','-march=armv8.4-a','-c',str(c),'-o',str(obj)]
+ rec,rc,out,err=compile_with_receipt(object_path=str(obj),receipt_path=str(O/'receipts/witness.json'),command=cmd,source_repo=str(W),source_commit=commit,sources=[('scripts/t2406/witness.c',str(c))]);assert rc==0,err
  replacements={x['replaced_object']['path']:x['object'] for x in rows}
  link=[replacements.get(x,x) for x in m['link_command']]
  elf=O/'thor-ring-stress.elf';link[link.index('-o')+1]=str(elf);link=[('-Wl,-Map='+str(O/'thor-ring-stress.map')) if x.startswith('-Wl,-Map') else x for x in link];link.append(str(obj))
