@@ -1,6 +1,6 @@
 {
   "task": "T2516",
-  "status": "ISA_PASS_FINAL_REVIEW_PENDING_NO_FTP",
+  "status": "DELIVERED_SIZE_PASS",
   "candidate": {
     "local": "V:\\masseffect\\me1-sw2\\out\\t2513-coherent22\\switch\\F4-22-coherent-ME1.nro",
     "remote": "/switch/F4-22-coherent-ME1.nro",
@@ -9,7 +9,12 @@
   },
   "diagnostic_slot": 1,
   "diagnostic_limit": 2,
-  "review": "PENDING",
+  "review": {
+    "task": "T2514",
+    "status": "PASS",
+    "form": "Text verdict relayed by orchestrator; no additional commit",
+    "findings": "Final hashes,128 F4 headers,186 preserved members and actual Rasterizer173968 verified; no port blockers"
+  },
   "isa": {
     "status": "PASS_INCREMENTAL_ISA_ONLY",
     "commit": "f26daf973f96313fb23d0da33950e92d85471aae",
@@ -42,7 +47,14 @@
     "Conservar los runs separados por build; no atribuir solape fisico sin evidencia ni aceptar rendimiento si falla correccion."
   ],
   "disk_free_bytes": {
-    "C": 277953875968,
-    "V": 203438424064
-  }
+    "C": 277978189824,
+    "V": 203420598272
+  },
+  "ftp_receipt": "metadata/tasks/T2516/ftp.json",
+  "transfer_history": [
+    "First attempt: TimeoutError: timed out; no success receipt",
+    "Read-only check: SIZE returned 550 File unavailable",
+    "Second attempt: upload and SIZE PASS; failed F4-22 archived by rename"
+  ],
+  "timeout_inspection": "out/t2516-after-timeout/receipt.json"
 }
