@@ -2,7 +2,7 @@ from pathlib import Path
 import subprocess,sys,json,shutil,hashlib,tarfile,io,concurrent.futures,time
 O=Path('/mnt/v/masseffect/me1-sw2/out/t2501-trace');R=Path('/tmp/me1-build/t2501/source');W=Path('/tmp/me1-build/t2501');repo='/mnt/v/masseffect/me1-sw2';git=['git','--git-dir='+repo+'/.git'];commit=sys.argv[1];old='/mnt/v/masseffect/me1-sw2/out/t2227-trace-switch/source';oldW='/tmp/me1-build/t2227'
 for p in ['/mnt/c','/mnt/v','/tmp']:assert shutil.disk_usage(p).free>40*1024**3
-R.mkdir(exist_ok=True,parents=True);data=subprocess.check_output([*git,'archive',commit,'renderer','runtime/switch/source','scripts/t1987/compile_with_receipt.py'])
+O.mkdir(exist_ok=True,parents=True);R.mkdir(exist_ok=True,parents=True);data=subprocess.check_output([*git,'archive',commit,'renderer','runtime/switch/source','scripts/t1987/compile_with_receipt.py'])
 with tarfile.open(fileobj=io.BytesIO(data)) as t:
  for m in t.getmembers():assert str((R/m.name).resolve()).startswith(str(R.resolve())+'/')
  t.extractall(R)
