@@ -59,6 +59,18 @@
     "cost.json": {
       "path": "out/t2406/cost.json",
       "sha256": "df3236e2d8db6a4d41e6663ddde462a93f10d45609b273dbf918158a4860dd41"
+    },
+    "bank-results.json": {
+      "path": "out/t2406/bank-results.json",
+      "sha256": "bd7eaf0bd893db05adb9e5996e355aa2aff6d11e4aee18bbeaf44ec8fc01a597"
+    },
+    "trace-index.json": {
+      "path": "out/t2406/trace-index.json",
+      "sha256": "59250cee0989b3ab4212b28fe863d01a2b29f773a2acabb368e45e6c96c76cdb"
+    },
+    "symbols.json": {
+      "path": "out/t2406/symbols.json",
+      "sha256": "a86b32184b603fbed5c07d171d1907c94c4a7d285256b3c47b45c44f451df38b"
     }
   },
   "bank_gate": {

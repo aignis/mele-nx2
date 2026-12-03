@@ -1,0 +1,21 @@
+{
+  "status": "PASS_PREPARED_NO_NATIVE_RUN",
+  "observer_source_commit": "6f105cc58f5bd1509a506c0a88f0cdc192ca1e34",
+  "hook_transform_commit": "541b1459",
+  "compiler_receipts": "out/t2406/receipts (60 hook objects + observer)",
+  "selected_witness_object": "32fb44ee05eb2779cf8ea0481fd88a56ac9a220a633c20e66a69ccb6a3acbce6",
+  "stress_elf": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t2406/thor-ring-stress.elf",
+    "sha256": "8878e5368ab161982ec7efe53ce79e7a3d33b118afd88ddb6f42786383c3a040",
+    "bytes": 168927976
+  },
+  "measurement_elf_preserved": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t2396-linux42/thor.elf",
+    "sha256": "c485b7c97a7a70122e12cb8da15340d356316fb9b1f44013969ea03c680b9095",
+    "bytes": 168337816
+  },
+  "qemu_runs": 36,
+  "probe_words_rebased": 15,
+  "preparation_receipt_sha256": "1a2c08429de37ceff0bbdd4c7aaf0a2f57d65ee78bad699c218ad4db4b7ffe77",
+  "limits": "QEMU functional activation/abort only; native active stress and actual false-positive review pending T2398 release; no performance or F4 acceptance claim"
+}
