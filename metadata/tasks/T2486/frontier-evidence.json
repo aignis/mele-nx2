@@ -1,0 +1,91 @@
+{
+  "candidate": "1c0a009c",
+  "contract": "97241d312e4a88e1fb3894b32856280e29088aac",
+  "canonical": "out/t2486/frontier",
+  "status": "PASS_DIRECTED_FIFO_FRONTIER",
+  "files": {
+    "fifo-frontier.cpp": {
+      "bytes": 30803,
+      "sha256": "f43a6de8fa92cf8f3629876449f944df1ad7e6bac8fe31276031587ad6274ebc"
+    },
+    "compile.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "good.jsonl": {
+      "bytes": 5529,
+      "sha256": "e5e8652230db8b3dfe4638eb0dcac243aa2dc86d28c5f56ac1b2c27b07a70aed"
+    },
+    "good.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "early_d.jsonl": {
+      "bytes": 5587,
+      "sha256": "3685b798f95ec8883453141952efc9d4fc891dc7f8635731e1fa223b040e7b7b"
+    },
+    "early_d.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "early_c.jsonl": {
+      "bytes": 5587,
+      "sha256": "58ea726b196d9f0c4ae2406d87b7b688a08affe39e166b59c47b61beb90d7cf4"
+    },
+    "early_c.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "overtake.jsonl": {
+      "bytes": 5471,
+      "sha256": "b6659a4d1c027885b96ff6ae97cf16031e42f470e353c396eff74262dac69a3d"
+    },
+    "overtake.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "missing_invalidation.jsonl": {
+      "bytes": 5474,
+      "sha256": "4d00488b660ecb21593876030f71022e116cf9a869e6e357e70c4bad26a7ffcf"
+    },
+    "missing_invalidation.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "late_inv.jsonl": {
+      "bytes": 5529,
+      "sha256": "550078cc651bb0a38c4d86d4bfb2ec5ea40625693c8fd53dca9d1e545e20a02e"
+    },
+    "late_inv.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "late_dispatch.jsonl": {
+      "bytes": 5529,
+      "sha256": "e5e8652230db8b3dfe4638eb0dcac243aa2dc86d28c5f56ac1b2c27b07a70aed"
+    },
+    "late_dispatch.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "bank.json": {
+      "bytes": 2345,
+      "sha256": "1443c57856f7afe2d592ddfe1d4fba01406bd98939b4cdff3270adf885de8fc9"
+    }
+  },
+  "coverage": [
+    "Production ApiFifo, CapturedSubmit, submit_gfx_capture and present admission/wait prefix",
+    "Production Queue, Liverpool publication/worker/tickets/ProcessCommands/SendCommand and recursive graphics/CE indirect cases",
+    "Three batches in flight; actual present waits their tickets; fourth submission queued after present",
+    "Observed captured-owner final release follows actual ticket observation; caller reuses top-level source/descriptors immediately",
+    "Five negative controls rejected: early graphics/CE overwrite, frontier overtake, missing invalidation, late producer notification",
+    "Real overflow preserves 65 distinct ranges; closed/reopened session checks"
+  ],
+  "difference_from_T2492": "Actual submit applies pending invalidations. late_dispatch therefore ACCEPTs when notification is timely but explicit manual flush is omitted; late_inv now delays the notification until after dependent read and is REJECTed.",
+  "limits": [
+    "Fixture PM4 decoder and rasterizer; Vulkan output/telemetry tail excluded",
+    "GPU resources/image/view/PresentSlots categories retain static evidence only, no dynamic GPU coverage",
+    "No production delta from 1c0a009c; previous Switch object remains byte-identical input; no rebuild",
+    "No THOR-2 or console measurement; no optimization acceptance claim"
+  ]
+}

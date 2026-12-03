@@ -1,0 +1,84 @@
+{
+  "status": "PASS",
+  "candidate": "1c0a009c",
+  "contract": "97241d312e4a88e1fb3894b32856280e29088aac",
+  "compile_command": [
+    "clang++-19",
+    "-std=c++23",
+    "-O1",
+    "-g",
+    "-pthread",
+    "-fsanitize=address,undefined",
+    "-fno-omit-frame-pointer",
+    "-I/tmp/me1-build/t2486-frontier/source/renderer/base133/layers/01",
+    "/tmp/me1-build/t2486-frontier/fifo-frontier.cpp",
+    "-o",
+    "/tmp/me1-build/t2486-frontier/fifo-frontier"
+  ],
+  "rows": [
+    {
+      "mode": "good",
+      "errors": [],
+      "events": 99,
+      "runtime_rc": 0
+    },
+    {
+      "mode": "early_d",
+      "errors": [
+        "14:early guest overwrite batch=1 resource=1",
+        "16:borrowed bytes changed batch=1 resource=1",
+        "16:read before required invalidation batch=1 resource=1"
+      ],
+      "events": 100,
+      "runtime_rc": 0
+    },
+    {
+      "mode": "early_c",
+      "errors": [
+        "14:early guest overwrite batch=1 resource=3",
+        "15:borrowed bytes changed batch=1 resource=3",
+        "15:read before required invalidation batch=1 resource=3",
+        "31:read before required invalidation batch=4 resource=3"
+      ],
+      "events": 100,
+      "runtime_rc": 0
+    },
+    {
+      "mode": "overtake",
+      "errors": [
+        "14:frontier overtake batch=1 resource=1"
+      ],
+      "events": 98,
+      "runtime_rc": 0
+    },
+    {
+      "mode": "missing_invalidation",
+      "errors": [
+        "14:read before required invalidation batch=1 resource=1"
+      ],
+      "events": 98,
+      "runtime_rc": 0
+    },
+    {
+      "mode": "late_inv",
+      "errors": [
+        "30:read before required invalidation batch=4 resource=1"
+      ],
+      "events": 99,
+      "runtime_rc": 0
+    },
+    {
+      "mode": "late_dispatch",
+      "errors": [],
+      "events": 99,
+      "runtime_rc": 0
+    }
+  ],
+  "generated_sha256": "f43a6de8fa92cf8f3629876449f944df1ad7e6bac8fe31276031587ad6274ebc",
+  "backend_sha256": "4725e87bf0f35f2e050f06c987bcc2904b34962e0487f12fdf871e105e2d62c8",
+  "limits": [
+    "Real FIFO/capture/submit and present wait-prefix with real recursive graphics/CE case bodies; fixture parser/rasterizer",
+    "Same-range and guest overwrite frontier annotations from T2492; GPU resource classes static evidence only",
+    "No Vulkan output tail, full parser, THOR-2 or console execution"
+  ]
+}
