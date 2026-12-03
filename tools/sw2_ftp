@@ -190,13 +190,34 @@ def cmd_put(args: argparse.Namespace) -> int:
                 ftp.storbinary("STOR " + name, f, blocksize=65536)
         retry(upload)
         remote_size = retry(lambda: ftp_size(ftp, name))
+        archives = []
+        if getattr(args, 'archive_obsolete_me1', False):
+            if remote_size != local_bytes:
+                raise ValueError('SIZE mismatch: archive refused')
+            keep = {name, '133-savedata-names-ME1.nro', 'F3-AF-ME1.nro'}
+            names = list_entries(ftp, '/switch')
+            mkdir_components(ftp, '/switch/old')
+            old = set(list_entries(ftp, '/switch/old'))
+            for obsolete in names:
+                if not obsolete.endswith('-ME1.nro') or obsolete in keep:
+                    continue
+                target = obsolete
+                if target in old:
+                    target = 'T2471-' + datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%S') + '-' + obsolete
+                if target in old:
+                    raise ValueError('Archive destination collision: ' + target)
+                cwd_components(ftp, '/switch')
+                ftp.rename(obsolete, '/switch/old/' + target)
+                archives.append(dict(source='/switch/'+obsolete, destination='/switch/old/'+target, archived=True))
+                old.add(target)
+        inventory = dict(switch=list_entries(ftp, '/switch'), old=list_entries(ftp, '/switch/old')) if getattr(args, 'archive_obsolete_me1', False) else None
     elapsed = max(time.monotonic() - t0, 1e-6)
     ok = remote_size == local_bytes
     mbps = local_bytes / (1024 * 1024) / elapsed
     receipt = dict(host=args.host, port=port, source=str(local.resolve()), remote=remote,
                    t_start=start, t_end=datetime.datetime.now(datetime.timezone.utc).isoformat(),
                    elapsed_s=elapsed, bytes=local_bytes, remote_size=remote_size,
-                   mbps=mbps, sha256=local_sha, verification=ok)
+                   mbps=mbps, sha256=local_sha, verification=ok, archives=archives, inventory=inventory)
     if args.receipt:
         write_json(args.receipt, receipt)
     print(f"PUT {remote} bytes={local_bytes} remote_size={remote_size} elapsed_s={elapsed:.3f} mbps={mbps:.2f} sha256={local_sha} verify={'PASS' if ok else 'FAIL'}")
@@ -992,6 +1013,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_put.add_argument("local")
     p_put.add_argument("remote")
     p_put.add_argument("--receipt", default=None, help="Optional JSON receipt output path")
+    p_put.add_argument('--archive-obsolete-me1', action='store_true', help='After SIZE verification archive other *-ME1.nro, retaining 133, F3-AF control and uploaded candidate; record inventory in same connection')
     p_put.set_defaults(func=cmd_put)
 
     p_batch = sub.add_parser("put-batch", help="Upload binary batch, SIZE then atomic rename; stop on first failure",
