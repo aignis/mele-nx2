@@ -1,0 +1,579 @@
+{
+  "task": "T2389",
+  "executed": false,
+  "candidate_unchanged": true,
+  "objects": [
+    {
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2030-fast-path/linux-objects/lift_dispatch.o",
+      "commands": [
+        [
+          "aarch64-linux-gnu-gcc",
+          "-O2",
+          "-falign-functions=16",
+          "-pthread",
+          "-fshort-wchar",
+          "-DME1_HOST_BENCH",
+          "-DME1_SERVICE_TEST",
+          "-ffunction-sections",
+          "-fdata-sections",
+          "-I/tmp/me1-build/t2030/source/runtime/switch/source",
+          "-I/tmp/me1-build/t2030/source/runtime/switch/savedata",
+          "-I/tmp/me1-build/t2030/source/runtime/bare",
+          "-I/tmp/me1-build/t1958/final-src/runtime/bare",
+          "-I/mnt/v/masseffect/me1-sw2/out/codex-imports/final",
+          "-c",
+          "/tmp/me1-build/t2389/frozen/tmp/me1-build/t2030/source/runtime/switch/source/lift_dispatch.c",
+          "-o",
+          "/tmp/me1-build/t2389/lift_dispatch.o",
+          "-MMD",
+          "-MF",
+          "/tmp/me1-build/t2389/lift_dispatch.d"
+        ]
+      ],
+      "materialize_git_blobs": [
+        {
+          "destination": "/tmp/me1-build/t2389/frozen/tmp/me1-build/t2030/source/runtime/switch/source/lift_dispatch.c",
+          "commit": "59e6f0534bb8a217da39e127a8b58a2824a3471d",
+          "git_path": "runtime/switch/source/lift_dispatch.c",
+          "sha256": "142c238e2e77116fe0feaa40adf2a787324eba95bed16240e98cdf4289cc4256"
+        },
+        {
+          "destination": "/tmp/me1-build/t2389/frozen/tmp/me1-build/t2030/source/runtime/switch/source/lift_hle_route.h",
+          "commit": "59e6f0534bb8a217da39e127a8b58a2824a3471d",
+          "git_path": "runtime/switch/source/lift_hle_route.h",
+          "sha256": "f699ecd93061efca61e7387c9ab44348f2083f825ad9352c4acae8c9d428d50c"
+        },
+        {
+          "destination": "/tmp/me1-build/t2389/frozen/tmp/me1-build/t2030/source/runtime/bare/hle_call.h",
+          "commit": "59e6f0534bb8a217da39e127a8b58a2824a3471d",
+          "git_path": "runtime/bare/hle_call.h",
+          "sha256": "7dd123f9e75f2830a53a43ec0cd1415922b46399e2624ca54718eaa06e173a6d"
+        },
+        {
+          "destination": "/tmp/me1-build/t2389/frozen/tmp/me1-build/t2030/source/runtime/switch/source/lift_sync.h",
+          "commit": "59e6f0534bb8a217da39e127a8b58a2824a3471d",
+          "git_path": "runtime/switch/source/lift_sync.h",
+          "sha256": "c5e2d23b543f8c186edd75a5435942336f47e604195fab8d6c857b95064de3ad"
+        },
+        {
+          "destination": "/tmp/me1-build/t2389/frozen/tmp/me1-build/t2030/source/runtime/switch/source/lift_service_owner.h",
+          "commit": "59e6f0534bb8a217da39e127a8b58a2824a3471d",
+          "git_path": "runtime/switch/source/lift_service_owner.h",
+          "sha256": "39322d4d41c9f9a7c6bf97684e42ea1889f3301b42362720fc0069b421804f3d"
+        },
+        {
+          "destination": "/tmp/me1-build/t2389/frozen/tmp/me1-build/t2030/source/runtime/switch/source/lift_wait_graph.h",
+          "commit": "59e6f0534bb8a217da39e127a8b58a2824a3471d",
+          "git_path": "runtime/switch/source/lift_wait_graph.h",
+          "sha256": "eb855127c9b1c66cdf77bacd3276e0c4f46c702ddbbe065b2889f5d122284804"
+        },
+        {
+          "destination": "/tmp/me1-build/t2389/frozen/tmp/me1-build/t2030/source/runtime/switch/source/partial-mode.h",
+          "commit": "59e6f0534bb8a217da39e127a8b58a2824a3471d",
+          "git_path": "runtime/switch/source/partial-mode.h",
+          "sha256": "16786ce949500b745f1c886d4b239c5b9ba69ff5407d94081680960a20b1de24"
+        },
+        {
+          "destination": "/tmp/me1-build/t2389/frozen/tmp/me1-build/t2030/source/runtime/switch/source/lift_terminal_runtime.h",
+          "commit": "59e6f0534bb8a217da39e127a8b58a2824a3471d",
+          "git_path": "runtime/switch/source/lift_terminal_runtime.h",
+          "sha256": "5e8afe1e8dde9a6a9a5506abbb090877068b309275eb1c5b95e346ad5fc8926b"
+        },
+        {
+          "destination": "/tmp/me1-build/t2389/frozen/tmp/me1-build/t2030/source/runtime/switch/source/terminal_record.h",
+          "commit": "59e6f0534bb8a217da39e127a8b58a2824a3471d",
+          "git_path": "runtime/switch/source/terminal_record.h",
+          "sha256": "8904dfadbf8d3220947203fcb29786b50d9e9a01e20eea407dec18a5b1ca5b46"
+        },
+        {
+          "destination": "/tmp/me1-build/t2389/frozen/tmp/me1-build/t2030/source/runtime/switch/source/lift_videocore_invalidate.h",
+          "commit": "59e6f0534bb8a217da39e127a8b58a2824a3471d",
+          "git_path": "runtime/switch/source/lift_videocore_invalidate.h",
+          "sha256": "ce6b5f946faed45573137bec35f2f7aa90d291155c2a59e6a5b1ab22ff92f13c"
+        },
+        {
+          "destination": "/tmp/me1-build/t2389/frozen/tmp/me1-build/t2030/source/runtime/switch/source/lift_diag.h",
+          "commit": "59e6f0534bb8a217da39e127a8b58a2824a3471d",
+          "git_path": "runtime/switch/source/lift_diag.h",
+          "sha256": "c706138a2dff48d5554f5f5f17c99222ebd212bb3aeb6792e4519da3e220aefc"
+        },
+        {
+          "destination": "/tmp/me1-build/t2389/frozen/tmp/me1-build/t2030/source/runtime/switch/source/lift_hle_observer_impl.h",
+          "commit": "59e6f0534bb8a217da39e127a8b58a2824a3471d",
+          "git_path": "runtime/switch/source/lift_hle_observer_impl.h",
+          "sha256": "181cafbcdf8135234b28f740658afd5fed7200a8deeca3f3bcffa661b9fe884a"
+        },
+        {
+          "destination": "/tmp/me1-build/t2389/frozen/tmp/me1-build/t2030/source/runtime/switch/source/lift_hle_observer.h",
+          "commit": "59e6f0534bb8a217da39e127a8b58a2824a3471d",
+          "git_path": "runtime/switch/source/lift_hle_observer.h",
+          "sha256": "0e164bbc40d99f41e0092f3a6d1e5e3f6d63eeac7d6902cea9f6b04ac3e2e56e"
+        },
+        {
+          "destination": "/tmp/me1-build/t2389/frozen/tmp/me1-build/t2030/source/runtime/switch/source/lift_guest_arena.h",
+          "commit": "59e6f0534bb8a217da39e127a8b58a2824a3471d",
+          "git_path": "runtime/switch/source/lift_guest_arena.h",
+          "sha256": "4578bbf0db7907a2262619fa2e4e84969634d596a6c2942edb8059744af60aac"
+        }
+      ],
+      "include_precedence": "Before running, remap recorded -I roots onto staged trees; freeze uncovered header bytes explicitly. Do not mix HEAD headers with historical source implicitly.",
+      "uncovered_headers": [
+        "/mnt/v/masseffect/me1-sw2/out/codex-imports/final/import_map.h"
+      ],
+      "prerequisites": "Recorded compiler flags; restore recorded source blobs, freeze uncovered headers, redirect -o/-MF to /tmp/me1-build/t2389. New receipt required; historical missing header bytes cannot be proved retrospectively."
+    },
+    {
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2039-thor-f1/lift_heap.o",
+      "commands": [
+        [
+          "aarch64-linux-gnu-gcc",
+          "-g",
+          "-O2",
+          "-pthread",
+          "-fshort-wchar",
+          "-DME1_HOST_BENCH",
+          "-I/tmp/me1-build/t2039/source/scripts/t2039",
+          "-I/home/icasula/e2-t1178-hle-thor/runtime/switch/source",
+          "-I/tmp/me1-build/t2039/source/runtime/switch/source",
+          "-I/tmp/me1-build/t2039/source/runtime/switch/savedata",
+          "-I/tmp/me1-build/t2039/source/runtime/bare",
+          "-I/mnt/v/masseffect/me1-sw2/out/codex-imports/final",
+          "-I/mnt/v/masseffect/me1-sw2/out/pd3-gen",
+          "-I/mnt/v/masseffect/me1-sw2/out/lift-gen",
+          "-c",
+          "/tmp/me1-build/t2389/frozen/tmp/me1-build/t2039/source/scripts/t2039/lift_heap.c",
+          "-o",
+          "/tmp/me1-build/t2389/lift_heap.o",
+          "-MMD",
+          "-MF",
+          "/tmp/me1-build/t2389/lift_heap.d"
+        ]
+      ],
+      "materialize_git_blobs": [
+        {
+          "destination": "/tmp/me1-build/t2389/frozen/tmp/me1-build/t2039/source/scripts/t2039/lift_heap.c",
+          "commit": "67a98c2bf0ee30dc7306013f5b7f1731e0fac614",
+          "git_path": "scripts/t2039/lift_heap.c",
+          "sha256": "877dc081a068a12bceee85e4ae5c35794cc3ffd69a8bdbf3006286c1a49b5c84"
+        },
+        {
+          "destination": "/tmp/me1-build/t2389/frozen/tmp/me1-build/t2039/source/runtime/switch/source/lift_hle_route.h",
+          "commit": "67a98c2bf0ee30dc7306013f5b7f1731e0fac614",
+          "git_path": "runtime/switch/source/lift_hle_route.h",
+          "sha256": "f699ecd93061efca61e7387c9ab44348f2083f825ad9352c4acae8c9d428d50c"
+        },
+        {
+          "destination": "/tmp/me1-build/t2389/frozen/tmp/me1-build/t2039/source/runtime/bare/hle_call.h",
+          "commit": "67a98c2bf0ee30dc7306013f5b7f1731e0fac614",
+          "git_path": "runtime/bare/hle_call.h",
+          "sha256": "7dd123f9e75f2830a53a43ec0cd1415922b46399e2624ca54718eaa06e173a6d"
+        },
+        {
+          "destination": "/tmp/me1-build/t2389/frozen/tmp/me1-build/t2039/source/runtime/switch/source/lift_sync.h",
+          "commit": "67a98c2bf0ee30dc7306013f5b7f1731e0fac614",
+          "git_path": "runtime/switch/source/lift_sync.h",
+          "sha256": "c5e2d23b543f8c186edd75a5435942336f47e604195fab8d6c857b95064de3ad"
+        },
+        {
+          "destination": "/tmp/me1-build/t2389/frozen/tmp/me1-build/t2039/source/runtime/switch/source/lift_service_owner.h",
+          "commit": "67a98c2bf0ee30dc7306013f5b7f1731e0fac614",
+          "git_path": "runtime/switch/source/lift_service_owner.h",
+          "sha256": "39322d4d41c9f9a7c6bf97684e42ea1889f3301b42362720fc0069b421804f3d"
+        },
+        {
+          "destination": "/tmp/me1-build/t2389/frozen/tmp/me1-build/t2039/source/runtime/switch/source/lift_wait_graph.h",
+          "commit": "67a98c2bf0ee30dc7306013f5b7f1731e0fac614",
+          "git_path": "runtime/switch/source/lift_wait_graph.h",
+          "sha256": "eb855127c9b1c66cdf77bacd3276e0c4f46c702ddbbe065b2889f5d122284804"
+        },
+        {
+          "destination": "/tmp/me1-build/t2389/frozen/tmp/me1-build/t2039/source/scripts/t2039/lift_guest_arena.h",
+          "commit": "67a98c2bf0ee30dc7306013f5b7f1731e0fac614",
+          "git_path": "scripts/t2039/lift_guest_arena.h",
+          "sha256": "130194f1d238213b30349cd6f1adb9bf50dfc572a257e8befdc5ca76c0661b7a"
+        }
+      ],
+      "include_precedence": "Before running, remap recorded -I roots onto staged trees; freeze uncovered header bytes explicitly. Do not mix HEAD headers with historical source implicitly.",
+      "uncovered_headers": [
+        "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_heap_core.h",
+        "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_sync.h",
+        "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_videocore_invalidate.h"
+      ],
+      "prerequisites": "Recorded compiler flags; restore recorded source blobs, freeze uncovered headers, redirect -o/-MF to /tmp/me1-build/t2389. New receipt required; historical missing header bytes cannot be proved retrospectively."
+    },
+    {
+      "object": "/mnt/v/masseffect/me1-sw2/out/t1937-thor-segv/casefold/lift_hle_platform.o",
+      "commands": [
+        [
+          "aarch64-linux-gnu-gcc",
+          "-pthread",
+          "-O2",
+          "-g",
+          "-Wall",
+          "-Wextra",
+          "-Wno-unused-parameter",
+          "-fshort-wchar",
+          "-DME1_HOST_BENCH",
+          "-I/home/icasula/e2-t1178-hle-thor/runtime/bare",
+          "-Iinclude",
+          "-I/home/icasula/e2-t1178-hle-thor/runtime/switch/source",
+          "-I/mnt/v/masseffect/me1-sw2/out/codex-imports/final",
+          "-I/mnt/v/masseffect/me1-sw2/out/pd3-gen",
+          "-DME1_HOST_REAL_OODLE",
+          "-c",
+          "/tmp/me1-build/t2389/frozen/mnt/v/masseffect/wt-e1-native-compose/scripts/t1937/platform.c",
+          "-o",
+          "/tmp/me1-build/t2389/casefold-lift_hle_platform.o",
+          "-MMD",
+          "-MF",
+          "/tmp/me1-build/t2389/casefold-lift_hle_platform.d"
+        ]
+      ],
+      "materialize_git_blobs": [
+        {
+          "destination": "/tmp/me1-build/t2389/frozen/mnt/v/masseffect/wt-e1-native-compose/scripts/t1937/platform.c",
+          "commit": "8849aa7ff9433546f295a24a27d6a88f1f245e8c",
+          "git_path": "scripts/t1937/platform.c",
+          "sha256": "50ac07dd171fe05256e9a4ea48b24fdfc8fd6acbf7c4817cb10e9ed89baf4c84"
+        },
+        {
+          "destination": "/tmp/me1-build/t2389/frozen/mnt/v/masseffect/wt-e1-native-compose/scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_diag.h",
+          "commit": "8849aa7ff9433546f295a24a27d6a88f1f245e8c",
+          "git_path": "scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_diag.h",
+          "sha256": "c706138a2dff48d5554f5f5f17c99222ebd212bb3aeb6792e4519da3e220aefc"
+        }
+      ],
+      "include_precedence": "Before running, remap recorded -I roots onto staged trees; freeze uncovered header bytes explicitly. Do not mix HEAD headers with historical source implicitly.",
+      "uncovered_headers": [
+        "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_diag.h"
+      ],
+      "prerequisites": "Recorded compiler flags; restore recorded source blobs, freeze uncovered headers, redirect -o/-MF to /tmp/me1-build/t2389. New receipt required; historical missing header bytes cannot be proved retrospectively."
+    },
+    {
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2039-thor-f1/lift_threads.o",
+      "commands": [
+        [
+          "aarch64-linux-gnu-gcc",
+          "-g",
+          "-O2",
+          "-pthread",
+          "-fshort-wchar",
+          "-DME1_HOST_BENCH",
+          "-I/tmp/me1-build/t2039/source/scripts/t2039",
+          "-I/home/icasula/e2-t1178-hle-thor/runtime/switch/source",
+          "-I/tmp/me1-build/t2039/source/runtime/switch/source",
+          "-I/tmp/me1-build/t2039/source/runtime/switch/savedata",
+          "-I/tmp/me1-build/t2039/source/runtime/bare",
+          "-I/mnt/v/masseffect/me1-sw2/out/codex-imports/final",
+          "-I/mnt/v/masseffect/me1-sw2/out/pd3-gen",
+          "-I/mnt/v/masseffect/me1-sw2/out/lift-gen",
+          "-c",
+          "/tmp/me1-build/t2389/frozen/tmp/me1-build/t2039/source/scripts/t2039/lift_threads.c",
+          "-o",
+          "/tmp/me1-build/t2389/lift_threads.o",
+          "-MMD",
+          "-MF",
+          "/tmp/me1-build/t2389/lift_threads.d"
+        ]
+      ],
+      "materialize_git_blobs": [
+        {
+          "destination": "/tmp/me1-build/t2389/frozen/tmp/me1-build/t2039/source/scripts/t2039/lift_threads.c",
+          "commit": "67a98c2bf0ee30dc7306013f5b7f1731e0fac614",
+          "git_path": "scripts/t2039/lift_threads.c",
+          "sha256": "0094c9688fe152bd007005aed373d5ce60c2f9c62a4410880ad66be08b74c3a9"
+        },
+        {
+          "destination": "/tmp/me1-build/t2389/frozen/tmp/me1-build/t2039/source/runtime/bare/guest_context.h",
+          "commit": "67a98c2bf0ee30dc7306013f5b7f1731e0fac614",
+          "git_path": "runtime/bare/guest_context.h",
+          "sha256": "e169e474f36e5912a0b8cc39d838542344ade2e80fb5e92374ee5a6443894270"
+        },
+        {
+          "destination": "/tmp/me1-build/t2389/frozen/tmp/me1-build/t2039/source/runtime/bare/guest_context_abi.h",
+          "commit": "67a98c2bf0ee30dc7306013f5b7f1731e0fac614",
+          "git_path": "runtime/bare/guest_context_abi.h",
+          "sha256": "0cf384106028e72b4c06b0b65e015082295f8e7492ec549593695c8243f89a7c"
+        },
+        {
+          "destination": "/tmp/me1-build/t2389/frozen/tmp/me1-build/t2039/source/scripts/t2039/lift_guest_arena.h",
+          "commit": "67a98c2bf0ee30dc7306013f5b7f1731e0fac614",
+          "git_path": "scripts/t2039/lift_guest_arena.h",
+          "sha256": "130194f1d238213b30349cd6f1adb9bf50dfc572a257e8befdc5ca76c0661b7a"
+        }
+      ],
+      "include_precedence": "Before running, remap recorded -I roots onto staged trees; freeze uncovered header bytes explicitly. Do not mix HEAD headers with historical source implicitly.",
+      "uncovered_headers": [
+        "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_2c0.h",
+        "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_affinity_policy.h",
+        "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_audio_timing.h",
+        "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_diag.h",
+        "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_hle_observer.h",
+        "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_service_owner.h",
+        "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_sync.h",
+        "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_thread_cpu_fmt.h",
+        "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_thread_state.h",
+        "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_wait_graph.h",
+        "/home/icasula/e2-t1178-hle-thor/runtime/switch/source/lift_wait_profile.h"
+      ],
+      "prerequisites": "Recorded compiler flags; restore recorded source blobs, freeze uncovered headers, redirect -o/-MF to /tmp/me1-build/t2389. New receipt required; historical missing header bytes cannot be proved retrospectively."
+    },
+    {
+      "object": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/imports_gen.o",
+      "commands": [
+        [
+          "aarch64-linux-gnu-gcc",
+          "-O2",
+          "-g",
+          "-fshort-wchar",
+          "-DME1_HOST_BENCH",
+          "-I/mnt/v/masseffect/me1-sw2/out/pd3-gen",
+          "-I/mnt/v/masseffect/me1-sw2/out/codex-imports/final",
+          "-c",
+          "/mnt/v/masseffect/me1-sw2/out/pd3-gen/imports_gen.c",
+          "-o",
+          "/tmp/me1-build/t2389/imports_gen.o",
+          "-MMD",
+          "-MF",
+          "/tmp/me1-build/t2389/imports_gen.d"
+        ]
+      ],
+      "materialize_git_blobs": [],
+      "include_precedence": "Before running, remap recorded -I roots onto staged trees; freeze uncovered header bytes explicitly. Do not mix HEAD headers with historical source implicitly.",
+      "uncovered_headers": [],
+      "prerequisites": "Minimal coherent Linux rebuild, NOT recovered original flags or proven same object. Freeze/hash generated source and includes first; use compile_with_receipt. Filelist additionally needs historical filelist.txt and its incbin path."
+    },
+    {
+      "object": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/import_names.o",
+      "commands": [
+        [
+          "aarch64-linux-gnu-gcc",
+          "-O2",
+          "-g",
+          "-fshort-wchar",
+          "-DME1_HOST_BENCH",
+          "-I/mnt/v/masseffect/me1-sw2/out/pd3-gen",
+          "-I/mnt/v/masseffect/me1-sw2/out/codex-imports/final",
+          "-c",
+          "/mnt/v/masseffect/me1-sw2/out/pd3-gen/import_names.c",
+          "-o",
+          "/tmp/me1-build/t2389/import_names.o",
+          "-MMD",
+          "-MF",
+          "/tmp/me1-build/t2389/import_names.d"
+        ]
+      ],
+      "materialize_git_blobs": [],
+      "include_precedence": "Before running, remap recorded -I roots onto staged trees; freeze uncovered header bytes explicitly. Do not mix HEAD headers with historical source implicitly.",
+      "uncovered_headers": [],
+      "prerequisites": "Minimal coherent Linux rebuild, NOT recovered original flags or proven same object. Freeze/hash generated source and includes first; use compile_with_receipt. Filelist additionally needs historical filelist.txt and its incbin path."
+    },
+    {
+      "object": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/import_ids.o",
+      "commands": [
+        [
+          "aarch64-linux-gnu-gcc",
+          "-O2",
+          "-g",
+          "-fshort-wchar",
+          "-DME1_HOST_BENCH",
+          "-I/mnt/v/masseffect/me1-sw2/out/pd3-gen",
+          "-I/mnt/v/masseffect/me1-sw2/out/codex-imports/final",
+          "-c",
+          "/mnt/v/masseffect/me1-sw2/out/pd3-gen/import_ids.c",
+          "-o",
+          "/tmp/me1-build/t2389/import_ids.o",
+          "-MMD",
+          "-MF",
+          "/tmp/me1-build/t2389/import_ids.d"
+        ]
+      ],
+      "materialize_git_blobs": [],
+      "include_precedence": "Before running, remap recorded -I roots onto staged trees; freeze uncovered header bytes explicitly. Do not mix HEAD headers with historical source implicitly.",
+      "uncovered_headers": [],
+      "prerequisites": "Minimal coherent Linux rebuild, NOT recovered original flags or proven same object. Freeze/hash generated source and includes first; use compile_with_receipt. Filelist additionally needs historical filelist.txt and its incbin path."
+    },
+    {
+      "object": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/objects_gen.o",
+      "commands": [
+        [
+          "aarch64-linux-gnu-gcc",
+          "-O2",
+          "-g",
+          "-fshort-wchar",
+          "-DME1_HOST_BENCH",
+          "-I/mnt/v/masseffect/me1-sw2/out/pd3-gen",
+          "-I/mnt/v/masseffect/me1-sw2/out/codex-imports/final",
+          "-c",
+          "/mnt/v/masseffect/me1-sw2/out/pd3-gen/objects_gen.c",
+          "-o",
+          "/tmp/me1-build/t2389/objects_gen.o",
+          "-MMD",
+          "-MF",
+          "/tmp/me1-build/t2389/objects_gen.d"
+        ]
+      ],
+      "materialize_git_blobs": [],
+      "include_precedence": "Before running, remap recorded -I roots onto staged trees; freeze uncovered header bytes explicitly. Do not mix HEAD headers with historical source implicitly.",
+      "uncovered_headers": [],
+      "prerequisites": "Minimal coherent Linux rebuild, NOT recovered original flags or proven same object. Freeze/hash generated source and includes first; use compile_with_receipt. Filelist additionally needs historical filelist.txt and its incbin path."
+    },
+    {
+      "object": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/import_map.o",
+      "commands": [
+        [
+          "aarch64-linux-gnu-gcc",
+          "-O2",
+          "-g",
+          "-fshort-wchar",
+          "-DME1_HOST_BENCH",
+          "-I/mnt/v/masseffect/me1-sw2/out/pd3-gen",
+          "-I/mnt/v/masseffect/me1-sw2/out/codex-imports/final",
+          "-c",
+          "/mnt/v/masseffect/me1-sw2/out/codex-imports/final/import_map.c",
+          "-o",
+          "/tmp/me1-build/t2389/import_map.o",
+          "-MMD",
+          "-MF",
+          "/tmp/me1-build/t2389/import_map.d"
+        ]
+      ],
+      "materialize_git_blobs": [],
+      "include_precedence": "Before running, remap recorded -I roots onto staged trees; freeze uncovered header bytes explicitly. Do not mix HEAD headers with historical source implicitly.",
+      "uncovered_headers": [],
+      "prerequisites": "Minimal coherent Linux rebuild, NOT recovered original flags or proven same object. Freeze/hash generated source and includes first; use compile_with_receipt. Filelist additionally needs historical filelist.txt and its incbin path."
+    },
+    {
+      "object": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/shims_gen.o",
+      "commands": [
+        [
+          "aarch64-linux-gnu-gcc",
+          "-O2",
+          "-g",
+          "-fshort-wchar",
+          "-DME1_HOST_BENCH",
+          "-I/mnt/v/masseffect/me1-sw2/out/pd3-gen",
+          "-I/mnt/v/masseffect/me1-sw2/out/codex-imports/final",
+          "-c",
+          "/mnt/v/masseffect/me1-sw2/out/lift-gen/shims_gen.c",
+          "-o",
+          "/tmp/me1-build/t2389/shims_gen.o",
+          "-MMD",
+          "-MF",
+          "/tmp/me1-build/t2389/shims_gen.d"
+        ]
+      ],
+      "materialize_git_blobs": [],
+      "include_precedence": "Before running, remap recorded -I roots onto staged trees; freeze uncovered header bytes explicitly. Do not mix HEAD headers with historical source implicitly.",
+      "uncovered_headers": [],
+      "prerequisites": "Minimal coherent Linux rebuild, NOT recovered original flags or proven same object. Freeze/hash generated source and includes first; use compile_with_receipt. Filelist additionally needs historical filelist.txt and its incbin path."
+    },
+    {
+      "object": "/mnt/v/masseffect/build/t134-telemetry/build-134-savedata-telemetry-ME1/nro_filelist.o",
+      "commands": [
+        [
+          "aarch64-linux-gnu-gcc",
+          "-O2",
+          "-g",
+          "-fshort-wchar",
+          "-DME1_HOST_BENCH",
+          "-I/mnt/v/masseffect/me1-sw2/out/pd3-gen",
+          "-I/mnt/v/masseffect/me1-sw2/out/codex-imports/final",
+          "-c",
+          "/mnt/v/masseffect/me1-sw2/runtime/switch/source/nro_filelist.S",
+          "-o",
+          "/tmp/me1-build/t2389/nro_filelist.o",
+          "-MMD",
+          "-MF",
+          "/tmp/me1-build/t2389/nro_filelist.d"
+        ]
+      ],
+      "materialize_git_blobs": [],
+      "include_precedence": "Before running, remap recorded -I roots onto staged trees; freeze uncovered header bytes explicitly. Do not mix HEAD headers with historical source implicitly.",
+      "uncovered_headers": [],
+      "prerequisites": "Minimal coherent Linux rebuild, NOT recovered original flags or proven same object. Freeze/hash generated source and includes first; use compile_with_receipt. Filelist additionally needs historical filelist.txt and its incbin path."
+    },
+    {
+      "object": "/mnt/v/masseffect/me1-sw2/out/t1936-thor-savedata/aarch64-linux/libthor_savedata.a",
+      "commands": [
+        [
+          "aarch64-linux-gnu-gcc",
+          "-std=gnu11",
+          "-B/usr/aarch64-linux-gnu/bin/",
+          "-isystem",
+          "/usr/lib/gcc-cross/aarch64-linux-gnu/13/include",
+          "-isystem",
+          "/usr/aarch64-linux-gnu/include",
+          "-O2",
+          "-g",
+          "-pthread",
+          "-I/mnt/v/masseffect/me1-sw2/scripts/t1936/source",
+          "-I/mnt/v/masseffect/me1-sw2/scripts/t1936/source/psf_upstream",
+          "-c",
+          "/mnt/v/masseffect/me1-sw2/scripts/t1936/source/lift_savedata.c",
+          "-o",
+          "/tmp/me1-build/t2389/lift_savedata.o"
+        ],
+        [
+          "/home/icasula/e2-t238-toolchain/usr/bin/aarch64-linux-gnu-g++-13",
+          "-std=c++23",
+          "-B/usr/aarch64-linux-gnu/bin/",
+          "-isystem",
+          "/usr/lib/gcc-cross/aarch64-linux-gnu/13/include",
+          "-isystem",
+          "/usr/aarch64-linux-gnu/include",
+          "-O2",
+          "-g",
+          "-pthread",
+          "-I/mnt/v/masseffect/me1-sw2/scripts/t1936/source",
+          "-I/mnt/v/masseffect/me1-sw2/scripts/t1936/source/psf_upstream",
+          "-c",
+          "/mnt/v/masseffect/me1-sw2/scripts/t1936/source/lift_savedata_psf.cpp",
+          "-o",
+          "/tmp/me1-build/t2389/lift_savedata_psf.o"
+        ],
+        [
+          "/home/icasula/e2-t238-toolchain/usr/bin/aarch64-linux-gnu-g++-13",
+          "-std=c++23",
+          "-B/usr/aarch64-linux-gnu/bin/",
+          "-isystem",
+          "/usr/lib/gcc-cross/aarch64-linux-gnu/13/include",
+          "-isystem",
+          "/usr/aarch64-linux-gnu/include",
+          "-O2",
+          "-g",
+          "-pthread",
+          "-I/mnt/v/masseffect/me1-sw2/scripts/t1936/source",
+          "-I/mnt/v/masseffect/me1-sw2/scripts/t1936/source/psf_upstream",
+          "-c",
+          "/mnt/v/masseffect/me1-sw2/scripts/t1936/source/psf_upstream/psf.cpp",
+          "-o",
+          "/tmp/me1-build/t2389/psf.o"
+        ],
+        [
+          "aarch64-linux-gnu-ar",
+          "rcs",
+          "/tmp/me1-build/t2389/libthor_savedata.a",
+          "/tmp/me1-build/t2389/lift_savedata.o",
+          "/tmp/me1-build/t2389/lift_savedata_psf.o",
+          "/tmp/me1-build/t2389/psf.o"
+        ],
+        [
+          "aarch64-linux-gnu-gcc",
+          "-O1",
+          "-g",
+          "-pthread",
+          "-I/mnt/v/masseffect/me1-sw2/scripts/t1936/source",
+          "-c",
+          "/mnt/v/masseffect/me1-sw2/scripts/t1936/source/check.c",
+          "-o",
+          "/tmp/me1-build/t2389/aarch64-linux-check.o"
+        ]
+      ],
+      "materialize_git_blobs": [],
+      "include_precedence": "Before running, remap recorded -I roots onto staged trees; freeze uncovered header bytes explicitly. Do not mix HEAD headers with historical source implicitly.",
+      "uncovered_headers": [],
+      "prerequisites": "Freeze source tree 47e50ed21771c0bba52c7404a18b0788481a4262; redirect outputs to /tmp/me1-build/t2389; wrap each of three compilations with receipts and hash archive members."
+    }
+  ]
+}
