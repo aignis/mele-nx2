@@ -447,7 +447,7 @@ def cmd_get(args, connection=None):
             if '/' in args.build or args.build in ('.', '..'):
                 raise ValueError("Invalid build")
             remote = posixpath.join(remote, args.build)
-            sessions = [dict(name=args.session, directory=True)] if args.session else directory_entries(ftp, remote)
+            sessions = [dict(name=r, directory=True) for r in args.selected_sessions] if getattr(args, 'selected_sessions', None) else ([dict(name=args.session, directory=True)] if args.session else directory_entries(ftp, remote))
             for session in sessions:
                 name = session['name']
                 if not session['directory']:
@@ -1055,6 +1055,8 @@ def cmd_collect_batch(args):
         if not re.fullmatch('[0-9a-f]{32}',b['build']) or not re.fullmatch('[A-Za-z0-9_-]+',b['label']) or b['label'] in seen:
             raise ValueError('Invalid or duplicate build label')
         seen.add(b['label'])
+        if 'runs' in b and (not b['runs'] or len(set(b['runs'])) != len(b['runs']) or any(not re.fullmatch('[0-9a-f]{32}', r) for r in b['runs'])):
+            raise ValueError('runs must contain unique exact 32-hex run IDs')
         if 'nro' in b:
             nro=Path(b['nro'])
             if nro.stat().st_size!=b['bytes'] or sha256_file(nro)!=b['sha256']:
@@ -1064,14 +1066,23 @@ def cmd_collect_batch(args):
                 raise ValueError('Candidate NRO build ID mismatch: '+b['label'])
     try:
         with ftp_connect(args.host,args.port,args.timeout,attempts=1) as ftp:
+            # Discover the entire batch before transferring any file.
+            discovered={}
+            for b in builds:
+                pending=sorted(x['name'] for x in directory_entries(ftp,'/me1/runs/'+b['build']) if x['directory'])
+                selected=b.get('runs',pending)
+                if not selected or not set(selected)<=set(pending):
+                    raise ValueError('Selected runs missing: '+b['label'])
+                discovered[b['label']]=selected
+            receipt['selected_runs']=discovered
             diagnostic_run=spec.get('diagnostic_run')
             if not diagnostic_run:
                 build=spec.get('diagnostic_build',builds[0]['build'])
                 if build not in {b['build'] for b in builds}:raise ValueError('Diagnostic build outside batch')
-                parent='/me1/runs/'+build
-                pending=[x['name'] for x in directory_entries(ftp,parent) if x['directory'] and x['name'] not in ('.','..')]
-                if not pending:raise ValueError('No pending sessions for diagnostic build: '+build)
-                diagnostic_run=posixpath.join(parent,sorted(pending)[-1])
+                b=next(b for b in builds if b['build']==build)
+                diagnostic_run='/me1/runs/'+build+'/'+discovered[b['label']][0]
+            if diagnostic_run not in {'/me1/runs/'+b['build']+'/'+r for b in builds for r in discovered[b['label']]}:
+                raise ValueError('Diagnostic run outside selected batch')
             receipt['diagnostic']=diagnose_path(ftp,diagnostic_run)
             if not receipt['diagnostic']['ready_to_collect']:
                 receipt['error']='Path diagnosis failed; no RETR or archive attempted'
@@ -1080,6 +1091,7 @@ def cmd_collect_batch(args):
             for b in builds:
                 local=output/b['label']
                 child=build_parser().parse_args(['get','/me1/runs',str(local),'--build',b['build']])
+                child.selected_sessions=discovered[b['label']]
                 rc=cmd_get(child,connection=ftp)
                 manifest=local/'manifest.sha256.json';col=json.loads(manifest.read_text())
                 record=dict(build=b['build'],label=b['label'],manifest=str(manifest),complete=False)
