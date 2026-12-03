@@ -1,0 +1,125 @@
+{
+  "task": "T2756",
+  "candidate": "t2715",
+  "status": "ELIGIBLE_DIAGNOSTIC_DELIVERY",
+  "nro": "/mnt/v/masseffect/me1-sw2/out/t2753/t2715/T2745-t2715.nro",
+  "sha256": "dbb813ab6d29c188c7fce5ed1c71a89c0f2ce8762e84802090138025d9af3346",
+  "bytes": 9560120,
+  "integration_commit": "fe3a60dc2a66955ff63d8307f400b44ffececc4c",
+  "compiled_source_commit": "805f0fcd91ca9c4cc2539c0ab41f687b493ee0b4",
+  "compiled_source_commit_is_integration_ancestor": true,
+  "all_compiled_source_header_blobs_identical_to_integration": [
+    {
+      "path": "scripts/t2715/source/main.cpp",
+      "sha256": "2f602503983c761d7cb236ba9c7420126d1335f5200664e0b4544f9835e5d55e"
+    },
+    {
+      "path": "scripts/t2715/source/workflow.h",
+      "sha256": "3d4a8476e2b833d0acaa68b7da59571d1f8bf1d3049f4e34e65afe1b90cb4909"
+    },
+    {
+      "path": "scripts/t2715/source/drv0.cpp",
+      "sha256": "2c397e2d398387e690fa721907b639e511f9cb62c3392c79541dcf92377335fd"
+    },
+    {
+      "path": "scripts/t2715/source/workflow.h",
+      "sha256": "3d4a8476e2b833d0acaa68b7da59571d1f8bf1d3049f4e34e65afe1b90cb4909"
+    },
+    {
+      "path": "scripts/t2715/source/submit_lifetime.h",
+      "sha256": "d80c0b148d816dbc1f414f104cc4173cf1403ed7b27cb80d8694fade5d93630d"
+    },
+    {
+      "path": "scripts/t2715/source/va_range.h",
+      "sha256": "36d917d32d194ef3f01cee312ca2fa02196e10638f5807eb2dea7d110bd6c54f"
+    }
+  ],
+  "recipe": "ME1_DELIVERY_TASK=t2753 ME1_PROBE_INPUT_ROOT=t2753/objects python3 scripts/t2745/compose.py probes; full targeted build: python3 scripts/t2753/build.py",
+  "gates": {
+    "run_link": "PASS",
+    "check_nro": "PASS",
+    "qemu": {
+      "mode": "qemu",
+      "command": [
+        "clang++-19",
+        "--target=aarch64-linux-gnu",
+        "-std=c++20",
+        "-stdlib=libc++",
+        "-nostdlib++",
+        "-static",
+        "-O1",
+        "-g",
+        "-I/mnt/v/masseffect/me1-sw2/out/t2753/source/scripts/t2715/source",
+        "/mnt/v/masseffect/me1-sw2/out/t2753/source/scripts/t2753/test.cpp",
+        "-o",
+        "/tmp/me1-build/t2753/t2715-qemu"
+      ],
+      "run": [
+        "qemu-aarch64-static",
+        "-cpu",
+        "max",
+        "/tmp/me1-build/t2753/t2715-qemu"
+      ],
+      "rc": 0,
+      "cases": 8
+    },
+    "isa": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2753/isa/t2715/receipt.json",
+      "sha256": "f0d0982e100d39a8f117197b3c1153b7ab9dd1a9bfd0e103cd59c32d69ec41c2"
+    },
+    "review": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2753/review.json",
+      "sha256": "d360cbca79496e5deec0c222b2a5c65c1b7c1e279286c2602ecada317646af8d",
+      "author": "Codex child /root/t2745_review; local independent reviewer",
+      "scope": "Only T2753 lifetime corrections; existing full external T2751 review retained; no repeated complete review"
+    }
+  },
+  "loads": {
+    "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/pic/crti.o": "e9d32b155bcf5eaec12ffbe438f473652dc735b59b74253b9b0507f8707d4403",
+    "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/pic/crtbegin.o": "33a17aed6673d6ee83ff7a89632a60984eb43bad065b114ebcf911b6376870c4",
+    "/mnt/v/masseffect/me1-sw2/out/t2753/objects/t2715/drv0.o": "f271290c88f6876f5761ad5c0f8ddf81b906e11bce9837e50676e76bff664b24",
+    "/mnt/v/masseffect/me1-sw2/out/t2753/objects/t2715/main.o": "21a8bb389ae763cf30919227d35aa6f38e1da3854d856c7e86f0774f27ba7838",
+    "/mnt/v/masseffect/me1-sw2/out/t1417-unwinder-nosve/libgcc.a": "8c0b9ef883abc9db134c03b50573abf2d509edc93b325978717736dcc087f8d0",
+    "/opt/devkitpro/portlibs/switch2/lib/libkaihen.a": "de434c67f306392d9c08c9f5ecc9702f170c675109671bcd2a10141f45658df6",
+    "/opt/devkitpro/portlibs/switch2/lib/kaihen-jit.o": "b54b73a12186af9e3d845f9ec5089e59e5af6a13204fb226aff7aace70bb2062",
+    "/mnt/v/masseffect/me1-sw2/out/t2602/driver/lib/libouncevk.a": "64c0ef323fe74891ebea55cf615b26b470466bf5e2bde23a1b0bb99abbb95568",
+    "/opt/devkitpro/libounce/lib/libnx.a": "371e42ce7ddf34169b86adc52180fe08c7c1727e2f462008c51963296e36a1d4",
+    "/opt/devkitpro/libounce/lib/libounce.a": "d61f7706841512fef961010114b56d226a0ac2d2a6c12287d2d65ddee929bd71",
+    "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libstdc++.a": "6e1841249b7dad3b0b9a290c33dadfe58befbe41dda8a95cb32f4d84bf11a359",
+    "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libm.a": "e9d2e4ae3376222d8cac21f6f5143481e4ef5b58f51ba48c6d4b24b9e2c7bad7",
+    "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/pic/libgcc.a": "0e3e6fcb85dc96548fc6421f0b756c7b55776c360300e83795e6280b3475f2db",
+    "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libg.a": "9bf41282aadf7957fe18b8c1fc71394bf255fca6175c8b449fd3f23ff387a362",
+    "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libc.a": "9bf41282aadf7957fe18b8c1fc71394bf255fca6175c8b449fd3f23ff387a362",
+    "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libsysbase.a": "6e616a27169f07402bfd1a2df0693778b248c84597d1220a912b3a21f91f8026",
+    "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/pic/crtend.o": "42ed838c1903a6fc72e7b5adc9c4dc6234bdc327364f51369dd1774f3cc16314",
+    "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/pic/crtn.o": "7a5bf17e62e16e86b67b465b906ed3ae4b8ef9bcaa89c3d9e53cdc26d32fad07"
+  },
+  "inherited_unchanged_vs_previously_audited_probe": {
+    "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/pic/crti.o": "e9d32b155bcf5eaec12ffbe438f473652dc735b59b74253b9b0507f8707d4403",
+    "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/pic/crtbegin.o": "33a17aed6673d6ee83ff7a89632a60984eb43bad065b114ebcf911b6376870c4",
+    "/mnt/v/masseffect/me1-sw2/out/t1417-unwinder-nosve/libgcc.a": "8c0b9ef883abc9db134c03b50573abf2d509edc93b325978717736dcc087f8d0",
+    "/opt/devkitpro/portlibs/switch2/lib/libkaihen.a": "de434c67f306392d9c08c9f5ecc9702f170c675109671bcd2a10141f45658df6",
+    "/opt/devkitpro/portlibs/switch2/lib/kaihen-jit.o": "b54b73a12186af9e3d845f9ec5089e59e5af6a13204fb226aff7aace70bb2062",
+    "/mnt/v/masseffect/me1-sw2/out/t2602/driver/lib/libouncevk.a": "64c0ef323fe74891ebea55cf615b26b470466bf5e2bde23a1b0bb99abbb95568",
+    "/opt/devkitpro/libounce/lib/libnx.a": "371e42ce7ddf34169b86adc52180fe08c7c1727e2f462008c51963296e36a1d4",
+    "/opt/devkitpro/libounce/lib/libounce.a": "d61f7706841512fef961010114b56d226a0ac2d2a6c12287d2d65ddee929bd71",
+    "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libstdc++.a": "6e1841249b7dad3b0b9a290c33dadfe58befbe41dda8a95cb32f4d84bf11a359",
+    "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libm.a": "e9d2e4ae3376222d8cac21f6f5143481e4ef5b58f51ba48c6d4b24b9e2c7bad7",
+    "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/pic/libgcc.a": "0e3e6fcb85dc96548fc6421f0b756c7b55776c360300e83795e6280b3475f2db",
+    "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libg.a": "9bf41282aadf7957fe18b8c1fc71394bf255fca6175c8b449fd3f23ff387a362",
+    "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libc.a": "9bf41282aadf7957fe18b8c1fc71394bf255fca6175c8b449fd3f23ff387a362",
+    "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/../../../../aarch64-none-elf/lib/pic/libsysbase.a": "6e616a27169f07402bfd1a2df0693778b248c84597d1220a912b3a21f91f8026",
+    "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/pic/crtend.o": "42ed838c1903a6fc72e7b5adc9c4dc6234bdc327364f51369dd1774f3cc16314",
+    "/opt/devkitpro/devkitA64/lib/gcc/aarch64-none-elf/15.2.0/pic/crtn.o": "7a5bf17e62e16e86b67b465b906ed3ae4b8ef9bcaa89c3d9e53cdc26d32fad07"
+  },
+  "new_objects": [
+    "/mnt/v/masseffect/me1-sw2/out/t2753/objects/t2715/drv0.o",
+    "/mnt/v/masseffect/me1-sw2/out/t2753/objects/t2715/main.o"
+  ],
+  "supersedes_blocked_old_nro": true,
+  "limits": [
+    "PARTIAL_DIAGNOSTIC inherited source-to-object provenance, no global provenance PASS",
+    "No physical compatibility or performance claim",
+    "No FTP; E4 authorized uploader"
+  ]
+}
