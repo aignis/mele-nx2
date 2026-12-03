@@ -2,12 +2,13 @@
 from pathlib import Path
 import argparse,subprocess,re,json,hashlib,sys
 D=Path(__file__).resolve().parent
+def write(path,text):path.write_text(text,newline='\n')
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def generate(O,source):
  raw=source.read_text(); assert sha(source)=='2b0208d93620e769e6bb9701462592882101d8720ea3fc0431f6a1988032a0bd'
  start=raw.index('_fn_0x1c49380:');end=raw.find('\n.globl ',start);body=raw[start:end if end>=0 else None]
  pcs=[dict(PC=int(p,16),Text=t) for p,t in re.findall(r'// (0x[0-9a-f]+): (.*)',body)]; assert len(pcs)==317
- (O/'original.s').write_text(body);(O/'pcs.json').write_text(json.dumps(pcs))
+ write(O/'original.s',body);write(O/'pcs.json',json.dumps(pcs))
  return body,pcs
 
 def adapt(O):
@@ -52,10 +53,10 @@ def adapt(O):
   if f['carry_flip']:code.append('raw_c=!raw_c;')
  code.append('}')
  result='\n'.join(code)+'\n';result=result.replace('#include <string.h>','#include <string.h>\n#ifdef T2548_COVERAGE\nextern uint64_t coverage[317];\n#define COVER(i) (++coverage[i])\n#else\n#define COVER(i) ((void)0)\n#endif')
- (O/'core.cpp').write_text(result);(O/'contracts.json').write_text(json.dumps(contracts,indent=2))
+ write(O/'core.cpp',result);write(O/'contracts.json',json.dumps(contracts,indent=2))
  # Reuse the full-save T1190 ABI adapter and selector gate, with independent symbols.
  adapter=(D/'t1190/lift_cpp_decode_adapter.S').read_text().replace('lift_cpp_decode_guest_entry','t2548_guest_entry').replace('lift_cpp_decode_604110','t2548_core')
- (O/'adapter.S').write_text(adapter)
+ write(O/'adapter.S',adapter)
  gate="""stp x17,x30,[sp,#-16]!
 adrp x17,t2548_enabled
 ldr w17,[x17,:lo12:t2548_enabled]
@@ -68,7 +69,7 @@ ret
 original_path:
 ldp x17,x30,[sp],#16
 """
- (O/'candidate.s').write_text('_fn_0x1c49380_candidate:\n'+gate+raw.replace('_fn_0x1c49380:','_fn_0x1c49380_original:').replace('L_fn_0x1c49380','L_original'))
+ write(O/'candidate.s','_fn_0x1c49380_candidate:\n'+gate+raw.replace('_fn_0x1c49380:','_fn_0x1c49380_original:').replace('L_fn_0x1c49380','L_original'))
  return rows
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);p.add_argument('--source',type=Path,required=True);a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True);generate(a.out,a.source)
