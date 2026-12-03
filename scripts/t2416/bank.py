@@ -1,4 +1,4 @@
-﻿"""Exact access excerpts: native guest bytes versus F3 ARM; zero precedes gated later cleanup."""
+"""Exact access excerpts: native guest bytes versus F3 ARM; zero precedes gated later cleanup."""
 from pathlib import Path
 import hashlib,json,subprocess,re
 from prepare import prepare,OUT
@@ -8,7 +8,7 @@ for i,row in enumerate(r['sites']):
  name='site%d'%i;protos.append('extern unsigned '+name+'(void*);');reg=re.search(r'ldr (w\d+),',row['ordinary'])[1]
  arm+=['.global '+name,name+':','stp x28,x19,[sp,#-32]!','stp x21,x15,[sp,#16]','mov x28,xzr','mov x16,x0',row['sequence'],'mov w0,'+reg,'ldp x21,x15,[sp,#16]','ldp x28,x19,[sp],#32','ret']
  base='r14' if '[R14+' in row['before'] else ('rbx' if '[RBX+' in row['before'] else 'rdi')
- native+=['.global '+name,name+':','push %rbx','push %r14','push %r15','mov %rdi,%rdx','lea -%d(%%rdi),%%%s'%(row['offset'],base),'.byte '+','.join('0x'+row['guest_hex'][j:j+2] for j in range(0,len(row['guest_hex']),2)),'mov (%rdx),%eax','pop %r15','pop %r14','pop %rbx','ret']
+ native+=['.global '+name,name+':','push %rbx','push %r14','push %r15','mov %rdi,%rdx','lea -%d(%%rdi),%%%s'%(row['offset'],base),'.byte '+','.join('0x'+row['guest_hex'][j:j+2] for j in range(0,len(row['guest_hex']),2)),('mov (%rdx),%eax' if 'CMP' in row['before'].splitlines()[0] else ('mov %r15d,%eax' if 'MOV R15L,' in row['before'] else ('mov %ecx,%eax' if 'MOV ECX,' in row['before'] else 'nop'))),'pop %r15','pop %r14','pop %rbx','ret']
 arm+=['.section .note.GNU-stack,"",%progbits'];native+=['.section .note.GNU-stack,"",@progbits']
 c=r'''
 #include <pthread.h>
