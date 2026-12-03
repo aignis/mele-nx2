@@ -14,6 +14,7 @@ import re
 import io
 import sys
 import time
+from contextlib import nullcontext
 from pathlib import Path
 
 DEFAULT_HOST = os.environ.get("SW2_FTP_HOST", "192.168.1.36")
@@ -431,7 +432,7 @@ def verify_inventory(ftp, remote, files):
         raise ValueError("Remote run changed since collection")
 
 
-def cmd_get(args):
+def cmd_get(args, connection=None):
     remote = norm_remote(args.remote)
     local_dir = Path(args.local_dir)
     local_dir.mkdir(parents=True, exist_ok=True)
@@ -440,7 +441,7 @@ def cmd_get(args):
     metadata = json.loads(Path(args.metadata).read_text()) if args.metadata else {}
     records, selections, archives = [], [], []
     t0 = time.monotonic()
-    with ftp_connect(args.host, args.port, args.timeout) as ftp:
+    with (nullcontext(connection) if connection is not None else ftp_connect(args.host, args.port, args.timeout)) as ftp:
         port = ftp.port
         if args.build:
             if '/' in args.build or args.build in ('.', '..'):
@@ -988,6 +989,133 @@ def cmd_read_batch(args):
     return 0
 
 
+def diagnose_path(ftp, remote):
+    """Capture exact control replies; LIST is the only data-channel operation."""
+    remote = norm_remote(remote)
+    if len(remote.split('/')) != 5 or not remote.startswith('/me1/runs/'):
+        raise ValueError('Diagnosis requires an exact /me1/runs/<build>/<run>')
+    report = dict(remote=remote, trace=[], steps=[], remote_modified=False)
+    send, receive = ftp.putcmd, ftp.getresp
+    def traced_send(command):
+        send(command)  # PacedFTP enforces >=1 s before the actual command.
+        report['trace'].append(dict(command=command, monotonic=time.monotonic()))
+    def traced_receive():
+        try:
+            reply = receive()
+            report['trace'].append(dict(response=reply, monotonic=time.monotonic()))
+            return reply
+        except (OSError, EOFError, ftplib.Error) as exc:
+            report['trace'].append(dict(error=f'{type(exc).__name__}: {exc}', monotonic=time.monotonic()))
+            raise
+    ftp.putcmd, ftp.getresp = traced_send, traced_receive
+    def step(name, operation):
+        row = dict(operation=name);report['steps'].append(row)
+        try:row.update(ok=True, result=operation())
+        except (OSError, EOFError, ftplib.Error, ValueError) as exc:
+            row.update(ok=False, error=f'{type(exc).__name__}: {exc}')
+        return row
+    try:
+        if not step('CWD components', lambda: cwd_components(ftp, remote))['ok']:
+            report['ready_to_collect'] = False
+            return report
+        step('PWD', ftp.pwd)
+        lines=[]
+        row=step('LIST', lambda: ftp.retrlines('LIST', lines.append));row['lines']=lines
+        relative=step('SIZE relative session.partial', lambda: ftp_size(ftp, 'session.partial'))
+        absolute=step('SIZE absolute session.partial', lambda: ftp_size(ftp, remote+'/session.partial'))
+        report['ready_to_collect']=bool(relative['ok'] and absolute['ok'] and relative['result']==absolute['result'])
+        return report
+    finally:
+        ftp.putcmd, ftp.getresp = send, receive
+
+
+def cmd_diagnose_path(args):
+    report=dict(remote=args.remote,ready_to_collect=False,remote_modified=False)
+    try:
+        with ftp_connect(args.host, args.port, args.timeout, attempts=1) as ftp:
+            report=diagnose_path(ftp,args.remote)
+    except (OSError,EOFError,ftplib.Error,ValueError) as exc:
+        report['error']=f'{type(exc).__name__}: {exc}'
+    finally:
+        write_json(args.receipt,report)
+    print(json.dumps(report,indent=2))
+    return 0 if report['ready_to_collect'] else 3
+
+
+def cmd_collect_batch(args):
+    """One connection: diagnose, collect all builds, verify all, then archive."""
+    if not args.finished:
+        raise ValueError('collect-batch requires explicit --finished for all physical tests')
+    spec=json.loads(Path(args.manifest).read_text())
+    output=Path(args.output);output.mkdir(parents=True,exist_ok=False)
+    receipt=dict(complete=False,collections=[],archives=[],remote_modified=False)
+    builds=spec['builds'];seen=set()
+    if not builds:raise ValueError('Batch requires at least one build identity')
+    for b in builds:
+        if not re.fullmatch('[0-9a-f]{32}',b['build']) or not re.fullmatch('[A-Za-z0-9_-]+',b['label']) or b['label'] in seen:
+            raise ValueError('Invalid or duplicate build label')
+        seen.add(b['label'])
+        if 'nro' in b:
+            nro=Path(b['nro'])
+            if nro.stat().st_size!=b['bytes'] or sha256_file(nro)!=b['sha256']:
+                raise ValueError('Candidate NRO identity changed: '+b['label'])
+            with nro.open('rb') as stream:header=stream.read(96)
+            if header[64:80].hex()!=b['build']:
+                raise ValueError('Candidate NRO build ID mismatch: '+b['label'])
+    try:
+        with ftp_connect(args.host,args.port,args.timeout,attempts=1) as ftp:
+            diagnostic_run=spec.get('diagnostic_run')
+            if not diagnostic_run:
+                build=spec.get('diagnostic_build',builds[0]['build'])
+                if build not in {b['build'] for b in builds}:raise ValueError('Diagnostic build outside batch')
+                parent='/me1/runs/'+build
+                pending=[x['name'] for x in directory_entries(ftp,parent) if x['directory'] and x['name'] not in ('.','..')]
+                if not pending:raise ValueError('No pending sessions for diagnostic build: '+build)
+                diagnostic_run=posixpath.join(parent,sorted(pending)[-1])
+            receipt['diagnostic']=diagnose_path(ftp,diagnostic_run)
+            if not receipt['diagnostic']['ready_to_collect']:
+                receipt['error']='Path diagnosis failed; no RETR or archive attempted'
+                return 3
+            sessions=[]
+            for b in builds:
+                local=output/b['label']
+                child=build_parser().parse_args(['get','/me1/runs',str(local),'--build',b['build']])
+                rc=cmd_get(child,connection=ftp)
+                manifest=local/'manifest.sha256.json';col=json.loads(manifest.read_text())
+                record=dict(build=b['build'],label=b['label'],manifest=str(manifest),complete=False)
+                receipt['collections'].append(record)
+                if rc or not col['files'] or not all(f['complete'] and f['verified'] for f in col['files']):
+                    raise ValueError('Collection unverified: '+b['label'])
+                for selected in col['selections']:
+                    if not selected.get('selected'):continue
+                    remote=selected['remote'];run=posixpath.basename(remote)
+                    metadata=local/b['build']/run/'session.partial'
+                    tokens=set(metadata.read_text(errors='replace').split())
+                    if not {'build='+b['build'],'run='+run}<=tokens:
+                        raise ValueError('Session identity mismatch: '+remote)
+                    files=[f for f in col['files'] if f['remote'].startswith(remote+'/')]
+                    for f in files:
+                        p=collection_local_path(manifest,col,f)
+                        if p.stat().st_size!=f['bytes'] or sha256_file(p)!=f['sha256']:
+                            raise ValueError('Local collection changed: '+str(p))
+                    verify_inventory(ftp,remote,files)
+                    sessions.append((remote,files))
+                record['complete']=True
+            # All sessions of all builds passed identity, bytes/hash and inventory.
+            for remote,files in sessions:
+                dest=archive_run(ftp,remote)
+                receipt['archives'].append(dict(source=remote,destination=dest,complete=True))
+                receipt['remote_modified']=True
+                write_json(output/'receipt.json',receipt)
+            receipt['complete']=bool(sessions)
+    except (OSError,EOFError,ftplib.Error,ValueError,KeyError) as exc:
+        receipt['error']=f'{type(exc).__name__}: {exc}'
+    finally:
+        write_json(output/'receipt.json',receipt)
+        print(json.dumps(receipt,indent=2))
+    return 0 if receipt['complete'] else 3
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="sw2_ftp", description="Switch 2 (kaiHEN) FTP CLI (never deletes remote files)")
     p.add_argument("--host", default=DEFAULT_HOST, help=f"FTP host (default: {DEFAULT_HOST})")
@@ -995,6 +1123,13 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--timeout", type=float, default=DEFAULT_TIMEOUT, help=f"Socket/connect timeout seconds (default: {DEFAULT_TIMEOUT})")
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("self-test", help="Run offline regression checks").set_defaults(func=cmd_self_test)
+    p_diag=sub.add_parser('diagnose-path',help='One-connection CWD/PWD/LIST/relative+absolute SIZE; no RETR or mutations')
+    p_diag.add_argument('remote');p_diag.add_argument('--receipt',required=True)
+    p_diag.set_defaults(func=cmd_diagnose_path)
+    p_collect=sub.add_parser('collect-batch',help='Diagnose then collect and identity-verify finished builds before archive, one connection')
+    p_collect.add_argument('manifest');p_collect.add_argument('--output',required=True)
+    p_collect.add_argument('--finished',action='store_true')
+    p_collect.set_defaults(func=cmd_collect_batch)
 
     p_read = sub.add_parser("read-batch", help="Read optional trees, files and SIZE in one connection; never modifies remote")
     p_read.add_argument("--tree", action="append", default=[])
