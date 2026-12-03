@@ -1,10 +1,11 @@
 """Exercise inserted ticket probes in real CP methods, not a provider model."""
 from pathlib import Path
-import subprocess,sys,json,io,tarfile
+import subprocess,sys,json,io,tarfile,re
 R=Path('/mnt/v/masseffect/me1-sw2');O=Path(sys.argv[1]);C=sys.argv[2];H=Path(sys.argv[3]);O.mkdir(parents=True,exist_ok=False);S=O/'source';S.mkdir()
 data=subprocess.check_output(['git','--git-dir='+str(R/'.git'),'archive',C,'runtime','renderer/base133/layers/09/liverpool.cpp','renderer/base133/base/video_core/amdgpu/liverpool.h','scripts/t2004/worker_bank.py'])
 with tarfile.open(fileobj=io.BytesIO(data))as t:t.extractall(S,filter='data')
 script=(S/'scripts/t2004/worker_bank.py').read_text().replace("pathlib.Path('/tmp/me1-build/t2004/worker')",'pathlib.Path('+repr(str(O/'worker'))+')')
+script=re.sub(r'\bfinished\b','worker_finished',script)
 script=script.replace("cpp=r'''", "cpp='#include \\\""+str(S/'runtime/switch/source/t2624_trace.cpp')+"\\\"\\n'+r'''",1)
 script=script.replace("'clang++-19',","'clang++-19','-DLIFT_FLIP_DIAGNOSTIC=1','-DLIFT_RUNTIME_TRACE=0',")
 script=script.replace('int main(){using AmdGpu::Liverpool;','int main(){assert(t2624_trace_arm());auto root=lift_flip_probe_begin(LIFT_FLIP_SUBMIT_BEGIN,1,77);using AmdGpu::Liverpool;')

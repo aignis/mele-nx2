@@ -16,6 +16,7 @@ extern void t2624_trace_stop(void);
 #define SEAL_TIMEOUT UINT64_C(2000000000)
 enum { OFF, ACTIVE, STOPPING, DONE, FAILED };
 static unsigned state,request,stop_request,stop_reason;
+static uint64_t completed_at_stop;static int complete_at_stop;
 void lift_trace_capture_worker_failed(void){__atomic_store_n(&state,FAILED,__ATOMIC_RELEASE);}
 int lift_trace_capture_visible(void){return __atomic_load_n(&state,__ATOMIC_ACQUIRE)!=OFF;}
 static int binfd=-1,jsonfd=-1,io_error,armed,stopped;
@@ -45,7 +46,8 @@ failed:
  __atomic_store_n(&state,FAILED,__ATOMIC_RELEASE);
 }
 static void stop(uint64_t now){
- __atomic_store_n(&stop_reason,t2624_trace_complete()?1:io_error?4:__atomic_load_n(&stop_request,__ATOMIC_ACQUIRE)?3:2,__ATOMIC_RELEASE);
+ completed_at_stop=t2624_trace_frames();complete_at_stop=t2624_trace_complete();
+ __atomic_store_n(&stop_reason,io_error?4:complete_at_stop?1:__atomic_load_n(&stop_request,__ATOMIC_ACQUIRE)?3:2,__ATOMIC_RELEASE);
  t2624_trace_stop();stopped=1;end=t2624_trace_clock();stop_time=now;
  (void)status_ok();memcpy(off,status,sizeof status);__atomic_store_n(&state,STOPPING,__ATOMIC_RELEASE);
 }
@@ -69,7 +71,7 @@ static int verify_binary(void){
 static void finish(void){
  int verified=0;if(!io_error)verified=verify_binary();if(binfd>=0){if(close(binfd))fail(errno);binfd=-1;}
  char a[300],b[300],c[300],d[300],json[3500];words(a,sizeof a,initial);words(b,sizeof b,on);words(c,sizeof c,off);words(d,sizeof d,status);
- int n=snprintf(json,sizeof json,"{\"schema\":2,\"build\":\"%s\",\"run\":\"%s\",\"configuration\":{\"explicit_activation\":true,\"default_off\":true,\"timeout_s\":60,\"runtime_trace\":0,\"isolated_flip_trace\":1,\"native_coverage\":\"event_TIDs_only_no_census\",\"renderer_global_trace\":0,\"isolated_renderer_probes\":1,\"frame_semantics\":\"120 terminal present jobs plus first later submit; not guest frame starts\"},\"status\":%s,\"cursor\":%"PRIu64",\"arm\":%s,\"stop\":%s,\"window\":{\"start_ns\":%"PRIu64",\"end_ns\":%"PRIu64",\"timeout_ns\":%"PRIu64"},\"target_flips\":120,\"completed_flips\":%"PRIu64",\"window_complete\":%s,\"stop_reason\":%u,\"unmapped_or_unstable\":%"PRIu64",\"persistence_verified\":%s,\"persisted_records\":%"PRIu64",\"io_errno\":%d,\"errors\":%s,\"lost\":%"PRIu64",\"binary\":\"flip-trace-120.bin\",\"binary_fnv1a64\":\"%016"PRIx64"\",\"status_history\":[{\"phase\":\"initial\",\"status\":%s},{\"phase\":\"armed\",\"status\":%s},{\"phase\":\"stopped\",\"status\":%s},{\"phase\":\"sealed\",\"status\":%s}]}\n",lift_session_build(),lift_session_run(),d,cursor,armed?"true":"false",stopped?"true":"false",start,end,DURATION,t2624_trace_frames(),t2624_trace_complete()?"true":"false",__atomic_load_n(&stop_reason,__ATOMIC_ACQUIRE),t2624_trace_unmapped(),verified?"true":"false",written,io_error,io_error?"[\"capture_or_persistence_failed\"]":!t2624_trace_complete()?"[\"insufficient_frames_or_next_submit\"]":"[]",status[5],digest,a,b,c,d);
+ int n=snprintf(json,sizeof json,"{\"schema\":2,\"build\":\"%s\",\"run\":\"%s\",\"configuration\":{\"explicit_activation\":true,\"default_off\":true,\"timeout_s\":60,\"runtime_trace\":0,\"isolated_flip_trace\":1,\"native_coverage\":\"event_TIDs_only_no_census\",\"renderer_global_trace\":0,\"isolated_renderer_probes\":1,\"frame_semantics\":\"120 terminal present jobs plus first later submit; not guest frame starts\"},\"status\":%s,\"cursor\":%"PRIu64",\"arm\":%s,\"stop\":%s,\"window\":{\"start_ns\":%"PRIu64",\"end_ns\":%"PRIu64",\"timeout_ns\":%"PRIu64"},\"target_flips\":120,\"completed_flips\":%"PRIu64",\"window_complete\":%s,\"stop_reason\":%u,\"unmapped_or_unstable\":%"PRIu64",\"persistence_verified\":%s,\"persisted_records\":%"PRIu64",\"io_errno\":%d,\"errors\":%s,\"lost\":%"PRIu64",\"binary\":\"flip-trace-120.bin\",\"binary_fnv1a64\":\"%016"PRIx64"\",\"status_history\":[{\"phase\":\"initial\",\"status\":%s},{\"phase\":\"armed\",\"status\":%s},{\"phase\":\"stopped\",\"status\":%s},{\"phase\":\"sealed\",\"status\":%s}]}\n",lift_session_build(),lift_session_run(),d,cursor,armed?"true":"false",stopped?"true":"false",start,end,DURATION,completed_at_stop,complete_at_stop?"true":"false",__atomic_load_n(&stop_reason,__ATOMIC_ACQUIRE),t2624_trace_unmapped(),verified?"true":"false",written,io_error,io_error?"[\"capture_or_persistence_failed\"]":!complete_at_stop?"[\"insufficient_frames_or_next_submit\"]":"[]",status[5],digest,a,b,c,d);
  int metadata_ok=0;
  if(n<=0||(size_t)n>=sizeof json)fail(EOVERFLOW);
  else if(full_write(jsonfd,json,(size_t)n)){if(fsync(jsonfd))fail(errno);else metadata_ok=1;}
@@ -79,7 +81,7 @@ static void finish(void){
  if(metadata_ok && rename(partialpath,jsonpath))fail(errno);
  if(io_error)(void)lift_session_failure("flip_trace120","export_failed",io_error,written*64,-1,0);
  lift_session_log_line(io_error?"FLIP_TRACE120 OFF ERROR export incomplete; see failure record":"FLIP_TRACE120 OFF sealed export written and readback verified");
- __atomic_store_n(&state,(io_error||!t2624_trace_complete())?FAILED:DONE,__ATOMIC_RELEASE);
+ __atomic_store_n(&state,(io_error||!complete_at_stop)?FAILED:DONE,__ATOMIC_RELEASE);
 }
 void lift_trace_capture_step(uint64_t now){
  unsigned s=__atomic_load_n(&state,__ATOMIC_ACQUIRE);
@@ -99,7 +101,7 @@ void lift_trace_capture_step(uint64_t now){
 }
 void lift_trace_capture_action(void){if(__atomic_load_n(&state,__ATOMIC_ACQUIRE)==OFF)__atomic_store_n(&request,1,__ATOMIC_RELEASE);}
 void lift_trace_capture_request_stop(void){__atomic_store_n(&stop_request,1,__ATOMIC_RELEASE);}
-void lift_trace_capture_line(char *out,size_t n){static const char *names[]={"OFF [A] iniciar 120 flips","ON captura 120 flips","OFF sellando","OFF guardado; reiniciar","OFF ERROR/parcial; ver registro"};unsigned s=__atomic_load_n(&state,__ATOMIC_ACQUIRE);snprintf(out,n,"Captura flip %s (%llu/120 motivo=%u)",names[s],(unsigned long long)t2624_trace_frames(),__atomic_load_n(&stop_reason,__ATOMIC_ACQUIRE));}
+void lift_trace_capture_line(char *out,size_t n){static const char *names[]={"OFF [A] iniciar 120 flips","ON captura 120 flips","OFF sellando","OFF guardado; reiniciar","OFF ERROR/parcial; ver registro"};unsigned s=__atomic_load_n(&state,__ATOMIC_ACQUIRE);static const char *reasons[]={"sin inicio","120+envio posterior","tiempo agotado","cierre solicitado","error E/S"};unsigned reason=__atomic_load_n(&stop_reason,__ATOMIC_ACQUIRE);snprintf(out,n,"Captura flip %s (%llu/120 %s)",names[s],(unsigned long long)t2624_trace_frames(),reasons[reason<5?reason:0]);}
 #else
 void lift_trace_capture_worker_failed(void){}
 int lift_trace_capture_visible(void){return 0;}
