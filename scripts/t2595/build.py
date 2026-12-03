@@ -13,11 +13,12 @@ for p in ['/mnt/c', '/mnt/v', '/tmp']:
     assert shutil.disk_usage(p).free > 40 * 1024**3, p
 for p in [S, O, B / 'objects']:
     p.mkdir(parents=True, exist_ok=True)
-commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=W, text=True).strip()
-assert not subprocess.check_output(['git', 'diff', 'HEAD', '--', 'renderer', 'runtime', 'scripts/t2595'], cwd=W)
+G=['git','--git-dir='+str(P/'.git')]
+commit = subprocess.check_output(G+['rev-parse','entrega/2595-f4-22-flip'],text=True).strip()
+assert Path(__file__).read_bytes().replace(b'\r\n',b'\n')==subprocess.check_output(G+['show',commit+':scripts/t2595/build.py'])
 with tarfile.open(fileobj=io.BytesIO(subprocess.check_output([
-        'git', 'archive', commit, 'renderer/base133', 'runtime',
-        'scripts/t1987', 'scripts/t2004', 'scripts/t2512', 'scripts/t2538', 'scripts/t2567'], cwd=W))) as t:
+        *G, 'archive', commit, 'renderer/base133', 'runtime',
+        'scripts/t1987', 'scripts/t2004', 'scripts/t2512', 'scripts/t2538', 'scripts/t2567']))) as t:
     t.extractall(S, filter='data')
 for gp in ['video_core/texture_cache/texture_cache.h', 'video_core/amdgpu/liverpool.h', 'video_core/renderer_vulkan/vk_rasterizer.h']:
     p = S / 'header-overlay' / gp
