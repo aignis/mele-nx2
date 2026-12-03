@@ -1,0 +1,17 @@
+{
+  "root": "/mnt/v/masseffect/me1-sw2",
+  "output": "/mnt/v/masseffect/me1-sw2/out/t2437-f4-final-isa",
+  "elf": "E2_FINAL_PATCHED_ELF",
+  "raw_elf": "E2_FINAL_RAW_ELF",
+  "nro": "E2_FINAL_NRO",
+  "map": "E2_FINAL_MAP",
+  "verification": "E2_FINAL_VERIFICATION_JSON",
+  "check_nro_log": "E2_FINAL_CHECK_NRO_LOG",
+  "link_index": "E2_FINAL_LINK_INDEX_JSON",
+  "prepared_inventory": "/mnt/v/masseffect/me1-sw2/out/t2418-switch-prepared/identity.json",
+  "replacements": [
+    "/mnt/v/masseffect/me1-sw2/out/t2416-io-counter-acquire/replacement-recipe.json",
+    "/mnt/v/masseffect/me1-sw2/out/t2423-audio-order/replacement-recipe.json"
+  ],
+  "dispatch_T2431": "PENDING_REVIEW_AND_TLS_RESOLUTION_ADAPTER"
+}

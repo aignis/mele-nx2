@@ -1,0 +1,42 @@
+{
+  "task": "T2454",
+  "selective_sources": {
+    "04cce506": [
+      "scripts/t2437",
+      "scripts/t2440",
+      "metadata/tasks/T2437",
+      "metadata/tasks/T2440"
+    ],
+    "8e05834d": [
+      "scripts/t2434",
+      "metadata/tasks/T2434"
+    ],
+    "cf8d2f8b": [
+      "scripts/t2417",
+      "metadata/tasks/T2417"
+    ]
+  },
+  "already_present": [
+    {
+      "commit": "ce56d996",
+      "path": "metadata/tasks/T2422/verification.json",
+      "identical_git_blob": true
+    },
+    {
+      "commit": "e4718e09",
+      "path": "metadata/tasks/T2423/verification.json",
+      "identical_git_blob": true
+    },
+    {
+      "commit": "b6b23d9f",
+      "path": "metadata/tasks/T2415/review.json",
+      "identical_git_blob": true
+    },
+    {
+      "commit": "b6b23d9f",
+      "path": "metadata/tasks/T2420/receipt.json",
+      "identical_git_blob": true
+    }
+  ],
+  "validation": "JSON parsed; Python AST parsed; no build, Thor or FTP; only requested scripts/metadata changed"
+}

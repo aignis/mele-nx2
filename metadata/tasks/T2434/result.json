@@ -1,0 +1,839 @@
+{
+  "task": "T2434",
+  "status": "EXPERIMENTAL_ON_STABLE",
+  "utc": "2026-12-03T10:47:04.027456+00:00",
+  "base_commit": "c28bbf1d",
+  "input_commit_T2406": "fde3c203",
+  "measurement_T2417_commit": "cf8d2f8b",
+  "excluded_only": {
+    "pc": "0x8f6ad8",
+    "event": 3
+  },
+  "site_counts": {
+    "1": 456,
+    "2": 680,
+    "3": 678,
+    "5": 5,
+    "4": 1
+  },
+  "new_object_receipts": {
+    "receipts/code_174.o.json": "23c93aaaa8bcf3dbdb8c41671cf53e91493b7d751a87a5c0afa4a8c33437415b",
+    "receipts/witness.json": "6dc880123b179d99984d26c4aa823a4a149fe89d8e9e98a742c736a322b5d1a7"
+  },
+  "retained_hook_objects": 59,
+  "witness_object_identical": true,
+  "qemu_status": "PASS_IDENTICAL_GAME_HOOK_PATH_QEMU",
+  "qemu_runs": 42,
+  "native_status": "PASS_NATIVE_INIT_AND_NEGATIVES",
+  "native_runs": 42,
+  "binary": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t2434/thor-ring-stress.elf",
+    "sha256": "e2a7e9f8c5ec3ae165c0efb2ca21387947c46e36ba850b1295a6e953fc8959ab",
+    "bytes": 168927976
+  },
+  "restoration_probes": 15,
+  "attempt": {
+    "task": "T2328",
+    "status": "PASS_AF_THOR2_MEASURED",
+    "failure": null,
+    "readings": [
+      {
+        "status": "PASS_TYPED_RESTORATION",
+        "pid": 24085,
+        "monotonic": 282770,
+        "world": "0x304c1e10",
+        "base_package": "BIOA_PRO00",
+        "source": "0x2a633e00",
+        "map_field": 1088,
+        "logical_map": "MapNOR01",
+        "controller": "0x2f0963a0",
+        "pawn": "0x2a80cb80",
+        "controller_pawn_offset": 1000,
+        "pawn_controller_offset": 1056,
+        "location_offset": 272,
+        "rotation_offset": 284,
+        "source_transform_offset": 1280,
+        "transform_hex": "0058a2c56b002746d8ed0cc7000000000040000000000000",
+        "property_metadata_checked": true
+      }
+    ],
+    "stable_seconds": 0,
+    "binary": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2434/thor-ring-stress.elf",
+      "sha256": "e2a7e9f8c5ec3ae165c0efb2ca21387947c46e36ba850b1295a6e953fc8959ab",
+      "bytes": 168927976
+    },
+    "reader_sha256": "b12b3f923ab2e13c7d997a23d50fe2050a0476cd6764ca7a416105257fb21554",
+    "remote": "/data/local/tmp/me1-t1943-ebf6915c6a2042df926806f510b03d64",
+    "pid": "24085",
+    "scope": "Same preserved F3 ELF/corpus/runtime; console save working copy; CROSS only. Read-only typed reader, no guest-state writes. Stability of logical map/reciprocal pawn-controller/24-byte restored transform; not graphics or performance."
+  },
+  "ring_lines": [
+    "RING_WITNESS active=1 tid=24085 scope=index0 stress_only=1"
+  ],
+  "ring_samples": [
+    {
+      "label": "stabilization-start",
+      "state": {
+        "calls": 2487419,
+        "enabled": 1,
+        "owner": 0
+      }
+    },
+    {
+      "label": "stabilization-end",
+      "state": {
+        "calls": 11158033,
+        "enabled": 1,
+        "owner": 0
+      }
+    },
+    {
+      "label": "window-1-start",
+      "state": {
+        "calls": 11353324,
+        "enabled": 1,
+        "owner": 24085
+      }
+    },
+    {
+      "label": "window-1-end",
+      "state": {
+        "calls": 28401972,
+        "enabled": 1,
+        "owner": 0
+      }
+    },
+    {
+      "label": "window-2-start",
+      "state": {
+        "calls": 28602320,
+        "enabled": 1,
+        "owner": 0
+      }
+    },
+    {
+      "label": "window-2-end",
+      "state": {
+        "calls": 45724768,
+        "enabled": 1,
+        "owner": 0
+      }
+    },
+    {
+      "label": "window-3-start",
+      "state": {
+        "calls": 45931239,
+        "enabled": 1,
+        "owner": 0
+      }
+    },
+    {
+      "label": "window-3-end",
+      "state": {
+        "calls": 62965177,
+        "enabled": 1,
+        "owner": 0
+      }
+    }
+  ],
+  "summary": {
+    "submitflip_s": {
+      "n": 3,
+      "mean": 27.398679343489764,
+      "sd": 0.08136819433273881,
+      "min": 27.32171758717041,
+      "max": 27.483834080469457,
+      "cv_percent": 0.296978527003612
+    },
+    "cpu_ms_frame": {
+      "main": {
+        "n": 3,
+        "mean": 26.050030789045124,
+        "sd": 0.05480709197267196,
+        "min": 25.986750498800962,
+        "max": 26.08239272393008,
+        "cv_percent": 0.2103916590982307
+      },
+      "draw-submit": {
+        "n": 3,
+        "mean": 28.738298318588814,
+        "sd": 0.09297931215558952,
+        "min": 28.677108697242208,
+        "max": 28.84529355575648,
+        "cv_percent": 0.3235379879658624
+      },
+      "other": {
+        "n": 3,
+        "mean": 35.87701730866732,
+        "sd": 0.42751892465616215,
+        "min": 35.6135856354916,
+        "max": 36.37029260940325,
+        "cv_percent": 1.1916233754272554
+      }
+    },
+    "calls_frame": {
+      "lift_hle_calls": {
+        "n": 3,
+        "mean": null,
+        "sd": null,
+        "min": null,
+        "max": null,
+        "cv_percent": null
+      },
+      "lift_fast_hle_calls": {
+        "n": 3,
+        "mean": null,
+        "sd": null,
+        "min": null,
+        "max": null,
+        "cv_percent": null
+      },
+      "recomp_lookup_calls": {
+        "n": 3,
+        "mean": null,
+        "sd": null,
+        "min": null,
+        "max": null,
+        "cv_percent": null
+      }
+    }
+  },
+  "deltas": {
+    "clean": {
+      "submitflip_percent": 2.106723123981813,
+      "cpu_ms_frame_percent": {
+        "main": 8.548939402830435,
+        "draw-submit": 0.18227087376680995,
+        "other": -13.3508974784748
+      }
+    },
+    "off-measured": {
+      "submitflip_percent": 1.4351887533939456,
+      "cpu_ms_frame_percent": {
+        "main": 5.742254310604489,
+        "draw-submit": 0.14921312089306582,
+        "other": -11.945050640848287
+      }
+    }
+  },
+  "limits": [
+    "Experimental, outstanding corpus I/O corrections: no closure4.2/4.3 or F4 acceptance",
+    "Existing CROSS-only load reaches Normandy and stationary windows; no movement or additional streaming claim",
+    "Game wrap/reuse not separately counted; synthetic bank explicitly covers wrap/reuse and retained T2401 covers lift_sync handoff",
+    "Clean/OFF preserved from T2417; corrected ON excludes one initialization-only disabled hook relative to old OFF; sequential session, no randomized repetition",
+    "ON observer uses relaxed auxiliary atomics/syscalls and changes timing; no safety proof from absent failure",
+    "No NRO, SD or FTP",
+    "59 hook objects retain their original T2406 compile receipts; corpus/runtime provenance limits inherited, no global source-to-object PASS"
+  ],
+  "evidence": {
+    "sites.json": {
+      "bytes": 186672,
+      "sha256": "3a53e5df1dbe9991c61e8d43cdc224e5bce8a5b7a3ebdc567d4c8ba1ea158ac2"
+    },
+    "thor-ring-stress.map": {
+      "bytes": 6898501,
+      "sha256": "fc62dd065c83a722946dd6855a3c5b3bcef95e56b977bdde587632dfd5a57493"
+    },
+    "link.log": {
+      "bytes": 30787,
+      "sha256": "2d88bf511ca160affe24bfc7eae4f1ca9575f9f73de18b7ffe20ccb1ee0ac4a1"
+    },
+    "manifest.json": {
+      "bytes": 439707,
+      "sha256": "a578d2873bc415d659320e986c72b5bc959cfd12ceac4a51c18e712e217b1388"
+    },
+    "witness-bank": {
+      "bytes": 786264,
+      "sha256": "55e32511f0e260f8e4c13074cfee5aead3485e13bad90dd4d31e363d7a175a54"
+    },
+    "bank-None-valid.log": {
+      "bytes": 139,
+      "sha256": "3ddff52e18efcb5a17bac2a775d4a936603a75100334b1e2d9fce40231aabcd8"
+    },
+    "bank-None-init_then_publish.log": {
+      "bytes": 139,
+      "sha256": "2d3164fb06c256e0d70c66df5bea94eb9ee2ef6b7b3bc8c02954d533a1e62186"
+    },
+    "bank-None-unmatched_release.log": {
+      "bytes": 57,
+      "sha256": "b1ef3d656e96585cc08a5705dc9139656a15ce61b45e8bdc8e93840b4c009800"
+    },
+    "bank-None-past_W.log": {
+      "bytes": 57,
+      "sha256": "3d17b36f628cb228449c3fcb55845255a2f4f2596493115fdf6a366c673bf665"
+    },
+    "bank-None-early_reset.log": {
+      "bytes": 57,
+      "sha256": "f1407d1a1c844da133ba4a7fcfaee0f4af2394cc9f8b0c831c499098fdd0c7b9"
+    },
+    "bank-None-live.log": {
+      "bytes": 57,
+      "sha256": "37fe5a7ff262232b6042f99afcc957f680c23edb7103750fc16f4ae5988fa8d3"
+    },
+    "bank-None-unowned.log": {
+      "bytes": 57,
+      "sha256": "2318fa334e3d6105d62fe6b6c4a5ff042ce295c62782fa083545e85fdf866263"
+    },
+    "bank-None-release.log": {
+      "bytes": 57,
+      "sha256": "84e2d92439d1af77befcaabbd5c0463f721da0229bbd9c209e77aec54fdb919f"
+    },
+    "bank-None-range.log": {
+      "bytes": 57,
+      "sha256": "93326b53a2b257fab13dbcef9ffd32c290df10900f5448ff3ee828e92fabc5bc"
+    },
+    "bank-None-reentry.log": {
+      "bytes": 57,
+      "sha256": "807cbdda4815c7bee1ad50981b6b6225c120fcfc68a2cc7ad01df5bbf260a344"
+    },
+    "bank-None-overlap.log": {
+      "bytes": 57,
+      "sha256": "dddcb9995e8e6e8759a9fd6bf668c74a585caed82117dd2dd1ba11be9d079292"
+    },
+    "bank-None-W.log": {
+      "bytes": 57,
+      "sha256": "8b2dcadfbddbb391d763a32a83470eb36e39898a0cb77564e350cff4138c301b"
+    },
+    "bank-None-R.log": {
+      "bytes": 57,
+      "sha256": "b1a40e1afbf6378d81f8e7327743fc8236bdd557aed26173b20c2256a2670a98"
+    },
+    "bank-None-reset.log": {
+      "bytes": 57,
+      "sha256": "04f53887e06479edb486a50af5a324d83a8e20291f9fa48326f403abba0cfd63"
+    },
+    "bank-False-valid.log": {
+      "bytes": 139,
+      "sha256": "11cb976b53056545b41260e5e5fd660d189c3bea75b6e0bbf482d5fb5d57a31b"
+    },
+    "bank-False-init_then_publish.log": {
+      "bytes": 139,
+      "sha256": "e29bee7275108472d9715a2246bd328031e7add66541bc7418d6d368398f94d6"
+    },
+    "bank-False-unmatched_release.log": {
+      "bytes": 57,
+      "sha256": "0c115577e5118a81a9c7575530474d4a5f7cde4b0ee54994b06bd7dad7c642f2"
+    },
+    "bank-False-past_W.log": {
+      "bytes": 57,
+      "sha256": "4e2373a1eae3ce520b07b96455056c0650971acadf39a860c2438ae03e09fa90"
+    },
+    "bank-False-early_reset.log": {
+      "bytes": 57,
+      "sha256": "054316bc2cf0a3990f5cfad259b2668fd9451145572a7866845a11c898a475cf"
+    },
+    "bank-False-live.log": {
+      "bytes": 57,
+      "sha256": "9c28201a4f37840f86995c331fd3064054405cdc8232446302ea2e2bc8257487"
+    },
+    "bank-False-unowned.log": {
+      "bytes": 57,
+      "sha256": "d326fb847e171c45c0c89ae95261cd1aba15c20dafd9f249c58e919db3ba5b12"
+    },
+    "bank-False-release.log": {
+      "bytes": 57,
+      "sha256": "1ad4cf77381fdd2a38aca6b3ca59bd92b78497df3b2a3078395756e602f492a2"
+    },
+    "bank-False-range.log": {
+      "bytes": 57,
+      "sha256": "8ef2367f4e1c35bb30f77dfe65523c3329bc623f634d05b12a10d89283f5216f"
+    },
+    "bank-False-reentry.log": {
+      "bytes": 57,
+      "sha256": "a7162bb761d541cc29916927f0b0efe1c6dd411fe3f07844fe1942243f799e60"
+    },
+    "bank-False-overlap.log": {
+      "bytes": 57,
+      "sha256": "4aa2c099b68677a830616e72c5d43e29d12956f846d0ee92b99b3d41cb72134c"
+    },
+    "bank-False-W.log": {
+      "bytes": 57,
+      "sha256": "17ee03377ab0c0972ab92092ff7458591cafafacc7a94cbcf7ce47dd4f6a7b72"
+    },
+    "bank-False-R.log": {
+      "bytes": 57,
+      "sha256": "7a98d9f842bfb9a3a5b8164f1eeaebe7b0fbb9330b309534ed6442f1700c9726"
+    },
+    "bank-False-reset.log": {
+      "bytes": 57,
+      "sha256": "d9c64187bc44e15735119cea3936ace3672663351ec4b9831ef412649ece811f"
+    },
+    "bank-True-valid.log": {
+      "bytes": 139,
+      "sha256": "ffd266a5eeddbff087e9435301cd9a526a312e545496092e8519f0f0d989bc5c"
+    },
+    "bank-True-init_then_publish.log": {
+      "bytes": 139,
+      "sha256": "f173bd090354eb63dafcc052ea7093e41cdb0d10912d0a06872ef0990a447000"
+    },
+    "bank-True-unmatched_release.log": {
+      "bytes": 224,
+      "sha256": "8ad774e3593e2a26a4e71855db54fe9c5e881984dfefba39c734c51d98ef2390"
+    },
+    "bank-True-past_W.log": {
+      "bytes": 216,
+      "sha256": "dcb857f5f7b4c685854b209aeebf144066c1fe7caae722babc76c1912e11f7a0"
+    },
+    "bank-True-early_reset.log": {
+      "bytes": 215,
+      "sha256": "576acc06bf0ab9a1f327d81ba0c0fd01ba65e8b6777995dad8aaf95fe72866e8"
+    },
+    "bank-True-live.log": {
+      "bytes": 234,
+      "sha256": "2ff02e9d3ea75dab1c27ef6b9821eaa3a3202288d5262d89887ac2fe69c0bdb9"
+    },
+    "bank-True-unowned.log": {
+      "bytes": 231,
+      "sha256": "53d655385b3a9969cec16fe402bba861cdfa9e296513cea7f12b966a5b0850db"
+    },
+    "bank-True-release.log": {
+      "bytes": 224,
+      "sha256": "85d06d7ea9f26c3f5c7709deb87687674dd7ee1387e152e9d16ec99ec0904726"
+    },
+    "bank-True-range.log": {
+      "bytes": 212,
+      "sha256": "215d1324e875ee770df0165bd3a808a9ff084e83bb90918e48a14e79d6296d1f"
+    },
+    "bank-True-reentry.log": {
+      "bytes": 221,
+      "sha256": "c6f9417f7bb5e9d1a7456da070d261fbb1d2f46e7d04957d2844348f66f412f5"
+    },
+    "bank-True-overlap.log": {
+      "bytes": 221,
+      "sha256": "a14105f9f695d76779700c81196b8458e727bcce451b691e21f8a3457bf698f9"
+    },
+    "bank-True-W.log": {
+      "bytes": 234,
+      "sha256": "6e9ae34fa140bee22bc10fd11a31f87d1673c85877b5b407998083ce0b76ed62"
+    },
+    "bank-True-R.log": {
+      "bytes": 215,
+      "sha256": "1d8634118683ec2e63d75c64bcdf5ad31de916cdc995156fd441d61b25979c3a"
+    },
+    "bank-True-reset.log": {
+      "bytes": 215,
+      "sha256": "116beb6ce36fada912f03f978db24178e2fdc934a403bb972a51cc442f219d16"
+    },
+    "bank-results.json": {
+      "bytes": 11908,
+      "sha256": "e7ddd14460bba6ed8ad11af03ee7bf6b9e0d22106ee1c8c1b896831ac81caf72"
+    },
+    "thor-manifest.json": {
+      "bytes": 422430,
+      "sha256": "962509d3ff4de11c56ed5d928b735cb16c88f89cedb4a1087b0c7ee45854385c"
+    },
+    "probe-proof.json": {
+      "bytes": 2803,
+      "sha256": "5615f6fa205089f5a4a54b650c44e4d9fe3021ae7583191841eebaf5107124f2"
+    },
+    "symbols.json": {
+      "bytes": 136,
+      "sha256": "6a8de4b8972764d67f48a43b4fe050a8446d2ba704a2e4cdf020511aa6041a22"
+    },
+    "witness.dis": {
+      "bytes": 7959,
+      "sha256": "9734ccb1c2db910a5fb6fa0e7abb31a4921b77c4a56dfe1a6012ab0130884cae"
+    },
+    "cost.json": {
+      "bytes": 632,
+      "sha256": "df3236e2d8db6a4d41e6663ddde462a93f10d45609b273dbf918158a4860dd41"
+    },
+    "bank-None-valid.log.gz": {
+      "bytes": 144,
+      "sha256": "68e2c97cf68691929b4e52c1f2556ee2e7f19d4e3d0ac1da88cc865a47c00b74"
+    },
+    "bank-None-init_then_publish.log.gz": {
+      "bytes": 145,
+      "sha256": "07d84c9bbce5afabb776b1c33f69b4dcb148f1af79665b79fb68da7cd5baca35"
+    },
+    "bank-None-unmatched_release.log.gz": {
+      "bytes": 77,
+      "sha256": "cb6b6d9d62d4822bb91d18af7ff578bd42de8cf9aeaf5955e1a7e9081405f131"
+    },
+    "bank-None-past_W.log.gz": {
+      "bytes": 77,
+      "sha256": "78d4e9378647d5f59325f77e70f2a8ccbcb8a13bba4558070fcad710f7d21460"
+    },
+    "bank-None-early_reset.log.gz": {
+      "bytes": 77,
+      "sha256": "c7b0a5560447dadc7db81a1665a308c5876f9d702bc93728c6dca61e5004828e"
+    },
+    "bank-None-live.log.gz": {
+      "bytes": 75,
+      "sha256": "52458707d2d3c03fc7dded1935e4130d4f8f27fa00580ea4423bd61576c6ce71"
+    },
+    "bank-None-unowned.log.gz": {
+      "bytes": 77,
+      "sha256": "6570879566be0811651152c14ca77888f34232baff635475f699a58316a23e58"
+    },
+    "bank-None-release.log.gz": {
+      "bytes": 77,
+      "sha256": "3b0a17e6b13f11defe57c57d3cd2a1b667a2c9baf38fc7e4431bd4cb02b1b71b"
+    },
+    "bank-None-range.log.gz": {
+      "bytes": 77,
+      "sha256": "bea87ed6344dd1c3470f5282ee23af5945b6359524ca22f5abb87042bafeac90"
+    },
+    "bank-None-reentry.log.gz": {
+      "bytes": 77,
+      "sha256": "53058aecdefe4d162c628a064a5c63b3f1ea45fe87d20172a10aaa381bc6b37e"
+    },
+    "bank-None-overlap.log.gz": {
+      "bytes": 75,
+      "sha256": "b0ea8938043701522f3c7ad7a077dc485a461f10dd6b3192298d47669013cd3f"
+    },
+    "bank-None-W.log.gz": {
+      "bytes": 77,
+      "sha256": "ec033998e1d15eac29b7a8bd0c544b0f691a23adbef3b44c46521a783e3e8d29"
+    },
+    "bank-None-R.log.gz": {
+      "bytes": 77,
+      "sha256": "bfd037feebfd16705f2dc9ccc3689a10258398f124ea05c17bc68306bf32ae6d"
+    },
+    "bank-None-reset.log.gz": {
+      "bytes": 77,
+      "sha256": "4fa69c381ee3ad11d9b1419c87f1279227c69cae6cca587623c7cb70ca09e8c2"
+    },
+    "bank-False-valid.log.gz": {
+      "bytes": 145,
+      "sha256": "9474c9b7b3c1c72cd0b45f321ebccfbbdd6a5d909b1f6d32da49291f615a86f1"
+    },
+    "bank-False-init_then_publish.log.gz": {
+      "bytes": 144,
+      "sha256": "524a8477a655cf6e6d2f9198c627aef57ffe1df91d67af0b9bc61966a4e0eb01"
+    },
+    "bank-False-unmatched_release.log.gz": {
+      "bytes": 77,
+      "sha256": "11671c333b6dcb38d5c9b32dc733b31b7d9013fc7cd60c81b50e18a9971f5673"
+    },
+    "bank-False-past_W.log.gz": {
+      "bytes": 77,
+      "sha256": "24e5bf29344a0d16f2a5c6acfb1225b04a736a505fe0cd8b95f947f11b27157d"
+    },
+    "bank-False-early_reset.log.gz": {
+      "bytes": 77,
+      "sha256": "38bf565953f38a648e375ce2f6643c3b6161c7e3a6fd6c870cbbf7c0298cfcfb"
+    },
+    "bank-False-live.log.gz": {
+      "bytes": 77,
+      "sha256": "87cc826748a4567f939a170fdd5dd533db8b96d44946e5483aebacc5acbc6f1a"
+    },
+    "bank-False-unowned.log.gz": {
+      "bytes": 77,
+      "sha256": "22f9c749d0a5f68cf2feae49c03f2cd7215238408de0f6ce4e353cd9db1614a1"
+    },
+    "bank-False-release.log.gz": {
+      "bytes": 77,
+      "sha256": "80f446f107d1279f0e292ab06e47ebee8b809c6aa32245e95ace9d19ad2f4408"
+    },
+    "bank-False-range.log.gz": {
+      "bytes": 77,
+      "sha256": "27a953dde04b13681562d4f422103ba8a206eff8fd8709fd723e70cb6f5dde9a"
+    },
+    "bank-False-reentry.log.gz": {
+      "bytes": 77,
+      "sha256": "29e79d40af966299068e44dce73688985a4b61556fa15af83a1986fcbdced7f9"
+    },
+    "bank-False-overlap.log.gz": {
+      "bytes": 77,
+      "sha256": "116a085448918e680051594c809f97c39c0dde919a6efd4568e7567b1b1d0a04"
+    },
+    "bank-False-W.log.gz": {
+      "bytes": 77,
+      "sha256": "e22281d8532837f48eb44d6a76f4497320531ffb5c5075dd8d62da39b6cc1bfb"
+    },
+    "bank-False-R.log.gz": {
+      "bytes": 77,
+      "sha256": "85344d68447cf43c5998fac7259be6de01e6109aa97af864d90bdcb26844134f"
+    },
+    "bank-False-reset.log.gz": {
+      "bytes": 77,
+      "sha256": "3911d5f1e510c14350f018e1183ea0ba35fcc0f33d27a222450600e09bf75d33"
+    },
+    "bank-True-valid.log.gz": {
+      "bytes": 144,
+      "sha256": "d9699d17988e119b9ac8a5c576b4fdfb0ec7acd5270c1923925e6873a4c91889"
+    },
+    "bank-True-init_then_publish.log.gz": {
+      "bytes": 142,
+      "sha256": "ba9dfb52baed4973d27d233a2c0fe9919d26db5bbb9501268e60e5bcf5a8dfbf"
+    },
+    "bank-True-unmatched_release.log.gz": {
+      "bytes": 198,
+      "sha256": "92884a4c4b5bb7faddccd36c866a4deeebe2fd4f3b4583c85c617a9cfb6c0b66"
+    },
+    "bank-True-past_W.log.gz": {
+      "bytes": 196,
+      "sha256": "8afffdfac451cb1c6eb3ae77e3c34d8d526af928e818f581ba634c9dff48a763"
+    },
+    "bank-True-early_reset.log.gz": {
+      "bytes": 191,
+      "sha256": "2207b02e625df85bcf44597a985a6e11a03ae5130010bd795530c13e7d7c8252"
+    },
+    "bank-True-live.log.gz": {
+      "bytes": 210,
+      "sha256": "e11afc8fba67fdb53367a8f61f7258348c79dbd257f19ccdae1eab26e2d3b4fd"
+    },
+    "bank-True-unowned.log.gz": {
+      "bytes": 207,
+      "sha256": "4447d6a0a5891906139188090e84049b583fc078b842abd2e38aadd5c28f7718"
+    },
+    "bank-True-release.log.gz": {
+      "bytes": 199,
+      "sha256": "d19dd2db0c5dafc46455cc2bddd51e3d88925f772669fd5bfb1d6d956ea4b5a5"
+    },
+    "bank-True-range.log.gz": {
+      "bytes": 194,
+      "sha256": "4ff73c513220cb79e6524bc96c215ba0d8bad24abb10f45cc71b7e12f0ec859a"
+    },
+    "bank-True-reentry.log.gz": {
+      "bytes": 197,
+      "sha256": "be3a12888f13f0e1a9135e4c1bd883030611c95306cc273a659b44878fcefd18"
+    },
+    "bank-True-overlap.log.gz": {
+      "bytes": 199,
+      "sha256": "9c422c17e40adf37d009d929a432d797526b9d2115e164d2bab29b489052c7a7"
+    },
+    "bank-True-W.log.gz": {
+      "bytes": 203,
+      "sha256": "8b0171ce2fb23b6c14db89b200fffbf2fbc6d9f85d21548618e1f3596ef6b46f"
+    },
+    "bank-True-R.log.gz": {
+      "bytes": 194,
+      "sha256": "ea1f62efcaed965c3d82106359fc4f88ba94ffe19cbb30bf2b7192cb23a45cc7"
+    },
+    "bank-True-reset.log.gz": {
+      "bytes": 192,
+      "sha256": "11be90deb47e4c01b767e2f6f9a0ba817a8e94f9785b8fcd395ab51c03bd8b68"
+    },
+    "trace-index.json": {
+      "bytes": 10607,
+      "sha256": "79ff52a3ba3e85f2d9e81e1d6c319ae3d7b361cc649fa4e9870fa928cb3b8ace"
+    },
+    "adb.jsonl": {
+      "bytes": 87828,
+      "sha256": "3fd75b0c14525ef4fd880be62cfc9795cd94a8dd175618d23eb4e5941fd8168b"
+    },
+    "native-gates.json": {
+      "bytes": 8498,
+      "sha256": "dafd49b7a09bd54e07c90db07bbdcd674aaacdbe45ab51f3a8ab2ecbb3e79135"
+    },
+    "thor-release.json": {
+      "bytes": 238,
+      "sha256": "74e04ea642c792cf962f8422b4b5a6cfbcb2654d9a649e4bfeaccfb5209ad14b"
+    },
+    "receipts\\code_174.o.json": {
+      "bytes": 3248,
+      "sha256": "23c93aaaa8bcf3dbdb8c41671cf53e91493b7d751a87a5c0afa4a8c33437415b"
+    },
+    "receipts\\witness.json": {
+      "bytes": 1893,
+      "sha256": "6dc880123b179d99984d26c4aa823a4a149fe89d8e9e98a742c736a322b5d1a7"
+    },
+    "game\\thor-manifest.json": {
+      "bytes": 422430,
+      "sha256": "962509d3ff4de11c56ed5d928b735cb16c88f89cedb4a1087b0c7ee45854385c"
+    },
+    "game\\symbols.json": {
+      "bytes": 136,
+      "sha256": "6a8de4b8972764d67f48a43b4fe050a8446d2ba704a2e4cdf020511aa6041a22"
+    },
+    "game\\save-inventory.json": {
+      "bytes": 7324,
+      "sha256": "83324036207e481ec1378d2246a75fe59f2674f8afe62c4d9105f7779cf97234"
+    },
+    "game\\heap-test.json": {
+      "bytes": 5995,
+      "sha256": "e7cfae77b096176179f4608307c68713cfe43d76b9fda308cce7b02898d7e16b"
+    },
+    "game\\task-test.json": {
+      "bytes": 4760,
+      "sha256": "c329ad353a218d177a05bc56b9da5928d78aba8c8944cd7ff5af1ae0af841dc3"
+    },
+    "game\\launch.py": {
+      "bytes": 5689,
+      "sha256": "94b68ad4293ba1a8712ba3b77d8cb1793594e8994c7f9d64c46d07500c6a9e7f"
+    },
+    "game\\run.py": {
+      "bytes": 5050,
+      "sha256": "fc5f667eec3c294a6387dff0637a32bb40761371eaa9933ac663f54f23cca1dc"
+    },
+    "game\\collect.py": {
+      "bytes": 5733,
+      "sha256": "97329a21afb6328658f4ac41065edfea09123926de95c8967ab74970e263ff55"
+    },
+    "game\\semantic-adb.jsonl": {
+      "bytes": 14945,
+      "sha256": "c84a206a9ff2fa35bb1fcf01ecfebf1e5221eebea12ccb5446b48e5ae5801f1f"
+    },
+    "game\\monitor.started": {
+      "bytes": 32,
+      "sha256": "063f547b06792c9d170877ecde929c579bfb872a88f8a74ba6fbb60453240043"
+    },
+    "game\\launch.stdout": {
+      "bytes": 53,
+      "sha256": "725730927b324f54cf9d7c966c1b0b3a83cd138a9c3dd24438a92db94be46a5a"
+    },
+    "game\\launch.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "game\\adb.jsonl": {
+      "bytes": 14516,
+      "sha256": "1ead6d84923188ba1688383e90ada1be866860dfc2663b88b50a201f3f762df4"
+    },
+    "game\\seed-proof.json": {
+      "bytes": 3118,
+      "sha256": "298b44cbf0a8f550ad1b790e95e5e13eab8c28f31d5691fa4140ae82ffdafd2c"
+    },
+    "game\\run.sh": {
+      "bytes": 3633,
+      "sha256": "24776ba49c704a3a44ed88468d10602fccf7265ff677dfc23fc0d92a4926cf18"
+    },
+    "game\\launch-manifest.json": {
+      "bytes": 422430,
+      "sha256": "962509d3ff4de11c56ed5d928b735cb16c88f89cedb4a1087b0c7ee45854385c"
+    },
+    "game\\game-attempt.launched": {
+      "bytes": 60,
+      "sha256": "fffc2cb44364550fd52560e5ff4e3cc9013cfb8cda17455692a70bca4826ce2e"
+    },
+    "game\\readings.jsonl": {
+      "bytes": 998,
+      "sha256": "494514ab07deb7b1a7a173118601985e5b86c5abd2ead1b685b4591a40f35b06"
+    },
+    "game\\snapshots.jsonl": {
+      "bytes": 526455,
+      "sha256": "a5845dfa8d7e54f0297245e115494841cc1b824fc951c865c6d8ae42ace2c1da"
+    },
+    "game\\results.json": {
+      "bytes": 38572,
+      "sha256": "655092f9785ddc5142d1548d8d206630d333f4da036604345a26cdd221f42b95"
+    },
+    "game\\collect.stdout": {
+      "bytes": 86,
+      "sha256": "51b4cac3e3bfb67b54a4acf09c7cb466278f55c908862230f3b9b5593001de9c"
+    },
+    "game\\collect.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "game\\startup-proof.json": {
+      "bytes": 437161,
+      "sha256": "38bd13adf6966129b483926b8fac8dcefd7d6a2b7942316b3b7daaf7f3bf4615"
+    },
+    "game\\device\\runner.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "game\\device\\runner.pid": {
+      "bytes": 6,
+      "sha256": "4b5ff850c99ef775fad75e32b987ade59c519e2aa2a2de9c314209e1d6a74b4f"
+    },
+    "game\\device\\guest.pid": {
+      "bytes": 6,
+      "sha256": "ecd201f35ec38f77ec39f74fd493b4bf055df9cd1eb139938ebb3ea5f685d0de"
+    },
+    "game\\device\\returncode": {
+      "bytes": 4,
+      "sha256": "ca2ebdf97d7469496b1f4b78958f9dc8447efdcb623953fee7b6996b762f6fff"
+    },
+    "game\\device\\stop-reason": {
+      "bytes": 28,
+      "sha256": "dfcccc0c106f151bb36d2cf5ac3157eb6cd1abb9d08ba4dafd059a7bc9ff3697"
+    },
+    "game\\device\\runner.complete": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "game\\device\\start-utc": {
+      "bytes": 29,
+      "sha256": "f39298c3754aa34ac6198ff90f9f0f14b1cb80f1de17020af511b9bf37143c3e"
+    },
+    "game\\device\\end-utc": {
+      "bytes": 29,
+      "sha256": "c49b5ad0ea8ed85cf07a77c84796a1e94ba28e9445efa8912652149a73546655"
+    },
+    "game\\device\\startup.log.gz": {
+      "bytes": 16309983,
+      "sha256": "0bbb4daf4fc27f434e439e2be062e43ad0c6dfdc777244cbf9fe38f10d2526bd"
+    },
+    "game\\device\\application-witness.jsonl": {
+      "bytes": 187255,
+      "sha256": "62b4d8af4a7402566dcb1c0f0de599065cfb15b9b8b05708a8711c03bec6cdba"
+    },
+    "game\\device\\trap-guard.jsonl": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "game\\device\\t1984-state.jsonl": {
+      "bytes": 1737914,
+      "sha256": "e1b02aa16a5bae72327869b85c26ad0cd6a210f839f6212beea0fc52bf7460f5"
+    },
+    "game\\device\\world-witness.jsonl": {
+      "bytes": 651,
+      "sha256": "7f729b03a050b0dfc40cb3fe03e40a3b2e62fc1a85ad4e4dd100146cd7a269d4"
+    },
+    "game\\device\\savedata-after\\268435457\\M1.John00@01\\John00_01.ps4sav": {
+      "bytes": 1054,
+      "sha256": "76b321fd6b0f62715378041982ad5d2541505733a1721e94fb6faedc8d295e99"
+    },
+    "game\\device\\savedata-after\\268435457\\M1.Launcher@Profile\\Launcher_Profile": {
+      "bytes": 122,
+      "sha256": "102f24ff08ebf0eb3c00d567a12bbfd12fcc3b262b1f32a2b71fdee6a696226b"
+    },
+    "game\\device\\savedata-after\\268435457\\M1.John00@AutoSave\\John00_AutoSave.ps4sav": {
+      "bytes": 1051,
+      "sha256": "c99c2468c62a076152210fc7b5fbb77a34dbb32333c66e67438ad15a16f6cb81"
+    },
+    "game\\device\\savedata-after\\268435457\\METR.TrilogyGamerProfile\\TrilogyGamerProfile": {
+      "bytes": 129,
+      "sha256": "c4616b4b1c811cea473e68fb9dd29b4bdb020cf2f813df29aa509780538e1af6"
+    },
+    "game\\device\\savedata-after\\268435457\\M1.GamerProfile\\GamerProfile.ps4sav": {
+      "bytes": 2629,
+      "sha256": "a41d0a512fcd33b9f5a80a3b7bdce3a203566047f61852ae3c9cf3df0f9d3a5e"
+    },
+    "game\\device\\savedata-after\\268435457\\M1.GamerProfile\\sce_sys\\param.sfo": {
+      "bytes": 1596,
+      "sha256": "63e72734a9abeb614eedb2f56d1b079cd57785f89f113f3440c483896c6e8162"
+    },
+    "game\\device\\savedata-after\\268435457\\M1.GamerProfile\\sce_sys\\icon0.png": {
+      "bytes": 52866,
+      "sha256": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa"
+    },
+    "game\\device\\savedata-after\\268435457\\METR.TrilogyGamerProfile\\sce_sys\\param.sfo": {
+      "bytes": 1596,
+      "sha256": "d220f5d3e51d840dc21e725a92493ae1cc640779cdeea464c36b8fc12afd91f6"
+    },
+    "game\\device\\savedata-after\\268435457\\METR.TrilogyGamerProfile\\sce_sys\\icon0.png": {
+      "bytes": 52866,
+      "sha256": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa"
+    },
+    "game\\device\\savedata-after\\268435457\\M1.John00@AutoSave\\sce_sys\\param.sfo": {
+      "bytes": 1596,
+      "sha256": "1f5181e66d64e396b9dea32ecc7bb5f764e530d412ea5ed08fa869c4d5dbdff6"
+    },
+    "game\\device\\savedata-after\\268435457\\M1.John00@AutoSave\\sce_sys\\icon0.png": {
+      "bytes": 52866,
+      "sha256": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa"
+    },
+    "game\\device\\savedata-after\\268435457\\M1.Launcher@Profile\\sce_sys\\param.sfo": {
+      "bytes": 1596,
+      "sha256": "3d6c372b68ca86c99c157410d33d13b76fa209a440847a1bac05e38889df8f7d"
+    },
+    "game\\device\\savedata-after\\268435457\\M1.Launcher@Profile\\sce_sys\\icon0.png": {
+      "bytes": 52866,
+      "sha256": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa"
+    },
+    "game\\device\\savedata-after\\268435457\\M1.John00@01\\sce_sys\\param.sfo": {
+      "bytes": 1596,
+      "sha256": "83463e7aed39152b9fa67b34196897d7f3599c408346125281b2d09e06eba2fd"
+    },
+    "game\\device\\savedata-after\\268435457\\M1.John00@01\\sce_sys\\icon0.png": {
+      "bytes": 52866,
+      "sha256": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa"
+    }
+  }
+}
