@@ -1,0 +1,230 @@
+{
+  "task": "T2759",
+  "status": "BLOCKED_VISIBLE_SELFCHECK",
+  "eligible_for_upload": false,
+  "integration_commit": "cb7b97f1cb120eb4bed08fa48250b618fafd53c2",
+  "nro": "/mnt/v/masseffect/me1-sw2/out/t2745/calibration/T2745-calibration.nro",
+  "artifacts": {
+    "switch.elf": {
+      "sha256": "0fc561307e834eae8800d97f429deb0a95b735b87fa4fd32449f8c5a4fc8739c",
+      "bytes": 231242520
+    },
+    "switch-nx2.elf": {
+      "sha256": "4678a288d5bb5146c56b78c43485d56922f0882964ba9a999af583dd742cba7f",
+      "bytes": 231242520
+    },
+    "T2745-calibration.nro": {
+      "sha256": "cfced23d50a323db7386ac8dda284e95727ea65e601154343a4de74b25a3fab8",
+      "bytes": 122695736
+    }
+  },
+  "integration_blob_bindings": [
+    {
+      "path": "runtime/switch/source/runtime_lift.c",
+      "sha256": "0df7d2eb3de5446aca7e21203a450933179e2fb21be978f99593cf97f42f83ad"
+    },
+    {
+      "path": "runtime/switch/source/partial-mode.h",
+      "sha256": "16786ce949500b745f1c886d4b239c5b9ba69ff5407d94081680960a20b1de24"
+    },
+    {
+      "path": "runtime/switch/source/lift_terminal_runtime.h",
+      "sha256": "5e8afe1e8dde9a6a9a5506abbb090877068b309275eb1c5b95e346ad5fc8926b"
+    },
+    {
+      "path": "runtime/switch/source/terminal_record.h",
+      "sha256": "8904dfadbf8d3220947203fcb29786b50d9e9a01e20eea407dec18a5b1ca5b46"
+    },
+    {
+      "path": "runtime/switch/source/lift_session.h",
+      "sha256": "9cd4de4699b41c0795dd0fffd56ae819701a0d03eb86718390be0bb713307ef1"
+    },
+    {
+      "path": "runtime/switch/profiler/capture.h",
+      "sha256": "b6218d6a9dff9606ae98934b56213ff195a63dadb0e2ddc91136676672519e3e"
+    },
+    {
+      "path": "runtime/switch/profiler/profiler.h",
+      "sha256": "433f49f75941f0c57fe2db619c87eedca1dfdf0a81d2f6fda353eafa0bd7b882"
+    },
+    {
+      "path": "runtime/switch/source/lift_overlay.h",
+      "sha256": "05a0d4f3fafad3d1d831ade5dbbe4170ba086b0e24e54928597f0a4cc1cb0c3b"
+    },
+    {
+      "path": "runtime/switch/source/lift_guest_arena.h",
+      "sha256": "4578bbf0db7907a2262619fa2e4e84969634d596a6c2942edb8059744af60aac"
+    },
+    {
+      "path": "runtime/switch/source/lift_hle_io.h",
+      "sha256": "eaa289c4abf7cd7dd5d5482fc58cd2c3107bcfb6c87b0b2050c09e806932ab0f"
+    },
+    {
+      "path": "runtime/switch/source/lift_rumble.h",
+      "sha256": "cd958e0967dee9daff5dad15fb9bc950b94824a47d941c98f40b76cbbdd26329"
+    },
+    {
+      "path": "runtime/switch/source/lift_exit_chord.h",
+      "sha256": "a3367bc106d43e548edf4a4b054fe011203f17d9a12184aee5e2f6538c391b78"
+    },
+    {
+      "path": "runtime/switch/source/lift_diag.h",
+      "sha256": "c706138a2dff48d5554f5f5f17c99222ebd212bb3aeb6792e4519da3e220aefc"
+    },
+    {
+      "path": "runtime/switch/source/lift_hle_io.c",
+      "sha256": "625a4b3e9271a132ca96093ff93c0db44639d76b65bfa7e1128872ac19dbd26a"
+    },
+    {
+      "path": "runtime/switch/source/lift_hle_io.h",
+      "sha256": "eaa289c4abf7cd7dd5d5482fc58cd2c3107bcfb6c87b0b2050c09e806932ab0f"
+    },
+    {
+      "path": "runtime/switch/source/lift_audio_timing.h",
+      "sha256": "acb211d63c0ba0b0d865521261e5c0fb1337c55401889df5ec2ab87d7945c987"
+    },
+    {
+      "path": "runtime/switch/source/lift_audio_cadence.h",
+      "sha256": "54dbc704bea901742a2fd8ace151f0445c7bd1ca9cacdc96561a6dd0132690d6"
+    },
+    {
+      "path": "runtime/switch/source/lift_rumble.h",
+      "sha256": "cd958e0967dee9daff5dad15fb9bc950b94824a47d941c98f40b76cbbdd26329"
+    },
+    {
+      "path": "runtime/switch/source/lift_sync.h",
+      "sha256": "c5e2d23b543f8c186edd75a5435942336f47e604195fab8d6c857b95064de3ad"
+    },
+    {
+      "path": "runtime/switch/source/lift_service_owner.h",
+      "sha256": "39322d4d41c9f9a7c6bf97684e42ea1889f3301b42362720fc0069b421804f3d"
+    },
+    {
+      "path": "runtime/switch/source/lift_wait_graph.h",
+      "sha256": "eb855127c9b1c66cdf77bacd3276e0c4f46c702ddbbe065b2889f5d122284804"
+    },
+    {
+      "path": "runtime/switch/source/overlay.h",
+      "sha256": "1b516a80169d42a89f2fe4e6795703d22f3dc90650fd1ed4942987993ea46a19"
+    },
+    {
+      "path": "runtime/switch/source/lift_diag.h",
+      "sha256": "c706138a2dff48d5554f5f5f17c99222ebd212bb3aeb6792e4519da3e220aefc"
+    },
+    {
+      "path": "runtime/switch/source/lift_audio_sw2.h",
+      "sha256": "d0f2b9b092c2d93883a7031219d0d16507231bb0f8e17bf627d890ab245b7b6b"
+    },
+    {
+      "path": "runtime/switch/source/lift_audio_diag.h",
+      "sha256": "6b8ea3158ea02cafe4c7b7b1ee02ef626d7df479a3204a6d0458bd91d15d42bd"
+    },
+    {
+      "path": "runtime/switch/source/lift_audio_core.h",
+      "sha256": "d86efc35fcecd642229fd7af70b8586a73971060141a61058bcbd90421f115c7"
+    },
+    {
+      "path": "runtime/switch/source/lift_audio3d.h",
+      "sha256": "dea691c3a45ef0596e6ec3543e72a4ac7c56f7cd99da9d73554d9865f7328f8f"
+    },
+    {
+      "path": "runtime/switch/source/lift_overlay.c",
+      "sha256": "842b9d3421f69dc33365fc9320e055479746a26079bcf9298404b2b5e92d6549"
+    },
+    {
+      "path": "runtime/switch/source/lift_overlay.h",
+      "sha256": "05a0d4f3fafad3d1d831ade5dbbe4170ba086b0e24e54928597f0a4cc1cb0c3b"
+    },
+    {
+      "path": "runtime/switch/source/lift_session.h",
+      "sha256": "9cd4de4699b41c0795dd0fffd56ae819701a0d03eb86718390be0bb713307ef1"
+    },
+    {
+      "path": "runtime/switch/source/lift_calibration.c",
+      "sha256": "288cfbc36735dfcc51e3b3ec6ed0f5258d88f54405676a6fd792a875ab8e1e6e"
+    },
+    {
+      "path": "runtime/switch/source/lift_calibration.h",
+      "sha256": "c0cdb41a4085af5da72c176dfbbcf1b9193bded7371389ce6b15964f8c808b93"
+    },
+    {
+      "path": "runtime/switch/source/lift_calibration_switch.c",
+      "sha256": "423b3059b361e7d3610254efd454d5d76612e5f9e3757f2c1af0d70adf9cfd9e"
+    },
+    {
+      "path": "runtime/switch/source/lift_calibration.h",
+      "sha256": "c0cdb41a4085af5da72c176dfbbcf1b9193bded7371389ce6b15964f8c808b93"
+    },
+    {
+      "path": "runtime/switch/source/lift_session.h",
+      "sha256": "9cd4de4699b41c0795dd0fffd56ae819701a0d03eb86718390be0bb713307ef1"
+    },
+    {
+      "path": "runtime/switch/source/lift_guest_arena.h",
+      "sha256": "4578bbf0db7907a2262619fa2e4e84969634d596a6c2942edb8059744af60aac"
+    }
+  ],
+  "gates": {
+    "link": "PASS",
+    "check_nro": "PASS",
+    "qemu": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2745/qemu/receipt.json",
+      "sha256": "a9bfca308182ad1be6b4f67c3122eb4c78f47f67b94f729434b8f7584e77e75d",
+      "reused": true
+    },
+    "isa": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2745/isa/calibration/receipt.json",
+      "sha256": "9a58096a737ef088049a02d8e5d9a93e58b90ce2c175505c4a36297c99ef48ab",
+      "reused": true
+    },
+    "review": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2745/review.json",
+      "sha256": "183d0ceb8108a34234724198269781c8179072145b431943c6ae26c247bde471",
+      "author": "Codex child /root/t2745_review",
+      "scope": "Existing T2745 source/input composition review; not external T2751. No repeated review; visible self-check gap found by T2759 overrides upload eligibility."
+    }
+  },
+  "blocker": {
+    "code": "BLOCKED_VISIBLE_SELFCHECK",
+    "rule": "Permanent #761 visible and functional self-check for measurement/instrumentation",
+    "evidence": [
+      "runtime/switch/source/lift_calibration_switch.c:37-40 silently returns for missing/invalid flag or output failure",
+      "runtime/switch/source/lift_calibration_switch.c:53 and110 only call lift_session_log_line",
+      "runtime/switch/source/lift_session.c:138-144 writes emergency/telemetry files only",
+      "runtime/switch/source/lift_overlay.c only invokes marker hook; no calibration status rendering"
+    ],
+    "required": "Expose calibration OFF/active/rejected/captured/IO-error status and reason visibly through existing overlay, retaining final result until user acknowledgement; compile only changed objects, review only correction, incremental ISA/link/check_nro. No physical or repeated bank request."
+  },
+  "recipe": "Existing scripts/t2745/compose.py calibration (or relink-calibration); SHA-preserved existing result reused, no rebuild performed",
+  "usage_and_restoration": {
+    "status": "PREPARED_NOT_AUTHORIZED_TO_UPLOAD_UNTIL_BLOCKER_CLEARED",
+    "backup": [
+      "Preserve exact prior existence/bytes of /me1/calibration.enable and /me1/autobench.cfg, plus console settings; never overwrite saves or guest_image.bin",
+      "Archive configuration backups under persistent run-specific directory using tools/sw2_ftp, with original hashes"
+    ],
+    "activate": [
+      "Remove autobench.cfg from active path by RNFR/RNTO; calibration refuses even an existing disabled file",
+      "Set GFX_DIAG OFF; use accepted Original1920x1080 clocks998/1007/3200 for comparison consistency",
+      "Create /me1/calibration.enable exact UTF-8/ASCII bytes T2717 CALIBRATION ONLY\\n (one LF, no BOM)",
+      "Run calibration NRO from initial menu, load same save without extra camera movement; use existing overlay Marcar tramo once at target point",
+      "Normal exit; collect and verify calibration.jsonl in that run directory and standard run logs; no Owners reproduction or performance gain claimed"
+    ],
+    "restore": [
+      "Archive the temporary calibration.enable with RNFR/RNTO, then restore exact prior flag/config bytes and paths; if originally absent leave absent",
+      "Restore previous diagnostic/settings state and accepted control NRO; verify remote SIZE/hash where supported",
+      "Never activate generated autobench config: converter emits enabled=0 and scene_ready remains null"
+    ],
+    "capture": "calibration.jsonl via lift_session_path in normal run directory",
+    "limits": [
+      "Point signature is not loaded-map/save readiness; source_transform_validated=false; scene_ready=null",
+      "Input capture limited to128 transitions and first marker, explicit origin and monotonic clock",
+      "Future replay additionally requires independent scene readiness and effective delivered-input parity"
+    ]
+  },
+  "cp": {
+    "status": "BLOCKED_SOURCE_OBJECT_ARCHIVE_COHERENCE",
+    "independent": true,
+    "promote": false
+  },
+  "approved_probes_untouched": true
+}
