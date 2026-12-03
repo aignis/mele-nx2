@@ -1,3 +1,4 @@
+extern void lift_calibration_marker(unsigned,uint64_t);
 // SPDX-License-Identifier: MIT
 #include "lift_overlay.h"
 #include <stdio.h>
@@ -265,7 +266,7 @@ uint32_t lift_overlay_runtime_input(uint32_t b,uint64_t now) {
  }
  if(was_open && was_submenu && (selected<4 || selected==8 || selected==9) && (down&(OVERLAY_LEFT|OVERLAY_RIGHT)) && lift_overlay_diagnostic_line) {char newdiag[128]={0};lift_overlay_diagnostic_line(selected,newdiag,sizeof newdiag);lift_overlay_log("OVERLAY CHANGE ts=%llu option=Avanzado_%u old=%s new=%s",(unsigned long long)now,selected,olddiag,newdiag);}
  if(was_open && !was_submenu && selected==5 && (down&OVERLAY_A)) {lift_overlay_log("OVERLAY RESET_DEFAULTS ts=%llu",(unsigned long long)now); runtime_save();}
- if(marker!=g_ui.marker) { char msg[96]; lift_overlay_format_mark(msg,sizeof(msg),g_ui.marker,now); lift_overlay_log("%s",msg); }
+ if(marker!=g_ui.marker) { char msg[96]; lift_overlay_format_mark(msg,sizeof(msg),g_ui.marker,now); lift_overlay_log("%s",msg); lift_calibration_marker(g_ui.marker,now); }
  return out;
 }
 void lift_overlay_note_disk_read(size_t bytes) { if(bytes) __atomic_fetch_add(&g_io_bytes,bytes,__ATOMIC_RELAXED); }

@@ -1,3 +1,4 @@
+extern void lift_calibration_delivered(const void *, int);
 /* SPDX-License-Identifier: GPL-2.0-or-later
  * See lift_hle_io.h for provenance (shadPS4 semantics) and the verification caveat. */
 #include "lift_hle_io.h"
@@ -385,6 +386,7 @@ static uint64_t pad_call(const char *name, const uint64_t *a, uint8_t *guest, ui
         if (ime.status == IME_NONE && (__atomic_load_n(&g_exit_state, __ATOMIC_RELAXED) & EXIT_WAIT_RELEASE))
             s.buttons &= ~ME1_PAD_OPTIONS;
         fill_pad_data(guest + rsi, &s, connected, now_us());
+        lift_calibration_delivered(guest + rsi, g_time_us == NULL);
         if (pending) {
             ime.pad_pending &= ~pending;
             lift_incident_note(LIFT_IME_PAD, ime.dialog, pending | ((uint32_t)!!connected << 2),

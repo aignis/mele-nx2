@@ -1,3 +1,4 @@
+extern void lift_calibration_init(void);
 #include "partial-mode.h"
 #include "lift_terminal_runtime.h"
 #include "lift_session.h"
@@ -396,6 +397,7 @@ int main(void) {
         if(!lift_partial_start_linked())lift_partial_park();
 #endif
         static Thread t;
+        lift_calibration_init();
         mark("LIFT_THREAD_CREATE_BEGIN");
         Result tr = threadCreate(&t, runtime_thread, NULL, NULL, RUNTIME_STACK, 0x2E, -2);
         markf("LIFT_THREAD_CREATE rc=0x%lx", (long)tr, 0);
