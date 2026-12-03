@@ -1,4 +1,4 @@
-﻿"""Local CP delivery preflight. Never connects or promotes a pending receipt."""
+"""Local CP delivery preflight. Never connects or promotes a pending receipt."""
 import hashlib,json,subprocess
 from pathlib import Path
 P=Path('V:/masseffect/me1-sw2');O=P/'out/t2776'
@@ -9,7 +9,7 @@ for gate in ('qemu','isa'):
 blocked=[]
 if not r.get('eligible_for_upload'):blocked.append('metadata/tasks/T2775/receipt.json eligible_for_upload=false; status='+r['status']+'; final receipt must bind existing T2774 review and declare eligibility')
 blocked.append('T2775 configuration.activation_steps requires calibration.enable/autobench inactive; calibration.enable currently ACTIVE from T2770. E2 must reconcile requirement with calibration-symbol isolation or prescribe reversible run sequencing before activation.')
-report=dict(task='T2776',status='BLOCKED_NO_REMOTE_CONNECTION',receipt_sha256=hashlib.sha256(raw).hexdigest(),integration_at_check=subprocess.check_output(['git','rev-parse','integration/me1'],cwd=P).decode().strip(),nro_sha256=hashlib.sha256(p.read_bytes()).hexdigest(),bytes=p.stat().st_size,blocked=blocked,remote_modified=False,banks_repeated=False)
+report=dict(task='T2776',status='UPLOAD_APPROVED_ACTIVATION_BLOCKED' if r.get('eligible_for_upload') else 'BLOCKED_NO_REMOTE_CONNECTION',receipt_sha256=hashlib.sha256(raw).hexdigest(),integration_at_check=subprocess.check_output(['git','rev-parse','integration/me1'],cwd=P).decode().strip(),nro_sha256=hashlib.sha256(p.read_bytes()).hexdigest(),bytes=p.stat().st_size,blocked=blocked,remote_modified=False,banks_repeated=False)
 (O/'preflight.json').write_text(json.dumps(report,indent=2)+'\n')
 s=Path('V:/masseffect/me1-sw2/out/t2749/session.json');j=json.loads(s.read_text());j['cp_candidate']=report;j['pending_candidates']=[dict(candidate='CP T2760 final',eligible=False,evidence='out/t2776/preflight.json',blocked=blocked)];s.write_text(json.dumps(j,indent=2)+'\n')
 print('BLOCKED',*blocked,sep='\n')
