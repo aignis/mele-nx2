@@ -1,0 +1,38 @@
+{
+  "task": "T2536",
+  "parent_task": "T2535",
+  "status": "PARTIAL_DIRECT_OBSERVER_NOT_R0",
+  "base": "506238816c9fae32768354fa0b1a5591f562cff0",
+  "banks": "out/t2536/banks.json",
+  "inherited": {
+    "patch": "out/t2536/t2528-inherited.patch",
+    "sha256": "22c057e03788be0f523b98fd53d5be55a9693f3948a712c362a53ff989e17c19",
+    "disposition": "Preserved verbatim outside sources. Platform queue additions superseded by bridge recipe; not included in F4 candidate."
+  },
+  "default_off": true,
+  "production_serializer": false,
+  "cp_owners_independent": true,
+  "source_hashes": {
+    "runtime/switch/source/lift_videocore_bridge.c": "f22c37e6b20acae47e1b7e8613985905427bbc0efa638c1dceaa8cbc405df356",
+    "runtime/switch/source/lift_videocore_bridge.h": "ab9af06f4a3cfb007bf1790156f61eb05c71d9cc068b3c501426b7ec2bca8e6c",
+    "renderer/replay/me1_replay.cpp": "2747cb3151d529e6bd5fc5745875eaaefa9906827b9554777a996398b0b15a15",
+    "scripts/t2536/bridge_bank.c": "83030e4d78375a5426abbbca83ff132f078fc49ff0e820ab127523748b3a1c35",
+    "scripts/t2536/test.py": "1268171727d3e7753c63ae97ea00f2892b211dbe3bfdcb10745786c23579c740"
+  },
+  "delivered": [
+    "Synchronous typed immutable observer snapshot per submit/sequence/pair index, separately allocated and freed from CP owner",
+    "Observation error sticky across callback/allocation/admission failure; does not fail CP admission for observer-only failures",
+    "Cancellation/removal serialized with bridge lock; shutdown cancels active observer",
+    "Replay rejects any truncated last range and address overflow"
+  ],
+  "missing": [
+    "Production temporal serializer and durable partial/canonical publication",
+    "IB/resource versioned snapshots and memory/invalidation/flip timeline with coverage guarantees",
+    "Actual backend/CP consumption test for reused IB/resources",
+    "Physical F4 capture/provenance, F4 PASS and F4-22 liverpool.cpp:308 abort reproduction"
+  ],
+  "finding": "ME1FRAME v1 has global address ranges for all submits, incapable of representing reused-resource A/B versions; GuestImage::load zero-fills uncaptured pages. Neither path establishes complete real PM4 replay.",
+  "no_nro": true,
+  "no_ftp": true,
+  "acceptance": false
+}

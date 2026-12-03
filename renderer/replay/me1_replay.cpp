@@ -290,14 +290,10 @@ struct Capture {
             const uint64_t guest = u64(rh, 0);
             uint64_t size = u64(rh, 8);
             off += 16;
-            if (size > file_size - off) {
-                // The semihosting write of a >2 GiB range can be cut short; keep the part that
-                // was written (last range only) so the replay still works.
-                if (i + 1 != nrange) throw std::runtime_error("truncated range data");
-                std::cerr << "warning: last capture range truncated: " << (file_size - off)
-                          << " of " << size << " bytes present" << std::endl;
-                size = file_size - off;
-            }
+            if (size > file_size - off)
+                throw std::runtime_error("truncated range data (partial captures are not replayable)");
+            if (guest > UINT64_MAX - size)
+                throw std::runtime_error("capture range address overflow");
             ranges.push_back({guest, size, off});
             off += static_cast<size_t>(size);
         }

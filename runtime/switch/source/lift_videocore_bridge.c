@@ -31,6 +31,18 @@ static void bridge_acquire(void) {
 #define LOCK() bridge_acquire()
 #define MAX_SPANS 256u
 #define MAX_FRAME_BYTES (16u*1024u*1024u)
+static LiftVcSubmitObserver observer;
+static void *observer_context;
+static uint64_t observer_sequence;
+static int observer_failed;
+void lift_vc_bridge_observe(LiftVcSubmitObserver sink, void *context) {
+    LOCK(); observer=sink; observer_context=context;
+    if (sink) { observer_sequence=0; observer_failed=0; }
+    UNLOCK();
+}
+int lift_vc_bridge_observation_failed(void) {
+    LOCK(); int failed=observer_failed; UNLOCK(); return failed;
+}
 static int started;
 int lift_vc_active;
 int lift_vc_bridge_start(void *window, uint32_t width, uint32_t height, void *guest, size_t guest_size) {
@@ -55,12 +67,15 @@ static int submit_locked(const LiftVcSpan *dcb, uint32_t nd, const LiftVcSpan *c
 }
 int lift_vc_bridge_submit(const LiftVcSpan *dcb, uint32_t nd, const LiftVcSpan *ccb, uint32_t nc, uint32_t index, uint64_t arg) {
     (void)index; (void)arg;
-    LOCK(); int result=submit_locked(dcb,nd,ccb,nc); UNLOCK(); return result;
+    LOCK(); if(observer) observer_failed=1; /* unobserved route */
+    int result=submit_locked(dcb,nd,ccb,nc); UNLOCK(); return result;
 }
 void lift_vc_bridge_stop(void) {
     LOCK();
     if (!started) { UNLOCK(); return; }
     __atomic_store_n(&lift_vc_active,0,__ATOMIC_RELEASE);
+    if(observer) observer_failed=1; /* shutdown cancels an active observer */
+    observer=NULL; observer_context=NULL;
     lift_render_set_sink(NULL,NULL); stage_clear(); lift_vc_shutdown(); started=0; UNLOCK();
 }
 
@@ -116,7 +131,25 @@ static int bridge_capture_words(void *opaque,LiftVcSpan *d,uint32_t nd,LiftVcSpa
         if (!n) continue;
         memcpy(next,span->words,n);span->words=(const uint32_t *)next;next+=n;
     }
-    *owner=block;return 0;
+    *owner=block;
+    if (observer && !observer_failed) {
+        /* The CP owns block. A second allocation belongs only to observation;
+         * reserve/write failures disable capture without changing F4 execution. */
+        LiftVcSpan dd[MAX_SPANS], cc[MAX_SPANS];
+        memcpy(dd,d,nd*sizeof(*d)); memcpy(cc,c,nc*sizeof(*c));
+        unsigned char *copy=malloc(bytes), *cursor=copy;
+        if (!copy) observer_failed=1;
+        else {
+            for (uint32_t i=0;i<nd+nc;++i) {
+                LiftVcSpan *span=i<nd?&dd[i]:&cc[i-nd];
+                size_t n=(size_t)span->dwords*4;
+                if(n){memcpy(cursor,span->words,n);span->words=(const uint32_t*)cursor;cursor+=n;}
+            }
+            if(observer(observer_context,observer_sequence,dd,nd,cc,nc)) observer_failed=1;
+            free(copy);
+        }
+    }
+    return 0;
 }
 int lift_vc_bridge_capture_submit(const char *name,const uint64_t *a,const uint8_t *guest,size_t guest_size) {
     if (!__atomic_load_n(&lift_vc_active,__ATOMIC_ACQUIRE)) return 0;
@@ -126,11 +159,14 @@ int lift_vc_bridge_capture_submit(const char *name,const uint64_t *a,const uint8
     LOCK();
     if (!__atomic_load_n(&lift_vc_active,__ATOMIC_ACQUIRE)) { UNLOCK(); return 0; }
     uint64_t count=work?a[4]:a[5], da=work?a[3]:a[4], ds=work?a[2]:a[3], ca=work?a[10]:a[2], cs=work?a[11]:a[10];
+    if(observer) ++observer_sequence;
     stage_clear();
     if (!guest || count>16 || capture_pairs(guest,guest_size,da,ds,ca,cs,(uint32_t)count)) {
+        if(observer) observer_failed=1;
         stage_clear(); UNLOCK(); fprintf(stderr,"LIFT_VC_CAPTURE_INVALID count=%llu\n",(unsigned long long)count); return -1;
     }
     int result=lift_vc_submit_gfx_capture(stage.d,stage.nd,stage.c,stage.nc,bridge_capture_words,free,&stage.bytes);
+    if(result && observer) observer_failed=1;
     stage_clear(); UNLOCK();
     return result ? -1 : 1;
 }
