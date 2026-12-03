@@ -1,0 +1,58 @@
+{
+  "task": "T2626",
+  "consumer": "E1/T2624",
+  "status": "RESEARCH_CONTRACT_NOT_IMPLEMENTED",
+  "base": "1fb432c7",
+  "finding": "T2217 header absent on base. lift_runtime_trace_sink.cpp references it only under LIFT_RUNTIME_TRACE. Enabling global runtime trace changes embedded LIFT_RT_FIELDS and is excluded.",
+  "sources": [
+    {
+      "commit": "fcffee02",
+      "path": "renderer/base133/layers/01/t2217_trace.h",
+      "lines": "27-96",
+      "license": "GPL-2.0-or-later",
+      "reason": "bounded MPSC ring; includes feac2959 reusable ring, a36c7bdd stop-before-arm fix, fcffee02 local SVC declaration fix",
+      "maturity": "existing internal diagnostic recorder with tests; no new external dependency"
+    },
+    {
+      "commit": "fcffee02",
+      "path": "renderer/base133/layers/01/backend.cpp",
+      "lines": "743-755",
+      "reason": "11-word status ABI and arm/read/stop C exports; copy wrappers only, no renderer cherry-pick"
+    },
+    {
+      "commit": "1fb432c7",
+      "path": "runtime/switch/source/lift_trace_capture.c",
+      "license": "MIT",
+      "reason": "single consumer persistence, seal, counters, readback and UI status"
+    },
+    {
+      "commit": "1fb432c7",
+      "path": "runtime/switch/source/lift_trace_capture_switch.c",
+      "license": "MIT",
+      "reason": "existing dedicated consumer worker"
+    }
+  ],
+  "minimal_adaptation": [
+    "Restore exact fcffee02 t2217_trace.h as private input to ONE new diagnostic recorder C++ TU only; T2217_TRACE=1 local to that TU. Keep LIFT_RUNTIME_TRACE=0 in every TU. Do not include T2217 or lift_runtime_trace headers from renderer shared layout headers. No renderer-wide trace macro and no existing trace object replacements.",
+    "Expose new plain-C header t2624_trace.h: emit(kind,frame,ticket,object,value), arm/read/status/stop and request-stop wrappers. No conditional members in shared types. The one C++ TU owns ring, event sequence and all recorder state. C event is 8 uint64_t words: assert size=64 and field offsets; read through local T2217::Event then copy fields, avoiding incompatible-type aliasing.",
+    "Implement emit via the reused Ring::Push with timestamp armTicksToNs(armGetSystemTick()) and actual svcGetThreadId. Worker uses same clock. Frame/ticket are explicit event context; never rely on TLS propagation between main/vc-api/CP. No allocation, SD IO, waits or new locks on producer path.",
+    "Adapt capture.c and capture_switch.c guard to private T2624_TRACE, leaving LIFT_RUNTIME_TRACE zero. Reuse 11-word ABI wrappers, bounded drain, seal, loss counters, persistence/readback. Remove/disable calls to lift_threads_trace_snapshot and lift_threads_trace_snapshot_final in this isolated capture; no global wrappers/census. Update JSON mode/coverage honestly (runtime_trace=0, isolated_flip_trace=1), file names and UI duration. Add explicit private activation/status/shutdown hooks where missing in base; do not assume current global capture hooks are linked.",
+    "One capture, fixed loaded view/clocks/Original; user activation starts capture and terminal completion of 120 flips requests stop, with 60s timeout and visible reason if insufficient frames. Ring 16384*64 plus slot/control overhead; one consumer only. Emit startup/self-check and visible armed/sealed/error state. Stop seals after inflight producers; export via dedicated worker, never T633."
+  ],
+  "events": [
+    "main: begin/end existing outer lift_wait_begin/end categories; pair IDs and CPU tick deltas if blocking vs active must be separated. SubmitFlip entry/return with frame sequence; first subsequent submit entry is next-frame submission boundary, NOT proven start of game simulation.",
+    "vc-api: execution and admission-wait spans at ApiFifo::put (backend.cpp:250-257); report queued count/bytes under existing mutex only. Published atomic diagnostic snapshots for reading from main; never inspect std::deque cross-thread.",
+    "vc-api: pending.LastTicket and Queue::Size plus gpu.IsSubmitComplete(ticket) at enqueue/present boundaries (t2004_owned_submit.h:30-36). Include first subsequent submit event and CP completion event in liverpool.cpp:193/1620, with actual ticket. Do not treat retained Queue::Size as unfinished count without IsSubmitComplete: retirement is lazy.",
+    "present: split pending.Wait and WaitGpuIdle (backend.cpp:726-729), slot Acquire/scheduler.Wait (545-546), swapchain AcquireNextImage (561) and Present (578), then callback completion (781). Every begin/end carries same flip sequence/ticket. Atomic observer snapshots at main wait begin/end indicate last submitted/completed plus FIFO pressure; capture sequence positions distinguish queued-but-not-ticketed work.",
+    "Analysis uses timestamps and actual TIDs; counters alone do not prove overlap. Report lost/inflight/export completeness, frame correspondence and missing spans. Boundary is first subsequent submit unless a guest frame-start marker is independently identified."
+  ],
+  "acceptance_checks": [
+    "No shared layout/header modification; LIFT_RUNTIME_TRACE remains 0 in all compile commands; T2217_TRACE only in new recorder TU. Compare inherited layouts and hashes against flip base.",
+    "Existing scripts/t2230 test.cpp/test.py from fcffee02 for MPSC, stop-before-arm, overflow and seal plus ABI copy/pair/context tests. Targeted ARM test validates real TID, shared monotonic timestamps and visible activation/export path.",
+    "No writes to T633 by main/vc-api; verify symbols map to one recorder instance and one consumer. Preserve review pending for final diagnostic candidate; this contract is not approval."
+  ],
+  "limitations": [
+    "No implementation or new candidate prepared. Existing trace capture source reuse needs stated private guards/hooks; it is not immediately linkable on flip as-is.",
+    "120 flips is submission/presentation window, not 120 independently identified guest game-frame starts."
+  ]
+}
