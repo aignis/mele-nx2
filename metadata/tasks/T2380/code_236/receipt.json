@@ -1,0 +1,76 @@
+{
+  "status": "PASS_EXPLICIT_SITE_TRANSFORM",
+  "scope": "ME1",
+  "assembly_sha256": "d494e100187b768888432d9102d212093ffe4b736b6a4136edebc5873af168a5",
+  "image_sha256": "f0ebd7260812d4a0e9eab4b81b6c76ba2743bd320ee1803ff2f3b7f90aa6563a",
+  "contract_sha256": "0f5edb83cb7ee4064c065f4af3e82993bb237be2b3a12af747c3a6207e42b01a",
+  "plan_sha256": "f1161da698c3d49432d5bfb2c95f1f021d7a207e0ee40d496b900215a5d18e64",
+  "output_sha256": "1fd686e1df97790b17ad1fbe9f11ce1ebe92236bb8fd57888bd6fac956b0161c",
+  "sites": [
+    {
+      "pair": "R_e0325e",
+      "role": "observe",
+      "pc": "0xe0325e",
+      "placement": "after",
+      "guest_hex": "488b0553459401",
+      "lowering_sha256": "6abb67feb3872838d5cd54a0623ccd910c386a72ec710087304fa283af63ff26"
+    },
+    {
+      "pair": "R_e032ab",
+      "role": "observe",
+      "pc": "0xe032ab",
+      "placement": "after",
+      "guest_hex": "488b0506459401",
+      "lowering_sha256": "6abb67feb3872838d5cd54a0623ccd910c386a72ec710087304fa283af63ff26"
+    },
+    {
+      "pair": "R_e033b8",
+      "role": "observe",
+      "pc": "0xe033b8",
+      "placement": "after",
+      "guest_hex": "488b05f9439401",
+      "lowering_sha256": "6abb67feb3872838d5cd54a0623ccd910c386a72ec710087304fa283af63ff26"
+    },
+    {
+      "pair": "R_e033fb",
+      "role": "observe",
+      "pc": "0xe033fb",
+      "placement": "after",
+      "guest_hex": "488b05b6439401",
+      "lowering_sha256": "6abb67feb3872838d5cd54a0623ccd910c386a72ec710087304fa283af63ff26"
+    },
+    {
+      "pair": "R_e0449a",
+      "role": "observe",
+      "pc": "0xe0449a",
+      "placement": "after",
+      "guest_hex": "488b0517339401",
+      "lowering_sha256": "6abb67feb3872838d5cd54a0623ccd910c386a72ec710087304fa283af63ff26"
+    },
+    {
+      "pair": "R_e044db",
+      "role": "observe",
+      "pc": "0xe044db",
+      "placement": "after",
+      "guest_hex": "488b05d6329401",
+      "lowering_sha256": "6abb67feb3872838d5cd54a0623ccd910c386a72ec710087304fa283af63ff26"
+    },
+    {
+      "pair": "R_e045ea",
+      "role": "observe",
+      "pc": "0xe045ea",
+      "placement": "after",
+      "guest_hex": "488b05c7319401",
+      "lowering_sha256": "6abb67feb3872838d5cd54a0623ccd910c386a72ec710087304fa283af63ff26"
+    },
+    {
+      "pair": "R_e0462b",
+      "role": "observe",
+      "pc": "0xe0462b",
+      "placement": "after",
+      "guest_hex": "488b0586319401",
+      "lowering_sha256": "6abb67feb3872838d5cd54a0623ccd910c386a72ec710087304fa283af63ff26"
+    }
+  ],
+  "limits": "913 local sites only: one return ADD and 912 direct RIP R loads. Indirect producer aliasing and producer exclusion not proven. No whole-game eligibility. Wrap stores already follow original MFENCE; payload to W fences unchanged. Backing storage is not freed. Synchronous callback CPU accesses only; asynchronous GPU completion is outside this contract."
+}

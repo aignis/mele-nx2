@@ -1,0 +1,125 @@
+{
+  "status": "PASS_DIRECTED_LOCAL_ORDER",
+  "mutated_ADD_rejections": 3,
+  "orders": [
+    {
+      "mode": "relaxed",
+      "orders": 120,
+      "hazards": 75,
+      "witness": [
+        "Cread",
+        "Rstore",
+        "Rload",
+        "Pread",
+        "Cdone",
+        "Pstore"
+      ]
+    },
+    {
+      "mode": "return_only",
+      "orders": 12,
+      "hazards": 3,
+      "witness": [
+        "Cread",
+        "Pread",
+        "Cdone",
+        "Rstore",
+        "Rload",
+        "Pstore"
+      ]
+    },
+    {
+      "mode": "protected",
+      "orders": 4,
+      "hazards": 0,
+      "witness": null
+    }
+  ],
+  "admissions": 13752,
+  "wrap": 696,
+  "padding": 6120,
+  "multiproducer_counterexample": {
+    "two_producers_read_W": 0,
+    "both_admit_start": 0,
+    "both_admit_end": 1,
+    "barriers_do_not_exclude": true
+  },
+  "limits": "Small event-order witness model with explicit edge assumptions, not herd7 or a full ARM axiomatic proof. QEMU functional activation does not expose hardware weak ordering.",
+  "tested_commit": "31c92fdfb0750c1103917b9061dcb14443a4c7a8",
+  "git_sources": {
+    "runtime/bare/guest_context.S": {
+      "blob_sha256": "2ebf68008d49ff67c4f748b61a13e370cee87cbdb73d81e3fd98b22c934a345c",
+      "working_sha256": "5f918b82b88366322130495be0a0101a3d766eeceea4eafe5651b41206baa3b2"
+    },
+    "runtime/bare/guest_context_abi.h": {
+      "blob_sha256": "0cf384106028e72b4c06b0b65e015082295f8e7492ec549593695c8243f89a7c",
+      "working_sha256": "0cf384106028e72b4c06b0b65e015082295f8e7492ec549593695c8243f89a7c"
+    },
+    "scripts/t2380/test.py": {
+      "blob_sha256": "97bfba2158e325553df0a7c60dbdd57724183882cbac8b856d8fa14b114df33f",
+      "working_sha256": "97bfba2158e325553df0a7c60dbdd57724183882cbac8b856d8fa14b114df33f"
+    },
+    "scripts/t2380/compose.py": {
+      "blob_sha256": "5b8761d99fe11ec8e9f7c019c8b73cc44036851d5a02f72ce3081318e9d407a8",
+      "working_sha256": "5b8761d99fe11ec8e9f7c019c8b73cc44036851d5a02f72ce3081318e9d407a8"
+    },
+    "scripts/t2380/prepare.py": {
+      "blob_sha256": "924c694e0a0a0a1b064395523a1d610eab18f7226a942e1559a60f30571df342",
+      "working_sha256": "924c694e0a0a0a1b064395523a1d610eab18f7226a942e1559a60f30571df342"
+    },
+    "scripts/t2357/barriers.py": {
+      "blob_sha256": "231d40ea7721843b3554dcf8480d8ef62442b9c728b452d8d79bdc2f52b33ddd",
+      "working_sha256": "231d40ea7721843b3554dcf8480d8ef62442b9c728b452d8d79bdc2f52b33ddd"
+    },
+    "scripts/t2357/test.py": {
+      "blob_sha256": "1a7087851ebd35883ba00a3b7c50163442424f0dcb9afad30a738778f8029318",
+      "working_sha256": "1a7087851ebd35883ba00a3b7c50163442424f0dcb9afad30a738778f8029318"
+    }
+  },
+  "QEMU": [
+    {
+      "mode": "relaxed",
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-static",
+        "-O2",
+        "-pthread",
+        "/tmp/me1-build/t2380/bank.c",
+        "/tmp/me1-build/t2380/relaxed.S",
+        "/tmp/me1-build/t2380/guest_context.S",
+        "-o",
+        "/mnt/v/masseffect/me1-sw2/out/t2380-ring-reuse/relaxed"
+      ],
+      "sources_before_after": {
+        "/tmp/me1-build/t2380/bank.c": "5b9ec5044c074035074876e88299357b266c9d712a212d66d192c1cb202d8012",
+        "/tmp/me1-build/t2380/relaxed.S": "d89eb4bd1ffbf9a59f46b6f1b34fda28b6e64b15379d981c744294cf264961ec",
+        "/tmp/me1-build/t2380/guest_context.S": "2ebf68008d49ff67c4f748b61a13e370cee87cbdb73d81e3fd98b22c934a345c",
+        "/tmp/me1-build/t2380/guest_context_abi.h": "0cf384106028e72b4c06b0b65e015082295f8e7492ec549593695c8243f89a7c"
+      },
+      "binary_sha256": "4c42ea2b6c45fc26b40f611da927e74a8166e4b3cb60f9c2df5d6067d01aa277",
+      "stdout": "PASS 2 independent lanes x 50000 completion/R/reuse; 4 threads; exact ADD+TLS helper\n"
+    },
+    {
+      "mode": "protected",
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-static",
+        "-O2",
+        "-pthread",
+        "/tmp/me1-build/t2380/bank.c",
+        "/tmp/me1-build/t2380/protected.S",
+        "/tmp/me1-build/t2380/guest_context.S",
+        "-o",
+        "/mnt/v/masseffect/me1-sw2/out/t2380-ring-reuse/protected"
+      ],
+      "sources_before_after": {
+        "/tmp/me1-build/t2380/bank.c": "5b9ec5044c074035074876e88299357b266c9d712a212d66d192c1cb202d8012",
+        "/tmp/me1-build/t2380/protected.S": "c940ec40fc60f27b4d171467599c56933702ce0bc87441d3ecb3a8eef2ba3206",
+        "/tmp/me1-build/t2380/guest_context.S": "2ebf68008d49ff67c4f748b61a13e370cee87cbdb73d81e3fd98b22c934a345c",
+        "/tmp/me1-build/t2380/guest_context_abi.h": "0cf384106028e72b4c06b0b65e015082295f8e7492ec549593695c8243f89a7c"
+      },
+      "binary_sha256": "140ed6a46db27ce0b71f8380cfcebcb6ce0922e73704bad54f5d69dfca7d3d1c",
+      "stdout": "PASS 2 independent lanes x 50000 completion/R/reuse; 4 threads; exact ADD+TLS helper\n"
+    }
+  ]
+}
