@@ -1,0 +1,56 @@
+{
+  "task": "T2334",
+  "supersedes_wait": "T2332",
+  "status": "PASS_ISA_ONLY_INCREMENTAL",
+  "candidate": "out/t2330-af/F3-AF-ME1.nro",
+  "sha256": "13f409a83a01e48e33411825eb9066f556dca8ff1acaa027e6b9beda8733da2d",
+  "size": 164868152,
+  "result": "out/t2330-af/isa-t2334.json",
+  "result_sha256": "0230cebd11cd8ce102e591b25164f2d0c4cdf1a8b1643174e23f7db642be0a86",
+  "recipe": "wsl -d Ubuntu -- python3 <Linux checkout path>/scripts/t2334/run.py",
+  "dependencies": "Existing scripts/t2041 ELF/archive/binding helpers and existing ISA auditor hash0c40c3f946e7d863f2bb951fa408d0171466e9a19cee81f743f4b6405913984c; restore using scripts/t2176/materialize_auditor.py if missing. Retain F3 T2309 artifacts/ISA T2317 and all selected input paths.",
+  "baseline": "F3 T2309; accredited ISA T2317",
+  "baseline_ISA_sha256": "5615f861829c2034e4f4802877c0cf5de497f5abde910f93237b9205b243382f",
+  "ordered_LOAD_count": 556,
+  "unique_inputs": 553,
+  "changed_objects": 461,
+  "unchanged_direct_inputs": 92,
+  "corpus_objects": 466,
+  "corpus_changed": 461,
+  "corpus_identical": [
+    "code_182.o",
+    "code_183.o",
+    "code_463.o",
+    "code_464.o",
+    "guest_modules_synth.o"
+  ],
+  "runtime_renderer_dispatch_identical": true,
+  "dispatch_mtp_soft": true,
+  "decoded_words": 36583799,
+  "guards": {
+    "readonly_zero": true,
+    "address": "0x9683bc8",
+    "proofs": [
+      {
+        "symbol": "__arm_za_disable",
+        "entry": "0x8d568b0",
+        "guard_address": "0x9683bc8",
+        "branch_to_ret": "0x8d568dc"
+      },
+      {
+        "symbol": "__arm_tpidr2_save",
+        "entry": "0x8d568e0",
+        "guard_address": "0x9683bc8",
+        "branch_to_ret": "0x8d56964"
+      }
+    ]
+  },
+  "scope": "All461 changed objects audited, exclusively corpus.92 direct inputs conserved by hash, including5 corpus members and runtime/renderer/selected soft-TLS dispatch. No input additions/removals. All executable changed input sections mapped to executable target LOAD ranges or accounted discarded.",
+  "limits": [
+    "Every changed object disassembled; unchanged inputs inherited by hash from F3 baseline; no repeated full ELF disassembly",
+    "No global source-to-object provenance or semantic equivalence claim",
+    "Map sections and final executable LOAD ranges bind changed objects/relocations; not complete control-flow proof",
+    "ISA only; no functional review, CPU/memory or physical gain claim; no compiler invoked"
+  ],
+  "validation": "Five scripts syntax and git diff --check PASS; no compile or functional review performed"
+}
