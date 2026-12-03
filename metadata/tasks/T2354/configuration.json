@@ -26,10 +26,23 @@
     "thor_objects": 467
   },
   "profiler": false,
-  "regeneration_owner": "PENDING_ORCHESTRATOR_CONFIRMATION_E1_PROPOSED",
-  "recommendation_T2349": "PENDING_NOT_RECEIVED",
-  "corpus_regenerated": false,
-  "corpus_counts": "PENDING; bank counts are not corpus counts",
+  "regeneration_owner": "E2 confirmed by orchestrator; E1 works only4.2",
+  "recommendation_T2349": "SetTSO(false) at cmd/t2213 lifter creation; retain LOCK, memory XCHG, CMPXCHG8B/16B and explicit fences",
+  "corpus_regenerated": true,
+  "corpus_counts": {
+    "AF-control": {
+      "ordinary": 5678069,
+      "ordered_nonatomic": 1599650,
+      "atomic": 4674,
+      "fence": 1489504
+    },
+    "relaxed": {
+      "ordinary": 5790002,
+      "ordered_nonatomic": 0,
+      "atomic": 4674,
+      "fence": 1787
+    }
+  },
   "bank": {
     "cases": 98,
     "ordinary": 50,
@@ -44,5 +57,11 @@
     "No duplicated regeneration",
     "New corpus requires new manifest and compiler receipts; T2352 runtime-only replacement gate intentionally rejects corpus substitution",
     "No authentication retry; publication pending"
-  ]
+  ],
+  "atomic_limit": "Atomics crossing16-byte boundaries not accredited",
+  "corpus_manifest": {
+    "path": "out/t2354-f41/delivery-manifest.json",
+    "sha256": "ed49c77d558681f321ed2224c5c956b0ff7740c23422d69a9ec019b3ff402d92"
+  },
+  "state": "CORPUS41_QEMU_READY_FOR42_NO_GAME_RUN"
 }

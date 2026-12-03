@@ -1,9 +1,9 @@
 {
   "task": "T2354",
-  "status": "INDEPENDENT_PREFLIGHT_PASS_RECEPTION_PENDING",
+  "status": "CORPUS41_QEMU_READY_FOR42",
   "base_commit": "153621a4d5319269d6cefb3e43692915859f03b9",
   "selector_project_delivery": "f3873e5028b26cf1858c814a2864c35a837e45b8",
-  "selector_integrated": false,
+  "selector_integrated": true,
   "evidence_directory": "out/t2354-preflight",
   "evidence": {
     "space.json": "f594e732254a842a031fe06b8076892ec9ccfaf156bd7e5d820af28a2746d01f",
@@ -18,16 +18,108 @@
     "Exact F3-AF controls and frozen 537 Switch/513 Thor inputs PASS",
     "cfg0 exact bytes/hash PASS",
     "All T2348 delivery artifact hashes PASS; QEMU not repeated",
-    "Python AST and git diff --check PASS"
+    "Python AST and git diff --check PASS",
+    "Fresh corpus64-case QEMU PASS",
+    "Compiler digests/source-object hashes and CPU ABI tags PASS both targets",
+    "Static atomic and explicit guest fence sequence equality PASS all466 members",
+    "Exact467 corpus+dispatch replacements per target; runtime renderer frozen PASS",
+    "Link scripts sh -n PASS; not executed"
   ],
   "pending": [
-    "T2349 recommendation not yet received",
-    "Orchestrator confirmation of single regeneration owner, E1 proposed",
-    "466+dispatch relaxed corpus generation and object receipts",
-    "Actual corpus access counts (98-case bank counts are separate)",
-    "4.2 incorporation and joint stress before relaxed Thor"
+    "4.2 runtime incorporation",
+    "Joint4.3 stress then THOR-2 vs F3-AF before SD",
+    "ISA/check_nro/review of final linked candidate",
+    "Publication pending; no authentication retry"
   ],
   "no_device": true,
   "no_FTP": true,
-  "publication": "Not attempted per instruction; T2346 preserved"
+  "publication": "Not attempted per instruction; T2346 preserved",
+  "regeneration_owner": "E2 only",
+  "generation": {
+    "task": "T2354",
+    "owner": "E2 only",
+    "generator_commit": "f16cea2429738dcdc204a7b12e4a70030491676d",
+    "generator_executable_sha256": "8e9f156f617ef8df818dccb7e3e93a391a534d2144e36507aa5c90d76abca389",
+    "command": [
+      "V:\\masseffect\\me1-sw2\\out\\t2348-memory-order\\relift.exe",
+      "-tso=false",
+      "V:\\masseffect\\me1-sw2\\out\\wt-yield\\out\\lift\\guest_image.bin",
+      "V:\\masseffect\\me1-sw2\\out\\t2213-f3-corpus\\inputs",
+      "V:\\masseffect\\me1-sw2\\out\\t2354-f41\\emitted"
+    ],
+    "profiler": false,
+    "PF_liveness": true,
+    "AF_liveness": true,
+    "CF_OF_conservative": true,
+    "tso": false,
+    "default_tso": true,
+    "source_manifest_sha256": "e8abce2a888a9d4d35844a433d86d5d62afd19696df7a56a11c8df485bc27071",
+    "T2349": "Reuse SetTSO(false) at lifter construction; preserve LOCK, implicit memory XCHG, CMPXCHG8B/16B and fences",
+    "atomic_limit": "Atomics crossing 16-byte boundaries are not accredited; no concurrency or whole-game equivalence claim",
+    "control_NRO_sha256": "13f409a83a01e48e33411825eb9066f556dca8ff1acaa027e6b9beda8733da2d",
+    "utc_start": "2026-12-03T08:39:51.222406+00:00",
+    "returncode": 0,
+    "utc_end": "2026-12-03T08:42:29.029407+00:00"
+  },
+  "targets": {
+    "switch": {
+      "object_count": 466,
+      "recompiled": 463,
+      "preserved": 3
+    },
+    "thor": {
+      "object_count": 466,
+      "recompiled": 463,
+      "preserved": 3
+    }
+  },
+  "dispatch_entries": 75320,
+  "counts": {
+    "AF-control": {
+      "ordinary": 5678069,
+      "ordered_nonatomic": 1599650,
+      "atomic": 4674,
+      "fence": 1489504
+    },
+    "relaxed": {
+      "ordinary": 5790002,
+      "ordered_nonatomic": 0,
+      "atomic": 4674,
+      "fence": 1787
+    }
+  },
+  "corpus_evidence": {
+    "delivery-manifest.json": "ed49c77d558681f321ed2224c5c956b0ff7740c23422d69a9ec019b3ff402d92",
+    "generation.json": "c74c35f5e0cd6cc4dedb42fe552c72cff8614bd680c5d4defbd1f8057461b6a8",
+    "generator-sources.json": "e8abce2a888a9d4d35844a433d86d5d62afd19696df7a56a11c8df485bc27071",
+    "corpus-receipt.json": "5d749a06565c598ec69ab450fc3fbc2619f25237dbf682ec0b3b798239d37325",
+    "thor-corpus-receipt.json": "31039548515bd3942b218ad72e1a4fe3f352938c8a6cbac2f58b40c94e0069ce",
+    "qemu64.json": "6180a5a740138277a5715d7499d3bb1215c78b55d73395c6d06284d615b8cdf5",
+    "atomic-fence-identity.json": "e30d68f4812bb97042467394c03b3d334e8f3adf6a6acbef3c64e02121e26e93",
+    "relaxed-access-counts.json": "57b50f815ef82c7e72aef5ae6daa34c94c2b0c96e3f54c8c38eaa0e8a7d99590",
+    "AF-control-access-counts.json": "5cf14ad201da43733ecc11b622abc1b8eca54aab12c65f98a3f9d4c4aecd225d"
+  },
+  "limits": [
+    "Atomics crossing16-byte boundaries not accredited",
+    "Directed QEMU is not whole-game or concurrency equivalence",
+    "No relaxed Thor before4.2; no SD",
+    "Publication pending; no authentication retry",
+    "No optimization accepted before stress and THOR-2 vs F3-AF"
+  ],
+  "closing_free_bytes": {
+    "C": 254665711616,
+    "V": 228820779008
+  },
+  "link_templates": {
+    "status": "PREPARED467_NEW_CORPUS_PER_TARGET_RUNTIME_RENDERER_AF_FROZEN",
+    "path": "out/t2354-link-ready",
+    "evidence": {
+      "switch.rsp": "6b943e40b44d8696d401fafa9efb2d78e16c2b97be80f7fba99f7dbdd81eeb96",
+      "run-switch.sh": "a238761417fc95b0000d2a1139c02e3081c52a1a0f17a10fc48dfe4c54942857",
+      "run-thor.sh": "ea7d32d2b3138f51f4711e949d8b9a6cad4c0b84bcf25423d12f089e7232e169",
+      "identity.json": "7ed20591ab498c70461de27bb2523f007e628f6f0c18d1d992af8c1b81f268cb"
+    },
+    "shell_syntax": "PASS both recipes",
+    "linked": false
+  }
 }
