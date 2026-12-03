@@ -1,0 +1,159 @@
+{
+  "task": "T2554",
+  "status": "PASS_INTERNAL_PARTIAL_SINK_ONLY",
+  "source_commit": "fe4597cb2a4bfecb01249b37eab99b97adbbf4c6",
+  "branch": "entrega/t2536-pm4-capture",
+  "sources_sha256": {
+    "runtime/switch/source/lift_frame_sink.h": "d25ef397bb23a2785ec0e169a6d17d93b749c9efe10a36ec2e8d14dcc5229a2f",
+    "runtime/switch/source/lift_videocore_bridge.c": "33894f4e8784cce80a710922b009c1f789b43a7612e9edefb0baac7b252fa54d",
+    "runtime/switch/source/lift_videocore_bridge.h": "4f0c9a513a2593836171a80b35efdadf66033b07d7943ba5038fee81790fe387",
+    "scripts/t2554/test.py": "cf3efce1be1905e800be95d524f8c1c20975db676264b7106a4fbdc8dba30512",
+    "scripts/t2554/sink_bank.c": "ba0311a66cbe08ec77a139f2ce40cc2c8d1e4a2e2845162588fe9d28e56a29b7",
+    "scripts/t2554/bridge_bank.c": "b214504dd96c4b84517a9cb1b48ec65eb27ee6c48edfcebdebf06e17fc248157"
+  },
+  "tests": {
+    "status": "PASS_PARTIAL_SINK_ONLY",
+    "tests": [
+      {
+        "name": "sink-build",
+        "command": [
+          "cc",
+          "-D_GNU_SOURCE",
+          "-std=c11",
+          "-O1",
+          "-g",
+          "-pthread",
+          "-Irenderer/base133/layers/01",
+          "-Iruntime/switch/source",
+          "scripts/t2554/sink_bank.c",
+          "-o",
+          "/tmp/me1-build/t2554-pdenihx9/sink"
+        ],
+        "returncode": 0
+      },
+      {
+        "name": "sink-run",
+        "command": [
+          "/tmp/me1-build/t2554-pdenihx9/sink",
+          "/tmp/me1-build/t2554-pdenihx9/frame"
+        ],
+        "returncode": 0
+      },
+      {
+        "name": "bridge-build",
+        "command": [
+          "cc",
+          "-D_GNU_SOURCE",
+          "-std=c11",
+          "-O1",
+          "-g",
+          "-pthread",
+          "-Irenderer/base133/layers/01",
+          "-Iruntime/switch/source",
+          "scripts/t2554/bridge_bank.c",
+          "runtime/switch/source/lift_videocore_bridge.c",
+          "-Wl,--wrap=malloc,--wrap=free",
+          "-o",
+          "/tmp/me1-build/t2554-pdenihx9/bridge"
+        ],
+        "returncode": 0
+      },
+      {
+        "name": "bridge-reentrant-backend-hooks",
+        "command": [
+          "/tmp/me1-build/t2554-pdenihx9/bridge",
+          "/tmp/me1-build/t2554-pdenihx9/bridge-frame"
+        ],
+        "returncode": 0
+      },
+      {
+        "name": "off-regression-build",
+        "command": [
+          "cc",
+          "-D_GNU_SOURCE",
+          "-std=c11",
+          "-O1",
+          "-g",
+          "-pthread",
+          "-Irenderer/base133/layers/01",
+          "-Iruntime/switch/source",
+          "scripts/t2536/bridge_bank.c",
+          "runtime/switch/source/lift_videocore_bridge.c",
+          "-Wl,--wrap=malloc,--wrap=free",
+          "-o",
+          "/tmp/me1-build/t2554-pdenihx9/old-bridge"
+        ],
+        "returncode": 0
+      },
+      {
+        "name": "off-regression",
+        "command": [
+          "/tmp/me1-build/t2554-pdenihx9/old-bridge"
+        ],
+        "returncode": 0
+      },
+      {
+        "name": "reader-build",
+        "command": [
+          "c++",
+          "-std=c++20",
+          "-O1",
+          "-I.",
+          "scripts/t2546/reader_bank.cpp",
+          "-o",
+          "/tmp/me1-build/t2554-pdenihx9/reader"
+        ],
+        "returncode": 0
+      },
+      {
+        "name": "frame-real-v2-reader",
+        "command": [
+          "/tmp/me1-build/t2554-pdenihx9/reader",
+          "/tmp/me1-build/t2554-pdenihx9/frame.partial"
+        ],
+        "returncode": 0
+      },
+      {
+        "name": "bridge-frame-real-v2-reader",
+        "command": [
+          "/tmp/me1-build/t2554-pdenihx9/reader",
+          "/tmp/me1-build/t2554-pdenihx9/bridge-frame.partial"
+        ],
+        "returncode": 0
+      }
+    ],
+    "concurrent_read_versions": 40,
+    "cp_done": 2,
+    "limits": [
+      "Synthetic stabilized borrowed buffers; caller must prove stability",
+      "No actual backend/CP wiring or GPU coverage",
+      "Bounded 1024 submissions; overflow sticky",
+      "No complete capture publication"
+    ]
+  },
+  "artifacts": {
+    "sink-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sink-run.log": "60f279398cc023d98c4b8c73f4fc70dc3d003970711410f27c12b1f138525e87",
+    "bridge-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bridge-reentrant-backend-hooks.log": "192c6f76a1f64dfc224f66b86f370b83ce0e06c13a074f44cebd2ee881c1ac5b",
+    "off-regression-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "off-regression.log": "6e1e811bd3187fb54072b0bea2e29dd63a492578e598d95d53f215c4b72bc68e",
+    "reader-build.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "frame-real-v2-reader.log": "5aa6411b47be8a85bbd6bfa97e00f86f641f3d6c2db60cc9e0ee32e53aab948b",
+    "frame.partial": "541b1ff0ee7c49064096dd324c27ef1a118b97abd2d7e5781116dbb4f403298c",
+    "bridge-frame-real-v2-reader.log": "2f1f5a560c1ac561ec5bee13204fa5862b121594437099b089d6851ba5887ae1",
+    "bridge-frame.partial": "0020428f62c04fc5d607b46e2dd3cbb36ad8b6ca3e6f496c69cfedb2058a763a",
+    "tests.json": "54653679e99a68c19f1ceb7257f42f8575263ec4f6fb3b88522255d80578e999"
+  },
+  "api": "Provisional pending E1/T2552: frame_epoch, frame_bind(epoch,submit,queue,ticket), frame_read(epoch,queue,ticket,site,packet,VA,borrowed bytes,size), frame_done(epoch,queue,ticket,timeline)",
+  "synchronization": "Independent sink mutex rank90; never acquires bridge or calls backend. Actual hook caller stabilizes bytes for synchronous copy. Sequence dependency chains represent recorder lock order; they do not prove GPU ordering.",
+  "lifecycle": "Epoch rejects stale hooks. Close serializes with hooks; missing bound CP_DONE and any active errors prevent clean END. OFF/closed hooks no-op. No ticket reuse per queue/epoch; bounded1024 submissions.",
+  "limits": [
+    "Backend/CP untouched; no effective consumers or GPU coverage",
+    "CP_DONE phase0 is CP only; timeline value alone is not GPU completion",
+    "Ticket binding is internal; CP_DONE carries submit/queue/ticket association on wire",
+    "API is preparatory, adapt with E1 contract before wiring actual callbacks",
+    "No full replay rebuild, NRO or FTP; only changed bridge and sink banks compiled",
+    "R0 remains open; bridge publishes only .partial"
+  ]
+}
