@@ -91,4 +91,3 @@ print('PASS',len(rows)*100,'states per mode; defined AF/PF/CF/ZF/SF/OF, 16 GPRs,
 assert (O/'on-nzcv.bin').read_bytes()==(O/'off-nzcv.bin').read_bytes(), 'NZCV on/off'
 
 (O/'bank-result.json').write_text(json.dumps(dict(status='PASS_DIRECTED_BANK',cases=len(rows),states_per_mode=len(rows)*100,commands=commands,source_sha256=sha(__file__),outputs={p.name:sha(p) for p in O.glob('*.bin')},scope='native x86 vs QEMU, finite/signed zero/infinity/qNaN/sNaN/subnormal; masked FP exceptions; 16 GPRs, XMM0/1 unchanged, memory and defined flags; raw NZCV, FPCR, FPSR and all 32 SIMD registers off/on'),indent=2)+'\n')
-
