@@ -1,0 +1,44 @@
+{
+  "task": "T2569",
+  "utc": "2026-12-03T14:45:56.448647+00:00",
+  "status": "R0_PARKED_LINK_FAILURE",
+  "source_commit": "5082522023725c724f4d724afa27830c0558408b",
+  "compiled_objects": 194,
+  "compile_status": "CLOSURE_COMPILED_NOT_LINKED",
+  "link_status": "BLOCKED_LINK",
+  "link_rc": 1,
+  "execution_attempts": 0,
+  "f4_22_abort_reproduced": false,
+  "blocker": "undefined lift_terminal_record, lift_terminal_clock_ns and t272_mark from vk_master_semaphore.cpp",
+  "build": {
+    "path": "V:\\masseffect\\me1-sw2\\out\\t2561\\build.json",
+    "sha256": "5661235ae108717bc0ace2f4514fc256e27d66f4200fb3884656dcda31be982c",
+    "bytes": 8045727
+  },
+  "link": {
+    "path": "V:\\masseffect\\me1-sw2\\out\\t2564\\link.json",
+    "sha256": "94d5891175af94ae6e1a3aef4f6e795da4baaa16ed261156bbf9b3b4cdb1a778",
+    "bytes": 131658
+  },
+  "log": {
+    "path": "V:\\masseffect\\me1-sw2\\out\\t2564\\link.log",
+    "sha256": "fdb99ef5e84736440cd7b7e662812c423c40557737b226f295cc85d0fd8d6eed",
+    "bytes": 1501
+  },
+  "temporary_objects_preserved": false,
+  "temporary_loss": "After link and before promotion, /tmp/me1-build/t2561 was observed absent. No cleanup command issued by this executor. All 194 object hashes remain in build receipt and link input hashes.",
+  "preserved_sources": [
+    "Git source commit 5082522023725c724f4d724afa27830c0558408b",
+    "scripts/t2561/build.py",
+    "out/t2158-native-aux/sources"
+  ],
+  "free_bytes": {
+    "C:": 275958910976,
+    "V:": 196045701120
+  },
+  "limits": [
+    "No executable produced; no init, DCB/CCB submission, readback or abort reproduction reached.",
+    "R0 parked per decision 825 and T2569; no provider changes, retries, NRO or FTP.",
+    "Full F4 source-to-object provenance not accredited."
+  ]
+}
