@@ -1,0 +1,74 @@
+{
+  "task": "T2607",
+  "status": "PASS_QUICK_BANK_AND_SWITCH_SYNTAX_RECIPE_ONLY",
+  "source_commit": "e84ff30d47dc7bae852d6a3825718b1ea538f785",
+  "parent": "d81806ddd84f3934b1d7da656594c096d0595947",
+  "baseline": "506238816c9fae32768354fa0b1a5591f562cff0",
+  "sources": [
+    {
+      "path": "renderer/base133/base/common/intrusive_lru_cache.h",
+      "blob_sha256": "91b3b9f59a87ec3a987b77b17d4405ec10251fd1c95c20430a3322bc25ce9128",
+      "frozen_sha256": "91b3b9f59a87ec3a987b77b17d4405ec10251fd1c95c20430a3322bc25ce9128"
+    },
+    {
+      "path": "renderer/base133/base/common/stable_slot_vector.h",
+      "blob_sha256": "a8b66aebfb17ea7abb72cfdb57dc794cc3e9ed55808a7133f73d07909da99359",
+      "frozen_sha256": "a8b66aebfb17ea7abb72cfdb57dc794cc3e9ed55808a7133f73d07909da99359"
+    },
+    {
+      "path": "renderer/base133/base/video_core/texture_cache/image.h",
+      "blob_sha256": "f222363eec037f935f7cf664e5430697fd7ceec533b780ee57b28de3458cd8e6",
+      "frozen_sha256": "f222363eec037f935f7cf664e5430697fd7ceec533b780ee57b28de3458cd8e6"
+    },
+    {
+      "path": "renderer/base133/base/video_core/texture_cache/sampler.h",
+      "blob_sha256": "6d2cf46450349a92fc5d05b474cbb8e418fa941a3808f66092b5ed47c77cb8d5",
+      "frozen_sha256": "6d2cf46450349a92fc5d05b474cbb8e418fa941a3808f66092b5ed47c77cb8d5"
+    },
+    {
+      "path": "renderer/base133/base/video_core/texture_cache/texture_cache.h",
+      "blob_sha256": "cb3b57533be17ca6d13b296dd0601bbb9092e3b1470e4cd209eee973b07bd64e",
+      "frozen_sha256": "cb3b57533be17ca6d13b296dd0601bbb9092e3b1470e4cd209eee973b07bd64e"
+    },
+    {
+      "path": "renderer/base133/layers/01/texture_cache.cpp",
+      "blob_sha256": "2edb9102e46ccfce17d74e50fb500be870a65da94c3285e53fd9fceef09ad80a",
+      "frozen_sha256": "2edb9102e46ccfce17d74e50fb500be870a65da94c3285e53fd9fceef09ad80a"
+    }
+  ],
+  "upstream_slot_sha256": "2294f55f526d8c78e9402653ce37829494f7c9d80f35177bd7d95ea0360eafd7",
+  "upstream_lru_sha256": "27b93a4d6387a5c1357e1a93af07fc03f180b2f62b7d1f68ae42561d48ea9d1f",
+  "artifacts": {
+    "bank.json": "67e080e289dd2b1231b10fc266f95055347530968f7eaa19f1a82164ef270c1d",
+    "compile.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "run.log": "f92a5c2f4ddeb9f23d6fb03ac2c722932ee5560d48f7e7b919a65e0db69de748",
+    "syntax.json": "cebb2a5b342935727f0bc3f2b7d76bb32a9dcc7a560a4685cabea9b05d0487c2",
+    "syntax.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "recipe.json": "b5cd5d87c0c9e6a049438e424775af34e051ddb4997a413670636ee7c654bfc5"
+  },
+  "consumers": [
+    "backend.cpp.o",
+    "src__video_core__amdgpu__liverpool.cpp.o",
+    "src__video_core__buffer_cache__buffer_cache.cpp.o",
+    "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+    "src__video_core__renderer_vulkan__vk_shader_hle.cpp.o",
+    "src__video_core__texture_cache__blit_helper.cpp.o",
+    "src__video_core__texture_cache__image.cpp.o",
+    "src__video_core__texture_cache__image_view.cpp.o",
+    "src__video_core__texture_cache__sampler.cpp.o",
+    "src__video_core__texture_cache__texture_cache.cpp.o",
+    "src__video_core__texture_cache__tile_manager.cpp.o"
+  ],
+  "disk": {
+    "utc": "2026-12-03T15:47:37.189428+00:00",
+    "C_free": 273587916800,
+    "V_free": 189663281152,
+    "ubuntu_vhdx_bytes": 233356394496
+  },
+  "limits": [
+    "11 consumer objects not built: recipe only; no candidate archive, NRO, FTP or physical measurement.",
+    "Host sanitizer bank uses real production headers with assert overlay, no Vulkan device.",
+    "Switch syntax-only instantiates production texture cache; does not accredit source-to-object linkage.",
+    "Bounded heap backing increases reservation relative to growing old SlotVector; no CPU/memory gain claimed; physical occupancy and peak heap not measured."
+  ]
+}
