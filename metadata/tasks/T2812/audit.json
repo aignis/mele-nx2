@@ -1,0 +1,90 @@
+{
+  "task": "T2812",
+  "status": "LIVE_NO_RECOVERY_NEEDED",
+  "utc": "2026-12-03T23:39:24.173408+00:00",
+  "supervisor": {
+    "utc": "2026-12-03T23:39:21.096652+00:00",
+    "state": "RUNNING",
+    "pid": 20072,
+    "child": 19572,
+    "run": 6,
+    "mode": "off",
+    "completed": 6
+  },
+  "chain": {
+    "state": "RUNNING",
+    "pid": 22828,
+    "utc": "2026-12-03T23:24:05.299137+00:00",
+    "step": "run",
+    "child": 20072
+  },
+  "processes": {
+    "chain": {
+      "Id": 22828,
+      "CPU": 0.109375
+    },
+    "runner": {
+      "Id": 20072,
+      "CPU": 0.359375
+    },
+    "window": {
+      "Id": 19572,
+      "CPU": 0.125
+    }
+  },
+  "active_log_tail": [
+    "TYPED_PASS 1 elapsed 34.93 map MapNOR01 transform 0058a2c56b002746d8ed0cc7000000000040000000000000",
+    "stabilization-start {'vo_flips': 1903, 'lift_hle_calls': None, 'lift_fast_hle_calls': None, 'recomp_lookup_calls': None}",
+    "stabilization-end {'vo_flips': 2760, 'lift_hle_calls': None, 'lift_fast_hle_calls': None, 'recomp_lookup_calls': None}",
+    "window-1-start {'vo_flips': 2782, 'lift_hle_calls': None, 'lift_fast_hle_calls': None, 'recomp_lookup_calls': None}"
+  ],
+  "completed_hashes": {
+    "0": {
+      "result.json": "37306ca9b41955429613e8df917f9ac359f98c8928d44603e0d6d7170ce9c8fa",
+      "startup-proof.json": "6cd46de9ee9a9ef3817757d5065a3aae4918adba93de6b9e12d16b7b7c5849c2",
+      "snapshots.jsonl": "631c1085ee584278b13fa9c11d8ee8684e84cf67f2f54616fdaa2862256c9bf4",
+      "clocks.jsonl": "435b5de94cda56917aa3c396c09ab9c23ee290d886a7705955070ca34c01103f",
+      "thor-manifest.json": "8f922ff525e8001e5388a9b1fd25e816ea32794aaabf8b16d7cf59730cf384cc"
+    },
+    "1": {
+      "result.json": "7753709d667166be8c44d0a0480208023d58dd64f9d4338f49b3a0d26ee275e7",
+      "startup-proof.json": "53425e2b2b600fdb447df34f5248484411ea67c0332350ee1720dc3b2bed05d1",
+      "snapshots.jsonl": "c3303d2f1a82a7eb3c85df02af28c5fd6f243b45f4ae7bb2d9257c48eead7f5d",
+      "clocks.jsonl": "aac51a807f0c975aa5442c7e409d35cacd08dc5837c5fe0dc4a40e1a33de97c1",
+      "thor-manifest.json": "78d45fabf8d82964c9a111712ecda97cd7eb07f8d1457fa29cc9f04a7647f659"
+    },
+    "2": {
+      "result.json": "943240cc0d06269ca8557ebcb59cb90d3858f612bd3757d4bd306de4730a3c8f",
+      "startup-proof.json": "7ffa9065a031b8b2b3c7ffdcdeb5b0f9f0119612f296903d49972979a629a460",
+      "snapshots.jsonl": "9c1e9281597f3cb23592a479496179224a69cbe9257aa50346d71f127061551e",
+      "clocks.jsonl": "bb688c0697079c1ccf8355eb1d9ad024c16241e8706044a3ad2f68bccafe12de",
+      "thor-manifest.json": "8f922ff525e8001e5388a9b1fd25e816ea32794aaabf8b16d7cf59730cf384cc"
+    },
+    "3": {
+      "result.json": "e9339a6109376e14f6dd6fa3907a836d4e17472128563dc4f6948ac37c052ed5",
+      "startup-proof.json": "9eb197d0c6627bd04a26c1287324c8a5d543e078c4f33ac1537d5370badeb83f",
+      "snapshots.jsonl": "0766ae9ef8212b5e821010f798e9c90e9216a348619e8a9e7b5547a508886ca8",
+      "clocks.jsonl": "c5610fe6f6ec80a99733994100373963e9db656d5774736d6c43f875b5bb176f",
+      "thor-manifest.json": "78d45fabf8d82964c9a111712ecda97cd7eb07f8d1457fa29cc9f04a7647f659"
+    },
+    "4": {
+      "result.json": "3821147c5632b0fec0ee96f4687929bf668e06cdd92026b11c73efc648890b7f",
+      "startup-proof.json": "dbaabbbc453cb10ac8b8d9dcad25761192147f4ee97a1ea8d2836227cce103f3",
+      "snapshots.jsonl": "5d87e27daa98e0a728eb697d4874cc73d26a642fcc8925f21ffc7dbb94719c43",
+      "clocks.jsonl": "d77a8788daefd90c96a51f9150a5590e83cb4f6cf908a24766e5a0770a9c4680",
+      "thor-manifest.json": "8f922ff525e8001e5388a9b1fd25e816ea32794aaabf8b16d7cf59730cf384cc"
+    },
+    "5": {
+      "result.json": "1b2bd36c2ef28fdede60691250aa01942a366561f98b48eb8bbdc44be30a19c9",
+      "startup-proof.json": "4ff75336a1a8d1b0b3808d84f933eab2b5bc7098c56fd3867deb71a798b1ec8f",
+      "snapshots.jsonl": "5dac942553c89c8e2b4e76c63f2826dabc4b74051788f0e9dd83efe8b7d47127",
+      "clocks.jsonl": "01edac6537357573d5870b82ff0f388ec7f97939eab176d13425a5ab24ae4ead",
+      "thor-manifest.json": "78d45fabf8d82964c9a111712ecda97cd7eb07f8d1457fa29cc9f04a7647f659"
+    }
+  },
+  "measurement_interrupted": false,
+  "new_load": false,
+  "limit": "T2809: Thor math name dispatch differs from Switch direct-ID dispatch. Thor outcome is not Switch improvement evidence.",
+  "finalizer_commit": "d58d7831",
+  "bank_correction": "Pending Investigator recommendation; no implementation or measurement started"
+}
