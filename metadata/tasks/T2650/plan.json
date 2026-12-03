@@ -1,0 +1,35 @@
+{
+  "task": "T2650",
+  "status": "PREPARED_NOT_UPLOADED_WAIT_R1_REVIEW",
+  "ftp_opened": false,
+  "upload_argv": [
+    "python",
+    "tools/sw2_ftp",
+    "put-batch",
+    "V:\\masseffect\\me1-sw2\\out\\t2650\\manifest.json",
+    "--receipt",
+    "V:\\masseffect\\me1-sw2\\out\\t2650\\ftp.json",
+    "--attempts",
+    "1"
+  ],
+  "preserve": [
+    "F4-V1-ME1.nro",
+    "133-savedata-names-ME1.nro",
+    "F4-22-flip-ME1.nro"
+  ],
+  "archive_note": "put-batch never deletes/archives; controls preserved automatically. Inventory/archive follow-up through sw2_ftp after upload; old R1 must be classified before moving.",
+  "metrics": {
+    "state": "ON at compile time: R3_TIMING defaults1; no runtime toggle or activation file",
+    "activation": "Launch F4-R3-ME1.nro; first completed present emits R3_COUNTERS timing=1 and four R3_OBJECT rows, then each256 presents",
+    "persistence": "stderr -> runtime RAM ring -> per-run runtime-lift.log under /me1/runs/<build>/<run>/; nxlink when connected; spdlog t8-upstream.log is separate",
+    "off": "Requires rebuilding all11 consumers with -DR3_TIMING=0; not a runtime setting",
+    "extract": "scripts/t2628/metrics.py at2e21e4fe; cumulative endpoint differences; object_ns/emitted/1000 and cp_cpu_ns/cp_valid_frames/1e6",
+    "limits": [
+      "No output before first present; absent line does not establish OFF",
+      "RAM ring/flush can lose tail; verify actual file after physical run",
+      "Indirect draw denominator is invocations; wall timers include waits",
+      "CP includes residual work, no ticket attribution",
+      "Persistent visible instrumentation status is still missing; no new instrumentation added"
+    ]
+  }
+}

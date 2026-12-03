@@ -1,0 +1,16 @@
+{
+  "files": [
+    {
+      "local": "V:\\masseffect\\me1-sw2\\out\\t2647\\F4-R1-corrected-ME1.nro",
+      "remote": "/switch/F4-R1-corrected-ME1.nro",
+      "sha256": "88c2fc8116fdf8ddf70c261da3d16faf0be95a5fa55a3c27c0a11b198c919f9c",
+      "bytes": 122683448
+    },
+    {
+      "local": "V:\\masseffect\\me1-sw2\\out\\t2642\\F4-R3-ME1.nro",
+      "remote": "/switch/F4-R3-ME1.nro",
+      "sha256": "92a1387d92157d3f3232552e4048fd885b02852237f235249dc6ab1468c14598",
+      "bytes": 122683448
+    }
+  ]
+}
