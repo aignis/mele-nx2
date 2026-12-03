@@ -1,0 +1,36 @@
+{
+  "task": "T2531",
+  "upstream": "8e23388af83fe31ec6372a29e3940e2b459dfc6d",
+  "upstream_patch_sha256": "aaceddeb39338a18a2d04822eb2fa48b7f96075974168a1ba24ba3637edd5add",
+  "baseline": "506238816c9fae32768354fa0b1a5591f562cff0",
+  "baseline_freeze": "496ae285",
+  "candidate": "5f93d751a5548d442888a4e0dec30c6690304bef",
+  "scope": "First independently testable #5219 binding-storage package; not full #5219 or 2.3",
+  "already_present": [
+    "Stateless ForEachImageInRegion first-queried-bucket deduplication (texture_cache.h:234-278), no shared Picked traversal; existing enum ImageFlagBits::Picked is unused traversal residue, not proof implementation is absent.",
+    "MatchAddress first-page selector (#5240), dirty scanner, buffer/image lifetime and two-pass rebind preserved."
+  ],
+  "remaining": [
+    "BucketEntry address/size in page table absent; current vectors hold ImageId and still access Image to test overlap. Requires register/unregister/merge/reused-ID tests.",
+    "Intrusive LRUNode absent; existing LeastRecentlyUsedCache retains separate storage. Must port images and samplers together with GC/lifetime, not swap template alone.",
+    "samplers_mutex and global recursive_mutex remain; upstream removal/per-image locking requires proof against our CPU invalidation and scanner paths. No lock removal in this package.",
+    "Track head/tail consolidation, common small-vector conversion and unused API cleanup require individual exact-diff accounting; not declared applied here.",
+    "ImageInfo constexpr BCn layout table and constructor changes, tiling/pixel-format inlining and format conversion package remain outside this delta; dependencies include host shader/runtime/view/presenter changes in the 27-file upstream patch."
+  ],
+  "delta": [
+    "Restore exact F4 renderer tree first; removes later backend/tracing/scheduler changes from this isolated branch. Do not merge this freeze blindly onto active candidates.",
+    "Only vk_rasterizer.h and layers/01/vk_rasterizer.cpp differ from F4 after binding port. Fixed ImageBinding array replaces static_vector; per-call active count, construct_at only for valid descriptors, two-pass resolution retained.",
+    "Adaptation beyond upstream: capacity assertions and explicit null descriptor type reset preserve baseline null-after-storage behavior; diagnostic metadata logging and cb_descs representation intentionally retained.",
+    "No reimplementation: reuse T2263/2426862b bindings delta, rebuild four F4 consumers rather than reuse incompatible historical objects."
+  ],
+  "R3_contract": [
+    "Image bindings are scratch state per stage invocation, not persistent resolved-resource cache. Array capacity NUM_IMAGES; only prefix num_images is live.",
+    "Null IDs imply default Texture type; valid descriptors reconstructed each call, GetSharp each call. No generation/lifetime contract changed.",
+    "All textures before buffers, merge/rebind, GPU transitions/synchronization and ResetBindings unchanged. Immutable pipeline preparation plan from T2524 remains compatible."
+  ],
+  "validation_limits": [
+    "Snippet bank uses production storage/update snippets and a descriptor double; QEMU ARM64 uses explicit minimal C++ fixture, not libstdc++ or Vulkan.",
+    "No real renderer bank/R0 result, readback, final NRO/check_nro/ISA or Switch2 measurement in this task. No renderer upload authorized before R0.",
+    "No CPU/memory gain claimed; binding storage reduces constructor/destructor work but acceptance requires comparable measurement."
+  ]
+}
