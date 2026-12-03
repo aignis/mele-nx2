@@ -14,4 +14,3 @@ static inline void psmExit(void){}
 static inline int tsInitialize(void){return -1;}
 static inline int tsGetTemperatureMilliC(int x,s32 *p){(void)x;(void)p;return -1;}
 static inline void tsExit(void){}
-
