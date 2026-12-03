@@ -1,0 +1,31 @@
+{
+  "task": "T2398",
+  "integration_base": "0fb2a032a78156a8f973c90466e3c77e1012e927",
+  "artifacts": "out/t2398",
+  "commands": [
+    "python scripts/t2398/prepare.py",
+    "python <root>/out/t2398/control/run.py",
+    "python <root>/out/t2398/candidate/run.py",
+    "python scripts/t2398/finish.py"
+  ],
+  "single_attempt_per_variant": true,
+  "seed_source": "out/t2273-jump-metadata/seed/268435457",
+  "protocol": "Typed Normandy restoration, 30s stabilization, 3x60s, CPU-clock per selected TIDs",
+  "environment": {
+    "ME1_NATIVE_THREADS": "1"
+  },
+  "recipes": {
+    "scripts\\t2398\\prepare.py": "b8ade5460b6d6aae31fbb8f1f4a42851f77f02b4537b141d5666fdfa9903b0e0",
+    "scripts\\t2398\\finish.py": "6f5eb833ca733bb528502acdc71c740a3bf1c3e8782623bbf9d3f7495c7d9e29",
+    "scripts\\t2328\\launch.py": "cb4e3ef528a51fe1868b5cdc10f9aa9af5223ff21e491dcab9450ce30337bef4",
+    "scripts\\t2328\\run.py": "b6510240579beff4c2a4f003ac76d454b1f5e5b616f50b79dc0c0d5c1a5515cd",
+    "scripts\\t2328\\collect.py": "04a96acb671b36fa38431f084df623ab4b1dcf3730222c7854ce6012107cc21f",
+    "scripts\\t2328\\measure.py": "e6280fb257c7f065d92b526970ec3292937405f7f75959f8f762c0eacc5cb85d",
+    "scripts\\t2328\\analyze.py": "9c150ea61aabdab8050c23e544d4b50fea6e4d63cbb652adbc0e2bdf0e7847fe",
+    "scripts\\t2328\\tops.py": "29fec2d9845d0ad1d466b5aeaed20f13320e64c3345c3b8a914ae24818eceddc"
+  },
+  "space_free": {
+    "C:": 253112049664,
+    "V:": 216892964864
+  }
+}
