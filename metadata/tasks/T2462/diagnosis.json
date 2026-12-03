@@ -1,0 +1,226 @@
+{
+  "task": "T2462",
+  "classification": "MEASUREMENT_WINDOW_OMITS_ONSET",
+  "historical_acceptance": "UNCHANGED_NO_RETROACTIVE_PASS",
+  "movement_threshold": 1.0,
+  "attempts": {
+    "game2": {
+      "initial": [
+        -5195.0,
+        10688.1044921875,
+        -36077.84375
+      ],
+      "identity": [
+        "0x2e9cfde0",
+        "0x2f13cb30",
+        "0x2fb15370"
+      ],
+      "typed_identity_constant": true,
+      "initial_to_first_left": 389.14231264996374,
+      "initial_to_last_left": 389.1846967886871,
+      "phases": {
+        "left": {
+          "samples": 9,
+          "successful_hle_reads": 205,
+          "first": [
+            -4806.02685546875,
+            10679.7314453125,
+            -36070.0
+          ],
+          "last": [
+            -4806.02685546875,
+            10677.8466796875,
+            -36070.13671875
+          ],
+          "endpoint_distance": 1.88971783020196,
+          "path_length": 1.88971783020196,
+          "moving_sample_intervals": 1,
+          "frames": 171,
+          "first_delivered_us": 36991,
+          "last_delivered_us": 7862886
+        },
+        "neutral-after-left": {
+          "samples": 9,
+          "successful_hle_reads": 202,
+          "first": [
+            -4806.02685546875,
+            10677.8466796875,
+            -36070.13671875
+          ],
+          "last": [
+            -4806.02685546875,
+            10677.8466796875,
+            -36070.13671875
+          ],
+          "endpoint_distance": 0.0,
+          "path_length": 0.0,
+          "moving_sample_intervals": 0,
+          "frames": 172,
+          "first_delivered_us": 8130074,
+          "last_delivered_us": 15930226
+        },
+        "right": {
+          "samples": 9,
+          "successful_hle_reads": 203,
+          "first": [
+            -5252.7763671875,
+            10677.64453125,
+            -36077.84375
+          ],
+          "last": [
+            -5528.50048828125,
+            10677.64453125,
+            -36070.19921875
+          ],
+          "endpoint_distance": 275.83007415971366,
+          "path_length": 275.83007415971366,
+          "moving_sample_intervals": 1,
+          "frames": 172,
+          "first_delivered_us": 16191190,
+          "last_delivered_us": 23749766
+        },
+        "neutral-after-right": {
+          "samples": 3,
+          "successful_hle_reads": 71,
+          "first": [
+            -5528.50048828125,
+            10677.64453125,
+            -36070.19921875
+          ],
+          "last": [
+            -5528.50048828125,
+            10677.64453125,
+            -36070.19921875
+          ],
+          "endpoint_distance": 0.0,
+          "path_length": 0.0,
+          "moving_sample_intervals": 0,
+          "frames": 43,
+          "first_delivered_us": 24006331,
+          "last_delivered_us": 36510881
+        }
+      },
+      "causal_limit": "No preserved snapshot immediately before arm with frame/time boundary; initial proof precedes uploads. Initial-to-left displacement is evidence of omitted motion, not retrospective route PASS.",
+      "route_limit": "Both directions plateau at repeatable endpoints; collision/route limit is plausible, geometry not observed."
+    },
+    "game3": {
+      "initial": [
+        -5195.0,
+        10688.1044921875,
+        -36077.84375
+      ],
+      "identity": [
+        "0x33e71040",
+        "0x2ab530f0",
+        "0x2e47e4a0"
+      ],
+      "typed_identity_constant": true,
+      "initial_to_first_left": 389.2387386902956,
+      "initial_to_last_left": 389.24365895863355,
+      "phases": {
+        "left": {
+          "samples": 8,
+          "successful_hle_reads": 188,
+          "first": [
+            -4805.9716796875,
+            10677.8916015625,
+            -36070.1328125
+          ],
+          "last": [
+            -4805.9716796875,
+            10677.685546875,
+            -36070.16015625
+          ],
+          "endpoint_distance": 0.20786104710788203,
+          "path_length": 0.20786104710788203,
+          "moving_sample_intervals": 1,
+          "frames": 151,
+          "first_delivered_us": 34442,
+          "last_delivered_us": 7756535
+        },
+        "neutral-after-left": {
+          "samples": 8,
+          "successful_hle_reads": 182,
+          "first": [
+            -4805.9716796875,
+            10677.685546875,
+            -36070.16015625
+          ],
+          "last": [
+            -4805.9716796875,
+            10677.685546875,
+            -36070.16015625
+          ],
+          "endpoint_distance": 0.0,
+          "path_length": 0.0,
+          "moving_sample_intervals": 0,
+          "frames": 153,
+          "first_delivered_us": 8025002,
+          "last_delivered_us": 15761601
+        },
+        "right": {
+          "samples": 8,
+          "successful_hle_reads": 192,
+          "first": [
+            -5302.88525390625,
+            10677.7861328125,
+            -36073.14453125
+          ],
+          "last": [
+            -5528.5029296875,
+            10677.7861328125,
+            -36070.1796875
+          ],
+          "endpoint_distance": 225.63715545848197,
+          "path_length": 225.63715545848197,
+          "moving_sample_intervals": 1,
+          "frames": 160,
+          "first_delivered_us": 16029038,
+          "last_delivered_us": 23917537
+        },
+        "neutral-after-right": {
+          "samples": 3,
+          "successful_hle_reads": 91,
+          "first": [
+            -5528.5029296875,
+            10677.7861328125,
+            -36070.1796875
+          ],
+          "last": [
+            -5528.5029296875,
+            10677.7861328125,
+            -36070.1796875
+          ],
+          "endpoint_distance": 0.0,
+          "path_length": 0.0,
+          "moving_sample_intervals": 0,
+          "frames": 47,
+          "first_delivered_us": 24175681,
+          "last_delivered_us": 27547648
+        }
+      },
+      "causal_limit": "No preserved snapshot immediately before arm with frame/time boundary; initial proof precedes uploads. Initial-to-left displacement is evidence of omitted motion, not retrospective route PASS.",
+      "route_limit": "Both directions plateau at repeatable endpoints; collision/route limit is plausible, geometry not observed."
+    }
+  },
+  "evidence": {
+    "game2\\result.json": "796b5a6076dbd11b331633e2385903103c7025e03170b3fa4420106cd48cfd0a",
+    "game2\\active-snapshots.jsonl": "3add6f4fcc40d5b88158b4b0d92213fb14b8315687b4c85831846a65fe68e18d",
+    "game2\\device\\active-pad.jsonl": "527ac8d5efe2821139e5f42ed4cdaae2d5db624e62218148b9ac5526a1534253",
+    "game3\\result.json": "384c357a50c29d84c57f05ce16ce426378db9c8c83f32e71a70c9d9942d59c56",
+    "game3\\active-snapshots.jsonl": "433395b9c7a77c1dd770ad95599797f6d7510e760bb447cff94ea562fef93e53",
+    "game3\\device\\active-pad.jsonl": "6d20f696a5a4e29de96ab918428a82dfe8cd2c1a998ab7af4bdcf55b6cc91823",
+    "repeat-result.json": "59e38fa0078c1c76c44f8cf68d811fed2d90bdf49139cd43c8119afc02c95277"
+  },
+  "correction": {
+    "source_commit": "6c91a2e8225f2059916b70c5a454fa47a9543063",
+    "source_blob_sha256": "91b27ec320def607246255c85611053e2ab0b00d5ca4648cd7285c8233884f59",
+    "source_newlines": "CRLF checkout; normalized text equals Git blob",
+    "input_monitor_sha256": "593bf4c091783e7d8404385df4f6bd054464ad30bc81601f5742f625938de62e",
+    "prepared_monitor_sha256": "70d6b3abf5d3c349d8fc16f16e6da52cbde18679e6f8855006c52ce59d2e91da",
+    "validator_sha256": "ab5194d8355b0fde1a8c8250e870f53b6e87cef0fe289724f80b76dffc2d0ab7",
+    "audio_lines_unchanged": true,
+    "offline_tests": "PASS: synthetic omitted onset, 9 negatives, patch syntax",
+    "next_execution": "NOT_RUN; fresh package required"
+  }
+}
