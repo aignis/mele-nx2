@@ -3,7 +3,7 @@ from pathlib import Path
 import subprocess,sys,json,hashlib,datetime
 W=Path(__file__).resolve().parents[2];O=Path('V:/masseffect/me1-sw2/out/t2806');M=W/'metadata/tasks/T2806'
 subprocess.run([sys.executable,str(W/'scripts/t2806/evaluate.py'),str(O)],check=True)
-x=json.loads((O/'evaluation.json').read_text());m=x['metrics']['principal'];assert len(x['windows'])==16
+x=json.loads((O/'evaluation.json').read_text());assert any('T2809' in v for v in x['limits']);m=x['metrics']['principal'];assert len(x['windows'])==16
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 assert subprocess.check_output(['git','branch','--show-current'],cwd=W,text=True).strip()=='e1/t2806-nzcv-spill'
 assert subprocess.check_output(['git','diff','c9a6b8f0','--','runtime/switch/source/sw_trampoline.S','scripts/gen_fast_trampoline.py'],cwd=W,text=True)==''
