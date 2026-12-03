@@ -1,7 +1,7 @@
 {
   "task": "T2567",
   "composition_task": "T2566",
-  "status": "WAITING_UNIQUE_REVIEW",
+  "status": "DELIVERED_SIZE_PASS",
   "source_commit": "c930bb34f6e98708fb47ff80181d580572265ad9",
   "candidate": {
     "local": "V:\\masseffect\\me1-sw2\\out\\t2567-final-owners\\F4-22-owners-ME1.nro",
@@ -11,8 +11,9 @@
   },
   "final_elf_sha256": "eb903d0936f00928ecdc83404c9fbad73844ffc0724c41d4c250930e8433547b",
   "review": {
-    "status": "PENDING",
-    "required": "Exact final hashes and T2567 aggregate telemetry delta"
+    "task": "T2577",
+    "status": "PASS",
+    "form": "Exact-hash favorable verdict relayed by orchestrator"
   },
   "isa": {
     "status": "PASS_INCREMENTAL_ISA_ONLY",
@@ -53,12 +54,16 @@
       "Present API requests/s, not rendered FPS; retain physical FPS comparison",
       "Shared sink: 256 batches/8MiB per run; recorder loss or missing window endpoints invalidate missing intervals",
       "No physical percentage yet; no per-submit logs; no new renderer layouts; Liverpool inherited by hash"
-    ]
+    ],
+    "percentage_meaning": "Share of queued submits selecting live_indirect wait; not measured blocked duration",
+    "physical_fps": "Overlay FPS required; Present API/s is auxiliary and cannot substitute"
   },
-  "ftp_opened": false,
+  "ftp_opened": true,
   "sd_profiles_changed": false,
   "space_free": {
-    "C": 276460335104,
-    "V": 196141383680
-  }
+    "C": 276440432640,
+    "V": 196074799104
+  },
+  "ftp_receipt": "metadata/tasks/T2567/ftp.json",
+  "ftp_receipt_sha256": "4b70c46c79fa4dc9e404aa9e449ff7acd9056423eaeff8a148cc0827f3006c8d"
 }
