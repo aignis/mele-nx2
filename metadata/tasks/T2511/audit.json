@@ -1,0 +1,86 @@
+{
+  "task": "T2511",
+  "same_renderer_revision": false,
+  "shared_layout_compatible": false,
+  "f4_commit": "506238816c9fae32768354fa0b1a5591f562cff0",
+  "candidate_commit": "1c0a009cf4a19f505ebaa44c1036b5a214fa383b",
+  "candidate_backend_sha256": "887137f04b2cb2ac6d76ce17dc843cbb1c70af781e98dcec209dc7675e23cdf0",
+  "changed_archive_members": [
+    "backend.cpp.o"
+  ],
+  "archive_members": 187,
+  "header_differences": [
+    {
+      "path": "renderer/base133/layers/01/t2217_trace.h",
+      "f4_sha256": null,
+      "candidate_sha256": "eb0ddd3b5a0333d068efa6764f7b11de2a384cc98b2286839529f6a71c0ca6b5"
+    },
+    {
+      "path": "renderer/base133/base/video_core/amdgpu/liverpool.h",
+      "f4_sha256": "d579167291559e29fbd6aba39eeac487387e997f9928a5a323b3772aae61ec12",
+      "candidate_sha256": "201dd5aa52364e98bde104e1509e8fb51decbb2155d0111f2b68e480db94ac6f"
+    },
+    {
+      "path": "renderer/base133/base/video_core/renderer_vulkan/vk_rasterizer.h",
+      "f4_sha256": "dab7433555d725b6cc8268739a03f006692441cff2f9c07031ef59f2dd3221f5",
+      "candidate_sha256": "6c420954114e437a89c1cdca855ee598883d7cd7751fa67ce864c9ecc9bbcc46"
+    }
+  ],
+  "arm_sizes": {
+    "f4": {
+      "Task": 8,
+      "promise": 8,
+      "promise_ticket_offset": 0,
+      "ticket": 8,
+      "CmdBuffer": 32,
+      "Span": 24,
+      "Span_words_offset": 8,
+      "Span_dwords_offset": 16,
+      "Batch": 104,
+      "Batch_owner_offset": 72,
+      "Batch_ticket_offset": 88,
+      "Batch_bytes_offset": 96,
+      "Queue": 88,
+      "RenderSpan": 16,
+      "RenderJob": 72,
+      "RenderJob_spans_offset": 40,
+      "RenderJob_guest_offset": 48,
+      "RenderSink": 8,
+      "BufferAttr": 20,
+      "Rasterizer_allocation_from_actual_object": 173968
+    },
+    "candidate": {
+      "Task": 8,
+      "promise": 8,
+      "promise_ticket_offset": 0,
+      "ticket": 8,
+      "CmdBuffer": 32,
+      "Span": 24,
+      "Span_words_offset": 8,
+      "Span_dwords_offset": 16,
+      "Batch": 104,
+      "Batch_owner_offset": 72,
+      "Batch_ticket_offset": 88,
+      "Batch_bytes_offset": 96,
+      "Queue": 88,
+      "RenderSpan": 16,
+      "RenderJob": 72,
+      "RenderJob_spans_offset": 40,
+      "RenderJob_guest_offset": 48,
+      "RenderSink": 8,
+      "BufferAttr": 20,
+      "Rasterizer_allocation_from_actual_object": 173960
+    }
+  },
+  "unchanged_contract_headers": {
+    "renderer/base133/layers/01/t2004_owned_submit.h": "7ef1d9e0bcdfb3ae41f1d8b1f85cb03b63bfa83f22617cffa55b8d74789a2782",
+    "renderer/base133/layers/01/lift_videocore_abi.h": "9ee55aaa8d6cafc2cf35535cf3be53395ac77a243fc36a6a7d7d61ef462baf59",
+    "runtime/switch/source/lift_render_job.h": "6cb3087ed61cd308dd613044a8c89e6683203198470d850a326e6c5155f70883"
+  },
+  "finding": "Candidate backend allocates 173960 bytes for old archive Rasterizer constructor compiled for 173968 bytes. Different image_bindings storage layout; not a coherent replacement.",
+  "limits": [
+    "No production source/object changed, no NRO composed",
+    "Isolated layout probes use actual extracted Task/Queue/ABI headers; whole Rasterizer allocation measured from existing ARM objects",
+    "Does not identify physical crash PC or exclude independent deferred-present defect"
+  ]
+}
