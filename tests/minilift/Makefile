@@ -1,7 +1,7 @@
 # Mini guest runners reuse the runtime's arena, trampoline, dispatcher and threads.
 ROOT := $(abspath ../..)
 CASE ?= fcmp
-ifeq ($(filter $(CASE),fcmp atomic atomic-unaligned refcount rendezvous),)
+ifeq ($(filter $(CASE),fcmp atomic atomic-unaligned refcount rendezvous publish publish-relaxed),)
 $(error unknown mini CASE)
 endif
 OUT := $(ROOT)/out/minilift/$(CASE)
@@ -12,7 +12,7 @@ HOST_BIN := $(OUT)/mini-$(CASE)-host
 HOST_CC ?= aarch64-linux-gnu-gcc
 HOST_FLAGS := -O2 -static -no-pie -march=armv8.5-a -ffunction-sections -fdata-sections -I$(SRC) -DMINI_ENTRY=$(MINI_ENTRY) -DMINI_NAME='"$(MINI_NAME)"'
 HOST_SOURCES := $(ROOT)/tests/minilift/mini_adapter.c $(SRC)/lift_guest_arena.c $(SRC)/lift_threads.c $(BARE)/threads.S $(BARE)/trampoline.S $(BARE)/dispatch_guest.S $(OUT)/dispatch_gen.c $(OUT)/code_000.s
-ifeq ($(CASE),rendezvous)
+ifneq ($(filter $(CASE),rendezvous publish publish-relaxed),)
 HOST_FLAGS += -DMINI_SYNC -fshort-wchar
 HOST_SOURCES += $(ROOT)/tests/minilift/mini_sync_support.c $(BARE)/guest_call.S $(OUT)/sw_libc_shims.c
 endif
