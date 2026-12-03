@@ -1,6 +1,6 @@
 """Frozen-source exact math, real dispatcher/cache and ARM bridge contracts."""
 from pathlib import Path
-import argparse, fcntl, hashlib, json, re, subprocess, shutil, tarfile, io
+import argparse, fcntl, hashlib, json, re, subprocess, shutil, tarfile, io, os
 
 W=Path(__file__).resolve().parents[2]
 G=Path('/mnt/v/masseffect/me1-sw2/.git')
@@ -24,6 +24,15 @@ def main():
             data=tar.extractfile(member).read();q=S/member.name;q.parent.mkdir(parents=True,exist_ok=True);q.write_bytes(data)
             identity.append(dict(path=member.name,sha256=hashlib.sha256(data).hexdigest()))
     (O/'source-identity.json').write_text(json.dumps(dict(commit=a.commit,archive_sha256=hashlib.sha256(archive).hexdigest(),sources=identity),indent=2))
+    before_ids=blob(BASE,'runtime/switch/source/lift_hle_route.h').decode()
+    ids=lambda text:dict(re.findall(r'(LIFT_OP_\w+)=(\d+)',text))
+    old_ids=ids(before_ids);new_ids=ids((S/'runtime/switch/source/lift_hle_route.h').read_text())
+    assert all(new_ids[k]==v for k,v in old_ids.items()) and len(new_ids)==len(old_ids)+57
+    ctx=blob('9939926b','scripts/t1931/frozen/home/icasula/e2-t1178-hle-thor/runtime/bare/guest_context.c')
+    assert hashlib.sha256(ctx).hexdigest()=='30f46fb21400660dd54f8a381abe975da86bebff7f34897e7c13fbb024f4871f'
+    (B/'f4-guest-context.c').write_bytes(ctx)
+    os.environ['T2592_CONTEXT_SOURCE']=str(B/'f4-guest-context.c')
+    os.environ['T2592_THREADS_SOURCE']=str(S/'scripts/t2039/lift_threads.c')
     names=json.loads((S/'scripts/t2592/operations.json').read_text())
     (B/'math-operations.inc').write_text(''.join('{"'+n+'",LIFT_OP_'+n+'},\n' for n in names.values()))
     original=blob(BASE,'runtime/bare/libm_shims.c').decode()
@@ -53,6 +62,7 @@ def main():
     fixture=(S/'scripts/t1987/cache-fixture.c').read_text().split('int main(void){')[0]
     begin=fixture.index('const char *me1_name_for(');end=fixture.index('\n',begin)
     fixture=fixture[:begin]+'static const char *selected_name;\nstatic unsigned resolve_calls;\nconst char *me1_name_for(uint64_t s){(void)s;resolve_calls++;return selected_name;}'+fixture[end:]
+    fixture=fixture.replace('void lift_trace_hle(const char *n,uint64_t s,const uint64_t *a,uint64_t r){(void)n;(void)s;(void)a;(void)r;}', 'void t2592_nested_trace(void);\nvoid lift_trace_hle(const char *n,uint64_t s,const uint64_t *a,uint64_t r){(void)n;(void)s;(void)a;(void)r;t2592_nested_trace();}')
     fixture+='\n'+(S/'scripts/t2592/cache-main.c').read_text()
     (B/'cache.c').write_text(fixture)
     includes=inc+['-I'+str(S/'scripts/t2039'),'-I'+str(S/'runtime/switch/savedata'),'-I'+str(R/'out/codex-imports/final'),'-I'+str(R/'out/pd3-gen'),'-I'+str(R/'out/lift-gen')]

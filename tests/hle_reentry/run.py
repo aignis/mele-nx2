@@ -1,5 +1,5 @@
 """Real dispatcher + real stack bridge, nested callbacks and legacy-mailbox negative."""
-import ast,json,subprocess,sys,hashlib
+import ast,json,subprocess,sys,hashlib,os
 from pathlib import Path
 root=Path(__file__).resolve().parents[2];out=Path(sys.argv[1]);imports=Path(sys.argv[2]);out.mkdir(parents=True,exist_ok=False)
 # Reuse the initialized800B architectural snapshot and full-width GPR patterns.
@@ -22,7 +22,10 @@ for name,shim,site in [('inner_guest','inner_shim',0x10001000),('leaf_guest','le
 a+='.section .rodata\n.p2align 4\n.Lpatterns:\n'+''.join(' .byte '+','.join(str((i*17+j*7+1)&255) for j in range(16))+'\n' for i in range(32))
 (out/'probe.S').write_text(a)
 c=(root/'tests/hle_reentry/contract.c').read_text().replace('static unsigned failures,depth,max_depth,outer_mode,crossings;','static unsigned failures,depth,max_depth,crossings;\nunsigned outer_mode;')
-runtime=(root/'runtime/switch/source/lift_threads.c').read_text()
+runtime=Path(os.environ.get('T2592_THREADS_SOURCE',str(root/'runtime/switch/source/lift_threads.c'))).read_text()
+context_source=Path(os.environ.get('T2592_CONTEXT_SOURCE',str(root/'runtime/bare/guest_context.c')))
+if os.environ.get('T2592_THREADS_SOURCE'):
+ c=c.replace('/* PRODUCTION_QUOTA_AND_DEPTH */','static unsigned lift_preemptive_mode,native_backoff_rounds,lift_native_spin_left;\nstatic void native_progress(const char *n){(void)n;if(lift_preemptive_mode)abort();}\nstatic void native_backoff(void){abort();}\n/* PRODUCTION_QUOTA_AND_DEPTH */')
 def function(name):
  begin=runtime.index('void '+name+'(');depth=0
  for pos in range(runtime.index('{',begin),len(runtime)):
@@ -35,7 +38,7 @@ clobber=[f'movi v{i}.16b,#0xa5' for i in range(32)]+[f'mov x{i},#{0xab00+i}' for
 regs=','.join(json.dumps(x) for x in ([f'x{i}' for i in range(19)]+[f'v{i}' for i in range(32)]+['cc','memory']))
 c=c.replace('/* AGGRESSIVE_CLOBBER */','__asm__ volatile('+json.dumps('\n'.join(clobber))+' ::: '+regs+');');(out/'fixture.c').write_text(c)
 legacy=subprocess.check_output(['git','show','96be21b4fa5daaf885247faf28ca0fa99d805fd1:runtime/bare/trampoline.S'],cwd=root,text=True);(out/'legacy.S').write_text(legacy)
-math=(root/'runtime/bare/libm_shims.c').read_text();assert 'extern uint8_t guest[];' in math;(out/'libm.c').write_text(math.replace('extern uint8_t guest[];','extern uint8_t *guest;'))
+math=(root/'runtime/bare/libm_shims.c').read_text();assert 'extern uint8_t guest[];' in math;(out/'libm.c').write_text(math.replace('extern uint8_t guest[];','extern uint8_t *guest;').replace('#include "../switch/source/lift_hle_route.h"','#include "lift_hle_route.h"'))
 # Targeted negative: a per-entry context pointer misses a binding change.
 saved_context=(root/'runtime/bare/trampoline.S').read_text()
 saved_context=saved_context.replace('    bl _recomp_guest_context_v2\n    ldr x3,[sp,#832]', '    bl _recomp_guest_context_v2\n    str x16,[sp,#848]\n    ldr x3,[sp,#832]',1)
@@ -45,7 +48,7 @@ saved_context=head+tail.replace('    bl _recomp_guest_context_v2','    ldr x16,[
 (out/'saved-entry-context.S').write_text(saved_context)
 reports=[]
 for name,bridge,expected in [('positive',root/'runtime/bare/trampoline.S',0),('negative-legacy-mailbox',out/'legacy.S',1),('negative-saved-entry-context',out/'saved-entry-context.S',1)]:
- exe=out/name;cmd=['aarch64-linux-gnu-gcc','-static','-no-pie','-O2','-ffunction-sections','-fdata-sections','-DME1_HOST_BENCH','-I'+str(root/'runtime/bare'),'-I'+str(root/'runtime/switch/source'),'-I'+str(imports),str(out/'fixture.c'),str(out/'libm.c'),str(out/'probe.S'),str(bridge),str(root/'runtime/bare/guest_call.S'),str(root/'runtime/bare/guest_context.c'),str(root/'runtime/bare/guest_context.S'),str(root/'runtime/switch/source/lift_dispatch.c'),str(root/'runtime/switch/source/lift_spin_yield.S'),'-Wl,--gc-sections','-o',str(exe)]
+ exe=out/name;cmd=['aarch64-linux-gnu-gcc','-static','-no-pie','-O2','-ffunction-sections','-fdata-sections','-DME1_HOST_BENCH','-I'+str(root/'runtime/bare'),'-I'+str(root/'runtime/switch/source'),'-I'+str(imports),str(out/'fixture.c'),str(out/'libm.c'),str(out/'probe.S'),str(bridge),str(root/'runtime/bare/guest_call.S'),str(context_source),str(root/'runtime/bare/guest_context.S'),str(root/'runtime/switch/source/lift_dispatch.c'),str(root/'runtime/switch/source/lift_spin_yield.S'),'-Wl,--gc-sections','-o',str(exe)]
  with (out/(name+'-build.log')).open('w') as log:r=subprocess.run(cmd,stdout=log,stderr=subprocess.STDOUT)
  if r.returncode:raise RuntimeError('build failed: '+str(out/(name+'-build.log')))
  r=subprocess.run(['qemu-aarch64-static','-cpu','max',str(exe)],capture_output=True,text=True,timeout=20);(out/(name+'.log')).write_text(r.stdout+r.stderr);print(name,r.returncode,r.stdout[-1800:],flush=True)

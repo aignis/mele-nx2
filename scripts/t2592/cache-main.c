@@ -15,6 +15,15 @@ static void math_pair(const char *name,void *shim,uint64_t site) {
  assert(!memcmp(a,frame.args,sizeof a));assert(!lock_calls && !broadcast_calls);
  pairs++;
 }
+static unsigned nested_active,nested_calls;
+void t2592_nested_trace(void) {
+ if(!nested_active)return;
+ nested_active=0;
+ LiftHleCall inner={0};inner.args[22]=UINT64_C(0x4022000000000000);
+ host_shim_hit((void*)0xdef0,UINT64_C(0x10001000),&inner);
+ assert(inner.result.fp_set==1 && inner.result.fp_bits==UINT64_C(0x4008000000000000));
+ nested_calls++;
+}
 int main(void) {
  guest=mmap(NULL,UINT64_C(0x100000000),PROT_READ|PROT_WRITE,MAP_PRIVATE|MAP_ANONYMOUS|MAP_NORESERVE,-1,0);assert(guest!=MAP_FAILED);
  static const struct {const char *name;unsigned operation;} ops[]={
@@ -40,11 +49,13 @@ int main(void) {
    before=resolve_calls;math_pair("sqrt",(void*)0x9990,0x1000);assert(resolve_calls==before);
    math_pair("sqrt",(void*)0x9990,0x10001000);assert(resolve_calls==before+1);
  }
+ selected_name="sqrt";nested_active=1;math_pair("sqrt",(void*)0xabc0,UINT64_C(0x1000));assert(nested_calls==1);
  LiftHleRoute rt;hle_resolve_route("unknown_math_candidate",&rt);assert(!rt.operation && !rt.provider);
  uint64_t a[38]={0};LiftHleResult r={0};assert(hle_dispatch_route("unknown_math_candidate",a,&r,&rt)==0);
  memcpy(guest+0x1000,"hello",6);hle_resolve_route("strlen",&rt);assert(rt.operation==LIFT_OP_strlen);
  a[5]=0x1000;assert(hle_dispatch_route("strlen",a,&r,&rt)==5);
  hle_resolve_route("pthread_mutex_lock",&rt);assert(rt.lock && rt.can_block);
+ puts("PASS nested real dispatcher FP result preserved across colliding cache replacement");
  puts("PASS UNKNOWN and nonmath fallback; unchanged lock classification");
  printf("PASS real host_shim_hit/cache/body: %u exact pairs; cold/hot/collision/changed shim; no math locks\n",pairs);
  return 0;
