@@ -37,13 +37,15 @@ def block(s,start):
 backend=(W/'renderer/base133/layers/01/backend.cpp').read_text()
 cpp=(P/'out/t2567/bank/bank.cpp').read_text().split('int main(){')[0]
 cpp=cpp.replace(cpp.splitlines()[0],'#include "'+str(W/'runtime/switch/source/lift_t633_queue.h')+'"')
-cpp='#include "t2595_flip_completion.h"\n'+cpp
+cpp='#include "t2595_flip_completion.h"\n#include "t2600_flip_measure.h"\n'+cpp
 for start in ['class ApiFifo {','struct CapturedSubmit {','extern "C" int lift_vc_submit_gfx_capture(','extern "C" int lift_vc_submit_gfx(']:
     cpp=cpp.replace(block(cpp,start),block(backend,start))
 present=block(backend,'extern "C" int lift_vc_present_flip(')
 start=present.index('  if(!blank)output_buffer(');end=present.index(' }catch(const std::exception& error){ptr->faulted')
 present=present[:start]+'''  if(!blank && fail_present)throw std::runtime_error("controlled present failure");
   completion->wait_ns=T8::Profile::Now()-wait_begin;
+  if(completion->done)T2600::cp.Frame(completion->flip,completion->ticket,completion->wait_ns,
+    [](const char* p,size_t n){return lift_t633_enqueue && lift_t633_enqueue(p,n);});
   ++presented;completion->Complete(true);
 '''+present[end:]
 cpp=cpp.replace(block(cpp,'extern "C" int lift_vc_present('),'bool fail_present=false;\n'+present+'\n'+block(backend,'extern "C" int lift_vc_present('))
@@ -54,6 +56,18 @@ void callback(const LiftVcFlip* d,int success,uint64_t ticket,uint64_t wait){
  std::lock_guard lock(results_mutex);results.push_back({d->sequence,ticket,wait,bool(success)});
 }
 int main(){
+ T2600::Reporter reporter;std::string rows;auto sink=[&](const char* p,size_t n){rows.append(p,n);return true;};
+ LiftVcFlip sample{9,8,0,1,0,0};
+ for(unsigned i=0;i<119;i++)reporter.Frame(sample,17,450,sink);
+ assert(rows.empty());sample.index=-1;reporter.Frame(sample,18,900,sink);
+ assert(rows.find("labels_deferred=1 wait_samples=1 wait_max_ns=450")!=std::string::npos);
+ assert(rows.find("labels_deferred=0 wait_samples=1 wait_max_ns=900")!=std::string::npos);
+ assert(reporter.frames==0 && reporter.dropped_frames==0);
+ reporter.Frame(sample,19,0,sink);reporter.Flush([](const char*,size_t){return false;});
+ assert(reporter.dropped_frames==1);
+ rows.clear();reporter.Frame(sample,20,0,sink);reporter.Flush(sink);
+ assert(rows.find("dropped_frames=1")!=std::string::npos);
+ puts("PASS per-frame telemetry: units, indexed/blank obligations, 120-frame batch, failed sink and tail flush");
  reset();std::vector<u32> direct{0xc0001000,11};assert(send(direct)==0);until([]{return probes.load()>0;});
  LiftVcFlip desc{1,10,0,1,0,22};assert(!lift_vc_present_flip(0,22,&desc,callback));desc.sequence=999;
  direct[1]=33;assert(send(direct)==0);assert(results.empty());assert(api_mutex.try_lock());api_mutex.unlock();
@@ -73,6 +87,10 @@ int main(){
  reset();desc.index=-1;desc.sequence=40;assert(!lift_vc_present_flip(~0u,22,&desc,callback));context->work->Close();
  assert(results.size()==1 && results[0].success);context.reset();assert(probes==0);
  puts("PASS blank descriptor waits FIFO without indexing a buffer");
+ T2600::cp.Flush([](const char* p,size_t n){return lift_t633_enqueue(p,n);});
+ std::string telemetry;auto capture=[](const char* p,size_t n){assert(std::string(p,n).find("T2600 flip generation=")!=std::string::npos);return 1;};
+ lift_t633_drain(capture);assert(t633_queue.accepted>0);
+ puts("PASS backend present path activates per-frame telemetry through real recorder queue");
 }
 '''
 (O/'backend-bank.cpp').write_text(cpp);(B/'backend-bank.cpp').write_text(cpp)
@@ -89,4 +107,4 @@ if not H.is_dir():
 run('backend-arm-compile',['clang++-19','--target=aarch64-linux-gnu','-std=c++23','-O1','-g','-pthread','-nostdinc++','-isystem',H,'-isystem',H/'aarch64-linux-gnu','-isystem','/usr/aarch64-linux-gnu/include',inc,'-c',B/'backend-bank.cpp','-o',B/'backend-arm.o'])
 run('backend-arm-link',['aarch64-linux-gnu-gcc','-pthread',B/'backend-arm.o','/usr/aarch64-linux-gnu/lib/libstdc++.so.6','-lm','-o',B/'backend-arm'])
 run('backend-qemu',['qemu-aarch64-static','-L','/usr/aarch64-linux-gnu',B/'backend-arm'])
-(O/'result.json').write_text(json.dumps(dict(task='T2595',status='PASS_DIRECTED_FLIP',commands=rows,backend_sha256=sha(W/'renderer/base133/layers/01/backend.cpp'),generated_bank_sha256=sha(O/'backend-bank.cpp'),limits=['Controlled Vulkan output; no GPU/physical acceptance','EOP/RELEASE_MEM unchanged; no NRO composition']),indent=2))
+(O/'result.json').write_text(json.dumps(dict(task='T2595',status='PASS_DIRECTED_FLIP',commands=rows,backend_sha256=sha(W/'renderer/base133/layers/01/backend.cpp'),generated_bank_sha256=sha(O/'backend-bank.cpp'),limits=['Controlled Vulkan output; no GPU/physical acceptance','EOP/RELEASE_MEM unchanged; tests do not execute final Horizon ELF']),indent=2))

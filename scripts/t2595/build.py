@@ -14,7 +14,7 @@ for p in ['/mnt/c', '/mnt/v', '/tmp']:
 for p in [S, O, B / 'objects']:
     p.mkdir(parents=True, exist_ok=True)
 G=['git','--git-dir='+str(P/'.git')]
-commit = subprocess.check_output(G+['rev-parse','entrega/2595-f4-22-flip'],text=True).strip()
+commit = subprocess.check_output(G+['rev-parse','entrega/2600-f4-22-flip'],text=True).strip()
 assert Path(__file__).read_bytes().replace(b'\r\n',b'\n')==subprocess.check_output(G+['show',commit+':scripts/t2595/build.py'])
 with tarfile.open(fileobj=io.BytesIO(subprocess.check_output([
         *G, 'archive', commit, 'renderer/base133', 'runtime',
@@ -28,7 +28,7 @@ sys.path.insert(0, str(S / 'scripts/t1987'))
 from compile_with_receipt import compile_with_receipt
 units = sys.argv[1:]
 assert units, 'Specify changed object names only'
-rows = []
+rows = [r for r in read(O/'objects.json')['objects'] if r['member'] not in units]
 for name in units:
     renderer = name == 'backend.cpp.o'
     old = read(W / 'metadata/tasks/T2567/backend.cpp.o.receipt.json' if renderer else P / 'out/t2309-f3' / (name + '.receipt.json'))

@@ -1,6 +1,7 @@
 #include "t2004_owned_submit.h"
 #include "t2538_indirect_owner.h"
 #include "t2567_submit_measure.h"
+#include "t2600_flip_measure.h"
 #include "t2595_flip_completion.h"
 #include "blackbox116.h"
 #include "candidate115.h"
@@ -728,6 +729,8 @@ extern "C" int lift_vc_present_flip(uint32_t index,uint64_t flip_arg,const LiftV
   completion->wait_ns=T8::Profile::Now()-wait_begin;
   VideoCore::DirtyScanner::Counters dc{};
   run_on_gpu(c,[&]{auto& scanner=c.rasterizer->GetDirtyScanner();dc=scanner.TakeFlipCounters();scanner.AdvanceFrame();
+   if(completion->done)T2600::cp.Frame(completion->flip,completion->ticket,completion->wait_ns,
+    [](const char* p,size_t n){return lift_t633_enqueue && lift_t633_enqueue(p,n);});
    PublishHudPass();
    T633::Flush();
    T2567::cp.Publish(submit_ns,submit_counts,[](const char* p,size_t n){return lift_t633_enqueue && lift_t633_enqueue(p,n);});
