@@ -4,7 +4,6 @@
 #pragma once
 
 #include "shader_recompiler/profile.h"
-#include "video_core/renderer_vulkan/buffer_binding_plan.h"
 #include "shader_recompiler/runtime_info.h"
 #include "video_core/renderer_vulkan/vk_common.h"
 
@@ -58,10 +57,6 @@ public:
         return is_compute;
     }
 
-    auto GetBufferOperations(const Shader::Info& stage) const {
-        return buffer_binding_plan->Operations(stage);
-    }
-
     using DescriptorWrites = std::vector<vk::WriteDescriptorSet>;
     using BufferBarriers = boost::container::small_vector<vk::BufferMemoryBarrier2, 16>;
 
@@ -79,7 +74,6 @@ protected:
     vk::UniquePipelineLayout pipeline_layout;
     vk::UniqueDescriptorSetLayout desc_layout;
     std::array<const Shader::Info*, Shader::MaxStageTypes> stages{};
-    std::optional<BufferBindingPlan<Shader::Info>> buffer_binding_plan;
     bool uses_push_descriptors{};
     bool is_compute;
 };

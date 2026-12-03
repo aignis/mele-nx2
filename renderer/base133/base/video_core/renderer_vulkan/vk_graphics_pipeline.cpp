@@ -38,7 +38,6 @@ GraphicsPipeline::GraphicsPipeline(
       fetch_shader{std::move(fetch_shader_)} {
     const vk::Device device = instance.GetDevice();
     std::ranges::copy(infos, stages.begin());
-    buffer_binding_plan.emplace(GetStages());
     BuildDescSetLayout(preloading);
     const auto debug_str = GetDebugString();
 

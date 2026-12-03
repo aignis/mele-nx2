@@ -580,7 +580,7 @@ bool Rasterizer::BindResources(const Pipeline* pipeline) {
     }
     for (auto& [stage, buffer_binding] : buffer_stages) {
         T1285::consumer=snapshot_consumer;
-        BindBuffers(*stage, pipeline->GetBufferOperations(*stage), buffer_binding, push_data);
+        BindBuffers(*stage, buffer_binding, push_data);
         T1285::consumer=false;
     }
 
@@ -757,18 +757,13 @@ bool Rasterizer::IsComputeImageClear(const Pipeline* pipeline) {
     return true;
 }
 
-void Rasterizer::BindBuffers(const Shader::Info& stage,
-                             std::span<const BufferBindingOperation> operations,
-                             Shader::Backend::Bindings& binding,
+void Rasterizer::BindBuffers(const Shader::Info& stage, Shader::Backend::Bindings& binding,
                              Shader::PushData& push_data) {
-    ASSERT(operations.size() == stage.buffers.size());
     buffer_bindings.clear();
 
-    for (std::size_t index = 0; index < stage.buffers.size(); ++index) {
-        const auto& desc = stage.buffers[index];
-        const auto& operation = operations[index];
+    for (const auto& desc : stage.buffers) {
         const auto vsharp = desc.GetSharp(stage);
-        if (operation.type == Shader::BufferType::Guest && vsharp.base_address != 0 && vsharp.GetSize() > 0) {
+        if (!desc.IsSpecial() && vsharp.base_address != 0 && vsharp.GetSize() > 0) {
             const u64 size = memory->ClampRangeSize(vsharp.base_address, vsharp.GetSize());
             const auto buffer_id = buffer_cache.FindBuffer(vsharp.base_address, size);
             buffer_bindings.emplace_back(buffer_id, vsharp, size);
@@ -780,20 +775,20 @@ void Rasterizer::BindBuffers(const Shader::Info& stage,
     // Second pass to re-bind buffers that were updated after binding
     for (u32 i = 0; i < buffer_bindings.size(); i++) {
         const auto& [buffer_id, vsharp, size] = buffer_bindings[i];
-        const auto& operation = operations[i];
+        const auto& desc = stage.buffers[i];
         const u32 alignment = instance.StorageMinAlignment();
         // Buffer is not from the cache, either a special buffer or unbound.
         if (!buffer_id) {
-            if (operation.type == Shader::BufferType::GdsBuffer) {
+            if (desc.buffer_type == Shader::BufferType::GdsBuffer) {
                 const auto* gds_buf = buffer_cache.GetGdsBuffer();
                 buffer_infos.emplace_back(gds_buf->Handle(), 0, gds_buf->SizeBytes());
-            } else if (operation.type == Shader::BufferType::Flatbuf) {
+            } else if (desc.buffer_type == Shader::BufferType::Flatbuf) {
                 auto& vk_buffer = buffer_cache.GetUtilityBuffer(VideoCore::MemoryUsage::Stream);
                 const u32 ubo_size = stage.flattened_ud_buf.size() * sizeof(u32);
                 const u64 offset =
                     vk_buffer.Copy(stage.flattened_ud_buf.data(), ubo_size, alignment);
                 buffer_infos.emplace_back(vk_buffer.Handle(), offset, ubo_size);
-            } else if (operation.type == Shader::BufferType::ClipPlanes) {
+            } else if (desc.buffer_type == Shader::BufferType::ClipPlanes) {
                 // Permutations compiled without enabled planes never read the buffer, so the
                 // declared binding is satisfied with a null descriptor instead of a copy.
                 if (liverpool->regs.clipper_control.user_clip_plane_enable == 0) {
@@ -812,13 +807,13 @@ void Rasterizer::BindBuffers(const Shader::Info& stage,
                     const u64 offset = vk_buffer.Copy(planes.data(), ubo_size, alignment);
                     buffer_infos.emplace_back(vk_buffer.Handle(), offset, ubo_size);
                 }
-            } else if (operation.type == Shader::BufferType::BdaPagetable) {
+            } else if (desc.buffer_type == Shader::BufferType::BdaPagetable) {
                 const auto* bda_buffer = buffer_cache.GetBdaPageTableBuffer();
                 buffer_infos.emplace_back(bda_buffer->Handle(), 0, bda_buffer->SizeBytes());
-            } else if (operation.type == Shader::BufferType::FaultBuffer) {
+            } else if (desc.buffer_type == Shader::BufferType::FaultBuffer) {
                 const auto* fault_buffer = buffer_cache.GetFaultBuffer();
                 buffer_infos.emplace_back(fault_buffer->Handle(), 0, fault_buffer->SizeBytes());
-            } else if (operation.type == Shader::BufferType::SharedMemory) {
+            } else if (desc.buffer_type == Shader::BufferType::SharedMemory) {
                 auto& lds_buffer = buffer_cache.GetUtilityBuffer(VideoCore::MemoryUsage::Stream);
                 const auto& cs_program = liverpool->GetCsRegs();
                 const auto lds_size = cs_program.SharedMemSize() * cs_program.NumWorkgroups();
@@ -831,7 +826,7 @@ void Rasterizer::BindBuffers(const Shader::Info& stage,
             }
         } else {
             const auto [vk_buffer, offset] = buffer_cache.ObtainBuffer(
-                vsharp.base_address, size, operation.written, operation.formatted, buffer_id);
+                vsharp.base_address, size, desc.is_written, desc.is_formatted, buffer_id);
             const u32 offset_aligned = Common::AlignDown(offset, alignment);
             const u32 adjust = offset - offset_aligned;
             if (adjust % 4 != 0) {
@@ -841,12 +836,12 @@ void Rasterizer::BindBuffers(const Shader::Info& stage,
             push_data.AddOffset(binding.buffer, adjust);
             buffer_infos.emplace_back(vk_buffer->Handle(), offset_aligned, size + adjust);
             if (auto barrier =
-                    vk_buffer->GetBarrier(operation.written ? vk::AccessFlagBits2::eShaderWrite
+                    vk_buffer->GetBarrier(desc.is_written ? vk::AccessFlagBits2::eShaderWrite
                                                           : vk::AccessFlagBits2::eShaderRead,
                                           vk::PipelineStageFlagBits2::eAllCommands)) {
                 buffer_barriers.emplace_back(*barrier);
             }
-            if (operation.written) {
+            if (desc.is_written) {
                 texture_cache.InvalidateMemoryFromGPU(vsharp.base_address, size);
             }
         }
@@ -2246,7 +2241,7 @@ bool Rasterizer::BindResources(const Pipeline* pipeline) {
     }
     for (auto& [stage, buffer_binding] : buffer_stages) {
         T1285::consumer=snapshot_consumer;
-        BindBuffers(*stage, pipeline->GetBufferOperations(*stage), buffer_binding, push_data);
+        BindBuffers(*stage, buffer_binding, push_data);
         T1285::consumer=false;
     }
 
@@ -2423,18 +2418,13 @@ bool Rasterizer::IsComputeImageClear(const Pipeline* pipeline) {
     return true;
 }
 
-void Rasterizer::BindBuffers(const Shader::Info& stage,
-                             std::span<const BufferBindingOperation> operations,
-                             Shader::Backend::Bindings& binding,
+void Rasterizer::BindBuffers(const Shader::Info& stage, Shader::Backend::Bindings& binding,
                              Shader::PushData& push_data) {
-    ASSERT(operations.size() == stage.buffers.size());
     buffer_bindings.clear();
 
-    for (std::size_t index = 0; index < stage.buffers.size(); ++index) {
-        const auto& desc = stage.buffers[index];
-        const auto& operation = operations[index];
+    for (const auto& desc : stage.buffers) {
         const auto vsharp = desc.GetSharp(stage);
-        if (operation.type == Shader::BufferType::Guest && vsharp.base_address != 0 && vsharp.GetSize() > 0) {
+        if (!desc.IsSpecial() && vsharp.base_address != 0 && vsharp.GetSize() > 0) {
             const u64 size = memory->ClampRangeSize(vsharp.base_address, vsharp.GetSize());
             const auto buffer_id = buffer_cache.FindBuffer(vsharp.base_address, size);
             buffer_bindings.emplace_back(buffer_id, vsharp, size);
@@ -2446,20 +2436,20 @@ void Rasterizer::BindBuffers(const Shader::Info& stage,
     // Second pass to re-bind buffers that were updated after binding
     for (u32 i = 0; i < buffer_bindings.size(); i++) {
         const auto& [buffer_id, vsharp, size] = buffer_bindings[i];
-        const auto& operation = operations[i];
+        const auto& desc = stage.buffers[i];
         const u32 alignment = instance.StorageMinAlignment();
         // Buffer is not from the cache, either a special buffer or unbound.
         if (!buffer_id) {
-            if (operation.type == Shader::BufferType::GdsBuffer) {
+            if (desc.buffer_type == Shader::BufferType::GdsBuffer) {
                 const auto* gds_buf = buffer_cache.GetGdsBuffer();
                 buffer_infos.emplace_back(gds_buf->Handle(), 0, gds_buf->SizeBytes());
-            } else if (operation.type == Shader::BufferType::Flatbuf) {
+            } else if (desc.buffer_type == Shader::BufferType::Flatbuf) {
                 auto& vk_buffer = buffer_cache.GetUtilityBuffer(VideoCore::MemoryUsage::Stream);
                 const u32 ubo_size = stage.flattened_ud_buf.size() * sizeof(u32);
                 const u64 offset =
                     vk_buffer.Copy(stage.flattened_ud_buf.data(), ubo_size, alignment);
                 buffer_infos.emplace_back(vk_buffer.Handle(), offset, ubo_size);
-            } else if (operation.type == Shader::BufferType::ClipPlanes) {
+            } else if (desc.buffer_type == Shader::BufferType::ClipPlanes) {
                 // Permutations compiled without enabled planes never read the buffer, so the
                 // declared binding is satisfied with a null descriptor instead of a copy.
                 if (liverpool->regs.clipper_control.user_clip_plane_enable == 0) {
@@ -2478,13 +2468,13 @@ void Rasterizer::BindBuffers(const Shader::Info& stage,
                     const u64 offset = vk_buffer.Copy(planes.data(), ubo_size, alignment);
                     buffer_infos.emplace_back(vk_buffer.Handle(), offset, ubo_size);
                 }
-            } else if (operation.type == Shader::BufferType::BdaPagetable) {
+            } else if (desc.buffer_type == Shader::BufferType::BdaPagetable) {
                 const auto* bda_buffer = buffer_cache.GetBdaPageTableBuffer();
                 buffer_infos.emplace_back(bda_buffer->Handle(), 0, bda_buffer->SizeBytes());
-            } else if (operation.type == Shader::BufferType::FaultBuffer) {
+            } else if (desc.buffer_type == Shader::BufferType::FaultBuffer) {
                 const auto* fault_buffer = buffer_cache.GetFaultBuffer();
                 buffer_infos.emplace_back(fault_buffer->Handle(), 0, fault_buffer->SizeBytes());
-            } else if (operation.type == Shader::BufferType::SharedMemory) {
+            } else if (desc.buffer_type == Shader::BufferType::SharedMemory) {
                 auto& lds_buffer = buffer_cache.GetUtilityBuffer(VideoCore::MemoryUsage::Stream);
                 const auto& cs_program = liverpool->GetCsRegs();
                 const auto lds_size = cs_program.SharedMemSize() * cs_program.NumWorkgroups();
@@ -2497,7 +2487,7 @@ void Rasterizer::BindBuffers(const Shader::Info& stage,
             }
         } else {
             const auto [vk_buffer, offset] = buffer_cache.ObtainBuffer(
-                vsharp.base_address, size, operation.written, operation.formatted, buffer_id);
+                vsharp.base_address, size, desc.is_written, desc.is_formatted, buffer_id);
             const u32 offset_aligned = Common::AlignDown(offset, alignment);
             const u32 adjust = offset - offset_aligned;
             if (adjust % 4 != 0) {
@@ -2507,12 +2497,12 @@ void Rasterizer::BindBuffers(const Shader::Info& stage,
             push_data.AddOffset(binding.buffer, adjust);
             buffer_infos.emplace_back(vk_buffer->Handle(), offset_aligned, size + adjust);
             if (auto barrier =
-                    vk_buffer->GetBarrier(operation.written ? vk::AccessFlagBits2::eShaderWrite
+                    vk_buffer->GetBarrier(desc.is_written ? vk::AccessFlagBits2::eShaderWrite
                                                           : vk::AccessFlagBits2::eShaderRead,
                                           vk::PipelineStageFlagBits2::eAllCommands)) {
                 buffer_barriers.emplace_back(*barrier);
             }
-            if (operation.written) {
+            if (desc.is_written) {
                 texture_cache.InvalidateMemoryFromGPU(vsharp.base_address, size);
             }
         }

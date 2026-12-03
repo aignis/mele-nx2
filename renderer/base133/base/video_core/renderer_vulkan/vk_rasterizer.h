@@ -20,7 +20,6 @@ class MemoryManager;
 }
 
 namespace Vulkan {
-struct BufferBindingOperation;
 inline vk::AccessFlags2 SelectForceGeneralAccessMask(bool is_target) {
     return vk::AccessFlagBits2::eShaderRead | (is_target ? vk::AccessFlagBits2::eColorAttachmentWrite | vk::AccessFlagBits2::eColorAttachmentRead : vk::AccessFlagBits2::eShaderWrite);
 }
@@ -119,8 +118,7 @@ private:
     bool FilterDraw();
     void FlushPeriodically();
 
-    void BindBuffers(const Shader::Info& stage, std::span<const BufferBindingOperation> operations,
-                     Shader::Backend::Bindings& binding,
+    void BindBuffers(const Shader::Info& stage, Shader::Backend::Bindings& binding,
                      Shader::PushData& push_data);
     void BindTextures(const Shader::Info& stage, Shader::Backend::Bindings& binding);
     bool BindResources(const Pipeline* pipeline);
