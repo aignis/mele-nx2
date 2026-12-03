@@ -1,0 +1,463 @@
+{
+  "task": "T2458",
+  "capture": "T2461",
+  "status": "DISCRIMINANT_CAPTURE_COMPLETE_AUDIO_SLOT_RETIRED",
+  "classification": "SLOT16_FREE_NATIVE_NOT_CREATED_DESCRIPTOR_TID_RETIRED_NO_LIVE_THREAD",
+  "conclusion": "Both independent readers agree exactly on all112bytes at both snapshots. Same PID/starttime/ELF and slot generation; frames progress, audio totals do not. Slot16 is free and native thread absent, consistent with finalized/reaped thread, not a live wait. No F4 regression claim.",
+  "frames_delta": 418,
+  "count_delta": 0,
+  "hits_delta": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "lost_delta": 0,
+  "lost_total": 49949,
+  "snapshots": [
+    {
+      "label": "during-left",
+      "pid": 28714,
+      "starttime_ticks": "36090362",
+      "identity": "/data/local/tmp/me1-t1943-3832ad28000f4a84a92f1179415cb913/thor-audio-active-stress.elf\n7dcd9c6a096dcbebb98b2ce6669204ad8941caff03d10ea7040b4e6216bf161d  /proc/28714/exe\n",
+      "elf_sha256": "7dcd9c6a096dcbebb98b2ce6669204ad8941caff03d10ea7040b4e6216bf161d",
+      "stat": "28714 (thor-audio-acti) S 28710 28710 28710 0 -1 1077936128 752239 0 0 0 7207 2174 0 0 20 0 27 0 36090362 5098852352 737846 18446744073709551615 4194304 111300528 549433792496 0 0 0 0 0 3162 0 0 0 17 4 0 0 0 0 0 111356736 112795084 999702528 549433795470 549433795558 549433795558 549433798560 0\n",
+      "slot16": {
+        "guest_fn": "0x5eba90",
+        "generation": 32,
+        "state": 0,
+        "native_created": 0,
+        "pthread": "0x7914deb000",
+        "tid": 4294967295
+      },
+      "natural_thread": "FILE:stat\nABSENT\n\nFILE:wchan\nABSENT\n\nFILE:syscall\nABSENT\n\nFILE:schedstat\nABSENT\n\n",
+      "totals": {
+        "lost": 49949,
+        "hits": [
+          0,
+          2,
+          0,
+          2,
+          21035,
+          24469,
+          2,
+          45504,
+          2,
+          0,
+          24469
+        ],
+        "count": 115485
+      },
+      "vo_flips": 1919,
+      "dual_counter_bytes": {
+        "address": 281635488,
+        "size": 112,
+        "pvm_rc": 112,
+        "pvm_errno": 0,
+        "mem_rc": 112,
+        "mem_errno": 0,
+        "pvm_hex": "1dc3000000000000000000000000000000000000000000000200000000000000000000000000000002000000000000002b52000000000000955f0000000000000200000000000000c0b100000000000002000000000000000000000000000000955f0000000000001dc3010000000000",
+        "mem_hex": "1dc3000000000000000000000000000000000000000000000200000000000000000000000000000002000000000000002b52000000000000955f0000000000000200000000000000c0b100000000000002000000000000000000000000000000955f0000000000001dc3010000000000",
+        "equal": true
+      },
+      "dual_slot_bytes": {
+        "address": 266166448,
+        "size": 120,
+        "pvm_rc": 120,
+        "pvm_errno": 0,
+        "mem_rc": 120,
+        "mem_errno": 0,
+        "pvm_hex": "90ba5e0000000000a85a67020000000000fe0f07000000000012ff02000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000000000000000000b902000000000000ffffffffffffffff000000000000000000b0de1479000000",
+        "mem_hex": "90ba5e0000000000a85a67020000000000fe0f07000000000012ff02000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000000000000000000b902000000000000ffffffffffffffff000000000000000000b0de1479000000",
+        "equal": true
+      },
+      "dual_descriptor": {
+        "address": 520041181184,
+        "size": 216,
+        "pvm_rc": 216,
+        "pvm_errno": 0,
+        "mem_rc": 216,
+        "mem_errno": 0,
+        "pvm_hex": "010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000a067c91000000000c0b01f1579000000ffffffff00000000",
+        "mem_hex": "010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000a067c91000000000c0b01f1579000000ffffffff00000000",
+        "equal": true
+      },
+      "dual_flips": {
+        "address": 274631184,
+        "size": 8,
+        "pvm_rc": 8,
+        "pvm_errno": 0,
+        "mem_rc": 8,
+        "mem_errno": 0,
+        "pvm_hex": "7f07000000000000",
+        "mem_hex": "7f07000000000000",
+        "equal": true
+      },
+      "pad": {
+        "phase": 1,
+        "elapsed_us": 3035525,
+        "reads": 63,
+        "lx": 0,
+        "buttons": 0,
+        "returned_buffer_verified": true
+      }
+    },
+    {
+      "label": "during-right",
+      "pid": 28714,
+      "starttime_ticks": "36090362",
+      "identity": "/data/local/tmp/me1-t1943-3832ad28000f4a84a92f1179415cb913/thor-audio-active-stress.elf\n7dcd9c6a096dcbebb98b2ce6669204ad8941caff03d10ea7040b4e6216bf161d  /proc/28714/exe\n",
+      "elf_sha256": "7dcd9c6a096dcbebb98b2ce6669204ad8941caff03d10ea7040b4e6216bf161d",
+      "stat": "28714 (thor-audio-acti) R 28710 28710 28710 0 -1 4194304 752243 0 0 0 10067 3122 0 0 20 0 27 0 36090362 5098852352 737846 18446744073709551615 4194304 111300528 549433792496 0 0 0 0 0 3162 0 0 0 17 6 0 0 0 0 0 111356736 112795084 999702528 549433795470 549433795558 549433795558 549433798560 0\n",
+      "slot16": {
+        "guest_fn": "0x5eba90",
+        "generation": 32,
+        "state": 0,
+        "native_created": 0,
+        "pthread": "0x7914deb000",
+        "tid": 4294967295
+      },
+      "natural_thread": "FILE:stat\nABSENT\n\nFILE:wchan\nABSENT\n\nFILE:syscall\nABSENT\n\nFILE:schedstat\nABSENT\n\n",
+      "totals": {
+        "lost": 49949,
+        "hits": [
+          0,
+          2,
+          0,
+          2,
+          21035,
+          24469,
+          2,
+          45504,
+          2,
+          0,
+          24469
+        ],
+        "count": 115485
+      },
+      "vo_flips": 2337,
+      "dual_counter_bytes": {
+        "address": 281635488,
+        "size": 112,
+        "pvm_rc": 112,
+        "pvm_errno": 0,
+        "mem_rc": 112,
+        "mem_errno": 0,
+        "pvm_hex": "1dc3000000000000000000000000000000000000000000000200000000000000000000000000000002000000000000002b52000000000000955f0000000000000200000000000000c0b100000000000002000000000000000000000000000000955f0000000000001dc3010000000000",
+        "mem_hex": "1dc3000000000000000000000000000000000000000000000200000000000000000000000000000002000000000000002b52000000000000955f0000000000000200000000000000c0b100000000000002000000000000000000000000000000955f0000000000001dc3010000000000",
+        "equal": true
+      },
+      "dual_slot_bytes": {
+        "address": 266166448,
+        "size": 120,
+        "pvm_rc": 120,
+        "pvm_errno": 0,
+        "mem_rc": 120,
+        "mem_errno": 0,
+        "pvm_hex": "90ba5e0000000000a85a67020000000000fe0f07000000000012ff02000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000000000000000000b902000000000000ffffffffffffffff000000000000000000b0de1479000000",
+        "mem_hex": "90ba5e0000000000a85a67020000000000fe0f07000000000012ff02000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000000000000000000b902000000000000ffffffffffffffff000000000000000000b0de1479000000",
+        "equal": true
+      },
+      "dual_descriptor": {
+        "address": 520041181184,
+        "size": 216,
+        "pvm_rc": 216,
+        "pvm_errno": 0,
+        "mem_rc": 216,
+        "mem_errno": 0,
+        "pvm_hex": "010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000a067c91000000000c0b01f1579000000ffffffff00000000",
+        "mem_hex": "010000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000a067c91000000000c0b01f1579000000ffffffff00000000",
+        "equal": true
+      },
+      "dual_flips": {
+        "address": 274631184,
+        "size": 8,
+        "pvm_rc": 8,
+        "pvm_errno": 0,
+        "mem_rc": 8,
+        "mem_errno": 0,
+        "pvm_hex": "2109000000000000",
+        "mem_hex": "2109000000000000",
+        "equal": true
+      },
+      "pad": {
+        "phase": 3,
+        "elapsed_us": 19007759,
+        "reads": 64,
+        "lx": 255,
+        "buttons": 0,
+        "returned_buffer_verified": true
+      }
+    }
+  ],
+  "abort_lines": [],
+  "helper_receipt": {
+    "source_repo": "V:\\masseffect\\wt-e1-plan-runtime",
+    "commit": "296c83e3",
+    "source_path": "V:\\masseffect\\wt-e1-plan-runtime\\scripts\\t2458\\dual_read.c",
+    "source_sha256": "e0f2f2c907aa6b636a102dfaa36278e87dd1512e56f5595e985a772bd3715f2b",
+    "git_blob_sha256": "e0f2f2c907aa6b636a102dfaa36278e87dd1512e56f5595e985a772bd3715f2b",
+    "source_matches_blob": true,
+    "command": [
+      "wsl",
+      "-d",
+      "Ubuntu",
+      "--",
+      "bash",
+      "-lc",
+      "mkdir -p /tmp/me1-build/t2458-dual; aarch64-linux-gnu-gcc -static -O2 -Wall /mnt/v/masseffect/wt-e1-plan-runtime/scripts/t2458/dual_read.c -o /tmp/me1-build/t2458-dual/dual-read-verified && sha256sum /tmp/me1-build/t2458-dual/dual-read-verified /usr/bin/aarch64-linux-gnu-gcc-13 && aarch64-linux-gnu-gcc --version | head -n 1"
+    ],
+    "stdout": "2e129c4b242ffd76853817e3c75f6832dc759cba0e70982afc2f05bf95a385ab  /tmp/me1-build/t2458-dual/dual-read-verified\ncd90adc7801f4595267f61a5d25bd3a0c6beb2f9f1f107ab919a97a12972dc9a  /usr/bin/aarch64-linux-gnu-gcc-13\naarch64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\n",
+    "stderr": "/mnt/v/masseffect/wt-e1-plan-runtime/scripts/t2458/dual_read.c: In function \u00e2\u20ac\u02dcmain\u00e2\u20ac\u2122:\n/mnt/v/masseffect/wt-e1-plan-runtime/scripts/t2458/dual_read.c:11:2: warning: this \u00e2\u20ac\u02dcif\u00e2\u20ac\u2122 clause does not guard... [-Wmisleading-indentation]\n   11 |  if(argc<4)return 2;int pid=atoi(argv[1]);unsigned long long addr=strtoull(argv[2],0,16);size_t n=strtoul(argv[3],0,0);if(!n||n>4096)return 2;\n      |  ^~\n/mnt/v/masseffect/wt-e1-plan-runtime/scripts/t2458/dual_read.c:11:21: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the \u00e2\u20ac\u02dcif\u00e2\u20ac\u2122\n   11 |  if(argc<4)return 2;int pid=atoi(argv[1]);unsigned long long addr=strtoull(argv[2],0,16);size_t n=strtoul(argv[3],0,0);if(!n||n>4096)return 2;\n      |                     ^~~\n/mnt/v/masseffect/wt-e1-plan-runtime/scripts/t2458/dual_read.c:15:2: warning: this \u00e2\u20ac\u02dcfor\u00e2\u20ac\u2122 clause does not guard... [-Wmisleading-indentation]\n   15 |  for(ssize_t i=0;i<nr;i++)printf(\"%02x\",a[i]);printf(\"\\\",\\\"mem_hex\\\":\\\"\");for(ssize_t i=0;i<mr;i++)printf(\"%02x\",b[i]);printf(\"\\\",\\\"equal\\\":%s}\\n\",nr==(ssize_t)n&&mr==(ssize_t)n&&!memcmp(a,b,n)?\"true\":\"false\");return 0;\n      |  ^~~\n/mnt/v/masseffect/wt-e1-plan-runtime/scripts/t2458/dual_read.c:15:47: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the \u00e2\u20ac\u02dcfor\u00e2\u20ac\u2122\n   15 |  for(ssize_t i=0;i<nr;i++)printf(\"%02x\",a[i]);printf(\"\\\",\\\"mem_hex\\\":\\\"\");for(ssize_t i=0;i<mr;i++)printf(\"%02x\",b[i]);printf(\"\\\",\\\"equal\\\":%s}\\n\",nr==(ssize_t)n&&mr==(ssize_t)n&&!memcmp(a,b,n)?\"true\":\"false\");return 0;\n      |                                               ^~~~~~\n",
+    "returncode": 0,
+    "output_sha256": "2e129c4b242ffd76853817e3c75f6832dc759cba0e70982afc2f05bf95a385ab",
+    "scope": "LF source rebuild matches exact helper binary uploaded and executed in T2461; game ELF untouched"
+  },
+  "thread_lifecycle_lines": [
+    "LIFT_THREAD created slot=16 fn=0x5eba90",
+    "HOST_THREAD_EVENT n=97 kind=created slot=16 aux=6208144",
+    "LIFT_THREAD created slot=16 fn=0x5eba90"
+  ],
+  "thor_release": {
+    "status": "RELEASED",
+    "pid": 28714,
+    "utc": "2026-12-03T11:19:56.943292+00:00"
+  },
+  "limits": [
+    "Audio concurrency gate remains unpassed; this diagnostic identifies no live audio slot16 during active input. Does not determine why the thread retired.",
+    "Movement acceptance remains T2462; active input here is context, not a new movement PASS. Reused harness PASS_ACTIVE_ROUTE_OBSERVED label means capture completion only in this run.",
+    "Natural stat/wchan/syscall/schedstat are explicitly ABSENT for retired TID0xffffffff; no blocked syscall or wchan can be attributed.",
+    "Counters/slot/descriptor cross-read with all TIDs stopped briefly; natural task information taken before STOP. No guest-state writes.",
+    "No repeated ARM banks or THOR-2, no SD, menus, instrumentation changes to game ELF, or clean-exit claim.",
+    "Historical audio-trace.jsonl remains separate; no coverage inferred from retained old records."
+  ],
+  "evidence": {
+    "snapshots.json": {
+      "bytes": 8407,
+      "sha256": "0acf34c27f7ed8835d0805ea2b7abd5f9b383260011807eb8621c63c6fbd39a9"
+    },
+    "audio-thread-lines.json": {
+      "bytes": 157,
+      "sha256": "0f34fc61397d8686645a75ad74bfdbc8f2a2faeb9e09dcb7bfa1069c1004ac5e"
+    },
+    "helper-rebuild-receipt.json": {
+      "bytes": 3155,
+      "sha256": "8f835eb41c90f246e6f36b2febb5b691fb569eb61a144af2298fc5df54547eba"
+    },
+    "game\\thor-manifest.json": {
+      "bytes": 434819,
+      "sha256": "6b46364f9963b73c8d3feca548abe2fdd769ef4595fabc6b5e29291dc909c28d"
+    },
+    "game\\symbols.json": {
+      "bytes": 193,
+      "sha256": "b3b70a1342112c6fa1fc198c4d9b484f7f03b4fa863aaf85f5a2245ecbdd1e4b"
+    },
+    "game\\save-inventory.json": {
+      "bytes": 7324,
+      "sha256": "83324036207e481ec1378d2246a75fe59f2674f8afe62c4d9105f7779cf97234"
+    },
+    "game\\heap-test.json": {
+      "bytes": 6255,
+      "sha256": "bcde40df9483306af7867ec1f8464850316fc6007bc7f11d445924537c0076fa"
+    },
+    "game\\task-test.json": {
+      "bytes": 4959,
+      "sha256": "989989dea5087f515ee3288ffa553942187cb7869eb89b22d26926fa248045a3"
+    },
+    "game\\launch.py": {
+      "bytes": 5875,
+      "sha256": "47654369306b6f3b7ee99279df585b49fca833861b0a2f7b7fddcfd1df090bac"
+    },
+    "game\\run.py": {
+      "bytes": 4947,
+      "sha256": "9beefd1d819c8927f2a5984f1005d6e768bd3ff15549729fed2108007e5b3f4b"
+    },
+    "game\\collect.py": {
+      "bytes": 5926,
+      "sha256": "1132f92cc3b0865ac3490ced80cb873429d0854dd501e4c105de85eae4369848"
+    },
+    "game\\semantic-adb.jsonl": {
+      "bytes": 14939,
+      "sha256": "9aaef030cbdf4774495af1740c98caae0b36314d7b5b1198882d5dc96d302d8d"
+    },
+    "game\\monitor.started": {
+      "bytes": 32,
+      "sha256": "f0d8cba0b66847a516ae9861c363a4f5e16adca28a283031eaaabbaebb516c82"
+    },
+    "game\\launch.stdout": {
+      "bytes": 53,
+      "sha256": "725730927b324f54cf9d7c966c1b0b3a83cd138a9c3dd24438a92db94be46a5a"
+    },
+    "game\\launch.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "game\\adb.jsonl": {
+      "bytes": 15321,
+      "sha256": "83551931babb751bb4beac887264b18b4fd79a2c1791debfdbfb6c770516d281"
+    },
+    "game\\seed-proof.json": {
+      "bytes": 3118,
+      "sha256": "07be4b126a07678e184fe227a9b873eb2bcf62e093544d9b3a3607f0383a3c3d"
+    },
+    "game\\run.sh": {
+      "bytes": 3818,
+      "sha256": "0c4471181786a14e8884c78814140aa90fc4a1c528f4e14d06432e17415ea9cd"
+    },
+    "game\\launch-manifest.json": {
+      "bytes": 434819,
+      "sha256": "6b46364f9963b73c8d3feca548abe2fdd769ef4595fabc6b5e29291dc909c28d"
+    },
+    "game\\game-attempt.launched": {
+      "bytes": 60,
+      "sha256": "62abae9a11898181abb11930e12cdf2c1fea2f6c91a8487ea660c7a62e559dce"
+    },
+    "game\\readings.jsonl": {
+      "bytes": 1002,
+      "sha256": "94aa126581711bf5c5743cddfa144cc234ec0f3e733f9ae0579b7956fb127848"
+    },
+    "game\\collect.stdout": {
+      "bytes": 80,
+      "sha256": "dbdc89261f092b980f51410555aef763af04014738661da3d45a9c1799134fbf"
+    },
+    "game\\collect.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "game\\startup-proof.json": {
+      "bytes": 432677,
+      "sha256": "469bfb165fdb690d4c99b554d06025c2ea39426b0b628b57a5ba965445465ad0"
+    },
+    "game\\result.json": {
+      "bytes": 1381,
+      "sha256": "8c25409308ad7061ecfde048750d5084aba0773ff97bb1b3732971f919cfbe93"
+    },
+    "game\\device\\runner.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "game\\device\\runner.pid": {
+      "bytes": 6,
+      "sha256": "f9670def875bf8f274ec5398fd083449798c8e0efb8b92c89b44580015d9c339"
+    },
+    "game\\device\\guest.pid": {
+      "bytes": 6,
+      "sha256": "ed481ff9909854ae55818071d08d5d85f9fabaf8cd443764fe9a2a1fb8857f91"
+    },
+    "game\\device\\returncode": {
+      "bytes": 4,
+      "sha256": "ca2ebdf97d7469496b1f4b78958f9dc8447efdcb623953fee7b6996b762f6fff"
+    },
+    "game\\device\\stop-reason": {
+      "bytes": 22,
+      "sha256": "cfd4d1bf64660982b85de508144642b0c2bc9df474770e40c1174f13319c3604"
+    },
+    "game\\device\\runner.complete": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "game\\device\\start-utc": {
+      "bytes": 29,
+      "sha256": "414877b77b46ce654d02f58bca82cdcf3a6f6884ba63a9a9b0b366f63c3b0ed5"
+    },
+    "game\\device\\end-utc": {
+      "bytes": 29,
+      "sha256": "cc2c41f74cd4ca526e6871fd89565171025246a8eab933b5428d1981c3bbaaaa"
+    },
+    "game\\device\\startup.log.gz": {
+      "bytes": 3628939,
+      "sha256": "7a6a03adf4416dd610ba27caceb04f431a7b02cf3af773eac76c2eda8bd158fa"
+    },
+    "game\\device\\application-witness.jsonl": {
+      "bytes": 185777,
+      "sha256": "e64d8a0773a47504318792b8befc25a0a54565868c0fd5cc8000b9d2591bacad"
+    },
+    "game\\device\\trap-guard.jsonl": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "game\\device\\t1984-state.jsonl": {
+      "bytes": 691629,
+      "sha256": "a93dd50f1bb514bf534cab318bd45c9e175269b07ad46de08d838227ed590a32"
+    },
+    "game\\device\\active-pad.jsonl": {
+      "bytes": 7476,
+      "sha256": "5524ddac73e69c7a0524665a77dbe3ec085415a43ccfff5222061eb3ec2d52da"
+    },
+    "game\\device\\world-witness.jsonl": {
+      "bytes": 651,
+      "sha256": "c4c12e794565804816ee8c5a6b281cff54818358313454ca826ac39560e1b7bf"
+    },
+    "game\\device\\savedata-after\\268435457\\M1.John00@01\\John00_01.ps4sav": {
+      "bytes": 1054,
+      "sha256": "76b321fd6b0f62715378041982ad5d2541505733a1721e94fb6faedc8d295e99"
+    },
+    "game\\device\\savedata-after\\268435457\\M1.Launcher@Profile\\Launcher_Profile": {
+      "bytes": 122,
+      "sha256": "102f24ff08ebf0eb3c00d567a12bbfd12fcc3b262b1f32a2b71fdee6a696226b"
+    },
+    "game\\device\\savedata-after\\268435457\\M1.John00@AutoSave\\John00_AutoSave.ps4sav": {
+      "bytes": 1051,
+      "sha256": "c99c2468c62a076152210fc7b5fbb77a34dbb32333c66e67438ad15a16f6cb81"
+    },
+    "game\\device\\savedata-after\\268435457\\METR.TrilogyGamerProfile\\TrilogyGamerProfile": {
+      "bytes": 129,
+      "sha256": "c4616b4b1c811cea473e68fb9dd29b4bdb020cf2f813df29aa509780538e1af6"
+    },
+    "game\\device\\savedata-after\\268435457\\M1.GamerProfile\\GamerProfile.ps4sav": {
+      "bytes": 2629,
+      "sha256": "a41d0a512fcd33b9f5a80a3b7bdce3a203566047f61852ae3c9cf3df0f9d3a5e"
+    },
+    "game\\device\\savedata-after\\268435457\\M1.GamerProfile\\sce_sys\\param.sfo": {
+      "bytes": 1596,
+      "sha256": "63e72734a9abeb614eedb2f56d1b079cd57785f89f113f3440c483896c6e8162"
+    },
+    "game\\device\\savedata-after\\268435457\\M1.GamerProfile\\sce_sys\\icon0.png": {
+      "bytes": 52866,
+      "sha256": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa"
+    },
+    "game\\device\\savedata-after\\268435457\\METR.TrilogyGamerProfile\\sce_sys\\param.sfo": {
+      "bytes": 1596,
+      "sha256": "d220f5d3e51d840dc21e725a92493ae1cc640779cdeea464c36b8fc12afd91f6"
+    },
+    "game\\device\\savedata-after\\268435457\\METR.TrilogyGamerProfile\\sce_sys\\icon0.png": {
+      "bytes": 52866,
+      "sha256": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa"
+    },
+    "game\\device\\savedata-after\\268435457\\M1.John00@AutoSave\\sce_sys\\param.sfo": {
+      "bytes": 1596,
+      "sha256": "1f5181e66d64e396b9dea32ecc7bb5f764e530d412ea5ed08fa869c4d5dbdff6"
+    },
+    "game\\device\\savedata-after\\268435457\\M1.John00@AutoSave\\sce_sys\\icon0.png": {
+      "bytes": 52866,
+      "sha256": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa"
+    },
+    "game\\device\\savedata-after\\268435457\\M1.Launcher@Profile\\sce_sys\\param.sfo": {
+      "bytes": 1596,
+      "sha256": "3d6c372b68ca86c99c157410d33d13b76fa209a440847a1bac05e38889df8f7d"
+    },
+    "game\\device\\savedata-after\\268435457\\M1.Launcher@Profile\\sce_sys\\icon0.png": {
+      "bytes": 52866,
+      "sha256": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa"
+    },
+    "game\\device\\savedata-after\\268435457\\M1.John00@01\\sce_sys\\param.sfo": {
+      "bytes": 1596,
+      "sha256": "83463e7aed39152b9fa67b34196897d7f3599c408346125281b2d09e06eba2fd"
+    },
+    "game\\device\\savedata-after\\268435457\\M1.John00@01\\sce_sys\\icon0.png": {
+      "bytes": 52866,
+      "sha256": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa"
+    }
+  },
+  "disk_free_bytes": {
+    "C": 273125437440,
+    "V": 207140683776
+  }
+}

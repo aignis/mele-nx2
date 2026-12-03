@@ -1,0 +1,575 @@
+{
+  "task": "T2458",
+  "status": "PARTIAL_NATIVE_AND_ACTIVE_PASS_AUDIO_ACTIVE_OVERLAP_UNPROVEN",
+  "native": {
+    "task": "T2458",
+    "status": "PASS_NATIVE_ARM_AUDIO_BANK",
+    "utc": "2026-12-03T11:00:59.153611+00:00",
+    "runs": [
+      {
+        "binary": "audio-bank-arm64",
+        "sha256": "81516edbff5f66aba51390abb0fc1f197e4c061edda0fd28dcbaa0cedc530f51",
+        "output": "PASS sites=11 states=1408 stop_control_sample_cycles=12000\nRETURN=0\n"
+      },
+      {
+        "binary": "audio-bank-diagnostic",
+        "sha256": "4e7f97e2b8157de4823fc49c01e54e679cba089ec386851618536ed0c089fe77",
+        "output": "PASS sites=11 states=1408 stop_control_sample_cycles=12000\nRETURN=0\n"
+      }
+    ],
+    "summary": {
+      "lost": 0,
+      "pending": 0,
+      "hits": [
+        3128,
+        3128,
+        3128,
+        6547,
+        10171,
+        6238,
+        1128,
+        2163,
+        1128,
+        1128,
+        11386
+      ]
+    },
+    "records": 49273,
+    "tids": [
+      25804,
+      25805,
+      25806,
+      25807,
+      25808,
+      25809,
+      25810,
+      25811,
+      25812,
+      25813,
+      25814,
+      25815,
+      25816
+    ],
+    "trace_sha256": "4cbf048e491f9d78d602a081a8b14af99766708e9b53964784c47a5dc1465e67",
+    "remote": "/data/local/tmp/me1-t2458-bank"
+  },
+  "active": {
+    "status": "PASS_ACTIVE_ROUTE",
+    "phases": 4,
+    "scope": "HLE delivery plus pawn displacement; no audio or clean-exit accreditation",
+    "initial_typed_proof": {
+      "status": "PASS_TYPED_RESTORATION",
+      "pid": 26436,
+      "monotonic": 284142,
+      "world": "0x2e9cfde0",
+      "base_package": "BIOA_PRO00",
+      "source": "0x303e1a80",
+      "map_field": 1088,
+      "logical_map": "MapNOR01",
+      "controller": "0x2f13cb30",
+      "pawn": "0x2fb15370",
+      "controller_pawn_offset": 1000,
+      "pawn_controller_offset": 1056,
+      "location_offset": 272,
+      "rotation_offset": 284,
+      "source_transform_offset": 1280,
+      "transform_hex": "0058a2c56b002746d8ed0cc7000000000040000000000000",
+      "property_metadata_checked": true
+    },
+    "ring_calls_start": 2825653,
+    "ring_calls_end": 9890691,
+    "displacement_observed": true
+  },
+  "phases": {
+    "left": {
+      "samples": 9,
+      "consumed_reads": 205,
+      "distance": 1.88971783020196,
+      "frames": 171
+    },
+    "neutral-after-left": {
+      "samples": 9,
+      "consumed_reads": 202,
+      "distance": 0.0,
+      "frames": 172
+    },
+    "right": {
+      "samples": 9,
+      "consumed_reads": 203,
+      "distance": 275.83007415971366,
+      "frames": 172
+    },
+    "neutral-after-right": {
+      "samples": 3,
+      "consumed_reads": 71,
+      "distance": 0.0,
+      "frames": 43
+    }
+  },
+  "frames": 687,
+  "ring_callbacks": 7065038,
+  "audio": {
+    "method": "External read-only snapshot while all game TIDs SIGSTOP/quiescent; same scalar format as t2456_audio_dump; no injected guest call",
+    "pid": 26436,
+    "count": 119557,
+    "retained": 65536,
+    "lost": 54021,
+    "pending": 0,
+    "hits": [
+      0,
+      2,
+      0,
+      2,
+      21751,
+      25349,
+      2,
+      47100,
+      2,
+      0,
+      25349
+    ],
+    "elf_sha256": "7dcd9c6a096dcbebb98b2ce6669204ad8941caff03d10ea7040b4e6216bf161d"
+  },
+  "coverage": [
+    {
+      "pc": "0x5eb741",
+      "width": 4,
+      "role": "publish",
+      "offset": 148,
+      "object_register": "x20",
+      "hits": 0,
+      "retained_records": 0
+    },
+    {
+      "pc": "0x5eb7c7",
+      "width": 4,
+      "role": "publish",
+      "offset": 148,
+      "object_register": "x20",
+      "hits": 2,
+      "retained_records": 0
+    },
+    {
+      "pc": "0x5eb8f2",
+      "width": 4,
+      "role": "publish",
+      "offset": 148,
+      "object_register": "x20",
+      "hits": 0,
+      "retained_records": 0
+    },
+    {
+      "pc": "0x5eba9e",
+      "width": 4,
+      "role": "observe",
+      "offset": 148,
+      "object_register": "x24",
+      "hits": 2,
+      "retained_records": 1
+    },
+    {
+      "pc": "0x5ebb05",
+      "width": 4,
+      "role": "observe",
+      "offset": 148,
+      "object_register": "x20",
+      "hits": 21751,
+      "retained_records": 11007
+    },
+    {
+      "pc": "0x5ebb56",
+      "width": 4,
+      "role": "observe",
+      "offset": 148,
+      "object_register": "x20",
+      "hits": 25349,
+      "retained_records": 14506
+    },
+    {
+      "pc": "0x5eb948",
+      "width": 1,
+      "role": "publish",
+      "offset": 102,
+      "object_register": "x24",
+      "hits": 2,
+      "retained_records": 1
+    },
+    {
+      "pc": "0x5ebae6",
+      "width": 1,
+      "role": "observe",
+      "offset": 102,
+      "object_register": "x20",
+      "hits": 47100,
+      "retained_records": 25514
+    },
+    {
+      "pc": "0x5eb890",
+      "width": 8,
+      "role": "publish",
+      "offset": 88,
+      "object_register": "x24",
+      "hits": 2,
+      "retained_records": 1
+    },
+    {
+      "pc": "0x5eb8de",
+      "width": 8,
+      "role": "publish",
+      "offset": 88,
+      "object_register": "x20",
+      "hits": 0,
+      "retained_records": 0
+    },
+    {
+      "pc": "0x5ebb1a",
+      "width": 8,
+      "role": "observe",
+      "offset": 88,
+      "object_register": "x20",
+      "hits": 25349,
+      "retained_records": 14506
+    }
+  ],
+  "audio_retained_device_seconds": [
+    284110.280688543,
+    284118.128745988
+  ],
+  "active_device_seconds": [
+    284144,
+    284169
+  ],
+  "limits": [
+    "First game attempt SIGINT used _exit and skipped audio destructor; trace absent, evidence preserved.",
+    "Second game captured bounded recorder read-only with all TIDs stopped; all retained records predate active movement. Counters are final totals, no baseline at active arm; active playback overlap is unproven.",
+    "Recorder lost=54021, pending=0; no record value or time may be inferred for lost entries.",
+    "Stop/restart, errors, close, unreached indirect calls remain untested per decision816. No clean-exit or performance claim.",
+    "Local relaunch setup initially rejected an already-used launch root; no game was started in that setup attempt."
+  ],
+  "thor_release": {
+    "status": "RELEASED",
+    "pids": [
+      "26436",
+      "25852"
+    ],
+    "utc": "2026-12-03T11:06:55.986254+00:00"
+  },
+  "evidence": {
+    "bank-audio-trace.jsonl": {
+      "bytes": 4956725,
+      "sha256": "4cbf048e491f9d78d602a081a8b14af99766708e9b53964784c47a5dc1465e67"
+    },
+    "native-result.json": {
+      "bytes": 1141,
+      "sha256": "b837818ac11b7b906ec237f50f5c3a7966c6a3f38be34c439f329abf144e73e6"
+    },
+    "audio-collection-check.json": {
+      "bytes": 267,
+      "sha256": "da65f03c592cf0ce9d15cb70affff53c9a47467c69ccc9b0599dffc4e09c770e"
+    },
+    "quiescent-states.txt": {
+      "bytes": 1512,
+      "sha256": "fd1e27d884bbdee5e85a7133a6402be823ac8f4828010aa35d20698c2f9369fb"
+    },
+    "audio-rows.bin": {
+      "bytes": 3670016,
+      "sha256": "9760fd5413ec44d4309ee4ad92c5bcfcb32ab5cbe6ebf7f15dc29f3758696fbc"
+    },
+    "audio-indices.bin": {
+      "bytes": 262144,
+      "sha256": "9c2a1d5d0e2a12375299ab5c67024d218da5d624153993215a9180210e1cb364"
+    },
+    "audio-trace.jsonl": {
+      "bytes": 7980466,
+      "sha256": "45b35f91fc3d8f6ae432fead1d4491fb208e0d68f2c9e5807ed193d255bc4ed6"
+    },
+    "audio-capture.json": {
+      "bytes": 450,
+      "sha256": "cc36b546ef7a54d2f5d4da40a6758cbd441b86dbdc7b01d7e1758edda13a96f6"
+    },
+    "thor-release.json": {
+      "bytes": 120,
+      "sha256": "b9c5e8341f025154fff31b4f5a6f909bb45b34c186823f6ffcb02d04da48473b"
+    },
+    "game\\thor-manifest.json": {
+      "bytes": 434819,
+      "sha256": "6b46364f9963b73c8d3feca548abe2fdd769ef4595fabc6b5e29291dc909c28d"
+    },
+    "game\\symbols.json": {
+      "bytes": 193,
+      "sha256": "b3b70a1342112c6fa1fc198c4d9b484f7f03b4fa863aaf85f5a2245ecbdd1e4b"
+    },
+    "game\\save-inventory.json": {
+      "bytes": 7324,
+      "sha256": "83324036207e481ec1378d2246a75fe59f2674f8afe62c4d9105f7779cf97234"
+    },
+    "game\\heap-test.json": {
+      "bytes": 6255,
+      "sha256": "bcde40df9483306af7867ec1f8464850316fc6007bc7f11d445924537c0076fa"
+    },
+    "game\\task-test.json": {
+      "bytes": 4959,
+      "sha256": "989989dea5087f515ee3288ffa553942187cb7869eb89b22d26926fa248045a3"
+    },
+    "game\\launch.py": {
+      "bytes": 5885,
+      "sha256": "e46abfb8aa54415d0c81d45ffb332b3c1b524935975bb143c1ce5330eeccac3a"
+    },
+    "game\\run.py": {
+      "bytes": 4937,
+      "sha256": "b32a00eaa978a828a8bef34609007c8e2adf84ac251d6836e7d405dff29c48d4"
+    },
+    "game\\collect.py": {
+      "bytes": 5936,
+      "sha256": "f6e4ff082bff850e523788d2766b239b669c1dbdff3e01a54947dade96eda1d6"
+    },
+    "game\\semantic-adb.jsonl": {
+      "bytes": 161,
+      "sha256": "f3df19c35531531b95760d90070e5c8658ae6f8a4b1a31688bad0a04656b62f1"
+    },
+    "game\\monitor.started": {
+      "bytes": 32,
+      "sha256": "467f60e6584f5316120c4e05081cfd1ad2ba7769cce63e62b5296a989841a0b4"
+    },
+    "game\\launch.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "game\\launch.stderr": {
+      "bytes": 285,
+      "sha256": "578e2e7c328897362a5e86826908e3dba4e8ac609375ad966258b9b416592d7d"
+    },
+    "game\\result.json": {
+      "bytes": 1034,
+      "sha256": "835e9b797215b859e04dda0ca97678ba4ad999ff51f6cf325cff7e66429d2dc6"
+    },
+    "game2\\thor-manifest.json": {
+      "bytes": 434819,
+      "sha256": "6b46364f9963b73c8d3feca548abe2fdd769ef4595fabc6b5e29291dc909c28d"
+    },
+    "game2\\symbols.json": {
+      "bytes": 193,
+      "sha256": "b3b70a1342112c6fa1fc198c4d9b484f7f03b4fa863aaf85f5a2245ecbdd1e4b"
+    },
+    "game2\\save-inventory.json": {
+      "bytes": 7324,
+      "sha256": "83324036207e481ec1378d2246a75fe59f2674f8afe62c4d9105f7779cf97234"
+    },
+    "game2\\heap-test.json": {
+      "bytes": 6255,
+      "sha256": "bcde40df9483306af7867ec1f8464850316fc6007bc7f11d445924537c0076fa"
+    },
+    "game2\\task-test.json": {
+      "bytes": 4959,
+      "sha256": "989989dea5087f515ee3288ffa553942187cb7869eb89b22d26926fa248045a3"
+    },
+    "game2\\launch.py": {
+      "bytes": 5870,
+      "sha256": "cadd6a5a87e60d43249178490abf189f4597c0f1699969daddd93c4cd1a191c5"
+    },
+    "game2\\run.py": {
+      "bytes": 4938,
+      "sha256": "23401f669d3d03cf9333d7a9dbddaa8d9ed8bd5448e698bbe0b073fb2a6fd690"
+    },
+    "game2\\collect.py": {
+      "bytes": 5921,
+      "sha256": "1f0a0bc0a57ad9de019fa65339ff005c97814e97f2727d240a543719e4702e76"
+    },
+    "game2\\semantic-adb.jsonl": {
+      "bytes": 14939,
+      "sha256": "5970c8634b967ade792d714421e37a69236509596905769ff0a8a890d89b0e6b"
+    },
+    "game2\\monitor.started": {
+      "bytes": 32,
+      "sha256": "a1fabe13b7c3f3472559d6f762680b46169dfb6eb241489ace29c1049191006d"
+    },
+    "game2\\launch.stdout": {
+      "bytes": 53,
+      "sha256": "725730927b324f54cf9d7c966c1b0b3a83cd138a9c3dd24438a92db94be46a5a"
+    },
+    "game2\\launch.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "game2\\adb.jsonl": {
+      "bytes": 15214,
+      "sha256": "a7c9f10833db97e3337f6f74da51aeeddc2b58544338bacc95620e142e7faa76"
+    },
+    "game2\\seed-proof.json": {
+      "bytes": 3118,
+      "sha256": "4d42c0e2283510af0a57ed9f99aa42a2918f568ec3b745f607a4cdf82af59a65"
+    },
+    "game2\\run.sh": {
+      "bytes": 3818,
+      "sha256": "40d10918e55aa3c0e962a00bd45a2bde85a21856672e83dc383b50bc54f50ff1"
+    },
+    "game2\\launch-manifest.json": {
+      "bytes": 434819,
+      "sha256": "6b46364f9963b73c8d3feca548abe2fdd769ef4595fabc6b5e29291dc909c28d"
+    },
+    "game2\\game-attempt.launched": {
+      "bytes": 60,
+      "sha256": "bb032476866d01ba95cf6ecaf8ca2ead15bd237cbf5048b81e1fe372ed71d3c0"
+    },
+    "game2\\readings.jsonl": {
+      "bytes": 998,
+      "sha256": "550f48e6cd7c20be58fb2886c93768e3b6a44b1fbb23ba8190acb84b30fbbf0e"
+    },
+    "game2\\active-snapshots.jsonl": {
+      "bytes": 21308,
+      "sha256": "3add6f4fcc40d5b88158b4b0d92213fb14b8315687b4c85831846a65fe68e18d"
+    },
+    "game2\\active-result.json": {
+      "bytes": 849,
+      "sha256": "d3accbc6e541743a4d3f3848565074689599879e75d82d202d8f110ead7da92e"
+    },
+    "game2\\collect.stdout": {
+      "bytes": 80,
+      "sha256": "dbdc89261f092b980f51410555aef763af04014738661da3d45a9c1799134fbf"
+    },
+    "game2\\collect.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "game2\\startup-proof.json": {
+      "bytes": 437031,
+      "sha256": "23bf22ed87764ec7d36887f5b8975931e3124a0704fd6b429db828082b3f5df1"
+    },
+    "game2\\result.json": {
+      "bytes": 1381,
+      "sha256": "796b5a6076dbd11b331633e2385903103c7025e03170b3fa4420106cd48cfd0a"
+    },
+    "game2\\device\\runner.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "game2\\device\\runner.pid": {
+      "bytes": 6,
+      "sha256": "2a6d6a346f5a85e9ab829dc675e4ba32867cd61c05dd79f6713d3c87f4e01b78"
+    },
+    "game2\\device\\guest.pid": {
+      "bytes": 6,
+      "sha256": "004296c9886fbf8cd56fb5662c3427b11f6acad333188db57ac2a402f7a112dc"
+    },
+    "game2\\device\\returncode": {
+      "bytes": 4,
+      "sha256": "ca2ebdf97d7469496b1f4b78958f9dc8447efdcb623953fee7b6996b762f6fff"
+    },
+    "game2\\device\\stop-reason": {
+      "bytes": 22,
+      "sha256": "cfd4d1bf64660982b85de508144642b0c2bc9df474770e40c1174f13319c3604"
+    },
+    "game2\\device\\runner.complete": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "game2\\device\\start-utc": {
+      "bytes": 29,
+      "sha256": "43b1f28458c107440b0f3d84cf9e73a8a338d94ac11898ad3f08671bb6da34d4"
+    },
+    "game2\\device\\end-utc": {
+      "bytes": 29,
+      "sha256": "66af9f4d4e308351555dfc2cd47a26097db7e9a1f3f4f9313e49366bead24440"
+    },
+    "game2\\device\\startup.log.gz": {
+      "bytes": 4257711,
+      "sha256": "56cc9481484de2b19627719957ebc4b44d8369532b063a7abdc9f3fa4bddb20b"
+    },
+    "game2\\device\\application-witness.jsonl": {
+      "bytes": 187214,
+      "sha256": "9e475f0562d6fcd73f616214fea16e0b9c042b7cd5c369aeab85c0c6d1c24f98"
+    },
+    "game2\\device\\trap-guard.jsonl": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "game2\\device\\t1984-state.jsonl": {
+      "bytes": 839708,
+      "sha256": "f919ab8acab74b0ccc1c9f0980dba94f45bff97c92d69c37e54132993d1d1689"
+    },
+    "game2\\device\\active-pad.jsonl": {
+      "bytes": 11215,
+      "sha256": "527ac8d5efe2821139e5f42ed4cdaae2d5db624e62218148b9ac5526a1534253"
+    },
+    "game2\\device\\world-witness.jsonl": {
+      "bytes": 651,
+      "sha256": "dae78841365616651ef59edfdf46a6a30d0c6035c4d569894a222c8c30081975"
+    },
+    "game2\\device\\savedata-after\\268435457\\M1.John00@01\\John00_01.ps4sav": {
+      "bytes": 1054,
+      "sha256": "76b321fd6b0f62715378041982ad5d2541505733a1721e94fb6faedc8d295e99"
+    },
+    "game2\\device\\savedata-after\\268435457\\M1.Launcher@Profile\\Launcher_Profile": {
+      "bytes": 122,
+      "sha256": "102f24ff08ebf0eb3c00d567a12bbfd12fcc3b262b1f32a2b71fdee6a696226b"
+    },
+    "game2\\device\\savedata-after\\268435457\\M1.John00@AutoSave\\John00_AutoSave.ps4sav": {
+      "bytes": 1051,
+      "sha256": "c99c2468c62a076152210fc7b5fbb77a34dbb32333c66e67438ad15a16f6cb81"
+    },
+    "game2\\device\\savedata-after\\268435457\\METR.TrilogyGamerProfile\\TrilogyGamerProfile": {
+      "bytes": 129,
+      "sha256": "c4616b4b1c811cea473e68fb9dd29b4bdb020cf2f813df29aa509780538e1af6"
+    },
+    "game2\\device\\savedata-after\\268435457\\M1.GamerProfile\\GamerProfile.ps4sav": {
+      "bytes": 2629,
+      "sha256": "a41d0a512fcd33b9f5a80a3b7bdce3a203566047f61852ae3c9cf3df0f9d3a5e"
+    },
+    "game2\\device\\savedata-after\\268435457\\M1.GamerProfile\\sce_sys\\param.sfo": {
+      "bytes": 1596,
+      "sha256": "63e72734a9abeb614eedb2f56d1b079cd57785f89f113f3440c483896c6e8162"
+    },
+    "game2\\device\\savedata-after\\268435457\\M1.GamerProfile\\sce_sys\\icon0.png": {
+      "bytes": 52866,
+      "sha256": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa"
+    },
+    "game2\\device\\savedata-after\\268435457\\METR.TrilogyGamerProfile\\sce_sys\\param.sfo": {
+      "bytes": 1596,
+      "sha256": "d220f5d3e51d840dc21e725a92493ae1cc640779cdeea464c36b8fc12afd91f6"
+    },
+    "game2\\device\\savedata-after\\268435457\\METR.TrilogyGamerProfile\\sce_sys\\icon0.png": {
+      "bytes": 52866,
+      "sha256": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa"
+    },
+    "game2\\device\\savedata-after\\268435457\\M1.John00@AutoSave\\sce_sys\\param.sfo": {
+      "bytes": 1596,
+      "sha256": "1f5181e66d64e396b9dea32ecc7bb5f764e530d412ea5ed08fa869c4d5dbdff6"
+    },
+    "game2\\device\\savedata-after\\268435457\\M1.John00@AutoSave\\sce_sys\\icon0.png": {
+      "bytes": 52866,
+      "sha256": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa"
+    },
+    "game2\\device\\savedata-after\\268435457\\M1.Launcher@Profile\\sce_sys\\param.sfo": {
+      "bytes": 1596,
+      "sha256": "3d6c372b68ca86c99c157410d33d13b76fa209a440847a1bac05e38889df8f7d"
+    },
+    "game2\\device\\savedata-after\\268435457\\M1.Launcher@Profile\\sce_sys\\icon0.png": {
+      "bytes": 52866,
+      "sha256": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa"
+    },
+    "game2\\device\\savedata-after\\268435457\\M1.John00@01\\sce_sys\\param.sfo": {
+      "bytes": 1596,
+      "sha256": "83463e7aed39152b9fa67b34196897d7f3599c408346125281b2d09e06eba2fd"
+    },
+    "game2\\device\\savedata-after\\268435457\\M1.John00@01\\sce_sys\\icon0.png": {
+      "bytes": 52866,
+      "sha256": "8587a9e861334d1acd4a0f359f4c40ce12f722bf8c6b91a9874c862835dc56aa"
+    },
+    "tools\\t2453\\monitor.py": {
+      "bytes": 4134,
+      "sha256": "d09f7745c7fafdc75785a389b5c1cbd9baa9cc515b9c6136c3644ee88e7508fc"
+    },
+    "tools\\t2450\\monitor.py": {
+      "bytes": 2422,
+      "sha256": "b3fa0fc3be843194cfb2e94b9f0f69e4beeef7b3e05629c1044e47f229ff8c1b"
+    },
+    "tools\\t2450\\__pycache__\\monitor.cpython-313.pyc": {
+      "bytes": 4606,
+      "sha256": "07b8d47a4ce22b05090631cbfea87e4f2f8bd59d7a44ade26971a5f63ffe1a4a"
+    }
+  },
+  "disk_free_bytes": {
+    "C": 273077354496,
+    "V": 207226929152
+  }
+}

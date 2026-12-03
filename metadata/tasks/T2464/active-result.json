@@ -1,0 +1,27 @@
+{
+  "status": "PASS_ACTIVE_ROUTE",
+  "phases": 4,
+  "scope": "HLE delivery plus pawn displacement; no audio or clean-exit accreditation",
+  "initial_typed_proof": {
+    "status": "PASS_TYPED_RESTORATION",
+    "pid": 29227,
+    "monotonic": 285209,
+    "world": "0x2e9d43d0",
+    "base_package": "BIOA_PRO00",
+    "source": "0x17749850",
+    "map_field": 1088,
+    "logical_map": "MapNOR01",
+    "controller": "0x2c552e80",
+    "pawn": "0x175605c0",
+    "controller_pawn_offset": 1000,
+    "pawn_controller_offset": 1056,
+    "location_offset": 272,
+    "rotation_offset": 284,
+    "source_transform_offset": 1280,
+    "transform_hex": "0058a2c56b002746d8ed0cc7000000000040000000000000",
+    "property_metadata_checked": true
+  },
+  "ring_calls_start": 3017723,
+  "ring_calls_end": 9905179,
+  "displacement_observed": true
+}
