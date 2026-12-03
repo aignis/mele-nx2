@@ -15,12 +15,20 @@ targets=[int(x,16) for x in re.findall(r'ctx->rax = \(uint64_t\)\((0x[0-9a-f]+)U
 # The last equality compares RDI to incoming RCX, supplied separately by bank.
 (O/'targets.h').write_text('static uint64_t targets[63]={'+','.join(hex(x)+'ULL' for x in targets)+',0};\n')
 cc=['/usr/lib/llvm-19/bin/clang++','--target=aarch64-linux-gnu','--gcc-toolchain=/usr','-nostdinc++','-nostdlib++','-static','-O2','-fno-exceptions','-fno-rtti','-Werror','-Wall','-Wextra','-Wno-unused-label','-Wno-unused-function','-I'+str(O)]
+sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+inputs=[O/'core.cpp',O/'adapter.S',O/'replay.S',O/'targets.h',D/'bank.cpp']
+before={str(p):sha(p) for p in inputs}
 commands=[]
 def run(cmd,name):
  commands.append(list(map(str,cmd)))
  with (O/name).open('w')as f:subprocess.run(list(map(str,cmd)),check=True,stdout=f,stderr=subprocess.STDOUT)
 for src,name,extra in [(O/'core.cpp','core.o',['-DT2548_COVERAGE']),(O/'adapter.S','adapter.o',[]),(O/'replay.S','replay.o',[])]:run(cc+extra+['-march=armv8.4-a','-c',src,'-o',B/name],name+'.log')
 run(cc+[D/'bank.cpp',B/'core.o',B/'adapter.o',B/'replay.o','-o',O/'bank.elf'],'link.log')
+# Preserve the tested objects and attest inputs before/after compilation.
+import shutil
+for name in ['core.o','adapter.o','replay.o']:shutil.copyfile(B/name,O/name)
+assert before=={str(p):sha(p) for p in inputs}
+(O/'compile.json').write_text(json.dumps(dict(commands=commands,inputs_before=before,inputs_after={str(p):sha(p) for p in inputs},objects={n:sha(O/n) for n in ['core.o','adapter.o','replay.o']}),indent=2))
 lock=open('/home/icasula/qemu-bank.lock','w');fcntl.flock(lock,fcntl.LOCK_EX)
 logs=[]
 for n,mode in enumerate([0,1,0]):
