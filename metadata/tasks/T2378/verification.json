@@ -1,0 +1,20 @@
+{
+  "task": "T2378",
+  "status": "PREPARED_NOT_RUN_WAIT_E1_RELEASE",
+  "package_sha256": "26ca3ec5892cb82f17025caa516343007d118c77269461b8ebbbefcc4ffca26d",
+  "checks": [
+    "paired guest/config/dispatcher/shims/image exact SHA256 match",
+    "T2374 direct runtime inputs match before/after build and raw Git or explicit LF->CRLF",
+    "Python syntax and shell syntax PASS",
+    "analyzer fabricated positive, nonzero exit and collapsed-TID negative cases PASS"
+  ],
+  "native_executed": false,
+  "QEMU_repeated": false,
+  "Thor_accessed": false,
+  "SD": false,
+  "game": false,
+  "free_bytes": {
+    "C": 254138146816,
+    "V": 226142191616
+  }
+}

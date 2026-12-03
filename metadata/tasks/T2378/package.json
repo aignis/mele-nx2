@@ -1,0 +1,206 @@
+{
+  "task": "T2378",
+  "status": "PREPARED_NOT_RUN_WAIT_E1_RELEASE",
+  "base": "2bc0e83706007461fb1b7cb99d7ca909c2d053b6",
+  "utc": "2026-12-03T09:22:21.812611+00:00",
+  "free_bytes": {
+    "C": 254202454016,
+    "V": 226340634624
+  },
+  "vhdx_bytes": 233358491648,
+  "preparer_commit": "1a8a17a6776c6c6d004d6193f3a34ef39762c1a3",
+  "generator": {
+    "path": "C:/src/PS4Recomp/ps4-recomp.exe",
+    "sha256": "84dabe39d26910436cf5eb95e8e3e26ad73a04c5414eae6d34841ca6456540e0",
+    "limit": "Existing executable used by pinned preparer; source-to-binary origin not accredited here"
+  },
+  "runtime_inputs": {
+    "tests/minilift/mini_adapter.c": {
+      "sha256": "e5794cf665a7a50b611dfea0cbba9bf28ed1d1b923fd08eb241b19b83f5f738c",
+      "blob_sha256": "0b137a32d9d5ab00b4e82740b5012d1dbee5a533fe6b0c2b215f23e1b3d16fca",
+      "transform": "LF->CRLF"
+    },
+    "runtime/switch/source/lift_guest_arena.c": {
+      "sha256": "ac40ff1998aaf02f1f9e05b2834f83a88dfe3733a044f19dee9718cbb8d6231e",
+      "blob_sha256": "6246c8d33472d50ff5f0a77b8e7ceba435eb2302f949d324f8ccd7c779f81c67",
+      "transform": "LF->CRLF"
+    },
+    "runtime/switch/source/lift_threads.c": {
+      "sha256": "992bf10794ce4854bdad6f5935a0a4075ebfc2fdb1e88260c71df5c44aeca995",
+      "blob_sha256": "552ad56a764149f2d693fe5b4f2770cbe845d3d8f1bcdcec5a0534f8843564b1",
+      "transform": "LF->CRLF"
+    },
+    "runtime/bare/threads.S": {
+      "sha256": "243100251020fc5d686bd7a1401995900e00a5e2aff0b303ebb01cb136b238fb",
+      "blob_sha256": "e59115d451713dd50c67d8013820ec0b77b11b0e4c4a2b83f6700ac5dee7e8da",
+      "transform": "LF->CRLF"
+    },
+    "runtime/bare/trampoline.S": {
+      "sha256": "6c0edcde734892aaf408392000401b8b253a8538b29ef97ebe7d8f3e22b590a0",
+      "blob_sha256": "c11edbbda6158d591751ef62acc8ad47e06b0d3f0cc8d00c9e36ccd89bd430a7",
+      "transform": "LF->CRLF"
+    },
+    "runtime/bare/dispatch_guest.S": {
+      "sha256": "474a5cc89506fb82fee2df3a151b836e240c89c3162e4b1d4096e8188558f585",
+      "blob_sha256": "7d4b2f8ece852dc34f64fe0c7494b651023ffd7cb90ea6090e64cf3e974edaf3",
+      "transform": "LF->CRLF"
+    },
+    "tests/minilift/mini_sync_support.c": {
+      "sha256": "199604e77641fa4f9fe7e73f8748b1d9e886be9cf7a052acd721ae262d1405bf",
+      "blob_sha256": "9622a11308cfc69fa79fbffa6b976bccb16cf74a07a96beffe32638c341d1511",
+      "transform": "LF->CRLF"
+    },
+    "runtime/bare/guest_call.S": {
+      "sha256": "e86c02cb319e6324ff99b7564a8a742fa3e978fec53a301fffc6023b5522db32",
+      "blob_sha256": "e86c02cb319e6324ff99b7564a8a742fa3e978fec53a301fffc6023b5522db32",
+      "transform": "identity"
+    },
+    "tests/minilift/mini_native_support.c": {
+      "sha256": "8d293dba51ab9496d434e27fc0cd26cccfff5972dabb5a0c77f4c4dd4934e0d4",
+      "blob_sha256": "2346374f1bb991112abd6202161346af2c29a45b3fec87f1d05e14cd661cedf3",
+      "transform": "LF->CRLF"
+    },
+    "runtime/switch/source/lift_sync.c": {
+      "sha256": "c8d214051fb073d64053e991e1bc28d620e1b68b56a89a2006f5ca85148dfb1e",
+      "blob_sha256": "580fbf246a8ae0b411e4c908cbdd51518781b599b9fb88dd3de1c141c33d7ce0",
+      "transform": "LF->CRLF"
+    },
+    "runtime/switch/source/lift_2c0.c": {
+      "sha256": "f18379a7add52382fe6b2cd4e4fb6bb69a4e906a21c1a644500273e9fe398aeb",
+      "blob_sha256": "b832641ab51e2e8bdd8e3f033d5de82d37136ae316ae4a9dadbcde2c69fb48f1",
+      "transform": "LF->CRLF"
+    },
+    "runtime/bare/guest_context.c": {
+      "sha256": "bb941159e422ca681d59af03d9dab4a0c0a073dca36253cdf1d79b783b342024",
+      "blob_sha256": "c4e3ef320962f435fc2cfbeada3fdf5f78c0d874c32a2baabf49342867713c8c",
+      "transform": "LF->CRLF"
+    },
+    "runtime/bare/guest_context.S": {
+      "sha256": "5f918b82b88366322130495be0a0101a3d766eeceea4eafe5651b41206baa3b2",
+      "blob_sha256": "2ebf68008d49ff67c4f748b61a13e370cee87cbdb73d81e3fd98b22c934a345c",
+      "transform": "LF->CRLF"
+    }
+  },
+  "variants": {
+    "control": {
+      "tso": true,
+      "generation": {
+        "command": [
+          "C:\\Users\\halco\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+          "V:\\masseffect\\me1-sw2\\out\\t2378\\control-prepare.py",
+          "publish-relaxed"
+        ],
+        "log": "V:\\masseffect\\me1-sw2\\out\\t2378\\control-generation.log",
+        "sha256": "01a2f46bf37c143e3fafca8f5fecf22412dfad748826f8381ce74c0fede0ecfa"
+      },
+      "build": {
+        "command": [
+          "wsl",
+          "-d",
+          "Ubuntu",
+          "--",
+          "env",
+          "TMPDIR=/tmp/me1-build/t2378",
+          "make",
+          "-B",
+          "-C",
+          "/mnt/v/masseffect/me1-sw2/out/wt-e2-fixed/tests/minilift",
+          "CASE=publish-relaxed",
+          "OUT=/mnt/v/masseffect/me1-sw2/out/t2378/control",
+          "host"
+        ],
+        "log": "V:\\masseffect\\me1-sw2\\out\\t2378\\control-build.log",
+        "sha256": "1654145271b225ebc51bb096b98c15002e283ce48de75a11d23f81ee7b5b1ade"
+      },
+      "preparer_sha256": "18e0b9097247047db9588ba889026477db76bf424c50aed0f56ad70a55ffd212",
+      "artifacts": {
+        "guest.elf": "6660de3b014e4816d65ad205765af949dc5f4d781889e40d8c5b992447a01588",
+        "config.mk": "04f9c49d5a8dd1e26f44df74717b61250a0db5c72b0d23a87f32ce96df30267d",
+        "dispatch_gen.c": "9b8f853a90efcffada6e89624c9f9151f44bf29f6d8692ff366e3a805f9be6d8",
+        "code_000.s": "a21c02e347e9023c71cb4432c88d628eac28d4e0843c62e9d688e1c5e5905127",
+        "sw_libc_shims.c": "5aac3968d6cee563fd623d986bd291d269fb073a221ae9e8c7472d74c5a3de52",
+        "lift/guest_image.bin": "078bc3bdcec9350db8d47cfda40afa844ee80ca6c08fbf0e3b35009b1bdb0f43",
+        "mini-publish-relaxed-host": "78600cdc1d939a2942b35a066abd73521757023828f98592b06affc7824247bd",
+        "mini-publish-relaxed-host.map": "6c1581d456836e78cc413b2269f9e258a939471e17cb523444511919e15de7e1"
+      },
+      "ordering_counts": {
+        "dmb": 10,
+        "ldapr": 5,
+        "stlr": 5
+      }
+    },
+    "relaxed": {
+      "tso": false,
+      "generation": {
+        "command": [
+          "C:\\Users\\halco\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+          "V:\\masseffect\\me1-sw2\\out\\t2378\\relaxed-prepare.py",
+          "publish-relaxed"
+        ],
+        "log": "V:\\masseffect\\me1-sw2\\out\\t2378\\relaxed-generation.log",
+        "sha256": "e03de36a4ee2c5e5509d80a0b2bf720a9e7df7fad1577fa1bf26a81f72f23e0b"
+      },
+      "build": {
+        "command": [
+          "wsl",
+          "-d",
+          "Ubuntu",
+          "--",
+          "env",
+          "TMPDIR=/tmp/me1-build/t2378",
+          "make",
+          "-B",
+          "-C",
+          "/mnt/v/masseffect/me1-sw2/out/wt-e2-fixed/tests/minilift",
+          "CASE=publish-relaxed",
+          "OUT=/mnt/v/masseffect/me1-sw2/out/t2378/relaxed",
+          "host"
+        ],
+        "log": "V:\\masseffect\\me1-sw2\\out\\t2378\\relaxed-build.log",
+        "sha256": "5eaaddbf22a50d43d5994b3ae3154d3d4c90eb353633766a02878bb71d7478ec"
+      },
+      "preparer_sha256": "7835f5d883da36bc1e62271c06698c2be77ebe302a85e1eaccca92fc824c4e5c",
+      "artifacts": {
+        "guest.elf": "6660de3b014e4816d65ad205765af949dc5f4d781889e40d8c5b992447a01588",
+        "config.mk": "04f9c49d5a8dd1e26f44df74717b61250a0db5c72b0d23a87f32ce96df30267d",
+        "dispatch_gen.c": "9b8f853a90efcffada6e89624c9f9151f44bf29f6d8692ff366e3a805f9be6d8",
+        "code_000.s": "cbc2e3f7f5c04749e760076030ab39314799e58f48dd5ca95214788e47328cad",
+        "sw_libc_shims.c": "5aac3968d6cee563fd623d986bd291d269fb073a221ae9e8c7472d74c5a3de52",
+        "lift/guest_image.bin": "078bc3bdcec9350db8d47cfda40afa844ee80ca6c08fbf0e3b35009b1bdb0f43",
+        "mini-publish-relaxed-host": "182d48fd834c75e57bdeb4d8ac9925128bb815a1c6606aef62d6395705669c64",
+        "mini-publish-relaxed-host.map": "335106fb9a1ccb3c88d51752217a2c556d8942d1db2b0f985bd424cc4f1b1a13"
+      },
+      "ordering_counts": {
+        "dmb": 0,
+        "ldapr": 0,
+        "stlr": 0
+      }
+    }
+  },
+  "environment": {
+    "ME1_NATIVE_THREADS": "1"
+  },
+  "rounds_per_variant": 100,
+  "iterations_per_round": 200000,
+  "timeout_seconds_per_round": 60,
+  "limits": [
+    "Synthetic publish bank only; not THOR-2, game, 4.3 acceptance or performance",
+    "Same relaxed guest in both modes; only generator TSO selector varies",
+    "Historical T2374 control used a different SC guest; not a comparable paired baseline",
+    "Direct inputs match Git with explicit checkout conversion; global header/toolchain source-to-object provenance incomplete",
+    "Generator source-to-binary origin remains unaccredited",
+    "No affinity imposed; scheduler/cross-core weak-memory exposure not guaranteed",
+    "No native result yet: Thor reserved for E1; QEMU not rerun"
+  ],
+  "invariants": [
+    "payload==sequence after flag observed",
+    "ack==sequence before producer overwrites slot",
+    "200000 iterations and slot reuses per successful process",
+    "native runtime enabled; main+worker distinct TIDs; actual lift_threads/lift_sync/guest_context",
+    "control100 complete passing rounds before any relaxed execution"
+  ],
+  "scripts": {
+    "scripts/t2378/prepare.py": "1fb89a7c09d8a95149c5660e0d0cd0b7e0c88ecd821c062de6a53cef246300f5",
+    "scripts/t2378/run.py": "17965d86f4af8627ca2119f51461e247d180cba0293807ef03dbc9588d5a279d"
+  }
+}
