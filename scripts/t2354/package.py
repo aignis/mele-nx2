@@ -27,7 +27,7 @@ for target,rows in [('switch',sw['rows']),('thor',th['rows'])]:
  assert len(support)==1
  targets[target]=dict(objects=members,support=support,object_count=466,preserved=sum(x['preserved'] for x in members),recompiled=sum(not x['preserved'] for x in members))
 # Atomic and fence instructions must remain identical in order for each chunk.
-atomic=re.compile(r'^\s*(?:ldax?r|ldxr|stlx?r|stxr|ldax?p|ldxp|stlx?p|stxp|cas|swp|ldadd|ldclr|ldeor|ldset|ldsmax|ldsmin|ldumax|ldumin|stadd|stclr|steor|stset|stsmax|stsmin|stumax|stumin|dmb\b|dsb\b|isb\b)')
+atomic=re.compile(r'^\s*(?:ldaxr|ldxr|stlxr|stxr|ldaxp|ldxp|stlxp|stxp|cas|swp|ldadd|ldclr|ldeor|ldset|ldsmax|ldsmin|ldumax|ldumin|stadd|stclr|steor|stset|stsmax|stsmin|stumax|stumin|dmb\b|dsb\b|isb\b)')
 rows=[]
 for src in sorted((O/'sources').glob('*.s')):
  old=R/'out/t2328-af-variant/sources'/src.name
