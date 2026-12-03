@@ -1,0 +1,17 @@
+{
+  "task": "T2732",
+  "source_base": "3b45eac5f4ad5e00436fb2296fb6a3b77791cdc2",
+  "tool_status": "LINK_PENDING_EXISTING_CLOSURE",
+  "coverage": "No Owners frame3 temporal capture available according to T2730; historical .me1cap snapshots and fixtures do not establish per-consumption resource versions.",
+  "versioned_entry": "scripts/t2732/run.py --check-versioned capture --output result.json",
+  "validator": "out/t2546/me1_replay-linux; pinned SHA ad586be586b8f504a8f9dc8252580f617f24fb3e5444d179f9837578f0f6dcb1",
+  "smoke": "out/t2732/versioned-entry-smoke.json: validator0, entry3 indicates valid format but native execution unavailable; fixture only, not physical evidence",
+  "frame3_abort_reproduction": false,
+  "cp_limits": "No Switch CP attribution. Native fixture cost only after actual execution; full F4/F4-22 source/layout equivalence not accredited. Missing temporal capture requires next morning grouped session, no new night request.",
+  "forbidden_shortcuts": [
+    "Do not flatten temporal resources into historical snapshot",
+    "Do not invent absent memory",
+    "Do not freeze descendants produced by PM4"
+  ],
+  "next": "Existing closure session61258; finish.py session52913 waits and links once;323 inherited external inputs verified, zero mismatches"
+}
