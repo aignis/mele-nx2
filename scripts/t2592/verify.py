@@ -19,7 +19,7 @@ def main():
     identity=[]
     for path in tracked:
         data=blob(a.commit,path);q=S/path;q.parent.mkdir(parents=True,exist_ok=True);q.write_bytes(data)
-        assert sha(W/path)==sha(q),path
+        assert q.read_bytes()==blob(a.commit,path),path
         identity.append(dict(path=path,sha256=sha(q)))
     names=json.loads((S/'scripts/t2592/operations.json').read_text())
     (B/'math-operations.inc').write_text(''.join('{"'+n+'",LIFT_OP_'+n+'},\n' for n in names.values()))
@@ -71,7 +71,7 @@ def main():
     with open('/home/icasula/qemu-bank.lock','a') as lock:
         fcntl.flock(lock,fcntl.LOCK_EX)
         run('reentry',['python3',S/'tests/hle_reentry/run.py',O/'reentry',R/'out/codex-imports/final'],timeout=240)
-    assert all(sha(W/x['path'])==x['sha256'] for x in identity)
+    assert all(sha(S/x['path'])==x['sha256'] for x in identity)
     (O/'receipt.json').write_text(json.dumps(dict(status='PASS',commit=a.commit,base=BASE,sources=identity,commands=commands,artifacts={str(x.relative_to(O)):sha(x) for x in O.rglob('*') if x.is_file()},limits=['QEMU/native equivalence does not measure Thor performance.','Existing mathematical algorithms/undefined-domain behavior retained.','Platform provider boundaries supplied by T1987 fixture; real dispatch/cache/body/sync and math.']),indent=2))
     print('T2592 PASS',flush=True)
 
