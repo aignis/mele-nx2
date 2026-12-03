@@ -1,3 +1,5 @@
+> Referencia vigente T2695 / decisiones835-836: F4-V1+T2592 `ff2f8ba0` sustituye F4-V1; mejora principal aceptada7,28% (#831/#833). R3 fuera. Emisor C y proximos controles parten de esta base. Antes de priorizar el regimen232ms comparar un unico run de la nueva base con GFX_DIAG OFF; [guia activa](../metadata/tasks/T2695/guide.json). Receta e identidades: metadata/tasks/T2695/identity.json.
+
 > T2678 corrige el ancla de T2677: Marcar tramo una vez, cerrar overlay antes de5s, esperar hasta35s y medir35-95s desde la marca. Extractor automatico; ningun tick solicitado al usuario. [Guia activa](../metadata/tasks/T2677/guide.json).
 
 > Protocolo activo decision833/T2677: [guia unica F4-V1 ? T2592 ? R3](../metadata/tasks/T2677/guide.json). Misma partida desde menu inicial, sin mover camara; controles anteriores invalidados. Slot Normandy pendiente de identificar; no se infiere. Espera30s + tres ventanas20s; decision CPU principal/CP por frame frente a variacion interna, foto solo comprobacion.

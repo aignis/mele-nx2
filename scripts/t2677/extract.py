@@ -54,8 +54,11 @@ def analyze(spec):
   metrics[metric]=dict(weighted_ms_frame=sum(i[key] for w in windows for i in w['intervals'])/n if n else None,range_ms_frame=max(values)-min(values) if all(v is not None for v in values) else None,sd_ms_frame=statistics.stdev(values) if all(v is not None for v in values) else None)
  logs='\n'.join(f.read_text(errors='replace') for f in p.glob('*.log'))
  enabled='GFX_DIAG enabled' in logs and logs.rfind('GFX_DIAG enabled')>logs.rfind('GFX_DIAG disabled')
- if not enabled:reasons.append('Diagnostic activation not evidenced')
- return dict(anchor=anchor,identity=list(ids)[0],sha256=hashlib.sha256(data).hexdigest(),windows=windows,metrics=metrics,eligible=not reasons,reasons=reasons,r3_counters=logs.count('R3_COUNTERS'),r3_objects=logs.count('R3_OBJECT'))
+ mode=spec.get('diagnostic','on')
+ assert mode in ('on','off')
+ if mode=='on' and not enabled:reasons.append('Diagnostic activation not evidenced')
+ if mode=='off' and 'GFX_DIAG enabled' in logs:reasons.append('OFF control contains diagnostic activation')
+ return dict(diagnostic_mode=mode,anchor=anchor,identity=list(ids)[0],sha256=hashlib.sha256(data).hexdigest(),windows=windows,metrics=metrics,eligible=not reasons,reasons=reasons,r3_counters=logs.count('R3_COUNTERS'),r3_objects=logs.count('R3_OBJECT'))
 
 def compare(sessions):
  out={};base=sessions['v1']

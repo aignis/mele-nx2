@@ -7,6 +7,9 @@ with tempfile.TemporaryDirectory() as t:
   lines.append(f'build=b run=r tick={seq*5000} SAMPLER seq={seq} frames={seq*100} cpu_main_ms=1000 cpu_cp_ms=500 clk_cpu_mhz=998 clk_gpu_mhz=1007 clk_emc_mhz=3200')
  (d/'t8-telemetry.log').write_text('\n'.join(lines));s=m.analyze(dict(run_dir=t));assert s['eligible'];assert s['metrics']['main']['weighted_ms_frame']==10;assert s['metrics']['cp']['weighted_ms_frame']==5
  result=m.compare(dict(v1=s,t2592=s,r3=s));assert not result['r3']['cp']['above_internal_variation']
+ assert not m.analyze(dict(run_dir=t,diagnostic='off'))['eligible']
+ (d/'t8-telemetry.log').write_text('\n'.join(lines).replace('GFX_DIAG enabled',''))
+ assert m.analyze(dict(run_dir=t,diagnostic='off'))['eligible']
  (d/'t8-telemetry.log').write_text('\n'.join(lines).replace('clk_gpu_mhz=1007','clk_gpu_mhz=999'));assert not m.analyze(dict(run_dir=t))['eligible']
 print('PASS: fixed windows, interval CPU weighting, null comparison, clock exclusion')
 

@@ -10,6 +10,7 @@
  * Tested on the host against the system libm: tests/hle/libm_test.c. */
 #include <stdint.h>
 #include "hle_call.h"
+#include "../switch/source/lift_hle_route.h"
 
 extern uint8_t guest[];
 
@@ -243,43 +244,105 @@ static int m_streq(const char *a, const char *b) {
     return *a == *b;
 }
 
+unsigned me1_math_resolve(const char *name) {
+    if (!name) return LIFT_OP_UNKNOWN;
+    if (m_streq(name,"sin")) return LIFT_OP_sin;
+    if (m_streq(name,"sinf")) return LIFT_OP_sinf;
+    if (m_streq(name,"cos")) return LIFT_OP_cos;
+    if (m_streq(name,"cosf")) return LIFT_OP_cosf;
+    if (m_streq(name,"tan")) return LIFT_OP_tan;
+    if (m_streq(name,"tanf")) return LIFT_OP_tanf;
+    if (m_streq(name,"asin")) return LIFT_OP_asin;
+    if (m_streq(name,"asinf")) return LIFT_OP_asinf;
+    if (m_streq(name,"acos")) return LIFT_OP_acos;
+    if (m_streq(name,"acosf")) return LIFT_OP_acosf;
+    if (m_streq(name,"atan")) return LIFT_OP_atan;
+    if (m_streq(name,"atanf")) return LIFT_OP_atanf;
+    if (m_streq(name,"exp")) return LIFT_OP_exp;
+    if (m_streq(name,"expf")) return LIFT_OP_expf;
+    if (m_streq(name,"log")) return LIFT_OP_log;
+    if (m_streq(name,"logf")) return LIFT_OP_logf;
+    if (m_streq(name,"log10")) return LIFT_OP_log10;
+    if (m_streq(name,"log10f")) return LIFT_OP_log10f;
+    if (m_streq(name,"sqrt")) return LIFT_OP_sqrt;
+    if (m_streq(name,"sqrtf")) return LIFT_OP_sqrtf;
+    if (m_streq(name,"floor")) return LIFT_OP_floor;
+    if (m_streq(name,"floorf")) return LIFT_OP_floorf;
+    if (m_streq(name,"round")) return LIFT_OP_round;
+    if (m_streq(name,"roundf")) return LIFT_OP_roundf;
+    if (m_streq(name,"trunc")) return LIFT_OP_trunc;
+    if (m_streq(name,"truncf")) return LIFT_OP_truncf;
+    if (m_streq(name,"atan2")) return LIFT_OP_atan2;
+    if (m_streq(name,"atan2f")) return LIFT_OP_atan2f;
+    if (m_streq(name,"pow")) return LIFT_OP_pow;
+    if (m_streq(name,"powf")) return LIFT_OP_powf;
+    if (m_streq(name,"fmod")) return LIFT_OP_fmod;
+    if (m_streq(name,"fmodf")) return LIFT_OP_fmodf;
+    if (m_streq(name,"exp2f")) return LIFT_OP_exp2f;
+    if (m_streq(name,"exp2")) return LIFT_OP_exp2;
+    if (m_streq(name,"ceil")) return LIFT_OP_ceil;
+    if (m_streq(name,"ceilf")) return LIFT_OP_ceilf;
+    if (m_streq(name,"fabs")) return LIFT_OP_fabs;
+    if (m_streq(name,"fabsf")) return LIFT_OP_fabsf;
+    if (m_streq(name,"ldexp")) return LIFT_OP_ldexp;
+    if (m_streq(name,"ldexpf")) return LIFT_OP_ldexpf;
+    if (m_streq(name,"frexp")) return LIFT_OP_frexp;
+    if (m_streq(name,"frexpf")) return LIFT_OP_frexpf;
+    if (m_streq(name,"modf")) return LIFT_OP_modf;
+    if (m_streq(name,"modff")) return LIFT_OP_modff;
+    if (m_streq(name,"sincos")) return LIFT_OP_sincos;
+    if (m_streq(name,"sincosf")) return LIFT_OP_sincosf;
+    if (m_streq(name,"__isnanf")) return LIFT_OP___isnanf;
+    if (m_streq(name,"__isfinitef")) return LIFT_OP___isfinitef;
+    if (m_streq(name,"__isnan")) return LIFT_OP___isnan;
+    if (m_streq(name,"__isfinite")) return LIFT_OP___isfinite;
+    if (m_streq(name,"atof")) return LIFT_OP_atof;
+    if (m_streq(name,"strtod")) return LIFT_OP_strtod;
+    if (m_streq(name,"wcstod")) return LIFT_OP_wcstod;
+    if (m_streq(name,"strtof")) return LIFT_OP_strtof;
+    if (m_streq(name,"abs")) return LIFT_OP_abs;
+    if (m_streq(name,"labs")) return LIFT_OP_labs;
+    if (m_streq(name,"llabs")) return LIFT_OP_llabs;
+    return LIFT_OP_UNKNOWN;
+}
+
 /* Returns 1 when `name` is a math import it handled; *ret is the integer return (RAX). */
-int me1_math_dispatch_frame(const char *name, const uint64_t *a, uint64_t *ret, uint64_t gsize, LiftHleResult *result) {
+int me1_math_dispatch_op(unsigned operation, const uint64_t *a, uint64_t *ret, uint64_t gsize, LiftHleResult *result) {
     const uint64_t rdi = a[5], rsi = a[4];
     double x0 = bits2d(a[22]), x1 = bits2d(a[24]);
     float f0 = bits2f((uint32_t)a[22]), f1 = bits2f((uint32_t)a[24]);
     int is_f = 0;
     double r = 0;
     *ret = 0;
-#define EQ(s) m_streq(name, s)
-#define D1(nm, fn) if (EQ(nm)) { r = fn(x0); goto out_d; } if (EQ(nm "f")) { r = fn((double)f0); is_f = 1; goto out_d; }
-    D1("sin", mth_sin) D1("cos", mth_cos) D1("tan", mth_tan) D1("asin", mth_asin)
-    D1("acos", mth_acos) D1("atan", mth_atan) D1("exp", mth_exp) D1("log", mth_log)
-    D1("log10", mth_log10) D1("sqrt", mth_sqrt) D1("floor", m_floor) D1("round", m_round)
-    D1("trunc", m_trunc)
-    if (EQ("atan2")) { r = mth_atan2(x0, x1); goto out_d; }
-    if (EQ("atan2f")) { r = mth_atan2(f0, f1); is_f = 1; goto out_d; }
-    if (EQ("pow")) { r = mth_pow(x0, x1); goto out_d; }
-    if (EQ("powf")) { r = mth_pow(f0, f1); is_f = 1; goto out_d; }
-    if (EQ("fmod")) { r = mth_fmod(x0, x1); goto out_d; }
-    if (EQ("fmodf")) { r = mth_fmod(f0, f1); is_f = 1; goto out_d; }
-    if (EQ("exp2f")) { r = mth_exp((double)f0 * M_LN2_); is_f = 1; goto out_d; }
-    if (EQ("exp2")) { r = mth_exp(x0 * M_LN2_); goto out_d; }
-    if (EQ("ceil")) { r = -m_floor(-x0); goto out_d; }
-    if (EQ("ceilf")) { r = -m_floor(-(double)f0); is_f = 1; goto out_d; }
-    if (EQ("fabs")) { r = m_fabs(x0); goto out_d; }
-    if (EQ("fabsf")) { r = m_fabs(f0); is_f = 1; goto out_d; }
-    if (EQ("ldexp")) { r = m_ldexp(x0, (int)(int32_t)rdi); goto out_d; }
-    if (EQ("ldexpf")) { r = m_ldexp(f0, (int)(int32_t)rdi); is_f = 1; goto out_d; }
-    if (EQ("frexp") || EQ("frexpf")) {
+#define EQ(s) (operation == LIFT_OP_##s)
+#define D1(nm, fn) if (EQ(nm)) { r = fn(x0); goto out_d; } if (EQ(nm##f)) { r = fn((double)f0); is_f = 1; goto out_d; }
+    D1(sin, mth_sin) D1(cos, mth_cos) D1(tan, mth_tan) D1(asin, mth_asin)
+    D1(acos, mth_acos) D1(atan, mth_atan) D1(exp, mth_exp) D1(log, mth_log)
+    D1(log10, mth_log10) D1(sqrt, mth_sqrt) D1(floor, m_floor) D1(round, m_round)
+    D1(trunc, m_trunc)
+    if (EQ(atan2)) { r = mth_atan2(x0, x1); goto out_d; }
+    if (EQ(atan2f)) { r = mth_atan2(f0, f1); is_f = 1; goto out_d; }
+    if (EQ(pow)) { r = mth_pow(x0, x1); goto out_d; }
+    if (EQ(powf)) { r = mth_pow(f0, f1); is_f = 1; goto out_d; }
+    if (EQ(fmod)) { r = mth_fmod(x0, x1); goto out_d; }
+    if (EQ(fmodf)) { r = mth_fmod(f0, f1); is_f = 1; goto out_d; }
+    if (EQ(exp2f)) { r = mth_exp((double)f0 * M_LN2_); is_f = 1; goto out_d; }
+    if (EQ(exp2)) { r = mth_exp(x0 * M_LN2_); goto out_d; }
+    if (EQ(ceil)) { r = -m_floor(-x0); goto out_d; }
+    if (EQ(ceilf)) { r = -m_floor(-(double)f0); is_f = 1; goto out_d; }
+    if (EQ(fabs)) { r = m_fabs(x0); goto out_d; }
+    if (EQ(fabsf)) { r = m_fabs(f0); is_f = 1; goto out_d; }
+    if (EQ(ldexp)) { r = m_ldexp(x0, (int)(int32_t)rdi); goto out_d; }
+    if (EQ(ldexpf)) { r = m_ldexp(f0, (int)(int32_t)rdi); is_f = 1; goto out_d; }
+    if (EQ(frexp) || EQ(frexpf)) {
         int e;
-        is_f = EQ("frexpf");
+        is_f = EQ(frexpf);
         r = m_frexp(is_f ? (double)f0 : x0, &e);
         if (rdi && rdi + 4 <= gsize) *(int32_t *)(void *)(guest + rdi) = e;
         goto out_d;
     }
-    if (EQ("modf") || EQ("modff")) {
-        is_f = EQ("modff");
+    if (EQ(modf) || EQ(modff)) {
+        is_f = EQ(modff);
         double v = is_f ? (double)f0 : x0, ip = m_trunc(v);
         if (rdi) {
             if (is_f && rdi + 4 <= gsize) *(uint32_t *)(void *)(guest + rdi) = f2bits((float)ip);
@@ -288,8 +351,8 @@ int me1_math_dispatch_frame(const char *name, const uint64_t *a, uint64_t *ret, 
         r = m_isinf(v) ? 0 : v - ip;
         goto out_d;
     }
-    if (EQ("sincos") || EQ("sincosf")) {
-        is_f = EQ("sincosf");
+    if (EQ(sincos) || EQ(sincosf)) {
+        is_f = EQ(sincosf);
         double v = is_f ? (double)f0 : x0, s = mth_sin(v), c = mth_cos(v);
         if (is_f) {
             if (rdi && rdi + 4 <= gsize) *(uint32_t *)(void *)(guest + rdi) = f2bits((float)s);
@@ -300,20 +363,20 @@ int me1_math_dispatch_frame(const char *name, const uint64_t *a, uint64_t *ret, 
         }
         return 1;   /* void */
     }
-    if (EQ("__isnanf")) { *ret = f0 != f0; return 1; }
-    if (EQ("__isfinitef")) { *ret = !(f0 != f0) && !m_isinf(f0); return 1; }
-    if (EQ("__isnan")) { *ret = m_isnan(x0); return 1; }
-    if (EQ("__isfinite")) { *ret = !m_isnan(x0) && !m_isinf(x0); return 1; }
-    if (EQ("atof")) { r = m_strtod(rdi, 0, 0, gsize); goto out_d; }
-    if (EQ("strtod") || EQ("wcstod") || EQ("strtof")) {
+    if (EQ(__isnanf)) { *ret = f0 != f0; return 1; }
+    if (EQ(__isfinitef)) { *ret = !(f0 != f0) && !m_isinf(f0); return 1; }
+    if (EQ(__isnan)) { *ret = m_isnan(x0); return 1; }
+    if (EQ(__isfinite)) { *ret = !m_isnan(x0) && !m_isinf(x0); return 1; }
+    if (EQ(atof)) { r = m_strtod(rdi, 0, 0, gsize); goto out_d; }
+    if (EQ(strtod) || EQ(wcstod) || EQ(strtof)) {
         uint64_t end = 0;
-        r = m_strtod(rdi, EQ("wcstod"), &end, gsize);
+        r = m_strtod(rdi, EQ(wcstod), &end, gsize);
         if (rsi && rsi + 8 <= gsize) *(uint64_t *)(void *)(guest + rsi) = end;
-        if (EQ("strtof")) is_f = 1;
+        if (EQ(strtof)) is_f = 1;
         goto out_d;
     }
-    if (EQ("abs")) { int32_t v = (int32_t)rdi; *ret = (uint32_t)(v < 0 ? -v : v); return 1; }
-    if (EQ("labs") || EQ("llabs")) { int64_t v = (int64_t)rdi; *ret = (uint64_t)(v < 0 ? -v : v); return 1; }
+    if (EQ(abs)) { int32_t v = (int32_t)rdi; *ret = (uint32_t)(v < 0 ? -v : v); return 1; }
+    if (EQ(labs) || EQ(llabs)) { int64_t v = (int64_t)rdi; *ret = (uint64_t)(v < 0 ? -v : v); return 1; }
     return 0;
 #undef D1
 #undef EQ
@@ -321,6 +384,10 @@ out_d:
     result->fp_bits = is_f ? (uint64_t)f2bits((float)r) : d2bits(r);
     result->fp_set = 1;
     return 1;
+}
+
+int me1_math_dispatch_frame(const char *name, const uint64_t *a, uint64_t *ret, uint64_t size, LiftHleResult *result) {
+    return me1_math_dispatch_op(me1_math_resolve(name),a,ret,size,result);
 }
 
 /* Integer-only legacy C callers still have an activation-local result object. */

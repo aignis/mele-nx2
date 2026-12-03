@@ -1399,9 +1399,8 @@ static uint64_t hle_dispatch_body(const char *name,const uint64_t *a,LiftHleResu
     }
 #endif
     {   /* P-D36: math imports (sin, pow, atan2, strtod, ...) - libm_shims.c */
-        extern int me1_math_dispatch_frame(const char *, const uint64_t *, uint64_t *, uint64_t, LiftHleResult *);
         uint64_t mret;
-        if (me1_math_dispatch_frame(name, a, &mret, GUEST_SIZE, result)) return mret;
+        if (me1_math_dispatch_op(operation, a, &mret, GUEST_SIZE, result)) return mret;
     }
 
     /* --- string / memory primitives (honest implementations) --- */
@@ -3967,6 +3966,7 @@ void hle_resolve_route(const char *name,LiftHleRoute *route) {
  if(name) {unsigned lo=0,hi=sizeof(table)/sizeof(table[0]);
  while(lo<hi) {unsigned mid=lo+(hi-lo)/2;int c=strcmp(name,table[mid].name);
  if(!c) {route->operation=table[mid].op;break;} if(c<0)hi=mid;else lo=mid+1;}}
+ if(route->operation==LIFT_OP_UNKNOWN) route->operation=me1_math_resolve(name);
 }
 uint64_t hle_dispatch_frame(const char *name,const uint64_t *args,LiftHleResult *result) {
  LiftHleRoute route;hle_resolve_route(name,&route);return hle_dispatch_route(name,args,result,&route);

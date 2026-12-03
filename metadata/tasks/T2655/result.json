@@ -1,0 +1,21 @@
+{
+  "task": "T2655",
+  "status": "UPLOADED_SIZE_PASS",
+  "review": "T2651 PASS and exact-hash orchestrator authorization",
+  "remote": "/switch/F4-V1-T2592-ME1.nro",
+  "sha256": "ff2f8ba03a4479ff0c3225459e44b4db407a33d4c30f4468d56332b111ee1632",
+  "bytes": 122683448,
+  "preserved": [
+    "F4-V1-ME1.nro",
+    "133-savedata-names-ME1.nro",
+    "F4-22-flip-ME1.nro",
+    "F4-R1-corrected-ME1.nro",
+    "F4-R3-ME1.nro",
+    "F4-V1-T2592-ME1.nro"
+  ],
+  "archives": [],
+  "space_free": {
+    "C": 272423636992,
+    "V": 182749233152
+  }
+}
