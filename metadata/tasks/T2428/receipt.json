@@ -13,9 +13,9 @@
       }
     },
     "candidate": {
-      "elf": "V:\\masseffect\\me1-sw2\\out\\t2425-f4-thor\\thor.elf",
-      "sha256": "9db49d8e71a72460d7eb761a984f5e927414d8190c58461699d7b8f730e9af20",
-      "manifest_sha256": "89676d4d97ddb410149673d4fa9a669c9915e968e0cc5f9675e9ed57dc64c4d0",
+      "elf": "V:\\masseffect\\me1-sw2\\out\\t2438-f4-thor\\thor.elf",
+      "sha256": "260954b74f439c667b74bc3c4f3096e529dc84b757eb9f88bd569985c57a0cf2",
+      "manifest_sha256": "c339b8ce6c2d6cc5177990e3c7dbb262530dfb2b19a13ed009fabf261e94a554",
       "save_sha256": "83324036207e481ec1378d2246a75fe59f2674f8afe62c4d9105f7779cf97234",
       "symbols": {
         "g_threads": 261289712,
@@ -30,8 +30,9 @@
       "/mnt/v/masseffect/me1-sw2/out/t2354-f41/thor/code_124.o",
       "acd8f3ca8355c7d4743050538e1b91a5c3736e354549f55ffd08f7f6d967c2e9"
     ],
-    "status": "PENDING_AUDIO_NOT_REQUIRED_FOR_PREPARATION",
-    "required_delta": "Only code_124.o; fresh link/map/probes before preparing alternate launch"
+    "status": "BOUND_RELINKED_AUDIO_VARIANT",
+    "required_delta": "Only code_124.o; fresh link/map/probes before preparing alternate launch",
+    "recipe_sha256": "f4d01b7f09ee90cb29ea8e13a2713966233c07946e8ad1c5707c80d9fc7bc16d"
   },
   "preserved_measured_elf_sha256": "c485b7c97a7a70122e12cb8da15340d356316fb9b1f44013969ea03c680b9095",
   "protocol": {
@@ -44,10 +45,10 @@
     "transform_hex": "0058a2c56b002746d8ed0cc7000000000040000000000000",
     "save": "same preserved manual/autosave seed; CROSS only",
     "run_commands": [
-      "python V:\\masseffect\\me1-sw2\\out\\t2428\\control/run.py",
-      "python V:\\masseffect\\me1-sw2\\out\\t2428\\candidate/run.py"
+      "python V:\\masseffect\\me1-sw2\\out\\t2438-thor2\\control/run.py",
+      "python V:\\masseffect\\me1-sw2\\out\\t2438-thor2\\candidate/run.py"
     ],
-    "analysis_command": "python scripts/t2428/finish.py --output t2428"
+    "analysis_command": "python scripts/t2428/finish.py --output t2438-thor2"
   },
   "limits": [
     "No adb/Thor connection, no SD or FTP",
@@ -68,20 +69,20 @@
     "control\\heap-test.json": "e7cfae77b096176179f4608307c68713cfe43d76b9fda308cce7b02898d7e16b",
     "control\\task-test.json": "c329ad353a218d177a05bc56b9da5928d78aba8c8944cd7ff5af1ae0af841dc3",
     "control\\symbols.json": "edfea49dffd579986610901b4282960e03bc56e2e1c64650b03297e556775f7c",
-    "control\\launch.py": "f5f3ea0a2b07b9eb523e6133aa28871f4ead44a3e7d53786a377f7c979598327",
-    "control\\run.py": "5df6dd80a2ac89d36326ca902b907f14de6b3a7f7fe3c3a292884eb1e0e0acef",
-    "control\\collect.py": "68511c8737c6f8eb3e811f81b1c9406f751d8d5dcdc697d4f1a2fb0d41082182",
+    "control\\launch.py": "4a2056cba5e671fcf333dd42146ccf687927ccfcaf6bb2508157189ff6971c0a",
+    "control\\run.py": "6613acee7e3d8720259dee5de65ff7f986f945cb8f25172bd6e6354067c9e6ec",
+    "control\\collect.py": "c4cd6efca60137dd1f8b33900fe02d3706b91d4d26905e3bc7b7cbda111f7320",
     "control\\measure.py": "9aeccf573b122466aac2dc6861d326111283c10b3958ebc6746144b45932da77",
     "control\\analyze.py": "2b4cb3cabf92881aeb012fc1217f4e64c83b6f661d3a4a5e64128887570e51f4",
     "control\\tops.py": "c08a101d7cda42dd5a8f40d155ae9b8d5a1bcf3a6f384c5231eacaf928952abb",
-    "candidate\\thor-manifest.json": "89676d4d97ddb410149673d4fa9a669c9915e968e0cc5f9675e9ed57dc64c4d0",
+    "candidate\\thor-manifest.json": "c339b8ce6c2d6cc5177990e3c7dbb262530dfb2b19a13ed009fabf261e94a554",
     "candidate\\save-inventory.json": "83324036207e481ec1378d2246a75fe59f2674f8afe62c4d9105f7779cf97234",
     "candidate\\heap-test.json": "e7cfae77b096176179f4608307c68713cfe43d76b9fda308cce7b02898d7e16b",
     "candidate\\task-test.json": "c329ad353a218d177a05bc56b9da5928d78aba8c8944cd7ff5af1ae0af841dc3",
     "candidate\\symbols.json": "e4a6547e5d5f2ec31642ba12c5077241bc22a2342117089c87e986858f167ca8",
-    "candidate\\launch.py": "029c633d3ec7c9eaccd2e58f3cf2bad6a35dd8d50fb6c2c20ee798d5d061db9f",
-    "candidate\\run.py": "ffe9e9147689a856b98810d659e92442eeb0a03791442826cd55de315c8aea84",
-    "candidate\\collect.py": "cccba94a55c1404b696047bd6f345b661b85c9a9b5a3e9b93ef60bb983f58ac0",
+    "candidate\\launch.py": "745557f1faf5d9377645abf56f7c0f8919f74842e2ed07e822c8305e6a3318da",
+    "candidate\\run.py": "92256a639d158e5707392f51a4bfcbc9e303c261e58cbb4bb3b1f58fa4e6f13d",
+    "candidate\\collect.py": "fa2dca8668da964cb7267b46dc9aef18808e3119f0a0584ecc6d21d89034a158",
     "candidate\\measure.py": "9aeccf573b122466aac2dc6861d326111283c10b3958ebc6746144b45932da77",
     "candidate\\analyze.py": "2b4cb3cabf92881aeb012fc1217f4e64c83b6f661d3a4a5e64128887570e51f4",
     "candidate\\tops.py": "c08a101d7cda42dd5a8f40d155ae9b8d5a1bcf3a6f384c5231eacaf928952abb"
