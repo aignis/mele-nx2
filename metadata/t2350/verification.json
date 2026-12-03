@@ -1,0 +1,130 @@
+{
+  "task": "T2350",
+  "status": "PASS_DIRECTED_EQUIVALENCE_AND_PRE_OVERWRITE_COUNTEREXAMPLE",
+  "base_project": "78bccea1",
+  "pilot_project": "19ccc855c84715f5d8c76ae505d77f37b0a7264d",
+  "pilot_generator": "254ae7033ef97fc4a5b35433319285fe2bb8ad34",
+  "generator_commit": "5e3f6dd163e0f550bd4fb2be3a10176e1fca93f3",
+  "generator_branch": "entrega/t2350-call-observers",
+  "source_changes": [
+    "pkg/disasm/call_boundary.go",
+    "pkg/disasm/call_boundary_test.go",
+    "cmd/t2350bank/main.go"
+  ],
+  "shared_files_edited": false,
+  "coordination": "Reserved only new disasm/test-driver files in dedicated fixed E3 generator worktree. Existing call_flags, PF/AF solver files, lifter, memory and general emission untouched; no shared-file edit needs coordination.",
+  "contract": "A callee overwrite summary is only a candidate. Each CALL needs site-specific reproducible witness covering return-address store, pre-overwrite entry hooks, asynchronous observation, stable guest-context identity and every nested entry path. PF and AF observability permissions are independent. Missing facts preserve both barriers. No decoder or production replay path enables the new solver.",
+  "synthetic_candidates": {
+    "calls": 66,
+    "PF": 24,
+    "AF": 18
+  },
+  "production_authorizable_sites": 0,
+  "production_reason": "No per-site boundary witnesses supplied or established for the game.24/18 are synthetic opportunities, not a census of production call sites; zero corpus barrier removals.",
+  "observers": [
+    {
+      "kind": "architectural PF read",
+      "examples": "JP/JNP, SETP/SETNP, CMOVP/CMOVNP, LAHF, PUSHFQ",
+      "source": "pkg/disasm/parity_liveness.go",
+      "effect": "Reader before overwrite preserves incoming PF"
+    },
+    {
+      "kind": "architectural AF read",
+      "examples": "LAHF/PUSHFQ; decimal adjustments when applicable",
+      "source": "pkg/disasm/auxiliary_liveness.go",
+      "effect": "Reader before defined overwrite preserves incoming AF; TEST leaves AF undefined and is not an AF killer"
+    },
+    {
+      "kind": "exit or transfer",
+      "examples": "RET; neutral return body; indirect/unknown destination; mixed successors; cycles",
+      "source": "pkg/disasm/call_flags.go and call_boundary_test.go",
+      "effect": "Incoming flag may remain visible after return or at unknown destination; no ABI-based kill"
+    },
+    {
+      "kind": "entry fault observer",
+      "example": "ADD EAX,EBX; CALL callee_ADD with return-address slot PROT_NONE",
+      "source": "scripts/t2350/observer_bank.py",
+      "effect": "Actual pre-callee fault exposes omitted PF/AF. Linux test observer, not asserted as deployed Switch handler"
+    },
+    {
+      "kind": "external entry/context observers",
+      "sources": [
+        "runtime/bare/trampoline.S:HLE_SAVE/HLE_RETURN",
+        "runtime/bare/guest_context_asm.h",
+        "runtime/bare/guest_context.h"
+      ],
+      "effect": "Canonical context export/restoration and context identity need a witness; synthetic x16 helper does not prove TLS/rebinding or exclude asynchronous consumers. No deployed observer presence invented."
+    }
+  ],
+  "counterexample": {
+    "native_matches_conservative": 4,
+    "ungated_optimized_diverges": 3,
+    "flags_native_off_on": [
+      [
+        4,
+        4,
+        0
+      ],
+      [
+        16,
+        16,
+        0
+      ],
+      [
+        20,
+        20,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "fault_address": "0x800001ff8",
+    "fault": "SIGSEGV on CALL return-address store; no callee instruction executes"
+  },
+  "equivalence": {
+    "states_per_mode": 8448,
+    "modes": [
+      "off",
+      "on-with-controlled-bank-proof"
+    ],
+    "coverage": "Defined arithmetic flags,16 GPRs,64 data-memory bytes,logical SP and raw NZCV on/off; real frozen HLE save/return macros, model context provider; TEST undefined AF excluded"
+  },
+  "go_validation": "Raw Git archive sources: go test ./pkg/disasm ./pkg/lifter; go vet ./pkg/disasm ./cmd/t2350bank PASS",
+  "allocation_benchmark": "Additional allocation-measurement command rejected by execution environment without stated reason; not retried. No allocation/performance claim.",
+  "artifacts": {
+    "provenance.json": {
+      "path": "out/t2350-call-observers/provenance.json",
+      "sha256": "43d8139f741a1f9c0890ad50512ed24264cab2c84ce8a776f7a3311bc0800472"
+    },
+    "driver-reuse.json": {
+      "path": "out/t2350-call-observers/driver-reuse.json",
+      "sha256": "8d016e3c0441bc8712141b6d3d27956921afa03f4b941bb1a6a235cfe11b689a"
+    },
+    "result.json": {
+      "path": "out/t2350-call-observers/result.json",
+      "sha256": "50c92bd6afcf67fb8474792294a99f03ecffe020b45979bb6adef32bf422b54c"
+    },
+    "summary.json": {
+      "path": "out/t2350-call-observers/summary.json",
+      "sha256": "34c2cb30efa33784f7e0aa2ac3f801498cb25c5ddce6c8089dc3bea229d9bc99"
+    },
+    "observer-result.json": {
+      "path": "out/t2350-call-observers/observer-result.json",
+      "sha256": "53d4d4a359b7722deded109faef547a21b03d83e523e982ebd161a71579f1cee"
+    },
+    "go.log": {
+      "path": "out/t2350-call-observers/go.log",
+      "sha256": "a8b3d44610c50019a1e7ed46673af781136245b0404fe1cb639ea3d18dbd60f7"
+    }
+  },
+  "limits": [
+    "No production entry contract established; zero production sites authorized",
+    "No game corpus regeneration or NRO",
+    "Counterexample uses a controlled Linux signal observer; not evidence of Switch fault-handler PF/AF inspection",
+    "No real TLS/context rebind equivalence or complete asynchronous-observer inventory",
+    "No physical performance claim; optional allocation measurement unavailable"
+  ]
+}
