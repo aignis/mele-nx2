@@ -5,9 +5,6 @@ import argparse, hashlib, json, pathlib, subprocess
 p=argparse.ArgumentParser();p.add_argument('--repo',required=True);p.add_argument('--out',required=True);a=p.parse_args()
 R=pathlib.Path(a.repo); O=pathlib.Path(a.out);O.mkdir(parents=True,exist_ok=True)
 W=pathlib.Path('/tmp/me1-build/t2486');W.mkdir(parents=True,exist_ok=True)
-def blob(path):
- return subprocess.check_output(['git','--git-dir=/mnt/v/masseffect/me1-sw2/.git','show',f'HEAD:{path}'],cwd=R).decode()
-# HEAD with explicit git-dir is master: use the branch identity, independently of WSL worktree paths.
 commit=subprocess.check_output(['git','--git-dir=/mnt/v/masseffect/me1-sw2/.git','rev-parse','e1/t2486-cp-overlap']).decode().strip()
 def blob(path):return subprocess.check_output(['git','--git-dir=/mnt/v/masseffect/me1-sw2/.git','show',f'{commit}:{path}']).decode()
 def block(s,start):
@@ -16,6 +13,13 @@ def block(s,start):
   n+=(s[k]=='{')-(s[k]=='}');k+=1
  return s[i:k]
 b=blob('renderer/base133/layers/01/backend.cpp');h=blob('renderer/base133/base/video_core/amdgpu/liverpool.h');l=blob('renderer/base133/layers/09/liverpool.cpp')
+source_paths=['renderer/base133/layers/01/backend.cpp','renderer/base133/base/video_core/amdgpu/liverpool.h','renderer/base133/layers/09/liverpool.cpp','scripts/t2004/worker_bank.py','renderer/base133/layers/01/t2004_owned_submit.h','renderer/base133/layers/01/t2217_trace.h','renderer/base133/layers/01/t8_invalidation_queue.h','renderer/base133/layers/01/lift_videocore_abi.h']
+sources={}
+for path in source_paths:
+ committed=blob(path);current=(R/path).read_text()
+ assert current==committed, f'checkout differs from committed source: {path}'
+ sources[path]=hashlib.sha256(committed.encode()).hexdigest()
+
 # Reuse T2004's real worker fixture generator; do not execute its old tests or compiler.
 ns={'__name__':'t2486_reuse','sys':__import__('sys')}
 oldargv=__import__('sys').argv;__import__('sys').argv=['worker_bank',str(R),str(O)]
@@ -23,10 +27,10 @@ exec(blob('scripts/t2004/worker_bank.py').split("(W/'worker.cpp').write_text(cpp
 __import__('sys').argv=oldargv
 cpp=ns['cpp'].split('int main()')[0]
 cpp='#include "t2217_trace.h"\n#include "t2004_owned_submit.h"\n#include "t8_invalidation_queue.h"\n#include <semaphore>\n#include <cstring>\n'+cpp
-cpp=cpp.replace('void ProcessCommands(){}', 'std::queue<std::function<void()>> command_queue;\n'+block(l,'void Liverpool::ProcessCommands()').replace('void Liverpool::ProcessCommands()', 'void ProcessCommands()').replace('Common::UniqueFunction<void>','std::function<void>'))
+cpp=cpp.replace('void ProcessCommands(){}', 'std::queue<std::function<void()>> command_queue;\n'+block(l,'void Liverpool::ProcessCommands()').replace('void Liverpool::ProcessCommands()', 'void ProcessCommands()').replace('Common::UniqueFunction<void>','std::function<void()>'))
 cpp=cpp.replace('#include <atomic>','#include <atomic>\n#include <functional>')
 # Fixture PM4 body deliberately occupies CP until the test releases it.
-cpp=cpp.replace('while(!allowed[d[0]])co_yield Task::promise_type::empty{};', 'while(!allowed[d[0]])std::this_thread::yield();')
+cpp=cpp.replace('while(!allowed[d[0]])co_yield Task::promise_type::empty{};', 'while(!allowed[d[0]])std::this_thread::yield();co_yield Task::promise_type::empty{};')
 cpp=cpp.replace(' void Start(){',block(h,'    void WaitGpuIdle()')+'\n'+block(h,'    bool IsGpuIdle()')+'\n'+block(h,'    template <bool wait_done = false>')+'\n u64 SubmitDone(){bool p=false;return SubmitOwnedGfx({},p);}\n void Start(){')
 # Source bodies are extracted verbatim. Surrounding Vulkan presentation and shutdown
 # tails are intentionally excluded: this bank identifies their prerequisite waits.
@@ -65,7 +69,7 @@ cpp+=block(b,'static void apply_invalidations(')+'\n'
 cpp=cpp.replace('std::atomic<unsigned> submits{},flushes{};', 'std::atomic<unsigned> submits{},flushes{},invalidates{};void InvalidateMemory(u64,size_t){++invalidates;}')
 cpp=cpp.replace('std::jthread cache_writer;bool faulted=false;', 'Rasterizer raster;Rasterizer* rasterizer=&raster;std::jthread cache_writer;bool faulted=false;')
 cpp+='int present_probe(uint32_t index){\n'+present+'return;\n });\n}\n'
-cpp+='void shutdown_probe(){\n'+shutdown+'apply_invalidations(*context,true);context->drain();\n}\n}\n'
+cpp+='void shutdown_probe(){\n'+shutdown+'apply_invalidations(*context,true);context->drain();\n}\n}\n}\n'
 cpp+=r'''
 using namespace std::chrono_literals;
 std::atomic<bool> command_entered{},command_release{};
@@ -97,10 +101,11 @@ int main(){
  const auto failures=api_fail.load();auto contender=std::async(std::launch::async,[]{return invoke("contender",[]{});});until([&]{return api_fail.load()>failures;});assert(contender.wait_for(20ms)==std::future_status::timeout);
  allowed[1]=true;assert(inv.wait_for(3s)==std::future_status::ready&&inv.get()==0);assert(contender.get()==0);assert(context->raster.invalidates==1);context.reset();
  reset();enqueue();until([]{return probes.load()>0;});auto close=std::async(std::launch::async,[]{shutdown_probe();});until([]{return !api_mutex.try_lock()?true:(api_mutex.unlock(),false);});blocked(close,"shutdown/drain-ticket");allowed[1]=true;assert(close.wait_for(3s)==std::future_status::ready);close.get();assert(context->pending.empty());context.reset();
- assert(probes==0);puts("PASS all wait-path scenarios; fixture only, no physical attribution");
+ assert(probes==0);printf("PASS API contention observed: %llu waits; observer tid=%zu\n",(unsigned long long)api_fail.load(),std::hash<std::thread::id>{}(std::this_thread::get_id()));puts("PASS all wait-path scenarios; fixture only, no physical attribution");
 }
 '''
 (W/'bank.cpp').write_text(cpp)
+(O/'bank.cpp').write_text(cpp)
 rows=[]
 for sanitizer in ['plain','asan-ubsan','tsan']:
  flags={'plain':[],'asan-ubsan':['-fsanitize=address,undefined'],'tsan':['-fsanitize=thread']}[sanitizer]
@@ -111,4 +116,4 @@ for sanitizer in ['plain','asan-ubsan','tsan']:
   print(sanitizer,phase,run.returncode,(run.stdout+run.stderr)[-3500:],flush=True)
   rows.append(dict(sanitizer=sanitizer,phase=phase,command=command,returncode=run.returncode))
   if run.returncode:raise SystemExit(run.returncode)
-(O/'bank.json').write_text(json.dumps(dict(status='PASS',commit=commit,commands=rows,generated_sha256=hashlib.sha256(cpp.encode()).hexdigest(),limits='Production publication/worker/ticket/command methods and backend wait prefixes; controlled PM4, no Vulkan/presentation tail; no physical attribution'),indent=2))
+(O/'bank.json').write_text(json.dumps(dict(status='PASS',commit=commit,sources=sources,commands=rows,generated_sha256=hashlib.sha256(cpp.encode()).hexdigest(),limits='Production publication/worker/ticket/command methods and backend wait prefixes; controlled PM4, no Vulkan/presentation tail; no physical attribution'),indent=2))
