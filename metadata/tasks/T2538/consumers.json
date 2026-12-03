@@ -1,0 +1,65 @@
+{
+  "task": "T2538",
+  "scope": "Command-storage lifetime candidate on exact F4; no arbitrary guest-memory redirection",
+  "baseline": "506238816c9fae32768354fa0b1a5591f562cff0",
+  "port": "6410f4daf9cfc3743f11567be9df98be431606c0",
+  "consumers": [
+    {
+      "path": "renderer/base133/layers/01/backend.cpp",
+      "functions": [
+        "CapturedSubmit::Capture",
+        "lift_vc_submit_gfx_capture"
+      ],
+      "behavior": "Invoke caller capture once; add bounded immutable nested command storage; preserve root owner; async FIFO carries graph until CP ticket; selective wait for live indirect"
+    },
+    {
+      "path": "renderer/base133/layers/09/liverpool.cpp",
+      "functions": [
+        "ProcessGraphics:IndirectBuffer",
+        "ProcessCeUpdate:IndirectBufferConst"
+      ],
+      "behavior": "Lookup child command span using immutable parent packet pointer; miss uses original guest address and size; recursion and CE/DE execution remain unchanged"
+    },
+    {
+      "path": "renderer/base133/layers/09/liverpool.cpp",
+      "functions": [
+        "SubmitGfx",
+        "SubmitAsc"
+      ],
+      "behavior": "Conservatively record potential external GFX/ASC producer history; no copied ASC command graphs"
+    },
+    {
+      "path": "renderer/base133/layers/01/t2004_owned_submit.h",
+      "functions": [
+        "Queue::Enqueue",
+        "Queue::Retire",
+        "Queue::Wait"
+      ],
+      "modified": false,
+      "behavior": "Existing shared owner survives through ticket, partial publication failure retains owner; no extra layout fields"
+    }
+  ],
+  "classification": {
+    "cpu": "Only PM4 command edges in allowlisted producer-free history are copied; 32-level nesting and 16-MiB aggregate limit",
+    "gpu": "Writes/draws/dispatches/waits/unknown packets and unowned indirect/ASC history force original live indirect resolution and selective caller ticket wait; nested CE scanned before DE",
+    "live_data": [
+      "WaitRegMem/synchronization words",
+      "draw/dispatch indirect arguments and counts",
+      "shader code and descriptor tables",
+      "vertex/index/buffer/texture contents",
+      "GPU-produced command/data results"
+    ],
+    "history": "Conservative sticky atomic marker reset only at Context initialization; may disable indirect overlap long after a producer completed",
+    "limits": "No claim that opaque shader writes are statically characterized; no claim that every guest resource CPU mutation is solved by command snapshots"
+  },
+  "ownership": {
+    "root": "Original capture callback owner retained inside Commands",
+    "children": "Deque of immutable vectors; registry installed transactionally",
+    "key": "Copied immutable parent PM4 packet pointer; versions at same guest address never collide",
+    "release": "After CP ticket retirement, or after CP destruction on faulted shutdown; graph unregisters before its storage is freed",
+    "errors": "Capture/range/depth/budget failure before publication releases graph; existing Queue retains owner after partial publication"
+  },
+  "layouts": "Liverpool, Task, Rasterizer, bridge ABI and render-job are unchanged; only new standalone owner/registry types",
+  "integration": "Rebuild backend and Liverpool only; preserve other 185 F4 members by hash; do not merge F4 freeze over unrelated candidates blindly",
+  "acceptance": "Candidate only; no physical CPU/memory gain measured. R0 and final NRO/check_nro/ISA/review/console gates remain"
+}

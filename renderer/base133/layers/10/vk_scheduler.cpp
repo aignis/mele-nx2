@@ -1,4 +1,3 @@
-#include "t2217_trace.h"
 #include "terminal_gpu.h"
 #include "blackbox116.h"
 #include "journal115.h"
@@ -350,7 +349,6 @@ void Scheduler::Finish() {
 }
 
 void Scheduler::Wait(u64 tick) {
-    T2217::Scope trace{T2217::FenceWaitBegin,T2217::FenceWaitEnd,reinterpret_cast<uintptr_t>(this),tick};
     if (tick >= master_semaphore.CurrentTick()) {
         // Make sure we are not waiting for the current tick without signalling
         SubmitInfo info{};
@@ -454,10 +452,8 @@ void Scheduler::SubmitExecution(SubmitInfo& info) {
     std::vector<T351::Range> flushed_ranges;
     ASSERT_MSG(T351::FlushPending(flushed_ranges),"host arena batch flush failed");
 #endif
-    T2217::Emit(T2217::SubmitEnter,reinterpret_cast<uintptr_t>(this),signal_value);
     vk::Result submit_result;
     { T8::Profile::CpScope timer{T8::Profile::cp_submit_ns}; submit_result = instance.GetGraphicsQueue().submit(submit_info, info.fence); }
-    T2217::Emit(T2217::SubmitExit,reinterpret_cast<uintptr_t>(this),signal_value);
 #if ME1_HOST_IMPORT_BUFFERS
     TerminalGPU::Error("gpu.submit",int(submit_result));
     if (submit_result == vk::Result::eSuccess) T351::Submitted();
@@ -480,7 +476,7 @@ void Scheduler::SubmitExecution(SubmitInfo& info) {
         T63::WaitScope gate_scope{signal_value};
         T8::Profile::CountFinish();
         T8::Profile::Scope timer{T8::Profile::finish};
-        {T2217::Scope trace{T2217::FenceWaitBegin,T2217::FenceWaitEnd,reinterpret_cast<uintptr_t>(this),signal_value}; master_semaphore.Wait(signal_value);}
+        master_semaphore.Wait(signal_value);
         ++T63::returned;
     }
     { T272::Caller refresh_caller{"Scheduler::SubmitExecution"}; master_semaphore.Refresh(); }
@@ -511,7 +507,7 @@ void Scheduler::PriorityPendingOpsThread(std::stop_token stoken) {
         // Timeout is never completion, and an error must never publish a label.
         vk::Result wait_result=vk::Result::eTimeout;
         while(!stoken.stop_requested() && wait_result==vk::Result::eTimeout)
-            {T2217::Scope trace{T2217::FenceWaitBegin,T2217::FenceWaitEnd,reinterpret_cast<uintptr_t>(this),op.gpu_tick}; wait_result=master_semaphore.Wait(op.gpu_tick,5'000'000);}
+            wait_result=master_semaphore.Wait(op.gpu_tick,5'000'000);
         ASSERT_MSG(stoken.stop_requested() || wait_result==vk::Result::eSuccess,
                    "Priority completion wait failed {}",int(wait_result));
         if (stoken.stop_requested()) {

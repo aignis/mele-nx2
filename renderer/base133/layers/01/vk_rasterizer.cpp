@@ -1,4 +1,3 @@
-#include <memory>
 #include "video_core/renderer_vulkan/renderer_object_diagnostics.h"
 #include "common/elf_info.h"
 #include "video_core/renderer_vulkan/submit_draw_config.h"
@@ -859,7 +858,7 @@ void Rasterizer::BindBuffers(const Shader::Info& stage, Shader::Backend::Binding
 }
 
 void Rasterizer::BindTextures(const Shader::Info& stage, Shader::Backend::Bindings& binding) {
-    u32 num_images{};
+    image_bindings.clear();
     const u32 first_image_idx = image_infos.size();
     // For loading/storing to explicit mip levels, when no native instruction support, bind an array
     // of descriptors consecutively, 1 for each mip level. The shader can index this with LOD
@@ -877,12 +876,7 @@ void Rasterizer::BindTextures(const Shader::Info& stage, Shader::Backend::Bindin
         const auto data_fmt = tsharp.GetDataFmt();
         const auto num_fmt = tsharp.GetNumberFmt();
         if (tsharp.Address() == 0 || data_fmt == AmdGpu::DataFormat::FormatInvalid) {
-            ASSERT(num_images < image_bindings.size());
-            auto& empty_binding = image_bindings[num_images++];
-            empty_binding.image_id = {};
-            // Fixed storage may contain a previous storage binding. Preserve the old
-            // default ImageDesc type for null/invalid descriptors on every call.
-            empty_binding.desc.type = VideoCore::TextureCache::BindingType::Texture;
+            image_bindings.emplace_back(std::piecewise_construct, std::tuple{}, std::tuple{});
             image_descriptor_array_sizes.push_back(1);
             continue;
         }
@@ -894,12 +888,7 @@ void Rasterizer::BindTextures(const Shader::Info& stage, Shader::Backend::Bindin
                         "data_format={}, num_format={}",
                         tsharp.Address(), tsharp.pitch, tsharp.width, static_cast<u32>(data_fmt),
                         static_cast<u32>(num_fmt));
-            ASSERT(num_images < image_bindings.size());
-            auto& empty_binding = image_bindings[num_images++];
-            empty_binding.image_id = {};
-            // Fixed storage may contain a previous storage binding. Preserve the old
-            // default ImageDesc type for null/invalid descriptors on every call.
-            empty_binding.desc.type = VideoCore::TextureCache::BindingType::Texture;
+            image_bindings.emplace_back(std::piecewise_construct, std::tuple{}, std::tuple{});
             image_descriptor_array_sizes.push_back(1);
             continue;
         }
@@ -908,9 +897,8 @@ void Rasterizer::BindTextures(const Shader::Info& stage, Shader::Backend::Bindin
         const u32 num_bindings = image_desc.NumBindings(stage);
 
         for (auto i = 0; i < num_bindings; i++) {
-            ASSERT(num_images < image_bindings.size());
-            auto& [image_id, desc] = image_bindings[num_images++];
-            std::construct_at(&desc, tsharp, image_desc);
+            auto& [image_id, desc] = image_bindings.emplace_back(
+                std::piecewise_construct, std::tuple{}, std::tuple{tsharp, image_desc});
 
             if (mip_fallback_mode == Shader::MipStorageFallbackMode::ConstantIndex) {
                 ASSERT(num_bindings == 1);
@@ -942,8 +930,7 @@ void Rasterizer::BindTextures(const Shader::Info& stage, Shader::Backend::Bindin
     }
 
     // Second pass to re-bind images that were updated after binding
-    for (u32 i = 0; i < num_images; ++i) {
-        auto& [image_id, desc] = image_bindings[i];
+    for (auto& [image_id, desc] : image_bindings) {
         bool is_storage = desc.type == VideoCore::TextureCache::BindingType::Storage;
         if (!image_id) {
             image_infos.emplace_back(VK_NULL_HANDLE, VK_NULL_HANDLE, vk::ImageLayout::eGeneral);
@@ -2532,7 +2519,7 @@ void Rasterizer::BindBuffers(const Shader::Info& stage, Shader::Backend::Binding
 }
 
 void Rasterizer::BindTextures(const Shader::Info& stage, Shader::Backend::Bindings& binding) {
-    u32 num_images{};
+    image_bindings.clear();
     const u32 first_image_idx = image_infos.size();
     // For loading/storing to explicit mip levels, when no native instruction support, bind an array
     // of descriptors consecutively, 1 for each mip level. The shader can index this with LOD
@@ -2550,12 +2537,7 @@ void Rasterizer::BindTextures(const Shader::Info& stage, Shader::Backend::Bindin
         const auto data_fmt = tsharp.GetDataFmt();
         const auto num_fmt = tsharp.GetNumberFmt();
         if (tsharp.Address() == 0 || data_fmt == AmdGpu::DataFormat::FormatInvalid) {
-            ASSERT(num_images < image_bindings.size());
-            auto& empty_binding = image_bindings[num_images++];
-            empty_binding.image_id = {};
-            // Fixed storage may contain a previous storage binding. Preserve the old
-            // default ImageDesc type for null/invalid descriptors on every call.
-            empty_binding.desc.type = VideoCore::TextureCache::BindingType::Texture;
+            image_bindings.emplace_back(std::piecewise_construct, std::tuple{}, std::tuple{});
             image_descriptor_array_sizes.push_back(1);
             continue;
         }
@@ -2567,12 +2549,7 @@ void Rasterizer::BindTextures(const Shader::Info& stage, Shader::Backend::Bindin
                         "data_format={}, num_format={}",
                         tsharp.Address(), tsharp.pitch, tsharp.width, static_cast<u32>(data_fmt),
                         static_cast<u32>(num_fmt));
-            ASSERT(num_images < image_bindings.size());
-            auto& empty_binding = image_bindings[num_images++];
-            empty_binding.image_id = {};
-            // Fixed storage may contain a previous storage binding. Preserve the old
-            // default ImageDesc type for null/invalid descriptors on every call.
-            empty_binding.desc.type = VideoCore::TextureCache::BindingType::Texture;
+            image_bindings.emplace_back(std::piecewise_construct, std::tuple{}, std::tuple{});
             image_descriptor_array_sizes.push_back(1);
             continue;
         }
@@ -2581,9 +2558,8 @@ void Rasterizer::BindTextures(const Shader::Info& stage, Shader::Backend::Bindin
         const u32 num_bindings = image_desc.NumBindings(stage);
 
         for (auto i = 0; i < num_bindings; i++) {
-            ASSERT(num_images < image_bindings.size());
-            auto& [image_id, desc] = image_bindings[num_images++];
-            std::construct_at(&desc, tsharp, image_desc);
+            auto& [image_id, desc] = image_bindings.emplace_back(
+                std::piecewise_construct, std::tuple{}, std::tuple{tsharp, image_desc});
 
             if (mip_fallback_mode == Shader::MipStorageFallbackMode::ConstantIndex) {
                 ASSERT(num_bindings == 1);
@@ -2615,8 +2591,7 @@ void Rasterizer::BindTextures(const Shader::Info& stage, Shader::Backend::Bindin
     }
 
     // Second pass to re-bind images that were updated after binding
-    for (u32 i = 0; i < num_images; ++i) {
-        auto& [image_id, desc] = image_bindings[i];
+    for (auto& [image_id, desc] : image_bindings) {
         bool is_storage = desc.type == VideoCore::TextureCache::BindingType::Storage;
         if (!image_id) {
             image_infos.emplace_back(VK_NULL_HANDLE, VK_NULL_HANDLE, vk::ImageLayout::eGeneral);

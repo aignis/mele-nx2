@@ -1,0 +1,58 @@
+{
+  "task": "T2538",
+  "base_commit": "6410f4daf9cfc3743f11567be9df98be431606c0",
+  "status": "REPRODUCED_INDIRECT_REUSE",
+  "commands": [
+    {
+      "sanitizer": "plain",
+      "phase": "compile",
+      "returncode": 0,
+      "command": [
+        "clang++-19",
+        "-std=c++23",
+        "-O1",
+        "-g",
+        "/tmp/me1-build/t2538-repro/repro.cpp",
+        "-o",
+        "/tmp/me1-build/t2538-repro/plain"
+      ]
+    },
+    {
+      "sanitizer": "plain",
+      "phase": "run",
+      "returncode": 0,
+      "command": [
+        "/tmp/me1-build/t2538-repro/plain"
+      ]
+    },
+    {
+      "sanitizer": "asan-ubsan",
+      "phase": "compile",
+      "returncode": 0,
+      "command": [
+        "clang++-19",
+        "-std=c++23",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "/tmp/me1-build/t2538-repro/repro.cpp",
+        "-o",
+        "/tmp/me1-build/t2538-repro/asan-ubsan"
+      ]
+    },
+    {
+      "sanitizer": "asan-ubsan",
+      "phase": "run",
+      "returncode": 0,
+      "command": [
+        "/tmp/me1-build/t2538-repro/asan-ubsan"
+      ]
+    }
+  ],
+  "source_sha256": "324279649d095d470cc087f81ee472a8966ade3b3a52e35e79632228997dfd25",
+  "limits": [
+    "Controlled CP consumer; actual F4 copy owner and queue only",
+    "Not a completed fix, not a production renderer execution",
+    "Does not exclude additional guest resource lifetime hazards"
+  ]
+}
