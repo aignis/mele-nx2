@@ -1,0 +1,76 @@
+{
+  "task": "T2686",
+  "status": "PASS_ISOLATED_EMISSION_AND_EQUIVALENCE",
+  "compiled_source_commit": "63742bcb9f7d3cfe6ea08b0d141237bf97192331",
+  "generator_commit": "3aaddf5876ceebf51df19b8449948d7ec2847fca",
+  "output": "out/t2686",
+  "changes": [
+    "Exact source-checked immediate SHR64 contract for nonzero masked counts; four general register sites accepted without PC specialization",
+    "Reuse recovered historical C emitter; adapt AND/OR/CDQE/CMOVNE/DEC/SHR and F4 physical carry/OF with local flags",
+    "Reuse T2581 full SIMD32/FP adapter and T2548 helpers/memory proxy; original F4 corpus not edited"
+  ],
+  "contracts": {
+    "four_sites": [
+      "0x771938",
+      "0x771998",
+      "0x7719d9",
+      "0x771a38"
+    ],
+    "width_count": "64-bit unsigned right shift, count32 at all selected sites; recognizer supports exact F4 shape for immediate masked count1..63",
+    "x86_result": "unsigned(a)>>32, CF=bit31(a), ZF=(result==0), SF=bit63(result); native x86 oracle checks these plus defined PF",
+    "physical_F4": "cmn xzr,result gives N/Z; rmif stores last shifted bit in C and old MSB in V; preserve original PF/AF bytes; RET carry inversion separately honored",
+    "flags_consumed": "Next writers are TEST EAX at0x771947, CMP ECX,R9L at0x77199c, TEST EAX at0x7719e6, CMP EDX,R9L at0x771a3c; no shift-result flags read before those writers. All subsequent consumed flags and outputs match original ARM.",
+    "undefined_and_dead": "x86 OF undefined for count>1 and AF undefined; F4 deterministic OF preserved. PF is defined on x86 but original F4 does not materialize it at these dead-flag sites; do not claim independent x86 PF materialization by this adapter."
+  },
+  "checks": {
+    "qemu_coverage": "PASS directed SHR 2048 boundary/initial-flag cases, result CF/ZF/SF and F4 undefined-OF choice; PF/AF preserved\nPASS cases=786432 reachable=102/102; dead instruction100 excluded (XOR/TEST/JE) GPR RIP RSP SIMD32 FPCR FPSR NZCV PF AF context memory equal\n",
+    "qemu_production": "PASS directed SHR 2048 boundary/initial-flag cases, result CF/ZF/SF and F4 undefined-OF choice; PF/AF preserved\nPASS cases=786432 reachable=0/102; dead instruction100 excluded (XOR/TEST/JE) GPR RIP RSP SIMD32 FPCR FPSR NZCV PF AF context memory equal\n",
+    "contracts": "PASS 20 supported contracts; 40 mutated encodings and 3 zero-masked counts rejected\n",
+    "native_x86": "PASS native x86 SHR64 count32: eight boundary values, result/CF/ZF/SF/PF; OF/AF undefined excluded\n",
+    "existing_T2581": "PASS cases=2368 direct_C_C complete_child_no_ARM_fallback indirect_existing_dispatch missing_lookup_fallback reentrant CTX832 GPR RIP RSP SIMD32 NZCV PF AF FPCR FPSR full_memory coverage=0/109",
+    "existing_C_regeneration": "T2581 generated core text identical; only Windows/Linux line endings differ. Existing production ELF rerun in QEMU.",
+    "reproducibility": "T2686 regenerated core.cpp/adapter.S/bridge.S/historical.c/instructions.json/contracts.json byte-identical to compiled inputs"
+  },
+  "coverage": {
+    "source_instructions": 103,
+    "reachable_reached": 102,
+    "dead_pc": "0x771a74",
+    "dead_reason": "0x771a6d XOR EAX,EAX;0x771a6f TEST RAX,RAX;0x771a72 JE always taken; following JMP unreachable",
+    "leaf_cases_per_mode": 786432,
+    "directed_SHR_cases_per_mode": 2048,
+    "initial_flags": "16 NZCV x4 PF/AF; key/value boundaries 0,1,7fffffff,80000000,ffffffff,100000000,8000000000000000,ffffffffffffffff",
+    "memory": "Mapped 64KiB, internal/external bucket arrays, zero buckets, -1 sentinel, low/high-key mismatch, match/miss, two roots, finite collision and node chains; unaligned guest return stack",
+    "state": "Guest GPR/RIP/RSP/SIMD32/FPCR/FPSR/NZCV/PF/AF, context and full guest memory; normalize only host TCB pointer"
+  },
+  "reproduce": [
+    "python tests/t2686/prepare.py --out V:/masseffect/me1-sw2/out/<fresh-dir>",
+    "Create identity.json from committed tests/t2548,tests/t2581,tests/t2686 blobs as in out/t2686/identity.json; use exact blob bytes for compilation",
+    "wsl -d Ubuntu -- python3 /mnt/v/masseffect/wt-e1-plan-runtime/tests/t2686/build.py --out /mnt/v/masseffect/me1-sw2/out/<fresh-dir>",
+    "python tests/t2686/test_contracts.py"
+  ],
+  "evidence": {
+    "result.json": "9b41102f4e475e5221e2d239d92539de9b22a83020b18e444636f0aafaa95a1d",
+    "identity.json": "09a6ffdd1c6ff402d2e46418400f171b56968656381f94ec63334cbbd68def42",
+    "generation.json": "f439ff5ccdbe0e5f3537c45ed4c65143c9cb39b52d35ecfcca8cae6f0fb99cfc",
+    "supplemental-tests.json": "b7956e85e3c28dc6df3089a064b7b791a75d50788af77f2d04178fefb529bd0c",
+    "coverage-qemu.log": "6b1d8898fd7b4f139a864988ddbf721437983944eba7890fda6cd415242f1826",
+    "production-qemu.log": "1fb24015b6094601d84128b5325b9877dc313ab5e25968e357a5b7c8f41a419c",
+    "regression-qemu.log": "3c7e1545aecd24bc7128d9f2d4500826cd98769ebbfe91134dca9528011ede65",
+    "native-x86.log": "9fdeca4dc7da3c87f39903498682d5402acfa778222272a18105eddc3166bdce",
+    "contracts-test.log": "b2bbc081f91853bdfa861f81ef62dc72ce448d4dbbb3f438a2775086db0706ff",
+    "core.cpp": "adb13fa62cbad4fe85d626e77168c6c06ea1bb90fac6375f8fa63c4d87b8bfa8",
+    "adapter.S": "c5966a4d176a775436ccbfbd5cc25d0ee341a79a6bf8aaaa47a0557bed08b2b3",
+    "bridge.S": "98968e39f6b5e464aa66039277b216977d0bef5fdd940d1a8df806368a128666",
+    "coverage.o": "e501e442b22cb41e4476e53123c3d0b9405795793e23172fa1131c94ef74361f",
+    "production.o": "0e6eb6352eb7091b21eab3c5285da7d3fbb383982ccfd14d0f6caf33bb6359a3",
+    "coverage.elf": "12b51c7579159edb2851a68e346d399855d32a02f2824ccf118e8e2b402ac74e",
+    "production.elf": "27807195b121a004ac34a8db724fc549a7b1266bdaf3994f0d946dd92d35f284"
+  },
+  "limits": [
+    "No performance measurement, Thor candidate, NRO or production corpus replacement",
+    "Zero masked counts and 32-bit SHR production adaptations remain rejected, not silently emitted",
+    "QEMU instruction coverage is not exhaustive data/CFG-edge/concurrency coverage; invalid pointers, cyclic/unbounded chains and guest faults are outside fixture contract",
+    "Existing T2581 ELF regression is reused; regenerated core text equality connects unchanged shared emission paths, not a new binary build",
+    "Inherited F4 source/object provenance limitations remain"
+  ]
+}
