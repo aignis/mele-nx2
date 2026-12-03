@@ -8,9 +8,10 @@ inline Counts api;
 inline void Submitted(bool live) { ++api.total; if(live)++api.live_wait; }
 inline Counts Presented() { ++api.flips;return api; }
 struct Reporter {
- uint64_t previous_ns{}, failed{}; Counts previous{};
+ uint64_t previous_ns{}, attempt_ns{}, failed{}; Counts previous{};
  template<class Sink> bool Publish(uint64_t ns,Counts c,Sink sink) {
-  if(previous_ns && ns-previous_ns<10000000000ull)return false;
+  if(attempt_ns && ns-attempt_ns<10000000000ull)return false;
+  attempt_ns=ns;
   const auto total=c.total-previous.total,live=c.live_wait-previous.live_wait;
   char line[640];
   int n=std::snprintf(line,sizeof(line),"T2567 submit_window timestamp_ns=%llu elapsed_ns=%llu total=%llu live_wait=%llu live_percent_x100=%llu flips=%llu cumulative_total=%llu cumulative_live_wait=%llu cumulative_flips=%llu enqueue_failures=%llu status=%s\n",
