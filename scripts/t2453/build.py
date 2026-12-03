@@ -40,7 +40,7 @@ for h in mainrec['headers']:
 # Need frozen decode for standalone active semantic reader.
 sem=B/'semantic-original.c';sem.write_bytes(blob('8ab29951','scripts/t1984/semantic.c'))
 shutil.copyfile(S/'scripts/t2453/integration.h',B/'integration.h')
-active=B/'active.h';active.write_text((S/'scripts/t2450/active.h').read_text().replace('2000000','8000000').replace('4000000','16000000').replace('6000000','24000000'))
+active=B/'active.h';subprocess.run(['python3',str(S/'scripts/t2453/transform.py'),str(S/'scripts/t2450/active.h'),str(active),'active'],check=True)
 subprocess.run(['python3',str(S/'scripts/t2453/transform.py'),str(original),str(B/'main.c')],check=True)
 # Preserve metadata and reciprocal links but allow changed pawn transform after initial restoration proof.
 text=sem.read_text();assert text.count('if(memcmp(saved,applied,24))return 16;')==1

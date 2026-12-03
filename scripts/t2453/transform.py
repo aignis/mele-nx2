@@ -18,7 +18,8 @@ def transform(s):
 if __name__=='__main__':
  s=Path(sys.argv[1]).read_text()
  if len(sys.argv)>3 and sys.argv[3]=='active':
-  s=s.replace('2000000','8000000').replace('4000000','16000000').replace('6000000','24000000')
+  import re
+  s=re.sub(r'\b(2000000|4000000|6000000)\b',lambda m:str(int(m[0])*4),s)
  elif len(sys.argv)>3 and sys.argv[3]=='semantic':
   assert s.count('if(memcmp(saved,applied,24))return 16;')==1
   s=s.replace('if(memcmp(saved,applied,24))return 16;','/* Initial saved-transform equality is proved before arming by original reader. */').replace('PASS_TYPED_RESTORATION','PASS_TYPED_ACTIVE')
