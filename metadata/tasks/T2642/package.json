@@ -1,0 +1,40 @@
+{
+  "task": "T2642",
+  "status": "LINK_QEMU_CHECK_NRO_PASS_ISA_REVIEW_PENDING",
+  "candidate": {
+    "sha256": "92a1387d92157d3f3232552e4048fd885b02852237f235249dc6ab1468c14598",
+    "bytes": 122683448
+  },
+  "local": "out/t2642/F4-R3-ME1.nro",
+  "elf": {
+    "sha256": "f4c99ab0794b9e54fa9a0ac02dd7bc8f79ffe0cbd6115e4f7d9b9ca2119f8725",
+    "bytes": 231171304
+  },
+  "delta": "Only R3 Liverpool recompiled with historical scanner; 186 prior archive members unchanged; driver V1 unchanged",
+  "prior_candidate_preserved": "3770cd173686990d1a6690bc2a355f23835be790e64e828125f1f716a01c7d36",
+  "qemu": {
+    "status": "PASS_R3_DIFFERENTIAL_QEMU_ARM64",
+    "command": [
+      "clang++-19",
+      "--target=aarch64-linux-gnu",
+      "-std=c++23",
+      "-O1",
+      "-nostdinc++",
+      "-isystem",
+      "/mnt/v/masseffect/me1-sw2/out/t2611/cross/extracted/usr/aarch64-linux-gnu/include/c++/13",
+      "-isystem",
+      "/mnt/v/masseffect/me1-sw2/out/t2611/cross/extracted/usr/aarch64-linux-gnu/include/c++/13/aarch64-linux-gnu",
+      "-isystem",
+      "/usr/aarch64-linux-gnu/include",
+      "-I/mnt/v/masseffect/me1-sw2/out/t2632/work/source/renderer/base133/base",
+      "-c",
+      "/mnt/v/masseffect/me1-sw2/out/t2642/tests/differential.cpp",
+      "-o",
+      "/mnt/v/masseffect/me1-sw2/out/t2642/tests/differential-arm.o"
+    ],
+    "binary_sha256": "a324f2e6d86c28bdd94cc4cd2350ddce74f336dd6270bebd2add6bad70362899",
+    "source_sha256": "4b6cfe5a0d519778b0e3a8c0ae405ccb48f169478b3ca0e932f117997539c29c",
+    "limits": "Exact prep loops/callback spies and counters; not Vulkan/PM4 graphics acceptance"
+  },
+  "hold": "No FTP; R1 cause and persistent visible instrumentation pending"
+}
