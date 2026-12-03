@@ -2,6 +2,12 @@
 from pathlib import Path
 import concurrent.futures,hashlib,json,shutil,subprocess,time,tarfile
 R=Path('/mnt/v/masseffect/me1-sw2');W=R/'.relevo/worktrees/t2521-capture';B=Path('/tmp/me1-build/t2561');O=R/'out/t2561';U=Path('/home/icasula/e3-t5-f952-20261123');S=B/'source';T=B/'unified/src';start=time.monotonic()
+prior=json.loads((O/'build.json').read_text()) if (O/'build.json').exists() else {}
+for row in prior.get('commands',[]):
+ dep=Path(row['command'][row['command'].index('-MF')+1])
+ if row.get('rc')==0 and dep.exists():
+  paths=dep.read_text().replace('\\\n',' ').split(':',1)[1].split()
+  row['dependencies']=[dict(path=n,sha256=hashlib.sha256(Path(n).read_bytes()).hexdigest()) for n in dict.fromkeys(paths) if Path(n).is_file()]
 B.mkdir(parents=True,exist_ok=True);S.mkdir(exist_ok=True);O.mkdir(exist_ok=True)
 def git(*args):return subprocess.check_output(['git','--git-dir='+str(R/'.git/worktrees/t2521-capture'),'--work-tree='+str(W),*args])
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
@@ -16,7 +22,7 @@ method='''public:\n    static constexpr VAddr ManagedMinimum = 0x400000;\n    bo
 for layer in ['01','10']:
  for p in (S/f'renderer/base133/layers/{layer}').rglob('*.h'):
   dest=T/p.relative_to(S/f'renderer/base133/layers/{layer}')
-  if not dest.exists():dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(p,dest)
+  if (layer=='01' and not (S/'renderer/base133/base'/p.relative_to(S/f'renderer/base133/layers/{layer}')).exists()) or (layer=='10' and not dest.exists()):dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(p,dest)
 shim=B/'linux_commands.h';shim.write_text('#pragma once\n#include "video_core/renderer_vulkan/vk_common.h"\n#include "commands116.h"\nstatic_assert(sizeof(Blackbox116::Command)==sizeof(vk::CommandBuffer));\n')
 old=json.loads((R/'out/t2144-linux-command/result.json').read_text());aux=json.loads((R/'out/t2158-native-aux/receipt.json').read_text());jobs=[]
 def rewrite(x):
@@ -29,7 +35,7 @@ for row in old['commands']:
 for row in aux['recipe']:
  name=row['name'];source=R/'out/t2158-native-aux/sources'/Path(row['source_frozen']['path']).name;dest=B/'aux/sources'/source.name;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(source,dest)
  cmd=[rewrite(x) for x in row['command']];cmd[cmd.index('-MF')+1]=str(B/('aux-'+name+'.d'));jobs.append(dict(name='aux/'+name,source=str(dest),source_origin=str(source),command=cmd))
-checkpoint=json.loads((O/'build.json').read_text()) if (O/'build.json').exists() else {}
+checkpoint=prior
 reusable={r['name']:r for r in checkpoint.get('commands',[]) if r.get('rc')==0}
 result=dict(task='T2561',commit=commit,status='BUILDING',transformations=['T2144 unified includes with F4 base/layers','T2106 existing IsMappedRange method','T2158 preserved auxiliary source bytes'],commands=[],limits=['Not yet linked or executed; historical fixture provenance retained.'])
 def save(): (O/'build.json').write_text(json.dumps(result,indent=2)+'\n')
@@ -39,7 +45,7 @@ for job in jobs:
  size=sum(p.stat().st_size for p in B.rglob('*') if p.is_file())
  if size>4*1024**3:result.update(status='BUDGET_DISK_STOP',temporary_bytes=size);break
  previous=reusable.get(job['name'])
- if previous and previous['command']==job['command'] and sha(Path(job['source']))==previous['source_sha256'] and Path(previous['output']['path']).is_file() and sha(Path(previous['output']['path']))==previous['output']['sha256']:
+ if previous and previous.get('dependencies') and all(Path(d['path']).is_file() and sha(Path(d['path']))==d['sha256'] for d in previous['dependencies']) and previous['command']==job['command'] and sha(Path(job['source']))==previous['source_sha256'] and Path(previous['output']['path']).is_file() and sha(Path(previous['output']['path']))==previous['output']['sha256']:
   result['commands'].append(previous);continue
  cmd=job['command'];obj=Path(cmd[cmd.index('-o')+1]);obj.parent.mkdir(parents=True,exist_ok=True);before=sha(Path(job['source']));p=subprocess.run(cmd,cwd=U/'build',capture_output=True,text=True,timeout=300)
  (O/(job['name'].replace('/','_')+'.log')).write_text(p.stdout+p.stderr);job.update(rc=p.returncode,source_sha256=before,source_stable=before==sha(Path(job['source'])))
