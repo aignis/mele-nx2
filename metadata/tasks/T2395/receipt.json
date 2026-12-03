@@ -1,0 +1,23 @@
+{
+  "task": "T2395",
+  "status": "PASS_BANK_NOT_RING_SAFETY",
+  "build_commit": "f45f62c58e1a2a4ef4af246823d0c90cf3a845ea",
+  "qemu_runs": 63,
+  "sequential_cycles": 9000,
+  "baseline_handoffs": 200000,
+  "expected_ownership_witnesses": 36,
+  "expected_callback_watchdogs": 9,
+  "callback_room_passes": 9,
+  "artifact_root": "out/t2395-ring-stress",
+  "native_command": "python3 arm-package/run_stress.py --out <trace-dir> --rounds 1000 --repeats 100",
+  "identities_checked_against_git_blob": true,
+  "artifacts": {
+    "build.json": "1ed24af032770387a41f2e2fad63a66880682b1bf04b57dfc777cc6ef6a9c2a4",
+    "qemu/results.json": "5af30ff5489825ca17c90f27a94a73ab21f5791e153f4a26aff3ff04de00f180",
+    "traces-gz/index.json": "849dd242d1de130a9f12bb8b3f4b0f5765b2befc004f96644f0ca4e38c4dffc3",
+    "arm-package/F3_AF": "58d82fe124e9b8caadda3cb129928e904534bbe4a3650f21de4abe4a615ec1bd",
+    "arm-package/relaxed": "4c52a0023b5cea09904319c1d4c55b7246fe7d1c68155243fee21f8de6a00caf",
+    "arm-package/T2390": "ed557f60e4f9c997d9707f7d422b1258409a850371419ba6b085a689d4d850d4",
+    "arm-package/run_stress.py": "619bbfd3bf282e5cb304d0dd3ea3891c37a29ce0d40bfb56d5d17fd37975c5dd"
+  }
+}

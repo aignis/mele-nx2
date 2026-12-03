@@ -1,0 +1,772 @@
+{
+  "task": "T2395",
+  "status": "PASS_BANK_WITH_SHARED_COUNTEREXAMPLES",
+  "qemu": true,
+  "rounds": 1000,
+  "repeats": 3,
+  "rows": [
+    {
+      "mode": "F3_AF",
+      "scenario": "sequential",
+      "repeat": 0,
+      "returncode": 0,
+      "elapsed_s": 0.5223063390001244,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2395-ring-stress/qemu/F3_AF-sequential-0.log",
+      "sha256": "b979b879630861a4fdbbbfcaeda07525145b9ee272b5a5aee4dd9954942001b8",
+      "result": [
+        "RESULT sequential_pass=1 rounds=1000 wraps=299 padding=300 pressure=300"
+      ]
+    },
+    {
+      "mode": "F3_AF",
+      "scenario": "pair_empty",
+      "repeat": 0,
+      "returncode": 0,
+      "elapsed_s": 0.07032588900005976,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2395-ring-stress/qemu/F3_AF-pair_empty-0.log",
+      "sha256": "34525ff55743cb548cc7857f00f06dd510e56c87b4d9a2bc8646776a32b11975",
+      "result": [
+        "RESULT ownership_collision=1 admitted=1,1 wrap=0 padding=0"
+      ]
+    },
+    {
+      "mode": "F3_AF",
+      "scenario": "pair_wrap",
+      "repeat": 0,
+      "returncode": 0,
+      "elapsed_s": 0.07084461099998407,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2395-ring-stress/qemu/F3_AF-pair_wrap-0.log",
+      "sha256": "b829afd3ed76a5bd2663f2e0006dcf38153f1029798441549d86ce07b3b64aac",
+      "result": [
+        "RESULT ownership_collision=1 admitted=1,1 wrap=1 padding=0"
+      ]
+    },
+    {
+      "mode": "F3_AF",
+      "scenario": "pair_pressure",
+      "repeat": 0,
+      "returncode": 0,
+      "elapsed_s": 0.07010441600004924,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2395-ring-stress/qemu/F3_AF-pair_pressure-0.log",
+      "sha256": "fdbbf54dae846a5458165c3cc485de568fb9ea28d366ee5642f1913753f027d3",
+      "result": [
+        "RESULT ownership_collision=1 admitted=1,1 wrap=0 padding=1"
+      ]
+    },
+    {
+      "mode": "F3_AF",
+      "scenario": "reenter",
+      "repeat": 0,
+      "returncode": 0,
+      "elapsed_s": 0.0702831910000441,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2395-ring-stress/qemu/F3_AF-reenter-0.log",
+      "sha256": "646d6f00655538ea542cd08a22bad8e54466a611b59fc5a1fb9ffc8efca85dbe",
+      "result": [
+        "RESULT ownership_collision=1 callback=1"
+      ]
+    },
+    {
+      "mode": "F3_AF",
+      "scenario": "callback_room",
+      "repeat": 0,
+      "returncode": 0,
+      "elapsed_s": 0.07104428200000257,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2395-ring-stress/qemu/F3_AF-callback_room-0.log",
+      "sha256": "0b4f61a1cd7b6ed726b5c989c64a1e7753a0f42c6b80320272d87c6ef3bba934",
+      "result": [
+        "RESULT callback_with_room_pass=1 pending_interval=3,5"
+      ]
+    },
+    {
+      "mode": "F3_AF",
+      "scenario": "callback_pressure",
+      "repeat": 0,
+      "returncode": 124,
+      "elapsed_s": 5.084796302000086,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2395-ring-stress/qemu/F3_AF-callback_pressure-0.log",
+      "sha256": "d095128f43cd1e240b96207e642b3dde14336d06b144c8ea1eacdd9b21e55aa8",
+      "result": [
+        "WATCHDOG callback_waits_for_own_consumer"
+      ]
+    },
+    {
+      "mode": "F3_AF",
+      "scenario": "sequential",
+      "repeat": 1,
+      "returncode": 0,
+      "elapsed_s": 0.523327356999971,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2395-ring-stress/qemu/F3_AF-sequential-1.log",
+      "sha256": "b979b879630861a4fdbbbfcaeda07525145b9ee272b5a5aee4dd9954942001b8",
+      "result": [
+        "RESULT sequential_pass=1 rounds=1000 wraps=299 padding=300 pressure=300"
+      ]
+    },
+    {
+      "mode": "F3_AF",
+      "scenario": "pair_empty",
+      "repeat": 1,
+      "returncode": 0,
+      "elapsed_s": 0.07292098000016267,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2395-ring-stress/qemu/F3_AF-pair_empty-1.log",
+      "sha256": "c95607be2be237b9588eee0e05c31b9e47be5cf06069615ea5a9439c91ba71dd",
+      "result": [
+        "RESULT ownership_collision=1 admitted=1,1 wrap=0 padding=0"
+      ]
+    },
+    {
+      "mode": "F3_AF",
+      "scenario": "pair_wrap",
+      "repeat": 1,
+      "returncode": 0,
+      "elapsed_s": 0.07100664999984474,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2395-ring-stress/qemu/F3_AF-pair_wrap-1.log",
+      "sha256": "eefcdf0076660378f03a1d6ab3522b899a16d87bd87aa6e6df5f95923b6c301b",
+      "result": [
+        "RESULT ownership_collision=1 admitted=1,1 wrap=1 padding=0"
+      ]
+    },
+    {
+      "mode": "F3_AF",
+      "scenario": "pair_pressure",
+      "repeat": 1,
+      "returncode": 0,
+      "elapsed_s": 0.07123180199982926,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2395-ring-stress/qemu/F3_AF-pair_pressure-1.log",
+      "sha256": "60b2fc827e3d68528d5a505d94226b456cdee4066c6b94a03f58a077cde4b1a2",
+      "result": [
+        "RESULT ownership_collision=1 admitted=1,1 wrap=0 padding=1"
+      ]
+    },
+    {
+      "mode": "F3_AF",
+      "scenario": "reenter",
+      "repeat": 1,
+      "returncode": 0,
+      "elapsed_s": 0.07108924600015598,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2395-ring-stress/qemu/F3_AF-reenter-1.log",
+      "sha256": "646d6f00655538ea542cd08a22bad8e54466a611b59fc5a1fb9ffc8efca85dbe",
+      "result": [
+        "RESULT ownership_collision=1 callback=1"
+      ]
+    },
+    {
+      "mode": "F3_AF",
+      "scenario": "callback_room",
+      "repeat": 1,
+      "returncode": 0,
+      "elapsed_s": 0.07097582300002614,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2395-ring-stress/qemu/F3_AF-callback_room-1.log",
+      "sha256": "0b4f61a1cd7b6ed726b5c989c64a1e7753a0f42c6b80320272d87c6ef3bba934",
+      "result": [
+        "RESULT callback_with_room_pass=1 pending_interval=3,5"
+      ]
+    },
+    {
+      "mode": "F3_AF",
+      "scenario": "callback_pressure",
+      "repeat": 1,
+      "returncode": 124,
+      "elapsed_s": 5.084987902000194,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2395-ring-stress/qemu/F3_AF-callback_pressure-1.log",
+      "sha256": "d095128f43cd1e240b96207e642b3dde14336d06b144c8ea1eacdd9b21e55aa8",
+      "result": [
+        "WATCHDOG callback_waits_for_own_consumer"
+      ]
+    },
+    {
+      "mode": "F3_AF",
+      "scenario": "sequential",
+      "repeat": 2,
+      "returncode": 0,
+      "elapsed_s": 0.5226558319998276,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2395-ring-stress/qemu/F3_AF-sequential-2.log",
+      "sha256": "b979b879630861a4fdbbbfcaeda07525145b9ee272b5a5aee4dd9954942001b8",
+      "result": [
+        "RESULT sequential_pass=1 rounds=1000 wraps=299 padding=300 pressure=300"
+      ]
+    },
+    {
+      "mode": "F3_AF",
+      "scenario": "pair_empty",
+      "repeat": 2,
+      "returncode": 0,
+      "elapsed_s": 0.07239898500006348,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2395-ring-stress/qemu/F3_AF-pair_empty-2.log",
+      "sha256": "34525ff55743cb548cc7857f00f06dd510e56c87b4d9a2bc8646776a32b11975",
+      "result": [
+        "RESULT ownership_collision=1 admitted=1,1 wrap=0 padding=0"
+      ]
+    },
+    {
+      "mode": "F3_AF",
+      "scenario": "pair_wrap",
+      "repeat": 2,
+      "returncode": 0,
+      "elapsed_s": 0.12328354999999647,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2395-ring-stress/qemu/F3_AF-pair_wrap-2.log",
+      "sha256": "b829afd3ed76a5bd2663f2e0006dcf38153f1029798441549d86ce07b3b64aac",
+      "result": [
+        "RESULT ownership_collision=1 admitted=1,1 wrap=1 padding=0"
+      ]
+    },
+    {
+      "mode": "F3_AF",
+      "scenario": "pair_pressure",
+      "repeat": 2,
+      "returncode": 0,
+      "elapsed_s": 0.07321639099995991,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2395-ring-stress/qemu/F3_AF-pair_pressure-2.log",
+      "sha256": "fdbbf54dae846a5458165c3cc485de568fb9ea28d366ee5642f1913753f027d3",
+      "result": [
+        "RESULT ownership_collision=1 admitted=1,1 wrap=0 padding=1"
+      ]
+    },
+    {
+      "mode": "F3_AF",
+      "scenario": "reenter",
+      "repeat": 2,
+      "returncode": 0,
+      "elapsed_s": 0.07219819900001312,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2395-ring-stress/qemu/F3_AF-reenter-2.log",
+      "sha256": "646d6f00655538ea542cd08a22bad8e54466a611b59fc5a1fb9ffc8efca85dbe",
+      "result": [
+        "RESULT ownership_collision=1 callback=1"
+      ]
+    },
+    {
+      "mode": "F3_AF",
+      "scenario": "callback_room",
+      "repeat": 2,
+      "returncode": 0,
+      "elapsed_s": 0.0714999929998612,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2395-ring-stress/qemu/F3_AF-callback_room-2.log",
+      "sha256": "0b4f61a1cd7b6ed726b5c989c64a1e7753a0f42c6b80320272d87c6ef3bba934",
+      "result": [
+        "RESULT callback_with_room_pass=1 pending_interval=3,5"
+      ]
+    },
+    {
+      "mode": "F3_AF",
+      "scenario": "callback_pressure",
+      "repeat": 2,
+      "returncode": 124,
+      "elapsed_s": 5.086424396999973,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2395-ring-stress/qemu/F3_AF-callback_pressure-2.log",
+      "sha256": "d095128f43cd1e240b96207e642b3dde14336d06b144c8ea1eacdd9b21e55aa8",
+      "result": [
+        "WATCHDOG callback_waits_for_own_consumer"
+      ]
+    },
+    {
+      "mode": "relaxed",
+      "scenario": "sequential",
+      "repeat": 0,
+      "returncode": 0,
+      "elapsed_s": 0.5238744999999199,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2395-ring-stress/qemu/relaxed-sequential-0.log",
+      "sha256": "b979b879630861a4fdbbbfcaeda07525145b9ee272b5a5aee4dd9954942001b8",
+      "result": [
+        "RESULT sequential_pass=1 rounds=1000 wraps=299 padding=300 pressure=300"
+      ]
+    },
+    {
+      "mode": "relaxed",
+      "scenario": "pair_empty",
+      "repeat": 0,
+      "returncode": 0,
+      "elapsed_s": 0.07184161100008168,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2395-ring-stress/qemu/relaxed-pair_empty-0.log",
+      "sha256": "34525ff55743cb548cc7857f00f06dd510e56c87b4d9a2bc8646776a32b11975",
+      "result": [
+        "RESULT ownership_collision=1 admitted=1,1 wrap=0 padding=0"
+      ]
+    },
+    {
+      "mode": "relaxed",
+      "scenario": "pair_wrap",
+      "repeat": 0,
+      "returncode": 0,
+      "elapsed_s": 0.07112403000019185,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2395-ring-stress/qemu/relaxed-pair_wrap-0.log",
+      "sha256": "b829afd3ed76a5bd2663f2e0006dcf38153f1029798441549d86ce07b3b64aac",
+      "result": [
+        "RESULT ownership_collision=1 admitted=1,1 wrap=1 padding=0"
+      ]
+    },
+    {
+      "mode": "relaxed",
+      "scenario": "pair_pressure",
+      "repeat": 0,
+      "returncode": 0,
+      "elapsed_s": 0.07229850699991403,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2395-ring-stress/qemu/relaxed-pair_pressure-0.log",
+      "sha256": "fdbbf54dae846a5458165c3cc485de568fb9ea28d366ee5642f1913753f027d3",
+      "result": [
+        "RESULT ownership_collision=1 admitted=1,1 wrap=0 padding=1"
+      ]
+    },
+    {
+      "mode": "relaxed",
+      "scenario": "reenter",
+      "repeat": 0,
+      "returncode": 0,
+      "elapsed_s": 0.07131301399999757,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2395-ring-stress/qemu/relaxed-reenter-0.log",
+      "sha256": "646d6f00655538ea542cd08a22bad8e54466a611b59fc5a1fb9ffc8efca85dbe",
+      "result": [
+        "RESULT ownership_collision=1 callback=1"
+      ]
+    },
+    {
+      "mode": "relaxed",
+      "scenario": "callback_room",
+      "repeat": 0,
+      "returncode": 0,
+      "elapsed_s": 0.07142734900003234,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2395-ring-stress/qemu/relaxed-callback_room-0.log",
+      "sha256": "0b4f61a1cd7b6ed726b5c989c64a1e7753a0f42c6b80320272d87c6ef3bba934",
+      "result": [
+        "RESULT callback_with_room_pass=1 pending_interval=3,5"
+      ]
+    },
+    {
+      "mode": "relaxed",
+      "scenario": "callback_pressure",
+      "repeat": 0,
+      "returncode": 124,
+      "elapsed_s": 5.0861326189999545,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2395-ring-stress/qemu/relaxed-callback_pressure-0.log",
+      "sha256": "d095128f43cd1e240b96207e642b3dde14336d06b144c8ea1eacdd9b21e55aa8",
+      "result": [
+        "WATCHDOG callback_waits_for_own_consumer"
+      ]
+    },
+    {
+      "mode": "relaxed",
+      "scenario": "sequential",
+      "repeat": 1,
+      "returncode": 0,
+      "elapsed_s": 0.5744302309999512,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2395-ring-stress/qemu/relaxed-sequential-1.log",
+      "sha256": "b979b879630861a4fdbbbfcaeda07525145b9ee272b5a5aee4dd9954942001b8",
+      "result": [
+        "RESULT sequential_pass=1 rounds=1000 wraps=299 padding=300 pressure=300"
+      ]
+    },
+    {
+      "mode": "relaxed",
+      "scenario": "pair_empty",
+      "repeat": 1,
+      "returncode": 0,
+      "elapsed_s": 0.07337622299996838,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2395-ring-stress/qemu/relaxed-pair_empty-1.log",
+      "sha256": "c95607be2be237b9588eee0e05c31b9e47be5cf06069615ea5a9439c91ba71dd",
+      "result": [
+        "RESULT ownership_collision=1 admitted=1,1 wrap=0 padding=0"
+      ]
+    },
+    {
+      "mode": "relaxed",
+      "scenario": "pair_wrap",
+      "repeat": 1,
+      "returncode": 0,
+      "elapsed_s": 0.07267260000003262,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2395-ring-stress/qemu/relaxed-pair_wrap-1.log",
+      "sha256": "eefcdf0076660378f03a1d6ab3522b899a16d87bd87aa6e6df5f95923b6c301b",
+      "result": [
+        "RESULT ownership_collision=1 admitted=1,1 wrap=1 padding=0"
+      ]
+    },
+    {
+      "mode": "relaxed",
+      "scenario": "pair_pressure",
+      "repeat": 1,
+      "returncode": 0,
+      "elapsed_s": 0.07307602200012298,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2395-ring-stress/qemu/relaxed-pair_pressure-1.log",
+      "sha256": "60b2fc827e3d68528d5a505d94226b456cdee4066c6b94a03f58a077cde4b1a2",
+      "result": [
+        "RESULT ownership_collision=1 admitted=1,1 wrap=0 padding=1"
+      ]
+    },
+    {
+      "mode": "relaxed",
+      "scenario": "reenter",
+      "repeat": 1,
+      "returncode": 0,
+      "elapsed_s": 0.07201069999996434,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2395-ring-stress/qemu/relaxed-reenter-1.log",
+      "sha256": "646d6f00655538ea542cd08a22bad8e54466a611b59fc5a1fb9ffc8efca85dbe",
+      "result": [
+        "RESULT ownership_collision=1 callback=1"
+      ]
+    },
+    {
+      "mode": "relaxed",
+      "scenario": "callback_room",
+      "repeat": 1,
+      "returncode": 0,
+      "elapsed_s": 0.07275240799981475,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2395-ring-stress/qemu/relaxed-callback_room-1.log",
+      "sha256": "0b4f61a1cd7b6ed726b5c989c64a1e7753a0f42c6b80320272d87c6ef3bba934",
+      "result": [
+        "RESULT callback_with_room_pass=1 pending_interval=3,5"
+      ]
+    },
+    {
+      "mode": "relaxed",
+      "scenario": "callback_pressure",
+      "repeat": 1,
+      "returncode": 124,
+      "elapsed_s": 5.089205580999987,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2395-ring-stress/qemu/relaxed-callback_pressure-1.log",
+      "sha256": "d095128f43cd1e240b96207e642b3dde14336d06b144c8ea1eacdd9b21e55aa8",
+      "result": [
+        "WATCHDOG callback_waits_for_own_consumer"
+      ]
+    },
+    {
+      "mode": "relaxed",
+      "scenario": "sequential",
+      "repeat": 2,
+      "returncode": 0,
+      "elapsed_s": 0.5753518709998389,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2395-ring-stress/qemu/relaxed-sequential-2.log",
+      "sha256": "b979b879630861a4fdbbbfcaeda07525145b9ee272b5a5aee4dd9954942001b8",
+      "result": [
+        "RESULT sequential_pass=1 rounds=1000 wraps=299 padding=300 pressure=300"
+      ]
+    },
+    {
+      "mode": "relaxed",
+      "scenario": "pair_empty",
+      "repeat": 2,
+      "returncode": 0,
+      "elapsed_s": 0.12242103999983556,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2395-ring-stress/qemu/relaxed-pair_empty-2.log",
+      "sha256": "34525ff55743cb548cc7857f00f06dd510e56c87b4d9a2bc8646776a32b11975",
+      "result": [
+        "RESULT ownership_collision=1 admitted=1,1 wrap=0 padding=0"
+      ]
+    },
+    {
+      "mode": "relaxed",
+      "scenario": "pair_wrap",
+      "repeat": 2,
+      "returncode": 0,
+      "elapsed_s": 0.07235837700000047,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2395-ring-stress/qemu/relaxed-pair_wrap-2.log",
+      "sha256": "b829afd3ed76a5bd2663f2e0006dcf38153f1029798441549d86ce07b3b64aac",
+      "result": [
+        "RESULT ownership_collision=1 admitted=1,1 wrap=1 padding=0"
+      ]
+    },
+    {
+      "mode": "relaxed",
+      "scenario": "pair_pressure",
+      "repeat": 2,
+      "returncode": 0,
+      "elapsed_s": 0.07280730499996935,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2395-ring-stress/qemu/relaxed-pair_pressure-2.log",
+      "sha256": "fdbbf54dae846a5458165c3cc485de568fb9ea28d366ee5642f1913753f027d3",
+      "result": [
+        "RESULT ownership_collision=1 admitted=1,1 wrap=0 padding=1"
+      ]
+    },
+    {
+      "mode": "relaxed",
+      "scenario": "reenter",
+      "repeat": 2,
+      "returncode": 0,
+      "elapsed_s": 0.07398430400007783,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2395-ring-stress/qemu/relaxed-reenter-2.log",
+      "sha256": "646d6f00655538ea542cd08a22bad8e54466a611b59fc5a1fb9ffc8efca85dbe",
+      "result": [
+        "RESULT ownership_collision=1 callback=1"
+      ]
+    },
+    {
+      "mode": "relaxed",
+      "scenario": "callback_room",
+      "repeat": 2,
+      "returncode": 0,
+      "elapsed_s": 0.0729913770001076,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2395-ring-stress/qemu/relaxed-callback_room-2.log",
+      "sha256": "0b4f61a1cd7b6ed726b5c989c64a1e7753a0f42c6b80320272d87c6ef3bba934",
+      "result": [
+        "RESULT callback_with_room_pass=1 pending_interval=3,5"
+      ]
+    },
+    {
+      "mode": "relaxed",
+      "scenario": "callback_pressure",
+      "repeat": 2,
+      "returncode": 124,
+      "elapsed_s": 5.086160992000032,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2395-ring-stress/qemu/relaxed-callback_pressure-2.log",
+      "sha256": "d095128f43cd1e240b96207e642b3dde14336d06b144c8ea1eacdd9b21e55aa8",
+      "result": [
+        "WATCHDOG callback_waits_for_own_consumer"
+      ]
+    },
+    {
+      "mode": "T2390",
+      "scenario": "sequential",
+      "repeat": 0,
+      "returncode": 0,
+      "elapsed_s": 0.5235012750001715,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2395-ring-stress/qemu/T2390-sequential-0.log",
+      "sha256": "b979b879630861a4fdbbbfcaeda07525145b9ee272b5a5aee4dd9954942001b8",
+      "result": [
+        "RESULT sequential_pass=1 rounds=1000 wraps=299 padding=300 pressure=300"
+      ]
+    },
+    {
+      "mode": "T2390",
+      "scenario": "pair_empty",
+      "repeat": 0,
+      "returncode": 0,
+      "elapsed_s": 0.07205705199999102,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2395-ring-stress/qemu/T2390-pair_empty-0.log",
+      "sha256": "34525ff55743cb548cc7857f00f06dd510e56c87b4d9a2bc8646776a32b11975",
+      "result": [
+        "RESULT ownership_collision=1 admitted=1,1 wrap=0 padding=0"
+      ]
+    },
+    {
+      "mode": "T2390",
+      "scenario": "pair_wrap",
+      "repeat": 0,
+      "returncode": 0,
+      "elapsed_s": 0.07127084099988679,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2395-ring-stress/qemu/T2390-pair_wrap-0.log",
+      "sha256": "b829afd3ed76a5bd2663f2e0006dcf38153f1029798441549d86ce07b3b64aac",
+      "result": [
+        "RESULT ownership_collision=1 admitted=1,1 wrap=1 padding=0"
+      ]
+    },
+    {
+      "mode": "T2390",
+      "scenario": "pair_pressure",
+      "repeat": 0,
+      "returncode": 0,
+      "elapsed_s": 0.07180636600014623,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2395-ring-stress/qemu/T2390-pair_pressure-0.log",
+      "sha256": "fdbbf54dae846a5458165c3cc485de568fb9ea28d366ee5642f1913753f027d3",
+      "result": [
+        "RESULT ownership_collision=1 admitted=1,1 wrap=0 padding=1"
+      ]
+    },
+    {
+      "mode": "T2390",
+      "scenario": "reenter",
+      "repeat": 0,
+      "returncode": 0,
+      "elapsed_s": 0.07247499799996149,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2395-ring-stress/qemu/T2390-reenter-0.log",
+      "sha256": "646d6f00655538ea542cd08a22bad8e54466a611b59fc5a1fb9ffc8efca85dbe",
+      "result": [
+        "RESULT ownership_collision=1 callback=1"
+      ]
+    },
+    {
+      "mode": "T2390",
+      "scenario": "callback_room",
+      "repeat": 0,
+      "returncode": 0,
+      "elapsed_s": 0.07196852100014439,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2395-ring-stress/qemu/T2390-callback_room-0.log",
+      "sha256": "0b4f61a1cd7b6ed726b5c989c64a1e7753a0f42c6b80320272d87c6ef3bba934",
+      "result": [
+        "RESULT callback_with_room_pass=1 pending_interval=3,5"
+      ]
+    },
+    {
+      "mode": "T2390",
+      "scenario": "callback_pressure",
+      "repeat": 0,
+      "returncode": 124,
+      "elapsed_s": 5.087546187000044,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2395-ring-stress/qemu/T2390-callback_pressure-0.log",
+      "sha256": "d095128f43cd1e240b96207e642b3dde14336d06b144c8ea1eacdd9b21e55aa8",
+      "result": [
+        "WATCHDOG callback_waits_for_own_consumer"
+      ]
+    },
+    {
+      "mode": "T2390",
+      "scenario": "sequential",
+      "repeat": 1,
+      "returncode": 0,
+      "elapsed_s": 0.575311013999908,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2395-ring-stress/qemu/T2390-sequential-1.log",
+      "sha256": "b979b879630861a4fdbbbfcaeda07525145b9ee272b5a5aee4dd9954942001b8",
+      "result": [
+        "RESULT sequential_pass=1 rounds=1000 wraps=299 padding=300 pressure=300"
+      ]
+    },
+    {
+      "mode": "T2390",
+      "scenario": "pair_empty",
+      "repeat": 1,
+      "returncode": 0,
+      "elapsed_s": 0.07440828099993269,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2395-ring-stress/qemu/T2390-pair_empty-1.log",
+      "sha256": "c95607be2be237b9588eee0e05c31b9e47be5cf06069615ea5a9439c91ba71dd",
+      "result": [
+        "RESULT ownership_collision=1 admitted=1,1 wrap=0 padding=0"
+      ]
+    },
+    {
+      "mode": "T2390",
+      "scenario": "pair_wrap",
+      "repeat": 1,
+      "returncode": 0,
+      "elapsed_s": 0.07188391399995453,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2395-ring-stress/qemu/T2390-pair_wrap-1.log",
+      "sha256": "eefcdf0076660378f03a1d6ab3522b899a16d87bd87aa6e6df5f95923b6c301b",
+      "result": [
+        "RESULT ownership_collision=1 admitted=1,1 wrap=1 padding=0"
+      ]
+    },
+    {
+      "mode": "T2390",
+      "scenario": "pair_pressure",
+      "repeat": 1,
+      "returncode": 0,
+      "elapsed_s": 0.07190768800001024,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2395-ring-stress/qemu/T2390-pair_pressure-1.log",
+      "sha256": "60b2fc827e3d68528d5a505d94226b456cdee4066c6b94a03f58a077cde4b1a2",
+      "result": [
+        "RESULT ownership_collision=1 admitted=1,1 wrap=0 padding=1"
+      ]
+    },
+    {
+      "mode": "T2390",
+      "scenario": "reenter",
+      "repeat": 1,
+      "returncode": 0,
+      "elapsed_s": 0.07196225100005904,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2395-ring-stress/qemu/T2390-reenter-1.log",
+      "sha256": "646d6f00655538ea542cd08a22bad8e54466a611b59fc5a1fb9ffc8efca85dbe",
+      "result": [
+        "RESULT ownership_collision=1 callback=1"
+      ]
+    },
+    {
+      "mode": "T2390",
+      "scenario": "callback_room",
+      "repeat": 1,
+      "returncode": 0,
+      "elapsed_s": 0.07343257699994865,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2395-ring-stress/qemu/T2390-callback_room-1.log",
+      "sha256": "0b4f61a1cd7b6ed726b5c989c64a1e7753a0f42c6b80320272d87c6ef3bba934",
+      "result": [
+        "RESULT callback_with_room_pass=1 pending_interval=3,5"
+      ]
+    },
+    {
+      "mode": "T2390",
+      "scenario": "callback_pressure",
+      "repeat": 1,
+      "returncode": 124,
+      "elapsed_s": 5.0881609999999,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2395-ring-stress/qemu/T2390-callback_pressure-1.log",
+      "sha256": "d095128f43cd1e240b96207e642b3dde14336d06b144c8ea1eacdd9b21e55aa8",
+      "result": [
+        "WATCHDOG callback_waits_for_own_consumer"
+      ]
+    },
+    {
+      "mode": "T2390",
+      "scenario": "sequential",
+      "repeat": 2,
+      "returncode": 0,
+      "elapsed_s": 0.5240610440000637,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2395-ring-stress/qemu/T2390-sequential-2.log",
+      "sha256": "b979b879630861a4fdbbbfcaeda07525145b9ee272b5a5aee4dd9954942001b8",
+      "result": [
+        "RESULT sequential_pass=1 rounds=1000 wraps=299 padding=300 pressure=300"
+      ]
+    },
+    {
+      "mode": "T2390",
+      "scenario": "pair_empty",
+      "repeat": 2,
+      "returncode": 0,
+      "elapsed_s": 0.07628715299983924,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2395-ring-stress/qemu/T2390-pair_empty-2.log",
+      "sha256": "34525ff55743cb548cc7857f00f06dd510e56c87b4d9a2bc8646776a32b11975",
+      "result": [
+        "RESULT ownership_collision=1 admitted=1,1 wrap=0 padding=0"
+      ]
+    },
+    {
+      "mode": "T2390",
+      "scenario": "pair_wrap",
+      "repeat": 2,
+      "returncode": 0,
+      "elapsed_s": 0.07117777400003433,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2395-ring-stress/qemu/T2390-pair_wrap-2.log",
+      "sha256": "b829afd3ed76a5bd2663f2e0006dcf38153f1029798441549d86ce07b3b64aac",
+      "result": [
+        "RESULT ownership_collision=1 admitted=1,1 wrap=1 padding=0"
+      ]
+    },
+    {
+      "mode": "T2390",
+      "scenario": "pair_pressure",
+      "repeat": 2,
+      "returncode": 0,
+      "elapsed_s": 0.07195697000020118,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2395-ring-stress/qemu/T2390-pair_pressure-2.log",
+      "sha256": "fdbbf54dae846a5458165c3cc485de568fb9ea28d366ee5642f1913753f027d3",
+      "result": [
+        "RESULT ownership_collision=1 admitted=1,1 wrap=0 padding=1"
+      ]
+    },
+    {
+      "mode": "T2390",
+      "scenario": "reenter",
+      "repeat": 2,
+      "returncode": 0,
+      "elapsed_s": 0.07237211599999682,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2395-ring-stress/qemu/T2390-reenter-2.log",
+      "sha256": "646d6f00655538ea542cd08a22bad8e54466a611b59fc5a1fb9ffc8efca85dbe",
+      "result": [
+        "RESULT ownership_collision=1 callback=1"
+      ]
+    },
+    {
+      "mode": "T2390",
+      "scenario": "callback_room",
+      "repeat": 2,
+      "returncode": 0,
+      "elapsed_s": 0.07104537500003971,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2395-ring-stress/qemu/T2390-callback_room-2.log",
+      "sha256": "0b4f61a1cd7b6ed726b5c989c64a1e7753a0f42c6b80320272d87c6ef3bba934",
+      "result": [
+        "RESULT callback_with_room_pass=1 pending_interval=3,5"
+      ]
+    },
+    {
+      "mode": "T2390",
+      "scenario": "callback_pressure",
+      "repeat": 2,
+      "returncode": 124,
+      "elapsed_s": 5.086895213000162,
+      "trace": "/mnt/v/masseffect/me1-sw2/out/t2395-ring-stress/qemu/T2390-callback_pressure-2.log",
+      "sha256": "d095128f43cd1e240b96207e642b3dde14336d06b144c8ea1eacdd9b21e55aa8",
+      "result": [
+        "WATCHDOG callback_waits_for_own_consumer"
+      ]
+    }
+  ],
+  "attribution": "Ownership collisions and callback-pressure watchdog are shared with F3_AF; not F4 regressions. Sequential conditional protocol succeeds in all variants.",
+  "limits": [
+    "Directed scheduler orders reservation snapshots; not a weak-memory test",
+    "No claim that these overlapping or recursive producers are reachable in ME1",
+    "Reservation algebra is the T2363 projection, not full guest enqueue execution",
+    "No ring safety or hardware memory-order acceptance"
+  ]
+}
