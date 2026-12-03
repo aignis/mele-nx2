@@ -1,0 +1,63 @@
+{
+  "task": "T2677",
+  "decision": 833,
+  "status": "ACTIVE_NEXT_SESSION_PROTOCOL",
+  "order": [
+    "F4-V1-ME1.nro",
+    "F4-V1-T2592-ME1.nro",
+    "F4-R3-ME1.nro"
+  ],
+  "sha256": [
+    "ca6a338dd6681788d6b585af0e4794e531880e8b60aefb8f187dd87a296f6094",
+    "ff2f8ba03a4479ff0c3225459e44b4db407a33d4c30f4468d56332b111ee1632",
+    "92a1387d92157d3f3232552e4048fd885b02852237f235249dc6ab1468c14598"
+  ],
+  "save": {
+    "location": "Normandy",
+    "slot": null,
+    "status": "PENDIENTE: no slot acreditado en evidencias consultadas; anotar nombre/fecha/slot exactos antes del primer run y repetirlos",
+    "evidence": "out/t2659/result.json: protocol typed Normandy; no acredita slot fisico. Controles previos invalidados por833"
+  },
+  "steps": [
+    "En una misma sesion, lanzar cada NRO desde cero hasta menu inicial; no reanudar estado del proceso anterior.",
+    "Antes de cargar, pulsar L3+R3 una sola vez (clics sin desplazar sticks); mantener diagnostico ON hasta cerrar. Codigo existente: runtime_lift.c llama lift_diag_toggle; lift_nro_io.c emite GFX_DIAG enabled/disabled. No es Volcar informe ni captura flip.",
+    "No cambiar ajustes. Comprobar mismos Original1920x1080 y relojes998/1007/3200; si difieren, invalidar comparacion.",
+    "Cargar manualmente la misma partida Normandy desde menu inicial en los tres. No mover personaje/camara ni tocar ajustes. Anotar instante de fin de carga y su tick SAMPLER en loaded_tick_ms; nunca deducirlo de una bajada de CPU.",
+    "Cerrar menus antes del fin de carga; desde ese instante esperar30s sin entrada, medir60s adicionales, cerrar normalmente despues del final. Foto al final solo verifica vista/ajustes; no mide rendimiento.",
+    "Recoger runs completos y verificados con sw2_ftp; archivar solo tras cierre y verificacion. Conservar run/build, manifest y ancla por candidato."
+  ],
+  "diagnostic": {
+    "access": "L3+R3; flanco unico; fuera del IME",
+    "expected": "GFX_DIAG enabled; si disabled, activar antes de cargar y documentar",
+    "persistence": "tee_error -> ring_append si lift_diag_enabled; T2661/evidence.json acredita recorrido. R3 emite R3_COUNTERS/R3_OBJECT en frame1 y cada256 frames; V1/T2592 no tienen esos marcadores y su ausencia alli es esperada.",
+    "check": "Buscar GFX_DIAG enabled en logs del run; en R3 exigir ambas familias de marcadores. Falta de R3 invalida atribucion por objeto, no fabricar ceros.",
+    "visible_limit": "No se ha acreditado mensaje HUD de GFX_DIAG; el texto enabled es un log existente. Si no puede comprobarse antes, la activacion queda pendiente de verificar en recogida."
+  },
+  "windows": {
+    "wait_seconds": 30,
+    "duration_seconds": 60,
+    "windows_seconds": [
+      [
+        30,
+        50
+      ],
+      [
+        50,
+        70
+      ],
+      [
+        70,
+        90
+      ]
+    ],
+    "selection": "Tres ventanas fijas respecto a fin de carga, sin elegir por coste. Intervalos SAMPLER completos dentro de cada ventana; excluir intervalos que crucen limites. Nunca mezclar runs.",
+    "stability": "Cada ventana: >=13s cubiertos (muestreo ~5s y descarte de bordes), secuencias consecutivas, intervalo<=7s, frames positivos, relojes exactos en ambos extremos, errno/snapshot_busy/snapshot_error/final cero, CV de frames/s<=10%. Si falla, no mover ventana: comparacion no elegible.",
+    "load_exclusion": "Todo hasta fin de carga+30s excluido; nueva carga, pausa, menu o entrada durante medicion invalida run y se documenta."
+  },
+  "calculation": {
+    "weighting": "Principal=sum(cpu_main_ms de extremos finales)/sum(delta frames); CP=sum(cpu_cp_ms)/sum(delta frames). Son CPU de intervalo: nunca restar cpu_*_ms ni promediar cocientes sin ponderar. Principal es hilo main medido; no suma de todos los hilos guest.",
+    "variation": "Publicar cada ventana, rango max-min y SD; reduccion vs V1 debe superar max(rango V1,rango candidata) y conservar signo positivo al omitir cualquiera de las tres ventanas. Reportar principal y CP por separado aunque FPS no cambie; ventanas correlacionadas no son replicas independientes.",
+    "acceptance": "Solo ventanas de esta sesion/#833; condiciones/vista acreditadas y correccion preservada. Carga/pausa/entrada se verifican por protocolo del operador; el extractor no las puede inferir. Sin R3_COUNTERS/R3_OBJECT no aceptar atribucion por objeto."
+  },
+  "extractor": "python scripts/t2677/extract.py anchors.json result.json; anchors.json contiene v1,t2592,r3, cada uno con run_dir y loaded_tick_ms documentado. Sin ancla no ejecutar decision. Resultados no acreditan GPU ni FPS renderizados."
+}
