@@ -19,6 +19,8 @@ def main():
   if call(['shell','test -e /proc/'+pid+' && echo alive || echo gone']).strip()=='gone':break
   time.sleep(1)
  else:raise RuntimeError('Controlled SIGINT did not close orphan guest')
+ # The lost launcher may also have lost its Android wrapper: mark only the interrupted attempt.
+ call(['shell','test -f '+remote+'/returncode || echo UNOBSERVED_SUPERVISOR_LOSS > '+remote+'/returncode; test -f '+remote+'/end-utc || date -u > '+remote+'/end-utc; echo recovery_closed_incomplete_attempt > '+remote+'/runner.complete'])
  # Reuse existing collector; it preserves remote and verifies downloaded size.
  with (O/'orphan-collect.stdout').open('w')as out,(O/'orphan-collect.stderr').open('w')as err:p=subprocess.run([sys.executable,d/'collect.py'],stdout=out,stderr=err,timeout=180)
  assert p.returncode==0

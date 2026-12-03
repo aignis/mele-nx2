@@ -1,0 +1,15 @@
+{
+  "task": "T2786",
+  "status": "RECOVERING_11_TO_15",
+  "preserved_windows": 11,
+  "orphan_pid": 27258,
+  "missing_host_pids": [
+    12532,
+    16352,
+    18936
+  ],
+  "cause": "Host supervisors absent; no terminal traceback; cause of process loss unknown. Guest continued. Window11 only one snapshot; invalid.",
+  "closure": "SIGINT; terminal code unobserved, explicit incomplete recovery marker; not interpreted as valid run",
+  "artifacts": "out/t2747/recovery-t2786",
+  "detached_supervisor_pid": 10548
+}
