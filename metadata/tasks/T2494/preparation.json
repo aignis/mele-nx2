@@ -1,0 +1,77 @@
+{
+  "task": "T2494",
+  "status": "PREPARED_NOT_LINKED",
+  "base_source_commit": "caccffbe68a4249a0aebb2086961e86dd377da50",
+  "integration_preparation_base": "97241d312e4a88e1fb3894b32856280e29088aac",
+  "imports": {
+    "135a7f99": [
+      "metadata/tasks/T2483/diagnosis.json",
+      "scripts/t2483/collect.py"
+    ],
+    "54c5b166": [
+      "metadata/tasks/T2491/receipt.json",
+      "scripts/t2491/verify.py"
+    ],
+    "c59afac1": [
+      "metadata/tasks/T2486/evidence.json",
+      "metadata/tasks/T2486/wait-bank.json"
+    ],
+    "594fe638": [
+      "scripts/t2486/run_bank.py"
+    ]
+  },
+  "physical_reference": {
+    "F4_NRO_SHA256": "054db359aed37359cefea2b68b6942e8b6fdcee2a7c33b82835f1afbb5d640f3",
+    "build": "c40e5a6bf457e7acb465ffb51cdfe460",
+    "run": "fc212126d7c87adfcdf54e3643670989",
+    "termination_established": false
+  },
+  "delta_vs_F4": {
+    "22": {
+      "switch": [],
+      "thor": []
+    },
+    "51_separate_not_selected": {
+      "switch": [
+        {
+          "name": "lift_threads.o",
+          "old": "/mnt/v/masseffect/me1-sw2/out/t2309-f3/lift_threads.o",
+          "old_sha256": "045ae5d26de0607a3e6fa25c38e3b1e7f77751531fcec146b9585292872ac55f",
+          "new": "/mnt/v/masseffect/me1-sw2/out/t2472/candidate-lift_threads.o",
+          "new_sha256": "e47f19a5af9f0f4b8a78eedd7a86409eb5019247d3f78f5c8c67de6636f2a759"
+        }
+      ],
+      "thor": [
+        {
+          "name": "lift_threads.o",
+          "old": "/mnt/v/masseffect/me1-sw2/out/t2039-thor-f1/lift_threads.o",
+          "old_sha256": "a89edcb7577bb7741879fb51cf924e11f9864d1145db76f73c6ded48bc317388",
+          "new": "/mnt/v/masseffect/me1-sw2/out/t2478-semaphore-substep/thor-lift_threads.o",
+          "new_sha256": "1c7631659b7e8bc6c4bc675dcabdd392d9f78a0e79914382d88068a912ba039a"
+        }
+      ]
+    },
+    "other_binary_changes": []
+  },
+  "banks_repeated": false,
+  "analysis_repeated": false,
+  "nro_created": false,
+  "link_executed": false,
+  "pending": [
+    "Committed E1/T2486 exclusive production delta + Switch/Thor objects and compile receipts",
+    "Validate source-to-object receipt closure before actual link, single review, QEMU/check_nro/ISA",
+    "THOR-2 then physical Switch comparison; no gain accepted yet"
+  ],
+  "limits": [
+    "Frozen F4 inherited objects preserved by hash only; no global provenance PASS",
+    "T2483 cause unresolved; T2491 process termination unestablished",
+    "5.1 T2478 substep retained independently; T2477 later substep not implicitly included"
+  ],
+  "verified_paths_count": 1082,
+  "full_receipt": "out/t2494-compose22/preparation.json",
+  "full_receipt_sha256": "035656743fd51cd78d4b7857d36329b35af1c5993414f424d882edd1de49d734",
+  "disk_free_bytes": {
+    "C": 279011749888,
+    "V": 205484720128
+  }
+}
