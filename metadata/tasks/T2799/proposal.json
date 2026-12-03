@@ -1,0 +1,711 @@
+{
+  "task": "T2799",
+  "status": "PROPOSAL_ONLY",
+  "utc": "2026-12-03T23:10:34.081809+00:00",
+  "identity": {
+    "task": "T2772",
+    "base": "F4-V1+T2592",
+    "candidate_parity": false,
+    "candidate_semaphore": false,
+    "binary": {
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2737/off/thor.elf",
+      "sha256": "93612fdbcd48ee86b62c82464d87c84f8daa37ae6033d4a65ed0229440854921",
+      "bytes": 168353624
+    },
+    "map_sha256": "629ca5e27812db317f52fda1f132839d9b7136a606b76567bceeb5e1e7644497",
+    "native_symbols_sha256": "ec2de854a2dba368021c35a84ffd6fb4f532ed97931617140ed7697e45277c69",
+    "scope": "Main PID/TID self instruction PC, cpu-clock:u 99Hz 185s; renderer not linked; diagnostics OFF; typed Normandy stationary"
+  },
+  "source_commit": "59e6f0534bb8a217da39e127a8b58a2824a3471d",
+  "source_sha256": "2ed4847b524d63ddb0bc8bfa0d70b365b691f0c359d363d21c660b1ed4f26e70",
+  "working_tree_source_sha256": "0b8f42180392e91a3e95852f20a21871174a2631176ed5b1052fa181eebbac3b",
+  "source_comparison": "Identical after CRLF checkout normalization",
+  "early_guard_static_proof": "All 19 instructions between saved NZCV and first subs are adrp/ldr/cbz/cbnz; none touches SP or x16; all preserve NZCV",
+  "sample_total": 9213,
+  "shim_samples": 503,
+  "shim_percent": 5.4596765440138935,
+  "phases": {
+    "entry_and_early_guards": 83,
+    "bounds_and_table": 20,
+    "fast_save": 66,
+    "fast_call": 0,
+    "fast_fallback": 1,
+    "fast_success_restore": 69,
+    "slow_save": 181,
+    "slow_call": 1,
+    "slow_return": 82
+  },
+  "pc_ranking": [
+    {
+      "pc": "0x436744",
+      "samples": 51,
+      "instruction": "str\tx3, [sp, #840]"
+    },
+    {
+      "pc": "0x43644c",
+      "samples": 43,
+      "instruction": "cbnz\tw2, 436640 <_recomp_call_shim+0x214>"
+    },
+    {
+      "pc": "0x436690",
+      "samples": 40,
+      "instruction": "str\tx16, [sp, #720]"
+    },
+    {
+      "pc": "0x4367e0",
+      "samples": 35,
+      "instruction": "ldr\tx17, [sp, #312]"
+    },
+    {
+      "pc": "0x4366f4",
+      "samples": 29,
+      "instruction": "stp\tq18, q19, [sp, #496]"
+    },
+    {
+      "pc": "0x4365d4",
+      "samples": 27,
+      "instruction": "ldp\tq8, q9, [sp, #208]"
+    },
+    {
+      "pc": "0x436520",
+      "samples": 22,
+      "instruction": "str\tx2, [sp, #592]"
+    },
+    {
+      "pc": "0x4367dc",
+      "samples": 16,
+      "instruction": "msr\tfpsr, x17"
+    },
+    {
+      "pc": "0x436478",
+      "samples": 11,
+      "instruction": "cbnz\tw2, 436640 <_recomp_call_shim+0x214>"
+    },
+    {
+      "pc": "0x4365d0",
+      "samples": 11,
+      "instruction": "msr\tfpsr, x3"
+    },
+    {
+      "pc": "0x436510",
+      "samples": 10,
+      "instruction": "stp\tq28, q29, [sp, #528]"
+    },
+    {
+      "pc": "0x4366e4",
+      "samples": 9,
+      "instruction": "stp\tq10, q11, [sp, #368]"
+    },
+    {
+      "pc": "0x4364b4",
+      "samples": 7,
+      "instruction": "cbz\tx16, 436640 <_recomp_call_shim+0x214>"
+    },
+    {
+      "pc": "0x436500",
+      "samples": 7,
+      "instruction": "stp\tq20, q21, [sp, #400]"
+    },
+    {
+      "pc": "0x4365cc",
+      "samples": 7,
+      "instruction": "msr\tfpcr, x2"
+    },
+    {
+      "pc": "0x436440",
+      "samples": 5,
+      "instruction": "cbz\tw2, 436640 <_recomp_call_shim+0x214>"
+    },
+    {
+      "pc": "0x4366fc",
+      "samples": 5,
+      "instruction": "stp\tq22, q23, [sp, #560]"
+    },
+    {
+      "pc": "0x4365e8",
+      "samples": 5,
+      "instruction": "ldp\tq18, q19, [sp, #368]"
+    },
+    {
+      "pc": "0x436444",
+      "samples": 5,
+      "instruction": "adrp\tx2, f922000 <lift_fast_tbl+0xff30>"
+    },
+    {
+      "pc": "0x43642c",
+      "samples": 5,
+      "instruction": "sub\tsp, sp, #0x10"
+    },
+    {
+      "pc": "0x436488",
+      "samples": 4,
+      "instruction": "b.cc\t436640 <_recomp_call_shim+0x214>  // b.lo, b.ul, b.last"
+    },
+    {
+      "pc": "0x436710",
+      "samples": 4,
+      "instruction": "bl\t404810 <_recomp_guest_context_v2>"
+    },
+    {
+      "pc": "0x436504",
+      "samples": 4,
+      "instruction": "stp\tq22, q23, [sp, #432]"
+    },
+    {
+      "pc": "0x4366b0",
+      "samples": 3,
+      "instruction": "stp\tx8, x9, [sp, #80]"
+    },
+    {
+      "pc": "0x4366e8",
+      "samples": 3,
+      "instruction": "stp\tq12, q13, [sp, #400]"
+    },
+    {
+      "pc": "0x436700",
+      "samples": 3,
+      "instruction": "stp\tq24, q25, [sp, #592]"
+    },
+    {
+      "pc": "0x436508",
+      "samples": 3,
+      "instruction": "stp\tq24, q25, [sp, #464]"
+    },
+    {
+      "pc": "0x436524",
+      "samples": 3,
+      "instruction": "str\tx3, [sp, #600]"
+    },
+    {
+      "pc": "0x436704",
+      "samples": 3,
+      "instruction": "stp\tq26, q27, [sp, #624]"
+    },
+    {
+      "pc": "0x436450",
+      "samples": 3,
+      "instruction": "adrp\tx2, 6af0000 <.got.plt+0x18>"
+    },
+    {
+      "pc": "0x436708",
+      "samples": 3,
+      "instruction": "stp\tq28, q29, [sp, #656]"
+    },
+    {
+      "pc": "0x436610",
+      "samples": 3,
+      "instruction": "ldp\tq6, q7, [sp, #176]"
+    },
+    {
+      "pc": "0x4364f8",
+      "samples": 3,
+      "instruction": "stp\tq16, q17, [sp, #336]"
+    },
+    {
+      "pc": "0x436528",
+      "samples": 3,
+      "instruction": "orr\tx29, x1, x17, lsl #63"
+    },
+    {
+      "pc": "0x4365e4",
+      "samples": 3,
+      "instruction": "ldp\tq16, q17, [sp, #336]"
+    },
+    {
+      "pc": "0x436490",
+      "samples": 2,
+      "instruction": "b.ne\t436640 <_recomp_call_shim+0x214>  // b.any"
+    },
+    {
+      "pc": "0x43646c",
+      "samples": 2,
+      "instruction": "ldr\tx2, [x2, #176]"
+    },
+    {
+      "pc": "0x43647c",
+      "samples": 2,
+      "instruction": "adrp\tx2, f912000 <lift_cpu_first_fault+0xd8>"
+    },
+    {
+      "pc": "0x43670c",
+      "samples": 2,
+      "instruction": "stp\tq30, q31, [sp, #688]"
+    },
+    {
+      "pc": "0x4367c0",
+      "samples": 2,
+      "instruction": "ldp\tq24, q25, [sp, #592]"
+    },
+    {
+      "pc": "0x4364a8",
+      "samples": 2,
+      "instruction": "adrp\tx2, f912000 <lift_cpu_first_fault+0xd8>"
+    },
+    {
+      "pc": "0x4366ac",
+      "samples": 2,
+      "instruction": "str\txzr, [sp, #72]"
+    },
+    {
+      "pc": "0x4365c8",
+      "samples": 2,
+      "instruction": "ldr\tx3, [sp, #600]"
+    },
+    {
+      "pc": "0x4366ec",
+      "samples": 2,
+      "instruction": "stp\tq14, q15, [sp, #432]"
+    },
+    {
+      "pc": "0x436760",
+      "samples": 2,
+      "instruction": "str\tx3, [x16, #152]"
+    },
+    {
+      "pc": "0x4364d4",
+      "samples": 2,
+      "instruction": "stp\tx29, x30, [sp, #64]"
+    },
+    {
+      "pc": "0x436608",
+      "samples": 2,
+      "instruction": "ldp\tq2, q3, [sp, #112]"
+    },
+    {
+      "pc": "0x436730",
+      "samples": 2,
+      "instruction": "ubfx\tx5, x3, #31, #1"
+    },
+    {
+      "pc": "0x4366bc",
+      "samples": 2,
+      "instruction": "stp\tx14, x15, [sp, #128]"
+    },
+    {
+      "pc": "0x436784",
+      "samples": 2,
+      "instruction": "strb\tw5, [x16, #154]"
+    },
+    {
+      "pc": "0x4367ac",
+      "samples": 2,
+      "instruction": "ldp\tq14, q15, [sp, #432]"
+    },
+    {
+      "pc": "0x4366dc",
+      "samples": 2,
+      "instruction": "stp\txzr, xzr, [sp, #320]"
+    },
+    {
+      "pc": "0x436740",
+      "samples": 2,
+      "instruction": "ldr\tx3, [x16, #152]"
+    },
+    {
+      "pc": "0x436810",
+      "samples": 1,
+      "instruction": "ldp\tx14, x15, [sp, #128]"
+    },
+    {
+      "pc": "0x43650c",
+      "samples": 1,
+      "instruction": "stp\tq26, q27, [sp, #496]"
+    },
+    {
+      "pc": "0x43661c",
+      "samples": 1,
+      "instruction": "ldp\tx12, x13, [sp, #32]"
+    },
+    {
+      "pc": "0x4364ac",
+      "samples": 1,
+      "instruction": "add\tx2, x2, #0xd0"
+    },
+    {
+      "pc": "0x43676c",
+      "samples": 1,
+      "instruction": "ubfx\tx5, x3, #29, #1"
+    },
+    {
+      "pc": "0x43664c",
+      "samples": 1,
+      "instruction": "sub\tsp, sp, #0x360"
+    },
+    {
+      "pc": "0x4364b0",
+      "samples": 1,
+      "instruction": "ldr\tx16, [x2, x3, lsl #3]"
+    },
+    {
+      "pc": "0x4367a8",
+      "samples": 1,
+      "instruction": "ldp\tq12, q13, [sp, #400]"
+    },
+    {
+      "pc": "0x4367b4",
+      "samples": 1,
+      "instruction": "ldp\tq18, q19, [sp, #496]"
+    },
+    {
+      "pc": "0x4364d8",
+      "samples": 1,
+      "instruction": "stp\tq0, q1, [sp, #80]"
+    },
+    {
+      "pc": "0x436798",
+      "samples": 1,
+      "instruction": "ldp\tq4, q5, [sp, #240]"
+    },
+    {
+      "pc": "0x4364bc",
+      "samples": 1,
+      "instruction": "and\tx16, x16, #0xfffffffffffffffc"
+    },
+    {
+      "pc": "0x436728",
+      "samples": 1,
+      "instruction": "ubfx\tx5, x3, #30, #1"
+    },
+    {
+      "pc": "0x436788",
+      "samples": 1,
+      "instruction": "ubfx\tx5, x3, #28, #1"
+    },
+    {
+      "pc": "0x4364c8",
+      "samples": 1,
+      "instruction": "stp\tx10, x11, [sp, #16]"
+    },
+    {
+      "pc": "0x4367e4",
+      "samples": 1,
+      "instruction": "cbz\tx17, 4367ec <_recomp_call_shim+0x3c0>"
+    },
+    {
+      "pc": "0x4366c0",
+      "samples": 1,
+      "instruction": "stp\tx27, x28, [sp, #144]"
+    },
+    {
+      "pc": "0x436650",
+      "samples": 1,
+      "instruction": "str\tx0, [sp, #736]"
+    },
+    {
+      "pc": "0x43669c",
+      "samples": 1,
+      "instruction": "stp\tx21, x22, [sp, #16]"
+    },
+    {
+      "pc": "0x4367d4",
+      "samples": 1,
+      "instruction": "ldr\tx17, [sp, #728]"
+    },
+    {
+      "pc": "0x4367d8",
+      "samples": 1,
+      "instruction": "msr\tfpcr, x16"
+    },
+    {
+      "pc": "0x436470",
+      "samples": 1,
+      "instruction": "cbz\tx2, 43647c <_recomp_call_shim+0x50>"
+    },
+    {
+      "pc": "0x436464",
+      "samples": 1,
+      "instruction": "cbnz\tw2, 436640 <_recomp_call_shim+0x214>"
+    },
+    {
+      "pc": "0x436480",
+      "samples": 1,
+      "instruction": "ldr\tx2, [x2, #200]"
+    },
+    {
+      "pc": "0x4366f0",
+      "samples": 1,
+      "instruction": "stp\tq16, q17, [sp, #464]"
+    },
+    {
+      "pc": "0x4367bc",
+      "samples": 1,
+      "instruction": "ldp\tq22, q23, [sp, #560]"
+    },
+    {
+      "pc": "0x436674",
+      "samples": 1,
+      "instruction": "str\tx17, [sp, #808]"
+    },
+    {
+      "pc": "0x436460",
+      "samples": 1,
+      "instruction": "ldr\tw2, [x2, #184]"
+    },
+    {
+      "pc": "0x436768",
+      "samples": 1,
+      "instruction": "str\tx3, [x16, #816]"
+    },
+    {
+      "pc": "0x436518",
+      "samples": 1,
+      "instruction": "mrs\tx2, fpcr"
+    },
+    {
+      "pc": "0x4365d8",
+      "samples": 1,
+      "instruction": "ldp\tq10, q11, [sp, #240]"
+    },
+    {
+      "pc": "0x436758",
+      "samples": 1,
+      "instruction": "bl\t404810 <_recomp_guest_context_v2>"
+    },
+    {
+      "pc": "0x4364c0",
+      "samples": 1,
+      "instruction": "sub\tsp, sp, #0x260"
+    },
+    {
+      "pc": "0x43668c",
+      "samples": 1,
+      "instruction": "mrs\tx17, fpsr"
+    },
+    {
+      "pc": "0x436754",
+      "samples": 1,
+      "instruction": "bl\t404bb0 <host_shim_hit>"
+    },
+    {
+      "pc": "0x4365dc",
+      "samples": 1,
+      "instruction": "ldp\tq12, q13, [sp, #272]"
+    },
+    {
+      "pc": "0x43683c",
+      "samples": 1,
+      "instruction": "ldr\tx29, [sp, #824]"
+    },
+    {
+      "pc": "0x4367a0",
+      "samples": 1,
+      "instruction": "ldp\tq8, q9, [sp, #336]"
+    },
+    {
+      "pc": "0x4367f4",
+      "samples": 1,
+      "instruction": "ldp\tx21, x22, [sp, #16]"
+    },
+    {
+      "pc": "0x436474",
+      "samples": 1,
+      "instruction": "ldr\tw2, [x2]"
+    },
+    {
+      "pc": "0x436514",
+      "samples": 1,
+      "instruction": "stp\tq30, q31, [sp, #560]"
+    },
+    {
+      "pc": "0x4366a0",
+      "samples": 1,
+      "instruction": "stp\tx23, x24, [sp, #32]"
+    },
+    {
+      "pc": "0x436840",
+      "samples": 1,
+      "instruction": "ldr\tx16, [sp, #832]"
+    },
+    {
+      "pc": "0x436484",
+      "samples": 1,
+      "instruction": "subs\tx3, x1, x2"
+    },
+    {
+      "pc": "0x4365f0",
+      "samples": 1,
+      "instruction": "ldp\tq22, q23, [sp, #432]"
+    },
+    {
+      "pc": "0x436494",
+      "samples": 1,
+      "instruction": "lsr\tx3, x3, #4"
+    },
+    {
+      "pc": "0x4364dc",
+      "samples": 1,
+      "instruction": "stp\tq2, q3, [sp, #112]"
+    },
+    {
+      "pc": "0x436654",
+      "samples": 1,
+      "instruction": "str\tx1, [sp, #744]"
+    },
+    {
+      "pc": "0x4366c8",
+      "samples": 1,
+      "instruction": "stp\tq0, q1, [sp, #176]"
+    },
+    {
+      "pc": "0x4365e0",
+      "samples": 1,
+      "instruction": "ldp\tq14, q15, [sp, #304]"
+    },
+    {
+      "pc": "0x436794",
+      "samples": 1,
+      "instruction": "ldp\tq2, q3, [sp, #208]"
+    },
+    {
+      "pc": "0x436530",
+      "samples": 1,
+      "instruction": "mov\tx1, x24"
+    },
+    {
+      "pc": "0x436748",
+      "samples": 1,
+      "instruction": "ldr\tx0, [sp, #736]"
+    },
+    {
+      "pc": "0x436738",
+      "samples": 1,
+      "instruction": "ubfx\tx5, x3, #28, #1"
+    },
+    {
+      "pc": "0x436820",
+      "samples": 1,
+      "instruction": "ldr\tx2, [sp, #752]"
+    },
+    {
+      "pc": "0x43660c",
+      "samples": 1,
+      "instruction": "ldp\tq4, q5, [sp, #144]"
+    },
+    {
+      "pc": "0x4365f4",
+      "samples": 1,
+      "instruction": "ldp\tq24, q25, [sp, #464]"
+    },
+    {
+      "pc": "0x4366f8",
+      "samples": 1,
+      "instruction": "stp\tq20, q21, [sp, #528]"
+    },
+    {
+      "pc": "0x43677c",
+      "samples": 1,
+      "instruction": "strb\tw5, [x16, #153]"
+    },
+    {
+      "pc": "0x436844",
+      "samples": 1,
+      "instruction": "msr\tnzcv, x16"
+    },
+    {
+      "pc": "0x4364f4",
+      "samples": 1,
+      "instruction": "stp\tq14, q15, [sp, #304]"
+    },
+    {
+      "pc": "0x436618",
+      "samples": 1,
+      "instruction": "ldp\tx14, x15, [sp, #48]"
+    },
+    {
+      "pc": "0x436434",
+      "samples": 1,
+      "instruction": "str\tx16, [sp]"
+    },
+    {
+      "pc": "0x4365c0",
+      "samples": 1,
+      "instruction": "mov\tx19, x0"
+    },
+    {
+      "pc": "0x436774",
+      "samples": 1,
+      "instruction": "strb\tw5, [x16, #152]"
+    },
+    {
+      "pc": "0x436454",
+      "samples": 1,
+      "instruction": "ldr\tw2, [x2, #64]"
+    },
+    {
+      "pc": "0x436824",
+      "samples": 1,
+      "instruction": "ldr\tx3, [sp, #760]"
+    },
+    {
+      "pc": "0x436828",
+      "samples": 1,
+      "instruction": "ldr\tx4, [sp, #768]"
+    },
+    {
+      "pc": "0x436544",
+      "samples": 1,
+      "instruction": "cmn\tx0, #0x1"
+    }
+  ],
+  "proposal": {
+    "name": "Defer the 16-byte NZCV spill until the first flag-setting range check",
+    "status": "PROPOSED_ONLY_PENDING_INVESTIGATOR",
+    "files": [
+      "runtime/switch/source/sw_trampoline.S",
+      "scripts/gen_fast_trampoline.py"
+    ],
+    "edits": [
+      "Keep mrs x16,nzcv at entry, with x16 carrying exactly the same saved NZCV value as baseline.",
+      "Move sub sp,sp,#16 and str x16,[sp] immediately before subs x3,x1,x2.",
+      "Redirect only the five pre-subs slow exits (enabled,limit,trace,diag,heap-stats) to a new label immediately before HLE_SAVE, after the existing slow restore/add-sp.",
+      "Keep range/alignment/count/table-miss exits on original .Lfast_slow. Keep fast and fallback frames, all helpers and all return paths byte-for-byte."
+    ],
+    "dynamic_effect": "Early guard rejection skips sub/str plus ldr/msr/add: five instructions and one stack store/load. Fast path and post-subs misses retain instruction count. One local label and branch retargeting; no new state.",
+    "abi_equivalence": "Before subs, adrp/ldr/cbz/cbnz do not change NZCV or x16. Early direct HLE_SAVE sees original SP, original NZCV and x16=saved NZCV, exactly as baseline after its restore. x0/x1 and all other touched/untouched registers match baseline. External symbol _recomp_dispatch_external must remain unchanged.",
+    "performance_limit": "PC sample density is not gate hit count or branch coverage. No measured gain; five instructions per early miss is the only proven saving. Top slow samples may skid from guest-context call, which is outside scope."
+  },
+  "abi": {
+    "registers": "Slow saves x0-x7,x8-x18,x19-x30 with x19 replaced by HLE integer result; x26 guest SP advances exactly 8 once. q0-q31 full 128 bits preserved except explicit slow FP return d0. Fast saves x8-x15,x29/LR,q0-q31 and relies on AAPCS callee-preserved x19-x28; x19 receives x0 result; x0-x7/x16-x17 are bridge scratch as used today, do not broaden guarantees.",
+    "flags": "NZCV saved before subs/tst/cmp; canonical C=!CF. Slow materializes host context CF/ZF/SF/OF and arm_nzcv; PF/AF/DF prefix retained in activation-owned 0x98 word. FPCR/FPSR always restored. No removal or lazy caching proposed.",
+    "context": "Slow calls _recomp_guest_context_v2 both sides; active context may rebind during callback/yield. Keep both calls and return-context re-query. No change to helper implementation.",
+    "reentry": "864-byte slow activation and LiftHleCall result belong to SP, not TLS/mailbox; nested HLE/callback/yield/native-thread isolation must remain. Fast 608+16 byte activation unchanged.",
+    "returns": "Fast tagged -1 triggers full restore then slow fallback; untagged -1 is valid scalar. Slow HLE_CALL_RET=304,FP_SET=312,FP_BITS=320; optional d0 override after SIMD restore. Preserve site x1, LR and x26 increment exactly once on each terminal path."
+  },
+  "tests_required": [
+    {
+      "bank": "scripts/t1999/{fast.c,registers.S,test.py}",
+      "needed": "Extend existing fast-only fixture (its slow helper currently aborts) with typed slow stub and all 16 NZCV combinations; differential baseline/candidate normal+diagnostics."
+    },
+    {
+      "bank": "early guards",
+      "needed": "Each of enabled=0,limit!=0,trace!=0,diag!=0,heap-stats pointer null/zero/nonzero; assert exact SP/NZCV/x16-as-baseline at slow entry, args/site/result and single x26+8."
+    },
+    {
+      "bank": "post-subs misses",
+      "needed": "Below PLT, misaligned site, index>=count, null table, tagged -1 fallback, valid tagged/untagged success and untagged -1; unchanged original slow restore label."
+    },
+    {
+      "bank": "register/context canaries",
+      "needed": "All preserved GPR and full q0-q31 lanes, FPCR rounding modes, FPSR sticky bits, prefix PF/AF/DF and canonical CF; scalar and FP returns; nested callback changing active context, yield and native threads. Reuse existing context/FP-fiber banks."
+    },
+    {
+      "bank": "static identity",
+      "needed": "Compile one change on accepted base with receipts; inspect object and host ELF: only deferred spill/early targets changed, no helper/external dispatch changes. QEMU all directed cases before any Thor A/B."
+    },
+    {
+      "bank": "performance",
+      "needed": "Only after Investigator recommendation and correctness: 8 comparable OFF/ON pairs, no concurrent load, accepted ELF map and typed state. Accept own main CPU reduction above internal variation; no claim from sampling alone."
+    }
+  ],
+  "evidence": {
+    "t2772\\pc-samples.txt": "8d506e7234678cc1efdb60f3ca4413bd52996b2608fc3ad0cf26b6a18646d36e",
+    "t2772\\selfcpu.perf": "8ce1382afe45e813883b8382784fcb8fd9ce075ff2fad0617d3794d45e4124b5",
+    "t2799\\call-shim.disasm": "4b37b9470821b34505413429d8a4360c5abc75087edbd4f094af1c704aa3acf8",
+    "t2030-fast-path\\linux-objects\\sw_trampoline.receipt.json": "abd7ae7f53d1da15d5019511dd4be805d7101766b1a7ddd5c5cfe7218f781e1e"
+  },
+  "limits": [
+    "Statistical self-PC samples: no per-instruction cycle attribution, no inferred branch frequencies, possible skid.",
+    "No new guest run, no compilation, no optimization implemented.",
+    "Neither indirect_call nor guest_context is modified or proposed."
+  ]
+}
