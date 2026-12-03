@@ -2,6 +2,7 @@ from pathlib import Path
 import subprocess,json,hashlib,shlex,os
 W=Path(__file__).resolve().parents[2];R=Path('/mnt/v/masseffect/me1-sw2');O=R/'out/t2520-fixed720';B=Path('/tmp/me1-build/t2520');O.mkdir(exist_ok=True);B.mkdir(parents=True,exist_ok=True)
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+os.environ.update(GIT_DIR=str(R/'.git/worktrees/me1-sw2-da9869'),GIT_WORK_TREE=str(W))
 commit=subprocess.check_output(['git','-C',str(W),'rev-parse','HEAD'],text=True).strip()
 rec=json.loads((R/'out/t2309-f3/lift_overlay.o.receipt.json').read_text());cmd=rec['command'];source=W/'runtime/switch/source/lift_overlay.c';obj=B/'lift_overlay.o';dep=B/'lift_overlay.d'
 cmd=[x.replace('/mnt/v/masseffect/me1-sw2/out/t2309-f3/source',str(W)) for x in cmd]
