@@ -43,5 +43,23 @@
     "resources": "try_read_guest propagates missing resource instead of allowing dummy fallback",
     "tests": "actual Capture fragment compiled/run; captured zero, absent resource/IB, unsupported covered IB, sparse flat coverage and prior fixtures PASS",
     "limits": "No full me1_replay executable build or Vulkan/backend run; Windows VirtualAlloc branch inspected only; no temporal format chosen"
+  },
+  "full_linux": {
+    "status": "PASS_COMPLETE_LINUX_EXECUTABLE_COVERAGE_ONLY",
+    "binary": "out/t2536/me1_replay-linux",
+    "binary_sha256": "cdec9f07647db83ef2e2f1a05124dcfe9598adba523db760dcdf49578e26b2f8",
+    "build_commands": "out/t2536/full-build.json",
+    "tests": "out/t2536/full-executable-tests.json",
+    "build_recipe": "python3 scripts/t2536/build_full.py",
+    "test_command": "python3 scripts/t2536/test_full.py",
+    "test_count": 9,
+    "runtime_source_commit": "f1249899",
+    "runtime_source_sha256": "afdb3906c8d0451742b414230fad68519db5bd38fef81becd40d0a5db57cdbf9",
+    "result": "102 GCN build steps, seven complete replay units and link PASS; nine executable coverage/rejection cases PASS",
+    "limits": [
+      "Synthetic coverage fixtures, no physical F4 capture",
+      "No Vulkan graphics execution or F4-22 abort reproduction",
+      "R0 remains open"
+    ]
   }
 }
