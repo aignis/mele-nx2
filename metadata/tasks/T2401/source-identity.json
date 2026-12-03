@@ -1,0 +1,19 @@
+{
+  "sources": [
+    {
+      "source": "scripts/t2401/stress.c",
+      "commit": "3a1d30b380d197998513d470d45f946a1def78c1",
+      "blob_sha256": "7785a46a6cd205d3ea25a3ad007980fb358e4142bfb113eacb0618d441228ac7",
+      "compiled_sha256": "3f0050d74ff49307c0d1ce0b01253968f799792411d538171fcba9338c0a164c",
+      "conversion": "LF to CRLF checkout"
+    },
+    {
+      "source": "scripts/t2401/witness.h",
+      "commit": "3a1d30b380d197998513d470d45f946a1def78c1",
+      "blob_sha256": "c127b03df43c2a25ba06b20127b4beefc69a92f50f369677a3fc10f4b5ba1641",
+      "compiled_sha256": "d81f75ce0c382e6a880a3c3c4d085fc00990297752e38a4281f4f53e8f6c1f66",
+      "conversion": "LF to CRLF checkout"
+    }
+  ],
+  "coverage": "Direct bank sources only; headers listed and hashed in out build.json, not full source-to-object provenance"
+}
