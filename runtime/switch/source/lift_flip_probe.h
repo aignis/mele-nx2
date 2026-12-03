@@ -13,7 +13,7 @@ enum {
  LIFT_FLIP_WAIT_BEGIN,LIFT_FLIP_WAIT_END,
  LIFT_FLIP_ACQUIRE_BEGIN,LIFT_FLIP_ACQUIRE_END,
  LIFT_FLIP_PRESENT_BEGIN,LIFT_FLIP_PRESENT_END,
- LIFT_FLIP_TICKETS,LIFT_FLIP_ENQUEUED,LIFT_FLIP_COMPLETED,LIFT_FLIP_JOB_BEGIN,LIFT_FLIP_JOB_END
+ LIFT_FLIP_TICKETS,LIFT_FLIP_ENQUEUED,LIFT_FLIP_COMPLETED,LIFT_FLIP_JOB_BEGIN,LIFT_FLIP_JOB_END,LIFT_FLIP_FIFO_STATE,LIFT_FLIP_OBSERVER_TICKETS,LIFT_FLIP_OBSERVER_FIFO,LIFT_FLIP_OBSERVER_UNSTABLE,LIFT_FLIP_WAIT_CPU
 };
 enum {
  LIFT_FLIP_API_MUTEX=1,LIFT_FLIP_API_ADMISSION,LIFT_FLIP_API_COMPLETION,
@@ -30,12 +30,14 @@ LiftFlipProbeToken lift_flip_probe_begin(unsigned,uint64_t,uint64_t);
 void lift_flip_probe_end(unsigned,LiftFlipProbeToken,uint64_t,uint64_t);
 void lift_flip_probe_pair(unsigned,uint64_t,uint64_t,uint64_t);
 LiftFlipProbeToken lift_flip_probe_current(void);
+LiftFlipProbeToken lift_flip_probe_submission_context(void);
 LiftFlipProbeToken lift_flip_probe_swap(LiftFlipProbeToken);
 #else
 static inline LiftFlipProbeToken lift_flip_probe_begin(unsigned k,uint64_t o,uint64_t v){(void)k;(void)o;(void)v;LiftFlipProbeToken t={0,0,0,0};return t;}
 static inline void lift_flip_probe_end(unsigned k,LiftFlipProbeToken t,uint64_t o,uint64_t v){(void)k;(void)t;(void)o;(void)v;}
 static inline void lift_flip_probe_pair(unsigned k,uint64_t o,uint64_t a,uint64_t b){(void)k;(void)o;(void)a;(void)b;}
 static inline LiftFlipProbeToken lift_flip_probe_current(void){LiftFlipProbeToken t={0,0,0,0};return t;}
+static inline LiftFlipProbeToken lift_flip_probe_submission_context(void){return lift_flip_probe_current();}
 static inline LiftFlipProbeToken lift_flip_probe_swap(LiftFlipProbeToken t){(void)t;return lift_flip_probe_current();}
 #endif
 #ifdef __cplusplus

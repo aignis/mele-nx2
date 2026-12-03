@@ -1,3 +1,4 @@
+#include "lift_flip_probe.h"
 #include "partial-mode.h"
 #include "lift_terminal_runtime.h"
 #include "profiler.h"
@@ -131,6 +132,9 @@ static uint64_t lift_wait_ns[LIFT_WAIT_COUNT], lift_wait_active_ns;
 static uint64_t lift_wait_latest[4], lift_wait_finish_ns;
 static _Thread_local unsigned lift_wait_depth;
 static _Thread_local uint64_t lift_wait_cpu_start;
+#if LIFT_FLIP_DIAGNOSTIC
+static _Thread_local LiftFlipProbeToken flip_outer_wait;
+#endif
 uint64_t lift_wait_begin(unsigned kind) {
 #ifdef __SWITCH__
  Thread *self=threadGetSelf();
@@ -139,6 +143,9 @@ uint64_t lift_wait_begin(unsigned kind) {
  return 0;
 #endif
  if(lift_wait_depth++) return 1;
+#if LIFT_FLIP_DIAGNOSTIC
+ flip_outer_wait=lift_flip_probe_begin(LIFT_FLIP_WAIT_BEGIN,kind,256u+kind);
+#endif
 #ifdef __SWITCH__
  if(kind==LIFT_WAIT_SPIN) { u64 ticks=0; lift_wait_cpu_start=R_SUCCEEDED(svcGetInfo(&ticks,InfoType_ThreadTickCount,self->handle,TickCountInfo_Total)) ? ticks+1 : 0; }
 #else
@@ -154,11 +161,19 @@ void lift_wait_end(unsigned kind,uint64_t token) {
   if(now>=start) __atomic_fetch_add(&lift_wait_ns[kind],now-start,__ATOMIC_RELAXED);
 #ifdef __SWITCH__
   if(kind==LIFT_WAIT_SPIN && lift_wait_cpu_start) { u64 ticks=0; Thread *self=threadGetSelf();
-   if(self && R_SUCCEEDED(svcGetInfo(&ticks,InfoType_ThreadTickCount,self->handle,TickCountInfo_Total)) && ticks>=lift_wait_cpu_start-1)
+   if(self && R_SUCCEEDED(svcGetInfo(&ticks,InfoType_ThreadTickCount,self->handle,TickCountInfo_Total)) && ticks>=lift_wait_cpu_start-1) {
+#if LIFT_FLIP_DIAGNOSTIC
+    lift_flip_probe_pair(LIFT_FLIP_WAIT_CPU,flip_outer_wait.id,kind,armTicksToNs(ticks-(lift_wait_cpu_start-1)));
+#endif
     __atomic_fetch_add(&lift_wait_active_ns,armTicksToNs(ticks-(lift_wait_cpu_start-1)),__ATOMIC_RELAXED);
+   }
   }
 #endif
  }
+#if LIFT_FLIP_DIAGNOSTIC
+ if(token>1 && flip_outer_wait.id){lift_flip_probe_end(LIFT_FLIP_WAIT_END,flip_outer_wait,kind,0);flip_outer_wait=(LiftFlipProbeToken){0};}
+#endif
+
 }
 void lift_wait_finish_sample(uint64_t ns) { __atomic_store_n(&lift_wait_finish_ns,ns,__ATOMIC_RELAXED); }
 void lift_wait_snapshot(LiftWaitSample *out) { if(!out)return; uint64_t *p=(uint64_t*)out;

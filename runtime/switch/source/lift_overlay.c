@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 #include "lift_overlay.h"
+#include "lift_trace_capture.h"
 #include <stdio.h>
 #include <string.h>
 #include <unistd.h>
@@ -17,7 +18,7 @@ uint32_t lift_overlay_input(LiftOverlay *s,uint32_t b,uint64_t now) {
  uint32_t down=b & ~(uint32_t)s->previous; s->previous=b;
  if ((b&chord)==chord) { if (!s->chord_armed) { s->chord_start=now; s->chord_armed=1; } else if(s->chord_armed==1 && now>=s->chord_start && now-s->chord_start>=1000000000ull) { s->open=!s->open; s->chord_armed=2; } } else s->chord_armed=0;
  if(s->open) {
-  const unsigned count=s->submenu?11:6; if(s->selected>=count)s->selected=0;
+  const unsigned count=s->submenu?(11+T2624_TRACE):6; if(s->selected>=count)s->selected=0;
   if(down&OVERLAY_B) { if(s->submenu){s->submenu=0;s->selected=4;} else s->open=0; }
   else {
    if(down&OVERLAY_UP) s->selected=(s->selected+count-1)%count;
@@ -30,7 +31,8 @@ uint32_t lift_overlay_input(LiftOverlay *s,uint32_t b,uint64_t now) {
     else if(s->selected==1) s->config.apm=(s->config.apm+3+d)%3;
     else if(s->selected==2) { int fps=(int)s->config.fps+d*10; if(fps<30)fps=60; if(fps>60)fps=30; s->config.fps=(unsigned)fps; s->next_frame=0; }
    } else if(down&OVERLAY_A) {
-    if(s->submenu && (s->selected==5 || s->selected==7) && lift_overlay_diagnostic_action)lift_overlay_diagnostic_action(s->selected,1);
+    if(T2624_TRACE && s->submenu && s->selected==11)lift_trace_capture_action();
+    else if(s->submenu && (s->selected==5 || s->selected==7) && lift_overlay_diagnostic_action)lift_overlay_diagnostic_action(s->selected,1);
     else if(!s->submenu && s->selected==3)s->marker++;
     else if(!s->submenu && s->selected==5){s->config=(LiftOverlayConfig){1,0,60,1000,0};s->next_frame=0;if(t8_diag_reset)t8_diag_reset();}
    }
@@ -222,6 +224,9 @@ static int g_battery=-1, g_temp=-100000, g_docked=-1;
 extern unsigned lift_overlay_shader_count(void) __attribute__((weak));
 static uint64_t runtime_now(void) { struct timespec t; clock_gettime(CLOCK_MONOTONIC,&t); return (uint64_t)t.tv_sec*1000000000ull+(uint64_t)t.tv_nsec; }
 void lift_overlay_runtime_init(void) {
+#if T2624_TRACE
+ lift_trace_capture_init();
+#endif
  lift_overlay_init(&g_ui); lift_overlay_init(&g_present);
  char path[512]; if(lift_session_path(path,sizeof(path),"overlay.log")) g_overlay_log=fopen(path,"a");
  LiftOverlayConfig c; int loaded=lift_overlay_load(&c,config_path); int load_error=loaded?0:errno; if(loaded) g_ui.config=c;
@@ -289,7 +294,11 @@ void lift_overlay_get_hud_lines(char *dst,size_t n) {
   gpu_clock=lift_overlay_clk_gpu_mhz();
  }
  unsigned mode=lift_overlay_hud_mode(),open=__atomic_load_n(&g_open,__ATOMIC_ACQUIRE);
- if(!mode && !open) { *dst=0; return; }
+ if(!mode && !open) { *dst=0;
+#if T2624_TRACE
+ if(lift_trace_capture_visible())lift_trace_capture_line(dst,n);
+#endif
+ return; }
  unsigned fps=__atomic_load_n(&g_fps,__ATOMIC_RELAXED), apm=lift_overlay_apm_mode(),rc=__atomic_load_n(&g_apm_rc,__ATOMIC_ACQUIRE),active=__atomic_load_n(&g_apm_active,__ATOMIC_RELAXED);
  char bat[24],temp[24];
  if(b<0) snprintf(bat,sizeof(bat),"--"); else snprintf(bat,sizeof(bat),"%d%%",b);
@@ -301,7 +310,7 @@ void lift_overlay_get_hud_lines(char *dst,size_t n) {
  if(open) {
   extern uint64_t lift_overlay_clk_gpu_mhz(void);
   snprintf(dst,n,"Menu rapido\nFPS %.1f %.1fms GPU %lluMHz BAT %s",frame?1000000000.0/(double)frame:0.0,(double)frame/1000000.0,(unsigned long long)gpu_clock,bat);
-  unsigned sel=__atomic_load_n(&g_selected,__ATOMIC_RELAXED), sub=__atomic_load_n(&g_submenu,__ATOMIC_RELAXED); char rows[11][128]={{0}};
+  unsigned sel=__atomic_load_n(&g_selected,__ATOMIC_RELAXED), sub=__atomic_load_n(&g_submenu,__ATOMIC_RELAXED); char rows[11+T2624_TRACE][128]={{0}};
   if(!sub){snprintf(rows[0],128,"Monitor < %s >",mode==0?"Oculto":mode==1?"Basico":"Completo");snprintf(rows[1],128,"Energia < %s > rc %08x",apm==0?"Normal":apm==1?"Alto":"Carga",rc);snprintf(rows[2],128,"Limite FPS < %u >",fps);snprintf(rows[3],128,"Marcar tramo [A]");snprintf(rows[4],128,"Avanzado >");snprintf(rows[5],128,"Por defecto [A]");}
   else {static const char *names[]={"Espera GPU","Control texturas","Refresco compute","Limpieza memoria","Shaders color","Volcar informe [A]"};for(unsigned i=0;i<6;i++){char val[96]={0};if(i<5 && lift_overlay_diagnostic_line)lift_overlay_diagnostic_line(i,val,sizeof val);snprintf(rows[i],128,"%s %s",names[i],val);}}
   if(sub)snprintf(rows[6],128,"Refresco del monitor < %s s >",lift_overlay_refresh_ms()==500?"0,5":lift_overlay_refresh_ms()==2000?"2":"1");
@@ -309,11 +318,17 @@ void lift_overlay_get_hud_lines(char *dst,size_t n) {
   if(sub && lift_overlay_diagnostic_line)lift_overlay_diagnostic_line(8,rows[8],128);
   if(sub && lift_overlay_diagnostic_line)lift_overlay_diagnostic_line(9,rows[9],128);
   if(sub)lift_overlay_resolution_line(rows[10],128,__atomic_load_n(&g_resolution_pending,__ATOMIC_ACQUIRE),g_resolution_applied);
+#if T2624_TRACE
+  if(sub)lift_trace_capture_line(rows[11],128);
+#endif
   size_t used=strlen(dst);if(used<n)snprintf(dst+used,n-used,"\n%s",sub?"Avanzado":"Opciones");
-  for(unsigned i=0;i<(sub?11u:6u);i++){used=strlen(dst);if(used<n)snprintf(dst+used,n-used,"\n%c %s",sel==i?'>':' ',rows[i]);}
+  for(unsigned i=0;i<(sub?(11u+T2624_TRACE):6u);i++){used=strlen(dst);if(used<n)snprintf(dst+used,n-used,"\n%c %s",sel==i?'>':' ',rows[i]);}
   if(__atomic_load_n(&g_config_save_error,__ATOMIC_ACQUIRE)){used=strlen(dst);if(used<n)snprintf(dst+used,n-used,"\nERROR config no guardada; reintente cambio");}
   if(sub && __atomic_load_n(&g_resolution_error,__ATOMIC_ACQUIRE)){used=strlen(dst);if(used<n)snprintf(dst+used,n-used,"\nERROR perfil rechazado; ver log");}
  }
+#if T2624_TRACE
+ if(!open && lift_trace_capture_visible()){size_t used=strlen(dst);if(used<n){snprintf(dst+used,n-used,"\n");used=strlen(dst);if(used<n)lift_trace_capture_line(dst+used,n-used);}}
+#endif
 }
 void lift_overlay_sample_system(void) {
  static uint64_t last; uint64_t now=runtime_now(); if(last && now-last<1000000000ull)return;last=now;

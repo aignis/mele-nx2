@@ -243,20 +243,21 @@ class ApiFifo {
    job.run={};
    {std::lock_guard lock(mutex);
     if(error && !failure)failure=error;
-    --count;bytes-=job.bytes;
+    --count;bytes-=job.bytes;lift_flip_probe_pair(LIFT_FLIP_FIFO_STATE,(uintptr_t)this,count,bytes);
     if(job.completion){job.completion->error=error;job.completion->done=true;}
     changed.notify_all();}
   }
  }
  void put(std::function<void()> fn,size_t n,std::shared_ptr<Completion> completion){
   std::unique_lock lock(mutex);
+  lift_flip_probe_pair(LIFT_FLIP_FIFO_STATE,(uintptr_t)this,count,bytes);
   {T2624::Scope probe{LIFT_FLIP_WAIT_BEGIN,LIFT_FLIP_WAIT_END,(uintptr_t)this,LIFT_FLIP_API_ADMISSION};
   changed.wait(lock,[&]{return closing || failure || (count<4 && n<=T2004::MaxQueuedBytes-bytes);});}
   if(failure)std::rethrow_exception(failure);
   require(!closing,"renderer FIFO closed");
   // The job owns all asynchronous captures before it becomes visible to worker.
   jobs.push_back(Job{std::move(fn),n,std::move(completion)});
-  ++count;bytes+=n;changed.notify_all();
+  ++count;bytes+=n;lift_flip_probe_pair(LIFT_FLIP_FIFO_STATE,(uintptr_t)this,count,bytes);changed.notify_all();
  }
 public:
  std::mutex execution_mutex;
@@ -689,7 +690,7 @@ extern "C" int lift_vc_submit_gfx_capture(const LiftVcSpan* dcbs,uint32_t nd,con
   context->work->Check();
   auto batch=CapturedSubmit::Capture(dcbs,nd,ccbs,nc,capture,release,opaque);
   const auto bytes=batch.bytes;const bool live_indirect=batch.live_indirect;auto* c=context.get();
-  [[maybe_unused]] const auto trace_context=lift_flip_probe_current();
+  [[maybe_unused]] const auto trace_context=lift_flip_probe_submission_context();
   c->work->Post([c,batch=std::move(batch) LIFT_FLIP_CAPTURE(trace_context)]() mutable {
    LIFT_FLIP_BIND(trace_bind,trace_context);
    try{

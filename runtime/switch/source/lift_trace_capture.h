@@ -3,7 +3,7 @@
 #define LIFT_TRACE_CAPTURE_H
 #include <stdint.h>
 #include <stddef.h>
-#include "lift_runtime_trace.h"
+#include "t2624_trace.h"
 #ifdef __cplusplus
 extern "C" {
 #endif
