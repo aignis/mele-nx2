@@ -1,0 +1,23 @@
+from pathlib import Path
+import sys,json,re,subprocess,hashlib,argparse
+D=Path(__file__).resolve().parent;W=D.parents[1];R=Path('V:/masseffect/me1-sw2') if sys.platform=='win32' else Path('/mnt/v/masseffect/me1-sw2')
+p=argparse.ArgumentParser();p.add_argument('--out',type=Path,required=True);a=p.parse_args();O=a.out;O.mkdir(exist_ok=True,parents=True)
+sys.path.insert(0,str(D.parent/'t2581'));from generate import emit_function
+sys.path.insert(0,str(D.parent/'t2581'));from assembly import host_save,host_restore,load,save
+raw=(R/'out/t2354-f41/sources/code_149.s').read_text();k=raw.index('_fn_0x771910:');e=raw.find('\n.globl ',k);raw=raw[k:e];(O/'original.s').write_text(raw)
+pcs=[dict(PC=int(pc,16),Text=t) for pc,t in re.findall(r'// (0x[0-9a-f]+): (.*)',raw)];assert len(pcs)==103
+(O/'pcs.json').write_text(json.dumps(pcs))
+if sys.platform=='win32':subprocess.run([str(R/'out/t2581-calls-02/selected.exe'),str(R/'out/wt-yield/out/lift/guest_image.bin'),str(O/'pcs.json'),str(O)],check=True)
+rows=json.loads((O/'instructions.json').read_text());body,contracts=emit_function(rows,raw,0x771910,set())
+# The production helper definitions and memory proxy are reused byte-for-byte.
+pre=(R/'out/t2581-calls-02/core.cpp').read_text().split('extern "C" uint64_t c_1753e10(')[0]
+(O/'core.cpp').write_text(pre+body+'\n');(O/'contracts.json').write_text(json.dumps(contracts,indent=2))
+# Reuse T2581 full SIMD/FP adapter; no dispatch or call bridge needed for this leaf.
+adapter=(R/'out/t2581-calls-02/adapter.S').read_text();adapter=adapter[:adapter.index('.text',5)].replace('t2581_guest_entry','t2686_entry').replace('c_1753e10','c_771910')
+(O/'adapter.S').write_text(adapter)
+asm=['.text','.arch armv8.4-a']
+for name,target in [('run_original','_fn_0x771910'),('run_candidate','t2686_entry')]:
+ asm+=['.global '+name,name+':']+host_save()+['mov x17,x0']+load('x17')+['bl '+target,'ldr x17,[sp,#176]']+save('x17')+host_restore()
+asm+=['.global _recomp_guest_context_v2','_recomp_guest_context_v2:','add x16,x27,#0x70','ldr x16,[x28,x16]','ret',raw]
+(O/'bridge.S').write_text('\n'.join(asm)+'\n')
+print('generated 103 instructions; contracts',len(contracts))
