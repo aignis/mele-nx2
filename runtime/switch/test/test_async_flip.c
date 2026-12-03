@@ -46,7 +46,9 @@ static void open_port(void){
     assert(call("sceVideoOutRegisterBuffers",1,0,0x2000,2,0x1000)==0);
     assert(call("sceVideoOutGetBufferLabelAddress",1,0x3000,0,0,0)==16);labels=get64(0x3000);
 }
-static uint64_t flip(int i,int arg){return call("sceVideoOutSubmitFlip",1,(uint64_t)i,0,arg,0);}
+/* Controlled renderer fixture: emulate the GPU's command-ordered label write.
+ * The integrated WAIT_REG_MEM bank separately exercises actual packet ordering. */
+static uint64_t flip(int i,int arg){if(i>=0)put64((unsigned)labels+8u*(unsigned)i,1);return call("sceVideoOutSubmitFlip",1,(uint64_t)i,0,arg,0);}
 static void done(unsigned i,int success){submitted[i].done(&submitted[i].d,success,17+i,100+i);}
 static void *race_complete(void *p){done((unsigned)(uintptr_t)p,1);return NULL;}
 static unsigned frames(void){assert(!call("sceVideoOutGetFlipStatus",1,0x4000,0,0,0));return (unsigned)get64(0x4000);}
@@ -57,7 +59,8 @@ int main(void){
     assert(!flip(0,11) && !flip(0,22));assert(events==0 && frames()==0 && get64(labels)==1);
     assert(lift_videoout_label_pending(labels));
     assert(submitted[0].d.sequence!=submitted[1].d.sequence && submitted[0].d.arg==11);
-    done(0,1);assert(events==1 && frames()==1 && get64(labels)==1 && args[0]==11);
+    done(0,1);assert(events==1 && frames()==1 && get64(labels)==0 && args[0]==11);
+    assert(!lift_videoout_label_pending(labels)); /* future B cannot retain A */
     done(0,1);assert(events==1); /* duplicate */
     done(1,1);assert(events==2 && frames()==2 && get64(labels)==0 && args[1]==22);
     assert(!flip(1,33));assert(!flip(0,44));done(3,1);assert(events==2); /* preserve acceptance order */

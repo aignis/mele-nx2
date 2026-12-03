@@ -159,11 +159,9 @@ uint64_t lift_videoout_vblank_count(void) {
 }
 int lift_videoout_label_pending(uint64_t addr) {
     lift_mutex_lock(&g_vo_lock);
-    int pending=vo.open && vo.prev_index >= 0 && addr == vo.labels + 8u * (unsigned)vo.prev_index && __atomic_load_n((uint64_t *)(void *)(guest+addr),__ATOMIC_ACQUIRE) != 0;
-#ifdef LIFT_VIDEOCORE
-    if(vo.open && addr>=vo.labels && addr-vo.labels<8u*VO_BUFFERS && !((addr-vo.labels)&7u))
-        pending=pending || slot_pending[(addr-vo.labels)/8u]!=0;
-#endif
+    int pending=vo.open && vo.labels && addr>=vo.labels && addr-vo.labels<8u*VO_BUFFERS &&
+        !((addr-vo.labels)&7u) &&
+        __atomic_load_n((uint64_t *)(void *)(guest+addr),__ATOMIC_ACQUIRE)!=0;
     lift_mutex_unlock(&g_vo_lock); return pending;
 }
 
@@ -310,8 +308,10 @@ static void vo_flip_done(const LiftVcFlip *flip,int success,uint64_t ticket,uint
             vo.flip_process_time=vo_now_ns()/1000u;
             vo.flip_tsc=vo_tsc(); vo.submit_tsc=node->submit_tsc;
             vo.flip_arg=completed.arg; vo.current_buffer=index;
-            if(vo.prev_index>=0 && !slot_pending[vo.prev_index]) label_set(vo.prev_index,0);
-            if(index>=0 && !slot_pending[index]) label_set(index,0);
+            /* A later flip may wait for this signal, including on the same slot.
+             * Its queued obligation cannot retain an earlier presentation's label. */
+            if(vo.prev_index>=0) label_set(vo.prev_index,0);
+            if(index>=0) label_set(index,0);
             vo.prev_index=index;
         }
         free(node);
@@ -341,7 +341,9 @@ static uint64_t vo_flip(int32_t handle, int32_t index, int64_t arg, int eop) {
         const LiftVcFlip descriptor=node->flip;
         if(flip_tail)flip_tail->next=node;else flip_head=node;flip_tail=node;
         ++queued_flips;vo.flip_pending_num=(int32_t)queued_flips;vo.gc_queue_num=(int32_t)queued_flips;
-        if(index>=0){++slot_pending[index];label_set(index,1);}
+        /* GPU WRITE_DATA/EOP owns label arming in command order. Arming here
+         * could make this flip's preceding WAIT_REG_MEM wait for itself. */
+        if(index>=0)++slot_pending[index];
         const uint64_t frame_addr=index>=0?vo.slot_addr[index]:0;
         lift_mutex_unlock(&g_vo_lock);
         lift_sync_assert_unlocked();
