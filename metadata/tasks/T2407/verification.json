@@ -1,0 +1,54 @@
+{
+  "task": "T2407",
+  "status": "PASS_SINGLE_OBJECT_DELTA_AND_DIRECTED_BANK",
+  "commit": "e373081f787213b3fabc3fb85df5d1cc81725880",
+  "remote_hash": "e373081f787213b3fabc3fb85df5d1cc81725880",
+  "source": "c549ddc7df081aaadc3f7ca6eb78c1a918a63682450bb538408db981849e9c1f",
+  "object": "49eeb493de3da51634ea74039262c82edfb7245ba58e8e12621bd5b2b09cc61a",
+  "sites": 15,
+  "instruction_count_delta": {
+    "eor": 15,
+    "add": 30,
+    "b": 15,
+    "tbz": 15,
+    "dmb": 15,
+    "stlr": 5,
+    "ldapr": 10
+  },
+  "compile_receipt_sha256": "d8b975a0bd2272f695cc97d5cf5ab11b942fb1d06f153054ee17f77b3fffdb1a",
+  "replacement_recipe_sha256": "52a99b7d749b587f6752273b01c09e4e2e4414fb42b1c1dc69e41574c242b301",
+  "bank_sha256": "b54dda804a649edbdd236cb778ce7be5a738042f27b3c4e58bdca22bbdd6f826",
+  "space_free": {
+    "/mnt/c": 253070159872,
+    "/mnt/v": 216715755520,
+    "/": 807224291328
+  },
+  "artifacts": "out/t2407-worker-order",
+  "pcs": [
+    "0x163f036",
+    "0x163f04a",
+    "0x163f055",
+    "0x163f0c9",
+    "0x163f0da",
+    "0x163f0e5",
+    "0x163f1a6",
+    "0x163f1b2",
+    "0x163f38a",
+    "0x163f3b0",
+    "0x163f3bb",
+    "0x163f4c0",
+    "0x163f52b",
+    "0x163f553",
+    "0x163f570"
+  ],
+  "bank_summary": [
+    "PASS sites=15 states=1920 worker_handshakes=54000",
+    "PASS sites=15 states=1920 worker_handshakes=54000"
+  ],
+  "limits": [
+    "No changes to measured F4 or E1 ring witnesses",
+    "No Thor or SD run",
+    "F3 crossing behavior restored exactly, not a new global TSO policy",
+    "Inherited source-to-object gaps unchanged; final composition ISA/ELF/NRO binding pending"
+  ]
+}
