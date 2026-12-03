@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 #include "lift_calibration.h"
+#include "lift_calibration_visible.h"
 #include "lift_session.h"
 #include "lift_guest_arena.h"
 #include "cal_layout.h"
@@ -9,8 +10,12 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <time.h>
+#include <errno.h>
 static LiftCalCapture capture;
 static atomic_uint active;
+static atomic_uint visible;
+const char *lift_calibration_status_text(void){return lift_cal_visible_text(atomic_load_explicit(&visible,memory_order_acquire));}
+#define STATUS(s) do { atomic_store_explicit(&visible,(s),memory_order_release); lift_session_log_line(lift_cal_visible_text(s)); } while(0)
 static atomic_uint initialized, prior_inputs, clock_errors;
 static uint64_t origin_us;
 static FILE *output;
@@ -34,11 +39,11 @@ static int source_matches(void){
  int ok=!ferror(f)&&total==cal_layout.image_size;fclose(f);sha256ContextGetHash(&ctx,hash);return ok&&!memcmp(hash,cal_layout.image_sha,32);
 }
 static void calibration_init_impl(void){
- FILE *flag=fopen("sdmc:/me1/calibration.enable","rb");if(!flag)return;
+ FILE *flag=fopen("sdmc:/me1/calibration.enable","rb");if(!flag){STATUS(errno==ENOENT?CAL_VIS_OFF:CAL_VIS_IO);return;}
  char text[64]={0};size_t n=fread(text,1,sizeof text-1,flag);int ok=!ferror(flag);fclose(flag);
- if(!ok || n!=strlen("T2717 CALIBRATION ONLY\n") || strcmp(text,"T2717 CALIBRATION ONLY\n"))return;
- char path[512];if(!lift_session_path(path,sizeof path,"calibration.jsonl"))return;
- int fd=open(path,O_WRONLY|O_CREAT|O_EXCL,0666);if(fd<0)return;output=fdopen(fd,"w");if(!output){close(fd);return;}
+ if(!ok || n!=strlen("T2717 CALIBRATION ONLY\n") || strcmp(text,"T2717 CALIBRATION ONLY\n")){STATUS(CAL_VIS_CONFIG);return;}
+ char path[512];if(!lift_session_path(path,sizeof path,"calibration.jsonl")){STATUS(CAL_VIS_IO);return;}
+ int fd=open(path,O_WRONLY|O_CREAT|O_EXCL,0666);if(fd<0){STATUS(CAL_VIS_IO);return;}output=fdopen(fd,"w");if(!output){close(fd);STATUS(CAL_VIS_IO);return;}
  FILE *auto_cfg=fopen("sdmc:/me1/autobench.cfg","rb");int conflict=auto_cfg!=0;if(auto_cfg)fclose(auto_cfg);
  ok=!conflict && !lift_diag_enabled() && source_matches();
  unsigned prior=atomic_load(&prior_inputs);
@@ -48,6 +53,7 @@ static void calibration_init_impl(void){
  struct timespec start;
  if(clock_gettime(CLOCK_MONOTONIC,&start))ok=0;
  else origin_us=(uint64_t)start.tv_sec*1000000+(uint64_t)start.tv_nsec/1000;
+ STATUS(ok?CAL_VIS_ARMED:CAL_VIS_INIT);
  lift_cal_start(&capture,ok);atomic_store_explicit(&active,ok,memory_order_release);
  if(!ok){fputs("{\"status\":\"DISABLED_INVALID_SOURCE_OR_MODE\"}\n",output);fclose(output);output=0;}
  lift_session_log_line(ok?"CALIBRATION enabled NOT_PERFORMANCE_DATA":"CALIBRATION rejected source_or_mode");
@@ -70,6 +76,7 @@ void lift_calibration_delivered(const void *serialized,int clock_is_monotonic){
 }
 void lift_calibration_marker(unsigned marker,uint64_t ns){
  if(!atomic_exchange_explicit(&active,0,memory_order_acq_rel))return;
+ STATUS(CAL_VIS_CAPTURING);
  atomic_store(&capture.enabled,0);
  struct timespec stamp;int clock_ok=clock_gettime(CLOCK_MONOTONIC,&stamp)==0;
  uint64_t mono_us=clock_ok?(uint64_t)stamp.tv_sec*1000000+(uint64_t)stamp.tv_nsec/1000:0;
@@ -106,6 +113,7 @@ void lift_calibration_marker(unsigned marker,uint64_t ns){
  fprintf(output,"{\"typed_identity_valid\":%u,\"reason\":\"%s\",\"world\":%llu,\"world_name\":\"%s\",\"world_type\":\"%s\",\"engine\":%llu,\"engine_type\":\"%s\",\"reads\":%u,\"bytes\":%u,\"point_version\":1,\"point_found\":%u,\"package\":\"%s\",\"logical_map\":\"%s\",\"controller\":%llu,\"controller_type\":\"%s\",\"pawn\":%llu,\"pawn_type\":\"%s\",\"transform_hex\":\"%s\",\"point_signature_sha256\":\"%s\",\"point_errors\":[",w.valid,w.reason,(unsigned long long)w.world,w.world_name,w.world_type,(unsigned long long)w.engine,w.engine_type,w.reads,w.bytes,point.found,point.package,point.map,(unsigned long long)point.controller,point.controller_type,(unsigned long long)point.pawn,point.pawn_type,hex,signature);
  for(unsigned i=0;i<7;i++)fprintf(output,"%s\"%s\"",i?",":"",point.errors[i]);
  fprintf(output,"],\"save\":%llu,\"map_source\":\"typed_save_m_sMapName_not_loaded_map_proof\",\"reflected_offsets\":{\"Pawn\":%u,\"Controller\":%u,\"Location\":%u,\"Rotation\":%u},\"source_transform_validated\":false,\"scene_ready\":null}\n",(unsigned long long)point.save,point.pawn_offset,point.controller_offset,point.location_offset,point.rotation_offset);
- int io=fflush(output)||fsync(fileno(output));fclose(output);output=0;
+ int io=fflush(output)||fsync(fileno(output));int close_error=fclose(output);output=0;
+ STATUS(lift_cal_visible_result(io||close_error,stable&&!dropped&&n&&!atomic_load(&prior_inputs)&&!atomic_load(&clock_errors),clock_ok,anchors,w.valid,point.found));
  lift_session_log_line(io?"CALIBRATION receipt_io_error INVALID":"CALIBRATION captured NOT_PERFORMANCE_DATA scene_ready=unknown");
 }

@@ -290,7 +290,7 @@ void lift_overlay_present(uint64_t now) {
  }
     __atomic_store_n(&g_present_lock,0,__ATOMIC_RELEASE);
 }
-void lift_overlay_get_hud_lines(char *dst,size_t n) {
+static void overlay_hud_lines_impl(char *dst,size_t n) {
  if(!dst||!n)return;
  static uint64_t last_sample, low, frame, gpu_clock;
  static unsigned shaders, cpu, gpu, emc, clkrc;
@@ -330,6 +330,16 @@ void lift_overlay_get_hud_lines(char *dst,size_t n) {
   if(__atomic_load_n(&g_config_save_error,__ATOMIC_ACQUIRE)){used=strlen(dst);if(used<n)snprintf(dst+used,n-used,"\nERROR config no guardada; reintente cambio");}
   if(sub && __atomic_load_n(&g_resolution_error,__ATOMIC_ACQUIRE)){used=strlen(dst);if(used<n)snprintf(dst+used,n-used,"\nERROR perfil rechazado; ver log");}
  }
+}
+/* Calibration result stays visible even when the ordinary monitor is hidden.
+ * Prefix it so menu text/truncation cannot conceal a failed capture. */
+extern const char *lift_calibration_status_text(void);
+void lift_overlay_get_hud_lines(char *dst,size_t n) {
+ if(!dst||!n)return;
+ const char *status=lift_calibration_status_text();
+ size_t used=0;
+ if(*status){int count=snprintf(dst,n,"%s\n",status);if(count<0)return;used=(size_t)count;if(used>=n)return;}
+ overlay_hud_lines_impl(dst+used,n-used);
 }
 void lift_overlay_sample_system(void) {
  static uint64_t last; uint64_t now=runtime_now(); if(last && now-last<1000000000ull)return;last=now;
