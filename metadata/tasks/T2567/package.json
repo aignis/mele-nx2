@@ -1,7 +1,7 @@
 {
   "task": "T2567",
   "composition_task": "T2566",
-  "status": "WAITING_UNIQUE_REVIEW_AND_ISA",
+  "status": "WAITING_UNIQUE_REVIEW",
   "source_commit": "c930bb34f6e98708fb47ff80181d580572265ad9",
   "candidate": {
     "local": "V:\\masseffect\\me1-sw2\\out\\t2567-final-owners\\F4-22-owners-ME1.nro",
@@ -15,8 +15,14 @@
     "required": "Exact final hashes and T2567 aggregate telemetry delta"
   },
   "isa": {
+    "status": "PASS_INCREMENTAL_ISA_ONLY",
     "path": "out/t2567-final-owners-isa/receipt.json",
-    "status": "PENDING"
+    "sha256": "1ae4a47d96dd4eaca7b60d46bfd0cbd58cd66bb73a305c46613c811cba357e46",
+    "members": 2,
+    "raw_words": 81606,
+    "forbidden": 0,
+    "observed_sme_sve": 0,
+    "new_veneers": 0
   },
   "preserve": [
     "F4-ME1.nro",

@@ -1,0 +1,101 @@
+{
+  "receipt": "V:\\masseffect\\me1-sw2\\out\\t2567-final-owners-isa\\receipt.json",
+  "receipt_sha256": "1ae4a47d96dd4eaca7b60d46bfd0cbd58cd66bb73a305c46613c811cba357e46",
+  "result": {
+    "task": "T2567",
+    "status": "PASS_INCREMENTAL_ISA_ONLY",
+    "members": {
+      "backend.cpp.o": {
+        "task": "T2567",
+        "status": "PASS_INCREMENTAL_ISA_ONLY",
+        "candidate": {
+          "switch.elf": "be7f87263451aef03485addbecd8323ba01eea05cd37aa3d038bb4f051da7035",
+          "switch-nx2.elf": "eb903d0936f00928ecdc83404c9fbad73844ffc0724c41d4c250930e8433547b",
+          "switch.map": "01a6927a3aee021ec24167a532fc2b8994ac2daeac59eac04eb71778c9841e0c",
+          "F4-22-owners-ME1.nro": "49cdbc7fb10a5e8cdf01dd3575d76399827ccb908e1bf34ed82681d6a9b3cd20"
+        },
+        "object_sha256": "c756a8a51465b1be1cb183c8447c649820887d5cefa88df413908cdc930a5497",
+        "archive_sha256": "73d9bc1a1a184c3d915bb0b60e3c2ffc36482e0666dca3b847e8e114bde7ffc2",
+        "inherited_LOAD_inputs": 552,
+        "preserved_selected_inputs": 536,
+        "archive_members_preserved": 185,
+        "raw_backend_words": 43060,
+        "linked_backend_words": 43060,
+        "linked_spans": 271,
+        "linked_backend_bytes": 171928,
+        "forbidden": 0,
+        "observed_sme_sve": 0,
+        "new_veneers": 0,
+        "evidence": {
+          "object-structure.json": "5d4c846281d0db3ac83a88932687bf0151cd04af5145cbe4202ccc615b9e66cb",
+          "backend-isa.json": "930f8e37b7ebb71e1a48d21ccf2905df7a3ec0bf93f86450042ac3ade28c49e0",
+          "archive-members.json": "e196c0e3ae79c7982c41cc7d9093e08c0b90289b5de03bfb23497581c2669e4c",
+          "inherited-inputs.json": "6807b22883e244df0f9ac988dc5412d4ab8bfe003b6e446c2f8c55315d9ea274",
+          "backend-linked-isa.json": "cfc4dd8e61516faed1c79a70268cfa8361d5b4cf6a3ffbb9534e7f9394dbe856",
+          "backend-final-binding.json": "1d1e3cf41632939334c3ede8881fc4bb91080ef04c5848ef004e0153eb548f62",
+          "verification-adapter.json": "42d861257c395ce23ffcb1048cddc49f52dcabb5fa5ecd31c633b16c62ad9052",
+          "config.json": "10ae45d8e685791f74234ddd8c85a973db58392d55c80e7ba6b9e865c111db05",
+          "dispatch-tls.json": "431c97a4e36664de0069dc21fb3c7825aab21c5180ef3a4054d51ab048d0c2e3",
+          "guards.json": "e21be24de412c18447a1575be9e045aac0c42648bd491600d85aff526811e802",
+          "nro-elf-binding.json": "453b52cd9c2c156f9859b17a21c1359bae8197b8446fbd65aee1775afad30f75",
+          "segment-coverage.json": "9c5b68e8fceee027102d4b40bd7e7874c5b04ccf51d50226038d48417a37063f",
+          "libgcc-final.json": "d04571b6fcd01919b74b48e70eba1859cf4a8d0788284027392c86abd2cf60b3"
+        },
+        "limits": [
+          "ISA only; no repeated correctness review",
+          "No QEMU/Thor/physical/performance acceptance",
+          "Inherited instructions reuse exact F4 input hashes; known F4 guarded libgcc exclusions preserved",
+          "Final backend instruction scan covers linker relaxation; not relocation target semantic review"
+        ],
+        "utc": "2026-12-03T14:29:51.043290+00:00"
+      },
+      "src__video_core__amdgpu__liverpool.cpp.o": {
+        "task": "T2567",
+        "status": "PASS_INCREMENTAL_ISA_ONLY",
+        "candidate": {
+          "switch.elf": "be7f87263451aef03485addbecd8323ba01eea05cd37aa3d038bb4f051da7035",
+          "switch-nx2.elf": "eb903d0936f00928ecdc83404c9fbad73844ffc0724c41d4c250930e8433547b",
+          "switch.map": "01a6927a3aee021ec24167a532fc2b8994ac2daeac59eac04eb71778c9841e0c",
+          "F4-22-owners-ME1.nro": "49cdbc7fb10a5e8cdf01dd3575d76399827ccb908e1bf34ed82681d6a9b3cd20"
+        },
+        "object_sha256": "562dde89ca03bde481b2bd6d4cd0d435f654f34773a0f49e5d3ae55dd72c1b0b",
+        "archive_sha256": "73d9bc1a1a184c3d915bb0b60e3c2ffc36482e0666dca3b847e8e114bde7ffc2",
+        "inherited_LOAD_inputs": 552,
+        "preserved_selected_inputs": 536,
+        "archive_members_preserved": 185,
+        "raw_backend_words": 38546,
+        "linked_backend_words": 38546,
+        "linked_spans": 71,
+        "linked_backend_bytes": 42324,
+        "forbidden": 0,
+        "observed_sme_sve": 0,
+        "new_veneers": 0,
+        "evidence": {
+          "object-structure.json": "65327948d64b64c27b993943c0661caeae9b334902cba2435d9e8f9bd54d334c",
+          "backend-isa.json": "e9dc411a4858ae52223900a761ed24e2963cb1551cda0abd2133a707c68f0d2d",
+          "archive-members.json": "e196c0e3ae79c7982c41cc7d9093e08c0b90289b5de03bfb23497581c2669e4c",
+          "inherited-inputs.json": "6807b22883e244df0f9ac988dc5412d4ab8bfe003b6e446c2f8c55315d9ea274",
+          "backend-linked-isa.json": "a9b6e062e1a4349c54092112d05ec14553b8024400d61d154f84b288adef23c2",
+          "backend-final-binding.json": "834365f4616cc58c4f52f905b556c8975af6ad05194d05780fe9986a078eb628",
+          "verification-adapter.json": "42d861257c395ce23ffcb1048cddc49f52dcabb5fa5ecd31c633b16c62ad9052",
+          "config.json": "672f78b561331da12d688d8495f8131204aa1334e8d05eded05be71e57eff852",
+          "dispatch-tls.json": "431c97a4e36664de0069dc21fb3c7825aab21c5180ef3a4054d51ab048d0c2e3",
+          "guards.json": "e21be24de412c18447a1575be9e045aac0c42648bd491600d85aff526811e802",
+          "nro-elf-binding.json": "453b52cd9c2c156f9859b17a21c1359bae8197b8446fbd65aee1775afad30f75",
+          "segment-coverage.json": "9c5b68e8fceee027102d4b40bd7e7874c5b04ccf51d50226038d48417a37063f",
+          "libgcc-final.json": "d04571b6fcd01919b74b48e70eba1859cf4a8d0788284027392c86abd2cf60b3"
+        },
+        "limits": [
+          "ISA only; no repeated correctness review",
+          "No QEMU/Thor/physical/performance acceptance",
+          "Inherited instructions reuse exact F4 input hashes; known F4 guarded libgcc exclusions preserved",
+          "Final backend instruction scan covers linker relaxation; not relocation target semantic review"
+        ],
+        "utc": "2026-12-03T14:30:50.894143+00:00"
+      }
+    },
+    "forbidden": 0,
+    "observed_sme_sve": 0,
+    "new_veneers": 0
+  }
+}
