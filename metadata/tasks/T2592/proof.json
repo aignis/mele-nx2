@@ -1,0 +1,161 @@
+{
+  "task": "T2592",
+  "status": "CANDIDATE_TESTED_NOT_MEASURED",
+  "implementation_commit": "1327ce31232a0732fcbafe3d5c27363252d86aa6",
+  "verified_commit": "9b7c38c4d50fd546d9d56e03c57c23b4e416800e",
+  "base": "78bccea1a44dcc4dace7dab085b6bc7b8483690f",
+  "tests": {
+    "native-libm": "EXACT operations=57 cases=3648 comparisons=7296\n7732 checks, 0 failures\nRESULT: PASS\n",
+    "qemu-libm": "EXACT operations=57 cases=3648 comparisons=7296\n7732 checks, 0 failures\nRESULT: PASS\n",
+    "qemu-cache-off": "=0xdead00 rdi=0x1000 rsi=0x2000 rdx=0x0 -> 0x0\nHOST_HLE_CALL expf nid=? site=0xdead00 rdi=0x1000 rsi=0x2000 rdx=0x0 -> 0x0\nHOST_HLE_CALL expf nid=? site=0xdead00 rdi=0x1000 rsi=0x2000 rdx=0x0 -> 0x0\nHOST_HLE_CALL log nid=? site=0xdead00 rdi=0x1000 rsi=0x2000 rdx=0x0 -> 0x0\nHOST_HLE_CALL log nid=? site=0xdead00 rdi=0x1000 rsi=0x2000 rdx=0x0 -> 0x0\nHOST_HLE_CALL log nid=? site=0xdead00 rdi=0x1000 rsi=0x2000 rdx=0x0 -> 0x0\nHOST_HLE_CALL logf nid=? site=0xdead00 rdi=0x1000 rsi=0x2000 rdx=0x0 -> 0x0\nHOST_HLE_CALL logf nid=? site=0xdead00 rdi=0x1000 rsi=0x2000 rdx=0x0 -> 0x0\nHOST_HLE_CALL logf nid=? site=0xdead00 rdi=0x1000 rsi=0x2000 rdx=0x0 -> 0x0\nPASS nested real dispatcher FP result preserved across colliding cache replacement\nPASS UNKNOWN and nonmath fallback; unchanged lock classification\nPASS real host_shim_hit/cache/body: 184 exact pairs; cold/hot/collision/changed shim; no math locks\n",
+    "qemu-cache-on": "=0xdead00 rdi=0x1000 rsi=0x2000 rdx=0x0 -> 0x0\nHOST_HLE_CALL expf nid=? site=0xdead00 rdi=0x1000 rsi=0x2000 rdx=0x0 -> 0x0\nHOST_HLE_CALL expf nid=? site=0xdead00 rdi=0x1000 rsi=0x2000 rdx=0x0 -> 0x0\nHOST_HLE_CALL log nid=? site=0xdead00 rdi=0x1000 rsi=0x2000 rdx=0x0 -> 0x0\nHOST_HLE_CALL log nid=? site=0xdead00 rdi=0x1000 rsi=0x2000 rdx=0x0 -> 0x0\nHOST_HLE_CALL log nid=? site=0xdead00 rdi=0x1000 rsi=0x2000 rdx=0x0 -> 0x0\nHOST_HLE_CALL logf nid=? site=0xdead00 rdi=0x1000 rsi=0x2000 rdx=0x0 -> 0x0\nHOST_HLE_CALL logf nid=? site=0xdead00 rdi=0x1000 rsi=0x2000 rdx=0x0 -> 0x0\nHOST_HLE_CALL logf nid=? site=0xdead00 rdi=0x1000 rsi=0x2000 rdx=0x0 -> 0x0\nPASS nested real dispatcher FP result preserved across colliding cache replacement\nPASS UNKNOWN and nonmath fallback; unchanged lock classification\nPASS real host_shim_hit/cache/body: 184 exact pairs; cold/hot/collision/changed shim; no math locks\n"
+  },
+  "reentry": [
+    {
+      "name": "positive",
+      "rc": 0,
+      "expected": 0,
+      "exe_sha256": "61d367ad633d2a89ac59a5879cc0cc29033ebd1e66be84b8835d267c92a9cc91",
+      "stdout": "HOST_HLE_CALL leaf nid=? site=0x20001000 rdi=0x3333 rsi=0x0 rdx=0x0 -> 0x0\nHOST_HLE_CALL inner nid=? site=0x10001000 rdi=0x2222 rsi=0x0 rdx=0x0 -> 0x6543\nHOST_HLE_CALL outer nid=? site=0x1000 rdi=0x4418331822181118 rsi=0x4417331722171117 rdx=0x4416331622161116 -> 0x123456789abcdef0\nHOST_HLE_CALL leaf nid=? site=0x20001000 rdi=0x3333 rsi=0x0 rdx=0x0 -> 0x0\nHOST_HLE_CALL inner nid=? site=0x10001000 rdi=0x2222 rsi=0x0 rdx=0x0 -> 0x6543\nHOST_HLE_CALL outer nid=? site=0x1000 rdi=0x4418331822181118 rsi=0x4417331722171117 rdx=0x4416331622161116 -> 0x123456789abcdef0\nREENTRY crossings=6 depth=3 skipped_hle=4 failures=0\n"
+    },
+    {
+      "name": "negative-legacy-mailbox",
+      "rc": 1,
+      "expected": 1,
+      "exe_sha256": "7fd05c7f5b4a77551b0618551da51a63409c92f3abfdbc3fff6f616361657035",
+      "stdout": "FAIL_FRAME_ALIAS depth=2\nFAIL_FRAME_ALIAS depth=3\nFAIL_FRAME_ALIAS depth=3\nHOST_HLE_CALL leaf nid=? site=0x20001000 rdi=0x3333 rsi=0x0 rdx=0x0 -> 0x0\nFAIL_ARGUMENT_OVERWRITE depth=2\nFAIL_FP_RETURN_ALIAS depth=2\nHOST_HLE_CALL inner nid=? site=0x10001000 rdi=0x3333 rsi=0x0 rdx=0x0 -> 0x6543\nFAIL_ARGUMENT_OVERWRITE depth=1\nFAIL_FP_RETURN_ALIAS depth=1\nHOST_HLE_CALL outer nid=? site=0x1000 rdi=0x3333 rsi=0x0 rdx=0x0 -> 0x123456789abcdef0\nFAIL_ABI2_REGISTERS depth=0\nFAIL_FRAME_ALIAS depth=2\nFAIL_FRAME_ALIAS depth=3\nFAIL_FRAME_ALIAS depth=3\nHOST_HLE_CALL leaf nid=? site=0x20001000 rdi=0x3333 rsi=0x0 rdx=0x0 -> 0x0\nFAIL_ARGUMENT_OVERWRITE depth=2\nFAIL_FP_RETURN_ALIAS depth=2\nHOST_HLE_CALL inner nid=? site=0x10001000 rdi=0x3333 rsi=0x0 rdx=0x0 -> 0x6543\nFAIL_ARGUMENT_OVERWRITE depth=1\nFAIL_FP_RETURN_ALIAS depth=1\nHOST_HLE_CALL outer nid=? site=0x1000 rdi=0x3333 rsi=0x0 rdx=0x0 -> 0x123456789abcdef0\nFAIL_ABI2_REGISTERS depth=0\nREENTRY crossings=6 depth=3 skipped_hle=4 failures=16\n"
+    },
+    {
+      "name": "negative-saved-entry-context",
+      "rc": 1,
+      "expected": 1,
+      "exe_sha256": "f4f9fedc2f1808e9c77f002a2b8275687f97dbb15f58329f14528536161a4cd3",
+      "stdout": "HOST_HLE_CALL leaf nid=? site=0x20001000 rdi=0x3333 rsi=0x0 rdx=0x0 -> 0x0\nHOST_HLE_CALL inner nid=? site=0x10001000 rdi=0x2222 rsi=0x0 rdx=0x0 -> 0x6543\nHOST_HLE_CALL outer nid=? site=0x1000 rdi=0x4418331822181118 rsi=0x4417331722171117 rdx=0x4416331622161116 -> 0x123456789abcdef0\nFAIL_ABI2_PF_AF_DF depth=0\nHOST_HLE_CALL leaf nid=? site=0x20001000 rdi=0x3333 rsi=0x0 rdx=0x0 -> 0x0\nHOST_HLE_CALL inner nid=? site=0x10001000 rdi=0x2222 rsi=0x0 rdx=0x0 -> 0x6543\nHOST_HLE_CALL outer nid=? site=0x1000 rdi=0x4418331822181118 rsi=0x4417331722171117 rdx=0x4416331622161116 -> 0x123456789abcdef0\nREENTRY crossings=6 depth=3 skipped_hle=4 failures=1\n"
+    }
+  ],
+  "source_identity_sha256": "67e12265116332371a1a7f478ee62ba4647759b8dc86d0069b2e9896b787aaf4",
+  "verification_receipt": {
+    "path": "out/t2592-07/receipt.json",
+    "sha256": "5dea7a0bd7ffc8916daae3e8ff60565b35e93c06077bab4c9401d2200ea1763a"
+  },
+  "artifacts": {
+    "out\\t2592-thor-01\\thor.elf": {
+      "sha256": "7a8dacd62e526a9ea51b95b0f6fe5ab1981dfb465adab15ed7c627317903276c",
+      "bytes": 168353344
+    },
+    "out\\t2592-thor-01\\thor.map": {
+      "sha256": "fdd806e4c58cd7075cff05e34252ff995879dc852fbca50d53094fa6ecacf7a2",
+      "bytes": 6901254
+    },
+    "out\\t2592-thor-01\\sw_libc_shims.o": {
+      "sha256": "730ee9ebafc1b8854a71e1a34bbf0bb341af63782e39457c43b8cfd78f1cecbf",
+      "bytes": 633704
+    },
+    "out\\t2592-thor-01\\sw_libm_shims.o": {
+      "sha256": "980ae3d81a810b0795f27aedccee3781e6d3bc42be074ddc408c2176b58993c0",
+      "bytes": 168352
+    },
+    "out\\t2592-thor-01\\thor-manifest.json": {
+      "sha256": "15098cc44b5d87fb69ef6f559b146ab40b1d3be05d19523e2712f97bb96141e0",
+      "bytes": 425031
+    },
+    "out\\t2592-thor-01\\symbols.json": {
+      "sha256": "cdfe49a919c8f56d3f62bc609f97deee9cce824592ddc66247118d38733ede6d",
+      "bytes": 109
+    }
+  },
+  "off": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t2438-f4-thor/thor.elf",
+    "sha256": "260954b74f439c667b74bc3c4f3096e529dc84b757eb9f88bd569985c57a0cf2"
+  },
+  "preservation": {
+    "commit": "1327ce31232a0732fcbafe3d5c27363252d86aa6",
+    "base": "78bccea1a44dcc4dace7dab085b6bc7b8483690f",
+    "kernels": "byte-identical",
+    "math_bodies": "byte-identical after selector-only normalization",
+    "shim": "byte-identical after reverting math call and UNKNOWN resolver line",
+    "old_ids": "0..462 preserved",
+    "appended_ids": {
+      "463": "sin",
+      "464": "sinf",
+      "465": "cos",
+      "466": "cosf",
+      "467": "tan",
+      "468": "tanf",
+      "469": "asin",
+      "470": "asinf",
+      "471": "acos",
+      "472": "acosf",
+      "473": "atan",
+      "474": "atanf",
+      "475": "exp",
+      "476": "expf",
+      "477": "log",
+      "478": "logf",
+      "479": "log10",
+      "480": "log10f",
+      "481": "sqrt",
+      "482": "sqrtf",
+      "483": "floor",
+      "484": "floorf",
+      "485": "round",
+      "486": "roundf",
+      "487": "trunc",
+      "488": "truncf",
+      "489": "atan2",
+      "490": "atan2f",
+      "491": "pow",
+      "492": "powf",
+      "493": "fmod",
+      "494": "fmodf",
+      "495": "exp2f",
+      "496": "exp2",
+      "497": "ceil",
+      "498": "ceilf",
+      "499": "fabs",
+      "500": "fabsf",
+      "501": "ldexp",
+      "502": "ldexpf",
+      "503": "frexp",
+      "504": "frexpf",
+      "505": "modf",
+      "506": "modff",
+      "507": "sincos",
+      "508": "sincosf",
+      "509": "__isnanf",
+      "510": "__isfinitef",
+      "511": "__isnan",
+      "512": "__isfinite",
+      "513": "atof",
+      "514": "strtod",
+      "515": "wcstod",
+      "516": "strtof",
+      "517": "abs",
+      "518": "labs",
+      "519": "llabs"
+    },
+    "f4_math_effective_source": {
+      "commit": "9939926b",
+      "path": "scripts/t1931/frozen/tmp/me1-build/t1931/providers/sw_libm_shims.c",
+      "sha256": "1d05f6e1a952de546e3f5086e68bf231b5a4125b682f59131e122b619eeca61d",
+      "baseline_equals_frozen_after_existing_guest_pointer_adaptation": true
+    }
+  },
+  "limits": [
+    "No Thor workload, NRO, FTP or performance claim.",
+    "8 alternating OFF/ON pairs of60s in same typed Normandy/settings planned; record observable clocks/thermals and median/SD/MAD/range of SubmitFlip/s and main CPU. No gain unless beyond dispersion.",
+    "Exact math vectors cover57 imports,3648 cases/7296 comparisons per environment; bounded1024-byte guest window with null/boundary pointers. Not exhaustive inputs or newly guaranteed undefined domains.",
+    "Real body/resolver/cache tested separately from the bridge ABI bank. Outer/inner services in ABI bank are synthetic; leaf math by ID, bridge, callback, context and extracted F4 quota/depth bodies are real.",
+    "Reentry uses effective F4 context source frozen in9939926b and cooperative quota guard; native preemptive execution/concurrency is outside this bank.",
+    "Inherited F4 objects retained by hash; historical provenance gaps remain.",
+    "Temporary compilation internals may live in WSL; all deliverables, prepared sources, transformations, logs and receipts are persistent in out/."
+  ],
+  "reproduce": [
+    "wsl -d Ubuntu -- python3 scripts/t2592/verify.py --commit 9b7c38c4d50fd546d9d56e03c57c23b4e416800e --out /mnt/v/masseffect/me1-sw2/out/<fresh-test>",
+    "wsl -d Ubuntu -- python3 scripts/t2592/compose_thor.py --commit 1327ce31232a0732fcbafe3d5c27363252d86aa6 --verified /mnt/v/masseffect/me1-sw2/out/<fresh-test> --out /mnt/v/masseffect/me1-sw2/out/<fresh-thor> --build"
+  ],
+  "space_free": {
+    "C:/": 273013633024,
+    "V:/": 191830949888
+  }
+}
