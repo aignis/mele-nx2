@@ -1,0 +1,55 @@
+{
+  "status": "PASS_R1_ARM64_QEMU",
+  "commands": [
+    {
+      "command": [
+        "clang++-19",
+        "--target=aarch64-linux-gnu",
+        "-std=c++23",
+        "-O1",
+        "-nostdinc++",
+        "-isystem",
+        "/mnt/v/masseffect/me1-sw2/out/t2611/cross/extracted/usr/aarch64-linux-gnu/include/c++/13",
+        "-isystem",
+        "/mnt/v/masseffect/me1-sw2/out/t2611/cross/extracted/usr/aarch64-linux-gnu/include/c++/13/aarch64-linux-gnu",
+        "-isystem",
+        "/usr/aarch64-linux-gnu/include",
+        "-I/mnt/v/masseffect/me1-sw2/out/t2611/tests",
+        "-I/mnt/v/masseffect/me1-sw2/out/t2611/work/source/renderer/base133/base",
+        "-c",
+        "/mnt/v/masseffect/me1-sw2/out/t2611/tests/arm.cpp",
+        "-o",
+        "/mnt/v/masseffect/me1-sw2/out/t2611/tests/arm.o"
+      ],
+      "returncode": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "/mnt/v/masseffect/me1-sw2/out/t2611/tests/arm.o",
+        "/usr/aarch64-linux-gnu/lib/libstdc++.so.6",
+        "-lm",
+        "-o",
+        "/mnt/v/masseffect/me1-sw2/out/t2611/tests/arm"
+      ],
+      "returncode": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "qemu-aarch64-static",
+        "-L",
+        "/usr/aarch64-linux-gnu",
+        "/mnt/v/masseffect/me1-sw2/out/t2611/tests/arm"
+      ],
+      "returncode": 0,
+      "output": "PASS stable addresses, 200000 model operations, GC unlink/destruction, reuse, bool stop, lifetime; 12403 checks\n"
+    }
+  ],
+  "source_commit": "32bd8a09",
+  "source_sha256": "f2d1f30e9c05c2bdd2ded736233c431990c276e55a0c91deda3dd240fcc36582",
+  "limits": [
+    "Real pool/LRU headers with assertion overlay; no Vulkan device."
+  ]
+}

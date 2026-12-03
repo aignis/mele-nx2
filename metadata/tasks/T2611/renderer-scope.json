@@ -1,0 +1,18 @@
+{
+  "base": "506238816c9fae32768354fa0b1a5591f562cff0",
+  "candidate": "32bd8a0950238d146bf344ad5e1a2373ddb5c302",
+  "changed": [
+    "renderer/base133/base/common/intrusive_lru_cache.h",
+    "renderer/base133/base/common/stable_slot_vector.h",
+    "renderer/base133/base/video_core/renderer_vulkan/vk_rasterizer.h",
+    "renderer/base133/base/video_core/texture_cache/image.h",
+    "renderer/base133/base/video_core/texture_cache/sampler.h",
+    "renderer/base133/base/video_core/texture_cache/texture_cache.h",
+    "renderer/base133/layers/01/texture_cache.cpp",
+    "renderer/base133/layers/01/vk_rasterizer.cpp"
+  ],
+  "only_new_instrumentation": "R1_POOLS log at gc_tick 0 and every 256 GC calls: current/peak/limits and allocated byte counts, each pool sampled under existing lock.",
+  "limits": [
+    "Pool samples are sequential, not an atomic joint snapshot. Occupancy counters are logged to stderr; physical result pending."
+  ]
+}

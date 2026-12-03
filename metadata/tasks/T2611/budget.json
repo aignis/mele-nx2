@@ -1,0 +1,31 @@
+{
+  "status": "TARGET_ABI_BUDGET",
+  "source_commit": "32bd8a0950238d146bf344ad5e1a2373ddb5c302",
+  "pools": [
+    {
+      "pool": "image",
+      "slots": 16384,
+      "element_bytes": 768,
+      "backing_bytes": 12582912,
+      "metadata_requested_bytes": 67584,
+      "control_bytes": 80,
+      "maximum_requested_bytes": 12650576
+    },
+    {
+      "pool": "sampler",
+      "slots": 65535,
+      "element_bytes": 80,
+      "backing_bytes": 6291456,
+      "metadata_requested_bytes": 270332,
+      "control_bytes": 80,
+      "maximum_requested_bytes": 6561868
+    }
+  ],
+  "combined_maximum_requested_bytes": 19212444,
+  "idle_pool_control_bytes": 160,
+  "idle_dynamic_requested_bytes": 0,
+  "allocation": "Backing and both metadata vectors allocated only on first Insert. Fixed reserve sizes prevent later growth; libstdc++ reserve requests exact element count.",
+  "limits": [
+    "Allocator rounding/headers/fragmentation excluded; not measured physical peak. Sampler hash map and image payloads not part of slot-pool budget."
+  ]
+}
