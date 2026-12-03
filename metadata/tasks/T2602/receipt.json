@@ -1,0 +1,72 @@
+{
+  "task": "T2602 resumes T2579",
+  "status": "PARTIAL_NEEDS_DRIVER_RECOMPOSITION",
+  "utc": "2026-12-03T15:31:29.575430+00:00",
+  "driver_commit": "68c926c2a31b6cf05e7c10df814d878ef84247cf",
+  "driver_remote_verified": "68c926c2a31b6cf05e7c10df814d878ef84247cf",
+  "four_compilations": "PASS recovered without recompilation; all four object hashes verified",
+  "equivalence": "PASS recovered 232260 cases including zero with no callbacks or barrier",
+  "instruction_check": "candidate objects contain cvac and civac",
+  "va_t1370": "all allocator, owner and VA sources unchanged from a904c24",
+  "library_candidate": null,
+  "physical_metrics": null,
+  "files": {
+    "equivalence.json": {
+      "sha256": "3ce78898a39b6a829fdb57c4a967b4e4bb6b4b9ad93efdfdc0ba7034c486d11c",
+      "bytes": 215
+    },
+    "reference-nvkmd_nvgpu_native_mem.c.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "reference-nvkmd_nvgpu_native_mem.c.o": {
+      "sha256": "fefb2247239db356173ea087679000afce77abf3e2b34f11019cc29041f62c0c",
+      "bytes": 9304
+    },
+    "reference-nvkmd_nvgpu_native_host_mem.c.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "reference-nvkmd_nvgpu_native_host_mem.c.o": {
+      "sha256": "32daaaf4dc5f9287ae7e52e03c2063425a7623f7509a0daf1583d781a1d34bed",
+      "bytes": 9616
+    },
+    "candidate-nvkmd_nvgpu_native_mem.c.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "candidate-nvkmd_nvgpu_native_mem.c.o": {
+      "sha256": "0f5519951e0a60a3f7240743c84d21554f8df22d2bbe220ddd4f6f6347f17ba6",
+      "bytes": 9680
+    },
+    "candidate-nvkmd_nvgpu_native_host_mem.c.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "candidate-nvkmd_nvgpu_native_host_mem.c.o": {
+      "sha256": "be02e18b52d183270442f6e547e4fd6425ff04d2c6218a57cb6156dcc33cb164",
+      "bytes": 9984
+    },
+    "compile.json": {
+      "sha256": "d75d1f1c6f08e091b50cf236b7460c69897c7c661b5fd13221bef58f324dc7d6",
+      "bytes": 329399
+    },
+    "v1.patch": {
+      "sha256": "338f2951af0ce44e32cc0ebe54bde5d356de31f6d887666ff66d8f5c9e0e3cad",
+      "bytes": 5628
+    },
+    "driver.bundle": {
+      "sha256": "992c4eec2e03b5a26fc902e06c74f3f280d98c976b36ba99f266ea6f1a12e407",
+      "bytes": 25279
+    },
+    "compose-recipe.json": {
+      "sha256": "c43075a3b20e7eac5947ec462b4d5b7e293038a44c8c240a524110db43214cd4",
+      "bytes": 1651
+    },
+    "t2579-v1-inputs.tar.gz": {
+      "sha256": "3d9c3e89faa623a02b0d88a44effb103ff6007902b09b4165f1b73a87f4b4a5e",
+      "bytes": 104678
+    }
+  },
+  "next_step": "Authorize complete driver regeneration, estimated 5-10 min and <1 GiB temporary, because baseline intermediates are missing; preserve four completed compilations."
+}
