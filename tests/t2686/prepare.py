@@ -46,7 +46,7 @@ if not (O/'identity.json').exists():
  for name in names:
   blob=subprocess.check_output(['git','show',commit+':'+name],cwd=W,stderr=subprocess.DEVNULL)
   path=W/name
-  assert path.read_text()==blob.decode().replace('\r\n','\n') if path.suffix not in ['.gz'] else path.read_bytes()==blob,name
+  assert path.read_bytes().replace(b'\r\n',b'\n')==blob.replace(b'\r\n',b'\n'),name
   path.write_bytes(blob)
   sources.append(dict(path=name,sha256=hashlib.sha256(blob).hexdigest()))
  (O/'identity.json').write_text(json.dumps(dict(commit=commit,sources=sources),indent=2))
