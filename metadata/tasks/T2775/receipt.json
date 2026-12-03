@@ -1203,14 +1203,20 @@
       "Verify final NRO SHA b9bfef7e0ce0d30be037f290450b5911a5b5fc0d1b57e7b7de0dea6f0a5dd277 and SIZE122699832",
       "Preserve exact prior /switch/me1-r0v3.cfg bytes and existence, plus diagnostic/settings state",
       "Only after T2774 approval: activate /switch/me1-r0v3.cfg exact ASCII 1+LF (31 0a), no BOM",
-      "Run CP candidate with calibration.enable/autobench inactive; first HUD status then closed-prefix or explicit error",
+      "Run CP candidate; calibration.enable may coexist; first HUD status then closed-prefix or explicit error",
       "Preserve normal session CP partial capture and logs; prefix closure is not Owners reproduction or Vulkan replay"
     ],
     "restoration_steps": [
       "E4 archives temporary marker with RNFR/RNTO; restores exact prior bytes/path/existence without deletion",
       "Restore prior diagnostic/settings state and accepted control NRO; verify SIZE/hash when available",
       "If original marker absent, leave active marker absent and preserve temporary one in archive"
-    ]
+    ],
+    "marker_coexistence": {
+      "allowed": true,
+      "evidence": "out/t2778/receipt.json",
+      "sha256": "2a06d6ad3534ab15eb88d8fe619cd99f238c83b7b681c34bfa6018e9bd56088e",
+      "reason": "Both marker files may coexist. Each independent NRO reads only its own diagnostic marker; no intermediate mutual exclusion/restoration required. Calibration still rejects existing autobench.cfg; preserve that independent condition."
+    }
   },
   "limits": [
     "CP diagnostic only, never Owners reproduction or Vulkan replay",

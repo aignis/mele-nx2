@@ -1,0 +1,68 @@
+{
+  "task": "T2778",
+  "status": "PASS_INDEPENDENT_MARKER_READERS",
+  "scope": "Point check of final NRO/ELF/object bytes, exact producer sources and conserved maps; no bank or repeated full review",
+  "candidates": [
+    {
+      "candidate": "CP",
+      "source": "cfaca00b:runtime/switch/source/t2736/capture.cpp",
+      "source_sha256": "b25f2dbf325380406d57b0701f3cb694be1357e4ee6a5a73943b2d02bcd66049",
+      "own_marker": "sdmc:/switch/me1-r0v3.cfg",
+      "ignored_other_marker": "calibration.enable",
+      "files": [
+        {
+          "path": "V:\\masseffect\\me1-sw2\\out\\t2760-final\\T2760-CP-visible.nro",
+          "sha256": "b9bfef7e0ce0d30be037f290450b5911a5b5fc0d1b57e7b7de0dea6f0a5dd277",
+          "own_marker_present": true,
+          "other_marker_absent": true
+        },
+        {
+          "path": "V:\\masseffect\\me1-sw2\\out\\t2760-final\\switch-nx2.elf",
+          "sha256": "5a4247205a2b9cb3640ad5bf7c773cc5ad6b510272d3a0dbd53b90cbb7c3ca65",
+          "own_marker_present": true,
+          "other_marker_absent": true
+        },
+        {
+          "path": "V:\\masseffect\\me1-sw2\\out\\t2760-final\\inputs\\r0v3_capture.o",
+          "sha256": "77e7eada4978ef02f767acc79cb6a59a8c76d9e022b7e0d8bda7737b5b715c90",
+          "own_marker_present": true,
+          "other_marker_absent": true
+        }
+      ],
+      "map_sha256": "2d3894a8d64fc8b9fb2f90dc804ae7236a1167cdf38d870a6c2f5faba735307b",
+      "reader_object_selected": true
+    },
+    {
+      "candidate": "calibration",
+      "source": "60dce681:runtime/switch/source/lift_calibration_switch.c",
+      "source_sha256": "a70f14af7250dba21508947289a296f2c4dea5c43bee35dfd7c86bbd0736eb8a",
+      "own_marker": "sdmc:/me1/calibration.enable",
+      "ignored_other_marker": "me1-r0v3.cfg",
+      "files": [
+        {
+          "path": "V:\\masseffect\\me1-sw2\\out\\t2766\\T2766-calibration-visible.nro",
+          "sha256": "fc046f06a57674f2e85a4d8e33879870cc204117433b0b86128865b3f4da585f",
+          "own_marker_present": true,
+          "other_marker_absent": true
+        },
+        {
+          "path": "V:\\masseffect\\me1-sw2\\out\\t2766\\switch-nx2.elf",
+          "sha256": "c2cebbf4a5074073f0504e66d19c68e66b7d70f868f6145677ea7ddab6dfbfd5",
+          "own_marker_present": true,
+          "other_marker_absent": true
+        },
+        {
+          "path": "V:\\masseffect\\me1-sw2\\out\\t2766\\inputs\\lift_calibration_switch.o",
+          "sha256": "6d10fff7eb4a3829370d82b1ab548c0aae7b926c68f0efa03d2edc598e176a8a",
+          "own_marker_present": true,
+          "other_marker_absent": true
+        }
+      ],
+      "map_sha256": "0b8dc1d53810c219491d23d2d6d679b1e5a50a863666402bc8a61449d677211d",
+      "reader_object_selected": true
+    }
+  ],
+  "conclusion": "Both marker files may coexist. Each independent NRO reads only its own diagnostic marker; no intermediate mutual exclusion/restoration required. Calibration still rejects existing autobench.cfg; preserve that independent condition.",
+  "no_NRO_changes": true,
+  "no_FTP": true
+}
