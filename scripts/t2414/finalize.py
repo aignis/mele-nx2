@@ -7,9 +7,9 @@ import json
 out=Path(sys.argv[1]);m=read(ROOT/'out/t2328-af-variant/thor-manifest.json')
 new=read(ROOT/'out/t2354-f41/thor-corpus-receipt.json')
 identity=read(out/'identity.json');exe=out/'thor.elf'
-sources={Path(x['source']).name:x['source'] for x in new['rows']}
+sources={x['name']:x['source'] for x in new['rows']}
 for recipe in [ROOT/'out/t2390-ring-objects/replacement-recipe.json',out/'replacement-recipe.json']:
- for row in read(recipe)['rows']:sources[Path(row['source']).name]=row['source']
+ for row in read(recipe)['rows']:sources[row['name']]=row['source']
 assert len(sources)==466
 s={x.split()[-1]:int(x.split()[0],16) for x in subprocess.check_output(['aarch64-linux-gnu-nm',str(exe)],text=True).splitlines() if len(x.split())==3}
 b=exe.read_bytes();off=struct.unpack_from('<Q',b,32)[0];ent,n=struct.unpack_from('<HH',b,54)

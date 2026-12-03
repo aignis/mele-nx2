@@ -1,5 +1,5 @@
 """Compose two ordered F4 deltas over the immutable T2398 measured candidate."""
-import argparse,copy,json,hashlib,shlex,subprocess,datetime,shutil
+import sys,argparse,copy,json,hashlib,shlex,subprocess,datetime,shutil
 from pathlib import Path
 ROOT=Path('/mnt/v/masseffect/me1-sw2')
 W=Path(__file__).resolve().parents[2]
@@ -7,7 +7,7 @@ def read(p):return json.loads(Path(p).read_text())
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def check(p,h):assert sha(p)==h,(p,h)
 def save(p,x):Path(p).write_text(json.dumps(x,indent=2)+'\n')
-p=argparse.ArgumentParser();p.add_argument('--output',required=True);p.add_argument('--link',action='store_true');a=p.parse_args();out=Path(a.output);out.mkdir(parents=True,exist_ok=True)
+p=argparse.ArgumentParser();p.add_argument('--output',required=True);p.add_argument('--link',action='store_true');p.add_argument('--reuse-linked-elf',action='store_true');a=p.parse_args();out=Path(a.output);out.mkdir(parents=True,exist_ok=True)
 assert min(shutil.disk_usage(p).free for p in ['/mnt/c','/mnt/v','/tmp'])>40*1024**3
 base=ROOT/'out/t2396-linux42'
 assert sha(base/'thor.elf')=='c485b7c97a7a70122e12cb8da15340d356316fb9b1f44013969ea03c680b9095'
@@ -43,7 +43,7 @@ save(out/'identity.json',m);# recipe already written locally
 # Explicit opt-in local launch contract: not executed by compose or run-link.
 (out/'launch.sh').write_text('#!/bin/sh\nset -eu\nexport ME1_NATIVE_THREADS=1\nexec '+shlex.quote(str(out/'thor.elf'))+' "$@"\n')
 if not a.link:print('PREPARED_NOT_RUN');raise SystemExit
-subprocess.run(['sh',str(out/'run-link.sh')],check=True)
+if not a.reuse_linked_elf:subprocess.run(['sh',str(out/'run-link.sh')],check=True)
 loads={line[5:].strip() for line in (out/'thor.map').read_text().splitlines() if line.startswith('LOAD ')}
 assert set(m['selected']['thor'])<=loads
 assert not set(changes)&loads
