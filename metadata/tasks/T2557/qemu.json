@@ -1,0 +1,107 @@
+{
+  "status": "PASS_QEMU_ARM64",
+  "source_commit": "fdce1e4214f2e452cda560c9bde9e5921dedcbcf",
+  "commands": [
+    {
+      "branch": "switch",
+      "command": [
+        "clang++-19",
+        "--target=aarch64-linux-gnu",
+        "-std=c++23",
+        "-O1",
+        "-g",
+        "-pthread",
+        "-DT8_DIRTY_SCANNER_TEST",
+        "-nostdinc++",
+        "-isystem",
+        "/tmp/me1-build/t2557-cross/extracted/usr/aarch64-linux-gnu/include/c++/13",
+        "-isystem",
+        "/tmp/me1-build/t2557-cross/extracted/usr/aarch64-linux-gnu/include/c++/13/aarch64-linux-gnu",
+        "-isystem",
+        "/usr/aarch64-linux-gnu/include",
+        "-I/tmp/me1-build/t2557-qemu",
+        "-c",
+        "/tmp/me1-build/t2557-qemu/switch.cpp",
+        "-o",
+        "/tmp/me1-build/t2557-qemu/switch.o"
+      ],
+      "returncode": 0
+    },
+    {
+      "branch": "switch",
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-pthread",
+        "/tmp/me1-build/t2557-qemu/switch.o",
+        "/usr/aarch64-linux-gnu/lib/libstdc++.so.6",
+        "-lm",
+        "-o",
+        "/tmp/me1-build/t2557-qemu/switch"
+      ],
+      "returncode": 0
+    },
+    {
+      "branch": "switch",
+      "command": [
+        "qemu-aarch64-static",
+        "-L",
+        "/usr/aarch64-linux-gnu",
+        "/tmp/me1-build/t2557-qemu/switch"
+      ],
+      "returncode": 0
+    },
+    {
+      "branch": "host",
+      "command": [
+        "clang++-19",
+        "--target=aarch64-linux-gnu",
+        "-std=c++23",
+        "-O1",
+        "-g",
+        "-pthread",
+        "-DT8_DIRTY_SCANNER_TEST",
+        "-nostdinc++",
+        "-isystem",
+        "/tmp/me1-build/t2557-cross/extracted/usr/aarch64-linux-gnu/include/c++/13",
+        "-isystem",
+        "/tmp/me1-build/t2557-cross/extracted/usr/aarch64-linux-gnu/include/c++/13/aarch64-linux-gnu",
+        "-isystem",
+        "/usr/aarch64-linux-gnu/include",
+        "-I/tmp/me1-build/t2557-qemu",
+        "-c",
+        "/tmp/me1-build/t2557-qemu/host.cpp",
+        "-o",
+        "/tmp/me1-build/t2557-qemu/host.o"
+      ],
+      "returncode": 0
+    },
+    {
+      "branch": "host",
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "-pthread",
+        "/tmp/me1-build/t2557-qemu/host.o",
+        "/usr/aarch64-linux-gnu/lib/libstdc++.so.6",
+        "-lm",
+        "-o",
+        "/tmp/me1-build/t2557-qemu/host"
+      ],
+      "returncode": 0
+    },
+    {
+      "branch": "host",
+      "command": [
+        "qemu-aarch64-static",
+        "-L",
+        "/usr/aarch64-linux-gnu",
+        "/tmp/me1-build/t2557-qemu/host"
+      ],
+      "returncode": 0
+    }
+  ],
+  "limits": [
+    "Production function bodies; controlled allocator, dirty scanner, timeline and sparse-memory implementation",
+    "No atomic guest snapshot, direct imports, cached hits, image copies or GPU writes/completion covered",
+    "Route 3 byte count extension; source NULL inherits active CP binding, otherwise partial"
+  ]
+}

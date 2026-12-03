@@ -1,0 +1,100 @@
+{
+  "source_commit": "fdce1e4214f2e452cda560c9bde9e5921dedcbcf",
+  "sources": [
+    {
+      "path": "renderer/base133/layers/01/buffer_cache.cpp",
+      "sha256": "befdbd4b40e7058a62b6740cb3f588d8cf9b4c2a0129a05b15965cc93882809a",
+      "blob_equal": true
+    },
+    {
+      "path": "renderer/base133/layers/01/t2557_upload_hooks.h",
+      "sha256": "4f778383b396500024e649113c4e1bdeb2fea67bf3f711721d6f49864833f3b3",
+      "blob_equal": true
+    },
+    {
+      "path": "renderer/base133/layers/01/t2552_consume_hooks.h",
+      "sha256": "087d704d6b3dea1503b140e72202d52c45e5721757131c3a0747776ea98d936c",
+      "blob_equal": true
+    }
+  ],
+  "status": "PASS",
+  "tests": [
+    {
+      "branch": "switch",
+      "sanitizer": "plain",
+      "phase": "compile",
+      "returncode": 0
+    },
+    {
+      "branch": "switch",
+      "sanitizer": "plain",
+      "phase": "run",
+      "returncode": 0
+    },
+    {
+      "branch": "switch",
+      "sanitizer": "asan-ubsan",
+      "phase": "compile",
+      "returncode": 0
+    },
+    {
+      "branch": "switch",
+      "sanitizer": "asan-ubsan",
+      "phase": "run",
+      "returncode": 0
+    },
+    {
+      "branch": "switch",
+      "sanitizer": "tsan",
+      "phase": "compile",
+      "returncode": 0
+    },
+    {
+      "branch": "switch",
+      "sanitizer": "tsan",
+      "phase": "run",
+      "returncode": 0
+    },
+    {
+      "branch": "host",
+      "sanitizer": "plain",
+      "phase": "compile",
+      "returncode": 0
+    },
+    {
+      "branch": "host",
+      "sanitizer": "plain",
+      "phase": "run",
+      "returncode": 0
+    },
+    {
+      "branch": "host",
+      "sanitizer": "asan-ubsan",
+      "phase": "compile",
+      "returncode": 0
+    },
+    {
+      "branch": "host",
+      "sanitizer": "asan-ubsan",
+      "phase": "run",
+      "returncode": 0
+    },
+    {
+      "branch": "host",
+      "sanitizer": "tsan",
+      "phase": "compile",
+      "returncode": 0
+    },
+    {
+      "branch": "host",
+      "sanitizer": "tsan",
+      "phase": "run",
+      "returncode": 0
+    }
+  ],
+  "limits": [
+    "Production function bodies; controlled allocator, dirty scanner, timeline and sparse-memory implementation",
+    "No atomic guest snapshot, direct imports, cached hits, image copies or GPU writes/completion covered",
+    "Route 3 byte count extension; source NULL inherits active CP binding, otherwise partial"
+  ]
+}

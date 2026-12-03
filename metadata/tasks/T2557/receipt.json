@@ -1,0 +1,139 @@
+{
+  "source_commit": "fdce1e4214f2e452cda560c9bde9e5921dedcbcf",
+  "dependency": "44fc8b0373c03bb1a894ef00464cedb0b682c899",
+  "artifacts": [
+    {
+      "path": "out/t2557/switch-bank.cpp",
+      "sha256": "0007f9a8e45d0a24f90ed66934e546da24a86bb773801a370f4d7c0940675d41"
+    },
+    {
+      "path": "out/t2557/switch-plain-compile.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "out/t2557/switch-plain-run.log",
+      "sha256": "4f66fac5e83a1f0d1cd6c0b592f420b5f44d88177d06b535bc7b6a44f8d8a0d4"
+    },
+    {
+      "path": "out/t2557/switch-asan-ubsan-compile.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "out/t2557/switch-asan-ubsan-run.log",
+      "sha256": "4f66fac5e83a1f0d1cd6c0b592f420b5f44d88177d06b535bc7b6a44f8d8a0d4"
+    },
+    {
+      "path": "out/t2557/switch-tsan-compile.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "out/t2557/switch-tsan-run.log",
+      "sha256": "4f66fac5e83a1f0d1cd6c0b592f420b5f44d88177d06b535bc7b6a44f8d8a0d4"
+    },
+    {
+      "path": "out/t2557/host-bank.cpp",
+      "sha256": "0007f9a8e45d0a24f90ed66934e546da24a86bb773801a370f4d7c0940675d41"
+    },
+    {
+      "path": "out/t2557/host-plain-compile.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "out/t2557/host-plain-run.log",
+      "sha256": "4f66fac5e83a1f0d1cd6c0b592f420b5f44d88177d06b535bc7b6a44f8d8a0d4"
+    },
+    {
+      "path": "out/t2557/host-asan-ubsan-compile.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "out/t2557/host-asan-ubsan-run.log",
+      "sha256": "4f66fac5e83a1f0d1cd6c0b592f420b5f44d88177d06b535bc7b6a44f8d8a0d4"
+    },
+    {
+      "path": "out/t2557/host-tsan-compile.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "out/t2557/host-tsan-run.log",
+      "sha256": "4f66fac5e83a1f0d1cd6c0b592f420b5f44d88177d06b535bc7b6a44f8d8a0d4"
+    },
+    {
+      "path": "out/t2557/result.json",
+      "sha256": "19cb9828e1816e6f87eebcbc86c18d8dc4bf0889213f4244c30cc07d1d090f16"
+    },
+    {
+      "path": "out/t2557/switch-arm64-0.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "out/t2557/switch-arm64-1.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "out/t2557/switch-arm64-2.log",
+      "sha256": "4f66fac5e83a1f0d1cd6c0b592f420b5f44d88177d06b535bc7b6a44f8d8a0d4"
+    },
+    {
+      "path": "out/t2557/switch-arm64",
+      "sha256": "fa14c031de47b906cec89e95088285de1d20991faa4e31291fa6b87d91f8420d"
+    },
+    {
+      "path": "out/t2557/host-arm64-0.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "out/t2557/host-arm64-1.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "out/t2557/host-arm64-2.log",
+      "sha256": "4f66fac5e83a1f0d1cd6c0b592f420b5f44d88177d06b535bc7b6a44f8d8a0d4"
+    },
+    {
+      "path": "out/t2557/host-arm64",
+      "sha256": "26a1760c6fd97f776bce0ce3a0ce0ff933edc1fa14a8cf3a45c9d07e56e5d594"
+    },
+    {
+      "path": "out/t2557/qemu.json",
+      "sha256": "62f0f4ea9e57f592d56719a1bc62f4abea3c4960b2197c6e99990054d005e675"
+    }
+  ],
+  "contract": {
+    "header": "renderer/base133/layers/01/t2557_upload_hooks.h",
+    "event": "R0_READ_VERSION",
+    "route": 3,
+    "count_unit": "bytes",
+    "words": "opaque possibly unaligned byte storage",
+    "source": "NULL: inherit active CP ENTER source/ticket on calling thread; otherwise partial",
+    "key": "destination Buffer identity",
+    "guest_va": "exact sparse copy address",
+    "lifetime": "synchronous callback over staging bytes after CopySparseMemory, before scanner; existing ring Commit or temp Buffer retirement",
+    "versions": "adapter allocates unique BLOB/version per consumed byte range, never re-read guest",
+    "limits": [
+      "Guest may mutate during original copy: records staged result, not atomic guest snapshot",
+      "No GPU writes/direct imports/cached hits/image copies/GPU transfer completion coverage"
+    ]
+  },
+  "sources": [
+    {
+      "path": "renderer/base133/layers/01/buffer_cache.cpp",
+      "sha256": "befdbd4b40e7058a62b6740cb3f588d8cf9b4c2a0129a05b15965cc93882809a",
+      "blob_equal": true
+    },
+    {
+      "path": "renderer/base133/layers/01/t2557_upload_hooks.h",
+      "sha256": "4f778383b396500024e649113c4e1bdeb2fea67bf3f711721d6f49864833f3b3",
+      "blob_equal": true
+    },
+    {
+      "path": "renderer/base133/layers/01/t2552_consume_hooks.h",
+      "sha256": "087d704d6b3dea1503b140e72202d52c45e5721757131c3a0747776ea98d936c",
+      "blob_equal": true
+    }
+  ],
+  "production_delta": [
+    "buffer_cache.cpp: four hooks across two platform bodies, ring and temp paths",
+    "new local t2557_upload_hooks.h; shared declarations, bridge, replay and T2538 untouched"
+  ]
+}
