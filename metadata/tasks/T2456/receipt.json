@@ -1,0 +1,195 @@
+{
+  "task": "T2456",
+  "status": "PREPARED_NOT_NATIVE_ARM_RUN",
+  "base": {
+    "name": "code_124.o",
+    "source": "/mnt/v/masseffect/me1-sw2/out/t2423-audio-order/code_124.s",
+    "source_sha256": "69a80642dd9c4902784fb1f24e8c1305705989e4152a1894880255d8ef422de3",
+    "object": "/mnt/v/masseffect/me1-sw2/out/t2423-audio-order/code_124.o",
+    "object_sha256": "49c3571d3ef09a4c0fca419e7c5efc52c460204179b32a78db2219951df9b825",
+    "compile_receipt": "/mnt/v/masseffect/me1-sw2/out/t2423-audio-order/compile.json",
+    "compile_receipt_sha256": "12bd3ea37798d0e08f59e761b3a8b41904d576c3f6d8ccd457d6c3a39b5ed076",
+    "replaces": {
+      "name": "code_124.o",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2354-f41/sources/code_124.s",
+      "source_sha256": "1abee6867e1c395ff4b6e9258be3aae6aa5367bbac01997cf43604d6638010d2",
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2354-f41/objects/code_124.o",
+      "object_sha256": "acd8f3ca8355c7d4743050538e1b91a5c3736e354549f55ffd08f7f6d967c2e9",
+      "compile_receipt": "/mnt/v/masseffect/me1-sw2/out/t2354-f41/compile-receipts/code_124.json",
+      "compile_receipt_sha256": "473a51a4a41697d706488e25b61fda29af9c91cbf1cdf7cc411719c426684bde",
+      "fresh_assembly": true
+    },
+    "original_f4": {
+      "name": "code_124.o",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2354-f41/sources/code_124.s",
+      "source_sha256": "1abee6867e1c395ff4b6e9258be3aae6aa5367bbac01997cf43604d6638010d2",
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2354-f41/objects/code_124.o",
+      "object_sha256": "acd8f3ca8355c7d4743050538e1b91a5c3736e354549f55ffd08f7f6d967c2e9",
+      "compile_receipt": "/mnt/v/masseffect/me1-sw2/out/t2354-f41/compile-receipts/code_124.json",
+      "compile_receipt_sha256": "473a51a4a41697d706488e25b61fda29af9c91cbf1cdf7cc411719c426684bde",
+      "fresh_assembly": true
+    }
+  },
+  "objects": {
+    "/mnt/v/masseffect/me1-sw2/out/t2456-audio-gate/code_124.o": "1ca71722452c7c25a75ce1ce25d6322218dd538b8c4de85f4d9677d6574445d1",
+    "/mnt/v/masseffect/me1-sw2/out/t2456-audio-gate/recorder.o": "00c32ecd6a344237867965f6686abb45d67f4b4891e49a055f561a1e0b5aa2f5",
+    "/mnt/v/masseffect/me1-sw2/out/t2456-audio-gate/audio-bank-arm64": "81516edbff5f66aba51390abb0fc1f197e4c061edda0fd28dcbaa0cedc530f51",
+    "V:\\masseffect\\me1-sw2\\out\\t2456-audio-gate\\audio-bank-diagnostic": "4e7f97e2b8157de4823fc49c01e54e679cba089ec386851618536ed0c089fe77",
+    "V:\\masseffect\\me1-sw2\\out\\t2456-audio-gate\\bank-diagnostic.S": "328c8f7259a9ed755adb5e829a5e7f53aaf5005f36f6d06723d86775b90454e8",
+    "V:\\masseffect\\me1-sw2\\out\\t2456-audio-gate\\tests.json": "1d1c6df3724aaa47f6b42dace9bea8aca2ba6c2c55afdfe15b654f8636e04358",
+    "V:\\masseffect\\me1-sw2\\out\\t2456-audio-gate\\audio-slot.json": "6eae2a1e998edb89cfd9ec2cebca621304f36fb4d863b6e20980ad96cdaa0b9d"
+  },
+  "sites": [
+    {
+      "pc": "0x5eb741",
+      "width": 4,
+      "role": "publish",
+      "offset": 148,
+      "object_register": "x20"
+    },
+    {
+      "pc": "0x5eb7c7",
+      "width": 4,
+      "role": "publish",
+      "offset": 148,
+      "object_register": "x20"
+    },
+    {
+      "pc": "0x5eb8f2",
+      "width": 4,
+      "role": "publish",
+      "offset": 148,
+      "object_register": "x20"
+    },
+    {
+      "pc": "0x5eba9e",
+      "width": 4,
+      "role": "observe",
+      "offset": 148,
+      "object_register": "x24"
+    },
+    {
+      "pc": "0x5ebb05",
+      "width": 4,
+      "role": "observe",
+      "offset": 148,
+      "object_register": "x20"
+    },
+    {
+      "pc": "0x5ebb56",
+      "width": 4,
+      "role": "observe",
+      "offset": 148,
+      "object_register": "x20"
+    },
+    {
+      "pc": "0x5eb948",
+      "width": 1,
+      "role": "publish",
+      "offset": 102,
+      "object_register": "x24"
+    },
+    {
+      "pc": "0x5ebae6",
+      "width": 1,
+      "role": "observe",
+      "offset": 102,
+      "object_register": "x20"
+    },
+    {
+      "pc": "0x5eb890",
+      "width": 8,
+      "role": "publish",
+      "offset": 88,
+      "object_register": "x24"
+    },
+    {
+      "pc": "0x5eb8de",
+      "width": 8,
+      "role": "publish",
+      "offset": 88,
+      "object_register": "x20"
+    },
+    {
+      "pc": "0x5ebb1a",
+      "width": 8,
+      "role": "observe",
+      "offset": 88,
+      "object_register": "x20"
+    }
+  ],
+  "commands": [
+    [
+      "aarch64-linux-gnu-gcc",
+      "-c",
+      "-march=armv8.4-a+rcpc+lse",
+      "/mnt/v/masseffect/me1-sw2/out/t2456-audio-gate/code_124.s",
+      "-o",
+      "/mnt/v/masseffect/me1-sw2/out/t2456-audio-gate/code_124.o"
+    ],
+    [
+      "aarch64-linux-gnu-gcc",
+      "-c",
+      "-O2",
+      "-march=armv8-a",
+      "-mno-outline-atomics",
+      "/mnt/v/masseffect/me1-sw2/.relevo/worktrees/t2432-collector/scripts/t2456/recorder.c",
+      "-o",
+      "/mnt/v/masseffect/me1-sw2/out/t2456-audio-gate/recorder.o"
+    ],
+    [
+      "aarch64-linux-gnu-gcc",
+      "-static",
+      "-O2",
+      "-pthread",
+      "-march=armv8.4-a+rcpc+lse",
+      "-mno-outline-atomics",
+      "/mnt/v/masseffect/me1-sw2/out/t2423-audio-order/bank.c",
+      "/mnt/v/masseffect/me1-sw2/out/t2423-audio-order/arm.S",
+      "-o",
+      "/mnt/v/masseffect/me1-sw2/out/t2456-audio-gate/audio-bank-arm64"
+    ]
+  ],
+  "connect_to_T2453": "Replace only code_124.o in isolated diagnostic corpus and add recorder.o; ME1_AUDIO_TRACE=/absolute/new/path.jsonl; keep measured ELF/NRO unchanged",
+  "native_bank_command": "/mnt/v/masseffect/me1-sw2/out/t2456-audio-gate/audio-bank-arm64",
+  "limits": [
+    "ARM native bank execution and active playback loop remain pending E1",
+    "stop/restart, errors, close and unreached indirect calls remain explicit limits",
+    "Diagnostic probes perturb timing; no performance measurement",
+    "Object/EA/value are scalar captured registers, not identity claims",
+    "Recorder dump after quiescence required; bounded records and losses reported"
+  ],
+  "offline_tests": {
+    "status": "PASS_QEMU_ONLY",
+    "stdout": [
+      "PASS sites=11 states=1408 stop_control_sample_cycles=12000\n",
+      "PASS sites=11 states=1408 stop_control_sample_cycles=12000\n"
+    ],
+    "hits": [
+      3128,
+      3128,
+      3128,
+      9017,
+      6678,
+      6448,
+      1128,
+      3029,
+      1128,
+      1128,
+      5057
+    ],
+    "lost": 0,
+    "records": 42997,
+    "scope": "Directed bank with actual post-access hooks, EA/object/width and all PCs; native ARM remains pending"
+  },
+  "diagnostic_native_bank": "V:\\masseffect\\me1-sw2\\out\\t2456-audio-gate\\audio-bank-diagnostic",
+  "record_environment": "ME1_AUDIO_TRACE=/absolute/new/file.jsonl",
+  "recorder_dump": "t2456_audio_dump() after quiescence or normal process exit; exclusive-create output, no overwrite",
+  "invariants": [
+    "Probes inserted only after each complete T2423 access sequence, both crossing paths merge before hook",
+    "31 GPRs, SP, 32 SIMD registers, NZCV/FPCR/FPSR saved/restored",
+    "EA derived from preserved object+offset+guest base; value from post-access register; no reread",
+    "No slot or object identity inferred solely from register value; raw PC/TID scalars",
+    "Bounded 65536 record slots; all 11 hit totals, overflow lost and uncommitted pending reported"
+  ]
+}
