@@ -371,9 +371,17 @@ Tabla acumulativa #797: mismas condiciones T2021 (guardado/transformacion,1GiB,3
 
 | Fase | Media +/- SD | CV % | Delta F0 % | Delta anterior % | Estado |
 |---|---|---|---|---|---|
-| F0 | 16.174 +/- 0.142 | 0.875 | +0.000 | referencia | Banco CPU |
-| F1A | 17.666 +/- 0.033 | 0.186 | +9.223 | +9.223 | Banco CPU |
-| F1 | 19.995 +/- 0.156 | 0.781 | +23.623 | +13.185 | Banco CPU |
+| F0 | 16.1743 +/- 0.1415 | 0.8751 | +0.0000 | referencia | Banco CPU |
+| F1a | 17.6659 +/- 0.0328 | 0.1859 | +9.2226 | +9.2226 | Banco CPU |
+| F1 | 19.9952 +/- 0.1561 | 0.7808 | +23.6234 | +13.1848 | Banco CPU |
+| F2 | no aplica al renderer | - | - | - | decision801 |
+| F3 | 21.9478 +/- 0.0964 | 0.4392 | +35.6961 | +9.7658 | Banco CPU |
+| F3-AF historical | 24.2979 +/- 0.0659 | 0.2713 | +50.2259 | +10.7075 | Banco CPU |
+| F3-AF control | 23.5188 +/- 0.3512 | 1.4934 | +45.4090 | -3.2064 | Banco CPU |
+| F4 measured T2396 | 26.9055 +/- 0.0483 | 0.1794 | +66.3478 | +14.4000 | Banco CPU |
+| F4 final T2438 | 26.9932 +/- 0.1422 | 0.5268 | +66.8900 | +0.3259 | Banco CPU |
+
+Actualizacion T2459: [tabla acumulativa T2452](../metadata/tasks/T2452/table.csv) y [recibo final](../metadata/tasks/T2452/result.json). Comparacion pareada vigente: F3-AF control23.5188 frente a F4 final T2438 26.9932 SubmitFlip/s, +14.7728%; CPU/frame principal -12.5132%, dibujado/envio -13.9216%, resto -19.2516%. Mismo guardado/vista/configuracion,30s+3x60s. Las filas historicas y deltas anteriores son contexto, no atribucion causal; la comparacion pareada es control frente a candidato final. Contadores retirados no disponibles, nunca cero. Solo banco CPU Thor, sin afirmar FPS ni ganancia fisica Switch. [Paquete T2455](../metadata/tasks/T2455/receipt.json) vinculado por [T2459](../metadata/tasks/T2459/receipt.json), NRO y ELF conservados por hash: medida final completada; unicamente estres activo con testigos y audio ARM nativo/bucle de reproduccion pendientes como puertas previas a entrega. FTP no conectado ni autorizado por este recibo.
 
 F1 medido sobre paquete E2 de05426a (out/t2048-thor-f1/handoff.json), con flags host ME1_FAST_HLE=1 y ME1_FAST_TIER2=1 declarados. Los contadores retirados por1.4 figuran no disponibles, nunca cero llamadas.37.863 muestras, ninguna perdida. service_lock=0 significa ninguna muestra de ese simbolo en185s, no prueba coste nulo ni elimina posibles inlines. No se asigna la mejora a una sola subfase.
 

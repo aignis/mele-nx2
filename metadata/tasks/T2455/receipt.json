@@ -1,6 +1,6 @@
 {
   "task": "T2455",
-  "status": "BLOCKED_PENDING_ACTIVE_STRESS_AND_FINAL_THOR2",
+  "status": "BLOCKED_PENDING_ACTIVE_STRESS_AND_ARM_AUDIO",
   "upload_authorized": false,
   "connect_performed": false,
   "canonical_nro": "V:\\masseffect\\me1-sw2\\out\\t2438-f4-switch\\F4-ME1.nro",
@@ -15,7 +15,7 @@
   },
   "blocking_gates": {
     "active_ARM_stress_with_witnesses": "PENDING",
-    "final_comparable_THOR2_vs_F3_AF": "PENDING"
+    "native_ARM_audio_bank_and_playback_loop_during_stress": "PENDING"
   },
   "prepared_command_argv": [
     "python",
@@ -30,9 +30,55 @@
     "--receipt",
     "V:\\masseffect\\me1-sw2\\out\\t2455-local-delivery\\ftp-receipt.json"
   ],
-  "command_must_not_run": "Until both blocking gates are evidenced for this exact candidate",
+  "command_must_not_run": "Until active stress and ARM audio gates are evidenced and upload is authorized",
   "fallback_port": 1337,
   "remote_verification": "tools/sw2_ftp put verifies SIZE; no redownload",
   "limits": "Review permits experimental candidate only; no performance acceptance; no closure of 4.2/4.3; exclusion/reentry/audio coverage limited",
-  "packaging": "Manifest references canonical NRO; no duplicate binary"
+  "packaging": "Manifest references canonical NRO; no duplicate binary",
+  "final_thor2": {
+    "task": "T2459",
+    "source_commit": "431320804d56e5a59d811cf4e03bc75244488a7d",
+    "receipt": "metadata\\tasks\\T2452\\result.json",
+    "receipt_sha256": "2ac69b9ddf4e9a842d08e290b59b9ef85796f9e4a5078a19750ec6c2f5f5128a",
+    "table": "metadata/tasks/T2452/table.csv",
+    "control_submitflip_s": 23.51881537444164,
+    "candidate_submitflip_s": 26.993206972414463,
+    "delta_percent": 14.77281717917014,
+    "status": "PASS_PAIRED_CPU_THOR_ONLY",
+    "artifacts": {
+      "control": {
+        "path": "V:\\masseffect\\me1-sw2\\out\\t2328-af-variant\\lift-host-thor-af-t2328",
+        "bytes": 284940808,
+        "sha256": "e1642d658e6252a93a88a978e6942c5af06ea671384226cce7796ee4a2984db3"
+      },
+      "candidate": {
+        "path": "V:\\masseffect\\me1-sw2\\out\\t2438-f4-thor\\thor.elf",
+        "bytes": 168340712,
+        "sha256": "260954b74f439c667b74bc3c4f3096e529dc84b757eb9f88bd569985c57a0cf2"
+      },
+      "nro": {
+        "path": "V:\\masseffect\\me1-sw2\\out\\t2438-f4-switch\\F4-ME1.nro",
+        "bytes": 122675256,
+        "sha256": "054db359aed37359cefea2b68b6942e8b6fdcee2a7c33b82835f1afbb5d640f3"
+      },
+      "switch.elf": {
+        "path": "V:\\masseffect\\me1-sw2\\out\\t2438-f4-switch\\switch.elf",
+        "bytes": 231162000,
+        "sha256": "789a9c1d99b95db930f1ebfee9a026cf6bf9e8bedf545907efcb091367d80d5f"
+      },
+      "switch-nx2.elf": {
+        "path": "V:\\masseffect\\me1-sw2\\out\\t2438-f4-switch\\switch-nx2.elf",
+        "bytes": 231162000,
+        "sha256": "94e877a6571f10aa45bb667b49e891744d24797d6f03f4cb731a81d26e20cd91"
+      }
+    },
+    "limits": [
+      "Stationary CPU measurement only; active stress T2450 is a separate gate; no Switch performance claim",
+      "Thor CPU bank is not physical Switch performance or rendered FPS",
+      "Historical rows are context; primary paired comparison uses fresh identical protocol",
+      "HLE/fast-HLE/lookup counters retired TLS unavailable/null, not zero",
+      "30s stabilization + 3x60s; same save/Normandy transform; boundary reads sequential"
+    ]
+  },
+  "updated_by": "T2459"
 }
