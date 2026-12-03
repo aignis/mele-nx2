@@ -1,3 +1,4 @@
+#include "t2557_upload_hooks.h"
 #include "blackbox116.h"
 #include "candidate115.h"
 #include "t1285_snapshot.h"
@@ -909,6 +910,7 @@ vk::Buffer BufferCache::UploadCopies(Buffer& buffer, std::span<vk::BufferCopy> c
             u8* const src_pointer = staging + copy.srcOffset;
             const VAddr device_addr = buffer.CpuAddr() + copy.dstOffset;
             memory->CopySparseMemory(device_addr, src_pointer, copy.size);
+            T2557::Upload(&buffer,device_addr,src_pointer,copy.size);
 #ifdef T8_DIRTY_SCANNER_TEST
             if (dirty_scanner && dirty_scanner->after_copy_sparse_hook) {
                 dirty_scanner->after_copy_sparse_hook(device_addr, copy.size);
@@ -935,6 +937,7 @@ vk::Buffer BufferCache::UploadCopies(Buffer& buffer, std::span<vk::BufferCopy> c
             u8* const src_pointer = staging + copy.srcOffset;
             const VAddr device_addr = buffer.CpuAddr() + copy.dstOffset;
             memory->CopySparseMemory(device_addr, src_pointer, copy.size);
+            T2557::Upload(&buffer,device_addr,src_pointer,copy.size);
 #ifdef T8_DIRTY_SCANNER_TEST
             if (dirty_scanner && dirty_scanner->after_copy_sparse_hook) {
                 dirty_scanner->after_copy_sparse_hook(device_addr, copy.size);
@@ -2024,6 +2027,7 @@ vk::Buffer BufferCache::UploadCopies(Buffer& buffer, std::span<vk::BufferCopy> c
             u8* const src_pointer = staging + copy.srcOffset;
             const VAddr device_addr = buffer.CpuAddr() + copy.dstOffset;
             memory->CopySparseMemory(device_addr, src_pointer, copy.size);
+            T2557::Upload(&buffer,device_addr,src_pointer,copy.size);
 #ifdef T8_DIRTY_SCANNER_TEST
             if (dirty_scanner && dirty_scanner->after_copy_sparse_hook) {
                 dirty_scanner->after_copy_sparse_hook(device_addr, copy.size);
@@ -2050,6 +2054,7 @@ vk::Buffer BufferCache::UploadCopies(Buffer& buffer, std::span<vk::BufferCopy> c
             u8* const src_pointer = staging + copy.srcOffset;
             const VAddr device_addr = buffer.CpuAddr() + copy.dstOffset;
             memory->CopySparseMemory(device_addr, src_pointer, copy.size);
+            T2557::Upload(&buffer,device_addr,src_pointer,copy.size);
 #ifdef T8_DIRTY_SCANNER_TEST
             if (dirty_scanner && dirty_scanner->after_copy_sparse_hook) {
                 dirty_scanner->after_copy_sparse_hook(device_addr, copy.size);
