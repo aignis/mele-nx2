@@ -65,8 +65,9 @@
   "memory_bound": "Additional FIFO: 4 executing/queued tasks, <=64MiB captured PM4; pending CP Queue still <=4 batches/64MiB; caller capture can transiently add <=16MiB before FIFO admission. No memory improvement claim.",
   "limits": [
     "Directed host test uses real FIFO/capture/submit and present wait prefix; controlled PM4, Vulkan output/telemetry tail excluded",
-    "Borrowed indirect/resource guest memory and guest fence/label protocol remain unchanged; E2 extended ProcessCommands/indirect contract validation still separate",
+    "Borrowed indirect/resource guest memory and guest fence/label protocol remain unchanged; extended T2492 contract now exercised with actual FIFO; GPU categories remain static only",
     "No THOR-2, physical CPU/memory gain, Switch link, NRO or console validation",
     "Legacy T2004 backend fake Context predates FIFO and must use candidate_bank.py for this new ABI path; its worker/Queue bank remains reusable"
-  ]
+  ],
+  "frontier_contract": "metadata/tasks/T2486/frontier-evidence.json"
 }
