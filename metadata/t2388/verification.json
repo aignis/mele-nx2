@@ -1,0 +1,42 @@
+{
+  "task": "T2388",
+  "status": "PASS_ISOLATED_CORPUS_AND_DIRECTED_EQUIVALENCE",
+  "project_base": "fb5fa530cc38fae0fdb1eabd09d7a569198d1a22",
+  "reference": "F3-AF out/t2328-af-variant",
+  "generator_commit": "158f436541bc1612b6ec14ced57d9d518d8aba42",
+  "coverage": {
+    "objects": 466,
+    "fresh_compiled": 465,
+    "synthetic_preserved": 1,
+    "changed_objects": 93,
+    "authorized_sites": 199,
+    "pf_stores_removed": 199,
+    "af_stores_removed": 75,
+    "cset_removed": 199
+  },
+  "directed_equivalence": {
+    "states_per_mode": 17600,
+    "fault_observations_per_mode": 128,
+    "cases_sha256": "ab7ddf051d45c14e1fed7d58ff6dab5dc643d8144f66d7a03d53d799541e7eaf"
+  },
+  "artifacts": {
+    "delivery.json": "f96a1de6c75452f49003e88069c14f4716c79be6480a3d212793df4f641c04dc",
+    "source-delta.json": "6caac21cb11442abc8a8335bc98a314875df2549b966afa82e17962dab338d20",
+    "tool-identity.json": "c56dddabc9d18fdda1861a8bcfb6042c1681bbd1da25de49971d5fafd95c1f9f",
+    "generation-receipt.json": "cfa921c0583c86dc1dcd1255a4268c758bd81d7db87895333483c11bcad8b499",
+    "corpus.rsp": "c9018868fd913c89ec1c5cda249584a961eef0f59e57b3d86a8ec721746b920c",
+    "bank\\bank-result.json": "3eccdbc5a61777356d396919e80a40220f8665b2459ab9838ba3f462b725672b",
+    "bank\\fault-result.json": "e2b01bbad7fbe936582faba9ec38cad25042436ee2331dab557aa465534033d6"
+  },
+  "evidence": "out/t2382-t2388-fp-candidate",
+  "limits": [
+    "Directed bank certifies instruction classes, not dynamic coverage of all 199 guest PCs",
+    "Existing unmasked x86 exception limitation and valid writable host context contract retained",
+    "No Thor, link, NRO, complete candidate ISA, FTP or performance claim; those gates pending"
+  ],
+  "space_free_bytes": {
+    "C": 253456502784,
+    "V": 218777255936
+  },
+  "utc": "2026-12-03T09:49:51.273034+00:00"
+}
