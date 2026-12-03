@@ -52,22 +52,15 @@ static uint64_t frame_thread(void) {
     return (uint64_t)(uintptr_t)pthread_self();
 #endif
 }
-static Fv2Writer frame_writer;
+#include "lift_frame_sink.h"
+static Fv2Sink frame_sink=FV2_SINK_INIT;
 static int frame_submit(void *context,uint64_t sequence,const LiftVcSpan *d,uint32_t nd,const LiftVcSpan *c,uint32_t nc) {
-    Fv2Writer *w=(Fv2Writer*)context;
-    w->thread=frame_thread();
-    if(nd!=nc||!nd||nd>MAX_SPANS){w->failed=1;return -1;}
-    unsigned char pairs[8+16*MAX_SPANS];fv2_put(pairs,nd,8);
-    for(uint32_t i=0;i<nd;++i) {
-        uint64_t di=fv2_blob(w,w->thread,sequence,2*i,d[i].guest_addr,d[i].words,(size_t)d[i].dwords*4);
-        uint64_t ci=c[i].dwords?fv2_blob(w,w->thread,sequence,2*i+1,c[i].guest_addr,c[i].words,(size_t)c[i].dwords*4):0;
-        if(!di||(c[i].dwords&&!ci))return -1;
-        fv2_put(pairs+8+16*i,di,8);fv2_put(pairs+16+16*i,ci,8);
-    }
-    uint64_t prev=w->seq;
-    if(fv2_event(w,FV2_SUBMIT,w->thread,sequence,0,0,&prev,1,pairs,8+16*nd))return -1;
-    ++w->submits;return 0;
+    (void)context;return fvs_submit(&frame_sink,fvs_epoch(&frame_sink),frame_thread(),sequence,d,nd,c,nc);
 }
+uint64_t lift_vc_bridge_frame_epoch(void){return fvs_epoch(&frame_sink);}
+int lift_vc_bridge_frame_bind(uint64_t e,uint64_t submit,uint32_t q,uint64_t ticket){return fvs_bind(&frame_sink,e,submit,q,ticket);}
+int lift_vc_bridge_frame_read(uint64_t e,uint32_t q,uint64_t ticket,uint64_t site,uint64_t packet,uint64_t va,const void *bytes,size_t n){return fvs_read(&frame_sink,e,frame_thread(),q,ticket,site,packet,va,bytes,n);}
+int lift_vc_bridge_frame_done(uint64_t e,uint32_t q,uint64_t ticket,uint64_t timeline){return fvs_done(&frame_sink,e,frame_thread(),q,ticket,timeline);}
 static int started;
 int lift_vc_active;
 int lift_vc_bridge_frame_begin(const char *path,const unsigned char f4[32],const unsigned char backend[32]) {
@@ -75,19 +68,16 @@ int lift_vc_bridge_frame_begin(const char *path,const unsigned char f4[32],const
     // Starting late would hide initialization. Even an early bridge-only file
     // is partial: guest stores, consumed IB/resources and GPU lifetimes missing.
     if(started||observer||frame_recording){UNLOCK();return -1;}
-    if(fv2_open(&frame_writer,path,f4,backend,FV2_DIRECT)) {
-        fv2_close(&frame_writer,0);UNLOCK();return -1;
-    }
-    frame_recording=1;observer=frame_submit;observer_context=&frame_writer;
+    if(fvs_open(&frame_sink,path,f4,backend)){UNLOCK();return -1;}
+    frame_recording=1;observer=frame_submit;observer_context=NULL;
     observer_sequence=0;observer_failed=0;UNLOCK();return 0;
 }
 int lift_vc_bridge_frame_end(void) {
     LOCK();if(!frame_recording){UNLOCK();return -1;}
-    if(observer_failed)frame_writer.failed=1;
+
     observer=NULL;observer_context=NULL;frame_recording=0;
     // Never publish as complete: E1's consumed-version/ticket hooks pending.
-    frame_writer.thread=frame_thread();
-    int rc=fv2_close(&frame_writer,0);UNLOCK();return rc;
+    int rc=fvs_close(&frame_sink,frame_thread(),observer_failed);UNLOCK();return rc;
 }
 
 int lift_vc_bridge_start(void *window, uint32_t width, uint32_t height, void *guest, size_t guest_size) {

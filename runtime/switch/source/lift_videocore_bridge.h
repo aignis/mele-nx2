@@ -22,6 +22,17 @@ int lift_vc_bridge_observation_failed(void);
 int lift_vc_bridge_frame_begin(const char *path,const unsigned char f4_sha256[32],
                                const unsigned char backend_sha256[32]);
 int lift_vc_bridge_frame_end(void);
+/* Provisional T2554 sink hooks, not yet wired to actual backend/CP (T2552).
+ * These never acquire bridge_lock or call backend. Borrowed bytes must remain
+ * stable for frame_read; copied synchronously, with no pointer retained.
+ * Cache epoch before work: late/stale/disabled hooks are ignored. Active errors
+ * are sticky and prevent a clean END. Bind precedes reads/done. No reuse of a
+ * (queue,ticket) in one epoch. CP_DONE is not GPU completion. */
+uint64_t lift_vc_bridge_frame_epoch(void);
+int lift_vc_bridge_frame_bind(uint64_t epoch,uint64_t submit,uint32_t queue,uint64_t ticket);
+int lift_vc_bridge_frame_read(uint64_t epoch,uint32_t queue,uint64_t ticket,
+    uint64_t site,uint64_t packet,uint64_t va,const void *bytes,size_t n);
+int lift_vc_bridge_frame_done(uint64_t epoch,uint32_t queue,uint64_t ticket,uint64_t timeline);
 void lift_vc_bridge_stop(void);
 /* Called before a GNM submit; takes copies while the guest still owns the input. */
 int lift_vc_bridge_capture_submit(const char *name, const uint64_t *args,
