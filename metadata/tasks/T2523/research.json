@@ -1,0 +1,151 @@
+{
+  "task": "T2523",
+  "scope": "Research only; no runtime modifications, build or NRO",
+  "retrieved_utc": "2026-12-03T13:06:03.121593+00:00",
+  "base_commit": "aaba1b2394e0c2045d6db6f9dcab979ae35140ec",
+  "sources": [
+    {
+      "id": 0,
+      "repo": "switchbrew/libnx",
+      "commit": "34f912a264724258699fe18b3751c26e62dec9bc",
+      "path": "nx/include/switch/kernel/svc.h",
+      "url": "https://github.com/switchbrew/libnx/blob/34f912a264724258699fe18b3751c26e62dec9bc/nx/include/switch/kernel/svc.h",
+      "sha256": "25e551252b2c15e6f0586f7dbbb420965616f6a24ba3290d5f8fb2011d9c3c94",
+      "artifact": "out/t2523/source-0.txt"
+    },
+    {
+      "id": 1,
+      "repo": "switchbrew/libnx",
+      "commit": "34f912a264724258699fe18b3751c26e62dec9bc",
+      "path": "nx/source/runtime/exception.s",
+      "url": "https://github.com/switchbrew/libnx/blob/34f912a264724258699fe18b3751c26e62dec9bc/nx/source/runtime/exception.s",
+      "sha256": "8fac64f730fca88e02c15796aaa7926131f6e84e8d1d39d1e5153292a506340b",
+      "artifact": "out/t2523/source-1.txt"
+    },
+    {
+      "id": 2,
+      "repo": "Atmosphere-NX/Atmosphere",
+      "commit": "927c5fcb42f8c7f5b78f5b4812eb7b203809af10",
+      "path": "libraries/libmesosphere/source/arch/arm64/kern_exception_handlers.cpp",
+      "url": "https://github.com/Atmosphere-NX/Atmosphere/blob/927c5fcb42f8c7f5b78f5b4812eb7b203809af10/libraries/libmesosphere/source/arch/arm64/kern_exception_handlers.cpp",
+      "sha256": "65f2372fa40ac75b71be870fdbbe2e540227fa9108acb69f855ce9c78c54ef44",
+      "artifact": "out/t2523/source-2.txt"
+    },
+    {
+      "id": 3,
+      "repo": "Atmosphere-NX/Atmosphere",
+      "commit": "927c5fcb42f8c7f5b78f5b4812eb7b203809af10",
+      "path": "libraries/libmesosphere/source/kern_k_process.cpp",
+      "url": "https://github.com/Atmosphere-NX/Atmosphere/blob/927c5fcb42f8c7f5b78f5b4812eb7b203809af10/libraries/libmesosphere/source/kern_k_process.cpp",
+      "sha256": "27aac55af2aa1b4ae86d6d91ab8af7a997396910ea762b329f2a1b36ed60f6bc",
+      "artifact": "out/t2523/source-3.txt"
+    },
+    {
+      "id": 4,
+      "repo": "Atmosphere-NX/Atmosphere",
+      "commit": "927c5fcb42f8c7f5b78f5b4812eb7b203809af10",
+      "path": "libraries/libmesosphere/source/kern_k_page_table_base.cpp",
+      "url": "https://github.com/Atmosphere-NX/Atmosphere/blob/927c5fcb42f8c7f5b78f5b4812eb7b203809af10/libraries/libmesosphere/source/kern_k_page_table_base.cpp",
+      "sha256": "aea9660255586e28af4e1ab0a957341fd8240bd95a073d7919533ad279cde5fc",
+      "artifact": "out/t2523/source-4.txt"
+    },
+    {
+      "id": 5,
+      "repo": "Atmosphere-NX/Atmosphere",
+      "commit": "927c5fcb42f8c7f5b78f5b4812eb7b203809af10",
+      "path": "libraries/libmesosphere/include/mesosphere/kern_k_memory_block.hpp",
+      "url": "https://github.com/Atmosphere-NX/Atmosphere/blob/927c5fcb42f8c7f5b78f5b4812eb7b203809af10/libraries/libmesosphere/include/mesosphere/kern_k_memory_block.hpp",
+      "sha256": "24a0c63e113051084b70d8d4148cc810ac41c53d3356fda319a6575a18f6888e",
+      "artifact": "out/t2523/source-5.txt"
+    },
+    {
+      "id": 6,
+      "repo": "Atmosphere-NX/Atmosphere",
+      "commit": "927c5fcb42f8c7f5b78f5b4812eb7b203809af10",
+      "path": "libraries/libmesosphere/source/svc/kern_svc_memory.cpp",
+      "url": "https://github.com/Atmosphere-NX/Atmosphere/blob/927c5fcb42f8c7f5b78f5b4812eb7b203809af10/libraries/libmesosphere/source/svc/kern_svc_memory.cpp",
+      "sha256": "72987e4c29a8a6dfd6b6a1cab8c1ff8fc7b4dc39352e6004362973c2b1216fb7",
+      "artifact": "out/t2523/source-6.txt"
+    },
+    {
+      "id": 7,
+      "repo": "shadps4-emu/shadPS4",
+      "commit": "e771049b94e75517dbb8504ed159b0dce81f33b6",
+      "path": "src/video_core/page_manager.cpp",
+      "url": "https://github.com/shadps4-emu/shadPS4/blob/e771049b94e75517dbb8504ed159b0dce81f33b6/src/video_core/page_manager.cpp",
+      "sha256": "27639a9032b807de0a58526b1db0cee71522e6a5955c0c90de2070f333357601",
+      "artifact": "out/t2523/source-7.txt"
+    }
+  ],
+  "claims": [
+    {
+      "sources": [
+        0,
+        6
+      ],
+      "finding": "svcSetMemoryPermission (0x02) accepts None/R/RW, page-aligned address and positive aligned size. Horizon page granularity is 4 KiB; false sharing occurs at that granularity. svcQueryMemory exposes type/attributes/permissions. svcSetProcessMemoryPermission (0x73) and process mapping require privileges/process handles; not an ordinary NRO replacement."
+    },
+    {
+      "sources": [
+        4,
+        5
+      ],
+      "finding": "SetMemoryPermission checks CanReprotect and all memory attributes equal None. Ordinary Normal heap and CodeData have CanReprotect; Shared/Transfered/SharedTransfered do not. Locked, IPC/device-shared pages fail the attribute check. Ownership at C/C++ level is insufficient: importing into a GPU API does not prove a Horizon Shared state, and a loader heap override does not prove a reprotectible state. Query actual pages before claiming coverage."
+    },
+    {
+      "sources": [
+        1,
+        2
+      ],
+      "finding": "Horizon-compatible mesosphere exposes resumable user exceptions: when user handlers are enabled, enter process exception ownership; ReturnFromException success restores saved user PC/registers. This is not a POSIX signal API. Stock libnx weak __libnx_exception_entry rewrites PC/SP, calls ReturnFromException to release kernel exception ownership, then invokes __libnx_exception_handler; returning from that C callback executes svcBreak. It is not a resumable callback. A distinct custom entry/restore path would be necessary; adding ReturnFromException to the existing C crash callback is insufficient."
+    },
+    {
+      "sources": [
+        2,
+        3
+      ],
+      "finding": "One process exception owner: another faulting thread waits, same-thread nested exception cannot enter. Custom handling must avoid taking locks held by faulting writers, allocation, file IO and faults in handler stack/metadata. Reprotect epochs need coordination with all CPU writers; mark dirty before unprotect/retry. CPU page permissions do not detect device/GPU DMA writes or writes through independent writable aliases."
+    },
+    {
+      "sources": [
+        7
+      ],
+      "finding": "shadPS4 implements a host PageManager through signals/protection and Linux userfaultfd; watcher counts, page locks and coalesced ranges are reusable algorithmic evidence. These are host OS facilities, not a Horizon exception implementation. The vendored Switch PageManager is currently an explicit-tracking stub; no working fault tracker is already integrated."
+    },
+    {
+      "sources": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "inference": true,
+      "finding": "Expected cost: first CPU store per armed dirty page requires exception entry/dispatch, bitmap publication, SVC permission change/TLB work and context restore; rearming requires further permission SVCs, coalescible by contiguous range. Faults serialize process-wide; hot-page churn/false sharing can exceed scanning cost. No nanosecond or FPS estimate is supported without a device benchmark."
+    }
+  ],
+  "local_sources": [
+    {
+      "path": "runtime/switch/source/lift_guest_arena.c",
+      "sha256": "ac40ff1998aaf02f1f9e05b2834f83a88dfe3733a044f19dee9718cbb8d6231e"
+    },
+    {
+      "path": "runtime/switch/source/crash_report.c",
+      "sha256": "184e2f8080f8a46256f7aef354f2c00ea52a9660387e60116a4c81d1370dc8b4"
+    },
+    {
+      "path": "renderer/base133/base/video_core/page_manager.cpp",
+      "sha256": "85c75cde2636a26cc9fc1c3f1902607034056978d915bd8e51cd05ab922bbdf5"
+    }
+  ],
+  "conclusion": {
+    "own_unpinned_Normal_pages": "VIABLE_IN_PRINCIPLE_CONDITIONAL: primitives exist if firmware dispatches user exceptions and an explicitly resumable entry is supplied; not yet demonstrated on the target Switch2/libounce stack.",
+    "imported_locked_shared_or_device_written": "NOT_VIABLE_AS_GENERAL_DETECTOR: reprotection eligibility is restricted and CPU permission faults cannot observe device or writable-alias stores.",
+    "F4_current_path": "NOT_A_DROP_IN_R2: heap comes from loader override; actual kernel state/attributes are not captured, crash handler is terminal, and Switch PageManager has no recovery.",
+    "recommendation": "Pass this evidence to R3 for the general detector/cache path. Do not claim Horizon fundamentally cannot resume faults: a narrowly scoped own-page CPU-write tracker is conditionally possible, but extending it requires a separately authorized target capability proof.",
+    "limits": [
+      "Mesosphere is a public compatible kernel implementation, not Nintendo closed-source Horizon or proof of target firmware behavior",
+      "No console permission/fault/resume test performed; firmware user-exception enablement not established",
+      "Switch2/libounce kernel page state, GPU pin attributes and cost not measured"
+    ]
+  }
+}
