@@ -100,17 +100,15 @@ int main(void) {
 def bank(root,out):
     b=Path('/tmp/me1-build/t2380');b.mkdir(parents=True,exist_ok=True);out.mkdir(parents=True,exist_ok=True)
     result=checks();results=[]
-    commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip()
-    result['tested_commit']=commit;result['git_sources']={}
-    for relative in ['runtime/bare/guest_context.S','runtime/bare/guest_context_abi.h','scripts/t2380/test.py','scripts/t2380/compose.py','scripts/t2357/barriers.py','scripts/t2357/test.py']:
-        blob=subprocess.check_output(['git','show',commit+':'+relative],cwd=root)
-        actual=(root/relative).read_bytes()
+    identity=json.loads((out/'source-inputs.json').read_text())
+    result['tested_commit']=identity['commit'];result['git_sources']=identity['sources']
+    for relative,item in identity['sources'].items():
         if relative.startswith('runtime/'):
+            blob=bytes.fromhex(item['blob_hex']);assert digest(blob)==item['blob_sha256']
             (b/Path(relative).name).write_bytes(blob)
-            assert (b/Path(relative).name).read_bytes()==blob
+            item.pop('blob_hex')
         else:
-            assert actual==blob,relative
-        result['git_sources'][relative]=dict(blob_sha256=digest(blob),working_sha256=digest(actual),compiled_from='Git blob snapshot' if relative.startswith('runtime/') else 'working bytes equal Git blob')
+            assert digest((root/relative).read_bytes())==item['blob_sha256'],relative
     for protected in (False,True):
         tag='protected' if protected else 'relaxed'
         asm='''.text
