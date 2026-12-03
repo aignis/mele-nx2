@@ -14,6 +14,9 @@ for cc,mode in [('gcc','native'),('aarch64-linux-gnu-gcc','arm')]:
  exe=O/('off-'+mode);run('compile-'+mode,[cc,*flags,*sources,'-static','-o',exe]);run('run-'+mode,[exe]if mode=='native'else ['qemu-aarch64-static','-cpu','max',exe])
 for name in ['lift_videoout','lift_equeue','lift_render_job','lift_videocore_bridge']:
  obj=O/(name+'.o');run('compile-off-'+name,['aarch64-linux-gnu-gcc',*flags,'-c','runtime/switch/source/'+name+'.c','-o',obj]);undefined=subprocess.check_output(['aarch64-linux-gnu-nm','-u',str(obj)],text=True);assert 'lift_flip_probe'not in undefined and 't2217'not in undefined
+# ON syntax only: the real recorder implementation is deliberately not simulated.
+for name in ['lift_videoout','lift_equeue','lift_render_job','lift_videocore_bridge']:
+ run('compile-on-'+name,['aarch64-linux-gnu-gcc',*flags,'-DLIFT_FLIP_DIAGNOSTIC=1','-c','runtime/switch/source/'+name+'.c','-o',O/(name+'-on.o')])
 # Existing bank extracts real CP producer, worker, ticket and destruction bodies.
 script=(S/'scripts/t2004/worker_bank.py').read_text().replace("pathlib.Path('/tmp/me1-build/t2004/worker')",'pathlib.Path('+repr(str(O/'worker'))+')')
 script=script.replace("cpp=r'''", "cpp='#include \\\""+str(S/'runtime/switch/source/lift_flip_probe.h')+"\\\"\\n'+r'''",1)

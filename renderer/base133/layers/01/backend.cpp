@@ -689,7 +689,7 @@ extern "C" int lift_vc_submit_gfx_capture(const LiftVcSpan* dcbs,uint32_t nd,con
   context->work->Check();
   auto batch=CapturedSubmit::Capture(dcbs,nd,ccbs,nc,capture,release,opaque);
   const auto bytes=batch.bytes;const bool live_indirect=batch.live_indirect;auto* c=context.get();
-  const auto trace_context=lift_flip_probe_current();
+  [[maybe_unused]] const auto trace_context=lift_flip_probe_current();
   c->work->Post([c,batch=std::move(batch) LIFT_FLIP_CAPTURE(trace_context)]() mutable {
    LIFT_FLIP_BIND(trace_bind,trace_context);
    try{
@@ -728,7 +728,7 @@ extern "C" int lift_vc_present_flip(uint32_t index,uint64_t flip_arg,const LiftV
   require(!done || (flip && uint32_t(flip->index)==index && uint64_t(flip->arg)==flip_arg),"flip descriptor mismatch");
  auto* ptr=context.get();
  const auto submit_counts=T2567::Presented();const auto submit_ns=T8::Profile::Now();
- const auto trace_context=lift_flip_probe_current();
+ [[maybe_unused]] const auto trace_context=lift_flip_probe_current();
  ptr->work->Post([ptr,index,flip_arg,submit_counts,submit_ns,completion LIFT_FLIP_CAPTURE(trace_context)]{LIFT_FLIP_BIND(trace_bind,trace_context);T2624::Scope job_probe{LIFT_FLIP_JOB_BEGIN,LIFT_FLIP_JOB_END,(uintptr_t)ptr};try{auto& c=*ptr;require(!c.faulted,"backend faulted");apply_invalidations(c);
   const bool blank=completion->done && completion->flip.index==-1;
   require(blank || (index<c.buffers.size() && c.buffers[index].has_value()),"unregistered present index");
