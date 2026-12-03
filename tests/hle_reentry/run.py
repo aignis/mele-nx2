@@ -25,7 +25,7 @@ c=(root/'tests/hle_reentry/contract.c').read_text().replace('static unsigned fai
 runtime=Path(os.environ.get('T2592_THREADS_SOURCE',str(root/'runtime/switch/source/lift_threads.c'))).read_text()
 context_source=Path(os.environ.get('T2592_CONTEXT_SOURCE',str(root/'runtime/bare/guest_context.c')))
 if os.environ.get('T2592_THREADS_SOURCE'):
- c=c.replace('/* PRODUCTION_QUOTA_AND_DEPTH */','static unsigned lift_preemptive_mode,native_backoff_rounds,lift_native_spin_left;\nstatic void native_progress(const char *n){(void)n;if(lift_preemptive_mode)abort();}\nstatic void native_backoff(void){abort();}\n/* PRODUCTION_QUOTA_AND_DEPTH */')
+ c=c.replace('/* PRODUCTION_QUOTA_AND_DEPTH */','_Thread_local unsigned lift_preemptive_mode __attribute__((visibility("hidden"))),lift_native_spin_left __attribute__((visibility("hidden")));\nstatic unsigned native_backoff_rounds;\nstatic void native_progress(const char *n){(void)n;if(lift_preemptive_mode)abort();}\nstatic void native_backoff(void){abort();}\n/* PRODUCTION_QUOTA_AND_DEPTH */')
 def function(name):
  begin=runtime.index('void '+name+'(');depth=0
  for pos in range(runtime.index('{',begin),len(runtime)):
