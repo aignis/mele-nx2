@@ -30,11 +30,14 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     elf = out / "guest.elf"
     guest_source = "atomic" if name == "atomic-unaligned" else "publish" if name.startswith("publish") else name
-    variant = ["-DMINI_ATOMIC_FAULT_UNALIGNED16"] if name == "atomic-unaligned" else []
+    variant = []
+    if name == "atomic-unaligned":
+        variant.append("-DMINI_ATOMIC_FAULT_UNALIGNED16")
+    if name == "publish-relaxed":
+        variant.append("-DRELAXED")
     sync_names = ("mini_thread_create", "mini_thread_join", "mini_mutex_lock", "mini_mutex_unlock",
                   "mini_cond_wait", "mini_cond_signal") if name == "rendezvous" else ("mini_thread_create", "mini_thread_join") if name.startswith("publish") else ()
     sync_source = [ROOT / "tests" / "minilift" / "guest_sync_stubs.c"] if sync_names else []
-    variant = ["-DRELAXED"] if name == "publish-relaxed" else []
     run([CLANG, "--target=x86_64-unknown-linux-gnu", "-fuse-ld=lld", "-nostdlib", "-static",
          "-fno-stack-protector", "-fno-builtin", "-mno-red-zone", "-mstackrealign", "-mcx16", "-O1",
          *variant, ROOT / "tests" / "minilift" / f"mini_{guest_source}.c", ROOT / "tests" / "minilift" / "native_linux.c", *sync_source, "-o", elf])
