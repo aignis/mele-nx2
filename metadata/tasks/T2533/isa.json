@@ -1,0 +1,41 @@
+{
+  "task": "T2533",
+  "status": "PASS_INCREMENTAL_ISA_ONLY",
+  "candidate": {
+    "switch.map": "224ba9b9fc13ece4f18e99a91cb744a253bf1a339329520dd92df635498c2753",
+    "switch.elf": "9b19fbd32c7f68234ab28376bf0c0be82135a0bab27887cb1b8c6426c3dea89f",
+    "switch-nx2.elf": "c8bd7cc35e3016f5bdd32d75067750f058cda4cd448bb76f4ea7ea857efb5ad1",
+    "F4-fixed720-ME1.nro": "7effa570e0e82180179ea493a25b2bf25aa7449b02ceab5faae27f67c9fa966d"
+  },
+  "object_sha256": "da8e5d54eed077d8fae6edec8e396f07743186b5211163e825eea77428603670",
+  "inherited_LOAD_inputs": 552,
+  "preserved_selected_inputs": 536,
+  "raw_overlay_words": 2605,
+  "linked_overlay_words": 2605,
+  "linked_spans": 23,
+  "linked_overlay_bytes": 9708,
+  "forbidden": 0,
+  "observed_sme_sve": 0,
+  "new_veneers": 0,
+  "evidence": {
+    "object-structure.json": "46beb69f7f60de8f5a4239633457d4c84965ced93c6e2b97ece17fadbc04a5db",
+    "overlay-isa.json": "662cb52fdd47ba192d4edcdde024bf0bb2a4284d02880a52875d841b3fd1d8d9",
+    "inherited-inputs.json": "0699c4f599e8e9f85b2c21058ecaf9b4f192c396468857e37f57f3a443014ef8",
+    "overlay-linked-isa.json": "b1dbfb9761de391fd595e831704f72c2bdc9deb90a2eec14ebed6eb24eb0fba4",
+    "overlay-final-binding.json": "a41a5152bc0dcb52b1099ffdb79ab8f81dcc29a2122a91dd87f75cc8c3da4063",
+    "verification-adapter.json": "d2d8271da86326383529c0f5ce9c728cf6f00e0a549fbb6a9dd0729dbcb4adfc",
+    "config.json": "c5487171aec5468c3accd5038f1738db386fbd3b7a9b942c48ced73ec06a5385",
+    "dispatch-tls.json": "fd75e371c0bb2829dd7bd5824490dda1b96be4a6afa7ebfbabf6c28bce1a7be4",
+    "guards.json": "4e713ee13ad6b4b295fa94878f8e173d3773b597c36f583aa95da431bd77fda7",
+    "nro-elf-binding.json": "224f2448f1202497954532a9ace26e3d47cffc4fbb55cc36c40063fbb5e0e69e",
+    "segment-coverage.json": "cfe6952cfe82d24ecd87bab619be88c0ed09493f71d9d56487bff88c737199a2",
+    "libgcc-final.json": "d04571b6fcd01919b74b48e70eba1859cf4a8d0788284027392c86abd2cf60b3"
+  },
+  "limits": [
+    "ISA only; no repeated correctness review",
+    "No QEMU/Thor/physical/performance acceptance",
+    "Inherited instructions reuse exact F4 input hashes; known F4 guarded libgcc exclusions preserved",
+    "Final overlay instruction scan covers linker relaxation; not relocation target semantic review"
+  ],
+  "utc": "2026-12-03T13:19:10.043747+00:00"
+}

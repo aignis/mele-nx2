@@ -1,12 +1,12 @@
-﻿"""Clean F4 relink with the receipted T2520 overlay, no 2.2 or SD access."""
+"""Clean F4 relink with the receipted T2520 overlay, no 2.2 or SD access."""
 from pathlib import Path
 import subprocess,json,hashlib,shlex,os
 W=Path(__file__).resolve().parents[2];R=Path('/mnt/v/masseffect/me1-sw2');O=R/'out/t2533-fixed720';O.mkdir(exist_ok=True)
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 G=['git','--git-dir='+str(R/'.git')];F='506238816c9fae32768354fa0b1a5591f562cff0'
 blob=lambda c,p:subprocess.check_output(G+['show',c+':'+p])
-rec=json.loads((R/'out/t2520-fixed720/lift_overlay.o.receipt.json').read_text());obj=R/'out/t2520-fixed720/lift_overlay.o'
-assert sha(obj)==rec['object']['sha256']=='2ebb3e2636e98363a30a2581936505ae5eee19ccea61a1ade125665933d659d3'
+rec=json.loads((O/'lift_overlay.o.receipt.json').read_text());obj=O/'lift_overlay.o'
+assert sha(obj)==rec['object']['sha256']
 rows=[]
 for x in rec['sources']+rec['headers']:
  if x.get('origin')!='git':continue
@@ -28,6 +28,6 @@ for cmd,name in [(command,'link.log'),(['python3',str(W/'scripts/patch_replay_li
  with (O/name).open('w') as f:subprocess.run(cmd,check=True,cwd=O,stdout=f,stderr=subprocess.STDOUT)
 for p,h in selected.items():assert sha(p)==h
 isa=json.loads((W/'metadata/tasks/T2527/receipt.json').read_text())
-for name in ['switch.elf','switch-nx2.elf','F4-fixed720-ME1.nro']:assert sha(O/name)==isa['candidate'][name],('ISA binding differs',name)
-(O/'identity.json').write_text(json.dumps(dict(task='T2533',base=F,selected={'switch':selected},commands={'switch':command},artifacts={p.name:dict(sha256=sha(p),bytes=p.stat().st_size) for p in O.iterdir() if p.suffix in ['.elf','.nro','.map']},isa='T2527 reused: exact ELF and NRO bytes',coverage='Inherited objects conserved by hash, source-to-object not reaccredited; T2520 overlay compile receipt reused'),indent=2))
-print('CLEAN_LINK_CHECK_NRO_EXACT_ISA_PASS')
+same_isa=all(sha(O/name)==isa['candidate'][name] for name in ['switch.elf','switch-nx2.elf','F4-fixed720-ME1.nro'])
+(O/'identity.json').write_text(json.dumps(dict(task='T2533',base=F,selected={'switch':selected},commands={'switch':command},artifacts={p.name:sha(p) for p in O.iterdir() if p.suffix in ['.elf','.nro','.map']},isa=('T2527 exact reuse' if same_isa else 'NEW_INCREMENTAL_AUDIT_REQUIRED'),coverage='Inherited objects conserved by hash, source-to-object not reaccredited; T2533 exact-blob normalized overlay recompiled with wrapper receipt'),indent=2))
+print('CLEAN_LINK_CHECK_NRO_PASS; exact old ISA:',same_isa)

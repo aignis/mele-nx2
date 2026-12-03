@@ -1,0 +1,82 @@
+{
+  "task": "T2533",
+  "status": "READY_SINGLE_REVIEW_NO_FTP",
+  "base": "506238816c9fae32768354fa0b1a5591f562cff0",
+  "inputs": [
+    "8ee49a7bb3e8a4772537f0f4120d39b396cde709",
+    "979e6548b0f2af91ca38bc889dfa286b74909474"
+  ],
+  "artifacts": {
+    "switch.map": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2533-fixed720\\switch.map",
+      "sha256": "224ba9b9fc13ece4f18e99a91cb744a253bf1a339329520dd92df635498c2753",
+      "bytes": 27563397
+    },
+    "switch.elf": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2533-fixed720\\switch.elf",
+      "sha256": "9b19fbd32c7f68234ab28376bf0c0be82135a0bab27887cb1b8c6426c3dea89f",
+      "bytes": 231160896
+    },
+    "switch-nx2.elf": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2533-fixed720\\switch-nx2.elf",
+      "sha256": "c8bd7cc35e3016f5bdd32d75067750f058cda4cd448bb76f4ea7ea857efb5ad1",
+      "bytes": 231160896
+    },
+    "F4-fixed720-ME1.nro": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2533-fixed720\\F4-fixed720-ME1.nro",
+      "sha256": "7effa570e0e82180179ea493a25b2bf25aa7449b02ceab5faae27f67c9fa966d",
+      "bytes": 122675256
+    }
+  },
+  "overlay_object_sha256": "da8e5d54eed077d8fae6edec8e396f07743186b5211163e825eea77428603670",
+  "compile_receipt_sha256": "98bb5c117411e0ac0bf30ae638f3c060bd7a84f16970805ea93c0332d224e907",
+  "preflight_sha256": "84c4ec8b4b44c2591abff1c8cf244ef5e0bba4893b241d17225407c2973bd1db",
+  "isa_receipt_sha256": "757d7af49691ad815925bc984518371d596d68c24f8486054f6aba367ad64ac6",
+  "qemu": {
+    "status": "PASS_ARM_CONFIG_FIOS",
+    "binary_sha256": "829633ff58f0290a6d994dade90a57b16002ad0a7c00c86b771ed9ff15cae785",
+    "command": [
+      "aarch64-linux-gnu-gcc",
+      "-static",
+      "-D_GNU_SOURCE",
+      "-D__SWITCH__",
+      "-DLIFT_RUNTIME_TRACE=0",
+      "-std=c11",
+      "-O1",
+      "-g",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-I/mnt/v/masseffect/me1-sw2/.relevo/worktrees/t2432-collector/scripts/t2510",
+      "-I/mnt/v/masseffect/me1-sw2/.relevo/worktrees/t2432-collector/runtime/switch/source",
+      "-I/mnt/v/masseffect/me1-sw2/.relevo/worktrees/t2432-collector/runtime/bare",
+      "-I/tmp/me1-build/t2533/tests",
+      "/mnt/v/masseffect/me1-sw2/.relevo/worktrees/t2432-collector/scripts/t2510/bank.c",
+      "/mnt/v/masseffect/me1-sw2/.relevo/worktrees/t2432-collector/runtime/switch/source/lift_overlay.c",
+      "-Wl,--gc-sections",
+      "-o",
+      "/tmp/me1-build/t2533/tests/bank-arm"
+    ],
+    "limits": "Platform stubs, synthetic fixture; no guest/GPU or physical dimension validation; host tests not repeated"
+  },
+  "profiles": {
+    "Original": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2533-fixed720\\Original.cfg",
+      "sha256": "4832be77321d6d47c327f600300a216184b240edabcc314b715db625038ecd64",
+      "install": "V:\\masseffect\\me1-sw2\\out\\t2533-fixed720\\install-Original.json"
+    },
+    "fixed720": {
+      "path": "V:\\masseffect\\me1-sw2\\out\\t2533-fixed720\\fixed720.cfg",
+      "sha256": "4964380dc8b404f9cb361cc1faa0b3091f75a5ddb7aba74de041f04df2593edf",
+      "install": "V:\\masseffect\\me1-sw2\\out\\t2533-fixed720\\install-fixed720.json"
+    }
+  },
+  "limits": [
+    "Exact F4 inputs except lift_overlay.o; no 2.2",
+    "Inherited objects conserved by hash, not new source-to-object accreditation",
+    "Host functional tests previously approved; not repeated for CRLF normalization",
+    "QEMU platform stubs and synthetic fixture; physical resolution/performance unmeasured",
+    "Original restores canonical profile, not unrelated prior settings; exit game and restart for boot resolution",
+    "No FTP or SD configuration changes"
+  ],
+  "utc": "2026-12-03T13:19:27.558953+00:00"
+}
