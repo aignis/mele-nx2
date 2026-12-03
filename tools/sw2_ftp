@@ -340,7 +340,7 @@ def cmd_put_batch(args):
                 ftp.rename(rec['source'], rec['destination'])
                 rec['status'] = 'archived'
                 write_json(args.receipt, receipt)
-        receipt['inventory'] = {d:list_entries(ftp,d) for d in ('/switch','/switch/old')} if archives else {}
+        receipt['inventory'] = {d:list_entries(ftp,d) for d in ('/switch','/switch/old')} if archives or batch.get('record_inventory', False) else {}
         receipt['complete'] = True
     except (OSError, EOFError, ftplib.Error, ValueError, KeyError, TypeError) as exc:
         receipt['error'] = f"{type(exc).__name__}: {exc}"
