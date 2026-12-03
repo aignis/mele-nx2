@@ -594,7 +594,7 @@ ImageId TextureCache::FindImage(ImageDesc& desc, bool exact_fmt) {
         T249::EvictionScope recovery{[&] {
             tile_manager.DiscardCompletedScratch();
             T718::Collect<ImageId>([&](auto visit) {
-                lru_cache.ForEachItemBelow(gc_tick, visit);
+                lru_cache.ForEachItemBelow(gc_tick, [&](Image& image) { return visit(image.cache_id); });
             }, [&](ImageId old_id) {
                 const auto& old = slot_images[old_id];
                 if (old.tick_accessed_last >= scheduler.CurrentTick()) return T718::Current;
@@ -953,14 +953,17 @@ vk::Sampler TextureCache::GetSampler(const AmdGpu::Sampler& sampler,
     const u64 hash = XXH3_64bits(&sampler, sizeof(sampler));
 
     std::scoped_lock lock{samplers_mutex};
-    const auto [it, new_sampler] = samplers.try_emplace(hash, instance, sampler, border_color_base);
+    const auto [it, new_sampler] = samplers.try_emplace(hash);
     if (new_sampler) {
-        samplers.at(hash).lru_id = sampler_lru_cache.Insert(hash, gc_tick);
-    } else {
-        sampler_lru_cache.Touch(it->second.lru_id, gc_tick);
+        it.value() = slot_samplers.insert(instance, sampler, border_color_base);
+        Sampler& entry = slot_samplers[it->second];
+        entry.hash = hash;
+        entry.cache_id = it->second;
+        sampler_lru_cache.Insert(entry, gc_tick);
     }
-
-    return it->second.Handle();
+    Sampler& entry = slot_samplers[it->second];
+    sampler_lru_cache.Touch(entry, gc_tick);
+    return entry.Handle();
 }
 
 void TextureCache::RegisterImage(ImageId image_id) {
@@ -971,9 +974,11 @@ void TextureCache::RegisterImage(ImageId image_id) {
     image.flags |= ImageFlagBits::Registered;
     total_used_memory += Common::AlignUp(image.info.guest_size, 1024);
     T32::image_bytes += Common::AlignUp(image.info.guest_size,1024);
-    image.lru_id = lru_cache.Insert(image_id, gc_tick);
-    ForEachPage(image.info.guest_address, image.info.guest_size,
-                [this, image_id](u64 page) { page_table[page].push_back(image_id); });
+    image.cache_id = image_id;
+    lru_cache.Insert(image, gc_tick);
+    const BucketEntry entry{image.info.guest_address, image.info.guest_size, image_id};
+    ForEachPage(entry.address, entry.size,
+                [this, entry](u64 page) { page_table[page].push_back(entry); });
 }
 
 void TextureCache::UnregisterImage(ImageId image_id) {
@@ -982,7 +987,7 @@ void TextureCache::UnregisterImage(ImageId image_id) {
     ASSERT_MSG(True(image.flags & ImageFlagBits::Registered),
                "Trying to unregister an already unregistered image");
     image.flags &= ~ImageFlagBits::Registered;
-    lru_cache.Free(image.lru_id);
+    lru_cache.Free(image);
     total_used_memory -= Common::AlignUp(image.info.guest_size, 1024);
     T32::image_bytes -= Common::AlignUp(image.info.guest_size,1024);
     ForEachPage(image.info.guest_address, image.info.guest_size, [this, image_id](u64 page) {
@@ -992,7 +997,7 @@ void TextureCache::UnregisterImage(ImageId image_id) {
             return;
         }
         auto& image_ids = *page_it;
-        const auto vector_it = std::ranges::find(image_ids, image_id);
+        const auto vector_it = std::ranges::find(image_ids, image_id, &BucketEntry::id);
         if (vector_it == image_ids.end()) {
             ASSERT_MSG(false, "Unregistering unregistered image in page=0x{:x}", page << PageShift);
             return;
@@ -1143,12 +1148,12 @@ void TextureCache::GarbageCollectImages() {
         ticks_to_destroy = std::min(ticks_to_destroy, gc_tick);
         num_deletions = aggresive ? 40 : pressured ? 20 : 10;
     };
-    const auto clean_up = [&](ImageId image_id) {
+    const auto clean_up = [&](Image& image) {
+        const ImageId image_id = image.cache_id;
         if (num_deletions == 0) {
             return true;
         }
         ++T31::visited;
-        auto& image = slot_images[image_id];
         const bool download = image.SafeToDownload();
         const bool tiled = image.info.IsTiled();
         if (tiled && download) {
@@ -1210,14 +1215,15 @@ void TextureCache::GarbageCollectSamplers() {
         ticks_to_destroy = std::min(ticks_to_destroy, gc_tick);
         num_deletions = aggresive ? 40 : pressured ? 20 : 10;
     };
-    const auto clean_up = [&](u64 hash) {
+    const auto clean_up = [&](Sampler& sampler) {
         if (num_deletions == 0) {
             return true;
         }
         --num_deletions;
-        const size_t lru_id = samplers.at(hash).lru_id;
-        samplers.erase(hash);
-        sampler_lru_cache.Free(lru_id);
+        const auto id = sampler.cache_id;
+        sampler_lru_cache.Free(sampler);
+        samplers.erase(sampler.hash);
+        slot_samplers.erase(id);
         return false;
     };
 
@@ -1241,8 +1247,8 @@ void TextureCache::RunGarbageCollector() {
     GarbageCollectSamplers();
 }
 
-void TextureCache::TouchImage(const Image& image) {
-    lru_cache.Touch(image.lru_id, gc_tick);
+void TextureCache::TouchImage(Image& image) {
+    lru_cache.Touch(image, gc_tick);
 }
 
 void TextureCache::DeleteImage(ImageId image_id) {
@@ -2210,14 +2216,17 @@ vk::Sampler TextureCache::GetSampler(const AmdGpu::Sampler& sampler,
     const u64 hash = XXH3_64bits(&sampler, sizeof(sampler));
 
     std::scoped_lock lock{samplers_mutex};
-    const auto [it, new_sampler] = samplers.try_emplace(hash, instance, sampler, border_color_base);
+    const auto [it, new_sampler] = samplers.try_emplace(hash);
     if (new_sampler) {
-        samplers.at(hash).lru_id = sampler_lru_cache.Insert(hash, gc_tick);
-    } else {
-        sampler_lru_cache.Touch(it->second.lru_id, gc_tick);
+        it.value() = slot_samplers.insert(instance, sampler, border_color_base);
+        Sampler& entry = slot_samplers[it->second];
+        entry.hash = hash;
+        entry.cache_id = it->second;
+        sampler_lru_cache.Insert(entry, gc_tick);
     }
-
-    return it->second.Handle();
+    Sampler& entry = slot_samplers[it->second];
+    sampler_lru_cache.Touch(entry, gc_tick);
+    return entry.Handle();
 }
 
 void TextureCache::RegisterImage(ImageId image_id) {
@@ -2228,9 +2237,11 @@ void TextureCache::RegisterImage(ImageId image_id) {
     image.flags |= ImageFlagBits::Registered;
     total_used_memory += Common::AlignUp(image.info.guest_size, 1024);
     T32::image_bytes += Common::AlignUp(image.info.guest_size,1024);
-    image.lru_id = lru_cache.Insert(image_id, gc_tick);
-    ForEachPage(image.info.guest_address, image.info.guest_size,
-                [this, image_id](u64 page) { page_table[page].push_back(image_id); });
+    image.cache_id = image_id;
+    lru_cache.Insert(image, gc_tick);
+    const BucketEntry entry{image.info.guest_address, image.info.guest_size, image_id};
+    ForEachPage(entry.address, entry.size,
+                [this, entry](u64 page) { page_table[page].push_back(entry); });
 }
 
 void TextureCache::UnregisterImage(ImageId image_id) {
@@ -2239,7 +2250,7 @@ void TextureCache::UnregisterImage(ImageId image_id) {
     ASSERT_MSG(True(image.flags & ImageFlagBits::Registered),
                "Trying to unregister an already unregistered image");
     image.flags &= ~ImageFlagBits::Registered;
-    lru_cache.Free(image.lru_id);
+    lru_cache.Free(image);
     total_used_memory -= Common::AlignUp(image.info.guest_size, 1024);
     T32::image_bytes -= Common::AlignUp(image.info.guest_size,1024);
     ForEachPage(image.info.guest_address, image.info.guest_size, [this, image_id](u64 page) {
@@ -2249,7 +2260,7 @@ void TextureCache::UnregisterImage(ImageId image_id) {
             return;
         }
         auto& image_ids = *page_it;
-        const auto vector_it = std::ranges::find(image_ids, image_id);
+        const auto vector_it = std::ranges::find(image_ids, image_id, &BucketEntry::id);
         if (vector_it == image_ids.end()) {
             ASSERT_MSG(false, "Unregistering unregistered image in page=0x{:x}", page << PageShift);
             return;
@@ -2384,12 +2395,12 @@ void TextureCache::GarbageCollectImages() {
         ticks_to_destroy = std::min(ticks_to_destroy, gc_tick);
         num_deletions = aggresive ? 40 : pressured ? 20 : 10;
     };
-    const auto clean_up = [&](ImageId image_id) {
+    const auto clean_up = [&](Image& image) {
+        const ImageId image_id = image.cache_id;
         if (num_deletions == 0) {
             return true;
         }
         ++T31::visited;
-        auto& image = slot_images[image_id];
         const bool download = image.SafeToDownload();
         const bool tiled = image.info.IsTiled();
         if (tiled && download) {
@@ -2450,14 +2461,15 @@ void TextureCache::GarbageCollectSamplers() {
         ticks_to_destroy = std::min(ticks_to_destroy, gc_tick);
         num_deletions = aggresive ? 40 : pressured ? 20 : 10;
     };
-    const auto clean_up = [&](u64 hash) {
+    const auto clean_up = [&](Sampler& sampler) {
         if (num_deletions == 0) {
             return true;
         }
         --num_deletions;
-        const size_t lru_id = samplers.at(hash).lru_id;
-        samplers.erase(hash);
-        sampler_lru_cache.Free(lru_id);
+        const auto id = sampler.cache_id;
+        sampler_lru_cache.Free(sampler);
+        samplers.erase(sampler.hash);
+        slot_samplers.erase(id);
         return false;
     };
 
@@ -2481,8 +2493,8 @@ void TextureCache::RunGarbageCollector() {
     GarbageCollectSamplers();
 }
 
-void TextureCache::TouchImage(const Image& image) {
-    lru_cache.Touch(image.lru_id, gc_tick);
+void TextureCache::TouchImage(Image& image) {
+    lru_cache.Touch(image, gc_tick);
 }
 
 void TextureCache::DeleteImage(ImageId image_id) {

@@ -40,8 +40,19 @@ class TextureCache {
 
     using ImageIds = boost::container::small_vector<ImageId, 16>;
 
+    struct BucketEntry {
+        VAddr address;
+        u64 size;
+        ImageId id;
+
+        bool Overlaps(VAddr addr, size_t length) const {
+            return addr < address + size && address < addr + length;
+        }
+    };
+    using ImageEntries = boost::container::small_vector<BucketEntry, 16>;
+
     struct Traits {
-        using Entry = ImageIds;
+        using Entry = ImageEntries;
         static constexpr size_t AddressSpaceBits = 40;
         static constexpr size_t FirstLevelBits = 10;
         static constexpr size_t PageBits = 20;
@@ -249,20 +260,21 @@ public:
                     return;
                 }
             }
-            for (const ImageId image_id : *it) {
-                Image& image = slot_images[image_id];
-                const u64 base_page = image.info.guest_address >> Traits::PageBits;
+            for (const BucketEntry& entry : *it) {
+                const u64 base_page = entry.address >> Traits::PageBits;
                 if (page != std::max(first_page, base_page)) {
                     continue;
                 }
                 if constexpr (MatchAddress) {
-                    if (image.info.guest_address != cpu_addr) {
+                    if (entry.address != cpu_addr) {
                         continue;
                     }
                 }
-                if (!image.Overlaps(cpu_addr, size)) {
+                if (!entry.Overlaps(cpu_addr, size)) {
                     continue;
                 }
+                const ImageId image_id = entry.id;
+                Image& image = slot_images[image_id];
                 if constexpr (BOOL_BREAK) {
                     if (func(image_id, image)) {
                         return true;
@@ -325,7 +337,7 @@ private:
     void DeleteImage(ImageId image_id);
 
     /// Touch the image in the LRU cache.
-    void TouchImage(const Image& image);
+    void TouchImage(Image& image);
 
     void FreeImage(ImageId image_id) {
         UntrackImage(image_id);
@@ -346,7 +358,8 @@ private:
     TileManager tile_manager;
     Common::SlotVector<Image> slot_images;
     Common::SlotVector<ImageView> slot_image_views;
-    tsl::robin_map<u64, Sampler> samplers;
+    Common::SlotVector<Sampler> slot_samplers{65535};
+    tsl::robin_map<u64, Common::SlotId> samplers;
     std::unordered_set<ImageId> download_images;
     u64 total_used_memory = 0;
     u64 trigger_gc_memory = 0;
@@ -357,8 +370,8 @@ private:
     u64 pressure_gc_samplers = 0;
     u64 critical_gc_samplers = 0;
     u64 gc_tick = 0;
-    Common::LeastRecentlyUsedCache<ImageId, u64> lru_cache;
-    Common::LeastRecentlyUsedCache<u64, u64> sampler_lru_cache;
+    Common::LRUCache<Image> lru_cache;
+    Common::LRUCache<Sampler> sampler_lru_cache;
     bool readback_linear_images;
     PageTable page_table;
     std::recursive_mutex mutex;
