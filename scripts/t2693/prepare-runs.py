@@ -24,6 +24,7 @@ for i in range(16):
   if n=='run.py':s=s.replace("'nosample'","'sample'")
   if n=='measure.py':
    s=s.replace('--duration 185','--duration 60')
+   s=s.replace("(O/'perf-report.txt').write_text(text)","(O/'perf-report.txt').write_text(text)\n  text=shell('simpleperf report -i '+remote+'/cpu.perf --sort tid,dso,symbol --percent-limit 0 --raw-period -n --csv');(O/'self-report.csv').write_text(text)")
    s=s.replace('t2548_enabled','t2693_enabled').replace("==0;threads=","=="+str(int(mode=='on'))+";threads=")
    s=s.replace("a += [(syms['g_threads']", "a += [(v,8) for k,v in syms.items() if k.startswith('t2693_') and k not in ['t2693_enabled','t2693_targets']]\n a += [(syms['g_threads']")
    s=s.replace('rec=dict(label=label,','extra={k:int.from_bytes(m[v],\'little\') for k,v in syms.items() if k.startswith(\'t2693_\') and k not in [\'t2693_enabled\',\'t2693_targets\']}\n if extra[\'t2693_dispatch_count\']:\n  size=min(extra[\'t2693_dispatch_count\'],4096)*8;raw=memory([(syms[\'t2693_targets\'],size)])[syms[\'t2693_targets\']];extra[\'targets\']=sorted(set(struct.unpack(\'<\'+\'Q\'*(size//8),raw)))\n rec=dict(tree=extra,label=label,')
