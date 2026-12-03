@@ -1,0 +1,165 @@
+{
+  "task": "T2504",
+  "stopped_task": "T2501",
+  "status": "PRESERVED_PARKED_BY_PRIORITY_819",
+  "production_candidate": "out/t2495-compose22/switch/F4-22-ME1.nro",
+  "candidate_unchanged": true,
+  "nro_composed": false,
+  "background_processes": 0,
+  "renderer": {
+    "source_commit": "c4a779c5c0d1dd8e9bcd6660d72a37295de1139b",
+    "affected": 6,
+    "objects": [
+      {
+        "unit": "backend.cpp.o",
+        "path": "/mnt/v/masseffect/me1-sw2/out/t2501-trace/backend.cpp.o",
+        "sha256": "0a64eb948bc9b63f7935f89460b3750d8f4a5f26d026e74dbdf3e93cb5a51391",
+        "receipt": "/mnt/v/masseffect/me1-sw2/out/t2501-trace/backend.cpp.o.receipt.json",
+        "receipt_sha256": "3d3e3d3a12033b2bc8bad8bfa60b2e02dea02521be8325f37ee0bbbf4762da22"
+      },
+      {
+        "unit": "src__video_core__buffer_cache__buffer_cache.cpp.o",
+        "path": "/mnt/v/masseffect/me1-sw2/out/t2501-trace/src__video_core__buffer_cache__buffer_cache.cpp.o",
+        "sha256": "1649cc774647b1f507da7ba2da757ab0bec3e42a2b6b747f746db35fdd3ea352",
+        "receipt": "/mnt/v/masseffect/me1-sw2/out/t2501-trace/src__video_core__buffer_cache__buffer_cache.cpp.o.receipt.json",
+        "receipt_sha256": "08c139b2daab66273f851e415b9ea22d2436722e037d56f7bad72bc8689ffdb5"
+      },
+      {
+        "unit": "src__video_core__amdgpu__liverpool.cpp.o",
+        "path": "/mnt/v/masseffect/me1-sw2/out/t2501-trace/src__video_core__amdgpu__liverpool.cpp.o",
+        "sha256": "5db3765a8a0f70f25fa9c55568eb10ffc2057b34063bab89d1613c9a760de9c4",
+        "receipt": "/mnt/v/masseffect/me1-sw2/out/t2501-trace/src__video_core__amdgpu__liverpool.cpp.o.receipt.json",
+        "receipt_sha256": "a04caa01fae68019f12d1ac3e5437b32b57451952a91a5436a83c998a109db8d"
+      },
+      {
+        "unit": "src__video_core__renderer_vulkan__vk_scheduler.cpp.o",
+        "path": "/mnt/v/masseffect/me1-sw2/out/t2501-trace/src__video_core__renderer_vulkan__vk_scheduler.cpp.o",
+        "sha256": "30ba3595c1aea61270d34fef2cd1bd08c16d914b6a50c211022d7e864b5eec06",
+        "receipt": "/mnt/v/masseffect/me1-sw2/out/t2501-trace/src__video_core__renderer_vulkan__vk_scheduler.cpp.o.receipt.json",
+        "receipt_sha256": "371ac0685bbd815536373d27897179016ba95c10a69b5b940a51f4aa800f8017"
+      },
+      {
+        "unit": "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+        "path": "/mnt/v/masseffect/me1-sw2/out/t2501-trace/src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+        "sha256": "f25822868532c5801190432515d4b537efabb6b2965eba0fe2f66869c454dc57",
+        "receipt": "/mnt/v/masseffect/me1-sw2/out/t2501-trace/src__video_core__renderer_vulkan__vk_rasterizer.cpp.o.receipt.json",
+        "receipt_sha256": "7f6e580f74118dae8db691eccacacd15c6a23cd21d6dc8726f20586d45c6dc79"
+      },
+      {
+        "unit": "src__video_core__renderer_vulkan__vk_pipeline_cache.cpp.o",
+        "path": "/mnt/v/masseffect/me1-sw2/out/t2501-trace/src__video_core__renderer_vulkan__vk_pipeline_cache.cpp.o",
+        "sha256": "e8706028826d3e55b32e7672004d299f81ae0e4b188bdeb128b2cf10f4bde3cd",
+        "receipt": "/mnt/v/masseffect/me1-sw2/out/t2501-trace/src__video_core__renderer_vulkan__vk_pipeline_cache.cpp.o.receipt.json",
+        "receipt_sha256": "a5fcdab426a0014e1e6f6bd9e992735750b777e22d38ffd380cf729504735fba"
+      }
+    ],
+    "archive_or_link": false
+  },
+  "runtime": {
+    "commit": "e1/t2501-switch-overlap-trace",
+    "objects": [
+      {
+        "member": "lift_overlay.o",
+        "path": "/mnt/v/masseffect/me1-sw2/out/t2501-trace/runtime/lift_overlay.o",
+        "sha256": "39ba61b761f8bc2e09c08101d55b9121b8adfac4d2283f18fb896e9e10b3fce3",
+        "receipt": "/mnt/v/masseffect/me1-sw2/out/t2501-trace/runtime/lift_overlay.o.receipt.json"
+      },
+      {
+        "member": "lift_trace_capture.o",
+        "path": "/mnt/v/masseffect/me1-sw2/out/t2501-trace/runtime/lift_trace_capture.o",
+        "sha256": "febfac5e4afbb4485e58594c6db6d2f6a1befc145748e6939df9948557dc821b",
+        "receipt": "/mnt/v/masseffect/me1-sw2/out/t2501-trace/runtime/lift_trace_capture.o.receipt.json"
+      },
+      {
+        "member": "lift_trace_capture_switch.o",
+        "path": "/mnt/v/masseffect/me1-sw2/out/t2501-trace/runtime/lift_trace_capture_switch.o",
+        "sha256": "62e9919a6da10c9bed7ab7be6806cf8c025af7309a8ae0b4c588091c44dd6a07",
+        "receipt": "/mnt/v/masseffect/me1-sw2/out/t2501-trace/runtime/lift_trace_capture_switch.o.receipt.json"
+      }
+    ],
+    "runtime_sync_abi": "unchanged trace OFF; no lift_sync dependency"
+  },
+  "bank": {
+    "path": "out\\t2501-trace\\bank\\1796300693761991049\\result.json",
+    "sha256": "a7cf24506e0cd91ed1440af39b8607c5adb9acf4cb14fe3310ea23af3765fd1c",
+    "result": {
+      "status": "PASS_CANDIDATE_ACTIVATION_EXPORT_READBACK",
+      "events": 156,
+      "tids": [
+        1647,
+        1648,
+        1649,
+        1650,
+        1651,
+        1652,
+        1654,
+        1655,
+        1656,
+        1657
+      ],
+      "batches": {
+        "1": 1,
+        "2": 2,
+        "3": 1
+      },
+      "kinds": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "lost": 0,
+      "binary_sha256": "3eaa57820ecf9cdb7013bb35185495bee5576f6058dc749d6fad2e5d40895fa2",
+      "limits": [
+        "Real FIFO/submit/present wait prefix and CP methods; controlled PM4; Vulkan tail excluded.",
+        "Real capture controller and pull ABI; session-path and thread inventory stubs; no Switch SD test.",
+        "Synthetic controller clock reaches 60s; host CPU timing is not physical Switch overhead."
+      ]
+    }
+  },
+  "source_delta": [
+    "runtime/switch/source/lift_trace_capture.c: optional LIFT_RENDERER_CAPTURE_ONLY; suppress runtime snapshots and label missing inventory explicitly"
+  ],
+  "activation": [
+    "Current trace-OFF candidate cannot activate TID/ticket capture.",
+    "Prepared separate six-object renderer trace closure plus three ABI-independent controller/UI objects with receipts.",
+    "Advanced capture action: one bounded 60s arm per process; files trace-abi2.bin/json; fsync and readback verification.",
+    "For performance use unchanged trace-OFF NRO; diagnostic NRO not linked or delivered."
+  ],
+  "cost": {
+    "record_bytes": 64,
+    "capacity": 16384,
+    "ring_slot_bytes": 72,
+    "ring_slots_total_bytes": 1179648,
+    "consumer_stack_bytes": 131072,
+    "drain_records_per_step": 64,
+    "consumer_period_ns": 1000000,
+    "active_event": "monotonic clock + svcGetThreadId + bounded atomic reservation; loss counter on contention/full",
+    "physical_CPU_cost": "unmeasured"
+  },
+  "limits": [
+    "No physical capture or SD persistence test; host ASan/UBSan fixture uses real FIFO/submit/present wait prefix/CP and controller with controlled PM4; Vulkan tail omitted.",
+    "156 events, ten TIDs, zero loss; next batch returns before previous CP completion; capture binary read back.",
+    "Renderer closure uses six inherited affected members from prior187-unit scan; no fresh full187 scan.",
+    "No NRO link/QEMU/check_nro/ISA/review for trace variant; do not combine with current functional candidate without resumed gates.",
+    "Renderer-only mode intentionally excludes runtime inventory, wait objects and their sync ABI.",
+    "Ring CAS can lose events; nonzero lost makes overlap evidence incomplete; functional gate remains independent."
+  ],
+  "utc": "2026-12-03T12:26:04.483078+00:00"
+}
