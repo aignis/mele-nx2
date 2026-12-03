@@ -1,4 +1,3 @@
-#include "t2217_trace.h"
 #include "candidate115.h"
 #ifdef T8_DRAIN_TEST
 #include <chrono>
@@ -111,7 +110,7 @@ Liverpool::Liverpool() {
 
 Liverpool::~Liverpool() {
     process_thread.request_stop();
-    T2217::Emit(T2217::Notify,reinterpret_cast<uintptr_t>(this)); submit_cv.notify_all();
+    submit_cv.notify_all();
     process_thread.join();
     // Owners outlive Liverpool; destroy suspended graphics, CE and indirect tasks first.
     for(auto& queue : mapped_queues) {
@@ -141,10 +140,8 @@ void Liverpool::Process(std::stop_token stoken) {
     while (!stoken.stop_requested()) {
         {
             std::unique_lock lk{submit_mutex};
-            T2217::Emit(T2217::QueueWaitBegin,reinterpret_cast<uintptr_t>(this));
             Common::CondvarWait(submit_cv, lk, stoken,
                                 [this] { return num_commands || num_submits || submit_done; });
-            T2217::Emit(T2217::QueueWaitEnd,reinterpret_cast<uintptr_t>(this));
             if (!stoken.stop_requested()) cp_processing = true;
         }
         if (stoken.stop_requested()) {
@@ -170,10 +167,6 @@ void Liverpool::Process(std::stop_token stoken) {
                 }
                 task = queue.submits.front();
             }
-#if T2217_TRACE
-            T2217::Bind trace_bind{task.promise().trace_context};
-#endif
-            T2217::Scope trace_scope{T2217::CpEnter,T2217::CpExit,reinterpret_cast<uintptr_t>(this),uint64_t(curr_qid)};
             if (!capture_open) { VideoCore::StartCapture(); capture_open = true; }
             task.resume();
 
@@ -196,9 +189,9 @@ void Liverpool::Process(std::stop_token stoken) {
                 queue.submits.pop();
 
                 std::scoped_lock lock2{submit_mutex};
-                if (completed_ticket) {cp_submit_completed = completed_ticket; T2217::Emit(T2217::CpComplete,reinterpret_cast<uintptr_t>(this),completed_ticket);}
+                if (completed_ticket) cp_submit_completed = completed_ticket;
                 --num_submits;
-                T2217::Emit(T2217::Notify,reinterpret_cast<uintptr_t>(this)); submit_cv.notify_all();
+                submit_cv.notify_all();
             }
         }
 
@@ -206,14 +199,14 @@ void Liverpool::Process(std::stop_token stoken) {
         {
             std::scoped_lock lk{submit_mutex};
             cp_processing = false;
-            T2217::Emit(T2217::Notify,reinterpret_cast<uintptr_t>(this)); submit_cv.notify_all();
+            submit_cv.notify_all();
         }
     }
     {
         std::scoped_lock lk{submit_mutex};
         cp_processing = false;
         cp_stopped = true;
-        T2217::Emit(T2217::Notify,reinterpret_cast<uintptr_t>(this)); submit_cv.notify_all();
+        submit_cv.notify_all();
     }
 }
 
@@ -1381,7 +1374,6 @@ u64 Liverpool::SubmitDone() {
 }
 
 u64 Liverpool::SubmitOwnedGfx(std::span<const CmdBuffer> buffers, bool& published) {
-    T2217::Bind trace_batch{T2217::Current().batch ? T2217::Current() : T2217::NewBatch()};
     published = false;
     std::vector<Task::Handle> prepared;
     prepared.reserve(buffers.size()+1);
@@ -1389,10 +1381,6 @@ u64 Liverpool::SubmitOwnedGfx(std::span<const CmdBuffer> buffers, bool& publishe
     try {
         for (const auto& [dcb, ccb] : buffers) prepared.push_back(ProcessGraphics(dcb, ccb).Detach());
         prepared.push_back(ProcessSubmitDone().Detach());
-#if T2217_TRACE
-        for(auto handle : prepared) handle.promise().trace_context=T2217::Current();
-#endif
-
         auto& queue = mapped_queues[GfxQueueId];
         std::scoped_lock qlock{queue.m_access};
         std::scoped_lock slock{submit_mutex};
@@ -1401,11 +1389,10 @@ u64 Liverpool::SubmitOwnedGfx(std::span<const CmdBuffer> buffers, bool& publishe
                 queue.submits.emplace(handle); // Can fail after earlier handles were published.
                 ++transferred; ++num_submits; published = true;
             }
-        } catch (...) { T2217::Emit(T2217::PublishFailed,reinterpret_cast<uintptr_t>(this),transferred); T2217::Emit(T2217::Notify,reinterpret_cast<uintptr_t>(this)); submit_cv.notify_all(); throw; }
+        } catch (...) { submit_cv.notify_all(); throw; }
         const u64 ticket = ++cp_submit_requested;
-        T2217::Emit(T2217::Enqueue,reinterpret_cast<uintptr_t>(this),ticket);
         prepared.back().promise().completion_ticket = ticket;
-        T2217::Emit(T2217::Notify,reinterpret_cast<uintptr_t>(this)); submit_cv.notify_all();
+        submit_cv.notify_all();
         return ticket;
     } catch (...) {
         for (size_t i=transferred;i<prepared.size();++i) prepared[i].destroy();
@@ -1414,7 +1401,6 @@ u64 Liverpool::SubmitOwnedGfx(std::span<const CmdBuffer> buffers, bool& publishe
 }
 
 void Liverpool::SubmitGfx(std::span<const u32> dcb, std::span<const u32> ccb) {
-    T2217::Bind trace_batch{T2217::NewBatch()};
     auto& queue = mapped_queues[GfxQueueId];
 
     if (EmulatorSettings.IsCopyGpuBuffers()) {
@@ -1422,39 +1408,30 @@ void Liverpool::SubmitGfx(std::span<const u32> dcb, std::span<const u32> ccb) {
     }
 
     auto task = ProcessGraphics(dcb, ccb);
-#if T2217_TRACE
-    task.handle.promise().trace_context=T2217::Current();
-#endif
     {
         std::scoped_lock lock{queue.m_access};
         std::scoped_lock lk{submit_mutex};
         queue.submits.emplace(task.handle);
-        T2217::Emit(T2217::Enqueue,reinterpret_cast<uintptr_t>(this));
         (void)task.Detach();
         ++num_submits;
-        T2217::Emit(T2217::Notify,reinterpret_cast<uintptr_t>(this)); submit_cv.notify_all();
+        submit_cv.notify_all();
     }
 }
 
 void Liverpool::SubmitAsc(u32 gnm_vqid, std::span<const u32> acb) {
-    T2217::Bind trace_batch{T2217::NewBatch()};
     ASSERT_MSG(gnm_vqid > 0 && gnm_vqid < NumTotalQueues, "Invalid virtual ASC queue index");
     auto& queue = mapped_queues[gnm_vqid];
 
     const auto vqid = gnm_vqid - 1;
     auto task = ProcessCompute(acb, vqid);
-#if T2217_TRACE
-    task.handle.promise().trace_context=T2217::Current();
-#endif
     {
         std::scoped_lock lock{queue.m_access};
         std::scoped_lock lk{submit_mutex};
         queue.submits.emplace(task.handle);
-        T2217::Emit(T2217::Enqueue,reinterpret_cast<uintptr_t>(this));
         (void)task.Detach();
         num_mapped_queues.store(std::max(num_mapped_queues.load(), gnm_vqid + 1),std::memory_order_release);
         ++num_submits;
-        T2217::Emit(T2217::Notify,reinterpret_cast<uintptr_t>(this)); submit_cv.notify_all();
+        submit_cv.notify_all();
     }
 }
 
