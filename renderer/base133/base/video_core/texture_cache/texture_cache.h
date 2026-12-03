@@ -12,7 +12,8 @@
 #include <queue>
 #include <tsl/robin_map.h>
 
-#include "common/lru_cache.h"
+#include "common/intrusive_lru_cache.h"
+#include "common/stable_slot_vector.h"
 #include "common/slot_vector.h"
 #include "shader_recompiler/resource.h"
 #include "video_core/multi_level_page_table.h"
@@ -179,7 +180,7 @@ public:
         if (!image.depth_id) {
             return {};
         }
-        if (slot_images.is_allocated(image.depth_id)) {
+        if (slot_images.IsAllocated(image.depth_id)) {
             auto& depth_image = slot_images[image.depth_id];
             if (depth_image.image_uid == image.depth_uid &&
                 depth_image.flags & ImageFlagBits::Registered) {
@@ -337,7 +338,7 @@ private:
     void DeleteImage(ImageId image_id);
 
     /// Touch the image in the LRU cache.
-    void TouchImage(const Image& image);
+    void TouchImage(Image& image);
 
     void FreeImage(ImageId image_id) {
         UntrackImage(image_id);
@@ -356,9 +357,10 @@ private:
     PageManager& tracker;
     BlitHelper blit_helper;
     TileManager tile_manager;
-    Common::SlotVector<Image> slot_images;
+    Common::StableSlotVector<Image> slot_images{16384};
     Common::SlotVector<ImageView> slot_image_views;
-    tsl::robin_map<u64, Sampler> samplers;
+    Common::StableSlotVector<Sampler> slot_samplers{65535};
+    tsl::robin_map<u64, Common::SlotId> samplers;
     std::unordered_set<ImageId> download_images;
     u64 total_used_memory = 0;
     u64 trigger_gc_memory = 0;
@@ -369,8 +371,8 @@ private:
     u64 pressure_gc_samplers = 0;
     u64 critical_gc_samplers = 0;
     u64 gc_tick = 0;
-    Common::LeastRecentlyUsedCache<ImageId, u64> lru_cache;
-    Common::LeastRecentlyUsedCache<u64, u64> sampler_lru_cache;
+    Common::LRUCache<Image> lru_cache;
+    Common::LRUCache<Sampler> sampler_lru_cache;
     bool readback_linear_images;
     PageTable page_table;
     std::recursive_mutex mutex;

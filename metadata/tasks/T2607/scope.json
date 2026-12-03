@@ -1,0 +1,19 @@
+{
+  "task": "T2607",
+  "parent": "d81806ddd84f3934b1d7da656594c096d0595947",
+  "baseline": "506238816c9fae32768354fa0b1a5591f562cff0",
+  "bindings": "40f1c79a2aed4723d036f0b424be45424b7d49bd",
+  "upstream": "8e23388af83fe31ec6372a29e3940e2b459dfc6d",
+  "delta": [
+    "Recovered reviewed T2562 image/sampler intrusive LRU, preserving BucketEntry and all F4 locks/deferred deletion.",
+    "Port upstream SlotVector as opt-in StableSlotVector; original SlotVector for buffers/views/ASC unchanged.",
+    "Switch adaptation: bounded backing calloc/free instead of host virtual reserve/commit/release; expose 2 MiB chunks without moving objects. Images 16384 slots, samplers 65535; each backing bounded at 64 MiB plus <=4.125 bytes metadata per exposed slot.",
+    "Clamp last chunk to configured entry count, check allocation and budget; no guest VA or driver changes.",
+    "Retain T2562 correction of upstream invoke_result<Func,ObjectType> to invoke_result_t<Func,ObjectType&> so bool early termination works."
+  ],
+  "limits": [
+    "Host sanitizer bank does not validate Vulkan lifecycle or physical Switch allocator/performance.",
+    "Pool exhaustion is fatal like upstream; fixed budgets need physical occupancy evidence.",
+    "No NRO, FTP or measured performance acceptance."
+  ]
+}

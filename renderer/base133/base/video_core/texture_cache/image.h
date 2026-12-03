@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 #pragma once
+#include "common/intrusive_lru_cache.h"
 
 #include "common/enum.h"
 #include "common/incremental_id.h"
@@ -81,7 +82,7 @@ public:
 
 class BlitHelper;
 
-struct Image {
+struct Image : public Common::LRUNode<> {
     Image(const Vulkan::Instance& instance, Vulkan::Scheduler& scheduler, BlitHelper& blit_helper,
           Common::SlotVector<ImageView>& slot_image_views, const ImageInfo& info);
     ~Image();
@@ -177,7 +178,7 @@ public:
     BackingImage* backing{};
     boost::container::static_vector<u64, 16> mip_hashes{};
     u64 image_uid{};
-    u64 lru_id{};
+    ImageId cache_id{};
     u64 tick_accessed_last{};
     u64 hash{};
 
