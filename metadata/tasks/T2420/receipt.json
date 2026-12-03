@@ -1,0 +1,81 @@
+{
+  "task": "T2420",
+  "status": "PREPARED_NOT_EXECUTED",
+  "identities": {
+    "control": {
+      "elf": "V:\\masseffect\\me1-sw2\\out\\t2328-af-variant\\lift-host-thor-af-t2328",
+      "sha256": "e1642d658e6252a93a88a978e6942c5af06ea671384226cce7796ee4a2984db3",
+      "manifest_sha256": "0e114c876fcd6e896ee95561576a0f73381e4cd1c617c73b1c5cad500ac3a731",
+      "save_sha256": "83324036207e481ec1378d2246a75fe59f2674f8afe62c4d9105f7779cf97234",
+      "symbols": {
+        "g_threads": 303494896,
+        "vo_flips": 316180944
+      }
+    },
+    "candidate": {
+      "elf": "V:\\masseffect\\me1-sw2\\out\\t2409-fp\\linux.elf",
+      "sha256": "a0ec7dc7551f6e7d2977c6a5a28a64991606a0b918af59b8d767d80ecfdc4fc7",
+      "manifest_sha256": "b06c59575bde401927cfbd922cc0138fdccafb9d49306fe1c08ca1cf5f7c150d",
+      "save_sha256": "83324036207e481ec1378d2246a75fe59f2674f8afe62c4d9105f7779cf97234",
+      "symbols": {
+        "g_threads": 303494896,
+        "vo_flips": 316180944
+      }
+    }
+  },
+  "ISA_commit": "6cca999760bc660f69a3b8f7a10ce71017666796",
+  "ISA_receipt_sha256": "1a4da1c3fd49aadd400532efa5d7e8448a47dbef1413e252ce69308447b82cd9",
+  "review": {
+    "task": "T2415",
+    "NRO_sha256": "81cbb02c7460071c480cec897844cb2164a841b61dac1989ca70fef1fcf97a22",
+    "status": "PENDING_RECEIPT_NOT_AVAILABLE",
+    "approval": false
+  },
+  "protocol": {
+    "reference": "T2398",
+    "native_threads": 1,
+    "stabilization_seconds": 30,
+    "windows": 3,
+    "window_seconds": 60,
+    "map": "MapNOR01",
+    "transform_hex": "0058a2c56b002746d8ed0cc7000000000040000000000000",
+    "save": "same preserved manual/autosave seed; CROSS only",
+    "run_commands": [
+      "python V:\\masseffect\\me1-sw2\\out\\t2420\\control/run.py",
+      "python V:\\masseffect\\me1-sw2\\out\\t2420\\candidate/run.py"
+    ],
+    "analysis_command": "python scripts/t2420/finish.py"
+  },
+  "limits": [
+    "No adb/Thor connection, no SD or FTP",
+    "Run only after E1 T2417 releases Thor and orchestration authorizes device use",
+    "No performance result or optimization acceptance; retired counters unavailable/null",
+    "T2415 receipt pending unless explicitly supplied with --review",
+    "Switch F4 T2418 preparation unchanged"
+  ],
+  "offline_validation": "PASS_AST_LAUNCH_PATHS_IDENTITIES_SAVE_HASHES_NO_DEVICE",
+  "generated_files": {
+    "control\\thor-manifest.json": "0e114c876fcd6e896ee95561576a0f73381e4cd1c617c73b1c5cad500ac3a731",
+    "control\\save-inventory.json": "83324036207e481ec1378d2246a75fe59f2674f8afe62c4d9105f7779cf97234",
+    "control\\heap-test.json": "e7cfae77b096176179f4608307c68713cfe43d76b9fda308cce7b02898d7e16b",
+    "control\\task-test.json": "c329ad353a218d177a05bc56b9da5928d78aba8c8944cd7ff5af1ae0af841dc3",
+    "control\\symbols.json": "edfea49dffd579986610901b4282960e03bc56e2e1c64650b03297e556775f7c",
+    "control\\launch.py": "0059c3fe801068da28de43b748e1f9221e9fdde245a16bada22abb70d4880d9c",
+    "control\\run.py": "07946701b1d8c496a992a620600465c733ac4e855f42d635daf12b831d532a11",
+    "control\\collect.py": "752d182f68adaac361b1c9210982f3961e23b0bc386837c61c26f69e8b61db62",
+    "control\\measure.py": "9aeccf573b122466aac2dc6861d326111283c10b3958ebc6746144b45932da77",
+    "control\\analyze.py": "2b4cb3cabf92881aeb012fc1217f4e64c83b6f661d3a4a5e64128887570e51f4",
+    "control\\tops.py": "c08a101d7cda42dd5a8f40d155ae9b8d5a1bcf3a6f384c5231eacaf928952abb",
+    "candidate\\thor-manifest.json": "b06c59575bde401927cfbd922cc0138fdccafb9d49306fe1c08ca1cf5f7c150d",
+    "candidate\\save-inventory.json": "83324036207e481ec1378d2246a75fe59f2674f8afe62c4d9105f7779cf97234",
+    "candidate\\heap-test.json": "e7cfae77b096176179f4608307c68713cfe43d76b9fda308cce7b02898d7e16b",
+    "candidate\\task-test.json": "c329ad353a218d177a05bc56b9da5928d78aba8c8944cd7ff5af1ae0af841dc3",
+    "candidate\\symbols.json": "edfea49dffd579986610901b4282960e03bc56e2e1c64650b03297e556775f7c",
+    "candidate\\launch.py": "3cb2d62528aa3d8558bb06ebba28cd283d976217f73c7b9a5a6499e9e6014125",
+    "candidate\\run.py": "7b65a6a2e09c1b1f600ca19e0ada71be48fa36e6740245da9df419e73650fcd0",
+    "candidate\\collect.py": "339c1f74bab12faadaa87628083c857c516c9e9dbab2cf0d519e2bd5b3977349",
+    "candidate\\measure.py": "9aeccf573b122466aac2dc6861d326111283c10b3958ebc6746144b45932da77",
+    "candidate\\analyze.py": "2b4cb3cabf92881aeb012fc1217f4e64c83b6f661d3a4a5e64128887570e51f4",
+    "candidate\\tops.py": "c08a101d7cda42dd5a8f40d155ae9b8d5a1bcf3a6f384c5231eacaf928952abb"
+  }
+}
