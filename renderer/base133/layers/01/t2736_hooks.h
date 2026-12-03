@@ -20,7 +20,7 @@ inline void Fail(unsigned why) noexcept {if(lift_r0v3_fail&&On())lift_r0v3_fail(
 inline void Emit(unsigned k,const void* source=nullptr,const void* task=nullptr,const void* stream=nullptr,uint64_t ticket=0,const void* p=nullptr,uint64_t count=0,uint64_t va=0,unsigned route=0,uint64_t aux=0,const void* bytes=nullptr,size_t n=0) noexcept {
  if(!On())return; R0V3Event e{k,route,Id(source),Id(task?task:current_task),Id(stream),ticket,Id(p),va,count,aux};lift_r0v3_event(&e,bytes,n);
 }
-inline void Enter(const void* source,const void* task){if(!On())return;current_task=task;Emit(RV_ENTER,source,task);}
+inline void Enter(const void* source,const void* task,unsigned queue=0){if(!On())return;current_task=task;Emit(RV_ENTER,source,task,nullptr,0,nullptr,0,0,queue);}
 inline void Leave(const void* source,const void* task){if(!On())return;Emit(RV_LEAVE,source,task);current_task=nullptr;}
 inline void Packet(const void* source,const void* stream,const uint32_t* p,size_t remaining,unsigned route){
  if(!On()||!remaining)return;const auto first=*p;const unsigned type=first>>30;

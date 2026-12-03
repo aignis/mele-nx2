@@ -169,7 +169,7 @@ void Liverpool::Process(std::stop_token stoken) {
                 task = queue.submits.front();
             }
             if (!capture_open) { VideoCore::StartCapture(); capture_open = true; }
-            T2736::Enter(this,task.address());
+            T2736::Enter(this,task.address(),static_cast<unsigned>(curr_qid));
             task.resume();
             T2736::Leave(this,task.address());
 
@@ -835,25 +835,25 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
                 if (dma_data->src_sel == DmaDataSrc::Data && dma_data->dst_sel == DmaDataDst::Gds) {
                     rasterizer->FillBuffer(dma_data->dst_addr_lo, dma_data->NumBytes(),
                                            dma_data->data, true);
-                    T2736::Emit(RV_GPU_RECORD,this,nullptr,&dcb,0,header,header->type3.NumWords()+1,0,0,0,header,(header->type3.NumWords()+1)*4);
+                    T2736::Emit(RV_GPU_RECORD,this,nullptr,&dcb,0,header,header->type3.NumWords()+1,0,0);
                 } else if ((dma_data->src_sel == DmaDataSrc::Memory ||
                             dma_data->src_sel == DmaDataSrc::MemoryUsingL2) &&
                            dma_data->dst_sel == DmaDataDst::Gds) {
                     rasterizer->CopyBuffer(dma_data->dst_addr_lo, dma_data->SrcAddress<VAddr>(),
                                            dma_data->NumBytes(), true, false);
-                    T2736::Emit(RV_GPU_RECORD,this,nullptr,&dcb,0,header,header->type3.NumWords()+1,0,0,0,header,(header->type3.NumWords()+1)*4);
+                    T2736::Emit(RV_GPU_RECORD,this,nullptr,&dcb,0,header,header->type3.NumWords()+1,0,0);
                 } else if (dma_data->src_sel == DmaDataSrc::Data &&
                            (dma_data->dst_sel == DmaDataDst::Memory ||
                             dma_data->dst_sel == DmaDataDst::MemoryUsingL2)) {
                     rasterizer->FillBuffer(dma_data->DstAddress<VAddr>(), dma_data->NumBytes(),
                                            dma_data->data, false);
-                    T2736::Emit(RV_GPU_RECORD,this,nullptr,&dcb,0,header,header->type3.NumWords()+1,0,0,0,header,(header->type3.NumWords()+1)*4);
+                    T2736::Emit(RV_GPU_RECORD,this,nullptr,&dcb,0,header,header->type3.NumWords()+1,0,0);
                 } else if (dma_data->src_sel == DmaDataSrc::Gds &&
                            (dma_data->dst_sel == DmaDataDst::Memory ||
                             dma_data->dst_sel == DmaDataDst::MemoryUsingL2)) {
                     rasterizer->CopyBuffer(dma_data->DstAddress<VAddr>(), dma_data->src_addr_lo,
                                            dma_data->NumBytes(), false, true);
-                    T2736::Emit(RV_GPU_RECORD,this,nullptr,&dcb,0,header,header->type3.NumWords()+1,0,0,0,header,(header->type3.NumWords()+1)*4);
+                    T2736::Emit(RV_GPU_RECORD,this,nullptr,&dcb,0,header,header->type3.NumWords()+1,0,0);
                 } else if ((dma_data->src_sel == DmaDataSrc::Memory ||
                             dma_data->src_sel == DmaDataSrc::MemoryUsingL2) &&
                            (dma_data->dst_sel == DmaDataDst::Memory ||
@@ -861,7 +861,7 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
                     rasterizer->CopyBuffer(dma_data->DstAddress<VAddr>(),
                                            dma_data->SrcAddress<VAddr>(), dma_data->NumBytes(),
                                            false, false);
-                    T2736::Emit(RV_GPU_RECORD,this,nullptr,&dcb,0,header,header->type3.NumWords()+1,0,0,0,header,(header->type3.NumWords()+1)*4);
+                    T2736::Emit(RV_GPU_RECORD,this,nullptr,&dcb,0,header,header->type3.NumWords()+1,0,0);
                 } else {
                     UNREACHABLE_MSG("WriteData src_sel = {}, dst_sel = {}",
                                     u32(dma_data->src_sel.Value()), u32(dma_data->dst_sel.Value()));
@@ -1101,25 +1101,25 @@ Liverpool::Task Liverpool::ProcessCompute(std::span<const u32> acb, u32 vqid) {
             if (dma_data->src_sel == DmaDataSrc::Data && dma_data->dst_sel == DmaDataDst::Gds) {
                 rasterizer->FillBuffer(dma_data->dst_addr_lo, dma_data->NumBytes(), dma_data->data,
                                        true);
-                    T2736::Emit(RV_GPU_RECORD,this,nullptr,&acb,0,header,header->type3.NumWords()+1,0,2,0,header,(header->type3.NumWords()+1)*4);
+                    T2736::Emit(RV_GPU_RECORD,this,nullptr,&acb,0,header,header->type3.NumWords()+1,0,2);
             } else if ((dma_data->src_sel == DmaDataSrc::Memory ||
                         dma_data->src_sel == DmaDataSrc::MemoryUsingL2) &&
                        dma_data->dst_sel == DmaDataDst::Gds) {
                 rasterizer->CopyBuffer(dma_data->dst_addr_lo, dma_data->SrcAddress<VAddr>(),
                                        dma_data->NumBytes(), true, false);
-                    T2736::Emit(RV_GPU_RECORD,this,nullptr,&acb,0,header,header->type3.NumWords()+1,0,2,0,header,(header->type3.NumWords()+1)*4);
+                    T2736::Emit(RV_GPU_RECORD,this,nullptr,&acb,0,header,header->type3.NumWords()+1,0,2);
             } else if (dma_data->src_sel == DmaDataSrc::Data &&
                        (dma_data->dst_sel == DmaDataDst::Memory ||
                         dma_data->dst_sel == DmaDataDst::MemoryUsingL2)) {
                 rasterizer->FillBuffer(dma_data->DstAddress<VAddr>(), dma_data->NumBytes(),
                                        dma_data->data, false);
-                    T2736::Emit(RV_GPU_RECORD,this,nullptr,&acb,0,header,header->type3.NumWords()+1,0,2,0,header,(header->type3.NumWords()+1)*4);
+                    T2736::Emit(RV_GPU_RECORD,this,nullptr,&acb,0,header,header->type3.NumWords()+1,0,2);
             } else if (dma_data->src_sel == DmaDataSrc::Gds &&
                        (dma_data->dst_sel == DmaDataDst::Memory ||
                         dma_data->dst_sel == DmaDataDst::MemoryUsingL2)) {
                 rasterizer->CopyBuffer(dma_data->DstAddress<VAddr>(), dma_data->src_addr_lo,
                                        dma_data->NumBytes(), false, true);
-                    T2736::Emit(RV_GPU_RECORD,this,nullptr,&acb,0,header,header->type3.NumWords()+1,0,2,0,header,(header->type3.NumWords()+1)*4);
+                    T2736::Emit(RV_GPU_RECORD,this,nullptr,&acb,0,header,header->type3.NumWords()+1,0,2);
             } else if ((dma_data->src_sel == DmaDataSrc::Memory ||
                         dma_data->src_sel == DmaDataSrc::MemoryUsingL2) &&
                        (dma_data->dst_sel == DmaDataDst::Memory ||
@@ -1135,7 +1135,7 @@ Liverpool::Task Liverpool::ProcessCompute(std::span<const u32> acb, u32 vqid) {
                     indirect_patches.emplace_back(header, src_addr);
                 } else {
                     rasterizer->CopyBuffer(dst_addr, src_addr, num_bytes, false, false);
-                    T2736::Emit(RV_GPU_RECORD,this,nullptr,&acb,0,header,header->type3.NumWords()+1,0,2,0,header,(header->type3.NumWords()+1)*4);
+                    T2736::Emit(RV_GPU_RECORD,this,nullptr,&acb,0,header,header->type3.NumWords()+1,0,2);
                 }
             } else {
                 UNREACHABLE_MSG("WriteData src_sel = {}, dst_sel = {}",
@@ -1334,9 +1334,10 @@ Liverpool::Task Liverpool::ProcessCompute(std::span<const u32> acb, u32 vqid) {
                 [pipe_id = queue.pipe_id] {
                     Platform::IrqC::Instance()->Signal(static_cast<Platform::InterruptId>(pipe_id));
                 },
-                [this](VAddr dst, u16 gds_index, u16 num_dwords) {
+                [this,r0_task=T2736::On()?T2736::current_task:nullptr,r0_stream=&acb](VAddr dst, u16 gds_index, u16 num_dwords) {
                     rasterizer->CopyBuffer(dst, gds_index, num_dwords * sizeof(u32), false, true);
-                    T2736::Emit(RV_GPU_RECORD,this,nullptr,&acb,0,header,header->type3.NumWords()+1,0,2,0,header,(header->type3.NumWords()+1)*4);
+                    const uint64_t args[]={dst,gds_index,num_dwords};
+                    T2736::Emit(RV_GPU_RECORD,this,r0_task,r0_stream,0,nullptr,num_dwords,0,2,4,args,sizeof args);
                 });
             }
             break;

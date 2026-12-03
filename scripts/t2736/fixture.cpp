@@ -22,6 +22,10 @@ struct Gpu {
   for(auto& [d,c]:batches[i]){
    if(!c.empty()){
     const void* stream=&c;T2736::Emit(RV_STREAM,this,nullptr,stream,0,c.data(),c.size(),0,1);T2736::Packet(this,stream,c.data(),c.size(),1);
+    T2736::Packet(this,stream,c.data()+2,c.size()-2,1);
+    auto ca=uint64_t(c[3])|(uint64_t(c[4]&0xffff)<<32);auto* cc=reinterpret_cast<const uint32_t*>(ca);
+    T2736::Emit(RV_EDGE,this,nullptr,stream,0,cc,c[5],ca,1);
+    int ce_child;T2736::Emit(RV_STREAM,this,nullptr,&ce_child,0,cc,c[5],0,1);T2736::Packet(this,&ce_child,cc,c[5],1);
     // Controlled CE DumpConstRam producer: does not freeze the GPU's IB input.
     leaf[1]=value;T2736::Emit(RV_CPU_WRITE,this,nullptr,stream,0,leaf+1,4,0,1,2,leaf+1,4);
    }
@@ -48,11 +52,13 @@ int main(int argc,char** argv){assert(argc==3);assert(!lift_r0v3_enabled());
  else {
   Gpu g;T2004::Queue<Gpu> q;bool fault=false;
   uint32_t leaf[]={0xc0001000,0xdead};auto addr=reinterpret_cast<uintptr_t>(leaf);
-  uint32_t root[]={0xc0023f00,uint32_t(addr),uint32_t(addr>>32),2};uint32_t ce[]={0xc0001000,0x1111};
-  LiftVcSpan d{0x500,root,4},c{0x600,ce,2};auto range=[](uint64_t,uint64_t){return true;};
+  uint32_t root[]={0xc0023f00,uint32_t(addr),uint32_t(addr>>32),2};
+  uint32_t ce_child[]={0xc0001000,0xdead};auto ce_addr=reinterpret_cast<uintptr_t>(ce_child);
+  uint32_t ce[]={0xc0001000,0x1111,0xc0023300,uint32_t(ce_addr),uint32_t(ce_addr>>32),2};
+  LiftVcSpan d{0x500,root,4},c{0x600,ce,6};auto range=[](uint64_t,uint64_t){return true;};
   q.Enqueue(g,fault,&d,1,&c,1,T2004::CaptureCopy,T2004::ReleaseCopy,nullptr,range);
   ce[1]=0x2222;q.Enqueue(g,fault,&d,1,&c,1,T2004::CaptureCopy,T2004::ReleaseCopy,nullptr,range);
-  root[0]=0;leaf[1]=0xbeef;g.consume(0,leaf,0xaaaa);g.consume(1,leaf,0xbbbb);assert(!fault);
+  root[0]=0;leaf[1]=0xbeef;ce_child[1]=0x3333;g.consume(0,leaf,0xaaaa);ce_child[1]=0x4444;g.consume(1,leaf,0xbbbb);assert(!fault);
   g.done=true;q.Wait(g);assert(q.empty());
  }
  if(lift_r0v3_enabled()){T2736::Emit(RV_FRAME);T2736::Emit(RV_FRAME);T2736::Emit(RV_FRAME);}

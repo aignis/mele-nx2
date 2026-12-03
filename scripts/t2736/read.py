@@ -30,7 +30,7 @@ def read(path):
    assert pos==len(data),'bytes after END';break
  if not end:errors.append('OPEN_INCOMPLETE:process_interruption_or_IO_failure')
  if groups:errors.append('INCOMPLETE_EVENT_GROUPS')
- owned={};sent={};roots={};bound={};streams={};edges=[];versioned=[];last_packet={}
+ owned={};sent={};roots={};bound={};streams={};edges=[];versioned=[];last_packet={};queues={}
  for e in events:
   k=e['kind'];src,task=e['source'],e['task'];key=(src,task)
   if k=='SEND':sent[e['stream'],e['aux']]=e
@@ -39,6 +39,7 @@ def read(path):
   if k=='BIND':
    bound[key]=dict(ticket=e['ticket'],queue=src,task_version=e['seq'])
    if e['address']:roots[src,task,e['address'],e['route']]=owned.get((e['address'],e['route']))
+  if k=='ENTER':queues[key]=e['route']
   if k=='EDGE':edges.append(e)
   if k=='STREAM':
    root=roots.get((src,task,e['address'],e['route']));parent=None
@@ -46,10 +47,11 @@ def read(path):
     parent=next((x for x in reversed(edges)if x['source']==src and x['task']==task and x['address']==e['address'] and x['route']==e['route']),None)
    ancestor=streams.get((src,task,parent['stream'])) if parent else None
    path=ancestor['path']+[e['stream']] if ancestor else [e['stream']]
-   streams[src,task,e['stream']]=dict(base=e['address'],root=root,parent=parent,version=e['seq'],path=path,guest_va=root['own']['guest_va'] if root else parent['guest_va'] if parent else None)
+   root_identity=dict(send_version=root['send']['seq']if root['send']else None,owned_version=root['own']['seq']) if root else None
+   streams[src,task,e['stream']]=dict(base=e['address'],root=root_identity,parent=parent,version=e['seq'],path=path,guest_va=root['own']['guest_va'] if root else parent['guest_va'] if parent else None)
    if root is None and parent is None:errors.append('UNRESOLVED_STREAM:'+str(e['seq']))
   if k in ['PACKET','CPU_WRITE','GPU_RECORD']:
-   e['binding']=bound.get(key);e['stream_version']=streams.get((src,task,e['stream']));e['consumption_version']=e['seq'];e['effective_packet_version']=last_packet.get((src,task,e['stream']));versioned.append(e)
+   e['binding']=dict(bound[key],queue_id=queues.get(key)) if key in bound else None;e['stream_version']=streams.get((src,task,e['stream']));e['consumption_version']=e['seq'];e['effective_packet_version']=last_packet.get((src,task,e['stream']));versioned.append(e)
    if k=='PACKET':
     last_packet[src,task,e['stream']]=e['seq']
     st=e['stream_version'];e['packet_guest_va']=st['guest_va']+e['address']-st['base'] if st and st['guest_va'] is not None and st['base']<=e['address'] else None
