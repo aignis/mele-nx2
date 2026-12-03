@@ -358,32 +358,11 @@ func (l *Lifter) LiftInstructionToBuf(inst disasm.Instruction, nextPC uint64, fn
 		lines = append(lines, code...)
 
 	case x86asm.CALL:
-		if rel, ok := args[0].(x86asm.Rel); ok {
-			target := uint64(int64(nextPC) + int64(rel))
-			lines = append(
-				lines,
-				"    ctx->rsp -= 8;",
-				fmt.Sprintf("    MEM_U64(ctx->rsp) = 0x%xULL;", nextPC),
-				fmt.Sprintf("    ctx->rip = 0x%xULL;", target),
-			)
-			if l.knownFuncs[target] {
-				lines = append(lines, fmt.Sprintf("    fn_0x%x(ctx);", target))
-			} else {
-				lines = append(lines, fmt.Sprintf("    recomp_dispatch(ctx, 0x%xULL);", target))
-			}
-		} else {
-			targetExpr, _, err := l.getOperandRead(args[0], defMemSz, nextPC)
-			if err != nil {
-				return nil, fmt.Errorf("0x%x: %w", pc, err)
-			}
-			lines = append(
-				lines,
-				"    ctx->rsp -= 8;",
-				fmt.Sprintf("    MEM_U64(ctx->rsp) = 0x%xULL;", nextPC),
-				fmt.Sprintf("    ctx->rip = %s;", targetExpr),
-				fmt.Sprintf("    recomp_dispatch(ctx, %s);", targetExpr),
-			)
+		code, err := l.liftCall(args[0], defMemSz, nextPC)
+		if err != nil {
+			return nil, fmt.Errorf("0x%x: %w", pc, err)
 		}
+		lines = append(lines, code...)
 
 	case x86asm.RET:
 		if isContextRestoreFunction(fn) {

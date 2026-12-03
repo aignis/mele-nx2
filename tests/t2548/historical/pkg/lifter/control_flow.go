@@ -183,3 +183,29 @@ func (l *Lifter) liftLoop(op x86asm.Op, arg x86asm.Arg, nextPC uint64, fn *disas
 		fmt.Sprintf("    if (%s) { %s }", cond, jumpTarget),
 	}, nil
 }
+
+// liftCall captures every target before the push: CALL RSP and CALL [RSP+n]
+// observe the incoming stack, and a memory target is read exactly once.
+func (l *Lifter) liftCall(arg x86asm.Arg, size int, nextPC uint64) ([]string, error) {
+	target := ""
+	direct := false
+	var address uint64
+	if rel, ok := arg.(x86asm.Rel); ok {
+		address = uint64(int64(nextPC) + int64(rel))
+		target = fmt.Sprintf("0x%xULL", address)
+		direct = l.knownFuncs[address]
+	} else {
+		var err error
+		target, _, err = l.getOperandRead(arg, size, nextPC)
+		if err != nil {
+			return nil, err
+		}
+	}
+	lines := []string{"    {", "    uint64_t call_target = " + target + ";", "    ctx->rsp -= 8;", fmt.Sprintf("    MEM_U64(ctx->rsp) = 0x%xULL;", nextPC), "    ctx->rip = call_target;"}
+	if direct {
+		lines = append(lines, fmt.Sprintf("    fn_0x%x(ctx);", address))
+	} else {
+		lines = append(lines, "    recomp_dispatch(ctx, call_target);")
+	}
+	return append(lines, "    }"), nil
+}
