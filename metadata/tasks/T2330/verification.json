@@ -186,7 +186,7 @@
     "receipt": "metadata/tasks/T2340/ftp.json",
     "remote": "/switch/F3-AF-ME1.nro"
   },
-  "global_provenance": "PARTIAL_WITH_EXPLICIT_GENERATOR_EOL_TRANSFORMATION",
+  "global_provenance": "PARTIAL_EXPLICIT_EOL_TRANSFORMATION",
   "provenance_finding": {
     "manifest": "out/t2328-af-variant/generator-sources.json",
     "affected_Go_module_files": 143,
@@ -203,7 +203,15 @@
     "Thor is CPU Linux bank, not Switch NRO/platform/graphics validation. SubmitFlip requests are not rendered FPS. AF also restores PF at mixed exits; no isolated pure-AF causal gain or physical improvement claimed.",
     "Per-frame HLE/fast-HLE/lookup counters unavailable/null, not zero."
   ],
-  "provenance_correction": "PENDING_E1_RECEIPTS_ONLY",
+  "provenance_correction": {
+    "status": "ERRATUM_INTEGRATED_ORIGINALS_PRESERVED",
+    "receipt": "metadata/tasks/T2339/provenance-correction.json",
+    "erratum": "metadata/tasks/T2341/erratum.json",
+    "original_receipts_verified": 4,
+    "checked_files": 514,
+    "transformed_entries": 513,
+    "Go_module_subset": 143
+  },
   "physical_validation": "PENDING",
   "cfg0": {
     "status": "DOWNLOADED_CONTENT_VERIFIED_LOCALLY",

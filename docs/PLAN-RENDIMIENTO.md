@@ -473,3 +473,10 @@ QEMU AF144x128 por modo y64 extractos son bancos dirigidos, no equivalencia inte
 FTP T2337 entrega /switch/F3-AF-ME1.nro: SIZE remoto164868152 y SHA local13f409a83a01e48e33411825eb9066f556dca8ff1acaa027e6b9beda8733da2d comprobados. cfg0 descargado con contenido0 y salto de linea, hash local comprobado; transferencia declarada transfer_only, no validacion funcional. Inventario T2337 integrado en metadata/tasks/T2340/. Sin recompilacion ni cambio del NRO.
 
 3.2 y3.3 permanecen abiertos; entrega AF pendiente fisico, sin aceptacion de optimizacion. Se conservan limites de QEMU dirigido, Thor CPU Linux, PF conservador en salidas mixtas y procedencia parcial. Correccion documental T2339 por E1 pendiente de publicacion:143 fuentes LF->CRLF con hash transformado mal etiquetado; no PASS global de procedencia.
+
+
+## T2341: erratum de procedencia AF incorporado
+
+T2339/4ed29956 corrige documentalmente el significado de blob_sha256 sin sustituir recibos originales. Verificados por hash los cuatro originales: generator-sources, generation, delivery-manifest y publication. Contrastadas514 entradas contra blobs raw mediante git cat-file:513 transformadas exactamente LF->CRLF, incluida la subpoblacion de143 fuentes Go/modulo; una identidad. No confundir143 con el total transformado. Hash del blob LF y de bytes usados CRLF separados en metadata/tasks/T2341/erratum.json, vinculado por metadata/tasks/T2339/provenance-correction.json.
+
+Sustituye las esperas documentales T2339 anteriores. Procedencia sigue parcial, sin PASS global; sin compilacion, regeneracion ni cambio del NRO AF13f409a8...8733da2d. 3.2 y3.3 siguen abiertos y validacion fisica pendiente.
