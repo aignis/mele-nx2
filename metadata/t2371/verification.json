@@ -1,0 +1,76 @@
+{
+  "task": "T2371",
+  "status": "PASS_ISOLATED_CANDIDATE_NOT_PERFORMANCE_ACCEPTANCE",
+  "generator": {
+    "commit": "158f436541bc1612b6ec14ced57d9d518d8aba42",
+    "remote_sha256": null,
+    "remote_commit": "158f436541bc1612b6ec14ced57d9d518d8aba42",
+    "upstream_origin_unchanged": "https://github.com/wie-project/PS4Recomp",
+    "published_prerequisite": "5e3f6dd163e0f550bd4fb2be3a10176e1fca93f3"
+  },
+  "project_base": "79c4dc75ff279f7f65c334cbfcb48697523bfe03",
+  "census_reuses": "T2360/706f73b2298c67d4928fbe246189133a9a862223",
+  "counts": {
+    "af_stores_removed": 75,
+    "affected_sites": 199,
+    "both_removed": 75,
+    "compare_sites": 18243,
+    "cset_removed": 199,
+    "liveness_af_dead": 10934,
+    "liveness_pf_dead": 11552,
+    "original_VUCOMISD": 836,
+    "original_VUCOMISS": 17407,
+    "pf_stores_removed": 199
+  },
+  "states_per_mode": 17600,
+  "fault_observations_per_mode": 128,
+  "contract": [
+    "PF and AF are gated independently by existing dead annotations plus an additional bounded all-path overwrite proof. No new annotations or ABI-dead assumptions.",
+    "Only non-faulting register instructions and direct branches not reading PF/AF can precede a killing register instruction. Memory, calls, unknown operations, FP operations, parity readers, unresolved edges and budget exhaustion retain pending materialization.",
+    "FCMP, AXFLAG, getter, NZCV convention, comparison loads, SIMD and baseline exception behavior are retained. x87 caller remains conservative.",
+    "Host context returned by the existing getter must remain valid writable storage. Invalid host context and asynchronous inspection of intermediate guest PCs are outside this contract; getter is never removed."
+  ],
+  "limits": [
+    "Native differential covers masked x86 FP exceptions. ARM FPCR/FPSR match baseline for qNaN/sNaN; this does not establish or repair baseline unmasked x86 exception semantics (COMISS/FCMP distinction).",
+    "LAHF AF after TEST is x86 undefined; that AH bit is excluded from native comparison. All defined final flags are compared.",
+    "No corpus regenerated, NRO linked, F4 modified, Thor run or physical performance measured. 199 static affected sites are candidate coverage, not execution frequency or optimization acceptance."
+  ],
+  "recipe": [
+    "python scripts/t2371/run.py",
+    "wsl -d Ubuntu -- python3 -c \"import runpy; runpy.run_path(<absolute Linux path to scripts/t2371/bank.py>); runpy.run_path(<absolute Linux path to scripts/t2371/fault.py>)\"",
+    "python scripts/t2371/verify.py"
+  ],
+  "evidence_root": "V:\\masseffect\\me1-sw2\\out\\t2371-fp-flags",
+  "artifacts": {
+    "overlay.json": "c7c17b2157adea67bdfed28be05a5c43838aea7ac65942e7c823d821a6e4488d",
+    "source-identity.json": "14e5dc2f20a9111ace21674a13200a55aeafb85cde1f93f080ac5ed740810cbe",
+    "go.log": "363a13bff32524b3deb04a7497bbc32f8e3f4cef82b17e365278aacc3a4ff332",
+    "cases.json": "ab7ddf051d45c14e1fed7d58ff6dab5dc643d8144f66d7a03d53d799541e7eaf",
+    "vet.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "native.bin": "1e3a4f48f0844a653aa5892dbd95634a1cacb0234db908e0972088910cd7f123",
+    "off-nzcv.bin": "1b853dc7eefd1fa1927040927ba92fd079adf94b2f6c998243902d30e16c94c4",
+    "off.bin": "1e3a4f48f0844a653aa5892dbd95634a1cacb0234db908e0972088910cd7f123",
+    "on-nzcv.bin": "1b853dc7eefd1fa1927040927ba92fd079adf94b2f6c998243902d30e16c94c4",
+    "on.bin": "1e3a4f48f0844a653aa5892dbd95634a1cacb0234db908e0972088910cd7f123",
+    "bank-result.json": "63dafc43b786c5868264b67b8aaebec4a7e5b87a9da5dea6e3687cbef2cf3957",
+    "fault-native.bin": "c908e10cb467fa37b966f28846635af2d7b1e7d878fc023b16c76adfa1305757",
+    "fault-off.bin": "c908e10cb467fa37b966f28846635af2d7b1e7d878fc023b16c76adfa1305757",
+    "fault-on.bin": "c908e10cb467fa37b966f28846635af2d7b1e7d878fc023b16c76adfa1305757",
+    "fault-result.json": "fcb60cf005f9ae96fe108f8058e1e8c662c1213022c163b7c7edabcb2d23cf20",
+    "census.json": "bc684d2eac4f7a660a722f0eee033791de4aa5f8f1afa835f7afa411feabdc41",
+    "census-inputs.json": "6ea68d40a02211c722f33d71c588ffedb7095723988c30e0d7d34def32679a6a",
+    "escape.log": "664da0a84522356c82616f7a8c04529202920b2b79da64297f2f7c6a793b31ff"
+  },
+  "scripts": {
+    "bank.py": "d167e678774647454b274a0cb13936cfba61c9b24c08611c8a0b157cd2050664",
+    "census_test.go": "3af397e452ade2f801f53929a7f2731a41d041b60b70d5cb60d4a2179a778fe9",
+    "fault.py": "497f17831cb454014e7547f243f2f18f4256b1c0c49375e998e9e23010b19eb2",
+    "run.py": "ca466a38167b0ff98575bb29ab7727637de62858c184a376fa6dc8f0d703e4de",
+    "verify.py": "3a4850e64ad25a908b4ec654226e435be98735d808e717143448c79c6a7a2ded"
+  },
+  "space_free_bytes": {
+    "C": 254211137536,
+    "V": 226347712512
+  },
+  "verified_utc": "2026-12-03T09:19:23.182262+00:00"
+}
