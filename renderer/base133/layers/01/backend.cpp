@@ -615,10 +615,14 @@ extern "C" int lift_vc_present(uint32_t index,uint64_t flip_arg){
      (unsigned long long)frame,(unsigned long long)Vulkan::R3::live_plans.load(),
      (unsigned long long)Vulkan::R3::plan_bytes.load(),(unsigned long long)Vulkan::R3::cp_cpu_ns.load(),
      (unsigned long long)Vulkan::R3::cp_valid_frames.load());
-    for(unsigned k=0;k<4;++k) std::fprintf(stderr,"R3_OBJECT class=%u calls=%llu emitted=%llu wall_ns=%llu bind_calls=%llu bind_ns=%llu\n",k,
+    for(unsigned k=0;k<4;++k) {
+     const auto emitted=Vulkan::R3::emitted[k].load(),object_ns=Vulkan::R3::object_ns[k].load();
+     std::fprintf(stderr,"R3_OBJECT class=%u calls=%llu emitted=%llu wall_ns=%llu bind_calls=%llu bind_ns=%llu object_ns=%llu mean_object_us=%.3f\n",k,
      (unsigned long long)Vulkan::R3::calls[k].load(),(unsigned long long)Vulkan::R3::emitted[k].load(),
      (unsigned long long)Vulkan::R3::wall_ns[k].load(),(unsigned long long)Vulkan::R3::bind_calls[k].load(),
-     (unsigned long long)Vulkan::R3::bind_ns[k].load());
+     (unsigned long long)Vulkan::R3::bind_ns[k].load(),(unsigned long long)object_ns,
+     emitted ? double(object_ns)/double(emitted)/1000.0 : -1.0);
+    }
    }
   }
   T8::Profile::snapshots.Publish(LiftVcProfile{1,f,cp_frame_ns,

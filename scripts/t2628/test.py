@@ -10,6 +10,16 @@ def loop(s):
  return s[a:b]
 baseline=subprocess.check_output(['git','--git-dir='+sys.argv[3],'show','50623881:renderer/base133/layers/01/vk_rasterizer.cpp'],text=True)
 candidate=(r/'renderer/base133/layers/01/vk_rasterizer.cpp').read_text()
+header='renderer/base133/base/video_core/renderer_vulkan/vk_rasterizer.h'
+assert (r/header).read_text()==subprocess.check_output(['git','--git-dir='+sys.argv[3],'show','50623881:'+header],text=True)
+# Cache changes only orchestration. Resource resolution, synchronization, reset and
+# HLE bypass bodies must remain byte-identical to F4, including every barrier.
+for name in ['BindBuffers','BindTextures','IsComputeMetaClear','IsComputeImageCopy','IsComputeImageClear']:
+ def body(source):
+  a=source.index('Rasterizer::'+name+'(');b=source.index('\n}\n',a)+3
+  return source[a:b]
+ assert body(baseline)==body(candidate),name
+
 prefix=r'''
 #include <cassert>
 #include <array>
@@ -46,6 +56,14 @@ void Base(const Pipe* pipeline) { LOOP_BASE }
 void Candidate(const Pipe* pipeline) { LOOP_CANDIDATE }
 };
 int main(){
+ uint64_t ticks=0;auto clock=[&]{return ++ticks;};
+ {Vulkan::R3::ObjectScope outer{2,clock};outer.Emitted();assert(Vulkan::R3::object_class==2);
+  {Vulkan::R3::BindScope bind{clock};}
+  {Vulkan::R3::ObjectScope inner{3,clock};assert(Vulkan::R3::object_class==3);}
+  assert(Vulkan::R3::object_class==2);}
+ assert(Vulkan::R3::object_class==0);
+ if constexpr(R3_TIMING){assert(Vulkan::R3::calls[2]==1 && Vulkan::R3::calls[3]==1 && Vulkan::R3::bind_calls[2]==1 && Vulkan::R3::emitted[2]==1 && Vulkan::R3::object_ns[2]>0 && Vulkan::R3::emitted[3]==0 && Vulkan::R3::wall_ns[2]>0 && Vulkan::R3::bind_ns[2]>0);}
+ else {assert(ticks==0 && Vulkan::R3::calls[2]==0 && Vulkan::R3::bind_ns[2]==0);}
  std::mt19937 rng(2628);
  for(unsigned trial=0;trial<10000;++trial){
   std::array<Shader::Info,6> infos;

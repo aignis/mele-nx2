@@ -285,7 +285,7 @@ void Rasterizer::Draw(bool is_indexed, u32 index_offset) {
     if constexpr (ME1_RENDERER_OBJECT_DIAGNOSTICS) t537_work(0);
     DebugState.IncDrawCall();
 
-    if constexpr(R3_TIMING) R3::emitted[R3::object_class].fetch_add(1,std::memory_order_relaxed);
+    r3_object.Emitted();
     ResetBindings();
 }
 
@@ -388,7 +388,7 @@ void Rasterizer::DrawIndirect(bool is_indexed, VAddr arg_address, u32 offset, u3
         DebugState.IncDrawCall();
     }
 
-    if constexpr(R3_TIMING) R3::emitted[R3::object_class].fetch_add(1,std::memory_order_relaxed);
+    r3_object.Emitted();
     ResetBindings();
 }
 
@@ -433,7 +433,7 @@ void Rasterizer::DispatchDirect() {
     if constexpr (ME1_RENDERER_OBJECT_DIAGNOSTICS) t537_work(1);
     DebugState.IncDispatch();
 
-    if constexpr(R3_TIMING) R3::emitted[R3::object_class].fetch_add(1,std::memory_order_relaxed);
+    r3_object.Emitted();
     ResetBindings();
 }
 
@@ -480,7 +480,7 @@ void Rasterizer::DispatchIndirect(VAddr address, u32 offset, u32 size) {
     if constexpr (ME1_RENDERER_OBJECT_DIAGNOSTICS) t537_work(1);
     DebugState.IncDispatch();
 
-    if constexpr(R3_TIMING) R3::emitted[R3::object_class].fetch_add(1,std::memory_order_relaxed);
+    r3_object.Emitted();
     ResetBindings();
 }
 
@@ -1966,7 +1966,7 @@ void Rasterizer::Draw(bool is_indexed, u32 index_offset) {
     if constexpr (ME1_RENDERER_OBJECT_DIAGNOSTICS) t537_work(0);
     DebugState.IncDrawCall();
 
-    if constexpr(R3_TIMING) R3::emitted[R3::object_class].fetch_add(1,std::memory_order_relaxed);
+    r3_object.Emitted();
     ResetBindings();
 }
 
@@ -2062,7 +2062,7 @@ void Rasterizer::DrawIndirect(bool is_indexed, VAddr arg_address, u32 offset, u3
         DebugState.IncDrawCall();
     }
 
-    if constexpr(R3_TIMING) R3::emitted[R3::object_class].fetch_add(1,std::memory_order_relaxed);
+    r3_object.Emitted();
     ResetBindings();
 }
 
@@ -2103,7 +2103,7 @@ void Rasterizer::DispatchDirect() {
     if constexpr (ME1_RENDERER_OBJECT_DIAGNOSTICS) t537_work(1);
     DebugState.IncDispatch();
 
-    if constexpr(R3_TIMING) R3::emitted[R3::object_class].fetch_add(1,std::memory_order_relaxed);
+    r3_object.Emitted();
     ResetBindings();
 }
 
@@ -2146,7 +2146,7 @@ void Rasterizer::DispatchIndirect(VAddr address, u32 offset, u32 size) {
     if constexpr (ME1_RENDERER_OBJECT_DIAGNOSTICS) t537_work(1);
     DebugState.IncDispatch();
 
-    if constexpr(R3_TIMING) R3::emitted[R3::object_class].fetch_add(1,std::memory_order_relaxed);
+    r3_object.Emitted();
     ResetBindings();
 }
 
