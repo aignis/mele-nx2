@@ -1,6 +1,6 @@
 {
   "task": "T2539",
-  "status": "WAITING_SINGLE_REVIEW",
+  "status": "DELIVERED_SIZE_PASS",
   "candidate": {
     "local": "V:\\masseffect\\me1-sw2\\out\\t2533-fixed720\\F4-fixed720-ME1.nro",
     "remote": "/switch/F4-fixed720-ME1.nro",
@@ -9,13 +9,17 @@
   },
   "final_elf_sha256": "c8bd7cc35e3016f5bdd32d75067750f058cda4cd448bb76f4ea7ea857efb5ad1",
   "prerequisite": "metadata/tasks/T2533/receipt.json",
-  "review": "Pending exact-hash favorable verdict",
+  "review": {
+    "task": "T2540",
+    "status": "PASS",
+    "form": "Exact-hash favorable verdict relayed by orchestrator in T2542"
+  },
   "preserve": [
     "F4-ME1.nro",
     "133-savedata-names-ME1.nro",
     "F4-22-ticket-ME1.nro"
   ],
-  "ftp_opened": false,
+  "ftp_opened": true,
   "upload_argv": [
     "python",
     "tools/sw2_ftp",
@@ -42,5 +46,8 @@
   "limits": [
     "No physical dimension or performance acceptance yet",
     "Package preparation does not install profiles or open FTP"
-  ]
+  ],
+  "ftp_receipt": "metadata/tasks/T2539/ftp.json",
+  "delivery_order": "T2542",
+  "sd_profiles_changed": false
 }
