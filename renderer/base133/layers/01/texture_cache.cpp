@@ -1,3 +1,4 @@
+#include "t2798_gpu_ops.h"
 #include "gc1403.h"
 #include "t514_budget_snapshot.h"
 #include "blackbox116.h"
@@ -110,8 +111,9 @@ void TextureCache::DownloadImageMemory(ImageId image_id, bool sync) {
     scheduler.EndRendering();
     const auto cmdbuf = scheduler.CommandBuffer();
     image.Transit(vk::ImageLayout::eTransferSrcOptimal, vk::AccessFlagBits2::eTransferRead, {});
+    { T2798::Scope gpu_op{scheduler,T2798::Operation::ImageCopy};
     Blackbox116::Command(cmdbuf).copyImageToBuffer(image.GetImage(), vk::ImageLayout::eTransferSrcOptimal,
-                             download_buffer.Handle(), image_download);
+                             download_buffer.Handle(), image_download); }
 
     if (sync) {
         { T8::Profile::FinishScope site{T8::Profile::FinishSite::Image}; scheduler.Finish(); }
@@ -806,8 +808,9 @@ void TextureCache::RefreshImage(Image& image) {
             .imageExtent = {stencil_info.size.width, stencil_info.size.height, 1}};
         ++T8::Profile::stencil_refreshes;
         T8::Profile::img_upload_bytes += image.info.guest_size;
+        { T2798::Scope gpu_op{scheduler,T2798::Operation::ImageCopy};
         Blackbox116::Command(scheduler.CommandBuffer()).copyBufferToImage(buffer, depth.GetImage(),
-            vk::ImageLayout::eTransferDstOptimal, copy);
+            vk::ImageLayout::eTransferDstOptimal, copy); }
         depth.Transit(vk::ImageLayout::eGeneral,
                       vk::AccessFlagBits2::eDepthStencilAttachmentRead |
                       vk::AccessFlagBits2::eDepthStencilAttachmentWrite, {});
@@ -1390,8 +1393,9 @@ void TextureCache::DownloadImageMemory(ImageId image_id, bool sync) {
     scheduler.EndRendering();
     const auto cmdbuf = scheduler.CommandBuffer();
     image.Transit(vk::ImageLayout::eTransferSrcOptimal, vk::AccessFlagBits2::eTransferRead, {});
+    { T2798::Scope gpu_op{scheduler,T2798::Operation::ImageCopy};
     Blackbox116::Command(cmdbuf).copyImageToBuffer(image.GetImage(), vk::ImageLayout::eTransferSrcOptimal,
-                             download_buffer.Handle(), image_download);
+                             download_buffer.Handle(), image_download); }
 
     if (sync) {
         { T8::Profile::FinishScope site{T8::Profile::FinishSite::Image}; scheduler.Finish(); }
@@ -2063,8 +2067,9 @@ void TextureCache::RefreshImage(Image& image) {
             .imageExtent = {stencil_info.size.width, stencil_info.size.height, 1}};
         ++T8::Profile::stencil_refreshes;
         T8::Profile::img_upload_bytes += image.info.guest_size;
+        { T2798::Scope gpu_op{scheduler,T2798::Operation::ImageCopy};
         Blackbox116::Command(scheduler.CommandBuffer()).copyBufferToImage(buffer, depth.GetImage(),
-            vk::ImageLayout::eTransferDstOptimal, copy);
+            vk::ImageLayout::eTransferDstOptimal, copy); }
         depth.Transit(vk::ImageLayout::eGeneral,
                       vk::AccessFlagBits2::eDepthStencilAttachmentRead |
                       vk::AccessFlagBits2::eDepthStencilAttachmentWrite, {});

@@ -1,3 +1,4 @@
+#include "t2798_gpu_ops.h"
 #include "terminal_gpu.h"
 #include "blackbox116.h"
 #include "journal115.h"
@@ -125,10 +126,13 @@ struct TimestampRing {
     double period{};
     std::array<uint64_t, Slots> ticks{};
     int active = -1;
+    T2798::Ring operations{};
+    bool copy_enabled{};
     T577::Window* progress{};
     uint64_t progress_queue{};
     uint64_t progress_last{},render_hash{};unsigned render_draws{};
 };
+std::atomic<bool> copy_probe_enabled{false};
 std::mutex timestamp_mutex;
 std::unordered_map<const Scheduler*, TimestampRing> timestamp_rings;
 void InitTimestamps(const Scheduler* scheduler, const Instance& instance) {
@@ -143,10 +147,19 @@ void InitTimestamps(const Scheduler* scheduler, const Instance& instance) {
 #ifndef __SWITCH__
     std::fprintf(stderr,"T469 timestamps valid_bits=%u period_ns=%g\n",ring.bits,ring.period);
 #endif
-    if (!ring.bits || ring.period <= 0) return;
+    // Explicit opt-in; absence or malformed contents keep the diagnostic OFF.
+    if(FILE* cfg=std::fopen("sdmc:/me1-gpu-copy-diag.cfg","rb")) {
+        char bytes[3]{}; const auto n=std::fread(bytes,1,3,cfg);std::fclose(cfg);
+        ring.copy_enabled=n==2 && bytes[0]=='1' && bytes[1]=='\n';
+    }
+    copy_probe_enabled.store(ring.copy_enabled,std::memory_order_relaxed);
+    std::fprintf(stderr,"T2798 state=%s timestamp_bits=%u period_ns=%g driver_physical=UNVERIFIED\n",
+                 ring.copy_enabled?"requested":"OFF",ring.bits,ring.period);
+    if (!ring.bits || ring.period <= 0) {ring.copy_enabled=false;return;}
+
     VkQueryPoolCreateInfo ci{VK_STRUCTURE_TYPE_QUERY_POOL_CREATE_INFO};
     ci.queryType = VK_QUERY_TYPE_TIMESTAMP;
-    ci.queryCount = TimestampRing::Slots * 2;
+    ci.queryCount = TimestampRing::Slots * 2 + (ring.copy_enabled ? T2798::Ring::Count*2 : 0);
     if (VULKAN_HPP_DEFAULT_DISPATCHER.vkCreateQueryPool(ring.device, &ci, nullptr, &ring.pool) != VK_SUCCESS)
         ring.pool = VK_NULL_HANDLE;
 }
@@ -154,6 +167,20 @@ void CollectTimestamps(Scheduler* scheduler) {
     std::lock_guard lock(timestamp_mutex);
     auto& ring = timestamp_rings.at(scheduler);
     if (!ring.pool) return;
+    if(ring.copy_enabled) for(unsigned i=0;i<T2798::Ring::Count;++i) {
+        const auto slot=ring.operations.slots[i];
+        if(slot.state!=3 || !scheduler->GetMasterSemaphore()->IsFree(slot.ticket)) continue;
+        uint64_t values[2]{};
+        const auto rc=VULKAN_HPP_DEFAULT_DISPATCHER.vkGetQueryPoolResults(ring.device,ring.pool,
+            (TimestampRing::Slots+i)*2,2,sizeof(values),values,sizeof(uint64_t),VK_QUERY_RESULT_64_BIT);
+        if(rc!=VK_SUCCESS) continue; // Never WAIT; retain on unavailable/error.
+        const uint64_t mask=ring.bits>=64?~uint64_t{0}:(uint64_t{1}<<ring.bits)-1;
+        std::fprintf(stderr,"T2798 scheduler=%p operation=%u slot=%u generation=%llu ticket=%llu gpu_ns=%.0f dropped=%llu\n",
+            static_cast<void*>(scheduler),unsigned(slot.operation),i,(unsigned long long)slot.generation,
+            (unsigned long long)slot.ticket,((values[1]-values[0])&mask)*ring.period,
+            (unsigned long long)ring.operations.dropped);
+        ring.operations.Recycle(i,slot.generation,true,true);
+    }
     for (unsigned i = 0; i < ring.Slots; ++i) {
         if (!ring.ticks[i] || !scheduler->GetMasterSemaphore()->IsFree(ring.ticks[i])) continue;
         uint64_t values[2]{};
@@ -189,6 +216,7 @@ void BeginTimestamp(Scheduler* scheduler) {
 void EndTimestamp(Scheduler* scheduler, uint64_t tick) {
     std::lock_guard lock(timestamp_mutex);
     auto& ring = timestamp_rings.at(scheduler);
+    ring.operations.Submit(tick);
     if (ring.active < 0) return;
     VULKAN_HPP_DEFAULT_DISPATCHER.vkCmdWriteTimestamp(static_cast<VkCommandBuffer>(scheduler->CommandBuffer()),
         VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT, ring.pool, ring.active * 2 + 1);
@@ -217,6 +245,7 @@ void DestroyTimestamps(Scheduler* scheduler) {
         std::lock_guard lock(timestamp_mutex);
         for (auto tick : timestamp_rings.at(scheduler).ticks) last = std::max(last, tick);
         last=std::max(last,timestamp_rings.at(scheduler).progress_last);
+        last=std::max(last,timestamp_rings.at(scheduler).operations.LastTicket());
     }
     if (last) scheduler->GetMasterSemaphore()->Wait(last);
     CollectTimestamps(scheduler);
@@ -227,6 +256,25 @@ void DestroyTimestamps(Scheduler* scheduler) {
     timestamp_rings.erase(scheduler);
 }
 } // namespace
+
+uint64_t BeginCopyProbe(Scheduler& scheduler,T2798::Operation operation) {
+    if(!copy_probe_enabled.load(std::memory_order_relaxed)) return 0;
+    std::lock_guard lock(timestamp_mutex);auto& ring=timestamp_rings.at(&scheduler);
+    if(!ring.copy_enabled || !ring.pool) return 0;
+    const auto token=ring.operations.Begin(operation);if(!token)return 0;
+    const unsigned index=TimestampRing::Slots+unsigned((token&255)-1);
+    const auto cmd=static_cast<VkCommandBuffer>(scheduler.CommandBuffer());
+    VULKAN_HPP_DEFAULT_DISPATCHER.vkCmdResetQueryPool(cmd,ring.pool,index*2,2);
+    VULKAN_HPP_DEFAULT_DISPATCHER.vkCmdWriteTimestamp(cmd,VK_PIPELINE_STAGE_ALL_COMMANDS_BIT,ring.pool,index*2);
+    return token;
+}
+void EndCopyProbe(Scheduler& scheduler,uint64_t token) {
+    std::lock_guard lock(timestamp_mutex);auto& ring=timestamp_rings.at(&scheduler);
+    if(!ring.operations.End(token)) return;
+    const unsigned index=TimestampRing::Slots+unsigned((token&255)-1);
+    VULKAN_HPP_DEFAULT_DISPATCHER.vkCmdWriteTimestamp(static_cast<VkCommandBuffer>(scheduler.CommandBuffer()),
+        VK_PIPELINE_STAGE_ALL_COMMANDS_BIT,ring.pool,index*2+1);
+}
 
 void T577Mark(Scheduler& s,uint64_t gfx,uint64_t cs){if constexpr(T577_ENABLE)ProgressMark(&s,gfx,cs);}
 void T577Draw(Scheduler& s,uint64_t hash){

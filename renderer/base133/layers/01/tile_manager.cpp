@@ -1,3 +1,4 @@
+#include "t2798_gpu_ops.h"
 #include "va1354.h"
 #include "t487_gpu_passes.h"
 // SPDX-FileCopyrightText: Copyright 2024 shadPS4 Emulator Project
@@ -280,7 +281,8 @@ TileManager::Result TileManager::DetileImage(vk::Buffer in_buffer, u32 in_offset
     const auto texels = info.guest_size / (info.num_bits / 8);
     const auto group_texels = 64 * texels_per_thread;
     const auto dim_x = (texels + group_texels - 1) / group_texels;
-    cmdbuf.dispatch(dim_x, 1, 1);
+    { T2798::Scope gpu_op{scheduler,T2798::Operation::Detile};
+    cmdbuf.dispatch(dim_x, 1, 1); }
     if (stencil) T487::EndCategory(scheduler);
     return {out_buffer, 0};
 }

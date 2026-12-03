@@ -1,3 +1,4 @@
+#include "t2798_gpu_ops.h"
 #include "blackbox116.h"
 #include "candidate115.h"
 #include "t1285_snapshot.h"
@@ -188,7 +189,8 @@ void BufferCache::DownloadBufferMemory(Buffer& buffer, VAddr device_addr, u64 si
         .bufferMemoryBarrierCount = 1,
         .pBufferMemoryBarriers = &pre_barrier,
     });
-    Blackbox116::Command(cmdbuf).copyBuffer(buffer.buffer, download_buffer.Handle(), copies);
+    { T2798::Scope gpu_op{scheduler,T2798::Operation::BufferCopy};
+    Blackbox116::Command(cmdbuf).copyBuffer(buffer.buffer, download_buffer.Handle(), copies); }
     const auto write_data = [&]() {
         auto* memory = Core::Memory::Instance();
         for (const auto& copy : copies) {
@@ -434,7 +436,8 @@ void BufferCache::CopyBuffer(VAddr dst, VAddr src, u32 num_bytes, bool dst_gds, 
         .bufferMemoryBarrierCount = 2,
         .pBufferMemoryBarriers = buf_barriers_before,
     });
-    Blackbox116::Command(cmdbuf).copyBuffer(src_buffer.Handle(), dst_buffer.Handle(), region);
+    { T2798::Scope gpu_op{scheduler,T2798::Operation::BufferCopy};
+    Blackbox116::Command(cmdbuf).copyBuffer(src_buffer.Handle(), dst_buffer.Handle(), region); }
     const vk::BufferMemoryBarrier2 buf_barriers_after[2] = {
         {
             .srcStageMask = vk::PipelineStageFlagBits2::eAllCommands,
@@ -723,7 +726,8 @@ void BufferCache::JoinOverlap(BufferId new_buffer_id, BufferId overlap_id,
         .pBufferMemoryBarriers = pre_barriers.data(),
     });
 
-    Blackbox116::Command(cmdbuf).copyBuffer(overlap.Handle(), new_buffer.Handle(), copy);
+    { T2798::Scope gpu_op{scheduler,T2798::Operation::BufferCopy};
+    Blackbox116::Command(cmdbuf).copyBuffer(overlap.Handle(), new_buffer.Handle(), copy); }
 
     boost::container::static_vector<vk::BufferMemoryBarrier2, 2> post_barriers{};
     if (auto src_barrier =
@@ -883,7 +887,8 @@ bool BufferCache::SynchronizeBuffer(Buffer& buffer, VAddr device_addr, u32 size,
             .bufferMemoryBarrierCount = 1,
             .pBufferMemoryBarriers = &pre_barrier,
         });
-        Blackbox116::Command(cmdbuf).copyBuffer(src_buffer, buffer.buffer, copies);
+        { T2798::Scope gpu_op{scheduler,T2798::Operation::BufferCopy};
+        Blackbox116::Command(cmdbuf).copyBuffer(src_buffer, buffer.buffer, copies); }
         Blackbox116::Command(cmdbuf).pipelineBarrier2(vk::DependencyInfo{
             .dependencyFlags = vk::DependencyFlagBits::eByRegion,
             .bufferMemoryBarrierCount = 1,
@@ -1066,7 +1071,8 @@ void BufferCache::WriteDataBuffer(Buffer& buffer, VAddr address, const void* val
         .bufferMemoryBarrierCount = 1,
         .pBufferMemoryBarriers = &pre_barrier,
     });
-    Blackbox116::Command(cmdbuf).copyBuffer(src_buffer, buffer.Handle(), copy);
+    { T2798::Scope gpu_op{scheduler,T2798::Operation::BufferCopy};
+    Blackbox116::Command(cmdbuf).copyBuffer(src_buffer, buffer.Handle(), copy); }
     Blackbox116::Command(cmdbuf).pipelineBarrier2(vk::DependencyInfo{
         .dependencyFlags = vk::DependencyFlagBits::eByRegion,
         .bufferMemoryBarrierCount = 1,
@@ -1330,7 +1336,8 @@ void BufferCache::DownloadBufferMemory(Buffer& buffer, VAddr device_addr, u64 si
         .bufferMemoryBarrierCount = 1,
         .pBufferMemoryBarriers = &pre_barrier,
     });
-    Blackbox116::Command(cmdbuf).copyBuffer(buffer.buffer, download_buffer.Handle(), copies);
+    { T2798::Scope gpu_op{scheduler,T2798::Operation::BufferCopy};
+    Blackbox116::Command(cmdbuf).copyBuffer(buffer.buffer, download_buffer.Handle(), copies); }
     const auto write_data = [&]() {
         auto* memory = Core::Memory::Instance();
         for (const auto& copy : copies) {
@@ -1573,7 +1580,8 @@ void BufferCache::CopyBuffer(VAddr dst, VAddr src, u32 num_bytes, bool dst_gds, 
         .bufferMemoryBarrierCount = 2,
         .pBufferMemoryBarriers = buf_barriers_before,
     });
-    Blackbox116::Command(cmdbuf).copyBuffer(src_buffer.Handle(), dst_buffer.Handle(), region);
+    { T2798::Scope gpu_op{scheduler,T2798::Operation::BufferCopy};
+    Blackbox116::Command(cmdbuf).copyBuffer(src_buffer.Handle(), dst_buffer.Handle(), region); }
     const vk::BufferMemoryBarrier2 buf_barriers_after[2] = {
         {
             .srcStageMask = vk::PipelineStageFlagBits2::eAllCommands,
@@ -1856,7 +1864,8 @@ void BufferCache::JoinOverlap(BufferId new_buffer_id, BufferId overlap_id,
         .pBufferMemoryBarriers = pre_barriers.data(),
     });
 
-    Blackbox116::Command(cmdbuf).copyBuffer(overlap.Handle(), new_buffer.Handle(), copy);
+    { T2798::Scope gpu_op{scheduler,T2798::Operation::BufferCopy};
+    Blackbox116::Command(cmdbuf).copyBuffer(overlap.Handle(), new_buffer.Handle(), copy); }
 
     boost::container::static_vector<vk::BufferMemoryBarrier2, 2> post_barriers{};
     if (auto src_barrier =
@@ -1998,7 +2007,8 @@ bool BufferCache::SynchronizeBuffer(Buffer& buffer, VAddr device_addr, u32 size,
             .bufferMemoryBarrierCount = 1,
             .pBufferMemoryBarriers = &pre_barrier,
         });
-        Blackbox116::Command(cmdbuf).copyBuffer(src_buffer, buffer.buffer, copies);
+        { T2798::Scope gpu_op{scheduler,T2798::Operation::BufferCopy};
+        Blackbox116::Command(cmdbuf).copyBuffer(src_buffer, buffer.buffer, copies); }
         Blackbox116::Command(cmdbuf).pipelineBarrier2(vk::DependencyInfo{
             .dependencyFlags = vk::DependencyFlagBits::eByRegion,
             .bufferMemoryBarrierCount = 1,
@@ -2181,7 +2191,8 @@ void BufferCache::WriteDataBuffer(Buffer& buffer, VAddr address, const void* val
         .bufferMemoryBarrierCount = 1,
         .pBufferMemoryBarriers = &pre_barrier,
     });
-    Blackbox116::Command(cmdbuf).copyBuffer(src_buffer, buffer.Handle(), copy);
+    { T2798::Scope gpu_op{scheduler,T2798::Operation::BufferCopy};
+    Blackbox116::Command(cmdbuf).copyBuffer(src_buffer, buffer.Handle(), copy); }
     Blackbox116::Command(cmdbuf).pipelineBarrier2(vk::DependencyInfo{
         .dependencyFlags = vk::DependencyFlagBits::eByRegion,
         .bufferMemoryBarrierCount = 1,
