@@ -466,3 +466,10 @@ Candidato T2330/250ab94f: F3-AF-ME1.nro SHA25613f409a83a01e48e33411825eb9066f556
 Procedencia parcial:143 fuentes Go/modulo pasaron LF->CRLF en git archive; el hash transformado fue etiquetado incorrectamente como blob raw. Revision acredita solo conversion de finales, sin diferencia semantica adicional. E1 corregira recibos distinguiendo blob LF y fuente compilada CRLF; no igualdad raw ni PASS global de procedencia.
 
 QEMU AF144x128 por modo y64 extractos son bancos dirigidos, no equivalencia integral/exhaustiva. Thor corresponde al ELF AF Linux y solicita SubmitFlip, no FPS ni plataforma Switch; incluye restauracion PF conservadora en salidas mixtas y no acredita ganancia exclusivamente AF ni fisica. Runtime/renderer y dispatch soft TLS F3 conservados por hash. Aceptacion de optimizacion y validacion fisica pendientes. Recibos: metadata/tasks/T2333/review.json y metadata/t2334/verification.json.
+
+
+## T2340: variante AF entregada
+
+FTP T2337 entrega /switch/F3-AF-ME1.nro: SIZE remoto164868152 y SHA local13f409a83a01e48e33411825eb9066f556dca8ff1acaa027e6b9beda8733da2d comprobados. cfg0 descargado con contenido0 y salto de linea, hash local comprobado; transferencia declarada transfer_only, no validacion funcional. Inventario T2337 integrado en metadata/tasks/T2340/. Sin recompilacion ni cambio del NRO.
+
+3.2 y3.3 permanecen abiertos; entrega AF pendiente fisico, sin aceptacion de optimizacion. Se conservan limites de QEMU dirigido, Thor CPU Linux, PF conservador en salidas mixtas y procedencia parcial. Correccion documental T2339 por E1 pendiente de publicacion:143 fuentes LF->CRLF con hash transformado mal etiquetado; no PASS global de procedencia.
