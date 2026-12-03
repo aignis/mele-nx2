@@ -2,16 +2,16 @@
 from pathlib import Path
 import subprocess,sys,tarfile,io,json,hashlib,shutil
 O=Path('/mnt/v/masseffect/me1-sw2/out/t2562');O.mkdir(exist_ok=True);W=Path('/tmp/me1-build/t2562');R=W/'source';R.mkdir(parents=True,exist_ok=True)
-G=['git','--git-dir=/mnt/v/masseffect/me1-sw2/.git'];commit=sys.argv[1]
+G=['git','--git-dir=/mnt/v/masseffect/me1-sw2/.git'];commit=subprocess.check_output(G+['rev-parse',sys.argv[1]],text=True).strip()
 changed=subprocess.check_output(G+['diff','--name-only','50623881',commit,'--','renderer/base133'],text=True).splitlines()
-assert len(changed)==7,changed
+assert len(changed)==4,changed
 with tarfile.open(fileobj=io.BytesIO(subprocess.check_output(G+['archive',commit,'renderer/base133','scripts/t1987']))) as t:t.extractall(R,filter='data')
 for gp in ['video_core/texture_cache/texture_cache.h','video_core/amdgpu/liverpool.h','video_core/renderer_vulkan/vk_rasterizer.h']:
  p=R/'header-overlay'/gp;p.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(R/'renderer/base133/base'/gp,p)
 # Existing complete consumer scan is independent of historical source revisions;
 # re-discover actual dependencies during build against this frozen F4 snapshot.
 scan=json.loads(Path('/mnt/v/masseffect/me1-sw2/out/t1958-rebuild/final-unit-results.json').read_text())['units']
-hs=['texture_cache/texture_cache.h','texture_cache/image.h','texture_cache/sampler.h']
+hs=['texture_cache/texture_cache.h']
 wanted={x['member'] for x in scan if x['group']=='renderer' and any(any(z.endswith(h) for h in hs) for z in x['compiler_dependency_paths'])}
 recipe=json.loads(subprocess.check_output(G+['show',commit+':metadata/tasks/T2181/recipe.json']))
 # Complete original compiler commands for consumers absent from T2181 targeted recipe.

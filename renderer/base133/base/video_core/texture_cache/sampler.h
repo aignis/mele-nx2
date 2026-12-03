@@ -2,8 +2,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 #pragma once
-#include "common/intrusive_lru_cache.h"
-#include "common/slot_vector.h"
 
 #include "video_core/amdgpu/regs_texture.h"
 #include "video_core/amdgpu/resource.h"
@@ -15,7 +13,7 @@ class Instance;
 
 namespace VideoCore {
 
-class Sampler : public Common::LRUNode<> {
+class Sampler {
 public:
     explicit Sampler(const Vulkan::Instance& instance, const AmdGpu::Sampler& sampler,
                      const AmdGpu::BorderColorBuffer border_color_base);
@@ -31,8 +29,7 @@ public:
         return *handle;
     }
 
-    u64 hash{};
-    Common::SlotId cache_id{};
+    size_t lru_id{};
 
 private:
     vk::UniqueSampler handle;

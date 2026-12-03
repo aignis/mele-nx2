@@ -38,7 +38,7 @@ bool True(unsigned n){return n!=0;}bool False(unsigned n){return n==0;}
 #define UNREACHABLE_MSG(...) assert(false)
 struct Image {struct Info {u64 guest_address,guest_size;}info;unsigned flags=0;size_t lru_id=0;ImageId cache_id=0;bool Overlaps(u64 a,size_t n){return a<info.guest_address+info.guest_size&&info.guest_address<a+n;}};
 struct Slots {std::vector<Image> values;int reads=0;Image& operator[](int i){++reads;return values.at(i);}};
-struct Lru {void Insert(Image&,u64){}void Free(Image&){}};
+struct Lru {size_t Insert(int id,u64){return id;}void Free(size_t){}};
 template<class T>struct MultiLevelPageTable {using E=typename T::Entry;std::map<u64,E> pages;E& operator[](u64 p){return pages[p];}E* find(u64 p){auto i=pages.find(p);return i==pages.end()?nullptr:&i->second;}};
 '''
 cpp=common+'struct Cache {\n'+types+'\nSlots slot_images;PageTable page_table;Lru lru_cache;u64 total_used_memory=0,gc_tick=0;static constexpr unsigned PageShift=20;\n'+walk+registration+'};\n'
