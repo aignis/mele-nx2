@@ -3,15 +3,18 @@ from pathlib import Path
 import hashlib,json,subprocess,datetime,shutil
 R=Path(__file__).resolve().parents[2];O=Path('/mnt/v/masseffect/me1-sw2/out/t2717');T=Path('/tmp/me1-build/t2717');T.mkdir(parents=True,exist_ok=True)
 def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
-def git(*a):return subprocess.check_output(['git','-C',str(R),*a]).strip()
-head=git('rev-parse','HEAD').decode();cc='/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc'
+def git(*a):return subprocess.check_output(['git','-C',str(R),*a])
+head=git('rev-parse','HEAD').decode().strip();cc='/opt/devkitpro/devkitA64/bin/aarch64-none-elf-gcc'
 assert shutil.disk_usage('/mnt/c').free>=40*1024**3 and shutil.disk_usage('/mnt/v').free>=40*1024**3
+SNAP=O/'source';
+for name in ('lift_calibration.c','lift_calibration_switch.c','lift_calibration.h','lift_session.h','lift_guest_arena.h'):
+ rel='runtime/switch/source/'+name;p=SNAP/rel;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(git('show',head+':'+rel))
 layout=O/'cal_layout.h';assert layout.exists();objects=[]
 for name in ('lift_calibration','lift_calibration_switch'):
- source=R/'runtime/switch/source'/(name+'.c');header=source.with_name('lift_calibration.h')
+ source=SNAP/'runtime/switch/source'/(name+'.c');header=source.with_name('lift_calibration.h')
  inputs=[]
  for p in (source,header):
-  path=p.relative_to(R).as_posix();blob=git('show',head+':'+path);assert hashlib.sha256(blob).hexdigest()==sha(p)
+  path=p.relative_to(SNAP).as_posix();blob=git('show',head+':'+path);assert hashlib.sha256(blob).hexdigest()==sha(p)
   inputs.append(dict(path=str(p),git_path=path,commit=head,sha256=sha(p),blob_sha256=hashlib.sha256(blob).hexdigest()))
  obj=T/(name+'.o');dep=T/(name+'.d')
  command=[cc,'-std=gnu11','-O2','-g','-Wall','-Wextra','-Werror','-Wno-misleading-indentation','-mcpu=cortex-a78c+crypto','-mtp=soft','-fPIE','-ffunction-sections','-fdata-sections','-D__SWITCH__','-D__SWITCH2__','-DLIFT_GFX=1','-I/opt/devkitpro/libounce/include','-I/opt/devkitpro/libnx/include','-I'+str(O),'-I'+str(source.parent),'-MD','-MF',str(dep),'-c',str(source),'-o',str(obj)]
@@ -20,8 +23,8 @@ for name in ('lift_calibration','lift_calibration_switch'):
  paths=dep.read_text().replace('\\\n',' ').split(':',1)[1].split()
  for value in dict.fromkeys(paths):
   f=Path(value);d=dict(path=str(f),sha256=sha(f))
-  if f.is_relative_to(R):
-   rel=f.relative_to(R).as_posix();blob=git('show',head+':'+rel);d.update(commit=head,git_path=rel,blob_sha256=hashlib.sha256(blob).hexdigest());assert d['sha256']==d['blob_sha256']
+  if f.is_relative_to(SNAP):
+   rel=f.relative_to(SNAP).as_posix();blob=git('show',head+':'+rel);d.update(commit=head,git_path=rel,blob_sha256=hashlib.sha256(blob).hexdigest());assert d['sha256']==d['blob_sha256']
   elif f==layout:d.update(generated=True,generator='scripts/t2717/layout.py',generator_commit=head,layout_manifest_sha256=sha(O/'layout.json'))
   dependencies.append(d)
  for d in inputs:assert sha(Path(d['path']))==d['sha256']
