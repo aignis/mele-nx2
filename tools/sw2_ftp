@@ -1041,10 +1041,15 @@ def cmd_probe_profile(args):
     """Fixed two-probe opt-in; preserve originals remotely, restore without deletion."""
     paths = ['/switch/me1-drv0.cfg', '/switch/me1-gpu-timestamp.cfg',
              '/switch/me1-drv0-interactive.cfg']
+    calibration = getattr(args, 'calibration', False)
+    if calibration: paths = ['/me1/calibration.enable', '/me1/autobench.cfg']
+    marker_dir = '/me1' if calibration else '/switch'
+    payload = b'T2717 CALIBRATION ONLY\n' if calibration else b'1\n'
+    label = 'T2770' if calibration else 'T2761'
     output = Path(args.output).resolve()
     output.mkdir(parents=True, exist_ok=False)
     receipt = dict(task='T2761', complete=False, remote_modified=False, originals=[],
-                   actions=[], connections=0, mode='restore' if args.restore else 'activate')
+                   actions=[], connections=0, calibration=calibration, mode='restore' if args.restore else 'activate')
     ftp = None
     def save(): write_json(output/'receipt.json', receipt)
     def read(path, expected, name):
@@ -1057,12 +1062,13 @@ def cmd_probe_profile(args):
             prior = json.loads(Path(args.restore).read_text())
             if not prior['complete'] or prior['mode'] != 'activate':
                 raise ValueError('Restore requires completed activation receipt; inspect actions for partial recovery')
+            if prior.get('calibration', False) != calibration: raise ValueError('Restore profile mismatch')
             if [r['remote'] for r in prior['originals']] != paths:
                 raise ValueError('Unexpected restore paths')
         save()
         ftp = ftp_connect(args.host, args.port, args.timeout)
         receipt.update(connections=1, port=ftp.port)
-        inventory = directory_entries(ftp, '/switch')
+        inventory = directory_entries(ftp, marker_dir)
         names = {e['name']:e for e in inventory}
         receipt['inventory_before'] = inventory
         if args.restore:
@@ -1073,7 +1079,7 @@ def cmd_probe_profile(args):
                 if rec['installed']:
                     if posixpath.basename(rec['retired']) in names:
                         raise ValueError('Occupied retired destination: '+rec['retired'])
-                    read(path, {'bytes':2,'sha256':hashlib.sha256(b'1\n').hexdigest()}, 'preflight-'+str(i))
+                    read(path, {'bytes':len(payload),'sha256':hashlib.sha256(payload).hexdigest()}, 'preflight-'+str(i))
                 elif posixpath.basename(path) in names:
                     raise ValueError('Unexpected interactive marker')
                 if rec['exists']:
@@ -1094,8 +1100,8 @@ def cmd_probe_profile(args):
             # Snapshot originals including absence, and preflight all backup names.
             for i,path in enumerate(paths):
                 entry = names.get(posixpath.basename(path))
-                rec = dict(remote=path, exists=entry is not None, installed=i<2,
-                           saved=path+'.saved-T2761-original',retired=path+'.saved-T2761-applied')
+                rec = dict(remote=path, exists=entry is not None, installed=i<(1 if calibration else 2),
+                           saved=path+'.saved-'+label+'-original',retired=path+'.saved-'+label+'-applied')
                 for dest in (rec['saved'],rec['retired']):
                     if posixpath.basename(dest) in names: raise ValueError('Occupied backup: '+dest)
                 if entry:
@@ -1126,10 +1132,10 @@ def cmd_probe_profile(args):
                 if rec['installed']:
                     receipt['remote_modified']=True
                     receipt['actions'].append(dict(destination=rec['remote'],status='STOR requested'));save()
-                    ftp.storbinary('STOR '+rec['remote'],io.BytesIO(b'1\n'),blocksize=65536)
-                    read(rec['remote'],{'bytes':2,'sha256':hashlib.sha256(b'1\n').hexdigest()},'active-'+str(i))
+                    ftp.storbinary('STOR '+rec['remote'],io.BytesIO(payload),blocksize=65536)
+                    read(rec['remote'],{'bytes':len(payload),'sha256':hashlib.sha256(payload).hexdigest()},'active-'+str(i))
                     receipt['actions'][-1]['status']='verified';save()
-        final={e['name']:e for e in directory_entries(ftp,'/switch')}
+        final={e['name']:e for e in directory_entries(ftp,marker_dir)}
         for rec in receipt['originals']:
             expected=rec['exists'] if args.restore else rec['installed']
             if (posixpath.basename(rec['remote']) in final)!=expected:raise ValueError('Final presence mismatch')
@@ -1150,6 +1156,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--timeout", type=float, default=DEFAULT_TIMEOUT, help=f"Socket/connect timeout seconds (default: {DEFAULT_TIMEOUT})")
     sub = p.add_subparsers(dest="cmd", required=True)
     pp = sub.add_parser('probe-profile', help='Activate/restore exact independent probe markers with verified originals and no deletion')
+    pp.add_argument('--calibration', action='store_true', help='Use calibration opt-in and quarantine autobench instead of independent probes')
     pp.add_argument('--snapshot', help='Completed configuration snapshot receipt for live revalidation')
     pp.add_argument('--restore', help='Completed activation receipt to restore exactly')
     pp.add_argument('--output', required=True)
