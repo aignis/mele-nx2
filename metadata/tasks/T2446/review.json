@@ -1,0 +1,13 @@
+{
+  "task": "T2446",
+  "author": "Investigador",
+  "recorded_by": "Ejecutor 2 / T2455",
+  "review_repeated": false,
+  "nro_sha256": "054db359aed37359cefea2b68b6942e8b6fdcee2a7c33b82835f1afbb5d640f3",
+  "source": "V:\\masseffect\\me1-sw2\\.relevo\\trazas\\60da2d00-2026-12-03T10-43-25.md",
+  "source_sha256": "8fcf4dce187f2fbfebd132c7d64b14f4d5bb641698b978cf5e74f9509776162a",
+  "transcription": "ESTADO: hecho (T2446).\nConclusión: vale la revisión única del candidato F4 con NRO SHA256 `054db359aed37359cefea2b68b6942e8b6fdcee2a7c33b82835f1afbb5d640f3`; sin bloqueos nuevos de corrección encontrados en el alcance revisado.\nFrente a F3-AF cambian463/466 objetos del corpus y el dispatch; se conservan los70 inputs restantes. Comprobados537 hashes, presencia en mapa y cuatro artefactos finales; coinciden las recetas del anillo60, workers, I/O y audio (`out/t2438-f4-switch/identity.json`).\ncheck_nro PASS, bancos dirigidos QEMU PASS y TLS final PASS; ISA queda como puerta independiente de E3, sin repetirla. Persisten los límites históricos de procedencia y atómicos que cruzan16 bytes.\nAprobación como candidata experimental: no cierra4.2/4.3. Faltan estrés activo ARM con testigos y THOR-2 comparable frente a F3-AF antes de subida; exclusión/reentrada y cobertura audio siguen limitadas. Sin aceptación de rendimiento ni dependencia de telemetría opcional.",
+  "verdict": "experimental_candidate_no_new_correctness_blockers_in_reviewed_scope",
+  "performance_accepted": false,
+  "closes_4_2_or_4_3": false
+}

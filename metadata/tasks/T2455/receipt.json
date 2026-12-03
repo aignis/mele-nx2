@@ -1,0 +1,38 @@
+{
+  "task": "T2455",
+  "status": "BLOCKED_PENDING_ACTIVE_STRESS_AND_FINAL_THOR2",
+  "upload_authorized": false,
+  "connect_performed": false,
+  "canonical_nro": "V:\\masseffect\\me1-sw2\\out\\t2438-f4-switch\\F4-ME1.nro",
+  "remote": "/switch/F4-ME1.nro",
+  "bytes": 122675256,
+  "sha256": "054db359aed37359cefea2b68b6942e8b6fdcee2a7c33b82835f1afbb5d640f3",
+  "review": "metadata/tasks/T2446/review.json",
+  "isa": {
+    "path": "metadata\\tasks\\T2440\\receipt.json",
+    "sha256": "3c2f44c35074bbbb9ac2450c6c3bd74be24415e2c95c34911073b2c6ab86c3bb",
+    "status": "PASS_ISA_ONLY_INCREMENTAL_FINAL_BINDING"
+  },
+  "blocking_gates": {
+    "active_ARM_stress_with_witnesses": "PENDING",
+    "final_comparable_THOR2_vs_F3_AF": "PENDING"
+  },
+  "prepared_command_argv": [
+    "python",
+    "tools/sw2_ftp",
+    "--host",
+    "192.168.1.36",
+    "--port",
+    "5000",
+    "put",
+    "V:\\masseffect\\me1-sw2\\out\\t2438-f4-switch\\F4-ME1.nro",
+    "/switch/F4-ME1.nro",
+    "--receipt",
+    "V:\\masseffect\\me1-sw2\\out\\t2455-local-delivery\\ftp-receipt.json"
+  ],
+  "command_must_not_run": "Until both blocking gates are evidenced for this exact candidate",
+  "fallback_port": 1337,
+  "remote_verification": "tools/sw2_ftp put verifies SIZE; no redownload",
+  "limits": "Review permits experimental candidate only; no performance acceptance; no closure of 4.2/4.3; exclusion/reentry/audio coverage limited",
+  "packaging": "Manifest references canonical NRO; no duplicate binary"
+}
