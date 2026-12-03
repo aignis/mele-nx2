@@ -29,6 +29,6 @@ for j,row in enumerate(x for x in rows if x['Op']=='SHR'):
  with (O/'adapter.S').open('a')as f:f.write(adapter.replace('t2686_entry',f't2686_shr_{j}').replace('c_771910',f'c_{0x900000+j:x}'))
  for name,target in [(f'run_shr_original{j}',f'shr_original{j}'),(f'run_shr_candidate{j}',f't2686_shr_{j}')]:
   asm+=['.global '+name,name+':']+host_save()+['mov x17,x0']+load('x17')+['bl '+target,'ldr x17,[sp,#176]']+save('x17')+host_restore()
- asm += [f'shr_original{j}:',isolated]
+ asm += [f'shr_original{j}:','str x30,[sp,#-16]!',isolated]
 (O/'bridge.S').write_text('\n'.join(asm)+'\n')
 print('generated 103 instructions; contracts',len(contracts))
