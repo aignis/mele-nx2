@@ -34,7 +34,8 @@
       "qemu-0.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "qemu-1.log": "bba96970f178890269c36f381b78a170cd61c557f40f96580df0b9924b392c01"
     },
-    "request": "Investigator diagnose observer failure before next attempt"
+    "request": "Investigator diagnose observer failure before next attempt",
+    "retry_after_diagnosis_only": true
   },
   "contract_T2492": {
     "unchanged": [
@@ -42,7 +43,7 @@
       "Priority ProcessCommands channel remains independent"
     ],
     "changed": "Submit/present serialized on owned API FIFO. Present pending/CP waits execute in API worker, not caller; admission retains top-level captures. No claim that indirect guest memory becomes owned.",
-    "coverage_limit": "E1 candidate bank uses controlled PM4; T2492 recursive cases tested separately before this production delta. Joint candidate+indirect dynamic validation still pending.",
+    "coverage_limit": "Superseded by b845b79d: candidate FIFO joined with T2492 recursive cases; source-bound receipt and all 18 output hashes verified, tests not rerun. GPU resource coverage remains static.",
     "observation_limit": "Host E1 bank carried TID/batch/frame; received production Switch object uses default trace-off. Final physical TID/ticket trace not accredited."
   },
   "comparison": {
@@ -60,7 +61,8 @@
     "output": "out/t2495-thor2",
     "renderer_applies": false,
     "reason": "Thor clean ELF identical to F4 SHA260954...a0cf2; no video_core/backend input",
-    "execution": false
+    "execution": false,
+    "validation_of_22": false
   },
   "limits": [
     "No review/ISA PASS yet",
@@ -71,5 +73,25 @@
   "disk_free_bytes": {
     "C": 278385029120,
     "V": 204491194368
+  },
+  "frontier_evidence": {
+    "commit": "b845b79ddd81ed7f645052e6a678bbdfc57c9ee5",
+    "paths_checked": 17,
+    "tests_repeated": false,
+    "production_object_unchanged": true,
+    "coverage": [
+      "Production ApiFifo, CapturedSubmit, submit_gfx_capture and present admission/wait prefix",
+      "Production Queue, Liverpool publication/worker/tickets/ProcessCommands/SendCommand and recursive graphics/CE indirect cases",
+      "Three batches in flight; actual present waits their tickets; fourth submission queued after present",
+      "Observed captured-owner final release follows actual ticket observation; caller reuses top-level source/descriptors immediately",
+      "Five negative controls rejected: early graphics/CE overwrite, frontier overtake, missing invalidation, late producer notification",
+      "Real overflow preserves 65 distinct ranges; closed/reopened session checks"
+    ],
+    "limits": [
+      "Fixture PM4 decoder and rasterizer; Vulkan output/telemetry tail excluded",
+      "GPU resources/image/view/PresentSlots categories retain static evidence only, no dynamic GPU coverage",
+      "No production delta from 1c0a009c; previous Switch object remains byte-identical input; no rebuild",
+      "No THOR-2 or console measurement; no optimization acceptance claim"
+    ]
   }
 }
