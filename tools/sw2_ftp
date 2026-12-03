@@ -1042,6 +1042,14 @@ def cmd_diagnose_path(args):
     return 0 if report['ready_to_collect'] else 3
 
 
+def select_latest_build(selections):
+    """Choose by journal boot timestamp, never by random build or run ID."""
+    candidates=sorted((r['ranks'][-1][0],label,r['selected'][0]) for label,r in selections.items())
+    if not candidates:raise ValueError('No pending runs across requested builds')
+    if len(candidates)>1 and candidates[-1][0]==candidates[-2][0]:raise ValueError('Ambiguous latest run across builds')
+    return (*candidates[-1],candidates)
+
+
 def cmd_collect_batch(args):
     """One connection: diagnose, collect all builds, verify all, then archive."""
     if not args.finished:
@@ -1068,7 +1076,10 @@ def cmd_collect_batch(args):
         with ftp_connect(args.host,args.port,args.timeout,attempts=1) as ftp:
             # Discover the entire batch before transferring any file.
             discovered={}
+            available_builds={x['name'] for x in directory_entries(ftp,'/me1/runs') if x['directory']} if spec.get('latest_across_builds') else None
             for b in builds:
+                if available_builds is not None and b['build'] not in available_builds:
+                    continue
                 pending=sorted(x['name'] for x in directory_entries(ftp,'/me1/runs/'+b['build']) if x['directory'])
                 selected=b.get('runs',pending)
                 if b.get('latest_by_boot_journal'):
@@ -1079,7 +1090,9 @@ def cmd_collect_batch(args):
                         stamps=re.findall(rb'kind=boot record=1 ms=(\d+)',buf.getvalue())
                         if len(stamps)!=1:raise ValueError('Missing unique boot timestamp: '+run)
                         ranks.append((int(stamps[0]),run))
-                    if not ranks:raise ValueError('No pending runs')
+                    if not ranks:
+                        if spec.get('latest_across_builds'):continue
+                        raise ValueError('No pending runs')
                     ranks.sort()
                     if len(ranks)>1 and ranks[-1][0]==ranks[-2][0]:raise ValueError('Ambiguous latest run')
                     selected=[ranks[-1][1]]
@@ -1088,6 +1101,11 @@ def cmd_collect_batch(args):
                 if not selected or not set(selected)<=set(pending):
                     raise ValueError('Selected runs missing: '+b['label'])
                 discovered[b['label']]=selected
+            if spec.get('latest_across_builds'):
+                stamp,label,run,candidates=select_latest_build(receipt.get('latest_selection',{}))
+                receipt['cross_build_selection']=dict(candidates=candidates,selected_label=label,selected_run=run)
+                builds=[b for b in builds if b['label']==label]
+                discovered={label:[run]}
             receipt['selected_runs']=discovered
             diagnostic_run=spec.get('diagnostic_run')
             if not diagnostic_run:
