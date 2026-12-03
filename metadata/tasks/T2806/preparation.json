@@ -1,0 +1,16 @@
+{
+  "task": "T2806",
+  "status": "BASELINE_PREPARED_PENDING_INVESTIGATOR",
+  "base": "be534629f915d8913af469c56ee72c2ab6414f63",
+  "utc": "2026-12-03T23:17:25.914702+00:00",
+  "runtime_modified": false,
+  "baseline_qemu": "PASS 640 guard/bounds/fallback x NZCV/FP cases; 16 nested+rebound contexts; 8 native threads x16 flags; 48 fast calls; GPR/SIMD/RSP+8/FP state canaries\n",
+  "fresh_native_matches_accepted": true,
+  "artifacts": {
+    "baseline-native.o": "a979fded41aba797c86e605e19c0628334d6416551e43236a7500b63c8d42641",
+    "baseline-switch.o": "567d5a2abc0ea20caf353a2890d12756bb519d34dc4a77c4cc2d89ee159a5648",
+    "baseline-native.receipt.json": "e1adcbc94a5e819b070945f27b35ce0f1800d8e7cfdf20b964d1f51f5b6b0f01",
+    "baseline-switch.receipt.json": "cbd2da9fba3f3d36e79faa100dd7a2c4488ac26cd128c8488076315a9fdcee75",
+    "baseline-qemu.log": "97f3714617fdff63aa27058de3f307a5a6e092baa82aee00fe793ab964731a21"
+  }
+}
