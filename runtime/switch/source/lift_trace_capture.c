@@ -46,7 +46,7 @@ failed:
  __atomic_store_n(&state,FAILED,__ATOMIC_RELEASE);
 }
 static void stop(uint64_t now){
- completed_at_stop=t2624_trace_frames();complete_at_stop=t2624_trace_complete();
+ complete_at_stop=t2624_trace_complete();completed_at_stop=t2624_trace_frames();
  __atomic_store_n(&stop_reason,io_error?4:complete_at_stop?1:__atomic_load_n(&stop_request,__ATOMIC_ACQUIRE)?3:2,__ATOMIC_RELEASE);
  t2624_trace_stop();stopped=1;end=t2624_trace_clock();stop_time=now;
  (void)status_ok();memcpy(off,status,sizeof status);__atomic_store_n(&state,STOPPING,__ATOMIC_RELEASE);
