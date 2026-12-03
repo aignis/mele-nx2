@@ -53,6 +53,14 @@ int main(){
  auto pending=std::async(std::launch::async,[&]{return send(root);});until([]{return probes.load()>0;});assert(pending.wait_for(40ms)==std::future_status::timeout);assert(T2538::registry.edges.empty());
  gate=true;assert(pending.get()==0);drain();assert((consumed==std::vector<u32>{77}));context.reset();
  puts("PASS producer before IB: live dependency sees 77, no premature snapshot; selective caller wait");
+ reset();leaf={0,66};root=ib(leaf.data(),leaf.size());ptr=reinterpret_cast<uintptr_t>(&leaf[0]);
+ std::vector<u32> producer{0xc0033700,0x500,u32(ptr),u32(ptr>>32),0xc0001000};auto ce=ib(producer.data(),producer.size(),0x33);
+ LiftVcSpan de_span{0x500000,root.data(),4},ce_span{0x600000,ce.data(),4};
+ auto ce_submit=std::async(std::launch::async,[&]{return lift_vc_submit_gfx(&de_span,1,&ce_span,1);});until([]{return probes.load()>0;});assert(ce_submit.wait_for(40ms)==std::future_status::timeout);gate=true;assert(ce_submit.get()==0);drain();assert((consumed==std::vector<u32>{66}));context.reset();
+ puts("PASS nested CE producer generates initially invalid DE commands; live dependency preserved");
+ reset();root=ib(leaf.data(),2);auto self=reinterpret_cast<uintptr_t>(root.data());root[1]=u32(self);root[2]=u32(self>>32);root[3]=4;assert(send(root)==-EIO);assert(T2538::registry.edges.empty());context.reset();
+ puts("PASS cyclic graph rejected at bounded depth without publication or registry leak");
+
  reset();leaf={0xc0001000,11};root=ib(leaf.data(),leaf.size());fail_enqueue=2;assert(send(root)==0);until([]{return T8::Profile::snapshots.errors.load()>0;});
  try{context->work->Run([]{});}catch(const std::exception&){}
  assert(context->pending.Size()==1 && context->faulted);assert(!T2538::registry.edges.empty());assert(send(root)==-EIO);gate=true;context.reset();fail_enqueue=-1;assert(T2538::registry.edges.empty());
