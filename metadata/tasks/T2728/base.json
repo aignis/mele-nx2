@@ -1,0 +1,13 @@
+{
+  "task": "T2728",
+  "clean_base_commit": "9373882a52f0e8fbd0a07122742626943d7da440",
+  "source_equal_to": "1322890a6d28708e1c55879b2825b3227c39711c",
+  "comparison": "git diff --quiet 1322890a -- runtime renderer:0",
+  "preserved_candidate_commit": "24687805d2f8fbc6d33783d700e4bc8041efb0fd",
+  "preserved_delivery": "entrega/2702-buffer-plan",
+  "nro": "V:\\masseffect\\me1-sw2\\out\\t2702\\F4-V1-T2592-T2698-ME1.nro",
+  "sha256": "3d5b13b3212af09a4d4888afeb845526c15dc03955a9333a2f7782ddd3d653e0",
+  "bytes": 122683448,
+  "scope": "Six rejected renderer files reverted; receipts retained, no reset or forced push",
+  "r0": "T2708 BLOCKED_COMPILE,28 successful objects preserved; wrong native header precedence for DetileImage, not consumer argument error"
+}
