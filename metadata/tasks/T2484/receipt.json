@@ -1,0 +1,33 @@
+{
+  "task": "T2484",
+  "utc": "2026-12-03T11:53:28.050200+00:00",
+  "base": "caccffbe68a4249a0aebb2086961e86dd377da50",
+  "status": "PASS_DIRECTED_BANK_PREPARATION_ONLY",
+  "files_sha256": {
+    "scripts/t2484/bank.py": "d9af721ee900863526bc76be61988f4d67d39ea9aef9125911f9da8e45a5f5c3",
+    "scripts/t2484/contract.py": "990687a30385aac9ce1723eeee260e5a181d9a019e447cbb9c3a50236f1fa267",
+    "metadata/tasks/T2484/bank.json": "65454dbfd73e1173168345370ec3d4372608d9c4c2fe133677a16e0744d49bc0",
+    "metadata/tasks/T2484/contract.json": "861e274b5c7d6cfad3155a4e7e631d395150eb9b47edc3ba21f06d860aebb4ff"
+  },
+  "logs": {
+    "bank-0.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bank-1.log": "c6e0577e53f8bd66c7eecec235bcbd6c0165012318025316fe632290903ed218"
+  },
+  "output": "out/t2484",
+  "rerun": [
+    "python scripts/t2484/contract.py ROOT OUT",
+    "wsl -d Ubuntu -- python3 ROOT/scripts/t2484/bank.py ROOT OUT"
+  ],
+  "disk_free_bytes": {
+    "C": 279081213952,
+    "V": 205531643904
+  },
+  "production_changed": false,
+  "performance_measured": false,
+  "pending": [
+    "Investigator profile reconciliation before E1 production changes",
+    "E1 ordered async batch boundary implementation; backend untouched",
+    "THOR-2 then physical Switch comparison"
+  ],
+  "source_identity_limit": "Windows checkout CRLF; contract records raw and Git blob hashes separately and proves CRLF-to-LF equality. No production object compiled; no source-to-object provenance claim."
+}

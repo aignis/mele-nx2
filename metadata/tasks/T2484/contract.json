@@ -1,0 +1,179 @@
+{
+  "task": "T2484",
+  "base": "caccffbe68a4249a0aebb2086961e86dd377da50",
+  "status": "PREPARED_NO_PRODUCTION_CHANGE",
+  "evidence": {
+    "backend": {
+      "path": "renderer/base133/layers/01/backend.cpp",
+      "sha256": "77919d34adcd56f39a6e22a8ca94aaa58318836d74964b5cabc4b1900411f9e0",
+      "blob_sha256": "1685b6c3f0c3ea1ddcad1d6bc70434e77abc74fa7f921ae1914b9987ffd061d5",
+      "byte_equal_to_base_blob": false,
+      "equal_after_CRLF_to_LF": true,
+      "lines": {
+        "c.pending.Enqueue(": [
+          549
+        ],
+        "c.wait_pending();c.gpu->WaitGpuIdle();": [
+          562
+        ],
+        "SendCommand<true>": [
+          246,
+          388,
+          392
+        ],
+        "apply_invalidations(c);": [
+          546,
+          562,
+          623
+        ],
+        "std::exception_ptr ep;": [
+          391
+        ]
+      }
+    },
+    "queue": {
+      "path": "renderer/base133/layers/01/t2004_owned_submit.h",
+      "sha256": "f8b94c5f505ed38301fc6171c4754c53ce058d7378f4171cedc064341ecf9fef",
+      "blob_sha256": "7ef1d9e0bcdfb3ae41f1d8b1f85cb03b63bfa83f22617cffa55b8d74789a2782",
+      "byte_equal_to_base_blob": false,
+      "equal_after_CRLF_to_LF": true,
+      "lines": {
+        "MaxBatches = 4": [
+          14
+        ],
+        "MaxQueuedBytes = 64u": [
+          13
+        ],
+        "batch.ticket=gpu.SubmitOwnedGfx": [
+          98
+        ],
+        "gpu.IsSubmitComplete": [
+          34
+        ],
+        "if(published)faulted=true": [
+          100
+        ]
+      }
+    },
+    "producer": {
+      "path": "runtime/switch/source/lift_videocore_bridge.c",
+      "sha256": "ed52c0817013faebd6e1bb4fd57b7c886da0f9ee40ffff6235cfabaafb4dea91",
+      "blob_sha256": "9d213a2e388418f3218858dd9d6dd941f80d462ed291049a016ca98b9171c873",
+      "byte_equal_to_base_blob": false,
+      "equal_after_CRLF_to_LF": true,
+      "lines": {
+        "LOCK();": [
+          28,
+          37,
+          38,
+          39,
+          58,
+          61,
+          62,
+          64,
+          126,
+          127,
+          131,
+          134,
+          140,
+          143
+        ],
+        "bridge_capture_words": [
+          109,
+          133
+        ],
+        "Borrow only until backend admission": [
+          94
+        ],
+        "stage_clear(); UNLOCK();": [
+          131,
+          134
+        ],
+        "lift_vc_present(": [
+          142
+        ]
+      }
+    },
+    "worker": {
+      "path": "renderer/base133/layers/09/liverpool.cpp",
+      "sha256": "ac43c5ada6d8404ffecb915668b5af99324c8b47b79c32f868305c25fb4f9aa0",
+      "blob_sha256": "c087942cf9810f5d11c968ba683914e1be68815dc61aa5730b83e0908c082a1c",
+      "byte_equal_to_base_blob": false,
+      "equal_after_CRLF_to_LF": true,
+      "lines": {
+        "ProcessCommands();": [
+          159,
+          224,
+          305,
+          1021,
+          1602,
+          1663,
+          1744,
+          2433
+        ],
+        "queue.submits.front()": [
+          118,
+          171,
+          1563,
+          1614
+        ],
+        "cp_submit_completed = completed_ticket": [
+          199,
+          1638
+        ],
+        "rasterizer->OnSubmit(); rasterizer->Flush();": [
+          192,
+          1631
+        ],
+        "ProcessCeUpdate({indirect_buffer->Address<const u32>()": [
+          266,
+          1705
+        ]
+      }
+    },
+    "tickets": {
+      "path": "renderer/base133/base/video_core/amdgpu/liverpool.h",
+      "sha256": "0883dcc3d30b24b76299c4c93812bd46e14ff3a1d8a8035ebdb7e87179797026",
+      "blob_sha256": "201dd5aa52364e98bde104e1509e8fb51decbb2155d0111f2b68e480db94ac6f",
+      "byte_equal_to_base_blob": false,
+      "equal_after_CRLF_to_LF": true,
+      "lines": {
+        "All spans are caller-owned": [
+          77
+        ],
+        "cp_submit_completed >= ticket": [
+          84,
+          89,
+          90
+        ],
+        "void SendCommand(auto&& func)": [
+          130
+        ],
+        "sem.acquire();": [
+          154
+        ]
+      }
+    }
+  },
+  "contract": {
+    "actual_async": "Bridge borrows descriptor spans under bridge LOCK. Queue admission precedes one capture of top-level DCB/CCB. SubmitOwnedGfx publishes coroutine handles plus FIFO completion marker under queue.m_access then submit_mutex; returns ticket without CP drain. Up to 4 batches / 64 MiB (16 MiB per batch) admitted.",
+    "return_and_reuse": "stage_clear only clears descriptors. Source DCB/CCB can be reused after capture/return; captured owner and span descriptors remain stable in pending deque until their ticket completes. Ticket completion follows nested consumer destruction and rasterizer OnSubmit/Flush, not GPU completion.",
+    "retire": "Producer/API path owns pending queue, protected by api_mutex in production. CP only borrows immutable words. Retire releases completed FIFO owners. At capacity, waits oldest ticket before next capture. Capture/validation failure before publication rolls back; partial publication faults and retains ticketless owner until joined teardown.",
+    "blocking_dependency": "Current submit itself is async except bounded admission and synchronous apply_invalidations when nonempty. Present drains pending, waits global CP idle, then output/dirty scanner dispatch through synchronous SendCommand<true>; invoke holds api_mutex, bridge_sink holds bridge LOCK. Same producer cannot return from present and prepare N+1 until this path completes. Actual present drain line is 562 at base; historical 566/586 are shifted.",
+    "not_safe_to_just_detach": "SendCommand command_queue is processed before queued PM4 tasks, including from yielding graphics; an async present/invalidation callback can overtake batch N. run_on_gpu captures fn and ep on stack; output_buffer and present also capture locals. An async replacement needs owned payload and ordered batch frontier, backpressure and error/teardown handling; cannot switch template bool alone.",
+    "remaining_borrowed_lifetimes": "IndirectBufferConst and graphics indirect command/resource guest addresses are not recursively captured. Top-level ownership alone does not permit producer overwrite of nested command/resource memory while CP reads it. Preserve guest fence/label protocol and GPU scheduler resource/PresentSlots timeline.",
+    "handoff_to_E1": "No backend or production modifications. Directed bank verifies existing buffer/publication/retirement contract and supplies witnesses. E1 owns ordered asynchronous present/frontier implementation and removal of waits. Reconcile investigator profile before production change; THOR-2 and physical Switch measurements remain pending.",
+    "reuse": "T2391 supplied c1a0a871 as reference: reuse integrated T2004 Queue and worker-bank fixture from that ancestor; no separate T2391 receipt/branch found in local repository. No claim to have revalidated a missing T2391 report."
+  },
+  "observation_points": [
+    "bank producer returns for N+1..N+3 while CP N gate closed",
+    "bank CCB finishes before DCB gate opens; marker still incomplete",
+    "bank tickets 1..4 and release IDs 0..3, payload 100..103 / 200..203",
+    "existing T2217 BridgeEnter/Exit, Enqueue, CpEnter/Exit, CpComplete, TicketWaitBegin/End, CommandWaitBegin/End, FrameEnter/Exit; only enabled in traced builds"
+  ],
+  "limits": [
+    "Directed host correctness fixture only, no performance claim",
+    "No Thor/Switch/QEMU run, renderer build or production edit",
+    "New production ordering/frontier not implemented or validated"
+  ]
+}
