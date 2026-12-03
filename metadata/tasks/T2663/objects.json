@@ -1,0 +1,83 @@
+{
+  "task": "T2656",
+  "source_commit": "a250464a6f748113f31505bf0f235fe370e2c641",
+  "objects": [
+    {
+      "member": "lift_equeue.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2656/objects/lift_equeue.o",
+      "sha256": "6b99d384763f0f92b6577a6c92488bee5940e24e8505ebb79ecea017f7545679",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2656/lift_equeue.o.receipt.json",
+      "receipt_sha256": "31b3b16c2c57212fdca3e1b56d7193e351e9c8225bb0edaf2a52039b985eff71"
+    },
+    {
+      "member": "lift_overlay.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2656/objects/lift_overlay.o",
+      "sha256": "8246405f068adcdd0db6e062ddf02c0a95f50feb1c162dafb2ad985e65140abe",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2656/lift_overlay.o.receipt.json",
+      "receipt_sha256": "1f060b02f90172243ef223ab387aec94e1507d14f3c13500581f4538b575379f"
+    },
+    {
+      "member": "lift_threads.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2656/objects/lift_threads.o",
+      "sha256": "35407474e1c0084b79e301645bb487a9cfaa5acdc6b4cb0dea863bbd0ee057e9",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2656/lift_threads.o.receipt.json",
+      "receipt_sha256": "1ac006a1038ca8331b428586c013a06bb5ce6abcce9c4874d77283e102488030"
+    },
+    {
+      "member": "lift_trace_capture.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2656/objects/lift_trace_capture.o",
+      "sha256": "f04b629728ad31886ffcf0226c31936eb49ebf74a6c1173b56220b0726d17dbf",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2656/lift_trace_capture.o.receipt.json",
+      "receipt_sha256": "2d5624b2b997f4eeb6f30aa57e9411bcc681b53f307dc170eb1e72d41ab6e991"
+    },
+    {
+      "member": "lift_trace_capture_switch.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2656/objects/lift_trace_capture_switch.o",
+      "sha256": "f535cb7efd08d815d4f7cc206d913e221d1d4b9a12d9b3a0038138675d249ae4",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2656/lift_trace_capture_switch.o.receipt.json",
+      "receipt_sha256": "e3c37048a0d43bcf401ea1af5d2de6b76a615e31c324687bb104d175076d3ca7"
+    },
+    {
+      "member": "lift_render_job.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2656/objects/lift_render_job.o",
+      "sha256": "a701aca94358897be6f000b365e80dc2db9834095eeef96dd778251e99f57902",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2656/lift_render_job.o.receipt.json",
+      "receipt_sha256": "5a99254c626abee27dd7d5d69c145dce8ce4726a5b09e4ff4fce22603e70828a"
+    },
+    {
+      "member": "lift_videocore_bridge.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2656/objects/lift_videocore_bridge.o",
+      "sha256": "4f8c2873ad913b7eac48535424bda7ecba2bb66f3cd01ca9cac4a90724e9b15e",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2656/lift_videocore_bridge.o.receipt.json",
+      "receipt_sha256": "b530604dde803b2dbe7ca3993b4ca5b0d51dc5401979270983c1553c659bdce6"
+    },
+    {
+      "member": "lift_videoout.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2656/objects/lift_videoout.o",
+      "sha256": "be2863ae22eb2912c6f3a370a54b1e07db5d502c9ce5da9b4b2fd86ff5b56103",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2656/lift_videoout.o.receipt.json",
+      "receipt_sha256": "a86743b4b285b82abbb66b883b4d1dfacad811de40f47841519a9f444e6ae1ae"
+    },
+    {
+      "member": "t2624_trace.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2656/objects/t2624_trace.o",
+      "sha256": "d243dee99bcfc124467ded3daad3d8e27356f6b194674105ab027e3b6582e01c",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2656/t2624_trace.o.receipt.json",
+      "receipt_sha256": "7e31cd09fe8e55cdd78f38b1ebeb7fb1f6c81b0e064d1ebca92174c07969b3bc"
+    },
+    {
+      "member": "backend.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2656/objects/backend.cpp.o",
+      "sha256": "1307fde0ff3868cb95df02dc839b2745efb05d78465fe2a39eebae6b7b7de727",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2656/backend.cpp.o.receipt.json",
+      "receipt_sha256": "22f922b1ba03f7b45144f257c9a2acbc7370f2311dfbb9395521d99e9592b27f"
+    },
+    {
+      "member": "src__video_core__amdgpu__liverpool.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2656/objects/src__video_core__amdgpu__liverpool.cpp.o",
+      "sha256": "3868c9ab7d6aa7dcb17da0796a951cc64475882b855155089840c661aae2bbf0",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2656/src__video_core__amdgpu__liverpool.cpp.o.receipt.json",
+      "receipt_sha256": "7b4601b595dfbb6e45d0bd19d934b3334b66b7eb3fe54feddfda4e27118e5396"
+    }
+  ]
+}

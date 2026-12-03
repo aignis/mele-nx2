@@ -1,0 +1,21 @@
+{
+  "status": "LINK_CHECK_NRO_PASS_QEMU_ISA_REVIEW_PENDING",
+  "artifacts": {
+    "switch.elf": {
+      "sha256": "9cb67d14f31c6aedc006ef8ce6abc3e2256b7fb5e7a56fe9e25917808eb2409b",
+      "bytes": 231342224
+    },
+    "switch-nx2.elf": {
+      "sha256": "a3bcb650ce4c6290de2968ec2fb305f906d9506e3a09e15f8cccee39fc406337",
+      "bytes": 231342224
+    },
+    "switch.map": {
+      "sha256": "2f64f6b96e9b8fe287f15596f4c7bca59709591e67620e2af4478e8275d442ba",
+      "bytes": 27611285
+    },
+    "F4-22-flip-trace-ME1.nro": {
+      "sha256": "fab53a0b27cd66377e5b4bf77c31e2bc074d96fdcc6d63aa5fb297e6d5b11100",
+      "bytes": 122720312
+    }
+  }
+}

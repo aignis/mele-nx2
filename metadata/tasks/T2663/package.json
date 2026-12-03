@@ -1,0 +1,105 @@
+{
+  "task": "T2663",
+  "composition": "T2656",
+  "status": "LINK_QEMU_CHECK_NRO_PASS_ISA_PENDING_REVIEW_REQUESTED",
+  "candidate": {
+    "sha256": "fab53a0b27cd66377e5b4bf77c31e2bc074d96fdcc6d63aa5fb297e6d5b11100",
+    "bytes": 122720312
+  },
+  "local": "out/t2656/F4-22-flip-trace-ME1.nro",
+  "elf": {
+    "sha256": "a3bcb650ce4c6290de2968ec2fb305f906d9506e3a09e15f8cccee39fc406337",
+    "bytes": 231342224
+  },
+  "base": "1fb432c756e432b4e9793eef3c970dae8cc1c2aa",
+  "source": "a250464a6f748113f31505bf0f235fe370e2c641",
+  "qemu": {
+    "status": "PASS_QEMU_CAPTURE_AND_CP_OWNER",
+    "cases": [
+      {
+        "mode": "happy",
+        "command": [
+          "qemu-aarch64-static",
+          "-L",
+          "/usr/aarch64-linux-gnu",
+          "/mnt/v/masseffect/me1-sw2/out/t2624-on-04/capture-arm",
+          "/mnt/v/masseffect/me1-sw2/out/t2656/qemu/happy",
+          "happy"
+        ],
+        "binary_sha256": "1e81445bdef535450eda7320c16c697f2399ac3e128380f5fb4ff7cfa0ed5155",
+        "stdout": "FLIP_TRACE120 OFF default; explicit Advanced menu action starts120 flips\nFLIP_TRACE120 ON explicit=1 frames=120 timeout_s=60 selfcheck=arm_status_read export=flip-trace-120.bin\nFLIP_TRACE120 OFF sealed export written and readback verified\nPASS real private activation/consumer/stop/export mode=happy frames=120 tid=626 visible=Captura flip OFF guardado; reiniciar (120/120 120+envio posterior)\n"
+      },
+      {
+        "mode": "cancel",
+        "command": [
+          "qemu-aarch64-static",
+          "-L",
+          "/usr/aarch64-linux-gnu",
+          "/mnt/v/masseffect/me1-sw2/out/t2624-on-04/capture-arm",
+          "/mnt/v/masseffect/me1-sw2/out/t2656/qemu/cancel",
+          "cancel"
+        ],
+        "binary_sha256": "1e81445bdef535450eda7320c16c697f2399ac3e128380f5fb4ff7cfa0ed5155",
+        "stdout": "FLIP_TRACE120 OFF default; explicit Advanced menu action starts120 flips\nFLIP_TRACE120 ON explicit=1 frames=120 timeout_s=60 selfcheck=arm_status_read export=flip-trace-120.bin\nFLIP_TRACE120 OFF sealed export written and readback verified\nPASS real private activation/consumer/stop/export mode=cancel frames=0 tid=934 visible=Captura flip OFF ERROR/parcial; ver registro (0/120 cierre solicitado)\n"
+      },
+      {
+        "mode": "timeout",
+        "command": [
+          "qemu-aarch64-static",
+          "-L",
+          "/usr/aarch64-linux-gnu",
+          "/mnt/v/masseffect/me1-sw2/out/t2624-on-04/capture-arm",
+          "/mnt/v/masseffect/me1-sw2/out/t2656/qemu/timeout",
+          "timeout"
+        ],
+        "binary_sha256": "1e81445bdef535450eda7320c16c697f2399ac3e128380f5fb4ff7cfa0ed5155",
+        "stdout": "FLIP_TRACE120 ON explicit=1 frames=120 timeout_s=60 selfcheck=arm_status_read export=flip-trace-120.bin\nFLIP_TRACE120 OFF sealed export written and readback verified\nPASS real private activation/consumer/stop/export mode=timeout frames=0 tid=976 visible=Captura flip OFF ERROR/parcial; ver registro (0/120 tiempo agotado)\n"
+      },
+      {
+        "mode": "prestop",
+        "command": [
+          "qemu-aarch64-static",
+          "-L",
+          "/usr/aarch64-linux-gnu",
+          "/mnt/v/masseffect/me1-sw2/out/t2624-on-04/capture-arm",
+          "/mnt/v/masseffect/me1-sw2/out/t2656/qemu/prestop",
+          "prestop"
+        ],
+        "binary_sha256": "1e81445bdef535450eda7320c16c697f2399ac3e128380f5fb4ff7cfa0ed5155",
+        "stdout": "PASS stop before arm\n"
+      }
+    ],
+    "owner_binary_sha256": "7226e83fd721f48d06756a8e605b60d3f7b1cb17731a97c3ee180c404c44501e",
+    "owner_stdout": "PASS owner probes actual protected requested/completed + explicit CP frame mapping\nPASS production CP methods: two stopped batches, FIFO markers, independent tickets/flush, partial publication, nested coroutine cancellation and join-before-owner-release\n",
+    "source_proof": "1462e9cf:T2624",
+    "limits": [
+      "ON capture/activation/dedicated consumer/seal/readback verified natively and in ARM QEMU; Vulkan presentation output controlled in capture producer bank.",
+      "ON actual CP worker/publication/coroutine/ticket methods tested with controlled generic PM4 body. Acquire/Present probes are not a physical Vulkan execution proof.",
+      "Outer wait CPU ticks only retain existing main spin query; other wait intervals are wrapper elapsed, not proven blocked CPU.",
+      "Pending size is lazy retained storage. Requested/completed snapshots and existing pending-wait return distinguish actual completion without adding new locks.",
+      "Unmapped/unstable counters, frame0, loss and partial boundary spans must remain explicit in analysis. No overlap claim based only on counters.",
+      "Capture code tested at4b918fae; later source differences only add descriptor/pending/execution probes and guard inherited UI callback index. Latest producer C ON/OFF syntax/regression and final Switch overlay smoke verified.",
+      "No NRO, FTP, physical capture or performance claim."
+    ]
+  },
+  "activation": "Original, fixed loaded view/clocks. Advanced row11,A. DefaultOFF, one capture/process; keep until HUD sealed/error.",
+  "export": "flip-trace-120.bin and flip-trace-120.json in current /me1/runs/<build>/<run>",
+  "window": "120 terminal present jobs plus first later submit; 60s timeout",
+  "extractor": "6fbed9a6:scripts/t2654/extract.py",
+  "observed": [
+    "Submit/work begin/end; producer ticket and CP completed ticket",
+    "Present jobs, descriptor port generation/flip sequence/index",
+    "Acquire/Present API elapsed wrappers",
+    "API admission/completion, VO, equeue/vblank, CP pending/idle, present-slot, bridge/render mutex wait wrappers"
+  ],
+  "not_observed": [
+    "No direct GPU execution/fence timestamp",
+    "No driver/compositor/kernel-wakeup cause from wall intervals",
+    "Pending size is retained owners, not unfinished submissions",
+    "Not guest frame-start markers; preserve frame0/unmapped/lost/partial boundaries"
+  ],
+  "runtime_init_shutdown": "Selected runtime_lift.o has undefined references to lift_trace_capture_init/shutdown, resolved by replaced consumers",
+  "global_trace": 0,
+  "local_ring": true,
+  "ftp": false
+}

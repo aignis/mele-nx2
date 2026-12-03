@@ -1,0 +1,941 @@
+{
+  "path": "/mnt/v/masseffect/me1-sw2/out/t2656/libvideocore-t2656.a",
+  "sha256": "08e3441f0dead16defd3b4dbf5b51ce31094355217d48b60a2bba1efa805ea45",
+  "members": [
+    {
+      "member": "spirv_c_interface.o",
+      "old": "5f36858e3e74581a7e952bac5f5c12fba817ee25c5737aafc4c5e8e96b6bead1",
+      "new": "5f36858e3e74581a7e952bac5f5c12fba817ee25c5737aafc4c5e8e96b6bead1"
+    },
+    {
+      "member": "disassemble.o",
+      "old": "fbc4b83ed9f36a634348ed8e42834820fc4003f9009e81c48dc64607940543d6",
+      "new": "fbc4b83ed9f36a634348ed8e42834820fc4003f9009e81c48dc64607940543d6"
+    },
+    {
+      "member": "SpvTools.o",
+      "old": "e80f2311588dacdec683a299d9df8c071d81c141ca6d351a14007d425dd80154",
+      "new": "e80f2311588dacdec683a299d9df8c071d81c141ca6d351a14007d425dd80154"
+    },
+    {
+      "member": "doc.o",
+      "old": "d17c45184e2b624d9186dd854d87ce83a55f6fcd21c9a3d3807797bbda9df63c",
+      "new": "d17c45184e2b624d9186dd854d87ce83a55f6fcd21c9a3d3807797bbda9df63c"
+    },
+    {
+      "member": "SpvPostProcess.o",
+      "old": "8f6dbca533de641bfb9dcec942a6a7dbb55fc55d74644a472c68625d31d9edf3",
+      "new": "8f6dbca533de641bfb9dcec942a6a7dbb55fc55d74644a472c68625d31d9edf3"
+    },
+    {
+      "member": "SpvBuilder.o",
+      "old": "dbd8fd9d0d4822d0c8d049a6551f6eae1e16a5e45771877e59049f1ea0ef70fd",
+      "new": "dbd8fd9d0d4822d0c8d049a6551f6eae1e16a5e45771877e59049f1ea0ef70fd"
+    },
+    {
+      "member": "Logger.o",
+      "old": "b4350261582bd88d863ee318359b575f58493141cdd8b277bd3d8f2f80d561a5",
+      "new": "b4350261582bd88d863ee318359b575f58493141cdd8b277bd3d8f2f80d561a5"
+    },
+    {
+      "member": "InReadableOrder.o",
+      "old": "6ebe70e2325137bb6bbe3e024b15e622b19a8cc0814a6492b69dd655be917a29",
+      "new": "6ebe70e2325137bb6bbe3e024b15e622b19a8cc0814a6492b69dd655be917a29"
+    },
+    {
+      "member": "GlslangToSpv.o",
+      "old": "7176524c6e514f91cbcd7178f40752c88eeb7c46729cfc05b447578460631b8c",
+      "new": "7176524c6e514f91cbcd7178f40752c88eeb7c46729cfc05b447578460631b8c"
+    },
+    {
+      "member": "propagateNoContraction.o",
+      "old": "dbbd6f0d8f5b5c7ac6009db53be666246f9d396d5d728ae0443f5ef258e26613",
+      "new": "dbbd6f0d8f5b5c7ac6009db53be666246f9d396d5d728ae0443f5ef258e26613"
+    },
+    {
+      "member": "PpTokens.o",
+      "old": "4dcb6b9d1d85236a732d02b282ca6179a278893162adcbc950afb9d93b9a6498",
+      "new": "4dcb6b9d1d85236a732d02b282ca6179a278893162adcbc950afb9d93b9a6498"
+    },
+    {
+      "member": "PpScanner.o",
+      "old": "fa5784d7cd6791af5cae492258a558ca0e74a26eeaced060fe2c10ce7260ee7c",
+      "new": "fa5784d7cd6791af5cae492258a558ca0e74a26eeaced060fe2c10ce7260ee7c"
+    },
+    {
+      "member": "PpContext.o",
+      "old": "4290f70f6def66d633a82b9851d50087116a74e249a500a01eba6d9de29aaf90",
+      "new": "4290f70f6def66d633a82b9851d50087116a74e249a500a01eba6d9de29aaf90"
+    },
+    {
+      "member": "PpAtom.o",
+      "old": "3a2d8aa12169d4b5d156af44c33d35c83025be65467a1390db06aeff3f34c94e",
+      "new": "3a2d8aa12169d4b5d156af44c33d35c83025be65467a1390db06aeff3f34c94e"
+    },
+    {
+      "member": "Pp.o",
+      "old": "34117e1898f3f29027285a26c0f9158d33ac44ef61f52c6d10396c4c3459ba61",
+      "new": "34117e1898f3f29027285a26c0f9158d33ac44ef61f52c6d10396c4c3459ba61"
+    },
+    {
+      "member": "reflection.o",
+      "old": "d1f01047f941ff5190576cbbbc767b6fb6088c427c8536c58fdd1d6225fa6dd9",
+      "new": "d1f01047f941ff5190576cbbbc767b6fb6088c427c8536c58fdd1d6225fa6dd9"
+    },
+    {
+      "member": "parseConst.o",
+      "old": "97760c65139f4869f8382b5e86539b8db0bc5d82d073d77fe348ded5f4424668",
+      "new": "97760c65139f4869f8382b5e86539b8db0bc5d82d073d77fe348ded5f4424668"
+    },
+    {
+      "member": "linkValidate.o",
+      "old": "96f383b1a6c0fd382932459e88e643da66eb6f47b7c917f162e1950fb6b97c72",
+      "new": "96f383b1a6c0fd382932459e88e643da66eb6f47b7c917f162e1950fb6b97c72"
+    },
+    {
+      "member": "limits.o",
+      "old": "82004736170b85237a22e81673678264e3e633522743da8564781ca350dc2fed",
+      "new": "82004736170b85237a22e81673678264e3e633522743da8564781ca350dc2fed"
+    },
+    {
+      "member": "intermOut.o",
+      "old": "7c1176f61a7400d586912a5cfa3178cc23d79c2d3e19a76b4ce216e4862c2c6f",
+      "new": "7c1176f61a7400d586912a5cfa3178cc23d79c2d3e19a76b4ce216e4862c2c6f"
+    },
+    {
+      "member": "Versions.o",
+      "old": "56ea0b08b8573c9d1034daf90e68aed91a0afd8d02b3ce870f6af127901c2782",
+      "new": "56ea0b08b8573c9d1034daf90e68aed91a0afd8d02b3ce870f6af127901c2782"
+    },
+    {
+      "member": "SymbolTable.o",
+      "old": "6d28bd3ada60126b8ed6bae8d4ea903d97b14f86df5224388da6cddeeef50a9d",
+      "new": "6d28bd3ada60126b8ed6bae8d4ea903d97b14f86df5224388da6cddeeef50a9d"
+    },
+    {
+      "member": "SpirvIntrinsics.o",
+      "old": "500772daca31cb9e7145adaacddac3ea2c5cb93e28e80ee337cc5cc7dbb85614",
+      "new": "500772daca31cb9e7145adaacddac3ea2c5cb93e28e80ee337cc5cc7dbb85614"
+    },
+    {
+      "member": "ShaderLang.o",
+      "old": "11f8b0498acc080e48e9120331d72ebbdca930f11f6ad66c9ab47c723ae733da",
+      "new": "11f8b0498acc080e48e9120331d72ebbdca930f11f6ad66c9ab47c723ae733da"
+    },
+    {
+      "member": "Scan.o",
+      "old": "617b9011efb6adf2fc62e0cb5bdc46d9c53f5cae6ebb4a73889c054ae59e3105",
+      "new": "617b9011efb6adf2fc62e0cb5bdc46d9c53f5cae6ebb4a73889c054ae59e3105"
+    },
+    {
+      "member": "RemoveTree.o",
+      "old": "3b9c6c161d809d8f581bd9eb3fdfd15fa50fdd028781d080f5880adfebfbe78e",
+      "new": "3b9c6c161d809d8f581bd9eb3fdfd15fa50fdd028781d080f5880adfebfbe78e"
+    },
+    {
+      "member": "PoolAlloc.o",
+      "old": "625be56f85c6645745d0f9ff3e6028b7309d0bc088ec7104d754b81efcf98ff5",
+      "new": "625be56f85c6645745d0f9ff3e6028b7309d0bc088ec7104d754b81efcf98ff5"
+    },
+    {
+      "member": "ParseHelper.o",
+      "old": "434b086fd3dd3eaba2a6eae16fc7f240b6e96d7a92977d38dc13025c5dcefb67",
+      "new": "434b086fd3dd3eaba2a6eae16fc7f240b6e96d7a92977d38dc13025c5dcefb67"
+    },
+    {
+      "member": "ParseContextBase.o",
+      "old": "5ddb2e82d3ed93b8351f5deb189395a249d4b82d6e3ae11e2647c4ff89e98247",
+      "new": "5ddb2e82d3ed93b8351f5deb189395a249d4b82d6e3ae11e2647c4ff89e98247"
+    },
+    {
+      "member": "Intermediate.o",
+      "old": "879c35e4b77fba25a11d5a1e61b7548896a64e143ffe022ab1f89afe85a92955",
+      "new": "879c35e4b77fba25a11d5a1e61b7548896a64e143ffe022ab1f89afe85a92955"
+    },
+    {
+      "member": "IntermTraverse.o",
+      "old": "368158c969235e72166c35801ce3a6557cc48805c2fad290abd14ad7d33f2725",
+      "new": "368158c969235e72166c35801ce3a6557cc48805c2fad290abd14ad7d33f2725"
+    },
+    {
+      "member": "Initialize.o",
+      "old": "5e16ddfb7a1409bd5bfd7b8a3a63449b6807a6d53f17ccc3355aa4b2e4b8b9a2",
+      "new": "5e16ddfb7a1409bd5bfd7b8a3a63449b6807a6d53f17ccc3355aa4b2e4b8b9a2"
+    },
+    {
+      "member": "InfoSink.o",
+      "old": "74b5d3fcfb34c8a803480d11d34cc391f4141e2851bd464e196706c13d3a9de6",
+      "new": "74b5d3fcfb34c8a803480d11d34cc391f4141e2851bd464e196706c13d3a9de6"
+    },
+    {
+      "member": "iomapper.o",
+      "old": "14600c967654558f8d3bfd715a3273d973f3e731fc27f40dacbb413013b875d9",
+      "new": "14600c967654558f8d3bfd715a3273d973f3e731fc27f40dacbb413013b875d9"
+    },
+    {
+      "member": "Constant.o",
+      "old": "624ed10418014d8ee718f8c1b78cfca95e9aecb275535c1767d2c24e435d68f8",
+      "new": "624ed10418014d8ee718f8c1b78cfca95e9aecb275535c1767d2c24e435d68f8"
+    },
+    {
+      "member": "attribute.o",
+      "old": "ea896f7fcd2156b03e392cad2a2ef409045a30477b6275f01e69352794c09a80",
+      "new": "ea896f7fcd2156b03e392cad2a2ef409045a30477b6275f01e69352794c09a80"
+    },
+    {
+      "member": "glslang_tab.o",
+      "old": "ab8e81a7870f8c303bfcd5459052c00e67f0187792e7ecfba916aa9b1112580c",
+      "new": "ab8e81a7870f8c303bfcd5459052c00e67f0187792e7ecfba916aa9b1112580c"
+    },
+    {
+      "member": "Link.o",
+      "old": "87be649d6c71ac6fb1a97a5507cb5c49571853f26b57a21e678ac93e6ba6a303",
+      "new": "87be649d6c71ac6fb1a97a5507cb5c49571853f26b57a21e678ac93e6ba6a303"
+    },
+    {
+      "member": "CodeGen.o",
+      "old": "b4f97faf9989fab62bc854a84d0f6719ebec50b52690919cf0f1bb4850f6f923",
+      "new": "b4f97faf9989fab62bc854a84d0f6719ebec50b52690919cf0f1bb4850f6f923"
+    },
+    {
+      "member": "glslang_c_interface.o",
+      "old": "72e271d9efdd6a289a7a756a543755282004c68910b76d88ae3d2bdf29fae316",
+      "new": "72e271d9efdd6a289a7a756a543755282004c68910b76d88ae3d2bdf29fae316"
+    },
+    {
+      "member": "resource_limits_c.o",
+      "old": "00f71d9cc521166020fe828812758fa6c2d23fd384f85b73aaf0542b954fb759",
+      "new": "00f71d9cc521166020fe828812758fa6c2d23fd384f85b73aaf0542b954fb759"
+    },
+    {
+      "member": "ResourceLimits.o",
+      "old": "8ec286bf396d719f5ec38e06d0176cb9acce7c77399c87a213fbbd070912686a",
+      "new": "8ec286bf396d719f5ec38e06d0176cb9acce7c77399c87a213fbbd070912686a"
+    },
+    {
+      "member": "backend.cpp.o",
+      "old": "1ca9c790b9014c2bed2b35cef9ee1c3e1021cf5b4007688f318aa2f6dd7a2ce5",
+      "new": "1307fde0ff3868cb95df02dc839b2745efb05d78465fe2a39eebae6b7b7de727"
+    },
+    {
+      "member": "miniz_zip.c.o",
+      "old": "f84d8de4962c23fb55b4a2b5a9d6b7ed5c634105e294c3b9b6cd9991b6624328",
+      "new": "f84d8de4962c23fb55b4a2b5a9d6b7ed5c634105e294c3b9b6cd9991b6624328"
+    },
+    {
+      "member": "miniz.c.o",
+      "old": "4d2a4be99475edc994e6a14ecdc3f13cd3c9b4d03e5cb06fbf4d8f166b92f09b",
+      "new": "4d2a4be99475edc994e6a14ecdc3f13cd3c9b4d03e5cb06fbf4d8f166b92f09b"
+    },
+    {
+      "member": "miniz_tinfl.c.o",
+      "old": "55ac61ce74d45dd6c879d82dd4c226234591bad93f33f37f6ae45d8166924be2",
+      "new": "55ac61ce74d45dd6c879d82dd4c226234591bad93f33f37f6ae45d8166924be2"
+    },
+    {
+      "member": "miniz_tdef.c.o",
+      "old": "610ff8082436c9e2d4023ecc89012509c380be141b4ec0ddfeda42b53470b5a5",
+      "new": "610ff8082436c9e2d4023ecc89012509c380be141b4ec0ddfeda42b53470b5a5"
+    },
+    {
+      "member": "externals__spdlog__src__sinks__base_sink.cpp.o",
+      "old": "e27d135ff6cef4f9805c2a64b8953d69f5a51b9f5cd264ee9af3456aaa09baff",
+      "new": "e27d135ff6cef4f9805c2a64b8953d69f5a51b9f5cd264ee9af3456aaa09baff"
+    },
+    {
+      "member": "externals__spdlog__src__sinks__rotating_file_sink.cpp.o",
+      "old": "6b0038c31d1d1c13640cc822477fe0b5bbdd766e985bf9fccc8cbe3d217a1363",
+      "new": "6b0038c31d1d1c13640cc822477fe0b5bbdd766e985bf9fccc8cbe3d217a1363"
+    },
+    {
+      "member": "externals__spdlog__src__sinks__ansicolor_sink.cpp.o",
+      "old": "53146bbdd1d5ee32c2d57b543436b17d94bc6c61ef937ecd804d324a1cae4591",
+      "new": "53146bbdd1d5ee32c2d57b543436b17d94bc6c61ef937ecd804d324a1cae4591"
+    },
+    {
+      "member": "externals__spdlog__src__sinks__async_sink.cpp.o",
+      "old": "deab63b5941243712853e8bd97e18194b1aa840004ce645e34607df7908c6391",
+      "new": "deab63b5941243712853e8bd97e18194b1aa840004ce645e34607df7908c6391"
+    },
+    {
+      "member": "externals__spdlog__src__sinks__stdout_sinks.cpp.o",
+      "old": "5c97561102e38f7d1cdb0996da3b7ba2b9ec5c3c1515cf868aeb27b8a343af1c",
+      "new": "5c97561102e38f7d1cdb0996da3b7ba2b9ec5c3c1515cf868aeb27b8a343af1c"
+    },
+    {
+      "member": "externals__spdlog__src__sinks__basic_file_sink.cpp.o",
+      "old": "fd9fbe58f378796b6e57d1b98b207288a4e26c27f96bc9ff7865f2dd93366ebb",
+      "new": "fd9fbe58f378796b6e57d1b98b207288a4e26c27f96bc9ff7865f2dd93366ebb"
+    },
+    {
+      "member": "externals__spdlog__src__details__os_filesystem.cpp.o",
+      "old": "f606951755e1790f1f495fcf27f38a7a399e0674d019ae668e158115bfd6e063",
+      "new": "f606951755e1790f1f495fcf27f38a7a399e0674d019ae668e158115bfd6e063"
+    },
+    {
+      "member": "externals__spdlog__src__details__log_msg.cpp.o",
+      "old": "d21c3ace662c8c41d24f02cd152b0eab4ebc6aa1847ea2de307b8ba0d6cfc673",
+      "new": "d21c3ace662c8c41d24f02cd152b0eab4ebc6aa1847ea2de307b8ba0d6cfc673"
+    },
+    {
+      "member": "externals__spdlog__src__details__err_helper.cpp.o",
+      "old": "6fad6728fb23c0e7a99f6eb5432f522c7c7169b5c2a6132fe75943be4eb87665",
+      "new": "6fad6728fb23c0e7a99f6eb5432f522c7c7169b5c2a6132fe75943be4eb87665"
+    },
+    {
+      "member": "externals__spdlog__src__details__os_unix.cpp.o",
+      "old": "72b925252405ec8e7b189c716e26993e25261321c9e34df102bc8f6767965734",
+      "new": "72b925252405ec8e7b189c716e26993e25261321c9e34df102bc8f6767965734"
+    },
+    {
+      "member": "externals__spdlog__src__details__async_log_msg.cpp.o",
+      "old": "ccae2905efac8c69cf4c98f4b7e7f3e351f299232c12adc7b55ff36ae6ce1a10",
+      "new": "ccae2905efac8c69cf4c98f4b7e7f3e351f299232c12adc7b55ff36ae6ce1a10"
+    },
+    {
+      "member": "externals__spdlog__src__details__file_helper.cpp.o",
+      "old": "65d08ae8241a5b745c89c83fed1e015b8adc15f13d2fdf7810cdccfc4063b432",
+      "new": "65d08ae8241a5b745c89c83fed1e015b8adc15f13d2fdf7810cdccfc4063b432"
+    },
+    {
+      "member": "externals__spdlog__src__logger.cpp.o",
+      "old": "75c6cb1e9a9166abecdcf938740d98873c0daf71c617e81ebb9e9d7270fed319",
+      "new": "75c6cb1e9a9166abecdcf938740d98873c0daf71c617e81ebb9e9d7270fed319"
+    },
+    {
+      "member": "externals__spdlog__src__common.cpp.o",
+      "old": "05356145184f720faf63f2ab479bb5dae0fa643b8302db468b6bf912596efd45",
+      "new": "05356145184f720faf63f2ab479bb5dae0fa643b8302db468b6bf912596efd45"
+    },
+    {
+      "member": "externals__spdlog__src__pattern_formatter.cpp.o",
+      "old": "90cbb842fea71dd9472bc91c4f03d45337959d1760e3c402d2224c2d927efecf",
+      "new": "90cbb842fea71dd9472bc91c4f03d45337959d1760e3c402d2224c2d927efecf"
+    },
+    {
+      "member": "externals__spdlog__src__spdlog.cpp.o",
+      "old": "bbd06e565f15e39658b7dbf31b031878237a4a23bc9c9f97310c422b1ad1a8ee",
+      "new": "bbd06e565f15e39658b7dbf31b031878237a4a23bc9c9f97310c422b1ad1a8ee"
+    },
+    {
+      "member": "src__common__spin_lock.cpp.o",
+      "old": "a3b2062a33e77a5a3556df381332f31e67e67de2f3e74b7aad1cf1fcaf3193a6",
+      "new": "a3b2062a33e77a5a3556df381332f31e67e67de2f3e74b7aad1cf1fcaf3193a6"
+    },
+    {
+      "member": "number_utils.o",
+      "old": "bd541ecc9caaba2e2531c29f78fd34659d4181d2ae9ad5c2d84743a2646ae719",
+      "new": "bd541ecc9caaba2e2531c29f78fd34659d4181d2ae9ad5c2d84743a2646ae719"
+    },
+    {
+      "member": "recursive_lock.o",
+      "old": "b44e867607bb2e65214b609e8e5dd1ecdef6b7bd9b5bc9aef45e32c0dfd3f2d8",
+      "new": "b44e867607bb2e65214b609e8e5dd1ecdef6b7bd9b5bc9aef45e32c0dfd3f2d8"
+    },
+    {
+      "member": "io_file.o",
+      "old": "2b574bae76dc4e3fa87e9b83cdd5c3f0a8b8bd80777608bcdeaf5162924d6b12",
+      "new": "2b574bae76dc4e3fa87e9b83cdd5c3f0a8b8bd80777608bcdeaf5162924d6b12"
+    },
+    {
+      "member": "platform.o",
+      "old": "7998bcda6308ed76bf64fbb42f7332ed126af59533920500535111c3a7b7b8ce",
+      "new": "7998bcda6308ed76bf64fbb42f7332ed126af59533920500535111c3a7b7b8ce"
+    },
+    {
+      "member": "externals__sirit__src__instructions__barrier.cpp.o",
+      "old": "d52fac90a1dedc3f6df41e48e0c9532e888beb6653efec5d57b0c0fdcecedace",
+      "new": "d52fac90a1dedc3f6df41e48e0c9532e888beb6653efec5d57b0c0fdcecedace"
+    },
+    {
+      "member": "externals__sirit__src__instructions__flow.cpp.o",
+      "old": "ddc11cbcfe9c479a230ae16645c36f3ae4ae07934a2f66343f1ec9c9d8dd0999",
+      "new": "ddc11cbcfe9c479a230ae16645c36f3ae4ae07934a2f66343f1ec9c9d8dd0999"
+    },
+    {
+      "member": "externals__sirit__src__instructions__type.cpp.o",
+      "old": "2112da8007931a7065d0966d19cba5e72d2308f53c721bd9f5e4a218f4294883",
+      "new": "2112da8007931a7065d0966d19cba5e72d2308f53c721bd9f5e4a218f4294883"
+    },
+    {
+      "member": "externals__sirit__src__instructions__misc.cpp.o",
+      "old": "ad0fc45061195a5af77aa59afdf6592eaf8c504c9236d22d738f5e6d47fb5514",
+      "new": "ad0fc45061195a5af77aa59afdf6592eaf8c504c9236d22d738f5e6d47fb5514"
+    },
+    {
+      "member": "externals__sirit__src__instructions__group.cpp.o",
+      "old": "296214a5c71c445550c6f8a52dbf3937b36299fe0eb28ba535ce5d2c1b8e2b5f",
+      "new": "296214a5c71c445550c6f8a52dbf3937b36299fe0eb28ba535ce5d2c1b8e2b5f"
+    },
+    {
+      "member": "externals__sirit__src__instructions__function.cpp.o",
+      "old": "e10cfc39158eadae6c1ab493783d7ae52c247997c15eaca44adbacf65ba39131",
+      "new": "e10cfc39158eadae6c1ab493783d7ae52c247997c15eaca44adbacf65ba39131"
+    },
+    {
+      "member": "externals__sirit__src__instructions__annotation.cpp.o",
+      "old": "4a67f6a1900bb4e989843d139728cbc18a44baea45cea3acf2266b172c52ba67",
+      "new": "4a67f6a1900bb4e989843d139728cbc18a44baea45cea3acf2266b172c52ba67"
+    },
+    {
+      "member": "externals__sirit__src__instructions__memory.cpp.o",
+      "old": "2134f0bb4990aaa19582c59edcd9acd385d99ff4b54c43e2a50eb2728cbe574f",
+      "new": "2134f0bb4990aaa19582c59edcd9acd385d99ff4b54c43e2a50eb2728cbe574f"
+    },
+    {
+      "member": "externals__sirit__src__instructions__constant.cpp.o",
+      "old": "3dbc733a236c8675f6ca30ee3ff6c90f31eb93469daad361cac9aa5697f412ab",
+      "new": "3dbc733a236c8675f6ca30ee3ff6c90f31eb93469daad361cac9aa5697f412ab"
+    },
+    {
+      "member": "externals__sirit__src__instructions__atomic.cpp.o",
+      "old": "dbeeeb06963552a9353f0dbfe6a7cd59720279540da049f49d993e73e8934676",
+      "new": "dbeeeb06963552a9353f0dbfe6a7cd59720279540da049f49d993e73e8934676"
+    },
+    {
+      "member": "externals__sirit__src__instructions__derivatives.cpp.o",
+      "old": "317144e04ae37114181bd12978dd92497b531ddce011d1b4515133513485da42",
+      "new": "317144e04ae37114181bd12978dd92497b531ddce011d1b4515133513485da42"
+    },
+    {
+      "member": "externals__sirit__src__instructions__bit.cpp.o",
+      "old": "2ad21cc3833e4d94e94e9ad0396dc9bb85313e4a2a6a9ee64eeab9589903e1f6",
+      "new": "2ad21cc3833e4d94e94e9ad0396dc9bb85313e4a2a6a9ee64eeab9589903e1f6"
+    },
+    {
+      "member": "externals__sirit__src__instructions__debug.cpp.o",
+      "old": "7cf4f134f1f30628f6db925b723e860484520b8aa74ee422ddd1a44c8589e9a1",
+      "new": "7cf4f134f1f30628f6db925b723e860484520b8aa74ee422ddd1a44c8589e9a1"
+    },
+    {
+      "member": "externals__sirit__src__instructions__extension.cpp.o",
+      "old": "48c0fbaaced5cd60704e75786be3ba28c1a086c671351aafb46c881afccfc4cb",
+      "new": "48c0fbaaced5cd60704e75786be3ba28c1a086c671351aafb46c881afccfc4cb"
+    },
+    {
+      "member": "externals__sirit__src__instructions__logical.cpp.o",
+      "old": "eecd76efd5782e860f3d702a291214dc28d25995b241763fd80f2a5f081d0406",
+      "new": "eecd76efd5782e860f3d702a291214dc28d25995b241763fd80f2a5f081d0406"
+    },
+    {
+      "member": "externals__sirit__src__instructions__arithmetic.cpp.o",
+      "old": "0e4d4b34d2354a5e17804630c5867dfa119992e472e31c4ed93149bd4193e693",
+      "new": "0e4d4b34d2354a5e17804630c5867dfa119992e472e31c4ed93149bd4193e693"
+    },
+    {
+      "member": "externals__sirit__src__instructions__conversion.cpp.o",
+      "old": "67c9a33289e931f892e7ae2896b2079411a2035961dde677f890b6c6ea71c152",
+      "new": "67c9a33289e931f892e7ae2896b2079411a2035961dde677f890b6c6ea71c152"
+    },
+    {
+      "member": "externals__sirit__src__instructions__image.cpp.o",
+      "old": "0a2add703891b59cc55a2aaa37f5b13433ec4045dbb374351e547fc661932fa7",
+      "new": "0a2add703891b59cc55a2aaa37f5b13433ec4045dbb374351e547fc661932fa7"
+    },
+    {
+      "member": "externals__sirit__src__stream.cpp.o",
+      "old": "1fa48ff2c66f53f1cf9981024562943653c742c463ac260ad31a65ee19dd6f6e",
+      "new": "1fa48ff2c66f53f1cf9981024562943653c742c463ac260ad31a65ee19dd6f6e"
+    },
+    {
+      "member": "externals__sirit__src__sirit.cpp.o",
+      "old": "537b05fa3f9bb11ab8bb18ecc5dcc9c639e9d86c1732c3bc3a9411cb8cc036ca",
+      "new": "537b05fa3f9bb11ab8bb18ecc5dcc9c639e9d86c1732c3bc3a9411cb8cc036ca"
+    },
+    {
+      "member": "src__shader_recompiler__backend__spirv__emit_spirv_integer.cpp.o",
+      "old": "fb23195283b6eb59c77edb59677f5a22b1faaafc9035ffe8948ad05a3351bbd6",
+      "new": "fb23195283b6eb59c77edb59677f5a22b1faaafc9035ffe8948ad05a3351bbd6"
+    },
+    {
+      "member": "src__shader_recompiler__backend__spirv__emit_spirv_special.cpp.o",
+      "old": "033d4ac3e581f07dcf09411d743a5e15386573c4c9214601a0b25ac061c96a9c",
+      "new": "033d4ac3e581f07dcf09411d743a5e15386573c4c9214601a0b25ac061c96a9c"
+    },
+    {
+      "member": "src__shader_recompiler__backend__spirv__emit_spirv_select.cpp.o",
+      "old": "c0a6541c9bf02dc9bc3b18dbe338e7bc7a3126f8948b5401134f585a57ddb1a0",
+      "new": "c0a6541c9bf02dc9bc3b18dbe338e7bc7a3126f8948b5401134f585a57ddb1a0"
+    },
+    {
+      "member": "src__shader_recompiler__backend__spirv__emit_spirv_bitwise_conversion.cpp.o",
+      "old": "ae299b071e175f741677519309a7988284e641be56166bcbe14cb8f525464987",
+      "new": "ae299b071e175f741677519309a7988284e641be56166bcbe14cb8f525464987"
+    },
+    {
+      "member": "src__shader_recompiler__backend__spirv__emit_spirv_shared_memory.cpp.o",
+      "old": "68ebe5d258a1b24ffa9a7c637afd19c6844cc824d364e7387d12c7029e5881c8",
+      "new": "68ebe5d258a1b24ffa9a7c637afd19c6844cc824d364e7387d12c7029e5881c8"
+    },
+    {
+      "member": "src__shader_recompiler__backend__spirv__spirv_emit_context.cpp.o",
+      "old": "2dca50b19b7171d9f04aa1b72b8fdbbc342ac300cbbca2a042d40b271dd5b5b4",
+      "new": "2dca50b19b7171d9f04aa1b72b8fdbbc342ac300cbbca2a042d40b271dd5b5b4"
+    },
+    {
+      "member": "src__shader_recompiler__backend__spirv__emit_spirv_barriers.cpp.o",
+      "old": "0dcc850e5155837dda334e8cbaa7b2ffc7f6c065c0cc2e6ed81cd4667c1627f9",
+      "new": "0dcc850e5155837dda334e8cbaa7b2ffc7f6c065c0cc2e6ed81cd4667c1627f9"
+    },
+    {
+      "member": "src__shader_recompiler__backend__spirv__emit_spirv_floating_point.cpp.o",
+      "old": "99d4382b5403cdb53ad67ce998ad23e4cbce13aa4a0e6da25070cb10680fffad",
+      "new": "99d4382b5403cdb53ad67ce998ad23e4cbce13aa4a0e6da25070cb10680fffad"
+    },
+    {
+      "member": "src__shader_recompiler__backend__spirv__emit_spirv_quad_rect.cpp.o",
+      "old": "81f85cc48d7319b356b6fbb7011f9962af6f35def7493150c7a2cabb1e275789",
+      "new": "81f85cc48d7319b356b6fbb7011f9962af6f35def7493150c7a2cabb1e275789"
+    },
+    {
+      "member": "src__shader_recompiler__backend__spirv__emit_spirv_context_get_set.cpp.o",
+      "old": "e5ac40bbc185e4da2e96727ad770bf3b507045a60c31bf63bfe6bbef4a07ec60",
+      "new": "e5ac40bbc185e4da2e96727ad770bf3b507045a60c31bf63bfe6bbef4a07ec60"
+    },
+    {
+      "member": "src__shader_recompiler__backend__spirv__emit_spirv_logical.cpp.o",
+      "old": "6e9a89c3396a9cdee77433125e6cb7d4c684080606501fd248ba7212e009c6d6",
+      "new": "6e9a89c3396a9cdee77433125e6cb7d4c684080606501fd248ba7212e009c6d6"
+    },
+    {
+      "member": "src__shader_recompiler__backend__spirv__emit_spirv.cpp.o",
+      "old": "3f2f509ba8a8bfeb096cf05b1a7718e715eea0b1fdace9bdd637ee9f33fe9ff4",
+      "new": "3f2f509ba8a8bfeb096cf05b1a7718e715eea0b1fdace9bdd637ee9f33fe9ff4"
+    },
+    {
+      "member": "src__shader_recompiler__backend__spirv__emit_spirv_convert.cpp.o",
+      "old": "c1763565da15f49ac8e64d2c0ae83a245703523ec29eee989c609725549a20ae",
+      "new": "c1763565da15f49ac8e64d2c0ae83a245703523ec29eee989c609725549a20ae"
+    },
+    {
+      "member": "src__shader_recompiler__backend__spirv__emit_spirv_undefined.cpp.o",
+      "old": "67ffcba3e13b8377c2a23386d945923db5a850024b7edd82b398d6a005fd18d4",
+      "new": "67ffcba3e13b8377c2a23386d945923db5a850024b7edd82b398d6a005fd18d4"
+    },
+    {
+      "member": "src__shader_recompiler__backend__spirv__emit_spirv_atomic.cpp.o",
+      "old": "72155c8aa54f98bafea4e913c3e064e37b206b522caa2824fa059800dbe63c8c",
+      "new": "72155c8aa54f98bafea4e913c3e064e37b206b522caa2824fa059800dbe63c8c"
+    },
+    {
+      "member": "src__shader_recompiler__backend__spirv__emit_spirv_image.cpp.o",
+      "old": "ad9ccd334b8bf234883c3a5738049569c69498d8eaba6e04e9b53a73538d657d",
+      "new": "ad9ccd334b8bf234883c3a5738049569c69498d8eaba6e04e9b53a73538d657d"
+    },
+    {
+      "member": "src__shader_recompiler__backend__spirv__emit_spirv_composite.cpp.o",
+      "old": "66f561630e336acdc83a39fa8f4f3f6ac1ee9d753fd1059e77305794d2a63367",
+      "new": "66f561630e336acdc83a39fa8f4f3f6ac1ee9d753fd1059e77305794d2a63367"
+    },
+    {
+      "member": "src__shader_recompiler__backend__spirv__emit_spirv_warp.cpp.o",
+      "old": "6c6390daa6c1d345e4ec7d95ace7e9835748c74ecaf4194c2c47dbf83fc3a80e",
+      "new": "6c6390daa6c1d345e4ec7d95ace7e9835748c74ecaf4194c2c47dbf83fc3a80e"
+    },
+    {
+      "member": "src__shader_recompiler__backend__spirv__emit_spirv_discard_frag.cpp.o",
+      "old": "adaf4bbf9fc17d1f64ed7027416bfd120574f9d5ff7cc18bfb770c00c1d0b50a",
+      "new": "adaf4bbf9fc17d1f64ed7027416bfd120574f9d5ff7cc18bfb770c00c1d0b50a"
+    },
+    {
+      "member": "src__shader_recompiler__ir__passes__shared_memory_to_storage_pass.cpp.o",
+      "old": "6dd2712e11e6c039fc51b2af5ff25b0fb4a093e8d1df1d1efe92494cbfa2b984",
+      "new": "6dd2712e11e6c039fc51b2af5ff25b0fb4a093e8d1df1d1efe92494cbfa2b984"
+    },
+    {
+      "member": "src__shader_recompiler__ir__passes__resource_tracking_pass.cpp.o",
+      "old": "a40b8fe2ea3e808098ebedf98df173aaefab73e572eebd827b7d0b4c00c0369f",
+      "new": "a40b8fe2ea3e808098ebedf98df173aaefab73e572eebd827b7d0b4c00c0369f"
+    },
+    {
+      "member": "src__shader_recompiler__ir__passes__flatten_extended_userdata_pass.cpp.o",
+      "old": "9f6e4111749f44ca5fedc083cce2555ff3295e29d8d271dca070b47811ac4b16",
+      "new": "9f6e4111749f44ca5fedc083cce2555ff3295e29d8d271dca070b47811ac4b16"
+    },
+    {
+      "member": "src__shader_recompiler__ir__passes__inject_clip_distance_attributes.cpp.o",
+      "old": "cc4cce5808825961a9caaae3dd05472cff28f7a2748f91537ebf3b09c0109c27",
+      "new": "cc4cce5808825961a9caaae3dd05472cff28f7a2748f91537ebf3b09c0109c27"
+    },
+    {
+      "member": "src__shader_recompiler__ir__passes__lower_buffer_format_to_raw.cpp.o",
+      "old": "9170ab5e54c347d889a2eb777c3bb7d01cf16104063e416b4126e5fd82d24f3c",
+      "new": "9170ab5e54c347d889a2eb777c3bb7d01cf16104063e416b4126e5fd82d24f3c"
+    },
+    {
+      "member": "src__shader_recompiler__ir__passes__readlane_elimination_pass.cpp.o",
+      "old": "eeafed4e04d764b58364f469395b220d62d392c743d248c2b6bacca1727dd142",
+      "new": "eeafed4e04d764b58364f469395b220d62d392c743d248c2b6bacca1727dd142"
+    },
+    {
+      "member": "src__shader_recompiler__ir__passes__identity_removal_pass.cpp.o",
+      "old": "141be02bf6d2e275ca9c309394532d3a1724c30f68dc0e44c9753c27e4ffe73c",
+      "new": "141be02bf6d2e275ca9c309394532d3a1724c30f68dc0e44c9753c27e4ffe73c"
+    },
+    {
+      "member": "src__shader_recompiler__ir__passes__lower_fp64_to_fp32.cpp.o",
+      "old": "2a7d6b20fc1f4f50eba7e320acc849349670cd259ace98ceaf6f94e4b581ecec",
+      "new": "2a7d6b20fc1f4f50eba7e320acc849349670cd259ace98ceaf6f94e4b581ecec"
+    },
+    {
+      "member": "src__shader_recompiler__ir__passes__lower_user_clip_planes.cpp.o",
+      "old": "9725d0545ac07e958513fde1198210feb5e89dc7ce232250bf442afc44a7850e",
+      "new": "9725d0545ac07e958513fde1198210feb5e89dc7ce232250bf442afc44a7850e"
+    },
+    {
+      "member": "src__shader_recompiler__ir__passes__ring_access_elimination.cpp.o",
+      "old": "ccbb948f1ef3d8ef2dba3ede1bab172a4f5798dc5dd91d83ee6b2fec3472de26",
+      "new": "ccbb948f1ef3d8ef2dba3ede1bab172a4f5798dc5dd91d83ee6b2fec3472de26"
+    },
+    {
+      "member": "src__shader_recompiler__ir__passes__shared_memory_barrier_pass.cpp.o",
+      "old": "d291132b2590604bd7b5794ac0023ce30d9f921b95f752cd9200bd7fc276362a",
+      "new": "d291132b2590604bd7b5794ac0023ce30d9f921b95f752cd9200bd7fc276362a"
+    },
+    {
+      "member": "src__shader_recompiler__ir__passes__shader_info_collection_pass.cpp.o",
+      "old": "6d4eed82af435f0cdbfbfc929ccc46fdf1c05cae95f5e3d87863c5edad3fd2d5",
+      "new": "6d4eed82af435f0cdbfbfc929ccc46fdf1c05cae95f5e3d87863c5edad3fd2d5"
+    },
+    {
+      "member": "src__shader_recompiler__ir__passes__hull_shader_transform.cpp.o",
+      "old": "583e1931b0771300769d2a77997edf17419c5ed358de644c2e72cf98b62ccff7",
+      "new": "583e1931b0771300769d2a77997edf17419c5ed358de644c2e72cf98b62ccff7"
+    },
+    {
+      "member": "src__shader_recompiler__ir__passes__constant_propagation_pass.cpp.o",
+      "old": "4f16dce3a373cb67ab91bee83e9432754fa6d8e899dcfbaa242f57dd97136e05",
+      "new": "4f16dce3a373cb67ab91bee83e9432754fa6d8e899dcfbaa242f57dd97136e05"
+    },
+    {
+      "member": "src__shader_recompiler__ir__passes__shared_memory_simplify_pass.cpp.o",
+      "old": "67e43aa00444dbf25a1ab69cbeaa740bb626e440aa73bc5790f494c3552351d7",
+      "new": "67e43aa00444dbf25a1ab69cbeaa740bb626e440aa73bc5790f494c3552351d7"
+    },
+    {
+      "member": "src__shader_recompiler__ir__passes__dead_code_elimination_pass.cpp.o",
+      "old": "6f0378f5da69cd34b6145114bcb0a7a035ba7e37390a5caee86fb40bfbb16f8d",
+      "new": "6f0378f5da69cd34b6145114bcb0a7a035ba7e37390a5caee86fb40bfbb16f8d"
+    },
+    {
+      "member": "src__shader_recompiler__ir__passes__ssa_rewrite_pass.cpp.o",
+      "old": "f828c0fc4cbe2eeaf8961218e0d2136ed86a33e9aa14b285a7f59b95298adc2a",
+      "new": "f828c0fc4cbe2eeaf8961218e0d2136ed86a33e9aa14b285a7f59b95298adc2a"
+    },
+    {
+      "member": "src__shader_recompiler__frontend__translate__vector_interpolation.cpp.o",
+      "old": "30baa10ee2b81ec2c8dd20d9cdfe92fe940da9281ac1a3fff0c6c2e646962883",
+      "new": "30baa10ee2b81ec2c8dd20d9cdfe92fe940da9281ac1a3fff0c6c2e646962883"
+    },
+    {
+      "member": "src__shader_recompiler__frontend__translate__export.cpp.o",
+      "old": "f75eed1bf1502aad276b06e3f6922a2522c2a2eb69f8eef996cc9dd05364346b",
+      "new": "f75eed1bf1502aad276b06e3f6922a2522c2a2eb69f8eef996cc9dd05364346b"
+    },
+    {
+      "member": "src__shader_recompiler__frontend__translate__scalar_alu.cpp.o",
+      "old": "bbc006edf5e0c46d3fe9f9594c33f5ddd0f383c21bab6bec209c0311514ba378",
+      "new": "bbc006edf5e0c46d3fe9f9594c33f5ddd0f383c21bab6bec209c0311514ba378"
+    },
+    {
+      "member": "src__shader_recompiler__frontend__translate__scalar_flow.cpp.o",
+      "old": "0df68cdfd57257b821474c6b71f3642a75aac841c422884da396a719401d0c7a",
+      "new": "0df68cdfd57257b821474c6b71f3642a75aac841c422884da396a719401d0c7a"
+    },
+    {
+      "member": "src__shader_recompiler__frontend__translate__translate.cpp.o",
+      "old": "6cd1af084c486f193abf2183b7f2dd1b15932dd4b8993637fcce19ba92d3feea",
+      "new": "6cd1af084c486f193abf2183b7f2dd1b15932dd4b8993637fcce19ba92d3feea"
+    },
+    {
+      "member": "src__shader_recompiler__frontend__translate__vector_memory.cpp.o",
+      "old": "a7a38bcfa7e7c9a8234b80160a5d7481e9a1bd418a75ea6a71302005605fa0c9",
+      "new": "a7a38bcfa7e7c9a8234b80160a5d7481e9a1bd418a75ea6a71302005605fa0c9"
+    },
+    {
+      "member": "src__shader_recompiler__frontend__translate__scalar_memory.cpp.o",
+      "old": "cb6dcd55fed0d70e87c30efbc68f3ce9f4ee9fc0ecdc141042b639db31fa3219",
+      "new": "cb6dcd55fed0d70e87c30efbc68f3ce9f4ee9fc0ecdc141042b639db31fa3219"
+    },
+    {
+      "member": "src__shader_recompiler__frontend__translate__vector_alu.cpp.o",
+      "old": "8ad17b790ae8fb611c9b800bb4745045c159adaec6de4f2744c453d13a96365e",
+      "new": "8ad17b790ae8fb611c9b800bb4745045c159adaec6de4f2744c453d13a96365e"
+    },
+    {
+      "member": "src__shader_recompiler__frontend__translate__data_share.cpp.o",
+      "old": "65387eb421f2a805532c99fdc7591031aa2fad9c27f15b36cdc3ce83926b46ae",
+      "new": "65387eb421f2a805532c99fdc7591031aa2fad9c27f15b36cdc3ce83926b46ae"
+    },
+    {
+      "member": "src__shader_recompiler__ir__microinstruction.cpp.o",
+      "old": "c4e2471155748df51fc1bcdd53eb1c0d37aeb8e35e904d230d6394aa960df625",
+      "new": "c4e2471155748df51fc1bcdd53eb1c0d37aeb8e35e904d230d6394aa960df625"
+    },
+    {
+      "member": "src__shader_recompiler__ir__post_order.cpp.o",
+      "old": "af428fb0a1a43e0d7c4e910f3346266c969beeacf4db5fc0d7cd95a275812390",
+      "new": "af428fb0a1a43e0d7c4e910f3346266c969beeacf4db5fc0d7cd95a275812390"
+    },
+    {
+      "member": "src__shader_recompiler__ir__type.cpp.o",
+      "old": "09d9d46e1258314c1d03e9472d007ee4414f115075a914b71c18236d6aacba01",
+      "new": "09d9d46e1258314c1d03e9472d007ee4414f115075a914b71c18236d6aacba01"
+    },
+    {
+      "member": "src__shader_recompiler__ir__program.cpp.o",
+      "old": "7df8377b53bab0539097a38769b701deff220be13ecb741413117fe032bb79d7",
+      "new": "7df8377b53bab0539097a38769b701deff220be13ecb741413117fe032bb79d7"
+    },
+    {
+      "member": "src__shader_recompiler__ir__ir_emitter.cpp.o",
+      "old": "9041b23f1d831a2d697dcaad30bbf5a003539a42f22f0b50b01d5d48da09bd0d",
+      "new": "9041b23f1d831a2d697dcaad30bbf5a003539a42f22f0b50b01d5d48da09bd0d"
+    },
+    {
+      "member": "src__shader_recompiler__ir__patch.cpp.o",
+      "old": "e09b53462d76ff13191bc9ad2fd5045bf6794c3d5f3f927cdc25c61b2172cd7e",
+      "new": "e09b53462d76ff13191bc9ad2fd5045bf6794c3d5f3f927cdc25c61b2172cd7e"
+    },
+    {
+      "member": "src__shader_recompiler__ir__abstract_syntax_list.cpp.o",
+      "old": "6bf218ce01f4190567a7e42ad1539ed1538d54ba39a85f198d5a54c7bc40e8f4",
+      "new": "6bf218ce01f4190567a7e42ad1539ed1538d54ba39a85f198d5a54c7bc40e8f4"
+    },
+    {
+      "member": "src__shader_recompiler__ir__basic_block.cpp.o",
+      "old": "ee691013f034a66a08b13cc71f90d0ffaa36672195fad80149cd9cdb996656a1",
+      "new": "ee691013f034a66a08b13cc71f90d0ffaa36672195fad80149cd9cdb996656a1"
+    },
+    {
+      "member": "src__shader_recompiler__ir__value.cpp.o",
+      "old": "06597414a710ff710e868702f17f2e6b3f1892e6599ba507d97bdbf7fe17da87",
+      "new": "06597414a710ff710e868702f17f2e6b3f1892e6599ba507d97bdbf7fe17da87"
+    },
+    {
+      "member": "src__shader_recompiler__ir__opcodes.cpp.o",
+      "old": "d4d230550dd9ee7ed236fa937cf88ce36c7d27e88001f4806c3bdf1855986e7d",
+      "new": "d4d230550dd9ee7ed236fa937cf88ce36c7d27e88001f4806c3bdf1855986e7d"
+    },
+    {
+      "member": "src__shader_recompiler__ir__attribute.cpp.o",
+      "old": "89e42e6b71a012f8edc5351bce968fa972104868801652416b8bbeb55861e310",
+      "new": "89e42e6b71a012f8edc5351bce968fa972104868801652416b8bbeb55861e310"
+    },
+    {
+      "member": "src__shader_recompiler__frontend__format.cpp.o",
+      "old": "91d01f8f37ccb6cf5ae031061306c7d21af4886dce53d45388c1874d2b639a0c",
+      "new": "91d01f8f37ccb6cf5ae031061306c7d21af4886dce53d45388c1874d2b639a0c"
+    },
+    {
+      "member": "src__shader_recompiler__frontend__copy_shader.cpp.o",
+      "old": "8774c6c2c1f1787fac1a9781f4a38a75f59c55dda2eb1d6370d6c0a6795cdbeb",
+      "new": "8774c6c2c1f1787fac1a9781f4a38a75f59c55dda2eb1d6370d6c0a6795cdbeb"
+    },
+    {
+      "member": "src__shader_recompiler__frontend__instruction.cpp.o",
+      "old": "40bc8ba1bf1e6dd17d08b1b13a174ddcc8640f2b18a62165e330c1f300177564",
+      "new": "40bc8ba1bf1e6dd17d08b1b13a174ddcc8640f2b18a62165e330c1f300177564"
+    },
+    {
+      "member": "src__shader_recompiler__frontend__structured_control_flow.cpp.o",
+      "old": "41182caa4237db04f156be4c9f70e76628906f5929d608a71d43d1b9ee16c287",
+      "new": "41182caa4237db04f156be4c9f70e76628906f5929d608a71d43d1b9ee16c287"
+    },
+    {
+      "member": "src__shader_recompiler__frontend__fetch_shader.cpp.o",
+      "old": "5eab9a0a03c65b359ff242169f60a8e9ce449348234f4c1bb89e6c56d4972345",
+      "new": "5eab9a0a03c65b359ff242169f60a8e9ce449348234f4c1bb89e6c56d4972345"
+    },
+    {
+      "member": "src__shader_recompiler__frontend__control_flow_graph.cpp.o",
+      "old": "6ddf2a0b0aab4568477221b1b050a78d402d29e0d5bf4932e4544ef8d51e01bb",
+      "new": "6ddf2a0b0aab4568477221b1b050a78d402d29e0d5bf4932e4544ef8d51e01bb"
+    },
+    {
+      "member": "src__shader_recompiler__frontend__decode.cpp.o",
+      "old": "1760d0ffae3aad1c60e5bb9c558b5f44dabd69675e37667bfd324abd3bd806e1",
+      "new": "1760d0ffae3aad1c60e5bb9c558b5f44dabd69675e37667bfd324abd3bd806e1"
+    },
+    {
+      "member": "src__shader_recompiler__recompiler.cpp.o",
+      "old": "17d6af354eeda8ed63466319096d1df1550b20581add565c9ef00e633e7c110e",
+      "new": "17d6af354eeda8ed63466319096d1df1550b20581add565c9ef00e633e7c110e"
+    },
+    {
+      "member": "src__video_core__buffer_cache__buffer_cache.cpp.o",
+      "old": "330bea0cb38c97bf72e7acaa17678e56e256a311d8166011c3311089c841857b",
+      "new": "330bea0cb38c97bf72e7acaa17678e56e256a311d8166011c3311089c841857b"
+    },
+    {
+      "member": "src__video_core__buffer_cache__fault_manager.cpp.o",
+      "old": "562bb387061242aa5b8fb84d91b2d46cf4a40355a9d9429b6b12ba9a48b5a694",
+      "new": "562bb387061242aa5b8fb84d91b2d46cf4a40355a9d9429b6b12ba9a48b5a694"
+    },
+    {
+      "member": "src__video_core__buffer_cache__buffer.cpp.o",
+      "old": "6e398f274542743a219a1bb7a1c6923c07a4ee47a71de9c8246656d990bdf371",
+      "new": "6e398f274542743a219a1bb7a1c6923c07a4ee47a71de9c8246656d990bdf371"
+    },
+    {
+      "member": "src__video_core__amdgpu__regs.cpp.o",
+      "old": "d6ef35f52bf9ae970b38a667cf1642a7b581110692f57faf9caf22c19e239b65",
+      "new": "d6ef35f52bf9ae970b38a667cf1642a7b581110692f57faf9caf22c19e239b65"
+    },
+    {
+      "member": "src__video_core__amdgpu__liverpool.cpp.o",
+      "old": "562dde89ca03bde481b2bd6d4cd0d435f654f34773a0f49e5d3ae55dd72c1b0b",
+      "new": "3868c9ab7d6aa7dcb17da0796a951cc64475882b855155089840c661aae2bbf0"
+    },
+    {
+      "member": "src__video_core__amdgpu__tiling.cpp.o",
+      "old": "f9e506d6309668f64e3bd5ac07585f08330abcb75204cfd640ea0861d63cc560",
+      "new": "f9e506d6309668f64e3bd5ac07585f08330abcb75204cfd640ea0861d63cc560"
+    },
+    {
+      "member": "src__video_core__amdgpu__pixel_format.cpp.o",
+      "old": "b2c91cee3818715a628950a474b03288a9c4d153b19300cda667a65e49a90c52",
+      "new": "b2c91cee3818715a628950a474b03288a9c4d153b19300cda667a65e49a90c52"
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_compute_pipeline.cpp.o",
+      "old": "080bc78217abd73360e1dee5c293edf6bc414b4111c521aad908cfbf81be04c1",
+      "new": "080bc78217abd73360e1dee5c293edf6bc414b4111c521aad908cfbf81be04c1"
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_platform.cpp.o",
+      "old": "a00020ca36262e49f06dfc6685a6e74c6f14aa969ff543f3fda47e0777a1c134",
+      "new": "a00020ca36262e49f06dfc6685a6e74c6f14aa969ff543f3fda47e0777a1c134"
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_swapchain.cpp.o",
+      "old": "e69fef663bb132e6673ceb8965cd396977ee66e88c5226a7074876b693c6ebbd",
+      "new": "e69fef663bb132e6673ceb8965cd396977ee66e88c5226a7074876b693c6ebbd"
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_shader_util.cpp.o",
+      "old": "4a3084980411540edb469d4a963b3d1ae48140323ccdb955dd735dd7a432d24b",
+      "new": "4a3084980411540edb469d4a963b3d1ae48140323ccdb955dd735dd7a432d24b"
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_master_semaphore.cpp.o",
+      "old": "0bddb752c78b4515d48d14fafd0e4f747ad3b66bb721e6ecc7f6512d07c3941a",
+      "new": "0bddb752c78b4515d48d14fafd0e4f747ad3b66bb721e6ecc7f6512d07c3941a"
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_scheduler.cpp.o",
+      "old": "c0ad7d700d33ed40f867abf2a65d1099c7745598b25850a1e0497a1a3359db2c",
+      "new": "c0ad7d700d33ed40f867abf2a65d1099c7745598b25850a1e0497a1a3359db2c"
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__liverpool_to_vk.cpp.o",
+      "old": "aa690d9856320552efb58014ee712b226050c90ffdb6a7f9193ce5fdb9905f85",
+      "new": "aa690d9856320552efb58014ee712b226050c90ffdb6a7f9193ce5fdb9905f85"
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_graphics_pipeline.cpp.o",
+      "old": "9e47d1f6d6577d138acb64f9f7ec635a5dca607061bda722f0ceda1983cd7dd6",
+      "new": "9e47d1f6d6577d138acb64f9f7ec635a5dca607061bda722f0ceda1983cd7dd6"
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_common.cpp.o",
+      "old": "1886de5a5cb82f4821b8e0fd3499095212e0dfc33f59f1edac6beaa419e3904c",
+      "new": "1886de5a5cb82f4821b8e0fd3499095212e0dfc33f59f1edac6beaa419e3904c"
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_resource_pool.cpp.o",
+      "old": "2c21732e4b9ae3f44340cf5c6cd84eadce0544be285e6936ee003c8f5b2601ae",
+      "new": "2c21732e4b9ae3f44340cf5c6cd84eadce0544be285e6936ee003c8f5b2601ae"
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+      "old": "d011141ee546e145ca7ceae0af6d201665357634f5c5a69d4b34e231f44d1779",
+      "new": "d011141ee546e145ca7ceae0af6d201665357634f5c5a69d4b34e231f44d1779"
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_instance.cpp.o",
+      "old": "096ff2ed3c746898b38d4c3d56881f398fb845cd2e28bd2ee71e06e76df6bd8e",
+      "new": "096ff2ed3c746898b38d4c3d56881f398fb845cd2e28bd2ee71e06e76df6bd8e"
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_pipeline_serialization.cpp.o",
+      "old": "b69630c1c25b0bc8cf6cdb7862f4c72f427ef1132298310cdc0244c19f1d36f1",
+      "new": "b69630c1c25b0bc8cf6cdb7862f4c72f427ef1132298310cdc0244c19f1d36f1"
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_shader_hle.cpp.o",
+      "old": "7963bf966b15c680f65dae2d80d05ced8f12874e8790d69ddc83382f713e3ae4",
+      "new": "7963bf966b15c680f65dae2d80d05ced8f12874e8790d69ddc83382f713e3ae4"
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_pipeline_common.cpp.o",
+      "old": "382e13b3a432d1373042dba7839763b916d85b5351f405a777a5b1a4ceb25a07",
+      "new": "382e13b3a432d1373042dba7839763b916d85b5351f405a777a5b1a4ceb25a07"
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_pipeline_cache.cpp.o",
+      "old": "7a035cb255b8062a23c2e1045d05fa444a939caed0f10238576f9818a2d0e84a",
+      "new": "7a035cb255b8062a23c2e1045d05fa444a939caed0f10238576f9818a2d0e84a"
+    },
+    {
+      "member": "src__video_core__texture_cache__tile_manager.cpp.o",
+      "old": "0c7a616d5d8b0bb5f8df5c32d248a1aa1ef7f408675e6307a78183803078698d",
+      "new": "0c7a616d5d8b0bb5f8df5c32d248a1aa1ef7f408675e6307a78183803078698d"
+    },
+    {
+      "member": "src__video_core__texture_cache__texture_cache.cpp.o",
+      "old": "6b3c45c42473eb0781a9c0dd147c8189b40c7546daffda0ca0fb5dc8b37dbc79",
+      "new": "6b3c45c42473eb0781a9c0dd147c8189b40c7546daffda0ca0fb5dc8b37dbc79"
+    },
+    {
+      "member": "src__video_core__texture_cache__blit_helper.cpp.o",
+      "old": "09b4ad7e0bdc87cb7f68688f71b651f488b32348e8fd8b47f2fde625650f469a",
+      "new": "09b4ad7e0bdc87cb7f68688f71b651f488b32348e8fd8b47f2fde625650f469a"
+    },
+    {
+      "member": "src__video_core__texture_cache__image_view.cpp.o",
+      "old": "9743b2185523467c38f3d3aae268241ca91c517087309e0e2690387c27cc2fa1",
+      "new": "9743b2185523467c38f3d3aae268241ca91c517087309e0e2690387c27cc2fa1"
+    },
+    {
+      "member": "src__video_core__texture_cache__image_info.cpp.o",
+      "old": "93dce0b60994ea9dfebb5fa51ddcc2b634f4cbf12ac0a5e8a099f4824cdb1aa9",
+      "new": "93dce0b60994ea9dfebb5fa51ddcc2b634f4cbf12ac0a5e8a099f4824cdb1aa9"
+    },
+    {
+      "member": "src__video_core__texture_cache__host_compatibility.cpp.o",
+      "old": "7e63626bf3c6fcc29fee40700a47c33a382195411b62c8c3b43dd77f32d7c626",
+      "new": "7e63626bf3c6fcc29fee40700a47c33a382195411b62c8c3b43dd77f32d7c626"
+    },
+    {
+      "member": "src__video_core__texture_cache__sampler.cpp.o",
+      "old": "e56fc20e1e844b7382451a8cddd115a996b312e0276a78e6f790e5754a4f38b2",
+      "new": "e56fc20e1e844b7382451a8cddd115a996b312e0276a78e6f790e5754a4f38b2"
+    },
+    {
+      "member": "src__video_core__texture_cache__image.cpp.o",
+      "old": "4a202617866d332aac5fea157d912cee5dbf53dd69701b633c3d3bed59196426",
+      "new": "4a202617866d332aac5fea157d912cee5dbf53dd69701b633c3d3bed59196426"
+    },
+    {
+      "member": "src__video_core__page_manager.cpp.o",
+      "old": "8a2e9b2fc27d13d3b078f1da81a0013e86b2f83b5070ffe5db0fd545b6921ae0",
+      "new": "8a2e9b2fc27d13d3b078f1da81a0013e86b2f83b5070ffe5db0fd545b6921ae0"
+    },
+    {
+      "member": "src__video_core__cache_storage.cpp.o",
+      "old": "500137b55b0dcf0e6326494e466b569281622d1112d918e5fc925413b1515107",
+      "new": "500137b55b0dcf0e6326494e466b569281622d1112d918e5fc925413b1515107"
+    },
+    {
+      "member": "t8_diag_switches.cpp.o",
+      "old": "372c2666fef135e882aca45fe62bb01b277ed1174dafdbf4c5805ffe09189084",
+      "new": "372c2666fef135e882aca45fe62bb01b277ed1174dafdbf4c5805ffe09189084"
+    },
+    {
+      "member": "exit_hooks.cpp.o",
+      "old": "24520af6c97ea0090835fe7ae38609f9ab219ce7038114d3bb4276125a9f090c",
+      "new": "24520af6c97ea0090835fe7ae38609f9ab219ce7038114d3bb4276125a9f090c"
+    }
+  ]
+}
