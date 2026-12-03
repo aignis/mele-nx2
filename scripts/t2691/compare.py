@@ -41,7 +41,7 @@ evidence['r3']['counter_records']=records
 evidence['r3']['counter_summary']=dict(snapshots=sum(r['type']=='R3_COUNTERS' for r in records),objects=sum(r['type']=='R3_OBJECT' for r in records),last_snapshot=next(r['fields'] for r in reversed(records) if r['type']=='R3_COUNTERS'),last_objects=[r['fields'] for r in records[-4:]])
 evidence['reuse']=dict(comparator_source='entrega/2689-v1-math-comparison:scripts/t2689/compare.py',extractor_sha256=hashlib.sha256((W/'scripts/t2691/extract.py').read_bytes()).hexdigest(),inputs_sha256=hashlib.sha256((root/'out/t2690/comparison-inputs.json').read_bytes()).hexdigest())
 previous=json.loads((root/'out/t2689/comparison.json').read_text())
-assert previous['sessions']['v1']==sessions['v1'],'V1 extraction changed from T2689'
+assert previous['sessions']['v1']==json.loads(json.dumps(sessions['v1'])),'V1 extraction changed from T2689'
 evidence['reuse']['v1_matches_t2689']=True
 
 evidence['r3']['counter_limits']='Cumulative snapshots, no timestamp-to-window mapping; not window deltas. wall_ns includes waits; object_ns and bind_ns must not be added as disjoint costs. No V1 matching object counters.'

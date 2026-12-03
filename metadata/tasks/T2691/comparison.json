@@ -1057,7 +1057,71 @@
           }
         }
       ],
+      "counter_summary": {
+        "snapshots": 7,
+        "objects": 28,
+        "last_snapshot": {
+          "v": "1",
+          "frame": "2816",
+          "plans": "256",
+          "bytes": "30720",
+          "cp_cpu_ns": "43011164320",
+          "cp_valid_frames": "2815",
+          "timing": "1",
+          "units": "cumulative",
+          "indirect": "invocations",
+          "wall_includes_waits": "1"
+        },
+        "last_objects": [
+          {
+            "class": "0",
+            "calls": "1249711",
+            "emitted": "1245409",
+            "wall_ns": "31145241920",
+            "bind_calls": "1245409",
+            "bind_ns": "14614105696",
+            "object_ns": "31110471936",
+            "mean_object_us": "24.980"
+          },
+          {
+            "class": "1",
+            "calls": "0",
+            "emitted": "0",
+            "wall_ns": "0",
+            "bind_calls": "0",
+            "bind_ns": "0",
+            "object_ns": "0",
+            "mean_object_us": "-1.000"
+          },
+          {
+            "class": "2",
+            "calls": "54517",
+            "emitted": "52572",
+            "wall_ns": "1658171424",
+            "bind_calls": "54517",
+            "bind_ns": "1018447616",
+            "object_ns": "1648558144",
+            "mean_object_us": "31.358"
+          },
+          {
+            "class": "3",
+            "calls": "1946",
+            "emitted": "1946",
+            "wall_ns": "39693280",
+            "bind_calls": "1946",
+            "bind_ns": "11661536",
+            "object_ns": "39693280",
+            "mean_object_us": "20.397"
+          }
+        ]
+      },
       "counter_limits": "Cumulative snapshots, no timestamp-to-window mapping; not window deltas. wall_ns includes waits; object_ns and bind_ns must not be added as disjoint costs. No V1 matching object counters."
+    },
+    "reuse": {
+      "comparator_source": "entrega/2689-v1-math-comparison:scripts/t2689/compare.py",
+      "extractor_sha256": "1dfdd28c281d23e00b9cca3d7fd6f7b8bd75e57927b051e2acd3a3c412514fb2",
+      "inputs_sha256": "583fcad9dafe0607e96db6c1474ad3d391c70f2286d1d865dbde01df06b35cab",
+      "v1_matches_t2689": true
     }
   },
   "comparison": {
