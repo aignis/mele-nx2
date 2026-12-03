@@ -239,7 +239,7 @@ void lift_overlay_runtime_init(void) {
  __atomic_store_n(&g_refresh_ms,g_ui.config.refresh_ms,__ATOMIC_RELEASE); __atomic_store_n(&g_hud,g_ui.config.hud,__ATOMIC_RELEASE); __atomic_store_n(&g_apm,g_ui.config.apm,__ATOMIC_RELEASE); __atomic_store_n(&g_fps,g_ui.config.fps,__ATOMIC_RELEASE);
 }
 uint32_t lift_overlay_runtime_input(uint32_t b,uint64_t now) {
- LiftOverlayConfig old=g_ui.config; unsigned marker=g_ui.marker, selected=g_ui.selected, was_open=g_ui.open, was_submenu=g_ui.submenu; char olddiag[128]={0}; if(was_submenu && lift_overlay_diagnostic_line) lift_overlay_diagnostic_line(selected,olddiag,sizeof olddiag); uint32_t down=b & ~(uint32_t)g_ui.previous;
+ LiftOverlayConfig old=g_ui.config; unsigned marker=g_ui.marker, selected=g_ui.selected, was_open=g_ui.open, was_submenu=g_ui.submenu; char olddiag[128]={0}; if(was_submenu && (!T2624_TRACE || selected!=11) && lift_overlay_diagnostic_line) lift_overlay_diagnostic_line(selected,olddiag,sizeof olddiag); uint32_t down=b & ~(uint32_t)g_ui.previous;
  uint32_t out=lift_overlay_input(&g_ui,b,now);
  if(was_open!=g_ui.open || (g_ui.open && (down&(OVERLAY_UP|OVERLAY_DOWN|OVERLAY_LEFT|OVERLAY_RIGHT|OVERLAY_A|OVERLAY_B)))) __atomic_fetch_add(&g_revision,1,__ATOMIC_RELEASE);
  __atomic_store_n(&g_open,g_ui.open,__ATOMIC_RELEASE); __atomic_store_n(&g_submenu,g_ui.submenu,__ATOMIC_RELEASE); __atomic_store_n(&g_selected,g_ui.selected,__ATOMIC_RELEASE); __atomic_store_n(&g_marker,g_ui.marker,__ATOMIC_RELEASE);
