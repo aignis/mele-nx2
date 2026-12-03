@@ -1,0 +1,24 @@
+{
+  "task": "T2726",
+  "status": "PREPARATION_ONLY_NO_PHYSICAL_CAPTURE_CLAIMED",
+  "command": "python scripts/t2726/convert.py --capture V:/masseffect/me1-sw2/out/t2726/morning/calibration.jsonl --identity V:/masseffect/me1-sw2/out/t2726/morning/identity.json --output-dir V:/masseffect/me1-sw2/out/t2726/morning/converted",
+  "identity_schema": {
+    "capture_build": "exact 32 lowercase hex build ID of the calibration NRO, from composition receipt",
+    "base_sha256": "ff2f8ba03a4479ff0c3225459e44b4db407a33d4c30f4468d56332b111ee1632",
+    "guest_sha256": "f0ebd7260812d4a0e9eab4b81b6c76ba2743bd320ee1803ff2f3b7f90aa6563a",
+    "origin_us": "integer CLOCK_MONOTONIC microseconds for recorded replay-start boundary; not guessed from first sample",
+    "input_clock": "CLOCK_MONOTONIC_US",
+    "origin_evidence": "persistent receipt/log path and field establishing the origin; REQUIRED"
+  },
+  "preconditions": [
+    "Validate capture build linkage to exact T2592 base and guest against composition receipt. Identity JSON is an explicit assertion of that evidence, not proof by itself.",
+    "T2717 does not record a replay-start boundary at init. If no independent origin evidence exists, conversion remains blocked; do not invent origin or pulsations.",
+    "Check input timestamp clock: lift_hle_io now_us defaults to CLOCK_MONOTONIC but permits g_time_us override. Composition must establish the actual domain before asserting input_clock.",
+    "Preserve original calibration.jsonl and composition receipt under out/t2726/morning. No FTP or composition in this task.",
+    "Converter rejects unsupported axes/buttons, missing release, fractional-millisecond pulse timing and T2712 limits rather than quantizing or dropping transitions. Manual overlay chords may require a future scoped format change, not silent filtering."
+  ],
+  "outputs": ["autobench.cfg enabled=0", "receipt.json preserving raw effective events, timestamps, base identity, marker clock bridge and SHA256"],
+  "readiness": "scene_ready remains null; no hook generated. Do not deploy/enable the provisional bank without scene/save witness. Manual mark timestamp is evidence only, never an elapsed-time readiness substitute.",
+  "tests": "python tests/t2726/test_convert.py; all fixtures are SYNTHETIC, never console input evidence",
+  "integration": "No runtime modifications, no synchronization changes, no NRO composition, no upload. T2712 source and parser remain unchanged."
+}
