@@ -8,7 +8,7 @@ def save(p,x):p.write_text(json.dumps(x,indent=2)+'\n')
 def run(cmd,log):
  with (O/log).open('w') as f:subprocess.run(cmd,stdout=f,stderr=subprocess.STDOUT,check=True)
 assert min(shutil.disk_usage(x).free for x in ['/mnt/c','/mnt/v','/tmp'])>40*1024**3
-G=['git','-C',str(W)];commit=subprocess.check_output(G+['rev-parse','HEAD'],text=True).strip()
+G=['git','--git-dir=/mnt/v/masseffect/me1-sw2/.git'];commit=subprocess.check_output(G+['rev-parse','e2/t2478-semaphore-substep'],text=True).strip()
 row=read(R/'out/t2472/switch-objects.json')['objects'][1];obj=Path(row['object']);rec=Path(row['receipt']);r=read(rec)
 assert sha(obj)==row['sha256']==r['object']['sha256'] and sha(rec)==row['receipt_sha256']
 for x in r['sources']+r['headers']:
@@ -25,7 +25,7 @@ sys.path.insert(0,str(W/'scripts/t1987'));from compile_with_receipt import compi
 cmd=[v.replace('/tmp/me1-build/t2039/source',str(S)) for v in old['command']];cmd[cmd.index('-o')+1]=str(O/'thor-lift_threads.o');cmd[cmd.index('-MF')+1]=str(B/'thor.d')
 # Generated source retains the same filename and include lookup as the original adapter.
 spec=dict(name='exact-seven-T2472-hunks-over-frozen-Thor-adapter',command=['python3',str(W/'scripts/t2478/adapt.py'),str(src)],script=dict(local_path=str(W/'scripts/t2478/adapt.py'),git_path='scripts/t2478/adapt.py'),inputs=[dict(local_path=str(original)),dict(local_path=r['sources'][0]['local_path'],git_path='runtime/switch/source/lift_threads.c')],outputs=[str(src)])
-receipt,rc,stdout,stderr=compile_with_receipt(object_path=str(O/'thor-lift_threads.o'),receipt_path=str(O/'thor-compile.json'),command=cmd,source_repo=str(W),source_commit=commit,generated_sources=[str(src)],headers=[(x['git_path'],str(S/x['git_path'])) for x in old['headers']],depfile=str(B/'thor.d'),transform_specs=[spec],object_name='lift_threads.o')
+receipt,rc,stdout,stderr=compile_with_receipt(object_path=str(O/'thor-lift_threads.o'),receipt_path=str(O/'thor-compile.json'),command=cmd,source_repo=str(R),source_commit=commit,generated_sources=[str(src)],headers=[(x['git_path'],str(S/x['git_path'])) for x in old['headers']],depfile=str(B/'thor.d'),transform_specs=[spec],object_name='lift_threads.o')
 (O/'thor-compile.log').write_text(stdout+stderr);assert rc==0,stderr
 shutil.copy2(B/'thor.d',O/'thor.d')
 for target,base,replacement in [('thor',R/'out/t2438-f4-thor',O/'thor-lift_threads.o'),('switch',R/'out/t2438-f4-switch',obj)]:
