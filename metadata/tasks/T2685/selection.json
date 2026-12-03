@@ -1,0 +1,293 @@
+{
+  "task": "T2685",
+  "profile_sha256": "5636d952730cea4e80bb66f3d0b5aee0db370602c953b801ed73f703257d143f",
+  "profile_commit": "c10bce48d59f86ac452f26674e99c6188a6d1173",
+  "total_samples": 9290,
+  "selected": [
+    {
+      "entry": "0x771910",
+      "rank": 24,
+      "samples": 65,
+      "self_percent": 0.6996770721205597,
+      "sampled_cpu_seconds": 0.65656565,
+      "instructions": 103,
+      "calls": 0,
+      "cfg_closed": true,
+      "source": "out\\t2354-f41\\sources\\code_149.s",
+      "source_sha256": "65eaac892c5c555f3cf0ae2a37a2d821339fc7f902502970eb55987579be4c97",
+      "body_sha256": "0949a06030917a9354b0ab4e528163a4f2ff8d01a4eb8abdeb63698de3fb5694",
+      "opcodes": [
+        "AND",
+        "CDQE",
+        "CMOVNE",
+        "CMP",
+        "DEC",
+        "JE",
+        "JMP",
+        "JNE",
+        "LEA",
+        "MOV",
+        "MOVSXD",
+        "NOP",
+        "OR",
+        "RET",
+        "SHR",
+        "TEST",
+        "XOR"
+      ],
+      "flag_kinds": [
+        "dec",
+        "logical",
+        "preserve",
+        "rejected_existing_contract",
+        "sub"
+      ],
+      "outside_unemitted": [],
+      "rejected_contracts": [
+        {
+          "pc": "0x771938",
+          "reason": "unsupported shift flag lowering"
+        },
+        {
+          "pc": "0x771998",
+          "reason": "unsupported shift flag lowering"
+        },
+        {
+          "pc": "0x7719d9",
+          "reason": "unsupported shift flag lowering"
+        },
+        {
+          "pc": "0x771a38",
+          "reason": "unsupported shift flag lowering"
+        }
+      ],
+      "emitted_sha256": "a59b57f58d5189f374fcf72d2ca6e5acad4159ac4a3f8abeb9fa07cb204c48f9",
+      "decoded_sha256": "6d3432dd83e2917e37d732bd50464cf24a0c227860a952e6e618142f79dd13c9"
+    },
+    {
+      "entry": "0x1c49380",
+      "rank": 43,
+      "samples": 42,
+      "self_percent": 0.4520990312163617,
+      "sampled_cpu_seconds": 0.42424242,
+      "instructions": 317,
+      "calls": 0,
+      "cfg_closed": true,
+      "source": "out\\t2354-f41\\sources\\code_451.s",
+      "source_sha256": "2b0208d93620e769e6bb9701462592882101d8720ea3fc0431f6a1988032a0bd",
+      "body_sha256": "6e47b1a03e4c90880b44e000fb9eca5858616f3de8bc8e7956032c9c54b9a8d8",
+      "opcodes": [
+        "CMP",
+        "DEC",
+        "JE",
+        "LEA",
+        "MOV",
+        "RET",
+        "SETE",
+        "SHL",
+        "XOR"
+      ],
+      "flag_kinds": [
+        "dec",
+        "logical",
+        "preserve",
+        "rejected_existing_contract",
+        "sub"
+      ],
+      "outside_unemitted": [],
+      "rejected_contracts": [
+        {
+          "pc": "0x1c4976f",
+          "reason": "unsupported shift flag lowering"
+        }
+      ],
+      "emitted_sha256": "7b98d37da4f52b5a34886e6bfb9027bfe52102cb3ab768ec8f116d9a7bbf63a3",
+      "decoded_sha256": "6914d4117fa3c5976e65cf8d5b922f130bfac797f1c700cf7e58409914693089"
+    }
+  ],
+  "samples": 107,
+  "self_percent": 1.1517761033369214,
+  "sampled_cpu_seconds": 1.08080807,
+  "reused": {
+    "emitter": "out/t2581-calls-02/selected.exe",
+    "emitter_sha256": "ff5a14a4c6acce7c4fe1a5aaa050bc57827a49669885d136b77f76028463a129",
+    "image_sha256": "f0ebd7260812d4a0e9eab4b81b6c76ba2743bd320ee1803ff2f3b7f90aa6563a",
+    "contract_revision": "f8e50742",
+    "contract_sha256": "b021d409a92e3265ea14eccdced217c4726968f6e93d93ded23eded0e36008cf"
+  },
+  "limits": [
+    "Historical C emission and closed CFG are checked here; no new compiled ABI adapter or QEMU bank is claimed.",
+    "Self sample share is an upper exposure bound for this Thor profile, not attainable gain or Switch cost.",
+    "The new 0x771910 production lowering must explicitly cover its additional opcodes before QEMU acceptance."
+  ],
+  "status": "SELECTION_READY_FOR_EMISSION_NOT_NEW_QEMU_ACCEPTANCE",
+  "wave_order": [
+    "0x1c49380: ready production emission, existing full QEMU bank",
+    "0x771910: next new function, historical emission passes; production contract work explicitly required"
+  ],
+  "t2592_exclusion": {
+    "commit": "f68da6bc",
+    "scope": "math shim IDs, cached dispatch and reentry; neither selected guest body is replaced",
+    "evidence": "metadata/tasks/T2592/proof.json; preservation.json; sw_libc_shims.receipt.json"
+  },
+  "reuse": {
+    "T2548": {
+      "commit": "8f987b1f",
+      "production_recipe": [
+        "python tests/t2548/prepare.py --out V:/masseffect/me1-sw2/out/t2548-c-emitter/NEW-DIRECTORY",
+        "python tests/t2548/test_contracts.py V:/masseffect/me1-sw2/out/t2548-c-emitter/NEW-DIRECTORY"
+      ],
+      "qemu_existing": [
+        "OFF 24576 cases",
+        "ON 24576 cases;317/317 instructions",
+        "OFF 24576 cases",
+        "production ON 24576 cases"
+      ],
+      "reachability": "317/317 instructions, 64/64 original outputs; unchanged leaf hash and historical C hash verified"
+    },
+    "T2572": {
+      "commit": "b7809518",
+      "scope": "CALL target, guest push/continuation, per-activation CTX832, SIMD/FP state and existing F4 dispatch; do not reconstruct"
+    },
+    "T2581": {
+      "commit": "b2f9dbf7",
+      "scope": "complete direct C-C tree plus indirect/fallback/reentrant path; 2368 cases and 109/109 instructions; reuse bridge/adapter only when adding call-bearing functions"
+    },
+    "T2597": {
+      "commit": "f8e50742",
+      "scope": "immutable same-layout OFF/ON composition, selector-only delta and typed entry/target counters; no performance acceptance",
+      "measured_summary": {
+        "off": {
+          "submitflip_s": {
+            "n": 8,
+            "mean": 26.85774169317875,
+            "sd": 0.4090367205694174,
+            "min": 26.28861010432314,
+            "max": 27.298972238341502,
+            "cv_percent": 1.5229751080423244,
+            "median": 26.937374308059,
+            "mad": 0.35401589832794045
+          },
+          "main_cpu_ms_frame": {
+            "n": 8,
+            "mean": 24.749720322062224,
+            "sd": 0.19535870990717827,
+            "min": 24.37086902777778,
+            "max": 25.006435719384616,
+            "cv_percent": 0.7893370404393335,
+            "median": 24.77004322811029,
+            "mad": 0.10630579156288711
+          },
+          "main_cpu_percent": {
+            "median": 66.7262175389117,
+            "mean": 66.46867330787546,
+            "sd": 0.8786165715191725,
+            "min": 65.32258976255565,
+            "max": 67.37569840845212,
+            "mad": 0.6150013281223039
+          }
+        },
+        "on": {
+          "submitflip_s": {
+            "n": 8,
+            "mean": 26.880582202892377,
+            "sd": 0.48360459931454447,
+            "min": 26.084207584770173,
+            "max": 27.389516503691866,
+            "cv_percent": 1.7990852864135813,
+            "median": 27.042023953516267,
+            "mad": 0.16522611856468927
+          },
+          "main_cpu_ms_frame": {
+            "n": 8,
+            "mean": 24.799525677234065,
+            "sd": 0.17436242637168387,
+            "min": 24.57474118832732,
+            "max": 25.05721264041514,
+            "cv_percent": 0.7030877470844065,
+            "median": 24.79507290312958,
+            "mad": 0.13015811889181172
+          },
+          "main_cpu_percent": {
+            "median": 67.02419466949321,
+            "mean": 66.65837005267949,
+            "sd": 1.0120347085685941,
+            "min": 64.9733969208672,
+            "max": 67.66161291257835,
+            "mad": 0.49360764762341347
+          }
+        },
+        "paired_flip_delta_percent": [
+          2.498336788525002,
+          2.345241516348584,
+          0.8229530769667592,
+          -0.7977345185493534,
+          -2.2094469274433925,
+          2.967598855709963,
+          -1.029765270268157,
+          -3.740754069598251
+        ],
+        "delta_submitflip_percent": 0.08504255486019296,
+        "paired_flip_delta_median_percent": 0.012609279208702917,
+        "paired_flip_delta_mad_percent": 2.2773442218959885,
+        "median_main_cpu_delta_percent": 0.10104816850253773
+      }
+    }
+  },
+  "new_function_work": {
+    "entry": "0x771910",
+    "production_missing_opcodes": [
+      "AND",
+      "CDQE",
+      "CMOVNE",
+      "DEC",
+      "OR",
+      "SHR"
+    ],
+    "existing_contract_rejections": [
+      {
+        "pc": "0x771938",
+        "reason": "unsupported shift flag lowering"
+      },
+      {
+        "pc": "0x771998",
+        "reason": "unsupported shift flag lowering"
+      },
+      {
+        "pc": "0x7719d9",
+        "reason": "unsupported shift flag lowering"
+      },
+      {
+        "pc": "0x771a38",
+        "reason": "unsupported shift flag lowering"
+      }
+    ],
+    "shift_contract": "Four immediate SHR by 32 sites use lsr/ubfx/orr/cmn/rmif without variable-count cbz guard. Keep existing rejection until this exact F4 lowering is covered. No barrier or arithmetic semantics inferred from historical C.",
+    "fixtures_required": [
+      "Both RDI+0x28 and RDI+0x58 paths; EDX zero/nonzero; null roots and +0x48 pointer",
+      "Zero buckets; inline +0x138 and external +0x140 buckets; -1 sentinel",
+      "Collision chains: low-key mismatch, high-key mismatch, hit, miss; multiple +0x68 nodes; finite chains",
+      "Both RETs and every instruction/CFG edge; all 16 NZCV and 4 PF/AF inputs; unaligned mapped data",
+      "Compare entire guest memory, CTX832/GPR/RIP/RSP/SIMD32/NZCV/PF/AF/FPCR/FPSR against preserved F4 ARM; coverage ON and production OFF"
+    ],
+    "command_after_emission": "Reuse tests/t2548/build.py for leaf and tests/t2581/build.py/assembly.py for call-bearing ABI; pin all sources and regenerated artifacts before compiling."
+  },
+  "measured_vs_inferred": {
+    "measured": "T2544 sampled these native F4 bodies on main TID32385, cpu-clock:u 99Hz, 9290 samples, lost0, 185s; no callchain inclusive attribution.",
+    "inferred": "The 107 self samples expose 1.151776% of that sampled thread CPU (1.080808s weighted period). This is an ideal eliminated-self-work ceiling, not predicted acceleration; call/dispatch costs cannot be assigned without callchains.",
+    "not_executed": "Neither new selected C body was run in Thor in T2685. T2548 equivalence was QEMU only. T2597 Thor reached the child; parent and call paths were not exercised in that workload. No physical Switch inference."
+  },
+  "deferred_hot_functions": {
+    "reason": "Require broader SIMD/atomic/flag coverage; not silently accepted by recovered production adapter",
+    "examples": [
+      "0x135cb60: 255 samples, 2.744887%; includes LOCK/MFENCE/SIMD and many calls",
+      "0xf76190: 198 samples, 2.131324%; broader opcode/flag coverage required",
+      "0xfa3970: 189 samples, 2.034446%; broader opcode/flag coverage required"
+    ],
+    "rule": "Do not count call-shim/math/indirect-wrapper samples as guest self time or sum them into the selected ceiling."
+  },
+  "dependencies": {
+    "integration_base": "c10bce48d59f86ac452f26674e99c6188a6d1173",
+    "emitter_branch": "f8e50742 is not assumed integrated; retrieve the pinned T2548/T2581/T2597 paths before production work, without merging T2592."
+  }
+}
