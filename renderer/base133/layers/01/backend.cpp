@@ -1,6 +1,7 @@
 #include "t2004_owned_submit.h"
 #include "t2538_indirect_owner.h"
 #include "t2567_submit_measure.h"
+#include "t2595_flip_completion.h"
 #include "blackbox116.h"
 #include "candidate115.h"
 #include "t1285_snapshot.h"
@@ -705,15 +706,26 @@ extern "C" int lift_vc_submit_gfx(const LiftVcSpan* dcbs,uint32_t nd,const LiftV
  return lift_vc_submit_gfx_capture(dcbs,nd,ccbs,nc,T2004::CaptureCopy,T2004::ReleaseCopy,nullptr);
 }
 #ifndef T8B_SUBMIT_TEST
-extern "C" int lift_vc_present(uint32_t index,uint64_t flip_arg){
+extern "C" int lift_vc_present_flip(uint32_t index,uint64_t flip_arg,const LiftVcFlip* flip,LiftVcFlipDone done){
+ std::shared_ptr<T2595::FlipCompletion> completion;
+ try{completion=std::make_shared<T2595::FlipCompletion>(flip,done);}
+ catch(const std::bad_alloc&){if(done){const LiftVcFlip rejected=flip?*flip:LiftVcFlip{};done(&rejected,0,0,0);}return -ENOMEM;}
  ApiLock lock(api_mutex);
  try{
   require(context && context->work,"backend absent");context->work->Check();
-  require(index<context->buffers.size() && context->buffers[index].has_value(),"unregistered present index");
+  require((flip && flip->index==-1) || (index<context->buffers.size() && context->buffers[index].has_value()),"unregistered present index");
+  require(!done || (flip && uint32_t(flip->index)==index && uint64_t(flip->arg)==flip_arg),"flip descriptor mismatch");
  auto* ptr=context.get();
  const auto submit_counts=T2567::Presented();const auto submit_ns=T8::Profile::Now();
- ptr->work->Post([ptr,index,flip_arg,submit_counts,submit_ns]{try{auto& c=*ptr;require(!c.faulted,"backend faulted");apply_invalidations(c);require(index<c.buffers.size() && c.buffers[index].has_value(),"unregistered present index");c.wait_pending();c.gpu->WaitGpuIdle();
-  output_buffer(c,index,"present",true);
+ ptr->work->Post([ptr,index,flip_arg,submit_counts,submit_ns,completion]{try{auto& c=*ptr;require(!c.faulted,"backend faulted");apply_invalidations(c);
+  const bool blank=completion->done && completion->flip.index==-1;
+  require(blank || (index<c.buffers.size() && c.buffers[index].has_value()),"unregistered present index");
+  // Read after preceding FIFO Enqueue calls assigned their tickets. This waits
+  // only on vc-api; CP/priority GPU callbacks remain free to make progress.
+  completion->ticket=c.pending.LastTicket();const auto wait_begin=T8::Profile::Now();
+  c.wait_pending();c.gpu->WaitGpuIdle();
+  if(!blank)output_buffer(c,index,"present",true);
+  completion->wait_ns=T8::Profile::Now()-wait_begin;
   VideoCore::DirtyScanner::Counters dc{};
   run_on_gpu(c,[&]{auto& scanner=c.rasterizer->GetDirtyScanner();dc=scanner.TakeFlipCounters();scanner.AdvanceFrame();
    PublishHudPass();
@@ -763,11 +775,15 @@ extern "C" int lift_vc_present(uint32_t index,uint64_t flip_arg){
    T8::Profile::finish.exchange(0),api_fail.exchange(0),api_wait.exchange(0),
    dc.bytes_hashed,dc.invalidations,dc.gen_skips,dc.t8_scan_unmapped,dc.t8_never_gpu_modified,dc.t8_upload_unscanned});
    c.cache_boundary=true;
+   completion->Complete(true);
  }catch(const std::exception& error){ptr->faulted=true;T8::Profile::snapshots.Error("present",error.what());throw;}
  });
  return 0;
  }catch(const std::exception& error){T8::Profile::snapshots.Error("present",error.what());return -EIO;}
 
+}
+extern "C" int lift_vc_present(uint32_t index,uint64_t flip_arg){
+ return lift_vc_present_flip(index,flip_arg,nullptr,nullptr);
 }
 extern "C" void lift_vc_note_fast_invalidation(void){ ++T400::fast; }
 extern "C" void lift_vc_invalidate_memory(uint64_t address,size_t size){
