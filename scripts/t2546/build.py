@@ -5,11 +5,12 @@ R=Path(__file__).resolve().parents[2];O=Path('/mnt/v/masseffect/me1-sw2/out/t254
 B=Path('/tmp/me1-build/t2546');B.mkdir(parents=True,exist_ok=True)
 old=json.loads(Path('/mnt/v/masseffect/me1-sw2/out/t2536/full-build.json').read_text())
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
-commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=R,text=True).strip()
+git=['git','--git-dir=/mnt/v/masseffect/me1-sw2/.git/worktrees/t2521-capture','--work-tree='+str(R)]
+commit=subprocess.check_output(git+['rev-parse','HEAD'],cwd=R,text=True).strip()
 sources=['renderer/replay/me1_replay.cpp','renderer/replay/frame_v2_reader.h','runtime/switch/source/lift_frame_v2.h','runtime/switch/source/lift_videocore_bridge.c','runtime/switch/source/lift_videocore_bridge.h']
 identity={}
 for src in sources:
- blob=subprocess.check_output(['git','show',commit+':'+src],cwd=R)
+ blob=subprocess.check_output(git+['show',commit+':'+src],cwd=R)
  identity[src]=dict(file=sha(R/src),blob=hashlib.sha256(blob).hexdigest())
  assert identity[src]['file']==identity[src]['blob'],src
 rows=[]
