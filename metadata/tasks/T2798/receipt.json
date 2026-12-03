@@ -1,0 +1,197 @@
+{
+  "task": "T2798",
+  "utc": "2026-12-03T23:09:45.561321+00:00",
+  "source_commit": "39084382ebf87db55d941b2d379ae55a6aa4e1c3",
+  "repository": "V:/masseffect/me1-sw2",
+  "accepted_base": "1322890a6d28708e1c55879b2825b3227c39711c",
+  "base_coherence": [
+    {
+      "path": "renderer/base133/layers/01/buffer_cache.cpp",
+      "pre_delta_equal_accepted": true
+    },
+    {
+      "path": "renderer/base133/layers/01/texture_cache.cpp",
+      "pre_delta_equal_accepted": true
+    },
+    {
+      "path": "renderer/base133/layers/01/tile_manager.cpp",
+      "pre_delta_equal_accepted": true
+    },
+    {
+      "path": "renderer/base133/layers/10/vk_scheduler.cpp",
+      "pre_delta_equal_accepted": true
+    }
+  ],
+  "objects": [
+    {
+      "member": "src__video_core__renderer_vulkan__vk_scheduler.cpp.o",
+      "matched_sources_headers": 51,
+      "object_sha256": "84ed9f8623632aaac70d9a3acc2c342ea4ad039ec50e64d22e09f64cd3dd094a"
+    },
+    {
+      "member": "src__video_core__buffer_cache__buffer_cache.cpp.o",
+      "matched_sources_headers": 36,
+      "object_sha256": "3776231fa1c3f8d96dc977611e050595d19731cf3632486a6289464c64d8dd7f"
+    },
+    {
+      "member": "src__video_core__texture_cache__texture_cache.cpp.o",
+      "matched_sources_headers": 35,
+      "object_sha256": "5c147dc96aea5f2bf267074b0b5d9bc01ac1a48a62b244da2291298eeb7d9d00"
+    },
+    {
+      "member": "src__video_core__texture_cache__tile_manager.cpp.o",
+      "matched_sources_headers": 9,
+      "object_sha256": "c0802af8fd5bf5450a1191f9d1db64e01390d48f64e7b8e3ec341b727f8fb90f"
+    }
+  ],
+  "tests": {
+    "task": "T2798",
+    "tests": [
+      {
+        "case": "plain",
+        "status": "PASS",
+        "command": [
+          "g++",
+          "-std=c++20",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-I/tmp/me1-build/t2798/source/renderer/base133/layers/01",
+          "/tmp/me1-build/t2798/source/scripts/t2798/test.cpp",
+          "-o",
+          "/tmp/me1-build/t2798/plain"
+        ]
+      },
+      {
+        "case": "asan-ubsan",
+        "status": "PASS",
+        "command": [
+          "g++",
+          "-std=c++20",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-I/tmp/me1-build/t2798/source/renderer/base133/layers/01",
+          "-fsanitize=address,undefined",
+          "-fno-omit-frame-pointer",
+          "/tmp/me1-build/t2798/source/scripts/t2798/test.cpp",
+          "-o",
+          "/tmp/me1-build/t2798/asan-ubsan"
+        ]
+      }
+    ]
+  },
+  "limits": [
+    "Physical driver timestamps unaccredited: morning Vulkan timestamp probe decides use.",
+    "Pure ring tests and compilation do not validate actual GPU timestamps.",
+    "ALL_COMMANDS intervals can include previous outstanding GPU work; not additive or exclusive GPU costs.",
+    "Measures concrete buffer copies in buffer_cache, explicit texture_cache transfer calls, DetileImage dispatch. Does not cover Image::Upload internals, all Image::CopyImage paths, inverse TileImage, renderer draws or total GPU.",
+    "Existing shutdown join covers pending operation tickets; no new steady-state CPU waits, submits or query WAIT flag.",
+    "T2796 artifact/path unavailable during task; reused existing scheduler collection semantics, recommendation-specific review pending."
+  ],
+  "nro": false,
+  "physical": false,
+  "driver_timestamp_support": "UNACCREDITED",
+  "recipe": "out/t2798/recipe.json",
+  "space": {
+    "C_free": 255661051904,
+    "V_free": 168839872512
+  },
+  "artifacts": [
+    {
+      "path": "out/t2798/objects.json",
+      "sha256": "cce57003c5092e54149ad73c29d04873200765de6b3cdc0a2de5d87bd750d974",
+      "bytes": 2840
+    },
+    {
+      "path": "out/t2798/recipe.json",
+      "sha256": "5fd6327bbcd8c22d44a151c29a0eb0c3a2cc764906428c153502d45098eca9a4",
+      "bytes": 41274
+    },
+    {
+      "path": "out/t2798/src__video_core__buffer_cache__buffer_cache.cpp.o",
+      "sha256": "3776231fa1c3f8d96dc977611e050595d19731cf3632486a6289464c64d8dd7f",
+      "bytes": 1622232
+    },
+    {
+      "path": "out/t2798/src__video_core__buffer_cache__buffer_cache.cpp.o.dependencies.json",
+      "sha256": "448eb2e4e6feb36f9ec9b3bbfecfd95d57b8add73ee6324ccd1cfe6b81d70309",
+      "bytes": 219575
+    },
+    {
+      "path": "out/t2798/src__video_core__buffer_cache__buffer_cache.cpp.o.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "out/t2798/src__video_core__buffer_cache__buffer_cache.cpp.o.receipt.json",
+      "sha256": "cab417d8053624dc620dbde82ff1174b8cf2dcd3e29a919c44debfb653ed45dd",
+      "bytes": 165860
+    },
+    {
+      "path": "out/t2798/src__video_core__renderer_vulkan__vk_scheduler.cpp.o",
+      "sha256": "84ed9f8623632aaac70d9a3acc2c342ea4ad039ec50e64d22e09f64cd3dd094a",
+      "bytes": 1454560
+    },
+    {
+      "path": "out/t2798/src__video_core__renderer_vulkan__vk_scheduler.cpp.o.dependencies.json",
+      "sha256": "cd2ff23a9c56935f7acfc6706647efcd364b8ad933e5a8003f9bf7da39297ba7",
+      "bytes": 102187
+    },
+    {
+      "path": "out/t2798/src__video_core__renderer_vulkan__vk_scheduler.cpp.o.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "out/t2798/src__video_core__renderer_vulkan__vk_scheduler.cpp.o.receipt.json",
+      "sha256": "f2add132b8fb26cb55c40331cef4a4512d094211e35ff951914211ad82be93f1",
+      "bytes": 100541
+    },
+    {
+      "path": "out/t2798/src__video_core__texture_cache__texture_cache.cpp.o",
+      "sha256": "5c147dc96aea5f2bf267074b0b5d9bc01ac1a48a62b244da2291298eeb7d9d00",
+      "bytes": 683912
+    },
+    {
+      "path": "out/t2798/src__video_core__texture_cache__texture_cache.cpp.o.dependencies.json",
+      "sha256": "d4051b4a4568dbc57583a101da6a6b457cc926b1cc5b0932e4020671565d855f",
+      "bytes": 203905
+    },
+    {
+      "path": "out/t2798/src__video_core__texture_cache__texture_cache.cpp.o.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "out/t2798/src__video_core__texture_cache__texture_cache.cpp.o.receipt.json",
+      "sha256": "5965d96899ac1261d329bb0a32049e2306d5ab87c130894d1daa9aefa0d87abe",
+      "bytes": 155305
+    },
+    {
+      "path": "out/t2798/src__video_core__texture_cache__tile_manager.cpp.o",
+      "sha256": "c0802af8fd5bf5450a1191f9d1db64e01390d48f64e7b8e3ec341b727f8fb90f",
+      "bytes": 1358872
+    },
+    {
+      "path": "out/t2798/src__video_core__texture_cache__tile_manager.cpp.o.dependencies.json",
+      "sha256": "d35280a790d2ff40e3ebb8b39bddf3c8632461e8398b6fd8575638abd0cebb4c",
+      "bytes": 76318
+    },
+    {
+      "path": "out/t2798/src__video_core__texture_cache__tile_manager.cpp.o.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "out/t2798/src__video_core__texture_cache__tile_manager.cpp.o.receipt.json",
+      "sha256": "453468e6139de16258b566c21b33ba1145e0185078ec9d50cefaf7337b946512",
+      "bytes": 62077
+    },
+    {
+      "path": "out/t2798/tests.json",
+      "sha256": "61c7a324c920ddde989cec4388e5375f0acf4037a725893f7347459ab3c5c85b",
+      "bytes": 844
+    }
+  ]
+}
