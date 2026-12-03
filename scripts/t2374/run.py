@@ -9,7 +9,10 @@ def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
 def run(cmd,log,timeout=120):
     start=time.monotonic()
     with log.open("w") as f:
-        try: rc=subprocess.run(cmd,cwd=ROOT,stdout=f,stderr=subprocess.STDOUT,timeout=timeout).returncode
+        try:
+            proc=subprocess.run(cmd,cwd=ROOT,capture_output=True,timeout=timeout)
+            rc=proc.returncode
+            f.write(proc.stdout.decode(errors="replace")+"\nSTDERR:\n"+proc.stderr.decode(errors="replace"))
         except subprocess.TimeoutExpired: rc=124
     return dict(command=cmd,returncode=rc,seconds=time.monotonic()-start,log=str(log),sha256=sha(log))
 case=sys.argv[1] if len(sys.argv)>1 else "publish"
