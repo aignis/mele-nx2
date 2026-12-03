@@ -1,0 +1,552 @@
+{
+  "task": "T2390",
+  "build_commit": "7a498530741f0e4083790c4beee0f83d6f5a655c",
+  "rows": [
+    {
+      "name": "code_154.o",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_154/final.s",
+      "source_sha256": "c02ce109213dc079653aec69ebd94ea2e763c39981d5d01800eac1f544728db4",
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_154/code_154.o",
+      "object_sha256": "52baf32548fe040d12f201c0a4e4a7279872197d296ae2f7d649430483bcf22e",
+      "compile_receipt": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_154/compile.json",
+      "compile_receipt_sha256": "5a7e2375a5d5433957a2cdd256c70cafadb8042850ad936f471fa381eb0a1a12"
+    },
+    {
+      "name": "code_160.o",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_160/final.s",
+      "source_sha256": "0bf3220a1a7472950bd52454f518dce413a5394de0a71e8745769d2847138168",
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_160/code_160.o",
+      "object_sha256": "075fd214214036095b72d407bcd3298ed79bc6ff4949ae0d631b456fb7b7cc2a",
+      "compile_receipt": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_160/compile.json",
+      "compile_receipt_sha256": "321b1ba3cbd7cc6bb79de26baa8a7d56c52c7a19f1f4862b3554293c21271e74"
+    },
+    {
+      "name": "code_161.o",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_161/final.s",
+      "source_sha256": "fc8d2835e14aa6b92f396ca46d10af4472a4d497f916f78cbea9ab0dc100b8a7",
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_161/code_161.o",
+      "object_sha256": "69d9b0c51330c36805a3146075d6eee911ef010f2f2a3c35af881d460a881104",
+      "compile_receipt": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_161/compile.json",
+      "compile_receipt_sha256": "2de6002f195a76d649ade8e3590a90d2406ac41de91767982ee097a473819c92"
+    },
+    {
+      "name": "code_164.o",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_164/final.s",
+      "source_sha256": "dd31ae73124bbe08ba4b03892869223bb0b82245a5e537f847270974f8347ea5",
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_164/code_164.o",
+      "object_sha256": "291d49ecb510b73c28d62f4fd20539659e864952931e3863d399c6547347ce7f",
+      "compile_receipt": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_164/compile.json",
+      "compile_receipt_sha256": "cebe9471b10e1bfe236d90c1856efbb94219b399a6069ce0694efe68082cbc8d"
+    },
+    {
+      "name": "code_166.o",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_166/final.s",
+      "source_sha256": "2c7eb941cd9155038396ee3f6f28aa9b0f0b242b0c4ab417392ce334dd2173d1",
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_166/code_166.o",
+      "object_sha256": "df70bb3aec7ee80b3c3a47e4cfbceac486321540e0cbfad376b8802c1160f176",
+      "compile_receipt": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_166/compile.json",
+      "compile_receipt_sha256": "43e0b880bfa2c98880ebd3f6f3296dda991a66b6a0ff069abe23807cbec41d89"
+    },
+    {
+      "name": "code_170.o",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_170/final.s",
+      "source_sha256": "4329d378a691a9c53a8e7d175f5b0808c0220c7b6599aab0ffdb1e3ee6ebbd04",
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_170/code_170.o",
+      "object_sha256": "daf39f7c58e6e3fb8215f442aec51d32b629a17f539a71fa06baa07a169c1ea9",
+      "compile_receipt": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_170/compile.json",
+      "compile_receipt_sha256": "ea6d0a928f5c875b7dca9ad8c256b1e2705ca359a48ea50807faada8162dbab8"
+    },
+    {
+      "name": "code_173.o",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_173/final.s",
+      "source_sha256": "f273e8411ccd467b1cf7969f654a5e53dc12e0cb1b4d627865ee60fc316fb001",
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_173/code_173.o",
+      "object_sha256": "c6ad2227904504611ebfdbb0c507ee4d8afeb4df03c4e1a9154b135770323dd3",
+      "compile_receipt": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_173/compile.json",
+      "compile_receipt_sha256": "cf61101af74b08991451b7426ed3b2e28c8b1fa15fbd2b9b430e5013aa455af8"
+    },
+    {
+      "name": "code_174.o",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_174/final.s",
+      "source_sha256": "3e8ed52bbf040700168531108d52244d43f70245dacdea07fc61e7608106d93e",
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_174/code_174.o",
+      "object_sha256": "6dcd9b99c075a931f04a78bcf72d9f4a83a7085fe60d409ed23c55b4eed0c56f",
+      "compile_receipt": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_174/compile.json",
+      "compile_receipt_sha256": "16af25ae00604b9c85f4aec5b1e75efa22a9a7579bba80b67d34611a0e918684"
+    },
+    {
+      "name": "code_175.o",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_175/final.s",
+      "source_sha256": "87e5629ad042d0b79e3a996ae6db1e5affd666315267b0965cf3b0f128ac7306",
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_175/code_175.o",
+      "object_sha256": "a82807471a6f92e95eb8b9e1284502bef57b6a52b0a10090dec89d1edf3551df",
+      "compile_receipt": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_175/compile.json",
+      "compile_receipt_sha256": "2d1083dc1fc6e49f74caa0be6c7453a262a486d7499b27a8233738ac59d08192"
+    },
+    {
+      "name": "code_176.o",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_176/final.s",
+      "source_sha256": "64a503d54d322450f8769ec3cd5c07456579e937c6707b048dc2622a4d028a78",
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_176/code_176.o",
+      "object_sha256": "e29d61d79ecf2496c8666d1795a5cd3ccc0fa850a4cb03f3c7b558c0fe97a874",
+      "compile_receipt": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_176/compile.json",
+      "compile_receipt_sha256": "3a57199f5543189af82f2cfd81285912485957dbe2e672bb651900ab9015f70c"
+    },
+    {
+      "name": "code_177.o",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_177/final.s",
+      "source_sha256": "5040c3c0425b4c2d82a6da8103390f0918f9bfd31e3a0b6566044c172142a94c",
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_177/code_177.o",
+      "object_sha256": "a134dff11cb8d051cdc5f0040967a4c78503bbc1ae90bf3fbf4355d0b9af9ae1",
+      "compile_receipt": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_177/compile.json",
+      "compile_receipt_sha256": "b393647b3c49e54bb115ce7368d66dd99f382bb7c1dea97df741e0f0a83193cb"
+    },
+    {
+      "name": "code_194.o",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_194/final.s",
+      "source_sha256": "84cab0c5544918cae3a23fb4553e374f134f947d1fbae5739fc33fa7d5f2f053",
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_194/code_194.o",
+      "object_sha256": "d6071a2ac559c32df4337b0160579d36696610128e3ba8a8304cdfda1b66c0d5",
+      "compile_receipt": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_194/compile.json",
+      "compile_receipt_sha256": "b02d946fe347cb94ba48ebc61423e7c2821db21e35b775b0daa44f1e777688f5"
+    },
+    {
+      "name": "code_195.o",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_195/final.s",
+      "source_sha256": "b5884e36c39e39c5d716b5efd22fcdd41adb9205ffee562b6f17b4d83f0ac8b2",
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_195/code_195.o",
+      "object_sha256": "1daaa3a7a4de6ec35a1b678dbbe3aa1f2c1965b046bbf6663f0aeb9d20bad1e6",
+      "compile_receipt": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_195/compile.json",
+      "compile_receipt_sha256": "b3ac2a3ddc5c18396166d1064b4099fbe713a924fba97604f8353dfbf7765f1f"
+    },
+    {
+      "name": "code_197.o",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_197/final.s",
+      "source_sha256": "5ea86c43a813b80026861c42474d6d0685dd4babc7f34614a73dbb4ab1b0a8d7",
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_197/code_197.o",
+      "object_sha256": "f5e30386fa57919543b059d7294a6975ae9d7ec7472142942d63983068a354fd",
+      "compile_receipt": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_197/compile.json",
+      "compile_receipt_sha256": "81408f687ae5053bcc7d2e95ab6544fde04f96bdec0ef0736a4ee216531f033c"
+    },
+    {
+      "name": "code_203.o",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_203/final.s",
+      "source_sha256": "70bcc305a1c7c42b4636ab10c1bc8734380e95aa47d03f345b29787f74818f73",
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_203/code_203.o",
+      "object_sha256": "30bd9b5af220f063d294369b3bd08bfba677381931e6aa27fa5b354e7377eeab",
+      "compile_receipt": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_203/compile.json",
+      "compile_receipt_sha256": "92d20024d04ce8c9a275c848468e68166397211dcc7aa5b0b09fd16b26a3d0c3"
+    },
+    {
+      "name": "code_210.o",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_210/final.s",
+      "source_sha256": "cc07bec0807c986606e5c526014e6c08516ac3fb8b2e0960144881bf779d32d3",
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_210/code_210.o",
+      "object_sha256": "05173406805d1c95223be32c1f2cddd81429a712200c40ef11f7b1fc0124ecde",
+      "compile_receipt": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_210/compile.json",
+      "compile_receipt_sha256": "de89b1fd5c47218f44057b672ad52bec8954f4c127493d9804076456f16ffd63"
+    },
+    {
+      "name": "code_214.o",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_214/final.s",
+      "source_sha256": "7ca5b8bd0d53124f19a224636a0ef8d435e48e5f1ff0a78211fa49fda88d93b1",
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_214/code_214.o",
+      "object_sha256": "b93102eeb8df6a7909e537ca7fee001fe3283aa4bfa13039a17f5e7aee357363",
+      "compile_receipt": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_214/compile.json",
+      "compile_receipt_sha256": "c2931679172047f91496337777946983ee3b24058b9458109cb0f7f6dc7698bc"
+    },
+    {
+      "name": "code_215.o",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_215/final.s",
+      "source_sha256": "6a4358fd3c0e631e9b2673e564f52d34eff6c6891300ab4bd86d4ae216a15bad",
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_215/code_215.o",
+      "object_sha256": "04fca96f92ceccf91e8f2339cf9b422548bde089fbf8c11b563ee1bf6dd360e1",
+      "compile_receipt": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_215/compile.json",
+      "compile_receipt_sha256": "ff10eb3ff2137647523cb4a0978d1bb6e9fb754df96093c12c423cf3bf42dc89"
+    },
+    {
+      "name": "code_224.o",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_224/final.s",
+      "source_sha256": "1ce3d650bf795390386776f672fc5909d285e42f3ad006d3a8110f8c2bc21e65",
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_224/code_224.o",
+      "object_sha256": "fce07f32d8caafd3d9a6bfb8e7ce976a65d6713a30f91e24ccbbe95c1bc76416",
+      "compile_receipt": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_224/compile.json",
+      "compile_receipt_sha256": "b4f1a8ce41e8e1c9fda074b9bbb40cfe30d4d67c0ca98627fa1170f6dd24ed42"
+    },
+    {
+      "name": "code_226.o",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_226/final.s",
+      "source_sha256": "9fc9ccf7c40787870692b9d7fd96d022bcbca1a558381c5e9dbc763852aa113f",
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_226/code_226.o",
+      "object_sha256": "a0c83d9998cca8a64fb930bc377d39cabaaafbe9a3709edfe58595ee09e78f89",
+      "compile_receipt": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_226/compile.json",
+      "compile_receipt_sha256": "cefb4484b430e71f2b036e95e3ccadaccbc6c8ebd93654bd005b04f48f3fcc53"
+    },
+    {
+      "name": "code_231.o",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_231/final.s",
+      "source_sha256": "b342bf62b5c6e0ec0d12cac3bfb8448c5b281cd85b60bb4d112db412e968b184",
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_231/code_231.o",
+      "object_sha256": "43b93ed97177d3f3270183683a86fde18fce5e4f81b2a10a1db9b31f2bf79483",
+      "compile_receipt": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_231/compile.json",
+      "compile_receipt_sha256": "1eb3a6bb86eebc3a3edd16e5a66455df21764e0c4582120cd6ccd8d8ed987831"
+    },
+    {
+      "name": "code_236.o",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_236/final.s",
+      "source_sha256": "a7605f19854b6ac91f108e1fe9502adb0b11a287ef1af2e0ddf55da7b6d37737",
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_236/code_236.o",
+      "object_sha256": "953a9e8dfcde1916954e42bcc34ab656e7e0cc2f5949a71b9b73f45ccf38176d",
+      "compile_receipt": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_236/compile.json",
+      "compile_receipt_sha256": "a4124587dfa15ca68ca808314c420324aa111cb8bacdcef837c8530848bb09bf"
+    },
+    {
+      "name": "code_240.o",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_240/final.s",
+      "source_sha256": "f6bf28c60c42bce65e0ffc6edcbd4d8d7a5b9ddf01e31b2fb098fdcb57f5376a",
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_240/code_240.o",
+      "object_sha256": "22d7945dac2186c1ee1ea84e31856a6bfe29e9068f6259d790e0e1638141168c",
+      "compile_receipt": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_240/compile.json",
+      "compile_receipt_sha256": "bb44207e548ae96cc7310d60a3b51501fecc18e3416996558decc30a93e41afe"
+    },
+    {
+      "name": "code_241.o",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_241/final.s",
+      "source_sha256": "e53828b17c7b28d57fe1bd3fac7112deb891d49f2a11f0e8e278415cfa3ccd71",
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_241/code_241.o",
+      "object_sha256": "100328b8e6e5f1eaab094cf996f64642066b64c6df75199e51c2c9ac8f8f78fb",
+      "compile_receipt": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_241/compile.json",
+      "compile_receipt_sha256": "f3d9a54036ec5053c504f32c8d417d88b0456cfeffad996c62bb48427e517cef"
+    },
+    {
+      "name": "code_243.o",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_243/final.s",
+      "source_sha256": "8ed166c2ffca8c8a2275e99725273b930df956635a9ba1ea4dc912ae64a71f15",
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_243/code_243.o",
+      "object_sha256": "c993d88ec9f25f6be2792d3ff18627303065b9f9bc69947bbfbdf3a1b7c1f16a",
+      "compile_receipt": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_243/compile.json",
+      "compile_receipt_sha256": "6d83d5b3e670f1042909303edf9cf53e173a97d7926b5916faea2c63519d09e3"
+    },
+    {
+      "name": "code_244.o",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_244/final.s",
+      "source_sha256": "0eba6903be1ff65db30c84a7c87c6abf25e533fb22f03c212fc2e82be32e0b62",
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_244/code_244.o",
+      "object_sha256": "7ccf52a5e5715bae5b7e71f1562549854183df95b6f4d25d8b7cc4611b3ac7f4",
+      "compile_receipt": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_244/compile.json",
+      "compile_receipt_sha256": "94cdf8330d9e91d4ed03cb310180ff134189e811c5bf059077497c5be9ce88d8"
+    },
+    {
+      "name": "code_257.o",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_257/final.s",
+      "source_sha256": "1834e15561b96a6f8443d2082ac13706973267575becc5ab95b6d9a0e5c7cf65",
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_257/code_257.o",
+      "object_sha256": "905c49bd70abbe01adc1141f755c9264deb05a7a5bdc1cc8bdbf5f21839111f3",
+      "compile_receipt": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_257/compile.json",
+      "compile_receipt_sha256": "490948baa7b365471073a9b931a848fddc3b8c4108e020344a24506305dc0b14"
+    },
+    {
+      "name": "code_258.o",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_258/final.s",
+      "source_sha256": "602df24ec86030a44e567e70703abd9d2105233ebc435756ce2a9f7a838ac766",
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_258/code_258.o",
+      "object_sha256": "d3562b620a50f49f1e8ef6cb56315a76dffc0bf3fdf8885e065e9a659c1008c0",
+      "compile_receipt": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_258/compile.json",
+      "compile_receipt_sha256": "087234e11991c5b1416a3cc03e86db06d3086196a504872c636122a4b74a2abf"
+    },
+    {
+      "name": "code_260.o",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_260/final.s",
+      "source_sha256": "0ed07ff41a7f946b93acd9723b7ad882350a1c1e585725a870ef6d259922af9b",
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_260/code_260.o",
+      "object_sha256": "ad6c2f94d1cc27beb3ac1b3c5af0d627e6536df85b80e82b90f3218c4f50d320",
+      "compile_receipt": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_260/compile.json",
+      "compile_receipt_sha256": "284ded327b7dd96d10f50403da8512d6180daf62c97f881832e8e844be33eb4d"
+    },
+    {
+      "name": "code_261.o",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_261/final.s",
+      "source_sha256": "03c1d6c899c4829d76c98313e15dee3b90a3447bc85211969a48f9c3bbfd90dc",
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_261/code_261.o",
+      "object_sha256": "5ea40a0e081e68cb46c3d3e5d34bffb4e17bf3a63bf61ce102ef6d32f538397f",
+      "compile_receipt": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_261/compile.json",
+      "compile_receipt_sha256": "b835d17b9de66bf8e997ee8b40982af81fccc25d54810737a735ade6db48b841"
+    },
+    {
+      "name": "code_262.o",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_262/final.s",
+      "source_sha256": "3d785cee81ce8a09f23d88b42afef29959d4d223020ee2da51adb4c10810d2bc",
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_262/code_262.o",
+      "object_sha256": "c482f296f7922594c96b3fc9b7594b82e8645840471c55438ad8275d1d3c0770",
+      "compile_receipt": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_262/compile.json",
+      "compile_receipt_sha256": "5c54e48615bc5fe58a07e9a835771ce0c2d67a3ea603a2ded6bc297674e21c62"
+    },
+    {
+      "name": "code_265.o",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_265/final.s",
+      "source_sha256": "75561131da183aaf632f1b3b768b9ebb363e4feae70b1c6bb3282fd0098b8eb2",
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_265/code_265.o",
+      "object_sha256": "a46058322988287ecb5cc00d667d9835d4e892958831dd93b7871089a5d7754f",
+      "compile_receipt": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_265/compile.json",
+      "compile_receipt_sha256": "009700ceccaf4ef8f8adddf54a29b08e72f8a229c3d3661564b41218072c8191"
+    },
+    {
+      "name": "code_267.o",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_267/final.s",
+      "source_sha256": "fde7fc78100ad818d38c3368d3713ecb84866af8f564183a355cb1ed1d70ff47",
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_267/code_267.o",
+      "object_sha256": "71a59de9a062642b5422a536e5bf93a4d8c6ff2cfedc3368226abf34cc5163b1",
+      "compile_receipt": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_267/compile.json",
+      "compile_receipt_sha256": "2486191f25ec318a3059fa9696a61634bb5d34b7f1506a398f0fcc5c8e824059"
+    },
+    {
+      "name": "code_268.o",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_268/final.s",
+      "source_sha256": "009443a43752467d59a9b63236b4ca3e0dfdfb3ff0fd31b87553719a5a584d5a",
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_268/code_268.o",
+      "object_sha256": "e7c1176b7170c9aef7e1ccbe25ac79a9519148709394c6705a1c95a381e1df93",
+      "compile_receipt": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_268/compile.json",
+      "compile_receipt_sha256": "92daaf5fa166b9cc22eddf7c1f1942e7f169d6b167fb0ce49a249a233e751aec"
+    },
+    {
+      "name": "code_277.o",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_277/final.s",
+      "source_sha256": "9cd5436a747719c66992c75c63241d93bdc931607af7897df1a7dac82a85527e",
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_277/code_277.o",
+      "object_sha256": "9f1f7daae332abdf2417dd01f6598aa69d38b627c1cb30b6550b4df90ae8dc76",
+      "compile_receipt": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_277/compile.json",
+      "compile_receipt_sha256": "288aa18576394590a4b2200bd7aaae85ed0e47b96fedafcf2f7ca7ea8a391a9c"
+    },
+    {
+      "name": "code_278.o",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_278/final.s",
+      "source_sha256": "b43b1272d6f77494014f88dcf3990003fd95ea51dea5768162eb211d832150c9",
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_278/code_278.o",
+      "object_sha256": "ca53e3ac56e46ab36faf08c7b3b99fa5ab97d6abd4865c68b1b70585e07e91d0",
+      "compile_receipt": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_278/compile.json",
+      "compile_receipt_sha256": "0f408059183c35bc51af8cc0eff36354f3ab3faca2916255a5cb72d942490acc"
+    },
+    {
+      "name": "code_294.o",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_294/final.s",
+      "source_sha256": "a91360a6a92641733bdb46f00e151dbb766ce840a5ea82a5f94b31d424d95ec3",
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_294/code_294.o",
+      "object_sha256": "e7b6fb9f1a6e66786b72982a0de505772b49e5beae3e0ad20db90501affaf212",
+      "compile_receipt": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_294/compile.json",
+      "compile_receipt_sha256": "ca247d23fdcbd80f18ce22dee1069598f48b96bc964fe5879d52845db9b991e9"
+    },
+    {
+      "name": "code_296.o",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_296/final.s",
+      "source_sha256": "5428318583cf7840c382c1d43cf279665fc718b6fa7e27cdf4eaa1c820914dc9",
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_296/code_296.o",
+      "object_sha256": "ca8e4c9ba0296ccc0735f6a26b217b75d982c6363e22be7b1348c013af89dcc3",
+      "compile_receipt": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_296/compile.json",
+      "compile_receipt_sha256": "7e5aec7daae47cc77f7d5ed62f06f0fba76e860003643d71eec357b4fce5ffd5"
+    },
+    {
+      "name": "code_299.o",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_299/final.s",
+      "source_sha256": "c8a1c6aa96acb57a2b8368f6fd2cba9d54ddaa2ac3e3d727236004585b542939",
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_299/code_299.o",
+      "object_sha256": "85ca7fdb3cc36f81a58c48ee23306602787d3004fe21f1ee8fcbbdc0048ba7a3",
+      "compile_receipt": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_299/compile.json",
+      "compile_receipt_sha256": "f0a906b2c1b7868dbb9f6f5b90e205ca203aeabefa3546f40ed398d53a122d8e"
+    },
+    {
+      "name": "code_305.o",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_305/final.s",
+      "source_sha256": "5ab3c4ca7926e5b9bb75857f36b4b6df047bdff13ce11bf22f677c45ff8afe6c",
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_305/code_305.o",
+      "object_sha256": "68af682f84352e9e6ed01c3306690b6c5b7f055005835231a34f752ceb618c8a",
+      "compile_receipt": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_305/compile.json",
+      "compile_receipt_sha256": "709347511752b8354ead2c122305e7b1e1d28e2218e19e2ecc73b579c17fc053"
+    },
+    {
+      "name": "code_322.o",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_322/final.s",
+      "source_sha256": "fb2437d497b0966d00937981c6d363a1d235c46bd545fd2055b8e7ae0a443072",
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_322/code_322.o",
+      "object_sha256": "70afc60c113355ed8d79bc2982dad887fb0b21f4192b82777b15f6fffa522565",
+      "compile_receipt": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_322/compile.json",
+      "compile_receipt_sha256": "20d836fea451f7bd666bfef743794cb381c5a32ce905469469f373e6b23a1c8e"
+    },
+    {
+      "name": "code_324.o",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_324/final.s",
+      "source_sha256": "a85feda6cd9de3c87dc535ddccc1cf970aab29a5ebde34383add79652edb3033",
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_324/code_324.o",
+      "object_sha256": "dee2bf56e32e6df4042fdb689037dd07369283dd2d2a0d894886ec4e8555f28a",
+      "compile_receipt": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_324/compile.json",
+      "compile_receipt_sha256": "218b997aadab92efbfb85a98b119588b13cc7358f40f25f950c345ccde00d502"
+    },
+    {
+      "name": "code_325.o",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_325/final.s",
+      "source_sha256": "cfc75c4911ef3eb98d51e036c93652c80915dd1c89d5a129facd3a8b49b13a3e",
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_325/code_325.o",
+      "object_sha256": "4f1fe9b2cbc3adc0d009084a475fe8c0878b4665f16f873a04b43f983ac03faa",
+      "compile_receipt": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_325/compile.json",
+      "compile_receipt_sha256": "20b27a4b063812a736878cee679bd8bacdcaa529f4c81dd437f5035d59b03028"
+    },
+    {
+      "name": "code_326.o",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_326/final.s",
+      "source_sha256": "ad929d694ebfdf70a8c039aef285b2d2bdaa46ccbc2b543ee1e9df6b204839a7",
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_326/code_326.o",
+      "object_sha256": "26a37fa34ab770ff3a278e51b1204047681a55cb904727ad61d53c21bfd9e4ea",
+      "compile_receipt": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_326/compile.json",
+      "compile_receipt_sha256": "0cd16703df0dffd567bf0d8f67800ee1d9ab67138356d3536305f0d329bb27d5"
+    },
+    {
+      "name": "code_327.o",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_327/final.s",
+      "source_sha256": "fa5050f43a02f67371e3114de41e8e133619f6d64698b51ec612e8835dd7264b",
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_327/code_327.o",
+      "object_sha256": "7ce2332fd2b8ca6cf206c97c81c83b518fc8ca537782288600bcdb0d49e3639c",
+      "compile_receipt": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_327/compile.json",
+      "compile_receipt_sha256": "7e15d99b6c64cd07f5ce77c4b8bbc6460ee8d2134e997b5c411298f53d0bdc7d"
+    },
+    {
+      "name": "code_329.o",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_329/final.s",
+      "source_sha256": "6eba0bbef92fad13be7310f899c55080cb79843aef9e81e575844430b5c59c95",
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_329/code_329.o",
+      "object_sha256": "9ff033f10c18d1a4277a239f5bf605ea4a509f8777332dd5796804fa934e8cab",
+      "compile_receipt": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_329/compile.json",
+      "compile_receipt_sha256": "1640dd4250b4bf1ca9bcd3acff2c3a0764ffd1fd205916405fde499908de1c0c"
+    },
+    {
+      "name": "code_330.o",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_330/final.s",
+      "source_sha256": "9d3ae6591465ed919a1d98d7b4067a17daa2bcadac7a97b5799feb9dc63a6a56",
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_330/code_330.o",
+      "object_sha256": "257f424752afba878d75efbd7e5569a414e3f9d67c81a7748d937999ffcc3c8c",
+      "compile_receipt": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_330/compile.json",
+      "compile_receipt_sha256": "e8f883d5292b0f321d1261e966f021593870ae418085720c5797883611ae0d03"
+    },
+    {
+      "name": "code_337.o",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_337/final.s",
+      "source_sha256": "00ff8de0c795c460c78c26979ee487d215fa1c27917d2573c6a9b2fe99eea862",
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_337/code_337.o",
+      "object_sha256": "ca1fc6f783d735fe080aebab767c31a35131a71c42a273f06065100f84a3100a",
+      "compile_receipt": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_337/compile.json",
+      "compile_receipt_sha256": "fe71e40403d6e97b455077024f4bd29eab4280099fa97bb400bf37a25fef8ce3"
+    },
+    {
+      "name": "code_340.o",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_340/final.s",
+      "source_sha256": "07f0ca43100baf19e1e99c95907a0bbe1472fc8a12a6321d3ca49d8f0590b9b4",
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_340/code_340.o",
+      "object_sha256": "e5829fdabc4593bf70373f5d52b703b91f7225c78a1247f2b66134622634d46b",
+      "compile_receipt": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_340/compile.json",
+      "compile_receipt_sha256": "f6f9c07e930617fcb763d904c429cfcd1ff9c8bb251aae80e317e77b2340e1a8"
+    },
+    {
+      "name": "code_341.o",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_341/final.s",
+      "source_sha256": "14a4c727dcee78032f65fe8775ff8d3bf64adad460b58c7d6d901e00f4b1cd06",
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_341/code_341.o",
+      "object_sha256": "4ace76886a92d727847d84a8418070564730a7bbab74252246df3fe2bb8944f5",
+      "compile_receipt": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_341/compile.json",
+      "compile_receipt_sha256": "b8f0a284e6f9c0f141f3dd9149279ff1da98b22f65867db9bca504d9f667148b"
+    },
+    {
+      "name": "code_356.o",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_356/final.s",
+      "source_sha256": "ea9f8d05f1144167e262a719b9e7c20d6fa92104cd37e5328ed43b4f03d57590",
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_356/code_356.o",
+      "object_sha256": "b3476c4d7fd3344cc01b5321a66444839f4d2768410c251e5b3dbbdce84461bf",
+      "compile_receipt": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_356/compile.json",
+      "compile_receipt_sha256": "3b8fe0a981b9e6f8fd996cf608275d7a7a27edf442cb3db96a09f77eaac71467"
+    },
+    {
+      "name": "code_357.o",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_357/final.s",
+      "source_sha256": "6907c5b4e38002421874483446355a8a6b6c6f498efda2f6cebad6bb499e57df",
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_357/code_357.o",
+      "object_sha256": "1f3bc5e42f93089c8e34a9d9af635679664888aec097ff34fcd46bc410c1620d",
+      "compile_receipt": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_357/compile.json",
+      "compile_receipt_sha256": "96bca8153ba605012ae2ce0539b74b7fa951ee2f661bd6b7878ee44edf43d49c"
+    },
+    {
+      "name": "code_358.o",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_358/final.s",
+      "source_sha256": "b074cb326ae2028d4ad431d601d99f3270d6a191e7ead3d6640d758fa7a3f243",
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_358/code_358.o",
+      "object_sha256": "0cd316882f10e9a299623df61abc101a16e5639283094e40774134c87d8320e4",
+      "compile_receipt": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_358/compile.json",
+      "compile_receipt_sha256": "af9837a9967843c67a1dc89a7e1b468250315f4623a76c4c878a488bba47492a"
+    },
+    {
+      "name": "code_368.o",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_368/final.s",
+      "source_sha256": "2cb6b38e13da16430cd6015818c9c7eb8e24c299e93b6ac4670e972d813925fd",
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_368/code_368.o",
+      "object_sha256": "365fc7b538f667d25d9ece693511ddebd7c2231844950a73abb8de02a88e3d1a",
+      "compile_receipt": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_368/compile.json",
+      "compile_receipt_sha256": "3368ac28eb25f51ae87f4d1e7f15a4c8485e1df8aeb3fbbdb5f18bf75efe4a47"
+    },
+    {
+      "name": "code_372.o",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_372/final.s",
+      "source_sha256": "c92d4aedfd7d1dfdda61e6aca90d7e9299b328e96355695f28a33dbd3d990f00",
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_372/code_372.o",
+      "object_sha256": "030e556b4f879ebd8e6d105ed090e1d2d1ec84573bfecf0ca27851067d7ea626",
+      "compile_receipt": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_372/compile.json",
+      "compile_receipt_sha256": "4bf099eca1c725f1451731deafe0e471e1ef11ceb594191656054450e6d573a4"
+    },
+    {
+      "name": "code_417.o",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_417/final.s",
+      "source_sha256": "3d80d8d5ec19e06212129ae6a63fa4f3eb0fe744c99196326472db1201f65a40",
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_417/code_417.o",
+      "object_sha256": "e43ecef9b56a4ab7235f2e1350ec4dc2973f1721149b5d1cbde3ad1cd8df22ac",
+      "compile_receipt": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_417/compile.json",
+      "compile_receipt_sha256": "1b74f4c15d451e8c2514a4ec32475a5dff9d10530e2b3694165eb209b7850d51"
+    },
+    {
+      "name": "code_446.o",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_446/final.s",
+      "source_sha256": "92d21b2a75466d5c443bb8a9f28dd64a1e6469f02b4e93b5b88d6a91f76fb08b",
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_446/code_446.o",
+      "object_sha256": "370564c4ef9d45fbdca8b0d7a4f18bae22b42dacad7ddf7094e9df7389ba169a",
+      "compile_receipt": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_446/compile.json",
+      "compile_receipt_sha256": "63036dd2a239aa31f5d989a80041157a6ecac89e3612a98a7425af05ba652c61"
+    },
+    {
+      "name": "code_451.o",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_451/final.s",
+      "source_sha256": "5efdc69f10a756c1a484683a1fcaa3d967089010eb14238a5aa06df6670c7b3c",
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_451/code_451.o",
+      "object_sha256": "eed1f9f8884bfc2552038b28bc4d96d06c91fc831e6e60fac3792f5513f6508f",
+      "compile_receipt": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_451/compile.json",
+      "compile_receipt_sha256": "8aa4cd27e9906de4d976af905c0bf941fce543019900818a66fdfe3757ac78b4"
+    },
+    {
+      "name": "code_453.o",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_453/final.s",
+      "source_sha256": "75311087fc391ad1f52982d880093e7255f283cd046ee80b5d5fe6d132dd66b3",
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_453/code_453.o",
+      "object_sha256": "996aebdc27df6c5b6d55e5352b64afedf8e411765f05fb015123bd55d803f4b0",
+      "compile_receipt": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_453/compile.json",
+      "compile_receipt_sha256": "172f6cd900c369f0a29101a629d56e5f2f486b02e28fc04d5a0a61a219209136"
+    },
+    {
+      "name": "code_454.o",
+      "source": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_454/final.s",
+      "source_sha256": "911e2522401f3920f8cc9380c4112ba7e171758d0c23947e09142f05ed420fa6",
+      "object": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_454/code_454.o",
+      "object_sha256": "4a6b47a87f38b643e24556d56f839ce386c5804bd42239ff72478ebf6f972f13",
+      "compile_receipt": "/mnt/v/masseffect/me1-sw2/out/t2390-ring-objects/code_454/compile.json",
+      "compile_receipt_sha256": "ab1a93ec2c4945ea7cbf868dcd10ab8eadf3399eef2c2114413f0d1004f1164c"
+    }
+  ],
+  "artifact_hashes": {
+    "replacement-recipe.json": "539d22358f405133381999a96a8a61857da220cc411fdbcc23ec385f463109c2",
+    "candidate-corpus.json": "796fcc619600cd68227e74c6132c2852d10802f7254ca5e9d23c9a7a87750523",
+    "corpus.rsp": "1588bc7e5fbda9d2e62f0216632b383b11b27db0bc2829aed18e87e8aa05ede4",
+    "qemu/bank.json": "6442e2e51a3ae11c8f81012452ba12d6059d80dc09f1168ac80464727335843c"
+  }
+}
