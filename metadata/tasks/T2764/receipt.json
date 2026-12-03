@@ -1,0 +1,564 @@
+{
+  "task": "T2764",
+  "utc": "2026-12-03T22:06:49.441338+00:00",
+  "base": "90b1dd19",
+  "object_source_commit": "cfaca00ba08c6cfa315fbcbfbd914a2473ca9c26",
+  "test_source_commit": "66fa29d2da3cbcdaa54d634dcfb68da822d7b65f",
+  "production_unchanged_since_object_compilation": true,
+  "objects": [
+    {
+      "path": "out/t2764/lift_overlay.o",
+      "sha256": "bb751f0da6ae82f373d7e5f6ea8df21bc55cf64d00f30460a58e19a17b1c5edd",
+      "receipt_sha256": "f522dfa2c6a67d2bf20eb5fa34815370b2fe0f1605074714d55955abb15bf4b7",
+      "elf_machine": "AArch64",
+      "compiler_warnings_emitted": 0
+    },
+    {
+      "path": "out/t2764/r0v3_capture.o",
+      "sha256": "77e7eada4978ef02f767acc79cb6a59a8c76d9e022b7e0d8bda7737b5b715c90",
+      "receipt_sha256": "1d23a142df1f46f55d92d6567a33fb6c770090cd9ec6f216a1fb579448d05b08",
+      "elf_machine": "AArch64",
+      "compiler_warnings_emitted": 0
+    }
+  ],
+  "tests": {
+    "task": "T2764",
+    "tests": [
+      {
+        "mode": "plain",
+        "scenario": 0,
+        "status": "PASS"
+      },
+      {
+        "mode": "plain",
+        "scenario": 1,
+        "status": "PASS"
+      },
+      {
+        "mode": "plain",
+        "scenario": 2,
+        "status": "PASS"
+      },
+      {
+        "mode": "plain",
+        "scenario": 3,
+        "status": "PASS"
+      },
+      {
+        "mode": "plain",
+        "scenario": 4,
+        "status": "PASS"
+      },
+      {
+        "mode": "plain",
+        "scenario": 5,
+        "status": "PASS"
+      },
+      {
+        "mode": "plain",
+        "scenario": 6,
+        "status": "PASS"
+      },
+      {
+        "mode": "plain",
+        "scenario": 7,
+        "status": "PASS"
+      },
+      {
+        "mode": "plain",
+        "scenario": 8,
+        "status": "PASS"
+      },
+      {
+        "mode": "plain",
+        "scenario": 9,
+        "status": "PASS"
+      },
+      {
+        "mode": "plain",
+        "scenario": 10,
+        "status": "PASS"
+      },
+      {
+        "mode": "plain",
+        "scenario": 11,
+        "status": "PASS"
+      },
+      {
+        "mode": "plain",
+        "scenario": 12,
+        "status": "PASS"
+      },
+      {
+        "mode": "plain",
+        "scenario": 13,
+        "status": "PASS"
+      },
+      {
+        "mode": "plain",
+        "scenario": 14,
+        "status": "PASS"
+      },
+      {
+        "mode": "asan-ubsan",
+        "scenario": 0,
+        "status": "PASS"
+      },
+      {
+        "mode": "asan-ubsan",
+        "scenario": 1,
+        "status": "PASS"
+      },
+      {
+        "mode": "asan-ubsan",
+        "scenario": 2,
+        "status": "PASS"
+      },
+      {
+        "mode": "asan-ubsan",
+        "scenario": 3,
+        "status": "PASS"
+      },
+      {
+        "mode": "asan-ubsan",
+        "scenario": 4,
+        "status": "PASS"
+      },
+      {
+        "mode": "asan-ubsan",
+        "scenario": 5,
+        "status": "PASS"
+      },
+      {
+        "mode": "asan-ubsan",
+        "scenario": 6,
+        "status": "PASS"
+      },
+      {
+        "mode": "asan-ubsan",
+        "scenario": 7,
+        "status": "PASS"
+      },
+      {
+        "mode": "asan-ubsan",
+        "scenario": 8,
+        "status": "PASS"
+      },
+      {
+        "mode": "asan-ubsan",
+        "scenario": 9,
+        "status": "PASS"
+      },
+      {
+        "mode": "asan-ubsan",
+        "scenario": 10,
+        "status": "PASS"
+      },
+      {
+        "mode": "asan-ubsan",
+        "scenario": 11,
+        "status": "PASS"
+      },
+      {
+        "mode": "asan-ubsan",
+        "scenario": 12,
+        "status": "PASS"
+      },
+      {
+        "mode": "asan-ubsan",
+        "scenario": 13,
+        "status": "PASS"
+      },
+      {
+        "mode": "asan-ubsan",
+        "scenario": 14,
+        "status": "PASS"
+      },
+      {
+        "mode": "host",
+        "scenario": "actual_wrapper_present",
+        "status": "PASS"
+      },
+      {
+        "mode": "host",
+        "scenario": "actual_wrapper_absent",
+        "status": "PASS"
+      }
+    ],
+    "scope": "Directed status/durability injection; no Owners reproduction or physical UI proof"
+  },
+  "reader_check": [
+    {
+      "file": "plain-0.partial",
+      "accepted_diagnostic_prefix": true,
+      "scope": "CP_DIAGNOSTIC_ONLY_NO_VULKAN_REPLAY"
+    },
+    {
+      "file": "asan-ubsan-0.partial",
+      "accepted_diagnostic_prefix": true,
+      "scope": "CP_DIAGNOSTIC_ONLY_NO_VULKAN_REPLAY"
+    }
+  ],
+  "recipe": "out/t2764/recipe.json",
+  "reproduce": [
+    "wsl -d Ubuntu -- mkdir -p /tmp/me1-build",
+    "wsl -d Ubuntu -- python3 /mnt/v/masseffect/me1-sw2/out/t2764/test.py /mnt/v/masseffect/me1-sw2/out/t2764/source /mnt/v/masseffect/me1-sw2/out/t2764"
+  ],
+  "review_addressed": "out/t2760/review.json: visible selfcheck blocker; T2771 confirms separate C stub with weak declaration in HUD, no LTO and warnings as errors.",
+  "behavior": [
+    "Startup OFF reason and malformed config/error are visible and stderr logged; active and draining are distinct.",
+    "fail() adds atomic status publication only; no SD, allocation, mutex or waits added to CP.",
+    "Complete indicates only frame3 CP diagnostic prefix, after END written, counters match and fflush/fsync/fclose succeed.",
+    "Error/result persists through repeated status reads, stop, hidden HUD and closed menu.",
+    "Explicit later A on existing Marcar tramo row acknowledges only once worker settled. Active/draining cannot be acknowledged.",
+    "No new interface or calibration source dependency: HUD boundary ported independently from T2763."
+  ],
+  "limitations": [
+    "Directed fixtures, not Owners reproduction or Vulkan replay.",
+    "No physical display check and no NRO composition. E2 must compose and check final ELF/NRO.",
+    "Existing T2736 renderer objects/header inherited by exact identity, not recompiled by this task. Hook header checked against ed998905 blob by build script.",
+    "A syntactically valid file after injected fsync/close failure is deliberately displayed as ERROR because durability was not accredited."
+  ],
+  "artifacts": [
+    {
+      "path": "asan-ubsan-0.log",
+      "sha256": "bfee25dc84a42bb2f129011e61884ea47f7665288b7babb67cd06b194a2c0dac",
+      "bytes": 168
+    },
+    {
+      "path": "asan-ubsan-0.partial",
+      "sha256": "1c0479e42aa7e0975aa94d34e8b1c8f19119303d98ff6a61495ef2f9f675d851",
+      "bytes": 896
+    },
+    {
+      "path": "asan-ubsan-1.log",
+      "sha256": "9b7d9795c55b03e1dbd7a33c47ee01a132a4fca38d2fb3535eff4e0210aea659",
+      "bytes": 152
+    },
+    {
+      "path": "asan-ubsan-1.partial",
+      "sha256": "2c579cb542c312de093cc29ec11aa95a55bb88cca4683cf19b0477e1a5462820",
+      "bytes": 128
+    },
+    {
+      "path": "asan-ubsan-10.log",
+      "sha256": "4ab8797071657418003a1c439e66df700352e8dfb54d697188144196388c699d",
+      "bytes": 161
+    },
+    {
+      "path": "asan-ubsan-10.partial",
+      "sha256": "7b59b9ac5453b39fd033f5743b22165fcdba207f44c6e200c78baf030eff69d4",
+      "bytes": 416
+    },
+    {
+      "path": "asan-ubsan-11.log",
+      "sha256": "2aa2efcd2f60cf498d97434b632035ab0ca26a37e874ad352d901795fae2d240",
+      "bytes": 170
+    },
+    {
+      "path": "asan-ubsan-11.partial",
+      "sha256": "1b24b80b22e2fab398689c7719c4946b55b8aa6f373a4ee5869059f1437483ff",
+      "bytes": 416
+    },
+    {
+      "path": "asan-ubsan-12.log",
+      "sha256": "39a7c4832e51a60f6461f0299ed3275296bfbc2dbde3a4911e9e8fdbb7e15bbd",
+      "bytes": 52
+    },
+    {
+      "path": "asan-ubsan-13.log",
+      "sha256": "26f405cbda40ddd5468565ecc0887758227edd3cdd62b60829a928f0e1782e00",
+      "bytes": 53
+    },
+    {
+      "path": "asan-ubsan-14.log",
+      "sha256": "4679493e5aa8ac584672ca5200a8e883f6dc5e1b27f13d53d90c7fd0152fd83b",
+      "bytes": 29
+    },
+    {
+      "path": "asan-ubsan-2.log",
+      "sha256": "cf5e3bb1e710ea4f70e4610dca68bd9bbf28b2d4b49d5040e46d2d456694b346",
+      "bytes": 152
+    },
+    {
+      "path": "asan-ubsan-2.partial",
+      "sha256": "1c0479e42aa7e0975aa94d34e8b1c8f19119303d98ff6a61495ef2f9f675d851",
+      "bytes": 896
+    },
+    {
+      "path": "asan-ubsan-3.log",
+      "sha256": "404b90b764ab82418cc8b94538ba8d1843dba88cb9307d92c2dc218b1853c3fe",
+      "bytes": 152
+    },
+    {
+      "path": "asan-ubsan-3.partial",
+      "sha256": "1c0479e42aa7e0975aa94d34e8b1c8f19119303d98ff6a61495ef2f9f675d851",
+      "bytes": 896
+    },
+    {
+      "path": "asan-ubsan-4.log",
+      "sha256": "559927017d87e10d05ba530a6c3e854de841bfd59675b223daf2bc2573c26e8b",
+      "bytes": 156
+    },
+    {
+      "path": "asan-ubsan-4.partial",
+      "sha256": "a33dcdcd0460a458fe4d45c443f9dbf2275ecab45be3b3df6f313cbb4800345e",
+      "bytes": 736
+    },
+    {
+      "path": "asan-ubsan-5.log",
+      "sha256": "ab470363e58cb2d7c3c98b9c6bf1cadd74a2eb24d0db628558d07a390d368597",
+      "bytes": 159
+    },
+    {
+      "path": "asan-ubsan-5.partial",
+      "sha256": "43c431c90d4b5e29331dfc5b860fcb8f58dfb02feff97968885d240ea25cbc27",
+      "bytes": 416
+    },
+    {
+      "path": "asan-ubsan-6.log",
+      "sha256": "1cea625577f6af7ab3a3dd298da2cbfcdf207acf1caf63945af30786e3bfc06c",
+      "bytes": 166
+    },
+    {
+      "path": "asan-ubsan-6.partial",
+      "sha256": "72ecbf5e16b550d243a30879def580d6975c2d2b96b438abfa2fbe8399f2993a",
+      "bytes": 416
+    },
+    {
+      "path": "asan-ubsan-7.log",
+      "sha256": "8098dd64e5a875b3db7381c621e31545610ef35aa1a5a09ef2b80fdd1a5ac017",
+      "bytes": 165
+    },
+    {
+      "path": "asan-ubsan-7.partial",
+      "sha256": "4814dd87a2850126a1e754bee6f20d5d84b61cbf087385ec0e26699ed85796d1",
+      "bytes": 8343808
+    },
+    {
+      "path": "asan-ubsan-8.log",
+      "sha256": "4c1b0f6d64fc0bfb7f65cb3b208980dc9ad73a60accdd4797ad0d2e76a08d369",
+      "bytes": 165
+    },
+    {
+      "path": "asan-ubsan-8.partial",
+      "sha256": "a8900c4b033af750e4172e3e45af20d4f6523269993700272919e1c9a9842252",
+      "bytes": 416
+    },
+    {
+      "path": "asan-ubsan-9.log",
+      "sha256": "b719fd696c958e2eba34a8563a504f852adfde20424d0650b19cd8bc8eb4e512",
+      "bytes": 160
+    },
+    {
+      "path": "asan-ubsan-9.partial",
+      "sha256": "e16a5f06fc183bad91e0069b57a1d9c444a092fbf9e5e769b97d1aa037b4c49e",
+      "bytes": 416
+    },
+    {
+      "path": "asan-ubsan-compile.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "build.py",
+      "sha256": "1e88ccd446acda0b60e5edfd1ef180da028dfcaddbc436c5b473d0c53099ee05",
+      "bytes": 2684
+    },
+    {
+      "path": "lift_overlay.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "lift_overlay.o",
+      "sha256": "bb751f0da6ae82f373d7e5f6ea8df21bc55cf64d00f30460a58e19a17b1c5edd",
+      "bytes": 145552
+    },
+    {
+      "path": "lift_overlay.receipt.json",
+      "sha256": "f522dfa2c6a67d2bf20eb5fa34815370b2fe0f1605074714d55955abb15bf4b7",
+      "bytes": 17113
+    },
+    {
+      "path": "plain-0.log",
+      "sha256": "8d27ebd8a45af4eb155a0ad9b0c0e38cc0c8d344325be241a01f4905f19f5cdf",
+      "bytes": 163
+    },
+    {
+      "path": "plain-0.partial",
+      "sha256": "1c0479e42aa7e0975aa94d34e8b1c8f19119303d98ff6a61495ef2f9f675d851",
+      "bytes": 896
+    },
+    {
+      "path": "plain-1.log",
+      "sha256": "b5c43f8adf071cc1784ff1799fb0866dce40cc16938e534a912a598c01515ec7",
+      "bytes": 147
+    },
+    {
+      "path": "plain-1.partial",
+      "sha256": "2c579cb542c312de093cc29ec11aa95a55bb88cca4683cf19b0477e1a5462820",
+      "bytes": 128
+    },
+    {
+      "path": "plain-10.log",
+      "sha256": "b642b5cdc7098b9ababa68d1b4e02e13ce9941d1c70aaf10f2927679f5fca3f4",
+      "bytes": 156
+    },
+    {
+      "path": "plain-10.partial",
+      "sha256": "7b59b9ac5453b39fd033f5743b22165fcdba207f44c6e200c78baf030eff69d4",
+      "bytes": 416
+    },
+    {
+      "path": "plain-11.log",
+      "sha256": "22f8a78b165cf3c2a28c186cb549fb712b9347b26c113832a16d6a5cb0bff5eb",
+      "bytes": 165
+    },
+    {
+      "path": "plain-11.partial",
+      "sha256": "1b24b80b22e2fab398689c7719c4946b55b8aa6f373a4ee5869059f1437483ff",
+      "bytes": 416
+    },
+    {
+      "path": "plain-12.log",
+      "sha256": "39a7c4832e51a60f6461f0299ed3275296bfbc2dbde3a4911e9e8fdbb7e15bbd",
+      "bytes": 52
+    },
+    {
+      "path": "plain-13.log",
+      "sha256": "26f405cbda40ddd5468565ecc0887758227edd3cdd62b60829a928f0e1782e00",
+      "bytes": 53
+    },
+    {
+      "path": "plain-14.log",
+      "sha256": "4679493e5aa8ac584672ca5200a8e883f6dc5e1b27f13d53d90c7fd0152fd83b",
+      "bytes": 29
+    },
+    {
+      "path": "plain-2.log",
+      "sha256": "69ea704b4b36a25c0286c4d9786c331788f94f004efaf430ad8ebe09d3b37b16",
+      "bytes": 147
+    },
+    {
+      "path": "plain-2.partial",
+      "sha256": "1c0479e42aa7e0975aa94d34e8b1c8f19119303d98ff6a61495ef2f9f675d851",
+      "bytes": 896
+    },
+    {
+      "path": "plain-3.log",
+      "sha256": "ecd03c8860e9083322b48a7669049443c739ed61323e2912685c21ee763e0229",
+      "bytes": 147
+    },
+    {
+      "path": "plain-3.partial",
+      "sha256": "1c0479e42aa7e0975aa94d34e8b1c8f19119303d98ff6a61495ef2f9f675d851",
+      "bytes": 896
+    },
+    {
+      "path": "plain-4.log",
+      "sha256": "78556e8b81c97acebd4279514ba98a925f8d1b5f11b4ecedf1a1a7c6bce2f898",
+      "bytes": 151
+    },
+    {
+      "path": "plain-4.partial",
+      "sha256": "a33dcdcd0460a458fe4d45c443f9dbf2275ecab45be3b3df6f313cbb4800345e",
+      "bytes": 736
+    },
+    {
+      "path": "plain-5.log",
+      "sha256": "1f0d7fe48172707a554f090c2417eb5798a73655dec83dc6130e4760179dc186",
+      "bytes": 154
+    },
+    {
+      "path": "plain-5.partial",
+      "sha256": "43c431c90d4b5e29331dfc5b860fcb8f58dfb02feff97968885d240ea25cbc27",
+      "bytes": 416
+    },
+    {
+      "path": "plain-6.log",
+      "sha256": "eecfe32b95d08b9f1a7b8445ce47d0183e575336e3651a78c06ffb04e2694fac",
+      "bytes": 161
+    },
+    {
+      "path": "plain-6.partial",
+      "sha256": "72ecbf5e16b550d243a30879def580d6975c2d2b96b438abfa2fbe8399f2993a",
+      "bytes": 416
+    },
+    {
+      "path": "plain-7.log",
+      "sha256": "944fb123835c6557963e33a6c14d4b2ad5015ae749c546bceb648560038d3d08",
+      "bytes": 160
+    },
+    {
+      "path": "plain-7.partial",
+      "sha256": "4814dd87a2850126a1e754bee6f20d5d84b61cbf087385ec0e26699ed85796d1",
+      "bytes": 8343808
+    },
+    {
+      "path": "plain-8.log",
+      "sha256": "9a7e0ff4054ff8e04eadb491dd340e4e07a5bcabebe74aef5be2e08d187d930f",
+      "bytes": 160
+    },
+    {
+      "path": "plain-8.partial",
+      "sha256": "a8900c4b033af750e4172e3e45af20d4f6523269993700272919e1c9a9842252",
+      "bytes": 416
+    },
+    {
+      "path": "plain-9.log",
+      "sha256": "03f561c87dd85329a41fbdea7bcbfca8b930f7776bde4a06268be79a8cc66674",
+      "bytes": 155
+    },
+    {
+      "path": "plain-9.partial",
+      "sha256": "e16a5f06fc183bad91e0069b57a1d9c444a092fbf9e5e769b97d1aa037b4c49e",
+      "bytes": 416
+    },
+    {
+      "path": "plain-compile.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "r0v3_capture.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "r0v3_capture.o",
+      "sha256": "77e7eada4978ef02f767acc79cb6a59a8c76d9e022b7e0d8bda7737b5b715c90",
+      "bytes": 428872
+    },
+    {
+      "path": "r0v3_capture.receipt.json",
+      "sha256": "1d23a142df1f46f55d92d6567a33fb6c770090cd9ec6f216a1fb579448d05b08",
+      "bytes": 3339
+    },
+    {
+      "path": "reader-check.json",
+      "sha256": "579fa663a64bb319e30a02debcc60ef0e7ae4f23f8968e94561c77eaef626524",
+      "bytes": 282
+    },
+    {
+      "path": "recipe.json",
+      "sha256": "79f0028a47f3e560044475b2b35d4f995435503c6cdfc48fc92ee2d556397dd0",
+      "bytes": 847
+    },
+    {
+      "path": "test.py",
+      "sha256": "b7e227a2907b77c9eca6e839ba0efc76646df3ffd3d90872afe6e2bb94568a9f",
+      "bytes": 3205
+    },
+    {
+      "path": "tests.json",
+      "sha256": "25cce52a2d6a49763dafbdbebe74c00786f04daa109ce4b73364374c837ce32b",
+      "bytes": 2823
+    }
+  ],
+  "space": {
+    "C_free": 255904432128,
+    "V_free": 170157146112
+  },
+  "integration": "Apply own delta only; replace T2760 lift_overlay.o and directly linked r0v3_capture.o. Preserve all 187 renderer archive members. Never substitute calibration T2763 overlay in this CP NRO."
+}
