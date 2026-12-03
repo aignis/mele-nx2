@@ -1,0 +1,3825 @@
+{
+  "task": "T2667",
+  "status": "ANALYZED_KEEP_T2592_PENDING",
+  "utc": "2026-12-03T18:24:33.897051+00:00",
+  "recipe": {
+    "path": "V:\\masseffect\\me1-sw2\\out\\t2667\\analyze.py",
+    "sha256": "b83ad4ba8a8b464a9490bde06232a369746ba9dfab9c789651bb1d68462241cb",
+    "command": "python V:/masseffect/me1-sw2/out/t2667/analyze.py"
+  },
+  "sessions": [
+    {
+      "label": "t2592",
+      "build": "6d00ead4a844989a73ea90b9cd00a6d9",
+      "run": "d7b310c37c09dc173d6f82fa10951351",
+      "telemetry": "V:\\masseffect\\me1-sw2\\out\\t2657\\collection\\f4-v1-t2592\\6d00ead4a844989a73ea90b9cd00a6d9\\d7b310c37c09dc173d6f82fa10951351\\t8-telemetry.log",
+      "sha256": "02c36576638060192909ee41e8ce5b081c5fb2323bdcef970e134f538e8390ac",
+      "manifest_sha256": "3a758135613e8b565910c9a7bae17b8c0ff88b676a016683068ee969f08c049f",
+      "windows": [
+        {
+          "start_seq": 2,
+          "end_seq": 3,
+          "start_tick": 181138716,
+          "end_tick": 181143960,
+          "seconds": 5.244,
+          "frames": 149,
+          "main_cpu_ms_frame": 19.651006711409394,
+          "cp_cpu_ms_frame": 1.4093959731543624,
+          "pending_cpu_ms_frame": 0.7516778523489933,
+          "frame_elapsed_ms": 35.31874362416107,
+          "cp_profile_elapsed_ms": 1.4149343355704698,
+          "gpu_timestamp_ns_per_frame": 2892933.5838926174,
+          "gpu_timestamp_ms_per_frame": 2.8929335838926176,
+          "sampler_frames_s": 28.413424866514113,
+          "submits_per_frame": 7.053691275167785,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_valid": true,
+          "main_interval_cpu_ms": 2928,
+          "cp_interval_cpu_ms": 210,
+          "row_game_ms_cumulative": 33.864237,
+          "row_cp_ms_cumulative": 1.454962,
+          "row_gpu_ms_cumulative": 2.924337
+        },
+        {
+          "start_seq": 3,
+          "end_seq": 4,
+          "start_tick": 181143960,
+          "end_tick": 181149187,
+          "seconds": 5.227,
+          "frames": 151,
+          "main_cpu_ms_frame": 30.205298013245034,
+          "cp_cpu_ms_frame": 1.403973509933775,
+          "pending_cpu_ms_frame": 0.7417218543046358,
+          "frame_elapsed_ms": 34.54618553642384,
+          "cp_profile_elapsed_ms": 1.41051740397351,
+          "gpu_timestamp_ns_per_frame": 2900129.059602649,
+          "gpu_timestamp_ms_per_frame": 2.9001290596026488,
+          "sampler_frames_s": 28.88846374593457,
+          "submits_per_frame": 7.046357615894039,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_valid": true,
+          "main_interval_cpu_ms": 4561,
+          "cp_interval_cpu_ms": 212,
+          "row_game_ms_cumulative": 33.556075,
+          "row_cp_ms_cumulative": 1.436163,
+          "row_gpu_ms_cumulative": 2.914098
+        },
+        {
+          "start_seq": 4,
+          "end_seq": 5,
+          "start_tick": 181149187,
+          "end_tick": 181154404,
+          "seconds": 5.217,
+          "frames": 146,
+          "main_cpu_ms_frame": 27.773972602739725,
+          "cp_cpu_ms_frame": 1.404109589041096,
+          "pending_cpu_ms_frame": 0.726027397260274,
+          "frame_elapsed_ms": 35.8147544109589,
+          "cp_profile_elapsed_ms": 1.4074165479452057,
+          "gpu_timestamp_ns_per_frame": 2904747.835616438,
+          "gpu_timestamp_ms_per_frame": 2.9047478356164382,
+          "sampler_frames_s": 27.985432240751393,
+          "submits_per_frame": 7.061643835616438,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_valid": true,
+          "main_interval_cpu_ms": 4055,
+          "cp_interval_cpu_ms": 205,
+          "row_game_ms_cumulative": 33.803161,
+          "row_cp_ms_cumulative": 1.427819,
+          "row_gpu_ms_cumulative": 2.911384
+        },
+        {
+          "start_seq": 5,
+          "end_seq": 6,
+          "start_tick": 181154404,
+          "end_tick": 181159640,
+          "seconds": 5.236,
+          "frames": 150,
+          "main_cpu_ms_frame": 28.52,
+          "cp_cpu_ms_frame": 1.4866666666666666,
+          "pending_cpu_ms_frame": 0.8066666666666666,
+          "frame_elapsed_ms": 34.89832746666667,
+          "cp_profile_elapsed_ms": 1.4896145066666666,
+          "gpu_timestamp_ns_per_frame": 2917890.3466666667,
+          "gpu_timestamp_ms_per_frame": 2.917890346666667,
+          "sampler_frames_s": 28.647822765469826,
+          "submits_per_frame": 7.06,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_valid": true,
+          "main_interval_cpu_ms": 4278,
+          "cp_interval_cpu_ms": 223,
+          "row_game_ms_cumulative": 33.712553,
+          "row_cp_ms_cumulative": 1.442014,
+          "row_gpu_ms_cumulative": 2.912878
+        },
+        {
+          "start_seq": 6,
+          "end_seq": 7,
+          "start_tick": 181159640,
+          "end_tick": 181165285,
+          "seconds": 5.645,
+          "frames": 63,
+          "main_cpu_ms_frame": 7.365079365079365,
+          "cp_cpu_ms_frame": 8.428571428571429,
+          "pending_cpu_ms_frame": 0.9206349206349206,
+          "frame_elapsed_ms": 89.65515936507936,
+          "cp_profile_elapsed_ms": 8.431350857142856,
+          "gpu_timestamp_ns_per_frame": 12926571.682539683,
+          "gpu_timestamp_ms_per_frame": 12.926571682539683,
+          "sampler_frames_s": 11.160318866253322,
+          "submits_per_frame": 8.031746031746032,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_valid": true,
+          "main_interval_cpu_ms": 464,
+          "cp_interval_cpu_ms": 531,
+          "row_game_ms_cumulative": 37.893012,
+          "row_cp_ms_cumulative": 2.056998,
+          "row_gpu_ms_cumulative": 3.793972
+        },
+        {
+          "start_seq": 7,
+          "end_seq": 8,
+          "start_tick": 181165285,
+          "end_tick": 181170694,
+          "seconds": 5.409,
+          "frames": 133,
+          "main_cpu_ms_frame": 10.699248120300751,
+          "cp_cpu_ms_frame": 8.263157894736842,
+          "pending_cpu_ms_frame": 0.41353383458646614,
+          "frame_elapsed_ms": 40.55756679699248,
+          "cp_profile_elapsed_ms": 8.249777804511277,
+          "gpu_timestamp_ns_per_frame": 40482639.63909774,
+          "gpu_timestamp_ms_per_frame": 40.48263963909774,
+          "sampler_frames_s": 24.588648548715106,
+          "submits_per_frame": 11.015037593984962,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_valid": true,
+          "main_interval_cpu_ms": 1423,
+          "cp_interval_cpu_ms": 1099,
+          "row_game_ms_cumulative": 37.01806,
+          "row_cp_ms_cumulative": 3.027127,
+          "row_gpu_ms_cumulative": 9.541431
+        },
+        {
+          "start_seq": 8,
+          "end_seq": 9,
+          "start_tick": 181170694,
+          "end_tick": 181175957,
+          "seconds": 5.263,
+          "frames": 130,
+          "main_cpu_ms_frame": 10.676923076923076,
+          "cp_cpu_ms_frame": 7.969230769230769,
+          "pending_cpu_ms_frame": 0.4307692307692308,
+          "frame_elapsed_ms": 40.456412307692304,
+          "cp_profile_elapsed_ms": 7.9673245538461535,
+          "gpu_timestamp_ns_per_frame": 39337168.984615386,
+          "gpu_timestamp_ms_per_frame": 39.33716898461539,
+          "sampler_frames_s": 24.700741022230666,
+          "submits_per_frame": 11.007692307692308,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_valid": true,
+          "main_interval_cpu_ms": 1388,
+          "cp_interval_cpu_ms": 1036,
+          "row_game_ms_cumulative": 36.416664,
+          "row_cp_ms_cumulative": 3.683129,
+          "row_gpu_ms_cumulative": 13.497964
+        },
+        {
+          "start_seq": 9,
+          "end_seq": 10,
+          "start_tick": 181175957,
+          "end_tick": 181181303,
+          "seconds": 5.346,
+          "frames": 159,
+          "main_cpu_ms_frame": 14.276729559748428,
+          "cp_cpu_ms_frame": 7.037735849056604,
+          "pending_cpu_ms_frame": 0.3836477987421384,
+          "frame_elapsed_ms": 33.71095124528302,
+          "cp_profile_elapsed_ms": 7.059616,
+          "gpu_timestamp_ns_per_frame": 28705459.72327044,
+          "gpu_timestamp_ms_per_frame": 28.70545972327044,
+          "sampler_frames_s": 29.74186307519641,
+          "submits_per_frame": 10.320754716981131,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_valid": true,
+          "main_interval_cpu_ms": 2270,
+          "cp_interval_cpu_ms": 1119,
+          "row_game_ms_cumulative": 35.052264,
+          "row_cp_ms_cumulative": 4.154887,
+          "row_gpu_ms_cumulative": 15.622737
+        },
+        {
+          "start_seq": 10,
+          "end_seq": 11,
+          "start_tick": 181181303,
+          "end_tick": 181186567,
+          "seconds": 5.264,
+          "frames": 177,
+          "main_cpu_ms_frame": 12.40677966101695,
+          "cp_cpu_ms_frame": 6.19774011299435,
+          "pending_cpu_ms_frame": 0.3728813559322034,
+          "frame_elapsed_ms": 29.73155615819209,
+          "cp_profile_elapsed_ms": 6.203014870056497,
+          "gpu_timestamp_ns_per_frame": 25237793.988700565,
+          "gpu_timestamp_ms_per_frame": 25.237793988700567,
+          "sampler_frames_s": 33.62462006079027,
+          "submits_per_frame": 9.745762711864407,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_valid": true,
+          "main_interval_cpu_ms": 2196,
+          "cp_interval_cpu_ms": 1097,
+          "row_game_ms_cumulative": 33.501162,
+          "row_cp_ms_cumulative": 4.430567,
+          "row_gpu_ms_cumulative": 16.916931
+        },
+        {
+          "start_seq": 11,
+          "end_seq": 12,
+          "start_tick": 181186567,
+          "end_tick": 181191887,
+          "seconds": 5.32,
+          "frames": 157,
+          "main_cpu_ms_frame": 28.1656050955414,
+          "cp_cpu_ms_frame": 1.7070063694267517,
+          "pending_cpu_ms_frame": 0.8089171974522293,
+          "frame_elapsed_ms": 33.86676402547771,
+          "cp_profile_elapsed_ms": 1.7106040254777068,
+          "gpu_timestamp_ns_per_frame": 2819679.592356688,
+          "gpu_timestamp_ms_per_frame": 2.819679592356688,
+          "sampler_frames_s": 29.51127819548872,
+          "submits_per_frame": 7.006369426751593,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_valid": true,
+          "main_interval_cpu_ms": 4422,
+          "cp_interval_cpu_ms": 268,
+          "row_game_ms_cumulative": 33.357707,
+          "row_cp_ms_cumulative": 4.140462,
+          "row_gpu_ms_cumulative": 15.413352
+        },
+        {
+          "start_seq": 12,
+          "end_seq": 13,
+          "start_tick": 181191887,
+          "end_tick": 181197155,
+          "seconds": 5.268,
+          "frames": 144,
+          "main_cpu_ms_frame": 8.3125,
+          "cp_cpu_ms_frame": 1.9236111111111112,
+          "pending_cpu_ms_frame": 0.7916666666666666,
+          "frame_elapsed_ms": 36.41220488888889,
+          "cp_profile_elapsed_ms": 1.9242302222222223,
+          "gpu_timestamp_ns_per_frame": 2978835.111111111,
+          "gpu_timestamp_ms_per_frame": 2.978835111111111,
+          "sampler_frames_s": 27.33485193621868,
+          "submits_per_frame": 7.097222222222222,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_valid": true,
+          "main_interval_cpu_ms": 1197,
+          "cp_interval_cpu_ms": 277,
+          "row_game_ms_cumulative": 33.458424,
+          "row_cp_ms_cumulative": 3.942976,
+          "row_gpu_ms_cumulative": 14.305326
+        },
+        {
+          "start_seq": 13,
+          "end_seq": 14,
+          "start_tick": 181197155,
+          "end_tick": 181202573,
+          "seconds": 5.418,
+          "frames": 129,
+          "main_cpu_ms_frame": 2.387596899224806,
+          "cp_cpu_ms_frame": 2.612403100775194,
+          "pending_cpu_ms_frame": 0.8372093023255814,
+          "frame_elapsed_ms": 33.37251770542636,
+          "cp_profile_elapsed_ms": 1.9577133643410853,
+          "gpu_timestamp_ns_per_frame": 2989537.984496124,
+          "gpu_timestamp_ms_per_frame": 2.989537984496124,
+          "sampler_frames_s": 23.80952380952381,
+          "submits_per_frame": 7.015503875968992,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_valid": true,
+          "main_interval_cpu_ms": 308,
+          "cp_interval_cpu_ms": 337,
+          "row_game_ms_cumulative": 33.307349,
+          "row_cp_ms_cumulative": 3.796215,
+          "row_gpu_ms_cumulative": 13.4688
+        },
+        {
+          "start_seq": 15,
+          "end_seq": 16,
+          "start_tick": 181208414,
+          "end_tick": 181214277,
+          "seconds": 5.863,
+          "frames": 11,
+          "main_cpu_ms_frame": 99.0,
+          "cp_cpu_ms_frame": 102.9090909090909,
+          "pending_cpu_ms_frame": 7.545454545454546,
+          "frame_elapsed_ms": 1166.8956247272727,
+          "cp_profile_elapsed_ms": 164.8563432727273,
+          "gpu_timestamp_ns_per_frame": 57152221.09090909,
+          "gpu_timestamp_ms_per_frame": 57.152221090909094,
+          "sampler_frames_s": 1.8761726078799248,
+          "submits_per_frame": 8.454545454545455,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_valid": true,
+          "main_interval_cpu_ms": 1089,
+          "cp_interval_cpu_ms": 1132,
+          "row_game_ms_cumulative": 39.375715,
+          "row_cp_ms_cumulative": 4.805133,
+          "row_gpu_ms_cumulative": 13.742444
+        },
+        {
+          "start_seq": 16,
+          "end_seq": 17,
+          "start_tick": 181214277,
+          "end_tick": 181219963,
+          "seconds": 5.686,
+          "frames": 34,
+          "main_cpu_ms_frame": 72.91176470588235,
+          "cp_cpu_ms_frame": 78.70588235294117,
+          "pending_cpu_ms_frame": 5.088235294117647,
+          "frame_elapsed_ms": 163.79766964705883,
+          "cp_profile_elapsed_ms": 78.35628894117647,
+          "gpu_timestamp_ns_per_frame": 49317565.176470585,
+          "gpu_timestamp_ms_per_frame": 49.31756517647059,
+          "sampler_frames_s": 5.979599015124868,
+          "submits_per_frame": 8.029411764705882,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_valid": true,
+          "main_interval_cpu_ms": 2479,
+          "cp_interval_cpu_ms": 2676,
+          "row_game_ms_cumulative": 40.250705,
+          "row_cp_ms_cumulative": 6.202195,
+          "row_gpu_ms_cumulative": 14.418172
+        },
+        {
+          "start_seq": 17,
+          "end_seq": 18,
+          "start_tick": 181219963,
+          "end_tick": 181225298,
+          "seconds": 5.335,
+          "frames": 32,
+          "main_cpu_ms_frame": 70.75,
+          "cp_cpu_ms_frame": 79.09375,
+          "pending_cpu_ms_frame": 4.875,
+          "frame_elapsed_ms": 166.721045,
+          "cp_profile_elapsed_ms": 78.381257,
+          "gpu_timestamp_ns_per_frame": 47382825.0,
+          "gpu_timestamp_ms_per_frame": 47.382825,
+          "sampler_frames_s": 5.998125585754452,
+          "submits_per_frame": 8.0,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_valid": true,
+          "main_interval_cpu_ms": 2264,
+          "cp_interval_cpu_ms": 2531,
+          "row_game_ms_cumulative": 41.0953,
+          "row_cp_ms_cumulative": 7.469884,
+          "row_gpu_ms_cumulative": 14.997134
+        },
+        {
+          "start_seq": 18,
+          "end_seq": 19,
+          "start_tick": 181225298,
+          "end_tick": 181230662,
+          "seconds": 5.364,
+          "frames": 92,
+          "main_cpu_ms_frame": 44.83695652173913,
+          "cp_cpu_ms_frame": 25.543478260869566,
+          "pending_cpu_ms_frame": 2.4130434782608696,
+          "frame_elapsed_ms": 59.364676521739135,
+          "cp_profile_elapsed_ms": 25.898878956521738,
+          "gpu_timestamp_ns_per_frame": 34317790.26086956,
+          "gpu_timestamp_ms_per_frame": 34.317790260869565,
+          "sampler_frames_s": 17.151379567486952,
+          "submits_per_frame": 8.0,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_valid": true,
+          "main_interval_cpu_ms": 4125,
+          "cp_interval_cpu_ms": 2350,
+          "row_game_ms_cumulative": 40.728573,
+          "row_cp_ms_cumulative": 8.355708,
+          "row_gpu_ms_cumulative": 15.925818
+        },
+        {
+          "start_seq": 19,
+          "end_seq": 20,
+          "start_tick": 181230662,
+          "end_tick": 181235900,
+          "seconds": 5.238,
+          "frames": 145,
+          "main_cpu_ms_frame": 30.648275862068967,
+          "cp_cpu_ms_frame": 17.572413793103447,
+          "pending_cpu_ms_frame": 0.6758620689655173,
+          "frame_elapsed_ms": 36.334983724137935,
+          "cp_profile_elapsed_ms": 17.596395696551724,
+          "gpu_timestamp_ns_per_frame": 32816453.95862069,
+          "gpu_timestamp_ms_per_frame": 32.81645395862069,
+          "sampler_frames_s": 27.682321496754483,
+          "submits_per_frame": 7.993103448275862,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_valid": true,
+          "main_interval_cpu_ms": 4444,
+          "cp_interval_cpu_ms": 2548,
+          "row_game_ms_cumulative": 39.179983,
+          "row_cp_ms_cumulative": 9.006461,
+          "row_gpu_ms_cumulative": 17.115299
+        },
+        {
+          "start_seq": 20,
+          "end_seq": 21,
+          "start_tick": 181235900,
+          "end_tick": 181241150,
+          "seconds": 5.25,
+          "frames": 150,
+          "main_cpu_ms_frame": 28.993333333333332,
+          "cp_cpu_ms_frame": 17.9,
+          "pending_cpu_ms_frame": 0.3333333333333333,
+          "frame_elapsed_ms": 34.932090880000004,
+          "cp_profile_elapsed_ms": 17.898605653333334,
+          "gpu_timestamp_ns_per_frame": 33074358.186666667,
+          "gpu_timestamp_ms_per_frame": 33.074358186666664,
+          "sampler_frames_s": 28.571428571428573,
+          "submits_per_frame": 8.0,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_valid": true,
+          "main_interval_cpu_ms": 4349,
+          "cp_interval_cpu_ms": 2685,
+          "row_game_ms_cumulative": 37.676146,
+          "row_cp_ms_cumulative": 9.610273,
+          "row_gpu_ms_cumulative": 18.198984
+        },
+        {
+          "start_seq": 21,
+          "end_seq": 22,
+          "start_tick": 181241150,
+          "end_tick": 181246412,
+          "seconds": 5.262,
+          "frames": 151,
+          "main_cpu_ms_frame": 28.774834437086092,
+          "cp_cpu_ms_frame": 17.95364238410596,
+          "pending_cpu_ms_frame": 0.33774834437086093,
+          "frame_elapsed_ms": 34.91503978807947,
+          "cp_profile_elapsed_ms": 17.959444344370862,
+          "gpu_timestamp_ns_per_frame": 33107304.052980132,
+          "gpu_timestamp_ms_per_frame": 33.10730405298013,
+          "sampler_frames_s": 28.69631318890156,
+          "submits_per_frame": 8.0,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_valid": true,
+          "main_interval_cpu_ms": 4345,
+          "cp_interval_cpu_ms": 2711,
+          "row_game_ms_cumulative": 36.350382,
+          "row_cp_ms_cumulative": 10.144479,
+          "row_gpu_ms_cumulative": 19.152863
+        },
+        {
+          "start_seq": 22,
+          "end_seq": 23,
+          "start_tick": 181246412,
+          "end_tick": 181251669,
+          "seconds": 5.257,
+          "frames": 135,
+          "main_cpu_ms_frame": 26.51851851851852,
+          "cp_cpu_ms_frame": 9.007407407407408,
+          "pending_cpu_ms_frame": 0.5703703703703704,
+          "frame_elapsed_ms": 38.8841216,
+          "cp_profile_elapsed_ms": 9.010628503703703,
+          "gpu_timestamp_ns_per_frame": 27388071.585185185,
+          "gpu_timestamp_ms_per_frame": 27.388071585185184,
+          "sampler_frames_s": 25.680045653414496,
+          "submits_per_frame": 9.577777777777778,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_valid": true,
+          "main_interval_cpu_ms": 3580,
+          "cp_interval_cpu_ms": 1216,
+          "row_game_ms_cumulative": 35.999929,
+          "row_cp_ms_cumulative": 10.083128,
+          "row_gpu_ms_cumulative": 19.598456
+        }
+      ],
+      "slices": {
+        "end_seq20_22": {
+          "end_sequences": [
+            20,
+            21,
+            22
+          ],
+          "duration_s": 15.75,
+          "frames": 446,
+          "clocks_valid": true,
+          "weighted": {
+            "main_cpu_ms_frame": 29.457399103139014,
+            "cp_cpu_ms_frame": 17.81165919282511,
+            "gpu_timestamp_ms_per_frame": 33.00166471748879,
+            "frame_elapsed_ms": 35.38241542600897,
+            "cp_profile_elapsed_ms": 17.82095139013453,
+            "submits_per_frame": 7.997757847533633
+          },
+          "sampler_frames_s": 28.317460317460316,
+          "dispersion": {
+            "main_cpu_ms_frame": {
+              "median": 28.993333333333332,
+              "mad": 0.21849889624724028,
+              "min": 28.774834437086092,
+              "max": 30.648275862068967,
+              "range_percent_of_median": 6.46162827655625
+            },
+            "cp_cpu_ms_frame": {
+              "median": 17.9,
+              "mad": 0.053642384105963004,
+              "min": 17.572413793103447,
+              "max": 17.95364238410596,
+              "range_percent_of_median": 2.1297686648185175
+            },
+            "gpu_timestamp_ms_per_frame": {
+              "median": 33.074358186666664,
+              "mad": 0.03294586631346874,
+              "min": 32.81645395862069,
+              "max": 33.10730405298013,
+              "range_percent_of_median": 0.8793824288832093
+            },
+            "frame_elapsed_ms": {
+              "median": 34.932090880000004,
+              "mad": 0.017051091920535555,
+              "min": 34.91503978807947,
+              "max": 36.334983724137935,
+              "range_percent_of_median": 4.064869580628052
+            },
+            "cp_profile_elapsed_ms": {
+              "median": 17.898605653333334,
+              "mad": 0.06083869103752804,
+              "min": 17.596395696551724,
+              "max": 17.959444344370862,
+              "range_percent_of_median": 2.0283627387004075
+            },
+            "submits_per_frame": {
+              "median": 8.0,
+              "mad": 0.0,
+              "min": 7.993103448275862,
+              "max": 8.0,
+              "range_percent_of_median": 0.08620689655172153
+            },
+            "sampler_frames_s": {
+              "median": 28.571428571428573,
+              "mad": 0.12488461747298629,
+              "min": 27.682321496754483,
+              "max": 28.69631318890156,
+              "range_percent_of_median": 3.5489709225147674
+            }
+          },
+          "within_slice_frame_range_under10percent": true,
+          "requested_end_sequences": [
+            20,
+            21,
+            22
+          ],
+          "missing_end_sequences": []
+        },
+        "strict_seq20_to22": {
+          "end_sequences": [
+            21,
+            22
+          ],
+          "duration_s": 10.512,
+          "frames": 301,
+          "clocks_valid": true,
+          "weighted": {
+            "main_cpu_ms_frame": 28.88372093023256,
+            "cp_cpu_ms_frame": 17.92691029900332,
+            "gpu_timestamp_ms_per_frame": 33.090885847176075,
+            "frame_elapsed_ms": 34.92353700996677,
+            "cp_profile_elapsed_ms": 17.929126059800666,
+            "submits_per_frame": 8.0
+          },
+          "sampler_frames_s": 28.63394216133942,
+          "dispersion": {
+            "main_cpu_ms_frame": {
+              "median": 28.884083885209712,
+              "mad": 0.10924944812362014,
+              "min": 28.774834437086092,
+              "max": 28.993333333333332,
+              "range_percent_of_median": 0.7564681542803721
+            },
+            "cp_cpu_ms_frame": {
+              "median": 17.92682119205298,
+              "mad": 0.026821192052981502,
+              "min": 17.9,
+              "max": 17.95364238410596,
+              "range_percent_of_median": 0.2992297604314972
+            },
+            "gpu_timestamp_ms_per_frame": {
+              "median": 33.0908311198234,
+              "mad": 0.01647293315673437,
+              "min": 33.074358186666664,
+              "max": 33.10730405298013,
+              "range_percent_of_median": 0.09956191850899805
+            },
+            "frame_elapsed_ms": {
+              "median": 34.923565334039736,
+              "mad": 0.008525545960267777,
+              "min": 34.91503978807947,
+              "max": 34.932090880000004,
+              "range_percent_of_median": 0.048824029727331374
+            },
+            "cp_profile_elapsed_ms": {
+              "median": 17.9290249988521,
+              "mad": 0.03041934551876402,
+              "min": 17.898605653333334,
+              "max": 17.959444344370862,
+              "range_percent_of_median": 0.3393307279198016
+            },
+            "submits_per_frame": {
+              "median": 8.0,
+              "mad": 0.0,
+              "min": 8.0,
+              "max": 8.0,
+              "range_percent_of_median": 0.0
+            },
+            "sampler_frames_s": {
+              "median": 28.633870880165066,
+              "mad": 0.062442308736493146,
+              "min": 28.571428571428573,
+              "max": 28.69631318890156,
+              "range_percent_of_median": 0.43614297904617205
+            }
+          },
+          "within_slice_frame_range_under10percent": true,
+          "requested_end_sequences": [
+            21,
+            22
+          ],
+          "missing_end_sequences": []
+        },
+        "end_seq21_23_sensitivity": {
+          "end_sequences": [
+            21,
+            22,
+            23
+          ],
+          "duration_s": 15.768999999999998,
+          "frames": 436,
+          "clocks_valid": true,
+          "weighted": {
+            "main_cpu_ms_frame": 28.15137614678899,
+            "cp_cpu_ms_frame": 15.1651376146789,
+            "gpu_timestamp_ms_per_frame": 31.32510620183486,
+            "frame_elapsed_ms": 36.14986480733945,
+            "cp_profile_elapsed_ms": 15.167664660550457,
+            "submits_per_frame": 8.488532110091743
+          },
+          "sampler_frames_s": 27.649185110026004,
+          "dispersion": {
+            "main_cpu_ms_frame": {
+              "median": 28.774834437086092,
+              "mad": 0.21849889624724028,
+              "min": 26.51851851851852,
+              "max": 28.993333333333332,
+              "range_percent_of_median": 8.600622256318454
+            },
+            "cp_cpu_ms_frame": {
+              "median": 17.9,
+              "mad": 0.053642384105963004,
+              "min": 9.007407407407408,
+              "max": 17.95364238410596,
+              "range_percent_of_median": 49.97896635027125
+            },
+            "gpu_timestamp_ms_per_frame": {
+              "median": 33.074358186666664,
+              "mad": 0.03294586631346874,
+              "min": 27.388071585185184,
+              "max": 33.10730405298013,
+              "range_percent_of_median": 17.292043689907658
+            },
+            "frame_elapsed_ms": {
+              "median": 34.932090880000004,
+              "mad": 0.017051091920535555,
+              "min": 34.91503978807947,
+              "max": 38.8841216,
+              "range_percent_of_median": 11.362279531320546
+            },
+            "cp_profile_elapsed_ms": {
+              "median": 17.898605653333334,
+              "mad": 0.06083869103752804,
+              "min": 9.010628503703703,
+              "max": 17.959444344370862,
+              "range_percent_of_median": 49.99727919588296
+            },
+            "submits_per_frame": {
+              "median": 8.0,
+              "mad": 0.0,
+              "min": 8.0,
+              "max": 9.577777777777778,
+              "range_percent_of_median": 19.722222222222218
+            },
+            "sampler_frames_s": {
+              "median": 28.571428571428573,
+              "mad": 0.12488461747298629,
+              "min": 25.680045653414496,
+              "max": 28.69631318890156,
+              "range_percent_of_median": 10.55693637420472
+            }
+          },
+          "within_slice_frame_range_under10percent": false,
+          "requested_end_sequences": [
+            21,
+            22,
+            23
+          ],
+          "missing_end_sequences": []
+        }
+      }
+    },
+    {
+      "label": "r3",
+      "build": "7344ff699a785cd138d5abe6cecaa448",
+      "run": "4a793f2d5d325357b5beafd21562d235",
+      "telemetry": "V:\\masseffect\\me1-sw2\\out\\t2657\\collection\\r3\\7344ff699a785cd138d5abe6cecaa448\\4a793f2d5d325357b5beafd21562d235\\t8-telemetry.log",
+      "sha256": "6cf66a27a0394389c08cc89b3cf17f5986a66724541c7351b1a4b273c0f27921",
+      "manifest_sha256": "e44012fe8f7ba847586768919a5441c00438672f5d8e350df56703940e17618d",
+      "windows": [
+        {
+          "start_seq": 2,
+          "end_seq": 3,
+          "start_tick": 180947959,
+          "end_tick": 180953217,
+          "seconds": 5.258,
+          "frames": 147,
+          "main_cpu_ms_frame": 20.959183673469386,
+          "cp_cpu_ms_frame": 1.3945578231292517,
+          "pending_cpu_ms_frame": 0.7278911564625851,
+          "frame_elapsed_ms": 35.68830106122449,
+          "cp_profile_elapsed_ms": 1.3952189387755103,
+          "gpu_timestamp_ns_per_frame": 2913705.5782312923,
+          "gpu_timestamp_ms_per_frame": 2.9137055782312924,
+          "sampler_frames_s": 27.95739825028528,
+          "submits_per_frame": 7.068027210884353,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_valid": true,
+          "main_interval_cpu_ms": 3081,
+          "cp_interval_cpu_ms": 205,
+          "row_game_ms_cumulative": 34.044623,
+          "row_cp_ms_cumulative": 1.430761,
+          "row_gpu_ms_cumulative": 2.929347
+        },
+        {
+          "start_seq": 3,
+          "end_seq": 4,
+          "start_tick": 180953217,
+          "end_tick": 180958408,
+          "seconds": 5.191,
+          "frames": 152,
+          "main_cpu_ms_frame": 30.223684210526315,
+          "cp_cpu_ms_frame": 1.368421052631579,
+          "pending_cpu_ms_frame": 0.7236842105263158,
+          "frame_elapsed_ms": 34.17146968421052,
+          "cp_profile_elapsed_ms": 1.373224,
+          "gpu_timestamp_ns_per_frame": 2881528.8421052634,
+          "gpu_timestamp_ms_per_frame": 2.881528842105263,
+          "sampler_frames_s": 29.28144866114429,
+          "submits_per_frame": 7.0394736842105265,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_valid": true,
+          "main_interval_cpu_ms": 4594,
+          "cp_interval_cpu_ms": 208,
+          "row_game_ms_cumulative": 33.512462,
+          "row_cp_ms_cumulative": 1.406195,
+          "row_gpu_ms_cumulative": 2.90893
+        },
+        {
+          "start_seq": 4,
+          "end_seq": 5,
+          "start_tick": 180958408,
+          "end_tick": 180963622,
+          "seconds": 5.214,
+          "frames": 144,
+          "main_cpu_ms_frame": 28.45138888888889,
+          "cp_cpu_ms_frame": 1.3819444444444444,
+          "pending_cpu_ms_frame": 0.7152777777777778,
+          "frame_elapsed_ms": 36.29605444444445,
+          "cp_profile_elapsed_ms": 1.388629111111111,
+          "gpu_timestamp_ns_per_frame": 2904469.3333333335,
+          "gpu_timestamp_ms_per_frame": 2.9044693333333336,
+          "sampler_frames_s": 27.617951668584578,
+          "submits_per_frame": 7.076388888888889,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_valid": true,
+          "main_interval_cpu_ms": 4097,
+          "cp_interval_cpu_ms": 199,
+          "row_game_ms_cumulative": 33.914212,
+          "row_cp_ms_cumulative": 1.401136,
+          "row_gpu_ms_cumulative": 2.907646
+        },
+        {
+          "start_seq": 5,
+          "end_seq": 6,
+          "start_tick": 180963622,
+          "end_tick": 180968859,
+          "seconds": 5.237,
+          "frames": 148,
+          "main_cpu_ms_frame": 28.83108108108108,
+          "cp_cpu_ms_frame": 1.4594594594594594,
+          "pending_cpu_ms_frame": 0.7702702702702703,
+          "frame_elapsed_ms": 35.18825989189189,
+          "cp_profile_elapsed_ms": 1.4659424864864863,
+          "gpu_timestamp_ns_per_frame": 2919587.243243243,
+          "gpu_timestamp_ms_per_frame": 2.9195872432432433,
+          "sampler_frames_s": 28.260454458659538,
+          "submits_per_frame": 7.0675675675675675,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_valid": true,
+          "main_interval_cpu_ms": 4267,
+          "cp_interval_cpu_ms": 216,
+          "row_game_ms_cumulative": 33.870384,
+          "row_cp_ms_cumulative": 1.415937,
+          "row_gpu_ms_cumulative": 2.910373
+        },
+        {
+          "start_seq": 6,
+          "end_seq": 7,
+          "start_tick": 180968859,
+          "end_tick": 180974489,
+          "seconds": 5.63,
+          "frames": 66,
+          "main_cpu_ms_frame": 8.090909090909092,
+          "cp_cpu_ms_frame": 8.227272727272727,
+          "pending_cpu_ms_frame": 0.9393939393939394,
+          "frame_elapsed_ms": 85.23205721212122,
+          "cp_profile_elapsed_ms": 8.107956848484848,
+          "gpu_timestamp_ns_per_frame": 13191019.151515152,
+          "gpu_timestamp_ms_per_frame": 13.191019151515153,
+          "sampler_frames_s": 11.72291296625222,
+          "submits_per_frame": 8.166666666666666,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_valid": true,
+          "main_interval_cpu_ms": 534,
+          "cp_interval_cpu_ms": 543,
+          "row_game_ms_cumulative": 37.868627,
+          "row_cp_ms_cumulative": 2.034527,
+          "row_gpu_ms_cumulative": 3.860685
+        },
+        {
+          "start_seq": 7,
+          "end_seq": 8,
+          "start_tick": 180974489,
+          "end_tick": 180980047,
+          "seconds": 5.558,
+          "frames": 134,
+          "main_cpu_ms_frame": 10.970149253731343,
+          "cp_cpu_ms_frame": 8.276119402985074,
+          "pending_cpu_ms_frame": 0.43283582089552236,
+          "frame_elapsed_ms": 41.7351887761194,
+          "cp_profile_elapsed_ms": 8.338508895522388,
+          "gpu_timestamp_ns_per_frame": 39908294.92537314,
+          "gpu_timestamp_ms_per_frame": 39.908294925373134,
+          "sampler_frames_s": 24.109391867578267,
+          "submits_per_frame": 10.917910447761194,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_valid": true,
+          "main_interval_cpu_ms": 1470,
+          "cp_interval_cpu_ms": 1109,
+          "row_game_ms_cumulative": 37.161975,
+          "row_cp_ms_cumulative": 3.030675,
+          "row_gpu_ms_cumulative": 9.556887
+        },
+        {
+          "start_seq": 8,
+          "end_seq": 9,
+          "start_tick": 180980047,
+          "end_tick": 180985509,
+          "seconds": 5.462,
+          "frames": 132,
+          "main_cpu_ms_frame": 17.12878787878788,
+          "cp_cpu_ms_frame": 7.598484848484849,
+          "pending_cpu_ms_frame": 0.4393939393939394,
+          "frame_elapsed_ms": 41.28402860606061,
+          "cp_profile_elapsed_ms": 7.577860363636363,
+          "gpu_timestamp_ns_per_frame": 34023791.515151516,
+          "gpu_timestamp_ms_per_frame": 34.023791515151515,
+          "sampler_frames_s": 24.166971805199562,
+          "submits_per_frame": 10.803030303030303,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_valid": true,
+          "main_interval_cpu_ms": 2261,
+          "cp_interval_cpu_ms": 1003,
+          "row_game_ms_cumulative": 36.696499,
+          "row_cp_ms_cumulative": 3.643153,
+          "row_gpu_ms_cumulative": 12.85243
+        },
+        {
+          "start_seq": 9,
+          "end_seq": 10,
+          "start_tick": 180985509,
+          "end_tick": 180990792,
+          "seconds": 5.283,
+          "frames": 174,
+          "main_cpu_ms_frame": 17.367816091954023,
+          "cp_cpu_ms_frame": 5.017241379310345,
+          "pending_cpu_ms_frame": 0.4942528735632184,
+          "frame_elapsed_ms": 30.292676413793103,
+          "cp_profile_elapsed_ms": 5.039567632183909,
+          "gpu_timestamp_ns_per_frame": 18610223.63218391,
+          "gpu_timestamp_ms_per_frame": 18.61022363218391,
+          "sampler_frames_s": 32.935831913685405,
+          "submits_per_frame": 9.040229885057471,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_valid": true,
+          "main_interval_cpu_ms": 3022,
+          "cp_interval_cpu_ms": 873,
+          "row_game_ms_cumulative": 34.971066,
+          "row_cp_ms_cumulative": 3.853705,
+          "row_gpu_ms_cumulative": 13.720589
+        },
+        {
+          "start_seq": 10,
+          "end_seq": 11,
+          "start_tick": 180990792,
+          "end_tick": 180996091,
+          "seconds": 5.299,
+          "frames": 158,
+          "main_cpu_ms_frame": 26.772151898734176,
+          "cp_cpu_ms_frame": 1.7025316455696202,
+          "pending_cpu_ms_frame": 0.810126582278481,
+          "frame_elapsed_ms": 33.617282430379746,
+          "cp_profile_elapsed_ms": 1.7084619746835443,
+          "gpu_timestamp_ns_per_frame": 2846750.7848101268,
+          "gpu_timestamp_ms_per_frame": 2.8467507848101268,
+          "sampler_frames_s": 29.816946593696922,
+          "submits_per_frame": 7.006329113924051,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_valid": true,
+          "main_interval_cpu_ms": 4230,
+          "cp_interval_cpu_ms": 269,
+          "row_game_ms_cumulative": 34.602289,
+          "row_cp_ms_cumulative": 3.59536,
+          "row_gpu_ms_cumulative": 12.411087
+        },
+        {
+          "start_seq": 11,
+          "end_seq": 12,
+          "start_tick": 180996091,
+          "end_tick": 181001349,
+          "seconds": 5.258,
+          "frames": 147,
+          "main_cpu_ms_frame": 3.3333333333333335,
+          "cp_cpu_ms_frame": 2.020408163265306,
+          "pending_cpu_ms_frame": 0.7619047619047619,
+          "frame_elapsed_ms": 35.63176838095238,
+          "cp_profile_elapsed_ms": 2.024514176870748,
+          "gpu_timestamp_ns_per_frame": 3056960.6530612246,
+          "gpu_timestamp_ms_per_frame": 3.0569606530612248,
+          "sampler_frames_s": 27.95739825028528,
+          "submits_per_frame": 7.08843537414966,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_valid": true,
+          "main_interval_cpu_ms": 490,
+          "cp_interval_cpu_ms": 297,
+          "row_game_ms_cumulative": 34.502035,
+          "row_cp_ms_cumulative": 3.437091,
+          "row_gpu_ms_cumulative": 11.468622
+        },
+        {
+          "start_seq": 12,
+          "end_seq": 13,
+          "start_tick": 181001349,
+          "end_tick": 181006800,
+          "seconds": 5.451,
+          "frames": 112,
+          "main_cpu_ms_frame": 2.1160714285714284,
+          "cp_cpu_ms_frame": 3.642857142857143,
+          "pending_cpu_ms_frame": 0.8035714285714286,
+          "frame_elapsed_ms": 33.386095142857144,
+          "cp_profile_elapsed_ms": 1.742128,
+          "gpu_timestamp_ns_per_frame": 2898507.4285714286,
+          "gpu_timestamp_ms_per_frame": 2.8985074285714285,
+          "sampler_frames_s": 20.54668868097597,
+          "submits_per_frame": 7.0,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_valid": true,
+          "main_interval_cpu_ms": 237,
+          "cp_interval_cpu_ms": 408,
+          "row_game_ms_cumulative": 34.298277,
+          "row_cp_ms_cumulative": 3.316253,
+          "row_gpu_ms_cumulative": 10.85764
+        },
+        {
+          "start_seq": 14,
+          "end_seq": 15,
+          "start_tick": 181012623,
+          "end_tick": 181018434,
+          "seconds": 5.811,
+          "frames": 14,
+          "main_cpu_ms_frame": 105.0,
+          "cp_cpu_ms_frame": 91.92857142857143,
+          "pending_cpu_ms_frame": 7.071428571428571,
+          "frame_elapsed_ms": 954.274944,
+          "cp_profile_elapsed_ms": 143.356592,
+          "gpu_timestamp_ns_per_frame": 51176937.14285714,
+          "gpu_timestamp_ms_per_frame": 51.17693714285714,
+          "sampler_frames_s": 2.4092238857339527,
+          "submits_per_frame": 8.357142857142858,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_valid": true,
+          "main_interval_cpu_ms": 1470,
+          "cp_interval_cpu_ms": 1287,
+          "row_game_ms_cumulative": 41.158013,
+          "row_cp_ms_cumulative": 4.553203,
+          "row_gpu_ms_cumulative": 11.213773
+        },
+        {
+          "start_seq": 15,
+          "end_seq": 16,
+          "start_tick": 181018434,
+          "end_tick": 181024119,
+          "seconds": 5.685,
+          "frames": 34,
+          "main_cpu_ms_frame": 74.67647058823529,
+          "cp_cpu_ms_frame": 76.88235294117646,
+          "pending_cpu_ms_frame": 5.117647058823529,
+          "frame_elapsed_ms": 167.18926211764705,
+          "cp_profile_elapsed_ms": 76.91077929411765,
+          "gpu_timestamp_ns_per_frame": 46746072.47058824,
+          "gpu_timestamp_ms_per_frame": 46.74607247058824,
+          "sampler_frames_s": 5.980650835532103,
+          "submits_per_frame": 8.0,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_valid": true,
+          "main_interval_cpu_ms": 2539,
+          "cp_interval_cpu_ms": 2614,
+          "row_game_ms_cumulative": 42.189573,
+          "row_cp_ms_cumulative": 6.072756,
+          "row_gpu_ms_cumulative": 11.959973
+        },
+        {
+          "start_seq": 16,
+          "end_seq": 17,
+          "start_tick": 181024119,
+          "end_tick": 181029363,
+          "seconds": 5.244,
+          "frames": 31,
+          "main_cpu_ms_frame": 74.48387096774194,
+          "cp_cpu_ms_frame": 76.7741935483871,
+          "pending_cpu_ms_frame": 5.064516129032258,
+          "frame_elapsed_ms": 165.97804490322582,
+          "cp_profile_elapsed_ms": 76.43208567741935,
+          "gpu_timestamp_ns_per_frame": 47458208.0,
+          "gpu_timestamp_ms_per_frame": 47.458208,
+          "sampler_frames_s": 5.911517925247902,
+          "submits_per_frame": 8.03225806451613,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_valid": true,
+          "main_interval_cpu_ms": 2309,
+          "cp_interval_cpu_ms": 2380,
+          "row_game_ms_cumulative": 43.079299,
+          "row_cp_ms_cumulative": 7.394659,
+          "row_gpu_ms_cumulative": 12.626909
+        },
+        {
+          "start_seq": 17,
+          "end_seq": 18,
+          "start_tick": 181029363,
+          "end_tick": 181034647,
+          "seconds": 5.284,
+          "frames": 93,
+          "main_cpu_ms_frame": 46.064516129032256,
+          "cp_cpu_ms_frame": 23.27956989247312,
+          "pending_cpu_ms_frame": 2.7419354838709675,
+          "frame_elapsed_ms": 57.86753858064516,
+          "cp_profile_elapsed_ms": 23.41025823655914,
+          "gpu_timestamp_ns_per_frame": 33791684.817204304,
+          "gpu_timestamp_ms_per_frame": 33.791684817204306,
+          "sampler_frames_s": 17.600302800908402,
+          "submits_per_frame": 7.989247311827957,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_valid": true,
+          "main_interval_cpu_ms": 4284,
+          "cp_interval_cpu_ms": 2165,
+          "row_game_ms_cumulative": 42.619261,
+          "row_cp_ms_cumulative": 8.249192,
+          "row_gpu_ms_cumulative": 13.756183
+        },
+        {
+          "start_seq": 18,
+          "end_seq": 19,
+          "start_tick": 181034647,
+          "end_tick": 181039897,
+          "seconds": 5.25,
+          "frames": 144,
+          "main_cpu_ms_frame": 31.84722222222222,
+          "cp_cpu_ms_frame": 17.118055555555557,
+          "pending_cpu_ms_frame": 0.7013888888888888,
+          "frame_elapsed_ms": 36.57430911111111,
+          "cp_profile_elapsed_ms": 17.11908533333333,
+          "gpu_timestamp_ns_per_frame": 33029858.888888888,
+          "gpu_timestamp_ms_per_frame": 33.02985888888889,
+          "sampler_frames_s": 27.428571428571427,
+          "submits_per_frame": 8.0,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_valid": true,
+          "main_interval_cpu_ms": 4586,
+          "cp_interval_cpu_ms": 2465,
+          "row_game_ms_cumulative": 40.851576,
+          "row_cp_ms_cumulative": 8.926068,
+          "row_gpu_ms_cumulative": 15.226988
+        },
+        {
+          "start_seq": 19,
+          "end_seq": 20,
+          "start_tick": 181039897,
+          "end_tick": 181045140,
+          "seconds": 5.243,
+          "frames": 149,
+          "main_cpu_ms_frame": 30.36241610738255,
+          "cp_cpu_ms_frame": 17.40268456375839,
+          "pending_cpu_ms_frame": 0.40268456375838924,
+          "frame_elapsed_ms": 35.03199334228188,
+          "cp_profile_elapsed_ms": 17.384015677852346,
+          "gpu_timestamp_ns_per_frame": 33262277.583892617,
+          "gpu_timestamp_ms_per_frame": 33.26227758389262,
+          "sampler_frames_s": 28.41884417318329,
+          "submits_per_frame": 8.006711409395972,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_valid": true,
+          "main_interval_cpu_ms": 4524,
+          "cp_interval_cpu_ms": 2593,
+          "row_game_ms_cumulative": 39.153473,
+          "row_cp_ms_cumulative": 9.545043,
+          "row_gpu_ms_cumulative": 16.54686
+        },
+        {
+          "start_seq": 20,
+          "end_seq": 21,
+          "start_tick": 181045140,
+          "end_tick": 181050385,
+          "seconds": 5.245,
+          "frames": 148,
+          "main_cpu_ms_frame": 30.37162162162162,
+          "cp_cpu_ms_frame": 17.37162162162162,
+          "pending_cpu_ms_frame": 0.5337837837837838,
+          "frame_elapsed_ms": 35.56018248648649,
+          "cp_profile_elapsed_ms": 17.393510054054055,
+          "gpu_timestamp_ns_per_frame": 32864820.972972974,
+          "gpu_timestamp_ms_per_frame": 32.86482097297297,
+          "sampler_frames_s": 28.217349857006674,
+          "submits_per_frame": 7.993243243243243,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_valid": true,
+          "main_interval_cpu_ms": 4495,
+          "cp_interval_cpu_ms": 2571,
+          "row_game_ms_cumulative": 37.731291,
+          "row_cp_ms_cumulative": 10.076899,
+          "row_gpu_ms_cumulative": 17.652656
+        },
+        {
+          "start_seq": 21,
+          "end_seq": 22,
+          "start_tick": 181050385,
+          "end_tick": 181055659,
+          "seconds": 5.274,
+          "frames": 148,
+          "main_cpu_ms_frame": 28.256756756756758,
+          "cp_cpu_ms_frame": 13.912162162162161,
+          "pending_cpu_ms_frame": 0.7432432432432432,
+          "frame_elapsed_ms": 34.88278875675676,
+          "cp_profile_elapsed_ms": 13.846299243243244,
+          "gpu_timestamp_ns_per_frame": 30239676.324324325,
+          "gpu_timestamp_ms_per_frame": 30.239676324324325,
+          "sampler_frames_s": 28.062191884717482,
+          "submits_per_frame": 9.047297297297296,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_valid": true,
+          "main_interval_cpu_ms": 4182,
+          "cp_interval_cpu_ms": 2059,
+          "row_game_ms_cumulative": 36.671758,
+          "row_cp_ms_cumulative": 10.316123,
+          "row_gpu_ms_cumulative": 18.451489
+        }
+      ],
+      "slices": {
+        "end_seq20_22": {
+          "end_sequences": [
+            20,
+            21,
+            22
+          ],
+          "duration_s": 15.762,
+          "frames": 445,
+          "clocks_valid": true,
+          "weighted": {
+            "main_cpu_ms_frame": 29.665168539325844,
+            "cp_cpu_ms_frame": 16.231460674157304,
+            "gpu_timestamp_ms_per_frame": 32.12482013483147,
+            "frame_elapsed_ms": 35.158037644943825,
+            "cp_profile_elapsed_ms": 16.210584521348313,
+            "submits_per_frame": 8.348314606741573
+          },
+          "sampler_frames_s": 28.232457809922597,
+          "dispersion": {
+            "main_cpu_ms_frame": {
+              "median": 30.36241610738255,
+              "mad": 0.009205514239070567,
+              "min": 28.256756756756758,
+              "max": 30.37162162162162,
+              "range_percent_of_median": 6.965403732645107
+            },
+            "cp_cpu_ms_frame": {
+              "median": 17.37162162162162,
+              "mad": 0.03106294213676719,
+              "min": 13.912162162162161,
+              "max": 17.40268456375839,
+              "range_percent_of_median": 20.093244474377347
+            },
+            "gpu_timestamp_ms_per_frame": {
+              "median": 32.86482097297297,
+              "mad": 0.39745661091964735,
+              "min": 30.239676324324325,
+              "max": 33.26227758389262,
+              "range_percent_of_median": 9.197072036552365
+            },
+            "frame_elapsed_ms": {
+              "median": 35.03199334228188,
+              "mad": 0.14920458552511917,
+              "min": 34.88278875675676,
+              "max": 35.56018248648649,
+              "range_percent_of_median": 1.9336431219063654
+            },
+            "cp_profile_elapsed_ms": {
+              "median": 17.384015677852346,
+              "mad": 0.009494376201708121,
+              "min": 13.846299243243244,
+              "max": 17.393510054054055,
+              "range_percent_of_median": 20.405013873348274
+            },
+            "submits_per_frame": {
+              "median": 8.006711409395972,
+              "mad": 0.013468166152729388,
+              "min": 7.993243243243243,
+              "max": 9.047297297297296,
+              "range_percent_of_median": 13.164631521714501
+            },
+            "sampler_frames_s": {
+              "median": 28.217349857006674,
+              "mad": 0.15515797228919226,
+              "min": 28.062191884717482,
+              "max": 28.41884417318329,
+              "range_percent_of_median": 1.2639467925697112
+            }
+          },
+          "within_slice_frame_range_under10percent": true,
+          "requested_end_sequences": [
+            20,
+            21,
+            22
+          ],
+          "missing_end_sequences": []
+        },
+        "strict_seq20_to22": {
+          "end_sequences": [
+            21,
+            22
+          ],
+          "duration_s": 10.519,
+          "frames": 296,
+          "clocks_valid": true,
+          "weighted": {
+            "main_cpu_ms_frame": 29.31418918918919,
+            "cp_cpu_ms_frame": 15.641891891891891,
+            "gpu_timestamp_ms_per_frame": 31.552248648648646,
+            "frame_elapsed_ms": 35.221485621621625,
+            "cp_profile_elapsed_ms": 15.619904648648651,
+            "submits_per_frame": 8.52027027027027
+          },
+          "sampler_frames_s": 28.139556992109515,
+          "dispersion": {
+            "main_cpu_ms_frame": {
+              "median": 29.31418918918919,
+              "mad": 1.0574324324324316,
+              "min": 28.256756756756758,
+              "max": 30.37162162162162,
+              "range_percent_of_median": 7.214475048980057
+            },
+            "cp_cpu_ms_frame": {
+              "median": 15.641891891891891,
+              "mad": 1.7297297297297298,
+              "min": 13.912162162162161,
+              "max": 17.37162162162162,
+              "range_percent_of_median": 22.11663066954644
+            },
+            "gpu_timestamp_ms_per_frame": {
+              "median": 31.55224864864865,
+              "mad": 1.3125723243243232,
+              "min": 30.239676324324325,
+              "max": 32.86482097297297,
+              "range_percent_of_median": 8.319992270221535
+            },
+            "frame_elapsed_ms": {
+              "median": 35.221485621621625,
+              "mad": 0.3386968648648647,
+              "min": 34.88278875675676,
+              "max": 35.56018248648649,
+              "range_percent_of_median": 1.9232400842112511
+            },
+            "cp_profile_elapsed_ms": {
+              "median": 15.61990464864865,
+              "mad": 1.7736054054054051,
+              "min": 13.846299243243244,
+              "max": 17.393510054054055,
+              "range_percent_of_median": 22.709554831486734
+            },
+            "submits_per_frame": {
+              "median": 8.52027027027027,
+              "mad": 0.5270270270270268,
+              "min": 7.993243243243243,
+              "max": 9.047297297297296,
+              "range_percent_of_median": 12.37113402061855
+            },
+            "sampler_frames_s": {
+              "median": 28.13977087086208,
+              "mad": 0.07757898614459613,
+              "min": 28.062191884717482,
+              "max": 28.217349857006674,
+              "range_percent_of_median": 0.55138321133188
+            }
+          },
+          "within_slice_frame_range_under10percent": true,
+          "requested_end_sequences": [
+            21,
+            22
+          ],
+          "missing_end_sequences": []
+        },
+        "end_seq21_23_sensitivity": {
+          "end_sequences": [
+            21,
+            22
+          ],
+          "duration_s": 10.519,
+          "frames": 296,
+          "clocks_valid": true,
+          "weighted": {
+            "main_cpu_ms_frame": 29.31418918918919,
+            "cp_cpu_ms_frame": 15.641891891891891,
+            "gpu_timestamp_ms_per_frame": 31.552248648648646,
+            "frame_elapsed_ms": 35.221485621621625,
+            "cp_profile_elapsed_ms": 15.619904648648651,
+            "submits_per_frame": 8.52027027027027
+          },
+          "sampler_frames_s": 28.139556992109515,
+          "dispersion": {
+            "main_cpu_ms_frame": {
+              "median": 29.31418918918919,
+              "mad": 1.0574324324324316,
+              "min": 28.256756756756758,
+              "max": 30.37162162162162,
+              "range_percent_of_median": 7.214475048980057
+            },
+            "cp_cpu_ms_frame": {
+              "median": 15.641891891891891,
+              "mad": 1.7297297297297298,
+              "min": 13.912162162162161,
+              "max": 17.37162162162162,
+              "range_percent_of_median": 22.11663066954644
+            },
+            "gpu_timestamp_ms_per_frame": {
+              "median": 31.55224864864865,
+              "mad": 1.3125723243243232,
+              "min": 30.239676324324325,
+              "max": 32.86482097297297,
+              "range_percent_of_median": 8.319992270221535
+            },
+            "frame_elapsed_ms": {
+              "median": 35.221485621621625,
+              "mad": 0.3386968648648647,
+              "min": 34.88278875675676,
+              "max": 35.56018248648649,
+              "range_percent_of_median": 1.9232400842112511
+            },
+            "cp_profile_elapsed_ms": {
+              "median": 15.61990464864865,
+              "mad": 1.7736054054054051,
+              "min": 13.846299243243244,
+              "max": 17.393510054054055,
+              "range_percent_of_median": 22.709554831486734
+            },
+            "submits_per_frame": {
+              "median": 8.52027027027027,
+              "mad": 0.5270270270270268,
+              "min": 7.993243243243243,
+              "max": 9.047297297297296,
+              "range_percent_of_median": 12.37113402061855
+            },
+            "sampler_frames_s": {
+              "median": 28.13977087086208,
+              "mad": 0.07757898614459613,
+              "min": 28.062191884717482,
+              "max": 28.217349857006674,
+              "range_percent_of_median": 0.55138321133188
+            }
+          },
+          "within_slice_frame_range_under10percent": true,
+          "requested_end_sequences": [
+            21,
+            22,
+            23
+          ],
+          "missing_end_sequences": [
+            23
+          ]
+        }
+      }
+    },
+    {
+      "label": "v1",
+      "build": "ad8f917d5999bc43bfd22eb2858227cc",
+      "run": "24c7c81a51c656bc6263fb2571d5c976",
+      "telemetry": "V:\\masseffect\\me1-sw2\\out\\t2634\\collection\\v1\\ad8f917d5999bc43bfd22eb2858227cc\\24c7c81a51c656bc6263fb2571d5c976\\t8-telemetry.log",
+      "sha256": "e7fb67ca1d5a2d35c85f1f171e08ee9323171a0a5ec1679016a297fa21b54482",
+      "manifest_sha256": "b5cdca135d1a5eb1cab79f91b677a507ae56179b25e34c9322d46f6a25c647dd",
+      "windows": [
+        {
+          "start_seq": 5,
+          "end_seq": 6,
+          "start_tick": 177131633,
+          "end_tick": 177136857,
+          "seconds": 5.224,
+          "frames": 146,
+          "main_cpu_ms_frame": 24.931506849315067,
+          "cp_cpu_ms_frame": 1.4246575342465753,
+          "pending_cpu_ms_frame": 0.7328767123287672,
+          "frame_elapsed_ms": 35.79651024657534,
+          "cp_profile_elapsed_ms": 1.4248081095890412,
+          "gpu_timestamp_ns_per_frame": 2913323.616438356,
+          "gpu_timestamp_ms_per_frame": 2.913323616438356,
+          "sampler_frames_s": 27.947932618683,
+          "submits_per_frame": 7.075342465753424,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_valid": true,
+          "main_interval_cpu_ms": 3640,
+          "cp_interval_cpu_ms": 208,
+          "row_game_ms_cumulative": 34.072222,
+          "row_cp_ms_cumulative": 1.479051,
+          "row_gpu_ms_cumulative": 3.034924
+        },
+        {
+          "start_seq": 6,
+          "end_seq": 7,
+          "start_tick": 177136857,
+          "end_tick": 177142058,
+          "seconds": 5.201,
+          "frames": 152,
+          "main_cpu_ms_frame": 27.11842105263158,
+          "cp_cpu_ms_frame": 1.3486842105263157,
+          "pending_cpu_ms_frame": 0.7171052631578947,
+          "frame_elapsed_ms": 34.1043987368421,
+          "cp_profile_elapsed_ms": 1.352682105263158,
+          "gpu_timestamp_ns_per_frame": 2831064.0,
+          "gpu_timestamp_ms_per_frame": 2.831064,
+          "sampler_frames_s": 29.225149009805808,
+          "submits_per_frame": 7.019736842105263,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_valid": true,
+          "main_interval_cpu_ms": 4122,
+          "cp_interval_cpu_ms": 205,
+          "row_game_ms_cumulative": 33.594325,
+          "row_cp_ms_cumulative": 1.433318,
+          "row_gpu_ms_cumulative": 2.961146
+        },
+        {
+          "start_seq": 7,
+          "end_seq": 8,
+          "start_tick": 177142058,
+          "end_tick": 177147270,
+          "seconds": 5.212,
+          "frames": 143,
+          "main_cpu_ms_frame": 34.3986013986014,
+          "cp_cpu_ms_frame": 1.4195804195804196,
+          "pending_cpu_ms_frame": 0.7202797202797203,
+          "frame_elapsed_ms": 36.611369622377616,
+          "cp_profile_elapsed_ms": 1.4261254265734264,
+          "gpu_timestamp_ns_per_frame": 2946713.286713287,
+          "gpu_timestamp_ms_per_frame": 2.946713286713287,
+          "sampler_frames_s": 27.436684574059864,
+          "submits_per_frame": 7.0979020979020975,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_valid": true,
+          "main_interval_cpu_ms": 4919,
+          "cp_interval_cpu_ms": 203,
+          "row_game_ms_cumulative": 33.998413,
+          "row_cp_ms_cumulative": 1.431491,
+          "row_gpu_ms_cumulative": 2.95748
+        },
+        {
+          "start_seq": 8,
+          "end_seq": 9,
+          "start_tick": 177147270,
+          "end_tick": 177152537,
+          "seconds": 5.267,
+          "frames": 144,
+          "main_cpu_ms_frame": 19.770833333333332,
+          "cp_cpu_ms_frame": 1.6736111111111112,
+          "pending_cpu_ms_frame": 0.7430555555555556,
+          "frame_elapsed_ms": 33.89241555555555,
+          "cp_profile_elapsed_ms": 1.486830888888889,
+          "gpu_timestamp_ns_per_frame": 2864395.777777778,
+          "gpu_timestamp_ms_per_frame": 2.8643957777777778,
+          "sampler_frames_s": 27.340041769508257,
+          "submits_per_frame": 7.034722222222222,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_valid": true,
+          "main_interval_cpu_ms": 2847,
+          "cp_interval_cpu_ms": 241,
+          "row_game_ms_cumulative": 33.67399,
+          "row_cp_ms_cumulative": 1.442762,
+          "row_gpu_ms_cumulative": 2.938521
+        },
+        {
+          "start_seq": 9,
+          "end_seq": 10,
+          "start_tick": 177152537,
+          "end_tick": 177157822,
+          "seconds": 5.285,
+          "frames": 113,
+          "main_cpu_ms_frame": 11.300884955752212,
+          "cp_cpu_ms_frame": 10.123893805309734,
+          "pending_cpu_ms_frame": 0.5398230088495575,
+          "frame_elapsed_ms": 50.204357946902654,
+          "cp_profile_elapsed_ms": 10.37009189380531,
+          "gpu_timestamp_ns_per_frame": 41170947.11504425,
+          "gpu_timestamp_ms_per_frame": 41.17094711504425,
+          "sampler_frames_s": 21.381267738883633,
+          "submits_per_frame": 11.070796460176991,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_valid": true,
+          "main_interval_cpu_ms": 1277,
+          "cp_interval_cpu_ms": 1144,
+          "row_game_ms_cumulative": 34.522906,
+          "row_cp_ms_cumulative": 2.672992,
+          "row_gpu_ms_cumulative": 8.207136
+        },
+        {
+          "start_seq": 10,
+          "end_seq": 11,
+          "start_tick": 177157822,
+          "end_tick": 177163075,
+          "seconds": 5.253,
+          "frames": 137,
+          "main_cpu_ms_frame": 11.138686131386862,
+          "cp_cpu_ms_frame": 7.693430656934306,
+          "pending_cpu_ms_frame": 0.4233576642335766,
+          "frame_elapsed_ms": 38.26541454014598,
+          "cp_profile_elapsed_ms": 7.7001385109489044,
+          "gpu_timestamp_ns_per_frame": 37996603.56204379,
+          "gpu_timestamp_ms_per_frame": 37.996603562043795,
+          "sampler_frames_s": 26.080335046640016,
+          "submits_per_frame": 11.0,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_valid": true,
+          "main_interval_cpu_ms": 1526,
+          "cp_interval_cpu_ms": 1054,
+          "row_game_ms_cumulative": 33.956349,
+          "row_cp_ms_cumulative": 3.392657,
+          "row_gpu_ms_cumulative": 12.471668
+        },
+        {
+          "start_seq": 11,
+          "end_seq": 12,
+          "start_tick": 177163075,
+          "end_tick": 177168364,
+          "seconds": 5.289,
+          "frames": 181,
+          "main_cpu_ms_frame": 14.07182320441989,
+          "cp_cpu_ms_frame": 6.359116022099448,
+          "pending_cpu_ms_frame": 0.32044198895027626,
+          "frame_elapsed_ms": 29.23612853038674,
+          "cp_profile_elapsed_ms": 6.360136839779005,
+          "gpu_timestamp_ns_per_frame": 25284683.138121545,
+          "gpu_timestamp_ms_per_frame": 25.284683138121544,
+          "sampler_frames_s": 34.221970126678016,
+          "submits_per_frame": 10.01657458563536,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_valid": true,
+          "main_interval_cpu_ms": 2547,
+          "cp_interval_cpu_ms": 1151,
+          "row_game_ms_cumulative": 32.194007,
+          "row_cp_ms_cumulative": 3.864637,
+          "row_gpu_ms_cumulative": 14.50959
+        },
+        {
+          "start_seq": 12,
+          "end_seq": 13,
+          "start_tick": 177168364,
+          "end_tick": 177173628,
+          "seconds": 5.264,
+          "frames": 147,
+          "main_cpu_ms_frame": 29.73469387755102,
+          "cp_cpu_ms_frame": 1.748299319727891,
+          "pending_cpu_ms_frame": 0.8095238095238095,
+          "frame_elapsed_ms": 35.7423438367347,
+          "cp_profile_elapsed_ms": 1.7562677551020407,
+          "gpu_timestamp_ns_per_frame": 3056450.1768707484,
+          "gpu_timestamp_ms_per_frame": 3.0564501768707486,
+          "sampler_frames_s": 27.925531914893615,
+          "submits_per_frame": 7.020408163265306,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_valid": true,
+          "main_interval_cpu_ms": 4371,
+          "cp_interval_cpu_ms": 257,
+          "row_game_ms_cumulative": 32.399014,
+          "row_cp_ms_cumulative": 3.623446,
+          "row_gpu_ms_cumulative": 13.199387
+        },
+        {
+          "start_seq": 13,
+          "end_seq": 14,
+          "start_tick": 177173628,
+          "end_tick": 177178887,
+          "seconds": 5.259,
+          "frames": 148,
+          "main_cpu_ms_frame": 14.087837837837839,
+          "cp_cpu_ms_frame": 1.8581081081081081,
+          "pending_cpu_ms_frame": 0.7702702702702703,
+          "frame_elapsed_ms": 35.5998947027027,
+          "cp_profile_elapsed_ms": 1.8636518918918918,
+          "gpu_timestamp_ns_per_frame": 2983310.918918919,
+          "gpu_timestamp_ms_per_frame": 2.9833109189189186,
+          "sampler_frames_s": 28.142232363567217,
+          "submits_per_frame": 7.074324324324325,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_valid": true,
+          "main_interval_cpu_ms": 2085,
+          "cp_interval_cpu_ms": 275,
+          "row_game_ms_cumulative": 32.537123,
+          "row_cp_ms_cumulative": 3.441695,
+          "row_gpu_ms_cumulative": 12.144272
+        },
+        {
+          "start_seq": 14,
+          "end_seq": 15,
+          "start_tick": 177178887,
+          "end_tick": 177184208,
+          "seconds": 5.321,
+          "frames": 155,
+          "main_cpu_ms_frame": 1.0903225806451613,
+          "cp_cpu_ms_frame": 1.8451612903225807,
+          "pending_cpu_ms_frame": 0.7806451612903226,
+          "frame_elapsed_ms": 34.09109553548387,
+          "cp_profile_elapsed_ms": 1.8515268129032258,
+          "gpu_timestamp_ns_per_frame": 2922137.187096774,
+          "gpu_timestamp_ms_per_frame": 2.9221371870967743,
+          "sampler_frames_s": 29.129862807742906,
+          "submits_per_frame": 7.038709677419355,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_valid": true,
+          "main_interval_cpu_ms": 169,
+          "cp_interval_cpu_ms": 286,
+          "row_game_ms_cumulative": 32.50808,
+          "row_cp_ms_cumulative": 3.286483,
+          "row_gpu_ms_cumulative": 11.244127
+        },
+        {
+          "start_seq": 15,
+          "end_seq": 16,
+          "start_tick": 177184208,
+          "end_tick": 177189494,
+          "seconds": 5.286,
+          "frames": 30,
+          "main_cpu_ms_frame": 60.7,
+          "cp_cpu_ms_frame": 49.666666666666664,
+          "pending_cpu_ms_frame": 3.4,
+          "frame_elapsed_ms": 170.5067424,
+          "cp_profile_elapsed_ms": 49.192612266666664,
+          "gpu_timestamp_ns_per_frame": 23965297.066666666,
+          "gpu_timestamp_ms_per_frame": 23.965297066666665,
+          "sampler_frames_s": 5.675368898978434,
+          "submits_per_frame": 7.6,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_valid": true,
+          "main_interval_cpu_ms": 1821,
+          "cp_interval_cpu_ms": 1490,
+          "row_game_ms_cumulative": 34.154669,
+          "row_cp_ms_cumulative": 4.137648,
+          "row_gpu_ms_cumulative": 11.479995
+        },
+        {
+          "start_seq": 16,
+          "end_seq": 17,
+          "start_tick": 177189494,
+          "end_tick": 177194744,
+          "seconds": 5.25,
+          "frames": 31,
+          "main_cpu_ms_frame": 75.0,
+          "cp_cpu_ms_frame": 76.12903225806451,
+          "pending_cpu_ms_frame": 4.967741935483871,
+          "frame_elapsed_ms": 172.10471019354839,
+          "cp_profile_elapsed_ms": 76.15686296774193,
+          "gpu_timestamp_ns_per_frame": 46517758.96774194,
+          "gpu_timestamp_ms_per_frame": 46.51775896774193,
+          "sampler_frames_s": 5.904761904761905,
+          "submits_per_frame": 8.0,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_valid": true,
+          "main_interval_cpu_ms": 2325,
+          "cp_interval_cpu_ms": 2360,
+          "row_game_ms_cumulative": 35.316336,
+          "row_cp_ms_cumulative": 5.491557,
+          "row_gpu_ms_cumulative": 12.13868
+        },
+        {
+          "start_seq": 17,
+          "end_seq": 18,
+          "start_tick": 177194744,
+          "end_tick": 177199978,
+          "seconds": 5.234,
+          "frames": 31,
+          "main_cpu_ms_frame": 75.25806451612904,
+          "cp_cpu_ms_frame": 76.38709677419355,
+          "pending_cpu_ms_frame": 4.935483870967742,
+          "frame_elapsed_ms": 168.95563767741936,
+          "cp_profile_elapsed_ms": 76.48272619354839,
+          "gpu_timestamp_ns_per_frame": 46226007.741935484,
+          "gpu_timestamp_ms_per_frame": 46.22600774193548,
+          "sampler_frames_s": 5.92281238058846,
+          "submits_per_frame": 8.0,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_valid": true,
+          "main_interval_cpu_ms": 2333,
+          "cp_interval_cpu_ms": 2368,
+          "row_game_ms_cumulative": 36.371011,
+          "row_cp_ms_cumulative": 6.801513,
+          "row_gpu_ms_cumulative": 12.767672
+        },
+        {
+          "start_seq": 18,
+          "end_seq": 19,
+          "start_tick": 177199978,
+          "end_tick": 177205211,
+          "seconds": 5.233,
+          "frames": 64,
+          "main_cpu_ms_frame": 54.09375,
+          "cp_cpu_ms_frame": 36.28125,
+          "pending_cpu_ms_frame": 3.46875,
+          "frame_elapsed_ms": 83.398988,
+          "cp_profile_elapsed_ms": 36.4744345,
+          "gpu_timestamp_ns_per_frame": 35759102.0,
+          "gpu_timestamp_ms_per_frame": 35.759102,
+          "sampler_frames_s": 12.230078348939424,
+          "submits_per_frame": 7.984375,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_valid": true,
+          "main_interval_cpu_ms": 3462,
+          "cp_interval_cpu_ms": 2322,
+          "row_game_ms_cumulative": 36.758297,
+          "row_cp_ms_cumulative": 7.890427,
+          "row_gpu_ms_cumulative": 13.611394
+        },
+        {
+          "start_seq": 19,
+          "end_seq": 20,
+          "start_tick": 177205211,
+          "end_tick": 177210460,
+          "seconds": 5.249,
+          "frames": 135,
+          "main_cpu_ms_frame": 35.45925925925926,
+          "cp_cpu_ms_frame": 14.548148148148147,
+          "pending_cpu_ms_frame": 2.4296296296296296,
+          "frame_elapsed_ms": 39.02624711111111,
+          "cp_profile_elapsed_ms": 14.553965985185185,
+          "gpu_timestamp_ns_per_frame": 26313397.333333332,
+          "gpu_timestamp_ms_per_frame": 26.31339733333333,
+          "sampler_frames_s": 25.719184606591732,
+          "submits_per_frame": 8.0,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_valid": true,
+          "main_interval_cpu_ms": 4787,
+          "cp_interval_cpu_ms": 1964,
+          "row_game_ms_cumulative": 35.875587,
+          "row_cp_ms_cumulative": 8.369181,
+          "row_gpu_ms_cumulative": 14.523992
+        },
+        {
+          "start_seq": 20,
+          "end_seq": 21,
+          "start_tick": 177210460,
+          "end_tick": 177215703,
+          "seconds": 5.243,
+          "frames": 156,
+          "main_cpu_ms_frame": 30.006410256410255,
+          "cp_cpu_ms_frame": 14.48076923076923,
+          "pending_cpu_ms_frame": 2.2371794871794872,
+          "frame_elapsed_ms": 33.46460020512821,
+          "cp_profile_elapsed_ms": 14.466350153846154,
+          "gpu_timestamp_ns_per_frame": 26490036.717948716,
+          "gpu_timestamp_ms_per_frame": 26.490036717948716,
+          "sampler_frames_s": 29.753957657829485,
+          "submits_per_frame": 8.012820512820513,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_valid": true,
+          "main_interval_cpu_ms": 4681,
+          "cp_interval_cpu_ms": 2259,
+          "row_game_ms_cumulative": 34.581796,
+          "row_cp_ms_cumulative": 8.83658,
+          "row_gpu_ms_cumulative": 15.44129
+        },
+        {
+          "start_seq": 21,
+          "end_seq": 22,
+          "start_tick": 177215703,
+          "end_tick": 177220968,
+          "seconds": 5.265,
+          "frames": 158,
+          "main_cpu_ms_frame": 29.727848101265824,
+          "cp_cpu_ms_frame": 14.455696202531646,
+          "pending_cpu_ms_frame": 2.132911392405063,
+          "frame_elapsed_ms": 33.35183837974684,
+          "cp_profile_elapsed_ms": 14.458178632911391,
+          "gpu_timestamp_ns_per_frame": 26315729.620253164,
+          "gpu_timestamp_ms_per_frame": 26.315729620253165,
+          "sampler_frames_s": 30.009496676163344,
+          "submits_per_frame": 7.993670886075949,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_valid": true,
+          "main_interval_cpu_ms": 4697,
+          "cp_interval_cpu_ms": 2284,
+          "row_game_ms_cumulative": 33.451506,
+          "row_cp_ms_cumulative": 9.241602,
+          "row_gpu_ms_cumulative": 16.224766
+        },
+        {
+          "start_seq": 22,
+          "end_seq": 23,
+          "start_tick": 177220968,
+          "end_tick": 177226209,
+          "seconds": 5.241,
+          "frames": 159,
+          "main_cpu_ms_frame": 29.39622641509434,
+          "cp_cpu_ms_frame": 14.433962264150944,
+          "pending_cpu_ms_frame": 2.0314465408805034,
+          "frame_elapsed_ms": 33.09398440251572,
+          "cp_profile_elapsed_ms": 14.458930314465409,
+          "gpu_timestamp_ns_per_frame": 26164642.213836476,
+          "gpu_timestamp_ms_per_frame": 26.164642213836476,
+          "sampler_frames_s": 30.337721808815115,
+          "submits_per_frame": 7.9937106918239,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_valid": true,
+          "main_interval_cpu_ms": 4674,
+          "cp_interval_cpu_ms": 2295,
+          "row_game_ms_cumulative": 32.449883,
+          "row_cp_ms_cumulative": 9.594304,
+          "row_gpu_ms_cumulative": 16.896722
+        },
+        {
+          "start_seq": 23,
+          "end_seq": 24,
+          "start_tick": 177226209,
+          "end_tick": 177231452,
+          "seconds": 5.243,
+          "frames": 159,
+          "main_cpu_ms_frame": 29.465408805031448,
+          "cp_cpu_ms_frame": 14.433962264150944,
+          "pending_cpu_ms_frame": 1.9811320754716981,
+          "frame_elapsed_ms": 32.89465036477988,
+          "cp_profile_elapsed_ms": 14.433380226415094,
+          "gpu_timestamp_ns_per_frame": 26335779.018867925,
+          "gpu_timestamp_ms_per_frame": 26.335779018867925,
+          "sampler_frames_s": 30.326149151249282,
+          "submits_per_frame": 8.0,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_valid": true,
+          "main_interval_cpu_ms": 4685,
+          "cp_interval_cpu_ms": 2295,
+          "row_game_ms_cumulative": 31.564105,
+          "row_cp_ms_cumulative": 9.900721,
+          "row_gpu_ms_cumulative": 17.494416
+        }
+      ],
+      "slices": {
+        "end_seq20_22": {
+          "end_sequences": [
+            20,
+            21,
+            22
+          ],
+          "duration_s": 15.757,
+          "frames": 449,
+          "clocks_valid": true,
+          "weighted": {
+            "main_cpu_ms_frame": 31.547884187082406,
+            "cp_cpu_ms_frame": 14.492204899777283,
+            "gpu_timestamp_ms_per_frame": 26.37558941648107,
+            "frame_elapsed_ms": 35.09713019153674,
+            "cp_profile_elapsed_ms": 14.48981794209354,
+            "submits_per_frame": 8.002227171492205
+          },
+          "sampler_frames_s": 28.495271942628673,
+          "dispersion": {
+            "main_cpu_ms_frame": {
+              "median": 30.006410256410255,
+              "mad": 0.2785621551444315,
+              "min": 29.727848101265824,
+              "max": 35.45925925925926,
+              "range_percent_of_median": 19.10062253037762
+            },
+            "cp_cpu_ms_frame": {
+              "median": 14.48076923076923,
+              "mad": 0.025073028237583728,
+              "min": 14.455696202531646,
+              "max": 14.548148148148147,
+              "range_percent_of_median": 0.6384463707912431
+            },
+            "gpu_timestamp_ms_per_frame": {
+              "median": 26.315729620253165,
+              "mad": 0.0023322869198345586,
+              "min": 26.31339733333333,
+              "max": 26.490036717948716,
+              "range_percent_of_median": 0.6712311882070678
+            },
+            "frame_elapsed_ms": {
+              "median": 33.46460020512821,
+              "mad": 0.11276182538136936,
+              "min": 33.35183837974684,
+              "max": 39.02624711111111,
+              "range_percent_of_median": 16.956451583409958
+            },
+            "cp_profile_elapsed_ms": {
+              "median": 14.466350153846154,
+              "mad": 0.00817152093476281,
+              "min": 14.458178632911391,
+              "max": 14.553965985185185,
+              "range_percent_of_median": 0.662139041673389
+            },
+            "submits_per_frame": {
+              "median": 8.0,
+              "mad": 0.006329113924050667,
+              "min": 7.993670886075949,
+              "max": 8.012820512820513,
+              "range_percent_of_median": 0.23937033430704302
+            },
+            "sampler_frames_s": {
+              "median": 29.753957657829485,
+              "mad": 0.2555390183338595,
+              "min": 25.719184606591732,
+              "max": 30.009496676163344,
+              "range_percent_of_median": 14.419298833823055
+            }
+          },
+          "within_slice_frame_range_under10percent": false,
+          "requested_end_sequences": [
+            20,
+            21,
+            22
+          ],
+          "missing_end_sequences": []
+        },
+        "strict_seq20_to22": {
+          "end_sequences": [
+            21,
+            22
+          ],
+          "duration_s": 10.508,
+          "frames": 314,
+          "clocks_valid": true,
+          "weighted": {
+            "main_cpu_ms_frame": 29.866242038216562,
+            "cp_cpu_ms_frame": 14.468152866242038,
+            "gpu_timestamp_ms_per_frame": 26.40232805095542,
+            "frame_elapsed_ms": 33.407860178343945,
+            "cp_profile_elapsed_ms": 14.46223836942675,
+            "submits_per_frame": 8.003184713375797
+          },
+          "sampler_frames_s": 29.881994670727067,
+          "dispersion": {
+            "main_cpu_ms_frame": {
+              "median": 29.86712917883804,
+              "mad": 0.13928107757221575,
+              "min": 29.727848101265824,
+              "max": 30.006410256410255,
+              "range_percent_of_median": 0.9326713440600881
+            },
+            "cp_cpu_ms_frame": {
+              "median": 14.468232716650437,
+              "mad": 0.012536514118791864,
+              "min": 14.455696202531646,
+              "max": 14.48076923076923,
+              "range_percent_of_median": 0.17329710358286537
+            },
+            "gpu_timestamp_ms_per_frame": {
+              "median": 26.40288316910094,
+              "mad": 0.08715354884777504,
+              "min": 26.315729620253165,
+              "max": 26.490036717948716,
+              "range_percent_of_median": 0.6601820588273486
+            },
+            "frame_elapsed_ms": {
+              "median": 33.40821929243752,
+              "mad": 0.05638091269068468,
+              "min": 33.35183837974684,
+              "max": 33.46460020512821,
+              "range_percent_of_median": 0.337527194713113
+            },
+            "cp_profile_elapsed_ms": {
+              "median": 14.462264393378772,
+              "mad": 0.004085760467381405,
+              "min": 14.458178632911391,
+              "max": 14.466350153846154,
+              "range_percent_of_median": 0.05650236168067817
+            },
+            "submits_per_frame": {
+              "median": 8.00324569944823,
+              "mad": 0.00957481337228172,
+              "min": 7.993670886075949,
+              "max": 8.012820512820513,
+              "range_percent_of_median": 0.23927325817178993
+            },
+            "sampler_frames_s": {
+              "median": 29.881727166996413,
+              "mad": 0.12776950916692975,
+              "min": 29.753957657829485,
+              "max": 30.009496676163344,
+              "range_percent_of_median": 0.8551681665044305
+            }
+          },
+          "within_slice_frame_range_under10percent": true,
+          "requested_end_sequences": [
+            21,
+            22
+          ],
+          "missing_end_sequences": []
+        },
+        "end_seq21_23_sensitivity": {
+          "end_sequences": [
+            21,
+            22,
+            23
+          ],
+          "duration_s": 15.748999999999999,
+          "frames": 473,
+          "clocks_valid": true,
+          "weighted": {
+            "main_cpu_ms_frame": 29.708245243128964,
+            "cp_cpu_ms_frame": 14.456659619450317,
+            "gpu_timestamp_ms_per_frame": 26.32242942917547,
+            "frame_elapsed_ms": 33.30235013953488,
+            "cp_profile_elapsed_ms": 14.461126359408032,
+            "submits_per_frame": 8.0
+          },
+          "sampler_frames_s": 30.033652930344786,
+          "dispersion": {
+            "main_cpu_ms_frame": {
+              "median": 29.727848101265824,
+              "mad": 0.2785621551444315,
+              "min": 29.39622641509434,
+              "max": 30.006410256410255,
+              "range_percent_of_median": 2.052566466423561
+            },
+            "cp_cpu_ms_frame": {
+              "median": 14.455696202531646,
+              "mad": 0.021733938380702256,
+              "min": 14.433962264150944,
+              "max": 14.48076923076923,
+              "range_percent_of_median": 0.32379600375171563
+            },
+            "gpu_timestamp_ms_per_frame": {
+              "median": 26.315729620253165,
+              "mad": 0.15108740641668916,
+              "min": 26.164642213836476,
+              "max": 26.490036717948716,
+              "range_percent_of_median": 1.2365019279640586
+            },
+            "frame_elapsed_ms": {
+              "median": 33.35183837974684,
+              "mad": 0.11276182538136936,
+              "min": 33.09398440251572,
+              "max": 33.46460020512821,
+              "range_percent_of_median": 1.1112305066743886
+            },
+            "cp_profile_elapsed_ms": {
+              "median": 14.458930314465409,
+              "mad": 0.0007516815540178357,
+              "min": 14.458178632911391,
+              "max": 14.466350153846154,
+              "range_percent_of_median": 0.056515390537484146
+            },
+            "submits_per_frame": {
+              "median": 7.9937106918239,
+              "mad": 3.980574795026115e-05,
+              "min": 7.993670886075949,
+              "max": 8.012820512820513,
+              "range_percent_of_median": 0.2395586665920997
+            },
+            "sampler_frames_s": {
+              "median": 30.009496676163344,
+              "mad": 0.2555390183338595,
+              "min": 29.753957657829485,
+              "max": 30.337721808815115,
+              "range_percent_of_median": 1.9452647183160383
+            }
+          },
+          "within_slice_frame_range_under10percent": true,
+          "requested_end_sequences": [
+            21,
+            22,
+            23
+          ],
+          "missing_end_sequences": []
+        }
+      }
+    },
+    {
+      "label": "v1",
+      "build": "ad8f917d5999bc43bfd22eb2858227cc",
+      "run": "709285ed5ce74cf05ad1cd799d2fdc11",
+      "telemetry": "V:\\masseffect\\me1-sw2\\out\\t2634\\collection\\v1\\ad8f917d5999bc43bfd22eb2858227cc\\709285ed5ce74cf05ad1cd799d2fdc11\\t8-telemetry.log",
+      "sha256": "3ac245e5adaf30e11feaf1366ff867f54dbee67fad40ed9d662ccdfd4abbda1b",
+      "manifest_sha256": "b5cdca135d1a5eb1cab79f91b677a507ae56179b25e34c9322d46f6a25c647dd",
+      "windows": [
+        {
+          "start_seq": 5,
+          "end_seq": 6,
+          "start_tick": 177869507,
+          "end_tick": 177874751,
+          "seconds": 5.244,
+          "frames": 148,
+          "main_cpu_ms_frame": 24.33783783783784,
+          "cp_cpu_ms_frame": 1.385135135135135,
+          "pending_cpu_ms_frame": 0.7162162162162162,
+          "frame_elapsed_ms": 35.4084547027027,
+          "cp_profile_elapsed_ms": 1.3891072432432434,
+          "gpu_timestamp_ns_per_frame": 2931193.081081081,
+          "gpu_timestamp_ms_per_frame": 2.9311930810810813,
+          "sampler_frames_s": 28.222730739893212,
+          "submits_per_frame": 7.0675675675675675,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_valid": true,
+          "main_interval_cpu_ms": 3602,
+          "cp_interval_cpu_ms": 205,
+          "row_game_ms_cumulative": 33.837281,
+          "row_cp_ms_cumulative": 1.453987,
+          "row_gpu_ms_cumulative": 3.031694
+        },
+        {
+          "start_seq": 6,
+          "end_seq": 7,
+          "start_tick": 177874751,
+          "end_tick": 177879948,
+          "seconds": 5.197,
+          "frames": 154,
+          "main_cpu_ms_frame": 27.266233766233768,
+          "cp_cpu_ms_frame": 1.3116883116883118,
+          "pending_cpu_ms_frame": 0.6948051948051948,
+          "frame_elapsed_ms": 33.80876862337662,
+          "cp_profile_elapsed_ms": 1.317419012987013,
+          "gpu_timestamp_ns_per_frame": 2837926.025974026,
+          "gpu_timestamp_ms_per_frame": 2.837926025974026,
+          "sampler_frames_s": 29.632480277082934,
+          "submits_per_frame": 7.012987012987013,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_valid": true,
+          "main_interval_cpu_ms": 4199,
+          "cp_interval_cpu_ms": 202,
+          "row_game_ms_cumulative": 33.344945,
+          "row_cp_ms_cumulative": 1.404031,
+          "row_gpu_ms_cumulative": 2.960814
+        },
+        {
+          "start_seq": 7,
+          "end_seq": 8,
+          "start_tick": 177879948,
+          "end_tick": 177885160,
+          "seconds": 5.212,
+          "frames": 143,
+          "main_cpu_ms_frame": 33.81818181818182,
+          "cp_cpu_ms_frame": 1.3986013986013985,
+          "pending_cpu_ms_frame": 0.7202797202797203,
+          "frame_elapsed_ms": 36.373043916083915,
+          "cp_profile_elapsed_ms": 1.402107972027972,
+          "gpu_timestamp_ns_per_frame": 2945769.846153846,
+          "gpu_timestamp_ms_per_frame": 2.945769846153846,
+          "sampler_frames_s": 27.436684574059864,
+          "submits_per_frame": 7.090909090909091,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_valid": true,
+          "main_interval_cpu_ms": 4836,
+          "cp_interval_cpu_ms": 200,
+          "row_game_ms_cumulative": 33.757209,
+          "row_cp_ms_cumulative": 1.403544,
+          "row_gpu_ms_cumulative": 2.957
+        },
+        {
+          "start_seq": 8,
+          "end_seq": 9,
+          "start_tick": 177885160,
+          "end_tick": 177890379,
+          "seconds": 5.219,
+          "frames": 148,
+          "main_cpu_ms_frame": 19.68918918918919,
+          "cp_cpu_ms_frame": 1.5337837837837838,
+          "pending_cpu_ms_frame": 0.7972972972972973,
+          "frame_elapsed_ms": 33.58286075675676,
+          "cp_profile_elapsed_ms": 1.474358054054054,
+          "gpu_timestamp_ns_per_frame": 2890809.7297297297,
+          "gpu_timestamp_ms_per_frame": 2.8908097297297295,
+          "sampler_frames_s": 28.35792297374976,
+          "submits_per_frame": 7.027027027027027,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_valid": true,
+          "main_interval_cpu_ms": 2914,
+          "cp_interval_cpu_ms": 227,
+          "row_game_ms_cumulative": 33.4145,
+          "row_cp_ms_cumulative": 1.418263,
+          "row_gpu_ms_cumulative": 2.943241
+        },
+        {
+          "start_seq": 9,
+          "end_seq": 10,
+          "start_tick": 177890379,
+          "end_tick": 177895657,
+          "seconds": 5.278,
+          "frames": 111,
+          "main_cpu_ms_frame": 11.45045045045045,
+          "cp_cpu_ms_frame": 10.297297297297296,
+          "pending_cpu_ms_frame": 0.5675675675675675,
+          "frame_elapsed_ms": 49.81427027027027,
+          "cp_profile_elapsed_ms": 10.36302154954955,
+          "gpu_timestamp_ns_per_frame": 41223273.51351351,
+          "gpu_timestamp_ms_per_frame": 41.22327351351351,
+          "sampler_frames_s": 21.03069344448655,
+          "submits_per_frame": 11.072072072072071,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_valid": true,
+          "main_interval_cpu_ms": 1271,
+          "cp_interval_cpu_ms": 1143,
+          "row_game_ms_cumulative": 34.228691,
+          "row_cp_ms_cumulative": 2.624665,
+          "row_gpu_ms_cumulative": 8.106162
+        },
+        {
+          "start_seq": 10,
+          "end_seq": 11,
+          "start_tick": 177895657,
+          "end_tick": 177900916,
+          "seconds": 5.259,
+          "frames": 137,
+          "main_cpu_ms_frame": 10.97080291970803,
+          "cp_cpu_ms_frame": 7.737226277372263,
+          "pending_cpu_ms_frame": 0.4233576642335766,
+          "frame_elapsed_ms": 38.33612613138686,
+          "cp_profile_elapsed_ms": 7.697600700729927,
+          "gpu_timestamp_ns_per_frame": 38110390.189781025,
+          "gpu_timestamp_ms_per_frame": 38.11039018978102,
+          "sampler_frames_s": 26.05057995816695,
+          "submits_per_frame": 11.058394160583942,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_valid": true,
+          "main_interval_cpu_ms": 1503,
+          "cp_interval_cpu_ms": 1060,
+          "row_game_ms_cumulative": 33.716344,
+          "row_cp_ms_cumulative": 3.348615,
+          "row_gpu_ms_cumulative": 12.388015
+        },
+        {
+          "start_seq": 11,
+          "end_seq": 12,
+          "start_tick": 177900916,
+          "end_tick": 177906204,
+          "seconds": 5.288,
+          "frames": 151,
+          "main_cpu_ms_frame": 23.072847682119207,
+          "cp_cpu_ms_frame": 4.324503311258278,
+          "pending_cpu_ms_frame": 0.5165562913907285,
+          "frame_elapsed_ms": 35.02140249006622,
+          "cp_profile_elapsed_ms": 4.380396291390729,
+          "gpu_timestamp_ns_per_frame": 15603841.695364239,
+          "gpu_timestamp_ms_per_frame": 15.603841695364238,
+          "sampler_frames_s": 28.55521936459909,
+          "submits_per_frame": 8.748344370860927,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_valid": true,
+          "main_interval_cpu_ms": 3484,
+          "cp_interval_cpu_ms": 653,
+          "row_game_ms_cumulative": 33.298364,
+          "row_cp_ms_cumulative": 3.488848,
+          "row_gpu_ms_cumulative": 12.82509
+        },
+        {
+          "start_seq": 12,
+          "end_seq": 13,
+          "start_tick": 177906204,
+          "end_tick": 177911479,
+          "seconds": 5.275,
+          "frames": 158,
+          "main_cpu_ms_frame": 26.68354430379747,
+          "cp_cpu_ms_frame": 1.6582278481012658,
+          "pending_cpu_ms_frame": 0.7784810126582279,
+          "frame_elapsed_ms": 33.47404820253165,
+          "cp_profile_elapsed_ms": 1.6611935189873417,
+          "gpu_timestamp_ns_per_frame": 2856115.8481012657,
+          "gpu_timestamp_ms_per_frame": 2.8561158481012656,
+          "sampler_frames_s": 29.95260663507109,
+          "submits_per_frame": 7.006329113924051,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_valid": true,
+          "main_interval_cpu_ms": 4216,
+          "cp_interval_cpu_ms": 262,
+          "row_game_ms_cumulative": 33.113407,
+          "row_cp_ms_cumulative": 3.261291,
+          "row_gpu_ms_cumulative": 11.583878
+        },
+        {
+          "start_seq": 13,
+          "end_seq": 14,
+          "start_tick": 177911479,
+          "end_tick": 177916730,
+          "seconds": 5.251,
+          "frames": 148,
+          "main_cpu_ms_frame": 3.7162162162162162,
+          "cp_cpu_ms_frame": 1.9797297297297298,
+          "pending_cpu_ms_frame": 0.75,
+          "frame_elapsed_ms": 35.52388605405405,
+          "cp_profile_elapsed_ms": 1.9837876756756758,
+          "gpu_timestamp_ns_per_frame": 3038706.5945945946,
+          "gpu_timestamp_ms_per_frame": 3.0387065945945944,
+          "sampler_frames_s": 28.185107598552655,
+          "submits_per_frame": 7.074324324324325,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_valid": true,
+          "main_interval_cpu_ms": 550,
+          "cp_interval_cpu_ms": 293,
+          "row_game_ms_cumulative": 33.157973,
+          "row_cp_ms_cumulative": 3.127861,
+          "row_gpu_ms_cumulative": 10.691369
+        },
+        {
+          "start_seq": 14,
+          "end_seq": 15,
+          "start_tick": 177916730,
+          "end_tick": 177922070,
+          "seconds": 5.34,
+          "frames": 117,
+          "main_cpu_ms_frame": 2.051282051282051,
+          "cp_cpu_ms_frame": 5.170940170940171,
+          "pending_cpu_ms_frame": 0.7863247863247863,
+          "frame_elapsed_ms": 33.25460266666667,
+          "cp_profile_elapsed_ms": 1.7216730256410258,
+          "gpu_timestamp_ns_per_frame": 2899016.752136752,
+          "gpu_timestamp_ms_per_frame": 2.899016752136752,
+          "sampler_frames_s": 21.910112359550563,
+          "submits_per_frame": 7.0,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_valid": true,
+          "main_interval_cpu_ms": 240,
+          "cp_interval_cpu_ms": 605,
+          "row_game_ms_cumulative": 33.034029,
+          "row_cp_ms_cumulative": 3.02061,
+          "row_gpu_ms_cumulative": 10.097037
+        },
+        {
+          "start_seq": 15,
+          "end_seq": 16,
+          "start_tick": 177922070,
+          "end_tick": 177927330,
+          "seconds": 5.26,
+          "frames": 24,
+          "main_cpu_ms_frame": 106.83333333333333,
+          "cp_cpu_ms_frame": 79.5,
+          "pending_cpu_ms_frame": 5.916666666666667,
+          "frame_elapsed_ms": 276.5029133333333,
+          "cp_profile_elapsed_ms": 96.06232,
+          "gpu_timestamp_ns_per_frame": 49004397.333333336,
+          "gpu_timestamp_ms_per_frame": 49.00439733333334,
+          "sampler_frames_s": 4.562737642585551,
+          "submits_per_frame": 8.208333333333334,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_valid": true,
+          "main_interval_cpu_ms": 2564,
+          "cp_interval_cpu_ms": 1908,
+          "row_game_ms_cumulative": 35.304734,
+          "row_cp_ms_cumulative": 4.453858,
+          "row_gpu_ms_cumulative": 10.69638
+        },
+        {
+          "start_seq": 16,
+          "end_seq": 17,
+          "start_tick": 177927330,
+          "end_tick": 177932576,
+          "seconds": 5.246,
+          "frames": 31,
+          "main_cpu_ms_frame": 75.45161290322581,
+          "cp_cpu_ms_frame": 75.93548387096774,
+          "pending_cpu_ms_frame": 5.0,
+          "frame_elapsed_ms": 169.33003251612905,
+          "cp_profile_elapsed_ms": 75.96634425806452,
+          "gpu_timestamp_ns_per_frame": 46263192.77419355,
+          "gpu_timestamp_ms_per_frame": 46.26319277419355,
+          "sampler_frames_s": 5.909264201296225,
+          "submits_per_frame": 8.0,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_valid": true,
+          "main_interval_cpu_ms": 2339,
+          "cp_interval_cpu_ms": 2354,
+          "row_game_ms_cumulative": 36.437413,
+          "row_cp_ms_cumulative": 5.849004,
+          "row_gpu_ms_cumulative": 11.390257
+        },
+        {
+          "start_seq": 17,
+          "end_seq": 18,
+          "start_tick": 177932576,
+          "end_tick": 177937817,
+          "seconds": 5.241,
+          "frames": 31,
+          "main_cpu_ms_frame": 74.3225806451613,
+          "cp_cpu_ms_frame": 76.70967741935483,
+          "pending_cpu_ms_frame": 5.0,
+          "frame_elapsed_ms": 166.56248877419355,
+          "cp_profile_elapsed_ms": 76.4369104516129,
+          "gpu_timestamp_ns_per_frame": 47444221.93548387,
+          "gpu_timestamp_ms_per_frame": 47.444221935483874,
+          "sampler_frames_s": 5.914901736309865,
+          "submits_per_frame": 8.03225806451613,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_valid": true,
+          "main_interval_cpu_ms": 2304,
+          "cp_interval_cpu_ms": 2378,
+          "row_game_ms_cumulative": 37.464779,
+          "row_cp_ms_cumulative": 7.19976,
+          "row_gpu_ms_cumulative": 12.080179
+        },
+        {
+          "start_seq": 18,
+          "end_seq": 19,
+          "start_tick": 177937817,
+          "end_tick": 177943080,
+          "seconds": 5.263,
+          "frames": 32,
+          "main_cpu_ms_frame": 73.71875,
+          "cp_cpu_ms_frame": 75.8125,
+          "pending_cpu_ms_frame": 4.875,
+          "frame_elapsed_ms": 165.284772,
+          "cp_profile_elapsed_ms": 75.950176,
+          "gpu_timestamp_ns_per_frame": 45894904.0,
+          "gpu_timestamp_ms_per_frame": 45.894904,
+          "sampler_frames_s": 6.080182405472164,
+          "submits_per_frame": 8.0,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_valid": true,
+          "main_interval_cpu_ms": 2359,
+          "cp_interval_cpu_ms": 2426,
+          "row_game_ms_cumulative": 38.469522,
+          "row_cp_ms_cumulative": 8.531487,
+          "row_gpu_ms_cumulative": 12.735186
+        },
+        {
+          "start_seq": 19,
+          "end_seq": 20,
+          "start_tick": 177943080,
+          "end_tick": 177948340,
+          "seconds": 5.26,
+          "frames": 35,
+          "main_cpu_ms_frame": 70.05714285714286,
+          "cp_cpu_ms_frame": 69.91428571428571,
+          "pending_cpu_ms_frame": 4.628571428571429,
+          "frame_elapsed_ms": 153.0724470857143,
+          "cp_profile_elapsed_ms": 70.27048959999999,
+          "gpu_timestamp_ns_per_frame": 43462755.657142855,
+          "gpu_timestamp_ms_per_frame": 43.46275565714286,
+          "sampler_frames_s": 6.653992395437263,
+          "submits_per_frame": 7.9714285714285715,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_valid": true,
+          "main_interval_cpu_ms": 2452,
+          "cp_interval_cpu_ms": 2447,
+          "row_game_ms_cumulative": 39.389282,
+          "row_cp_ms_cumulative": 9.81238,
+          "row_gpu_ms_cumulative": 13.372687
+        },
+        {
+          "start_seq": 20,
+          "end_seq": 21,
+          "start_tick": 177948340,
+          "end_tick": 177953578,
+          "seconds": 5.238,
+          "frames": 59,
+          "main_cpu_ms_frame": 59.88135593220339,
+          "cp_cpu_ms_frame": 39.728813559322035,
+          "pending_cpu_ms_frame": 3.305084745762712,
+          "frame_elapsed_ms": 88.5771286779661,
+          "cp_profile_elapsed_ms": 39.67904,
+          "gpu_timestamp_ns_per_frame": 34679720.13559322,
+          "gpu_timestamp_ms_per_frame": 34.67972013559322,
+          "sampler_frames_s": 11.263841160748376,
+          "submits_per_frame": 8.0,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_valid": true,
+          "main_interval_cpu_ms": 3533,
+          "cp_interval_cpu_ms": 2344,
+          "row_game_ms_cumulative": 39.710599,
+          "row_cp_ms_cumulative": 10.82162,
+          "row_gpu_ms_cumulative": 14.092684
+        },
+        {
+          "start_seq": 21,
+          "end_seq": 22,
+          "start_tick": 177953578,
+          "end_tick": 177958949,
+          "seconds": 5.371,
+          "frames": 60,
+          "main_cpu_ms_frame": 61.333333333333336,
+          "cp_cpu_ms_frame": 33.766666666666666,
+          "pending_cpu_ms_frame": 2.9833333333333334,
+          "frame_elapsed_ms": 87.90817546666666,
+          "cp_profile_elapsed_ms": 33.842301866666666,
+          "gpu_timestamp_ns_per_frame": 31997387.733333334,
+          "gpu_timestamp_ms_per_frame": 31.997387733333333,
+          "sampler_frames_s": 11.171104077452988,
+          "submits_per_frame": 9.0,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_valid": true,
+          "main_interval_cpu_ms": 3680,
+          "cp_interval_cpu_ms": 2026,
+          "row_game_ms_cumulative": 40.187518,
+          "row_cp_ms_cumulative": 11.586426,
+          "row_gpu_ms_cumulative": 14.687525
+        },
+        {
+          "start_seq": 22,
+          "end_seq": 23,
+          "start_tick": 177958949,
+          "end_tick": 177964186,
+          "seconds": 5.237,
+          "frames": 128,
+          "main_cpu_ms_frame": 35.453125,
+          "cp_cpu_ms_frame": 8.015625,
+          "pending_cpu_ms_frame": 0.5234375,
+          "frame_elapsed_ms": 41.967941,
+          "cp_profile_elapsed_ms": 8.023929,
+          "gpu_timestamp_ns_per_frame": 27835991.75,
+          "gpu_timestamp_ms_per_frame": 27.83599175,
+          "sampler_frames_s": 24.44147412640825,
+          "submits_per_frame": 9.4609375,
+          "clocks": {
+            "clk_cpu_mhz": [
+              998,
+              998
+            ],
+            "clk_gpu_mhz": [
+              1007,
+              1007
+            ],
+            "clk_emc_mhz": [
+              3200,
+              3200
+            ]
+          },
+          "clock_valid": true,
+          "main_interval_cpu_ms": 4538,
+          "cp_interval_cpu_ms": 1026,
+          "row_game_ms_cumulative": 39.774297,
+          "row_cp_ms_cumulative": 11.350646,
+          "row_gpu_ms_cumulative": 15.557744
+        }
+      ],
+      "slices": {
+        "end_seq20_22": {
+          "end_sequences": [
+            20,
+            21,
+            22
+          ],
+          "duration_s": 15.869,
+          "frames": 154,
+          "clocks_valid": true,
+          "weighted": {
+            "main_cpu_ms_frame": 62.75974025974026,
+            "cp_cpu_ms_frame": 44.26623376623377,
+            "gpu_timestamp_ms_per_frame": 35.6308,
+            "frame_elapsed_ms": 102.97452446753246,
+            "cp_profile_elapsed_ms": 44.35758836363636,
+            "submits_per_frame": 8.383116883116884
+          },
+          "sampler_frames_s": 9.704455227172474,
+          "dispersion": {
+            "main_cpu_ms_frame": {
+              "median": 61.333333333333336,
+              "mad": 1.4519774011299447,
+              "min": 59.88135593220339,
+              "max": 70.05714285714286,
+              "range_percent_of_median": 16.590956942836097
+            },
+            "cp_cpu_ms_frame": {
+              "median": 39.728813559322035,
+              "mad": 5.962146892655369,
+              "min": 33.766666666666666,
+              "max": 69.91428571428571,
+              "range_percent_of_median": 90.98590118641312
+            },
+            "gpu_timestamp_ms_per_frame": {
+              "median": 34.67972013559322,
+              "mad": 2.6823324022598882,
+              "min": 31.997387733333333,
+              "max": 43.46275565714286,
+              "range_percent_of_median": 33.06072793834961
+            },
+            "frame_elapsed_ms": {
+              "median": 88.5771286779661,
+              "mad": 0.6689532112994385,
+              "min": 87.90817546666666,
+              "max": 153.0724470857143,
+              "range_percent_of_median": 73.5678301968457
+            },
+            "cp_profile_elapsed_ms": {
+              "median": 39.67904,
+              "mad": 5.836738133333334,
+              "min": 33.842301866666666,
+              "max": 70.27048959999999,
+              "range_percent_of_median": 91.80712974238622
+            },
+            "submits_per_frame": {
+              "median": 8.0,
+              "mad": 0.02857142857142847,
+              "min": 7.9714285714285715,
+              "max": 9.0,
+              "range_percent_of_median": 12.857142857142856
+            },
+            "sampler_frames_s": {
+              "median": 11.171104077452988,
+              "mad": 0.09273708329538799,
+              "min": 6.653992395437263,
+              "max": 11.263841160748376,
+              "range_percent_of_median": 41.26582953080998
+            }
+          },
+          "within_slice_frame_range_under10percent": false,
+          "requested_end_sequences": [
+            20,
+            21,
+            22
+          ],
+          "missing_end_sequences": []
+        },
+        "strict_seq20_to22": {
+          "end_sequences": [
+            21,
+            22
+          ],
+          "duration_s": 10.609000000000002,
+          "frames": 119,
+          "clocks_valid": true,
+          "weighted": {
+            "main_cpu_ms_frame": 60.61344537815126,
+            "cp_cpu_ms_frame": 36.72268907563025,
+            "gpu_timestamp_ms_per_frame": 33.3272836302521,
+            "frame_elapsed_ms": 88.2398413445378,
+            "cp_profile_elapsed_ms": 36.73614682352942,
+            "submits_per_frame": 8.504201680672269
+          },
+          "sampler_frames_s": 11.216891318691674,
+          "dispersion": {
+            "main_cpu_ms_frame": {
+              "median": 60.60734463276836,
+              "mad": 0.7259887005649723,
+              "min": 59.88135593220339,
+              "max": 61.333333333333336,
+              "range_percent_of_median": 2.3957119552551873
+            },
+            "cp_cpu_ms_frame": {
+              "median": 36.74774011299435,
+              "mad": 2.9810734463276845,
+              "min": 33.766666666666666,
+              "max": 39.728813559322035,
+              "range_percent_of_median": 16.224526662925584
+            },
+            "gpu_timestamp_ms_per_frame": {
+              "median": 33.33855393446328,
+              "mad": 1.3411662011299441,
+              "min": 31.997387733333333,
+              "max": 34.67972013559322,
+              "range_percent_of_median": 8.045737099253916
+            },
+            "frame_elapsed_ms": {
+              "median": 88.24265207231639,
+              "mad": 0.33447660564971926,
+              "min": 87.90817546666666,
+              "max": 88.5771286779661,
+              "range_percent_of_median": 0.7580837560856849
+            },
+            "cp_profile_elapsed_ms": {
+              "median": 36.76067093333333,
+              "mad": 2.918369066666667,
+              "min": 33.842301866666666,
+              "max": 39.67904,
+              "range_percent_of_median": 15.877670306721136
+            },
+            "submits_per_frame": {
+              "median": 8.5,
+              "mad": 0.5,
+              "min": 8.0,
+              "max": 9.0,
+              "range_percent_of_median": 11.76470588235294
+            },
+            "sampler_frames_s": {
+              "median": 11.217472619100683,
+              "mad": 0.046368541647693995,
+              "min": 11.171104077452988,
+              "max": 11.263841160748376,
+              "range_percent_of_median": 0.8267199434699652
+            }
+          },
+          "within_slice_frame_range_under10percent": true,
+          "requested_end_sequences": [
+            21,
+            22
+          ],
+          "missing_end_sequences": []
+        },
+        "end_seq21_23_sensitivity": {
+          "end_sequences": [
+            21,
+            22,
+            23
+          ],
+          "duration_s": 15.846,
+          "frames": 247,
+          "clocks_valid": true,
+          "weighted": {
+            "main_cpu_ms_frame": 47.5748987854251,
+            "cp_cpu_ms_frame": 21.846153846153847,
+            "gpu_timestamp_ms_per_frame": 30.481593910931178,
+            "frame_elapsed_ms": 64.26088084210527,
+            "cp_profile_elapsed_ms": 21.85694082591093,
+            "submits_per_frame": 9.0
+          },
+          "sampler_frames_s": 15.587529976019185,
+          "dispersion": {
+            "main_cpu_ms_frame": {
+              "median": 59.88135593220339,
+              "mad": 1.4519774011299447,
+              "min": 35.453125,
+              "max": 61.333333333333336,
+              "range_percent_of_median": 43.21914213605058
+            },
+            "cp_cpu_ms_frame": {
+              "median": 33.766666666666666,
+              "mad": 5.962146892655369,
+              "min": 8.015625,
+              "max": 39.728813559322035,
+              "range_percent_of_median": 93.91862357153614
+            },
+            "gpu_timestamp_ms_per_frame": {
+              "median": 31.997387733333333,
+              "mad": 2.6823324022598882,
+              "min": 27.83599175,
+              "max": 34.67972013559322,
+              "range_percent_of_median": 21.388397211137818
+            },
+            "frame_elapsed_ms": {
+              "median": 87.90817546666666,
+              "mad": 0.6689532112994385,
+              "min": 41.967941,
+              "max": 88.5771286779661,
+              "range_percent_of_median": 53.02031060312421
+            },
+            "cp_profile_elapsed_ms": {
+              "median": 33.842301866666666,
+              "mad": 5.836738133333334,
+              "min": 8.023929,
+              "max": 39.67904,
+              "range_percent_of_median": 93.53710963490647
+            },
+            "submits_per_frame": {
+              "median": 9.0,
+              "mad": 0.4609375,
+              "min": 8.0,
+              "max": 9.4609375,
+              "range_percent_of_median": 16.23263888888889
+            },
+            "sampler_frames_s": {
+              "median": 11.263841160748376,
+              "mad": 0.09273708329538799,
+              "min": 11.171104077452988,
+              "max": 24.44147412640825,
+              "range_percent_of_median": 117.81389545157232
+            }
+          },
+          "within_slice_frame_range_under10percent": false,
+          "requested_end_sequences": [
+            21,
+            22,
+            23
+          ],
+          "missing_end_sequences": []
+        }
+      }
+    }
+  ],
+  "selection": {
+    "primary": "End sequences20,21,22 selected by task, not optimized from CPU outcome",
+    "strict": "seq20->22 = end21,end22 retained to remove naming ambiguity",
+    "sensitivity": "V1 end21..23 retained as nearby interval; no claim that adjacent sequences match camera",
+    "semantic_region": "Late loaded Normandy per task context; logs contain no camera transform or view ID to accredit fixed view"
+  },
+  "metric_semantics": {
+    "main_cp_cpu": "end SAMPLER per-thread interval delta / interval PROFILE frame delta; integer ms, not difference of consecutive CPU rows",
+    "frame": "difference cumulative F_ns / frame delta; wrapper elapsed, not main CPU",
+    "cp_profile": "difference cumulative R_ns / frame delta; renderer elapsed, not CP thread CPU",
+    "gpu": "difference cumulative gpu_ns / frame delta; timestamp aggregate per PROFILE frame, not necessarily critical GPU execution path",
+    "clocks": "998/1007/3200 MHz endpoint observations; no within-window residency proof",
+    "fps": "PROFILE frames / SAMPLER header wall seconds; rendered FPS scope unaccredited",
+    "cumulative_fields": "row game_ms/cp_ms/gpu_ms retained ONLY for audit, not interval costs"
+  },
+  "comparison": {
+    "load_compatibility": "Candidate end20..22 stable frame elapsed and about8 submits/frame; V1 first run nearby21..23 also stable and about8 submits/frame. GPU per frame differs; load proxy compatibility is not identical scene/work.",
+    "view_equivalence": false,
+    "causal_cpu_delta_percent": null,
+    "causal_cp_delta_percent": null,
+    "causal_fps_delta_percent": null,
+    "r3": "R3 vs T2592 differs in R3 cache and math-ID dispatch: two components, no isolated CPU effect"
+  },
+  "proposal": {
+    "action": "KEEP_PENDING",
+    "reason": "No equivalent-view baseline identifies T2592 effect; few consecutive autocorrelated windows cannot establish cross-session noise floor. Thor positive result remains supporting CPU-bank evidence only.",
+    "acceptance": "Decision832 permits comparable main/CP CPU reductions even with unchanged FPS; current physical logs do not establish that causal comparison."
+  },
+  "limits": [
+    "No new physical tests, runtime changes or NRO",
+    "Local low dispersion is not between-run experimental uncertainty",
+    "Stable camera cannot be inferred from stable FPS or CPU; no images required or used",
+    "Main CPU1ms quantization per interval plus asynchronous snapshot endpoints",
+    "No physical math-ID per-operation execution counters; no claim57/57 operations ran",
+    "No conclusion about rendering correctness from timing metrics alone"
+  ]
+}
