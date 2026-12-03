@@ -37,7 +37,7 @@ s=stubs+abi+'\n'+s
 # ABI requires the trace header before exported definitions.
 s='#include "t2217_trace.h"\n#include <cassert>\n#include <cstdio>\n'+s
 src=B/'bank.cpp';src.write_text(s);(O/'bank.cpp').write_text(s)
-flags=['-O1','-g','-fsanitize=address,undefined','-DLIFT_RUNTIME_TRACE=1','-I'+str(W/'runtime/switch/source')]
+flags=['-O1','-g','-fsanitize=address,undefined','-DLIFT_RUNTIME_TRACE=1','-DLIFT_RENDERER_CAPTURE_ONLY=1','-I'+str(W/'runtime/switch/source')]
 cmd=['clang-19',*flags,'-c',str(W/'runtime/switch/source/lift_trace_capture.c'),'-o',str(B/'core.o')];subprocess.run(cmd,check=True)
 cmd=['clang++-19','-std=c++23','-pthread','-DT2217_TRACE=1',*flags,'-I'+str(W/'renderer/base133/layers/01'),str(src),str(B/'core.o'),'-o',str(B/'bank')];subprocess.run(cmd,check=True)
 p=subprocess.run([str(B/'bank'),str(O)],capture_output=True,text=True,timeout=60);(O/'run.log').write_text(p.stdout+p.stderr);assert p.returncode==0,p.stderr[-2000:]
