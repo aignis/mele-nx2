@@ -1,4 +1,3 @@
-#include "t2217_trace.h"
 // SPDX-FileCopyrightText: Copyright 2024 shadPS4 Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
 
@@ -84,13 +83,11 @@ public:
         return cp_submit_completed >= ticket;
     }
     bool WaitSubmitTicket(u64 ticket) noexcept {
-        T2217::Scope trace{T2217::TicketWaitBegin,T2217::TicketWaitEnd,reinterpret_cast<uintptr_t>(this),ticket};
         std::unique_lock lk{submit_mutex};
         submit_cv.wait(lk, [this, ticket] { return cp_stopped || cp_submit_completed >= ticket; });
         return cp_submit_completed >= ticket;
     }
     void WaitGpuIdle() noexcept {
-        T2217::Scope trace{T2217::IdleWaitBegin,T2217::IdleWaitEnd,reinterpret_cast<uintptr_t>(this)};
         std::unique_lock lk{submit_mutex};
 #ifdef T8_DRAIN_LEGACY_WAIT
         submit_cv.wait(lk, [this] { return num_submits == 0; });
@@ -135,37 +132,18 @@ public:
             std::binary_semaphore sem{0};
             {
                 std::scoped_lock lk{submit_mutex};
-#if T2217_TRACE
-                const auto trace_context=T2217::Current();
-                command_queue.emplace([&sem, &func, trace_context] {
-                    T2217::Bind trace_bind{trace_context};
-                    T2217::Scope trace{T2217::CommandEnter,T2217::CommandExit};
+                command_queue.emplace([&sem, &func] {
                     func();
-                    T2217::Emit(T2217::Notify,reinterpret_cast<uintptr_t>(&sem));
                     sem.release();
                 });
-#else
-                command_queue.emplace([&sem, &func] {func(); sem.release();});
-#endif
                 ++num_commands;
-                T2217::Emit(T2217::Notify,reinterpret_cast<uintptr_t>(this));
                 submit_cv.notify_all();
             }
-            {T2217::Scope trace{T2217::CommandWaitBegin,T2217::CommandWaitEnd,reinterpret_cast<uintptr_t>(&sem)};sem.acquire();}
+            sem.acquire();
         } else {
             std::scoped_lock lk{submit_mutex};
-#if T2217_TRACE
-            const auto trace_context=T2217::Current();
-            command_queue.emplace([func=std::move(func),trace_context]() mutable {
-                T2217::Bind trace_bind{trace_context};
-                T2217::Scope trace{T2217::CommandEnter,T2217::CommandExit};
-                func();
-            });
-#else
             command_queue.emplace(std::move(func));
-#endif
             ++num_commands;
-            T2217::Emit(T2217::Notify,reinterpret_cast<uintptr_t>(this));
             submit_cv.notify_all();
         }
     }
@@ -197,9 +175,6 @@ private:
     struct Task {
         struct promise_type {
             u64 completion_ticket{};
-#if T2217_TRACE
-            T2217::Context trace_context{};
-#endif
             auto get_return_object() {
                 Task task{};
                 task.handle = std::coroutine_handle<promise_type>::from_promise(*this);
