@@ -12,7 +12,7 @@ def run(cmd,name):
  with (O/name).open('w')as f:subprocess.run(list(map(str,cmd)),check=True,stdout=f,stderr=subprocess.STDOUT,timeout=240)
 identity=json.loads((O/'source.json').read_text());W=D.parents[1]
 for row in identity['sources']:
- blob=subprocess.check_output(['git','show',identity['commit']+':'+row['path']],cwd=W);assert hashlib.sha256(blob).hexdigest()==sha(W/row['path'])==row['sha256']
+ blob=subprocess.check_output(['git','--git-dir=/mnt/v/masseffect/me1-sw2/.git','show',identity['commit']+':'+row['path']],cwd=W);assert hashlib.sha256(blob).hexdigest()==sha(W/row['path'])==row['sha256']
 inputs=[O/n for n in ['core.cpp','adapter.S','bridge.S','dispatch_guest.S','guest_context_asm.h']]+[D/'bank.cpp'];before={str(p):sha(p)for p in inputs}
 for src in ['adapter.S','bridge.S','dispatch_guest.S']:
  run(cc+['-c',O/src,'-o',B/(src+'.o')],src+'.log');shutil.copyfile(B/(src+'.o'),O/(src+'.o'))

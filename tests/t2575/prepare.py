@@ -13,8 +13,8 @@ sys.path.insert(0,str(D));from generate import generate;generate(O)
 from assembly import generate;generate(O)
 # Existing dispatch implementation and header, byte-for-byte; no provider simulation.
 for name in ['dispatch_guest.S','guest_context_asm.h']:(O/name).write_bytes((R/'out/t2000-thor-f1a'/name).read_bytes())
-commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=W).decode().strip()
+commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=W,stderr=subprocess.DEVNULL).decode().strip()
 sources=[]
-for name in subprocess.check_output(['git','ls-files','tests/t2575','tests/t2548'],cwd=W).decode().splitlines():
- blob=subprocess.check_output(['git','show',commit+':'+name],cwd=W);h=hashlib.sha256(blob).hexdigest();assert h==hashlib.sha256((W/name).read_bytes()).hexdigest(),name;sources.append(dict(path=name,sha256=h))
+for name in subprocess.check_output(['git','ls-files','tests/t2575','tests/t2548'],cwd=W,stderr=subprocess.DEVNULL).decode().splitlines():
+ blob=subprocess.check_output(['git','show',commit+':'+name],cwd=W,stderr=subprocess.DEVNULL);h=hashlib.sha256(blob).hexdigest();assert h==hashlib.sha256((W/name).read_bytes()).hexdigest(),name;sources.append(dict(path=name,sha256=h))
 (O/'source.json').write_text(json.dumps(dict(commit=commit,sources=sources),indent=2));print(O)
