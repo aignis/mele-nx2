@@ -781,7 +781,7 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
                 }
 
                 if (rasterizer) {
-                    const auto packet = *event_eop;
+                    auto packet = *event_eop;
                     auto* gpu_rasterizer = rasterizer;
                     auto& scheduler = rasterizer->GetScheduler();
                     if (T8::Diag::Get(T8_DIAG_EOP)==T8_EOP_FINISH) {
@@ -790,7 +790,10 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
                         rasterizer->Flush(); done->acquire(); { T8::Profile::FinishScope site{T8::Profile::FinishSite::Eop}; rasterizer->Finish(); }
                         ++t419_eop_finishes;
                     }
-                    scheduler.DeferPriorityOperation([this, packet, gpu_rasterizer] {
+                    auto publish = [this, packet, gpu_rasterizer](u64 gpu_time) mutable {
+                        if (packet.data_sel.Value()==DataSelect::GpuClock64 || packet.data_sel.Value()==DataSelect::PerfCounter) {
+                            packet.data_sel.Assign(DataSelect::Data64); packet.data_lo=u32(gpu_time); packet.data_hi=u32(gpu_time>>32);
+                        }
                         packet.SignalFence(
                             [this, gpu_rasterizer](void* address, u64 data, u32 size) {
                                 auto* memory = Core::Memory::Instance();
@@ -803,7 +806,10 @@ Liverpool::Task Liverpool::ProcessGraphics(std::span<const u32> dcb, std::span<c
                                 });
                             },
                             [] { std::atomic_thread_fence(std::memory_order_release); Platform::IrqC::Instance()->Signal(Platform::InterruptId::GfxEop); });
-                    });
+                    };
+                    if (packet.data_sel.Value()==DataSelect::GpuClock64 || packet.data_sel.Value()==DataSelect::PerfCounter)
+                        scheduler.DeferEopTimestamp(reinterpret_cast<u64>(packet.Address<void>()), std::move(publish));
+                    else scheduler.DeferPriorityOperation([publish=std::move(publish)]() mutable { publish(0); });
                     rasterizer->Flush();
                 } else {
                     event_eop->SignalFence(

@@ -427,6 +427,10 @@ public:
         priority_pending_ops_cv.notify_one();
     }
 
+    // Captures one GPU timestamp at this command-stream position. Publication remains
+    // in the priority FIFO; the callback receives coherent 800 MHz epoch ticks.
+    void DeferEopTimestamp(u64 destination, Common::UniqueFunction<void, u64>&& publish);
+
     static std::mutex submit_mutex;
 
 private:
@@ -446,6 +450,7 @@ private:
     struct PendingOp {
         Common::UniqueFunction<void> callback;
         u64 gpu_tick;
+        Common::UniqueFunction<bool> ready;
     };
     std::queue<PendingOp> pending_ops;
     std::recursive_mutex pending_ops_mutex;

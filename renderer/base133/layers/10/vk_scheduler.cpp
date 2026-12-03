@@ -11,6 +11,9 @@ extern "C" void t33_fatal(const char*,int32_t);
 #include "t8_frame_profile.h"
 #include "t487_gpu_passes.h"
 #include <unordered_map>
+#include "video_core/renderer_vulkan/t2720_eop_clock.h"
+#include <stdexcept>
+#include <chrono>
 #ifdef __SWITCH__
 // SPDX-FileCopyrightText: Copyright 2025 shadPS4 Emulator Project
 // SPDX-License-Identifier: GPL-2.0-or-later
@@ -124,6 +127,10 @@ struct TimestampRing {
     uint32_t bits{};
     double period{};
     std::array<uint64_t, Slots> ticks{};
+    VkQueryPool eop_pool{};
+    T2720::Ring<Slots> eops;
+    uint64_t epoch{};
+    T2720::Clock eop_clock;
     int active = -1;
     T577::Window* progress{};
     uint64_t progress_queue{};
@@ -139,6 +146,8 @@ void InitTimestamps(const Scheduler* scheduler, const Instance& instance) {
     ring.bits = families.at(instance.GetGraphicsQueueFamilyIndex()).timestampValidBits;
     ring.period = physical.getProperties().limits.timestampPeriod;
     ring.device = static_cast<VkDevice>(instance.GetDevice());
+    static std::atomic<uint64_t> next_epoch{1};
+    ring.epoch = next_epoch.fetch_add(1);
     ring.progress_queue=reinterpret_cast<uint64_t>(static_cast<VkQueue>(instance.GetGraphicsQueue()));
 #ifndef __SWITCH__
     std::fprintf(stderr,"T469 timestamps valid_bits=%u period_ns=%g\n",ring.bits,ring.period);
@@ -149,6 +158,9 @@ void InitTimestamps(const Scheduler* scheduler, const Instance& instance) {
     ci.queryCount = TimestampRing::Slots * 2;
     if (VULKAN_HPP_DEFAULT_DISPATCHER.vkCreateQueryPool(ring.device, &ci, nullptr, &ring.pool) != VK_SUCCESS)
         ring.pool = VK_NULL_HANDLE;
+    ci.queryCount = TimestampRing::Slots;
+    if (VULKAN_HPP_DEFAULT_DISPATCHER.vkCreateQueryPool(ring.device, &ci, nullptr, &ring.eop_pool) != VK_SUCCESS)
+        ring.eop_pool = VK_NULL_HANDLE;
 }
 void CollectTimestamps(Scheduler* scheduler) {
     std::lock_guard lock(timestamp_mutex);
@@ -216,12 +228,14 @@ void DestroyTimestamps(Scheduler* scheduler) {
     {
         std::lock_guard lock(timestamp_mutex);
         for (auto tick : timestamp_rings.at(scheduler).ticks) last = std::max(last, tick);
+        for (auto& slot : timestamp_rings.at(scheduler).eops.slots) last = std::max(last, slot.ticket);
         last=std::max(last,timestamp_rings.at(scheduler).progress_last);
     }
     if (last) scheduler->GetMasterSemaphore()->Wait(last);
     CollectTimestamps(scheduler);
     std::lock_guard lock(timestamp_mutex);
     auto& ring = timestamp_rings.at(scheduler);
+    if (ring.eop_pool) VULKAN_HPP_DEFAULT_DISPATCHER.vkDestroyQueryPool(ring.device, ring.eop_pool, nullptr);
     if (ring.pool) VULKAN_HPP_DEFAULT_DISPATCHER.vkDestroyQueryPool(ring.device, ring.pool, nullptr);
     if(ring.progress) ring.progress->Destroy(VULKAN_HPP_DEFAULT_DISPATCHER.vkDestroyEvent);
     timestamp_rings.erase(scheduler);
@@ -486,6 +500,40 @@ void Scheduler::SubmitExecution(SubmitInfo& info) {
     PopPendingOperationsCached();
 }
 
+void Scheduler::DeferEopTimestamp(u64 destination, Common::UniqueFunction<void, u64>&& publish) {
+    EndRendering(); // reset/writeTimestamp must be outside dynamic rendering
+    unsigned slot_index = TimestampRing::Slots;
+    uint64_t generation{}, epoch{}, ticket = CurrentTick();
+    {
+        std::lock_guard lock(timestamp_mutex);
+        auto& ring = timestamp_rings.at(this);
+        if (!ring.eop_pool) throw std::runtime_error("T2720 GPU timestamp unavailable; refusing CPU clock fallback");
+        slot_index=ring.eops.Reserve(ticket,destination,ring.epoch);
+        auto& slot = ring.eops.slots[slot_index];
+        generation=slot.generation; epoch=ring.epoch;
+        auto cmd=static_cast<VkCommandBuffer>(CommandBuffer());
+        VULKAN_HPP_DEFAULT_DISPATCHER.vkCmdResetQueryPool(cmd,ring.eop_pool,slot_index,1);
+        VULKAN_HPP_DEFAULT_DISPATCHER.vkCmdWriteTimestamp(cmd,VK_PIPELINE_STAGE_BOTTOM_OF_PIPE_BIT,ring.eop_pool,slot_index);
+    }
+    auto value=std::make_shared<u64>(0);
+    PendingOp op{[value, publish=std::move(publish)]() mutable { publish(*value); }, ticket,
+        [this,slot_index,generation,epoch,value]() {
+            std::lock_guard lock(timestamp_mutex);
+            auto& ring=timestamp_rings.at(this);
+            ring.eops.Check(slot_index,generation,epoch);
+            uint64_t result[2]{};
+            const auto rc=VULKAN_HPP_DEFAULT_DISPATCHER.vkGetQueryPoolResults(ring.device,ring.eop_pool,
+                slot_index,1,sizeof(result),result,sizeof(result),VK_QUERY_RESULT_64_BIT|VK_QUERY_RESULT_WITH_AVAILABILITY_BIT);
+            if (rc==VK_NOT_READY || (rc==VK_SUCCESS && !result[1])) return false;
+            if (rc!=VK_SUCCESS) throw std::runtime_error("T2720 EOP query failed; publication cancelled");
+            *value=ring.eop_clock.Convert(result[0],ring.bits,ring.period);
+            ring.eops.Release(slot_index);
+            return true;
+        }};
+    { std::unique_lock lock(priority_pending_ops_mutex); priority_pending_ops.push(std::move(op)); }
+    priority_pending_ops_cv.notify_one();
+}
+
 void Scheduler::PriorityPendingOpsThread(std::stop_token stoken) {
     Common::SetCurrentThreadName("shadPS4:GpuSchedPriorityPendingOpsRunner");
 
@@ -514,6 +562,11 @@ void Scheduler::PriorityPendingOpsThread(std::stop_token stoken) {
             break;
         }
 
+        // A completed submission may still report NOT_READY. Keep this operation
+        // at the FIFO head; later labels cannot pass it. Stop cancels publication.
+        while (!stoken.stop_requested() && op.ready && !op.ready())
+            std::this_thread::sleep_for(std::chrono::milliseconds(1));
+        if (stoken.stop_requested()) break;
         T249::CallbackScope callback_scope;
         op.callback();
     }
