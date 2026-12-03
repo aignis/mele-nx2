@@ -1,0 +1,204 @@
+{
+  "status": "PASS_EXPLICIT_SITE_TRANSFORM",
+  "scope": "ME1",
+  "assembly_sha256": "471f16f9b2bd4a199152fa9d0f6de3f991196f27ddec0fa3b8f3880ef4e89f60",
+  "image_sha256": "f0ebd7260812d4a0e9eab4b81b6c76ba2743bd320ee1803ff2f3b7f90aa6563a",
+  "contract_sha256": "05d8ae0f6736aa8f6fe11cd571a531a5f5e7bf3283bc89519fb92daf03ed7099",
+  "plan_sha256": "4aa3f15dce24beb988a3e47cd29ddab752a9d04cc15db27752723e5f429301c9",
+  "output_sha256": "a9600f3550dad6480bf380dd5e9b2b5ec2886e3fc69f055702bb047d7f76bc65",
+  "sites": [
+    {
+      "pair": "R_91e1c4",
+      "role": "observe",
+      "pc": "0x91e1c4",
+      "placement": "after",
+      "guest_hex": "488b05ed95e201",
+      "lowering_sha256": "6abb67feb3872838d5cd54a0623ccd910c386a72ec710087304fa283af63ff26"
+    },
+    {
+      "pair": "R_91e20b",
+      "role": "observe",
+      "pc": "0x91e20b",
+      "placement": "after",
+      "guest_hex": "488b05a695e201",
+      "lowering_sha256": "6abb67feb3872838d5cd54a0623ccd910c386a72ec710087304fa283af63ff26"
+    },
+    {
+      "pair": "R_91e32c",
+      "role": "observe",
+      "pc": "0x91e32c",
+      "placement": "after",
+      "guest_hex": "488b058594e201",
+      "lowering_sha256": "6abb67feb3872838d5cd54a0623ccd910c386a72ec710087304fa283af63ff26"
+    },
+    {
+      "pair": "R_91e36b",
+      "role": "observe",
+      "pc": "0x91e36b",
+      "placement": "after",
+      "guest_hex": "488b054694e201",
+      "lowering_sha256": "6abb67feb3872838d5cd54a0623ccd910c386a72ec710087304fa283af63ff26"
+    },
+    {
+      "pair": "R_91e59e",
+      "role": "observe",
+      "pc": "0x91e59e",
+      "placement": "after",
+      "guest_hex": "488b051392e201",
+      "lowering_sha256": "6abb67feb3872838d5cd54a0623ccd910c386a72ec710087304fa283af63ff26"
+    },
+    {
+      "pair": "R_91e5eb",
+      "role": "observe",
+      "pc": "0x91e5eb",
+      "placement": "after",
+      "guest_hex": "488b05c691e201",
+      "lowering_sha256": "6abb67feb3872838d5cd54a0623ccd910c386a72ec710087304fa283af63ff26"
+    },
+    {
+      "pair": "R_91e6f8",
+      "role": "observe",
+      "pc": "0x91e6f8",
+      "placement": "after",
+      "guest_hex": "488b05b990e201",
+      "lowering_sha256": "6abb67feb3872838d5cd54a0623ccd910c386a72ec710087304fa283af63ff26"
+    },
+    {
+      "pair": "R_91e73b",
+      "role": "observe",
+      "pc": "0x91e73b",
+      "placement": "after",
+      "guest_hex": "488b057690e201",
+      "lowering_sha256": "6abb67feb3872838d5cd54a0623ccd910c386a72ec710087304fa283af63ff26"
+    },
+    {
+      "pair": "R_91f165",
+      "role": "observe",
+      "pc": "0x91f165",
+      "placement": "after",
+      "guest_hex": "488b054c86e201",
+      "lowering_sha256": "6abb67feb3872838d5cd54a0623ccd910c386a72ec710087304fa283af63ff26"
+    },
+    {
+      "pair": "R_91f1ab",
+      "role": "observe",
+      "pc": "0x91f1ab",
+      "placement": "after",
+      "guest_hex": "488b050686e201",
+      "lowering_sha256": "6abb67feb3872838d5cd54a0623ccd910c386a72ec710087304fa283af63ff26"
+    },
+    {
+      "pair": "R_91f2cc",
+      "role": "observe",
+      "pc": "0x91f2cc",
+      "placement": "after",
+      "guest_hex": "488b05e584e201",
+      "lowering_sha256": "6abb67feb3872838d5cd54a0623ccd910c386a72ec710087304fa283af63ff26"
+    },
+    {
+      "pair": "R_91f30b",
+      "role": "observe",
+      "pc": "0x91f30b",
+      "placement": "after",
+      "guest_hex": "488b05a684e201",
+      "lowering_sha256": "6abb67feb3872838d5cd54a0623ccd910c386a72ec710087304fa283af63ff26"
+    },
+    {
+      "pair": "R_91f556",
+      "role": "observe",
+      "pc": "0x91f556",
+      "placement": "after",
+      "guest_hex": "488b055b82e201",
+      "lowering_sha256": "6abb67feb3872838d5cd54a0623ccd910c386a72ec710087304fa283af63ff26"
+    },
+    {
+      "pair": "R_91f59b",
+      "role": "observe",
+      "pc": "0x91f59b",
+      "placement": "after",
+      "guest_hex": "488b051682e201",
+      "lowering_sha256": "6abb67feb3872838d5cd54a0623ccd910c386a72ec710087304fa283af63ff26"
+    },
+    {
+      "pair": "R_91f6ab",
+      "role": "observe",
+      "pc": "0x91f6ab",
+      "placement": "after",
+      "guest_hex": "488b050681e201",
+      "lowering_sha256": "6abb67feb3872838d5cd54a0623ccd910c386a72ec710087304fa283af63ff26"
+    },
+    {
+      "pair": "R_91f6eb",
+      "role": "observe",
+      "pc": "0x91f6eb",
+      "placement": "after",
+      "guest_hex": "488b05c680e201",
+      "lowering_sha256": "6abb67feb3872838d5cd54a0623ccd910c386a72ec710087304fa283af63ff26"
+    },
+    {
+      "pair": "R_920252",
+      "role": "observe",
+      "pc": "0x920252",
+      "placement": "after",
+      "guest_hex": "488b055f75e201",
+      "lowering_sha256": "6abb67feb3872838d5cd54a0623ccd910c386a72ec710087304fa283af63ff26"
+    },
+    {
+      "pair": "R_92029b",
+      "role": "observe",
+      "pc": "0x92029b",
+      "placement": "after",
+      "guest_hex": "488b051675e201",
+      "lowering_sha256": "6abb67feb3872838d5cd54a0623ccd910c386a72ec710087304fa283af63ff26"
+    },
+    {
+      "pair": "R_9203bc",
+      "role": "observe",
+      "pc": "0x9203bc",
+      "placement": "after",
+      "guest_hex": "488b05f573e201",
+      "lowering_sha256": "6abb67feb3872838d5cd54a0623ccd910c386a72ec710087304fa283af63ff26"
+    },
+    {
+      "pair": "R_9203fb",
+      "role": "observe",
+      "pc": "0x9203fb",
+      "placement": "after",
+      "guest_hex": "488b05b673e201",
+      "lowering_sha256": "6abb67feb3872838d5cd54a0623ccd910c386a72ec710087304fa283af63ff26"
+    },
+    {
+      "pair": "R_92065b",
+      "role": "observe",
+      "pc": "0x92065b",
+      "placement": "after",
+      "guest_hex": "488b055671e201",
+      "lowering_sha256": "6abb67feb3872838d5cd54a0623ccd910c386a72ec710087304fa283af63ff26"
+    },
+    {
+      "pair": "R_92069b",
+      "role": "observe",
+      "pc": "0x92069b",
+      "placement": "after",
+      "guest_hex": "488b051671e201",
+      "lowering_sha256": "6abb67feb3872838d5cd54a0623ccd910c386a72ec710087304fa283af63ff26"
+    },
+    {
+      "pair": "R_9207ab",
+      "role": "observe",
+      "pc": "0x9207ab",
+      "placement": "after",
+      "guest_hex": "488b050670e201",
+      "lowering_sha256": "6abb67feb3872838d5cd54a0623ccd910c386a72ec710087304fa283af63ff26"
+    },
+    {
+      "pair": "R_9207eb",
+      "role": "observe",
+      "pc": "0x9207eb",
+      "placement": "after",
+      "guest_hex": "488b05c66fe201",
+      "lowering_sha256": "6abb67feb3872838d5cd54a0623ccd910c386a72ec710087304fa283af63ff26"
+    }
+  ],
+  "limits": "913 local sites only: one return ADD and 912 direct RIP R loads. Indirect producer aliasing and producer exclusion not proven. No whole-game eligibility. Wrap stores already follow original MFENCE; payload to W fences unchanged. Backing storage is not freed. Synchronous callback CPU accesses only; asynchronous GPU completion is outside this contract."
+}

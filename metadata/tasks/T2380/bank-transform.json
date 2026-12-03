@@ -1,0 +1,28 @@
+{
+  "status": "PASS_EXPLICIT_SITE_TRANSFORM",
+  "scope": "synthetic",
+  "assembly_sha256": "d89eb4bd1ffbf9a59f46b6f1b34fda28b6e64b15379d981c744294cf264961ec",
+  "image_sha256": "62641dab41be0d5a0e14577b0916aa97ef840bf0519e2b3750c1d92b09d0d4b7",
+  "contract_sha256": "060c008076d539c0a0cb12b0e7694618447b06bcaa621b6778f8d480b7a44f27",
+  "plan_sha256": "6a4de990d8efb055b98ff62e3e72d708cea67603fdbe29a9eea443c83cda9916",
+  "output_sha256": "c940ec40fc60f27b4d171467599c56933702ce0bc87441d3ecb3a8eef2ba3206",
+  "sites": [
+    {
+      "pair": "return",
+      "role": "publish",
+      "pc": "0x8fd777",
+      "placement": "before",
+      "guest_hex": "4901442410",
+      "lowering_sha256": "da0c5d75d5a27485f8e0a320f358964a653eb12892757b1a14711a27453e0caa"
+    },
+    {
+      "pair": "reuse",
+      "role": "observe",
+      "pc": "0x8fddb1",
+      "placement": "after",
+      "guest_hex": "488b05009ae401",
+      "lowering_sha256": "6abb67feb3872838d5cd54a0623ccd910c386a72ec710087304fa283af63ff26"
+    }
+  ],
+  "limits": "Synthetic scalar aligned fields only; no ME1 coverage, 16-byte crossings, ABA or multiproducer proof. QEMU does not model hardware weak-memory outcomes."
+}

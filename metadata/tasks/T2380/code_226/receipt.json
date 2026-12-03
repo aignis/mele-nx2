@@ -1,0 +1,44 @@
+{
+  "status": "PASS_EXPLICIT_SITE_TRANSFORM",
+  "scope": "ME1",
+  "assembly_sha256": "69ad4a304a461325cfacbe45ba87dac9e3af5514ac805fe9270fff1a11d15a1a",
+  "image_sha256": "f0ebd7260812d4a0e9eab4b81b6c76ba2743bd320ee1803ff2f3b7f90aa6563a",
+  "contract_sha256": "9eda9461a23edcb277dfcdaf869f3fd559215761974ff58d72f143426702d22a",
+  "plan_sha256": "488d968b9e8ddb3670b620493dbf271e12db8da6ad63b59b94ce557416d2c94f",
+  "output_sha256": "ee99c058165969fb9c9224dfcbf03ac84fbd8ff06c9fbdfa2c77c01d0a722e1c",
+  "sites": [
+    {
+      "pair": "R_d4a92b",
+      "role": "observe",
+      "pc": "0xd4a92b",
+      "placement": "after",
+      "guest_hex": "488b0586ce9f01",
+      "lowering_sha256": "6abb67feb3872838d5cd54a0623ccd910c386a72ec710087304fa283af63ff26"
+    },
+    {
+      "pair": "R_d4a96b",
+      "role": "observe",
+      "pc": "0xd4a96b",
+      "placement": "after",
+      "guest_hex": "488b0546ce9f01",
+      "lowering_sha256": "6abb67feb3872838d5cd54a0623ccd910c386a72ec710087304fa283af63ff26"
+    },
+    {
+      "pair": "R_d4aa78",
+      "role": "observe",
+      "pc": "0xd4aa78",
+      "placement": "after",
+      "guest_hex": "488b0539cd9f01",
+      "lowering_sha256": "6abb67feb3872838d5cd54a0623ccd910c386a72ec710087304fa283af63ff26"
+    },
+    {
+      "pair": "R_d4aabb",
+      "role": "observe",
+      "pc": "0xd4aabb",
+      "placement": "after",
+      "guest_hex": "488b05f6cc9f01",
+      "lowering_sha256": "6abb67feb3872838d5cd54a0623ccd910c386a72ec710087304fa283af63ff26"
+    }
+  ],
+  "limits": "913 local sites only: one return ADD and 912 direct RIP R loads. Indirect producer aliasing and producer exclusion not proven. No whole-game eligibility. Wrap stores already follow original MFENCE; payload to W fences unchanged. Backing storage is not freed. Synchronous callback CPU accesses only; asynchronous GPU completion is outside this contract."
+}

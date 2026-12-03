@@ -1,0 +1,30 @@
+{
+  "status": "reviewed",
+  "scope": "ME1",
+  "pairs": [
+    "R_a752c0",
+    "R_a7530b",
+    "R_a7543b",
+    "R_a7547b",
+    "R_a75d3e",
+    "R_a75d8b",
+    "R_a75ea9",
+    "R_a75eeb",
+    "R_a760f5",
+    "R_a7613b",
+    "R_a76250",
+    "R_a7629b",
+    "R_a76b01",
+    "R_a76b4b",
+    "R_a76c4f",
+    "R_a76c9b",
+    "R_a76efc",
+    "R_a76f3b",
+    "R_a7703b",
+    "R_a7707b"
+  ],
+  "producer_consumer_paths": "Run 0x8fd680 executes and destroys each command before ADD R at 0x8fd777; direct producers observe global R=0x27477b8 before admission.",
+  "ownership_and_reuse": "Local memory-order contract only. R owned by Run; descriptor stride64, R offset16, base0x27477a8, so R=0x27477b8 is 8-byte aligned. No producer ownership/exclusion claim; concurrent reservation safety remains an independent unresolved gate.",
+  "observation_controls_payload": "Admission R==W or R<start or R>end gates reuse; observation barriers restore F3 ordering including subsequent reads. Control dependencies alone order stores, not arbitrary following reads. Candidate uses the existing full-DMB mechanism conservatively without claiming a globally minimal instruction count.",
+  "coverage_limits": "913 local sites only: one return ADD and 912 direct RIP R loads. Indirect producer aliasing and producer exclusion not proven. No whole-game eligibility. Wrap stores already follow original MFENCE; payload to W fences unchanged. Backing storage is not freed. Synchronous callback CPU accesses only; asynchronous GPU completion is outside this contract."
+}
