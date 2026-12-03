@@ -1,0 +1,71 @@
+{
+  "task": "T2409",
+  "status": "READY_FOR_SINGLE_REVIEW_AND_FINAL_ISA",
+  "artifacts": {
+    "linux.elf": {
+      "sha256": "a0ec7dc7551f6e7d2977c6a5a28a64991606a0b918af59b8d767d80ecfdc4fc7",
+      "bytes": 284940808
+    },
+    "linux.map": {
+      "sha256": "ba4d2d5af047f98e8bd7023af19e2ce4e2e78e4ebfa287207426782985a75715",
+      "bytes": 6918999
+    },
+    "switch-nx2.elf": {
+      "sha256": "13e6965f1c05dbe38ccfb138249a84dddbbd7c1a15b3c24453c32426e55f65d0",
+      "bytes": 347811136
+    },
+    "FP32-ME1.nro": {
+      "sha256": "81cbb02c7460071c480cec897844cb2164a841b61dac1989ca70fef1fcf97a22",
+      "bytes": 164864056
+    },
+    "switch.elf": {
+      "sha256": "49b5575290670ee8acd7d81c3184b7bcca9f88680caeef12fe74e3cd4b5f4c7a",
+      "bytes": 347811136
+    },
+    "switch.map": {
+      "sha256": "8fed9cb368aa7e7ab794b64ea0a387c4524a3799b433bd9e7e46f9e457fea83c",
+      "bytes": 27600795
+    }
+  },
+  "corpus": 466,
+  "changed": 93,
+  "preserved": 373,
+  "check_nro": "PASS_STRUCTURAL",
+  "Thor": "NOT_RUN",
+  "FTP": "NOT_USED",
+  "ISA_objects": "T2399_PASS_FINAL_BINDING_PENDING",
+  "optimization_accepted": false,
+  "configuration": {
+    "feature": 5572,
+    "game": "CUSA19500",
+    "interval": 0,
+    "frozen_at_construction": true,
+    "asset": "/mnt/v/masseffect/me1-sw2/out/t2181-f2/CUSA19500-submit-draw-interval.cfg",
+    "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "destination": "/switch/CUSA19500-submit-draw-interval.cfg",
+    "installation_required": true,
+    "console_state": "NOT_INSPECTED_NO_FTP",
+    "evidence": "metadata/t2169/verification.json; metadata/tasks/T2175/receipt.json"
+  },
+  "reference_Thor_ELF_sha256": "e1642d658e6252a93a88a978e6942c5af06ea671384226cce7796ee4a2984db3",
+  "QEMU": {
+    "status": "PASS",
+    "states_per_mode": 17600,
+    "fault_observations_per_mode": 128,
+    "bank_sha256": "0ae429a5c948451a30ca6a18326eff2d769608b2951d788080becda2e728dfac",
+    "fault_sha256": "6e180d7de54c62701846f6e9212763603098dc1b897bf6a2d21c47af5fcd2264"
+  },
+  "ISA_object_audit_sha256": "df19a26d5994e7f03b401b74facbddf7d2fc56961a28ce9f84b732329c6310b7",
+  "probes_sha256": "d8e154854df74332d5b4ecade12428dbdc92f68e2981dc2889cb077e0cf40a5b",
+  "link_index_sha256": "679804c4af7cdfded429a685af75d018355927254c82e7e66902a19af774cec8",
+  "space_free_bytes": {
+    "C": 278478049280,
+    "V": 213952757760
+  },
+  "utc": "2026-12-03T10:11:49.919354+00:00",
+  "limits": [
+    "Directed instruction-class QEMU bank, not full game emulation",
+    "Final executable relocation/libgcc and ELF/NRO ISA binding pending single review",
+    "No Thor or FTP; no physical performance acceptance"
+  ]
+}
