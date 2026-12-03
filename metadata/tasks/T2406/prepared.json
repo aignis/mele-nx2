@@ -1,0 +1,64 @@
+{
+  "task": "T2406",
+  "status": "PREPARED_STRESS_CANDIDATE_NO_THOR",
+  "base": "9c1d2ed66747d2ea430f4b440a3eb9c3b8242f41",
+  "instrumented_sites": {
+    "1": 456,
+    "2": 680,
+    "3": 679,
+    "5": 5,
+    "4": 1
+  },
+  "measurement_elf_preserved": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t2396-linux42/thor.elf",
+    "sha256": "c485b7c97a7a70122e12cb8da15340d356316fb9b1f44013969ea03c680b9095",
+    "bytes": 168337816
+  },
+  "stress_elf": {
+    "path": "/mnt/v/masseffect/me1-sw2/out/t2406/thor-ring-stress.elf",
+    "sha256": "8d3d2084464257e9c64e216594c0ffe8561cd021e06af20c2fad2ac511b33470",
+    "bytes": 168927976
+  },
+  "activation": "ME1_RING_WITNESS=1; absent/default OFF",
+  "scope": "Real guest instruction sites for index0: 456 flag=1 reservation entries, 680 W publications, 679 flag=0 exits, one completion ADD R, five MOV R (initial path plus four alternate wrap paths). Conditional consumers skip descriptors other than 0x27477a8.",
+  "cost": {
+    "hook_instructions": 85,
+    "stack_bytes": 800,
+    "saved_state_bytes": 784,
+    "save_restore_bytes": 1568,
+    "default": "OFF; wrapper overhead remains in separate stress ELF when disabled",
+    "success_path": "gettid syscall; relaxed LDADD count; event-dependent relaxed CAS or SWP on shadow owner; ordinary loads of guest W/R/base/end; no locks or waits",
+    "ordering": "Relaxed shadow atomics have no C acquire/release edge on guest protocol, but instruction count, cache traffic, syscalls and scheduling perturb exposure. Negative evidence cannot establish safety.",
+    "native_timing": "NOT_MEASURED: Thor reserved for T2398"
+  },
+  "limits": [
+    "Index0 only, direct RIP-relative stores from sealed corpus; aliases/dynamic queues not covered",
+    "Native activation and game coverage pending T2398 release",
+    "No acquire/release added; relaxed shadow RMW, all-register save and syscalls perturb timing",
+    "Reservation region begins at existing flag=1 and ends flag=0; not full producer function lifetime",
+    "Bounds/admission checks use independent W/R reads, not an atomic snapshot",
+    "Original corpus and runtime inherited by checked hashes; not full provenance accreditation",
+    "No attribution to F4 from any shared F3 synthetic counterexample",
+    "Stress observer aborts on reported ownership or cursor invariant; reachability and no-false-positive validation in actual game pending native session",
+    "Observer verifies cursor bounds, W admission and R step/reset values, not payload semantics or full command lifetime",
+    "Active hardware stress and native overhead remain pending; do not use stress ELF for THOR-2 performance comparisons"
+  ],
+  "files": {
+    "manifest.json": {
+      "path": "out/t2406/manifest.json",
+      "sha256": "af267ce239d6eee3f06577683ab0ff7cf11445b04bed9650583849fa92fbe7c4"
+    },
+    "thor-manifest.json": {
+      "path": "out/t2406/thor-manifest.json",
+      "sha256": "5c5761d4c09f87cb6193fb6480c859c8ebf8971d70f8f9de3a34557bdcae69a4"
+    },
+    "probe-proof.json": {
+      "path": "out/t2406/probe-proof.json",
+      "sha256": "fcbe5178b9fbf99c8d496d800a1674111a488cc2a90c381d87a55e5ff87ae268"
+    },
+    "cost.json": {
+      "path": "out/t2406/cost.json",
+      "sha256": "df3236e2d8db6a4d41e6663ddde462a93f10d45609b273dbf918158a4860dd41"
+    }
+  }
+}
