@@ -9,7 +9,7 @@ def run(package,out,qemu=False,rounds=1000,repeats=3):
   for repeat in range(repeats):
    for scenario in SCENARIOS:
     trace=out/(mode+'-'+scenario+'-'+str(repeat)+'.log')
-    cmd=(['qemu-aarch64-static','-cpu','max'] if qemu else [])+[str(binary.resolve()),scenario,str(rounds)]
+    cmd=(['qemu-aarch64-static','-cpu','max'] if qemu else [])+[str(binary.resolve()),scenario,str(rounds),str(repeat%2)]
     start=time.monotonic()
     try:
      with trace.open('w') as f:proc=subprocess.run(cmd,stdout=f,stderr=subprocess.STDOUT,timeout=12)

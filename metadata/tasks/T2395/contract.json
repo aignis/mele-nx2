@@ -1,0 +1,41 @@
+{
+  "task": "T2395",
+  "scope": "Directed ARM bank extending T2380; no game execution",
+  "invariants": {
+    "ownership": "Two admitted uncommitted reservation intervals must not overlap. Intentional witnesses violate this in all modes.",
+    "return": "give_back uses exact ADD 0x8fd777 plus real TLS helper; observe uses exact load 0x8fddb1. Sequential return must equal published W after completion.",
+    "admission": "start=0 if W==capacity else W; end=min(start+size,capacity); admit iff R==W or R<start or R>end. Same formula in all variants, no CAS/lock added.",
+    "wrap": "Reset R after an existing full fence in projected wrap path; count clipped tails separately. All four real wrap paths were preserved by T2390; this bank projects them into one transition.",
+    "callback_liveness": "If consumer callback waits for space requiring its own later return, watchdog must fire. This is a shared conditional liveness failure, not an accepted safe run."
+  },
+  "scenarios": {
+    "sequential": "1000 reserve/publish/return cycles, clipped tail and wrap, plus denied overlapping reservations",
+    "pair_empty": "Two pthread producers reserve before either publishes W; identical slots",
+    "pair_wrap": "Same overlap at W=R=capacity and start=0",
+    "pair_pressure": "W=5 R=2 capacity=8 request=5; both reserve same clipped tail [5,8)",
+    "reenter": "Nested enqueue between outer reservation and publication, projected synchronous call",
+    "callback_room": "Consumer callback enqueues [3,5) while [0,3) remains live; return preserves pending [3,5)",
+    "callback_pressure": "W=capacity R=0; callback cannot enqueue at wrapped start; no space return until callback exits"
+  },
+  "variants": {
+    "F3_AF": "Exact sealed F3-AF ADD and R load fragments; LDAPR/STLR and fallback fences",
+    "relaxed": "Exact T2380 ordinary ADD/load fragments",
+    "T2390": "T2357 apply-generated explicit barriers from T2380, same protected lowerings as compiled T2390"
+  },
+  "watchdogs": {
+    "guest_process": "SIGALRM 5 seconds; trace retained; callback_pressure expects exit124",
+    "host_runner": "12-second subprocess timeout is unexpected failure"
+  },
+  "limits": [
+    "Synthetic capacity=8 alignment units versus actual 2MiB ring",
+    "Admission C integer projection of T2363; full guest reservation, guest flag, payload/vtables, scheduling and external guards are not executed",
+    "Sideband atomic phase controls test schedule, does not serialize or lock the guest reservation; deliberate reservations remain uncommitted together",
+    "No proof that any callback reaches enqueue or that multiple producers overlap in the real contract",
+    "C projection models W snapshots and commit; no claim to full F3 TSO semantics",
+    "Only exact R ADD/load lowerings vary. QEMU functional activation does not validate ARM weak-memory outcomes",
+    "Two reservation-snapshot orders alternate across repeats; not randomized exhaustive concurrency exploration",
+    "ARM package requires AArch64 Linux with RCpc/ARMv8.4 and pthread-compatible kernel; no Thor, SD or Android work"
+  ],
+  "native_command": "python3 arm-package/run_stress.py --out <trace-dir> --rounds 1000 --repeats 100",
+  "classification": "PASS refers to bank matching expected witnesses; ownership and full-ring callback cases intentionally violate invariants in F3 as well; ring safety is UNRESOLVED"
+}

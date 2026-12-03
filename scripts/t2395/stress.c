@@ -16,9 +16,10 @@ extern uint64_t observe(void *);
 static void *arena;
 static uint64_t W,cap=8,request=3;
 static _Atomic int phase;
+static int reverse;
 static uint64_t starts[2],ends[2];
 static int admitted[2];
-static void timeout_handler(int n){(void)n;write(1,"WATCHDOG callback_waits_for_own_consumer\n",39);_exit(124);}
+static void timeout_handler(int n){(void)n;const char msg[]="WATCHDOG callback_waits_for_own_consumer\n";write(1,msg,sizeof(msg)-1);_exit(124);}
 static void logevent(int actor,const char *op,uint64_t a,uint64_t b){printf("actor=%d event=%s a=%lu b=%lu\n",actor,op,a,b);}
 static int reserve(int actor,uint64_t size,uint64_t *start,uint64_t *end){
  uint64_t w=W,r=observe(arena);*start=w==cap?0:w;*end=*start+size;if(*end>cap)*end=cap;
@@ -26,10 +27,10 @@ static int reserve(int actor,uint64_t size,uint64_t *start,uint64_t *end){
  logevent(actor,ok?"admit":"space_pressure",*start,*end);return ok;
 }
 static void *producer(void *arg){
- int k=(int)(intptr_t)arg;
- while(atomic_load(&phase)!=k)sched_yield();
+ int k=(int)(intptr_t)arg,step=k^reverse;
+ while(atomic_load(&phase)!=step)sched_yield();
  admitted[k]=reserve(k,request,&starts[k],&ends[k]);
- atomic_store(&phase,k+1);
+ atomic_store(&phase,step+1);
  /* Both must have reserved before either publishes W. No exclusion added. */
  while(atomic_load(&phase)<2)sched_yield();
  return 0;
@@ -86,7 +87,7 @@ static int sequential(unsigned rounds){
  printf("RESULT sequential_pass=1 rounds=%u wraps=%u padding=%u pressure=%u\n",rounds,wraps,padding,pressure_count);return wraps&&padding&&pressure_count?0:11;
 }
 int main(int argc,char **argv){
- setbuf(stdout,0);signal(SIGALRM,timeout_handler);alarm(5);
+ reverse=argc>3?atoi(argv[3])&1:0;setbuf(stdout,0);signal(SIGALRM,timeout_handler);alarm(5);
  arena=calloc(1,0x2748000);if(!arena||argc<2)return 2;
  if(!strncmp(argv[1],"pair_",5))return pair(argv[1]);
  if(!strcmp(argv[1],"reenter"))return reenter();
