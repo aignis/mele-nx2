@@ -1,0 +1,20 @@
+{
+  "task": "T2720",
+  "status": "PENDING_NOT_RESOLVED",
+  "required": [
+    "Associate exact three guest addresses (start/end/label), epoch and selector with game object+0x30/+0x38",
+    "Instrument reader at 0xa4507e/0xa450c9 and prove ARM acquisition of completion before both 64-bit results",
+    "Prove guest reader cannot observe label with stale/torn query results across epochs",
+    "Verify game handles first epoch timestamp zero and selectors consistently before enabling candidate",
+    "Run production start/load/end/label and alternating queries with delayed callback plus resource lifetime/cancellation"
+  ],
+  "existing": "Writer keeps release fence, backing write and FIFO IRQ/label ordering from base; this alone does not establish acquire on translated guest reader",
+  "not_changed": [
+    "Guest corpus",
+    "Guest reader",
+    "Budgets",
+    "Resolution floor",
+    "Display-specific settings",
+    "Driver"
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "commit": "5deaaa87fb17220073222c8d5e24791d327f6e0d",
+  "commands": [
+    {
+      "mode": "plain",
+      "phase": "compile",
+      "command": [
+        "clang++-19",
+        "-std=c++23",
+        "-O1",
+        "-g",
+        "-I/tmp/me1-build/t2720-test/renderer/base133/base",
+        "/tmp/me1-build/t2720-test/scripts/t2720/test.cpp",
+        "-o",
+        "/tmp/me1-build/t2720-test/plain"
+      ],
+      "returncode": 0
+    },
+    {
+      "mode": "plain",
+      "phase": "run",
+      "command": [
+        "/tmp/me1-build/t2720-test/plain"
+      ],
+      "returncode": 0
+    },
+    {
+      "mode": "asan-ubsan",
+      "phase": "compile",
+      "command": [
+        "clang++-19",
+        "-std=c++23",
+        "-O1",
+        "-g",
+        "-fsanitize=address,undefined",
+        "-I/tmp/me1-build/t2720-test/renderer/base133/base",
+        "/tmp/me1-build/t2720-test/scripts/t2720/test.cpp",
+        "-o",
+        "/tmp/me1-build/t2720-test/asan-ubsan"
+      ],
+      "returncode": 0
+    },
+    {
+      "mode": "asan-ubsan",
+      "phase": "run",
+      "command": [
+        "/tmp/me1-build/t2720-test/asan-ubsan"
+      ],
+      "returncode": 0
+    }
+  ],
+  "limits": [
+    "Synthetic GPU availability and ticket sequence; not Vulkan GPU execution",
+    "ARM guest reader acquisition still pending"
+  ]
+}

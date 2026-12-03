@@ -1,0 +1,10 @@
+{
+  "task": "T2720",
+  "build": "wsl -d Ubuntu -- python3 <checkout>/scripts/t2720/build.py 69e935d0d93984186bb4320de89690ce27ff0392",
+  "tests": "wsl -d Ubuntu -- python3 <checkout>/scripts/t2720/test.py 5deaaa87fb17220073222c8d5e24791d327f6e0d",
+  "outputs": "V:/masseffect/me1-sw2/out/t2720",
+  "base": "1322890a6d28708e1c55879b2825b3227c39711c",
+  "source_commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+  "identity": "build.py verifies pushed delivery ancestry, freezes Git archive, discovers dependencies and invokes compile_with_receipt; all compiled source/header blob hashes checked before/after",
+  "scope": "No full archive/link/ISA/NRO/FTP or physical test requested"
+}

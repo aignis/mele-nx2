@@ -1,0 +1,35 @@
+{
+  "task": "T2720",
+  "base_commit": "1322890a6d28708e1c55879b2825b3227c39711c",
+  "source_commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+  "recommendation": {
+    "task": "T2718",
+    "reference": "V:/masseffect/me1-sw2/.relevo/tablero.md:T2718 (2026-12-03 21:47)",
+    "reused": "Local timestamp ring; EOP result adapter; ordered publication; GPU rather than callback time",
+    "full_report_available": false
+  },
+  "scope": "Isolated objects only; no NRO, upload, corpus, driver, budget, floor or screen adjustments",
+  "design": {
+    "position": "EndRendering then reset and BOTTOM_OF_PIPE timestamp at clock EOP; Flush after enqueue",
+    "packet": "Copied by value including destination/data/int_sel; clock replaced by Data64 only in copied packet",
+    "identity": "Scheduler epoch; per-slot generation, destination, implicit slot index, GPU submission ticket retained in TimestampRing",
+    "publication": "Existing priority FIFO waits ticket, then exact query VK_SUCCESS+availability; NOT_READY retains slot; no WAIT/PARTIAL query flags",
+    "units": "One queue/epoch domain; first observed GPU timestamp is zero; modular validBits deltas accumulated then floor(ticks * timestampPeriod_ns * 4/5) for 800 MHz",
+    "label": "Later EOP labels remain behind timestamp publication in the same FIFO",
+    "lifetime": "Pool retained through all recorded tickets; copied packet/value live in FIFO closure; existing rasterizer/invalidation lifetime unchanged",
+    "cancellation": "Worker stop token cancels NOT_READY polling and suppresses guest write/IRQ; destroy waits recorded tickets before pool destruction",
+    "exhaustion": "256 EOP slots; explicit fail-closed exception, no CPU clock fallback or slot overwrite",
+    "abi": "Scheduler data members and PendingOp identical to base; only new nonvirtual method"
+  },
+  "limits": [
+    "Host directed tests use synthetic query results and completion; not physical Vulkan validation",
+    "Single wrap between successive results is supported; elapsed interval must be less than the hardware counter period",
+    "Epoch origin zero and shared 800MHz GpuClock64/PerfCounter domain need game-reader validation",
+    "Query error/unavailable pool/exhaustion fail closed through exception; recovery is not implemented",
+    "No-rasterizer fallback remains inherited CPU clock, outside this GPU candidate",
+    "No claim of corrected dynamic resolution or performance gain",
+    "Source-to-object receipts cover only two rebuilt renderer objects, not a fully linked candidate"
+  ],
+  "test_commit": "5deaaa87fb17220073222c8d5e24791d327f6e0d",
+  "test_source_identity": "Clock/ring header and test sources byte-identical between test commit and compiled commit; only build recipe changed"
+}

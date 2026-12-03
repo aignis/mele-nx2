@@ -1,0 +1,30 @@
+{
+  "task": "T2720",
+  "status": "PASS_TARGETED_OBJECTS_AND_SYNTHETIC_TESTS",
+  "source_commit": "69e935d0d93984186bb4320de89690ce27ff0392",
+  "objects": [
+    {
+      "object": "src__video_core__amdgpu__liverpool.cpp.o",
+      "sha256": "ce5fcef17488a81be320720d140bdbaa6773f8c694e5ff98021f56f5913fdc3b",
+      "elf_machine": "AArch64 (183)",
+      "compiler_log_empty": true,
+      "source_header_blob_checks": 22,
+      "receipt_sha256": "b63534a055fb42d917a65f07aa10742ff4a2ca88e695cbf93f52b10aa7f411a4"
+    },
+    {
+      "object": "src__video_core__renderer_vulkan__vk_scheduler.cpp.o",
+      "sha256": "50c23d3ce952cd7f56304c606a8206f8a65336376e290221dc18a2ee8c4e7d6d",
+      "elf_machine": "AArch64 (183)",
+      "compiler_log_empty": true,
+      "source_header_blob_checks": 51,
+      "receipt_sha256": "03654d38ec2737f777c012d760a551a413a109e44d7c61b9f6ab9064bd9c83a9"
+    }
+  ],
+  "tests": "Native plain and ASan/UBSan PASS; synthetic GPU samples; same test sources in compiled commit",
+  "abi": "Base Scheduler data-member section including PendingOp exactly preserved",
+  "guest_reader_acquisition": "PENDING_NOT_RESOLVED",
+  "nro": false,
+  "physical": false,
+  "performance_claim": false,
+  "utc": "2026-12-03T21:01:50.051601+00:00"
+}
