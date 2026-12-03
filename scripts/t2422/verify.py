@@ -11,6 +11,8 @@ assert sha(O/'preserved.json')==d['preserved_ledger_sha256']
 for row in d['audited_objects']:
  assert sha(win(row['path']))==row['sha256']
  assert sha(win(row['audit_result']))==row['audit_result_sha256']
+ assert sha(Path(__file__).with_name('elf.py'))==row['inspector_sha256']
+ assert row['auditor_sha256']=='0c40c3f946e7d863f2bb951fa408d0171466e9a19cee81f743f4b6405913984c'
  a=read(win(row['audit_result']));assert not a['prohibited'] and not a['observed_sme_sve'] and not row['raw_forbidden_hits']
  assert read(O/(row['sha256']+'.coverage.json'))==row
  ref=row['reference_comparison']
