@@ -1,0 +1,96 @@
+{
+  "status": "PASS_QEMU_ARM64",
+  "commands": [
+    {
+      "branch": "switch",
+      "command": [
+        "clang++-19",
+        "--target=aarch64-linux-gnu",
+        "-std=c++23",
+        "-O1",
+        "-g",
+        "-nostdinc++",
+        "-isystem",
+        "/tmp/me1-build/t2562-cross/extracted/usr/aarch64-linux-gnu/include/c++/13",
+        "-isystem",
+        "/tmp/me1-build/t2562-cross/extracted/usr/aarch64-linux-gnu/include/c++/13/aarch64-linux-gnu",
+        "-isystem",
+        "/usr/aarch64-linux-gnu/include",
+        "-c",
+        "/tmp/me1-build/t2562-qemu/switch.cpp",
+        "-o",
+        "/tmp/me1-build/t2562-qemu/switch.o"
+      ],
+      "returncode": 0
+    },
+    {
+      "branch": "switch",
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "/tmp/me1-build/t2562-qemu/switch.o",
+        "/usr/aarch64-linux-gnu/lib/libstdc++.so.6",
+        "-lm",
+        "-o",
+        "/tmp/me1-build/t2562-qemu/switch"
+      ],
+      "returncode": 0
+    },
+    {
+      "branch": "switch",
+      "command": [
+        "qemu-aarch64-static",
+        "-L",
+        "/usr/aarch64-linux-gnu",
+        "/tmp/me1-build/t2562-qemu/switch"
+      ],
+      "returncode": 0
+    },
+    {
+      "branch": "linux",
+      "command": [
+        "clang++-19",
+        "--target=aarch64-linux-gnu",
+        "-std=c++23",
+        "-O1",
+        "-g",
+        "-nostdinc++",
+        "-isystem",
+        "/tmp/me1-build/t2562-cross/extracted/usr/aarch64-linux-gnu/include/c++/13",
+        "-isystem",
+        "/tmp/me1-build/t2562-cross/extracted/usr/aarch64-linux-gnu/include/c++/13/aarch64-linux-gnu",
+        "-isystem",
+        "/usr/aarch64-linux-gnu/include",
+        "-c",
+        "/tmp/me1-build/t2562-qemu/linux.cpp",
+        "-o",
+        "/tmp/me1-build/t2562-qemu/linux.o"
+      ],
+      "returncode": 0
+    },
+    {
+      "branch": "linux",
+      "command": [
+        "aarch64-linux-gnu-gcc",
+        "/tmp/me1-build/t2562-qemu/linux.o",
+        "/usr/aarch64-linux-gnu/lib/libstdc++.so.6",
+        "-lm",
+        "-o",
+        "/tmp/me1-build/t2562-qemu/linux"
+      ],
+      "returncode": 0
+    },
+    {
+      "branch": "linux",
+      "command": [
+        "qemu-aarch64-static",
+        "-L",
+        "/usr/aarch64-linux-gnu",
+        "/tmp/me1-build/t2562-qemu/linux"
+      ],
+      "returncode": 0
+    }
+  ],
+  "limits": [
+    "Literal registration/traversal with slot and LRU test doubles; no Vulkan device."
+  ]
+}

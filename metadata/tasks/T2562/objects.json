@@ -1,0 +1,63 @@
+{
+  "task": "T2562",
+  "source_commit": "234a8351677df88aeef9c938586d877d82b821ec",
+  "objects": [
+    {
+      "member": "backend.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2562/backend.cpp.o",
+      "sha256": "4c53cbb5105278d63baf460bb3c2a8e0f4006627968a79015bb416ec442c3d1f",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2562/backend.cpp.o.receipt.json",
+      "receipt_sha256": "9516b7f2581781b90a31efa4605b6ac0cfba14eb0dca9f394bcbd127e9ce985a",
+      "source": "/tmp/me1-build/t2562/source/renderer/base133/layers/01/backend.cpp",
+      "source_sha256": "e6836435379c481f1ab93c038077c848452724d6f5a344449e2655f7498724fe"
+    },
+    {
+      "member": "src__video_core__buffer_cache__buffer_cache.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2562/src__video_core__buffer_cache__buffer_cache.cpp.o",
+      "sha256": "330bea0cb38c97bf72e7acaa17678e56e256a311d8166011c3311089c841857b",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2562/src__video_core__buffer_cache__buffer_cache.cpp.o.receipt.json",
+      "receipt_sha256": "2ea7b44befeae73bf247593bc3e7aee6b812253f58cf3662b226a591cc157f6a",
+      "source": "/tmp/me1-build/t2562/source/renderer/base133/layers/01/buffer_cache.cpp",
+      "source_sha256": "7d7ca6160055c84826c711ab6993e149cb7acf8cf153169c04ef957bcbbfdda7"
+    },
+    {
+      "member": "src__video_core__amdgpu__liverpool.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2562/src__video_core__amdgpu__liverpool.cpp.o",
+      "sha256": "aa782d8fdcd4e7b6b545ba6ba83f084e2d5912134d26d258dad873894ffdf28b",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2562/src__video_core__amdgpu__liverpool.cpp.o.receipt.json",
+      "receipt_sha256": "e83c8576c13181ba34789570b7a5972175db0b9e8883dcf23c4c1fa2f6d513ea",
+      "source": "/tmp/me1-build/t2562/source/renderer/base133/layers/09/liverpool.cpp",
+      "source_sha256": "a356fbb97fb16f5926adb4f29df77f124b0f02658d4019421e38a54b042c5dbb"
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2562/src__video_core__renderer_vulkan__vk_rasterizer.cpp.o",
+      "sha256": "935dd2676862345b79781a5fce7f747612078960fe0cf8a8ba2112d43412ce87",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2562/src__video_core__renderer_vulkan__vk_rasterizer.cpp.o.receipt.json",
+      "receipt_sha256": "4df507f9dc8d85e80fadcc2adef5857f41c5783cd635d9438faff4dcbaf351c3",
+      "source": "/tmp/me1-build/t2562/source/renderer/base133/layers/01/vk_rasterizer.cpp",
+      "source_sha256": "67d95a525c356d211bd4019cdf84b5670591c7ebf63d424ed80635ab9307ec93"
+    },
+    {
+      "member": "src__video_core__renderer_vulkan__vk_shader_hle.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2562/src__video_core__renderer_vulkan__vk_shader_hle.cpp.o",
+      "sha256": "7963bf966b15c680f65dae2d80d05ced8f12874e8790d69ddc83382f713e3ae4",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2562/src__video_core__renderer_vulkan__vk_shader_hle.cpp.o.receipt.json",
+      "receipt_sha256": "f5944f47927daf01a5622eead3c4b22b51ddc8795857cac54a4edd8574b581a8",
+      "source": "/tmp/me1-build/t2562/source/renderer/base133/layers/01/vk_shader_hle.cpp",
+      "source_sha256": "d219eaafded9fb6ae4195494d98c7729da905e340a11406d0b5d5541a1e66719"
+    },
+    {
+      "member": "src__video_core__texture_cache__texture_cache.cpp.o",
+      "path": "/mnt/v/masseffect/me1-sw2/out/t2562/src__video_core__texture_cache__texture_cache.cpp.o",
+      "sha256": "81a975e5e3256b9b1f28c20eab4ba5e8216254f78279d852fac180d39b743bce",
+      "receipt": "/mnt/v/masseffect/me1-sw2/out/t2562/src__video_core__texture_cache__texture_cache.cpp.o.receipt.json",
+      "receipt_sha256": "66d3927de424951d4959bd07c1bd756660ef92a4d2742a20d67ec70609165e18",
+      "source": "/tmp/me1-build/t2562/source/renderer/base133/layers/01/texture_cache.cpp",
+      "source_sha256": "5f07e9be1020319b8d1a330d4f0f16f49a31486c9920c3e9c20165970bd68463"
+    }
+  ],
+  "status": "PASS_TARGETED_OBJECTS",
+  "nro": false,
+  "physical": false
+}
