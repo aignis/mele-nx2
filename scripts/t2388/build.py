@@ -7,6 +7,12 @@ def save(n,d):(O/n).write_text(json.dumps(d,indent=2)+'\n')
 def run(c):subprocess.run(c,check=True,stdout=subprocess.DEVNULL)
 def win(s):return Path(s.replace('V:\\','/mnt/v/').replace('V:/','/mnt/v/').replace('\\','/'))
 assert (O/'generation-receipt.json').is_file()
+# Bind all transformation and build tools to committed blobs (CRLF checkout allowed).
+identity={};commit=subprocess.check_output(['git','-C',str(W),'rev-parse','HEAD'],text=True).strip()
+for rel in ['tools/macho_asm_to_elf.py','tools/rewrite_flagm2.py','scripts/t2273/tag_abi.py','scripts/t2256/preserve_note.py','scripts/cpu_abi.py','scripts/t1987/compile_with_receipt.py','scripts/t2388/build.py']:
+ p=W/rel;blob=subprocess.check_output(['git','-C',str(W),'show',commit+':'+rel]);assert p.read_bytes().replace(b'\r\n',b'\n')==blob,rel
+ identity[rel]=dict(blob_sha256=hashlib.sha256(blob).hexdigest(),local_sha256=sha(p))
+save('tool-identity.json',dict(commit=commit,files=identity))
 assert min(shutil.disk_usage(p).free for p in ['/mnt/c','/mnt/v','/tmp'])>40*1024**3
 plan=json.loads((R/'out/t2382-fp-corpus-plan/application-plan.json').read_text());cert=json.loads((R/'out/t2382-fp-corpus-plan/census.json').read_text())['selected']
 for d in ['elf','sources','objects','compile-receipts']:(O/d).mkdir(exist_ok=False)
