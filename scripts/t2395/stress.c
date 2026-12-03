@@ -14,7 +14,7 @@ _Thread_local void *lift_host_active_context_v2;
 extern void give_back(void *,uint64_t);
 extern uint64_t observe(void *);
 static void *arena;
-static uint64_t W,cap=8;
+static uint64_t W,cap=8,request=3;
 static _Atomic int phase;
 static uint64_t starts[2],ends[2];
 static int admitted[2];
@@ -28,7 +28,7 @@ static int reserve(int actor,uint64_t size,uint64_t *start,uint64_t *end){
 static void *producer(void *arg){
  int k=(int)(intptr_t)arg;
  while(atomic_load(&phase)!=k)sched_yield();
- admitted[k]=reserve(k,3,&starts[k],&ends[k]);
+ admitted[k]=reserve(k,request,&starts[k],&ends[k]);
  atomic_store(&phase,k+1);
  /* Both must have reserved before either publishes W. No exclusion added. */
  while(atomic_load(&phase)<2)sched_yield();
@@ -37,7 +37,7 @@ static void *producer(void *arg){
 static void init(uint64_t w,uint64_t r){W=w;*(uint64_t *)((char*)arena+0x27477b8)=r;atomic_store(&phase,0);}
 static int pair(const char *scenario){
  if(!strcmp(scenario,"pair_wrap"))init(cap,cap);
- else if(!strcmp(scenario,"pair_pressure"))init(5,2);
+ else if(!strcmp(scenario,"pair_pressure")){init(5,2);request=5;}
  else init(0,0);
  pthread_t t[2];for(int k=0;k<2;k++)if(pthread_create(&t[k],0,producer,(void*)(intptr_t)k))return 3;
  for(int k=0;k<2;k++)if(pthread_join(t[k],0))return 4;
@@ -62,7 +62,7 @@ static int callback_room(void){
  puts("RESULT callback_with_room_pass=1 pending_interval=3,5");return 0;
 }
 static int pressure(void){
- init(7,0);logevent(0,"consumer_callback_enter_before_return_R",0,7);
+ init(cap,0);logevent(0,"consumer_callback_enter_before_return_R",0,cap);
  uint64_t a,b;int ok=reserve(1,3,&a,&b);if(ok)return 7;
  /* No other consumer can return space while its callback waits for space. */
  puts("event=callback_waiting_for_space consumer_return_is_after_callback");
