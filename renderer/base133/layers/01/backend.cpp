@@ -317,8 +317,9 @@ struct CapturedSubmit {
   };
   for(auto& d:out.d)commands->Audit({d.words,d.dwords});
   for(auto& c:out.c)commands->Audit({c.words,c.dwords});
-  for(auto& d:out.d)commands->Scan({d.words,d.dwords},read);
+  // CE may produce a DE indirect; classify its nested stream first.
   for(auto& c:out.c)commands->Scan({c.words,c.dwords},read);
+  for(auto& d:out.d)commands->Scan({d.words,d.dwords},read);
   indirect_producer_seen|=commands->live;
   out.live_indirect=commands->has_indirect && commands->live;
   commands->Install();out.bytes=commands->bytes;out.owner=std::move(commands);

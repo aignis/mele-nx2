@@ -22,8 +22,8 @@ cpp=cpp[:a]+r'''
     // Same packet-keyed resolution expression used in production GFX and CE.
     Read(T2538::Resolve(words.data()+i,{reinterpret_cast<const u32*>(address),words[i+3]&0xfffff}));
    }else if(op==0x37){ // controlled producer writes guest command data before IB
-    auto address=uint64_t(words[i+1])|(uint64_t(words[i+2])<<32);
-    *reinterpret_cast<u32*>(address)=words[i+3];
+    auto address=uint64_t(words[i+2])|(uint64_t(words[i+3])<<32);
+    *reinterpret_cast<u32*>(address)=words[i+4];
    }
    i+=n;
   }
@@ -40,12 +40,16 @@ std::vector<u32> ib(u32* child,size_t n,u32 op=0x3f){auto p=reinterpret_cast<uin
 int send(std::vector<u32>& d){LiftVcSpan span{0x500000,d.data(),u32(d.size())};return lift_vc_submit_gfx(&span,1,nullptr,0);}
 void drain(){context->work->Run([]{context->wait_pending();});}
 int main(){
- reset();std::vector<u32> leaf{0xc0001000,11};auto mid=ib(leaf.data(),leaf.size(),0x33);auto root=ib(mid.data(),mid.size());
+ reset();std::vector<u32> leaf{0xc0001000,11};auto mid=ib(leaf.data(),leaf.size());auto root=ib(mid.data(),mid.size());
  assert(send(root)==0);until([]{return probes.load()>0;});leaf[1]=22;assert(send(root)==0);leaf[1]=33;root[0]=0;mid[0]=0;
  gate=true;drain();assert((consumed==std::vector<u32>{11,22}));assert(context->gpu->IsSubmitComplete(2));context.reset();assert(T2538::registry.edges.empty());
- puts("PASS blocked CP, nested GFX/CE edges, reused roots/children, A/B tickets preserve 11/22");
+ puts("PASS blocked CP, nested GFX edges, reused roots/children, A/B tickets preserve 11/22");
+ reset();leaf={0xc0001000,55};mid=ib(leaf.data(),leaf.size(),0x33);root=ib(mid.data(),mid.size(),0x33);
+ std::vector<u32> direct{0xc0001000,44};LiftVcSpan ds{0x500000,direct.data(),2},cs{0x600000,root.data(),4};
+ assert(lift_vc_submit_gfx(&ds,1,&cs,1)==0);until([]{return probes.load()>0;});leaf[1]=99;root[0]=0;mid[0]=0;gate=true;drain();assert((consumed==std::vector<u32>{55,44}));context.reset();assert(T2538::registry.edges.empty());
+ puts("PASS nested CE IB_CONST owns its version independently of DCB");
  reset();leaf={0xc0001000,11};root=ib(leaf.data(),leaf.size());auto ptr=reinterpret_cast<uintptr_t>(&leaf[1]);
- root.insert(root.begin(),{0xc0023700,u32(ptr),u32(ptr>>32),77});
+ root.insert(root.begin(),{0xc0033700,0x500,u32(ptr),u32(ptr>>32),77});
  auto pending=std::async(std::launch::async,[&]{return send(root);});until([]{return probes.load()>0;});assert(pending.wait_for(40ms)==std::future_status::timeout);assert(T2538::registry.edges.empty());
  gate=true;assert(pending.get()==0);drain();assert((consumed==std::vector<u32>{77}));context.reset();
  puts("PASS producer before IB: live dependency sees 77, no premature snapshot; selective caller wait");
