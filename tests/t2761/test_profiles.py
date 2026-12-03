@@ -39,3 +39,12 @@ with tempfile.TemporaryDirectory() as temp,patch('socket.socket',side_effect=Ass
   a=t.build_parser().parse_args(['probe-profile','--calibration','--restore',str(root/'activate/receipt.json'),'--output',str(root/'restore')]);assert t.cmd_probe_profile(a)==0
   assert {p:v for p,v in f.data.items() if '.saved-' not in p}==original
  print('PASS calibration exact opt-in; autobench quarantined even enabled=0; exact restore; independent probe flags unchanged')
+with tempfile.TemporaryDirectory() as temp,patch('socket.socket',side_effect=AssertionError('NETWORK_FORBIDDEN')):
+ root=Path(temp);snap=root/'snapshot.json';snap.write_text(json.dumps(dict(configs=[])))
+ original={'/me1/calibration.enable':b'T2717 CALIBRATION ONLY\n','/switch/me1-drv0.cfg':b'1\n'};f=Fake(original)
+ with patch.object(t,'ftp_connect',return_value=f),patch.object(t,'directory_entries',side_effect=entries):
+  a=t.build_parser().parse_args(['probe-profile','--cp','--snapshot',str(snap),'--output',str(root/'activate')]);assert t.cmd_probe_profile(a)==0
+  assert f.data['/switch/me1-r0v3.cfg']==b'1\n'
+  a=t.build_parser().parse_args(['probe-profile','--cp','--restore',str(root/'activate/receipt.json'),'--output',str(root/'restore')]);assert t.cmd_probe_profile(a)==0
+  assert {p:v for p,v in f.data.items() if '.saved-' not in p}==original
+ print('PASS CP opt-in/restore mechanics; independent configs unchanged; not authorization for simultaneous activation')

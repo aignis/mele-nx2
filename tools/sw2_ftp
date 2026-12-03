@@ -1043,13 +1043,16 @@ def cmd_probe_profile(args):
              '/switch/me1-drv0-interactive.cfg']
     calibration = getattr(args, 'calibration', False)
     if calibration: paths = ['/me1/calibration.enable', '/me1/autobench.cfg']
+    cp = getattr(args, 'cp', False)
+    if cp and calibration: raise ValueError('Conflicting profiles')
+    if cp: paths = ['/switch/me1-r0v3.cfg']
     marker_dir = '/me1' if calibration else '/switch'
     payload = b'T2717 CALIBRATION ONLY\n' if calibration else b'1\n'
-    label = 'T2770' if calibration else 'T2761'
+    label = 'T2776' if cp else ('T2770' if calibration else 'T2761')
     output = Path(args.output).resolve()
     output.mkdir(parents=True, exist_ok=False)
     receipt = dict(task='T2761', complete=False, remote_modified=False, originals=[],
-                   actions=[], connections=0, calibration=calibration, mode='restore' if args.restore else 'activate')
+                   actions=[], connections=0, calibration=calibration, cp=cp, mode='restore' if args.restore else 'activate')
     ftp = None
     def save(): write_json(output/'receipt.json', receipt)
     def read(path, expected, name):
@@ -1062,7 +1065,7 @@ def cmd_probe_profile(args):
             prior = json.loads(Path(args.restore).read_text())
             if not prior['complete'] or prior['mode'] != 'activate':
                 raise ValueError('Restore requires completed activation receipt; inspect actions for partial recovery')
-            if prior.get('calibration', False) != calibration: raise ValueError('Restore profile mismatch')
+            if prior.get('calibration', False) != calibration or prior.get('cp', False) != cp: raise ValueError('Restore profile mismatch')
             if [r['remote'] for r in prior['originals']] != paths:
                 raise ValueError('Unexpected restore paths')
         save()
@@ -1156,6 +1159,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--timeout", type=float, default=DEFAULT_TIMEOUT, help=f"Socket/connect timeout seconds (default: {DEFAULT_TIMEOUT})")
     sub = p.add_subparsers(dest="cmd", required=True)
     pp = sub.add_parser('probe-profile', help='Activate/restore exact independent probe markers with verified originals and no deletion')
+    pp.add_argument('--cp', action='store_true', help='Use bounded CP capture opt-in only')
     pp.add_argument('--calibration', action='store_true', help='Use calibration opt-in and quarantine autobench instead of independent probes')
     pp.add_argument('--snapshot', help='Completed configuration snapshot receipt for live revalidation')
     pp.add_argument('--restore', help='Completed activation receipt to restore exactly')
