@@ -1,0 +1,93 @@
+{
+  "task": "T2550",
+  "build": "37a07b73c02a180d28ed71c9419ccaba",
+  "run": "4690ca510615d6e58dc91f5bf9838a08",
+  "header": "RUN_BEGIN build=37a07b73c02a180d28ed71c9419ccaba run=4690ca510615d6e58dc91f5bf9838a08",
+  "collection": {
+    "files": 16,
+    "bytes": 1853174,
+    "archives": [
+      {
+        "source": "/me1/runs/37a07b73c02a180d28ed71c9419ccaba/4690ca510615d6e58dc91f5bf9838a08",
+        "destination": "/me1/runs-old/37a07b73c02a180d28ed71c9419ccaba/4690ca510615d6e58dc91f5bf9838a08",
+        "complete": true
+      }
+    ],
+    "sha256_verified": true
+  },
+  "configuration": [
+    "RESOLUTION BOOT profile=fixed720 targets_unverified=1",
+    "RESOLUTION CONFIG profile=Orbis-1080 original: Enabled=TRUE UseFixedScale=FALSE FixedScreenPercentage=66.66 applied: Enabled=TRUE UseFixedScale=TRUE FixedScreenPercentage=66.67 targets_unverified=1"
+  ],
+  "T633": {
+    "batches": 34,
+    "samples": 100,
+    "attachment_observations": 189,
+    "view_extents": {
+      "1920x1080": 184,
+      "960x540": 3,
+      "1280x720": 2
+    },
+    "effective_extents": {
+      "1920.000,1080.000": 16,
+      "960.000,540.000": 2,
+      "1280.000,720.000": 65,
+      "75.000,76.000": 1,
+      "87.000,88.000": 3,
+      "775.000,566.000": 3,
+      "1250.000,720.000": 1,
+      "1066.000,720.000": 2,
+      "91.000,91.000": 1,
+      "774.000,566.000": 1,
+      "1078.000,720.000": 1,
+      "1143.000,720.000": 2,
+      "862.000,720.000": 1,
+      "664.000,610.000": 1
+    },
+    "replaced_states": 129,
+    "coverage": "Bounded sampled states, not all draws or fragment coverage; config_status=unverified retained; no explicit T633 loss counter found",
+    "fixed720_recorder_last": "FIXED720 summary clock=monotonic_us us=1796305014084194 seq=0 seen=0 suppressed=0 lost=0 io_lost=0 session_limit=524288"
+  },
+  "conclusion": "fixed720 applied; 1280x720 effective viewport/scissor/render-area intersection observed in 65/100 viewport records. Attachments mostly remain1920x1080 (184/189); mixed passes retain1080p and smaller extents. This is not global720p target allocation or all-pass coverage. No new FPS comparison claimed.",
+  "restore": {
+    "files": [
+      {
+        "remote": "/me1/overlay.cfg",
+        "sha256": "4832be77321d6d47c327f600300a216184b240edabcc314b715db625038ecd64",
+        "bytes": 48,
+        "verified": true,
+        "existed": true,
+        "backup": {
+          "remote": "/me1/overlay.cfg",
+          "local": "V:\\masseffect\\me1-sw2\\out\\t2550-original-restore-01\\backups\\0\\overlay.cfg",
+          "complete": true,
+          "verified": true,
+          "bytes": 48,
+          "sha256": "4964380dc8b404f9cb361cc1faa0b3091f75a5ddb7aba74de041f04df2593edf",
+          "expected": {
+            "bytes": 48
+          },
+          "verification": "bytes"
+        },
+        "readback": {
+          "remote": "/me1/overlay.cfg",
+          "local": "V:\\masseffect\\me1-sw2\\out\\t2550-original-restore-01\\readback\\0\\overlay.cfg",
+          "complete": true,
+          "verified": true,
+          "bytes": 48,
+          "sha256": "4832be77321d6d47c327f600300a216184b240edabcc314b715db625038ecd64",
+          "expected": {
+            "bytes": 48,
+            "sha256": "4832be77321d6d47c327f600300a216184b240edabcc314b715db625038ecd64"
+          },
+          "verification": "sha256"
+        }
+      }
+    ],
+    "complete": true,
+    "host": "192.168.1.36",
+    "port": 5000
+  },
+  "ftp_closed": true,
+  "originals_preserved": true
+}
