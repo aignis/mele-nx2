@@ -15,7 +15,7 @@ for u in recipe['units']:
  obj=B/u['unit'];dep=B/(u['unit']+'.d');cmd[cmd.index('-o')+1]=str(obj);cmd[cmd.index('-MF')+1]=str(dep)
  probe=cmd.copy();probe[probe.index('-c')]='-M';subprocess.run(probe,capture_output=True,check=True)
  deps=dep.read_text().replace('\\\n',' ').split(':',1)[1].split();assert not any(p.endswith('/lift_sync.h') for p in deps),'would cross runtime lock ABI'
- src=Path(cmd[cmd.index('-c')+1]);headers=[(Path(p).relative_to(S).as_posix(),p) for p in deps if Path(p).is_relative_to(S) and Path(p)!=src]
+ src=Path(cmd[cmd.index('-c')+1]);headers=[(Path(p).relative_to(S).as_posix(),p) for p in deps if Path(p).is_relative_to(S) and Path(p)!=src and Path(p).is_file()]
  rec,rc,out,err=compile_with_receipt(object_path=str(obj),object_name=u['unit'],receipt_path=str(O/(u['unit']+'.receipt.json')),command=cmd,source_repo=str(R),source_commit=commit,sources=[(src.relative_to(S).as_posix(),str(src))],headers=headers,depfile=str(dep),depfile_repo_root=str(S))
  (O/(u['unit']+'.log')).write_text(out+err);assert rc==0,err[-2000:];assert all(x['git_blob_sha256']==x['sha256_before']==x['sha256_after'] for x in rec['sources']+rec['headers'])
  shutil.copyfile(obj,O/u['unit']);rows.append(dict(member=u['unit'],path=str(O/u['unit']),sha256=sha(obj),receipt=str(O/(u['unit']+'.receipt.json'))));print('PASS',u['unit'],flush=True)
