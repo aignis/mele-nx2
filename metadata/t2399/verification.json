@@ -1,0 +1,35 @@
+{
+  "task": "T2399",
+  "status": "PASS_INCREMENTAL_OBJECTS_ONLY_FINAL_BINDING_PENDING",
+  "recipe_commit": "dbaf3c0d0c5f41af9b50b808070ef42de5632937",
+  "recipes_blob_sha256": {
+    "prepare.py": "c75f1e1230a7eebddb7e808c2ecc35d086a413dd6afd2222c6b677480dd335b5",
+    "verify.py": "d091d25b1a8760d631ef597bdce0c30925726534158bc5e9d2c78e5c85ce0171"
+  },
+  "evidence": "out/t2399-fp-isa",
+  "verification_sha256": "df19a26d5994e7f03b401b74facbddf7d2fc56961a28ce9f84b732329c6310b7",
+  "baseline_ISA_sha256": "0230cebd11cd8ce102e591b25164f2d0c4cdf1a8b1643174e23f7db642be0a86",
+  "auditor_sha256": "0c40c3f946e7d863f2bb951fa408d0171466e9a19cee81f743f4b6405913984c",
+  "changed_objects": 93,
+  "preserved_corpus_objects": 373,
+  "decoded_words": 7297664,
+  "raw_executable_words": 7297664,
+  "relocations": 187781,
+  "pending": [
+    "E2 link/check_nro with selected input identity: no ELF/NRO exists for this receipt",
+    "Compare all final direct inputs/archives to T2334; audit any extra changed input",
+    "Bind executable input sections and resolved relocations through map to executable LOADs; account linker stubs/discarded sections",
+    "Bind ELF to NRO and revalidate final libgcc guards/read-only zero target addresses"
+  ],
+  "limits": [
+    "Existing ISA policy auditor and raw forbidden-word sweep; not exhaustive architectural extension/control-flow or semantic proof",
+    "Object relocations have valid symbol/section indices and offsets and unchanged count/kinds; final symbol resolution/ranges pending",
+    "373 corpus inputs inherited only by exact hash; no runtime/renderer inheritance claimed before final composition",
+    "Not an NRO approval; no Thor, compiler, runtime code change or performance claim"
+  ],
+  "space_free_bytes": {
+    "C": 253130473472,
+    "V": 218441973760
+  },
+  "utc": "2026-12-03T09:59:15.484328+00:00"
+}
