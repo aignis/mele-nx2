@@ -1,0 +1,23 @@
+{
+  "task": "T2729",
+  "status": "V2_ORIGIN_RECORDED_NO_PHYSICAL_CAPTURE_CLAIMED",
+  "command": "python scripts/t2726/convert.py --capture V:/masseffect/me1-sw2/out/t2729/morning/calibration.jsonl --identity V:/masseffect/me1-sw2/out/t2729/morning/identity.json --output-dir V:/masseffect/me1-sw2/out/t2729/morning/converted",
+  "identity_schema": {
+    "capture_build": "exact 32 lowercase hex build ID of the calibration NRO, from composition receipt",
+    "base_sha256": "ff2f8ba03a4479ff0c3225459e44b4db407a33d4c30f4468d56332b111ee1632",
+    "guest_sha256": "f0ebd7260812d4a0e9eab4b81b6c76ba2743bd320ee1803ff2f3b7f90aa6563a"
+  },
+  "preconditions": [
+    "Use only format T2717_CALIBRATION version2 with explicit BEFORE_GUEST_INPUT origin, matching build/run, CLOCK_MONOTONIC_US, no prior_inputs or clock_errors and captured neutral initial state. Legacy v1 rejects.",
+    "Validate expected capture build, exact base and guest against composition receipt. Identity JSON is an assertion of that evidence, not proof by itself.",
+    "Use the current out/t2729/e2-recipe.json for pre-thread init and common clock alignment.",
+    "T2712 digital/ms limits remain strict; no rounding or silent filtering."
+  ],
+  "outputs": [
+    "autobench.cfg enabled=0",
+    "receipt.json preserving raw effective events, timestamps, base identity, marker clock bridge and SHA256"
+  ],
+  "readiness": "scene_ready remains null; no hook generated. Do not deploy/enable the provisional bank without scene/save witness. Manual mark timestamp is evidence only, never an elapsed-time readiness substitute.",
+  "tests": "python tests/t2726/test_convert.py; all fixtures are SYNTHETIC, never console input evidence",
+  "integration": "No runtime modifications, no synchronization changes, no NRO composition, no upload. T2712 source and parser remain unchanged."
+}
