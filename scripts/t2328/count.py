@@ -1,12 +1,14 @@
-﻿"""Count emitted AF/PF stores and context accesses by guest instruction site."""
+"""Count emitted AF/PF stores and context accesses by guest instruction site."""
 from pathlib import Path
 import json,re,hashlib
 R=Path('V:/masseffect/me1-sw2');O=R/'out/t2328-af-variant';C=R/'out/t2273-jump-metadata';sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 def sites(text):
- out={};pc=None
+ out={};pc=None;fn=None
  for line in text.splitlines():
+  f=re.match('_fn_0x([0-9a-f]+):',line)
+  if f:fn=f[1]
   m=re.match('    // 0x([0-9a-f]+): ',line)
-  if m:pc=m[1];out[pc]=dict(AF=0,PF=0,context=0)
+  if m:pc=(fn,m[1]);out[pc]=dict(AF=0,PF=0,context=0)
   if pc is not None:
    for k,pat in [('AF','strb w5, [x6, #0x9d]'),('AF','strb wzr, [x6, #0x9d]'),('PF','strb w4, [x6, #0x9c]'),('PF','strb wzr, [x6, #0x9c]'),('context','bl _recomp_guest_context_v2')]:
     if pat in line:out[pc][k]+=1
