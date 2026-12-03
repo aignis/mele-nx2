@@ -1,0 +1,220 @@
+{
+  "task": "T2755",
+  "utc": "2026-12-03T21:49:42.391279+00:00",
+  "source_commit": "7dddc743de11b705e40a6f8bfd794b8c902625b8",
+  "repository": "V:/masseffect/me1-sw2",
+  "base_commit": "1322890a6d28708e1c55879b2825b3227c39711c",
+  "source_identity": [
+    {
+      "path": "scripts/t2755/consume.py",
+      "sha256": "ded64a2ae6b79dafbe532ffc7d1ff599ef3784976dd988b167875b79eb5a48c3",
+      "source_matches_blob": true
+    },
+    {
+      "path": "scripts/t2755/test.py",
+      "sha256": "22d23fe4672b7a661e226dd3db1561d2a7a553d452ff81760350fe279b2677c8",
+      "source_matches_blob": true
+    },
+    {
+      "path": "metadata/tasks/T2755/contract.json",
+      "sha256": "b60e5e3c2138b384c52044e0b6f3170bae9e953565e65409697f3f4ec61d81dc",
+      "source_matches_blob": true
+    }
+  ],
+  "commands": [
+    "python scripts/t2755/test.py --fixtures V:/masseffect/me1-sw2/out/t2736 --output V:/masseffect/me1-sw2/out/t2755",
+    "python scripts/t2755/consume.py V:/masseffect/me1-sw2/out/t2736/plain-normal.partial --output V:/masseffect/me1-sw2/out/t2755/cli-normal.json",
+    "python scripts/t2755/consume.py V:/masseffect/me1-sw2/out/t2736/plain-interrupted.partial --output V:/masseffect/me1-sw2/out/t2755/cli-incomplete.json",
+    "git diff --check"
+  ],
+  "tests": 30,
+  "result": "PASS_PREPARED_TEMPORAL_CONSUMER_ONLY",
+  "owners_reproduced": false,
+  "backend_executed": false,
+  "fixtures": [
+    {
+      "path": "out/t2736/asan-ubsan-budget.partial",
+      "size": 736,
+      "sha256": "a33dcdcd0460a458fe4d45c443f9dbf2275ecab45be3b3df6f313cbb4800345e"
+    },
+    {
+      "path": "out/t2736/asan-ubsan-corrupt.partial",
+      "size": 8520,
+      "sha256": "860854c59c9bf2508ea827bb06834d177df4d185f91355317b2a60f40458596c"
+    },
+    {
+      "path": "out/t2736/asan-ubsan-external.partial",
+      "size": 1872,
+      "sha256": "ca2ca8978c55a15d21ce1f109c7ca448c1daad645b6405b1c8c92d11d0ea3f43"
+    },
+    {
+      "path": "out/t2736/asan-ubsan-interrupted.partial",
+      "size": 8420,
+      "sha256": "640efe4593a22c5144b81e4c967f3d110115e05185fd62a1e616d9db52e9f74e"
+    },
+    {
+      "path": "out/t2736/asan-ubsan-invalid.partial",
+      "size": 1060,
+      "sha256": "856f67d671cc3c8d014715b38db8c95d370fd33a20d8ed5bab508b83c024ebe1"
+    },
+    {
+      "path": "out/t2736/asan-ubsan-normal.partial",
+      "size": 8520,
+      "sha256": "7db9d59dcf7c59b33c29583bdbeeb24d7fe2812bfd4b2c67fbb730d00d4d77cc"
+    },
+    {
+      "path": "out/t2736/asan-ubsan-overflow.partial",
+      "size": 8343808,
+      "sha256": "4814dd87a2850126a1e754bee6f20d5d84b61cbf087385ec0e26699ed85796d1"
+    },
+    {
+      "path": "out/t2736/asan-ubsan-source_bound.partial",
+      "size": 416,
+      "sha256": "43c431c90d4b5e29331dfc5b860fcb8f58dfb02feff97968885d240ea25cbc27"
+    },
+    {
+      "path": "out/t2736/plain-budget.partial",
+      "size": 736,
+      "sha256": "a33dcdcd0460a458fe4d45c443f9dbf2275ecab45be3b3df6f313cbb4800345e"
+    },
+    {
+      "path": "out/t2736/plain-corrupt.partial",
+      "size": 8520,
+      "sha256": "8ac0f1702fc65c5c70e76e98d4c8839efd92aa78fac2b52fc7b164ff4eecdcca"
+    },
+    {
+      "path": "out/t2736/plain-external.partial",
+      "size": 1872,
+      "sha256": "9141fd7bf064f8231c058eee90003d3ba590407d465eaf03f324cbde9ce3c80c"
+    },
+    {
+      "path": "out/t2736/plain-interrupted.partial",
+      "size": 8420,
+      "sha256": "6b88f45567e682ef233a22d5a9a41a628e4acf2d69c8e5f017eb78ae05d88a50"
+    },
+    {
+      "path": "out/t2736/plain-invalid.partial",
+      "size": 1060,
+      "sha256": "7c3a01bec6adf3a8930dd44444e4ed618a6a3e4b7d6a6bfcb67c5f6590cfb43b"
+    },
+    {
+      "path": "out/t2736/plain-normal.partial",
+      "size": 8520,
+      "sha256": "9d2416390a408fd599a840907ee2894e1c6bd2f5d4b491e1bb74ff3921802040"
+    },
+    {
+      "path": "out/t2736/plain-overflow.partial",
+      "size": 8343808,
+      "sha256": "4814dd87a2850126a1e754bee6f20d5d84b61cbf087385ec0e26699ed85796d1"
+    },
+    {
+      "path": "out/t2736/plain-source_bound.partial",
+      "size": 416,
+      "sha256": "43c431c90d4b5e29331dfc5b860fcb8f58dfb02feff97968885d240ea25cbc27"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "asan-ubsan-consumption.json",
+      "size": 29230,
+      "sha256": "007eac658ae214d15ed0494c0a58dc5120826d2565da111fc9c5b9b223a74d02"
+    },
+    {
+      "path": "asan-ubsan-missing-bind.partial",
+      "size": 7560,
+      "sha256": "b7085b935a9e28a88f9eee21b83c2f0ce5a44acda2cde6b0f168cc39ab5aa7d8"
+    },
+    {
+      "path": "asan-ubsan-missing-cpu-bytes.partial",
+      "size": 8512,
+      "sha256": "28c9fe3b606a44a529444d200eac322babdd9ebb67180a56894f108fb0426732"
+    },
+    {
+      "path": "asan-ubsan-missing-edge.partial",
+      "size": 7880,
+      "sha256": "b6fd8525e30ab474b815f4ad8b94a26d538f2f695df97eeda9def8c4f9970e11"
+    },
+    {
+      "path": "asan-ubsan-missing-own.partial",
+      "size": 7880,
+      "sha256": "e6ce595054b827781c672c15fbb79311a5dcdb1e95971f1ebc172db6779c4592"
+    },
+    {
+      "path": "asan-ubsan-missing-packet.partial",
+      "size": 6808,
+      "sha256": "3a5256a55e9f5a7218269c000cc43cc07e8c542004ec45be3b2fa9a39084cc1c"
+    },
+    {
+      "path": "asan-ubsan-missing-producer-bytes.partial",
+      "size": 8456,
+      "sha256": "6761076c5498a48073a4bf97aef4dbf7518b5bebbba9c3c46263386379f08db5"
+    },
+    {
+      "path": "asan-ubsan-missing-send.partial",
+      "size": 7800,
+      "sha256": "b9e664e023cb2411614964b1957fc1be2a555e2a56a53538c197c3dae6855156"
+    },
+    {
+      "path": "cli-incomplete.json",
+      "size": 276,
+      "sha256": "f07509296630f4f455e32cca8011ffc156148ff36d4dc1d46bc5aa760ab5de21"
+    },
+    {
+      "path": "cli-normal.json",
+      "size": 29230,
+      "sha256": "daf219baeea5962274ad08db624bb826b2282dd6fb47ce82cea7e09be06ae719"
+    },
+    {
+      "path": "plain-consumption.json",
+      "size": 29230,
+      "sha256": "daf219baeea5962274ad08db624bb826b2282dd6fb47ce82cea7e09be06ae719"
+    },
+    {
+      "path": "plain-missing-bind.partial",
+      "size": 7560,
+      "sha256": "2090b910cbbad34d2c284e6dd02dfcfe64405843bbcd5ce083ac54b082df1814"
+    },
+    {
+      "path": "plain-missing-cpu-bytes.partial",
+      "size": 8512,
+      "sha256": "89d7bcca461b687b6421cc1bec912b3b2345fc2ebccb3d82d89f9826eae76e39"
+    },
+    {
+      "path": "plain-missing-edge.partial",
+      "size": 7880,
+      "sha256": "6bf912d585269b30af8ba415945268123bcca18e052ac7fcfc47fd27e40027f7"
+    },
+    {
+      "path": "plain-missing-own.partial",
+      "size": 7880,
+      "sha256": "97d615233dd25b6f749c4e9fa874c660258c1e1f7d6269f99b89c4595dda9b6e"
+    },
+    {
+      "path": "plain-missing-packet.partial",
+      "size": 6808,
+      "sha256": "6cfd06fc2e2fb2d436056ff192584e789ea30c9c5d1648979097aaacb2e80482"
+    },
+    {
+      "path": "plain-missing-producer-bytes.partial",
+      "size": 8456,
+      "sha256": "5e855ea336b70ce096914b39e288c7fc272745943b43aa01d2d1891ddfa8cafb"
+    },
+    {
+      "path": "plain-missing-send.partial",
+      "size": 7800,
+      "sha256": "d323957ad0494a6aafaf0a93d91480473006a5d9077ff103b42182c7eb56d807"
+    },
+    {
+      "path": "tests.json",
+      "size": 8878,
+      "sha256": "3e8c3bc4f9018d0c1a6a89218822e896af17ca78c069da717d7a038bbc3499a1"
+    }
+  ],
+  "space": {
+    "C_free": 270401101824,
+    "V_free": 172768624640,
+    "Ubuntu_vhdx_bytes": 233356394496,
+    "wsl_root": "1007G total, 205G used, 752G available"
+  },
+  "reproduce_from_persistent_source": "python V:/masseffect/me1-sw2/out/t2755/source/scripts/t2755/test.py --repo V:/masseffect/me1-sw2 --fixtures V:/masseffect/me1-sw2/out/t2736 --output V:/masseffect/me1-sw2/out/t2755"
+}
