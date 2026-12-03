@@ -1,6 +1,6 @@
 {
   "task": "T2330",
-  "status": "CANDIDATE_ISA_PASS_REVIEW_PENDING",
+  "status": "CANDIDATE_REVIEW_ISA_PASS_PHYSICAL_PENDING",
   "source_commit": "062e7c2a",
   "runtime_source_commit": "db8e7046bf8e7958acd2f90ae532f7238aaae64f",
   "link": "PASS",
@@ -55,7 +55,11 @@
     "receipt": "metadata/t2334/verification.json",
     "commit": "1ca138334c2da71829957b8b22fa1c456d5d0878"
   },
-  "review": "PENDING_T2333",
+  "review": {
+    "status": "PASS_CANDIDATE_CONDITIONAL_ON_PARALLEL_ISA_AND_CFG0",
+    "receipt": "metadata/tasks/T2333/review.json",
+    "commit": "85eeabedda7e27cf8a7b691d385d163c4257d868"
+  },
   "runtime_OFF": true,
   "diagnostic_symbols": false,
   "corpus_objects": 466,
@@ -177,5 +181,24 @@
     "No NRO, upload or physical performance acceptance."
   ],
   "whole_harness_QEMU": "NOT_RUN; directed banks only",
-  "FTP": "Receipt integration nonblocking after review approval"
+  "FTP": "AUTHORIZED; receipt integration nonblocking",
+  "global_provenance": "PARTIAL_WITH_EXPLICIT_GENERATOR_EOL_TRANSFORMATION",
+  "provenance_finding": {
+    "manifest": "out/t2328-af-variant/generator-sources.json",
+    "affected_Go_module_files": 143,
+    "finding": "blob_sha256 records git-archive working-tree bytes with CRLF, not raw committed LF blob bytes. Independently compared raw git cat-file blobs and build snapshot: all143 differ by exact LF->CRLF conversion only; zero semantic/non-newline differences. Repository core.autocrlf=true; generator snapshot and emitted/compiler binding hashes otherwise match.",
+    "required_metadata_followup": "Distinguish raw Git blob hash from archive/compiled-source hash; declare LF->CRLF as explicit transformation. Do not claim exact raw source-to-blob equality or global provenance PASS.",
+    "functional_delta_review": "No additional semantic source difference found; explicit transformed-source provenance retained as a limit."
+  },
+  "review_limits": [
+    "Parallel ISA and installed cfg0 remain separate gates; neither repeated nor inspected on console here.",
+    "Directed AF bank and QEMU64 excerpts are not whole-harness, whole-corpus or exhaustive PF/AF equivalence. Precise asynchronous observation/intermediate fault callbacks are outside demonstrated local-elimination contract.",
+    "Five objects preserved per target retain original compiler receipts; equality and selection checked, not recompiled by reviewer.",
+    "Reused F3 soft-TLS dispatch selected instead of newly received dispatch without -mtp=soft; generated C hash matches. Runtime/support/renderer inherited by hash; no complete renewed global provenance claim.",
+    "Pre-run Thor manifest status/claims remain historical NOT_RUN/false; acceptance uses subsequent result/startup/snapshot evidence tied to exact AF ELF. Thor scope text says preserved F3 ELF generically; actual binary hash is the new AF ELF.",
+    "Thor is CPU Linux bank, not Switch NRO/platform/graphics validation. SubmitFlip requests are not rendered FPS. AF also restores PF at mixed exits; no isolated pure-AF causal gain or physical improvement claimed.",
+    "Per-frame HLE/fast-HLE/lookup counters unavailable/null, not zero."
+  ],
+  "provenance_correction": "PENDING_E1_RECEIPTS_ONLY",
+  "physical_validation": "PENDING"
 }

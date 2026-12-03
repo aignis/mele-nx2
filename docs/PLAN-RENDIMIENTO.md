@@ -457,3 +457,12 @@ Diagnostico T2301: ISA570278d4 y revision T2306/T2316 8a90fa26 incorporadas; FTP
 F3 subido mediante FTP T2321 a /switch/F3-paridad-ME1.nro; SIZE remoto171446328 y SHA local cec8b768e253bff5da1c700c7c459846407f3fab3e630f5ad12def0022234296. cfg0 descargado: contenido0 con salto de linea, hash verificado localmente; recibo de transporte transfer_only, no validacion funcional. Inventario E4 T2325 incorporado. Recibos: metadata/tasks/T2324/. Sin recompilacion ni cambio del NRO.
 
 3.3 sigue pendiente de validacion fisica Switch; 3.2 permanece incompleto con773583 llamadas. QEMU64 solo acredita extractos dirigidos, no equivalencia integral ni PF/AF exhaustiva. Thor acredita restauracion tipada y banco CPU Linux, no runtime/graficos Switch, FPS renderizados ni ganancia fisica. Procedencia heredada parcial y limites de revision/ISA conservados; no se declara optimizacion aceptada.
+
+
+## T2338: puertas de variante AF
+
+Candidato T2330/250ab94f: F3-AF-ME1.nro SHA25613f409a83a01e48e33411825eb9066f556dca8ff1acaa027e6b9beda8733da2d conservado. Revision unica T2333/85eeabed e ISA incremental T2334/1ca13833 PASS; recibos integrados sin recompilar. FTP autorizado y no bloqueado por tramite documental; cfg0 y validacion fisica siguen como puertas separadas.
+
+Procedencia parcial:143 fuentes Go/modulo pasaron LF->CRLF en git archive; el hash transformado fue etiquetado incorrectamente como blob raw. Revision acredita solo conversion de finales, sin diferencia semantica adicional. E1 corregira recibos distinguiendo blob LF y fuente compilada CRLF; no igualdad raw ni PASS global de procedencia.
+
+QEMU AF144x128 por modo y64 extractos son bancos dirigidos, no equivalencia integral/exhaustiva. Thor corresponde al ELF AF Linux y solicita SubmitFlip, no FPS ni plataforma Switch; incluye restauracion PF conservadora en salidas mixtas y no acredita ganancia exclusivamente AF ni fisica. Runtime/renderer y dispatch soft TLS F3 conservados por hash. Aceptacion de optimizacion y validacion fisica pendientes. Recibos: metadata/tasks/T2333/review.json y metadata/t2334/verification.json.

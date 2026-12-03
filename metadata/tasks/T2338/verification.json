@@ -1,0 +1,9 @@
+{
+  "task": "T2338",
+  "review_commit": "85eeabed",
+  "ISA_commit": "1ca13833",
+  "NRO_sha256_verified": "13f409a83a01e48e33411825eb9066f556dca8ff1acaa027e6b9beda8733da2d",
+  "NRO_changed": false,
+  "compiled": false,
+  "provenance": "143 LF->CRLF transformed-source hashes mislabeled as raw blobs; E1 correction pending; no global PASS"
+}
