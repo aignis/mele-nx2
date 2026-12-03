@@ -1,0 +1,15 @@
+{
+  "task": "T2327",
+  "status": "PASS_ISOLATED_AF_BANK_RECEIVED",
+  "generator_commit": "59d35b1ab73177231cc789ef0fd2f7902054fdcc",
+  "remote": "59d35b1ab73177231cc789ef0fd2f7902054fdcc\trefs/heads/entrega/2326-af-liveness",
+  "source_blobs_checked": 514,
+  "project_delivery": "4d020f2b81ac7becd9d7a42bf943d72ae5ed6594",
+  "F3_NRO_unchanged": true,
+  "compiled": false,
+  "limits": [
+    "Directed bank only; no corpus regeneration, NRO, Thor or physical performance acceptance",
+    "Only GPRs are compared; scalar emitted paths do not exercise SIMD",
+    "Synthetic x16-only helper ABI model; runtime TLS helper not tested here"
+  ]
+}
