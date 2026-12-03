@@ -1,0 +1,74 @@
+{
+  "status": "PASS_LOCAL_LOAD_BOOT_FIOS_TRANSFORM",
+  "physical": "PENDING",
+  "targets_verified": false,
+  "source_sha256": {
+    "runtime/switch/source/lift_overlay.c": "41a8963be6494be97a23a7aebd24da5cebf5ebd6fa188ee7077b607fa2c57f8b",
+    "runtime/switch/source/lift_overlay.h": "98b218a92056bdce43d860639cce2940ec7153e4b6ba4e6c2f86935992786179",
+    "runtime/switch/source/sw_libc_shims125.c": "761dfe5414171784599e5f0f7fb3032cd9ce1f02967c755ddcd20d23c8777bb5",
+    "runtime/bare/lift_resolution_config.h": "8c52ce5c147171b4e06013f34d3d62475db27b0ca6c3185b992eccd667a5fab3",
+    "scripts/t2510/bank.c": "3de57f203681a19017f95885d777c851cc0c1cafa3cf0cf5a2abdb0fc351f5a0",
+    "scripts/t2510/switch.h": "8817b872931937acf97d18faf66530922fdebc99322b54a1afdf214253125a7f",
+    "scripts/t2510/test.py": "a305a5897183f9a9b1d8cc62a7ec33c173c3a614021f7a9c4ccdfcd26adacded"
+  },
+  "primary_sha256": "123a73e8fbf2e7abf2e04ea92ddff8ad4072eb56262ae395c27fa3bbc98c5b13",
+  "backup_sha256": "2e967a6358630ad0eda49639db4180e2bb0a3df0e2622c497a388c290c67b616",
+  "excerpt_sha256": "78c83f4af5c8ec9e59a54daaa3ef1cc0b7cb312e81c29b393bed68a56f92eff7",
+  "fixture_sha256": "c470f8b6d105bbbc914754142fa261ae3892bbf473f04a56d550f818fc1f39a9",
+  "effective_sha256": "9fb6e836d614bcaa104b0b52ba3d17fc235c69b94f2b887d4cbbdc2aa3c2b983",
+  "command": [
+    "gcc",
+    "-D_GNU_SOURCE",
+    "-D__SWITCH__",
+    "-DLIFT_RUNTIME_TRACE=0",
+    "-std=c11",
+    "-O1",
+    "-g",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/t2510",
+    "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/runtime/switch/source",
+    "-I/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/runtime/bare",
+    "-I/tmp/me1-build/t2510",
+    "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/scripts/t2510/bank.c",
+    "/mnt/c/Users/halco/AppData/Local/RelevoHost/data/worktrees/me1-sw2-da9869/runtime/switch/source/lift_overlay.c",
+    "-Wl,--gc-sections",
+    "-o",
+    "/tmp/me1-build/t2510/bank"
+  ],
+  "contract": "Optional terminal instrumentation=0/1 is legacy deployment metadata only; unknown/duplicate keys rejected; canonical saves omit metadata.",
+  "checks": [
+    "both preserved files loaded",
+    "invalid primary recovers real backup",
+    "unknown/invalid/duplicate fields rejected atomically",
+    "legacy config supported",
+    "actual Switch runtime init selects Original/fixed720",
+    "actual FIOS transform status and output observed",
+    "independent serialized value assertions",
+    "Original bypasses transformation"
+  ],
+  "limits": [
+    "Linux filesystem and platform service stubs; no Horizon/device validation",
+    "Synthetic Coalesced fixture; no real game archive or guest delivery instantiated",
+    "effective fixed720 configuration in bank is not a measured 1280x720 render target",
+    "No SD writes or NRO composition"
+  ],
+  "source_commit": "b17f3a0e852b3adbe505775b25b5d7865f0567ae",
+  "base_commit": "48a1e8b4",
+  "artifacts": {
+    "Original.log": "fa55c137fb5c9fe07587eef42a8f66f173a6ef5ca7f0288071729a669a8d10de",
+    "fixed720.log": "e7aa4ddd7aa91f46350be119c2792116b6472caf0abe3ac1731bc657b82dd9f5",
+    "effective.bin": "9fb6e836d614bcaa104b0b52ba3d17fc235c69b94f2b887d4cbbdc2aa3c2b983",
+    "Original.cfg": "4832be77321d6d47c327f600300a216184b240edabcc314b715db625038ecd64",
+    "fixed720.cfg": "4964380dc8b404f9cb361cc1faa0b3091f75a5ddb7aba74de041f04df2593edf"
+  },
+  "blob_checks": {
+    "runtime/switch/source/lift_overlay.c": true,
+    "runtime/switch/source/lift_overlay.h": true,
+    "runtime/switch/source/sw_libc_shims125.c": true,
+    "runtime/bare/lift_resolution_config.h": true,
+    "scripts/t2510/bank.c": true,
+    "scripts/t2510/switch.h": true,
+    "scripts/t2510/test.py": true
+  }
+}
