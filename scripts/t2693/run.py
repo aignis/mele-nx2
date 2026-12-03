@@ -2,6 +2,9 @@
 from pathlib import Path
 import subprocess,sys,json,statistics
 R=Path('V:/masseffect/me1-sw2/out/t2693-wave');A=Path('V:/masseffect/me1-sw2/out/t2438-thor2/candidate/analyze.py');scope={};exec(compile(A.read_text().split("if __name__")[0],str(A),'exec'),scope)
+contract=R/'accepted-base.json'
+assert contract.exists(), 'Decision835: await E2 accepted F4-V1+T2592 composition identity; old F4 comparison is ineligible'
+base=json.loads(contract.read_text());assert base['base']=='F4-V1+T2592' and base['source_object_link_verified']
 results=[]
 for i in range(16):
  mode='on' if i%2 else 'off';d=R/('pair-run-'+str(i)+'-'+mode)
