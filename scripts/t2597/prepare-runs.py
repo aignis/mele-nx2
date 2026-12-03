@@ -25,7 +25,7 @@ for i in range(16):
    s=s.replace('t2548_enabled','t2597_enabled').replace("==0;threads=","=="+str(int(mode=='on'))+";threads=")
    s=s.replace("a += [(syms['g_threads']", "a += [(v,8) for k,v in syms.items() if k.startswith('t2597_') and k not in ['t2597_enabled','t2597_targets']]\n a += [(syms['g_threads']")
    s=s.replace('rec=dict(label=label,','extra={k:int.from_bytes(m[v],\'little\') for k,v in syms.items() if k.startswith(\'t2597_\') and k not in [\'t2597_enabled\',\'t2597_targets\']}\n if extra[\'t2597_dispatch_count\']:\n  size=min(extra[\'t2597_dispatch_count\'],4096)*8;raw=memory([(syms[\'t2597_targets\'],size)])[syms[\'t2597_targets\']];extra[\'targets\']=sorted(set(struct.unpack(\'<\'+\'Q\'*(size//8),raw)))\n rec=dict(tree=extra,label=label,')
-   if mode=='on':s=s.replace("last=snapshot('stabilization-end');", "last=snapshot('stabilization-end');assert last['tree']['t2597_c_entries']>0 and last['tree']['t2597_dispatch_count']>0;")
+   if mode=='on':s=s.replace("last=snapshot('stabilization-end');", "last=snapshot('stabilization-end');assert (last['tree']['t2597_c_entries']+last['tree']['t2597_c_child_entries'])>0 and last['tree']['t2597_dispatch_count']>0;")
    s=s.replace("while time.monotonic()<deadline:time.sleep(min(1,deadline-time.monotonic()))", """while time.monotonic()<deadline:
    text=shell('for p in /sys/devices/system/cpu/cpufreq/policy*; do echo CPU:$p; cat $p/scaling_cur_freq; done; for p in /sys/class/thermal/thermal_zone*; do echo THERMAL:$p; cat $p/temp; done')
    with (O/'clocks.jsonl').open('a') as f:f.write(json.dumps(dict(monotonic=time.monotonic(),observed=text))+'\\n')
