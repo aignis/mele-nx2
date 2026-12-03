@@ -1,3 +1,4 @@
+#include "lift_hle_route.h"
 /* Included after the existing T1987 production-dispatch fixture support. */
 extern int reference_math_dispatch_frame(const char*,const uint64_t*,uint64_t*,uint64_t,LiftHleResult*);
 static unsigned pairs;
