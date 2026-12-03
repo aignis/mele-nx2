@@ -1,7 +1,7 @@
 """Certify paired input delta without device access or NRO link."""
 from pathlib import Path
 import json,hashlib,datetime,ast
-R=Path('V:/masseffect/me1-sw2');W=Path(__file__).resolve().parents[2];O=R/'out/t2425-f4-thor';S=R/'out/t2425-switch-prepared'
+R=Path('/mnt/v/masseffect/me1-sw2');W=Path(__file__).resolve().parents[2];O=R/'out/t2425-f4-thor';S=R/'out/t2425-switch-prepared'
 def read(p):return json.loads(Path(p).read_text())
 def save(p,x):p.write_text(json.dumps(x,indent=2)+'\n')
 def sha(p):return hashlib.file_digest(Path(p).open('rb'),'sha256').hexdigest()
@@ -12,7 +12,7 @@ changes={}
 for label,old,new in [('linux',b,n),('switch',sb,sn)]:
  a,c=names(old),names(new);assert a.keys()==c.keys()
  delta=[k for k in a if a[k]!=c[k]];assert delta==['code_139.o'],delta
- for path,h in new.items():assert sha(Path(path.replace('/mnt/v/','V:/')))==h
+ for path,h in new.items():assert sha(Path(path))==h
  changes[label]=dict(changed=delta,preserved=len(a)-1,total=len(a),old_sha256=a['code_139.o'][1],new_sha256=c['code_139.o'][1])
  assert c['code_369.o']==a['code_369.o']
 assert names(n)['code_139.o']==names(sn)['code_139.o']
