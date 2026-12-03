@@ -1,0 +1,217 @@
+{
+  "host": "192.168.1.36",
+  "port": 5000,
+  "remote": "/me1/runs/bc9f99382091294e144f0f80c625a959",
+  "local_dir": "V:\\masseffect\\me1-sw2\\out\\t2583-owners-collection\\owners",
+  "files": [
+    {
+      "remote": "/me1/runs/bc9f99382091294e144f0f80c625a959/69be6221ac8179c4ffc88ccc1c576b10/emergency.log",
+      "local": "V:\\masseffect\\me1-sw2\\out\\t2583-owners-collection\\owners\\bc9f99382091294e144f0f80c625a959\\69be6221ac8179c4ffc88ccc1c576b10\\emergency.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 8081,
+      "sha256": "832fc7b6e256cdf0328956661bfc66f48d20365ab8f70bf0cf0067e869e00f5a",
+      "expected": {
+        "bytes": 8081
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/bc9f99382091294e144f0f80c625a959/69be6221ac8179c4ffc88ccc1c576b10/t8-fatal.log",
+      "local": "V:\\masseffect\\me1-sw2\\out\\t2583-owners-collection\\owners\\bc9f99382091294e144f0f80c625a959\\69be6221ac8179c4ffc88ccc1c576b10\\t8-fatal.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 337,
+      "sha256": "7d4e53c2fde4bc47c8a65614ff1213c0e512a7ac8512feba0404b37574b152df",
+      "expected": {
+        "bytes": 337
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/bc9f99382091294e144f0f80c625a959/69be6221ac8179c4ffc88ccc1c576b10/session.partial",
+      "local": "V:\\masseffect\\me1-sw2\\out\\t2583-owners-collection\\owners\\bc9f99382091294e144f0f80c625a959\\69be6221ac8179c4ffc88ccc1c576b10\\session.partial",
+      "complete": true,
+      "verified": true,
+      "bytes": 744,
+      "sha256": "3d6cc6ea862b632ef889b906856be7fa05f271530a8c8aab536e8045e0e9a448",
+      "expected": {
+        "bytes": 744
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/bc9f99382091294e144f0f80c625a959/69be6221ac8179c4ffc88ccc1c576b10/t8-telemetry.log",
+      "local": "V:\\masseffect\\me1-sw2\\out\\t2583-owners-collection\\owners\\bc9f99382091294e144f0f80c625a959\\69be6221ac8179c4ffc88ccc1c576b10\\t8-telemetry.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 96272,
+      "sha256": "fc19d9b5423aa8e92991631308ac4746b327ba7a675ee5fce6e802e7e583f6ce",
+      "expected": {
+        "bytes": 96272
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/bc9f99382091294e144f0f80c625a959/69be6221ac8179c4ffc88ccc1c576b10/terminal.log",
+      "local": "V:\\masseffect\\me1-sw2\\out\\t2583-owners-collection\\owners\\bc9f99382091294e144f0f80c625a959\\69be6221ac8179c4ffc88ccc1c576b10\\terminal.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 104177,
+      "sha256": "2cc0cf12e27f6aec5e3efd7f1baca8a6d62f41543cd575c95ea0a39e65ff18f3",
+      "expected": {
+        "bytes": 104177
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/bc9f99382091294e144f0f80c625a959/69be6221ac8179c4ffc88ccc1c576b10/t272-stages.log",
+      "local": "V:\\masseffect\\me1-sw2\\out\\t2583-owners-collection\\owners\\bc9f99382091294e144f0f80c625a959\\69be6221ac8179c4ffc88ccc1c576b10\\t272-stages.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 186,
+      "sha256": "7764b9b7c38680fdc13f2acc5de882c66c4c00cb65511a9c3abbab54918e7479",
+      "expected": {
+        "bytes": 186
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/bc9f99382091294e144f0f80c625a959/69be6221ac8179c4ffc88ccc1c576b10/t8-buffer.log",
+      "local": "V:\\masseffect\\me1-sw2\\out\\t2583-owners-collection\\owners\\bc9f99382091294e144f0f80c625a959\\69be6221ac8179c4ffc88ccc1c576b10\\t8-buffer.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 250912,
+      "sha256": "cdf121e3cba4b41c1efdf2e75e81cc2bd76eabec60c4ad376fadd81b55a43bbc",
+      "expected": {
+        "bytes": 250912
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/bc9f99382091294e144f0f80c625a959/69be6221ac8179c4ffc88ccc1c576b10/t8-upstream.log",
+      "local": "V:\\masseffect\\me1-sw2\\out\\t2583-owners-collection\\owners\\bc9f99382091294e144f0f80c625a959\\69be6221ac8179c4ffc88ccc1c576b10\\t8-upstream.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 21233,
+      "sha256": "72de18f88c06d50fb24c99ebe1d4d45ece4539b4f2e02d7cdde4dac381ec8d42",
+      "expected": {
+        "bytes": 21233
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/bc9f99382091294e144f0f80c625a959/69be6221ac8179c4ffc88ccc1c576b10/candidate116-blackbox.bin",
+      "local": "V:\\masseffect\\me1-sw2\\out\\t2583-owners-collection\\owners\\bc9f99382091294e144f0f80c625a959\\69be6221ac8179c4ffc88ccc1c576b10\\candidate116-blackbox.bin",
+      "complete": true,
+      "verified": true,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "expected": {
+        "bytes": 0
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/bc9f99382091294e144f0f80c625a959/69be6221ac8179c4ffc88ccc1c576b10/candidate116-blackbox.bin.status",
+      "local": "V:\\masseffect\\me1-sw2\\out\\t2583-owners-collection\\owners\\bc9f99382091294e144f0f80c625a959\\69be6221ac8179c4ffc88ccc1c576b10\\candidate116-blackbox.bin.status",
+      "complete": true,
+      "verified": true,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "expected": {
+        "bytes": 0
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/bc9f99382091294e144f0f80c625a959/69be6221ac8179c4ffc88ccc1c576b10/candidate1354-va.log",
+      "local": "V:\\masseffect\\me1-sw2\\out\\t2583-owners-collection\\owners\\bc9f99382091294e144f0f80c625a959\\69be6221ac8179c4ffc88ccc1c576b10\\candidate1354-va.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 17672,
+      "sha256": "87f4c631e94926a0fcde0870acffa7c7cf878c8ff9d7c89fee09abd4bf9a2c6d",
+      "expected": {
+        "bytes": 17672
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/bc9f99382091294e144f0f80c625a959/69be6221ac8179c4ffc88ccc1c576b10/candidate115.log",
+      "local": "V:\\masseffect\\me1-sw2\\out\\t2583-owners-collection\\owners\\bc9f99382091294e144f0f80c625a959\\69be6221ac8179c4ffc88ccc1c576b10\\candidate115.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 274,
+      "sha256": "de3661659afc39010173923339f7390d95f4d3b37ac2927b5cad419cb9013ec3",
+      "expected": {
+        "bytes": 274
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/bc9f99382091294e144f0f80c625a959/69be6221ac8179c4ffc88ccc1c576b10/candidate115-journal.log",
+      "local": "V:\\masseffect\\me1-sw2\\out\\t2583-owners-collection\\owners\\bc9f99382091294e144f0f80c625a959\\69be6221ac8179c4ffc88ccc1c576b10\\candidate115-journal.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 11597,
+      "sha256": "3039ad0903575b31e433b771a85c701c6d4cce2edd9e2b6ee3f8fad7f4c48680",
+      "expected": {
+        "bytes": 11597
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/bc9f99382091294e144f0f80c625a959/69be6221ac8179c4ffc88ccc1c576b10/candidate115-final.log",
+      "local": "V:\\masseffect\\me1-sw2\\out\\t2583-owners-collection\\owners\\bc9f99382091294e144f0f80c625a959\\69be6221ac8179c4ffc88ccc1c576b10\\candidate115-final.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "expected": {
+        "bytes": 0
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/bc9f99382091294e144f0f80c625a959/69be6221ac8179c4ffc88ccc1c576b10/t8-oom.log",
+      "local": "V:\\masseffect\\me1-sw2\\out\\t2583-owners-collection\\owners\\bc9f99382091294e144f0f80c625a959\\69be6221ac8179c4ffc88ccc1c576b10\\t8-oom.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "expected": {
+        "bytes": 0
+      },
+      "verification": "bytes"
+    },
+    {
+      "remote": "/me1/runs/bc9f99382091294e144f0f80c625a959/69be6221ac8179c4ffc88ccc1c576b10/overlay.log",
+      "local": "V:\\masseffect\\me1-sw2\\out\\t2583-owners-collection\\owners\\bc9f99382091294e144f0f80c625a959\\69be6221ac8179c4ffc88ccc1c576b10\\overlay.log",
+      "complete": true,
+      "verified": true,
+      "bytes": 3585,
+      "sha256": "f97d569f3531635e0e15b12d2c08e74ad0cb29fddd8a465c9b8cac0cbf8211f7",
+      "expected": {
+        "bytes": 3585
+      },
+      "verification": "bytes"
+    }
+  ],
+  "file_count": 16,
+  "total_bytes": 515070,
+  "elapsed_s": 106.21800000000076,
+  "selections": [
+    {
+      "remote": "/me1/runs/bc9f99382091294e144f0f80c625a959/69be6221ac8179c4ffc88ccc1c576b10",
+      "selected": true
+    }
+  ],
+  "archives": [
+    {
+      "source": "/me1/runs/bc9f99382091294e144f0f80c625a959/69be6221ac8179c4ffc88ccc1c576b10",
+      "destination": "/me1/runs-old/bc9f99382091294e144f0f80c625a959/69be6221ac8179c4ffc88ccc1c576b10",
+      "complete": true
+    }
+  ],
+  "complete": true
+}

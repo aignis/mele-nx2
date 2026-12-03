@@ -1,0 +1,54 @@
+{
+  "task": "T2583",
+  "build": "bc9f99382091294e144f0f80c625a959",
+  "run": "69be6221ac8179c4ffc88ccc1c576b10",
+  "physical_report": "User reports green freeze and frozen overlay; game closed/P12",
+  "originals": "out/t2583-owners-collection/owners/bc9f99382091294e144f0f80c625a959/69be6221ac8179c4ffc88ccc1c576b10",
+  "collection": {
+    "files": 16,
+    "bytes": 515070,
+    "verification": "All remote sizes and local SHA256 rechecked",
+    "archives": [
+      {
+        "source": "/me1/runs/bc9f99382091294e144f0f80c625a959/69be6221ac8179c4ffc88ccc1c576b10",
+        "destination": "/me1/runs-old/bc9f99382091294e144f0f80c625a959/69be6221ac8179c4ffc88ccc1c576b10",
+        "complete": true
+      }
+    ]
+  },
+  "nro_sha256": "49cdbc7fb10a5e8cdf01dd3575d76399827ccb908e1bf34ed82681d6a9b3cd20",
+  "last_events": {
+    "terminal.log": "TERMINAL schema=1 build=bc9f99382091294e144f0f80c625a959 run=69be6221ac8179c4ffc88ccc1c576b10 anchor=0x000000000e50b7c0 seq=88 ns=169351522596384 tid=4170 slot=-1 generation=0 event=stderr_critical io_errors=0 reentries=0 short_writes=0 hle_valid=1 hle=none site=0x0000000000000000 caller=0x0000000000000000 arg0=0x0000000000000000 result=0x0000000000000000 returned=0 payload_length=10 truncated=0 payload= io_error=",
+    "t8-upstream.log": "[2026-12-03 15:37:42.923] [t8] [info ] [Render] <Info> (T8Main) cache_storage.cpp:166 Close: Cache dumped",
+    "t8-fatal.log": "T351_HOST_IMPORT success=1 step=complete VkResult=0 ptr=0x677d400000 size=3758096384 host_alignment=4096 maxBufferSize=4294967296 maxMemoryAllocationSize=2147483648 req.size=3758096384 req.memoryTypeBits=0x7 hostPointerMemoryTypeBits=0x4 type_index=2",
+    "t8-buffer.log": "T196 schema=1 build=bc9f99382091294e144f0f80c625a959 run=69be6221ac8179c4ffc88ccc1c576b10 seq=874 request=0 event=t400_top active_bytes=0 pending_bytes=0 destroyed_bytes=0 rank=8 address=59d81800 uploads=1",
+    "t8-telemetry.log": "build=bc9f99382091294e144f0f80c625a959 run=69be6221ac8179c4ffc88ccc1c576b10 LIFT_AUDIO_TIMING_EVENTS schema=1 batch=16 ms=169351280 retained=0 total=0 dropped=0 contention=0 cap=8 window_ms=5000 repeated=1 empty_cap=4 push_max_cap=2 other_max_cap=2 outside_threshold_ns=40000000 selection=class_max_body",
+    "emergency.log": "LIFT_PERF CLOCK clkrst_init_rc=0x0 pcv_init_rc=0x0 clkrst_cpu_rc=0x0 clkrst_gpu_rc=0x0 clkrst_emc_rc=0x0 cpu_rc=0x0 gpu_rc=0x0 emc_rc=0x0 cpu_mhz=998 gpu_mhz=1007 emc_mhz=3200"
+  },
+  "sampler_count": 15,
+  "first_error": "build=bc9f99382091294e144f0f80c625a959 run=69be6221ac8179c4ffc88ccc1c576b10 tick=169277824 SAMPLER seq=2 errno=0 snapshot_busy=0 snapshot_error=0 final=0 PROFILE valid=1 frames=3 F_ns=12426336 R_ns=7283904 scan_ns=11582208 upload_ns=0 drain_ns=314976 finish_ns=1014752 api_fail=5 api_wait_ns=3342486528 bytes_hashed=23769088 invalidations=5803 gen_skips=0 scan_unmapped=0 never_gpu_modified=0 upload_unscanned=0 error_valid=1 error_count=1 operation=submit_gfx message=invalid PM4 packet type bridge_try_fail=0 bridge_wait_ns=0 bridge_errors=0 shutdown_valid=0 apply_attempted=0 apply_failed=0 drain_attempted=0 drain_completed=0 drain_failed=0 abandoned=0 apply_error= drain_error= affinity_generation=9 guest_valid=1 guest_updates=1 guest_process=3f guest_chosen=1 guest_before=1 guest_after=3f guest_core=0 guest_ideal=0 guest_priority=44 guest_rc=0,0,0,0,0 cp_valid=1 cp_updates=1 cp_process=3f cp_chosen=10 cp_before=3f cp_after=3f cp_core=0 cp_ideal=4 cp_priority=43 cp_rc=0,0,0,0,0 pending_ops_valid=1 pending_ops_updates=1 pending_ops_process=3f pending_ops_chosen=10 pending_ops_before=3f pending_ops_after=3f pending_ops_core=0 pending_ops_ideal=4 pending_ops_priority=59 pending_ops_rc=0,0,0,0,0 audio_valid=1 audio_updates=1 audio_process=3f audio_chosen=20 audio_before=1 audio_after=3f audio_core=0 audio_ideal=5 audio_priority=44 audio_rc=0,0,0,0,0 input_valid=1 input_updates=1 input_process=3f input_chosen=20 input_before=1 input_after=3f input_core=0 input_ideal=5 input_priority=44 input_rc=0,0,0,0,0 aux_valid=1 aux_updates=4 aux_process=3f aux_chosen=20 aux_before=3f aux_after=3f aux_core=0 aux_ideal=5 aux_priority=59 aux_rc=0,0,0,0,0 gpu_ns=15494912 gpu_ts_submits=23 unmap_bumps=0 pages_never=5803 pages_known_rehash=0 submits=28 fin_eop=0 fin_relmem=0 fin_buf=0 fin_img=0 fin_present=0 fin_other=3 img_upload_bytes=61624320 rt_reuploads=0 t450_gpu_dirty_marks=0 stencil_refreshes=0 cp_pm4_ns=885313152 cp_t351_flush_ns=3571072 cp_upload_ns=469750272 cp_detile_ns=469491712 cp_stencil_ns=0 cp_submit_ns=1689760 cp_ms=2.427968 game_ms=1.270901 gpu_ms=5.164971 vma_mb=488.000000 cpu_main_ms=0 cpu_cp_ms=0 cpu_pend_ms=0 cpu_top=none gpu_wait_ms=1 spin_wait_ms=0 sleep_wait_ms=345 game_cpu_ms=0 clk_cpu_mhz=998 clk_gpu_mhz=1007 clk_emc_mhz=3200 clk_rc=0x0 vkpc_saves=0 vkpc_save_ms=0.000 vkpc_bytes=0 vkpc_first_skip=busy vkpc_skip=busy vkpc_profile=ready vkpc_errno=0 vkpc_skip_empty=0 vkpc_skip_clean=0 vkpc_skip_interval=0 vkpc_write_errors=0 T63 scope=global req=0 bink_active=0 effective=0 default=0 transitions=0 open=1 close=1 submit=28 eligible=28 wait=0 returned=0 attempts=0 ok=0 timeout=0 error=0 result=0 tick=28 wait_tick=0 duplicate=0 dcb_begin=0 dcb_end=0 dcb_live=0 dcb_submit=0 dcb_wait=0 row_tick=28 row_dcb=0 row_live=0 row_wait=0 row_attempts=0 row_result=0",
+  "last_sampler": "build=bc9f99382091294e144f0f80c625a959 run=69be6221ac8179c4ffc88ccc1c576b10 tick=169346109 SAMPLER seq=15 errno=0 snapshot_busy=0 snapshot_error=0 final=0 PROFILE valid=1 frames=3 F_ns=12426336 R_ns=7283904 scan_ns=11582208 upload_ns=0 drain_ns=314976 finish_ns=1014752 api_fail=5 api_wait_ns=3342486528 bytes_hashed=23769088 invalidations=5803 gen_skips=0 scan_unmapped=0 never_gpu_modified=0 upload_unscanned=0 error_valid=1 error_count=1 operation=submit_gfx message=invalid PM4 packet type bridge_try_fail=0 bridge_wait_ns=0 bridge_errors=0 shutdown_valid=0 apply_attempted=0 apply_failed=0 drain_attempted=0 drain_completed=0 drain_failed=0 abandoned=0 apply_error= drain_error= affinity_generation=9 guest_valid=1 guest_updates=1 guest_process=3f guest_chosen=1 guest_before=1 guest_after=3f guest_core=0 guest_ideal=0 guest_priority=44 guest_rc=0,0,0,0,0 cp_valid=1 cp_updates=1 cp_process=3f cp_chosen=10 cp_before=3f cp_after=3f cp_core=0 cp_ideal=4 cp_priority=43 cp_rc=0,0,0,0,0 pending_ops_valid=1 pending_ops_updates=1 pending_ops_process=3f pending_ops_chosen=10 pending_ops_before=3f pending_ops_after=3f pending_ops_core=0 pending_ops_ideal=4 pending_ops_priority=59 pending_ops_rc=0,0,0,0,0 audio_valid=1 audio_updates=1 audio_process=3f audio_chosen=20 audio_before=1 audio_after=3f audio_core=0 audio_ideal=5 audio_priority=44 audio_rc=0,0,0,0,0 input_valid=1 input_updates=1 input_process=3f input_chosen=20 input_before=1 input_after=3f input_core=0 input_ideal=5 input_priority=44 input_rc=0,0,0,0,0 aux_valid=1 aux_updates=4 aux_process=3f aux_chosen=20 aux_before=3f aux_after=3f aux_core=0 aux_ideal=5 aux_priority=59 aux_rc=0,0,0,0,0 gpu_ns=15494912 gpu_ts_submits=23 unmap_bumps=0 pages_never=5803 pages_known_rehash=0 submits=28 fin_eop=0 fin_relmem=0 fin_buf=0 fin_img=0 fin_present=0 fin_other=3 img_upload_bytes=61624320 rt_reuploads=0 t450_gpu_dirty_marks=0 stencil_refreshes=0 cp_pm4_ns=885313152 cp_t351_flush_ns=3571072 cp_upload_ns=469750272 cp_detile_ns=469491712 cp_stencil_ns=0 cp_submit_ns=1689760 cp_ms=2.427968 game_ms=1.270901 gpu_ms=5.164971 vma_mb=488.000000 cpu_main_ms=124 cpu_cp_ms=0 cpu_pend_ms=0 cpu_top=t15:82ms,t8:70ms,t17:45ms,t2:32ms gpu_wait_ms=0 spin_wait_ms=0 sleep_wait_ms=3425 game_cpu_ms=124 clk_cpu_mhz=998 clk_gpu_mhz=1007 clk_emc_mhz=3200 clk_rc=0x0 vkpc_saves=0 vkpc_save_ms=0.000 vkpc_bytes=0 vkpc_first_skip=busy vkpc_skip=busy vkpc_profile=ready vkpc_errno=0 vkpc_skip_empty=0 vkpc_skip_clean=0 vkpc_skip_interval=0 vkpc_write_errors=0 T63 scope=global req=0 bink_active=0 effective=0 default=0 transitions=0 open=1 close=1 submit=28 eligible=28 wait=0 returned=0 attempts=0 ok=0 timeout=0 error=0 result=0 tick=28 wait_tick=0 duplicate=0 dcb_begin=0 dcb_end=0 dcb_live=0 dcb_submit=0 dcb_wait=0 row_tick=28 row_dcb=0 row_live=0 row_wait=0 row_attempts=0 row_result=0",
+  "live_indirect": {
+    "samples": [
+      "T2567 submit_window timestamp_ns=169274911204160 elapsed_ns=0 total=1 live_wait=0 live_percent_x100=0 flips=1 cumulative_total=1 cumulative_live_wait=0 cumulative_flips=1 enqueue_failures=0 status=baseline"
+    ],
+    "comparison_percent": null,
+    "reason": "Only baseline: no complete delta/window; no percentage inferred"
+  },
+  "cp_ticket": {
+    "ticket_records": 0,
+    "reason": "No ticket trace present; exact CP ticket progress unavailable",
+    "observable": "PROFILE frames=3 from sampler2 through15, api_fail=5; submit_gfx invalid PM4 packet type; audio/heartbeat continue"
+  },
+  "limits": [
+    "No RUN_END; physical closure confirmed externally",
+    "Cross-file last lines are not a global event order",
+    "Does not prove lifetime, deferred flip or GPU root cause",
+    "No retry, rebuild or variant; F4 preserved",
+    "Initial whole-tree read interrupted before receipt; partial discovery remains separate and is not evidence for owners"
+  ],
+  "space_free_bytes": {
+    "C": 273883852800,
+    "V": 196053041152
+  }
+}
