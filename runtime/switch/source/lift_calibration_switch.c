@@ -8,6 +8,7 @@
 #include <string.h>
 #include <fcntl.h>
 #include <unistd.h>
+#include <time.h>
 static LiftCalCapture capture;
 static atomic_uint active;
 static FILE *output;
@@ -52,6 +53,10 @@ void lift_calibration_delivered(const void *serialized){
 void lift_calibration_marker(unsigned marker,uint64_t ns){
  if(!atomic_exchange_explicit(&active,0,memory_order_acq_rel))return;
  atomic_store(&capture.enabled,0);
+ struct timespec stamp;int clock_ok=clock_gettime(CLOCK_MONOTONIC,&stamp)==0;
+ uint64_t mono_us=clock_ok?(uint64_t)stamp.tv_sec*1000000+(uint64_t)stamp.tv_nsec/1000:0;
+ uint64_t pair_ns=armTicksToNs(armGetSystemTick());
+ fprintf(output,"{\"clock_pair_monotonic_us\":%llu,\"clock_pair_ticks_ns\":%llu,\"clock_pair_valid\":%d}\n",(unsigned long long)mono_us,(unsigned long long)pair_ns,clock_ok);
  LiftCalEvent events[LIFT_CAL_EVENTS];unsigned n=0,dropped=0;
  int stable=lift_cal_copy(&capture,events,&n,&dropped);int anchors=1;
  for(unsigned i=0;i<sizeof cal_anchors/sizeof cal_anchors[0];i++){
@@ -60,7 +65,7 @@ void lift_calibration_marker(unsigned marker,uint64_t ns){
  LiftCalWitness w={0};strcpy(w.reason,"image_anchor_mismatch");if(anchors)w=lift_cal_witness(read_guest,0,&cal_layout);
  fprintf(output,"{\"marker\":%u,\"marker_ns\":%llu,\"input_complete\":%d,\"events\":%u,\"dropped\":%u,\"memory_anchors_match\":%d}\n",marker,(unsigned long long)ns,stable&&!dropped,n,dropped,anchors);
  for(unsigned i=0;i<n;i++)fprintf(output,"{\"seq\":%u,\"us\":%llu,\"buttons\":%u,\"axes\":[%u,%u,%u,%u,%u,%u],\"connected\":%u}\n",i,(unsigned long long)events[i].us,events[i].buttons,events[i].axes[0],events[i].axes[1],events[i].axes[2],events[i].axes[3],events[i].axes[4],events[i].axes[5],events[i].connected);
- fprintf(output,"{\"typed_identity_valid\":%u,\"reason\":\"%s\",\"world\":%llu,\"world_name\":\"%s\",\"world_type\":\"%s\",\"engine\":%llu,\"engine_type\":\"%s\",\"reads\":%u,\"bytes\":%u,\"scene_ready\":false}\n",w.valid,w.reason,(unsigned long long)w.world,w.world_name,w.world_type,(unsigned long long)w.engine,w.engine_type,w.reads,w.bytes);
+ fprintf(output,"{\"typed_identity_valid\":%u,\"reason\":\"%s\",\"world\":%llu,\"world_name\":\"%s\",\"world_type\":\"%s\",\"engine\":%llu,\"engine_type\":\"%s\",\"reads\":%u,\"bytes\":%u,\"scene_ready\":null}\n",w.valid,w.reason,(unsigned long long)w.world,w.world_name,w.world_type,(unsigned long long)w.engine,w.engine_type,w.reads,w.bytes);
  int io=fflush(output)||fsync(fileno(output));fclose(output);output=0;
  lift_session_log_line(io?"CALIBRATION receipt_io_error INVALID":"CALIBRATION captured NOT_PERFORMANCE_DATA scene_ready=unknown");
 }
