@@ -1,0 +1,22 @@
+{
+  "task": "T2477",
+  "bank_commit": "dbcc609cb39266fb8fb85f5e5ca21ea44fbe865a",
+  "references": {
+    "baseline": {
+      "commit": "1951b32275ab611b30ccc51f6a0688bbcac120ca",
+      "source_sha256": "552ad56a764149f2d693fe5b4f2770cbe845d3d8f1bcdcec5a0534f8843564b1",
+      "extraction_sha256": "4568a6f9045acfd20e2bfb63f8e0a3ffe60a7fbb087a704474291c6c7e1482a5"
+    },
+    "candidate": {
+      "commit": "75011fe0b42039fdc0a4bb9ff190b7ddfc8df080",
+      "source_sha256": "7568266d4bebb6d197fe0f0bc98cc1153dad0a62f0da643886bf1c1cc5dfd527",
+      "extraction_sha256": "2063e7ec5ff0f5ad6646b4afd2db554ab5a3d082aabd705eb24582b41a17fa2a"
+    }
+  },
+  "production_modified": false,
+  "adapters": [
+    "T2472 pthread provider, trace no-ops, WG disabled",
+    "observers have independent mutex; metrics atomic for future separate object locks",
+    "bank_object_lock/unlock adapter currently global in both references; must match future object lock selection"
+  ]
+}

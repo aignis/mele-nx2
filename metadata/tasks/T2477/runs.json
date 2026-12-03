@@ -1,0 +1,179 @@
+[
+  {
+    "mode": "baseline",
+    "sanitizer": "plain",
+    "compile_command": [
+      "gcc",
+      "-std=c11",
+      "-O1",
+      "-g",
+      "-pthread",
+      "-fno-omit-frame-pointer",
+      "/mnt/v/masseffect/me1-sw2/out/t2477/bank/bank.c",
+      "-o",
+      "/tmp/me1-build/t2477-semaphore-bank/baseline-plain"
+    ],
+    "compile_exit": 0,
+    "exit": 0,
+    "seconds": 1.0666649770000163,
+    "result": {
+      "isolated_target_wake_requests": 8,
+      "status": "PASS",
+      "semantic_digest": "f281c2f11ded8e9a",
+      "checks": 480034,
+      "notifications": 3816,
+      "synthetic_sleepers_notified": 12283,
+      "native_wait_returns": 927
+    }
+  },
+  {
+    "mode": "candidate",
+    "sanitizer": "plain",
+    "compile_command": [
+      "gcc",
+      "-std=c11",
+      "-O1",
+      "-g",
+      "-pthread",
+      "-fno-omit-frame-pointer",
+      "-DPER_OBJECT",
+      "/mnt/v/masseffect/me1-sw2/out/t2477/bank/bank.c",
+      "-o",
+      "/tmp/me1-build/t2477-semaphore-bank/candidate-plain"
+    ],
+    "compile_exit": 0,
+    "exit": 0,
+    "seconds": 0.9567852320000156,
+    "result": {
+      "isolated_target_wake_requests": 1,
+      "status": "PASS",
+      "semantic_digest": "f281c2f11ded8e9a",
+      "checks": 480188,
+      "notifications": 3220,
+      "synthetic_sleepers_notified": 1566,
+      "native_wait_returns": 1335
+    }
+  },
+  {
+    "mode": "baseline",
+    "sanitizer": "asan-ubsan",
+    "compile_command": [
+      "gcc",
+      "-std=c11",
+      "-O1",
+      "-g",
+      "-pthread",
+      "-fno-omit-frame-pointer",
+      "-fsanitize=address,undefined",
+      "-fno-pie",
+      "-no-pie",
+      "/mnt/v/masseffect/me1-sw2/out/t2477/bank/bank.c",
+      "-o",
+      "/tmp/me1-build/t2477-semaphore-bank/baseline-asan-ubsan"
+    ],
+    "compile_exit": 0,
+    "exit": 0,
+    "seconds": 2.1082116290000386,
+    "result": {
+      "isolated_target_wake_requests": 8,
+      "status": "PASS",
+      "semantic_digest": "f281c2f11ded8e9a",
+      "checks": 926285,
+      "notifications": 3848,
+      "synthetic_sleepers_notified": 12138,
+      "native_wait_returns": 970
+    }
+  },
+  {
+    "mode": "candidate",
+    "sanitizer": "asan-ubsan",
+    "compile_command": [
+      "gcc",
+      "-std=c11",
+      "-O1",
+      "-g",
+      "-pthread",
+      "-fno-omit-frame-pointer",
+      "-DPER_OBJECT",
+      "-fsanitize=address,undefined",
+      "-fno-pie",
+      "-no-pie",
+      "/mnt/v/masseffect/me1-sw2/out/t2477/bank/bank.c",
+      "-o",
+      "/tmp/me1-build/t2477-semaphore-bank/candidate-asan-ubsan"
+    ],
+    "compile_exit": 0,
+    "exit": 0,
+    "seconds": 2.0319184869999845,
+    "result": {
+      "isolated_target_wake_requests": 1,
+      "status": "PASS",
+      "semantic_digest": "f281c2f11ded8e9a",
+      "checks": 905243,
+      "notifications": 3336,
+      "synthetic_sleepers_notified": 1601,
+      "native_wait_returns": 1345
+    }
+  },
+  {
+    "mode": "baseline",
+    "sanitizer": "tsan",
+    "compile_command": [
+      "gcc",
+      "-std=c11",
+      "-O1",
+      "-g",
+      "-pthread",
+      "-fno-omit-frame-pointer",
+      "-fsanitize=thread",
+      "-fno-pie",
+      "-no-pie",
+      "/mnt/v/masseffect/me1-sw2/out/t2477/bank/bank.c",
+      "-o",
+      "/tmp/me1-build/t2477-semaphore-bank/baseline-tsan"
+    ],
+    "compile_exit": 0,
+    "exit": 0,
+    "seconds": 1.1722310109999512,
+    "result": {
+      "isolated_target_wake_requests": 8,
+      "status": "PASS",
+      "semantic_digest": "f281c2f11ded8e9a",
+      "checks": 459202,
+      "notifications": 3862,
+      "synthetic_sleepers_notified": 11043,
+      "native_wait_returns": 1684
+    }
+  },
+  {
+    "mode": "candidate",
+    "sanitizer": "tsan",
+    "compile_command": [
+      "gcc",
+      "-std=c11",
+      "-O1",
+      "-g",
+      "-pthread",
+      "-fno-omit-frame-pointer",
+      "-DPER_OBJECT",
+      "-fsanitize=thread",
+      "-fno-pie",
+      "-no-pie",
+      "/mnt/v/masseffect/me1-sw2/out/t2477/bank/bank.c",
+      "-o",
+      "/tmp/me1-build/t2477-semaphore-bank/candidate-tsan"
+    ],
+    "compile_exit": 0,
+    "exit": 0,
+    "seconds": 1.134411656999987,
+    "result": {
+      "isolated_target_wake_requests": 1,
+      "status": "PASS",
+      "semantic_digest": "f281c2f11ded8e9a",
+      "checks": 459267,
+      "notifications": 2937,
+      "synthetic_sleepers_notified": 1630,
+      "native_wait_returns": 1378
+    }
+  }
+]

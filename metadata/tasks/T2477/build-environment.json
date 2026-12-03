@@ -1,0 +1,22 @@
+{
+  "utc": "2026-12-03T11:48:44.737242+00:00",
+  "free_bytes": {
+    "/mnt/c": 279113064448,
+    "/mnt/v": 205551304704,
+    "/": 807222525952
+  },
+  "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "artifacts": "/tmp/me1-build/t2477-semaphore-bank",
+  "source_sha256": {
+    "baseline.inc": "4568a6f9045acfd20e2bfb63f8e0a3ffe60a7fbb087a704474291c6c7e1482a5",
+    "candidate.inc": "2063e7ec5ff0f5ad6646b4afd2db554ab5a3d082aabd705eb24582b41a17fa2a",
+    "bank.c": "410ddc2b2eb3ced8b9d5f310c7ef530c2eb5b559d79aaf092bd991576695e373",
+    "provider.h": "3d8dba45f1ea77163ab455b2edd6d4837d634c5e16c6395a475e4cebba4aed2f",
+    "mutant-wake-one.inc": "2063e7ec5ff0f5ad6646b4afd2db554ab5a3d082aabd705eb24582b41a17fa2a",
+    "mutant-priority-reversed.inc": "a0b9c77573c65059ad7aab8b483616edcb8679515586bc9b65766580bd4e3d44",
+    "mutant-stop-at-large-head.inc": "17e24799d2a4d59563b59786c7f6bd85389f95c79ee8c87aae8f373794489033",
+    "mutant-reinitialize-on-reuse.inc": "4902436b0db0bef4eec020a252e47f1416b972a91ee9fea65384ba4d63d35bd8",
+    "mutant-missing-predicate-loop.inc": "b07f20f17997faca85bb1729fe4177686e966c39ca871d126dcbd4da6576d55b",
+    "mutant-timeout-writeback-wrong.inc": "6e572e3435bdf6011f9875e397e770f8fda8f0711e1f405403fc134cbd09e214"
+  }
+}

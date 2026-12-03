@@ -1,0 +1,85 @@
+{
+  "task": "T2477",
+  "status": "PREPARED_NOT_APPLIED",
+  "requires_commit": "75011fe0b42039fdc0a4bb9ff190b7ddfc8df080",
+  "requires_integrated_in": "integration/me1",
+  "integration_gate": true,
+  "production_writes": false,
+  "input": {
+    "path": "runtime/switch/source/lift_threads.c",
+    "sha256": "7568266d4bebb6d197fe0f0bc98cc1153dad0a62f0da643886bf1c1cc5dfd527"
+  },
+  "storage": {
+    "registry": "Existing sema_lock, LIFT_LOCK_SERVICE, protects slot allocation, first initialization, used-slot registry scan and sema_epoch.",
+    "objects": "Static LiftMutex sema_object_locks[SEMA_MAX] plus ready flags, rank LIFT_LOCK_SERVICE+1. Existing LiftCond/ready arrays from T2472 retained. Never destroy/reset mutex, condition or flags on delete/reuse.",
+    "initialize": "Under registry: initialize mutex with lift_mutex_init; lift_cond_ensure per ID; set object-ready last. Complete before publishing used=1. Stable pointer does not require refcount or generation pin.",
+    "identity": "Integer IDs remain recyclable. An operation that acquires an object after delete/recreate may address the replacement, as inherited ABI. Saved waiter result/trace_generation belong to original operation."
+  },
+  "lock_order": {
+    "normal": "Bounds check ID before indexing; registry lock -> ensure stable lock/condition storage -> registry unlock -> object lock -> validate used -> operation -> object unlock. Never block on an object mutex or condition while holding registry in normal APIs.",
+    "lifetime": "Create/delete acquire registry then object (rank50->51), publish/remove while both held, object unlock then registry unlock. No cond wait or cooperative yield in these scopes.",
+    "reason": "lift_sync.h checks LIFO unlock; unlocking registry with object on top would abort. Split normal acquisition scopes instead of weakening rank/owner checking.",
+    "wait": "Snapshot thread priority before any semaphore lock. Native cond wait receives only object mutex. Cooperative yield releases/reacquires same stable object mutex directly; no registry held. Pending local waiter remains linked unless terminal resolution detached it.",
+    "generation": "Increment global sema_epoch ONLY with registry held on create/delete. Read count/max/fifo/waiters/generation/used only with object held, except registry free-slot scan reads used with registry held. All used writes require both. Capture trace_generation while object held and keep old value across reuse."
+  },
+  "changes": [
+    {
+      "function": "sema_valid / new sema_slot_ensure and sema_acquire helpers",
+      "change": "Bounds check before any array access. sema_valid requires object held; stable storage initializer requires registry held; acquire helper releases registry before object acquisition and then rechecks used."
+    },
+    {
+      "function": "me1_sema_create_ex",
+      "change": "Scan under registry, ensure slot storage once, take object lock, initialize fields and new generation, publish used=1 last, release object then registry. Keep smallest-free-ID allocation and exhausted -1."
+    },
+    {
+      "function": "me1_sema_signal_n / me1_sema_cancel",
+      "change": "Acquire validated object via helper. Replace global mutex unlocks with object unlock on every return. Retain entire grant/skip-unsatisfiable-head, result, token and cancellation bodies and per-ID broadcast."
+    },
+    {
+      "function": "me1_sema_delete",
+      "change": "Validate bounds, acquire registry, ensure stable slot mutex, acquire object, validate used, resolve/detach all old waiters, used=0/count=0 and increment epoch. Broadcast same object; release object then registry on all exits."
+    },
+    {
+      "function": "sema_wait_core",
+      "change": "After unchanged priority snapshot/start/deadline take validated object. Use object mutex in native cond wait, cooperative release/reacquire and all return paths. Preserve local waiter result, saved generation, elapsed time and deadline including time spent acquiring locks."
+    },
+    {
+      "function": "lift_threads_dump_wait_graph semaphore block",
+      "change": "For each ID try registry, capture initialized object pointer, release registry, try object; skip with explicit busy-ID diagnostic if unavailable. Read used/generation/count and traverse waiters only under object. Release object before next ID/logging owner lookup. No stale waiter pointer after unlock; snapshot may mix IDs/times."
+    },
+    {
+      "function": "bank adapters / metrics",
+      "change": "Select actual per-ID lock in bank_object_lock/unlock after candidate arrives. Observer mutex and atomic counters already prepared. Hold actual object mutex for test-side snapshots; do not retain global-lock assumption."
+    }
+  ],
+  "unchanged": [
+    "FIFO/priority insertion and grant oracle",
+    "skip unsatisfiable head",
+    "tokens, max checks, cancellation counts, error/result mappings",
+    "absolute deadline and timeout writeback",
+    "per-ID broadcast, not signal-one",
+    "thread priority lock and sw_libc_shims125.c"
+  ],
+  "apply_after_integration": [
+    "Start a NEW task branch from the then-current integration/me1 after T2472 is integrated.",
+    "Verify exact input source SHA or explicitly rebase recipe if it changed; no blind text substitutions.",
+    "Implement only the described lift_threads.c lock/storage and WG changes, retaining lift_sync.h implementation.",
+    "Run expanded 4320-case bank on immediate reference and actual candidate with ASan/UBSan/TSan; require identical digest and all mutants killed.",
+    "Add candidate-only proof: hold object A mutex and progress B without acquiring A or holding registry; reference global mutex cannot pass this lock-partition gate.",
+    "Compile changed Switch object(s) with source/header receipts and compare CPU/wakes against reference; E2 handles composition/QEMU/ISA/Thor gates separately."
+  ],
+  "bank_coverage": [
+    "16 simultaneous creators x40 attempts, 3 exhaustion/reuse rounds: 511 unique live IDs +129 failures each round, concurrently deleted",
+    "3 delayed old returns: signal OK, cancel ECANCELED, delete EACCES; same-ID replacement finishes before old return released",
+    "32 B grants while A remains pending/infinite, same A generation and token count",
+    "4 concurrent creators/pollers/deleters x300 operations with diagnostic generation snapshots",
+    "4 infinite waiters per ID released together by signal/cancel/delete; bounded completion kills wake-one without relying on selection order",
+    "invalid ID bounds, original 4320 oracle, spurious wakes, native races and scripted deadlines"
+  ],
+  "limits": [
+    "Preparation/reference tests only: per-ID object lock implementation not applied or accepted.",
+    "B progress while A sleeps proves no lock retained across wait; it does not prove independent object locks. Candidate-only hold-A-lock test remains required.",
+    "Synthetic diagnostic snapshots exercise the bank locking adapter, not the production WG code; future WG rewrite must use the documented closure.",
+    "Remaining sync_lock/mutex/condition work of 5.1 is outside this semaphore-only step; no 5.2/5.3 opened."
+  ]
+}

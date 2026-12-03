@@ -1,0 +1,224 @@
+{
+  "task": "T2477",
+  "status": "PASS_EXPANDED_REFERENCES_PREPARATION_ONLY",
+  "utc": "2026-12-03T11:49:10.046739+00:00",
+  "base_commit": "1951b32275ab611b30ccc51f6a0688bbcac120ca",
+  "production_delta": false,
+  "new_object_lock_candidate": false,
+  "independent_delivery": true,
+  "bank_commit": "dbcc609cb39266fb8fb85f5e5ca21ea44fbe865a",
+  "semantic_digest": "f281c2f11ded8e9a",
+  "oracle_cases": 4320,
+  "reference_modes": {
+    "baseline": {
+      "commit": "1951b32275ab611b30ccc51f6a0688bbcac120ca",
+      "source_sha256": "552ad56a764149f2d693fe5b4f2770cbe845d3d8f1bcdcec5a0534f8843564b1",
+      "extraction_sha256": "4568a6f9045acfd20e2bfb63f8e0a3ffe60a7fbb087a704474291c6c7e1482a5"
+    },
+    "candidate": {
+      "commit": "75011fe0b42039fdc0a4bb9ff190b7ddfc8df080",
+      "source_sha256": "7568266d4bebb6d197fe0f0bc98cc1153dad0a62f0da643886bf1c1cc5dfd527",
+      "extraction_sha256": "2063e7ec5ff0f5ad6646b4afd2db554ab5a3d082aabd705eb24582b41a17fa2a"
+    }
+  },
+  "sanitizers": [
+    "plain",
+    "ASan+UBSan",
+    "TSan"
+  ],
+  "mutants_killed": 6,
+  "extensions": {
+    "concurrent_capacity": {
+      "rounds": 3,
+      "threads": 16,
+      "attempts_per_thread": 40,
+      "live_unique_ids": 511,
+      "exhausted_attempts": 129,
+      "concurrent_deletion": true
+    },
+    "delayed_reuse_results": [
+      "OK after signal",
+      "ECANCELED after cancel then delete",
+      "EACCES after delete"
+    ],
+    "cross_id": {
+      "B_grants": 32,
+      "A_infinite_pending": true,
+      "unchanged_A_generation_and_tokens": true
+    },
+    "diagnostic_churn": {
+      "threads": 4,
+      "cycles_per_thread": 300,
+      "snapshots": "Concurrent reader checks nondecreasing generation and valid fields under current bank_object_lock"
+    },
+    "broadcast": {
+      "waiters_per_id": 4,
+      "infinite": true,
+      "terminal_modes": [
+        "signal4",
+        "cancel4",
+        "delete4"
+      ],
+      "bounded_completion_seconds": 1
+    },
+    "bounds": [
+      -1,
+      0,
+      512,
+      100000
+    ]
+  },
+  "recipe_sha256": "17d70af811b961206159f24c410f3bb8fc158a9a5c9aa6e2ff786545205beb31",
+  "integration_gate_at_preparation": true,
+  "finding": "LIFT_SYNC_CHECKS requires LIFO release. Normal path uses short registry scope then object; create/delete nested registry->object release object first. No unlocking registry while object remains on rank stack.",
+  "reproduction": [
+    "python3 scripts/t2477/generate.py",
+    "python3 scripts/t2477/run.py",
+    "python3 scripts/t2477/mutants.py",
+    "python3 scripts/t2477/prepare.py",
+    "python scripts/t2477/finish.py"
+  ],
+  "limits": [
+    "Preparation/reference tests only: per-ID object lock implementation not applied or accepted.",
+    "B progress while A sleeps proves no lock retained across wait; it does not prove independent object locks. Candidate-only hold-A-lock test remains required.",
+    "Synthetic diagnostic snapshots exercise the bank locking adapter, not the production WG code; future WG rewrite must use the documented closure.",
+    "Remaining sync_lock/mutex/condition work of 5.1 is outside this semaphore-only step; no 5.2/5.3 opened.",
+    "No new lock implementation, Switch compilation, CPU comparison, QEMU, Thor, NRO or FTP in this preparation.",
+    "Historical label candidate means existing T2472 reference, not a per-ID-lock candidate.",
+    "Wake-one mutation was initially schedule-sensitive in the inherited suite; new four-infinite-waiter test kills it without relying on selection order."
+  ],
+  "files": {
+    "recipe.json": {
+      "sha256": "17d70af811b961206159f24c410f3bb8fc158a9a5c9aa6e2ff786545205beb31",
+      "bytes": 7157
+    },
+    "bank\\baseline.inc": {
+      "sha256": "4568a6f9045acfd20e2bfb63f8e0a3ffe60a7fbb087a704474291c6c7e1482a5",
+      "bytes": 8050
+    },
+    "bank\\candidate.inc": {
+      "sha256": "2063e7ec5ff0f5ad6646b4afd2db554ab5a3d082aabd705eb24582b41a17fa2a",
+      "bytes": 8247
+    },
+    "bank\\bank.c": {
+      "sha256": "410ddc2b2eb3ced8b9d5f310c7ef530c2eb5b559d79aaf092bd991576695e373",
+      "bytes": 16065
+    },
+    "bank\\provider.h": {
+      "sha256": "3d8dba45f1ea77163ab455b2edd6d4837d634c5e16c6395a475e4cebba4aed2f",
+      "bytes": 4059
+    },
+    "bank\\generation.json": {
+      "sha256": "ccd54ab95132e04ccfa0601d07420d6f1ed863ae5cbac5294a74c908d4627a7a",
+      "bytes": 959
+    },
+    "bank\\baseline-plain.compile.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "bank\\baseline-plain.run.log": {
+      "sha256": "f98c400308813b67de32dbc90581c17dcc5c4cd598415c535473ac842069b3a4",
+      "bytes": 188
+    },
+    "bank\\runs.json": {
+      "sha256": "f0b8e7b5ed170cfd00a9b738b064002fcbe92ea12154e60ad3c32db43e09c479",
+      "bytes": 4332
+    },
+    "bank\\candidate-plain.compile.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "bank\\candidate-plain.run.log": {
+      "sha256": "d3a4c961650f29fb05c32c9055139794bb5975ac6b57e6f980ee8bc63a88077a",
+      "bytes": 188
+    },
+    "bank\\baseline-asan-ubsan.compile.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "bank\\baseline-asan-ubsan.run.log": {
+      "sha256": "47532741a6dd03ce5fd0b47aefc4c098618801d4a974c9c6b3801b4682f3d983",
+      "bytes": 188
+    },
+    "bank\\candidate-asan-ubsan.compile.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "bank\\candidate-asan-ubsan.run.log": {
+      "sha256": "21fa106ec8affb98b61c18358ef27f2afd44c645bd0723d9ca748a297084f43a",
+      "bytes": 188
+    },
+    "bank\\baseline-tsan.compile.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "bank\\baseline-tsan.run.log": {
+      "sha256": "7e5bcc1495fc0e397f31ef165ff3dcdff740a2fb4b547827285e2ab372e231bf",
+      "bytes": 189
+    },
+    "bank\\candidate-tsan.compile.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "bank\\candidate-tsan.run.log": {
+      "sha256": "4f00174803689c001a13eef20e59623611bd3ee6d035a0d3481bb476dc23cea8",
+      "bytes": 188
+    },
+    "bank\\build-environment.json": {
+      "sha256": "72f78e61f53d9a9d5777cd117c9ecfaf4fc2f9b4f95d1256e6039ad262d27d2b",
+      "bytes": 1264
+    },
+    "bank\\mutant-wake-one.inc": {
+      "sha256": "2063e7ec5ff0f5ad6646b4afd2db554ab5a3d082aabd705eb24582b41a17fa2a",
+      "bytes": 8247
+    },
+    "bank\\mutant-wake-one.log": {
+      "sha256": "86153c5b6b605930c6bcd10abd175c66571787624b0277dab259494d04bd93f3",
+      "bytes": 61
+    },
+    "bank\\mutants.json": {
+      "sha256": "edb78f20dc0b721d715cb5ea6b8d7334880b9b5936c4928c386b61f1f303f61c",
+      "bytes": 831
+    },
+    "bank\\mutant-priority-reversed.inc": {
+      "sha256": "a0b9c77573c65059ad7aab8b483616edcb8679515586bc9b65766580bd4e3d44",
+      "bytes": 8247
+    },
+    "bank\\mutant-priority-reversed.log": {
+      "sha256": "bbd677a6afbd020c6b78295721572e33425cc851404dc007c0c543ffb45566e2",
+      "bytes": 59
+    },
+    "bank\\mutant-stop-at-large-head.inc": {
+      "sha256": "17e24799d2a4d59563b59786c7f6bd85389f95c79ee8c87aae8f373794489033",
+      "bytes": 8233
+    },
+    "bank\\mutant-stop-at-large-head.log": {
+      "sha256": "511e905e4a3bc3ce918b8511789fe8c68a25da6d2d8a41b7b9bcf7046e087f25",
+      "bytes": 58
+    },
+    "bank\\mutant-reinitialize-on-reuse.inc": {
+      "sha256": "4902436b0db0bef4eec020a252e47f1416b972a91ee9fea65384ba4d63d35bd8",
+      "bytes": 8268
+    },
+    "bank\\mutant-reinitialize-on-reuse.log": {
+      "sha256": "43aef3ca439021efa5b8d7a9e4e6595d5ebf31e870a5a5f528d911df424133f9",
+      "bytes": 183
+    },
+    "bank\\mutant-missing-predicate-loop.inc": {
+      "sha256": "b07f20f17997faca85bb1729fe4177686e966c39ca871d126dcbd4da6576d55b",
+      "bytes": 8247
+    },
+    "bank\\mutant-missing-predicate-loop.log": {
+      "sha256": "7b79fa3fa5567503d62634694ee56fbb0593e8135125fb6d51d13dd8dc191d5c",
+      "bytes": 61
+    },
+    "bank\\mutant-timeout-writeback-wrong.inc": {
+      "sha256": "6e572e3435bdf6011f9875e397e770f8fda8f0711e1f405403fc134cbd09e214",
+      "bytes": 8233
+    },
+    "bank\\mutant-timeout-writeback-wrong.log": {
+      "sha256": "0913223d2e08320f0d9b67a8c5a57e3ef19b1440d86297b725e85222031e88ca",
+      "bytes": 61
+    }
+  }
+}
