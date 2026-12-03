@@ -51,6 +51,7 @@ typedef struct {FILE *f;Fv2Hash hash;uint64_t seq,blobs,submits,coverage;int fai
 static int fv2_write(Fv2Writer *w,const void *p,size_t n){if(w->failed||!w->f)return -1;if(fwrite(p,1,n,w->f)!=n){w->failed=1;return -1;}fv2_hash_add(&w->hash,p,n);return 0;}
 static int fv2_open(Fv2Writer *w,const char *path,const unsigned char f4[32],const unsigned char backend[32],uint64_t coverage){
  memset(w,0,sizeof(*w));if(!path||!f4||!backend||(coverage&~(uint64_t)FV2_ALL))return -1;
+ unsigned char identity=0,backend_identity=0;for(unsigned i=0;i<32;++i){identity|=f4[i];backend_identity|=backend[i];}if(!identity||!backend_identity)return -1;
  size_t n=strlen(path);w->partial=(char*)malloc(n+9);w->final=(char*)malloc(n+1);if(!w->partial||!w->final){free(w->partial);free(w->final);memset(w,0,sizeof(*w));return -1;}
  memcpy(w->final,path,n+1);memcpy(w->partial,path,n);memcpy(w->partial+n,".partial",9);
  /* Exclusive creation preserves earlier partial evidence. Publication never replaces a final. */
@@ -77,7 +78,7 @@ static int fv2_close(Fv2Writer *w,int complete){
  if(ok){FILE *f=fopen(w->partial,"rb");Fv2Hash h;fv2_hash_init(&h);uint64_t remain=0; /* prefix is file size minus END header/deps/payload */
   if(!f||fseek(f,0,SEEK_END))ok=0;else{long len=ftell(f);if(len<0||(uint64_t)len<144+(prev?8:0))ok=0;else remain=(uint64_t)len-144-(prev?8:0);rewind(f);}
   unsigned char b[4096],digest[32];while(ok&&remain){size_t n=remain>sizeof b?sizeof b:(size_t)remain;if(fread(b,1,n,f)!=n){ok=0;break;}fv2_hash_add(&h,b,n);remain-=n;}fv2_hash_end(h,digest);if(ok&&memcmp(digest,end+48,32))ok=0;
-  if(ok){unsigned char tail[152];size_t n=144+(prev?8:0);if(fread(tail,1,n,f)!=n||memcmp(tail+n-80,end,80))ok=0;}if(f)fclose(f);
+  if(ok){unsigned char tail[152];size_t n=144+(prev?8:0);unsigned char expected[72]={0};fv2_put(expected,FV2_END,4);fv2_put(expected+4,n,4);fv2_put(expected+8,prev+1,8);fv2_put(expected+16,1,8);fv2_put(expected+40,prev?1:0,4);fv2_put(expected+48,80,8);if(prev)fv2_put(expected+64,prev,8);if(fread(tail,1,n,f)!=n||memcmp(tail,expected,n-80)||memcmp(tail+n-80,end,80))ok=0;}if(f)fclose(f);
  }
  if(ok&&complete&&w->coverage==FV2_ALL){FILE *exists=fopen(w->final,"rb");if(exists){fclose(exists);ok=0;}else if(link(w->partial,w->final))ok=0; /* atomic no-replace; unsupported filesystems fail closed */}
  else if(complete)ok=0;

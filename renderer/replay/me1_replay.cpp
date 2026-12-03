@@ -316,6 +316,15 @@ struct Capture {
         if (off != file_size) throw std::runtime_error("trailing capture bytes");
     }
 
+    std::vector<uint8_t> read_version(uint64_t id,uint64_t guest,uint64_t size) const {
+        if(!temporal)throw std::runtime_error("explicit versions require v2");
+        auto it=temporal->blobs.find(id);
+        if(it==temporal->blobs.end())throw std::runtime_error("unknown v2 version");
+        const auto &b=it->second;
+        if(guest<b.va||size>b.size||guest-b.va>b.size-size)
+            throw std::runtime_error("v2 version range absent");
+        return rd(b.offset+static_cast<size_t>(guest-b.va),static_cast<size_t>(size));
+    }
     std::vector<uint8_t> read(uint64_t guest, uint64_t size, Pm4Probe* probe = nullptr) const {
         if(temporal) throw std::runtime_error("v2 requires explicit READ_VERSION identity; no global VA image");
         for (const Range& r : ranges) {
@@ -5715,7 +5724,7 @@ int main(int argc, char** argv) {
                         uint64_t id=fv2_get(e.payload.data()+8+16*i+8*stream,8);
                         if(!id)continue;
                         const auto &b=cap.temporal->blobs.at(id);
-                        owners.push_back(cap.rd(b.offset,b.size));
+                        owners.push_back(cap.read_version(id,b.va,b.size));
                         const auto &bytes=owners.back();
                         unsigned char digest[32];fv2_sha(bytes.data(),bytes.size(),digest);
                         std::cout<<"TEMPORAL_BYTES submit="<<e.submit<<" pair="<<i<<" stream="<<stream<<" id="<<id<<" va="<<b.va<<" version="<<b.version<<" sha256=";
