@@ -60,6 +60,7 @@ def analyze(spec):
 def compare(sessions):
  out={};base=sessions['v1']
  for label in ('t2592','r3'):
+  if label not in sessions:continue
   candidate=sessions[label];out[label]={}
   for metric in ('main','cp'):
    a=base['metrics'][metric];b=candidate['metrics'][metric];valid=base['eligible'] and candidate['eligible'];delta=a['weighted_ms_frame']-b['weighted_ms_frame'] if a['weighted_ms_frame'] is not None and b['weighted_ms_frame'] is not None else None

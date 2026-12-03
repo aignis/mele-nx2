@@ -1,0 +1,589 @@
+{
+  "task": "T2689",
+  "rule": 834,
+  "sessions": {
+    "v1": {
+      "anchor": {
+        "tramo": 1,
+        "timestamp_ns": 184044601630784,
+        "tick_ms": 184044601,
+        "closing_margin_ms": 5000
+      },
+      "identity": [
+        "ad8f917d5999bc43bfd22eb2858227cc",
+        "77e9db54a174a6b7d5323d5ce5d093e7"
+      ],
+      "sha256": "52276fef315b130a8796f0899e18d8806f66dd434b01414b19bdbdc21ee5c8bb",
+      "windows": [
+        {
+          "boundary_discarded": [
+            {
+              "first_seq": 30,
+              "last_seq": 31,
+              "start_tick": 184078043,
+              "end_tick": 184083423,
+              "overlap_seconds": 3.822
+            },
+            {
+              "first_seq": 34,
+              "last_seq": 35,
+              "start_tick": 184099527,
+              "end_tick": 184104985,
+              "overlap_seconds": 0.074
+            }
+          ],
+          "sequence_or_time_gaps": [],
+          "coverage_definition": "Sum of valid full SAMPLER interval durations inside fixed window; boundary overlap is excluded, not missing telemetry",
+          "index": 1,
+          "start_tick": 184079601,
+          "end_tick": 184099601,
+          "intervals": [
+            {
+              "seq": 32,
+              "frames": 22,
+              "seconds": 5.362,
+              "main_ms": 2546,
+              "cp_ms": 1754
+            },
+            {
+              "seq": 33,
+              "frames": 23,
+              "seconds": 5.362,
+              "main_ms": 2527,
+              "cp_ms": 1790
+            },
+            {
+              "seq": 34,
+              "frames": 24,
+              "seconds": 5.38,
+              "main_ms": 2532,
+              "cp_ms": 1782
+            }
+          ],
+          "frames": 69,
+          "seconds": 16.104,
+          "cadence_cv": 0.04179346896314529,
+          "main_ms_frame": 110.21739130434783,
+          "cp_ms_frame": 77.18840579710145,
+          "extra_totals": {
+            "F_ns": 16051238208,
+            "gpu_ns": 3689818016,
+            "gpu_ts_submits": 552
+          },
+          "endpoint_lines": [
+            {
+              "first_line": 1609,
+              "last_line": 1679,
+              "seq": 32
+            },
+            {
+              "first_line": 1679,
+              "last_line": 1749,
+              "seq": 33
+            },
+            {
+              "first_line": 1749,
+              "last_line": 1816,
+              "seq": 34
+            }
+          ],
+          "wall_profile_ms_frame": 232.62664069565218,
+          "gpu_timestamp_ms_frame": 53.47562342028985,
+          "sample_elapsed_ms_frame": 233.3913043478261
+        },
+        {
+          "boundary_discarded": [
+            {
+              "first_seq": 34,
+              "last_seq": 35,
+              "start_tick": 184099527,
+              "end_tick": 184104985,
+              "overlap_seconds": 5.384
+            },
+            {
+              "first_seq": 37,
+              "last_seq": 38,
+              "start_tick": 184115754,
+              "end_tick": 184121133,
+              "overlap_seconds": 3.847
+            }
+          ],
+          "sequence_or_time_gaps": [],
+          "coverage_definition": "Sum of valid full SAMPLER interval durations inside fixed window; boundary overlap is excluded, not missing telemetry",
+          "index": 2,
+          "start_tick": 184099601,
+          "end_tick": 184119601,
+          "intervals": [
+            {
+              "seq": 36,
+              "frames": 23,
+              "seconds": 5.387,
+              "main_ms": 2474,
+              "cp_ms": 1814
+            },
+            {
+              "seq": 37,
+              "frames": 23,
+              "seconds": 5.382,
+              "main_ms": 2563,
+              "cp_ms": 1700
+            }
+          ],
+          "frames": 46,
+          "seconds": 10.768999999999998,
+          "cadence_cv": 0.0006566132242421842,
+          "main_ms_frame": 109.5,
+          "cp_ms_frame": 76.3913043478261,
+          "extra_totals": {
+            "F_ns": 10677519744,
+            "gpu_ns": 2456513216,
+            "gpu_ts_submits": 368
+          },
+          "endpoint_lines": [
+            {
+              "first_line": 1886,
+              "last_line": 1958,
+              "seq": 36
+            },
+            {
+              "first_line": 1958,
+              "last_line": 2026,
+              "seq": 37
+            }
+          ],
+          "wall_profile_ms_frame": 232.1199944347826,
+          "gpu_timestamp_ms_frame": 53.402461217391306,
+          "sample_elapsed_ms_frame": 234.10869565217388
+        },
+        {
+          "boundary_discarded": [
+            {
+              "first_seq": 37,
+              "last_seq": 38,
+              "start_tick": 184115754,
+              "end_tick": 184121133,
+              "overlap_seconds": 1.532
+            },
+            {
+              "first_seq": 41,
+              "last_seq": 42,
+              "start_tick": 184137343,
+              "end_tick": 184142718,
+              "overlap_seconds": 2.258
+            }
+          ],
+          "sequence_or_time_gaps": [],
+          "coverage_definition": "Sum of valid full SAMPLER interval durations inside fixed window; boundary overlap is excluded, not missing telemetry",
+          "index": 3,
+          "start_tick": 184119601,
+          "end_tick": 184139601,
+          "intervals": [
+            {
+              "seq": 39,
+              "frames": 24,
+              "seconds": 5.424,
+              "main_ms": 2572,
+              "cp_ms": 1879
+            },
+            {
+              "seq": 40,
+              "frames": 23,
+              "seconds": 5.394,
+              "main_ms": 2530,
+              "cp_ms": 1814
+            },
+            {
+              "seq": 41,
+              "frames": 24,
+              "seconds": 5.392,
+              "main_ms": 2602,
+              "cp_ms": 1769
+            }
+          ],
+          "frames": 71,
+          "seconds": 16.21,
+          "cadence_cv": 0.02311967834885084,
+          "main_ms_frame": 108.50704225352112,
+          "cp_ms_frame": 76.92957746478874,
+          "extra_totals": {
+            "F_ns": 16288702400,
+            "gpu_ns": 3790590752,
+            "gpu_ts_submits": 568
+          },
+          "endpoint_lines": [
+            {
+              "first_line": 2096,
+              "last_line": 2168,
+              "seq": 39
+            },
+            {
+              "first_line": 2168,
+              "last_line": 2238,
+              "seq": 40
+            },
+            {
+              "first_line": 2238,
+              "last_line": 2306,
+              "seq": 41
+            }
+          ],
+          "wall_profile_ms_frame": 229.41834366197185,
+          "gpu_timestamp_ms_frame": 53.388602140845066,
+          "sample_elapsed_ms_frame": 228.30985915492957
+        }
+      ],
+      "metrics": {
+        "main": {
+          "weighted_ms_frame": 109.38709677419355,
+          "range_ms_frame": 1.7103490508267072,
+          "sd_ms_frame": 0.8588664278677749
+        },
+        "cp": {
+          "weighted_ms_frame": 76.89247311827957,
+          "range_ms_frame": 0.7971014492753596,
+          "sd_ms_frame": 0.40663267094708044
+        }
+      },
+      "eligible": true,
+      "reasons": [],
+      "r3_counters": 0,
+      "r3_objects": 0,
+      "extra_weighted": {
+        "frames": 186,
+        "seconds": 43.083,
+        "wall_profile_ms_frame": 231.27666855913978,
+        "sample_elapsed_ms_frame": 231.6290322580645,
+        "gpu_timestamp_ms_frame": 53.42431174193548,
+        "gpu_timestamp_submits": 1488
+      }
+    },
+    "t2592": {
+      "anchor": {
+        "tramo": 1,
+        "timestamp_ns": 185272348187584,
+        "tick_ms": 185272348,
+        "closing_margin_ms": 5000
+      },
+      "identity": [
+        "6d00ead4a844989a73ea90b9cd00a6d9",
+        "1e63e0cca7e07d40ba0ba95392056b6a"
+      ],
+      "sha256": "ce8efad7848de8d0f01b7f6e94da672f147dc331a88d41c3786f1e3f348ee6f4",
+      "windows": [
+        {
+          "boundary_discarded": [
+            {
+              "first_seq": 28,
+              "last_seq": 29,
+              "start_tick": 185307073,
+              "end_tick": 185312463,
+              "overlap_seconds": 5.115
+            },
+            {
+              "first_seq": 31,
+              "last_seq": 32,
+              "start_tick": 185323236,
+              "end_tick": 185328533,
+              "overlap_seconds": 4.112
+            }
+          ],
+          "sequence_or_time_gaps": [],
+          "coverage_definition": "Sum of valid full SAMPLER interval durations inside fixed window; boundary overlap is excluded, not missing telemetry",
+          "index": 1,
+          "start_tick": 185307348,
+          "end_tick": 185327348,
+          "intervals": [
+            {
+              "seq": 30,
+              "frames": 24,
+              "seconds": 5.383,
+              "main_ms": 2460,
+              "cp_ms": 1834
+            },
+            {
+              "seq": 31,
+              "frames": 24,
+              "seconds": 5.39,
+              "main_ms": 2391,
+              "cp_ms": 1844
+            }
+          ],
+          "frames": 48,
+          "seconds": 10.773,
+          "cadence_cv": 0.0009189171945243161,
+          "main_ms_frame": 101.0625,
+          "cp_ms_frame": 76.625,
+          "extra_totals": {
+            "F_ns": 10864899648,
+            "gpu_ns": 2169925824,
+            "gpu_ts_submits": 377
+          },
+          "endpoint_lines": [
+            {
+              "first_line": 1515,
+              "last_line": 1585,
+              "seq": 30
+            },
+            {
+              "first_line": 1585,
+              "last_line": 1654,
+              "seq": 31
+            }
+          ],
+          "wall_profile_ms_frame": 226.352076,
+          "gpu_timestamp_ms_frame": 45.206788,
+          "sample_elapsed_ms_frame": 224.4375
+        },
+        {
+          "boundary_discarded": [
+            {
+              "first_seq": 31,
+              "last_seq": 32,
+              "start_tick": 185323236,
+              "end_tick": 185328533,
+              "overlap_seconds": 1.185
+            },
+            {
+              "first_seq": 35,
+              "last_seq": 36,
+              "start_tick": 185344646,
+              "end_tick": 185349990,
+              "overlap_seconds": 2.702
+            }
+          ],
+          "sequence_or_time_gaps": [],
+          "coverage_definition": "Sum of valid full SAMPLER interval durations inside fixed window; boundary overlap is excluded, not missing telemetry",
+          "index": 2,
+          "start_tick": 185327348,
+          "end_tick": 185347348,
+          "intervals": [
+            {
+              "seq": 33,
+              "frames": 25,
+              "seconds": 5.407,
+              "main_ms": 2528,
+              "cp_ms": 1782
+            },
+            {
+              "seq": 34,
+              "frames": 24,
+              "seconds": 5.354,
+              "main_ms": 2451,
+              "cp_ms": 1842
+            },
+            {
+              "seq": 35,
+              "frames": 24,
+              "seconds": 5.352,
+              "main_ms": 2476,
+              "cp_ms": 1848
+            }
+          ],
+          "frames": 73,
+          "seconds": 16.113,
+          "cadence_cv": 0.017864756437992676,
+          "main_ms_frame": 102.12328767123287,
+          "cp_ms_frame": 74.95890410958904,
+          "extra_totals": {
+            "F_ns": 16138765024,
+            "gpu_ns": 3373133408,
+            "gpu_ts_submits": 584
+          },
+          "endpoint_lines": [
+            {
+              "first_line": 1720,
+              "last_line": 1788,
+              "seq": 33
+            },
+            {
+              "first_line": 1788,
+              "last_line": 1857,
+              "seq": 34
+            },
+            {
+              "first_line": 1857,
+              "last_line": 1925,
+              "seq": 35
+            }
+          ],
+          "wall_profile_ms_frame": 221.07897293150685,
+          "gpu_timestamp_ms_frame": 46.20730695890411,
+          "sample_elapsed_ms_frame": 220.72602739726028
+        },
+        {
+          "boundary_discarded": [
+            {
+              "first_seq": 35,
+              "last_seq": 36,
+              "start_tick": 185344646,
+              "end_tick": 185349990,
+              "overlap_seconds": 2.642
+            },
+            {
+              "first_seq": 39,
+              "last_seq": 40,
+              "start_tick": 185366143,
+              "end_tick": 185371559,
+              "overlap_seconds": 1.205
+            }
+          ],
+          "sequence_or_time_gaps": [],
+          "coverage_definition": "Sum of valid full SAMPLER interval durations inside fixed window; boundary overlap is excluded, not missing telemetry",
+          "index": 3,
+          "start_tick": 185347348,
+          "end_tick": 185367348,
+          "intervals": [
+            {
+              "seq": 37,
+              "frames": 25,
+              "seconds": 5.398,
+              "main_ms": 2487,
+              "cp_ms": 1780
+            },
+            {
+              "seq": 38,
+              "frames": 24,
+              "seconds": 5.388,
+              "main_ms": 2399,
+              "cp_ms": 1838
+            },
+            {
+              "seq": 39,
+              "frames": 24,
+              "seconds": 5.367,
+              "main_ms": 2485,
+              "cp_ms": 1851
+            }
+          ],
+          "frames": 73,
+          "seconds": 16.153,
+          "cadence_cv": 0.021586089125561345,
+          "main_ms_frame": 100.97260273972603,
+          "cp_ms_frame": 74.91780821917808,
+          "extra_totals": {
+            "F_ns": 16224878528,
+            "gpu_ns": 3308589440,
+            "gpu_ts_submits": 577
+          },
+          "endpoint_lines": [
+            {
+              "first_line": 1992,
+              "last_line": 2060,
+              "seq": 37
+            },
+            {
+              "first_line": 2060,
+              "last_line": 2129,
+              "seq": 38
+            },
+            {
+              "first_line": 2129,
+              "last_line": 2198,
+              "seq": 39
+            }
+          ],
+          "wall_profile_ms_frame": 222.25860997260273,
+          "gpu_timestamp_ms_frame": 45.32314301369863,
+          "sample_elapsed_ms_frame": 221.2739726027397
+        }
+      ],
+      "metrics": {
+        "main": {
+          "weighted_ms_frame": 101.4278350515464,
+          "range_ms_frame": 1.150684931506845,
+          "sd_ms_frame": 0.6399775793522433
+        },
+        "cp": {
+          "weighted_ms_frame": 75.35567010309278,
+          "range_ms_frame": 1.7071917808219155,
+          "sd_ms_frame": 0.9740010407899004
+        }
+      },
+      "eligible": true,
+      "reasons": [],
+      "r3_counters": 0,
+      "r3_objects": 0,
+      "extra_weighted": {
+        "frames": 194,
+        "seconds": 43.039,
+        "wall_profile_ms_frame": 222.8275422680412,
+        "sample_elapsed_ms_frame": 221.85051546391753,
+        "gpu_timestamp_ms_frame": 45.62705501030928,
+        "gpu_timestamp_submits": 1538
+      }
+    }
+  },
+  "evidence": {
+    "v1": {
+      "receipt": "V:\\masseffect\\me1-sw2\\out\\t2680\\receipt.json",
+      "receipt_sha256": "c4d524b3894a6f5d3e64c29e0dc237d58d4564304a2d709f7459d2fe2cd8d2ad",
+      "nro_sha256": "ca6a338dd6681788d6b585af0e4794e531880e8b60aefb8f187dd87a296f6094",
+      "files_verified": 17,
+      "settings_lines": [
+        {
+          "file": "overlay.log",
+          "line": 1,
+          "text": "OVERLAY CONFIG_LOAD path=sdmc:/me1/overlay.cfg ok=1 errno=0 resolution=0"
+        },
+        {
+          "file": "overlay.log",
+          "line": 2,
+          "text": "RESOLUTION BOOT profile=Original targets_unverified=1"
+        }
+      ],
+      "clocks": "998/1007/3200 verified at all selected interval endpoints by extractor; boundary continuity/cadence verified"
+    },
+    "t2592": {
+      "receipt": "V:\\masseffect\\me1-sw2\\out\\t2688\\receipt.json",
+      "receipt_sha256": "22355549dd2e793a4e17a12c9bcac8a7ca28821f5172ce16f8cb311a89b64a8f",
+      "nro_sha256": "ff2f8ba03a4479ff0c3225459e44b4db407a33d4c30f4468d56332b111ee1632",
+      "files_verified": 17,
+      "settings_lines": [
+        {
+          "file": "overlay.log",
+          "line": 1,
+          "text": "OVERLAY CONFIG_LOAD path=sdmc:/me1/overlay.cfg ok=1 errno=0 resolution=0"
+        },
+        {
+          "file": "overlay.log",
+          "line": 2,
+          "text": "RESOLUTION BOOT profile=Original targets_unverified=1"
+        }
+      ],
+      "clocks": "998/1007/3200 verified at all selected interval endpoints by extractor; boundary continuity/cadence verified"
+    }
+  },
+  "comparison": {
+    "t2592": {
+      "main": {
+        "reduction_ms_frame": 7.959261722647156,
+        "internal_range_bound": 1.7103490508267072,
+        "leave_one_window_out": [
+          7.349490691956447,
+          8.341735537190075,
+          8.227955443765723
+        ],
+        "above_internal_variation": true,
+        "limits": "Adjacent correlated windows; no independent repeat or rendered FPS claim"
+      },
+      "cp": {
+        "reduction_ms_frame": 1.5368030151867913,
+        "internal_range_bound": 1.7071917808219155,
+        "leave_one_window_out": [
+          1.779592553565152,
+          1.4621015348288182,
+          1.249730506647495
+        ],
+        "above_internal_variation": false,
+        "limits": "Adjacent correlated windows; no independent repeat or rendered FPS claim"
+      }
+    }
+  },
+  "limits": [
+    "Only this session runs: V1 77e9db54 and T2592 1e63e0cc. No R3 or old controls.",
+    "Weighted CPU=sum interval cpu_*_ms / sum frame deltas; no subtraction of interval CPU fields. Profile wall/GPU=sum cumulative deltas / same sum frame deltas.",
+    "Original resolution=0 recorded, targets_unverified=1: logs do not prove actual1920x1080 dimensions. Exact save/slot, no camera movement/pause, identical visual state and overlay closure before5s remain operator protocol, not independently proven by logs.",
+    "Adjacent windows are correlated, one run per candidate; no order reversal, thermal or scene control demonstrated independently. Passing numerical criterion is a within-session observation, not exclusive causal attribution.",
+    "cpu_main_ms is main thread CPU, not aggregate guest CPU. F_ns is elapsed time between present endpoints. GPU is asynchronous timestamp work summed across submissions, not full GPU frame critical path. No rendered FPS claim."
+  ]
+}
