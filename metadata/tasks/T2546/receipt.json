@@ -1,0 +1,120 @@
+{
+  "task": "T2546",
+  "milestone": 130,
+  "status": "PASS_FORMAT_TEMPORAL_DIRECT_PM4_ONLY_R0_OPEN",
+  "repository": "aignis/mele-nx2",
+  "branch": "entrega/t2536-pm4-capture",
+  "source_commit": "661bb2c0799ce87b827a59a7828c4f99f8fa1aad",
+  "test_execution_source_commit": "661bb2c0799ce87b827a59a7828c4f99f8fa1aad",
+  "reproduction_scripts_commit": "dbd1e5b8a268a8a4160459868765bc25069ec13b",
+  "commands": [
+    "wsl -d Ubuntu -- python3 /mnt/v/masseffect/me1-sw2/.relevo/worktrees/t2521-capture/scripts/t2546/build.py --full",
+    "wsl -d Ubuntu -- python3 /mnt/v/masseffect/me1-sw2/.relevo/worktrees/t2521-capture/scripts/t2546/test.py"
+  ],
+  "build": {
+    "seconds": 135.6016082763672,
+    "gcn_steps": 102,
+    "replay_translation_units": 7,
+    "direct_source_identities": 11,
+    "identity_scope": "direct replay translation units, bridge and new headers; no global per-object dependency provenance claim"
+  },
+  "tests": {
+    "temporal": 13,
+    "v1": 9,
+    "writer": "PASS verified close, atomic no-replace, cancellation, partial collision, incomplete coverage, invalid dependency and write failure"
+  },
+  "artifacts": {
+    "me1_replay-linux": {
+      "path": "out/t2546/me1_replay-linux",
+      "bytes": 8425280,
+      "sha256": "ad586be586b8f504a8f9dc8252580f617f24fb3e5444d179f9837578f0f6dcb1"
+    },
+    "build.json": {
+      "path": "out/t2546/build.json",
+      "bytes": 12063,
+      "sha256": "7ded079b4976cdb3e061b3ef190a60a4085020bf5272030ec72e5ac28935dc25"
+    },
+    "full-build.json": {
+      "path": "out/t2546/full-build.json",
+      "bytes": 8419,
+      "sha256": "8a5bb8f0cdb3a8e35ad221a245f0a95a09bb31f0b31bb743e655041667a18505"
+    },
+    "temporal-tests.json": {
+      "path": "out/t2546/temporal-tests.json",
+      "bytes": 3497,
+      "sha256": "90746ff8e0a6e7483193cd9086b3ea3d1562ff46ecd84b7c09285a510f6bbc2b"
+    },
+    "full-executable-tests.json": {
+      "path": "out/t2546/full-executable-tests.json",
+      "bytes": 3746,
+      "sha256": "3ce59337504480777a1a0e61c5fa2a7877465b3bb51b5a6207ca55095d7861c7"
+    },
+    "bridge-temporal.me1cap.partial": {
+      "path": "out/t2546/bridge-temporal.me1cap.partial",
+      "bytes": 1280,
+      "sha256": "39dc9c462908950e80a6c06d40c1815f198d8fc324175f13ab38a5b01d9cd0e7"
+    },
+    "bridge-run.log": {
+      "path": "out/t2546/bridge-run.log",
+      "bytes": 68,
+      "sha256": "192c6f76a1f64dfc224f66b86f370b83ce0e06c13a074f44cebd2ee881c1ac5b"
+    },
+    "writer-run.log": {
+      "path": "out/t2546/writer-run.log",
+      "bytes": 129,
+      "sha256": "d68e72a611e0303b8d324b7a2ab69eb09f319ed4c865817dc20ea21a5fecacf8"
+    }
+  },
+  "bridge": {
+    "default": "OFF",
+    "coverage_mask": 1,
+    "coverage": "DCB/CCB owned direct snapshots only",
+    "publication": "Diagnostic .partial only; generic full publisher uses verified SHA256 close and atomic hardlink no-replace; unsupported filesystems fail closed",
+    "threads": "actual producer thread ID; explicit recording dependencies under bridge mutex",
+    "drains_added": 0
+  },
+  "pending_hooks": [
+    {
+      "owner": "E1",
+      "site": "layers/09/liverpool.cpp:1376-1395",
+      "needs": "actual CP tickets and immutable owner lifetime"
+    },
+    {
+      "owner": "E1",
+      "site": "ProcessGraphics:925 / ProcessCeUpdate:256",
+      "needs": "IB bytes consumed per package including suspension/version changes"
+    },
+    {
+      "owner": "E1",
+      "site": "buffer_cache.cpp::UploadCopies:900-945",
+      "needs": "consumed buffer versions and GPU timeline lifetime"
+    },
+    {
+      "owner": "E1",
+      "site": "vk_pipeline_cache.cpp::GetProgram:720 / texture_cache.cpp:854 / t8_dirty_scanner.h:245",
+      "needs": "consumed shader, descriptor and texture versions with stability evidence"
+    },
+    {
+      "owner": "E1",
+      "site": "layers/01/backend.cpp:610/394/526/556",
+      "needs": "invalidate received/applied, register attributes and actual flip arguments"
+    },
+    {
+      "owner": "E3 integration with E1",
+      "site": "bridge_sink",
+      "needs": "wire effective events without recursive bridge-lock acquisition; fv2_event accepts explicit dependencies and borrowed bytes synchronously"
+    }
+  ],
+  "limits": [
+    "A/B direct DCB NOP walker executed in full linked binary; CCB bytes/identity checked but CE not executed",
+    "CP retention uses controlled stub; no Liverpool/backend/Vulkan result or physical F4 capture",
+    "Real consumed IB/resources, guest stores/races, imported GPU memory, complete checkpoint, routes and GPU lifetime coverage pending",
+    "Normal replay rejects all v2 before legacy flattening, including synthetic complete schema",
+    "Do not overwrite a replay memory image while CP/GPU owners remain live; future backend consumer must retain explicit immutable versions",
+    "Generic event writer is single externally synchronized producer; effective multithread backend hooks are not wired"
+  ],
+  "space_free_bytes": {
+    "C": 277085245440,
+    "V": 199218429952
+  }
+}
