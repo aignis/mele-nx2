@@ -5655,7 +5655,8 @@ int main(int argc, char** argv) {
     // before Vulkan initialization. They do not execute or validate graphics.
     if(argc==5 && (std::string(argv[1])=="--check-capture-range" ||
                    std::string(argv[1])=="--check-memory-range" ||
-                   std::string(argv[1])=="--check-capture-ib")) {
+                   std::string(argv[1])=="--check-capture-ib" ||
+                   std::string(argv[1])=="--check-capture-resource")) {
         try {
             Capture file(argv[2]);
             uint64_t address=std::stoull(argv[3],nullptr,0), size=std::stoull(argv[4],nullptr,0);
@@ -5675,6 +5676,10 @@ int main(int argc, char** argv) {
                 cap=memory.get();
             }
             if(std::string(argv[1])=="--check-capture-ib")cap->reject_indirect(address,size);
+            if(std::string(argv[1])=="--check-capture-resource") {
+                std::vector<uint8_t> resource;
+                try_read_guest(*cap,address,size,resource);
+            }
             if(!cap->contains(address,size))throw std::runtime_error("requested range has no captured coverage");
             auto bytes=cap->read(address,size);
             cap->require_no_missing_memory();
