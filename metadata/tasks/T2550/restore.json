@@ -1,0 +1,39 @@
+{
+  "files": [
+    {
+      "remote": "/me1/overlay.cfg",
+      "sha256": "4832be77321d6d47c327f600300a216184b240edabcc314b715db625038ecd64",
+      "bytes": 48,
+      "verified": true,
+      "existed": true,
+      "backup": {
+        "remote": "/me1/overlay.cfg",
+        "local": "V:\\masseffect\\me1-sw2\\out\\t2550-original-restore-01\\backups\\0\\overlay.cfg",
+        "complete": true,
+        "verified": true,
+        "bytes": 48,
+        "sha256": "4964380dc8b404f9cb361cc1faa0b3091f75a5ddb7aba74de041f04df2593edf",
+        "expected": {
+          "bytes": 48
+        },
+        "verification": "bytes"
+      },
+      "readback": {
+        "remote": "/me1/overlay.cfg",
+        "local": "V:\\masseffect\\me1-sw2\\out\\t2550-original-restore-01\\readback\\0\\overlay.cfg",
+        "complete": true,
+        "verified": true,
+        "bytes": 48,
+        "sha256": "4832be77321d6d47c327f600300a216184b240edabcc314b715db625038ecd64",
+        "expected": {
+          "bytes": 48,
+          "sha256": "4832be77321d6d47c327f600300a216184b240edabcc314b715db625038ecd64"
+        },
+        "verification": "sha256"
+      }
+    }
+  ],
+  "complete": true,
+  "host": "192.168.1.36",
+  "port": 5000
+}
