@@ -1,0 +1,33 @@
+{
+  "task": "T2696",
+  "status": "BASE_CHANGE_APPLIED_PENDING_E2_COMPOSITION_IDENTITY",
+  "decision": 835,
+  "required_base": "F4-V1+T2592",
+  "old_composition": "out/t2693-wave",
+  "old_base": "F4/T2438 without T2592",
+  "old_artifacts": {
+    "out\\t2693-wave\\off\\thor.elf": "11c72a318774701beb275e4e3d812c4d53fb4f670f0ab9f25168988acf5895f7",
+    "out\\t2693-wave\\off\\thor-manifest.json": "0da266eb5f3126ac181492c8a4b4cb185769ee90dfd03f4bec9c8582914379d5",
+    "out\\t2693-wave\\off\\receipt.json": "0e63cf83af9a65938a897a0246943d5e5dea3589bcab921606f8ab8d99869dec",
+    "out\\t2693-wave\\on\\thor.elf": "572439d9d0ea76c8acc3339fcadd6ae7dc2a3b0012047c1c362db9a5dcb373ff",
+    "out\\t2693-wave\\on\\thor-manifest.json": "da95577ab1d724c4f0abcc167f8ea5f7d7316f448e198091bd2270fce14387b9",
+    "out\\t2693-wave\\on\\receipt.json": "46ef39390599ddb18cb973251ab3bb53022c890cc10c12278e34875e1b44d799"
+  },
+  "physical_or_thor_measurements_started": false,
+  "eligible_for_new_base_acceptance": false,
+  "required_before_measurement": [
+    "E2 accepted runtime commit and composition receipt",
+    "Thor baseline manifest/ELF, libc/libm object SHA256 and link/source verification",
+    "Explicit V1 CPU-bank scope: renderer is not linked in Thor"
+  ],
+  "next": [
+    "Adapt T2693 immutable baseline and retained object set to accepted receipt; preserve original C and both selected functions",
+    "Use eight OFF/ON pairs because frequency-policy limits are unreadable under bank account; record observed frequencies and dispersion",
+    "Gate effective execution of both leafs and typed Normandy restoration; no priority inference from 232ms"
+  ],
+  "guard": "scripts/t2696/check_base.py",
+  "limits": [
+    "Old T2592 Thor artifact is a composition lead, not proof of correspondence to newly accepted E2 base",
+    "No NRO or production corpus edits"
+  ]
+}
