@@ -1,6 +1,6 @@
 """Frozen isolated ON path, reused MPSC tests, native and real ARM/QEMU threads."""
 from pathlib import Path
-import subprocess,sys,json,hashlib,tarfile,io,fcntl
+import subprocess,sys,json,hashlib,tarfile,io,fcntl,struct
 R=Path('/mnt/v/masseffect/me1-sw2');O=Path(sys.argv[1]);C=sys.argv[2];O.mkdir(parents=True,exist_ok=False);S=O/'source';S.mkdir()
 data=subprocess.check_output(['git','--git-dir='+str(R/'.git'),'archive',C,'runtime','scripts/t2624'])
 with tarfile.open(fileobj=io.BytesIO(data))as t:t.extractall(S,filter='data')
@@ -19,7 +19,7 @@ sources=['lift_trace_capture.c','lift_trace_capture_switch.c','lift_overlay.c']
 for mode,cc,cxx in [('native','gcc',['clang++-19','-fsanitize=address,undefined']),('arm','aarch64-linux-gnu-gcc',['clang++-19','--target=aarch64-linux-gnu','-nostdinc++','-isystem',str(headers),'-isystem',str(headers/'aarch64-linux-gnu'),'-isystem','/usr/aarch64-linux-gnu/include'])]:
  objs=[]
  for name in sources:
-  obj=O/(mode+'-'+name+'.o');run('compile-'+mode+'-'+name,[cc,*flags,*inc,'-c',P/name,'-o',obj]);objs.append(obj)
+  obj=O/(mode+'-'+name+'.o');run('compile-'+mode+'-'+name,[cc,*flags,*(['-fsanitize=address,undefined']if mode=='native'else []),*inc,'-c',P/name,'-o',obj]);objs.append(obj)
  exe=O/('capture-'+mode)
  run('link-'+mode,[*cxx,'-std=c++23',*flags,*inc,P/'t2624_trace.cpp',S/'scripts/t2624/capture_bank.cpp',*objs,'-o',exe,*(['/usr/aarch64-linux-gnu/lib/libstdc++.so.6','-lm']if mode=='arm'else [])])
  for case in ['happy','cancel','timeout','prestop']:
@@ -30,5 +30,12 @@ for mode,cc,cxx in [('native','gcc',['clang++-19','-fsanitize=address,undefined'
   meta=json.loads((out/'flip-trace-120.json').read_text());assert meta['persistence_verified'] and meta['status'][10] and not meta['status'][9]
   assert meta['configuration']['runtime_trace']==0 and meta['configuration']['isolated_flip_trace']==1
   assert meta['window_complete']==(case=='happy')
-  if case=='happy':assert meta['completed_flips']==120 and not meta['lost'] and not meta['unmapped_or_unstable']
+  if case=='happy':
+   assert meta['completed_flips']==120 and not meta['lost'] and not meta['unmapped_or_unstable']
+   events=list(struct.iter_unpack('<8Q',(out/'flip-trace-120.bin').read_bytes()));assert len(events)==meta['persisted_records']
+   assert [e[0]for e in events]==list(range(1,len(events)+1))
+   assert all(meta['window']['start_ns']<=e[1]<=meta['window']['end_ns'] and e[2]>0 for e in events)
+   roots={e[5]:e for e in events if e[3]==512};done=[e for e in events if e[3]==522]
+   assert len(roots)==121 and len(done)==120 and all(e[4]==e[5] and e[2]!=roots[e[5]][2]for e in done)
+   assert all(any(e[3]==k and e[5]==f for e in events) for f in range(1,121) for k in [516,517,518,519,523,524])
 (O/'on-tests.json').write_text(json.dumps(dict(commit=C,status='PASS_ISOLATED_ON_PATH',tests=rows,limits=['Producer API exercise with real recorder/UI action/dedicated consumer and filesystem; Vulkan output controlled.','Timeout case injects deterministic future step time; real emitted event clocks/TIDs remain monotonic.']),indent=2))

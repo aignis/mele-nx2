@@ -20,10 +20,11 @@ int main(int argc,char** argv){
  assert(argc==3);destination=argv[1];const std::string mode=argv[2];uint64_t status[11]{};char text[160];
  assert(t2624_trace_status(status,11)==11 && !status[6]);
  if(mode=="prestop"){t2624_trace_stop();assert(!t2624_trace_arm());std::puts("PASS stop before arm");return 0;}
- lift_trace_capture_init();lift_trace_capture_init(); // exactly one real dedicated consumer
+ if(mode!="timeout"){lift_trace_capture_init();lift_trace_capture_init();} // one real consumer; deadline unit case drives the portable owner step
  lift_trace_capture_line(text,sizeof text);assert(std::strstr(text,"OFF"));
  LiftOverlay ui;lift_overlay_init(&ui);ui.open=ui.submenu=1;ui.selected=11;
  lift_overlay_input(&ui,OVERLAY_A,t2624_trace_clock()); // real private activation action
+ if(mode=="timeout")lift_trace_capture_step(t2624_trace_clock());
  until([&]{return t2624_trace_status(status,11)==11 && status[6];});
  if(mode=="cancel"){
   lift_trace_capture_request_stop();
