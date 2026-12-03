@@ -6,12 +6,13 @@ def sites(text):
  out={};pc=None;fn=None
  for line in text.splitlines():
   f=re.match('_fn_0x([0-9a-f]+):',line)
-  if f:fn=f[1]
+  if f:fn=f[1];pc=None
   m=re.match('    // 0x([0-9a-f]+): ',line)
   if m:pc=(fn,m[1]);out[pc]=dict(AF=0,PF=0,context=0)
   if pc is not None:
-   for k,pat in [('AF','strb w5, [x6, #0x9d]'),('AF','strb wzr, [x6, #0x9d]'),('PF','strb w4, [x6, #0x9c]'),('PF','strb wzr, [x6, #0x9c]'),('context','bl _recomp_guest_context_v2')]:
-    if pat in line:out[pc][k]+=1
+   for key,offset in [('AF','9d'),('PF','9c')]:
+    if re.search(r'\bstrb w(?:[0-9]+|zr), \[x[0-9]+, #0x'+offset+r'\]',line):out[pc][key]+=1
+   if 'bl _recomp_guest_context_v2' in line:out[pc]['context']+=1
  return out
 rows=[];totals={k:dict(before=0,after=0,eliminated_sites=0,preserved_writer_sites=0,new_writer_sites=0) for k in ['AF','PF','context']}
 for new in sorted((O/'emitted').glob('code_*/*.s')):
