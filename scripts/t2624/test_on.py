@@ -23,7 +23,7 @@ with tarfile.open(fileobj=io.BytesIO(package))as t:
    q=cross/member.name;q.parent.mkdir(parents=True,exist_ok=True);q.write_bytes(t.extractfile(member).read())
 headers=cross/'usr/aarch64-linux-gnu/include/c++/13'
 sources=['lift_trace_capture.c','lift_trace_capture_switch.c','lift_overlay.c']
-for mode,cc,cxx in [('native','gcc',['clang++-19','-fsanitize=address,undefined']),('arm','aarch64-linux-gnu-gcc',['clang++-19','--target=aarch64-linux-gnu','-nostdinc++','-isystem',str(headers),'-isystem',str(headers/'aarch64-linux-gnu'),'-isystem','/usr/aarch64-linux-gnu/include'])]:
+for mode,cc,cxx in [('native','gcc',['clang++-19','-fsanitize=address,undefined']),('arm','aarch64-linux-gnu-gcc',['clang++-19','--target=aarch64-linux-gnu','-nostdlib++','-nostdinc++','-isystem',str(headers),'-isystem',str(headers/'aarch64-linux-gnu'),'-isystem','/usr/aarch64-linux-gnu/include'])]:
  objs=[]
  for name in sources:
   obj=O/(mode+'-'+name+'.o');run('compile-'+mode+'-'+name,[cc,*flags,*(['-fsanitize=address,undefined']if mode=='native'else []),*inc,'-c',P/name,'-o',obj]);objs.append(obj)
