@@ -1,0 +1,51 @@
+{
+  "task": "T2654",
+  "status": "PASS",
+  "controls": {
+    "native": {
+      "records": 2043,
+      "tickets": 120,
+      "waits": 120,
+      "submit_cp_residence_overlaps": 120,
+      "main_waits": 0,
+      "binary_sha256": "83953f4b31b2d4c4a1b1ed9e349c62c334cb317991f7576050078aad53fdcf18"
+    },
+    "arm": {
+      "records": 2043,
+      "tickets": 120,
+      "waits": 120,
+      "submit_cp_residence_overlaps": 120,
+      "main_waits": 0,
+      "binary_sha256": "510c8bff73de7b01ab30f22fdc846d32dbfa705a1a3a9adb3f38e22fa1544363"
+    }
+  },
+  "deterministic_wait_overlap_ns": 40,
+  "checks": [
+    "two original capture CLI runs",
+    "known bank source sequencing",
+    "known main wait interval intersection",
+    "ticket object identity",
+    "cross-epoch next-submit overlap",
+    "missing records/spans/completions",
+    "loss/unmapped/partial/truncated metadata"
+  ],
+  "limits": [
+    "bank main has no waits; waits are API worker cp_pending",
+    "bank has no descriptors or submit_work probes (added later in T2624)",
+    "deterministic main wait control is synthetic analysis input, not runtime evidence",
+    "no physical capture, diagnosis, runtime changes or NRO"
+  ],
+  "base": "1462e9cfb18539d71000b8fa24943a5e8dc48cf8",
+  "command": "python scripts/t2654/test.py --out V:/masseffect/me1-sw2/out/t2654",
+  "artifacts": {
+    "native.json": "5c06176f29d0ddf71d790bad0a27f864aaa407f486d0fd11f32a2d100ecd694f",
+    "arm.json": "d85055a5b288e2e64cac3f13c7d4ff4d7e7a89193511ee6f34df58f8e2952c81",
+    "deterministic-control.json": "a83aee1ddc97d64e318b5233d766c785afa955d775476fbdc8f69788505c8f81",
+    "tests.json": "02043fbdb994317ae1d558905feb40ae274a3b2b00fbc2c788831e76c01ed3cf",
+    "cross-epoch-control.json": "6b3b3e20102867228a2784d1dc52f0f8833b31430413619adc11bfa9323a48ff"
+  },
+  "sources": {
+    "scripts\\t2654\\extract.py": "1c2793205c5f102e47430c1378367afd6f3b7e98540218614ac6a4ece3c70d85",
+    "scripts\\t2654\\test.py": "c6c7a82d267f385cdecc6bfaafe813f9f14eaf92dc12d29add9e72bf2605ea3e"
+  }
+}
