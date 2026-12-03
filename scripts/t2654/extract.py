@@ -4,6 +4,7 @@ Usage: python extract.py <flip-trace-120.bin> --metadata <json> --out <json>
 Intervals are wrapper elapsed, never inferred CPU blocking or GPU execution.
 """
 import argparse
+import bisect
 import collections
 import hashlib
 import json
@@ -72,12 +73,16 @@ def analyze(events, metadata, trailing=0):
                 duration_ns=e['ns']-begin['ns'], argument=begin['value'], result=e['value']))
     for e in opened.values():
         issue('begin_without_end', serial=e['serial'])
+    cpu_index = collections.defaultdict(list)
+    for e in events:
+        if e['kind'] == 529:
+            cpu_index[e['object'], e['tid']].append(e)
     for s in spans:
         s['on_submit_thread'] = s['tid'] in roots[s['frame']]
         if s['type'] == 'wait':
             s['reason'] = REASONS.get(s['argument'], 'outer_wait_'+str(s['argument']-256) if s['argument'] >= 256 else 'unknown')
-            s['cpu_samples'] = [dict(ns=e['ns'], cpu_ns=e['value'], wait_kind=e['id']) for e in events
-                if e['kind'] == 529 and e['object'] == s['id'] and e['tid'] == s['tid']]
+            s['cpu_samples'] = [dict(ns=e['ns'], cpu_ns=e['value'], wait_kind=e['id'])
+                for e in cpu_index[s['id'], s['tid']]]
     # Ticket identity includes the GPU object. Completion is an upper bound on
     # queue residence, not a CP execution-start timestamp.
     queues, tickets = {}, []
@@ -104,10 +109,20 @@ def analyze(events, metadata, trailing=0):
     for e in queues.values():
         issue('enqueue_without_completion', serial=e['serial'])
     overlaps = []
+    targets = sorted([s for s in spans if s['type'] in
+        ('present_job', 'acquire', 'present', 'submit_work')] +
+        [dict(t, type='cp_ticket_residence', tid=t['completion_tid']) for t in tickets],
+        key=lambda s:s['start_ns'])
+    starts = [s['start_ns'] for s in targets]
+    max_ends = []
+    for s in targets:
+        max_ends.append(max(s['end_ns'], max_ends[-1] if max_ends else 0))
     for a in spans:
         if a['type'] not in ('submit', 'wait'):
             continue
-        for b in spans + [dict(t, type='cp_ticket_residence', tid=t['completion_tid']) for t in tickets]:
+        lo = bisect.bisect_right(max_ends, a['start_ns'])
+        hi = bisect.bisect_left(starts, a['end_ns'])
+        for b in targets[lo:hi]:
             if a['tid'] == b['tid'] or b['type'] not in ('cp_ticket_residence', 'present_job', 'acquire', 'present', 'submit_work'):
                 continue
             n = min(a['end_ns'], b['end_ns']) - max(a['start_ns'], b['start_ns'])
